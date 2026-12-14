@@ -1,0 +1,119 @@
+# CLAUDE.md
+
+**Alex** (site: GetHiredWithAlex.com) is a free, open-source Electron desktop app (Windows, macOS, Linux) that tailors resumes and cover letters with AI, using either the user's own OpenRouter key or local models on their computer (Ollama, LM Studio, other OpenAI-compatible servers), then, optionally, fills job applications in a real browser through Playwright MCP, stopping before submit. The browser agent is optional: the user can apply manually with the generated documents, or turn the agent off in Settings, and every other feature must work without it. All AI work runs inside a LangGraph.js agent harness (explicit state graph, SQLite checkpoints, human-in-the-loop interrupts). It ships in 18 languages (3 right-to-left), with light and dark mode, and targets WCAG 2.2 AA accessibility.
+
+Published by **Quanhex LLC** (Roswell, Georgia; https://www.quanhex.com; contact carlos@quanhex.com). Use "Quanhex LLC" for copyright, `appId` (`com.quanhex.alex`) and legal documents.
+
+The full plan with milestones and acceptance criteria is in `docs/IMPLEMENTATION_PLAN.md`. Read it before starting a milestone.
+
+## Status
+- Current milestone: M0 (scaffold)
+- Done: none
+- Notes: (update this section at the end of each milestone)
+
+## Commands
+- `pnpm install`: install dependencies
+- `pnpm dev`: run the app with hot reload
+- `pnpm lint` / `pnpm typecheck` / `pnpm test`: run after every task
+- `pnpm test:e2e`: Playwright E2E against the built app
+- `pnpm i18n:check`: verify all 18 locale files have the same keys and valid ICU messages
+- `pnpm test:graph`: harness graph tests with fake models
+- `pnpm eval`: opt-in harness evals with real models (`RUN_LIVE_TESTS=1`)
+- `pnpm db:generate`: create a Drizzle migration after changing `src/main/db/schema.ts`
+- `pnpm build` then `pnpm package`: build installers for the current OS
+- `pnpm site:dev` / `pnpm site:build`: run or build the marketing site
+- `pnpm blog:translate <slug>`: AI-translate an English blog post into the other 17 languages, with automated checks
+- `pnpm site:check`: site build, site i18n check, link check, axe and alt-text checks
+
+## Stack
+Electron + electron-vite, TypeScript (strict), React, Tailwind, shadcn/ui (Radix), TanStack Query, i18next + react-i18next + i18next-icu, SQLite (better-sqlite3 + Drizzle), zod, LangGraph.js (`@langchain/langgraph`, `@langchain/langgraph-checkpoint-sqlite`, `@langchain/openai` pointed at `https://openrouter.ai/api/v1`, `@langchain/ollama` for local Ollama models), Astro for the site, `openai` SDK for simple calls, `@modelcontextprotocol/sdk`, `@playwright/mcp`, electron-builder, electron-updater, Vitest, Playwright.
+
+## Layout
+- **Process model:** the renderer (UI) talks only to main; main owns Electron-only APIs (safeStorage, windows, printToPDF, notifications, tray); the LangGraph harness, queue, model providers and Playwright MCP run in a `utilityProcess` harness worker, reached over a typed MessagePort. Never run long AI or browser work in main.
+- `src/main/`: Node side. Services in `services/`, IPC handlers in `ipc/`, agent harness in `harness/` (state, graphs, nodes, guards, prompts, checkpointer) and Playwright MCP client in `mcp/`, both loaded by the worker entry in `src/worker/`, DB in `db/`, document templates in `templates/`.
+- `src/preload/`: the only bridge; exposes `window.api` via contextBridge.
+- `src/shared/`: zod schemas and the IPC contract, imported by both sides.
+- `src/renderer/`: React UI. No Node APIs here.
+- `src/renderer/src/locales/<code>/`: translations; English (`en`) is the source of truth.
+- `src/renderer/src/styles/tokens.css`: light, dark and high-contrast color tokens.
+- `legal/`: User Agreement and Privacy Policy (Markdown with version front matter), the single source for both the app and the site. Never edit legal text in two places.
+- `site/`: Astro marketing site for GetHiredWithAlex.com (downloads, FAQ, legal pages, blog). Same accessibility rules as the app. Blog posts: `site/src/content/blog/<code>/<slug>.md`, images in `site/src/assets/blog/<slug>/` (see "Writing blog posts").
+- `tests/fixtures/`: sample resumes, saved job pages, and the mock ATS site for agent tests.
+
+## Rules (must follow)
+0. **Branding:** the app and its AI agent are both "Alex". Never give Alex gendered pronouns in any language, never translate the name, and never present Alex as human.
+1. **The OpenRouter key never leaves the main process and the harness worker.** Main decrypts it and passes it to the worker over the private MessagePort; never send it to the renderer, log it, write it decrypted to disk, or type it into a web page. Store it only via `SecretsService` (Electron `safeStorage`). Do not use keytar.
+2. **Every IPC channel is defined in `src/shared/ipc-contract.ts`** with zod input/output schemas and validated in the handler.
+3. **Renderer security stays on:** `contextIsolation: true`, `sandbox: true`, `nodeIntegration: false`, strict CSP, deny `window.open`, guard navigation. Don't loosen these to make something work.
+4. **The agent never submits an application.** The submit blocker in `src/main/harness/guards/` runs in the `guard_action` node, must stay in code (not only in prompts) and have tests in all 18 languages. The graph always goes through the `review_before_submit` interrupt; the person clicks Submit.
+4b. **All AI work goes through the harness.** No LLM calls from services, IPC handlers or the renderer outside a graph node (except the key test and model list). Control flow lives in graph edges, not in prompts.
+4c. **Node rules:** one responsibility per node; every side effect (LLM call, file write, browser action) in its own node; each `interrupt()` in its own node with nothing before it, because an interrupted node re-runs from the start on resume. Big data goes in files, with paths in state.
+4d. **Every run is resumable:** compile graphs with the SQLite checkpointer and `thread_id` = application id. Add a graph test whenever you add a node or edge, including a resume-after-crash test for side-effect nodes.
+4e. **LangSmith/LangChain tracing stays off** in the app (set the env vars to false at startup). Opt-in only for local development.
+4f. **Alex never makes up form answers.** Every fill value needs a `source` (personal data, answer bank, calculation, user answer, or a reviewed open-ended draft); `guard_action` blocks anything else and asks the user, offering to save the answer to personal data. Never infer or guess EEO/demographic answers.
+4g. **Personal values stay local.** The model sees placeholders (`{{phone.primary}}`), and real values are substituted only in `execute_action` and in local document rendering. Contact details, address, supervisor contacts and EEO answers are never sent to any model. Page snapshots go through redaction before reaching the model. Never store government ID numbers, date of birth, payment details or passwords.
+4h. **Fresh context per application.** Each application is its own graph run and `thread_id`; build every model request from that application's state only. Never share chat history, memory or messages across applications; earlier work reaches a new application only through base resumes, personal data and the answer bank.
+4i. **Marketing claims match the code.** If you change privacy behavior, update `site/` (Privacy by design page) and `legal/privacy.md` in the same change.
+4j. **Check fit before tailoring.** `assess_fit` runs before any tailoring; an obvious mismatch (missing hard requirements such as a license or degree) must interrupt at `fit_check` and offer to add or pick another resume. Fit is judged only on the job's stated requirements, never on EEO or other personal characteristics.
+4k. **One job at a time.** The queue worker runs a single application graph at a time; an interrupt parks the job as "Needs you" and the worker moves to the next. Never run two applications' model calls or browser fills concurrently.
+4l. **Past cover letters are style references only.** Never take facts, company names or long passages from them; facts come from resumes and personal data. Redact names and contact details before sending samples to a cloud model.
+5. **AI output must be truthful.** Tailoring may rephrase, reorder and emphasize, but never invent employers, titles, dates, degrees, skills or metrics. Keep the truthfulness checker passing and extend its tests when changing prompts.
+6. **Prompts live in files** under `prompts/` folders, not inline strings.
+7. **Validate all LLM JSON with zod** and retry once on failure before surfacing an error.
+8a. **Provider-agnostic nodes:** harness nodes get their chat model from `harness/models.ts` by task; never import `ChatOpenAI`/`ChatOllama` or check the provider inside a node. Every AI feature must work with OpenRouter only, local only, or a mix, and the app must be fully usable without an OpenRouter key.
+8. **Model IDs are settings**, one per task (`model_resume`, `model_cover_letter`, `model_apply`), never hard-coded outside `model-defaults.ts`. Defaults are free models chosen from the live OpenRouter model list. Prices always come from the live `/models` data, never from constants.
+9. **No telemetry and no new network destinations** beyond OpenRouter, the local model server address the user configured, job sites the user opens, the update check, and the email sign-up Worker (only when the user opts in or removes their email; the only data sent is email, consent version, source and language). No login is ever required. No emails are sent for now. Never ship any secret or API key in the app or site. If a change adds any new data flow, update `legal/privacy.md` in the same change and bump its version.
+10. **Logs are redacted:** no keys, no full resume text, no personal profile data.
+11. Long operations stream progress and must be cancellable.
+12. **No hard-coded UI text.** Every user-visible string, including aria-labels, alt text, tooltips, errors and window titles, goes through `t()` with a key in `locales/en/`. Add the key to English only; run `pnpm i18n:check`. Never concatenate translated fragments; use ICU placeholders and plurals.
+12b. **The site is multilingual too.** Every site page and UI string ships in all 18 languages (`site/src/i18n/`), blog posts live under `site/src/content/blog/<code>/`, and shared terms come from the common glossary. Both the app and site auto-detect the language and always offer a visible switcher.
+13. **RTL-safe layout:** use logical CSS only (`ms-`/`me-`/`ps-`/`pe-`/`start-`/`end-`/`text-start`), never `ml-`/`mr-`/`pl-`/`pr-`/`left-`/`right-`/`text-left`/`text-right`. Mirror directional icons. Wrap user content in `dir="auto"`.
+14. **Format with `Intl`**, never by hand (dates, numbers, currency, lists).
+15. **Accessibility is part of done:** semantic elements, labeled inputs, visible focus, keyboard support, live-region announcements for async results, no color-only meaning, target size at least 24px. Each new screen needs an axe check in E2E that passes in light, dark and RTL.
+16. **Sizes in `rem`**, never fixed `px` for text or containers that hold text, so the 100–200% font scale works. Colors come only from theme tokens; never hard-code hex values in components.
+17. Unit tests mock the LLM and MCP. Real-model tests are opt-in (`RUN_LIVE_TESTS=1`) and never run in CI by default.
+
+## Writing blog posts
+Blog posts for GetHiredWithAlex.com are usually written by Claude on request ("write a blog post about…"). Follow these steps every time.
+
+**1. Write the English post first**
+- Create `site/src/content/blog/en/<slug>.md`. The slug is short, lowercase, hyphenated and in English (for example `tailor-resume-without-lying`). Translations reuse the same slug under their language folder.
+- Front matter (all fields required unless noted):
+  ```yaml
+  ---
+  title: "Under 60 characters, clear and specific"
+  description: "Under 155 characters; used for search results and social previews."
+  date: 2027-01-15            # publish date, YYYY-MM-DD
+  updated: 2027-01-20         # optional
+  author: "Quanhex"           # or the named author Carlos gives
+  tags: ["resumes", "privacy"] # 1–4 tags from the existing tag list; ask before adding a new tag
+  translationKey: "tailor-resume-without-lying"  # same as the English slug
+  translatedFrom: null        # null for English; set automatically for translations
+  heroImage: "./hero.png"     # optional; image in site/src/assets/blog/<slug>/
+  heroAlt: "Describe the image for screen-reader users"  # required if heroImage is set
+  draft: false
+  ---
+  ```
+- **Length and structure:** 800–1,500 words unless Carlos asks otherwise. Start with a short intro that states the reader's problem, then `##` sections (never `#` in the body; the title is the only H1), short paragraphs, and lists where they help. End with a brief takeaway and a call to action linking to `/download` (and `/privacy-by-design` when privacy is relevant).
+- **Voice:** helpful, confident, plain language, like a knowledgeable friend. Written for job seekers of every background, not just developers. Refer to the app as "Alex" (no gendered pronouns), and don't oversell: Alex helps people apply; it doesn't guarantee jobs.
+- **Honesty:** no made-up statistics, quotes, studies or customer stories. Any fact or number needs a reputable source linked inline. If you can't verify something, leave it out or ask Carlos.
+- **Product claims must match the app** (rule 4i): only describe features that exist, and privacy claims must match `legal/privacy.md` and the Privacy by design page.
+- **Accessibility:** descriptive link text (never "click here"), alt text for every image (empty `alt=""` only for decorative images), captions or transcripts for video, headings in order, no text inside images.
+- **Links:** link to other posts and site pages with relative paths without a language prefix (`/download`); the site adds the reader's language automatically.
+- **Images:** put them in `site/src/assets/blog/<slug>/`, use Astro's `<Image>` (or Markdown images, which Astro optimizes), and keep each under 300 KB. Only use images Quanhex has rights to (own screenshots, generated images, or properly licensed images with credit).
+
+**2. Translate**
+- Run `pnpm blog:translate <slug>`. It creates the other 17 languages in `site/src/content/blog/<code>/<slug>.md` with AI, using the shared glossary, and runs the automated checks (front matter preserved, links and image paths intact, back-translation drift check, "Alex" untranslated). There is no human review step.
+- Don't hand-edit translations. If something is wrong, fix the English and rerun the command, or fix the glossary.
+
+**3. Check and finish**
+- Run `pnpm site:check` (site build, `i18n:check` for the site, link checker, axe on the new post in LTR and RTL, image alt-text check).
+- Commit the English post, its translations and images together in one commit: `blog: <title>`.
+- Tell Carlos the post's URL path (`/blog/<slug>`) and summarize it in two or three lines.
+
+## Workflow
+- Work one milestone at a time, task by task. After each task run lint, typecheck and the relevant tests.
+- Before using a library API or a `@playwright/mcp` flag, check the installed version's docs or `--help`; don't rely on memory.
+- Keep cross-platform in mind: use `path.join`, `app.getPath`, no shell-specific commands, test file paths with spaces.
+- Prefer small, focused commits with clear messages.
+- When a milestone's acceptance criteria pass, update the Status section above.

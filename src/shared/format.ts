@@ -1,0 +1,26 @@
+import { intlLocale, type UiLanguage } from './languages';
+
+/** Number, date and list formatting for one interface language. */
+export function createFormatters(language: UiLanguage) {
+  const locale = intlLocale(language);
+  const number = new Intl.NumberFormat(locale);
+  const percent = new Intl.NumberFormat(locale, { style: 'percent' });
+  const list = new Intl.ListFormat(locale, { type: 'conjunction' });
+  const date = new Intl.DateTimeFormat(locale, { dateStyle: 'medium' });
+
+  return {
+    number: (value: number) => number.format(value),
+    /** 1.5 becomes 150%. */
+    percent: (value: number) => percent.format(value),
+    /** Keeps up to four decimals, because AI calls often cost less than a cent. */
+    currency: (value: number, currency: string) =>
+      new Intl.NumberFormat(locale, {
+        style: 'currency',
+        currency,
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 4,
+      }).format(value),
+    list: (items: readonly string[]) => list.format(items),
+    date: (value: Date) => date.format(value),
+  };
+}

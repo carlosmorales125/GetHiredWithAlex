@@ -1,0 +1,87 @@
+interface Language {
+  readonly code: string;
+  /** The language's own name, shown in pickers. Never translated. */
+  readonly name: string;
+  readonly dir: 'ltr' | 'rtl';
+}
+
+export const LANGUAGES = [
+  { code: 'en', name: 'English', dir: 'ltr' },
+  { code: 'zh-Hans', name: '简体中文', dir: 'ltr' },
+  { code: 'hi', name: 'हिन्दी', dir: 'ltr' },
+  { code: 'es', name: 'Español', dir: 'ltr' },
+  { code: 'ar', name: 'العربية', dir: 'rtl' },
+  { code: 'fr', name: 'Français', dir: 'ltr' },
+  { code: 'bn', name: 'বাংলা', dir: 'ltr' },
+  { code: 'pt-BR', name: 'Português (Brasil)', dir: 'ltr' },
+  { code: 'pt-PT', name: 'Português (Portugal)', dir: 'ltr' },
+  { code: 'id', name: 'Bahasa Indonesia', dir: 'ltr' },
+  { code: 'ur', name: 'اردو', dir: 'rtl' },
+  { code: 'ru', name: 'Русский', dir: 'ltr' },
+  { code: 'de', name: 'Deutsch', dir: 'ltr' },
+  { code: 'ja', name: '日本語', dir: 'ltr' },
+  { code: 'arz', name: 'العربية المصرية', dir: 'rtl' },
+  { code: 'mr', name: 'मराठी', dir: 'ltr' },
+  { code: 'vi', name: 'Tiếng Việt', dir: 'ltr' },
+  { code: 'te', name: 'తెలుగు', dir: 'ltr' },
+] as const satisfies readonly Language[];
+
+export type LanguageCode = (typeof LANGUAGES)[number]['code'];
+
+/** English shown right-to-left, for layout tests only. Never offered to users. */
+export const PSEUDO_RTL = 'ar-XB';
+
+/** A language the interface can be drawn in: a real one, or the test pseudo-locale. */
+export type UiLanguage = LanguageCode | typeof PSEUDO_RTL;
+
+export const LANGUAGE_CODES = LANGUAGES.map((l) => l.code) as [LanguageCode, ...LanguageCode[]];
+
+export function directionOf(code: UiLanguage): 'ltr' | 'rtl' {
+  if (code === PSEUDO_RTL) return 'rtl';
+  return LANGUAGES.find((l) => l.code === code)?.dir ?? 'ltr';
+}
+
+/** Languages to try, in order, when a text is missing in `code`. */
+export function fallbackChain(code: UiLanguage): LanguageCode[] {
+  if (code === 'en') return [];
+  if (code === 'pt-PT') return ['pt-BR', 'en'];
+  if (code === 'arz') return ['ar', 'en'];
+  return ['en'];
+}
+
+/** The tag to give `Intl`, which doesn't know every code we use. */
+export function intlLocale(code: UiLanguage): string {
+  if (code === 'arz') return 'ar-EG';
+  if (code === PSEUDO_RTL) return 'en';
+  return code;
+}
+
+function matchOne(tag: string): LanguageCode | undefined {
+  let locale: Intl.Locale;
+  try {
+    locale = new Intl.Locale(tag);
+  } catch {
+    return undefined;
+  }
+  const { language, region } = locale;
+  switch (language) {
+    case 'pt':
+      return region === undefined || region === 'BR' ? 'pt-BR' : 'pt-PT';
+    case 'ar':
+      return region === 'EG' ? 'arz' : 'ar';
+    case 'zh':
+      // Traditional Chinese readers are better served by their next preferred language.
+      return locale.maximize().script === 'Hans' ? 'zh-Hans' : undefined;
+    default:
+      return LANGUAGE_CODES.find((code) => code === language);
+  }
+}
+
+/** Picks the interface language from the languages set in the operating system. */
+export function matchLanguage(systemLanguages: readonly string[]): LanguageCode {
+  for (const tag of systemLanguages) {
+    const match = matchOne(tag);
+    if (match) return match;
+  }
+  return 'en';
+}

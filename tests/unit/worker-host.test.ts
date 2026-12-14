@@ -1,0 +1,199 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { RpcPeer, type Endpoint } from '@shared/rpc';
+import {
+  hostMethods,
+  workerEvents,
+  workerMethods,
+  type Secrets,
+  type WorkerStatus,
+} from '@shared/worker-protocol';
+import { WorkerHost, type WorkerProcess } from '../../src/main/services/worker-host';
+
+/** A stand-in for the utility process. It speaks the real protocol over an in-memory port. */
+class FakeProcess implements WorkerProcess {
+  readonly endpoint: Endpoint;
+  readonly secrets: Secrets[] = [];
+  readonly peer;
+  killed = false;
+  hung = false;
+  private readonly exitListeners: (() => void)[] = [];
+
+  constructor() {
+    let toHost: (m: unknown) => void = () => {};
+    let toWorker: (m: unknown) => void = () => {};
+    this.endpoint = {
+      postMessage: (m) => queueMicrotask(() => !this.hung && toWorker(m)),
+      onMessage: (cb) => {
+        toHost = cb;
+      },
+    };
+    this.peer = new RpcPeer(
+      {
+        postMessage: (m) => queueMicrotask(() => toHost(m)),
+        onMessage: (cb) => {
+          toWorker = cb;
+        },
+      },
+      {
+        serves: workerMethods,
+        calls: hostMethods,
+        emits: workerEvents,
+        hears: {},
+        handlers: {
+          ping: () => ({ pid: 1 }),
+          'secrets:set': (secrets) => {
+            this.secrets.push(secrets);
+          },
+          shutdown: () => {
+            queueMicrotask(() => this.exit());
+          },
+          'test:busy': () => {},
+        },
+      },
+    );
+  }
+
+  ready() {
+    this.peer.emit('ready', {});
+  }
+  exit() {
+    for (const listener of this.exitListeners) listener();
+  }
+  kill() {
+    this.killed = true;
+    this.exit();
+  }
+  onExit(cb: () => void) {
+    this.exitListeners.push(cb);
+  }
+}
+
+let processes: FakeProcess[];
+let statuses: WorkerStatus[];
+let host: WorkerHost;
+const latest = () => processes.at(-1)!;
+
+beforeEach(async () => {
+  vi.useFakeTimers();
+  processes = [];
+  statuses = [];
+  host = new WorkerHost({
+    spawn: () => {
+      const child = new FakeProcess();
+      processes.push(child);
+      return child;
+    },
+    handlers: {
+      'pdf:export': () => ({ path: '/x.pdf' }),
+      notify: () => {},
+      'power:keepAwake': () => {},
+      'external:open': () => {},
+    },
+    secrets: () => ({ openRouterKey: 'k', databaseKey: null }),
+    backoffMs: [100, 1000],
+    healthIntervalMs: 5_000,
+    healthTimeoutMs: 30_000,
+    stableAfterMs: 60_000,
+  });
+  host.onStatus((s) => statuses.push(s));
+  host.start();
+  latest().ready();
+  await vi.advanceTimersByTimeAsync(0);
+});
+afterEach(() => {
+  vi.useRealTimers();
+});
+
+describe('WorkerHost', () => {
+  it('runs once the worker is ready and has its secrets', () => {
+    expect(host.status).toEqual({ state: 'running', restarts: 0 });
+    expect(latest().secrets).toEqual([{ openRouterKey: 'k', databaseKey: null }]);
+  });
+
+  it('never puts secrets in the status it reports', () => {
+    expect(JSON.stringify(statuses)).not.toContain('"k"');
+  });
+
+  it('passes calls through', async () => {
+    await expect(host.call('ping', undefined)).resolves.toEqual({ pid: 1 });
+  });
+
+  it('restarts after a crash and hands the secrets over again', async () => {
+    latest().exit();
+    expect(host.status).toEqual({ state: 'restarting', restarts: 1 });
+    await expect(host.call('ping', undefined)).rejects.toMatchObject({ code: 'closed' });
+
+    await vi.advanceTimersByTimeAsync(100);
+    expect(processes).toHaveLength(2);
+    latest().ready();
+    await vi.advanceTimersByTimeAsync(0);
+    expect(host.status).toEqual({ state: 'running', restarts: 1 });
+    expect(latest().secrets).toHaveLength(1);
+  });
+
+  it('rejects calls that were waiting when the worker crashed', async () => {
+    latest().hung = true;
+    const call = host.call('ping', undefined);
+    const outcome = expect(call).rejects.toMatchObject({ code: 'closed' });
+    latest().exit();
+    await outcome;
+  });
+
+  it('waits longer after each crash in a row, up to the longest delay', async () => {
+    for (const delay of [100, 1000, 1000]) {
+      const count = processes.length;
+      latest().exit();
+      await vi.advanceTimersByTimeAsync(delay - 1);
+      expect(processes).toHaveLength(count);
+      await vi.advanceTimersByTimeAsync(1);
+      expect(processes).toHaveLength(count + 1);
+    }
+  });
+
+  it('goes back to the shortest delay after running well for a while', async () => {
+    latest().exit();
+    await vi.advanceTimersByTimeAsync(100);
+    latest().ready();
+    await vi.advanceTimersByTimeAsync(60_000);
+    latest().exit();
+    await vi.advanceTimersByTimeAsync(100);
+    expect(processes).toHaveLength(3);
+  });
+
+  it('puts up with a busy worker but kills one that stays silent', async () => {
+    const child = latest();
+    child.hung = true;
+    await vi.advanceTimersByTimeAsync(20_000);
+    expect(child.killed).toBe(false);
+    await vi.advanceTimersByTimeAsync(15_000);
+    expect(child.killed).toBe(true);
+    await vi.advanceTimersByTimeAsync(100);
+    expect(processes).toHaveLength(2);
+  });
+
+  it('stops for good', async () => {
+    const child = latest();
+    const stopped = host.stop();
+    await vi.advanceTimersByTimeAsync(0);
+    await stopped;
+    expect(child.killed).toBe(false);
+    expect(host.status.state).toBe('stopped');
+    await vi.advanceTimersByTimeAsync(60_000);
+    expect(processes).toHaveLength(1);
+  });
+
+  it('kills a worker that ignores the request to stop', async () => {
+    latest().hung = true;
+    const stopped = host.stop();
+    await vi.advanceTimersByTimeAsync(3_000);
+    await stopped;
+    expect(latest().killed).toBe(true);
+  });
+
+  it('does not restart when stopped during the wait', async () => {
+    latest().exit();
+    await host.stop();
+    await vi.advanceTimersByTimeAsync(10_000);
+    expect(processes).toHaveLength(1);
+  });
+});

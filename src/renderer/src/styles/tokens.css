@@ -1,0 +1,85 @@
+/*
+ * Every color in the app. Components use these names, never hex values.
+ * tests/unit/tokens.test.ts checks the contrast of each pair, so new pairs go there too.
+ *
+ * The idea: a sheet of paper on a cool gray desk, ballpoint-blue ink, and one highlighter.
+ * Highlighter yellow always means "look here" (the current place, or something that needs you).
+ */
+
+/* palette: light */
+:root {
+  color-scheme: light;
+  --background: #e9edf5;
+  --card: #ffffff;
+  --foreground: #17203a;
+  --muted-foreground: #4b5673;
+  --border: #c9d1e0;
+  --input: #6b7690;
+  --primary: #2a3fb4;
+  --primary-hover: #1f2f8c;
+  --primary-foreground: #ffffff;
+  --highlight: #ffe45c;
+  --highlight-foreground: #17203a;
+  --success: #17693f;
+  --destructive: #b3261e;
+  --ring: #2a3fb4;
+}
+
+/* palette: dark */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --background: #12182a;
+    --card: #1d2539;
+    --foreground: #eaeefa;
+    --muted-foreground: #b4bed8;
+    --border: #36415f;
+    --input: #8592b5;
+    --primary: #aebcff;
+    --primary-hover: #cbd4ff;
+    --primary-foreground: #101a45;
+    --highlight: #ffe45c;
+    --highlight-foreground: #17203a;
+    --success: #7fdcaa;
+    --destructive: #ffb3ab;
+    --ring: #aebcff;
+  }
+}
+
+/* palette: high-contrast light */
+:root[data-contrast='high'] {
+  --background: #ffffff;
+  --card: #ffffff;
+  --foreground: #000000;
+  --muted-foreground: #1f2430;
+  --border: #000000;
+  --input: #000000;
+  --primary: #001a8c;
+  --primary-hover: #000000;
+  --primary-foreground: #ffffff;
+  --highlight: #ffe45c;
+  --highlight-foreground: #000000;
+  --success: #00472a;
+  --destructive: #7d0000;
+  --ring: #001a8c;
+}
+
+/* palette: high-contrast dark */
+@media (prefers-color-scheme: dark) {
+  :root[data-contrast='high'] {
+    --background: #000000;
+    --card: #000000;
+    --foreground: #ffffff;
+    --muted-foreground: #e6e9f2;
+    --border: #ffffff;
+    --input: #ffffff;
+    --primary: #c9d3ff;
+    --primary-hover: #ffffff;
+    --primary-foreground: #000000;
+    --highlight: #ffe45c;
+    --highlight-foreground: #000000;
+    --success: #a5f5c8;
+    --destructive: #ffc9c4;
+    --ring: #ffe45c;
+  }
+}

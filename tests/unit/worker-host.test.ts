@@ -196,4 +196,13 @@ describe('WorkerHost', () => {
     await vi.advanceTimersByTimeAsync(10_000);
     expect(processes).toHaveLength(1);
   });
+
+  it('restarts even when a status listener throws', async () => {
+    host.onStatus(() => {
+      throw new Error('window is gone');
+    });
+    latest().exit();
+    await vi.advanceTimersByTimeAsync(100);
+    expect(processes).toHaveLength(2);
+  });
 });

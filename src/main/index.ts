@@ -1,4 +1,4 @@
-import { app, BrowserWindow, ipcMain, Menu, nativeTheme } from 'electron';
+import { app, BrowserWindow, dialog, ipcMain, Menu, nativeTheme } from 'electron';
 import type { Appearance, IpcEvent, IpcEventPayload } from '@shared/ipc-contract';
 import { resolveUiLanguage } from '@shared/languages';
 import { registerAppScheme, serveApp } from './app-protocol';
@@ -14,26 +14,33 @@ import { SettingsService } from './services/settings-service';
 import { spawnWorker } from './services/spawn-worker';
 import { SystemService } from './services/system-service';
 import { WorkerHost } from './services/worker-host';
+import { runStartup } from './startup';
 import { createWindow, denyPermissions, focusWindow, lockDownWebContents } from './window';
 
-function tryOpenDatabase(environment: Environment): AlexDatabase | null {
+/** Opens the saved data. If that fails, the app still works, but keeps settings in memory only. */
+function openStorage(environment: Environment): {
+  database: AlexDatabase | null;
+  settings: SettingsService;
+} {
+  let database: AlexDatabase | null = null;
   try {
-    return openDatabase({
+    database = openDatabase({
       file: environment.databaseFile,
       migrationsFolder: environment.migrationsFolder,
     });
+    return { database, settings: new SettingsService(database) };
   } catch (error) {
     // The home screen tells the user. Only the code goes to the log.
     const code = error instanceof Error && 'code' in error ? String(error.code) : 'unknown';
     console.error(`Could not open the database (${code})`);
-    return null;
+    database?.close();
+    return { database: null, settings: new SettingsService(null) };
   }
 }
 
 async function start(environment: Environment): Promise<void> {
   const { devServerUrl } = environment;
-  const database = tryOpenDatabase(environment);
-  const settings = new SettingsService(database);
+  const { database, settings } = openStorage(environment);
   const system = new SystemService();
 
   const appearance = (): Appearance => ({
@@ -105,16 +112,18 @@ async function start(environment: Environment): Promise<void> {
   worker.start();
 
   let mainWindow: BrowserWindow | null = null;
-  const openWindow = () => {
+  const openWindow = async () => {
     if (mainWindow) return focusWindow(mainWindow);
-    mainWindow = createWindow(environment, appearance());
-    mainWindow.once('closed', () => {
+    const { window, loaded } = createWindow(environment, appearance());
+    mainWindow = window;
+    window.once('closed', () => {
       mainWindow = null;
     });
+    await loaded;
   };
-  openWindow();
-  app.on('second-instance', openWindow);
-  app.on('activate', openWindow);
+  const reopenWindow = () => void runStartup(openWindow, startupFailure);
+  app.on('second-instance', reopenWindow);
+  app.on('activate', reopenWindow);
 
   let stopped = false;
   app.on('will-quit', (event) => {
@@ -130,7 +139,22 @@ async function start(environment: Environment): Promise<void> {
   if (environment.testHooks) {
     Object.assign(globalThis, { alexTest: { worker, hostServices } });
   }
+  await openWindow();
 }
+
+const startupFailure = {
+  report: async () => {
+    const { t } = await createMainI18n(
+      resolveUiLanguage({
+        setting: null,
+        system: app.getPreferredSystemLanguages(),
+        available: availableLanguages,
+      }),
+    );
+    dialog.showErrorBox(t('menu:startupFailed.title'), t('menu:startupFailed.message'));
+  },
+  exit: (code: number) => app.exit(code),
+};
 
 app.setAppUserModelId('com.quanhex.alex');
 app.enableSandbox();
@@ -143,7 +167,7 @@ if (app.requestSingleInstanceLock()) {
     // On macOS, apps stay open until the user quits them.
     if (process.platform !== 'darwin') app.quit();
   });
-  void app.whenReady().then(() => start(environment));
+  void app.whenReady().then(() => runStartup(() => start(environment), startupFailure));
 } else {
   app.quit();
 }

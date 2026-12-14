@@ -1,12 +1,10 @@
 import { join } from 'node:path';
 import { app } from 'electron';
 import { PSEUDO_RTL, type UiLanguage } from '@shared/languages';
+import { TRACING_OFF } from './startup';
 
 /** Test switches do nothing in a packaged app. */
 const testSwitch = (name: string) => !app.isPackaged && process.env[name] === '1';
-
-/** LangChain must never send anything out, even if the user's system has tracing turned on. */
-const TRACING_OFF = { LANGCHAIN_TRACING_V2: 'false', LANGSMITH_TRACING: 'false' };
 
 export function readEnvironment() {
   Object.assign(process.env, TRACING_OFF);

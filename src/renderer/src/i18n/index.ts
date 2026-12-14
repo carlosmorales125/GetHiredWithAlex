@@ -38,8 +38,9 @@ export async function startI18n(language: UiLanguage): Promise<void> {
   await i18n.changeLanguage(language);
 }
 
-export async function setLanguage(language: UiLanguage): Promise<void> {
+/** Switches the language, unless `isCurrent` says a newer change arrived while the texts loaded. */
+export async function setLanguage(language: UiLanguage, isCurrent: () => boolean): Promise<void> {
   if (i18n.language === language) return;
   await loadLanguage(language);
-  await i18n.changeLanguage(language);
+  if (isCurrent()) await i18n.changeLanguage(language);
 }

@@ -7,9 +7,16 @@ Published by **Quanhex LLC** (Roswell, Georgia; https://www.quanhex.com; contact
 The full plan with milestones and acceptance criteria is in `docs/IMPLEMENTATION_PLAN.md`. Read it before starting a milestone.
 
 ## Status
-- Current milestone: M0 (scaffold)
-- Done: none
-- Notes: (update this section at the end of each milestone)
+- Current milestone: M1 (AI providers and settings), not started
+- Done: M0 (scaffold), checked on macOS arm64 only
+- Still open from M0: CI has never run (`.github/workflows/ci.yml` starts by hand only, to save Actions minutes), so Windows and Linux are untested; manual checks of Cmd+C/V, OS display scaling and multiple monitors
+- Notes:
+  - `better-sqlite3` is an alias for `better-sqlite3-multiple-ciphers` (see `pnpm-workspace.yaml`), ready for encryption in M5. It ships N-API binaries, so nothing is rebuilt for Electron. The override also covers `langgraph-checkpoint-sqlite`, which asks for v12: check that it works with v13 in M1.
+  - TypeScript stays on 6.0 (typescript-eslint) and ESLint on 9 (eslint-plugin-jsx-a11y) until those plugins support newer versions.
+  - Only languages with translation files are offered or auto-detected, so the app is English-only until M8. E2E tests use a right-to-left pseudo-locale (`ALEX_PSEUDO_RTL=1`, ignored in packaged apps).
+  - New color pairs go in `tests/unit/tokens.test.ts`. The theme follows `prefers-color-scheme`, which main sets through `nativeTheme`.
+  - Run `pnpm build` before `pnpm test:e2e`; the tests use the built app.
+  - Before documents are exported for real (M4): give each application its own folder, and refuse file names Windows reserves, such as `CON.pdf`.
 
 ## Commands
 - `pnpm install`: install dependencies

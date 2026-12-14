@@ -166,7 +166,13 @@ export class WorkerHost {
 
   private setState(state: WorkerStatus['state']): void {
     this.status = { ...this.status, state };
-    for (const listener of this.listeners) listener(this.status);
+    for (const listener of this.listeners) {
+      try {
+        listener(this.status);
+      } catch {
+        // A listener's problem must not stop the worker from being restarted.
+      }
+    }
   }
 
   private after(ms: number, run: () => void): void {

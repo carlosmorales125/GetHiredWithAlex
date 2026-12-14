@@ -27,7 +27,7 @@ export function AppearanceProvider({ children }: { children: ReactNode }) {
     let latest = window.api.initialAppearance;
     const update = async (next: Appearance) => {
       latest = next;
-      await setLanguage(next.language);
+      await setLanguage(next.language, () => latest === next);
       // A newer change may have arrived while the texts were loading.
       if (latest !== next) return;
       applyAppearance(next);

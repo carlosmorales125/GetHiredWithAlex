@@ -47,5 +47,9 @@
     "website": "Alex Website",
     "privacy": "Privacy",
     "report": "Report a Problem"
+  },
+  "startupFailed": {
+    "title": "Alex couldn't start",
+    "message": "Open Alex again. If this keeps happening, restart your computer or reinstall Alex. Your saved data stays on your computer."
   }
 }

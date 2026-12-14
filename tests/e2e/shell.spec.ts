@@ -1,5 +1,6 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import Database from 'better-sqlite3';
 import { expect, launchSecondCopy, resize, test } from './app';
 
 test('keeps the page away from Node and the outside', async ({ launch }) => {
@@ -107,8 +108,23 @@ test('restarts the worker after it is killed, and says so', async ({ launch }) =
 
   await notice.getByRole('button', { name: 'Dismiss' }).click();
   await expect(notice).toBeHidden();
+  // The button is gone, so focus must land somewhere useful.
+  await expect(page.getByRole('main')).toBeFocused();
   process.kill((await pid()).pid, 'SIGKILL');
   await expect(notice).toBeVisible({ timeout: 5_000 });
+
+  // A new window must not report restarts that happened before it opened.
+  const opened = app.waitForEvent('window');
+  await app.evaluate(({ app: electronApp, BrowserWindow }) => {
+    const old = BrowserWindow.getAllWindows()[0]!;
+    electronApp.removeAllListeners('window-all-closed');
+    electronApp.on('window-all-closed', () => {});
+    old.once('closed', () => setImmediate(() => electronApp.emit('activate')));
+    old.close();
+  });
+  const reopened = await opened;
+  await expect(reopened.getByText('Running', { exact: true })).toBeVisible();
+  await expect(reopened.getByTestId('restart-notice')).toBeHidden();
 });
 
 test('remembers settings and the window place', async ({ launch }) => {
@@ -185,6 +201,17 @@ test('keeps working when the database is damaged', async ({ launch, userData }) 
   await expect(page.getByText(/Can't be opened/)).toBeVisible();
   await page.evaluate(() => window.api.settings.set({ high_contrast: true }));
   await expect(page.locator('html')).toHaveAttribute('data-contrast', 'high');
+});
+
+test('keeps working when the settings table is missing', async ({ launch, userData }) => {
+  const first = await launch();
+  await first.app.close();
+  const database = new Database(join(userData, 'alex.db'));
+  database.exec('drop table settings');
+  database.close();
+
+  const { page } = await launch();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Alex needs attention');
 });
 
 test('exports tagged PDFs without touching the network', async ({ launch }) => {

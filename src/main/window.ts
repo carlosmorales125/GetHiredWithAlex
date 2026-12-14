@@ -32,7 +32,11 @@ export function denyPermissions(): void {
   session.defaultSession.setPermissionCheckHandler(() => false);
 }
 
-export function createWindow(environment: Environment, appearance: Appearance): BrowserWindow {
+/** Opens the main window. `loaded` rejects when the interface can't be loaded. */
+export function createWindow(
+  environment: Environment,
+  appearance: Appearance,
+): { window: BrowserWindow; loaded: Promise<void> } {
   const saved = readWindowState(environment.windowStateFile);
   const areas = [screen.getPrimaryDisplay(), ...screen.getAllDisplays()].map((d) => d.workArea);
 
@@ -62,8 +66,11 @@ export function createWindow(environment: Environment, appearance: Appearance): 
   nativeTheme.on('updated', repaint);
   window.once('closed', () => nativeTheme.off('updated', repaint));
 
-  void window.loadURL(environment.devServerUrl ?? APP_URL);
-  return window;
+  const loaded = window.loadURL(environment.devServerUrl ?? APP_URL).catch((error: unknown) => {
+    // Closing the window while it loads is not a failure.
+    if (!window.isDestroyed()) throw error;
+  });
+  return { window, loaded };
 }
 
 /** Shows the window if there is one, even when minimized. */

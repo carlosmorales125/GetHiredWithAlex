@@ -7,13 +7,23 @@ Published by **Quanhex LLC** (Roswell, Georgia; https://www.quanhex.com; contact
 The full plan with milestones and acceptance criteria is in `docs/IMPLEMENTATION_PLAN.md`. Read it before starting a milestone.
 
 ## Status
-- Current milestone: M1 (AI providers and settings), not started
+- Current milestone: M2 (base resume library), on branch `m2-resume-library`
+- Done: M1 (AI providers and settings)
+  - Built: OpenRouter sign-in and keys, model list with live prices, a model per task, Ollama, LM Studio and custom servers, the agent harness with checkpoints, and the Settings sections that have something to set. "Try Alex" in Settings runs the whole path; remove it when real resume writing exists.
+  - Still to check by hand: "Try Alex" with a free OpenRouter model, the real LM Studio app, VoiceOver and NVDA
 - Done: M0 (scaffold), checked on macOS arm64 only
 - Still open from M0: CI has never run (`.github/workflows/ci.yml` starts by hand only, to save Actions minutes), so Windows and Linux are untested; manual checks of Cmd+C/V, OS display scaling and multiple monitors
 - Notes:
-  - `better-sqlite3` is an alias for `better-sqlite3-multiple-ciphers` (see `pnpm-workspace.yaml`), ready for encryption in M5. It ships N-API binaries, so nothing is rebuilt for Electron. The override also covers `langgraph-checkpoint-sqlite`, which asks for v12: check that it works with v13 in M1.
+  - `better-sqlite3` is an alias for `better-sqlite3-multiple-ciphers` (see `pnpm-workspace.yaml`), ready for encryption in M5. It ships N-API binaries, so nothing is rebuilt for Electron. The override also covers `langgraph-checkpoint-sqlite`, which asks for v12 but works with v13, also in the packaged app.
   - TypeScript stays on 6.0 (typescript-eslint) and ESLint on 9 (eslint-plugin-jsx-a11y) until those plugins support newer versions.
   - Only languages with translation files are offered or auto-detected, so the app is English-only until M8. E2E tests use a right-to-left pseudo-locale (`ALEX_PSEUDO_RTL=1`, ignored in packaged apps).
+  - OpenRouter's `/credits` needs a management key, so a normal key can't read the account's credit balance. Settings shows what `/key` gives: spend, the key's own limit, and free requests left today.
+  - `legal/privacy.md` doesn't exist until M11. It must cover the OpenRouter sign-in, key check, model list and AI requests, servers the user sets up, and Ollama's model downloads and cloud models (rule 9).
+  - Model requests go through `fetchOnlyFrom` in `harness/models.ts`, which refuses any other server. LangChain's own token counter downloads a file, so `tokens.ts` replaces it. Keep both when upgrading LangChain.
+  - A local server's key is saved with its address and only sent there. That is why `settings:set` can't change `local_server`.
+  - Promise privacy ("Private mode") only for models with `runs: 'this_computer'`. Ollama can pass requests on to its cloud.
+  - `RUN_LIVE_TESTS=1 npx vitest run tests/live` runs the harness on a real Ollama model. E2E tests never use the real Ollama or OpenRouter.
+  - Use the native `<dialog>` (`components/confirm-dialog.tsx`), not Radix dialogs, which inject styles the CSP blocks.
   - New color pairs go in `tests/unit/tokens.test.ts`. The theme follows `prefers-color-scheme`, which main sets through `nativeTheme`.
   - Run `pnpm build` before `pnpm test:e2e`; the tests use the built app.
   - Before documents are exported for real (M4): give each application its own folder, and refuse file names Windows reserves, such as `CON.pdf`.

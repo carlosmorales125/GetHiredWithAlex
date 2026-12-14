@@ -1,0 +1,50 @@
+import { rmSync } from 'node:fs';
+import { SqliteSaver } from '@langchain/langgraph-checkpoint-sqlite';
+import Database from 'better-sqlite3';
+
+function open(file: string) {
+  const client = new Database(file);
+  try {
+    client.pragma('busy_timeout = 5000');
+    // Deleted runs hold personal documents, so their bytes are overwritten.
+    client.pragma('secure_delete = ON');
+    // The first thing that reads the file, so damage shows up here.
+    client.pragma('journal_mode = WAL');
+    return client;
+  } catch (error) {
+    client.close();
+    throw error;
+  }
+}
+
+/**
+ * Where unfinished runs are kept, so they survive a restart. It is a separate file from `alex.db`
+ * and only the harness worker opens it. A damaged file is deleted: losing unfinished runs is better
+ * than an app that can't do anything, and a copy would keep personal text nobody knows about.
+ */
+export function openCheckpoints(file: string) {
+  let client: Database.Database;
+  try {
+    client = open(file);
+  } catch (error) {
+    const code = (error as { code?: string }).code ?? '';
+    if (!/^SQLITE_(NOTADB|CORRUPT)/.test(code)) throw error;
+    for (const extra of ['', '-wal', '-shm']) rmSync(file + extra, { force: true });
+    client = open(file);
+  }
+  const saver = new SqliteSaver(client);
+  return {
+    saver,
+    /** Every run with saved progress. */
+    runIds(): string[] {
+      const hasTable = client
+        .prepare("select 1 from sqlite_master where name = 'checkpoints'")
+        .get();
+      if (!hasTable) return [];
+      const rows = client.prepare('select distinct thread_id as id from checkpoints').all();
+      return (rows as { id: string }[]).map(({ id }) => id);
+    },
+    close: () => void client.close(),
+  };
+}
+export type Checkpoints = ReturnType<typeof openCheckpoints>;

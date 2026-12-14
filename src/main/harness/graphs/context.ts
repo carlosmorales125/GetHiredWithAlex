@@ -1,0 +1,12 @@
+import type { RetryPolicy } from '@langchain/langgraph';
+import type { ModelTarget } from '@shared/harness';
+import type { Task } from '@shared/models';
+import type { Model } from '../models';
+
+/** What a graph gets besides its state. It is never saved. */
+export interface GraphContext {
+  /** Throws `no_model` when none is set up. `structured` overrides what is known about the model. */
+  modelFor: (task: Task, structured?: ModelTarget['structured']) => Model;
+  /** For nodes that call a model. */
+  retry: RetryPolicy;
+}

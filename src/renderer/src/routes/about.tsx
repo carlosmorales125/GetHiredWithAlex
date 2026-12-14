@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { Screen } from '@/components/screen';
-import { Button } from '@/components/ui/button';
+import { ExternalLink } from '@/components/external-link';
 
 export function About({ takeFocus }: { takeFocus: boolean }) {
   const { t } = useTranslation(['about', 'common']);
@@ -9,17 +9,7 @@ export function About({ takeFocus }: { takeFocus: boolean }) {
       <p className="mt-4 text-lg">{t('description')}</p>
       <p className="mt-6">{t('publisher')}</p>
       <p className="mt-2">
-        <Button variant="link" asChild>
-          <a
-            href="https://www.quanhex.com"
-            onClick={(event) => {
-              event.preventDefault();
-              void window.api.app.openLink('quanhex');
-            }}
-          >
-            {t('publisherLink')} <span className="sr-only">{t('opensInBrowser')}</span>
-          </a>
-        </Button>
+        <ExternalLink to="quanhex">{t('publisherLink')}</ExternalLink>
       </p>
       <h2 className="mt-10 text-xl font-bold">{t('fontsTitle')}</h2>
       <p className="mt-2">{t('fonts')}</p>

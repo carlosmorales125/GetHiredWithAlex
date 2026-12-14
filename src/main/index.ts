@@ -1,6 +1,8 @@
-import { app, BrowserWindow, dialog, ipcMain, Menu, nativeTheme } from 'electron';
+import { totalmem } from 'node:os';
+import { app, BrowserWindow, dialog, ipcMain, Menu, nativeTheme, net } from 'electron';
 import type { Appearance, IpcEvent, IpcEventPayload } from '@shared/ipc-contract';
 import { resolveUiLanguage } from '@shared/languages';
+import { DEFAULT_ADDRESSES } from '@shared/local-server';
 import { registerAppScheme, serveApp } from './app-protocol';
 import { openDatabase, type AlexDatabase } from './db';
 import { readEnvironment, type Environment } from './environment';
@@ -9,7 +11,16 @@ import { registerHandlers } from './ipc/handlers';
 import { createIpcRegistrar } from './ipc/register';
 import { buildMenuTemplate } from './menu';
 import { isAppUrl } from './security';
+import { callbackPage } from './services/callback-page';
+import { createCapabilityStore } from './services/capability-store';
+import { electronVault } from './services/electron-vault';
 import { exportPdf } from './services/export-service';
+import { LocalModels } from './services/local-models';
+import { ModelCatalog } from './services/model-catalog';
+import { ModelService } from './services/model-service';
+import { OpenRouterService } from './services/openrouter-service';
+import { RunService } from './services/run-service';
+import { SecretsService } from './services/secrets-service';
 import { SettingsService } from './services/settings-service';
 import { spawnWorker } from './services/spawn-worker';
 import { SystemService } from './services/system-service';
@@ -23,18 +34,21 @@ function openStorage(environment: Environment): {
   settings: SettingsService;
 } {
   let database: AlexDatabase | null = null;
+  const defaults = {
+    local_server: { kind: 'ollama' as const, address: environment.ollamaUrl },
+  };
   try {
     database = openDatabase({
       file: environment.databaseFile,
       migrationsFolder: environment.migrationsFolder,
     });
-    return { database, settings: new SettingsService(database) };
+    return { database, settings: new SettingsService(database, defaults) };
   } catch (error) {
     // The home screen tells the user. Only the code goes to the log.
     const code = error instanceof Error && 'code' in error ? String(error.code) : 'unknown';
     console.error(`Could not open the database (${code})`);
     database?.close();
-    return { database: null, settings: new SettingsService(null) };
+    return { database: null, settings: new SettingsService(null, defaults) };
   }
 }
 
@@ -42,6 +56,7 @@ async function start(environment: Environment): Promise<void> {
   const { devServerUrl } = environment;
   const { database, settings } = openStorage(environment);
   const system = new SystemService();
+  const secrets = await SecretsService.open(environment.secretsFile, electronVault);
 
   const appearance = (): Appearance => ({
     settings: settings.get(),
@@ -64,8 +79,12 @@ async function start(environment: Environment): Promise<void> {
   const worker = new WorkerHost({
     spawn: () => spawnWorker(environment.workerFile, environment.workerEnv),
     handlers: hostServices,
-    // Filled in by SecretsService in milestone M1.
-    secrets: () => ({ openRouterKey: null, databaseKey: null }),
+    // The database is encrypted from milestone M5 on.
+    secrets: () => ({
+      openRouterKey: secrets.openRouterKey,
+      localServerKey: secrets.localServerKey,
+      databaseKey: null,
+    }),
   });
 
   const send = <E extends IpcEvent>(event: E, payload: IpcEventPayload<E>) => {
@@ -74,10 +93,48 @@ async function start(environment: Environment): Promise<void> {
   worker.onStatus((status) => {
     // A crashed worker can't release this itself.
     if (status.state !== 'running') system.keepAwake(false);
+    if (status.state === 'running') void runs.workerStarted();
+    else runs.workerStopped();
     send('worker:statusChanged', status);
   });
 
   const i18n = await createMainI18n(appearance().language);
+  const openRouter = new OpenRouterService({
+    baseUrl: environment.openRouterUrl,
+    fetch: (url, init) => net.fetch(url, init),
+    secrets,
+    openBrowser: (url) => system.openExternal(url),
+    callbackPage: (outcome) =>
+      callbackPage(outcome, i18n.getFixedT(null, 'callback'), appearance().language),
+    onChange: () => {
+      worker.refreshSecrets();
+      send('openrouter:changed', openRouter.status());
+    },
+  });
+  const fetchFromMain = (url: string, init: RequestInit) => net.fetch(url, init);
+  const capabilities = createCapabilityStore(database);
+  const local = new LocalModels({
+    fetch: fetchFromMain,
+    totalMemory: totalmem(),
+    tested: (server, model) => capabilities.read(server, model),
+    defaults: { ollama: environment.ollamaUrl, lmstudio: DEFAULT_ADDRESSES.lmstudio },
+  });
+  const models = new ModelService({
+    openRouterUrl: environment.openRouterUrl,
+    settings,
+    isConnected: () => openRouter.status().connected,
+    catalog: new ModelCatalog({ baseUrl: environment.openRouterUrl, fetch: fetchFromMain }),
+    local,
+    secrets,
+    onSecretsChange: () => worker.refreshSecrets(),
+  });
+  const runs: RunService = new RunService({
+    database,
+    targets: () => models.targets(),
+    call: (method, input, options) => worker.call(method, input, options),
+    onChange: () => send('harness:changed', runs.list()),
+  });
+  worker.onHarnessEvent((event) => runs.hear(event));
   const applyAppearance = async () => {
     const { settings: current, language } = appearance();
     nativeTheme.themeSource = current.theme;
@@ -102,16 +159,32 @@ async function start(environment: Environment): Promise<void> {
   });
   await applyAppearance();
 
+  let mainWindow: BrowserWindow | null = null;
   const handle = createIpcRegistrar(ipcMain, (event) =>
     isAppUrl(event.senderFrame?.url ?? '', devServerUrl),
   );
-  registerHandlers(handle, { databaseOk: database !== null, settings, system, worker, appearance });
+  registerHandlers(handle, {
+    databaseOk: database !== null,
+    settings,
+    system,
+    worker,
+    openRouter,
+    models,
+    local,
+    capabilities,
+    runs,
+    onDownloadProgress: (progress) => send('models:downloadProgress', progress),
+    appearance,
+    focusApp: () => {
+      app.focus({ steal: true });
+      if (mainWindow) focusWindow(mainWindow);
+    },
+  });
 
   serveApp(environment.rendererFolder);
   denyPermissions();
   worker.start();
 
-  let mainWindow: BrowserWindow | null = null;
   const openWindow = async () => {
     if (mainWindow) return focusWindow(mainWindow);
     const { window, loaded } = createWindow(environment, appearance());

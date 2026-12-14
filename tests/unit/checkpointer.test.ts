@@ -1,0 +1,65 @@
+import { mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { Command, END, interrupt, START, StateGraph, StateSchema } from '@langchain/langgraph';
+import { afterEach, beforeEach, expect, test } from 'vitest';
+import { z } from 'zod';
+import { openCheckpoints } from '../../src/main/harness/checkpointer';
+
+let folder: string;
+beforeEach(() => {
+  folder = mkdtempSync(join(tmpdir(), 'alex checkpoints '));
+});
+afterEach(() => rmSync(folder, { recursive: true, force: true }));
+
+/** One node with a side effect, then a question. */
+function graphOn(checkpoints: ReturnType<typeof openCheckpoints>, calls: string[]) {
+  const State = new StateSchema({ draft: z.string(), kept: z.boolean().nullable() });
+  return new StateGraph(State)
+    .addNode('write', () => {
+      calls.push('write');
+      return { draft: 'Señor “Ωmega” 你好' };
+    })
+    .addNode('ask', () => ({ kept: interrupt<string, boolean>('keep?') }))
+    .addEdge(START, 'write')
+    .addEdge('write', 'ask')
+    .addEdge('ask', END)
+    .compile({ checkpointer: checkpoints.saver });
+}
+
+test('a paused run continues from a reopened file without repeating finished work', async () => {
+  const file = join(folder, 'checkpoints.db');
+  const config = { configurable: { thread_id: 'run-1' } };
+  const calls: string[] = [];
+
+  const before = openCheckpoints(file);
+  await graphOn(before, calls).invoke({ draft: '', kept: null }, config);
+  before.close();
+
+  const after = openCheckpoints(file);
+  const result = await graphOn(after, calls).invoke(new Command({ resume: true }), config);
+  after.close();
+
+  expect(result).toMatchObject({ draft: 'Señor “Ωmega” 你好', kept: true });
+  expect(calls).toEqual(['write']);
+});
+
+test('deleting a run removes all of its data', async () => {
+  const checkpoints = openCheckpoints(join(folder, 'checkpoints.db'));
+  const config = { configurable: { thread_id: 'run-1' } };
+  await graphOn(checkpoints, []).invoke({ draft: '', kept: null }, config);
+  expect(await checkpoints.saver.getTuple(config)).toBeDefined();
+
+  await checkpoints.saver.deleteThread('run-1');
+  expect(await checkpoints.saver.getTuple(config)).toBeUndefined();
+  checkpoints.close();
+});
+
+test('a damaged file is replaced, so the harness can still start', () => {
+  const file = join(folder, 'checkpoints.db');
+  writeFileSync(file, 'this is not a database, not even close '.repeat(40));
+  openCheckpoints(file).close();
+  // It may hold personal text that nobody could find and delete later.
+  expect(readdirSync(folder)).toEqual(['checkpoints.db']);
+  openCheckpoints(file).close();
+});

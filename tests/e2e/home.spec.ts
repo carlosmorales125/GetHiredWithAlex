@@ -17,7 +17,7 @@ const layoutProblems = (page: Page) =>
     while (walker.nextNode()) {
       const element = walker.currentNode.parentElement!;
       const text = walker.currentNode.textContent!.trim();
-      if (!text || element.closest('.sr-only')) continue;
+      if (!text || element.closest('.sr-only') || !element.checkVisibility()) continue;
       const range = document.createRange();
       range.selectNodeContents(walker.currentNode);
       const rect = range.getBoundingClientRect();
@@ -77,8 +77,9 @@ for (const theme of ['light', 'dark'] as const) {
       expect(name.x < nav.x).toBe(direction === 'ltr');
       expect(label.x < value.x).toBe(direction === 'ltr');
 
-      for (const screen of ['home', 'about']) {
-        if (screen === 'about') await page.locator('nav button').nth(1).click();
+      for (const [index, screen] of ['home', 'settings', 'about'].entries()) {
+        await page.locator('nav button').nth(index).click();
+        await expect(page.locator('nav button').nth(index)).toHaveAttribute('aria-current', 'page');
         // Electron can't open the blank page axe uses by default.
         const { violations } = await new AxeBuilder({ page }).setLegacyMode().analyze();
         expect(violations).toEqual([]);
@@ -115,8 +116,13 @@ for (const [scale, width, height] of [
       await expect
         .poll(() => page.evaluate(() => getComputedStyle(document.documentElement).fontSize))
         .toBe(`${(16 * scale) / 100}px`);
-      for (const index of [0, 1]) {
+      for (const index of [0, 1, 2]) {
         await page.locator('nav button').nth(index).click();
+        expect(await layoutProblems(page)).toEqual([]);
+        // Again with every collapsed part open.
+        await page.evaluate(() => {
+          for (const details of document.querySelectorAll('details')) details.open = true;
+        });
         expect(await layoutProblems(page)).toEqual([]);
         await page.screenshot({
           path: info.outputPath(`${index}-${Object.keys(extra).length}.png`),

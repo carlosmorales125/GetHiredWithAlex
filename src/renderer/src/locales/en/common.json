@@ -5,11 +5,13 @@
   "nav": {
     "label": "Main",
     "home": "Home",
+    "settings": "Settings",
     "about": "About"
   },
   "restarted": {
     "message": "Alex restarted after a problem. Your work is saved.",
     "dismiss": "Dismiss"
   },
+  "opensInBrowser": "(opens in your browser)",
   "loadError": "Alex couldn't load this information. Close Alex and open it again."
 }

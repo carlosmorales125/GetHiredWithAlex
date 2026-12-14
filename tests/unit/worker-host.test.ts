@@ -48,6 +48,13 @@ class FakeProcess implements WorkerProcess {
             queueMicrotask(() => this.exit());
           },
           'test:busy': () => {},
+          'harness:start': () => {},
+          'harness:answer': () => {},
+          'harness:resume': () => {},
+          'harness:cancel': () => {},
+          'harness:question': () => ({ question: null }),
+          'harness:remove': () => {},
+          'harness:prune': () => {},
         },
       },
     );
@@ -89,7 +96,7 @@ beforeEach(async () => {
       'power:keepAwake': () => {},
       'external:open': () => {},
     },
-    secrets: () => ({ openRouterKey: 'k', databaseKey: null }),
+    secrets: () => ({ openRouterKey: 'k', localServerKey: null, databaseKey: null }),
     backoffMs: [100, 1000],
     healthIntervalMs: 5_000,
     healthTimeoutMs: 30_000,
@@ -107,7 +114,9 @@ afterEach(() => {
 describe('WorkerHost', () => {
   it('runs once the worker is ready and has its secrets', () => {
     expect(host.status).toEqual({ state: 'running', restarts: 0 });
-    expect(latest().secrets).toEqual([{ openRouterKey: 'k', databaseKey: null }]);
+    expect(latest().secrets).toEqual([
+      { openRouterKey: 'k', localServerKey: null, databaseKey: null },
+    ]);
   });
 
   it('never puts secrets in the status it reports', () => {
@@ -204,5 +213,16 @@ describe('WorkerHost', () => {
     latest().exit();
     await vi.advanceTimersByTimeAsync(100);
     expect(processes).toHaveLength(2);
+  });
+
+  it('hands over the secrets again when they change', async () => {
+    host.refreshSecrets();
+    await vi.advanceTimersByTimeAsync(0);
+    expect(latest().secrets).toHaveLength(2);
+  });
+
+  it('waits for the next start to hand over secrets that change while it is down', () => {
+    latest().exit();
+    expect(() => host.refreshSecrets()).not.toThrow();
   });
 });

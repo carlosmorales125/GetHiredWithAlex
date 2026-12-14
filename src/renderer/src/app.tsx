@@ -1,12 +1,18 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { RestartNotice } from '@/components/restart-notice';
-import { useWorkerStatusUpdates } from '@/lib/queries';
+import {
+  useModelUpdates,
+  useOpenRouterUpdates,
+  useRunUpdates,
+  useWorkerStatusUpdates,
+} from '@/lib/queries';
 import { cn } from '@/lib/utils';
 import { About } from '@/routes/about';
 import { Home } from '@/routes/home';
+import { Settings } from '@/routes/settings';
 
-const SCREENS = { home: Home, about: About };
+const SCREENS = { home: Home, settings: Settings, about: About };
 type ScreenName = keyof typeof SCREENS;
 
 export function App() {
@@ -16,10 +22,14 @@ export function App() {
     navigated: false,
   });
   useWorkerStatusUpdates();
+  useOpenRouterUpdates();
+  useModelUpdates();
+  useRunUpdates();
 
   const Current = SCREENS[place.screen];
   const links: [ScreenName, string][] = [
     ['home', t('nav.home')],
+    ['settings', t('nav.settings')],
     ['about', t('nav.about')],
   ];
 

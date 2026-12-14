@@ -33,6 +33,19 @@ export function openCheckpoints(file: string) {
     for (const extra of ['-wal', '-shm']) rmSync(file + extra, { force: true });
     client = open(file);
   }
-  return { saver: new SqliteSaver(client), close: () => void client.close() };
+  const saver = new SqliteSaver(client);
+  return {
+    saver,
+    /** Every run with saved progress. */
+    runIds(): string[] {
+      const hasTable = client
+        .prepare("select 1 from sqlite_master where name = 'checkpoints'")
+        .get();
+      if (!hasTable) return [];
+      const rows = client.prepare('select distinct thread_id as id from checkpoints').all();
+      return (rows as { id: string }[]).map(({ id }) => id);
+    },
+    close: () => void client.close(),
+  };
 }
 export type Checkpoints = ReturnType<typeof openCheckpoints>;

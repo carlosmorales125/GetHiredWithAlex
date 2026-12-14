@@ -1,5 +1,11 @@
 {
   "title": "Settings",
+  "contents": "On this page",
+  "saveError": "This change couldn't be saved. Try again.",
+  "providers": {
+    "title": "AI providers",
+    "description": "Alex needs an AI model to write. Use OpenRouter over the internet, a model on your own computer, or both."
+  },
   "openRouter": {
     "title": "OpenRouter",
     "description": "OpenRouter lets Alex use AI models from many companies, including free ones. You need an OpenRouter account, which is free to create.",
@@ -23,7 +29,8 @@
     "privacyLink": "Check your OpenRouter privacy settings",
     "weakProtection": "This computer has no keyring, so Alex can't protect a saved key well. Alex will forget the key when you close it, unless you choose to save it.",
     "noProtection": "This computer can't encrypt the key, so Alex will forget it when you close it.",
-    "rememberWeak": "Save the key anyway"
+    "rememberWeak": "Save the key anyway",
+    "use": "Use OpenRouter"
   },
   "paste": {
     "open": "Paste an API key instead",
@@ -51,5 +58,176 @@
     "cancelled": "The sign-in was cancelled.",
     "browser": "Alex couldn't open your browser. You can paste an API key instead.",
     "unknown": "Something went wrong, and the key wasn't changed. Try again."
+  },
+  "local": {
+    "title": "Models on your computer",
+    "description": "A free program such as Ollama or LM Studio can run AI models on your own computer. Nothing you write leaves it, and there is no cost per use. It works best on a computer with 16 GB of memory or more.",
+    "use": "Use models on my computer",
+    "found": "{server} is running on this computer.",
+    "useFound": "Use {server}",
+    "server": "Program",
+    "kind": {
+      "ollama": "Ollama",
+      "lmstudio": "LM Studio",
+      "custom": "Another program"
+    },
+    "customHint": "Any program with an OpenAI-compatible address works, such as llama.cpp, Jan or LocalAI.",
+    "address": "Address",
+    "key": "API key (only if the program asks for one)",
+    "keepKey": "A key is saved. Leave this empty to keep it.",
+    "save": "Connect",
+    "addressProblem": {
+      "invalid": "This isn't a web address Alex can use. It should look like {example}.",
+      "needs_https": "Alex sends your resume to this address, so it must start with https:// because it is outside your local network."
+    },
+    "networkWarning": "This is another computer on your network. Your resume and the job description will be sent to it.",
+    "internetWarning": "This address is on the internet. Your resume and the job description will be sent to whoever runs it.",
+    "checking": "Looking for models",
+    "state": {
+      "running": "{count, plural, =0 {Connected, but no models are installed yet} one {Connected, with # model} other {Connected, with # models}}",
+      "not_running": "Nothing answers at this address. Open {server}, then check again.",
+      "needs_key": "This program asks for an API key. Enter it above.",
+      "not_recognized": "Something answers at this address, but it isn't {server}."
+    },
+    "checkAgain": "Check again",
+    "models": "Installed models",
+    "test": "Test",
+    "testing": "Testing",
+    "testDone": "{model} was tested.",
+    "testFailed": "{model} couldn't be tested. Check that the program is running and Alex isn't busy.",
+    "downloads": "Download a model",
+    "downloadsHint": "These models fit this computer. Larger ones usually write better and run slower.",
+    "download": "Download {model}",
+    "downloadSize": "{size} download",
+    "downloadTitle": "Download {model}?",
+    "downloadMessage": "Ollama will download {size} from ollama.com. This can take a while and uses that much space on your disk.",
+    "downloadConfirm": "Download",
+    "downloadCancel": "Not now",
+    "downloading": "Downloading {model}",
+    "stopDownload": "Stop download",
+    "downloadDone": "{model} is ready to use.",
+    "downloadFailed": "{model} couldn't be downloaded. Check your internet connection and free disk space, then try again.",
+    "context": "How much text Alex can read at once",
+    "contextHint": "More text needs more memory and runs slower. If a model is very slow, choose less.",
+    "words": "About {words} words"
+  },
+  "models": {
+    "title": "AI models",
+    "description": "Choose which model does each task.",
+    "private": "Private mode: everything Alex writes stays on your computer.",
+    "task": {
+      "resume": "Writing resumes",
+      "cover_letter": "Writing cover letters",
+      "apply": "Filling in applications"
+    },
+    "automatic": "Chosen by Alex",
+    "none": "No model yet. Connect OpenRouter or use a model on your computer.",
+    "noneAble": "None of your models can do this task. Choose or download another one.",
+    "local": "On your computer, free and private",
+    "free": "OpenRouter, free",
+    "cost": "OpenRouter, about {cost} each time",
+    "costRange": "OpenRouter, {cost} to {highest} each time, depending on the hour",
+    "unlisted": "This model isn't in the current list.",
+    "change": "Change",
+    "changeLabel": "Change the model for: {task}",
+    "cheaper": "{model} can do this for about {cost}.",
+    "cheaperUse": "Use it",
+    "reset": "Let Alex choose free models",
+    "resetDone": "Alex now chooses free models for every task.",
+    "estimate": "Costs are estimates from today's OpenRouter prices and a typical use.",
+    "limits": "OpenRouter lets you send {limit} requests to free models per day, and you have {remaining} left today. A resume and cover letter need a few. Filling in one application can need 30 to 80.",
+    "old": "OpenRouter can't be reached, so prices may be out of date.",
+    "unavailable": "The list of OpenRouter models couldn't be loaded. Check your internet connection.",
+    "problem": {
+      "no_tools": "Can't fill in applications",
+      "small_context": "Can't read enough text at once for this task",
+      "too_big": "Probably too large for this computer's memory",
+      "untested": "Not tested yet",
+      "unknown_context": "Make sure it can read at least {words} words at once"
+    }
+  },
+  "picker": {
+    "title": "Choose a model",
+    "search": "Search models",
+    "use": "Use this model",
+    "cancel": "Cancel",
+    "results": "{count, plural, =0 {No models match} one {# model} other {# models}}",
+    "limited": "Showing the first {shown} of {count}. Search to find others.",
+    "legend": "Models"
+  },
+  "try": {
+    "title": "Try Alex",
+    "description": "Check that your model works. Alex writes one sentence for the job you're looking for, then asks what you think.",
+    "job": "Job you're looking for",
+    "placeholder": "For example, nurse",
+    "start": "Try it",
+    "working": "Alex is writing. The first time can take a minute or two with a model on your computer.",
+    "stop": "Stop",
+    "question": "Alex wrote this. What would you like to do?",
+    "keep": "Keep it",
+    "another": "Write another",
+    "stopped": "This was interrupted before Alex finished.",
+    "continue": "Continue",
+    "discard": "Start over",
+    "done": "Your model works.",
+    "busy": "Alex is busy with something else. Try again in a moment."
+  },
+  "runError": {
+    "no_model": "No model is set up for this task. Connect OpenRouter or use a model on your computer.",
+    "bad_key": "The AI provider didn't accept your key. Check it under AI providers.",
+    "no_credits": "Your OpenRouter account has no credits for this model. Add credits on OpenRouter, or choose a free model.",
+    "rate_limited": "This model is getting too many requests right now. Wait a minute and continue, or choose another model.",
+    "daily_limit": "You've used all of today's free requests on OpenRouter. They come back tomorrow. You can also choose a paid model, or one on your computer.",
+    "data_policy": "Your OpenRouter privacy settings don't allow this model. Choose another model, or change the settings on OpenRouter.",
+    "prompt_too_long": "The text is too long for this model. Choose a model that can read more at once.",
+    "model_missing": "This model is no longer available. Choose another one.",
+    "offline": "Alex couldn't reach OpenRouter. Check your internet connection and continue.",
+    "local_offline": "The program that runs your models doesn't answer. Open it, then continue.",
+    "service": "The AI provider has a problem right now. Try again in a few minutes, or choose another model.",
+    "timeout": "The model took too long to answer. Continue to try again, or choose a faster model.",
+    "bad_answer": "The model's answer couldn't be used. Continue to try again, or choose another model.",
+    "unknown": "Something went wrong. Continue to try again."
+  },
+  "agent": {
+    "title": "Browser agent",
+    "description": "Alex can fill in job applications in a browser for you. You always check the form and submit it yourself. This uses many more AI requests than writing does.",
+    "label": "When an application is ready",
+    "ask": "Ask me each time",
+    "always": "Always fill it in for me",
+    "off": "Never. I'll apply myself"
+  },
+  "appearance": {
+    "title": "Appearance",
+    "theme": "Colors",
+    "themeOption": {
+      "system": "Same as this computer",
+      "light": "Light",
+      "dark": "Dark"
+    },
+    "highContrast": "High contrast",
+    "fontScale": "Text size",
+    "smaller": "Smaller text",
+    "larger": "Larger text",
+    "preview": "This is how your text will look.",
+    "font": "Font",
+    "fontOption": {
+      "hyperlegible": "Atkinson Hyperlegible, made to be easy to read",
+      "system": "This computer's font"
+    },
+    "spacing": "Space between lines",
+    "spacingOption": {
+      "normal": "Normal",
+      "relaxed": "Relaxed",
+      "loose": "Loose"
+    },
+    "reduceMotion": "Reduce motion"
+  },
+  "language": {
+    "title": "Language",
+    "interface": "Language of the app",
+    "system": "Same as this computer",
+    "document": "Language of your documents",
+    "posting": "Same as the job posting",
+    "documentHint": "You can change this for each application."
   }
 }

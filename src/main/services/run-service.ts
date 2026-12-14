@@ -135,6 +135,12 @@ export class RunService {
 
   /** Finds out which of the stopped runs are waiting for an answer. */
   async workerStarted(): Promise<void> {
+    // Progress can be left behind when a delete didn't reach the worker, and it holds personal text.
+    // Without the database it isn't known which runs still matter.
+    if (this.options.database) {
+      const keep = [...this.views.keys(), ...this.waiting.keys()];
+      await this.options.call('harness:prune', { keep }).catch(() => {});
+    }
     for (const view of this.list().filter(({ status }) => status === 'stopped')) {
       const reply = await this.options
         .call('harness:question', { runId: view.id, graph: view.graph })

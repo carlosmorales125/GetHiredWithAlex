@@ -1,3 +1,4 @@
+import { keyFor } from '@shared/worker-protocol';
 import type { ModelTarget, Targets } from '@shared/harness';
 import { checkAddress, type LocalServer } from '@shared/local-server';
 import {
@@ -30,7 +31,7 @@ export class ModelService {
 
   async overview(): Promise<ModelOverview> {
     const settings = this.options.settings.get();
-    const key = this.options.secrets.localServerKey;
+    const key = keyFor(settings.local_server.address, this.options.secrets.localServerKey);
     const [cloud, local] = await Promise.all([
       settings.use_openrouter ? this.options.catalog.list() : { state: 'off' as const, models: [] },
       settings.use_local
@@ -103,7 +104,8 @@ export class ModelService {
     if (!checked.ok) return checked.reason;
     const before = this.options.settings.get().local_server;
     if (input.key !== undefined || before.address !== checked.url) {
-      await this.options.secrets.setLocalServerKey(input.key?.trim() || null);
+      const key = input.key?.trim();
+      await this.options.secrets.setLocalServerKey(key ? { address: checked.url, key } : null);
       this.options.onSecretsChange();
     }
     this.options.settings.update({

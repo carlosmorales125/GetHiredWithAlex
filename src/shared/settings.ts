@@ -46,6 +46,12 @@ export type SettingKey = keyof Settings;
 
 export const settingsPatchSchema = settingsSchema.partial();
 
+/**
+ * What the interface may change directly. The local server has its own channel, which checks the
+ * address and drops the key that belongs to the old one.
+ */
+export const interfacePatchSchema = settingsSchema.omit({ local_server: true }).partial();
+
 export const DEFAULT_SETTINGS: Settings = {
   ui_language: null,
   theme: 'system',

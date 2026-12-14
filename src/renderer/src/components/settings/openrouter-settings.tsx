@@ -1,15 +1,16 @@
 import { useMutation } from '@tanstack/react-query';
-import { CircleCheck, TriangleAlert } from 'lucide-react';
-import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
+import { CircleCheck } from 'lucide-react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { createFormatters } from '@shared/format';
 import type { OpenRouterResult, OpenRouterStatus } from '@shared/openrouter';
 import { ConfirmButton } from '@/components/confirm-dialog';
 import { ExternalLink } from '@/components/external-link';
+import { ProblemText, Toggle } from '@/components/settings/fields';
 import { Button } from '@/components/ui/button';
 import { useAnnounce } from '@/lib/announcer';
 import { useAppearance } from '@/lib/appearance';
-import { useOpenRouterStatus } from '@/lib/queries';
+import { useOpenRouterStatus, useSaveSettings } from '@/lib/queries';
 
 type Problem = Extract<OpenRouterResult, { ok: false }>['reason'] | 'unknown';
 
@@ -32,15 +33,6 @@ const PROBLEMS: readonly string[] = [
 
 const problemOf = (error: Error | null): Problem | null =>
   error && (PROBLEMS.includes(error.message) ? (error.message as Problem) : 'unknown');
-
-function ProblemText({ id, children }: { id?: string; children: ReactNode }) {
-  return (
-    <p id={id} className="flex items-start gap-2">
-      <TriangleAlert aria-hidden className="mt-1 size-4 shrink-0 text-destructive" />
-      <span>{children}</span>
-    </p>
-  );
-}
 
 function PasteKey({ replace, remember }: { replace: boolean; remember: boolean }) {
   const { t } = useTranslation('settings');
@@ -156,7 +148,10 @@ export function OpenRouterSettings() {
   const announce = useAnnounce();
   const heading = useRef<HTMLHeadingElement>(null);
   const query = useOpenRouterStatus();
-  const status = query.data;
+  const { settings } = useAppearance();
+  const save = useSaveSettings();
+  // Turned off, the key stays saved but nothing here is needed.
+  const status = settings.use_openrouter ? query.data : undefined;
   const connected = status?.connected ?? false;
   const [saveWeakly, setSaveWeakly] = useState(false);
   const remember = status?.protection !== 'weak' || saveWeakly;
@@ -201,11 +196,16 @@ export function OpenRouterSettings() {
   const problem = problemOf(active.error ?? remove.error);
 
   return (
-    <section aria-labelledby="openrouter" className="mt-8">
-      <h2 id="openrouter" ref={heading} tabIndex={-1} className="text-xl font-bold outline-none">
+    <section aria-labelledby="openrouter" className="mt-6">
+      <h3 id="openrouter" ref={heading} tabIndex={-1} className="text-lg font-bold outline-none">
         {t('openRouter.title')}
-      </h2>
+      </h3>
       <p className="mt-2">{t('openRouter.description')}</p>
+      <Toggle
+        label={t('openRouter.use')}
+        checked={settings.use_openrouter}
+        onChange={(use_openrouter) => save.mutate({ use_openrouter })}
+      />
 
       {query.isError && (
         <div className="mt-4">
@@ -282,11 +282,15 @@ export function OpenRouterSettings() {
 
       {status && <PasteKey replace={connected} remember={remember} />}
 
-      <p className="mt-8">{t('openRouter.privacy')}</p>
-      <p className="mt-2 flex flex-wrap gap-x-6 gap-y-1">
-        <ExternalLink to="openRouterPrivacy">{t('openRouter.privacyLink')}</ExternalLink>
-        <ExternalLink to="openRouterKeys">{t('openRouter.manage')}</ExternalLink>
-      </p>
+      {status && (
+        <>
+          <p className="mt-8">{t('openRouter.privacy')}</p>
+          <p className="mt-2 flex flex-wrap gap-x-6 gap-y-1">
+            <ExternalLink to="openRouterPrivacy">{t('openRouter.privacyLink')}</ExternalLink>
+            <ExternalLink to="openRouterKeys">{t('openRouter.manage')}</ExternalLink>
+          </p>
+        </>
+      )}
     </section>
   );
 }

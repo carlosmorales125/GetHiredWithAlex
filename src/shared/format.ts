@@ -6,6 +6,11 @@ export function createFormatters(language: UiLanguage) {
   const number = new Intl.NumberFormat(locale);
   const percent = new Intl.NumberFormat(locale, { style: 'percent' });
   const list = new Intl.ListFormat(locale, { type: 'conjunction' });
+  const size = new Intl.NumberFormat(locale, {
+    style: 'unit',
+    unit: 'gigabyte',
+    maximumFractionDigits: 1,
+  });
   const date = new Intl.DateTimeFormat(locale, { dateStyle: 'medium' });
 
   return {
@@ -20,6 +25,8 @@ export function createFormatters(language: UiLanguage) {
         minimumFractionDigits: 2,
         maximumFractionDigits: 4,
       }).format(value),
+    /** For downloads and disk space. */
+    gigabytes: (bytes: number) => size.format(bytes / 1e9),
     list: (items: readonly string[]) => list.format(items),
     date: (value: Date) => date.format(value),
   };

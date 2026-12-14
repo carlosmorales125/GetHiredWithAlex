@@ -7,6 +7,8 @@ import { Button } from '@/components/ui/button';
  */
 export function ConfirmButton(props: {
   children: ReactNode;
+  /** `danger` when something is lost. */
+  tone?: 'danger' | 'normal';
   title: string;
   message: string;
   confirmLabel: string;
@@ -37,7 +39,7 @@ export function ConfirmButton(props: {
             {props.cancelLabel}
           </Button>
           <Button
-            variant="destructive"
+            variant={props.tone === 'normal' ? 'default' : 'destructive'}
             onClick={() => {
               dialog.current?.close();
               props.onConfirm();

@@ -1,10 +1,20 @@
 import { z } from 'zod';
 import { graphNameSchema, harnessEvents, runIdSchema, targetsSchema } from './harness';
 
+/** A key for a server the user set up. It must reach only the address it was entered for. */
+export const localServerKeySchema = z.object({ address: z.url(), key: z.string().min(1) });
+export type LocalServerKey = z.infer<typeof localServerKeySchema>;
+
+/** The key, if it was entered for the server at `address`. */
+export function keyFor(address: string, saved: LocalServerKey | null | undefined): string | null {
+  if (!saved) return null;
+  return URL.parse(saved.address)?.origin === URL.parse(address)?.origin ? saved.key : null;
+}
+
 /** Held in memory only. Never log these or send them to the renderer. */
 export const secretsSchema = z.object({
   openRouterKey: z.string().nullable(),
-  localServerKey: z.string().nullable(),
+  localServerKey: localServerKeySchema.nullable(),
   databaseKey: z.string().nullable(),
 });
 export type Secrets = z.infer<typeof secretsSchema>;
@@ -21,6 +31,8 @@ export const harnessMethods = {
   /** What a paused run is asking, or null. */
   'harness:question': { input: run, output: z.object({ question: z.unknown() }) },
   'harness:remove': { input: run.pick({ runId: true }), output: z.void() },
+  /** Deletes the progress of every run that isn't listed. */
+  'harness:prune': { input: z.object({ keep: z.array(runIdSchema) }), output: z.void() },
 };
 
 /** What main can ask the harness worker. */

@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { DEFAULT_SETTINGS, settingsPatchSchema, stepFontScale } from '@shared/settings';
+import {
+  DEFAULT_SETTINGS,
+  interfacePatchSchema,
+  settingsPatchSchema,
+  stepFontScale,
+} from '@shared/settings';
 
 describe('settings', () => {
   it('follows the system by default', () => {
@@ -30,6 +35,13 @@ describe('settings', () => {
       use_local: false,
       browser_agent: 'ask',
     });
+  });
+
+  it('does not let the interface change the local server without the address check', () => {
+    const local_server = { kind: 'custom', address: 'https://ai.example.com/v1' };
+    expect(settingsPatchSchema.safeParse({ local_server }).success).toBe(true);
+    expect(interfacePatchSchema.safeParse({ local_server }).success).toBe(false);
+    expect(interfacePatchSchema.safeParse({ theme: 'dark' }).success).toBe(true);
   });
 
   it('steps the font scale by 10 and stops at the limits', () => {

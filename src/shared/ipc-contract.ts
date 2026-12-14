@@ -9,7 +9,7 @@ import {
   openRouterStatusSchema,
   saveKeyInputSchema,
 } from './openrouter';
-import { settingsPatchSchema, settingsSchema } from './settings';
+import { interfacePatchSchema, settingsSchema } from './settings';
 import { workerStatusSchema } from './worker-protocol';
 
 /** Everything the interface needs to draw itself: the settings, and the language they lead to. */
@@ -46,7 +46,7 @@ export const ipcContract = {
   'app:ping': { input: z.void(), output: z.object({ roundTripMs: z.number() }) },
   'app:openLink': { input: externalLinkSchema, output: z.void() },
   'settings:get': { input: z.void(), output: appearanceSchema },
-  'settings:set': { input: settingsPatchSchema, output: appearanceSchema },
+  'settings:set': { input: interfacePatchSchema, output: appearanceSchema },
   'worker:status': { input: z.void(), output: workerStatusSchema },
   // No reply here may hold the OpenRouter key. The schemas have room for its last 4 characters only.
   'openrouter:status': { input: z.void(), output: openRouterStatusSchema },

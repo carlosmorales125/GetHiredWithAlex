@@ -1,6 +1,7 @@
 import { readFile, rename, rm, writeFile } from 'node:fs/promises';
 import { z } from 'zod';
 import type { Protection } from '@shared/openrouter';
+import { localServerKeySchema, type LocalServerKey } from '@shared/worker-protocol';
 
 /** The operating system's encryption. See electron-vault.ts. */
 export interface Vault {
@@ -12,7 +13,7 @@ export interface Vault {
 
 const contentsSchema = z.object({
   openRouterKey: z.string().min(1).optional(),
-  localServerKey: z.string().min(1).optional(),
+  localServerKey: localServerKeySchema.optional(),
 });
 type Contents = z.infer<typeof contentsSchema>;
 type SecretName = keyof Contents;
@@ -43,7 +44,7 @@ export class SecretsService {
     return this.current.openRouterKey ?? null;
   }
 
-  get localServerKey(): string | null {
+  get localServerKey(): LocalServerKey | null {
     return this.current.localServerKey ?? null;
   }
 
@@ -66,11 +67,15 @@ export class SecretsService {
   }
 
   /** Saved only where the system can protect it well. */
-  async setLocalServerKey(key: string | null): Promise<void> {
+  async setLocalServerKey(key: LocalServerKey | null): Promise<void> {
     await this.set('localServerKey', key, this.protection === 'strong');
   }
 
-  private async set(name: SecretName, value: string | null, save: boolean): Promise<void> {
+  private async set<N extends SecretName>(
+    name: N,
+    value: NonNullable<Contents[N]> | null,
+    save: boolean,
+  ): Promise<void> {
     const others = { ...this.stored };
     delete others[name];
     // An older key must not come back on the next launch, so it goes even when the new one isn't saved.

@@ -136,6 +136,29 @@ describe('RunService', () => {
     expect(database.client.prepare('select count(*) as n from agent_runs').get()).toEqual({ n: 0 });
   });
 
+  it('cleans up progress that could not be deleted earlier, keeping the runs it knows', async () => {
+    const id = await ask();
+    await service.workerStarted();
+    expect(calls.find(([method]) => method === 'harness:prune')).toEqual([
+      'harness:prune',
+      { keep: [id] },
+    ]);
+  });
+
+  it('cleans up nothing when the list of runs could not be read', async () => {
+    const blind = new RunService({
+      database: null,
+      targets: () => Promise.resolve({}),
+      call: (method, value) => {
+        calls.push([method, value as Record<string, unknown>]);
+        return Promise.resolve() as never;
+      },
+      onChange: () => {},
+    });
+    await blind.workerStarted();
+    expect(calls).toEqual([]);
+  });
+
   it('runs a test in the background and hands back what it found', async () => {
     const result = service.runToEnd('probe', {}, {});
     await Promise.resolve();

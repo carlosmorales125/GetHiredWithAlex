@@ -1,6 +1,6 @@
 import type { HarnessEvent, Targets } from '@shared/harness';
 import type { Handlers } from '@shared/rpc';
-import type { harnessMethods, Secrets } from '@shared/worker-protocol';
+import { keyFor, type harnessMethods, type Secrets } from '@shared/worker-protocol';
 import { openCheckpoints } from './checkpointer';
 import { HarnessError } from './errors';
 import { createModel, type Fetch } from './models';
@@ -24,7 +24,10 @@ export function createHarness(options: {
       const { runId } = current;
       const secrets = options.secrets();
       const key =
-        target.provider === 'openrouter' ? secrets?.openRouterKey : secrets?.localServerKey;
+        target.provider === 'openrouter'
+          ? secrets?.openRouterKey
+          : // The user may have switched servers since this run began.
+            keyFor(target.baseUrl, secrets?.localServerKey);
       return createModel({
         task,
         target: structured ? { ...target, structured } : target,
@@ -52,6 +55,7 @@ export function createHarness(options: {
       'harness:cancel': ({ runId }) => runner.cancel(runId),
       'harness:question': async (run) => ({ question: await runner.question(run) }),
       'harness:remove': ({ runId }) => runner.remove(runId),
+      'harness:prune': ({ keep }) => runner.prune(keep),
     },
     close: () => checkpoints.close(),
   };

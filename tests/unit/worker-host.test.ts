@@ -54,6 +54,7 @@ class FakeProcess implements WorkerProcess {
           'harness:cancel': () => {},
           'harness:question': () => ({ question: null }),
           'harness:remove': () => {},
+          'harness:prune': () => {},
         },
       },
     );

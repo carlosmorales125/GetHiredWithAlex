@@ -1,0 +1,376 @@
+import { useMutation, useQuery } from '@tanstack/react-query';
+import { CircleCheck } from 'lucide-react';
+import { useEffect, useId, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { createFormatters } from '@shared/format';
+import {
+  checkAddress,
+  DEFAULT_ADDRESSES,
+  LOCAL_SERVER_KINDS,
+  type LocalServerKind,
+} from '@shared/local-server';
+import { problemsFor, TASKS, type ModelInfo } from '@shared/models';
+import { CONTEXT_SIZES } from '@shared/settings';
+import { ConfirmButton } from '@/components/confirm-dialog';
+import { Choice, fieldClass, ProblemText, Select, Toggle } from '@/components/settings/fields';
+import { Button } from '@/components/ui/button';
+import { useAnnounce } from '@/lib/announcer';
+import { useAppearance } from '@/lib/appearance';
+import { useModels, useRefreshModels, useSaveSettings } from '@/lib/queries';
+import { wordsFor } from '@/lib/words';
+
+function ServerForm({ hasKey }: { hasKey: boolean }) {
+  const { t } = useTranslation('settings');
+  const { settings } = useAppearance();
+  const refresh = useRefreshModels();
+  const id = useId();
+  const saved = settings.local_server;
+  const [kind, setKind] = useState<LocalServerKind>(saved.kind);
+  const [address, setAddress] = useState(saved.address);
+  const [key, setKey] = useState('');
+  const connect = useMutation({
+    mutationFn: async () => {
+      const result = await window.api.models.setLocalServer({
+        kind,
+        address,
+        ...(key ? { key } : {}),
+      });
+      if (result !== 'ok') throw new Error(result);
+    },
+    onSuccess: async () => {
+      setKey('');
+      await refresh();
+    },
+  });
+  const checked = checkAddress(address);
+  const scope = checked.ok ? checked.scope : null;
+  const problem = connect.error
+    ? t(
+        `local.addressProblem.${connect.error.message === 'needs_https' ? 'needs_https' : 'invalid'}`,
+        {
+          example: DEFAULT_ADDRESSES[kind],
+        },
+      )
+    : null;
+
+  return (
+    <form
+      onSubmit={(event) => {
+        event.preventDefault();
+        connect.mutate();
+      }}
+    >
+      <Choice
+        legend={t('local.server')}
+        value={kind}
+        options={LOCAL_SERVER_KINDS.map((value) => [value, t(`local.kind.${value}`)])}
+        onChange={(next) => {
+          setKind(next);
+          setAddress(next === saved.kind ? saved.address : DEFAULT_ADDRESSES[next]);
+          connect.reset();
+        }}
+      />
+      {kind === 'custom' && <p className="mt-2 text-muted-foreground">{t('local.customHint')}</p>}
+      <div className="mt-4 max-w-md">
+        <label htmlFor={id} className="font-semibold">
+          {t('local.address')}
+        </label>
+        <input
+          id={id}
+          dir="ltr"
+          required
+          spellCheck={false}
+          value={address}
+          aria-invalid={problem !== null}
+          aria-describedby={problem ? `${id}-problem` : `${id}-scope`}
+          onChange={(event) => {
+            setAddress(event.target.value);
+            connect.reset();
+          }}
+          className={`mt-1 ${fieldClass}`}
+        />
+      </div>
+      <div id={`${id}-scope`} className="mt-2">
+        {scope === 'local_network' && <ProblemText>{t('local.networkWarning')}</ProblemText>}
+        {scope === 'internet' && <ProblemText>{t('local.internetWarning')}</ProblemText>}
+      </div>
+      {problem && (
+        <div className="mt-2" role="alert">
+          <ProblemText id={`${id}-problem`}>{problem}</ProblemText>
+        </div>
+      )}
+      {kind === 'custom' && (
+        <div className="mt-4 max-w-md">
+          <label htmlFor={`${id}-key`} className="font-semibold">
+            {t('local.key')}
+          </label>
+          <input
+            id={`${id}-key`}
+            type="password"
+            autoComplete="off"
+            dir="ltr"
+            value={key}
+            aria-describedby={hasKey ? `${id}-keep` : undefined}
+            onChange={(event) => setKey(event.target.value)}
+            className={`mt-1 ${fieldClass}`}
+          />
+          {hasKey && (
+            <p id={`${id}-keep`} className="mt-1 text-muted-foreground">
+              {t('local.keepKey')}
+            </p>
+          )}
+        </div>
+      )}
+      <Button type="submit" className="mt-4">
+        {t('local.save')}
+      </Button>
+    </form>
+  );
+}
+
+function InstalledModels({ models }: { models: ModelInfo[] }) {
+  const { t } = useTranslation('settings');
+  const { language } = useAppearance();
+  const announce = useAnnounce();
+  const refresh = useRefreshModels();
+  const format = createFormatters(language);
+  const test = useMutation({
+    mutationFn: async (model: string) => {
+      if (!(await window.api.models.test(model))) throw new Error('failed');
+    },
+    onSuccess: async (_result, model) => {
+      await refresh();
+      announce(t('local.testDone', { model }));
+    },
+    onError: (_error, model) => announce(t('local.testFailed', { model })),
+  });
+  return (
+    <>
+      <h4 className="mt-6 font-semibold">{t('local.models')}</h4>
+      <ul className="mt-2 border-b border-border">
+        {models.map((model) => {
+          const problems = problemsFor(model, 'apply').filter((name) => name !== 'unknown_context');
+          return (
+            <li
+              key={model.id}
+              className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-border py-3"
+            >
+              <div className="min-w-0">
+                <p className="break-words" dir="auto">
+                  {model.name}
+                </p>
+                <p className="text-muted-foreground">
+                  {format.list([
+                    ...(model.sizeBytes ? [format.gigabytes(model.sizeBytes)] : []),
+                    ...problems.map((problem) => t(`models.problem.${problem}`, { words: '' })),
+                  ])}
+                </p>
+              </div>
+              {problems.includes('untested') && (
+                <Button
+                  variant="outline"
+                  aria-disabled={test.isPending}
+                  onClick={() => !test.isPending && test.mutate(model.id)}
+                >
+                  {test.isPending && test.variables === model.id
+                    ? t('local.testing')
+                    : t('local.test')}
+                  <span className="sr-only">{model.name}</span>
+                </Button>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+      {test.isError && (
+        <div className="mt-3">
+          <ProblemText>{t('local.testFailed', { model: test.variables })}</ProblemText>
+        </div>
+      )}
+    </>
+  );
+}
+
+function Downloads({ installed }: { installed: ModelInfo[] }) {
+  const { t } = useTranslation('settings');
+  const { language } = useAppearance();
+  const announce = useAnnounce();
+  const refresh = useRefreshModels();
+  const format = createFormatters(language);
+  const [fraction, setFraction] = useState<number | null>(null);
+  const suggestions = useQuery({
+    queryKey: ['models:suggestions'],
+    queryFn: () => window.api.models.suggestions(),
+  });
+  useEffect(
+    () => window.api.models.onDownloadProgress((progress) => setFraction(progress.fraction)),
+    [],
+  );
+  const download = useMutation({
+    mutationFn: async (model: string) => {
+      setFraction(null);
+      const result = await window.api.models.download(model);
+      if (result === 'failed') throw new Error(result);
+      return result;
+    },
+    onSuccess: async (result, model) => {
+      await refresh();
+      if (result === 'done') announce(t('local.downloadDone', { model }));
+    },
+    onError: (_error, model) => announce(t('local.downloadFailed', { model })),
+  });
+  const offered = (suggestions.data ?? []).filter(
+    ({ model, fits }) => fits && !installed.some(({ id }) => id === model),
+  );
+  if (offered.length === 0 && !download.isPending) return null;
+
+  return (
+    <>
+      <h4 className="mt-6 font-semibold">{t('local.downloads')}</h4>
+      <p className="mt-1 text-muted-foreground">{t('local.downloadsHint')}</p>
+      {download.isPending ? (
+        <div className="mt-3 flex flex-wrap items-center gap-3">
+          <label className="flex flex-wrap items-center gap-3">
+            {t('local.downloading', { model: download.variables })}
+            <progress value={fraction ?? undefined} className="w-48 max-w-full accent-primary" />
+          </label>
+          {fraction !== null && <span aria-hidden>{format.percent(fraction)}</span>}
+          <Button variant="outline" onClick={() => void window.api.models.cancelDownload()}>
+            {t('local.stopDownload')}
+          </Button>
+        </div>
+      ) : (
+        <ul className="mt-3 flex flex-wrap gap-3">
+          {offered.map(({ model, sizeBytes }) => {
+            const size = format.gigabytes(sizeBytes);
+            return (
+              <li key={model}>
+                <ConfirmButton
+                  tone="normal"
+                  title={t('local.downloadTitle', { model })}
+                  message={t('local.downloadMessage', { size })}
+                  confirmLabel={t('local.downloadConfirm')}
+                  cancelLabel={t('local.downloadCancel')}
+                  onConfirm={() => download.mutate(model)}
+                >
+                  <span>
+                    {t('local.download', { model })}
+                    <span className="block font-normal">{t('local.downloadSize', { size })}</span>
+                  </span>
+                </ConfirmButton>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+      {download.isError && (
+        <div className="mt-3">
+          <ProblemText>{t('local.downloadFailed', { model: download.variables })}</ProblemText>
+        </div>
+      )}
+    </>
+  );
+}
+
+function ContextSizes() {
+  const { t } = useTranslation('settings');
+  const { settings, language } = useAppearance();
+  const save = useSaveSettings();
+  const format = createFormatters(language);
+  return (
+    <details className="mt-6">
+      <summary className="min-h-6 w-fit cursor-pointer font-semibold text-primary underline-offset-4 hover:underline">
+        {t('local.context')}
+      </summary>
+      <p className="mt-2 text-muted-foreground">{t('local.contextHint')}</p>
+      {TASKS.map((task) => (
+        <Select
+          key={task}
+          label={t(`models.task.${task}`)}
+          value={String(settings.local_context[task])}
+          options={CONTEXT_SIZES[task].map((tokens) => ({
+            value: String(tokens),
+            label: t('local.words', { words: format.number(wordsFor(tokens)) }),
+          }))}
+          onChange={(value) =>
+            save.mutate({
+              local_context: { ...settings.local_context, [task]: Number(value) },
+            })
+          }
+        />
+      ))}
+    </details>
+  );
+}
+
+export function LocalSettings() {
+  const { t } = useTranslation('settings');
+  const { settings } = useAppearance();
+  const save = useSaveSettings();
+  const models = useModels();
+  const on = settings.use_local;
+  const local = models.data?.local;
+  const { kind, address } = settings.local_server;
+  const server = t(`local.kind.${kind}`);
+  const found = useQuery({
+    queryKey: ['models:detectLocal'],
+    queryFn: () => window.api.models.detectLocal(),
+    enabled: !on,
+  });
+  const use = useMutation({
+    mutationFn: (foundKind: 'ollama' | 'lmstudio') =>
+      window.api.models.setLocalServer({
+        kind: foundKind,
+        address: DEFAULT_ADDRESSES[foundKind],
+      }),
+  });
+
+  return (
+    <section aria-labelledby="local" className="mt-10">
+      <h3 id="local" className="text-lg font-bold">
+        {t('local.title')}
+      </h3>
+      <p className="mt-2">{t('local.description')}</p>
+      <Toggle
+        label={t('local.use')}
+        checked={on}
+        onChange={(use_local) => save.mutate({ use_local })}
+      />
+      {!on &&
+        found.data?.map((foundKind) => {
+          const name = t(`local.kind.${foundKind}`);
+          return (
+            <div key={foundKind} className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
+              <p>{t('local.found', { server: name })}</p>
+              <Button variant="outline" onClick={() => use.mutate(foundKind)}>
+                {t('local.useFound', { server: name })}
+              </Button>
+            </div>
+          );
+        })}
+      {on && local && (
+        <>
+          <ServerForm key={`${kind} ${address}`} hasKey={local.hasKey} />
+          <div role="status" className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2">
+            {models.isFetching && <p>{t('local.checking')}</p>}
+            {!models.isFetching && local.state === 'running' && (
+              <p className="flex items-start gap-2 font-semibold">
+                <CircleCheck aria-hidden className="mt-1 size-4 shrink-0 text-success" />
+                <span>{t('local.state.running', { count: local.models.length })}</span>
+              </p>
+            )}
+            {!models.isFetching && local.state !== 'running' && local.state !== 'off' && (
+              <ProblemText>{t(`local.state.${local.state}`, { server })}</ProblemText>
+            )}
+          </div>
+          <Button variant="link" className="mt-2" onClick={() => void models.refetch()}>
+            {t('local.checkAgain')}
+          </Button>
+          {local.models.length > 0 && <InstalledModels models={local.models} />}
+          {kind === 'ollama' && local.state === 'running' && <Downloads installed={local.models} />}
+          {kind === 'ollama' && <ContextSizes />}
+        </>
+      )}
+    </section>
+  );
+}

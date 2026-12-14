@@ -5,6 +5,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { SecretsService, type Vault } from '../../src/main/services/secrets-service';
 
 const KEY = 'sk-or-v1-0123456789abcdef';
+const LOCAL = { address: 'http://localhost:8080/v1', key: 'local-secret' };
 let file: string;
 let dir: string;
 
@@ -89,15 +90,15 @@ describe('SecretsService', () => {
   it('keeps a local server key next to the OpenRouter key, and removes each on its own', async () => {
     const first = await SecretsService.open(file, vault());
     await first.setOpenRouterKey(KEY, { remember: true });
-    await first.setLocalServerKey('local-secret');
+    await first.setLocalServerKey(LOCAL);
     expect(readFileSync(file).includes('local-secret')).toBe(false);
 
     const second = await SecretsService.open(file, vault());
-    expect([second.openRouterKey, second.localServerKey]).toEqual([KEY, 'local-secret']);
+    expect([second.openRouterKey, second.localServerKey]).toEqual([KEY, LOCAL]);
     await second.removeOpenRouterKey();
 
     const third = await SecretsService.open(file, vault());
-    expect([third.openRouterKey, third.localServerKey]).toEqual([null, 'local-secret']);
+    expect([third.openRouterKey, third.localServerKey]).toEqual([null, LOCAL]);
     await third.setLocalServerKey(null);
     expect(existsSync(file)).toBe(false);
   });
@@ -105,16 +106,16 @@ describe('SecretsService', () => {
   it('does not save a session-only key when another key is saved', async () => {
     const first = await SecretsService.open(file, vault());
     await first.setOpenRouterKey(KEY, { remember: false });
-    await first.setLocalServerKey('local-secret');
+    await first.setLocalServerKey(LOCAL);
     const second = await SecretsService.open(file, vault());
-    expect([second.openRouterKey, second.localServerKey]).toEqual([null, 'local-secret']);
+    expect([second.openRouterKey, second.localServerKey]).toEqual([null, LOCAL]);
   });
 
   it('keeps a local server key in memory when protection is weak', async () => {
     const weak = vault({ protection: () => Promise.resolve('weak') });
     const service = await SecretsService.open(file, weak);
-    await service.setLocalServerKey('local-secret');
-    expect(service.localServerKey).toBe('local-secret');
+    await service.setLocalServerKey(LOCAL);
+    expect(service.localServerKey).toEqual(LOCAL);
     expect(existsSync(file)).toBe(false);
   });
 });

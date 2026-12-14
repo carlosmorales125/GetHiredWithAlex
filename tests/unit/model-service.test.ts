@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import type { LocalServer } from '@shared/local-server';
 import type { ModelInfo } from '@shared/models';
+import type { LocalServerKey } from '@shared/worker-protocol';
 import { DEFAULT_SETTINGS, type Settings } from '@shared/settings';
 import { PREFERRED_FREE_MODELS } from '../../src/main/harness/model-defaults';
 import type { LocalModelList } from '../../src/main/services/local-models';
@@ -27,8 +28,9 @@ let settings: Settings;
 let cloud: ModelList;
 let local: LocalModelList;
 let connected: boolean;
-let key: string | null;
+let key: LocalServerKey | null;
 let service: ModelService;
+let keysUsed: (string | null)[];
 
 beforeEach(() => {
   settings = { ...DEFAULT_SETTINGS };
@@ -37,6 +39,7 @@ beforeEach(() => {
   local = { state: 'running', models: [localInfo('llama3.2:latest')] };
   connected = true;
   key = null;
+  keysUsed = [];
   service = new ModelService({
     openRouterUrl: 'https://openrouter.ai',
     settings: {
@@ -45,7 +48,13 @@ beforeEach(() => {
     },
     isConnected: () => connected,
     catalog: { list: () => Promise.resolve(cloud) },
-    local: { list: () => Promise.resolve(local), detect: () => Promise.resolve([]) },
+    local: {
+      list: (_server, used) => {
+        keysUsed.push(used);
+        return Promise.resolve(local);
+      },
+      detect: () => Promise.resolve([]),
+    },
     secrets: {
       get localServerKey() {
         return key;
@@ -166,10 +175,17 @@ describe('setLocalServer', () => {
   });
   it('never sends a key to a different server than the one it was entered for', async () => {
     await service.setLocalServer({ kind: 'custom', address: 'http://localhost:9/v1', key: 'k' });
-    expect(key).toBe('k');
+    const bound = { address: 'http://localhost:9/v1', key: 'k' };
+    expect(key).toEqual(bound);
     await service.setLocalServer({ kind: 'custom', address: 'http://localhost:9/v1' });
-    expect(key).toBe('k');
+    expect(key).toEqual(bound);
     await service.setLocalServer({ kind: 'custom', address: 'https://other.example.com/v1' });
     expect(key).toBeNull();
+  });
+  it('does not use a key whose address is not the current one', async () => {
+    settings.use_local = true;
+    key = { address: 'http://localhost:9/v1', key: 'k' };
+    await service.overview();
+    expect(keysUsed).toEqual([null]);
   });
 });

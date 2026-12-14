@@ -64,6 +64,12 @@ export class Runner {
     await this.options.checkpoints.saver.deleteThread(runId);
   }
 
+  async prune(keep: string[]): Promise<void> {
+    for (const runId of this.options.checkpoints.runIds()) {
+      if (!keep.includes(runId)) await this.options.checkpoints.saver.deleteThread(runId);
+    }
+  }
+
   private async run({ runId, graph }: Run, input: Command | null, first?: unknown): Promise<void> {
     if (this.active) throw new Error('Another run is active');
     const stop = new AbortController();

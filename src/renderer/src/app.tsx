@@ -1,7 +1,12 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { RestartNotice } from '@/components/restart-notice';
-import { useOpenRouterUpdates, useWorkerStatusUpdates } from '@/lib/queries';
+import {
+  useModelUpdates,
+  useOpenRouterUpdates,
+  useRunUpdates,
+  useWorkerStatusUpdates,
+} from '@/lib/queries';
 import { cn } from '@/lib/utils';
 import { About } from '@/routes/about';
 import { Home } from '@/routes/home';
@@ -18,6 +23,8 @@ export function App() {
   });
   useWorkerStatusUpdates();
   useOpenRouterUpdates();
+  useModelUpdates();
+  useRunUpdates();
 
   const Current = SCREENS[place.screen];
   const links: [ScreenName, string][] = [

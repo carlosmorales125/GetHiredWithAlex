@@ -166,6 +166,16 @@ describe('Runner', () => {
     expect(await runner.question({ runId, graph: 'hello' })).toBeNull();
   });
 
+  it('prunes every run it is not told to keep', async () => {
+    const other = randomUUID();
+    const { runner } = setup([{ sentence: 'One.' }, { sentence: 'Two.' }]);
+    await runner.start({ runId, graph: 'hello', input });
+    await runner.start({ runId: other, graph: 'hello', input });
+    await runner.prune([other]);
+    expect(await runner.question({ runId, graph: 'hello' })).toBeNull();
+    expect(await runner.question({ runId: other, graph: 'hello' })).toEqual({ sentence: 'Two.' });
+  });
+
   it('refuses input and answers of the wrong form', async () => {
     const { runner } = setup([{ sentence: 'One.' }]);
     await expect(runner.start({ runId, graph: 'hello', input: { job: '' } })).rejects.toThrow();

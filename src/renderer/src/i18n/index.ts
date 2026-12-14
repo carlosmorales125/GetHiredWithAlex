@@ -2,11 +2,16 @@ import i18n from 'i18next';
 import ICU from 'i18next-icu';
 import { initReactI18next } from 'react-i18next';
 import { i18nOptions, icuOptions, pseudoRtl } from '@shared/i18n-options';
-import { fallbackChain, type UiLanguage } from '@shared/languages';
+import { fallbackChain, LANGUAGES, type UiLanguage } from '@shared/languages';
 
 const files = import.meta.glob<Record<string, unknown>>('../locales/*/*.json', {
   import: 'default',
 });
+
+/** Languages with translations. Others would show English under another name. */
+export const availableLanguages = LANGUAGES.filter(({ code }) =>
+  Object.hasOwn(files, `../locales/${code}/common.json`),
+);
 
 /** Loads one language and the ones it falls back to. Files already loaded are skipped. */
 async function loadLanguage(language: UiLanguage): Promise<void> {

@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import {
   contentSecurityPolicy,
   isAppUrl,
+  isExportRequestAllowed,
   isSafeExternalUrl,
   resolveAppFile,
 } from '../../src/main/security';
@@ -61,4 +62,21 @@ describe('resolveAppFile', () => {
 it('keeps the policy strict', () => {
   expect(contentSecurityPolicy).toContain("default-src 'none'");
   expect(contentSecurityPolicy).not.toMatch(/unsafe|https?:|\*/);
+});
+
+describe('isExportRequestAllowed', () => {
+  const pages = new Set(['file:///tmp/alex-1.html']);
+  it('lets a document load itself and embedded data', () => {
+    expect(isExportRequestAllowed('file:///tmp/alex-1.html', pages)).toBe(true);
+    expect(isExportRequestAllowed('data:image/png;base64,AA==', pages)).toBe(true);
+  });
+  it.each([
+    'file://attacker.example/share/alex-1.html',
+    'file:///tmp/alex-2.html',
+    'file:///etc/passwd',
+    'https://example.com/x.png',
+    'ws://example.com',
+  ])('refuses %s', (url) => {
+    expect(isExportRequestAllowed(url, pages)).toBe(false);
+  });
 });

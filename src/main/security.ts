@@ -50,3 +50,11 @@ export function resolveAppFile(root: string, url: string): string | null {
   const inside = relative(root, file);
   return inside === '' || inside.startsWith('..') || isAbsolute(inside) ? null : file;
 }
+
+/**
+ * What a document may load while it is turned into a PDF: its own page, matched exactly, and data
+ * inside it. A looser match would let `file://server/share` addresses reach the network on Windows.
+ */
+export function isExportRequestAllowed(url: string, pages: ReadonlySet<string>): boolean {
+  return pages.has(url) || url.startsWith('data:');
+}

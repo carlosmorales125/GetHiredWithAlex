@@ -2,7 +2,20 @@ import { randomUUID } from 'node:crypto';
 import { mkdir, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { app, BrowserWindow, session } from 'electron';
+import { app, BrowserWindow, session, type Session } from 'electron';
+import { isExportRequestAllowed } from '../security';
+
+/** Pages being exported right now. */
+const openPages = new Set<string>();
+
+/** A session of its own, kept in memory, where a document can't reach the network. */
+function isolatedSession(): Session {
+  const isolated = session.fromPartition('pdf-export');
+  isolated.webRequest.onBeforeRequest((request, done) => {
+    done({ cancel: !isExportRequestAllowed(request.url, openPages) });
+  });
+  return isolated;
+}
 
 /** Turns document HTML into a tagged PDF that screen readers can follow. */
 export async function exportPdf(options: {
@@ -14,12 +27,8 @@ export async function exportPdf(options: {
   const page = join(app.getPath('temp'), `alex-${randomUUID()}.html`);
   const pageUrl = pathToFileURL(page).href;
 
-  // Its own session, where only this one page may load: a document can't reach the network.
-  const isolated = session.fromPartition('pdf-export');
-  isolated.webRequest.onBeforeRequest((request, done) => {
-    done({ cancel: !/^(file:\/\/.*\/alex-[\w-]+\.html$|data:)/.test(request.url) });
-  });
-
+  const isolated = isolatedSession();
+  openPages.add(pageUrl);
   const window = new BrowserWindow({
     show: false,
     webPreferences: {
@@ -43,6 +52,7 @@ export async function exportPdf(options: {
     return { path };
   } finally {
     window.destroy();
+    openPages.delete(pageUrl);
     await rm(page, { force: true });
   }
 }

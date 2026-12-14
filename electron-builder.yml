@@ -1,0 +1,38 @@
+appId: com.quanhex.alex
+productName: Alex
+copyright: Copyright © 2026 Quanhex LLC
+directories:
+  output: dist
+files:
+  - out/**
+  - package.json
+  # Only the files SQLite needs at run time, not its C sources.
+  - '!node_modules/better-sqlite3/{deps,src}/**'
+  - '!node_modules/node-addon-api/**'
+extraResources:
+  - from: src/main/db/migrations
+    to: migrations
+# SQLite ships ready-made binaries that work in Electron, so nothing is compiled here.
+npmRebuild: false
+asarUnpack:
+  - '**/*.node'
+electronFuses:
+  # Playwright MCP (milestone M6) runs on Electron's own Node, so this one stays on.
+  runAsNode: true
+  enableNodeOptionsEnvironmentVariable: false
+  enableNodeCliInspectArguments: false
+  enableEmbeddedAsarIntegrityValidation: true
+  onlyLoadAppFromAsar: true
+  grantFileProtocolExtraPrivileges: false
+mac:
+  category: public.app-category.productivity
+  # Signed for local use only, until Quanhex has an Apple Developer account (milestone M9).
+  identity: '-'
+  hardenedRuntime: false
+  target: [dmg, zip]
+win:
+  target: [nsis]
+linux:
+  category: Office
+  maintainer: Quanhex LLC <carlos@quanhex.com>
+  target: [AppImage, deb]

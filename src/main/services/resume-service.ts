@@ -36,12 +36,16 @@ type Row = typeof table.$inferSelect;
 const checksSchema = z.object({ unsupported: z.array(z.string()), missing: z.array(z.string()) });
 const EXTENSIONS = { pdf: '.pdf', docx: '.docx', text: '.txt' } as const;
 
+const checksOf = (row: Row) =>
+  parseOr(checksSchema, row.checksJson, { unsupported: [], missing: [] });
+
 const toSummary = (row: Row): ResumeSummary => ({
   id: row.id,
   name: row.name,
   sourceName: row.sourceName,
   isDefault: row.isDefault,
   ready: row.structuredJson !== null,
+  checks: Object.values(checksOf(row)).flat().length,
   runId: row.runId,
   updatedAt: row.updatedAt,
 });
@@ -78,7 +82,7 @@ export class ResumeService {
         row.structuredJson === null
           ? null
           : parseOr(resumeSchema, row.structuredJson, emptyResume()),
-      ...parseOr(checksSchema, row.checksJson, { unsupported: [], missing: [] }),
+      ...checksOf(row),
     };
   }
 

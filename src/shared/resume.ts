@@ -111,6 +111,8 @@ export const resumeSummarySchema = z.object({
   isDefault: z.boolean(),
   /** False until its text has been turned into parts. */
   ready: z.boolean(),
+  /** How many things the user should compare with the original. */
+  checks: z.number(),
   /** The run that is reading it, or that stopped. Null when it is finished or waiting. */
   runId: z.string().nullable(),
   updatedAt: z.number(),

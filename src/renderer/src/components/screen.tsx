@@ -7,7 +7,7 @@ import { useTranslation } from 'react-i18next';
  */
 export function Screen(props: {
   name: string;
-  heading: string;
+  heading: ReactNode;
   takeFocus: boolean;
   children: ReactNode;
 }) {

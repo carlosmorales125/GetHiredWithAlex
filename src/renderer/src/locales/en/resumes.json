@@ -1,0 +1,160 @@
+{
+  "title": "Resumes",
+  "lead": "Alex starts every application from these. Add the resumes you have, for example one for each kind of job you look for.",
+  "add": {
+    "title": "Add a resume",
+    "formats": "PDF, Word (DOCX), TXT or Markdown, up to 20 MB each.",
+    "choose": "Choose files",
+    "drop": "You can also drop files here.",
+    "reading": "Opening {file}…",
+    "added": "{file} was added.",
+    "local": "Alex reads them with {model}, on your computer.",
+    "remote": "Alex reads them with {model}, which is not on your computer. Your name, email address, phone number and street address are taken out first. The rest of the text is sent.",
+    "noModel": "No AI model is set up yet. You can add files now and fill in the details yourself, or set up a model first.",
+    "setUp": "Set up a model"
+  },
+  "problem": {
+    "unsupported": "{file}: Alex can't open this kind of file. Save it as PDF, DOCX or TXT and add it again.",
+    "too_big": "{file}: This file is larger than 20 MB. Save a smaller copy and add that.",
+    "locked": "{file}: This file has a password. Save a copy without one and add that.",
+    "damaged": "{file}: This file is damaged and can't be opened. Save it again from the program you made it with.",
+    "no_text": "{file}: There is no text in this file, so it may be a scan or a photo. Add the document it was made from.",
+    "too_long": "{file}: This text is too long for a resume. Add a file with your resume only.",
+    "failed": "{file}: Alex couldn't save this file. Check that your disk isn't full and add it again."
+  },
+  "list": {
+    "title": "Your resumes",
+    "empty": "No resumes yet.",
+    "default": "Default",
+    "from": "From {file}",
+    "ready": "Ready",
+    "checks": "{count, plural, one {Ready, with # thing to check} other {Ready, with # things to check}}",
+    "waiting": "Waiting for its turn",
+    "reading": "Alex is reading this resume",
+    "stopped": "Alex stopped before this resume was finished.",
+    "edit": "Edit",
+    "rename": "Rename",
+    "makeDefault": "Make default",
+    "duplicate": "Duplicate",
+    "delete": "Delete",
+    "stop": "Stop",
+    "again": "Try again",
+    "byHand": "Fill it in yourself",
+    "error": "That didn't work. Try again."
+  },
+  "news": {
+    "ready": "{name} is ready.",
+    "failed": "Alex couldn't read {name}.",
+    "default": "{name} is now the default.",
+    "duplicated": "{name} was duplicated.",
+    "deleted": "{name} was deleted.",
+    "renamed": "Renamed to {name}."
+  },
+  "rename": {
+    "title": "Rename this resume",
+    "message": "Only you see this name.",
+    "label": "Name",
+    "save": "Rename",
+    "cancel": "Cancel"
+  },
+  "delete": {
+    "title": "Delete “{name}”?",
+    "message": "This deletes the resume and Alex's copy of the original file. Your own file stays where it is.",
+    "newDefault": "Resume to use as the default instead",
+    "confirm": "Delete",
+    "cancel": "Keep it"
+  },
+  "editor": {
+    "back": "All resumes",
+    "saving": "Changes are saved as you type.",
+    "saveError": "Your last change couldn't be saved. Check that your disk isn't full, then change something to try again.",
+    "gone": "This resume no longer exists.",
+    "original": "Text of the original file",
+    "add": "Add",
+    "up": "Move up",
+    "down": "Move down",
+    "remove": "Remove",
+    "undo": "Undo",
+    "removed": "Removed."
+  },
+  "checks": {
+    "title": "Please check",
+    "unsupported": "Alex wrote these, but they aren't in your file. Correct or remove them if they are wrong:",
+    "missing": "These lines of your file may be missing below:",
+    "done": "I've checked these"
+  },
+  "section": {
+    "basics": "About you",
+    "work": "Work experience",
+    "education": "Education",
+    "skills": "Skills",
+    "projects": "Projects",
+    "certifications": "Licenses and certifications",
+    "awards": "Awards",
+    "languages": "Languages",
+    "other": "Other sections"
+  },
+  "entry": {
+    "work": "Job {number}",
+    "education": "School {number}",
+    "skills": "Skill group {number}",
+    "projects": "Project {number}",
+    "certifications": "License or certification {number}",
+    "awards": "Award {number}",
+    "languages": "Language {number}",
+    "other": "Section {number}"
+  },
+  "addEntry": {
+    "work": "Add a job",
+    "education": "Add a school",
+    "skills": "Add a skill group",
+    "projects": "Add a project",
+    "certifications": "Add a license or certification",
+    "awards": "Add an award",
+    "languages": "Add a language",
+    "other": "Add a section"
+  },
+  "field": {
+    "fullName": "Full name",
+    "label": "Professional title",
+    "email": "Email address",
+    "phone": "Phone number",
+    "place": "Location",
+    "links": "Links, one per line",
+    "summary": "Summary",
+    "company": "Employer",
+    "position": "Job title",
+    "start": "Start",
+    "end": "End",
+    "institution": "School",
+    "degree": "Degree",
+    "field": "Field of study",
+    "group": "Group name (optional)",
+    "keywords": "Skills, one per line",
+    "name": "Name",
+    "url": "Web address",
+    "issuer": "Given by",
+    "date": "Date",
+    "award": "Award",
+    "language": "Language",
+    "level": "Level",
+    "heading": "Heading"
+  },
+  "points": {
+    "highlights": {
+      "label": "What you did",
+      "item": "Point {number}",
+      "add": "Add a point"
+    },
+    "details": {
+      "label": "Details",
+      "item": "Detail {number}",
+      "add": "Add a detail"
+    },
+    "items": {
+      "label": "Content",
+      "item": "Line {number}",
+      "add": "Add a line"
+    }
+  }
+}

@@ -100,6 +100,14 @@ export function findMissing(resume: unknown, source: string): string[] {
 
 const hasText = (value: unknown) => textsIn(value).some((text) => text.trim());
 
+/** "Mercy Hospital, Macon" in Macon is "Mercy Hospital". */
+function withoutPlace(company: string, location: string): string {
+  const end = `, ${location}`;
+  return location && company.length > end.length && company.endsWith(end)
+    ? company.slice(0, -end.length)
+    : company;
+}
+
 /** Removes empty entries, and what a model put under "other" although it is elsewhere already. */
 export function tidy<T extends Sections>(resume: T): T {
   const { other, ...rest } = resume;
@@ -113,7 +121,13 @@ export function tidy<T extends Sections>(resume: T): T {
   const clean = (texts: string[]) => texts.filter((text) => text.trim());
   return {
     ...resume,
-    work: resume.work.map((job) => ({ ...job, highlights: clean(job.highlights) })).filter(hasText),
+    work: resume.work
+      .map((job) => ({
+        ...job,
+        company: withoutPlace(job.company, job.location),
+        highlights: clean(job.highlights),
+      }))
+      .filter(hasText),
     education: resume.education
       .map((school) => ({ ...school, details: clean(school.details) }))
       .filter(hasText),

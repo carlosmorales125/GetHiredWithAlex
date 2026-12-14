@@ -1,23 +1,26 @@
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { ResumeNews } from '@/components/resumes/news';
 import { RestartNotice } from '@/components/restart-notice';
 import {
   useModelUpdates,
   useOpenRouterUpdates,
+  useResumeUpdates,
   useRunUpdates,
   useWorkerStatusUpdates,
 } from '@/lib/queries';
+import { NavigateContext, type Place, type ScreenName } from '@/lib/navigation';
 import { cn } from '@/lib/utils';
 import { About } from '@/routes/about';
 import { Home } from '@/routes/home';
+import { Resumes } from '@/routes/resumes';
 import { Settings } from '@/routes/settings';
 
-const SCREENS = { home: Home, settings: Settings, about: About };
-type ScreenName = keyof typeof SCREENS;
+const SCREENS = { home: Home, resumes: Resumes, settings: Settings, about: About };
 
 export function App() {
   const { t } = useTranslation();
-  const [place, setPlace] = useState<{ screen: ScreenName; navigated: boolean }>({
+  const [place, setPlace] = useState<Place & { navigated: boolean }>({
     screen: 'home',
     navigated: false,
   });
@@ -25,10 +28,14 @@ export function App() {
   useOpenRouterUpdates();
   useModelUpdates();
   useRunUpdates();
+  useResumeUpdates();
+
+  const navigate = useCallback((next: Place) => setPlace({ ...next, navigated: true }), []);
 
   const Current = SCREENS[place.screen];
   const links: [ScreenName, string][] = [
     ['home', t('nav.home')],
+    ['resumes', t('nav.resumes')],
     ['settings', t('nav.settings')],
     ['about', t('nav.about')],
   ];
@@ -55,7 +62,7 @@ export function App() {
                   <button
                     type="button"
                     aria-current={place.screen === screen ? 'page' : undefined}
-                    onClick={() => setPlace({ screen, navigated: true })}
+                    onClick={() => navigate({ screen })}
                     className={cn(
                       'min-h-8 cursor-pointer px-2 font-semibold',
                       place.screen === screen
@@ -71,8 +78,15 @@ export function App() {
           </nav>
         </header>
         <main id="content" tabIndex={-1} className="flex flex-col gap-4 pb-10 outline-none">
+          <ResumeNews />
           <RestartNotice />
-          <Current key={place.screen} takeFocus={place.navigated} />
+          <NavigateContext value={navigate}>
+            <Current
+              key={`${place.screen} ${place.resume ?? ''}`}
+              takeFocus={place.navigated}
+              resume={place.resume}
+            />
+          </NavigateContext>
         </main>
       </div>
     </>

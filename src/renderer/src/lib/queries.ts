@@ -5,6 +5,7 @@ const WORKER_STATUS = ['worker:status'];
 const OPENROUTER_STATUS = ['openrouter:status'];
 const MODELS = ['models:overview'];
 const RUNS = ['harness:runs'];
+const RESUMES = ['resumes:list'];
 
 export function useAppInfo() {
   return useQuery({ queryKey: ['app:info'], queryFn: () => window.api.app.info() });
@@ -24,6 +25,19 @@ export function useModels() {
 
 export function useRuns() {
   return useQuery({ queryKey: RUNS, queryFn: () => window.api.harness.runs() });
+}
+
+export function useResumes() {
+  return useQuery({ queryKey: RESUMES, queryFn: () => window.api.resumes.list() });
+}
+
+/** One resume as it was saved. Always read again, because the editor doesn't change this copy. */
+export function useResume(id: string) {
+  return useQuery({
+    queryKey: ['resumes:get', id],
+    queryFn: () => window.api.resumes.get(id),
+    gcTime: 0,
+  });
 }
 
 /** Saves settings. The screen updates when main confirms the change. */
@@ -62,6 +76,7 @@ export const useWorkerStatusUpdates = () =>
   useLiveUpdates(WORKER_STATUS, window.api.worker.onStatusChanged);
 export const useOpenRouterUpdates = () =>
   useLiveUpdates(OPENROUTER_STATUS, window.api.openRouter.onChanged);
+export const useResumeUpdates = () => useLiveUpdates(RESUMES, window.api.resumes.onChanged);
 export const useRunUpdates = () => useLiveUpdates(RUNS, window.api.harness.onChanged);
 
 /** Settings and the OpenRouter connection both decide which models there are. */

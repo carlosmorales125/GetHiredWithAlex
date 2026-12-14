@@ -292,6 +292,7 @@ describe('managing', () => {
     const id = await add('c.txt');
     await vi.waitFor(() => expect(started()).toHaveLength(3));
     finish(2, { unsupported: ['X'], missing: ['Y'] });
+    expect(service.get(id)!.checks).toBe(2);
     service.dismissChecks(id);
     expect(service.get(id)).toMatchObject({ unsupported: [], missing: [] });
   });

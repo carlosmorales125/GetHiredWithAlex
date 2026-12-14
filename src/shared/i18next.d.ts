@@ -2,6 +2,7 @@ import type about from '../renderer/src/locales/en/about.json';
 import type callback from '../renderer/src/locales/en/callback.json';
 import type common from '../renderer/src/locales/en/common.json';
 import type home from '../renderer/src/locales/en/home.json';
+import type resumes from '../renderer/src/locales/en/resumes.json';
 import type menu from '../renderer/src/locales/en/menu.json';
 import type settings from '../renderer/src/locales/en/settings.json';
 
@@ -14,6 +15,7 @@ declare module 'i18next' {
       callback: typeof callback;
       common: typeof common;
       home: typeof home;
+      resumes: typeof resumes;
       menu: typeof menu;
       settings: typeof settings;
     };

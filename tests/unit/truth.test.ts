@@ -112,3 +112,16 @@ describe('tidy', () => {
     });
   });
 });
+
+describe('tidy, for places', () => {
+  const companies = (company: string, location: string) =>
+    tidy(resumeSectionsSchema.parse({ work: [{ company, location }] })).work[0]!.company;
+  it('takes the place out of the employer when it has its own field', () => {
+    expect(companies('Mercy Hospital, Macon, GA', 'Macon, GA')).toBe('Mercy Hospital');
+  });
+  it('keeps a name that only contains the place', () => {
+    expect(companies('Bank of Macon', 'Macon')).toBe('Bank of Macon');
+    expect(companies('Macon, GA', 'Macon, GA')).toBe('Macon, GA');
+    expect(companies('Mercy Hospital', '')).toBe('Mercy Hospital');
+  });
+});

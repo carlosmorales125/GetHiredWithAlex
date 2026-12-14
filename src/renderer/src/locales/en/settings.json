@@ -176,6 +176,10 @@
     "done": "Your model works.",
     "busy": "Alex is busy with something else. Try again in a moment."
   },
+  "resumes": {
+    "title": "Resumes",
+    "description": "The same resumes as on the Resumes screen."
+  },
   "runError": {
     "no_model": "No model is set up for this task. Connect OpenRouter or use a model on your computer.",
     "bad_key": "The AI provider didn't accept your key. Check it under AI providers.",

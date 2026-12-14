@@ -14,7 +14,16 @@ test('keeps the page away from Node and the outside', async ({ launch }) => {
   expect(reachable).toEqual({
     require: 'undefined',
     process: 'undefined',
-    api: ['app', 'harness', 'initialAppearance', 'models', 'openRouter', 'settings', 'worker'],
+    api: [
+      'app',
+      'harness',
+      'initialAppearance',
+      'models',
+      'openRouter',
+      'resumes',
+      'settings',
+      'worker',
+    ],
     popup: null,
   });
 

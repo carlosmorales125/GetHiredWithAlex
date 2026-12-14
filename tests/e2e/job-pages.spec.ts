@@ -93,3 +93,42 @@ test('never shows a site who the user is', async ({ launch }) => {
   });
   expect(given).toEqual({ prevented: true, choices: [null] });
 });
+
+test('does not open a page when stopped before it began', async ({ launch }) => {
+  const alex = await launch(here);
+  await alex.app.evaluate(({ session }) => {
+    const find = session.defaultSession.resolveProxy.bind(session.defaultSession);
+    const held = new Promise<void>((release) => Object.assign(globalThis, { release }));
+    session.defaultSession.resolveProxy = async (url) => {
+      await held;
+      return find(url);
+    };
+  });
+  const reading = read(alex, `${site.url}/plain`);
+  await alex.app.evaluate(
+    () =>
+      new Promise<void>((done) =>
+        setTimeout(() => {
+          void globalThis.alexTest.hostServices['page:cancel']({});
+          (globalThis as unknown as { release: () => void }).release();
+          done();
+        }, 200),
+      ),
+  );
+  expect(await reading).toEqual({ ok: false, problem: 'unreachable' });
+  expect(await read(alex, `${site.url}/data`)).toMatchObject({ ok: true });
+  expect(site.hits).not.toContain('/plain');
+});
+
+test('on a network with its own proxy, checks names that skip the proxy', async ({ launch }) => {
+  const alex = await launch({}, ['--host-resolver-rules=MAP intranet.example.com 127.0.0.1']);
+  await alex.app.evaluate(({ session }) => {
+    session.defaultSession.resolveProxy = () => Promise.resolve('PROXY proxy.example.com:8080');
+  });
+  const { port } = new URL(site.url);
+  expect(await read(alex, `http://intranet.example.com:${port}/plain`)).toEqual({
+    ok: false,
+    problem: 'unreachable',
+  });
+  expect(site.hits).toEqual([]);
+});

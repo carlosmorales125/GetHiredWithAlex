@@ -1,6 +1,6 @@
 import { useMutation } from '@tanstack/react-query';
 import { Tabs } from 'radix-ui';
-import { useId, useState, type ReactNode } from 'react';
+import { useId, useRef, useState, type ReactNode, type RefObject } from 'react';
 import { useTranslation } from 'react-i18next';
 import { MAX_JOB_TEXT, MAX_LINKS, type LinksResult } from '@shared/job';
 import { fieldClass, ProblemText } from '@/components/settings/fields';
@@ -10,7 +10,11 @@ import { useAnnounce } from '@/lib/announcer';
 
 const linesOf = (text: string) => text.split('\n').filter((line) => line.trim());
 
-function AddForm(props: {
+function AddForm({
+  field,
+  ...props
+}: {
+  field: RefObject<HTMLTextAreaElement | null>;
   label: string;
   hint: string;
   button: string;
@@ -33,6 +37,7 @@ function AddForm(props: {
         {props.label}
       </label>
       <textarea
+        ref={field}
         id={id}
         required
         dir="auto"
@@ -61,6 +66,7 @@ function LinksForm() {
   const announce = useAnnounce();
   const [text, setText] = useState('');
   const [result, setResult] = useState<LinksResult | null>(null);
+  const field = useRef<HTMLTextAreaElement>(null);
   const links = linesOf(text);
   const tooMany = links.length > MAX_LINKS;
   const add = useMutation({
@@ -74,6 +80,7 @@ function LinksForm() {
   });
   return (
     <AddForm
+      field={field}
       label={t('add.links')}
       hint={t('add.linksHint')}
       button={t('add.linksButton')}
@@ -104,7 +111,11 @@ function LinksForm() {
           <Button
             variant="outline"
             className="mt-2"
-            onClick={() => add.mutate({ links: result.known, again: true })}
+            onClick={() => {
+              // This button goes away, and the focus must not go with it.
+              field.current?.focus();
+              add.mutate({ links: result.known, again: true });
+            }}
           >
             {t('add.again')}
           </Button>
@@ -118,6 +129,7 @@ function TextForm() {
   const { t } = useTranslation('jobs');
   const announce = useAnnounce();
   const [text, setText] = useState('');
+  const field = useRef<HTMLTextAreaElement>(null);
   const add = useMutation({
     mutationFn: (again: boolean) => window.api.jobs.addText({ text, again }),
     onSuccess: (added) => {
@@ -128,6 +140,7 @@ function TextForm() {
   });
   return (
     <AddForm
+      field={field}
       label={t('add.text')}
       hint={t('add.textHint')}
       button={t('add.textButton')}
@@ -144,7 +157,14 @@ function TextForm() {
       {add.data === false && (
         <div>
           <p>{t('add.knownText')}</p>
-          <Button variant="outline" className="mt-2" onClick={() => add.mutate(true)}>
+          <Button
+            variant="outline"
+            className="mt-2"
+            onClick={() => {
+              field.current?.focus();
+              add.mutate(true);
+            }}
+          >
             {t('add.again')}
           </Button>
         </div>

@@ -31,6 +31,8 @@ const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 export class PageReader {
   private session: Session | null = null;
   private guard: Promise<GuardProxy> | null = null;
+  /** Whether the network's own proxy is used in place of the guard. */
+  private proxied = false;
   /** Requests of the page that haven't ended, and when the last one did. */
   private readonly loading = new Set<number>();
   private loadedAt = 0;
@@ -82,6 +84,8 @@ export class PageReader {
   private async openPage(url: string, signal: AbortSignal): Promise<PageResult> {
     const pages = this.prepareSession();
     await this.chooseRoute(pages, url);
+    // The user may have stopped it in the meantime.
+    if (signal.aborted) return { ok: false, problem: 'unreachable' };
     this.loading.clear();
     const window = new BrowserWindow({
       show: false,
@@ -180,15 +184,20 @@ export class PageReader {
         .filter((part) => !/^(?:Electron|Alex|alex|gethiredwithalex)\//i.test(part))
         .join(' '),
     );
-    pages.webRequest.onBeforeRequest((details, done) => {
+    const check = async (details: Electron.OnBeforeRequestListenerDetails) => {
       const { protocol, hostname } = new URL(details.url);
-      if (protocol === 'data:' || protocol === 'blob:') return done({});
-      if (!/^https?:$/.test(protocol) || !NEEDED.has(details.resourceType)) {
-        return done({ cancel: true });
-      }
-      const cancel = this.isRefused(hostname);
-      if (!cancel) this.loading.add(details.id);
-      done({ cancel });
+      if (protocol === 'data:' || protocol === 'blob:') return true;
+      if (!/^https?:$/.test(protocol) || !NEEDED.has(details.resourceType)) return false;
+      if (this.isRefused(hostname)) return false;
+      if (this.proxied && !(await this.leadsOutside(pages, details.url))) return false;
+      this.loading.add(details.id);
+      return true;
+    };
+    pages.webRequest.onBeforeRequest((details, done) => {
+      check(details).then(
+        (allowed) => done({ cancel: !allowed }),
+        () => done({ cancel: true }),
+      );
     });
     const ended = ({ id }: { id: number }) => {
       this.loading.delete(id);
@@ -202,11 +211,13 @@ export class PageReader {
 
   /**
    * Everything goes through the guard, which checks where each name leads. On a network with a proxy
-   * of its own, that proxy has to be used, and it is the one that looks names up.
+   * of its own, that proxy has to be used, and it is the one that looks names up. Names that skip it
+   * are checked by `leadsOutside`.
    */
   private async chooseRoute(pages: Session, url: string): Promise<void> {
     const route = await session.defaultSession.resolveProxy(url);
-    if (route !== 'DIRECT') return pages.setProxy({ mode: 'system' });
+    this.proxied = route !== 'DIRECT';
+    if (this.proxied) return pages.setProxy({ mode: 'system' });
     this.guard ??= startGuardProxy({ isPrivate: (host) => this.isRefused(host) });
     const { port } = await this.guard.catch((error: unknown) => {
       this.guard = null;
@@ -217,6 +228,16 @@ export class PageReader {
       // Without this, addresses on this computer would skip the guard.
       proxyBypassRules: '<-loopback>',
     });
+  }
+
+  /**
+   * Networks often let their internal names skip the proxy. The browser looks the name up again when
+   * it connects, so this is weaker than the guard.
+   */
+  private async leadsOutside(pages: Session, url: string): Promise<boolean> {
+    if (!(await pages.resolveProxy(url)).includes('DIRECT')) return true;
+    const { endpoints } = await pages.resolveHost(new URL(url).hostname.replace(/^\[|\]$/g, ''));
+    return endpoints.length > 0 && !endpoints.some(({ address }) => this.isRefused(address));
   }
 
   private isRefused(host: string): boolean {

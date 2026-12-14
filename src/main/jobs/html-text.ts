@@ -40,9 +40,16 @@ export function htmlToText(whole: string): string {
       break;
     }
     text += html.slice(position, open);
-    const close = html.indexOf('>', open);
-    if (close === -1) break;
+    // Plain text has this sign too, as in "GPA < 3.0".
+    const isTag = /[a-z/!?]/i.test(html.charAt(open + 1));
+    const close = isTag ? html.indexOf('>', open) : open;
+    if (close === -1) {
+      text += html.slice(open);
+      break;
+    }
+    if (!isTag) text += '<';
     position = close + 1;
+    if (!isTag) continue;
     const [, slash, rawName] = /^<(\/?)([a-z][a-z\d]*)/i.exec(html.slice(open, open + 20)) ?? [];
     const name = rawName?.toLowerCase();
     if (!name) continue;

@@ -96,6 +96,8 @@ test('works through several links, and says which ones it did not add', async ({
   await expect(page.getByText('This job is in your list already:')).toBeVisible();
   await page.getByRole('button', { name: 'Add anyway' }).click();
   await expect(list(page).getByRole('listitem')).toHaveCount(3);
+  // The button is gone, so the focus needs a new place.
+  await expect(page.getByLabel('Links to job postings')).toBeFocused();
 });
 
 test('offers to paste the text when a page cannot be read', async ({ launch }) => {
@@ -129,6 +131,9 @@ test('pasting works without opening any page', async ({ launch }) => {
   await addText(page, posting);
   await expect(page.getByText('This posting is in your list already.')).toBeVisible();
   await expect(list(page).getByRole('listitem')).toHaveCount(1);
+  await page.getByRole('button', { name: 'Add anyway' }).click();
+  await expect(list(page).getByRole('listitem')).toHaveCount(2);
+  await expect(page.getByLabel('Text of the job posting')).toBeFocused();
 });
 
 test('without a model, the user can fill in a job and delete it', async ({ launch }) => {

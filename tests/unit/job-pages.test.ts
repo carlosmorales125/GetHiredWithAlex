@@ -193,3 +193,14 @@ describe('boardFor', () => {
     }
   });
 });
+
+describe('a "<" that is not a tag', () => {
+  it.each([
+    ['GPA < 3.0 is fine. Nursing license needed.', 'GPA < 3.0 is fine. Nursing license needed.'],
+    ['<2 years of experience is fine', '<2 years of experience is fine'],
+    ['<p>Lift < 20 kg</p><p>RN license</p>', 'Lift < 20 kg\n\nRN license'],
+    ['Pay <negotiable', 'Pay <negotiable'],
+  ])('stays in %s', (html, text) => {
+    expect(htmlToText(html)).toBe(text);
+  });
+});

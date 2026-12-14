@@ -1,0 +1,116 @@
+import { readFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import { hideDetails, removeForbidden } from '../../src/main/harness/guards/private-details';
+
+const spanish = readFileSync('tests/fixtures/resumes/teacher-es.txt', 'utf8');
+const nurse = `Maya Okafor
+Registered Nurse
+1420 Juniper Street, Apt 3B, Decatur, GA 30030
+(404) 555-0142 | maya.okafor@example.com | linkedin.com/in/maya-okafor-example
+Experience
+Charge Nurse\tJune 2020 – Present
+Peachtree Valley Medical Center, Atlanta, GA
+Maya Okafor was named nurse of the year in 2019-2021.`;
+
+describe('hideDetails', () => {
+  it('replaces who the person is and how to reach them', () => {
+    const { text, details } = hideDetails(nurse);
+    expect(text).not.toMatch(/Maya|Okafor|Juniper|555|@|linkedin/i);
+    expect(text).toContain('Registered Nurse');
+    expect(text).toContain('June 2020 – Present');
+    expect(text).toContain('Peachtree Valley Medical Center, Atlanta, GA');
+    expect(text).toContain('2019-2021');
+    expect(details).toMatchObject({
+      name: 'Maya Okafor',
+      email: 'maya.okafor@example.com',
+      phone: '(404) 555-0142',
+      location: '1420 Juniper Street, Apt 3B, Decatur, GA 30030',
+      links: ['linkedin.com/in/maya-okafor-example'],
+    });
+  });
+
+  it('puts the real values back', () => {
+    const { text, restore } = hideDetails(nurse);
+    expect(restore({ lines: text.split('\n') })).toEqual({ lines: nurse.split('\n') });
+    expect(restore('{{email_9}} {{other}}')).toBe(' {{other}}');
+  });
+
+  it('covers a Spanish resume, with the contact details of a reference', () => {
+    const { text, details } = hideDetails(removeForbidden(spanish));
+    expect(text).not.toMatch(/Lucía|Olmo|612|913|@|1988|12345678Z|casada/);
+    expect(text).toContain('Profesora de Matemáticas, septiembre de 2017 - actualidad');
+    expect(details.name).toBe('Lucía Fernández Ortega');
+  });
+
+  it.each([
+    ['+44 20 7946 0018'],
+    ['+91-98765-43210'],
+    ['06 12 34 56 78'],
+    ['٠١٠١٢٣٤٥٦٧٨'],
+    ['090-1234-5678'],
+  ])('finds the phone number %s', (phone) => {
+    expect(hideDetails(`Jane Doe\n${phone}`).text).toBe('{{name}}\n{{phone_1}}');
+  });
+
+  it.each([
+    ['2015 - 2019'],
+    ['03.2015 – 11.2019'],
+    ['Built with Node.js and ASP.NET'],
+    ['Grew revenue to $12,500,000'],
+    ['B.S. Physics, GPA 3.9/4.0'],
+  ])('leaves %s alone', (line) => {
+    expect(hideDetails(`Jane Doe\nX\n${line}`).text).toContain(line);
+  });
+
+  it.each([
+    ['山田 太郎', '山田 太郎'],
+    ['RÉSUMÉ\nANNA-MARIA O’NEIL', 'ANNA-MARIA O’NEIL'],
+    ['Dr. Nguyễn Văn An, PhD', 'Dr. Nguyễn Văn An'],
+    ['محمد علي حسن', 'محمد علي حسن'],
+  ])('finds the name in %j', (start, name) => {
+    expect(hideDetails(`${start}\nEngineer 2`).details.name).toBe(name);
+  });
+
+  it('works without any details', () => {
+    expect(hideDetails('3 years of experience in sales and marketing').details).toEqual({
+      name: '',
+      email: '',
+      phone: '',
+      location: '',
+      links: [],
+    });
+  });
+});
+
+describe('removeForbidden', () => {
+  it.each([
+    'Date of birth: 14/03/1988',
+    'SSN: 123-45-6789',
+    'Passport No.: X1234567',
+    'Geburtsdatum: 14.03.1988',
+    'Né le 14/03/1988',
+    'Дата рождения: 14.03.1988',
+    '生年月日：1988年3月14日',
+    '出生日期：1988年3月',
+    'تاريخ الميلاد: 14/03/1988',
+    'जन्म तिथि: 14/03/1988',
+    'জন্ম তারিখ: 14/03/1988',
+    'తేదీ పుట్టిన: 14/03/1988'.replace('తేదీ పుట్టిన', 'పుట్టిన తేదీ'),
+    'Ngày sinh: 14/03/1988',
+    'Tanggal lahir: 14 Maret 1988',
+    'تاریخ پیدائش: 14/03/1988',
+    'CPF: 123.456.789-00',
+    'Marital status: Single',
+    'Religion: None',
+  ])('removes %s', (line) => {
+    expect(removeForbidden(`Jane Doe\n${line}\nNurse`)).toBe('Jane Doe\nNurse');
+  });
+  it('removes only the part that matters, and a value on the next line', () => {
+    expect(removeForbidden('Jane | Born: 1988-03-14 | Austin')).toBe('Jane | Austin');
+    expect(removeForbidden('Date of birth:\n14/03/1988\nNurse')).toBe('Nurse');
+  });
+  it('keeps work that uses the same words', () => {
+    const line = 'Religion teacher\nGender studies, Yale\nManaged passport services: 20 staff';
+    expect(removeForbidden(line)).toBe(line);
+  });
+});

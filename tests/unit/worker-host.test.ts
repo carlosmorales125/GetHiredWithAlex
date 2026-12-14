@@ -92,6 +92,8 @@ beforeEach(async () => {
       return child;
     },
     handlers: {
+      'page:read': () => ({ ok: false, problem: 'empty' }),
+      'page:cancel': () => {},
       'pdf:export': () => ({ path: '/x.pdf' }),
       notify: () => {},
       'power:keepAwake': () => {},

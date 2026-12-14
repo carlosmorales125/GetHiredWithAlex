@@ -35,6 +35,8 @@ export function readEnvironment() {
     openRouterUrl: (!app.isPackaged && process.env.ALEX_OPENROUTER_URL) || 'https://openrouter.ai',
     /** Where to look for Ollama. Tests must not find the developer's own. */
     ollamaUrl: (!app.isPackaged && process.env.ALEX_OLLAMA_URL) || DEFAULT_ADDRESSES.ollama,
+    /** Tests serve job pages from this computer, which is refused otherwise. */
+    allowPrivatePages: testSwitch('ALEX_PRIVATE_PAGES'),
     windowStateFile: join(userData, 'window-state.json'),
     workerEnv: {
       ...process.env,

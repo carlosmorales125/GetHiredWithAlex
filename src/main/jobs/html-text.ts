@@ -25,10 +25,12 @@ export function decodeEntities(text: string): string {
   });
 }
 
+const MAX_HTML = 2_000_000;
 const BLOCK = /^(?:p|div|section|article|h[1-6]|ul|ol|table|blockquote|header|footer)$/;
 
 /** The text of a piece of HTML, with its lines and bullets. Reads tag by tag, so it can't get stuck. */
-export function htmlToText(html: string): string {
+export function htmlToText(whole: string): string {
+  const html = whole.slice(0, MAX_HTML);
   let text = '';
   let position = 0;
   while (position < html.length) {
@@ -45,9 +47,11 @@ export function htmlToText(html: string): string {
     const name = rawName?.toLowerCase();
     if (!name) continue;
     if (!slash && (name === 'script' || name === 'style')) {
-      const end = html.toLowerCase().indexOf(`</${name}`, position);
-      if (end === -1) break;
-      position = end;
+      const end = name === 'script' ? /<\/script/gi : /<\/style/gi;
+      end.lastIndex = position;
+      const found = end.exec(html);
+      if (!found) break;
+      position = found.index;
     } else if (name === 'br' || name === 'tr') text += '\n';
     else if (name === 'li') text += slash ? '' : '\n- ';
     else if (BLOCK.test(name)) text += '\n\n';
@@ -61,7 +65,7 @@ export function tidyText(text: string): string {
     .replace(/[^\S\n]+/g, ' ')
     .replace(/ ?\n ?/g, '\n')
     .replace(/\n-\s+/g, '\n- ')
-    .replace(/\n{2,}(?=- )/g, '\n')
     .replace(/\n{3,}/g, '\n\n')
+    .replace(/\n\n(?=- )/g, '\n')
     .trim();
 }

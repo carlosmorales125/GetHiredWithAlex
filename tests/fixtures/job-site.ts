@@ -1,0 +1,77 @@
+import { createServer, type ServerResponse } from 'node:http';
+import type { AddressInfo } from 'node:net';
+
+const duties =
+  'You care for patients on the night shift, keep their records, and teach new colleagues. ';
+const posting = `<h1>Night Nurse</h1><p>Peachtree Valley Hospital, Atlanta</p><p>${duties.repeat(4)}</p><ul><li>Active RN license</li><li>Two years in emergency care</li></ul>`;
+const html = (body: string, head = '') =>
+  `<!doctype html><html lang="en"><head><title>Job</title>${head}</head><body>${body}</body></html>`;
+
+/** A site with every kind of job page that Alex has to cope with. */
+export async function startJobSite() {
+  /** Every path that was asked for. */
+  const hits: string[] = [];
+  const held = new Set<ServerResponse>();
+  const pages: Record<string, (response: ServerResponse) => void> = {
+    '/plain': (r) =>
+      r.end(html(`<nav>Home Careers Login</nav><main><article>${posting}</article></main>`)),
+    '/data': (r) =>
+      r.end(
+        html(
+          '<p>Loading</p>',
+          `<script type="application/ld+json">${JSON.stringify({
+            '@type': 'JobPosting',
+            title: 'Night Nurse',
+            hiringOrganization: { name: 'Peachtree Valley Hospital' },
+            description: posting,
+          })}</script>`,
+        ),
+      ),
+    '/script': (r) =>
+      r.end(
+        html(
+          '<div id="app">Loading</div>',
+          `<script>setTimeout(() => { document.getElementById('app').innerHTML = ${JSON.stringify(posting)}; }, 900)</script>`,
+        ),
+      ),
+    '/moved': (r) => r.writeHead(302, { location: '/plain' }).end(),
+    '/moved-by-script': (r) => r.end(html('<script>location.href = "/plain"</script>')),
+    '/gone': (r) => r.writeHead(404).end(html('Not here')),
+    '/robot': (r) => r.writeHead(403).end(html('Please verify you are human')),
+    '/empty': (r) => r.end(html('<p>Hi</p>')),
+    // Tries what a page must not be able to do.
+    '/rude': (r) =>
+      r.end(
+        html(
+          `${posting}<img src="/picture.png"><script>
+            alert('hi'); window.open('/popup'); localStorage.setItem('seen', 'yes');
+            fetch('http://localhost:9/');
+            document.body.append(' node:' + typeof process + ' require:' + typeof require + ' api:' + typeof window.api);
+          </script>`,
+        ),
+      ),
+    '/file': (r) =>
+      r.writeHead(200, { 'content-disposition': 'attachment; filename="job.zip"' }).end('zip'),
+    '/slow': (r) => void held.add(r),
+  };
+  const server = createServer((request, response) => {
+    hits.push(request.url!);
+    response.setHeader('content-type', 'text/html; charset=utf-8');
+    const page = pages[request.url!];
+    if (page) page(response);
+    else response.writeHead(404).end();
+  });
+  await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
+  const { port } = server.address() as AddressInfo;
+  return {
+    port,
+    url: `http://127.0.0.1:${port}`,
+    hits,
+    close: () =>
+      new Promise<void>((resolve) => {
+        server.close(() => resolve());
+        server.closeAllConnections();
+      }),
+  };
+}
+export type JobSite = Awaited<ReturnType<typeof startJobSite>>;

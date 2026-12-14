@@ -25,6 +25,10 @@ export default defineConfig(
   },
   { files: ['**/*.js'], languageOptions: { globals: globals.node } },
   {
+    files: ['src/main/jobs/in-page.js'],
+    languageOptions: { globals: { document: 'readonly', Readability: 'readonly' } },
+  },
+  {
     files: ['src/renderer/**/*.tsx'],
     extends: [jsxA11y.flatConfigs.strict, reactHooks.configs.flat['recommended-latest']],
     plugins: { local: { rules: { 'logical-classes': logicalClasses } } },

@@ -46,11 +46,24 @@ describe('isPrivateAddress', () => {
     'fd00::1',
     '::ffff:192.168.1.1',
     '[::ffff:c0a8:101]',
+    '::127.0.0.1',
+    '64:ff9b::192.168.1.1',
+    '64:ff9b:1::1',
+    '2002:c0a8:101::1',
+    'fec0::1',
+    'fe80::1%en0',
+    'intranet',
+    'router.home',
   ])('is true for %s', (host) => expect(isPrivateAddress(host)).toBe(true));
-  it.each(['example.com', '8.8.8.8', '172.32.0.1', '2606:4700::1111', 'localhost.example.com'])(
-    'is false for %s',
-    (host) => expect(isPrivateAddress(host)).toBe(false),
-  );
+  it.each([
+    'example.com',
+    '8.8.8.8',
+    '172.32.0.1',
+    '2606:4700::1111',
+    '64:ff9b::8.8.8.8',
+    '2002:808:808::1',
+    'localhost.example.com',
+  ])('is false for %s', (host) => expect(isPrivateAddress(host)).toBe(false));
 });
 
 describe('htmlToText', () => {
@@ -61,10 +74,16 @@ describe('htmlToText', () => {
       'About us\n\nNurses & carers\nwanted — now\n- Night shifts\n- 3+ years',
     );
   });
+  it('is not confused by letters that grow when made small', () => {
+    expect(htmlToText('İİİİ<script>x</script><p>Nurse</p>')).toBe('İİİİ\n\nNurse');
+  });
   it('stays fast on broken markup', () => {
     const begin = performance.now();
     htmlToText('<script '.repeat(50_000));
     htmlToText('<'.repeat(200_000));
+    htmlToText('<p>'.repeat(100_000));
+    htmlToText('<script></script>'.repeat(50_000));
+    htmlToText('\n-'.repeat(200_000));
     expect(performance.now() - begin).toBeLessThan(1_000);
   });
 });

@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { pageProblemSchema, pageSchema } from './job';
 import { documentProblemSchema } from './resume';
 import { graphNameSchema, harnessEvents, runIdSchema, targetsSchema } from './harness';
 
@@ -64,6 +65,15 @@ export const hostMethods = {
     }),
     output: z.object({ path: z.string() }),
   },
+  /** Reads a job posting. In main, because only main can open a page. */
+  'page:read': {
+    input: z.object({ url: z.url() }),
+    output: z.discriminatedUnion('ok', [
+      z.object({ ok: z.literal(true), page: pageSchema }),
+      z.object({ ok: z.literal(false), problem: pageProblemSchema }),
+    ]),
+  },
+  'page:cancel': { input: z.object({}), output: z.void() },
   /** Texts must be translated already, and must not hold personal details. */
   notify: { input: z.object({ title: z.string(), body: z.string() }), output: z.void() },
   /** Keeps the computer awake while a job is being worked on. */

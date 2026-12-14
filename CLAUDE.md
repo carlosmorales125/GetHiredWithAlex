@@ -7,10 +7,10 @@ Published by **Quanhex LLC** (Roswell, Georgia; https://www.quanhex.com; contact
 The full plan with milestones and acceptance criteria is in `docs/IMPLEMENTATION_PLAN.md`. Read it before starting a milestone.
 
 ## Status
-- Current milestone: M1 (AI providers and settings), built on branch `m1-ai-providers`, not merged yet
+- Current milestone: M2 (base resume library), on branch `m2-resume-library`
+- Done: M1 (AI providers and settings)
   - Built: OpenRouter sign-in and keys, model list with live prices, a model per task, Ollama, LM Studio and custom servers, the agent harness with checkpoints, and the Settings sections that have something to set. "Try Alex" in Settings runs the whole path; remove it when real resume writing exists.
   - Still to check by hand: "Try Alex" with a free OpenRouter model, the real LM Studio app, VoiceOver and NVDA
-- Next: M2 (base resume library)
 - Done: M0 (scaffold), checked on macOS arm64 only
 - Still open from M0: CI has never run (`.github/workflows/ci.yml` starts by hand only, to save Actions minutes), so Windows and Linux are untested; manual checks of Cmd+C/V, OS display scaling and multiple monitors
 - Notes:

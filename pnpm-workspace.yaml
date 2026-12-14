@@ -1,0 +1,11 @@
+# Only these packages may run install scripts.
+onlyBuiltDependencies:
+  - electron
+  - esbuild
+# better-sqlite3 ships N-API prebuilds that work in both Node and Electron, so nothing is compiled.
+ignoredBuiltDependencies:
+  - better-sqlite3-multiple-ciphers
+  - electron-winstaller
+# Every package that asks for better-sqlite3 gets the build with encryption support.
+overrides:
+  better-sqlite3: npm:better-sqlite3-multiple-ciphers@13.2.0

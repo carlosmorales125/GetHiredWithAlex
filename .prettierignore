@@ -1,0 +1,8 @@
+pnpm-lock.yaml
+out/
+dist/
+test-results/
+playwright-report/
+src/main/db/migrations/
+docs/
+CLAUDE.md

@@ -64,7 +64,7 @@ describe('hideDetails', () => {
     ['2015/2016 2016/2017'],
     ['Built with Node.js and ASP.NET'],
     ['Grew revenue to $12,500,000'],
-    ['B.S. Physics, GPA 3.9/4.0'],
+    ['GPA 3.9/4.0 and 2016'],
   ])('leaves %s alone', (line) => {
     expect(hideDetails(`Jane Doe\njane.doe@example.com\n${line}`).text).toContain(line);
   });
@@ -158,11 +158,18 @@ describe('hideDetails', () => {
   it.each([
     ['at the top', 'Maya Okafor\nSales Manager\nsales@acme.example'],
     ['whole title', 'Sales Manager\nMaya Okafor\nsales.manager@acme.example'],
+    ['an unusual title', 'Human Resources\nMaya Okafor\nhuman.resources@acme.example'],
+    ['another', 'Maya Okafor\nProduct Owner\nproduct.owner@acme.example'],
     ['in Spanish', 'Gerente Ventas\nMaya Okafor\ngerente.ventas@acme.example'],
     ['before the name', 'Sales Manager\nMaya Okafor\nsales@acme.example'],
     ['far below', `Maya Okafor\nSales Manager\n${'Sold things.\n'.repeat(12)}sales@acme.example`],
   ])('hides the name when a shared mailbox spells the job title: %s', (_, resume) => {
     expect(hideDetails(resume).text).not.toMatch(/Maya|Okafor/);
+  });
+
+  it('shows the model an obvious job title', () => {
+    const top = 'Maya Okafor\nRegistered Nurse\nmaya.okafor@example.com';
+    expect(hideDetails(top).text).toBe('{{name}}\nRegistered Nurse\n{{email_1}}');
   });
 
   it('prefers the first line over a job title that a shared mailbox spells', () => {

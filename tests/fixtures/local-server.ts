@@ -32,6 +32,8 @@ export async function startModelServer() {
     'llama3.2:latest': { size: 2 * GB, context: 131_072, capabilities: ['completion', 'tools'] },
     'huge:latest': { size: 24 * GB, context: 262_144, capabilities: ['completion', 'tools'] },
     'embedder:latest': { size: 0.3 * GB, context: 2048, capabilities: ['embedding'] },
+    'gpt-oss:120b-cloud': { size: 384, context: 131_072, capabilities: ['completion', 'tools'] },
+    'renamed:latest': { size: 384, context: 131_072, capabilities: ['completion', 'tools'] },
     'small:latest': { size: 1 * GB, context: 8192, capabilities: ['completion'] },
   };
 
@@ -100,6 +102,10 @@ export async function startModelServer() {
           name,
           model: name,
           size: ollamaModels[name]?.size ?? GB,
+          // A cloud model can be copied under any name, but keeps these.
+          ...(name === 'renamed:latest'
+            ? { remote_host: 'https://ollama.com', remote_model: 'gpt-oss:120b' }
+            : {}),
         }));
         return send(response, 200, { models });
       }

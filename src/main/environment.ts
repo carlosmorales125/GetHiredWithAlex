@@ -1,5 +1,6 @@
 import { join } from 'node:path';
 import { app } from 'electron';
+import { DEFAULT_ADDRESSES } from '@shared/local-server';
 import { PSEUDO_RTL, type UiLanguage } from '@shared/languages';
 import { TRACING_OFF } from './startup';
 
@@ -30,6 +31,8 @@ export function readEnvironment() {
     secretsFile: join(userData, 'secrets.bin'),
     /** Tests use a stand-in on this computer. */
     openRouterUrl: (!app.isPackaged && process.env.ALEX_OPENROUTER_URL) || 'https://openrouter.ai',
+    /** Where to look for Ollama. Tests must not find the developer's own. */
+    ollamaUrl: (!app.isPackaged && process.env.ALEX_OLLAMA_URL) || DEFAULT_ADDRESSES.ollama,
     windowStateFile: join(userData, 'window-state.json'),
     workerEnv: {
       ...process.env,

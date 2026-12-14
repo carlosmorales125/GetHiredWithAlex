@@ -12,10 +12,11 @@ const free = (id: string, changes: Partial<ModelInfo> = {}): ModelInfo => ({
   price: { input: 0, output: 0, highestInput: 0, highestOutput: 0 },
   sizeBytes: null,
   tooBig: false,
+  runs: 'elsewhere',
   ...changes,
 });
 const local = (id: string, sizeBytes: number, changes: Partial<ModelInfo> = {}) =>
-  free(id, { provider: 'local', price: null, sizeBytes, ...changes });
+  free(id, { provider: 'local', price: null, sizeBytes, runs: 'this_computer', ...changes });
 const paid = free('a/paid', {
   price: { input: 1, output: 1, highestInput: 1, highestOutput: 1 },
 });
@@ -41,6 +42,9 @@ describe('chooseModel', () => {
   });
   it('accepts a tested local model whose server does not tell its context', () => {
     expect(chooseModel('resume', [local('s', 0, { contextLength: null })])).toBe('s');
+  });
+  it('never picks a model that sends the text to the internet through a local server', () => {
+    expect(chooseModel('resume', [local('big:cloud', 9e9, { runs: 'elsewhere' })])).toBeNull();
   });
   it('never picks an untested local model', () => {
     expect(chooseModel('apply', [local('s', 2e9, { tools: null })])).toBeNull();

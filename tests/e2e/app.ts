@@ -40,13 +40,20 @@ function environment(extra: Record<string, string> = {}): Record<string, string>
     (entry): entry is [string, string] =>
       entry[1] !== undefined && entry[0] !== 'ELECTRON_RENDERER_URL',
   );
-  return { ...Object.fromEntries(inherited), ALEX_TEST_HOOKS: '1', ...extra };
+  return {
+    ...Object.fromEntries(inherited),
+    ALEX_TEST_HOOKS: '1',
+    // Nothing listens here, so a test that forgets its stand-in server can't reach the real one.
+    ALEX_OPENROUTER_URL: 'http://127.0.0.1:9',
+    ALEX_OLLAMA_URL: 'http://127.0.0.1:9',
+    ...extra,
+  };
 }
 
 /** `launch` starts the built app; every launch in one test shares the same user data folder. */
 export const test = base.extend<{
   userData: string;
-  launch: (extra?: Record<string, string>) => Promise<Alex>;
+  launch: (extra?: Record<string, string>, flags?: string[]) => Promise<Alex>;
 }>({
   // eslint-disable-next-line no-empty-pattern
   userData: async ({}, provide) => {
@@ -56,9 +63,9 @@ export const test = base.extend<{
   },
   launch: async ({ userData }, provide) => {
     const running = new Set<ElectronApplication>();
-    await provide(async (extra) => {
+    await provide(async (extra, flags = []) => {
       const app = await _electron.launch({
-        args: launchArguments(userData),
+        args: [...launchArguments(userData), ...flags],
         cwd: root,
         env: environment(extra),
         // Playwright pretends the system is light unless told not to.

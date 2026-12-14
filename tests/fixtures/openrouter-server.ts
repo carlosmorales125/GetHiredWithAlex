@@ -1,6 +1,12 @@
 import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import { createServer, type IncomingMessage } from 'node:http';
 import type { AddressInfo } from 'node:net';
+import { join } from 'node:path';
+
+const MODELS: unknown = JSON.parse(
+  readFileSync(join(import.meta.dirname, 'openrouter-models.json'), 'utf8'),
+);
 
 export const GOOD_KEY = 'sk-or-v1-good0000000000000000000000000000000000000000000000000000beef';
 
@@ -21,6 +27,7 @@ export async function startOpenRouterStub() {
     requests.push(`${request.method} ${path}`);
     if (state.failWith) return [state.failWith, 'down'];
 
+    if (path === '/api/v1/models') return [200, MODELS];
     if (path === '/api/v1/key') {
       const key = request.headers.authorization?.replace('Bearer ', '') ?? '';
       if (!state.keys.has(key)) return [401, { error: { message: 'User not found.', code: 401 } }];

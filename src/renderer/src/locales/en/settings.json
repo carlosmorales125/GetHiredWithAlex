@@ -61,7 +61,7 @@
   },
   "local": {
     "title": "Models on your computer",
-    "description": "A free program such as Ollama or LM Studio can run AI models on your own computer. Nothing you write leaves it, and there is no cost per use. It works best on a computer with 16 GB of memory or more.",
+    "description": "A free program such as Ollama or LM Studio can run AI models on your own computer. With a model that runs there, nothing you write leaves it, and there is no cost per use. It works best on a computer with 16 GB of memory or more.",
     "use": "Use models on my computer",
     "found": "{server} is running on this computer.",
     "useFound": "Use {server}",
@@ -124,6 +124,8 @@
     "none": "No model yet. Connect OpenRouter or use a model on your computer.",
     "noneAble": "None of your models can do this task. Choose or download another one.",
     "local": "On your computer, free and private",
+    "ownServer": "On the server you set up",
+    "passedOn": "Runs on the internet, through the program on your computer",
     "free": "OpenRouter, free",
     "cost": "OpenRouter, about {cost} each time",
     "costRange": "OpenRouter, {cost} to {highest} each time, depending on the hour",
@@ -143,6 +145,7 @@
       "small_context": "Can't read enough text at once for this task",
       "too_big": "Probably too large for this computer's memory",
       "untested": "Not tested yet",
+      "sends_out": "Sends your resume and the job description over the internet",
       "unknown_context": "Make sure it can read at least {words} words at once"
     }
   },

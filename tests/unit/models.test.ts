@@ -11,6 +11,7 @@ const model = (changes: Partial<ModelInfo> = {}): ModelInfo => ({
   price: { input: 1e-6, output: 2e-6, highestInput: 1e-6, highestOutput: 2e-6 },
   sizeBytes: null,
   tooBig: false,
+  runs: 'elsewhere',
   ...changes,
 });
 
@@ -35,6 +36,13 @@ describe('problemsFor', () => {
     expect(problemsFor(model({ structured: null }), 'resume')).toEqual(['untested']);
     expect(problemsFor(model({ tooBig: true }), 'resume')).toEqual(['too_big']);
   });
+});
+
+it('warns when a model on the local server really runs on the internet', () => {
+  const cloud = model({ provider: 'local', price: null, runs: 'elsewhere' });
+  expect(problemsFor(cloud, 'resume')).toEqual(['sends_out']);
+  expect(problemsFor({ ...cloud, runs: 'this_computer' }, 'resume')).toEqual([]);
+  expect(problemsFor(model(), 'resume')).toEqual([]);
 });
 
 describe('estimateCost', () => {

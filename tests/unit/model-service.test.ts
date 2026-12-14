@@ -19,10 +19,11 @@ const info = (id: string, changes: Partial<ModelInfo> = {}): ModelInfo => ({
   price: { input: 0, output: 0, highestInput: 0, highestOutput: 0 },
   sizeBytes: null,
   tooBig: false,
+  runs: 'elsewhere',
   ...changes,
 });
 const localInfo = (id: string, changes: Partial<ModelInfo> = {}) =>
-  info(id, { provider: 'local', price: null, sizeBytes: 2e9, ...changes });
+  info(id, { provider: 'local', price: null, sizeBytes: 2e9, runs: 'this_computer', ...changes });
 
 let settings: Settings;
 let cloud: ModelList;
@@ -31,6 +32,7 @@ let connected: boolean;
 let key: LocalServerKey | null;
 let service: ModelService;
 let keysUsed: (string | null)[];
+let listed: number;
 
 beforeEach(() => {
   settings = { ...DEFAULT_SETTINGS };
@@ -40,6 +42,7 @@ beforeEach(() => {
   connected = true;
   key = null;
   keysUsed = [];
+  listed = 0;
   service = new ModelService({
     openRouterUrl: 'https://openrouter.ai',
     settings: {
@@ -47,7 +50,12 @@ beforeEach(() => {
       update: (patch) => (settings = { ...settings, ...patch }),
     },
     isConnected: () => connected,
-    catalog: { list: () => Promise.resolve(cloud) },
+    catalog: {
+      list: () => {
+        listed += 1;
+        return Promise.resolve(cloud);
+      },
+    },
     local: {
       list: (_server, used) => {
         keysUsed.push(used);
@@ -84,6 +92,8 @@ describe('the model for each task', () => {
     connected = false;
     expect(await chosen()).toEqual({ resume: null, cover_letter: null, apply: null });
     expect(await service.targets()).toEqual({});
+    // Someone who uses local models only never contacts OpenRouter.
+    expect(listed).toBe(0);
   });
   it('is local with only a local server', async () => {
     connected = false;
@@ -118,12 +128,19 @@ describe('the model for each task', () => {
       automatic: true,
     });
   });
-  it('never calls a server elsewhere private', async () => {
-    connected = false;
-    settings.use_local = true;
-    settings.local_server = { kind: 'ollama', address: 'http://192.168.1.4:11434' };
-    expect((await service.overview()).allLocal).toBe(false);
-  });
+  it.each(['elsewhere', 'unknown'] as const)(
+    'never calls a picked model private when it runs %s',
+    async (runs) => {
+      settings.use_local = true;
+      settings.browser_agent = 'off';
+      settings.model_resume = { provider: 'local', model: 'picked' };
+      local.models = [localInfo('llama3.2:latest'), localInfo('picked', { runs })];
+      expect((await service.overview()).allLocal).toBe(false);
+      // Nothing is known about a model that isn't in the list.
+      local.models = [localInfo('llama3.2:latest')];
+      expect((await service.overview()).allLocal).toBe(false);
+    },
+  );
 });
 
 describe('targets', () => {

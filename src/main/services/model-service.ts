@@ -32,13 +32,15 @@ export class ModelService {
   async overview(): Promise<ModelOverview> {
     const settings = this.options.settings.get();
     const key = keyFor(settings.local_server.address, this.options.secrets.localServerKey);
+    const connected = this.options.isConnected();
     const [cloud, local] = await Promise.all([
-      settings.use_openrouter ? this.options.catalog.list() : { state: 'off' as const, models: [] },
+      settings.use_openrouter && connected
+        ? this.options.catalog.list()
+        : { state: 'off' as const, models: [] },
       settings.use_local
         ? this.options.local.list(settings.local_server, key)
         : { state: 'off' as const, models: [] },
     ]);
-    const connected = this.options.isConnected();
     const usable = {
       openrouter: settings.use_openrouter && connected,
       local: settings.use_local,
@@ -62,16 +64,15 @@ export class ModelService {
       apply: choose('apply'),
     };
 
-    const address = checkAddress(settings.local_server.address);
+    const staysHere = ({ ref }: ModelOverview['tasks'][Task]) =>
+      ref?.provider === 'local' &&
+      local.models.find(({ id }) => id === ref.model)?.runs === 'this_computer';
     const used = TASKS.filter((task) => task !== 'apply' || settings.browser_agent !== 'off');
     return {
       openRouter: { connected, ...cloud },
       local: { ...local, hasKey: key !== null },
       tasks,
-      allLocal:
-        address.ok &&
-        address.scope === 'this_computer' &&
-        used.every((task) => tasks[task].ref?.provider === 'local'),
+      allLocal: used.every((task) => staysHere(tasks[task])),
     };
   }
 

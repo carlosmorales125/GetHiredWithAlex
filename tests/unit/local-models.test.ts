@@ -32,10 +32,28 @@ describe('Ollama', () => {
           structured: 'schema',
           price: null,
           tooBig: false,
+          runs: 'this_computer',
         },
         { id: 'huge:latest', tooBig: true },
       ],
     });
+  });
+
+  it('tells cloud models from local ones', async () => {
+    stub.state.installed = ['llama3.2:latest', 'gpt-oss:120b-cloud', 'renamed:latest'];
+    const { models } = await local.list({ kind: 'ollama', address: stub.url }, null);
+    expect(models.map(({ runs }) => runs)).toEqual(['this_computer', 'elsewhere', 'elsewhere']);
+  });
+
+  it('makes no promise about a server on another computer', async () => {
+    const elsewhere = new LocalModels({
+      fetch: (url, init) => fetch(url.replace('http://192.168.1.4:11434', stub.url), init),
+      totalMemory: 16e9,
+      tested: () => null,
+    });
+    const server = { kind: 'ollama', address: 'http://192.168.1.4:11434' } as const;
+    const { models } = await elsewhere.list(server, null);
+    expect(models.map(({ runs }) => runs)).toEqual(['unknown', 'unknown']);
   });
 
   it('downloads a model and reports progress', async () => {
@@ -90,7 +108,7 @@ describe('other servers', () => {
 
   it('marks models as untested until they have been tested', async () => {
     expect((await local.list(server(), null)).models).toMatchObject([
-      { id: 'my-model', tools: null, structured: null, contextLength: null },
+      { id: 'my-model', tools: null, structured: null, contextLength: null, runs: 'unknown' },
     ]);
     tested.set(`${stub.url}/v1 my-model`, { structured: 'json', tools: false });
     expect((await local.list(server(), null)).models).toMatchObject([

@@ -34,6 +34,11 @@ export const modelInfoSchema = z.object({
   sizeBytes: z.number().nullable(),
   /** It likely doesn't fit in this computer's memory. */
   tooBig: z.boolean(),
+  /**
+   * Where the text goes. Some models on a local server only pass it on to the internet, and some
+   * servers don't say, so `this_computer` is used only when it is certain.
+   */
+  runs: z.enum(['this_computer', 'elsewhere', 'unknown']),
 });
 export type ModelInfo = z.infer<typeof modelInfoSchema>;
 
@@ -51,7 +56,7 @@ export const TASK_NEEDS: Record<
 };
 
 export type ModelProblem =
-  'no_tools' | 'small_context' | 'too_big' | 'untested' | 'unknown_context';
+  'no_tools' | 'small_context' | 'too_big' | 'untested' | 'unknown_context' | 'sends_out';
 
 /** These stop a model from doing the task. The other problems are warnings. */
 export const BLOCKING: readonly ModelProblem[] = ['no_tools', 'small_context'];
@@ -66,6 +71,7 @@ export function problemsFor(model: ModelInfo, task: Task): ModelProblem[] {
   if (model.tooBig) problems.push('too_big');
   if (model.structured === null || (needs.tools && model.tools === null)) problems.push('untested');
   if (model.contextLength === null) problems.push('unknown_context');
+  if (model.provider === 'local' && model.runs === 'elsewhere') problems.push('sends_out');
   return problems;
 }
 

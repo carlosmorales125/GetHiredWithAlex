@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { DEFAULT_ADDRESSES, type LocalServer } from '@shared/local-server';
+import { checkAddress, DEFAULT_ADDRESSES, type LocalServer } from '@shared/local-server';
 import type { ModelInfo } from '@shared/models';
 
 type Fetch = (url: string, init: RequestInit) => Promise<Response>;
@@ -23,7 +23,16 @@ const REQUEST_TIMEOUT_MS = 5_000;
 /** The rest is needed by the system, other apps and the text being worked on. */
 const USABLE_MEMORY = 0.75;
 
-const ollamaTags = z.object({ models: z.array(z.object({ name: z.string(), size: z.number() })) });
+const ollamaTags = z.object({
+  models: z.array(
+    z.object({
+      name: z.string(),
+      size: z.number(),
+      remote_host: z.string().optional(),
+      remote_model: z.string().optional(),
+    }),
+  ),
+});
 const ollamaShow = z.object({
   capabilities: z.array(z.string()).default([]),
   model_info: z.record(z.string(), z.unknown()).default({}),
@@ -59,6 +68,12 @@ class HttpError extends Error {
 
 /** LM Studio has its own API next to the OpenAI one, so either address works. */
 const withoutVersion = (address: string) => address.replace(/\/v1$/, '');
+
+/** Another computer may be private too, but Alex can't promise it. */
+function placeOf(address: string): ModelInfo['runs'] {
+  const checked = checkAddress(address);
+  return checked.ok && checked.scope === 'this_computer' ? 'this_computer' : 'unknown';
+}
 
 /** Talks to model servers on the user's computer or network. Chat requests go through the harness. */
 export class LocalModels {
@@ -137,7 +152,8 @@ export class LocalModels {
   private async readOllama(address: string, key: string | null): Promise<ModelInfo[]> {
     const { models } = ollamaTags.parse(await this.request(`${address}/api/tags`, key));
     const described = await Promise.all(
-      models.map(async ({ name, size }) => {
+      models.map(async ({ name, size, remote_host, remote_model }) => {
+        const cloud = remote_host || remote_model || /[:-]cloud$/.test(name);
         const show = await this.request(`${address}/api/show`, key, { model: name })
           .then((reply) => ollamaShow.parse(reply))
           .catch(() => null);
@@ -151,6 +167,7 @@ export class LocalModels {
           tools: show?.capabilities.includes('tools') ?? null,
           structured: 'schema',
           sizeBytes: size,
+          runs: cloud ? 'elsewhere' : placeOf(address),
         });
       }),
     );
@@ -170,6 +187,7 @@ export class LocalModels {
           tools: model.capabilities?.trained_for_tool_use ?? null,
           structured: 'schema',
           sizeBytes: model.size_bytes ?? null,
+          runs: placeOf(address),
         }),
       );
   }
@@ -184,13 +202,18 @@ export class LocalModels {
         tools: tested?.tools ?? null,
         structured: tested?.structured ?? null,
         sizeBytes: null,
+        // It may be a relay to a service on the internet.
+        runs: 'unknown',
       });
     });
   }
 
   private describe(
     id: string,
-    known: Pick<ModelInfo, 'name' | 'contextLength' | 'tools' | 'structured' | 'sizeBytes'>,
+    known: Pick<
+      ModelInfo,
+      'name' | 'contextLength' | 'tools' | 'structured' | 'sizeBytes' | 'runs'
+    >,
   ): ModelInfo {
     const tooBig = (known.sizeBytes ?? 0) > this.options.totalMemory * USABLE_MEMORY;
     return { provider: 'local', id, price: null, tooBig, ...known };

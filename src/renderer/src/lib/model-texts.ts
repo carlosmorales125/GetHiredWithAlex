@@ -23,7 +23,14 @@ export function useModelTexts(task: Task) {
     money,
     price(model: ModelInfo): string {
       const cost = estimateCost(model, task);
-      if (!cost) return t('models.local');
+      if (!cost) {
+        const places = {
+          this_computer: 'local',
+          elsewhere: 'passedOn',
+          unknown: 'ownServer',
+        } as const;
+        return t(`models.${places[model.runs]}`);
+      }
       if (isFree(model)) return t('models.free');
       if (cost.highest > cost.usual) {
         return t('models.costRange', { cost: money(cost.usual), highest: money(cost.highest) });

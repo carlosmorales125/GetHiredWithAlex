@@ -50,6 +50,7 @@ function readModel(entry: unknown): ModelInfo | null {
     },
     sizeBytes: null,
     tooBig: false,
+    runs: 'elsewhere',
   };
 }
 

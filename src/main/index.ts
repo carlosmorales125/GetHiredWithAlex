@@ -2,6 +2,7 @@ import { totalmem } from 'node:os';
 import { app, BrowserWindow, dialog, ipcMain, Menu, nativeTheme, net } from 'electron';
 import type { Appearance, IpcEvent, IpcEventPayload } from '@shared/ipc-contract';
 import { resolveUiLanguage } from '@shared/languages';
+import { DEFAULT_ADDRESSES } from '@shared/local-server';
 import { registerAppScheme, serveApp } from './app-protocol';
 import { openDatabase, type AlexDatabase } from './db';
 import { readEnvironment, type Environment } from './environment';
@@ -113,6 +114,7 @@ async function start(environment: Environment): Promise<void> {
     fetch: fetchFromMain,
     totalMemory: totalmem(),
     tested: (server, model) => capabilities.read(server, model),
+    defaults: { ollama: environment.ollamaUrl, lmstudio: DEFAULT_ADDRESSES.lmstudio },
   });
   const models = new ModelService({
     openRouterUrl: environment.openRouterUrl,

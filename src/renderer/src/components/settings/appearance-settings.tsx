@@ -84,12 +84,12 @@ export function AppearanceSettings() {
           theme,
           t(`appearance.themeOption.${theme}`),
         ])}
-        onChange={(theme) => save.mutate({ theme })}
+        onChange={(theme) => save.mutateAsync({ theme })}
       />
       <Toggle
         label={t('appearance.highContrast')}
         checked={settings.high_contrast}
-        onChange={(high_contrast) => save.mutate({ high_contrast })}
+        onChange={(high_contrast) => save.mutateAsync({ high_contrast })}
       />
       <TextSize />
       <Choice
@@ -99,7 +99,7 @@ export function AppearanceSettings() {
           font,
           t(`appearance.fontOption.${font}`),
         ])}
-        onChange={(font_family) => save.mutate({ font_family })}
+        onChange={(font_family) => save.mutateAsync({ font_family })}
       />
       <Choice
         legend={t('appearance.spacing')}
@@ -108,12 +108,12 @@ export function AppearanceSettings() {
           spacing,
           t(`appearance.spacingOption.${spacing}`),
         ])}
-        onChange={(line_spacing) => save.mutate({ line_spacing })}
+        onChange={(line_spacing) => save.mutateAsync({ line_spacing })}
       />
       <Toggle
         label={t('appearance.reduceMotion')}
         checked={settings.reduce_motion}
-        onChange={(reduce_motion) => save.mutate({ reduce_motion })}
+        onChange={(reduce_motion) => save.mutateAsync({ reduce_motion })}
       />
       {save.isError && (
         <div className="mt-4">
@@ -130,24 +130,34 @@ const toOption = ({ code, name }: { code: string; name: string }) => ({
   lang: code,
 });
 
+const readLanguage = (value: string) => (value === '' ? null : (value as LanguageCode));
+
+export function InterfaceLanguage() {
+  const { t } = useTranslation('settings');
+  const { settings } = useAppearance();
+  const save = useSaveSettings();
+  return (
+    <Select
+      label={t('language.interface')}
+      value={settings.ui_language ?? ''}
+      options={[{ value: '', label: t('language.system') }, ...availableLanguages.map(toOption)]}
+      onChange={(value) => save.mutateAsync({ ui_language: readLanguage(value) })}
+    />
+  );
+}
+
 export function LanguageSettings() {
   const { t } = useTranslation('settings');
   const { settings } = useAppearance();
   const save = useSaveSettings();
-  const read = (value: string) => (value === '' ? null : (value as LanguageCode));
   return (
     <Section id="language" title={t('language.title')}>
-      <Select
-        label={t('language.interface')}
-        value={settings.ui_language ?? ''}
-        options={[{ value: '', label: t('language.system') }, ...availableLanguages.map(toOption)]}
-        onChange={(value) => save.mutate({ ui_language: read(value) })}
-      />
+      <InterfaceLanguage />
       <Select
         label={t('language.document')}
         value={settings.document_language ?? ''}
         options={[{ value: '', label: t('language.posting') }, ...LANGUAGES.map(toOption)]}
-        onChange={(value) => save.mutate({ document_language: read(value) })}
+        onChange={(value) => save.mutateAsync({ document_language: readLanguage(value) })}
       />
       {save.isError && (
         <div className="mt-4">

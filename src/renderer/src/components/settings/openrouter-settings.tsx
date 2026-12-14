@@ -213,7 +213,7 @@ export function OpenRouterSettings() {
       <Toggle
         label={t('openRouter.use')}
         checked={settings.use_openrouter}
-        onChange={(use_openrouter) => save.mutate({ use_openrouter })}
+        onChange={(use_openrouter) => save.mutateAsync({ use_openrouter })}
       />
 
       {query.isError && (

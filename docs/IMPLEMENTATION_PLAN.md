@@ -873,10 +873,12 @@ Each milestone ends with: `pnpm lint`, `pnpm typecheck` and `pnpm test` passing,
 ### M2. Base resume library
 **Tasks**
 1. Import PDF, DOCX, TXT, MD (drag and drop or file picker). Copy the original into `files/`.
-2. Extract text; run the small `import-resume` graph (`extract_text` → `structure_resume` → `validate`) to get structured resume JSON validated with zod.
+2. Extract text; run the small `import-resume` graph (`structure_resume` → `validate` → `add_details`) to get structured resume JSON validated with zod. The worker extracts the text before the graph starts, so a resume is kept, and can be filled in by hand, even without a model.
 3. Resume editor: a form-based editor over the structured JSON (sections, add/remove/reorder bullets) plus a raw text view.
 4. Multiple resumes: name, set default, duplicate, delete. These actions are available both on the Resumes screen and in Settings → Resumes. Deleting the default resume asks the user to pick a new default.
 5. Onboarding wizard: Welcome and accept User Agreement (links to both legal documents, section 12) → Choose AI: OpenRouter, local models, or both (detects running Ollama / LM Studio; links to install guides if none; recommends models that fit the computer) → Import resumes → Upload past cover letters (optional; Alex matches your style) → Profile basics → Share email (optional, unchecked, skippable; section 12) → Done. Can be resumed if closed.
+
+   *Built in M2:* Welcome → Choose AI → Import resumes → Done. The other steps come with the features they need: User Agreement and email in M11, cover letters in M4, profile in M5. Add them to `ONBOARDING_STEPS` in `src/shared/settings.ts`.
 
 **Acceptance criteria**
 - The three fixture resumes (PDF, DOCX, TXT) import and structure correctly (unit tests with a mocked LLM, plus one recorded real response).

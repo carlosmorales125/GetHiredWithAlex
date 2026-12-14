@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { Screen } from '@/components/screen';
+import { ResumeLibrary } from '@/components/resumes/library';
 import { AgentSettings } from '@/components/settings/agent-settings';
 import { AppearanceSettings, LanguageSettings } from '@/components/settings/appearance-settings';
 import { Section } from '@/components/settings/fields';
@@ -7,7 +8,7 @@ import { LocalSettings } from '@/components/settings/local-settings';
 import { ModelSettings } from '@/components/settings/model-settings';
 import { OpenRouterSettings } from '@/components/settings/openrouter-settings';
 
-const SECTIONS = ['providers', 'models', 'agent', 'appearance', 'language'] as const;
+const SECTIONS = ['providers', 'models', 'resumes', 'agent', 'appearance', 'language'] as const;
 
 export function Settings({ takeFocus }: { takeFocus: boolean }) {
   const { t } = useTranslation('settings');
@@ -39,6 +40,10 @@ export function Settings({ takeFocus }: { takeFocus: boolean }) {
         <LocalSettings />
       </Section>
       <ModelSettings />
+      <Section id="resumes" title={t('resumes.title')}>
+        <p className="mt-3">{t('resumes.description')}</p>
+        <ResumeLibrary item="h3" />
+      </Section>
       <AgentSettings />
       <AppearanceSettings />
       <LanguageSettings />

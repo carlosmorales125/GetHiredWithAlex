@@ -1,9 +1,9 @@
-import AxeBuilder from '@axe-core/playwright';
 import type { Page } from '@playwright/test';
 import { startModelServer, type ModelServer } from '../fixtures/local-server';
 import { GOOD_KEY, startOpenRouterStub, type OpenRouterStub } from '../fixtures/openrouter-server';
 import { startRecordingProxy } from '../fixtures/recording-proxy';
 import { expect, test } from './app';
+import { violationsOn } from './layout';
 
 let server: ModelServer;
 let openRouter: OpenRouterStub;
@@ -24,8 +24,6 @@ test.afterEach(async () => {
 /** A made-up host, so its traffic has to go through the recording proxy. */
 const cloud = () => ({ ...proxy.env, ALEX_OPENROUTER_URL: 'http://openrouter.invalid' });
 const openSettings = (page: Page) => page.getByRole('button', { name: 'Settings' }).click();
-const violationsOn = async (page: Page) =>
-  (await new AxeBuilder({ page }).setLegacyMode().analyze()).violations;
 
 async function useLocalServer(page: Page, kind: string, address: string) {
   await openSettings(page);

@@ -1,5 +1,5 @@
 import { TriangleAlert } from 'lucide-react';
-import { useId, type ReactNode } from 'react';
+import { startTransition, useId, useOptimistic, type ReactNode } from 'react';
 
 /** One part of the settings page. The id is the target of the links at the top. */
 export function Section(props: { id: string; title: string; children: ReactNode }) {
@@ -26,17 +26,35 @@ export function ProblemText({ id, children }: { id?: string; children: ReactNode
   );
 }
 
-export function Toggle(props: {
-  label: string;
-  checked: boolean;
-  onChange: (checked: boolean) => void;
-}) {
+/** A promise when the change still has to be saved. */
+type OnChange<T> = (value: T) => Promise<unknown> | void;
+
+/**
+ * Shows a choice at once, while it is being saved. Otherwise the control would jump back for a
+ * moment, and screen readers could read out the old state. If saving fails, it does go back.
+ */
+function useAtOnce<T>(value: T, onChange: OnChange<T>): [T, (next: T) => void] {
+  const [shown, show] = useOptimistic(value);
+  const change = (next: T) => {
+    const saving = onChange(next);
+    if (!saving) return;
+    startTransition(async () => {
+      show(next);
+      // Whoever saves it also says what went wrong.
+      await saving.catch(() => {});
+    });
+  };
+  return [shown, change];
+}
+
+export function Toggle(props: { label: string; checked: boolean; onChange: OnChange<boolean> }) {
+  const [checked, change] = useAtOnce(props.checked, props.onChange);
   return (
     <label className="mt-4 flex min-h-6 w-fit items-center gap-3 font-semibold">
       <input
         type="checkbox"
-        checked={props.checked}
-        onChange={(event) => props.onChange(event.target.checked)}
+        checked={checked}
+        onChange={(event) => change(event.target.checked)}
         className="size-5 shrink-0 accent-primary"
       />
       {props.label}
@@ -48,9 +66,10 @@ export function Choice<T extends string>(props: {
   legend: string;
   value: T;
   options: readonly (readonly [T, string])[];
-  onChange: (value: T) => void;
+  onChange: OnChange<T>;
 }) {
   const name = useId();
+  const [chosen, change] = useAtOnce(props.value, props.onChange);
   return (
     <fieldset className="mt-5">
       <legend className="font-semibold">{props.legend}</legend>
@@ -60,8 +79,8 @@ export function Choice<T extends string>(props: {
             <input
               type="radio"
               name={name}
-              checked={value === props.value}
-              onChange={() => props.onChange(value)}
+              checked={value === chosen}
+              onChange={() => change(value)}
               className="size-5 shrink-0 accent-primary"
             />
             {label}
@@ -79,9 +98,10 @@ export function Select(props: {
   label: string;
   value: string;
   options: readonly { value: string; label: string; lang?: string }[];
-  onChange: (value: string) => void;
+  onChange: OnChange<string>;
 }) {
   const id = useId();
+  const [chosen, change] = useAtOnce(props.value, props.onChange);
   return (
     <div className="mt-5 max-w-md">
       <label htmlFor={id} className="font-semibold">
@@ -89,8 +109,8 @@ export function Select(props: {
       </label>
       <select
         id={id}
-        value={props.value}
-        onChange={(event) => props.onChange(event.target.value)}
+        value={chosen}
+        onChange={(event) => change(event.target.value)}
         className={`mt-1 ${fieldClass}`}
       >
         {props.options.map(({ value, label, lang }) => (

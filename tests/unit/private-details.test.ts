@@ -1,0 +1,229 @@
+import { readFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import { hideDetails, removeForbidden } from '../../src/main/harness/guards/private-details';
+
+const spanish = readFileSync('tests/fixtures/resumes/teacher-es.txt', 'utf8');
+const nurse = `Maya Okafor
+Registered Nurse
+1420 Juniper Street, Apt 3B, Decatur, GA 30030
+(404) 555-0142 | maya.okafor@example.com | linkedin.com/in/maya-okafor-example
+Experience
+Charge Nurse\tJune 2020 – Present
+Peachtree Valley Medical Center, Atlanta, GA
+Maya Okafor was named nurse of the year in 2019-2021.`;
+
+describe('hideDetails', () => {
+  it('replaces who the person is and how to reach them', () => {
+    const { text, details } = hideDetails(nurse);
+    expect(text).not.toMatch(/Maya|Okafor|Juniper|555|@|linkedin/i);
+    expect(text).toContain('Registered Nurse');
+    expect(text).toContain('June 2020 – Present');
+    expect(text).toContain('Peachtree Valley Medical Center, Atlanta, GA');
+    expect(text).toContain('2019-2021');
+    expect(details).toMatchObject({
+      name: 'Maya Okafor',
+      email: 'maya.okafor@example.com',
+      phone: '(404) 555-0142',
+      location: '1420 Juniper Street, Apt 3B, Decatur, GA 30030',
+      links: ['linkedin.com/in/maya-okafor-example'],
+    });
+  });
+
+  it('puts the real values back', () => {
+    const { text, restore } = hideDetails(nurse);
+    expect(restore({ lines: text.split('\n') })).toEqual({ lines: nurse.split('\n') });
+    expect(restore('{{email_9}} {{other}}')).toBe(' {{other}}');
+  });
+
+  it('covers a Spanish resume, with the contact details of a reference', () => {
+    const { text, details } = hideDetails(removeForbidden(spanish));
+    expect(text).not.toMatch(/Lucía|Olmo|612|913|@|1988|12345678Z|casada/);
+    expect(text).toContain('Profesora de Matemáticas, septiembre de 2017 - actualidad');
+    expect(details.name).toBe('Lucía Fernández Ortega');
+  });
+
+  it.each([
+    ['+44 20 7946 0018'],
+    ['+91-98765-43210'],
+    ['06 12 34 56 78'],
+    ['٠١٠١٢٣٤٥٦٧٨'],
+    ['090-1234-5678'],
+    ['512/555/0177'],
+    ['512–555–0177'],
+    ['512‑555‑0177'],
+    ['512\u00a0555\u00a00177'],
+  ])('finds the phone number %s', (phone) => {
+    expect(hideDetails(`Jane Doe\n${phone}`).text).toBe('{{name}}\n{{phone_1}}');
+  });
+
+  it.each([
+    ['2015 - 2019'],
+    ['03.2015 – 11.2019'],
+    ['2015-03-01 – 2019-11-30'],
+    ['01/2015 - 03/2019'],
+    ['2015/2016 2016/2017'],
+    ['Built with Node.js and ASP.NET'],
+    ['Grew revenue to $12,500,000'],
+    ['B.S. Physics, GPA 3.9/4.0'],
+  ])('leaves %s alone', (line) => {
+    expect(hideDetails(`Jane Doe\njane.doe@example.com\n${line}`).text).toContain(line);
+  });
+
+  it.each([
+    ['山田 太郎', '山田 太郎'],
+    ['RÉSUMÉ\nANNA-MARIA O’NEIL', 'ANNA-MARIA O’NEIL'],
+    ['Dr. Nguyễn Văn An, PhD', 'Dr. Nguyễn Văn An'],
+    ['محمد علي حسن', 'محمد علي حسن'],
+  ])('finds the name in %j', (start, name) => {
+    expect(hideDetails(`${start}\nEngineer 2`).details.name).toBe(name);
+  });
+
+  it('hides two phone numbers that stand next to each other', () => {
+    const { text, restore } = hideDetails('Jane Doe\n(404) 555-0142 (404) 555-0199');
+    expect(text).not.toMatch(/\d{3}/);
+    expect(restore(text)).toBe('Jane Doe\n(404) 555-0142 (404) 555-0199');
+  });
+
+  it('hides a number with a short first part', () => {
+    const { text } = hideDetails('Jane Doe\nCall 0141 (555) 01772 or +44 (0)20 7946 0018');
+    expect(text).not.toMatch(/0141|555|7946/);
+  });
+
+  it.each(['(11) 2012-2013', '+20 2 2012 1990', '+20 10 2012 1990'])(
+    'hides %s, although it looks like years',
+    (phone) => {
+      expect(hideDetails(`Jane Doe\nCall ${phone}`).text).toBe('{{name}}\nCall {{phone_1}}');
+    },
+  );
+
+  it('stays fast on long runs of digits', () => {
+    const begin = performance.now();
+    hideDetails(`Jane Doe\n${'1 '.repeat(3_000)}x\n${'2019-12-'.repeat(3_000)}x`);
+    expect(performance.now() - begin).toBeLessThan(500);
+  });
+
+  it('hides the name when the email address names something else', () => {
+    const top = 'Registered Nurse\nMaya Okafor\nnurse.jobs@example.com';
+    expect(hideDetails(`${top}\nMercy Hospital 2`).text).not.toMatch(/Okafor/);
+  });
+
+  it('hides an address that has other details around it', () => {
+    const line = '1420 Juniper Street, Decatur, GA 30030, jane@example.com, (404) 555-0142';
+    const { text, details, restore } = hideDetails(`Jane Doe\n${line}`);
+    expect(text).not.toMatch(/Juniper|Decatur|30030/);
+    expect(details.location).toBe('1420 Juniper Street, Decatur, GA 30030');
+    expect(restore(text)).toBe(`Jane Doe\n${line}`);
+  });
+
+  it.each([
+    ['Registered Nurse\nMaya Okafor\nmaya.okafor@example.com', 'Maya Okafor'],
+    ['Personal Details\nName: Maya Okafor\n+1 404 555 0142', 'Maya Okafor'],
+    ['maya okafor\nmokafor@example.com', 'maya okafor'],
+    ['Okafor\nokafor@example.com', 'Okafor'],
+  ])('finds the name by its label or the email address in %j', (top, name) => {
+    const { text, details } = hideDetails(`${top}\nMercy Hospital`);
+    expect(details.name).toBe(name);
+    expect(text).not.toMatch(/okafor/i);
+  });
+
+  it('hides every line that could be the name when it is not sure', () => {
+    const { text, restore } = hideDetails('Registered Nurse\nMaya Okafor\nMercy Hospital 2');
+    expect(text).not.toMatch(/Okafor/);
+    expect(restore(text)).toBe('Registered Nurse\nMaya Okafor\nMercy Hospital 2');
+  });
+
+  it('keeps a title after the name apart from the address', () => {
+    const { text, details } = hideDetails(
+      'Jane Doe, RN | jane.doe@example.com | (404) 555-0142\nAtlanta, GA\nNurse',
+    );
+    expect(details).toMatchObject({ name: 'Jane Doe', location: 'Atlanta, GA' });
+    expect(text).toMatch(/^\{\{name\}\}, RN/);
+  });
+
+  it('finds the name below a sidebar, with the help of the email address', () => {
+    const sidebar = ['jane.doe@example.com', ...Array<string>(20).fill('Skill number one')];
+    const { text, details } = hideDetails([...sidebar, 'JANE DOE', 'Nurse'].join('\n'));
+    expect(details.name).toBe('JANE DOE');
+    expect(text).not.toMatch(/jane|doe/i);
+  });
+
+  it("doesn't take the contact details of a reference for the person's own", () => {
+    const body = Array<string>(12).fill('Cared for patients.').join('\n');
+    const reference = 'REFERENCES\nCarla Ruiz, carla@example.org, (404) 555-0199, or 555-0142';
+    const { text, details } = hideDetails(`Jane Doe\n${body}\n${reference}`);
+    expect(details).toMatchObject({ name: 'Jane Doe', email: '', phone: '' });
+    expect(text).not.toMatch(/carla@|0199|0142/);
+  });
+
+  it.each([
+    ['at the top', 'Maya Okafor\nSales Manager\nsales@acme.example'],
+    ['before the name', 'Sales Manager\nMaya Okafor\nsales@acme.example'],
+    ['far below', `Maya Okafor\nSales Manager\n${'Sold things.\n'.repeat(12)}sales@acme.example`],
+  ])('hides the name when a shared mailbox spells the job title: %s', (_, resume) => {
+    expect(hideDetails(resume).text).not.toMatch(/Maya|Okafor/);
+  });
+
+  it('prefers the first line over a job title that a shared mailbox spells', () => {
+    const text = 'Maya Okafor\nSales Manager\nsales@acme.example';
+    expect(hideDetails(text).details.name).toBe('Maya Okafor');
+  });
+
+  it("takes the person's own contact details from the end of the text", () => {
+    const body = Array<string>(12).fill('Cared for patients.').join('\n');
+    const { details } = hideDetails(`Jane Doe\n${body}\njane.doe@example.com\n(404) 555-0142`);
+    expect(details).toMatchObject({ email: 'jane.doe@example.com', phone: '(404) 555-0142' });
+  });
+
+  it('works without any details', () => {
+    expect(hideDetails('3 years of experience in sales and marketing').details).toEqual({
+      name: '',
+      email: '',
+      phone: '',
+      location: '',
+      links: [],
+    });
+  });
+});
+
+describe('removeForbidden', () => {
+  it.each([
+    'Date of birth: 14/03/1988',
+    'SSN: 123-45-6789',
+    'Passport No.: X1234567',
+    'Geburtsdatum: 14.03.1988',
+    'Né le 14/03/1988',
+    'Дата рождения: 14.03.1988',
+    '生年月日：1988年3月14日',
+    '出生日期：1988年3月',
+    'تاريخ الميلاد: 14/03/1988',
+    'जन्म तिथि: 14/03/1988',
+    'জন্ম তারিখ: 14/03/1988',
+    'తేదీ పుట్టిన: 14/03/1988'.replace('తేదీ పుట్టిన', 'పుట్టిన తేదీ'),
+    'Ngày sinh: 14/03/1988',
+    'Tanggal lahir: 14 Maret 1988',
+    'تاریخ پیدائش: 14/03/1988',
+    'CPF: 123.456.789-00',
+    'Marital status: Single',
+    'Religion: None',
+  ])('removes %s', (line) => {
+    expect(removeForbidden(`Jane Doe\n${line}\nNurse`)).toBe('Jane Doe\nNurse');
+  });
+  it('removes only the part that matters, and a value on the next line', () => {
+    expect(removeForbidden('Jane | Born: 1988-03-14 | Austin')).toBe('Jane | Austin');
+    expect(removeForbidden('Date of birth:\n14/03/1988\nNurse')).toBe('Nurse');
+  });
+  it.each([
+    'Date of birth:\t14/03/1988\tAustin',
+    'Date of birth: | 14/03/1988 | Austin',
+    'Austin | Date of birth:\n14/03/1988',
+    'Date of birth:\nGender:\n14/03/1988\nFemale\nAustin',
+    'Date of birth: | Gender: | 14/03/1988 | Female | Austin',
+    'Date of birth:\nGender: Female\n14/03/1988\nAustin',
+  ])('removes a value that stands apart from its label in %j', (text) => {
+    expect(removeForbidden(`${text}\nNurse`)).toBe('Austin\nNurse');
+  });
+  it('keeps work that uses the same words', () => {
+    const line = 'Religion teacher\nGender studies, Yale\nManaged passport services: 20 staff';
+    expect(removeForbidden(line)).toBe(line);
+  });
+});

@@ -1,0 +1,87 @@
+{
+  "model": "qwen3:4b",
+  "prompt": "import-resume.v1",
+  "recorded": "2026-12-14",
+  "answer": {
+    "label": "Registered Nurse",
+    "summary": "Registered nurse with eight years of experience in emergency and medical-surgical care. Calm under pressure and known for clear patient teaching.",
+    "work": [
+      {
+        "company": "Peachtree Valley Medical Center, Atlanta, GA",
+        "position": "Charge Nurse, Emergency Department",
+        "location": "Atlanta, GA",
+        "start": "June 2020",
+        "end": "Present",
+        "highlights": [
+          "Lead a team of 9 nurses on night shifts in a 42-bed emergency department.",
+          "Cut average triage time from 14 to 9 minutes by redesigning the intake checklist.",
+          "Trained 25 new nurses in sepsis screening."
+        ]
+      },
+      {
+        "company": "Riverbend Community Hospital, Macon, GA",
+        "position": "Staff Nurse, Medical-Surgical Unit",
+        "location": "Macon, GA",
+        "start": "August 2016",
+        "end": "May 2020",
+        "highlights": [
+          "Cared for up to six patients per shift after surgery.",
+          "Wrote discharge guides in plain language that the unit still uses."
+        ]
+      }
+    ],
+    "education": [
+      {
+        "institution": "Kennesaw State University",
+        "degree": "Bachelor of Science in Nursing",
+        "field": "",
+        "start": "",
+        "end": "2016",
+        "details": []
+      }
+    ],
+    "skills": [
+      {
+        "name": "",
+        "keywords": ["Triage", "IV therapy", "wound care", "Epic", "patient education"]
+      }
+    ],
+    "projects": [],
+    "certifications": [
+      {
+        "name": "Registered Nurse",
+        "issuer": "Georgia Board of Nursing",
+        "date": "2016"
+      },
+      {
+        "name": "Advanced Cardiovascular Life Support (ACLS)",
+        "issuer": "American Heart Association",
+        "date": "2023"
+      }
+    ],
+    "awards": [],
+    "languages": [
+      {
+        "language": "English",
+        "level": "native"
+      },
+      {
+        "language": "Igbo",
+        "level": "fluent"
+      },
+      {
+        "language": "Spanish",
+        "level": "basic"
+      }
+    ],
+    "other": [
+      {
+        "title": "Licenses and Certifications",
+        "items": [
+          "Registered Nurse, Georgia Board of Nursing, 2016",
+          "Advanced Cardiovascular Life Support (ACLS), American Heart Association, 2023"
+        ]
+      }
+    ]
+  }
+}

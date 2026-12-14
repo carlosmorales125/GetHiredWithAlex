@@ -16,7 +16,7 @@ let questions: Record<string, unknown>;
 let targets: Promise<Targets>;
 
 const connect = () => openDatabase({ file: join(folder, 'alex.db'), migrationsFolder });
-const create = () =>
+const create = (onChange = () => {}) =>
   new RunService({
     database,
     targets: () => targets,
@@ -26,7 +26,7 @@ const create = () =>
       const question = questions[call.runId] ?? null;
       return Promise.resolve(method === 'harness:question' ? { question } : undefined) as never;
     },
-    onChange: () => {},
+    onChange,
   });
 
 beforeEach(() => {
@@ -51,6 +51,31 @@ async function ask(): Promise<string> {
   says('harness:interrupt', { runId: id, question: { sentence: 'One.' } });
   return id;
 }
+
+describe('being free again', () => {
+  it.each(['done', 'worker stopped'])('is announced after a background run: %s', async (how) => {
+    const changes: boolean[] = [];
+    service = create(() => changes.push(service.busy));
+    const result = service.runToEnd('probe', {}, {});
+    expect(service.busy).toBe(true);
+    const runId = calls[0]![1].runId as string;
+    if (how === 'done') says('harness:done', { runId, result: {} });
+    else service.workerStopped();
+    await result;
+    expect(changes.at(-1)).toBe(false);
+  });
+
+  it('waits until a discarded run has really stopped', async () => {
+    const changes: boolean[] = [];
+    service = create(() => changes.push(service.busy));
+    const { id } = (await service.start('hello', input))!;
+    const gone = service.discard(id);
+    expect(service.list()).toEqual([]);
+    expect(service.busy).toBe(true);
+    await gone;
+    expect(changes.at(-1)).toBe(false);
+  });
+});
 
 describe('RunService', () => {
   it('follows a run from start to finish, then forgets its progress', async () => {

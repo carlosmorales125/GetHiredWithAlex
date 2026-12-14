@@ -12,6 +12,7 @@ import {
 import { problemsFor, TASKS, type ModelInfo } from '@shared/models';
 import { CONTEXT_SIZES } from '@shared/settings';
 import { ConfirmButton } from '@/components/confirm-dialog';
+import { ExternalLink } from '@/components/external-link';
 import { Choice, fieldClass, ProblemText, Select, Toggle } from '@/components/settings/fields';
 import { Button } from '@/components/ui/button';
 import { useAnnounce } from '@/lib/announcer';
@@ -310,7 +311,7 @@ function ContextSizes() {
             label: t('local.words', { words: format.number(wordsFor(tokens)) }),
           }))}
           onChange={(value) =>
-            save.mutate({
+            save.mutateAsync({
               local_context: { ...settings.local_context, [task]: Number(value) },
             })
           }
@@ -336,11 +337,8 @@ export function LocalSettings() {
     enabled: !on,
   });
   const use = useMutation({
-    mutationFn: (foundKind: 'ollama' | 'lmstudio') =>
-      window.api.models.setLocalServer({
-        kind: foundKind,
-        address: DEFAULT_ADDRESSES[foundKind],
-      }),
+    mutationFn: (server: { kind: 'ollama' | 'lmstudio'; address: string }) =>
+      window.api.models.setLocalServer(server),
     // The button that was pressed goes away.
     onSuccess: () => heading.current?.focus(),
   });
@@ -354,20 +352,32 @@ export function LocalSettings() {
       <Toggle
         label={t('local.use')}
         checked={on}
-        onChange={(use_local) => save.mutate({ use_local })}
+        onChange={(use_local) => save.mutateAsync({ use_local })}
       />
       {!on &&
-        found.data?.map((foundKind) => {
-          const name = t(`local.kind.${foundKind}`);
+        found.data?.map((running) => {
+          const name = t(`local.kind.${running.kind}`);
           return (
-            <div key={foundKind} className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
+            <div key={running.kind} className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
               <p>{t('local.found', { server: name })}</p>
-              <Button variant="outline" onClick={() => use.mutate(foundKind)}>
+              <Button variant="outline" onClick={() => use.mutate(running)}>
                 {t('local.useFound', { server: name })}
               </Button>
             </div>
           );
         })}
+      {!on && found.data?.length === 0 && (
+        <>
+          <p className="mt-4">{t('local.none')}</p>
+          <p className="mt-2 flex flex-wrap gap-x-6 gap-y-1">
+            <ExternalLink to="ollama">{t('local.getOllama')}</ExternalLink>
+            <ExternalLink to="lmStudio">{t('local.getLmStudio')}</ExternalLink>
+            <Button variant="link" onClick={() => void found.refetch()}>
+              {t('local.lookAgain')}
+            </Button>
+          </p>
+        </>
+      )}
       {on && local && (
         <>
           <ServerForm hasKey={local.hasKey} needsKey={local.state === 'needs_key'} />

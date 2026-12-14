@@ -1,23 +1,28 @@
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { ResumeNews } from '@/components/resumes/news';
 import { RestartNotice } from '@/components/restart-notice';
 import {
   useModelUpdates,
   useOpenRouterUpdates,
+  useResumeUpdates,
   useRunUpdates,
   useWorkerStatusUpdates,
 } from '@/lib/queries';
+import { useAppearance } from '@/lib/appearance';
+import { NavigateContext, type Place, type ScreenName } from '@/lib/navigation';
 import { cn } from '@/lib/utils';
 import { About } from '@/routes/about';
 import { Home } from '@/routes/home';
+import { Onboarding } from '@/routes/onboarding';
+import { Resumes } from '@/routes/resumes';
 import { Settings } from '@/routes/settings';
 
-const SCREENS = { home: Home, settings: Settings, about: About };
-type ScreenName = keyof typeof SCREENS;
+const SCREENS = { home: Home, resumes: Resumes, settings: Settings, about: About };
 
 export function App() {
   const { t } = useTranslation();
-  const [place, setPlace] = useState<{ screen: ScreenName; navigated: boolean }>({
+  const [place, setPlace] = useState<Place & { navigated: boolean }>({
     screen: 'home',
     navigated: false,
   });
@@ -25,10 +30,17 @@ export function App() {
   useOpenRouterUpdates();
   useModelUpdates();
   useRunUpdates();
+  useResumeUpdates();
+
+  const navigate = useCallback((next: Place) => setPlace({ ...next, navigated: true }), []);
+
+  const { onboarding } = useAppearance().settings;
+  const inSetup = onboarding !== 'done';
 
   const Current = SCREENS[place.screen];
   const links: [ScreenName, string][] = [
     ['home', t('nav.home')],
+    ['resumes', t('nav.resumes')],
     ['settings', t('nav.settings')],
     ['about', t('nav.about')],
   ];
@@ -48,31 +60,44 @@ export function App() {
       <div className="mx-auto flex min-h-dvh max-w-6xl flex-col px-6 sm:px-10">
         <header className="flex flex-wrap items-baseline gap-x-10 gap-y-2 py-6">
           <span className="text-2xl font-extrabold">{t('appName')}</span>
-          <nav aria-label={t('nav.label')}>
-            <ul className="flex flex-wrap gap-x-3">
-              {links.map(([screen, label]) => (
-                <li key={screen}>
-                  <button
-                    type="button"
-                    aria-current={place.screen === screen ? 'page' : undefined}
-                    onClick={() => setPlace({ screen, navigated: true })}
-                    className={cn(
-                      'min-h-8 cursor-pointer px-2 font-semibold',
-                      place.screen === screen
-                        ? 'highlighter'
-                        : 'text-foreground underline-offset-4 hover:underline',
-                    )}
-                  >
-                    {label}
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </nav>
+          {!inSetup && (
+            <nav aria-label={t('nav.label')}>
+              <ul className="flex flex-wrap gap-x-3">
+                {links.map(([screen, label]) => (
+                  <li key={screen}>
+                    <button
+                      type="button"
+                      aria-current={place.screen === screen ? 'page' : undefined}
+                      onClick={() => navigate({ screen })}
+                      className={cn(
+                        'min-h-8 cursor-pointer px-2 font-semibold',
+                        place.screen === screen
+                          ? 'highlighter'
+                          : 'text-foreground underline-offset-4 hover:underline',
+                      )}
+                    >
+                      {label}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          )}
         </header>
         <main id="content" tabIndex={-1} className="flex flex-col gap-4 pb-10 outline-none">
+          <ResumeNews />
           <RestartNotice />
-          <Current key={place.screen} takeFocus={place.navigated} />
+          {inSetup ? (
+            <Onboarding step={onboarding} onDone={() => navigate({ screen: 'resumes' })} />
+          ) : (
+            <NavigateContext value={navigate}>
+              <Current
+                key={`${place.screen} ${place.resume ?? ''}`}
+                takeFocus={place.navigated}
+                resume={place.resume}
+              />
+            </NavigateContext>
+          )}
         </main>
       </div>
     </>

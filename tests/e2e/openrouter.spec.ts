@@ -1,8 +1,8 @@
-import AxeBuilder from '@axe-core/playwright';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { GOOD_KEY, startOpenRouterStub, type OpenRouterStub } from '../fixtures/openrouter-server';
 import { expect, test, type Alex } from './app';
+import { violationsOn } from './layout';
 
 let stub: OpenRouterStub;
 test.beforeEach(async () => {
@@ -42,8 +42,7 @@ test('connects through the browser and stays connected', async ({ launch, userDa
   await expect(page.getByText('47 of 50')).toBeVisible();
   await expect(page.getByText('$1.25')).toBeVisible();
   await expect(page.getByRole('heading', { name: 'OpenRouter', exact: true })).toBeFocused();
-  const { violations } = await new AxeBuilder({ page }).setLegacyMode().analyze();
-  expect(violations).toEqual([]);
+  expect(await violationsOn(page)).toEqual([]);
   await page.screenshot({ path: info.outputPath('connected.png') });
 
   // The key is nowhere the interface can see, and not readable on disk.
@@ -75,8 +74,7 @@ test('explains a bad pasted key, accepts a good one, and removes it', async ({ l
   await field.fill('sk-or-v1-wrong-wrong');
   await page.keyboard.press('Enter');
   await expect(field).toHaveAccessibleDescription(/didn't accept this key/);
-  const { violations } = await new AxeBuilder({ page }).setLegacyMode().analyze();
-  expect(violations).toEqual([]);
+  expect(await violationsOn(page)).toEqual([]);
 
   await field.fill(GOOD_KEY);
   await page.keyboard.press('Enter');

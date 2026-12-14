@@ -15,6 +15,13 @@
       "when": 1797270602210,
       "tag": "0001_stale_midnight",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1797277382820,
+      "tag": "0002_condemned_reptil",
+      "breakpoints": true
     }
   ]
 }

@@ -7,7 +7,11 @@ Published by **Quanhex LLC** (Roswell, Georgia; https://www.quanhex.com; contact
 The full plan with milestones and acceptance criteria is in `docs/IMPLEMENTATION_PLAN.md`. Read it before starting a milestone.
 
 ## Status
-- Current milestone: M2 (base resume library), on branch `m2-resume-library`
+- Current milestone: M3 (job intake)
+- Done: M2 (base resume library)
+  - Built: import of PDF, DOCX, TXT and MD, the resume library (Resumes screen and Settings), the form editor, and the first setup. Checked on macOS arm64 with stand-ins and with `qwen3:4b` on a real Ollama.
+  - Small models such as `llama3.2` (3B) leave things out or fail on some resumes. Alex shows what is missing.
+  - Contact details are found with rules (`harness/guards/private-details.ts`), which can miss some. Privacy texts must say "the details it finds", never promise all.
 - Done: M1 (AI providers and settings)
   - Built: OpenRouter sign-in and keys, model list with live prices, a model per task, Ollama, LM Studio and custom servers, the agent harness with checkpoints, and the Settings sections that have something to set. "Try Alex" in Settings runs the whole path; remove it when real resume writing exists.
   - Still to check by hand: "Try Alex" with a free OpenRouter model, the real LM Studio app, VoiceOver and NVDA
@@ -25,6 +29,9 @@ The full plan with milestones and acceptance criteria is in `docs/IMPLEMENTATION
   - `RUN_LIVE_TESTS=1 npx vitest run tests/live` runs the harness on a real Ollama model. E2E tests never use the real Ollama or OpenRouter.
   - Use the native `<dialog>` (`components/confirm-dialog.tsx`), not Radix dialogs, which inject styles the CSP blocks.
   - New color pairs go in `tests/unit/tokens.test.ts`. The theme follows `prefers-color-scheme`, which main sets through `nativeTheme`.
+  - E2E tests skip the first setup (`ALEX_SKIP_ONBOARDING=1` in `tests/e2e/app.ts`). Use `violationsOn` and `showTheme` from `tests/e2e/layout.ts` for axe checks.
+  - After deleting personal data, call `forgetDeleted()` (`alex.db`) or `forget()` (checkpoints), or it stays in the write-ahead log.
+  - A callback given to `mutate()` doesn't run when its component is gone by then. Navigate before saving, not in `onSuccess`.
   - Run `pnpm build` before `pnpm test:e2e`; the tests use the built app.
   - Before documents are exported for real (M4): give each application its own folder, and refuse file names Windows reserves, such as `CON.pdf`.
 

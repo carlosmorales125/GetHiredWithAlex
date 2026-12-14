@@ -14,12 +14,25 @@ export function ConfirmButton(props: {
   confirmLabel: string;
   cancelLabel: string;
   onConfirm: () => void;
+  /** Fields to fill in before confirming. */
+  fields?: ReactNode;
+  onOpen?: () => void;
+  /** The id of the text that says what the button is about, when several look the same. */
+  about?: string;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const id = useId();
   return (
     <>
-      <Button variant="outline" onClick={() => dialog.current?.showModal()}>
+      <Button
+        id={`${id}-open`}
+        aria-labelledby={props.about && `${id}-open ${props.about}`}
+        variant="outline"
+        onClick={() => {
+          props.onOpen?.();
+          dialog.current?.showModal();
+        }}
+      >
         {props.children}
       </Button>
       <dialog
@@ -28,26 +41,29 @@ export function ConfirmButton(props: {
         aria-describedby={`${id}-message`}
         className="m-auto max-w-lg border border-input bg-card p-6 text-foreground backdrop:bg-background/80 sm:p-8"
       >
-        <h2 id={`${id}-title`} className="text-xl font-bold">
-          {props.title}
-        </h2>
-        <p id={`${id}-message`} className="mt-3">
-          {props.message}
-        </p>
-        <div className="mt-6 flex flex-wrap gap-3">
-          <Button variant="outline" onClick={() => dialog.current?.close()}>
-            {props.cancelLabel}
-          </Button>
-          <Button
-            variant={props.tone === 'normal' ? 'default' : 'destructive'}
-            onClick={() => {
-              dialog.current?.close();
-              props.onConfirm();
-            }}
-          >
-            {props.confirmLabel}
-          </Button>
-        </div>
+        <form
+          onSubmit={(event) => {
+            event.preventDefault();
+            dialog.current?.close();
+            props.onConfirm();
+          }}
+        >
+          <h2 id={`${id}-title`} className="text-xl font-bold">
+            {props.title}
+          </h2>
+          <p id={`${id}-message`} className="mt-3">
+            {props.message}
+          </p>
+          {props.fields}
+          <div className="mt-6 flex flex-wrap gap-3">
+            <Button variant="outline" onClick={() => dialog.current?.close()}>
+              {props.cancelLabel}
+            </Button>
+            <Button variant={props.tone === 'normal' ? 'default' : 'destructive'} type="submit">
+              {props.confirmLabel}
+            </Button>
+          </div>
+        </form>
       </dialog>
     </>
   );

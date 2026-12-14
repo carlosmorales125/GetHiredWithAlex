@@ -4,6 +4,7 @@ import type { Checkpoints } from './checkpointer';
 import { HarnessError, isPassing } from './errors';
 import type { GraphContext } from './graphs/context';
 import { buildHello } from './graphs/hello';
+import { buildImportResume } from './graphs/import-resume';
 import { buildProbe } from './graphs/probe';
 
 interface Run {
@@ -63,12 +64,12 @@ export class Runner {
     this.cancel(runId);
     // A step that is being saved must not bring the run back.
     if (this.active?.runId === runId) await this.active.ended;
-    await this.options.checkpoints.saver.deleteThread(runId);
+    await this.options.checkpoints.forget(runId);
   }
 
   async prune(keep: string[]): Promise<void> {
     for (const runId of this.options.checkpoints.runIds()) {
-      if (!keep.includes(runId)) await this.options.checkpoints.saver.deleteThread(runId);
+      if (!keep.includes(runId)) await this.options.checkpoints.forget(runId);
     }
   }
 
@@ -147,6 +148,8 @@ export class Runner {
     switch (name) {
       case 'hello':
         return buildHello(context).compile({ checkpointer });
+      case 'import_resume':
+        return buildImportResume(context).compile({ checkpointer });
       case 'probe':
         return buildProbe(context).compile({ checkpointer });
     }

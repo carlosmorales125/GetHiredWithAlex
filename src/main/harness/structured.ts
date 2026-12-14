@@ -1,9 +1,23 @@
 import { z } from 'zod';
 import format from './prompts/format.md?raw';
 
+/**
+ * Asks for every field, even one with a default. Defaults and limits are for checking the answer:
+ * some providers refuse a format that has them.
+ */
+export const toJsonSchema = (schema: z.ZodType) =>
+  z.toJSONSchema(schema, {
+    override: ({ jsonSchema }) => {
+      delete jsonSchema.default;
+      delete jsonSchema.maxLength;
+      delete jsonSchema.minLength;
+      delete jsonSchema.maxItems;
+    },
+  });
+
 /** Adds the expected form to a prompt. Models without a JSON mode have nothing else to go by. */
 export function describeFormat(schema: z.ZodType): string {
-  return [format.trim(), JSON.stringify(z.toJSONSchema(schema))].join('\n');
+  return [format.trim(), JSON.stringify(toJsonSchema(schema))].join('\n');
 }
 
 export type Parsed<T> = { ok: true; value: T } | { ok: false; problem: string };

@@ -1,0 +1,105 @@
+import { join } from 'node:path';
+import { readFileSync } from 'node:fs';
+import { startModelServer, type ModelServer } from '../fixtures/local-server';
+import { expect, resize, root, test } from './app';
+import { layoutProblems, showTheme, violationsOn } from './layout';
+
+const fixture = (name: string) => join(root, 'tests/fixtures/resumes', name);
+let server: ModelServer;
+test.beforeEach(async () => {
+  server = await startModelServer();
+  const { answer } = JSON.parse(readFileSync(fixture('nurse.recorded.json'), 'utf8')) as {
+    answer: unknown;
+  };
+  server.state.answers = [JSON.stringify(answer)];
+});
+test.afterEach(() => server.close());
+
+const firstRun = () => ({ ALEX_SKIP_ONBOARDING: '0', ALEX_OLLAMA_URL: server.url });
+
+test('leads a new user from the first start to a finished resume', async ({ launch }) => {
+  const first = await launch(firstRun());
+  const { page } = first;
+  await expect(page).toHaveTitle('Set up Alex – Alex');
+  await expect(page.getByRole('heading', { name: 'Welcome' })).toBeVisible();
+  await expect(page.getByText('Step 1 of 4')).toBeVisible();
+  await expect(page.getByRole('navigation')).toHaveCount(0);
+  await page.getByRole('button', { name: 'Continue' }).click();
+
+  await expect(page.getByRole('heading', { name: 'Choose your AI' })).toBeFocused();
+  await page.getByRole('button', { name: 'Use Ollama' }).click();
+  await expect(page.getByText('Connected, with 2 models')).toBeVisible();
+  await first.app.close();
+
+  // Closed halfway: it goes on at the same step.
+  const second = await launch(firstRun());
+  const next = second.page;
+  await expect(next.getByRole('heading', { name: 'Choose your AI' })).toBeVisible();
+  await next.getByRole('button', { name: 'Continue' }).click();
+  await expect(next.getByRole('heading', { name: 'Add your resumes' })).toBeFocused();
+  await next.locator('input[type=file]').setInputFiles(fixture('nurse.pdf'));
+  await expect(next.getByText('Ready', { exact: true })).toBeVisible();
+
+  // Looking at the resume doesn't end the setup.
+  await next.getByRole('button', { name: 'Edit nurse' }).click();
+  await next.getByRole('button', { name: 'All resumes' }).click();
+  await expect(next.getByRole('heading', { name: 'Add your resumes' })).toBeFocused();
+
+  await next.getByRole('button', { name: 'Continue' }).click();
+  await expect(next.getByRole('heading', { name: 'Alex is ready' })).toBeFocused();
+  await next.getByRole('button', { name: 'Finish' }).click();
+  await expect(next.getByRole('heading', { level: 1, name: 'Resumes' })).toBeFocused();
+  await expect(next.getByRole('navigation')).toBeVisible();
+  await second.app.close();
+
+  const third = await launch(firstRun());
+  await expect(third.page.getByRole('navigation')).toBeVisible();
+});
+
+test('can be skipped, and can go back', async ({ launch }) => {
+  const { page } = await launch(firstRun());
+  await page.getByRole('button', { name: 'Continue' }).click();
+  await page.getByRole('button', { name: 'Back' }).click();
+  await expect(page.getByRole('heading', { name: 'Welcome' })).toBeFocused();
+  await page.getByRole('button', { name: 'Skip setup' }).click();
+  await expect(page.getByRole('navigation')).toBeVisible();
+});
+
+test('says what is missing when nothing was set up', async ({ launch }) => {
+  const { page } = await launch({ ...firstRun(), ALEX_OLLAMA_URL: 'http://127.0.0.1:9' });
+  await page.getByRole('button', { name: 'Continue' }).click();
+  await expect(page.getByText(/doesn't seem to be running/)).toBeVisible();
+  await page.getByRole('button', { name: 'Continue' }).click();
+  await page.getByRole('button', { name: 'Set up a model' }).click();
+  await expect(page.getByRole('heading', { name: 'Choose your AI' })).toBeFocused();
+  await page.getByRole('button', { name: 'Continue' }).click();
+  await page.getByRole('button', { name: 'Continue' }).click();
+  await expect(page.getByRole('heading', { name: 'Almost ready' })).toBeVisible();
+  await expect(page.getByText(/no AI model yet/)).toBeVisible();
+  await expect(page.getByText(/no resume yet/)).toBeVisible();
+});
+
+for (const direction of ['ltr', 'rtl'] as const) {
+  test(`every step is accessible and fits in ${direction}`, async ({ launch }, info) => {
+    const { app, page } = await launch({
+      ...firstRun(),
+      ...(direction === 'rtl' ? { ALEX_PSEUDO_RTL: '1' } : {}),
+    });
+    await resize(app, 960, 640);
+    for (const step of ['welcome', 'ai', 'resumes', 'ready'] as const) {
+      await page.evaluate((onboarding) => window.api.settings.set({ onboarding }), step);
+      await expect(page.locator(`[data-step=${step}]`)).toBeVisible();
+      for (const theme of ['light', 'dark'] as const) {
+        await showTheme(page, theme);
+        expect(await violationsOn(page)).toEqual([]);
+        await page.screenshot({ path: info.outputPath(`${step}-${theme}.png`), fullPage: true });
+      }
+      await page.evaluate(() => window.api.settings.set({ font_scale: 200 }));
+      await expect
+        .poll(() => page.evaluate(() => getComputedStyle(document.documentElement).fontSize))
+        .toBe('32px');
+      expect(await layoutProblems(page)).toEqual([]);
+      await page.evaluate(() => window.api.settings.set({ font_scale: 100 }));
+    }
+  });
+}

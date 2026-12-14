@@ -1,0 +1,68 @@
+{
+  "basics": {
+    "name": "Lucía Fernández Ortega",
+    "email": "lucia.fernandez@example.es",
+    "phone": "612 555 014",
+    "location": "Calle del Olmo 27, 3.º B, 28012 Madrid",
+    "links": []
+  },
+  "companies": ["IES Puerta del Sol", "Colegio San Isidro"],
+  "answer": {
+    "projects": [],
+    "certifications": [],
+    "awards": [],
+    "languages": [
+      {
+        "language": "Español",
+        "level": "nativo"
+      },
+      {
+        "language": "Inglés",
+        "level": "C1"
+      }
+    ],
+    "other": [],
+    "label": "Profesora de Matemáticas",
+    "summary": "Profesora de secundaria con diez años de experiencia y especial interés en el aprendizaje cooperativo.",
+    "work": [
+      {
+        "company": "IES Puerta del Sol",
+        "position": "Profesora de Matemáticas",
+        "location": "Madrid",
+        "start": "septiembre de 2017",
+        "end": "actualidad",
+        "highlights": [
+          "Imparto clase a cinco grupos de ESO y Bachillerato.",
+          "Coordino el club de robótica, con 30 alumnos."
+        ]
+      },
+      {
+        "company": "Colegio San Isidro",
+        "position": "Profesora de refuerzo",
+        "location": "Toledo",
+        "start": "2014",
+        "end": "2017",
+        "highlights": ["Preparé a alumnos para los exámenes de septiembre."]
+      }
+    ],
+    "education": [
+      {
+        "institution": "Universidad Complutense de Madrid",
+        "degree": "Grado en Matemáticas",
+        "field": "",
+        "start": "2010",
+        "end": "2014",
+        "details": []
+      },
+      {
+        "institution": "Universidad de Alcalá",
+        "degree": "Máster en Formación del Profesorado",
+        "field": "",
+        "start": "",
+        "end": "2015",
+        "details": []
+      }
+    ],
+    "skills": []
+  }
+}

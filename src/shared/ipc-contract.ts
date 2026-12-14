@@ -10,6 +10,14 @@ import {
   saveKeyInputSchema,
 } from './openrouter';
 import { interfacePatchSchema, settingsSchema } from './settings';
+import {
+  importResultSchema,
+  resumeDetailsSchema,
+  resumeIdSchema,
+  resumeNameSchema,
+  resumeSchema,
+  resumeSummarySchema,
+} from './resume';
 import { workerStatusSchema } from './worker-protocol';
 
 /** Everything the interface needs to draw itself: the settings, and the language they lead to. */
@@ -34,6 +42,8 @@ export const externalLinkSchema = z.enum([
   'quanhex',
   'openRouterKeys',
   'openRouterPrivacy',
+  'ollama',
+  'lmStudio',
 ]);
 export type ExternalLink = z.infer<typeof externalLinkSchema>;
 
@@ -58,7 +68,10 @@ export const ipcContract = {
   'openrouter:removeKey': { input: z.void(), output: openRouterStatusSchema },
   'models:overview': { input: z.void(), output: modelOverviewSchema },
   /** Looks for model servers on their usual addresses on this computer. */
-  'models:detectLocal': { input: z.void(), output: z.array(z.enum(['ollama', 'lmstudio'])) },
+  'models:detectLocal': {
+    input: z.void(),
+    output: z.array(z.object({ kind: z.enum(['ollama', 'lmstudio']), address: z.string() })),
+  },
   'models:setLocalServer': {
     /** Leave `key` out to keep the current one. */
     input: z.strictObject({
@@ -78,6 +91,31 @@ export const ipcContract = {
   /** Resolves when the download ends. Only suggested models can be downloaded. */
   'models:download': { input: modelNameSchema, output: z.enum(['done', 'failed', 'cancelled']) },
   'models:cancelDownload': { input: z.void(), output: z.void() },
+  'resumes:list': { input: z.void(), output: z.array(resumeSummarySchema) },
+  'resumes:get': { input: resumeIdSchema, output: resumeDetailsSchema.nullable() },
+  /** The content of the file, not its path, so the interface can't point main at other files. */
+  'resumes:import': {
+    input: z.strictObject({ name: z.string().min(1).max(1000), data: z.instanceof(Uint8Array) }),
+    output: importResultSchema,
+  },
+  'resumes:save': {
+    input: z.strictObject({ id: resumeIdSchema, resume: resumeSchema }),
+    output: z.void(),
+  },
+  'resumes:rename': {
+    input: z.strictObject({ id: resumeIdSchema, name: resumeNameSchema }),
+    output: z.void(),
+  },
+  'resumes:setDefault': { input: resumeIdSchema, output: z.void() },
+  'resumes:duplicate': { input: resumeIdSchema, output: resumeIdSchema.nullable() },
+  /** False when the default is deleted and `newDefault` doesn't say which one replaces it. */
+  'resumes:remove': {
+    input: z.strictObject({ id: resumeIdSchema, newDefault: resumeIdSchema.optional() }),
+    output: z.boolean(),
+  },
+  'resumes:readAgain': { input: resumeIdSchema, output: z.void() },
+  'resumes:fillInByHand': { input: resumeIdSchema, output: z.void() },
+  'resumes:dismissChecks': { input: resumeIdSchema, output: z.void() },
   'harness:runs': { input: z.void(), output: z.array(runViewSchema) },
   /** "Try Alex". False while Alex is busy with something else. */
   'harness:startHello': { input: graphContracts.hello.input, output: z.boolean() },
@@ -96,6 +134,7 @@ export const ipcEvents = {
   'worker:statusChanged': workerStatusSchema,
   'openrouter:changed': openRouterStatusSchema,
   'harness:changed': z.array(runViewSchema),
+  'resumes:changed': z.array(resumeSummarySchema),
   /** `fraction` is null while the size isn't known. */
   'models:downloadProgress': z.object({ model: z.string(), fraction: z.number().nullable() }),
 };

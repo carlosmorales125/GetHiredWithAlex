@@ -85,3 +85,16 @@ export const harnessEvents = {
 export type HarnessEvent = {
   [E in keyof typeof harnessEvents]: { type: E; payload: z.infer<(typeof harnessEvents)[E]> };
 }[keyof typeof harnessEvents];
+
+/** A run as the interface sees it. */
+export const runViewSchema = z.object({
+  id: runIdSchema,
+  graph: graphNameSchema,
+  /** `stopped` means it was cancelled or cut off. It and `failed` can be continued. */
+  status: z.enum(['running', 'question', 'stopped', 'failed', 'done']),
+  error: runErrorSchema.nullable(),
+  /** Follows the graph's contract. */
+  question: z.unknown(),
+  result: z.unknown(),
+});
+export type RunView = z.infer<typeof runViewSchema>;

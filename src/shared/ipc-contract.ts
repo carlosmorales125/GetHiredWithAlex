@@ -1,5 +1,8 @@
 import { z } from 'zod';
+import { graphContracts, runIdSchema, runViewSchema } from './harness';
 import { LANGUAGE_CODES, PSEUDO_RTL } from './languages';
+import { LOCAL_SERVER_KINDS } from './local-server';
+import { modelOverviewSchema } from './models';
 import {
   connectInputSchema,
   openRouterResultSchema,
@@ -34,6 +37,8 @@ export const externalLinkSchema = z.enum([
 ]);
 export type ExternalLink = z.infer<typeof externalLinkSchema>;
 
+const modelNameSchema = z.string().min(1).max(300);
+
 /** Every request the renderer can make. Handlers are in src/main/ipc/. */
 export const ipcContract = {
   'app:info': { input: z.void(), output: appInfoSchema },
@@ -51,6 +56,37 @@ export const ipcContract = {
   'openrouter:saveKey': { input: saveKeyInputSchema, output: openRouterResultSchema },
   'openrouter:check': { input: z.void(), output: openRouterResultSchema },
   'openrouter:removeKey': { input: z.void(), output: openRouterStatusSchema },
+  'models:overview': { input: z.void(), output: modelOverviewSchema },
+  /** Looks for model servers on their usual addresses on this computer. */
+  'models:detectLocal': { input: z.void(), output: z.array(z.enum(['ollama', 'lmstudio'])) },
+  'models:setLocalServer': {
+    /** Leave `key` out to keep the current one. */
+    input: z.strictObject({
+      kind: z.enum(LOCAL_SERVER_KINDS),
+      address: z.string().max(500),
+      key: z.string().max(500).optional(),
+    }),
+    output: z.enum(['ok', 'invalid', 'needs_https']),
+  },
+  /** Finds out what a local model can do. False when the test couldn't finish. */
+  'models:test': { input: modelNameSchema, output: z.boolean() },
+  'models:suggestions': {
+    input: z.void(),
+    output: z.array(z.object({ model: z.string(), sizeBytes: z.number(), fits: z.boolean() })),
+  },
+  /** Resolves when the download ends. Only suggested models can be downloaded. */
+  'models:download': { input: modelNameSchema, output: z.enum(['done', 'failed', 'cancelled']) },
+  'models:cancelDownload': { input: z.void(), output: z.void() },
+  'harness:runs': { input: z.void(), output: z.array(runViewSchema) },
+  /** "Try Alex". False while Alex is busy with something else. */
+  'harness:startHello': { input: graphContracts.hello.input, output: z.boolean() },
+  'harness:answer': {
+    input: z.strictObject({ id: runIdSchema, answer: graphContracts.hello.answer }),
+    output: z.void(),
+  },
+  'harness:resume': { input: runIdSchema, output: z.void() },
+  'harness:cancel': { input: runIdSchema, output: z.void() },
+  'harness:discard': { input: runIdSchema, output: z.void() },
 };
 
 /** Every message main sends on its own. */
@@ -58,6 +94,9 @@ export const ipcEvents = {
   'settings:changed': appearanceSchema,
   'worker:statusChanged': workerStatusSchema,
   'openrouter:changed': openRouterStatusSchema,
+  'harness:changed': z.array(runViewSchema),
+  /** `fraction` is null while the size isn't known. */
+  'models:downloadProgress': z.object({ model: z.string(), fraction: z.number().nullable() }),
 };
 
 export type IpcChannel = keyof typeof ipcContract;

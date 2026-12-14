@@ -1,14 +1,31 @@
 import { z } from 'zod';
+import { graphNameSchema, harnessEvents, runIdSchema, targetsSchema } from './harness';
 
 /** Held in memory only. Never log these or send them to the renderer. */
 export const secretsSchema = z.object({
   openRouterKey: z.string().nullable(),
+  localServerKey: z.string().nullable(),
   databaseKey: z.string().nullable(),
 });
 export type Secrets = z.infer<typeof secretsSchema>;
 
+const run = z.object({ runId: runIdSchema, graph: graphNameSchema });
+const work = run.extend({ targets: targetsSchema });
+
+/** Agent runs. Each reply only says that the request was taken; events tell how it goes. */
+export const harnessMethods = {
+  'harness:start': { input: work.extend({ input: z.unknown() }), output: z.void() },
+  'harness:answer': { input: work.extend({ answer: z.unknown() }), output: z.void() },
+  'harness:resume': { input: work, output: z.void() },
+  'harness:cancel': { input: run.pick({ runId: true }), output: z.void() },
+  /** What a paused run is asking, or null. */
+  'harness:question': { input: run, output: z.object({ question: z.unknown() }) },
+  'harness:remove': { input: run.pick({ runId: true }), output: z.void() },
+};
+
 /** What main can ask the harness worker. */
 export const workerMethods = {
+  ...harnessMethods,
   ping: { input: z.void(), output: z.object({ pid: z.number() }) },
   'secrets:set': { input: secretsSchema, output: z.void() },
   shutdown: { input: z.void(), output: z.void() },
@@ -35,6 +52,7 @@ export const hostMethods = {
 
 export const workerEvents = {
   ready: z.object({}),
+  ...harnessEvents,
 };
 
 export const workerStatusSchema = z.object({

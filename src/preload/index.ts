@@ -57,6 +57,26 @@ const api = {
     removeKey: () => invoke('openrouter:removeKey'),
     onChanged: subscribe('openrouter:changed'),
   },
+  models: {
+    overview: () => invoke('models:overview'),
+    detectLocal: () => invoke('models:detectLocal'),
+    setLocalServer: (input: IpcInput<'models:setLocalServer'>) =>
+      invoke('models:setLocalServer', input),
+    test: (model: string) => invoke('models:test', model),
+    suggestions: () => invoke('models:suggestions'),
+    download: (model: string) => invoke('models:download', model),
+    cancelDownload: () => invoke('models:cancelDownload'),
+    onDownloadProgress: subscribe('models:downloadProgress'),
+  },
+  harness: {
+    runs: () => invoke('harness:runs'),
+    startHello: (input: IpcInput<'harness:startHello'>) => invoke('harness:startHello', input),
+    answer: (input: IpcInput<'harness:answer'>) => invoke('harness:answer', input),
+    resume: (id: string) => invoke('harness:resume', id),
+    cancel: (id: string) => invoke('harness:cancel', id),
+    discard: (id: string) => invoke('harness:discard', id),
+    onChanged: subscribe('harness:changed'),
+  },
   worker: {
     status: () => invoke('worker:status'),
     onStatusChanged: subscribe('worker:statusChanged'),

@@ -35,6 +35,7 @@ export function readEnvironment() {
       ...process.env,
       ...TRACING_OFF,
       ALEX_TEST_HOOKS: testHooks ? '1' : '0',
+      ALEX_CHECKPOINTS_FILE: join(userData, 'checkpoints.db'),
     },
   };
 }

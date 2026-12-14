@@ -1,0 +1,58 @@
+import type { HarnessEvent, Targets } from '@shared/harness';
+import type { Handlers } from '@shared/rpc';
+import type { harnessMethods, Secrets } from '@shared/worker-protocol';
+import { openCheckpoints } from './checkpointer';
+import { HarnessError } from './errors';
+import { createModel, type Fetch } from './models';
+import { Runner } from './runner';
+
+/** The harness as main sees it. Runs in the worker. */
+export function createHarness(options: {
+  checkpointsFile: string;
+  secrets: () => Secrets | null;
+  fetch: Fetch;
+  emit: (event: HarnessEvent) => void;
+}): { handlers: Handlers<typeof harnessMethods>; close: () => void } {
+  let current: { runId: string; targets: Targets } | null = null;
+  const checkpoints = openCheckpoints(options.checkpointsFile);
+  const runner = new Runner({
+    checkpoints,
+    emit: options.emit,
+    modelFor: (task, structured) => {
+      const target = current?.targets[task];
+      if (!current || !target) throw new HarnessError('no_model');
+      const { runId } = current;
+      const secrets = options.secrets();
+      const key =
+        target.provider === 'openrouter' ? secrets?.openRouterKey : secrets?.localServerKey;
+      return createModel({
+        task,
+        target: structured ? { ...target, structured } : target,
+        key: key ?? null,
+        fetch: options.fetch,
+        onUsage: (usage) => options.emit({ type: 'harness:usage', payload: { runId, ...usage } }),
+      });
+    },
+  });
+
+  /** Replies once the run is accepted. How it goes is told with events. */
+  const launch = (run: { runId: string; targets: Targets }, work: () => Promise<void>) => {
+    if (runner.busy) throw new Error('Another run is active');
+    current = { runId: run.runId, targets: run.targets };
+    work().catch(() => {
+      options.emit({ type: 'harness:error', payload: { runId: run.runId, error: 'unknown' } });
+    });
+  };
+
+  return {
+    handlers: {
+      'harness:start': (run) => launch(run, () => runner.start(run)),
+      'harness:answer': (run) => launch(run, () => runner.answer(run)),
+      'harness:resume': (run) => launch(run, () => runner.resume(run)),
+      'harness:cancel': ({ runId }) => runner.cancel(runId),
+      'harness:question': async (run) => ({ question: await runner.question(run) }),
+      'harness:remove': ({ runId }) => runner.remove(runId),
+    },
+    close: () => checkpoints.close(),
+  };
+}

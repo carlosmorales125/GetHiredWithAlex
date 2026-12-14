@@ -90,3 +90,31 @@ export function estimateCost(
 
 export const sameModel = (a: ModelRef | null, b: ModelRef | null) =>
   a?.provider === b?.provider && a?.model === b?.model;
+
+const taskChoiceSchema = z.object({
+  ref: modelRefSchema.nullable(),
+  /** True when Alex picked it. */
+  automatic: z.boolean(),
+});
+
+/** Everything the interface needs to show and change models. */
+export const modelOverviewSchema = z.object({
+  openRouter: z.object({
+    connected: z.boolean(),
+    state: z.enum(['current', 'old', 'unavailable', 'off']),
+    models: z.array(modelInfoSchema),
+  }),
+  local: z.object({
+    state: z.enum(['running', 'not_running', 'needs_key', 'not_recognized', 'off']),
+    models: z.array(modelInfoSchema),
+    hasKey: z.boolean(),
+  }),
+  tasks: z.object({
+    resume: taskChoiceSchema,
+    cover_letter: taskChoiceSchema,
+    apply: taskChoiceSchema,
+  }),
+  /** True when no task in use sends anything off this computer. */
+  allLocal: z.boolean(),
+});
+export type ModelOverview = z.infer<typeof modelOverviewSchema>;

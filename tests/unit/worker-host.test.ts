@@ -48,6 +48,12 @@ class FakeProcess implements WorkerProcess {
             queueMicrotask(() => this.exit());
           },
           'test:busy': () => {},
+          'harness:start': () => {},
+          'harness:answer': () => {},
+          'harness:resume': () => {},
+          'harness:cancel': () => {},
+          'harness:question': () => ({ question: null }),
+          'harness:remove': () => {},
         },
       },
     );
@@ -89,7 +95,7 @@ beforeEach(async () => {
       'power:keepAwake': () => {},
       'external:open': () => {},
     },
-    secrets: () => ({ openRouterKey: 'k', databaseKey: null }),
+    secrets: () => ({ openRouterKey: 'k', localServerKey: null, databaseKey: null }),
     backoffMs: [100, 1000],
     healthIntervalMs: 5_000,
     healthTimeoutMs: 30_000,
@@ -107,7 +113,9 @@ afterEach(() => {
 describe('WorkerHost', () => {
   it('runs once the worker is ready and has its secrets', () => {
     expect(host.status).toEqual({ state: 'running', restarts: 0 });
-    expect(latest().secrets).toEqual([{ openRouterKey: 'k', databaseKey: null }]);
+    expect(latest().secrets).toEqual([
+      { openRouterKey: 'k', localServerKey: null, databaseKey: null },
+    ]);
   });
 
   it('never puts secrets in the status it reports', () => {

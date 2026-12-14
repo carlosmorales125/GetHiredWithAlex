@@ -1,4 +1,5 @@
 import { RpcError, RpcPeer, type Endpoint, type Handlers } from '@shared/rpc';
+import { harnessEvents, type HarnessEvent } from '@shared/harness';
 import {
   hostMethods,
   workerEvents,
@@ -45,6 +46,7 @@ export class WorkerHost {
   private child: WorkerProcess | null = null;
   private crashesInARow = 0;
   private readonly timers = new Set<ReturnType<typeof setTimeout>>();
+  private readonly harnessListeners = new Set<(event: HarnessEvent) => void>();
   private readonly listeners = new Set<(status: WorkerStatus) => void>();
   private readonly options: Required<Options>;
 
@@ -60,6 +62,10 @@ export class WorkerHost {
 
   onStatus(listener: (status: WorkerStatus) => void): void {
     this.listeners.add(listener);
+  }
+
+  onHarnessEvent(listener: (event: HarnessEvent) => void): void {
+    this.harnessListeners.add(listener);
   }
 
   start(): void {
@@ -130,6 +136,11 @@ export class WorkerHost {
       if (this.status.state !== 'stopped') this.scheduleRestart();
     });
     peer.on('ready', () => void this.welcome(child, peer));
+    for (const type of Object.keys(harnessEvents) as HarnessEvent['type'][]) {
+      peer.on(type, (payload) => {
+        for (const listener of this.harnessListeners) listener({ type, payload } as HarnessEvent);
+      });
+    }
     this.checkHealth(child, peer);
   }
 

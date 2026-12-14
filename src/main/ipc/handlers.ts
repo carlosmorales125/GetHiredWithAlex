@@ -1,6 +1,12 @@
+import { totalmem } from 'node:os';
 import { app } from 'electron';
 import type { Appearance } from '@shared/ipc-contract';
+import { SUGGESTED_DOWNLOADS } from '../harness/model-defaults';
+import type { createCapabilityStore } from '../services/capability-store';
+import type { LocalModels } from '../services/local-models';
+import type { ModelService } from '../services/model-service';
 import type { OpenRouterService } from '../services/openrouter-service';
+import type { RunService } from '../services/run-service';
 import type { SettingsService } from '../services/settings-service';
 import type { SystemService } from '../services/system-service';
 import type { WorkerHost } from '../services/worker-host';
@@ -14,11 +20,16 @@ export function registerHandlers(
     system: SystemService;
     worker: WorkerHost;
     openRouter: OpenRouterService;
+    models: ModelService;
+    local: LocalModels;
+    capabilities: ReturnType<typeof createCapabilityStore>;
+    runs: RunService;
+    onDownloadProgress: (progress: { model: string; fraction: number | null }) => void;
     appearance: () => Appearance;
     focusApp: () => void;
   },
 ): void {
-  const { settings, system, worker, openRouter, appearance } = services;
+  const { settings, system, worker, openRouter, models, local, runs, appearance } = services;
 
   handle('app:info', () => ({
     version: app.getVersion(),
@@ -48,4 +59,46 @@ export function registerHandlers(
   handle('openrouter:saveKey', (input) => openRouter.saveKey(input));
   handle('openrouter:check', () => openRouter.check());
   handle('openrouter:removeKey', () => openRouter.removeKey());
+
+  handle('models:overview', () => models.overview());
+  handle('models:detectLocal', () => local.detect());
+  handle('models:setLocalServer', (input) => models.setLocalServer(input));
+  handle('models:test', async (model) => {
+    const target = models.localTarget(model);
+    // An OpenAI-compatible address is also the one the model list came from.
+    const result = await runs.runToEnd('probe', {}, { resume: target });
+    return services.capabilities.save(target.baseUrl, model, result);
+  });
+  handle('models:suggestions', () =>
+    SUGGESTED_DOWNLOADS.map(({ model, sizeBytes, memoryBytes }) => ({
+      model,
+      sizeBytes,
+      // Systems report slightly less than the memory that was sold.
+      fits: totalmem() >= memoryBytes * 0.95,
+    })),
+  );
+  let download: AbortController | null = null;
+  handle('models:download', async (model) => {
+    const server = settings.get().local_server;
+    const suggested = SUGGESTED_DOWNLOADS.some((suggestion) => suggestion.model === model);
+    if (download || !suggested || server.kind !== 'ollama') return 'failed';
+    const current = new AbortController();
+    download = current;
+    try {
+      return await local.download(server, model, {
+        signal: current.signal,
+        onProgress: (fraction) => services.onDownloadProgress({ model, fraction }),
+      });
+    } finally {
+      download = null;
+    }
+  });
+  handle('models:cancelDownload', () => download?.abort());
+
+  handle('harness:runs', () => runs.list());
+  handle('harness:startHello', async (input) => (await runs.start('hello', input)) !== null);
+  handle('harness:answer', ({ id, answer }) => runs.answer(id, answer));
+  handle('harness:resume', (id) => runs.resume(id));
+  handle('harness:cancel', (id) => runs.cancel(id));
+  handle('harness:discard', (id) => runs.discard(id));
 }

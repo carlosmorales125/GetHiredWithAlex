@@ -1,22 +1,33 @@
+import { net } from 'electron';
 import { RpcError, RpcPeer, type Endpoint } from '@shared/rpc';
 import { hostMethods, workerEvents, workerMethods, type Secrets } from '@shared/worker-protocol';
+import { createHarness } from '../main/harness/service';
 
-/** In memory only. The model providers read it from milestone M1 on. */
+/** In memory only. */
 const memory: { secrets: Secrets | null } = { secrets: null };
 
 function serve(endpoint: Endpoint): void {
+  const harness = createHarness({
+    checkpointsFile: process.env.ALEX_CHECKPOINTS_FILE!,
+    secrets: () => memory.secrets,
+    // Electron's fetch follows the system's proxy settings. Node's doesn't.
+    fetch: (url, init) => net.fetch(url, init),
+    emit: ({ type, payload }) => main.emit(type, payload),
+  });
   const main = new RpcPeer(endpoint, {
     calls: hostMethods,
     serves: workerMethods,
     emits: workerEvents,
     hears: {},
     handlers: {
+      ...harness.handlers,
       ping: () => ({ pid: process.pid }),
       'secrets:set': (next) => {
         memory.secrets = next;
       },
       shutdown: () => {
         memory.secrets = null;
+        harness.close();
         // Leave time for the reply to be sent.
         setImmediate(() => process.exit(0));
       },

@@ -1,0 +1,26 @@
+import Database from 'better-sqlite3';
+import { drizzle } from 'drizzle-orm/better-sqlite3';
+import { migrate } from 'drizzle-orm/better-sqlite3/migrator';
+import * as schema from './schema';
+
+/**
+ * Opens `alex.db` and brings it up to date. Throws if the file is damaged or can't be written.
+ *
+ * Main and the harness worker share the file, so it uses WAL mode and waits for locks.
+ */
+export function openDatabase(options: { file: string; migrationsFolder: string }) {
+  const client = new Database(options.file);
+  try {
+    client.pragma('journal_mode = WAL');
+    client.pragma('busy_timeout = 5000');
+    client.pragma('foreign_keys = ON');
+    const db = drizzle({ client, schema });
+    migrate(db, { migrationsFolder: options.migrationsFolder });
+    return { client, db, close: () => void client.close() };
+  } catch (error) {
+    client.close();
+    throw error;
+  }
+}
+
+export type AlexDatabase = ReturnType<typeof openDatabase>;

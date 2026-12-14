@@ -30,7 +30,8 @@ describe('problemsFor', () => {
     expect(problemsFor(model({ contextLength: 16_384 }), 'apply')).toEqual(['small_context']);
   });
   it('warns about what is unknown and what does not fit in memory', () => {
-    expect(problemsFor(model({ tools: null, contextLength: null }), 'apply')).toEqual(['untested']);
+    expect(problemsFor(model({ tools: null }), 'apply')).toEqual(['untested']);
+    expect(problemsFor(model({ contextLength: null }), 'resume')).toEqual(['unknown_context']);
     expect(problemsFor(model({ structured: null }), 'resume')).toEqual(['untested']);
     expect(problemsFor(model({ tooBig: true }), 'resume')).toEqual(['too_big']);
   });

@@ -50,7 +50,8 @@ export const TASK_NEEDS: Record<
   apply: { context: 32_000, tools: true, input: 400_000, output: 10_000 },
 };
 
-export type ModelProblem = 'no_tools' | 'small_context' | 'too_big' | 'untested';
+export type ModelProblem =
+  'no_tools' | 'small_context' | 'too_big' | 'untested' | 'unknown_context';
 
 /** These stop a model from doing the task. The other problems are warnings. */
 export const BLOCKING: readonly ModelProblem[] = ['no_tools', 'small_context'];
@@ -63,13 +64,8 @@ export function problemsFor(model: ModelInfo, task: Task): ModelProblem[] {
     problems.push('small_context');
   }
   if (model.tooBig) problems.push('too_big');
-  if (
-    model.structured === null ||
-    model.contextLength === null ||
-    (needs.tools && model.tools === null)
-  ) {
-    problems.push('untested');
-  }
+  if (model.structured === null || (needs.tools && model.tools === null)) problems.push('untested');
+  if (model.contextLength === null) problems.push('unknown_context');
   return problems;
 }
 

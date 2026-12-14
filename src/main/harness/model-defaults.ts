@@ -24,7 +24,11 @@ export const SUGGESTED_DOWNLOADS = [
 export function chooseModel(task: Task, models: ModelInfo[]): string | null {
   const able = models.filter((model) => isFree(model) && canDo(model, task));
   const local = able
-    .filter((model) => model.provider === 'local' && problemsFor(model, task).length === 0)
+    .filter(
+      (model) =>
+        model.provider === 'local' &&
+        problemsFor(model, task).every((problem) => problem === 'unknown_context'),
+    )
     .sort((a, b) => (b.sizeBytes ?? 0) - (a.sizeBytes ?? 0));
   if (local[0]) return local[0].id;
 

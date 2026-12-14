@@ -39,6 +39,9 @@ describe('chooseModel', () => {
     const models = [local('s', 2e9), local('m', 6e9), local('xl', 24e9, { tooBig: true })];
     expect(chooseModel('resume', models)).toBe('m');
   });
+  it('accepts a tested local model whose server does not tell its context', () => {
+    expect(chooseModel('resume', [local('s', 0, { contextLength: null })])).toBe('s');
+  });
   it('never picks an untested local model', () => {
     expect(chooseModel('apply', [local('s', 2e9, { tools: null })])).toBeNull();
   });

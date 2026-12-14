@@ -27,7 +27,12 @@ interface Options {
   stableAfterMs?: number;
 }
 
-type Peer = RpcPeer<typeof workerMethods, typeof hostMethods, object, typeof workerEvents>;
+type Peer = RpcPeer<
+  typeof workerMethods,
+  typeof hostMethods,
+  Record<never, never>,
+  typeof workerEvents
+>;
 type WorkerCall = Peer['call'];
 
 const SHUTDOWN_TIMEOUT_MS = 2_000;

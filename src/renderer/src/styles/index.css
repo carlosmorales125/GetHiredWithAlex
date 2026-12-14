@@ -1,0 +1,97 @@
+@import 'tailwindcss';
+@import './fonts.css';
+@import './tokens.css';
+
+@theme inline {
+  --font-sans: var(--font-interface);
+  --color-background: var(--background);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-highlight: var(--highlight);
+  --color-highlight-foreground: var(--highlight-foreground);
+  --color-success: var(--success);
+  --color-destructive: var(--destructive);
+  --color-ring: var(--ring);
+}
+
+@layer base {
+  :root {
+    --spacing-factor: 1;
+  }
+  :root[data-spacing='relaxed'] {
+    --spacing-factor: 1.15;
+  }
+  :root[data-spacing='loose'] {
+    --spacing-factor: 1.35;
+  }
+
+  * {
+    border-color: var(--border);
+  }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-interface);
+    line-height: calc(var(--line-height-base) * var(--spacing-factor));
+    overflow-wrap: break-word;
+  }
+  p,
+  li,
+  dd {
+    max-width: 70ch;
+  }
+  :focus-visible {
+    outline: 0.1875rem solid var(--ring);
+    outline-offset: 0.1875rem;
+  }
+  /* Headings take focus after navigation so screen readers announce the screen. They aren't controls. */
+  h1:focus {
+    outline: none;
+  }
+}
+
+/* A swipe of highlighter behind the current place. Always paired with aria-current. */
+@utility highlighter {
+  position: relative;
+  isolation: isolate;
+  color: var(--highlight-foreground);
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0.125rem -0.125rem;
+    z-index: -1;
+    background: var(--highlight);
+    border-radius: 0.5rem 0.125rem 0.625rem 0.1875rem;
+    transform: skewX(-6deg);
+  }
+}
+
+/* Windows high contrast replaces the colors, so the swipe becomes an underline. */
+@media (forced-colors: active) {
+  .highlighter {
+    text-decoration: underline;
+    text-decoration-thickness: 0.1875rem;
+  }
+}
+
+:root[data-motion='reduce'] *,
+:root[data-motion='reduce'] *::before {
+  animation-duration: 0.01ms !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

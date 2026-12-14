@@ -20,7 +20,13 @@ const events = { tick: z.object({ n: z.number() }) };
 
 function pair(double: (i: { n: number }) => unknown = ({ n }) => n * 2) {
   const [a, b] = connectedEndpoints();
-  const client = new RpcPeer(a, { calls: math, serves: {}, handlers: {}, emits: {}, hears: events });
+  const client = new RpcPeer(a, {
+    calls: math,
+    serves: {},
+    handlers: {},
+    emits: {},
+    hears: events,
+  });
   const server = new RpcPeer(b, {
     calls: {},
     serves: math,

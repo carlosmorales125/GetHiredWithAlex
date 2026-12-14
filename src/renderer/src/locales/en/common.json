@@ -1,0 +1,15 @@
+{
+  "appName": "Alex",
+  "windowTitle": "{screen} – Alex",
+  "skipToContent": "Skip to content",
+  "nav": {
+    "label": "Main",
+    "home": "Home",
+    "about": "About"
+  },
+  "restarted": {
+    "message": "Alex restarted after a problem. Your work is saved.",
+    "dismiss": "Dismiss"
+  },
+  "loadError": "Alex couldn't load this information. Close Alex and open it again."
+}

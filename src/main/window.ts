@@ -1,0 +1,74 @@
+import { app, BrowserWindow, nativeTheme, screen, session, type WebContents } from 'electron';
+import type { Appearance } from '@shared/ipc-contract';
+import { WINDOW_BACKGROUND } from '@shared/theme';
+import type { Environment } from './environment';
+import { APP_URL, isAppUrl } from './security';
+import {
+  MIN_SIZE,
+  placeWindow,
+  readWindowState,
+  rememberWindow,
+  wasMaximized,
+} from './window-state';
+
+const background = () => WINDOW_BACKGROUND[nativeTheme.shouldUseDarkColors ? 'dark' : 'light'];
+
+/** Rules for every page the app ever opens, whoever opens it. */
+export function lockDownWebContents(devServerUrl: string | undefined): void {
+  app.on('web-contents-created', (_event, contents: WebContents) => {
+    contents.setWindowOpenHandler(() => ({ action: 'deny' }));
+    const guard = (event: Electron.Event, url: string) => {
+      if (!isAppUrl(url, devServerUrl)) event.preventDefault();
+    };
+    contents.on('will-navigate', (event) => guard(event, event.url));
+    contents.on('will-redirect', (event) => guard(event, event.url));
+    contents.on('will-attach-webview', (event) => event.preventDefault());
+  });
+}
+
+/** The app needs no camera, location or similar, so nothing is ever granted. */
+export function denyPermissions(): void {
+  session.defaultSession.setPermissionRequestHandler((_contents, _permission, done) => done(false));
+  session.defaultSession.setPermissionCheckHandler(() => false);
+}
+
+export function createWindow(environment: Environment, appearance: Appearance): BrowserWindow {
+  const saved = readWindowState(environment.windowStateFile);
+  const areas = [screen.getPrimaryDisplay(), ...screen.getAllDisplays()].map((d) => d.workArea);
+
+  const window = new BrowserWindow({
+    ...placeWindow(saved, areas),
+    minWidth: MIN_SIZE.width,
+    minHeight: MIN_SIZE.height,
+    show: false,
+    backgroundColor: background(),
+    title: 'Alex',
+    webPreferences: {
+      preload: environment.preloadFile,
+      contextIsolation: true,
+      sandbox: true,
+      nodeIntegration: false,
+      devTools: !app.isPackaged,
+      // Lets the page start in the right language and size, with no flash.
+      additionalArguments: [`--alex-appearance=${encodeURIComponent(JSON.stringify(appearance))}`],
+    },
+  });
+
+  if (wasMaximized(saved)) window.maximize();
+  rememberWindow(window, environment.windowStateFile);
+  window.once('ready-to-show', () => window.show());
+
+  const repaint = () => window.setBackgroundColor(background());
+  nativeTheme.on('updated', repaint);
+  window.once('closed', () => nativeTheme.off('updated', repaint));
+
+  void window.loadURL(environment.devServerUrl ?? APP_URL);
+  return window;
+}
+
+/** Shows the window if there is one, even when minimized. */
+export function focusWindow(window: BrowserWindow): void {
+  if (window.isMinimized()) window.restore();
+  window.show();
+  window.focus();
+}

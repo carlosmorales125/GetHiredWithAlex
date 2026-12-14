@@ -1,0 +1,51 @@
+{
+  "app": {
+    "about": "About Alex",
+    "services": "Services",
+    "hide": "Hide Alex",
+    "hideOthers": "Hide Others",
+    "showAll": "Show All",
+    "quit": "Quit Alex"
+  },
+  "file": "File",
+  "edit": {
+    "title": "Edit",
+    "undo": "Undo",
+    "redo": "Redo",
+    "cut": "Cut",
+    "copy": "Copy",
+    "paste": "Paste",
+    "pastePlain": "Paste Without Formatting",
+    "delete": "Delete",
+    "selectAll": "Select All"
+  },
+  "view": {
+    "title": "View",
+    "larger": "Larger Text",
+    "smaller": "Smaller Text",
+    "resetSize": "Normal Text Size",
+    "theme": "Theme",
+    "themeSystem": "Same as System",
+    "themeLight": "Light",
+    "themeDark": "Dark",
+    "highContrast": "High Contrast",
+    "language": "Language",
+    "languageSystem": "Same as System",
+    "fullScreen": "Full Screen",
+    "reload": "Reload",
+    "devTools": "Developer Tools"
+  },
+  "window": {
+    "title": "Window",
+    "minimize": "Minimize",
+    "zoom": "Zoom",
+    "close": "Close Window",
+    "front": "Bring All to Front"
+  },
+  "help": {
+    "title": "Help",
+    "website": "Alex Website",
+    "privacy": "Privacy",
+    "report": "Report a Problem"
+  }
+}

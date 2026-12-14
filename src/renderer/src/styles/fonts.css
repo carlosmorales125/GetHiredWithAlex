@@ -1,0 +1,56 @@
+/* Bundled fonts. Each file loads only when a page uses its characters. */
+@import '@fontsource-variable/atkinson-hyperlegible-next/wght.css';
+@import '@fontsource-variable/noto-sans/wght.css';
+@import '@fontsource-variable/noto-sans-sc/wght.css';
+@import '@fontsource-variable/noto-sans-jp/wght.css';
+@import '@fontsource-variable/noto-sans-devanagari/wght.css';
+@import '@fontsource-variable/noto-sans-bengali/wght.css';
+@import '@fontsource-variable/noto-sans-telugu/wght.css';
+@import '@fontsource-variable/noto-sans-arabic/wght.css';
+@import '@fontsource-variable/noto-nastaliq-urdu/wght.css';
+
+:root {
+  --font-latin: 'Atkinson Hyperlegible Next Variable';
+  /* After the language's own font, so names and documents in other scripts still show. */
+  --font-others:
+    'Noto Sans Variable', 'Noto Sans Arabic Variable', 'Noto Sans Devanagari Variable',
+    'Noto Sans Bengali Variable', 'Noto Sans Telugu Variable', 'Noto Sans SC Variable',
+    'Noto Sans JP Variable', system-ui, sans-serif;
+  --font-interface: var(--font-latin), var(--font-others);
+  --line-height-base: 1.5;
+}
+
+/* Atkinson Hyperlegible has no Cyrillic, and lacks some Vietnamese letters. */
+:root:is(:lang(ru), :lang(vi)) {
+  --font-interface: 'Noto Sans Variable', var(--font-others);
+}
+:root:lang(zh) {
+  --font-interface: var(--font-latin), 'Noto Sans SC Variable', var(--font-others);
+}
+:root:lang(ja) {
+  --font-interface: var(--font-latin), 'Noto Sans JP Variable', var(--font-others);
+}
+:root:is(:lang(hi), :lang(mr)) {
+  --font-interface: 'Noto Sans Devanagari Variable', var(--font-others);
+  --line-height-base: 1.65;
+}
+:root:lang(bn) {
+  --font-interface: 'Noto Sans Bengali Variable', var(--font-others);
+  --line-height-base: 1.65;
+}
+:root:lang(te) {
+  --font-interface: 'Noto Sans Telugu Variable', var(--font-others);
+  --line-height-base: 1.7;
+}
+:root:is(:lang(ar), :lang(arz)) {
+  --font-interface: 'Noto Sans Arabic Variable', var(--font-others);
+  --line-height-base: 1.7;
+}
+:root:lang(ur) {
+  --font-interface: 'Noto Nastaliq Urdu Variable', var(--font-others);
+  --line-height-base: 2.2;
+}
+
+:root[data-font='system'] {
+  --font-interface: system-ui, sans-serif;
+}

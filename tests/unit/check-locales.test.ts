@@ -25,7 +25,11 @@ describe('checkLocales', () => {
     ['invalid ICU', { home: { jobs: '{count, plural, one {# job}' } }, 'home:jobs'],
     ['a key English lacks', { home: { extra: 'x' } }, 'home:extra'],
     ['a file English lacks', { other: { a: 'x' } }, 'other:a'],
-    ['a renamed placeholder', { home: { nested: { hello: 'Hola {nombre}' } } }, 'home:nested.hello'],
+    [
+      'a renamed placeholder',
+      { home: { nested: { hello: 'Hola {nombre}' } } },
+      'home:nested.hello',
+    ],
     ['a dropped placeholder', { home: { nested: { hello: 'Hola' } } }, 'home:nested.hello'],
     ['a translated Alex', { home: { title: 'Alejandro está listo' } }, 'home:title'],
     ['an empty text', { home: { title: ' ' } }, 'home:title'],

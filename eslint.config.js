@@ -50,7 +50,9 @@ export default defineConfig(
     rules: {
       'no-restricted-imports': [
         'error',
-        { patterns: [{ group: ['node:*', '**/main/**', '**/worker/**'], message: 'No Node here.' }] },
+        {
+          patterns: [{ group: ['node:*', '**/main/**', '**/worker/**'], message: 'No Node here.' }],
+        },
       ],
     },
   },

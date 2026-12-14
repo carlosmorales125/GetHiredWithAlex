@@ -1,0 +1,22 @@
+{
+  "title": "Alex is set up",
+  "titleProblem": "Alex needs attention",
+  "lead": "This early version checks that everything Alex needs works on your computer. Tailoring resumes and cover letters comes next.",
+  "status": {
+    "label": "Status",
+    "version": "Version",
+    "database": "Saved data",
+    "databaseOk": "Working",
+    "databaseError": "Can't be opened. Changes you make now will be lost when you close Alex.",
+    "worker": "Background work",
+    "workerRunning": "Running",
+    "workerStarting": "Starting",
+    "workerRestarting": "Restarting",
+    "workerStopped": "Stopped"
+  },
+  "ping": {
+    "button": "Test background work",
+    "success": "Background work answered in {ms, plural, one {# millisecond} other {# milliseconds}}.",
+    "failure": "Background work didn't answer. Wait a few seconds and test again."
+  }
+}

@@ -164,7 +164,7 @@ export class RpcPeer<
     const input = this.contract.serves[method]!.input.safeParse(rawInput);
     if (!input.success) return failure('invalid');
     try {
-      const output: unknown = await this.contract.handlers[method]!(input.data);
+      const output: unknown = await this.contract.handlers[method]!(input.data as never);
       return { kind: 'success', output } as const;
     } catch (error) {
       return failure(error instanceof RpcError ? error.code : 'failed');

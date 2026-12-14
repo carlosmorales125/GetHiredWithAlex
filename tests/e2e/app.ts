@@ -1,0 +1,94 @@
+import { spawn } from 'node:child_process';
+import { mkdtempSync, rmSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import {
+  _electron,
+  test as base,
+  expect,
+  type ElectronApplication,
+  type Page,
+} from '@playwright/test';
+import type { WorkerHost } from '../../src/main/services/worker-host';
+import type { hostMethods } from '../../src/shared/worker-protocol';
+import type { Handlers } from '../../src/shared/rpc';
+
+declare global {
+  // Set by src/main/index.ts when ALEX_TEST_HOOKS=1.
+  var alexTest: { worker: WorkerHost; hostServices: Handlers<typeof hostMethods> };
+}
+
+export const root = join(import.meta.dirname, '../..');
+
+export interface Alex {
+  app: ElectronApplication;
+  page: Page;
+  /** Problems the page reported, such as blocked resources. */
+  consoleErrors: string[];
+}
+
+const launchArguments = (userData: string) => ['.', `--user-data-dir=${userData}`];
+
+function environment(extra: Record<string, string> = {}): Record<string, string> {
+  const inherited = Object.entries(process.env).filter(
+    (entry): entry is [string, string] =>
+      entry[1] !== undefined && entry[0] !== 'ELECTRON_RENDERER_URL',
+  );
+  return { ...Object.fromEntries(inherited), ALEX_TEST_HOOKS: '1', ...extra };
+}
+
+/** `launch` starts the built app; every launch in one test shares the same user data folder. */
+export const test = base.extend<{
+  userData: string;
+  launch: (extra?: Record<string, string>) => Promise<Alex>;
+}>({
+  // eslint-disable-next-line no-empty-pattern
+  userData: async ({}, provide) => {
+    const folder = mkdtempSync(join(tmpdir(), 'alex e2e '));
+    await provide(folder);
+    rmSync(folder, { recursive: true, force: true, maxRetries: 5 });
+  },
+  launch: async ({ userData }, provide) => {
+    const running = new Set<ElectronApplication>();
+    await provide(async (extra) => {
+      const app = await _electron.launch({
+        args: launchArguments(userData),
+        cwd: root,
+        env: environment(extra),
+        // Playwright pretends the system is light unless told not to.
+        colorScheme: null,
+      });
+      running.add(app);
+      app.once('close', () => running.delete(app));
+      const page = await app.firstWindow();
+      const consoleErrors: string[] = [];
+      page.on('console', (m) => m.type() === 'error' && consoleErrors.push(m.text()));
+      page.on('pageerror', (error) => consoleErrors.push(String(error)));
+      await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+      // The page can be ready before the window is on screen; users only act on what they see.
+      await expect
+        .poll(() =>
+          app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0]!.isVisible()),
+        )
+        .toBe(true);
+      return { app, page, consoleErrors };
+    });
+    for (const app of running) await app.close();
+  },
+});
+
+/** Starts a second copy without Playwright, the way a user would. Resolves with its exit code. */
+export function launchSecondCopy(userData: string): Promise<number | null> {
+  const electron = createRequire(import.meta.url)('electron') as string;
+  const child = spawn(electron, launchArguments(userData), { cwd: root, env: environment() });
+  return new Promise((resolve) => child.once('exit', resolve));
+}
+
+export const resize = (app: ElectronApplication, width: number, height: number) =>
+  app.evaluate(
+    ({ BrowserWindow }, size) => BrowserWindow.getAllWindows()[0]!.setContentSize(...size),
+    [width, height] as [number, number],
+  );
+
+export { expect };

@@ -1,10 +1,17 @@
 {
   "extends": "./tsconfig.base.json",
-  "compilerOptions": { "lib": ["ES2024"], "types": ["node", "vite/client"] },
+  "compilerOptions": {
+    "lib": ["ES2024", "DOM", "DOM.Iterable"],
+    "types": ["node", "vite/client"],
+    "allowJs": true
+  },
   "include": [
+    "src/renderer/src/window.d.ts",
+    "src/preload",
     "src/main",
     "src/worker",
     "src/shared",
+    "eslint-rules",
     "src/renderer/src/locales",
     "scripts",
     "tests",

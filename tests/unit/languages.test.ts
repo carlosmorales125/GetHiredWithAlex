@@ -6,6 +6,8 @@ import {
   fallbackChain,
   intlLocale,
   matchLanguage,
+  resolveUiLanguage,
+  type LanguageCode,
 } from '@shared/languages';
 
 describe('languages', () => {
@@ -53,5 +55,28 @@ describe('languages', () => {
     for (const { code } of LANGUAGES) {
       expect(Intl.DateTimeFormat.supportedLocalesOf(intlLocale(code)), code).toHaveLength(1);
     }
+  });
+});
+
+describe('resolveUiLanguage', () => {
+  const resolve = (
+    setting: LanguageCode | null,
+    system: string[],
+    available: LanguageCode[] = ['en', 'es', 'pt-BR', 'ar'],
+  ) => resolveUiLanguage({ setting, system, available });
+
+  it('prefers the choice in settings over the system', () => {
+    expect(resolve('es', ['ar-SA'])).toBe('es');
+    expect(resolve(null, ['ar-SA'])).toBe('ar');
+  });
+
+  it('uses the closest language that has translations', () => {
+    expect(resolve('pt-PT', [])).toBe('pt-BR');
+    expect(resolve('arz', [])).toBe('ar');
+    expect(resolve('de', [])).toBe('en');
+  });
+
+  it('tries the next system language when the first has no translations', () => {
+    expect(resolve(null, ['de-DE', 'es-ES'])).toBe('es');
   });
 });

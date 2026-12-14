@@ -1,0 +1,59 @@
+import { contextBridge, ipcRenderer } from 'electron';
+// Types only: a sandboxed preload should stay small, and main checks everything anyway.
+import type {
+  Appearance,
+  ExternalLink,
+  IpcChannel,
+  IpcEvent,
+  IpcEventPayload,
+  IpcInput,
+  IpcOutput,
+} from '@shared/ipc-contract';
+
+type Reply<T> = { ok: true; data: T } | { ok: false; code: string };
+
+async function invoke<C extends IpcChannel>(
+  channel: C,
+  input?: IpcInput<C>,
+): Promise<IpcOutput<C>> {
+  const reply = (await ipcRenderer.invoke(channel, input)) as Reply<IpcOutput<C>>;
+  if (!reply.ok) throw new Error(reply.code);
+  return reply.data;
+}
+
+function subscribe<E extends IpcEvent>(event: E) {
+  return (listener: (payload: IpcEventPayload<E>) => void): (() => void) => {
+    const forward = (_event: unknown, payload: IpcEventPayload<E>) => listener(payload);
+    ipcRenderer.on(event, forward);
+    return () => void ipcRenderer.off(event, forward);
+  };
+}
+
+function readInitialAppearance(): Appearance {
+  const prefix = '--alex-appearance=';
+  const argument = process.argv.find((value) => value.startsWith(prefix)) ?? '';
+  return JSON.parse(decodeURIComponent(argument.slice(prefix.length))) as Appearance;
+}
+
+/** Everything the interface can do outside its own page. Rejections carry an error code. */
+const api = {
+  initialAppearance: readInitialAppearance(),
+  app: {
+    info: () => invoke('app:info'),
+    ping: () => invoke('app:ping'),
+    openLink: (link: ExternalLink) => invoke('app:openLink', link),
+  },
+  settings: {
+    get: () => invoke('settings:get'),
+    set: (patch: IpcInput<'settings:set'>) => invoke('settings:set', patch),
+    onChanged: subscribe('settings:changed'),
+  },
+  worker: {
+    status: () => invoke('worker:status'),
+    onStatusChanged: subscribe('worker:statusChanged'),
+  },
+};
+
+export type AlexApi = typeof api;
+
+contextBridge.exposeInMainWorld('api', api);

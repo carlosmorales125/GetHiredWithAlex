@@ -85,3 +85,24 @@ export function matchLanguage(systemLanguages: readonly string[]): LanguageCode 
   }
   return 'en';
 }
+
+/**
+ * Decides the interface language. Only languages with translation files count: otherwise the page
+ * would say it is in Spanish while showing English, and screen readers would read it wrongly.
+ */
+export function resolveUiLanguage(options: {
+  setting: LanguageCode | null;
+  system: readonly string[];
+  available: readonly LanguageCode[];
+}): LanguageCode {
+  const { setting, system, available } = options;
+  const wanted = setting ? [setting] : system.flatMap((tag) => matchOne(tag) ?? []);
+  for (const code of wanted) {
+    const closest = [code, ...fallbackChain(code)].find(
+      (candidate) => candidate !== 'en' && available.includes(candidate),
+    );
+    if (closest) return closest;
+    if (code === 'en') return 'en';
+  }
+  return 'en';
+}

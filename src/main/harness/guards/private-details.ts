@@ -142,6 +142,31 @@ function spells(text: string, mailbox: string): number {
 /** "nurse.jobs" has a word of "Registered Nurse" too, but that isn't a name. */
 const SPELLED = 0.6;
 
+/**
+ * True when an address can only come from this name: "maya.okafor" and "mokafor" for Maya Okafor.
+ * One word isn't enough, because "sales" is in "Sales Manager", which is nobody's name.
+ */
+function isPersonal(text: string, mailbox: string): boolean {
+  const words = fold(text)
+    .split(/[^a-z]+/)
+    .filter(Boolean);
+  const spelled = words.filter((word) => word.length >= 3 && mailbox.includes(word));
+  if (spells(text, mailbox) < SPELLED) return false;
+  if (spelled.length >= 2) return true;
+  const rest = spelled.reduce((left, word) => left.replace(word, ''), mailbox);
+  const initials = words.filter((word) => !spelled.includes(word)).map((word) => word[0]!);
+  const letters = rest.replace(/[^a-z]/g, '');
+  return letters !== '' && [...letters].every((letter) => initials.includes(letter));
+}
+
+/** Each word starts with a capital, or the writing has none. */
+function looksLikeName(text: string): boolean {
+  const words = text.split(/\s+/);
+  if (CJK_NAME.test(words.join(''))) return true;
+  const named = words.every((word) => /^[\p{Lu}\p{Lo}]/u.test(word) || PARTICLE.test(word));
+  return named && words.length >= 2 && words.length <= 6;
+}
+
 /** Looks for the person's name in the first lines, and below them if the email address confirms it. */
 function findNames(lines: string[]): string[] {
   const atTop = lines.slice(0, TOP_LINES).join('\n').match(EMAIL);
@@ -172,7 +197,10 @@ function findNames(lines: string[]): string[] {
     .map(({ text }) => text)
     .filter((text) => score(text) > 0)
     .sort((a, b) => score(b) - score(a));
-  if (matching[0] && spells(matching[0], mailboxes[0]!) >= SPELLED) return matching;
+  const certain = matching.filter((text) => isPersonal(text, mailboxes[0]!));
+  const nameLike = texts.map(({ text }) => text).filter(looksLikeName);
+  // The first line too, in case the address belongs to a job ("sales.manager@").
+  if (certain.length > 0) return [...new Set([...certain, ...matching, ...nameLike.slice(0, 1)])];
   // Next to a sidebar, the name can come after all of it.
   const below = mailboxes[0]
     ? textsOf(lines.slice(5))
@@ -181,16 +209,9 @@ function findNames(lines: string[]): string[] {
     : [];
 
   // Nothing to go by but the look of it, so every line that could be a name counts as one.
-  const nameLike = texts
-    .map(({ text }) => text)
-    .filter((text) => {
-      const words = text.split(/\s+/);
-      if (CJK_NAME.test(words.join(''))) return true;
-      const named = words.every((word) => /^[\p{Lu}\p{Lo}]/u.test(word) || PARTICLE.test(word));
-      return named && words.length >= 2 && words.length <= 6;
-    });
   // An email address further down can be someone else's, such as a reference.
-  const inOrder = atTop ? [below, matching, nameLike] : [matching, nameLike, below];
+  const likely = matching.filter((text) => score(text) > 0.5);
+  const inOrder = [atTop ? below : [], likely, nameLike, matching, below];
   return [...new Set(inOrder.flat())];
 }
 

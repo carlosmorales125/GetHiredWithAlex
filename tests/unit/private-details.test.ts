@@ -66,7 +66,7 @@ describe('hideDetails', () => {
     ['Grew revenue to $12,500,000'],
     ['B.S. Physics, GPA 3.9/4.0'],
   ])('leaves %s alone', (line) => {
-    expect(hideDetails(`Jane Doe\njane@example.com\n${line}`).text).toContain(line);
+    expect(hideDetails(`Jane Doe\njane.doe@example.com\n${line}`).text).toContain(line);
   });
 
   it.each([
@@ -153,6 +153,19 @@ describe('hideDetails', () => {
     const { text, details } = hideDetails(`Jane Doe\n${body}\n${reference}`);
     expect(details).toMatchObject({ name: 'Jane Doe', email: '', phone: '' });
     expect(text).not.toMatch(/carla@|0199|0142/);
+  });
+
+  it.each([
+    ['at the top', 'Maya Okafor\nSales Manager\nsales@acme.example'],
+    ['before the name', 'Sales Manager\nMaya Okafor\nsales@acme.example'],
+    ['far below', `Maya Okafor\nSales Manager\n${'Sold things.\n'.repeat(12)}sales@acme.example`],
+  ])('hides the name when a shared mailbox spells the job title: %s', (_, resume) => {
+    expect(hideDetails(resume).text).not.toMatch(/Maya|Okafor/);
+  });
+
+  it('prefers the first line over a job title that a shared mailbox spells', () => {
+    const text = 'Maya Okafor\nSales Manager\nsales@acme.example';
+    expect(hideDetails(text).details.name).toBe('Maya Okafor');
   });
 
   it("takes the person's own contact details from the end of the text", () => {

@@ -14,7 +14,7 @@ export function AgentSettings() {
         legend={t('agent.label')}
         value={settings.browser_agent}
         options={(['ask', 'always', 'off'] as const).map((mode) => [mode, t(`agent.${mode}`)])}
-        onChange={(browser_agent) => save.mutate({ browser_agent })}
+        onChange={(browser_agent) => save.mutateAsync({ browser_agent })}
       />
     </Section>
   );

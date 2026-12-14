@@ -311,7 +311,7 @@ function ContextSizes() {
             label: t('local.words', { words: format.number(wordsFor(tokens)) }),
           }))}
           onChange={(value) =>
-            save.mutate({
+            save.mutateAsync({
               local_context: { ...settings.local_context, [task]: Number(value) },
             })
           }
@@ -352,7 +352,7 @@ export function LocalSettings() {
       <Toggle
         label={t('local.use')}
         checked={on}
-        onChange={(use_local) => save.mutate({ use_local })}
+        onChange={(use_local) => save.mutateAsync({ use_local })}
       />
       {!on &&
         found.data?.map((running) => {

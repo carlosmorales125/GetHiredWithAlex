@@ -64,12 +64,12 @@ export class Runner {
     this.cancel(runId);
     // A step that is being saved must not bring the run back.
     if (this.active?.runId === runId) await this.active.ended;
-    await this.options.checkpoints.saver.deleteThread(runId);
+    await this.options.checkpoints.forget(runId);
   }
 
   async prune(keep: string[]): Promise<void> {
     for (const runId of this.options.checkpoints.runIds()) {
-      if (!keep.includes(runId)) await this.options.checkpoints.saver.deleteThread(runId);
+      if (!keep.includes(runId)) await this.options.checkpoints.forget(runId);
     }
   }
 

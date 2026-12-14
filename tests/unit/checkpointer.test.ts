@@ -1,4 +1,4 @@
-import { mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { Command, END, interrupt, START, StateGraph, StateSchema } from '@langchain/langgraph';
@@ -50,8 +50,12 @@ test('deleting a run removes all of its data', async () => {
   await graphOn(checkpoints, []).invoke({ draft: '', kept: null }, config);
   expect(await checkpoints.saver.getTuple(config)).toBeDefined();
 
-  await checkpoints.saver.deleteThread('run-1');
+  const saved = () =>
+    readdirSync(folder).some((name) => readFileSync(join(folder, name)).includes('Ωmega'));
+  expect(saved()).toBe(true);
+  await checkpoints.forget('run-1');
   expect(await checkpoints.saver.getTuple(config)).toBeUndefined();
+  expect(saved()).toBe(false);
   checkpoints.close();
 });
 

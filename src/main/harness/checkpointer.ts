@@ -44,6 +44,11 @@ export function openCheckpoints(file: string) {
       const rows = client.prepare('select distinct thread_id as id from checkpoints').all();
       return (rows as { id: string }[]).map(({ id }) => id);
     },
+    /** Deletes everything about a run, also from the write-ahead log next to the file. */
+    async forget(runId: string): Promise<void> {
+      await saver.deleteThread(runId);
+      client.pragma('wal_checkpoint(TRUNCATE)');
+    },
     close: () => void client.close(),
   };
 }

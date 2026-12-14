@@ -70,12 +70,26 @@ test('stops reading when asked', async ({ launch }) => {
 });
 
 test('never opens pages on this computer or the local network', async ({ launch }) => {
-  const alex = await launch({}, ['--host-resolver-rules=MAP jobs.example.com 127.0.0.1']);
-  for (const host of ['127.0.0.1', 'localhost', 'jobs.example.com']) {
+  const alex = await launch();
+  for (const host of ['127.0.0.1', 'localhost', '[::1]', '2130706433']) {
     expect(await read(alex, `http://${host}:${site.port}/plain`), host).toEqual({
       ok: false,
       problem: 'unreachable',
     });
   }
   expect(site.hits).toEqual([]);
+});
+
+test('never shows a site who the user is', async ({ launch }) => {
+  const { app } = await launch();
+  const given = await app.evaluate(({ app: electron, BrowserWindow }) => {
+    const contents = BrowserWindow.getAllWindows()[0]!.webContents;
+    let prevented = false;
+    const event = { preventDefault: () => (prevented = true) } as unknown as Electron.Event;
+    const choices: unknown[] = [];
+    const choose = (certificate?: Electron.Certificate) => void choices.push(certificate ?? null);
+    electron.emit('select-client-certificate', event, contents, 'https://a.example', [{}], choose);
+    return { prevented, choices };
+  });
+  expect(given).toEqual({ prevented: true, choices: [null] });
 });

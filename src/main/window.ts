@@ -19,6 +19,11 @@ export const allowWebPages = (contents: WebContents) => void webPages.add(conten
 
 /** Rules for every page the app ever opens, whoever opens it. */
 export function lockDownWebContents(devServerUrl: string | undefined): void {
+  // Electron would hand over the first certificate, and with it who the user is.
+  app.on('select-client-certificate', (event, _contents, _url, _certificates, choose) => {
+    event.preventDefault();
+    choose();
+  });
   app.on('web-contents-created', (_event, contents: WebContents) => {
     contents.setWindowOpenHandler(() => ({ action: 'deny' }));
     const guard = (event: Electron.Event, url: string) => {

@@ -5,6 +5,7 @@ import { allowWebPages } from '../window';
 import { boardFor } from './boards';
 import inPage from './in-page.js?raw';
 import { judgePage, rawPageSchema, type PageResult } from './page-content';
+import { startGuardProxy, type GuardProxy } from './guard-proxy';
 import { isPrivateAddress } from './private-address';
 
 const LOAD_MS = 30_000;
@@ -28,6 +29,7 @@ const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
  */
 export class PageReader {
   private session: Session | null = null;
+  private guard: Promise<GuardProxy> | null = null;
   private stop = () => {};
 
   constructor(private readonly options: Options) {}
@@ -45,13 +47,12 @@ export class PageReader {
       stop.abort();
       resolve({ ok: false, problem: 'unreachable' });
     };
-    return Promise.race([this.find(url, stop.signal), stopped]);
+    const unreachable = (): PageResult => ({ ok: false, problem: 'unreachable' });
+    return Promise.race([this.find(url, stop.signal).catch(unreachable), stopped]);
   }
 
   private async find(url: string, signal: AbortSignal): Promise<PageResult> {
-    if (!this.options.allowPrivate && (await this.leadsHome(new URL(url).hostname))) {
-      return { ok: false, problem: 'unreachable' };
-    }
+    if (this.isRefused(new URL(url).hostname)) return { ok: false, problem: 'unreachable' };
     const page = await this.askBoard(url, signal);
     if (page) return page;
     return signal.aborted ? { ok: false, problem: 'unreachable' } : this.openPage(url, signal);
@@ -76,6 +77,7 @@ export class PageReader {
 
   private async openPage(url: string, signal: AbortSignal): Promise<PageResult> {
     const pages = this.prepareSession();
+    await this.chooseRoute(pages, url);
     const window = new BrowserWindow({
       show: false,
       width: 1280,
@@ -172,25 +174,32 @@ export class PageReader {
       if (!/^https?:$/.test(protocol) || !NEEDED.has(details.resourceType)) {
         return done({ cancel: true });
       }
-      if (this.options.allowPrivate) return done({});
-      void this.leadsHome(hostname).then((cancel) => done({ cancel }));
+      done({ cancel: this.isRefused(hostname) });
     });
     this.session = pages;
     return pages;
   }
 
   /**
-   * Also looks the name up, because any site can point its name at a private address. Asks the
-   * session that loads the page, which remembers the answer and connects to that same address.
+   * Everything goes through the guard, which checks where each name leads. On a network with a proxy
+   * of its own, that proxy has to be used, and it is the one that looks names up.
    */
-  private async leadsHome(hostname: string): Promise<boolean> {
-    if (isPrivateAddress(hostname)) return true;
-    try {
-      const { endpoints } = await this.prepareSession().resolveHost(hostname);
-      return endpoints.some(({ address }) => isPrivateAddress(address));
-    } catch {
-      // Behind a proxy, names may only be known there.
-      return false;
-    }
+  private async chooseRoute(pages: Session, url: string): Promise<void> {
+    const route = await session.defaultSession.resolveProxy(url);
+    if (route !== 'DIRECT') return pages.setProxy({ mode: 'system' });
+    this.guard ??= startGuardProxy({ isPrivate: (host) => this.isRefused(host) });
+    const { port } = await this.guard.catch((error: unknown) => {
+      this.guard = null;
+      throw error;
+    });
+    await pages.setProxy({
+      proxyRules: `127.0.0.1:${port}`,
+      // Without this, addresses on this computer would skip the guard.
+      proxyBypassRules: '<-loopback>',
+    });
+  }
+
+  private isRefused(host: string): boolean {
+    return !this.options.allowPrivate && isPrivateAddress(host);
   }
 }

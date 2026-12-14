@@ -166,7 +166,7 @@ async function start(environment: Environment): Promise<void> {
       Menu.buildFromTemplate(
         buildMenuTemplate({
           t: i18n.getFixedT(null, 'menu'),
-          settings: current,
+          settings: () => settings.get(),
           languages: availableLanguages,
           platform: process.platform,
           development: devServerUrl !== undefined,

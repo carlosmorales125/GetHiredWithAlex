@@ -19,6 +19,7 @@ import { LocalModels } from './services/local-models';
 import { ModelCatalog } from './services/model-catalog';
 import { ModelService } from './services/model-service';
 import { OpenRouterService } from './services/openrouter-service';
+import { ResumeService } from './services/resume-service';
 import { RunService } from './services/run-service';
 import { SecretsService } from './services/secrets-service';
 import { SettingsService } from './services/settings-service';
@@ -93,7 +94,7 @@ async function start(environment: Environment): Promise<void> {
   worker.onStatus((status) => {
     // A crashed worker can't release this itself.
     if (status.state !== 'running') system.keepAwake(false);
-    if (status.state === 'running') void runs.workerStarted();
+    if (status.state === 'running') void runs.workerStarted().then(() => resumes.startNext());
     else runs.workerStopped();
     send('worker:statusChanged', status);
   });
@@ -132,7 +133,17 @@ async function start(environment: Environment): Promise<void> {
     database,
     targets: () => models.targets(),
     call: (method, input, options) => worker.call(method, input, options),
-    onChange: () => send('harness:changed', runs.list()),
+    onChange: () => {
+      send('harness:changed', runs.list());
+      resumes.runsChanged();
+    },
+  });
+  const resumes: ResumeService = new ResumeService({
+    database,
+    folder: environment.documentsFolder,
+    runs,
+    read: (file) => worker.call('documents:read', file),
+    onChange: () => send('resumes:changed', resumes.list()),
   });
   worker.onHarnessEvent((event) => runs.hear(event));
   const applyAppearance = async () => {
@@ -173,6 +184,7 @@ async function start(environment: Environment): Promise<void> {
     local,
     capabilities,
     runs,
+    resumes,
     onDownloadProgress: (progress) => send('models:downloadProgress', progress),
     appearance,
     focusApp: () => {

@@ -103,6 +103,8 @@ const toAsciiDigits = (text: string) =>
 
 /** Only years, with days and months next to them: "03.2015 - 11.2019", "2019-12-01". */
 function isDates(digits: string): boolean {
+  // Nobody writes a date like that, and some phone numbers look like two years.
+  if (/[+()]/.test(digits)) return false;
   const parts = digits.split(/\D+/).filter(Boolean);
   const years = parts.filter((part) => /^(?:19|20)\d{2}$/.test(part)).length;
   const others = parts.filter((part) => /^\d{1,2}$/.test(part) && Number(part) <= 31).length;

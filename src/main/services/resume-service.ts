@@ -166,6 +166,15 @@ export class ResumeService {
     this.change(id, { checksJson: null });
   }
 
+  /** Puts a resume back in line after a problem, or after the user stopped it. */
+  async readAgain(id: string): Promise<void> {
+    const row = this.row(id);
+    if (!row?.runId || row.structuredJson !== null) return;
+    this.change(id, { runId: null });
+    await this.options.runs.discard(row.runId);
+    this.startNext();
+  }
+
   /** For people without a model, or when reading fails. Starts with what plain code can find. */
   async fillInByHand(id: string): Promise<void> {
     const row = this.row(id);
@@ -221,6 +230,7 @@ export class ResumeService {
       this.setDefault(newDefault!);
     }
     this.options.database?.db.delete(table).where(eq(table.id, id)).run();
+    this.options.database?.forgetDeleted();
     this.options.onChange();
     await this.deleteFiles(id);
     if (row.runId) await this.options.runs.discard(row.runId);

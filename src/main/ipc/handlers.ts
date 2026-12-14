@@ -6,6 +6,7 @@ import type { createCapabilityStore } from '../services/capability-store';
 import type { LocalModels } from '../services/local-models';
 import type { ModelService } from '../services/model-service';
 import type { OpenRouterService } from '../services/openrouter-service';
+import type { ResumeService } from '../services/resume-service';
 import type { RunService } from '../services/run-service';
 import type { SettingsService } from '../services/settings-service';
 import type { SystemService } from '../services/system-service';
@@ -24,12 +25,14 @@ export function registerHandlers(
     local: LocalModels;
     capabilities: ReturnType<typeof createCapabilityStore>;
     runs: RunService;
+    resumes: ResumeService;
     onDownloadProgress: (progress: { model: string; fraction: number | null }) => void;
     appearance: () => Appearance;
     focusApp: () => void;
   },
 ): void {
-  const { settings, system, worker, openRouter, models, local, runs, appearance } = services;
+  const { settings, system, worker, openRouter, models, local, runs, resumes, appearance } =
+    services;
 
   handle('app:info', () => ({
     version: app.getVersion(),
@@ -95,6 +98,18 @@ export function registerHandlers(
     }
   });
   handle('models:cancelDownload', () => download?.abort());
+
+  handle('resumes:list', () => resumes.list());
+  handle('resumes:get', (id) => resumes.get(id));
+  handle('resumes:import', (file) => resumes.import(file));
+  handle('resumes:save', ({ id, resume }) => resumes.save(id, resume));
+  handle('resumes:rename', ({ id, name }) => resumes.rename(id, name));
+  handle('resumes:setDefault', (id) => resumes.setDefault(id));
+  handle('resumes:duplicate', (id) => resumes.duplicate(id));
+  handle('resumes:remove', ({ id, newDefault }) => resumes.remove(id, newDefault));
+  handle('resumes:readAgain', (id) => resumes.readAgain(id));
+  handle('resumes:fillInByHand', (id) => resumes.fillInByHand(id));
+  handle('resumes:dismissChecks', (id) => resumes.dismissChecks(id));
 
   handle('harness:runs', () => runs.list());
   handle('harness:startHello', async (input) => (await runs.start('hello', input)) !== null);

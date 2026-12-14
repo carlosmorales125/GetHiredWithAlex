@@ -89,6 +89,13 @@ describe('hideDetails', () => {
     expect(text).not.toMatch(/0141|555|7946/);
   });
 
+  it.each(['(11) 2012-2013', '+20 2 2012 1990', '+20 10 2012 1990'])(
+    'hides %s, although it looks like years',
+    (phone) => {
+      expect(hideDetails(`Jane Doe\nCall ${phone}`).text).toBe('{{name}}\nCall {{phone_1}}');
+    },
+  );
+
   it('stays fast on long runs of digits', () => {
     const begin = performance.now();
     hideDetails(`Jane Doe\n${'1 '.repeat(3_000)}x\n${'2019-12-'.repeat(3_000)}x`);

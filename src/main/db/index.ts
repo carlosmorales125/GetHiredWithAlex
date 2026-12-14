@@ -18,7 +18,14 @@ export function openDatabase(options: { file: string; migrationsFolder: string }
     client.pragma('secure_delete = ON');
     const db = drizzle({ client, schema });
     migrate(db, { migrationsFolder: options.migrationsFolder });
-    return { client, db, close: () => void client.close() };
+    /**
+     * Call this after deleting something personal. Until then, the old bytes are still in the
+     * write-ahead log next to the database.
+     */
+    const forgetDeleted = () => void client.pragma('wal_checkpoint(TRUNCATE)');
+    // In case the app stopped between a delete and this.
+    forgetDeleted();
+    return { client, db, forgetDeleted, close: () => void client.close() };
   } catch (error) {
     client.close();
     throw error;

@@ -154,6 +154,27 @@ describe('importing', () => {
     expect(service.list().map(({ name }) => name)).toEqual(['cv', 'cv (2)']);
   });
 
+  it('reads a file again after a problem, when Alex is free', async () => {
+    const id = await add('a.txt');
+    await add('b.txt');
+    await vi.waitFor(() => expect(started()).toHaveLength(1));
+    const runId = started()[0]!.runId as string;
+    says({ type: 'harness:error', payload: { runId, error: 'no_model' } });
+    await vi.waitFor(() => expect(started()).toHaveLength(2));
+    // The other file is being read, so this one waits.
+    await service.readAgain(id);
+    expect(service.get(id)!.runId).toBeNull();
+    expect(started()).toHaveLength(2);
+    finish(1);
+    await vi.waitFor(() => expect(started()).toHaveLength(3));
+    finish(2);
+    expect(service.get(id)!.ready).toBe(true);
+    // Nothing the user has edited may be replaced.
+    await service.readAgain(id);
+    expect(started()).toHaveLength(3);
+    expect(service.get(id)!.ready).toBe(true);
+  });
+
   it('can be filled in by hand, with the contact details that were found', async () => {
     const id = await add();
     await vi.waitFor(() => expect(started()).toHaveLength(1));
@@ -243,6 +264,20 @@ describe('managing', () => {
     expect(existsSync(join(folder, 'files', 'resumes', first))).toBe(false);
     expect(await service.remove(second)).toBe(true);
     expect(service.list()).toEqual([]);
+  });
+
+  it('leaves nothing of a deleted resume in the database files', async () => {
+    const text = 'Jane Doe\njane@example.com\nUnmistakable Hospital, 2020';
+    const id = await add('c.txt', text);
+    await vi.waitFor(() => expect(started()).toHaveLength(3));
+    finish(2);
+    const saved = () =>
+      readdirSync(folder)
+        .filter((name) => name.startsWith('alex.db'))
+        .some((name) => readFileSync(join(folder, name)).includes('Unmistakable'));
+    expect(saved()).toBe(true);
+    await service.remove(id);
+    expect(saved()).toBe(false);
   });
 
   it('stops the run of a resume that is deleted', async () => {

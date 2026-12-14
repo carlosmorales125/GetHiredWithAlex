@@ -180,7 +180,7 @@ All app data lives under Electron's `app.getPath('userData')`:
 | `base_resumes` | `id`, `name`, `source_file_path`, `raw_text`, `structured_json`, `is_default`, `created_at`, `updated_at` |
 | Personal data tables | `person`, `emails`, `phones`, `addresses`, `links`, `employment`, `education`, `certifications`, `skills`, `work_authorization`, `preferences`, `screening_answers`, `open_ended_answers`, `eeo`, `custom_fields` (see section 8) |
 | `answer_bank` | `id`, `question_normalized`, `answer`, `source` (`user` / `ai_approved`), `company` (optional scope), `times_used`, `updated_at` |
-| `jobs` | `id`, `url`, `company`, `title`, `location`, `raw_text`, `structured_json`, `created_at` |
+| `jobs` | `id`, `url`, `page_json` (text of the posting and what the page says about it), `structured_json`, `problem`, `run_id`, `created_at`, `updated_at` |
 | `applications` | `id`, `job_id`, `queue_position` (null when not queued), `queue_state` (`queued` / `running` / `needs_you` / `paused` / `done`), `waiting_for` (interrupt name), `batch_mode` (`documents_only` / `prepare_and_fill` / `follow_setting`), `base_resume_ids_json`, `apply_mode` (`agent` / `manual`, null until chosen), `status` (`draft`, `not_a_match`, `documents_ready`, `filling`, `awaiting_review`, `submitted`, `failed`, `abandoned`), `notes`, `created_at`, `submitted_at` |
 | `cover_letter_samples` | `id`, `name`, `source_file_path`, `raw_text`, `style_id`, `created_at` |
 | `cover_letter_styles` | `id`, `name`, `style_profile_json`, `layout_template_json`, `is_default`, `created_at`, `updated_at` |

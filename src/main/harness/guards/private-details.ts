@@ -42,20 +42,23 @@ const BORN =
 
 /** Takes out facts that Alex never keeps, such as a date of birth. */
 export function removeForbidden(text: string): string {
-  let valueFollows = false;
+  /** Labels whose values haven't come yet. In a table, all labels can come before all values. */
+  let waiting = 0;
   return text
     .split('\n')
     .flatMap((line) => {
       const segments = line.split(SEPARATOR);
       const kept = segments.filter((segment) => {
-        if (valueFollows && segment) {
-          valueFollows = false;
+        const label = FORBIDDEN_LABEL.exec(segment);
+        if (label) {
+          if (label[1] === '') waiting += 1;
           return false;
         }
-        const label = FORBIDDEN_LABEL.exec(segment);
-        // "Date of birth:" alone has its value next to it, or on the next line.
-        if (label?.[1] === '') valueFollows = true;
-        return !label && !BORN.test(segment);
+        if (waiting > 0 && segment) {
+          waiting -= 1;
+          return false;
+        }
+        return !BORN.test(segment);
       });
       if (kept.length === segments.length) return [line];
       return kept.some(Boolean) ? [kept.join(' | ')] : [];
@@ -67,17 +70,16 @@ export function removeForbidden(text: string): string {
 
 /** Contact details are at the top, so only these lines are searched for a name and an address. */
 const TOP_LINES = 10;
-const EMAIL = /[\p{L}\p{Nd}._%+-]+@[\p{L}\p{Nd}-]+(?:\.[\p{L}\p{Nd}-]+)+/gu;
+/** Lengths are limited so a file full of nonsense can't keep these busy for minutes. */
+const EMAIL = /[\p{L}\p{Nd}._%+-]{1,64}@[\p{L}\p{Nd}-]{1,63}(?:\.[\p{L}\p{Nd}-]{1,63})+/gu;
 const LINK =
-  /\bhttps?:\/\/[^\s|<>()]+|\bwww\.[^\s|<>()]+|\b(?:[a-z\d-]+\.)+[a-z]{2,10}\/[^\s|<>(),]+/giu;
+  /\bhttps?:\/\/[^\s|<>()]+|\bwww\.[^\s|<>()]+|\b(?:[a-z\d-]{1,63}\.)+[a-z]{2,10}\/[^\s|<>(),]+/giu;
 /** Only at the top, where "janedoe.com" is a website and not an employer. */
 const BARE_DOMAIN =
-  /\b[A-Za-z\d-]{3,}\.(?:com|org|net|io|dev|me|co|app|info|site|design|tech|page|uk|de|fr|es|br|pt|in|jp|cn|ru|vn|id|pk|eg)\b/gu;
+  /\b[A-Za-z\d-]{3,63}\.(?:com|org|net|io|dev|me|co|app|info|site|design|tech|page|uk|de|fr|es|br|pt|in|jp|cn|ru|vn|id|pk|eg)\b/gu;
 const PHONE = /(?:\+|\(\+?)?\p{Nd}[\p{Nd} ()./\u00a0\u2010-\u2015-]{6,}\p{Nd}/gu;
 /** Where one number ends and the next begins. */
 const NEXT_PHONE = /(?<=\p{Nd}\s*)(?=\s[(+])/u;
-const DATE = '(?:\\d{1,2}[./ -]){0,2}(?:19|20)\\d{2}(?:[./-]\\d{1,2}){0,2}';
-const DATES = new RegExp(`^${DATE}(?:[ ./-]+${DATE})*$`);
 const TITLE =
   /^(?:r[ée]sum[ée]|curr[ií]cul(?:um|o)(?:\s+vit(?:ae|æ))?|c\.?v\.?|lebenslauf|hoja de vida|daftar riwayat hidup|sơ yếu lý lịch|резюме|履歴書|職務経歴書|(?:个人)?简历|(?:ال)?سيرة (?:ال)?ذاتية|बायोडाटा|जीवनवृत्त|জীবনবৃত্তান্ত|కరికులం విటే)$/iu;
 const PARTICLE = /^(?:de|del|della|di|da|das|do|dos|la|le|van|von|der|den|bin|ibn|al|el|y|e)$/iu;
@@ -99,12 +101,25 @@ const toAsciiDigits = (text: string) =>
     return String(digit.codePointAt(0)! - zero);
   });
 
+/** Only years, with days and months next to them: "03.2015 - 11.2019", "2019-12-01". */
+function isDates(digits: string): boolean {
+  const parts = digits.split(/\D+/).filter(Boolean);
+  const years = parts.filter((part) => /^(?:19|20)\d{2}$/.test(part)).length;
+  const others = parts.filter((part) => /^\d{1,2}$/.test(part) && Number(part) <= 31).length;
+  return years > 0 && years + others === parts.length && others <= years * 2;
+}
+
 /** More digits than a phone number has are still hidden: it may be two numbers, or an ID. */
 function isPhone(text: string): boolean {
-  const ascii = toAsciiDigits(text)
-    .replace(/[\u2010-\u2015]/g, '-')
-    .replace(/\s/g, ' ');
-  return ascii.replace(/\D/g, '').length >= 8 && !DATES.test(ascii.trim());
+  const ascii = toAsciiDigits(text);
+  return ascii.replace(/\D/g, '').length >= 8 && !isDates(ascii);
+}
+
+/** Hides every phone number in a run of digits, or all of it when it isn't clear where they end. */
+function hidePhones(run: string, hide: (phone: string) => string): string {
+  const parts = run.split(NEXT_PHONE);
+  if (!parts.every((part) => isPhone(part))) return isPhone(run) ? hide(run) : run;
+  return parts.map((part) => part.replace(part.trim(), () => hide(part.trim()))).join('');
 }
 
 const NAME_LABEL =
@@ -139,10 +154,16 @@ function findNames(top: string[], emails: string[]): string[] {
     .map(({ text }) => text)
     .filter((text) => score(text) > 0)
     .sort((a, b) => score(b) - score(a));
-  if (matching.length > 0) return matching;
+  // "maya.okafor" spells the name. "nurse.jobs" only looks like a line that isn't it.
+  const spelled = fold(matching[0] ?? '')
+    .split(/[^a-z]+/)
+    .filter((word) => word.length >= 3 && mailboxes[0]!.includes(word))
+    .join('').length;
+  const letters = (mailboxes[0] ?? '').replace(/[^a-z]/g, '').length;
+  if (matching.length > 0 && spelled >= letters * 0.6) return matching;
 
   // Nothing to go by but the look of it, so every line that could be a name counts as one.
-  return texts
+  const nameLike = texts
     .map(({ text }) => text)
     .filter((text) => {
       const words = text.split(/\s+/);
@@ -150,6 +171,7 @@ function findNames(top: string[], emails: string[]): string[] {
       const named = words.every((word) => /^[\p{Lu}\p{Lo}]/u.test(word) || PARTICLE.test(word));
       return named && words.length >= 2 && words.length <= 6;
     });
+  return [...new Set([...matching, ...nameLike])];
 }
 
 const escape = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -175,15 +197,7 @@ export function hideDetails(original: string) {
     const hidden = line
       .replace(EMAIL, (email) => hide('email', email))
       .replace(LINK, hideLink)
-      .replace(PHONE, (run) =>
-        run
-          .split(NEXT_PHONE)
-          .map((part) => {
-            const phone = part.trim();
-            return isPhone(phone) ? part.replace(phone, () => hide('phone', phone)) : part;
-          })
-          .join(''),
-      );
+      .replace(PHONE, (run) => hidePhones(run, (phone) => hide('phone', phone)));
     return atTop ? hidden.replace(BARE_DOMAIN, hideLink) : hidden;
   };
 

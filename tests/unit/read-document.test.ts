@@ -3,7 +3,8 @@ import { join } from 'node:path';
 import JSZip from 'jszip';
 import { describe, expect, it } from 'vitest';
 import { arrangeLines, type TextItem } from '../../src/main/documents/arrange';
-import { kindOf, readDocument } from '../../src/main/documents/read';
+import { kindOf } from '../../src/main/documents/kind';
+import { readDocument } from '../../src/main/documents/read';
 
 const fixture = (name: string) =>
   new Uint8Array(readFileSync(join('tests/fixtures/resumes', name)));

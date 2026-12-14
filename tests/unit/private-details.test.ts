@@ -59,6 +59,9 @@ describe('hideDetails', () => {
   it.each([
     ['2015 - 2019'],
     ['03.2015 – 11.2019'],
+    ['2015-03-01 – 2019-11-30'],
+    ['01/2015 - 03/2019'],
+    ['2015/2016 2016/2017'],
     ['Built with Node.js and ASP.NET'],
     ['Grew revenue to $12,500,000'],
     ['B.S. Physics, GPA 3.9/4.0'],
@@ -79,6 +82,22 @@ describe('hideDetails', () => {
     const { text, restore } = hideDetails('Jane Doe\n(404) 555-0142 (404) 555-0199');
     expect(text).not.toMatch(/\d{3}/);
     expect(restore(text)).toBe('Jane Doe\n(404) 555-0142 (404) 555-0199');
+  });
+
+  it('hides a number with a short first part', () => {
+    const { text } = hideDetails('Jane Doe\nCall 0141 (555) 01772 or +44 (0)20 7946 0018');
+    expect(text).not.toMatch(/0141|555|7946/);
+  });
+
+  it('stays fast on long runs of digits', () => {
+    const begin = performance.now();
+    hideDetails(`Jane Doe\n${'1 '.repeat(3_000)}x\n${'2019-12-'.repeat(3_000)}x`);
+    expect(performance.now() - begin).toBeLessThan(500);
+  });
+
+  it('hides the name when the email address names something else', () => {
+    const top = 'Registered Nurse\nMaya Okafor\nnurse.jobs@example.com';
+    expect(hideDetails(`${top}\nMercy Hospital 2`).text).not.toMatch(/Okafor/);
   });
 
   it('hides an address that has other details around it', () => {
@@ -148,6 +167,9 @@ describe('removeForbidden', () => {
     'Date of birth:\t14/03/1988\tAustin',
     'Date of birth: | 14/03/1988 | Austin',
     'Austin | Date of birth:\n14/03/1988',
+    'Date of birth:\nGender:\n14/03/1988\nFemale\nAustin',
+    'Date of birth: | Gender: | 14/03/1988 | Female | Austin',
+    'Date of birth:\nGender: Female\n14/03/1988\nAustin',
   ])('removes a value that stands apart from its label in %j', (text) => {
     expect(removeForbidden(`${text}\nNurse`)).toBe('Austin\nNurse');
   });

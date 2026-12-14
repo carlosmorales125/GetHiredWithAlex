@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { documentProblemSchema } from './resume';
 import { graphNameSchema, harnessEvents, runIdSchema, targetsSchema } from './harness';
 
 /** A key for a server the user set up. It must reach only the address it was entered for. */
@@ -38,6 +39,14 @@ export const harnessMethods = {
 /** What main can ask the harness worker. */
 export const workerMethods = {
   ...harnessMethods,
+  /** Reads the text of a file in Alex's own folder. In the worker, because files can be hostile. */
+  'documents:read': {
+    input: z.object({ path: z.string(), kind: z.enum(['pdf', 'docx', 'text']) }),
+    output: z.discriminatedUnion('ok', [
+      z.object({ ok: z.literal(true), text: z.string() }),
+      z.object({ ok: z.literal(false), problem: documentProblemSchema }),
+    ]),
+  },
   ping: { input: z.void(), output: z.object({ pid: z.number() }) },
   'secrets:set': { input: secretsSchema, output: z.void() },
   shutdown: { input: z.void(), output: z.void() },

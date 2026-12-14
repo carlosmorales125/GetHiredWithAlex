@@ -1,28 +1,15 @@
-import { extname } from 'node:path';
 import JSZip from 'jszip';
 import mammoth from 'mammoth';
 import { getDocumentProxy } from 'unpdf';
 import { MAX_TEXT_LENGTH, type DocumentProblem } from '@shared/resume';
 import { arrangeLines } from './arrange';
-
-export type DocumentKind = 'pdf' | 'docx' | 'text';
+import type { DocumentKind } from './kind';
 
 export class DocumentError extends Error {
   constructor(readonly problem: DocumentProblem) {
     super(problem);
     this.name = 'DocumentError';
   }
-}
-
-/** Goes by the content where it can, because names can be wrong. Null when Alex can't read it. */
-export function kindOf(fileName: string, data: Uint8Array): DocumentKind | null {
-  const extension = extname(fileName).toLowerCase();
-  const start = Buffer.from(data.subarray(0, 1_000)).toString('latin1');
-  if (start.includes('%PDF-')) return 'pdf';
-  if (start.startsWith('PK')) return extension === '.docx' ? 'docx' : null;
-  const isText = ['.txt', '.md', '.markdown', '.text'].includes(extension);
-  const isUtf16 = /^(ÿþ|þÿ)/.test(start);
-  return isText && (isUtf16 || !start.includes('\0')) ? 'text' : null;
 }
 
 async function readPdf(data: Uint8Array): Promise<string> {

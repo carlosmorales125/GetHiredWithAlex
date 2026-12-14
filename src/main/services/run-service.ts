@@ -58,9 +58,8 @@ export class RunService {
   }
 
   /** Returns null while another run is active: Alex works on one thing at a time. */
-  async start(graph: GraphName, input: unknown): Promise<RunView | null> {
+  async start(graph: GraphName, input: unknown, id = randomUUID()): Promise<RunView | null> {
     if (this.busy) return null;
-    const id = randomUUID();
     this.change({ id, graph, status: 'running', error: null, question: null, result: null });
     await this.command(id, (targets) =>
       this.options.call('harness:start', { runId: id, graph, input, targets }),
@@ -170,7 +169,7 @@ export class RunService {
     }
   }
 
-  private get busy(): boolean {
+  get busy(): boolean {
     return (
       this.handover !== null ||
       this.waiting.size > 0 ||

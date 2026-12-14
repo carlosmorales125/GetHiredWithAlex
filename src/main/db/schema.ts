@@ -42,3 +42,23 @@ export const modelCapabilities = sqliteTable(
   },
   (table) => [primaryKey({ columns: [table.server, table.model] })],
 );
+
+/** The resumes everything else starts from. Their original files are in `files/resumes/<id>/`. */
+export const baseResumes = sqliteTable('base_resumes', {
+  id: text('id').primaryKey(),
+  name: text('name').notNull(),
+  /** What the user's file was called. For showing only, never as a path. */
+  sourceName: text('source_name').notNull(),
+  /** The file name in the resume's own folder. */
+  sourceFile: text('source_file').notNull(),
+  rawText: text('raw_text').notNull(),
+  /** Null until it has been read by Alex or filled in by hand. */
+  structuredJson: text('structured_json'),
+  /** What the user should compare with the original. */
+  checksJson: text('checks_json'),
+  /** The run that reads it. Null when it is finished, or still waiting for its turn. */
+  runId: text('run_id'),
+  isDefault: integer('is_default', { mode: 'boolean' }).notNull(),
+  createdAt: integer('created_at').notNull(),
+  updatedAt: integer('updated_at').notNull(),
+});

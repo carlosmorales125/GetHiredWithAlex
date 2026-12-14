@@ -100,3 +100,35 @@ export type DocumentProblem = (typeof DOCUMENT_PROBLEMS)[number];
 export const MAX_FILE_BYTES = 20_000_000;
 /** About 25 pages. Anything longer isn't a resume, and no model could take it in at once. */
 export const MAX_TEXT_LENGTH = 60_000;
+
+export const resumeIdSchema = z.uuid();
+export const resumeNameSchema = z.string().trim().min(1).max(100);
+
+export const resumeSummarySchema = z.object({
+  id: resumeIdSchema,
+  name: z.string(),
+  sourceName: z.string(),
+  isDefault: z.boolean(),
+  /** False until its text has been turned into parts. */
+  ready: z.boolean(),
+  /** The run that is reading it, or that stopped. Null when it is finished or waiting. */
+  runId: z.string().nullable(),
+  updatedAt: z.number(),
+});
+export type ResumeSummary = z.infer<typeof resumeSummarySchema>;
+
+export const resumeDetailsSchema = resumeSummarySchema.extend({
+  text: z.string(),
+  resume: resumeSchema.nullable(),
+  /** What Alex wrote that isn't in the text, and lines of the text that Alex left out. */
+  unsupported: z.array(z.string()),
+  missing: z.array(z.string()),
+});
+export type ResumeDetails = z.infer<typeof resumeDetailsSchema>;
+
+export const documentProblemSchema = z.enum(DOCUMENT_PROBLEMS);
+export const importResultSchema = z.discriminatedUnion('ok', [
+  z.object({ ok: z.literal(true), id: resumeIdSchema }),
+  z.object({ ok: z.literal(false), problem: documentProblemSchema }),
+]);
+export type ImportResult = z.infer<typeof importResultSchema>;

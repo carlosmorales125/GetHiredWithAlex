@@ -1,10 +1,16 @@
+import { readFile } from 'node:fs/promises';
 import { net } from 'electron';
+import type { z } from 'zod';
 import { RpcError, RpcPeer, type Endpoint } from '@shared/rpc';
 import { hostMethods, workerEvents, workerMethods, type Secrets } from '@shared/worker-protocol';
+import { DocumentError, readDocument } from '../main/documents/read';
+import { removeForbidden } from '../main/harness/guards/private-details';
 import { createHarness } from '../main/harness/service';
 
 /** In memory only. */
 const memory: { secrets: Secrets | null } = { secrets: null };
+
+type ReadReply = z.infer<(typeof workerMethods)['documents:read']['output']>;
 
 function serve(endpoint: Endpoint): void {
   const harness = createHarness({
@@ -21,6 +27,14 @@ function serve(endpoint: Endpoint): void {
     hears: {},
     handlers: {
       ...harness.handlers,
+      'documents:read': async ({ path, kind }): Promise<ReadReply> => {
+        try {
+          const text = await readDocument(new Uint8Array(await readFile(path)), kind);
+          return { ok: true, text: removeForbidden(text) };
+        } catch (error) {
+          return { ok: false, problem: error instanceof DocumentError ? error.problem : 'damaged' };
+        }
+      },
       ping: () => ({ pid: process.pid }),
       'secrets:set': (next) => {
         memory.secrets = next;

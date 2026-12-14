@@ -7,7 +7,7 @@ Published by **Quanhex LLC** (Roswell, Georgia; https://www.quanhex.com; contact
 The full plan with milestones and acceptance criteria is in `docs/IMPLEMENTATION_PLAN.md`. Read it before starting a milestone.
 
 ## Status
-- Current milestone: M3 (job intake)
+- Current milestone: M3 (job intake), on branch `m3-job-intake`
 - Done: M2 (base resume library)
   - Built: import of PDF, DOCX, TXT and MD, the resume library (Resumes screen and Settings), the form editor, and the first setup. Checked on macOS arm64 with stand-ins and with `qwen3:4b` on a real Ollama.
   - Small models such as `llama3.2` (3B) leave things out or fail on some resumes. Alex shows what is missing.

@@ -27,6 +27,9 @@ export function readEnvironment() {
       : join(root, 'src/main/db/migrations'),
     databaseFile: join(userData, 'alex.db'),
     documentsFolder: join(userData, 'files'),
+    secretsFile: join(userData, 'secrets.bin'),
+    /** Tests use a stand-in on this computer. */
+    openRouterUrl: (!app.isPackaged && process.env.ALEX_OPENROUTER_URL) || 'https://openrouter.ai',
     windowStateFile: join(userData, 'window-state.json'),
     workerEnv: {
       ...process.env,

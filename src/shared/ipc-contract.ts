@@ -1,5 +1,11 @@
 import { z } from 'zod';
 import { LANGUAGE_CODES, PSEUDO_RTL } from './languages';
+import {
+  connectInputSchema,
+  openRouterResultSchema,
+  openRouterStatusSchema,
+  saveKeyInputSchema,
+} from './openrouter';
 import { settingsPatchSchema, settingsSchema } from './settings';
 import { workerStatusSchema } from './worker-protocol';
 
@@ -18,7 +24,14 @@ export const appInfoSchema = z.object({
 export type AppInfo = z.infer<typeof appInfoSchema>;
 
 /** Pages the interface may open in the system browser. It can't pass an address of its own. */
-export const externalLinkSchema = z.enum(['website', 'privacy', 'report', 'quanhex']);
+export const externalLinkSchema = z.enum([
+  'website',
+  'privacy',
+  'report',
+  'quanhex',
+  'openRouterKeys',
+  'openRouterPrivacy',
+]);
 export type ExternalLink = z.infer<typeof externalLinkSchema>;
 
 /** Every request the renderer can make. Handlers are in src/main/ipc/. */
@@ -30,12 +43,21 @@ export const ipcContract = {
   'settings:get': { input: z.void(), output: appearanceSchema },
   'settings:set': { input: settingsPatchSchema, output: appearanceSchema },
   'worker:status': { input: z.void(), output: workerStatusSchema },
+  // No reply here may hold the OpenRouter key. The schemas have room for its last 4 characters only.
+  'openrouter:status': { input: z.void(), output: openRouterStatusSchema },
+  /** Resolves when the user has finished in the browser, which can take minutes. */
+  'openrouter:connect': { input: connectInputSchema, output: openRouterResultSchema },
+  'openrouter:cancelConnect': { input: z.void(), output: z.void() },
+  'openrouter:saveKey': { input: saveKeyInputSchema, output: openRouterResultSchema },
+  'openrouter:check': { input: z.void(), output: openRouterResultSchema },
+  'openrouter:removeKey': { input: z.void(), output: openRouterStatusSchema },
 };
 
 /** Every message main sends on its own. */
 export const ipcEvents = {
   'settings:changed': appearanceSchema,
   'worker:statusChanged': workerStatusSchema,
+  'openrouter:changed': openRouterStatusSchema,
 };
 
 export type IpcChannel = keyof typeof ipcContract;

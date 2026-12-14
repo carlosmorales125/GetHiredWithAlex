@@ -75,6 +75,12 @@ export class WorkerHost {
     return this.peer.call(method, input, options);
   };
 
+  /** Call after a secret changes. A worker that isn't running gets them when it starts. */
+  refreshSecrets(): void {
+    if (!this.peer || !this.child || this.status.state !== 'running') return;
+    void this.sendSecrets(this.child, this.peer);
+  }
+
   async stop(): Promise<void> {
     const { child, peer } = this;
     this.clearTimers();
@@ -128,17 +134,23 @@ export class WorkerHost {
   }
 
   private async welcome(child: WorkerProcess, peer: Peer): Promise<void> {
-    try {
-      await peer.call('secrets:set', this.options.secrets());
-    } catch {
-      child.kill();
-      return;
-    }
+    if (!(await this.sendSecrets(child, peer))) return;
     if (this.peer !== peer || this.status.state === 'stopped') return;
     this.setState('running');
     this.after(this.options.stableAfterMs, () => {
       this.crashesInARow = 0;
     });
+  }
+
+  /** A worker must not go on with old secrets, so it is restarted when it can't take new ones. */
+  private async sendSecrets(child: WorkerProcess, peer: Peer): Promise<boolean> {
+    try {
+      await peer.call('secrets:set', this.options.secrets());
+      return true;
+    } catch (error) {
+      if (!(error instanceof RpcError && error.code === 'closed')) child.kill();
+      return false;
+    }
   }
 
   /** Also catches a worker that never gets as far as `ready`. */

@@ -11,6 +11,7 @@ const buttonVariants = cva(
         default: 'bg-primary text-primary-foreground hover:bg-primary-hover',
         outline: 'border border-input bg-card text-foreground hover:bg-background',
         link: 'min-h-6 px-0 py-0 text-primary underline underline-offset-4 hover:decoration-2',
+        destructive: 'bg-destructive text-card hover:underline',
         /** For use on the highlighter color. */
         highlight: 'border border-highlight-foreground text-highlight-foreground hover:underline',
       },

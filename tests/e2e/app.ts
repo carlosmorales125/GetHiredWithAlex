@@ -28,7 +28,12 @@ export interface Alex {
   consoleErrors: string[];
 }
 
-const launchArguments = (userData: string) => ['.', `--user-data-dir=${userData}`];
+const launchArguments = (userData: string) => [
+  '.',
+  `--user-data-dir=${userData}`,
+  // Keeps tests away from the developer's real keychain.
+  '--use-mock-keychain',
+];
 
 function environment(extra: Record<string, string> = {}): Record<string, string> {
   const inherited = Object.entries(process.env).filter(

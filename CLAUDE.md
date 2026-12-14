@@ -7,13 +7,18 @@ Published by **Quanhex LLC** (Roswell, Georgia; https://www.quanhex.com; contact
 The full plan with milestones and acceptance criteria is in `docs/IMPLEMENTATION_PLAN.md`. Read it before starting a milestone.
 
 ## Status
-- Current milestone: M1 (AI providers and settings), not started
+- Current milestone: M1 (AI providers and settings), in progress on branch `m1-ai-providers`
+  - Built: encrypted key storage, "Connect with OpenRouter" (OAuth PKCE), pasting, testing and removing a key, and the OpenRouter part of Settings. Waiting for a manual sign-in test against the real OpenRouter.
+  - Next: model list and pickers, local models, harness foundation (use plan mode), the other Settings sections
 - Done: M0 (scaffold), checked on macOS arm64 only
 - Still open from M0: CI has never run (`.github/workflows/ci.yml` starts by hand only, to save Actions minutes), so Windows and Linux are untested; manual checks of Cmd+C/V, OS display scaling and multiple monitors
 - Notes:
   - `better-sqlite3` is an alias for `better-sqlite3-multiple-ciphers` (see `pnpm-workspace.yaml`), ready for encryption in M5. It ships N-API binaries, so nothing is rebuilt for Electron. The override also covers `langgraph-checkpoint-sqlite`, which asks for v12: check that it works with v13 in M1.
   - TypeScript stays on 6.0 (typescript-eslint) and ESLint on 9 (eslint-plugin-jsx-a11y) until those plugins support newer versions.
   - Only languages with translation files are offered or auto-detected, so the app is English-only until M8. E2E tests use a right-to-left pseudo-locale (`ALEX_PSEUDO_RTL=1`, ignored in packaged apps).
+  - OpenRouter's `/credits` needs a management key, so a normal key can't read the account's credit balance. Settings shows what `/key` gives: spend, the key's own limit, and free requests left today.
+  - `legal/privacy.md` doesn't exist until M11. It must cover the OpenRouter sign-in and key check (rule 9).
+  - Use the native `<dialog>` (`components/confirm-dialog.tsx`), not Radix dialogs, which inject styles the CSP blocks.
   - New color pairs go in `tests/unit/tokens.test.ts`. The theme follows `prefers-color-scheme`, which main sets through `nativeTheme`.
   - Run `pnpm build` before `pnpm test:e2e`; the tests use the built app.
   - Before documents are exported for real (M4): give each application its own folder, and refuse file names Windows reserves, such as `CON.pdf`.

@@ -47,6 +47,7 @@ const TEXT = [
   ['highlight-foreground', 'highlight'],
   ['success', 'card'],
   ['destructive', 'card'],
+  ['card', 'destructive'],
 ] as const;
 
 /** Focus rings, control borders and icons: 3:1. */

@@ -1,4 +1,4 @@
-import { app, BrowserWindow, dialog, ipcMain, Menu, nativeTheme } from 'electron';
+import { app, BrowserWindow, dialog, ipcMain, Menu, nativeTheme, net } from 'electron';
 import type { Appearance, IpcEvent, IpcEventPayload } from '@shared/ipc-contract';
 import { resolveUiLanguage } from '@shared/languages';
 import { registerAppScheme, serveApp } from './app-protocol';
@@ -9,7 +9,11 @@ import { registerHandlers } from './ipc/handlers';
 import { createIpcRegistrar } from './ipc/register';
 import { buildMenuTemplate } from './menu';
 import { isAppUrl } from './security';
+import { callbackPage } from './services/callback-page';
+import { electronVault } from './services/electron-vault';
 import { exportPdf } from './services/export-service';
+import { OpenRouterService } from './services/openrouter-service';
+import { SecretsService } from './services/secrets-service';
 import { SettingsService } from './services/settings-service';
 import { spawnWorker } from './services/spawn-worker';
 import { SystemService } from './services/system-service';
@@ -42,6 +46,7 @@ async function start(environment: Environment): Promise<void> {
   const { devServerUrl } = environment;
   const { database, settings } = openStorage(environment);
   const system = new SystemService();
+  const secrets = await SecretsService.open(environment.secretsFile, electronVault);
 
   const appearance = (): Appearance => ({
     settings: settings.get(),
@@ -64,8 +69,8 @@ async function start(environment: Environment): Promise<void> {
   const worker = new WorkerHost({
     spawn: () => spawnWorker(environment.workerFile, environment.workerEnv),
     handlers: hostServices,
-    // Filled in by SecretsService in milestone M1.
-    secrets: () => ({ openRouterKey: null, databaseKey: null }),
+    // The database is encrypted from milestone M5 on.
+    secrets: () => ({ openRouterKey: secrets.openRouterKey, databaseKey: null }),
   });
 
   const send = <E extends IpcEvent>(event: E, payload: IpcEventPayload<E>) => {
@@ -78,6 +83,18 @@ async function start(environment: Environment): Promise<void> {
   });
 
   const i18n = await createMainI18n(appearance().language);
+  const openRouter = new OpenRouterService({
+    baseUrl: environment.openRouterUrl,
+    fetch: (url, init) => net.fetch(url, init),
+    secrets,
+    openBrowser: (url) => system.openExternal(url),
+    callbackPage: (outcome) =>
+      callbackPage(outcome, i18n.getFixedT(null, 'callback'), appearance().language),
+    onChange: () => {
+      worker.refreshSecrets();
+      send('openrouter:changed', openRouter.status());
+    },
+  });
   const applyAppearance = async () => {
     const { settings: current, language } = appearance();
     nativeTheme.themeSource = current.theme;
@@ -102,16 +119,27 @@ async function start(environment: Environment): Promise<void> {
   });
   await applyAppearance();
 
+  let mainWindow: BrowserWindow | null = null;
   const handle = createIpcRegistrar(ipcMain, (event) =>
     isAppUrl(event.senderFrame?.url ?? '', devServerUrl),
   );
-  registerHandlers(handle, { databaseOk: database !== null, settings, system, worker, appearance });
+  registerHandlers(handle, {
+    databaseOk: database !== null,
+    settings,
+    system,
+    worker,
+    openRouter,
+    appearance,
+    focusApp: () => {
+      app.focus({ steal: true });
+      if (mainWindow) focusWindow(mainWindow);
+    },
+  });
 
   serveApp(environment.rendererFolder);
   denyPermissions();
   worker.start();
 
-  let mainWindow: BrowserWindow | null = null;
   const openWindow = async () => {
     if (mainWindow) return focusWindow(mainWindow);
     const { window, loaded } = createWindow(environment, appearance());

@@ -1,0 +1,55 @@
+{
+  "title": "Settings",
+  "openRouter": {
+    "title": "OpenRouter",
+    "description": "OpenRouter lets Alex use AI models from many companies, including free ones. You need an OpenRouter account, which is free to create.",
+    "connect": "Connect with OpenRouter",
+    "waiting": "Your browser is open. Sign in to OpenRouter and allow Alex, then come back here.",
+    "cancel": "Cancel",
+    "connected": "Connected with the key ending in {ending}",
+    "connectedAnnouncement": "Alex is connected to OpenRouter.",
+    "notSaved": "Alex will forget this key when you close it.",
+    "freeRequests": "Free requests left today",
+    "freeRequestsValue": "{remaining} of {limit}",
+    "usage": "Spent with this key",
+    "limitRemaining": "Left to spend with this key",
+    "expires": "Key expires",
+    "check": "Test key",
+    "checkSuccess": "The key works.",
+    "remove": "Remove key",
+    "removed": "The key was removed from this computer.",
+    "manage": "Manage your keys on OpenRouter",
+    "privacy": "When Alex writes with an OpenRouter model, your resume and the job description go to OpenRouter and to the company that runs the model. Some free models may keep that text or learn from it.",
+    "privacyLink": "Check your OpenRouter privacy settings",
+    "weakProtection": "This computer has no keyring, so Alex can't protect a saved key well. Alex will forget the key when you close it, unless you choose to save it.",
+    "noProtection": "This computer can't encrypt the key, so Alex will forget it when you close it.",
+    "rememberWeak": "Save the key anyway"
+  },
+  "paste": {
+    "open": "Paste an API key instead",
+    "openReplace": "Replace the key",
+    "step1": "Sign in to OpenRouter and open the Keys page.",
+    "step2": "Choose Create Key, give it a name such as Alex, and copy it.",
+    "step3": "Paste it below.",
+    "link": "Open the Keys page",
+    "label": "API key",
+    "save": "Save key",
+    "saving": "Checking the key"
+  },
+  "removeDialog": {
+    "title": "Remove the key ending in {ending}?",
+    "message": "Alex won't be able to use OpenRouter until you connect again. The key also stays active in your OpenRouter account until you delete it there.",
+    "confirm": "Remove key",
+    "cancel": "Keep key"
+  },
+  "problem": {
+    "bad_key": "OpenRouter didn't accept this key. Check that you copied all of it and that it hasn't been deleted or expired.",
+    "offline": "Alex couldn't reach OpenRouter. Check your internet connection and try again.",
+    "service": "OpenRouter has a problem right now. Try again in a few minutes.",
+    "denied": "Alex wasn't given access. To connect, choose Connect with OpenRouter again and allow Alex in your browser.",
+    "timeout": "The sign-in took too long and was stopped. Try again when you're ready.",
+    "cancelled": "The sign-in was cancelled.",
+    "browser": "Alex couldn't open your browser. You can paste an API key instead.",
+    "unknown": "Something went wrong, and the key wasn't changed. Try again."
+  }
+}

@@ -48,6 +48,15 @@ const api = {
     set: (patch: IpcInput<'settings:set'>) => invoke('settings:set', patch),
     onChanged: subscribe('settings:changed'),
   },
+  openRouter: {
+    status: () => invoke('openrouter:status'),
+    connect: (input: IpcInput<'openrouter:connect'>) => invoke('openrouter:connect', input),
+    cancelConnect: () => invoke('openrouter:cancelConnect'),
+    saveKey: (input: IpcInput<'openrouter:saveKey'>) => invoke('openrouter:saveKey', input),
+    check: () => invoke('openrouter:check'),
+    removeKey: () => invoke('openrouter:removeKey'),
+    onChanged: subscribe('openrouter:changed'),
+  },
   worker: {
     status: () => invoke('worker:status'),
     onStatusChanged: subscribe('worker:statusChanged'),

@@ -205,4 +205,15 @@ describe('WorkerHost', () => {
     await vi.advanceTimersByTimeAsync(100);
     expect(processes).toHaveLength(2);
   });
+
+  it('hands over the secrets again when they change', async () => {
+    host.refreshSecrets();
+    await vi.advanceTimersByTimeAsync(0);
+    expect(latest().secrets).toHaveLength(2);
+  });
+
+  it('waits for the next start to hand over secrets that change while it is down', () => {
+    latest().exit();
+    expect(() => host.refreshSecrets()).not.toThrow();
+  });
 });

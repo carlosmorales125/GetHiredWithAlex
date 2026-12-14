@@ -1,7 +1,9 @@
 import type about from '../renderer/src/locales/en/about.json';
+import type callback from '../renderer/src/locales/en/callback.json';
 import type common from '../renderer/src/locales/en/common.json';
 import type home from '../renderer/src/locales/en/home.json';
 import type menu from '../renderer/src/locales/en/menu.json';
+import type settings from '../renderer/src/locales/en/settings.json';
 
 // Makes t() accept only keys that exist in English.
 declare module 'i18next' {
@@ -9,9 +11,11 @@ declare module 'i18next' {
     defaultNS: 'common';
     resources: {
       about: typeof about;
+      callback: typeof callback;
       common: typeof common;
       home: typeof home;
       menu: typeof menu;
+      settings: typeof settings;
     };
   }
 }

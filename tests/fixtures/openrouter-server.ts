@@ -1,0 +1,73 @@
+import { createHash } from 'node:crypto';
+import { createServer, type IncomingMessage } from 'node:http';
+import type { AddressInfo } from 'node:net';
+
+export const GOOD_KEY = 'sk-or-v1-good0000000000000000000000000000000000000000000000000000beef';
+
+async function readJson(request: IncomingMessage): Promise<Record<string, string>> {
+  const chunks: Buffer[] = [];
+  for await (const chunk of request) chunks.push(chunk as Buffer);
+  return JSON.parse(Buffer.concat(chunks).toString()) as Record<string, string>;
+}
+
+/** A small stand-in for openrouter.ai, with the replies described in its public API reference. */
+export async function startOpenRouterStub() {
+  const codes = new Map<string, string>();
+  const requests: string[] = [];
+  const state = { failWith: 0, keys: new Set([GOOD_KEY]) };
+
+  async function reply(request: IncomingMessage): Promise<[status: number, body: unknown]> {
+    const path = new URL(request.url!, 'http://stub').pathname;
+    requests.push(`${request.method} ${path}`);
+    if (state.failWith) return [state.failWith, 'down'];
+
+    if (path === '/api/v1/key') {
+      const key = request.headers.authorization?.replace('Bearer ', '') ?? '';
+      if (!state.keys.has(key)) return [401, { error: { message: 'User not found.', code: 401 } }];
+      const data = {
+        label: 'sk-or-v1-goo...eef',
+        limit: null,
+        limit_remaining: null,
+        usage: 1.25,
+        is_free_tier: true,
+        expires_at: null,
+        free_model_daily_requests: { limit: 50, used: 3, remaining: 47 },
+      };
+      return [200, { data }];
+    }
+    if (path === '/api/v1/auth/keys') {
+      const { code = '', code_verifier = '', code_challenge_method } = await readJson(request);
+      const challenge = createHash('sha256').update(code_verifier).digest('base64url');
+      const valid = code_challenge_method === 'S256' && codes.get(code) === challenge;
+      codes.delete(code);
+      return valid ? [200, { key: GOOD_KEY, user_id: 'user_1' }] : [403, {}];
+    }
+    return [404, {}];
+  }
+
+  const server = createServer((request, response) => {
+    void reply(request).then(([status, body]) => {
+      response.writeHead(status, { 'content-type': 'application/json', connection: 'close' });
+      response.end(JSON.stringify(body));
+    });
+  });
+  await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
+
+  return {
+    url: `http://127.0.0.1:${(server.address() as AddressInfo).port}`,
+    requests,
+    state,
+    /** Does what the browser does when the user clicks Authorize on the /auth page. */
+    async approve(authUrl: string): Promise<string> {
+      const query = new URL(authUrl).searchParams;
+      codes.set('code-1', query.get('code_challenge')!);
+      const callback = new URL(query.get('callback_url')!);
+      callback.searchParams.set('code', 'code-1');
+      callback.searchParams.set('state', query.get('state')!);
+      return (await fetch(callback)).text();
+    },
+    close: () => new Promise((resolve) => server.close(resolve)),
+  };
+}
+
+export type OpenRouterStub = Awaited<ReturnType<typeof startOpenRouterStub>>;

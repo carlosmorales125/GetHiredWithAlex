@@ -38,6 +38,10 @@ export class SystemService {
         return this.openExternal(`${SITE}${prefix}/privacy`);
       case 'quanhex':
         return this.openExternal('https://www.quanhex.com');
+      case 'openRouterKeys':
+        return this.openExternal('https://openrouter.ai/settings/keys');
+      case 'openRouterPrivacy':
+        return this.openExternal('https://openrouter.ai/settings/privacy');
       case 'report':
         // A fixed address, so it can skip the web-only check.
         return shell.openExternal('mailto:carlos@quanhex.com?subject=Alex');

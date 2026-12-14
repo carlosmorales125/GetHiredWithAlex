@@ -1,0 +1,146 @@
+import { Command, INTERRUPT, isInterrupted, START } from '@langchain/langgraph';
+import { graphContracts, type GraphName, type HarnessEvent } from '@shared/harness';
+import type { Checkpoints } from './checkpointer';
+import { HarnessError, isPassing } from './errors';
+import type { GraphContext } from './graphs/context';
+import { buildHello } from './graphs/hello';
+import { buildProbe } from './graphs/probe';
+
+interface Run {
+  runId: string;
+  graph: GraphName;
+}
+
+interface Options {
+  checkpoints: Checkpoints;
+  modelFor: GraphContext['modelFor'];
+  emit: (event: HarnessEvent) => void;
+  retryDelayMs?: number;
+}
+
+/**
+ * Runs the agent graphs, one at a time. Every finished step is saved under the run's id, so a run
+ * can go on after a question, a problem, a cancel or a crash.
+ */
+export class Runner {
+  private active: { runId: string; stop: AbortController } | null = null;
+
+  constructor(private readonly options: Options) {}
+
+  get busy(): boolean {
+    return this.active !== null;
+  }
+
+  /** Resolves when the run finishes, or stops for any other reason. */
+  async start(run: Run & { input: unknown }): Promise<void> {
+    const input: unknown = graphContracts[run.graph].input.parse(run.input);
+    if (this.active) throw new Error('Another run is active');
+    await this.run(run, null, input);
+  }
+
+  async answer(run: Run & { answer: unknown }): Promise<void> {
+    const resume: unknown = graphContracts[run.graph].answer.parse(run.answer);
+    await this.run(run, new Command({ resume }));
+  }
+
+  /** Goes on from the last finished step. */
+  async resume(run: Run): Promise<void> {
+    await this.run(run, null);
+  }
+
+  cancel(runId: string): void {
+    if (this.active?.runId === runId) this.active.stop.abort();
+  }
+
+  /** What a paused run is asking, or null. */
+  async question({ runId, graph }: Run): Promise<unknown> {
+    const { tasks } = await this.compile(graph).getState(configFor(runId));
+    const interrupts = tasks.flatMap((task) => task.interrupts);
+    return interrupts[0]?.value ?? null;
+  }
+
+  async remove(runId: string): Promise<void> {
+    this.cancel(runId);
+    await this.options.checkpoints.saver.deleteThread(runId);
+  }
+
+  private async run({ runId, graph }: Run, input: Command | null, first?: unknown): Promise<void> {
+    if (this.active) throw new Error('Another run is active');
+    const stop = new AbortController();
+    this.active = { runId, stop };
+    let outcome: HarnessEvent;
+    try {
+      if (first !== undefined) {
+        // Saved before any work, so even a run that is cancelled at once can be continued.
+        await this.compile(graph).updateState(configFor(runId), first, START);
+      }
+      stop.signal.throwIfAborted();
+      outcome = await this.follow(runId, graph, input, stop.signal);
+    } catch (error) {
+      outcome = stop.signal.aborted
+        ? { type: 'harness:cancelled', payload: { runId } }
+        : {
+            type: 'harness:error',
+            payload: { runId, error: error instanceof HarnessError ? error.code : 'unknown' },
+          };
+    } finally {
+      this.active = null;
+    }
+    // Sent last, so whoever hears it can start the next run.
+    this.options.emit(outcome);
+  }
+
+  private async follow(
+    runId: string,
+    name: GraphName,
+    input: Command | null,
+    signal: AbortSignal,
+  ): Promise<HarnessEvent> {
+    const graph = this.compile(name);
+    const config = { ...configFor(runId), signal };
+    const steps = await graph.stream(input as never, {
+      ...config,
+      streamMode: 'updates',
+      // The next step starts only after the last one is on disk.
+      durability: 'sync',
+    });
+    let question: { value: unknown } | null = null;
+    for await (const step of steps as AsyncIterable<Record<string, unknown>>) {
+      if (isInterrupted(step)) {
+        question = { value: step[INTERRUPT][0]?.value };
+        continue;
+      }
+      for (const finishedNode of Object.keys(step)) {
+        this.options.emit({ type: 'harness:progress', payload: { runId, finishedNode } });
+      }
+    }
+    signal.throwIfAborted();
+    if (question) {
+      return { type: 'harness:interrupt', payload: { runId, question: question.value } };
+    }
+    const state = await graph.getState(configFor(runId));
+    const result: unknown = graphContracts[name].result.parse(state.values);
+    return { type: 'harness:done', payload: { runId, result } };
+  }
+
+  private compile(name: GraphName) {
+    const context: GraphContext = {
+      modelFor: this.options.modelFor,
+      retry: {
+        maxAttempts: 3,
+        initialInterval: this.options.retryDelayMs ?? 4_000,
+        retryOn: isPassing,
+        logWarning: false,
+      },
+    };
+    const checkpointer = this.options.checkpoints.saver;
+    switch (name) {
+      case 'hello':
+        return buildHello(context).compile({ checkpointer });
+      case 'probe':
+        return buildProbe(context).compile({ checkpointer });
+    }
+  }
+}
+
+const configFor = (runId: string) => ({ configurable: { thread_id: runId } });

@@ -20,6 +20,7 @@
     "format": "prettier --write .",
     "typecheck": "tsc -p tsconfig.node.json && tsc -p tsconfig.web.json",
     "test": "vitest run",
+    "test:graph": "vitest run tests/graph",
     "test:e2e": "playwright test",
     "i18n:check": "tsx scripts/i18n-check.ts",
     "db:generate": "drizzle-kit generate"

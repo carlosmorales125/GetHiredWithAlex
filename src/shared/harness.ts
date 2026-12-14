@@ -1,0 +1,87 @@
+import { z } from 'zod';
+import { taskSchema } from './models';
+
+/** Why a run stopped. The interface has a text for each. */
+export const runErrorSchema = z.enum([
+  'no_model',
+  'bad_key',
+  'no_credits',
+  'rate_limited',
+  'daily_limit',
+  /** The user's OpenRouter privacy settings rule out every company that runs this model. */
+  'data_policy',
+  'prompt_too_long',
+  'model_missing',
+  'offline',
+  /** The server on the user's computer doesn't answer. */
+  'local_offline',
+  'service',
+  'timeout',
+  /** The model's answers couldn't be used, even after asking again. */
+  'bad_answer',
+  'unknown',
+]);
+export type RunError = z.infer<typeof runErrorSchema>;
+
+/** Where and how to reach the model for a task. Main works this out from the settings. */
+export const modelTargetSchema = z.strictObject({
+  provider: z.enum(['openrouter', 'ollama', 'openai_compatible']),
+  baseUrl: z.url(),
+  model: z.string(),
+  structured: z.enum(['schema', 'json', 'none']),
+  /** Tokens the model can hold. For Ollama, what to ask for. */
+  contextLength: z.number().nullable(),
+  free: z.boolean(),
+});
+export type ModelTarget = z.infer<typeof modelTargetSchema>;
+
+export const targetsSchema = z.partialRecord(taskSchema, modelTargetSchema);
+export type Targets = z.infer<typeof targetsSchema>;
+
+/** Counts and cost of one model request. Never any text. */
+export const usageSchema = z.object({
+  task: taskSchema,
+  provider: z.enum(['openrouter', 'local']),
+  model: z.string(),
+  promptVersion: z.string(),
+  inputTokens: z.number().nullable(),
+  outputTokens: z.number().nullable(),
+  cost: z.number().nullable(),
+});
+export type Usage = z.infer<typeof usageSchema>;
+
+/** What each graph takes, asks and gives back. */
+export const graphContracts = {
+  /** "Try Alex": writes one sentence, then asks whether to keep it. */
+  hello: {
+    input: z.strictObject({ job: z.string().trim().min(1).max(200), language: z.string() }),
+    question: z.object({ sentence: z.string() }),
+    answer: z.strictObject({ keep: z.boolean() }),
+    result: z.object({ sentence: z.string() }),
+  },
+  /** Finds out what a model can do, for servers that don't say. */
+  probe: {
+    input: z.strictObject({}),
+    question: z.never(),
+    answer: z.never(),
+    result: z.object({ structured: z.enum(['schema', 'json', 'none']), tools: z.boolean() }),
+  },
+};
+export type GraphName = keyof typeof graphContracts;
+export const graphNameSchema = z.enum(['hello', 'probe']);
+
+export const runIdSchema = z.uuid();
+
+/** Sent by the worker while it works on a run. */
+export const harnessEvents = {
+  'harness:progress': z.object({ runId: runIdSchema, finishedNode: z.string() }),
+  'harness:interrupt': z.object({ runId: runIdSchema, question: z.unknown() }),
+  'harness:done': z.object({ runId: runIdSchema, result: z.unknown() }),
+  'harness:error': z.object({ runId: runIdSchema, error: runErrorSchema }),
+  /** The run stopped because the user asked. It can be continued. */
+  'harness:cancelled': z.object({ runId: runIdSchema }),
+  'harness:usage': usageSchema.extend({ runId: runIdSchema }),
+};
+export type HarnessEvent = {
+  [E in keyof typeof harnessEvents]: { type: E; payload: z.infer<(typeof harnessEvents)[E]> };
+}[keyof typeof harnessEvents];

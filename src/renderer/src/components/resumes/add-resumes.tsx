@@ -4,9 +4,8 @@ import { useTranslation } from 'react-i18next';
 import { MAX_FILE_BYTES, type DocumentProblem } from '@shared/resume';
 import { ProblemText } from '@/components/settings/fields';
 import { Button } from '@/components/ui/button';
+import { WhoReads } from '@/components/who-reads';
 import { useAnnounce } from '@/lib/announcer';
-import { useNavigate } from '@/lib/navigation';
-import { useModels } from '@/lib/queries';
 import { cn } from '@/lib/utils';
 
 type Problem = DocumentProblem | 'failed';
@@ -20,29 +19,6 @@ async function importFile(file: File): Promise<Problem | null> {
   } catch {
     return 'failed';
   }
-}
-
-/** Says which model will read the files, and where, before anything is sent. */
-function WhoReads() {
-  const { t } = useTranslation('resumes');
-  const navigate = useNavigate();
-  const { data: overview } = useModels();
-  if (!overview) return null;
-  const { ref } = overview.tasks.resume;
-  if (!ref) {
-    return (
-      <p className="mt-3">
-        {t('add.noModel')}{' '}
-        <Button variant="link" onClick={() => navigate({ screen: 'settings' })}>
-          {t('add.setUp')}
-        </Button>
-      </p>
-    );
-  }
-  const models = ref.provider === 'local' ? overview.local.models : overview.openRouter.models;
-  const model = models.find(({ id }) => id === ref.model);
-  const key = model?.runs === 'this_computer' ? 'add.local' : 'add.remote';
-  return <p className="mt-3">{t(key, { model: model?.name ?? ref.model })}</p>;
 }
 
 /** Text can be dragged too, into a field for example, and that isn't ours to handle. */
@@ -129,7 +105,7 @@ export function AddResumes() {
         }}
       />
       <p className="mt-3 text-muted-foreground">{t('add.formats')}</p>
-      <WhoReads />
+      <WhoReads what="resumes" />
       {problems.length > 0 && (
         <ul className="mt-3 space-y-2">
           {problems.map(({ file, problem }, index) => (

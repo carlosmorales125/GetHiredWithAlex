@@ -18,6 +18,7 @@ import type { AlexDatabase } from '../db';
 import { baseResumes as table } from '../db/schema';
 import { kindOf, type DocumentKind } from '../documents/kind';
 import { hideDetails } from '../harness/guards/private-details';
+import { parseOr } from './parse-or';
 import type { RunService } from './run-service';
 
 interface Options {
@@ -49,14 +50,6 @@ const toSummary = (row: Row): ResumeSummary => ({
   runId: row.runId,
   updatedAt: row.updatedAt,
 });
-
-function parseOr<T>(schema: z.ZodType<T>, json: string | null, otherwise: T): T {
-  try {
-    return schema.parse(JSON.parse(json ?? ''));
-  } catch {
-    return otherwise;
-  }
-}
 
 /** The user's base resumes. Reading one is a run of the import graph, one resume at a time. */
 export class ResumeService {

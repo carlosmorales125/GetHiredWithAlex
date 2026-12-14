@@ -1,10 +1,12 @@
 import { createContext, use } from 'react';
 
-export type ScreenName = 'home' | 'resumes' | 'settings' | 'about';
+export type ScreenName = 'home' | 'jobs' | 'resumes' | 'settings' | 'about';
 export interface Place {
   screen: ScreenName;
   /** The resume that is open for editing. */
   resume?: string;
+  /** The job that is open for editing. */
+  job?: string;
 }
 
 export const NavigateContext = createContext<(place: Place) => void>(() => {});

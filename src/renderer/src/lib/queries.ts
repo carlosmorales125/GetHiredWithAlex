@@ -6,6 +6,7 @@ const OPENROUTER_STATUS = ['openrouter:status'];
 const MODELS = ['models:overview'];
 const RUNS = ['harness:runs'];
 const RESUMES = ['resumes:list'];
+const JOBS = ['jobs:list'];
 
 export function useAppInfo() {
   return useQuery({ queryKey: ['app:info'], queryFn: () => window.api.app.info() });
@@ -36,6 +37,19 @@ export function useResume(id: string) {
   return useQuery({
     queryKey: ['resumes:get', id],
     queryFn: () => window.api.resumes.get(id),
+    gcTime: 0,
+  });
+}
+
+export function useJobs() {
+  return useQuery({ queryKey: JOBS, queryFn: () => window.api.jobs.list() });
+}
+
+/** One job as it was saved. Always read again, like a resume. */
+export function useJob(id: string) {
+  return useQuery({
+    queryKey: ['jobs:get', id],
+    queryFn: () => window.api.jobs.get(id),
     gcTime: 0,
   });
 }
@@ -77,6 +91,7 @@ export const useWorkerStatusUpdates = () =>
 export const useOpenRouterUpdates = () =>
   useLiveUpdates(OPENROUTER_STATUS, window.api.openRouter.onChanged);
 export const useResumeUpdates = () => useLiveUpdates(RESUMES, window.api.resumes.onChanged);
+export const useJobUpdates = () => useLiveUpdates(JOBS, window.api.jobs.onChanged);
 export const useRunUpdates = () => useLiveUpdates(RUNS, window.api.harness.onChanged);
 
 /** Settings and the OpenRouter connection both decide which models there are. */

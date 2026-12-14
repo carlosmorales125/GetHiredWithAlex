@@ -7,7 +7,10 @@ Published by **Quanhex LLC** (Roswell, Georgia; https://www.quanhex.com; contact
 The full plan with milestones and acceptance criteria is in `docs/IMPLEMENTATION_PLAN.md`. Read it before starting a milestone.
 
 ## Status
-- Current milestone: M3 (job intake)
+- Current milestone: M4 (tailored resume and cover letter)
+- Done: M3 (job intake)
+  - Built: the Jobs screen (links or pasted text), reading pages in a hidden window, public data of Greenhouse, Lever, Ashby and Workday, and the first nodes of the application graph (`ingest_job`, `extract_job`, `check_job`). Checked on macOS arm64 in the packaged app with five real public postings and `qwen3:4b`.
+  - Jobs are read one at a time as they are added. The queue, its cap and the `applications` table come with M4 and M7. A job's `run_id` is the `thread_id` of its application run.
 - Done: M2 (base resume library)
   - Built: import of PDF, DOCX, TXT and MD, the resume library (Resumes screen and Settings), the form editor, and the first setup. Checked on macOS arm64 with stand-ins and with `qwen3:4b` on a real Ollama.
   - Small models such as `llama3.2` (3B) leave things out or fail on some resumes. Alex shows what is missing.
@@ -22,17 +25,21 @@ The full plan with milestones and acceptance criteria is in `docs/IMPLEMENTATION
   - TypeScript stays on 6.0 (typescript-eslint) and ESLint on 9 (eslint-plugin-jsx-a11y) until those plugins support newer versions.
   - Only languages with translation files are offered or auto-detected, so the app is English-only until M8. E2E tests use a right-to-left pseudo-locale (`ALEX_PSEUDO_RTL=1`, ignored in packaged apps).
   - OpenRouter's `/credits` needs a management key, so a normal key can't read the account's credit balance. Settings shows what `/key` gives: spend, the key's own limit, and free requests left today.
-  - `legal/privacy.md` doesn't exist until M11. It must cover the OpenRouter sign-in, key check, model list and AI requests, servers the user sets up, and Ollama's model downloads and cloud models (rule 9).
+  - `legal/privacy.md` doesn't exist until M11. It must cover the OpenRouter sign-in, key check, model list and AI requests, the job pages Alex opens, servers the user sets up, and Ollama's model downloads and cloud models (rule 9).
   - Model requests go through `fetchOnlyFrom` in `harness/models.ts`, which refuses any other server. LangChain's own token counter downloads a file, so `tokens.ts` replaces it. Keep both when upgrading LangChain.
   - A local server's key is saved with its address and only sent there. That is why `settings:set` can't change `local_server`.
   - Promise privacy ("Private mode") only for models with `runs: 'this_computer'`. Ollama can pass requests on to its cloud.
   - `RUN_LIVE_TESTS=1 npx vitest run tests/live` runs the harness on a real Ollama model. E2E tests never use the real Ollama or OpenRouter.
+  - Job pages are untrusted. `jobs/page-reader.ts` opens them in a session that is only in memory, and all their traffic goes through `jobs/guard-proxy.ts`, which refuses addresses on this computer and the local network. On a network with its own proxy that proxy is used instead, and only names that skip it are checked. App events go to the main window only, never to all windows.
+  - Opening job links and the four job boards' data addresses is covered by "job sites the user opens" (rule 9), and must be in `legal/privacy.md`.
+  - Anything a model reads out of a text is checked with `factsOf` (`guards/truth.ts`) before it is kept.
+  - Screens with fields that save as the user types share `components/editing.tsx`.
   - Use the native `<dialog>` (`components/confirm-dialog.tsx`), not Radix dialogs, which inject styles the CSP blocks.
   - New color pairs go in `tests/unit/tokens.test.ts`. The theme follows `prefers-color-scheme`, which main sets through `nativeTheme`.
   - E2E tests skip the first setup (`ALEX_SKIP_ONBOARDING=1` in `tests/e2e/app.ts`). Use `violationsOn` and `showTheme` from `tests/e2e/layout.ts` for axe checks.
   - After deleting personal data, call `forgetDeleted()` (`alex.db`) or `forget()` (checkpoints), or it stays in the write-ahead log.
   - A callback given to `mutate()` doesn't run when its component is gone by then. Navigate before saving, not in `onSuccess`.
-  - Run `pnpm build` before `pnpm test:e2e`; the tests use the built app.
+  - Run `pnpm build` before `pnpm test:e2e`; the tests use the built app. `app.close()` in those tests is replaced in `tests/e2e/app.ts`, because Playwright's own version can crash Electron on macOS.
   - Before documents are exported for real (M4): give each application its own folder, and refuse file names Windows reserves, such as `CON.pdf`.
 
 ## Commands

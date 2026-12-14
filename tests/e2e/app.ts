@@ -51,6 +51,29 @@ function environment(extra: Record<string, string> = {}): Record<string, string>
   };
 }
 
+/**
+ * Quits the way a user does. Playwright's own `close` quits from the debugger, which can interrupt
+ * Electron while it opens or closes a window, and crashes it. After a crash, macOS may not finish
+ * starting the next copy.
+ */
+async function quit(app: ElectronApplication): Promise<void> {
+  const child = app.process();
+  if (child.exitCode !== null || child.signalCode !== null) return;
+  const ended = new Promise<string | null>((done) => {
+    child.once('exit', (code, signal) => done(code === 0 ? null : `ended with ${signal ?? code}`));
+  });
+  let timer: NodeJS.Timeout | undefined;
+  const late = new Promise<string>((done) => {
+    timer = setTimeout(() => done('did not quit'), 15_000);
+  });
+  // The app may be gone before it can answer.
+  void app.evaluate(({ app: alex }) => void setTimeout(() => alex.quit(), 0)).catch(() => {});
+  const problem = await Promise.race([ended, late]);
+  clearTimeout(timer);
+  if (child.exitCode === null && child.signalCode === null) child.kill('SIGKILL');
+  if (problem) throw new Error(`Alex ${problem}.`);
+}
+
 /** `launch` starts the built app; every launch in one test shares the same user data folder. */
 export const test = base.extend<{
   userData: string;
@@ -72,6 +95,7 @@ export const test = base.extend<{
         // Playwright pretends the system is light unless told not to.
         colorScheme: null,
       });
+      app.close = () => quit(app);
       running.add(app);
       app.once('close', () => running.delete(app));
       const page = await app.firstWindow();
@@ -88,9 +112,9 @@ export const test = base.extend<{
       return { app, page, consoleErrors };
     });
     for (const app of running) {
-      if (info.status !== info.expectedStatus) {
+      const page = app.windows()[0];
+      if (page && info.status !== info.expectedStatus) {
         // What was on screen, for failures that don't happen again.
-        const page = await app.firstWindow();
         const body = await page.locator('body').ariaSnapshot();
         await info.attach('page', { body, contentType: 'text/plain' });
         console.log(body);

@@ -61,8 +61,6 @@ export const SECTION_FIELDS = {
   { fields: readonly (readonly [string, string])[]; lines?: string; points?: string }
 >;
 
-export type PointsKey = 'highlights' | 'details' | 'items';
-
 export const BASICS = [
   ['name', 'fullName'],
   ['label', 'label'],

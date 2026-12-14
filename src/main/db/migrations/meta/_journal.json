@@ -22,6 +22,13 @@
       "when": 1797277382820,
       "tag": "0002_condemned_reptil",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1797283880814,
+      "tag": "0003_famous_nico_minoru",
+      "breakpoints": true
     }
   ]
 }

@@ -62,3 +62,20 @@ export const baseResumes = sqliteTable('base_resumes', {
   createdAt: integer('created_at').notNull(),
   updatedAt: integer('updated_at').notNull(),
 });
+
+/** Jobs the user wants to apply for. */
+export const jobs = sqliteTable('jobs', {
+  id: text('id').primaryKey(),
+  /** Null when the posting was pasted. */
+  url: text('url'),
+  /** The posting as it was read or pasted. Null until then. */
+  pageJson: text('page_json'),
+  /** Null until it has been read by Alex or filled in by hand. */
+  structuredJson: text('structured_json'),
+  /** Why the page couldn't be read. */
+  problem: text('problem'),
+  /** The run that reads it. Null when it is finished, or still waiting for its turn. */
+  runId: text('run_id'),
+  createdAt: integer('created_at').notNull(),
+  updatedAt: integer('updated_at').notNull(),
+});

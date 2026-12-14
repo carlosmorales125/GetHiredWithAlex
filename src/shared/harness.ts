@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { jobSchema, pageProblemSchema, pageSchema } from './job';
 import { taskSchema } from './models';
 import { MAX_TEXT_LENGTH, resumeSchema } from './resume';
 
@@ -55,6 +56,18 @@ export type Usage = z.infer<typeof usageSchema>;
 
 /** What each graph takes, asks and gives back. */
 export const graphContracts = {
+  /** One application for a job. For now, it reads the posting. */
+  application: {
+    input: z.strictObject({
+      url: z.url().nullable(),
+      /** The posting, if it is known already. Otherwise the address is opened. */
+      page: pageSchema.nullable(),
+    }),
+    question: z.never(),
+    answer: z.never(),
+    /** One of them is always null. */
+    result: z.object({ job: jobSchema.nullable(), problem: pageProblemSchema.nullable() }),
+  },
   /** "Try Alex": writes one sentence, then asks whether to keep it. */
   hello: {
     input: z.strictObject({ job: z.string().trim().min(1).max(200), language: z.string() }),
@@ -84,13 +97,18 @@ export const graphContracts = {
   },
 };
 export type GraphName = keyof typeof graphContracts;
-export const graphNameSchema = z.enum(['hello', 'probe', 'import_resume']);
+export const graphNameSchema = z.enum(['application', 'hello', 'probe', 'import_resume']);
 
 export const runIdSchema = z.uuid();
 
 /** Sent by the worker while it works on a run. */
 export const harnessEvents = {
-  'harness:progress': z.object({ runId: runIdSchema, finishedNode: z.string() }),
+  'harness:progress': z.object({
+    runId: runIdSchema,
+    finishedNode: z.string(),
+    /** The job posting, when it was just read. Saved before any model has seen it. */
+    page: pageSchema.optional(),
+  }),
   'harness:interrupt': z.object({ runId: runIdSchema, question: z.unknown() }),
   'harness:done': z.object({ runId: runIdSchema, result: z.unknown() }),
   'harness:error': z.object({ runId: runIdSchema, error: runErrorSchema }),

@@ -143,6 +143,13 @@ function spells(text: string, mailbox: string): number {
 const SPELLED = 0.6;
 
 /**
+ * Words that make a line a job title or a heading, and not a name. Only lines with one of these are shown to the
+ * model, so a title that isn't listed is hidden too, and a name never depends on this list.
+ */
+const NOT_A_NAME =
+  /\b(?:sales|manager|management|marketing|support|service|office|admin|administrator|assistant|director|engineer|engineering|developer|designer|analyst|consultant|coordinator|specialist|supervisor|technician|accountant|accounting|finance|nurse|nursing|teacher|teaching|driver|chef|recruit\w*|career\w*|jobs?|team|contact|info|help|hello|resume|gerente|ventas|vendas|director|ingenier\w*|engenheir\w*|desarrollador\w*|desenvolvedor\w*|enfermer\w*|profesor\w*|professor\w*|maestr\w*|contador\w*|asistente|assistente|administra\w*|responsable|directeur|directrice|ingenieur\w*|infirmi\w*|comptable|commercial\w*|vertrieb\w*|leiter\w*|entwickler\w*|pfleg\w*|lehrer\w*|buchhalt\w*|manajer|perawat|akuntan|experience|education|skills|summary|objective|employment|history|references|experiencia|educacion|formacion|habilidades|formacao|competencias|formation|competences|berufserfahrung|ausbildung|kenntnisse|pengalaman|pendidikan|keahlian)\b/;
+
+/**
  * True when an address can only come from this name: "maya.okafor" and "mokafor" for Maya Okafor.
  * One word isn't enough, because "sales" is in "Sales Manager", which is nobody's name.
  */
@@ -198,9 +205,16 @@ function findNames(lines: string[]): string[] {
     .filter((text) => score(text) > 0)
     .sort((a, b) => score(b) - score(a));
   const certain = matching.filter((text) => isPersonal(text, mailboxes[0]!));
-  const nameLike = texts.map(({ text }) => text).filter(looksLikeName);
-  // The first line too, in case the address belongs to a job ("sales.manager@").
-  if (certain.length > 0) return [...new Set([...certain, ...matching, ...nameLike.slice(0, 1)])];
+  const isNoName = (text: string) => NOT_A_NAME.test(fold(text));
+  const couldBeName = texts.map(({ text }) => text).filter(looksLikeName);
+  const nameLike = couldBeName.filter((text) => !isNoName(text));
+  // The other lines too, because the address can belong to a job ("product.owner@").
+  if (certain.length > 0) {
+    const first = certain.filter((text) => !isNoName(text));
+    // People are called Driver and Lehrer too. A title is shown only once the name is known.
+    const others = first.length > 0 ? [] : couldBeName;
+    return [...new Set([...first, ...nameLike, ...matching, ...others])];
+  }
   // Next to a sidebar, the name can come after all of it.
   const below = mailboxes[0]
     ? textsOf(lines.slice(5))
@@ -210,8 +224,8 @@ function findNames(lines: string[]): string[] {
 
   // Nothing to go by but the look of it, so every line that could be a name counts as one.
   // An email address further down can be someone else's, such as a reference.
-  const likely = matching.filter((text) => score(text) > 0.5);
-  const inOrder = [atTop ? below : [], likely, nameLike, matching, below];
+  const likely = matching.filter((text) => score(text) > 0.5 && !isNoName(text));
+  const inOrder = [atTop ? below : [], likely, nameLike, matching, below, couldBeName];
   return [...new Set(inOrder.flat())];
 }
 

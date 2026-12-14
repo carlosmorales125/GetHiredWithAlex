@@ -1,3 +1,12 @@
+import {
+  jobDetailsSchema,
+  jobIdSchema,
+  jobSchema,
+  jobSummarySchema,
+  jobTextSchema,
+  linksResultSchema,
+  MAX_LINKS,
+} from './job';
 import { z } from 'zod';
 import { graphContracts, runIdSchema, runViewSchema } from './harness';
 import { LANGUAGE_CODES, PSEUDO_RTL } from './languages';
@@ -116,6 +125,32 @@ export const ipcContract = {
   'resumes:readAgain': { input: resumeIdSchema, output: z.void() },
   'resumes:fillInByHand': { input: resumeIdSchema, output: z.void() },
   'resumes:dismissChecks': { input: resumeIdSchema, output: z.void() },
+  'jobs:list': { input: z.void(), output: z.array(jobSummarySchema) },
+  'jobs:get': { input: jobIdSchema, output: jobDetailsSchema.nullable() },
+  /** `again` also adds what is in the list already. */
+  'jobs:addLinks': {
+    input: z.strictObject({
+      links: z.array(z.string().max(4_000)).min(1).max(MAX_LINKS),
+      again: z.boolean(),
+    }),
+    output: linksResultSchema,
+  },
+  /** False when the same text is in the list already. */
+  'jobs:addText': {
+    input: z.strictObject({ text: jobTextSchema, again: z.boolean() }),
+    output: z.boolean(),
+  },
+  /** The posting of a job whose page couldn't be read. */
+  'jobs:giveText': {
+    input: z.strictObject({ id: jobIdSchema, text: jobTextSchema }),
+    output: z.void(),
+  },
+  'jobs:save': { input: z.strictObject({ id: jobIdSchema, job: jobSchema }), output: z.void() },
+  'jobs:readAgain': { input: jobIdSchema, output: z.void() },
+  'jobs:fillInByHand': { input: jobIdSchema, output: z.void() },
+  /** In the user's browser. */
+  'jobs:openPage': { input: jobIdSchema, output: z.void() },
+  'jobs:remove': { input: jobIdSchema, output: z.void() },
   'harness:runs': { input: z.void(), output: z.array(runViewSchema) },
   /** "Try Alex". False while Alex is busy with something else. */
   'harness:startHello': { input: graphContracts.hello.input, output: z.boolean() },
@@ -135,6 +170,7 @@ export const ipcEvents = {
   'openrouter:changed': openRouterStatusSchema,
   'harness:changed': z.array(runViewSchema),
   'resumes:changed': z.array(resumeSummarySchema),
+  'jobs:changed': z.array(jobSummarySchema),
   /** `fraction` is null while the size isn't known. */
   'models:downloadProgress': z.object({ model: z.string(), fraction: z.number().nullable() }),
 };

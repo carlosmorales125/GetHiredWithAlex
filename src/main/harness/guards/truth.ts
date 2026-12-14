@@ -14,35 +14,39 @@ const simplify = (text: string) =>
     .trim();
 const WITHOUT_SPACES = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Thai}]/u;
 
-/**
- * Finds facts in a resume that its source doesn't have. This is plain code, so a model can't talk
- * its way past it.
- */
+/** Looks things up in a text. This is plain code, so a model can't talk its way past it. */
+export function factsOf(source: string) {
+  const known = simplify(source);
+  const words = new Set(known.split(' '));
+
+  /** Names, titles and dates have to be there exactly. */
+  const hasFact = (text: string): boolean => {
+    const value = simplify(text);
+    return WITHOUT_SPACES.test(value)
+      ? known.replaceAll(' ', '').includes(value.replaceAll(' ', ''))
+      : !value || ` ${known} `.includes(` ${value} `);
+  };
+  const hasPassage = (text: string): boolean => {
+    if (hasFact(text)) return true;
+    const value = simplify(text);
+    if (WITHOUT_SPACES.test(value)) return false;
+    const parts = value.split(' ');
+    const matching = parts.filter((word) => words.has(word)).length;
+    const numbersMatch = parts.every((word) => !/\p{N}/u.test(word) || words.has(word));
+    return numbersMatch && matching >= parts.length * WORDS_THAT_MUST_MATCH;
+  };
+  return { hasFact, hasPassage };
+}
+
+/** Finds facts in a resume that its source doesn't have. */
 export function findUnsupported(
   resume: Sections & { label?: string; summary?: string },
   source: string,
 ): string[] {
-  const known = simplify(source);
-  const words = new Set(known.split(' '));
+  const { hasFact, hasPassage } = factsOf(source);
   const unsupported = new Set<string>();
-
-  /** Names, titles and dates have to be there exactly. */
-  const fact = (text: string) => {
-    const value = simplify(text);
-    const found = WITHOUT_SPACES.test(value)
-      ? known.replaceAll(' ', '').includes(value.replaceAll(' ', ''))
-      : ` ${known} `.includes(` ${value} `);
-    if (value && !found) unsupported.add(text);
-  };
-  const passage = (text: string) => {
-    const value = simplify(text);
-    if (!value || ` ${known} `.includes(` ${value} `)) return;
-    if (WITHOUT_SPACES.test(value)) return fact(text);
-    const parts = value.split(' ');
-    const matching = parts.filter((word) => words.has(word)).length;
-    const numbersMatch = parts.every((word) => !/\p{N}/u.test(word) || words.has(word));
-    if (!numbersMatch || matching < parts.length * WORDS_THAT_MUST_MATCH) unsupported.add(text);
-  };
+  const fact = (text: string) => void (hasFact(text) || unsupported.add(text));
+  const passage = (text: string) => void (hasPassage(text) || unsupported.add(text));
 
   fact(resume.label ?? '');
   passage(resume.summary ?? '');

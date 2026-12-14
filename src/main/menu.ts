@@ -6,7 +6,8 @@ import { FONT_SCALE, stepFontScale, type Settings } from '@shared/settings';
 
 export interface MenuContext {
   t: TFunction<'menu'>;
-  settings: Settings;
+  /** Asked again on every click, since the menu can be older than the last change. */
+  settings: () => Settings;
   /** Languages that have translation files. */
   languages: readonly LanguageCode[];
   platform: NodeJS.Platform;
@@ -42,16 +43,16 @@ export function buildMenuTemplate(context: MenuContext): Item[] {
   const theme = (value: Settings['theme'], label: string): Item => ({
     label,
     type: 'radio',
-    checked: settings.theme === value,
+    checked: settings().theme === value,
     click: () => updateSettings({ theme: value }),
   });
   const language = (value: LanguageCode | null, label: string): Item => ({
     label,
     type: 'radio',
-    checked: settings.ui_language === value,
+    checked: settings().ui_language === value,
     click: () => updateSettings({ ui_language: value }),
   });
-  const larger = () => updateSettings({ font_scale: stepFontScale(settings.font_scale, 1) });
+  const larger = () => updateSettings({ font_scale: stepFontScale(settings().font_scale, 1) });
 
   return [
     mac ? appMenu : { label: t('file'), submenu: [{ role: 'quit', label: t('app.quit') }] },
@@ -84,7 +85,7 @@ export function buildMenuTemplate(context: MenuContext): Item[] {
         {
           label: t('view.smaller'),
           accelerator: 'CmdOrCtrl+-',
-          click: () => updateSettings({ font_scale: stepFontScale(settings.font_scale, -1) }),
+          click: () => updateSettings({ font_scale: stepFontScale(settings().font_scale, -1) }),
         },
         {
           label: t('view.resetSize'),
@@ -103,8 +104,8 @@ export function buildMenuTemplate(context: MenuContext): Item[] {
         {
           label: t('view.highContrast'),
           type: 'checkbox',
-          checked: settings.high_contrast,
-          click: () => updateSettings({ high_contrast: !settings.high_contrast }),
+          checked: settings().high_contrast,
+          click: () => updateSettings({ high_contrast: !settings().high_contrast }),
         },
         {
           label: t('view.language'),

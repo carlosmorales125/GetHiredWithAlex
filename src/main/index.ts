@@ -1,5 +1,6 @@
 import { totalmem } from 'node:os';
-import { app, BrowserWindow, dialog, ipcMain, Menu, nativeTheme, net } from 'electron';
+import type { BrowserWindow } from 'electron';
+import { app, dialog, ipcMain, Menu, nativeTheme, net } from 'electron';
 import type { Appearance, IpcEvent, IpcEventPayload } from '@shared/ipc-contract';
 import { resolveUiLanguage } from '@shared/languages';
 import { DEFAULT_ADDRESSES } from '@shared/local-server';
@@ -15,10 +16,12 @@ import { callbackPage } from './services/callback-page';
 import { createCapabilityStore } from './services/capability-store';
 import { electronVault } from './services/electron-vault';
 import { exportPdf } from './services/export-service';
+import { JobService } from './services/job-service';
 import { LocalModels } from './services/local-models';
 import { ModelCatalog } from './services/model-catalog';
 import { ModelService } from './services/model-service';
 import { OpenRouterService } from './services/openrouter-service';
+import { PageReader } from './jobs/page-reader';
 import { ResumeService } from './services/resume-service';
 import { RunService } from './services/run-service';
 import { SecretsService } from './services/secrets-service';
@@ -55,6 +58,7 @@ function openStorage(environment: Environment): {
 
 async function start(environment: Environment): Promise<void> {
   const { devServerUrl } = environment;
+  let mainWindow: BrowserWindow | null = null;
   const { database, settings } = openStorage(environment);
   const system = new SystemService();
   const secrets = await SecretsService.open(environment.secretsFile, electronVault);
@@ -72,7 +76,13 @@ async function start(environment: Environment): Promise<void> {
       }),
   });
 
+  const pageReader = new PageReader({
+    fetch: (url, init) => net.fetch(url, init),
+    allowPrivate: environment.allowPrivatePages,
+  });
   const hostServices = {
+    'page:read': ({ url }: { url: string }) => pageReader.read(url),
+    'page:cancel': () => pageReader.cancel(),
     'pdf:export': ({ html, fileName }: { html: string; fileName: string }) =>
       exportPdf({ html, fileName, folder: environment.documentsFolder }),
     notify: ({ title, body }: { title: string; body: string }) => system.notify(title, body),
@@ -91,12 +101,17 @@ async function start(environment: Environment): Promise<void> {
   });
 
   const send = <E extends IpcEvent>(event: E, payload: IpcEventPayload<E>) => {
-    for (const window of BrowserWindow.getAllWindows()) window.webContents.send(event, payload);
+    // Never to all windows: one of them can be showing a job page.
+    mainWindow?.webContents.send(event, payload);
   };
   worker.onStatus((status) => {
     // A crashed worker can't release this itself.
     if (status.state !== 'running') system.keepAwake(false);
-    if (status.state === 'running') void runs.workerStarted().then(() => resumes.startNext());
+    if (status.state === 'running')
+      void runs.workerStarted().then(() => {
+        resumes.startNext();
+        jobs.startNext();
+      });
     else runs.workerStopped();
     send('worker:statusChanged', status);
   });
@@ -138,7 +153,9 @@ async function start(environment: Environment): Promise<void> {
     onChange: () => {
       send('harness:changed', runs.list());
       resumes.runsChanged();
+      jobs.runsChanged();
     },
+    onPage: (runId, page) => jobs.pageRead(runId, page),
   });
   const resumes: ResumeService = new ResumeService({
     database,
@@ -146,6 +163,11 @@ async function start(environment: Environment): Promise<void> {
     runs,
     read: (file) => worker.call('documents:read', file, { timeoutMs: 60_000 }),
     onChange: () => send('resumes:changed', resumes.list()),
+  });
+  const jobs: JobService = new JobService({
+    database,
+    runs,
+    onChange: () => send('jobs:changed', jobs.list()),
   });
   worker.onHarnessEvent((event) => runs.hear(event));
   const applyAppearance = async () => {
@@ -156,7 +178,7 @@ async function start(environment: Environment): Promise<void> {
       Menu.buildFromTemplate(
         buildMenuTemplate({
           t: i18n.getFixedT(null, 'menu'),
-          settings: current,
+          settings: () => settings.get(),
           languages: availableLanguages,
           platform: process.platform,
           development: devServerUrl !== undefined,
@@ -172,7 +194,6 @@ async function start(environment: Environment): Promise<void> {
   });
   await applyAppearance();
 
-  let mainWindow: BrowserWindow | null = null;
   const handle = createIpcRegistrar(ipcMain, (event) =>
     isAppUrl(event.senderFrame?.url ?? '', devServerUrl),
   );
@@ -187,6 +208,7 @@ async function start(environment: Environment): Promise<void> {
     capabilities,
     runs,
     resumes,
+    jobs,
     onDownloadProgress: (progress) => send('models:downloadProgress', progress),
     appearance,
     focusApp: () => {

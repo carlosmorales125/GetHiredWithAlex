@@ -6,6 +6,7 @@ import type { createCapabilityStore } from '../services/capability-store';
 import type { LocalModels } from '../services/local-models';
 import type { ModelService } from '../services/model-service';
 import type { OpenRouterService } from '../services/openrouter-service';
+import type { JobService } from '../services/job-service';
 import type { ResumeService } from '../services/resume-service';
 import type { RunService } from '../services/run-service';
 import type { SettingsService } from '../services/settings-service';
@@ -26,12 +27,13 @@ export function registerHandlers(
     capabilities: ReturnType<typeof createCapabilityStore>;
     runs: RunService;
     resumes: ResumeService;
+    jobs: JobService;
     onDownloadProgress: (progress: { model: string; fraction: number | null }) => void;
     appearance: () => Appearance;
     focusApp: () => void;
   },
 ): void {
-  const { settings, system, worker, openRouter, models, local, runs, resumes, appearance } =
+  const { settings, system, worker, openRouter, models, local, runs, resumes, jobs, appearance } =
     services;
 
   handle('app:info', () => ({
@@ -99,6 +101,19 @@ export function registerHandlers(
   });
   handle('models:cancelDownload', () => download?.abort());
 
+  handle('jobs:list', () => jobs.list());
+  handle('jobs:get', (id) => jobs.get(id));
+  handle('jobs:addLinks', ({ links, again }) => jobs.addLinks(links, again));
+  handle('jobs:addText', ({ text, again }) => jobs.addText(text, again));
+  handle('jobs:giveText', ({ id, text }) => jobs.giveText(id, text));
+  handle('jobs:save', ({ id, job }) => jobs.save(id, job));
+  handle('jobs:readAgain', (id) => jobs.readAgain(id));
+  handle('jobs:fillInByHand', (id) => jobs.fillInByHand(id));
+  handle('jobs:openPage', async (id) => {
+    const url = jobs.get(id)?.url;
+    if (url) await system.openExternal(url);
+  });
+  handle('jobs:remove', (id) => jobs.remove(id));
   handle('resumes:list', () => resumes.list());
   handle('resumes:get', (id) => resumes.get(id));
   handle('resumes:import', (file) => resumes.import(file));

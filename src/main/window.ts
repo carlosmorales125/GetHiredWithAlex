@@ -2,7 +2,7 @@ import { app, BrowserWindow, nativeTheme, screen, session, type WebContents } fr
 import type { Appearance } from '@shared/ipc-contract';
 import { WINDOW_BACKGROUND } from '@shared/theme';
 import type { Environment } from './environment';
-import { APP_URL, isAppUrl } from './security';
+import { APP_URL, isAppUrl, isSafeExternalUrl } from './security';
 import {
   MIN_SIZE,
   placeWindow,
@@ -13,12 +13,22 @@ import {
 
 const background = () => WINDOW_BACKGROUND[nativeTheme.shouldUseDarkColors ? 'dark' : 'light'];
 
+const webPages = new WeakSet<WebContents>();
+/** For the hidden window that reads job postings. It may move between web pages, and nowhere else. */
+export const allowWebPages = (contents: WebContents) => void webPages.add(contents);
+
 /** Rules for every page the app ever opens, whoever opens it. */
 export function lockDownWebContents(devServerUrl: string | undefined): void {
+  // Electron would hand over the first certificate, and with it who the user is.
+  app.on('select-client-certificate', (event, _contents, _url, _certificates, choose) => {
+    event.preventDefault();
+    choose();
+  });
   app.on('web-contents-created', (_event, contents: WebContents) => {
     contents.setWindowOpenHandler(() => ({ action: 'deny' }));
     const guard = (event: Electron.Event, url: string) => {
-      if (!isAppUrl(url, devServerUrl)) event.preventDefault();
+      const allowed = webPages.has(contents) ? isSafeExternalUrl(url) : isAppUrl(url, devServerUrl);
+      if (!allowed) event.preventDefault();
     };
     contents.on('will-navigate', (event) => guard(event, event.url));
     contents.on('will-redirect', (event) => guard(event, event.url));

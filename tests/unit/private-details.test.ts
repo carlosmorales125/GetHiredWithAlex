@@ -157,6 +157,8 @@ describe('hideDetails', () => {
 
   it.each([
     ['at the top', 'Maya Okafor\nSales Manager\nsales@acme.example'],
+    ['whole title', 'Sales Manager\nMaya Okafor\nsales.manager@acme.example'],
+    ['in Spanish', 'Gerente Ventas\nMaya Okafor\ngerente.ventas@acme.example'],
     ['before the name', 'Sales Manager\nMaya Okafor\nsales@acme.example'],
     ['far below', `Maya Okafor\nSales Manager\n${'Sold things.\n'.repeat(12)}sales@acme.example`],
   ])('hides the name when a shared mailbox spells the job title: %s', (_, resume) => {

@@ -142,11 +142,16 @@ function spells(text: string, mailbox: string): number {
 /** "nurse.jobs" has a word of "Registered Nurse" too, but that isn't a name. */
 const SPELLED = 0.6;
 
+/** Words of job titles and shared mailboxes. Someone named like one only has more lines hidden. */
+const ROLE =
+  /\b(?:sales|manager|management|marketing|support|service|office|admin|administrator|assistant|director|engineer|engineering|developer|designer|analyst|consultant|coordinator|specialist|supervisor|technician|accountant|accounting|finance|nurse|nursing|teacher|teaching|driver|chef|recruit\w*|career\w*|jobs?|team|contact|info|help|hello|resume|gerente|ventas|vendas|director|ingenier\w*|engenheir\w*|desarrollador\w*|desenvolvedor\w*|enfermer\w*|profesor\w*|professor\w*|maestr\w*|contador\w*|asistente|assistente|administra\w*|responsable|directeur|directrice|ingenieur\w*|infirmi\w*|comptable|commercial\w*|vertrieb\w*|leiter\w*|entwickler\w*|pfleg\w*|lehrer\w*|buchhalt\w*|manajer|perawat|guru|akuntan)\b/;
+
 /**
  * True when an address can only come from this name: "maya.okafor" and "mokafor" for Maya Okafor.
  * One word isn't enough, because "sales" is in "Sales Manager", which is nobody's name.
  */
 function isPersonal(text: string, mailbox: string): boolean {
+  if (ROLE.test(fold(text))) return false;
   const words = fold(text)
     .split(/[^a-z]+/)
     .filter(Boolean);

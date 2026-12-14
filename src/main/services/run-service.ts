@@ -29,7 +29,11 @@ export class RunService {
   private readonly views = new Map<string, RunView>();
   /** Background runs that the interface doesn't show. */
   private readonly waiting = new Map<string, (result: unknown) => void>();
-  private starting = false;
+  /**
+   * The run being handed to the worker. Finding its models can take a while, and until it is
+   * `sent`, stopping it only means not sending it.
+   */
+  private handover: { id: string; sent: boolean } | null = null;
 
   constructor(private readonly options: Options) {
     for (const row of options.database?.db.select().from(agentRuns).all() ?? []) {
@@ -58,13 +62,8 @@ export class RunService {
     if (this.busy) return null;
     const id = randomUUID();
     this.change({ id, graph, status: 'running', error: null, question: null, result: null });
-    await this.command(id, async () =>
-      this.options.call('harness:start', {
-        runId: id,
-        graph,
-        input,
-        targets: await this.options.targets(),
-      }),
+    await this.command(id, (targets) =>
+      this.options.call('harness:start', { runId: id, graph, input, targets }),
     );
     return this.views.get(id) ?? null;
   }
@@ -78,10 +77,21 @@ export class RunService {
   }
 
   async cancel(id: string): Promise<void> {
+    if (this.withdraw(id)) {
+      const view = this.views.get(id);
+      if (view) this.change({ ...view, status: 'stopped' });
+      return;
+    }
     await this.options.call('harness:cancel', { runId: id });
   }
 
+  /** Stops runs that the interface doesn't show, such as a model test. */
+  async cancelBackground(): Promise<void> {
+    for (const runId of this.waiting.keys()) await this.options.call('harness:cancel', { runId });
+  }
+
   async discard(id: string): Promise<void> {
+    this.withdraw(id);
     this.views.delete(id);
     this.options.database?.db.delete(agentRuns).where(eq(agentRuns.id, id)).run();
     this.options.onChange();
@@ -153,6 +163,7 @@ export class RunService {
   }
 
   workerStopped(): void {
+    if (this.handover) this.withdraw(this.handover.id);
     for (const id of [...this.waiting.keys()]) this.finishWaiting(id, null);
     for (const view of this.list()) {
       if (view.status === 'running') this.change({ ...view, status: 'stopped' });
@@ -161,7 +172,7 @@ export class RunService {
 
   private get busy(): boolean {
     return (
-      this.starting ||
+      this.handover !== null ||
       this.waiting.size > 0 ||
       this.list().some(({ status }) => status === 'running')
     );
@@ -174,21 +185,32 @@ export class RunService {
     const view = this.views.get(id);
     if (!view || isOver(view) || this.busy) return;
     this.change({ ...view, status: 'running', error: null, question: null });
-    await this.command(id, async () =>
-      command({ runId: id, graph: view.graph, targets: await this.options.targets() }),
-    );
+    await this.command(id, (targets) => command({ runId: id, graph: view.graph, targets }));
+  }
+
+  /** True when the run hadn't reached the worker yet, so now it won't. */
+  private withdraw(id: string): boolean {
+    if (this.handover?.id !== id || this.handover.sent) return false;
+    this.handover = null;
+    return true;
   }
 
   /** If the worker can't take the command, the run stays and can be continued later. */
-  private async command(id: string, send: () => Promise<unknown>): Promise<void> {
-    this.starting = true;
+  private async command(id: string, send: (targets: Targets) => Promise<unknown>): Promise<void> {
+    const handover = { id, sent: false };
+    this.handover = handover;
     try {
-      await send();
+      const targets = await this.options.targets();
+      if (this.handover !== handover) return;
+      handover.sent = true;
+      await send(targets);
     } catch {
       const view = this.views.get(id);
-      if (view?.status === 'running') this.change({ ...view, status: 'stopped' });
+      if (this.handover === handover && view?.status === 'running') {
+        this.change({ ...view, status: 'stopped' });
+      }
     } finally {
-      this.starting = false;
+      if (this.handover === handover) this.handover = null;
     }
   }
 

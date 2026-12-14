@@ -2,7 +2,7 @@ import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import type { HarnessEvent } from '@shared/harness';
+import type { HarnessEvent, Targets } from '@shared/harness';
 import { openDatabase, type AlexDatabase } from '../../src/main/db';
 import { RunService } from '../../src/main/services/run-service';
 
@@ -13,12 +13,13 @@ let database: AlexDatabase;
 let calls: [string, Record<string, unknown>][];
 let service: RunService;
 let questions: Record<string, unknown>;
+let targets: Promise<Targets>;
 
 const connect = () => openDatabase({ file: join(folder, 'alex.db'), migrationsFolder });
 const create = () =>
   new RunService({
     database,
-    targets: () => Promise.resolve({}),
+    targets: () => targets,
     call: (method, value) => {
       const call = value as { runId: string };
       calls.push([method, call]);
@@ -33,6 +34,7 @@ beforeEach(() => {
   database = connect();
   calls = [];
   questions = {};
+  targets = Promise.resolve({});
   service = create();
 });
 afterEach(() => {
@@ -126,6 +128,41 @@ describe('RunService', () => {
     expect(JSON.stringify(database.client.prepare('select * from agent_runs').all())).not.toMatch(
       /nurse/,
     );
+  });
+
+  it.each(['cancel', 'discard'] as const)(
+    'sends nothing to a model after %s while the models are still being looked up',
+    async (action) => {
+      const lookup = Promise.withResolvers<Targets>();
+      targets = lookup.promise;
+      const starting = service.start('hello', input);
+      const { id } = service.list()[0]!;
+      await service[action](id);
+      expect(service.list().map(({ status }) => status)).toEqual(
+        action === 'cancel' ? ['stopped'] : [],
+      );
+      lookup.resolve({});
+      await starting;
+      expect(calls.map(([method]) => method)).not.toContain('harness:start');
+      // The next run isn't held up.
+      targets = Promise.resolve({});
+      expect(await service.start('hello', input)).not.toBeNull();
+      expect(calls.at(-1)![0]).toBe('harness:start');
+    },
+  );
+
+  it('stays on the list and can continue when the worker is down', async () => {
+    targets = Promise.reject(new Error('worker down'));
+    expect(await service.start('hello', input)).toMatchObject({ status: 'stopped' });
+  });
+
+  it('can stop a test', async () => {
+    const result = service.runToEnd('probe', {}, {});
+    const { runId } = calls[0]![1];
+    await service.cancelBackground();
+    expect(calls.at(-1)).toEqual(['harness:cancel', { runId }]);
+    says('harness:cancelled', { runId });
+    expect(await result).toBeNull();
   });
 
   it('removes a run everywhere', async () => {

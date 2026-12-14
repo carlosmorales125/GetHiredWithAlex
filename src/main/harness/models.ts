@@ -66,6 +66,13 @@ class OpenAiChat extends ChatOpenAICompletions {
   }
 }
 
+/** Compares parsed addresses, because the Ollama client writes out the port even when it is 443. */
+function isWithin(url: string, base: string): boolean {
+  const [asked, allowed] = [new URL(url), new URL(base)];
+  const folder = allowed.pathname.replace(/\/*$/, '/');
+  return asked.origin === allowed.origin && asked.pathname.startsWith(folder);
+}
+
 /**
  * A fetch for one request to one server. Anything for another address is refused, so a library
  * can't contact its own servers. It also drops the headers that describe the user's computer.
@@ -73,7 +80,7 @@ class OpenAiChat extends ChatOpenAICompletions {
 function fetchOnlyFrom(base: string, fetch: Fetch, signal: AbortSignal): typeof globalThis.fetch {
   return async (input, init = {}) => {
     const url = input instanceof Request ? input.url : String(input);
-    if (!url.startsWith(`${base}/`)) throw new Error('Refused to contact another server');
+    if (!isWithin(url, base)) throw new Error('Refused to contact another server');
     const headers = new Headers(init.headers);
     for (const name of [...headers.keys()]) {
       if (name.startsWith('x-stainless')) headers.delete(name);

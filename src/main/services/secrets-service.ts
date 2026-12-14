@@ -26,6 +26,8 @@ export class SecretsService {
   /** Everything in use now. `stored` is the part that is also on disk. */
   private current: Contents = {};
   private stored: Contents = {};
+  /** Each change starts from the result of the one before. */
+  private lastChange: Promise<void> = Promise.resolve();
 
   private constructor(
     private readonly file: string,
@@ -71,7 +73,17 @@ export class SecretsService {
     await this.set('localServerKey', key, this.protection === 'strong');
   }
 
-  private async set<N extends SecretName>(
+  private set<N extends SecretName>(
+    name: N,
+    value: NonNullable<Contents[N]> | null,
+    save: boolean,
+  ): Promise<void> {
+    const change = this.lastChange.then(() => this.change(name, value, save));
+    this.lastChange = change.catch(() => {});
+    return change;
+  }
+
+  private async change<N extends SecretName>(
     name: N,
     value: NonNullable<Contents[N]> | null,
     save: boolean,

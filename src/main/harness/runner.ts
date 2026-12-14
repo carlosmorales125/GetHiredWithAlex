@@ -23,7 +23,7 @@ interface Options {
  * can go on after a question, a problem, a cancel or a crash.
  */
 export class Runner {
-  private active: { runId: string; stop: AbortController } | null = null;
+  private active: { runId: string; stop: AbortController; ended: Promise<void> } | null = null;
 
   constructor(private readonly options: Options) {}
 
@@ -61,6 +61,8 @@ export class Runner {
 
   async remove(runId: string): Promise<void> {
     this.cancel(runId);
+    // A step that is being saved must not bring the run back.
+    if (this.active?.runId === runId) await this.active.ended;
     await this.options.checkpoints.saver.deleteThread(runId);
   }
 
@@ -73,7 +75,8 @@ export class Runner {
   private async run({ runId, graph }: Run, input: Command | null, first?: unknown): Promise<void> {
     if (this.active) throw new Error('Another run is active');
     const stop = new AbortController();
-    this.active = { runId, stop };
+    const { promise: ended, resolve: end } = Promise.withResolvers<void>();
+    this.active = { runId, stop, ended };
     let outcome: HarnessEvent;
     try {
       if (first !== undefined) {
@@ -91,6 +94,7 @@ export class Runner {
           };
     } finally {
       this.active = null;
+      end();
     }
     // Sent last, so whoever hears it can start the next run.
     this.options.emit(outcome);

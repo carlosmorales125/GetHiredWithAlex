@@ -15,6 +15,8 @@ export const runErrorSchema = z.enum([
   'offline',
   /** The server on the user's computer doesn't answer. */
   'local_offline',
+  /** The provider won't take this request, so sending it again can't help. */
+  'refused',
   'service',
   'timeout',
   /** The model's answers couldn't be used, even after asking again. */

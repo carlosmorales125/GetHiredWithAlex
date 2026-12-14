@@ -1,6 +1,6 @@
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { CircleCheck } from 'lucide-react';
-import { useEffect, useId, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { createFormatters } from '@shared/format';
 import {
@@ -19,7 +19,7 @@ import { useAppearance } from '@/lib/appearance';
 import { useModels, useRefreshModels, useSaveSettings } from '@/lib/queries';
 import { wordsFor } from '@/lib/words';
 
-function ServerForm({ hasKey }: { hasKey: boolean }) {
+function ServerForm({ hasKey, needsKey }: { hasKey: boolean; needsKey: boolean }) {
   const { t } = useTranslation('settings');
   const { settings } = useAppearance();
   const refresh = useRefreshModels();
@@ -28,6 +28,13 @@ function ServerForm({ hasKey }: { hasKey: boolean }) {
   const [kind, setKind] = useState<LocalServerKind>(saved.kind);
   const [address, setAddress] = useState(saved.address);
   const [key, setKey] = useState('');
+  // Alex tidies the address when it is saved. The form stays, so the button keeps the focus.
+  const [shown, setShown] = useState(saved);
+  if (shown.kind !== saved.kind || shown.address !== saved.address) {
+    setShown(saved);
+    setKind(saved.kind);
+    setAddress(saved.address);
+  }
   const connect = useMutation({
     mutationFn: async () => {
       const result = await window.api.models.setLocalServer({
@@ -99,7 +106,7 @@ function ServerForm({ hasKey }: { hasKey: boolean }) {
           <ProblemText id={`${id}-problem`}>{problem}</ProblemText>
         </div>
       )}
-      {kind === 'custom' && (
+      {(kind === 'custom' || needsKey || hasKey) && (
         <div className="mt-4 max-w-md">
           <label htmlFor={`${id}-key`} className="font-semibold">
             {t('local.key')}
@@ -134,11 +141,17 @@ function InstalledModels({ models }: { models: ModelInfo[] }) {
   const announce = useAnnounce();
   const refresh = useRefreshModels();
   const format = createFormatters(language);
+  const stopped = useRef(false);
   const test = useMutation({
     mutationFn: async (model: string) => {
-      if (!(await window.api.models.test(model))) throw new Error('failed');
+      stopped.current = false;
+      announce(t('local.testing', { model }));
+      const tested = await window.api.models.test(model);
+      if (!tested && !stopped.current) throw new Error('failed');
+      return tested;
     },
-    onSuccess: async (_result, model) => {
+    onSuccess: async (tested, model) => {
+      if (!tested) return;
       await refresh();
       announce(t('local.testDone', { model }));
     },
@@ -150,6 +163,7 @@ function InstalledModels({ models }: { models: ModelInfo[] }) {
       <ul className="mt-2 border-b border-border">
         {models.map((model) => {
           const problems = problemsFor(model, 'apply').filter((name) => name !== 'unknown_context');
+          const testing = test.isPending && test.variables === model.id;
           return (
             <li
               key={model.id}
@@ -169,12 +183,15 @@ function InstalledModels({ models }: { models: ModelInfo[] }) {
               {problems.includes('untested') && (
                 <Button
                   variant="outline"
-                  aria-disabled={test.isPending}
-                  onClick={() => !test.isPending && test.mutate(model.id)}
+                  aria-disabled={test.isPending && !testing}
+                  onClick={() => {
+                    if (testing) {
+                      stopped.current = true;
+                      void window.api.models.cancelTest();
+                    } else if (!test.isPending) test.mutate(model.id);
+                  }}
                 >
-                  {test.isPending && test.variables === model.id
-                    ? t('local.testing')
-                    : t('local.test')}
+                  {testing ? t('local.stopTest') : t('local.test')}{' '}
                   <span className="sr-only">{model.name}</span>
                 </Button>
               )}
@@ -308,9 +325,10 @@ export function LocalSettings() {
   const { settings } = useAppearance();
   const save = useSaveSettings();
   const models = useModels();
+  const heading = useRef<HTMLHeadingElement>(null);
   const on = settings.use_local;
   const local = models.data?.local;
-  const { kind, address } = settings.local_server;
+  const { kind } = settings.local_server;
   const server = t(`local.kind.${kind}`);
   const found = useQuery({
     queryKey: ['models:detectLocal'],
@@ -323,11 +341,13 @@ export function LocalSettings() {
         kind: foundKind,
         address: DEFAULT_ADDRESSES[foundKind],
       }),
+    // The button that was pressed goes away.
+    onSuccess: () => heading.current?.focus(),
   });
 
   return (
     <section aria-labelledby="local" className="mt-10">
-      <h3 id="local" className="text-lg font-bold">
+      <h3 id="local" ref={heading} tabIndex={-1} className="text-lg font-bold outline-none">
         {t('local.title')}
       </h3>
       <p className="mt-2">{t('local.description')}</p>
@@ -350,7 +370,7 @@ export function LocalSettings() {
         })}
       {on && local && (
         <>
-          <ServerForm key={`${kind} ${address}`} hasKey={local.hasKey} />
+          <ServerForm hasKey={local.hasKey} needsKey={local.state === 'needs_key'} />
           <div role="status" className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2">
             {models.isFetching && <p>{t('local.checking')}</p>}
             {!models.isFetching && local.state === 'running' && (

@@ -61,7 +61,7 @@ export const test = base.extend<{
     await provide(folder);
     rmSync(folder, { recursive: true, force: true, maxRetries: 5 });
   },
-  launch: async ({ userData }, provide) => {
+  launch: async ({ userData }, provide, info) => {
     const running = new Set<ElectronApplication>();
     await provide(async (extra, flags = []) => {
       const app = await _electron.launch({
@@ -86,7 +86,16 @@ export const test = base.extend<{
         .toBe(true);
       return { app, page, consoleErrors };
     });
-    for (const app of running) await app.close();
+    for (const app of running) {
+      if (info.status !== info.expectedStatus) {
+        // What was on screen, for failures that don't happen again.
+        const page = await app.firstWindow();
+        const body = await page.locator('body').ariaSnapshot();
+        await info.attach('page', { body, contentType: 'text/plain' });
+        console.log(body);
+      }
+      await app.close();
+    }
   },
 });
 

@@ -1,4 +1,4 @@
-import { existsSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { Command, END, interrupt, START, StateGraph, StateSchema } from '@langchain/langgraph';
@@ -55,10 +55,11 @@ test('deleting a run removes all of its data', async () => {
   checkpoints.close();
 });
 
-test('a damaged file is set aside, so the harness can still start', () => {
+test('a damaged file is replaced, so the harness can still start', () => {
   const file = join(folder, 'checkpoints.db');
   writeFileSync(file, 'this is not a database, not even close '.repeat(40));
   openCheckpoints(file).close();
-  expect(existsSync(`${file}.damaged`)).toBe(true);
+  // It may hold personal text that nobody could find and delete later.
+  expect(readdirSync(folder)).toEqual(['checkpoints.db']);
   openCheckpoints(file).close();
 });

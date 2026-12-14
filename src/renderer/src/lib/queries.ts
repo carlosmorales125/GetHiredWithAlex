@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { useEffect } from 'react';
+import { useCallback, useEffect } from 'react';
 
 const WORKER_STATUS = ['worker:status'];
 const OPENROUTER_STATUS = ['openrouter:status'];
@@ -36,7 +36,11 @@ export function useSaveSettings() {
 
 export function useRefreshModels() {
   const client = useQueryClient();
-  return () => client.invalidateQueries({ queryKey: MODELS });
+  return useCallback(async () => {
+    // The first load would otherwise be shared, and it may have begun before the change.
+    await client.cancelQueries({ queryKey: MODELS });
+    await client.invalidateQueries({ queryKey: MODELS });
+  }, [client]);
 }
 
 /** Keeps a cached answer current with what main sends. */
@@ -62,13 +66,12 @@ export const useRunUpdates = () => useLiveUpdates(RUNS, window.api.harness.onCha
 
 /** Settings and the OpenRouter connection both decide which models there are. */
 export function useModelUpdates() {
-  const client = useQueryClient();
+  const refresh = useRefreshModels();
   useEffect(() => {
-    const refresh = () => void client.invalidateQueries({ queryKey: MODELS });
     const stops = [
-      window.api.settings.onChanged(refresh),
-      window.api.openRouter.onChanged(refresh),
+      window.api.settings.onChanged(() => void refresh()),
+      window.api.openRouter.onChanged(() => void refresh()),
     ];
     return () => stops.forEach((stop) => stop());
-  }, [client]);
+  }, [refresh]);
 }

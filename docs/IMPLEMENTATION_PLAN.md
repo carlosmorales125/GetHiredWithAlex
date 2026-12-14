@@ -861,8 +861,8 @@ Each milestone ends with: `pnpm lint`, `pnpm typecheck` and `pnpm test` passing,
 - The renderer bundle and IPC never expose the key (test that no IPC response contains it).
 - OAuth flow completes against the real OpenRouter in a manual test and stores a working key.
 - Bad key and zero-credit cases show friendly messages.
-- A brand-new account with no credits can generate a resume and cover letter using the free defaults (manual test).
-- With **no OpenRouter key at all**, a user with Ollama or LM Studio running can finish onboarding and generate a resume and cover letter entirely locally, and no request leaves `localhost` (E2E test against a stub OpenAI-compatible server, plus a manual test with real Ollama and LM Studio).
+- A brand-new account with no credits can run "Try Alex" using the free defaults (manual test). Generating a resume and cover letter this way is checked in M3 and M4.
+- With **no OpenRouter key at all**, a user with Ollama or LM Studio running can run "Try Alex" entirely locally, and no request leaves `localhost` (E2E test against a stub server, plus a manual test with real Ollama and LM Studio). Onboarding, resumes and cover letters are checked the same way in the milestones that build them.
 - A model whose context is too small for the task, or that lacks tool calling, is flagged in the picker before it's used (unit tests with recorded `/api/show` responses).
 - Prices in the pickers match OpenRouter's live model list (test against a recorded `/models` response; manual check against the live API).
 - The hello graph pauses at its interrupt, survives an app restart, and resumes from the checkpoint (E2E test).

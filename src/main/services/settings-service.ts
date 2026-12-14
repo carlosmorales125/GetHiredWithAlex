@@ -13,8 +13,11 @@ export class SettingsService {
   private current: Settings;
   private readonly listeners = new Set<(settings: Settings) => void>();
 
-  constructor(private readonly database: AlexDatabase | null) {
-    this.current = { ...DEFAULT_SETTINGS, ...this.load() };
+  constructor(
+    private readonly database: AlexDatabase | null,
+    defaults: Partial<Settings> = {},
+  ) {
+    this.current = { ...DEFAULT_SETTINGS, ...defaults, ...this.load() };
   }
 
   get(): Settings {

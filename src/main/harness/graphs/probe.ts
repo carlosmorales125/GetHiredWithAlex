@@ -16,7 +16,7 @@ const State = new StateSchema({
 
 /** The server answered, but not in a way Alex can use. Other problems say nothing about the model. */
 const isRefusal = (error: unknown) =>
-  error instanceof HarnessError && (error.code === 'service' || error.code === 'bad_answer');
+  error instanceof HarnessError && ['refused', 'service', 'bad_answer'].includes(error.code);
 
 /**
  * START ─► try_format ─► try_tools ─► END

@@ -107,3 +107,23 @@ test('says so when OpenRouter cannot be reached', async ({ launch }) => {
   await expect(page.getByRole('main').getByText(/OpenRouter has a problem/)).toBeVisible();
   await expect(page.getByRole('button', { name: 'Connect with OpenRouter' })).toBeVisible();
 });
+
+test('a new key clears what was wrong with the old one', async ({ launch }) => {
+  const { page } = await launch({ ALEX_OPENROUTER_URL: stub.url });
+  await page.getByRole('button', { name: 'Settings' }).click();
+  await page.getByText('Paste an API key instead').click();
+  await page.getByLabel('API key', { exact: true }).fill(GOOD_KEY);
+  await page.getByRole('button', { name: 'Save key' }).click();
+  await expect(page.getByText(/Connected/).first()).toBeVisible();
+
+  const replacement = GOOD_KEY.replace('good', 'next');
+  stub.state.keys = new Set([replacement]);
+  const main = page.getByRole('main');
+  await page.getByRole('button', { name: 'Test key' }).click();
+  const problem = main.getByText(/didn't accept this key/);
+  await expect(problem).toBeVisible();
+  await page.getByText('Replace the key').click();
+  await page.getByLabel('API key', { exact: true }).fill(replacement);
+  await page.getByRole('button', { name: 'Save key' }).click();
+  await expect(problem).toHaveCount(0);
+});

@@ -69,6 +69,9 @@ class HttpError extends Error {
 /** LM Studio has its own API next to the OpenAI one, so either address works. */
 const withoutVersion = (address: string) => address.replace(/\/v1$/, '');
 
+const authorization = (key: string | null): Record<string, string> =>
+  key ? { authorization: `Bearer ${key}` } : {};
+
 /** Another computer may be private too, but Alex can't promise it. */
 function placeOf(address: string): ModelInfo['runs'] {
   const checked = checkAddress(address);
@@ -107,12 +110,17 @@ export class LocalModels {
   async download(
     server: LocalServer,
     model: string,
-    options: { onProgress: (fraction: number | null) => void; signal: AbortSignal },
+    options: {
+      key: string | null;
+      onProgress: (fraction: number | null) => void;
+      signal: AbortSignal;
+    },
   ): Promise<'done' | 'failed' | 'cancelled'> {
-    const { onProgress, signal } = options;
+    const { key, onProgress, signal } = options;
     try {
       const response = await this.options.fetch(`${server.address}/api/pull`, {
         method: 'POST',
+        headers: authorization(key),
         body: JSON.stringify({ model }),
         redirect: 'error',
         signal,
@@ -161,11 +169,12 @@ export class LocalModels {
         const context = Object.entries(show?.model_info ?? {}).find(([field]) =>
           field.endsWith('.context_length'),
         )?.[1];
+        const tested = this.options.tested(address, name);
         return this.describe(name, {
           name: name.replace(/:latest$/, ''),
           contextLength: typeof context === 'number' ? context : null,
-          tools: show?.capabilities.includes('tools') ?? null,
-          structured: 'schema',
+          tools: show?.capabilities.includes('tools') ?? tested?.tools ?? null,
+          structured: tested?.structured ?? 'schema',
           sizeBytes: size,
           runs: cloud ? 'elsewhere' : placeOf(address),
         });
@@ -178,18 +187,20 @@ export class LocalModels {
     const reply = lmStudioModels.parse(await this.request(`${address}/api/v1/models`, key));
     return reply.models
       .filter(({ type }) => type === 'llm')
-      .map((model) =>
-        this.describe(model.key, {
+      .map((model) => {
+        // Chat requests, and so tests, use the OpenAI address.
+        const tested = this.options.tested(`${address}/v1`, model.key);
+        return this.describe(model.key, {
           name: model.display_name,
           // A loaded model keeps the size it was loaded with.
           contextLength:
             model.loaded_instances[0]?.config.context_length ?? model.max_context_length ?? null,
-          tools: model.capabilities?.trained_for_tool_use ?? null,
-          structured: 'schema',
+          tools: model.capabilities?.trained_for_tool_use ?? tested?.tools ?? null,
+          structured: tested?.structured ?? 'schema',
           sizeBytes: model.size_bytes ?? null,
           runs: placeOf(address),
-        }),
-      );
+        });
+      });
   }
 
   private async readOpenAi(address: string, key: string | null): Promise<ModelInfo[]> {
@@ -222,7 +233,7 @@ export class LocalModels {
   private async request(url: string, key: string | null, body?: unknown): Promise<unknown> {
     const response = await this.options.fetch(url, {
       method: body ? 'POST' : 'GET',
-      headers: key ? { authorization: `Bearer ${key}` } : {},
+      headers: authorization(key),
       ...(body ? { body: JSON.stringify(body) } : {}),
       // A server must not be able to pass requests on to another address.
       redirect: 'error',

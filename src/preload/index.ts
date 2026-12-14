@@ -63,6 +63,7 @@ const api = {
     setLocalServer: (input: IpcInput<'models:setLocalServer'>) =>
       invoke('models:setLocalServer', input),
     test: (model: string) => invoke('models:test', model),
+    cancelTest: () => invoke('models:cancelTest'),
     suggestions: () => invoke('models:suggestions'),
     download: (model: string) => invoke('models:download', model),
     cancelDownload: () => invoke('models:cancelDownload'),

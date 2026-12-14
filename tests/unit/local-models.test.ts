@@ -59,6 +59,7 @@ describe('Ollama', () => {
   it('downloads a model and reports progress', async () => {
     const progress: (number | null)[] = [];
     const result = await local.download({ kind: 'ollama', address: stub.url }, 'small:latest', {
+      key: null,
       onProgress: (fraction) => progress.push(fraction),
       signal: new AbortController().signal,
     });
@@ -68,15 +69,35 @@ describe('Ollama', () => {
     expect(models.map(({ id }) => id)).toContain('small:latest');
   });
 
+  it('sends the key for a download too', async () => {
+    stub.state.requiredKey = 'secret';
+    const server = { kind: 'ollama', address: stub.url } as const;
+    const options = { key: 'secret', onProgress: () => {}, signal: new AbortController().signal };
+    expect(await local.download(server, 'small:latest', options)).toBe('done');
+  });
+
+  it('uses a test for what the server does not say', async () => {
+    stub.state.installed = ['undescribed:latest'];
+    const server = { kind: 'ollama', address: stub.url } as const;
+    expect((await local.list(server, null)).models).toMatchObject([{ tools: null }]);
+    tested.set(`${stub.url} undescribed:latest`, { structured: 'json', tools: true });
+    expect((await local.list(server, null)).models).toMatchObject([
+      { tools: true, structured: 'json' },
+    ]);
+  });
+
   it('reports a failed download, and stops when cancelled', async () => {
     const server = { kind: 'ollama', address: stub.url } as const;
     const onProgress = () => {};
     const { signal } = new AbortController();
-    expect(await local.download(server, 'missing', { onProgress, signal })).toBe('failed');
+    expect(await local.download(server, 'missing', { key: null, onProgress, signal })).toBe(
+      'failed',
+    );
 
     stub.state.hang = true;
     const stop = new AbortController();
     const waiting = local.download(server, 'small:latest', {
+      key: null,
       onProgress: (fraction) => fraction !== null && stop.abort(),
       signal: stop.signal,
     });

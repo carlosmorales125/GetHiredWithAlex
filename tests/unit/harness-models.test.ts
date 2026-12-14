@@ -114,6 +114,21 @@ describe.each(['openrouter', 'ollama', 'openai_compatible'] as const)('%s', (pro
 });
 
 describe('requests', () => {
+  it.each([
+    ['ollama', 'https://ai.example.com', '/api/chat'],
+    ['ollama', 'http://studio.local', '/api/chat'],
+    ['openai_compatible', 'https://ai.example.com/v1', '/v1/chat/completions'],
+  ] as const)('reaches a %s server at %s, which names no port', async (provider, baseUrl, path) => {
+    const seen: URL[] = [];
+    const toStub = (url: string, init: RequestInit) => {
+      seen.push(new URL(url));
+      return fetch(stub.url + new URL(url).pathname, init);
+    };
+    await ask(target(provider, { baseUrl }), undefined, { fetch: toStub });
+    expect(seen.map(({ origin, pathname }) => [origin, pathname])).toEqual([
+      [new URL(baseUrl).origin, path],
+    ]);
+  });
   it('asks OpenRouter only for companies that support the format', async () => {
     await ask(target('openrouter'));
     expect(stub.chats[0]).toMatchObject({
@@ -152,6 +167,8 @@ describe('problems', () => {
   it.each([
     [401, 'bad_key'],
     [402, 'no_credits'],
+    [400, 'refused'],
+    [403, 'refused'],
     [404, 'model_missing'],
     [408, 'timeout'],
     [429, 'rate_limited'],

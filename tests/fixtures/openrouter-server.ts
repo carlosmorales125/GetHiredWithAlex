@@ -20,14 +20,22 @@ async function readJson(request: IncomingMessage): Promise<Record<string, string
 export async function startOpenRouterStub() {
   const codes = new Map<string, string>();
   const requests: string[] = [];
-  const state = { failWith: 0, keys: new Set([GOOD_KEY]) };
+  const state = {
+    failWith: 0,
+    keys: new Set([GOOD_KEY]),
+    /** The model list is sent only after this. */
+    listReady: Promise.resolve(),
+  };
 
   async function reply(request: IncomingMessage): Promise<[status: number, body: unknown]> {
     const path = new URL(request.url!, 'http://stub').pathname;
     requests.push(`${request.method} ${path}`);
     if (state.failWith) return [state.failWith, 'down'];
 
-    if (path === '/api/v1/models') return [200, MODELS];
+    if (path === '/api/v1/models') {
+      await state.listReady;
+      return [200, MODELS];
+    }
     if (path === '/api/v1/key') {
       const key = request.headers.authorization?.replace('Bearer ', '') ?? '';
       if (!state.keys.has(key)) return [401, { error: { message: 'User not found.', code: 401 } }];

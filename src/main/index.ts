@@ -34,18 +34,21 @@ function openStorage(environment: Environment): {
   settings: SettingsService;
 } {
   let database: AlexDatabase | null = null;
+  const defaults = {
+    local_server: { kind: 'ollama' as const, address: environment.ollamaUrl },
+  };
   try {
     database = openDatabase({
       file: environment.databaseFile,
       migrationsFolder: environment.migrationsFolder,
     });
-    return { database, settings: new SettingsService(database) };
+    return { database, settings: new SettingsService(database, defaults) };
   } catch (error) {
     // The home screen tells the user. Only the code goes to the log.
     const code = error instanceof Error && 'code' in error ? String(error.code) : 'unknown';
     console.error(`Could not open the database (${code})`);
     database?.close();
-    return { database: null, settings: new SettingsService(null) };
+    return { database: null, settings: new SettingsService(null, defaults) };
   }
 }
 

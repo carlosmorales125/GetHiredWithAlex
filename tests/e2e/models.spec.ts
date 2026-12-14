@@ -191,3 +191,70 @@ test('changes the look at once, by keyboard, and keeps it', async ({ launch }) =
   await expect(second.page.getByRole('slider')).toHaveValue('120');
   await expect(second.page.getByRole('radio', { name: 'Dark' })).toBeChecked();
 });
+
+test('asks for a key when the server wants one, and keeps the focus', async ({ launch }) => {
+  const { page } = await launch();
+  server.state.requiredKey = 'local-secret';
+  await useLocalServer(page, 'Ollama', `${server.url}/`);
+  await expect(page.getByText(/asks for an API key/)).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Connect', exact: true })).toBeFocused();
+  await page.getByLabel(/^API key \(only/).fill('local-secret');
+  await page.getByRole('button', { name: 'Connect', exact: true }).click();
+  await expect(page.getByText('Connected, with 2 models')).toBeVisible();
+  await page.getByRole('button', { name: /^Download qwen3.5:4b/ }).click();
+  await page.getByRole('dialog').getByRole('button', { name: 'Download', exact: true }).click();
+  await expect(page.getByText('Connected, with 3 models')).toBeVisible();
+});
+
+test('can stop a test, and then use Alex for something else', async ({ launch }) => {
+  const { page } = await launch();
+  server.state.hang = true;
+  await useLocalServer(page, 'Another program', `${server.url}/v1`);
+  await page.getByRole('button', { name: /^Test/ }).click();
+  await expect.poll(() => server.chats.length).toBe(1);
+  await page.getByRole('button', { name: /^Stop test/ }).click();
+  await expect(page.getByRole('button', { name: /^Test/ })).toBeFocused();
+  await expect(page.getByText(/couldn't be tested/)).toHaveCount(0);
+  server.state.hang = false;
+  server.state.answers = ['{"word":"ready"}'];
+  await page.getByRole('button', { name: /^Test/ }).click();
+  await expect(page.getByText('Not tested yet')).toHaveCount(0);
+});
+
+test("doesn't pull the focus away from another part of the page", async ({ launch }) => {
+  const { page } = await launch();
+  server.state.hang = true;
+  await useLocalServer(page, 'Ollama', server.url);
+  await expect(page.getByText('Connected, with 2 models')).toBeVisible();
+  await tryAlex(page);
+  await expect.poll(() => server.chats.length).toBe(1);
+  await page.getByLabel('Address').focus();
+  // Ends the run from outside the page's own buttons.
+  await page.evaluate(async () => {
+    const [run] = await window.api.harness.runs();
+    await window.api.harness.cancel(run!.id);
+  });
+  await expect(page.getByRole('main').getByText(/interrupted before Alex finished/)).toBeVisible();
+  await expect(page.getByLabel('Address')).toBeFocused();
+});
+
+test('shows a change made while the models were still loading', async ({ launch }) => {
+  const extra = { ALEX_OPENROUTER_URL: openRouter.url };
+  const first = await launch(extra);
+  await openSettings(first.page);
+  await first.page.getByText('Paste an API key instead').click();
+  await first.page.getByLabel('API key', { exact: true }).fill(GOOD_KEY);
+  await first.page.getByRole('button', { name: 'Save key' }).click();
+  await expect(first.page.getByText('Chosen by Alex').first()).toBeVisible();
+  await first.app.close();
+
+  const list = Promise.withResolvers<void>();
+  openRouter.state.listReady = list.promise;
+  openRouter.requests.length = 0;
+  const { page } = await launch(extra);
+  await openSettings(page);
+  await expect.poll(() => openRouter.requests).toContain('GET /api/v1/models');
+  await page.getByRole('checkbox', { name: 'Use models on my computer' }).check();
+  list.resolve();
+  await expect(page.getByText(/Nothing answers at this address/)).toBeVisible();
+});

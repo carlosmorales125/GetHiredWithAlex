@@ -65,10 +65,10 @@ export function registerHandlers(
   handle('models:setLocalServer', (input) => models.setLocalServer(input));
   handle('models:test', async (model) => {
     const target = models.localTarget(model);
-    // An OpenAI-compatible address is also the one the model list came from.
     const result = await runs.runToEnd('probe', {}, { resume: target });
     return services.capabilities.save(target.baseUrl, model, result);
   });
+  handle('models:cancelTest', () => runs.cancelBackground());
   handle('models:suggestions', () =>
     SUGGESTED_DOWNLOADS.map(({ model, sizeBytes, memoryBytes }) => ({
       model,
@@ -86,6 +86,7 @@ export function registerHandlers(
     download = current;
     try {
       return await local.download(server, model, {
+        key: models.localKey,
         signal: current.signal,
         onProgress: (fraction) => services.onDownloadProgress({ model, fraction }),
       });

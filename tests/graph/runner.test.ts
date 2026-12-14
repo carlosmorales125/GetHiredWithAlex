@@ -122,7 +122,7 @@ describe('Runner', () => {
     expect(last()).toMatchObject({ type: 'harness:interrupt' });
   });
 
-  it.each(['bad_key', 'no_credits', 'daily_limit', 'bad_answer'] as const)(
+  it.each(['bad_key', 'refused', 'no_credits', 'daily_limit', 'bad_answer'] as const)(
     'stops at once on %s, and can continue later',
     async (code) => {
       const { runner, requests } = setup([new HarnessError(code), { sentence: 'One.' }]);
@@ -166,6 +166,16 @@ describe('Runner', () => {
     expect(await runner.question({ runId, graph: 'hello' })).toBeNull();
   });
 
+  it('forgets a run that is still working, with nothing written afterwards', async () => {
+    const { runner, requests } = setup(['wait']);
+    const running = runner.start({ runId, graph: 'hello', input });
+    await vi.waitFor(() => expect(requests).toHaveLength(1));
+    await runner.remove(runId);
+    expect(runner.busy).toBe(false);
+    await running;
+    expect(checkpoints.runIds()).toEqual([]);
+  });
+
   it('prunes every run it is not told to keep', async () => {
     const other = randomUUID();
     const { runner } = setup([{ sentence: 'One.' }, { sentence: 'Two.' }]);
@@ -193,7 +203,7 @@ describe('the probe graph', () => {
     });
   });
   it('tries simpler formats until one works', async () => {
-    const refused = new HarnessError('service');
+    const refused = new HarnessError('refused');
     const wrong = new HarnessError('bad_answer');
     const { runner } = setup([refused, wrong, { word: 'ready' }], new HarnessError('service'));
     await runner.start({ runId, graph: 'probe', input: {} });

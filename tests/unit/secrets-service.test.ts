@@ -111,6 +111,16 @@ describe('SecretsService', () => {
     expect([second.openRouterKey, second.localServerKey]).toEqual([null, LOCAL]);
   });
 
+  it('keeps both keys when they are saved at the same time', async () => {
+    const first = await SecretsService.open(file, vault());
+    await Promise.all([
+      first.setOpenRouterKey(KEY, { remember: true }),
+      first.setLocalServerKey(LOCAL),
+    ]);
+    const second = await SecretsService.open(file, vault());
+    expect([second.openRouterKey, second.localServerKey]).toEqual([KEY, LOCAL]);
+  });
+
   it('keeps a local server key in memory when protection is weak', async () => {
     const weak = vault({ protection: () => Promise.resolve('weak') });
     const service = await SecretsService.open(file, weak);

@@ -29,9 +29,15 @@ interface Options {
 export class ModelService {
   constructor(private readonly options: Options) {}
 
+  /** The key for the local server in use, if it needs one. */
+  get localKey(): string | null {
+    const { address } = this.options.settings.get().local_server;
+    return keyFor(address, this.options.secrets.localServerKey);
+  }
+
   async overview(): Promise<ModelOverview> {
     const settings = this.options.settings.get();
-    const key = keyFor(settings.local_server.address, this.options.secrets.localServerKey);
+    const key = this.localKey;
     const connected = this.options.isConnected();
     const [cloud, local] = await Promise.all([
       settings.use_openrouter && connected

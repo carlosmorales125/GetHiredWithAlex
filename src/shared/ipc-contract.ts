@@ -70,6 +70,7 @@ export const ipcContract = {
   },
   /** Finds out what a local model can do. False when the test couldn't finish. */
   'models:test': { input: modelNameSchema, output: z.boolean() },
+  'models:cancelTest': { input: z.void(), output: z.void() },
   'models:suggestions': {
     input: z.void(),
     output: z.array(z.object({ model: z.string(), sizeBytes: z.number(), fits: z.boolean() })),

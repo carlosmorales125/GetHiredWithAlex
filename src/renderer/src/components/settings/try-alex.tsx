@@ -135,8 +135,10 @@ export function TryAlex() {
   const { t } = useTranslation('settings');
   const announce = useAnnounce();
   const heading = useRef<HTMLHeadingElement>(null);
-  const run = useRuns().data?.find(({ graph }) => graph === 'hello');
-  const status = run?.status;
+  const section = useRef<HTMLElement>(null);
+  const runs = useRuns().data;
+  const run = runs?.find(({ graph }) => graph === 'hello');
+  const status = runs && (run?.status ?? 'none');
   const previous = useRef(status);
 
   useEffect(() => {
@@ -144,8 +146,12 @@ export function TryAlex() {
     previous.current = status;
     // The first answer after opening the page isn't news.
     if (before === undefined || before === status) return;
-    // Each state has its own buttons, so the one that had focus is gone.
-    heading.current?.focus();
+    // Each state has its own buttons, so the one that had focus is gone. Someone who has moved on
+    // to another part of the page isn't pulled back.
+    const focused = document.activeElement;
+    if (!focused || focused === document.body || section.current?.contains(focused)) {
+      heading.current?.focus({ preventScroll: true });
+    }
     if (status === 'running') announce(t('try.working'));
     if (status === 'question') announce(t('try.question'));
     if (status === 'done') announce(t('try.done'));
@@ -154,7 +160,7 @@ export function TryAlex() {
   }, [status, run?.error, announce, t]);
 
   return (
-    <section aria-labelledby="try" className="mt-8">
+    <section ref={section} aria-labelledby="try" className="mt-8">
       <h3 id="try" ref={heading} tabIndex={-1} className="text-lg font-bold outline-none">
         {t('try.title')}
       </h3>

@@ -34,7 +34,8 @@ const PROBLEMS: readonly string[] = [
 const problemOf = (error: Error | null): Problem | null =>
   error && (PROBLEMS.includes(error.message) ? (error.message as Problem) : 'unknown');
 
-function PasteKey({ replace, remember }: { replace: boolean; remember: boolean }) {
+function PasteKey(props: { replace: boolean; remember: boolean; onSaved: () => void }) {
+  const { replace, remember, onSaved } = props;
   const { t } = useTranslation('settings');
   const announce = useAnnounce();
   const id = useId();
@@ -45,6 +46,7 @@ function PasteKey({ replace, remember }: { replace: boolean; remember: boolean }
     mutationFn: () => orThrow(window.api.openRouter.saveKey({ key, remember })),
     onSuccess: () => {
       setKey('');
+      onSaved();
       if (details.current) details.current.open = false;
       announce(t('openRouter.connectedAnnouncement'));
     },
@@ -192,6 +194,13 @@ export function OpenRouterSettings() {
     if (connected) refresh(false);
   }, [connected, refresh]);
 
+  /** What went wrong with the last key says nothing about a new one. */
+  const forgetProblems = () => {
+    connect.reset();
+    check.reset();
+    remove.reset();
+  };
+
   const active = connected ? check : connect;
   const problem = problemOf(active.error ?? remove.error);
 
@@ -280,7 +289,7 @@ export function OpenRouterSettings() {
         </div>
       )}
 
-      {status && <PasteKey replace={connected} remember={remember} />}
+      {status && <PasteKey replace={connected} remember={remember} onSaved={forgetProblems} />}
 
       {status && (
         <>

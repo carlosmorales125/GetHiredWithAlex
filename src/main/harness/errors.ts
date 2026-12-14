@@ -37,6 +37,7 @@ export function explain(error: unknown, options: { local: boolean }): HarnessErr
   if (status === 413 || /context (length|window|size)|too many tokens/i.test(message)) {
     return new HarnessError('prompt_too_long');
   }
-  if (status >= 400) return new HarnessError('service');
+  if (status >= 500) return new HarnessError('service');
+  if (status >= 400) return new HarnessError('refused');
   return new HarnessError(options.local ? 'local_offline' : 'offline');
 }

@@ -18,6 +18,15 @@ function serve(endpoint: Endpoint): void {
     secrets: () => memory.secrets,
     // Electron's fetch follows the system's proxy settings. Node's doesn't.
     fetch: (url, init) => net.fetch(url, init),
+    readPage: async (url, signal) => {
+      const stop = () => void main.call('page:cancel', {}).catch(() => {});
+      signal.addEventListener('abort', stop);
+      try {
+        return await main.call('page:read', { url }, { timeoutMs: 90_000 });
+      } finally {
+        signal.removeEventListener('abort', stop);
+      }
+    },
     emit: ({ type, payload }) => main.emit(type, payload),
   });
   const main = new RpcPeer(endpoint, {

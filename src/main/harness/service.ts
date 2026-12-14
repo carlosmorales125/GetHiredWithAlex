@@ -3,6 +3,7 @@ import type { Handlers } from '@shared/rpc';
 import { keyFor, type harnessMethods, type Secrets } from '@shared/worker-protocol';
 import { openCheckpoints } from './checkpointer';
 import { HarnessError } from './errors';
+import type { GraphContext } from './graphs/context';
 import { createModel, type Fetch } from './models';
 import { Runner } from './runner';
 
@@ -11,6 +12,7 @@ export function createHarness(options: {
   checkpointsFile: string;
   secrets: () => Secrets | null;
   fetch: Fetch;
+  readPage: GraphContext['readPage'];
   emit: (event: HarnessEvent) => void;
 }): { handlers: Handlers<typeof harnessMethods>; close: () => void } {
   let current: { runId: string; targets: Targets } | null = null;
@@ -18,6 +20,7 @@ export function createHarness(options: {
   const runner = new Runner({
     checkpoints,
     emit: options.emit,
+    readPage: options.readPage,
     modelFor: (task, structured) => {
       const target = current?.targets[task];
       if (!current || !target) throw new HarnessError('no_model');

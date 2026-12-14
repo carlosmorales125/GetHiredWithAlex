@@ -23,6 +23,7 @@ afterEach(async () => {
 async function sentKey(provider: ModelTarget['provider'], keyAddress: string) {
   events = [];
   const harness = createHarness({
+    readPage: () => Promise.reject(new Error('No page is needed here')),
     checkpointsFile: join(folder, `${randomUUID()}.db`),
     secrets: () => ({
       openRouterKey: 'cloud-secret',

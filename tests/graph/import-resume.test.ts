@@ -31,6 +31,7 @@ afterEach(() => {
 function setup(script: unknown[]) {
   const { model, requests } = fakeModel(script);
   const runner = new Runner({
+    readPage: () => Promise.reject(new Error('No page is needed here')),
     checkpoints,
     modelFor: () => model,
     emit: (event) => events.push(event),

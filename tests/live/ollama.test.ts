@@ -17,6 +17,7 @@ it.each([
   const folder = mkdtempSync(join(tmpdir(), 'alex live '));
   const events: HarnessEvent[] = [];
   const harness = createHarness({
+    readPage: () => Promise.reject(new Error('No page is needed here')),
     checkpointsFile: join(folder, 'checkpoints.db'),
     secrets: () => null,
     fetch: (url, init) => fetch(url, init),

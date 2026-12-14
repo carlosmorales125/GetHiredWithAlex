@@ -1,8 +1,10 @@
 import { Command, INTERRUPT, isInterrupted, START } from '@langchain/langgraph';
 import { graphContracts, type GraphName, type HarnessEvent } from '@shared/harness';
+import type { Page } from '@shared/job';
 import type { Checkpoints } from './checkpointer';
 import { HarnessError, isPassing } from './errors';
 import type { GraphContext } from './graphs/context';
+import { buildApplication } from './graphs/application';
 import { buildHello } from './graphs/hello';
 import { buildImportResume } from './graphs/import-resume';
 import { buildProbe } from './graphs/probe';
@@ -15,6 +17,7 @@ interface Run {
 interface Options {
   checkpoints: Checkpoints;
   modelFor: GraphContext['modelFor'];
+  readPage: GraphContext['readPage'];
   emit: (event: HarnessEvent) => void;
   retryDelayMs?: number;
 }
@@ -121,8 +124,12 @@ export class Runner {
         question = { value: step[INTERRUPT][0]?.value };
         continue;
       }
-      for (const finishedNode of Object.keys(step)) {
-        this.options.emit({ type: 'harness:progress', payload: { runId, finishedNode } });
+      for (const [finishedNode, update] of Object.entries(step)) {
+        const { page } = (update ?? {}) as { page?: Page };
+        this.options.emit({
+          type: 'harness:progress',
+          payload: { runId, finishedNode, ...(page ? { page } : {}) },
+        });
       }
     }
     signal.throwIfAborted();
@@ -137,6 +144,7 @@ export class Runner {
   private compile(name: GraphName) {
     const context: GraphContext = {
       modelFor: this.options.modelFor,
+      readPage: this.options.readPage,
       retry: {
         maxAttempts: 3,
         initialInterval: this.options.retryDelayMs ?? 4_000,
@@ -146,6 +154,8 @@ export class Runner {
     };
     const checkpointer = this.options.checkpoints.saver;
     switch (name) {
+      case 'application':
+        return buildApplication(context).compile({ checkpointer });
       case 'hello':
         return buildHello(context).compile({ checkpointer });
       case 'import_resume':

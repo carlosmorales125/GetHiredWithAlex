@@ -9,6 +9,8 @@ export function ConfirmButton(props: {
   children: ReactNode;
   /** `danger` when something is lost. */
   tone?: 'danger' | 'normal';
+  /** How the button looks. */
+  variant?: 'default' | 'outline';
   title: string;
   message: string;
   confirmLabel: string;
@@ -27,7 +29,7 @@ export function ConfirmButton(props: {
       <Button
         id={`${id}-open`}
         aria-labelledby={props.about && `${id}-open ${props.about}`}
-        variant="outline"
+        variant={props.variant ?? 'outline'}
         onClick={() => {
           props.onOpen?.();
           dialog.current?.showModal();

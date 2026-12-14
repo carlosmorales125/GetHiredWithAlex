@@ -1,0 +1,108 @@
+{
+  "title": "Jobs",
+  "lead": "Add the jobs you want to apply for. Alex reads each posting and lists what it asks for.",
+  "tabs": {
+    "label": "How to add jobs",
+    "links": "Links",
+    "text": "Paste a posting"
+  },
+  "add": {
+    "links": "Links to job postings, one on each line",
+    "linksHint": "Alex opens each page on your computer, without your sign-ins or cookies, and reads it.",
+    "linksButton": "Add jobs",
+    "tooMany": "That's {count} links. Add at most {max} at a time.",
+    "text": "Text of the job posting",
+    "textHint": "Copy everything from the job title to the end. Add one posting at a time.",
+    "textButton": "Add this job",
+    "added": "{count, plural, one {# job was added.} other {# jobs were added.}}",
+    "invalid": "{count, plural, one {This isn't a web address. Correct it and add it again.} other {These aren't web addresses. Correct them and add them again.}}",
+    "known": "{count, plural, one {This job is in your list already:} other {These jobs are in your list already:}}",
+    "knownText": "This posting is in your list already.",
+    "again": "Add anyway",
+    "error": "That couldn't be saved. Check that your disk isn't full and try again.",
+    "local": "Alex sorts the posting with {model}, on your computer.",
+    "remote": "Alex sorts the posting with {model}, which is not on your computer. Only the posting is sent, nothing about you.",
+    "noModel": "No AI model is set up yet. You can add jobs now and fill in the details yourself, or set up a model first.",
+    "setUp": "Set up a model"
+  },
+  "problem": {
+    "unreachable": "Alex couldn't open this page. Check the link and your internet connection, or paste the text of the posting.",
+    "not_found": "This page doesn't exist anymore, so the job may be filled. If you have the text of the posting, paste it.",
+    "blocked": "This site doesn't let Alex read the page. Open it in your browser, copy the posting and paste it here.",
+    "empty": "Alex found no job posting on this page. Open it in your browser, copy the posting and paste it here."
+  },
+  "list": {
+    "title": "Your jobs",
+    "empty": "No jobs yet.",
+    "untitled": "Pasted posting",
+    "at": "{company}, {location}",
+    "ready": "Ready",
+    "waiting": "Waiting for its turn",
+    "reading": "Alex is reading this posting",
+    "stopped": "Alex stopped before this job was finished.",
+    "same": "This looks like another job in your list.",
+    "view": "View and edit",
+    "open": "Open the page",
+    "paste": "Paste the text",
+    "stop": "Stop",
+    "again": "Try again",
+    "byHand": "Fill it in yourself",
+    "delete": "Delete",
+    "error": "That didn't work. Try again."
+  },
+  "paste": {
+    "title": "Paste the text of this posting",
+    "message": "Copy everything from the job title to the end.",
+    "label": "Text of the job posting",
+    "save": "Use this text",
+    "cancel": "Cancel"
+  },
+  "delete": {
+    "title": "Delete “{name}”?",
+    "message": "This deletes the job and everything Alex wrote down about it.",
+    "confirm": "Delete",
+    "cancel": "Keep it"
+  },
+  "news": {
+    "ready": "{name} is ready.",
+    "failed": "Alex couldn't read {name}.",
+    "deleted": "{name} was deleted."
+  },
+  "editor": {
+    "back": "All jobs",
+    "gone": "This job no longer exists.",
+    "original": "Text of the posting",
+    "language": "The posting is in {language}.",
+    "about": "About the job",
+    "asks": "What it asks for"
+  },
+  "field": {
+    "title": "Job title",
+    "company": "Company",
+    "location": "Location",
+    "employmentType": "Type of employment",
+    "keywords": "Important words (one per line)"
+  },
+  "points": {
+    "requirementsMust": {
+      "label": "You need",
+      "item": "Requirement {number}",
+      "add": "Add a requirement"
+    },
+    "requirementsNice": {
+      "label": "Nice to have",
+      "item": "Nice to have {number}",
+      "add": "Add something nice to have"
+    },
+    "responsibilities": {
+      "label": "What you would do",
+      "item": "Task {number}",
+      "add": "Add a task"
+    },
+    "questions": {
+      "label": "Questions in the posting",
+      "item": "Question {number}",
+      "add": "Add a question"
+    }
+  }
+}

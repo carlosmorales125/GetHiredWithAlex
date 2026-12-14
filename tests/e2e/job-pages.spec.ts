@@ -18,7 +18,7 @@ const here = { ALEX_PRIVATE_PAGES: '1' };
 
 test('reads job pages of every kind, and explains the ones it cannot read', async ({ launch }) => {
   const alex = await launch(here);
-  for (const path of ['/plain', '/data', '/script', '/moved', '/moved-by-script']) {
+  for (const path of ['/plain', '/data', '/script', '/fetched', '/moved', '/moved-by-script']) {
     const result = await read(alex, site.url + path);
     expect(result, path).toMatchObject({ ok: true });
     expect(result.ok && result.page.text, path).toContain('- Active RN license');

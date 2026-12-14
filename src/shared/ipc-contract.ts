@@ -148,6 +148,8 @@ export const ipcContract = {
   'jobs:save': { input: z.strictObject({ id: jobIdSchema, job: jobSchema }), output: z.void() },
   'jobs:readAgain': { input: jobIdSchema, output: z.void() },
   'jobs:fillInByHand': { input: jobIdSchema, output: z.void() },
+  /** In the user's browser. */
+  'jobs:openPage': { input: jobIdSchema, output: z.void() },
   'jobs:remove': { input: jobIdSchema, output: z.void() },
   'harness:runs': { input: z.void(), output: z.array(runViewSchema) },
   /** "Try Alex". False while Alex is busy with something else. */

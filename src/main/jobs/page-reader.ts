@@ -11,6 +11,7 @@ import { isPrivateAddress } from './private-address';
 const LOAD_MS = 30_000;
 const SETTLE_MS = 10_000;
 const POLL_MS = 400;
+const QUIET_MS = 1_500;
 /** Any number but 0 and 999, which the page and Electron use. */
 const OWN_WORLD = 1_001;
 const NEEDED = new Set(['mainFrame', 'subFrame', 'script', 'stylesheet', 'xhr']);
@@ -30,6 +31,9 @@ const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 export class PageReader {
   private session: Session | null = null;
   private guard: Promise<GuardProxy> | null = null;
+  /** Requests of the page that haven't ended, and when the last one did. */
+  private readonly loading = new Set<number>();
+  private loadedAt = 0;
   private stop = () => {};
 
   constructor(private readonly options: Options) {}
@@ -78,6 +82,7 @@ export class PageReader {
   private async openPage(url: string, signal: AbortSignal): Promise<PageResult> {
     const pages = this.prepareSession();
     await this.chooseRoute(pages, url);
+    this.loading.clear();
     const window = new BrowserWindow({
       show: false,
       width: 1280,
@@ -133,10 +138,14 @@ export class PageReader {
     }
   }
 
-  /** Many sites put the posting on the page with a script. Waits until the text stops growing. */
+  /**
+   * Many sites put the posting on the page with a script. Waits until there is enough text and it
+   * stops growing, or until nothing more is coming.
+   */
   private async settle(contents: WebContents): Promise<void> {
     const end = Date.now() + SETTLE_MS;
     let before = -1;
+    let changedAt = Date.now();
     while (Date.now() < end && !contents.isDestroyed()) {
       const length = (await Promise.race([
         contents
@@ -147,7 +156,10 @@ export class PageReader {
           .catch(() => -1),
         wait(POLL_MS * 5).then(() => -1),
       ])) as number;
-      if (length === before && length >= MIN_JOB_TEXT) return;
+      if (length !== before) changedAt = Date.now();
+      else if (length >= MIN_JOB_TEXT) return;
+      const quietSince = this.loading.size > 0 ? Infinity : Math.max(this.loadedAt, changedAt);
+      if (Date.now() - quietSince > QUIET_MS) return;
       before = length;
       await wait(POLL_MS);
     }
@@ -174,8 +186,16 @@ export class PageReader {
       if (!/^https?:$/.test(protocol) || !NEEDED.has(details.resourceType)) {
         return done({ cancel: true });
       }
-      done({ cancel: this.isRefused(hostname) });
+      const cancel = this.isRefused(hostname);
+      if (!cancel) this.loading.add(details.id);
+      done({ cancel });
     });
+    const ended = ({ id }: { id: number }) => {
+      this.loading.delete(id);
+      this.loadedAt = Date.now();
+    };
+    pages.webRequest.onCompleted(ended);
+    pages.webRequest.onErrorOccurred(ended);
     this.session = pages;
     return pages;
   }

@@ -87,6 +87,7 @@ const api = {
     save: (input: IpcInput<'jobs:save'>) => invoke('jobs:save', input),
     readAgain: (id: string) => invoke('jobs:readAgain', id),
     fillInByHand: (id: string) => invoke('jobs:fillInByHand', id),
+    openPage: (id: string) => invoke('jobs:openPage', id),
     remove: (id: string) => invoke('jobs:remove', id),
     onChanged: subscribe('jobs:changed'),
   },

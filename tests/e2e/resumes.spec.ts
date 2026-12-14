@@ -221,7 +221,7 @@ for (const direction of ['ltr', 'rtl'] as const) {
     });
     server.state.answers = [nurse];
     await useLocalModel(page);
-    await page.locator('nav button').nth(1).click();
+    await page.locator('nav button').nth(2).click();
     await choose(page, 'nurse.pdf');
     const edit = page.locator('main li button').first();
     await expect(page.locator('main li .text-success')).toBeVisible();

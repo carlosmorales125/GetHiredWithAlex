@@ -109,6 +109,10 @@ export function registerHandlers(
   handle('jobs:save', ({ id, job }) => jobs.save(id, job));
   handle('jobs:readAgain', (id) => jobs.readAgain(id));
   handle('jobs:fillInByHand', (id) => jobs.fillInByHand(id));
+  handle('jobs:openPage', async (id) => {
+    const url = jobs.get(id)?.url;
+    if (url) await system.openExternal(url);
+  });
   handle('jobs:remove', (id) => jobs.remove(id));
   handle('resumes:list', () => resumes.list());
   handle('resumes:get', (id) => resumes.get(id));

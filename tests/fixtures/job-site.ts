@@ -34,6 +34,14 @@ export async function startJobSite() {
           `<script>setTimeout(() => { document.getElementById('app').innerHTML = ${JSON.stringify(posting)}; }, 900)</script>`,
         ),
       ),
+    '/fetched': (r) =>
+      r.end(
+        html(
+          '<div id="app">Loading</div>',
+          `<script>fetch('/part').then((r) => r.text()).then((t) => { document.getElementById('app').innerHTML = t; })</script>`,
+        ),
+      ),
+    '/part': (r) => void setTimeout(() => r.end(posting), 3_500),
     '/moved': (r) => r.writeHead(302, { location: '/plain' }).end(),
     '/moved-by-script': (r) => r.end(html('<script>location.href = "/plain"</script>')),
     '/gone': (r) => r.writeHead(404).end(html('Not here')),

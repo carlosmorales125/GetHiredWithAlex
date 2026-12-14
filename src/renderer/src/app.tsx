@@ -1,8 +1,10 @@
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { JobNews } from '@/components/jobs/news';
 import { ResumeNews } from '@/components/resumes/news';
 import { RestartNotice } from '@/components/restart-notice';
 import {
+  useJobUpdates,
   useModelUpdates,
   useOpenRouterUpdates,
   useResumeUpdates,
@@ -14,11 +16,12 @@ import { NavigateContext, type Place, type ScreenName } from '@/lib/navigation';
 import { cn } from '@/lib/utils';
 import { About } from '@/routes/about';
 import { Home } from '@/routes/home';
+import { Jobs } from '@/routes/jobs';
 import { Onboarding } from '@/routes/onboarding';
 import { Resumes } from '@/routes/resumes';
 import { Settings } from '@/routes/settings';
 
-const SCREENS = { home: Home, resumes: Resumes, settings: Settings, about: About };
+const SCREENS = { home: Home, jobs: Jobs, resumes: Resumes, settings: Settings, about: About };
 
 export function App() {
   const { t } = useTranslation();
@@ -31,6 +34,7 @@ export function App() {
   useModelUpdates();
   useRunUpdates();
   useResumeUpdates();
+  useJobUpdates();
 
   const navigate = useCallback((next: Place) => setPlace({ ...next, navigated: true }), []);
 
@@ -40,6 +44,7 @@ export function App() {
   const Current = SCREENS[place.screen];
   const links: [ScreenName, string][] = [
     ['home', t('nav.home')],
+    ['jobs', t('nav.jobs')],
     ['resumes', t('nav.resumes')],
     ['settings', t('nav.settings')],
     ['about', t('nav.about')],
@@ -86,15 +91,17 @@ export function App() {
         </header>
         <main id="content" tabIndex={-1} className="flex flex-col gap-4 pb-10 outline-none">
           <ResumeNews />
+          <JobNews />
           <RestartNotice />
           {inSetup ? (
             <Onboarding step={onboarding} onDone={() => navigate({ screen: 'resumes' })} />
           ) : (
             <NavigateContext value={navigate}>
               <Current
-                key={`${place.screen} ${place.resume ?? ''}`}
+                key={`${place.screen} ${place.resume ?? place.job ?? ''}`}
                 takeFocus={place.navigated}
                 resume={place.resume}
+                job={place.job}
               />
             </NavigateContext>
           )}

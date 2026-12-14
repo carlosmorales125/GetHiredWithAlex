@@ -3,5 +3,12 @@ import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
   resolve: { alias: { '@shared': resolve('src/shared'), '@': resolve('src/renderer/src') } },
-  test: { include: ['tests/{unit,graph}/**/*.test.ts'], environment: 'node' },
+  test: {
+    include: [
+      'tests/{unit,graph}/**/*.test.ts',
+      // Real models. Slow, so only on request.
+      ...(process.env.RUN_LIVE_TESTS === '1' ? ['tests/live/**/*.test.ts'] : []),
+    ],
+    environment: 'node',
+  },
 });

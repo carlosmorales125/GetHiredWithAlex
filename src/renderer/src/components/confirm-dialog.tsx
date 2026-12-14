@@ -26,7 +26,7 @@ export function ConfirmButton(props: {
         ref={dialog}
         aria-labelledby={`${id}-title`}
         aria-describedby={`${id}-message`}
-        className="m-auto max-w-lg border border-input bg-card p-6 text-foreground backdrop:bg-foreground/40 sm:p-8"
+        className="m-auto max-w-lg border border-input bg-card p-6 text-foreground backdrop:bg-background/80 sm:p-8"
       >
         <h2 id={`${id}-title`} className="text-xl font-bold">
           {props.title}

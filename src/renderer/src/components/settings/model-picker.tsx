@@ -71,7 +71,7 @@ export function ModelPicker(props: {
         ref={dialog}
         aria-labelledby={`${id}-title`}
         onClose={() => setOpen(false)}
-        className="m-auto max-h-[90dvh] w-[min(42rem,92vw)] overflow-y-auto border border-input bg-card p-6 text-foreground backdrop:bg-foreground/40 sm:p-8"
+        className="m-auto max-h-[90dvh] w-[min(42rem,92vw)] overflow-y-auto border border-input bg-card p-6 text-foreground backdrop:bg-background/80 sm:p-8"
       >
         {open && (
           <form

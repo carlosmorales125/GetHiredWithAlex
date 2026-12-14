@@ -79,7 +79,6 @@ export function Select(props: {
   label: string;
   value: string;
   options: readonly { value: string; label: string; lang?: string }[];
-  hint?: string;
   onChange: (value: string) => void;
 }) {
   const id = useId();
@@ -91,7 +90,6 @@ export function Select(props: {
       <select
         id={id}
         value={props.value}
-        aria-describedby={props.hint ? `${id}-hint` : undefined}
         onChange={(event) => props.onChange(event.target.value)}
         className={`mt-1 ${fieldClass}`}
       >
@@ -101,11 +99,6 @@ export function Select(props: {
           </option>
         ))}
       </select>
-      {props.hint && (
-        <p id={`${id}-hint`} className="mt-1 text-muted-foreground">
-          {props.hint}
-        </p>
-      )}
     </div>
   );
 }

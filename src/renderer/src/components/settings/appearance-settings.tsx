@@ -145,7 +145,6 @@ export function LanguageSettings() {
       />
       <Select
         label={t('language.document')}
-        hint={t('language.documentHint')}
         value={settings.document_language ?? ''}
         options={[{ value: '', label: t('language.posting') }, ...LANGUAGES.map(toOption)]}
         onChange={(value) => save.mutate({ document_language: read(value) })}

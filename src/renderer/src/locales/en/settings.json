@@ -230,7 +230,6 @@
     "interface": "Language of the app",
     "system": "Same as this computer",
     "document": "Language of your documents",
-    "posting": "Same as the job posting",
-    "documentHint": "You can change this for each application."
+    "posting": "Same as the job posting"
   }
 }

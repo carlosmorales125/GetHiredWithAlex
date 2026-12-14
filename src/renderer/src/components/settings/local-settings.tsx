@@ -159,12 +159,12 @@ function InstalledModels({ models }: { models: ModelInfo[] }) {
                 <p className="break-words" dir="auto">
                   {model.name}
                 </p>
-                <p className="text-muted-foreground">
-                  {format.list([
-                    ...(model.sizeBytes ? [format.gigabytes(model.sizeBytes)] : []),
-                    ...problems.map((problem) => t(`models.problem.${problem}`, { words: '' })),
-                  ])}
-                </p>
+                {model.sizeBytes !== null && (
+                  <p className="text-muted-foreground">{format.gigabytes(model.sizeBytes)}</p>
+                )}
+                {problems.map((problem) => (
+                  <p key={problem}>{t(`models.problem.${problem}`, { words: '' })}</p>
+                ))}
               </div>
               {problems.includes('untested') && (
                 <Button

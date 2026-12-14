@@ -10,15 +10,21 @@ export interface Vault {
   decrypt(data: Buffer): Promise<{ text: string; outdated: boolean }>;
 }
 
-const contentsSchema = z.object({ openRouterKey: z.string().min(1) });
+const contentsSchema = z.object({
+  openRouterKey: z.string().min(1).optional(),
+  localServerKey: z.string().min(1).optional(),
+});
+type Contents = z.infer<typeof contentsSchema>;
+type SecretName = keyof Contents;
 
 /**
  * The only place secrets are kept. They are encrypted on disk, and never logged or sent to the
  * interface.
  */
 export class SecretsService {
-  private key: string | null = null;
-  private onDisk = false;
+  /** Everything in use now. `stored` is the part that is also on disk. */
+  private current: Contents = {};
+  private stored: Contents = {};
 
   private constructor(
     private readonly file: string,
@@ -27,22 +33,23 @@ export class SecretsService {
   ) {}
 
   static async open(file: string, vault: Vault): Promise<SecretsService> {
-    const service = new SecretsService(
-      file,
-      vault,
-      await vault.protection().catch(() => 'none' as const),
-    );
+    const protection = await vault.protection().catch(() => 'none' as const);
+    const service = new SecretsService(file, vault, protection);
     await service.load();
     return service;
   }
 
   get openRouterKey(): string | null {
-    return this.key;
+    return this.current.openRouterKey ?? null;
   }
 
-  /** False when the key lives in memory only. */
+  get localServerKey(): string | null {
+    return this.current.localServerKey ?? null;
+  }
+
+  /** False when the OpenRouter key lives in memory only. */
   get saved(): boolean {
-    return this.onDisk;
+    return this.stored.openRouterKey !== undefined;
   }
 
   /** `session` means the key is forgotten when the app closes. */
@@ -50,19 +57,26 @@ export class SecretsService {
     key: string,
     options: { remember: boolean },
   ): Promise<'saved' | 'session'> {
-    if (options.remember && this.protection !== 'none') {
-      await this.save(key);
-    } else {
-      // An older key must not come back on the next launch.
-      await this.deleteFile();
-    }
-    this.key = key;
-    return this.onDisk ? 'saved' : 'session';
+    await this.set('openRouterKey', key, options.remember && this.protection !== 'none');
+    return this.saved ? 'saved' : 'session';
   }
 
   async removeOpenRouterKey(): Promise<void> {
-    await this.deleteFile();
-    this.key = null;
+    await this.set('openRouterKey', null, false);
+  }
+
+  /** Saved only where the system can protect it well. */
+  async setLocalServerKey(key: string | null): Promise<void> {
+    await this.set('localServerKey', key, this.protection === 'strong');
+  }
+
+  private async set(name: SecretName, value: string | null, save: boolean): Promise<void> {
+    const others = { ...this.stored };
+    delete others[name];
+    // An older key must not come back on the next launch, so it goes even when the new one isn't saved.
+    await this.write(value !== null && save ? { ...others, [name]: value } : others);
+    if (value === null) delete this.current[name];
+    else this.current[name] = value;
   }
 
   private async load(): Promise<void> {
@@ -70,25 +84,24 @@ export class SecretsService {
     if (!data) return;
     try {
       const { text, outdated } = await this.vault.decrypt(data);
-      this.key = contentsSchema.parse(JSON.parse(text)).openRouterKey;
-      this.onDisk = true;
-      if (outdated) await this.save(this.key);
+      this.stored = contentsSchema.parse(JSON.parse(text));
+      this.current = { ...this.stored };
+      if (outdated) await this.write(this.stored);
     } catch {
       // The keychain may only be locked, so the file stays. The user can connect again.
     }
   }
 
-  private async save(key: string): Promise<void> {
-    const data = await this.vault.encrypt(JSON.stringify({ openRouterKey: key }));
-    // Written next to the real file first, so a crash can't leave half a file.
-    const draft = `${this.file}.new`;
-    await writeFile(draft, data, { mode: 0o600 });
-    await rename(draft, this.file);
-    this.onDisk = true;
-  }
-
-  private async deleteFile(): Promise<void> {
-    await rm(this.file, { force: true });
-    this.onDisk = false;
+  private async write(contents: Contents): Promise<void> {
+    if (Object.keys(contents).length === 0) {
+      await rm(this.file, { force: true });
+    } else {
+      const data = await this.vault.encrypt(JSON.stringify(contents));
+      // Written next to the real file first, so a crash can't leave half a file.
+      const draft = `${this.file}.new`;
+      await writeFile(draft, data, { mode: 0o600 });
+      await rename(draft, this.file);
+    }
+    this.stored = contents;
   }
 }

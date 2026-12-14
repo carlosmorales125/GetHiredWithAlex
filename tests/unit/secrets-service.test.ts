@@ -85,4 +85,36 @@ describe('SecretsService', () => {
     expect((await SecretsService.open(file, rotated)).openRouterKey).toBe(KEY);
     expect(encrypted).toBe(1);
   });
+
+  it('keeps a local server key next to the OpenRouter key, and removes each on its own', async () => {
+    const first = await SecretsService.open(file, vault());
+    await first.setOpenRouterKey(KEY, { remember: true });
+    await first.setLocalServerKey('local-secret');
+    expect(readFileSync(file).includes('local-secret')).toBe(false);
+
+    const second = await SecretsService.open(file, vault());
+    expect([second.openRouterKey, second.localServerKey]).toEqual([KEY, 'local-secret']);
+    await second.removeOpenRouterKey();
+
+    const third = await SecretsService.open(file, vault());
+    expect([third.openRouterKey, third.localServerKey]).toEqual([null, 'local-secret']);
+    await third.setLocalServerKey(null);
+    expect(existsSync(file)).toBe(false);
+  });
+
+  it('does not save a session-only key when another key is saved', async () => {
+    const first = await SecretsService.open(file, vault());
+    await first.setOpenRouterKey(KEY, { remember: false });
+    await first.setLocalServerKey('local-secret');
+    const second = await SecretsService.open(file, vault());
+    expect([second.openRouterKey, second.localServerKey]).toEqual([null, 'local-secret']);
+  });
+
+  it('keeps a local server key in memory when protection is weak', async () => {
+    const weak = vault({ protection: () => Promise.resolve('weak') });
+    const service = await SecretsService.open(file, weak);
+    await service.setLocalServerKey('local-secret');
+    expect(service.localServerKey).toBe('local-secret');
+    expect(existsSync(file)).toBe(false);
+  });
 });

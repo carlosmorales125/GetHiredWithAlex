@@ -1,7 +1,16 @@
 import { z } from 'zod';
 import { LANGUAGE_CODES } from './languages';
+import { DEFAULT_ADDRESSES, localServerSchema } from './local-server';
+import { modelRefSchema } from './models';
 
 export const FONT_SCALE = { min: 100, max: 200, step: 10 } as const;
+
+/** Tokens. Each task starts at the least it needs. */
+export const CONTEXT_SIZES = {
+  resume: [16_384, 32_768, 65_536, 131_072],
+  cover_letter: [16_384, 32_768, 65_536, 131_072],
+  apply: [32_768, 65_536, 131_072],
+} as const;
 
 /** Every setting, with the rule its value must follow. Later milestones add keys here. */
 export const settingsSchema = z.strictObject({
@@ -14,6 +23,22 @@ export const settingsSchema = z.strictObject({
   font_family: z.enum(['hyperlegible', 'system']),
   line_spacing: z.enum(['normal', 'relaxed', 'loose']),
   reduce_motion: z.boolean(),
+  /** `null` writes in the language of the job posting. */
+  document_language: z.enum(LANGUAGE_CODES).nullable(),
+  use_openrouter: z.boolean(),
+  use_local: z.boolean(),
+  local_server: localServerSchema,
+  /** How many tokens Ollama should hold for each task. More needs more memory. */
+  local_context: z.strictObject({
+    resume: z.literal(CONTEXT_SIZES.resume),
+    cover_letter: z.literal(CONTEXT_SIZES.cover_letter),
+    apply: z.literal(CONTEXT_SIZES.apply),
+  }),
+  /** `null` lets Alex choose a free model. */
+  model_resume: modelRefSchema.nullable(),
+  model_cover_letter: modelRefSchema.nullable(),
+  model_apply: modelRefSchema.nullable(),
+  browser_agent: z.enum(['ask', 'always', 'off']),
 });
 
 export type Settings = z.infer<typeof settingsSchema>;
@@ -29,6 +54,15 @@ export const DEFAULT_SETTINGS: Settings = {
   font_family: 'hyperlegible',
   line_spacing: 'normal',
   reduce_motion: false,
+  document_language: null,
+  use_openrouter: true,
+  use_local: false,
+  local_server: { kind: 'ollama', address: DEFAULT_ADDRESSES.ollama },
+  local_context: { resume: 16_384, cover_letter: 16_384, apply: 32_768 },
+  model_resume: null,
+  model_cover_letter: null,
+  model_apply: null,
+  browser_agent: 'ask',
 };
 
 export function stepFontScale(current: number, direction: 1 | -1): number {

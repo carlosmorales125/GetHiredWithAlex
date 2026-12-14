@@ -13,8 +13,23 @@ describe('settings', () => {
     { ui_language: 'tlh' },
     { theme: 'sepia' },
     { unknown_key: 1 },
+    { model_resume: 'a/b' },
+    { model_resume: { provider: 'other', model: 'x' } },
+    { browser_agent: 'sometimes' },
+    { local_server: { kind: 'custom', address: 'file:///etc' } },
   ])('rejects %j', (patch) => {
     expect(settingsPatchSchema.safeParse(patch).success).toBe(false);
+  });
+
+  it('lets Alex choose models, and leaves local models off until the user turns them on', () => {
+    expect(DEFAULT_SETTINGS).toMatchObject({
+      model_resume: null,
+      model_cover_letter: null,
+      model_apply: null,
+      use_openrouter: true,
+      use_local: false,
+      browser_agent: 'ask',
+    });
   });
 
   it('steps the font scale by 10 and stops at the limits', () => {

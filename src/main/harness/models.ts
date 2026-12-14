@@ -12,7 +12,7 @@ import { z } from 'zod';
 import type { ModelTarget, Usage } from '@shared/harness';
 import type { Task } from '@shared/models';
 import { explain, HarnessError } from './errors';
-import { describeFormat, parseAnswer } from './structured';
+import { describeFormat, parseAnswer, toJsonSchema } from './structured';
 import probeTools from './prompts/probe-tools.v1.md?raw';
 import repair from './prompts/repair.md?raw';
 import { estimateTokens } from './tokens';
@@ -31,6 +31,10 @@ export interface Request<T> {
   input: Record<string, unknown>;
   schema: z.ZodType<T>;
   signal: AbortSignal;
+  /** Room to leave for the answer. For when it is long. */
+  answerTokens?: number;
+  /** 0 for copying and checking. Only local models get it: some companies refuse the setting. */
+  temperature?: number;
 }
 
 /** What graph nodes see. They never learn which provider answers. */
@@ -52,8 +56,10 @@ export interface ModelOptions {
 
 /** Local models may need minutes to load and to read a long prompt. */
 const SILENCE_MS = { cloud: 2 * 60_000, local: 10 * 60_000 };
-/** Left free for the answer. */
+/** Left free for the answer, unless the request says otherwise. */
 const ANSWER_TOKENS = 1_000;
+/** A local model is stopped after this many times the expected answer. Small ones can loop. */
+const RUNAWAY = 4;
 const keyReplySchema = z.object({
   data: z.object({ free_model_daily_requests: z.object({ remaining: z.number() }) }),
 });
@@ -92,10 +98,16 @@ function fetchOnlyFrom(base: string, fetch: Fetch, signal: AbortSignal): typeof 
   };
 }
 
-function createChat(options: ModelOptions, signal: AbortSignal, format?: z.ZodType): BaseChatModel {
+function createChat(
+  options: ModelOptions,
+  signal: AbortSignal,
+  request: { schema?: z.ZodType; answerTokens?: number; temperature?: number } = {},
+): BaseChatModel {
+  const { schema: format, answerTokens = ANSWER_TOKENS, temperature } = request;
+  const limit = answerTokens * RUNAWAY;
   const { target, key } = options;
   const fetch = fetchOnlyFrom(target.baseUrl, options.fetch, signal);
-  const jsonSchema = format && z.toJSONSchema(format);
+  const jsonSchema = format && toJsonSchema(format);
 
   if (target.provider === 'ollama') {
     return new ChatOllama({
@@ -105,6 +117,10 @@ function createChat(options: ModelOptions, signal: AbortSignal, format?: z.ZodTy
       maxRetries: 0,
       // Stays in memory between the steps of a run.
       keepAlive: '10m',
+      // Thinking made a small copying task take 28 seconds instead of 0.3, with the same answer.
+      think: false,
+      numPredict: limit,
+      ...(temperature === undefined ? {} : { temperature }),
       ...(key ? { headers: { authorization: `Bearer ${key}` } } : {}),
       ...(target.contextLength ? { numCtx: target.contextLength } : {}),
       ...(jsonSchema ? { format: target.structured === 'schema' ? jsonSchema : 'json' } : {}),
@@ -125,6 +141,8 @@ function createChat(options: ModelOptions, signal: AbortSignal, format?: z.ZodTy
     // The client insists on a key, even for servers that don't use one.
     apiKey: key ?? 'none',
     maxRetries: 0,
+    ...(openRouter ? {} : { maxTokens: limit }),
+    ...(openRouter || temperature === undefined ? {} : { temperature }),
     configuration: {
       baseURL: target.baseUrl,
       fetch,
@@ -215,7 +233,8 @@ export function createModel(options: ModelOptions): Model {
   }
 
   return {
-    async ask({ prompt, input, schema, signal }) {
+    async ask({ prompt, input, signal, ...request }) {
+      const { schema, answerTokens = ANSWER_TOKENS } = request;
       const messages: BaseMessage[] = [
         new SystemMessage(`${prompt.text}\n\n${describeFormat(schema)}`),
         new HumanMessage(JSON.stringify(input)),
@@ -223,16 +242,21 @@ export function createModel(options: ModelOptions): Model {
       for (let attempt = 1; ; attempt++) {
         // Ollama silently cuts off a prompt that is too long, which would drop the instructions.
         const size = estimateTokens(messages.map((message) => message.text).join('\n'));
-        if (target.contextLength && size + ANSWER_TOKENS > target.contextLength) {
+        if (target.contextLength && size + answerTokens > target.contextLength) {
           throw new HarnessError('prompt_too_long');
         }
         const { text } = await send({ version: prompt.version, messages, signal }, (stop) =>
-          createChat(options, stop, schema),
+          createChat(options, stop, request),
         );
         const parsed = parseAnswer(text, schema);
         if (parsed.ok) return parsed.value;
         if (attempt === 2) throw new HarnessError('bad_answer');
-        messages.push(new AIMessage(text), new HumanMessage(`${parsed.problem}\n${repair.trim()}`));
+        // An answer without an end would leave no room for a better one.
+        const start = text.slice(0, answerTokens * 4);
+        messages.push(
+          new AIMessage(start),
+          new HumanMessage(`${parsed.problem}\n${repair.trim()}`),
+        );
       }
     },
 

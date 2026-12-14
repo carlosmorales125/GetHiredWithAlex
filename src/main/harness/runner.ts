@@ -4,6 +4,7 @@ import type { Checkpoints } from './checkpointer';
 import { HarnessError, isPassing } from './errors';
 import type { GraphContext } from './graphs/context';
 import { buildHello } from './graphs/hello';
+import { buildImportResume } from './graphs/import-resume';
 import { buildProbe } from './graphs/probe';
 
 interface Run {
@@ -147,6 +148,8 @@ export class Runner {
     switch (name) {
       case 'hello':
         return buildHello(context).compile({ checkpointer });
+      case 'import_resume':
+        return buildImportResume(context).compile({ checkpointer });
       case 'probe':
         return buildProbe(context).compile({ checkpointer });
     }

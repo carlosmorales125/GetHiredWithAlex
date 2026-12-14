@@ -114,6 +114,10 @@ describe.each(['openrouter', 'ollama', 'openai_compatible'] as const)('%s', (pro
 });
 
 describe('requests', () => {
+  it('asks Ollama not to think out loud, which takes minutes on a home computer', async () => {
+    await ask(target('ollama'));
+    expect(stub.chats[0]!.body.think).toBe(false);
+  });
   it.each([
     ['ollama', 'https://ai.example.com', '/api/chat'],
     ['ollama', 'http://studio.local', '/api/chat'],
@@ -147,6 +151,27 @@ describe('requests', () => {
       options: { num_ctx: 16_384 },
       format: { type: 'object', required: ['sentence'] },
     });
+  });
+  it('limits how much a local model writes, because small ones can go on forever', async () => {
+    const run = (provider: 'ollama' | 'openai_compatible' | 'openrouter') =>
+      model(target(provider)).ask({
+        ...{ prompt, input: {}, schema, signal: new AbortController().signal },
+        answerTokens: 500,
+        temperature: 0,
+      });
+    await run('ollama');
+    await run('openai_compatible');
+    await run('openrouter');
+    expect(stub.chats[0]!.body.options).toMatchObject({ num_predict: 2_000, temperature: 0 });
+    expect(stub.chats[1]!.body).toMatchObject({ max_tokens: 2_000, temperature: 0 });
+    // Hidden reasoning counts too, and not every company takes these settings.
+    expect(stub.chats[2]!.body).not.toHaveProperty('max_tokens');
+    expect(stub.chats[2]!.body).not.toHaveProperty('temperature');
+  });
+  it("doesn't send a runaway answer back in full", async () => {
+    stub.state.answers = ['x '.repeat(20_000), '{"sentence":"Hi."}'];
+    await ask(target('ollama'));
+    expect(JSON.stringify(stub.chats[1]!.body).length).toBeLessThan(8_000);
   });
   it('falls back to JSON mode, or to the prompt alone', async () => {
     await ask(target('openrouter', { structured: 'json' }));

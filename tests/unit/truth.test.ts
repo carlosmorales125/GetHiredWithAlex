@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { resumeSectionsSchema } from '@shared/resume';
-import { findUnsupported } from '../../src/main/harness/guards/truth';
+import { findMissing, findUnsupported, tidy } from '../../src/main/harness/guards/truth';
 
 const source = `Charge Nurse, Emergency Department\tJune 2020 – Present
 Peachtree Valley Medical Center, Atlanta, GA
@@ -42,5 +42,73 @@ describe('findUnsupported', () => {
       work: [{ company: '株式会社青空', position: '部長' }],
     });
     expect(findUnsupported(resume, '2019年 株式会社青空 営業')).toEqual(['部長']);
+  });
+});
+
+describe('findMissing', () => {
+  const text = `{{name}}
+EXPERIENCE
+Charge Nurse\tJune 2020 – Present
+- Trained 25 new nurses in sepsis screening.
+Staff Nurse, Riverbend Community Hospital, 2016 - 2020
+REFERENCES
+Carmen Ruiz, head nurse, {{phone_2}}`;
+  const complete = {
+    work: [
+      {
+        company: '',
+        position: 'Charge Nurse',
+        start: 'June 2020',
+        end: 'Present',
+        highlights: ['Trained 25 new nurses in sepsis screening.'],
+      },
+      {
+        company: 'Riverbend Community Hospital',
+        position: 'Staff Nurse',
+        start: '2016',
+        end: '2020',
+      },
+    ],
+  };
+  it('finds nothing when all lines are there, apart from headings and contact details', () => {
+    expect(findMissing(resumeSectionsSchema.parse(complete), text)).toEqual([]);
+  });
+  it('finds a job that was left out', () => {
+    const short = resumeSectionsSchema.parse({ work: complete.work.slice(0, 1) });
+    expect(findMissing(short, text)).toEqual([
+      'Staff Nurse, Riverbend Community Hospital, 2016 - 2020',
+    ]);
+  });
+  it('finds a bullet point that was left out', () => {
+    const [first, second] = complete.work;
+    const short = resumeSectionsSchema.parse({ work: [{ ...first, highlights: [] }, second] });
+    expect(findMissing(short, text)).toEqual(['- Trained 25 new nurses in sepsis screening.']);
+  });
+  it('works for writing without spaces', () => {
+    const resume = resumeSectionsSchema.parse({
+      work: [{ company: '株式会社青空', start: '2019年' }],
+    });
+    const japanese = '2019年\t株式会社青空\n2015年\t東京電機株式会社 営業部長';
+    expect(findMissing(resume, japanese)).toEqual(['2015年\t東京電機株式会社 営業部長']);
+  });
+});
+
+describe('tidy', () => {
+  it('removes repeats, references and empty entries, and nothing else', () => {
+    const resume = resumeSectionsSchema.parse({
+      work: [{ company: 'Riverbend', position: 'Nurse', highlights: ['', 'Taught'] }, {}],
+      skills: [{ name: 'Tools', keywords: [] }, { keywords: ['Epic'] }],
+      other: [
+        { title: 'EXPERIENCE', items: ['Nurse, Riverbend'] },
+        { title: 'References', items: ['Carmen Ruiz, {{email_2}}'] },
+        { title: 'Volunteering', items: ['Chess club', 'Nurse, Riverbend'] },
+      ],
+    });
+    expect(tidy(resume)).toEqual({
+      ...resume,
+      work: [{ ...resume.work[0], highlights: ['Taught'] }],
+      skills: [{ name: '', keywords: ['Epic'] }],
+      other: [{ title: 'Volunteering', items: ['Chess club'] }],
+    });
   });
 });

@@ -46,15 +46,15 @@ export function removeForbidden(text: string): string {
   return text
     .split('\n')
     .flatMap((line) => {
-      if (valueFollows) {
-        valueFollows = false;
-        return [];
-      }
       const segments = line.split(SEPARATOR);
       const kept = segments.filter((segment) => {
+        if (valueFollows && segment) {
+          valueFollows = false;
+          return false;
+        }
         const label = FORBIDDEN_LABEL.exec(segment);
-        // "Date of birth:" alone has its value on the next line.
-        if (label?.[1] === '' && segments.length === 1) valueFollows = true;
+        // "Date of birth:" alone has its value next to it, or on the next line.
+        if (label?.[1] === '') valueFollows = true;
         return !label && !BORN.test(segment);
       });
       if (kept.length === segments.length) return [line];
@@ -73,9 +73,11 @@ const LINK =
 /** Only at the top, where "janedoe.com" is a website and not an employer. */
 const BARE_DOMAIN =
   /\b[A-Za-z\d-]{3,}\.(?:com|org|net|io|dev|me|co|app|info|site|design|tech|page|uk|de|fr|es|br|pt|in|jp|cn|ru|vn|id|pk|eg)\b/gu;
-const PHONE = /(?:\+|\(\+?)?\p{Nd}[\p{Nd} (). -]{6,}\p{Nd}/gu;
-const DATES =
-  /^(?:\d{1,2}[.\s-]){0,2}(?:19|20)\d{2}(?:[\s.-]+(?:\d{1,2}[.\s-]){0,2}(?:19|20)\d{2})*$/;
+const PHONE = /(?:\+|\(\+?)?\p{Nd}[\p{Nd} ()./\u00a0\u2010-\u2015-]{6,}\p{Nd}/gu;
+/** Where one number ends and the next begins. */
+const NEXT_PHONE = /(?<=\p{Nd}\s*)(?=\s[(+])/u;
+const DATE = '(?:\\d{1,2}[./ -]){0,2}(?:19|20)\\d{2}(?:[./-]\\d{1,2}){0,2}';
+const DATES = new RegExp(`^${DATE}(?:[ ./-]+${DATE})*$`);
 const TITLE =
   /^(?:r[ée]sum[ée]|curr[ií]cul(?:um|o)(?:\s+vit(?:ae|æ))?|c\.?v\.?|lebenslauf|hoja de vida|daftar riwayat hidup|sơ yếu lý lịch|резюме|履歴書|職務経歴書|(?:个人)?简历|(?:ال)?سيرة (?:ال)?ذاتية|बायोडाटा|जीवनवृत्त|জীবনবৃত্তান্ত|కరికులం విటే)$/iu;
 const PARTICLE = /^(?:de|del|della|di|da|das|do|dos|la|le|van|von|der|den|bin|ibn|al|el|y|e)$/iu;
@@ -97,25 +99,57 @@ const toAsciiDigits = (text: string) =>
     return String(digit.codePointAt(0)! - zero);
   });
 
+/** More digits than a phone number has are still hidden: it may be two numbers, or an ID. */
 function isPhone(text: string): boolean {
-  const ascii = toAsciiDigits(text);
-  const digits = ascii.replace(/\D/g, '').length;
-  return digits >= 8 && digits <= 15 && !DATES.test(ascii.replace(/[–—]/g, '-').trim());
+  const ascii = toAsciiDigits(text)
+    .replace(/[\u2010-\u2015]/g, '-')
+    .replace(/\s/g, ' ');
+  return ascii.replace(/\D/g, '').length >= 8 && !DATES.test(ascii.trim());
 }
 
-/** The part of a line that can be a person's name, or null. */
-function nameIn(line: string): string | null {
-  const text = line
-    .split(SEPARATOR)[0]!
-    .split(/[,，(]/)[0]!
-    .trim();
-  if (text.length > 50 || TITLE.test(text) || !/^[\p{L}\p{M} .'’-]+$/u.test(text)) return null;
-  const words = text.split(/\s+/);
-  if (/^[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]{2,6}$/u.test(words.join(''))) {
-    return text;
-  }
-  const named = words.every((word) => /^[\p{Lu}\p{Lo}]/u.test(word) || PARTICLE.test(word));
-  return named && words.length >= 2 && words.length <= 6 ? text : null;
+const NAME_LABEL =
+  /^(?:full name|name|nombre(?: completo)?|nom|nome(?: completo)?|nama(?: lengkap)?|имя|фио|họ (?:và )?tên|姓名|氏名|名前|الاسم|نام|नाम|नाव|নাম|పేరు)\s*[:：]\s*/iu;
+const CJK_NAME = /^[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]{2,6}$/u;
+const fold = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+
+/** Looks for the person's name in the first lines. */
+function findNames(top: string[], emails: string[]): string[] {
+  const texts = top
+    .slice(0, 5)
+    .flatMap((line) => line.split(SEPARATOR))
+    .map((segment) => {
+      const value = segment.replace(NAME_LABEL, '');
+      return { text: value.split(/[,，(]/)[0]!.trim(), labelled: value !== segment };
+    })
+    .filter(
+      ({ text }) => text.length <= 50 && !TITLE.test(text) && /^[\p{L}\p{M} .'’-]+$/u.test(text),
+    );
+  const labelled = texts.filter((candidate) => candidate.labelled);
+  if (labelled.length > 0) return labelled.map(({ text }) => text);
+
+  const mailboxes = emails.map((email) => fold(email.split('@')[0]!));
+  const score = (text: string) => {
+    const words = fold(text)
+      .split(/[^a-z]+/)
+      .filter((word) => word.length >= 3);
+    const found = words.filter((word) => mailboxes.some((mailbox) => mailbox.includes(word)));
+    return found.length / (words.length || 1);
+  };
+  const matching = texts
+    .map(({ text }) => text)
+    .filter((text) => score(text) > 0)
+    .sort((a, b) => score(b) - score(a));
+  if (matching.length > 0) return matching;
+
+  // Nothing to go by but the look of it, so every line that could be a name counts as one.
+  return texts
+    .map(({ text }) => text)
+    .filter((text) => {
+      const words = text.split(/\s+/);
+      if (CJK_NAME.test(words.join(''))) return true;
+      const named = words.every((word) => /^[\p{Lu}\p{Lo}]/u.test(word) || PARTICLE.test(word));
+      return named && words.length >= 2 && words.length <= 6;
+    });
 }
 
 const escape = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -141,28 +175,40 @@ export function hideDetails(original: string) {
     const hidden = line
       .replace(EMAIL, (email) => hide('email', email))
       .replace(LINK, hideLink)
-      .replace(PHONE, (phone) => (isPhone(phone) ? hide('phone', phone) : phone));
+      .replace(PHONE, (run) =>
+        run
+          .split(NEXT_PHONE)
+          .map((part) => {
+            const phone = part.trim();
+            return isPhone(phone) ? part.replace(phone, () => hide('phone', phone)) : part;
+          })
+          .join(''),
+      );
     return atTop ? hidden.replace(BARE_DOMAIN, hideLink) : hidden;
   };
 
   const lines = original.split('\n');
   const top = lines.slice(0, TOP_LINES);
-  details.name = top.slice(0, 5).map(nameIn).find(Boolean) ?? '';
+  const names = findNames(top, top.join('\n').match(EMAIL) ?? []);
+  details.name = names[0] ?? '';
 
   const result = lines.map((line, index) => {
     const atTop = index < TOP_LINES;
     let hidden = hideIn(line, atTop);
     if (atTop) {
       const hasContact = hidden !== line;
-      for (const segment of hidden.split(SEPARATOR)) {
-        const value = segment.replace(ADDRESS_LABEL, '');
+      // Placeholders already in the line separate what is left of it.
+      const pieces = hidden.split(SEPARATOR).flatMap((segment) => segment.split(/\{\{\w+\}\}/));
+      for (const piece of pieces) {
+        const text = piece.replace(/^[\s,;]+|[\s,;]+$/g, '');
+        const value = text.replace(ADDRESS_LABEL, '');
         const isAddress =
-          value !== segment ||
-          (segment.length <= 100 && POSTAL.test(segment) && /\p{L}{2}/u.test(segment)) ||
-          (segment.length <= 60 && STREET.test(segment) && /\p{Nd}/u.test(segment)) ||
-          PLACE_WITH_STATE.test(segment) ||
-          (hasContact && PLACE.test(segment));
-        if (!value || !isAddress || value.includes('{{')) continue;
+          value !== text ||
+          (text.length <= 100 && POSTAL.test(text) && /\p{L}{2}/u.test(text)) ||
+          (text.length <= 60 && STREET.test(text) && /\p{Nd}/u.test(text)) ||
+          PLACE_WITH_STATE.test(text) ||
+          (hasContact && PLACE.test(text));
+        if (!value || !isAddress) continue;
         details.location ||= value;
         hidden = hidden.replace(value, () => hide('address', value));
       }
@@ -171,13 +217,12 @@ export function hideDetails(original: string) {
   });
 
   let text = result.join('\n');
-  if (details.name) {
-    const name = new RegExp(`(?<![\\p{L}\\p{M}])${escape(details.name)}(?![\\p{L}\\p{M}])`, 'giu');
-    text = text.replace(name, (found) => {
-      if (found === details.name) return '{{name}}';
-      return hide('name', found);
-    });
-    values.set('name', details.name);
+  if (details.name) values.set('name', details.name);
+  for (const known of names) {
+    const name = new RegExp(`(?<![\\p{L}\\p{M}])${escape(known)}(?![\\p{L}\\p{M}])`, 'giu');
+    text = text.replace(name, (found) =>
+      found === details.name ? '{{name}}' : hide('name', found),
+    );
   }
   const valuesOf = (kind: string) =>
     [...values].filter(([token]) => token.startsWith(`${kind}_`)).map(([, value]) => value);

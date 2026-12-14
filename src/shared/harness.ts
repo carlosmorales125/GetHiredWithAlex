@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { taskSchema } from './models';
+import { MAX_TEXT_LENGTH, resumeSchema } from './resume';
 
 /** Why a run stopped. The interface has a text for each. */
 export const runErrorSchema = z.enum([
@@ -68,9 +69,22 @@ export const graphContracts = {
     answer: z.never(),
     result: z.object({ structured: z.enum(['schema', 'json', 'none']), tools: z.boolean() }),
   },
+  /** Turns the text of a resume into its parts. */
+  import_resume: {
+    input: z.strictObject({ text: z.string().min(1).max(MAX_TEXT_LENGTH) }),
+    question: z.never(),
+    answer: z.never(),
+    result: z.object({
+      resume: resumeSchema,
+      /** What the model wrote that isn't in the text, for the user to check. */
+      unsupported: z.array(z.string()),
+      /** Lines of the text that the model left out. */
+      missing: z.array(z.string()),
+    }),
+  },
 };
 export type GraphName = keyof typeof graphContracts;
-export const graphNameSchema = z.enum(['hello', 'probe']);
+export const graphNameSchema = z.enum(['hello', 'probe', 'import_resume']);
 
 export const runIdSchema = z.uuid();
 

@@ -119,7 +119,7 @@ export async function readDocument(data: Uint8Array, kind: DocumentKind): Promis
   const text = (await read[kind](data))
     .normalize('NFC')
     .split(/\r\n|\r|\n/)
-    .map((line) => line.replace(/[  ]+/g, ' ').replace(/^[\s]+|[\s]+$/g, ''))
+    .map((line) => line.replace(/[ \u00a0]+/g, ' ').replace(/^[\s]+|[\s]+$/g, ''))
     // "•<tab>text" is a bullet, not two columns.
     .map((line) => line.replace(/^([•●▪◦·*-])\s+/, '- '))
     .filter(Boolean)

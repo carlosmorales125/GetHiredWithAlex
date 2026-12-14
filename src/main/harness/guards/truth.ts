@@ -68,3 +68,66 @@ export function findUnsupported(
   }
   return [...unsupported];
 }
+
+/** Every text in a value, however deep. */
+function textsIn(value: unknown): string[] {
+  if (typeof value === 'string') return [value];
+  return value && typeof value === 'object' ? Object.values(value).flatMap(textsIn) : [];
+}
+
+const PLACEHOLDER = /\{\{\w+\}\}/g;
+
+/**
+ * Finds lines of the source that the resume leaves out. Small models skip things without saying
+ * so. Headings don't count, and neither do lines with the contact details of other people.
+ */
+export function findMissing(resume: unknown, source: string): string[] {
+  const all = simplify(textsIn(resume).join(' \n '));
+  const words = new Set(all.split(' '));
+  const joined = all.replaceAll(' ', '');
+  return source.split('\n').filter((line) => {
+    if (/\{\{(?:email|phone)_/.test(line)) return false;
+    const text = simplify(line.replace(PLACEHOLDER, ' '));
+    const parts = text.split(' ').filter(Boolean);
+    if (WITHOUT_SPACES.test(text)) {
+      const isHeading = parts.length === 1 && text.length <= 6;
+      return !isHeading && parts.filter((part) => joined.includes(part)).length < parts.length / 2;
+    }
+    const isHeading = parts.length <= 4 && !/[\p{N},]/u.test(line);
+    return !isHeading && parts.filter((word) => words.has(word)).length < parts.length * 0.6;
+  });
+}
+
+const hasText = (value: unknown) => textsIn(value).some((text) => text.trim());
+
+/** Removes empty entries, and what a model put under "other" although it is elsewhere already. */
+export function tidy<T extends Sections>(resume: T): T {
+  const { other, ...rest } = resume;
+  const words = new Set(simplify(textsIn(rest).join(' \n ')).split(' '));
+  const isExtra = (item: string) =>
+    // People who give references didn't agree to be in here.
+    !/\{\{(?:email|phone)_/.test(item) &&
+    !simplify(item.replace(PLACEHOLDER, ' '))
+      .split(' ')
+      .every((word) => words.has(word));
+  const clean = (texts: string[]) => texts.filter((text) => text.trim());
+  return {
+    ...resume,
+    work: resume.work.map((job) => ({ ...job, highlights: clean(job.highlights) })).filter(hasText),
+    education: resume.education
+      .map((school) => ({ ...school, details: clean(school.details) }))
+      .filter(hasText),
+    skills: resume.skills
+      .map((group) => ({ ...group, keywords: clean(group.keywords) }))
+      .filter(({ keywords }) => keywords.length > 0),
+    projects: resume.projects
+      .map((project) => ({ ...project, highlights: clean(project.highlights) }))
+      .filter(hasText),
+    certifications: resume.certifications.filter(hasText),
+    awards: resume.awards.filter(hasText),
+    languages: resume.languages.filter(hasText),
+    other: other
+      .map((section) => ({ ...section, items: clean(section.items).filter(isExtra) }))
+      .filter(({ items }) => items.length > 0),
+  };
+}

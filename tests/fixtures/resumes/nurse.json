@@ -1,0 +1,84 @@
+{
+  "basics": {
+    "name": "Maya Okafor",
+    "email": "maya.okafor@example.com",
+    "phone": "(404) 555-0142",
+    "location": "1420 Juniper Street, Apt 3B, Decatur, GA 30030",
+    "links": ["linkedin.com/in/maya-okafor-example"]
+  },
+  "companies": ["Peachtree Valley Medical Center", "Riverbend Community Hospital"],
+  "answer": {
+    "projects": [],
+    "certifications": [
+      {
+        "name": "Registered Nurse",
+        "issuer": "Georgia Board of Nursing",
+        "date": "2016"
+      },
+      {
+        "name": "Advanced Cardiovascular Life Support (ACLS)",
+        "issuer": "American Heart Association",
+        "date": "2023"
+      }
+    ],
+    "awards": [],
+    "languages": [
+      {
+        "language": "English",
+        "level": "native"
+      },
+      {
+        "language": "Igbo",
+        "level": "fluent"
+      },
+      {
+        "language": "Spanish",
+        "level": "basic"
+      }
+    ],
+    "other": [],
+    "label": "Registered Nurse",
+    "summary": "Registered nurse with eight years of experience in emergency and medical-surgical care. Calm under pressure and known for clear patient teaching.",
+    "work": [
+      {
+        "company": "Peachtree Valley Medical Center",
+        "position": "Charge Nurse, Emergency Department",
+        "location": "Atlanta, GA",
+        "start": "June 2020",
+        "end": "Present",
+        "highlights": [
+          "Lead a team of 9 nurses on night shifts in a 42-bed emergency department.",
+          "Cut average triage time from 14 to 9 minutes by redesigning the intake checklist.",
+          "Trained 25 new nurses in sepsis screening."
+        ]
+      },
+      {
+        "company": "Riverbend Community Hospital",
+        "position": "Staff Nurse, Medical-Surgical Unit",
+        "location": "Macon, GA",
+        "start": "August 2016",
+        "end": "May 2020",
+        "highlights": [
+          "Cared for up to six patients per shift after surgery.",
+          "Wrote discharge guides in plain language that the unit still uses."
+        ]
+      }
+    ],
+    "education": [
+      {
+        "institution": "Kennesaw State University",
+        "degree": "Bachelor of Science in Nursing",
+        "field": "",
+        "start": "",
+        "end": "2016",
+        "details": []
+      }
+    ],
+    "skills": [
+      {
+        "name": "",
+        "keywords": ["Triage", "IV therapy", "wound care", "Epic", "patient education"]
+      }
+    ]
+  }
+}

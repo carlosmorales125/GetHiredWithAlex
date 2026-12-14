@@ -1,0 +1,71 @@
+{
+  "basics": {
+    "name": "Daniel Reyes Soto",
+    "email": "daniel.reyes@example.org",
+    "phone": "+1 512 555 0177",
+    "location": "Austin, TX",
+    "links": ["https://github.com/dreyes-example"]
+  },
+  "companies": ["Lantern Freight Systems", "Bluebonnet Apps LLC"],
+  "answer": {
+    "projects": [
+      {
+        "name": "Trailhead",
+        "url": "{{link_2}}",
+        "start": "",
+        "end": "",
+        "highlights": ["an open-source map of accessible hiking trails"]
+      }
+    ],
+    "certifications": [],
+    "awards": [],
+    "languages": [],
+    "other": [],
+    "label": "Backend Developer",
+    "summary": "",
+    "work": [
+      {
+        "company": "Lantern Freight Systems",
+        "position": "Senior Software Engineer",
+        "location": "",
+        "start": "Mar 2021",
+        "end": "Present",
+        "highlights": [
+          "Designed a route-planning service in Go that handles 3,000 requests per second.",
+          "Moved 14 services from virtual machines to Kubernetes with no downtime."
+        ]
+      },
+      {
+        "company": "Bluebonnet Apps LLC",
+        "position": "Software Engineer",
+        "location": "",
+        "start": "Jul 2017",
+        "end": "Feb 2021",
+        "highlights": [
+          "Built payment and invoicing APIs in Python and PostgreSQL.",
+          "Raised automated test coverage from 35% to 82%."
+        ]
+      }
+    ],
+    "education": [
+      {
+        "institution": "Texas State University",
+        "degree": "B.S.",
+        "field": "Computer Science",
+        "start": "2013",
+        "end": "2017",
+        "details": []
+      }
+    ],
+    "skills": [
+      {
+        "name": "Languages",
+        "keywords": ["Go", "Python", "TypeScript", "SQL"]
+      },
+      {
+        "name": "Tools",
+        "keywords": ["Docker", "Kubernetes", "PostgreSQL", "Terraform"]
+      }
+    ]
+  }
+}

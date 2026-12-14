@@ -27,7 +27,7 @@ it.each(Object.entries(boards))(
     await harness.handlers['harness:start']({
       runId: randomUUID(),
       graph: 'application',
-      input: { url: board.url, text: null },
+      input: { url: board.url, page: null },
       targets: {
         resume: {
           provider: 'ollama',

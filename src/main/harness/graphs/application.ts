@@ -7,9 +7,8 @@ import type { GraphContext } from './context';
 
 const State = new StateSchema({
   url: z.string().nullable(),
-  /** Pasted by the user. When it is there, no page is opened. */
-  text: z.string().nullable(),
-  page: pageSchema.nullable().default(null),
+  /** Pasted by the user, or read before. When it is there, no page is opened. */
+  page: pageSchema.nullable(),
   problem: pageProblemSchema.nullable().default(null),
   answer: jobSchema.nullable().default(null),
   job: jobSchema.nullable().default(null),
@@ -23,10 +22,8 @@ const State = new StateSchema({
  */
 export function buildApplication({ modelFor, readPage, retry }: GraphContext) {
   return new StateGraph(State)
-    .addNode('ingest_job', async ({ url, text }: typeof State.State, { signal }) => {
-      if (text !== null) {
-        return { page: { title: '', company: '', location: '', employmentType: '', text } };
-      }
+    .addNode('ingest_job', async ({ url, page }: typeof State.State, { signal }) => {
+      if (page) return {};
       const result = await readPage(url!, signal);
       return result.ok ? { page: result.page } : { problem: result.problem };
     })

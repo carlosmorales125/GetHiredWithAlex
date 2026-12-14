@@ -4,6 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { graphContracts, type HarnessEvent } from '@shared/harness';
+import { pastedPage } from '@shared/job';
 import { openCheckpoints, type Checkpoints } from '../../src/main/harness/checkpointer';
 import { HarnessError } from '../../src/main/harness/errors';
 import { Runner } from '../../src/main/harness/runner';
@@ -39,8 +40,12 @@ function setup(script: unknown[], readPage: (url: string) => Promise<PageResult>
     emit: (event) => events.push(event),
     retryDelayMs: 1,
   });
-  const start = (input: { url: string | null; text: string | null }) =>
-    runner.start({ runId, graph: 'application', input });
+  const start = ({ url, text }: { url: string | null; text: string | null }) =>
+    runner.start({
+      runId,
+      graph: 'application',
+      input: { url, page: text === null ? null : pastedPage(text) },
+    });
   return { runner, requests, read, start };
 }
 const unexpected = () => Promise.reject(new Error('No page should be opened'));
@@ -154,7 +159,7 @@ describe('the application graph', () => {
   it('keeps every application apart', async () => {
     const { runner, requests, start } = setup([lever.answer, greenhouse.answer]);
     await start({ url: null, text: textOf(lever) });
-    const input = { url: null, text: textOf(greenhouse) };
+    const input = { url: null, page: pastedPage(textOf(greenhouse)) };
     await runner.start({ runId: randomUUID(), graph: 'application', input });
     expect(JSON.stringify(requests[1]!.input)).not.toMatch(/Lantern|Kubernetes/);
   });

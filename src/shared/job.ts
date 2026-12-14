@@ -66,3 +66,50 @@ export function jobKey(address: string): string {
   const host = url.host.replace(/^www\./, '');
   return `${host}${url.pathname.replace(/\/+$/, '')}${url.search}`;
 }
+
+export const emptyJob = (): Job => jobSchema.parse({});
+/** Text that the user pasted. Nothing else is known about it. */
+export const pastedPage = (text: string): Page => ({
+  company: '',
+  title: '',
+  location: '',
+  employmentType: '',
+  text,
+});
+
+export const jobIdSchema = z.uuid();
+/** How many links can be added at once. Alex is for careful applications, not for mass mailings. */
+export const MAX_LINKS = 25;
+
+/** A job in the list. */
+export const jobSummarySchema = z.object({
+  id: jobIdSchema,
+  /** Null when the posting was pasted. */
+  url: z.string().nullable(),
+  title: z.string(),
+  company: z.string(),
+  location: z.string(),
+  ready: z.boolean(),
+  /** Why the page couldn't be read. The user can paste the text instead. */
+  problem: pageProblemSchema.nullable(),
+  /** An earlier job that looks like the same one. */
+  sameAs: jobIdSchema.nullable(),
+  runId: z.uuid().nullable(),
+});
+export type JobSummary = z.infer<typeof jobSummarySchema>;
+
+export const jobDetailsSchema = jobSummarySchema.extend({
+  text: z.string(),
+  /** Null until it has been read by Alex or filled in by hand. */
+  job: jobSchema.nullable(),
+});
+export type JobDetails = z.infer<typeof jobDetailsSchema>;
+
+export const linksResultSchema = z.object({
+  added: z.number(),
+  /** Links to jobs that are in the list already. They were not added. */
+  known: z.array(z.string()),
+  invalid: z.array(z.string()),
+});
+export type LinksResult = z.infer<typeof linksResultSchema>;
+export const jobTextSchema = z.string().trim().min(1).max(MAX_JOB_TEXT);

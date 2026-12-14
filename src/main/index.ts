@@ -16,6 +16,7 @@ import { callbackPage } from './services/callback-page';
 import { createCapabilityStore } from './services/capability-store';
 import { electronVault } from './services/electron-vault';
 import { exportPdf } from './services/export-service';
+import { JobService } from './services/job-service';
 import { LocalModels } from './services/local-models';
 import { ModelCatalog } from './services/model-catalog';
 import { ModelService } from './services/model-service';
@@ -106,7 +107,11 @@ async function start(environment: Environment): Promise<void> {
   worker.onStatus((status) => {
     // A crashed worker can't release this itself.
     if (status.state !== 'running') system.keepAwake(false);
-    if (status.state === 'running') void runs.workerStarted().then(() => resumes.startNext());
+    if (status.state === 'running')
+      void runs.workerStarted().then(() => {
+        resumes.startNext();
+        jobs.startNext();
+      });
     else runs.workerStopped();
     send('worker:statusChanged', status);
   });
@@ -148,7 +153,9 @@ async function start(environment: Environment): Promise<void> {
     onChange: () => {
       send('harness:changed', runs.list());
       resumes.runsChanged();
+      jobs.runsChanged();
     },
+    onPage: (runId, page) => jobs.pageRead(runId, page),
   });
   const resumes: ResumeService = new ResumeService({
     database,
@@ -156,6 +163,11 @@ async function start(environment: Environment): Promise<void> {
     runs,
     read: (file) => worker.call('documents:read', file, { timeoutMs: 60_000 }),
     onChange: () => send('resumes:changed', resumes.list()),
+  });
+  const jobs: JobService = new JobService({
+    database,
+    runs,
+    onChange: () => send('jobs:changed', jobs.list()),
   });
   worker.onHarnessEvent((event) => runs.hear(event));
   const applyAppearance = async () => {
@@ -196,6 +208,7 @@ async function start(environment: Environment): Promise<void> {
     capabilities,
     runs,
     resumes,
+    jobs,
     onDownloadProgress: (progress) => send('models:downloadProgress', progress),
     appearance,
     focusApp: () => {

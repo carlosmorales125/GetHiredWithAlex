@@ -7,6 +7,7 @@ import {
   type RunView,
   type Targets,
 } from '@shared/harness';
+import type { Page } from '@shared/job';
 import type { AlexDatabase } from '../db';
 import { agentRuns, llmUsage } from '../db/schema';
 import type { WorkerHost } from './worker-host';
@@ -16,6 +17,8 @@ interface Options {
   targets: () => Promise<Targets>;
   call: WorkerHost['call'];
   onChange: () => void;
+  /** A run has read a job posting. */
+  onPage?: (runId: string, page: Page) => void;
 }
 
 /** Finished runs shown until the app closes. */
@@ -125,7 +128,10 @@ export class RunService {
         .run();
       return;
     }
-    if (event.type === 'harness:progress') return;
+    if (event.type === 'harness:progress') {
+      if (event.payload.page) this.options.onPage?.(runId, event.payload.page);
+      return;
+    }
     if (this.waiting.has(runId)) {
       this.finishWaiting(runId, event.type === 'harness:done' ? event.payload.result : null);
       void this.forgetProgress(runId);

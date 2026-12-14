@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { jobSchema, MAX_JOB_TEXT, pageProblemSchema, pageSchema } from './job';
+import { jobSchema, pageProblemSchema, pageSchema } from './job';
 import { taskSchema } from './models';
 import { MAX_TEXT_LENGTH, resumeSchema } from './resume';
 
@@ -60,7 +60,8 @@ export const graphContracts = {
   application: {
     input: z.strictObject({
       url: z.url().nullable(),
-      text: z.string().min(1).max(MAX_JOB_TEXT).nullable(),
+      /** The posting, if it is known already. Otherwise the address is opened. */
+      page: pageSchema.nullable(),
     }),
     question: z.never(),
     answer: z.never(),

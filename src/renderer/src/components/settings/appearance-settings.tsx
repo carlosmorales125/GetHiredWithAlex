@@ -130,24 +130,34 @@ const toOption = ({ code, name }: { code: string; name: string }) => ({
   lang: code,
 });
 
+const readLanguage = (value: string) => (value === '' ? null : (value as LanguageCode));
+
+export function InterfaceLanguage() {
+  const { t } = useTranslation('settings');
+  const { settings } = useAppearance();
+  const save = useSaveSettings();
+  return (
+    <Select
+      label={t('language.interface')}
+      value={settings.ui_language ?? ''}
+      options={[{ value: '', label: t('language.system') }, ...availableLanguages.map(toOption)]}
+      onChange={(value) => save.mutate({ ui_language: readLanguage(value) })}
+    />
+  );
+}
+
 export function LanguageSettings() {
   const { t } = useTranslation('settings');
   const { settings } = useAppearance();
   const save = useSaveSettings();
-  const read = (value: string) => (value === '' ? null : (value as LanguageCode));
   return (
     <Section id="language" title={t('language.title')}>
-      <Select
-        label={t('language.interface')}
-        value={settings.ui_language ?? ''}
-        options={[{ value: '', label: t('language.system') }, ...availableLanguages.map(toOption)]}
-        onChange={(value) => save.mutate({ ui_language: read(value) })}
-      />
+      <InterfaceLanguage />
       <Select
         label={t('language.document')}
         value={settings.document_language ?? ''}
         options={[{ value: '', label: t('language.posting') }, ...LANGUAGES.map(toOption)]}
-        onChange={(value) => save.mutate({ document_language: read(value) })}
+        onChange={(value) => save.mutate({ document_language: readLanguage(value) })}
       />
       {save.isError && (
         <div className="mt-4">

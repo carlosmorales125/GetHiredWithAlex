@@ -42,6 +42,8 @@ export const externalLinkSchema = z.enum([
   'quanhex',
   'openRouterKeys',
   'openRouterPrivacy',
+  'ollama',
+  'lmStudio',
 ]);
 export type ExternalLink = z.infer<typeof externalLinkSchema>;
 
@@ -66,7 +68,10 @@ export const ipcContract = {
   'openrouter:removeKey': { input: z.void(), output: openRouterStatusSchema },
   'models:overview': { input: z.void(), output: modelOverviewSchema },
   /** Looks for model servers on their usual addresses on this computer. */
-  'models:detectLocal': { input: z.void(), output: z.array(z.enum(['ollama', 'lmstudio'])) },
+  'models:detectLocal': {
+    input: z.void(),
+    output: z.array(z.object({ kind: z.enum(['ollama', 'lmstudio']), address: z.string() })),
+  },
   'models:setLocalServer': {
     /** Leave `key` out to keep the current one. */
     input: z.strictObject({

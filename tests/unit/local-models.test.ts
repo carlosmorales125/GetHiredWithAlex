@@ -156,5 +156,5 @@ it('says when something else answers at the address', async () => {
 });
 
 it('finds servers on their usual addresses', async () => {
-  expect(await local.detect()).toEqual(['ollama']);
+  expect(await local.detect()).toEqual([{ kind: 'ollama', address: stub.url }]);
 });

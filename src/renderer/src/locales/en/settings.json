@@ -110,7 +110,11 @@
     "downloadFailed": "{model} couldn't be downloaded. Check your internet connection and free disk space, then try again.",
     "context": "How much text Alex can read at once",
     "contextHint": "More text needs more memory and runs slower. If a model is very slow, choose less.",
-    "words": "About {words} words"
+    "words": "About {words} words",
+    "none": "Ollama or LM Studio doesn't seem to be running on this computer. Both are free. Install one and open it, then come back here.",
+    "lookAgain": "Look again",
+    "getOllama": "Get Ollama",
+    "getLmStudio": "Get LM Studio"
   },
   "models": {
     "title": "AI models",

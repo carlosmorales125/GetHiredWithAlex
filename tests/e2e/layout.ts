@@ -1,4 +1,5 @@
-import type { Page } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
+import { expect, type Page } from '@playwright/test';
 
 /** Text that is cut off, spills out of the window, or sits on top of other text. */
 export const layoutProblems = (page: Page) =>
@@ -39,3 +40,20 @@ export const layoutProblems = (page: Page) =>
     });
     return problems;
   });
+
+/** Switches the theme, and waits until the page has it. */
+export async function showTheme(page: Page, theme: 'light' | 'dark') {
+  await page.evaluate((value) => window.api.settings.set({ theme: value }), theme);
+  await expect
+    .poll(() => page.evaluate(() => matchMedia('(prefers-color-scheme: dark)').matches))
+    .toBe(theme === 'dark');
+}
+
+/** Waits for colors that are still changing, which would count as bad contrast. */
+export async function violationsOn(page: Page) {
+  await page.evaluate(() =>
+    Promise.allSettled(document.getAnimations().map((animation) => animation.finished)),
+  );
+  // Electron can't open the blank page axe uses by default.
+  return (await new AxeBuilder({ page }).setLegacyMode().analyze()).violations;
+}

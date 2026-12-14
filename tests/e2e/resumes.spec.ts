@@ -1,10 +1,9 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import AxeBuilder from '@axe-core/playwright';
 import type { Page } from '@playwright/test';
 import { startModelServer, type ModelServer } from '../fixtures/local-server';
 import { expect, resize, root, test } from './app';
-import { layoutProblems } from './layout';
+import { layoutProblems, showTheme, violationsOn } from './layout';
 
 const fixture = (name: string) => join(root, 'tests/fixtures/resumes', name);
 const answerIn = (name: string) =>
@@ -20,8 +19,6 @@ test.beforeEach(async () => {
 test.afterEach(() => server.close());
 
 const local = () => ({ ALEX_OLLAMA_URL: server.url });
-const violationsOn = async (page: Page) =>
-  (await new AxeBuilder({ page }).setLegacyMode().analyze()).violations;
 const useLocalModel = (page: Page) =>
   page.evaluate(() => window.api.settings.set({ use_local: true, use_openrouter: false }));
 const openResumes = (page: Page) =>
@@ -233,10 +230,7 @@ for (const direction of ['ltr', 'rtl'] as const) {
       if (place === 'editor') await edit.click();
       await expect(page.locator('h2').first()).toBeVisible();
       for (const theme of ['light', 'dark'] as const) {
-        await page.evaluate((value) => window.api.settings.set({ theme: value }), theme);
-        await expect
-          .poll(() => page.evaluate(() => matchMedia('(prefers-color-scheme: dark)').matches))
-          .toBe(theme === 'dark');
+        await showTheme(page, theme);
         expect(await violationsOn(page)).toEqual([]);
         await page.screenshot({
           path: info.outputPath(`${place}-${theme}.png`),

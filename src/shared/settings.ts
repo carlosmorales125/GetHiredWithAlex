@@ -12,6 +12,10 @@ export const CONTEXT_SIZES = {
   apply: [32_768, 65_536, 131_072],
 } as const;
 
+/** Later milestones add steps, such as the agreement (M11) and personal data (M5). */
+export const ONBOARDING_STEPS = ['welcome', 'ai', 'resumes', 'ready'] as const;
+export type OnboardingStep = (typeof ONBOARDING_STEPS)[number];
+
 /** Every setting, with the rule its value must follow. Later milestones add keys here. */
 export const settingsSchema = z.strictObject({
   /** `null` follows the operating system. */
@@ -39,6 +43,8 @@ export const settingsSchema = z.strictObject({
   model_cover_letter: modelRefSchema.nullable(),
   model_apply: modelRefSchema.nullable(),
   browser_agent: z.enum(['ask', 'always', 'off']),
+  /** The step of the first setup the user is at. */
+  onboarding: z.enum([...ONBOARDING_STEPS, 'done']),
 });
 
 export type Settings = z.infer<typeof settingsSchema>;
@@ -69,6 +75,7 @@ export const DEFAULT_SETTINGS: Settings = {
   model_cover_letter: null,
   model_apply: null,
   browser_agent: 'ask',
+  onboarding: 'welcome',
 };
 
 export function stepFontScale(current: number, direction: 1 | -1): number {

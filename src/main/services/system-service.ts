@@ -42,6 +42,10 @@ export class SystemService {
         return this.openExternal('https://openrouter.ai/settings/keys');
       case 'openRouterPrivacy':
         return this.openExternal('https://openrouter.ai/settings/privacy');
+      case 'ollama':
+        return this.openExternal('https://ollama.com/download');
+      case 'lmStudio':
+        return this.openExternal('https://lmstudio.ai/download');
       case 'report':
         // A fixed address, so it can skip the web-only check.
         return shell.openExternal('mailto:carlos@quanhex.com?subject=Alex');

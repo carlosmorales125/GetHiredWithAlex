@@ -59,6 +59,8 @@ async function start(environment: Environment): Promise<void> {
   const system = new SystemService();
   const secrets = await SecretsService.open(environment.secretsFile, electronVault);
 
+  if (environment.skipOnboarding) settings.update({ onboarding: 'done' });
+
   const appearance = (): Appearance => ({
     settings: settings.get(),
     language:

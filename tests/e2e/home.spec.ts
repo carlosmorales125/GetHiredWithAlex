@@ -1,6 +1,5 @@
-import AxeBuilder from '@axe-core/playwright';
 import { expect, resize, test } from './app';
-import { layoutProblems } from './layout';
+import { layoutProblems, showTheme, violationsOn } from './layout';
 
 const version = (process.env.npm_package_version ??= '0.1.0');
 
@@ -22,10 +21,7 @@ for (const theme of ['light', 'dark'] as const) {
   for (const direction of ['ltr', 'rtl'] as const) {
     test(`is accessible in ${theme} ${direction}`, async ({ launch }, info) => {
       const { page } = await launch(direction === 'rtl' ? { ALEX_PSEUDO_RTL: '1' } : {});
-      await page.evaluate((value) => window.api.settings.set({ theme: value }), theme);
-      await expect
-        .poll(() => page.evaluate(() => matchMedia('(prefers-color-scheme: dark)').matches))
-        .toBe(theme === 'dark');
+      await showTheme(page, theme);
       await expect(page.locator('html')).toHaveAttribute('dir', direction);
       await expect(page.locator('dl dd')).toHaveText([/\S/, /\S/, /\S/]);
 
@@ -40,9 +36,7 @@ for (const theme of ['light', 'dark'] as const) {
       for (const [index, screen] of ['home', 'resumes', 'settings', 'about'].entries()) {
         await page.locator('nav button').nth(index).click();
         await expect(page.locator('nav button').nth(index)).toHaveAttribute('aria-current', 'page');
-        // Electron can't open the blank page axe uses by default.
-        const { violations } = await new AxeBuilder({ page }).setLegacyMode().analyze();
-        expect(violations).toEqual([]);
+        expect(await violationsOn(page)).toEqual([]);
         await page.screenshot({ path: info.outputPath(`${screen}-${theme}-${direction}.png`) });
       }
     });
@@ -57,8 +51,7 @@ test('is accessible in high contrast', async ({ launch }, info) => {
       theme,
     );
     await expect(page.locator('html')).toHaveAttribute('data-contrast', 'high');
-    const { violations } = await new AxeBuilder({ page }).setLegacyMode().analyze();
-    expect(violations).toEqual([]);
+    expect(await violationsOn(page)).toEqual([]);
     await page.screenshot({ path: info.outputPath(`contrast-${theme}.png`) });
   }
 });

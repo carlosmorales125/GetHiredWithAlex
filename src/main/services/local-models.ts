@@ -96,14 +96,14 @@ export class LocalModels {
   }
 
   /** Looks for servers on their usual addresses on this computer. */
-  async detect(): Promise<('ollama' | 'lmstudio')[]> {
+  async detect(): Promise<{ kind: 'ollama' | 'lmstudio'; address: string }[]> {
     const { ollama, lmstudio } = this.options.defaults ?? DEFAULT_ADDRESSES;
     const servers = [
       { kind: 'ollama', address: ollama },
       { kind: 'lmstudio', address: lmstudio },
     ] as const;
     const lists = await Promise.all(servers.map((server) => this.list(server, null)));
-    return servers.filter((_, index) => lists[index]!.state === 'running').map(({ kind }) => kind);
+    return servers.filter((_, index) => lists[index]!.state === 'running');
   }
 
   /** Asks Ollama to download a model. `onProgress` gets a fraction, or null while it is unknown. */

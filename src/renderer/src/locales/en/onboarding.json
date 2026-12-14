@@ -1,0 +1,34 @@
+{
+  "title": "Set up Alex",
+  "step": "Step {number} of {total}",
+  "back": "Back",
+  "continue": "Continue",
+  "finish": "Finish",
+  "skip": "Skip setup",
+  "saveError": "This step couldn't be saved. Try again.",
+  "welcome": {
+    "title": "Welcome",
+    "lead": "Alex is an AI assistant that helps you apply for jobs, starting from the resumes you already have.",
+    "free": "Alex is free and open source, and has no accounts of its own.",
+    "private": "Your resumes are kept on this computer. They are only sent to the AI model you choose, and your contact details are taken out first.",
+    "truthful": "Alex compares what it reads with your own file and shows you anything to check. You have the last word.",
+    "next": "Setup has three short steps: choose an AI, add your resumes, and you're done. You can change everything later in Settings."
+  },
+  "ai": {
+    "title": "Choose your AI",
+    "lead": "Alex needs an AI model to work. Choose OpenRouter if you want to start right away. Choose a model on your computer if you want nothing to leave it. You can use both."
+  },
+  "resumes": {
+    "title": "Add your resumes",
+    "lead": "Add one or more. Alex reads each one and turns it into a form you can correct."
+  },
+  "ready": {
+    "title": "Alex is ready",
+    "titleMissing": "Almost ready",
+    "model": "You have an AI model set up.",
+    "noModel": "You have no AI model yet. You can set one up in Settings.",
+    "resumes": "{count, plural, one {You have # resume.} other {You have # resumes.}}",
+    "noResume": "You have no resume yet. You can add one on the Resumes screen.",
+    "next": "Next, open your resume and check that everything in it is right."
+  }
+}

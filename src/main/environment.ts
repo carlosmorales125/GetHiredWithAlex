@@ -20,6 +20,8 @@ export function readEnvironment() {
     /** Set while `pnpm dev` runs. */
     devServerUrl: app.isPackaged ? undefined : process.env.ELECTRON_RENDERER_URL,
     forcedLanguage,
+    /** Most tests are about what comes after the first setup. */
+    skipOnboarding: testSwitch('ALEX_SKIP_ONBOARDING'),
     rendererFolder: join(root, 'out/renderer'),
     preloadFile: join(root, 'out/preload/index.cjs'),
     workerFile: join(root, 'out/main/worker.js'),

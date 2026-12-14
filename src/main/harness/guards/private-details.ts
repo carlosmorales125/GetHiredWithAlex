@@ -206,13 +206,14 @@ function findNames(lines: string[]): string[] {
     .sort((a, b) => score(b) - score(a));
   const certain = matching.filter((text) => isPersonal(text, mailboxes[0]!));
   const isNoName = (text: string) => NOT_A_NAME.test(fold(text));
-  const nameLike = texts
-    .map(({ text }) => text)
-    .filter((text) => looksLikeName(text) && !isNoName(text));
+  const couldBeName = texts.map(({ text }) => text).filter(looksLikeName);
+  const nameLike = couldBeName.filter((text) => !isNoName(text));
   // The other lines too, because the address can belong to a job ("product.owner@").
   if (certain.length > 0) {
     const first = certain.filter((text) => !isNoName(text));
-    return [...new Set([...first, ...nameLike, ...matching])];
+    // People are called Driver and Lehrer too. A title is shown only once the name is known.
+    const others = first.length > 0 ? [] : couldBeName;
+    return [...new Set([...first, ...nameLike, ...matching, ...others])];
   }
   // Next to a sidebar, the name can come after all of it.
   const below = mailboxes[0]
@@ -224,7 +225,7 @@ function findNames(lines: string[]): string[] {
   // Nothing to go by but the look of it, so every line that could be a name counts as one.
   // An email address further down can be someone else's, such as a reference.
   const likely = matching.filter((text) => score(text) > 0.5 && !isNoName(text));
-  const inOrder = [atTop ? below : [], likely, nameLike, matching, below];
+  const inOrder = [atTop ? below : [], likely, nameLike, matching, below, couldBeName];
   return [...new Set(inOrder.flat())];
 }
 

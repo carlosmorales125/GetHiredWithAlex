@@ -167,6 +167,16 @@ describe('hideDetails', () => {
     expect(hideDetails(resume).text).not.toMatch(/Maya|Okafor/);
   });
 
+  it.each([
+    ['a surname that is also a job', 'Minnie Driver\nhello@acme.example', /Minnie|Driver/],
+    ['in German', 'Anna Lehrer\nkontakt@acme.example', /Anna|Lehrer/],
+    ['in Spanish', 'Luis Contador', /Luis|Contador/],
+    ['with the title on the same line', 'Maya Okafor Registered Nurse\nx1@acme.example', /Maya/],
+    ['next to a title mailbox', 'Sales Manager\nAnna Driver\nsales.manager@a.example', /Anna/],
+  ])('hides a name that has the words of a job title: %s', (_, resume, name) => {
+    expect(hideDetails(resume).text).not.toMatch(name);
+  });
+
   it('shows the model an obvious job title', () => {
     const top = 'Maya Okafor\nRegistered Nurse\nmaya.okafor@example.com';
     expect(hideDetails(top).text).toBe('{{name}}\nRegistered Nurse\n{{email_1}}');

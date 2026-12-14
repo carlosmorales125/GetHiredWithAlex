@@ -111,8 +111,19 @@ export function Onboarding({ step, onDone }: { step: OnboardingStep; onDone: () 
     heading.current?.focus({ preventScroll: true });
   }, [step]);
 
+  const wasEditing = useRef(false);
+  useEffect(() => {
+    // The button that led back here is gone.
+    if (wasEditing.current && resume === null) heading.current?.focus();
+    wasEditing.current = resume !== null;
+  }, [resume]);
+
   const go = (onboarding: OnboardingStep) => save.mutate({ onboarding });
-  const finish = () => save.mutate({ onboarding: 'done' }, { onSuccess: onDone });
+  const finish = () => {
+    // First, because this screen can be gone before the save reports back.
+    onDone();
+    save.mutate({ onboarding: 'done' });
+  };
   const next = ONBOARDING_STEPS[index + 1];
   const previous = ONBOARDING_STEPS[index - 1];
   const Content = STEPS[step];

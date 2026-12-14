@@ -43,7 +43,7 @@ test('leads a new user from the first start to a finished resume', async ({ laun
   // Looking at the resume doesn't end the setup.
   await next.getByRole('button', { name: 'Edit nurse' }).click();
   await next.getByRole('button', { name: 'All resumes' }).click();
-  await expect(next.getByRole('heading', { name: 'Add your resumes' })).toBeVisible();
+  await expect(next.getByRole('heading', { name: 'Add your resumes' })).toBeFocused();
 
   await next.getByRole('button', { name: 'Continue' }).click();
   await expect(next.getByRole('heading', { name: 'Alex is ready' })).toBeFocused();

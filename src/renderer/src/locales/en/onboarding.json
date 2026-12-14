@@ -10,7 +10,7 @@
     "title": "Welcome",
     "lead": "Alex is an AI assistant that helps you apply for jobs, starting from the resumes you already have.",
     "free": "Alex is free and open source, and has no accounts of its own.",
-    "private": "Your resumes are kept on this computer. They are only sent to the AI model you choose, and your contact details are taken out first.",
+    "private": "Your resumes are kept on this computer. Their text is only sent to the AI model you choose, after Alex takes out the contact details it finds.",
     "truthful": "Alex compares what it reads with your own file and shows you anything to check. You have the last word.",
     "next": "Setup has three short steps: choose an AI, add your resumes, and you're done. You can change everything later in Settings."
   },

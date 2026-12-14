@@ -87,6 +87,19 @@ describe('the import graph', () => {
     expect(resume.certifications).toHaveLength(2);
   });
 
+  it('moves an introduction that the model put under "other"', async () => {
+    const answer = {
+      ...structuredClone(recordedNurse.answer),
+      summary: '',
+      other: [{ title: 'SUMMARY:', items: [recordedNurse.answer.summary] }],
+    };
+    const { runner } = setup([answer]);
+    const text = await read('nurse.pdf', 'pdf');
+    await runner.start({ runId, graph: 'import_resume', input: { text } });
+    expect(result().resume.basics.summary).toBe(recordedNurse.answer.summary);
+    expect(result().resume.other).toEqual([]);
+  });
+
   it('puts real links back in their place', async () => {
     const { runner } = setup([developer.answer]);
     await runner.start({

@@ -144,7 +144,7 @@ async function start(environment: Environment): Promise<void> {
     database,
     folder: environment.documentsFolder,
     runs,
-    read: (file) => worker.call('documents:read', file),
+    read: (file) => worker.call('documents:read', file, { timeoutMs: 60_000 }),
     onChange: () => send('resumes:changed', resumes.list()),
   });
   worker.onHarnessEvent((event) => runs.hear(event));

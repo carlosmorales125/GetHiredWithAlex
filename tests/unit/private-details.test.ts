@@ -132,6 +132,35 @@ describe('hideDetails', () => {
     expect(restore(text)).toBe('Registered Nurse\nMaya Okafor\nMercy Hospital 2');
   });
 
+  it('keeps a title after the name apart from the address', () => {
+    const { text, details } = hideDetails(
+      'Jane Doe, RN | jane.doe@example.com | (404) 555-0142\nAtlanta, GA\nNurse',
+    );
+    expect(details).toMatchObject({ name: 'Jane Doe', location: 'Atlanta, GA' });
+    expect(text).toMatch(/^\{\{name\}\}, RN/);
+  });
+
+  it('finds the name below a sidebar, with the help of the email address', () => {
+    const sidebar = ['jane.doe@example.com', ...Array<string>(20).fill('Skill number one')];
+    const { text, details } = hideDetails([...sidebar, 'JANE DOE', 'Nurse'].join('\n'));
+    expect(details.name).toBe('JANE DOE');
+    expect(text).not.toMatch(/jane|doe/i);
+  });
+
+  it("doesn't take the contact details of a reference for the person's own", () => {
+    const body = Array<string>(12).fill('Cared for patients.').join('\n');
+    const reference = 'REFERENCES\nCarla Ruiz, carla@example.org, (404) 555-0199, or 555-0142';
+    const { text, details } = hideDetails(`Jane Doe\n${body}\n${reference}`);
+    expect(details).toMatchObject({ name: 'Jane Doe', email: '', phone: '' });
+    expect(text).not.toMatch(/carla@|0199|0142/);
+  });
+
+  it("takes the person's own contact details from the end of the text", () => {
+    const body = Array<string>(12).fill('Cared for patients.').join('\n');
+    const { details } = hideDetails(`Jane Doe\n${body}\njane.doe@example.com\n(404) 555-0142`);
+    expect(details).toMatchObject({ email: 'jane.doe@example.com', phone: '(404) 555-0142' });
+  });
+
   it('works without any details', () => {
     expect(hideDetails('3 years of experience in sales and marketing').details).toEqual({
       name: '',

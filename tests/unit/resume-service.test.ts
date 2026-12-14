@@ -23,7 +23,7 @@ let runs: RunService;
 let service: ResumeService;
 let problem: DocumentProblem | null;
 
-function create() {
+function create(onChange = () => {}) {
   runs = new RunService({
     database,
     targets: () => Promise.resolve({}),
@@ -45,7 +45,7 @@ function create() {
           ? { ok: false as const, problem }
           : { ok: true as const, text: readFileSync(path, 'utf8') },
       ),
-    onChange: () => {},
+    onChange,
   });
 }
 beforeEach(() => {
@@ -217,6 +217,10 @@ describe('after a restart', () => {
     const id = await add();
     await vi.waitFor(() => expect(started()).toHaveLength(1));
     await runs.discard(service.get(id)!.runId!);
+    // Nobody can be told yet: the app is still starting.
+    create(() => {
+      throw new Error('too early');
+    });
     create();
     expect(service.get(id)!.runId).toBeNull();
     service.startNext();

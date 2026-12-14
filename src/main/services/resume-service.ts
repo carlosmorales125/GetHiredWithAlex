@@ -63,8 +63,8 @@ export class ResumeService {
   constructor(private readonly options: Options) {
     const known = new Set(options.runs.list().map(({ id }) => id));
     for (const { id, runId } of this.rows()) {
-      // Its run is gone, so it waits for a new one.
-      if (runId && !known.has(runId)) this.change(id, { runId: null });
+      // Its run is gone, so it waits for a new one. The app is still starting: nobody to tell.
+      if (runId && !known.has(runId)) this.write(id, { runId: null });
     }
   }
 
@@ -256,12 +256,16 @@ export class ResumeService {
   }
 
   private change(id: string, values: Partial<Row>): void {
+    this.write(id, values);
+    this.options.onChange();
+  }
+
+  private write(id: string, values: Partial<Row>): void {
     this.options.database?.db
       .update(table)
       .set({ ...values, updatedAt: Date.now() })
       .where(eq(table.id, id))
       .run();
-    this.options.onChange();
   }
 
   private freeName(wanted: string): string {

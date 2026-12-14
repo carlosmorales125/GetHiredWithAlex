@@ -2,7 +2,7 @@ import { END, START, StateGraph, StateSchema } from '@langchain/langgraph';
 import { z } from 'zod';
 import { resumeSchema, resumeSectionsSchema } from '@shared/resume';
 import { hideDetails, removeForbidden } from '../guards/private-details';
-import { findMissing, findUnsupported, tidy } from '../guards/truth';
+import { findMissing, findUnsupported, placeSummary, tidy } from '../guards/truth';
 import { prompts } from '../prompts';
 import { estimateTokens } from '../tokens';
 import type { GraphContext } from './context';
@@ -59,7 +59,7 @@ export function buildImportResume({ modelFor, retry }: GraphContext) {
           // The whole resume comes back, with the names of the fields around it.
           answerTokens: Math.ceil(estimateTokens(resume) * 1.5) + 500,
         });
-        return { answer: tidy(answer), attempts: attempts + 1 };
+        return { answer: tidy(placeSummary(answer)), attempts: attempts + 1 };
       },
       { retryPolicy: retry },
     )

@@ -9,7 +9,7 @@
     "reading": "Opening {file}…",
     "added": "{file} was added.",
     "local": "Alex reads them with {model}, on your computer.",
-    "remote": "Alex reads them with {model}, which is not on your computer. Your name, email address, phone number and street address are taken out first. The rest of the text is sent.",
+    "remote": "Alex reads them with {model}, which is not on your computer. Alex first takes out the name, email addresses, phone numbers and street address it finds. The rest of the text is sent, including employers, schools and dates.",
     "noModel": "No AI model is set up yet. You can add files now and fill in the details yourself, or set up a model first.",
     "setUp": "Set up a model"
   },

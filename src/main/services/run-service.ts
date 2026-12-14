@@ -35,6 +35,9 @@ export class RunService {
    */
   private handover: { id: string; sent: boolean } | null = null;
 
+  /** Deleted, but the worker may still be stopping them. */
+  private readonly leaving = new Set<string>();
+
   constructor(private readonly options: Options) {
     for (const row of options.database?.db.select().from(agentRuns).all() ?? []) {
       const graph = graphNameSchema.safeParse(row.graph);
@@ -93,8 +96,12 @@ export class RunService {
     this.withdraw(id);
     this.views.delete(id);
     this.options.database?.db.delete(agentRuns).where(eq(agentRuns.id, id)).run();
+    this.leaving.add(id);
     this.options.onChange();
     await this.forgetProgress(id);
+    this.leaving.delete(id);
+    // Whoever waited for Alex to be free can go on.
+    this.options.onChange();
   }
 
   /** Runs a graph that asks nothing. Returns null when it doesn't finish. */
@@ -173,6 +180,7 @@ export class RunService {
     return (
       this.handover !== null ||
       this.waiting.size > 0 ||
+      this.leaving.size > 0 ||
       this.list().some(({ status }) => status === 'running')
     );
   }
@@ -216,6 +224,7 @@ export class RunService {
   private finishWaiting(runId: string, result: unknown): void {
     this.waiting.get(runId)?.(result);
     this.waiting.delete(runId);
+    this.options.onChange();
   }
 
   private async forgetProgress(runId: string): Promise<void> {

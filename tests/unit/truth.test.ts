@@ -73,6 +73,12 @@ Carmen Ruiz, head nurse, {{phone_2}}`;
   it('finds nothing when all lines are there, apart from headings and contact details', () => {
     expect(findMissing(resumeSectionsSchema.parse(complete), text)).toEqual([]);
   });
+  it('finds a line that was hidden as a possible name, and then dropped', () => {
+    const hidden = '{{name}}\n{{name_2}}\n' + text.split('\n').slice(1).join('\n');
+    const resume = resumeSectionsSchema.parse(complete);
+    expect(findMissing(resume, hidden)).toEqual(['{{name_2}}']);
+    expect(findMissing({ ...resume, label: '{{name_2}}' }, hidden)).toEqual([]);
+  });
   it('finds a job that was left out', () => {
     const short = resumeSectionsSchema.parse({ work: complete.work.slice(0, 1) });
     expect(findMissing(short, text)).toEqual([

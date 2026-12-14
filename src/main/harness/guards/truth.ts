@@ -82,11 +82,15 @@ const PLACEHOLDER = /\{\{\w+\}\}/g;
  * so. Headings don't count, and neither do lines with the contact details of other people.
  */
 export function findMissing(resume: unknown, source: string): string[] {
-  const all = simplify(textsIn(resume).join(' \n '));
+  const everything = textsIn(resume).join(' \n ');
+  const all = simplify(everything);
   const words = new Set(all.split(' '));
   const joined = all.replaceAll(' ', '');
   return source.split('\n').filter((line) => {
     if (/\{\{(?:email|phone)_/.test(line)) return false;
+    // Taken out as a possible name. If it was a title, the model should have copied its mark.
+    const marks = line.match(/\{\{name_\d+\}\}/g) ?? [];
+    if (marks.some((mark) => !everything.includes(mark))) return true;
     const text = simplify(line.replace(PLACEHOLDER, ' '));
     const parts = text.split(' ').filter(Boolean);
     if (WITHOUT_SPACES.test(text)) {
@@ -96,6 +100,18 @@ export function findMissing(resume: unknown, source: string): string[] {
     const isHeading = parts.length <= 4 && !/[\p{N},]/u.test(line);
     return !isHeading && parts.filter((word) => words.has(word)).length < parts.length * 0.6;
   });
+}
+
+/** The heading of an introduction, in the languages of the app. */
+const SUMMARY_HEADING =
+  /^(?:(?:professional |career |executive )?(?:summary|profile)|about(?: me)?|objective|perfil(?: profesional| profissional)?|resumen(?: profesional)?|resumo(?: profissional)?|sobre (?:mí|mim)|profil(?: professionnel)?|à propos|kurzprofil|über mich|profil singkat|ringkasan|tentang saya|о себе|обо мне|个人简介|自我评价|自己pr|職務要約|نبذة(?: عني)?|الملخص|تعارف|خلاصہ|सारांश|परिचय|সারসংক্ষেপ|পরিচিতি|సారాంశం|giới thiệu|mục tiêu nghề nghiệp|tóm tắt)\s*[:：]?$/iu;
+
+/** Models sometimes file the introduction under "other", because it has a heading of its own. */
+export function placeSummary<T extends Sections & { summary: string }>(resume: T): T {
+  const found = resume.other.find(({ title }) => SUMMARY_HEADING.test(title.trim()));
+  if (!found || resume.summary.trim()) return resume;
+  const summary = found.items.join('\n');
+  return { ...resume, summary, other: resume.other.filter((section) => section !== found) };
 }
 
 const hasText = (value: unknown) => textsIn(value).some((text) => text.trim());

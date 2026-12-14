@@ -124,27 +124,43 @@ function hidePhones(run: string, hide: (phone: string) => string): string {
   return parts.map((part) => part.replace(part.trim(), () => hide(part.trim()))).join('');
 }
 
+/** A number without an area code, as in "555-0142". Too short to tell from others by itself. */
+const SHORT_PHONE = /(?<![\p{Nd}.-])\p{Nd}{3}[-.]\p{Nd}{4}(?![\p{Nd}.-])/gu;
+
 const NAME_LABEL =
   /^(?:full name|name|nombre(?: completo)?|nom|nome(?: completo)?|nama(?: lengkap)?|имя|фио|họ (?:và )?tên|姓名|氏名|名前|الاسم|نام|नाम|नाव|নাম|పేరు)\s*[:：]\s*/iu;
 const CJK_NAME = /^[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]{2,6}$/u;
 const fold = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 
-/** Looks for the person's name in the first lines. */
-function findNames(top: string[], emails: string[]): string[] {
-  const texts = top
-    .slice(0, 5)
-    .flatMap((line) => line.split(SEPARATOR))
-    .map((segment) => {
-      const value = segment.replace(NAME_LABEL, '');
-      return { text: value.split(/[,，(]/)[0]!.trim(), labelled: value !== segment };
-    })
-    .filter(
-      ({ text }) => text.length <= 50 && !TITLE.test(text) && /^[\p{L}\p{M} .'’-]+$/u.test(text),
-    );
+/** How much of "maya.okafor" a text spells, from 0 to 1. */
+function spells(text: string, mailbox: string): number {
+  const found = fold(text)
+    .split(/[^a-z]+/)
+    .filter((word) => word.length >= 3 && mailbox.includes(word));
+  return found.join('').length / (mailbox.replace(/[^a-z]/g, '').length || 1);
+}
+/** "nurse.jobs" has a word of "Registered Nurse" too, but that isn't a name. */
+const SPELLED = 0.6;
+
+/** Looks for the person's name in the first lines, and below them if the email address confirms it. */
+function findNames(lines: string[]): string[] {
+  const atTop = lines.slice(0, TOP_LINES).join('\n').match(EMAIL);
+  const emails = atTop ?? lines.join('\n').match(EMAIL) ?? [];
+  const mailboxes = emails.map((email) => fold(email.split('@')[0]!));
+  const textsOf = (part: string[]) =>
+    part
+      .flatMap((line) => line.split(SEPARATOR))
+      .map((segment) => {
+        const value = segment.replace(NAME_LABEL, '');
+        return { text: value.split(/[,，(]/)[0]!.trim(), labelled: value !== segment };
+      })
+      .filter(
+        ({ text }) => text.length <= 50 && !TITLE.test(text) && /^[\p{L}\p{M} .'’-]+$/u.test(text),
+      );
+  const texts = textsOf(lines.slice(0, 5));
   const labelled = texts.filter((candidate) => candidate.labelled);
   if (labelled.length > 0) return labelled.map(({ text }) => text);
 
-  const mailboxes = emails.map((email) => fold(email.split('@')[0]!));
   const score = (text: string) => {
     const words = fold(text)
       .split(/[^a-z]+/)
@@ -156,13 +172,13 @@ function findNames(top: string[], emails: string[]): string[] {
     .map(({ text }) => text)
     .filter((text) => score(text) > 0)
     .sort((a, b) => score(b) - score(a));
-  // "maya.okafor" spells the name. "nurse.jobs" only looks like a line that isn't it.
-  const spelled = fold(matching[0] ?? '')
-    .split(/[^a-z]+/)
-    .filter((word) => word.length >= 3 && mailboxes[0]!.includes(word))
-    .join('').length;
-  const letters = (mailboxes[0] ?? '').replace(/[^a-z]/g, '').length;
-  if (matching.length > 0 && spelled >= letters * 0.6) return matching;
+  if (matching[0] && spells(matching[0], mailboxes[0]!) >= SPELLED) return matching;
+  // Next to a sidebar, the name can come after all of it.
+  const below = mailboxes[0]
+    ? textsOf(lines.slice(5))
+        .map(({ text }) => text)
+        .filter((text) => spells(text, mailboxes[0]!) >= SPELLED)
+    : [];
 
   // Nothing to go by but the look of it, so every line that could be a name counts as one.
   const nameLike = texts
@@ -173,7 +189,9 @@ function findNames(top: string[], emails: string[]): string[] {
       const named = words.every((word) => /^[\p{Lu}\p{Lo}]/u.test(word) || PARTICLE.test(word));
       return named && words.length >= 2 && words.length <= 6;
     });
-  return [...new Set([...matching, ...nameLike])];
+  // An email address further down can be someone else's, such as a reference.
+  const inOrder = atTop ? [below, matching, nameLike] : [matching, nameLike, below];
+  return [...new Set(inOrder.flat())];
 }
 
 const escape = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -204,13 +222,26 @@ export function hideDetails(original: string) {
   };
 
   const lines = original.split('\n');
-  const top = lines.slice(0, TOP_LINES);
-  const names = findNames(top, top.join('\n').match(EMAIL) ?? []);
+  const emails = (part: string[]) => part.join('\n').match(EMAIL) ?? [];
+  const names = findNames(lines);
   details.name = names[0] ?? '';
+  /** The person's own details are at the top, or next to an email address with their name. */
+  let contactLine = -Infinity;
+  const isOwn = (index: number) => index < TOP_LINES || Math.abs(index - contactLine) <= 2;
 
   const result = lines.map((line, index) => {
     const atTop = index < TOP_LINES;
+    const own = emails([line]).find(
+      (email) => spells(details.name, fold(email.split('@')[0]!)) >= SPELLED,
+    );
+    if (own) contactLine = index;
     let hidden = hideIn(line, atTop);
+    if (isOwn(index)) {
+      const found = (kind: string) =>
+        values.get(new RegExp(`\\{\\{(${kind}_\\d+)\\}\\}`).exec(hidden)?.[1] ?? '') ?? '';
+      details.email ||= own ?? found('email');
+      details.phone ||= found('phone');
+    }
     if (atTop) {
       const hasContact = hidden !== line;
       // Placeholders already in the line separate what is left of it.
@@ -218,18 +249,19 @@ export function hideDetails(original: string) {
       for (const piece of pieces) {
         const text = piece.replace(/^[\s,;]+|[\s,;]+$/g, '');
         const value = text.replace(ADDRESS_LABEL, '');
+        const isName = details.name !== '' && text.startsWith(details.name);
         const isAddress =
           value !== text ||
           (text.length <= 100 && POSTAL.test(text) && /\p{L}{2}/u.test(text)) ||
           (text.length <= 60 && STREET.test(text) && /\p{Nd}/u.test(text)) ||
-          PLACE_WITH_STATE.test(text) ||
-          (hasContact && PLACE.test(text));
+          // "Jane Doe, RN" looks like a city and a state.
+          (!isName && (PLACE_WITH_STATE.test(text) || (hasContact && PLACE.test(text))));
         if (!value || !isAddress) continue;
         details.location ||= value;
         hidden = hidden.replace(value, () => hide('address', value));
       }
     }
-    return hidden;
+    return hidden.replace(SHORT_PHONE, (phone) => hide('phone', phone));
   });
 
   let text = result.join('\n');
@@ -237,13 +269,9 @@ export function hideDetails(original: string) {
   for (const known of names) {
     const name = new RegExp(`(?<![\\p{L}\\p{M}])${escape(known)}(?![\\p{L}\\p{M}])`, 'giu');
     text = text.replace(name, (found) =>
-      found === details.name ? '{{name}}' : hide('name', found),
+      fold(found) === fold(details.name) ? '{{name}}' : hide('name', found),
     );
   }
-  const valuesOf = (kind: string) =>
-    [...values].filter(([token]) => token.startsWith(`${kind}_`)).map(([, value]) => value);
-  details.email = valuesOf('email')[0] ?? '';
-  details.phone = valuesOf('phone')[0] ?? '';
 
   /** Puts the real values back, anywhere in an answer. Made-up placeholders become nothing. */
   function restore<T>(value: T): T {

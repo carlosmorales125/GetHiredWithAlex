@@ -2,6 +2,27 @@
   "title": "Your details",
   "lead": "The facts job applications ask for, kept on this computer so Alex can fill in forms without asking you each time. Fill in as much or as little as you like.",
   "notEncrypted": "Your details aren't encrypted, because this computer has no system keychain Alex can use to keep a key safe.",
+  "import": {
+    "title": "Take details from a resume",
+    "lead": "Alex reads these from your resume with plain code. Uncheck anything you don't want kept, then add the rest.",
+    "noResume": "Add a resume first, and Alex can take your details from it.",
+    "resume": "Resume",
+    "found": "Found in {name}",
+    "nothing": "Everything Alex found in this resume is in Your details.",
+    "add": "Add the chosen details",
+    "added": "{count, plural, one {Added # detail to Your details.} other {Added # details to Your details.}}",
+    "item": {
+      "person": "Name: {value}",
+      "email": "Email: {value}",
+      "phone": "Phone: {value}",
+      "address": "Address: {value}",
+      "link": "Link: {value}",
+      "job": "Job: {value}",
+      "school": "School: {value}",
+      "certification": "Certification: {value}",
+      "skill": "Skill: {value}"
+    }
+  },
   "pages": "Pages of Your details",
   "category": {
     "contact": {

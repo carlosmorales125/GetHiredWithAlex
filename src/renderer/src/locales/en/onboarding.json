@@ -26,6 +26,10 @@
     "title": "Add past cover letters (optional)",
     "lead": "Do you have cover letters you've written before? Alex can learn how you write and match your style. You can skip this step, and add letters later in Settings."
   },
+  "details": {
+    "title": "Add your details (optional)",
+    "lead": "Job applications ask for the same facts again and again. Alex keeps them on this computer, under Your details, and fills them in for you. Here is what Alex found in your resume."
+  },
   "ready": {
     "title": "Alex is ready",
     "titleMissing": "Almost ready",

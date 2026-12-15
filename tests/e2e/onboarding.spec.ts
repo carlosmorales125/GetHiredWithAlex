@@ -22,7 +22,7 @@ test('leads a new user from the first start to a finished resume', async ({ laun
   const { page } = first;
   await expect(page).toHaveTitle('Set up Alex – Alex');
   await expect(page.getByRole('heading', { name: 'Welcome' })).toBeVisible();
-  await expect(page.getByText('Step 1 of 5')).toBeVisible();
+  await expect(page.getByText('Step 1 of 6')).toBeVisible();
   await expect(page.getByRole('navigation')).toHaveCount(0);
   await page.getByRole('button', { name: 'Continue' }).click();
 
@@ -49,6 +49,33 @@ test('leads a new user from the first start to a finished resume', async ({ laun
   await expect(
     next.getByRole('heading', { name: 'Add past cover letters (optional)' }),
   ).toBeFocused();
+  await next.getByRole('button', { name: 'Continue' }).click();
+
+  // What the resume says, kept only once the user agrees.
+  await expect(next.getByRole('heading', { name: 'Add your details (optional)' })).toBeFocused();
+  const found = next.getByRole('group', { name: 'Found in \u2068nurse\u2069' });
+  const job = found.getByRole('checkbox', {
+    name: /^Job: \u2068Charge Nurse, Emergency Department/,
+  });
+  await expect(job).toBeChecked();
+  const certificate = found.getByRole('checkbox', {
+    name: 'Certification: \u2068Registered Nurse\u2069',
+  });
+  await certificate.uncheck();
+  expect(await next.evaluate(() => window.api.personal.list())).toEqual([]);
+  await next.getByRole('button', { name: 'Add the chosen details' }).click();
+  await expect(job).toHaveCount(0);
+  await expect(certificate).not.toBeChecked();
+  const kept = await next.evaluate(() => window.api.personal.list());
+  expect(kept.some((item) => item.kind === 'job' && item.source.startsWith('resume:'))).toBe(true);
+  expect(
+    kept.some(
+      (item) =>
+        item.kind === 'certification' &&
+        (item.data as { name: string }).name === 'Registered Nurse',
+    ),
+  ).toBe(false);
+
   await next.getByRole('button', { name: 'Continue' }).click();
   await expect(next.getByRole('heading', { name: 'Alex is ready' })).toBeFocused();
   await next.getByRole('button', { name: 'Finish' }).click();
@@ -79,6 +106,8 @@ test('says what is missing when nothing was set up', async ({ launch }) => {
   await page.getByRole('button', { name: 'Continue' }).click();
   await page.getByRole('button', { name: 'Continue' }).click();
   await page.getByRole('button', { name: 'Continue' }).click();
+  await expect(page.getByText(/Add a resume first/)).toBeVisible();
+  await page.getByRole('button', { name: 'Continue' }).click();
   await expect(page.getByRole('heading', { name: 'Almost ready' })).toBeVisible();
   await expect(page.getByText(/no AI model yet/)).toBeVisible();
   await expect(page.getByText(/no resume yet/)).toBeVisible();
@@ -91,7 +120,7 @@ for (const direction of ['ltr', 'rtl'] as const) {
       ...(direction === 'rtl' ? { ALEX_PSEUDO_RTL: '1' } : {}),
     });
     await resize(app, 960, 640);
-    for (const step of ['welcome', 'ai', 'resumes', 'letters', 'ready'] as const) {
+    for (const step of ['welcome', 'ai', 'resumes', 'letters', 'details', 'ready'] as const) {
       await page.evaluate((onboarding) => window.api.settings.set({ onboarding }), step);
       await expect(page.locator(`[data-step=${step}]`)).toBeVisible();
       for (const theme of ['light', 'dark'] as const) {

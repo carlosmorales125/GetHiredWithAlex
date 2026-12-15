@@ -1,5 +1,16 @@
-import { expect, test } from './app';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { startModelServer } from '../fixtures/local-server';
+import { expect, root, test } from './app';
 import { layoutProblems, showTheme, violationsOn } from './layout';
+
+const developer = JSON.stringify(
+  (
+    JSON.parse(readFileSync(join(root, 'tests/fixtures/resumes/developer.json'), 'utf8')) as {
+      answer: unknown;
+    }
+  ).answer,
+);
 
 test('keeps Your details as the user types, page by page', async ({ launch }) => {
   const { page } = await launch();
@@ -129,3 +140,53 @@ for (const [name, extra] of [
     }
   });
 }
+
+test('takes details from a resume only once the user agrees', async ({ launch }) => {
+  const server = await startModelServer();
+  try {
+    const { page } = await launch({ ALEX_OLLAMA_URL: server.url });
+    await page.evaluate(() => window.api.settings.set({ use_local: true, use_openrouter: false }));
+    server.state.answers = [developer];
+    await page.evaluate(
+      async (data) => window.api.resumes.import({ name: 'dev.docx', data: new Uint8Array(data) }),
+      [...readFileSync(join(root, 'tests/fixtures/resumes/developer.docx'))],
+    );
+    await expect
+      .poll(() => page.evaluate(async () => (await window.api.resumes.list())[0]?.ready))
+      .toBe(true);
+
+    await page
+      .getByRole('navigation', { name: 'Main' })
+      .getByRole('button', { name: 'Your details' })
+      .click();
+    await page.getByText('Take details from a resume').click();
+    const found = page.getByRole('group', { name: 'Found in \u2068dev\u2069' });
+    await expect(
+      found.getByRole('checkbox', {
+        name: 'Job: \u2068Senior Software Engineer, Lantern Freight Systems\u2069',
+      }),
+    ).toBeChecked();
+    await found.getByRole('checkbox', { name: 'Skill: \u2068Terraform\u2069' }).uncheck();
+    await page.getByRole('button', { name: 'Add the chosen details' }).click();
+    await expect(
+      page.getByRole('status').filter({ hasText: /^Added \d+ details to Your details\.$/ }),
+    ).toBeAttached();
+
+    // What is left is only what the user didn't choose.
+    await expect(found.getByRole('checkbox')).toHaveCount(1);
+    await expect(
+      found.getByRole('checkbox', { name: 'Skill: \u2068Terraform\u2069' }),
+    ).not.toBeChecked();
+    const kept = await page.evaluate(() => window.api.personal.list());
+    expect(kept.filter((item) => item.kind === 'job')).toHaveLength(2);
+    expect(
+      kept.some(
+        (item) => item.kind === 'skill' && (item.data as { name: string }).name === 'Terraform',
+      ),
+    ).toBe(false);
+    await page.getByRole('button', { name: 'Employment history' }).click();
+    await expect(page.getByText('From the resume \u2068dev\u2069').first()).toBeVisible();
+  } finally {
+    await server.close();
+  }
+});

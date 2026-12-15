@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { PERSONAL_CATEGORY_NAMES, type PersonalCategory } from '@shared/personal';
 import { CategoryPage } from '@/components/personal/category';
+import { FromResume } from '@/components/personal/from-resume';
 import { Screen } from '@/components/screen';
 import { ProblemText } from '@/components/settings/fields';
 import { useNavigate } from '@/lib/navigation';
@@ -23,6 +24,13 @@ export function Details(props: { takeFocus: boolean; page?: string | undefined }
           <ProblemText>{t('notEncrypted')}</ProblemText>
         </div>
       )}
+      <details className="mt-6">
+        <summary className="min-h-6 w-fit cursor-pointer font-semibold text-primary underline-offset-4 hover:underline">
+          {t('import.title')}
+        </summary>
+        <p className="mt-3">{t('import.lead')}</p>
+        <FromResume />
+      </details>
       <nav aria-label={t('pages')} className="mt-6">
         <ul className="flex flex-wrap gap-x-5 gap-y-1">
           {PERSONAL_CATEGORY_NAMES.map((category) => (

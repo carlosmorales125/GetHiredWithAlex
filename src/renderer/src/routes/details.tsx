@@ -3,6 +3,7 @@ import { PERSONAL_CATEGORY_NAMES, type PersonalCategory } from '@shared/personal
 import { CategoryPage } from '@/components/personal/category';
 import { SavedAnswers } from '@/components/personal/answers';
 import { FromResume } from '@/components/personal/from-resume';
+import { ProviderNotice } from '@/components/provider-notice';
 import { Screen } from '@/components/screen';
 import { ProblemText } from '@/components/settings/fields';
 import { useNavigate } from '@/lib/navigation';
@@ -28,6 +29,7 @@ export function Details(props: { takeFocus: boolean; page?: string | undefined }
           <ProblemText>{t('notEncrypted')}</ProblemText>
         </div>
       )}
+      <ProviderNotice level={2} />
       <details className="mt-6">
         <summary className="min-h-6 w-fit cursor-pointer font-semibold text-primary underline-offset-4 hover:underline">
           {t('import.title')}

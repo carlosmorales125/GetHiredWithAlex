@@ -6,6 +6,7 @@ import { AddFiles } from '@/components/add-files';
 import { FromResume } from '@/components/personal/from-resume';
 import { ResumeEditor } from '@/components/resumes/editor';
 import { ResumeLibrary } from '@/components/resumes/library';
+import { ProviderNotice } from '@/components/provider-notice';
 import { Screen } from '@/components/screen';
 import { InterfaceLanguage } from '@/components/settings/appearance-settings';
 import { ProblemText } from '@/components/settings/fields';
@@ -39,6 +40,7 @@ function ChooseAi() {
       <p className="mt-3">{t('ai.lead')}</p>
       <OpenRouterSettings />
       <LocalSettings />
+      <ProviderNotice level={3} />
     </>
   );
 }

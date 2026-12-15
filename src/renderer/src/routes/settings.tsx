@@ -1,5 +1,8 @@
 import { useTranslation } from 'react-i18next';
 import { LetterSettings } from '@/components/letters/letter-settings';
+import { ProviderNotice } from '@/components/provider-notice';
+import { Button } from '@/components/ui/button';
+import { useNavigate } from '@/lib/navigation';
 import { Screen } from '@/components/screen';
 import { ResumeLibrary } from '@/components/resumes/library';
 import { AgentSettings } from '@/components/settings/agent-settings';
@@ -13,6 +16,7 @@ import { OpenRouterSettings } from '@/components/settings/openrouter-settings';
 const SECTIONS = [
   'providers',
   'models',
+  'details',
   'resumes',
   'letters',
   'agent',
@@ -23,6 +27,7 @@ const SECTIONS = [
 
 export function Settings({ takeFocus }: { takeFocus: boolean }) {
   const { t } = useTranslation('settings');
+  const navigate = useNavigate();
   return (
     <Screen name={t('title')} heading={t('title')} takeFocus={takeFocus}>
       <nav aria-label={t('contents')} className="mt-4">
@@ -51,6 +56,13 @@ export function Settings({ takeFocus }: { takeFocus: boolean }) {
         <LocalSettings />
       </Section>
       <ModelSettings />
+      <Section id="details" title={t('details.title')}>
+        <p className="mt-3">{t('details.description')}</p>
+        <ProviderNotice level={3} showPrivate={false} />
+        <Button variant="outline" className="mt-4" onClick={() => navigate({ screen: 'details' })}>
+          {t('details.open')}
+        </Button>
+      </Section>
       <Section id="resumes" title={t('resumes.title')}>
         <p className="mt-3">{t('resumes.description')}</p>
         <ResumeLibrary item="h3" />

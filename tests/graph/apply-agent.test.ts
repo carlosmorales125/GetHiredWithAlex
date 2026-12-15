@@ -2,7 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { DEFAULT_AGENT_LIMITS, type ApplyQuestion, type FillSetup } from '@shared/apply';
 import { graphContracts, harnessEvents, type HarnessEvent } from '@shared/harness';
 import { openCheckpoints, type Checkpoints } from '../../src/main/harness/checkpointer';
@@ -165,6 +165,38 @@ describe('the browser agent', () => {
       status: 'blocked',
     });
     expect(events.filter(({ type }) => type === 'harness:progress').length).toBeLessThan(200);
+  });
+
+  it('counts only the time Alex works toward the minutes limit, not the time it waits for the user', async () => {
+    const pages = mockSite();
+    pages[1]!.fields.push({ ref: 'e13', role: 'textbox', name: 'Badge number', required: true });
+    const { start, answer } = run({ pages });
+    let now = Date.parse('2027-01-04T09:00:00Z');
+    const clock = vi.spyOn(Date, 'now').mockImplementation(() => now);
+    try {
+      await start(setup({ limits: { ...DEFAULT_AGENT_LIMITS, maxMinutes: 5 } }));
+      expect(question().kind).toBe('ask_person');
+      // The user answers the next morning.
+      now += 20 * 60 * 60_000;
+      await answer({ action: 'answer', value: 'B-1234', save: null });
+      expect(question()).toMatchObject({ kind: 'review_before_submit', reason: 'final' });
+    } finally {
+      clock.mockRestore();
+    }
+  });
+
+  it('stops for review once Alex has worked past the minutes limit', async () => {
+    const { start, log } = run();
+    let now = Date.parse('2027-01-04T09:00:00Z');
+    // Every look at the clock is a minute later: the form takes long to fill.
+    const clock = vi.spyOn(Date, 'now').mockImplementation(() => (now += 60_000));
+    try {
+      await start(setup({ limits: { ...DEFAULT_AGENT_LIMITS, maxMinutes: 5 } }));
+      expect(question()).toMatchObject({ kind: 'review_before_submit', reason: 'budget' });
+      expect(log.submitted).toBe(false);
+    } finally {
+      clock.mockRestore();
+    }
   });
 
   it('never offers to keep a pay answer it asks for', async () => {

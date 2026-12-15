@@ -96,12 +96,14 @@ function Body({ application, run }: { application: ApplicationSummary; run: RunV
   const navigate = useNavigate();
   const nameOf = useResumeNames();
   const question = applicationQuestionSchema.safeParse(run?.question);
-  const asking = run?.status === 'question' && question.success && !application.answered;
+  const asked = run?.status === 'question' && question.success && !application.answered;
+  const fitQuestion = asked && question.data.kind === 'fit_check' ? question.data : null;
+  const asking = fitQuestion !== null;
   const { fits, resumeId } = application;
   return (
     <>
       <Progress application={application} run={run} />
-      {asking && <FitCheck id={application.id} fits={question.data.fits} />}
+      {fitQuestion && <FitCheck id={application.id} fits={fitQuestion.fits} />}
       {!asking && fits.length > 0 && (
         <section aria-labelledby="fit-title" className="mt-8 border-t border-border pt-6">
           <h2 id="fit-title" className="text-2xl font-bold">

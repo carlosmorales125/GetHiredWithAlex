@@ -5,6 +5,17 @@ import { keepStated } from '../guards/posting';
 import { prompts } from '../prompts';
 import type { GraphContext } from './context';
 import {
+  afterLetterCheck,
+  afterResumeCheck,
+  afterReview,
+  checkLetterTruth,
+  checkResumeTruth,
+  documentFields,
+  reviewDocuments,
+  tailorResume,
+  writeCoverLetter,
+} from './nodes/documents';
+import {
   afterFitCheck,
   allAssessed,
   assessFit,
@@ -25,6 +36,7 @@ const State = new StateSchema({
   job: jobSchema.nullable().default(null),
   language: z.string().default(''),
   ...fitFields,
+  ...documentFields,
 });
 
 /**
@@ -32,11 +44,16 @@ const State = new StateSchema({
  *
  * START ─► ingest_job ─► extract_job ─► check_job ─► END
  *   │           └─ the page can't be read ───────────▲
- *   └─ job known ─► assess_fit ─► judge_fit ─► select_resumes ─► END
+ *   └─ job known ─► assess_fit ─► judge_fit ─► select_resumes ─► tailor_resume …
  *                    ▲  └─ next resume  │ no resume has what is required
  *                    │                  ▼
  *                    └─ look again ─ fit_check ─► (continue) select_resumes
  *                                       └─ not a match ─► END
+ *
+ * tailor_resume ─► check_resume_truth ─► write_cover_letter ─► check_letter_truth ─► review_documents
+ *      ▲  problems, up to 2 more tries ┘     ▲  problems, up to 2 more tries ┘      │
+ *      └──────────── rewrite the resume ─────┴────────── rewrite the letter ─────────┤
+ *                                                                approved ─► END ◄─┘
  */
 export function buildApplication(context: GraphContext) {
   const { modelFor, readPage, retry } = context;
@@ -90,7 +107,29 @@ export function buildApplication(context: GraphContext) {
       assess_fit: 'assess_fit',
       select_resumes: 'select_resumes',
     })
-    .addEdge('select_resumes', END)
+    .addNode('tailor_resume', tailorResume(context), { retryPolicy: retry })
+    .addNode('check_resume_truth', checkResumeTruth)
+    .addNode('write_cover_letter', writeCoverLetter(context), { retryPolicy: retry })
+    .addNode('check_letter_truth', checkLetterTruth)
+    .addNode('review_documents', reviewDocuments)
+    .addEdge('select_resumes', 'tailor_resume')
+    .addEdge('tailor_resume', 'check_resume_truth')
+    .addConditionalEdges('check_resume_truth', afterResumeCheck, [
+      'tailor_resume',
+      'write_cover_letter',
+      'review_documents',
+    ])
+    .addEdge('write_cover_letter', 'check_letter_truth')
+    .addConditionalEdges('check_letter_truth', afterLetterCheck, [
+      'write_cover_letter',
+      'review_documents',
+    ])
+    .addConditionalEdges('review_documents', afterReview, {
+      end: END,
+      tailor_resume: 'tailor_resume',
+      write_cover_letter: 'write_cover_letter',
+      review_documents: 'review_documents',
+    })
     .addConditionalEdges('ingest_job', ({ problem }) => (problem ? END : 'extract_job'), [
       'extract_job',
       END,

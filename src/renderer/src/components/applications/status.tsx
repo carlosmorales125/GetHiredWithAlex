@@ -29,8 +29,13 @@ export function ApplicationStatus(props: {
     return <ProblemText>{t(`status.${state}`)}</ProblemText>;
   }
   const Icon =
-    state === 'ready' ? CircleCheck : state === 'question' ? MessageCircleQuestion : Hourglass;
-  const tone = state === 'ready' ? 'text-success' : state === 'question' ? 'text-primary' : '';
+    state === 'documents_ready'
+      ? CircleCheck
+      : state === 'question'
+        ? MessageCircleQuestion
+        : Hourglass;
+  const tone =
+    state === 'documents_ready' ? 'text-success' : state === 'question' ? 'text-primary' : '';
   return (
     <p className="flex items-start gap-2">
       <Icon aria-hidden className={`mt-1 size-4 shrink-0 ${tone || 'text-muted-foreground'}`} />

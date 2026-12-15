@@ -45,8 +45,20 @@ function setup(script: unknown[]) {
   const start = (resumes: ResumeForRun[], job: Job = physicianJob) =>
     runner.start({ runId, graph: 'application', input: { job, resumes, language: 'en' } });
   const answer = (given: unknown) => runner.answer({ runId, graph: 'application', answer: given });
-  return { runner, requests, start, answer };
+  /** Approves the documents as they are, which ends the run. */
+  const approve = async () => {
+    const asked = question();
+    if (asked.kind !== 'review_documents') throw new Error(`Asked ${asked.kind}`);
+    await answer({ action: 'approve', resume: asked.resume, letter: asked.letter });
+  };
+  return { runner, requests, start, answer, approve };
 }
+
+/** What comes after the fit check: a tailored resume as it was, and a short letter. */
+const WRITING = [
+  {},
+  { greeting: 'Hello,', paragraphs: ['I would like this job.'], closing: 'Thanks,' },
+];
 
 const last = () => events.at(-1)!;
 const result = () => {
@@ -100,22 +112,25 @@ describe('the fit check', () => {
   });
 
   it('looks again when the user adds a resume, and goes on with the one that fits', async () => {
-    const { requests, start, answer } = setup([
+    const { requests, start, answer, approve } = setup([
       developerForPhysician,
       developerForPhysician,
       physicianForPhysician,
+      ...WRITING,
     ]);
     await start([developerResume]);
     await answer({ action: 'reassess', resumes: [developerResume, physicianResume] });
-    expect(requests).toHaveLength(3);
+    expect(requests).toHaveLength(5);
+    await approve();
     const { fits, resumeId } = result();
     expect(resumeId).toBe(physicianResume.id);
     expect(fits.map(({ fit }) => fit)).toEqual(['mismatch', 'strong']);
   });
 
   it('goes straight on when a resume fits', async () => {
-    const { start } = setup([nurseForNurse]);
+    const { start, approve } = setup([nurseForNurse, ...WRITING]);
     await start([nurseResume], nurseJob);
+    await approve();
     expect(result()).toMatchObject({
       resumeId: nurseResume.id,
       declined: false,
@@ -124,9 +139,10 @@ describe('the fit check', () => {
   });
 
   it('goes on with the resume the user picks, all the same', async () => {
-    const { start, answer } = setup([developerForPhysician]);
+    const { start, answer, approve } = setup([developerForPhysician, ...WRITING]);
     await start([developerResume]);
     await answer({ action: 'continue', resumeId: developerResume.id });
+    await approve();
     expect(result()).toMatchObject({ resumeId: developerResume.id, declined: false });
   });
 
@@ -138,10 +154,11 @@ describe('the fit check', () => {
   });
 
   it('needs no model when the posting states no requirements', async () => {
-    const { requests, start } = setup([]);
+    const { requests, start, approve } = setup([...WRITING]);
     const job = { ...nurseJob, requirementsMust: [], requirementsNice: [] };
     await start([nurseResume, developerResume], job);
-    expect(requests).toEqual([]);
+    expect(requests.map(({ prompt }) => prompt.version)).not.toContain('assess-fit.v1');
+    await approve();
     expect(result()).toMatchObject({ resumeId: nurseResume.id, fits: [{ fit: 'unknown' }, {}] });
   });
 
@@ -149,9 +166,10 @@ describe('the fit check', () => {
     const first = setup([nurseForNurse, new HarnessError('offline')]);
     await first.start([nurseResume, developerResume], nurseJob);
     expect(last()).toMatchObject({ type: 'harness:error', payload: { error: 'offline' } });
-    const second = setup([says(['no', ''], ['no', ''], ['no', ''])]);
+    const second = setup([says(['no', ''], ['no', ''], ['no', '']), ...WRITING]);
     await second.runner.resume({ runId, graph: 'application' });
-    expect(second.requests).toHaveLength(1);
+    expect(second.requests).toHaveLength(3);
+    await second.approve();
     expect(JSON.stringify(second.requests[0]!.input)).toContain('Lantern Freight Systems');
     expect(result()).toMatchObject({
       resumeId: nurseResume.id,

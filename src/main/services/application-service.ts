@@ -1,14 +1,19 @@
 import { randomUUID } from 'node:crypto';
-import { eq, sql } from 'drizzle-orm';
+import { and, eq, sql } from 'drizzle-orm';
 import { z } from 'zod';
 import {
   APPLICATION_STATUSES,
+  applicationQuestionSchema,
+  claimSchema,
+  documentVersionSchema,
   resumeFitSchema,
   runAnswerSchema,
   type ApplicationAnswer,
   type ApplicationInput,
   type ApplicationStatus,
   type ApplicationSummary,
+  type ClaimProblem,
+  type DocumentVersion,
   type PrepareResult,
   type ResumeForRun,
   type RunAnswer,
@@ -16,7 +21,7 @@ import {
 import { graphContracts } from '@shared/harness';
 import type { Job } from '@shared/job';
 import type { AlexDatabase } from '../db';
-import { applications as table } from '../db/schema';
+import { applications as table, documents } from '../db/schema';
 import { parseOr } from './parse-or';
 import type { RunService } from './run-service';
 
@@ -130,17 +135,53 @@ export class ApplicationService {
     void runs.start('application', input, next.id);
   }
 
+  /** Every version of the application's documents, oldest first. */
+  documents(id: string): DocumentVersion[] {
+    const rows =
+      this.options.database?.db
+        .select()
+        .from(documents)
+        .where(eq(documents.applicationId, id))
+        .orderBy(sql`rowid`)
+        .all() ?? [];
+    return rows.flatMap((row) => {
+      const parsed = documentVersionSchema.safeParse({
+        id: row.id,
+        kind: row.kind,
+        version: row.version,
+        author: row.author,
+        content: parseOr(z.unknown(), row.contentJson, null),
+        problems: parseOr(z.array(claimSchema), row.problemsJson, []),
+        createdAt: row.createdAt,
+      });
+      return parsed.success ? [parsed.data] : [];
+    });
+  }
+
   /** Call this whenever a run changes. */
   runsChanged(): void {
+    for (const view of this.options.runs.list()) {
+      if (view.graph !== 'application' || view.status !== 'question' || !this.row(view.id))
+        continue;
+      const question = applicationQuestionSchema.safeParse(view.question);
+      if (question.success && question.data.kind === 'review_documents') {
+        const { round, resume, letter, resumeProblems, letterProblems } = question.data;
+        this.keep(view.id, 'resume', resume, { author: 'alex', round, problems: resumeProblems });
+        this.keep(view.id, 'letter', letter, { author: 'alex', round, problems: letterProblems });
+      }
+    }
     for (const view of this.options.runs.list()) {
       if (view.graph !== 'application' || view.status !== 'done') continue;
       const row = this.row(view.id);
       if (!row) continue;
       const result = graphContracts.application.result.safeParse(view.result);
       if (result.success) {
-        const { fits, resumeId, declined } = result.data;
+        const { fits, resumeId, declined, tailored, letter } = result.data;
+        // The approved documents, if the user changed them.
+        if (tailored) this.keep(row.id, 'resume', tailored, { author: 'you' });
+        if (letter) this.keep(row.id, 'letter', letter, { author: 'you' });
         this.change(row.id, {
-          status: declined ? 'not_a_match' : 'ready',
+          status: declined ? 'not_a_match' : 'documents_ready',
           resumeId: declined ? null : resumeId,
           fitsJson: JSON.stringify(fits),
         });
@@ -183,6 +224,47 @@ export class ApplicationService {
     for (const row of this.rows().filter((other) => other.jobId === jobId)) {
       await this.remove(row.id);
     }
+  }
+
+  /**
+   * Saves a version, unless it is the same as the latest one, or this review's was saved already.
+   */
+  private keep(
+    id: string,
+    kind: 'resume' | 'letter',
+    content: unknown,
+    {
+      author,
+      round = null,
+      problems = [],
+    }: { author: 'alex' | 'you'; round?: number | null; problems?: ClaimProblem[] },
+  ): void {
+    const database = this.options.database;
+    if (!database) return;
+    const versions = this.documents(id).filter((version) => version.kind === kind);
+    const latest = versions.at(-1);
+    const contentJson = JSON.stringify(content);
+    if (latest && JSON.stringify(latest.content) === contentJson) return;
+    const seen = database.db
+      .select({ round: documents.round })
+      .from(documents)
+      .where(and(eq(documents.applicationId, id), eq(documents.kind, kind)))
+      .all();
+    if (round !== null && seen.some((row) => row.round === round)) return;
+    database.db
+      .insert(documents)
+      .values({
+        id: randomUUID(),
+        applicationId: id,
+        kind,
+        version: (latest?.version ?? 0) + 1,
+        author,
+        round,
+        contentJson,
+        problemsJson: JSON.stringify(problems),
+        createdAt: Date.now(),
+      })
+      .run();
   }
 
   private inputFor(row: Row): ApplicationInput | null {

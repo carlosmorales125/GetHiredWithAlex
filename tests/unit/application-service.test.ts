@@ -162,7 +162,13 @@ describe('the result of a run', () => {
     await waitForStart(1);
     finish(id, { fits: [fit(NURSE.id), fit(TEACHER.id)], resumeId: NURSE.id });
     expect(service.list()).toMatchObject([
-      { id, status: 'ready', resumeId: NURSE.id, fits: [{ resumeId: NURSE.id }, {}], runId: null },
+      {
+        id,
+        status: 'documents_ready',
+        resumeId: NURSE.id,
+        fits: [{ resumeId: NURSE.id }, {}],
+        runId: null,
+      },
     ]);
     await vi.waitFor(() => expect(sent('harness:remove')).toContainEqual({ runId: id }));
     expect(runs.list()).toEqual([]);
@@ -184,6 +190,67 @@ describe('the result of a run', () => {
     expect(prepare(jobId)).toBe(id);
     await waitForStart(2);
     expect(service.list()).toMatchObject([{ id, status: 'working', fits: [] }]);
+  });
+});
+
+describe('documents', () => {
+  const letter = { greeting: 'Hello,', paragraphs: ['I would like this job.'], closing: 'Thanks,' };
+  const review = (runId: string, round: number, summary: string) =>
+    says({
+      type: 'harness:interrupt',
+      payload: {
+        runId,
+        question: {
+          kind: 'review_documents',
+          round,
+          resumeId: NURSE.id,
+          resume: { ...NURSE.resume, summary },
+          letter,
+          changes: [],
+          gaps: [],
+          resumeProblems: [{ kind: 'number', text: '15' }],
+          letterProblems: [],
+        },
+      },
+    });
+
+  it("keeps each version Alex shows once, and the user's own at the end", async () => {
+    const id = prepare();
+    await waitForStart(1);
+    review(id, 0, 'First.');
+    review(id, 0, 'First.');
+    expect(
+      service.documents(id).map(({ kind, version, author }) => [kind, version, author]),
+    ).toEqual([
+      ['resume', 1, 'alex'],
+      ['letter', 1, 'alex'],
+    ]);
+    expect(service.documents(id)[0]).toMatchObject({ problems: [{ kind: 'number', text: '15' }] });
+    review(id, 1, 'Second.');
+    finish(id, {
+      fits: [fit(NURSE.id)],
+      resumeId: NURSE.id,
+      tailored: { ...NURSE.resume, summary: 'Mine.' },
+      letter,
+    });
+    const versions = service
+      .documents(id)
+      .map(({ kind, version, author }) => [kind, version, author]);
+    expect(versions).toEqual([
+      ['resume', 1, 'alex'],
+      ['letter', 1, 'alex'],
+      ['resume', 2, 'alex'],
+      ['resume', 3, 'you'],
+    ]);
+    expect(service.list()).toMatchObject([{ id, status: 'documents_ready' }]);
+  });
+
+  it('are deleted with the application', async () => {
+    const id = prepare();
+    await waitForStart(1);
+    review(id, 0, 'First.');
+    await service.remove(id);
+    expect(database.client.prepare('select count(*) as n from documents').get()).toEqual({ n: 0 });
   });
 });
 

@@ -130,6 +130,10 @@ export const fitCheck = ({ fits }: FitState): Partial<FitState> => {
       return { resumes: answer.resumes, assessments: [], fits: [], resumeId: null };
     case 'decline':
       return { declined: true };
+    case 'approve':
+    case 'rewrite':
+      // Answers to another question change nothing here.
+      return {};
   }
 };
 

@@ -1,0 +1,242 @@
+import { randomUUID } from 'node:crypto';
+import { mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import type { ResumeForRun } from '@shared/application';
+import { graphContracts, type HarnessEvent } from '@shared/harness';
+import type { Task } from '@shared/models';
+import { openCheckpoints, type Checkpoints } from '../../src/main/harness/checkpointer';
+import { HarnessError } from '../../src/main/harness/errors';
+import { Runner } from '../../src/main/harness/runner';
+import { nurseJob, nurseResume } from '../fixtures/jobs/postings';
+import { fakeModel } from './fake-model';
+
+let folder: string;
+let checkpoints: Checkpoints;
+let events: HarnessEvent[];
+let runId: string;
+beforeEach(() => {
+  folder = mkdtempSync(join(tmpdir(), 'alex documents '));
+  checkpoints = openCheckpoints(join(folder, 'checkpoints.db'));
+  events = [];
+  runId = randomUUID();
+});
+afterEach(() => {
+  checkpoints.close();
+  rmSync(folder, { recursive: true, force: true });
+});
+
+const fits = {
+  requirements: [
+    { number: 1, met: 'yes', evidence: 'Registered Nurse', hard: true },
+    { number: 2, met: 'yes', evidence: 'Charge Nurse, Emergency Department', hard: false },
+    { number: 3, met: 'yes', evidence: 'Advanced Cardiovascular Life Support (ACLS)', hard: false },
+  ],
+  transferable: [],
+};
+const tailoring = (summary = 'Emergency charge nurse who leads night teams.') => ({
+  label: 'Charge Nurse, Emergency Department',
+  summary,
+  work: [
+    { id: 'w1', highlights: ['Led 9 nurses on night shifts in a 42-bed emergency department.'] },
+  ],
+  projects: [],
+  skills: [],
+  changes: ['Put emergency work first.'],
+  gaps: ['Three years of emergency nursing'],
+});
+const letter = (middle = 'At Peachtree Valley Medical Center I lead a team of 9 nurses.') => ({
+  greeting: 'Dear Hiring Manager,',
+  paragraphs: ['I am applying to lead your night team in the emergency department.', middle],
+  closing: 'Sincerely,',
+});
+
+function setup(script: unknown[]) {
+  const { model, requests } = fakeModel(script);
+  const tasks: Task[] = [];
+  const runner = new Runner({
+    checkpoints,
+    modelFor: (task) => {
+      tasks.push(task);
+      return model;
+    },
+    readPage: () => Promise.reject(new Error('No page should be opened')),
+    emit: (event) => events.push(event),
+    retryDelayMs: 1,
+  });
+  const start = (resumes: ResumeForRun[] = [nurseResume]) =>
+    runner.start({
+      runId,
+      graph: 'application',
+      input: { job: nurseJob, resumes, language: 'en' },
+    });
+  const answer = (given: unknown) => runner.answer({ runId, graph: 'application', answer: given });
+  const prompts = () => requests.map(({ prompt }) => prompt.version);
+  return { runner, requests, tasks, start, answer, prompts };
+}
+
+const last = () => events.at(-1)!;
+const review = () => {
+  expect(last()).toMatchObject({ type: 'harness:interrupt' });
+  const question = graphContracts.application.question.parse(
+    (last().payload as { question: unknown }).question,
+  );
+  if (question.kind !== 'review_documents') throw new Error(`Asked ${question.kind}`);
+  return question;
+};
+const result = () => {
+  expect(last()).toMatchObject({ type: 'harness:done' });
+  return graphContracts.application.result.parse((last().payload as { result: unknown }).result);
+};
+
+describe('writing the documents', () => {
+  it('writes the resume and the letter, then always stops for the user', async () => {
+    const { start, prompts, tasks } = setup([fits, tailoring(), letter()]);
+    await start();
+    expect(prompts()).toEqual(['assess-fit.v1', 'tailor-resume.v1', 'write-letter.v1']);
+    expect(tasks).toEqual(['resume', 'resume', 'cover_letter']);
+    const question = review();
+    expect(question).toMatchObject({
+      resumeId: nurseResume.id,
+      changes: ['Put emergency work first.'],
+      gaps: ['Three years of emergency nursing'],
+      resumeProblems: [],
+      letterProblems: [],
+      letter: letter(),
+    });
+    expect(question.resume.work[0]).toMatchObject({
+      company: 'Peachtree Valley Medical Center',
+      highlights: ['Led 9 nurses on night shifts in a 42-bed emergency department.'],
+    });
+  });
+
+  it('sends a made-up employer back, and keeps the try that is right', async () => {
+    const { start, requests } = setup([
+      fits,
+      tailoring('Former Emory Healthcare nurse.'),
+      tailoring(),
+      letter(),
+    ]);
+    await start();
+    expect(requests[2]!.input).toMatchObject({ notBackedUp: ['Emory Healthcare'] });
+    const question = review();
+    expect(question.resume.summary).toBe('Emergency charge nurse who leads night teams.');
+    expect(question.resumeProblems).toEqual([]);
+  });
+
+  it('shows what is still wrong after three tries, and never hides it', async () => {
+    const wrong = tailoring('Led 15 nurses.');
+    const { start, prompts } = setup([fits, wrong, wrong, wrong, letter()]);
+    await start();
+    expect(prompts().filter((version) => version === 'tailor-resume.v1')).toHaveLength(3);
+    expect(review().resumeProblems).toEqual([{ kind: 'number', text: '15' }]);
+  });
+
+  it('sends a letter with a made-up fact back too', async () => {
+    const { start, requests } = setup([
+      fits,
+      tailoring(),
+      letter('I spent 12 years at Kaiser Permanente.'),
+      letter(),
+    ]);
+    await start();
+    expect(requests[3]!.input).toMatchObject({ notBackedUp: ['12', 'Kaiser Permanente'] });
+    expect(review().letterProblems).toEqual([]);
+  });
+
+  it('never shows the model contact details', async () => {
+    const withReference: ResumeForRun = {
+      ...nurseResume,
+      resume: {
+        ...nurseResume.resume,
+        other: [
+          { title: 'References', items: ['Dana Lee, dana.lee@example.com, +1 404 555 0199'] },
+        ],
+      },
+    };
+    const { start, requests } = setup([fits, tailoring(), letter()]);
+    await start([withReference]);
+    for (const request of requests) {
+      const sent = JSON.stringify(request.input);
+      expect(sent).not.toContain('dana.lee@example.com');
+      expect(sent).not.toContain('555 0199');
+    }
+    expect(JSON.stringify(review().resume)).toContain('dana.lee@example.com');
+  });
+});
+
+describe('the review', () => {
+  it("ends with the user's own edits, which count as true", async () => {
+    const { start, answer } = setup([fits, tailoring(), letter()]);
+    await start();
+    const { resume } = review();
+    const edited = { ...resume, summary: 'I led 40 nurses.' };
+    const signed = { ...letter(), closing: 'Kind regards,' };
+    await answer({ action: 'approve', resume: edited, letter: signed });
+    expect(result()).toMatchObject({ tailored: edited, letter: signed, declined: false });
+  });
+
+  it('writes the letter again with the wish, and nothing else', async () => {
+    const { start, answer, requests, prompts } = setup([
+      fits,
+      tailoring(),
+      letter(),
+      letter('Shorter.'),
+    ]);
+    await start();
+    await answer({ action: 'rewrite', part: 'letter', wish: 'Make it shorter' });
+    expect(prompts().at(-1)).toBe('write-letter.v1');
+    expect(requests).toHaveLength(4);
+    expect(requests[3]!.input).toMatchObject({ wish: 'Make it shorter', previous: letter() });
+    expect(review()).toMatchObject({ round: 1, letter: letter('Shorter.') });
+  });
+
+  it('rewrites one part of the resume and keeps the rest', async () => {
+    const other = {
+      ...tailoring('A new summary for this job.'),
+      work: [{ id: 'w1', highlights: ['Something else entirely.'] }],
+    };
+    const { start, answer, requests } = setup([fits, tailoring(), letter(), other]);
+    await start();
+    const before = review().resume;
+    await answer({ action: 'rewrite', part: 'resume', section: 'summary', wish: 'Mention nights' });
+    expect(requests[3]!.input).toMatchObject({ wish: 'Mention nights', section: 'summary' });
+    const after = review();
+    expect(after.resume.summary).toBe('A new summary for this job.');
+    expect(after.resume.work).toEqual(before.work);
+    expect(after.letter).toEqual(letter());
+  });
+});
+
+describe('after a crash', () => {
+  it('goes on from the letter without tailoring the resume again', async () => {
+    const first = setup([fits, tailoring(), new HarnessError('offline')]);
+    await first.start();
+    expect(last()).toMatchObject({ type: 'harness:error' });
+    const second = setup([letter()]);
+    await second.runner.resume({ runId, graph: 'application' });
+    expect(second.prompts()).toEqual(['write-letter.v1']);
+    expect(review().letter).toEqual(letter());
+  });
+});
+
+describe('applications apart', () => {
+  it('build every request from their own job and resume only', async () => {
+    const { start, requests } = setup([fits, tailoring(), letter(), fits, tailoring(), letter()]);
+    await start();
+    const firstCount = requests.length;
+    runId = randomUUID();
+    const other: ResumeForRun = {
+      ...nurseResume,
+      id: 'c0000000-0000-4000-8000-000000000009',
+      resume: { ...nurseResume.resume, label: 'Pediatric Nurse' },
+    };
+    await start([other]);
+    for (const request of requests.slice(firstCount)) {
+      const sent = JSON.stringify(request.input);
+      expect(sent).not.toContain('Put emergency work first');
+      expect(sent).not.toContain('Dear Hiring Manager');
+    }
+  });
+});

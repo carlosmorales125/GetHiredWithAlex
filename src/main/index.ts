@@ -45,6 +45,7 @@ import { WorkerHost } from './services/worker-host';
 import { runStartup } from './startup';
 import { createWindow, denyPermissions, focusWindow, lockDownWebContents } from './window';
 import { mayKeep } from './personal/draft';
+import { providerNoticeOf } from '@shared/provider-notice';
 
 /** Opens the saved data. If that fails, the app still works, but keeps settings in memory only. */
 function openStorage(
@@ -277,6 +278,13 @@ async function start(environment: Environment): Promise<void> {
     runs,
     browserAgent: () => settings.get().browser_agent,
     openJob: (url) => system.openExternal(url),
+    noticeRead: async () => {
+      const notice = providerNoticeOf(await models.overview(), settings.get(), [
+        'apply',
+        'cover_letter',
+      ]);
+      return notice.kind !== 'notice' || notice.acknowledged;
+    },
     fillSetup: (id) => {
       const application = applications.get(id);
       const job = application && jobs.get(application.jobId)?.job;

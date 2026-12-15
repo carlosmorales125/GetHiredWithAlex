@@ -20,6 +20,7 @@ let agent: 'ask' | 'always' | 'off';
 let opened: string[];
 let kept: [string, string, string][];
 let forgotten = 0;
+let noticeRead = true;
 const SETUP: FillSetup = {
   company: 'Acme',
   language: 'en',
@@ -51,6 +52,7 @@ function create() {
       return Promise.resolve();
     },
     fillSetup: () => SETUP,
+    noticeRead: () => Promise.resolve(noticeRead),
     forgetSignIns: () => {
       forgotten += 1;
       return Promise.resolve();
@@ -106,6 +108,7 @@ beforeEach(() => {
   opened = [];
   kept = [];
   forgotten = 0;
+  noticeRead = true;
   create();
 });
 afterEach(() => {
@@ -254,5 +257,13 @@ describe('ApplyService', () => {
       true,
     );
     expect(kept).toEqual([]);
+  });
+
+  it("asks first when the user always wants the agent but hasn't read the notice", async () => {
+    agent = 'always';
+    noticeRead = false;
+    const id = addApplication();
+    await service.start(id);
+    expect(started()[0]).toMatchObject({ input: { mode: 'ask', fill: SETUP } });
   });
 });

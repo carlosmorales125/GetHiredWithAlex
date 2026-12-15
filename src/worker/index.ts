@@ -28,6 +28,19 @@ function serve(endpoint: Endpoint): void {
   let harness: Harness | null = null;
   let harnessReady: (value: Harness) => void = () => {};
   const ready = new Promise<Harness>((resolve) => (harnessReady = resolve));
+  // Nothing starts until a run fills a form.
+  const agentBrowser = createAgentBrowser({
+    // Electron, run as Node, starts Playwright MCP and the browser download.
+    command: process.execPath,
+    folders: {
+      browsers: process.env.ALEX_BROWSER_DIR!,
+      profile: process.env.ALEX_BROWSER_PROFILE!,
+      output: process.env.ALEX_AGENT_OUTPUT!,
+      documents: process.env.ALEX_DOCUMENTS_DIR!,
+    },
+    allowPrivate: process.env.ALEX_PRIVATE_PAGES === '1',
+    headless: process.env.ALEX_AGENT_HEADLESS === '1',
+  });
   const startHarness = (secrets: Secrets, checkpointsFile = process.env.ALEX_CHECKPOINTS_FILE!) =>
     createHarness({
       checkpointsFile,
@@ -47,18 +60,7 @@ function serve(endpoint: Endpoint): void {
       openJob: async (url) => {
         await main.call('external:open', { url });
       },
-      browser: createAgentBrowser({
-        // Electron, run as Node, starts Playwright MCP and the browser download.
-        command: process.execPath,
-        folders: {
-          browsers: process.env.ALEX_BROWSER_DIR!,
-          profile: process.env.ALEX_BROWSER_PROFILE!,
-          output: process.env.ALEX_AGENT_OUTPUT!,
-          documents: process.env.ALEX_DOCUMENTS_DIR!,
-        },
-        allowPrivate: process.env.ALEX_PRIVATE_PAGES === '1',
-        headless: process.env.ALEX_AGENT_HEADLESS === '1',
-      }),
+      browser: agentBrowser,
       emit: ({ type, payload }) => main.emit(type, payload),
     });
   // Calls wait for the harness rather than fail.
@@ -105,9 +107,15 @@ function serve(endpoint: Endpoint): void {
           harnessReady(harness);
         }
       },
-      shutdown: () => {
+      shutdown: async () => {
         memory.secrets = null;
         harness?.close();
+        // The agent's browser closes with Alex, so its profile is free next time.
+        await Promise.race([
+          agentBrowser.close().catch(() => {}),
+          // Main stops waiting after 2 seconds.
+          new Promise((resolve) => setTimeout(resolve, 1_500)),
+        ]);
         // Leave time for the reply to be sent.
         setImmediate(() => process.exit(0));
       },

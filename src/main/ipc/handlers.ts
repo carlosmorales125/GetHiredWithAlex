@@ -12,6 +12,7 @@ import type { LetterService } from '../services/letter-service';
 import type { ResumeService } from '../services/resume-service';
 import type { RunService } from '../services/run-service';
 import type { SettingsService } from '../services/settings-service';
+import { fromResume } from '../personal/from-resume';
 import type { AnswerBankService } from '../services/answer-bank-service';
 import type { PersonalDataService } from '../services/personal-data-service';
 import type { SystemService } from '../services/system-service';
@@ -190,6 +191,15 @@ export function registerHandlers(
     }
   });
   handle('personal:remove', (id) => services.personal.remove(id));
+  handle('personal:fromResume', (id) => {
+    const resume = services.resumes.get(id)?.resume;
+    return resume ? fromResume(resume, services.personal.list()) : [];
+  });
+  handle(
+    'personal:addFromResume',
+    ({ resumeId, items }) =>
+      items.filter((item) => services.personal.add(item, `resume:${resumeId}`).ok).length,
+  );
   handle('personal:move', ({ id, to }) => services.personal.move(id, to));
   handle('personal:years', () => services.personal.yearsOfExperience());
   handle('answers:list', () => services.answers.list());

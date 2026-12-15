@@ -159,6 +159,15 @@ export const ipcContract = {
     output: personalResultSchema,
   },
   'personal:remove': { input: personalIdSchema, output: z.void() },
+  /** What a resume says that Your details doesn't have yet, for the user to confirm. */
+  'personal:fromResume': { input: resumeIdSchema, output: z.array(personalInputSchema) },
+  'personal:addFromResume': {
+    input: z.strictObject({
+      resumeId: resumeIdSchema,
+      items: z.array(personalInputSchema).max(500),
+    }),
+    output: z.number().int(),
+  },
   'personal:move': {
     input: z.strictObject({ id: personalIdSchema, to: z.number().int().min(0).max(1_000) }),
     output: z.void(),

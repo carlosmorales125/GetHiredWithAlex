@@ -123,6 +123,9 @@ const api = {
     add: (input: IpcInput<'personal:add'>) => invoke('personal:add', input),
     update: (input: IpcInput<'personal:update'>) => invoke('personal:update', input),
     remove: (id: string) => invoke('personal:remove', id),
+    fromResume: (resumeId: string) => invoke('personal:fromResume', resumeId),
+    addFromResume: (input: IpcInput<'personal:addFromResume'>) =>
+      invoke('personal:addFromResume', input),
     move: (input: IpcInput<'personal:move'>) => invoke('personal:move', input),
     years: () => invoke('personal:years'),
     onChanged: subscribe('personal:changed'),

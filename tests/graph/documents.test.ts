@@ -118,6 +118,33 @@ describe('values kept in Your details', () => {
     expect(sent).toContain('{{job.1.supervisor}}');
     expect(review().resume.summary).toBe('Charge nurse. Reach me at maya.okafor@example.com.');
   });
+
+  it('are hidden in an earlier letter and in a wish too', async () => {
+    const { start, answer, requests } = setup([
+      fits,
+      tailoring(),
+      letter('Write to me at maya.okafor@example.com.'),
+      letter('Shorter.'),
+    ]);
+    await start([nurseResume], { known });
+    await answer({
+      action: 'rewrite',
+      part: 'letter',
+      wish: 'Mention that Linda Park can tell them more',
+    });
+    const sent = JSON.stringify(requests[3]);
+    for (const secret of secrets) expect(sent).not.toContain(secret);
+  });
+
+  it('are never put in where the model made a placeholder up', async () => {
+    const { start } = setup([
+      fits,
+      tailoring(),
+      letter('Visit me at {{address.street}} or write to {{email.primary}}.'),
+    ]);
+    await start([nurseResume], { known });
+    expect(review().letter.paragraphs[1]).toBe('Visit me at  or write to .');
+  });
 });
 
 describe('writing the documents', () => {

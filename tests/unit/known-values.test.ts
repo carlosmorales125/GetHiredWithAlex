@@ -83,6 +83,11 @@ describe('known values', () => {
     );
   });
 
+  it('puts back only what it hid, so a made-up placeholder stays empty', () => {
+    const { restore } = redactKnown('No contact details here.', knownValues(profile));
+    expect(restore('At {{address.street}}, {{ email.primary }}.')).toBe('At , .');
+  });
+
   it('leaves short values alone, so common words are not hidden', () => {
     const known = knownValues([item('address', { postalCode: '12' })]);
     expect(known).toEqual([]);

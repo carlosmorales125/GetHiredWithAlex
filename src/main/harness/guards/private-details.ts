@@ -392,10 +392,18 @@ function finderOf(value: string): RegExp {
 export function redactKnown<T>(value: T, known: readonly KnownValue[]) {
   const finders = [...known]
     .sort((a, b) => b.value.length - a.value.length)
-    .map(({ key, value: text }) => ({ token: `{{${key}}}`, finder: finderOf(text) }));
-  const values = new Map(known.map(({ key, value: text }) => [key, text]));
+    .map(({ key, value: text }) => ({ key, text, finder: finderOf(text) }));
+  // Only what was hidden comes back, so a placeholder the model made up stays empty.
+  const values = new Map<string, string>();
   const hideIn = (text: string) =>
-    finders.reduce((result, { token, finder }) => result.replace(finder, token), text);
+    finders.reduce(
+      (result, { key, text: real, finder }) =>
+        result.replace(finder, () => {
+          values.set(key, real);
+          return `{{${key}}}`;
+        }),
+      text,
+    );
   const walk = <U>(item: U): U => {
     if (typeof item === 'string') return hideIn(item) as U;
     if (Array.isArray(item)) return item.map((inner: unknown) => walk(inner)) as U;

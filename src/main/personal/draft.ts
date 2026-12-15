@@ -1,5 +1,6 @@
 import type { ResumeForRun } from '@shared/application';
 import type { PersonalData, PersonalItem, PersonalKind } from '@shared/personal';
+import { isNeverKept } from '../harness/guards/private-details';
 import { knownValues } from './known';
 
 type Of<K extends PersonalKind> = PersonalItem & { data: PersonalData<K> };
@@ -56,6 +57,12 @@ function detailOf(item: PersonalItem): string | null {
   return null;
 }
 
+/** Why a question can't be drafted, or null. It may not be saved yet, so it is checked here. */
+export function draftRefusal(question: string): 'no_question' | 'forbidden' | null {
+  if (!question.trim()) return 'no_question';
+  return isNeverKept(question, question) ? 'forbidden' : null;
+}
+
 /** The input of a `draft_answer` run for one of the user's open questions, or null. */
 export function draftInput(
   question: PersonalItem | undefined,
@@ -63,7 +70,7 @@ export function draftInput(
   resume: ResumeForRun | null,
   language: string,
 ) {
-  if (!question || !is(question, 'answer') || !question.data.question.trim()) return null;
+  if (!question || !is(question, 'answer') || draftRefusal(question.data.question)) return null;
   return {
     question: question.data.question.trim(),
     company: null,

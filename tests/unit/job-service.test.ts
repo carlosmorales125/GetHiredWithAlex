@@ -49,7 +49,7 @@ function create() {
   queue = new QueueService({
     runs,
     jobs: service,
-    applications: { list: () => [], answered: () => [] } as never,
+    applications: { list: () => [], answered: () => [], forJob: () => null } as never,
     apply: { requested: () => [] } as never,
     settings: () => DEFAULT_SETTINGS,
     saveSettings: () => {},

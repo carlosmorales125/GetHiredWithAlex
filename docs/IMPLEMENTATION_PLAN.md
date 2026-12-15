@@ -965,7 +965,7 @@ Each milestone ends with: `pnpm lint`, `pnpm typecheck` and `pnpm test` passing,
 
 ### M7. Job queue and application tracker
 **Tasks**
-1. **Queue worker** (in the harness worker process): runs one application graph at a time; on any interrupt parks the job as "Needs you" and starts the next; answered jobs go to the front; persists across restarts; pause, resume, reorder, remove; rate-limit and budget pauses with automatic resume; duplicate detection.
+1. **Queue worker** (built in main as `QueueService`, since main owns the database and the runs; the harness worker still runs one graph at a time): runs one application graph at a time; on any interrupt parks the job as "Needs you" and starts the next; answered jobs go to the front; persists across restarts; pause, resume, reorder, remove; rate-limit and budget pauses with automatic resume; duplicate detection.
 2. **Queue screen:** "Needs you" inbox at the top, then running, queued and done; per-item status and what it's waiting for; batch option when adding jobs ("Prepare documents only" / "Prepare and fill"); keyboard-accessible reordering.
 3. OS notifications and badge count (no personal details in notification text), system tray option, power-save blocker only while a job is processing, and the queue size cap setting.
 4. History list: company, role, status, dates, cost; filters and search.

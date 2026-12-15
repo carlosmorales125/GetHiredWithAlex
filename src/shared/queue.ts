@@ -29,6 +29,8 @@ export const WAITING_FOR = [
   'duplicate',
   /** Preparing its documents sends them off this computer, and the user hasn't read about it. */
   'notice',
+  /** No base resume is ready to prepare documents from. */
+  'no_resume',
   /** Its run stopped with a problem. */
   'problem',
 ] as const;

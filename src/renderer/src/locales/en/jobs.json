@@ -154,6 +154,7 @@
       "read_problem": "Alex couldn't read the posting.",
       "duplicate": "This looks like another job in your list.",
       "notice": "Read where your resume goes before Alex prepares the documents.",
+      "no_resume": "Add a resume first: Alex prepares the documents from one of yours.",
       "problem": "Alex ran into a problem."
     },
     "open": "Open",
@@ -170,6 +171,8 @@
       "queued": "Waits for its turn.",
       "stopped": "Stopped. It goes on from where it was when its turn comes.",
       "answered": "You answered. It goes on next."
-    }
+    },
+    "finished": "Applications Alex has finished, and how they went, are in History.",
+    "openHistory": "Open History"
   }
 }

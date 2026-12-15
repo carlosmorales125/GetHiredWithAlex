@@ -72,6 +72,8 @@ export class QueueService {
   private readonly retry = new Set<string>();
   /** Jobs whose documents wait until the user reads the notice about AI providers. */
   private readonly needsNotice = new Set<string>();
+  /** Jobs whose documents wait until a base resume is ready. */
+  private readonly needsResume = new Set<string>();
 
   constructor(private readonly options: Options) {
     for (const view of options.runs.list()) this.statuses.set(view.id, view.status);
@@ -132,6 +134,7 @@ export class QueueService {
   async pause(): Promise<void> {
     this.options.saveSettings({ queue_paused: true });
     this.options.onChange();
+    // A start on its way checks again before it starts anything (`mayStart`).
     const running = this.options.runs.list().find(({ status }) => status === 'running');
     if (running && this.isQueued(running.id)) await this.options.runs.cancel(running.id);
   }
@@ -187,6 +190,14 @@ export class QueueService {
       .list()
       .find(({ id, status }) => status === 'running' && ids.includes(id));
     if (running) await this.options.runs.cancel(running.id);
+    this.next();
+  }
+
+  /** A resume was added or became ready: jobs that waited for one can go on. */
+  resumesChanged(): void {
+    if (this.needsResume.size === 0) return;
+    this.needsResume.clear();
+    this.options.onChange();
     this.next();
   }
 
@@ -248,16 +259,23 @@ export class QueueService {
       if (job.batch === 'read') return { state: 'done' };
       if (job.sameAs && !job.duplicateOk) return { state: 'needs_you', waitingFor: 'duplicate' };
       if (this.needsNotice.has(job.id)) return { state: 'needs_you', waitingFor: 'notice' };
+      if (this.needsResume.has(job.id)) return { state: 'needs_you', waitingFor: 'no_resume' };
       const prepare = () => {
         const created = applications.create(job.id);
-        return created.ok && applications.start(created.id);
+        if (created.ok) return applications.start(created.id);
+        this.needsResume.add(job.id);
+        this.options.onChange();
+        return false;
       };
       const { writingNoticeRead } = this.options;
       if (!writingNoticeRead) return { state: 'queued', act: prepare };
       return {
         state: 'queued',
         act: async () => {
-          if (await writingNoticeRead()) {
+          const read = await writingNoticeRead();
+          // The user may have paused, or taken the job out, while Alex looked.
+          if (!this.mayStart(job.id)) return;
+          if (read) {
             prepare();
           } else {
             this.needsNotice.add(job.id);
@@ -282,7 +300,10 @@ export class QueueService {
         // The files are being written.
         if (application.files.length === 0 && !application.exportFailed) return { state: 'queued' };
         const how = requested ? 'asked' : 'fill';
-        return { state: 'queued', act: () => apply.start(id, how) };
+        return {
+          state: 'queued',
+          act: () => apply.start(id, how, () => this.mayStart(job.id)),
+        };
       }
       case 'not_a_match':
       case 'submitted':
@@ -352,6 +373,15 @@ export class QueueService {
     this.limit = null;
   }
 
+  /** Whether the queue may still start work for this job. */
+  private mayStart(jobId: string): boolean {
+    return (
+      !this.options.settings().queue_paused &&
+      !this.limit &&
+      this.options.jobs.queued().some(({ job }) => job.id === jobId)
+    );
+  }
+
   /** Whether a run belongs to a job in the queue. */
   private isQueued(runId: string): boolean {
     return this.options.jobs
@@ -368,7 +398,7 @@ export class QueueService {
   }
 
   private applicationOf(jobId: string) {
-    return this.options.applications.list().find((application) => application.jobId === jobId);
+    return this.options.applications.forJob(jobId) ?? undefined;
   }
 
   private run(id: string): RunView | undefined {

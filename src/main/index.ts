@@ -202,7 +202,10 @@ async function start(environment: Environment): Promise<void> {
     folder: environment.documentsFolder,
     runs,
     read: (file) => worker.call('documents:read', file, { timeoutMs: 60_000 }),
-    onChange: () => send('resumes:changed', resumes.list()),
+    onChange: () => {
+      send('resumes:changed', resumes.list());
+      queue?.resumesChanged();
+    },
   });
   const letters: LetterService = new LetterService({
     database,

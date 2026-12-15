@@ -64,7 +64,12 @@ export class ApplyService {
    * Starts applying, or, while Alex is busy, next in line. False unless the documents are ready.
    * `fill`: the user chose to have Alex fill the form when adding the job.
    */
-  async start(id: string, how: 'asked' | 'fill' = 'asked'): Promise<boolean> {
+  async start(
+    id: string,
+    how: 'asked' | 'fill' = 'asked',
+    /** Asked again after the notice check, for the queue: the user may have paused meanwhile. */
+    mayStart: () => boolean = () => true,
+  ): Promise<boolean> {
     const row = this.row(id);
     const { runs } = this.options;
     if (row?.status !== 'documents_ready') return false;
@@ -80,6 +85,7 @@ export class ApplyService {
     const fill = agent !== 'off' && url ? this.options.fillSetup(id) : null;
     const wanted = agent === 'always' || how === 'fill';
     const unasked = wanted && fill !== null && (await this.options.noticeRead());
+    if (!mayStart() || runs.busy) return false;
     const mode = agent === 'off' ? 'myself' : unasked ? 'agent' : 'ask';
     this.change(id, { status: 'applying', submittedAt: null, applyRequested: false });
     const input: ApplyInput = { url, mode, fill };

@@ -8,6 +8,31 @@ import { factsOf, textsIn } from './truth';
 const ADDRESSED =
   /\b(?:Mr|Mrs|Ms|Miss|Dr|Prof|Herr|Frau|Sr|Sra|Srta|Señor|Señora|Mme|Mlle|M|Sig|Sig\.ra)\.?\s+(\p{Lu}[\p{L}\p{M}'’-]+(?:\s+\p{Lu}[\p{L}\p{M}'’-]+)?)/u;
 
+const bare = (text: string) => text.replace(/[^\p{L}\p{N}]+/gu, '');
+
+/** Words of greetings that name no one, as in "Dear Hiring Manager". */
+const GENERAL = new Set([
+  'hiring',
+  'manager',
+  'managers',
+  'team',
+  'recruiter',
+  'recruiting',
+  'recruitment',
+  'committee',
+  'search',
+  'selection',
+  'talent',
+  'acquisition',
+  'human',
+  'resources',
+  'department',
+  'sir',
+  'madam',
+  'colleagues',
+  'people',
+]);
+
 /** What a cover letter claims that the resume and the posting don't back up. */
 export function checkLetter(
   letter: Letter,
@@ -27,14 +52,35 @@ export function checkLetter(
     resume: textsIn(base).join('\n'),
     job: jobText,
     keywords: job.keywords,
+    notSkills: [job.company, job.title, job.location],
     language,
   };
+  // The greeting and the closing name people too, as in "Dear Sarah Johnson,".
+  const framing = [letter.greeting, letter.closing].flatMap((text) =>
+    checkClaims(text, sources).filter(
+      ({ kind, text: found }) =>
+        kind !== 'name' ||
+        (!found.split(/\s+/).every((word) => GENERAL.has(word.toLowerCase())) &&
+          !claims.some((claim) => bare(claim.text).includes(bare(found)))),
+    ),
+  );
   for (const text of letter.paragraphs) {
     for (const claim of checkClaims(text, sources)) {
       if (!claims.some((other) => other.kind === claim.kind && other.text === claim.text)) {
         claims.push(claim);
       }
     }
+  }
+  for (const claim of framing) {
+    if (!claims.some((other) => other.kind === claim.kind && other.text === claim.text)) {
+      claims.push(claim);
+    }
+  }
+  // Stand-ins from a redacted past letter stand for nothing in a new one.
+  const all = [letter.greeting, ...letter.paragraphs, letter.closing].join('\n');
+  for (const [standIn] of new Set(all.matchAll(/\[(?:name|contact)\]/g))) {
+    if (!claims.some(({ text }) => text === standIn))
+      claims.push({ kind: 'placeholder', text: standIn });
   }
   for (const text of letter.paragraphs) {
     for (const passage of copiedPassages(text, samples))

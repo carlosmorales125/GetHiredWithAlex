@@ -17,6 +17,36 @@ describe('checkLetter', () => {
     expect(checkLetter(letter(), nurseResume.resume, nurseJob, 'en')).toEqual([]);
   });
 
+  it('finds a made-up person in the greeting or the closing', () => {
+    const made = letter({ greeting: 'Dear Sarah Johnson,', closing: 'Sincerely, John Smith' });
+    expect(checkLetter(made, nurseResume.resume, nurseJob, 'en')).toEqual([
+      { kind: 'name', text: 'Sarah Johnson' },
+      { kind: 'name', text: 'John Smith' },
+    ]);
+  });
+
+  it('accepts general greetings and the employer’s own team', () => {
+    for (const greeting of [
+      'Dear Hiring Manager,',
+      'Dear Hiring Team,',
+      'Dear Recruitment Committee,',
+      'Dear Peachtree Valley Hospital Team,',
+      'Hello,',
+    ]) {
+      expect(
+        checkLetter(letter({ greeting }), nurseResume.resume, nurseJob, 'en'),
+        greeting,
+      ).toEqual([]);
+    }
+  });
+
+  it('finds a stand-in from a past letter left in the text', () => {
+    const made = letter({ greeting: 'Dear [name],' });
+    expect(checkLetter(made, nurseResume.resume, nurseJob, 'en')).toEqual([
+      { kind: 'placeholder', text: '[name]' },
+    ]);
+  });
+
   it('finds a made-up contact person and made-up facts', () => {
     const made = letter({
       greeting: 'Dear Ms. Carter,',

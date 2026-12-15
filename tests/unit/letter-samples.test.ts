@@ -1,5 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { copiedPassage, redactSample } from '../../src/main/harness/guards/letter-samples';
+import {
+  copiedPassage,
+  redactSample,
+  writtenWithCapitals,
+} from '../../src/main/harness/guards/letter-samples';
 import { checkLetter } from '../../src/main/harness/guards/letter';
 import { nurseJob, nurseResume } from '../fixtures/jobs/postings';
 
@@ -29,6 +33,37 @@ describe('redactSample', () => {
     ]) {
       expect(redacted, gone).not.toContain(gone);
     }
+  });
+
+  it('takes out the sender’s address', () => {
+    const withAddress = redactSample(
+      `Maria Santos\n1420 Peachtree Street NE\nAtlanta, GA 30305\n\n${sample.split('\n').slice(3).join('\n')}`,
+      'en',
+    );
+    for (const gone of ['1420', 'Peachtree', 'Atlanta', '30305']) {
+      expect(withAddress, gone).not.toContain(gone);
+    }
+    expect(withAddress).toContain('calm hands matter most');
+  });
+
+  it('takes out a name that starts a sentence on its own', () => {
+    const text = redactSample(
+      'Stripe builds tools for founders, which is why I applied. Sarah mentioned the opening to me. Seeing this role made my day.',
+      'en',
+    );
+    expect(text).not.toContain('Stripe');
+    expect(text).not.toContain('Sarah');
+    expect(text).toContain('Seeing this role made my day.');
+    expect(text).toContain('which is why I applied.');
+  });
+
+  it('takes out names written in scripts without capitals', () => {
+    const text = redactSample(
+      'Dear Hiring Manager,\n\nI worked with 王伟 and نور at the clinic.',
+      'en',
+    );
+    expect(text).not.toContain('王伟');
+    expect(text).not.toContain('نور');
   });
 
   it('keeps how the letter is written', () => {
@@ -77,5 +112,14 @@ describe('a new letter', () => {
         text: 'I learned that calm hands matter most when the waiting room is full',
       },
     ]);
+  });
+});
+
+describe('writtenWithCapitals', () => {
+  it('tells letters whose names can be found from those whose names cannot', () => {
+    expect(writtenWithCapitals(sample)).toBe(true);
+    expect(
+      writtenWithCapitals('尊敬的王经理：\n\n我在北京协和医院工作了五年。\n\n此致\n敬礼'),
+    ).toBe(false);
   });
 });

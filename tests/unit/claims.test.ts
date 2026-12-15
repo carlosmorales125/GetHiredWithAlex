@@ -20,6 +20,12 @@ const kinds = (text: string, given = sources) =>
   checkClaims(text, given).map(({ kind, text: found }) => `${kind}: ${found}`);
 
 describe('checkClaims', () => {
+  it("doesn't take contractions or possessives for names", () => {
+    expect(
+      kinds('In short, I’ve led nurses, and I’m sure Grady Health System’s night team is a fit.'),
+    ).toEqual([]);
+  });
+
   it('lets through rewording of what the resume says', () => {
     expect(
       kinds(
@@ -50,6 +56,31 @@ describe('checkClaims', () => {
     expect(kinds('Certified in ACLS and PALS, with strong triage skills.')).toEqual([
       'skill: PALS',
     ]);
+  });
+
+  it('counts a skill as shown when the resume has each of its words, in any form', () => {
+    const given = {
+      ...sources,
+      keywords: ['ACLS certification', 'emergency nursing', 'night team', 'PALS certification'],
+    };
+    expect(
+      kinds(
+        'I hold ACLS certification, love emergency nursing, and lead the night team. PALS certification is next.',
+        given,
+      ),
+    ).toEqual(['skill: PALS certification']);
+  });
+
+  it("doesn't take the job's own company, title or place for skills", () => {
+    const given = {
+      ...sources,
+      job: `${sources.job}\nAtlanta, GA`,
+      keywords: ['Grady Health System', 'Night Charge Nurse', 'Atlanta', 'PALS'],
+      notSkills: ['Grady Health System', 'Night Charge Nurse', 'Atlanta, GA'],
+    };
+    expect(
+      kinds('I would bring this to Grady Health System in Atlanta as Night Charge Nurse.', given),
+    ).toEqual([]);
   });
 
   it('finds placeholders that stand for nothing', () => {

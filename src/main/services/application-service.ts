@@ -110,6 +110,8 @@ export class ApplicationService {
       if (row.status === 'working' && !known.has(row.id)) {
         this.write(row.id, { status: 'waiting', answerJson: null });
       }
+      // Approved, but Alex was closed before the files were written.
+      if (row.status === 'documents_ready' && row.filesJson === null) void this.exportFiles(row.id);
     }
   }
 
@@ -294,16 +296,19 @@ export class ApplicationService {
         // The approved documents, if the user changed them.
         if (tailored) this.keep(row.id, 'resume', tailored, { author: 'you' });
         if (letter) this.keep(row.id, 'letter', letter, { author: 'you' });
+        const exporting = !declined && tailored && letter;
         this.change(row.id, {
           status: declined ? 'not_a_match' : 'documents_ready',
           resumeId: declined ? null : resumeId,
-          fitsJson: JSON.stringify(fits),
+          // A run that starts again at the review looks at no fit: the earlier one stays.
+          ...(fits.length > 0 || declined ? { fitsJson: JSON.stringify(fits) } : {}),
+          // Files of earlier documents are no longer the approved ones.
+          ...(exporting ? { filesJson: null } : {}),
           // The user may have switched while reviewing.
           ...(language ? { language } : {}),
           ...(declined ? {} : { letterStyleId }),
         });
-        if (!declined && tailored && letter)
-          void this.exportFiles(row.id, { resume: tailored, letter });
+        if (exporting) void this.exportFiles(row.id, { resume: tailored, letter });
       }
       void this.options.runs.discard(view.id);
       return;

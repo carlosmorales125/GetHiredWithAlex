@@ -103,6 +103,8 @@ const lively: LetterStyle = {
   ...defaultStyle({ tone: 'lively', length: 'short' }),
   signOff: 'Cheers,',
 };
+/** As the model sees it, without the stand-in for a name. */
+const formalSent = { ...formal, greeting: 'Dear Hiring Manager,' };
 const FORMAL = 'a0000000-0000-4000-8000-00000000000f';
 const LIVELY = 'a0000000-0000-4000-8000-00000000000a';
 const STYLES: StyleInput = {
@@ -133,8 +135,24 @@ describe('the style of the letter', () => {
     const { start, prompts, requests } = setup([fits, tailoring(), letter()]);
     await start();
     expect(prompts()).toEqual(['assess-fit.v1', 'tailor-resume.v1', 'write-letter.v2']);
-    expect(styleSent(requests)).toEqual(formal);
+    expect(styleSent(requests)).toEqual(formalSent);
     expect(review()).toMatchObject({ letterStyleId: FORMAL, styleReason: null });
+  });
+
+  it('never shows the model a stand-in for a name', async () => {
+    const { start, requests } = setup([fits, tailoring(), letter()]);
+    await start();
+    expect(styleSent(requests)).toEqual({ ...formal, greeting: 'Dear Hiring Manager,' });
+  });
+
+  it('leaves such a greeting to the model in other languages', async () => {
+    const { runner, requests } = setup([fits, tailoring(), letter()]);
+    await runner.start({
+      runId,
+      graph: 'application',
+      input: { job: nurseJob, resumes: [nurseResume], language: 'es', ...STYLES },
+    });
+    expect(styleSent(requests).greeting).toBe('');
   });
 
   it('is the built-in one, from Settings, without past letters', async () => {
@@ -166,7 +184,7 @@ describe('the style of the letter', () => {
       letter(),
     ]);
     await start({ styleChoice: 'suggest' });
-    expect(styleSent(requests)).toEqual(formal);
+    expect(styleSent(requests)).toEqual(formalSent);
     expect(review()).toMatchObject({ letterStyleId: FORMAL, styleReason: null });
   });
 

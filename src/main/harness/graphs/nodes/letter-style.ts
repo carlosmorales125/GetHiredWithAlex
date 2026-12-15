@@ -45,6 +45,19 @@ export const knownStyle = (state: LetterStyleState, id: string | null) =>
 export const styleOf = (state: LetterStyleState): LetterStyle =>
   state.letterStyles.find(({ id }) => id === state.letterStyleId)?.style ?? state.builtInStyle;
 
+/**
+ * The style as the model sees it. A greeting from a past letter holds "[name]" where a person
+ * was named, and small models copy it as it is. In English it becomes the usual general
+ * greeting; in other languages the model picks one that fits the tone.
+ */
+export function styleForModel(style: LetterStyle, language: string): LetterStyle {
+  if (!/\[(?:name|contact)\]/.test(style.greeting)) return style;
+  const greeting = /^en\b/i.test(language)
+    ? style.greeting.replace(/\[name\]/g, 'Hiring Manager')
+    : '';
+  return { ...style, greeting: /\[(?:name|contact)\]/.test(greeting) ? '' : greeting };
+}
+
 /** Plain code: the default style, unless the user wants a suggestion or to be asked. */
 export const pickLetterStyle = (state: LetterStyleState): Update => {
   if (state.styleChosen) return {};

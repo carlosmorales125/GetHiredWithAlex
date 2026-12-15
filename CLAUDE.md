@@ -7,7 +7,13 @@ Published by **Quanhex LLC** (Roswell, Georgia; https://www.quanhex.com; contact
 The full plan with milestones and acceptance criteria is in `docs/IMPLEMENTATION_PLAN.md`. Read it before starting a milestone.
 
 ## Status
-- Current milestone: M4 (tailored resume and cover letter)
+- Current milestone: M5 (personal data and answer bank)
+- Done: M4 (tailored resume and cover letter)
+  - Built: "Prepare documents" on a job, the fit check (`fit_check` asks before any writing when a hard requirement is missing), the tailored resume and cover letter with plain-code truth checks and up to 2 retries, the review screen (edit, rewrite a part with a wish, switch resume, language or style, versions), PDF and Word export to `Documents/Alex/<company_title_id>/`, and cover letter styles learned from past letters (Settings → Cover letters and an optional setup step). Checked on macOS arm64 in the packaged app with `qwen3:4b`, from resume and letters to exported files.
+  - The model only points to resume entries and rewrites text; code fills in employers, titles, schools and dates. Code decides fit and groups letters into styles; the model only judges what code can't measure.
+  - Past letters are always redacted, whatever the provider (`guards/letter-samples.ts`), and a letter mostly in a script without capitals goes to no model, since its names can't be found. Truth checks find names by capitals too, so in such scripts they check only numbers, and they don't catch a made-up name that starts a sentence or a number written as a word. M8 must add checks for those languages.
+  - Exported files are written by main after approval, and again on start if Alex was closed before. Contact details come from the base resume until M5 brings personal data.
+  - Still to check by hand: an exported DOCX in Word and LibreOffice, and the tone of a tailored resume.
 - Done: M3 (job intake)
   - Built: the Jobs screen (links or pasted text), reading pages in a hidden window, public data of Greenhouse, Lever, Ashby and Workday, and the first nodes of the application graph (`ingest_job`, `extract_job`, `check_job`). Checked on macOS arm64 in the packaged app with five real public postings and `qwen3:4b`.
   - Jobs are read one at a time as they are added. The queue and its cap come with M7. A job's `run_id` is the run that reads it. Preparing documents is a separate run of the same `application` graph, whose id is the `applications` row's id; services only touch finished runs whose id is their own.

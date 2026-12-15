@@ -99,9 +99,34 @@ describe('analyze_letter_styles', () => {
     expect(requests).toHaveLength(2);
   });
 
+  it('sends a letter whose names it cannot find to no model', async () => {
+    const { runner, requests } = setup([]);
+    await runner.start({
+      runId,
+      graph: 'analyze_letter_styles',
+      input: {
+        letters: [
+          {
+            id: 'zh',
+            text: '尊敬的王经理：\n\n我在北京协和医院工作了五年，负责急诊科的夜班。\n\n此致\n敬礼',
+          },
+        ],
+        styles: [],
+      },
+    });
+    expect(requests).toHaveLength(0);
+    const { groups } = result();
+    expect(groups).toHaveLength(1);
+    expect(groups[0]!.style.phrases).toEqual([]);
+  });
+
   it('adds a letter to a style the user has already', async () => {
     const { runner } = setup([lively]);
-    const known = { ...defaultStyle({ tone: 'lively', length: 'short' }), words: 60 };
+    const known = {
+      ...defaultStyle({ tone: 'lively', length: 'short' }),
+      words: 60,
+      paragraphs: 1,
+    };
     await runner.start({
       runId,
       graph: 'analyze_letter_styles',

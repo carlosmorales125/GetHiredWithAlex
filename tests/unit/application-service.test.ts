@@ -68,6 +68,7 @@ function create() {
     exportDocuments: (application, documents) => {
       exported.push({ ...application, ...documents });
       if (exportFails) return Promise.reject(new Error('disk full'));
+      if (exportHangs) return new Promise<never>(() => {});
       return Promise.resolve({
         folder: '/docs/a',
         files: [
@@ -81,6 +82,7 @@ function create() {
 }
 let exported: Record<string, unknown>[] = [];
 let exportFails = false;
+let exportHangs = false;
 
 function addJob(structured: Job | null = job): string {
   const id = crypto.randomUUID();
@@ -310,6 +312,7 @@ describe('files', () => {
   beforeEach(() => {
     exported = [];
     exportFails = false;
+    exportHangs = false;
   });
 
   it('are written once the user approves, from the approved documents', async () => {
@@ -388,6 +391,33 @@ describe('files', () => {
     expect(service.get(id)).toMatchObject({ status: 'working' });
     // The files stay until the user approves again.
     expect(service.get(id)?.files).toHaveLength(2);
+  });
+
+  it('are written after a restart that came before they were', async () => {
+    exportHangs = true;
+    const id = prepare();
+    await waitForStart(1);
+    finish(id, { fits: [fit(NURSE.id)], resumeId: NURSE.id, tailored: NURSE.resume, letter });
+    await vi.waitFor(() => expect(exported).toHaveLength(1));
+    exportHangs = false;
+    create();
+    await vi.waitFor(() => expect(service.get(id)?.files).toHaveLength(2));
+    expect(exported).toHaveLength(2);
+  });
+
+  it('are not listed from before while the changed documents are written', async () => {
+    const id = prepare();
+    await waitForStart(1);
+    finish(id, { fits: [fit(NURSE.id)], resumeId: NURSE.id, tailored: NURSE.resume, letter });
+    await vi.waitFor(() => expect(service.get(id)?.files).toHaveLength(2));
+    service.edit(id);
+    await waitForStart(2);
+    exportHangs = true;
+    // Alex starts again at the review, so no fit is looked at this time.
+    finish(id, { fits: [], resumeId: NURSE.id, tailored: NURSE.resume, letter });
+    await vi.waitFor(() => expect(exported).toHaveLength(2));
+    expect(service.get(id)).toMatchObject({ files: [], exportFailed: false });
+    expect(service.get(id)?.fits).toHaveLength(1);
   });
 
   it("can't be changed before they were approved", async () => {

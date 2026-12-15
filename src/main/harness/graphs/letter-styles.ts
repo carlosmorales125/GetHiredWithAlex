@@ -7,7 +7,7 @@ import {
   type KnownStyle,
   type StyleGroup,
 } from '../guards/letter-style';
-import { redactSample } from '../guards/letter-samples';
+import { redactSample, writtenWithCapitals } from '../guards/letter-samples';
 import { prompts } from '../prompts';
 import type { GraphContext } from './context';
 
@@ -18,6 +18,14 @@ const answerSchema = z.object({
   body: z.enum(LETTER_BODIES),
   phrases: z.array(z.string().max(200)).max(10).default([]),
 });
+
+/** What a letter no model may read is taken to be, until the user says otherwise. */
+const UNREAD: z.infer<typeof answerSchema> = {
+  tone: 'plain',
+  opening: 'the_role',
+  body: 'achievements',
+  phrases: [],
+};
 
 const letterSchema = z.object({ id: z.string(), text: z.string() });
 const describedSchema = z.object({ id: z.string(), style: letterStyleSchema });
@@ -64,14 +72,18 @@ export function buildLetterStyles({ modelFor, retry }: GraphContext) {
       async ({ letters, described }: typeof State.State, { signal }) => {
         const letter = letters.find(({ id }) => !described.some((done) => done.id === id))!;
         const text = redactSample(letter.text, 'und');
-        const answer = await modelFor('cover_letter').ask({
-          prompt: prompts.describeLetter,
-          input: { letter: text },
-          schema: answerSchema,
-          signal: signal,
-          temperature: 0,
-          answerTokens: 400,
-        });
+        // Names in such a letter can't be found, so no model sees it: code measures it, and the
+        // user can set the rest in Settings.
+        const answer = writtenWithCapitals(letter.text)
+          ? await modelFor('cover_letter').ask({
+              prompt: prompts.describeLetter,
+              input: { letter: text },
+              schema: answerSchema,
+              signal: signal,
+              temperature: 0,
+              answerTokens: 400,
+            })
+          : UNREAD;
         const measured = measureLetter(text);
         const style = letterStyleSchema.parse({
           ...answer,

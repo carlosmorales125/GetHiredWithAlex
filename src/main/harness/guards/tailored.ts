@@ -120,6 +120,7 @@ export function checkTailored(
     resume: textsIn(base).join('\n'),
     job: textsIn(job).join('\n'),
     keywords: job.keywords,
+    notSkills: [job.company, job.title, job.location],
     language,
   };
   const written = [

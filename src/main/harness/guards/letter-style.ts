@@ -89,9 +89,31 @@ export interface StyleGroup {
   letterIds: string[];
 }
 
-/** Letters in the same tone and of about the same length are one style. */
+/**
+ * Letters in the same tone, of about the same length and shape, are one style. The shape is
+ * measured by code, so letters a small model calls the same tone still stay apart.
+ */
 const alike = (a: LetterStyle, b: LetterStyle) =>
-  a.tone === b.tone && Math.max(a.words, b.words) / Math.min(a.words, b.words) <= 1.6;
+  a.tone === b.tone &&
+  Math.max(a.words, b.words) / Math.min(a.words, b.words) <= 1.6 &&
+  Math.abs(a.paragraphs - b.paragraphs) <= 1;
+
+const bare = (text: string) =>
+  text
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}]+/gu, ' ')
+    .trim();
+
+/** The greeting and sign-off are kept as such, not again as favorite phrases. */
+const tidyPhrases = (style: LetterStyle): LetterStyle => {
+  const framing = [style.greeting, style.signOff].map(bare).filter(Boolean);
+  return {
+    ...style,
+    phrases: style.phrases.filter(
+      (phrase) => !framing.some((frame) => frame.includes(bare(phrase))),
+    ),
+  };
+};
 
 /** Adds a letter to a style: numbers become the average, the rest stays as it was. */
 function merge(group: StyleGroup, id: string, style: LetterStyle): StyleGroup {
@@ -127,7 +149,8 @@ export function groupStyles(
     letterIds,
   }));
   const changed = new Set<StyleGroup>();
-  for (const letter of letters) {
+  for (const { id, style: found } of letters) {
+    const letter = { id, style: tidyPhrases(found) };
     const at = groups.findIndex((group) => alike(group.style, letter.style));
     const group =
       at === -1

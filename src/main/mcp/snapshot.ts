@@ -125,7 +125,8 @@ export function readSnapshot(text: string): Snapshot {
             ref,
             role,
             name,
-            value: role === 'textbox' || role === 'combobox' ? value : null,
+            value:
+              role === 'textbox' || role === 'combobox' || role === 'spinbutton' ? value : null,
             checked: attrs.some((attr) => attr === 'checked' || attr === 'checked=true'),
             disabled: attrs.includes('disabled'),
             required: attrs.includes('required'),
@@ -178,6 +179,10 @@ export function pageFields(
         fields.push({ ...base, type, kind: 'value', filled: element.value !== null });
         continue;
       }
+      // A number field: only ever an input, so it needs no closer look.
+      case 'spinbutton':
+        fields.push({ ...base, type: 'number', kind: 'value', filled: element.value !== null });
+        continue;
       case 'button':
         if (control?.tag === 'input' && control.type === 'file') {
           fields.push({ ...base, type: 'text', kind: 'file', filled: false });

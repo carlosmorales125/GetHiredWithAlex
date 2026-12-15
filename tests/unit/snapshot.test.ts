@@ -176,6 +176,38 @@ describe('reading a page snapshot', () => {
     ]);
   });
 
+  it('reads number fields, empty or filled', () => {
+    const { elements } = readSnapshot(
+      [
+        '### Page',
+        '- Page URL: https://x.example/a',
+        '```yaml',
+        '- main [ref=e1]:',
+        '  - spinbutton "How many years of experience do you have?" [ref=e2]',
+        '  - spinbutton "Notice period in weeks" [ref=e3]: "4"',
+        '```',
+      ].join('\n'),
+    );
+    expect(pageFields(elements, new Map())).toEqual([
+      {
+        ref: 'e2',
+        label: 'How many years of experience do you have?',
+        type: 'number',
+        kind: 'value',
+        filled: false,
+        required: false,
+      },
+      {
+        ref: 'e3',
+        label: 'Notice period in weeks',
+        type: 'number',
+        kind: 'value',
+        filled: true,
+        required: false,
+      },
+    ]);
+  });
+
   it('gives nothing for text that is not a snapshot', () => {
     expect(readSnapshot('### Error\nNo open pages')).toEqual({
       url: null,

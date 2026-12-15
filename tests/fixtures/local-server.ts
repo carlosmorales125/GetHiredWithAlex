@@ -23,6 +23,8 @@ export async function startModelServer() {
     failure: null as { status: number; body: unknown; headers?: Record<string, string> } | null,
     /** Leaves chat requests waiting halfway. */
     hang: false,
+    /** Leaves only chat requests that hold this text waiting halfway. */
+    hangOn: null as string | null,
     requiredKey: null as string | null,
     /** Turns parts of the server off, to act as a different product. */
     speaks: { ollama: true, lmstudio: true, openai: true },
@@ -53,17 +55,19 @@ export async function startModelServer() {
     const write = (value: unknown) =>
       response.write(native ? `${JSON.stringify(value)}\n` : `data: ${JSON.stringify(value)}\n\n`);
     const model = request.body.model as string;
+    const hang =
+      state.hang || (state.hangOn !== null && JSON.stringify(request.body).includes(state.hangOn));
     const answer = nextAnswer();
     const halves = [answer.slice(0, 5), answer.slice(5)];
     response.writeHead(200, {
       'content-type': native ? 'application/x-ndjson' : 'text/event-stream',
     });
-    for (const content of state.hang ? halves.slice(0, 1) : halves) {
+    for (const content of hang ? halves.slice(0, 1) : halves) {
       const message = { role: 'assistant', content };
       if (native) write({ model, created_at: '2026-12-14T00:00:00Z', message, done: false });
       else write({ id: 'c1', model, choices: [{ index: 0, delta: message, finish_reason: null }] });
     }
-    if (state.hang) return;
+    if (hang) return;
     if (native) {
       const message = { role: 'assistant', content: '' };
       const counts = { prompt_eval_count: 40, eval_count: 10 };

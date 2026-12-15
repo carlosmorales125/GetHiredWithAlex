@@ -21,6 +21,30 @@ export const resumeForRunSchema = z.object({
 });
 export type ResumeForRun = z.infer<typeof resumeForRunSchema>;
 
+/** A resume written for one job. Contact details are added when the files are made. */
+export const tailoredResumeSchema = resumeForRunSchema.shape.resume;
+export type TailoredResume = z.infer<typeof tailoredResumeSchema>;
+
+/** The parts of a resume that Alex rewrites. Everything else is copied. */
+export const REWRITTEN_SECTIONS = ['summary', 'work', 'projects', 'skills'] as const;
+export type RewrittenSection = (typeof REWRITTEN_SECTIONS)[number];
+
+/** A cover letter. The signature is added on this computer, from the user's own details. */
+export const letterSchema = z.object({
+  greeting: z.string().max(300),
+  paragraphs: z.array(z.string().max(3_000)).min(1).max(8),
+  closing: z.string().max(200),
+});
+export type Letter = z.infer<typeof letterSchema>;
+
+/** Something a written document says that its sources don't back up. */
+export const claimSchema = z.object({
+  /** `entry` is a part of the resume that doesn't exist. `title` is a person's name in a letter. */
+  kind: z.enum(['number', 'name', 'skill', 'placeholder', 'entry', 'title']),
+  text: z.string(),
+});
+export type ClaimProblem = z.infer<typeof claimSchema>;
+
 /** How well a resume fits a job. `unknown` when the posting states no requirements. */
 export const FIT_LEVELS = ['strong', 'partial', 'weak', 'mismatch', 'unknown'] as const;
 export type FitLevel = (typeof FIT_LEVELS)[number];
@@ -54,6 +78,20 @@ export type ResumeFit = z.infer<typeof resumeFitSchema>;
 export const applicationQuestionSchema = z.discriminatedUnion('kind', [
   /** None of the resumes meets what the job requires. */
   z.object({ kind: z.literal('fit_check'), fits: z.array(resumeFitSchema) }),
+  /** The documents are written. Nothing is saved as a file before the user approves them. */
+  z.object({
+    kind: z.literal('review_documents'),
+    /** Counts the times Alex wrote them, so each version is kept once. */
+    round: z.number(),
+    resumeId: resumeIdSchema,
+    resume: tailoredResumeSchema,
+    letter: letterSchema,
+    changes: z.array(z.string()),
+    gaps: z.array(z.string()),
+    /** What the checks couldn't confirm after Alex tried again. Shown, never hidden. */
+    resumeProblems: z.array(claimSchema),
+    letterProblems: z.array(claimSchema),
+  }),
 ]);
 export type ApplicationQuestion = z.infer<typeof applicationQuestionSchema>;
 
@@ -65,6 +103,19 @@ export const applicationAnswerSchema = z.discriminatedUnion('action', [
   z.strictObject({ action: z.literal('reassess') }),
   /** Not a match: stop here. */
   z.strictObject({ action: z.literal('decline') }),
+  /** The documents are right. They may hold the user's own edits, which count as true. */
+  z.strictObject({
+    action: z.literal('approve'),
+    resume: tailoredResumeSchema,
+    letter: letterSchema,
+  }),
+  /** Write one of them again, or one part of the resume, with the user's wish. */
+  z.strictObject({
+    action: z.literal('rewrite'),
+    part: z.enum(['resume', 'letter']),
+    section: z.enum(REWRITTEN_SECTIONS).optional(),
+    wish: z.string().trim().max(1_000),
+  }),
 ]);
 export type ApplicationAnswer = z.infer<typeof applicationAnswerSchema>;
 
@@ -76,6 +127,19 @@ export const runAnswerSchema = z.discriminatedUnion('action', [
     resumes: z.array(resumeForRunSchema).min(1).max(MAX_RESUMES_PER_APPLICATION),
   }),
   z.strictObject({ action: z.literal('decline') }),
+  /** The documents are right. They may hold the user's own edits, which count as true. */
+  z.strictObject({
+    action: z.literal('approve'),
+    resume: tailoredResumeSchema,
+    letter: letterSchema,
+  }),
+  /** Write one of them again, or one part of the resume, with the user's wish. */
+  z.strictObject({
+    action: z.literal('rewrite'),
+    part: z.enum(['resume', 'letter']),
+    section: z.enum(REWRITTEN_SECTIONS).optional(),
+    wish: z.string().trim().max(1_000),
+  }),
 ]);
 export type RunAnswer = z.infer<typeof runAnswerSchema>;
 
@@ -95,8 +159,8 @@ export const APPLICATION_STATUSES = [
   'working',
   /** The user decided not to go on. */
   'not_a_match',
-  /** The resume to start from is chosen. */
-  'ready',
+  /** The documents are written and approved. */
+  'documents_ready',
 ] as const;
 export type ApplicationStatus = (typeof APPLICATION_STATUSES)[number];
 
@@ -122,3 +186,20 @@ export const prepareResultSchema = z.discriminatedUnion('ok', [
   z.object({ ok: z.literal(false), problem: z.enum(['job_not_ready', 'no_resume']) }),
 ]);
 export type PrepareResult = z.infer<typeof prepareResultSchema>;
+
+/** One version of a document. */
+export const documentVersionSchema = z
+  .discriminatedUnion('kind', [
+    z.object({ kind: z.literal('resume'), content: tailoredResumeSchema }),
+    z.object({ kind: z.literal('letter'), content: letterSchema }),
+  ])
+  .and(
+    z.object({
+      id: z.uuid(),
+      version: z.number(),
+      author: z.enum(['alex', 'you']),
+      problems: z.array(claimSchema),
+      createdAt: z.number(),
+    }),
+  );
+export type DocumentVersion = z.infer<typeof documentVersionSchema>;

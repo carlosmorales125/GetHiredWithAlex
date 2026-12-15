@@ -2,8 +2,10 @@ import { z } from 'zod';
 import {
   applicationInputSchema,
   applicationQuestionSchema,
+  letterSchema,
   resumeFitSchema,
   runAnswerSchema,
+  tailoredResumeSchema,
 } from './application';
 import { jobSchema, pageProblemSchema, pageSchema } from './job';
 import { taskSchema } from './models';
@@ -83,6 +85,9 @@ export const graphContracts = {
       resumeId: z.string().nullable().default(null),
       /** The user decided the job isn't a match. */
       declined: z.boolean().default(false),
+      /** The approved documents. */
+      tailored: tailoredResumeSchema.nullable().default(null),
+      letter: letterSchema.nullable().default(null),
     }),
   },
   /** "Try Alex": writes one sentence, then asks whether to keep it. */

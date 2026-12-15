@@ -100,3 +100,22 @@ export const applications = sqliteTable('applications', {
   createdAt: integer('created_at').notNull(),
   updatedAt: integer('updated_at').notNull(),
 });
+
+/** Every version of an application's resume and cover letter, the newest with the highest number. */
+export const documents = sqliteTable('documents', {
+  id: text('id').primaryKey(),
+  applicationId: text('application_id')
+    .notNull()
+    .references(() => applications.id, { onDelete: 'cascade' }),
+  /** `resume` or `letter`. */
+  kind: text('kind').notNull(),
+  version: integer('version').notNull(),
+  /** `alex` when Alex wrote it, `you` when the user changed it. */
+  author: text('author').notNull(),
+  /** For Alex's versions: the review it was shown in, so each is kept once. */
+  round: integer('round'),
+  contentJson: text('content_json').notNull(),
+  /** What the checks couldn't confirm in it. */
+  problemsJson: text('problems_json').notNull().default('[]'),
+  createdAt: integer('created_at').notNull(),
+});

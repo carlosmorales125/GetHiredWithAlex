@@ -16,7 +16,7 @@
     "question": "Alex needs you.",
     "stopped": "Alex stopped before this was finished.",
     "not_a_match": "You decided this job isn't a match.",
-    "ready": "Alex chose the resume to start from.",
+    "documents_ready": "Your resume and cover letter are ready.",
     "answered": "Your answer is saved. Alex goes on when it's free."
   },
   "step": {
@@ -75,7 +75,7 @@
   },
   "news": {
     "question": "Alex needs you for {job}.",
-    "ready": "Alex chose a resume for {job}.",
+    "documents_ready": "The documents for {job} are ready.",
     "failed": "Alex couldn't finish {job}."
   }
 }

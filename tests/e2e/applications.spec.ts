@@ -30,6 +30,12 @@ const noFit = JSON.stringify({
   transferable: ['Moved 14 services from virtual machines to Kubernetes with no downtime.'],
 });
 
+const letter = JSON.stringify({
+  greeting: 'Dear Hiring Manager,',
+  paragraphs: ['I would like to bring my experience to Magnolia Family Clinic.'],
+  closing: 'Sincerely,',
+});
+
 let server: ModelServer;
 test.beforeEach(async () => {
   server = await startModelServer();
@@ -91,9 +97,40 @@ test('asks before writing when no resume has what the job requires', async ({ la
   await expect(page.getByText("You decided this job isn't a match.")).toBeVisible();
   await page.getByRole('button', { name: 'Open application Family Medicine Physician' }).click();
   await page.getByRole('button', { name: 'Look again with my resumes' }).click();
+  server.state.answers = [noFit, '{}', letter];
   await question.getByRole('button', { name: 'Go on with this resume' }).click();
-  await expect(page.getByText('Alex chose the resume to start from.')).toBeVisible();
-  await expect(page.getByText(/^Alex writes from /)).toBeVisible();
+  // Written, and waiting for the user. No file exists before the user approves.
+  await expect(page.getByText('Alex needs you.')).toBeVisible();
+  await expect(page.getByText('4 AI requests, free.')).toBeVisible();
+});
+
+test('goes on from the cover letter after Alex was killed, without tailoring again', async ({
+  launch,
+}) => {
+  const first = await launch(local());
+  await setUp(first.page);
+  await first.page
+    .getByRole('button', { name: 'Prepare documents Family Medicine Physician' })
+    .click();
+  server.state.answers = [noFit, '{}', letter];
+  server.state.hangOn = 'You write a cover letter';
+  await first.page.getByRole('button', { name: 'Go on with this resume' }).click();
+  const asked = (text: string) =>
+    server.chats.filter((chat) => JSON.stringify(chat.body).includes(text)).length;
+  await expect.poll(() => asked('You write a cover letter')).toBe(1);
+  const child = first.app.process();
+  child.kill('SIGKILL');
+  await expect.poll(() => child.signalCode).toBe('SIGKILL');
+
+  server.state.hangOn = null;
+  const { page } = await launch(local());
+  await page.getByRole('navigation').getByRole('button', { name: 'Jobs' }).click();
+  await page.getByRole('button', { name: 'Open application Family Medicine Physician' }).click();
+  await expect(page.getByText('Alex stopped before this was finished.')).toBeVisible();
+  await page.getByRole('button', { name: 'Continue' }).click();
+  await expect(page.getByText('Alex needs you.')).toBeVisible();
+  expect(asked('You tailor a person')).toBe(1);
+  expect(asked('You write a cover letter')).toBe(2);
 });
 
 test('an application can be deleted, and the job stays', async ({ launch }) => {

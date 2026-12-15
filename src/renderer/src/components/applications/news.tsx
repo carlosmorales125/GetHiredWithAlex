@@ -5,7 +5,11 @@ import { useAnnounce } from '@/lib/announcer';
 import { jobName } from '@/lib/job-name';
 import { useApplications, useJobs, useRuns } from '@/lib/queries';
 
-const NEWS = { question: 'question', ready: 'ready', failed: 'failed' } as const;
+const NEWS = {
+  question: 'question',
+  documents_ready: 'documents_ready',
+  failed: 'failed',
+} as const;
 
 /** Tells screen readers when an application needs the user or is done, on whatever screen. */
 export function ApplicationNews() {

@@ -1,0 +1,52 @@
+import { useTranslation } from 'react-i18next';
+import { PERSONAL_CATEGORY_NAMES, type PersonalCategory } from '@shared/personal';
+import { CategoryPage } from '@/components/personal/category';
+import { Screen } from '@/components/screen';
+import { ProblemText } from '@/components/settings/fields';
+import { useNavigate } from '@/lib/navigation';
+import { useAppInfo } from '@/lib/queries';
+
+const isCategory = (page: string | undefined): page is PersonalCategory =>
+  (PERSONAL_CATEGORY_NAMES as readonly string[]).includes(page ?? '');
+
+/** Your details: the facts job applications ask for, one page per category. */
+export function Details(props: { takeFocus: boolean; page?: string | undefined }) {
+  const { t } = useTranslation('personal');
+  const navigate = useNavigate();
+  const info = useAppInfo().data;
+  const page: PersonalCategory = isCategory(props.page) ? props.page : 'contact';
+  return (
+    <Screen name={t('title')} heading={t('title')} takeFocus={props.takeFocus && !props.page}>
+      <p className="mt-4">{t('lead')}</p>
+      {info && info.database === 'ok' && !info.encrypted && (
+        <div className="mt-4">
+          <ProblemText>{t('notEncrypted')}</ProblemText>
+        </div>
+      )}
+      <nav aria-label={t('pages')} className="mt-6">
+        <ul className="flex flex-wrap gap-x-5 gap-y-1">
+          {PERSONAL_CATEGORY_NAMES.map((category) => (
+            <li key={category}>
+              <button
+                type="button"
+                aria-current={category === page ? 'page' : undefined}
+                onClick={() => navigate({ screen: 'details', page: category })}
+                className="inline-flex min-h-6 cursor-pointer items-center font-semibold text-primary underline-offset-4 hover:underline aria-[current=page]:text-foreground aria-[current=page]:underline"
+              >
+                {t(`category.${category}.title`)}
+              </button>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <PageFocus focus={props.takeFocus && Boolean(props.page)} />
+      <CategoryPage category={page} />
+    </Screen>
+  );
+}
+
+/** After choosing a page, the focus goes to its heading so screen readers announce it. */
+function PageFocus({ focus }: { focus: boolean }) {
+  if (focus) queueMicrotask(() => document.getElementById('details-page')?.focus());
+  return null;
+}

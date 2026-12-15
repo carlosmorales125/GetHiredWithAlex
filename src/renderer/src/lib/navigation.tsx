@@ -1,6 +1,6 @@
 import { createContext, use } from 'react';
 
-export type ScreenName = 'home' | 'jobs' | 'resumes' | 'settings' | 'about';
+export type ScreenName = 'home' | 'jobs' | 'resumes' | 'details' | 'settings' | 'about';
 export interface Place {
   screen: ScreenName;
   /** The resume that is open for editing. */
@@ -9,6 +9,8 @@ export interface Place {
   job?: string;
   /** The application that is open. */
   application?: string;
+  /** The page of Your details that is open. */
+  page?: string;
 }
 
 export const NavigateContext = createContext<(place: Place) => void>(() => {});

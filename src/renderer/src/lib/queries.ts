@@ -1,5 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useCallback, useEffect } from 'react';
+import type { PersonalItem } from '@shared/personal';
 
 const WORKER_STATUS = ['worker:status'];
 const OPENROUTER_STATUS = ['openrouter:status'];
@@ -9,6 +10,8 @@ const RESUMES = ['resumes:list'];
 const JOBS = ['jobs:list'];
 const APPLICATIONS = ['applications:list'];
 const LETTERS = ['letters:list'];
+const PERSONAL = ['personal:list'];
+const ANSWERS = ['answers:list'];
 
 export function useAppInfo() {
   return useQuery({ queryKey: ['app:info'], queryFn: () => window.api.app.info() });
@@ -45,6 +48,18 @@ export function useResume(id: string) {
 
 export function useLetters() {
   return useQuery({ queryKey: LETTERS, queryFn: () => window.api.letters.list() });
+}
+
+export function usePersonal() {
+  return useQuery({
+    queryKey: PERSONAL,
+    // Main checked each item against the schema of its kind.
+    queryFn: async () => (await window.api.personal.list()) as PersonalItem[],
+  });
+}
+
+export function useAnswers() {
+  return useQuery({ queryKey: ANSWERS, queryFn: () => window.api.answers.list() });
 }
 
 export function useJobs() {
@@ -102,6 +117,8 @@ export const useOpenRouterUpdates = () =>
   useLiveUpdates(OPENROUTER_STATUS, window.api.openRouter.onChanged);
 export const useResumeUpdates = () => useLiveUpdates(RESUMES, window.api.resumes.onChanged);
 export const useLetterUpdates = () => useLiveUpdates(LETTERS, window.api.letters.onChanged);
+export const usePersonalUpdates = () => useLiveUpdates(PERSONAL, window.api.personal.onChanged);
+export const useAnswerUpdates = () => useLiveUpdates(ANSWERS, window.api.answers.onChanged);
 export const useJobUpdates = () => useLiveUpdates(JOBS, window.api.jobs.onChanged);
 export const useApplicationUpdates = () =>
   useLiveUpdates(APPLICATIONS, window.api.applications.onChanged);

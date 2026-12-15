@@ -1,8 +1,8 @@
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, rmSync } from 'node:fs';
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { createServer, type Server } from 'node:http';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
 import type { AddressInfo } from 'node:net';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { findBrowser } from '../../src/main/mcp/browsers';
@@ -11,13 +11,17 @@ import { isPrivateAddress } from '../../src/main/jobs/private-address';
 import { McpClient, mcpArgs, mcpCliPath, mcpEnv } from '../../src/main/mcp/client';
 
 /** Needs Google Chrome. Runs headless, in a profile kept in memory. */
+const root = resolve(import.meta.dirname, '../..');
 const chrome = findBrowser() === 'chrome' && process.platform !== 'win32';
 let server: Server;
 let url: string;
 beforeAll(async () => {
   server = createServer((_, response) => {
     response.setHeader('content-type', 'text/html');
-    response.end('<title>Apply</title><label>First name <input name="first"></label>');
+    response.end(
+      '<title>Apply</title><label>First name <input name="first"></label>' +
+        '<label>Resume <input type="file" name="resume"></label>',
+    );
   });
   await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
   url = `http://127.0.0.1:${(server.address() as AddressInfo).port}/`;
@@ -116,6 +120,10 @@ describe('McpClient', () => {
       await client.call('browser_navigate', { url });
       const snapshot = await client.call('browser_snapshot', {});
       expect(snapshot).toContain('First name');
+      // What the element really is, read by Alex's own function.
+      const ref = /textbox "First name" \[ref=(e\d+)\]/.exec(snapshot)?.[1];
+      expect(await client.describe(ref!)).toEqual({ tag: 'input', type: 'text', text: '' });
+      expect(await client.describe('body')).toBeNull();
 
       const first = client.pid!;
       process.kill(first, 'SIGKILL');
@@ -133,6 +141,55 @@ describe('McpClient', () => {
       await expect.poll(() => browsersUsing(profile)).toEqual([]);
       expect(client.running).toBe(false);
       rmSync(profile, { recursive: true, force: true });
+    },
+  );
+
+  it.skipIf(!chrome)(
+    'uploads only files from the folder it is started in',
+    { timeout: 120_000 },
+    async () => {
+      const profile = mkdtempSync(join(tmpdir(), 'alex profile '));
+      const documents = mkdtempSync(join(tmpdir(), 'alex documents '));
+      const elsewhere = mkdtempSync(join(tmpdir(), 'alex elsewhere '));
+      writeFileSync(join(documents, 'resume.pdf'), '%PDF-1.4');
+      writeFileSync(join(elsewhere, 'secret.pdf'), '%PDF-1.4');
+      const client = new McpClient({
+        command: process.execPath,
+        cliPath: mcpCliPath(),
+        args: [
+          '--browser',
+          'chrome',
+          '--headless',
+          '--user-data-dir',
+          profile,
+          '--output-dir',
+          profile,
+        ],
+        cwd: documents,
+      });
+      try {
+        await client.call('browser_navigate', { url });
+        const snapshot = await client.call('browser_snapshot', {});
+        const ref = /button "Resume" \[ref=(e\d+)\]/.exec(snapshot)?.[1];
+        const upload = async (path: string) => {
+          await client.call('browser_click', { element: 'Resume', target: ref! });
+          await client.call('browser_file_upload', { paths: [path] });
+        };
+        await upload(join(documents, 'resume.pdf'));
+        await expect(upload(join(elsewhere, 'secret.pdf'))).rejects.toThrow(
+          'outside allowed roots',
+        );
+        // Nor anything of the folder Alex itself runs in.
+        // The refused upload left the file chooser open.
+        await expect(
+          client.call('browser_file_upload', { paths: [join(root, 'package.json')] }),
+        ).rejects.toThrow('outside allowed roots');
+      } finally {
+        await client.close();
+        for (const folder of [profile, documents, elsewhere]) {
+          rmSync(folder, { recursive: true, force: true });
+        }
+      }
     },
   );
 

@@ -194,7 +194,19 @@
     "label": "When an application is ready",
     "ask": "Ask me each time",
     "always": "Always fill it in for me",
-    "off": "Never. I'll apply myself"
+    "off": "Never. I'll apply myself",
+    "limits": "Limits for each application",
+    "limitsHint": "Alex stops and asks you when one of these is reached. Models on your computer cost nothing.",
+    "maxCost": "Most to spend on OpenRouter, in US dollars (0 for no limit)",
+    "maxSteps": "Most steps in the browser",
+    "maxMinutes": "Most minutes",
+    "signIns": "Sign-ins to job sites in Alex's browser are kept on this computer, so you don't have to sign in each time.",
+    "forget": "Forget browser sign-ins",
+    "keep": "Keep them",
+    "forgetTitle": "Forget browser sign-ins?",
+    "forgetText": "You'll have to sign in to job sites again the next time Alex fills in a form there.",
+    "forgotten": "Browser sign-ins forgotten.",
+    "forgetBusy": "Alex is filling in an application. Try again when it's done."
   },
   "appearance": {
     "title": "Appearance",

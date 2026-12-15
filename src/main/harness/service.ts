@@ -16,15 +16,26 @@ export function createHarness(options: {
   fetch: Fetch;
   readPage: GraphContext['readPage'];
   openJob?: GraphContext['openJob'];
+  browser?: GraphContext['browser'];
   emit: (event: HarnessEvent) => void;
 }): { handlers: Handlers<typeof harnessMethods>; close: () => void } {
   let current: { runId: string; targets: Targets } | null = null;
+  /** What each run spent on models since the worker started, in US dollars. */
+  const spentBy = new Map<string, number>();
   const checkpoints = openCheckpoints(options.checkpointsFile, options.checkpointsKey ?? null);
   const runner = new Runner({
     checkpoints,
     emit: options.emit,
     readPage: options.readPage,
     ...(options.openJob ? { openJob: options.openJob } : {}),
+    ...(options.browser ? { browser: options.browser } : {}),
+    spent: () => (current ? (spentBy.get(current.runId) ?? 0) : 0),
+    secrets: () => {
+      const secrets = options.secrets();
+      return [secrets?.openRouterKey, secrets?.localServerKey?.key].filter(
+        (secret): secret is string => typeof secret === 'string' && secret.length > 0,
+      );
+    },
     modelFor: (task, structured) => {
       const target = current?.targets[task];
       if (!current || !target) throw new HarnessError('no_model');
@@ -40,7 +51,10 @@ export function createHarness(options: {
         target: structured ? { ...target, structured } : target,
         key: key ?? null,
         fetch: options.fetch,
-        onUsage: (usage) => options.emit({ type: 'harness:usage', payload: { runId, ...usage } }),
+        onUsage: (usage) => {
+          spentBy.set(runId, (spentBy.get(runId) ?? 0) + (usage.cost ?? 0));
+          options.emit({ type: 'harness:usage', payload: { runId, ...usage } });
+        },
       });
     },
   });

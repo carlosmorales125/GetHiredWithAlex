@@ -33,6 +33,11 @@ export interface AgentBrowser {
   call(tool: string, args: Record<string, unknown>, signal: AbortSignal): Promise<string>;
   /** What an element really is, read by Alex's own code. Null when it can't be read. */
   describe(ref: string, signal: AbortSignal): Promise<Control | null>;
+  /**
+   * Changes whenever a new browser starts, such as after Alex was closed or the browser crashed.
+   * A new browser is on no page and knows none of the old one's elements. Null before any start.
+   */
+  session(): string | null;
   /** Closes the browser. */
   close(): Promise<void>;
 }

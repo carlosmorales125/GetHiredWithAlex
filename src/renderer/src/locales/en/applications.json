@@ -206,5 +206,90 @@
       "sent": "Marked as sent.",
       "notNow": "You can apply later."
     }
+  },
+  "agent": {
+    "step": {
+      "working": "Alex is working on the form.",
+      "download_browser": "Downloading the browser. This can take a few minutes.",
+      "open_page": "Opening the application page.",
+      "snapshot_page": "Reading the page.",
+      "plan_step": "Working out what goes in each field.",
+      "execute_action": "Filling in the form.",
+      "draft_answer": "Writing a draft answer.",
+      "choose_next": "Working out how to go on."
+    },
+    "dontType": "Alex works in its own browser window. Leave it alone until Alex asks for you.",
+    "spent": "Spent so far: {spent} of the {limit} limit",
+    "spentNoLimit": "Spent so far: {spent}",
+    "meter": "Cost so far against the limit",
+    "stop": "Stop filling",
+    "continue": "Continue",
+    "download": {
+      "title": "Alex needs a browser",
+      "text": "Chrome and Edge aren't on this computer. Alex can download Chromium, a free browser of about 150 MB, used only for filling in applications. It's downloaded once, from Playwright's servers.",
+      "yes": "Download Chromium"
+    },
+    "ask": {
+      "missing": "Alex has no answer for this required field.",
+      "unknown": "Alex doesn't know what this required field asks for.",
+      "no_option": "None of the choices match Your details.",
+      "blocked": "Alex can't fill this field from Your details.",
+      "did_not_stick": "The page didn't keep what Alex typed.",
+      "pick": "Choose an answer",
+      "useAndSave": "Use and save for next time",
+      "useOnce": "Use for this application only",
+      "skip": "Skip this field"
+    },
+    "drafts": {
+      "title": "Check Alex's draft answers",
+      "hint": "Alex wrote these from your details. Change anything you like. Notes in brackets are for your own example. Nothing is typed until you use them.",
+      "unchecked": "Alex couldn't check every fact in this draft against your details. Read it closely.",
+      "leaveOut": "Leave this one empty",
+      "use": "Use these answers"
+    },
+    "takeover": {
+      "title": "Alex needs you in the browser window",
+      "sign_in": "This page asks you to sign in or create an account. Do it yourself in the browser window, then continue.",
+      "captcha": "This page wants to check that you're a person. Do it in the browser window, then continue.",
+      "unknown_button": "Alex isn't sure what the next button does. If it's right, click it yourself, then continue.",
+      "domain": "The application moved to another website. Check that it's right, then continue.",
+      "stuck": "Alex can't tell how to go on. Go to the next step yourself in the browser window, then continue.",
+      "browser_failed": "The browser stopped. Continue to open it again."
+    },
+    "budget": {
+      "text": "Alex has spent {spent} of the {limit} limit for this application.",
+      "goOn": "Go on",
+      "stop": "Stop here"
+    },
+    "review": {
+      "final": "Alex stopped before sending.",
+      "finished": "Alex filled in what it could.",
+      "budget": "Alex reached the cost limit and stopped.",
+      "stopped": "Alex stopped filling.",
+      "check": "Check every answer in the browser window, fix anything that's wrong, then click Submit there yourself.",
+      "caption": "What Alex filled in, and where each answer came from",
+      "field": "Field",
+      "value": "Answer",
+      "from": "From"
+    },
+    "source": {
+      "personal": "Your details",
+      "answer_bank": "Saved answers",
+      "calculation": "Worked out from Your details",
+      "user": "You",
+      "draft": "Draft you checked",
+      "file": "Your documents",
+      "none": "Not filled"
+    },
+    "status": {
+      "skipped": "Left empty",
+      "blocked": "Not filled: Alex never types this",
+      "failed": "Couldn't fill"
+    },
+    "news": {
+      "saved": "Saved for next time."
+    },
+    "failed": "Alex couldn't finish filling in the form.",
+    "tryAgain": "Try again"
   }
 }

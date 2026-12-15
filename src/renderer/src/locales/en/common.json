@@ -26,6 +26,8 @@
     "private": "Private mode: nothing leaves your computer.",
     "beforeTitle": "Before Alex prepares documents",
     "prepare": "I understand, prepare documents",
-    "notNow": "Not now"
+    "notNow": "Not now",
+    "beforeFill": "Before Alex fills in the form",
+    "fill": "I understand, fill it for me"
   }
 }

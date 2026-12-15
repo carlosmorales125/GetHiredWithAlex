@@ -45,6 +45,17 @@ export function readEnvironment() {
       ...TRACING_OFF,
       ALEX_TEST_HOOKS: testHooks ? '1' : '0',
       ALEX_CHECKPOINTS_FILE: join(userData, 'checkpoints.db'),
+      // The browser agent's own folders. Sign-ins to job sites last in its profile.
+      ALEX_BROWSER_DIR: join(userData, 'browsers'),
+      ALEX_BROWSER_PROFILE: join(userData, 'browser-profile'),
+      ALEX_AGENT_OUTPUT: join(userData, 'agent-output'),
+      // The only folder the agent may upload files from.
+      ALEX_DOCUMENTS_DIR: testHooks
+        ? join(userData, 'files')
+        : join(app.getPath('documents'), 'Alex'),
+      // Test switches, never on in a packaged app.
+      ALEX_PRIVATE_PAGES: testSwitch('ALEX_PRIVATE_PAGES') ? '1' : '0',
+      ALEX_AGENT_HEADLESS: testSwitch('ALEX_AGENT_HEADLESS') ? '1' : '0',
     },
   };
 }

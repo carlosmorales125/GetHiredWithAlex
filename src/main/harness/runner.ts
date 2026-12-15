@@ -134,7 +134,9 @@ export class Runner {
         continue;
       }
       for (const [finishedNode, update] of Object.entries(step)) {
-        const { page } = (update ?? {}) as { page?: Page };
+        // Only the job posting just read is sent along. Other graphs have pages of their own,
+        // such as the form the browser agent fills, which stay in the worker.
+        const { page } = (finishedNode === 'ingest_job' ? (update ?? {}) : {}) as { page?: Page };
         this.options.emit({
           type: 'harness:progress',
           payload: { runId, finishedNode, ...(page ? { page } : {}) },

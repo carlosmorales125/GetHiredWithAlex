@@ -251,6 +251,8 @@ export const ipcContract = {
   'apply:stop': { input: applicationIdSchema, output: z.void() },
   /** Opens the job's page in the user's browser again. False when it has none. */
   'apply:openJob': { input: applicationIdSchema, output: z.boolean() },
+  /** Deletes the browser agent's sign-ins to job sites. False while an application is open. */
+  'apply:forgetSignIns': { input: z.void(), output: z.boolean() },
   /** Starts an application for a job, or gives the one it has. */
   'applications:prepare': { input: jobIdSchema, output: prepareResultSchema },
   /** False when the answer can't be used, such as looking again without any resume. */

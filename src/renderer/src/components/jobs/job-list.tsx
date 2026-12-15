@@ -8,7 +8,10 @@ import { MAX_JOB_TEXT, type JobSummary } from '@shared/job';
 import { ApplicationStatus } from '@/components/applications/status';
 import { ConfirmButton } from '@/components/confirm-dialog';
 import { fieldClass, ProblemText } from '@/components/settings/fields';
+import { ExternalLink } from '@/components/external-link';
+import { useNoticeText } from '@/components/provider-notice';
 import { Button } from '@/components/ui/button';
+import { useProviderNotice } from '@/lib/provider-notice';
 import { useAnnounce } from '@/lib/announcer';
 import { fillingInByHand } from '@/components/jobs/news';
 import { jobName } from '@/lib/job-name';
@@ -121,14 +124,12 @@ function Item(props: {
               {t('applications:open')}
             </Button>
           ) : (
-            <Button
+            <PrepareButton
               id={`${id}-prepare`}
-              aria-labelledby={`${id}-prepare ${id}-name`}
+              about={`${id}-name`}
               disabled={prepare.isPending}
-              onClick={() => prepare.mutate()}
-            >
-              {t('applications:prepare')}
-            </Button>
+              onPrepare={() => prepare.mutate()}
+            />
           ))}
         {job.ready && button('view', edit)}
         {running && button('stop', () => actAndLeave(() => harness.cancel(run.id)))}
@@ -244,3 +245,56 @@ export function JobList() {
     </div>
   );
 }
+
+/** Asks first when writing uses a provider outside this computer that the user hasn't read about. */
+function PrepareButton(props: {
+  id: string;
+  about: string;
+  disabled: boolean;
+  onPrepare: () => void;
+}) {
+  const { t } = useTranslation(['applications', 'common']);
+  const notice = useProviderNotice(WRITING);
+  const text = useNoticeText();
+  if (notice?.kind === 'notice' && !notice.acknowledged) {
+    return (
+      <ConfirmButton
+        about={props.about}
+        tone="normal"
+        variant="default"
+        title={t('common:providerNotice.beforeTitle')}
+        message={text(notice.providers)}
+        confirmLabel={t('common:providerNotice.prepare')}
+        cancelLabel={t('common:providerNotice.notNow')}
+        fields={
+          notice.providers.includes('openrouter') ? (
+            <p className="mt-3">
+              <ExternalLink to="openRouterPrivacy">
+                {t('common:providerNotice.openRouterPrivacy')}
+              </ExternalLink>
+            </p>
+          ) : undefined
+        }
+        onConfirm={() => {
+          notice.acknowledge(true);
+          props.onPrepare();
+        }}
+      >
+        {t('prepare')}
+      </ConfirmButton>
+    );
+  }
+  return (
+    <Button
+      id={props.id}
+      aria-labelledby={`${props.id} ${props.about}`}
+      disabled={props.disabled}
+      onClick={props.onPrepare}
+    >
+      {t('prepare')}
+    </Button>
+  );
+}
+
+/** The tasks that preparing documents uses. */
+const WRITING = ['resume', 'cover_letter'] as const;

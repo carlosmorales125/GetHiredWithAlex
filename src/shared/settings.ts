@@ -60,6 +60,17 @@ export const settingsSchema = z.strictObject({
   model_cover_letter: modelRefSchema.nullable(),
   model_apply: modelRefSchema.nullable(),
   browser_agent: z.enum(['ask', 'always', 'off']),
+  /**
+   * When the user read the notice about AI providers outside this computer, which version, and
+   * for which providers. A new version or another provider asks again.
+   */
+  provider_notice: z
+    .strictObject({
+      version: z.number().int().min(1),
+      providers: z.string().max(100),
+      at: z.number().int(),
+    })
+    .nullable(),
   /** The step of the first setup the user is at. */
   onboarding: z.enum([...ONBOARDING_STEPS, 'done']),
 });
@@ -74,6 +85,9 @@ export const settingsPatchSchema = settingsSchema.partial();
  * address and drops the key that belongs to the old one.
  */
 export const interfacePatchSchema = settingsSchema.omit({ local_server: true }).partial();
+
+/** Raised when the notice about AI providers says something new, so everyone reads it again. */
+export const PROVIDER_NOTICE_VERSION = 1;
 
 export const DEFAULT_SETTINGS: Settings = {
   ui_language: null,
@@ -97,6 +111,7 @@ export const DEFAULT_SETTINGS: Settings = {
   model_cover_letter: null,
   model_apply: null,
   browser_agent: 'ask',
+  provider_notice: null,
   onboarding: 'welcome',
 };
 

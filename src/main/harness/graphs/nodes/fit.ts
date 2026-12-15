@@ -1,3 +1,4 @@
+import { knownValueSchema, type KnownValue } from '@shared/personal';
 import { interrupt } from '@langchain/langgraph';
 import { z } from 'zod';
 import {
@@ -11,7 +12,7 @@ import {
 } from '@shared/application';
 import type { Job } from '@shared/job';
 import { bestFit, judgeFit, type Assessment } from '../../guards/fit';
-import { hideContacts } from '../../guards/private-details';
+import { hideForModel } from '../../guards/private-details';
 import { prompts } from '../../prompts';
 import type { GraphContext } from '../context';
 
@@ -24,6 +25,8 @@ const assessmentSchema = z.object({
 /** The parts of the application state that the fit check uses. */
 export const fitFields = {
   resumes: z.array(resumeForRunSchema).default([]),
+  /** Values from Your details that no model may see. */
+  known: z.array(knownValueSchema).default([]),
   /** What the model found, one resume at a time, so a restart doesn't ask again. */
   assessments: z.array(assessmentSchema).default([]),
   fits: z.array(resumeFitSchema).default([]),
@@ -34,6 +37,7 @@ export const fitFields = {
 interface FitState {
   job: Job | null;
   resumes: ResumeForRun[];
+  known: KnownValue[];
   assessments: Assessment[];
   fits: ResumeFit[];
   resumeId: string | null;
@@ -63,14 +67,14 @@ const requirementsOf = ({ requirementsMust, requirementsNice }: Job) => [
 /** Compares the next resume with the job's requirements. One model request per resume. */
 export function assessFit({ modelFor }: GraphContext) {
   return async (
-    { job, resumes, assessments }: FitState,
+    { job, resumes, known, assessments }: FitState,
     { signal }: { signal?: AbortSignal },
   ): Promise<Partial<FitState>> => {
     const resume = resumes.find(({ id }) => !assessments.some((done) => done.resumeId === id))!;
     const listed = requirementsOf(job!);
     const assessment: Assessment = { resumeId: resume.id, requirements: [], transferable: [] };
     if (listed.length > 0) {
-      const { value: hidden, restore } = hideContacts(resume.resume);
+      const { value: hidden, restore } = hideForModel(resume.resume, known);
       const answer = await modelFor('resume').ask({
         prompt: prompts.assessFit,
         input: {

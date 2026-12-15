@@ -1,0 +1,139 @@
+import { describe, expect, it } from 'vitest';
+import { personalKinds, type PersonalItem, type PersonalKind } from '@shared/personal';
+import { redactKnown } from '../../src/main/harness/guards/private-details';
+import { contactFor } from '../../src/main/personal/contact';
+import { knownValues } from '../../src/main/personal/known';
+
+let position = 0;
+function item<K extends PersonalKind>(kind: K, data: Record<string, unknown>): PersonalItem {
+  return {
+    id: crypto.randomUUID(),
+    kind,
+    data: personalKinds[kind].parse(data),
+    source: 'typed',
+    position: position++,
+    createdAt: 0,
+    updatedAt: 0,
+    lastUsedAt: null,
+  };
+}
+
+const profile = [
+  item('person', { firstName: 'Maya', lastName: 'Okafor' }),
+  item('email', { address: 'old@example.com', primary: false }),
+  item('email', { address: 'maya.okafor@example.com', primary: true }),
+  item('phone', { number: '+1 404 555 0142', primary: true }),
+  item('address', {
+    street: '18 Magnolia Lane',
+    city: 'Roswell',
+    region: 'GA',
+    postalCode: '30075',
+  }),
+  item('link', { type: 'linkedin', url: 'https://www.linkedin.com/in/mayaokafor' }),
+  item('job', {
+    company: 'Peachtree Valley Medical Center',
+    supervisorName: 'Linda Park',
+    supervisorContact: 'linda.park@peachtree.example',
+  }),
+  item('eeo', { gender: 'female' }),
+];
+
+describe('known values', () => {
+  it('names each value by what it is', () => {
+    expect(knownValues(profile)).toEqual([
+      { key: 'email.primary', value: 'maya.okafor@example.com' },
+      { key: 'email.2', value: 'old@example.com' },
+      { key: 'phone.primary', value: '+1 404 555 0142' },
+      { key: 'address.street', value: '18 Magnolia Lane' },
+      { key: 'address.postalCode', value: '30075' },
+      { key: 'link.linkedin', value: 'https://www.linkedin.com/in/mayaokafor' },
+      { key: 'job.1.supervisor', value: 'Linda Park' },
+      { key: 'job.1.supervisorContact', value: 'linda.park@peachtree.example' },
+    ]);
+  });
+
+  it('hides them anywhere, however they are written, and puts them back', () => {
+    const resume = {
+      summary: 'Reach me at MAYA.OKAFOR@example.com or (404) 555-0142.',
+      work: [{ highlights: ['Reported to Linda Park at 18 Magnolia Lane, Roswell GA 30075.'] }],
+      links: ['www.linkedin.com/in/mayaokafor'],
+    };
+    const { value, restore } = redactKnown(resume, knownValues(profile));
+    const sent = JSON.stringify(value);
+    for (const secret of [
+      'okafor@',
+      '555-0142',
+      'Linda Park',
+      'Magnolia',
+      '30075',
+      'linkedin.com/in/maya',
+    ]) {
+      expect(sent).not.toContain(secret);
+    }
+    expect(value.summary).toBe('Reach me at {{email.primary}} or {{phone.primary}}.');
+    expect(value.work[0]!.highlights[0]).toBe(
+      'Reported to {{job.1.supervisor}} at {{address.street}}, Roswell GA {{address.postalCode}}.',
+    );
+    // The job's own city stays: it is on the resume for everyone to read.
+    expect(restore(value.work[0]!.highlights[0]!)).toBe(
+      'Reported to Linda Park at 18 Magnolia Lane, Roswell GA 30075.',
+    );
+    expect(restore('Write to {{ email.primary }}, not {{email.work}}.')).toBe(
+      'Write to maya.okafor@example.com, not .',
+    );
+  });
+
+  it('puts back only what it hid, so a made-up placeholder stays empty', () => {
+    const { restore } = redactKnown('No contact details here.', knownValues(profile));
+    expect(restore('At {{address.street}}, {{ email.primary }}.')).toBe('At , .');
+  });
+
+  it('leaves short values alone, so common words are not hidden', () => {
+    const known = knownValues([item('address', { postalCode: '12' })]);
+    expect(known).toEqual([]);
+  });
+});
+
+describe('contact details for documents', () => {
+  const basics = {
+    name: 'Maya O.',
+    label: '',
+    email: 'resume@example.com',
+    phone: '555 0100',
+    location: 'Atlanta, GA',
+    links: ['github.com/maya'],
+    summary: '',
+  };
+
+  it('come from Your details first', () => {
+    const { contact, used } = contactFor(profile, basics, 'en');
+    // The second email and the job weren't used.
+    expect(used).toEqual([0, 2, 3, 4, 5].map((index) => profile[index]!.id));
+    expect(contact).toEqual({
+      name: 'Maya Okafor',
+      email: 'maya.okafor@example.com',
+      phone: '+1 404 555 0142',
+      location: 'Roswell, GA',
+      links: ['https://www.linkedin.com/in/mayaokafor'],
+    });
+  });
+
+  it('fall back to the resume, one by one', () => {
+    expect(
+      contactFor([item('phone', { number: '770 555 0199', primary: true })], basics, 'en').contact,
+    ).toEqual({
+      name: 'Maya O.',
+      email: 'resume@example.com',
+      phone: '770 555 0199',
+      location: 'Atlanta, GA',
+      links: ['github.com/maya'],
+    });
+    expect(contactFor([], null, 'en').contact).toEqual({
+      name: '',
+      email: '',
+      phone: '',
+      location: '',
+      links: [],
+    });
+  });
+});

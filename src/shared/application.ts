@@ -2,6 +2,7 @@ import { z } from 'zod';
 import { LANGUAGE_CODES } from './languages';
 import { jobSchema } from './job';
 import { letterStyleSchema, MAX_LETTERS } from './letters';
+import { knownValueSchema } from './personal';
 import { MAX_TEXT_LENGTH, resumeIdSchema, resumeSectionsSchema } from './resume';
 
 export const applicationIdSchema = z.uuid();
@@ -222,6 +223,8 @@ export const applicationInputSchema = z.strictObject({
   styleChoice: z.enum(['default', 'suggest', 'ask']).optional(),
   /** The past letters, for the check that nothing is copied. Never sent to a model. */
   letterSamples: z.array(z.string().max(MAX_TEXT_LENGTH)).max(MAX_LETTERS).optional(),
+  /** Values from Your details that no model may see. They are hidden before each request. */
+  known: z.array(knownValueSchema).max(500).optional(),
 });
 export type ApplicationInput = z.infer<typeof applicationInputSchema>;
 

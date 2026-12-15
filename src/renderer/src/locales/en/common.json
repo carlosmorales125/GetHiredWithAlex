@@ -16,5 +16,16 @@
     "dismiss": "Dismiss"
   },
   "opensInBrowser": "(opens in your browser)",
-  "loadError": "Alex couldn't load this information. Close Alex and open it again."
+  "loadError": "Alex couldn't load this information. Close Alex and open it again.",
+  "providerNotice": {
+    "title": "Your data and AI providers",
+    "text": "Alex is using an AI provider outside your computer ({who, select, openrouter {OpenRouter and the model's host} local {the AI server you set up} other {OpenRouter, the model's host and the AI server you set up}}). Your work history, education, skills, answers to application questions and job page content are sent to them to do this work. Alex keeps your contact details, address and demographic answers on your computer, but whatever is sent can be stored by those providers under their own policies. For full privacy, use local models.",
+    "understand": "I understand",
+    "openRouterPrivacy": "OpenRouter privacy settings",
+    "providers": "Choose AI providers",
+    "private": "Private mode: nothing leaves your computer.",
+    "beforeTitle": "Before Alex prepares documents",
+    "prepare": "I understand, prepare documents",
+    "notNow": "Not now"
+  }
 }

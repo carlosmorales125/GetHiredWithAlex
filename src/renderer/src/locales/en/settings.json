@@ -119,7 +119,6 @@
   "models": {
     "title": "AI models",
     "description": "Choose which model does each task.",
-    "private": "Private mode: everything Alex writes stays on your computer.",
     "task": {
       "resume": "Writing resumes",
       "cover_letter": "Writing cover letters",
@@ -153,6 +152,11 @@
       "sends_out": "Sends your resume and the job description over the internet",
       "unknown_context": "Make sure it can read at least {words} words at once"
     }
+  },
+  "details": {
+    "title": "Your details",
+    "description": "The facts job applications ask for, such as your contact details, work history and work eligibility, are kept on the Your details screen.",
+    "open": "Open Your details"
   },
   "picker": {
     "title": "Choose a model",

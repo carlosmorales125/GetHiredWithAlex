@@ -111,7 +111,7 @@ export function ModelSettings() {
           {overview.allLocal && (
             <p className="mt-3 flex items-start gap-2 font-semibold">
               <ShieldCheck aria-hidden className="mt-1 size-4 shrink-0 text-success" />
-              <span>{t('models.private')}</span>
+              <span>{t('common:providerNotice.private')}</span>
             </p>
           )}
           <div className="mt-4 border-b border-border">

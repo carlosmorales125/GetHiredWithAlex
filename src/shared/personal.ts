@@ -275,3 +275,10 @@ export const answerInputSchema = z.strictObject({
   answer: z.string().trim().max(10_000),
   company: z.string().trim().max(300).nullable().default(null),
 });
+
+/** A value from Your details that models never see, with the name of its placeholder. */
+export const knownValueSchema = z.strictObject({
+  key: z.string().regex(/^[a-z]+(?:\.[A-Za-z0-9]+)+$/),
+  value: z.string().max(2_000),
+});
+export type KnownValue = z.infer<typeof knownValueSchema>;

@@ -1,3 +1,4 @@
+import type { KnownValue } from '@shared/personal';
 import { interrupt } from '@langchain/langgraph';
 import { z } from 'zod';
 import {
@@ -15,7 +16,7 @@ import {
 } from '@shared/application';
 import type { Job } from '@shared/job';
 import { checkLetter } from '../../guards/letter';
-import { hideContacts } from '../../guards/private-details';
+import { hideForModel } from '../../guards/private-details';
 import { assemble, checkTailored, entriesOf, tailoredAnswerSchema } from '../../guards/tailored';
 import { prompts } from '../../prompts';
 import { estimateTokens } from '../../tokens';
@@ -64,6 +65,7 @@ interface DocumentState extends LetterStyleState {
   job: Job | null;
   language: string;
   resumes: ResumeForRun[];
+  known: KnownValue[];
   resumeId: string | null;
   draftResume: z.infer<typeof draftResumeSchema> | null;
   resumeAttempts: number;
@@ -101,19 +103,25 @@ const texts = (problems: ClaimProblem[]) => problems.map(({ text }) => text);
 /** Rewrites the base resume for this job. Facts are copied from it by code. */
 export function tailorResume({ modelFor }: GraphContext) {
   return async (state: DocumentState, { signal }: { signal?: AbortSignal }): Promise<Update> => {
-    const { job, language, wish, rewriteFrom, draftResume, resumeAttempts } = state;
+    const { job, language, wish, rewriteFrom, draftResume, resumeAttempts, known } = state;
     const base = baseOf(state);
-    const { value: resume, restore } = hideContacts(entriesOf(base));
     const forResume = wish?.part === 'resume' ? wish : null;
-    const input = {
-      job: aboutJob(job!),
-      language,
-      resume,
-      ...(resumeAttempts > 0 && draftResume ? { notBackedUp: texts(draftResume.problems) } : {}),
-      ...(forResume
-        ? { wish: forResume.text, ...(forResume.section ? { section: forResume.section } : {}) }
-        : {}),
-    };
+    // Everything in the request is hidden at once, with one way back for the answer.
+    const { value: input, restore } = hideForModel(
+      {
+        job: aboutJob(job!),
+        language,
+        resume: entriesOf(base),
+        ...(resumeAttempts > 0 && draftResume ? { notBackedUp: texts(draftResume.problems) } : {}),
+        ...(forResume
+          ? {
+              wish: forResume.text,
+              ...(forResume.section ? { section: forResume.section } : {}),
+            }
+          : {}),
+      },
+      known,
+    );
     const answer = restore(
       await modelFor('resume').ask({
         prompt: prompts.tailorResume,
@@ -121,7 +129,7 @@ export function tailorResume({ modelFor }: GraphContext) {
         schema: tailoredAnswerSchema,
         signal: signal!,
         temperature: 0.3,
-        answerTokens: Math.ceil(estimateTokens(JSON.stringify(resume)) * 1.2) + 800,
+        answerTokens: Math.ceil(estimateTokens(JSON.stringify(input.resume)) * 1.2) + 800,
       }),
     );
     const only =
@@ -168,19 +176,22 @@ export const afterResumeCheck = (state: DocumentState) => {
 /** Writes the cover letter from the tailored resume. */
 export function writeCoverLetter({ modelFor }: GraphContext) {
   return async (state: DocumentState, { signal }: { signal?: AbortSignal }): Promise<Update> => {
-    const { job, language, wish, letterFrom, draftLetter, letterAttempts, tailored } = state;
-    const { value: resume, restore } = hideContacts(tailored!);
+    const { job, language, wish, letterFrom, draftLetter, letterAttempts, tailored, known } = state;
     const forLetter = wish?.part === 'letter' ? wish : null;
-    const input = {
-      job: aboutJob(job!),
-      language,
-      resume,
-      style: styleForModel(styleOf(state), language),
-      ...(letterAttempts > 0 && draftLetter ? { notBackedUp: texts(draftLetter.problems) } : {}),
-      ...(forLetter
-        ? { wish: forLetter.text, ...(letterFrom ? { previous: letterFrom } : {}) }
-        : {}),
-    };
+    // The earlier letter and the wish can hold the user's details too.
+    const { value: input, restore } = hideForModel(
+      {
+        job: aboutJob(job!),
+        language,
+        resume: tailored!,
+        style: styleForModel(styleOf(state), language),
+        ...(letterAttempts > 0 && draftLetter ? { notBackedUp: texts(draftLetter.problems) } : {}),
+        ...(forLetter
+          ? { wish: forLetter.text, ...(letterFrom ? { previous: letterFrom } : {}) }
+          : {}),
+      },
+      known,
+    );
     const letter = restore(
       await modelFor('cover_letter').ask({
         prompt: prompts.writeLetter,

@@ -242,15 +242,19 @@ export class RunService {
     const now = Date.now();
     const { id, graph, status, error } = view;
     const { database } = this.options;
-    if (isOver(view)) {
-      // Its usage stays. The run itself has nothing left to continue.
-      database?.db.delete(agentRuns).where(eq(agentRuns.id, id)).run();
-    } else {
-      database?.db
-        .insert(agentRuns)
-        .values({ id, graph, status, error, createdAt: now, updatedAt: now })
-        .onConflictDoUpdate({ target: agentRuns.id, set: { status, error, updatedAt: now } })
-        .run();
+    try {
+      if (isOver(view)) {
+        // Its usage stays. The run itself has nothing left to continue.
+        database?.db.delete(agentRuns).where(eq(agentRuns.id, id)).run();
+      } else {
+        database?.db
+          .insert(agentRuns)
+          .values({ id, graph, status, error, createdAt: now, updatedAt: now })
+          .onConflictDoUpdate({ target: agentRuns.id, set: { status, error, updatedAt: now } })
+          .run();
+      }
+    } catch {
+      // Only needed after a restart. Without it, the run still works until Alex closes.
     }
     this.options.onChange();
   }

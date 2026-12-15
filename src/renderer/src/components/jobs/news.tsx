@@ -12,6 +12,10 @@ const stateOf = (job: JobSummary, runs: RunView[]) => {
   return runs.find(({ id }) => id === job.runId)?.status === 'failed' ? 'failed' : 'open';
 };
 
+/** Jobs the user chose to fill in. Finishing them isn't news to anyone. */
+const filledByHand = new Set<string>();
+export const fillingInByHand = (id: string) => filledByHand.add(id);
+
 /** Tells screen readers when Alex has finished a job, on whatever screen they are. */
 export function JobNews() {
   const { t } = useTranslation('jobs');
@@ -26,7 +30,8 @@ export function JobNews() {
       const state = stateOf(job, runs);
       const before = known.current.get(job.id);
       known.current.set(job.id, state);
-      if (before === 'open' && state !== 'open') {
+      const done = state === 'ready' || state === 'failed';
+      if (before === 'open' && done && !filledByHand.delete(job.id)) {
         announce(t(`news.${state}`, { name: jobName(job) ?? t('list.untitled') }));
       }
     }

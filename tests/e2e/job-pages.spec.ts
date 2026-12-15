@@ -120,15 +120,21 @@ test('does not open a page when stopped before it began', async ({ launch }) => 
   expect(site.hits).not.toContain('/plain');
 });
 
-test('on a network with its own proxy, checks names that skip the proxy', async ({ launch }) => {
-  const alex = await launch({}, ['--host-resolver-rules=MAP intranet.example.com 127.0.0.1']);
-  await alex.app.evaluate(({ session }) => {
-    session.defaultSession.resolveProxy = () => Promise.resolve('PROXY proxy.example.com:8080');
-  });
-  const { port } = new URL(site.url);
-  expect(await read(alex, `http://intranet.example.com:${port}/plain`)).toEqual({
+test('on a network with its own proxy, goes only through that proxy', async ({ launch }) => {
+  // The site stands in for the network's proxy. Names on the network itself skip the proxy.
+  const alex = await launch({}, ['--host-resolver-rules=MAP *.example.com 127.0.0.1']);
+  await alex.app.evaluate(({ session }, proxy) => {
+    session.defaultSession.resolveProxy = (url) =>
+      Promise.resolve(url.includes('intranet') ? 'DIRECT' : `PROXY ${proxy}; DIRECT`);
+  }, `127.0.0.1:${site.port}`);
+  expect(await read(alex, 'http://jobs.example.com/plain')).toMatchObject({ ok: true });
+  expect(site.proxied).toEqual(['jobs.example.com']);
+
+  // Checked before connecting would not be enough: the name could lead elsewhere a moment later.
+  expect(await read(alex, `http://intranet.example.com:${site.port}/plain`)).toEqual({
     ok: false,
     problem: 'unreachable',
   });
-  expect(site.hits).toEqual([]);
+  expect(site.proxied).toEqual(['jobs.example.com']);
+  expect(site.hits).toEqual(['/plain']);
 });

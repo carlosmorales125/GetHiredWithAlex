@@ -62,10 +62,16 @@ export async function startJobSite() {
       r.writeHead(200, { 'content-disposition': 'attachment; filename="job.zip"' }).end('zip'),
     '/slow': (r) => void held.add(r),
   };
+  /** Hosts that were asked for through this site as a proxy. */
+  const proxied: string[] = [];
   const server = createServer((request, response) => {
-    hits.push(request.url!);
+    // It also works as the web proxy of a network, which is asked for whole addresses.
+    const asked = new URL(request.url!, 'http://site');
+    if (request.url!.startsWith('http')) proxied.push(asked.host);
+    const path = asked.pathname + asked.search;
+    hits.push(path);
     response.setHeader('content-type', 'text/html; charset=utf-8');
-    const page = pages[request.url!];
+    const page = pages[path];
     if (page) page(response);
     else response.writeHead(404).end();
   });
@@ -75,6 +81,7 @@ export async function startJobSite() {
     port,
     url: `http://127.0.0.1:${port}`,
     hits,
+    proxied,
     close: () =>
       new Promise<void>((resolve) => {
         server.close(() => resolve());

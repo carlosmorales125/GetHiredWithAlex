@@ -161,6 +161,22 @@ test('a job can be stopped while the page or the model is slow', async ({ launch
   await expect(list(page).getByText('Alex stopped before this job was finished.')).toBeVisible();
   await page.getByRole('button', { name: /^Fill it in yourself/ }).click();
   await expect(page.getByRole('heading', { level: 1 })).toBeFocused();
+  // Alex didn't read it, so there is nothing to announce.
+  await expect(page.getByRole('status')).not.toContainText('ready');
+});
+
+test('says what is wrong with an empty paste', async ({ launch }) => {
+  const { page } = await launch(local());
+  await openJobs(page);
+  await addLinks(page, '   ');
+  const links = page.getByLabel('Links to job postings');
+  await expect(links).toHaveJSProperty('validationMessage', 'Type or paste at least one link.');
+  await addText(page, ' \n ');
+  await expect(page.getByLabel('Text of the job posting')).toHaveJSProperty(
+    'validationMessage',
+    'Paste the text of the posting.',
+  );
+  await expect(page.getByText('No jobs yet.')).toBeVisible();
 });
 
 for (const [name, extra] of [

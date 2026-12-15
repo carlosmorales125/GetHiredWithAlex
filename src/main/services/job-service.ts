@@ -92,11 +92,11 @@ export class JobService {
       }
       const key = jobKey(url);
       if (added.has(key)) continue;
+      added.add(key);
       if (here.has(key) && !again) {
         result.known.push(link);
         continue;
       }
-      added.add(key);
       this.insert({ url, pageJson: null });
       result.added++;
     }

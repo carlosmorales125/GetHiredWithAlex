@@ -152,3 +152,30 @@ export const letterSamples = sqliteTable('letter_samples', {
   runId: text('run_id'),
   createdAt: integer('created_at').notNull(),
 });
+
+/** "Your details": one row per item, with its data checked by the schema of its kind. */
+export const personalItems = sqliteTable('personal_items', {
+  id: text('id').primaryKey(),
+  kind: text('kind').notNull(),
+  dataJson: text('data_json').notNull(),
+  /** `typed`, `resume:<id>` or `application:<id>`. */
+  source: text('source').notNull(),
+  position: integer('position').notNull(),
+  createdAt: integer('created_at').notNull(),
+  updatedAt: integer('updated_at').notNull(),
+  lastUsedAt: integer('last_used_at'),
+});
+
+/** Answers to questions from earlier applications. */
+export const answerBank = sqliteTable('answer_bank', {
+  id: text('id').primaryKey(),
+  question: text('question').notNull(),
+  questionNormalized: text('question_normalized').notNull(),
+  answer: text('answer').notNull(),
+  source: text('source').notNull(),
+  /** Only for this company. Null for any. */
+  company: text('company'),
+  timesUsed: integer('times_used').notNull().default(0),
+  createdAt: integer('created_at').notNull(),
+  updatedAt: integer('updated_at').notNull(),
+});

@@ -64,6 +64,13 @@
       "when": 1797343877847,
       "tag": "0008_application_letter_style",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "6",
+      "when": 1797351540460,
+      "tag": "0009_personal_data",
+      "breakpoints": true
     }
   ]
 }

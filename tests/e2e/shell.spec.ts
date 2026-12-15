@@ -15,6 +15,7 @@ test('keeps the page away from Node and the outside', async ({ launch }) => {
     require: 'undefined',
     process: 'undefined',
     api: [
+      'answers',
       'app',
       'applications',
       'harness',
@@ -23,6 +24,7 @@ test('keeps the page away from Node and the outside', async ({ launch }) => {
       'letters',
       'models',
       'openRouter',
+      'personal',
       'resumes',
       'settings',
       'worker',

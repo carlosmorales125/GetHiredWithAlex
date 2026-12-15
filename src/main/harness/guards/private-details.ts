@@ -366,3 +366,27 @@ export function hideContacts<T>(value: T) {
   };
   return { value: walk(value), restore: restorer(values) };
 }
+
+/** Questions about what Alex never keeps: government IDs, dates of birth, payment, passwords. */
+const NEVER_KEPT_QUESTION =
+  /social security|\bssn\b|national (?:id|insurance)|\bid (?:card|number)|passport|tax (?:id|number)|\b(?:tin|itin|nin)\b|date of birth|birth ?date|\bd\.?o\.?b\b|password|passcode|\bpin\b|card number|credit card|debit card|\bcvv\b|\bcvc\b|bank account|account number|routing number|\biban\b|\bswift\b|fecha de nacimiento|contraseña|seguridad social|date de naissance|mot de passe|geburtsdatum|passwort|data de nascimento|senha|出生日期|密码|身份证|生年月日|パスワード|マイナンバー|जन्म ?तिथि|पासवर्ड|आधार/iu;
+const SSN = /\b\d{3}-\d{2}-\d{4}\b/;
+const CARD = /\b(?:\d[ -]?){13,19}\b/g;
+
+/** Card numbers pass the Luhn check. */
+function luhn(digits: string): boolean {
+  let sum = 0;
+  for (let at = 0; at < digits.length; at++) {
+    let digit = Number(digits[digits.length - 1 - at]);
+    if (at % 2 === 1) digit = digit * 2 > 9 ? digit * 2 - 9 : digit * 2;
+    sum += digit;
+  }
+  return sum % 10 === 0;
+}
+
+/** Whether a question or its answer is something Alex never keeps. */
+export function isNeverKept(question: string, answer: string): boolean {
+  if (NEVER_KEPT_QUESTION.test(question)) return true;
+  if (SSN.test(answer)) return true;
+  return [...answer.matchAll(CARD)].some(([found]) => luhn(found.replace(/\D/g, '')));
+}

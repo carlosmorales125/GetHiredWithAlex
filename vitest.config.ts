@@ -6,6 +6,8 @@ export default defineConfig({
   test: {
     include: [
       'tests/{unit,graph}/**/*.test.ts',
+      // A real browser, through Playwright MCP. Skipped where there is none.
+      'tests/browser/**/*.test.ts',
       // Real models. Slow, so only on request.
       ...(process.env.RUN_LIVE_TESTS === '1' ? ['tests/live/**/*.test.ts'] : []),
     ],

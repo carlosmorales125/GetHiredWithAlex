@@ -5,7 +5,7 @@ import { allowWebPages } from '../window';
 import { boardFor } from './boards';
 import inPage from './in-page.js?raw';
 import { judgePage, rawPageSchema, type PageResult } from './page-content';
-import { startGuardProxy, type GuardProxy } from './guard-proxy';
+import { proxyRuleOf, startGuardProxy, type GuardProxy } from './guard-proxy';
 import { isPrivateAddress } from './private-address';
 
 const LOAD_MS = 30_000;
@@ -189,7 +189,7 @@ export class PageReader {
       if (protocol === 'data:' || protocol === 'blob:') return true;
       if (!/^https?:$/.test(protocol) || !NEEDED.has(details.resourceType)) return false;
       if (this.isRefused(hostname)) return false;
-      if (this.proxied && !(await this.leadsOutside(pages, details.url))) return false;
+      if (this.proxied && (await this.skipsProxy(details.url))) return false;
       this.loading.add(details.id);
       return true;
     };
@@ -211,13 +211,12 @@ export class PageReader {
 
   /**
    * Everything goes through the guard, which checks where each name leads. On a network with a proxy
-   * of its own, that proxy has to be used, and it is the one that looks names up. Names that skip it
-   * are checked by `leadsOutside`.
+   * of its own, everything goes through that proxy instead, and it is the one that looks names up.
    */
   private async chooseRoute(pages: Session, url: string): Promise<void> {
-    const route = await session.defaultSession.resolveProxy(url);
-    this.proxied = route !== 'DIRECT';
-    if (this.proxied) return pages.setProxy({ mode: 'system' });
+    const rule = proxyRuleOf(await session.defaultSession.resolveProxy(url));
+    this.proxied = rule !== null;
+    if (rule) return pages.setProxy({ proxyRules: rule, proxyBypassRules: '<-loopback>' });
     this.guard ??= startGuardProxy({ isPrivate: (host) => this.isRefused(host) });
     const { port } = await this.guard.catch((error: unknown) => {
       this.guard = null;
@@ -230,14 +229,9 @@ export class PageReader {
     });
   }
 
-  /**
-   * Networks often let their internal names skip the proxy. The browser looks the name up again when
-   * it connects, so this is weaker than the guard.
-   */
-  private async leadsOutside(pages: Session, url: string): Promise<boolean> {
-    if (!(await pages.resolveProxy(url)).includes('DIRECT')) return true;
-    const { endpoints } = await pages.resolveHost(new URL(url).hostname.replace(/^\[|\]$/g, ''));
-    return endpoints.length > 0 && !endpoints.some(({ address }) => this.isRefused(address));
+  /** Networks send their own names around the proxy. Those are on the local network. */
+  private async skipsProxy(url: string): Promise<boolean> {
+    return proxyRuleOf(await session.defaultSession.resolveProxy(url)) === null;
   }
 
   private isRefused(host: string): boolean {

@@ -106,3 +106,24 @@ export async function startGuardProxy({
       }),
   };
 }
+
+const SCHEMES: Record<string, string> = {
+  PROXY: 'http',
+  HTTP: 'http',
+  HTTPS: 'https',
+  SOCKS: 'socks4',
+  SOCKS4: 'socks4',
+  SOCKS5: 'socks5',
+};
+
+/**
+ * The fixed rule for the network's own proxy, from what the system says for an address, such as
+ * "PROXY 10.0.0.1:8080; DIRECT". Null when the address isn't sent to a proxy. The way around the
+ * proxy is left out, so the browser never connects to anything by itself.
+ */
+export function proxyRuleOf(route: string): string | null {
+  const [first = ''] = route.split(';').map((entry) => entry.trim());
+  const [, kind = '', server = ''] = /^(\w+)\s+(\S+)$/.exec(first) ?? [];
+  const scheme = SCHEMES[kind.toUpperCase()];
+  return scheme && server ? `${scheme}://${server}` : null;
+}

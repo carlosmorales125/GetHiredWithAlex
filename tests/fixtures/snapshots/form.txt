@@ -1,0 +1,56 @@
+### Page
+- Page URL: https://jobs.acme.example/apply
+- Page Title: Apply – Acme
+### Snapshot r1
+```yaml
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - navigation [ref=e3]:
+      - link "Acme careers" [ref=e4] [cursor=pointer]:
+        - /url: /
+      - link "All jobs" [ref=e5] [cursor=pointer]:
+        - /url: /jobs
+  - main [ref=e6]:
+    - heading "Senior Engineer" [level=1] [ref=e7]
+    - paragraph [ref=e8]: Step 1 of 3
+    - generic [ref=e9]:
+      - generic [ref=e10]:
+        - text: First name
+        - textbox "First name" [required] [ref=e11]
+      - generic [ref=e12]:
+        - text: Email
+        - textbox "Email" [ref=e13]: old@example.com
+      - generic [ref=e14]:
+        - text: Phone
+        - textbox "Phone" [ref=e15]
+      - generic [ref=e16]:
+        - text: Country
+        - combobox "Country" [ref=e17]:
+          - option "Choose" [selected]
+          - option "United States"
+          - option "Canada"
+      - group "Are you legally authorized to work in the US?" [ref=e18]:
+        - generic [ref=e20]:
+          - radio "Yes" [ref=e21]
+          - text: "Yes"
+        - generic [ref=e22]:
+          - radio "No" [ref=e23]
+          - text: "No"
+      - generic [ref=e24]:
+        - checkbox "I agree to the privacy notice" [ref=e25]
+        - text: I agree to the privacy notice
+      - generic [ref=e26]:
+        - text: Why do you want to work here?
+        - textbox "Why do you want to work here?" [ref=e27]
+      - generic [ref=e28]:
+        - text: Resume
+        - button "Resume" [ref=e29]
+      - generic [ref=e30]:
+        - text: Password
+        - textbox "Password" [ref=e31]
+      - button "Upload resume" [ref=e32]
+      - button "Next" [ref=e33]
+  - contentinfo [ref=e34]:
+    - link "Privacy" [ref=e35] [cursor=pointer]:
+      - /url: /privacy
+```

@@ -1,0 +1,290 @@
+import { describe, expect, it } from 'vitest';
+import {
+  budgetState,
+  checkAction,
+  isAllowedAddress,
+  type BrowseContext,
+} from '../../src/main/harness/guards/browse';
+import type { PageButton, PageField } from '../../src/main/mcp/snapshot';
+
+const fields: PageField[] = [
+  { ref: 'e11', label: 'First name', type: 'text', kind: 'value', filled: false, required: true },
+  {
+    ref: 'e12',
+    label: 'Cover note',
+    type: 'textarea',
+    kind: 'value',
+    filled: false,
+    required: false,
+  },
+  {
+    ref: 'e17',
+    label: 'Country',
+    type: 'select',
+    kind: 'value',
+    options: ['Choose', 'United States', 'Canada'],
+    filled: false,
+    required: false,
+  },
+  {
+    ref: 'e21',
+    label: 'Authorized?',
+    type: 'radio',
+    kind: 'value',
+    options: ['Yes', 'No'],
+    choices: [
+      { label: 'Yes', ref: 'e21' },
+      { label: 'No', ref: 'e23' },
+    ],
+    filled: false,
+    required: false,
+  },
+  { ref: 'e25', label: 'I agree', type: 'checkbox', kind: 'value', filled: false, required: false },
+  { ref: 'e29', label: 'Resume', type: 'text', kind: 'file', filled: false, required: false },
+  { ref: 'e31', label: 'Password', type: 'text', kind: 'password', filled: false, required: false },
+];
+const buttons: PageButton[] = [
+  {
+    ref: 'e33',
+    role: 'button',
+    name: 'Next',
+    href: null,
+    inMain: true,
+    control: { tag: 'button', type: 'submit' },
+  },
+  {
+    ref: 'e34',
+    role: 'button',
+    name: 'Submit application',
+    href: null,
+    inMain: true,
+    control: { tag: 'button', type: 'submit' },
+  },
+  {
+    ref: 'e35',
+    role: 'button',
+    name: 'Pay now',
+    href: null,
+    inMain: true,
+    control: { tag: 'button', type: 'button' },
+  },
+  {
+    ref: 'e36',
+    role: 'link',
+    name: 'Privacy',
+    href: 'https://jobs.acme.example/privacy',
+    inMain: false,
+    control: null,
+  },
+  {
+    ref: 'e37',
+    role: 'link',
+    name: 'Our partner',
+    href: 'https://elsewhere.example/',
+    inMain: true,
+    control: null,
+  },
+];
+const context: BrowseContext = {
+  jobUrl: 'https://jobs.acme.example/123',
+  fields,
+  buttons,
+  filledOnPage: true,
+  files: { resume: '/docs/Alex/acme/resume.pdf', cover_letter: null },
+  secrets: ['sk-or-v1-0123456789abcdef', 'local-server-key-42'],
+};
+
+describe('the browse guard', () => {
+  it('types text with Enter never pressed, into text fields only', () => {
+    expect(checkAction({ kind: 'fill', ref: 'e11', value: 'Maya' }, context)).toEqual({
+      ok: true,
+      calls: [
+        {
+          tool: 'browser_type',
+          args: { element: 'First name', target: 'e11', text: 'Maya', submit: false },
+        },
+      ],
+    });
+    // A line break could send a one-line field's form.
+    expect(checkAction({ kind: 'fill', ref: 'e11', value: 'Maya\nSmith' }, context)).toMatchObject({
+      ok: true,
+      calls: [{ args: { text: 'Maya Smith' } }],
+    });
+    expect(checkAction({ kind: 'fill', ref: 'e12', value: 'a\nb' }, context)).toMatchObject({
+      ok: true,
+      calls: [{ args: { text: 'a\nb' } }],
+    });
+    expect(checkAction({ kind: 'fill', ref: 'e17', value: 'Canada' }, context)).toEqual({
+      ok: false,
+      reason: 'wrong_field',
+    });
+    expect(checkAction({ kind: 'fill', ref: 'e99', value: 'x' }, context)).toEqual({
+      ok: false,
+      reason: 'no_element',
+    });
+  });
+
+  it('leaves passwords to the user and never types a key', () => {
+    expect(checkAction({ kind: 'fill', ref: 'e31', value: 'hunter2' }, context)).toEqual({
+      ok: false,
+      reason: 'password',
+    });
+    for (const value of [
+      'my key is sk-or-v1-0123456789abcdef',
+      'local-server-key-42',
+      'sk-or-v1-ffffffffffffffffffffffff',
+    ]) {
+      expect(checkAction({ kind: 'fill', ref: 'e12', value }, context), value).toEqual({
+        ok: false,
+        reason: 'secret',
+      });
+    }
+  });
+
+  it('chooses only among the choices the page shows', () => {
+    expect(checkAction({ kind: 'choose', ref: 'e17', option: 'Canada' }, context)).toEqual({
+      ok: true,
+      calls: [
+        {
+          tool: 'browser_select_option',
+          args: { element: 'Country', target: 'e17', values: ['Canada'] },
+        },
+      ],
+    });
+    expect(checkAction({ kind: 'choose', ref: 'e21', option: 'No' }, context)).toEqual({
+      ok: true,
+      calls: [{ tool: 'browser_click', args: { element: 'Authorized?: No', target: 'e23' } }],
+    });
+    expect(checkAction({ kind: 'choose', ref: 'e25', option: 'checked' }, context)).toEqual({
+      ok: true,
+      calls: [{ tool: 'browser_click', args: { element: 'I agree', target: 'e25' } }],
+    });
+    // Already as asked: nothing to do.
+    expect(checkAction({ kind: 'choose', ref: 'e25', option: 'unchecked' }, context)).toEqual({
+      ok: true,
+      calls: [],
+    });
+    expect(checkAction({ kind: 'choose', ref: 'e17', option: 'Mexico' }, context)).toEqual({
+      ok: false,
+      reason: 'not_an_option',
+    });
+    expect(checkAction({ kind: 'choose', ref: 'e11', option: 'x' }, context)).toEqual({
+      ok: false,
+      reason: 'wrong_field',
+    });
+  });
+
+  it("uploads only the application's own files", () => {
+    expect(checkAction({ kind: 'upload', ref: 'e29', file: 'resume' }, context)).toEqual({
+      ok: true,
+      calls: [
+        { tool: 'browser_click', args: { element: 'Resume', target: 'e29' } },
+        { tool: 'browser_file_upload', args: { paths: ['/docs/Alex/acme/resume.pdf'] } },
+      ],
+    });
+    expect(checkAction({ kind: 'upload', ref: 'e29', file: 'cover_letter' }, context)).toEqual({
+      ok: false,
+      reason: 'no_file',
+    });
+    expect(checkAction({ kind: 'upload', ref: 'e11', file: 'resume' }, context)).toEqual({
+      ok: false,
+      reason: 'wrong_field',
+    });
+  });
+
+  it('clicks only buttons that move through the form', () => {
+    expect(checkAction({ kind: 'click', ref: 'e33' }, context)).toEqual({
+      ok: true,
+      calls: [{ tool: 'browser_click', args: { element: 'Next', target: 'e33' } }],
+    });
+    expect(checkAction({ kind: 'click', ref: 'e34' }, context)).toEqual({
+      ok: false,
+      reason: 'submit',
+    });
+    expect(checkAction({ kind: 'click', ref: 'e35' }, context)).toEqual({
+      ok: false,
+      reason: 'unknown_button',
+    });
+    expect(checkAction({ kind: 'click', ref: 'e36' }, context)).toMatchObject({ ok: true });
+    expect(checkAction({ kind: 'click', ref: 'e37' }, context)).toEqual({
+      ok: false,
+      reason: 'domain',
+    });
+    // Fields are chosen, not clicked.
+    expect(checkAction({ kind: 'click', ref: 'e25' }, context)).toEqual({
+      ok: false,
+      reason: 'no_element',
+    });
+  });
+
+  it('goes only to the job site, known application sites and sign-in pages', () => {
+    const job = context.jobUrl;
+    for (const url of [
+      'https://jobs.acme.example/apply',
+      'https://careers.acme.example/x',
+      'https://acme.wd5.myworkdayjobs.com/en-US/careers/job/1',
+      'https://boards.greenhouse.io/acme/jobs/1',
+      'https://job-boards.greenhouse.io/acme/jobs/1',
+      'https://jobs.lever.co/acme/1/apply',
+      'https://jobs.ashbyhq.com/acme/1/application',
+      'https://careers-acme.icims.com/jobs/1/job',
+      'https://jobs.smartrecruiters.com/Acme/1',
+      'https://acme.taleo.net/careersection/1',
+      'https://jobs.jobvite.com/acme/job/1',
+      'https://acme.bamboohr.com/careers/1',
+      'https://apply.workable.com/acme/j/1',
+      'https://accounts.google.com/signin',
+      'https://login.microsoftonline.com/common',
+    ]) {
+      expect(isAllowedAddress(url, job), url).toBe(true);
+    }
+    for (const url of [
+      'https://elsewhere.example/',
+      'http://localhost:3000/',
+      'file:///etc/passwd',
+      'javascript:alert(1)',
+      'https://greenhouse.io.evil.example/',
+      'https://evilgreenhouse.io/',
+      'https://www.linkedin.com/jobs/view/1',
+      'not a url',
+    ]) {
+      expect(isAllowedAddress(url, job), url).toBe(false);
+    }
+    // A job on a shared country domain doesn't open the whole country.
+    expect(isAllowedAddress('https://other.co.uk/', 'https://jobs.acme.co.uk/1')).toBe(false);
+    expect(isAllowedAddress('https://www.acme.co.uk/', 'https://jobs.acme.co.uk/1')).toBe(true);
+    expect(checkAction({ kind: 'navigate', url: 'https://elsewhere.example/' }, context)).toEqual({
+      ok: false,
+      reason: 'domain',
+    });
+    expect(checkAction({ kind: 'navigate', url: 'https://jobs.lever.co/acme/1' }, context)).toEqual(
+      {
+        ok: true,
+        calls: [{ tool: 'browser_navigate', args: { url: 'https://jobs.lever.co/acme/1' } }],
+      },
+    );
+  });
+
+  it('waits a short while at most', () => {
+    expect(checkAction({ kind: 'wait', seconds: 3 }, context)).toEqual({
+      ok: true,
+      calls: [{ tool: 'browser_wait_for', args: { time: 3 } }],
+    });
+    expect(checkAction({ kind: 'wait', seconds: 300 }, context)).toMatchObject({
+      calls: [{ args: { time: 10 } }],
+    });
+  });
+});
+
+describe('budgets', () => {
+  const limits = { maxSteps: 80, maxMinutes: 20, maxCost: 0.5 };
+  it('warns at 80% of the cost and stops at any limit', () => {
+    expect(budgetState({ steps: 10, minutes: 2, cost: 0.1 }, limits)).toBe('ok');
+    expect(budgetState({ steps: 10, minutes: 2, cost: 0.4 }, limits)).toBe('warn');
+    expect(budgetState({ steps: 10, minutes: 2, cost: 0.5 }, limits)).toBe('over');
+    expect(budgetState({ steps: 80, minutes: 2, cost: 0 }, limits)).toBe('over');
+    expect(budgetState({ steps: 1, minutes: 20, cost: 0 }, limits)).toBe('over');
+    // Local models cost nothing: no cost limit to reach.
+    expect(budgetState({ steps: 1, minutes: 1, cost: 0 }, { ...limits, maxCost: 0 })).toBe('ok');
+  });
+});

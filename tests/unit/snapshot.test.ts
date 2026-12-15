@@ -1,0 +1,180 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import type { Control } from '../../src/main/harness/guards/submit';
+import { pageButtons, pageFields, readSnapshot } from '../../src/main/mcp/snapshot';
+
+const form = readFileSync(join(import.meta.dirname, '../fixtures/snapshots/form.txt'), 'utf8');
+
+/** What Alex's own code reads from each element in the fixture page. */
+const controls = new Map<string, Control>([
+  ['e11', { tag: 'input', type: 'text' }],
+  ['e13', { tag: 'input', type: 'email' }],
+  ['e15', { tag: 'input', type: 'tel' }],
+  ['e27', { tag: 'textarea', type: 'textarea' }],
+  ['e29', { tag: 'input', type: 'file' }],
+  ['e31', { tag: 'input', type: 'password' }],
+  ['e32', { tag: 'button', type: 'button' }],
+  ['e33', { tag: 'button', type: 'submit' }],
+]);
+
+describe('reading a page snapshot', () => {
+  const page = readSnapshot(form);
+
+  it('reads the address, the title and an outline of the main part', () => {
+    expect(page.url).toBe('https://jobs.acme.example/apply');
+    expect(page.title).toBe('Apply – Acme');
+    expect(page.outline).toEqual(['# Senior Engineer', 'Step 1 of 3']);
+  });
+
+  it('lists the elements that need a look at what they really are', () => {
+    expect(page.elements.filter((element) => element.needsControl).map((e) => e.ref)).toEqual([
+      'e11',
+      'e13',
+      'e15',
+      'e27',
+      'e29',
+      'e31',
+      'e32',
+      'e33',
+    ]);
+  });
+
+  it('turns the form into fields Alex can answer', () => {
+    expect(pageFields(page.elements, controls)).toEqual([
+      {
+        ref: 'e11',
+        label: 'First name',
+        type: 'text',
+        kind: 'value',
+        filled: false,
+        required: true,
+      },
+      { ref: 'e13', label: 'Email', type: 'email', kind: 'value', filled: true, required: false },
+      { ref: 'e15', label: 'Phone', type: 'tel', kind: 'value', filled: false, required: false },
+      {
+        ref: 'e17',
+        label: 'Country',
+        type: 'select',
+        kind: 'value',
+        options: ['Choose', 'United States', 'Canada'],
+        filled: false,
+        required: false,
+      },
+      {
+        ref: 'e21',
+        label: 'Are you legally authorized to work in the US?',
+        type: 'radio',
+        kind: 'value',
+        options: ['Yes', 'No'],
+        choices: [
+          { label: 'Yes', ref: 'e21' },
+          { label: 'No', ref: 'e23' },
+        ],
+        filled: false,
+        required: false,
+      },
+      {
+        ref: 'e25',
+        label: 'I agree to the privacy notice',
+        type: 'checkbox',
+        kind: 'value',
+        filled: false,
+        required: false,
+      },
+      {
+        ref: 'e27',
+        label: 'Why do you want to work here?',
+        type: 'textarea',
+        kind: 'value',
+        filled: false,
+        required: false,
+      },
+      { ref: 'e29', label: 'Resume', type: 'text', kind: 'file', filled: false, required: false },
+      {
+        ref: 'e31',
+        label: 'Password',
+        type: 'text',
+        kind: 'password',
+        filled: false,
+        required: false,
+      },
+    ]);
+  });
+
+  it('lists buttons and links, with full addresses, and which are outside the main part', () => {
+    expect(pageButtons(page.elements, controls)).toEqual([
+      {
+        ref: 'e4',
+        role: 'link',
+        name: 'Acme careers',
+        href: 'https://jobs.acme.example/',
+        inMain: false,
+        control: null,
+      },
+      {
+        ref: 'e5',
+        role: 'link',
+        name: 'All jobs',
+        href: 'https://jobs.acme.example/jobs',
+        inMain: false,
+        control: null,
+      },
+      {
+        ref: 'e32',
+        role: 'button',
+        name: 'Upload resume',
+        href: null,
+        inMain: true,
+        control: { tag: 'button', type: 'button' },
+      },
+      {
+        ref: 'e33',
+        role: 'button',
+        name: 'Next',
+        href: null,
+        inMain: true,
+        control: { tag: 'button', type: 'submit' },
+      },
+      {
+        ref: 'e35',
+        role: 'link',
+        name: 'Privacy',
+        href: 'https://jobs.acme.example/privacy',
+        inMain: false,
+        control: null,
+      },
+    ]);
+  });
+
+  it('reads checked boxes, chosen options and quoted names', () => {
+    const snapshot = [
+      '### Page',
+      '- Page URL: https://x.example/a',
+      '```yaml',
+      '- main [ref=e1]:',
+      '  - checkbox "I am 18 \\"or older\\"" [checked] [ref=e2]',
+      '  - combobox "Size" [ref=e3]:',
+      '    - option "Small"',
+      '    - option "Large" [selected]',
+      '  - radio "Yes" [checked] [ref=e4]',
+      '  - textbox "City" [disabled] [ref=e5]',
+      '```',
+    ].join('\n');
+    const fields = pageFields(readSnapshot(snapshot).elements, new Map());
+    expect(fields.map(({ label, filled }) => [label, filled])).toEqual([
+      ['I am 18 "or older"', true],
+      ['Size', true],
+      ['Yes', true],
+    ]);
+  });
+
+  it('gives nothing for text that is not a snapshot', () => {
+    expect(readSnapshot('### Error\nNo open pages')).toEqual({
+      url: null,
+      title: null,
+      elements: [],
+      outline: [],
+    });
+  });
+});

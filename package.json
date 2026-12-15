@@ -65,6 +65,7 @@
     "@vitejs/plugin-react": "^6.3.1",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
+    "docx": "~9.16.2",
     "drizzle-kit": "^0.31.11",
     "drizzle-orm": "^0.45.4",
     "electron": "^45.7.0",

@@ -10,5 +10,7 @@ export default defineConfig({
       ...(process.env.RUN_LIVE_TESTS === '1' ? ['tests/live/**/*.test.ts'] : []),
     ],
     environment: 'node',
+    // Document templates read their style sheets as text, which Vitest otherwise empties.
+    css: { include: [/src\/main\/templates\/styles\//] },
   },
 });

@@ -12,7 +12,6 @@ import {
   type LetterLength,
   type Letters,
   type LetterStyle,
-  type LetterStyleForRun,
   type LetterTone,
 } from '@shared/letters';
 import { MAX_FILE_BYTES, type DocumentProblem, type ImportResult } from '@shared/resume';
@@ -35,7 +34,11 @@ interface Options {
     | { ok: true; text: string; layout: LetterLayout | null }
     | { ok: false; problem: DocumentProblem }
   >;
-  settings: () => { letter_tone: LetterTone; letter_length: LetterLength };
+  settings: () => {
+    letter_tone: LetterTone;
+    letter_length: LetterLength;
+    letter_style_choice: 'default' | 'suggest' | 'ask';
+  };
   onChange: () => void;
 }
 
@@ -232,29 +235,27 @@ export class LetterService {
     }
   }
 
-  /**
-   * For a new application: the style to write in, the default when none is named, or the
-   * built-in style from Settings. With all past letters, which the new letter must not copy.
-   */
-  forRun(styleId?: string | null): LetterStyleForRun {
+  /** What a new application gets: every style, the default, how to choose, and the letters. */
+  forApplication() {
+    const {
+      letter_tone: tone,
+      letter_length: length,
+      letter_style_choice,
+    } = this.options.settings();
     const all = this.styles();
-    const row = all.find(({ id }) => id === styleId) ?? all.find(({ isDefault }) => isDefault);
-    const samplesText = this.samples().map(({ rawText }) => rawText);
-    if (!row) {
-      const { letter_tone: tone, letter_length: length } = this.options.settings();
-      return {
-        styleId: null,
-        style: defaultStyle({ tone, length }),
-        layout: null,
-        samples: samplesText,
-      };
-    }
     return {
-      styleId: row.id,
-      style: styleOf(row),
-      layout: layoutOf(row.layoutJson),
-      samples: samplesText,
+      builtInStyle: defaultStyle({ tone, length }),
+      letterStyles: all.map((row) => ({ id: row.id, name: row.name, style: styleOf(row) })),
+      letterStyleId: all.find(({ isDefault }) => isDefault)?.id ?? null,
+      styleChoice: letter_style_choice,
+      letterSamples: this.samples().map(({ rawText }) => rawText),
     };
+  }
+
+  /** The layout of a style's letters, for the exported letter. */
+  layoutOf(styleId: string | null): LetterLayout | null {
+    const row = styleId ? this.style(styleId) : undefined;
+    return row ? layoutOf(row.layoutJson) : null;
   }
 
   /** Saves what a run found: new styles, and letters added to known ones. */

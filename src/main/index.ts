@@ -199,10 +199,11 @@ async function start(environment: Environment): Promise<void> {
     runs,
     job: (id) => jobs.get(id)?.job ?? null,
     resumes: () => resumes.forRun(),
+    letterStyles: () => letters.forApplication(),
     // The interface's language when the posting's isn't known.
     languageFor: (job) =>
       settings.get().document_language ?? (job.language || appearance().language),
-    exportDocuments: ({ id, jobId, resumeId, language }, { resume, letter }) => {
+    exportDocuments: ({ id, jobId, resumeId, language, letterStyleId }, { resume, letter }) => {
       const job = jobs.get(jobId)?.job;
       // The contact details come from the base resume, on this computer. No model saw them.
       const basics = (resumeId ? resumes.get(resumeId)?.resume?.basics : null) ?? null;
@@ -223,6 +224,7 @@ async function start(environment: Environment): Promise<void> {
           language,
           template: current.document_template,
           pageSize: pageSizeFor(current.page_size, app.getLocaleCountryCode()),
+          letterLayout: letters.layoutOf(letterStyleId),
         },
         {
           folder: environment.documentsFolder,

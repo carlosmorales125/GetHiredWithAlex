@@ -16,6 +16,14 @@ import {
   writeCoverLetter,
 } from './nodes/documents';
 import {
+  afterChoose,
+  afterPick,
+  chooseLetterStyle,
+  letterStyleFields,
+  pickLetterStyle,
+  suggestLetterStyle,
+} from './nodes/letter-style';
+import {
   afterFitCheck,
   allAssessed,
   assessFit,
@@ -37,6 +45,7 @@ const State = new StateSchema({
   language: z.string().default(''),
   ...fitFields,
   ...documentFields,
+  ...letterStyleFields,
 });
 
 /**
@@ -124,13 +133,26 @@ export function buildApplication(context: GraphContext) {
     .addNode('write_cover_letter', writeCoverLetter(context), { retryPolicy: retry })
     .addNode('check_letter_truth', checkLetterTruth)
     .addNode('review_documents', reviewDocuments)
+    .addNode('pick_letter_style', pickLetterStyle)
+    .addNode('suggest_letter_style', suggestLetterStyle(context), { retryPolicy: retry })
+    .addNode('choose_letter_style', chooseLetterStyle)
     .addConditionalEdges(START, startFrom, ['assess_fit', 'ingest_job', 'review_documents'])
     .addEdge('select_resumes', 'tailor_resume')
     .addEdge('tailor_resume', 'check_resume_truth')
     .addConditionalEdges('check_resume_truth', afterResumeCheck, [
       'tailor_resume',
-      'write_cover_letter',
+      'pick_letter_style',
       'review_documents',
+    ])
+    .addConditionalEdges('pick_letter_style', afterPick, [
+      'write_cover_letter',
+      'suggest_letter_style',
+      'choose_letter_style',
+    ])
+    .addEdge('suggest_letter_style', 'write_cover_letter')
+    .addConditionalEdges('choose_letter_style', afterChoose, [
+      'write_cover_letter',
+      'choose_letter_style',
     ])
     .addEdge('write_cover_letter', 'check_letter_truth')
     .addConditionalEdges('check_letter_truth', afterLetterCheck, [
@@ -140,7 +162,7 @@ export function buildApplication(context: GraphContext) {
     .addConditionalEdges('review_documents', afterReview, {
       end: END,
       tailor_resume: 'tailor_resume',
-      write_cover_letter: 'write_cover_letter',
+      pick_letter_style: 'pick_letter_style',
       review_documents: 'review_documents',
     })
     .addConditionalEdges('ingest_job', ({ problem }) => (problem ? END : 'extract_job'), [

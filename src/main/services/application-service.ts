@@ -29,6 +29,10 @@ import type { ExportedFile } from '../documents/export';
 import { parseOr } from './parse-or';
 import type { RunService } from './run-service';
 
+/** What a run needs to pick and use a style for the letter. */
+type StyleKey = 'builtInStyle' | 'letterStyles' | 'letterStyleId' | 'styleChoice' | 'letterSamples';
+export type ApplicationStyles = { [K in StyleKey]-?: Exclude<ApplicationInput[K], undefined> };
+
 interface Options {
   database: AlexDatabase | null;
   runs: RunService;
@@ -38,9 +42,17 @@ interface Options {
   resumes: () => ResumeForRun[];
   /** The language to write the documents for this job in. */
   languageFor: (job: Job) => string;
+  /** The user's letter styles, the default, and how to choose one. */
+  letterStyles?: () => ApplicationStyles;
   /** Writes the approved documents as files. */
   exportDocuments?: (
-    application: { id: string; jobId: string; resumeId: string | null; language: string },
+    application: {
+      id: string;
+      jobId: string;
+      resumeId: string | null;
+      language: string;
+      letterStyleId: string | null;
+    },
     documents: { resume: TailoredResume; letter: Letter },
   ) => Promise<{ folder: string; files: ExportedFile[] }>;
   onChange: () => void;
@@ -201,7 +213,13 @@ export class ApplicationService {
     const resume = given?.resume ?? (latest('resume') as TailoredResume | undefined);
     const letter = given?.letter ?? (latest('letter') as Letter | undefined);
     if (!resume || !letter) return;
-    const application = { id, jobId: row.jobId, resumeId: row.resumeId, language: row.language };
+    const application = {
+      id,
+      jobId: row.jobId,
+      resumeId: row.resumeId,
+      language: row.language,
+      letterStyleId: row.letterStyleId ?? null,
+    };
     let filesJson: string;
     try {
       filesJson = JSON.stringify(await exporter(application, { resume, letter }));
@@ -272,7 +290,7 @@ export class ApplicationService {
       if (!row) continue;
       const result = graphContracts.application.result.safeParse(view.result);
       if (result.success) {
-        const { fits, resumeId, declined, tailored, letter, language } = result.data;
+        const { fits, resumeId, declined, tailored, letter, language, letterStyleId } = result.data;
         // The approved documents, if the user changed them.
         if (tailored) this.keep(row.id, 'resume', tailored, { author: 'you' });
         if (letter) this.keep(row.id, 'letter', letter, { author: 'you' });
@@ -282,6 +300,7 @@ export class ApplicationService {
           fitsJson: JSON.stringify(fits),
           // The user may have switched while reviewing.
           ...(language ? { language } : {}),
+          ...(declined ? {} : { letterStyleId }),
         });
         if (!declined && tailored && letter)
           void this.exportFiles(row.id, { resume: tailored, letter });
@@ -371,7 +390,13 @@ export class ApplicationService {
     const job = this.options.job(row.jobId);
     const resumes = this.options.resumes();
     if (!job || resumes.length === 0) return null;
-    const input = { job, resumes, language: row.language };
+    const styles = this.options.letterStyles?.();
+    // A letter written before keeps its style, if the user still has it.
+    const kept =
+      styles && styles.letterStyles.some(({ id }) => id === row.letterStyleId)
+        ? { letterStyleId: row.letterStyleId }
+        : {};
+    const input = { job, resumes, language: row.language, ...styles, ...kept };
     // Documents written before go straight to the review, while their resume is still there.
     const versions = this.documents(row.id);
     const resume = versions.findLast((version) => version.kind === 'resume');

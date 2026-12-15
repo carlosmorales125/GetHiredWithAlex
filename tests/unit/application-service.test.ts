@@ -5,10 +5,14 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { ResumeFit, ResumeForRun } from '@shared/application';
 import type { HarnessEvent } from '@shared/harness';
 import { emptyJob, type Job } from '@shared/job';
+import { defaultStyle } from '@shared/letters';
 import { emptyResume } from '@shared/resume';
 import { openDatabase, type AlexDatabase } from '../../src/main/db';
 import { jobs } from '../../src/main/db/schema';
-import { ApplicationService } from '../../src/main/services/application-service';
+import {
+  ApplicationService,
+  type ApplicationStyles,
+} from '../../src/main/services/application-service';
 import { RunService } from '../../src/main/services/run-service';
 
 const job: Job = { ...emptyJob(), title: 'Night Nurse', company: 'Peachtree', language: 'en' };
@@ -34,6 +38,9 @@ let service: ApplicationService;
 let resumes: ResumeForRun[];
 let documentLanguage: string | null;
 
+const formalStyle = { ...defaultStyle({ tone: 'formal', length: 'medium' }) };
+const STYLE_ID = 'a0000000-0000-4000-8000-00000000000f';
+let styles: ApplicationStyles;
 function create() {
   runs = new RunService({
     database,
@@ -56,6 +63,7 @@ function create() {
       return row?.json ? (JSON.parse(row.json) as Job) : null;
     },
     resumes: () => resumes,
+    letterStyles: () => styles,
     languageFor: ({ language }) => documentLanguage ?? (language || 'en'),
     exportDocuments: (application, documents) => {
       exported.push({ ...application, ...documents });
@@ -94,6 +102,13 @@ function addJob(structured: Job | null = job): string {
 }
 
 beforeEach(() => {
+  styles = {
+    builtInStyle: defaultStyle({ tone: 'warm', length: 'medium' }),
+    letterStyles: [{ id: STYLE_ID, name: 'Formal', style: formalStyle }],
+    letterStyleId: STYLE_ID,
+    styleChoice: 'default',
+    letterSamples: ['An old letter.'],
+  };
   folder = mkdtempSync(join(tmpdir(), 'alex applications '));
   database = openDatabase({
     file: join(folder, 'alex.db'),
@@ -316,6 +331,27 @@ describe('files', () => {
     expect(service.fileOf(id, 'letter', 'docx')).toBe('/docs/a/Maria_Cover_letter.docx');
     expect(service.fileOf(id, 'letter', 'pdf')).toBeNull();
     expect(service.folderOf(id)).toBe('/docs/a');
+  });
+
+  it('starts with the letter styles, and keeps the one the letter was written in', async () => {
+    const id = prepare();
+    await waitForStart(1);
+    expect(started()[0]).toMatchObject({ input: styles });
+    finish(id, {
+      fits: [fit(NURSE.id)],
+      resumeId: NURSE.id,
+      tailored: NURSE.resume,
+      letter,
+      letterStyleId: STYLE_ID,
+    });
+    await vi.waitFor(() => expect(exported).toHaveLength(1));
+    expect(exported[0]).toMatchObject({ letterStyleId: STYLE_ID });
+
+    // Changing the documents later starts from that style, even when the default is another.
+    styles = { ...styles, letterStyleId: null };
+    service.edit(id);
+    await waitForStart(2);
+    expect(started()[1]).toMatchObject({ input: { letterStyleId: STYLE_ID } });
   });
 
   it('can be changed: Alex starts again at the review, with the saved versions', async () => {

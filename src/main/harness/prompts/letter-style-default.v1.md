@@ -1,1 +1,0 @@
-Professional and warm. Three or four paragraphs, 250 to 400 words in all. Open with the job and why it appeals, give two or three concrete examples from the resume that match what the job needs, and end with a short, confident line about talking further.

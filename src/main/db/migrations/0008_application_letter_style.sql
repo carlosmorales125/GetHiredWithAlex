@@ -1,0 +1,1 @@
+ALTER TABLE `applications` ADD `letter_style_id` text;

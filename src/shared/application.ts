@@ -1,7 +1,8 @@
 import { z } from 'zod';
 import { LANGUAGE_CODES } from './languages';
 import { jobSchema } from './job';
-import { resumeIdSchema, resumeSectionsSchema } from './resume';
+import { letterStyleSchema, MAX_LETTERS } from './letters';
+import { MAX_TEXT_LENGTH, resumeIdSchema, resumeSectionsSchema } from './resume';
 
 export const applicationIdSchema = z.uuid();
 
@@ -76,6 +77,15 @@ export const resumeFitSchema = z.object({
 export type ResumeFit = z.infer<typeof resumeFitSchema>;
 
 /** What an application run asks the user. */
+/** A style learned from past letters, as an application gets it. */
+export const namedLetterStyleSchema = z.object({
+  id: z.string(),
+  name: z.string().nullable(),
+  style: letterStyleSchema,
+});
+/** A style the user has, or null for the built-in one. */
+const letterStyleRefSchema = z.string().max(100).nullable();
+
 export const applicationQuestionSchema = z.discriminatedUnion('kind', [
   /** None of the resumes meets what the job requires. */
   z.object({ kind: z.literal('fit_check'), fits: z.array(resumeFitSchema) }),
@@ -94,6 +104,17 @@ export const applicationQuestionSchema = z.discriminatedUnion('kind', [
     /** What the checks couldn't confirm after Alex tried again. Shown, never hidden. */
     resumeProblems: z.array(claimSchema),
     letterProblems: z.array(claimSchema),
+    /** The style the letter is written in. Null for the built-in style. */
+    letterStyleId: z.string().nullable().default(null),
+    /** Why Alex suggested this style, when it did. */
+    styleReason: z.string().nullable().default(null),
+  }),
+  /** The user wants to pick the style of each letter. */
+  z.object({
+    kind: z.literal('choose_letter_style'),
+    styles: z.array(namedLetterStyleSchema),
+    /** The default style. */
+    suggested: z.string().nullable(),
   }),
 ]);
 export type ApplicationQuestion = z.infer<typeof applicationQuestionSchema>;
@@ -122,12 +143,20 @@ export const applicationAnswerSchema = z.discriminatedUnion('action', [
     resume: tailoredResumeSchema.optional(),
     letter: letterSchema.optional(),
   }),
-  /** Write both again from another of the resumes, or in another language. */
+  /**
+   * Write both again from another of the resumes, or in another language. A new style alone
+   * writes only the letter again, keeping the resume as the user left it.
+   */
   z.strictObject({
     action: z.literal('switch'),
     resumeId: resumeIdSchema.optional(),
     language: z.enum(LANGUAGE_CODES).optional(),
+    /** Null for the built-in style. */
+    styleId: letterStyleRefSchema.optional(),
+    resume: tailoredResumeSchema.optional(),
   }),
+  /** The style to write the letter in, when Alex asks. */
+  z.strictObject({ action: z.literal('style'), styleId: letterStyleRefSchema }),
 ]);
 export type ApplicationAnswer = z.infer<typeof applicationAnswerSchema>;
 
@@ -155,12 +184,20 @@ export const runAnswerSchema = z.discriminatedUnion('action', [
     resume: tailoredResumeSchema.optional(),
     letter: letterSchema.optional(),
   }),
-  /** Write both again from another of the resumes, or in another language. */
+  /**
+   * Write both again from another of the resumes, or in another language. A new style alone
+   * writes only the letter again, keeping the resume as the user left it.
+   */
   z.strictObject({
     action: z.literal('switch'),
     resumeId: resumeIdSchema.optional(),
     language: z.enum(LANGUAGE_CODES).optional(),
+    /** Null for the built-in style. */
+    styleId: letterStyleRefSchema.optional(),
+    resume: tailoredResumeSchema.optional(),
   }),
+  /** The style to write the letter in, when Alex asks. */
+  z.strictObject({ action: z.literal('style'), styleId: letterStyleRefSchema }),
 ]);
 export type RunAnswer = z.infer<typeof runAnswerSchema>;
 
@@ -176,6 +213,15 @@ export const applicationInputSchema = z.strictObject({
   letter: letterSchema.optional(),
   /** Goes on counting the reviews of earlier runs. */
   round: z.number().int().min(0).optional(),
+  /** The style used without past letters, from Settings. */
+  builtInStyle: letterStyleSchema.optional(),
+  /** The styles learned from the user's past letters. */
+  letterStyles: z.array(namedLetterStyleSchema).max(MAX_LETTERS).optional(),
+  /** The default style. Null for the built-in one. */
+  letterStyleId: z.string().nullable().optional(),
+  styleChoice: z.enum(['default', 'suggest', 'ask']).optional(),
+  /** The past letters, for the check that nothing is copied. Never sent to a model. */
+  letterSamples: z.array(z.string().max(MAX_TEXT_LENGTH)).max(MAX_LETTERS).optional(),
 });
 export type ApplicationInput = z.infer<typeof applicationInputSchema>;
 

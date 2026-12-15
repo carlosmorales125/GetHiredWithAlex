@@ -102,11 +102,3 @@ export const lettersSchema = z.object({
   styles: z.array(letterStyleSummarySchema),
 });
 export type Letters = z.infer<typeof lettersSchema>;
-
-/** What a new application writes with: a style, and the past letters it must not copy. */
-export interface LetterStyleForRun {
-  styleId: string | null;
-  style: LetterStyle;
-  layout: LetterLayout | null;
-  samples: string[];
-}

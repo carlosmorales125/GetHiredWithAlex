@@ -65,4 +65,14 @@ describe('documentDocx', () => {
     expect(styles).toMatch(/<w:lang [^>]*w:bidi="ar"/);
     expect(xml).toMatch(/<w:pgSz w:w="11906" w:h="16838"/);
   });
+
+  it("follows the margins and text size of the user's own letters", async () => {
+    const layout = { fontSize: 11.5, margins: { top: 25.4, bottom: 25.4, left: 31.8, right: 5 } };
+    const { xml, styles } = await open(
+      await documentDocx(blocks, { ...options, kind: 'letter', layout }),
+    );
+    // Margins too small to print are raised to 10 mm.
+    expect(xml).toMatch(/<w:pgMar w:top="1440" w:right="567" w:bottom="1440" w:left="1803"/);
+    expect(styles).toContain('<w:sz w:val="23"/>');
+  });
 });

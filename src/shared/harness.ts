@@ -91,6 +91,8 @@ export const graphContracts = {
       letter: letterSchema.nullable().default(null),
       /** The language the documents ended up in. */
       language: z.string().optional(),
+      /** The style the letter was written in. Null for the built-in style. */
+      letterStyleId: z.string().nullable().default(null),
     }),
   },
   /** The smallest graph, for harness tests: writes one sentence, then asks whether to keep it. */

@@ -18,7 +18,11 @@ let database: AlexDatabase;
 let calls: [string, Record<string, unknown>][];
 let runs: RunService;
 let service: LetterService;
-let settings: { letter_tone: 'warm'; letter_length: 'short' };
+let settings: {
+  letter_tone: 'warm';
+  letter_length: 'short';
+  letter_style_choice: 'default' | 'suggest' | 'ask';
+};
 
 function create() {
   runs = new RunService({
@@ -50,7 +54,7 @@ beforeEach(() => {
   folder = mkdtempSync(join(tmpdir(), 'alex letters '));
   database = openDatabase({ file: join(folder, 'alex.db'), migrationsFolder });
   calls = [];
-  settings = { letter_tone: 'warm', letter_length: 'short' };
+  settings = { letter_tone: 'warm', letter_length: 'short', letter_style_choice: 'default' };
   create();
 });
 afterEach(() => {
@@ -142,23 +146,19 @@ describe('styles', () => {
     expect(existsSync(join(folder, 'files', 'letters'))).toBe(true);
   });
 
-  it('give a new application the style and the letters it must not copy', async () => {
+  it('give an application all styles, the default, and how to choose', async () => {
     const [a, b] = await twoStyles();
-    expect(service.forRun()).toEqual({
-      styleId: a,
-      style: formal,
-      layout: null,
-      samples: [formalLetter, casualLetter],
-    });
-    expect(service.forRun(b)).toMatchObject({ styleId: b, style: lively });
-  });
-
-  it('fall back to the built-in style, from Settings, without past letters', () => {
-    expect(service.forRun()).toEqual({
-      styleId: null,
-      style: defaultStyle({ tone: 'warm', length: 'short' }),
-      layout: null,
-      samples: [],
+    service.rename(b, 'Startups');
+    settings = { ...settings, letter_style_choice: 'ask' };
+    expect(service.forApplication()).toEqual({
+      builtInStyle: defaultStyle({ tone: 'warm', length: 'short' }),
+      letterStyles: [
+        { id: a, name: null, style: formal },
+        { id: b, name: 'Startups', style: lively },
+      ],
+      letterStyleId: a,
+      styleChoice: 'ask',
+      letterSamples: [formalLetter, casualLetter],
     });
   });
 });

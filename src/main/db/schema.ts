@@ -95,6 +95,8 @@ export const applications = sqliteTable('applications', {
   fitsJson: text('fits_json').notNull().default('[]'),
   /** The language its documents are written in. */
   language: text('language').notNull(),
+  /** The style its letter was written in. Null for the built-in style. */
+  letterStyleId: text('letter_style_id'),
   /** An answer given while Alex was busy. It is sent when Alex is free. */
   answerJson: text('answer_json'),
   /** The files written from the approved documents, or that writing them failed. */

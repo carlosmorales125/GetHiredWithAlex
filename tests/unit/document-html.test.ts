@@ -50,4 +50,11 @@ describe('documentHtml', () => {
     expect(documentHtml(blocks, { ...options, template: 'compact' })).toContain('--name: 18pt');
     expect(html).toContain('--name: 22pt');
   });
+
+  it("follows the margins and text size of the user's own letters", () => {
+    const layout = { fontSize: 11.5, margins: { top: 25.4, bottom: 25.4, left: 31.8, right: 5 } };
+    const html = documentHtml(blocks, { ...options, kind: 'letter', layout });
+    expect(html).toContain('margin: 25.4mm 10mm 25.4mm 31.8mm;');
+    expect(html).toContain(':root { --text: 11.5pt; }');
+  });
 });

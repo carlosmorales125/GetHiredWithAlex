@@ -155,7 +155,16 @@ export function ReviewDrafts({ question, reply }: { question: Of<'review_drafts'
             {draft.label}
           </label>
           {draft.problems.length > 0 && (
-            <p className="mt-1 text-sm">{t('agent.drafts.unchecked')}</p>
+            <div className="mt-1">
+              <p>{t('agent.drafts.unchecked')}</p>
+              <ul className="mt-1 list-disc ps-6">
+                {draft.problems.map((problem) => (
+                  <li key={problem} dir="auto">
+                    {problem}
+                  </li>
+                ))}
+              </ul>
+            </div>
           )}
           <textarea
             id={`${id}-${index}`}

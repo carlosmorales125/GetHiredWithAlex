@@ -243,7 +243,7 @@
     "drafts": {
       "title": "Check Alex's draft answers",
       "hint": "Alex wrote these from your details. Change anything you like. Notes in brackets are for your own example. Nothing is typed until you use them.",
-      "unchecked": "Alex couldn't check every fact in this draft against your details. Read it closely.",
+      "unchecked": "Alex couldn't check these against your details. Read them closely:",
       "leaveOut": "Leave this one empty",
       "use": "Use these answers"
     },

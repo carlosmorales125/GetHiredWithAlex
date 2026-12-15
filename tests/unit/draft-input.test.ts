@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { draftInput, draftRefusal } from '../../src/main/personal/draft';
+import { companyClaims, draftInput, draftRefusal } from '../../src/main/personal/draft';
 import { fullProfile, item } from '../fixtures/forms/common-fields';
 
 describe('the input for drafting an answer', () => {
@@ -58,5 +58,32 @@ describe('the input for drafting an answer', () => {
     expect(draftRefusal('What is your Social Security number?')).toBe('forbidden');
     expect(draftRefusal('My SSN is 123-45-6789, why do you need it?')).toBe('forbidden');
     expect(draftRefusal('Card 4111 1111 1111 1111 for the fee')).toBe('forbidden');
+  });
+});
+
+describe('what a draft says about the company', () => {
+  it("finds sentences about the company's own aims, which Alex can't know", () => {
+    const text = [
+      "I'm excited to join Acme because my experience aligns with your focus on scalable systems.",
+      'At Lantern Freight Systems, I moved 14 services to Kubernetes.',
+      "I'm particularly drawn to Acme's commitment to innovation in distributed systems.",
+      'This directly supports your mission to deliver reliable software.',
+      'I want to build software at Acme that keeps freight moving.',
+    ].join(' ');
+    expect(companyClaims(text, 'Acme')).toEqual([
+      "I'm excited to join Acme because my experience aligns with your focus on scalable systems.",
+      "I'm particularly drawn to Acme's commitment to innovation in distributed systems.",
+      'This directly supports your mission to deliver reliable software.',
+    ]);
+  });
+
+  it("leaves the person's own reasons and notes alone", () => {
+    expect(
+      companyClaims(
+        'I care about freight software, and I want to work at Acme. [Add what draws you to Acme.]',
+        'Acme',
+      ),
+    ).toEqual([]);
+    expect(companyClaims('Your team asked for Python.', null)).toEqual([]);
   });
 });

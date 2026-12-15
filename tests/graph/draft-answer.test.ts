@@ -70,7 +70,7 @@ describe('draft_answer', () => {
     await start(runner);
     expect(result()).toEqual({ answer: good.answer, problems: [] });
     expect(tasks).toEqual(['cover_letter']);
-    expect(requests[0]!.prompt.version).toBe('draft-answer.v3');
+    expect(requests[0]!.prompt.version).toBe('draft-answer.v4');
     const sent = JSON.stringify(requests[0]!.input);
     expect(sent).not.toContain('Linda Park');
     expect(sent).toContain('{{job.1.supervisor}}');

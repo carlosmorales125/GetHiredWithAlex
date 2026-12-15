@@ -85,3 +85,25 @@ export function draftInput(
     known: knownValues(items),
   };
 }
+
+/** What a company is said to aim for, care about or do: words only the company itself can say. */
+const AIMS =
+  'focus|focuses|mission|missions|commitment|committed|values|vision|culture|goal|goals|need|needs|dedication|passion|approach|innovation|innovative|reputation|work on|emphasis';
+
+/**
+ * The sentences of a draft that say what the company aims for or values. Alex knows nothing about
+ * the company but its name, so the user checks these. English only until more languages come.
+ */
+export function companyClaims(text: string, company: string | null): string[] {
+  if (!company?.trim()) return [];
+  const name = company.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const claim = new RegExp(
+    `\\b(?:your|${name}(?:'|’)s|${name} is)\\s+(?:\\w+\\s+){0,2}(?:${AIMS})\\b`,
+    'i',
+  );
+  return text
+    .replace(/\[[^\]]*\]/g, ' ')
+    .split(/(?<=[.!?])\s+/)
+    .map((sentence) => sentence.trim())
+    .filter((sentence) => sentence && claim.test(sentence));
+}

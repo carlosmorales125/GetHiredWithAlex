@@ -19,7 +19,7 @@ import { pageForModel } from '../../fill/page-view';
 import { planPage, questionKey, type PagePlan, type PageState } from '../../fill/plan-page';
 import { pageButtons, pageFields, readSnapshot } from '../../mcp/snapshot';
 import { knownValues } from '../../personal/known';
-import { draftDetails } from '../../personal/draft';
+import { companyClaims, draftDetails } from '../../personal/draft';
 import { budgetState, checkAction, isAllowedAddress, type McpCall } from '../guards/browse';
 import { checkClaims } from '../guards/claims';
 import { checkFill, type Fill } from '../guards/fill';
@@ -493,12 +493,16 @@ export function buildApply({ openJob, browser, modelFor, retry, spent, secrets }
           const facts = [...(setup.resume ? textsIn(setup.resume.resume) : []), ...details].join(
             '\n',
           );
-          const problems = checkClaims(answer.replace(NOTE, ' '), {
-            resume: facts,
-            job: [question, setup.company ?? ''].join('\n'),
-            keywords: [],
-            language: setup.language,
-          }).map(({ text }) => text);
+          const problems = [
+            ...checkClaims(answer.replace(NOTE, ' '), {
+              resume: facts,
+              job: [question, setup.company ?? ''].join('\n'),
+              keywords: [],
+              language: setup.language,
+            }).map(({ text }) => text),
+            // Alex knows nothing about the company but its name.
+            ...companyClaims(answer, setup.company),
+          ];
           return {
             drafted: { ...state.drafted, [questionKey(question)]: { text: answer, problems } },
             questions: state.questions.slice(1),

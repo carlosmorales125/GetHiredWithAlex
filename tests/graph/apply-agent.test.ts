@@ -194,6 +194,19 @@ describe('the browser agent', () => {
     });
   });
 
+  it("marks a draft that says what the company aims for, which Alex can't know", async () => {
+    const { start } = run({
+      script: [
+        { answer: 'My work fits your focus on freight. I moved 14 services to Kubernetes.' },
+      ],
+    });
+    await start(setup({ items: fullProfile }));
+    expect(question()).toMatchObject({
+      kind: 'review_drafts',
+      drafts: [{ problems: ['My work fits your focus on freight.'] }],
+    });
+  });
+
   it('asks the user after two tries that did not stick', async () => {
     const pages = mockSite();
     pages[1]!.fields[0]!.stubborn = true;

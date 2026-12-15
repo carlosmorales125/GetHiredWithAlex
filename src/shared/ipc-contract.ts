@@ -177,6 +177,14 @@ export const ipcContract = {
     input: z.void(),
     output: z.object({ years: z.number(), jobs: z.number() }),
   },
+  /** Starts drafting an answer to one of the user's open questions, as the screen shows it. */
+  'personal:draft': {
+    input: z.strictObject({ id: personalIdSchema, question: z.string().max(1_000) }),
+    output: z.discriminatedUnion('ok', [
+      z.object({ ok: z.literal(true), runId: runIdSchema }),
+      z.object({ ok: z.literal(false), reason: z.enum(['busy', 'no_question']) }),
+    ]),
+  },
   'answers:list': { input: z.void(), output: z.array(savedAnswerSchema) },
   'answers:save': {
     input: answerInputSchema,

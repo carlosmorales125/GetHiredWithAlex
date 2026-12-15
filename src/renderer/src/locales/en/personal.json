@@ -340,5 +340,22 @@
       "protected": "I am a protected veteran",
       "not_protected": "I am not a protected veteran"
     }
+  },
+  "draft": {
+    "button": "Draft with Alex",
+    "writing": "Alex is writing a draft from your resume and Your details.",
+    "stop": "Stop",
+    "busy": "Alex is busy with something else. Try again when it's done.",
+    "needsQuestion": "Write the question first, then Alex can draft an answer.",
+    "stopped": "Alex stopped before the draft was finished.",
+    "again": "Try again",
+    "title": "Alex's draft",
+    "problems": "Check this draft closely. Alex couldn't find these in your resume or Your details: {claims}.",
+    "check": "Read it and change anything that isn't right. Nothing is saved until you use it.",
+    "use": "Use this draft",
+    "discard": "Discard the draft",
+    "ready": "Alex's draft is ready.",
+    "used": "The draft is in your answer. You can change it there.",
+    "discarded": "The draft was discarded."
   }
 }

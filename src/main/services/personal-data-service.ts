@@ -1,3 +1,4 @@
+import { yearsFromJobs } from '../personal/years';
 import { randomUUID } from 'node:crypto';
 import { asc, eq, inArray } from 'drizzle-orm';
 import type { z } from 'zod';
@@ -36,10 +37,6 @@ function forbidden(kind: PersonalKind, data: PersonalData): boolean {
 }
 
 /** "2021-03" as a count of months, so spans add up exactly. "2021" is its January. */
-const monthOf = (month: string) => {
-  const found = /^(\d{4})(?:-(\d{2}))?$/.exec(month);
-  return found ? Number(found[1]) * 12 + Number(found[2] ?? 1) - 1 : NaN;
-};
 
 /**
  * "Your details": the facts job applications ask for. Only main writes them, and they live in the
@@ -160,22 +157,11 @@ export class PersonalDataService {
    * with overlapping jobs counted once.
    */
   yearsOfExperience(now = new Date()): { years: number; jobs: number } {
-    const jobs = this.list('job');
-    const override = this.single('employment').yearsOverride;
-    if (override !== null) return { years: override, jobs: jobs.length };
-    const today = now.getFullYear() * 12 + now.getMonth();
-    const spans = jobs
-      .map(({ data }) => [monthOf(data.start), data.current ? today : monthOf(data.end)])
-      .filter(([start, end]) => Number.isFinite(start) && Number.isFinite(end) && end! > start!)
-      .sort((a, b) => a[0]! - b[0]!);
-    let months = 0;
-    let until = -Infinity;
-    for (const [start, end] of spans) {
-      const from = Math.max(start!, until);
-      if (end! > from) months += end! - from;
-      until = Math.max(until, end!);
-    }
-    return { years: Math.floor(months / 12), jobs: jobs.length };
+    const jobs = this.list('job').map(({ data }) => data);
+    return {
+      years: yearsFromJobs(jobs, this.single('employment').yearsOverride, now),
+      jobs: jobs.length,
+    };
   }
 
   /** For emails and phones: the primary flag to save, or null for kinds without one. */

@@ -308,8 +308,13 @@ export function hideDetails(original: string) {
     );
   }
 
-  /** Puts the real values back, anywhere in an answer. Made-up placeholders become nothing. */
-  function restore<T>(value: T): T {
+  const restore = restorer(values);
+  return { text, details, restore };
+}
+
+/** Puts the real values back, anywhere in an answer. Made-up placeholders become nothing. */
+function restorer(values: Map<string, string>) {
+  return function restore<T>(value: T): T {
     if (typeof value === 'string') {
       return value.replace(
         /\{{1,2}\s*(name(?:_\d+)?|(?:email|phone|link|address)_\d+)\s*\}{1,2}/g,
@@ -323,6 +328,41 @@ export function hideDetails(original: string) {
       ) as T;
     }
     return value;
-  }
-  return { text, details, restore };
+  };
+}
+
+/**
+ * Hides contact details in a resume that is in parts already, such as the email address of a
+ * reference. The person's own details aren't in the parts: they are kept apart from the start.
+ */
+export function hideContacts<T>(value: T) {
+  const values = new Map<string, string>();
+  const hide = (kind: string, found: string) => {
+    for (const [token, known] of values) {
+      if (known === found && token.startsWith(kind)) return `{{${token}}}`;
+    }
+    const token = `${kind}_${[...values.keys()].filter((key) => key.startsWith(kind)).length + 1}`;
+    values.set(token, found);
+    return `{{${token}}}`;
+  };
+  const hideIn = (text: string) =>
+    text
+      .replace(EMAIL, (email) => hide('email', email))
+      .replace(LINK, (link) => {
+        const kept = link.replace(/[.,;:]+$/, '');
+        return hide('link', kept) + link.slice(kept.length);
+      })
+      .replace(PHONE, (run) => hidePhones(run, (phone) => hide('phone', phone)))
+      .replace(SHORT_PHONE, (phone) => hide('phone', phone));
+  const walk = <U>(item: U): U => {
+    if (typeof item === 'string') return hideIn(item) as U;
+    if (Array.isArray(item)) return item.map((inner: unknown) => walk(inner)) as U;
+    if (item && typeof item === 'object') {
+      return Object.fromEntries(
+        Object.entries(item).map(([key, inner]) => [key, walk<unknown>(inner)]),
+      ) as U;
+    }
+    return item;
+  };
+  return { value: walk(value), restore: restorer(values) };
 }

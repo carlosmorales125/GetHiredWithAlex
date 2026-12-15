@@ -1,6 +1,10 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { hideDetails, removeForbidden } from '../../src/main/harness/guards/private-details';
+import {
+  hideContacts,
+  hideDetails,
+  removeForbidden,
+} from '../../src/main/harness/guards/private-details';
 
 const spanish = readFileSync('tests/fixtures/resumes/teacher-es.txt', 'utf8');
 const nurse = `Maya Okafor
@@ -244,5 +248,30 @@ describe('removeForbidden', () => {
   it('keeps work that uses the same words', () => {
     const line = 'Religion teacher\nGender studies, Yale\nManaged passport services: 20 staff';
     expect(removeForbidden(line)).toBe(line);
+  });
+});
+
+describe('hideContacts', () => {
+  const resume = {
+    work: [{ company: 'Lantern', highlights: ['Cut costs 40% in 2019-2021', 'Wrote 3,000 tests'] }],
+    projects: [{ name: 'Trailhead', url: 'https://trailhead.example.org/map' }],
+    other: [{ title: 'References', items: ['Dana Lee, dana.lee@example.com, +1 404 555 0199'] }],
+  };
+
+  it('hides email addresses, phone numbers and links, and leaves dates and numbers', () => {
+    const { value } = hideContacts(resume);
+    const text = JSON.stringify(value);
+    for (const hidden of ['dana.lee@example.com', '404 555 0199', 'trailhead.example.org']) {
+      expect(text).not.toContain(hidden);
+    }
+    expect(value.work[0]!.highlights).toEqual(resume.work[0]!.highlights);
+    expect(value.other[0]!.items[0]).toBe('Dana Lee, {{email_1}}, {{phone_1}}');
+  });
+
+  it('puts the values back in an answer', () => {
+    const { restore } = hideContacts(resume);
+    expect(restore({ said: ['Write to {{email_1}}', '{{link_1}}', '{{phone_9}}'] })).toEqual({
+      said: ['Write to dana.lee@example.com', 'https://trailhead.example.org/map', ''],
+    });
   });
 });

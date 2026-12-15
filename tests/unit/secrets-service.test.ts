@@ -128,4 +128,48 @@ describe('SecretsService', () => {
     expect(service.localServerKey).toEqual(LOCAL);
     expect(existsSync(file)).toBe(false);
   });
+
+  describe('the database key', () => {
+    it('is made once, kept encrypted, and the same on the next start', async () => {
+      const first = await SecretsService.open(file, vault());
+      const made = await first.databaseKey();
+      if (made.state !== 'key') throw new Error(`No key: ${made.state}`);
+      expect(made.key).toMatch(/^[0-9a-f]{64}$/);
+      expect(readFileSync(file).includes(made.key)).toBe(false);
+      expect(await (await SecretsService.open(file, vault())).databaseKey()).toEqual(made);
+    });
+
+    it('stays with the OpenRouter key when that is removed', async () => {
+      const service = await SecretsService.open(file, vault());
+      const made = await service.databaseKey();
+      await service.setOpenRouterKey(KEY, { remember: true });
+      await service.removeOpenRouterKey();
+      expect(await (await SecretsService.open(file, vault())).databaseKey()).toEqual(made);
+    });
+
+    it('is not made where the system cannot protect it', async () => {
+      for (const protection of ['weak', 'none'] as const) {
+        const service = await SecretsService.open(
+          file,
+          vault({ protection: () => Promise.resolve(protection) }),
+        );
+        expect(await service.databaseKey()).toEqual({ state: 'none' });
+        expect(existsSync(file)).toBe(false);
+      }
+    });
+
+    it('is locked, and the file never written again, when the file cannot be read', async () => {
+      const first = await SecretsService.open(file, vault());
+      await first.databaseKey();
+      const before = readFileSync(file);
+      const locked = await SecretsService.open(
+        file,
+        vault({ decrypt: () => Promise.reject(new Error('keychain locked')) }),
+      );
+      expect(await locked.databaseKey()).toEqual({ state: 'locked' });
+      expect(await locked.setOpenRouterKey(KEY, { remember: true })).toBe('session');
+      expect(locked.openRouterKey).toBe(KEY);
+      expect(readFileSync(file)).toEqual(before);
+    });
+  });
 });

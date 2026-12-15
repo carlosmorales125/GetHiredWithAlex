@@ -1,6 +1,7 @@
 import Database from 'better-sqlite3';
 import { drizzle } from 'drizzle-orm/better-sqlite3';
 import { migrate } from 'drizzle-orm/better-sqlite3/migrator';
+import { encryptInPlace, useKey } from './encryption';
 import * as schema from './schema';
 
 /**
@@ -8,9 +9,17 @@ import * as schema from './schema';
  *
  * Main and the harness worker share the file, so it uses WAL mode and waits for locks.
  */
-export function openDatabase(options: { file: string; migrationsFolder: string }) {
+export function openDatabase(options: {
+  file: string;
+  migrationsFolder: string;
+  /** Without a key, the file isn't encrypted (see SecretsService.databaseKey). */
+  key?: string | null;
+}) {
+  const { key = null } = options;
+  if (key) encryptInPlace(options.file, key);
   const client = new Database(options.file);
   try {
+    if (key) useKey(client, key);
     client.pragma('journal_mode = WAL');
     client.pragma('busy_timeout = 5000');
     client.pragma('foreign_keys = ON');

@@ -1,10 +1,12 @@
 import { rmSync } from 'node:fs';
 import { SqliteSaver } from '@langchain/langgraph-checkpoint-sqlite';
 import Database from 'better-sqlite3';
+import { encryptInPlace, useKey } from '../db/encryption';
 
-function open(file: string) {
+function open(file: string, key: string | null) {
   const client = new Database(file);
   try {
+    if (key) useKey(client, key);
     client.pragma('busy_timeout = 5000');
     // Deleted runs hold personal documents, so their bytes are overwritten.
     client.pragma('secure_delete = ON');
@@ -22,15 +24,22 @@ function open(file: string) {
  * and only the harness worker opens it. A damaged file is deleted: losing unfinished runs is better
  * than an app that can't do anything, and a copy would keep personal text nobody knows about.
  */
-export function openCheckpoints(file: string) {
+export function openCheckpoints(
+  file: string,
+  /** The database key, when Alex's data is encrypted. */
+  key: string | null = null,
+) {
+  if (key && file !== ':memory:') encryptInPlace(file, key);
   let client: Database.Database;
   try {
-    client = open(file);
+    client = open(file, key);
   } catch (error) {
     const code = (error as { code?: string }).code ?? '';
     if (!/^SQLITE_(NOTADB|CORRUPT)/.test(code)) throw error;
-    for (const extra of ['', '-wal', '-shm']) rmSync(file + extra, { force: true });
-    client = open(file);
+    for (const extra of ['', '-wal', '-shm', '.before-encryption']) {
+      rmSync(file + extra, { force: true });
+    }
+    client = open(file, key);
   }
   const saver = new SqliteSaver(client);
   return {

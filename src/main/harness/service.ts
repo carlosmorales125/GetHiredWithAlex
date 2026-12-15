@@ -10,13 +10,15 @@ import { Runner } from './runner';
 /** The harness as main sees it. Runs in the worker. */
 export function createHarness(options: {
   checkpointsFile: string;
+  /** The database key, when Alex's data is encrypted. */
+  checkpointsKey?: string | null;
   secrets: () => Secrets | null;
   fetch: Fetch;
   readPage: GraphContext['readPage'];
   emit: (event: HarnessEvent) => void;
 }): { handlers: Handlers<typeof harnessMethods>; close: () => void } {
   let current: { runId: string; targets: Targets } | null = null;
-  const checkpoints = openCheckpoints(options.checkpointsFile);
+  const checkpoints = openCheckpoints(options.checkpointsFile, options.checkpointsKey ?? null);
   const runner = new Runner({
     checkpoints,
     emit: options.emit,

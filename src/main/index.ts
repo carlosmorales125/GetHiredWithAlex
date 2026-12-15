@@ -30,7 +30,7 @@ import { PageReader } from './jobs/page-reader';
 import { ApplicationService } from './services/application-service';
 import { ResumeService } from './services/resume-service';
 import { RunService } from './services/run-service';
-import { SecretsService } from './services/secrets-service';
+import { SecretsService, type DatabaseKey } from './services/secrets-service';
 import { SettingsService } from './services/settings-service';
 import { spawnWorker } from './services/spawn-worker';
 import { SystemService } from './services/system-service';
@@ -39,7 +39,10 @@ import { runStartup } from './startup';
 import { createWindow, denyPermissions, focusWindow, lockDownWebContents } from './window';
 
 /** Opens the saved data. If that fails, the app still works, but keeps settings in memory only. */
-function openStorage(environment: Environment): {
+function openStorage(
+  environment: Environment,
+  key: DatabaseKey,
+): {
   database: AlexDatabase | null;
   settings: SettingsService;
 } {
@@ -47,10 +50,14 @@ function openStorage(environment: Environment): {
   const defaults = {
     local_server: { kind: 'ollama' as const, address: environment.ollamaUrl },
   };
+  // The key can't be read now, so the saved data stays closed and untouched.
+  if (key.state === 'locked')
+    return { database: null, settings: new SettingsService(null, defaults) };
   try {
     database = openDatabase({
       file: environment.databaseFile,
       migrationsFolder: environment.migrationsFolder,
+      key: key.state === 'key' ? key.key : null,
     });
     return { database, settings: new SettingsService(database, defaults) };
   } catch (error) {
@@ -65,9 +72,10 @@ function openStorage(environment: Environment): {
 async function start(environment: Environment): Promise<void> {
   const { devServerUrl } = environment;
   let mainWindow: BrowserWindow | null = null;
-  const { database, settings } = openStorage(environment);
-  const system = new SystemService();
   const secrets = await SecretsService.open(environment.secretsFile, electronVault);
+  const databaseKey = await secrets.databaseKey();
+  const { database, settings } = openStorage(environment, databaseKey);
+  const system = new SystemService();
 
   if (environment.skipOnboarding) settings.update({ onboarding: 'done' });
 
@@ -96,13 +104,17 @@ async function start(environment: Environment): Promise<void> {
     'external:open': ({ url }: { url: string }) => system.openExternal(url),
   };
   const worker = new WorkerHost({
-    spawn: () => spawnWorker(environment.workerFile, environment.workerEnv),
+    spawn: () =>
+      spawnWorker(environment.workerFile, {
+        ...environment.workerEnv,
+        // Saved runs can't be opened either: the worker keeps them in memory, away from the file.
+        ...(databaseKey.state === 'locked' ? { ALEX_CHECKPOINTS_FILE: ':memory:' } : {}),
+      }),
     handlers: hostServices,
-    // The database is encrypted from milestone M5 on.
     secrets: () => ({
       openRouterKey: secrets.openRouterKey,
       localServerKey: secrets.localServerKey,
-      databaseKey: null,
+      databaseKey: databaseKey.state === 'key' ? databaseKey.key : null,
     }),
   });
 
@@ -267,7 +279,8 @@ async function start(environment: Environment): Promise<void> {
     isAppUrl(event.senderFrame?.url ?? '', devServerUrl),
   );
   registerHandlers(handle, {
-    databaseOk: database !== null,
+    database: database ? 'ok' : databaseKey.state === 'locked' ? 'locked' : 'error',
+    encrypted: database !== null && databaseKey.state === 'key',
     settings,
     system,
     worker,
@@ -321,7 +334,9 @@ async function start(environment: Environment): Promise<void> {
   });
 
   if (environment.testHooks) {
-    Object.assign(globalThis, { alexTest: { worker, hostServices, documentFontCss } });
+    Object.assign(globalThis, {
+      alexTest: { worker, hostServices, documentFontCss, database: database?.client ?? null },
+    });
   }
   await openWindow();
 }

@@ -60,7 +60,7 @@ export function Home({ takeFocus }: { takeFocus: boolean }) {
     restarting: t('status.workerRestarting'),
     stopped: t('status.workerStopped'),
   };
-  const problem = info.isError || info.data?.database === 'error';
+  const problem = info.isError || (info.data !== undefined && info.data.database !== 'ok');
 
   return (
     <Screen
@@ -81,7 +81,13 @@ export function Home({ takeFocus }: { takeFocus: boolean }) {
             <Row label={t('status.database')}>
               {info.data && (
                 <StatusText tone={info.data.database === 'ok' ? 'ok' : 'problem'}>
-                  {info.data.database === 'ok' ? t('status.databaseOk') : t('status.databaseError')}
+                  {info.data.database === 'locked'
+                    ? t('status.databaseLocked')
+                    : info.data.database === 'error'
+                      ? t('status.databaseError')
+                      : info.data.encrypted
+                        ? t('status.databaseOk')
+                        : t('status.databasePlain')}
                 </StatusText>
               )}
             </Row>

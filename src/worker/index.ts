@@ -3,7 +3,14 @@ import { letterLayoutSchema } from '@shared/letters';
 import { net } from 'electron';
 import type { z } from 'zod';
 import { RpcError, RpcPeer, type Endpoint } from '@shared/rpc';
-import { hostMethods, workerEvents, workerMethods, type Secrets } from '@shared/worker-protocol';
+import {
+  harnessMethods,
+  hostMethods,
+  workerEvents,
+  workerMethods,
+  type Secrets,
+} from '@shared/worker-protocol';
+import type { Handlers } from '@shared/rpc';
 import { DocumentError, readDocument, readLayout } from '../main/documents/read';
 import { removeForbidden } from '../main/harness/guards/private-details';
 import { createHarness } from '../main/harness/service';
@@ -13,30 +20,46 @@ const memory: { secrets: Secrets | null } = { secrets: null };
 
 type ReadReply = z.infer<(typeof workerMethods)['documents:read']['output']>;
 
+type Harness = ReturnType<typeof createHarness>;
+
 function serve(endpoint: Endpoint): void {
-  const harness = createHarness({
-    checkpointsFile: process.env.ALEX_CHECKPOINTS_FILE!,
-    secrets: () => memory.secrets,
-    // Electron's fetch follows the system's proxy settings. Node's doesn't.
-    fetch: (url, init) => net.fetch(url, init),
-    readPage: async (url, signal) => {
-      const stop = () => void main.call('page:cancel', {}).catch(() => {});
-      signal.addEventListener('abort', stop);
-      try {
-        return await main.call('page:read', { url }, { timeoutMs: 90_000 });
-      } finally {
-        signal.removeEventListener('abort', stop);
-      }
-    },
-    emit: ({ type, payload }) => main.emit(type, payload),
-  });
+  // Saved runs are opened with the database key, which comes with the first secrets.
+  let harness: Harness | null = null;
+  let harnessReady: (value: Harness) => void = () => {};
+  const ready = new Promise<Harness>((resolve) => (harnessReady = resolve));
+  const startHarness = (secrets: Secrets) =>
+    createHarness({
+      checkpointsFile: process.env.ALEX_CHECKPOINTS_FILE!,
+      checkpointsKey: secrets.databaseKey,
+      secrets: () => memory.secrets,
+      // Electron's fetch follows the system's proxy settings. Node's doesn't.
+      fetch: (url, init) => net.fetch(url, init),
+      readPage: async (url, signal) => {
+        const stop = () => void main.call('page:cancel', {}).catch(() => {});
+        signal.addEventListener('abort', stop);
+        try {
+          return await main.call('page:read', { url }, { timeoutMs: 90_000 });
+        } finally {
+          signal.removeEventListener('abort', stop);
+        }
+      },
+      emit: ({ type, payload }) => main.emit(type, payload),
+    });
+  // Calls wait for the harness rather than fail.
+  const harnessHandlers = Object.fromEntries(
+    Object.keys(harnessMethods).map((name) => [
+      name,
+      async (input: never) =>
+        ((await ready).handlers as Record<string, (input: never) => unknown>)[name]!(input),
+    ]),
+  ) as Handlers<typeof harnessMethods>;
   const main = new RpcPeer(endpoint, {
     calls: hostMethods,
     serves: workerMethods,
     emits: workerEvents,
     hears: {},
     handlers: {
-      ...harness.handlers,
+      ...harnessHandlers,
       'documents:read': async ({ path, kind, letter = false }): Promise<ReadReply> => {
         try {
           const data = new Uint8Array(await readFile(path));
@@ -54,10 +77,14 @@ function serve(endpoint: Endpoint): void {
       ping: () => ({ pid: process.pid }),
       'secrets:set': (next) => {
         memory.secrets = next;
+        if (!harness) {
+          harness = startHarness(next);
+          harnessReady(harness);
+        }
       },
       shutdown: () => {
         memory.secrets = null;
-        harness.close();
+        harness?.close();
         // Leave time for the reply to be sent.
         setImmediate(() => process.exit(0));
       },

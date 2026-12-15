@@ -19,7 +19,9 @@ import type { HandleIpc } from './register';
 export function registerHandlers(
   handle: HandleIpc,
   services: {
-    databaseOk: boolean;
+    database: 'ok' | 'error' | 'locked';
+    /** Whether the saved data is encrypted. */
+    encrypted: boolean;
     settings: SettingsService;
     system: SystemService;
     worker: WorkerHost;
@@ -55,7 +57,8 @@ export function registerHandlers(
 
   handle('app:info', () => ({
     version: app.getVersion(),
-    database: services.databaseOk ? 'ok' : 'error',
+    database: services.database,
+    encrypted: services.encrypted,
   }));
   handle('app:ping', async () => {
     const start = performance.now();

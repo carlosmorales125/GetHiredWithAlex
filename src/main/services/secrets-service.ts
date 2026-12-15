@@ -1,3 +1,4 @@
+import { randomBytes } from 'node:crypto';
 import { readFile, rename, rm, writeFile } from 'node:fs/promises';
 import { z } from 'zod';
 import type { Protection } from '@shared/openrouter';
@@ -14,9 +15,19 @@ export interface Vault {
 const contentsSchema = z.object({
   openRouterKey: z.string().min(1).optional(),
   localServerKey: localServerKeySchema.optional(),
+  databaseKey: z
+    .string()
+    .regex(/^[0-9a-f]{64}$/)
+    .optional(),
 });
 type Contents = z.infer<typeof contentsSchema>;
 type SecretName = keyof Contents;
+
+/**
+ * The key of Alex's databases. `none` where the system can't protect a key, so the data isn't
+ * encrypted; `locked` when the saved secrets can't be read now, so the data can't be opened.
+ */
+export type DatabaseKey = { state: 'key'; key: string } | { state: 'none' } | { state: 'locked' };
 
 /**
  * The only place secrets are kept. They are encrypted on disk, and never logged or sent to the
@@ -28,6 +39,11 @@ export class SecretsService {
   private stored: Contents = {};
   /** Each change starts from the result of the one before. */
   private lastChange: Promise<void> = Promise.resolve();
+  /**
+   * The file is there but can't be read, perhaps because the keychain is locked. It may hold the
+   * database key, so it is never written over: new secrets stay in memory.
+   */
+  private locked = false;
 
   private constructor(
     private readonly file: string,
@@ -48,6 +64,17 @@ export class SecretsService {
 
   get localServerKey(): LocalServerKey | null {
     return this.current.localServerKey ?? null;
+  }
+
+  /** Made the first time, and only where the system protects it well. */
+  async databaseKey(): Promise<DatabaseKey> {
+    if (this.locked) return { state: 'locked' };
+    const known = this.current.databaseKey;
+    if (known) return { state: 'key', key: known };
+    if (this.protection !== 'strong') return { state: 'none' };
+    await this.set('databaseKey', randomBytes(32).toString('hex'), true);
+    const made = this.current.databaseKey;
+    return made ? { state: 'key', key: made } : { state: 'none' };
   }
 
   /** False when the OpenRouter key lives in memory only. */
@@ -88,6 +115,11 @@ export class SecretsService {
     value: NonNullable<Contents[N]> | null,
     save: boolean,
   ): Promise<void> {
+    if (this.locked) {
+      if (value === null) delete this.current[name];
+      else this.current[name] = value;
+      return;
+    }
     const others = { ...this.stored };
     delete others[name];
     // An older key must not come back on the next launch, so it goes even when the new one isn't saved.
@@ -106,6 +138,7 @@ export class SecretsService {
       if (outdated) await this.write(this.stored);
     } catch {
       // The keychain may only be locked, so the file stays. The user can connect again.
+      this.locked = true;
     }
   }
 

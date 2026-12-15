@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { DEFAULT_AGENT_LIMITS, type FillSetup } from '@shared/apply';
-import { planPage, type PageState } from '../../src/main/fill/plan-page';
+import { planPage, questionKey, type PageState } from '../../src/main/fill/plan-page';
 import type { PageButton, PageField } from '../../src/main/mcp/snapshot';
 import { fullProfile, item } from '../fixtures/forms/common-fields';
 
@@ -130,6 +130,36 @@ describe('planning a page in code', () => {
     for (const name of ['Previous', 'Zurück', 'Anterior', 'Précédent', 'Retour']) {
       expect(plan(page([], [{ ...back, name }, submit])).next, name).toBe('review');
     }
+  });
+
+  it('counts a check box or a list already as it should be as done, with nothing to do', () => {
+    const sponsor = field('e1', 'I require visa sponsorship', { type: 'checkbox' });
+    const country = field('e2', 'Country', {
+      type: 'select',
+      options: ['United States', 'Canada'],
+      chosen: 'United States',
+    });
+    const consent = field('e3', 'Acepto', { type: 'checkbox' });
+    const result = plan(page([sponsor, country, consent]), {
+      setup: { ...setup, language: 'es' },
+      given: {
+        [questionKey('I require visa sponsorship')]: { value: 'No', source: 'user' },
+        [questionKey('Acepto')]: { value: 'No', source: 'user' },
+      },
+    });
+    expect(result.next).toBe('act');
+    expect(result).toMatchObject({ plan: [{ action: { kind: 'click', ref: 'b1' } }] });
+    expect(result.kept.map(({ label }) => label)).toEqual([
+      'I require visa sponsorship',
+      'Country',
+      'Acepto',
+    ]);
+    // "Sí" checks a box in Spanish.
+    const yes = plan(page([consent]), {
+      setup: { ...setup, language: 'es' },
+      given: { [questionKey('Acepto')]: { value: 'Sí', source: 'user' } },
+    });
+    expect(yes).toMatchObject({ plan: [{ action: { kind: 'choose', option: 'checked' } }] });
   });
 
   it('uses saved answers for this company, and the user answers of this application', () => {

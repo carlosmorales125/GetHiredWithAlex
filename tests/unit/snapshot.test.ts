@@ -65,6 +65,7 @@ describe('reading a page snapshot', () => {
         kind: 'value',
         options: ['Choose', 'United States', 'Canada'],
         filled: false,
+        chosen: 'Choose',
         required: false,
       },
       {

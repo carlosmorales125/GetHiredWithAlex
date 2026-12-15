@@ -298,15 +298,21 @@ export function buildApply({ openJob, browser, modelFor, retry, spent, secrets }
           uploaded: state.uploaded,
           filledBefore: filledSoFar(state.fills),
         });
-        const fills = logged(
-          state.fills,
-          result.skipped.map((label) => ({
+        const fills = logged(state.fills, [
+          ...result.skipped.map((label) => ({
             label,
             value: '',
             source: null,
             status: 'skipped' as const,
           })),
-        );
+          // Already as they should be: done, with nothing to do.
+          ...result.kept.map(({ label, value, source }) => ({
+            label,
+            value,
+            source,
+            status: 'filled' as const,
+          })),
+        ]);
         switch (result.next) {
           case 'act':
             return { fills, plan: result.plan, next: 'act' };

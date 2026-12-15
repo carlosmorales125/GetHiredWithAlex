@@ -46,6 +46,8 @@ export interface PageField {
   control?: Control;
   filled: boolean;
   required: boolean;
+  /** A list's chosen option, which may be a real answer even when it is the first. */
+  chosen?: string | null;
 }
 
 export interface PageButton {
@@ -197,6 +199,7 @@ export function pageFields(
           kind: 'value',
           options,
           filled: options.length > 0 ? chosen > 0 : element.value !== null,
+          chosen: chosen >= 0 ? (options[chosen] ?? null) : element.value,
         });
         continue;
       }

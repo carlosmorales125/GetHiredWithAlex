@@ -623,7 +623,7 @@ const VALUE_INPUTS = new Set([
 ]);
 
 /** Buttons and inputs that send their form when clicked. A button without a type is one. */
-const sendsForm = (control: Control) =>
+export const sendsForm = (control: Control) =>
   (control.tag === 'button' && (control.type === null || control.type === 'submit')) ||
   (control.tag === 'input' && (control.type === 'submit' || control.type === 'image'));
 
@@ -673,6 +673,13 @@ function standsAlone(text: string, list: string[], cover: [number, number][]): b
 }
 
 export type ClickKind = 'submit' | 'go_on' | 'unknown';
+
+/** Whether a name is an apply word in some language, such as "Apply for this job". */
+export function isApplyName(name: string): boolean {
+  const text = compare(name);
+  const cover = lists.goOn.flatMap((phrase) => spans(text, phrase));
+  return standsAlone(text, lists.apply, cover) && !standsAlone(text, lists.send, cover);
+}
 
 /**
  * What clicking an element would do, from its role and name. Words of every language count, since

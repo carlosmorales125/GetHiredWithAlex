@@ -63,6 +63,11 @@ export function draftRefusal(question: string): 'no_question' | 'forbidden' | nu
   return isNeverKept(question, question) ? 'forbidden' : null;
 }
 
+/** The facts from Your details a draft may use, one per line. */
+export function draftDetails(items: readonly PersonalItem[]): string[] {
+  return items.map(detailOf).filter((detail): detail is string => Boolean(detail));
+}
+
 /** The input of a `draft_answer` run for one of the user's open questions, or null. */
 export function draftInput(
   question: PersonalItem | undefined,
@@ -76,10 +81,7 @@ export function draftInput(
     company: null,
     language,
     resume,
-    details: items
-      .filter(({ id }) => id !== question.id)
-      .map(detailOf)
-      .filter((detail): detail is string => Boolean(detail)),
+    details: draftDetails(items.filter(({ id }) => id !== question.id)),
     known: knownValues(items),
   };
 }

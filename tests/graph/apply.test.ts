@@ -66,7 +66,7 @@ describe('the apply graph, by hand', () => {
     expect(opened).toEqual([URL]);
     expect(question()).toEqual({ kind: 'await_manual_outcome', url: URL });
     await answer({ action: 'submitted' });
-    expect(result()).toEqual({ mode: 'myself', outcome: 'submitted' });
+    expect(result()).toEqual({ mode: 'myself', outcome: 'submitted', fills: [] });
     expect(requests).toEqual([]);
   });
 
@@ -76,7 +76,7 @@ describe('the apply graph, by hand', () => {
     expect(opened).toEqual([URL]);
     expect(question().kind).toBe('await_manual_outcome');
     await answer({ action: 'not_now' });
-    expect(result()).toEqual({ mode: 'myself', outcome: 'not_now' });
+    expect(result()).toEqual({ mode: 'myself', outcome: 'not_now', fills: [] });
   });
 
   it('works for a job pasted as text, without a link to open', async () => {

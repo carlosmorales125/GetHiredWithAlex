@@ -1,4 +1,5 @@
 import assessFit from './assess-fit.v1.md?raw';
+import chooseNext from './choose-next.v1.md?raw';
 import describeLetter from './describe-letter.v1.md?raw';
 import draftAnswer from './draft-answer.v3.md?raw';
 import extractJob from './extract-job.v1.md?raw';
@@ -13,6 +14,7 @@ import type { Prompt } from '../models';
 /** To change a prompt, add a new file with the next version, so past runs stay comparable. */
 export const prompts = {
   assessFit: { version: 'assess-fit.v1', text: assessFit.trim() },
+  chooseNext: { version: 'choose-next.v1', text: chooseNext.trim() },
   describeLetter: { version: 'describe-letter.v1', text: describeLetter.trim() },
   draftAnswer: { version: 'draft-answer.v3', text: draftAnswer.trim() },
   extractJob: { version: 'extract-job.v1', text: extractJob.trim() },

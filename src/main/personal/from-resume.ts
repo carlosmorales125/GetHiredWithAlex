@@ -1,3 +1,4 @@
+import { ZodError } from 'zod';
 import {
   personalKinds,
   type PersonalData,
@@ -110,6 +111,14 @@ const sameness: Partial<Record<PersonalKind, (data: never) => string>> = {
  */
 export function fromResume(resume: Resume, existing: readonly PersonalItem[]): PersonalInput[] {
   const found: PersonalInput[] = [];
+  // An entry too long to keep is left out, not the whole resume.
+  const add = (make: () => PersonalInput) => {
+    try {
+      found.push(make());
+    } catch (error) {
+      if (!(error instanceof ZodError)) throw error;
+    }
+  };
   const { basics } = resume;
 
   const [firstName = '', ...rest] = basics.name.trim().split(/\s+/).filter(Boolean);
@@ -117,28 +126,28 @@ export function fromResume(resume: Resume, existing: readonly PersonalItem[]): P
     (item) => item.kind === 'person' && (item as PersonalItem<'person'>).data.firstName,
   );
   if (firstName && !hasPerson) {
-    found.push({
+    add(() => ({
       kind: 'person',
       data: personalKinds.person.parse({ firstName, lastName: rest.join(' ') }),
-    });
+    }));
   }
   if (basics.email.trim()) {
-    found.push({ kind: 'email', data: personalKinds.email.parse({ address: basics.email }) });
+    add(() => ({ kind: 'email', data: personalKinds.email.parse({ address: basics.email }) }));
   }
   if (basics.phone.trim()) {
-    found.push({ kind: 'phone', data: personalKinds.phone.parse({ number: basics.phone }) });
+    add(() => ({ kind: 'phone', data: personalKinds.phone.parse({ number: basics.phone }) }));
   }
   const hasAddress = existing.some((item) => item.kind === 'address');
   if (basics.location.trim() && !hasAddress) {
-    found.push({ kind: 'address', data: addressOf(basics.location) });
+    add(() => ({ kind: 'address', data: addressOf(basics.location) }));
   }
-  for (const url of basics.links) if (url.trim()) found.push({ kind: 'link', data: linkOf(url) });
+  for (const url of basics.links) if (url.trim()) add(() => ({ kind: 'link', data: linkOf(url) }));
 
   for (const work of resume.work) {
     if (!work.company.trim() && !work.position.trim()) continue;
     const place = addressOf(work.location);
     const current = NOW.test(work.end.trim());
-    found.push({
+    add(() => ({
       kind: 'job',
       data: personalKinds.job.parse({
         company: work.company,
@@ -150,11 +159,11 @@ export function fromResume(resume: Resume, existing: readonly PersonalItem[]): P
         region: place.region,
         accomplishments: work.highlights.join('\n'),
       }),
-    });
+    }));
   }
   for (const school of resume.education) {
     if (!school.institution.trim()) continue;
-    found.push({
+    add(() => ({
       kind: 'school',
       data: personalKinds.school.parse({
         school: school.institution,
@@ -163,23 +172,23 @@ export function fromResume(resume: Resume, existing: readonly PersonalItem[]): P
         graduation: toMonth(school.end),
         expected: NOW.test(school.end.trim()),
       }),
-    });
+    }));
   }
   for (const certification of resume.certifications) {
     if (!certification.name.trim()) continue;
-    found.push({
+    add(() => ({
       kind: 'certification',
       data: personalKinds.certification.parse({
         name: certification.name,
         issuer: certification.issuer,
         issued: toMonth(certification.date),
       }),
-    });
+    }));
   }
   for (const group of resume.skills) {
     const names = group.keywords.length > 0 ? group.keywords : [group.name];
     for (const name of names) {
-      if (name.trim()) found.push({ kind: 'skill', data: personalKinds.skill.parse({ name }) });
+      if (name.trim()) add(() => ({ kind: 'skill', data: personalKinds.skill.parse({ name }) }));
     }
   }
 

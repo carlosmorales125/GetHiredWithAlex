@@ -171,6 +171,20 @@ describe('the fill guard', () => {
     });
   });
 
+  it('accepts counted years only for a question about years', () => {
+    expect(
+      check({
+        field: { label: 'Number of direct reports', type: 'number' },
+        value: '9',
+        source: {
+          kind: 'calculation',
+          rule: 'years_from_jobs',
+          itemIds: [fullProfile[6]!.id, fullProfile[7]!.id],
+        },
+      }),
+    ).toEqual({ ok: false, reason: 'not_in_source' });
+  });
+
   it('blocks written text in fields for facts, and drafts nobody reviewed', () => {
     for (const field of [
       { label: 'First name', type: 'text' as const },

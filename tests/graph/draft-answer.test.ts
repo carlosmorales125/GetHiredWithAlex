@@ -70,7 +70,7 @@ describe('draft_answer', () => {
     await start(runner);
     expect(result()).toEqual({ answer: good.answer, problems: [] });
     expect(tasks).toEqual(['cover_letter']);
-    expect(requests[0]!.prompt.version).toBe('draft-answer.v1');
+    expect(requests[0]!.prompt.version).toBe('draft-answer.v3');
     const sent = JSON.stringify(requests[0]!.input);
     expect(sent).not.toContain('Linda Park');
     expect(sent).toContain('{{job.1.supervisor}}');
@@ -85,6 +85,17 @@ describe('draft_answer', () => {
     expect(result().problems.map(({ text }) => text)).toEqual(
       expect.arrayContaining(['40', 'Emory Healthcare']),
     );
+  });
+
+  it("doesn't count a note for the user as a claim", async () => {
+    const noted = {
+      answer:
+        'I lead night shifts in our emergency department. [Add a time when a shift went wrong.]',
+    };
+    const { runner, requests } = setup([noted]);
+    await start(runner);
+    expect(requests).toHaveLength(1);
+    expect(result()).toEqual({ answer: noted.answer, problems: [] });
   });
 
   it('puts the hidden values back in the answer', async () => {

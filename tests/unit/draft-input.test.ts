@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { draftInput } from '../../src/main/personal/draft';
+import { draftInput, draftRefusal } from '../../src/main/personal/draft';
 import { fullProfile, item } from '../fixtures/forms/common-fields';
 
 describe('the input for drafting an answer', () => {
@@ -50,5 +50,13 @@ describe('the input for drafting an answer', () => {
 
   it('still hides any known value that turns up in the text', () => {
     expect(input.known.map(({ value }) => value)).toContain('Linda Park');
+  });
+
+  it('refuses a question that holds or asks for what Alex never keeps', () => {
+    expect(draftRefusal('Why this job?')).toBeNull();
+    expect(draftRefusal('   ')).toBe('no_question');
+    expect(draftRefusal('What is your Social Security number?')).toBe('forbidden');
+    expect(draftRefusal('My SSN is 123-45-6789, why do you need it?')).toBe('forbidden');
+    expect(draftRefusal('Card 4111 1111 1111 1111 for the fee')).toBe('forbidden');
   });
 });

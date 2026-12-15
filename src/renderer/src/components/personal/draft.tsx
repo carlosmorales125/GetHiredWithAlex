@@ -31,7 +31,7 @@ export function DraftWithAlex(props: {
   const announce = useAnnounce();
   const runs = useRuns().data ?? [];
   const [runId, setRunId] = useState<string | null>(null);
-  const [busy, setBusy] = useState(false);
+  const [refused, setRefused] = useState<'busy' | 'forbidden' | null>(null);
   const run = runs.find(({ id, graph }) => id === runId && graph === 'draft_answer');
   const draft = resultOf(run);
   const heading = `${props.id}-draft`;
@@ -44,10 +44,10 @@ export function DraftWithAlex(props: {
   }, [draft, runId, announce, t]);
 
   const start = async () => {
-    setBusy(false);
+    setRefused(null);
     const started = await window.api.personal.draft({ id: props.id, question: props.question });
     if (started.ok) setRunId(started.runId);
-    else setBusy(started.reason === 'busy');
+    else if (started.reason !== 'no_question') setRefused(started.reason);
   };
   const discard = async () => {
     if (runId) await window.api.harness.discard(runId);
@@ -140,11 +140,16 @@ export function DraftWithAlex(props: {
       </div>
       <div role="status" className="mt-2">
         {running && <p>{t('draft.writing')}</p>}
-        {busy && <p>{t('draft.busy')}</p>}
+        {refused === 'busy' && <p>{t('draft.busy')}</p>}
         {!props.question.trim() && !running && (
           <p className="text-muted-foreground">{t('draft.needsQuestion')}</p>
         )}
       </div>
+      {refused === 'forbidden' && (
+        <div role="alert" className="mt-2">
+          <ProblemText>{t('forbidden')}</ProblemText>
+        </div>
+      )}
       {stopped && (
         <div role="alert" className="mt-2">
           <ProblemText>

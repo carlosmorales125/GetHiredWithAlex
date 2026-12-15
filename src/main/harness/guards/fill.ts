@@ -103,7 +103,10 @@ export function checkFill(fill: Fill, context: FillContext): FillCheck {
     }
     case 'calculation': {
       const jobs = source.itemIds.map((id) => context.items.find((item) => item.id === id));
-      if (source.rule !== YEARS_RULE || jobs.length === 0) return block('not_in_source');
+      // Counted years answer only a question about years of experience.
+      if (key !== 'yearsExperience' || source.rule !== YEARS_RULE || jobs.length === 0) {
+        return block('not_in_source');
+      }
       if (jobs.some((job) => job?.kind !== 'job')) return block('not_in_source');
       const counted = yearsFromJobs(
         jobs.map((job) => job!.data as PersonalData<'job'>),

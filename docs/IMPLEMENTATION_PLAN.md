@@ -931,9 +931,11 @@ Each milestone ends with: `pnpm lint`, `pnpm typecheck` and `pnpm test` passing,
 6. `draft_answer` for open-ended questions using only stored facts, with a truth check against personal data and resumes.
 7. Third-party provider notice (onboarding, Settings → Personal data, before the first agent run) with versioned acknowledgment.
 
+*Built in M5:* the whole database and the checkpoints are encrypted with a key kept by `SecretsService`; without a safe keychain they stay plain and Your details says so. Personal data is one `personal_items` table with a zod schema for each kind, on a **Your details** screen in the main menu (Settings links there). Labels are matched by hand-written synonyms in 18 languages (`fill/field-labels.ts`) and fields answered by `fill/resolve.ts`, in code; AI classification of unmatched fields comes with the fill subgraph in M6. `draft_answer` is its own graph, used today by "Draft with Alex" in Open-ended answers. The provider notice is shown before the first Prepare documents; M6 adds it before the first fill.
+
 **Acceptance criteria**
-- With a filled profile, the mock site's personal, employment, education, eligibility, availability and EEO fields are filled with zero questions to the user (E2E with a fake model).
-- An unknown question triggers `ask_person`; choosing "Use and save" stores it in the suggested category, and the next application fills it without asking (E2E).
+- *Moved to M6, which builds the mock site and the fill graph:* with a filled profile, the mock site's personal, employment, education, eligibility, availability and EEO fields are filled with zero questions to the user (E2E with a fake model). M5 checks the same in code: `resolveField` answers a fixture of common form fields with zero questions, in all 18 languages.
+- *Moved to M6:* an unknown question triggers `ask_person`; choosing "Use and save" stores it in the suggested category, and the next application fills it without asking (E2E).
 - A fill action without a valid source is blocked, and generated text in a factual field (date, yes/no, number, select) is rejected (unit tests).
 - Prompts and snapshots sent to the model never contain the user's email, phone, street address, supervisor contacts or EEO answers (test that scans every recorded model request for the fixture values).
 - The database file can't be read without the key (test opens it with plain SQLite and fails).

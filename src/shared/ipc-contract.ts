@@ -182,7 +182,7 @@ export const ipcContract = {
     input: z.strictObject({ id: personalIdSchema, question: z.string().max(1_000) }),
     output: z.discriminatedUnion('ok', [
       z.object({ ok: z.literal(true), runId: runIdSchema }),
-      z.object({ ok: z.literal(false), reason: z.enum(['busy', 'no_question']) }),
+      z.object({ ok: z.literal(false), reason: z.enum(['busy', 'no_question', 'forbidden']) }),
     ]),
   },
   'answers:list': { input: z.void(), output: z.array(savedAnswerSchema) },

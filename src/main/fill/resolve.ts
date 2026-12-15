@@ -277,6 +277,8 @@ export function eeoOption(
   const codeOf = (option: string) => {
     const text = normalizeLabel(option);
     if (DECLINE.some((phrase) => holds(text, normalizeLabel(phrase)))) return 'decline';
+    // "Not Hispanic or Latino" names a group only to rule it out: it matches no choice.
+    if (field === 'ethnicity' && /(?:^|\s)(?:not|non)(?:\s|-|$)/.test(text)) return null;
     for (const [code, phrases] of EEO_WORDING[field] ?? []) {
       if (phrases.some((phrase) => holds(text, normalizeLabel(phrase)))) return code;
     }

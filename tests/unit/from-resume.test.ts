@@ -86,4 +86,21 @@ describe('fromResume', () => {
     }));
     expect(fromResume(resume, existing as never)).toEqual([]);
   });
+
+  it('leaves out only an entry that is too long to keep', () => {
+    const long = resumeSchema.parse({
+      ...resume,
+      work: [
+        { ...resume.work[0], highlights: ['x'.repeat(3_000), 'y'.repeat(3_000)] },
+        ...resume.work.slice(1),
+      ],
+      skills: [{ name: 'z'.repeat(300), keywords: [] }, ...resume.skills],
+    });
+    const kept = fromResume(long, []);
+    expect(kept.filter(({ kind }) => kind === 'job')).toHaveLength(
+      found.filter(({ kind }) => kind === 'job').length - 1,
+    );
+    expect(kept.some(({ kind }) => kind === 'school')).toBe(true);
+    expect(kept.some(({ kind }) => kind === 'skill')).toBe(true);
+  });
 });

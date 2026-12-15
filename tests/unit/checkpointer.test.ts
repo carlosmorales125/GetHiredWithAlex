@@ -119,3 +119,16 @@ test('sets aside saved runs it cannot open with the key, instead of deleting the
   other.close();
   expect(readFileSync(`${file}.unreadable`)).toEqual(bytes);
 });
+
+test('starts fresh when saved runs from before encryption are damaged', () => {
+  const file = join(folder, 'checkpoints.db');
+  const plain = openCheckpoints(file);
+  plain.close();
+  // A plain SQLite header, then garbage.
+  const bytes = readFileSync(file);
+  writeFileSync(file, Buffer.concat([bytes.subarray(0, 100), Buffer.alloc(8_000, 7)]));
+  const after = openCheckpoints(file, KEY);
+  expect(after.runIds()).toEqual([]);
+  after.close();
+  expect(readable(file)).toBe(false);
+});

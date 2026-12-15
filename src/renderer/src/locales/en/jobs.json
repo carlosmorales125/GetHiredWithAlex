@@ -170,6 +170,8 @@
       "queued": "Waits for its turn.",
       "stopped": "Stopped. It goes on from where it was when its turn comes.",
       "answered": "You answered. It goes on next."
-    }
+    },
+    "finished": "Applications Alex has finished, and how they went, are in History.",
+    "openHistory": "Open History"
   }
 }

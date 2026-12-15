@@ -242,6 +242,7 @@ export function Queue() {
   const { data: view, isError } = useQueue();
   const jobs = useJobs().data ?? [];
   const jobOf = (id: string) => jobs.find((job) => job.id === id);
+  const navigate = useNavigate();
   const needsYou = (view?.items ?? [])
     .filter(({ state }) => state === 'needs_you')
     .sort((one, other) => one.since - other.since);
@@ -294,6 +295,16 @@ export function Queue() {
           </ol>
         </>
       )}
+      <p className="mt-4">
+        {t('queue.finished')}{' '}
+        <Button
+          variant="link"
+          className="h-auto min-h-6 p-0"
+          onClick={() => navigate({ screen: 'history' })}
+        >
+          {t('queue.openHistory')}
+        </Button>
+      </p>
     </section>
   );
 }

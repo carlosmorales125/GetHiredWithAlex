@@ -58,7 +58,7 @@ export function CategoryPage({ category }: { category: PersonalCategory }) {
       <p className="mt-2">{t(`category.${category}.lead`)}</p>
       {kinds.map((kind) =>
         isSingle(kind) ? (
-          <SingleItem key={kind} kind={kind} />
+          <SingleItem key={kind} kind={kind} titled={kinds.length > 1} />
         ) : (
           <ItemList key={kind} kind={kind as ListKind} />
         ),
@@ -68,11 +68,22 @@ export function CategoryPage({ category }: { category: PersonalCategory }) {
 }
 
 /** A kind there is one of, such as the EEO answers: a form, saved the first time it changes. */
-function SingleItem({ kind }: { kind: PersonalKind }) {
+function SingleItem({ kind, titled }: { kind: PersonalKind; titled: boolean }) {
+  const { t } = useTranslation('personal');
   const items = usePersonal().data;
   if (!items) return null;
   const item = items.find((one) => one.kind === kind) ?? null;
-  return <SingleForm kind={kind} item={item} />;
+  const form = <SingleForm kind={kind} item={item} />;
+  if (!titled) return form;
+  // Among lists, a form of its own needs a heading too.
+  return (
+    <section aria-labelledby={`kind-${kind}`} className="mt-8">
+      <h3 id={`kind-${kind}`} className="border-b border-border pb-2 text-xl font-bold">
+        {t(`kind.${kind}` as never)}
+      </h3>
+      {form}
+    </section>
+  );
 }
 
 function SingleForm({ kind, item }: { kind: PersonalKind; item: PersonalItem | null }) {

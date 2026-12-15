@@ -115,6 +115,7 @@ for (const [name, extra] of [
   test(`Your details is accessible in ${name}`, async ({ launch }, info) => {
     const { page } = await launch(extra);
     await page.evaluate(async () => {
+      await window.api.answers.save({ question: 'Why us?', answer: 'The mission.', company: null });
       await window.api.personal.add({
         kind: 'email',
         data: { address: 'maya@example.com', primary: true },
@@ -125,7 +126,7 @@ for (const [name, extra] of [
       });
     });
     await page.getByRole('navigation').first().getByRole('button').nth(3).click();
-    for (const category of [0, 1, 8]) {
+    for (const category of [0, 1, 8, 10]) {
       await page.getByRole('navigation').nth(1).getByRole('button').nth(category).click();
       for (const theme of ['light', 'dark'] as const) {
         await showTheme(page, theme);
@@ -189,4 +190,62 @@ test('takes details from a resume only once the user agrees', async ({ launch })
   } finally {
     await server.close();
   }
+});
+
+test('keeps saved answers, found by search', async ({ launch }) => {
+  const { page } = await launch();
+  await page
+    .getByRole('navigation', { name: 'Main' })
+    .getByRole('button', { name: 'Your details' })
+    .click();
+  await page.getByRole('button', { name: 'Saved answers' }).click();
+  await expect(page.getByText('No saved answers yet.', { exact: false })).toBeVisible();
+
+  const add = page.getByRole('region', { name: 'Add an answer' });
+  await add.getByRole('textbox', { name: 'Question' }).fill('Why do you want to work here?');
+  await add.getByRole('textbox', { name: 'Your answer' }).fill('The mission matters to me.');
+  await add.getByRole('textbox', { name: /^Only for this company/ }).fill('Stripe');
+  await add.getByRole('button', { name: 'Save the answer' }).click();
+  await expect(add.getByRole('textbox', { name: 'Question' })).toHaveValue('');
+  await add.getByRole('textbox', { name: 'Question' }).fill('Are you willing to travel?');
+  await add.getByRole('textbox', { name: 'Your answer' }).fill('Up to a week each month.');
+  await add.getByRole('button', { name: 'Save the answer' }).click();
+
+  const saved = page.getByRole('region', { name: 'Your saved answers' });
+  await expect(saved.getByRole('article')).toHaveCount(2);
+  await page.getByRole('searchbox', { name: 'Search saved answers' }).fill('travel');
+  await expect(saved.getByRole('article')).toHaveCount(1);
+  await expect(
+    page.getByRole('status').filter({ hasText: 'Showing 1 of 2 answers.' }),
+  ).toBeAttached();
+
+  // Changes save as the user types.
+  const travel = saved.getByRole('article', { name: 'Are you willing to travel?' });
+  await travel.getByRole('textbox', { name: 'Your answer' }).fill('Up to two weeks each month.');
+  await expect
+    .poll(async () =>
+      (await page.evaluate(() => window.api.answers.list())).map((one) => one.answer).sort(),
+    )
+    .toEqual(['The mission matters to me.', 'Up to two weeks each month.']);
+  expect(
+    (await page.evaluate(() => window.api.answers.list())).find((one) => one.company)?.company,
+  ).toBe('Stripe');
+
+  await travel.getByRole('button', { name: /^Delete/ }).click();
+  await page.getByRole('dialog').getByRole('button', { name: 'Delete' }).click();
+  await expect(add.getByRole('textbox', { name: 'Question' })).toBeFocused();
+  await page.getByRole('searchbox', { name: 'Search saved answers' }).fill('');
+  await expect(saved.getByRole('article')).toHaveCount(1);
+});
+
+test('refuses to save an answer with a password', async ({ launch }) => {
+  const { page } = await launch();
+  await page.getByRole('button', { name: 'Your details' }).click();
+  await page.getByRole('button', { name: 'Saved answers' }).click();
+  const add = page.getByRole('region', { name: 'Add an answer' });
+  await add.getByRole('textbox', { name: 'Question' }).fill('Create a password');
+  await add.getByRole('textbox', { name: 'Your answer' }).fill('hunter2');
+  await add.getByRole('button', { name: 'Save the answer' }).click();
+  await expect(page.getByRole('alert')).toContainText("Alex doesn't keep government ID numbers");
+  expect(await page.evaluate(() => window.api.answers.list())).toEqual([]);
 });

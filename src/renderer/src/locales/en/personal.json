@@ -23,6 +23,24 @@
       "skill": "Skill: {value}"
     }
   },
+  "bank": {
+    "page": "Saved answers",
+    "title": "Saved answers",
+    "lead": "Answers to application questions, which Alex reuses when the same question comes back. Give a company to keep an answer for that company only.",
+    "saved": "Your saved answers",
+    "none": "No saved answers yet. Add one below, or save one when Alex asks you a question on a form.",
+    "search": "Search saved answers",
+    "showing": "{count, plural, one {Showing # of {total} answers.} other {Showing # of {total} answers.}}",
+    "byYou": "Typed by you",
+    "approved": "Written with Alex and approved by you",
+    "used": "{count, plural, =0 {Not used yet} one {Used once} other {Used # times}}",
+    "needsQuestion": "Write the question to save your changes.",
+    "company": "Only for this company (leave empty for any)",
+    "deleteMessage": "Alex will ask you again the next time a form has this question.",
+    "add": "Add an answer",
+    "save": "Save the answer",
+    "added": "Answer saved."
+  },
   "pages": "Pages of Your details",
   "category": {
     "contact": {
@@ -76,7 +94,12 @@
     "skill": "Skills and tools",
     "authorization": "Countries",
     "answer": "Answers",
-    "custom": "Questions"
+    "custom": "Questions",
+    "person": "Name",
+    "address": "Home address",
+    "employment": "About your work history",
+    "education": "Level of education",
+    "qualifications": "Leading and remote work"
   },
   "add": {
     "email": "Add an email address",

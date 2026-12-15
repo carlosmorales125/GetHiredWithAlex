@@ -12,6 +12,8 @@ export interface ClaimSources {
   job: string;
   /** The skills and terms the posting looks for. */
   keywords: string[];
+  /** The job's own company, title and place, which are not skills even when listed as such. */
+  notSkills?: string[];
   /** The language the text is written in. */
   language: string;
 }
@@ -46,6 +48,21 @@ export const NOT_NAMES = new Set(
     'Sunday',
   ].map((word) => word.toLowerCase()),
 );
+/** Words around a skill that a resume rarely repeats, as in "ACLS certification". */
+const GENERIC_SKILL_WORDS = new Set(
+  'certification certificate certified license licence licensed experience skills skill knowledge proficiency of in and with'.split(
+    ' ',
+  ),
+);
+/** The same word in other forms: "nursing", "nurses" and "nurse" are one. */
+const stem = (word: string) =>
+  word.length > 4 ? word.replace(/(?:ing|ation|ions?|ed|es|s|e)$/u, '') : word;
+const bare = (text: string) =>
+  text
+    .normalize('NFKC')
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}]+/gu, '');
+
 /** Courtesy titles: the full stop after them doesn't end the sentence, and a name follows. */
 const TITLES = /^(?:mr|mrs|ms|mx|dr|prof|sr|sra|srta|dra|herr|frau|mme|mlle|m)$/iu;
 /** Languages that write every noun with a capital, where only odd capitals point to names. */
@@ -175,9 +192,24 @@ export function checkClaims(text: string, sources: ClaimSources): Claim[] {
   }
 
   const { hasFact: inResume } = factsOf(sources.resume);
+  const resumeStems = new Set(
+    [...lower(sources.resume).matchAll(WORD)].map(([word]) => stem(word)),
+  );
+  // "ACLS certification" is shown by a resume with ACLS, and "emergency nursing" by one with
+  // emergency nurses.
+  const shown = (keyword: string) =>
+    inResume(keyword) ||
+    [...lower(keyword).matchAll(WORD)]
+      .map(([word]) => word)
+      .filter((word) => !GENERIC_SKILL_WORDS.has(word))
+      .every((word) => resumeStems.has(stem(word)));
+  const notSkills = (sources.notSkills ?? []).map(bare).filter(Boolean);
+  const ownWords = (keyword: string) =>
+    notSkills.some((own) => own.includes(bare(keyword)) || bare(keyword).includes(own));
   for (const keyword of sources.keywords) {
+    if (!keyword.trim() || ownWords(keyword)) continue;
     const said = factsOf(plain).hasFact(keyword);
-    if (keyword.trim() && said && !inResume(keyword)) add('skill', keyword);
+    if (said && !shown(keyword)) add('skill', keyword);
   }
   // A name that is a missing skill is reported once, as a skill.
   return found.filter(

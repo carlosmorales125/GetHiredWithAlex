@@ -52,6 +52,7 @@ export function checkLetter(
     resume: textsIn(base).join('\n'),
     job: jobText,
     keywords: job.keywords,
+    notSkills: [job.company, job.title, job.location],
     language,
   };
   // The greeting and the closing name people too, as in "Dear Sarah Johnson,".

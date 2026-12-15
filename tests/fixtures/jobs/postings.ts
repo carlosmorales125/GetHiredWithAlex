@@ -1,7 +1,7 @@
 import type { ResumeForRun } from '@shared/application';
 import { emptyJob, type Job } from '@shared/job';
-import developer from '../resumes/developer.json';
-import nurse from '../resumes/nurse.json';
+import developer from '../resumes/developer.json' with { type: 'json' };
+import nurse from '../resumes/nurse.json' with { type: 'json' };
 
 /** Made-up postings, as Alex has read them. */
 export const physicianJob: Job = {

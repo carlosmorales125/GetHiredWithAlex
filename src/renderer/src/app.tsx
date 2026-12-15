@@ -1,9 +1,11 @@
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { ApplicationNews } from '@/components/applications/news';
 import { JobNews } from '@/components/jobs/news';
 import { ResumeNews } from '@/components/resumes/news';
 import { RestartNotice } from '@/components/restart-notice';
 import {
+  useApplicationUpdates,
   useJobUpdates,
   useModelUpdates,
   useOpenRouterUpdates,
@@ -35,6 +37,7 @@ export function App() {
   useRunUpdates();
   useResumeUpdates();
   useJobUpdates();
+  useApplicationUpdates();
 
   const navigate = useCallback((next: Place) => setPlace({ ...next, navigated: true }), []);
 
@@ -92,16 +95,18 @@ export function App() {
         <main id="content" tabIndex={-1} className="flex flex-col gap-4 pb-10 outline-none">
           <ResumeNews />
           <JobNews />
+          <ApplicationNews />
           <RestartNotice />
           {inSetup ? (
             <Onboarding step={onboarding} onDone={() => navigate({ screen: 'resumes' })} />
           ) : (
             <NavigateContext value={navigate}>
               <Current
-                key={`${place.screen} ${place.resume ?? place.job ?? ''}`}
+                key={`${place.screen} ${place.resume ?? place.job ?? place.application ?? ''}`}
                 takeFocus={place.navigated}
                 resume={place.resume}
                 job={place.job}
+                application={place.application}
               />
             </NavigateContext>
           )}

@@ -226,7 +226,7 @@ for (const [name, extra] of [
     await check('list');
     await page.getByRole('tab').nth(1).click();
     await check('paste');
-    await page.locator(`[data-job="${id}"] button`).first().click();
+    await page.locator(`[data-job="${id}"] button`, { hasText: 'View and edit' }).click();
     await expect(page.locator('h1')).toHaveText('Night Nurse');
     await check('editor');
   });

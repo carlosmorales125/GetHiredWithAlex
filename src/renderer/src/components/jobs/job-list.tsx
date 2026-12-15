@@ -2,8 +2,10 @@ import { useMutation } from '@tanstack/react-query';
 import { CircleCheck, Hourglass } from 'lucide-react';
 import { useId, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import type { ApplicationSummary } from '@shared/application';
 import type { RunView } from '@shared/harness';
 import { MAX_JOB_TEXT, type JobSummary } from '@shared/job';
+import { ApplicationStatus } from '@/components/applications/status';
 import { ConfirmButton } from '@/components/confirm-dialog';
 import { fieldClass, ProblemText } from '@/components/settings/fields';
 import { Button } from '@/components/ui/button';
@@ -11,7 +13,7 @@ import { useAnnounce } from '@/lib/announcer';
 import { fillingInByHand } from '@/components/jobs/news';
 import { jobName } from '@/lib/job-name';
 import { useNavigate } from '@/lib/navigation';
-import { useJobs, useRuns } from '@/lib/queries';
+import { useApplications, useJobs, useRuns } from '@/lib/queries';
 
 function Status({ job, run }: { job: JobSummary; run: RunView | undefined }) {
   const { t } = useTranslation(['jobs', 'settings']);
@@ -36,10 +38,16 @@ function Status({ job, run }: { job: JobSummary; run: RunView | undefined }) {
   );
 }
 
-function Item(props: { job: JobSummary; run: RunView | undefined; onDeleted: () => void }) {
-  const { job, run } = props;
-  const { t } = useTranslation(['jobs', 'common']);
-  const { jobs: api, harness } = window.api;
+function Item(props: {
+  job: JobSummary;
+  run: RunView | undefined;
+  application: ApplicationSummary | undefined;
+  applicationRun: RunView | undefined;
+  onDeleted: () => void;
+}) {
+  const { job, run, application } = props;
+  const { t } = useTranslation(['jobs', 'common', 'applications']);
+  const { jobs: api, harness, applications } = window.api;
   const navigate = useNavigate();
   const announce = useAnnounce();
   const id = useId();
@@ -49,6 +57,13 @@ function Item(props: { job: JobSummary; run: RunView | undefined; onDeleted: () 
   const stuck = job.problem !== null || run?.status === 'failed' || run?.status === 'stopped';
 
   const act = useMutation({ mutationFn: (action: () => Promise<unknown>) => action() });
+  const prepare = useMutation({
+    mutationFn: () => applications.prepare(job.id),
+    onSuccess: (result) => {
+      if (result.ok) navigate({ screen: 'jobs', application: result.id });
+    },
+  });
+  const openApplication = (id: string) => navigate({ screen: 'jobs', application: id });
   /** For buttons that disappear once they have worked, and would take the focus with them. */
   const actAndLeave = (action: () => Promise<unknown>) => {
     document.getElementById(`${id}-name`)?.focus({ preventScroll: true });
@@ -93,9 +108,29 @@ function Item(props: { job: JobSummary; run: RunView | undefined; onDeleted: () 
       <div className="mt-1 space-y-1">
         <Status job={job} run={run} />
         {job.sameAs && <ProblemText>{t('list.same')}</ProblemText>}
+        {application && <ApplicationStatus application={application} run={props.applicationRun} />}
       </div>
       <div className="mt-3 flex flex-wrap gap-3">
-        {job.ready && button('view', edit, 'default')}
+        {job.ready &&
+          (application ? (
+            <Button
+              id={`${id}-application`}
+              aria-labelledby={`${id}-application ${id}-name`}
+              onClick={() => openApplication(application.id)}
+            >
+              {t('applications:open')}
+            </Button>
+          ) : (
+            <Button
+              id={`${id}-prepare`}
+              aria-labelledby={`${id}-prepare ${id}-name`}
+              disabled={prepare.isPending}
+              onClick={() => prepare.mutate()}
+            >
+              {t('applications:prepare')}
+            </Button>
+          ))}
+        {job.ready && button('view', edit)}
         {running && button('stop', () => actAndLeave(() => harness.cancel(run.id)))}
         {job.problem && (
           <ConfirmButton
@@ -160,7 +195,12 @@ function Item(props: { job: JobSummary; run: RunView | undefined; onDeleted: () 
           {t('list.delete')}
         </ConfirmButton>
       </div>
-      {act.isError && (
+      {prepare.data?.ok === false && (
+        <div className="mt-3" role="alert">
+          <ProblemText>{t(`applications:problem.${prepare.data.problem}`)}</ProblemText>
+        </div>
+      )}
+      {(act.isError || prepare.isError) && (
         <div className="mt-3" role="alert">
           <ProblemText>{t('list.error')}</ProblemText>
         </div>
@@ -173,6 +213,7 @@ export function JobList() {
   const { t } = useTranslation(['jobs', 'common']);
   const { data: jobs, isError } = useJobs();
   const runs = useRuns().data ?? [];
+  const applications = useApplications().data ?? [];
   const list = useRef<HTMLDivElement>(null);
   return (
     <div
@@ -191,6 +232,10 @@ export function JobList() {
               key={job.id}
               job={job}
               run={runs.find(({ id }) => id === job.runId)}
+              application={applications.find(({ jobId }) => jobId === job.id)}
+              applicationRun={runs.find(
+                ({ id }) => id === applications.find(({ jobId }) => jobId === job.id)?.runId,
+              )}
               onDeleted={() => list.current?.focus()}
             />
           ))}

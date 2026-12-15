@@ -29,7 +29,10 @@
     "check_resume_truth": "Checking the resume, then writing the cover letter.",
     "write_cover_letter": "Checking the cover letter.",
     "check_letter_truth": "Checking the cover letter.",
-    "review_documents": "Writing again with your wish."
+    "review_documents": "Writing again with your wish.",
+    "pick_letter_style": "Writing the cover letter.",
+    "suggest_letter_style": "Writing the cover letter.",
+    "choose_letter_style": "Writing the cover letter."
   },
   "spent": {
     "none": "No AI requests yet.",
@@ -96,7 +99,8 @@
       "skill": "The skill {text}",
       "placeholder": "{text}, which stands for nothing in your resume",
       "entry": "A part of your resume that doesn't exist ({text})",
-      "heading": "Alex couldn't confirm these"
+      "heading": "Alex couldn't confirm these",
+      "copied": "Words taken from one of your old letters: “{text}”. Say it in new words."
     },
     "changes": "What Alex changed",
     "gaps": "What the job asks for that your resume doesn't show",
@@ -143,6 +147,14 @@
       "language": "Language of the documents",
       "button": "Write both again",
       "lead": "Alex writes the resume and the cover letter again. Your versions so far stay in the list above."
+    },
+    "style": {
+      "used": "The letter is written in {style}.",
+      "reason": "Alex picked {style} for this job: {reason}",
+      "title": "Write the letter in another style",
+      "lead": "Alex writes only the cover letter again. Your resume stays as you left it.",
+      "label": "Style",
+      "button": "Write the letter in this style"
     }
   },
   "files": {
@@ -164,5 +176,12 @@
     "saveFailed": "The copy couldn't be saved. Try another folder.",
     "edit": "Change the documents",
     "editHint": "Alex opens them for review again. The files are replaced when you approve."
+  },
+  "chooseStyle": {
+    "title": "Which style for this letter?",
+    "lead": "You asked to choose a style for each letter. Alex writes the letter once you pick one.",
+    "legend": "Style",
+    "default": "{name} (used by default)",
+    "button": "Write the letter"
   }
 }

@@ -19,6 +19,7 @@ import { hideContacts } from '../../guards/private-details';
 import { assemble, checkTailored, entriesOf, tailoredAnswerSchema } from '../../guards/tailored';
 import { prompts } from '../../prompts';
 import { estimateTokens } from '../../tokens';
+import { knownStyle, styleOf, type LetterStyleState } from './letter-style';
 import type { GraphContext } from '../context';
 
 /** One first try and up to two to fix what the checks found. */
@@ -59,7 +60,7 @@ export const documentFields = {
   approved: z.boolean().default(false),
 };
 
-interface DocumentState {
+interface DocumentState extends LetterStyleState {
   job: Job | null;
   language: string;
   resumes: ResumeForRun[];
@@ -161,7 +162,7 @@ export const afterResumeCheck = (state: DocumentState) => {
   if (state.draftResume!.problems.length > 0 && state.resumeAttempts < MAX_ATTEMPTS) {
     return 'tailor_resume';
   }
-  return state.letter ? 'review_documents' : 'write_cover_letter';
+  return state.letter ? 'review_documents' : 'pick_letter_style';
 };
 
 /** Writes the cover letter from the tailored resume. */
@@ -174,7 +175,7 @@ export function writeCoverLetter({ modelFor }: GraphContext) {
       job: aboutJob(job!),
       language,
       resume,
-      style: prompts.defaultLetterStyle.text,
+      style: styleOf(state),
       ...(letterAttempts > 0 && draftLetter ? { notBackedUp: texts(draftLetter.problems) } : {}),
       ...(forLetter
         ? { wish: forLetter.text, ...(letterFrom ? { previous: letterFrom } : {}) }
@@ -197,7 +198,13 @@ export function writeCoverLetter({ modelFor }: GraphContext) {
 /** Plain code: what the letter claims that the resume and the posting don't back up. */
 export const checkLetterTruth = (state: DocumentState): Update => {
   const draft = state.draftLetter!;
-  const problems = checkLetter(draft.letter, baseOf(state), state.job!, state.language);
+  const problems = checkLetter(
+    draft.letter,
+    baseOf(state),
+    state.job!,
+    state.language,
+    state.letterSamples,
+  );
   const better = state.letter === null || problems.length <= state.letterProblems.length;
   return {
     draftLetter: { ...draft, problems },
@@ -223,6 +230,8 @@ export const reviewDocuments = (state: DocumentState): Update => {
     gaps: state.gaps,
     resumeProblems: state.resumeProblems,
     letterProblems: state.letterProblems,
+    letterStyleId: state.letterStyleId,
+    styleReason: state.styleReason,
   };
   const answer = runAnswerSchema.parse(interrupt(question));
   if (answer.action === 'approve') {
@@ -230,15 +239,30 @@ export const reviewDocuments = (state: DocumentState): Update => {
   }
   if (answer.action === 'switch') {
     const resumeId = answer.resumeId ?? state.resumeId!;
-    // Only resumes the run started with: nothing else reaches this application.
-    if (!state.resumes.some(({ id }) => id === resumeId)) return { wish: null };
-    return {
-      resumeId,
-      language: answer.language ?? state.language,
-      wish: null,
-      round: state.round + 1,
-      ...afresh,
-    };
+    const styleId = answer.styleId === undefined ? state.letterStyleId : answer.styleId;
+    // Only resumes and styles the run started with: nothing else reaches this application.
+    if (!state.resumes.some(({ id }) => id === resumeId) || !knownStyle(state, styleId)) {
+      return { wish: null };
+    }
+    const style =
+      styleId === state.letterStyleId ? {} : { letterStyleId: styleId, styleReason: null };
+    const language = answer.language ?? state.language;
+    if (resumeId === state.resumeId && language === state.language) {
+      // Only the style changed: the resume stays as the user left it.
+      const resume = answer.resume ?? state.tailored!;
+      return {
+        ...style,
+        wish: null,
+        round: state.round + 1,
+        tailored: resume,
+        resumeProblems: stillIn(resume, state.resumeProblems),
+        letter: null,
+        letterProblems: [],
+        letterAttempts: 0,
+        letterFrom: null,
+      };
+    }
+    return { ...style, resumeId, language, wish: null, round: state.round + 1, ...afresh };
   }
   if (answer.action !== 'rewrite') return { wish: null };
   const wish = { part: answer.part, section: answer.section, text: answer.wish };
@@ -290,5 +314,5 @@ const stillIn = (document: unknown, problems: ClaimProblem[]) => {
 export const afterReview = ({ approved, tailored, letter }: DocumentState) => {
   if (approved) return 'end';
   if (!tailored) return 'tailor_resume';
-  return letter ? 'review_documents' : 'write_cover_letter';
+  return letter ? 'review_documents' : 'pick_letter_style';
 };

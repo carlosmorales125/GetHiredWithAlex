@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next';
+import { LetterSettings } from '@/components/letters/letter-settings';
 import { Screen } from '@/components/screen';
 import { ResumeLibrary } from '@/components/resumes/library';
 import { AgentSettings } from '@/components/settings/agent-settings';
@@ -13,6 +14,7 @@ const SECTIONS = [
   'providers',
   'models',
   'resumes',
+  'letters',
   'agent',
   'appearance',
   'language',
@@ -53,6 +55,7 @@ export function Settings({ takeFocus }: { takeFocus: boolean }) {
         <p className="mt-3">{t('resumes.description')}</p>
         <ResumeLibrary item="h3" />
       </Section>
+      <LetterSettings />
       <AgentSettings />
       <AppearanceSettings />
       <LanguageSettings />

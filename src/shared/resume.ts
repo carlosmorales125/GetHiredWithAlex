@@ -94,6 +94,8 @@ export const DOCUMENT_PROBLEMS = [
   /** Nothing but pictures, such as a scan. */
   'no_text',
   'too_long',
+  /** Alex keeps up to 30 past cover letters. */
+  'too_many',
 ] as const;
 export type DocumentProblem = (typeof DOCUMENT_PROBLEMS)[number];
 

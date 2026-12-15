@@ -1,3 +1,4 @@
+import type { LetterLayout } from '@shared/letters';
 import type { Block } from './blocks';
 import { documentFamilies } from './fonts';
 import base from './styles/base.css?raw';
@@ -18,7 +19,31 @@ export interface PageOptions {
   fontCss: string;
   pageSize: 'A4' | 'Letter';
   kind: 'resume' | 'letter';
+  /** For a letter: the margins and text size of the user's own letters. */
+  layout?: LetterLayout | null | undefined;
 }
+
+/** Margins that print on any printer, and text sizes a letter is read at. */
+export const MARGIN_MM = { min: 10, max: 40 };
+export const TEXT_PT = { min: 9, max: 13 };
+const within = (value: number, { min, max }: { min: number; max: number }) =>
+  Math.min(max, Math.max(min, value));
+
+/** The page's margins in millimeters, from the user's letters, made safe to print. */
+export function marginsOf(layout: LetterLayout | null | undefined) {
+  const margins = layout?.margins;
+  if (!margins) return null;
+  const side = (value: number) => Math.round(within(value, MARGIN_MM) * 10) / 10;
+  return {
+    top: side(margins.top),
+    right: side(margins.right),
+    bottom: side(margins.bottom),
+    left: side(margins.left),
+  };
+}
+
+export const textSizeOf = (layout: LetterLayout | null | undefined) =>
+  layout?.fontSize === undefined ? null : within(layout.fontSize, TEXT_PT);
 
 const escape = (text: string) =>
   text
@@ -64,7 +89,13 @@ export function documentHtml(blocks: readonly Block[], options: PageOptions): st
   const fonts = documentFamilies(options.language)
     .map((family) => `'${family}'`)
     .join(', ');
-  const margin = options.template === 'compact' ? '0.55in' : '0.7in';
+  const own = marginsOf(options.layout);
+  const margin = own
+    ? `${own.top}mm ${own.right}mm ${own.bottom}mm ${own.left}mm`
+    : options.template === 'compact'
+      ? '0.55in'
+      : '0.7in';
+  const text = textSizeOf(options.layout);
   return [
     '<!DOCTYPE html>',
     `<html lang="${escape(options.language)}" dir="${options.dir}">`,
@@ -78,6 +109,7 @@ export function documentHtml(blocks: readonly Block[], options: PageOptions): st
     `:root { --fonts: ${fonts}, sans-serif; }`,
     base,
     LOOKS[options.template],
+    ...(text === null ? [] : [`:root { --text: ${text}pt; }`]),
     '</style>',
     '</head>',
     `<body class="${options.kind}">`,

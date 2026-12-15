@@ -7,6 +7,7 @@ import type { GraphContext } from './graphs/context';
 import { buildApplication } from './graphs/application';
 import { buildHello } from './graphs/hello';
 import { buildImportResume } from './graphs/import-resume';
+import { buildLetterStyles } from './graphs/letter-styles';
 import { buildProbe } from './graphs/probe';
 
 interface Run {
@@ -162,6 +163,8 @@ export class Runner {
         return buildImportResume(context).compile({ checkpointer });
       case 'probe':
         return buildProbe(context).compile({ checkpointer });
+      case 'analyze_letter_styles':
+        return buildLetterStyles(context).compile({ checkpointer });
     }
   }
 }

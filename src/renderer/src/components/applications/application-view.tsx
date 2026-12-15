@@ -8,6 +8,7 @@ import type { RunView } from '@shared/harness';
 import { FitCheck, FitList, useResumeNames } from '@/components/applications/fit';
 import { Files } from '@/components/applications/files';
 import { ReviewDocuments } from '@/components/applications/review';
+import { ChooseStyle } from '@/components/letters/choose-style';
 import { ApplicationStatus, stateOf } from '@/components/applications/status';
 import { ConfirmButton } from '@/components/confirm-dialog';
 import { Screen } from '@/components/screen';
@@ -26,6 +27,9 @@ const STEPS = [
   'select_resumes',
   'tailor_resume',
   'check_resume_truth',
+  'pick_letter_style',
+  'suggest_letter_style',
+  'choose_letter_style',
   'write_cover_letter',
   'check_letter_truth',
   'review_documents',
@@ -111,12 +115,15 @@ function Body({ application, run }: { application: ApplicationSummary; run: RunV
   const asked = run?.status === 'question' && question.success && !application.answered;
   const fitQuestion = asked && question.data.kind === 'fit_check' ? question.data : null;
   const review = asked && question.data.kind === 'review_documents' ? question.data : null;
+  const styleQuestion =
+    asked && question.data.kind === 'choose_letter_style' ? question.data : null;
   const asking = fitQuestion !== null;
   const { fits, resumeId } = application;
   return (
     <>
       <Progress application={application} run={run} />
       {fitQuestion && <FitCheck id={application.id} fits={fitQuestion.fits} />}
+      {styleQuestion && <ChooseStyle id={application.id} question={styleQuestion} />}
       {review && (
         <ReviewDocuments
           id={application.id}

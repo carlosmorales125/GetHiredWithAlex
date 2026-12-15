@@ -8,6 +8,7 @@ import {
   MAX_LINKS,
 } from './job';
 import { z } from 'zod';
+import { letterIdSchema, lettersSchema, letterStyleSchema, styleIdSchema } from './letters';
 import {
   applicationAnswerSchema,
   applicationIdSchema,
@@ -140,6 +141,26 @@ export const ipcContract = {
   'resumes:readAgain': { input: resumeIdSchema, output: z.void() },
   'resumes:fillInByHand': { input: resumeIdSchema, output: z.void() },
   'resumes:dismissChecks': { input: resumeIdSchema, output: z.void() },
+  'letters:list': { input: z.void(), output: lettersSchema },
+  /** The content of the file, not its path, as for resumes. */
+  'letters:import': {
+    input: z.strictObject({ name: z.string().min(1).max(1000), data: z.instanceof(Uint8Array) }),
+    output: importResultSchema,
+  },
+  'letters:rename': {
+    input: z.strictObject({ id: styleIdSchema, name: z.string().max(100) }),
+    output: z.void(),
+  },
+  'letters:edit': {
+    input: z.strictObject({ id: styleIdSchema, style: letterStyleSchema }),
+    output: z.void(),
+  },
+  'letters:setDefault': { input: styleIdSchema, output: z.void() },
+  /** Deletes a style with the letters it was learned from. */
+  'letters:removeStyle': { input: styleIdSchema, output: z.void() },
+  'letters:removeLetter': { input: letterIdSchema, output: z.void() },
+  /** Reads letters again whose reading failed or was stopped. */
+  'letters:readAgain': { input: z.void(), output: z.void() },
   'jobs:list': { input: z.void(), output: z.array(jobSummarySchema) },
   'jobs:get': { input: jobIdSchema, output: jobDetailsSchema.nullable() },
   /** `again` also adds what is in the list already. */
@@ -211,6 +232,7 @@ export const ipcEvents = {
   'openrouter:changed': openRouterStatusSchema,
   'harness:changed': z.array(runViewSchema),
   'resumes:changed': z.array(resumeSummarySchema),
+  'letters:changed': lettersSchema,
   'jobs:changed': z.array(jobSummarySchema),
   'applications:changed': z.array(applicationSummarySchema),
   /** `fraction` is null while the size isn't known. */

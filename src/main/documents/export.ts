@@ -1,3 +1,4 @@
+import type { LetterLayout } from '@shared/letters';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import type { Letter, TailoredResume } from '@shared/application';
@@ -32,6 +33,8 @@ export interface ExportInput {
   language: string;
   template: Template;
   pageSize: 'A4' | 'Letter';
+  /** The margins and text size of the user's own letters, for the cover letter. */
+  letterLayout?: LetterLayout | null;
 }
 
 export interface ExportOptions {
@@ -77,6 +80,7 @@ export async function exportDocuments(
       template: input.template,
       pageSize: input.pageSize,
       kind,
+      layout: kind === 'letter' ? (input.letterLayout ?? null) : null,
     };
     const pdf = join(folder, documentFileName(naming, 'pdf'));
     const fontCss = await options.fontCss(textOf(blocks).join('\n'), input.language);

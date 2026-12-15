@@ -2,6 +2,7 @@ import { CircleCheck } from 'lucide-react';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ONBOARDING_STEPS, type OnboardingStep } from '@shared/settings';
+import { AddFiles } from '@/components/add-files';
 import { ResumeEditor } from '@/components/resumes/editor';
 import { ResumeLibrary } from '@/components/resumes/library';
 import { Screen } from '@/components/screen';
@@ -92,7 +93,23 @@ function Ready() {
   );
 }
 
-const STEPS = { welcome: Welcome, ai: ChooseAi, resumes: AddResumes, ready: Ready };
+function AddLetters() {
+  const { t } = useTranslation('onboarding');
+  return (
+    <>
+      <p className="mt-3">{t('letters.lead')}</p>
+      <AddFiles kind="letters" />
+    </>
+  );
+}
+
+const STEPS = {
+  welcome: Welcome,
+  ai: ChooseAi,
+  resumes: AddResumes,
+  letters: AddLetters,
+  ready: Ready,
+};
 
 /** The first start. Where the user is gets saved, so closing Alex halfway loses nothing. */
 export function Onboarding({ step, onDone }: { step: OnboardingStep; onDone: () => void }) {

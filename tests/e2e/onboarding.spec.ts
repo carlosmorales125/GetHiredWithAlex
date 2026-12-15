@@ -22,7 +22,7 @@ test('leads a new user from the first start to a finished resume', async ({ laun
   const { page } = first;
   await expect(page).toHaveTitle('Set up Alex – Alex');
   await expect(page.getByRole('heading', { name: 'Welcome' })).toBeVisible();
-  await expect(page.getByText('Step 1 of 4')).toBeVisible();
+  await expect(page.getByText('Step 1 of 5')).toBeVisible();
   await expect(page.getByRole('navigation')).toHaveCount(0);
   await page.getByRole('button', { name: 'Continue' }).click();
 
@@ -45,6 +45,10 @@ test('leads a new user from the first start to a finished resume', async ({ laun
   await next.getByRole('button', { name: 'All resumes' }).click();
   await expect(next.getByRole('heading', { name: 'Add your resumes' })).toBeFocused();
 
+  await next.getByRole('button', { name: 'Continue' }).click();
+  await expect(
+    next.getByRole('heading', { name: 'Add past cover letters (optional)' }),
+  ).toBeFocused();
   await next.getByRole('button', { name: 'Continue' }).click();
   await expect(next.getByRole('heading', { name: 'Alex is ready' })).toBeFocused();
   await next.getByRole('button', { name: 'Finish' }).click();
@@ -74,6 +78,7 @@ test('says what is missing when nothing was set up', async ({ launch }) => {
   await expect(page.getByRole('heading', { name: 'Choose your AI' })).toBeFocused();
   await page.getByRole('button', { name: 'Continue' }).click();
   await page.getByRole('button', { name: 'Continue' }).click();
+  await page.getByRole('button', { name: 'Continue' }).click();
   await expect(page.getByRole('heading', { name: 'Almost ready' })).toBeVisible();
   await expect(page.getByText(/no AI model yet/)).toBeVisible();
   await expect(page.getByText(/no resume yet/)).toBeVisible();
@@ -86,7 +91,7 @@ for (const direction of ['ltr', 'rtl'] as const) {
       ...(direction === 'rtl' ? { ALEX_PSEUDO_RTL: '1' } : {}),
     });
     await resize(app, 960, 640);
-    for (const step of ['welcome', 'ai', 'resumes', 'ready'] as const) {
+    for (const step of ['welcome', 'ai', 'resumes', 'letters', 'ready'] as const) {
       await page.evaluate((onboarding) => window.api.settings.set({ onboarding }), step);
       await expect(page.locator(`[data-step=${step}]`)).toBeVisible();
       for (const theme of ['light', 'dark'] as const) {

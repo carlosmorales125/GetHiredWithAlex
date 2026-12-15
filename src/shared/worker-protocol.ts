@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { letterLayoutSchema } from './letters';
 import { pageProblemSchema, pageSchema } from './job';
 import { documentProblemSchema } from './resume';
 import { graphNameSchema, harnessEvents, runIdSchema, targetsSchema } from './harness';
@@ -42,9 +43,14 @@ export const workerMethods = {
   ...harnessMethods,
   /** Reads the text of a file in Alex's own folder. In the worker, because files can be hostile. */
   'documents:read': {
-    input: z.object({ path: z.string(), kind: z.enum(['pdf', 'docx', 'text']) }),
+    input: z.object({
+      path: z.string(),
+      kind: z.enum(['pdf', 'docx', 'text']),
+      /** For letters: keeps paragraphs apart, and reads the layout of a Word file. */
+      letter: z.boolean().optional(),
+    }),
     output: z.discriminatedUnion('ok', [
-      z.object({ ok: z.literal(true), text: z.string() }),
+      z.object({ ok: z.literal(true), text: z.string(), layout: letterLayoutSchema.nullish() }),
       z.object({ ok: z.literal(false), problem: documentProblemSchema }),
     ]),
   },

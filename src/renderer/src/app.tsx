@@ -9,6 +9,7 @@ import {
   useJobUpdates,
   useModelUpdates,
   useOpenRouterUpdates,
+  useLetterUpdates,
   useResumeUpdates,
   useRunUpdates,
   useWorkerStatusUpdates,
@@ -36,6 +37,7 @@ export function App() {
   useModelUpdates();
   useRunUpdates();
   useResumeUpdates();
+  useLetterUpdates();
   useJobUpdates();
   useApplicationUpdates();
 

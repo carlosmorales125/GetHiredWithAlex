@@ -1,9 +1,10 @@
 import { readFile } from 'node:fs/promises';
+import { letterLayoutSchema } from '@shared/letters';
 import { net } from 'electron';
 import type { z } from 'zod';
 import { RpcError, RpcPeer, type Endpoint } from '@shared/rpc';
 import { hostMethods, workerEvents, workerMethods, type Secrets } from '@shared/worker-protocol';
-import { DocumentError, readDocument } from '../main/documents/read';
+import { DocumentError, readDocument, readLayout } from '../main/documents/read';
 import { removeForbidden } from '../main/harness/guards/private-details';
 import { createHarness } from '../main/harness/service';
 
@@ -36,10 +37,16 @@ function serve(endpoint: Endpoint): void {
     hears: {},
     handlers: {
       ...harness.handlers,
-      'documents:read': async ({ path, kind }): Promise<ReadReply> => {
+      'documents:read': async ({ path, kind, letter = false }): Promise<ReadReply> => {
         try {
-          const text = await readDocument(new Uint8Array(await readFile(path)), kind);
-          return { ok: true, text: removeForbidden(text) };
+          const data = new Uint8Array(await readFile(path));
+          const text = await readDocument(data, kind, { paragraphs: letter });
+          if (!letter) return { ok: true, text: removeForbidden(text) };
+          const layout = letterLayoutSchema
+            .nullable()
+            .catch(null)
+            .parse(await readLayout(data, kind));
+          return { ok: true, text: removeForbidden(text), layout };
         } catch (error) {
           return { ok: false, problem: error instanceof DocumentError ? error.problem : 'damaged' };
         }

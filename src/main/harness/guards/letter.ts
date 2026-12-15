@@ -1,6 +1,7 @@
 import type { Letter, TailoredResume } from '@shared/application';
 import type { Job } from '@shared/job';
 import { checkClaims, type Claim } from './claims';
+import { copiedPassages } from './letter-samples';
 import { factsOf, textsIn } from './truth';
 
 /** "Dear Ms. Carter": a person the posting doesn't name is made up. */
@@ -13,6 +14,8 @@ export function checkLetter(
   base: TailoredResume,
   job: Job,
   language: string,
+  /** The user's past letters, whose words must not come back. */
+  samples: readonly string[] = [],
 ): Claim[] {
   const claims: Claim[] = [];
   const jobText = textsIn(job).join('\n');
@@ -32,6 +35,10 @@ export function checkLetter(
         claims.push(claim);
       }
     }
+  }
+  for (const text of letter.paragraphs) {
+    for (const passage of copiedPassages(text, samples))
+      claims.push({ kind: 'copied', text: passage });
   }
   return claims;
 }

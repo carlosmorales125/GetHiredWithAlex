@@ -10,7 +10,7 @@ import {
   type IRunOptions,
 } from 'docx';
 import type { Block } from './blocks';
-import type { PageOptions, Template } from './html';
+import { marginsOf, textSizeOf, type PageOptions, type Template } from './html';
 
 /** Sizes in half points, as Word counts them. */
 const SIZES: Record<Template, { text: number; name: number; heading: number; gap: number }> = {
@@ -37,7 +37,11 @@ export async function documentDocx(
   options: Omit<PageOptions, 'fontCss'>,
 ): Promise<Buffer> {
   const rtl = options.dir === 'rtl';
-  const size = SIZES[options.template];
+  const own = textSizeOf(options.layout);
+  const size = {
+    ...SIZES[options.template],
+    ...(own === null ? {} : { text: Math.round(own * 2) }),
+  };
   const run = (text: string, extra: IRunOptions = {}) =>
     new TextRun({ text, ...(rtl ? { rightToLeft: true } : {}), ...extra });
   const paragraph = (
@@ -103,7 +107,12 @@ export async function documentDocx(
     paragraph: { spacing: { before: 0, after: 60 } },
     ...extra,
   });
-  const margin = (options.template === 'compact' ? 0.55 : 0.7) * INCH;
+  const standard = (options.template === 'compact' ? 0.55 : 0.7) * INCH;
+  const mm = marginsOf(options.layout);
+  const twips = (value: number) => Math.round((value * INCH) / 25.4);
+  const margins = mm
+    ? { top: twips(mm.top), right: twips(mm.right), bottom: twips(mm.bottom), left: twips(mm.left) }
+    : { top: standard, right: standard, bottom: standard, left: standard };
 
   const document = new Document({
     title: options.title,
@@ -151,7 +160,7 @@ export async function documentDocx(
         properties: {
           page: {
             size: PAGES[options.pageSize],
-            margin: { top: margin, bottom: margin, left: margin, right: margin },
+            margin: margins,
           },
         },
         children,

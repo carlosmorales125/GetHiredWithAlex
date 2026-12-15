@@ -8,6 +8,7 @@ const RUNS = ['harness:runs'];
 const RESUMES = ['resumes:list'];
 const JOBS = ['jobs:list'];
 const APPLICATIONS = ['applications:list'];
+const LETTERS = ['letters:list'];
 
 export function useAppInfo() {
   return useQuery({ queryKey: ['app:info'], queryFn: () => window.api.app.info() });
@@ -40,6 +41,10 @@ export function useResume(id: string) {
     queryFn: () => window.api.resumes.get(id),
     gcTime: 0,
   });
+}
+
+export function useLetters() {
+  return useQuery({ queryKey: LETTERS, queryFn: () => window.api.letters.list() });
 }
 
 export function useJobs() {
@@ -96,6 +101,7 @@ export const useWorkerStatusUpdates = () =>
 export const useOpenRouterUpdates = () =>
   useLiveUpdates(OPENROUTER_STATUS, window.api.openRouter.onChanged);
 export const useResumeUpdates = () => useLiveUpdates(RESUMES, window.api.resumes.onChanged);
+export const useLetterUpdates = () => useLiveUpdates(LETTERS, window.api.letters.onChanged);
 export const useJobUpdates = () => useLiveUpdates(JOBS, window.api.jobs.onChanged);
 export const useApplicationUpdates = () =>
   useLiveUpdates(APPLICATIONS, window.api.applications.onChanged);

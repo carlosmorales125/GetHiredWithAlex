@@ -1,3 +1,4 @@
+import { LETTER_LENGTHS, LETTER_TONES } from './letters';
 import { z } from 'zod';
 import { LANGUAGE_CODES } from './languages';
 import { DEFAULT_ADDRESSES, localServerSchema } from './local-server';
@@ -13,7 +14,7 @@ export const CONTEXT_SIZES = {
 } as const;
 
 /** Later milestones add steps, such as the agreement (M11) and personal data (M5). */
-export const ONBOARDING_STEPS = ['welcome', 'ai', 'resumes', 'ready'] as const;
+export const ONBOARDING_STEPS = ['welcome', 'ai', 'resumes', 'letters', 'ready'] as const;
 export type OnboardingStep = (typeof ONBOARDING_STEPS)[number];
 
 /** Every setting, with the rule its value must follow. Later milestones add keys here. */
@@ -33,6 +34,11 @@ export const settingsSchema = z.strictObject({
   document_template: z.enum(['clear', 'compact']),
   /** `auto` follows the country this computer is set to. */
   page_size: z.enum(['auto', 'A4', 'Letter']),
+  /** Which style a new cover letter is written in. */
+  letter_style_choice: z.enum(['default', 'suggest', 'ask']),
+  /** For the built-in style, used when there are no past letters. */
+  letter_tone: z.enum(LETTER_TONES),
+  letter_length: z.enum(LETTER_LENGTHS),
   use_openrouter: z.boolean(),
   use_local: z.boolean(),
   local_server: localServerSchema,
@@ -73,6 +79,9 @@ export const DEFAULT_SETTINGS: Settings = {
   document_language: null,
   document_template: 'clear',
   page_size: 'auto',
+  letter_style_choice: 'default',
+  letter_tone: 'warm',
+  letter_length: 'medium',
   use_openrouter: true,
   use_local: false,
   local_server: { kind: 'ollama', address: DEFAULT_ADDRESSES.ollama },

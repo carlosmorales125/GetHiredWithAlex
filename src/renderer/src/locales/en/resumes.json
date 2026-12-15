@@ -20,7 +20,8 @@
     "damaged": "{file}: This file is damaged and can't be opened. Save it again from the program you made it with.",
     "no_text": "{file}: There is no text in this file, so it may be a scan or a photo. Add the document it was made from.",
     "too_long": "{file}: This text is too long for a resume. Add a file with your resume only.",
-    "failed": "{file}: Alex couldn't save this file. Check that your disk isn't full and add it again."
+    "failed": "{file}: Alex couldn't save this file. Check that your disk isn't full and add it again.",
+    "too_many": "{file}: Alex keeps up to 30 past cover letters. Delete one to add another."
   },
   "list": {
     "title": "Your resumes",

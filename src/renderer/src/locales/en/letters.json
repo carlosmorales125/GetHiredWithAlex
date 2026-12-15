@@ -1,0 +1,104 @@
+{
+  "title": "Cover letters",
+  "about": "Add cover letters you wrote before, and Alex writes new ones the way you do: your tone, length, greeting and sign-off. Alex learns only how they read. Facts in a new letter still come from your resume.",
+  "add": {
+    "title": "Add past letters",
+    "formats": "PDF, Word (DOCX), TXT or Markdown, up to 20 MB each. Alex keeps up to 30.",
+    "choose": "Choose letters",
+    "drop": "You can also drop files on this box.",
+    "reading": "Opening {file}…",
+    "added": "{file} was added.",
+    "local": "Alex reads them with {model}, on your computer.",
+    "remote": "Alex reads them with {model}, which is not on your computer. Alex first takes out names, companies, email addresses and phone numbers it finds. The rest of the text is sent once, to learn your style.",
+    "noModel": "No AI model is set up yet. You can add letters now, and Alex reads them once a model is set up.",
+    "setUp": "Set up a model"
+  },
+  "problem": {
+    "unsupported": "{file}: Alex can't open this kind of file. Save it as PDF, DOCX or TXT and add it again.",
+    "too_big": "{file}: This file is larger than 20 MB. Save a smaller copy and add that.",
+    "locked": "{file}: This file has a password. Save a copy without one and add that.",
+    "damaged": "{file}: This file is damaged and can't be opened. Save it again from the program you made it with.",
+    "no_text": "{file}: There is no text in this file, so it may be a scan or a photo. Add the document it was made from.",
+    "too_long": "{file}: This text is too long for a cover letter. Add a file with one letter only.",
+    "too_many": "{file}: Alex keeps up to 30 past cover letters. Delete one to add another.",
+    "failed": "{file}: Alex couldn't save this file. Check that your disk isn't full and add it again."
+  },
+  "letters": {
+    "title": "Your past letters",
+    "reading": "Alex is reading it",
+    "failed": "Alex couldn't read it",
+    "learned": "Learned",
+    "readAgain": "Try reading again",
+    "remove": "Delete",
+    "removeTitle": "Delete this letter?",
+    "removeMessage": "{file} is deleted from Alex. The style learned from it stays.",
+    "removed": "{file} was deleted."
+  },
+  "styles": {
+    "title": "Your styles",
+    "none": "No styles yet. Until you add letters, Alex writes in the style below.",
+    "name": "Name of this style",
+    "unnamed": "Style {number}",
+    "nameThem": "Alex found {count, plural, one {# style} other {# different styles}} in your letters. Give each one a name, so you can tell them apart, and pick the one Alex uses unless you say otherwise.",
+    "summary": "{tone, select, formal {Formal} warm {Warm and personal} plain {Plain and direct} other {Lively}}, about {words, number} words in {paragraphs, plural, one {# paragraph} other {# paragraphs}}. {opening, select, why_company {Opens with why the company appeals} about_me {Opens with who you are} the_role {Opens by naming the job} other {Opens with a short story}}, and {body, select, achievements {gives results.} story {tells one example as a story.} skills {walks through skills.} other {lists points.}}",
+    "greeting": "Greets with “{text}”",
+    "signOff": "Signs off with “{text}”",
+    "phrases": "Phrases you like: {list}",
+    "letters": "Learned from {count, plural, one {# letter} other {# letters}}",
+    "default": "Used by default",
+    "makeDefault": "Use by default",
+    "madeDefault": "{name} is used by default now.",
+    "change": "Change this style",
+    "remove": "Delete style",
+    "removeTitle": "Delete this style?",
+    "removeMessage": "{name} and the {count, plural, one {letter} other {# letters}} it was learned from are deleted from Alex.",
+    "removed": "{name} was deleted."
+  },
+  "field": {
+    "tone": "Tone",
+    "opening": "How it opens",
+    "body": "What carries the letter",
+    "words": "Words, about",
+    "paragraphs": "Paragraphs",
+    "greeting": "Greeting",
+    "greetingHint": "[name] stands for the name of the person you write to.",
+    "signOff": "Sign-off"
+  },
+  "tone": {
+    "formal": "Formal",
+    "warm": "Warm and personal",
+    "plain": "Plain and direct",
+    "lively": "Lively"
+  },
+  "opening": {
+    "why_company": "Why the company appeals",
+    "about_me": "Who you are",
+    "the_role": "The job you apply for",
+    "story": "A short story"
+  },
+  "body": {
+    "achievements": "Results",
+    "story": "One example, told as a story",
+    "skills": "Skills",
+    "bullets": "A list of points"
+  },
+  "length": {
+    "short": "Short, about 200 words",
+    "medium": "Medium, about 320 words",
+    "long": "Long, about 450 words"
+  },
+  "choice": {
+    "legend": "For each new letter",
+    "default": "Use the default style",
+    "suggest": "Let Alex suggest the style that fits the job",
+    "ask": "Ask me each time"
+  },
+  "builtIn": {
+    "title": "Without past letters",
+    "about": "Alex uses this when you have no styles, or when you pick it for a job.",
+    "name": "Alex's own style",
+    "tone": "Tone",
+    "length": "Length"
+  },
+  "keep": "Keep it"
+}

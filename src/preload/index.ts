@@ -118,6 +118,17 @@ const api = {
     dismissChecks: (id: string) => invoke('resumes:dismissChecks', id),
     onChanged: subscribe('resumes:changed'),
   },
+  letters: {
+    list: () => invoke('letters:list'),
+    import: (file: IpcInput<'letters:import'>) => invoke('letters:import', file),
+    rename: (input: IpcInput<'letters:rename'>) => invoke('letters:rename', input),
+    edit: (input: IpcInput<'letters:edit'>) => invoke('letters:edit', input),
+    setDefault: (id: string) => invoke('letters:setDefault', id),
+    removeStyle: (id: string) => invoke('letters:removeStyle', id),
+    removeLetter: (id: string) => invoke('letters:removeLetter', id),
+    readAgain: () => invoke('letters:readAgain'),
+    onChanged: subscribe('letters:changed'),
+  },
   worker: {
     status: () => invoke('worker:status'),
     onStatusChanged: subscribe('worker:statusChanged'),

@@ -12,7 +12,7 @@
     "free": "Alex is free and open source, and has no accounts of its own.",
     "private": "Your resumes are kept on this computer. Their text is only sent to the AI model you choose, after Alex takes out the contact details it finds.",
     "truthful": "Alex compares what it reads with your own file and shows you anything to check. You have the last word.",
-    "next": "Setup has three short steps: choose an AI, add your resumes, and you're done. You can change everything later in Settings."
+    "next": "Setup has a few short steps: choose an AI, add your resumes, and, if you like, past cover letters. You can change everything later in Settings."
   },
   "ai": {
     "title": "Choose your AI",
@@ -21,6 +21,10 @@
   "resumes": {
     "title": "Add your resumes",
     "lead": "Add one or more. Alex reads each one and turns it into a form you can correct."
+  },
+  "letters": {
+    "title": "Add past cover letters (optional)",
+    "lead": "Do you have cover letters you've written before? Alex can learn how you write and match your style. You can skip this step, and add letters later in Settings."
   },
   "ready": {
     "title": "Alex is ready",

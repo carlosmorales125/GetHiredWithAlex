@@ -235,5 +235,8 @@
     "A4": "A4",
     "Letter": "US Letter",
     "about": "Alex saves each application's documents in a folder of its own, as PDF and Word files."
+  },
+  "letters": {
+    "title": "Cover letters"
   }
 }

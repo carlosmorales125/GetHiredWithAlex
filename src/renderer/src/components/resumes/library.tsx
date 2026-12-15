@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 import type { RunView } from '@shared/harness';
 import type { ResumeSummary } from '@shared/resume';
 import { ConfirmButton } from '@/components/confirm-dialog';
-import { AddResumes } from '@/components/resumes/add-resumes';
+import { AddFiles } from '@/components/add-files';
 import { fieldClass, ProblemText, Select } from '@/components/settings/fields';
 import { Button } from '@/components/ui/button';
 import { useAnnounce } from '@/lib/announcer';
@@ -201,7 +201,7 @@ export function ResumeLibrary({ item }: { item: 'h2' | 'h3' }) {
   const list = useRef<HTMLDivElement>(null);
   return (
     <>
-      <AddResumes />
+      <AddFiles kind="resumes" dropAnywhere />
       <div
         ref={list}
         role="group"

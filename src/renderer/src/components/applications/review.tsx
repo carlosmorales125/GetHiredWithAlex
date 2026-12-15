@@ -15,12 +15,13 @@ import { LANGUAGE_CODES, LANGUAGES, type LanguageCode } from '@shared/languages'
 import { SECTIONS, type Resume } from '@shared/resume';
 import { useResumeNames } from '@/components/applications/fit';
 import { EditingForm, Field, Points } from '@/components/editing';
+import { useStyleName } from '@/components/letters/style-text';
 import { SectionForm } from '@/components/resumes/editor';
 import { ProblemText } from '@/components/settings/fields';
 import { Button } from '@/components/ui/button';
 import { useAnnounce } from '@/lib/announcer';
 import { useAppearance } from '@/lib/appearance';
-import { useDocuments, useResume } from '@/lib/queries';
+import { useDocuments, useLetters, useResume } from '@/lib/queries';
 import { sectionsToSave, type Entry } from '@/lib/resume-edit';
 import { isolate } from '@/lib/words';
 
@@ -373,7 +374,10 @@ function Editor({
   const send = (given: ApplicationAnswer) => {
     const now = cleaned(documents);
     if (given.action === 'rewrite') answer.mutate({ ...given, ...now });
-    else if (given.action === 'approve') answer.mutate({ action: 'approve', ...now });
+    else if (given.action === 'switch' && given.styleId !== undefined) {
+      // A new style writes only the letter: the resume goes on as the user left it.
+      answer.mutate({ ...given, resume: now.resume });
+    } else if (given.action === 'approve') answer.mutate({ action: 'approve', ...now });
     else answer.mutate(given);
   };
 
@@ -385,6 +389,7 @@ function Editor({
       <p className="mt-2">{t('review.lead', { resume: isolate(nameOf(review.resumeId)) })}</p>
       <Problems review={review} />
       <div className="mt-6 grid gap-6 @3xl:grid-cols-2">
+        <StyleUsed review={review} />
         <Notes title={t('review.changes')} items={review.changes} />
         <Notes title={t('review.gaps')} hint={t('review.gapsHint')} items={review.gaps} />
       </div>
@@ -470,6 +475,7 @@ function Editor({
           )
         }
       />
+      <StyleSwitch review={review} onSend={send} busy={answer.isPending} />
       <Switch
         review={review}
         resumeIds={resumeIds}
@@ -529,5 +535,87 @@ export function ReviewDocuments({
       resumeIds={resumeIds}
       language={known}
     />
+  );
+}
+
+/** The styles the user has now, with the built-in one, numbered as in Settings. */
+function useStyleOptions() {
+  const nameOf = useStyleName();
+  const styles = useLetters().data?.styles ?? [];
+  const options: { id: string | null; name: string }[] = styles.map((style, index) => ({
+    id: style.id,
+    name: nameOf(style, index + 1),
+  }));
+  return [...options, { id: null, name: nameOf(null, 0) }];
+}
+
+/** Which style the letter is in, and why Alex picked it. */
+function StyleUsed({ review }: { review: Review }) {
+  const { t } = useTranslation('applications');
+  const options = useStyleOptions();
+  if (options.length < 2) return null;
+  const style = options.find(({ id }) => id === review.letterStyleId)?.name;
+  if (!style) return null;
+  return (
+    <p className="mt-3">
+      {review.styleReason
+        ? t('review.style.reason', { style: isolate(style), reason: review.styleReason })
+        : t('review.style.used', { style: isolate(style) })}
+    </p>
+  );
+}
+
+/** Writes the letter again in another of the user's styles. */
+function StyleSwitch({
+  review,
+  onSend,
+  busy,
+}: {
+  review: Review;
+  onSend: (answer: ApplicationAnswer) => void;
+  busy: boolean;
+}) {
+  const { t } = useTranslation('applications');
+  const id = useId();
+  const options = useStyleOptions();
+  const [chosen, setChosen] = useState(review.letterStyleId ?? '');
+  if (options.length < 2) return null;
+  return (
+    <form
+      aria-labelledby={id}
+      className="mt-8 rounded-md border border-border p-4"
+      onSubmit={(event) => {
+        event.preventDefault();
+        onSend({ action: 'switch', styleId: chosen || null });
+      }}
+    >
+      <h3 id={id} className="text-xl font-bold">
+        {t('review.style.title')}
+      </h3>
+      <p className="mt-1">{t('review.style.lead')}</p>
+      <label htmlFor={`${id}-style`} className="mt-3 block font-semibold">
+        {t('review.style.label')}
+      </label>
+      <select
+        id={`${id}-style`}
+        value={chosen}
+        onChange={(event) => setChosen(event.target.value)}
+        className="mt-1 block min-h-10 rounded-md border border-input bg-background px-3"
+      >
+        {options.map((option) => (
+          <option key={option.id ?? ''} value={option.id ?? ''}>
+            {option.name}
+          </option>
+        ))}
+      </select>
+      <Button
+        type="submit"
+        variant="outline"
+        className="mt-3"
+        disabled={busy || chosen === (review.letterStyleId ?? '')}
+      >
+        {t('review.style.button')}
+      </Button>
+    </form>
   );
 }

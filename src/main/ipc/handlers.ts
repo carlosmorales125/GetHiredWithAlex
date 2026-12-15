@@ -8,6 +8,7 @@ import type { ModelService } from '../services/model-service';
 import type { OpenRouterService } from '../services/openrouter-service';
 import type { ApplicationService } from '../services/application-service';
 import type { JobService } from '../services/job-service';
+import type { LetterService } from '../services/letter-service';
 import type { ResumeService } from '../services/resume-service';
 import type { RunService } from '../services/run-service';
 import type { SettingsService } from '../services/settings-service';
@@ -28,6 +29,7 @@ export function registerHandlers(
     capabilities: ReturnType<typeof createCapabilityStore>;
     runs: RunService;
     resumes: ResumeService;
+    letters: LetterService;
     jobs: JobService;
     applications: ApplicationService;
     onDownloadProgress: (progress: { model: string; fraction: number | null }) => void;
@@ -171,6 +173,14 @@ export function registerHandlers(
   handle('resumes:readAgain', (id) => resumes.readAgain(id));
   handle('resumes:fillInByHand', (id) => resumes.fillInByHand(id));
   handle('resumes:dismissChecks', (id) => resumes.dismissChecks(id));
+  handle('letters:list', () => services.letters.list());
+  handle('letters:import', (file) => services.letters.import(file));
+  handle('letters:rename', ({ id, name }) => services.letters.rename(id, name));
+  handle('letters:edit', ({ id, style }) => services.letters.edit(id, style));
+  handle('letters:setDefault', (id) => services.letters.setDefault(id));
+  handle('letters:removeStyle', (id) => services.letters.removeStyle(id));
+  handle('letters:removeLetter', (id) => services.letters.removeLetter(id));
+  handle('letters:readAgain', () => services.letters.readAgain());
 
   handle('harness:runs', () => runs.list());
   handle('harness:resume', (id) => runs.resume(id));

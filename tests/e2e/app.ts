@@ -20,6 +20,8 @@ declare global {
     worker: WorkerHost;
     hostServices: Handlers<typeof hostMethods>;
     documentFontCss: (text: string, language: string) => Promise<string>;
+    /** The open database, so tests can change it without its key. */
+    database: { exec: (sql: string) => void } | null;
   };
 }
 

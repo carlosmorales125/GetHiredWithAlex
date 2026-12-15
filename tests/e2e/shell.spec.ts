@@ -215,15 +215,43 @@ test('keeps working when the database is damaged', async ({ launch, userData }) 
   await expect(page.locator('html')).toHaveAttribute('data-contrast', 'high');
 });
 
-test('keeps working when the settings table is missing', async ({ launch, userData }) => {
+test('keeps working when the settings table is missing', async ({ launch }) => {
   const first = await launch();
+  await first.app.evaluate(() => {
+    globalThis.alexTest.database!.exec('drop table settings');
+  });
   await first.app.close();
-  const database = new Database(join(userData, 'alex.db'));
-  database.exec('drop table settings');
-  database.close();
 
   const { page } = await launch();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Alex needs attention');
+});
+
+test('keeps the saved data encrypted', async ({ launch, userData }) => {
+  const { page, app } = await launch();
+  await expect(page.getByText('Working, and encrypted on this computer')).toBeVisible();
+  await page.evaluate(() => window.api.settings.set({ high_contrast: true }));
+  await app.close();
+  for (const file of ['alex.db', 'checkpoints.db']) {
+    const plain = new Database(join(userData, file));
+    expect(() => plain.prepare('select count(*) from sqlite_master').get(), file).toThrow();
+    plain.close();
+  }
+});
+
+test('leaves the saved data alone when its key cannot be read', async ({ launch, userData }) => {
+  const first = await launch();
+  await first.page.evaluate(() => window.api.settings.set({ high_contrast: true }));
+  await first.app.close();
+  const before = readFileSync(join(userData, 'alex.db'));
+  writeFileSync(join(userData, 'secrets.bin'), 'not readable by the keychain');
+
+  const { page, app } = await launch();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Alex needs attention');
+  await expect(page.getByText(/can't read its key from your system's keychain/)).toBeVisible();
+  await page.evaluate(() => window.api.settings.set({ high_contrast: false }));
+  await app.close();
+  expect(readFileSync(join(userData, 'alex.db'))).toEqual(before);
+  expect(readFileSync(join(userData, 'secrets.bin'), 'utf8')).toBe('not readable by the keychain');
 });
 
 test('exports tagged PDFs without touching the network', async ({ launch }) => {

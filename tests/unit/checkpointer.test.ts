@@ -1,6 +1,7 @@
 import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import Plain from 'better-sqlite3';
 import { Command, END, interrupt, START, StateGraph, StateSchema } from '@langchain/langgraph';
 import { afterEach, beforeEach, expect, test } from 'vitest';
 import { z } from 'zod';
@@ -66,4 +67,45 @@ test('a damaged file is replaced, so the harness can still start', () => {
   // It may hold personal text that nobody could find and delete later.
   expect(readdirSync(folder)).toEqual(['checkpoints.db']);
   openCheckpoints(file).close();
+});
+
+const KEY = 'ef'.repeat(32);
+const readable = (file: string) => {
+  const plain = new Plain(file);
+  try {
+    plain.prepare('select count(*) from sqlite_master').get();
+    return true;
+  } catch {
+    return false;
+  } finally {
+    plain.close();
+  }
+};
+
+test('with a key, saved runs are encrypted and continue after reopening', async () => {
+  const file = join(folder, 'checkpoints.db');
+  const config = { configurable: { thread_id: 'run-1' } };
+  const calls: string[] = [];
+  const before = openCheckpoints(file, KEY);
+  await graphOn(before, calls).invoke({ draft: '', kept: null }, config);
+  before.close();
+  expect(readable(file)).toBe(false);
+  expect(readFileSync(file).includes('Ωmega')).toBe(false);
+
+  const after = openCheckpoints(file, KEY);
+  await graphOn(after, calls).invoke(new Command({ resume: true }), config);
+  after.close();
+  expect(calls).toEqual(['write']);
+});
+
+test('saved runs from before encryption are kept and encrypted', async () => {
+  const file = join(folder, 'checkpoints.db');
+  const config = { configurable: { thread_id: 'run-1' } };
+  const before = openCheckpoints(file);
+  await graphOn(before, []).invoke({ draft: '', kept: null }, config);
+  before.close();
+  const after = openCheckpoints(file, KEY);
+  expect(after.runIds()).toEqual(['run-1']);
+  after.close();
+  expect(readable(file)).toBe(false);
 });

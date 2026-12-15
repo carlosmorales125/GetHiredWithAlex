@@ -55,7 +55,8 @@ export type Appearance = z.infer<typeof appearanceSchema>;
 export const appInfoSchema = z.object({
   version: z.string(),
   /** `error` means settings are kept in memory only. */
-  database: z.enum(['ok', 'error']),
+  database: z.enum(['ok', 'error', 'locked']),
+  encrypted: z.boolean(),
 });
 export type AppInfo = z.infer<typeof appInfoSchema>;
 

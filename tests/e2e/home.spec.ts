@@ -8,7 +8,7 @@ test('shows the version and the state of the database and the worker', async ({ 
   await expect(page).toHaveTitle('Home – Alex');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Alex is set up');
   await expect(page.getByTestId('version')).toHaveText(version);
-  await expect(page.getByText('Working', { exact: true })).toBeVisible();
+  await expect(page.getByText('Working, and encrypted on this computer')).toBeVisible();
   await expect(page.getByText('Running', { exact: true })).toBeVisible();
 
   await page.getByRole('button', { name: 'Test background work' }).click();

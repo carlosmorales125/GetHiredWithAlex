@@ -1,4 +1,12 @@
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import {
+  copyFileSync,
+  existsSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs';
+import Plain from 'better-sqlite3';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -85,5 +93,76 @@ describe('SettingsService', () => {
     const service = new SettingsService(null);
     service.update({ theme: 'light' });
     expect(service.get().theme).toBe('light');
+  });
+});
+
+describe('openDatabase with a key', () => {
+  const KEY = 'ab'.repeat(32);
+  const OTHER = 'cd'.repeat(32);
+  const file = () => join(dir, 'alex.db');
+  const withKey = (key: string | null = KEY) => {
+    const database = openDatabase({ file: file(), migrationsFolder, key });
+    open.push(database);
+    return database;
+  };
+  const save = (database: AlexDatabase) =>
+    new SettingsService(database, {}).update({ ui_language: 'es' });
+  const readsLanguage = (database: AlexDatabase) =>
+    new SettingsService(database, {}).get().ui_language;
+  const unreadable = () => {
+    const plain = new Plain(file());
+    try {
+      return (() => {
+        try {
+          plain.prepare('select count(*) from sqlite_master').get();
+          return false;
+        } catch {
+          return true;
+        }
+      })();
+    } finally {
+      plain.close();
+    }
+  };
+
+  it("can't be read without the key", () => {
+    const database = withKey();
+    save(database);
+    database.close();
+    expect(unreadable()).toBe(true);
+    expect(readFileSync(file()).includes('"es"')).toBe(false);
+    expect(readsLanguage(withKey())).toBe('es');
+  });
+
+  it('encrypts a database that was not encrypted, keeping what it holds', () => {
+    const before = withKey(null);
+    save(before);
+    before.close();
+    const after = withKey();
+    expect(readsLanguage(after)).toBe('es');
+    expect(after.client.pragma('journal_mode', { simple: true })).toBe('wal');
+    after.close();
+    expect(unreadable()).toBe(true);
+    expect(existsSync(`${file()}.before-encryption`)).toBe(false);
+  });
+
+  it('starts again from the copy when Alex stopped while encrypting', () => {
+    const before = withKey(null);
+    save(before);
+    before.client.pragma('journal_mode = DELETE');
+    before.close();
+    copyFileSync(file(), `${file()}.before-encryption`);
+    // Half written.
+    writeFileSync(file(), readFileSync(file()).subarray(0, 1000));
+    expect(readsLanguage(withKey())).toBe('es');
+    expect(existsSync(`${file()}.before-encryption`)).toBe(false);
+  });
+
+  it('refuses another key, and leaves the file as it was', () => {
+    withKey().close();
+    const bytes = readFileSync(file());
+    expect(() => withKey(OTHER)).toThrow();
+    expect(() => withKey(null)).toThrow();
+    expect(readFileSync(file())).toEqual(bytes);
   });
 });

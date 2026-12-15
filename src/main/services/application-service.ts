@@ -41,6 +41,8 @@ interface Options {
   next?: () => void;
   /** Puts the job first in the queue, for something the user started. */
   toFront?: (jobId: string) => void;
+  /** Takes the job out of the queue, so Alex doesn't start it again. */
+  dequeue?: (jobId: string) => void;
   /** The job as it was read or filled in. Null until then. */
   job: (jobId: string) => Job | null;
   /** The base resumes that are ready, the default one first, without contact details. */
@@ -375,7 +377,9 @@ export class ApplicationService {
   }
 
   async remove(id: string): Promise<void> {
-    if (!this.row(id)) return;
+    const row = this.row(id);
+    if (!row) return;
+    this.options.dequeue?.(row.jobId);
     this.options.database?.db.delete(table).where(eq(table.id, id)).run();
     this.options.database?.forgetDeleted();
     this.options.onChange();

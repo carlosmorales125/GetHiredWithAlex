@@ -20,6 +20,11 @@ interface Options {
   jobs: JobService;
   applications: ApplicationService;
   apply: ApplyService;
+  /**
+   * Whether the user read the notice about AI providers for writing documents, or it isn't
+   * needed. Alex never prepares documents on its own before that.
+   */
+  writingNoticeRead?: () => Promise<boolean>;
   /** Work the user waits for, such as importing a resume. It comes before the queue. */
   before?: (() => void)[];
   settings: () => Settings;
@@ -63,6 +68,10 @@ export class QueueService {
   private nexting = false;
   /** Something that starts in the background, such as applying, which first checks the notice. */
   private starting: Promise<unknown> | null = null;
+  /** Failed runs the user asked to try again. */
+  private readonly retry = new Set<string>();
+  /** Jobs whose documents wait until the user reads the notice about AI providers. */
+  private readonly needsNotice = new Set<string>();
 
   constructor(private readonly options: Options) {
     for (const view of options.runs.list()) this.statuses.set(view.id, view.status);
@@ -134,8 +143,40 @@ export class QueueService {
     this.next();
   }
 
+  /**
+   * Moves a job before or after the next one that waits its turn. Jobs that wait for the user, or
+   * that Alex works on, keep their places.
+   */
   move(jobId: string, direction: 'up' | 'down'): void {
-    this.options.jobs.move(jobId, direction);
+    const waiting = this.view().items.filter(
+      ({ state }) => state !== 'needs_you' && state !== 'running',
+    );
+    const at = waiting.findIndex((item) => item.jobId === jobId);
+    const other = waiting[direction === 'up' ? at - 1 : at + 1];
+    if (at !== -1 && other) this.options.jobs.swap(jobId, other.jobId);
+  }
+
+  /** The user stopped a run: its job leaves the queue, so Alex doesn't go on with it by itself. */
+  async stopped(runId: string): Promise<void> {
+    const jobId = this.jobOfRun(runId);
+    if (jobId) this.options.jobs.dequeue(jobId);
+    this.retry.delete(runId);
+    await this.options.runs.cancel(runId);
+  }
+
+  /** The user wants a stopped or failed run to go on: next in line. */
+  goOn(runId: string): void {
+    const jobId = this.jobOfRun(runId);
+    if (!jobId) {
+      void this.options.runs.resume(runId);
+      return;
+    }
+    this.options.jobs.toFront(jobId);
+    this.retry.add(runId);
+    // The user may have fixed what the queue waits for, or wants to see for themselves.
+    this.clearLimit();
+    this.options.onChange();
+    this.next();
   }
 
   /** Takes a job out of the queue. The job and its application stay. */
@@ -151,11 +192,12 @@ export class QueueService {
 
   /** A change of models or servers may fix what made the queue wait for the user. */
   settingsChanged(): void {
-    if (this.limit && this.limit.until === null) {
-      this.clearLimit();
-      this.options.onChange();
-      this.next();
-    }
+    const noticed = this.needsNotice.size > 0;
+    this.needsNotice.clear();
+    if (this.limit && this.limit.until === null) this.clearLimit();
+    else if (!noticed) return;
+    this.options.onChange();
+    this.next();
   }
 
   private startNext(): void {
@@ -205,11 +247,22 @@ export class QueueService {
     if (!application) {
       if (job.batch === 'read') return { state: 'done' };
       if (job.sameAs && !job.duplicateOk) return { state: 'needs_you', waitingFor: 'duplicate' };
+      if (this.needsNotice.has(job.id)) return { state: 'needs_you', waitingFor: 'notice' };
+      const prepare = () => {
+        const created = applications.create(job.id);
+        return created.ok && applications.start(created.id);
+      };
+      const { writingNoticeRead } = this.options;
+      if (!writingNoticeRead) return { state: 'queued', act: prepare };
       return {
         state: 'queued',
-        act: () => {
-          const created = applications.create(job.id);
-          return created.ok && applications.start(created.id);
+        act: async () => {
+          if (await writingNoticeRead()) {
+            prepare();
+          } else {
+            this.needsNotice.add(job.id);
+            this.options.onChange();
+          }
         },
       };
     }
@@ -249,7 +302,7 @@ export class QueueService {
       case 'stopped':
         return { state: 'stopped', act: () => this.resumeRun(view.id) };
       case 'failed':
-        if (isQueueProblem(view.error)) {
+        if (isQueueProblem(view.error) || this.retry.has(view.id)) {
           return { state: 'stopped', act: () => this.resumeRun(view.id) };
         }
         return { state: 'needs_you', waitingFor: 'problem' };
@@ -260,6 +313,7 @@ export class QueueService {
   }
 
   private resumeRun(id: string): boolean {
+    this.retry.delete(id);
     void this.options.runs.resume(id);
     return this.options.runs.busy;
   }
@@ -300,6 +354,14 @@ export class QueueService {
     return this.options.jobs
       .queued()
       .some(({ job }) => job.runId === runId || this.applicationOf(job.id)?.id === runId);
+  }
+
+  /** The job a run reads, or prepares or applies for. */
+  private jobOfRun(runId: string): string | undefined {
+    return (
+      this.options.jobs.list().find((job) => job.runId === runId)?.id ??
+      this.options.applications.list().find(({ id }) => id === runId)?.jobId
+    );
   }
 
   private applicationOf(jobId: string) {

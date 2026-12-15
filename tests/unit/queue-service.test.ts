@@ -143,6 +143,72 @@ describe('the queue', () => {
     expect(stack.jobs.list()).toHaveLength(3);
   });
 
+  it('moves a job past others that wait their turn, never past one that waits for the user', async () => {
+    const [first, second, third] = add();
+    await stack.waitForCommands(1);
+    stack.fail(stack.readRun(first!), 'bad_answer');
+    await stack.waitForCommands(2);
+    await stack.queue.pause();
+    stack.says({ type: 'harness:cancelled', payload: { runId: stack.readRun(second!) } });
+    stack.queue.move(third!, 'up');
+    expect(stack.jobs.queued().map(({ job }) => job.id)).toEqual([first, third, second]);
+    // At the front already, among those that wait their turn.
+    stack.queue.move(third!, 'up');
+    expect(stack.jobs.queued().map(({ job }) => job.id)).toEqual([first, third, second]);
+  });
+
+  it('never goes on by itself with a run the user stopped, and goes on when asked, next in line', async () => {
+    const [first, second] = add(LINKS.slice(0, 2), 'read');
+    await stack.waitForCommands(1);
+    const reading = stack.readRun(first!);
+    await stack.queue.stopped(reading);
+    stack.says({ type: 'harness:cancelled', payload: { runId: reading } });
+    await stack.waitForCommands(2);
+    expect(stack.commands()[1]).toBe(`start ${stack.readRun(second!)}`);
+    expect(stack.queue.view().items.map(({ jobId }) => jobId)).toEqual([second]);
+
+    // Asked to go on while Alex reads the second job: it goes next.
+    stack.queue.goOn(reading);
+    expect(stack.queue.view().items.map(({ jobId }) => jobId)).toEqual([first, second]);
+    stack.finishRead(second!, 'Birch');
+    await stack.waitForCommands(3);
+    expect(stack.commands()[2]).toBe(`resume ${reading}`);
+  });
+
+  it('tries a failed job again when the user asks', async () => {
+    const [first] = add(LINKS.slice(0, 1), 'read');
+    await stack.waitForCommands(1);
+    const reading = stack.readRun(first!);
+    stack.fail(reading, 'bad_answer');
+    await settle();
+    expect(stack.commands()).toHaveLength(1);
+    stack.queue.goOn(reading);
+    await stack.waitForCommands(2);
+    expect(stack.commands()[1]).toBe(`resume ${reading}`);
+  });
+
+  it('tries again when the user asks, even while the queue waits for a problem to be fixed', async () => {
+    const [first] = add(LINKS.slice(0, 1), 'read');
+    await stack.waitForCommands(1);
+    const reading = stack.readRun(first!);
+    stack.fail(reading, 'model_missing');
+    expect(stack.queue.view().limit).toEqual({ reason: 'model_missing', until: null });
+    stack.queue.goOn(reading);
+    await stack.waitForCommands(2);
+    expect(stack.queue.view().limit).toBeNull();
+  });
+
+  it('takes a job out of the queue when its application is deleted', async () => {
+    const [first] = add(LINKS.slice(0, 1));
+    await stack.waitForCommands(1);
+    stack.finishRead(first!, 'Acme');
+    await stack.waitForCommands(2);
+    await stack.applications.remove(stack.applicationOf(first!));
+    await settle();
+    expect(stack.commands()).toHaveLength(2);
+    expect(stack.queue.view().items).toEqual([]);
+  });
+
   it('puts something the user started next in line', async () => {
     stack.settings.queue_paused = true;
     const [first, second] = add(LINKS.slice(0, 2), 'read');
@@ -181,6 +247,21 @@ describe('the queue', () => {
     stack.jobs.allowDuplicate(second!);
     await stack.waitForCommands(3);
     expect(stack.commands()[2]).toBe(`start ${stack.applicationOf(second!)}`);
+  });
+
+  it('prepares nothing before the user read the notice about AI providers', async () => {
+    let read = false;
+    stack.writingNoticeRead = () => Promise.resolve(read);
+    const [first] = add([LINKS[0]!]);
+    await stack.waitForCommands(1);
+    stack.finishRead(first!, 'Acme');
+    await settle();
+    expect(stack.commands()).toHaveLength(1);
+    expect(states()).toEqual(['needs_you notice']);
+    read = true;
+    stack.queue.settingsChanged();
+    await stack.waitForCommands(2);
+    expect(stack.commands()[1]).toBe(`start ${stack.applicationOf(first!)}`);
   });
 
   it('parks a job whose run failed, and goes on with the next', async () => {

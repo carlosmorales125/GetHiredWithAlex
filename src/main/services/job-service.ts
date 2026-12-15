@@ -187,14 +187,13 @@ export class JobService {
     this.change(id, { queuePosition: first - 1, batch: next });
   }
 
-  /** Swaps a job with the one before or after it in the queue. */
-  move(id: string, direction: 'up' | 'down'): void {
-    const queued = this.queued();
-    const at = queued.findIndex(({ job }) => job.id === id);
-    const other = queued[direction === 'up' ? at - 1 : at + 1];
-    if (at === -1 || !other) return;
-    this.write(id, { queuePosition: other.position });
-    this.change(other.job.id, { queuePosition: queued[at]!.position });
+  /** Swaps the places of two jobs in the queue. */
+  swap(one: string, other: string): void {
+    const first = this.row(one)?.queuePosition;
+    const second = this.row(other)?.queuePosition;
+    if (first == null || second == null) return;
+    this.write(one, { queuePosition: second });
+    this.change(other, { queuePosition: first });
   }
 
   /** Nothing is left to do for it, or the user took it out of the queue. */

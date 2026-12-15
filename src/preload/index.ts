@@ -109,7 +109,16 @@ const api = {
     fillInByHand: (id: string) => invoke('jobs:fillInByHand', id),
     openPage: (id: string) => invoke('jobs:openPage', id),
     remove: (id: string) => invoke('jobs:remove', id),
+    allowDuplicate: (id: string) => invoke('jobs:allowDuplicate', id),
     onChanged: subscribe('jobs:changed'),
+  },
+  queue: {
+    get: () => invoke('queue:get'),
+    pause: () => invoke('queue:pause'),
+    resume: () => invoke('queue:resume'),
+    move: (input: IpcInput<'queue:move'>) => invoke('queue:move', input),
+    remove: (id: string) => invoke('queue:remove', id),
+    onChanged: subscribe('queue:changed'),
   },
   resumes: {
     list: () => invoke('resumes:list'),

@@ -3,6 +3,7 @@ import { ApplicationView } from '@/components/applications/application-view';
 import { AddJobs } from '@/components/jobs/add-jobs';
 import { JobEditor } from '@/components/jobs/editor';
 import { JobList } from '@/components/jobs/job-list';
+import { Queue } from '@/components/jobs/queue';
 import { Screen } from '@/components/screen';
 
 export function Jobs(props: {
@@ -18,6 +19,7 @@ export function Jobs(props: {
     <Screen name={t('title')} heading={t('title')} takeFocus={takeFocus}>
       <p className="mt-4 text-lg">{t('lead')}</p>
       <AddJobs />
+      <Queue />
       <JobList />
     </Screen>
   );

@@ -27,6 +27,8 @@ export const WAITING_FOR = [
   'read_problem',
   /** It looks like another job in the list. */
   'duplicate',
+  /** Preparing its documents sends them off this computer, and the user hasn't read about it. */
+  'notice',
   /** Its run stopped with a problem. */
   'problem',
 ] as const;

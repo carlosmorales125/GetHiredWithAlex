@@ -371,8 +371,7 @@ test('goes on from the cover letter after Alex was killed, without tailoring aga
   const { page } = await launch(local());
   await page.getByRole('navigation').getByRole('button', { name: 'Jobs' }).click();
   await page.getByRole('button', { name: 'Open application Family Medicine Physician' }).click();
-  await expect(page.getByText('Alex stopped before this was finished.')).toBeVisible();
-  await page.getByRole('button', { name: 'Continue' }).click();
+  // The queue goes on by itself after a restart.
   await expect(page.getByText('Alex needs you.')).toBeVisible();
   expect(asked('You tailor a person')).toBe(1);
   expect(asked('You write a cover letter')).toBe(2);

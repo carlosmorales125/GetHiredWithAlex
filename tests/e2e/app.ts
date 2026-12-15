@@ -50,6 +50,8 @@ function environment(extra: Record<string, string> = {}): Record<string, string>
     ...Object.fromEntries(inherited),
     ALEX_TEST_HOOKS: '1',
     ALEX_SKIP_ONBOARDING: '1',
+    // Jobs are only read unless a test chooses more, as before the queue.
+    ALEX_QUEUE_BATCH: 'read',
     // Nothing listens here, so a test that forgets its stand-in server can't reach the real one.
     ALEX_OPENROUTER_URL: 'http://127.0.0.1:9',
     ALEX_OLLAMA_URL: 'http://127.0.0.1:9',

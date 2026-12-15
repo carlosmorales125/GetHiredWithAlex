@@ -13,6 +13,7 @@ import {
   usePersonalUpdates,
   useAnswerUpdates,
   useResumeUpdates,
+  useQueueUpdates,
   useRunUpdates,
   useWorkerStatusUpdates,
 } from '@/lib/queries';
@@ -46,6 +47,7 @@ export function App() {
   useOpenRouterUpdates();
   useModelUpdates();
   useRunUpdates();
+  useQueueUpdates();
   useResumeUpdates();
   useLetterUpdates();
   usePersonalUpdates();

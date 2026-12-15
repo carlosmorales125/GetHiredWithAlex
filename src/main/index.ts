@@ -91,6 +91,7 @@ async function start(environment: Environment): Promise<void> {
   const system = new SystemService();
 
   if (environment.skipOnboarding) settings.update({ onboarding: 'done' });
+  if (environment.queueBatch) settings.update({ queue_batch: environment.queueBatch });
 
   const appearance = (): Appearance => ({
     settings: settings.get(),
@@ -133,6 +134,8 @@ async function start(environment: Environment): Promise<void> {
     }),
   });
 
+  // Made once the services it steers are there.
+  let queue: QueueService | undefined;
   const send = <E extends IpcEvent>(event: E, payload: IpcEventPayload<E>) => {
     // Never to all windows: one of them can be showing a job page.
     mainWindow?.webContents.send(event, payload);
@@ -141,7 +144,7 @@ async function start(environment: Environment): Promise<void> {
     // A crashed worker can't release this itself.
     if (status.state !== 'running') system.keepAwake(false);
     if (status.state === 'running')
-      void runs.workerStarted().then(() => queue.next());
+      void runs.workerStarted().then(() => queue?.next());
     else runs.workerStopped();
     send('worker:statusChanged', status);
   });
@@ -187,7 +190,8 @@ async function start(environment: Environment): Promise<void> {
       jobs.runsChanged();
       applications.runsChanged();
       apply.runsChanged();
-      queue.runsChanged();
+      queue?.runsChanged();
+      sendQueue();
     },
     onPage: (runId, page) => jobs.pageRead(runId, page),
   });
@@ -224,13 +228,20 @@ async function start(environment: Environment): Promise<void> {
     database: personalDatabase,
     onChange: () => send('answers:changed', answers.list()),
   });
-  const next = () => queue.next();
+  const next = () => queue?.next();
+  // The queue is made of jobs, applications and runs: it changes with each of them.
+  const sendQueue = () => {
+    if (queue) send('queue:changed', queue.view());
+  };
   const jobs: JobService = new JobService({
     database,
     runs,
     queueMax: () => settings.get().queue_max,
     next,
-    onChange: () => send('jobs:changed', jobs.list()),
+    onChange: () => {
+      send('jobs:changed', jobs.list());
+      sendQueue();
+    },
   });
   const applications: ApplicationService = new ApplicationService({
     database,
@@ -240,6 +251,7 @@ async function start(environment: Environment): Promise<void> {
     letterStyles: () => letters.forApplication(),
     next,
     toFront: (jobId) => jobs.toFront(jobId, 'documents'),
+    dequeue: (jobId) => jobs.dequeue(jobId),
     known: () => knownValues(personal.list()),
     // The interface's language when the posting's isn't known.
     languageFor: (job) =>
@@ -274,7 +286,10 @@ async function start(environment: Environment): Promise<void> {
         },
       );
     },
-    onChange: () => send('applications:changed', applications.list()),
+    onChange: () => {
+      send('applications:changed', applications.list());
+      sendQueue();
+    },
   });
   const apply: ApplyService = new ApplyService({
     database,
@@ -338,21 +353,31 @@ async function start(environment: Environment): Promise<void> {
     next,
     toFront: (jobId) => jobs.toFront(jobId),
     applied: (jobId) => jobs.setBatch(jobId, 'documents'),
-    onChange: () => send('applications:changed', applications.list()),
+    onChange: () => {
+      send('applications:changed', applications.list());
+      sendQueue();
+    },
   });
-  const queue: QueueService = new QueueService({
+  queue = new QueueService({
     runs,
     jobs,
     applications,
     apply,
     before: [() => resumes.startNext(), () => letters.startNext()],
+    writingNoticeRead: async () => {
+      const notice = providerNoticeOf(await models.overview(), settings.get(), [
+        'resume',
+        'cover_letter',
+      ]);
+      return notice.kind !== 'notice' || notice.acknowledged;
+    },
     settings: () => settings.get(),
     saveSettings: (patch) => settings.update(patch),
     setTimer: (ms, run) => {
       const timer = setTimeout(run, ms);
       return () => clearTimeout(timer);
     },
-    onChange: () => {},
+    onChange: () => sendQueue(),
   });
   worker.onHarnessEvent((event) => runs.hear(event));
   const applyAppearance = async () => {
@@ -373,7 +398,10 @@ async function start(environment: Environment): Promise<void> {
       ),
     );
   };
-  /** The settings that pick models and servers. A change may fix what stopped the queue. */
+  /**
+   * The settings that pick models and servers, and the notice about them. A change may fix what
+   * stopped the queue.
+   */
   const modelChoice = (current: Settings) =>
     JSON.stringify([
       current.use_openrouter,
@@ -382,12 +410,13 @@ async function start(environment: Environment): Promise<void> {
       current.model_resume,
       current.model_cover_letter,
       current.model_apply,
+      current.provider_notice,
     ]);
   let lastModelChoice = modelChoice(settings.get());
   settings.onChange((current) => {
     if (modelChoice(current) !== lastModelChoice) {
       lastModelChoice = modelChoice(current);
-      queue.settingsChanged();
+      queue?.settingsChanged();
     }
     void applyAppearance();
     send('settings:changed', appearance());
@@ -415,6 +444,7 @@ async function start(environment: Environment): Promise<void> {
     jobs,
     applications,
     apply,
+    queue,
     onDownloadProgress: (progress) => send('models:downloadProgress', progress),
     appearance,
     focusApp: () => {

@@ -25,7 +25,9 @@
     "local": "Alex sorts the posting with {model}, on your computer.",
     "remote": "Alex sorts the posting with {model}, which is not on your computer. Only the posting is sent, nothing about you.",
     "noModel": "No AI model is set up yet. You can add jobs now and fill in the details yourself, or set up a model first.",
-    "setUp": "Set up a model"
+    "setUp": "Set up a model",
+    "full": "{count, plural, one {The queue holds {max} jobs, so this link wasn't added.} other {The queue holds {max} jobs, so # links weren't added.}} Add them when Alex has finished some.",
+    "fullText": "The queue holds {max} jobs, so this posting wasn't added. Add it when Alex has finished some."
   },
   "problem": {
     "unreachable": "Alex couldn't open this page. Check the link and your internet connection, or paste the text of the posting.",
@@ -105,6 +107,69 @@
       "label": "Questions in the posting",
       "item": "Question {number}",
       "add": "Add a question"
+    }
+  },
+  "batch": {
+    "legend": "When Alex has read the postings",
+    "read": "Stop there",
+    "documents": "Prepare the resume and cover letter",
+    "fill": "Prepare them, then fill the application form"
+  },
+  "queue": {
+    "title": "Queue",
+    "working": "Alex is working on {name}.",
+    "starting": "Alex is about to start the next job.",
+    "idle": "Alex has nothing to do until you add jobs or answer a question.",
+    "paused": "The queue is paused. Alex starts nothing new until you resume it.",
+    "waitUntil": "Alex waits until {until, time, short}, because {reason}. Then it goes on by itself.",
+    "waitForYou": "Alex waits, because {reason}. Fix this in Settings, or resume to try again.",
+    "reason": {
+      "rate_limited": "the AI service asked it to slow down",
+      "service": "the AI service has a problem",
+      "daily_limit": "today's free requests for this model are used up",
+      "no_model": "no AI model is set up",
+      "bad_key": "the OpenRouter key doesn't work",
+      "no_credits": "your OpenRouter credits are used up",
+      "data_policy": "your OpenRouter privacy settings rule out this model",
+      "model_missing": "the chosen model isn't available anymore",
+      "offline": "this computer isn't connected to the internet",
+      "local_offline": "the AI server on this computer doesn't answer"
+    },
+    "pause": "Pause",
+    "resume": "Resume",
+    "needsYou": "Waiting for you ({count, number})",
+    "needsYouNews": "{count, plural, one {# job needs you.} other {# jobs need you.}}",
+    "waiting": {
+      "fit_check": "Check whether this job is a match.",
+      "choose_letter_style": "Choose a style for the cover letter.",
+      "review_documents": "Review the resume and cover letter.",
+      "choose_apply_mode": "Choose how to apply.",
+      "download_browser": "Allow the browser download to fill the form.",
+      "ask_person": "Answer a question on the form.",
+      "review_drafts": "Review the answers Alex drafted.",
+      "takeover": "Take over in the browser: sign in or show you are human.",
+      "budget": "Decide whether Alex goes on: it reached most of the cost limit.",
+      "review_before_submit": "Check the filled form, then submit it yourself.",
+      "await_manual_outcome": "Say whether you sent the application.",
+      "read_problem": "Alex couldn't read the posting.",
+      "duplicate": "This looks like another job in your list.",
+      "notice": "Read where your resume goes before Alex prepares the documents.",
+      "problem": "Alex ran into a problem."
+    },
+    "open": "Open",
+    "allow": "Prepare anyway",
+    "readNotice": "Read and go on",
+    "takeOut": "Take out of the queue",
+    "takenOut": "{name} was taken out of the queue.",
+    "upNext": "Up next",
+    "up": "Move up",
+    "down": "Move down",
+    "movedUp": "{name} moved up.",
+    "movedDown": "{name} moved down.",
+    "state": {
+      "queued": "Waits for its turn.",
+      "stopped": "Stopped. It goes on from where it was when its turn comes.",
+      "answered": "You answered. It goes on next."
     }
   }
 }

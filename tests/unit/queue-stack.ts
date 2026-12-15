@@ -44,6 +44,7 @@ export class QueueStack {
   queue!: QueueService;
   /** Work the user waits for, which comes before the queue. */
   before: { started: number; ready: boolean } = { started: 0, ready: false };
+  writingNoticeRead: () => Promise<boolean> = () => Promise.resolve(true);
 
   constructor() {
     this.database = openDatabase({
@@ -94,6 +95,7 @@ export class QueueStack {
         }),
       next,
       toFront: (jobId) => this.jobs.toFront(jobId, 'documents'),
+      dequeue: (jobId) => this.jobs.dequeue(jobId),
       onChange: () => {},
     });
     this.apply = new ApplyService({
@@ -124,6 +126,7 @@ export class QueueStack {
           }
         },
       ],
+      writingNoticeRead: () => this.writingNoticeRead(),
       settings: () => this.settings,
       saveSettings: (patch) => {
         this.settings = { ...this.settings, ...patch };

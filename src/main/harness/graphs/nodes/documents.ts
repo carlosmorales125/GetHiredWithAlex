@@ -19,7 +19,7 @@ import { hideContacts } from '../../guards/private-details';
 import { assemble, checkTailored, entriesOf, tailoredAnswerSchema } from '../../guards/tailored';
 import { prompts } from '../../prompts';
 import { estimateTokens } from '../../tokens';
-import { knownStyle, styleOf, type LetterStyleState } from './letter-style';
+import { knownStyle, styleForModel, styleOf, type LetterStyleState } from './letter-style';
 import type { GraphContext } from '../context';
 
 /** One first try and up to two to fix what the checks found. */
@@ -175,7 +175,7 @@ export function writeCoverLetter({ modelFor }: GraphContext) {
       job: aboutJob(job!),
       language,
       resume,
-      style: styleOf(state),
+      style: styleForModel(styleOf(state), language),
       ...(letterAttempts > 0 && draftLetter ? { notBackedUp: texts(draftLetter.problems) } : {}),
       ...(forLetter
         ? { wish: forLetter.text, ...(letterFrom ? { previous: letterFrom } : {}) }

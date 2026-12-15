@@ -101,7 +101,11 @@ describe('analyze_letter_styles', () => {
 
   it('adds a letter to a style the user has already', async () => {
     const { runner } = setup([lively]);
-    const known = { ...defaultStyle({ tone: 'lively', length: 'short' }), words: 60 };
+    const known = {
+      ...defaultStyle({ tone: 'lively', length: 'short' }),
+      words: 60,
+      paragraphs: 1,
+    };
     await runner.start({
       runId,
       graph: 'analyze_letter_styles',

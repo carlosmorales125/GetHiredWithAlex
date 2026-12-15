@@ -67,6 +67,33 @@ describe('groupStyles', () => {
     expect(groups.every(({ styleId }) => styleId === null)).toBe(true);
   });
 
+  it('keeps letters apart that a model calls the same tone, when their shape differs', () => {
+    const groups = groupStyles(
+      [
+        { id: 'a', style: style({ tone: 'warm', words: 70, paragraphs: 3 }) },
+        { id: 'b', style: style({ tone: 'warm', words: 50, paragraphs: 1 }) },
+      ],
+      [],
+    );
+    expect(groups.map(({ letterIds }) => letterIds)).toEqual([['a'], ['b']]);
+  });
+
+  it('keeps the greeting and sign-off out of the favorite phrases', () => {
+    const [group] = groupStyles(
+      [
+        {
+          id: 'a',
+          style: style({
+            signOff: 'Yours sincerely,',
+            phrases: ['Yours sincerely', 'I would welcome the chance'],
+          }),
+        },
+      ],
+      [],
+    );
+    expect(group!.style.phrases).toEqual(['I would welcome the chance']);
+  });
+
   it('adds a letter to a style that is known', () => {
     const groups = groupStyles(
       [{ id: 'd', style: style({ tone: 'lively', words: 140 }) }],

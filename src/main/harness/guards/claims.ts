@@ -113,7 +113,8 @@ export function nameRuns(
   let last = 0;
   let previous: string | null = null;
   for (const match of text.matchAll(WORD)) {
-    const word = match[0].replace(/[.-]+$/, '');
+    // "I’ve" and "Hospital’s" are "I" and "Hospital".
+    const word = match[0].replace(/[.-]+$/, '').replace(/['’](?:s|ve|m|ll|d|re)$/i, '');
     const here = { word, start: match.index, end: match.index + word.length };
     const between = text.slice(last, match.index);
     last = match.index + match[0].length;

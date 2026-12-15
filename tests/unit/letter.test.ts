@@ -17,6 +17,13 @@ describe('checkLetter', () => {
     expect(checkLetter(letter(), nurseResume.resume, nurseJob, 'en')).toEqual([]);
   });
 
+  it('finds a stand-in from a past letter left in the text', () => {
+    const made = letter({ greeting: 'Dear [name],' });
+    expect(checkLetter(made, nurseResume.resume, nurseJob, 'en')).toEqual([
+      { kind: 'placeholder', text: '[name]' },
+    ]);
+  });
+
   it('finds a made-up contact person and made-up facts', () => {
     const made = letter({
       greeting: 'Dear Ms. Carter,',

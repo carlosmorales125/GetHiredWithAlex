@@ -20,6 +20,12 @@ const kinds = (text: string, given = sources) =>
   checkClaims(text, given).map(({ kind, text: found }) => `${kind}: ${found}`);
 
 describe('checkClaims', () => {
+  it("doesn't take contractions or possessives for names", () => {
+    expect(
+      kinds('In short, I’ve led nurses, and I’m sure Grady Health System’s night team is a fit.'),
+    ).toEqual([]);
+  });
+
   it('lets through rewording of what the resume says', () => {
     expect(
       kinds(

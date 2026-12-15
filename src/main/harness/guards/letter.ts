@@ -36,6 +36,12 @@ export function checkLetter(
       }
     }
   }
+  // Stand-ins from a redacted past letter stand for nothing in a new one.
+  const all = [letter.greeting, ...letter.paragraphs, letter.closing].join('\n');
+  for (const [standIn] of new Set(all.matchAll(/\[(?:name|contact)\]/g))) {
+    if (!claims.some(({ text }) => text === standIn))
+      claims.push({ kind: 'placeholder', text: standIn });
+  }
   for (const text of letter.paragraphs) {
     for (const passage of copiedPassages(text, samples))
       claims.push({ kind: 'copied', text: passage });

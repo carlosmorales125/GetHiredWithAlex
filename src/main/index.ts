@@ -33,6 +33,7 @@ import { ApplyService } from './services/apply-service';
 import { ApplicationService } from './services/application-service';
 import { ResumeService } from './services/resume-service';
 import type { Settings } from '@shared/settings';
+import { AttentionService } from './services/attention-service';
 import { QueueService } from './services/queue-service';
 import { RunService } from './services/run-service';
 import { AnswerBankService } from './services/answer-bank-service';
@@ -143,7 +144,7 @@ async function start(environment: Environment): Promise<void> {
   };
   worker.onStatus((status) => {
     // A crashed worker can't release this itself.
-    if (status.state !== 'running') system.keepAwake(false);
+    if (status.state !== 'running') attention.stop();
     if (status.state === 'running') void runs.workerStarted().then(() => queue?.next());
     else runs.workerStopped();
     send('worker:statusChanged', status);
@@ -230,8 +231,32 @@ async function start(environment: Environment): Promise<void> {
   });
   const next = () => queue?.next();
   // The queue is made of jobs, applications and runs: it changes with each of them.
+  const attention = new AttentionService({
+    system,
+    focused: () => mainWindow?.isFocused() ?? false,
+    companyOf: (jobId) => jobs.get(jobId)?.company || null,
+    texts: () => {
+      const t = i18n.getFixedT(null, 'notifications');
+      const company = (name: string | null) => ({ company: name ?? 'none' });
+      return {
+        title: t('title'),
+        question: (name) => t('question', company(name)),
+        documents: (name) => t('documents', company(name)),
+        problem: (name) => t('problem', company(name)),
+      };
+    },
+    open: () => {
+      void openWindow().then(() => send('app:open', { screen: 'jobs' }));
+    },
+  });
+  let attentionStarted = false;
   const sendQueue = () => {
-    if (queue) send('queue:changed', queue.view());
+    if (!queue) return;
+    const view = queue.view();
+    send('queue:changed', view);
+    // What already waits when Alex starts was told before.
+    attention.update(view, { quiet: !attentionStarted });
+    attentionStarted = true;
   };
   const jobs: JobService = new JobService({
     database,

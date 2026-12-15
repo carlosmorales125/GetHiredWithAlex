@@ -71,7 +71,7 @@ test('works on one job at a time, and lists the jobs that need the user, oldest 
   launch,
 }) => {
   server.state.answers = [developer, ...CLINICS.flatMap((clinic) => [jobAt(clinic), noFit])];
-  const { page } = await launch(env());
+  const { app, page } = await launch(env());
   await addResume(page);
   for (const clinic of CLINICS) await addPosting(page, clinic);
 
@@ -80,6 +80,10 @@ test('works on one job at a time, and lists the jobs that need the user, oldest 
   });
   await expect(waitingFor(page)).toHaveText(Array(3).fill('Family Medicine Physician'));
   await expect(queue(page).getByText('Check whether this job is a match.')).toHaveCount(3);
+  // The app's icon shows how many jobs wait for the user (no number badge on Windows).
+  if (process.platform !== 'win32') {
+    expect(await app.evaluate(({ app: alex }) => alex.getBadgeCount())).toBe(3);
+  }
   await expect(
     queue(page).getByText('Alex has nothing to do until you add jobs or answer a question.'),
   ).toBeVisible();

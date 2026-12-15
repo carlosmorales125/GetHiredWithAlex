@@ -119,6 +119,7 @@ const api = {
     move: (input: IpcInput<'queue:move'>) => invoke('queue:move', input),
     remove: (id: string) => invoke('queue:remove', id),
     onChanged: subscribe('queue:changed'),
+    onOpen: subscribe('app:open'),
   },
   resumes: {
     list: () => invoke('resumes:list'),

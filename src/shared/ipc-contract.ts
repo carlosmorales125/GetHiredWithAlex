@@ -316,6 +316,8 @@ export const ipcEvents = {
   'jobs:changed': z.array(jobSummarySchema),
   'applications:changed': z.array(applicationSummarySchema),
   'queue:changed': queueViewSchema,
+  /** Main asks the interface to show a screen, as when the user clicks a notification. */
+  'app:open': z.object({ screen: z.enum(['jobs']) }),
   /** `fraction` is null while the size isn't known. */
   'models:downloadProgress': z.object({ model: z.string(), fraction: z.number().nullable() }),
 };

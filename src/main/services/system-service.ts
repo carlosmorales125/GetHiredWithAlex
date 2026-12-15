@@ -40,8 +40,19 @@ export class SystemService {
     return 'saved';
   }
 
-  notify(title: string, body: string): void {
-    if (Notification.isSupported()) new Notification({ title, body }).show();
+  notify(title: string, body: string, onClick?: () => void): void {
+    if (!Notification.isSupported()) return;
+    const notification = new Notification({ title, body });
+    if (onClick) notification.on('click', onClick);
+    notification.show();
+  }
+
+  /**
+   * The number on the app's icon. Windows has no number badge; it would need an overlay image for
+   * each number.
+   */
+  setBadge(count: number): void {
+    if (process.platform !== 'win32') app.setBadgeCount(count);
   }
 
   keepAwake(active: boolean): void {

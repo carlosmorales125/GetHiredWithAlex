@@ -605,6 +605,8 @@ const FIELD_ROLES = new Set([
 export interface Control {
   tag: string;
   type: string | null;
+  /** The text it shows now, when Alex read it right before a click. */
+  text?: string | null;
 }
 
 /** Input types that only hold a value. Buttons, submit and image inputs are not among them. */
@@ -621,6 +623,15 @@ const VALUE_INPUTS = new Set([
   'search',
   'file',
 ]);
+
+/** Buttons and inputs that send their form when clicked. A button without a type is one. */
+export const sendsForm = (control: Control) =>
+  (control.tag === 'button' && (control.type === null || control.type === 'submit')) ||
+  (control.tag === 'input' && (control.type === 'submit' || control.type === 'image'));
+
+/** Elements that do something by themselves when clicked: buttons, inputs and links. */
+const canAct = (control: Control) =>
+  ['button', 'input', 'a', 'area', 'summary'].includes(control.tag);
 
 /** Whether the element really is a form field, not a button dressed up as one. */
 const isField = (control: Control | undefined) =>
@@ -665,6 +676,13 @@ function standsAlone(text: string, list: string[], cover: [number, number][]): b
 
 export type ClickKind = 'submit' | 'go_on' | 'unknown';
 
+/** Whether a name is an apply word in some language, such as "Apply for this job". */
+export function isApplyName(name: string): boolean {
+  const text = compare(name);
+  const cover = lists.goOn.flatMap((phrase) => spans(text, phrase));
+  return standsAlone(text, lists.apply, cover) && !standsAlone(text, lists.send, cover);
+}
+
 /**
  * What clicking an element would do, from its role and name. Words of every language count, since
  * a page in one language often has buttons in another.
@@ -689,6 +707,12 @@ export function clickKind(element: {
   if (standsAlone(text, lists.send, cover)) return 'submit';
   const navigates = element.role === 'link' && /^https?:\/\//i.test(element.href ?? '');
   const isApply = standsAlone(text, lists.apply, cover);
+  if (FIELD_ROLES.has(element.role) && element.control && !isField(element.control)) {
+    // A real button or link with a field's role: its role says nothing about what it does.
+    if (sendsForm(element.control)) return 'submit';
+    if (!canAct(element.control)) return isApply ? 'unknown' : 'go_on';
+    return 'unknown';
+  }
   if (FIELD_ROLES.has(element.role) && !isApply) return 'go_on';
   if (isApply) {
     // A link that opens the form, before anything is filled. A button may apply in one click.

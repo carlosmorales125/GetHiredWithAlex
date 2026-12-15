@@ -198,6 +198,20 @@ describe('the submit blocker', () => {
     }
   });
 
+  it('does not take a real button with a field role for a field, whatever its name', () => {
+    const as = (control: { tag: string; type: string | null }) =>
+      clickKind({ role: 'checkbox', name: 'I agree', href: null, filledOnPage: true, control });
+    expect(as({ tag: 'button', type: 'submit' })).toBe('submit');
+    expect(as({ tag: 'input', type: 'submit' })).toBe('submit');
+    expect(as({ tag: 'input', type: 'image' })).toBe('submit');
+    expect(as({ tag: 'button', type: 'button' })).toBe('unknown');
+    expect(as({ tag: 'input', type: 'button' })).toBe('unknown');
+    expect(as({ tag: 'a', type: null })).toBe('unknown');
+    // Widgets drawn by the page can't send a form by themselves.
+    expect(as({ tag: 'div', type: null })).toBe('go_on');
+    expect(as({ tag: 'span', type: null })).toBe('go_on');
+  });
+
   it('matches whole words only, in any case and with marks', () => {
     expect(button('SUBMIT')).toBe('submit');
     expect(button('Submitted documents')).toBe('unknown');

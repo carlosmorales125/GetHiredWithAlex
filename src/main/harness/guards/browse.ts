@@ -1,6 +1,6 @@
 import type { AgentAction } from '@shared/apply';
 import type { PageButton, PageField } from '../../mcp/snapshot';
-import { clickKind } from './submit';
+import { clickKind, type Control } from './submit';
 
 /** A call to Playwright MCP, with arguments written by Alex's code. */
 export interface McpCall {
@@ -106,6 +106,27 @@ export function isAllowedAddress(url: string, jobUrl: string): boolean {
 /** Keys of OpenRouter, wherever they come from. */
 const KEY_PATTERN = /sk-or-[\w-]{16,}/i;
 
+/**
+ * Choosing a check box or radio button clicks it. A page can dress a send button up as one, so the
+ * submit blocker looks at it too, with what Alex read it really is.
+ */
+function clickBlocked(
+  role: string,
+  name: string,
+  control: Control | undefined,
+  context: BrowseContext,
+): BrowseCheck | null {
+  const kind = clickKind({
+    role,
+    name,
+    href: null,
+    filledOnPage: context.filledOnPage,
+    ...(control ? { control } : {}),
+  });
+  if (kind === 'go_on') return null;
+  return refused(kind === 'submit' ? 'submit' : 'unknown_button');
+}
+
 const refused = (reason: Extract<BrowseCheck, { ok: false }>['reason']): BrowseCheck => ({
   ok: false,
   reason,
@@ -159,6 +180,8 @@ export function checkAction(action: AgentAction, context: BrowseContext): Browse
       if (field.type === 'radio') {
         const choice = field.choices?.find(({ label }) => label === action.option);
         if (!choice) return refused('not_an_option');
+        const blocked = clickBlocked('radio', choice.label, choice.control, context);
+        if (blocked) return blocked;
         return {
           ok: true,
           calls: [
@@ -173,6 +196,8 @@ export function checkAction(action: AgentAction, context: BrowseContext): Browse
         if (action.option !== 'checked' && action.option !== 'unchecked')
           return refused('not_an_option');
         if ((action.option === 'checked') === field.filled) return { ok: true, calls: [] };
+        const blocked = clickBlocked('checkbox', field.label, field.control, context);
+        if (blocked) return blocked;
         return {
           ok: true,
           calls: [{ tool: 'browser_click', args: { element: field.label, target: field.ref } }],

@@ -19,7 +19,7 @@ export interface SnapshotElement {
   options: { label: string; selected: boolean }[];
   /** Not in the page's header, navigation, footer or side bar. */
   inMain: boolean;
-  /** Text boxes and buttons can be other things in disguise: Alex reads what they really are. */
+  /** Text boxes, buttons, check boxes and radio buttons can be other things in disguise: Alex reads what they really are. */
   needsControl: boolean;
 }
 
@@ -41,7 +41,9 @@ export interface PageField {
   kind: 'value' | 'file' | 'password';
   options?: string[];
   /** Each radio button of a group. */
-  choices?: { label: string; ref: string }[];
+  choices?: { label: string; ref: string; control?: Control }[];
+  /** What a check box really is, when Alex read it. */
+  control?: Control;
   filled: boolean;
   required: boolean;
 }
@@ -61,6 +63,7 @@ const PROPERTY = /^(\s*)- \/(\w+): (.*)$/;
 const OUTSIDE = new Set(['banner', 'navigation', 'contentinfo', 'complementary']);
 const GROUPS = new Set(['group', 'radiogroup']);
 const LABELS_OF_FORM = new Set(['heading', 'paragraph', 'listitem']);
+const NEEDS_CONTROL = new Set(['textbox', 'button', 'checkbox', 'radio']);
 
 const unquote = (text: string) =>
   text.startsWith('"') && text.endsWith('"')
@@ -133,7 +136,7 @@ export function readSnapshot(text: string): Snapshot {
                 : null,
             options: [],
             inMain: !outside,
-            needsControl: role === 'textbox' || role === 'button',
+            needsControl: NEEDS_CONTROL.has(role),
           };
     if (element) snapshot.elements.push(element);
     above.push({ indent, role, name, element });
@@ -193,13 +196,20 @@ export function pageFields(
         continue;
       }
       case 'checkbox':
-        fields.push({ ...base, type: 'checkbox', kind: 'value', filled: element.checked });
+        fields.push({
+          ...base,
+          type: 'checkbox',
+          kind: 'value',
+          filled: element.checked,
+          ...(control ? { control } : {}),
+        });
         continue;
       case 'radio': {
         const group = element.group === null ? null : groups.get(element.group);
+        const choice = { label: element.name, ref: element.ref, ...(control ? { control } : {}) };
         if (group) {
           group.options!.push(element.name);
-          group.choices!.push({ label: element.name, ref: element.ref });
+          group.choices!.push(choice);
           group.filled ||= element.checked;
           group.required ||= element.required;
           continue;
@@ -210,7 +220,7 @@ export function pageFields(
           type: 'radio',
           kind: 'value',
           options: [element.name],
-          choices: [{ label: element.name, ref: element.ref }],
+          choices: [choice],
           filled: element.checked,
         };
         if (element.group !== null) groups.set(element.group, field);

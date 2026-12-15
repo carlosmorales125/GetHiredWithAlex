@@ -22,7 +22,13 @@ beforeAll(async () => {
   await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
   url = `http://127.0.0.1:${(server.address() as AddressInfo).port}/`;
 });
-afterAll(() => new Promise((resolve) => server.close(resolve)));
+afterAll(
+  () =>
+    new Promise((resolve) => {
+      server.closeAllConnections();
+      server.close(resolve);
+    }),
+);
 
 /** Browsers started with this profile: their main process only. */
 const browsersUsing = (profile: string) =>
@@ -120,7 +126,7 @@ describe('McpClient', () => {
       expect(second).not.toBe(first);
 
       // The browser of the crashed run is gone too: none is left using the profile.
-      expect(browsersUsing(profile)).toHaveLength(1);
+      await expect.poll(() => browsersUsing(profile), { timeout: 15_000 }).toHaveLength(1);
 
       await client.close();
       await expect.poll(() => alive(second)).toBe(false);

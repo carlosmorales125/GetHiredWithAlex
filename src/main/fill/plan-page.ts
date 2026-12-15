@@ -1,0 +1,253 @@
+import type { AgentAction, FillEntry, FillSetup } from '@shared/apply';
+import type { PersonalItem, SavedAnswer } from '@shared/personal';
+import type { Fill } from '../harness/guards/fill';
+import { clickKind, isApplyName, sendsForm } from '../harness/guards/submit';
+import type { PageButton, PageField } from '../mcp/snapshot';
+import { normalizeQuestion } from '../services/answer-bank-service';
+import { normalizeLabel } from './field-labels';
+import { resolveField, type FormField } from './resolve';
+
+/** The page the agent is on, as Alex's code read it. */
+export interface PageState {
+  url: string;
+  title: string | null;
+  outline: string[];
+  fields: PageField[];
+  buttons: PageButton[];
+}
+
+/** One action of the plan, with what the review shows and what the fill guard checks. */
+export interface Planned {
+  action: AgentAction;
+  label: string;
+  /** The value as the review shows it. Empty for clicks. */
+  shown: string;
+  source: FillEntry['source'];
+  /** For the fill guard. Null for clicks and uploads. */
+  check: Fill | null;
+}
+
+/** An answer the user gave in this application, or a draft they reviewed. Null: skipped. */
+export interface Given {
+  value: string | null;
+  source: 'user' | 'draft';
+}
+
+/** What happens next on this page. `skipped` lists the optional fields Alex has no answer for. */
+export type PagePlan = { skipped: string[] } & (
+  | { next: 'act'; plan: Planned[] }
+  | { next: 'draft'; questions: string[] }
+  | { next: 'review_drafts' }
+  | { next: 'ask'; field: PageField; reason: 'missing' | 'unknown' | 'no_option' | 'did_not_stick' }
+  | { next: 'choose' }
+  | { next: 'review' }
+  | { next: 'takeover'; reason: 'sign_in' | 'captcha' | 'stuck' }
+);
+
+/** The same question, however a form writes it. */
+export const questionKey = (label: string) => normalizeQuestion(label);
+
+/** Labels of upload fields, in the languages Alex speaks. The cover letter is checked first. */
+const COVER_LETTER =
+  /cover ?letter|motivation|carta de presentaci[oó]n|carta de apresenta[cç][aã]o|lettre de motivation|anschreiben|anschreibung|сопроводительн|カバーレター|送付状|求职信|自荐信|cover/iu;
+const RESUME =
+  /r[eé]sum[eé]|\bcv\b|curr[ií]cul|lebenslauf|резюме|履歴書|職務経歴書|简历|सीवी|बायोडाटा|सारांश|জীবনবৃত্তান্ত|سيرة ذاتية|سی وی|riwayat hidup|sơ yếu lý lịch|రెజ్యూమ్/iu;
+
+/** Which of the application's files an upload field asks for. */
+export function fileFor(label: string): 'resume' | 'cover_letter' | null {
+  const text = normalizeLabel(label);
+  if (COVER_LETTER.test(text)) return 'cover_letter';
+  if (RESUME.test(text)) return 'resume';
+  return null;
+}
+
+const CAPTCHA = /captcha|i'?m not a robot|verify (?:that )?you(?:'re| are) (?:a )?human/iu;
+const CHECKED = /^(?:yes|true|checked|on)$/i;
+
+/** The saved answer to a question, for this company before any company. */
+function bankFor(answers: readonly SavedAnswer[], company: string | null) {
+  return (question: string): SavedAnswer | null => {
+    const key = questionKey(question);
+    const same = answers.filter((answer) => questionKey(answer.question) === key);
+    const ours =
+      company === null
+        ? undefined
+        : same.find(
+            (answer) =>
+              answer.company !== null && questionKey(answer.company) === questionKey(company),
+          );
+    return ours ?? same.find((answer) => answer.company === null) ?? null;
+  };
+}
+
+/** The action that puts a value in a field. */
+function actionFor(field: PageField, value: string): AgentAction {
+  if (field.type === 'select' || field.type === 'radio') {
+    return { kind: 'choose', ref: field.ref, option: value };
+  }
+  if (field.type === 'checkbox') {
+    return {
+      kind: 'choose',
+      ref: field.ref,
+      option: CHECKED.test(value) ? 'checked' : 'unchecked',
+    };
+  }
+  return { kind: 'fill', ref: field.ref, value };
+}
+
+const formFieldOf = (field: PageField): FormField => ({
+  label: field.label,
+  type: field.type,
+  ...(field.options ? { options: field.options } : {}),
+});
+
+/**
+ * Plans what to do on a page, in plain code: fill what Your details, saved answers and the user's
+ * answers hold, upload the application's files, draft open questions for review, ask for what
+ * is missing, and go on with the one button that sends a step. The model is only asked when it
+ * isn't clear how to go on. Nothing is guessed (rule 4f).
+ */
+export function planPage(input: {
+  page: PageState;
+  setup: FillSetup;
+  given: Readonly<Record<string, Given>>;
+  drafted: Readonly<Record<string, { text: string; problems: string[] }>>;
+  tries: Readonly<Record<string, number>>;
+  /** `<page url>|<question key>` of each upload done. */
+  uploaded: readonly string[];
+}): PagePlan {
+  const { page, setup, given, drafted, tries, uploaded } = input;
+  const skipped: string[] = [];
+  const words = [page.title ?? '', ...page.outline, ...page.buttons.map(({ name }) => name)];
+  if (words.some((text) => CAPTCHA.test(text)))
+    return { next: 'takeover', reason: 'captcha', skipped };
+  if (page.fields.some(({ kind, filled }) => kind === 'password' && !filled)) {
+    return { next: 'takeover', reason: 'sign_in', skipped };
+  }
+
+  const plan: Planned[] = [];
+  const toDraft: string[] = [];
+  const toReview: string[] = [];
+  let ask: Extract<PagePlan, { next: 'ask' }> | null = null;
+  const profile = {
+    items: setup.items as PersonalItem[],
+    bank: bankFor(setup.answers, setup.company),
+    language: setup.language,
+  };
+
+  for (const field of page.fields) {
+    const key = questionKey(field.label);
+    if (field.kind === 'file') {
+      const file = fileFor(field.label);
+      const done = uploaded.includes(`${page.url}|${key}`);
+      if (file && setup.files[file] && !done) {
+        plan.push({
+          action: { kind: 'upload', ref: field.ref, file },
+          label: field.label,
+          shown: file,
+          source: 'file',
+          check: null,
+        });
+      } else if (!file || !setup.files[file]) {
+        skipped.push(field.label);
+      }
+      continue;
+    }
+    if (field.kind !== 'value' || field.filled) continue;
+
+    const answer = given[key];
+    if ((tries[key] ?? 0) >= 2) {
+      if (answer?.value === null) continue;
+      if (answer) return { next: 'takeover', reason: 'stuck', skipped };
+      ask ??= { next: 'ask', field, reason: 'did_not_stick', skipped };
+      continue;
+    }
+    if (answer) {
+      if (answer.value === null) continue;
+      const source =
+        answer.source === 'draft'
+          ? { kind: 'draft' as const, reviewed: true }
+          : { kind: 'user' as const };
+      plan.push({
+        action: actionFor(field, answer.value),
+        label: field.label,
+        shown: answer.value,
+        source: answer.source,
+        check: { field: formFieldOf(field), value: answer.value, source },
+      });
+      continue;
+    }
+
+    const resolution = resolveField(formFieldOf(field), profile);
+    switch (resolution.kind) {
+      case 'fill':
+        plan.push({
+          action: actionFor(field, resolution.value),
+          label: field.label,
+          shown: resolution.value,
+          source: resolution.source.kind,
+          check: { field: formFieldOf(field), value: resolution.value, source: resolution.source },
+        });
+        break;
+      case 'draft':
+        if (drafted[key]) toReview.push(field.label);
+        else toDraft.push(field.label);
+        break;
+      case 'ask':
+        if (field.required) ask ??= { next: 'ask', field, reason: resolution.reason, skipped };
+        else skipped.push(field.label);
+        break;
+    }
+  }
+
+  if (plan.length > 0) return { next: 'act', plan, skipped };
+  if (toDraft.length > 0) return { next: 'draft', questions: toDraft, skipped };
+  if (toReview.length > 0) return { next: 'review_drafts', skipped };
+  if (ask) return { ...ask, skipped };
+  return { ...goOn(page), skipped };
+}
+
+type LeavePlan = { next: 'act'; plan: Planned[] } | { next: 'review' } | { next: 'choose' };
+
+/** How to leave a page whose fields are all done. */
+function goOn(page: PageState): LeavePlan {
+  const shown = page.buttons.filter(({ inMain }) => inMain);
+  const filledOnPage = page.fields.some(({ filled }) => filled);
+  const kinds = shown.map((button) => ({
+    button,
+    kind: clickKind({
+      role: button.role,
+      name: button.name,
+      href: button.href,
+      filledOnPage,
+      ...(button.control ? { control: button.control } : {}),
+    }),
+  }));
+  const click = (button: PageButton) => ({
+    next: 'act' as const,
+    plan: [
+      {
+        action: { kind: 'click' as const, ref: button.ref },
+        label: button.name,
+        shown: '',
+        source: null,
+        check: null,
+      },
+    ],
+  });
+  // The one button that sends this step of the form, such as "Next".
+  const steps = kinds.filter(
+    ({ button, kind }) =>
+      kind === 'go_on' && button.role === 'button' && button.control && sendsForm(button.control),
+  );
+  if (steps.length === 1) return click(steps[0]!.button);
+  if (steps.length === 0 && kinds.some(({ kind }) => kind === 'submit')) return { next: 'review' };
+  // A posting with one way to the form.
+  if (page.fields.length === 0) {
+    const apply = kinds.filter(
+      ({ button, kind }) => kind === 'go_on' && button.role === 'link' && isApplyName(button.name),
+    );
+    if (apply.length === 1) return click(apply[0]!.button);
+  }
+  return { next: 'choose' };
+}

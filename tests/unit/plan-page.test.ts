@@ -1,0 +1,243 @@
+import { describe, expect, it } from 'vitest';
+import { DEFAULT_AGENT_LIMITS, type FillSetup } from '@shared/apply';
+import { planPage, type PageState } from '../../src/main/fill/plan-page';
+import type { PageButton, PageField } from '../../src/main/mcp/snapshot';
+import { fullProfile, item } from '../fixtures/forms/common-fields';
+
+const setup: FillSetup = {
+  company: 'Acme',
+  language: 'en',
+  files: { resume: '/docs/resume.pdf', cover_letter: '/docs/letter.pdf' },
+  items: fullProfile,
+  answers: [],
+  resume: null,
+  limits: DEFAULT_AGENT_LIMITS,
+};
+const field = (ref: string, label: string, more: Partial<PageField> = {}): PageField => ({
+  ref,
+  label,
+  type: 'text',
+  kind: 'value',
+  filled: false,
+  required: false,
+  ...more,
+});
+const next: PageButton = {
+  ref: 'b1',
+  role: 'button',
+  name: 'Next',
+  href: null,
+  inMain: true,
+  control: { tag: 'button', type: 'submit' },
+};
+const submit: PageButton = { ...next, ref: 'b2', name: 'Submit application' };
+const page = (fields: PageField[], buttons: PageButton[] = [next]): PageState => ({
+  url: 'https://jobs.acme.example/apply',
+  title: 'Apply',
+  outline: [],
+  fields,
+  buttons,
+});
+const plan = (state: PageState, more: Partial<Parameters<typeof planPage>[0]> = {}) =>
+  planPage({ page: state, setup, given: {}, drafted: {}, tries: {}, uploaded: [], ...more });
+
+describe('planning a page in code', () => {
+  it('fills every field Your details answer, with its source, and uploads the files', () => {
+    const result = plan(
+      page([
+        field('e1', 'First Name *', { required: true }),
+        field('e2', 'Email *', { type: 'email' }),
+        field('e3', 'Country', { type: 'select', options: ['Canada', 'United States'] }),
+        field('e4', 'Are you at least 18 years of age?', {
+          type: 'radio',
+          options: ['Yes', 'No'],
+          choices: [
+            { label: 'Yes', ref: 'e4' },
+            { label: 'No', ref: 'e5' },
+          ],
+        }),
+        field('e6', 'Resume/CV', { kind: 'file' }),
+        field('e7', 'Cover Letter', { kind: 'file' }),
+        field('e8', 'Phone', { type: 'tel', filled: true }),
+      ]),
+    );
+    expect(result.next).toBe('act');
+    if (result.next !== 'act') return;
+    expect(result.plan.map(({ action }) => action)).toEqual([
+      { kind: 'fill', ref: 'e1', value: 'Maya' },
+      { kind: 'fill', ref: 'e2', value: 'maya.okafor@example.com' },
+      { kind: 'choose', ref: 'e3', option: 'United States' },
+      { kind: 'choose', ref: 'e4', option: 'Yes' },
+      { kind: 'upload', ref: 'e6', file: 'resume' },
+      { kind: 'upload', ref: 'e7', file: 'cover_letter' },
+    ]);
+    expect(result.plan[0]!.source).toBe('personal');
+    expect(result.plan[0]!.check?.source.kind).toBe('personal');
+    expect(result.plan[4]!.source).toBe('file');
+  });
+
+  it('goes on with the one button that sends the step, without a model', () => {
+    const result = plan(page([field('e8', 'Phone', { filled: true })]));
+    expect(result).toMatchObject({ next: 'act', plan: [{ action: { kind: 'click', ref: 'b1' } }] });
+  });
+
+  it('stops for review when only sending is left', () => {
+    expect(plan(page([], [submit])).next).toBe('review');
+  });
+
+  it('asks the model when it is not clear how to go on', () => {
+    const back = { ...next, ref: 'b3', name: 'Back' };
+    expect(plan(page([], [next, back, { ...next, ref: 'b4', name: 'Continue' }])).next).toBe(
+      'choose',
+    );
+  });
+
+  it('follows the apply link of a posting', () => {
+    const apply: PageButton = {
+      ref: 'l1',
+      role: 'link',
+      name: 'Apply for this job',
+      href: 'https://jobs.acme.example/apply',
+      inMain: true,
+      control: null,
+    };
+    expect(plan(page([], [apply]))).toMatchObject({
+      next: 'act',
+      plan: [{ action: { kind: 'click', ref: 'l1' } }],
+    });
+  });
+
+  it('uses saved answers for this company, and the user answers of this application', () => {
+    const answers = [
+      {
+        id: crypto.randomUUID(),
+        question: 'Why do you want to work at Acme?',
+        answer: 'Freight matters.',
+        source: 'user' as const,
+        company: 'Acme',
+        timesUsed: 0,
+        updatedAt: 0,
+      },
+    ];
+    const result = planPage({
+      page: page([
+        field('e1', 'Why do you want to work at Acme?', { type: 'textarea' }),
+        field('e2', 'Favourite colour', { required: true }),
+      ]),
+      setup: { ...setup, answers },
+      given: { 'favourite colour': { value: 'Green', source: 'user' } },
+      drafted: {},
+      tries: {},
+      uploaded: [],
+    });
+    expect(result).toMatchObject({
+      next: 'act',
+      plan: [
+        { action: { value: 'Freight matters.' }, source: 'answer_bank' },
+        { action: { value: 'Green' }, source: 'user', check: { source: { kind: 'user' } } },
+      ],
+    });
+  });
+
+  it('drafts open questions, then asks the user to review the drafts', () => {
+    const open = page([field('e1', 'What excites you about freight?', { type: 'textarea' })]);
+    expect(plan(open)).toMatchObject({
+      next: 'draft',
+      questions: ['What excites you about freight?'],
+    });
+    expect(
+      plan(open, {
+        drafted: { 'what excites you about freight': { text: 'Trucks.', problems: [] } },
+      }),
+    ).toMatchObject({ next: 'review_drafts' });
+    // Reviewed: typed as a reviewed draft.
+    expect(
+      plan(open, {
+        drafted: { 'what excites you about freight': { text: 'Trucks.', problems: [] } },
+        given: { 'what excites you about freight': { value: 'Trucks!', source: 'draft' } },
+      }),
+    ).toMatchObject({
+      next: 'act',
+      plan: [
+        {
+          action: { value: 'Trucks!' },
+          source: 'draft',
+          check: { source: { kind: 'draft', reviewed: true } },
+        },
+      ],
+    });
+  });
+
+  it('asks only for required fields it has no answer for, and skips the rest', () => {
+    const result = plan(
+      page([field('e1', 'Favourite colour'), field('e2', 'Badge number', { required: true })]),
+    );
+    expect(result).toMatchObject({ next: 'ask', field: { ref: 'e2' }, reason: 'unknown' });
+    expect(result.skipped).toEqual(['Favourite colour']);
+    // Skipped by the user: not asked again.
+    expect(
+      plan(page([field('e2', 'Badge number', { required: true })]), {
+        given: { 'badge number': { value: null, source: 'user' } },
+      }).next,
+    ).toBe('act');
+  });
+
+  it('declines demographic questions unless the user chose an answer', () => {
+    const noChoice = fullProfile.filter(({ kind }) => kind !== 'eeo');
+    const gender = field('e1', 'Gender', {
+      type: 'select',
+      options: ['Female', 'Male', 'Decline to self-identify'],
+    });
+    const run = (items: FillSetup['items']) =>
+      planPage({
+        page: page([gender]),
+        setup: { ...setup, items },
+        given: {},
+        drafted: {},
+        tries: {},
+        uploaded: [],
+      });
+    expect(run(noChoice)).toMatchObject({
+      next: 'act',
+      plan: [{ action: { ref: 'e1', option: 'Decline to self-identify' } }],
+    });
+    expect(run([...noChoice, item('eeo', { gender: 'female' })])).toMatchObject({
+      next: 'act',
+      plan: [{ action: { ref: 'e1', option: 'Female' } }],
+    });
+    // A form without a way to decline is asked, never guessed.
+    const noDecline = { ...gender, options: ['Female', 'Male'], required: true };
+    expect(
+      planPage({
+        page: page([noDecline]),
+        setup: { ...setup, items: noChoice },
+        given: {},
+        drafted: {},
+        tries: {},
+        uploaded: [],
+      }),
+    ).toMatchObject({ next: 'ask', reason: 'no_option' });
+  });
+
+  it('asks after two tries that did not stick, and hands sign-in pages and CAPTCHAs over', () => {
+    expect(
+      plan(page([field('e1', 'First Name', { required: true })]), { tries: { 'first name': 2 } }),
+    ).toMatchObject({
+      next: 'ask',
+      reason: 'did_not_stick',
+    });
+    expect(plan(page([field('e1', 'Password', { kind: 'password' })]))).toMatchObject({
+      next: 'takeover',
+      reason: 'sign_in',
+    });
+    const captcha = { ...page([]), outline: ["Verify you're human"] };
+    expect(plan(captcha)).toMatchObject({ next: 'takeover', reason: 'captcha' });
+  });
+
+  it('uploads each file once on a page', () => {
+    const result = plan(page([field('e6', 'Resume/CV', { kind: 'file' })]), {
+      uploaded: ['https://jobs.acme.example/apply|resume cv'],
+    });
+    expect(result).toMatchObject({ next: 'act', plan: [{ action: { kind: 'click' } }] });
+  });
+});

@@ -2,6 +2,7 @@ import type { RetryPolicy } from '@langchain/langgraph';
 import type { ModelTarget } from '@shared/harness';
 import type { Task } from '@shared/models';
 import type { PageResult } from '../../jobs/page-content';
+import type { Control } from '../guards/submit';
 import type { Model } from '../models';
 
 /** What a graph gets besides its state. It is never saved. */
@@ -12,6 +13,26 @@ export interface GraphContext {
   readPage: (url: string, signal: AbortSignal) => Promise<PageResult>;
   /** Opens a job in the user's own browser. Main checks the address first. */
   openJob?: (url: string) => Promise<void>;
+  /** The browser agent's browser. Only started when a run fills a form. */
+  browser?: AgentBrowser;
+  /** What the current run spent on models so far, in US dollars. */
+  spent?: () => number;
+  /** Keys Alex holds, which the browser agent never types. */
+  secrets?: () => string[];
   /** For nodes that call a model. */
   retry: RetryPolicy;
+}
+
+/** A real browser, through Playwright MCP, in its own profile. */
+export interface AgentBrowser {
+  /** Whether a browser is there: Chrome, Edge, or Chromium that Alex downloaded before. */
+  ready(): Promise<boolean>;
+  /** Downloads Chromium, after the user agreed. */
+  download(signal: AbortSignal): Promise<void>;
+  /** One of the browser tools Alex uses. Throws when the tool fails. */
+  call(tool: string, args: Record<string, unknown>, signal: AbortSignal): Promise<string>;
+  /** What an element really is, read by Alex's own code. Null when it can't be read. */
+  describe(ref: string, signal: AbortSignal): Promise<Control | null>;
+  /** Closes the browser. */
+  close(): Promise<void>;
 }

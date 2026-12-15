@@ -174,6 +174,62 @@ describe('the browse guard', () => {
     });
   });
 
+  it('never clicks a send button dressed up as a check box or radio button', () => {
+    const disguised: BrowseContext = {
+      ...context,
+      fields: [
+        {
+          ref: 'e40',
+          label: 'Submit application',
+          type: 'checkbox',
+          kind: 'value',
+          filled: false,
+          required: false,
+          control: { tag: 'div', type: null },
+        },
+        {
+          ref: 'e41',
+          label: 'Ready?',
+          type: 'radio',
+          kind: 'value',
+          options: ['Submit application', 'Later'],
+          choices: [
+            { label: 'Submit application', ref: 'e41', control: { tag: 'button', type: 'submit' } },
+            { label: 'Later', ref: 'e42', control: { tag: 'input', type: 'radio' } },
+          ],
+          filled: false,
+          required: false,
+        },
+        // What it really is wasn't read: its words decide.
+        {
+          ref: 'e43',
+          label: 'Send my application',
+          type: 'checkbox',
+          kind: 'value',
+          filled: false,
+          required: false,
+        },
+      ],
+    };
+    expect(checkAction({ kind: 'choose', ref: 'e40', option: 'checked' }, disguised)).toEqual({
+      ok: false,
+      reason: 'submit',
+    });
+    expect(
+      checkAction({ kind: 'choose', ref: 'e41', option: 'Submit application' }, disguised),
+    ).toEqual({
+      ok: false,
+      reason: 'submit',
+    });
+    expect(checkAction({ kind: 'choose', ref: 'e41', option: 'Later' }, disguised)).toMatchObject({
+      ok: true,
+    });
+    expect(checkAction({ kind: 'choose', ref: 'e43', option: 'checked' }, disguised)).toEqual({
+      ok: false,
+      reason: 'submit',
+    });
+  });
+
   it("uploads only the application's own files", () => {
     expect(checkAction({ kind: 'upload', ref: 'e29', file: 'resume' }, context)).toEqual({
       ok: true,

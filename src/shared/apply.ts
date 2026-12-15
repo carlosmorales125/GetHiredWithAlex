@@ -1,29 +1,139 @@
 import { z } from 'zod';
+import { resumeForRunSchema } from './application';
+import { LANGUAGE_CODES } from './languages';
+import { personalItemSchema, savedAnswerSchema } from './personal';
 
 /** How the user wants to apply: Alex asks, Alex fills the form, or the user does it. */
 export const APPLY_MODES = ['ask', 'agent', 'myself'] as const;
+
+/** The limits of one run of the browser agent. */
+export const agentLimitsSchema = z.strictObject({
+  maxSteps: z.number().int().min(1).max(500),
+  maxMinutes: z.number().min(1).max(240),
+  /** In US dollars. 0: no limit. */
+  maxCost: z.number().min(0).max(100),
+});
+export type AgentLimits = z.infer<typeof agentLimitsSchema>;
+export const DEFAULT_AGENT_LIMITS: AgentLimits = { maxSteps: 80, maxMinutes: 20, maxCost: 0.5 };
+
+/** What the browser agent needs, from this application and Your details only (rule 4h). */
+export const fillSetupSchema = z.strictObject({
+  company: z.string().nullable(),
+  language: z.enum(LANGUAGE_CODES),
+  /** The application's exported files. */
+  files: z.strictObject({ resume: z.string().nullable(), cover_letter: z.string().nullable() }),
+  items: z.array(personalItemSchema).max(500),
+  answers: z.array(savedAnswerSchema).max(1_000),
+  /** For drafts of open questions. */
+  resume: resumeForRunSchema.nullable(),
+  limits: agentLimitsSchema,
+});
+export type FillSetup = z.infer<typeof fillSetupSchema>;
 
 export const applyInputSchema = z.strictObject({
   /** The job's page. Null for a job pasted as text. */
   url: z.url().nullable(),
   /** `ask` asks first. `myself` when the browser agent is turned off. */
   mode: z.enum(APPLY_MODES),
+  /** Null when the browser agent can't fill this application. */
+  fill: fillSetupSchema.nullable().default(null),
 });
-export type ApplyInput = z.infer<typeof applyInputSchema>;
+export type ApplyInput = z.input<typeof applyInputSchema>;
+
+/** Where a value in the form came from, as the review shows it. */
+export const FILL_SOURCES = [
+  'personal',
+  'answer_bank',
+  'calculation',
+  'user',
+  'draft',
+  'file',
+] as const;
+export const fillEntrySchema = z.object({
+  label: z.string(),
+  value: z.string(),
+  source: z.enum(FILL_SOURCES).nullable(),
+  /** `blocked`: the guard refused it. `failed`: the page didn't take it. */
+  status: z.enum(['filled', 'skipped', 'blocked', 'failed']),
+});
+export type FillEntry = z.infer<typeof fillEntrySchema>;
+
+export const fieldQuestionSchema = z.object({
+  label: z.string(),
+  type: z.string(),
+  options: z.array(z.string()).optional(),
+});
+
+export const TAKEOVER_REASONS = [
+  'sign_in',
+  'captcha',
+  'unknown_button',
+  'domain',
+  'stuck',
+  'browser_failed',
+] as const;
+export type TakeoverReason = (typeof TAKEOVER_REASONS)[number];
+
+export const REVIEW_REASONS = ['final', 'finished', 'budget', 'stopped'] as const;
 
 export const applyQuestionSchema = z.discriminatedUnion('kind', [
   /** "Fill it for me" or "I'll apply myself". */
   z.object({ kind: z.literal('choose_apply_mode'), agent: z.boolean() }),
   /** The job is open in the user's browser. Can stay open for days. */
   z.object({ kind: z.literal('await_manual_outcome'), url: z.url().nullable() }),
+  /** Neither Chrome nor Edge is installed: may Alex download Chromium? */
+  z.object({ kind: z.literal('download_browser') }),
+  /** A field Alex has no answer for. */
+  z.object({
+    kind: z.literal('ask_person'),
+    field: fieldQuestionSchema,
+    reason: z.enum(['missing', 'unknown', 'no_option', 'blocked', 'did_not_stick']),
+  }),
+  /** Answers Alex wrote for open questions, typed only after the user reviewed them. */
+  z.object({
+    kind: z.literal('review_drafts'),
+    drafts: z.array(
+      z.object({ label: z.string(), text: z.string(), problems: z.array(z.string()) }),
+    ),
+  }),
+  /** Something only the user can do in the browser, such as signing in. */
+  z.object({
+    kind: z.literal('takeover'),
+    reason: z.enum(TAKEOVER_REASONS),
+    url: z.string().nullable(),
+  }),
+  /** 80% of the cost limit is spent. */
+  z.object({ kind: z.literal('budget'), spent: z.number(), limit: z.number() }),
+  /** Alex stopped before sending. The user checks everything and submits in the browser. */
+  z.object({
+    kind: z.literal('review_before_submit'),
+    reason: z.enum(REVIEW_REASONS),
+    fills: z.array(fillEntrySchema),
+  }),
 ]);
 export type ApplyQuestion = z.infer<typeof applyQuestionSchema>;
 
 export const applyAnswerSchema = z.discriminatedUnion('action', [
   z.strictObject({ action: z.literal('myself') }),
   z.strictObject({ action: z.literal('agent') }),
+  z.strictObject({ action: z.literal('download') }),
   z.strictObject({ action: z.literal('submitted') }),
   z.strictObject({ action: z.literal('not_now') }),
+  z.strictObject({ action: z.literal('continue') }),
+  z.strictObject({ action: z.literal('stop') }),
+  z.strictObject({ action: z.literal('skip') }),
+  z.strictObject({
+    action: z.literal('answer'),
+    value: z.string().max(10_000),
+    /** Where main keeps it for next time, if anywhere. The graph uses it for this application. */
+    save: z.enum(['details', 'answers']).nullable(),
+  }),
+  z.strictObject({
+    action: z.literal('drafts'),
+    answers: z.array(
+      z.strictObject({ label: z.string(), text: z.string().max(10_000).nullable() }),
+    ),
+  }),
 ]);
 export type ApplyAnswer = z.infer<typeof applyAnswerSchema>;
 
@@ -33,6 +143,7 @@ export type ApplyOutcome = (typeof APPLY_OUTCOMES)[number];
 export const applyResultSchema = z.object({
   mode: z.enum(['agent', 'myself']),
   outcome: z.enum(APPLY_OUTCOMES),
+  fills: z.array(fillEntrySchema).default([]),
 });
 
 /** An element of the page, as Playwright MCP's snapshot names it: never a selector. */

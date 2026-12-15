@@ -97,7 +97,15 @@ describe('McpClient', () => {
       const client = new McpClient({
         command: process.execPath,
         cliPath: mcpCliPath(),
-        args: ['--browser', 'chrome', '--headless', '--user-data-dir', profile],
+        args: [
+          '--browser',
+          'chrome',
+          '--headless',
+          '--user-data-dir',
+          profile,
+          '--output-dir',
+          profile,
+        ],
       });
       await client.call('browser_navigate', { url });
       const snapshot = await client.call('browser_snapshot', {});

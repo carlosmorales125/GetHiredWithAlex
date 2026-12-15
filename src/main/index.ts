@@ -304,8 +304,12 @@ async function start(environment: Environment): Promise<void> {
         },
       };
     },
-    forgetSignIns: () =>
-      rm(join(app.getPath('userData'), 'browser-profile'), { recursive: true, force: true }),
+    forgetSignIns: async () => {
+      // A stopped run leaves the browser open for the user. It must close first, or it writes
+      // the sign-ins back.
+      await worker.call('agent:closeBrowser', undefined, { timeoutMs: 15_000 });
+      await rm(join(app.getPath('userData'), 'browser-profile'), { recursive: true, force: true });
+    },
     keep: (where, question, answer) => {
       // Demographic answers, pay and work permits are kept only in their own part of Your details.
       if (!mayKeep(question)) return false;

@@ -55,6 +55,8 @@ export const workerMethods = {
     ]),
   },
   ping: { input: z.void(), output: z.object({ pid: z.number() }) },
+  /** Closes the browser agent's browser, if it is open, so its profile can be deleted. */
+  'agent:closeBrowser': { input: z.void(), output: z.void() },
   'secrets:set': { input: secretsSchema, output: z.void() },
   shutdown: { input: z.void(), output: z.void() },
   /** Blocks the worker's thread. Works only when test hooks are on. */

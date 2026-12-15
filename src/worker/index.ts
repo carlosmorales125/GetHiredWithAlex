@@ -93,6 +93,7 @@ function serve(endpoint: Endpoint): void {
         }
       },
       ping: () => ({ pid: process.pid }),
+      'agent:closeBrowser': () => agentBrowser.close(),
       'secrets:set': (next) => {
         memory.secrets = next;
         if (!harness) {

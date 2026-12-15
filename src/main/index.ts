@@ -16,6 +16,7 @@ import { callbackPage } from './services/callback-page';
 import { createCapabilityStore } from './services/capability-store';
 import { electronVault } from './services/electron-vault';
 import { exportPdf } from './services/export-service';
+import { documentFontCss } from './templates/font-files';
 import { JobService } from './services/job-service';
 import { LocalModels } from './services/local-models';
 import { ModelCatalog } from './services/model-catalog';
@@ -260,7 +261,7 @@ async function start(environment: Environment): Promise<void> {
   });
 
   if (environment.testHooks) {
-    Object.assign(globalThis, { alexTest: { worker, hostServices } });
+    Object.assign(globalThis, { alexTest: { worker, hostServices, documentFontCss } });
   }
   await openWindow();
 }

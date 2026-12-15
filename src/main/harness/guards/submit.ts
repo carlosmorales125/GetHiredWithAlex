@@ -583,7 +583,7 @@ export const SUBMIT_WORDS: Record<LanguageCode, Words> = {
   },
 };
 
-/** Roles that only change a field. Clicking one never sends a form. */
+/** Roles of fields. A field that names nothing to send is used freely. */
 const FIELD_ROLES = new Set([
   'checkbox',
   'radio',
@@ -600,6 +600,34 @@ const FIELD_ROLES = new Set([
   'menuitemradio',
   'treeitem',
 ]);
+
+/** What an element really is in the page, as Alex's own code read it. */
+export interface Control {
+  tag: string;
+  type: string | null;
+}
+
+/** Input types that only hold a value. Buttons, submit and image inputs are not among them. */
+const VALUE_INPUTS = new Set([
+  'checkbox',
+  'radio',
+  'text',
+  'email',
+  'tel',
+  'url',
+  'number',
+  'date',
+  'month',
+  'search',
+  'file',
+]);
+
+/** Whether the element really is a form field, not a button dressed up as one. */
+const isField = (control: Control | undefined) =>
+  control !== undefined &&
+  (control.tag === 'select' ||
+    control.tag === 'textarea' ||
+    (control.tag === 'input' && VALUE_INPUTS.has(control.type ?? '')));
 
 /** Arabic letters written in more than one way, as one. */
 const compare = (text: string) => normalizeLabel(text).replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي');
@@ -650,13 +678,19 @@ export function clickKind(element: {
   href: string | null;
   /** Whether Alex filled any field on this page. */
   filledOnPage: boolean;
+  /** What the element really is, when Alex read it. */
+  control?: Control;
 }): ClickKind {
-  if (FIELD_ROLES.has(element.role)) return 'go_on';
+  // A real field never sends the form, whatever its label says.
+  if (FIELD_ROLES.has(element.role) && isField(element.control)) return 'go_on';
   const text = compare(element.name);
   const cover = lists.goOn.flatMap((phrase) => spans(text, phrase));
+  // Words are checked for every role: a page can give its send button any role it likes.
   if (standsAlone(text, lists.send, cover)) return 'submit';
   const navigates = element.role === 'link' && /^https?:\/\//i.test(element.href ?? '');
-  if (standsAlone(text, lists.apply, cover)) {
+  const isApply = standsAlone(text, lists.apply, cover);
+  if (FIELD_ROLES.has(element.role) && !isApply) return 'go_on';
+  if (isApply) {
     // A link that opens the form, before anything is filled. A button may apply in one click.
     if (navigates && !element.filledOnPage) return 'go_on';
     return element.filledOnPage ? 'submit' : 'unknown';

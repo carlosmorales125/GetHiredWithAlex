@@ -152,12 +152,49 @@ describe('the submit blocker', () => {
     ).toBe('unknown');
   });
 
-  it('follows plain links and uses fields freely', () => {
+  it('follows plain links and uses real form fields freely', () => {
     expect(link('Privacy policy', true)).toBe('go_on');
-    for (const role of ['checkbox', 'radio', 'combobox', 'option', 'tab', 'textbox']) {
+    const controls = [
+      { tag: 'input', type: 'checkbox' },
+      { tag: 'input', type: 'radio' },
+      { tag: 'select', type: 'select-one' },
+      { tag: 'textarea', type: 'textarea' },
+      { tag: 'input', type: 'text' },
+    ];
+    for (const control of controls) {
       expect(
-        clickKind({ role, name: 'Submit updates by email', href: null, filledOnPage: true }),
+        clickKind({
+          role: 'checkbox',
+          name: 'Submit updates by email',
+          href: null,
+          filledOnPage: true,
+          control,
+        }),
+        control.type,
       ).toBe('go_on');
+    }
+    // A field that names nothing to send needs no check of what it really is.
+    expect(clickKind({ role: 'radio', name: 'Yes', href: null, filledOnPage: true })).toBe('go_on');
+  });
+
+  it('is not fooled by a send button dressed up as a field', () => {
+    for (const role of ['checkbox', 'radio', 'option', 'tab', 'switch']) {
+      // What the element really is isn't known, or it is a button.
+      expect(
+        clickKind({ role, name: 'Submit application', href: null, filledOnPage: true }),
+        role,
+      ).toBe('submit');
+      for (const control of [
+        { tag: 'div', type: null },
+        { tag: 'button', type: 'submit' },
+        { tag: 'input', type: 'submit' },
+        { tag: 'input', type: 'image' },
+      ]) {
+        expect(
+          clickKind({ role, name: 'Submit application', href: null, filledOnPage: true, control }),
+          `${role} ${control.tag}`,
+        ).toBe('submit');
+      }
     }
   });
 

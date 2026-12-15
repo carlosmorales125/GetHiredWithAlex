@@ -11,6 +11,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { openDatabase, type AlexDatabase } from '../../src/main/db';
+import { looksEncrypted } from '../../src/main/db/encryption';
 import { SettingsService } from '../../src/main/services/settings-service';
 import { DEFAULT_SETTINGS } from '@shared/settings';
 
@@ -164,5 +165,19 @@ describe('openDatabase with a key', () => {
     expect(() => withKey(OTHER)).toThrow();
     expect(() => withKey(null)).toThrow();
     expect(readFileSync(file())).toEqual(bytes);
+  });
+});
+
+describe('looksEncrypted', () => {
+  it('tells files only a key can open from plain, empty or missing ones', () => {
+    const file = join(dir, 'x.db');
+    expect(looksEncrypted(file)).toBe(false);
+    writeFileSync(file, '');
+    expect(looksEncrypted(file)).toBe(false);
+    openDatabase({ file, migrationsFolder }).close();
+    expect(looksEncrypted(file)).toBe(false);
+    rmSync(file);
+    openDatabase({ file, migrationsFolder, key: 'ab'.repeat(32) }).close();
+    expect(looksEncrypted(file)).toBe(true);
   });
 });

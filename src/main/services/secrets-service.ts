@@ -27,7 +27,12 @@ type SecretName = keyof Contents;
  * The key of Alex's databases. `none` where the system can't protect a key, so the data isn't
  * encrypted; `locked` when the saved secrets can't be read now, so the data can't be opened.
  */
-export type DatabaseKey = { state: 'key'; key: string } | { state: 'none' } | { state: 'locked' };
+export type DatabaseKey =
+  | { state: 'key'; key: string }
+  | { state: 'none' }
+  | { state: 'locked' }
+  /** There is data that looks encrypted, but no key: it can't be opened, and stays as it is. */
+  | { state: 'missing' };
 
 /**
  * The only place secrets are kept. They are encrypted on disk, and never logged or sent to the
@@ -66,11 +71,15 @@ export class SecretsService {
     return this.current.localServerKey ?? null;
   }
 
-  /** Made the first time, and only where the system protects it well. */
-  async databaseKey(): Promise<DatabaseKey> {
+  /**
+   * Made the first time, and only where the system protects it well. `canMake` is false while
+   * data that an earlier key encrypted is still there: a new key would not open it.
+   */
+  async databaseKey({ canMake = true }: { canMake?: boolean } = {}): Promise<DatabaseKey> {
     if (this.locked) return { state: 'locked' };
     const known = this.current.databaseKey;
     if (known) return { state: 'key', key: known };
+    if (!canMake) return { state: 'missing' };
     if (this.protection !== 'strong') return { state: 'none' };
     await this.set('databaseKey', randomBytes(32).toString('hex'), true);
     const made = this.current.databaseKey;
@@ -129,8 +138,14 @@ export class SecretsService {
   }
 
   private async load(): Promise<void> {
-    const data = await readFile(this.file).catch(() => null);
-    if (!data) return;
+    let data: Buffer;
+    try {
+      data = await readFile(this.file);
+    } catch (error) {
+      // Only a file that isn't there means there are no secrets yet.
+      if ((error as { code?: string }).code !== 'ENOENT') this.locked = true;
+      return;
+    }
     try {
       const { text, outdated } = await this.vault.decrypt(data);
       this.stored = contentsSchema.parse(JSON.parse(text));

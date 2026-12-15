@@ -109,3 +109,13 @@ test('saved runs from before encryption are kept and encrypted', async () => {
   after.close();
   expect(readable(file)).toBe(false);
 });
+
+test('sets aside saved runs it cannot open with the key, instead of deleting them', () => {
+  const file = join(folder, 'checkpoints.db');
+  openCheckpoints(file, KEY).close();
+  const bytes = readFileSync(file);
+  const other = openCheckpoints(file, 'aa'.repeat(32));
+  expect(other.runIds()).toEqual([]);
+  other.close();
+  expect(readFileSync(`${file}.unreadable`)).toEqual(bytes);
+});

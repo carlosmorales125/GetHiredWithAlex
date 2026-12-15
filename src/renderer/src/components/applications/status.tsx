@@ -1,11 +1,20 @@
 import { CircleCheck, Hourglass, MessageCircleQuestion } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import type { ApplicationSummary } from '@shared/application';
+import { applyQuestionSchema } from '@shared/apply';
 import type { RunView } from '@shared/harness';
 import { ProblemText } from '@/components/settings/fields';
 
 /** Where an application is, from its own status and that of its run. */
 export function stateOf(application: ApplicationSummary, run: RunView | undefined) {
+  if (application.status === 'applying') {
+    if (run?.status === 'failed' || run?.status === 'stopped') return run.status;
+    const question = applyQuestionSchema.safeParse(run?.question);
+    if (run?.status === 'question' && question.success) {
+      return question.data.kind === 'await_manual_outcome' ? 'applying_yourself' : 'question';
+    }
+    return 'applying';
+  }
   if (application.status !== 'working') return application.status;
   if (run?.status === 'question') return application.answered ? 'answered' : 'question';
   if (run?.status === 'failed' || run?.status === 'stopped') return run.status;
@@ -29,13 +38,17 @@ export function ApplicationStatus(props: {
     return <ProblemText>{t(`status.${state}`)}</ProblemText>;
   }
   const Icon =
-    state === 'documents_ready'
+    state === 'documents_ready' || state === 'submitted'
       ? CircleCheck
       : state === 'question'
         ? MessageCircleQuestion
         : Hourglass;
   const tone =
-    state === 'documents_ready' ? 'text-success' : state === 'question' ? 'text-primary' : '';
+    state === 'documents_ready' || state === 'submitted'
+      ? 'text-success'
+      : state === 'question'
+        ? 'text-primary'
+        : '';
   return (
     <p className="flex items-start gap-2">
       <Icon aria-hidden className={`mt-1 size-4 shrink-0 ${tone || 'text-muted-foreground'}`} />

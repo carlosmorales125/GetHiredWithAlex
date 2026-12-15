@@ -17,7 +17,10 @@
     "stopped": "Alex stopped before this was finished.",
     "not_a_match": "You decided this job isn't a match.",
     "documents_ready": "Your resume and cover letter are ready.",
-    "answered": "Your answer is saved. Alex goes on when it's free."
+    "answered": "Your answer is saved. Alex goes on when it's free.",
+    "applying": "Alex is getting the application ready.",
+    "applying_yourself": "Apply in your browser, then tell Alex when you've sent it.",
+    "submitted": "You sent this application."
   },
   "step": {
     "start": "Getting started.",
@@ -183,5 +186,25 @@
     "legend": "Style",
     "default": "{name} (used by default)",
     "button": "Write the letter"
+  },
+  "apply": {
+    "title": "Apply",
+    "never": "Alex never sends an application. You check it and click Submit yourself.",
+    "start": "Apply for this job",
+    "busy": "Alex is busy with something else. Try again when it's done.",
+    "choose": "How do you want to apply?",
+    "agent": "Fill it for me",
+    "myself": "I'll apply myself",
+    "cancel": "Cancel",
+    "opened": "The job is open in your browser. Apply there with the files above, then come back and tell Alex.",
+    "noLink": "Apply on the job's own site with the files above, then come back and tell Alex.",
+    "openAgain": "Open the job again",
+    "sent": "I sent it",
+    "notNow": "Not now",
+    "submitted": "You sent this application on {date}.",
+    "news": {
+      "sent": "Marked as sent.",
+      "notNow": "You can apply later."
+    }
   }
 }

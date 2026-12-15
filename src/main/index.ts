@@ -28,6 +28,7 @@ import { ModelCatalog } from './services/model-catalog';
 import { ModelService } from './services/model-service';
 import { OpenRouterService } from './services/openrouter-service';
 import { PageReader } from './jobs/page-reader';
+import { ApplyService } from './services/apply-service';
 import { ApplicationService } from './services/application-service';
 import { ResumeService } from './services/resume-service';
 import { RunService } from './services/run-service';
@@ -185,6 +186,7 @@ async function start(environment: Environment): Promise<void> {
       letters.runsChanged();
       jobs.runsChanged();
       applications.runsChanged();
+      apply.runsChanged();
     },
     onPage: (runId, page) => jobs.pageRead(runId, page),
   });
@@ -268,6 +270,13 @@ async function start(environment: Environment): Promise<void> {
     },
     onChange: () => send('applications:changed', applications.list()),
   });
+  const apply: ApplyService = new ApplyService({
+    database,
+    runs,
+    browserAgent: () => settings.get().browser_agent,
+    openJob: (url) => system.openExternal(url),
+    onChange: () => send('applications:changed', applications.list()),
+  });
   worker.onHarnessEvent((event) => runs.hear(event));
   const applyAppearance = async () => {
     const { settings: current, language } = appearance();
@@ -313,6 +322,7 @@ async function start(environment: Environment): Promise<void> {
     answers,
     jobs,
     applications,
+    apply,
     onDownloadProgress: (progress) => send('models:downloadProgress', progress),
     appearance,
     focusApp: () => {

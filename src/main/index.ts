@@ -20,6 +20,7 @@ import { exportPdf } from './services/export-service';
 import { documentFontCss } from './templates/font-files';
 import { exportDocuments } from './documents/export';
 import { pageSizeFor } from './documents/page-size';
+import { LetterService } from './services/letter-service';
 import { JobService } from './services/job-service';
 import { LocalModels } from './services/local-models';
 import { ModelCatalog } from './services/model-catalog';
@@ -115,6 +116,7 @@ async function start(environment: Environment): Promise<void> {
     if (status.state === 'running')
       void runs.workerStarted().then(() => {
         resumes.startNext();
+        letters.startNext();
         jobs.startNext();
         applications.startNext();
       });
@@ -159,6 +161,7 @@ async function start(environment: Environment): Promise<void> {
     onChange: () => {
       send('harness:changed', runs.list());
       resumes.runsChanged();
+      letters.runsChanged();
       jobs.runsChanged();
       applications.runsChanged();
     },
@@ -170,6 +173,21 @@ async function start(environment: Environment): Promise<void> {
     runs,
     read: (file) => worker.call('documents:read', file, { timeoutMs: 60_000 }),
     onChange: () => send('resumes:changed', resumes.list()),
+  });
+  const letters: LetterService = new LetterService({
+    database,
+    folder: environment.documentsFolder,
+    runs,
+    read: async (file) => {
+      const reply = await worker.call(
+        'documents:read',
+        { ...file, letter: true },
+        { timeoutMs: 60_000 },
+      );
+      return reply.ok ? { ok: true, text: reply.text, layout: reply.layout ?? null } : reply;
+    },
+    settings: () => settings.get(),
+    onChange: () => send('letters:changed', letters.list()),
   });
   const jobs: JobService = new JobService({
     database,
@@ -257,6 +275,7 @@ async function start(environment: Environment): Promise<void> {
     capabilities,
     runs,
     resumes,
+    letters,
     jobs,
     applications,
     onDownloadProgress: (progress) => send('models:downloadProgress', progress),

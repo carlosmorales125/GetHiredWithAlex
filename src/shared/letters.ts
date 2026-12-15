@@ -54,3 +54,59 @@ export const defaultStyle = ({
   signOff: '',
   phrases: [],
 });
+
+/** Page margins in millimeters and the size of body text in points, from a past Word letter. */
+export const letterLayoutSchema = z.object({
+  fontSize: z.number().min(8).max(16).optional(),
+  margins: z
+    .object({
+      top: z.number().min(0).max(80),
+      bottom: z.number().min(0).max(80),
+      left: z.number().min(0).max(80),
+      right: z.number().min(0).max(80),
+    })
+    .optional(),
+});
+export type LetterLayout = z.infer<typeof letterLayoutSchema>;
+
+export const letterIdSchema = z.uuid();
+export const styleIdSchema = z.uuid();
+
+export const letterSampleSchema = z.object({
+  id: letterIdSchema,
+  /** What the user's file was called. */
+  sourceName: z.string(),
+  /** Null while Alex is reading it, or when reading failed. */
+  styleId: styleIdSchema.nullable(),
+  /** True while it waits for Alex or is being read. */
+  reading: z.boolean(),
+  /** Reading it went wrong, or was stopped: it can be tried again. */
+  failed: z.boolean(),
+  createdAt: z.number(),
+});
+export type LetterSample = z.infer<typeof letterSampleSchema>;
+
+export const letterStyleSummarySchema = z.object({
+  id: styleIdSchema,
+  /** Null until the user names it. */
+  name: z.string().nullable(),
+  style: letterStyleSchema,
+  layout: letterLayoutSchema.nullable(),
+  isDefault: z.boolean(),
+  letters: z.number().int(),
+});
+export type LetterStyleSummary = z.infer<typeof letterStyleSummarySchema>;
+
+export const lettersSchema = z.object({
+  samples: z.array(letterSampleSchema),
+  styles: z.array(letterStyleSummarySchema),
+});
+export type Letters = z.infer<typeof lettersSchema>;
+
+/** What a new application writes with: a style, and the past letters it must not copy. */
+export interface LetterStyleForRun {
+  styleId: string | null;
+  style: LetterStyle;
+  layout: LetterLayout | null;
+  samples: string[];
+}

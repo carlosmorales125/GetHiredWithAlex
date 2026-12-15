@@ -121,3 +121,32 @@ export const documents = sqliteTable('documents', {
   problemsJson: text('problems_json').notNull().default('[]'),
   createdAt: integer('created_at').notNull(),
 });
+
+/** How the user writes cover letters, learned from their past letters. */
+export const letterStyles = sqliteTable('letter_styles', {
+  id: text('id').primaryKey(),
+  /** Null until the user names it. */
+  name: text('name'),
+  styleJson: text('style_json').notNull(),
+  /** Margins and text size from a past Word letter, if there was one. */
+  layoutJson: text('layout_json'),
+  isDefault: integer('is_default', { mode: 'boolean' }).notNull(),
+  createdAt: integer('created_at').notNull(),
+  updatedAt: integer('updated_at').notNull(),
+});
+
+/** Cover letters the user wrote before. For style only: no facts are taken from them. */
+export const letterSamples = sqliteTable('letter_samples', {
+  id: text('id').primaryKey(),
+  /** What the user's file was called. For showing only, never as a path. */
+  sourceName: text('source_name').notNull(),
+  /** The file name in the letter's own folder. */
+  sourceFile: text('source_file').notNull(),
+  rawText: text('raw_text').notNull(),
+  layoutJson: text('layout_json'),
+  /** Null until Alex has read it. A letter goes with its style when that is deleted. */
+  styleId: text('style_id').references(() => letterStyles.id, { onDelete: 'cascade' }),
+  /** The run that reads it. */
+  runId: text('run_id'),
+  createdAt: integer('created_at').notNull(),
+});

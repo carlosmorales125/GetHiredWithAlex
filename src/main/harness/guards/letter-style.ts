@@ -9,6 +9,31 @@ const countWords = (text: string) =>
   [...words.segment(text.replace(STAND_IN, ' '))].filter(({ isWordLike }) => isWordLike).length;
 const SENTENCE_END = /[.!?。！？؟।]+(?=\s|$)/gu;
 
+/**
+ * The paragraphs of a letter. Text from a PDF has no empty lines between them, so there a short
+ * line that ends a sentence ends a paragraph, as does a greeting.
+ */
+function blocksOf(text: string): string[] {
+  if (/\n\s*\n/.test(text)) {
+    return text
+      .split(/\n\s*\n/)
+      .map((block) => block.trim())
+      .filter(Boolean);
+  }
+  const lines = text
+    .split('\n')
+    .map((line) => line.trim())
+    .filter(Boolean);
+  const longest = Math.max(0, ...lines.map((line) => line.length));
+  const blocks: string[][] = [[]];
+  for (const line of lines) {
+    blocks.at(-1)!.push(line);
+    const ends = /[.!?。！？؟।:]$/u.test(line) && line.length < longest * 0.8;
+    if (ends || salutation(line)) blocks.push([]);
+  }
+  return blocks.filter((block) => block.length > 0).map((block) => block.join('\n'));
+}
+
 /** A line that greets or signs off: short, and ending with a comma, a colon or "!". */
 const salutation = (line: string) =>
   /[,:!،]$/u.test(line) && countWords(line) >= 1 && countWords(line) <= 6;
@@ -20,11 +45,7 @@ const salutation = (line: string) =>
 export function measureLetter(
   text: string,
 ): Omit<LetterStyle, 'tone' | 'opening' | 'body' | 'phrases'> {
-  const blocks = text
-    .replace(/\r\n?/g, '\n')
-    .split(/\n\s*\n/)
-    .map((block) => block.trim())
-    .filter(Boolean);
+  const blocks = blocksOf(text.replace(/\r\n?/g, '\n'));
   const first = (block: string) => block.split('\n')[0]!.trim();
   const opening = blocks.findIndex((block) => salutation(first(block)));
   // The sign-off is the last short line ending as a salutation, often with the name below it.

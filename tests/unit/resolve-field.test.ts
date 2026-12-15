@@ -1,0 +1,126 @@
+import { describe, expect, it } from 'vitest';
+import { LANGUAGE_CODES } from '@shared/languages';
+import type { SavedAnswer } from '@shared/personal';
+import { resolveField, type Resolution } from '../../src/main/fill/resolve';
+import { commonFields, fieldsIn, fullProfile, item } from '../fixtures/forms/common-fields';
+
+const now = new Date('2026-12-15T12:00:00Z');
+const why: SavedAnswer = {
+  id: '9e0f0f0e-0000-4000-8000-000000000001',
+  question: 'Why do you want to work at Stripe?',
+  answer: 'Payments that just work matter to every small business.',
+  source: 'user',
+  company: 'Stripe',
+  timesUsed: 0,
+  updatedAt: 0,
+};
+const bank = (question: string) => (question === why.question ? why : null);
+const profile = { items: fullProfile, bank, language: 'en' as const, now };
+const fill = (result: Resolution) => {
+  if (result.kind !== 'fill') throw new Error(`${result.kind}: ${JSON.stringify(result)}`);
+  return result;
+};
+
+describe('answering a form from Your details', () => {
+  it('fills every field of a common form, each with where its answer came from', () => {
+    const results = commonFields.map((field) => resolveField(field, profile));
+    expect(results.filter(({ kind }) => kind !== 'fill')).toEqual([]);
+    const values = Object.fromEntries(
+      commonFields.map((field, index) => [field.label, fill(results[index]!).value]),
+    );
+    expect(values).toMatchObject({
+      'First Name *': 'Maya',
+      'Last Name *': 'Okafor',
+      'Email *': 'maya.okafor@example.com',
+      Phone: '+1 404 555 0142',
+      'Address Line 1': '18 Magnolia Lane',
+      State: 'Georgia',
+      Country: 'United States',
+      'LinkedIn Profile': 'https://www.linkedin.com/in/mayaokafor',
+      Website: 'https://mayaokafor.dev',
+      'Current Company': 'Lantern Freight Systems',
+      Degree: "Bachelor's",
+      'Are you legally authorized to work in the United States?': 'Yes',
+      'Are you at least 18 years of age?': 'Yes',
+      'Are you willing to relocate?': 'No',
+      'How many years of experience do you have?': '9',
+      'Desired salary': '150000',
+      'Why do you want to work at Stripe?': why.answer,
+      'Tell us about a project you are proud of.':
+        'I moved 14 services to Kubernetes with no downtime.',
+      Gender: 'Decline to self-identify',
+      'Race/Ethnicity': 'Decline to self-identify',
+      'Disability Status': "I don't wish to answer",
+      'Veteran Status': 'I prefer not to answer',
+    });
+    const sources = results.map((result) => fill(result).source.kind);
+    expect(sources.filter((kind) => kind === 'personal').length).toBeGreaterThan(20);
+    expect(
+      fill(results[commonFields.findIndex(({ key }) => key === 'yearsExperience')]!).source,
+    ).toEqual({
+      kind: 'calculation',
+      rule: 'years_from_jobs',
+      itemIds: [fullProfile[6]!.id, fullProfile[7]!.id],
+    });
+    expect(fill(results[23]!).source).toEqual({ kind: 'answer_bank', answerId: why.id });
+  });
+
+  it.each(LANGUAGE_CODES.filter((code) => code !== 'en'))(
+    'fills the same form with its labels in %s',
+    (language) => {
+      const asked = fieldsIn(language)
+        .map((field) => ({ field, result: resolveField(field, { ...profile, language }) }))
+        .filter(({ result }) => result.kind !== 'fill');
+      expect(asked).toEqual([]);
+    },
+  );
+
+  it('asks when Your details have no answer, and never guesses', () => {
+    const empty = { items: [], bank: () => null, language: 'en' as const, now };
+    expect(resolveField({ label: 'First name', type: 'text' }, empty)).toMatchObject({
+      kind: 'ask',
+      reason: 'missing',
+    });
+    expect(resolveField({ label: 'Favourite colour', type: 'text' }, empty)).toMatchObject({
+      kind: 'ask',
+      reason: 'unknown',
+    });
+    expect(resolveField({ label: 'Cover letter message', type: 'textarea' }, empty)).toEqual({
+      kind: 'draft',
+      question: 'Cover letter message',
+    });
+  });
+
+  it('gives demographic answers only as the user chose them, and only from the options', () => {
+    const chose = { ...profile, items: [item('eeo', { gender: 'female' })] };
+    const gender = commonFields.find(({ key }) => key === 'gender')!;
+    expect(fill(resolveField(gender, chose)).value).toBe('Female');
+    // Without a way to decline among the options, Alex asks.
+    expect(resolveField({ ...gender, options: ['Female', 'Male'] }, profile)).toMatchObject({
+      kind: 'ask',
+      reason: 'no_option',
+    });
+    // Never typed into a free text field.
+    expect(resolveField({ label: 'Gender', type: 'text' }, profile)).toMatchObject({ kind: 'ask' });
+  });
+
+  it('answers for the country the question names', () => {
+    const items = [
+      item('authorization', { country: 'United States', authorized: 'yes' }),
+      item('authorization', { country: 'Canada', authorized: 'no' }),
+    ];
+    const ask = (label: string) =>
+      resolveField({ label, type: 'radio', options: ['Yes', 'No'] }, { ...profile, items });
+    expect(fill(ask('Are you legally authorized to work in Canada?')).value).toBe('No');
+    expect(fill(ask('Are you legally authorized to work in the US?')).value).toBe('Yes');
+    expect(ask('Are you legally authorized to work in Mexico?')).toMatchObject({ kind: 'ask' });
+  });
+
+  it('answers years with one skill from that skill', () => {
+    const result = resolveField(
+      { label: 'How many years of experience do you have with Python?', type: 'number' },
+      profile,
+    );
+    expect(fill(result)).toMatchObject({ value: '6', source: { kind: 'personal' } });
+  });
+});

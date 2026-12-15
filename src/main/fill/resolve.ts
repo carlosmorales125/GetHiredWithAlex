@@ -1,0 +1,383 @@
+import type { LanguageCode } from '@shared/languages';
+import type { PersonalData, PersonalItem, PersonalKind, SavedAnswer } from '@shared/personal';
+import { normalizeQuestion } from '../services/answer-bank-service';
+import { yearsFromJobs, YEARS_RULE } from '../personal/years';
+import { holds, labelKey, normalizeLabel, YES_NO, type FieldKey } from './field-labels';
+
+/** One field of an application form, as the page shows it. */
+export interface FormField {
+  label: string;
+  type:
+    | 'text'
+    | 'email'
+    | 'tel'
+    | 'url'
+    | 'number'
+    | 'date'
+    | 'textarea'
+    | 'select'
+    | 'radio'
+    | 'checkbox';
+  /** The choices of a list or of radio buttons, as the page shows them. */
+  options?: readonly string[];
+}
+
+/** Where a value came from. Alex fills nothing without one. */
+export type FillSource =
+  | { kind: 'personal'; itemIds: string[] }
+  | { kind: 'answer_bank'; answerId: string }
+  | { kind: 'calculation'; rule: string; itemIds: string[] };
+
+export type Resolution =
+  | { kind: 'fill'; key: FieldKey | null; value: string; source: FillSource }
+  /** An open question to write an answer for, which the user reviews. */
+  | { kind: 'draft'; question: string }
+  | {
+      kind: 'ask';
+      key: FieldKey | null;
+      /** `unknown`: not a field Alex knows. `missing`: not in Your details. `no_option`: none of the choices fits. */
+      reason: 'unknown' | 'missing' | 'no_option';
+    };
+
+export interface Profile {
+  items: readonly PersonalItem[];
+  /** The saved answer to this question, if there is one. */
+  bank: (question: string) => SavedAnswer | null;
+  /** The language of the form. */
+  language: LanguageCode;
+  now?: Date;
+}
+
+type Of<K extends PersonalKind> = PersonalItem & { data: PersonalData<K> };
+type YesNo = 'yes' | 'no';
+
+/** What Your details say for a field, before it is fitted to the field's choices. */
+type Found =
+  | { kind: 'text'; value: string; source: FillSource }
+  | { kind: 'yesno'; value: YesNo; source: FillSource }
+  | {
+      kind: 'eeo';
+      field: 'gender' | 'ethnicity' | 'disability' | 'veteran';
+      value: string;
+      source: FillSource;
+    };
+
+const ofKind = <K extends PersonalKind>(items: readonly PersonalItem[], kind: K) =>
+  items.filter((item) => item.kind === kind).sort((a, b) => a.position - b.position) as Of<K>[];
+
+const personal = (...items: PersonalItem[]): FillSource => ({
+  kind: 'personal',
+  itemIds: items.map(({ id }) => id),
+});
+
+const text = (value: string | undefined, ...items: (PersonalItem | undefined)[]): Found | null => {
+  const trimmed = value?.trim();
+  const from = items.filter((one): one is PersonalItem => one !== undefined);
+  return trimmed && from.length > 0
+    ? { kind: 'text', value: trimmed, source: personal(...from) }
+    : null;
+};
+
+const yesNo = (value: YesNo | null | undefined, from: PersonalItem | undefined): Found | null =>
+  value && from ? { kind: 'yesno', value, source: personal(from) } : null;
+
+/** Other names of countries that forms use. */
+const COUNTRY_NAMES: Record<string, string[]> = {
+  'united states': ['united states', 'us', 'usa', 'u s', 'u s a', 'america'],
+  'united kingdom': ['united kingdom', 'uk', 'u k', 'great britain', 'britain'],
+};
+const namesOf = (country: string) => {
+  const name = normalizeLabel(country);
+  return COUNTRY_NAMES[name] ?? [name];
+};
+
+/** The work permission for the country a question names, or the only one there is. */
+function authorizationFor(items: readonly PersonalItem[], label: string) {
+  const all = ofKind(items, 'authorization');
+  const named = all.filter(
+    ({ data }) => data.country && namesOf(data.country).some((name) => holds(label, name)),
+  );
+  if (named.length === 1) return named[0];
+  return all.length === 1 && named.length === 0 ? all[0] : undefined;
+}
+
+/** Years: with one skill when the question names it, else counted from the jobs. */
+function years(items: readonly PersonalItem[], label: string, now: Date): Found | null {
+  const skill = ofKind(items, 'skill').find(
+    ({ data }) => data.name.trim() && holds(label, normalizeLabel(data.name)),
+  );
+  if (skill) return skill.data.years === null ? null : text(String(skill.data.years), skill);
+  const employment = ofKind(items, 'employment')[0];
+  if (employment && employment.data.yearsOverride !== null) {
+    return text(String(employment.data.yearsOverride), employment);
+  }
+  const jobs = ofKind(items, 'job');
+  if (jobs.length === 0) return null;
+  return {
+    kind: 'text',
+    value: String(
+      yearsFromJobs(
+        jobs.map(({ data }) => data),
+        null,
+        now,
+      ),
+    ),
+    source: { kind: 'calculation', rule: YEARS_RULE, itemIds: jobs.map(({ id }) => id) },
+  };
+}
+
+function lookUp(
+  key: FieldKey,
+  items: readonly PersonalItem[],
+  label: string,
+  now: Date,
+): Found | null {
+  const person = ofKind(items, 'person')[0];
+  const address = ofKind(items, 'address')[0];
+  const primary = <T extends Of<'email'> | Of<'phone'>>(list: T[]) =>
+    list.find(({ data }) => data.primary) ?? list[0];
+  const link = (...types: string[]) =>
+    types.map((type) => ofKind(items, 'link').find(({ data }) => data.type === type)).find(Boolean);
+  const current = ofKind(items, 'job').find(({ data }) => data.current);
+  const school = ofKind(items, 'school')[0];
+  const availability = ofKind(items, 'availability')[0];
+  const screening = ofKind(items, 'screening')[0];
+  const eeo = ofKind(items, 'eeo')[0];
+  const permit = authorizationFor(items, label);
+  switch (key) {
+    case 'firstName':
+      return text(person?.data.firstName, person);
+    case 'lastName':
+      return text(person?.data.lastName, person);
+    case 'fullName':
+      return text(
+        [person?.data.firstName, person?.data.lastName].filter(Boolean).join(' '),
+        person,
+      );
+    case 'preferredName':
+      return text(person?.data.preferredName || person?.data.firstName, person);
+    case 'email': {
+      const email = primary(ofKind(items, 'email'));
+      return text(email?.data.address, email);
+    }
+    case 'phone': {
+      const phone = primary(ofKind(items, 'phone'));
+      return text(phone?.data.number, phone);
+    }
+    case 'street':
+      return text(address?.data.street, address);
+    case 'city':
+      return text(address?.data.city, address);
+    case 'region':
+      return text(address?.data.region, address);
+    case 'postalCode':
+      return text(address?.data.postalCode, address);
+    case 'country':
+      return text(address?.data.country, address) ?? text(person?.data.country, person);
+    case 'linkedin': {
+      const found = link('linkedin');
+      return text(found?.data.url, found);
+    }
+    case 'github': {
+      const found = link('github');
+      return text(found?.data.url, found);
+    }
+    case 'website': {
+      const found = link('portfolio', 'website');
+      return text(found?.data.url, found);
+    }
+    case 'currentCompany':
+      return text(current?.data.company, current);
+    case 'currentTitle':
+      return text(current?.data.title, current);
+    case 'yearsExperience':
+      return years(items, label, now);
+    case 'school':
+      return text(school?.data.school, school);
+    case 'degree':
+      return text(school?.data.degree, school);
+    case 'fieldOfStudy':
+      return text(school?.data.field, school);
+    case 'authorized':
+      return yesNo(permit?.data.authorized, permit);
+    case 'sponsorship':
+      return yesNo(permit?.data.needsSponsorship, permit);
+    case 'atLeast18':
+      return yesNo(permit?.data.atLeast18, permit);
+    case 'relocate':
+      return yesNo(availability?.data.relocate, availability);
+    case 'startDate':
+      return (
+        text(availability?.data.startDate, availability) ??
+        text(availability?.data.noticePeriod, availability)
+      );
+    case 'salary': {
+      const amount = availability?.data.salaryAmount ?? availability?.data.hourlyRate;
+      return amount === null || amount === undefined ? null : text(String(amount), availability);
+    }
+    case 'heardAbout':
+      return text(screening?.data.heardAbout, screening);
+    case 'gender':
+    case 'ethnicity':
+    case 'disability':
+    case 'veteran':
+      // Each answer starts as "decline", so there is always one: the user's own choice.
+      return eeo
+        ? { kind: 'eeo', field: key, value: eeo.data[key], source: personal(eeo) }
+        : { kind: 'eeo', field: key, value: 'decline', source: { kind: 'personal', itemIds: [] } };
+  }
+}
+
+/** How demographic options are worded, in the order to check them: declining first. */
+const DECLINE = [
+  'decline',
+  'prefer not',
+  'do not wish',
+  "don't wish",
+  'not wish to',
+  'choose not to',
+  'rather not',
+  "don't want to answer",
+  'prefiero no',
+  'préfère ne pas',
+  'keine angabe',
+  'prefiro não',
+];
+const EEO_WORDING: Record<string, [code: string, phrases: string[]][]> = {
+  gender: [
+    ['nonbinary', ['non-binary', 'nonbinary', 'non binary']],
+    ['female', ['female', 'woman']],
+    ['male', ['male', 'man']],
+  ],
+  ethnicity: [
+    ['two_or_more', ['two or more']],
+    ['hispanic_latino', ['hispanic', 'latino', 'latina', 'latinx']],
+    ['native_hawaiian_pacific', ['native hawaiian', 'pacific islander']],
+    ['american_indian_alaska', ['american indian', 'alaska native']],
+    ['black', ['black', 'african american']],
+    ['asian', ['asian']],
+    ['white', ['white']],
+  ],
+  disability: [
+    ['yes', ['yes i have', 'yes, i have']],
+    ['no', ['no i do not', "no i don't", 'no, i do not', "no, i don't"]],
+  ],
+  veteran: [
+    ['not_protected', ['not a protected', 'i am not']],
+    ['protected', ['i identify as', 'protected veteran']],
+  ],
+};
+
+/** The user's demographic choice among the options, or null. Never anything else. */
+function eeoOption(field: string, wanted: string, options: readonly string[]): string | null {
+  const codeOf = (option: string) => {
+    const text = normalizeLabel(option);
+    if (DECLINE.some((phrase) => holds(text, normalizeLabel(phrase)))) return 'decline';
+    for (const [code, phrases] of EEO_WORDING[field] ?? []) {
+      if (phrases.some((phrase) => holds(text, normalizeLabel(phrase)))) return code;
+    }
+    return null;
+  };
+  const found = options.filter((option) => codeOf(option) === wanted);
+  return found.length === 1 ? found[0]! : null;
+}
+
+/** "Yes" or "No" among the options, in the form's language or in English. */
+function yesNoOption(wanted: YesNo, options: readonly string[], language: LanguageCode) {
+  const words = [...YES_NO[language][wanted], ...YES_NO.en[wanted]].map(normalizeLabel);
+  const found = options.filter((option) => {
+    const text = normalizeLabel(option);
+    return words.some(
+      (word) =>
+        text === word ||
+        (text.startsWith(word) && !/[\p{L}\p{M}\p{N}]/u.test(text.charAt(word.length))),
+    );
+  });
+  return found.length === 1 ? found[0]! : null;
+}
+
+/** The option that is the value, or holds it, when exactly one does. */
+function matchingOption(value: string, options: readonly string[]): string | null {
+  const wanted = normalizeLabel(value);
+  const same = options.filter((option) => normalizeLabel(option) === wanted);
+  if (same.length === 1) return same[0]!;
+  const close = options.filter((option) => {
+    const text = normalizeLabel(option);
+    return [...text].length > 1 && (holds(text, wanted) || holds(wanted, text));
+  });
+  return close.length === 1 ? close[0]! : null;
+}
+
+const CHOICES = new Set<FormField['type']>(['select', 'radio']);
+
+/** Puts a value from Your details into the field: one of its options, or text it accepts. */
+function fit(
+  field: FormField,
+  key: FieldKey | null,
+  found: Found,
+  language: LanguageCode,
+): Resolution {
+  const fill = (value: string): Resolution => ({ kind: 'fill', key, value, source: found.source });
+  const noOption: Resolution = { kind: 'ask', key, reason: 'no_option' };
+  const choices = CHOICES.has(field.type) ? (field.options ?? []) : null;
+  if (found.kind === 'eeo') {
+    // Only ever one of the form's own options, never typed.
+    const option = choices ? eeoOption(found.field, found.value, choices) : null;
+    return option ? fill(option) : noOption;
+  }
+  if (found.kind === 'yesno') {
+    if (choices) {
+      const option = yesNoOption(found.value, choices, language);
+      return option ? fill(option) : noOption;
+    }
+    if (field.type === 'checkbox') return fill(found.value);
+    return fill(YES_NO[language][found.value][0]!);
+  }
+  if (choices) {
+    const option = matchingOption(found.value, choices);
+    return option ? fill(option) : noOption;
+  }
+  if (field.type === 'number' && !/^\d+(?:\.\d+)?$/.test(found.value)) return noOption;
+  return fill(found.value);
+}
+
+/**
+ * The answer to one form field, and where it came from: Your details, then saved answers, then
+ * the user's own open-ended answers. Long open questions get a draft; anything else is asked.
+ * Nothing is ever guessed.
+ */
+export function resolveField(field: FormField, profile: Profile): Resolution {
+  const { items, language } = profile;
+  const label = normalizeLabel(field.label);
+  const key = labelKey(field.label, language);
+  if (key) {
+    const found = lookUp(key, items, label, profile.now ?? new Date());
+    if (found) return fit(field, key, found, language);
+  }
+
+  const saved = profile.bank(field.label);
+  if (saved) {
+    const answer: Found = {
+      kind: 'text',
+      value: saved.answer,
+      source: { kind: 'answer_bank', answerId: saved.id },
+    };
+    return fit(field, key, answer, language);
+  }
+
+  const question = normalizeQuestion(field.label);
+  const own = ofKind(items, 'answer').find(
+    ({ data }) => data.answer.trim() && normalizeQuestion(data.question) === question,
+  );
+  if (own)
+    return fit(
+      field,
+      key,
+      { kind: 'text', value: own.data.answer.trim(), source: personal(own) },
+      language,
+    );
+
+  if (key) return { kind: 'ask', key, reason: 'missing' };
+  if (field.type === 'textarea') return { kind: 'draft', question: field.label };
+  return { kind: 'ask', key: null, reason: 'unknown' };
+}

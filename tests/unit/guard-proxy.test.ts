@@ -115,8 +115,21 @@ describe('proxyRuleOf', () => {
     ['HTTPS proxy.corp:443; PROXY other:80', 'https://proxy.corp:443'],
     ['SOCKS5 127.0.0.1:1080', 'socks5://127.0.0.1:1080'],
     ['socks 10.1.1.1:1080', 'socks4://10.1.1.1:1080'],
+    ['PROXY [2001:db8::1]:8080', 'http://[2001:db8::1]:8080'],
   ])('uses the first proxy of %s', (route, rule) => {
     expect(proxyRuleOf(route)).toBe(rule);
+  });
+
+  // The route comes from the network's setup, so it can't be trusted to hold one address only.
+  it.each([
+    'PROXY a.example:1,direct://',
+    'PROXY a.example=b:1',
+    'PROXY http://a.example:1',
+    'PROXY a.example',
+    'PROXY a.example:99999',
+    'PROXY a.example:1 b',
+  ])('refuses the odd entry %j', (route) => {
+    expect(proxyRuleOf(route)).toBeNull();
   });
 
   it.each(['DIRECT', 'DIRECT; PROXY a:1', '', 'QUIC a:443', 'PROXY'])(

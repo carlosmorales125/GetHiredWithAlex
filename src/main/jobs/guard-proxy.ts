@@ -123,7 +123,9 @@ const SCHEMES: Record<string, string> = {
  */
 export function proxyRuleOf(route: string): string | null {
   const [first = ''] = route.split(';').map((entry) => entry.trim());
-  const [, kind = '', server = ''] = /^(\w+)\s+(\S+)$/.exec(first) ?? [];
+  const [, kind = '', server = '', port = ''] =
+    /^(\w+)\s+((?:[a-z\d](?:[a-z\d.-]*[a-z\d])?|\[[\da-f:.]+\]):(\d{1,5}))$/i.exec(first) ?? [];
   const scheme = SCHEMES[kind.toUpperCase()];
-  return scheme && server ? `${scheme}://${server}` : null;
+  // Only a name or address and a port: anything else could add rules of its own.
+  return scheme && Number(port) <= 65_535 ? `${scheme}://${server}` : null;
 }

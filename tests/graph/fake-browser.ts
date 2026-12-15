@@ -51,6 +51,14 @@ export function fakeBrowser(pages: FakePage[], options: { ready?: boolean } = {}
     failOnce: null as string | null,
   };
   let ready = options.ready ?? true;
+  let session = 1;
+  /** Like Alex closing and starting again: a new browser, on no page, with what was typed gone. */
+  const restart = () => {
+    session++;
+    current = null;
+    chooser = null;
+    for (const page of pages) for (const field of page.fields) delete field.value;
+  };
   const fieldOf = (ref: string) => current?.fields.find((field) => field.ref === ref);
 
   const snapshot = () => {
@@ -146,8 +154,13 @@ export function fakeBrowser(pages: FakePage[], options: { ready?: boolean } = {}
         text: button.name,
       });
     },
+    session: () => String(session),
     call: (tool, args) => {
       log.calls.push({ tool, args });
+      // A new browser knows none of the old one's elements.
+      if (!current && tool !== 'browser_navigate') {
+        return Promise.reject(new Error('Ref not found in the current page snapshot'));
+      }
       if (log.failOnce === tool) {
         log.failOnce = null;
         return Promise.reject(new Error('The browser went away'));
@@ -203,7 +216,7 @@ export function fakeBrowser(pages: FakePage[], options: { ready?: boolean } = {}
       return Promise.resolve();
     },
   };
-  return { browser, log, page: () => current };
+  return { browser, log, page: () => current, restart };
 }
 
 const yesNo = ['Yes', 'No'];

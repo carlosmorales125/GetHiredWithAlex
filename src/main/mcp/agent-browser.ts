@@ -1,3 +1,4 @@
+import { mkdir } from 'node:fs/promises';
 import type { AgentBrowser } from '../harness/graphs/context';
 import { startGuardProxy, type GuardProxy } from '../jobs/guard-proxy';
 import { isPrivateAddress } from '../jobs/private-address';
@@ -13,7 +14,8 @@ import { chromiumInstalled, installChromium, playwrightCliPath } from './install
 export function createAgentBrowser(options: {
   /** Electron itself, run as Node. */
   command: string;
-  folders: { browsers: string; profile: string; output: string };
+  /** `documents` holds the files the agent uploads; it may upload nothing from elsewhere. */
+  folders: { browsers: string; profile: string; output: string; documents: string };
   /** Tests serve their job site on this computer. */
   allowPrivate: boolean;
   headless: boolean;
@@ -31,7 +33,9 @@ export function createAgentBrowser(options: {
       guard = null;
       throw error;
     });
+    await mkdir(options.folders.documents, { recursive: true });
     client = new McpClient({
+      cwd: options.folders.documents,
       command: options.command,
       cliPath: mcpCliPath(),
       args: mcpArgs({
@@ -59,6 +63,7 @@ export function createAgentBrowser(options: {
       }),
     call: async (tool, args, signal) => (await started()).call(tool, args, signal),
     describe: async (ref, signal) => (await started()).describe(ref, signal),
+    session: () => client?.session ?? null,
     close: async () => {
       const open = client;
       const proxy = guard;

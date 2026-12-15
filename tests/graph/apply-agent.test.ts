@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { DEFAULT_AGENT_LIMITS, type ApplyQuestion, type FillSetup } from '@shared/apply';
-import { graphContracts, type HarnessEvent } from '@shared/harness';
+import { graphContracts, harnessEvents, type HarnessEvent } from '@shared/harness';
 import { openCheckpoints, type Checkpoints } from '../../src/main/harness/checkpointer';
 import { Runner } from '../../src/main/harness/runner';
 import { fullProfile, item } from '../fixtures/forms/common-fields';
@@ -54,7 +54,11 @@ function run(
     browser: site.browser,
     spent: options.spent ?? (() => 0),
     secrets: () => ['sk-or-v1-secret-key-for-tests'],
-    emit: (event) => events.push(event),
+    emit: (event) => {
+      // As the worker sends it to main: checked against its schema.
+      harnessEvents[event.type].parse(event.payload);
+      events.push(event);
+    },
     retryDelayMs: 1,
   });
   const start = (fill: FillSetup = setup()) =>
@@ -333,6 +337,30 @@ describe('the browser agent', () => {
     };
     await start(setup({ items: fullProfile }));
     expect(question()).toMatchObject({ kind: 'review_before_submit', reason: 'budget' });
+  });
+
+  it('opens the page again in a new browser, and fills what it lost', async () => {
+    const { start, answer, log, restart } = run({
+      script: [{ answer: 'I want to build freight software at Acme.' }],
+    });
+    await start(setup({ items: fullProfile }));
+    expect(question().kind).toBe('review_drafts');
+    const navigations = log.calls.filter(({ tool }) => tool === 'browser_navigate').length;
+    // Alex was closed while the question waited: the browser starts again on no page.
+    restart();
+    await answer({
+      action: 'drafts',
+      answers: [{ label: 'Why do you want to work at Acme?', text: 'Freight software.' }],
+    });
+    expect(question()).toMatchObject({ kind: 'review_before_submit', reason: 'final' });
+    expect(log.calls.filter(({ tool }) => tool === 'browser_navigate').length).toBe(
+      navigations + 1,
+    );
+    // What the page lost is typed again, and the draft too.
+    const after = log.typed.slice(-12).map(({ text }) => text);
+    expect(after).toContain('Lantern Freight Systems');
+    expect(after).toContain('Freight software.');
+    expect(log.submitted).toBe(false);
   });
 
   it('goes on after a crash without filling the same fields again', async () => {

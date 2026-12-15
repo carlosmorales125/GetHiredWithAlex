@@ -79,6 +79,8 @@ const State = new StateSchema({
     .default({}),
   tries: z.record(z.string(), z.number()).default({}),
   uploaded: z.array(z.string()).default([]),
+  /** The browser the page was opened in. Another one must open it again before any action. */
+  session: z.string().nullable().default(null),
   asking: askingSchema.nullable().default(null),
   takeoverReason: z.enum(TAKEOVER_REASONS).nullable().default(null),
   review: z.enum(REVIEW_REASONS).nullable().default(null),
@@ -254,11 +256,22 @@ export function buildApply({ openJob, browser, modelFor, retry, spent, secrets }
         await needBrowser(browser).download(signal);
         return { browserReady: true };
       })
-      .addNode('open_page', async ({ pageUrl, url, startedAt }: State, { signal }) => {
-        await needBrowser(browser).call('browser_navigate', { url: pageUrl ?? url }, signal);
-        return { startedAt: startedAt ?? Date.now(), next: '' };
+      .addNode('open_page', async ({ pageUrl, url, startedAt, uploaded }: State, { signal }) => {
+        const open = needBrowser(browser);
+        const address = pageUrl ?? url!;
+        await open.call('browser_navigate', { url: address }, signal);
+        return {
+          startedAt: startedAt ?? Date.now(),
+          next: '',
+          session: open.session(),
+          // A page opened again has lost its uploads, and gets them again.
+          uploaded: uploaded.filter((done) => !done.startsWith(`${address}|`)),
+          plan: [],
+        };
       })
-      .addNode('snapshot_page', async ({ url, pageUrl }: State, { signal }) => {
+      .addNode('snapshot_page', async ({ url, pageUrl, session }: State, { signal }) => {
+        // A new browser since the page was opened, after a restart or a crash: open it again.
+        if (needBrowser(browser).session() !== session) return { next: 'reopen', plan: [] };
         const page = await readPage(needBrowser(browser), signal, pageUrl ?? url!);
         if (!isAllowedAddress(page.url, url!))
           return { page, takeoverReason: 'domain' as const, next: 'takeover' };
@@ -393,6 +406,8 @@ export function buildApply({ openJob, browser, modelFor, retry, spent, secrets }
         }
       })
       .addNode('execute_action', async (state: State, { signal }) => {
+        // The plan was made in a browser that is gone: its elements are too.
+        if (needBrowser(browser).session() !== state.session) return { plan: [], next: 'reopen' };
         const [planned] = state.plan;
         const setup = state.fill!;
         const page = state.page as PageState;
@@ -650,8 +665,9 @@ export function buildApply({ openJob, browser, modelFor, retry, spent, secrets }
       .addEdge('open_page', 'snapshot_page')
       .addConditionalEdges(
         'snapshot_page',
-        ({ next }: State) => (next === 'takeover' ? 'takeover' : 'plan_step'),
-        ['takeover', 'plan_step'],
+        ({ next }: State) =>
+          next === 'takeover' ? 'takeover' : next === 'reopen' ? 'open_page' : 'plan_step',
+        ['takeover', 'open_page', 'plan_step'],
       )
       .addConditionalEdges('plan_step', ({ next }: State) => ROUTES[next as keyof typeof ROUTES], [
         ...new Set(Object.values(ROUTES)),
@@ -683,8 +699,10 @@ export function buildApply({ openJob, browser, modelFor, retry, spent, secrets }
             ? 'review_before_submit'
             : next === 'takeover'
               ? 'takeover'
-              : 'verify_step',
-        ['review_before_submit', 'takeover', 'verify_step'],
+              : next === 'reopen'
+                ? 'open_page'
+                : 'verify_step',
+        ['review_before_submit', 'takeover', 'open_page', 'verify_step'],
       )
       .addConditionalEdges(
         'verify_step',

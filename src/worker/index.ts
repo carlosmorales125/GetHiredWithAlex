@@ -54,6 +54,7 @@ function serve(endpoint: Endpoint): void {
           browsers: process.env.ALEX_BROWSER_DIR!,
           profile: process.env.ALEX_BROWSER_PROFILE!,
           output: process.env.ALEX_AGENT_OUTPUT!,
+          documents: process.env.ALEX_DOCUMENTS_DIR!,
         },
         allowPrivate: process.env.ALEX_PRIVATE_PAGES === '1',
         headless: process.env.ALEX_AGENT_HEADLESS === '1',

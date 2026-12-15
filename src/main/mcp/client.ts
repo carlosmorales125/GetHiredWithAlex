@@ -1,3 +1,4 @@
+import { randomUUID } from 'node:crypto';
 import { createRequire } from 'node:module';
 import { dirname, join, sep } from 'node:path';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
@@ -113,12 +114,23 @@ export class McpClient {
       args: string[];
       /** Added to the minimal environment, such as where Chromium was downloaded to. */
       env?: Record<string, string>;
+      /**
+       * The folder it starts in. Besides its output folder, Playwright MCP only uploads files
+       * from here: Alex's documents folder, never the folder Alex runs in.
+       */
+      cwd?: string;
     },
   ) {}
 
   get running(): boolean {
     return this.connection !== null;
   }
+
+  /** A new id each time Playwright MCP starts, and with it a new browser. */
+  get session(): string | null {
+    return this.sessionId;
+  }
+  private sessionId: string | null = null;
 
   get pid(): number | null {
     return this.connection?.transport.pid ?? null;
@@ -181,6 +193,7 @@ export class McpClient {
         command: this.options.command,
         args: [this.options.cliPath, ...this.options.args],
         env: { ...mcpEnv(), ...this.options.env },
+        ...(this.options.cwd ? { cwd: this.options.cwd } : {}),
         stderr: 'ignore',
       });
       const client = new Client({ name: 'alex', version: '1' });
@@ -195,6 +208,7 @@ export class McpClient {
         this.starting = null;
       }
       this.connection = connection;
+      this.sessionId = randomUUID();
       return connection;
     })();
     return this.starting;

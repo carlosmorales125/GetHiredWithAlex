@@ -57,9 +57,22 @@ function create() {
     },
     resumes: () => resumes,
     languageFor: ({ language }) => documentLanguage ?? (language || 'en'),
+    exportDocuments: (application, documents) => {
+      exported.push({ ...application, ...documents });
+      if (exportFails) return Promise.reject(new Error('disk full'));
+      return Promise.resolve({
+        folder: '/docs/a',
+        files: [
+          { kind: 'resume', format: 'pdf', path: '/docs/a/Maria_Resume.pdf' },
+          { kind: 'letter', format: 'docx', path: '/docs/a/Maria_Cover_letter.docx' },
+        ],
+      });
+    },
     onChange: () => {},
   });
 }
+let exported: Record<string, unknown>[] = [];
+let exportFails = false;
 
 function addJob(structured: Job | null = job): string {
   const id = crypto.randomUUID();
@@ -274,6 +287,48 @@ describe('documents', () => {
     review(id, 0, 'First.');
     await service.remove(id);
     expect(database.client.prepare('select count(*) as n from documents').get()).toEqual({ n: 0 });
+  });
+});
+
+describe('files', () => {
+  const letter = { greeting: 'Hello,', paragraphs: ['I would like this job.'], closing: 'Thanks,' };
+  beforeEach(() => {
+    exported = [];
+    exportFails = false;
+  });
+
+  it('are written once the user approves, from the approved documents', async () => {
+    const id = prepare();
+    await waitForStart(1);
+    const tailored = { ...NURSE.resume, summary: 'Mine.' };
+    finish(id, { fits: [fit(NURSE.id)], resumeId: NURSE.id, tailored, letter, language: 'es' });
+    await vi.waitFor(() => expect(service.get(id)?.files).toHaveLength(2));
+    expect(exported).toMatchObject([
+      { id, resumeId: NURSE.id, language: 'es', resume: tailored, letter },
+    ]);
+    expect(service.get(id)).toMatchObject({
+      exportFailed: false,
+      files: [
+        { kind: 'resume', format: 'pdf', name: 'Maria_Resume.pdf' },
+        { kind: 'letter', format: 'docx', name: 'Maria_Cover_letter.docx' },
+      ],
+    });
+    expect(service.fileOf(id, 'letter', 'docx')).toBe('/docs/a/Maria_Cover_letter.docx');
+    expect(service.fileOf(id, 'letter', 'pdf')).toBeNull();
+    expect(service.folderOf(id)).toBe('/docs/a');
+  });
+
+  it('can be written again after a failure', async () => {
+    exportFails = true;
+    const id = prepare();
+    await waitForStart(1);
+    finish(id, { fits: [fit(NURSE.id)], resumeId: NURSE.id, tailored: NURSE.resume, letter });
+    await vi.waitFor(() => expect(service.get(id)?.exportFailed).toBe(true));
+    exportFails = false;
+    await service.exportFiles(id);
+    expect(service.get(id)).toMatchObject({ exportFailed: false, files: [{}, {}] });
+    // From the latest saved versions.
+    expect(exported.at(-1)).toMatchObject({ resume: NURSE.resume, letter });
   });
 });
 

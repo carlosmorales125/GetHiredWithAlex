@@ -197,6 +197,16 @@ export const applicationSummarySchema = z.object({
   runId: applicationIdSchema.nullable(),
   /** An answer that waits until Alex is free. */
   answered: z.boolean(),
+  /** The files written from the approved documents. Their folder stays in main. */
+  files: z.array(
+    z.object({
+      kind: z.enum(['resume', 'letter']),
+      format: z.enum(['pdf', 'docx']),
+      name: z.string(),
+    }),
+  ),
+  /** Writing the files failed, and can be tried again. */
+  exportFailed: z.boolean(),
   updatedAt: z.number(),
 });
 export type ApplicationSummary = z.infer<typeof applicationSummarySchema>;

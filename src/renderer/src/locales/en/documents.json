@@ -1,0 +1,20 @@
+{
+  "resume": "Resume",
+  "coverLetter": "Cover letter",
+  "dates": "{start} – {end}",
+  "section": {
+    "summary": "Summary",
+    "work": "Experience",
+    "education": "Education",
+    "skills": "Skills",
+    "projects": "Projects",
+    "certifications": "Licenses and certifications",
+    "awards": "Awards",
+    "languages": "Languages",
+    "other": "More"
+  },
+  "degree": "{degree}, {field}",
+  "titleAt": "{title}, {place}",
+  "skillGroup": "{name}: {skills}",
+  "languageLevel": "{language}: {level}"
+}

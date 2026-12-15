@@ -16,7 +16,11 @@ import type { Handlers } from '../../src/shared/rpc';
 
 declare global {
   // Set by src/main/index.ts when ALEX_TEST_HOOKS=1.
-  var alexTest: { worker: WorkerHost; hostServices: Handlers<typeof hostMethods> };
+  var alexTest: {
+    worker: WorkerHost;
+    hostServices: Handlers<typeof hostMethods>;
+    documentFontCss: (text: string, language: string) => Promise<string>;
+  };
 }
 
 export const root = join(import.meta.dirname, '../..');

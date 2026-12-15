@@ -1,0 +1,24 @@
+/* "Clear": roomy, with a rule under each heading. */
+:root {
+  --text: 10.5pt;
+  --leading: 1.4;
+  --name: 22pt;
+  --heading: 12.5pt;
+}
+h2 {
+  margin-block: 1.1em 0.45em;
+  padding-block-end: 0.15em;
+  border-block-end: 0.75pt solid #777;
+}
+.entry {
+  margin-block-start: 0.6em;
+}
+.letter p {
+  margin-block-start: 0.9em;
+}
+.letter .date {
+  margin-block-start: 2em;
+}
+.letter .signature {
+  margin-block-start: 2.2em;
+}

@@ -44,6 +44,8 @@ export async function exportPdf(options: {
     await window.loadURL(pageUrl);
     const pdf = await window.webContents.printToPDF({
       generateTaggedPDF: true,
+      // Bookmarks from the headings, to move around a long resume.
+      generateDocumentOutline: true,
       printBackground: true,
       preferCSSPageSize: true,
     });

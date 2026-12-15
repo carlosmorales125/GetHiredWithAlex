@@ -224,5 +224,16 @@
     "system": "Same as this computer",
     "document": "Language of your documents",
     "posting": "Same as the job posting"
+  },
+  "documents": {
+    "title": "Documents",
+    "template": "Look of your resumes and cover letters",
+    "clear": "Clear: roomy, with a line under each heading",
+    "compact": "Compact: tighter, to fit more on a page",
+    "pageSize": "Paper size",
+    "auto": "The usual size where you live",
+    "A4": "A4",
+    "Letter": "US Letter",
+    "about": "Alex saves each application's documents in a folder of its own, as PDF and Word files."
   }
 }

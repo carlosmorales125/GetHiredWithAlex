@@ -1,4 +1,6 @@
-import { Notification, powerSaveBlocker, shell } from 'electron';
+import { copyFile } from 'node:fs/promises';
+import { basename, extname, join } from 'node:path';
+import { app, BrowserWindow, dialog, Notification, powerSaveBlocker, shell } from 'electron';
 import type { ExternalLink } from '@shared/ipc-contract';
 import type { UiLanguage } from '@shared/languages';
 import { RpcError } from '@shared/rpc';
@@ -9,6 +11,34 @@ const SITE = 'https://gethiredwithalex.com';
 /** Operating system features that only the main process can use. */
 export class SystemService {
   private blocker: number | null = null;
+
+  /** Opens a file in the program the user chose for its type. */
+  async openFile(path: string): Promise<boolean> {
+    return (await shell.openPath(path)) === '';
+  }
+
+  showInFolder(path: string): void {
+    shell.showItemInFolder(path);
+  }
+
+  /** Asks where to put a copy of a file, in the user's Documents to begin with. */
+  async saveCopy(
+    path: string,
+    words: { title: string; fileType: string },
+  ): Promise<'saved' | 'canceled'> {
+    const window = BrowserWindow.getFocusedWindow();
+    const options = {
+      title: words.title,
+      defaultPath: join(app.getPath('documents'), basename(path)),
+      filters: [{ name: words.fileType, extensions: [extname(path).slice(1)] }],
+    };
+    const { canceled, filePath } = window
+      ? await dialog.showSaveDialog(window, options)
+      : await dialog.showSaveDialog(options);
+    if (canceled || !filePath) return 'canceled';
+    await copyFile(path, filePath);
+    return 'saved';
+  }
 
   notify(title: string, body: string): void {
     if (Notification.isSupported()) new Notification({ title, body }).show();

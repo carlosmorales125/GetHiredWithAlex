@@ -1,3 +1,4 @@
+import { basename, dirname } from 'node:path';
 import { totalmem } from 'node:os';
 import type { BrowserWindow } from 'electron';
 import { app, dialog, ipcMain, Menu, nativeTheme, net } from 'electron';
@@ -7,7 +8,7 @@ import { DEFAULT_ADDRESSES } from '@shared/local-server';
 import { registerAppScheme, serveApp } from './app-protocol';
 import { openDatabase, type AlexDatabase } from './db';
 import { readEnvironment, type Environment } from './environment';
-import { availableLanguages, createMainI18n } from './i18n';
+import { availableLanguages, createMainI18n, documentWords } from './i18n';
 import { registerHandlers } from './ipc/handlers';
 import { createIpcRegistrar } from './ipc/register';
 import { buildMenuTemplate } from './menu';
@@ -16,6 +17,9 @@ import { callbackPage } from './services/callback-page';
 import { createCapabilityStore } from './services/capability-store';
 import { electronVault } from './services/electron-vault';
 import { exportPdf } from './services/export-service';
+import { documentFontCss } from './templates/font-files';
+import { exportDocuments } from './documents/export';
+import { pageSizeFor } from './documents/page-size';
 import { JobService } from './services/job-service';
 import { LocalModels } from './services/local-models';
 import { ModelCatalog } from './services/model-catalog';
@@ -180,6 +184,38 @@ async function start(environment: Environment): Promise<void> {
     // The interface's language when the posting's isn't known.
     languageFor: (job) =>
       settings.get().document_language ?? (job.language || appearance().language),
+    exportDocuments: ({ id, jobId, resumeId, language }, { resume, letter }) => {
+      const job = jobs.get(jobId)?.job;
+      // The contact details come from the base resume, on this computer. No model saw them.
+      const basics = (resumeId ? resumes.get(resumeId)?.resume?.basics : null) ?? null;
+      const current = settings.get();
+      return exportDocuments(
+        {
+          id,
+          job: { title: job?.title ?? '', company: job?.company ?? '' },
+          contact: {
+            name: basics?.name ?? '',
+            email: basics?.email ?? '',
+            phone: basics?.phone ?? '',
+            location: basics?.location ?? '',
+            links: basics?.links ?? [],
+          },
+          resume,
+          letter,
+          language,
+          template: current.document_template,
+          pageSize: pageSizeFor(current.page_size, app.getLocaleCountryCode()),
+        },
+        {
+          folder: environment.documentsFolder,
+          words: documentWords,
+          fontCss: documentFontCss,
+          printPdf: async (html, path) => {
+            await exportPdf({ html, fileName: basename(path), folder: dirname(path) });
+          },
+        },
+      );
+    },
     onChange: () => send('applications:changed', applications.list()),
   });
   worker.onHarnessEvent((event) => runs.hear(event));
@@ -229,6 +265,10 @@ async function start(environment: Environment): Promise<void> {
       app.focus({ steal: true });
       if (mainWindow) focusWindow(mainWindow);
     },
+    saveCopyWords: (format) => ({
+      title: i18n.t('menu:saveCopy.title'),
+      fileType: i18n.t(`menu:saveCopy.${format}`),
+    }),
   });
 
   serveApp(environment.rendererFolder);
@@ -260,7 +300,7 @@ async function start(environment: Environment): Promise<void> {
   });
 
   if (environment.testHooks) {
-    Object.assign(globalThis, { alexTest: { worker, hostServices } });
+    Object.assign(globalThis, { alexTest: { worker, hostServices, documentFontCss } });
   }
   await openWindow();
 }

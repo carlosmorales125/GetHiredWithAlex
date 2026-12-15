@@ -29,6 +29,10 @@ export const settingsSchema = z.strictObject({
   reduce_motion: z.boolean(),
   /** `null` writes in the language of the job posting. */
   document_language: z.enum(LANGUAGE_CODES).nullable(),
+  /** The look of exported resumes and cover letters. */
+  document_template: z.enum(['clear', 'compact']),
+  /** `auto` follows the country this computer is set to. */
+  page_size: z.enum(['auto', 'A4', 'Letter']),
   use_openrouter: z.boolean(),
   use_local: z.boolean(),
   local_server: localServerSchema,
@@ -67,6 +71,8 @@ export const DEFAULT_SETTINGS: Settings = {
   line_spacing: 'normal',
   reduce_motion: false,
   document_language: null,
+  document_template: 'clear',
+  page_size: 'auto',
   use_openrouter: true,
   use_local: false,
   local_server: { kind: 'ollama', address: DEFAULT_ADDRESSES.ollama },

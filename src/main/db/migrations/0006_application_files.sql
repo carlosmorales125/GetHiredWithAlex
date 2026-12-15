@@ -1,0 +1,1 @@
+ALTER TABLE `applications` ADD `files_json` text;

@@ -39,6 +39,12 @@ import {
 import { workerStatusSchema } from './worker-protocol';
 
 /** Everything the interface needs to draw itself: the settings, and the language they lead to. */
+
+const applicationFileSchema = z.strictObject({
+  id: applicationIdSchema,
+  kind: z.enum(['resume', 'letter']),
+  format: z.enum(['pdf', 'docx']),
+});
 export const appearanceSchema = z.object({
   settings: settingsSchema,
   language: z.enum([...LANGUAGE_CODES, PSEUDO_RTL]),
@@ -169,6 +175,15 @@ export const ipcContract = {
     output: z.boolean(),
   },
   'applications:remove': { input: applicationIdSchema, output: z.void() },
+  /** The files are found by main from the application; the interface never names a path. */
+  'applications:openFile': { input: applicationFileSchema, output: z.boolean() },
+  'applications:saveCopy': {
+    input: applicationFileSchema,
+    output: z.enum(['saved', 'canceled', 'failed']),
+  },
+  'applications:showFiles': { input: applicationIdSchema, output: z.boolean() },
+  /** Writes the files again, after a failure. */
+  'applications:exportFiles': { input: applicationIdSchema, output: z.void() },
   'applications:documents': { input: applicationIdSchema, output: z.array(documentVersionSchema) },
   /** The user's edits during the review. */
   'applications:saveDocuments': {

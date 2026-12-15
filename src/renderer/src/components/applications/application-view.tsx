@@ -6,6 +6,7 @@ import { applicationQuestionSchema, type ApplicationSummary } from '@shared/appl
 import { createFormatters } from '@shared/format';
 import type { RunView } from '@shared/harness';
 import { FitCheck, FitList, useResumeNames } from '@/components/applications/fit';
+import { Files } from '@/components/applications/files';
 import { ReviewDocuments } from '@/components/applications/review';
 import { ApplicationStatus, stateOf } from '@/components/applications/status';
 import { ConfirmButton } from '@/components/confirm-dialog';
@@ -124,6 +125,7 @@ function Body({ application, run }: { application: ApplicationSummary; run: RunV
           language={review.language}
         />
       )}
+      {application.status === 'documents_ready' && <Files application={application} />}
       {!asking && fits.length > 0 && (
         <section aria-labelledby="fit-title" className="mt-8 border-t border-border pt-6">
           <h2 id="fit-title" className="text-2xl font-bold">

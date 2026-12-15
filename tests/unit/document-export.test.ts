@@ -1,0 +1,107 @@
+import { mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
+import { writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import JSZip from 'jszip';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { exportDocuments } from '../../src/main/documents/export';
+import type { DocumentWords } from '../../src/main/templates/blocks';
+import { nurseResume } from '../fixtures/jobs/postings';
+
+const words: DocumentWords = {
+  resume: 'Resume',
+  coverLetter: 'Cover letter',
+  section: (name) => name,
+  dates: (start, end) => `${start} – ${end}`,
+  degree: (degree, field) => `${degree}, ${field}`,
+  titleAt: (title, place) => `${title}, ${place}`,
+  skillGroup: (name, skills) => `${name}: ${skills}`,
+  languageLevel: (language, level) => `${language}: ${level}`,
+  list: (items) => items.join(', '),
+  date: () => 'December 15, 2026',
+};
+
+let folder: string;
+let pages: { html: string; path: string }[];
+beforeEach(() => {
+  folder = mkdtempSync(join(tmpdir(), 'alex export '));
+  pages = [];
+});
+afterEach(() => rmSync(folder, { recursive: true, force: true }));
+
+const input = {
+  id: 'a1b2c3d4-0000-4000-8000-000000000000',
+  job: { title: 'Night Charge Nurse', company: 'Peachtree Valley Hospital' },
+  contact: {
+    name: 'Maria Santos',
+    email: 'maria@example.com',
+    phone: '+1 404 555 0100',
+    location: 'Atlanta, GA',
+    links: [],
+  },
+  resume: nurseResume.resume,
+  letter: {
+    greeting: 'Dear Hiring Manager,',
+    paragraphs: ['I would like this job.'],
+    closing: 'Sincerely,',
+  },
+  language: 'en',
+  template: 'clear' as const,
+  pageSize: 'Letter' as const,
+};
+const options = () => ({
+  folder,
+  words: () => Promise.resolve(words),
+  fontCss: () => Promise.resolve('/* fonts */'),
+  printPdf: async (html: string, path: string) => {
+    pages.push({ html, path });
+    await writeFile(path, 'PDF');
+  },
+});
+
+describe('exportDocuments', () => {
+  it('writes the resume and the letter as PDF and Word, in a folder of their own', async () => {
+    const result = await exportDocuments(input, options());
+    const own = join(folder, 'Peachtree_Valley_Hospital_Night_Charge_Nurse_a1b2c3d4');
+    expect(result.folder).toBe(own);
+    expect(readdirSync(own).sort()).toEqual([
+      'Maria_Santos_Cover_letter_Peachtree_Valley_Hospital.docx',
+      'Maria_Santos_Cover_letter_Peachtree_Valley_Hospital.pdf',
+      'Maria_Santos_Resume_Peachtree_Valley_Hospital.docx',
+      'Maria_Santos_Resume_Peachtree_Valley_Hospital.pdf',
+    ]);
+    expect(result.files.map(({ kind, format }) => `${kind} ${format}`)).toEqual([
+      'resume pdf',
+      'resume docx',
+      'letter pdf',
+      'letter docx',
+    ]);
+  });
+
+  it('signs with the contact details, and titles each document for screen readers', async () => {
+    await exportDocuments(input, options());
+    const [resume, letter] = pages;
+    expect(resume!.html).toContain('<title>Maria Santos – Resume</title>');
+    expect(resume!.html).toContain('maria@example.com');
+    expect(resume!.html).toContain('/* fonts */');
+    expect(letter!.html).toContain('<p class="signature">Maria Santos</p>');
+    const zip = await JSZip.loadAsync(
+      readFileSync(
+        join(folder, readdirSync(folder)[0]!, 'Maria_Santos_Resume_Peachtree_Valley_Hospital.docx'),
+      ),
+    );
+    expect(await zip.file('word/document.xml')!.async('string')).toContain('Maria Santos');
+  });
+
+  it('writes Arabic right to left', async () => {
+    await exportDocuments({ ...input, language: 'ar' }, options());
+    expect(pages[0]!.html).toContain('<html lang="ar" dir="rtl">');
+  });
+
+  it('replaces the files when the documents change', async () => {
+    await exportDocuments(input, options());
+    await exportDocuments({ ...input, letter: { ...input.letter, closing: 'Best,' } }, options());
+    expect(readdirSync(join(folder, readdirSync(folder)[0]!))).toHaveLength(4);
+    expect(pages[3]!.html).toContain('Best,');
+  });
+});

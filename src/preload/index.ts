@@ -81,6 +81,9 @@ const api = {
     prepare: (jobId: string) => invoke('applications:prepare', jobId),
     answer: (input: IpcInput<'applications:answer'>) => invoke('applications:answer', input),
     remove: (id: string) => invoke('applications:remove', id),
+    setStatus: (input: IpcInput<'applications:setStatus'>) =>
+      invoke('applications:setStatus', input),
+    setNotes: (input: IpcInput<'applications:setNotes'>) => invoke('applications:setNotes', input),
     documents: (id: string) => invoke('applications:documents', id),
     openFile: (input: IpcInput<'applications:openFile'>) => invoke('applications:openFile', input),
     saveCopy: (input: IpcInput<'applications:saveCopy'>) => invoke('applications:saveCopy', input),
@@ -111,6 +114,9 @@ const api = {
     remove: (id: string) => invoke('jobs:remove', id),
     allowDuplicate: (id: string) => invoke('jobs:allowDuplicate', id),
     onChanged: subscribe('jobs:changed'),
+  },
+  history: {
+    saveCsv: (input: IpcInput<'history:saveCsv'>) => invoke('history:saveCsv', input),
   },
   queue: {
     get: () => invoke('queue:get'),

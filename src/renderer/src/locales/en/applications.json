@@ -20,7 +20,10 @@
     "answered": "Your answer is saved. Alex goes on when it's free.",
     "applying": "Alex is getting the application ready.",
     "applying_yourself": "Apply in your browser, then tell Alex when you've sent it.",
-    "submitted": "You sent this application."
+    "submitted": "You sent this application.",
+    "interviewing": "You're interviewing for this job.",
+    "offer": "You got an offer.",
+    "rejected": "The employer said no."
   },
   "step": {
     "start": "Getting started.",
@@ -205,6 +208,13 @@
     "news": {
       "sent": "Marked as sent.",
       "notNow": "You can apply later."
+    },
+    "cheaper": {
+      "title": "Fill it for less with another model",
+      "lead": "These OpenRouter models can also fill in forms, for less than the one you chose. Prices are OpenRouter’s current ones; a cheaper model may make more mistakes, and you check every form either way.",
+      "cost": "about {cost} for one application",
+      "use": "Use for filling forms",
+      "used": "Alex now fills forms with {model}."
     }
   },
   "agent": {
@@ -292,5 +302,51 @@
     },
     "failed": "Alex couldn't finish filling in the form.",
     "tryAgain": "Try again"
+  },
+  "track": {
+    "title": "How it went",
+    "statusLabel": "Status",
+    "status": {
+      "none": "Not sent yet",
+      "submitted": "Sent",
+      "interviewing": "Interviewing",
+      "offer": "Offer",
+      "rejected": "Turned down",
+      "not_a_match": "Not a match"
+    },
+    "statusBusy": "You can change this when Alex has finished working on it.",
+    "statusSaved": "Status changed to {status}.",
+    "statusError": "Alex couldn't change the status. Try again when Alex has finished working on it.",
+    "notes": "Notes",
+    "notesHint": "For you only, such as whom you spoke to and when. Saved as you type, and never sent to an AI model.",
+    "notesError": "Your notes couldn't be saved. They stay here; try typing again.",
+    "cost": "What it cost",
+    "costNone": "Nothing that Alex knows of. Models on your computer cost nothing.",
+    "costReading": "Reading the posting",
+    "costDocuments": "Resume and cover letter",
+    "costAgent": "Filling the form",
+    "costTotal": "Total",
+    "fillLog": "{count, plural, one {What Alex filled last time (# field)} other {What Alex filled last time (# fields)}}",
+    "fillLogCaption": "The fields of the form, where each answer came from, and what happened. The answers themselves are not kept here.",
+    "field": "Field",
+    "source": "Answer from",
+    "result": "What happened",
+    "sources": {
+      "personal": "Your details",
+      "answer_bank": "Saved answers",
+      "calculation": "Worked out by Alex",
+      "user": "Your answer",
+      "draft": "A draft you reviewed",
+      "file": "Your documents",
+      "none": "Nothing"
+    },
+    "results": {
+      "filled": "Filled",
+      "skipped": "Left for you",
+      "blocked": "Refused by Alex",
+      "failed": "The page didn't take it"
+    },
+    "job": "About the job",
+    "requirements": "What the job requires"
   }
 }

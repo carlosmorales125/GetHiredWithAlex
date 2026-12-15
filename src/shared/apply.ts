@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { resumeForRunSchema } from './application';
+import { FILL_SOURCES } from './fill-sources';
 import { LANGUAGE_CODES } from './languages';
 import { personalItemSchema, savedAnswerSchema } from './personal';
 
@@ -40,15 +41,7 @@ export const applyInputSchema = z.strictObject({
 });
 export type ApplyInput = z.input<typeof applyInputSchema>;
 
-/** Where a value in the form came from, as the review shows it. */
-export const FILL_SOURCES = [
-  'personal',
-  'answer_bank',
-  'calculation',
-  'user',
-  'draft',
-  'file',
-] as const;
+export { FILL_SOURCES } from './fill-sources';
 export const fillEntrySchema = z.object({
   label: z.string(),
   value: z.string(),

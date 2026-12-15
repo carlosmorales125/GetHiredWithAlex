@@ -5,6 +5,7 @@ import type { ApplicationSummary } from '@shared/application';
 import { applyQuestionSchema, type ApplyAnswer } from '@shared/apply';
 import { createFormatters } from '@shared/format';
 import type { RunView } from '@shared/harness';
+import { CheaperModels } from '@/components/applications/cheaper-models';
 import { ConfirmButton } from '@/components/confirm-dialog';
 import { ExternalLink } from '@/components/external-link';
 import { useNoticeText } from '@/components/provider-notice';
@@ -93,6 +94,7 @@ export function Apply({
               {t('apply.cancel')}
             </Button>
           </div>
+          {question.agent && <CheaperModels />}
         </fieldset>
       )}
 

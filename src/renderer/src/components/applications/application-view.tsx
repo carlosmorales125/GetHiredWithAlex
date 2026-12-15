@@ -9,6 +9,7 @@ import { FitCheck, FitList, useResumeNames } from '@/components/applications/fit
 import { Apply } from '@/components/applications/apply';
 import { Files } from '@/components/applications/files';
 import { ReviewDocuments } from '@/components/applications/review';
+import { Tracking } from '@/components/applications/tracking';
 import { ChooseStyle } from '@/components/letters/choose-style';
 import { ApplicationStatus, stateOf } from '@/components/applications/status';
 import { ConfirmButton } from '@/components/confirm-dialog';
@@ -22,7 +23,16 @@ import { isolate } from '@/lib/words';
 import { useApplications, useJobs, useRuns } from '@/lib/queries';
 
 /** The documents are approved and written as files. */
-const READY = new Set(['documents_ready', 'applying', 'submitted']);
+const READY = new Set([
+  'documents_ready',
+  'applying',
+  'submitted',
+  'interviewing',
+  'offer',
+  'rejected',
+]);
+/** Applying is offered until the user says how it went on. */
+const APPLY = new Set(['documents_ready', 'applying', 'submitted']);
 
 const STEPS = [
   'assess_fit',
@@ -137,7 +147,8 @@ function Body({ application, run }: { application: ApplicationSummary; run: RunV
         />
       )}
       {READY.has(application.status) && <Files application={application} />}
-      {READY.has(application.status) && <Apply application={application} run={run} />}
+      {APPLY.has(application.status) && <Apply application={application} run={run} />}
+      {!asked && <Tracking application={application} />}
       {!asking && fits.length > 0 && (
         <section aria-labelledby="fit-title" className="mt-8 border-t border-border pt-6">
           <h2 id="fit-title" className="text-2xl font-bold">

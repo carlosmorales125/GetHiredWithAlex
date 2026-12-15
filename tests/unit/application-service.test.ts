@@ -528,3 +528,74 @@ describe('removing', () => {
     expect(runs.list().map((run) => run.id)).not.toContain(id);
   });
 });
+
+describe('tracking', () => {
+  /** An application whose documents are ready, as after the user approved them. */
+  function ready(jobId = addJob()): string {
+    const id = prepare(jobId);
+    database.client
+      .prepare("update applications set status = 'documents_ready' where id = ?")
+      .run(id);
+    return id;
+  }
+
+  it('lets the user say how it went, but not while Alex works on it', async () => {
+    const id = ready();
+    expect(service.setStatus(id, 'submitted')).toBe(true);
+    const sentAt = service.get(id)!.submittedAt;
+    expect(sentAt).toEqual(expect.any(Number));
+    expect(service.setStatus(id, 'interviewing')).toBe(true);
+    expect(service.setStatus(id, 'offer')).toBe(true);
+    // The day it was sent stays.
+    expect(service.get(id)).toMatchObject({ status: 'offer', submittedAt: sentAt });
+    expect(service.setStatus(id, 'rejected')).toBe(true);
+    expect(service.setStatus(id, 'not_a_match')).toBe(true);
+
+    const busy = prepare();
+    await waitForStart(1);
+    expect(service.setStatus(busy, 'submitted')).toBe(false);
+    expect(service.get(busy)!.status).not.toBe('submitted');
+  });
+
+  it('keeps the user’s notes', () => {
+    const id = ready();
+    service.setNotes(id, 'Called back on Monday.');
+    expect(service.get(id)!.notes).toBe('Called back on Monday.');
+  });
+
+  it('adds up what reading, the documents and the browser agent cost', () => {
+    const jobId = addJob();
+    database.client.prepare('update jobs set read_run_id = ? where id = ?').run('read-1', jobId);
+    const id = ready(jobId);
+    const insert = database.client.prepare(
+      `insert into llm_usage (run_id, task, provider, model, prompt_version, cost, created_at)
+       values (?, ?, 'openrouter', 'm', 'v1', ?, 0)`,
+    );
+    insert.run('read-1', 'resume', 0.01);
+    insert.run(id, 'resume', 0.02);
+    insert.run(id, 'cover_letter', 0.03);
+    insert.run(id, 'apply', 0.5);
+    // Local models and providers that don't say cost nothing that Alex knows of.
+    insert.run(id, 'apply', null);
+    insert.run('another run', 'resume', 9);
+    const { cost } = service.get(id)!;
+    expect(cost.reading).toBeCloseTo(0.01);
+    expect(cost.documents).toBeCloseTo(0.05);
+    expect(cost.agent).toBeCloseTo(0.5);
+  });
+
+  it('shows what the last fill did, without the values', () => {
+    const id = ready();
+    database.client.prepare('update applications set fill_log_json = ? where id = ?').run(
+      JSON.stringify([
+        { label: 'Email', source: 'personal', status: 'filled' },
+        { label: 'Gender', source: null, status: 'skipped' },
+      ]),
+      id,
+    );
+    expect(service.get(id)!.fillLog).toEqual([
+      { label: 'Email', source: 'personal', status: 'filled' },
+      { label: 'Gender', source: null, status: 'skipped' },
+    ]);
+  });
+});

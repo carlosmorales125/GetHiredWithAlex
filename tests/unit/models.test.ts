@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { estimateCost, problemsFor, type ModelInfo } from '@shared/models';
+import { cheaperForApply, estimateCost, problemsFor, type ModelInfo } from '@shared/models';
 
 const model = (changes: Partial<ModelInfo> = {}): ModelInfo => ({
   provider: 'openrouter',
@@ -59,5 +59,34 @@ describe('estimateCost', () => {
   });
   it('knows no price for a local model', () => {
     expect(estimateCost(model({ provider: 'local', price: null }), 'resume')).toBeNull();
+  });
+});
+
+describe('cheaperForApply', () => {
+  const priced = (id: string, perToken: number, tools: boolean | null = true): ModelInfo => ({
+    ...model({ id, name: id }),
+    tools,
+    price: { input: perToken, output: perToken, highestInput: perToken, highestOutput: perToken },
+  });
+  const models = [
+    priced('pricey', 0.00001),
+    priced('middle', 0.000005),
+    priced('cheap', 0.000001),
+    priced('cheaper', 0.0000005),
+    priced('cheapest', 0.0000001),
+    priced('no-tools', 0.0000001, false),
+    priced('free', 0),
+  ];
+
+  it('offers up to three models that can fill forms for less, cheapest first', () => {
+    const offered = cheaperForApply(models, { provider: 'openrouter', model: 'pricey' });
+    expect(offered.map(({ model }) => model.id)).toEqual(['free', 'cheapest', 'cheaper']);
+    expect(offered[1]!.cost).toBeCloseTo(0.0000001 * (400_000 + 10_000));
+  });
+
+  it('offers nothing for a free model, a local one, or none', () => {
+    expect(cheaperForApply(models, { provider: 'openrouter', model: 'free' })).toEqual([]);
+    expect(cheaperForApply(models, { provider: 'local', model: 'qwen3:4b' })).toEqual([]);
+    expect(cheaperForApply(models, null)).toEqual([]);
   });
 });

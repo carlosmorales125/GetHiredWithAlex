@@ -286,6 +286,9 @@ export class QueueService {
       }
       case 'not_a_match':
       case 'submitted':
+      case 'interviewing':
+      case 'offer':
+      case 'rejected':
         return { state: 'done' };
     }
   }

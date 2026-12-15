@@ -6,6 +6,7 @@ import { findBrowser } from '../../src/main/mcp/browsers';
 import { fullProfile } from '../fixtures/forms/common-fields';
 import { emptyJob } from '@shared/job';
 import { startModelServer, type ModelServer } from '../fixtures/local-server';
+import { GOOD_KEY, startOpenRouterStub } from '../fixtures/openrouter-server';
 import { startMockAts } from '../fixtures/mock-ats';
 import { expect, root, test } from './app';
 import { showTheme, violationsOn } from './layout';
@@ -251,4 +252,43 @@ test('forgets browser sign-ins after filling was stopped, with the browser close
     .split('\n')
     .filter((line) => line.includes(profile));
   expect(left).toEqual([]);
+});
+
+test('offers models that fill forms for less than a paid one, from the live prices', async ({
+  launch,
+}) => {
+  const openRouter = await startOpenRouterStub();
+  try {
+    const { page } = await launch({ ...env(), ALEX_OPENROUTER_URL: openRouter.url });
+    await readyToApply(page);
+    await page.evaluate(
+      async ({ key }) => {
+        await window.api.openRouter.saveKey({ key, remember: true });
+        await window.api.settings.set({
+          use_openrouter: true,
+          browser_agent: 'ask',
+          model_apply: { provider: 'openrouter', model: 'openai/gpt-6.3-astra' },
+        });
+      },
+      { key: GOOD_KEY },
+    );
+    const apply = page.getByRole('region', { name: 'Apply' });
+    await apply.getByRole('button', { name: 'Apply for this job' }).click();
+    await apply.getByText('Fill it for less with another model').click();
+    // The paid model in the list that costs less comes after the free ones, cheapest first.
+    const offered = apply.getByRole('listitem');
+    await expect(offered).toHaveCount(3);
+    await expect(apply.getByRole('button', { name: 'Use for filling forms' })).toHaveCount(3);
+    for (const theme of ['light', 'dark'] as const) {
+      await showTheme(page, theme);
+      expect(await violationsOn(page)).toEqual([]);
+    }
+    await offered.first().getByRole('button').click();
+    await expect(page.getByRole('status')).toHaveText(/^Alex now fills forms with /);
+    const chosen = await page.evaluate(() => window.api.settings.get());
+    expect(chosen.settings.model_apply?.provider).toBe('openrouter');
+    expect(chosen.settings.model_apply?.model).not.toBe('openai/gpt-6.3-astra');
+  } finally {
+    await openRouter.close();
+  }
 });

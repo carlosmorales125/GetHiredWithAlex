@@ -20,6 +20,7 @@ test('keeps the page away from Node and the outside', async ({ launch }) => {
       'applications',
       'apply',
       'harness',
+      'history',
       'initialAppearance',
       'jobs',
       'letters',

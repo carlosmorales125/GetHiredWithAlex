@@ -129,7 +129,8 @@ for (const [name, extra] of [
         data: { question: 'Tell us about yourself.', answer: '' },
       });
     });
-    await page.getByRole('navigation').first().getByRole('button').nth(3).click();
+    // Your details, by place: in right to left its name is shown backwards.
+    await page.getByRole('navigation').first().getByRole('button').nth(4).click();
     for (const category of [0, 1, 7, 8, 10]) {
       await page.getByRole('navigation').nth(1).getByRole('button').nth(category).click();
       for (const theme of ['light', 'dark'] as const) {

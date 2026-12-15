@@ -1,0 +1,52 @@
+{
+  "title": "History",
+  "lead": "Every application you started, how it went, and what it cost.",
+  "empty": "No applications yet. When Alex prepares documents for a job, the application shows here.",
+  "totals": {
+    "title": "Totals",
+    "week": "This week",
+    "month": "This month",
+    "added": "Started",
+    "sent": "Sent",
+    "cost": "Cost"
+  },
+  "filter": "Show",
+  "filters": {
+    "all": "All applications",
+    "in_progress": "In progress",
+    "submitted": "Sent",
+    "interviewing": "Interviewing",
+    "offer": "Offer",
+    "rejected": "Turned down",
+    "not_a_match": "Not a match"
+  },
+  "search": "Search by job or company",
+  "count": "{shown, plural, one {Showing # of {total, number}} other {Showing # of {total, number}}}",
+  "caption": "Your applications, newest first",
+  "column": {
+    "job": "Job",
+    "company": "Company",
+    "status": "Status",
+    "added": "Started",
+    "sent": "Sent",
+    "cost": "Cost (US dollars)",
+    "notes": "Notes"
+  },
+  "status": {
+    "waiting": "Waiting",
+    "working": "Alex is working on it",
+    "documents_ready": "Documents ready",
+    "applying": "Applying",
+    "submitted": "Sent",
+    "interviewing": "Interviewing",
+    "offer": "Offer",
+    "rejected": "Turned down",
+    "not_a_match": "Not a match"
+  },
+  "notSent": "Not yet",
+  "csv": {
+    "button": "Save as a spreadsheet (CSV)",
+    "saved": "The list is saved.",
+    "error": "Alex couldn't save the list. Try another folder."
+  }
+}

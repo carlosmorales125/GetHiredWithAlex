@@ -1,4 +1,4 @@
-import { copyFile } from 'node:fs/promises';
+import { copyFile, writeFile } from 'node:fs/promises';
 import { basename, extname, join } from 'node:path';
 import { app, BrowserWindow, dialog, Notification, powerSaveBlocker, shell } from 'electron';
 import type { ExternalLink } from '@shared/ipc-contract';
@@ -19,6 +19,28 @@ export class SystemService {
 
   showInFolder(path: string): void {
     shell.showItemInFolder(path);
+  }
+
+  /**
+   * Asks where to save a CSV file, in the user's Documents to begin with, and writes it as UTF-8
+   * with a byte order mark, which spreadsheets need to read accents right.
+   */
+  async saveText(
+    text: string,
+    words: { title: string; fileType: string; name: string },
+  ): Promise<'saved' | 'canceled'> {
+    const window = BrowserWindow.getFocusedWindow();
+    const options = {
+      title: words.title,
+      defaultPath: join(app.getPath('documents'), words.name),
+      filters: [{ name: words.fileType, extensions: ['csv'] }],
+    };
+    const { canceled, filePath } = window
+      ? await dialog.showSaveDialog(window, options)
+      : await dialog.showSaveDialog(options);
+    if (canceled || !filePath) return 'canceled';
+    await writeFile(filePath, `\uFEFF${text}`, 'utf8');
+    return 'saved';
   }
 
   /** Asks where to put a copy of a file, in the user's Documents to begin with. */

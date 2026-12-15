@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { FILL_SOURCES } from './fill-sources';
 import { LANGUAGE_CODES } from './languages';
 import { jobSchema } from './job';
 import { letterStyleSchema, MAX_LETTERS } from './letters';
@@ -241,8 +242,41 @@ export const APPLICATION_STATUSES = [
   'applying',
   /** The user said they sent it. */
   'submitted',
+  /** The user said how it went on after sending it. */
+  'interviewing',
+  'offer',
+  'rejected',
 ] as const;
 export type ApplicationStatus = (typeof APPLICATION_STATUSES)[number];
+
+/** Statuses the user can choose, when Alex isn't working on the application. */
+export const USER_STATUSES = [
+  'submitted',
+  'interviewing',
+  'offer',
+  'rejected',
+  'not_a_match',
+] as const satisfies readonly ApplicationStatus[];
+export const userStatusSchema = z.enum(USER_STATUSES);
+export type UserStatus = z.infer<typeof userStatusSchema>;
+
+export const NOTES_MAX = 10_000;
+
+/** What one field of the last fill was: never its value. */
+export const fillLogEntrySchema = z.object({
+  label: z.string(),
+  source: z.enum(FILL_SOURCES).nullable(),
+  status: z.enum(['filled', 'skipped', 'blocked', 'failed']),
+});
+export type FillLogEntry = z.infer<typeof fillLogEntrySchema>;
+
+/** US dollars Alex knows were spent; local models and providers that don't say add nothing. */
+export const applicationCostSchema = z.object({
+  reading: z.number(),
+  documents: z.number(),
+  agent: z.number(),
+});
+export type ApplicationCost = z.infer<typeof applicationCostSchema>;
 
 export const applicationSummarySchema = z.object({
   id: applicationIdSchema,
@@ -268,6 +302,11 @@ export const applicationSummarySchema = z.object({
   exportFailed: z.boolean(),
   /** When the user said they sent it. */
   submittedAt: z.number().nullable(),
+  notes: z.string(),
+  /** The last time Alex filled the form. */
+  fillLog: z.array(fillLogEntrySchema),
+  cost: applicationCostSchema,
+  createdAt: z.number(),
   updatedAt: z.number(),
 });
 export type ApplicationSummary = z.infer<typeof applicationSummarySchema>;

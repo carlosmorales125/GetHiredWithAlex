@@ -908,6 +908,8 @@ Each milestone ends with: `pnpm lint`, `pnpm typecheck` and `pnpm test` passing,
 5. `ExportService`: 2–3 clean, ATS-friendly HTML templates (single column, real text, no tables for layout); export PDF via `printToPDF` and DOCX via `docx`. File names like `Firstname_Lastname_Resume_Company.pdf`. Generate **tagged, accessible PDFs** (`printToPDF` with `generateTaggedPDF: true`, plus document outline), set the document language, and support RTL and non-Latin scripts in templates with the same bundled fonts.
 6. Version history per document.
 
+   *Built in M4:* writing starts when the user presses **Prepare documents**, not by itself (the queue is M7), and "resume after restart" is on the job in the Jobs screen until History exists (M7). The model points to resume entries; code fills in the facts. Fit is decided by code from quotes the model gives, one request per resume. Letters are grouped into styles by code; Word files give margins and text size, PDFs no layout. After approval the run ends; changing the documents starts again at the review with the saved versions.
+
 **Acceptance criteria**
 - For a fixture job and resume, the output passes the truthfulness check, and an injected fake employer is caught and sent back to `tailor_resume` (graph test with a fake model).
 - Killing the app during `write_cover_letter` and restarting resumes at that node without re-running `tailor_resume` (E2E test).

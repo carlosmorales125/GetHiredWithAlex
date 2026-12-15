@@ -1,3 +1,4 @@
+import { isIP } from 'node:net';
 import type { AgentAction } from '@shared/apply';
 import type { PageButton, PageField } from '../../mcp/snapshot';
 import { clickKind, type Control } from './submit';
@@ -75,6 +76,7 @@ const SHARED_SECOND_LEVEL = new Set([
 
 /** The name a site is registered under: acme.example for jobs.acme.example. */
 function siteOf(host: string): string {
+  if (isIP(host.replace(/^\[|\]$/g, '')) !== 0) return host;
   const labels = host.split('.');
   const shared =
     labels.length >= 3 && labels.at(-1)!.length === 2 && SHARED_SECOND_LEVEL.has(labels.at(-2)!);

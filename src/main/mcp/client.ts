@@ -2,6 +2,7 @@ import { createRequire } from 'node:module';
 import { dirname, join, sep } from 'node:path';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js';
+import type { Control } from '../harness/guards/submit';
 
 /** Where Playwright MCP's command is: outside the app's archive, so Electron can run it as Node. */
 export function mcpCliPath(): string {
@@ -85,6 +86,10 @@ export function mcpEnv(env: NodeJS.ProcessEnv = process.env): Record<string, str
   return { ...kept, ELECTRON_RUN_AS_NODE: '1' };
 }
 
+/** Reads what an element is, and nothing else. Never changes the page. */
+const DESCRIBE =
+  "(element) => ({ tag: element.tagName.toLowerCase(), type: typeof element.type === 'string' ? element.type : null, text: (element.innerText || element.value || element.getAttribute('aria-label') || '').slice(0, 200) })";
+
 /** The text of a tool's answer. */
 const textOf = (result: Record<string, unknown>) =>
   (Array.isArray(result.content) ? (result.content as { type?: string; text?: string }[]) : [])
@@ -106,6 +111,8 @@ export class McpClient {
       command: string;
       cliPath: string;
       args: string[];
+      /** Added to the minimal environment, such as where Chromium was downloaded to. */
+      env?: Record<string, string>;
     },
   ) {}
 
@@ -130,6 +137,36 @@ export class McpClient {
     return text;
   }
 
+  /**
+   * What an element really is and the text it shows, read with a fixed function written here.
+   * The model can never run code in the page; only this reader does.
+   */
+  async describe(ref: string, signal?: AbortSignal): Promise<Control | null> {
+    if (!/^(?:f\d+)?e\d+$/.test(ref)) return null;
+    const { client } = await this.connect();
+    const result = await client.callTool(
+      {
+        name: 'browser_evaluate',
+        arguments: { element: 'form element', target: ref, function: DESCRIBE },
+      },
+      undefined,
+      { ...(signal ? { signal } : {}), timeout: 30_000 },
+    );
+    if (result.isError) return null;
+    const json = /### Result\n([\s\S]*?)(?:\n### |$)/.exec(textOf(result))?.[1];
+    try {
+      const parsed = JSON.parse(json ?? 'null') as Partial<Control> | null;
+      if (!parsed || typeof parsed.tag !== 'string') return null;
+      return {
+        tag: parsed.tag,
+        type: typeof parsed.type === 'string' ? parsed.type : null,
+        text: typeof parsed.text === 'string' ? parsed.text : null,
+      };
+    } catch {
+      return null;
+    }
+  }
+
   async close(): Promise<void> {
     const connection = this.connection ?? (await this.starting?.catch(() => null));
     this.connection = null;
@@ -143,7 +180,7 @@ export class McpClient {
       const transport = new StdioClientTransport({
         command: this.options.command,
         args: [this.options.cliPath, ...this.options.args],
-        env: mcpEnv(),
+        env: { ...mcpEnv(), ...this.options.env },
         stderr: 'ignore',
       });
       const client = new Client({ name: 'alex', version: '1' });

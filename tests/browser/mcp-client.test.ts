@@ -116,6 +116,10 @@ describe('McpClient', () => {
       await client.call('browser_navigate', { url });
       const snapshot = await client.call('browser_snapshot', {});
       expect(snapshot).toContain('First name');
+      // What the element really is, read by Alex's own function.
+      const ref = /textbox "First name" \[ref=(e\d+)\]/.exec(snapshot)?.[1];
+      expect(await client.describe(ref!)).toEqual({ tag: 'input', type: 'text', text: '' });
+      expect(await client.describe('body')).toBeNull();
 
       const first = client.pid!;
       process.kill(first, 'SIGKILL');

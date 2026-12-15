@@ -3,7 +3,7 @@ import { totalmem } from 'node:os';
 import type { BrowserWindow } from 'electron';
 import { app, dialog, ipcMain, Menu, nativeTheme, net } from 'electron';
 import type { Appearance, IpcEvent, IpcEventPayload } from '@shared/ipc-contract';
-import { resolveUiLanguage } from '@shared/languages';
+import { LANGUAGE_CODES, resolveUiLanguage, type LanguageCode } from '@shared/languages';
 import { DEFAULT_ADDRESSES } from '@shared/local-server';
 import { registerAppScheme, serveApp } from './app-protocol';
 import { openDatabase, type AlexDatabase } from './db';
@@ -275,6 +275,45 @@ async function start(environment: Environment): Promise<void> {
     runs,
     browserAgent: () => settings.get().browser_agent,
     openJob: (url) => system.openExternal(url),
+    fillSetup: (id) => {
+      const application = applications.get(id);
+      const job = application && jobs.get(application.jobId)?.job;
+      if (!application || !job) return null;
+      const current = settings.get();
+      // The form's language: the posting's, else the documents'.
+      const language = [job.language, application.language].find((code): code is LanguageCode =>
+        (LANGUAGE_CODES as readonly string[]).includes(code ?? ''),
+      );
+      return {
+        company: job.company || null,
+        language: language ?? 'en',
+        files: {
+          resume: applications.fileOf(id, 'resume', 'pdf'),
+          cover_letter: applications.fileOf(id, 'letter', 'pdf'),
+        },
+        items: personal.list(),
+        answers: answers.list(),
+        resume:
+          resumes.forRun().find(({ id: resumeId }) => resumeId === application.resumeId) ?? null,
+        limits: {
+          maxSteps: current.agent_max_steps,
+          maxMinutes: current.agent_max_minutes,
+          maxCost: current.agent_max_cost,
+        },
+      };
+    },
+    keep: (where, question, answer) => {
+      try {
+        if (where === 'answers') {
+          answers.save({ question, answer, company: null });
+          return true;
+        }
+        return personal.add({ kind: 'custom', data: { question, answer } }).ok;
+      } catch {
+        // Alex never keeps such answers.
+        return false;
+      }
+    },
     onChange: () => send('applications:changed', applications.list()),
   });
   worker.onHarnessEvent((event) => runs.hear(event));

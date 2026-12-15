@@ -14,6 +14,7 @@ import type { Handlers } from '@shared/rpc';
 import { DocumentError, readDocument, readLayout } from '../main/documents/read';
 import { removeForbidden } from '../main/harness/guards/private-details';
 import { createHarness } from '../main/harness/service';
+import { createAgentBrowser } from '../main/mcp/agent-browser';
 
 /** In memory only. */
 const memory: { secrets: Secrets | null } = { secrets: null };
@@ -46,6 +47,17 @@ function serve(endpoint: Endpoint): void {
       openJob: async (url) => {
         await main.call('external:open', { url });
       },
+      browser: createAgentBrowser({
+        // Electron, run as Node, starts Playwright MCP and the browser download.
+        command: process.execPath,
+        folders: {
+          browsers: process.env.ALEX_BROWSER_DIR!,
+          profile: process.env.ALEX_BROWSER_PROFILE!,
+          output: process.env.ALEX_AGENT_OUTPUT!,
+        },
+        allowPrivate: process.env.ALEX_PRIVATE_PAGES === '1',
+        headless: process.env.ALEX_AGENT_HEADLESS === '1',
+      }),
       emit: ({ type, payload }) => main.emit(type, payload),
     });
   // Calls wait for the harness rather than fail.

@@ -60,6 +60,10 @@ export const settingsSchema = z.strictObject({
   model_cover_letter: modelRefSchema.nullable(),
   model_apply: modelRefSchema.nullable(),
   browser_agent: z.enum(['ask', 'always', 'off']),
+  /** Limits of one run of the browser agent. Cost in US dollars; 0 for none. */
+  agent_max_cost: z.number().min(0).max(100),
+  agent_max_steps: z.number().int().min(10).max(500),
+  agent_max_minutes: z.number().int().min(5).max(240),
   /**
    * When the user read the notice about AI providers outside this computer, which version, and
    * for which providers. A new version or another provider asks again.
@@ -111,6 +115,9 @@ export const DEFAULT_SETTINGS: Settings = {
   model_cover_letter: null,
   model_apply: null,
   browser_agent: 'ask',
+  agent_max_cost: 0.5,
+  agent_max_steps: 80,
+  agent_max_minutes: 20,
   provider_notice: null,
   onboarding: 'welcome',
 };

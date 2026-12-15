@@ -306,6 +306,12 @@ describe('the browse guard', () => {
     ]) {
       expect(isAllowedAddress(url, job), url).toBe(false);
     }
+    // An address by number is a site of its own.
+    expect(isAllowedAddress('http://127.0.0.1:5000/apply', 'http://127.0.0.1:5000/jobs/1')).toBe(
+      true,
+    );
+    expect(isAllowedAddress('http://10.0.0.1/', 'http://127.0.0.1:5000/jobs/1')).toBe(false);
+    expect(isAllowedAddress('http://192.168.0.1/', 'http://10.168.0.1/jobs/1')).toBe(false);
     // A job on a shared country domain doesn't open the whole country.
     expect(isAllowedAddress('https://other.co.uk/', 'https://jobs.acme.co.uk/1')).toBe(false);
     expect(isAllowedAddress('https://www.acme.co.uk/', 'https://jobs.acme.co.uk/1')).toBe(true);

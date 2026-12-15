@@ -3,6 +3,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { HarnessEvent } from '@shared/harness';
+import { DEFAULT_AGENT_LIMITS, type FillSetup } from '@shared/apply';
 import { emptyJob } from '@shared/job';
 import { openDatabase, type AlexDatabase } from '../../src/main/db';
 import { applications, jobs } from '../../src/main/db/schema';
@@ -17,6 +18,16 @@ let runs: RunService;
 let service: ApplyService;
 let agent: 'ask' | 'always' | 'off';
 let opened: string[];
+let kept: [string, string, string][];
+const SETUP: FillSetup = {
+  company: 'Acme',
+  language: 'en',
+  files: { resume: '/docs/resume.pdf', cover_letter: '/docs/letter.pdf' },
+  items: [],
+  answers: [],
+  resume: null,
+  limits: DEFAULT_AGENT_LIMITS,
+};
 
 function create() {
   runs = new RunService({
@@ -37,6 +48,11 @@ function create() {
     openJob: (url) => {
       opened.push(url);
       return Promise.resolve();
+    },
+    fillSetup: () => SETUP,
+    keep: (where, question, answer) => {
+      kept.push([where, question, answer]);
+      return true;
     },
     onChange: () => {},
   });
@@ -83,6 +99,7 @@ beforeEach(() => {
   calls = [];
   agent = 'ask';
   opened = [];
+  kept = [];
   create();
 });
 afterEach(() => {
@@ -99,7 +116,7 @@ describe('ApplyService', () => {
     expect(started()[0]).toMatchObject({
       runId: id,
       graph: 'apply',
-      input: { url: URL, mode: 'ask' },
+      input: { url: URL, mode: 'ask', fill: SETUP },
     });
   });
 
@@ -162,5 +179,43 @@ describe('ApplyService', () => {
     expect(await service.openJob(id)).toBe(true);
     expect(opened).toEqual([URL]);
     expect(await service.openJob(addApplication('documents_ready', null))).toBe(false);
+  });
+
+  it('fills the form right away when the user always wants the browser agent', async () => {
+    agent = 'always';
+    const id = addApplication();
+    await service.start(id);
+    expect(started()[0]).toMatchObject({ input: { url: URL, mode: 'agent', fill: SETUP } });
+  });
+
+  it('gives no browser agent to a job without a link', async () => {
+    agent = 'always';
+    const id = addApplication('documents_ready', null);
+    await service.start(id);
+    expect(started()[0]).toMatchObject({ input: { url: null, mode: 'ask', fill: null } });
+  });
+
+  it('keeps an answer the user chose to save, then passes it on', async () => {
+    const id = addApplication();
+    await service.start(id);
+    says({
+      type: 'harness:interrupt',
+      payload: {
+        runId: id,
+        question: {
+          kind: 'ask_person',
+          field: { label: 'Badge number', type: 'text' },
+          reason: 'unknown',
+        },
+      },
+    });
+    expect(await service.answer(id, { action: 'answer', value: 'B-12', save: 'details' })).toBe(
+      true,
+    );
+    expect(kept).toEqual([['details', 'Badge number', 'B-12']]);
+    expect(calls.at(-1)).toEqual([
+      'harness:answer',
+      expect.objectContaining({ answer: { action: 'answer', value: 'B-12', save: 'details' } }),
+    ]);
   });
 });

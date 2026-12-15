@@ -1,5 +1,11 @@
 import { eq } from 'drizzle-orm';
-import { applyAnswerSchema, applyQuestionSchema, type ApplyAnswer } from '@shared/apply';
+import {
+  applyAnswerSchema,
+  applyQuestionSchema,
+  type ApplyAnswer,
+  type ApplyInput,
+  type FillSetup,
+} from '@shared/apply';
 import { graphContracts } from '@shared/harness';
 import type { Settings } from '@shared/settings';
 import type { AlexDatabase } from '../db';
@@ -12,6 +18,10 @@ interface Options {
   browserAgent: () => Settings['browser_agent'];
   /** Opens a job in the user's own browser. */
   openJob: (url: string) => Promise<void>;
+  /** What the browser agent needs for this application, from it and Your details only. */
+  fillSetup: (id: string) => FillSetup | null;
+  /** Keeps an answer the user chose to save. False when Alex never keeps such a thing. */
+  keep: (where: 'details' | 'answers', question: string, answer: string) => boolean;
   onChange: () => void;
 }
 
@@ -38,10 +48,13 @@ export class ApplyService {
     const { runs } = this.options;
     if (row?.status !== 'documents_ready' || runs.busy) return false;
     const agent = this.options.browserAgent();
-    // The browser agent comes later; until then "always" asks too.
-    const mode = agent === 'off' ? 'myself' : 'ask';
+    const url = this.urlOf(id);
+    // The browser agent needs the job's own page to fill.
+    const fill = agent !== 'off' && url ? this.options.fillSetup(id) : null;
+    const mode = agent === 'off' ? 'myself' : agent === 'always' && fill ? 'agent' : 'ask';
     this.change(id, { status: 'applying', submittedAt: null });
-    const view = await runs.start(GRAPH, { url: this.urlOf(id), mode }, id);
+    const input: ApplyInput = { url, mode, fill };
+    const view = await runs.start(GRAPH, input, id);
     if (!view) {
       this.change(id, { status: 'documents_ready' });
       return false;
@@ -54,8 +67,14 @@ export class ApplyService {
     const { runs } = this.options;
     const view = runs.list().find((run) => run.id === id && run.graph === GRAPH);
     if (view?.status !== 'question' || runs.busy) return false;
-    if (!applyQuestionSchema.safeParse(view.question).success) return false;
-    await runs.answer(id, applyAnswerSchema.parse(answer));
+    const question = applyQuestionSchema.safeParse(view.question);
+    if (!question.success) return false;
+    const given = applyAnswerSchema.parse(answer);
+    // "Use and save": kept for next time first. The run uses it either way.
+    if (question.data.kind === 'ask_person' && given.action === 'answer' && given.save) {
+      this.options.keep(given.save, question.data.field.label, given.value);
+    }
+    await runs.answer(id, given);
     return true;
   }
 

@@ -37,6 +37,54 @@ export function mcpArgs(options: {
   ];
 }
 
+/**
+ * The only tools Alex calls. The guard checks each call's arguments too; this list stops anything
+ * else at the lowest level, such as running code in the page or pressing keys that could submit.
+ */
+export const MCP_TOOLS = new Set([
+  'browser_navigate',
+  'browser_snapshot',
+  'browser_click',
+  'browser_type',
+  'browser_select_option',
+  'browser_file_upload',
+  'browser_wait_for',
+  'browser_tabs',
+  'browser_close',
+]);
+
+/** What Playwright MCP and its browser need from the environment, and nothing else. */
+const PASSED_ON = [
+  'PATH',
+  'HOME',
+  'USERPROFILE',
+  'APPDATA',
+  'LOCALAPPDATA',
+  'PROGRAMFILES',
+  'PROGRAMFILES(X86)',
+  'SYSTEMROOT',
+  'SYSTEMDRIVE',
+  'WINDIR',
+  'TEMP',
+  'TMP',
+  'TMPDIR',
+  'LANG',
+  'LC_ALL',
+  'DISPLAY',
+  'WAYLAND_DISPLAY',
+  'XDG_RUNTIME_DIR',
+  'XAUTHORITY',
+  'DBUS_SESSION_BUS_ADDRESS',
+  'PLAYWRIGHT_BROWSERS_PATH',
+];
+
+export function mcpEnv(env: NodeJS.ProcessEnv = process.env): Record<string, string> {
+  const kept = Object.fromEntries(
+    PASSED_ON.flatMap((name) => (env[name] === undefined ? [] : [[name, env[name]]])),
+  );
+  return { ...kept, ELECTRON_RUN_AS_NODE: '1' };
+}
+
 /** The text of a tool's answer. */
 const textOf = (result: Record<string, unknown>) =>
   (Array.isArray(result.content) ? (result.content as { type?: string; text?: string }[]) : [])
@@ -71,6 +119,7 @@ export class McpClient {
 
   /** Calls one tool and gives back the text it answered. Throws when the tool reports an error. */
   async call(tool: string, args: Record<string, unknown>, signal?: AbortSignal): Promise<string> {
+    if (!MCP_TOOLS.has(tool)) throw new Error(`The tool ${tool} is not allowed`);
     const { client } = await this.connect();
     const result = await client.callTool({ name: tool, arguments: args }, undefined, {
       ...(signal ? { signal } : {}),
@@ -94,7 +143,7 @@ export class McpClient {
       const transport = new StdioClientTransport({
         command: this.options.command,
         args: [this.options.cliPath, ...this.options.args],
-        env: { ...(process.env as Record<string, string>), ELECTRON_RUN_AS_NODE: '1' },
+        env: mcpEnv(),
         stderr: 'ignore',
       });
       const client = new Client({ name: 'alex', version: '1' });

@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import type { AddressInfo } from 'node:net';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { findBrowser } from '../../src/main/mcp/browsers';
-import { McpClient, mcpArgs, mcpCliPath } from '../../src/main/mcp/client';
+import { McpClient, mcpArgs, mcpCliPath, mcpEnv } from '../../src/main/mcp/client';
 
 /** Needs Google Chrome. Runs headless, in a profile kept in memory. */
 const chrome = findBrowser() === 'chrome' && process.platform !== 'win32';
@@ -61,6 +61,30 @@ describe('McpClient', () => {
       '--timeout-navigation',
       '60000',
     ]);
+  });
+
+  it('refuses tools Alex never uses, before anything starts', async () => {
+    const client = new McpClient({ command: process.execPath, cliPath: mcpCliPath(), args: [] });
+    for (const tool of ['browser_evaluate', 'browser_run_code_unsafe', 'browser_press_key']) {
+      await expect(client.call(tool, {})).rejects.toThrow('not allowed');
+    }
+    expect(client.running).toBe(false);
+  });
+
+  it('gives Playwright MCP only what it needs from the environment', () => {
+    const env = mcpEnv({
+      PATH: '/usr/bin',
+      HOME: '/Users/maya',
+      OPENROUTER_API_KEY: 'sk-or-secret',
+      ALEX_CHECKPOINTS_FILE: '/data/checkpoints.db',
+      DISPLAY: ':0',
+    });
+    expect(env).toEqual({
+      PATH: '/usr/bin',
+      HOME: '/Users/maya',
+      DISPLAY: ':0',
+      ELECTRON_RUN_AS_NODE: '1',
+    });
   });
 
   it.skipIf(!chrome)(

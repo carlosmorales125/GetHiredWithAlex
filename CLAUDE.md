@@ -10,7 +10,8 @@ The full plan with milestones and acceptance criteria is in `docs/IMPLEMENTATION
 - Current milestone: M4 (tailored resume and cover letter)
 - Done: M3 (job intake)
   - Built: the Jobs screen (links or pasted text), reading pages in a hidden window, public data of Greenhouse, Lever, Ashby and Workday, and the first nodes of the application graph (`ingest_job`, `extract_job`, `check_job`). Checked on macOS arm64 in the packaged app with five real public postings and `qwen3:4b`.
-  - Jobs are read one at a time as they are added. The queue, its cap and the `applications` table come with M4 and M7. A job's `run_id` is the `thread_id` of its application run.
+  - Jobs are read one at a time as they are added. The queue and its cap come with M7. A job's `run_id` is the run that reads it. Preparing documents is a separate run of the same `application` graph, whose id is the `applications` row's id; services only touch finished runs whose id is their own.
+  - `legal/privacy.md` (M11) must also cover resume content and sample letters sent to the chosen provider for the fit check, tailoring and style analysis.
 - Done: M2 (base resume library)
   - Built: import of PDF, DOCX, TXT and MD, the resume library (Resumes screen and Settings), the form editor, and the first setup. Checked on macOS arm64 with stand-ins and with `qwen3:4b` on a real Ollama.
   - Small models such as `llama3.2` (3B) leave things out or fail on some resumes. Alex shows what is missing.

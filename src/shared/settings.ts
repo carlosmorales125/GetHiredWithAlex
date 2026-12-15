@@ -1,5 +1,6 @@
 import { LETTER_LENGTHS, LETTER_TONES } from './letters';
 import { z } from 'zod';
+import { QUEUE_MAX, queueBatchSchema } from './queue';
 import { LANGUAGE_CODES } from './languages';
 import { DEFAULT_ADDRESSES, localServerSchema } from './local-server';
 import { modelRefSchema } from './models';
@@ -75,6 +76,16 @@ export const settingsSchema = z.strictObject({
       at: z.number().int(),
     })
     .nullable(),
+  /** The most jobs the queue holds at a time. */
+  queue_max: z.number().int().min(1).max(QUEUE_MAX),
+  /** After Alex starts again, whether the queue goes on by itself. */
+  queue_on_start: z.enum(['resume', 'ask']),
+  /** The last choice of how far Alex takes the jobs it is given. */
+  queue_batch: queueBatchSchema,
+  /** The user paused the queue. */
+  queue_paused: z.boolean(),
+  /** On Windows and Linux, closing the window keeps Alex working in the tray. */
+  tray: z.boolean(),
   /** The step of the first setup the user is at. */
   onboarding: z.enum([...ONBOARDING_STEPS, 'done']),
 });
@@ -119,6 +130,11 @@ export const DEFAULT_SETTINGS: Settings = {
   agent_max_steps: 80,
   agent_max_minutes: 20,
   provider_notice: null,
+  queue_max: 25,
+  queue_on_start: 'resume',
+  queue_batch: 'documents',
+  queue_paused: false,
+  tray: false,
   onboarding: 'welcome',
 };
 

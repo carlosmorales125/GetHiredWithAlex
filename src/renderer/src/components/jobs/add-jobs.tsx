@@ -75,7 +75,8 @@ function LinksForm() {
   const links = linesOf(text);
   const tooMany = links.length > MAX_LINKS;
   const add = useMutation({
-    mutationFn: (input: { links: string[]; again: boolean }) => window.api.jobs.addLinks(input),
+    mutationFn: (input: { links: string[]; again: boolean }) =>
+      window.api.jobs.addLinks({ ...input, batch: 'read' }),
     onSuccess: (reply, { again }) => {
       setResult(reply);
       // What was wrong stays, to be corrected.
@@ -137,9 +138,9 @@ function TextForm() {
   const [text, setText] = useState('');
   const field = useRef<HTMLTextAreaElement>(null);
   const add = useMutation({
-    mutationFn: (again: boolean) => window.api.jobs.addText({ text, again }),
+    mutationFn: (again: boolean) => window.api.jobs.addText({ text, again, batch: 'read' }),
     onSuccess: (added) => {
-      if (!added) return;
+      if (added !== 'added') return;
       setText('');
       announce(t('add.added', { count: 1 }));
     },
@@ -161,7 +162,7 @@ function TextForm() {
       onSubmit={() => text.trim() && !add.isPending && add.mutate(false)}
     >
       {add.isError && <ProblemText>{t('add.error')}</ProblemText>}
-      {add.data === false && (
+      {add.data === 'known' && (
         <div>
           <p>{t('add.knownText')}</p>
           <Button

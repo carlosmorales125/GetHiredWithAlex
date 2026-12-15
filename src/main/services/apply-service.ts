@@ -4,6 +4,7 @@ import {
   applyQuestionSchema,
   type ApplyAnswer,
   type ApplyInput,
+  type FillEntry,
   type FillSetup,
 } from '@shared/apply';
 import { graphContracts } from '@shared/harness';
@@ -29,8 +30,18 @@ interface Options {
   forgetSignIns: () => Promise<void>;
   /** Keeps an answer the user chose to save. False when Alex never keeps such a thing. */
   keep: (where: 'details' | 'answers', question: string, answer: string) => boolean;
+  /** Asks the queue to start what comes next. */
+  next?: () => void;
+  /** Puts the job first in the queue, for something the user started. */
+  toFront?: (jobId: string) => void;
+  /** Applying for the job is over, however it ended: the queue doesn't start it again. */
+  applied?: (jobId: string) => void;
   onChange: () => void;
 }
+
+/** What the fill log keeps: never the values, which stay in Your details. */
+const logOf = (fills: FillEntry[]) =>
+  fills.map(({ label, source, status }) => ({ label, source, status }));
 
 const GRAPH = 'apply';
 
@@ -49,18 +60,28 @@ export class ApplyService {
     }
   }
 
-  /** False unless the documents are ready and Alex is free. */
-  async start(id: string): Promise<boolean> {
+  /**
+   * Starts applying, or, while Alex is busy, next in line. False unless the documents are ready.
+   * `fill`: the user chose to have Alex fill the form when adding the job.
+   */
+  async start(id: string, how: 'asked' | 'fill' = 'asked'): Promise<boolean> {
     const row = this.row(id);
     const { runs } = this.options;
-    if (row?.status !== 'documents_ready' || runs.busy) return false;
+    if (row?.status !== 'documents_ready') return false;
+    if (runs.busy) {
+      if (how === 'fill') return false;
+      this.change(id, { applyRequested: true });
+      this.options.toFront?.(row.jobId);
+      return true;
+    }
     const agent = this.options.browserAgent();
     const url = this.urlOf(id);
     // The browser agent needs the job's own page to fill.
     const fill = agent !== 'off' && url ? this.options.fillSetup(id) : null;
-    const unasked = agent === 'always' && fill !== null && (await this.options.noticeRead());
+    const wanted = agent === 'always' || how === 'fill';
+    const unasked = wanted && fill !== null && (await this.options.noticeRead());
     const mode = agent === 'off' ? 'myself' : unasked ? 'agent' : 'ask';
-    this.change(id, { status: 'applying', submittedAt: null });
+    this.change(id, { status: 'applying', submittedAt: null, applyRequested: false });
     const input: ApplyInput = { url, mode, fill };
     const view = await runs.start(GRAPH, input, id);
     if (!view) {
@@ -70,11 +91,11 @@ export class ApplyService {
     return true;
   }
 
-  /** False when there is no such question, or Alex is busy with something else. */
+  /** False when there is no such question. While Alex is busy, the answer waits its turn. */
   async answer(id: string, answer: ApplyAnswer): Promise<boolean> {
     const { runs } = this.options;
     const view = runs.list().find((run) => run.id === id && run.graph === GRAPH);
-    if (view?.status !== 'question' || runs.busy) return false;
+    if (view?.status !== 'question' || this.row(id)?.answerJson) return false;
     const question = applyQuestionSchema.safeParse(view.question);
     if (!question.success) return false;
     const given = applyAnswerSchema.parse(answer);
@@ -87,6 +108,10 @@ export class ApplyService {
     ) {
       this.options.keep(given.save, question.data.field.label, given.value);
     }
+    if (runs.busy) {
+      this.change(id, { answerJson: JSON.stringify(given) });
+      return true;
+    }
     await runs.answer(id, given);
     return true;
   }
@@ -98,7 +123,18 @@ export class ApplyService {
       await runs.cancel(id);
       await runs.discard(id);
     }
-    if (this.row(id)?.status === 'applying') this.change(id, { status: 'documents_ready' });
+    const row = this.row(id);
+    if (!row) return;
+    const stopped = row.status === 'applying' ? { status: 'documents_ready' } : {};
+    this.change(id, { ...stopped, answerJson: null, applyRequested: false });
+    this.options.applied?.(row.jobId);
+  }
+
+  /** Applications the user asked to apply for while Alex was busy, by job. */
+  requested(): { id: string; jobId: string }[] {
+    return this.rows()
+      .filter((row) => row.applyRequested && row.status === 'documents_ready')
+      .map(({ id, jobId }) => ({ id, jobId }));
   }
 
   /** False while an application is being applied for: its browser may be open. */
@@ -125,10 +161,15 @@ export class ApplyService {
       if (view.graph !== GRAPH || view.status !== 'done' || !this.row(view.id)) continue;
       const result = graphContracts.apply.result.safeParse(view.result);
       const sent = result.success && result.data.outcome === 'submitted';
+      const fills = result.success ? result.data.fills : [];
       this.change(view.id, {
         status: sent ? 'submitted' : 'documents_ready',
         submittedAt: sent ? Date.now() : null,
+        // A run that filled nothing keeps the log of the last one that did.
+        ...(fills.length > 0 ? { fillLogJson: JSON.stringify(logOf(fills)) } : {}),
       });
+      const jobId = this.row(view.id)?.jobId;
+      if (jobId) this.options.applied?.(jobId);
       void this.options.runs.discard(view.id);
     }
   }

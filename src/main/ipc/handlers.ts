@@ -131,8 +131,8 @@ export function registerHandlers(
 
   handle('jobs:list', () => jobs.list());
   handle('jobs:get', (id) => jobs.get(id));
-  handle('jobs:addLinks', ({ links, again }) => jobs.addLinks(links, again));
-  handle('jobs:addText', ({ text, again }) => jobs.addText(text, again));
+  handle('jobs:addLinks', ({ links, again, batch }) => jobs.addLinks(links, again, batch));
+  handle('jobs:addText', ({ text, again, batch }) => jobs.addText(text, again, batch));
   handle('jobs:giveText', ({ id, text }) => jobs.giveText(id, text));
   handle('jobs:save', ({ id, job }) => jobs.save(id, job));
   handle('jobs:readAgain', (id) => jobs.readAgain(id));

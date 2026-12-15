@@ -1,5 +1,6 @@
 import {
   copyFileSync,
+  cpSync,
   existsSync,
   mkdtempSync,
   readFileSync,
@@ -193,5 +194,53 @@ describe('looksEncrypted', () => {
     rmSync(file);
     openDatabase({ file, migrationsFolder, key: 'ab'.repeat(32) }).close();
     expect(looksEncrypted(file)).toBe(true);
+  });
+});
+
+describe('the queue migration', () => {
+  it('puts jobs still being worked on in the queue, in the order they were added', () => {
+    // A database from before the queue: every migration up to it.
+    const before = join(dir, 'migrations before the queue');
+    cpSync(migrationsFolder, before, { recursive: true });
+    rmSync(join(before, '0011_queue.sql'));
+    const journal = join(before, 'meta/_journal.json');
+    const entries = (JSON.parse(readFileSync(journal, 'utf8')) as { entries: { tag: string }[] })
+      .entries;
+    writeFileSync(
+      journal,
+      JSON.stringify({
+        version: '7',
+        dialect: 'sqlite',
+        entries: entries.filter(({ tag }) => tag !== '0011_queue'),
+      }),
+    );
+    const file = join(dir, 'old.db');
+    const old = openDatabase({ file, migrationsFolder: before });
+    const job = old.client.prepare(
+      'insert into jobs (id, url, structured_json, problem, created_at, updated_at) values (?, ?, ?, ?, 1, 1)',
+    );
+    const application = old.client.prepare(
+      "insert into applications (id, job_id, status, language, created_at, updated_at) values (?, ?, ?, 'en', 1, 1)",
+    );
+    job.run('unread', 'https://a.example/1', null, null);
+    job.run('read', 'https://a.example/2', '{}', null);
+    job.run('broken', 'https://a.example/3', null, 'blocked');
+    job.run('preparing', 'https://a.example/4', '{}', null);
+    application.run('a1', 'preparing', 'working');
+    job.run('sent', 'https://a.example/5', '{}', null);
+    application.run('a2', 'sent', 'submitted');
+    old.close();
+
+    const { client } = connect('old.db');
+    const rows = client
+      .prepare('select id, queue_position as position, batch from jobs order by rowid')
+      .all() as { id: string; position: number | null; batch: string }[];
+    expect(rows).toEqual([
+      { id: 'unread', position: 1, batch: 'read' },
+      { id: 'read', position: null, batch: 'read' },
+      { id: 'broken', position: null, batch: 'read' },
+      { id: 'preparing', position: 4, batch: 'documents' },
+      { id: 'sent', position: null, batch: 'documents' },
+    ]);
   });
 });

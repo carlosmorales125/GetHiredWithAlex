@@ -76,6 +76,14 @@ export const jobs = sqliteTable('jobs', {
   problem: text('problem'),
   /** The run that reads it. Null when it is finished, or still waiting for its turn. */
   runId: text('run_id'),
+  /** The last run that read it, kept for its cost. */
+  readRunId: text('read_run_id'),
+  /** Its place in the queue, lowest first. Null when there is nothing left to do for it. */
+  queuePosition: integer('queue_position'),
+  /** How far Alex takes it on its own: see `QUEUE_BATCHES`. */
+  batch: text('batch').notNull().default('documents'),
+  /** The user said to go on although it looks like another job in the list. */
+  duplicateOk: integer('duplicate_ok', { mode: 'boolean' }).notNull().default(false),
   createdAt: integer('created_at').notNull(),
   updatedAt: integer('updated_at').notNull(),
 });
@@ -103,6 +111,12 @@ export const applications = sqliteTable('applications', {
   filesJson: text('files_json'),
   /** When the user said they sent it. */
   submittedAt: integer('submitted_at'),
+  /** The user's own notes. */
+  notes: text('notes').notNull().default(''),
+  /** What the browser agent did last time: labels, sources and statuses, never the values. */
+  fillLogJson: text('fill_log_json'),
+  /** The user clicked Apply while Alex was busy: it starts when Alex is free. */
+  applyRequested: integer('apply_requested', { mode: 'boolean' }).notNull().default(false),
   createdAt: integer('created_at').notNull(),
   updatedAt: integer('updated_at').notNull(),
 });

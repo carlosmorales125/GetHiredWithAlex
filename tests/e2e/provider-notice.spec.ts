@@ -42,7 +42,7 @@ async function addResumeAndJob(page: Page) {
     .poll(() => page.evaluate(async () => (await window.api.resumes.list())[0]?.ready))
     .toBe(true);
   server.state.answers = [JSON.stringify(physicianJob)];
-  await page.evaluate((text) => window.api.jobs.addText({ text, again: false }), posting);
+  await page.evaluate((text) => window.api.jobs.addText({ text, again: false, batch: 'read' }), posting);
   await expect
     .poll(() => page.evaluate(async () => (await window.api.jobs.list())[0]?.ready))
     .toBe(true);

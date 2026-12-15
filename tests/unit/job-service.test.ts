@@ -6,6 +6,8 @@ import type { HarnessEvent } from '@shared/harness';
 import { emptyJob, pastedPage, type Job } from '@shared/job';
 import { openDatabase, type AlexDatabase } from '../../src/main/db';
 import { JobService } from '../../src/main/services/job-service';
+import { QueueService } from '../../src/main/services/queue-service';
+import { DEFAULT_SETTINGS } from '@shared/settings';
 import { RunService } from '../../src/main/services/run-service';
 
 const LINK = 'https://example.com/jobs/1';
@@ -18,6 +20,7 @@ let database: AlexDatabase;
 let calls: [string, Record<string, unknown>][];
 let runs: RunService;
 let service: JobService;
+let queue: QueueService;
 
 function create() {
   runs = new RunService({
@@ -29,10 +32,29 @@ function create() {
         method === 'harness:question' ? { question: null } : undefined,
       ) as Promise<never>;
     },
-    onChange: () => service?.runsChanged(),
+    onChange: () => {
+      service?.runsChanged();
+      queue?.runsChanged();
+    },
     onPage: (runId, read) => service.pageRead(runId, read),
   });
-  service = new JobService({ database, runs, onChange: () => {} });
+  service = new JobService({
+    database,
+    runs,
+    queueMax: () => 25,
+    next: () => queue.next(),
+    onChange: () => {},
+  });
+  // A queue that only reads jobs.
+  queue = new QueueService({
+    runs,
+    jobs: service,
+    applications: { list: () => [], answered: () => [] } as never,
+    apply: { requested: () => [] } as never,
+    settings: () => DEFAULT_SETTINGS,
+    saveSettings: () => {},
+    onChange: () => {},
+  });
 }
 beforeEach(() => {
   folder = mkdtempSync(join(tmpdir(), 'alex jobs '));
@@ -60,7 +82,12 @@ const only = () => service.list()[0]!;
 describe('adding jobs', () => {
   it('reads links one after the other, in the order they were given', async () => {
     const links = [LINK, 'example.com/jobs/2'];
-    expect(service.addLinks(links, false)).toEqual({ added: 2, known: [], invalid: [] });
+    expect(service.addLinks(links, false, 'read')).toEqual({
+      added: 2,
+      known: [],
+      invalid: [],
+      full: [],
+    });
     await waitForStart(1);
     expect(started()[0]).toMatchObject({ graph: 'application', input: { url: LINK, page: null } });
     expect(service.list().map(({ runId }) => runId !== null)).toEqual([true, false]);
@@ -76,30 +103,36 @@ describe('adding jobs', () => {
   });
 
   it('points out links that make no sense or are there already', () => {
-    service.addLinks([LINK], false);
+    service.addLinks([LINK], false, 'read');
     const links = ['nurse', '', `${LINK}?utm_source=mail`, LINK, 'https://example.com/jobs/2'];
-    expect(service.addLinks([...links, links[4]!], false)).toEqual({
+    expect(service.addLinks([...links, links[4]!], false, 'read')).toEqual({
       added: 1,
       // The same job twice, once with tracking added.
       known: [links[2]],
       invalid: ['nurse'],
+      full: [],
     });
-    expect(service.addLinks([LINK], true)).toEqual({ added: 1, known: [], invalid: [] });
+    expect(service.addLinks([LINK], true, 'read')).toEqual({
+      added: 1,
+      known: [],
+      invalid: [],
+      full: [],
+    });
     expect(service.list()).toHaveLength(3);
     // Once is enough to say so.
-    expect(service.addLinks([LINK, LINK], false).known).toEqual([LINK]);
+    expect(service.addLinks([LINK, LINK], false, 'read').known).toEqual([LINK]);
   });
 
   it('takes a pasted posting, and notices the same one', async () => {
-    expect(service.addText(TEXT, false)).toBe(true);
-    expect(service.addText(` ${TEXT}\n`, false)).toBe(false);
-    expect(service.addText(TEXT, true)).toBe(true);
+    expect(service.addText(TEXT, false, 'read')).toBe('added');
+    expect(service.addText(` ${TEXT}\n`, false, 'read')).toBe('known');
+    expect(service.addText(TEXT, true, 'read')).toBe('added');
     await waitForStart(1);
     expect(started()[0]).toMatchObject({ input: { url: null, page: pastedPage(TEXT.trim()) } });
   });
 
   it('marks a job with the same company and title as one before it', async () => {
-    service.addLinks([LINK, 'https://other.example/a'], false);
+    service.addLinks([LINK, 'https://other.example/a'], false, 'read');
     await waitForStart(1);
     finish(0);
     await waitForStart(2);
@@ -120,7 +153,7 @@ describe('runs of others', () => {
 
 describe('when something goes wrong', () => {
   it('asks for the text when the page cannot be read, and goes on with the next job', async () => {
-    service.addLinks([LINK, 'https://example.com/jobs/2'], false);
+    service.addLinks([LINK, 'https://example.com/jobs/2'], false, 'read');
     await waitForStart(1);
     finish(0, { job: null, problem: 'blocked' });
     await waitForStart(2);
@@ -134,12 +167,12 @@ describe('when something goes wrong', () => {
   });
 
   it('keeps what the page said when the model fails', async () => {
-    service.addLinks([LINK], false);
+    service.addLinks([LINK], false, 'read');
     await waitForStart(1);
     const runId = runOf(0);
     says({ type: 'harness:progress', payload: { runId, finishedNode: 'ingest_job', page } });
     expect(only()).toMatchObject({ title: 'Night Nurse', company: 'Peachtree Valley' });
-    says({ type: 'harness:error', payload: { runId, error: 'no_model' } });
+    says({ type: 'harness:error', payload: { runId, error: 'bad_answer' } });
     expect(only()).toMatchObject({ ready: false, runId });
 
     await service.readAgain(only().id);
@@ -148,7 +181,7 @@ describe('when something goes wrong', () => {
   });
 
   it('opens the page again when that was the problem', async () => {
-    service.addLinks([LINK], false);
+    service.addLinks([LINK], false, 'read');
     await waitForStart(1);
     finish(0, { job: null, problem: 'unreachable' });
     await service.readAgain(only().id);
@@ -157,7 +190,7 @@ describe('when something goes wrong', () => {
   });
 
   it('can be filled in by hand, starting with what the page said', async () => {
-    service.addLinks([LINK], false);
+    service.addLinks([LINK], false, 'read');
     await waitForStart(1);
     const runId = runOf(0);
     says({ type: 'harness:progress', payload: { runId, finishedNode: 'ingest_job', page } });
@@ -167,26 +200,29 @@ describe('when something goes wrong', () => {
     expect(runs.list()).toEqual([]);
   });
 
-  it('waits for the user after Alex was closed halfway', async () => {
-    service.addLinks([LINK], false);
+  it('goes on reading after Alex was closed halfway', async () => {
+    service.addLinks([LINK], false, 'read');
     await waitForStart(1);
     create();
     expect(runs.list()).toMatchObject([{ id: only().runId, status: 'stopped' }]);
-    service.startNext();
+    queue.next();
+    await vi.waitFor(() =>
+      expect(calls.filter(([method]) => method === 'harness:resume')).toHaveLength(1),
+    );
     expect(started()).toHaveLength(1);
   });
 
   it('starts over when the run is gone', async () => {
-    service.addLinks([LINK], false);
+    service.addLinks([LINK], false, 'read');
     await waitForStart(1);
     database.client.exec('DELETE FROM agent_runs');
     create();
-    service.startNext();
+    queue.next();
     await waitForStart(2);
   });
 
   it('ignores a result that arrives after the user took over', async () => {
-    service.addLinks([LINK], false);
+    service.addLinks([LINK], false, 'read');
     await waitForStart(1);
     await service.fillInByHand(only().id);
     service.save(only().id, { ...emptyJob(), title: 'Mine' });
@@ -197,7 +233,7 @@ describe('when something goes wrong', () => {
 
 describe('changing and deleting', () => {
   it('saves changes', async () => {
-    service.addText(TEXT, false);
+    service.addText(TEXT, false, 'read');
     await waitForStart(1);
     finish(0);
     service.save(only().id, { ...job, requirementsMust: ['RN license'] });
@@ -205,7 +241,7 @@ describe('changing and deleting', () => {
   });
 
   it('leaves nothing behind after deleting, and stops reading it', async () => {
-    service.addText(`${TEXT} XQZSECRET`, false);
+    service.addText(`${TEXT} XQZSECRET`, false, 'read');
     await waitForStart(1);
     const runId = runOf(0);
     await service.remove(only().id);

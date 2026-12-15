@@ -29,6 +29,7 @@ import {
 } from './application';
 import { applyAnswerSchema } from './apply';
 import { runIdSchema, runViewSchema } from './harness';
+import { queueBatchSchema } from './queue';
 import { LANGUAGE_CODES, PSEUDO_RTL } from './languages';
 import { LOCAL_SERVER_KINDS } from './local-server';
 import { modelOverviewSchema } from './models';
@@ -222,13 +223,14 @@ export const ipcContract = {
     input: z.strictObject({
       links: z.array(z.string().max(4_000)).min(1).max(MAX_LINKS),
       again: z.boolean(),
+      batch: queueBatchSchema,
     }),
     output: linksResultSchema,
   },
-  /** False when the same text is in the list already. */
+  /** `known`: the same text is in the list already. `full`: the queue is full. */
   'jobs:addText': {
-    input: z.strictObject({ text: jobTextSchema, again: z.boolean() }),
-    output: z.boolean(),
+    input: z.strictObject({ text: jobTextSchema, again: z.boolean(), batch: queueBatchSchema }),
+    output: z.enum(['added', 'known', 'full']),
   },
   /** The posting of a job whose page couldn't be read. */
   'jobs:giveText': {

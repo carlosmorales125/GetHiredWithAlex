@@ -9,7 +9,7 @@ import {
   claimSchema,
   documentVersionSchema,
   resumeFitSchema,
-  runAnswerSchema,
+
   type ApplicationAnswer,
   type ApplicationInput,
   type ApplicationStatus,
@@ -37,6 +37,10 @@ export type ApplicationStyles = { [K in StyleKey]-?: Exclude<ApplicationInput[K]
 interface Options {
   database: AlexDatabase | null;
   runs: RunService;
+  /** Asks the queue to start what comes next. */
+  next?: () => void;
+  /** Puts the job first in the queue, for something the user started. */
+  toFront?: (jobId: string) => void;
   /** The job as it was read or filled in. Null until then. */
   job: (jobId: string) => Job | null;
   /** The base resumes that are ready, the default one first, without contact details. */
@@ -128,8 +132,18 @@ export class ApplicationService {
     return row ? toSummary(row) : null;
   }
 
-  /** Starts an application for a job, or gives the one it has. */
+  /** Starts an application for a job, next in line, or gives the one it has. */
   prepare(jobId: string): PrepareResult {
+    const result = this.create(jobId);
+    if (result.ok && this.row(result.id)?.status === 'waiting') {
+      this.options.toFront?.(jobId);
+      this.next();
+    }
+    return result;
+  }
+
+  /** Adds an application for a job that waits for its turn, or gives the one it has. */
+  create(jobId: string): PrepareResult {
     const job = this.options.job(jobId);
     if (!job) return { ok: false, problem: 'job_not_ready' };
     if (this.options.resumes().length === 0) return { ok: false, problem: 'no_resume' };
@@ -155,32 +169,52 @@ export class ApplicationService {
         .run();
       this.options.onChange();
     }
-    this.startNext();
     return { ok: true, id };
   }
 
-  /** Sends answers that waited, then starts the next application that waits, unless Alex is busy. */
-  startNext(): void {
+  /** Starts preparing documents for an application that waits. False when Alex can't now. */
+  start(id: string): boolean {
     const { runs } = this.options;
-    for (const row of this.rows()) {
-      if (runs.busy) return;
-      const answer = parseOr(runAnswerSchema.nullable(), row.answerJson, null);
-      if (!answer || runs.list().find(({ id }) => id === row.id)?.status !== 'question') continue;
-      this.change(row.id, { answerJson: null });
-      void runs.answer(row.id, answer);
-    }
-    if (runs.busy) return;
-    const next = this.rows().find((row) => row.status === 'waiting');
-    if (!next) return;
-    const input = this.inputFor(next);
+    const row = this.row(id);
+    if (row?.status !== 'waiting' || runs.busy) return false;
+    const input = this.inputFor(row);
     if (!input) {
       // Its job or every resume was deleted in the meantime.
-      this.change(next.id, { status: 'not_a_match' });
-      return;
+      this.change(id, { status: 'not_a_match' });
+      return false;
     }
     // Saved first, so the result can't arrive before it is known whose it is.
-    this.change(next.id, { status: 'working' });
-    void runs.start('application', input, next.id);
+    this.change(id, { status: 'working' });
+    void runs.start('application', input, id);
+    return true;
+  }
+
+  /** Applications with an answer that waits until Alex is free, the oldest first. */
+  answered(): { id: string; jobId: string; at: number }[] {
+    return this.rows()
+      .filter((row) => row.answerJson !== null)
+      .map((row) => ({ id: row.id, jobId: row.jobId, at: row.updatedAt }))
+      .sort((one, other) => one.at - other.at);
+  }
+
+  /**
+   * Keeps an answer until Alex is free, for either of the application's runs. Its run checks it
+   * when it gets it.
+   */
+  keepAnswer(id: string, answer: unknown): void {
+    if (this.row(id)) this.change(id, { answerJson: JSON.stringify(answer) });
+  }
+
+  /** Sends an answer that waited. False when its question is gone, or Alex is busy. */
+  sendAnswer(id: string): boolean {
+    const { runs } = this.options;
+    const row = this.row(id);
+    if (!row?.answerJson || runs.busy) return false;
+    const answer: unknown = JSON.parse(row.answerJson);
+    this.change(id, { answerJson: null });
+    if (runs.list().find((view) => view.id === id)?.status !== 'question') return false;
+    void runs.answer(id, answer);
+    return true;
   }
 
   /** Opens approved documents again for review. False before they were approved. */
@@ -188,7 +222,8 @@ export class ApplicationService {
     const row = this.row(id);
     if (!row || row.status !== 'documents_ready') return false;
     this.change(id, { status: 'waiting' });
-    this.startNext();
+    this.options.toFront?.(row.jobId);
+    this.next();
     return true;
   }
 
@@ -317,7 +352,6 @@ export class ApplicationService {
       void this.options.runs.discard(view.id);
       return;
     }
-    this.startNext();
   }
 
   /** False when the answer can't be used, such as looking again without any resume. */
@@ -333,7 +367,7 @@ export class ApplicationService {
       answer = given;
     }
     if (this.options.runs.busy) {
-      this.change(id, { answerJson: JSON.stringify(answer) });
+      this.keepAnswer(id, answer);
       return true;
     }
     await this.options.runs.answer(id, answer);
@@ -440,6 +474,10 @@ export class ApplicationService {
   }
 
   /** In the order they were started. */
+  private next(): void {
+    this.options.next?.();
+  }
+
   private rows(): Row[] {
     return (
       this.options.database?.db

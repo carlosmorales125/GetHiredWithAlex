@@ -2,14 +2,17 @@ import { z } from 'zod';
 import {
   applicationInputSchema,
   applicationQuestionSchema,
+  claimSchema,
   letterSchema,
   resumeFitSchema,
+  resumeForRunSchema,
   runAnswerSchema,
   tailoredResumeSchema,
 } from './application';
 import { jobSchema, pageProblemSchema, pageSchema } from './job';
 import { letterStyleSchema, MAX_LETTERS } from './letters';
 import { taskSchema } from './models';
+import { knownValueSchema } from './personal';
 import { MAX_TEXT_LENGTH, resumeSchema } from './resume';
 
 /** Why a run stopped. The interface has a text for each. */
@@ -122,6 +125,27 @@ export const graphContracts = {
       missing: z.array(z.string()),
     }),
   },
+  /** Writes the user's answer to an open question, from their resume and Your details. */
+  draft_answer: {
+    input: z.strictObject({
+      question: z.string().trim().min(1).max(1_000),
+      company: z.string().max(300).nullable().default(null),
+      language: z.string().min(2).max(20),
+      /** Without contact details: they stay on this computer. */
+      resume: resumeForRunSchema.nullable(),
+      /** Facts from Your details, one per line, without contact details or demographic answers. */
+      details: z.array(z.string().max(5_000)).max(300),
+      /** Values from Your details that no model may see. */
+      known: z.array(knownValueSchema).max(500).default([]),
+    }),
+    question: z.never(),
+    answer: z.never(),
+    result: z.object({
+      answer: z.string(),
+      /** What the answer claims that the facts don't show, for the user to check. */
+      problems: z.array(claimSchema),
+    }),
+  },
   /** Learns how the user writes cover letters, from letters they wrote before. */
   analyze_letter_styles: {
     input: z.strictObject({
@@ -161,6 +185,7 @@ export const graphNameSchema = z.enum([
   'probe',
   'import_resume',
   'analyze_letter_styles',
+  'draft_answer',
 ]);
 
 export const runIdSchema = z.uuid();

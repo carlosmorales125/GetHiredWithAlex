@@ -1,60 +1,670 @@
 import { END, interrupt, START, StateGraph, StateSchema } from '@langchain/langgraph';
 import { z } from 'zod';
-import { APPLY_MODES, APPLY_OUTCOMES, applyAnswerSchema, type ApplyQuestion } from '@shared/apply';
-import type { GraphContext } from './context';
+import {
+  agentActionSchema,
+  APPLY_MODES,
+  APPLY_OUTCOMES,
+  applyAnswerSchema,
+  fillEntrySchema,
+  fillSetupSchema,
+  REVIEW_REASONS,
+  TAKEOVER_REASONS,
+  type ApplyAnswer,
+  type ApplyQuestion,
+  type FillEntry,
+  type FillSetup,
+} from '@shared/apply';
+import type { PersonalItem } from '@shared/personal';
+import { pageForModel } from '../../fill/page-view';
+import { planPage, questionKey, type PagePlan, type PageState } from '../../fill/plan-page';
+import { pageButtons, pageFields, readSnapshot } from '../../mcp/snapshot';
+import { knownValues } from '../../personal/known';
+import { draftDetails } from '../../personal/draft';
+import { budgetState, checkAction, isAllowedAddress, type McpCall } from '../guards/browse';
+import { checkClaims } from '../guards/claims';
+import { checkFill, type Fill } from '../guards/fill';
+import { hideForModel } from '../guards/private-details';
+import type { Control } from '../guards/submit';
+import { textsIn } from '../guards/truth';
+import { prompts } from '../prompts';
+import type { AgentBrowser, GraphContext } from './context';
+
+/** A note for the user in a draft, such as "[Add a time when …]". */
+const NOTE = /\[[^\]\n]{1,300}\]/g;
+
+const plannedSchema = z.object({
+  action: agentActionSchema,
+  label: z.string(),
+  shown: z.string(),
+  source: fillEntrySchema.shape.source,
+  check: z.any().nullable(),
+});
+const pageSchema = z.object({
+  url: z.string(),
+  title: z.string().nullable(),
+  outline: z.array(z.string()),
+  fields: z.array(z.any()),
+  buttons: z.array(z.any()),
+});
+const askingSchema = z.object({
+  label: z.string(),
+  type: z.string(),
+  options: z.array(z.string()).optional(),
+  reason: z.enum(['missing', 'unknown', 'no_option', 'blocked', 'did_not_stick']),
+});
 
 const State = new StateSchema({
   url: z.string().nullable(),
   mode: z.enum(APPLY_MODES),
+  fill: fillSetupSchema.nullable().default(null),
   outcome: z.enum(APPLY_OUTCOMES).nullable().default(null),
+  /** Set when the user agreed to download Chromium, or answered how to apply. */
+  browserReady: z.boolean().default(false),
+  /** Where the agent is, so a run that goes on after a crash opens the same page. */
+  pageUrl: z.string().nullable().default(null),
+  page: pageSchema.nullable().default(null),
+  /** What is left to do on this page. */
+  plan: z.array(plannedSchema).default([]),
+  /** The open questions on this page still to draft or review. */
+  questions: z.array(z.string()).default([]),
+  drafted: z
+    .record(z.string(), z.object({ text: z.string(), problems: z.array(z.string()) }))
+    .default({}),
+  /** Answers the user gave in this application, by question. */
+  given: z
+    .record(
+      z.string(),
+      z.object({ value: z.string().nullable(), source: z.enum(['user', 'draft']) }),
+    )
+    .default({}),
+  tries: z.record(z.string(), z.number()).default({}),
+  uploaded: z.array(z.string()).default([]),
+  asking: askingSchema.nullable().default(null),
+  takeoverReason: z.enum(TAKEOVER_REASONS).nullable().default(null),
+  review: z.enum(REVIEW_REASONS).nullable().default(null),
+  /** Where `plan_step` sends the run. */
+  next: z.string().default(''),
+  fills: z.array(fillEntrySchema).default([]),
+  steps: z.number().default(0),
+  cost: z.number().default(0),
+  startedAt: z.number().nullable().default(null),
+  budgetAsked: z.boolean().default(false),
 });
 type State = typeof State.State;
 
 /** The user's answer, if it answers this question. Any other answer asks again. */
-function answerTo<A extends string>(question: ApplyQuestion, actions: readonly A[]): A | null {
+function answerTo<A extends ApplyAnswer['action']>(
+  question: ApplyQuestion,
+  actions: readonly A[],
+): Extract<ApplyAnswer, { action: A }> | null {
   const parsed = applyAnswerSchema.safeParse(interrupt(question));
-  const action = parsed.success ? parsed.data.action : null;
-  return actions.includes(action as A) ? (action as A) : null;
+  if (!parsed.success || !actions.includes(parsed.data.action as A)) return null;
+  return parsed.data as Extract<ApplyAnswer, { action: A }>;
 }
 
-/**
- * START ─► ⏸ choose_apply_mode ─► open_job_in_browser ─► ⏸ await_manual_outcome ─► record_outcome ─► END
- *
- * An application only counts as sent when the user says so. Alex never clicks Submit.
- */
-export function buildApply({ openJob }: GraphContext) {
-  return new StateGraph(State)
-    .addNode('choose_apply_mode', () => {
-      const action = answerTo({ kind: 'choose_apply_mode', agent: false }, ['myself'] as const);
-      return action ? { mode: action } : {};
-    })
-    .addNode('open_job_in_browser', async ({ url }: State) => {
-      if (url) {
-        if (!openJob) throw new Error('Jobs cannot be opened here');
-        await openJob(url);
-      }
-      return {};
-    })
-    .addNode('await_manual_outcome', ({ url }: State) => {
-      const action = answerTo({ kind: 'await_manual_outcome', url }, APPLY_OUTCOMES);
-      return action ? { outcome: action } : {};
-    })
-    .addNode('record_outcome', () => ({}))
-    .addConditionalEdges(
-      START,
-      ({ mode }: State) => (mode === 'myself' ? 'open_job_in_browser' : 'choose_apply_mode'),
-      ['choose_apply_mode', 'open_job_in_browser'],
-    )
-    .addConditionalEdges(
-      'choose_apply_mode',
-      ({ mode }: State) => (mode === 'myself' ? 'open_job_in_browser' : 'choose_apply_mode'),
-      ['choose_apply_mode', 'open_job_in_browser'],
-    )
-    .addEdge('open_job_in_browser', 'await_manual_outcome')
-    .addConditionalEdges(
-      'await_manual_outcome',
-      ({ outcome }: State) => (outcome ? 'record_outcome' : 'await_manual_outcome'),
-      ['await_manual_outcome', 'record_outcome'],
-    )
-    .addEdge('record_outcome', END);
+const needBrowser = (browser: AgentBrowser | undefined) => {
+  if (!browser) throw new Error('The browser agent is not available here');
+  return browser;
+};
+
+/** Adds entries to the log, once each. */
+function logged(fills: readonly FillEntry[], entries: readonly FillEntry[]): FillEntry[] {
+  const next = [...fills];
+  for (const entry of entries) {
+    const at = next.findIndex(({ label }) => label === entry.label);
+    if (at === -1) next.push(entry);
+    else if (entry.status !== 'skipped') next[at] = entry;
+  }
+  return next;
 }
+
+/** What the page really is: the snapshot, and what each disguisable element really is. */
+async function readPage(browser: AgentBrowser, signal: AbortSignal, fallbackUrl: string) {
+  const snapshot = readSnapshot(await browser.call('browser_snapshot', {}, signal));
+  const controls = new Map<string, Control>();
+  for (const element of snapshot.elements) {
+    if (!element.needsControl) continue;
+    const control = await browser.describe(element.ref, signal);
+    if (control) controls.set(element.ref, control);
+  }
+  const page: PageState = {
+    url: snapshot.url ?? fallbackUrl,
+    title: snapshot.title,
+    outline: snapshot.outline,
+    fields: pageFields(snapshot.elements, controls),
+    buttons: pageButtons(snapshot.elements, controls),
+  };
+  return page;
+}
+
+/** The plan's route, for the edges. */
+const ROUTES = {
+  act: 'guard_action',
+  draft: 'draft_answer',
+  review_drafts: 'review_drafts',
+  ask: 'ask_person',
+  choose: 'choose_next',
+  review: 'review_before_submit',
+  takeover: 'takeover',
+  budget: 'budget',
+} as const;
+
+const chooseSchema = z.object({
+  next: z.enum(['click', 'finished', 'stuck']),
+  ref: z.string().optional(),
+});
+const answerSchema = z.object({ answer: z.string().trim().min(1).max(5_000) });
+
+/**
+ * By hand:
+ *   START ─► ⏸ choose_apply_mode ─► open_job_in_browser ─► ⏸ await_manual_outcome ─► record_outcome
+ *
+ * With the browser agent:
+ *   check_browser ─► (⏸ ask_download ─► download_browser) ─► open_page ─► snapshot_page ─► plan_step
+ *   plan_step ─► guard_action ─► execute_action ─► verify_step ─► guard_action | snapshot_page
+ *            ─► draft_answer ─► plan_step        ─► ⏸ review_drafts ─► plan_step
+ *            ─► ⏸ ask_person ─► plan_step        ─► choose_next ─► guard_action
+ *            ─► ⏸ takeover ─► snapshot_page      ─► ⏸ budget ─► plan_step
+ *            ─► ⏸ review_before_submit ─► record_outcome ─► close_browser ─► END
+ *
+ * Alex never clicks Submit (rule 4): the guard refuses it, and only the user says it was sent.
+ */
+export function buildApply({ openJob, browser, modelFor, retry, spent, secrets }: GraphContext) {
+  const spentSoFar = () => spent?.() ?? 0;
+
+  return (
+    new StateGraph(State)
+      .addNode('choose_apply_mode', ({ fill, url }: State) => {
+        const agent = fill !== null && url !== null;
+        const answer = answerTo({ kind: 'choose_apply_mode', agent }, ['myself', 'agent'] as const);
+        if (!answer || (answer.action === 'agent' && !agent)) return {};
+        return { mode: answer.action };
+      })
+      .addNode('open_job_in_browser', async ({ url }: State) => {
+        if (url) {
+          if (!openJob) throw new Error('Jobs cannot be opened here');
+          await openJob(url);
+        }
+        return {};
+      })
+      .addNode('await_manual_outcome', ({ url }: State) => {
+        const answer = answerTo({ kind: 'await_manual_outcome', url }, APPLY_OUTCOMES);
+        return answer ? { outcome: answer.action } : {};
+      })
+
+      // The browser agent.
+      .addNode('check_browser', async () => ({
+        browserReady: await needBrowser(browser).ready(),
+      }))
+      .addNode('ask_download', () => {
+        const answer = answerTo({ kind: 'download_browser' }, ['download', 'myself'] as const);
+        if (!answer) return {};
+        return answer.action === 'myself' ? { mode: 'myself' as const } : { next: 'download' };
+      })
+      .addNode('download_browser', async (_: State, { signal }) => {
+        await needBrowser(browser).download(signal);
+        return { browserReady: true };
+      })
+      .addNode('open_page', async ({ pageUrl, url, startedAt }: State, { signal }) => {
+        await needBrowser(browser).call('browser_navigate', { url: pageUrl ?? url }, signal);
+        return { startedAt: startedAt ?? Date.now(), next: '' };
+      })
+      .addNode('snapshot_page', async ({ url, pageUrl }: State, { signal }) => {
+        const page = await readPage(needBrowser(browser), signal, pageUrl ?? url!);
+        if (!isAllowedAddress(page.url, url!))
+          return { page, takeoverReason: 'domain' as const, next: 'takeover' };
+        return { page, pageUrl: page.url, plan: [] };
+      })
+      .addNode('plan_step', (state: State) => {
+        const setup = state.fill!;
+        const minutes = state.startedAt === null ? 0 : (Date.now() - state.startedAt) / 60_000;
+        const budget = budgetState({ steps: state.steps, minutes, cost: state.cost }, setup.limits);
+        if (budget === 'over') return { review: 'budget' as const, next: 'review' };
+        if (budget === 'warn' && !state.budgetAsked) return { next: 'budget' };
+
+        const result: PagePlan = planPage({
+          page: state.page as PageState,
+          setup,
+          given: state.given,
+          drafted: state.drafted,
+          tries: state.tries,
+          uploaded: state.uploaded,
+        });
+        const fills = logged(
+          state.fills,
+          result.skipped.map((label) => ({
+            label,
+            value: '',
+            source: null,
+            status: 'skipped' as const,
+          })),
+        );
+        switch (result.next) {
+          case 'act':
+            return { fills, plan: result.plan, next: 'act' };
+          case 'draft':
+            return { fills, questions: result.questions, next: 'draft' };
+          case 'review_drafts': {
+            const questions = (state.page as PageState).fields
+              .filter(
+                ({ label }) =>
+                  state.drafted[questionKey(label)] && !state.given[questionKey(label)],
+              )
+              .map(({ label }) => label);
+            return { fills, questions, next: 'review_drafts' };
+          }
+          case 'ask':
+            return {
+              fills,
+              asking: {
+                label: result.field.label,
+                type: result.field.type,
+                ...(result.field.options ? { options: result.field.options } : {}),
+                reason: result.reason,
+              },
+              next: 'ask',
+            };
+          case 'choose':
+            return { fills, next: 'choose' };
+          case 'review':
+            return { fills, review: 'final' as const, next: 'review' };
+          case 'takeover':
+            return { fills, takeoverReason: result.reason, next: 'takeover' };
+        }
+      })
+      .addNode('guard_action', (state: State) => {
+        const [planned, ...rest] = state.plan;
+        const setup = state.fill!;
+        const page = state.page as PageState;
+        if (!planned) return { next: 'snapshot' };
+        if (planned.check) {
+          const fill = checkFill(planned.check as Fill, {
+            items: setup.items as PersonalItem[],
+            answers: setup.answers,
+            company: setup.company,
+            language: setup.language,
+          });
+          if (!fill.ok) {
+            const field = page.fields.find(({ label }) => label === planned.label);
+            return {
+              plan: [],
+              fills: logged(state.fills, [
+                { label: planned.label, value: '', source: planned.source, status: 'blocked' },
+              ]),
+              asking: {
+                label: planned.label,
+                type: field?.type ?? 'text',
+                ...(field?.options ? { options: field.options } : {}),
+                reason: 'blocked' as const,
+              },
+              next: 'ask',
+            };
+          }
+        }
+        const check = checkAction(planned.action, {
+          jobUrl: state.url!,
+          fields: page.fields,
+          buttons: page.buttons,
+          filledOnPage: page.fields.some(({ filled }) => filled),
+          files: setup.files,
+          secrets: secrets?.() ?? [],
+        });
+        if (check.ok) return { next: 'execute' };
+        switch (check.reason) {
+          case 'submit':
+            return { plan: [], review: 'final' as const, next: 'review' };
+          case 'password':
+            return { plan: [], takeoverReason: 'sign_in' as const, next: 'takeover' };
+          case 'unknown_button':
+          case 'domain':
+            return {
+              plan: [],
+              takeoverReason:
+                check.reason === 'domain' ? ('domain' as const) : ('unknown_button' as const),
+              next: 'takeover',
+            };
+          case 'secret':
+          case 'no_element':
+          case 'wrong_field':
+          case 'not_an_option':
+          case 'no_file':
+            // Left out, and shown in the review. A key is never typed.
+            return {
+              plan: rest,
+              fills: logged(state.fills, [
+                {
+                  label: planned.label,
+                  value: '',
+                  source: planned.source,
+                  status: check.reason === 'secret' ? 'blocked' : 'failed',
+                },
+              ]),
+              next: rest.length > 0 ? 'guard' : 'snapshot',
+            };
+        }
+      })
+      .addNode('execute_action', async (state: State, { signal }) => {
+        const [planned] = state.plan;
+        const setup = state.fill!;
+        const page = state.page as PageState;
+        const check = checkAction(planned!.action, {
+          jobUrl: state.url!,
+          fields: page.fields,
+          buttons: page.buttons,
+          filledOnPage: page.fields.some(({ filled }) => filled),
+          files: setup.files,
+          secrets: secrets?.() ?? [],
+        });
+        if (!check.ok) return {};
+        const calls: McpCall[] = check.calls;
+        for (const { tool, args } of calls) await needBrowser(browser).call(tool, args, signal);
+        const key = questionKey(planned!.label);
+        const { action } = planned!;
+        const isValue = action.kind === 'fill' || action.kind === 'choose';
+        return {
+          steps: state.steps + 1,
+          ...(isValue ? { tries: { ...state.tries, [key]: (state.tries[key] ?? 0) + 1 } } : {}),
+          ...(action.kind === 'upload'
+            ? { uploaded: [...state.uploaded, `${page.url}|${key}`] }
+            : {}),
+          ...(action.kind === 'click' ? { pageUrl: page.url } : {}),
+          fills:
+            action.kind === 'click'
+              ? state.fills
+              : logged(state.fills, [
+                  {
+                    label: planned!.label,
+                    value: planned!.shown,
+                    source: planned!.source,
+                    status: 'filled',
+                  },
+                ]),
+        };
+      })
+      .addNode('verify_step', ({ plan }: State) => {
+        const rest = plan.slice(1);
+        return { plan: rest, next: rest.length > 0 ? 'guard' : 'snapshot' };
+      })
+      .addNode(
+        'draft_answer',
+        async (state: State, { signal }) => {
+          const setup = state.fill!;
+          const question = state.questions[0]!;
+          const items = setup.items as PersonalItem[];
+          const details = draftDetails(items);
+          const before = spentSoFar();
+          const { value: input, restore } = hideForModel(
+            {
+              question,
+              company: setup.company,
+              language: setup.language,
+              resume: setup.resume?.resume ?? null,
+              details,
+            },
+            knownValues(items),
+          );
+          const { answer } = restore(
+            await modelFor('cover_letter').ask({
+              prompt: prompts.draftAnswer,
+              input,
+              schema: answerSchema,
+              signal,
+              temperature: 0.5,
+              answerTokens: 700,
+            }),
+          );
+          const facts = [...(setup.resume ? textsIn(setup.resume.resume) : []), ...details].join(
+            '\n',
+          );
+          const problems = checkClaims(answer.replace(NOTE, ' '), {
+            resume: facts,
+            job: [question, setup.company ?? ''].join('\n'),
+            keywords: [],
+            language: setup.language,
+          }).map(({ text }) => text);
+          return {
+            drafted: { ...state.drafted, [questionKey(question)]: { text: answer, problems } },
+            questions: state.questions.slice(1),
+            cost: state.cost + (spentSoFar() - before),
+          };
+        },
+        { retryPolicy: retry },
+      )
+      .addNode('review_drafts', ({ questions, drafted, given }: State) => {
+        const drafts = questions.map((label) => ({
+          label,
+          text: drafted[questionKey(label)]!.text,
+          problems: drafted[questionKey(label)]!.problems,
+        }));
+        const answer = answerTo({ kind: 'review_drafts', drafts }, ['drafts'] as const);
+        if (!answer) return {};
+        const next = { ...given };
+        for (const label of questions) {
+          const reviewed = answer.answers.find((entry) => entry.label === label);
+          const text = reviewed?.text?.trim();
+          next[questionKey(label)] = { value: text ? text : null, source: 'draft' };
+        }
+        return { given: next, questions: [] };
+      })
+      .addNode('ask_person', ({ asking, given, tries }: State) => {
+        const field = asking!;
+        const answer = answerTo(
+          {
+            kind: 'ask_person',
+            field: {
+              label: field.label,
+              type: field.type,
+              ...(field.options ? { options: field.options } : {}),
+            },
+            reason: field.reason,
+          },
+          ['answer', 'skip'] as const,
+        );
+        if (!answer) return {};
+        const key = questionKey(field.label);
+        const value = answer.action === 'answer' ? answer.value.trim() || null : null;
+        return {
+          given: { ...given, [key]: { value, source: 'user' as const } },
+          tries: { ...tries, [key]: 0 },
+          asking: null,
+        };
+      })
+      .addNode(
+        'choose_next',
+        async (state: State, { signal }) => {
+          const setup = state.fill!;
+          const page = state.page as PageState;
+          const before = spentSoFar();
+          const { value: view } = pageForModel({
+            page: { url: page.url, title: page.title, outline: page.outline, elements: [] },
+            fields: page.fields,
+            buttons: page.buttons,
+            known: knownValues(setup.items as PersonalItem[]),
+          });
+          const choice = await modelFor('apply').ask({
+            prompt: prompts.chooseNext,
+            input: { page: view },
+            schema: chooseSchema,
+            signal,
+            temperature: 0,
+            answerTokens: 200,
+          });
+          const cost = state.cost + (spentSoFar() - before);
+          const button = page.buttons.find(({ ref, inMain }) => ref === choice.ref && inMain);
+          if (choice.next === 'click' && button) {
+            return {
+              cost,
+              plan: [
+                {
+                  action: { kind: 'click' as const, ref: button.ref },
+                  label: button.name,
+                  shown: '',
+                  source: null,
+                  check: null,
+                },
+              ],
+              next: 'act',
+            };
+          }
+          if (choice.next === 'finished')
+            return { cost, review: 'finished' as const, next: 'review' };
+          return { cost, takeoverReason: 'stuck' as const, next: 'takeover' };
+        },
+        { retryPolicy: retry },
+      )
+      .addNode('takeover', ({ takeoverReason, pageUrl }: State) => {
+        const answer = answerTo({ kind: 'takeover', reason: takeoverReason!, url: pageUrl }, [
+          'continue',
+          'stop',
+        ] as const);
+        if (!answer) return {};
+        if (answer.action === 'stop')
+          return { takeoverReason: null, review: 'stopped' as const, next: 'review' };
+        // The user did it in the browser: Alex reads the page again.
+        return { takeoverReason: null, tries: {}, next: 'snapshot' };
+      })
+      .addNode('budget', ({ cost, fill }: State) => {
+        const answer = answerTo({ kind: 'budget', spent: cost, limit: fill!.limits.maxCost }, [
+          'continue',
+          'stop',
+        ] as const);
+        if (!answer) return {};
+        if (answer.action === 'stop')
+          return { budgetAsked: true, review: 'stopped' as const, next: 'review' };
+        return { budgetAsked: true, next: 'plan' };
+      })
+      .addNode('review_before_submit', ({ review, fills }: State) => {
+        const answer = answerTo(
+          { kind: 'review_before_submit', reason: review ?? 'final', fills },
+          APPLY_OUTCOMES,
+        );
+        return answer ? { outcome: answer.action } : {};
+      })
+      .addNode('record_outcome', () => ({}))
+      .addNode('close_browser', async ({ mode }: State) => {
+        if (mode === 'agent' && browser) await browser.close();
+        return {};
+      })
+
+      // Edges.
+      .addConditionalEdges(
+        START,
+        ({ mode, fill, url }: State) => {
+          if (mode === 'myself') return 'open_job_in_browser';
+          if (mode === 'agent' && fill && url) return 'check_browser';
+          return 'choose_apply_mode';
+        },
+        ['choose_apply_mode', 'open_job_in_browser', 'check_browser'],
+      )
+      .addConditionalEdges(
+        'choose_apply_mode',
+        ({ mode }: State) => {
+          if (mode === 'myself') return 'open_job_in_browser';
+          if (mode === 'agent') return 'check_browser';
+          return 'choose_apply_mode';
+        },
+        ['choose_apply_mode', 'open_job_in_browser', 'check_browser'],
+      )
+      .addEdge('open_job_in_browser', 'await_manual_outcome')
+      .addConditionalEdges(
+        'await_manual_outcome',
+        ({ outcome }: State) => (outcome ? 'record_outcome' : 'await_manual_outcome'),
+        ['await_manual_outcome', 'record_outcome'],
+      )
+      .addConditionalEdges(
+        'check_browser',
+        ({ browserReady }: State) => (browserReady ? 'open_page' : 'ask_download'),
+        ['open_page', 'ask_download'],
+      )
+      .addConditionalEdges(
+        'ask_download',
+        ({ mode, next }: State) => {
+          if (mode === 'myself') return 'open_job_in_browser';
+          return next === 'download' ? 'download_browser' : 'ask_download';
+        },
+        ['open_job_in_browser', 'download_browser', 'ask_download'],
+      )
+      .addEdge('download_browser', 'open_page')
+      .addEdge('open_page', 'snapshot_page')
+      .addConditionalEdges(
+        'snapshot_page',
+        ({ next }: State) => (next === 'takeover' ? 'takeover' : 'plan_step'),
+        ['takeover', 'plan_step'],
+      )
+      .addConditionalEdges('plan_step', ({ next }: State) => ROUTES[next as keyof typeof ROUTES], [
+        ...new Set(Object.values(ROUTES)),
+      ])
+      .addConditionalEdges(
+        'guard_action',
+        ({ next }: State) =>
+          ({
+            execute: 'execute_action',
+            guard: 'guard_action',
+            snapshot: 'snapshot_page',
+            ask: 'ask_person',
+            review: 'review_before_submit',
+            takeover: 'takeover',
+          })[next] ?? 'snapshot_page',
+        [
+          'execute_action',
+          'guard_action',
+          'snapshot_page',
+          'ask_person',
+          'review_before_submit',
+          'takeover',
+        ],
+      )
+      .addEdge('execute_action', 'verify_step')
+      .addConditionalEdges(
+        'verify_step',
+        ({ next }: State) => (next === 'guard' ? 'guard_action' : 'snapshot_page'),
+        ['guard_action', 'snapshot_page'],
+      )
+      .addConditionalEdges(
+        'draft_answer',
+        ({ questions }: State) => (questions.length > 0 ? 'draft_answer' : 'plan_step'),
+        ['draft_answer', 'plan_step'],
+      )
+      .addConditionalEdges(
+        'review_drafts',
+        ({ questions }: State) => (questions.length > 0 ? 'review_drafts' : 'plan_step'),
+        ['review_drafts', 'plan_step'],
+      )
+      .addConditionalEdges(
+        'ask_person',
+        ({ asking }: State) => (asking ? 'ask_person' : 'plan_step'),
+        ['ask_person', 'plan_step'],
+      )
+      .addConditionalEdges(
+        'choose_next',
+        ({ next }: State) =>
+          next === 'act' ? 'guard_action' : next === 'review' ? 'review_before_submit' : 'takeover',
+        ['guard_action', 'review_before_submit', 'takeover'],
+      )
+      .addConditionalEdges(
+        'takeover',
+        ({ next, takeoverReason }: State) => {
+          if (takeoverReason) return 'takeover';
+          return next === 'review' ? 'review_before_submit' : 'snapshot_page';
+        },
+        ['takeover', 'review_before_submit', 'snapshot_page'],
+      )
+      .addConditionalEdges(
+        'budget',
+        ({ budgetAsked, next }: State) => {
+          if (!budgetAsked) return 'budget';
+          return next === 'review' ? 'review_before_submit' : 'plan_step';
+        },
+        ['budget', 'review_before_submit', 'plan_step'],
+      )
+      .addConditionalEdges(
+        'review_before_submit',
+        ({ outcome }: State) => (outcome ? 'record_outcome' : 'review_before_submit'),
+        ['review_before_submit', 'record_outcome'],
+      )
+      .addEdge('record_outcome', 'close_browser')
+      .addEdge('close_browser', END)
+  );
+}
+
+export type { FillSetup };

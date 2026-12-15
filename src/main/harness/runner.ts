@@ -22,6 +22,9 @@ interface Options {
   modelFor: GraphContext['modelFor'];
   readPage: GraphContext['readPage'];
   openJob?: GraphContext['openJob'];
+  browser?: GraphContext['browser'];
+  spent?: GraphContext['spent'];
+  secrets?: GraphContext['secrets'];
   emit: (event: HarnessEvent) => void;
   retryDelayMs?: number;
 }
@@ -119,6 +122,8 @@ export class Runner {
     const steps = await graph.stream(input as never, {
       ...config,
       streamMode: 'updates',
+      // Filling a form takes a few steps per field. The run's own step budget is the real limit.
+      recursionLimit: name === 'apply' ? 2_000 : 25,
       // The next step starts only after the last one is on disk.
       durability: 'sync',
     });
@@ -150,6 +155,9 @@ export class Runner {
       modelFor: this.options.modelFor,
       readPage: this.options.readPage,
       ...(this.options.openJob ? { openJob: this.options.openJob } : {}),
+      ...(this.options.browser ? { browser: this.options.browser } : {}),
+      ...(this.options.spent ? { spent: this.options.spent } : {}),
+      ...(this.options.secrets ? { secrets: this.options.secrets } : {}),
       retry: {
         maxAttempts: 3,
         initialInterval: this.options.retryDelayMs ?? 4_000,

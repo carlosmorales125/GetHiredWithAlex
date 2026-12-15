@@ -96,7 +96,8 @@
       "skill": "The skill {text}",
       "placeholder": "{text}, which stands for nothing in your resume",
       "entry": "A part of your resume that doesn't exist ({text})",
-      "heading": "Alex couldn't confirm these"
+      "heading": "Alex couldn't confirm these",
+      "copied": "Words taken from one of your old letters: “{text}”. Say it in new words."
     },
     "changes": "What Alex changed",
     "gaps": "What the job asks for that your resume doesn't show",

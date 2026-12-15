@@ -41,7 +41,7 @@ export type Letter = z.infer<typeof letterSchema>;
 /** Something a written document says that its sources don't back up. */
 export const claimSchema = z.object({
   /** `entry` is a part of the resume that doesn't exist. `title` is a person's name in a letter. */
-  kind: z.enum(['number', 'name', 'skill', 'placeholder', 'entry', 'title']),
+  kind: z.enum(['number', 'name', 'skill', 'placeholder', 'entry', 'title', 'copied']),
   text: z.string(),
 });
 export type ClaimProblem = z.infer<typeof claimSchema>;

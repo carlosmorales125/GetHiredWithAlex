@@ -22,7 +22,7 @@ const WORD = /[\p{L}\p{M}][\p{L}\p{M}\p{N}'’&+#.-]*/gu;
 /** Words that join the parts of a name, as in "University of Georgia". */
 const JOINER = /^(?:of|and|&|for|de|del|da|do|du|la|le|der|von|van)$/iu;
 /** Written with a capital without being names. Other languages write them in small letters. */
-const NOT_NAMES = new Set(
+export const NOT_NAMES = new Set(
   [
     'I',
     'January',
@@ -46,6 +46,8 @@ const NOT_NAMES = new Set(
     'Sunday',
   ].map((word) => word.toLowerCase()),
 );
+/** Courtesy titles: the full stop after them doesn't end the sentence, and a name follows. */
+const TITLES = /^(?:mr|mrs|ms|mx|dr|prof|sr|sra|srta|dra|herr|frau|mme|mlle|m)$/iu;
 /** Languages that write every noun with a capital, where only odd capitals point to names. */
 const CAPITAL_NOUNS = /^(?:de|lb)(?:-|$)/i;
 
@@ -63,6 +65,80 @@ const lower = (text: string) => text.normalize('NFKC').toLowerCase();
 
 /** "AWS", "iOS" and "McKinsey" look like names wherever they are. */
 const oddCapitals = (word: string) => /.\p{Lu}/u.test(word) && word.length > 1;
+
+export interface NameRun {
+  /** The words, joined by single spaces. */
+  text: string;
+  words: string[];
+  start: number;
+  end: number;
+}
+
+/**
+ * Runs of words that look like names of people, employers, schools or tools: capitals inside a
+ * sentence, or odd capitals anywhere. With `sentenceStarts`, a capital word that starts a sentence
+ * counts too when a name follows it, as in "Emory Healthcare" at the start of a line.
+ */
+export function nameRuns(
+  text: string,
+  language: string,
+  {
+    sentenceStarts = false,
+    notNames = NOT_NAMES,
+  }: { sentenceStarts?: boolean; notNames?: Set<string> } = {},
+): NameRun[] {
+  const runs: NameRun[] = [];
+  const capitalNouns = CAPITAL_NOUNS.test(language);
+  const isNameWord = (word: string, start: boolean) => {
+    if (notNames.has(lower(word))) return false;
+    if (oddCapitals(word)) return true;
+    return !start && !capitalNouns && /^\p{Lu}/u.test(word);
+  };
+  type Word = { word: string; start: number; end: number };
+  let name: Word[] = [];
+  let pending: Word[] = [];
+  let starter: Word | null = null;
+  const endName = () => {
+    if (name.length > 0) {
+      runs.push({
+        text: name.map(({ word }) => word).join(' '),
+        words: name.map(({ word }) => word),
+        start: name[0]!.start,
+        end: name.at(-1)!.end,
+      });
+    }
+    name = [];
+    pending = [];
+  };
+  let last = 0;
+  let previous: string | null = null;
+  for (const match of text.matchAll(WORD)) {
+    const word = match[0].replace(/[.-]+$/, '');
+    const here = { word, start: match.index, end: match.index + word.length };
+    const between = text.slice(last, match.index);
+    last = match.index + match[0].length;
+    const afterTitle = previous !== null && TITLES.test(previous) && /^\.?\s+$/.test(between);
+    const start =
+      !afterTitle && (match.index === 0 || /[.!?:;\n•]\s*$/.test(text.slice(0, match.index)));
+    // A comma, a full stop or a line between two words ends a name.
+    const apart = !afterTitle && (/[^\s]/.test(between) || between.includes('\n'));
+    if (apart) endName();
+    if (isNameWord(word, start)) {
+      if (starter && !apart && name.length === 0) name.push(starter);
+      name.push(...pending, here);
+      pending = [];
+    } else if (name.length > 0 && JOINER.test(word) && pending.length === 0) {
+      pending.push(here);
+    } else {
+      endName();
+    }
+    previous = word;
+    starter =
+      sentenceStarts && start && /^\p{Lu}/u.test(word) && !notNames.has(lower(word)) ? here : null;
+  }
+  endName();
+  return runs;
+}
 
 /**
  * Finds what a rewritten text claims that its sources don't: new numbers, names of employers,
@@ -92,41 +168,10 @@ export function checkClaims(text: string, sources: ClaimSources): Claim[] {
   const all = `${sources.resume}\n${sources.job}`;
   const { hasFact } = factsOf(all);
   const words = new Set([...lower(all).matchAll(WORD)].map(([word]) => word.replace(/[.-]+$/, '')));
-  const capitalNouns = CAPITAL_NOUNS.test(sources.language);
-  const isNameWord = (word: string, start: boolean) => {
-    if (NOT_NAMES.has(lower(word))) return false;
-    if (oddCapitals(word)) return true;
-    return !start && !capitalNouns && /^\p{Lu}/u.test(word);
-  };
-  let name: string[] = [];
-  let pending: string[] = [];
-  const endName = () => {
-    if (name.length > 0) {
-      const value = name.join(' ');
-      const backed = name.every((word) => JOINER.test(word) || words.has(lower(word)));
-      if (!backed && !hasFact(value)) add('name', value);
-    }
-    name = [];
-    pending = [];
-  };
-  let last = 0;
-  for (const match of plain.matchAll(WORD)) {
-    const word = match[0].replace(/[.-]+$/, '');
-    const between = plain.slice(last, match.index);
-    last = match.index + match[0].length;
-    const start = match.index === 0 || /[.!?:;\n•]\s*$/.test(plain.slice(0, match.index));
-    // A comma, a full stop or a line between two words ends a name.
-    if (/[^\s]/.test(between) || between.includes('\n')) endName();
-    if (isNameWord(word, start)) {
-      name.push(...pending, word);
-      pending = [];
-    } else if (name.length > 0 && JOINER.test(word) && pending.length === 0) {
-      pending.push(word);
-    } else {
-      endName();
-    }
+  for (const { words: name, text: value } of nameRuns(plain, sources.language)) {
+    const backed = name.every((word) => JOINER.test(word) || words.has(lower(word)));
+    if (!backed && !hasFact(value)) add('name', value);
   }
-  endName();
 
   const { hasFact: inResume } = factsOf(sources.resume);
   for (const keyword of sources.keywords) {

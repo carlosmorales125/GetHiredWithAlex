@@ -13,7 +13,6 @@ import {
 } from '@shared/models';
 import { ProblemText, Section } from '@/components/settings/fields';
 import { ModelPicker } from '@/components/settings/model-picker';
-import { TryAlex } from '@/components/settings/try-alex';
 import { Button } from '@/components/ui/button';
 import { useAnnounce } from '@/lib/announcer';
 import { useAppearance } from '@/lib/appearance';
@@ -151,7 +150,6 @@ export function ModelSettings() {
           )}
         </>
       )}
-      <TryAlex />
     </Section>
   );
 }

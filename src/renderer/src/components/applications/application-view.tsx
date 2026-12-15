@@ -116,7 +116,14 @@ function Body({ application, run }: { application: ApplicationSummary; run: RunV
     <>
       <Progress application={application} run={run} />
       {fitQuestion && <FitCheck id={application.id} fits={fitQuestion.fits} />}
-      {review && <ReviewDocuments id={application.id} review={review} />}
+      {review && (
+        <ReviewDocuments
+          id={application.id}
+          review={review}
+          resumeIds={application.fits.map((fit) => fit.resumeId)}
+          language={review.language}
+        />
+      )}
       {!asking && fits.length > 0 && (
         <section aria-labelledby="fit-title" className="mt-8 border-t border-border pt-6">
           <h2 id="fit-title" className="text-2xl font-bold">

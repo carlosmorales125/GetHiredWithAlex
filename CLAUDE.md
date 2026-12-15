@@ -17,8 +17,8 @@ The full plan with milestones and acceptance criteria is in `docs/IMPLEMENTATION
   - Small models such as `llama3.2` (3B) leave things out or fail on some resumes. Alex shows what is missing.
   - Contact details are found with rules (`harness/guards/private-details.ts`), which can miss some. Privacy texts must say "the details it finds", never promise all.
 - Done: M1 (AI providers and settings)
-  - Built: OpenRouter sign-in and keys, model list with live prices, a model per task, Ollama, LM Studio and custom servers, the agent harness with checkpoints, and the Settings sections that have something to set. "Try Alex" in Settings runs the whole path; remove it when real resume writing exists.
-  - Still to check by hand: "Try Alex" with a free OpenRouter model, the real LM Studio app, VoiceOver and NVDA
+  - Built: OpenRouter sign-in and keys, model list with live prices, a model per task, Ollama, LM Studio and custom servers, the agent harness with checkpoints, and the Settings sections that have something to set. "Try Alex" was removed in M4; the small `hello` graph stays only for harness tests.
+  - Still to check by hand: writing with a free OpenRouter model, the real LM Studio app, VoiceOver and NVDA
 - Done: M0 (scaffold), checked on macOS arm64 only
 - Still open from M0: CI has never run (`.github/workflows/ci.yml` starts by hand only, to save Actions minutes), so Windows and Linux are untested; manual checks of Cmd+C/V, OS display scaling and multiple monitors
 - Notes:

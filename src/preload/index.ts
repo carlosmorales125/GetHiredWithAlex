@@ -71,8 +71,6 @@ const api = {
   },
   harness: {
     runs: () => invoke('harness:runs'),
-    startHello: (input: IpcInput<'harness:startHello'>) => invoke('harness:startHello', input),
-    answer: (input: IpcInput<'harness:answer'>) => invoke('harness:answer', input),
     resume: (id: string) => invoke('harness:resume', id),
     cancel: (id: string) => invoke('harness:cancel', id),
     discard: (id: string) => invoke('harness:discard', id),

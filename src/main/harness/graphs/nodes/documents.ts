@@ -216,6 +216,7 @@ export const reviewDocuments = (state: DocumentState): Update => {
     kind: 'review_documents',
     round: state.round,
     resumeId: state.resumeId!,
+    language: state.language,
     resume: state.tailored!,
     letter: state.letter!,
     changes: state.changes,
@@ -227,7 +228,19 @@ export const reviewDocuments = (state: DocumentState): Update => {
   if (answer.action === 'approve') {
     return { approved: true, tailored: answer.resume, letter: answer.letter, wish: null };
   }
-  if (answer.action !== 'rewrite') return {};
+  if (answer.action === 'switch') {
+    const resumeId = answer.resumeId ?? state.resumeId!;
+    // Only resumes the run started with: nothing else reaches this application.
+    if (!state.resumes.some(({ id }) => id === resumeId)) return { wish: null };
+    return {
+      resumeId,
+      language: answer.language ?? state.language,
+      wish: null,
+      round: state.round + 1,
+      ...afresh,
+    };
+  }
+  if (answer.action !== 'rewrite') return { wish: null };
   const wish = { part: answer.part, section: answer.section, text: answer.wish };
   const resume = answer.resume ?? state.tailored!;
   const letter = answer.letter ?? state.letter!;
@@ -253,14 +266,29 @@ export const reviewDocuments = (state: DocumentState): Update => {
       };
 };
 
+/** Neither document written yet. */
+const afresh = {
+  tailored: null,
+  changes: [],
+  gaps: [],
+  resumeProblems: [],
+  resumeAttempts: 0,
+  rewriteFrom: null,
+  letter: null,
+  letterProblems: [],
+  letterAttempts: 0,
+  letterFrom: null,
+} satisfies Update;
+
 /** The problems the user hasn't taken out of the text. */
 const stillIn = (document: unknown, problems: ClaimProblem[]) => {
   const text = JSON.stringify(document);
   return problems.filter((problem) => text.includes(problem.text));
 };
 
-export const afterReview = ({ approved, wish }: DocumentState) => {
+/** Writes what is missing, or asks again. */
+export const afterReview = ({ approved, tailored, letter }: DocumentState) => {
   if (approved) return 'end';
-  if (wish?.part === 'letter') return 'write_cover_letter';
-  return wish?.part === 'resume' ? 'tailor_resume' : 'review_documents';
+  if (!tailored) return 'tailor_resume';
+  return letter ? 'review_documents' : 'write_cover_letter';
 };

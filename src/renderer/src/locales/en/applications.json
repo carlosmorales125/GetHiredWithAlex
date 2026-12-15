@@ -127,6 +127,22 @@
       "keeps": "Your changes to the other document are kept."
     },
     "approve": "Approve documents",
-    "approved": "Approved."
+    "approved": "Approved.",
+    "versions": {
+      "title": "Earlier versions",
+      "resume": "Resume",
+      "letter": "Cover letter",
+      "alex": "{kind}, version {number}, written by Alex, {time}",
+      "you": "{kind}, version {number}, changed by you, {time}",
+      "use": "Use this version",
+      "used": "{kind}, version {number}, is back in the form."
+    },
+    "switch": {
+      "title": "Start again from another resume or in another language",
+      "resume": "Resume to write from",
+      "language": "Language of the documents",
+      "button": "Write both again",
+      "lead": "Alex writes the resume and the cover letter again. Your versions so far stay in the list above."
+    }
   }
 }

@@ -232,6 +232,37 @@ describe('the review', () => {
   });
 });
 
+describe('starting over', () => {
+  it('writes both again from another resume, in another language', async () => {
+    const otherNurse: ResumeForRun = {
+      ...nurseResume,
+      id: 'c0000000-0000-4000-8000-000000000009',
+      name: 'nurse (short)',
+    };
+    const { start, answer, requests, prompts } = setup([
+      fits,
+      fits,
+      tailoring(),
+      letter(),
+      tailoring('Enfermera de urgencias.'),
+      letter(),
+    ]);
+    await start([nurseResume, otherNurse]);
+    await answer({ action: 'switch', resumeId: otherNurse.id, language: 'es' });
+    expect(prompts().slice(-2)).toEqual(['tailor-resume.v1', 'write-letter.v1']);
+    expect(requests.at(-2)!.input).toMatchObject({ language: 'es' });
+    expect(requests.at(-2)!.input).not.toHaveProperty('wish');
+    expect(review()).toMatchObject({ resumeId: otherNurse.id, round: 1 });
+  });
+
+  it("refuses a resume the run doesn't have", async () => {
+    const { start, answer } = setup([fits, tailoring(), letter()]);
+    await start();
+    await answer({ action: 'switch', resumeId: 'c0000000-0000-4000-8000-0000000000ff' });
+    expect(review()).toMatchObject({ resumeId: nurseResume.id, round: 0 });
+  });
+});
+
 describe('after a crash', () => {
   it('goes on from the letter without tailoring the resume again', async () => {
     const first = setup([fits, tailoring(), new HarnessError('offline')]);

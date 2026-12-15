@@ -135,8 +135,8 @@ export function registerHandlers(
   handle('applications:answer', ({ id, answer }) => applications.answer(id, answer));
   handle('applications:remove', (id) => applications.remove(id));
   handle('applications:documents', (id) => applications.documents(id));
-  handle('applications:saveDocuments', ({ id, resume, letter }) =>
-    applications.saveDocuments(id, { resume, letter }),
+  handle('applications:saveDocuments', ({ id, ...documents }) =>
+    applications.saveDocuments(id, documents),
   );
   handle('resumes:list', () => resumes.list());
   handle('resumes:get', (id) => resumes.get(id));
@@ -151,8 +151,6 @@ export function registerHandlers(
   handle('resumes:dismissChecks', (id) => resumes.dismissChecks(id));
 
   handle('harness:runs', () => runs.list());
-  handle('harness:startHello', async (input) => (await runs.start('hello', input)) !== null);
-  handle('harness:answer', ({ id, answer }) => runs.answer(id, answer));
   handle('harness:resume', (id) => runs.resume(id));
   handle('harness:cancel', (id) => runs.cancel(id));
   handle('harness:discard', (id) => runs.discard(id));

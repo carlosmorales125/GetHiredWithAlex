@@ -6,15 +6,20 @@ import {
   type ApplicationAnswer,
   type ApplicationQuestion,
   type ClaimProblem,
+  type DocumentVersion,
   type Letter,
   type TailoredResume,
 } from '@shared/application';
+import { createFormatters } from '@shared/format';
+import { LANGUAGE_CODES, LANGUAGES, type LanguageCode } from '@shared/languages';
 import { SECTIONS, type Resume } from '@shared/resume';
 import { useResumeNames } from '@/components/applications/fit';
 import { EditingForm, Field, Points } from '@/components/editing';
 import { SectionForm } from '@/components/resumes/editor';
 import { ProblemText } from '@/components/settings/fields';
 import { Button } from '@/components/ui/button';
+import { useAnnounce } from '@/lib/announcer';
+import { useAppearance } from '@/lib/appearance';
 import { useDocuments, useResume } from '@/lib/queries';
 import { sectionsToSave, type Entry } from '@/lib/resume-edit';
 import { isolate } from '@/lib/words';
@@ -201,7 +206,151 @@ function Rewrite({
   );
 }
 
-function Editor({ id, review, start }: { id: string; review: Review; start: Documents }) {
+/** Every saved version, newest first, to put back in the form. */
+function Versions({
+  id,
+  round,
+  onUse,
+}: {
+  id: string;
+  round: number;
+  onUse: (version: DocumentVersion) => void;
+}) {
+  const { t } = useTranslation('applications');
+  const { language } = useAppearance();
+  const announce = useAnnounce();
+  const { data: versions = [], refetch } = useDocuments(id, round);
+  const format = createFormatters(language);
+  return (
+    <details
+      className="mt-6"
+      onToggle={(event) => {
+        if (event.currentTarget.open) void refetch();
+      }}
+    >
+      <summary className="min-h-6 w-fit cursor-pointer font-semibold text-primary underline-offset-4 hover:underline">
+        {t('review.versions.title')}
+      </summary>
+      <ul className="mt-3 space-y-2">
+        {versions.toReversed().map((version) => {
+          const words = { kind: t(`review.versions.${version.kind}`), number: version.version };
+          const name = t(`review.versions.${version.author}`, {
+            ...words,
+            time: format.dateTime(new Date(version.createdAt)),
+          });
+          return (
+            <li key={version.id} className="flex flex-wrap items-center gap-x-4 gap-y-1">
+              <span id={`version-${version.id}`}>{name}</span>
+              <Button
+                variant="outline"
+                id={`use-${version.id}`}
+                aria-labelledby={`use-${version.id} version-${version.id}`}
+                onClick={() => {
+                  onUse(version);
+                  announce(t('review.versions.used', words));
+                }}
+              >
+                {t('review.versions.use')}
+              </Button>
+            </li>
+          );
+        })}
+      </ul>
+    </details>
+  );
+}
+
+/** Both documents again, from another of the resumes or in another language. */
+function Switch({
+  review,
+  resumeIds,
+  language,
+  onSend,
+  busy,
+}: {
+  review: Review;
+  resumeIds: string[];
+  language: LanguageCode;
+  onSend: (answer: ApplicationAnswer) => void;
+  busy: boolean;
+}) {
+  const { t } = useTranslation('applications');
+  const id = useId();
+  const nameOf = useResumeNames();
+  const [resumeId, setResumeId] = useState(review.resumeId);
+  const [chosen, setChosen] = useState(language);
+  const selectClass = 'mt-1 block min-h-10 rounded-md border border-input bg-background px-3';
+  return (
+    <form
+      aria-labelledby={id}
+      className="mt-8 rounded-md border border-border p-4"
+      onSubmit={(event) => {
+        event.preventDefault();
+        onSend({ action: 'switch', resumeId, language: chosen });
+      }}
+    >
+      <h3 id={id} className="text-xl font-bold">
+        {t('review.switch.title')}
+      </h3>
+      <p className="mt-1">{t('review.switch.lead')}</p>
+      <div className="mt-3 flex flex-wrap gap-x-6 gap-y-3">
+        {resumeIds.length > 1 && (
+          <div>
+            <label htmlFor={`${id}-resume`} className="font-semibold">
+              {t('review.switch.resume')}
+            </label>
+            <select
+              id={`${id}-resume`}
+              value={resumeId}
+              onChange={(event) => setResumeId(event.target.value)}
+              className={selectClass}
+            >
+              {resumeIds.map((option) => (
+                <option key={option} value={option}>
+                  {nameOf(option)}
+                </option>
+              ))}
+            </select>
+          </div>
+        )}
+        <div>
+          <label htmlFor={`${id}-language`} className="font-semibold">
+            {t('review.switch.language')}
+          </label>
+          <select
+            id={`${id}-language`}
+            value={chosen}
+            onChange={(event) => setChosen(event.target.value as LanguageCode)}
+            className={selectClass}
+          >
+            {LANGUAGES.map((option) => (
+              <option key={option.code} value={option.code} lang={option.code}>
+                {option.name}
+              </option>
+            ))}
+          </select>
+        </div>
+      </div>
+      <Button type="submit" variant="outline" className="mt-3" disabled={busy}>
+        {t('review.switch.button')}
+      </Button>
+    </form>
+  );
+}
+
+function Editor({
+  id,
+  review,
+  start,
+  resumeIds,
+  language,
+}: {
+  id: string;
+  review: Review;
+  start: Documents;
+  resumeIds: string[];
+  language: LanguageCode;
+}) {
   const { t } = useTranslation(['applications', 'resumes']);
   const nameOf = useResumeNames();
   const [documents, setDocuments] = useState(start);
@@ -211,13 +360,21 @@ function Editor({ id, review, start }: { id: string; review: Review; start: Docu
   const changeLetter = (patch: Partial<Letter>) =>
     setDocuments({ resume, letter: { ...letter, ...patch } });
   const answer = useMutation({
-    mutationFn: (given: ApplicationAnswer) => window.api.applications.answer({ id, answer: given }),
+    mutationFn: async (given: ApplicationAnswer) => {
+      // Kept as the user's own version first, while this review is still open.
+      await window.api.applications.saveDocuments({
+        id,
+        round: review.round,
+        ...cleaned(documents),
+      });
+      return window.api.applications.answer({ id, answer: given });
+    },
   });
   const send = (given: ApplicationAnswer) => {
     const now = cleaned(documents);
-    answer.mutate(
-      given.action === 'rewrite' ? { ...given, ...now } : { action: 'approve', ...now },
-    );
+    if (given.action === 'rewrite') answer.mutate({ ...given, ...now });
+    else if (given.action === 'approve') answer.mutate({ action: 'approve', ...now });
+    else answer.mutate(given);
   };
 
   return (
@@ -233,7 +390,9 @@ function Editor({ id, review, start }: { id: string; review: Review; start: Docu
       </div>
       <EditingForm
         value={documents}
-        onSave={(value) => window.api.applications.saveDocuments({ id, ...cleaned(value) })}
+        onSave={(value) =>
+          window.api.applications.saveDocuments({ id, round: review.round, ...cleaned(value) })
+        }
       >
         <section aria-labelledby="tailored-title" className="mt-10">
           <h2 id="tailored-title" className="text-2xl font-bold">
@@ -300,6 +459,24 @@ function Editor({ id, review, start }: { id: string; review: Review; start: Docu
           <Rewrite part="letter" onSend={send} busy={answer.isPending} />
         </section>
       </EditingForm>
+      <Versions
+        id={id}
+        round={review.round}
+        onUse={(version) =>
+          setDocuments(
+            version.kind === 'resume'
+              ? { letter, resume: version.content }
+              : { resume, letter: version.content },
+          )
+        }
+      />
+      <Switch
+        review={review}
+        resumeIds={resumeIds}
+        language={language}
+        onSend={send}
+        busy={answer.isPending}
+      />
       <div className="mt-8 border-t border-border pt-6">
         <Button
           disabled={answer.isPending}
@@ -321,7 +498,18 @@ function Editor({ id, review, start }: { id: string; review: Review; start: Docu
  * The documents Alex wrote, to read, change, have written again or approve. Starts from the latest
  * saved version, so changes made before a restart are still there.
  */
-export function ReviewDocuments({ id, review }: { id: string; review: Review }) {
+export function ReviewDocuments({
+  id,
+  review,
+  resumeIds,
+  language,
+}: {
+  id: string;
+  review: Review;
+  /** The resumes this application started with. */
+  resumeIds: string[];
+  language: string;
+}) {
   const { data: versions, isPending } = useDocuments(id, review.round);
   if (isPending) return null;
   const latest = <K extends 'resume' | 'letter'>(kind: K) =>
@@ -331,5 +519,15 @@ export function ReviewDocuments({ id, review }: { id: string; review: Review }) 
     resume: latest('resume') ?? review.resume,
     letter: latest('letter') ?? review.letter,
   };
-  return <Editor key={review.round} id={id} review={review} start={start} />;
+  const known = LANGUAGE_CODES.find((code) => code === language) ?? 'en';
+  return (
+    <Editor
+      key={review.round}
+      id={id}
+      review={review}
+      start={start}
+      resumeIds={resumeIds}
+      language={known}
+    />
+  );
 }

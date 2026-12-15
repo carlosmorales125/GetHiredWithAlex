@@ -202,6 +202,7 @@ describe('documents', () => {
         runId,
         question: {
           kind: 'review_documents',
+          language: 'en',
           round,
           resumeId: NURSE.id,
           resume: { ...NURSE.resume, summary },
@@ -232,6 +233,7 @@ describe('documents', () => {
       resumeId: NURSE.id,
       tailored: { ...NURSE.resume, summary: 'Mine.' },
       letter,
+      language: 'es',
     });
     const versions = service
       .documents(id)
@@ -242,21 +244,27 @@ describe('documents', () => {
       ['resume', 2, 'alex'],
       ['resume', 3, 'you'],
     ]);
-    expect(service.list()).toMatchObject([{ id, status: 'documents_ready' }]);
+    expect(service.list()).toMatchObject([{ id, status: 'documents_ready', language: 'es' }]);
   });
 
   it("keeps the user's edits during the review as their own versions", async () => {
     const id = prepare();
     await waitForStart(1);
     review(id, 0, 'First.');
-    service.saveDocuments(id, { resume: { ...NURSE.resume, summary: 'Mine.' }, letter });
-    service.saveDocuments(id, { resume: { ...NURSE.resume, summary: 'Mine.' }, letter });
+    const mine = { round: 0, resume: { ...NURSE.resume, summary: 'Mine.' }, letter };
+    service.saveDocuments(id, mine);
+    service.saveDocuments(id, mine);
+    // Too late: Alex is already writing the next round, which the user's answer carries.
+    service.saveDocuments(id, { ...mine, round: 1, letter: { ...letter, closing: 'Bye,' } });
+    review(id, 1, 'Second.');
+    service.saveDocuments(id, { ...mine, round: 0, letter: { ...letter, closing: 'Late,' } });
     expect(
       service.documents(id).map(({ kind, version, author }) => [kind, version, author]),
     ).toEqual([
       ['resume', 1, 'alex'],
       ['letter', 1, 'alex'],
       ['resume', 2, 'you'],
+      ['resume', 3, 'alex'],
     ]);
   });
 

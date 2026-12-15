@@ -88,9 +88,11 @@ export const graphContracts = {
       /** The approved documents. */
       tailored: tailoredResumeSchema.nullable().default(null),
       letter: letterSchema.nullable().default(null),
+      /** The language the documents ended up in. */
+      language: z.string().optional(),
     }),
   },
-  /** "Try Alex": writes one sentence, then asks whether to keep it. */
+  /** The smallest graph, for harness tests: writes one sentence, then asks whether to keep it. */
   hello: {
     input: z.strictObject({ job: z.string().trim().min(1).max(200), language: z.string() }),
     question: z.object({ sentence: z.string() }),

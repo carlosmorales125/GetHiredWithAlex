@@ -12,6 +12,7 @@ export function createFormatters(language: UiLanguage) {
     maximumFractionDigits: 1,
   });
   const date = new Intl.DateTimeFormat(locale, { dateStyle: 'medium' });
+  const moment = new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeStyle: 'short' });
 
   return {
     number: (value: number) => number.format(value),
@@ -29,5 +30,7 @@ export function createFormatters(language: UiLanguage) {
     gigabytes: (bytes: number) => size.format(bytes / 1e9),
     list: (items: readonly string[]) => list.format(items),
     date: (value: Date) => date.format(value),
+    /** A date with the time of day. */
+    dateTime: (value: Date) => moment.format(value),
   };
 }

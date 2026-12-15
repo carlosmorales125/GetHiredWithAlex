@@ -148,11 +148,12 @@ test('the queue can be paused, and reordered with the keyboard', async ({ launch
   const down = upNext.locator(`#${ids[0]!.replace('-name', '-down')}`);
   await down.focus();
   await page.keyboard.press('Enter');
+  const order = () =>
+    upNext
+      .getByRole('listitem')
+      .evaluateAll((items) => items.map((item) => item.querySelector('p')!.id));
+  await expect.poll(order).toEqual([ids[1], ids[0], ids[2]]);
   await expect(upNext.locator(`#${ids[0]!.replace('-name', '-down')}`)).toBeFocused();
-  const after = await upNext
-    .getByRole('listitem')
-    .evaluateAll((items) => items.map((item) => item.querySelector('p')!.id));
-  expect(after).toEqual([ids[1], ids[0], ids[2]]);
   await expect(page.getByRole('status')).toHaveText(/moved down\.$/);
 
   // Nothing was read while the queue was paused.

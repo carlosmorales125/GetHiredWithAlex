@@ -26,6 +26,7 @@ test('keeps the page away from Node and the outside', async ({ launch }) => {
       'models',
       'openRouter',
       'personal',
+      'queue',
       'resumes',
       'settings',
       'worker',

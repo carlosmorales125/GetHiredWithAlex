@@ -78,6 +78,8 @@ const model: Model = {
     asking++;
     mostAtOnce = Math.max(mostAtOnce, asking);
     requests.push({ runId: current ?? '', input: JSON.stringify(request.input) });
+    // The second job's fit check waits until the test lets it go on.
+    if (requests.length === HOLD_AT) await held.promise;
     await new Promise((resolve) => setTimeout(resolve, 5));
     asking--;
     const version = request.prompt.version;
@@ -94,6 +96,12 @@ const model: Model = {
   canCallTools: () => Promise.resolve(true),
 };
 let current: string | null = null;
+/**
+ * The request that waits: the first job takes four (reading, fit, resume, letter), the second's
+ * reading is the fifth, and its fit check the sixth.
+ */
+const HOLD_AT = 6;
+let held: PromiseWithResolvers<void>;
 /** What the worker was told to do, in order. */
 let launched: string[];
 
@@ -108,6 +116,7 @@ beforeEach(() => {
   asking = 0;
   mostAtOnce = 0;
   current = null;
+  held = Promise.withResolvers<void>();
   launched = [];
 
   const runner = new Runner({
@@ -226,8 +235,9 @@ it('works through three jobs one at a time, moves on at a question, and keeps ea
   );
   if (question.kind !== 'review_documents') throw new Error(`Asked ${question.kind}`);
   await vi.waitFor(() => expect(jobs.get(second!)!.ready).toBe(true), { timeout: 5_000 });
+  await vi.waitFor(() => expect(requests).toHaveLength(HOLD_AT));
 
-  // Approving the first one puts it next: it finishes before the third job is read.
+  // Approved while Alex works on the second job: it goes next, before the third job is read.
   expect(
     await applications.answer(firstApplication, {
       action: 'approve',
@@ -235,6 +245,7 @@ it('works through three jobs one at a time, moves on at a question, and keeps ea
       letter: question.letter,
     }),
   ).toBe(true);
+  held.resolve();
   await vi.waitFor(
     () => expect(applications.get(firstApplication)!.status).toBe('documents_ready'),
     { timeout: 5_000 },

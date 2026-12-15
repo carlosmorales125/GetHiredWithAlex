@@ -135,6 +135,7 @@ async function start(environment: Environment): Promise<void> {
   });
 
   // Made once the services it steers are there.
+  // eslint-disable-next-line prefer-const -- set below, once the services it steers exist.
   let queue: QueueService | undefined;
   const send = <E extends IpcEvent>(event: E, payload: IpcEventPayload<E>) => {
     // Never to all windows: one of them can be showing a job page.

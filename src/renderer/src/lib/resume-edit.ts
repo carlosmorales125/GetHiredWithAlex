@@ -34,14 +34,18 @@ const hasText = (entry: Entry) =>
   Object.values(entry).some((value) => (Array.isArray(value) ? value.length > 0 : value.trim()));
 
 /** The resume without the lines and entries that were added but not filled in. */
-export function toSave(resume: Resume): Resume {
+/** The sections without empty lines and entries, as they are saved. */
+export function sectionsToSave<T extends Omit<Resume, 'basics'>>(resume: T): T {
   const sections = SECTIONS.map((section) => [
     section,
     (resume[section] as Entry[]).map(withoutEmptyLines).filter(hasText),
   ]);
+  return { ...resume, ...(Object.fromEntries(sections) as Omit<Resume, 'basics'>) };
+}
+
+export function toSave(resume: Resume): Resume {
   return {
-    ...resume,
-    ...(Object.fromEntries(sections) as Omit<Resume, 'basics'>),
+    ...sectionsToSave(resume),
     basics: withoutEmptyLines(resume.basics) as Resume['basics'],
   };
 }

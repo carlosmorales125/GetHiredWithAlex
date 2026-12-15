@@ -192,6 +192,29 @@ describe('the review', () => {
     expect(review()).toMatchObject({ round: 1, letter: letter('Shorter.') });
   });
 
+  it("keeps the user's edits to the other document, and drops problems they fixed", async () => {
+    const { start, answer, requests } = setup([
+      fits,
+      tailoring(),
+      letter('I spent 12 years at Kaiser Permanente.'),
+      letter('I spent 12 years at Kaiser Permanente.'),
+      letter('I spent 12 years at Kaiser Permanente.'),
+      tailoring('Night charge nurse.'),
+    ]);
+    await start();
+    expect(review().letterProblems).toEqual([
+      { kind: 'number', text: '12' },
+      { kind: 'name', text: 'Kaiser Permanente' },
+    ]);
+    const mine = letter('I spent 12 years in emergency care.');
+    await answer({ action: 'rewrite', part: 'resume', wish: 'Shorter', letter: mine });
+    expect(requests[5]!.input).toMatchObject({ wish: 'Shorter' });
+    const after = review();
+    expect(after.letter).toEqual(mine);
+    expect(after.letterProblems).toEqual([{ kind: 'number', text: '12' }]);
+    expect(after.resume.summary).toBe('Night charge nurse.');
+  });
+
   it('rewrites one part of the resume and keeps the rest', async () => {
     const other = {
       ...tailoring('A new summary for this job.'),

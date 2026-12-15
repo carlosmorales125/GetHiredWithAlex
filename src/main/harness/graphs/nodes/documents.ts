@@ -229,16 +229,34 @@ export const reviewDocuments = (state: DocumentState): Update => {
   }
   if (answer.action !== 'rewrite') return {};
   const wish = { part: answer.part, section: answer.section, text: answer.wish };
+  const resume = answer.resume ?? state.tailored!;
+  const letter = answer.letter ?? state.letter!;
   const next = { wish, round: state.round + 1 };
   return answer.part === 'resume'
     ? {
         ...next,
-        rewriteFrom: state.tailored,
+        rewriteFrom: resume,
         tailored: null,
         resumeProblems: [],
         resumeAttempts: 0,
+        letter,
+        letterProblems: stillIn(letter, state.letterProblems),
       }
-    : { ...next, letterFrom: state.letter, letter: null, letterProblems: [], letterAttempts: 0 };
+    : {
+        ...next,
+        letterFrom: letter,
+        letter: null,
+        letterProblems: [],
+        letterAttempts: 0,
+        tailored: resume,
+        resumeProblems: stillIn(resume, state.resumeProblems),
+      };
+};
+
+/** The problems the user hasn't taken out of the text. */
+const stillIn = (document: unknown, problems: ClaimProblem[]) => {
+  const text = JSON.stringify(document);
+  return problems.filter((problem) => text.includes(problem.text));
 };
 
 export const afterReview = ({ approved, wish }: DocumentState) => {

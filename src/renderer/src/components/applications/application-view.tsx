@@ -6,6 +6,7 @@ import { applicationQuestionSchema, type ApplicationSummary } from '@shared/appl
 import { createFormatters } from '@shared/format';
 import type { RunView } from '@shared/harness';
 import { FitCheck, FitList, useResumeNames } from '@/components/applications/fit';
+import { ReviewDocuments } from '@/components/applications/review';
 import { ApplicationStatus, stateOf } from '@/components/applications/status';
 import { ConfirmButton } from '@/components/confirm-dialog';
 import { Screen } from '@/components/screen';
@@ -17,7 +18,17 @@ import { useNavigate } from '@/lib/navigation';
 import { isolate } from '@/lib/words';
 import { useApplications, useJobs, useRuns } from '@/lib/queries';
 
-const STEPS = ['assess_fit', 'judge_fit', 'fit_check', 'select_resumes'] as const;
+const STEPS = [
+  'assess_fit',
+  'judge_fit',
+  'fit_check',
+  'select_resumes',
+  'tailor_resume',
+  'check_resume_truth',
+  'write_cover_letter',
+  'check_letter_truth',
+  'review_documents',
+] as const;
 
 /** What the run is doing now, from the step it finished last. */
 function Step({ run }: { run: RunView }) {
@@ -98,12 +109,14 @@ function Body({ application, run }: { application: ApplicationSummary; run: RunV
   const question = applicationQuestionSchema.safeParse(run?.question);
   const asked = run?.status === 'question' && question.success && !application.answered;
   const fitQuestion = asked && question.data.kind === 'fit_check' ? question.data : null;
+  const review = asked && question.data.kind === 'review_documents' ? question.data : null;
   const asking = fitQuestion !== null;
   const { fits, resumeId } = application;
   return (
     <>
       <Progress application={application} run={run} />
       {fitQuestion && <FitCheck id={application.id} fits={fitQuestion.fits} />}
+      {review && <ReviewDocuments id={application.id} review={review} />}
       {!asking && fits.length > 0 && (
         <section aria-labelledby="fit-title" className="mt-8 border-t border-border pt-6">
           <h2 id="fit-title" className="text-2xl font-bold">

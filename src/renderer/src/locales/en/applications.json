@@ -23,8 +23,13 @@
     "start": "Getting started.",
     "assess_fit": "Comparing your resumes with what the job requires.",
     "judge_fit": "Checking what the model found.",
-    "fit_check": "Going on with your answer.",
-    "select_resumes": "Choosing the resume to start from."
+    "fit_check": "Tailoring your resume to the job.",
+    "select_resumes": "Tailoring your resume to the job.",
+    "tailor_resume": "Checking the resume, then writing the cover letter.",
+    "check_resume_truth": "Checking the resume, then writing the cover letter.",
+    "write_cover_letter": "Checking the cover letter.",
+    "check_letter_truth": "Checking the cover letter.",
+    "review_documents": "Writing again with your wish."
   },
   "spent": {
     "none": "No AI requests yet.",
@@ -77,5 +82,51 @@
     "question": "Alex needs you for {job}.",
     "documents_ready": "The documents for {job} are ready.",
     "failed": "Alex couldn't finish {job}."
+  },
+  "review": {
+    "title": "Check your documents",
+    "lead": "Alex wrote these from {resume}. Change anything you like; your changes are saved as you type. No file is made until you approve.",
+    "problems": {
+      "title": "A person the posting doesn't name: {text}",
+      "lead": "Your resume doesn't show them. Correct or remove each one that isn't true.",
+      "resume": "In the resume",
+      "letter": "In the cover letter",
+      "number": "The number {text}",
+      "name": "{text}",
+      "skill": "The skill {text}",
+      "placeholder": "{text}, which stands for nothing in your resume",
+      "entry": "A part of your resume that doesn't exist ({text})",
+      "heading": "Alex couldn't confirm these"
+    },
+    "changes": "What Alex changed",
+    "gaps": "What the job asks for that your resume doesn't show",
+    "gapsHint": "Alex didn't add these. If you have them, add them yourself.",
+    "resume": "Your resume for this job",
+    "label": "Headline",
+    "summary": "Summary",
+    "base": "Your resume as it was",
+    "baseGone": "The resume Alex started from no longer exists.",
+    "letter": "Cover letter",
+    "greeting": "Greeting",
+    "paragraphs": "Paragraphs",
+    "paragraph": "Paragraph {number}",
+    "addParagraph": "Add a paragraph",
+    "closing": "Closing",
+    "rewrite": {
+      "resumeTitle": "Ask Alex to write the resume again",
+      "letterTitle": "Ask Alex to write the cover letter again",
+      "wish": "What should Alex change? (optional)",
+      "part": "Which part",
+      "whole": "The whole resume",
+      "summary": "Summary",
+      "work": "Work experience",
+      "projects": "Projects",
+      "skills": "Skills",
+      "resume": "Write the resume again",
+      "letter": "Write the letter again",
+      "keeps": "Your changes to the other document are kept."
+    },
+    "approve": "Approve documents",
+    "approved": "Approved."
   }
 }

@@ -115,6 +115,9 @@ export const applicationAnswerSchema = z.discriminatedUnion('action', [
     part: z.enum(['resume', 'letter']),
     section: z.enum(REWRITTEN_SECTIONS).optional(),
     wish: z.string().trim().max(1_000),
+    /** The documents as the user left them. Their edits count as true. */
+    resume: tailoredResumeSchema.optional(),
+    letter: letterSchema.optional(),
   }),
 ]);
 export type ApplicationAnswer = z.infer<typeof applicationAnswerSchema>;
@@ -139,6 +142,9 @@ export const runAnswerSchema = z.discriminatedUnion('action', [
     part: z.enum(['resume', 'letter']),
     section: z.enum(REWRITTEN_SECTIONS).optional(),
     wish: z.string().trim().max(1_000),
+    /** The documents as the user left them. Their edits count as true. */
+    resume: tailoredResumeSchema.optional(),
+    letter: letterSchema.optional(),
   }),
 ]);
 export type RunAnswer = z.infer<typeof runAnswerSchema>;

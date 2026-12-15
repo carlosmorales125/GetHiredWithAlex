@@ -12,7 +12,10 @@ import {
   applicationAnswerSchema,
   applicationIdSchema,
   applicationSummarySchema,
+  documentVersionSchema,
+  letterSchema,
   prepareResultSchema,
+  tailoredResumeSchema,
 } from './application';
 import { graphContracts, runIdSchema, runViewSchema } from './harness';
 import { LANGUAGE_CODES, PSEUDO_RTL } from './languages';
@@ -166,6 +169,16 @@ export const ipcContract = {
     output: z.boolean(),
   },
   'applications:remove': { input: applicationIdSchema, output: z.void() },
+  'applications:documents': { input: applicationIdSchema, output: z.array(documentVersionSchema) },
+  /** The user's edits during the review. */
+  'applications:saveDocuments': {
+    input: z.strictObject({
+      id: applicationIdSchema,
+      resume: tailoredResumeSchema,
+      letter: letterSchema,
+    }),
+    output: z.void(),
+  },
   'harness:runs': { input: z.void(), output: z.array(runViewSchema) },
   /** "Try Alex". False while Alex is busy with something else. */
   'harness:startHello': { input: graphContracts.hello.input, output: z.boolean() },

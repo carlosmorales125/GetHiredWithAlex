@@ -134,6 +134,10 @@ export function registerHandlers(
   handle('applications:prepare', (jobId) => applications.prepare(jobId));
   handle('applications:answer', ({ id, answer }) => applications.answer(id, answer));
   handle('applications:remove', (id) => applications.remove(id));
+  handle('applications:documents', (id) => applications.documents(id));
+  handle('applications:saveDocuments', ({ id, resume, letter }) =>
+    applications.saveDocuments(id, { resume, letter }),
+  );
   handle('resumes:list', () => resumes.list());
   handle('resumes:get', (id) => resumes.get(id));
   handle('resumes:import', (file) => resumes.import(file));

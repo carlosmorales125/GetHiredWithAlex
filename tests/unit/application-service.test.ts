@@ -245,6 +245,21 @@ describe('documents', () => {
     expect(service.list()).toMatchObject([{ id, status: 'documents_ready' }]);
   });
 
+  it("keeps the user's edits during the review as their own versions", async () => {
+    const id = prepare();
+    await waitForStart(1);
+    review(id, 0, 'First.');
+    service.saveDocuments(id, { resume: { ...NURSE.resume, summary: 'Mine.' }, letter });
+    service.saveDocuments(id, { resume: { ...NURSE.resume, summary: 'Mine.' }, letter });
+    expect(
+      service.documents(id).map(({ kind, version, author }) => [kind, version, author]),
+    ).toEqual([
+      ['resume', 1, 'alex'],
+      ['letter', 1, 'alex'],
+      ['resume', 2, 'you'],
+    ]);
+  });
+
   it('are deleted with the application', async () => {
     const id = prepare();
     await waitForStart(1);

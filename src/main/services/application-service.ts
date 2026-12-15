@@ -14,6 +14,8 @@ import {
   type ApplicationSummary,
   type ClaimProblem,
   type DocumentVersion,
+  type Letter,
+  type TailoredResume,
   type PrepareResult,
   type ResumeForRun,
   type RunAnswer,
@@ -156,6 +158,13 @@ export class ApplicationService {
       });
       return parsed.success ? [parsed.data] : [];
     });
+  }
+
+  /** The user's own changes, while they review. Each different one is kept as a version. */
+  saveDocuments(id: string, { resume, letter }: { resume: TailoredResume; letter: Letter }): void {
+    if (!this.row(id)) return;
+    this.keep(id, 'resume', resume, { author: 'you' });
+    this.keep(id, 'letter', letter, { author: 'you' });
   }
 
   /** Call this whenever a run changes. */

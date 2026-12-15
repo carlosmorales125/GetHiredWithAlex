@@ -83,6 +83,9 @@ const api = {
     prepare: (jobId: string) => invoke('applications:prepare', jobId),
     answer: (input: IpcInput<'applications:answer'>) => invoke('applications:answer', input),
     remove: (id: string) => invoke('applications:remove', id),
+    documents: (id: string) => invoke('applications:documents', id),
+    saveDocuments: (input: IpcInput<'applications:saveDocuments'>) =>
+      invoke('applications:saveDocuments', input),
     onChanged: subscribe('applications:changed'),
   },
   jobs: {

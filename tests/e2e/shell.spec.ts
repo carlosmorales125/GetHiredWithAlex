@@ -20,6 +20,7 @@ test('keeps the page away from Node and the outside', async ({ launch }) => {
       'harness',
       'initialAppearance',
       'jobs',
+      'letters',
       'models',
       'openRouter',
       'resumes',

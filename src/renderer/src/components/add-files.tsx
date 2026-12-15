@@ -10,11 +10,13 @@ import { cn } from '@/lib/utils';
 
 type Problem = DocumentProblem | 'failed';
 
-async function importFile(file: File): Promise<Problem | null> {
+type Kind = 'resumes' | 'letters';
+
+async function importFile(kind: Kind, file: File): Promise<Problem | null> {
   if (file.size > MAX_FILE_BYTES) return 'too_big';
   try {
     const data = new Uint8Array(await file.arrayBuffer());
-    const reply = await window.api.resumes.import({ name: file.name, data });
+    const reply = await window.api[kind].import({ name: file.name, data });
     return reply.ok ? null : reply.problem;
   } catch {
     return 'failed';
@@ -24,8 +26,12 @@ async function importFile(file: File): Promise<Problem | null> {
 /** Text can be dragged too, into a field for example, and that isn't ours to handle. */
 const holdsFiles = (event: DragEvent) => event.dataTransfer?.types.includes('Files') ?? false;
 
-export function AddResumes() {
-  const { t } = useTranslation('resumes');
+/**
+ * Adds resumes or past letters. With `dropAnywhere`, files dropped anywhere in the window are
+ * added, so nobody has to aim; otherwise only those dropped on the box, for a screen with two.
+ */
+export function AddFiles({ kind, dropAnywhere = false }: { kind: Kind; dropAnywhere?: boolean }) {
+  const { t } = useTranslation(kind);
   const announce = useAnnounce();
   const input = useRef<HTMLInputElement>(null);
   const [over, setOver] = useState(false);
@@ -37,7 +43,7 @@ export function AddResumes() {
       setProblems([]);
       for (const file of files) {
         setOpening(file.name);
-        const problem = await importFile(file);
+        const problem = await importFile(kind, file);
         if (problem) setProblems((before) => [...before, { file: file.name, problem }]);
         announce(
           problem
@@ -59,7 +65,38 @@ export function AddResumes() {
     setOver(false);
     start(event.dataTransfer?.files ?? null);
   });
+  // Otherwise only on the box, and not on to the window, where another box may take them.
+  const box = useRef<HTMLDivElement>(null);
   useEffect(() => {
+    if (dropAnywhere || !box.current) return;
+    const listeners = new AbortController();
+    const { signal } = listeners;
+    const target = box.current;
+    target.addEventListener(
+      'dragover',
+      (event) => {
+        if (!holdsFiles(event)) return;
+        event.preventDefault();
+        event.stopPropagation();
+        setOver(true);
+      },
+      { signal },
+    );
+    target.addEventListener('dragleave', () => setOver(false), { signal });
+    target.addEventListener(
+      'drop',
+      (event) => {
+        if (!holdsFiles(event)) return;
+        event.stopPropagation();
+        drop(event);
+      },
+      { signal },
+    );
+    return () => listeners.abort();
+  }, [dropAnywhere]);
+
+  useEffect(() => {
+    if (!dropAnywhere) return;
     const listeners = new AbortController();
     const { signal } = listeners;
     window.addEventListener(
@@ -74,10 +111,11 @@ export function AddResumes() {
     window.addEventListener('dragleave', () => setOver(false), { signal });
     window.addEventListener('drop', (event) => drop(event), { signal });
     return () => listeners.abort();
-  }, []);
+  }, [dropAnywhere]);
 
   return (
     <div
+      ref={box}
       className={cn(
         'mt-6 rounded-md border-2 border-dashed border-input p-5',
         over && 'border-primary bg-background',
@@ -105,7 +143,7 @@ export function AddResumes() {
         }}
       />
       <p className="mt-3 text-muted-foreground">{t('add.formats')}</p>
-      <WhoReads what="resumes" />
+      <WhoReads what={kind} />
       {problems.length > 0 && (
         <ul className="mt-3 space-y-2">
           {problems.map(({ file, problem }, index) => (

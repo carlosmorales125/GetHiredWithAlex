@@ -14,7 +14,7 @@ export const CONTEXT_SIZES = {
 } as const;
 
 /** Later milestones add steps, such as the agreement (M11) and personal data (M5). */
-export const ONBOARDING_STEPS = ['welcome', 'ai', 'resumes', 'ready'] as const;
+export const ONBOARDING_STEPS = ['welcome', 'ai', 'resumes', 'letters', 'ready'] as const;
 export type OnboardingStep = (typeof ONBOARDING_STEPS)[number];
 
 /** Every setting, with the rule its value must follow. Later milestones add keys here. */

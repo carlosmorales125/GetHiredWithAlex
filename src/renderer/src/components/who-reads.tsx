@@ -4,12 +4,12 @@ import { useNavigate } from '@/lib/navigation';
 import { useModels } from '@/lib/queries';
 
 /** Says which model will read what the user adds, and where, before anything is sent. */
-export function WhoReads({ what }: { what: 'resumes' | 'jobs' }) {
-  const { t } = useTranslation(['resumes', 'jobs']);
+export function WhoReads({ what }: { what: 'resumes' | 'jobs' | 'letters' }) {
+  const { t } = useTranslation(['resumes', 'jobs', 'letters']);
   const navigate = useNavigate();
   const { data: overview } = useModels();
   if (!overview) return null;
-  const { ref } = overview.tasks.resume;
+  const { ref } = overview.tasks[what === 'letters' ? 'cover_letter' : 'resume'];
   if (!ref) {
     return (
       <p className="mt-3">

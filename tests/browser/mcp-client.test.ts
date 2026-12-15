@@ -6,6 +6,8 @@ import { join } from 'node:path';
 import type { AddressInfo } from 'node:net';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { findBrowser } from '../../src/main/mcp/browsers';
+import { startGuardProxy } from '../../src/main/jobs/guard-proxy';
+import { isPrivateAddress } from '../../src/main/jobs/private-address';
 import { McpClient, mcpArgs, mcpCliPath, mcpEnv } from '../../src/main/mcp/client';
 
 /** Needs Google Chrome. Runs headless, in a profile kept in memory. */
@@ -117,6 +119,37 @@ describe('McpClient', () => {
       await expect.poll(() => browsersUsing(profile)).toEqual([]);
       expect(client.running).toBe(false);
       rmSync(profile, { recursive: true, force: true });
+    },
+  );
+
+  it.skipIf(!chrome)(
+    'keeps the agent browser away from this computer through the guard proxy',
+    { timeout: 120_000 },
+    async () => {
+      const guard = await startGuardProxy({ isPrivate: isPrivateAddress });
+      const profile = mkdtempSync(join(tmpdir(), 'alex profile '));
+      const client = new McpClient({
+        command: process.execPath,
+        cliPath: mcpCliPath(),
+        args: [
+          ...mcpArgs({
+            browser: 'chrome',
+            profile,
+            output: profile,
+            proxy: `http://127.0.0.1:${guard.port}`,
+            headless: true,
+          }),
+        ],
+      });
+      try {
+        // The local page is there, but the agent's browser can't reach it.
+        await client.call('browser_navigate', { url }).catch(() => '');
+        expect(await client.call('browser_snapshot', {})).not.toContain('First name');
+      } finally {
+        await client.close();
+        await guard.close();
+        rmSync(profile, { recursive: true, force: true });
+      }
     },
   );
 });

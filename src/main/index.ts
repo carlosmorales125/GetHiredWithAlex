@@ -31,6 +31,8 @@ import { PageReader } from './jobs/page-reader';
 import { ApplicationService } from './services/application-service';
 import { ResumeService } from './services/resume-service';
 import { RunService } from './services/run-service';
+import { AnswerBankService } from './services/answer-bank-service';
+import { PersonalDataService } from './services/personal-data-service';
 import { SecretsService, type DatabaseKey } from './services/secrets-service';
 import { SettingsService } from './services/settings-service';
 import { spawnWorker } from './services/spawn-worker';
@@ -206,6 +208,17 @@ async function start(environment: Environment): Promise<void> {
     settings: () => settings.get(),
     onChange: () => send('letters:changed', letters.list()),
   });
+  // Without the saved data, changes are kept in memory until Alex closes.
+  const personalDatabase =
+    database ?? openDatabase({ file: ':memory:', migrationsFolder: environment.migrationsFolder });
+  const personal: PersonalDataService = new PersonalDataService({
+    database: personalDatabase,
+    onChange: () => send('personal:changed', personal.list()),
+  });
+  const answers: AnswerBankService = new AnswerBankService({
+    database: personalDatabase,
+    onChange: () => send('answers:changed', answers.list()),
+  });
   const jobs: JobService = new JobService({
     database,
     runs,
@@ -296,6 +309,8 @@ async function start(environment: Environment): Promise<void> {
     runs,
     resumes,
     letters,
+    personal,
+    answers,
     jobs,
     applications,
     onDownloadProgress: (progress) => send('models:downloadProgress', progress),

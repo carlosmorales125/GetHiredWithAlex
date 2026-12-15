@@ -12,6 +12,9 @@ import type { LetterService } from '../services/letter-service';
 import type { ResumeService } from '../services/resume-service';
 import type { RunService } from '../services/run-service';
 import type { SettingsService } from '../services/settings-service';
+import { fromResume } from '../personal/from-resume';
+import type { AnswerBankService } from '../services/answer-bank-service';
+import type { PersonalDataService } from '../services/personal-data-service';
 import type { SystemService } from '../services/system-service';
 import type { WorkerHost } from '../services/worker-host';
 import type { HandleIpc } from './register';
@@ -32,6 +35,8 @@ export function registerHandlers(
     runs: RunService;
     resumes: ResumeService;
     letters: LetterService;
+    personal: PersonalDataService;
+    answers: AnswerBankService;
     jobs: JobService;
     applications: ApplicationService;
     onDownloadProgress: (progress: { model: string; fraction: number | null }) => void;
@@ -176,6 +181,36 @@ export function registerHandlers(
   handle('resumes:readAgain', (id) => resumes.readAgain(id));
   handle('resumes:fillInByHand', (id) => resumes.fillInByHand(id));
   handle('resumes:dismissChecks', (id) => resumes.dismissChecks(id));
+  handle('personal:list', () => services.personal.list());
+  handle('personal:add', (input) => services.personal.add(input));
+  handle('personal:update', ({ id, data }) => {
+    try {
+      return services.personal.update(id, data);
+    } catch {
+      return { ok: false, problem: 'invalid' };
+    }
+  });
+  handle('personal:remove', (id) => services.personal.remove(id));
+  handle('personal:fromResume', (id) => {
+    const resume = services.resumes.get(id)?.resume;
+    return resume ? fromResume(resume, services.personal.list()) : [];
+  });
+  handle(
+    'personal:addFromResume',
+    ({ resumeId, items }) =>
+      items.filter((item) => services.personal.add(item, `resume:${resumeId}`).ok).length,
+  );
+  handle('personal:move', ({ id, to }) => services.personal.move(id, to));
+  handle('personal:years', () => services.personal.yearsOfExperience());
+  handle('answers:list', () => services.answers.list());
+  handle('answers:save', (input) => {
+    try {
+      return { ok: true, id: services.answers.save(input) };
+    } catch {
+      return { ok: false, problem: 'forbidden' };
+    }
+  });
+  handle('answers:remove', (id) => services.answers.remove(id));
   handle('letters:list', () => services.letters.list());
   handle('letters:import', (file) => services.letters.import(file));
   handle('letters:rename', ({ id, name }) => services.letters.rename(id, name));

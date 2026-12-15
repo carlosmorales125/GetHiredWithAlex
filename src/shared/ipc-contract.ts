@@ -1,4 +1,13 @@
 import {
+  answerIdSchema,
+  answerInputSchema,
+  personalIdSchema,
+  personalInputSchema,
+  personalItemSchema,
+  personalResultSchema,
+  savedAnswerSchema,
+} from './personal';
+import {
   jobDetailsSchema,
   jobIdSchema,
   jobSchema,
@@ -142,6 +151,41 @@ export const ipcContract = {
   'resumes:readAgain': { input: resumeIdSchema, output: z.void() },
   'resumes:fillInByHand': { input: resumeIdSchema, output: z.void() },
   'resumes:dismissChecks': { input: resumeIdSchema, output: z.void() },
+  'personal:list': { input: z.void(), output: z.array(personalItemSchema) },
+  'personal:add': { input: personalInputSchema, output: personalResultSchema },
+  /** The data is checked against the item's own kind in main. */
+  'personal:update': {
+    input: z.strictObject({ id: personalIdSchema, data: z.record(z.string(), z.unknown()) }),
+    output: personalResultSchema,
+  },
+  'personal:remove': { input: personalIdSchema, output: z.void() },
+  /** What a resume says that Your details doesn't have yet, for the user to confirm. */
+  'personal:fromResume': { input: resumeIdSchema, output: z.array(personalInputSchema) },
+  'personal:addFromResume': {
+    input: z.strictObject({
+      resumeId: resumeIdSchema,
+      items: z.array(personalInputSchema).max(500),
+    }),
+    output: z.number().int(),
+  },
+  'personal:move': {
+    input: z.strictObject({ id: personalIdSchema, to: z.number().int().min(0).max(1_000) }),
+    output: z.void(),
+  },
+  /** Years of experience from the jobs, or the user's own number. */
+  'personal:years': {
+    input: z.void(),
+    output: z.object({ years: z.number(), jobs: z.number() }),
+  },
+  'answers:list': { input: z.void(), output: z.array(savedAnswerSchema) },
+  'answers:save': {
+    input: answerInputSchema,
+    output: z.discriminatedUnion('ok', [
+      z.object({ ok: z.literal(true), id: answerIdSchema }),
+      z.object({ ok: z.literal(false), problem: z.literal('forbidden') }),
+    ]),
+  },
+  'answers:remove': { input: answerIdSchema, output: z.void() },
   'letters:list': { input: z.void(), output: lettersSchema },
   /** The content of the file, not its path, as for resumes. */
   'letters:import': {
@@ -234,6 +278,8 @@ export const ipcEvents = {
   'harness:changed': z.array(runViewSchema),
   'resumes:changed': z.array(resumeSummarySchema),
   'letters:changed': lettersSchema,
+  'personal:changed': z.array(personalItemSchema),
+  'answers:changed': z.array(savedAnswerSchema),
   'jobs:changed': z.array(jobSummarySchema),
   'applications:changed': z.array(applicationSummarySchema),
   /** `fraction` is null while the size isn't known. */

@@ -1,0 +1,176 @@
+import { mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { personalKinds } from '@shared/personal';
+import { openDatabase, type AlexDatabase } from '../../src/main/db';
+import { AnswerBankService } from '../../src/main/services/answer-bank-service';
+import { PersonalDataService } from '../../src/main/services/personal-data-service';
+
+const migrationsFolder = 'src/main/db/migrations';
+let folder: string;
+let database: AlexDatabase;
+let service: PersonalDataService;
+let onChange: ReturnType<typeof vi.fn<() => void>>;
+
+beforeEach(() => {
+  folder = mkdtempSync(join(tmpdir(), 'alex personal '));
+  database = openDatabase({
+    file: join(folder, 'alex.db'),
+    migrationsFolder,
+    key: 'ab'.repeat(32),
+  });
+  onChange = vi.fn<() => void>();
+  service = new PersonalDataService({ database, onChange });
+});
+afterEach(() => {
+  database.close();
+  rmSync(folder, { recursive: true, force: true });
+});
+
+const email = (address: string, primary = false) => ({
+  kind: 'email' as const,
+  data: personalKinds.email.parse({ address, primary }),
+});
+const job = (company: string, start: string, end: string, current = false) => ({
+  kind: 'job' as const,
+  data: personalKinds.job.parse({ company, title: 'Nurse', start, end, current }),
+});
+
+describe('PersonalDataService', () => {
+  it('keeps items in order, with where they came from', () => {
+    const first = service.add(email('maya@example.com'));
+    const second = service.add(email('maya.work@example.com'), 'typed');
+    expect(first.ok && second.ok).toBe(true);
+    expect(service.list('email').map(({ data }) => data.address)).toEqual([
+      'maya@example.com',
+      'maya.work@example.com',
+    ]);
+    expect(service.list('email')[0]).toMatchObject({ source: 'typed', lastUsedAt: null });
+    expect(onChange).toHaveBeenCalled();
+  });
+
+  it('makes the first email the primary one, and keeps one primary at a time', () => {
+    service.add(email('a@example.com'));
+    service.add(email('b@example.com', true));
+    expect(service.list('email').map(({ data }) => data.primary)).toEqual([false, true]);
+  });
+
+  it('keeps one item of the kinds there is one of', () => {
+    service.add({ kind: 'person', data: personalKinds.person.parse({ firstName: 'Maya' }) });
+    service.add({ kind: 'person', data: personalKinds.person.parse({ firstName: 'May' }) });
+    expect(service.list('person')).toHaveLength(1);
+    expect(service.single('person').firstName).toBe('May');
+  });
+
+  it('gives "Decline to self-identify" for every EEO question until the user chooses', () => {
+    expect(service.single('eeo')).toEqual({
+      gender: 'decline',
+      ethnicity: 'decline',
+      disability: 'decline',
+      veteran: 'decline',
+    });
+  });
+
+  it('refuses government ID numbers, dates of birth, payment details and passwords', () => {
+    for (const [question, answer] of [
+      ['Social Security number', '123-45-6789'],
+      ['Date of birth', '1990-04-02'],
+      ['Card number', '4111 1111 1111 1111'],
+      ['Password', 'hunter2'],
+      ['Anything', '123-45-6789'],
+    ]) {
+      expect(
+        service.add({ kind: 'custom', data: { question: question!, answer: answer! } }),
+        question,
+      ).toEqual({ ok: false, problem: 'forbidden' });
+    }
+    expect(
+      service.add({
+        kind: 'custom',
+        data: { question: 'Security clearance level', answer: 'Secret' },
+      }).ok,
+    ).toBe(true);
+  });
+
+  it('changes, moves and deletes items, and forgets what was deleted', () => {
+    const forget = vi.spyOn(database, 'forgetDeleted');
+    const a = service.add(email('a@example.com'));
+    const b = service.add(email('b@example.com'));
+    if (!a.ok || !b.ok) throw new Error('Not added');
+    expect(service.update(a.id, { address: 'aa@example.com', primary: true }).ok).toBe(true);
+    service.move(b.id, 0);
+    expect(service.list('email').map(({ data }) => data.address)).toEqual([
+      'b@example.com',
+      'aa@example.com',
+    ]);
+    service.remove(a.id);
+    expect(service.list('email')).toHaveLength(1);
+    expect(forget).toHaveBeenCalled();
+  });
+
+  it('refuses data that does not fit its kind', () => {
+    const a = service.add(email('a@example.com'));
+    if (!a.ok) throw new Error('Not added');
+    expect(() => service.update(a.id, { address: 1 })).toThrow();
+  });
+
+  it('notes when items were last used', () => {
+    const a = service.add(email('a@example.com'));
+    if (!a.ok) throw new Error('Not added');
+    service.markUsed([a.id]);
+    expect(service.list('email')[0]!.lastUsedAt).toEqual(expect.any(Number));
+  });
+
+  it('works out years of experience from the jobs, without counting overlaps twice', () => {
+    service.add(job('A', '2014-01', '2018-01'));
+    service.add(job('B', '2017-01', '2020-01'));
+    expect(service.yearsOfExperience(new Date('2024-01-15'))).toEqual({ years: 6, jobs: 2 });
+    service.add(job('C', '2022-01', '', true));
+    expect(service.yearsOfExperience(new Date('2024-01-15'))).toEqual({ years: 8, jobs: 3 });
+    service.add({
+      kind: 'employment',
+      data: personalKinds.employment.parse({ yearsOverride: 10 }),
+    });
+    expect(service.yearsOfExperience(new Date('2024-01-15'))).toEqual({ years: 10, jobs: 3 });
+  });
+});
+
+describe('AnswerBankService', () => {
+  let bank: AnswerBankService;
+  beforeEach(() => {
+    bank = new AnswerBankService({ database, onChange });
+  });
+
+  it('finds an answer to the same question asked in other words', () => {
+    bank.save({ question: 'Are you willing to work nights?', answer: 'Yes', company: null });
+    expect(bank.match('ARE YOU WILLING TO WORK NIGHTS *', null)?.answer).toBe('Yes');
+    expect(bank.match('Are you willing to work weekends?', null)).toBeNull();
+  });
+
+  it('prefers the answer for the company, and keeps it to that company', () => {
+    bank.save({ question: 'Why do you want to work here?', answer: 'Anywhere', company: null });
+    bank.save({
+      question: 'Why do you want to work here?',
+      answer: 'Peachtree',
+      company: 'Peachtree Valley Hospital',
+    });
+    expect(bank.match('Why do you want to work here?', 'Peachtree Valley Hospital')?.answer).toBe(
+      'Peachtree',
+    );
+    expect(bank.match('Why do you want to work here?', 'Grady')?.answer).toBe('Anywhere');
+  });
+
+  it('changes, counts uses and deletes answers', () => {
+    const id = bank.save({ question: 'Shift?', answer: 'Nights', company: null });
+    bank.save({ id, question: 'Preferred shift?', answer: 'Nights', company: null });
+    bank.markUsed(id);
+    expect(bank.list()).toMatchObject([{ id, question: 'Preferred shift?', timesUsed: 1 }]);
+    bank.remove(id);
+    expect(bank.list()).toEqual([]);
+  });
+
+  it('refuses answers that Alex never keeps', () => {
+    expect(() => bank.save({ question: 'SSN', answer: '123-45-6789', company: null })).toThrow();
+  });
+});

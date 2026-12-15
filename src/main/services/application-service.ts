@@ -9,7 +9,6 @@ import {
   claimSchema,
   documentVersionSchema,
   resumeFitSchema,
-
   type ApplicationAnswer,
   type ApplicationInput,
   type ApplicationStatus,

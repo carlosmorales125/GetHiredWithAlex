@@ -144,8 +144,7 @@ async function start(environment: Environment): Promise<void> {
   worker.onStatus((status) => {
     // A crashed worker can't release this itself.
     if (status.state !== 'running') system.keepAwake(false);
-    if (status.state === 'running')
-      void runs.workerStarted().then(() => queue?.next());
+    if (status.state === 'running') void runs.workerStarted().then(() => queue?.next());
     else runs.workerStopped();
     send('worker:statusChanged', status);
   });

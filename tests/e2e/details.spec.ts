@@ -124,9 +124,13 @@ for (const [name, extra] of [
         kind: 'job',
         data: { company: 'Peachtree', title: 'Nurse' } as never,
       });
+      await window.api.personal.add({
+        kind: 'answer',
+        data: { question: 'Tell us about yourself.', answer: '' },
+      });
     });
     await page.getByRole('navigation').first().getByRole('button').nth(3).click();
-    for (const category of [0, 1, 8, 10]) {
+    for (const category of [0, 1, 7, 8, 10]) {
       await page.getByRole('navigation').nth(1).getByRole('button').nth(category).click();
       for (const theme of ['light', 'dark'] as const) {
         await showTheme(page, theme);
@@ -248,4 +252,60 @@ test('refuses to save an answer with a password', async ({ launch }) => {
   await add.getByRole('button', { name: 'Save the answer' }).click();
   await expect(page.getByRole('alert')).toContainText("Alex doesn't keep government ID numbers");
   expect(await page.evaluate(() => window.api.answers.list())).toEqual([]);
+});
+
+test('drafts an open-ended answer with Alex, used only once the user agrees', async ({
+  launch,
+}) => {
+  const server = await startModelServer();
+  try {
+    const { page } = await launch({ ALEX_OLLAMA_URL: server.url });
+    await page.evaluate(() => window.api.settings.set({ use_local: true, use_openrouter: false }));
+    server.state.answers = [
+      JSON.stringify({ answer: 'I like building tools that people rely on every day.' }),
+    ];
+    await page
+      .getByRole('navigation', { name: 'Main' })
+      .getByRole('button', { name: 'Your details' })
+      .click();
+    await page.getByRole('button', { name: 'Open-ended answers' }).click();
+    await page.getByRole('button', { name: 'Add an answer' }).click();
+    const card = page.getByRole('article').last();
+    const draft = card.getByRole('button', { name: 'Draft with Alex' });
+    await expect(draft).toBeDisabled();
+    await card.getByRole('textbox', { name: 'Question' }).fill('Why do you enjoy your work?');
+    await draft.click();
+
+    const ready = card.getByRole('region', { name: "Alex's draft" });
+    await expect(ready).toContainText('I like building tools that people rely on every day.');
+    await expect(card.getByRole('textbox', { name: 'Your answer' })).toHaveValue('');
+    for (const theme of ['light', 'dark'] as const) {
+      await showTheme(page, theme);
+      expect(await violationsOn(page), theme).toEqual([]);
+    }
+    await ready.getByRole('button', { name: 'Use this draft' }).click();
+    const answer = card.getByRole('textbox', { name: 'Your answer' });
+    await expect(answer).toHaveValue('I like building tools that people rely on every day.');
+    await expect(answer).toBeFocused();
+    await expect(ready).toBeHidden();
+    await expect
+      .poll(() =>
+        page.evaluate(async () =>
+          (await window.api.personal.list()).flatMap((item) =>
+            item.kind === 'answer' ? [item.data] : [],
+          ),
+        ),
+      )
+      .toEqual([
+        {
+          question: 'Why do you enjoy your work?',
+          answer: 'I like building tools that people rely on every day.',
+        },
+      ]);
+    await expect
+      .poll(() => page.evaluate(async () => (await window.api.harness.runs()).length))
+      .toBe(0);
+  } finally {
+    await server.close();
+  }
 });

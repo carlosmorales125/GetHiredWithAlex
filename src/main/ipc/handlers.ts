@@ -12,6 +12,7 @@ import type { LetterService } from '../services/letter-service';
 import type { ResumeService } from '../services/resume-service';
 import type { RunService } from '../services/run-service';
 import type { SettingsService } from '../services/settings-service';
+import { draftInput } from '../personal/draft';
 import { fromResume } from '../personal/from-resume';
 import type { AnswerBankService } from '../services/answer-bank-service';
 import type { PersonalDataService } from '../services/personal-data-service';
@@ -202,6 +203,20 @@ export function registerHandlers(
   );
   handle('personal:move', ({ id, to }) => services.personal.move(id, to));
   handle('personal:years', () => services.personal.yearsOfExperience());
+  handle('personal:draft', async ({ id, question }) => {
+    const items = services.personal.list();
+    // The question as the user sees it, which may not be saved yet.
+    const item = items.find((one) => one.id === id && one.kind === 'answer');
+    const input = draftInput(
+      item && { ...item, data: { ...item.data, question } },
+      items,
+      resumes.forRun()[0] ?? null,
+      appearance().language,
+    );
+    if (!input) return { ok: false, reason: 'no_question' } as const;
+    const run = await runs.start('draft_answer', input);
+    return run ? ({ ok: true, runId: run.id } as const) : ({ ok: false, reason: 'busy' } as const);
+  });
   handle('answers:list', () => services.answers.list());
   handle('answers:save', (input) => {
     try {

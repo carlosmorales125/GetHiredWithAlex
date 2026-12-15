@@ -18,6 +18,7 @@ import { useAnnounce } from '@/lib/announcer';
 import { useAppearance } from '@/lib/appearance';
 import { isolate } from '@/lib/words';
 import { usePersonal, useResumes } from '@/lib/queries';
+import { DraftWithAlex } from './draft';
 import { itemName } from './field-specs';
 import { ItemFields } from './item-fields';
 
@@ -193,7 +194,7 @@ function ItemCard(props: {
     props.onMoved(to);
   };
   return (
-    <article aria-labelledby={heading}>
+    <article id={`${item.id}-card`} aria-labelledby={heading}>
       <h4 id={heading} tabIndex={-1} className="text-lg font-bold outline-none">
         <bdi>{name}</bdi>
       </h4>
@@ -205,6 +206,17 @@ function ItemCard(props: {
         <Problem problem={problem} />
         <ItemFields kind={item.kind} data={data} onChange={setData} />
       </EditingForm>
+      {item.kind === 'answer' && 'question' in data && (
+        <DraftWithAlex
+          id={item.id}
+          question={data.question}
+          about={heading}
+          onUse={(answer) => {
+            setData({ ...data, answer });
+            document.querySelector<HTMLElement>(`[id="${item.id}-card"] textarea`)?.focus();
+          }}
+        />
+      )}
       <div className="mt-4 flex flex-wrap gap-2">
         {props.count > 1 && (
           <>

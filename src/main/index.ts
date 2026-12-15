@@ -2,7 +2,7 @@ import { rm } from 'node:fs/promises';
 import { basename, dirname, join } from 'node:path';
 import { totalmem } from 'node:os';
 import type { BrowserWindow } from 'electron';
-import { app, dialog, ipcMain, Menu, nativeTheme, net } from 'electron';
+import { app, dialog, ipcMain, Menu, nativeImage, nativeTheme, net, Tray } from 'electron';
 import type { Appearance, IpcEvent, IpcEventPayload } from '@shared/ipc-contract';
 import { LANGUAGE_CODES, resolveUiLanguage, type LanguageCode } from '@shared/languages';
 import { DEFAULT_ADDRESSES } from '@shared/local-server';
@@ -33,6 +33,8 @@ import { ApplyService } from './services/apply-service';
 import { ApplicationService } from './services/application-service';
 import { ResumeService } from './services/resume-service';
 import type { Settings } from '@shared/settings';
+import { AttentionService } from './services/attention-service';
+import { keepsRunningInTray, trayIconBitmap, trayMenuTemplate } from './tray';
 import { QueueService } from './services/queue-service';
 import { RunService } from './services/run-service';
 import { AnswerBankService } from './services/answer-bank-service';
@@ -143,7 +145,7 @@ async function start(environment: Environment): Promise<void> {
   };
   worker.onStatus((status) => {
     // A crashed worker can't release this itself.
-    if (status.state !== 'running') system.keepAwake(false);
+    if (status.state !== 'running') attention.stop();
     if (status.state === 'running') void runs.workerStarted().then(() => queue?.next());
     else runs.workerStopped();
     send('worker:statusChanged', status);
@@ -230,8 +232,33 @@ async function start(environment: Environment): Promise<void> {
   });
   const next = () => queue?.next();
   // The queue is made of jobs, applications and runs: it changes with each of them.
+  const attention = new AttentionService({
+    system,
+    focused: () => mainWindow?.isFocused() ?? false,
+    companyOf: (jobId) => jobs.get(jobId)?.company || null,
+    texts: () => {
+      const t = i18n.getFixedT(null, 'notifications');
+      const company = (name: string | null) => ({ company: name ?? 'none' });
+      return {
+        title: t('title'),
+        question: (name) => t('question', company(name)),
+        documents: (name) => t('documents', company(name)),
+        problem: (name) => t('problem', company(name)),
+      };
+    },
+    open: () => {
+      void openWindow().then(() => send('app:open', { screen: 'jobs' }));
+    },
+  });
+  let attentionStarted = false;
   const sendQueue = () => {
-    if (queue) send('queue:changed', queue.view());
+    if (!queue) return;
+    const view = queue.view();
+    send('queue:changed', view);
+    queueChanged();
+    // What already waits when Alex starts was told before.
+    attention.update(view, { quiet: !attentionStarted });
+    attentionStarted = true;
   };
   const jobs: JobService = new JobService({
     database,
@@ -471,6 +498,38 @@ async function start(environment: Environment): Promise<void> {
     await loaded;
   };
   const reopenWindow = () => void runStartup(openWindow, startupFailure);
+
+  // Closing the window can leave Alex working in the tray, if the user chose so.
+  let tray: Tray | null = null;
+  const trayMenu = () =>
+    Menu.buildFromTemplate(
+      trayMenuTemplate({
+        t: (key) => i18n.t(`menu:${key}`),
+        paused: queue?.view().paused ?? false,
+        show: reopenWindow,
+        pause: () => void queue?.pause(),
+        resume: () => queue?.resume(),
+        quit: () => app.quit(),
+      }),
+    );
+  const updateTray = () => {
+    if (!keepsRunningInTray(process.platform, settings.get().tray)) {
+      tray?.destroy();
+      tray = null;
+      return;
+    }
+    if (!tray) {
+      const { size, pixels } = trayIconBitmap();
+      tray = new Tray(nativeImage.createFromBitmap(pixels, { width: size, height: size }));
+      tray.on('click', reopenWindow);
+    }
+    tray.setToolTip(i18n.t('menu:tray.tooltip'));
+    tray.setContextMenu(trayMenu());
+  };
+  keepRunning = () => tray !== null;
+  settings.onChange(updateTray);
+  queueChanged = updateTray;
+  updateTray();
   app.on('second-instance', reopenWindow);
   app.on('activate', reopenWindow);
 
@@ -492,6 +551,11 @@ async function start(environment: Environment): Promise<void> {
   }
   await openWindow();
 }
+
+/** Whether Alex keeps working in the tray once its window is closed. */
+let keepRunning = () => false;
+/** Keeps the tray's Pause or Resume up to date. */
+let queueChanged = () => {};
 
 const startupFailure = {
   report: async () => {
@@ -515,8 +579,8 @@ if (app.requestSingleInstanceLock()) {
   const environment = readEnvironment();
   lockDownWebContents(environment.devServerUrl);
   app.on('window-all-closed', () => {
-    // On macOS, apps stay open until the user quits them.
-    if (process.platform !== 'darwin') app.quit();
+    // On macOS, apps stay open until the user quits them; elsewhere only with the tray on.
+    if (process.platform !== 'darwin' && !keepRunning()) app.quit();
   });
   void app.whenReady().then(() => runStartup(() => start(environment), startupFailure));
 } else {

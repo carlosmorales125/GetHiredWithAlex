@@ -1,8 +1,7 @@
 import { useMutation } from '@tanstack/react-query';
-import { useId } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ConfirmButton } from '@/components/confirm-dialog';
-import { Choice, fieldClass, ProblemText, Section } from '@/components/settings/fields';
+import { Choice, NumberField, ProblemText, Section } from '@/components/settings/fields';
 import { useAnnounce } from '@/lib/announcer';
 import { useAppearance } from '@/lib/appearance';
 import { useSaveSettings } from '@/lib/queries';
@@ -82,35 +81,3 @@ export function AgentSettings() {
 }
 
 /** A number saved when it's valid, kept within its range. */
-function NumberField(props: {
-  label: string;
-  value: number;
-  min: number;
-  max: number;
-  step: number;
-  onChange: (value: number) => void;
-}) {
-  const id = useId();
-  return (
-    <div>
-      <label htmlFor={id} className="font-semibold">
-        {props.label}
-      </label>
-      <input
-        id={id}
-        type="number"
-        min={props.min}
-        max={props.max}
-        step={props.step}
-        defaultValue={props.value}
-        onChange={(event) => {
-          const value = Number(event.target.value);
-          if (event.target.value === '' || !Number.isFinite(value)) return;
-          const kept = Math.min(props.max, Math.max(props.min, value));
-          props.onChange(props.step < 1 ? Math.round(kept * 100) / 100 : Math.round(kept));
-        }}
-        className={`mt-1 ${fieldClass}`}
-      />
-    </div>
-  );
-}

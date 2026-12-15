@@ -71,7 +71,7 @@ test('works on one job at a time, and lists the jobs that need the user, oldest 
   launch,
 }) => {
   server.state.answers = [developer, ...CLINICS.flatMap((clinic) => [jobAt(clinic), noFit])];
-  const { page } = await launch(env());
+  const { app, page } = await launch(env());
   await addResume(page);
   for (const clinic of CLINICS) await addPosting(page, clinic);
 
@@ -80,6 +80,10 @@ test('works on one job at a time, and lists the jobs that need the user, oldest 
   });
   await expect(waitingFor(page)).toHaveText(Array(3).fill('Family Medicine Physician'));
   await expect(queue(page).getByText('Check whether this job is a match.')).toHaveCount(3);
+  // The app's icon shows how many jobs wait for the user (no number badge on Windows).
+  if (process.platform !== 'win32') {
+    expect(await app.evaluate(({ app: alex }) => alex.getBadgeCount())).toBe(3);
+  }
   await expect(
     queue(page).getByText('Alex has nothing to do until you add jobs or answer a question.'),
   ).toBeVisible();
@@ -183,5 +187,45 @@ for (const [name, extra] of [
       await showTheme(page, theme);
       expect(await violationsOn(page)).toEqual([]);
     }
+    // And its settings.
+    await page.getByRole('navigation').getByRole('button', { name: 'Settings' }).click();
+    await expect(page.getByRole('heading', { name: 'Queue' })).toBeVisible();
+    for (const theme of ['light', 'dark'] as const) {
+      await showTheme(page, theme);
+      expect(await violationsOn(page)).toEqual([]);
+    }
   });
 }
+
+test('the queue holds as many jobs as Settings say, and can wait for the user after a start', async ({
+  launch,
+}) => {
+  const first = await launch(env({ ALEX_QUEUE_BATCH: 'read' }));
+  const { page } = first;
+  await page.getByRole('navigation').getByRole('button', { name: 'Settings' }).click();
+  const most = page.getByLabel('Most jobs in the queue');
+  await most.fill('1');
+  await page.getByRole('radio', { name: 'Wait until I resume it' }).check();
+  await expect
+    .poll(() => page.evaluate(() => window.api.settings.get()))
+    .toMatchObject({
+      settings: { queue_max: 1, queue_on_start: 'ask' },
+    });
+
+  await page.getByRole('navigation').getByRole('button', { name: 'Jobs' }).click();
+  await queue(page).getByRole('button', { name: 'Pause' }).click();
+  await page.getByRole('tab', { name: 'Paste a posting' }).click();
+  await addPosting(page, CLINICS[0]!);
+  await page.getByLabel('Text of the job posting').fill(postingAt(CLINICS[1]!));
+  await page.getByRole('button', { name: 'Add this job' }).click();
+  await expect(page.getByRole('status')).toHaveText(
+    /^This posting wasn't added, because the queue is full\. It holds 1 job;/,
+  );
+
+  // Resumed before quitting: on the next start, Alex waits for the user all the same.
+  await queue(page).getByRole('button', { name: 'Resume' }).click();
+  await first.app.close();
+  const next = await launch(env({ ALEX_QUEUE_BATCH: 'read' }));
+  await next.page.getByRole('navigation').getByRole('button', { name: 'Jobs' }).click();
+  await expect(queue(next.page).getByText(/^The queue is paused/)).toBeVisible();
+});

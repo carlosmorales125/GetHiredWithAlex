@@ -68,6 +68,8 @@ export const appInfoSchema = z.object({
   /** `error` means settings are kept in memory only. */
   database: z.enum(['ok', 'error', 'locked']),
   encrypted: z.boolean(),
+  /** Whether Alex can keep working in the tray once its window is closed (not on macOS). */
+  tray: z.boolean(),
 });
 export type AppInfo = z.infer<typeof appInfoSchema>;
 
@@ -316,6 +318,8 @@ export const ipcEvents = {
   'jobs:changed': z.array(jobSummarySchema),
   'applications:changed': z.array(applicationSummarySchema),
   'queue:changed': queueViewSchema,
+  /** Main asks the interface to show a screen, as when the user clicks a notification. */
+  'app:open': z.object({ screen: z.enum(['jobs']) }),
   /** `fraction` is null while the size isn't known. */
   'models:downloadProgress': z.object({ model: z.string(), fraction: z.number().nullable() }),
 };

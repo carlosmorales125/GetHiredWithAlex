@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ApplicationNews } from '@/components/applications/news';
 import { JobNews } from '@/components/jobs/news';
@@ -56,6 +56,8 @@ export function App() {
   useApplicationUpdates();
 
   const navigate = useCallback((next: Place) => setPlace({ ...next, navigated: true }), []);
+  // A click on a notification.
+  useEffect(() => window.api.queue.onOpen(({ screen }) => navigate({ screen })), [navigate]);
 
   const { onboarding } = useAppearance().settings;
   const inSetup = onboarding !== 'done';

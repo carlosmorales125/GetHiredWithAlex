@@ -5,7 +5,7 @@ import { intlLocale, LANGUAGE_CODES, type LanguageCode, type UiLanguage } from '
 import type { DocumentWords } from './templates/blocks';
 
 const files = import.meta.glob<Record<string, unknown>>(
-  '../renderer/src/locales/*/{menu,callback,documents}.json',
+  '../renderer/src/locales/*/{menu,callback,documents,notifications}.json',
   {
     eager: true,
     import: 'default',
@@ -27,7 +27,7 @@ export async function createMainI18n(language: UiLanguage): Promise<i18n> {
   await instance
     .use(new ICU(icuOptions))
     .use(pseudoRtl)
-    .init({ ...i18nOptions(language), resources, ns: ['menu', 'callback'] });
+    .init({ ...i18nOptions(language), resources, ns: ['menu', 'callback', 'notifications'] });
   return instance;
 }
 

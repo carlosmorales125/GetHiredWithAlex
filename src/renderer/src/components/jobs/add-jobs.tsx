@@ -85,7 +85,10 @@ function LinksForm({ batch }: { batch: QueueBatch }) {
       setResult(reply);
       // What was wrong stays, to be corrected.
       if (!again) setText(reply.invalid.join('\n'));
-      if (reply.added > 0) announce(t('add.added', { count: reply.added }));
+      // A full queue is what the user must know about; the list shows what was added.
+      if (reply.full.length > 0) {
+        announce(t('add.full', { count: reply.full.length, max: settings.queue_max }));
+      } else if (reply.added > 0) announce(t('add.added', { count: reply.added }));
     },
   });
   return (
@@ -150,6 +153,7 @@ function TextForm({ batch }: { batch: QueueBatch }) {
   const add = useMutation({
     mutationFn: (again: boolean) => window.api.jobs.addText({ text, again, batch }),
     onSuccess: (added) => {
+      if (added === 'full') announce(t('add.fullText', { max: settings.queue_max }));
       if (added !== 'added') return;
       setText('');
       announce(t('add.added', { count: 1 }));

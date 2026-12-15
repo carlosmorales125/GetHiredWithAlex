@@ -63,5 +63,10 @@
     "pause": "Pause the queue",
     "resume": "Resume the queue",
     "quit": "Quit Alex"
+  },
+  "saveCsv": {
+    "title": "Save the list of applications",
+    "fileType": "Spreadsheet (CSV)",
+    "name": "Alex applications.csv"
   }
 }

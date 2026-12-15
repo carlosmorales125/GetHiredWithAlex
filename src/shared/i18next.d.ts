@@ -3,6 +3,7 @@ import type applications from '../renderer/src/locales/en/applications.json';
 import type callback from '../renderer/src/locales/en/callback.json';
 import type common from '../renderer/src/locales/en/common.json';
 import type documents from '../renderer/src/locales/en/documents.json';
+import type history from '../renderer/src/locales/en/history.json';
 import type home from '../renderer/src/locales/en/home.json';
 import type jobs from '../renderer/src/locales/en/jobs.json';
 import type letters from '../renderer/src/locales/en/letters.json';
@@ -23,6 +24,7 @@ declare module 'i18next' {
       callback: typeof callback;
       common: typeof common;
       documents: typeof documents;
+      history: typeof history;
       home: typeof home;
       jobs: typeof jobs;
       letters: typeof letters;

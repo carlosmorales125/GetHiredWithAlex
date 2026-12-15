@@ -6,6 +6,10 @@ import { z } from 'zod';
 import {
   APPLICATION_STATUSES,
   applicationQuestionSchema,
+  fillLogEntrySchema,
+  NOTES_MAX,
+  type ApplicationCost,
+  type UserStatus,
   claimSchema,
   documentVersionSchema,
   resumeFitSchema,
@@ -24,7 +28,7 @@ import {
 import { graphContracts } from '@shared/harness';
 import type { Job } from '@shared/job';
 import type { AlexDatabase } from '../db';
-import { applications as table, documents } from '../db/schema';
+import { applications as table, documents, jobs, llmUsage } from '../db/schema';
 import type { ExportedFile } from '../documents/export';
 import { parseOr } from './parse-or';
 import type { RunService } from './run-service';
@@ -83,9 +87,14 @@ const filesOf = (row: Row) => parseOr(filesSchema.nullable(), row.filesJson, nul
 type Row = typeof table.$inferSelect;
 
 const statusSchema = z.enum(APPLICATION_STATUSES);
+/** Alex works on these, so the user can't change their status. */
+const BUSY = new Set<string>(['waiting', 'working', 'applying'] satisfies ApplicationStatus[]);
 const fitsOf = (row: Row) => parseOr(z.array(resumeFitSchema), row.fitsJson, []);
 
-function toSummary(row: Row): ApplicationSummary {
+const fillLogOf = (row: Row) => parseOr(z.array(fillLogEntrySchema), row.fillLogJson, []);
+const NO_COST: ApplicationCost = { reading: 0, documents: 0, agent: 0 };
+
+function toSummary(row: Row, cost: ApplicationCost = NO_COST): ApplicationSummary {
   const status = statusSchema.safeParse(row.status).data ?? 'waiting';
   const files = filesOf(row);
   return {
@@ -103,6 +112,10 @@ function toSummary(row: Row): ApplicationSummary {
         : [],
     exportFailed: files !== null && 'failed' in files,
     submittedAt: row.submittedAt,
+    notes: row.notes,
+    fillLog: fillLogOf(row),
+    cost,
+    createdAt: row.createdAt,
     updatedAt: row.updatedAt,
   };
 }
@@ -125,12 +138,69 @@ export class ApplicationService {
   }
 
   list(): ApplicationSummary[] {
-    return this.rows().map(toSummary);
+    const costs = this.costs();
+    return this.rows().map((row) => toSummary(row, costs(row)));
   }
 
   get(id: string): ApplicationSummary | null {
     const row = this.row(id);
-    return row ? toSummary(row) : null;
+    return row ? toSummary(row, this.costs()(row)) : null;
+  }
+
+  /**
+   * The user says how it went: sent, an interview, an offer, a no, or not worth applying. Not while
+   * Alex works on it. The day it was sent stays as long as it counts as sent.
+   */
+  setStatus(id: string, status: UserStatus): boolean {
+    const row = this.row(id);
+    if (!row || BUSY.has(row.status)) return false;
+    const sent = status !== 'not_a_match';
+    this.change(id, {
+      status,
+      submittedAt: sent ? (row.submittedAt ?? Date.now()) : null,
+      answerJson: null,
+    });
+    this.options.dequeue?.(row.jobId);
+    return true;
+  }
+
+  setNotes(id: string, notes: string): void {
+    if (!this.row(id)) return;
+    this.change(id, { notes: notes.slice(0, NOTES_MAX) });
+  }
+
+  /** What each application cost, from the model requests of its runs and of reading its job. */
+  private costs(): (row: Row) => ApplicationCost {
+    const database = this.options.database;
+    if (!database) return () => NO_COST;
+    const spent = new Map<string, number>();
+    const rows = database.db
+      .select({
+        runId: llmUsage.runId,
+        task: llmUsage.task,
+        cost: sql<number>`coalesce(sum(${llmUsage.cost}), 0)`,
+      })
+      .from(llmUsage)
+      .groupBy(llmUsage.runId, llmUsage.task)
+      .all();
+    for (const { runId, task, cost } of rows) {
+      const key = `${runId} ${task === 'apply' ? 'agent' : 'other'}`;
+      spent.set(key, (spent.get(key) ?? 0) + cost);
+    }
+    const readRuns = new Map(
+      database.db
+        .select({ id: jobs.id, readRunId: jobs.readRunId })
+        .from(jobs)
+        .all()
+        .map(({ id, readRunId }) => [id, readRunId]),
+    );
+    const of = (runId: string | null | undefined) =>
+      runId ? (spent.get(`${runId} other`) ?? 0) + (spent.get(`${runId} agent`) ?? 0) : 0;
+    return (row) => ({
+      reading: of(readRuns.get(row.jobId)),
+      documents: spent.get(`${row.id} other`) ?? 0,
+      agent: spent.get(`${row.id} agent`) ?? 0,
+    });
   }
 
   /** Starts an application for a job, next in line, or gives the one it has. */

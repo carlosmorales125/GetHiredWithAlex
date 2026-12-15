@@ -1,6 +1,6 @@
 import { createContext, use } from 'react';
 
-export type ScreenName = 'home' | 'jobs' | 'resumes' | 'details' | 'settings' | 'about';
+export type ScreenName = 'home' | 'jobs' | 'history' | 'resumes' | 'details' | 'settings' | 'about';
 export interface Place {
   screen: ScreenName;
   /** The resume that is open for editing. */

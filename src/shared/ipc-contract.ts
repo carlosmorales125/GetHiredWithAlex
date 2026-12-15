@@ -22,6 +22,8 @@ import {
   applicationAnswerSchema,
   applicationIdSchema,
   applicationSummarySchema,
+  NOTES_MAX,
+  userStatusSchema,
   documentVersionSchema,
   letterSchema,
   prepareResultSchema,
@@ -276,6 +278,20 @@ export const ipcContract = {
     output: z.boolean(),
   },
   'applications:remove': { input: applicationIdSchema, output: z.void() },
+  /** Whether it changed: not while Alex works on the application. */
+  'applications:setStatus': {
+    input: z.object({ id: applicationIdSchema, status: userStatusSchema }),
+    output: z.boolean(),
+  },
+  /** Writes the list of applications that the interface made, where the user chooses. */
+  'history:saveCsv': {
+    input: z.object({ text: z.string().max(10_000_000) }),
+    output: z.enum(['saved', 'canceled', 'failed']),
+  },
+  'applications:setNotes': {
+    input: z.object({ id: applicationIdSchema, notes: z.string().max(NOTES_MAX) }),
+    output: z.void(),
+  },
   /** The files are found by main from the application; the interface never names a path. */
   'applications:openFile': { input: applicationFileSchema, output: z.boolean() },
   'applications:saveCopy': {

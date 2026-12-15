@@ -1,4 +1,4 @@
-import { CircleCheck, Hourglass, MessageCircleQuestion } from 'lucide-react';
+import { CircleCheck, CircleMinus, Hourglass, MessageCircleQuestion } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import type { ApplicationSummary } from '@shared/application';
 import { applyQuestionSchema } from '@shared/apply';
@@ -37,18 +37,15 @@ export function ApplicationStatus(props: {
   if (state === 'stopped' || state === 'not_a_match') {
     return <ProblemText>{t(`status.${state}`)}</ProblemText>;
   }
-  const Icon =
-    state === 'documents_ready' || state === 'submitted'
-      ? CircleCheck
-      : state === 'question'
-        ? MessageCircleQuestion
+  const done = ['documents_ready', 'submitted', 'interviewing', 'offer'].includes(state);
+  const Icon = done
+    ? CircleCheck
+    : state === 'question'
+      ? MessageCircleQuestion
+      : state === 'rejected'
+        ? CircleMinus
         : Hourglass;
-  const tone =
-    state === 'documents_ready' || state === 'submitted'
-      ? 'text-success'
-      : state === 'question'
-        ? 'text-primary'
-        : '';
+  const tone = done ? 'text-success' : state === 'question' ? 'text-primary' : '';
   return (
     <p className="flex items-start gap-2">
       <Icon aria-hidden className={`mt-1 size-4 shrink-0 ${tone || 'text-muted-foreground'}`} />

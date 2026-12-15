@@ -234,7 +234,7 @@ export function Points(props: {
 }
 
 /** Saves a moment after the last change, and at once when the user leaves. */
-function useAutosave<T>(value: T, onSave: (value: T) => Promise<unknown>) {
+export function useAutosave<T>(value: T, onSave: (value: T) => Promise<unknown>) {
   const save = useMutation({ mutationFn: onSave });
   const { mutate } = save;
   const unsaved = useRef<T | null>(null);

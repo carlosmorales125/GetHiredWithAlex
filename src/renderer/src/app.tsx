@@ -22,6 +22,7 @@ import { NavigateContext, type Place, type ScreenName } from '@/lib/navigation';
 import { cn } from '@/lib/utils';
 import { About } from '@/routes/about';
 import { Details } from '@/routes/details';
+import { History } from '@/routes/history';
 import { Home } from '@/routes/home';
 import { Jobs } from '@/routes/jobs';
 import { Onboarding } from '@/routes/onboarding';
@@ -31,6 +32,7 @@ import { Settings } from '@/routes/settings';
 const SCREENS = {
   home: Home,
   jobs: Jobs,
+  history: History,
   resumes: Resumes,
   details: Details,
   settings: Settings,
@@ -66,6 +68,7 @@ export function App() {
   const links: [ScreenName, string][] = [
     ['home', t('nav.home')],
     ['jobs', t('nav.jobs')],
+    ['history', t('nav.history')],
     ['resumes', t('nav.resumes')],
     ['details', t('nav.details')],
     ['settings', t('nav.settings')],

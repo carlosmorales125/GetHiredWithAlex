@@ -1,0 +1,66 @@
+import type { ApplicationCost } from './application';
+
+/** Characters that make a spreadsheet read a cell as a formula. */
+const FORMULA_START = /^[=+\-@\t\r]/;
+
+/**
+ * One CSV cell. Text that a spreadsheet would run as a formula starts with an apostrophe, so a
+ * posting can't put a formula in the user's spreadsheet. Numbers Alex writes itself stay numbers.
+ */
+export function csvCell(value: string | number): string {
+  let text = String(value);
+  if (typeof value === 'string' && FORMULA_START.test(text)) text = `'${text}`;
+  return /[",\r\n]/.test(text) ? `"${text.replaceAll('"', '""')}"` : text;
+}
+
+/** Rows joined with CRLF, as spreadsheets expect. */
+export const toCsv = (rows: readonly (readonly (string | number)[])[]) =>
+  rows.map((row) => row.map(csvCell).join(',')).join('\r\n') + '\r\n';
+
+/**
+ * When this week and this month began, in local time. `firstDay` is the locale's first day of the
+ * week, 1 for Monday to 7 for Sunday, as `Intl.Locale` gives it.
+ */
+export function periodStarts(now: number, firstDay: number): { week: number; month: number } {
+  const today = new Date(now);
+  const day = today.getDay() || 7;
+  const back = (day - firstDay + 7) % 7;
+  return {
+    week: new Date(today.getFullYear(), today.getMonth(), today.getDate() - back).getTime(),
+    month: new Date(today.getFullYear(), today.getMonth(), 1).getTime(),
+  };
+}
+
+interface Counted {
+  createdAt: number;
+  submittedAt: number | null;
+  cost: ApplicationCost;
+}
+
+export interface PeriodTotal {
+  /** Applications started. */
+  added: number;
+  /** Applications the user said they sent. */
+  sent: number;
+  /** What the applications started cost, in US dollars. */
+  cost: number;
+}
+
+/** Applications started and sent this week and this month, and what they cost. */
+export function periodTotals(
+  applications: readonly Counted[],
+  now: number,
+  firstDay: number,
+): { week: PeriodTotal; month: PeriodTotal } {
+  const starts = periodStarts(now, firstDay);
+  const total = (since: number): PeriodTotal => {
+    const added = applications.filter(({ createdAt }) => createdAt >= since);
+    return {
+      added: added.length,
+      sent: applications.filter(({ submittedAt }) => submittedAt !== null && submittedAt >= since)
+        .length,
+      cost: added.reduce((sum, { cost }) => sum + cost.reading + cost.documents + cost.agent, 0),
+    };
+  };
+  return { week: total(starts.week), month: total(starts.month) };
+}

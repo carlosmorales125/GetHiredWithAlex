@@ -49,6 +49,7 @@ export function registerHandlers(
     focusApp: () => void;
     /** Words for the save dialog, in the interface's language. */
     saveCopyWords: (format: 'pdf' | 'docx') => { title: string; fileType: string };
+    saveCsvWords: () => { title: string; fileType: string; name: string };
   },
 ): void {
   const {
@@ -163,6 +164,11 @@ export function registerHandlers(
   handle('apply:forgetSignIns', () => services.apply.forgetSignIns());
   handle('applications:prepare', (jobId) => applications.prepare(jobId));
   handle('applications:answer', ({ id, answer }) => applications.answer(id, answer));
+  handle('applications:setStatus', ({ id, status }) => applications.setStatus(id, status));
+  handle('applications:setNotes', ({ id, notes }) => applications.setNotes(id, notes));
+  handle('history:saveCsv', ({ text }) =>
+    services.system.saveText(text, services.saveCsvWords()).catch(() => 'failed' as const),
+  );
   handle('applications:remove', (id) => applications.remove(id));
   handle('applications:documents', (id) => applications.documents(id));
   handle('applications:openFile', async ({ id, kind, format }) => {

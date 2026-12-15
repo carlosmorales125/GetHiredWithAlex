@@ -478,6 +478,11 @@ async function start(environment: Environment): Promise<void> {
       app.focus({ steal: true });
       if (mainWindow) focusWindow(mainWindow);
     },
+    saveCsvWords: () => ({
+      title: i18n.t('menu:saveCsv.title'),
+      fileType: i18n.t('menu:saveCsv.fileType'),
+      name: i18n.t('menu:saveCsv.name'),
+    }),
     saveCopyWords: (format) => ({
       title: i18n.t('menu:saveCopy.title'),
       fileType: i18n.t(`menu:saveCopy.${format}`),

@@ -247,6 +247,19 @@ describe('managing', () => {
     expect(defaults()).toMatchObject([{ id: second, name: 'Nursing' }]);
   });
 
+  it('gives applications the ready resumes, the default first, without contact details', async () => {
+    service.setDefault(second);
+    await add('waiting.txt');
+    const given = service.forRun();
+    expect(given.map(({ id }) => id)).toEqual([second, first]);
+    expect(given[0]).toMatchObject({
+      name: 'b',
+      resume: { label: structured.basics.label, work: structured.work },
+    });
+    expect(JSON.stringify(given)).not.toContain('Jane Doe');
+    expect(given[0]!.resume).not.toHaveProperty('basics');
+  });
+
   it('duplicates everything but the default mark', async () => {
     const copy = (await service.duplicate(first))!;
     expect(service.get(copy)).toMatchObject({

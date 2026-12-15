@@ -7,6 +7,8 @@ export interface Place {
   resume?: string;
   /** The job that is open for editing. */
   job?: string;
+  /** The application that is open. */
+  application?: string;
 }
 
 export const NavigateContext = createContext<(place: Place) => void>(() => {});

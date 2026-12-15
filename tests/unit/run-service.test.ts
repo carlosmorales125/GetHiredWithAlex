@@ -168,6 +168,38 @@ describe('RunService', () => {
     );
   });
 
+  it('shows the last step and what the run has cost so far', async () => {
+    const { id } = (await service.start('hello', input))!;
+    expect(service.list()).toMatchObject([{ step: null, spent: { requests: 0, cost: 0 } }]);
+    says('harness:progress', { runId: id, finishedNode: 'write_hello' });
+    const usage = { runId: id, task: 'resume', model: 'a/b', promptVersion: 'hello.v1' };
+    const counts = { inputTokens: 40, outputTokens: 10 };
+    says('harness:usage', { ...usage, ...counts, provider: 'openrouter', cost: 0.0004 });
+    says('harness:usage', { ...usage, ...counts, provider: 'local', cost: 0 });
+    expect(service.list()).toMatchObject([
+      { step: 'write_hello', spent: { requests: 2, cost: 0.0004 } },
+    ]);
+    // A provider that doesn't say what a request cost makes the total unknown.
+    says('harness:usage', { ...usage, ...counts, provider: 'openrouter', cost: null });
+    expect(service.list()).toMatchObject([{ spent: { requests: 3, cost: null } }]);
+  });
+
+  it('remembers the spending of a run across a restart', async () => {
+    const { id } = (await service.start('hello', input))!;
+    says('harness:usage', {
+      runId: id,
+      task: 'resume',
+      provider: 'openrouter',
+      model: 'a/b',
+      promptVersion: 'hello.v1',
+      inputTokens: 1,
+      outputTokens: 1,
+      cost: 0.25,
+    });
+    service = create();
+    expect(service.list()).toMatchObject([{ id, spent: { requests: 1, cost: 0.25 } }]);
+  });
+
   it.each(['cancel', 'discard'] as const)(
     'sends nothing to a model after %s while the models are still being looked up',
     async (action) => {

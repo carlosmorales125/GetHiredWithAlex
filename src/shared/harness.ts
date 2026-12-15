@@ -1,4 +1,10 @@
 import { z } from 'zod';
+import {
+  applicationInputSchema,
+  applicationQuestionSchema,
+  resumeFitSchema,
+  runAnswerSchema,
+} from './application';
 import { jobSchema, pageProblemSchema, pageSchema } from './job';
 import { taskSchema } from './models';
 import { MAX_TEXT_LENGTH, resumeSchema } from './resume';
@@ -56,17 +62,28 @@ export type Usage = z.infer<typeof usageSchema>;
 
 /** What each graph takes, asks and gives back. */
 export const graphContracts = {
-  /** One application for a job. For now, it reads the posting. */
+  /** One application for a job. It reads the posting, or starts from a job that is known. */
   application: {
-    input: z.strictObject({
-      url: z.url().nullable(),
-      /** The posting, if it is known already. Otherwise the address is opened. */
-      page: pageSchema.nullable(),
+    input: z.union([
+      z.strictObject({
+        url: z.url().nullable(),
+        /** The posting, if it is known already. Otherwise the address is opened. */
+        page: pageSchema.nullable(),
+      }),
+      applicationInputSchema,
+    ]),
+    question: applicationQuestionSchema,
+    answer: runAnswerSchema,
+    result: z.object({
+      /** When reading, one of these two is null. */
+      job: jobSchema.nullable(),
+      problem: pageProblemSchema.nullable(),
+      fits: z.array(resumeFitSchema).default([]),
+      /** The base resume chosen to start from. */
+      resumeId: z.string().nullable().default(null),
+      /** The user decided the job isn't a match. */
+      declined: z.boolean().default(false),
     }),
-    question: z.never(),
-    answer: z.never(),
-    /** One of them is always null. */
-    result: z.object({ job: jobSchema.nullable(), problem: pageProblemSchema.nullable() }),
   },
   /** "Try Alex": writes one sentence, then asks whether to keep it. */
   hello: {
@@ -130,5 +147,9 @@ export const runViewSchema = z.object({
   /** Follows the graph's contract. */
   question: z.unknown(),
   result: z.unknown(),
+  /** The last step that finished, such as `assess_fit`. */
+  step: z.string().nullable(),
+  /** Model requests so far. `cost` is in US dollars, and null when a provider didn't say. */
+  spent: z.object({ requests: z.number(), cost: z.number().nullable() }),
 });
 export type RunView = z.infer<typeof runViewSchema>;

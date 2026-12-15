@@ -78,6 +78,13 @@ const api = {
     discard: (id: string) => invoke('harness:discard', id),
     onChanged: subscribe('harness:changed'),
   },
+  applications: {
+    list: () => invoke('applications:list'),
+    prepare: (jobId: string) => invoke('applications:prepare', jobId),
+    answer: (input: IpcInput<'applications:answer'>) => invoke('applications:answer', input),
+    remove: (id: string) => invoke('applications:remove', id),
+    onChanged: subscribe('applications:changed'),
+  },
   jobs: {
     list: () => invoke('jobs:list'),
     get: (id: string) => invoke('jobs:get', id),

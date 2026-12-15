@@ -14,6 +14,7 @@ import {
   type ResumeDetails,
   type ResumeSummary,
 } from '@shared/resume';
+import { MAX_RESUMES_PER_APPLICATION, type ResumeForRun } from '@shared/application';
 import type { AlexDatabase } from '../db';
 import { baseResumes as table } from '../db/schema';
 import { kindOf, type DocumentKind } from '../documents/kind';
@@ -39,6 +40,8 @@ const EXTENSIONS = { pdf: '.pdf', docx: '.docx', text: '.txt' } as const;
 
 const checksOf = (row: Row) =>
   parseOr(checksSchema, row.checksJson, { unsupported: [], missing: [] });
+
+const pick = ({ label, summary }: Resume['basics']) => ({ label, summary });
 
 const toSummary = (row: Row): ResumeSummary => ({
   id: row.id,
@@ -149,6 +152,17 @@ export class ResumeService {
       return;
     }
     this.startNext();
+  }
+
+  /** For a new application: the resumes that are ready, the default first. */
+  forRun(): ResumeForRun[] {
+    const ready = this.rows().filter((row) => row.structuredJson !== null);
+    ready.sort((a, b) => Number(b.isDefault) - Number(a.isDefault));
+    return ready.slice(0, MAX_RESUMES_PER_APPLICATION).map((row) => {
+      const { basics, ...sections } = parseOr(resumeSchema, row.structuredJson, emptyResume());
+      // Contact details stay here. They are added to the finished documents on this computer.
+      return { id: row.id, name: row.name, resume: { ...sections, ...pick(basics) } };
+    });
   }
 
   save(id: string, resume: Resume): void {

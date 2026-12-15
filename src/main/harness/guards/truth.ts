@@ -74,7 +74,7 @@ export function findUnsupported(
 }
 
 /** Every text in a value, however deep. */
-function textsIn(value: unknown): string[] {
+export function textsIn(value: unknown): string[] {
   if (typeof value === 'string') return [value];
   return value && typeof value === 'object' ? Object.values(value).flatMap(textsIn) : [];
 }

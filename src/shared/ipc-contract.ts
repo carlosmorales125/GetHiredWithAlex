@@ -8,6 +8,12 @@ import {
   MAX_LINKS,
 } from './job';
 import { z } from 'zod';
+import {
+  applicationAnswerSchema,
+  applicationIdSchema,
+  applicationSummarySchema,
+  prepareResultSchema,
+} from './application';
 import { graphContracts, runIdSchema, runViewSchema } from './harness';
 import { LANGUAGE_CODES, PSEUDO_RTL } from './languages';
 import { LOCAL_SERVER_KINDS } from './local-server';
@@ -151,6 +157,15 @@ export const ipcContract = {
   /** In the user's browser. */
   'jobs:openPage': { input: jobIdSchema, output: z.void() },
   'jobs:remove': { input: jobIdSchema, output: z.void() },
+  'applications:list': { input: z.void(), output: z.array(applicationSummarySchema) },
+  /** Starts an application for a job, or gives the one it has. */
+  'applications:prepare': { input: jobIdSchema, output: prepareResultSchema },
+  /** False when the answer can't be used, such as looking again without any resume. */
+  'applications:answer': {
+    input: z.strictObject({ id: applicationIdSchema, answer: applicationAnswerSchema }),
+    output: z.boolean(),
+  },
+  'applications:remove': { input: applicationIdSchema, output: z.void() },
   'harness:runs': { input: z.void(), output: z.array(runViewSchema) },
   /** "Try Alex". False while Alex is busy with something else. */
   'harness:startHello': { input: graphContracts.hello.input, output: z.boolean() },
@@ -171,6 +186,7 @@ export const ipcEvents = {
   'harness:changed': z.array(runViewSchema),
   'resumes:changed': z.array(resumeSummarySchema),
   'jobs:changed': z.array(jobSummarySchema),
+  'applications:changed': z.array(applicationSummarySchema),
   /** `fraction` is null while the size isn't known. */
   'models:downloadProgress': z.object({ model: z.string(), fraction: z.number().nullable() }),
 };

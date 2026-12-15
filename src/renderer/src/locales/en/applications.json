@@ -1,0 +1,81 @@
+{
+  "prepare": "Prepare documents",
+  "open": "Open application",
+  "back": "All jobs",
+  "gone": "This application no longer exists.",
+  "deletedResume": "A resume you deleted",
+  "title": "Application for {job}",
+  "problem": {
+    "job_not_ready": "Alex hasn't finished reading this job yet.",
+    "no_resume": "Add a resume first. Alex writes from one of your resumes."
+  },
+  "status": {
+    "title": "Progress",
+    "waiting": "Waiting until Alex is free.",
+    "working": "Alex is working on it.",
+    "question": "Alex needs you.",
+    "stopped": "Alex stopped before this was finished.",
+    "not_a_match": "You decided this job isn't a match.",
+    "ready": "Alex chose the resume to start from.",
+    "answered": "Your answer is saved. Alex goes on when it's free."
+  },
+  "step": {
+    "start": "Getting started.",
+    "assess_fit": "Comparing your resumes with what the job requires.",
+    "judge_fit": "Checking what the model found.",
+    "fit_check": "Going on with your answer.",
+    "select_resumes": "Choosing the resume to start from."
+  },
+  "spent": {
+    "none": "No AI requests yet.",
+    "free": "{count, plural, one {# AI request, free.} other {# AI requests, free.}}",
+    "cost": "{count, plural, one {# AI request, {cost} so far.} other {# AI requests, {cost} so far.}}",
+    "unknown": "{count, plural, one {# AI request. The provider didn't say what it cost.} other {# AI requests. The provider didn't say what they cost.}}"
+  },
+  "stop": "Stop",
+  "continue": "Continue",
+  "remove": {
+    "button": "Delete application",
+    "title": "Delete this application?",
+    "message": "The job stays in your list. You can prepare documents for it again.",
+    "confirm": "Delete",
+    "cancel": "Cancel"
+  },
+  "error": "That didn't work. Try again.",
+  "fit": {
+    "title": "How your resumes fit",
+    "level": {
+      "strong": "Strong fit",
+      "partial": "Partial fit",
+      "weak": "Weak fit",
+      "mismatch": "Missing something the job requires",
+      "unknown": "The posting lists no requirements"
+    },
+    "score": "{score} of 100",
+    "met": "What your resume shows",
+    "missing": "What your resume doesn't show",
+    "hard": "{requirement} (required, can't be learned on the job)",
+    "partly": "{requirement} (in part)",
+    "nice": "{requirement} (nice to have)",
+    "evidence": "Your resume says: {evidence}",
+    "transferable": "Could help: {items}",
+    "chosen": "Alex writes from {resume}.",
+    "about": "Alex compares your resumes only with what the posting asks for, never with anything about who you are."
+  },
+  "fitCheck": {
+    "title": "None of your resumes has everything this job requires",
+    "lead": "You can add a resume that shows it, go on all the same, or leave this job.",
+    "pick": "Resume to go on with",
+    "continue": "Go on with this resume",
+    "reassess": "Look again with my resumes",
+    "reassessHint": "Added or changed a resume? Alex compares them all again.",
+    "addResume": "Add a resume",
+    "decline": "Not a match",
+    "noResume": "You have no resume that Alex can use. Add one, then look again."
+  },
+  "news": {
+    "question": "Alex needs you for {job}.",
+    "ready": "Alex chose a resume for {job}.",
+    "failed": "Alex couldn't finish {job}."
+  }
+}

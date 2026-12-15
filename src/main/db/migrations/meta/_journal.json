@@ -29,6 +29,13 @@
       "when": 1797283880814,
       "tag": "0003_famous_nico_minoru",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1797336716081,
+      "tag": "0004_applications",
+      "breakpoints": true
     }
   ]
 }

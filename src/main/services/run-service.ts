@@ -55,6 +55,8 @@ export class RunService {
         error,
         question: null,
         result: null,
+        step: null,
+        spent: this.spentOn(row.id),
       });
     }
   }
@@ -64,9 +66,14 @@ export class RunService {
   }
 
   /** Returns null while another run is active: Alex works on one thing at a time. */
-  async start(graph: GraphName, input: unknown, id = randomUUID()): Promise<RunView | null> {
+  async start(
+    graph: GraphName,
+    input: unknown,
+    id: string = randomUUID(),
+  ): Promise<RunView | null> {
     if (this.busy) return null;
-    this.change({ id, graph, status: 'running', error: null, question: null, result: null });
+    const fresh = { question: null, result: null, step: null, spent: this.spentOn(id) };
+    this.change({ id, graph, status: 'running', error: null, ...fresh });
     await this.command(id, (targets) =>
       this.options.call('harness:start', { runId: id, graph, input, targets }),
     );
@@ -122,14 +129,27 @@ export class RunService {
   hear(event: HarnessEvent): void {
     const { runId } = event.payload;
     if (event.type === 'harness:usage') {
-      this.options.database?.db
-        .insert(llmUsage)
-        .values({ ...event.payload, createdAt: Date.now() })
-        .run();
+      try {
+        this.options.database?.db
+          .insert(llmUsage)
+          .values({ ...event.payload, createdAt: Date.now() })
+          .run();
+      } catch {
+        // The total for this session is still right. Only the history misses a request.
+      }
+      const view = this.views.get(runId);
+      if (view) {
+        const { requests, cost } = view.spent;
+        const added = event.payload.cost;
+        const total = cost === null || added === null ? null : cost + added;
+        this.show({ ...view, spent: { requests: requests + 1, cost: total } });
+      }
       return;
     }
     if (event.type === 'harness:progress') {
       if (event.payload.page) this.options.onPage?.(runId, event.payload.page);
+      const view = this.views.get(runId);
+      if (view) this.show({ ...view, step: event.payload.finishedNode });
       return;
     }
     if (this.waiting.has(runId)) {
@@ -235,6 +255,25 @@ export class RunService {
 
   private async forgetProgress(runId: string): Promise<void> {
     await this.options.call('harness:remove', { runId }).catch(() => {});
+  }
+
+  /** What a run has cost so far, from the requests recorded for it. */
+  private spentOn(id: string): RunView['spent'] {
+    const rows =
+      this.options.database?.db
+        .select({ cost: llmUsage.cost })
+        .from(llmUsage)
+        .where(eq(llmUsage.runId, id))
+        .all() ?? [];
+    const unknown = rows.some(({ cost }) => cost === null);
+    const cost = rows.reduce((total, row) => total + (row.cost ?? 0), 0);
+    return { requests: rows.length, cost: unknown ? null : cost };
+  }
+
+  /** For changes that only the interface needs to know about. */
+  private show(view: RunView): void {
+    this.views.set(view.id, view);
+    this.options.onChange();
   }
 
   private change(view: RunView): void {

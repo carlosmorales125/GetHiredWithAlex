@@ -16,6 +16,7 @@ test('keeps the page away from Node and the outside', async ({ launch }) => {
     process: 'undefined',
     api: [
       'app',
+      'applications',
       'harness',
       'initialAppearance',
       'jobs',

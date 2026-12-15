@@ -1,0 +1,40 @@
+import { CircleCheck, Hourglass, MessageCircleQuestion } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
+import type { ApplicationSummary } from '@shared/application';
+import type { RunView } from '@shared/harness';
+import { ProblemText } from '@/components/settings/fields';
+
+/** Where an application is, from its own status and that of its run. */
+export function stateOf(application: ApplicationSummary, run: RunView | undefined) {
+  if (application.status !== 'working') return application.status;
+  if (run?.status === 'question') return application.answered ? 'answered' : 'question';
+  if (run?.status === 'failed' || run?.status === 'stopped') return run.status;
+  return 'working';
+}
+export type ApplicationState = ReturnType<typeof stateOf>;
+
+export function ApplicationStatus(props: {
+  application: ApplicationSummary;
+  run: RunView | undefined;
+}) {
+  const { t } = useTranslation(['applications', 'settings']);
+  const state = stateOf(props.application, props.run);
+  if (state === 'failed') {
+    const error = props.run?.error;
+    return (
+      <ProblemText>{error ? t(`settings:runError.${error}`) : t('status.stopped')}</ProblemText>
+    );
+  }
+  if (state === 'stopped' || state === 'not_a_match') {
+    return <ProblemText>{t(`status.${state}`)}</ProblemText>;
+  }
+  const Icon =
+    state === 'ready' ? CircleCheck : state === 'question' ? MessageCircleQuestion : Hourglass;
+  const tone = state === 'ready' ? 'text-success' : state === 'question' ? 'text-primary' : '';
+  return (
+    <p className="flex items-start gap-2">
+      <Icon aria-hidden className={`mt-1 size-4 shrink-0 ${tone || 'text-muted-foreground'}`} />
+      <span>{t(`status.${state}`)}</span>
+    </p>
+  );
+}

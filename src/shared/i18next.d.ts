@@ -1,4 +1,5 @@
 import type about from '../renderer/src/locales/en/about.json';
+import type applications from '../renderer/src/locales/en/applications.json';
 import type callback from '../renderer/src/locales/en/callback.json';
 import type common from '../renderer/src/locales/en/common.json';
 import type home from '../renderer/src/locales/en/home.json';
@@ -14,6 +15,7 @@ declare module 'i18next' {
     defaultNS: 'common';
     resources: {
       about: typeof about;
+      applications: typeof applications;
       callback: typeof callback;
       common: typeof common;
       home: typeof home;

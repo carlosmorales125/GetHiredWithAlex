@@ -6,6 +6,7 @@ import type { createCapabilityStore } from '../services/capability-store';
 import type { LocalModels } from '../services/local-models';
 import type { ModelService } from '../services/model-service';
 import type { OpenRouterService } from '../services/openrouter-service';
+import type { ApplicationService } from '../services/application-service';
 import type { JobService } from '../services/job-service';
 import type { ResumeService } from '../services/resume-service';
 import type { RunService } from '../services/run-service';
@@ -28,13 +29,25 @@ export function registerHandlers(
     runs: RunService;
     resumes: ResumeService;
     jobs: JobService;
+    applications: ApplicationService;
     onDownloadProgress: (progress: { model: string; fraction: number | null }) => void;
     appearance: () => Appearance;
     focusApp: () => void;
   },
 ): void {
-  const { settings, system, worker, openRouter, models, local, runs, resumes, jobs, appearance } =
-    services;
+  const {
+    settings,
+    system,
+    worker,
+    openRouter,
+    models,
+    local,
+    runs,
+    resumes,
+    jobs,
+    applications,
+    appearance,
+  } = services;
 
   handle('app:info', () => ({
     version: app.getVersion(),
@@ -113,7 +126,14 @@ export function registerHandlers(
     const url = jobs.get(id)?.url;
     if (url) await system.openExternal(url);
   });
-  handle('jobs:remove', (id) => jobs.remove(id));
+  handle('jobs:remove', async (id) => {
+    await applications.removeForJob(id);
+    await jobs.remove(id);
+  });
+  handle('applications:list', () => applications.list());
+  handle('applications:prepare', (jobId) => applications.prepare(jobId));
+  handle('applications:answer', ({ id, answer }) => applications.answer(id, answer));
+  handle('applications:remove', (id) => applications.remove(id));
   handle('resumes:list', () => resumes.list());
   handle('resumes:get', (id) => resumes.get(id));
   handle('resumes:import', (file) => resumes.import(file));

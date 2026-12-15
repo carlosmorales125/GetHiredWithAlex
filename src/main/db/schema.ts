@@ -79,3 +79,24 @@ export const jobs = sqliteTable('jobs', {
   createdAt: integer('created_at').notNull(),
   updatedAt: integer('updated_at').notNull(),
 });
+
+/** One application for one job: which resume it starts from and, later, its documents. */
+export const applications = sqliteTable('applications', {
+  /** Also the id of its run. */
+  id: text('id').primaryKey(),
+  jobId: text('job_id')
+    .notNull()
+    .references(() => jobs.id, { onDelete: 'cascade' }),
+  /** See `APPLICATION_STATUSES`. */
+  status: text('status').notNull(),
+  /** The base resume it starts from, once chosen. */
+  resumeId: text('resume_id'),
+  /** How well each base resume fits, as `resumeFitSchema` objects. */
+  fitsJson: text('fits_json').notNull().default('[]'),
+  /** The language its documents are written in. */
+  language: text('language').notNull(),
+  /** An answer given while Alex was busy. It is sent when Alex is free. */
+  answerJson: text('answer_json'),
+  createdAt: integer('created_at').notNull(),
+  updatedAt: integer('updated_at').notNull(),
+});

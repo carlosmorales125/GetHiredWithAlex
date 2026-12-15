@@ -1,4 +1,4 @@
-import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
@@ -156,6 +156,18 @@ describe('SecretsService', () => {
         expect(await service.databaseKey()).toEqual({ state: 'none' });
         expect(existsSync(file)).toBe(false);
       }
+    });
+
+    it('is not made over data that an earlier key encrypted', async () => {
+      const service = await SecretsService.open(file, vault());
+      expect(await service.databaseKey({ canMake: false })).toEqual({ state: 'missing' });
+      expect(existsSync(file)).toBe(false);
+    });
+
+    it('is locked when the file is there but cannot be opened', async () => {
+      mkdirSync(file);
+      const service = await SecretsService.open(file, vault());
+      expect(await service.databaseKey()).toEqual({ state: 'locked' });
     });
 
     it('is locked, and the file never written again, when the file cannot be read', async () => {

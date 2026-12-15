@@ -1,7 +1,7 @@
-import { rmSync } from 'node:fs';
+import { renameSync, rmSync } from 'node:fs';
 import { SqliteSaver } from '@langchain/langgraph-checkpoint-sqlite';
 import Database from 'better-sqlite3';
-import { encryptInPlace, useKey } from '../db/encryption';
+import { encryptInPlace, looksEncrypted, useKey } from '../db/encryption';
 
 function open(file: string, key: string | null) {
   const client = new Database(file);
@@ -36,8 +36,15 @@ export function openCheckpoints(
   } catch (error) {
     const code = (error as { code?: string }).code ?? '';
     if (!/^SQLITE_(NOTADB|CORRUPT)/.test(code)) throw error;
-    for (const extra of ['', '-wal', '-shm', '.before-encryption']) {
-      rmSync(file + extra, { force: true });
+    if (key && looksEncrypted(file)) {
+      // Perhaps encrypted with another key: set aside, never deleted. Without a key the file
+      // can't be one of Alex's encrypted ones: when the key is locked, the worker uses no file.
+      renameSync(file, `${file}.unreadable`);
+      for (const extra of ['-wal', '-shm']) rmSync(file + extra, { force: true });
+    } else {
+      for (const extra of ['', '-wal', '-shm', '.before-encryption']) {
+        rmSync(file + extra, { force: true });
+      }
     }
     client = open(file, key);
   }

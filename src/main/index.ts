@@ -7,6 +7,7 @@ import { resolveUiLanguage } from '@shared/languages';
 import { DEFAULT_ADDRESSES } from '@shared/local-server';
 import { registerAppScheme, serveApp } from './app-protocol';
 import { openDatabase, type AlexDatabase } from './db';
+import { looksEncrypted } from './db/encryption';
 import { readEnvironment, type Environment } from './environment';
 import { availableLanguages, createMainI18n, documentWords } from './i18n';
 import { registerHandlers } from './ipc/handlers';
@@ -51,7 +52,7 @@ function openStorage(
     local_server: { kind: 'ollama' as const, address: environment.ollamaUrl },
   };
   // The key can't be read now, so the saved data stays closed and untouched.
-  if (key.state === 'locked')
+  if (key.state === 'locked' || key.state === 'missing')
     return { database: null, settings: new SettingsService(null, defaults) };
   try {
     database = openDatabase({
@@ -73,7 +74,9 @@ async function start(environment: Environment): Promise<void> {
   const { devServerUrl } = environment;
   let mainWindow: BrowserWindow | null = null;
   const secrets = await SecretsService.open(environment.secretsFile, electronVault);
-  const databaseKey = await secrets.databaseKey();
+  const databaseKey = await secrets.databaseKey({
+    canMake: ![environment.databaseFile, environment.checkpointsFile].some(looksEncrypted),
+  });
   const { database, settings } = openStorage(environment, databaseKey);
   const system = new SystemService();
 
@@ -108,7 +111,9 @@ async function start(environment: Environment): Promise<void> {
       spawnWorker(environment.workerFile, {
         ...environment.workerEnv,
         // Saved runs can't be opened either: the worker keeps them in memory, away from the file.
-        ...(databaseKey.state === 'locked' ? { ALEX_CHECKPOINTS_FILE: ':memory:' } : {}),
+        ...(databaseKey.state === 'locked' || databaseKey.state === 'missing'
+          ? { ALEX_CHECKPOINTS_FILE: ':memory:' }
+          : {}),
       }),
     handlers: hostServices,
     secrets: () => ({

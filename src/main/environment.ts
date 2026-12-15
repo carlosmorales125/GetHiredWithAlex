@@ -29,6 +29,7 @@ export function readEnvironment() {
       ? join(process.resourcesPath, 'migrations')
       : join(root, 'src/main/db/migrations'),
     databaseFile: join(userData, 'alex.db'),
+    checkpointsFile: join(userData, 'checkpoints.db'),
     /** Where exported resumes and cover letters go: the user's Documents, or a test's own folder. */
     documentsFolder: testHooks ? join(userData, 'files') : join(app.getPath('documents'), 'Alex'),
     secretsFile: join(userData, 'secrets.bin'),

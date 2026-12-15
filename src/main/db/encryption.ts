@@ -1,4 +1,4 @@
-import { closeSync, copyFileSync, existsSync, openSync, readSync, rmSync } from 'node:fs';
+import { closeSync, copyFileSync, existsSync, openSync, readSync, rmSync, statSync } from 'node:fs';
 import Database from 'better-sqlite3';
 
 /** The start of every SQLite file that isn't encrypted. */
@@ -14,6 +14,11 @@ function isPlain(file: string): boolean {
     closeSync(handle);
   }
   return start.equals(PLAIN);
+}
+
+/** A file with data in it that only its key can open. */
+export function looksEncrypted(file: string): boolean {
+  return existsSync(file) && statSync(file).size > 0 && !isPlain(file);
 }
 
 const KEY = /^[0-9a-f]{64}$/;

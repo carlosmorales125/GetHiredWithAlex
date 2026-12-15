@@ -2,6 +2,7 @@ import { join } from 'node:path';
 import { app } from 'electron';
 import { DEFAULT_ADDRESSES } from '@shared/local-server';
 import { PSEUDO_RTL, type UiLanguage } from '@shared/languages';
+import { queueBatchSchema } from '@shared/queue';
 import { TRACING_OFF } from './startup';
 
 /** Test switches do nothing in a packaged app. */
@@ -22,6 +23,10 @@ export function readEnvironment() {
     forcedLanguage,
     /** Most tests are about what comes after the first setup. */
     skipOnboarding: testSwitch('ALEX_SKIP_ONBOARDING'),
+    /** Most tests add jobs to read only, as Alex did before the queue. */
+    queueBatch: app.isPackaged
+      ? undefined
+      : queueBatchSchema.optional().catch(undefined).parse(process.env.ALEX_QUEUE_BATCH),
     rendererFolder: join(root, 'out/renderer'),
     preloadFile: join(root, 'out/preload/index.cjs'),
     workerFile: join(root, 'out/main/worker.js'),

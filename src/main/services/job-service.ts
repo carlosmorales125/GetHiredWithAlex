@@ -15,6 +15,7 @@ import {
   type LinksResult,
   type Page,
 } from '@shared/job';
+import { QUEUE_BATCHES, queueBatchSchema, type QueueBatch } from '@shared/queue';
 import type { AlexDatabase } from '../db';
 import { jobs as table } from '../db/schema';
 import { parseOr } from './parse-or';
@@ -23,8 +24,25 @@ import type { RunService } from './run-service';
 interface Options {
   database: AlexDatabase | null;
   runs: RunService;
+  /** The most jobs the queue holds. */
+  queueMax: () => number;
+  /** Asks the queue to start what comes next. */
+  next: () => void;
   onChange: () => void;
 }
+
+/** A job in the queue, in its order. */
+export interface QueuedJob {
+  job: JobSummary;
+  position: number;
+  createdAt: number;
+}
+
+const BATCH_ORDER: readonly QueueBatch[] = QUEUE_BATCHES;
+const batchOf = (row: Row): QueueBatch => queueBatchSchema.catch('documents').parse(row.batch);
+/** The batch that takes the job further. */
+const further = (one: QueueBatch, other: QueueBatch) =>
+  BATCH_ORDER.indexOf(one) >= BATCH_ORDER.indexOf(other) ? one : other;
 type Row = typeof table.$inferSelect;
 
 const pageOf = (row: Row) => parseOr(pageSchema.nullable(), row.pageJson, null);
@@ -43,6 +61,8 @@ function toSummary(row: Row): Omit<JobSummary, 'sameAs'> {
     ready: row.structuredJson !== null,
     problem: pageProblemSchema.nullable().catch(null).parse(row.problem),
     runId: row.runId,
+    batch: batchOf(row),
+    duplicateOk: row.duplicateOk,
   };
 }
 
@@ -80,10 +100,10 @@ export class JobService {
   }
 
   /** `again` adds links that are in the list already, too. */
-  addLinks(links: string[], again: boolean): LinksResult {
+  addLinks(links: string[], again: boolean, batch: QueueBatch): LinksResult {
     const here = new Set(this.rows().flatMap(({ url }) => (url ? [jobKey(url)] : [])));
     const added = new Set<string>();
-    const result: LinksResult = { added: 0, known: [], invalid: [] };
+    const result: LinksResult = { added: 0, known: [], invalid: [], full: [] };
     for (const link of links.map((text) => text.trim()).filter(Boolean)) {
       const url = cleanJobUrl(link);
       if (!url) {
@@ -97,22 +117,27 @@ export class JobService {
         result.known.push(link);
         continue;
       }
-      this.insert({ url, pageJson: null });
+      if (this.isFull()) {
+        result.full.push(link);
+        continue;
+      }
+      this.insert({ url, pageJson: null }, batch);
       result.added++;
     }
     this.options.onChange();
-    this.startNext();
+    this.options.next();
     return result;
   }
 
-  /** False when the same text is in the list already. `again` adds it anyway. */
-  addText(pasted: string, again: boolean): boolean {
+  /** `again` adds it even when the same text is in the list already. */
+  addText(pasted: string, again: boolean, batch: QueueBatch): 'added' | 'known' | 'full' {
     const text = pasted.trim();
-    if (!again && this.rows().some((row) => pageOf(row)?.text === text)) return false;
-    this.insert({ url: null, pageJson: JSON.stringify(pastedPage(text)) });
+    if (!again && this.rows().some((row) => pageOf(row)?.text === text)) return 'known';
+    if (this.isFull()) return 'full';
+    this.insert({ url: null, pageJson: JSON.stringify(pastedPage(text)) }, batch);
     this.options.onChange();
-    this.startNext();
-    return true;
+    this.options.next();
+    return 'added';
   }
 
   /** For a page that couldn't be read. */
@@ -120,20 +145,72 @@ export class JobService {
     const row = this.row(id);
     if (!row || row.structuredJson !== null || row.runId) return;
     this.change(id, { pageJson: JSON.stringify(pastedPage(text.trim())), problem: null });
-    this.startNext();
+    this.toFront(id);
+    this.options.next();
   }
 
-  /** Reads the next job that is waiting, unless Alex is busy. */
-  startNext(): void {
-    if (this.options.runs.busy) return;
-    const next = this.rows().find(
-      (row) => row.structuredJson === null && row.runId === null && row.problem === null,
-    );
-    if (!next) return;
+  /** Starts reading a job. False when it is read already, or Alex is busy. */
+  read(id: string): boolean {
+    const row = this.row(id);
+    if (!row || row.structuredJson !== null || row.runId !== null || this.options.runs.busy) {
+      return false;
+    }
     const runId = randomUUID();
     // Saved first, so the result can't arrive before it is known whose it is.
-    this.change(next.id, { runId });
-    void this.options.runs.start('application', { url: next.url, page: pageOf(next) }, runId);
+    this.change(id, { runId, readRunId: runId });
+    void this.options.runs.start('application', { url: row.url, page: pageOf(row) }, runId);
+    return true;
+  }
+
+  /** The jobs in the queue, in its order. */
+  queued(): QueuedJob[] {
+    const summaries = new Map(this.list().map((job) => [job.id, job]));
+    return this.rows()
+      .filter((row) => row.queuePosition !== null)
+      .sort((one, other) => one.queuePosition! - other.queuePosition!)
+      .map((row) => ({
+        job: summaries.get(row.id)!,
+        position: row.queuePosition!,
+        createdAt: row.createdAt,
+      }));
+  }
+
+  /**
+   * Puts a job first in the queue, for something the user started. `batch`: how far it goes now,
+   * never less than before.
+   */
+  toFront(id: string, batch?: QueueBatch): void {
+    const row = this.row(id);
+    if (!row) return;
+    const first = Math.min(0, ...this.queued().map(({ position }) => position));
+    const next = batch ? further(batchOf(row), batch) : batchOf(row);
+    this.change(id, { queuePosition: first - 1, batch: next });
+  }
+
+  /** Swaps the places of two jobs in the queue. */
+  swap(one: string, other: string): void {
+    const first = this.row(one)?.queuePosition;
+    const second = this.row(other)?.queuePosition;
+    if (first == null || second == null) return;
+    this.write(one, { queuePosition: second });
+    this.change(other, { queuePosition: first });
+  }
+
+  /** Nothing is left to do for it, or the user took it out of the queue. */
+  dequeue(id: string): void {
+    if (this.row(id)?.queuePosition !== null) this.change(id, { queuePosition: null });
+  }
+
+  /** How far Alex takes it on its own from now on. */
+  setBatch(id: string, batch: QueueBatch): void {
+    if (this.row(id)) this.change(id, { batch });
+  }
+
+  /** The user said to go on although it looks like another job. */
+  allowDuplicate(id: string): void {
+    if (!this.row(id)) return;
+    this.change(id, { duplicateOk: true });
+    this.options.next();
   }
 
   /** Keeps the posting as soon as it is there, so no later problem can lose it. */
@@ -161,7 +238,6 @@ export class JobService {
       void this.options.runs.discard(view.id);
       return;
     }
-    this.startNext();
   }
 
   save(id: string, job: Job): void {
@@ -173,8 +249,9 @@ export class JobService {
     const row = this.row(id);
     if (!row || row.structuredJson !== null) return;
     this.change(id, { runId: null, problem: null });
+    this.toFront(id);
     if (row.runId) await this.options.runs.discard(row.runId);
-    this.startNext();
+    this.options.next();
   }
 
   /** For people without a model, or when reading fails. Starts with what the page says. */
@@ -211,13 +288,27 @@ export class JobService {
     return this.options.database?.db.select().from(table).where(eq(table.id, id)).get();
   }
 
-  private insert(values: Pick<Row, 'url' | 'pageJson'>): void {
+  private isFull(): boolean {
+    return this.queued().length >= this.options.queueMax();
+  }
+
+  /** Added last in the queue. */
+  private insert(values: Pick<Row, 'url' | 'pageJson'>, batch: QueueBatch): void {
     if (!this.options.database) throw new Error('There is no database');
     const now = Date.now();
     const unread = { structuredJson: null, problem: null, runId: null };
+    const last = Math.max(0, ...this.queued().map(({ position }) => position));
     this.options.database.db
       .insert(table)
-      .values({ id: randomUUID(), ...values, ...unread, createdAt: now, updatedAt: now })
+      .values({
+        id: randomUUID(),
+        ...values,
+        ...unread,
+        queuePosition: last + 1,
+        batch,
+        createdAt: now,
+        updatedAt: now,
+      })
       .run();
   }
 

@@ -29,6 +29,7 @@ import {
 } from './application';
 import { applyAnswerSchema } from './apply';
 import { runIdSchema, runViewSchema } from './harness';
+import { queueBatchSchema, queueViewSchema } from './queue';
 import { LANGUAGE_CODES, PSEUDO_RTL } from './languages';
 import { LOCAL_SERVER_KINDS } from './local-server';
 import { modelOverviewSchema } from './models';
@@ -222,13 +223,14 @@ export const ipcContract = {
     input: z.strictObject({
       links: z.array(z.string().max(4_000)).min(1).max(MAX_LINKS),
       again: z.boolean(),
+      batch: queueBatchSchema,
     }),
     output: linksResultSchema,
   },
-  /** False when the same text is in the list already. */
+  /** `known`: the same text is in the list already. `full`: the queue is full. */
   'jobs:addText': {
-    input: z.strictObject({ text: jobTextSchema, again: z.boolean() }),
-    output: z.boolean(),
+    input: z.strictObject({ text: jobTextSchema, again: z.boolean(), batch: queueBatchSchema }),
+    output: z.enum(['added', 'known', 'full']),
   },
   /** The posting of a job whose page couldn't be read. */
   'jobs:giveText': {
@@ -241,6 +243,17 @@ export const ipcContract = {
   /** In the user's browser. */
   'jobs:openPage': { input: jobIdSchema, output: z.void() },
   'jobs:remove': { input: jobIdSchema, output: z.void() },
+  /** Goes on with a job that looks like another one. */
+  'jobs:allowDuplicate': { input: jobIdSchema, output: z.void() },
+  'queue:get': { input: z.void(), output: queueViewSchema },
+  'queue:pause': { input: z.void(), output: z.void() },
+  'queue:resume': { input: z.void(), output: z.void() },
+  'queue:move': {
+    input: z.strictObject({ jobId: jobIdSchema, direction: z.enum(['up', 'down']) }),
+    output: z.void(),
+  },
+  /** Takes a job out of the queue. The job and its application stay. */
+  'queue:remove': { input: jobIdSchema, output: z.void() },
   'applications:list': { input: z.void(), output: z.array(applicationSummarySchema) },
   /** Starts applying, once the documents are ready. False otherwise, or while Alex is busy. */
   'apply:start': { input: applicationIdSchema, output: z.boolean() },
@@ -302,6 +315,7 @@ export const ipcEvents = {
   'answers:changed': z.array(savedAnswerSchema),
   'jobs:changed': z.array(jobSummarySchema),
   'applications:changed': z.array(applicationSummarySchema),
+  'queue:changed': queueViewSchema,
   /** `fraction` is null while the size isn't known. */
   'models:downloadProgress': z.object({ model: z.string(), fraction: z.number().nullable() }),
 };

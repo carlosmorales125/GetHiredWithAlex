@@ -9,6 +9,7 @@ import type { OpenRouterService } from '../services/openrouter-service';
 import type { ApplicationService } from '../services/application-service';
 import type { ApplyService } from '../services/apply-service';
 import type { JobService } from '../services/job-service';
+import type { QueueService } from '../services/queue-service';
 import type { LetterService } from '../services/letter-service';
 import type { ResumeService } from '../services/resume-service';
 import type { RunService } from '../services/run-service';
@@ -42,6 +43,7 @@ export function registerHandlers(
     jobs: JobService;
     applications: ApplicationService;
     apply: ApplyService;
+    queue: QueueService;
     onDownloadProgress: (progress: { model: string; fraction: number | null }) => void;
     appearance: () => Appearance;
     focusApp: () => void;
@@ -60,6 +62,7 @@ export function registerHandlers(
     resumes,
     jobs,
     applications,
+    queue,
     appearance,
   } = services;
 
@@ -131,8 +134,14 @@ export function registerHandlers(
 
   handle('jobs:list', () => jobs.list());
   handle('jobs:get', (id) => jobs.get(id));
-  handle('jobs:addLinks', ({ links, again }) => jobs.addLinks(links, again));
-  handle('jobs:addText', ({ text, again }) => jobs.addText(text, again));
+  handle('jobs:allowDuplicate', (id) => jobs.allowDuplicate(id));
+  handle('queue:get', () => queue.view());
+  handle('queue:pause', () => queue.pause());
+  handle('queue:resume', () => queue.resume());
+  handle('queue:move', ({ jobId, direction }) => queue.move(jobId, direction));
+  handle('queue:remove', (id) => queue.remove(id));
+  handle('jobs:addLinks', ({ links, again, batch }) => jobs.addLinks(links, again, batch));
+  handle('jobs:addText', ({ text, again, batch }) => jobs.addText(text, again, batch));
   handle('jobs:giveText', ({ id, text }) => jobs.giveText(id, text));
   handle('jobs:save', ({ id, job }) => jobs.save(id, job));
   handle('jobs:readAgain', (id) => jobs.readAgain(id));
@@ -245,7 +254,8 @@ export function registerHandlers(
   handle('letters:readAgain', () => services.letters.readAgain());
 
   handle('harness:runs', () => runs.list());
-  handle('harness:resume', (id) => runs.resume(id));
-  handle('harness:cancel', (id) => runs.cancel(id));
+  handle('harness:resume', (id) => queue.goOn(id));
+  // Stopped by the user: Alex doesn't go on with it by itself.
+  handle('harness:cancel', (id) => queue.stopped(id));
   handle('harness:discard', (id) => runs.discard(id));
 }

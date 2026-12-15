@@ -12,6 +12,7 @@ const APPLICATIONS = ['applications:list'];
 const LETTERS = ['letters:list'];
 const PERSONAL = ['personal:list'];
 const ANSWERS = ['answers:list'];
+const QUEUE = ['queue:get'];
 
 export function useAppInfo() {
   return useQuery({ queryKey: ['app:info'], queryFn: () => window.api.app.info() });
@@ -64,6 +65,10 @@ export function useAnswers() {
 
 export function useJobs() {
   return useQuery({ queryKey: JOBS, queryFn: () => window.api.jobs.list() });
+}
+
+export function useQueue() {
+  return useQuery({ queryKey: QUEUE, queryFn: () => window.api.queue.get() });
 }
 
 export function useApplications() {
@@ -123,6 +128,7 @@ export const useJobUpdates = () => useLiveUpdates(JOBS, window.api.jobs.onChange
 export const useApplicationUpdates = () =>
   useLiveUpdates(APPLICATIONS, window.api.applications.onChanged);
 export const useRunUpdates = () => useLiveUpdates(RUNS, window.api.harness.onChanged);
+export const useQueueUpdates = () => useLiveUpdates(QUEUE, window.api.queue.onChanged);
 
 /** Settings and the OpenRouter connection both decide which models there are. */
 export function useModelUpdates() {

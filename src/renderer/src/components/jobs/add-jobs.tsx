@@ -3,10 +3,13 @@ import { Tabs } from 'radix-ui';
 import { useId, useRef, useState, type ReactNode, type RefObject } from 'react';
 import { useTranslation } from 'react-i18next';
 import { MAX_JOB_TEXT, MAX_LINKS, type LinksResult } from '@shared/job';
-import { fieldClass, ProblemText } from '@/components/settings/fields';
+import type { QueueBatch } from '@shared/queue';
+import { Choice, fieldClass, ProblemText } from '@/components/settings/fields';
 import { Button } from '@/components/ui/button';
 import { WhoReads } from '@/components/who-reads';
 import { useAnnounce } from '@/lib/announcer';
+import { useAppearance } from '@/lib/appearance';
+import { useSaveSettings } from '@/lib/queries';
 
 const linesOf = (text: string) => text.split('\n').filter((line) => line.trim());
 
@@ -66,16 +69,18 @@ function AddForm({
   );
 }
 
-function LinksForm() {
+function LinksForm({ batch }: { batch: QueueBatch }) {
   const { t } = useTranslation('jobs');
   const announce = useAnnounce();
   const [text, setText] = useState('');
   const [result, setResult] = useState<LinksResult | null>(null);
+  const { settings } = useAppearance();
   const field = useRef<HTMLTextAreaElement>(null);
   const links = linesOf(text);
   const tooMany = links.length > MAX_LINKS;
   const add = useMutation({
-    mutationFn: (input: { links: string[]; again: boolean }) => window.api.jobs.addLinks(input),
+    mutationFn: (input: { links: string[]; again: boolean }) =>
+      window.api.jobs.addLinks({ ...input, batch }),
     onSuccess: (reply, { again }) => {
       setResult(reply);
       // What was wrong stays, to be corrected.
@@ -101,6 +106,11 @@ function LinksForm() {
         <ProblemText>{t('add.tooMany', { count: links.length, max: MAX_LINKS })}</ProblemText>
       )}
       {add.isError && <ProblemText>{t('add.error')}</ProblemText>}
+      {result && result.full.length > 0 && (
+        <ProblemText>
+          {t('add.full', { count: result.full.length, max: settings.queue_max })}
+        </ProblemText>
+      )}
       {result && result.invalid.length > 0 && (
         <ProblemText>{t('add.invalid', { count: result.invalid.length })}</ProblemText>
       )}
@@ -131,15 +141,16 @@ function LinksForm() {
   );
 }
 
-function TextForm() {
+function TextForm({ batch }: { batch: QueueBatch }) {
   const { t } = useTranslation('jobs');
+  const { settings } = useAppearance();
   const announce = useAnnounce();
   const [text, setText] = useState('');
   const field = useRef<HTMLTextAreaElement>(null);
   const add = useMutation({
-    mutationFn: (again: boolean) => window.api.jobs.addText({ text, again }),
+    mutationFn: (again: boolean) => window.api.jobs.addText({ text, again, batch }),
     onSuccess: (added) => {
-      if (!added) return;
+      if (added !== 'added') return;
       setText('');
       announce(t('add.added', { count: 1 }));
     },
@@ -161,7 +172,10 @@ function TextForm() {
       onSubmit={() => text.trim() && !add.isPending && add.mutate(false)}
     >
       {add.isError && <ProblemText>{t('add.error')}</ProblemText>}
-      {add.data === false && (
+      {add.data === 'full' && (
+        <ProblemText>{t('add.fullText', { max: settings.queue_max })}</ProblemText>
+      )}
+      {add.data === 'known' && (
         <div>
           <p>{t('add.knownText')}</p>
           <Button
@@ -183,8 +197,36 @@ function TextForm() {
 const tabClass =
   'min-h-10 cursor-pointer border-b-4 border-transparent px-3 font-semibold hover:underline data-[state=active]:border-primary';
 
+/** How far Alex takes the jobs it is given, remembered for next time. */
+function BatchChoice() {
+  const { t } = useTranslation('jobs');
+  const { settings } = useAppearance();
+  const save = useSaveSettings();
+  const agent = settings.browser_agent !== 'off';
+  const options: (readonly [QueueBatch, string])[] = [
+    ['read', t('batch.read')],
+    ['documents', t('batch.documents')],
+    ...(agent ? [['fill', t('batch.fill')] as const] : []),
+  ];
+  // With the agent turned off, filling isn't offered: documents are as far as Alex goes.
+  const value = !agent && settings.queue_batch === 'fill' ? 'documents' : settings.queue_batch;
+  return (
+    <Choice
+      legend={t('batch.legend')}
+      value={value}
+      options={options}
+      onChange={(queue_batch) => save.mutate({ queue_batch })}
+    />
+  );
+}
+
 export function AddJobs() {
   const { t } = useTranslation('jobs');
+  const { settings } = useAppearance();
+  const batch =
+    settings.browser_agent === 'off' && settings.queue_batch === 'fill'
+      ? 'documents'
+      : settings.queue_batch;
   return (
     <Tabs.Root defaultValue="links" className="mt-6">
       <Tabs.List aria-label={t('tabs.label')} className="flex flex-wrap border-b border-border">
@@ -197,11 +239,12 @@ export function AddJobs() {
       </Tabs.List>
       {/* Both stay on the page, so switching doesn't lose what was typed. */}
       <Tabs.Content value="links" forceMount className="pt-4 data-[state=inactive]:hidden">
-        <LinksForm />
+        <LinksForm batch={batch} />
       </Tabs.Content>
       <Tabs.Content value="text" forceMount className="pt-4 data-[state=inactive]:hidden">
-        <TextForm />
+        <TextForm batch={batch} />
       </Tabs.Content>
+      <BatchChoice />
       <WhoReads what="jobs" />
     </Tabs.Root>
   );

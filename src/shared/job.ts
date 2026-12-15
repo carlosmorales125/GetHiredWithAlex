@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { queueBatchSchema } from './queue';
 
 const text = z.string().max(5_000).default('');
 const list = z.array(text).max(100).default([]);
@@ -97,6 +98,10 @@ export const jobSummarySchema = z.object({
   /** An earlier job that looks like the same one. */
   sameAs: jobIdSchema.nullable(),
   runId: z.uuid().nullable(),
+  /** How far Alex takes it on its own. */
+  batch: queueBatchSchema,
+  /** The user said to go on although it looks like another job. */
+  duplicateOk: z.boolean(),
 });
 export type JobSummary = z.infer<typeof jobSummarySchema>;
 
@@ -112,6 +117,8 @@ export const linksResultSchema = z.object({
   /** Links to jobs that are in the list already. They were not added. */
   known: z.array(z.string()),
   invalid: z.array(z.string()),
+  /** Links left out because the queue is full. */
+  full: z.array(z.string()).default([]),
 });
 export type LinksResult = z.infer<typeof linksResultSchema>;
 export const jobTextSchema = z.string().trim().min(1).max(MAX_JOB_TEXT);

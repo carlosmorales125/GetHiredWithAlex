@@ -41,6 +41,14 @@ let documentLanguage: string | null;
 const formalStyle = { ...defaultStyle({ tone: 'formal', length: 'medium' }) };
 const STYLE_ID = 'a0000000-0000-4000-8000-00000000000f';
 let styles: ApplicationStyles;
+/** What the queue does for applications alone: answers first, then the oldest that waits. */
+function next() {
+  if (!service || runs.busy) return;
+  for (const { id } of service.answered()) if (service.sendAnswer(id)) return;
+  const waiting = service.list().find(({ status }) => status === 'waiting');
+  if (waiting) service.start(waiting.id);
+}
+
 function create() {
   runs = new RunService({
     database,
@@ -51,7 +59,10 @@ function create() {
         method === 'harness:question' ? { question: null } : undefined,
       ) as Promise<never>;
     },
-    onChange: () => service?.runsChanged(),
+    onChange: () => {
+      service?.runsChanged();
+      next();
+    },
   });
   service = new ApplicationService({
     database,
@@ -77,6 +88,7 @@ function create() {
         ],
       });
     },
+    next,
     onChange: () => {},
   });
 }
@@ -492,7 +504,7 @@ describe('after a restart', () => {
     database.client.prepare('delete from agent_runs').run();
     create();
     expect(service.list()).toMatchObject([{ id, status: 'waiting' }]);
-    service.startNext();
+    next();
     await waitForStart(2);
   });
 });

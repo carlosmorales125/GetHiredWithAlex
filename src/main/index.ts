@@ -32,6 +32,8 @@ import { PageReader } from './jobs/page-reader';
 import { ApplyService } from './services/apply-service';
 import { ApplicationService } from './services/application-service';
 import { ResumeService } from './services/resume-service';
+import type { Settings } from '@shared/settings';
+import { QueueService } from './services/queue-service';
 import { RunService } from './services/run-service';
 import { AnswerBankService } from './services/answer-bank-service';
 import { contactFor } from './personal/contact';
@@ -89,6 +91,7 @@ async function start(environment: Environment): Promise<void> {
   const system = new SystemService();
 
   if (environment.skipOnboarding) settings.update({ onboarding: 'done' });
+  if (environment.queueBatch) settings.update({ queue_batch: environment.queueBatch });
 
   const appearance = (): Appearance => ({
     settings: settings.get(),
@@ -131,6 +134,9 @@ async function start(environment: Environment): Promise<void> {
     }),
   });
 
+  // Made once the services it steers are there.
+  // eslint-disable-next-line prefer-const -- set below, once the services it steers exist.
+  let queue: QueueService | undefined;
   const send = <E extends IpcEvent>(event: E, payload: IpcEventPayload<E>) => {
     // Never to all windows: one of them can be showing a job page.
     mainWindow?.webContents.send(event, payload);
@@ -138,13 +144,7 @@ async function start(environment: Environment): Promise<void> {
   worker.onStatus((status) => {
     // A crashed worker can't release this itself.
     if (status.state !== 'running') system.keepAwake(false);
-    if (status.state === 'running')
-      void runs.workerStarted().then(() => {
-        resumes.startNext();
-        letters.startNext();
-        jobs.startNext();
-        applications.startNext();
-      });
+    if (status.state === 'running') void runs.workerStarted().then(() => queue?.next());
     else runs.workerStopped();
     send('worker:statusChanged', status);
   });
@@ -190,6 +190,8 @@ async function start(environment: Environment): Promise<void> {
       jobs.runsChanged();
       applications.runsChanged();
       apply.runsChanged();
+      queue?.runsChanged();
+      sendQueue();
     },
     onPage: (runId, page) => jobs.pageRead(runId, page),
   });
@@ -226,10 +228,20 @@ async function start(environment: Environment): Promise<void> {
     database: personalDatabase,
     onChange: () => send('answers:changed', answers.list()),
   });
+  const next = () => queue?.next();
+  // The queue is made of jobs, applications and runs: it changes with each of them.
+  const sendQueue = () => {
+    if (queue) send('queue:changed', queue.view());
+  };
   const jobs: JobService = new JobService({
     database,
     runs,
-    onChange: () => send('jobs:changed', jobs.list()),
+    queueMax: () => settings.get().queue_max,
+    next,
+    onChange: () => {
+      send('jobs:changed', jobs.list());
+      sendQueue();
+    },
   });
   const applications: ApplicationService = new ApplicationService({
     database,
@@ -237,6 +249,9 @@ async function start(environment: Environment): Promise<void> {
     job: (id) => jobs.get(id)?.job ?? null,
     resumes: () => resumes.forRun(),
     letterStyles: () => letters.forApplication(),
+    next,
+    toFront: (jobId) => jobs.toFront(jobId, 'documents'),
+    dequeue: (jobId) => jobs.dequeue(jobId),
     known: () => knownValues(personal.list()),
     // The interface's language when the posting's isn't known.
     languageFor: (job) =>
@@ -271,7 +286,10 @@ async function start(environment: Environment): Promise<void> {
         },
       );
     },
-    onChange: () => send('applications:changed', applications.list()),
+    onChange: () => {
+      send('applications:changed', applications.list());
+      sendQueue();
+    },
   });
   const apply: ApplyService = new ApplyService({
     database,
@@ -332,7 +350,34 @@ async function start(environment: Environment): Promise<void> {
         return false;
       }
     },
-    onChange: () => send('applications:changed', applications.list()),
+    next,
+    toFront: (jobId) => jobs.toFront(jobId),
+    applied: (jobId) => jobs.setBatch(jobId, 'documents'),
+    onChange: () => {
+      send('applications:changed', applications.list());
+      sendQueue();
+    },
+  });
+  queue = new QueueService({
+    runs,
+    jobs,
+    applications,
+    apply,
+    before: [() => resumes.startNext(), () => letters.startNext()],
+    writingNoticeRead: async () => {
+      const notice = providerNoticeOf(await models.overview(), settings.get(), [
+        'resume',
+        'cover_letter',
+      ]);
+      return notice.kind !== 'notice' || notice.acknowledged;
+    },
+    settings: () => settings.get(),
+    saveSettings: (patch) => settings.update(patch),
+    setTimer: (ms, run) => {
+      const timer = setTimeout(run, ms);
+      return () => clearTimeout(timer);
+    },
+    onChange: () => sendQueue(),
   });
   worker.onHarnessEvent((event) => runs.hear(event));
   const applyAppearance = async () => {
@@ -353,7 +398,26 @@ async function start(environment: Environment): Promise<void> {
       ),
     );
   };
-  settings.onChange(() => {
+  /**
+   * The settings that pick models and servers, and the notice about them. A change may fix what
+   * stopped the queue.
+   */
+  const modelChoice = (current: Settings) =>
+    JSON.stringify([
+      current.use_openrouter,
+      current.use_local,
+      current.local_server,
+      current.model_resume,
+      current.model_cover_letter,
+      current.model_apply,
+      current.provider_notice,
+    ]);
+  let lastModelChoice = modelChoice(settings.get());
+  settings.onChange((current) => {
+    if (modelChoice(current) !== lastModelChoice) {
+      lastModelChoice = modelChoice(current);
+      queue?.settingsChanged();
+    }
     void applyAppearance();
     send('settings:changed', appearance());
   });
@@ -380,6 +444,7 @@ async function start(environment: Environment): Promise<void> {
     jobs,
     applications,
     apply,
+    queue,
     onDownloadProgress: (progress) => send('models:downloadProgress', progress),
     appearance,
     focusApp: () => {

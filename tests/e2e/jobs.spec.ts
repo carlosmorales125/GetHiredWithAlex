@@ -188,7 +188,7 @@ for (const [name, extra] of [
     await useLocalModel(page);
     await page.evaluate(
       async ([plain, robot]) => {
-        await window.api.jobs.addLinks({ links: [plain!, robot!], again: false });
+        await window.api.jobs.addLinks({ links: [plain!, robot!], again: false, batch: 'read' });
       },
       [`${site.url}/plain`, `${site.url}/robot`],
     );

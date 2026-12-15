@@ -208,6 +208,13 @@
     "news": {
       "sent": "Marked as sent.",
       "notNow": "You can apply later."
+    },
+    "cheaper": {
+      "title": "Fill it for less with another model",
+      "lead": "These OpenRouter models can also fill in forms, for less than the one you chose. Prices are OpenRouter’s current ones; a cheaper model may make more mistakes, and you check every form either way.",
+      "cost": "about {cost} for one application",
+      "use": "Use for filling forms",
+      "used": "Alex now fills forms with {model}."
     }
   },
   "agent": {

@@ -2,8 +2,15 @@ import { describe, expect, it } from 'vitest';
 import { csvCell, toCsv, periodTotals, periodStarts } from '../../src/shared/history';
 
 describe('CSV', () => {
-  it('quotes what needs it and doubles quotes', () => {
-    expect(csvCell('Nurse')).toBe('Nurse');
+  it('keeps a formula hidden after a semicolon or spaces from running', () => {
+    // Spreadsheets in many languages split CSV on semicolons.
+    expect(csvCell('Acme;=HYPERLINK("http://evil")')).toBe('"Acme;=HYPERLINK(""http://evil"")"');
+    expect(csvCell('  =1+1')).toBe(`"'  =1+1"`);
+    expect(csvCell('\u00a0@SUM(A1)')).toBe(`"'\u00a0@SUM(A1)"`);
+  });
+
+  it('quotes every text cell and doubles quotes', () => {
+    expect(csvCell('Nurse')).toBe('"Nurse"');
     expect(csvCell('Smith, Jones & Co')).toBe('"Smith, Jones & Co"');
     expect(csvCell('The "best" clinic')).toBe('"The ""best"" clinic"');
     expect(csvCell('two\nlines')).toBe('"two\nlines"');
@@ -11,9 +18,9 @@ describe('CSV', () => {
 
   it('keeps spreadsheets from running a cell as a formula', () => {
     for (const start of ['=', '+', '-', '@', '\t', '\r']) {
-      expect(csvCell(`${start}HYPERLINK("http://evil")`)).toMatch(/^"?'/);
+      expect(csvCell(`${start}HYPERLINK("http://evil")`)).toMatch(/^"'/);
     }
-    expect(csvCell('=1+1')).toBe("'=1+1");
+    expect(csvCell('=1+1')).toBe(`"'=1+1"`);
     // Numbers Alex writes itself stay numbers.
     expect(csvCell(-0.5)).toBe('-0.5');
   });
@@ -21,10 +28,10 @@ describe('CSV', () => {
   it('joins rows with CRLF, as spreadsheets expect', () => {
     expect(
       toCsv([
-        ['a', 'b'],
+        ['a', 1],
         ['c', 'd'],
       ]),
-    ).toBe('a,b\r\nc,d\r\n');
+    ).toBe('"a",1\r\n"c","d"\r\n');
   });
 });
 

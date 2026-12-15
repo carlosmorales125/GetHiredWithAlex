@@ -1,16 +1,18 @@
 import type { ApplicationCost } from './application';
 
-/** Characters that make a spreadsheet read a cell as a formula. */
-const FORMULA_START = /^[=+\-@\t\r]/;
+/** A cell a spreadsheet would read as a formula, even after spaces. */
+const FORMULA_START = /^\s*[=+\-@\t\r]/;
 
 /**
- * One CSV cell. Text that a spreadsheet would run as a formula starts with an apostrophe, so a
- * posting can't put a formula in the user's spreadsheet. Numbers Alex writes itself stay numbers.
+ * One CSV cell. Every text cell is quoted, so no separator inside it can start a new cell, whether
+ * the spreadsheet splits on commas or semicolons. Text that a spreadsheet would run as a formula
+ * starts with an apostrophe, so a posting can't put a formula in the user's spreadsheet. Numbers
+ * Alex writes itself stay numbers.
  */
 export function csvCell(value: string | number): string {
-  let text = String(value);
-  if (typeof value === 'string' && FORMULA_START.test(text)) text = `'${text}`;
-  return /[",\r\n]/.test(text) ? `"${text.replaceAll('"', '""')}"` : text;
+  if (typeof value === 'number') return String(value);
+  const text = FORMULA_START.test(value) ? `'${value}` : value;
+  return `"${text.replaceAll('"', '""')}"`;
 }
 
 /** Rows joined with CRLF, as spreadsheets expect. */

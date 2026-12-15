@@ -94,6 +94,28 @@ export function estimateCost(
   };
 }
 
+/**
+ * Up to three OpenRouter models that can fill forms for less than the chosen paid one, cheapest
+ * first, with what one application would usually cost. Prices come from the live model list.
+ */
+export function cheaperForApply(
+  models: readonly ModelInfo[],
+  current: ModelRef | null,
+): { model: ModelInfo; cost: number }[] {
+  if (current?.provider !== 'openrouter') return [];
+  const chosen = models.find(({ id }) => id === current.model);
+  const now = chosen && estimateCost(chosen, 'apply');
+  if (!chosen || !now || isFree(chosen)) return [];
+  return models
+    .filter((model) => model.id !== chosen.id && model.tools === true && canDo(model, 'apply'))
+    .flatMap((model) => {
+      const cost = estimateCost(model, 'apply')?.usual;
+      return cost !== undefined && cost < now.usual ? [{ model, cost }] : [];
+    })
+    .sort((one, other) => one.cost - other.cost)
+    .slice(0, 3);
+}
+
 export const sameModel = (a: ModelRef | null, b: ModelRef | null) =>
   a?.provider === b?.provider && a?.model === b?.model;
 

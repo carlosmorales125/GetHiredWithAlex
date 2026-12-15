@@ -143,10 +143,10 @@ test('saves the list as a CSV that spreadsheets read safely', async ({ launch, u
   const bytes = readFileSync(file);
   expect([...bytes.subarray(0, 3)]).toEqual([0xef, 0xbb, 0xbf]);
   const lines = bytes.subarray(3).toString('utf8').split('\r\n');
-  expect(lines[0]).toBe('Job,Company,Status,Started,Sent,Cost (US dollars),Notes');
+  expect(lines[0]).toBe('"Job","Company","Status","Started","Sent","Cost (US dollars)","Notes"');
   expect(lines).toHaveLength(STATES.length + 2);
   // A company name can't become a formula in the user's spreadsheet.
-  expect(lines.find((line) => line.startsWith('School Nurse'))).toContain(
+  expect(lines.find((line) => line.startsWith('"School Nurse"'))).toContain(
     `"'=HYPERLINK(""http://example.com"")"`,
   );
 });

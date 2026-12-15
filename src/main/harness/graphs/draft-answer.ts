@@ -8,6 +8,9 @@ import { textsIn } from '../guards/truth';
 import { prompts } from '../prompts';
 import type { GraphContext } from './context';
 
+/** A note for the user, such as "[Add a time when …]". */
+const NOTE = /\[[^\]\n]{1,300}\]/g;
+
 /** The first try and up to two more. */
 const MAX_ATTEMPTS = 3;
 
@@ -77,7 +80,8 @@ export function buildDraftAnswer({ modelFor, retry }: GraphContext) {
     )
     .addNode('check_answer_truth', (state: State) => {
       const draft = state.draft!;
-      const problems = checkClaims(draft.answer, {
+      // Notes in square brackets are for the user to replace, not claims.
+      const problems = checkClaims(draft.answer.replace(NOTE, ' '), {
         resume: factsOf(state),
         job: [state.question, state.company ?? ''].join('\n'),
         keywords: [],

@@ -8,6 +8,7 @@ import {
   tailoredResumeSchema,
 } from './application';
 import { jobSchema, pageProblemSchema, pageSchema } from './job';
+import { letterStyleSchema, MAX_LETTERS } from './letters';
 import { taskSchema } from './models';
 import { MAX_TEXT_LENGTH, resumeSchema } from './resume';
 
@@ -119,9 +120,46 @@ export const graphContracts = {
       missing: z.array(z.string()),
     }),
   },
+  /** Learns how the user writes cover letters, from letters they wrote before. */
+  analyze_letter_styles: {
+    input: z.strictObject({
+      letters: z
+        .array(z.strictObject({ id: z.string(), text: z.string().min(1).max(MAX_TEXT_LENGTH) }))
+        .min(1)
+        .max(MAX_LETTERS),
+      /** The styles the user has, which new letters may belong to. */
+      styles: z
+        .array(
+          z.strictObject({
+            id: z.string(),
+            style: letterStyleSchema,
+            letterIds: z.array(z.string()),
+          }),
+        )
+        .max(MAX_LETTERS),
+    }),
+    question: z.never(),
+    answer: z.never(),
+    result: z.object({
+      /** Styles that are new (no id) or that new letters joined. */
+      groups: z.array(
+        z.object({
+          styleId: z.string().nullable(),
+          style: letterStyleSchema,
+          letterIds: z.array(z.string()),
+        }),
+      ),
+    }),
+  },
 };
 export type GraphName = keyof typeof graphContracts;
-export const graphNameSchema = z.enum(['application', 'hello', 'probe', 'import_resume']);
+export const graphNameSchema = z.enum([
+  'application',
+  'hello',
+  'probe',
+  'import_resume',
+  'analyze_letter_styles',
+]);
 
 export const runIdSchema = z.uuid();
 

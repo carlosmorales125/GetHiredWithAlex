@@ -23,6 +23,11 @@ const LETTER_WORDS = [
 ];
 const NOT_NAMES_IN_LETTERS = new Set([...NOT_NAMES, ...LETTER_WORDS]);
 
+const NAME_LINE = /^\s*(?:\p{Lu}[\p{L}\p{M}'’.-]*\s*){1,4}$/u;
+const isNameLine = (line: string) =>
+  NAME_LINE.test(line) &&
+  !NOT_NAMES_IN_LETTERS.has(line.trim().split(/\s+/)[0]!.toLowerCase().replace(/[.]$/, ''));
+
 /**
  * A past cover letter, ready to show a model how the user writes: without contact details, and
  * with every name taken out, of people, employers and places alike (rule 4l). What is left tells
@@ -30,7 +35,12 @@ const NOT_NAMES_IN_LETTERS = new Set([...NOT_NAMES, ...LETTER_WORDS]);
  */
 export function redactSample(text: string, language: string): string {
   const { value: hidden } = hideContacts(text);
-  const plain = hidden.replace(/\{\{\s*\w+\s*\}\}/g, '[contact]');
+  const plain = hidden
+    .replace(/\{\{\s*\w+\s*\}\}/g, '[contact]')
+    .split('\n')
+    // A line of a few capital words and nothing else is a name, such as the signature.
+    .map((line) => (isNameLine(line) ? line.replace(/\S.*\S|\S/u, '[name]') : line))
+    .join('\n');
   const runs = nameRuns(plain, language, { sentenceStarts: true, notNames: NOT_NAMES_IN_LETTERS });
   let redacted = '';
   let last = 0;

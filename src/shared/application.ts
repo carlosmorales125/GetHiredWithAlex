@@ -170,6 +170,12 @@ export const applicationInputSchema = z.strictObject({
   resumes: z.array(resumeForRunSchema).min(1).max(MAX_RESUMES_PER_APPLICATION),
   /** The language to write in, such as "en" or "pt-BR". */
   language: z.string().min(2).max(20),
+  /** Documents written before, to change: the run starts at the review. */
+  resumeId: resumeIdSchema.optional(),
+  tailored: tailoredResumeSchema.optional(),
+  letter: letterSchema.optional(),
+  /** Goes on counting the reviews of earlier runs. */
+  round: z.number().int().min(0).optional(),
 });
 export type ApplicationInput = z.infer<typeof applicationInputSchema>;
 

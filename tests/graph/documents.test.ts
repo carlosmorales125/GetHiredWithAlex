@@ -263,6 +263,29 @@ describe('starting over', () => {
   });
 });
 
+describe('changing approved documents', () => {
+  it('starts at the review with the saved versions, and asks no model', async () => {
+    const { runner, requests, answer } = setup([]);
+    const saved = { ...nurseResume.resume, summary: 'Saved summary.' };
+    await runner.start({
+      runId,
+      graph: 'application',
+      input: {
+        job: nurseJob,
+        resumes: [nurseResume],
+        language: 'en',
+        resumeId: nurseResume.id,
+        tailored: saved,
+        letter: letter(),
+      },
+    });
+    expect(requests).toEqual([]);
+    expect(review()).toMatchObject({ resumeId: nurseResume.id, resume: saved, letter: letter() });
+    await answer({ action: 'approve', resume: saved, letter: letter() });
+    expect(result()).toMatchObject({ tailored: saved, resumeId: nurseResume.id });
+  });
+});
+
 describe('after a crash', () => {
   it('goes on from the letter without tailoring the resume again', async () => {
     const first = setup([fits, tailoring(), new HarnessError('offline')]);

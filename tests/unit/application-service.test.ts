@@ -318,6 +318,48 @@ describe('files', () => {
     expect(service.folderOf(id)).toBe('/docs/a');
   });
 
+  it('can be changed: Alex starts again at the review, with the saved versions', async () => {
+    const id = prepare();
+    await waitForStart(1);
+    const tailored = { ...NURSE.resume, summary: 'Mine.' };
+    says({
+      type: 'harness:interrupt',
+      payload: {
+        runId: id,
+        question: {
+          kind: 'review_documents',
+          round: 2,
+          resumeId: NURSE.id,
+          language: 'en',
+          resume: NURSE.resume,
+          letter,
+          changes: [],
+          gaps: [],
+          resumeProblems: [],
+          letterProblems: [],
+        },
+      },
+    });
+    finish(id, { fits: [fit(NURSE.id)], resumeId: NURSE.id, tailored, letter });
+    await vi.waitFor(() => expect(service.get(id)?.files).toHaveLength(2));
+
+    expect(service.edit(id)).toBe(true);
+    await waitForStart(2);
+    expect(started().at(-1)).toMatchObject({
+      runId: id,
+      input: { resumeId: NURSE.id, tailored, letter, round: 3, language: 'en' },
+    });
+    expect(service.get(id)).toMatchObject({ status: 'working' });
+    // The files stay until the user approves again.
+    expect(service.get(id)?.files).toHaveLength(2);
+  });
+
+  it("can't be changed before they were approved", async () => {
+    const id = prepare();
+    await waitForStart(1);
+    expect(service.edit(id)).toBe(false);
+  });
+
   it('can be written again after a failure', async () => {
     exportFails = true;
     const id = prepare();

@@ -55,6 +55,22 @@ const State = new StateSchema({
  *      └──────────── rewrite the resume ─────┴────────── rewrite the letter ─────────┤
  *                                                                approved ─► END ◄─┘
  */
+/** Reads the job first, unless it is known; documents written before go straight to the review. */
+const startFrom = ({
+  job,
+  resumeId,
+  tailored,
+  letter,
+}: {
+  job: unknown;
+  resumeId: string | null;
+  tailored: unknown;
+  letter: unknown;
+}) => {
+  if (!job) return 'ingest_job';
+  return resumeId && tailored && letter ? 'review_documents' : 'assess_fit';
+};
+
 export function buildApplication(context: GraphContext) {
   const { modelFor, readPage, retry } = context;
   return new StateGraph(State)
@@ -88,10 +104,6 @@ export function buildApplication(context: GraphContext) {
     .addNode('judge_fit', judge)
     .addNode('fit_check', fitCheck)
     .addNode('select_resumes', selectResumes)
-    .addConditionalEdges(START, ({ job }) => (job ? 'assess_fit' : 'ingest_job'), [
-      'assess_fit',
-      'ingest_job',
-    ])
     .addConditionalEdges(
       'assess_fit',
       (state) => (allAssessed(state) ? 'judge_fit' : 'assess_fit'),
@@ -112,6 +124,7 @@ export function buildApplication(context: GraphContext) {
     .addNode('write_cover_letter', writeCoverLetter(context), { retryPolicy: retry })
     .addNode('check_letter_truth', checkLetterTruth)
     .addNode('review_documents', reviewDocuments)
+    .addConditionalEdges(START, startFrom, ['assess_fit', 'ingest_job', 'review_documents'])
     .addEdge('select_resumes', 'tailor_resume')
     .addEdge('tailor_resume', 'check_resume_truth')
     .addConditionalEdges('check_resume_truth', afterResumeCheck, [

@@ -78,6 +78,7 @@ export function Files({ application }: { application: ApplicationSummary }) {
     mutationFn: () => window.api.applications.exportFiles(application.id),
   });
   const show = useMutation({ mutationFn: () => window.api.applications.showFiles(application.id) });
+  const edit = useMutation({ mutationFn: () => window.api.applications.edit(application.id) });
   const { files, exportFailed } = application;
   return (
     <section aria-labelledby={heading} className="mt-8 border-t border-border pt-6">
@@ -106,6 +107,12 @@ export function Files({ application }: { application: ApplicationSummary }) {
           </Button>
         </>
       )}
+      <div className="mt-6">
+        <Button variant="outline" disabled={edit.isPending} onClick={() => edit.mutate()}>
+          {t('files.edit')}
+        </Button>
+        <p className="mt-2 text-muted-foreground">{t('files.editHint')}</p>
+      </div>
     </section>
   );
 }

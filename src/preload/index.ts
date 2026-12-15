@@ -86,6 +86,7 @@ const api = {
     saveCopy: (input: IpcInput<'applications:saveCopy'>) => invoke('applications:saveCopy', input),
     showFiles: (id: string) => invoke('applications:showFiles', id),
     exportFiles: (id: string) => invoke('applications:exportFiles', id),
+    edit: (id: string) => invoke('applications:edit', id),
     saveDocuments: (input: IpcInput<'applications:saveDocuments'>) =>
       invoke('applications:saveDocuments', input),
     onChanged: subscribe('applications:changed'),

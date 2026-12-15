@@ -43,6 +43,9 @@ function serve(endpoint: Endpoint): void {
           signal.removeEventListener('abort', stop);
         }
       },
+      openJob: async (url) => {
+        await main.call('external:open', { url });
+      },
       emit: ({ type, payload }) => main.emit(type, payload),
     });
   // Calls wait for the harness rather than fail.

@@ -27,6 +27,7 @@ import {
   prepareResultSchema,
   tailoredResumeSchema,
 } from './application';
+import { applyAnswerSchema } from './apply';
 import { runIdSchema, runViewSchema } from './harness';
 import { LANGUAGE_CODES, PSEUDO_RTL } from './languages';
 import { LOCAL_SERVER_KINDS } from './local-server';
@@ -241,6 +242,15 @@ export const ipcContract = {
   'jobs:openPage': { input: jobIdSchema, output: z.void() },
   'jobs:remove': { input: jobIdSchema, output: z.void() },
   'applications:list': { input: z.void(), output: z.array(applicationSummarySchema) },
+  /** Starts applying, once the documents are ready. False otherwise, or while Alex is busy. */
+  'apply:start': { input: applicationIdSchema, output: z.boolean() },
+  'apply:answer': {
+    input: z.strictObject({ id: applicationIdSchema, answer: applyAnswerSchema }),
+    output: z.boolean(),
+  },
+  'apply:stop': { input: applicationIdSchema, output: z.void() },
+  /** Opens the job's page in the user's browser again. False when it has none. */
+  'apply:openJob': { input: applicationIdSchema, output: z.boolean() },
   /** Starts an application for a job, or gives the one it has. */
   'applications:prepare': { input: jobIdSchema, output: prepareResultSchema },
   /** False when the answer can't be used, such as looking again without any resume. */

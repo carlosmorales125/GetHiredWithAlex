@@ -237,6 +237,10 @@ export const APPLICATION_STATUSES = [
   'not_a_match',
   /** The documents are written and approved. */
   'documents_ready',
+  /** Its apply run is going, waiting for an answer, or stopped. */
+  'applying',
+  /** The user said they sent it. */
+  'submitted',
 ] as const;
 export type ApplicationStatus = (typeof APPLICATION_STATUSES)[number];
 

@@ -7,6 +7,7 @@ import type { LocalModels } from '../services/local-models';
 import type { ModelService } from '../services/model-service';
 import type { OpenRouterService } from '../services/openrouter-service';
 import type { ApplicationService } from '../services/application-service';
+import type { ApplyService } from '../services/apply-service';
 import type { JobService } from '../services/job-service';
 import type { LetterService } from '../services/letter-service';
 import type { ResumeService } from '../services/resume-service';
@@ -40,6 +41,7 @@ export function registerHandlers(
     answers: AnswerBankService;
     jobs: JobService;
     applications: ApplicationService;
+    apply: ApplyService;
     onDownloadProgress: (progress: { model: string; fraction: number | null }) => void;
     appearance: () => Appearance;
     focusApp: () => void;
@@ -144,6 +146,10 @@ export function registerHandlers(
     await jobs.remove(id);
   });
   handle('applications:list', () => applications.list());
+  handle('apply:start', (id) => services.apply.start(id));
+  handle('apply:answer', ({ id, answer }) => services.apply.answer(id, answer));
+  handle('apply:stop', (id) => services.apply.stop(id));
+  handle('apply:openJob', (id) => services.apply.openJob(id));
   handle('applications:prepare', (jobId) => applications.prepare(jobId));
   handle('applications:answer', ({ id, answer }) => applications.answer(id, answer));
   handle('applications:remove', (id) => applications.remove(id));

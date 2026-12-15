@@ -10,6 +10,8 @@ export interface GraphContext {
   modelFor: (task: Task, structured?: ModelTarget['structured']) => Model;
   /** Opens a job posting. */
   readPage: (url: string, signal: AbortSignal) => Promise<PageResult>;
+  /** Opens a job in the user's own browser. Main checks the address first. */
+  openJob?: (url: string) => Promise<void>;
   /** For nodes that call a model. */
   retry: RetryPolicy;
 }

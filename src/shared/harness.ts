@@ -9,6 +9,12 @@ import {
   runAnswerSchema,
   tailoredResumeSchema,
 } from './application';
+import {
+  applyAnswerSchema,
+  applyInputSchema,
+  applyQuestionSchema,
+  applyResultSchema,
+} from './apply';
 import { jobSchema, pageProblemSchema, pageSchema } from './job';
 import { letterStyleSchema, MAX_LETTERS } from './letters';
 import { taskSchema } from './models';
@@ -125,6 +131,13 @@ export const graphContracts = {
       missing: z.array(z.string()),
     }),
   },
+  /** Applying for a job whose documents are ready, by hand or with the browser agent. */
+  apply: {
+    input: applyInputSchema,
+    question: applyQuestionSchema,
+    answer: applyAnswerSchema,
+    result: applyResultSchema,
+  },
   /** Writes the user's answer to an open question, from their resume and Your details. */
   draft_answer: {
     input: z.strictObject({
@@ -186,6 +199,7 @@ export const graphNameSchema = z.enum([
   'import_resume',
   'analyze_letter_styles',
   'draft_answer',
+  'apply',
 ]);
 
 export const runIdSchema = z.uuid();

@@ -91,6 +91,12 @@ const api = {
       invoke('applications:saveDocuments', input),
     onChanged: subscribe('applications:changed'),
   },
+  apply: {
+    start: (id: string) => invoke('apply:start', id),
+    answer: (input: IpcInput<'apply:answer'>) => invoke('apply:answer', input),
+    stop: (id: string) => invoke('apply:stop', id),
+    openJob: (id: string) => invoke('apply:openJob', id),
+  },
   jobs: {
     list: () => invoke('jobs:list'),
     get: (id: string) => invoke('jobs:get', id),

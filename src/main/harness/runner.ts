@@ -7,6 +7,7 @@ import type { GraphContext } from './graphs/context';
 import { buildApplication } from './graphs/application';
 import { buildHello } from './graphs/hello';
 import { buildImportResume } from './graphs/import-resume';
+import { buildApply } from './graphs/apply';
 import { buildDraftAnswer } from './graphs/draft-answer';
 import { buildLetterStyles } from './graphs/letter-styles';
 import { buildProbe } from './graphs/probe';
@@ -20,6 +21,7 @@ interface Options {
   checkpoints: Checkpoints;
   modelFor: GraphContext['modelFor'];
   readPage: GraphContext['readPage'];
+  openJob?: GraphContext['openJob'];
   emit: (event: HarnessEvent) => void;
   retryDelayMs?: number;
 }
@@ -147,6 +149,7 @@ export class Runner {
     const context: GraphContext = {
       modelFor: this.options.modelFor,
       readPage: this.options.readPage,
+      ...(this.options.openJob ? { openJob: this.options.openJob } : {}),
       retry: {
         maxAttempts: 3,
         initialInterval: this.options.retryDelayMs ?? 4_000,
@@ -168,6 +171,8 @@ export class Runner {
         return buildLetterStyles(context).compile({ checkpointer });
       case 'draft_answer':
         return buildDraftAnswer(context).compile({ checkpointer });
+      case 'apply':
+        return buildApply(context).compile({ checkpointer });
     }
   }
 }

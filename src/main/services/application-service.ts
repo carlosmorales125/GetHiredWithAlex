@@ -90,7 +90,7 @@ function toSummary(row: Row): ApplicationSummary {
     resumeId: row.resumeId,
     fits: fitsOf(row),
     language: row.language,
-    runId: status === 'working' ? row.id : null,
+    runId: status === 'working' || status === 'applying' ? row.id : null,
     answered: row.answerJson !== null,
     files:
       files && 'files' in files

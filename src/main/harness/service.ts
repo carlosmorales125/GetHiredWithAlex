@@ -15,6 +15,7 @@ export function createHarness(options: {
   secrets: () => Secrets | null;
   fetch: Fetch;
   readPage: GraphContext['readPage'];
+  openJob?: GraphContext['openJob'];
   emit: (event: HarnessEvent) => void;
 }): { handlers: Handlers<typeof harnessMethods>; close: () => void } {
   let current: { runId: string; targets: Targets } | null = null;
@@ -23,6 +24,7 @@ export function createHarness(options: {
     checkpoints,
     emit: options.emit,
     readPage: options.readPage,
+    ...(options.openJob ? { openJob: options.openJob } : {}),
     modelFor: (task, structured) => {
       const target = current?.targets[task];
       if (!current || !target) throw new HarnessError('no_model');

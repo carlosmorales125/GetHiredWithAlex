@@ -17,7 +17,10 @@
     "stopped": "Alex stopped before this was finished.",
     "not_a_match": "You decided this job isn't a match.",
     "documents_ready": "Your resume and cover letter are ready.",
-    "answered": "Your answer is saved. Alex goes on when it's free."
+    "answered": "Your answer is saved. Alex goes on when it's free.",
+    "applying": "Alex is getting the application ready.",
+    "applying_yourself": "Apply in your browser, then tell Alex when you've sent it.",
+    "submitted": "You sent this application."
   },
   "step": {
     "start": "Getting started.",

@@ -101,6 +101,8 @@ export const applications = sqliteTable('applications', {
   answerJson: text('answer_json'),
   /** The files written from the approved documents, or that writing them failed. */
   filesJson: text('files_json'),
+  /** When the user said they sent it. */
+  submittedAt: integer('submitted_at'),
   createdAt: integer('created_at').notNull(),
   updatedAt: integer('updated_at').notNull(),
 });

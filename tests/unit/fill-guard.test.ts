@@ -1,0 +1,197 @@
+import { describe, expect, it } from 'vitest';
+import type { SavedAnswer } from '@shared/personal';
+import { checkFill, type Fill } from '../../src/main/harness/guards/fill';
+import { fullProfile, item } from '../fixtures/forms/common-fields';
+
+const now = new Date('2026-12-15T12:00:00Z');
+const why: SavedAnswer = {
+  id: '9e0f0f0e-0000-4000-8000-000000000001',
+  question: 'Why do you want to work at Stripe?',
+  answer: 'Payments that just work matter to every small business.',
+  source: 'user',
+  company: 'Stripe',
+  timesUsed: 0,
+  updatedAt: 0,
+};
+const context = { items: fullProfile, answers: [why], now };
+const person = fullProfile[0]!;
+const email = fullProfile[1]!;
+const eeo = fullProfile.find(({ kind }) => kind === 'eeo')!;
+const gender = {
+  label: 'Gender',
+  type: 'select' as const,
+  options: ['Female', 'Male', 'Decline to self-identify'],
+};
+const check = (fill: Fill) => checkFill(fill, context);
+
+describe('the fill guard', () => {
+  it('lets through values that come from where they say', () => {
+    expect(
+      check({
+        field: { label: 'Email', type: 'email' },
+        value: 'maya.okafor@example.com',
+        source: { kind: 'personal', itemIds: [email.id] },
+      }),
+    ).toEqual({ ok: true });
+    expect(
+      check({
+        field: { label: 'Why do you want to work at Stripe?', type: 'textarea' },
+        value: why.answer,
+        source: { kind: 'answer_bank', answerId: why.id },
+      }),
+    ).toEqual({ ok: true });
+    expect(
+      check({
+        field: { label: 'How many years of experience do you have?', type: 'number' },
+        value: '9',
+        source: {
+          kind: 'calculation',
+          rule: 'years_from_jobs',
+          itemIds: [fullProfile[6]!.id, fullProfile[7]!.id],
+        },
+      }),
+    ).toEqual({ ok: true });
+    expect(
+      check({
+        field: { label: 'Tell us about yourself', type: 'textarea' },
+        value: 'I build things that last.',
+        source: { kind: 'draft', reviewed: true },
+      }),
+    ).toEqual({ ok: true });
+    expect(
+      check({
+        field: gender,
+        value: 'Decline to self-identify',
+        source: { kind: 'personal', itemIds: [eeo.id] },
+      }),
+    ).toEqual({ ok: true });
+  });
+
+  it('blocks a value without a source', () => {
+    expect(
+      check({
+        field: { label: 'City', type: 'text' },
+        value: 'Roswell',
+        source: undefined as never,
+      }),
+    ).toEqual({ ok: false, reason: 'no_source' });
+    expect(
+      check({
+        field: { label: 'City', type: 'text' },
+        value: 'Roswell',
+        source: { kind: 'guess' } as never,
+      }),
+    ).toEqual({ ok: false, reason: 'no_source' });
+  });
+
+  it('blocks a value its source does not hold', () => {
+    expect(
+      check({
+        field: { label: 'Email', type: 'email' },
+        value: 'someone.else@example.com',
+        source: { kind: 'personal', itemIds: [email.id] },
+      }),
+    ).toEqual({ ok: false, reason: 'not_in_source' });
+    expect(
+      check({
+        field: { label: 'First name', type: 'text' },
+        value: 'Maya',
+        source: { kind: 'personal', itemIds: ['00000000-0000-4000-8000-000000000000'] },
+      }),
+    ).toEqual({ ok: false, reason: 'not_in_source' });
+    expect(
+      check({
+        field: { label: 'Why us?', type: 'textarea' },
+        value: 'Something else.',
+        source: { kind: 'answer_bank', answerId: why.id },
+      }),
+    ).toEqual({ ok: false, reason: 'not_in_source' });
+    expect(
+      check({
+        field: { label: 'How many years of experience do you have?', type: 'number' },
+        value: '12',
+        source: { kind: 'calculation', rule: 'years_from_jobs', itemIds: [fullProfile[6]!.id] },
+      }),
+    ).toEqual({ ok: false, reason: 'not_in_source' });
+  });
+
+  it('blocks written text in fields for facts, and drafts nobody reviewed', () => {
+    for (const field of [
+      { label: 'First name', type: 'text' as const },
+      { label: 'Start date', type: 'date' as const },
+      { label: 'Years of experience', type: 'number' as const },
+      { label: 'Are you willing to relocate?', type: 'radio' as const, options: ['Yes', 'No'] },
+      { label: 'Degree', type: 'select' as const, options: ["Bachelor's"] },
+    ]) {
+      expect(
+        check({ field, value: "Bachelor's", source: { kind: 'draft', reviewed: true } }),
+        field.label,
+      ).toEqual({ ok: false, reason: 'written_in_fact_field' });
+    }
+    expect(
+      check({
+        field: { label: 'Tell us about yourself', type: 'textarea' },
+        value: 'I build things.',
+        source: { kind: 'draft', reviewed: false },
+      }),
+    ).toEqual({ ok: false, reason: 'not_reviewed' });
+  });
+
+  it('blocks a demographic answer the user did not choose', () => {
+    expect(
+      check({ field: gender, value: 'Female', source: { kind: 'personal', itemIds: [eeo.id] } }),
+    ).toEqual({ ok: false, reason: 'eeo_not_chosen' });
+    const chose = item('eeo', { gender: 'female' });
+    expect(
+      checkFill(
+        { field: gender, value: 'Female', source: { kind: 'personal', itemIds: [chose.id] } },
+        { ...context, items: [chose] },
+      ),
+    ).toEqual({ ok: true });
+    expect(
+      check({ field: gender, value: 'Female', source: { kind: 'draft', reviewed: true } }),
+    ).toEqual({ ok: false, reason: 'eeo_not_chosen' });
+    // What the user picks themselves when Alex asks is their choice.
+    expect(check({ field: gender, value: 'Female', source: { kind: 'user' } })).toEqual({
+      ok: true,
+    });
+  });
+
+  it("keeps even the user's own demographic answer to the options", () => {
+    expect(check({ field: gender, value: 'Other', source: { kind: 'user' } })).toEqual({
+      ok: false,
+      reason: 'not_an_option',
+    });
+  });
+
+  it('blocks government IDs, dates of birth and anything not among the options', () => {
+    expect(
+      check({
+        field: { label: 'Social Security Number', type: 'text' },
+        value: '123-45-6789',
+        source: { kind: 'user' },
+      }),
+    ).toEqual({ ok: false, reason: 'never_kept' });
+    expect(
+      check({
+        field: { label: 'Date of birth', type: 'date' },
+        value: '1990-04-02',
+        source: { kind: 'user' },
+      }),
+    ).toEqual({ ok: false, reason: 'never_kept' });
+    expect(
+      check({
+        field: { label: 'Country', type: 'select', options: ['Canada', 'United States'] },
+        value: 'Mexico',
+        source: { kind: 'user' },
+      }),
+    ).toEqual({ ok: false, reason: 'not_an_option' });
+    expect(
+      check({
+        field: { label: 'First name', type: 'text' },
+        value: 'Maya',
+        source: { kind: 'personal', itemIds: [person.id] },
+      }),
+    ).toEqual({ ok: true });
+  });
+});

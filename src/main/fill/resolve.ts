@@ -269,7 +269,11 @@ const EEO_WORDING: Record<string, [code: string, phrases: string[]][]> = {
 };
 
 /** The user's demographic choice among the options, or null. Never anything else. */
-function eeoOption(field: string, wanted: string, options: readonly string[]): string | null {
+export function eeoOption(
+  field: string,
+  wanted: string,
+  options: readonly string[],
+): string | null {
   const codeOf = (option: string) => {
     const text = normalizeLabel(option);
     if (DECLINE.some((phrase) => holds(text, normalizeLabel(phrase)))) return 'decline';
@@ -297,7 +301,7 @@ function yesNoOption(wanted: YesNo, options: readonly string[], language: Langua
 }
 
 /** The option that is the value, or holds it, when exactly one does. */
-function matchingOption(value: string, options: readonly string[]): string | null {
+export function matchingOption(value: string, options: readonly string[]): string | null {
   const wanted = normalizeLabel(value);
   const same = options.filter((option) => normalizeLabel(option) === wanted);
   if (same.length === 1) return same[0]!;

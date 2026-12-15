@@ -1,0 +1,131 @@
+import type { LanguageCode } from '@shared/languages';
+import type { PersonalData, PersonalItem, SavedAnswer } from '@shared/personal';
+import { labelKey } from '../../fill/field-labels';
+import {
+  eeoOption,
+  matchingOption,
+  resolveField,
+  type FillSource,
+  type FormField,
+} from '../../fill/resolve';
+import { yearsFromJobs, YEARS_RULE } from '../../personal/years';
+import { isNeverKept } from './private-details';
+
+/** A value about to go into a form field, with where it came from. */
+export interface Fill {
+  field: FormField;
+  value: string;
+  source:
+    | FillSource
+    /** Typed or picked by the user when Alex asked. */
+    | { kind: 'user' }
+    /** Written by a model for an open question. Only after the user reviewed it. */
+    | { kind: 'draft'; reviewed: boolean };
+}
+
+export interface FillContext {
+  items: readonly PersonalItem[];
+  answers: readonly SavedAnswer[];
+  language?: LanguageCode;
+  now?: Date;
+}
+
+export type FillCheck =
+  | { ok: true }
+  | {
+      ok: false;
+      reason:
+        | 'never_kept'
+        | 'no_source'
+        | 'not_an_option'
+        | 'eeo_not_chosen'
+        | 'written_in_fact_field'
+        | 'not_reviewed'
+        | 'not_in_source';
+    };
+
+const SOURCES = new Set(['personal', 'answer_bank', 'calculation', 'user', 'draft']);
+const EEO = new Set(['gender', 'ethnicity', 'disability', 'veteran']);
+const CHOICES = new Set<FormField['type']>(['select', 'radio']);
+const same = (a: string, b: string) => a.trim() === b.trim();
+const block = (reason: Extract<FillCheck, { ok: false }>['reason']): FillCheck => ({
+  ok: false,
+  reason,
+});
+
+/** Every text and number in an item, for values typed straight from it. */
+const valuesOf = (item: PersonalItem) =>
+  Object.values(item.data as Record<string, unknown>).flatMap((value) =>
+    typeof value === 'string' || typeof value === 'number' ? [String(value)] : [],
+  );
+
+/**
+ * Plain code, before anything goes into a form: the value has a real source that holds it, is
+ * one of the field's options, is no demographic answer the user didn't choose, no written text
+ * in a field for facts, and nothing Alex never keeps.
+ */
+export function checkFill(fill: Fill, context: FillContext): FillCheck {
+  const { field, value, source } = fill;
+  const language = context.language ?? 'en';
+  if (isNeverKept(field.label, value)) return block('never_kept');
+  if (!source || typeof source !== 'object' || !SOURCES.has(source.kind)) return block('no_source');
+  const notAnOption = CHOICES.has(field.type) && !(field.options ?? []).includes(value);
+
+  const key = labelKey(field.label, language);
+  if (key && EEO.has(key)) {
+    if (source.kind === 'user') return notAnOption ? block('not_an_option') : { ok: true };
+    if (source.kind !== 'personal' || !CHOICES.has(field.type)) return block('eeo_not_chosen');
+    const eeo = context.items.find((item) => item.kind === 'eeo');
+    const chosen = eeo ? (eeo.data as PersonalData<'eeo'>)[key as 'gender'] : 'decline';
+    const expected = eeoOption(key, chosen, field.options ?? []);
+    return expected === value ? { ok: true } : block('eeo_not_chosen');
+  }
+  if (source.kind === 'draft' && field.type !== 'textarea') return block('written_in_fact_field');
+  if (notAnOption) return block('not_an_option');
+
+  switch (source.kind) {
+    case 'user':
+      return { ok: true };
+    case 'draft':
+      return source.reviewed ? { ok: true } : block('not_reviewed');
+    case 'answer_bank': {
+      const saved = context.answers.find(({ id }) => id === source.answerId);
+      if (!saved) return block('not_in_source');
+      const fits = CHOICES.has(field.type)
+        ? matchingOption(saved.answer, field.options ?? []) === value
+        : same(saved.answer, value);
+      return fits ? { ok: true } : block('not_in_source');
+    }
+    case 'calculation': {
+      const jobs = source.itemIds.map((id) => context.items.find((item) => item.id === id));
+      if (source.rule !== YEARS_RULE || jobs.length === 0) return block('not_in_source');
+      if (jobs.some((job) => job?.kind !== 'job')) return block('not_in_source');
+      const counted = yearsFromJobs(
+        jobs.map((job) => job!.data as PersonalData<'job'>),
+        null,
+        context.now ?? new Date(),
+      );
+      return same(String(counted), value) ? { ok: true } : block('not_in_source');
+    }
+    case 'personal': {
+      const cited = source.itemIds.map((id) => context.items.find((item) => item.id === id));
+      if (cited.length === 0 || cited.some((item) => !item)) return block('not_in_source');
+      const items = cited as PersonalItem[];
+      // The value as Alex would find it from these items alone, or copied straight from one.
+      const again = resolveField(field, {
+        items,
+        bank: () => null,
+        language,
+        ...(context.now ? { now: context.now } : {}),
+      });
+      if (again.kind === 'fill' && same(again.value, value)) return { ok: true };
+      if (
+        !CHOICES.has(field.type) &&
+        items.some((item) => valuesOf(item).some((one) => same(one, value)))
+      ) {
+        return { ok: true };
+      }
+      return block('not_in_source');
+    }
+  }
+}

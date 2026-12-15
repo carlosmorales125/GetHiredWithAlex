@@ -34,3 +34,28 @@ export const applyResultSchema = z.object({
   mode: z.enum(['agent', 'myself']),
   outcome: z.enum(APPLY_OUTCOMES),
 });
+
+/** An element of the page, as Playwright MCP's snapshot names it: never a selector. */
+export const elementRefSchema = z.string().regex(/^(?:f\d+)?e\d+$/);
+
+/**
+ * One thing the browser agent does on the page. Alex's own code turns it into browser calls, after
+ * the guard checked it: the model never names a tool, a file or a selector.
+ */
+export const agentActionSchema = z.discriminatedUnion('kind', [
+  /** Text into a text field. */
+  z.strictObject({ kind: z.literal('fill'), ref: elementRefSchema, value: z.string().max(10_000) }),
+  /** A choice of a list or of radio buttons, or `checked` / `unchecked` for a check box. */
+  z.strictObject({ kind: z.literal('choose'), ref: elementRefSchema, option: z.string().max(500) }),
+  /** One of the application's own exported files. */
+  z.strictObject({
+    kind: z.literal('upload'),
+    ref: elementRefSchema,
+    file: z.enum(['resume', 'cover_letter']),
+  }),
+  /** A button or link. */
+  z.strictObject({ kind: z.literal('click'), ref: elementRefSchema }),
+  z.strictObject({ kind: z.literal('navigate'), url: z.url() }),
+  z.strictObject({ kind: z.literal('wait'), seconds: z.number().min(0).max(60) }),
+]);
+export type AgentAction = z.infer<typeof agentActionSchema>;

@@ -1,0 +1,251 @@
+import type { AgentAction } from '@shared/apply';
+import type { PageButton, PageField } from '../../mcp/snapshot';
+import { clickKind } from './submit';
+
+/** A call to Playwright MCP, with arguments written by Alex's code. */
+export interface McpCall {
+  tool: string;
+  args: Record<string, unknown>;
+}
+
+export interface BrowseContext {
+  /** The job's page: its site is allowed. */
+  jobUrl: string;
+  fields: readonly PageField[];
+  buttons: readonly PageButton[];
+  /** Whether Alex filled any field on this page. */
+  filledOnPage: boolean;
+  /** The application's exported files. Nothing else is ever uploaded. */
+  files: { resume: string | null; cover_letter: string | null };
+  /** Keys Alex holds: never typed into a page. */
+  secrets: readonly string[];
+}
+
+export type BrowseCheck =
+  | { ok: true; calls: McpCall[] }
+  | {
+      ok: false;
+      reason:
+        | 'no_element'
+        | 'wrong_field'
+        | 'not_an_option'
+        | 'password'
+        | 'secret'
+        | 'no_file'
+        | 'submit'
+        | 'unknown_button'
+        | 'domain';
+    };
+
+/** Sites where applications are filled in, besides the job's own site. */
+const APPLICATION_SITES = [
+  'myworkdayjobs.com',
+  'myworkday.com',
+  'workday.com',
+  'greenhouse.io',
+  'lever.co',
+  'ashbyhq.com',
+  'icims.com',
+  'smartrecruiters.com',
+  'taleo.net',
+  'jobvite.com',
+  'bamboohr.com',
+  'workable.com',
+];
+/** Sign-in pages job sites send people to. Signing in is left to the user. */
+const SIGN_IN_HOSTS = new Set([
+  'accounts.google.com',
+  'login.microsoftonline.com',
+  'login.live.com',
+  'appleid.apple.com',
+]);
+/** Second-level names that countries share, such as co.uk. */
+const SHARED_SECOND_LEVEL = new Set([
+  'co',
+  'com',
+  'ac',
+  'gov',
+  'org',
+  'net',
+  'edu',
+  'ne',
+  'or',
+  'go',
+]);
+
+/** The name a site is registered under: acme.example for jobs.acme.example. */
+function siteOf(host: string): string {
+  const labels = host.split('.');
+  const shared =
+    labels.length >= 3 && labels.at(-1)!.length === 2 && SHARED_SECOND_LEVEL.has(labels.at(-2)!);
+  return labels.slice(shared ? -3 : -2).join('.');
+}
+
+const within = (host: string, site: string) => host === site || host.endsWith(`.${site}`);
+
+const hostOf = (url: string) => {
+  try {
+    const parsed = new URL(url);
+    return parsed.protocol === 'https:' || parsed.protocol === 'http:'
+      ? parsed.hostname.toLowerCase()
+      : null;
+  } catch {
+    return null;
+  }
+};
+
+/** Whether the agent may go to an address: the job's site, application sites and sign-in pages. */
+export function isAllowedAddress(url: string, jobUrl: string): boolean {
+  const host = hostOf(url);
+  const job = hostOf(jobUrl);
+  if (!host) return false;
+  if (job && within(host, siteOf(job))) return true;
+  return SIGN_IN_HOSTS.has(host) || APPLICATION_SITES.some((site) => within(host, site));
+}
+
+/** Keys of OpenRouter, wherever they come from. */
+const KEY_PATTERN = /sk-or-[\w-]{16,}/i;
+
+const refused = (reason: Extract<BrowseCheck, { ok: false }>['reason']): BrowseCheck => ({
+  ok: false,
+  reason,
+});
+
+/**
+ * Checks one action of the agent against the page and the rules, and gives the browser calls that
+ * do it. Rule 4: nothing here can send the application.
+ */
+export function checkAction(action: AgentAction, context: BrowseContext): BrowseCheck {
+  const field = 'ref' in action ? context.fields.find(({ ref }) => ref === action.ref) : undefined;
+  switch (action.kind) {
+    case 'fill': {
+      if (!field) return refused('no_element');
+      if (field.kind === 'password') return refused('password');
+      if (field.kind !== 'value' || ['select', 'radio', 'checkbox'].includes(field.type)) {
+        return refused('wrong_field');
+      }
+      const text =
+        field.type === 'textarea' ? action.value : action.value.replace(/\s*[\r\n]+\s*/g, ' ');
+      if (
+        KEY_PATTERN.test(text) ||
+        context.secrets.some((secret) => secret && text.includes(secret))
+      ) {
+        return refused('secret');
+      }
+      return {
+        ok: true,
+        calls: [
+          {
+            tool: 'browser_type',
+            args: { element: field.label, target: field.ref, text, submit: false },
+          },
+        ],
+      };
+    }
+    case 'choose': {
+      if (!field || field.kind !== 'value') return refused(field ? 'wrong_field' : 'no_element');
+      if (field.type === 'select') {
+        if (!field.options?.includes(action.option)) return refused('not_an_option');
+        return {
+          ok: true,
+          calls: [
+            {
+              tool: 'browser_select_option',
+              args: { element: field.label, target: field.ref, values: [action.option] },
+            },
+          ],
+        };
+      }
+      if (field.type === 'radio') {
+        const choice = field.choices?.find(({ label }) => label === action.option);
+        if (!choice) return refused('not_an_option');
+        return {
+          ok: true,
+          calls: [
+            {
+              tool: 'browser_click',
+              args: { element: `${field.label}: ${choice.label}`, target: choice.ref },
+            },
+          ],
+        };
+      }
+      if (field.type === 'checkbox') {
+        if (action.option !== 'checked' && action.option !== 'unchecked')
+          return refused('not_an_option');
+        if ((action.option === 'checked') === field.filled) return { ok: true, calls: [] };
+        return {
+          ok: true,
+          calls: [{ tool: 'browser_click', args: { element: field.label, target: field.ref } }],
+        };
+      }
+      return refused('wrong_field');
+    }
+    case 'upload': {
+      if (!field) return refused('no_element');
+      if (field.kind !== 'file') return refused('wrong_field');
+      const path = context.files[action.file];
+      if (!path) return refused('no_file');
+      return {
+        ok: true,
+        calls: [
+          { tool: 'browser_click', args: { element: field.label, target: field.ref } },
+          { tool: 'browser_file_upload', args: { paths: [path] } },
+        ],
+      };
+    }
+    case 'click': {
+      const button = context.buttons.find(({ ref }) => ref === action.ref);
+      if (!button) return refused('no_element');
+      const kind = clickKind({
+        role: button.role,
+        name: button.name,
+        href: button.href,
+        filledOnPage: context.filledOnPage,
+        ...(button.control ? { control: button.control } : {}),
+      });
+      if (kind === 'submit') return refused('submit');
+      if (kind === 'unknown') return refused('unknown_button');
+      if (button.href && !isAllowedAddress(button.href, context.jobUrl)) return refused('domain');
+      return {
+        ok: true,
+        calls: [{ tool: 'browser_click', args: { element: button.name, target: button.ref } }],
+      };
+    }
+    case 'navigate':
+      if (!isAllowedAddress(action.url, context.jobUrl)) return refused('domain');
+      return { ok: true, calls: [{ tool: 'browser_navigate', args: { url: action.url } }] };
+    case 'wait':
+      return {
+        ok: true,
+        calls: [
+          { tool: 'browser_wait_for', args: { time: Math.min(10, Math.max(1, action.seconds)) } },
+        ],
+      };
+  }
+}
+
+export interface BudgetUse {
+  steps: number;
+  minutes: number;
+  /** In US dollars. Local models cost nothing. */
+  cost: number;
+}
+export interface BudgetLimits {
+  maxSteps: number;
+  maxMinutes: number;
+  /** 0 when there is no limit. */
+  maxCost: number;
+}
+
+/** `warn` at 80% of the cost limit, when Alex asks whether to go on; `over` at any limit. */
+export function budgetState(use: BudgetUse, limits: BudgetLimits): 'ok' | 'warn' | 'over' {
+  const costLimited = limits.maxCost > 0;
+  if (
+    use.steps >= limits.maxSteps ||
+    use.minutes >= limits.maxMinutes ||
+    (costLimited && use.cost >= limits.maxCost)
+  ) {
+    return 'over';
+  }
+  return costLimited && use.cost >= 0.8 * limits.maxCost ? 'warn' : 'ok';
+}

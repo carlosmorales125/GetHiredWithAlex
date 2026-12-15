@@ -15,28 +15,36 @@ extraResources:
   # Fonts for exported documents: regular and bold, with their license (src/main/templates/font-files.ts).
   - from: node_modules/@fontsource/noto-sans
     to: fonts/noto-sans
-    filter: ['400.css', '700.css', 'LICENSE', 'files/*-400-normal.woff2', 'files/*-700-normal.woff2']
+    filter:
+      ['400.css', '700.css', 'LICENSE', 'files/*-400-normal.woff2', 'files/*-700-normal.woff2']
   - from: node_modules/@fontsource/noto-sans-arabic
     to: fonts/noto-sans-arabic
-    filter: ['400.css', '700.css', 'LICENSE', 'files/*-400-normal.woff2', 'files/*-700-normal.woff2']
+    filter:
+      ['400.css', '700.css', 'LICENSE', 'files/*-400-normal.woff2', 'files/*-700-normal.woff2']
   - from: node_modules/@fontsource/noto-nastaliq-urdu
     to: fonts/noto-nastaliq-urdu
-    filter: ['400.css', '700.css', 'LICENSE', 'files/*-400-normal.woff2', 'files/*-700-normal.woff2']
+    filter:
+      ['400.css', '700.css', 'LICENSE', 'files/*-400-normal.woff2', 'files/*-700-normal.woff2']
   - from: node_modules/@fontsource/noto-sans-devanagari
     to: fonts/noto-sans-devanagari
-    filter: ['400.css', '700.css', 'LICENSE', 'files/*-400-normal.woff2', 'files/*-700-normal.woff2']
+    filter:
+      ['400.css', '700.css', 'LICENSE', 'files/*-400-normal.woff2', 'files/*-700-normal.woff2']
   - from: node_modules/@fontsource/noto-sans-bengali
     to: fonts/noto-sans-bengali
-    filter: ['400.css', '700.css', 'LICENSE', 'files/*-400-normal.woff2', 'files/*-700-normal.woff2']
+    filter:
+      ['400.css', '700.css', 'LICENSE', 'files/*-400-normal.woff2', 'files/*-700-normal.woff2']
   - from: node_modules/@fontsource/noto-sans-telugu
     to: fonts/noto-sans-telugu
-    filter: ['400.css', '700.css', 'LICENSE', 'files/*-400-normal.woff2', 'files/*-700-normal.woff2']
+    filter:
+      ['400.css', '700.css', 'LICENSE', 'files/*-400-normal.woff2', 'files/*-700-normal.woff2']
   - from: node_modules/@fontsource/noto-sans-sc
     to: fonts/noto-sans-sc
-    filter: ['400.css', '700.css', 'LICENSE', 'files/*-400-normal.woff2', 'files/*-700-normal.woff2']
+    filter:
+      ['400.css', '700.css', 'LICENSE', 'files/*-400-normal.woff2', 'files/*-700-normal.woff2']
   - from: node_modules/@fontsource/noto-sans-jp
     to: fonts/noto-sans-jp
-    filter: ['400.css', '700.css', 'LICENSE', 'files/*-400-normal.woff2', 'files/*-700-normal.woff2']
+    filter:
+      ['400.css', '700.css', 'LICENSE', 'files/*-400-normal.woff2', 'files/*-700-normal.woff2']
 # SQLite ships ready-made binaries that work in Electron, so nothing is compiled here.
 npmRebuild: false
 asarUnpack:

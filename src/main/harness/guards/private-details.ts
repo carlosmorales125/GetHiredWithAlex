@@ -83,14 +83,14 @@ const NEXT_PHONE = /(?<=\p{Nd}\s*)(?=\s[(+])/u;
 const TITLE =
   /^(?:r[ée]sum[ée]|curr[ií]cul(?:um|o)(?:\s+vit(?:ae|æ))?|c\.?v\.?|lebenslauf|hoja de vida|daftar riwayat hidup|sơ yếu lý lịch|резюме|履歴書|職務経歴書|(?:个人)?简历|(?:ال)?سيرة (?:ال)?ذاتية|बायोडाटा|जीवनवृत्त|জীবনবৃত্তান্ত|కరికులం విటే)$/iu;
 const PARTICLE = /^(?:de|del|della|di|da|das|do|dos|la|le|van|von|der|den|bin|ibn|al|el|y|e)$/iu;
-const POSTAL =
+export const POSTAL =
   /〒|\b\d{5}(?:-\d{3,4})?\b|\b\d{3}-\d{4}\b|\b\d{6}\b|\b[A-Z]{1,2}\d[A-Z\d]? ?\d[A-Z]{2}\b|\b[A-Z]\d[A-Z] ?\d[A-Z]\d\b/;
-const STREET =
+export const STREET =
   /\b(?:street|st\.|avenue|ave\b|road|rd\b|lane|drive|boulevard|blvd|calle|avenida|av\.|rua|rue|jalan|jl\.|ул\.|улица)|stra(?:ß|ss)e|str\.|platz\b|weg\b|đường|شارع|सड़क|রোড|路|街|丁目|番地/iu;
 const ADDRESS_LABEL =
   /^(?:address|adresse|anschrift|dirección|domicilio|endereço|morada|alamat|адрес|địa chỉ|地址|住所|現住所|العنوان|پتہ|पता|पत्ता|ঠিকানা|చిరునామా)\s*[:：]\s*/iu;
-const PLACE = /^[\p{L}\p{M} .'’-]{2,40},\s*[\p{L}\p{M} .'’-]{2,40}$/u;
-const PLACE_WITH_STATE = /^[\p{L}\p{M} .'’-]{2,40},\s*[A-Z]{2}$/u;
+export const PLACE = /^[\p{L}\p{M} .'’-]{2,40},\s*[\p{L}\p{M} .'’-]{2,40}$/u;
+export const PLACE_WITH_STATE = /^[\p{L}\p{M} .'’-]{2,40},\s*[A-Z]{2}$/u;
 
 const toAsciiDigits = (text: string) =>
   text.replace(/\p{Nd}/gu, (digit) => {

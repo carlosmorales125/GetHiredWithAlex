@@ -86,8 +86,8 @@ describe('planning a page in code', () => {
   });
 
   it('asks the model when it is not clear how to go on', () => {
-    const back = { ...next, ref: 'b3', name: 'Back' };
-    expect(plan(page([], [next, back, { ...next, ref: 'b4', name: 'Continue' }])).next).toBe(
+    const save = { ...next, ref: 'b3', name: 'Save for later' };
+    expect(plan(page([], [next, save, { ...next, ref: 'b4', name: 'Continue' }])).next).toBe(
       'choose',
     );
   });
@@ -105,6 +105,31 @@ describe('planning a page in code', () => {
       next: 'act',
       plan: [{ action: { kind: 'click', ref: 'l1' } }],
     });
+  });
+
+  it('never follows an apply link once the application is under way, as on a review page', () => {
+    const apply: PageButton = {
+      ref: 'l1',
+      role: 'link',
+      name: 'Apply',
+      href: 'https://jobs.acme.example/apply#',
+      inMain: true,
+      control: null,
+    };
+    expect(plan(page([], [apply]), { filledBefore: true }).next).toBe('review');
+  });
+
+  it('never goes back: a Back button that sends the form is not the way on', () => {
+    // A button without a type sends its form, just like Next.
+    const back: PageButton = { ...next, ref: 'b3', name: 'Back' };
+    expect(plan(page([], [back, submit])).next).toBe('review');
+    expect(plan(page([], [back, next]))).toMatchObject({
+      next: 'act',
+      plan: [{ action: { kind: 'click', ref: 'b1' } }],
+    });
+    for (const name of ['Previous', 'Zurück', 'Anterior', 'Précédent', 'Retour']) {
+      expect(plan(page([], [{ ...back, name }, submit])).next, name).toBe('review');
+    }
   });
 
   it('uses saved answers for this company, and the user answers of this application', () => {

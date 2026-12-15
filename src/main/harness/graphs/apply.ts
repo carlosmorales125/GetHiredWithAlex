@@ -148,6 +148,7 @@ async function recheckClick(
   ref: string,
   planned: { action: { kind: string } },
   page: PageState,
+  filledBefore: boolean,
   signal: AbortSignal,
 ): Promise<
   | { review: 'final'; next: 'review' }
@@ -178,8 +179,8 @@ async function recheckClick(
       role,
       name,
       href: button?.href ?? null,
-      // On a page with a form, an apply word means sending.
-      filledOnPage: page.fields.length > 0,
+      // On a page with a form, or once anything was filled, an apply word means sending.
+      filledOnPage: page.fields.length > 0 || filledBefore,
       control: fresh,
     }),
   );
@@ -187,6 +188,10 @@ async function recheckClick(
   if (kinds.includes('unknown')) return stop;
   return null;
 }
+
+/** Whether the run filled anything yet, on any page. */
+const filledSoFar = (fills: readonly { status: string }[]) =>
+  fills.some(({ status }) => status === 'filled');
 
 /** The plan's route, for the edges. */
 const ROUTES = {
@@ -291,6 +296,7 @@ export function buildApply({ openJob, browser, modelFor, retry, spent, secrets }
           drafted: state.drafted,
           tries: state.tries,
           uploaded: state.uploaded,
+          filledBefore: filledSoFar(state.fills),
         });
         const fills = logged(
           state.fills,
@@ -367,7 +373,7 @@ export function buildApply({ openJob, browser, modelFor, retry, spent, secrets }
           jobUrl: state.url!,
           fields: page.fields,
           buttons: page.buttons,
-          filledOnPage: page.fields.some(({ filled }) => filled),
+          filledOnPage: filledSoFar(state.fills) || page.fields.some(({ filled }) => filled),
           files: setup.files,
           secrets: secrets?.() ?? [],
         });
@@ -415,7 +421,7 @@ export function buildApply({ openJob, browser, modelFor, retry, spent, secrets }
           jobUrl: state.url!,
           fields: page.fields,
           buttons: page.buttons,
-          filledOnPage: page.fields.some(({ filled }) => filled),
+          filledOnPage: filledSoFar(state.fills) || page.fields.some(({ filled }) => filled),
           files: setup.files,
           secrets: secrets?.() ?? [],
         });
@@ -428,6 +434,7 @@ export function buildApply({ openJob, browser, modelFor, retry, spent, secrets }
               args.target as string,
               planned!,
               page,
+              filledSoFar(state.fills),
               signal,
             );
             if (stopped) return { plan: [], ...stopped };

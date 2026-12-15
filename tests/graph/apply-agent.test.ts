@@ -278,6 +278,32 @@ describe('the browser agent', () => {
     expect(question()).toMatchObject({ kind: 'review_before_submit' });
   });
 
+  it('never follows an apply link on a page after the form, such as a review page', async () => {
+    const pages = mockSite();
+    // The last step leads to a review page with only an "Apply" link, which sends.
+    const review = {
+      url: 'https://jobs.acme.example/jobs/1/review',
+      title: 'Review your application',
+      text: ['Check your answers.'],
+      fields: [],
+      buttons: [
+        {
+          ref: 'e95',
+          role: 'link' as const,
+          name: 'Apply',
+          href: 'https://jobs.acme.example/jobs/1/review#',
+          goes: 'submit',
+        },
+      ],
+    };
+    pages.push(review);
+    pages[3]!.buttons = [{ ref: 'e93', role: 'button', name: 'Next', goes: review.url }];
+    const { start, log } = run({ pages });
+    await start();
+    expect(question()).toMatchObject({ kind: 'review_before_submit', reason: 'final' });
+    expect(log.submitted).toBe(false);
+  });
+
   it('never follows a model that picks the Submit button', async () => {
     const pages = mockSite();
     // Two ways on and Submit on the last step: the model is asked, and picks Submit.

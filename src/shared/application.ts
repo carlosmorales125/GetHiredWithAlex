@@ -266,6 +266,8 @@ export const applicationSummarySchema = z.object({
   ),
   /** Writing the files failed, and can be tried again. */
   exportFailed: z.boolean(),
+  /** When the user said they sent it. */
+  submittedAt: z.number().nullable(),
   updatedAt: z.number(),
 });
 export type ApplicationSummary = z.infer<typeof applicationSummarySchema>;

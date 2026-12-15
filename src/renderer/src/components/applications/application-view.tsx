@@ -6,6 +6,7 @@ import { applicationQuestionSchema, type ApplicationSummary } from '@shared/appl
 import { createFormatters } from '@shared/format';
 import type { RunView } from '@shared/harness';
 import { FitCheck, FitList, useResumeNames } from '@/components/applications/fit';
+import { Apply } from '@/components/applications/apply';
 import { Files } from '@/components/applications/files';
 import { ReviewDocuments } from '@/components/applications/review';
 import { ChooseStyle } from '@/components/letters/choose-style';
@@ -19,6 +20,9 @@ import { jobName } from '@/lib/job-name';
 import { useNavigate } from '@/lib/navigation';
 import { isolate } from '@/lib/words';
 import { useApplications, useJobs, useRuns } from '@/lib/queries';
+
+/** The documents are approved and written as files. */
+const READY = new Set(['documents_ready', 'applying', 'submitted']);
 
 const STEPS = [
   'assess_fit',
@@ -132,7 +136,8 @@ function Body({ application, run }: { application: ApplicationSummary; run: RunV
           language={review.language}
         />
       )}
-      {application.status === 'documents_ready' && <Files application={application} />}
+      {READY.has(application.status) && <Files application={application} />}
+      {READY.has(application.status) && <Apply application={application} run={run} />}
       {!asking && fits.length > 0 && (
         <section aria-labelledby="fit-title" className="mt-8 border-t border-border pt-6">
           <h2 id="fit-title" className="text-2xl font-bold">

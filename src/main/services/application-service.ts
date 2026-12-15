@@ -97,6 +97,7 @@ function toSummary(row: Row): ApplicationSummary {
         ? files.files.map(({ kind, format, path }) => ({ kind, format, name: basename(path) }))
         : [],
     exportFailed: files !== null && 'failed' in files,
+    submittedAt: row.submittedAt,
     updatedAt: row.updatedAt,
   };
 }

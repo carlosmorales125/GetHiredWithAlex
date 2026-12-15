@@ -220,6 +220,47 @@ test('the user reads, changes, has rewritten and approves the documents', async 
   ]);
 });
 
+test('applies by hand, and only the user marks it as sent', async ({ launch }) => {
+  const { app, page } = await launch(local());
+  await app.evaluate(({ shell }) => {
+    shell.openExternal = () => Promise.resolve();
+  });
+  await reachReview(page);
+  await page.getByRole('button', { name: 'Approve documents' }).click();
+  const apply = page.getByRole('region', { name: 'Apply' });
+  await expect(apply).toContainText('Alex never sends an application.');
+
+  // Alex asks how to apply. The browser agent isn't offered until it exists.
+  await apply.getByRole('button', { name: 'Apply for this job' }).click();
+  const choice = apply.getByRole('group', { name: 'How do you want to apply?' });
+  await expect(choice.getByRole('button', { name: "I'll apply myself" })).toBeVisible();
+  await expect(choice.getByRole('button', { name: 'Fill it for me' })).toHaveCount(0);
+  for (const theme of ['light', 'dark'] as const) {
+    await showTheme(page, theme);
+    expect(await violationsOn(page), theme).toEqual([]);
+  }
+  await choice.getByRole('button', { name: "I'll apply myself" }).click();
+  await expect(apply).toContainText("Apply on the job's own site with the files above");
+  await apply.getByRole('button', { name: 'Not now' }).click();
+  await expect(apply.getByRole('button', { name: 'Apply for this job' })).toBeVisible();
+
+  // With the browser agent off, Alex doesn't ask.
+  await page.evaluate(() => window.api.settings.set({ browser_agent: 'off' }));
+  await apply.getByRole('button', { name: 'Apply for this job' }).click();
+  await expect(apply.getByRole('button', { name: 'I sent it' })).toBeVisible();
+  for (const theme of ['light', 'dark'] as const) {
+    await showTheme(page, theme);
+    expect(await violationsOn(page), theme).toEqual([]);
+  }
+  await apply.getByRole('button', { name: 'I sent it' }).click();
+  await expect(apply).toContainText('You sent this application on');
+  await expect(page.getByText('You sent this application.')).toBeVisible();
+  await expect(apply.getByRole('button')).toHaveCount(0);
+  await expect
+    .poll(() => page.evaluate(async () => (await window.api.harness.runs()).length))
+    .toBe(0);
+});
+
 test('puts an earlier version back, and writes both again in another language', async ({
   launch,
 }) => {
@@ -412,5 +453,14 @@ for (const [name, extra] of [
         expect(await layoutProblems(page), `${width} ${font_scale}`).toEqual([]);
       }
     }
+    // Applying.
+    await page.getByRole('button', { name: 'Approve documents' }).click();
+    await page.getByRole('button', { name: 'Apply for this job' }).click();
+    await expect(page.getByRole('group', { name: 'How do you want to apply?' })).toBeVisible();
+    for (const theme of ['light', 'dark'] as const) {
+      await showTheme(page, theme);
+      expect(await violationsOn(page), `apply ${theme}`).toEqual([]);
+    }
+    expect(await layoutProblems(page), 'apply').toEqual([]);
   });
 }

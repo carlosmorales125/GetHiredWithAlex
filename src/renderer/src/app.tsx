@@ -10,6 +10,8 @@ import {
   useModelUpdates,
   useOpenRouterUpdates,
   useLetterUpdates,
+  usePersonalUpdates,
+  useAnswerUpdates,
   useResumeUpdates,
   useRunUpdates,
   useWorkerStatusUpdates,
@@ -18,13 +20,21 @@ import { useAppearance } from '@/lib/appearance';
 import { NavigateContext, type Place, type ScreenName } from '@/lib/navigation';
 import { cn } from '@/lib/utils';
 import { About } from '@/routes/about';
+import { Details } from '@/routes/details';
 import { Home } from '@/routes/home';
 import { Jobs } from '@/routes/jobs';
 import { Onboarding } from '@/routes/onboarding';
 import { Resumes } from '@/routes/resumes';
 import { Settings } from '@/routes/settings';
 
-const SCREENS = { home: Home, jobs: Jobs, resumes: Resumes, settings: Settings, about: About };
+const SCREENS = {
+  home: Home,
+  jobs: Jobs,
+  resumes: Resumes,
+  details: Details,
+  settings: Settings,
+  about: About,
+};
 
 export function App() {
   const { t } = useTranslation();
@@ -38,6 +48,8 @@ export function App() {
   useRunUpdates();
   useResumeUpdates();
   useLetterUpdates();
+  usePersonalUpdates();
+  useAnswerUpdates();
   useJobUpdates();
   useApplicationUpdates();
 
@@ -51,6 +63,7 @@ export function App() {
     ['home', t('nav.home')],
     ['jobs', t('nav.jobs')],
     ['resumes', t('nav.resumes')],
+    ['details', t('nav.details')],
     ['settings', t('nav.settings')],
     ['about', t('nav.about')],
   ];
@@ -104,7 +117,8 @@ export function App() {
           ) : (
             <NavigateContext value={navigate}>
               <Current
-                key={`${place.screen} ${place.resume ?? place.job ?? place.application ?? ''}`}
+                key={`${place.screen} ${place.resume ?? place.job ?? place.application ?? place.page ?? ''}`}
+                page={place.page}
                 takeFocus={place.navigated}
                 resume={place.resume}
                 job={place.job}

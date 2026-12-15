@@ -1,0 +1,255 @@
+import { useId, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import type { PersonalData, PersonalKind } from '@shared/personal';
+import { fieldClass } from '@/components/settings/fields';
+import { useAppearance } from '@/lib/appearance';
+import { FIELD_SPECS, OPTIONAL_CHOICES, type FieldSpec } from './field-specs';
+
+type Values = Record<string, unknown>;
+const checkClass = 'size-5 shrink-0 accent-primary';
+
+/** The fields of one item of Your details, as its kind lists them. */
+export function ItemFields<K extends PersonalKind>(props: {
+  kind: K;
+  data: PersonalData<K>;
+  onChange: (data: PersonalData<K>) => void;
+}) {
+  const values = props.data as Values;
+  return (
+    <div className="mt-3 grid gap-4 @xl:grid-cols-2">
+      {FIELD_SPECS[props.kind].map((spec) => (
+        <SpecField
+          key={spec.key}
+          kind={props.kind}
+          spec={spec}
+          value={values[spec.key]}
+          onChange={(value) => props.onChange({ ...values, [spec.key]: value } as PersonalData<K>)}
+        />
+      ))}
+    </div>
+  );
+}
+
+function SpecField(props: {
+  kind: PersonalKind;
+  spec: FieldSpec;
+  value: unknown;
+  onChange: (value: unknown) => void;
+}) {
+  const { t } = useTranslation('personal');
+  const id = useId();
+  const { spec } = props;
+  const label = t(`field.${props.kind}.${spec.key}` as never);
+  const labelElement = (
+    <label htmlFor={id} className="font-semibold">
+      {label}
+    </label>
+  );
+  switch (spec.type) {
+    case 'text':
+    case 'email':
+    case 'tel':
+    case 'url':
+      return (
+        <div>
+          {labelElement}
+          <input
+            id={id}
+            type={spec.type}
+            dir="auto"
+            maxLength={2_000}
+            value={typeof props.value === 'string' ? props.value : ''}
+            onChange={(event) => props.onChange(event.target.value)}
+            className={`mt-1 ${fieldClass}`}
+          />
+        </div>
+      );
+    case 'long':
+      return (
+        <div className="@xl:col-span-2">
+          {labelElement}
+          <textarea
+            id={id}
+            dir="auto"
+            rows={2}
+            maxLength={10_000}
+            value={typeof props.value === 'string' ? props.value : ''}
+            onChange={(event) => props.onChange(event.target.value)}
+            className={`mt-1 field-sizing-content ${fieldClass}`}
+          />
+        </div>
+      );
+    case 'number':
+      return (
+        <div>
+          {labelElement}
+          <input
+            id={id}
+            type="number"
+            inputMode="decimal"
+            min={0}
+            max={spec.max}
+            value={typeof props.value === 'number' ? String(props.value) : ''}
+            onChange={(event) => {
+              const number = event.target.valueAsNumber;
+              props.onChange(
+                Number.isFinite(number) ? Math.min(spec.max, Math.max(0, number)) : null,
+              );
+            }}
+            className={`mt-1 ${fieldClass}`}
+          />
+        </div>
+      );
+    case 'check':
+      return (
+        <div className="flex items-center gap-2 self-end">
+          <input
+            id={id}
+            type="checkbox"
+            checked={props.value === true}
+            onChange={(event) => props.onChange(event.target.checked)}
+            className={checkClass}
+          />
+          <label htmlFor={id} className="font-semibold">
+            {label}
+          </label>
+        </div>
+      );
+    case 'choice':
+      return (
+        <div>
+          {labelElement}
+          <select
+            id={id}
+            value={typeof props.value === 'string' ? props.value : ''}
+            onChange={(event) => props.onChange(event.target.value || null)}
+            className={`mt-1 ${fieldClass}`}
+          >
+            {OPTIONAL_CHOICES.has(spec.key) && <option value="">{t('notChosen')}</option>}
+            {spec.values.map((value) => (
+              <option key={value} value={value}>
+                {t(`option.${spec.options}.${value}` as never)}
+              </option>
+            ))}
+          </select>
+        </div>
+      );
+    case 'many': {
+      const chosen = Array.isArray(props.value) ? (props.value as string[]) : [];
+      return (
+        <fieldset className="@xl:col-span-2">
+          <legend className="font-semibold">{label}</legend>
+          <div className="mt-1 flex flex-wrap gap-x-5 gap-y-1">
+            {spec.values.map((value) => (
+              <label key={value} className="flex min-h-6 items-center gap-2">
+                <input
+                  type="checkbox"
+                  checked={chosen.includes(value)}
+                  onChange={(event) =>
+                    props.onChange(
+                      event.target.checked
+                        ? spec.values.filter((one) => one === value || chosen.includes(one))
+                        : chosen.filter((one) => one !== value),
+                    )
+                  }
+                  className={checkClass}
+                />
+                {t(`option.${spec.options}.${value}` as never)}
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      );
+    }
+    case 'yesno':
+      return (
+        <fieldset>
+          <legend className="font-semibold">{label}</legend>
+          <div className="mt-1 flex flex-wrap gap-x-5 gap-y-1">
+            {(['yes', 'no', null] as const).map((value) => (
+              <label key={String(value)} className="flex min-h-6 items-center gap-2">
+                <input
+                  type="radio"
+                  name={id}
+                  checked={(props.value ?? null) === value}
+                  onChange={() => props.onChange(value)}
+                  className={checkClass}
+                />
+                {t(value === null ? 'notAnswered' : value)}
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      );
+    case 'month':
+      return (
+        <MonthField
+          label={label}
+          value={typeof props.value === 'string' ? props.value : ''}
+          onChange={props.onChange}
+        />
+      );
+  }
+}
+
+/** A year, and the month if the user knows it. Saved as "2021-03" or "2021". */
+function MonthField(props: { label: string; value: string; onChange: (value: string) => void }) {
+  const { t } = useTranslation('personal');
+  const { language } = useAppearance();
+  const id = useId();
+  const [savedYear = '', savedMonth = ''] = props.value.split('-');
+  // The year being typed, which is saved only once it has four digits.
+  const [year, setYear] = useState(savedYear);
+  const names = new Intl.DateTimeFormat(language, { month: 'long', timeZone: 'UTC' });
+  const save = (nextYear: string, month: string) => {
+    if (nextYear === '') props.onChange('');
+    else if (/^\d{4}$/.test(nextYear)) props.onChange(month ? `${nextYear}-${month}` : nextYear);
+  };
+  return (
+    <fieldset>
+      <legend className="font-semibold">{props.label}</legend>
+      <div className="mt-1 flex gap-2">
+        <div className="w-24">
+          <label htmlFor={`${id}-year`} className="sr-only">
+            {t('year')}
+          </label>
+          <input
+            id={`${id}-year`}
+            inputMode="numeric"
+            maxLength={4}
+            placeholder={t('year')}
+            value={year}
+            onChange={(event) => {
+              const next = event.target.value.replace(/\D/g, '');
+              setYear(next);
+              save(next, savedMonth);
+            }}
+            className={fieldClass}
+          />
+        </div>
+        <div className="flex-1">
+          <label htmlFor={`${id}-month`} className="sr-only">
+            {t('month')}
+          </label>
+          <select
+            id={`${id}-month`}
+            value={savedMonth}
+            disabled={!/^\d{4}$/.test(year)}
+            onChange={(event) => save(year, event.target.value)}
+            className={fieldClass}
+          >
+            <option value="">{t('anyMonth')}</option>
+            {Array.from({ length: 12 }, (_, index) => {
+              const value = String(index + 1).padStart(2, '0');
+              return (
+                <option key={value} value={value}>
+                  {names.format(new Date(Date.UTC(2000, index, 1)))}
+                </option>
+              );
+            })}
+          </select>
+        </div>
+      </div>
+    </fieldset>
+  );
+}

@@ -1,0 +1,272 @@
+import { useLayoutEffect, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { createFormatters } from '@shared/format';
+import {
+  isSingle,
+  PERSONAL_CATEGORIES,
+  personalKinds,
+  type PersonalCategory,
+  type PersonalData,
+  type PersonalItem,
+  type PersonalKind,
+} from '@shared/personal';
+import { ConfirmButton } from '@/components/confirm-dialog';
+import { EditingForm } from '@/components/editing';
+import { ProblemText } from '@/components/settings/fields';
+import { Button } from '@/components/ui/button';
+import { useAnnounce } from '@/lib/announcer';
+import { useAppearance } from '@/lib/appearance';
+import { isolate } from '@/lib/words';
+import { usePersonal, useResumes } from '@/lib/queries';
+import { itemName } from './field-specs';
+import { ItemFields } from './item-fields';
+
+type ListKind = Exclude<
+  PersonalKind,
+  | 'person'
+  | 'address'
+  | 'employment'
+  | 'education'
+  | 'qualifications'
+  | 'availability'
+  | 'screening'
+  | 'eeo'
+>;
+
+/** Saves through main, and says when main refused. */
+async function save(
+  id: string | null,
+  kind: PersonalKind,
+  data: PersonalData,
+): Promise<{ id: string | null; problem: 'forbidden' | 'error' | null }> {
+  const result = id
+    ? await window.api.personal.update({ id, data: data })
+    : await window.api.personal.add({ kind, data });
+  if (result.ok) return { id: result.id, problem: null };
+  return { id, problem: result.problem === 'forbidden' ? 'forbidden' : 'error' };
+}
+
+/** One page of Your details: its kinds, each a form or a list of forms. */
+export function CategoryPage({ category }: { category: PersonalCategory }) {
+  const { t } = useTranslation('personal');
+  const kinds = PERSONAL_CATEGORIES[category] as readonly PersonalKind[];
+  return (
+    <section aria-labelledby="details-page" className="mt-8">
+      <h2 id="details-page" tabIndex={-1} className="text-2xl font-bold outline-none">
+        {t(`category.${category}.title`)}
+      </h2>
+      <p className="mt-2">{t(`category.${category}.lead`)}</p>
+      {kinds.map((kind) =>
+        isSingle(kind) ? (
+          <SingleItem key={kind} kind={kind} titled={kinds.length > 1} />
+        ) : (
+          <ItemList key={kind} kind={kind as ListKind} />
+        ),
+      )}
+    </section>
+  );
+}
+
+/** A kind there is one of, such as the EEO answers: a form, saved the first time it changes. */
+function SingleItem({ kind, titled }: { kind: PersonalKind; titled: boolean }) {
+  const { t } = useTranslation('personal');
+  const items = usePersonal().data;
+  if (!items) return null;
+  const item = items.find((one) => one.kind === kind) ?? null;
+  const form = <SingleForm kind={kind} item={item} />;
+  if (!titled) return form;
+  // Among lists, a form of its own needs a heading too.
+  return (
+    <section aria-labelledby={`kind-${kind}`} className="mt-8">
+      <h3 id={`kind-${kind}`} className="border-b border-border pb-2 text-xl font-bold">
+        {t(`kind.${kind}` as never)}
+      </h3>
+      {form}
+    </section>
+  );
+}
+
+function SingleForm({ kind, item }: { kind: PersonalKind; item: PersonalItem | null }) {
+  const id = useRef(item?.id ?? null);
+  const [data, setData] = useState<PersonalData>(() => item?.data ?? personalKinds[kind].parse({}));
+  const [problem, setProblem] = useState<'forbidden' | 'error' | null>(null);
+  return (
+    <div className="mt-4">
+      <EditingForm
+        value={data}
+        onSave={async (next) => {
+          const result = await save(id.current, kind, next);
+          id.current = result.id;
+          setProblem(result.problem);
+        }}
+      >
+        <Problem problem={problem} />
+        <ItemFields kind={kind} data={data} onChange={setData} />
+      </EditingForm>
+    </div>
+  );
+}
+
+function Problem({ problem }: { problem: 'forbidden' | 'error' | null }) {
+  const { t } = useTranslation('personal');
+  if (!problem) return null;
+  return (
+    <div className="mt-3" role="alert">
+      <ProblemText>{t(problem === 'forbidden' ? 'forbidden' : 'saveError')}</ProblemText>
+    </div>
+  );
+}
+
+/** A kind with many items, such as jobs. */
+function ItemList({ kind }: { kind: ListKind }) {
+  const { t } = useTranslation('personal');
+  const items = (usePersonal().data ?? []).filter((item) => item.kind === kind);
+  const announce = useAnnounce();
+  // Where the focus goes once the change is on the page.
+  const nextFocus = useRef<string | null>(null);
+  const setFocus = (id: string) => {
+    nextFocus.current = id;
+  };
+  useLayoutEffect(() => {
+    const target = nextFocus.current && document.getElementById(nextFocus.current);
+    if (!target) return;
+    target.focus();
+    nextFocus.current = null;
+  });
+  return (
+    <section aria-labelledby={`kind-${kind}`} className="mt-8">
+      <h3 id={`kind-${kind}`} className="border-b border-border pb-2 text-xl font-bold">
+        {t(`kind.${kind}`)}
+      </h3>
+      <ul>
+        {items.map((item, index) => (
+          <li key={item.id} className="border-b border-border py-5">
+            <ItemCard
+              item={item}
+              index={index}
+              count={items.length}
+              onMoved={(to) => setFocus(`${item.id}-${to < index ? 'up' : 'down'}`)}
+              onRemoved={() => {
+                announce(t('delete.done'));
+                setFocus(`add-${kind}`);
+              }}
+            />
+          </li>
+        ))}
+      </ul>
+      <Button
+        id={`add-${kind}`}
+        variant="outline"
+        className="mt-4"
+        onClick={() =>
+          void (async () => {
+            const result = await window.api.personal.add({
+              kind,
+              data: personalKinds[kind].parse({}),
+            });
+            if (result.ok) setFocus(`${result.id}-heading`);
+          })()
+        }
+      >
+        {t(`add.${kind}`)}
+      </Button>
+    </section>
+  );
+}
+
+function ItemCard(props: {
+  item: PersonalItem;
+  index: number;
+  count: number;
+  onMoved: (to: number) => void;
+  onRemoved: () => void;
+}) {
+  const { item, index } = props;
+  const { t } = useTranslation('personal');
+  const [data, setData] = useState<PersonalData>(item.data);
+  const [problem, setProblem] = useState<'forbidden' | 'error' | null>(null);
+  const name =
+    itemName(item.kind, data) || t(`item.${item.kind as ListKind}`, { number: index + 1 });
+  const heading = `${item.id}-heading`;
+  const move = async (to: number) => {
+    await window.api.personal.move({ id: item.id, to });
+    props.onMoved(to);
+  };
+  return (
+    <article aria-labelledby={heading}>
+      <h4 id={heading} tabIndex={-1} className="text-lg font-bold outline-none">
+        <bdi>{name}</bdi>
+      </h4>
+      <Origin item={item} />
+      <EditingForm
+        value={data}
+        onSave={async (next) => setProblem((await save(item.id, item.kind, next)).problem)}
+      >
+        <Problem problem={problem} />
+        <ItemFields kind={item.kind} data={data} onChange={setData} />
+      </EditingForm>
+      <div className="mt-4 flex flex-wrap gap-2">
+        {props.count > 1 && (
+          <>
+            <Button
+              id={`${item.id}-up`}
+              variant="outline"
+              aria-describedby={heading}
+              disabled={index === 0}
+              onClick={() => void move(index - 1)}
+            >
+              {t('move.up')}
+            </Button>
+            <Button
+              id={`${item.id}-down`}
+              variant="outline"
+              aria-describedby={heading}
+              disabled={index === props.count - 1}
+              onClick={() => void move(index + 1)}
+            >
+              {t('move.down')}
+            </Button>
+          </>
+        )}
+        <ConfirmButton
+          tone="danger"
+          about={heading}
+          title={t('delete.title')}
+          message={t('delete.message')}
+          confirmLabel={t('delete.confirm')}
+          cancelLabel={t('delete.cancel')}
+          onConfirm={() => {
+            void window.api.personal.remove(item.id).then(props.onRemoved);
+          }}
+        >
+          {t('delete.button')}
+        </ConfirmButton>
+      </div>
+    </article>
+  );
+}
+
+/** Where an item came from, and when Alex last used it. */
+function Origin({ item }: { item: PersonalItem }) {
+  const { t } = useTranslation('personal');
+  const { language } = useAppearance();
+  const resumes = useResumes().data ?? [];
+  const { date } = createFormatters(language);
+  let source: string;
+  if (item.source === 'typed') source = t('source.typed');
+  else if (item.source.startsWith('application:')) source = t('source.application');
+  else {
+    const resume = resumes.find(({ id }) => `resume:${id}` === item.source);
+    source = resume ? t('source.resume', { name: isolate(resume.name) }) : t('source.resumeGone');
+  }
+  return (
+    <div className="mt-1 text-muted-foreground">
+      <p>{source}</p>
+      <p>
+        {item.lastUsedAt === null
+          ? t('neverUsed')
+          : t('lastUsed', { date: date(new Date(item.lastUsedAt)) })}
+      </p>
+    </div>
+  );
+}

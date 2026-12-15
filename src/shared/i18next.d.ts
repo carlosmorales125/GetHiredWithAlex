@@ -6,6 +6,7 @@ import type documents from '../renderer/src/locales/en/documents.json';
 import type home from '../renderer/src/locales/en/home.json';
 import type jobs from '../renderer/src/locales/en/jobs.json';
 import type letters from '../renderer/src/locales/en/letters.json';
+import type personal from '../renderer/src/locales/en/personal.json';
 import type onboarding from '../renderer/src/locales/en/onboarding.json';
 import type resumes from '../renderer/src/locales/en/resumes.json';
 import type menu from '../renderer/src/locales/en/menu.json';
@@ -25,6 +26,7 @@ declare module 'i18next' {
       jobs: typeof jobs;
       letters: typeof letters;
       onboarding: typeof onboarding;
+      personal: typeof personal;
       resumes: typeof resumes;
       menu: typeof menu;
       settings: typeof settings;

@@ -69,7 +69,7 @@ for (const [scale, width, height] of [
       await expect
         .poll(() => page.evaluate(() => getComputedStyle(document.documentElement).fontSize))
         .toBe(`${(16 * scale) / 100}px`);
-      for (const index of [0, 1, 2, 3]) {
+      for (const index of [0, 1, 2, 3, 4]) {
         await page.locator('nav button').nth(index).click();
         expect(await layoutProblems(page)).toEqual([]);
         // Again with every collapsed part open.

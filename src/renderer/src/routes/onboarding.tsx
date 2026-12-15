@@ -3,6 +3,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ONBOARDING_STEPS, type OnboardingStep } from '@shared/settings';
 import { AddFiles } from '@/components/add-files';
+import { FromResume } from '@/components/personal/from-resume';
 import { ResumeEditor } from '@/components/resumes/editor';
 import { ResumeLibrary } from '@/components/resumes/library';
 import { Screen } from '@/components/screen';
@@ -103,11 +104,22 @@ function AddLetters() {
   );
 }
 
+function AddDetails() {
+  const { t } = useTranslation('onboarding');
+  return (
+    <>
+      <p className="mt-3">{t('details.lead')}</p>
+      <FromResume />
+    </>
+  );
+}
+
 const STEPS = {
   welcome: Welcome,
   ai: ChooseAi,
   resumes: AddResumes,
   letters: AddLetters,
+  details: AddDetails,
   ready: Ready,
 };
 

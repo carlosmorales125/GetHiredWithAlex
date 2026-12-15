@@ -1,0 +1,344 @@
+{
+  "title": "Your details",
+  "lead": "The facts job applications ask for, kept on this computer so Alex can fill in forms without asking you each time. Fill in as much or as little as you like.",
+  "notEncrypted": "Your details aren't encrypted, because this computer has no system keychain Alex can use to keep a key safe.",
+  "import": {
+    "title": "Take details from a resume",
+    "lead": "Alex reads these from your resume with plain code. Uncheck anything you don't want kept, then add the rest.",
+    "noResume": "Add a resume first, and Alex can take your details from it.",
+    "resume": "Resume",
+    "found": "Found in {name}",
+    "nothing": "Everything Alex found in this resume is in Your details.",
+    "add": "Add the chosen details",
+    "added": "{count, plural, one {Added # detail to Your details.} other {Added # details to Your details.}}",
+    "item": {
+      "person": "Name: {value}",
+      "email": "Email: {value}",
+      "phone": "Phone: {value}",
+      "address": "Address: {value}",
+      "link": "Link: {value}",
+      "job": "Job: {value}",
+      "school": "School: {value}",
+      "certification": "Certification: {value}",
+      "skill": "Skill: {value}"
+    }
+  },
+  "bank": {
+    "page": "Saved answers",
+    "title": "Saved answers",
+    "lead": "Answers to application questions, which Alex reuses when the same question comes back. Give a company to keep an answer for that company only.",
+    "saved": "Your saved answers",
+    "none": "No saved answers yet. Add one below, or save one when Alex asks you a question on a form.",
+    "search": "Search saved answers",
+    "showing": "{count, plural, one {Showing # of {total} answers.} other {Showing # of {total} answers.}}",
+    "byYou": "Typed by you",
+    "approved": "Written with Alex and approved by you",
+    "used": "{count, plural, =0 {Not used yet} one {Used once} other {Used # times}}",
+    "needsQuestion": "Write the question to save your changes.",
+    "company": "Only for this company (leave empty for any)",
+    "deleteMessage": "Alex will ask you again the next time a form has this question.",
+    "add": "Add an answer",
+    "save": "Save the answer",
+    "added": "Answer saved."
+  },
+  "pages": "Pages of Your details",
+  "category": {
+    "contact": {
+      "title": "Personal information",
+      "lead": "Your name, how to reach you, and links to your work."
+    },
+    "employment": {
+      "title": "Employment history",
+      "lead": "One entry for each job, newest first."
+    },
+    "education": {
+      "title": "Education",
+      "lead": "Schools, degrees, certifications and licenses."
+    },
+    "qualifications": {
+      "title": "Skills and qualifications",
+      "lead": "Alex answers questions such as “How many years with this tool?” from these and from your jobs, never by guessing."
+    },
+    "eligibility": {
+      "title": "Work eligibility",
+      "lead": "Your answers for each country you apply in."
+    },
+    "availability": {
+      "title": "Availability and pay",
+      "lead": "When you can start, what you ask for, and how you like to work."
+    },
+    "screening": {
+      "title": "Common questions",
+      "lead": "Answers that many applications ask for."
+    },
+    "answers": {
+      "title": "Open-ended answers",
+      "lead": "Your own answers to questions such as “Tell us about yourself”. Alex writes job-specific versions from these, your resumes and the job."
+    },
+    "eeo": {
+      "title": "Demographic questions",
+      "lead": "These questions are voluntary, and your answers don't affect whether you can apply. Every answer is “Decline to self-identify” unless you choose otherwise. Alex never guesses them and never sends them to any AI model."
+    },
+    "custom": {
+      "title": "Your own questions",
+      "lead": "Anything not listed elsewhere, such as a security clearance level or a driver's license class."
+    }
+  },
+  "kind": {
+    "email": "Email addresses",
+    "phone": "Phone numbers",
+    "link": "Links",
+    "job": "Jobs",
+    "school": "Schools",
+    "certification": "Certifications and licenses",
+    "skill": "Skills and tools",
+    "authorization": "Countries",
+    "answer": "Answers",
+    "custom": "Questions",
+    "person": "Name",
+    "address": "Home address",
+    "employment": "About your work history",
+    "education": "Level of education",
+    "qualifications": "Leading and remote work"
+  },
+  "add": {
+    "email": "Add an email address",
+    "phone": "Add a phone number",
+    "link": "Add a link",
+    "job": "Add a job",
+    "school": "Add a school",
+    "certification": "Add a certification or license",
+    "skill": "Add a skill or tool",
+    "authorization": "Add a country",
+    "answer": "Add an answer",
+    "custom": "Add a question"
+  },
+  "item": {
+    "email": "Email {number}",
+    "phone": "Phone {number}",
+    "link": "Link {number}",
+    "job": "Job {number}",
+    "school": "School {number}",
+    "certification": "Certification {number}",
+    "skill": "Skill {number}",
+    "authorization": "Country {number}",
+    "answer": "Answer {number}",
+    "custom": "Question {number}"
+  },
+  "source": {
+    "typed": "Typed by you",
+    "resume": "From the resume {name}",
+    "resumeGone": "From a resume",
+    "application": "Saved from an application"
+  },
+  "lastUsed": "Last used {date}",
+  "neverUsed": "Not used yet",
+  "move": {
+    "up": "Move up",
+    "down": "Move down"
+  },
+  "delete": {
+    "button": "Delete",
+    "title": "Delete this item?",
+    "message": "It's removed from Your details on this computer.",
+    "confirm": "Delete",
+    "cancel": "Keep it",
+    "done": "Deleted."
+  },
+  "forbidden": "Alex doesn't keep government ID numbers, dates of birth, payment details or passwords. When a form asks for one, you fill it in yourself.",
+  "saveError": "This couldn't be saved. Check the values and try again.",
+  "yes": "Yes",
+  "no": "No",
+  "notAnswered": "Not answered",
+  "notChosen": "Not chosen",
+  "year": "Year",
+  "month": "Month",
+  "anyMonth": "Month not known",
+  "field": {
+    "person": {
+      "firstName": "First name",
+      "lastName": "Last name",
+      "preferredName": "Preferred name",
+      "country": "Country you live in"
+    },
+    "email": {
+      "address": "Email address",
+      "primary": "Use this one first"
+    },
+    "phone": {
+      "number": "Phone number",
+      "label": "Kind of phone",
+      "primary": "Use this one first"
+    },
+    "address": {
+      "street": "Street address",
+      "city": "City",
+      "region": "State or region",
+      "postalCode": "ZIP or postal code",
+      "country": "Country"
+    },
+    "link": {
+      "type": "Kind of link",
+      "label": "Name",
+      "url": "Address (URL)"
+    },
+    "job": {
+      "company": "Company",
+      "title": "Job title",
+      "start": "Started",
+      "end": "Ended",
+      "current": "I work here now",
+      "city": "City",
+      "region": "State or region",
+      "responsibilities": "Responsibilities",
+      "accomplishments": "Key accomplishments",
+      "reasonForLeaving": "Reason for leaving",
+      "supervisorName": "Supervisor's name",
+      "supervisorContact": "Supervisor's phone or email",
+      "mayContact": "May they contact this employer?"
+    },
+    "employment": {
+      "currentlyEmployed": "Are you employed now?",
+      "yearsOverride": "Years of professional experience (leave empty to count them from your jobs)",
+      "everTerminated": "Have you ever been terminated?",
+      "terminationExplanation": "Explanation, if you want to give one"
+    },
+    "school": {
+      "school": "School",
+      "degree": "Degree",
+      "field": "Major or field",
+      "graduation": "Graduated",
+      "expected": "Not finished yet: the date is expected",
+      "gpa": "GPA",
+      "coursework": "Relevant coursework"
+    },
+    "certification": {
+      "name": "Name",
+      "issuer": "Issued by",
+      "number": "Certificate or license number",
+      "issued": "Issued",
+      "expires": "Expires"
+    },
+    "education": {
+      "highestLevel": "Highest level completed"
+    },
+    "skill": {
+      "name": "Skill, tool or language",
+      "years": "Years of experience",
+      "lastUsed": "Last used"
+    },
+    "qualifications": {
+      "managedTeam": "Have you managed a team?",
+      "teamSize": "Largest team size",
+      "managementYears": "Years managing people",
+      "remoteExperience": "Have you worked remotely?"
+    },
+    "authorization": {
+      "country": "Country",
+      "authorized": "Authorized to work there?",
+      "needsSponsorship": "Need visa sponsorship, now or later?",
+      "atLeast18": "At least 18 years old?",
+      "backgroundCheck": "Willing to have a background check?",
+      "drugScreening": "Willing to have a drug screening?",
+      "nonCompete": "Bound by a non-compete agreement?",
+      "nonCompeteDetails": "Details of the agreement"
+    },
+    "availability": {
+      "salaryAmount": "Desired salary",
+      "salaryCurrency": "Currency (such as USD)",
+      "salaryPeriod": "Salary per",
+      "hourlyRate": "Desired hourly rate",
+      "startDate": "Earliest start",
+      "noticePeriod": "Notice period",
+      "relocate": "Willing to relocate?",
+      "relocateWhere": "Where you would move",
+      "travelPercent": "Travel you accept (percent of time)",
+      "overtime": "Willing to work overtime?",
+      "weekends": "Willing to work weekends?",
+      "arrangements": "Ways of working you accept"
+    },
+    "screening": {
+      "heardAbout": "How you usually hear about jobs",
+      "contactMethod": "How you prefer to be contacted",
+      "interviewingElsewhere": "Interviewing elsewhere?"
+    },
+    "answer": {
+      "question": "Question",
+      "answer": "Your answer"
+    },
+    "eeo": {
+      "gender": "Gender",
+      "ethnicity": "Race or ethnicity",
+      "disability": "Disability status",
+      "veteran": "Veteran status"
+    },
+    "custom": {
+      "question": "Question",
+      "answer": "Your answer"
+    }
+  },
+  "option": {
+    "phoneLabel": {
+      "mobile": "Mobile",
+      "home": "Home",
+      "work": "Work",
+      "other": "Other"
+    },
+    "linkType": {
+      "linkedin": "LinkedIn",
+      "github": "GitHub",
+      "portfolio": "Portfolio",
+      "website": "Website",
+      "custom": "Other"
+    },
+    "highestLevel": {
+      "secondary": "High school or equivalent",
+      "vocational": "Vocational or trade school",
+      "associate": "Associate degree",
+      "bachelor": "Bachelor's degree",
+      "master": "Master's degree",
+      "doctorate": "Doctorate"
+    },
+    "salaryPeriod": {
+      "year": "Year",
+      "month": "Month",
+      "hour": "Hour"
+    },
+    "arrangement": {
+      "remote": "Remote",
+      "hybrid": "Hybrid",
+      "onsite": "On site"
+    },
+    "contactMethod": {
+      "email": "Email",
+      "phone": "Phone call",
+      "text": "Text message"
+    },
+    "gender": {
+      "decline": "Decline to self-identify",
+      "female": "Female",
+      "male": "Male",
+      "nonbinary": "Non-binary"
+    },
+    "ethnicity": {
+      "decline": "Decline to self-identify",
+      "hispanic_latino": "Hispanic or Latino",
+      "white": "White",
+      "black": "Black or African American",
+      "asian": "Asian",
+      "native_hawaiian_pacific": "Native Hawaiian or Other Pacific Islander",
+      "american_indian_alaska": "American Indian or Alaska Native",
+      "two_or_more": "Two or more races"
+    },
+    "disability": {
+      "decline": "Decline to self-identify",
+      "yes": "Yes, I have a disability",
+      "no": "No, I don't have a disability"
+    },
+    "veteran": {
+      "decline": "Decline to self-identify",
+      "protected": "I am a protected veteran",
+      "not_protected": "I am not a protected veteran"
+    }
+  }
+}

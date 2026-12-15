@@ -29,9 +29,10 @@ export function openCheckpoints(
   /** The database key, when Alex's data is encrypted. */
   key: string | null = null,
 ) {
-  if (key && file !== ':memory:') encryptInPlace(file, key);
   let client: Database.Database;
   try {
+    // Saved runs that can't be encrypted are damaged, and handled like any damaged file.
+    if (key && file !== ':memory:') encryptInPlace(file, key);
     client = open(file, key);
   } catch (error) {
     const code = (error as { code?: string }).code ?? '';

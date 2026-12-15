@@ -123,4 +123,17 @@ describe('answering a form from Your details', () => {
     );
     expect(fill(result)).toMatchObject({ value: '6', source: { kind: 'personal' } });
   });
+
+  it('reads "Not Hispanic or Latino" as no, never as yes', () => {
+    const field = {
+      label: 'Ethnicity',
+      type: 'select' as const,
+      options: ['Not Hispanic or Latino', 'Decline to self-identify'],
+    };
+    const chose = { ...profile, items: [item('eeo', { ethnicity: 'hispanic_latino' })] };
+    expect(resolveField(field, chose)).toMatchObject({ kind: 'ask', reason: 'no_option' });
+    expect(
+      resolveField({ ...field, options: ['Hispanic or Latino', ...field.options] }, chose),
+    ).toMatchObject({ kind: 'fill', value: 'Hispanic or Latino' });
+  });
 });

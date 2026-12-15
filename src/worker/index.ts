@@ -27,9 +27,9 @@ function serve(endpoint: Endpoint): void {
   let harness: Harness | null = null;
   let harnessReady: (value: Harness) => void = () => {};
   const ready = new Promise<Harness>((resolve) => (harnessReady = resolve));
-  const startHarness = (secrets: Secrets) =>
+  const startHarness = (secrets: Secrets, checkpointsFile = process.env.ALEX_CHECKPOINTS_FILE!) =>
     createHarness({
-      checkpointsFile: process.env.ALEX_CHECKPOINTS_FILE!,
+      checkpointsFile,
       checkpointsKey: secrets.databaseKey,
       secrets: () => memory.secrets,
       // Electron's fetch follows the system's proxy settings. Node's doesn't.
@@ -78,7 +78,14 @@ function serve(endpoint: Endpoint): void {
       'secrets:set': (next) => {
         memory.secrets = next;
         if (!harness) {
-          harness = startHarness(next);
+          try {
+            harness = startHarness(next);
+          } catch (error) {
+            // Saved runs can't be opened: Alex still works, without picking up earlier runs,
+            // rather than leave every call waiting.
+            console.error('Saved runs could not be opened:', (error as { code?: string }).code);
+            harness = startHarness(next, ':memory:');
+          }
           harnessReady(harness);
         }
       },

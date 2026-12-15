@@ -7,7 +7,16 @@ Published by **Quanhex LLC** (Roswell, Georgia; https://www.quanhex.com; contact
 The full plan with milestones and acceptance criteria is in `docs/IMPLEMENTATION_PLAN.md`. Read it before starting a milestone.
 
 ## Status
-- Current milestone: M5 (personal data and answer bank)
+- Current milestone: M6 (browser agent, optional)
+- Done: M5 (personal data and answer bank)
+  - Built: encryption of `alex.db` and `checkpoints.db` (key from `SecretsService`, plain files encrypted in place on first start), the Your details screen (10 categories, import from a resume with per-item confirmation, saved answers, an onboarding step), document headers from Your details, the provider notice (onboarding, Settings, before the first cloud Prepare documents), form-field answers in code (`fill/field-labels.ts`, `fill/resolve.ts`), the fill guard (`guards/fill.ts`), and the `draft_answer` graph with "Draft with Alex". Checked on macOS arm64 with `qwen3:4b` and in the packaged app.
+  - Values in Your details reach models only as placeholders (`personal/known.ts`, `hideForModel`), which hides the whole request and restores only what was hidden. Demographic answers, pay, work permits and supervisors never go into a draft request at all.
+  - Without a safe keychain (Linux without a keyring) the data stays plain and Your details says so. A keychain that can't be read never leads to a new key over old data.
+  - Moved to M6: the two E2E criteria on the mock form site (zero questions with a full profile; "Use and save" then no question next time). M5 checks the same logic in code. M6 must run `checkFill` in `guard_action`, pass the form's company to it, and show the provider notice before the first fill.
+  - Drafts follow prompt v3: a small model made up whole stories for "Describe a mistake", so it now leaves a bracketed note for the user's own example. Notes aren't checked as claims.
+  - `legal/privacy.md` (M11) must cover: Your details stay on this computer and models see placeholders; drafts send the default resume and work facts from Your details; the provider notice acknowledgment; encryption and what happens without a keychain; resume and letter originals in `Documents/Alex` are not encrypted.
+  - If the database key is gone for good (secrets file deleted, keychain reset), Alex keeps the encrypted files closed and only shows "Closed, because Alex can't read its key". M10 must add a confirmed "start over" that moves the unreadable files aside, next to "Delete all data".
+  - Still to check by hand: filling in Your details yourself, and reading the notice texts.
 - Done: M4 (tailored resume and cover letter)
   - Built: "Prepare documents" on a job, the fit check (`fit_check` asks before any writing when a hard requirement is missing), the tailored resume and cover letter with plain-code truth checks and up to 2 retries, the review screen (edit, rewrite a part with a wish, switch resume, language or style, versions), PDF and Word export to `Documents/Alex/<company_title_id>/`, and cover letter styles learned from past letters (Settings → Cover letters and an optional setup step). Checked on macOS arm64 in the packaged app with `qwen3:4b`, from resume and letters to exported files.
   - The model only points to resume entries and rewrites text; code fills in employers, titles, schools and dates. Code decides fit and groups letters into styles; the model only judges what code can't measure.

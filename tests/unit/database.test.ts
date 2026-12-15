@@ -159,6 +159,20 @@ describe('openDatabase with a key', () => {
     expect(existsSync(`${file()}.before-encryption`)).toBe(false);
   });
 
+  it('keeps the database when Alex stopped while making the copy', () => {
+    const before = withKey(null);
+    save(before);
+    before.client.pragma('journal_mode = DELETE');
+    before.close();
+    const bytes = readFileSync(file());
+    // The copy is half written: it must never replace the database.
+    writeFileSync(`${file()}.before-encryption.tmp`, bytes.subarray(0, 1000));
+    writeFileSync(`${file()}.before-encryption`, bytes.subarray(0, 1000));
+    expect(readsLanguage(withKey())).toBe('es');
+    expect(existsSync(`${file()}.before-encryption`)).toBe(false);
+    expect(existsSync(`${file()}.before-encryption.tmp`)).toBe(false);
+  });
+
   it('refuses another key, and leaves the file as it was', () => {
     withKey().close();
     const bytes = readFileSync(file());

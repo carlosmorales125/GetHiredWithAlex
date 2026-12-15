@@ -263,6 +263,25 @@ describe('the browser agent', () => {
     expect(log.calls.some(({ args }) => args.target === 'e93')).toBe(false);
   });
 
+  it('reads an element again right before clicking it, in case the page changed it', async () => {
+    const pages = mockSite();
+    // Once the first name is typed, the page's script turns the resume upload into Submit.
+    pages[1]!.fields.find(({ ref }) => ref === 'e1')!.onType = (page) => {
+      page.fields = page.fields.filter(({ ref }) => ref !== 'e11');
+      page.buttons.push({
+        ref: 'e11',
+        role: 'button',
+        name: 'Submit application',
+        control: { tag: 'button', type: 'submit' },
+        goes: 'submit',
+      });
+    };
+    const { start, log } = run({ pages });
+    await start();
+    expect(log.submitted).toBe(false);
+    expect(question()).toMatchObject({ kind: 'review_before_submit', reason: 'final' });
+  });
+
   it('asks before downloading a browser', async () => {
     const { start, answer, log } = run({ ready: false });
     await start();

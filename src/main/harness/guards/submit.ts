@@ -605,6 +605,8 @@ const FIELD_ROLES = new Set([
 export interface Control {
   tag: string;
   type: string | null;
+  /** The text it shows now, when Alex read it right before a click. */
+  text?: string | null;
 }
 
 /** Input types that only hold a value. Buttons, submit and image inputs are not among them. */

@@ -14,6 +14,8 @@ export interface FakeField {
   checked?: boolean;
   /** Typing into it does nothing. */
   stubborn?: boolean;
+  /** Runs after the user's text is typed in, as a page's own script would. */
+  onType?: (page: FakePage) => void;
 }
 export interface FakeButton {
   ref: string;
@@ -138,9 +140,11 @@ export function fakeBrowser(pages: FakePage[], options: { ready?: boolean } = {}
         return Promise.resolve({ tag: field.role === 'combobox' ? 'select' : 'input', type });
       }
       const button = current?.buttons.find((candidate) => candidate.ref === ref);
-      return Promise.resolve(
-        button?.control ?? (button ? { tag: 'button', type: 'submit' } : null),
-      );
+      if (!button) return Promise.resolve(null);
+      return Promise.resolve({
+        ...(button.control ?? { tag: 'button', type: 'submit' }),
+        text: button.name,
+      });
     },
     call: (tool, args) => {
       log.calls.push({ tool, args });
@@ -159,6 +163,7 @@ export function fakeBrowser(pages: FakePage[], options: { ready?: boolean } = {}
           const field = fieldOf(target!)!;
           log.typed.push({ ref: target!, text: args.text as string });
           if (!field.stubborn) field.value = args.text as string;
+          field.onType?.(current!);
           return Promise.resolve('');
         }
         case 'browser_select_option':

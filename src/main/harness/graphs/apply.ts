@@ -24,7 +24,7 @@ import { budgetState, checkAction, isAllowedAddress, type McpCall } from '../gua
 import { checkClaims } from '../guards/claims';
 import { checkFill, type Fill } from '../guards/fill';
 import { hideForModel } from '../guards/private-details';
-import type { Control } from '../guards/submit';
+import { clickKind, sendsForm, type Control } from '../guards/submit';
 import { textsIn } from '../guards/truth';
 import { prompts } from '../prompts';
 import type { AgentBrowser, GraphContext } from './context';
@@ -135,6 +135,55 @@ async function readPage(browser: AgentBrowser, signal: AbortSignal, fallbackUrl:
     buttons: pageButtons(snapshot.elements, controls),
   };
   return page;
+}
+
+/**
+ * A page's own script can change an element after Alex planned to click it. Right before each
+ * click, Alex reads the element again and checks it with the submit blocker. Null: click it.
+ */
+async function recheckClick(
+  browser: AgentBrowser,
+  ref: string,
+  planned: { action: { kind: string } },
+  page: PageState,
+  signal: AbortSignal,
+): Promise<
+  | { review: 'final'; next: 'review' }
+  | { takeoverReason: 'unknown_button'; next: 'takeover' }
+  | null
+> {
+  const fresh = await browser.describe(ref, signal);
+  const stop = { takeoverReason: 'unknown_button' as const, next: 'takeover' as const };
+  if (!fresh) return stop;
+  if (sendsForm(fresh) && planned.action.kind === 'upload')
+    return { review: 'final', next: 'review' };
+  if (planned.action.kind === 'upload') {
+    return fresh.tag === 'input' && fresh.type === 'file' ? null : stop;
+  }
+  const button = page.buttons.find((candidate) => candidate.ref === ref);
+  const field = page.fields.find(
+    (candidate) => candidate.ref === ref || candidate.choices?.some((choice) => choice.ref === ref),
+  );
+  const role = button?.role ?? field?.type ?? 'button';
+  const named =
+    button?.name ??
+    field?.choices?.find((choice) => choice.ref === ref)?.label ??
+    field?.label ??
+    '';
+  const names = [named, fresh.text ?? ''].filter((name) => name.trim() !== '');
+  const kinds = (names.length > 0 ? names : ['']).map((name) =>
+    clickKind({
+      role,
+      name,
+      href: button?.href ?? null,
+      // On a page with a form, an apply word means sending.
+      filledOnPage: page.fields.length > 0,
+      control: fresh,
+    }),
+  );
+  if (kinds.includes('submit')) return { review: 'final', next: 'review' };
+  if (kinds.includes('unknown')) return stop;
+  return null;
 }
 
 /** The plan's route, for the edges. */
@@ -357,11 +406,24 @@ export function buildApply({ openJob, browser, modelFor, retry, spent, secrets }
         });
         if (!check.ok) return {};
         const calls: McpCall[] = check.calls;
-        for (const { tool, args } of calls) await needBrowser(browser).call(tool, args, signal);
+        for (const { tool, args } of calls) {
+          if (tool === 'browser_click') {
+            const stopped = await recheckClick(
+              needBrowser(browser),
+              args.target as string,
+              planned!,
+              page,
+              signal,
+            );
+            if (stopped) return { plan: [], ...stopped };
+          }
+          await needBrowser(browser).call(tool, args, signal);
+        }
         const key = questionKey(planned!.label);
         const { action } = planned!;
         const isValue = action.kind === 'fill' || action.kind === 'choose';
         return {
+          next: 'done',
           steps: state.steps + 1,
           ...(isValue ? { tries: { ...state.tries, [key]: (state.tries[key] ?? 0) + 1 } } : {}),
           ...(action.kind === 'upload'
@@ -614,7 +676,16 @@ export function buildApply({ openJob, browser, modelFor, retry, spent, secrets }
           'takeover',
         ],
       )
-      .addEdge('execute_action', 'verify_step')
+      .addConditionalEdges(
+        'execute_action',
+        ({ next }: State) =>
+          next === 'review'
+            ? 'review_before_submit'
+            : next === 'takeover'
+              ? 'takeover'
+              : 'verify_step',
+        ['review_before_submit', 'takeover', 'verify_step'],
+      )
       .addConditionalEdges(
         'verify_step',
         ({ next }: State) => (next === 'guard' ? 'guard_action' : 'snapshot_page'),

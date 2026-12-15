@@ -1,0 +1,98 @@
+import { execFileSync } from 'node:child_process';
+import { mkdtempSync, rmSync } from 'node:fs';
+import { createServer, type Server } from 'node:http';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import type { AddressInfo } from 'node:net';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { findBrowser } from '../../src/main/mcp/browsers';
+import { McpClient, mcpArgs, mcpCliPath } from '../../src/main/mcp/client';
+
+/** Needs Google Chrome. Runs headless, in a profile kept in memory. */
+const chrome = findBrowser() === 'chrome' && process.platform !== 'win32';
+let server: Server;
+let url: string;
+beforeAll(async () => {
+  server = createServer((_, response) => {
+    response.setHeader('content-type', 'text/html');
+    response.end('<title>Apply</title><label>First name <input name="first"></label>');
+  });
+  await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
+  url = `http://127.0.0.1:${(server.address() as AddressInfo).port}/`;
+});
+afterAll(() => new Promise((resolve) => server.close(resolve)));
+
+/** Browsers started with this profile: their main process only. */
+const browsersUsing = (profile: string) =>
+  execFileSync('ps', ['-ax', '-o', 'pid=,command='], { encoding: 'utf8' })
+    .split('\n')
+    .filter((line) => line.includes(`--user-data-dir=${profile}`) && !line.includes('--type='));
+
+const alive = (pid: number) => {
+  try {
+    process.kill(pid, 0);
+    return true;
+  } catch {
+    return false;
+  }
+};
+
+describe('McpClient', () => {
+  it('builds the arguments Alex starts Playwright MCP with', () => {
+    expect(
+      mcpArgs({
+        browser: 'chrome',
+        profile: '/data/browser-profile',
+        output: '/data/agent-output',
+        proxy: 'http://127.0.0.1:9000',
+        headless: false,
+      }),
+    ).toEqual([
+      '--browser',
+      'chrome',
+      '--user-data-dir',
+      '/data/browser-profile',
+      '--output-dir',
+      '/data/agent-output',
+      '--proxy-server',
+      'http://127.0.0.1:9000',
+      '--timeout-action',
+      '15000',
+      '--timeout-navigation',
+      '60000',
+    ]);
+  });
+
+  it.skipIf(!chrome)(
+    'opens a page and reads it, starts again after a crash, and leaves nothing running',
+    { timeout: 120_000 },
+    async () => {
+      const profile = mkdtempSync(join(tmpdir(), 'alex profile '));
+      const client = new McpClient({
+        command: process.execPath,
+        cliPath: mcpCliPath(),
+        args: ['--browser', 'chrome', '--headless', '--user-data-dir', profile],
+      });
+      await client.call('browser_navigate', { url });
+      const snapshot = await client.call('browser_snapshot', {});
+      expect(snapshot).toContain('First name');
+
+      const first = client.pid!;
+      process.kill(first, 'SIGKILL');
+      await expect.poll(() => client.running).toBe(false);
+      await client.call('browser_navigate', { url });
+      expect(await client.call('browser_snapshot', {})).toContain('First name');
+      const second = client.pid!;
+      expect(second).not.toBe(first);
+
+      // The browser of the crashed run is gone too: none is left using the profile.
+      expect(browsersUsing(profile)).toHaveLength(1);
+
+      await client.close();
+      await expect.poll(() => alive(second)).toBe(false);
+      await expect.poll(() => browsersUsing(profile)).toEqual([]);
+      expect(client.running).toBe(false);
+      rmSync(profile, { recursive: true, force: true });
+    },
+  );
+});

@@ -26,6 +26,8 @@
     "db:generate": "drizzle-kit generate"
   },
   "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "@playwright/mcp": "0.0.87",
     "better-sqlite3": "npm:better-sqlite3-multiple-ciphers@13.2.0"
   },
   "devDependencies": {

@@ -29,7 +29,8 @@ export function readEnvironment() {
       ? join(process.resourcesPath, 'migrations')
       : join(root, 'src/main/db/migrations'),
     databaseFile: join(userData, 'alex.db'),
-    documentsFolder: join(userData, 'files'),
+    /** Where exported resumes and cover letters go: the user's Documents, or a test's own folder. */
+    documentsFolder: testHooks ? join(userData, 'files') : join(app.getPath('documents'), 'Alex'),
     secretsFile: join(userData, 'secrets.bin'),
     /** Tests use a stand-in on this computer. */
     openRouterUrl: (!app.isPackaged && process.env.ALEX_OPENROUTER_URL) || 'https://openrouter.ai',

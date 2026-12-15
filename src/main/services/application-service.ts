@@ -1,3 +1,4 @@
+import { basename } from 'node:path';
 import { randomUUID } from 'node:crypto';
 import { and, eq, sql } from 'drizzle-orm';
 import { z } from 'zod';
@@ -24,6 +25,7 @@ import { graphContracts } from '@shared/harness';
 import type { Job } from '@shared/job';
 import type { AlexDatabase } from '../db';
 import { applications as table, documents } from '../db/schema';
+import type { ExportedFile } from '../documents/export';
 import { parseOr } from './parse-or';
 import type { RunService } from './run-service';
 
@@ -36,8 +38,28 @@ interface Options {
   resumes: () => ResumeForRun[];
   /** The language to write the documents for this job in. */
   languageFor: (job: Job) => string;
+  /** Writes the approved documents as files. */
+  exportDocuments?: (
+    application: { id: string; jobId: string; resumeId: string | null; language: string },
+    documents: { resume: TailoredResume; letter: Letter },
+  ) => Promise<{ folder: string; files: ExportedFile[] }>;
   onChange: () => void;
 }
+
+const filesSchema = z.union([
+  z.object({
+    folder: z.string(),
+    files: z.array(
+      z.object({
+        kind: z.enum(['resume', 'letter']),
+        format: z.enum(['pdf', 'docx']),
+        path: z.string(),
+      }),
+    ),
+  }),
+  z.object({ failed: z.literal(true) }),
+]);
+const filesOf = (row: Row) => parseOr(filesSchema.nullable(), row.filesJson, null);
 type Row = typeof table.$inferSelect;
 
 const statusSchema = z.enum(APPLICATION_STATUSES);
@@ -45,6 +67,7 @@ const fitsOf = (row: Row) => parseOr(z.array(resumeFitSchema), row.fitsJson, [])
 
 function toSummary(row: Row): ApplicationSummary {
   const status = statusSchema.safeParse(row.status).data ?? 'waiting';
+  const files = filesOf(row);
   return {
     id: row.id,
     jobId: row.jobId,
@@ -54,6 +77,11 @@ function toSummary(row: Row): ApplicationSummary {
     language: row.language,
     runId: status === 'working' ? row.id : null,
     answered: row.answerJson !== null,
+    files:
+      files && 'files' in files
+        ? files.files.map(({ kind, format, path }) => ({ kind, format, name: basename(path) }))
+        : [],
+    exportFailed: files !== null && 'failed' in files,
     updatedAt: row.updatedAt,
   };
 }
@@ -137,6 +165,43 @@ export class ApplicationService {
     void runs.start('application', input, next.id);
   }
 
+  /** Where one of the application's files is, if it was written. */
+  fileOf(id: string, kind: 'resume' | 'letter', format: 'pdf' | 'docx'): string | null {
+    const row = this.row(id);
+    const files = row && filesOf(row);
+    if (!files || !('files' in files)) return null;
+    return files.files.find((file) => file.kind === kind && file.format === format)?.path ?? null;
+  }
+
+  folderOf(id: string): string | null {
+    const row = this.row(id);
+    const files = row && filesOf(row);
+    return files && 'folder' in files ? files.folder : null;
+  }
+
+  /**
+   * Writes the files from the approved documents, or the latest saved versions. Never before the
+   * user approved them.
+   */
+  async exportFiles(id: string, given?: { resume: TailoredResume; letter: Letter }): Promise<void> {
+    const row = this.row(id);
+    const exporter = this.options.exportDocuments;
+    if (!row || row.status !== 'documents_ready' || !exporter) return;
+    const latest = <K extends 'resume' | 'letter'>(kind: K) =>
+      this.documents(id).findLast((version) => version.kind === kind)?.content;
+    const resume = given?.resume ?? (latest('resume') as TailoredResume | undefined);
+    const letter = given?.letter ?? (latest('letter') as Letter | undefined);
+    if (!resume || !letter) return;
+    const application = { id, jobId: row.jobId, resumeId: row.resumeId, language: row.language };
+    let filesJson: string;
+    try {
+      filesJson = JSON.stringify(await exporter(application, { resume, letter }));
+    } catch {
+      filesJson = JSON.stringify({ failed: true });
+    }
+    if (this.row(id)) this.change(id, { filesJson });
+  }
+
   /** Every version of the application's documents, oldest first. */
   documents(id: string): DocumentVersion[] {
     const rows =
@@ -209,6 +274,8 @@ export class ApplicationService {
           // The user may have switched while reviewing.
           ...(language ? { language } : {}),
         });
+        if (!declined && tailored && letter)
+          void this.exportFiles(row.id, { resume: tailored, letter });
       }
       void this.options.runs.discard(view.id);
       return;

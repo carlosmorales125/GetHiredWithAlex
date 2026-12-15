@@ -33,6 +33,8 @@ export function registerHandlers(
     onDownloadProgress: (progress: { model: string; fraction: number | null }) => void;
     appearance: () => Appearance;
     focusApp: () => void;
+    /** Words for the save dialog, in the interface's language. */
+    saveCopyWords: (format: 'pdf' | 'docx') => { title: string; fileType: string };
   },
 ): void {
   const {
@@ -135,6 +137,25 @@ export function registerHandlers(
   handle('applications:answer', ({ id, answer }) => applications.answer(id, answer));
   handle('applications:remove', (id) => applications.remove(id));
   handle('applications:documents', (id) => applications.documents(id));
+  handle('applications:openFile', async ({ id, kind, format }) => {
+    const path = applications.fileOf(id, kind, format);
+    return path !== null && (await services.system.openFile(path));
+  });
+  handle('applications:saveCopy', async ({ id, kind, format }) => {
+    const path = applications.fileOf(id, kind, format);
+    if (!path) return 'failed';
+    return services.system
+      .saveCopy(path, services.saveCopyWords(format))
+      .catch(() => 'failed' as const);
+  });
+  handle('applications:showFiles', (id) => {
+    // Shows the folder with the resume selected, so the user sees where the files are.
+    const path = applications.fileOf(id, 'resume', 'pdf') ?? applications.folderOf(id);
+    if (!path) return false;
+    services.system.showInFolder(path);
+    return true;
+  });
+  handle('applications:exportFiles', (id) => applications.exportFiles(id));
   handle('applications:saveDocuments', ({ id, ...documents }) =>
     applications.saveDocuments(id, documents),
   );

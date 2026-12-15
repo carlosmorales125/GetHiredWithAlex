@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Page } from '@playwright/test';
 import { physicianJob } from '../fixtures/jobs/postings';
+import { readPdfRuns } from '../fixtures/pdf-text';
 import { startModelServer, type ModelServer } from '../fixtures/local-server';
 import { expect, resize, root, test } from './app';
 import { layoutProblems, showTheme, violationsOn } from './layout';
@@ -127,7 +128,7 @@ async function reachReview(page: Page) {
 test('the user reads, changes, has rewritten and approves the documents', async ({
   launch,
 }, info) => {
-  const { page } = await launch(local());
+  const { app, page } = await launch(local());
   await reachReview(page);
   // Alex tried three times, and shows what it still couldn't confirm.
   const problems = page.getByRole('region', { name: "Alex couldn't confirm these" });
@@ -167,6 +168,33 @@ test('the user reads, changes, has rewritten and approves the documents', async 
 
   await page.getByRole('button', { name: 'Approve documents' }).click();
   await expect(page.getByText('Your resume and cover letter are ready.')).toBeVisible();
+
+  // Written on this computer, with the contact details no model saw.
+  const files = page.getByRole('region', { name: 'Your documents' });
+  await expect(files.getByRole('listitem')).toHaveCount(4);
+  await expect(files).toContainText('Daniel_Reyes_Soto_Resume_Magnolia_Family_Clinic.pdf');
+  await expect(files).toContainText('Daniel_Reyes_Soto_Cover_letter_Magnolia_Family_Clinic.docx');
+  const copy = info.outputPath('copy of resume.pdf');
+  await app.evaluate(({ dialog }, path) => {
+    dialog.showSaveDialog = () => Promise.resolve({ canceled: false, filePath: path });
+  }, copy);
+  await files.getByRole('button', { name: 'Save a copy Resume, PDF' }).click();
+  await expect(page.getByRole('status')).toHaveText('The copy is saved.');
+  const pdf = readFileSync(copy);
+  const text = readPdfRuns(pdf).flat().join(' ');
+  expect(text).toContain('Daniel Reyes Soto');
+  expect(text).toContain('daniel.reyes@example.org');
+  expect(text).toContain('Backend developer who moves services without downtime.');
+  expect(pdf.toString('latin1')).not.toContain('/Subtype /Type3');
+  for (const chat of server.chats) {
+    expect(JSON.stringify(chat.body)).not.toContain('daniel.reyes@example.org');
+  }
+
+  await app.evaluate(({ shell }) => {
+    shell.openPath = () => Promise.resolve('');
+  });
+  await files.getByRole('button', { name: 'Open Cover letter, Word' }).click();
+  await expect(files.getByRole('alert')).toHaveCount(0);
   const id = await page.evaluate(async () => (await window.api.applications.list())[0]!.id);
   const versions = await page.evaluate((one) => window.api.applications.documents(one), id);
   expect(versions.map(({ kind, author }) => `${kind} ${author}`)).toEqual([

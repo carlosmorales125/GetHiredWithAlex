@@ -9,6 +9,8 @@ import {
 import { nurseResume } from '../fixtures/jobs/postings';
 
 const words: DocumentWords = {
+  resume: 'Resume',
+  coverLetter: 'Cover letter',
   section: (name) =>
     (
       ({

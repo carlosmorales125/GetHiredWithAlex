@@ -3,12 +3,21 @@ import { Screen } from '@/components/screen';
 import { ResumeLibrary } from '@/components/resumes/library';
 import { AgentSettings } from '@/components/settings/agent-settings';
 import { AppearanceSettings, LanguageSettings } from '@/components/settings/appearance-settings';
+import { DocumentSettings } from '@/components/settings/document-settings';
 import { Section } from '@/components/settings/fields';
 import { LocalSettings } from '@/components/settings/local-settings';
 import { ModelSettings } from '@/components/settings/model-settings';
 import { OpenRouterSettings } from '@/components/settings/openrouter-settings';
 
-const SECTIONS = ['providers', 'models', 'resumes', 'agent', 'appearance', 'language'] as const;
+const SECTIONS = [
+  'providers',
+  'models',
+  'resumes',
+  'agent',
+  'appearance',
+  'language',
+  'documents',
+] as const;
 
 export function Settings({ takeFocus }: { takeFocus: boolean }) {
   const { t } = useTranslation('settings');
@@ -47,6 +56,7 @@ export function Settings({ takeFocus }: { takeFocus: boolean }) {
       <AgentSettings />
       <AppearanceSettings />
       <LanguageSettings />
+      <DocumentSettings />
     </Screen>
   );
 }

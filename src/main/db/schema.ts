@@ -97,6 +97,8 @@ export const applications = sqliteTable('applications', {
   language: text('language').notNull(),
   /** An answer given while Alex was busy. It is sent when Alex is free. */
   answerJson: text('answer_json'),
+  /** The files written from the approved documents, or that writing them failed. */
+  filesJson: text('files_json'),
   createdAt: integer('created_at').notNull(),
   updatedAt: integer('updated_at').notNull(),
 });

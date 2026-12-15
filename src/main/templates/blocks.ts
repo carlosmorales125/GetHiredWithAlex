@@ -31,6 +31,9 @@ export interface Contact {
 
 /** The words a document needs, in the document's language. */
 export interface DocumentWords {
+  /** For file names. */
+  resume: string;
+  coverLetter: string;
   section: (name: SectionName | 'summary') => string;
   dates: (start: string, end: string) => string;
   degree: (degree: string, field: string) => string;

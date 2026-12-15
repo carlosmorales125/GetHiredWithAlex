@@ -144,5 +144,23 @@
       "button": "Write both again",
       "lead": "Alex writes the resume and the cover letter again. Your versions so far stay in the list above."
     }
+  },
+  "files": {
+    "title": "Your documents",
+    "lead": "Alex saved them on this computer, as PDF and Word files. You can send them yourself, or open them to read once more.",
+    "writing": "Saving your documents…",
+    "failed": "Alex couldn't save the files. Check that your disk isn't full, then try again.",
+    "retry": "Try again",
+    "resume": "Resume",
+    "letter": "Cover letter",
+    "pdf": "PDF",
+    "docx": "Word",
+    "item": "{document}, {format}",
+    "open": "Open",
+    "saveCopy": "Save a copy",
+    "show": "Show in folder",
+    "saved": "The copy is saved.",
+    "openFailed": "This file couldn't be opened. It may have been moved or deleted.",
+    "saveFailed": "The copy couldn't be saved. Try another folder."
   }
 }

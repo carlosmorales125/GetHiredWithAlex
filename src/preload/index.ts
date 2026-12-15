@@ -82,6 +82,10 @@ const api = {
     answer: (input: IpcInput<'applications:answer'>) => invoke('applications:answer', input),
     remove: (id: string) => invoke('applications:remove', id),
     documents: (id: string) => invoke('applications:documents', id),
+    openFile: (input: IpcInput<'applications:openFile'>) => invoke('applications:openFile', input),
+    saveCopy: (input: IpcInput<'applications:saveCopy'>) => invoke('applications:saveCopy', input),
+    showFiles: (id: string) => invoke('applications:showFiles', id),
+    exportFiles: (id: string) => invoke('applications:exportFiles', id),
     saveDocuments: (input: IpcInput<'applications:saveDocuments'>) =>
       invoke('applications:saveDocuments', input),
     onChanged: subscribe('applications:changed'),

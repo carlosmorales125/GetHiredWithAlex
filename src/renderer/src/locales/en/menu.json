@@ -56,5 +56,12 @@
     "title": "Save a copy",
     "pdf": "PDF document",
     "docx": "Word document"
+  },
+  "tray": {
+    "tooltip": "Alex",
+    "show": "Show Alex",
+    "pause": "Pause the queue",
+    "resume": "Resume the queue",
+    "quit": "Quit Alex"
   }
 }

@@ -70,6 +70,7 @@ export function registerHandlers(
     version: app.getVersion(),
     database: services.database,
     encrypted: services.encrypted,
+    tray: process.platform !== 'darwin',
   }));
   handle('app:ping', async () => {
     const start = performance.now();

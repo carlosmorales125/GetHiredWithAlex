@@ -254,5 +254,15 @@
   },
   "letters": {
     "title": "Cover letters"
+  },
+  "queue": {
+    "title": "Queue",
+    "description": "Alex works on the jobs you add one at a time, in the order of the queue on the Jobs screen.",
+    "max": "Most jobs in the queue",
+    "onStart": "When Alex starts",
+    "resume": "Go on with the queue",
+    "ask": "Wait until I resume it",
+    "tray": "Keep working in the tray when I close the window",
+    "trayHint": "Alex keeps working on the queue until you quit it from the icon in the tray."
   }
 }

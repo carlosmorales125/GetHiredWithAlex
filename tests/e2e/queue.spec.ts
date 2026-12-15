@@ -187,5 +187,45 @@ for (const [name, extra] of [
       await showTheme(page, theme);
       expect(await violationsOn(page)).toEqual([]);
     }
+    // And its settings.
+    await page.getByRole('navigation').getByRole('button', { name: 'Settings' }).click();
+    await expect(page.getByRole('heading', { name: 'Queue' })).toBeVisible();
+    for (const theme of ['light', 'dark'] as const) {
+      await showTheme(page, theme);
+      expect(await violationsOn(page)).toEqual([]);
+    }
   });
 }
+
+test('the queue holds as many jobs as Settings say, and can wait for the user after a start', async ({
+  launch,
+}) => {
+  const first = await launch(env({ ALEX_QUEUE_BATCH: 'read' }));
+  const { page } = first;
+  await page.getByRole('navigation').getByRole('button', { name: 'Settings' }).click();
+  const most = page.getByLabel('Most jobs in the queue');
+  await most.fill('1');
+  await page.getByRole('radio', { name: 'Wait until I resume it' }).check();
+  await expect
+    .poll(() => page.evaluate(() => window.api.settings.get()))
+    .toMatchObject({
+      settings: { queue_max: 1, queue_on_start: 'ask' },
+    });
+
+  await page.getByRole('navigation').getByRole('button', { name: 'Jobs' }).click();
+  await queue(page).getByRole('button', { name: 'Pause' }).click();
+  await page.getByRole('tab', { name: 'Paste a posting' }).click();
+  await addPosting(page, CLINICS[0]!);
+  await page.getByLabel('Text of the job posting').fill(postingAt(CLINICS[1]!));
+  await page.getByRole('button', { name: 'Add this job' }).click();
+  await expect(page.getByRole('status')).toHaveText(
+    /^This posting wasn't added, because the queue is full\. It holds 1 job;/,
+  );
+
+  // Resumed before quitting: on the next start, Alex waits for the user all the same.
+  await queue(page).getByRole('button', { name: 'Resume' }).click();
+  await first.app.close();
+  const next = await launch(env({ ALEX_QUEUE_BATCH: 'read' }));
+  await next.page.getByRole('navigation').getByRole('button', { name: 'Jobs' }).click();
+  await expect(queue(next.page).getByText(/^The queue is paused/)).toBeVisible();
+});

@@ -122,3 +122,37 @@ export function Select(props: {
     </div>
   );
 }
+
+/** A number saved as the user types, kept between `min` and `max`. */
+export function NumberField(props: {
+  label: string;
+  value: number;
+  min: number;
+  max: number;
+  step: number;
+  onChange: (value: number) => void;
+}) {
+  const id = useId();
+  return (
+    <div>
+      <label htmlFor={id} className="font-semibold">
+        {props.label}
+      </label>
+      <input
+        id={id}
+        type="number"
+        min={props.min}
+        max={props.max}
+        step={props.step}
+        defaultValue={props.value}
+        onChange={(event) => {
+          const value = Number(event.target.value);
+          if (event.target.value === '' || !Number.isFinite(value)) return;
+          const kept = Math.min(props.max, Math.max(props.min, value));
+          props.onChange(props.step < 1 ? Math.round(kept * 100) / 100 : Math.round(kept));
+        }}
+        className={`mt-1 ${fieldClass}`}
+      />
+    </div>
+  );
+}

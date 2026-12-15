@@ -68,6 +68,8 @@ export const appInfoSchema = z.object({
   /** `error` means settings are kept in memory only. */
   database: z.enum(['ok', 'error', 'locked']),
   encrypted: z.boolean(),
+  /** Whether Alex can keep working in the tray once its window is closed (not on macOS). */
+  tray: z.boolean(),
 });
 export type AppInfo = z.infer<typeof appInfoSchema>;
 

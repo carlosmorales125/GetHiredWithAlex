@@ -12,6 +12,7 @@ import { Section } from '@/components/settings/fields';
 import { LocalSettings } from '@/components/settings/local-settings';
 import { ModelSettings } from '@/components/settings/model-settings';
 import { OpenRouterSettings } from '@/components/settings/openrouter-settings';
+import { QueueSettings } from '@/components/settings/queue-settings';
 
 const SECTIONS = [
   'providers',
@@ -19,6 +20,7 @@ const SECTIONS = [
   'details',
   'resumes',
   'letters',
+  'queue',
   'agent',
   'appearance',
   'language',
@@ -68,6 +70,7 @@ export function Settings({ takeFocus }: { takeFocus: boolean }) {
         <ResumeLibrary item="h3" />
       </Section>
       <LetterSettings />
+      <QueueSettings />
       <AgentSettings />
       <AppearanceSettings />
       <LanguageSettings />

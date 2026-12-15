@@ -49,7 +49,9 @@ export function Apply({
   const resume = useMutation({ mutationFn: () => window.api.harness.resume(id) });
   const open = useMutation({ mutationFn: () => window.api.apply.openJob(id) });
   const parsed = applyQuestionSchema.safeParse(run?.question);
-  const question = run?.status === 'question' && parsed.success ? parsed.data : null;
+  // An answer given while Alex was busy waits its turn; the question is answered.
+  const question =
+    run?.status === 'question' && parsed.success && !application.answered ? parsed.data : null;
   const busy = start.data === false || answer.data === false;
   const reply = (given: ApplyAnswer, news?: string) =>
     answer.mutate(given, { onSuccess: (ok) => ok && news && announce(news) });

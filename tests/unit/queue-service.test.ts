@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { QueueStack } from './queue-stack';
+import { RESUME, QueueStack } from './queue-stack';
 
 let stack: QueueStack;
 beforeEach(() => {
@@ -207,6 +207,67 @@ describe('the queue', () => {
     await settle();
     expect(stack.commands()).toHaveLength(2);
     expect(stack.queue.view().items).toEqual([]);
+  });
+
+  it('waits for the user when there is no resume to prepare documents from, without trying again and again', async () => {
+    stack.resumes = [];
+    let asked = 0;
+    stack.writingNoticeRead = () => {
+      asked++;
+      return Promise.resolve(true);
+    };
+    const [first, second] = add(LINKS.slice(0, 2));
+    await stack.waitForCommands(1);
+    stack.finishRead(first!, 'Acme');
+    await stack.waitForCommands(2);
+    stack.finishRead(second!, 'Birch');
+    await settle();
+    expect(asked).toBeLessThanOrEqual(2);
+    expect(stack.queue.view().items).toEqual([
+      expect.objectContaining({ jobId: first, state: 'needs_you', waitingFor: 'no_resume' }),
+      expect.objectContaining({ jobId: second, state: 'needs_you', waitingFor: 'no_resume' }),
+    ]);
+
+    // A resume is ready: both go on.
+    stack.resumes = [RESUME];
+    stack.queue.resumesChanged();
+    await stack.waitForCommands(3);
+    expect(stack.started().at(-1)!.graph).toBe('application');
+  });
+
+  it('starts nothing that was on its way when the user paused or took the job out', async () => {
+    const notice = Promise.withResolvers<boolean>();
+    stack.writingNoticeRead = () => notice.promise;
+    const [first] = add(LINKS.slice(0, 1));
+    await stack.waitForCommands(1);
+    stack.finishRead(first!, 'Acme');
+    await settle();
+    // The notice check is still on its way when the user pauses.
+    await stack.queue.pause();
+    notice.resolve(true);
+    await settle();
+    expect(stack.commands()).toHaveLength(1);
+    expect(stack.applications.list()).toEqual([]);
+  });
+
+  it('keeps an answer given while busy until its question is back after a restart', async () => {
+    const [first, second] = add(LINKS.slice(0, 2));
+    await stack.waitForCommands(1);
+    stack.finishRead(first!, 'Acme');
+    await stack.waitForCommands(2);
+    const application = stack.applicationOf(first!);
+    stack.ask(application);
+    await stack.waitForCommands(3);
+    // Alex reads the second job; the user answers the first meanwhile.
+    expect(await stack.applications.answer(application, { action: 'decline' })).toBe(true);
+    expect(stack.applications.get(application)!.answered).toBe(true);
+    void second;
+
+    // A restart: every run counts as stopped until the worker has its questions back.
+    stack.create();
+    stack.queue.next();
+    await settle();
+    expect(stack.applications.get(application)!.answered).toBe(true);
   });
 
   it('puts something the user started next in line', async () => {

@@ -45,6 +45,8 @@ export class QueueStack {
   /** Work the user waits for, which comes before the queue. */
   before: { started: number; ready: boolean } = { started: 0, ready: false };
   writingNoticeRead: () => Promise<boolean> = () => Promise.resolve(true);
+  /** The base resumes that are ready. */
+  resumes = [RESUME];
 
   constructor() {
     this.database = openDatabase({
@@ -86,7 +88,7 @@ export class QueueStack {
       database,
       runs: this.runs,
       job: (id) => this.jobs.get(id)?.job ?? null,
-      resumes: () => [RESUME],
+      resumes: () => this.resumes,
       languageFor: () => 'en',
       exportDocuments: () =>
         Promise.resolve({

@@ -142,6 +142,12 @@ export class ApplicationService {
     return this.rows().map((row) => toSummary(row, costs(row)));
   }
 
+  /** A job's application, without adding up its cost: for the queue, which asks often. */
+  forJob(jobId: string): ApplicationSummary | null {
+    const row = this.options.database?.db.select().from(table).where(eq(table.jobId, jobId)).get();
+    return row ? toSummary(row) : null;
+  }
+
   get(id: string): ApplicationSummary | null {
     const row = this.row(id);
     return row ? toSummary(row, this.costs()(row)) : null;
@@ -281,9 +287,13 @@ export class ApplicationService {
     const { runs } = this.options;
     const row = this.row(id);
     if (!row?.answerJson || runs.busy) return false;
+    const status = runs.list().find((view) => view.id === id)?.status;
+    // Stopped, as after a restart until the worker has its question back: the answer waits.
+    if (status === 'stopped' || status === 'failed' || status === 'running') return false;
     const answer: unknown = JSON.parse(row.answerJson);
     this.change(id, { answerJson: null });
-    if (runs.list().find((view) => view.id === id)?.status !== 'question') return false;
+    // Its run is done or gone: the answer has nothing left to answer.
+    if (status !== 'question') return false;
     void runs.answer(id, answer);
     return true;
   }

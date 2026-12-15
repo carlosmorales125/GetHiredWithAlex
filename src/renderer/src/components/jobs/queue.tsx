@@ -107,9 +107,11 @@ function NeedsYou({ item, job }: { item: QueueItem; job: JobSummary | undefined 
   const takeOut = useMutation({ mutationFn: () => window.api.queue.remove(item.jobId) });
   const open = () =>
     navigate(
-      item.applicationId
-        ? { screen: 'jobs', application: item.applicationId }
-        : { screen: 'jobs', job: item.jobId },
+      item.waitingFor === 'no_resume'
+        ? { screen: 'resumes' }
+        : item.applicationId
+          ? { screen: 'jobs', application: item.applicationId }
+          : { screen: 'jobs', job: item.jobId },
     );
   const name = (job && jobName(job)) ?? t('list.untitled');
   return (
@@ -224,8 +226,11 @@ function UpNext(props: {
           variant="outline"
           aria-labelledby={`${base}-out ${base}-name`}
           onClick={() => {
-            // This item goes away; the focus goes to the list's heading.
-            document.getElementById('queue-next')?.focus();
+            // This item goes away; the focus goes to the list's heading, or the queue's when the
+            // list goes too.
+            document
+              .getElementById(props.first && props.last ? 'queue-title' : 'queue-next')
+              ?.focus();
             takeOut.mutate();
           }}
         >
@@ -261,7 +266,7 @@ export function Queue() {
   const running = working ? ((workingJob && jobName(workingJob)) ?? t('list.untitled')) : null;
   return (
     <section aria-labelledby="queue-title" className="mt-10">
-      <h2 id="queue-title" className="text-2xl font-bold">
+      <h2 id="queue-title" tabIndex={-1} className="text-2xl font-bold outline-none">
         {t('queue.title')}
       </h2>
       <StatusLine view={view} running={running} />

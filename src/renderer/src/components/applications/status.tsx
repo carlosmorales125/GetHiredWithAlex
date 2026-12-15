@@ -10,6 +10,7 @@ export function stateOf(application: ApplicationSummary, run: RunView | undefine
   if (application.status === 'applying') {
     if (run?.status === 'failed' || run?.status === 'stopped') return run.status;
     const question = applyQuestionSchema.safeParse(run?.question);
+    if (run?.status === 'question' && application.answered) return 'answered';
     if (run?.status === 'question' && question.success) {
       return question.data.kind === 'await_manual_outcome' ? 'applying_yourself' : 'question';
     }

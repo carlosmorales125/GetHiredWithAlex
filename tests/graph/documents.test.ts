@@ -65,11 +65,11 @@ function setup(script: unknown[]) {
     emit: (event) => events.push(event),
     retryDelayMs: 1,
   });
-  const start = (resumes: ResumeForRun[] = [nurseResume]) =>
+  const start = (resumes: ResumeForRun[] = [nurseResume], extra: Record<string, unknown> = {}) =>
     runner.start({
       runId,
       graph: 'application',
-      input: { job: nurseJob, resumes, language: 'en' },
+      input: { job: nurseJob, resumes, language: 'en', ...extra },
     });
   const answer = (given: unknown) => runner.answer({ runId, graph: 'application', answer: given });
   const prompts = () => requests.map(({ prompt }) => prompt.version);
@@ -89,6 +89,36 @@ const result = () => {
   expect(last()).toMatchObject({ type: 'harness:done' });
   return graphContracts.application.result.parse((last().payload as { result: unknown }).result);
 };
+
+describe('values kept in Your details', () => {
+  const known = [
+    { key: 'email.primary', value: 'maya.okafor@example.com' },
+    { key: 'phone.primary', value: '+1 404 555 0142' },
+    { key: 'address.street', value: '18 Magnolia Lane' },
+    { key: 'job.1.supervisor', value: 'Linda Park' },
+    { key: 'job.1.supervisorContact', value: 'linda.park@peachtree.example' },
+  ];
+  const secrets = ['okafor@', '555 0142', '555-0142', 'Magnolia', 'Linda Park', 'linda.park@'];
+
+  it('never reach a model, and come back in the documents', async () => {
+    const resume = structuredClone(nurseResume);
+    resume.resume.summary =
+      'Charge nurse. Reach me at maya.okafor@example.com or (404) 555-0142, 18 Magnolia Lane.';
+    resume.resume.work[0]!.highlights.push(
+      'Reported to Linda Park (linda.park@peachtree.example) on night shifts.',
+    );
+    const { start, requests } = setup([
+      fits,
+      { ...tailoring(), summary: 'Charge nurse. Reach me at {{email.primary}}.' },
+      letter(),
+    ]);
+    await start([resume], { known });
+    const sent = JSON.stringify(requests);
+    for (const secret of secrets) expect(sent).not.toContain(secret);
+    expect(sent).toContain('{{job.1.supervisor}}');
+    expect(review().resume.summary).toBe('Charge nurse. Reach me at maya.okafor@example.com.');
+  });
+});
 
 describe('writing the documents', () => {
   it('writes the resume and the letter, then always stops for the user', async () => {

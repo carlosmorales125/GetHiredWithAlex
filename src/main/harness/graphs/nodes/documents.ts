@@ -1,3 +1,4 @@
+import type { KnownValue } from '@shared/personal';
 import { interrupt } from '@langchain/langgraph';
 import { z } from 'zod';
 import {
@@ -15,7 +16,7 @@ import {
 } from '@shared/application';
 import type { Job } from '@shared/job';
 import { checkLetter } from '../../guards/letter';
-import { hideContacts } from '../../guards/private-details';
+import { hideForModel } from '../../guards/private-details';
 import { assemble, checkTailored, entriesOf, tailoredAnswerSchema } from '../../guards/tailored';
 import { prompts } from '../../prompts';
 import { estimateTokens } from '../../tokens';
@@ -64,6 +65,7 @@ interface DocumentState extends LetterStyleState {
   job: Job | null;
   language: string;
   resumes: ResumeForRun[];
+  known: KnownValue[];
   resumeId: string | null;
   draftResume: z.infer<typeof draftResumeSchema> | null;
   resumeAttempts: number;
@@ -101,9 +103,9 @@ const texts = (problems: ClaimProblem[]) => problems.map(({ text }) => text);
 /** Rewrites the base resume for this job. Facts are copied from it by code. */
 export function tailorResume({ modelFor }: GraphContext) {
   return async (state: DocumentState, { signal }: { signal?: AbortSignal }): Promise<Update> => {
-    const { job, language, wish, rewriteFrom, draftResume, resumeAttempts } = state;
+    const { job, language, wish, rewriteFrom, draftResume, resumeAttempts, known } = state;
     const base = baseOf(state);
-    const { value: resume, restore } = hideContacts(entriesOf(base));
+    const { value: resume, restore } = hideForModel(entriesOf(base), known);
     const forResume = wish?.part === 'resume' ? wish : null;
     const input = {
       job: aboutJob(job!),
@@ -168,8 +170,8 @@ export const afterResumeCheck = (state: DocumentState) => {
 /** Writes the cover letter from the tailored resume. */
 export function writeCoverLetter({ modelFor }: GraphContext) {
   return async (state: DocumentState, { signal }: { signal?: AbortSignal }): Promise<Update> => {
-    const { job, language, wish, letterFrom, draftLetter, letterAttempts, tailored } = state;
-    const { value: resume, restore } = hideContacts(tailored!);
+    const { job, language, wish, letterFrom, draftLetter, letterAttempts, tailored, known } = state;
+    const { value: resume, restore } = hideForModel(tailored!, known);
     const forLetter = wish?.part === 'letter' ? wish : null;
     const input = {
       job: aboutJob(job!),

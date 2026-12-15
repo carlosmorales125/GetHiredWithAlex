@@ -1,3 +1,4 @@
+import type { KnownValue } from '@shared/personal';
 /**
  * Keeps contact details and other private facts away from AI models, whichever model is used. The
  * model sees `{{phone_1}}`, and the real value is put back on this computer.
@@ -365,6 +366,72 @@ export function hideContacts<T>(value: T) {
     return item;
   };
   return { value: walk(value), restore: restorer(values) };
+}
+
+const PHONE_LIKE = /^[\d\s().+-]+$/;
+
+/** Finds one value however it is written: phones by their digits, links with or without https. */
+function finderOf(value: string): RegExp {
+  if (PHONE_LIKE.test(value)) {
+    const digits = value.replace(/\D/g, '');
+    // The number as it is dialled in its own country, without the country code.
+    const forms = digits.length > 10 ? [digits, digits.slice(-10)] : [digits];
+    const spread = (form: string) => [...form].join('[\\s().+-]*');
+    return new RegExp(`[+(]?(?<!\\d)(?:${forms.map(spread).join('|')})(?!\\d)`, 'g');
+  }
+  const link = /^(?:https?:\/\/)?(?:www\.)?(.+?)\/?$/i.exec(value);
+  const core = link && /[./]/.test(link[1]!) ? link[1]! : null;
+  const body = core ? `(?:https?://)?(?:www\\.)?${escape(core)}/?` : escape(value);
+  return new RegExp(`(?<![\\p{L}\\p{N}])${body}(?![\\p{L}\\p{N}])`, 'giu');
+}
+
+/**
+ * Hides the values kept in Your details, wherever they are in a request, behind placeholders
+ * such as `{{email.primary}}`. The restore function puts them back in the answer.
+ */
+export function redactKnown<T>(value: T, known: readonly KnownValue[]) {
+  const finders = [...known]
+    .sort((a, b) => b.value.length - a.value.length)
+    .map(({ key, value: text }) => ({ token: `{{${key}}}`, finder: finderOf(text) }));
+  const values = new Map(known.map(({ key, value: text }) => [key, text]));
+  const hideIn = (text: string) =>
+    finders.reduce((result, { token, finder }) => result.replace(finder, token), text);
+  const walk = <U>(item: U): U => {
+    if (typeof item === 'string') return hideIn(item) as U;
+    if (Array.isArray(item)) return item.map((inner: unknown) => walk(inner)) as U;
+    if (item && typeof item === 'object') {
+      return Object.fromEntries(
+        Object.entries(item).map(([key, inner]) => [key, walk<unknown>(inner)]),
+      ) as U;
+    }
+    return item;
+  };
+  const restore = <U>(answer: U): U => {
+    if (typeof answer === 'string') {
+      return answer.replace(
+        /\{{1,2}\s*((?:email|phone|address|link|job|name)(?:\.[A-Za-z0-9]+)+)\s*\}{1,2}/g,
+        (_, key: string) => values.get(key) ?? '',
+      ) as U;
+    }
+    if (Array.isArray(answer)) return answer.map((inner: unknown) => restore(inner)) as U;
+    if (answer && typeof answer === 'object') {
+      return Object.fromEntries(
+        Object.entries(answer).map(([key, inner]) => [key, restore<unknown>(inner)]),
+      ) as U;
+    }
+    return answer;
+  };
+  return { value: walk(value), restore };
+}
+
+/** Everything a request must not carry: the values in Your details, then any contact details. */
+export function hideForModel<T>(value: T, known: readonly KnownValue[]) {
+  const first = redactKnown(value, known);
+  const second = hideContacts(first.value);
+  return {
+    value: second.value,
+    restore: <U>(answer: U): U => first.restore(second.restore(answer)),
+  };
 }
 
 /** Questions about what Alex never keeps: government IDs, dates of birth, payment, passwords. */

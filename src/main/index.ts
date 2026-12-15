@@ -32,6 +32,8 @@ import { ApplicationService } from './services/application-service';
 import { ResumeService } from './services/resume-service';
 import { RunService } from './services/run-service';
 import { AnswerBankService } from './services/answer-bank-service';
+import { contactFor } from './personal/contact';
+import { knownValues } from './personal/known';
 import { PersonalDataService } from './services/personal-data-service';
 import { SecretsService, type DatabaseKey } from './services/secrets-service';
 import { SettingsService } from './services/settings-service';
@@ -230,25 +232,23 @@ async function start(environment: Environment): Promise<void> {
     job: (id) => jobs.get(id)?.job ?? null,
     resumes: () => resumes.forRun(),
     letterStyles: () => letters.forApplication(),
+    known: () => knownValues(personal.list()),
     // The interface's language when the posting's isn't known.
     languageFor: (job) =>
       settings.get().document_language ?? (job.language || appearance().language),
     exportDocuments: ({ id, jobId, resumeId, language, letterStyleId }, { resume, letter }) => {
       const job = jobs.get(jobId)?.job;
-      // The contact details come from the base resume, on this computer. No model saw them.
+      // The contact details come from Your details, or else the base resume, on this computer.
+      // No model saw them.
       const basics = (resumeId ? resumes.get(resumeId)?.resume?.basics : null) ?? null;
       const current = settings.get();
+      const { contact, used } = contactFor(personal.list(), basics, language);
+      personal.markUsed(used);
       return exportDocuments(
         {
           id,
           job: { title: job?.title ?? '', company: job?.company ?? '' },
-          contact: {
-            name: basics?.name ?? '',
-            email: basics?.email ?? '',
-            phone: basics?.phone ?? '',
-            location: basics?.location ?? '',
-            links: basics?.links ?? [],
-          },
+          contact,
           resume,
           letter,
           language,

@@ -1,3 +1,4 @@
+import type { KnownValue } from '@shared/personal';
 import { basename } from 'node:path';
 import { randomUUID } from 'node:crypto';
 import { and, eq, sql } from 'drizzle-orm';
@@ -44,6 +45,8 @@ interface Options {
   languageFor: (job: Job) => string;
   /** The user's letter styles, the default, and how to choose one. */
   letterStyles?: () => ApplicationStyles;
+  /** Values from Your details that no model may see. */
+  known?: () => KnownValue[];
   /** Writes the approved documents as files. */
   exportDocuments?: (
     application: {
@@ -401,7 +404,15 @@ export class ApplicationService {
       styles && styles.letterStyles.some(({ id }) => id === row.letterStyleId)
         ? { letterStyleId: row.letterStyleId }
         : {};
-    const input = { job, resumes, language: row.language, ...styles, ...kept };
+    const known = this.options.known?.() ?? [];
+    const input = {
+      job,
+      resumes,
+      language: row.language,
+      ...styles,
+      ...kept,
+      ...(known.length > 0 ? { known } : {}),
+    };
     // Documents written before go straight to the review, while their resume is still there.
     const versions = this.documents(row.id);
     const resume = versions.findLast((version) => version.kind === 'resume');

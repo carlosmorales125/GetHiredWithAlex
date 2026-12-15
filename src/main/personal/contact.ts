@@ -1,0 +1,58 @@
+import type { PersonalData, PersonalItem, PersonalKind } from '@shared/personal';
+import type { Resume } from '@shared/resume';
+import type { Contact } from '../templates/blocks';
+
+type Of<K extends PersonalKind> = PersonalItem & { data: PersonalData<K> };
+
+const ofKind = <K extends PersonalKind>(items: readonly PersonalItem[], kind: K) =>
+  items.filter((item) => item.kind === kind).sort((a, b) => a.position - b.position) as Of<K>[];
+
+const filled = (text: string | undefined) => text?.trim() ?? '';
+
+/**
+ * The contact details at the top of the documents: from Your details, and for anything not
+ * there, from the base resume. Only used on this computer. `used` lists the items it took.
+ */
+export function contactFor(
+  items: readonly PersonalItem[],
+  basics: Resume['basics'] | null,
+  language: string,
+): { contact: Contact; used: string[] } {
+  const used: string[] = [];
+  const take = <T extends PersonalItem | undefined>(item: T, text: string) => {
+    if (item && text) used.push(item.id);
+    return text;
+  };
+
+  const person = ofKind(items, 'person')[0];
+  const name = take(
+    person,
+    [person?.data.firstName, person?.data.lastName].map(filled).filter(Boolean).join(' '),
+  );
+  const primary = <T extends Of<'email'> | Of<'phone'>>(list: T[]) =>
+    list.find(({ data }) => data.primary) ?? list[0];
+  const email = primary(ofKind(items, 'email'));
+  const emailText = take(email, filled(email?.data.address));
+  const phone = primary(ofKind(items, 'phone'));
+  const phoneText = take(phone, filled(phone?.data.number));
+  const address = ofKind(items, 'address')[0];
+  const place = [address?.data.city, address?.data.region].map(filled).filter(Boolean);
+  const location = take(
+    address,
+    place.length > 0
+      ? new Intl.ListFormat(language, { style: 'short', type: 'unit' }).format(place)
+      : '',
+  );
+  const links = ofKind(items, 'link').filter((link) => take(link, filled(link.data.url)));
+
+  return {
+    contact: {
+      name: name || basics?.name || '',
+      email: emailText || basics?.email || '',
+      phone: phoneText || basics?.phone || '',
+      location: location || basics?.location || '',
+      links: links.length > 0 ? links.map(({ data }) => data.url.trim()) : (basics?.links ?? []),
+    },
+    used,
+  };
+}

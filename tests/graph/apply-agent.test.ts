@@ -144,11 +144,25 @@ describe('the browser agent', () => {
       kind: 'ask_person',
       field: { label: 'Badge number', type: 'text' },
       reason: 'unknown',
+      canSave: true,
     });
     await answer({ action: 'answer', value: 'B-1234', save: null });
     expect(question()).toMatchObject({ kind: 'review_before_submit' });
     expect(log.typed).toContainEqual({ ref: 'e13', text: 'B-1234' });
     expect(questions().filter(({ kind }) => kind === 'ask_person')).toHaveLength(1);
+  });
+
+  it('never offers to keep a pay answer it asks for', async () => {
+    const pages = mockSite();
+    pages[1]!.fields.push({ ref: 'e14', role: 'textbox', name: 'Desired salary', required: true });
+    const items = fullProfile.filter(({ kind }) => kind !== 'availability');
+    const { start } = run({ pages });
+    await start(setup({ items: [...items, acme] }));
+    expect(question()).toMatchObject({
+      kind: 'ask_person',
+      field: { label: 'Desired salary' },
+      canSave: false,
+    });
   });
 
   it('drafts an open question, and types it only after the user reviewed it', async () => {

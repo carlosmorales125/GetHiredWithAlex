@@ -44,6 +44,7 @@ import { SystemService } from './services/system-service';
 import { WorkerHost } from './services/worker-host';
 import { runStartup } from './startup';
 import { createWindow, denyPermissions, focusWindow, lockDownWebContents } from './window';
+import { mayKeep } from './personal/draft';
 
 /** Opens the saved data. If that fails, the app still works, but keeps settings in memory only. */
 function openStorage(
@@ -306,6 +307,8 @@ async function start(environment: Environment): Promise<void> {
     forgetSignIns: () =>
       rm(join(app.getPath('userData'), 'browser-profile'), { recursive: true, force: true }),
     keep: (where, question, answer) => {
+      // Demographic answers, pay and work permits are kept only in their own part of Your details.
+      if (!mayKeep(question)) return false;
       try {
         if (where === 'answers') {
           answers.save({ question, answer, company: null });

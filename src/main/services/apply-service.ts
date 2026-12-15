@@ -73,7 +73,12 @@ export class ApplyService {
     if (!question.success) return false;
     const given = applyAnswerSchema.parse(answer);
     // "Use and save": kept for next time first. The run uses it either way.
-    if (question.data.kind === 'ask_person' && given.action === 'answer' && given.save) {
+    if (
+      question.data.kind === 'ask_person' &&
+      question.data.canSave &&
+      given.action === 'answer' &&
+      given.save
+    ) {
       this.options.keep(given.save, question.data.field.label, given.value);
     }
     await runs.answer(id, given);

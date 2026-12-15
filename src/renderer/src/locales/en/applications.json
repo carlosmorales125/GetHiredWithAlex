@@ -238,7 +238,8 @@
       "pick": "Choose an answer",
       "useAndSave": "Use and save for next time",
       "useOnce": "Use for this application only",
-      "skip": "Skip this field"
+      "skip": "Skip this field",
+      "saveInDetails": "To use this answer next time, add it on the Your details screen."
     },
     "drafts": {
       "title": "Check Alex's draft answers",

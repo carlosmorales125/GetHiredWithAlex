@@ -88,6 +88,8 @@ export const applyQuestionSchema = z.discriminatedUnion('kind', [
     kind: z.literal('ask_person'),
     field: fieldQuestionSchema,
     reason: z.enum(['missing', 'unknown', 'no_option', 'blocked', 'did_not_stick']),
+    /** False for demographic answers, pay and work permits, kept only in Your details. */
+    canSave: z.boolean(),
   }),
   /** Answers Alex wrote for open questions, typed only after the user reviewed them. */
   z.object({

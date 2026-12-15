@@ -19,7 +19,7 @@ import { pageForModel } from '../../fill/page-view';
 import { planPage, questionKey, type PagePlan, type PageState } from '../../fill/plan-page';
 import { pageButtons, pageFields, readSnapshot } from '../../mcp/snapshot';
 import { knownValues } from '../../personal/known';
-import { companyClaims, draftDetails } from '../../personal/draft';
+import { companyClaims, draftDetails, mayKeep } from '../../personal/draft';
 import { budgetState, checkAction, isAllowedAddress, type McpCall } from '../guards/browse';
 import { checkClaims } from '../guards/claims';
 import { checkFill, type Fill } from '../guards/fill';
@@ -538,6 +538,7 @@ export function buildApply({ openJob, browser, modelFor, retry, spent, secrets }
               ...(field.options ? { options: field.options } : {}),
             },
             reason: field.reason,
+            canSave: mayKeep(field.label),
           },
           ['answer', 'skip'] as const,
         );

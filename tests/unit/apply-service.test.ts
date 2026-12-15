@@ -212,6 +212,7 @@ describe('ApplyService', () => {
           kind: 'ask_person',
           field: { label: 'Badge number', type: 'text' },
           reason: 'unknown',
+          canSave: true,
         },
       },
     });
@@ -232,5 +233,26 @@ describe('ApplyService', () => {
     await service.start(id);
     expect(await service.forgetSignIns()).toBe(false);
     expect(forgotten).toBe(1);
+  });
+
+  it('never keeps an answer the question may not save', async () => {
+    const id = addApplication();
+    await service.start(id);
+    says({
+      type: 'harness:interrupt',
+      payload: {
+        runId: id,
+        question: {
+          kind: 'ask_person',
+          field: { label: 'Gender', type: 'select', options: ['Female', 'Male'] },
+          reason: 'missing',
+          canSave: false,
+        },
+      },
+    });
+    expect(await service.answer(id, { action: 'answer', value: 'Female', save: 'details' })).toBe(
+      true,
+    );
+    expect(kept).toEqual([]);
   });
 });

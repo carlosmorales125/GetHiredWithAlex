@@ -152,6 +152,21 @@ describe('the browser agent', () => {
     expect(questions().filter(({ kind }) => kind === 'ask_person')).toHaveLength(1);
   });
 
+  it('never types a key the user gave as an answer, and goes on without it', async () => {
+    const pages = mockSite();
+    pages[1]!.fields.push({ ref: 'e13', role: 'textbox', name: 'Badge number', required: true });
+    const { start, answer, log } = run({ pages });
+    await start();
+    await answer({ action: 'answer', value: 'sk-or-v1-secret-key-for-tests', save: null });
+    expect(question()).toMatchObject({ kind: 'review_before_submit', reason: 'final' });
+    expect(log.typed.some(({ text }) => text.includes('sk-or-v1'))).toBe(false);
+    const review = question() as Extract<ApplyQuestion, { kind: 'review_before_submit' }>;
+    expect(review.fills.find(({ label }) => label === 'Badge number')).toMatchObject({
+      status: 'blocked',
+    });
+    expect(events.filter(({ type }) => type === 'harness:progress').length).toBeLessThan(200);
+  });
+
   it('never offers to keep a pay answer it asks for', async () => {
     const pages = mockSite();
     pages[1]!.fields.push({ ref: 'e14', role: 'textbox', name: 'Desired salary', required: true });

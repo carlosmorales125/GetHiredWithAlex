@@ -401,20 +401,27 @@ export function buildApply({ openJob, browser, modelFor, retry, spent, secrets }
           case 'no_element':
           case 'wrong_field':
           case 'not_an_option':
-          case 'no_file':
-            // Left out, and shown in the review. A key is never typed.
+          case 'no_file': {
+            // Left out, and shown in the review. A key is never typed: the field stays empty
+            // for the rest of the run. Anything else counts as a try, so Alex asks in the end.
+            const key = questionKey(planned.label);
+            const secret = check.reason === 'secret';
             return {
               plan: rest,
+              ...(secret
+                ? { given: { ...state.given, [key]: { value: null, source: 'user' as const } } }
+                : { tries: { ...state.tries, [key]: (state.tries[key] ?? 0) + 1 } }),
               fills: logged(state.fills, [
                 {
                   label: planned.label,
                   value: '',
                   source: planned.source,
-                  status: check.reason === 'secret' ? 'blocked' : 'failed',
+                  status: secret ? 'blocked' : 'failed',
                 },
               ]),
               next: rest.length > 0 ? 'guard' : 'snapshot',
             };
+          }
         }
       })
       .addNode('execute_action', async (state: State, { signal }) => {

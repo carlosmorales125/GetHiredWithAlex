@@ -80,11 +80,14 @@ describe('adding jobs', () => {
     const links = ['nurse', '', `${LINK}?utm_source=mail`, LINK, 'https://example.com/jobs/2'];
     expect(service.addLinks([...links, links[4]!], false)).toEqual({
       added: 1,
-      known: [links[2], LINK],
+      // The same job twice, once with tracking added.
+      known: [links[2]],
       invalid: ['nurse'],
     });
     expect(service.addLinks([LINK], true)).toEqual({ added: 1, known: [], invalid: [] });
     expect(service.list()).toHaveLength(3);
+    // Once is enough to say so.
+    expect(service.addLinks([LINK, LINK], false).known).toEqual([LINK]);
   });
 
   it('takes a pasted posting, and notices the same one', async () => {

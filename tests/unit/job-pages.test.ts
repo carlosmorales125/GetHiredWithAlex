@@ -9,6 +9,8 @@ describe('cleanJobUrl', () => {
     ['https://example.com/jobs/1', 'https://example.com/jobs/1'],
     ['  example.com/jobs/1 ', 'https://example.com/jobs/1'],
     ['http://example.com/a', 'http://example.com/a'],
+    ['example.com:8080/jobs/1', 'https://example.com:8080/jobs/1'],
+    ['localhost:3000/job', 'https://localhost:3000/job'],
   ])('accepts %j', (input, url) => expect(cleanJobUrl(input)).toBe(url));
   it.each(['', 'nurse', 'file:///etc/passwd', 'javascript:alert(1)', 'https://me:pw@example.com/'])(
     'refuses %j',

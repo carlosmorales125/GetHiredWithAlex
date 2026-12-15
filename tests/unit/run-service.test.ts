@@ -128,6 +128,19 @@ describe('RunService', () => {
     expect(service.list()).toMatchObject([{ status: 'failed', error: 'no_credits' }]);
   });
 
+  it('still runs when its progress cannot be saved', async () => {
+    let changes = 0;
+    service = create(() => changes++);
+    // Read-only, as when the disk is full or the file is locked.
+    database.client.pragma('query_only = ON');
+    const { id } = (await service.start('hello', input))!;
+    expect(calls.map(([method]) => method)).toEqual(['harness:start']);
+    expect(changes).toBeGreaterThan(0);
+    says('harness:done', { runId: id, result: { sentence: 'One.' } });
+    expect(service.list()).toMatchObject([{ id, status: 'done' }]);
+    expect(service.busy).toBe(false);
+  });
+
   it('starts nothing while another run is active', async () => {
     await service.start('hello', input);
     expect(await service.start('hello', input)).toBeNull();

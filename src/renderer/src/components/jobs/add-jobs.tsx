@@ -15,6 +15,8 @@ function AddForm({
   ...props
 }: {
   field: RefObject<HTMLTextAreaElement | null>;
+  /** Said when there is nothing but spaces. */
+  blank: string;
   label: string;
   hint: string;
   button: string;
@@ -45,7 +47,10 @@ function AddForm({
         maxLength={props.maxLength}
         aria-describedby={`${id}-hint`}
         value={props.value}
-        onChange={(event) => props.onChange(event.target.value)}
+        onChange={(event) => {
+          props.onChange(event.target.value);
+          event.target.setCustomValidity(event.target.value.trim() ? '' : props.blank);
+        }}
         className={`mt-1 max-h-96 field-sizing-content ${fieldClass}`}
       />
       <p id={`${id}-hint`} className="mt-1 text-muted-foreground">
@@ -81,6 +86,7 @@ function LinksForm() {
   return (
     <AddForm
       field={field}
+      blank={t('add.blankLinks')}
       label={t('add.links')}
       hint={t('add.linksHint')}
       button={t('add.linksButton')}
@@ -141,6 +147,7 @@ function TextForm() {
   return (
     <AddForm
       field={field}
+      blank={t('add.blankText')}
       label={t('add.text')}
       hint={t('add.textHint')}
       button={t('add.textButton')}

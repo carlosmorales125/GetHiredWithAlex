@@ -48,7 +48,9 @@ export type Page = z.infer<typeof pageSchema>;
 /** The web address in what someone typed, or null. */
 export function cleanJobUrl(typed: string): string | null {
   const trimmed = typed.trim();
-  const url = URL.parse(/^[a-z][a-z\d+.-]*:/i.test(trimmed) ? trimmed : `https://${trimmed}`);
+  // "example.com:8080" has a port, not a scheme.
+  const hasScheme = /^[a-z][a-z\d+.-]*:(?!\d)/i.test(trimmed);
+  const url = URL.parse(hasScheme ? trimmed : `https://${trimmed}`);
   if (!url || !/^https?:$/.test(url.protocol) || url.username || url.password) return null;
   return url.hostname.includes('.') || url.hostname === 'localhost' ? url.href : null;
 }

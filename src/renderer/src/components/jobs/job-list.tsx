@@ -8,6 +8,7 @@ import { ConfirmButton } from '@/components/confirm-dialog';
 import { fieldClass, ProblemText } from '@/components/settings/fields';
 import { Button } from '@/components/ui/button';
 import { useAnnounce } from '@/lib/announcer';
+import { fillingInByHand } from '@/components/jobs/news';
 import { jobName } from '@/lib/job-name';
 import { useNavigate } from '@/lib/navigation';
 import { useJobs, useRuns } from '@/lib/queries';
@@ -119,7 +120,12 @@ function Item(props: { job: JobSummary; run: RunView | undefined; onDeleted: () 
                   rows={8}
                   maxLength={MAX_JOB_TEXT}
                   value={text}
-                  onChange={(event) => setText(event.target.value)}
+                  onChange={(event) => {
+                    setText(event.target.value);
+                    event.target.setCustomValidity(
+                      event.target.value.trim() ? '' : t('add.blankText'),
+                    );
+                  }}
                   className={`mt-1 ${fieldClass}`}
                 />
               </div>
@@ -132,7 +138,10 @@ function Item(props: { job: JobSummary; run: RunView | undefined; onDeleted: () 
         {stuck && button('again', () => actAndLeave(() => api.readAgain(job.id)))}
         {!job.ready &&
           !running &&
-          button('byHand', () => act.mutate(() => api.fillInByHand(job.id), { onSuccess: edit }))}
+          button('byHand', () => {
+            fillingInByHand(job.id);
+            act.mutate(() => api.fillInByHand(job.id), { onSuccess: edit });
+          })}
         <ConfirmButton
           about={`${id}-name`}
           title={t('delete.title', { name })}

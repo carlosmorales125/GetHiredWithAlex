@@ -19,6 +19,8 @@
     "known": "{count, plural, one {This job is in your list already:} other {These jobs are in your list already:}}",
     "knownText": "This posting is in your list already.",
     "again": "Add anyway",
+    "blankLinks": "Type or paste at least one link.",
+    "blankText": "Paste the text of the posting.",
     "error": "That couldn't be saved. Check that your disk isn't full and try again.",
     "local": "Alex sorts the posting with {model}, on your computer.",
     "remote": "Alex sorts the posting with {model}, which is not on your computer. Only the posting is sent, nothing about you.",

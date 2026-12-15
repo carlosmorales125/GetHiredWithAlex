@@ -1,0 +1,222 @@
+import { randomUUID } from 'node:crypto';
+import { eq, sql } from 'drizzle-orm';
+import { z } from 'zod';
+import {
+  APPLICATION_STATUSES,
+  resumeFitSchema,
+  runAnswerSchema,
+  type ApplicationAnswer,
+  type ApplicationInput,
+  type ApplicationStatus,
+  type ApplicationSummary,
+  type PrepareResult,
+  type ResumeForRun,
+  type RunAnswer,
+} from '@shared/application';
+import { graphContracts } from '@shared/harness';
+import type { Job } from '@shared/job';
+import type { AlexDatabase } from '../db';
+import { applications as table } from '../db/schema';
+import { parseOr } from './parse-or';
+import type { RunService } from './run-service';
+
+interface Options {
+  database: AlexDatabase | null;
+  runs: RunService;
+  /** The job as it was read or filled in. Null until then. */
+  job: (jobId: string) => Job | null;
+  /** The base resumes that are ready, the default one first, without contact details. */
+  resumes: () => ResumeForRun[];
+  /** The language to write the documents for this job in. */
+  languageFor: (job: Job) => string;
+  onChange: () => void;
+}
+type Row = typeof table.$inferSelect;
+
+const statusSchema = z.enum(APPLICATION_STATUSES);
+const fitsOf = (row: Row) => parseOr(z.array(resumeFitSchema), row.fitsJson, []);
+
+function toSummary(row: Row): ApplicationSummary {
+  const status = statusSchema.safeParse(row.status).data ?? 'waiting';
+  return {
+    id: row.id,
+    jobId: row.jobId,
+    status,
+    resumeId: row.resumeId,
+    fits: fitsOf(row),
+    language: row.language,
+    runId: status === 'working' ? row.id : null,
+    answered: row.answerJson !== null,
+    updatedAt: row.updatedAt,
+  };
+}
+
+/**
+ * The applications the user has started. Each one is its own run, with the run's id, so that no
+ * application can see the work of another.
+ */
+export class ApplicationService {
+  constructor(private readonly options: Options) {
+    const known = new Set(options.runs.list().map(({ id }) => id));
+    for (const row of this.rows()) {
+      // Its progress is gone, so it starts over. The app is still starting: nobody to tell.
+      if (row.status === 'working' && !known.has(row.id)) {
+        this.write(row.id, { status: 'waiting', answerJson: null });
+      }
+    }
+  }
+
+  list(): ApplicationSummary[] {
+    return this.rows().map(toSummary);
+  }
+
+  get(id: string): ApplicationSummary | null {
+    const row = this.row(id);
+    return row ? toSummary(row) : null;
+  }
+
+  /** Starts an application for a job, or gives the one it has. */
+  prepare(jobId: string): PrepareResult {
+    const job = this.options.job(jobId);
+    if (!job) return { ok: false, problem: 'job_not_ready' };
+    if (this.options.resumes().length === 0) return { ok: false, problem: 'no_resume' };
+    const existing = this.rows().find((row) => row.jobId === jobId);
+    if (existing && existing.status !== 'not_a_match') return { ok: true, id: existing.id };
+
+    const values = {
+      status: 'waiting' satisfies ApplicationStatus,
+      resumeId: null,
+      fitsJson: '[]',
+      language: this.options.languageFor(job),
+      answerJson: null,
+    };
+    const id = existing?.id ?? randomUUID();
+    if (existing) {
+      this.change(id, values);
+    } else {
+      if (!this.options.database) throw new Error('There is no database');
+      const now = Date.now();
+      this.options.database.db
+        .insert(table)
+        .values({ id, jobId, ...values, createdAt: now, updatedAt: now })
+        .run();
+      this.options.onChange();
+    }
+    this.startNext();
+    return { ok: true, id };
+  }
+
+  /** Sends answers that waited, then starts the next application that waits, unless Alex is busy. */
+  startNext(): void {
+    const { runs } = this.options;
+    for (const row of this.rows()) {
+      if (runs.busy) return;
+      const answer = parseOr(runAnswerSchema.nullable(), row.answerJson, null);
+      if (!answer || runs.list().find(({ id }) => id === row.id)?.status !== 'question') continue;
+      this.change(row.id, { answerJson: null });
+      void runs.answer(row.id, answer);
+    }
+    if (runs.busy) return;
+    const next = this.rows().find((row) => row.status === 'waiting');
+    if (!next) return;
+    const input = this.inputFor(next);
+    if (!input) {
+      // Its job or every resume was deleted in the meantime.
+      this.change(next.id, { status: 'not_a_match' });
+      return;
+    }
+    // Saved first, so the result can't arrive before it is known whose it is.
+    this.change(next.id, { status: 'working' });
+    void runs.start('application', input, next.id);
+  }
+
+  /** Call this whenever a run changes. */
+  runsChanged(): void {
+    for (const view of this.options.runs.list()) {
+      if (view.graph !== 'application' || view.status !== 'done') continue;
+      const row = this.row(view.id);
+      if (!row) continue;
+      const result = graphContracts.application.result.safeParse(view.result);
+      if (result.success) {
+        const { fits, resumeId, declined } = result.data;
+        this.change(row.id, {
+          status: declined ? 'not_a_match' : 'ready',
+          resumeId: declined ? null : resumeId,
+          fitsJson: JSON.stringify(fits),
+        });
+      }
+      void this.options.runs.discard(view.id);
+      return;
+    }
+    this.startNext();
+  }
+
+  /** False when the answer can't be used, such as looking again without any resume. */
+  async answer(id: string, given: ApplicationAnswer): Promise<boolean> {
+    const row = this.row(id);
+    if (!row || row.status !== 'working') return false;
+    let answer: RunAnswer;
+    if (given.action === 'reassess') {
+      const resumes = this.options.resumes();
+      if (resumes.length === 0) return false;
+      answer = { action: 'reassess', resumes };
+    } else {
+      answer = given;
+    }
+    if (this.options.runs.busy) {
+      this.change(id, { answerJson: JSON.stringify(answer) });
+      return true;
+    }
+    await this.options.runs.answer(id, answer);
+    return true;
+  }
+
+  async remove(id: string): Promise<void> {
+    if (!this.row(id)) return;
+    this.options.database?.db.delete(table).where(eq(table.id, id)).run();
+    this.options.database?.forgetDeleted();
+    this.options.onChange();
+    await this.options.runs.discard(id);
+  }
+
+  async removeForJob(jobId: string): Promise<void> {
+    for (const row of this.rows().filter((other) => other.jobId === jobId)) {
+      await this.remove(row.id);
+    }
+  }
+
+  private inputFor(row: Row): ApplicationInput | null {
+    const job = this.options.job(row.jobId);
+    const resumes = this.options.resumes();
+    if (!job || resumes.length === 0) return null;
+    return { job, resumes, language: row.language };
+  }
+
+  /** In the order they were started. */
+  private rows(): Row[] {
+    return (
+      this.options.database?.db
+        .select()
+        .from(table)
+        .orderBy(sql`rowid`)
+        .all() ?? []
+    );
+  }
+
+  private row(id: string): Row | undefined {
+    return this.options.database?.db.select().from(table).where(eq(table.id, id)).get();
+  }
+
+  private change(id: string, values: Partial<Row>): void {
+    this.write(id, values);
+    this.options.onChange();
+  }
+
+  private write(id: string, values: Partial<Row>): void {
+    this.options.database?.db
+      .update(table)
+      .set({ ...values, updatedAt: Date.now() })
+      .where(eq(table.id, id))
+      .run();
+  }
+}

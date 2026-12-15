@@ -22,6 +22,7 @@ import { ModelCatalog } from './services/model-catalog';
 import { ModelService } from './services/model-service';
 import { OpenRouterService } from './services/openrouter-service';
 import { PageReader } from './jobs/page-reader';
+import { ApplicationService } from './services/application-service';
 import { ResumeService } from './services/resume-service';
 import { RunService } from './services/run-service';
 import { SecretsService } from './services/secrets-service';
@@ -111,6 +112,7 @@ async function start(environment: Environment): Promise<void> {
       void runs.workerStarted().then(() => {
         resumes.startNext();
         jobs.startNext();
+        applications.startNext();
       });
     else runs.workerStopped();
     send('worker:statusChanged', status);
@@ -154,6 +156,7 @@ async function start(environment: Environment): Promise<void> {
       send('harness:changed', runs.list());
       resumes.runsChanged();
       jobs.runsChanged();
+      applications.runsChanged();
     },
     onPage: (runId, page) => jobs.pageRead(runId, page),
   });
@@ -168,6 +171,16 @@ async function start(environment: Environment): Promise<void> {
     database,
     runs,
     onChange: () => send('jobs:changed', jobs.list()),
+  });
+  const applications: ApplicationService = new ApplicationService({
+    database,
+    runs,
+    job: (id) => jobs.get(id)?.job ?? null,
+    resumes: () => resumes.forRun(),
+    // The interface's language when the posting's isn't known.
+    languageFor: (job) =>
+      settings.get().document_language ?? (job.language || appearance().language),
+    onChange: () => send('applications:changed', applications.list()),
   });
   worker.onHarnessEvent((event) => runs.hear(event));
   const applyAppearance = async () => {
@@ -209,6 +222,7 @@ async function start(environment: Environment): Promise<void> {
     runs,
     resumes,
     jobs,
+    applications,
     onDownloadProgress: (progress) => send('models:downloadProgress', progress),
     appearance,
     focusApp: () => {

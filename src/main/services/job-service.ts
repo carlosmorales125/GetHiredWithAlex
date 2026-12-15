@@ -146,9 +146,11 @@ export class JobService {
   runsChanged(): void {
     for (const view of this.options.runs.list()) {
       if (view.graph !== 'application' || view.status !== 'done') continue;
-      const result = graphContracts.application.result.safeParse(view.result);
+      // Applications use the same graph for what comes after reading.
       const row = this.rows().find(({ runId }) => runId === view.id);
-      if (row && result.success) {
+      if (!row) continue;
+      const result = graphContracts.application.result.safeParse(view.result);
+      if (result.success) {
         const { job, problem } = result.data;
         this.change(row.id, {
           structuredJson: job && JSON.stringify(job),

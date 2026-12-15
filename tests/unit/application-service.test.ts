@@ -1,0 +1,265 @@
+import { mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import type { ResumeFit, ResumeForRun } from '@shared/application';
+import type { HarnessEvent } from '@shared/harness';
+import { emptyJob, type Job } from '@shared/job';
+import { emptyResume } from '@shared/resume';
+import { openDatabase, type AlexDatabase } from '../../src/main/db';
+import { jobs } from '../../src/main/db/schema';
+import { ApplicationService } from '../../src/main/services/application-service';
+import { RunService } from '../../src/main/services/run-service';
+
+const job: Job = { ...emptyJob(), title: 'Night Nurse', company: 'Peachtree', language: 'en' };
+const resume = (id: string, name: string): ResumeForRun => {
+  const { basics, ...sections } = emptyResume();
+  return { id, name, resume: { ...sections, label: basics.label, summary: basics.summary } };
+};
+const NURSE = resume('11111111-1111-4111-8111-111111111111', 'Nurse');
+const TEACHER = resume('22222222-2222-4222-8222-222222222222', 'Teacher');
+const fit = (resumeId: string): ResumeFit => ({
+  resumeId,
+  fit: 'strong',
+  score: 90,
+  requirements: [],
+  transferable: [],
+});
+
+let folder: string;
+let database: AlexDatabase;
+let calls: [string, Record<string, unknown>][];
+let runs: RunService;
+let service: ApplicationService;
+let resumes: ResumeForRun[];
+let documentLanguage: string | null;
+
+function create() {
+  runs = new RunService({
+    database,
+    targets: () => Promise.resolve({}),
+    call: (method, input) => {
+      calls.push([method, input as Record<string, unknown>]);
+      return Promise.resolve(
+        method === 'harness:question' ? { question: null } : undefined,
+      ) as Promise<never>;
+    },
+    onChange: () => service?.runsChanged(),
+  });
+  service = new ApplicationService({
+    database,
+    runs,
+    job: (id) => {
+      const row = database.client
+        .prepare('select structured_json as json from jobs where id = ?')
+        .get(id) as { json: string | null } | undefined;
+      return row?.json ? (JSON.parse(row.json) as Job) : null;
+    },
+    resumes: () => resumes,
+    languageFor: ({ language }) => documentLanguage ?? (language || 'en'),
+    onChange: () => {},
+  });
+}
+
+function addJob(structured: Job | null = job): string {
+  const id = crypto.randomUUID();
+  const now = Date.now();
+  database.db
+    .insert(jobs)
+    .values({
+      id,
+      url: null,
+      pageJson: null,
+      structuredJson: structured && JSON.stringify(structured),
+      problem: null,
+      runId: null,
+      createdAt: now,
+      updatedAt: now,
+    })
+    .run();
+  return id;
+}
+
+beforeEach(() => {
+  folder = mkdtempSync(join(tmpdir(), 'alex applications '));
+  database = openDatabase({
+    file: join(folder, 'alex.db'),
+    migrationsFolder: 'src/main/db/migrations',
+  });
+  calls = [];
+  resumes = [NURSE, TEACHER];
+  documentLanguage = null;
+  create();
+});
+afterEach(() => {
+  database.close();
+  rmSync(folder, { recursive: true, force: true });
+});
+
+const sent = (method: string) =>
+  calls.filter(([name]) => name === method).map(([, input]) => input);
+const started = () => sent('harness:start');
+const waitForStart = (count: number) => vi.waitFor(() => expect(started()).toHaveLength(count));
+const says = (event: HarnessEvent) => runs.hear(event);
+const finish = (runId: string, result: object) =>
+  says({ type: 'harness:done', payload: { runId, result: { job, problem: null, ...result } } });
+const ask = (runId: string) =>
+  says({
+    type: 'harness:interrupt',
+    payload: { runId, question: { kind: 'fit_check', fits: [fit(NURSE.id)] } },
+  });
+
+function prepare(jobId = addJob()): string {
+  const result = service.prepare(jobId);
+  if (!result.ok) throw new Error(result.problem);
+  return result.id;
+}
+
+describe('starting an application', () => {
+  it('needs a job that has been read, and a base resume', () => {
+    expect(service.prepare(addJob(null))).toEqual({ ok: false, problem: 'job_not_ready' });
+    resumes = [];
+    expect(service.prepare(addJob())).toEqual({ ok: false, problem: 'no_resume' });
+    expect(service.list()).toEqual([]);
+    expect(started()).toEqual([]);
+  });
+
+  it('starts a run with the job, the resumes and the language to write in', async () => {
+    documentLanguage = 'pt-BR';
+    const id = prepare();
+    await waitForStart(1);
+    expect(started()[0]).toMatchObject({
+      runId: id,
+      graph: 'application',
+      input: { job, resumes: [NURSE, TEACHER], language: 'pt-BR' },
+    });
+    expect(service.list()).toMatchObject([{ id, status: 'working', runId: id }]);
+  });
+
+  it('keeps one application for each job', async () => {
+    const jobId = addJob();
+    const id = prepare(jobId);
+    expect(prepare(jobId)).toBe(id);
+    await waitForStart(1);
+    expect(service.list()).toHaveLength(1);
+  });
+
+  it('waits while Alex is busy with something else', async () => {
+    await runs.start('hello', { job: 'x', language: 'en' });
+    const other = started()[0]!.runId as string;
+    const id = prepare();
+    expect(service.list()).toMatchObject([{ id, status: 'waiting', runId: null }]);
+    says({ type: 'harness:done', payload: { runId: other, result: { sentence: 'Hi.' } } });
+    await runs.discard(other);
+    await waitForStart(2);
+    expect(started()[1]).toMatchObject({ runId: id });
+  });
+});
+
+describe('the result of a run', () => {
+  it('keeps how the resumes fit and the one chosen, then lets go of the run', async () => {
+    const id = prepare();
+    await waitForStart(1);
+    finish(id, { fits: [fit(NURSE.id), fit(TEACHER.id)], resumeId: NURSE.id });
+    expect(service.list()).toMatchObject([
+      { id, status: 'ready', resumeId: NURSE.id, fits: [{ resumeId: NURSE.id }, {}], runId: null },
+    ]);
+    await vi.waitFor(() => expect(sent('harness:remove')).toContainEqual({ runId: id }));
+    expect(runs.list()).toEqual([]);
+  });
+
+  it('remembers when the user said the job is not a match', async () => {
+    const id = prepare();
+    await waitForStart(1);
+    finish(id, { fits: [fit(NURSE.id)], declined: true });
+    expect(service.list()).toMatchObject([{ id, status: 'not_a_match', resumeId: null }]);
+  });
+
+  it('can look again at a job that was not a match', async () => {
+    const jobId = addJob();
+    const id = prepare(jobId);
+    await waitForStart(1);
+    finish(id, { declined: true });
+    await vi.waitFor(() => expect(runs.list()).toEqual([]));
+    expect(prepare(jobId)).toBe(id);
+    await waitForStart(2);
+    expect(service.list()).toMatchObject([{ id, status: 'working', fits: [] }]);
+  });
+});
+
+describe('answers', () => {
+  it('sends the resumes there are now when the user asks to look again', async () => {
+    const id = prepare();
+    await waitForStart(1);
+    ask(id);
+    resumes = [TEACHER];
+    await service.answer(id, { action: 'reassess' });
+    expect(sent('harness:answer')).toMatchObject([
+      { runId: id, answer: { action: 'reassess', resumes: [TEACHER] } },
+    ]);
+  });
+
+  it('keeps an answer given while Alex is busy, and sends it when Alex is free', async () => {
+    const id = prepare();
+    await waitForStart(1);
+    ask(id);
+    await runs.start('hello', { job: 'x', language: 'en' });
+    const other = started()[1]!.runId as string;
+    await service.answer(id, { action: 'continue', resumeId: NURSE.id });
+    expect(sent('harness:answer')).toEqual([]);
+    expect(service.list()).toMatchObject([{ id, answered: true }]);
+
+    // Also after a restart, once the worker has found the question again.
+    create();
+    ask(id);
+    says({ type: 'harness:done', payload: { runId: other, result: { sentence: 'Hi.' } } });
+    await runs.discard(other);
+    await vi.waitFor(() =>
+      expect(sent('harness:answer')).toMatchObject([
+        { runId: id, answer: { action: 'continue', resumeId: NURSE.id } },
+      ]),
+    );
+    expect(service.list()).toMatchObject([{ id, answered: false }]);
+  });
+
+  it('refuses to look again without any resume', async () => {
+    const id = prepare();
+    await waitForStart(1);
+    ask(id);
+    resumes = [];
+    expect(await service.answer(id, { action: 'reassess' })).toBe(false);
+    expect(sent('harness:answer')).toEqual([]);
+  });
+});
+
+describe('after a restart', () => {
+  it('starts again an application whose run is gone', async () => {
+    const id = prepare();
+    await waitForStart(1);
+    database.client.prepare('delete from agent_runs').run();
+    create();
+    expect(service.list()).toMatchObject([{ id, status: 'waiting' }]);
+    service.startNext();
+    await waitForStart(2);
+  });
+});
+
+describe('removing', () => {
+  it('deletes the application and its run', async () => {
+    const id = prepare();
+    await waitForStart(1);
+    await service.remove(id);
+    expect(service.list()).toEqual([]);
+    expect(runs.list()).toEqual([]);
+    expect(sent('harness:remove')).toContainEqual({ runId: id });
+  });
+
+  it('goes with its job', async () => {
+    const jobId = addJob();
+    const id = prepare(jobId);
+    await waitForStart(1);
+    await service.removeForJob(jobId);
+    expect(service.list()).toEqual([]);
+    expect(runs.list().map((run) => run.id)).not.toContain(id);
+  });
+});

@@ -110,6 +110,14 @@ describe('adding jobs', () => {
   });
 });
 
+describe('runs of others', () => {
+  it('leaves finished runs alone that read no job', async () => {
+    const other = (await runs.start('application', { url: LINK, page: null }))!.id;
+    says({ type: 'harness:done', payload: { runId: other, result: { job, problem: null } } });
+    expect(runs.list()).toMatchObject([{ id: other, status: 'done' }]);
+  });
+});
+
 describe('when something goes wrong', () => {
   it('asks for the text when the page cannot be read, and goes on with the next job', async () => {
     service.addLinks([LINK, 'https://example.com/jobs/2'], false);

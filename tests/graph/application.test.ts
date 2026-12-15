@@ -102,7 +102,7 @@ describe('the application graph', () => {
   it('says why a page could not be read, and asks no model', async () => {
     const { requests, start } = setup([], () => Promise.resolve({ ok: false, problem: 'blocked' }));
     await start({ url: greenhouse.url, text: null });
-    expect(result()).toEqual({ job: null, problem: 'blocked' });
+    expect(result()).toMatchObject({ job: null, problem: 'blocked', fits: [] });
     expect(requests).toEqual([]);
   });
 

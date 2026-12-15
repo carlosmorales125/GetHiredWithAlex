@@ -1,0 +1,31 @@
+import { describe, expect, it } from 'vitest';
+import { checkLetter } from '../../src/main/harness/guards/letter';
+import { nurseJob, nurseResume } from '../fixtures/jobs/postings';
+
+const letter = (patch = {}) => ({
+  greeting: 'Dear Hiring Manager,',
+  paragraphs: [
+    'I am applying for the Night Charge Nurse, Emergency position at Peachtree Valley Hospital.',
+    'At Peachtree Valley Medical Center I lead a team of 9 nurses on night shifts.',
+  ],
+  closing: 'Sincerely,',
+  ...patch,
+});
+
+describe('checkLetter', () => {
+  it('accepts a letter built on the resume and the posting', () => {
+    expect(checkLetter(letter(), nurseResume.resume, nurseJob, 'en')).toEqual([]);
+  });
+
+  it('finds a made-up contact person and made-up facts', () => {
+    const made = letter({
+      greeting: 'Dear Ms. Carter,',
+      paragraphs: ['I spent 12 years at Kaiser Permanente.'],
+    });
+    expect(checkLetter(made, nurseResume.resume, nurseJob, 'en')).toEqual([
+      { kind: 'title', text: 'Ms. Carter' },
+      { kind: 'number', text: '12' },
+      { kind: 'name', text: 'Kaiser Permanente' },
+    ]);
+  });
+});

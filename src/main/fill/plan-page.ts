@@ -4,7 +4,7 @@ import type { Fill } from '../harness/guards/fill';
 import { clickKind, isApplyName, sendsForm } from '../harness/guards/submit';
 import type { PageButton, PageField } from '../mcp/snapshot';
 import { normalizeQuestion } from '../services/answer-bank-service';
-import { normalizeLabel } from './field-labels';
+import { normalizeLabel, YES_NO } from './field-labels';
 import { resolveField, type FormField } from './resolve';
 
 /** The page the agent is on, as Alex's code read it. */
@@ -34,7 +34,7 @@ export interface Given {
 }
 
 /** What happens next on this page. `skipped` lists the optional fields Alex has no answer for. */
-export type PagePlan = { skipped: string[] } & (
+export type PagePlan = { skipped: string[]; kept: Kept[] } & (
   | { next: 'act'; plan: Planned[] }
   | { next: 'draft'; questions: string[] }
   | { next: 'review_drafts' }
@@ -43,6 +43,13 @@ export type PagePlan = { skipped: string[] } & (
   | { next: 'review' }
   | { next: 'takeover'; reason: 'sign_in' | 'captcha' | 'stuck' }
 );
+
+/** A field already as it should be: done, with nothing to do. */
+export interface Kept {
+  label: string;
+  value: string;
+  source: Planned['source'];
+}
 
 /** The same question, however a form writes it. */
 export const questionKey = (label: string) => normalizeQuestion(label);
@@ -63,6 +70,20 @@ export function fileFor(label: string): 'resume' | 'cover_letter' | null {
 
 const CAPTCHA = /captcha|i'?m not a robot|verify (?:that )?you(?:'re| are) (?:a )?human/iu;
 const CHECKED = /^(?:yes|true|checked|on)$/i;
+/** Whether an answer checks a box, in any language Alex speaks. */
+const checks = (value: string) => {
+  const word = value.trim().toLocaleLowerCase();
+  return CHECKED.test(word) || Object.values(YES_NO).some(({ yes }) => yes.includes(word));
+};
+const same = (one: string, other: string) =>
+  one.trim().toLocaleLowerCase() === other.trim().toLocaleLowerCase();
+
+/** Whether a field already holds the value: nothing to do. */
+function already(field: PageField, value: string): boolean {
+  if (field.type === 'checkbox') return !field.filled && !checks(value);
+  if (field.type === 'select') return typeof field.chosen === 'string' && same(field.chosen, value);
+  return false;
+}
 
 /** The saved answer to a question, for this company before any company. */
 function bankFor(answers: readonly SavedAnswer[], company: string | null) {
@@ -89,7 +110,7 @@ function actionFor(field: PageField, value: string): AgentAction {
     return {
       kind: 'choose',
       ref: field.ref,
-      option: CHECKED.test(value) ? 'checked' : 'unchecked',
+      option: checks(value) ? 'checked' : 'unchecked',
     };
   }
   return { kind: 'fill', ref: field.ref, value };
@@ -115,14 +136,19 @@ export function planPage(input: {
   tries: Readonly<Record<string, number>>;
   /** `<page url>|<question key>` of each upload done. */
   uploaded: readonly string[];
+  /** Whether this run filled anything yet, on any page: then an apply word means sending. */
+  filledBefore?: boolean;
 }): PagePlan {
   const { page, setup, given, drafted, tries, uploaded } = input;
+  const filledBefore = input.filledBefore ?? false;
   const skipped: string[] = [];
+  const kept: Kept[] = [];
+  const notes = { skipped, kept };
   const words = [page.title ?? '', ...page.outline, ...page.buttons.map(({ name }) => name)];
   if (words.some((text) => CAPTCHA.test(text)))
-    return { next: 'takeover', reason: 'captcha', skipped };
+    return { next: 'takeover', reason: 'captcha', ...notes };
   if (page.fields.some(({ kind, filled }) => kind === 'password' && !filled)) {
-    return { next: 'takeover', reason: 'sign_in', skipped };
+    return { next: 'takeover', reason: 'sign_in', ...notes };
   }
 
   const plan: Planned[] = [];
@@ -158,12 +184,16 @@ export function planPage(input: {
     const answer = given[key];
     if ((tries[key] ?? 0) >= 2) {
       if (answer?.value === null) continue;
-      if (answer) return { next: 'takeover', reason: 'stuck', skipped };
-      ask ??= { next: 'ask', field, reason: 'did_not_stick', skipped };
+      if (answer) return { next: 'takeover', reason: 'stuck', ...notes };
+      ask ??= { next: 'ask', field, reason: 'did_not_stick', ...notes };
       continue;
     }
     if (answer) {
       if (answer.value === null) continue;
+      if (already(field, answer.value)) {
+        kept.push({ label: field.label, value: answer.value, source: answer.source });
+        continue;
+      }
       const source =
         answer.source === 'draft'
           ? { kind: 'draft' as const, reviewed: true }
@@ -181,6 +211,14 @@ export function planPage(input: {
     const resolution = resolveField(formFieldOf(field), profile);
     switch (resolution.kind) {
       case 'fill':
+        if (already(field, resolution.value)) {
+          kept.push({
+            label: field.label,
+            value: resolution.value,
+            source: resolution.source.kind,
+          });
+          break;
+        }
         plan.push({
           action: actionFor(field, resolution.value),
           label: field.label,
@@ -194,25 +232,30 @@ export function planPage(input: {
         else toDraft.push(field.label);
         break;
       case 'ask':
-        if (field.required) ask ??= { next: 'ask', field, reason: resolution.reason, skipped };
+        if (field.required) ask ??= { next: 'ask', field, reason: resolution.reason, ...notes };
         else skipped.push(field.label);
         break;
     }
   }
 
-  if (plan.length > 0) return { next: 'act', plan, skipped };
-  if (toDraft.length > 0) return { next: 'draft', questions: toDraft, skipped };
-  if (toReview.length > 0) return { next: 'review_drafts', skipped };
-  if (ask) return { ...ask, skipped };
-  return { ...goOn(page), skipped };
+  if (plan.length > 0) return { next: 'act', plan, ...notes };
+  if (toDraft.length > 0) return { next: 'draft', questions: toDraft, ...notes };
+  if (toReview.length > 0) return { next: 'review_drafts', ...notes };
+  if (ask) return { ...ask, ...notes };
+  return { ...goOn(page, filledBefore), ...notes };
 }
+
+/** "Back" and "Previous" in the languages Alex speaks. */
+const BACK =
+  /^(?:<\s*)?(?:back|go back|previous|previous step|prev|zurück|zurueck|vorherige|anterior|volver|atrás|voltar|retroceder|précédent|precedent|retour|kembali|sebelumnya|назад|предыдущий|戻る|前へ|上一步|返回|पीछे|पिछला|मागे|मागील|السابق|رجوع|عودة|پیچھے|واپس|পিছনে|পূর্ববর্তী|trở lại|quay lại|trước|వెనుకకు|మునుపటి)(?:\s*>)?$/i;
 
 type LeavePlan = { next: 'act'; plan: Planned[] } | { next: 'review' } | { next: 'choose' };
 
 /** How to leave a page whose fields are all done. */
-function goOn(page: PageState): LeavePlan {
-  const shown = page.buttons.filter(({ inMain }) => inMain);
-  const filledOnPage = page.fields.some(({ filled }) => filled);
+function goOn(page: PageState, filledBefore: boolean): LeavePlan {
+  // Back never leads on: going back and forth would only use up the steps.
+  const shown = page.buttons.filter(({ inMain, name }) => inMain && !BACK.test(name.trim()));
+  const filledOnPage = filledBefore || page.fields.some(({ filled }) => filled);
   const kinds = shown.map((button) => ({
     button,
     kind: clickKind({
@@ -242,8 +285,8 @@ function goOn(page: PageState): LeavePlan {
   );
   if (steps.length === 1) return click(steps[0]!.button);
   if (steps.length === 0 && kinds.some(({ kind }) => kind === 'submit')) return { next: 'review' };
-  // A posting with one way to the form.
-  if (page.fields.length === 0) {
+  // A posting with one way to the form, before anything was filled.
+  if (page.fields.length === 0 && !filledBefore) {
     const apply = kinds.filter(
       ({ button, kind }) => kind === 'go_on' && button.role === 'link' && isApplyName(button.name),
     );

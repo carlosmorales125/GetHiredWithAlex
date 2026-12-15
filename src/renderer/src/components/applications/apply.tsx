@@ -158,6 +158,12 @@ export function Apply({
       {question?.kind === 'review_before_submit' && (
         <ReviewBeforeSubmit question={question} reply={reply} />
       )}
+      {/* Filling can be stopped at any of the agent's questions; the browser stays open. */}
+      {question && ['download_browser', 'ask_person', 'review_drafts'].includes(question.kind) && (
+        <Button variant="outline" className="mt-3" onClick={() => stop.mutate()}>
+          {t('agent.stop')}
+        </Button>
+      )}
 
       {busy && <p className="mt-3">{t('apply.busy')}</p>}
       {(start.isError || answer.isError || stop.isError || open.isError || resume.isError) && (

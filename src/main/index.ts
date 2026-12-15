@@ -44,6 +44,8 @@ import { SystemService } from './services/system-service';
 import { WorkerHost } from './services/worker-host';
 import { runStartup } from './startup';
 import { createWindow, denyPermissions, focusWindow, lockDownWebContents } from './window';
+import { mayKeep } from './personal/draft';
+import { providerNoticeOf } from '@shared/provider-notice';
 
 /** Opens the saved data. If that fails, the app still works, but keeps settings in memory only. */
 function openStorage(
@@ -276,6 +278,13 @@ async function start(environment: Environment): Promise<void> {
     runs,
     browserAgent: () => settings.get().browser_agent,
     openJob: (url) => system.openExternal(url),
+    noticeRead: async () => {
+      const notice = providerNoticeOf(await models.overview(), settings.get(), [
+        'apply',
+        'cover_letter',
+      ]);
+      return notice.kind !== 'notice' || notice.acknowledged;
+    },
     fillSetup: (id) => {
       const application = applications.get(id);
       const job = application && jobs.get(application.jobId)?.job;
@@ -303,9 +312,15 @@ async function start(environment: Environment): Promise<void> {
         },
       };
     },
-    forgetSignIns: () =>
-      rm(join(app.getPath('userData'), 'browser-profile'), { recursive: true, force: true }),
+    forgetSignIns: async () => {
+      // A stopped run leaves the browser open for the user. It must close first, or it writes
+      // the sign-ins back.
+      await worker.call('agent:closeBrowser', undefined, { timeoutMs: 15_000 });
+      await rm(join(app.getPath('userData'), 'browser-profile'), { recursive: true, force: true });
+    },
     keep: (where, question, answer) => {
+      // Demographic answers, pay and work permits are kept only in their own part of Your details.
+      if (!mayKeep(question)) return false;
       try {
         if (where === 'answers') {
           answers.save({ question, answer, company: null });

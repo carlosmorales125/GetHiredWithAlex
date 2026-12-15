@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { DEFAULT_AGENT_LIMITS, type FillSetup } from '@shared/apply';
-import { planPage, type PageState } from '../../src/main/fill/plan-page';
+import { planPage, questionKey, type PageState } from '../../src/main/fill/plan-page';
 import type { PageButton, PageField } from '../../src/main/mcp/snapshot';
 import { fullProfile, item } from '../fixtures/forms/common-fields';
 
@@ -86,8 +86,8 @@ describe('planning a page in code', () => {
   });
 
   it('asks the model when it is not clear how to go on', () => {
-    const back = { ...next, ref: 'b3', name: 'Back' };
-    expect(plan(page([], [next, back, { ...next, ref: 'b4', name: 'Continue' }])).next).toBe(
+    const save = { ...next, ref: 'b3', name: 'Save for later' };
+    expect(plan(page([], [next, save, { ...next, ref: 'b4', name: 'Continue' }])).next).toBe(
       'choose',
     );
   });
@@ -105,6 +105,61 @@ describe('planning a page in code', () => {
       next: 'act',
       plan: [{ action: { kind: 'click', ref: 'l1' } }],
     });
+  });
+
+  it('never follows an apply link once the application is under way, as on a review page', () => {
+    const apply: PageButton = {
+      ref: 'l1',
+      role: 'link',
+      name: 'Apply',
+      href: 'https://jobs.acme.example/apply#',
+      inMain: true,
+      control: null,
+    };
+    expect(plan(page([], [apply]), { filledBefore: true }).next).toBe('review');
+  });
+
+  it('never goes back: a Back button that sends the form is not the way on', () => {
+    // A button without a type sends its form, just like Next.
+    const back: PageButton = { ...next, ref: 'b3', name: 'Back' };
+    expect(plan(page([], [back, submit])).next).toBe('review');
+    expect(plan(page([], [back, next]))).toMatchObject({
+      next: 'act',
+      plan: [{ action: { kind: 'click', ref: 'b1' } }],
+    });
+    for (const name of ['Previous', 'Zurück', 'Anterior', 'Précédent', 'Retour']) {
+      expect(plan(page([], [{ ...back, name }, submit])).next, name).toBe('review');
+    }
+  });
+
+  it('counts a check box or a list already as it should be as done, with nothing to do', () => {
+    const sponsor = field('e1', 'I require visa sponsorship', { type: 'checkbox' });
+    const country = field('e2', 'Country', {
+      type: 'select',
+      options: ['United States', 'Canada'],
+      chosen: 'United States',
+    });
+    const consent = field('e3', 'Acepto', { type: 'checkbox' });
+    const result = plan(page([sponsor, country, consent]), {
+      setup: { ...setup, language: 'es' },
+      given: {
+        [questionKey('I require visa sponsorship')]: { value: 'No', source: 'user' },
+        [questionKey('Acepto')]: { value: 'No', source: 'user' },
+      },
+    });
+    expect(result.next).toBe('act');
+    expect(result).toMatchObject({ plan: [{ action: { kind: 'click', ref: 'b1' } }] });
+    expect(result.kept.map(({ label }) => label)).toEqual([
+      'I require visa sponsorship',
+      'Country',
+      'Acepto',
+    ]);
+    // "Sí" checks a box in Spanish.
+    const yes = plan(page([consent]), {
+      setup: { ...setup, language: 'es' },
+      given: { [questionKey('Acepto')]: { value: 'Sí', source: 'user' } },
+    });
+    expect(yes).toMatchObject({ plan: [{ action: { kind: 'choose', option: 'checked' } }] });
   });
 
   it('uses saved answers for this company, and the user answers of this application', () => {

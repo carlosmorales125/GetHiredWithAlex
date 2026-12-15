@@ -65,6 +65,7 @@ describe('reading a page snapshot', () => {
         kind: 'value',
         options: ['Choose', 'United States', 'Canada'],
         filled: false,
+        chosen: 'Choose',
         required: false,
       },
       {
@@ -173,6 +174,38 @@ describe('reading a page snapshot', () => {
       ['I am 18 "or older"', true],
       ['Size', true],
       ['Yes', true],
+    ]);
+  });
+
+  it('reads number fields, empty or filled', () => {
+    const { elements } = readSnapshot(
+      [
+        '### Page',
+        '- Page URL: https://x.example/a',
+        '```yaml',
+        '- main [ref=e1]:',
+        '  - spinbutton "How many years of experience do you have?" [ref=e2]',
+        '  - spinbutton "Notice period in weeks" [ref=e3]: "4"',
+        '```',
+      ].join('\n'),
+    );
+    expect(pageFields(elements, new Map())).toEqual([
+      {
+        ref: 'e2',
+        label: 'How many years of experience do you have?',
+        type: 'number',
+        kind: 'value',
+        filled: false,
+        required: false,
+      },
+      {
+        ref: 'e3',
+        label: 'Notice period in weeks',
+        type: 'number',
+        kind: 'value',
+        filled: true,
+        required: false,
+      },
     ]);
   });
 

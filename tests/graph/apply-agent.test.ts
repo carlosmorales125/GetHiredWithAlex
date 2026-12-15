@@ -2,7 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { DEFAULT_AGENT_LIMITS, type ApplyQuestion, type FillSetup } from '@shared/apply';
 import { graphContracts, harnessEvents, type HarnessEvent } from '@shared/harness';
 import { openCheckpoints, type Checkpoints } from '../../src/main/harness/checkpointer';
@@ -144,11 +144,72 @@ describe('the browser agent', () => {
       kind: 'ask_person',
       field: { label: 'Badge number', type: 'text' },
       reason: 'unknown',
+      canSave: true,
     });
     await answer({ action: 'answer', value: 'B-1234', save: null });
     expect(question()).toMatchObject({ kind: 'review_before_submit' });
     expect(log.typed).toContainEqual({ ref: 'e13', text: 'B-1234' });
     expect(questions().filter(({ kind }) => kind === 'ask_person')).toHaveLength(1);
+  });
+
+  it('never types a key the user gave as an answer, and goes on without it', async () => {
+    const pages = mockSite();
+    pages[1]!.fields.push({ ref: 'e13', role: 'textbox', name: 'Badge number', required: true });
+    const { start, answer, log } = run({ pages });
+    await start();
+    await answer({ action: 'answer', value: 'sk-or-v1-secret-key-for-tests', save: null });
+    expect(question()).toMatchObject({ kind: 'review_before_submit', reason: 'final' });
+    expect(log.typed.some(({ text }) => text.includes('sk-or-v1'))).toBe(false);
+    const review = question() as Extract<ApplyQuestion, { kind: 'review_before_submit' }>;
+    expect(review.fills.find(({ label }) => label === 'Badge number')).toMatchObject({
+      status: 'blocked',
+    });
+    expect(events.filter(({ type }) => type === 'harness:progress').length).toBeLessThan(200);
+  });
+
+  it('counts only the time Alex works toward the minutes limit, not the time it waits for the user', async () => {
+    const pages = mockSite();
+    pages[1]!.fields.push({ ref: 'e13', role: 'textbox', name: 'Badge number', required: true });
+    const { start, answer } = run({ pages });
+    let now = Date.parse('2027-01-04T09:00:00Z');
+    const clock = vi.spyOn(Date, 'now').mockImplementation(() => now);
+    try {
+      await start(setup({ limits: { ...DEFAULT_AGENT_LIMITS, maxMinutes: 5 } }));
+      expect(question().kind).toBe('ask_person');
+      // The user answers the next morning.
+      now += 20 * 60 * 60_000;
+      await answer({ action: 'answer', value: 'B-1234', save: null });
+      expect(question()).toMatchObject({ kind: 'review_before_submit', reason: 'final' });
+    } finally {
+      clock.mockRestore();
+    }
+  });
+
+  it('stops for review once Alex has worked past the minutes limit', async () => {
+    const { start, log } = run();
+    let now = Date.parse('2027-01-04T09:00:00Z');
+    // Every look at the clock is a minute later: the form takes long to fill.
+    const clock = vi.spyOn(Date, 'now').mockImplementation(() => (now += 60_000));
+    try {
+      await start(setup({ limits: { ...DEFAULT_AGENT_LIMITS, maxMinutes: 5 } }));
+      expect(question()).toMatchObject({ kind: 'review_before_submit', reason: 'budget' });
+      expect(log.submitted).toBe(false);
+    } finally {
+      clock.mockRestore();
+    }
+  });
+
+  it('never offers to keep a pay answer it asks for', async () => {
+    const pages = mockSite();
+    pages[1]!.fields.push({ ref: 'e14', role: 'textbox', name: 'Desired salary', required: true });
+    const items = fullProfile.filter(({ kind }) => kind !== 'availability');
+    const { start } = run({ pages });
+    await start(setup({ items: [...items, acme] }));
+    expect(question()).toMatchObject({
+      kind: 'ask_person',
+      field: { label: 'Desired salary' },
+      canSave: false,
+    });
   });
 
   it('drafts an open question, and types it only after the user reviewed it', async () => {
@@ -191,6 +252,19 @@ describe('the browser agent', () => {
         review.fills.find(({ label }) => label.startsWith('Why')),
     ).toMatchObject({
       source: 'draft',
+    });
+  });
+
+  it("marks a draft that says what the company aims for, which Alex can't know", async () => {
+    const { start } = run({
+      script: [
+        { answer: 'My work fits your focus on freight. I moved 14 services to Kubernetes.' },
+      ],
+    });
+    await start(setup({ items: fullProfile }));
+    expect(question()).toMatchObject({
+      kind: 'review_drafts',
+      drafts: [{ problems: ['My work fits your focus on freight.'] }],
     });
   });
 
@@ -249,6 +323,32 @@ describe('the browser agent', () => {
     expect(requests[0]!.prompt.version).toBe('choose-next.v1');
     expect(JSON.stringify(requests[0]!.input)).not.toContain('maya.okafor@example.com');
     expect(question()).toMatchObject({ kind: 'review_before_submit' });
+  });
+
+  it('never follows an apply link on a page after the form, such as a review page', async () => {
+    const pages = mockSite();
+    // The last step leads to a review page with only an "Apply" link, which sends.
+    const review = {
+      url: 'https://jobs.acme.example/jobs/1/review',
+      title: 'Review your application',
+      text: ['Check your answers.'],
+      fields: [],
+      buttons: [
+        {
+          ref: 'e95',
+          role: 'link' as const,
+          name: 'Apply',
+          href: 'https://jobs.acme.example/jobs/1/review#',
+          goes: 'submit',
+        },
+      ],
+    };
+    pages.push(review);
+    pages[3]!.buttons = [{ ref: 'e93', role: 'button', name: 'Next', goes: review.url }];
+    const { start, log } = run({ pages });
+    await start();
+    expect(question()).toMatchObject({ kind: 'review_before_submit', reason: 'final' });
+    expect(log.submitted).toBe(false);
   });
 
   it('never follows a model that picks the Submit button', async () => {

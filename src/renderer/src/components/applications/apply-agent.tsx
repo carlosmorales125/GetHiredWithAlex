@@ -117,13 +117,16 @@ export function AskPerson({ question, reply }: { question: Of<'ask_person'>; rep
           onChange={(event) => setValue(event.target.value)}
         />
       )}
+      {!question.canSave && <p className="mt-2">{t('agent.ask.saveInDetails')}</p>}
       <div className="mt-3 flex flex-wrap gap-3">
-        <Button
-          disabled={empty}
-          onClick={() => reply({ action: 'answer', value, save }, t('agent.news.saved'))}
-        >
-          {t('agent.ask.useAndSave')}
-        </Button>
+        {question.canSave && (
+          <Button
+            disabled={empty}
+            onClick={() => reply({ action: 'answer', value, save }, t('agent.news.saved'))}
+          >
+            {t('agent.ask.useAndSave')}
+          </Button>
+        )}
         <Button
           variant="outline"
           disabled={empty}
@@ -155,7 +158,16 @@ export function ReviewDrafts({ question, reply }: { question: Of<'review_drafts'
             {draft.label}
           </label>
           {draft.problems.length > 0 && (
-            <p className="mt-1 text-sm">{t('agent.drafts.unchecked')}</p>
+            <div className="mt-1">
+              <p>{t('agent.drafts.unchecked')}</p>
+              <ul className="mt-1 list-disc ps-6">
+                {draft.problems.map((problem) => (
+                  <li key={problem} dir="auto">
+                    {problem}
+                  </li>
+                ))}
+              </ul>
+            </div>
           )}
           <textarea
             id={`${id}-${index}`}

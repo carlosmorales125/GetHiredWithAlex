@@ -18,6 +18,11 @@ interface Options {
   browserAgent: () => Settings['browser_agent'];
   /** Opens a job in the user's own browser. */
   openJob: (url: string) => Promise<void>;
+  /**
+   * Whether the user read the notice about AI providers for filling, or it isn't needed. The
+   * agent never starts unasked before that.
+   */
+  noticeRead: () => Promise<boolean>;
   /** What the browser agent needs for this application, from it and Your details only. */
   fillSetup: (id: string) => FillSetup | null;
   /** Deletes the agent browser's profile, with its sign-ins to job sites. */
@@ -53,7 +58,8 @@ export class ApplyService {
     const url = this.urlOf(id);
     // The browser agent needs the job's own page to fill.
     const fill = agent !== 'off' && url ? this.options.fillSetup(id) : null;
-    const mode = agent === 'off' ? 'myself' : agent === 'always' && fill ? 'agent' : 'ask';
+    const unasked = agent === 'always' && fill !== null && (await this.options.noticeRead());
+    const mode = agent === 'off' ? 'myself' : unasked ? 'agent' : 'ask';
     this.change(id, { status: 'applying', submittedAt: null });
     const input: ApplyInput = { url, mode, fill };
     const view = await runs.start(GRAPH, input, id);
@@ -73,7 +79,12 @@ export class ApplyService {
     if (!question.success) return false;
     const given = applyAnswerSchema.parse(answer);
     // "Use and save": kept for next time first. The run uses it either way.
-    if (question.data.kind === 'ask_person' && given.action === 'answer' && given.save) {
+    if (
+      question.data.kind === 'ask_person' &&
+      question.data.canSave &&
+      given.action === 'answer' &&
+      given.save
+    ) {
       this.options.keep(given.save, question.data.field.label, given.value);
     }
     await runs.answer(id, given);

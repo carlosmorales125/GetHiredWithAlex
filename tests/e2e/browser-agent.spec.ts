@@ -1,4 +1,5 @@
-import { readFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Page } from '@playwright/test';
 import { findBrowser } from '../../src/main/mcp/browsers';
@@ -219,4 +220,35 @@ test('goes on after Alex is closed in the middle of a form', async ({ launch }) 
     company: 'Lantern Freight Systems',
     why: 'I want to build software that keeps freight moving.',
   });
+});
+
+test('forgets browser sign-ins after filling was stopped, with the browser closed first', async ({
+  launch,
+}) => {
+  const { app, page } = await launch(env());
+  await readyToApply(page);
+  models.state.answers = [draft];
+  const apply = await fillIt(page);
+  await expect(apply.getByRole('button', { name: 'Use these answers' })).toBeVisible({
+    timeout: 120_000,
+  });
+  // Stopped at a question: the browser stays open for the user.
+  await apply.getByRole('button', { name: 'Stop filling' }).click();
+  await expect(apply.getByRole('button', { name: 'Apply for this job' })).toBeVisible();
+  const profile = join(
+    await app.evaluate(({ app: electron }) => electron.getPath('userData')),
+    'browser-profile',
+  );
+  expect(existsSync(profile)).toBe(true);
+
+  await page.getByRole('navigation').getByRole('button', { name: 'Settings' }).click();
+  await page.getByRole('button', { name: 'Forget browser sign-ins' }).click();
+  await page.getByRole('dialog').getByRole('button', { name: 'Forget browser sign-ins' }).click();
+  await expect(page.getByText('Browser sign-ins forgotten.')).toBeAttached();
+  expect(existsSync(profile)).toBe(false);
+  // No browser is left using the profile, to write the sign-ins back.
+  const left = execFileSync('ps', ['-axo', 'command'], { encoding: 'utf8' })
+    .split('\n')
+    .filter((line) => line.includes(profile));
+  expect(left).toEqual([]);
 });

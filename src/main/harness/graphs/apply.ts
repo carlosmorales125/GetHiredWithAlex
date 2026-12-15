@@ -19,7 +19,7 @@ import { pageForModel } from '../../fill/page-view';
 import { planPage, questionKey, type PagePlan, type PageState } from '../../fill/plan-page';
 import { pageButtons, pageFields, readSnapshot } from '../../mcp/snapshot';
 import { knownValues } from '../../personal/known';
-import { draftDetails } from '../../personal/draft';
+import { companyClaims, draftDetails, mayKeep } from '../../personal/draft';
 import { budgetState, checkAction, isAllowedAddress, type McpCall } from '../guards/browse';
 import { checkClaims } from '../guards/claims';
 import { checkFill, type Fill } from '../guards/fill';
@@ -89,7 +89,10 @@ const State = new StateSchema({
   fills: z.array(fillEntrySchema).default([]),
   steps: z.number().default(0),
   cost: z.number().default(0),
-  startedAt: z.number().nullable().default(null),
+  /** Time Alex spent working on the form, in milliseconds; waiting for the user isn't counted. */
+  workedMs: z.number().default(0),
+  /** When Alex last started working, or null while it waits. */
+  activeSince: z.number().nullable().default(null),
   budgetAsked: z.boolean().default(false),
 });
 type State = typeof State.State;
@@ -148,6 +151,7 @@ async function recheckClick(
   ref: string,
   planned: { action: { kind: string } },
   page: PageState,
+  filledBefore: boolean,
   signal: AbortSignal,
 ): Promise<
   | { review: 'final'; next: 'review' }
@@ -178,8 +182,8 @@ async function recheckClick(
       role,
       name,
       href: button?.href ?? null,
-      // On a page with a form, an apply word means sending.
-      filledOnPage: page.fields.length > 0,
+      // On a page with a form, or once anything was filled, an apply word means sending.
+      filledOnPage: page.fields.length > 0 || filledBefore,
       control: fresh,
     }),
   );
@@ -187,6 +191,74 @@ async function recheckClick(
   if (kinds.includes('unknown')) return stop;
   return null;
 }
+
+/** What happens next on the page, within the budget. `minutes`: time worked so far. */
+function planStep(state: State, minutes: number) {
+  const setup = state.fill!;
+  const budget = budgetState({ steps: state.steps, minutes, cost: state.cost }, setup.limits);
+  if (budget === 'over') return { review: 'budget' as const, next: 'review' };
+  if (budget === 'warn' && !state.budgetAsked) return { next: 'budget' };
+
+  const result: PagePlan = planPage({
+    page: state.page as PageState,
+    setup,
+    given: state.given,
+    drafted: state.drafted,
+    tries: state.tries,
+    uploaded: state.uploaded,
+    filledBefore: filledSoFar(state.fills),
+  });
+  const fills = logged(state.fills, [
+    ...result.skipped.map((label) => ({
+      label,
+      value: '',
+      source: null,
+      status: 'skipped' as const,
+    })),
+    // Already as they should be: done, with nothing to do.
+    ...result.kept.map(({ label, value, source }) => ({
+      label,
+      value,
+      source,
+      status: 'filled' as const,
+    })),
+  ]);
+  switch (result.next) {
+    case 'act':
+      return { fills, plan: result.plan, next: 'act' };
+    case 'draft':
+      return { fills, questions: result.questions, next: 'draft' };
+    case 'review_drafts': {
+      const questions = (state.page as PageState).fields
+        .filter(
+          ({ label }) => state.drafted[questionKey(label)] && !state.given[questionKey(label)],
+        )
+        .map(({ label }) => label);
+      return { fills, questions, next: 'review_drafts' };
+    }
+    case 'ask':
+      return {
+        fills,
+        asking: {
+          label: result.field.label,
+          type: result.field.type,
+          ...(result.field.options ? { options: result.field.options } : {}),
+          reason: result.reason,
+        },
+        next: 'ask',
+      };
+    case 'choose':
+      return { fills, next: 'choose' };
+    case 'review':
+      return { fills, review: 'final' as const, next: 'review' };
+    case 'takeover':
+      return { fills, takeoverReason: result.reason, next: 'takeover' };
+  }
+}
+
+/** Whether the run filled anything yet, on any page. */
+const filledSoFar = (fills: readonly { status: string }[]) =>
+  fills.some(({ status }) => status === 'filled');
 
 /** The plan's route, for the edges. */
 const ROUTES = {
@@ -256,12 +328,13 @@ export function buildApply({ openJob, browser, modelFor, retry, spent, secrets }
         await needBrowser(browser).download(signal);
         return { browserReady: true };
       })
-      .addNode('open_page', async ({ pageUrl, url, startedAt, uploaded }: State, { signal }) => {
+      .addNode('open_page', async ({ pageUrl, url, uploaded }: State, { signal }) => {
         const open = needBrowser(browser);
         const address = pageUrl ?? url!;
         await open.call('browser_navigate', { url: address }, signal);
         return {
-          startedAt: startedAt ?? Date.now(),
+          // Time while Alex was closed or the browser was down isn't counted.
+          activeSince: Date.now(),
           next: '',
           session: open.session(),
           // A page opened again has lost its uploads, and gets them again.
@@ -278,61 +351,11 @@ export function buildApply({ openJob, browser, modelFor, retry, spent, secrets }
         return { page, pageUrl: page.url, plan: [] };
       })
       .addNode('plan_step', (state: State) => {
-        const setup = state.fill!;
-        const minutes = state.startedAt === null ? 0 : (Date.now() - state.startedAt) / 60_000;
-        const budget = budgetState({ steps: state.steps, minutes, cost: state.cost }, setup.limits);
-        if (budget === 'over') return { review: 'budget' as const, next: 'review' };
-        if (budget === 'warn' && !state.budgetAsked) return { next: 'budget' };
-
-        const result: PagePlan = planPage({
-          page: state.page as PageState,
-          setup,
-          given: state.given,
-          drafted: state.drafted,
-          tries: state.tries,
-          uploaded: state.uploaded,
-        });
-        const fills = logged(
-          state.fills,
-          result.skipped.map((label) => ({
-            label,
-            value: '',
-            source: null,
-            status: 'skipped' as const,
-          })),
-        );
-        switch (result.next) {
-          case 'act':
-            return { fills, plan: result.plan, next: 'act' };
-          case 'draft':
-            return { fills, questions: result.questions, next: 'draft' };
-          case 'review_drafts': {
-            const questions = (state.page as PageState).fields
-              .filter(
-                ({ label }) =>
-                  state.drafted[questionKey(label)] && !state.given[questionKey(label)],
-              )
-              .map(({ label }) => label);
-            return { fills, questions, next: 'review_drafts' };
-          }
-          case 'ask':
-            return {
-              fills,
-              asking: {
-                label: result.field.label,
-                type: result.field.type,
-                ...(result.field.options ? { options: result.field.options } : {}),
-                reason: result.reason,
-              },
-              next: 'ask',
-            };
-          case 'choose':
-            return { fills, next: 'choose' };
-          case 'review':
-            return { fills, review: 'final' as const, next: 'review' };
-          case 'takeover':
-            return { fills, takeoverReason: result.reason, next: 'takeover' };
-        }
+        // The time worked so far is saved with every plan, whichever way it goes.
+        const now = Date.now();
+        const workedMs =
+          state.workedMs + (state.activeSince === null ? 0 : Math.max(0, now - state.activeSince));
+        return { ...planStep(state, workedMs / 60_000), workedMs, activeSince: now };
       })
       .addNode('guard_action', (state: State) => {
         const [planned, ...rest] = state.plan;
@@ -367,7 +390,7 @@ export function buildApply({ openJob, browser, modelFor, retry, spent, secrets }
           jobUrl: state.url!,
           fields: page.fields,
           buttons: page.buttons,
-          filledOnPage: page.fields.some(({ filled }) => filled),
+          filledOnPage: filledSoFar(state.fills) || page.fields.some(({ filled }) => filled),
           files: setup.files,
           secrets: secrets?.() ?? [],
         });
@@ -389,20 +412,27 @@ export function buildApply({ openJob, browser, modelFor, retry, spent, secrets }
           case 'no_element':
           case 'wrong_field':
           case 'not_an_option':
-          case 'no_file':
-            // Left out, and shown in the review. A key is never typed.
+          case 'no_file': {
+            // Left out, and shown in the review. A key is never typed: the field stays empty
+            // for the rest of the run. Anything else counts as a try, so Alex asks in the end.
+            const key = questionKey(planned.label);
+            const secret = check.reason === 'secret';
             return {
               plan: rest,
+              ...(secret
+                ? { given: { ...state.given, [key]: { value: null, source: 'user' as const } } }
+                : { tries: { ...state.tries, [key]: (state.tries[key] ?? 0) + 1 } }),
               fills: logged(state.fills, [
                 {
                   label: planned.label,
                   value: '',
                   source: planned.source,
-                  status: check.reason === 'secret' ? 'blocked' : 'failed',
+                  status: secret ? 'blocked' : 'failed',
                 },
               ]),
               next: rest.length > 0 ? 'guard' : 'snapshot',
             };
+          }
         }
       })
       .addNode('execute_action', async (state: State, { signal }) => {
@@ -415,7 +445,7 @@ export function buildApply({ openJob, browser, modelFor, retry, spent, secrets }
           jobUrl: state.url!,
           fields: page.fields,
           buttons: page.buttons,
-          filledOnPage: page.fields.some(({ filled }) => filled),
+          filledOnPage: filledSoFar(state.fills) || page.fields.some(({ filled }) => filled),
           files: setup.files,
           secrets: secrets?.() ?? [],
         });
@@ -428,6 +458,7 @@ export function buildApply({ openJob, browser, modelFor, retry, spent, secrets }
               args.target as string,
               planned!,
               page,
+              filledSoFar(state.fills),
               signal,
             );
             if (stopped) return { plan: [], ...stopped };
@@ -493,12 +524,16 @@ export function buildApply({ openJob, browser, modelFor, retry, spent, secrets }
           const facts = [...(setup.resume ? textsIn(setup.resume.resume) : []), ...details].join(
             '\n',
           );
-          const problems = checkClaims(answer.replace(NOTE, ' '), {
-            resume: facts,
-            job: [question, setup.company ?? ''].join('\n'),
-            keywords: [],
-            language: setup.language,
-          }).map(({ text }) => text);
+          const problems = [
+            ...checkClaims(answer.replace(NOTE, ' '), {
+              resume: facts,
+              job: [question, setup.company ?? ''].join('\n'),
+              keywords: [],
+              language: setup.language,
+            }).map(({ text }) => text),
+            // Alex knows nothing about the company but its name.
+            ...companyClaims(answer, setup.company),
+          ];
           return {
             drafted: { ...state.drafted, [questionKey(question)]: { text: answer, problems } },
             questions: state.questions.slice(1),
@@ -521,7 +556,7 @@ export function buildApply({ openJob, browser, modelFor, retry, spent, secrets }
           const text = reviewed?.text?.trim();
           next[questionKey(label)] = { value: text ? text : null, source: 'draft' };
         }
-        return { given: next, questions: [] };
+        return { given: next, questions: [], activeSince: Date.now() };
       })
       .addNode('ask_person', ({ asking, given, tries }: State) => {
         const field = asking!;
@@ -534,6 +569,7 @@ export function buildApply({ openJob, browser, modelFor, retry, spent, secrets }
               ...(field.options ? { options: field.options } : {}),
             },
             reason: field.reason,
+            canSave: mayKeep(field.label),
           },
           ['answer', 'skip'] as const,
         );
@@ -544,6 +580,7 @@ export function buildApply({ openJob, browser, modelFor, retry, spent, secrets }
           given: { ...given, [key]: { value, source: 'user' as const } },
           tries: { ...tries, [key]: 0 },
           asking: null,
+          activeSince: Date.now(),
         };
       })
       .addNode(
@@ -598,7 +635,7 @@ export function buildApply({ openJob, browser, modelFor, retry, spent, secrets }
         if (answer.action === 'stop')
           return { takeoverReason: null, review: 'stopped' as const, next: 'review' };
         // The user did it in the browser: Alex reads the page again.
-        return { takeoverReason: null, tries: {}, next: 'snapshot' };
+        return { takeoverReason: null, tries: {}, next: 'snapshot', activeSince: Date.now() };
       })
       .addNode('budget', ({ cost, fill }: State) => {
         const answer = answerTo({ kind: 'budget', spent: cost, limit: fill!.limits.maxCost }, [
@@ -608,7 +645,7 @@ export function buildApply({ openJob, browser, modelFor, retry, spent, secrets }
         if (!answer) return {};
         if (answer.action === 'stop')
           return { budgetAsked: true, review: 'stopped' as const, next: 'review' };
-        return { budgetAsked: true, next: 'plan' };
+        return { budgetAsked: true, next: 'plan', activeSince: Date.now() };
       })
       .addNode('review_before_submit', ({ review, fills }: State) => {
         const answer = answerTo(

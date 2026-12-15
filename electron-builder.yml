@@ -49,6 +49,11 @@ extraResources:
 npmRebuild: false
 asarUnpack:
   - '**/*.node'
+  # Playwright MCP and Playwright run as their own process, with Electron as Node, which can't read
+  # files inside the archive.
+  - '**/node_modules/@playwright/mcp/**'
+  - '**/node_modules/playwright/**'
+  - '**/node_modules/playwright-core/**'
 electronFuses:
   # Playwright MCP (milestone M6) runs on Electron's own Node, so this one stays on.
   runAsNode: true

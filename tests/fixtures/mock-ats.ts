@@ -135,7 +135,14 @@ export async function startMockAts() {
           response,
           page(
             'Senior Engineer – Acme',
-            '<h1>Senior Engineer</h1><p>Acme, Atlanta. You build our freight platform.</p><a href="/jobs/1/apply/0">Apply for this job</a>',
+            '<h1>Senior Engineer</h1><p>Acme, Atlanta. As a Senior Engineer, you build our freight platform.</p>' +
+              '<h2>What you will do</h2><ul><li>Design and run the services that plan freight routes for thousands of trucks every day.</li>' +
+              '<li>Work with dispatchers and product managers to make planning faster and more reliable.</li>' +
+              '<li>Review code, mentor engineers and improve how the team ships software.</li></ul>' +
+              '<h2>What you bring</h2><ul><li>Five or more years of backend development in Python or Go.</li>' +
+              '<li>Experience with Kubernetes, PostgreSQL and message queues.</li>' +
+              '<li>Clear writing and a habit of measuring what you change.</li></ul>' +
+              '<a href="/jobs/1/apply/0">Apply for this job</a>',
           ),
         );
       }

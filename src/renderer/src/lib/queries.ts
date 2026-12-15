@@ -112,3 +112,12 @@ export function useModelUpdates() {
     return () => stops.forEach((stop) => stop());
   }, [refresh]);
 }
+
+/** Every saved version of an application's documents. */
+export function useDocuments(id: string, round: number) {
+  return useQuery({
+    queryKey: ['applications:documents', id, round],
+    queryFn: () => window.api.applications.documents(id),
+    gcTime: 0,
+  });
+}

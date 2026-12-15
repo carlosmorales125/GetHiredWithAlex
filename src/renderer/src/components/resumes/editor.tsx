@@ -20,11 +20,14 @@ import { useNavigate } from '@/lib/navigation';
 import { useResume } from '@/lib/queries';
 import { newEntry, replaceAt, toSave, type Entry } from '@/lib/resume-edit';
 
-function SectionForm(props: {
+export function SectionForm(props: {
   section: SectionName;
   entries: Entry[];
   onChange: (entries: Entry[]) => void;
+  /** `h3` when the form is part of a bigger document. */
+  heading?: 'h2' | 'h3';
 }) {
+  const Heading = props.heading ?? 'h2';
   const { t } = useTranslation('resumes');
   const { section, entries } = props;
   const { fields, ...lists } = SECTION_FIELDS[section];
@@ -32,9 +35,9 @@ function SectionForm(props: {
   const { add, move, remove, undo } = useList(section, entries, props.onChange);
   return (
     <section aria-labelledby={`${section}-title`} className="mt-10">
-      <h2 id={`${section}-title`} className="border-b border-border pb-2 text-2xl font-bold">
+      <Heading id={`${section}-title`} className="border-b border-border pb-2 text-2xl font-bold">
         {t(`section.${section}`)}
-      </h2>
+      </Heading>
       {entries.map((entry, index) => {
         const row = `${section}-${index}`;
         const change = (key: string, value: string | string[]) =>

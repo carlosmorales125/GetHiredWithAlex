@@ -1,8 +1,10 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import type { Page } from '@playwright/test';
 import { startModelServer, type ModelServer } from '../fixtures/local-server';
 import { GOOD_KEY, startOpenRouterStub, type OpenRouterStub } from '../fixtures/openrouter-server';
 import { startRecordingProxy } from '../fixtures/recording-proxy';
-import { expect, test } from './app';
+import { expect, root, test } from './app';
 import { violationsOn } from './layout';
 
 let server: ModelServer;
@@ -23,6 +25,19 @@ test.afterEach(async () => {
 
 /** A made-up host, so its traffic has to go through the recording proxy. */
 const cloud = () => ({ ...proxy.env, ALEX_OPENROUTER_URL: 'http://openrouter.invalid' });
+const developer = JSON.stringify(
+  (
+    JSON.parse(readFileSync(join(root, 'tests/fixtures/resumes/developer.json'), 'utf8')) as {
+      answer: unknown;
+    }
+  ).answer,
+);
+/** Reads a resume, which is the first thing the model for writing resumes does. */
+const importResume = (page: Page) =>
+  page.evaluate(
+    (data) => window.api.resumes.import({ name: 'dev.docx', data: new Uint8Array(data) }),
+    [...readFileSync(join(root, 'tests/fixtures/resumes/developer.docx'))],
+  );
 const openSettings = (page: Page) => page.getByRole('button', { name: 'Settings' }).click();
 
 async function useLocalServer(page: Page, kind: string, address: string) {
@@ -32,13 +47,7 @@ async function useLocalServer(page: Page, kind: string, address: string) {
   await page.getByLabel('Address').fill(address);
   await page.getByRole('button', { name: 'Connect', exact: true }).click();
 }
-async function tryAlex(page: Page) {
-  await page.getByLabel("Job you're looking for").fill('nurse');
-  await page.getByRole('button', { name: 'Try it' }).click();
-}
-
-test('works with local models alone, and goes on after a restart', async ({ launch }, info) => {
-  server.state.answers = ['{"sentence":"First."}', '{"sentence":"Second."}'];
+test('works with local models alone', async ({ launch }, info) => {
   const first = await launch(cloud(), proxy.flags);
   const { page } = first;
   await useLocalServer(page, 'Ollama', server.url);
@@ -49,21 +58,12 @@ test('works with local models alone, and goes on after a restart', async ({ laun
   expect(await violationsOn(page)).toEqual([]);
   await page.screenshot({ path: info.outputPath('local.png'), fullPage: true });
 
-  await tryAlex(page);
-  await expect(page.getByText('First.')).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Try Alex' })).toBeFocused();
   expect(first.consoleErrors).toEqual([]);
-  await first.app.close();
 
-  const second = await launch(cloud(), proxy.flags);
-  await openSettings(second.page);
-  await expect(second.page.getByText('First.')).toBeVisible();
-  expect(server.chats).toHaveLength(1);
-  await second.page.getByRole('button', { name: 'Write another' }).click();
-  await expect(second.page.getByText('Second.')).toBeVisible();
-  await second.page.getByRole('button', { name: 'Keep it' }).click();
-  await expect(second.page.getByRole('main').getByText('Your model works.')).toBeVisible();
-
+  // Reading a resume needs nobody but the server on this computer.
+  server.state.answers = [developer];
+  expect((await importResume(page)).ok).toBe(true);
+  await expect.poll(() => server.chats.length).toBe(1);
   expect([...proxy.hosts]).toEqual([]);
 });
 
@@ -94,8 +94,9 @@ test('picks an OpenRouter model by price and contacts nobody else', async ({ lau
   ).toBeVisible();
   await expect(page.getByRole('button', { name: /Writing resumes/ })).toBeFocused();
 
-  await tryAlex(page);
-  await expect(page.getByText('Nurses like you keep people well.')).toBeVisible();
+  server.state.answers = [developer];
+  expect((await importResume(page)).ok).toBe(true);
+  await expect.poll(() => server.chats.length).toBe(1);
   expect(server.chats[0]!.body.model).toBe('deepseek/deepseek-v4.1-flash-1214');
   expect(server.chats[0]!.headers.authorization).toBe(`Bearer ${GOOD_KEY}`);
 
@@ -105,31 +106,6 @@ test('picks an OpenRouter model by price and contacts nobody else', async ({ lau
   // The proxy saw requests from main (the list) and from the worker (the chat), to one host only.
   expect([...proxy.hosts]).toEqual(['openrouter.invalid']);
   expect(consoleErrors).toEqual([]);
-});
-
-test('explains a failure and can continue from it', async ({ launch }) => {
-  const { page } = await launch();
-  await useLocalServer(page, 'Ollama', server.url);
-  await expect(page.getByText('Connected, with 2 models')).toBeVisible();
-  server.state.failure = { status: 404, body: { error: 'model not found' } };
-  await tryAlex(page);
-  await expect(page.getByRole('main').getByText(/no longer available/)).toBeVisible();
-  server.state.failure = null;
-  await page.getByRole('button', { name: 'Continue' }).click();
-  await expect(page.getByText('Nurses like you keep people well.')).toBeVisible();
-});
-
-test('can stop a model that is slow to start', async ({ launch }) => {
-  const { page } = await launch();
-  server.state.hang = true;
-  await useLocalServer(page, 'Ollama', server.url);
-  await expect(page.getByText('Connected, with 2 models')).toBeVisible();
-  await tryAlex(page);
-  await expect.poll(() => server.chats.length).toBe(1);
-  await page.getByRole('button', { name: 'Stop', exact: true }).click();
-  await expect(page.getByRole('main').getByText(/interrupted before Alex finished/)).toBeVisible();
-  await page.getByRole('button', { name: 'Start over' }).click();
-  await expect(page.getByLabel("Job you're looking for")).toBeVisible();
 });
 
 test('tests a model on an unknown server, and checks addresses', async ({ launch }) => {
@@ -217,23 +193,6 @@ test('can stop a test, and then use Alex for something else', async ({ launch })
   server.state.answers = ['{"word":"ready"}'];
   await page.getByRole('button', { name: /^Test/ }).click();
   await expect(page.getByText('Not tested yet')).toHaveCount(0);
-});
-
-test("doesn't pull the focus away from another part of the page", async ({ launch }) => {
-  const { page } = await launch();
-  server.state.hang = true;
-  await useLocalServer(page, 'Ollama', server.url);
-  await expect(page.getByText('Connected, with 2 models')).toBeVisible();
-  await tryAlex(page);
-  await expect.poll(() => server.chats.length).toBe(1);
-  await page.getByLabel('Address').focus();
-  // Ends the run from outside the page's own buttons.
-  await page.evaluate(async () => {
-    const [run] = await window.api.harness.runs();
-    await window.api.harness.cancel(run!.id);
-  });
-  await expect(page.getByRole('main').getByText(/interrupted before Alex finished/)).toBeVisible();
-  await expect(page.getByLabel('Address')).toBeFocused();
 });
 
 test('shows a change made while the models were still loading', async ({ launch }) => {

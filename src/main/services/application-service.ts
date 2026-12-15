@@ -14,6 +14,8 @@ import {
   type ApplicationSummary,
   type ClaimProblem,
   type DocumentVersion,
+  type Letter,
+  type TailoredResume,
   type PrepareResult,
   type ResumeForRun,
   type RunAnswer,
@@ -158,6 +160,26 @@ export class ApplicationService {
     });
   }
 
+  /** The user's own changes, while they review. Each different one is kept as a version. */
+  saveDocuments(
+    id: string,
+    { round, resume, letter }: { round: number; resume: TailoredResume; letter: Letter },
+  ): void {
+    if (!this.row(id)) return;
+    // Only while the user reviews that round. Later, the answer carries the edits, and a save that
+    // arrives late must not hide what Alex wrote next.
+    const view = this.options.runs.list().find((run) => run.id === id);
+    const question = applicationQuestionSchema.safeParse(view?.question);
+    const reviewing =
+      view?.status === 'question' &&
+      question.success &&
+      question.data.kind === 'review_documents' &&
+      question.data.round === round;
+    if (!reviewing) return;
+    this.keep(id, 'resume', resume, { author: 'you' });
+    this.keep(id, 'letter', letter, { author: 'you' });
+  }
+
   /** Call this whenever a run changes. */
   runsChanged(): void {
     for (const view of this.options.runs.list()) {
@@ -176,7 +198,7 @@ export class ApplicationService {
       if (!row) continue;
       const result = graphContracts.application.result.safeParse(view.result);
       if (result.success) {
-        const { fits, resumeId, declined, tailored, letter } = result.data;
+        const { fits, resumeId, declined, tailored, letter, language } = result.data;
         // The approved documents, if the user changed them.
         if (tailored) this.keep(row.id, 'resume', tailored, { author: 'you' });
         if (letter) this.keep(row.id, 'letter', letter, { author: 'you' });
@@ -184,6 +206,8 @@ export class ApplicationService {
           status: declined ? 'not_a_match' : 'documents_ready',
           resumeId: declined ? null : resumeId,
           fitsJson: JSON.stringify(fits),
+          // The user may have switched while reviewing.
+          ...(language ? { language } : {}),
         });
       }
       void this.options.runs.discard(view.id);

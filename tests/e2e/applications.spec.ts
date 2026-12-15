@@ -36,6 +36,17 @@ const letter = JSON.stringify({
   closing: 'Sincerely,',
 });
 
+/** A tailored resume with a number the developer's resume doesn't have. */
+const madeUp = JSON.stringify({
+  label: 'Backend Developer',
+  summary: 'Backend developer with 25 years of experience.',
+  work: [],
+  projects: [],
+  skills: [],
+  changes: ['Wrote a summary for this job.'],
+  gaps: ['Active, unrestricted Georgia medical license'],
+});
+
 let server: ModelServer;
 test.beforeEach(async () => {
   server = await startModelServer();
@@ -102,6 +113,157 @@ test('asks before writing when no resume has what the job requires', async ({ la
   // Written, and waiting for the user. No file exists before the user approves.
   await expect(page.getByText('Alex needs you.')).toBeVisible();
   await expect(page.getByText('4 AI requests, free.')).toBeVisible();
+});
+
+/** From a fresh start to the review, through the same paths the user takes. */
+async function reachReview(page: Page) {
+  await setUp(page);
+  await page.getByRole('button', { name: 'Prepare documents Family Medicine Physician' }).click();
+  server.state.answers = [noFit, madeUp, madeUp, madeUp, letter];
+  await page.getByRole('button', { name: 'Go on with this resume' }).click();
+  await expect(page.getByRole('heading', { name: 'Check your documents' })).toBeVisible();
+}
+
+test('the user reads, changes, has rewritten and approves the documents', async ({
+  launch,
+}, info) => {
+  const { page } = await launch(local());
+  await reachReview(page);
+  // Alex tried three times, and shows what it still couldn't confirm.
+  const problems = page.getByRole('region', { name: "Alex couldn't confirm these" });
+  await expect(problems).toContainText('The number \u206825\u2069');
+  await expect(page.getByRole('region', { name: 'What Alex changed' })).toContainText(
+    'Wrote a summary for this job.',
+  );
+  await page.screenshot({ path: info.outputPath('review.png'), fullPage: true });
+  await page.getByRole('heading', { name: 'Check your documents' }).scrollIntoViewIfNeeded();
+  await page.screenshot({ path: info.outputPath('review-top.png') });
+
+  const summary = page.getByLabel('Summary', { exact: true });
+  await expect(summary).toHaveValue('Backend developer with 25 years of experience.');
+  await summary.fill('Backend developer who moves services without downtime.');
+  await page
+    .getByRole('textbox', { name: 'Paragraph 1', exact: true })
+    .fill('I would like to join Magnolia Family Clinic.');
+
+  // The letter is written again; the user's resume stays as they left it.
+  server.state.answers = [
+    JSON.stringify({ greeting: 'Hello,', paragraphs: ['Short and kind.'], closing: 'Thanks,' }),
+  ];
+  const letterForm = page.getByRole('form', { name: 'Ask Alex to write the cover letter again' });
+  await letterForm.getByLabel('What should Alex change? (optional)').fill('Make it warmer');
+  await letterForm.getByRole('button', { name: 'Write the letter again' }).click();
+  await expect(page.getByRole('textbox', { name: 'Paragraph 1', exact: true })).toHaveValue(
+    'Short and kind.',
+  );
+  expect(JSON.stringify(server.chats.at(-1)!.body)).toContain('Make it warmer');
+  expect(JSON.stringify(server.chats.at(-1)!.body)).toContain(
+    'I would like to join Magnolia Family Clinic.',
+  );
+  await expect(page.getByLabel('Summary', { exact: true })).toHaveValue(
+    'Backend developer who moves services without downtime.',
+  );
+  await expect(problems).toBeHidden();
+
+  await page.getByRole('button', { name: 'Approve documents' }).click();
+  await expect(page.getByText('Your resume and cover letter are ready.')).toBeVisible();
+  const id = await page.evaluate(async () => (await window.api.applications.list())[0]!.id);
+  const versions = await page.evaluate((one) => window.api.applications.documents(one), id);
+  expect(versions.map(({ kind, author }) => `${kind} ${author}`)).toEqual([
+    'resume alex',
+    'letter alex',
+    'resume you',
+    'letter you',
+    'letter alex',
+  ]);
+});
+
+test('puts an earlier version back, and writes both again in another language', async ({
+  launch,
+}) => {
+  const { page } = await launch(local());
+  await reachReview(page);
+  const summary = page.getByLabel('Summary', { exact: true });
+  await summary.fill('Backend developer.');
+  // Saved as the user's own version a moment after typing.
+  await expect
+    .poll(async () =>
+      page.evaluate(async () => {
+        const [one] = await window.api.applications.list();
+        return (await window.api.applications.documents(one!.id)).length;
+      }),
+    )
+    .toBe(3);
+
+  await page.getByText('Earlier versions').click();
+  await page
+    .getByRole('button', { name: /^Use this version Resume, version 1, written by Alex/ })
+    .click();
+  await expect(summary).toHaveValue('Backend developer with 25 years of experience.');
+  await expect(page.getByRole('status')).toHaveText('Resume, version 1, is back in the form.');
+
+  server.state.answers = [madeUp, madeUp, madeUp, letter];
+  const again = page.getByRole('form', { name: /^Start again from another resume/ });
+  await again.getByLabel('Language of the documents').selectOption('es');
+  await again.getByRole('button', { name: 'Write both again' }).click();
+  // Both are written again, and the model is told the new language.
+  const inSpanish = (prompt: string) =>
+    server.chats.filter((chat) => {
+      const [system, user] = chat.body.messages as { content: string }[];
+      return (
+        system!.content.startsWith(prompt) &&
+        (JSON.parse(user!.content) as { language: string }).language === 'es'
+      );
+    }).length;
+  await expect.poll(() => inSpanish('You write a cover letter')).toBe(1);
+  expect(inSpanish('You tailor a person')).toBe(3);
+  await expect(page.getByRole('heading', { name: 'Check your documents' })).toBeVisible();
+  await expect(page.getByLabel('Language of the documents')).toHaveValue('es');
+});
+
+test('explains a failure and can continue from it', async ({ launch }) => {
+  const { page } = await launch(local());
+  await setUp(page);
+  await page.getByRole('button', { name: 'Prepare documents Family Medicine Physician' }).click();
+  await expect(page.getByRole('button', { name: 'Go on with this resume' })).toBeVisible();
+  server.state.failure = { status: 404, body: { error: 'model not found' } };
+  await page.getByRole('button', { name: 'Go on with this resume' }).click();
+  await expect(page.getByRole('main').getByText(/no longer available/)).toBeVisible();
+  server.state.failure = null;
+  server.state.answers = [madeUp, madeUp, madeUp, letter];
+  await page.getByRole('button', { name: 'Continue' }).click();
+  await expect(page.getByRole('heading', { name: 'Check your documents' })).toBeVisible();
+});
+
+test('can stop a slow model without losing the focus, and go on later', async ({ launch }) => {
+  const { page } = await launch(local());
+  await setUp(page);
+  await page.getByRole('button', { name: 'Prepare documents Family Medicine Physician' }).click();
+  server.state.hangOn = 'You tailor a person';
+  await page.getByRole('button', { name: 'Go on with this resume' }).click();
+  const tailoring = () =>
+    server.chats.filter((chat) => JSON.stringify(chat.body).includes('You tailor a person')).length;
+  await expect.poll(tailoring).toBe(1);
+
+  // Stopped from outside the page's own buttons, the focus stays where the user left it.
+  const back = page.getByRole('button', { name: 'All jobs' });
+  await back.focus();
+  await page.evaluate(async () => {
+    const [run] = await window.api.harness.runs();
+    await window.api.harness.cancel(run!.id);
+  });
+  await expect(page.getByText('Alex stopped before this was finished.')).toBeVisible();
+  await expect(back).toBeFocused();
+
+  await page.getByRole('button', { name: 'Continue' }).click();
+  await expect.poll(tailoring).toBe(2);
+  await page.getByRole('button', { name: 'Stop', exact: true }).click();
+  await expect(page.getByText('Alex stopped before this was finished.')).toBeVisible();
+
+  server.state.hangOn = null;
+  server.state.answers = [madeUp, madeUp, madeUp, letter];
+  await page.getByRole('button', { name: 'Continue' }).click();
+  await expect(page.getByRole('heading', { name: 'Check your documents' })).toBeVisible();
 });
 
 test('goes on from the cover letter after Alex was killed, without tailoring again', async ({
@@ -184,6 +346,19 @@ for (const [name, extra] of [
       await showTheme(page, theme);
       expect(await violationsOn(page), theme).toEqual([]);
       await page.screenshot({ path: info.outputPath(`application-${theme}.png`), fullPage: true });
+    }
+    // The review of the documents.
+    server.state.answers = [madeUp, madeUp, madeUp, letter];
+    await page.getByRole('button', { name: 'Go on with this resume' }).click();
+    await expect(page.getByRole('heading', { name: 'Check your documents' })).toBeVisible();
+    const headings = await page
+      .locator('main h2, main h3')
+      .evaluateAll((all) => all.map((element) => getComputedStyle(element).direction));
+    expect(new Set(headings)).toEqual(new Set([direction]));
+    for (const theme of ['light', 'dark'] as const) {
+      await showTheme(page, theme);
+      expect(await violationsOn(page), `review ${theme}`).toEqual([]);
+      await page.screenshot({ path: info.outputPath(`review-${theme}.png`), fullPage: true });
     }
     for (const width of [1100, 480]) {
       await resize(app, width, 800);

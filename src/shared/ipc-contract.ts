@@ -12,9 +12,12 @@ import {
   applicationAnswerSchema,
   applicationIdSchema,
   applicationSummarySchema,
+  documentVersionSchema,
+  letterSchema,
   prepareResultSchema,
+  tailoredResumeSchema,
 } from './application';
-import { graphContracts, runIdSchema, runViewSchema } from './harness';
+import { runIdSchema, runViewSchema } from './harness';
 import { LANGUAGE_CODES, PSEUDO_RTL } from './languages';
 import { LOCAL_SERVER_KINDS } from './local-server';
 import { modelOverviewSchema } from './models';
@@ -166,13 +169,19 @@ export const ipcContract = {
     output: z.boolean(),
   },
   'applications:remove': { input: applicationIdSchema, output: z.void() },
-  'harness:runs': { input: z.void(), output: z.array(runViewSchema) },
-  /** "Try Alex". False while Alex is busy with something else. */
-  'harness:startHello': { input: graphContracts.hello.input, output: z.boolean() },
-  'harness:answer': {
-    input: z.strictObject({ id: runIdSchema, answer: graphContracts.hello.answer }),
+  'applications:documents': { input: applicationIdSchema, output: z.array(documentVersionSchema) },
+  /** The user's edits during the review. */
+  'applications:saveDocuments': {
+    input: z.strictObject({
+      id: applicationIdSchema,
+      /** The review the edits were made in. */
+      round: z.number().int().min(0),
+      resume: tailoredResumeSchema,
+      letter: letterSchema,
+    }),
     output: z.void(),
   },
+  'harness:runs': { input: z.void(), output: z.array(runViewSchema) },
   'harness:resume': { input: runIdSchema, output: z.void() },
   'harness:cancel': { input: runIdSchema, output: z.void() },
   'harness:discard': { input: runIdSchema, output: z.void() },

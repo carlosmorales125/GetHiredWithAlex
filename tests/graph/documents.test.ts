@@ -192,6 +192,29 @@ describe('the review', () => {
     expect(review()).toMatchObject({ round: 1, letter: letter('Shorter.') });
   });
 
+  it("keeps the user's edits to the other document, and drops problems they fixed", async () => {
+    const { start, answer, requests } = setup([
+      fits,
+      tailoring(),
+      letter('I spent 12 years at Kaiser Permanente.'),
+      letter('I spent 12 years at Kaiser Permanente.'),
+      letter('I spent 12 years at Kaiser Permanente.'),
+      tailoring('Night charge nurse.'),
+    ]);
+    await start();
+    expect(review().letterProblems).toEqual([
+      { kind: 'number', text: '12' },
+      { kind: 'name', text: 'Kaiser Permanente' },
+    ]);
+    const mine = letter('I spent 12 years in emergency care.');
+    await answer({ action: 'rewrite', part: 'resume', wish: 'Shorter', letter: mine });
+    expect(requests[5]!.input).toMatchObject({ wish: 'Shorter' });
+    const after = review();
+    expect(after.letter).toEqual(mine);
+    expect(after.letterProblems).toEqual([{ kind: 'number', text: '12' }]);
+    expect(after.resume.summary).toBe('Night charge nurse.');
+  });
+
   it('rewrites one part of the resume and keeps the rest', async () => {
     const other = {
       ...tailoring('A new summary for this job.'),
@@ -206,6 +229,37 @@ describe('the review', () => {
     expect(after.resume.summary).toBe('A new summary for this job.');
     expect(after.resume.work).toEqual(before.work);
     expect(after.letter).toEqual(letter());
+  });
+});
+
+describe('starting over', () => {
+  it('writes both again from another resume, in another language', async () => {
+    const otherNurse: ResumeForRun = {
+      ...nurseResume,
+      id: 'c0000000-0000-4000-8000-000000000009',
+      name: 'nurse (short)',
+    };
+    const { start, answer, requests, prompts } = setup([
+      fits,
+      fits,
+      tailoring(),
+      letter(),
+      tailoring('Enfermera de urgencias.'),
+      letter(),
+    ]);
+    await start([nurseResume, otherNurse]);
+    await answer({ action: 'switch', resumeId: otherNurse.id, language: 'es' });
+    expect(prompts().slice(-2)).toEqual(['tailor-resume.v1', 'write-letter.v1']);
+    expect(requests.at(-2)!.input).toMatchObject({ language: 'es' });
+    expect(requests.at(-2)!.input).not.toHaveProperty('wish');
+    expect(review()).toMatchObject({ resumeId: otherNurse.id, round: 1 });
+  });
+
+  it("refuses a resume the run doesn't have", async () => {
+    const { start, answer } = setup([fits, tailoring(), letter()]);
+    await start();
+    await answer({ action: 'switch', resumeId: 'c0000000-0000-4000-8000-0000000000ff' });
+    expect(review()).toMatchObject({ resumeId: nurseResume.id, round: 0 });
   });
 });
 

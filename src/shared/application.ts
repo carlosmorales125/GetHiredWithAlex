@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { LANGUAGE_CODES } from './languages';
 import { jobSchema } from './job';
 import { resumeIdSchema, resumeSectionsSchema } from './resume';
 
@@ -84,6 +85,8 @@ export const applicationQuestionSchema = z.discriminatedUnion('kind', [
     /** Counts the times Alex wrote them, so each version is kept once. */
     round: z.number(),
     resumeId: resumeIdSchema,
+    /** The language the documents are written in. */
+    language: z.string(),
     resume: tailoredResumeSchema,
     letter: letterSchema,
     changes: z.array(z.string()),
@@ -115,6 +118,15 @@ export const applicationAnswerSchema = z.discriminatedUnion('action', [
     part: z.enum(['resume', 'letter']),
     section: z.enum(REWRITTEN_SECTIONS).optional(),
     wish: z.string().trim().max(1_000),
+    /** The documents as the user left them. Their edits count as true. */
+    resume: tailoredResumeSchema.optional(),
+    letter: letterSchema.optional(),
+  }),
+  /** Write both again from another of the resumes, or in another language. */
+  z.strictObject({
+    action: z.literal('switch'),
+    resumeId: resumeIdSchema.optional(),
+    language: z.enum(LANGUAGE_CODES).optional(),
   }),
 ]);
 export type ApplicationAnswer = z.infer<typeof applicationAnswerSchema>;
@@ -139,6 +151,15 @@ export const runAnswerSchema = z.discriminatedUnion('action', [
     part: z.enum(['resume', 'letter']),
     section: z.enum(REWRITTEN_SECTIONS).optional(),
     wish: z.string().trim().max(1_000),
+    /** The documents as the user left them. Their edits count as true. */
+    resume: tailoredResumeSchema.optional(),
+    letter: letterSchema.optional(),
+  }),
+  /** Write both again from another of the resumes, or in another language. */
+  z.strictObject({
+    action: z.literal('switch'),
+    resumeId: resumeIdSchema.optional(),
+    language: z.enum(LANGUAGE_CODES).optional(),
   }),
 ]);
 export type RunAnswer = z.infer<typeof runAnswerSchema>;

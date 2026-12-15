@@ -132,6 +132,7 @@ export const fitCheck = ({ fits }: FitState): Partial<FitState> => {
       return { declined: true };
     case 'approve':
     case 'rewrite':
+    case 'switch':
       // Answers to another question change nothing here.
       return {};
   }

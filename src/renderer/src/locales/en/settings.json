@@ -163,23 +163,6 @@
     "limited": "Showing the first {shown} of {count}. Search to find others.",
     "legend": "Models"
   },
-  "try": {
-    "title": "Try Alex",
-    "description": "Check that your model works. Alex writes one sentence for the job you're looking for, then asks what you think.",
-    "job": "Job you're looking for",
-    "placeholder": "For example, nurse",
-    "start": "Try it",
-    "working": "Alex is writing. The first time can take a minute or two with a model on your computer.",
-    "stop": "Stop",
-    "question": "Alex wrote this. What would you like to do?",
-    "keep": "Keep it",
-    "another": "Write another",
-    "stopped": "This was interrupted before Alex finished.",
-    "continue": "Continue",
-    "discard": "Start over",
-    "done": "Your model works.",
-    "busy": "Alex is busy with something else. Try again in a moment."
-  },
   "resumes": {
     "title": "Resumes",
     "description": "The same resumes as on the Resumes screen."

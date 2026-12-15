@@ -370,7 +370,8 @@ export function resolveField(field: FormField, profile: Profile): Resolution {
   }
 
   const question = normalizeQuestion(field.label);
-  const own = ofKind(items, 'answer').find(
+  // The user's own questions and answers: open-ended ones, and their own fields.
+  const own = [...ofKind(items, 'answer'), ...ofKind(items, 'custom')].find(
     ({ data }) => data.answer.trim() && normalizeQuestion(data.question) === question,
   );
   if (own)

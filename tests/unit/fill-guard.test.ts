@@ -13,7 +13,7 @@ const why: SavedAnswer = {
   timesUsed: 0,
   updatedAt: 0,
 };
-const context = { items: fullProfile, answers: [why], now };
+const context = { items: fullProfile, answers: [why], now, company: 'Stripe' };
 const person = fullProfile[0]!;
 const email = fullProfile[1]!;
 const eeo = fullProfile.find(({ kind }) => kind === 'eeo')!;
@@ -113,6 +113,62 @@ describe('the fill guard', () => {
         source: { kind: 'calculation', rule: 'years_from_jobs', itemIds: [fullProfile[6]!.id] },
       }),
     ).toEqual({ ok: false, reason: 'not_in_source' });
+  });
+
+  it('accepts a value only for the field its item answers', () => {
+    // A demographic answer copied into another field.
+    const chose = item('eeo', { gender: 'female' });
+    expect(
+      checkFill(
+        {
+          field: { label: 'Anything else?', type: 'text' },
+          value: 'female',
+          source: { kind: 'personal', itemIds: [chose.id] },
+        },
+        { ...context, items: [chose] },
+      ),
+    ).toEqual({ ok: false, reason: 'not_in_source' });
+    // A name put into a field that asks for something else.
+    expect(
+      check({
+        field: { label: 'Pronouns', type: 'text' },
+        value: 'Maya',
+        source: { kind: 'personal', itemIds: [person.id] },
+      }),
+    ).toEqual({ ok: false, reason: 'not_in_source' });
+    // The user's own question and answer, for the same question.
+    const clearance = item('custom', { question: 'Security clearance', answer: 'Secret' });
+    expect(
+      checkFill(
+        {
+          field: { label: 'Security clearance *', type: 'text' },
+          value: 'Secret',
+          source: { kind: 'personal', itemIds: [clearance.id] },
+        },
+        { ...context, items: [clearance] },
+      ),
+    ).toEqual({ ok: true });
+  });
+
+  it('accepts a saved answer only for its own question and company', () => {
+    const fill = (label: string, company: string | null) =>
+      checkFill(
+        {
+          field: { label, type: 'textarea' },
+          value: why.answer,
+          source: { kind: 'answer_bank', answerId: why.id },
+        },
+        { ...context, company },
+      );
+    expect(fill('Why do you want to work at Stripe?', 'Stripe')).toEqual({ ok: true });
+    expect(fill('Describe your biggest weakness.', 'Stripe')).toEqual({
+      ok: false,
+      reason: 'not_in_source',
+    });
+    expect(fill('Why do you want to work at Stripe?', 'Adyen')).toEqual({
+      ok: false,
+      reason: 'not_in_source',
+    });
   });
 
   it('blocks written text in fields for facts, and drafts nobody reviewed', () => {

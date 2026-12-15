@@ -9,6 +9,7 @@ import {
   type FormField,
 } from '../../fill/resolve';
 import { yearsFromJobs, YEARS_RULE } from '../../personal/years';
+import { normalizeQuestion } from '../../services/answer-bank-service';
 import { isNeverKept } from './private-details';
 
 /** A value about to go into a form field, with where it came from. */
@@ -26,6 +27,8 @@ export interface Fill {
 export interface FillContext {
   items: readonly PersonalItem[];
   answers: readonly SavedAnswer[];
+  /** The company the form is for, so an answer saved for another company isn't used. */
+  company?: string | null;
   language?: LanguageCode;
   now?: Date;
 }
@@ -52,12 +55,6 @@ const block = (reason: Extract<FillCheck, { ok: false }>['reason']): FillCheck =
   ok: false,
   reason,
 });
-
-/** Every text and number in an item, for values typed straight from it. */
-const valuesOf = (item: PersonalItem) =>
-  Object.values(item.data as Record<string, unknown>).flatMap((value) =>
-    typeof value === 'string' || typeof value === 'number' ? [String(value)] : [],
-  );
 
 /**
  * Plain code, before anything goes into a form: the value has a real source that holds it, is
@@ -90,7 +87,15 @@ export function checkFill(fill: Fill, context: FillContext): FillCheck {
       return source.reviewed ? { ok: true } : block('not_reviewed');
     case 'answer_bank': {
       const saved = context.answers.find(({ id }) => id === source.answerId);
-      if (!saved) return block('not_in_source');
+      // Saved for this question, and for any company or this one.
+      const forThis =
+        saved &&
+        normalizeQuestion(saved.question) === normalizeQuestion(field.label) &&
+        (saved.company === null ||
+          (context.company !== null &&
+            context.company !== undefined &&
+            normalizeQuestion(saved.company) === normalizeQuestion(context.company)));
+      if (!forThis) return block('not_in_source');
       const fits = CHOICES.has(field.type)
         ? matchingOption(saved.answer, field.options ?? []) === value
         : same(saved.answer, value);
@@ -112,20 +117,17 @@ export function checkFill(fill: Fill, context: FillContext): FillCheck {
       if (cited.length === 0 || cited.some((item) => !item)) return block('not_in_source');
       const items = cited as PersonalItem[];
       // The value as Alex would find it from these items alone, or copied straight from one.
+      // Only the value Alex would find for this field from these items, so a value can't be
+      // borrowed from an item that answers something else, such as a demographic answer.
       const again = resolveField(field, {
         items,
         bank: () => null,
         language,
         ...(context.now ? { now: context.now } : {}),
       });
-      if (again.kind === 'fill' && same(again.value, value)) return { ok: true };
-      if (
-        !CHOICES.has(field.type) &&
-        items.some((item) => valuesOf(item).some((one) => same(one, value)))
-      ) {
-        return { ok: true };
-      }
-      return block('not_in_source');
+      return again.kind === 'fill' && same(again.value, value)
+        ? { ok: true }
+        : block('not_in_source');
     }
   }
 }

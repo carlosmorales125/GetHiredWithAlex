@@ -109,7 +109,9 @@ test('asks before writing when no resume has what the job requires', async ({ la
   await expect(page.getByText("You decided this job isn't a match.")).toBeVisible();
   await page.getByRole('button', { name: 'Open application Family Medicine Physician' }).click();
   await page.getByRole('button', { name: 'Look again with my resumes' }).click();
-  server.state.answers = [noFit, '{}', letter];
+  // The fit is checked at once; what comes after it is set once it has been.
+  await expect(question.getByRole('button', { name: 'Go on with this resume' })).toBeVisible();
+  server.state.answers = ['{}', letter];
   await question.getByRole('button', { name: 'Go on with this resume' }).click();
   // Written, and waiting for the user. No file exists before the user approves.
   await expect(page.getByText('Alex needs you.')).toBeVisible();
@@ -120,7 +122,8 @@ test('asks before writing when no resume has what the job requires', async ({ la
 async function reachReview(page: Page) {
   await setUp(page);
   await page.getByRole('button', { name: 'Prepare documents Family Medicine Physician' }).click();
-  server.state.answers = [noFit, madeUp, madeUp, madeUp, letter];
+  await expect(page.getByRole('button', { name: 'Go on with this resume' })).toBeVisible();
+  server.state.answers = [madeUp, madeUp, madeUp, letter];
   await page.getByRole('button', { name: 'Go on with this resume' }).click();
   await expect(page.getByRole('heading', { name: 'Check your documents' })).toBeVisible();
 }
@@ -357,7 +360,8 @@ test('goes on from the cover letter after Alex was killed, without tailoring aga
   await first.page
     .getByRole('button', { name: 'Prepare documents Family Medicine Physician' })
     .click();
-  server.state.answers = [noFit, '{}', letter];
+  await expect(first.page.getByRole('button', { name: 'Go on with this resume' })).toBeVisible();
+  server.state.answers = ['{}', letter];
   server.state.hangOn = 'You write a cover letter';
   await first.page.getByRole('button', { name: 'Go on with this resume' }).click();
   const asked = (text: string) =>

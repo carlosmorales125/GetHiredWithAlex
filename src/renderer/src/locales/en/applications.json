@@ -161,6 +161,8 @@
     "show": "Show in folder",
     "saved": "The copy is saved.",
     "openFailed": "This file couldn't be opened. It may have been moved or deleted.",
-    "saveFailed": "The copy couldn't be saved. Try another folder."
+    "saveFailed": "The copy couldn't be saved. Try another folder.",
+    "edit": "Change the documents",
+    "editHint": "Alex opens them for review again. The files are replaced when you approve."
   }
 }

@@ -195,6 +195,18 @@ test('the user reads, changes, has rewritten and approves the documents', async 
   });
   await files.getByRole('button', { name: 'Open Cover letter, Word' }).click();
   await expect(files.getByRole('alert')).toHaveCount(0);
+
+  // Changing them later starts at the review, with what the user approved, and asks no model.
+  const asked = server.chats.length;
+  await files.getByRole('button', { name: 'Change the documents' }).click();
+  await expect(page.getByRole('heading', { name: 'Check your documents' })).toBeVisible();
+  await expect(page.getByLabel('Summary', { exact: true })).toHaveValue(
+    'Backend developer who moves services without downtime.',
+  );
+  await page.getByLabel('Summary', { exact: true }).fill('Backend developer.');
+  await page.getByRole('button', { name: 'Approve documents' }).click();
+  await expect(page.getByText('Your resume and cover letter are ready.')).toBeVisible();
+  expect(server.chats).toHaveLength(asked);
   const id = await page.evaluate(async () => (await window.api.applications.list())[0]!.id);
   const versions = await page.evaluate((one) => window.api.applications.documents(one), id);
   expect(versions.map(({ kind, author }) => `${kind} ${author}`)).toEqual([
@@ -203,6 +215,8 @@ test('the user reads, changes, has rewritten and approves the documents', async 
     'resume you',
     'letter you',
     'letter alex',
+    // Changed after approving.
+    'resume you',
   ]);
 });
 

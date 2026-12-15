@@ -182,6 +182,8 @@ export const ipcContract = {
     output: z.enum(['saved', 'canceled', 'failed']),
   },
   'applications:showFiles': { input: applicationIdSchema, output: z.boolean() },
+  /** Opens approved documents again for review. False before they were approved. */
+  'applications:edit': { input: applicationIdSchema, output: z.boolean() },
   /** Writes the files again, after a failure. */
   'applications:exportFiles': { input: applicationIdSchema, output: z.void() },
   'applications:documents': { input: applicationIdSchema, output: z.array(documentVersionSchema) },

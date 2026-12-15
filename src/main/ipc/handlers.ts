@@ -156,6 +156,7 @@ export function registerHandlers(
     return true;
   });
   handle('applications:exportFiles', (id) => applications.exportFiles(id));
+  handle('applications:edit', (id) => applications.edit(id));
   handle('applications:saveDocuments', ({ id, ...documents }) =>
     applications.saveDocuments(id, documents),
   );

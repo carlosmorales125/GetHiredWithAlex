@@ -165,6 +165,15 @@ export class ApplicationService {
     void runs.start('application', input, next.id);
   }
 
+  /** Opens approved documents again for review. False before they were approved. */
+  edit(id: string): boolean {
+    const row = this.row(id);
+    if (!row || row.status !== 'documents_ready') return false;
+    this.change(id, { status: 'waiting' });
+    this.startNext();
+    return true;
+  }
+
   /** Where one of the application's files is, if it was written. */
   fileOf(id: string, kind: 'resume' | 'letter', format: 'pdf' | 'docx'): string | null {
     const row = this.row(id);
@@ -362,7 +371,30 @@ export class ApplicationService {
     const job = this.options.job(row.jobId);
     const resumes = this.options.resumes();
     if (!job || resumes.length === 0) return null;
-    return { job, resumes, language: row.language };
+    const input = { job, resumes, language: row.language };
+    // Documents written before go straight to the review, while their resume is still there.
+    const versions = this.documents(row.id);
+    const resume = versions.findLast((version) => version.kind === 'resume');
+    const letter = versions.findLast((version) => version.kind === 'letter');
+    if (!resume || !letter || !resumes.some(({ id }) => id === row.resumeId)) return input;
+    return {
+      ...input,
+      resumeId: row.resumeId!,
+      tailored: resume.content,
+      letter: letter.content,
+      round: this.lastRound(row.id) + 1,
+    };
+  }
+
+  private lastRound(id: string): number {
+    const rounds =
+      this.options.database?.db
+        .select({ round: documents.round })
+        .from(documents)
+        .where(eq(documents.applicationId, id))
+        .all()
+        .map(({ round }) => round ?? 0) ?? [];
+    return Math.max(0, ...rounds);
   }
 
   /** In the order they were started. */

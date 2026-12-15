@@ -19,6 +19,7 @@ let service: ApplyService;
 let agent: 'ask' | 'always' | 'off';
 let opened: string[];
 let kept: [string, string, string][];
+let forgotten = 0;
 const SETUP: FillSetup = {
   company: 'Acme',
   language: 'en',
@@ -50,6 +51,10 @@ function create() {
       return Promise.resolve();
     },
     fillSetup: () => SETUP,
+    forgetSignIns: () => {
+      forgotten += 1;
+      return Promise.resolve();
+    },
     keep: (where, question, answer) => {
       kept.push([where, question, answer]);
       return true;
@@ -100,6 +105,7 @@ beforeEach(() => {
   agent = 'ask';
   opened = [];
   kept = [];
+  forgotten = 0;
   create();
 });
 afterEach(() => {
@@ -217,5 +223,14 @@ describe('ApplyService', () => {
       'harness:answer',
       expect.objectContaining({ answer: { action: 'answer', value: 'B-12', save: 'details' } }),
     ]);
+  });
+
+  it('forgets browser sign-ins only while nothing is filling a form', async () => {
+    expect(await service.forgetSignIns()).toBe(true);
+    expect(forgotten).toBe(1);
+    const id = addApplication();
+    await service.start(id);
+    expect(await service.forgetSignIns()).toBe(false);
+    expect(forgotten).toBe(1);
   });
 });

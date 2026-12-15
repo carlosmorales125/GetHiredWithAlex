@@ -96,6 +96,7 @@ const api = {
     answer: (input: IpcInput<'apply:answer'>) => invoke('apply:answer', input),
     stop: (id: string) => invoke('apply:stop', id),
     openJob: (id: string) => invoke('apply:openJob', id),
+    forgetSignIns: () => invoke('apply:forgetSignIns'),
   },
   jobs: {
     list: () => invoke('jobs:list'),

@@ -1,4 +1,5 @@
-import { basename, dirname } from 'node:path';
+import { rm } from 'node:fs/promises';
+import { basename, dirname, join } from 'node:path';
 import { totalmem } from 'node:os';
 import type { BrowserWindow } from 'electron';
 import { app, dialog, ipcMain, Menu, nativeTheme, net } from 'electron';
@@ -302,6 +303,8 @@ async function start(environment: Environment): Promise<void> {
         },
       };
     },
+    forgetSignIns: () =>
+      rm(join(app.getPath('userData'), 'browser-profile'), { recursive: true, force: true }),
     keep: (where, question, answer) => {
       try {
         if (where === 'answers') {

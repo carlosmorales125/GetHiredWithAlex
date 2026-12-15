@@ -150,6 +150,7 @@ export function registerHandlers(
   handle('apply:answer', ({ id, answer }) => services.apply.answer(id, answer));
   handle('apply:stop', (id) => services.apply.stop(id));
   handle('apply:openJob', (id) => services.apply.openJob(id));
+  handle('apply:forgetSignIns', () => services.apply.forgetSignIns());
   handle('applications:prepare', (jobId) => applications.prepare(jobId));
   handle('applications:answer', ({ id, answer }) => applications.answer(id, answer));
   handle('applications:remove', (id) => applications.remove(id));

@@ -20,6 +20,8 @@ interface Options {
   openJob: (url: string) => Promise<void>;
   /** What the browser agent needs for this application, from it and Your details only. */
   fillSetup: (id: string) => FillSetup | null;
+  /** Deletes the agent browser's profile, with its sign-ins to job sites. */
+  forgetSignIns: () => Promise<void>;
   /** Keeps an answer the user chose to save. False when Alex never keeps such a thing. */
   keep: (where: 'details' | 'answers', question: string, answer: string) => boolean;
   onChange: () => void;
@@ -86,6 +88,16 @@ export class ApplyService {
       await runs.discard(id);
     }
     if (this.row(id)?.status === 'applying') this.change(id, { status: 'documents_ready' });
+  }
+
+  /** False while an application is being applied for: its browser may be open. */
+  async forgetSignIns(): Promise<boolean> {
+    const open = this.options.runs
+      .list()
+      .some((run) => run.graph === GRAPH && run.status !== 'done');
+    if (open || this.options.runs.busy) return false;
+    await this.options.forgetSignIns();
+    return true;
   }
 
   /** Opens the job's own page again. False when it has none. */

@@ -1,0 +1,104 @@
+{
+  "title": "Surat lamaran",
+  "about": "Tambahkan surat lamaran yang pernah Anda tulis, dan Alex akan menulis surat baru seperti cara Anda: nada, panjang, salam pembuka, dan salam penutup Anda. Alex hanya mempelajari gaya bacanya. Fakta dalam surat baru tetap berasal dari CV Anda.",
+  "add": {
+    "title": "Tambahkan surat lama",
+    "formats": "PDF, Word (DOCX), TXT, atau Markdown, masing-masing hingga 20 MB. Alex menyimpan hingga 30.",
+    "choose": "Pilih surat",
+    "drop": "Anda juga dapat meletakkan berkas di kotak ini.",
+    "reading": "Membuka {file}…",
+    "added": "{file} telah ditambahkan.",
+    "local": "Alex membacanya dengan {model}, di komputer Anda.",
+    "remote": "Alex membacanya dengan {model}, yang tidak berada di komputer Anda. Alex terlebih dahulu menghapus nama, perusahaan, alamat email, dan nomor telepon yang ditemukan. Sisa teksnya dikirim sekali, untuk mempelajari gaya Anda.",
+    "noModel": "Belum ada model AI yang disiapkan. Anda dapat menambahkan surat sekarang, dan Alex akan membacanya setelah model disiapkan.",
+    "setUp": "Siapkan model"
+  },
+  "problem": {
+    "unsupported": "{file}: Alex tidak dapat membuka jenis berkas ini. Simpan sebagai PDF, DOCX, atau TXT lalu tambahkan lagi.",
+    "too_big": "{file}: Berkas ini lebih besar dari 20 MB. Simpan salinan yang lebih kecil lalu tambahkan salinan itu.",
+    "locked": "{file}: Berkas ini memiliki kata sandi. Simpan salinan tanpa kata sandi lalu tambahkan salinan itu.",
+    "damaged": "{file}: Berkas ini rusak dan tidak dapat dibuka. Simpan lagi dari program yang Anda gunakan untuk membuatnya.",
+    "no_text": "{file}: Tidak ada teks dalam berkas ini, jadi mungkin berupa hasil pindaian atau foto. Tambahkan dokumen asalnya.",
+    "too_long": "{file}: Teks ini terlalu panjang untuk sebuah surat lamaran. Tambahkan berkas yang hanya berisi satu surat.",
+    "too_many": "{file}: Alex menyimpan hingga 30 surat lamaran lama. Hapus satu untuk menambahkan yang lain.",
+    "failed": "{file}: Alex tidak dapat menyimpan berkas ini. Pastikan disk Anda tidak penuh lalu tambahkan lagi."
+  },
+  "letters": {
+    "title": "Surat lama Anda",
+    "reading": "Alex sedang membacanya",
+    "failed": "Alex tidak dapat membacanya",
+    "learned": "Sudah dipelajari",
+    "readAgain": "Coba baca lagi",
+    "remove": "Hapus",
+    "removeTitle": "Hapus surat ini?",
+    "removeMessage": "{file} dihapus dari Alex. Gaya yang dipelajari dari surat ini tetap ada.",
+    "removed": "{file} telah dihapus."
+  },
+  "styles": {
+    "title": "Gaya Anda",
+    "none": "Belum ada gaya. Sampai Anda menambahkan surat, Alex menulis dengan gaya di bawah ini.",
+    "name": "Nama gaya ini",
+    "unnamed": "Gaya {number}",
+    "nameThem": "Alex menemukan {count, plural, other {# gaya berbeda}} dalam surat Anda. Beri nama masing-masing agar Anda dapat membedakannya, lalu pilih gaya yang digunakan Alex kecuali Anda menentukan lain.",
+    "summary": "{tone, select, formal {Formal} warm {Hangat dan personal} plain {Sederhana dan lugas} other {Bersemangat}}, sekitar {words, number} kata dalam {paragraphs, plural, other {# paragraf}}. {opening, select, why_company {Dibuka dengan alasan perusahaan itu menarik} about_me {Dibuka dengan siapa Anda} the_role {Dibuka dengan menyebut pekerjaannya} other {Dibuka dengan cerita singkat}}, dan {body, select, achievements {menyampaikan hasil.} story {menceritakan satu contoh sebagai kisah.} skills {menguraikan keahlian.} other {mencantumkan poin-poin.}}",
+    "greeting": "Salam pembuka: “{text}”",
+    "signOff": "Salam penutup: “{text}”",
+    "phrases": "Frasa yang Anda sukai: {list}",
+    "letters": "Dipelajari dari {count, plural, other {# surat}}",
+    "default": "Digunakan secara default",
+    "makeDefault": "Gunakan secara default",
+    "madeDefault": "{name} sekarang digunakan secara default.",
+    "change": "Ubah gaya ini",
+    "remove": "Hapus gaya",
+    "removeTitle": "Hapus gaya ini?",
+    "removeMessage": "{name} dan {count, plural, other {# surat}} yang menjadi sumbernya dihapus dari Alex.",
+    "removed": "{name} telah dihapus."
+  },
+  "field": {
+    "tone": "Nada",
+    "opening": "Cara membuka",
+    "body": "Isi utama surat",
+    "words": "Kata, kira-kira",
+    "paragraphs": "Paragraf",
+    "greeting": "Salam pembuka",
+    "greetingHint": "[name] mewakili nama orang yang Anda tuju.",
+    "signOff": "Salam penutup"
+  },
+  "tone": {
+    "formal": "Formal",
+    "warm": "Hangat dan personal",
+    "plain": "Sederhana dan lugas",
+    "lively": "Bersemangat"
+  },
+  "opening": {
+    "why_company": "Alasan perusahaan itu menarik",
+    "about_me": "Siapa Anda",
+    "the_role": "Pekerjaan yang Anda lamar",
+    "story": "Cerita singkat"
+  },
+  "body": {
+    "achievements": "Hasil",
+    "story": "Satu contoh, diceritakan sebagai kisah",
+    "skills": "Keahlian",
+    "bullets": "Daftar poin"
+  },
+  "length": {
+    "short": "Pendek, sekitar 200 kata",
+    "medium": "Sedang, sekitar 320 kata",
+    "long": "Panjang, sekitar 450 kata"
+  },
+  "choice": {
+    "legend": "Untuk setiap surat baru",
+    "default": "Gunakan gaya default",
+    "suggest": "Biarkan Alex menyarankan gaya yang sesuai dengan pekerjaan",
+    "ask": "Tanya saya setiap kali"
+  },
+  "builtIn": {
+    "title": "Tanpa surat lama",
+    "about": "Alex menggunakan ini jika Anda tidak punya gaya, atau jika Anda memilihnya untuk suatu pekerjaan.",
+    "name": "Gaya Alex sendiri",
+    "tone": "Nada",
+    "length": "Panjang"
+  },
+  "keep": "Jangan hapus"
+}

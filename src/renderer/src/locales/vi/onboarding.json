@@ -1,0 +1,42 @@
+{
+  "title": "Thiết lập Alex",
+  "step": "Bước {number} trên {total}",
+  "back": "Quay lại",
+  "continue": "Tiếp tục",
+  "finish": "Hoàn tất",
+  "skip": "Bỏ qua thiết lập",
+  "saveError": "Không lưu được bước này. Hãy thử lại.",
+  "welcome": {
+    "title": "Chào mừng",
+    "lead": "Alex là trợ lý AI giúp bạn ứng tuyển việc làm, bắt đầu từ những CV bạn đã có.",
+    "free": "Alex miễn phí, mã nguồn mở và không có tài khoản riêng nào.",
+    "private": "CV của bạn được giữ trên máy tính này. Nội dung CV chỉ được gửi đến mô hình AI bạn chọn, sau khi Alex bỏ đi những thông tin liên hệ tìm thấy.",
+    "truthful": "Alex so sánh những gì đọc được với chính tệp của bạn và cho bạn thấy mọi điểm cần kiểm tra. Bạn là người quyết định cuối cùng.",
+    "next": "Phần thiết lập có vài bước ngắn: chọn AI, thêm CV và, nếu muốn, các thư xin việc trước đây. Bạn có thể thay đổi mọi thứ sau trong Cài đặt."
+  },
+  "ai": {
+    "title": "Chọn AI của bạn",
+    "lead": "Alex cần một mô hình AI để làm việc. Chọn OpenRouter nếu bạn muốn bắt đầu ngay. Chọn một mô hình trên máy tính của bạn nếu bạn không muốn dữ liệu nào rời khỏi máy. Bạn có thể dùng cả hai."
+  },
+  "resumes": {
+    "title": "Thêm CV của bạn",
+    "lead": "Thêm một hoặc nhiều CV. Alex đọc từng CV và chuyển thành một biểu mẫu để bạn sửa."
+  },
+  "letters": {
+    "title": "Thêm thư xin việc trước đây (không bắt buộc)",
+    "lead": "Bạn có thư xin việc đã từng viết không? Alex có thể học cách bạn viết và theo đúng phong cách của bạn. Bạn có thể bỏ qua bước này và thêm thư sau trong Cài đặt."
+  },
+  "details": {
+    "title": "Thêm thông tin của bạn (không bắt buộc)",
+    "lead": "Đơn ứng tuyển cứ hỏi đi hỏi lại cùng những thông tin. Alex giữ các thông tin đó trên máy tính này, trong mục Thông tin của bạn, và điền giúp bạn. Đây là những gì Alex tìm thấy trong CV của bạn."
+  },
+  "ready": {
+    "title": "Alex đã sẵn sàng",
+    "titleMissing": "Sắp xong",
+    "model": "Bạn đã thiết lập một mô hình AI.",
+    "noModel": "Bạn chưa có mô hình AI nào. Bạn có thể thiết lập trong Cài đặt.",
+    "resumes": "{count, plural, other {Bạn có # CV.}}",
+    "noResume": "Bạn chưa có CV nào. Bạn có thể thêm CV trên màn hình CV.",
+    "next": "Tiếp theo, hãy mở CV của bạn và kiểm tra xem mọi thông tin trong đó đã đúng chưa."
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "title": "Alex sudah siap digunakan",
+  "titleProblem": "Alex perlu perhatian",
+  "lead": "Versi awal ini memeriksa bahwa semua yang dibutuhkan Alex berfungsi di komputer Anda. Penyesuaian CV dan surat lamaran akan hadir berikutnya.",
+  "status": {
+    "label": "Status",
+    "version": "Versi",
+    "database": "Data tersimpan",
+    "databaseOk": "Berfungsi, dan dienkripsi di komputer ini",
+    "databasePlain": "Berfungsi, tetapi tidak dienkripsi: komputer ini tidak memiliki keychain sistem yang dapat digunakan Alex untuk menjaga kuncinya tetap aman",
+    "databaseError": "Tidak dapat dibuka. Perubahan yang Anda buat sekarang akan hilang saat Anda menutup Alex.",
+    "databaseLocked": "Ditutup, karena Alex tidak dapat membaca kuncinya dari keychain sistem Anda saat ini. Buka kunci keychain lalu mulai ulang Alex. Perubahan yang Anda buat sekarang akan hilang saat Anda menutup Alex.",
+    "worker": "Proses latar belakang",
+    "workerRunning": "Berjalan",
+    "workerStarting": "Memulai",
+    "workerRestarting": "Memulai ulang",
+    "workerStopped": "Berhenti"
+  },
+  "ping": {
+    "button": "Uji proses latar belakang",
+    "success": "Proses latar belakang menjawab dalam {ms, plural, other {# milidetik}}.",
+    "failure": "Proses latar belakang tidak menjawab. Tunggu beberapa detik lalu uji lagi."
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "resume": "سي ڤي",
+  "coverLetter": "جواب التقديم",
+  "dates": "{start} – {end}",
+  "section": {
+    "summary": "ملخص",
+    "work": "الخبرة",
+    "education": "التعليم",
+    "skills": "المهارات",
+    "projects": "المشاريع",
+    "certifications": "الرخص والشهادات",
+    "awards": "الجوايز",
+    "languages": "اللغات",
+    "other": "حاجات تانية"
+  },
+  "degree": "{degree}، {field}",
+  "titleAt": "{title}، {place}",
+  "skillGroup": "{name}: {skills}",
+  "languageLevel": "{language}: {level}"
+}

@@ -1,0 +1,40 @@
+{
+  "appName": "Alex",
+  "windowTitle": "{screen} – Alex",
+  "skipToContent": "Chuyển đến nội dung",
+  "nav": {
+    "label": "Chính",
+    "home": "Trang chủ",
+    "jobs": "Việc làm",
+    "history": "Lịch sử",
+    "resumes": "CV",
+    "details": "Thông tin của bạn",
+    "settings": "Cài đặt",
+    "about": "Giới thiệu"
+  },
+  "restarted": {
+    "message": "Alex đã khởi động lại sau khi gặp sự cố. Công việc của bạn đã được lưu.",
+    "dismiss": "Đóng"
+  },
+  "opensInBrowser": "(mở trong trình duyệt của bạn)",
+  "loadError": "Alex không tải được thông tin này. Hãy đóng Alex rồi mở lại.",
+  "providerNotice": {
+    "title": "Dữ liệu của bạn và nhà cung cấp AI",
+    "text": "Alex đang dùng một nhà cung cấp AI bên ngoài máy tính của bạn ({who, select, openrouter {OpenRouter và nơi lưu trữ mô hình} local {máy chủ AI bạn đã thiết lập} other {OpenRouter, nơi lưu trữ mô hình và máy chủ AI bạn đã thiết lập}}). Quá trình làm việc, học vấn, kỹ năng, câu trả lời cho các câu hỏi ứng tuyển và nội dung trang việc làm của bạn được gửi đến họ để làm việc này. Alex giữ thông tin liên hệ, địa chỉ và câu trả lời về nhân khẩu học của bạn trên máy tính của bạn, nhưng mọi thứ được gửi đi đều có thể được các nhà cung cấp đó lưu lại theo chính sách riêng của họ. Để hoàn toàn riêng tư, hãy dùng mô hình cục bộ.",
+    "understand": "Tôi hiểu",
+    "openRouterPrivacy": "Cài đặt quyền riêng tư của OpenRouter",
+    "providers": "Chọn nhà cung cấp AI",
+    "private": "Chế độ riêng tư: không có gì rời khỏi máy tính của bạn.",
+    "beforeTitle": "Trước khi Alex chuẩn bị tài liệu",
+    "prepare": "Tôi hiểu, hãy chuẩn bị tài liệu",
+    "notNow": "Để sau",
+    "beforeFill": "Trước khi Alex điền biểu mẫu",
+    "fill": "Tôi hiểu, hãy điền giúp tôi"
+  },
+  "reportTranslation": {
+    "link": "Báo lỗi bản dịch",
+    "opensMail": "(mở ứng dụng email của bạn)",
+    "subject": "Alex: lỗi bản dịch trong {language}",
+    "body": "Ngôn ngữ: {language} ({code})\nPhiên bản Alex: {version}\nMàn hình:\nVăn bản hiện tại:\nNội dung đúng phải là:\n"
+  }
+}

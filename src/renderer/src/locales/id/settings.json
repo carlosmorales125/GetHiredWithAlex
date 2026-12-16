@@ -1,0 +1,268 @@
+{
+  "title": "Pengaturan",
+  "contents": "Di halaman ini",
+  "saveError": "Perubahan ini tidak dapat disimpan. Coba lagi.",
+  "providers": {
+    "title": "Penyedia AI",
+    "description": "Alex membutuhkan model AI untuk menulis. Gunakan OpenRouter melalui internet, model di komputer Anda sendiri, atau keduanya."
+  },
+  "openRouter": {
+    "title": "OpenRouter",
+    "description": "OpenRouter memungkinkan Alex menggunakan model AI dari banyak perusahaan, termasuk yang gratis. Anda memerlukan akun OpenRouter, yang dapat dibuat secara gratis.",
+    "connect": "Hubungkan dengan OpenRouter",
+    "waiting": "Browser Anda terbuka. Masuk ke OpenRouter dan izinkan Alex, lalu kembali ke sini.",
+    "cancel": "Batal",
+    "connected": "Terhubung dengan kunci yang berakhiran {ending}",
+    "connectedAnnouncement": "Alex terhubung ke OpenRouter.",
+    "notSaved": "Alex akan melupakan kunci ini saat Anda menutup Alex.",
+    "freeRequests": "Sisa permintaan gratis hari ini",
+    "freeRequestsValue": "{remaining} dari {limit}",
+    "usage": "Terpakai dengan kunci ini",
+    "limitRemaining": "Sisa yang dapat dipakai dengan kunci ini",
+    "expires": "Kunci kedaluwarsa",
+    "check": "Uji kunci",
+    "checkSuccess": "Kunci berfungsi.",
+    "remove": "Hapus kunci",
+    "removed": "Kunci telah dihapus dari komputer ini.",
+    "manage": "Kelola kunci Anda di OpenRouter",
+    "privacy": "Saat Alex menulis dengan model OpenRouter, CV Anda dan deskripsi pekerjaan dikirim ke OpenRouter dan ke perusahaan yang menjalankan model tersebut. Beberapa model gratis mungkin menyimpan teks itu atau belajar darinya.",
+    "privacyLink": "Periksa pengaturan privasi OpenRouter Anda",
+    "weakProtection": "Komputer ini tidak memiliki keyring, sehingga Alex tidak dapat melindungi kunci yang disimpan dengan baik. Alex akan melupakan kunci saat Anda menutup Alex, kecuali Anda memilih untuk menyimpannya.",
+    "noProtection": "Komputer ini tidak dapat mengenkripsi kunci, sehingga Alex akan melupakannya saat Anda menutup Alex.",
+    "rememberWeak": "Tetap simpan kunci",
+    "use": "Gunakan OpenRouter"
+  },
+  "paste": {
+    "open": "Tempel kunci API sebagai gantinya",
+    "openReplace": "Ganti kunci",
+    "step1": "Masuk ke OpenRouter dan buka halaman Keys.",
+    "step2": "Pilih Create Key, beri nama seperti Alex, lalu salin kuncinya.",
+    "step3": "Tempel di bawah ini.",
+    "link": "Buka halaman Keys",
+    "label": "Kunci API",
+    "save": "Simpan kunci",
+    "saving": "Memeriksa kunci"
+  },
+  "removeDialog": {
+    "title": "Hapus kunci yang berakhiran {ending}?",
+    "message": "Alex tidak akan dapat menggunakan OpenRouter sampai Anda menghubungkan lagi. Kunci ini juga tetap aktif di akun OpenRouter Anda sampai Anda menghapusnya di sana.",
+    "confirm": "Hapus kunci",
+    "cancel": "Simpan kunci"
+  },
+  "problem": {
+    "bad_key": "OpenRouter tidak menerima kunci ini. Pastikan Anda menyalin seluruhnya dan kunci itu belum dihapus atau kedaluwarsa.",
+    "offline": "Alex tidak dapat menjangkau OpenRouter. Periksa koneksi internet Anda lalu coba lagi.",
+    "service": "OpenRouter sedang bermasalah. Coba lagi dalam beberapa menit.",
+    "denied": "Alex tidak diberi akses. Untuk menghubungkan, pilih Hubungkan dengan OpenRouter lagi dan izinkan Alex di browser Anda.",
+    "timeout": "Proses masuk terlalu lama dan dihentikan. Coba lagi saat Anda siap.",
+    "cancelled": "Proses masuk dibatalkan.",
+    "browser": "Alex tidak dapat membuka browser Anda. Anda dapat menempelkan kunci API sebagai gantinya.",
+    "unknown": "Terjadi kesalahan, dan kunci tidak diubah. Coba lagi."
+  },
+  "local": {
+    "title": "Model di komputer Anda",
+    "description": "Program gratis seperti Ollama atau LM Studio dapat menjalankan model AI di komputer Anda sendiri. Dengan model yang berjalan di sana, tidak ada tulisan Anda yang keluar dari komputer, dan tidak ada biaya per penggunaan. Paling baik di komputer dengan memori 16 GB atau lebih.",
+    "use": "Gunakan model di komputer saya",
+    "found": "{server} sedang berjalan di komputer ini.",
+    "useFound": "Gunakan {server}",
+    "server": "Program",
+    "kind": {
+      "ollama": "Ollama",
+      "lmstudio": "LM Studio",
+      "custom": "Program lain"
+    },
+    "customHint": "Program apa pun dengan alamat yang kompatibel dengan OpenAI dapat digunakan, seperti llama.cpp, Jan, atau LocalAI.",
+    "address": "Alamat",
+    "key": "Kunci API (hanya jika program memintanya)",
+    "keepKey": "Kunci sudah disimpan. Kosongkan ini untuk mempertahankannya.",
+    "save": "Hubungkan",
+    "addressProblem": {
+      "invalid": "Ini bukan alamat web yang dapat digunakan Alex. Bentuknya seharusnya seperti {example}.",
+      "needs_https": "Alex mengirim CV Anda ke alamat ini, jadi alamat harus diawali dengan https:// karena berada di luar jaringan lokal Anda."
+    },
+    "networkWarning": "Ini adalah komputer lain di jaringan Anda. CV Anda dan deskripsi pekerjaan akan dikirim ke komputer tersebut.",
+    "internetWarning": "Alamat ini berada di internet. CV Anda dan deskripsi pekerjaan akan dikirim ke siapa pun yang menjalankannya.",
+    "checking": "Mencari model",
+    "state": {
+      "running": "{count, plural, =0 {Terhubung, tetapi belum ada model yang terpasang} other {Terhubung, dengan # model}}",
+      "not_running": "Tidak ada yang menjawab di alamat ini. Buka {server}, lalu periksa lagi.",
+      "needs_key": "Program ini meminta kunci API. Masukkan di atas.",
+      "not_recognized": "Ada yang menjawab di alamat ini, tetapi bukan {server}."
+    },
+    "checkAgain": "Periksa lagi",
+    "models": "Model terpasang",
+    "test": "Uji",
+    "testing": "Menguji {model}",
+    "stopTest": "Hentikan uji",
+    "testDone": "{model} telah diuji.",
+    "testFailed": "{model} tidak dapat diuji. Pastikan program sedang berjalan dan Alex tidak sedang sibuk.",
+    "downloads": "Unduh model",
+    "downloadsHint": "Model-model ini cocok untuk komputer ini. Model yang lebih besar biasanya menulis lebih baik tetapi berjalan lebih lambat.",
+    "download": "Unduh {model}",
+    "downloadSize": "Unduhan {size}",
+    "downloadTitle": "Unduh {model}?",
+    "downloadMessage": "Ollama akan mengunduh {size} dari ollama.com. Ini dapat memakan waktu dan menggunakan ruang disk sebesar itu.",
+    "downloadConfirm": "Unduh",
+    "downloadCancel": "Jangan sekarang",
+    "downloading": "Mengunduh {model}",
+    "stopDownload": "Hentikan unduhan",
+    "downloadDone": "{model} siap digunakan.",
+    "downloadFailed": "{model} tidak dapat diunduh. Periksa koneksi internet dan ruang disk kosong Anda, lalu coba lagi.",
+    "context": "Berapa banyak teks yang dapat dibaca Alex sekaligus",
+    "contextHint": "Teks yang lebih banyak membutuhkan lebih banyak memori dan berjalan lebih lambat. Jika model sangat lambat, pilih yang lebih sedikit.",
+    "words": "Sekitar {words} kata",
+    "none": "Ollama atau LM Studio tampaknya tidak berjalan di komputer ini. Keduanya gratis. Instal salah satunya dan buka, lalu kembali ke sini.",
+    "lookAgain": "Cari lagi",
+    "getOllama": "Dapatkan Ollama",
+    "getLmStudio": "Dapatkan LM Studio"
+  },
+  "models": {
+    "title": "Model AI",
+    "description": "Pilih model yang mengerjakan setiap tugas.",
+    "task": {
+      "resume": "Menulis CV",
+      "cover_letter": "Menulis surat lamaran",
+      "apply": "Mengisi lamaran"
+    },
+    "automatic": "Dipilih oleh Alex",
+    "none": "Belum ada model. Hubungkan OpenRouter atau gunakan model di komputer Anda.",
+    "noneAble": "Tidak ada model Anda yang dapat mengerjakan tugas ini. Pilih atau unduh model lain.",
+    "local": "Di komputer Anda, gratis dan privat",
+    "ownServer": "Di server yang Anda siapkan",
+    "passedOn": "Berjalan di internet, melalui program di komputer Anda",
+    "free": "OpenRouter, gratis",
+    "cost": "OpenRouter, sekitar {cost} setiap kali",
+    "costRange": "OpenRouter, {cost} hingga {highest} setiap kali, tergantung jamnya",
+    "unlisted": "Model ini tidak ada di daftar saat ini.",
+    "change": "Ubah",
+    "changeLabel": "Ubah model untuk: {task}",
+    "cheaper": "{model} dapat melakukan ini dengan biaya sekitar {cost}.",
+    "cheaperUse": "Gunakan",
+    "reset": "Biarkan Alex memilih model gratis",
+    "resetDone": "Alex sekarang memilih model gratis untuk setiap tugas.",
+    "estimate": "Biaya adalah perkiraan dari harga OpenRouter hari ini dan penggunaan yang umum.",
+    "limits": "OpenRouter mengizinkan Anda mengirim {limit} permintaan ke model gratis per hari, dan sisa Anda hari ini {remaining}. CV dan surat lamaran memerlukan beberapa. Mengisi satu lamaran dapat memerlukan 30 hingga 80.",
+    "old": "OpenRouter tidak dapat dijangkau, jadi harga mungkin sudah tidak terbaru.",
+    "unavailable": "Daftar model OpenRouter tidak dapat dimuat. Periksa koneksi internet Anda.",
+    "problem": {
+      "no_tools": "Tidak dapat mengisi lamaran",
+      "small_context": "Tidak dapat membaca cukup banyak teks sekaligus untuk tugas ini",
+      "too_big": "Mungkin terlalu besar untuk memori komputer ini",
+      "untested": "Belum diuji",
+      "sends_out": "Mengirim CV Anda dan deskripsi pekerjaan melalui internet",
+      "unknown_context": "Pastikan model ini dapat membaca setidaknya {words} kata sekaligus"
+    }
+  },
+  "details": {
+    "title": "Data Anda",
+    "description": "Fakta yang ditanyakan dalam lamaran kerja, seperti detail kontak, riwayat kerja, dan izin kerja Anda, disimpan di layar Data Anda.",
+    "open": "Buka Data Anda"
+  },
+  "picker": {
+    "title": "Pilih model",
+    "search": "Cari model",
+    "use": "Gunakan model ini",
+    "cancel": "Batal",
+    "results": "{count, plural, =0 {Tidak ada model yang cocok} other {# model}}",
+    "limited": "Menampilkan {shown} pertama dari {count}. Cari untuk menemukan yang lain.",
+    "legend": "Model"
+  },
+  "resumes": {
+    "title": "CV",
+    "description": "CV yang sama seperti di layar CV."
+  },
+  "runError": {
+    "no_model": "Belum ada model yang disiapkan untuk tugas ini. Hubungkan OpenRouter atau gunakan model di komputer Anda.",
+    "bad_key": "Penyedia AI tidak menerima kunci Anda. Periksa di bagian Penyedia AI.",
+    "no_credits": "Akun OpenRouter Anda tidak memiliki kredit untuk model ini. Tambahkan kredit di OpenRouter, atau pilih model gratis.",
+    "rate_limited": "Model ini sedang menerima terlalu banyak permintaan. Tunggu sebentar lalu lanjutkan, atau pilih model lain.",
+    "daily_limit": "Anda sudah menggunakan semua permintaan gratis hari ini di OpenRouter. Permintaan gratis tersedia lagi besok. Anda juga dapat memilih model berbayar, atau model di komputer Anda.",
+    "data_policy": "Pengaturan privasi OpenRouter Anda tidak mengizinkan model ini. Pilih model lain, atau ubah pengaturan di OpenRouter.",
+    "prompt_too_long": "Teks terlalu panjang untuk model ini. Pilih model yang dapat membaca lebih banyak sekaligus.",
+    "model_missing": "Model ini sudah tidak tersedia. Pilih model lain.",
+    "offline": "Alex tidak dapat menjangkau OpenRouter. Periksa koneksi internet Anda lalu lanjutkan.",
+    "local_offline": "Program yang menjalankan model Anda tidak menjawab. Buka program itu, lalu lanjutkan.",
+    "refused": "Penyedia AI menolak permintaan ini. Pilih model lain.",
+    "service": "Penyedia AI sedang bermasalah. Coba lagi dalam beberapa menit, atau pilih model lain.",
+    "timeout": "Model terlalu lama menjawab. Lanjutkan untuk mencoba lagi, atau pilih model yang lebih cepat.",
+    "bad_answer": "Jawaban model tidak dapat digunakan. Lanjutkan untuk mencoba lagi, atau pilih model lain.",
+    "unknown": "Terjadi kesalahan. Lanjutkan untuk mencoba lagi."
+  },
+  "agent": {
+    "title": "Agen browser",
+    "description": "Alex dapat mengisi lamaran kerja di browser untuk Anda. Anda selalu memeriksa formulir dan mengirimnya sendiri. Ini menggunakan jauh lebih banyak permintaan AI daripada menulis.",
+    "label": "Saat lamaran sudah siap",
+    "ask": "Tanya saya setiap kali",
+    "always": "Selalu isikan untuk saya",
+    "off": "Tidak pernah. Saya akan melamar sendiri",
+    "limits": "Batas untuk setiap lamaran",
+    "limitsHint": "Alex berhenti dan bertanya kepada Anda saat salah satu batas ini tercapai. Model di komputer Anda tidak memerlukan biaya.",
+    "maxCost": "Biaya maksimum di OpenRouter, dalam dolar AS (0 untuk tanpa batas)",
+    "maxSteps": "Langkah maksimum di browser",
+    "maxMinutes": "Menit maksimum",
+    "signIns": "Info masuk ke situs lowongan kerja di browser Alex disimpan di komputer ini, jadi Anda tidak perlu masuk setiap kali.",
+    "forget": "Lupakan info masuk browser",
+    "keep": "Simpan",
+    "forgetTitle": "Lupakan info masuk browser?",
+    "forgetText": "Anda harus masuk lagi ke situs lowongan kerja saat Alex mengisi formulir di sana berikutnya.",
+    "forgotten": "Info masuk browser telah dilupakan.",
+    "forgetBusy": "Alex sedang mengisi lamaran. Coba lagi setelah selesai."
+  },
+  "appearance": {
+    "title": "Tampilan",
+    "theme": "Warna",
+    "themeOption": {
+      "system": "Sama seperti komputer ini",
+      "light": "Terang",
+      "dark": "Gelap"
+    },
+    "highContrast": "Kontras tinggi",
+    "fontScale": "Ukuran teks",
+    "smaller": "Teks lebih kecil",
+    "larger": "Teks lebih besar",
+    "preview": "Seperti inilah tampilan teks Anda.",
+    "font": "Font",
+    "fontOption": {
+      "hyperlegible": "Atkinson Hyperlegible, dibuat agar mudah dibaca",
+      "system": "Font komputer ini"
+    },
+    "spacing": "Jarak antarbaris",
+    "spacingOption": {
+      "normal": "Normal",
+      "relaxed": "Agak renggang",
+      "loose": "Renggang"
+    },
+    "reduceMotion": "Kurangi gerakan"
+  },
+  "language": {
+    "title": "Bahasa",
+    "interface": "Bahasa aplikasi",
+    "system": "Sama seperti komputer ini",
+    "document": "Bahasa dokumen Anda",
+    "posting": "Sama seperti lowongan kerja"
+  },
+  "documents": {
+    "title": "Dokumen",
+    "template": "Tampilan CV dan surat lamaran Anda",
+    "clear": "Lapang: luas, dengan garis di bawah setiap judul",
+    "compact": "Ringkas: lebih rapat, agar muat lebih banyak dalam satu halaman",
+    "pageSize": "Ukuran kertas",
+    "auto": "Ukuran yang umum di tempat tinggal Anda",
+    "A4": "A4",
+    "Letter": "US Letter",
+    "about": "Alex menyimpan dokumen setiap lamaran dalam foldernya sendiri, sebagai berkas PDF dan Word."
+  },
+  "letters": {
+    "title": "Surat lamaran"
+  },
+  "queue": {
+    "title": "Antrean",
+    "description": "Alex mengerjakan pekerjaan yang Anda tambahkan satu per satu, sesuai urutan antrean di layar Pekerjaan.",
+    "max": "Jumlah maksimum pekerjaan dalam antrean",
+    "onStart": "Saat Alex dimulai",
+    "resume": "Lanjutkan antrean",
+    "ask": "Tunggu sampai saya melanjutkannya",
+    "tray": "Tetap bekerja di baki sistem saat saya menutup jendela",
+    "trayHint": "Alex terus mengerjakan antrean sampai Anda keluar dari Alex melalui ikon di baki sistem."
+  }
+}

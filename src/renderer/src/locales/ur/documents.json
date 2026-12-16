@@ -1,0 +1,20 @@
+{
+  "resume": "سی وی",
+  "coverLetter": "کور لیٹر",
+  "dates": "{start} – {end}",
+  "section": {
+    "summary": "خلاصہ",
+    "work": "تجربہ",
+    "education": "تعلیم",
+    "skills": "مہارتیں",
+    "projects": "پروجیکٹس",
+    "certifications": "لائسنس اور سرٹیفیکیشنز",
+    "awards": "اعزازات",
+    "languages": "زبانیں",
+    "other": "مزید"
+  },
+  "degree": "{degree}، {field}",
+  "titleAt": "{title}، {place}",
+  "skillGroup": "{name}: {skills}",
+  "languageLevel": "{language}: {level}"
+}

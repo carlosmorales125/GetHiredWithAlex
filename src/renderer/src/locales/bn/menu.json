@@ -1,0 +1,72 @@
+{
+  "app": {
+    "about": "Alex পরিচিতি",
+    "services": "পরিষেবা",
+    "hide": "Alex লুকান",
+    "hideOthers": "অন্যগুলো লুকান",
+    "showAll": "সব দেখান",
+    "quit": "Alex বন্ধ করুন"
+  },
+  "file": "ফাইল",
+  "edit": {
+    "title": "সম্পাদনা",
+    "undo": "পূর্বাবস্থায় ফেরান",
+    "redo": "পুনরায় করুন",
+    "cut": "কাটুন",
+    "copy": "কপি করুন",
+    "paste": "পেস্ট করুন",
+    "pastePlain": "ফরম্যাটিং ছাড়া পেস্ট করুন",
+    "delete": "মুছুন",
+    "selectAll": "সব নির্বাচন করুন"
+  },
+  "view": {
+    "title": "দেখুন",
+    "larger": "বড় লেখা",
+    "smaller": "ছোট লেখা",
+    "resetSize": "স্বাভাবিক লেখার আকার",
+    "theme": "থিম",
+    "themeSystem": "সিস্টেমের মতো",
+    "themeLight": "হালকা",
+    "themeDark": "গাঢ়",
+    "highContrast": "উচ্চ কনট্রাস্ট",
+    "language": "ভাষা",
+    "languageSystem": "সিস্টেমের মতো",
+    "fullScreen": "পূর্ণ স্ক্রিন",
+    "reload": "আবার লোড করুন",
+    "devTools": "ডেভেলপার টুলস"
+  },
+  "window": {
+    "title": "উইন্ডো",
+    "minimize": "ছোট করুন",
+    "zoom": "জুম",
+    "close": "উইন্ডো বন্ধ করুন",
+    "front": "সব সামনে আনুন"
+  },
+  "help": {
+    "title": "সাহায্য",
+    "website": "Alex ওয়েবসাইট",
+    "privacy": "গোপনীয়তা",
+    "report": "সমস্যা জানান"
+  },
+  "startupFailed": {
+    "title": "Alex চালু হতে পারেনি",
+    "message": "Alex আবার খুলুন। এমন বারবার হলে কম্পিউটার আবার চালু করুন অথবা Alex নতুন করে ইনস্টল করুন। আপনার সংরক্ষিত ডেটা আপনার কম্পিউটারেই থাকবে।"
+  },
+  "saveCopy": {
+    "title": "একটি কপি সংরক্ষণ করুন",
+    "pdf": "PDF নথি",
+    "docx": "Word নথি"
+  },
+  "tray": {
+    "tooltip": "Alex",
+    "show": "Alex দেখান",
+    "pause": "সারি থামান",
+    "resume": "সারি আবার চালু করুন",
+    "quit": "Alex বন্ধ করুন"
+  },
+  "saveCsv": {
+    "title": "আবেদনের তালিকা সংরক্ষণ করুন",
+    "fileType": "স্প্রেডশিট (CSV)",
+    "name": "Alex আবেদন.csv"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "title": "Lịch sử",
+  "lead": "Mọi hồ sơ ứng tuyển bạn đã bắt đầu, diễn biến ra sao và chi phí bao nhiêu.",
+  "empty": "Chưa có hồ sơ ứng tuyển nào. Khi Alex chuẩn bị tài liệu cho một việc làm, hồ sơ ứng tuyển sẽ hiện ở đây.",
+  "totals": {
+    "title": "Tổng cộng",
+    "week": "Tuần này",
+    "month": "Tháng này",
+    "added": "Đã bắt đầu",
+    "sent": "Đã gửi",
+    "cost": "Chi phí"
+  },
+  "filter": "Hiển thị",
+  "filters": {
+    "all": "Tất cả hồ sơ ứng tuyển",
+    "in_progress": "Đang thực hiện",
+    "submitted": "Đã gửi",
+    "interviewing": "Đang phỏng vấn",
+    "offer": "Được mời làm việc",
+    "rejected": "Bị từ chối",
+    "not_a_match": "Không phù hợp"
+  },
+  "search": "Tìm theo việc làm hoặc công ty",
+  "count": "{shown, plural, other {Đang hiển thị # trên {total, number}}}",
+  "caption": "Hồ sơ ứng tuyển của bạn, mới nhất trước",
+  "column": {
+    "job": "Việc làm",
+    "company": "Công ty",
+    "status": "Trạng thái",
+    "added": "Bắt đầu",
+    "sent": "Đã gửi",
+    "cost": "Chi phí (đô la Mỹ)",
+    "notes": "Ghi chú"
+  },
+  "status": {
+    "waiting": "Đang chờ",
+    "working": "Alex đang xử lý",
+    "documents_ready": "Tài liệu đã sẵn sàng",
+    "applying": "Đang ứng tuyển",
+    "submitted": "Đã gửi",
+    "interviewing": "Đang phỏng vấn",
+    "offer": "Được mời làm việc",
+    "rejected": "Bị từ chối",
+    "not_a_match": "Không phù hợp"
+  },
+  "notSent": "Chưa gửi",
+  "csv": {
+    "button": "Lưu thành bảng tính (CSV)",
+    "saved": "Đã lưu danh sách.",
+    "error": "Alex không lưu được danh sách. Hãy thử thư mục khác."
+  }
+}

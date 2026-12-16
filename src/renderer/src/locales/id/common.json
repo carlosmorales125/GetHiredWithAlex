@@ -1,0 +1,40 @@
+{
+  "appName": "Alex",
+  "windowTitle": "{screen} – Alex",
+  "skipToContent": "Langsung ke konten",
+  "nav": {
+    "label": "Utama",
+    "home": "Beranda",
+    "jobs": "Pekerjaan",
+    "history": "Riwayat",
+    "resumes": "CV",
+    "details": "Data Anda",
+    "settings": "Pengaturan",
+    "about": "Tentang"
+  },
+  "restarted": {
+    "message": "Alex dimulai ulang setelah terjadi masalah. Pekerjaan Anda tersimpan.",
+    "dismiss": "Tutup"
+  },
+  "opensInBrowser": "(terbuka di browser Anda)",
+  "loadError": "Alex tidak dapat memuat informasi ini. Tutup Alex lalu buka lagi.",
+  "providerNotice": {
+    "title": "Data Anda dan penyedia AI",
+    "text": "Alex menggunakan penyedia AI di luar komputer Anda ({who, select, openrouter {OpenRouter dan host model} local {server AI yang Anda siapkan} other {OpenRouter, host model, dan server AI yang Anda siapkan}}). Riwayat kerja, pendidikan, keahlian, jawaban atas pertanyaan lamaran, dan isi halaman lowongan Anda dikirim kepada mereka untuk melakukan pekerjaan ini. Alex menyimpan detail kontak, alamat, dan jawaban demografis Anda di komputer Anda, tetapi apa pun yang dikirim dapat disimpan oleh penyedia tersebut berdasarkan kebijakan mereka sendiri. Untuk privasi penuh, gunakan model lokal.",
+    "understand": "Saya mengerti",
+    "openRouterPrivacy": "Pengaturan privasi OpenRouter",
+    "providers": "Pilih penyedia AI",
+    "private": "Mode privat: tidak ada yang keluar dari komputer Anda.",
+    "beforeTitle": "Sebelum Alex menyiapkan dokumen",
+    "prepare": "Saya mengerti, siapkan dokumen",
+    "notNow": "Jangan sekarang",
+    "beforeFill": "Sebelum Alex mengisi formulir",
+    "fill": "Saya mengerti, isikan untuk saya"
+  },
+  "reportTranslation": {
+    "link": "Laporkan masalah terjemahan",
+    "opensMail": "(membuka aplikasi email Anda)",
+    "subject": "Alex: masalah terjemahan dalam {language}",
+    "body": "Bahasa: {language} ({code})\nVersi Alex: {version}\nLayar:\nTeks saat ini:\nSeharusnya tertulis:\n"
+  }
+}

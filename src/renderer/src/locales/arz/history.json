@@ -1,0 +1,52 @@
+{
+  "title": "السجل",
+  "lead": "كل تقديم بدأته، ووصل لفين، وكلّف كام.",
+  "empty": "لسه مفيش تقديمات. لما Alex يجهّز مستندات لوظيفة، التقديم هيظهر هنا.",
+  "totals": {
+    "title": "الإجمالي",
+    "week": "الأسبوع ده",
+    "month": "الشهر ده",
+    "added": "اتبدأ",
+    "sent": "اتبعت",
+    "cost": "التكلفة"
+  },
+  "filter": "اعرض",
+  "filters": {
+    "all": "كل التقديمات",
+    "in_progress": "شغالين عليه",
+    "submitted": "اتبعت",
+    "interviewing": "في مرحلة الإنترفيوهات",
+    "offer": "جالك عرض",
+    "rejected": "اترفض",
+    "not_a_match": "مش مناسب"
+  },
+  "search": "دوّر بالوظيفة أو الشركة",
+  "count": "{shown, plural, zero {بيعرض # من {total, number}} one {بيعرض # من {total, number}} two {بيعرض # من {total, number}} few {بيعرض # من {total, number}} many {بيعرض # من {total, number}} other {بيعرض # من {total, number}}}",
+  "caption": "تقديماتك، الأحدث الأول",
+  "column": {
+    "job": "الوظيفة",
+    "company": "الشركة",
+    "status": "الحالة",
+    "added": "اتبدأ",
+    "sent": "اتبعت",
+    "cost": "التكلفة (دولار أمريكي)",
+    "notes": "ملاحظات"
+  },
+  "status": {
+    "waiting": "مستني",
+    "working": "Alex شغال عليه",
+    "documents_ready": "المستندات جاهزة",
+    "applying": "بيتقدّم",
+    "submitted": "اتبعت",
+    "interviewing": "في مرحلة الإنترفيوهات",
+    "offer": "جالك عرض",
+    "rejected": "اترفض",
+    "not_a_match": "مش مناسب"
+  },
+  "notSent": "لسه",
+  "csv": {
+    "button": "سيّف كجدول (CSV)",
+    "saved": "القايمة اتسيّفت.",
+    "error": "Alex مقدرش يسيّف القايمة. جرّب فولدر تاني."
+  }
+}

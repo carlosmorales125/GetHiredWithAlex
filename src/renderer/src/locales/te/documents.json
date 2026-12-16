@@ -1,0 +1,20 @@
+{
+  "resume": "రెజ్యూమ్",
+  "coverLetter": "కవర్ లెటర్",
+  "dates": "{start} – {end}",
+  "section": {
+    "summary": "సారాంశం",
+    "work": "అనుభవం",
+    "education": "విద్య",
+    "skills": "నైపుణ్యాలు",
+    "projects": "ప్రాజెక్ట్‌లు",
+    "certifications": "లైసెన్స్‌లు, సర్టిఫికేషన్‌లు",
+    "awards": "అవార్డులు",
+    "languages": "భాషలు",
+    "other": "మరిన్ని"
+  },
+  "degree": "{degree}, {field}",
+  "titleAt": "{title}, {place}",
+  "skillGroup": "{name}: {skills}",
+  "languageLevel": "{language}: {level}"
+}

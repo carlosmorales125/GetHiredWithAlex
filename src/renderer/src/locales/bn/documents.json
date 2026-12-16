@@ -1,0 +1,20 @@
+{
+  "resume": "জীবনবৃত্তান্ত",
+  "coverLetter": "কভার লেটার",
+  "dates": "{start} – {end}",
+  "section": {
+    "summary": "সারসংক্ষেপ",
+    "work": "অভিজ্ঞতা",
+    "education": "শিক্ষা",
+    "skills": "দক্ষতা",
+    "projects": "প্রকল্প",
+    "certifications": "লাইসেন্স ও সার্টিফিকেশন",
+    "awards": "পুরস্কার",
+    "languages": "ভাষা",
+    "other": "আরও"
+  },
+  "degree": "{degree}, {field}",
+  "titleAt": "{title}, {place}",
+  "skillGroup": "{name}: {skills}",
+  "languageLevel": "{language}: {level}"
+}

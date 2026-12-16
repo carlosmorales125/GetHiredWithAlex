@@ -1,0 +1,52 @@
+{
+  "title": "Riwayat",
+  "lead": "Setiap lamaran yang Anda mulai, bagaimana hasilnya, dan berapa biayanya.",
+  "empty": "Belum ada lamaran. Saat Alex menyiapkan dokumen untuk sebuah pekerjaan, lamarannya muncul di sini.",
+  "totals": {
+    "title": "Total",
+    "week": "Minggu ini",
+    "month": "Bulan ini",
+    "added": "Dimulai",
+    "sent": "Terkirim",
+    "cost": "Biaya"
+  },
+  "filter": "Tampilkan",
+  "filters": {
+    "all": "Semua lamaran",
+    "in_progress": "Sedang berjalan",
+    "submitted": "Terkirim",
+    "interviewing": "Wawancara",
+    "offer": "Tawaran kerja",
+    "rejected": "Ditolak",
+    "not_a_match": "Tidak cocok"
+  },
+  "search": "Cari berdasarkan pekerjaan atau perusahaan",
+  "count": "{shown, plural, other {Menampilkan # dari {total, number}}}",
+  "caption": "Lamaran Anda, yang terbaru lebih dulu",
+  "column": {
+    "job": "Pekerjaan",
+    "company": "Perusahaan",
+    "status": "Status",
+    "added": "Dimulai",
+    "sent": "Terkirim",
+    "cost": "Biaya (dolar AS)",
+    "notes": "Catatan"
+  },
+  "status": {
+    "waiting": "Menunggu",
+    "working": "Alex sedang mengerjakannya",
+    "documents_ready": "Dokumen siap",
+    "applying": "Sedang melamar",
+    "submitted": "Terkirim",
+    "interviewing": "Wawancara",
+    "offer": "Tawaran kerja",
+    "rejected": "Ditolak",
+    "not_a_match": "Tidak cocok"
+  },
+  "notSent": "Belum",
+  "csv": {
+    "button": "Simpan sebagai spreadsheet (CSV)",
+    "saved": "Daftar telah disimpan.",
+    "error": "Alex tidak dapat menyimpan daftar. Coba folder lain."
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "title": "Siapkan Alex",
+  "step": "Langkah {number} dari {total}",
+  "back": "Kembali",
+  "continue": "Lanjutkan",
+  "finish": "Selesai",
+  "skip": "Lewati penyiapan",
+  "saveError": "Langkah ini tidak dapat disimpan. Coba lagi.",
+  "welcome": {
+    "title": "Selamat datang",
+    "lead": "Alex adalah asisten AI yang membantu Anda melamar pekerjaan, berawal dari CV yang sudah Anda miliki.",
+    "free": "Alex gratis dan open source, dan tidak memiliki akun sendiri.",
+    "private": "CV Anda disimpan di komputer ini. Teksnya hanya dikirim ke model AI yang Anda pilih, setelah Alex menghapus detail kontak yang ditemukan.",
+    "truthful": "Alex membandingkan apa yang dibacanya dengan berkas Anda sendiri dan menunjukkan apa pun yang perlu Anda periksa. Keputusan akhir ada di tangan Anda.",
+    "next": "Penyiapan terdiri dari beberapa langkah singkat: pilih AI, tambahkan CV Anda, dan, jika mau, surat lamaran lama. Anda dapat mengubah semuanya nanti di Pengaturan."
+  },
+  "ai": {
+    "title": "Pilih AI Anda",
+    "lead": "Alex membutuhkan model AI untuk bekerja. Pilih OpenRouter jika Anda ingin langsung mulai. Pilih model di komputer Anda jika Anda tidak ingin ada yang keluar dari komputer. Anda dapat menggunakan keduanya."
+  },
+  "resumes": {
+    "title": "Tambahkan CV Anda",
+    "lead": "Tambahkan satu atau lebih. Alex membaca masing-masing dan mengubahnya menjadi formulir yang dapat Anda koreksi."
+  },
+  "letters": {
+    "title": "Tambahkan surat lamaran lama (opsional)",
+    "lead": "Apakah Anda punya surat lamaran yang pernah Anda tulis? Alex dapat mempelajari cara Anda menulis dan menyesuaikan dengan gaya Anda. Anda dapat melewati langkah ini, dan menambahkan surat nanti di Pengaturan."
+  },
+  "details": {
+    "title": "Tambahkan data Anda (opsional)",
+    "lead": "Lamaran kerja menanyakan fakta yang sama berulang kali. Alex menyimpannya di komputer ini, di Data Anda, dan mengisikannya untuk Anda. Berikut yang ditemukan Alex di CV Anda."
+  },
+  "ready": {
+    "title": "Alex sudah siap",
+    "titleMissing": "Hampir siap",
+    "model": "Anda sudah menyiapkan model AI.",
+    "noModel": "Anda belum punya model AI. Anda dapat menyiapkannya di Pengaturan.",
+    "resumes": "{count, plural, other {Anda memiliki # CV.}}",
+    "noResume": "Anda belum punya CV. Anda dapat menambahkannya di layar CV.",
+    "next": "Berikutnya, buka CV Anda dan periksa bahwa semua isinya sudah benar."
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "resume": "CV",
+  "coverLetter": "Thư xin việc",
+  "dates": "{start} – {end}",
+  "section": {
+    "summary": "Tóm tắt",
+    "work": "Kinh nghiệm",
+    "education": "Học vấn",
+    "skills": "Kỹ năng",
+    "projects": "Dự án",
+    "certifications": "Giấy phép và chứng chỉ",
+    "awards": "Giải thưởng",
+    "languages": "Ngôn ngữ",
+    "other": "Thông tin khác"
+  },
+  "degree": "{degree}, {field}",
+  "titleAt": "{title}, {place}",
+  "skillGroup": "{name}: {skills}",
+  "languageLevel": "{language}: {level}"
+}

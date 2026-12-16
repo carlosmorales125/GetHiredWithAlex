@@ -1,0 +1,361 @@
+{
+  "title": "Data Anda",
+  "lead": "Fakta yang ditanyakan dalam lamaran kerja, disimpan di komputer ini agar Alex dapat mengisi formulir tanpa bertanya kepada Anda setiap kali. Isi sebanyak atau sesedikit yang Anda mau.",
+  "notEncrypted": "Data Anda tidak dienkripsi, karena komputer ini tidak memiliki keychain sistem yang dapat digunakan Alex untuk menjaga kunci tetap aman.",
+  "import": {
+    "title": "Ambil data dari CV",
+    "lead": "Alex membaca data ini dari CV Anda dengan kode biasa. Hapus centang pada apa pun yang tidak ingin Anda simpan, lalu tambahkan sisanya.",
+    "noResume": "Tambahkan CV terlebih dahulu, lalu Alex dapat mengambil data Anda dari CV itu.",
+    "resume": "CV",
+    "found": "Ditemukan di {name}",
+    "nothing": "Semua yang ditemukan Alex di CV ini sudah ada di Data Anda.",
+    "add": "Tambahkan data yang dipilih",
+    "added": "{count, plural, other {# data ditambahkan ke Data Anda.}}",
+    "item": {
+      "person": "Nama: {value}",
+      "email": "Email: {value}",
+      "phone": "Telepon: {value}",
+      "address": "Alamat: {value}",
+      "link": "Tautan: {value}",
+      "job": "Pekerjaan: {value}",
+      "school": "Sekolah: {value}",
+      "certification": "Sertifikasi: {value}",
+      "skill": "Keahlian: {value}"
+    }
+  },
+  "bank": {
+    "page": "Jawaban tersimpan",
+    "title": "Jawaban tersimpan",
+    "lead": "Jawaban atas pertanyaan lamaran, yang digunakan kembali oleh Alex saat pertanyaan yang sama muncul lagi. Isi nama perusahaan untuk menyimpan jawaban khusus bagi perusahaan itu saja.",
+    "saved": "Jawaban tersimpan Anda",
+    "none": "Belum ada jawaban tersimpan. Tambahkan di bawah, atau simpan saat Alex mengajukan pertanyaan kepada Anda di formulir.",
+    "search": "Cari jawaban tersimpan",
+    "showing": "{count, plural, other {Menampilkan # dari {total} jawaban.}}",
+    "byYou": "Diketik oleh Anda",
+    "approved": "Ditulis bersama Alex dan disetujui oleh Anda",
+    "used": "{count, plural, =0 {Belum digunakan} =1 {Digunakan sekali} other {Digunakan # kali}}",
+    "needsQuestion": "Tulis pertanyaannya untuk menyimpan perubahan Anda.",
+    "company": "Hanya untuk perusahaan ini (kosongkan untuk semua)",
+    "deleteMessage": "Alex akan bertanya lagi kepada Anda saat formulir berikutnya memuat pertanyaan ini.",
+    "add": "Tambahkan jawaban",
+    "save": "Simpan jawaban",
+    "added": "Jawaban disimpan."
+  },
+  "pages": "Halaman Data Anda",
+  "category": {
+    "contact": {
+      "title": "Informasi pribadi",
+      "lead": "Nama Anda, cara menghubungi Anda, dan tautan ke karya Anda."
+    },
+    "employment": {
+      "title": "Riwayat pekerjaan",
+      "lead": "Satu entri untuk setiap pekerjaan, yang terbaru lebih dulu."
+    },
+    "education": {
+      "title": "Pendidikan",
+      "lead": "Sekolah, gelar, sertifikasi, dan lisensi."
+    },
+    "qualifications": {
+      "title": "Keahlian dan kualifikasi",
+      "lead": "Alex menjawab pertanyaan seperti “Berapa tahun pengalaman dengan alat ini?” dari data ini dan dari pekerjaan Anda, tidak pernah dengan menebak."
+    },
+    "eligibility": {
+      "title": "Izin kerja",
+      "lead": "Jawaban Anda untuk setiap negara tempat Anda melamar."
+    },
+    "availability": {
+      "title": "Ketersediaan dan gaji",
+      "lead": "Kapan Anda dapat mulai, apa yang Anda minta, dan cara kerja yang Anda sukai."
+    },
+    "screening": {
+      "title": "Pertanyaan umum",
+      "lead": "Jawaban yang diminta oleh banyak lamaran."
+    },
+    "answers": {
+      "title": "Jawaban terbuka",
+      "lead": "Jawaban Anda sendiri untuk pertanyaan seperti “Ceritakan tentang diri Anda”. Alex menulis versi khusus untuk tiap pekerjaan dari jawaban ini, CV Anda, dan pekerjaannya."
+    },
+    "eeo": {
+      "title": "Pertanyaan demografis",
+      "lead": "Pertanyaan ini bersifat sukarela, dan jawaban Anda tidak memengaruhi apakah Anda dapat melamar. Setiap jawaban adalah “Memilih untuk tidak mengungkapkan” kecuali Anda memilih yang lain. Alex tidak pernah menebaknya dan tidak pernah mengirimnya ke model AI mana pun."
+    },
+    "custom": {
+      "title": "Pertanyaan Anda sendiri",
+      "lead": "Apa pun yang tidak tercantum di tempat lain, seperti tingkat izin keamanan atau golongan SIM."
+    }
+  },
+  "kind": {
+    "email": "Alamat email",
+    "phone": "Nomor telepon",
+    "link": "Tautan",
+    "job": "Pekerjaan",
+    "school": "Sekolah",
+    "certification": "Sertifikasi dan lisensi",
+    "skill": "Keahlian dan alat",
+    "authorization": "Negara",
+    "answer": "Jawaban",
+    "custom": "Pertanyaan",
+    "person": "Nama",
+    "address": "Alamat rumah",
+    "employment": "Tentang riwayat kerja Anda",
+    "education": "Tingkat pendidikan",
+    "qualifications": "Kepemimpinan dan kerja jarak jauh"
+  },
+  "add": {
+    "email": "Tambahkan alamat email",
+    "phone": "Tambahkan nomor telepon",
+    "link": "Tambahkan tautan",
+    "job": "Tambahkan pekerjaan",
+    "school": "Tambahkan sekolah",
+    "certification": "Tambahkan sertifikasi atau lisensi",
+    "skill": "Tambahkan keahlian atau alat",
+    "authorization": "Tambahkan negara",
+    "answer": "Tambahkan jawaban",
+    "custom": "Tambahkan pertanyaan"
+  },
+  "item": {
+    "email": "Email {number}",
+    "phone": "Telepon {number}",
+    "link": "Tautan {number}",
+    "job": "Pekerjaan {number}",
+    "school": "Sekolah {number}",
+    "certification": "Sertifikasi {number}",
+    "skill": "Keahlian {number}",
+    "authorization": "Negara {number}",
+    "answer": "Jawaban {number}",
+    "custom": "Pertanyaan {number}"
+  },
+  "source": {
+    "typed": "Diketik oleh Anda",
+    "resume": "Dari CV {name}",
+    "resumeGone": "Dari sebuah CV",
+    "application": "Disimpan dari sebuah lamaran"
+  },
+  "lastUsed": "Terakhir digunakan {date}",
+  "neverUsed": "Belum digunakan",
+  "move": {
+    "up": "Naikkan",
+    "down": "Turunkan"
+  },
+  "delete": {
+    "button": "Hapus",
+    "title": "Hapus item ini?",
+    "message": "Item ini dihapus dari Data Anda di komputer ini.",
+    "confirm": "Hapus",
+    "cancel": "Jangan hapus",
+    "done": "Dihapus."
+  },
+  "forbidden": "Alex tidak menyimpan nomor identitas resmi pemerintah, tanggal lahir, detail pembayaran, atau kata sandi. Jika formulir memintanya, Anda mengisinya sendiri.",
+  "saveError": "Ini tidak dapat disimpan. Periksa isiannya lalu coba lagi.",
+  "yes": "Ya",
+  "no": "Tidak",
+  "notAnswered": "Belum dijawab",
+  "notChosen": "Belum dipilih",
+  "year": "Tahun",
+  "month": "Bulan",
+  "anyMonth": "Bulan tidak diketahui",
+  "field": {
+    "person": {
+      "firstName": "Nama depan",
+      "lastName": "Nama belakang",
+      "preferredName": "Nama panggilan",
+      "country": "Negara tempat tinggal Anda"
+    },
+    "email": {
+      "address": "Alamat email",
+      "primary": "Gunakan ini lebih dulu"
+    },
+    "phone": {
+      "number": "Nomor telepon",
+      "label": "Jenis telepon",
+      "primary": "Gunakan ini lebih dulu"
+    },
+    "address": {
+      "street": "Alamat jalan",
+      "city": "Kota",
+      "region": "Provinsi atau wilayah",
+      "postalCode": "Kode pos",
+      "country": "Negara"
+    },
+    "link": {
+      "type": "Jenis tautan",
+      "label": "Nama",
+      "url": "Alamat (URL)"
+    },
+    "job": {
+      "company": "Perusahaan",
+      "title": "Judul pekerjaan",
+      "start": "Mulai",
+      "end": "Berakhir",
+      "current": "Saya bekerja di sini sekarang",
+      "city": "Kota",
+      "region": "Provinsi atau wilayah",
+      "responsibilities": "Tanggung jawab",
+      "accomplishments": "Pencapaian utama",
+      "reasonForLeaving": "Alasan keluar",
+      "supervisorName": "Nama atasan",
+      "supervisorContact": "Telepon atau email atasan",
+      "mayContact": "Bolehkah mereka menghubungi pemberi kerja ini?"
+    },
+    "employment": {
+      "currentlyEmployed": "Apakah Anda sedang bekerja sekarang?",
+      "yearsOverride": "Tahun pengalaman profesional (kosongkan untuk menghitungnya dari pekerjaan Anda)",
+      "everTerminated": "Apakah Anda pernah diberhentikan?",
+      "terminationExplanation": "Penjelasan, jika Anda ingin memberikannya"
+    },
+    "school": {
+      "school": "Sekolah",
+      "degree": "Gelar",
+      "field": "Jurusan atau bidang",
+      "graduation": "Lulus",
+      "expected": "Belum selesai: tanggal ini perkiraan",
+      "gpa": "IPK",
+      "coursework": "Mata kuliah yang relevan"
+    },
+    "certification": {
+      "name": "Nama",
+      "issuer": "Diterbitkan oleh",
+      "number": "Nomor sertifikat atau lisensi",
+      "issued": "Tanggal terbit",
+      "expires": "Tanggal kedaluwarsa"
+    },
+    "education": {
+      "highestLevel": "Tingkat tertinggi yang diselesaikan"
+    },
+    "skill": {
+      "name": "Keahlian, alat, atau bahasa",
+      "years": "Tahun pengalaman",
+      "lastUsed": "Terakhir digunakan"
+    },
+    "qualifications": {
+      "managedTeam": "Pernahkah Anda memimpin tim?",
+      "teamSize": "Ukuran tim terbesar",
+      "managementYears": "Tahun memimpin orang",
+      "remoteExperience": "Pernahkah Anda bekerja jarak jauh?"
+    },
+    "authorization": {
+      "country": "Negara",
+      "authorized": "Berhak bekerja di sana?",
+      "needsSponsorship": "Perlu sponsor visa, sekarang atau nanti?",
+      "atLeast18": "Berusia minimal 18 tahun?",
+      "backgroundCheck": "Bersedia menjalani pemeriksaan latar belakang?",
+      "drugScreening": "Bersedia menjalani tes narkoba?",
+      "nonCompete": "Terikat perjanjian larangan bersaing (non-compete)?",
+      "nonCompeteDetails": "Detail perjanjian"
+    },
+    "availability": {
+      "salaryAmount": "Gaji yang diharapkan",
+      "salaryCurrency": "Mata uang (misalnya IDR)",
+      "salaryPeriod": "Gaji per",
+      "hourlyRate": "Tarif per jam yang diharapkan",
+      "startDate": "Paling cepat mulai",
+      "noticePeriod": "Masa pemberitahuan",
+      "relocate": "Bersedia pindah domisili?",
+      "relocateWhere": "Ke mana Anda bersedia pindah",
+      "travelPercent": "Perjalanan dinas yang Anda terima (persen waktu)",
+      "overtime": "Bersedia lembur?",
+      "weekends": "Bersedia bekerja di akhir pekan?",
+      "arrangements": "Pola kerja yang Anda terima"
+    },
+    "screening": {
+      "heardAbout": "Dari mana Anda biasanya mengetahui lowongan",
+      "contactMethod": "Cara Anda lebih suka dihubungi",
+      "interviewingElsewhere": "Sedang wawancara di tempat lain?"
+    },
+    "answer": {
+      "question": "Pertanyaan",
+      "answer": "Jawaban Anda"
+    },
+    "eeo": {
+      "gender": "Jenis kelamin",
+      "ethnicity": "Ras atau etnis (kategori AS)",
+      "disability": "Status disabilitas",
+      "veteran": "Status veteran"
+    },
+    "custom": {
+      "question": "Pertanyaan",
+      "answer": "Jawaban Anda"
+    }
+  },
+  "option": {
+    "phoneLabel": {
+      "mobile": "Ponsel",
+      "home": "Rumah",
+      "work": "Kantor",
+      "other": "Lainnya"
+    },
+    "linkType": {
+      "linkedin": "LinkedIn",
+      "github": "GitHub",
+      "portfolio": "Portofolio",
+      "website": "Situs web",
+      "custom": "Lainnya"
+    },
+    "highestLevel": {
+      "secondary": "SMA atau sederajat",
+      "vocational": "Sekolah kejuruan atau vokasi",
+      "associate": "Diploma (D3)",
+      "bachelor": "Sarjana (S1)",
+      "master": "Magister (S2)",
+      "doctorate": "Doktor (S3)"
+    },
+    "salaryPeriod": {
+      "year": "Tahun",
+      "month": "Bulan",
+      "hour": "Jam"
+    },
+    "arrangement": {
+      "remote": "Jarak jauh",
+      "hybrid": "Hibrida",
+      "onsite": "Di kantor"
+    },
+    "contactMethod": {
+      "email": "Email",
+      "phone": "Panggilan telepon",
+      "text": "Pesan teks"
+    },
+    "gender": {
+      "decline": "Memilih untuk tidak mengungkapkan",
+      "female": "Perempuan",
+      "male": "Laki-laki",
+      "nonbinary": "Nonbiner"
+    },
+    "ethnicity": {
+      "decline": "Memilih untuk tidak mengungkapkan",
+      "hispanic_latino": "Hispanik atau Latin",
+      "white": "Kulit putih",
+      "black": "Kulit hitam atau Afrika-Amerika",
+      "asian": "Asia",
+      "native_hawaiian_pacific": "Penduduk asli Hawaii atau Kepulauan Pasifik lainnya",
+      "american_indian_alaska": "Indian Amerika atau penduduk asli Alaska",
+      "two_or_more": "Dua ras atau lebih"
+    },
+    "disability": {
+      "decline": "Memilih untuk tidak mengungkapkan",
+      "yes": "Ya, saya memiliki disabilitas",
+      "no": "Tidak, saya tidak memiliki disabilitas"
+    },
+    "veteran": {
+      "decline": "Memilih untuk tidak mengungkapkan",
+      "protected": "Saya veteran yang dilindungi",
+      "not_protected": "Saya bukan veteran yang dilindungi"
+    }
+  },
+  "draft": {
+    "button": "Susun dengan Alex",
+    "writing": "Alex sedang menyusun draf dari CV Anda dan Data Anda.",
+    "stop": "Hentikan",
+    "busy": "Alex sedang mengerjakan hal lain. Coba lagi setelah selesai.",
+    "needsQuestion": "Tulis pertanyaannya terlebih dahulu, lalu Alex dapat menyusun draf jawaban.",
+    "stopped": "Alex berhenti sebelum draf selesai.",
+    "again": "Coba lagi",
+    "title": "Draf dari Alex",
+    "problems": "Periksa draf ini dengan cermat. Alex tidak dapat menemukan hal-hal ini di CV Anda atau Data Anda: {claims}.",
+    "check": "Baca dan ubah apa pun yang tidak tepat. Tidak ada yang disimpan sampai Anda menggunakannya.",
+    "use": "Gunakan draf ini",
+    "discard": "Buang draf",
+    "ready": "Draf dari Alex sudah siap.",
+    "used": "Draf sudah ada di jawaban Anda. Anda dapat mengubahnya di sana.",
+    "discarded": "Draf telah dibuang."
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "title": "Alex",
+  "question": "{company, select, none {একটি চাকরি নিয়ে Alex-এর একটি প্রশ্ন আছে।} other {{company}-এর আবেদন নিয়ে Alex-এর একটি প্রশ্ন আছে।}}",
+  "documents": "{company, select, none {একটি চাকরির নথি পর্যালোচনার জন্য প্রস্তুত।} other {{company}-এর নথি পর্যালোচনার জন্য প্রস্তুত।}}",
+  "problem": "{company, select, none {Alex একটি চাকরির কাজ চালিয়ে যেতে পারেনি।} other {Alex {company}-এর আবেদনের কাজ চালিয়ে যেতে পারেনি।}}"
+}

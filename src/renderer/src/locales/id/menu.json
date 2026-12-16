@@ -1,0 +1,72 @@
+{
+  "app": {
+    "about": "Tentang Alex",
+    "services": "Layanan",
+    "hide": "Sembunyikan Alex",
+    "hideOthers": "Sembunyikan Lainnya",
+    "showAll": "Tampilkan Semua",
+    "quit": "Keluar dari Alex"
+  },
+  "file": "Berkas",
+  "edit": {
+    "title": "Edit",
+    "undo": "Urungkan",
+    "redo": "Ulangi",
+    "cut": "Potong",
+    "copy": "Salin",
+    "paste": "Tempel",
+    "pastePlain": "Tempel Tanpa Format",
+    "delete": "Hapus",
+    "selectAll": "Pilih Semua"
+  },
+  "view": {
+    "title": "Tampilan",
+    "larger": "Teks Lebih Besar",
+    "smaller": "Teks Lebih Kecil",
+    "resetSize": "Ukuran Teks Normal",
+    "theme": "Tema",
+    "themeSystem": "Sama dengan Sistem",
+    "themeLight": "Terang",
+    "themeDark": "Gelap",
+    "highContrast": "Kontras Tinggi",
+    "language": "Bahasa",
+    "languageSystem": "Sama dengan Sistem",
+    "fullScreen": "Layar Penuh",
+    "reload": "Muat Ulang",
+    "devTools": "Alat Pengembang"
+  },
+  "window": {
+    "title": "Jendela",
+    "minimize": "Minimalkan",
+    "zoom": "Zoom",
+    "close": "Tutup Jendela",
+    "front": "Bawa Semua ke Depan"
+  },
+  "help": {
+    "title": "Bantuan",
+    "website": "Situs Web Alex",
+    "privacy": "Privasi",
+    "report": "Laporkan Masalah"
+  },
+  "startupFailed": {
+    "title": "Alex tidak dapat dimulai",
+    "message": "Buka Alex lagi. Jika ini terus terjadi, mulai ulang komputer Anda atau instal ulang Alex. Data tersimpan Anda tetap ada di komputer Anda."
+  },
+  "saveCopy": {
+    "title": "Simpan salinan",
+    "pdf": "Dokumen PDF",
+    "docx": "Dokumen Word"
+  },
+  "tray": {
+    "tooltip": "Alex",
+    "show": "Tampilkan Alex",
+    "pause": "Jeda antrean",
+    "resume": "Lanjutkan antrean",
+    "quit": "Keluar dari Alex"
+  },
+  "saveCsv": {
+    "title": "Simpan daftar lamaran",
+    "fileType": "Spreadsheet (CSV)",
+    "name": "Lamaran Alex.csv"
+  }
+}

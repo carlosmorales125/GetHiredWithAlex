@@ -1,0 +1,104 @@
+{
+  "title": "Thư xin việc",
+  "about": "Thêm những thư xin việc bạn đã viết trước đây, và Alex sẽ viết thư mới theo cách của bạn: giọng văn, độ dài, lời chào và lời kết. Alex chỉ học cách các thư đó được viết. Các thông tin trong thư mới vẫn lấy từ CV của bạn.",
+  "add": {
+    "title": "Thêm thư trước đây",
+    "formats": "PDF, Word (DOCX), TXT hoặc Markdown, mỗi tệp tối đa 20 MB. Alex giữ tối đa 30 thư.",
+    "choose": "Chọn thư",
+    "drop": "Bạn cũng có thể thả tệp vào ô này.",
+    "reading": "Đang mở {file}…",
+    "added": "Đã thêm {file}.",
+    "local": "Alex đọc các thư bằng {model}, trên máy tính của bạn.",
+    "remote": "Alex đọc các thư bằng {model}, mô hình không nằm trên máy tính của bạn. Trước tiên, Alex bỏ đi tên, công ty, địa chỉ email và số điện thoại tìm thấy. Phần còn lại của văn bản được gửi đi một lần để học phong cách của bạn.",
+    "noModel": "Chưa thiết lập mô hình AI nào. Bạn có thể thêm thư ngay bây giờ, và Alex sẽ đọc khi đã có mô hình.",
+    "setUp": "Thiết lập mô hình"
+  },
+  "problem": {
+    "unsupported": "{file}: Alex không mở được loại tệp này. Hãy lưu thành PDF, DOCX hoặc TXT rồi thêm lại.",
+    "too_big": "{file}: Tệp này lớn hơn 20 MB. Hãy lưu một bản nhỏ hơn rồi thêm bản đó.",
+    "locked": "{file}: Tệp này có mật khẩu. Hãy lưu một bản không có mật khẩu rồi thêm bản đó.",
+    "damaged": "{file}: Tệp này bị hỏng và không mở được. Hãy lưu lại từ chương trình bạn đã dùng để tạo tệp.",
+    "no_text": "{file}: Tệp này không có văn bản, có thể là bản quét hoặc ảnh chụp. Hãy thêm tài liệu gốc.",
+    "too_long": "{file}: Văn bản này quá dài so với một thư xin việc. Hãy thêm tệp chỉ chứa một thư.",
+    "too_many": "{file}: Alex giữ tối đa 30 thư xin việc trước đây. Hãy xóa một thư để thêm thư khác.",
+    "failed": "{file}: Alex không lưu được tệp này. Hãy kiểm tra ổ đĩa chưa đầy rồi thêm lại."
+  },
+  "letters": {
+    "title": "Thư trước đây của bạn",
+    "reading": "Alex đang đọc",
+    "failed": "Alex không đọc được",
+    "learned": "Đã học",
+    "readAgain": "Thử đọc lại",
+    "remove": "Xóa",
+    "removeTitle": "Xóa thư này?",
+    "removeMessage": "{file} sẽ bị xóa khỏi Alex. Phong cách đã học từ thư này vẫn được giữ.",
+    "removed": "Đã xóa {file}."
+  },
+  "styles": {
+    "title": "Phong cách của bạn",
+    "none": "Chưa có phong cách nào. Cho đến khi bạn thêm thư, Alex viết theo phong cách dưới đây.",
+    "name": "Tên phong cách này",
+    "unnamed": "Phong cách {number}",
+    "nameThem": "Alex tìm thấy {count, plural, other {# phong cách}} trong thư của bạn. Hãy đặt tên cho từng phong cách để dễ phân biệt, và chọn phong cách Alex dùng khi bạn không nói khác.",
+    "summary": "{tone, select, formal {Trang trọng} warm {Ấm áp và gần gũi} plain {Đơn giản và thẳng thắn} other {Sôi nổi}}, khoảng {words, number} từ trong {paragraphs, plural, other {# đoạn}}. {opening, select, why_company {Mở đầu bằng lý do công ty hấp dẫn bạn} about_me {Mở đầu bằng việc giới thiệu bạn là ai} the_role {Mở đầu bằng việc nêu tên vị trí} other {Mở đầu bằng một câu chuyện ngắn}}, và {body, select, achievements {nêu kết quả.} story {kể một ví dụ như một câu chuyện.} skills {lần lượt nói về các kỹ năng.} other {liệt kê các ý.}}",
+    "greeting": "Chào bằng “{text}”",
+    "signOff": "Kết thư bằng “{text}”",
+    "phrases": "Cụm từ bạn thích: {list}",
+    "letters": "Học từ {count, plural, other {# thư}}",
+    "default": "Dùng mặc định",
+    "makeDefault": "Dùng làm mặc định",
+    "madeDefault": "{name} giờ được dùng mặc định.",
+    "change": "Thay đổi phong cách này",
+    "remove": "Xóa phong cách",
+    "removeTitle": "Xóa phong cách này?",
+    "removeMessage": "{name} và {count, plural, other {# thư}} dùng để học phong cách này sẽ bị xóa khỏi Alex.",
+    "removed": "Đã xóa {name}."
+  },
+  "field": {
+    "tone": "Giọng văn",
+    "opening": "Cách mở đầu",
+    "body": "Nội dung chính của thư",
+    "words": "Số từ, khoảng",
+    "paragraphs": "Số đoạn",
+    "greeting": "Lời chào",
+    "greetingHint": "[name] là tên của người bạn viết thư gửi đến.",
+    "signOff": "Lời kết"
+  },
+  "tone": {
+    "formal": "Trang trọng",
+    "warm": "Ấm áp và gần gũi",
+    "plain": "Đơn giản và thẳng thắn",
+    "lively": "Sôi nổi"
+  },
+  "opening": {
+    "why_company": "Lý do công ty hấp dẫn bạn",
+    "about_me": "Bạn là ai",
+    "the_role": "Vị trí bạn ứng tuyển",
+    "story": "Một câu chuyện ngắn"
+  },
+  "body": {
+    "achievements": "Kết quả",
+    "story": "Một ví dụ, kể như một câu chuyện",
+    "skills": "Kỹ năng",
+    "bullets": "Danh sách các ý"
+  },
+  "length": {
+    "short": "Ngắn, khoảng 200 từ",
+    "medium": "Vừa, khoảng 320 từ",
+    "long": "Dài, khoảng 450 từ"
+  },
+  "choice": {
+    "legend": "Với mỗi thư mới",
+    "default": "Dùng phong cách mặc định",
+    "suggest": "Để Alex đề xuất phong cách hợp với việc làm",
+    "ask": "Hỏi tôi mỗi lần"
+  },
+  "builtIn": {
+    "title": "Khi không có thư trước đây",
+    "about": "Alex dùng phong cách này khi bạn chưa có phong cách nào, hoặc khi bạn chọn phong cách này cho một việc làm.",
+    "name": "Phong cách riêng của Alex",
+    "tone": "Giọng văn",
+    "length": "Độ dài"
+  },
+  "keep": "Giữ lại"
+}

@@ -1,0 +1,268 @@
+{
+  "title": "Cài đặt",
+  "contents": "Trên trang này",
+  "saveError": "Không lưu được thay đổi này. Hãy thử lại.",
+  "providers": {
+    "title": "Nhà cung cấp AI",
+    "description": "Alex cần một mô hình AI để viết. Hãy dùng OpenRouter qua internet, một mô hình trên máy tính của bạn, hoặc cả hai."
+  },
+  "openRouter": {
+    "title": "OpenRouter",
+    "description": "OpenRouter cho phép Alex dùng mô hình AI của nhiều công ty, kể cả các mô hình miễn phí. Bạn cần một tài khoản OpenRouter, tạo tài khoản miễn phí.",
+    "connect": "Kết nối với OpenRouter",
+    "waiting": "Trình duyệt của bạn đang mở. Hãy đăng nhập OpenRouter và cho phép Alex, rồi quay lại đây.",
+    "cancel": "Hủy",
+    "connected": "Đã kết nối bằng khóa có đuôi {ending}",
+    "connectedAnnouncement": "Alex đã kết nối với OpenRouter.",
+    "notSaved": "Alex sẽ quên khóa này khi bạn đóng Alex.",
+    "freeRequests": "Số yêu cầu miễn phí còn lại hôm nay",
+    "freeRequestsValue": "{remaining} trên {limit}",
+    "usage": "Đã chi bằng khóa này",
+    "limitRemaining": "Còn có thể chi bằng khóa này",
+    "expires": "Khóa hết hạn",
+    "check": "Kiểm tra khóa",
+    "checkSuccess": "Khóa hoạt động.",
+    "remove": "Gỡ khóa",
+    "removed": "Đã gỡ khóa khỏi máy tính này.",
+    "manage": "Quản lý khóa của bạn trên OpenRouter",
+    "privacy": "Khi Alex viết bằng một mô hình OpenRouter, CV của bạn và mô tả công việc được gửi đến OpenRouter và đến công ty vận hành mô hình. Một số mô hình miễn phí có thể giữ lại văn bản đó hoặc học từ văn bản đó.",
+    "privacyLink": "Kiểm tra cài đặt quyền riêng tư OpenRouter của bạn",
+    "weakProtection": "Máy tính này không có chuỗi khóa, nên Alex không thể bảo vệ tốt một khóa đã lưu. Alex sẽ quên khóa khi bạn đóng Alex, trừ khi bạn chọn lưu khóa.",
+    "noProtection": "Máy tính này không mã hóa được khóa, nên Alex sẽ quên khóa khi bạn đóng Alex.",
+    "rememberWeak": "Vẫn lưu khóa",
+    "use": "Dùng OpenRouter"
+  },
+  "paste": {
+    "open": "Dán khóa API thay thế",
+    "openReplace": "Thay khóa",
+    "step1": "Đăng nhập OpenRouter và mở trang Keys.",
+    "step2": "Chọn Create Key, đặt tên, ví dụ Alex, rồi sao chép khóa.",
+    "step3": "Dán khóa vào bên dưới.",
+    "link": "Mở trang Keys",
+    "label": "Khóa API",
+    "save": "Lưu khóa",
+    "saving": "Đang kiểm tra khóa"
+  },
+  "removeDialog": {
+    "title": "Gỡ khóa có đuôi {ending}?",
+    "message": "Alex sẽ không thể dùng OpenRouter cho đến khi bạn kết nối lại. Khóa vẫn còn hiệu lực trong tài khoản OpenRouter của bạn cho đến khi bạn xóa khóa ở đó.",
+    "confirm": "Gỡ khóa",
+    "cancel": "Giữ khóa"
+  },
+  "problem": {
+    "bad_key": "OpenRouter không chấp nhận khóa này. Hãy kiểm tra xem bạn đã sao chép đủ khóa chưa và khóa chưa bị xóa hoặc hết hạn.",
+    "offline": "Alex không kết nối được với OpenRouter. Hãy kiểm tra kết nối internet rồi thử lại.",
+    "service": "OpenRouter đang gặp sự cố. Hãy thử lại sau vài phút.",
+    "denied": "Alex không được cấp quyền truy cập. Để kết nối, hãy chọn lại Kết nối với OpenRouter và cho phép Alex trong trình duyệt.",
+    "timeout": "Việc đăng nhập mất quá nhiều thời gian và đã bị dừng. Hãy thử lại khi bạn sẵn sàng.",
+    "cancelled": "Đã hủy đăng nhập.",
+    "browser": "Alex không mở được trình duyệt của bạn. Bạn có thể dán khóa API thay thế.",
+    "unknown": "Đã xảy ra lỗi và khóa không thay đổi. Hãy thử lại."
+  },
+  "local": {
+    "title": "Mô hình trên máy tính của bạn",
+    "description": "Một chương trình miễn phí như Ollama hoặc LM Studio có thể chạy mô hình AI ngay trên máy tính của bạn. Với mô hình chạy ở đó, không có gì bạn viết rời khỏi máy tính, và không mất phí cho mỗi lần dùng. Cách này hoạt động tốt nhất trên máy tính có từ 16 GB bộ nhớ trở lên.",
+    "use": "Dùng mô hình trên máy tính của tôi",
+    "found": "{server} đang chạy trên máy tính này.",
+    "useFound": "Dùng {server}",
+    "server": "Chương trình",
+    "kind": {
+      "ollama": "Ollama",
+      "lmstudio": "LM Studio",
+      "custom": "Chương trình khác"
+    },
+    "customHint": "Mọi chương trình có địa chỉ tương thích OpenAI đều dùng được, như llama.cpp, Jan hoặc LocalAI.",
+    "address": "Địa chỉ",
+    "key": "Khóa API (chỉ khi chương trình yêu cầu)",
+    "keepKey": "Đã lưu một khóa. Để trống ô này để giữ khóa đó.",
+    "save": "Kết nối",
+    "addressProblem": {
+      "invalid": "Đây không phải là địa chỉ web Alex có thể dùng. Địa chỉ phải có dạng như {example}.",
+      "needs_https": "Alex gửi CV của bạn đến địa chỉ này, nên địa chỉ phải bắt đầu bằng https:// vì nằm ngoài mạng cục bộ của bạn."
+    },
+    "networkWarning": "Đây là một máy tính khác trong mạng của bạn. CV của bạn và mô tả công việc sẽ được gửi đến máy đó.",
+    "internetWarning": "Địa chỉ này nằm trên internet. CV của bạn và mô tả công việc sẽ được gửi đến bất kỳ ai vận hành địa chỉ đó.",
+    "checking": "Đang tìm mô hình",
+    "state": {
+      "running": "{count, plural, =0 {Đã kết nối, nhưng chưa cài mô hình nào} other {Đã kết nối, có # mô hình}}",
+      "not_running": "Không có gì phản hồi tại địa chỉ này. Hãy mở {server}, rồi kiểm tra lại.",
+      "needs_key": "Chương trình này yêu cầu khóa API. Hãy nhập khóa ở trên.",
+      "not_recognized": "Có chương trình phản hồi tại địa chỉ này, nhưng đó không phải là {server}."
+    },
+    "checkAgain": "Kiểm tra lại",
+    "models": "Mô hình đã cài",
+    "test": "Kiểm tra",
+    "testing": "Đang kiểm tra {model}",
+    "stopTest": "Dừng kiểm tra",
+    "testDone": "Đã kiểm tra {model}.",
+    "testFailed": "Không kiểm tra được {model}. Hãy kiểm tra xem chương trình có đang chạy và Alex có đang rảnh không.",
+    "downloads": "Tải mô hình về",
+    "downloadsHint": "Những mô hình này phù hợp với máy tính này. Mô hình lớn hơn thường viết tốt hơn nhưng chạy chậm hơn.",
+    "download": "Tải {model} về",
+    "downloadSize": "Dung lượng tải {size}",
+    "downloadTitle": "Tải {model} về?",
+    "downloadMessage": "Ollama sẽ tải {size} từ ollama.com. Việc này có thể mất một lúc và chiếm chừng đó dung lượng trên ổ đĩa của bạn.",
+    "downloadConfirm": "Tải về",
+    "downloadCancel": "Để sau",
+    "downloading": "Đang tải {model}",
+    "stopDownload": "Dừng tải",
+    "downloadDone": "{model} đã sẵn sàng để dùng.",
+    "downloadFailed": "Không tải được {model}. Hãy kiểm tra kết nối internet và dung lượng ổ đĩa còn trống, rồi thử lại.",
+    "context": "Lượng văn bản Alex có thể đọc cùng lúc",
+    "contextHint": "Nhiều văn bản hơn thì cần nhiều bộ nhớ hơn và chạy chậm hơn. Nếu một mô hình chạy rất chậm, hãy chọn ít hơn.",
+    "words": "Khoảng {words} từ",
+    "none": "Có vẻ Ollama hoặc LM Studio không chạy trên máy tính này. Cả hai đều miễn phí. Hãy cài một chương trình và mở lên, rồi quay lại đây.",
+    "lookAgain": "Tìm lại",
+    "getOllama": "Tải Ollama",
+    "getLmStudio": "Tải LM Studio"
+  },
+  "models": {
+    "title": "Mô hình AI",
+    "description": "Chọn mô hình thực hiện từng tác vụ.",
+    "task": {
+      "resume": "Viết CV",
+      "cover_letter": "Viết thư xin việc",
+      "apply": "Điền đơn ứng tuyển"
+    },
+    "automatic": "Do Alex chọn",
+    "none": "Chưa có mô hình nào. Hãy kết nối OpenRouter hoặc dùng một mô hình trên máy tính của bạn.",
+    "noneAble": "Không mô hình nào của bạn làm được tác vụ này. Hãy chọn hoặc tải về một mô hình khác.",
+    "local": "Trên máy tính của bạn, miễn phí và riêng tư",
+    "ownServer": "Trên máy chủ bạn đã thiết lập",
+    "passedOn": "Chạy trên internet, thông qua chương trình trên máy tính của bạn",
+    "free": "OpenRouter, miễn phí",
+    "cost": "OpenRouter, khoảng {cost} mỗi lần",
+    "costRange": "OpenRouter, từ {cost} đến {highest} mỗi lần, tùy theo giờ",
+    "unlisted": "Mô hình này không có trong danh sách hiện tại.",
+    "change": "Đổi",
+    "changeLabel": "Đổi mô hình cho: {task}",
+    "cheaper": "{model} có thể làm việc này với giá khoảng {cost}.",
+    "cheaperUse": "Dùng mô hình này",
+    "reset": "Để Alex chọn mô hình miễn phí",
+    "resetDone": "Giờ Alex chọn mô hình miễn phí cho mọi tác vụ.",
+    "estimate": "Chi phí là ước tính dựa trên giá OpenRouter hôm nay và mức dùng thông thường.",
+    "limits": "OpenRouter cho phép bạn gửi {limit} yêu cầu đến mô hình miễn phí mỗi ngày, và hôm nay bạn còn {remaining}. Một CV và thư xin việc cần vài yêu cầu. Điền một đơn ứng tuyển có thể cần từ 30 đến 80.",
+    "old": "Không kết nối được với OpenRouter, nên giá có thể đã cũ.",
+    "unavailable": "Không tải được danh sách mô hình OpenRouter. Hãy kiểm tra kết nối internet.",
+    "problem": {
+      "no_tools": "Không điền được đơn ứng tuyển",
+      "small_context": "Không đọc được đủ văn bản cùng lúc cho tác vụ này",
+      "too_big": "Có lẽ quá lớn so với bộ nhớ của máy tính này",
+      "untested": "Chưa được kiểm tra",
+      "sends_out": "Gửi CV của bạn và mô tả công việc qua internet",
+      "unknown_context": "Hãy đảm bảo mô hình đọc được ít nhất {words} từ cùng lúc"
+    }
+  },
+  "details": {
+    "title": "Thông tin của bạn",
+    "description": "Những thông tin đơn ứng tuyển hay hỏi, như thông tin liên hệ, quá trình làm việc và quyền làm việc, được giữ trên màn hình Thông tin của bạn.",
+    "open": "Mở Thông tin của bạn"
+  },
+  "picker": {
+    "title": "Chọn mô hình",
+    "search": "Tìm mô hình",
+    "use": "Dùng mô hình này",
+    "cancel": "Hủy",
+    "results": "{count, plural, =0 {Không có mô hình nào phù hợp} other {# mô hình}}",
+    "limited": "Đang hiển thị {shown} mô hình đầu tiên trên {count}. Hãy tìm kiếm để thấy các mô hình khác.",
+    "legend": "Mô hình"
+  },
+  "resumes": {
+    "title": "CV",
+    "description": "Cũng là những CV trên màn hình CV."
+  },
+  "runError": {
+    "no_model": "Chưa thiết lập mô hình nào cho tác vụ này. Hãy kết nối OpenRouter hoặc dùng một mô hình trên máy tính của bạn.",
+    "bad_key": "Nhà cung cấp AI không chấp nhận khóa của bạn. Hãy kiểm tra trong mục Nhà cung cấp AI.",
+    "no_credits": "Tài khoản OpenRouter của bạn không còn tín dụng cho mô hình này. Hãy nạp thêm tín dụng trên OpenRouter, hoặc chọn một mô hình miễn phí.",
+    "rate_limited": "Mô hình này đang nhận quá nhiều yêu cầu. Hãy đợi một phút rồi tiếp tục, hoặc chọn mô hình khác.",
+    "daily_limit": "Bạn đã dùng hết số yêu cầu miễn phí hôm nay trên OpenRouter. Ngày mai số yêu cầu sẽ có lại. Bạn cũng có thể chọn một mô hình trả phí, hoặc một mô hình trên máy tính của bạn.",
+    "data_policy": "Cài đặt quyền riêng tư OpenRouter của bạn không cho phép mô hình này. Hãy chọn mô hình khác, hoặc thay đổi cài đặt trên OpenRouter.",
+    "prompt_too_long": "Văn bản quá dài đối với mô hình này. Hãy chọn mô hình đọc được nhiều hơn cùng lúc.",
+    "model_missing": "Mô hình này không còn khả dụng. Hãy chọn mô hình khác.",
+    "offline": "Alex không kết nối được với OpenRouter. Hãy kiểm tra kết nối internet rồi tiếp tục.",
+    "local_offline": "Chương trình chạy mô hình của bạn không phản hồi. Hãy mở chương trình, rồi tiếp tục.",
+    "refused": "Nhà cung cấp AI đã từ chối yêu cầu này. Hãy chọn mô hình khác.",
+    "service": "Nhà cung cấp AI đang gặp sự cố. Hãy thử lại sau vài phút, hoặc chọn mô hình khác.",
+    "timeout": "Mô hình phản hồi quá lâu. Hãy tiếp tục để thử lại, hoặc chọn mô hình nhanh hơn.",
+    "bad_answer": "Không dùng được câu trả lời của mô hình. Hãy tiếp tục để thử lại, hoặc chọn mô hình khác.",
+    "unknown": "Đã xảy ra lỗi. Hãy tiếp tục để thử lại."
+  },
+  "agent": {
+    "title": "Trợ lý trình duyệt",
+    "description": "Alex có thể điền đơn ứng tuyển trong trình duyệt giúp bạn. Bạn luôn tự kiểm tra biểu mẫu và tự gửi. Việc này dùng nhiều yêu cầu AI hơn hẳn so với việc viết.",
+    "label": "Khi một hồ sơ ứng tuyển đã sẵn sàng",
+    "ask": "Hỏi tôi mỗi lần",
+    "always": "Luôn điền giúp tôi",
+    "off": "Không bao giờ. Tôi sẽ tự ứng tuyển",
+    "limits": "Giới hạn cho mỗi hồ sơ ứng tuyển",
+    "limitsHint": "Alex dừng lại và hỏi bạn khi chạm đến một trong các giới hạn này. Mô hình trên máy tính của bạn không tốn phí.",
+    "maxCost": "Số tiền tối đa chi cho OpenRouter, tính bằng đô la Mỹ (0 là không giới hạn)",
+    "maxSteps": "Số bước tối đa trong trình duyệt",
+    "maxMinutes": "Số phút tối đa",
+    "signIns": "Thông tin đăng nhập vào các trang việc làm trong trình duyệt của Alex được giữ trên máy tính này, để bạn không phải đăng nhập mỗi lần.",
+    "forget": "Quên thông tin đăng nhập trình duyệt",
+    "keep": "Giữ lại",
+    "forgetTitle": "Quên thông tin đăng nhập trình duyệt?",
+    "forgetText": "Bạn sẽ phải đăng nhập lại vào các trang việc làm vào lần tới khi Alex điền biểu mẫu ở đó.",
+    "forgotten": "Đã quên thông tin đăng nhập trình duyệt.",
+    "forgetBusy": "Alex đang điền một đơn ứng tuyển. Hãy thử lại khi Alex xong việc."
+  },
+  "appearance": {
+    "title": "Giao diện",
+    "theme": "Màu sắc",
+    "themeOption": {
+      "system": "Giống máy tính này",
+      "light": "Sáng",
+      "dark": "Tối"
+    },
+    "highContrast": "Tương phản cao",
+    "fontScale": "Cỡ chữ",
+    "smaller": "Chữ nhỏ hơn",
+    "larger": "Chữ lớn hơn",
+    "preview": "Chữ của bạn sẽ trông như thế này.",
+    "font": "Phông chữ",
+    "fontOption": {
+      "hyperlegible": "Atkinson Hyperlegible, được tạo ra để dễ đọc",
+      "system": "Phông chữ của máy tính này"
+    },
+    "spacing": "Khoảng cách giữa các dòng",
+    "spacingOption": {
+      "normal": "Bình thường",
+      "relaxed": "Thoáng",
+      "loose": "Rất thoáng"
+    },
+    "reduceMotion": "Giảm chuyển động"
+  },
+  "language": {
+    "title": "Ngôn ngữ",
+    "interface": "Ngôn ngữ của ứng dụng",
+    "system": "Giống máy tính này",
+    "document": "Ngôn ngữ của tài liệu",
+    "posting": "Giống tin tuyển dụng"
+  },
+  "documents": {
+    "title": "Tài liệu",
+    "template": "Kiểu trình bày CV và thư xin việc của bạn",
+    "clear": "Thoáng: rộng rãi, có đường kẻ dưới mỗi tiêu đề",
+    "compact": "Gọn: sát hơn, để chứa được nhiều hơn trên một trang",
+    "pageSize": "Khổ giấy",
+    "auto": "Khổ thông dụng nơi bạn sống",
+    "A4": "A4",
+    "Letter": "US Letter",
+    "about": "Alex lưu tài liệu của mỗi hồ sơ ứng tuyển trong một thư mục riêng, dưới dạng tệp PDF và Word."
+  },
+  "letters": {
+    "title": "Thư xin việc"
+  },
+  "queue": {
+    "title": "Hàng đợi",
+    "description": "Alex xử lý lần lượt từng việc làm bạn thêm, theo thứ tự của hàng đợi trên màn hình Việc làm.",
+    "max": "Số việc làm tối đa trong hàng đợi",
+    "onStart": "Khi Alex khởi động",
+    "resume": "Tiếp tục hàng đợi",
+    "ask": "Chờ đến khi tôi cho tiếp tục",
+    "tray": "Tiếp tục làm việc trong khay hệ thống khi tôi đóng cửa sổ",
+    "trayHint": "Alex tiếp tục xử lý hàng đợi cho đến khi bạn thoát Alex từ biểu tượng trong khay hệ thống."
+  }
+}

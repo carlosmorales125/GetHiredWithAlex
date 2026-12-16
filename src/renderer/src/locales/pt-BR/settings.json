@@ -322,6 +322,7 @@
     "offline": "O Alex não conseguiu se conectar à Quanhex. Verifique sua conexão com a internet e tente de novo.",
     "rateLimited": "Muitas tentativas. Aguarde alguns minutos e tente de novo.",
     "failed": "Algo deu errado. Tente de novo mais tarde.",
+    "noToken": "O Alex não consegue mais remover este endereço a partir deste computador. Para pedir a remoção, escreva para carlos@quanhex.com.",
     "privacy": "Leia como a Quanhex trata esse dado na Política de privacidade, em Sobre o Alex."
   }
 }

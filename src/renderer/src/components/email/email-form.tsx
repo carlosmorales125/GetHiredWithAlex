@@ -1,5 +1,5 @@
 import { useMutation } from '@tanstack/react-query';
-import { useId, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ConfirmButton } from '@/components/confirm-dialog';
 import { Button } from '@/components/ui/button';
@@ -33,6 +33,15 @@ export function EmailForm({ onSkip }: { onSkip?: () => void }) {
       : result && result !== 'shared'
         ? MESSAGES[result]
         : null;
+
+  if (result === 'shared') {
+    return (
+      <div className="mt-4 flex max-w-xl flex-col gap-4">
+        <SharedMessage>{t('email.shared')}</SharedMessage>
+        <p className="text-muted-foreground">{t('email.privacy')}</p>
+      </div>
+    );
+  }
 
   return (
     <form
@@ -78,7 +87,6 @@ export function EmailForm({ onSkip }: { onSkip?: () => void }) {
         )}
       </div>
       <div role="status">
-        {result === 'shared' && <p className="font-semibold">{t('email.shared')}</p>}
         {problem && (
           <p id={`${id}-problem`} className="font-semibold text-destructive">
             {t(problem)}
@@ -88,6 +96,17 @@ export function EmailForm({ onSkip }: { onSkip?: () => void }) {
       </div>
       <p className="text-muted-foreground">{t('email.privacy')}</p>
     </form>
+  );
+}
+
+/** The thank-you that replaces the form, focused so keyboard and screen-reader users land on it. */
+function SharedMessage({ children }: { children: string }) {
+  const ref = useRef<HTMLParagraphElement>(null);
+  useEffect(() => ref.current?.focus(), []);
+  return (
+    <p ref={ref} tabIndex={-1} className="font-semibold">
+      {children}
+    </p>
   );
 }
 
@@ -116,6 +135,7 @@ export function EmailSettingsBody() {
         <div role="status" className="mt-2">
           {remove.data === 'offline' && t('email.offline')}
           {(remove.data === 'failed' || remove.isError) && t('email.failed')}
+          {remove.data === 'no_token' && t('email.noToken')}
         </div>
       </>
     );

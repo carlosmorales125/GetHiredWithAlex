@@ -322,6 +322,7 @@
     "offline": "Alex无法连接到Quanhex。请检查网络连接后重试。",
     "rateLimited": "尝试次数过多。请等几分钟后再试。",
     "failed": "出了点问题。请稍后再试。",
+    "noToken": "Alex已无法再从这台电脑上删除这个地址。如需删除，请写信至carlos@quanhex.com。",
     "privacy": "Quanhex如何处理它，请阅读“关于Alex”中的隐私政策。"
   }
 }

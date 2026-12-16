@@ -322,6 +322,7 @@
     "offline": "Alex không kết nối được với Quanhex. Hãy kiểm tra kết nối internet rồi thử lại.",
     "rateLimited": "Bạn đã thử quá nhiều lần. Hãy đợi vài phút rồi thử lại.",
     "failed": "Đã có lỗi xảy ra. Hãy thử lại sau.",
+    "noToken": "Alex không còn xóa được địa chỉ này từ máy tính này. Để yêu cầu xóa, hãy viết thư cho carlos@quanhex.com.",
     "privacy": "Xem cách Quanhex xử lý email này trong Chính sách quyền riêng tư, ở mục Giới thiệu về Alex."
   }
 }

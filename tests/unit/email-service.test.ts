@@ -10,6 +10,7 @@ function setup(reply: (url: string, body: unknown) => Response | Promise<Respons
   const service = new EmailService({
     api: EMAIL_API,
     update: (patch) => Object.assign(saved, patch),
+    shared: () => saved.email_optin?.status === 'shared',
     token: { get: () => token, set: (value) => void (token = value) },
     fetch: async (url, init) => {
       const body: unknown = JSON.parse(init?.body as string);
@@ -18,7 +19,13 @@ function setup(reply: (url: string, body: unknown) => Response | Promise<Respons
     },
     now: () => 5,
   });
-  return { service, saved, requests, token: () => token };
+  return {
+    service,
+    saved,
+    requests,
+    token: () => token,
+    forgetToken: () => void (token = null),
+  };
 }
 
 const json = (value: unknown, status = 200) =>
@@ -82,5 +89,52 @@ describe('EmailService', () => {
     await service.share({ email: 'a@b.co', language: 'en' });
     expect(await service.remove()).toBe('failed');
     expect(token()).toBe('c'.repeat(64));
+  });
+
+  it('removes the address shared before when sharing again, so one computer has one row', async () => {
+    let next = 0;
+    const { service, requests, token } = setup((url) =>
+      url.endsWith('/signup')
+        ? json({ token: String(++next).repeat(64) })
+        : json({ deleted: true }),
+    );
+    await service.share({ email: 'a@b.co', language: 'en' });
+    expect(await service.share({ email: 'new@b.co', language: 'en' })).toBe('shared');
+    expect(requests.map(({ url }) => url.slice(EMAIL_API.length))).toEqual([
+      '/signup',
+      '/delete',
+      '/signup',
+    ]);
+    expect(requests[1]!.body).toEqual({ token: '1'.repeat(64) });
+    expect(token()).toBe('2'.repeat(64));
+  });
+
+  it('shares nothing new when the old address can’t be removed first', async () => {
+    const { service, requests, token } = setup((url) =>
+      url.endsWith('/signup') ? json({ token: 'd'.repeat(64) }) : json({}, 500),
+    );
+    await service.share({ email: 'a@b.co', language: 'en' });
+    expect(await service.share({ email: 'new@b.co', language: 'en' })).toBe('failed');
+    expect(requests).toHaveLength(2);
+    expect(token()).toBe('d'.repeat(64));
+  });
+
+  it('counts an address the server no longer has as removed', async () => {
+    const { service, saved } = setup((url) =>
+      url.endsWith('/signup') ? json({ token: 'e'.repeat(64) }) : json({ error: 'not_found' }, 404),
+    );
+    await service.share({ email: 'a@b.co', language: 'en' });
+    expect(await service.remove()).toBe('removed');
+    expect(saved.email_optin).toBeNull();
+  });
+
+  it('never says removed when the token is gone, and keeps the record that it was shared', async () => {
+    const { service, saved, requests, forgetToken } = setup(() => json({ token: 'f'.repeat(64) }));
+    await service.share({ email: 'a@b.co', language: 'en' });
+    // Without a keychain the token lived only in memory, and Alex has restarted since.
+    forgetToken();
+    expect(await service.remove()).toBe('no_token');
+    expect(requests).toHaveLength(1);
+    expect(saved.email_optin).toEqual({ status: 'shared', at: 5 });
   });
 });

@@ -44,7 +44,7 @@ async function useLocalServer(page: Page, kind: string, address: string) {
   await openSettings(page);
   await page.getByRole('checkbox', { name: 'Use models on my computer' }).check();
   await page.getByRole('radio', { name: kind }).check();
-  await page.getByLabel('Address').fill(address);
+  await page.getByLabel('Address', { exact: true }).fill(address);
   await page.getByRole('button', { name: 'Connect', exact: true }).click();
 }
 test('works with local models alone', async ({ launch }, info) => {
@@ -114,7 +114,7 @@ test('tests a model on an unknown server, and checks addresses', async ({ launch
   await useLocalServer(page, 'Another program', 'http://ai.example.com/v1');
   await expect(page.getByRole('alert')).toContainText('must start with https://');
 
-  await page.getByLabel('Address').fill(`${server.url}/v1`);
+  await page.getByLabel('Address', { exact: true }).fill(`${server.url}/v1`);
   await page.getByRole('button', { name: 'Connect', exact: true }).click();
   await expect(page.getByText('Not tested yet').first()).toBeVisible();
   await page.getByRole('button', { name: /^Test/ }).click();

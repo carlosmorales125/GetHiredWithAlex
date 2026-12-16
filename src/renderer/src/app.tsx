@@ -80,13 +80,15 @@ export function App() {
   const needsTerms = !legal || accepted?.version !== legal.terms;
   const inSetup = needsTerms || onboarding !== 'done';
   // After the User Agreement, focus goes to the screen that took its place, as after navigating.
-  const wasGate = useRef(needsTerms);
+  // Only a User Agreement that was on screen counts, not the moment its versions load.
+  const showsTerms = Boolean(legal) && needsTerms;
+  const wasGate = useRef(showsTerms);
   useEffect(() => {
-    if (wasGate.current && !needsTerms) {
+    if (wasGate.current && !showsTerms) {
       document.querySelector<HTMLElement>('main h1')?.focus();
     }
-    wasGate.current = needsTerms;
-  }, [needsTerms]);
+    wasGate.current = showsTerms;
+  }, [showsTerms]);
 
   const Current = SCREENS[place.screen];
   const links: [ScreenName, string][] = [

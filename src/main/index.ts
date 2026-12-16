@@ -117,6 +117,7 @@ async function start(environment: Environment): Promise<void> {
   const email = new EmailService({
     api: environment.emailApi ?? EMAIL_API,
     update: (patch) => settings.update(patch),
+    shared: () => settings.get().email_optin?.status === 'shared',
     token: { get: () => secrets.emailToken, set: (token) => secrets.setEmailToken(token) },
   });
   const support = new SupportService({

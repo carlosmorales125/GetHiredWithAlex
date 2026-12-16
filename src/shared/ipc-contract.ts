@@ -1,4 +1,4 @@
-import { emailShareResultSchema } from './email';
+import { emailRemoveResultSchema, emailShareResultSchema } from './email';
 import { SUPPORT_CHOICES } from './support';
 import {
   answerIdSchema,
@@ -137,7 +137,7 @@ export const ipcContract = {
     output: emailShareResultSchema,
   },
   'email:skip': { input: z.void(), output: z.void() },
-  'email:remove': { input: z.void(), output: z.enum(['removed', 'offline', 'failed']) },
+  'email:remove': { input: z.void(), output: emailRemoveResultSchema },
   /** Goes to the harness worker and back. */
   'app:ping': { input: z.void(), output: z.object({ roundTripMs: z.number() }) },
   'app:openLink': { input: externalLinkSchema, output: z.void() },

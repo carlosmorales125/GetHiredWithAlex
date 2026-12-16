@@ -322,6 +322,7 @@
     "offline": "Alex tidak dapat menghubungi Quanhex. Periksa koneksi internet Anda lalu coba lagi.",
     "rateLimited": "Terlalu banyak percobaan. Tunggu beberapa menit lalu coba lagi.",
     "failed": "Terjadi kesalahan. Coba lagi nanti.",
+    "noToken": "Alex tidak bisa lagi menghapus alamat ini dari komputer ini. Agar alamat ini dihapus, kirim email ke carlos@quanhex.com.",
     "privacy": "Baca cara Quanhex menanganinya di Kebijakan Privasi, di bagian Tentang Alex."
   }
 }

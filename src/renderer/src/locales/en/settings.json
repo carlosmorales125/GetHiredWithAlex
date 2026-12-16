@@ -322,6 +322,7 @@
     "offline": "Alex couldn't reach Quanhex. Check your internet connection and try again.",
     "rateLimited": "Too many tries. Wait a few minutes and try again.",
     "failed": "Something went wrong. Try again later.",
+    "noToken": "Alex can no longer remove this address from this computer. To have it removed, write to carlos@quanhex.com.",
     "privacy": "Read how Quanhex handles it in the Privacy Policy, under About Alex."
   }
 }

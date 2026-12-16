@@ -10,7 +10,7 @@ import {
   type NativeImage,
 } from 'electron';
 import type { ExternalLink } from '@shared/ipc-contract';
-import type { UiLanguage } from '@shared/languages';
+import { PSEUDO_RTL, type UiLanguage } from '@shared/languages';
 import { RpcError } from '@shared/rpc';
 import { RELEASES_PAGE } from '@shared/updates';
 import { isSafeExternalUrl } from '../security';
@@ -154,7 +154,8 @@ export class SystemService {
 
   /** Opens one of the app's own links, in the language the app is using. */
   async openLink(link: ExternalLink, language: UiLanguage): Promise<void> {
-    const prefix = language === 'en' ? '' : `/${language}`;
+    // The site's addresses use lowercase codes (`/pt-br/`); the test-only pseudo language is English.
+    const prefix = language === 'en' || language === PSEUDO_RTL ? '' : `/${language.toLowerCase()}`;
     switch (link) {
       case 'website':
         return this.openExternal(`${SITE}${prefix}/`);

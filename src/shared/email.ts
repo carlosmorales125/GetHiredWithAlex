@@ -27,3 +27,7 @@ export const emailShareResultSchema = z.enum([
   'failed',
 ]);
 export type EmailShareResult = z.infer<typeof emailShareResultSchema>;
+
+/** `no_token`: this computer can't prove the address is its own any more; the user writes instead. */
+export const emailRemoveResultSchema = z.enum(['removed', 'offline', 'failed', 'no_token']);
+export type EmailRemoveResult = z.infer<typeof emailRemoveResultSchema>;

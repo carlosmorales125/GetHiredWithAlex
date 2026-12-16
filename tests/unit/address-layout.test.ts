@@ -50,6 +50,8 @@ describe('addressLayout', () => {
   });
 
   it('covers every country a language counts, with required fields that are in the layout', () => {
+    expect(ADDRESS_COUNTRIES.length).toBeGreaterThanOrEqual(230);
+    for (const code of ['IT', 'KR', 'NL', 'TW']) expect(ADDRESS_COUNTRIES, code).toContain(code);
     for (const code of new Set(Object.values(LANGUAGE_COUNTRIES).flat())) {
       expect(ADDRESS_COUNTRIES, code).toContain(code);
       const { rows, required } = addressLayout(code);

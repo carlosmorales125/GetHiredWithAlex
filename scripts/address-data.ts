@@ -9,7 +9,6 @@
 // (scripts/lib/licenses.mjs). Checked 2026-12-16 in the repository README ("Data licensed under the CC-BY 4.0").
 import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { LANGUAGE_COUNTRIES } from '../src/shared/countries/targets';
 
 const SOURCE = 'https://chromium-i18n.appspot.com/ssl-address/data/';
 const OUT = join(import.meta.dirname, '../src/shared/countries/address-data.json');
@@ -64,15 +63,30 @@ function entryOf(raw: Raw): AddressEntry {
 
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
-const codes = [...new Set(Object.values(LANGUAGE_COUNTRIES).flat())].sort();
+/** Fetches one address, trying up to three times; a run that still fails stops the script. */
+async function getJson(url: string): Promise<unknown> {
+  let last = '';
+  for (let attempt = 0; attempt < 3; attempt++) {
+    if (attempt > 0) await wait(1000 * attempt);
+    try {
+      const response = await fetch(url);
+      if (response.ok) return await response.json();
+      last = `HTTP ${response.status}`;
+    } catch (error) {
+      last = error instanceof Error ? error.message : String(error);
+    }
+  }
+  throw new Error(`${url}: ${last} after 3 tries`);
+}
+
+// Every country Google's data lists, not only the ones Alex has a language for.
+const index = (await getJson(SOURCE.replace(/\/$/, ''))) as { countries?: string };
+const codes = (index.countries ?? '').split('~').filter(Boolean).sort();
+if (codes.length < 230)
+  throw new Error(`Only ${codes.length} countries listed; expected about 240.`);
 const snapshot: Record<string, AddressEntry> = {};
 for (const code of codes) {
-  const response = await fetch(`${SOURCE}${code}`);
-  if (!response.ok) {
-    console.warn(`${code}: HTTP ${response.status}, skipped`);
-  } else {
-    snapshot[code] = entryOf((await response.json()) as Raw);
-  }
+  snapshot[code] = entryOf((await getJson(`${SOURCE}${code}`)) as Raw);
   await wait(300);
 }
 writeFileSync(OUT, `${JSON.stringify(snapshot)}\n`);

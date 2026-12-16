@@ -1,10 +1,9 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import type { Page } from '@playwright/test';
 import { startModelServer } from '../fixtures/local-server';
 import { expect, resize, root, test } from './app';
 import { layoutProblems } from './layout';
-import { withSampleData } from './sample';
+import { SCREENS, withSampleData } from './sample';
 
 test('reports a translation problem by email, from About and Settings', async ({ launch }) => {
   const { app, page } = await launch();
@@ -42,41 +41,6 @@ const finished = [
 /** Tall scripts, long words and right to left: screenshots at 200% for a look by eye. */
 const LOOK = new Set(['de', 'ru', 'hi', 'te', 'bn', 'ur', 'ar', 'ja']);
 
-const nav = (page: Page, index: number) =>
-  page.getByRole('navigation').first().getByRole('button').nth(index);
-const heading = (page: Page) => expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-
-/** Each screen, opened by position or by user content, so it works in any language. */
-const SCREENS: [string, (page: Page) => Promise<void>][] = [
-  ['home', (page) => nav(page, 0).click()],
-  ['jobs', (page) => nav(page, 1).click()],
-  ['history', (page) => nav(page, 2).click()],
-  [
-    'review',
-    async (page) => {
-      await nav(page, 2).click();
-      await page.getByRole('button', { name: 'Family Medicine Physician', exact: true }).click();
-    },
-  ],
-  [
-    'ready to apply',
-    async (page) => {
-      await nav(page, 2).click();
-      await page.getByRole('button', { name: 'Night Nurse', exact: true }).click();
-    },
-  ],
-  ['resumes', (page) => nav(page, 3).click()],
-  ...Array.from({ length: 10 }, (_, index): [string, (page: Page) => Promise<void>] => [
-    `details ${index + 1}`,
-    async (page) => {
-      await nav(page, 4).click();
-      await page.locator('main nav').getByRole('button').nth(index).click();
-    },
-  ]),
-  ['settings', (page) => nav(page, 5).click()],
-  ['about', (page) => nav(page, 6).click()],
-];
-
 test('every screen fits in every finished language, at 100% and 200% text size', async ({
   launch,
   userData,
@@ -100,7 +64,7 @@ test('every screen fits in every finished language, at 100% and 200% text size',
         await expect.poll(() => page.evaluate(() => document.documentElement.lang)).toBe(language);
         for (const [name, open] of SCREENS) {
           await open(page);
-          await heading(page);
+          await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
           for (const problem of await layoutProblems(page)) {
             problems.push(`${language} ${scale}% ${name}: ${problem}`);
           }

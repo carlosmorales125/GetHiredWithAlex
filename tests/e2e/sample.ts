@@ -1,9 +1,11 @@
+import { emptyJob } from '@shared/job';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { ElectronApplication } from '@playwright/test';
 import { physicianJob } from '../fixtures/jobs/postings';
 import { fullProfile } from '../fixtures/forms/common-fields';
 import type { ModelServer } from '../fixtures/local-server';
+import type { Page } from '@playwright/test';
 import { expect, root, type Alex } from './app';
 
 export const developer = JSON.stringify(
@@ -141,3 +143,74 @@ export async function withSampleData(alex: Alex, server: ModelServer, userData: 
   await expect(page.getByRole('heading', { name: 'Check your documents' })).toBeVisible();
   await addApplications(app, userData);
 }
+
+const nav = (page: Page, index: number) =>
+  page.getByRole('navigation').first().getByRole('button').nth(index);
+
+/** Each screen, opened by position or by user content, so it works in any language. */
+export const SCREENS: [string, (page: Page) => Promise<void>][] = [
+  ['home', (page) => nav(page, 0).click()],
+  ['jobs', (page) => nav(page, 1).click()],
+  ['history', (page) => nav(page, 2).click()],
+  [
+    'review',
+    async (page) => {
+      await nav(page, 2).click();
+      await page.getByRole('button', { name: 'Family Medicine Physician', exact: true }).click();
+    },
+  ],
+  [
+    'ready to apply',
+    async (page) => {
+      await nav(page, 2).click();
+      await page.getByRole('button', { name: 'Night Nurse', exact: true }).click();
+    },
+  ],
+  ['resumes', (page) => nav(page, 3).click()],
+  ...Array.from({ length: 10 }, (_, index): [string, (page: Page) => Promise<void>] => [
+    `details ${index + 1}`,
+    async (page) => {
+      await nav(page, 4).click();
+      await page.locator('main nav').getByRole('button').nth(index).click();
+    },
+  ]),
+  ['settings', (page) => nav(page, 5).click()],
+  ['about', (page) => nav(page, 6).click()],
+];
+
+// The mock job site's posting, and what the stand-in model answers for it.
+/** What the model reads out of the mock site's posting. */
+export const acmeJob = JSON.stringify({
+  ...emptyJob(),
+  company: 'Acme',
+  title: 'Senior Engineer',
+  location: 'Atlanta',
+  responsibilities: [
+    'Design and run the services that plan freight routes for thousands of trucks every day.',
+  ],
+  requirementsMust: ['Five or more years of backend development in Python or Go.'],
+  requirementsNice: ['Experience with Kubernetes, PostgreSQL and message queues.'],
+  keywords: ['Python', 'Kubernetes'],
+  language: 'en',
+});
+export const fits = JSON.stringify({
+  requirements: [1, 2].map((number) => ({ number, met: 'yes', evidence: '', hard: false })),
+  transferable: [],
+});
+export const tailored = JSON.stringify({
+  label: 'Backend Developer',
+  summary: 'Backend developer.',
+  work: [],
+  projects: [],
+  skills: [],
+  changes: [],
+  gaps: [],
+});
+export const acmeLetter = JSON.stringify({
+  greeting: 'Dear Hiring Manager,',
+  paragraphs: ['I would like to bring my experience to your team.'],
+  closing: 'Sincerely,',
+});
+export const draft = JSON.stringify({
+  answer: 'I want to build software that keeps freight moving.',
+});

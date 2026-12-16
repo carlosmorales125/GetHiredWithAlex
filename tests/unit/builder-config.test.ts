@@ -1,5 +1,4 @@
 import { describe, expect, it } from 'vitest';
-// @ts-expect-error: a plain JavaScript file, read by electron-builder.
 import { builderConfig } from '../../electron-builder.config.mjs';
 
 interface Config {
@@ -61,7 +60,9 @@ describe('the installer config', () => {
       codeSigningAccountName: AZURE.AZURE_SIGNING_ACCOUNT,
       certificateProfileName: AZURE.AZURE_CERTIFICATE_PROFILE,
     });
-    const { AZURE_CLIENT_SECRET: _left, ...partial } = AZURE;
+    const partial = Object.fromEntries(
+      Object.entries(AZURE).filter(([name]) => name !== 'AZURE_CLIENT_SECRET'),
+    );
     expect(config(partial).win.azureSignOptions).toBeUndefined();
   });
 

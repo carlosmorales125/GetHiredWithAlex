@@ -469,6 +469,8 @@ async function start(environment: Environment): Promise<void> {
   // A copy started from the source code never checks, so it never needs the real updater.
   const updater =
     app.isPackaged && !environment.fakeUpdate ? electronUpdater.autoUpdater : new FakeUpdater();
+  // UpdateService logs what matters; electron-updater's own log repeats every failure.
+  if ('logger' in updater) updater.logger = null;
   const updates = new UpdateService({
     updater,
     current: app.getVersion(),

@@ -134,6 +134,8 @@ export class UpdateService {
   }
 
   private failed(error: unknown): void {
+    // electron-updater reports a failed check as an event and as a rejection.
+    if (this.current.state === 'failed') return;
     // The message names a server or a file, never anything of the user's.
     this.options.log(`update check failed: ${error instanceof Error ? error.message : 'unknown'}`);
     if (this.current.state === 'ready') return;

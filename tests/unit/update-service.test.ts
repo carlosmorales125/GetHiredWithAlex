@@ -186,3 +186,24 @@ describe('canInstallUpdates', () => {
 });
 
 vi.mock('electron', () => ({}));
+
+describe('UpdateService logging', () => {
+  it('logs one failure once, though the updater reports it twice', async () => {
+    const updater = new FakeUpdater();
+    updater.next = 'fail';
+    const logged: string[] = [];
+    const service = new UpdateService({
+      updater,
+      current: '1.0.0',
+      installed: true,
+      install: true,
+      automatic: () => true,
+      now: () => 1,
+      every: () => () => {},
+      onChange: () => {},
+      log: (message) => void logged.push(message),
+    });
+    await service.check();
+    expect(logged).toEqual(['update check failed: net::ERR_INTERNET_DISCONNECTED']);
+  });
+});

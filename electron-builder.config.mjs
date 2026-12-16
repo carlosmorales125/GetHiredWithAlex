@@ -1,4 +1,4 @@
-// How `pnpm package` and the release workflow build Alex's installers (electron-builder).
+// Passed with --config (electron-builder looks for other names). How `pnpm package` and the release workflow build Alex's installers (electron-builder).
 // Signing is optional: without the secrets below the installers are unsigned, which the README
 // explains to users. Tested in tests/unit/builder-config.test.ts.
 //
@@ -6,6 +6,8 @@
 //   sign; APPLE_API_KEY (path to the .p8 file), APPLE_API_KEY_ID and APPLE_API_ISSUER notarize.
 // Windows: Azure Trusted Signing with AZURE_TENANT_ID, AZURE_CLIENT_ID, AZURE_CLIENT_SECRET,
 //   AZURE_SIGNING_ENDPOINT, AZURE_SIGNING_ACCOUNT and AZURE_CERTIFICATE_PROFILE.
+
+import process from 'node:process';
 
 /** Where installers are published, and where Alex looks for updates (src/shared/updates.ts). */
 const RELEASES = { owner: 'carlosmorales125', repo: 'GetHiredWithAlex' };

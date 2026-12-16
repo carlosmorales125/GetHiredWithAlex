@@ -28,9 +28,9 @@ A country counts for a language if that language is official at the national lev
 | 4 | China, Singapore | zh-Hans | 2 |
 | 5 | Russia, Belarus, Kazakhstan, Kyrgyzstan | ru | 4 |
 | 6 | Germany, Austria, Switzerland, Liechtenstein, Luxembourg, Belgium | de | 6 |
-| 7 | Portugal, Angola, Mozambique, Cape Verde, Guinea-Bissau, São Tomé and Príncipe, Timor-Leste | pt-PT | 7 |
-| 8 | Spanish-speaking countries | es | 21 |
-| 9 | Arab League countries (Egypt already done) | ar | 22 |
+| 7 | Portugal, Angola, Mozambique, Cape Verde, Guinea-Bissau, São Tomé and Príncipe, Timor-Leste, Equatorial Guinea | pt-PT | 8 |
+| 8 | Spanish-speaking countries | es | 20 |
+| 9 | Arab League countries and Chad (Egypt already done) | ar | 23 |
 | 10 | French-speaking countries | fr | about 29 |
 | 11 | English-speaking countries (US done) | en | about 58 |
 

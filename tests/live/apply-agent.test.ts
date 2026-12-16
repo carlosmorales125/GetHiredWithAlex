@@ -129,7 +129,7 @@ it.skipIf(findBrowser() === null)(
       // Contact details are restored only on this computer, never written by the model.
       expect(draft!.text).not.toContain('{{');
       // Alex knows nothing about Acme but its name: anything the draft says about it is marked.
-      for (const claim of companyClaims(draft!.text, 'Acme')) {
+      for (const claim of companyClaims(draft!.text, 'Acme', 'en')) {
         expect(draft!.problems).toContain(claim);
       }
       expect(site.state.submitted).toBe(false);

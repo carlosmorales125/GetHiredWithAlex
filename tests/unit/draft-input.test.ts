@@ -76,7 +76,7 @@ describe('what a draft says about the company', () => {
       'This directly supports your mission to deliver reliable software.',
       'I want to build software at Acme that keeps freight moving.',
     ].join(' ');
-    expect(companyClaims(text, 'Acme')).toEqual([
+    expect(companyClaims(text, 'Acme', 'en')).toEqual([
       "I'm excited to join Acme because my experience aligns with your focus on scalable systems.",
       "I'm particularly drawn to Acme's commitment to innovation in distributed systems.",
       'This directly supports your mission to deliver reliable software.',
@@ -88,9 +88,10 @@ describe('what a draft says about the company', () => {
       companyClaims(
         'I care about freight software, and I want to work at Acme. [Add what draws you to Acme.]',
         'Acme',
+        'en',
       ),
     ).toEqual([]);
-    expect(companyClaims('Your team asked for Python.', null)).toEqual([]);
+    expect(companyClaims('Your team asked for Python.', null, 'en')).toEqual([]);
   });
 });
 
@@ -121,5 +122,85 @@ describe('answers kept for next time', () => {
     ]) {
       expect(mayKeep(label), label).toBe(false);
     }
+  });
+});
+
+describe('company claims in every language', () => {
+  // A claim about what Acme aims for or values, and the person's own reason, in each language.
+  it.each([
+    [
+      'es',
+      'Me atrae su misión de mover mercancías.',
+      'Quiero trabajar en Acme porque me gusta la logística.',
+    ],
+    [
+      'fr',
+      'Je partage vos valeurs de transparence.',
+      'Je veux travailler chez Acme pour apprendre la logistique.',
+    ],
+    ['pt-BR', 'Admiro a cultura da empresa.', 'Quero trabalhar na Acme porque gosto de logística.'],
+    [
+      'pt-PT',
+      'Identifico-me com a vossa missão.',
+      'Quero trabalhar na Acme porque gosto de logística.',
+    ],
+    [
+      'de',
+      'Ihr Engagement für Kunden beeindruckt mich.',
+      'Ich möchte bei Acme arbeiten, weil ich Logistik mag.',
+    ],
+    [
+      'id',
+      'Saya tertarik dengan visi perusahaan Anda.',
+      'Saya ingin bekerja di Acme karena saya suka logistik.',
+    ],
+    [
+      'vi',
+      'Tôi ngưỡng mộ sứ mệnh của quý công ty.',
+      'Tôi muốn làm việc tại Acme vì tôi thích hậu cần.',
+    ],
+    [
+      'ru',
+      'Меня вдохновляет миссия вашей компании.',
+      'Я хочу работать в Acme, потому что люблю логистику.',
+    ],
+    ['zh-Hans', '我非常认同贵公司的使命。', '我想在Acme工作，因为我喜欢物流。'],
+    ['ja', '貴社の理念に共感しました。', '物流が好きなので、Acmeで働きたいです。'],
+    ['hi', 'मुझे आपकी कंपनी का मिशन पसंद है।', 'मैं Acme में काम करना चाहता हूँ क्योंकि मुझे लॉजिस्टिक्स पसंद है।'],
+    ['mr', 'मला आपल्या कंपनीचे ध्येय आवडते.', 'मला Acme मध्ये काम करायचे आहे कारण मला लॉजिस्टिक्स आवडते.'],
+    [
+      'bn',
+      'আপনার প্রতিষ্ঠানের মূল্যবোধ আমাকে অনুপ্রাণিত করে।',
+      'আমি Acme-এ কাজ করতে চাই কারণ আমি লজিস্টিক্স পছন্দ করি।',
+    ],
+    ['te', 'మీ సంస్థ యొక్క లక్ష్యం నాకు నచ్చింది.', 'నాకు లాజిస్టిక్స్ ఇష్టం కాబట్టి Acme లో పని చేయాలనుకుంటున్నాను.'],
+    ['ar', 'تلهمني رؤيتكم للنقل الذكي.', 'أريد العمل في Acme لأنني أحب الخدمات اللوجستية.'],
+    ['arz', 'عاجبني أوي رسالة الشركة.', 'عايز أشتغل في Acme عشان بحب اللوجستيات.'],
+    [
+      'ur',
+      'مجھے آپ کی کمپنی کا مشن پسند ہے۔',
+      'میں Acme میں کام کرنا چاہتا ہوں کیونکہ مجھے لاجسٹکس پسند ہے۔',
+    ],
+  ])(
+    'marks a claim about the company in %s, and leaves the person’s own reason',
+    (code, claim, own) => {
+      expect(companyClaims(`${own} ${claim}`, 'Acme', code)).toEqual([claim]);
+      expect(companyClaims(own, 'Acme', code)).toEqual([]);
+    },
+  );
+
+  it('reads a draft only with the words of its own language, and English', () => {
+    // "passion" is an aim in French, but this English sentence is the person's own.
+    const own = 'At Acme I would bring my passion for logistics.';
+    expect(companyClaims(own, 'Acme', 'en')).toEqual([]);
+    expect(companyClaims('Your mission inspires me.', 'Acme', 'de')).toEqual([
+      'Your mission inspires me.',
+    ]);
+  });
+
+  it('marks a claim that names the company, in a sentence without "your"', () => {
+    expect(companyClaims('Ich schätze die Werte von Acme.', 'Acme', 'de')).toEqual([
+      'Ich schätze die Werte von Acme.',
+    ]);
   });
 });

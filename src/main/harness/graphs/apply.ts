@@ -532,7 +532,7 @@ export function buildApply({ openJob, browser, modelFor, retry, spent, secrets }
               language: setup.language,
             }).map(({ text }) => text),
             // Alex knows nothing about the company but its name.
-            ...companyClaims(answer, setup.company),
+            ...companyClaims(answer, setup.company, setup.language),
           ];
           return {
             drafted: { ...state.drafted, [questionKey(question)]: { text: answer, problems } },

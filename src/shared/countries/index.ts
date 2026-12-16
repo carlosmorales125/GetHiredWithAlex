@@ -1,0 +1,27 @@
+import type { LanguageCode } from '../languages';
+import { countryPackSchema, type CountryCode, type CountryPack } from './schema';
+import { LANGUAGE_COUNTRIES } from './targets';
+import { US_PACK } from './us';
+
+export { countryPackSchema, type CountryCode, type CountryPack } from './schema';
+export { LANGUAGE_COUNTRIES } from './targets';
+
+export const COUNTRY_PACKS: Readonly<Record<CountryCode, CountryPack>> = Object.freeze({
+  US: countryPackSchema.parse(US_PACK),
+});
+
+export function packFor(code: CountryCode): CountryPack | null {
+  return Object.hasOwn(COUNTRY_PACKS, code) ? COUNTRY_PACKS[code]! : null;
+}
+
+/** Which of a language's countries have a pack, and which are still missing. */
+export function coverage(language: LanguageCode): {
+  covered: CountryCode[];
+  missing: CountryCode[];
+} {
+  const all = LANGUAGE_COUNTRIES[language];
+  return {
+    covered: all.filter((c) => packFor(c) !== null),
+    missing: all.filter((c) => packFor(c) === null),
+  };
+}

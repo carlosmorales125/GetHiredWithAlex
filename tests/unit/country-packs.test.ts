@@ -1,0 +1,56 @@
+import { describe, expect, it } from 'vitest';
+import {
+  COUNTRY_PACKS,
+  LANGUAGE_COUNTRIES,
+  countryPackSchema,
+  coverage,
+  packFor,
+} from '../../src/shared/countries';
+import { LANGUAGE_CODES } from '../../src/shared/languages';
+
+describe('country packs', () => {
+  it('parses every pack', () => {
+    for (const pack of Object.values(COUNTRY_PACKS)) {
+      expect(countryPackSchema.safeParse(pack).success).toBe(true);
+    }
+  });
+  it('only the US has US equal-opportunity handling', () => {
+    expect(packFor('US')!.usEqualOpportunity).toBe(true);
+    for (const [code, pack] of Object.entries(COUNTRY_PACKS)) {
+      if (code !== 'US') expect(pack.usEqualOpportunity).toBe(false);
+    }
+    expect(packFor('ZZ')).toBeNull();
+  });
+  it('keys every pack by its code', () => {
+    for (const [key, pack] of Object.entries(COUNTRY_PACKS)) expect(key).toBe(pack.code);
+  });
+  it('uses known languages', () => {
+    for (const pack of Object.values(COUNTRY_PACKS)) {
+      for (const l of pack.formLanguages) expect(LANGUAGE_CODES).toContain(l);
+    }
+  });
+  it('lists the countries per language', () => {
+    expect(LANGUAGE_COUNTRIES.hi).toEqual(['IN']);
+    expect(LANGUAGE_COUNTRIES.mr).toEqual(['IN']);
+    expect(LANGUAGE_COUNTRIES.te).toEqual(['IN']);
+    expect(LANGUAGE_COUNTRIES.bn).toEqual(['BD', 'IN']);
+    expect(LANGUAGE_COUNTRIES.ur).toEqual(['IN', 'PK']);
+    expect(LANGUAGE_COUNTRIES.ja).toEqual(['JP']);
+    expect(LANGUAGE_COUNTRIES.es).toHaveLength(20);
+    expect(LANGUAGE_COUNTRIES.ar).toHaveLength(23);
+    expect(LANGUAGE_COUNTRIES['pt-PT']).toHaveLength(8);
+    expect(LANGUAGE_COUNTRIES['pt-PT']).toContain('GQ');
+    expect(LANGUAGE_COUNTRIES.fr).toEqual(expect.arrayContaining(['TD', 'GQ']));
+    expect(LANGUAGE_COUNTRIES.arz).toEqual(['EG']);
+    expect(LANGUAGE_COUNTRIES['zh-Hans']).toEqual(['CN', 'SG']);
+    for (const code of LANGUAGE_CODES) {
+      const list = LANGUAGE_COUNTRIES[code];
+      expect(new Set(list).size).toBe(list.length);
+      for (const c of list) expect(c).toMatch(/^[A-Z]{2}$/);
+    }
+  });
+  it('reports coverage', () => {
+    expect(coverage('ja')).toEqual({ covered: [], missing: ['JP'] });
+    expect(coverage('en').covered).toContain('US');
+  });
+});

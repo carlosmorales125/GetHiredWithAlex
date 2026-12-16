@@ -5,7 +5,7 @@ import { expect, test } from './app';
 import { settle, showTheme, violationsOn } from './layout';
 import { SCREENS, withSampleData } from './sample';
 
-const STEPS = ['welcome', 'ai', 'resumes', 'letters', 'details', 'ready'] as const;
+const STEPS = ['welcome', 'ai', 'resumes', 'letters', 'details', 'email', 'ready'] as const;
 
 const named = (violations: Awaited<ReturnType<typeof violationsOn>>) =>
   violations.map(

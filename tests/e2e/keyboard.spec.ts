@@ -54,7 +54,14 @@ test('the whole way from the first setup to the review before sending, by keyboa
   );
   const button = (name: string) => page.getByRole('button', { name, exact: true });
 
-  // First setup.
+  // The User Agreement, then the first setup.
+  await tabTo(
+    page,
+    page.getByRole('checkbox', { name: 'I have read and accept the User Agreement' }),
+  );
+  await page.keyboard.press('Space');
+  await press(page, button('Continue'));
+  await expect(page.getByRole('heading', { level: 1, name: 'Set up Alex' })).toBeFocused();
   await press(page, button('Continue'));
   await expect(page.getByRole('heading', { name: 'Choose your AI' })).toBeFocused();
   await press(page, button('Use Ollama'));
@@ -73,6 +80,8 @@ test('the whole way from the first setup to the review before sending, by keyboa
   await press(page, button('Continue'));
   await expect(page.getByRole('heading', { name: 'Add your details (optional)' })).toBeFocused();
   await press(page, button('Continue'));
+  await expect(page.getByRole('heading', { name: 'Stay in touch (optional)' })).toBeFocused();
+  await press(page, button('Skip'));
   await expect(page.getByRole('heading', { name: 'Alex is ready' })).toBeFocused();
   await press(page, button('Finish'));
 

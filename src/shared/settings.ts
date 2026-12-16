@@ -14,13 +14,14 @@ export const CONTEXT_SIZES = {
   apply: [32_768, 65_536, 131_072],
 } as const;
 
-/** Later milestones add steps, such as the agreement (M11). */
+/** The User Agreement comes before these, and before the app itself (`legal_accepted`). */
 export const ONBOARDING_STEPS = [
   'welcome',
   'ai',
   'resumes',
   'letters',
   'details',
+  'email',
   'ready',
 ] as const;
 export type OnboardingStep = (typeof ONBOARDING_STEPS)[number];
@@ -90,6 +91,19 @@ export const settingsSchema = z.strictObject({
   update_check: z.boolean(),
   /** The step of the first setup the user is at. */
   onboarding: z.enum([...ONBOARDING_STEPS, 'done']),
+  /** Which version of the User Agreement the user accepted, and when. Set by `legal:accept` only. */
+  legal_accepted: z.strictObject({ version: z.string(), at: z.number().int() }).nullable(),
+  /** The version of the Privacy Policy the user was shown. A newer one shows a notice once. */
+  privacy_seen: z.string().nullable(),
+  /** The one-time "Buy Me a Coffee" note after the third application sent. */
+  support_prompt: z.strictObject({
+    dismissed: z.boolean(),
+    last_shown: z.number().int().nullable(),
+  }),
+  /** Whether this computer shared an email address with Quanhex, or skipped it. Set by `email:*`. */
+  email_optin: z
+    .strictObject({ status: z.enum(['shared', 'skipped']), at: z.number().int() })
+    .nullable(),
 });
 
 export type Settings = z.infer<typeof settingsSchema>;
@@ -101,7 +115,9 @@ export const settingsPatchSchema = settingsSchema.partial();
  * What the interface may change directly. The local server has its own channel, which checks the
  * address and drops the key that belongs to the old one.
  */
-export const interfacePatchSchema = settingsSchema.omit({ local_server: true }).partial();
+export const interfacePatchSchema = settingsSchema
+  .omit({ local_server: true, legal_accepted: true, privacy_seen: true, email_optin: true })
+  .partial();
 
 /** Raised when the notice about AI providers says something new, so everyone reads it again. */
 export const PROVIDER_NOTICE_VERSION = 1;
@@ -139,6 +155,10 @@ export const DEFAULT_SETTINGS: Settings = {
   tray: false,
   update_check: true,
   onboarding: 'welcome',
+  legal_accepted: null,
+  privacy_seen: null,
+  support_prompt: { dismissed: false, last_shown: null },
+  email_optin: null,
 };
 
 export function stepFontScale(current: number, direction: 1 | -1): number {

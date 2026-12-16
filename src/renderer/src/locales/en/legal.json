@@ -1,0 +1,34 @@
+{
+  "terms": "User Agreement",
+  "privacy": "Privacy Policy",
+  "licenses": "Open-source licenses",
+  "binding": "These texts are in English, the version that counts.",
+  "version": "Version of {date}",
+  "back": "Back",
+  "gate": {
+    "title": "Welcome to Alex",
+    "lead": "Before you start, please read the User Agreement and the Privacy Policy. They say what Alex does with your information, and what you agree to.",
+    "changedTitle": "The User Agreement has changed",
+    "changedLead": "Please read the new version and accept it to go on using Alex. What changed:",
+    "readTerms": "Read the User Agreement",
+    "readPrivacy": "Read the Privacy Policy",
+    "accept": "I have read and accept the User Agreement",
+    "continue": "Continue",
+    "mustAccept": "To go on, tick the box to accept the User Agreement.",
+    "failed": "Alex couldn't save your answer. Try again."
+  },
+  "privacyNotice": {
+    "title": "The Privacy Policy has changed",
+    "text": "Read what changed in how Alex handles your information.",
+    "read": "Read the Privacy Policy",
+    "close": "Close"
+  },
+  "licensesPage": {
+    "lead": "Alex is built with these open-source programs and fonts. Each is shared under its own license, shown here as written by its authors.",
+    "own": "Alex itself is free software under the GNU Affero General Public License, version 3.",
+    "count": "{count, plural, one {# package} other {# packages}}",
+    "loading": "Loading the licenses…",
+    "failed": "Alex couldn't load the list of licenses.",
+    "text": "License text of {name}"
+  }
+}

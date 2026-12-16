@@ -30,6 +30,11 @@
     "title": "Add your details (optional)",
     "lead": "Job applications ask for the same facts again and again. Alex keeps them on this computer, under Your details, and fills them in for you. Here is what Alex found in your resume."
   },
+  "email": {
+    "title": "Stay in touch (optional)",
+    "lead": "Quanhex, the company that makes Alex, would like to know who uses it. Sharing your email is optional, and Alex works the same either way.",
+    "skipHint": "Choose Skip to share nothing."
+  },
   "ready": {
     "title": "Alex is ready",
     "titleMissing": "Almost ready",

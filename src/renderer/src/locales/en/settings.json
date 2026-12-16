@@ -300,5 +300,28 @@
     "deleteDocuments": "Also delete the documents in {folder}",
     "deleteConfirm": "Delete everything",
     "keep": "Keep my data"
+  },
+  "email": {
+    "title": "Email",
+    "field": "Your email address",
+    "consent": "Share your email with Quanhex LLC so we know who's using Alex. We may occasionally email you about important updates; you can opt out anytime.",
+    "share": "Share",
+    "skip": "Skip",
+    "mustConsent": "To share your email, tick the box above.",
+    "shared": "Shared. Thank you!",
+    "sharedOn": "This computer shared an email address with Quanhex on {date}.",
+    "skipped": "You chose not to share your email.",
+    "none": "This computer hasn't shared an email address.",
+    "remove": "Remove my email",
+    "removeTitle": "Remove your email?",
+    "removeText": "Quanhex deletes the email address this computer shared.",
+    "removeConfirm": "Remove",
+    "keep": "Keep it",
+    "removed": "Removed.",
+    "invalid": "That doesn't look like an email address.",
+    "offline": "Alex couldn't reach Quanhex. Check your internet connection and try again.",
+    "rateLimited": "Too many tries. Wait a few minutes and try again.",
+    "failed": "Something went wrong. Try again later.",
+    "privacy": "Read how Quanhex handles it in the Privacy Policy, under About Alex."
   }
 }

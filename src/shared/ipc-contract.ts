@@ -1,3 +1,5 @@
+import { emailShareResultSchema } from './email';
+import { SUPPORT_CHOICES } from './support';
 import {
   answerIdSchema,
   answerInputSchema,
@@ -60,6 +62,8 @@ const applicationFileSchema = z.strictObject({
   kind: z.enum(['resume', 'letter']),
   format: z.enum(['pdf', 'docx']),
 });
+const supportChoiceSchema = z.enum(SUPPORT_CHOICES);
+
 export const appearanceSchema = z.object({
   settings: settingsSchema,
   language: z.enum([...LANGUAGE_CODES, PSEUDO_RTL]),
@@ -114,6 +118,26 @@ export const ipcContract = {
   'data:delete': { input: z.strictObject({ documents: z.boolean() }), output: z.void() },
   /** Moves the data Alex can't read aside when it next starts, and restarts it. */
   'data:startOver': { input: z.void(), output: z.void() },
+  /** The versions of the User Agreement and Privacy Policy this build ships. */
+  'legal:status': {
+    input: z.void(),
+    output: z.object({ terms: z.string(), privacy: z.string(), termsSummary: z.string() }),
+  },
+  /** Records that the user accepted this version of the User Agreement. */
+  'legal:accept': { input: z.strictObject({ version: z.string().max(40) }), output: z.void() },
+  'legal:seenPrivacy': { input: z.void(), output: z.void() },
+  /** A link inside a legal document; any other is refused. */
+  'legal:openLink': { input: z.strictObject({ url: z.string().max(500) }), output: z.void() },
+  /** Which tip links exist ("Buy Me a Coffee"). */
+  'support:info': { input: z.void(), output: z.object({ choices: z.array(supportChoiceSchema) }) },
+  'support:open': { input: z.strictObject({ choice: supportChoiceSchema }), output: z.void() },
+  /** Shares an email address with Quanhex. Only after the user ticks the consent box. */
+  'email:share': {
+    input: z.strictObject({ email: z.string().max(320), consent: z.literal(true) }),
+    output: emailShareResultSchema,
+  },
+  'email:skip': { input: z.void(), output: z.void() },
+  'email:remove': { input: z.void(), output: z.enum(['removed', 'offline', 'failed']) },
   /** Goes to the harness worker and back. */
   'app:ping': { input: z.void(), output: z.object({ roundTripMs: z.number() }) },
   'app:openLink': { input: externalLinkSchema, output: z.void() },

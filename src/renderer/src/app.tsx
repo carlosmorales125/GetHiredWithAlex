@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ApplicationNews } from '@/components/applications/news';
 import { JobNews } from '@/components/jobs/news';
@@ -6,6 +6,9 @@ import { ResumeNews } from '@/components/resumes/news';
 import { OfflineNote } from '@/components/offline-note';
 import { RestartNotice } from '@/components/restart-notice';
 import { ScreenBoundary } from '@/components/screen-boundary';
+import { PrivacyNotice } from '@/components/legal/privacy-notice';
+import { TermsGate } from '@/components/legal/terms-gate';
+import { SupportBanner, SupportLink } from '@/components/support/support';
 import {
   useApplicationUpdates,
   useJobUpdates,
@@ -19,6 +22,7 @@ import {
   useUpdateUpdates,
   useRunUpdates,
   useWorkerStatusUpdates,
+  useLegalStatus,
 } from '@/lib/queries';
 import { useAppearance } from '@/lib/appearance';
 import { NavigateContext, type Place, type ScreenName } from '@/lib/navigation';
@@ -66,8 +70,23 @@ export function App() {
   // A click on a notification.
   useEffect(() => window.api.queue.onOpen(({ screen }) => navigate({ screen })), [navigate]);
 
-  const { onboarding } = useAppearance().settings;
-  const inSetup = onboarding !== 'done';
+  const {
+    onboarding,
+    legal_accepted: accepted,
+    privacy_seen: privacySeen,
+  } = useAppearance().settings;
+  const legal = useLegalStatus().data;
+  // Nothing of Alex until the current User Agreement is accepted.
+  const needsTerms = !legal || accepted?.version !== legal.terms;
+  const inSetup = needsTerms || onboarding !== 'done';
+  // After the User Agreement, focus goes to the screen that took its place, as after navigating.
+  const wasGate = useRef(needsTerms);
+  useEffect(() => {
+    if (wasGate.current && !needsTerms) {
+      document.querySelector<HTMLElement>('main h1')?.focus();
+    }
+    wasGate.current = needsTerms;
+  }, [needsTerms]);
 
   const Current = SCREENS[place.screen];
   const links: [ScreenName, string][] = [
@@ -121,6 +140,12 @@ export function App() {
         </header>
         <main id="content" tabIndex={-1} className="flex flex-col gap-4 pb-10 outline-none">
           <OfflineNote />
+          {!inSetup && legal && privacySeen !== legal.privacy && (
+            <NavigateContext value={navigate}>
+              <PrivacyNotice />
+            </NavigateContext>
+          )}
+          {!inSetup && <SupportBanner />}
           <UpdateBanner />
           <ResumeNews />
           <JobNews />
@@ -128,10 +153,18 @@ export function App() {
           <RestartNotice />
           {/* A new place starts with a fresh boundary, so a broken screen doesn't follow the user. */}
           <ScreenBoundary
-            key={`${inSetup ? 'setup' : place.screen} ${place.resume ?? place.job ?? place.application ?? place.page ?? ''}`}
+            key={`${needsTerms ? 'terms' : inSetup ? 'setup' : place.screen} ${place.resume ?? place.job ?? place.application ?? place.page ?? ''}`}
             onHome={() => navigate({ screen: 'home' })}
           >
-            {inSetup ? (
+            {needsTerms ? (
+              legal && (
+                <TermsGate
+                  version={legal.terms}
+                  summary={legal.termsSummary}
+                  again={accepted !== null}
+                />
+              )
+            ) : onboarding !== 'done' ? (
               <Onboarding step={onboarding} onDone={() => navigate({ screen: 'resumes' })} />
             ) : (
               <NavigateContext value={navigate}>
@@ -146,6 +179,11 @@ export function App() {
             )}
           </ScreenBoundary>
         </main>
+        {!inSetup && (
+          <footer className="border-t border-border py-4">
+            <SupportLink />
+          </footer>
+        )}
       </div>
     </>
   );

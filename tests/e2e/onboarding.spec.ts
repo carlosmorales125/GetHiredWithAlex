@@ -1,7 +1,7 @@
 import { join } from 'node:path';
 import { readFileSync } from 'node:fs';
 import { startModelServer, type ModelServer } from '../fixtures/local-server';
-import { expect, resize, root, test } from './app';
+import { acceptTerms, expect, resize, root, test } from './app';
 import { layoutProblems, showTheme, violationsOn } from './layout';
 
 const fixture = (name: string) => join(root, 'tests/fixtures/resumes', name);
@@ -20,9 +20,10 @@ const firstRun = () => ({ ALEX_SKIP_ONBOARDING: '0', ALEX_OLLAMA_URL: server.url
 test('leads a new user from the first start to a finished resume', async ({ launch }) => {
   const first = await launch(firstRun());
   const { page } = first;
+  await acceptTerms(page);
   await expect(page).toHaveTitle('Set up Alex – Alex');
   await expect(page.getByRole('heading', { name: 'Welcome' })).toBeVisible();
-  await expect(page.getByText('Step 1 of 6')).toBeVisible();
+  await expect(page.getByText('Step 1 of 7')).toBeVisible();
   await expect(page.getByRole('navigation')).toHaveCount(0);
   await page.getByRole('button', { name: 'Continue' }).click();
 
@@ -77,6 +78,8 @@ test('leads a new user from the first start to a finished resume', async ({ laun
   ).toBe(false);
 
   await next.getByRole('button', { name: 'Continue' }).click();
+  await expect(next.getByRole('heading', { name: 'Stay in touch (optional)' })).toBeFocused();
+  await next.getByRole('button', { name: 'Continue' }).click();
   await expect(next.getByRole('heading', { name: 'Alex is ready' })).toBeFocused();
   await next.getByRole('button', { name: 'Finish' }).click();
   await expect(next.getByRole('heading', { level: 1, name: 'Resumes' })).toBeFocused();
@@ -89,6 +92,7 @@ test('leads a new user from the first start to a finished resume', async ({ laun
 
 test('can be skipped, and can go back', async ({ launch }) => {
   const { page } = await launch(firstRun());
+  await acceptTerms(page);
   await page.getByRole('button', { name: 'Continue' }).click();
   await page.getByRole('button', { name: 'Back' }).click();
   await expect(page.getByRole('heading', { name: 'Welcome' })).toBeFocused();
@@ -98,6 +102,7 @@ test('can be skipped, and can go back', async ({ launch }) => {
 
 test('says what is missing when nothing was set up', async ({ launch }) => {
   const { page } = await launch({ ...firstRun(), ALEX_OLLAMA_URL: 'http://127.0.0.1:9' });
+  await acceptTerms(page);
   await page.getByRole('button', { name: 'Continue' }).click();
   await expect(page.getByText(/doesn't seem to be running/)).toBeVisible();
   await page.getByRole('button', { name: 'Continue' }).click();
@@ -107,6 +112,7 @@ test('says what is missing when nothing was set up', async ({ launch }) => {
   await page.getByRole('button', { name: 'Continue' }).click();
   await page.getByRole('button', { name: 'Continue' }).click();
   await expect(page.getByText(/Add a resume first/)).toBeVisible();
+  await page.getByRole('button', { name: 'Continue' }).click();
   await page.getByRole('button', { name: 'Continue' }).click();
   await expect(page.getByRole('heading', { name: 'Almost ready' })).toBeVisible();
   await expect(page.getByText(/no AI model yet/)).toBeVisible();
@@ -120,7 +126,23 @@ for (const direction of ['ltr', 'rtl'] as const) {
       ...(direction === 'rtl' ? { ALEX_PSEUDO_RTL: '1' } : {}),
     });
     await resize(app, 960, 640);
-    for (const step of ['welcome', 'ai', 'resumes', 'letters', 'details', 'ready'] as const) {
+    // The User Agreement first, in whatever language the page is.
+    for (const theme of ['light', 'dark'] as const) {
+      await showTheme(page, theme);
+      expect(await violationsOn(page)).toEqual([]);
+      await page.screenshot({ path: info.outputPath(`terms-${theme}.png`), fullPage: true });
+    }
+    await page.getByRole('checkbox').check();
+    await page.locator('main button').last().click();
+    for (const step of [
+      'welcome',
+      'ai',
+      'resumes',
+      'letters',
+      'details',
+      'email',
+      'ready',
+    ] as const) {
       await page.evaluate((onboarding) => window.api.settings.set({ onboarding }), step);
       await expect(page.locator(`[data-step=${step}]`)).toBeVisible();
       for (const theme of ['light', 'dark'] as const) {

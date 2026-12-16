@@ -176,6 +176,15 @@ export const SCREENS: [string, (page: Page) => Promise<void>][] = [
   ]),
   ['settings', (page) => nav(page, 5).click()],
   ['about', (page) => nav(page, 6).click()],
+  ...['terms', 'privacy', 'licenses'].map(
+    (name, index): [string, (page: Page) => Promise<void>] => [
+      `about ${name}`,
+      async (page) => {
+        await nav(page, 6).click();
+        await page.locator('[data-legal-links] button').nth(index).click();
+      },
+    ],
+  ),
 ];
 
 // The mock job site's posting, and what the stand-in model answers for it.

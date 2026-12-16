@@ -19,6 +19,8 @@ const readPackage = (root: string): { alexMacSigned?: unknown } => {
 
 /** Test switches do nothing in a packaged app. */
 const testSwitch = (name: string) => !app.isPackaged && process.env[name] === '1';
+/** A value only test builds read. */
+const testValue = (name: string) => (app.isPackaged ? undefined : process.env[name] || undefined);
 
 export function readEnvironment() {
   Object.assign(process.env, TRACING_OFF);
@@ -33,8 +35,17 @@ export function readEnvironment() {
     /** Set while `pnpm dev` runs. */
     devServerUrl: app.isPackaged ? undefined : process.env.ELECTRON_RENDERER_URL,
     forcedLanguage,
-    /** Most tests are about what comes after the first setup. */
+    /** Most tests are about what comes after the first setup (and the User Agreement). */
     skipOnboarding: testSwitch('ALEX_SKIP_ONBOARDING'),
+    /** Test builds stand in a newer User Agreement or Privacy Policy, to see Alex ask again. */
+    legalVersions: {
+      terms: testValue('ALEX_TEST_TERMS_VERSION'),
+      privacy: testValue('ALEX_TEST_PRIVACY_VERSION'),
+    },
+    /** Test builds send the email sign-up to a server on this computer. */
+    emailApi: testValue('ALEX_TEST_EMAIL_API'),
+    /** Test builds stand in a tip link, since the real ones may not exist yet. */
+    supportUrl: testValue('ALEX_TEST_SUPPORT_URL'),
     /** Set by electron-builder.config.mjs when the macOS build has a Developer ID signature. */
     macSigned: readPackage(root).alexMacSigned === true,
     /**

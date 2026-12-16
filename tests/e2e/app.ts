@@ -146,3 +146,11 @@ export const resize = (app: ElectronApplication, width: number, height: number) 
   );
 
 export { expect };
+
+/** The first start asks to accept the User Agreement before anything else. */
+export async function acceptTerms(page: Page): Promise<void> {
+  await expect(page.getByRole('heading', { level: 1, name: 'Welcome to Alex' })).toBeVisible();
+  await page.getByRole('checkbox', { name: 'I have read and accept the User Agreement' }).check();
+  await page.getByRole('button', { name: 'Continue' }).click();
+  await expect(page.getByRole('heading', { name: 'Welcome', exact: true })).toBeVisible();
+}

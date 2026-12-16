@@ -192,6 +192,9 @@ importers:
       mammoth:
         specifier: ^1.13.1
         version: 1.13.1
+      marked:
+        specifier: ^17.0.6
+        version: 17.0.6
       prettier:
         specifier: ^3.10.3
         version: 3.10.3
@@ -3802,6 +3805,11 @@ packages:
   mammoth@1.13.1:
     resolution: {integrity: sha512-DfEUYgI3VP4nJtY8zcW+0+u1yHC2lthlfLYVPDQHQhISwGIqHZiBqIvdMBNOslADb0PHipJG7IvhFe6snZlAuw==}
     engines: {node: '>=12.0.0'}
+    hasBin: true
+
+  marked@17.0.6:
+    resolution: {integrity: sha512-gB0gkNafnonOw0obSTEGZTT86IuhILt2Wfx0mWH/1Au83kybTayroZ/V6nS25mN7u8ASy+5fMhgB3XPNrOZdmA==}
+    engines: {node: '>= 20'}
     hasBin: true
 
   matcher@3.0.0:
@@ -8480,6 +8488,8 @@ snapshots:
       lop: 0.4.2
       underscore: 1.13.8
       xmlbuilder: 10.1.1
+
+  marked@17.0.6: {}
 
   matcher@3.0.0:
     dependencies:

@@ -1,0 +1,34 @@
+{
+  "terms": "Nutzungsbedingungen",
+  "privacy": "Datenschutzerklärung",
+  "licenses": "Open-Source-Lizenzen",
+  "binding": "Diese Texte sind auf Englisch; die englische Fassung ist maßgeblich.",
+  "version": "Fassung vom {date}",
+  "back": "Zurück",
+  "gate": {
+    "title": "Willkommen bei Alex",
+    "lead": "Bevor Sie beginnen, lesen Sie bitte die Nutzungsbedingungen und die Datenschutzerklärung. Darin steht, was Alex mit Ihren Daten macht und womit Sie sich einverstanden erklären.",
+    "changedTitle": "Die Nutzungsbedingungen haben sich geändert",
+    "changedLead": "Bitte lesen Sie die neue Fassung und akzeptieren Sie sie, um Alex weiter zu nutzen. Was sich geändert hat:",
+    "readTerms": "Nutzungsbedingungen lesen",
+    "readPrivacy": "Datenschutzerklärung lesen",
+    "accept": "Ich habe die Nutzungsbedingungen gelesen und akzeptiere sie",
+    "continue": "Weiter",
+    "mustAccept": "Um fortzufahren, setzen Sie das Häkchen und akzeptieren Sie damit die Nutzungsbedingungen.",
+    "failed": "Alex konnte Ihre Antwort nicht speichern. Versuchen Sie es erneut."
+  },
+  "privacyNotice": {
+    "title": "Die Datenschutzerklärung hat sich geändert",
+    "text": "Lesen Sie, was sich daran geändert hat, wie Alex mit Ihren Daten umgeht.",
+    "read": "Datenschutzerklärung lesen",
+    "close": "Schließen"
+  },
+  "licensesPage": {
+    "lead": "Alex baut auf diesen Open-Source-Programmen und Schriften auf. Jedes steht unter seiner eigenen Lizenz, die hier so angezeigt wird, wie die Urheber sie verfasst haben.",
+    "own": "Alex selbst ist freie Software unter der GNU Affero General Public License, Version 3.",
+    "count": "{count, plural, one {# Paket} other {# Pakete}}",
+    "loading": "Lizenzen werden geladen …",
+    "failed": "Alex konnte die Liste der Lizenzen nicht laden.",
+    "text": "Lizenztext von {name}"
+  }
+}

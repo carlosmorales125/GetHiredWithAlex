@@ -30,6 +30,11 @@
     "title": "Ajoutez vos informations (facultatif)",
     "lead": "Les candidatures demandent sans cesse les mêmes informations. Alex les garde sur cet ordinateur, dans Vos informations, et les remplit pour vous. Voici ce qu’Alex a trouvé dans votre CV."
   },
+  "email": {
+    "title": "Restons en contact (facultatif)",
+    "lead": "Quanhex, l’entreprise qui crée Alex, aimerait savoir qui utilise Alex. Partager votre adresse e-mail est facultatif, et Alex fonctionne de la même façon dans les deux cas.",
+    "skipHint": "Choisissez « Passer » pour ne rien partager."
+  },
   "ready": {
     "title": "Alex : tout est prêt",
     "titleMissing": "C’est presque prêt",

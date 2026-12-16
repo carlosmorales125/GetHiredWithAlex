@@ -47,5 +47,13 @@
     "title": "Vous êtes hors ligne",
     "text": "Alex ne peut pas joindre OpenRouter ni les sites d'emploi tant que vous n'êtes pas reconnecté. Les modèles sur votre ordinateur fonctionnent toujours, et Alex reprendra le travail sur vos offres d'emploi dès votre retour en ligne.",
     "back": "Vous êtes de nouveau en ligne."
+  },
+  "support": {
+    "link": "Soutenir le développeur",
+    "bannerTitle": "Merci d’utiliser Alex",
+    "bannerText": "Vous avez envoyé {count, plural, one {# candidature} other {# candidatures}} avec Alex. Alex ne coûte rien ; si l’app vous a été utile, vous pouvez offrir un café au développeur.",
+    "button": "Offrez-moi un café",
+    "later": "Pas maintenant",
+    "never": "Ne plus afficher"
   }
 }

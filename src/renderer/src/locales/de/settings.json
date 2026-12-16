@@ -300,5 +300,28 @@
     "deleteDocuments": "Auch die Dokumente in {folder} löschen",
     "deleteConfirm": "Alles löschen",
     "keep": "Daten behalten"
+  },
+  "email": {
+    "title": "E-Mail",
+    "field": "Ihre E-Mail-Adresse",
+    "consent": "Ihre E-Mail-Adresse an Quanhex LLC weitergeben, damit wir wissen, wer Alex nutzt. Wir senden Ihnen möglicherweise gelegentlich E-Mails zu wichtigen Updates; Sie können sich jederzeit abmelden.",
+    "share": "Teilen",
+    "skip": "Überspringen",
+    "mustConsent": "Um Ihre E-Mail-Adresse zu teilen, setzen Sie oben das Häkchen.",
+    "shared": "Geteilt. Vielen Dank!",
+    "sharedOn": "Dieser Computer hat am {date} eine E-Mail-Adresse mit Quanhex geteilt.",
+    "skipped": "Sie haben sich entschieden, Ihre E-Mail-Adresse nicht zu teilen.",
+    "none": "Dieser Computer hat keine E-Mail-Adresse geteilt.",
+    "remove": "Meine E-Mail-Adresse entfernen",
+    "removeTitle": "Ihre E-Mail-Adresse entfernen?",
+    "removeText": "Quanhex löscht die E-Mail-Adresse, die dieser Computer geteilt hat.",
+    "removeConfirm": "Entfernen",
+    "keep": "Behalten",
+    "removed": "Entfernt.",
+    "invalid": "Das sieht nicht nach einer E-Mail-Adresse aus.",
+    "offline": "Alex konnte Quanhex nicht erreichen. Prüfen Sie Ihre Internetverbindung und versuchen Sie es erneut.",
+    "rateLimited": "Zu viele Versuche. Warten Sie ein paar Minuten und versuchen Sie es erneut.",
+    "failed": "Etwas ist schiefgelaufen. Versuchen Sie es später erneut.",
+    "privacy": "Wie Quanhex damit umgeht, lesen Sie in der Datenschutzerklärung unter „Über Alex“."
   }
 }

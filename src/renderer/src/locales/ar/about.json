@@ -5,5 +5,13 @@
   "publisher": "تنشره شركة Quanhex LLC، روزويل، جورجيا، الولايات المتحدة الأمريكية.",
   "publisherLink": "زيارة موقع Quanhex",
   "fontsTitle": "الخطوط",
-  "fonts": "يستخدم Alex خط Atkinson Hyperlegible Next، الذي صمّمه معهد برايل (Braille Institute) ليكون سهل القراءة، وخطوط Noto. وكلاهما متاح بموجب ترخيص SIL Open Font License."
+  "fonts": "يستخدم Alex خط Atkinson Hyperlegible Next، الذي صمّمه معهد برايل (Braille Institute) ليكون سهل القراءة، وخطوط Noto. وكلاهما متاح بموجب ترخيص SIL Open Font License.",
+  "legalTitle": "المعلومات القانونية",
+  "license": "Alex برنامج حر، متاح بموجب رخصة GNU Affero General Public License، الإصدار 3.",
+  "supportTitle": "ادعم Alex",
+  "support": "Alex مجاني. إذا ساعدك في البحث عن عمل، يمكنك أن تدعو المطوّر إلى فنجان قهوة.",
+  "supportButton": "ادعُني إلى فنجان قهوة",
+  "supportAmount": "ادعُني إلى فنجان قهوة ({amount})",
+  "supportCustom": "اختيار المبلغ بنفسك",
+  "supportNote": "تُفتح صفحة الدفع من Stripe في متصفحك. الإكرامية اختيارية ولا تفتح أي ميزة: تبقى كل الميزات مجانية."
 }

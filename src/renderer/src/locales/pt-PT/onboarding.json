@@ -30,6 +30,11 @@
     "title": "Adicione os seus dados (opcional)",
     "lead": "As candidaturas a empregos pedem os mesmos dados vezes sem conta. Alex guarda-os neste computador, em Os seus dados, e preenche-os por si. Eis o que Alex encontrou no seu currículo."
   },
+  "email": {
+    "title": "Manter o contacto (opcional)",
+    "lead": "A Quanhex, a empresa que faz Alex, gostaria de saber quem utiliza Alex. Partilhar o seu email é opcional, e Alex funciona da mesma forma em qualquer caso.",
+    "skipHint": "Escolha Saltar para não partilhar nada."
+  },
   "ready": {
     "title": "Tudo pronto para usar Alex",
     "titleMissing": "Quase tudo pronto",

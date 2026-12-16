@@ -5,5 +5,13 @@
   "publisher": "由Quanhex LLC发布，美国佐治亚州罗斯威尔。",
   "publisherLink": "访问Quanhex网站",
   "fontsTitle": "字体",
-  "fonts": "Alex使用Atkinson Hyperlegible Next字体（由Braille Institute设计，易于阅读）和Noto字体。两者均以SIL Open Font License许可共享。"
+  "fonts": "Alex使用Atkinson Hyperlegible Next字体（由Braille Institute设计，易于阅读）和Noto字体。两者均以SIL Open Font License许可共享。",
+  "legalTitle": "法律信息",
+  "license": "Alex是自由软件，以GNU Affero General Public License第3版许可共享。",
+  "supportTitle": "支持Alex",
+  "support": "Alex是免费的。如果它对你的求职有帮助，你可以请开发者喝杯咖啡。",
+  "supportButton": "请我喝杯咖啡",
+  "supportAmount": "请我喝杯咖啡（{amount}）",
+  "supportCustom": "自选金额",
+  "supportNote": "会在浏览器中打开Stripe的付款页面。打赏完全自愿，不会解锁任何内容：所有功能都保持免费。"
 }

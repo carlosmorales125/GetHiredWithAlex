@@ -1,0 +1,34 @@
+{
+  "terms": "Termos de utilização",
+  "privacy": "Política de privacidade",
+  "licenses": "Licenças de código aberto",
+  "binding": "Estes textos estão em inglês, a versão que prevalece.",
+  "version": "Versão de {date}",
+  "back": "Voltar",
+  "gate": {
+    "title": "Boas-vindas a Alex",
+    "lead": "Antes de começar, leia os Termos de utilização e a Política de privacidade. Explicam o que Alex faz com as suas informações e aquilo que aceita.",
+    "changedTitle": "Os Termos de utilização mudaram",
+    "changedLead": "Leia a nova versão e aceite-a para continuar a usar Alex. O que mudou:",
+    "readTerms": "Ler os Termos de utilização",
+    "readPrivacy": "Ler a Política de privacidade",
+    "accept": "Li e aceito os Termos de utilização",
+    "continue": "Continuar",
+    "mustAccept": "Para continuar, assinale a caixa para aceitar os Termos de utilização.",
+    "failed": "Alex não conseguiu guardar a sua resposta. Tente novamente."
+  },
+  "privacyNotice": {
+    "title": "A Política de privacidade mudou",
+    "text": "Leia o que mudou na forma como Alex trata as suas informações.",
+    "read": "Ler a Política de privacidade",
+    "close": "Fechar"
+  },
+  "licensesPage": {
+    "lead": "Alex utiliza estes programas e tipos de letra de código aberto. Cada um é partilhado ao abrigo da sua própria licença, apresentada aqui tal como os autores a escreveram.",
+    "own": "Alex em si é software livre ao abrigo da GNU Affero General Public License, versão 3.",
+    "count": "{count, plural, one {# pacote} other {# pacotes}}",
+    "loading": "A carregar as licenças…",
+    "failed": "Alex não conseguiu carregar a lista de licenças.",
+    "text": "Texto da licença de {name}"
+  }
+}

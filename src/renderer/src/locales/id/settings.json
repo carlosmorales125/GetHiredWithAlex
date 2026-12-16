@@ -300,5 +300,28 @@
     "deleteDocuments": "Hapus juga dokumen di {folder}",
     "deleteConfirm": "Hapus semuanya",
     "keep": "Simpan data saya"
+  },
+  "email": {
+    "title": "Email",
+    "field": "Alamat email Anda",
+    "consent": "Bagikan email Anda kepada Quanhex LLC agar kami tahu siapa yang menggunakan Alex. Sesekali kami mungkin mengirimi Anda email tentang pembaruan penting; Anda dapat berhenti kapan saja.",
+    "share": "Bagikan",
+    "skip": "Lewati",
+    "mustConsent": "Untuk membagikan email Anda, centang kotak di atas.",
+    "shared": "Sudah dibagikan. Terima kasih!",
+    "sharedOn": "Komputer ini membagikan alamat email kepada Quanhex pada {date}.",
+    "skipped": "Anda memilih untuk tidak membagikan email Anda.",
+    "none": "Komputer ini belum membagikan alamat email.",
+    "remove": "Hapus email saya",
+    "removeTitle": "Hapus email Anda?",
+    "removeText": "Quanhex menghapus alamat email yang dibagikan komputer ini.",
+    "removeConfirm": "Hapus",
+    "keep": "Simpan saja",
+    "removed": "Dihapus.",
+    "invalid": "Itu tidak terlihat seperti alamat email.",
+    "offline": "Alex tidak dapat menghubungi Quanhex. Periksa koneksi internet Anda lalu coba lagi.",
+    "rateLimited": "Terlalu banyak percobaan. Tunggu beberapa menit lalu coba lagi.",
+    "failed": "Terjadi kesalahan. Coba lagi nanti.",
+    "privacy": "Baca cara Quanhex menanganinya di Kebijakan Privasi, di bagian Tentang Alex."
   }
 }

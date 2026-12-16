@@ -47,5 +47,13 @@
     "title": "Anda sedang offline",
     "text": "Alex tidak bisa menghubungi OpenRouter atau situs lowongan sampai Anda online kembali. Model di komputer Anda tetap berjalan, dan Alex melanjutkan lowongan Anda begitu Anda online kembali.",
     "back": "Anda sudah online kembali."
+  },
+  "support": {
+    "link": "Dukung pengembang",
+    "bannerTitle": "Terima kasih telah menggunakan Alex",
+    "bannerText": "Anda telah mengirim {count, plural, other {# lamaran}} dengan Alex. Alex gratis; jika bermanfaat, Anda bisa mentraktir pengembangnya secangkir kopi.",
+    "button": "Traktir saya kopi",
+    "later": "Nanti saja",
+    "never": "Jangan tampilkan lagi"
   }
 }

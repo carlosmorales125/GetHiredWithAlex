@@ -1,0 +1,41 @@
+import { z } from 'zod';
+import { LANGUAGE_CODES } from '../languages';
+
+/** An ISO 3166-1 alpha-2 country code, such as `US`. */
+export const countryCodeSchema = z.string().regex(/^[A-Z]{2}$/);
+export type CountryCode = string;
+
+const languageSchema = z.enum(LANGUAGE_CODES);
+
+/** Field labels a form may use, per language. */
+const labelsSchema = z.object({
+  id: z.string().min(1),
+  labels: z.partialRecord(languageSchema, z.array(z.string().min(1))),
+});
+
+export const countryPackSchema = z.object({
+  code: countryCodeSchema,
+  languages: z.array(languageSchema),
+  formLanguages: z.array(languageSchema),
+  /** ID numbers the country's forms ask for. Alex recognizes them and never keeps them. */
+  idFields: z.array(labelsSchema),
+  sensitiveQuestions: z.array(labelsSchema),
+  usEqualOpportunity: z.boolean(),
+  resume: z.object({
+    photo: z.enum(['expected', 'common', 'avoid']),
+    dateOfBirth: z.enum(['expected', 'common', 'avoid']),
+    pageSize: z.enum(['A4', 'Letter']),
+  }),
+  sources: z
+    .array(
+      z.object({
+        url: z.url(),
+        read: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+        covers: z.string().min(1),
+      }),
+    )
+    .min(1),
+  verified: z.boolean(),
+});
+
+export type CountryPack = z.infer<typeof countryPackSchema>;

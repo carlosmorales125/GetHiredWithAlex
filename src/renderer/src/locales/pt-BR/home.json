@@ -1,0 +1,24 @@
+{
+  "title": "O Alex está configurado",
+  "titleProblem": "O Alex precisa de atenção",
+  "lead": "Esta versão inicial verifica se tudo de que o Alex precisa funciona no seu computador. A adaptação de currículos e cartas de apresentação vem em seguida.",
+  "status": {
+    "label": "Status",
+    "version": "Versão",
+    "database": "Dados salvos",
+    "databaseOk": "Funcionando e criptografados neste computador",
+    "databasePlain": "Funcionando, mas sem criptografia: este computador não tem um chaveiro do sistema que o Alex possa usar para guardar a chave com segurança",
+    "databaseError": "Não é possível abrir. As alterações que você fizer agora serão perdidas quando fechar o Alex.",
+    "databaseLocked": "Fechados, porque o Alex não consegue ler a chave no chaveiro do sistema agora. Desbloqueie o chaveiro e reinicie o Alex. As alterações que você fizer agora serão perdidas quando fechar o Alex.",
+    "worker": "Trabalho em segundo plano",
+    "workerRunning": "Em execução",
+    "workerStarting": "Iniciando",
+    "workerRestarting": "Reiniciando",
+    "workerStopped": "Parado"
+  },
+  "ping": {
+    "button": "Testar o trabalho em segundo plano",
+    "success": "O trabalho em segundo plano respondeu em {ms, plural, one {# milissegundo} other {# milissegundos}}.",
+    "failure": "O trabalho em segundo plano não respondeu. Aguarde alguns segundos e teste de novo."
+  }
+}

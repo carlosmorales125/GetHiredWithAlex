@@ -1,0 +1,6 @@
+{
+  "title": "Alex",
+  "question": "{company, select, none {Alex tem uma pergunta sobre um emprego.} other {Alex tem uma pergunta sobre a candidatura à {company}.}}",
+  "documents": "{company, select, none {Os documentos para um emprego estão prontos para rever.} other {Os documentos para a {company} estão prontos para rever.}}",
+  "problem": "{company, select, none {Alex não conseguiu continuar com um emprego.} other {Alex não conseguiu continuar com a candidatura à {company}.}}"
+}

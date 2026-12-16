@@ -1,0 +1,20 @@
+{
+  "resume": "CV",
+  "coverLetter": "Lettre de motivation",
+  "dates": "{start} – {end}",
+  "section": {
+    "summary": "Profil",
+    "work": "Expérience",
+    "education": "Formation",
+    "skills": "Compétences",
+    "projects": "Projets",
+    "certifications": "Licences et certifications",
+    "awards": "Distinctions",
+    "languages": "Langues",
+    "other": "Autres"
+  },
+  "degree": "{degree}, {field}",
+  "titleAt": "{title}, {place}",
+  "skillGroup": "{name} : {skills}",
+  "languageLevel": "{language} : {level}"
+}

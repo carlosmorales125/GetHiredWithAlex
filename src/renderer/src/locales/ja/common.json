@@ -1,0 +1,40 @@
+{
+  "appName": "Alex",
+  "windowTitle": "{screen} – Alex",
+  "skipToContent": "本文へスキップ",
+  "nav": {
+    "label": "メイン",
+    "home": "ホーム",
+    "jobs": "求人",
+    "history": "応募履歴",
+    "resumes": "履歴書",
+    "details": "あなたの情報",
+    "settings": "設定",
+    "about": "Alex について"
+  },
+  "restarted": {
+    "message": "問題が起きたため、Alex を再起動しました。作業内容は保存されています。",
+    "dismiss": "閉じる"
+  },
+  "opensInBrowser": "(ブラウザで開きます)",
+  "loadError": "Alex はこの情報を読み込めませんでした。Alex を閉じて、もう一度開いてください。",
+  "providerNotice": {
+    "title": "あなたのデータと AI プロバイダー",
+    "text": "Alex は、このコンピューターの外にある AI プロバイダー({who, select, openrouter {OpenRouter とモデルのホスト} local {あなたが設定した AI サーバー} other {OpenRouter、モデルのホスト、あなたが設定した AI サーバー}})を使用しています。この作業のために、職歴、学歴、スキル、応募書類の質問への回答、求人ページの内容がそれらに送信されます。連絡先、住所、属性に関する回答は Alex がこのコンピューターに保管しますが、送信された内容はそれぞれのプロバイダーのポリシーに従って保存される場合があります。完全なプライバシーを求める場合は、ローカルモデルを使用してください。",
+    "understand": "理解しました",
+    "openRouterPrivacy": "OpenRouter のプライバシー設定",
+    "providers": "AI プロバイダーを選ぶ",
+    "private": "プライベートモード: このコンピューターの外には何も送信されません。",
+    "beforeTitle": "Alex が書類を準備する前に",
+    "prepare": "理解しました。書類を準備する",
+    "notNow": "今はしない",
+    "beforeFill": "Alex がフォームに入力する前に",
+    "fill": "理解しました。入力を任せる"
+  },
+  "reportTranslation": {
+    "link": "翻訳の問題を報告",
+    "opensMail": "(メールアプリが開きます)",
+    "subject": "Alex: {language} の翻訳の問題",
+    "body": "言語: {language}({code})\nAlex のバージョン: {version}\n画面:\n現在のテキスト:\n正しいテキスト:\n"
+  }
+}

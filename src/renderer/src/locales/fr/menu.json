@@ -1,0 +1,72 @@
+{
+  "app": {
+    "about": "À propos d’Alex",
+    "services": "Services",
+    "hide": "Masquer Alex",
+    "hideOthers": "Masquer les autres",
+    "showAll": "Tout afficher",
+    "quit": "Quitter Alex"
+  },
+  "file": "Fichier",
+  "edit": {
+    "title": "Édition",
+    "undo": "Annuler",
+    "redo": "Rétablir",
+    "cut": "Couper",
+    "copy": "Copier",
+    "paste": "Coller",
+    "pastePlain": "Coller sans mise en forme",
+    "delete": "Supprimer",
+    "selectAll": "Tout sélectionner"
+  },
+  "view": {
+    "title": "Présentation",
+    "larger": "Texte plus grand",
+    "smaller": "Texte plus petit",
+    "resetSize": "Taille de texte normale",
+    "theme": "Thème",
+    "themeSystem": "Comme le système",
+    "themeLight": "Clair",
+    "themeDark": "Sombre",
+    "highContrast": "Contraste élevé",
+    "language": "Langue",
+    "languageSystem": "Comme le système",
+    "fullScreen": "Plein écran",
+    "reload": "Recharger",
+    "devTools": "Outils de développement"
+  },
+  "window": {
+    "title": "Fenêtre",
+    "minimize": "Réduire",
+    "zoom": "Zoom",
+    "close": "Fermer la fenêtre",
+    "front": "Tout ramener au premier plan"
+  },
+  "help": {
+    "title": "Aide",
+    "website": "Site web d’Alex",
+    "privacy": "Confidentialité",
+    "report": "Signaler un problème"
+  },
+  "startupFailed": {
+    "title": "Alex n’a pas pu démarrer",
+    "message": "Ouvrez Alex à nouveau. Si cela se reproduit, redémarrez votre ordinateur ou réinstallez Alex. Vos données enregistrées restent sur votre ordinateur."
+  },
+  "saveCopy": {
+    "title": "Enregistrer une copie",
+    "pdf": "Document PDF",
+    "docx": "Document Word"
+  },
+  "tray": {
+    "tooltip": "Alex",
+    "show": "Afficher Alex",
+    "pause": "Mettre la file en pause",
+    "resume": "Reprendre la file",
+    "quit": "Quitter Alex"
+  },
+  "saveCsv": {
+    "title": "Enregistrer la liste des candidatures",
+    "fileType": "Feuille de calcul (CSV)",
+    "name": "Candidatures Alex.csv"
+  }
+}

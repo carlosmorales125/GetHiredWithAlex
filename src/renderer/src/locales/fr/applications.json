@@ -1,0 +1,352 @@
+{
+  "prepare": "Préparer les documents",
+  "open": "Ouvrir la candidature",
+  "back": "Toutes les offres",
+  "gone": "Cette candidature n’existe plus.",
+  "deletedResume": "Un CV que vous avez supprimé",
+  "title": "Candidature : {job}",
+  "problem": {
+    "job_not_ready": "Alex n’a pas encore fini de lire cette offre.",
+    "no_resume": "Ajoutez d’abord un CV. Alex écrit à partir de l’un de vos CV."
+  },
+  "status": {
+    "title": "Avancement",
+    "waiting": "En attente qu’Alex soit disponible.",
+    "working": "Alex y travaille.",
+    "question": "Alex a besoin de vous.",
+    "stopped": "Alex a cessé de travailler avant la fin.",
+    "not_a_match": "Vous avez décidé que cette offre ne vous correspond pas.",
+    "documents_ready": "Votre CV et votre lettre de motivation sont prêts.",
+    "answered": "Votre réponse est enregistrée. Alex reprendra dès que possible.",
+    "applying": "Alex prépare la candidature.",
+    "applying_yourself": "Postulez dans votre navigateur, puis indiquez à Alex quand vous avez envoyé la candidature.",
+    "submitted": "Vous avez envoyé cette candidature.",
+    "interviewing": "Vous avez des entretiens pour ce poste.",
+    "offer": "Vous avez reçu une offre d’emploi.",
+    "rejected": "L’employeur a dit non."
+  },
+  "step": {
+    "start": "Démarrage.",
+    "assess_fit": "Comparaison de vos CV avec ce que le poste exige.",
+    "judge_fit": "Vérification de ce que le modèle a trouvé.",
+    "fit_check": "Adaptation de votre CV au poste.",
+    "select_resumes": "Adaptation de votre CV au poste.",
+    "tailor_resume": "Vérification du CV, puis rédaction de la lettre de motivation.",
+    "check_resume_truth": "Vérification du CV, puis rédaction de la lettre de motivation.",
+    "write_cover_letter": "Vérification de la lettre de motivation.",
+    "check_letter_truth": "Vérification de la lettre de motivation.",
+    "review_documents": "Nouvelle rédaction selon votre demande.",
+    "pick_letter_style": "Rédaction de la lettre de motivation.",
+    "suggest_letter_style": "Rédaction de la lettre de motivation.",
+    "choose_letter_style": "Rédaction de la lettre de motivation."
+  },
+  "spent": {
+    "none": "Aucune requête d’IA pour l’instant.",
+    "free": "{count, plural, one {# requête d’IA, gratuite.} other {# requêtes d’IA, gratuites.}}",
+    "cost": "{count, plural, one {# requête d’IA, {cost} jusqu’ici.} other {# requêtes d’IA, {cost} jusqu’ici.}}",
+    "unknown": "{count, plural, one {# requête d’IA. Le fournisseur n’a pas indiqué son coût.} other {# requêtes d’IA. Le fournisseur n’a pas indiqué leur coût.}}"
+  },
+  "stop": "Arrêter",
+  "continue": "Continuer",
+  "remove": {
+    "button": "Supprimer la candidature",
+    "title": "Supprimer cette candidature ?",
+    "message": "L’offre reste dans votre liste. Vous pourrez de nouveau préparer des documents pour elle.",
+    "confirm": "Supprimer",
+    "cancel": "Annuler"
+  },
+  "error": "Cela n’a pas fonctionné. Réessayez.",
+  "fit": {
+    "title": "Adéquation de vos CV",
+    "level": {
+      "strong": "Très bonne adéquation",
+      "partial": "Adéquation partielle",
+      "weak": "Faible adéquation",
+      "mismatch": "Il manque une exigence du poste",
+      "unknown": "L’annonce n’indique aucune exigence"
+    },
+    "score": "{score} sur 100",
+    "met": "Ce que montre votre CV",
+    "missing": "Ce que votre CV ne montre pas",
+    "hard": "{requirement} (exigé, ne s’apprend pas en poste)",
+    "partly": "{requirement} (en partie)",
+    "nice": "{requirement} (souhaité)",
+    "evidence": "Votre CV indique : {evidence}",
+    "transferable": "Pourrait aider : {items}",
+    "chosen": "Alex écrit à partir du CV {resume}.",
+    "about": "Alex compare vos CV uniquement avec ce que demande l’annonce, jamais avec quoi que ce soit qui concerne qui vous êtes."
+  },
+  "fitCheck": {
+    "title": "Aucun de vos CV ne contient tout ce que ce poste exige",
+    "lead": "Vous pouvez ajouter un CV qui le montre, continuer malgré tout, ou laisser cette offre de côté.",
+    "pick": "CV avec lequel continuer",
+    "continue": "Continuer avec ce CV",
+    "reassess": "Réexaminer avec mes CV",
+    "reassessHint": "Vous avez ajouté ou modifié un CV ? Alex les compare tous à nouveau.",
+    "addResume": "Ajouter un CV",
+    "decline": "Ne correspond pas",
+    "noResume": "Vous n’avez aucun CV qu’Alex puisse utiliser. Ajoutez-en un, puis réexaminez."
+  },
+  "news": {
+    "question": "Alex a besoin de vous pour {job}.",
+    "documents_ready": "Les documents pour {job} sont prêts.",
+    "failed": "Alex n’a pas pu terminer {job}."
+  },
+  "review": {
+    "title": "Vérifiez vos documents",
+    "lead": "Alex a rédigé ces documents à partir du CV {resume}. Modifiez ce que vous voulez ; vos modifications sont enregistrées pendant la saisie. Aucun fichier n’est créé avant votre approbation.",
+    "problems": {
+      "title": "Une personne que l’annonce ne nomme pas : {text}",
+      "lead": "Votre CV ne les mentionne pas. Corrigez ou retirez chaque élément qui n’est pas vrai.",
+      "resume": "Dans le CV",
+      "letter": "Dans la lettre de motivation",
+      "number": "Le nombre {text}",
+      "name": "{text}",
+      "skill": "La compétence {text}",
+      "placeholder": "{text}, qui ne correspond à rien dans votre CV",
+      "entry": "Une partie de votre CV qui n’existe pas ({text})",
+      "heading": "Alex n’a pas pu confirmer ces éléments",
+      "copied": "Des mots repris d’une de vos anciennes lettres : « {text} ». Dites-le avec d’autres mots."
+    },
+    "changes": "Ce qu’Alex a modifié",
+    "gaps": "Ce que demande le poste et que votre CV ne montre pas",
+    "gapsHint": "Alex ne les a pas ajoutés. Si vous les avez, ajoutez-les vous-même.",
+    "resume": "Votre CV pour ce poste",
+    "label": "Titre",
+    "summary": "Profil",
+    "base": "Votre CV d’origine",
+    "baseGone": "Le CV de départ d’Alex n’existe plus.",
+    "letter": "Lettre de motivation",
+    "greeting": "Formule d’appel",
+    "paragraphs": "Paragraphes",
+    "paragraph": "Paragraphe {number}",
+    "addParagraph": "Ajouter un paragraphe",
+    "closing": "Formule de politesse",
+    "rewrite": {
+      "resumeTitle": "Demander à Alex de réécrire le CV",
+      "letterTitle": "Demander à Alex de réécrire la lettre de motivation",
+      "wish": "Que doit changer Alex ? (facultatif)",
+      "part": "Quelle partie",
+      "whole": "Le CV entier",
+      "summary": "Profil",
+      "work": "Expérience professionnelle",
+      "projects": "Projets",
+      "skills": "Compétences",
+      "resume": "Réécrire le CV",
+      "letter": "Réécrire la lettre",
+      "keeps": "Vos modifications de l’autre document sont conservées."
+    },
+    "approve": "Approuver les documents",
+    "approved": "Approuvés.",
+    "versions": {
+      "title": "Versions précédentes",
+      "resume": "CV",
+      "letter": "Lettre de motivation",
+      "alex": "{kind}, version {number}, rédigée par Alex, {time}",
+      "you": "{kind}, version {number}, modifiée par vous, {time}",
+      "use": "Utiliser cette version",
+      "used": "{kind}, version {number}, est de retour dans le formulaire."
+    },
+    "switch": {
+      "title": "Recommencer à partir d’un autre CV ou dans une autre langue",
+      "resume": "CV de départ",
+      "language": "Langue des documents",
+      "button": "Réécrire les deux",
+      "lead": "Alex réécrit le CV et la lettre de motivation. Vos versions précédentes restent dans la liste ci-dessus."
+    },
+    "style": {
+      "used": "La lettre est rédigée dans le style « {style} ».",
+      "reason": "Alex a choisi le style « {style} » pour ce poste : {reason}",
+      "title": "Rédiger la lettre dans un autre style",
+      "lead": "Alex réécrit seulement la lettre de motivation. Votre CV reste tel que vous l’avez laissé.",
+      "label": "Style",
+      "button": "Rédiger la lettre dans ce style"
+    }
+  },
+  "files": {
+    "title": "Vos documents",
+    "lead": "Alex les a enregistrés sur cet ordinateur, en fichiers PDF et Word. Vous pouvez les envoyer vous-même, ou les ouvrir pour les relire.",
+    "writing": "Enregistrement de vos documents…",
+    "failed": "Alex n’a pas pu enregistrer les fichiers. Vérifiez que votre disque n’est pas plein, puis réessayez.",
+    "retry": "Réessayer",
+    "resume": "CV",
+    "letter": "Lettre de motivation",
+    "pdf": "PDF",
+    "docx": "Word",
+    "item": "{document}, {format}",
+    "open": "Ouvrir",
+    "saveCopy": "Enregistrer une copie",
+    "show": "Afficher dans le dossier",
+    "saved": "La copie est enregistrée.",
+    "openFailed": "Ce fichier n’a pas pu être ouvert. Il a peut-être été déplacé ou supprimé.",
+    "saveFailed": "La copie n’a pas pu être enregistrée. Essayez un autre dossier.",
+    "edit": "Modifier les documents",
+    "editHint": "Alex les rouvre pour une nouvelle relecture. Les fichiers sont remplacés quand vous approuvez."
+  },
+  "chooseStyle": {
+    "title": "Quel style pour cette lettre ?",
+    "lead": "Vous avez demandé à choisir un style pour chaque lettre. Alex rédige la lettre dès que vous en choisissez un.",
+    "legend": "Style",
+    "default": "{name} (utilisé par défaut)",
+    "button": "Rédiger la lettre"
+  },
+  "apply": {
+    "title": "Postuler",
+    "never": "Alex n’envoie jamais de candidature. Vous la vérifiez et cliquez vous-même sur Envoyer.",
+    "start": "Postuler à cette offre",
+    "busy": "Alex a déjà une autre tâche en cours. Réessayez quand elle sera terminée.",
+    "choose": "Comment voulez-vous postuler ?",
+    "agent": "Remplir pour moi",
+    "myself": "Je postulerai moi-même",
+    "cancel": "Annuler",
+    "opened": "L’offre est ouverte dans votre navigateur. Postulez-y avec les fichiers ci-dessus, puis revenez le dire à Alex.",
+    "noLink": "Postulez sur le site de l’offre avec les fichiers ci-dessus, puis revenez le dire à Alex.",
+    "openAgain": "Rouvrir l’offre",
+    "sent": "Je l’ai envoyée",
+    "notNow": "Pas maintenant",
+    "submitted": "Vous avez envoyé cette candidature le {date}.",
+    "news": {
+      "sent": "Marquée comme envoyée.",
+      "notNow": "Vous pourrez postuler plus tard."
+    },
+    "cheaper": {
+      "title": "Remplir pour moins cher avec un autre modèle",
+      "lead": "Ces modèles OpenRouter peuvent aussi remplir des formulaires, pour moins cher que celui que vous avez choisi. Les prix sont ceux d’OpenRouter actuellement ; un modèle moins cher peut faire plus d’erreurs, et vous vérifiez chaque formulaire dans tous les cas.",
+      "cost": "environ {cost} par candidature",
+      "use": "Utiliser pour remplir les formulaires",
+      "used": "Alex remplit maintenant les formulaires avec {model}."
+    }
+  },
+  "agent": {
+    "step": {
+      "working": "Alex travaille sur le formulaire.",
+      "download_browser": "Téléchargement du navigateur. Cela peut prendre quelques minutes.",
+      "open_page": "Ouverture de la page de candidature.",
+      "snapshot_page": "Lecture de la page.",
+      "plan_step": "Recherche de ce qui va dans chaque champ.",
+      "execute_action": "Remplissage du formulaire.",
+      "draft_answer": "Rédaction d’un brouillon de réponse.",
+      "choose_next": "Recherche de la suite."
+    },
+    "dontType": "Alex travaille dans une fenêtre de navigateur dédiée. N’y touchez pas tant qu’Alex ne vous le demande pas.",
+    "spent": "Dépensé jusqu’ici : {spent} sur une limite de {limit}",
+    "spentNoLimit": "Dépensé jusqu’ici : {spent}",
+    "meter": "Coût actuel par rapport à la limite",
+    "stop": "Arrêter le remplissage",
+    "continue": "Continuer",
+    "download": {
+      "title": "Alex a besoin d’un navigateur",
+      "text": "Chrome et Edge ne sont pas installés sur cet ordinateur. Alex peut télécharger Chromium, un navigateur gratuit d’environ 150 Mo, utilisé uniquement pour remplir les candidatures. Il est téléchargé une seule fois, depuis les serveurs de Playwright.",
+      "yes": "Télécharger Chromium"
+    },
+    "ask": {
+      "missing": "Alex n’a pas de réponse pour ce champ obligatoire.",
+      "unknown": "Alex ne sait pas ce que demande ce champ obligatoire.",
+      "no_option": "Aucun des choix ne correspond à Vos informations.",
+      "blocked": "Alex ne peut pas remplir ce champ à partir de Vos informations.",
+      "did_not_stick": "La page n’a pas gardé ce qu’Alex a saisi.",
+      "pick": "Choisissez une réponse",
+      "useAndSave": "Utiliser et enregistrer pour la prochaine fois",
+      "useOnce": "Utiliser pour cette candidature seulement",
+      "skip": "Passer ce champ",
+      "saveInDetails": "Pour réutiliser cette réponse la prochaine fois, ajoutez-la sur l’écran Vos informations."
+    },
+    "drafts": {
+      "title": "Vérifiez les brouillons de réponses d’Alex",
+      "hint": "Alex a rédigé ces réponses à partir de vos informations. Modifiez ce que vous voulez. Les notes entre crochets sont pour votre propre exemple. Rien n’est saisi tant que vous ne les utilisez pas.",
+      "unchecked": "Alex n’a pas pu vérifier ces éléments par rapport à vos informations. Lisez-les attentivement :",
+      "leaveOut": "Laisser celle-ci vide",
+      "use": "Utiliser ces réponses"
+    },
+    "takeover": {
+      "title": "Alex a besoin de vous dans la fenêtre du navigateur",
+      "sign_in": "Cette page vous demande de vous connecter ou de créer un compte. Faites-le vous-même dans la fenêtre du navigateur, puis continuez.",
+      "captcha": "Cette page veut vérifier que vous êtes une personne. Faites-le dans la fenêtre du navigateur, puis continuez.",
+      "unknown_button": "Alex ne sait pas avec certitude ce que fait le bouton suivant. Si c’est le bon, cliquez dessus vous-même, puis continuez.",
+      "domain": "La candidature est passée sur un autre site web. Vérifiez que c’est le bon, puis continuez.",
+      "stuck": "Alex ne sait pas comment continuer. Passez vous-même à l’étape suivante dans la fenêtre du navigateur, puis continuez.",
+      "browser_failed": "Le navigateur s’est arrêté. Continuez pour le rouvrir."
+    },
+    "budget": {
+      "text": "Alex a dépensé {spent} sur une limite de {limit} pour cette candidature.",
+      "goOn": "Continuer",
+      "stop": "S’arrêter là"
+    },
+    "review": {
+      "final": "Alex a interrompu le travail avant l’envoi.",
+      "finished": "Alex a rempli tout ce qui était possible.",
+      "budget": "Alex a atteint la limite de coût et a cessé de remplir.",
+      "stopped": "Alex a cessé de remplir.",
+      "check": "Vérifiez chaque réponse dans la fenêtre du navigateur, corrigez ce qui est faux, puis cliquez vous-même sur Envoyer.",
+      "caption": "Ce qu’Alex a rempli, et d’où vient chaque réponse",
+      "field": "Champ",
+      "value": "Réponse",
+      "from": "Source"
+    },
+    "source": {
+      "personal": "Vos informations",
+      "answer_bank": "Réponses enregistrées",
+      "calculation": "Calculé à partir de Vos informations",
+      "user": "Vous",
+      "draft": "Brouillon vérifié par vous",
+      "file": "Vos documents",
+      "none": "Non rempli"
+    },
+    "status": {
+      "skipped": "Laissé vide",
+      "blocked": "Non rempli : Alex ne saisit jamais ceci",
+      "failed": "Remplissage impossible"
+    },
+    "news": {
+      "saved": "Enregistré pour la prochaine fois."
+    },
+    "failed": "Alex n’a pas pu terminer de remplir le formulaire.",
+    "tryAgain": "Réessayer"
+  },
+  "track": {
+    "title": "Suivi",
+    "statusLabel": "État",
+    "status": {
+      "none": "Pas encore envoyée",
+      "submitted": "Envoyée",
+      "interviewing": "Entretiens en cours",
+      "offer": "Offre d’emploi reçue",
+      "rejected": "Refusée",
+      "not_a_match": "Ne correspond pas"
+    },
+    "statusBusy": "Vous pourrez modifier ceci quand Alex aura fini d’y travailler.",
+    "statusSaved": "État changé en : {status}.",
+    "statusError": "Alex n’a pas pu changer l’état. Réessayez quand Alex aura fini d’y travailler.",
+    "notes": "Notes",
+    "notesHint": "Pour vous uniquement, par exemple à qui vous avez parlé et quand. Enregistrées pendant la saisie, et jamais envoyées à un modèle d’IA.",
+    "notesError": "Vos notes n’ont pas pu être enregistrées. Elles restent ici ; essayez de saisir à nouveau.",
+    "cost": "Coût",
+    "costNone": "Rien, à la connaissance d’Alex. Les modèles sur votre ordinateur ne coûtent rien.",
+    "costReading": "Lecture de l’annonce",
+    "costDocuments": "CV et lettre de motivation",
+    "costAgent": "Remplissage du formulaire",
+    "costTotal": "Total",
+    "fillLog": "{count, plural, one {Ce qu’Alex a rempli la dernière fois (# champ)} other {Ce qu’Alex a rempli la dernière fois (# champs)}}",
+    "fillLogCaption": "Les champs du formulaire, d’où vient chaque réponse, et ce qui s’est passé. Les réponses elles-mêmes ne sont pas conservées ici.",
+    "field": "Champ",
+    "source": "Source de la réponse",
+    "result": "Résultat",
+    "sources": {
+      "personal": "Vos informations",
+      "answer_bank": "Réponses enregistrées",
+      "calculation": "Calculé par Alex",
+      "user": "Votre réponse",
+      "draft": "Un brouillon que vous avez relu",
+      "file": "Vos documents",
+      "none": "Rien"
+    },
+    "results": {
+      "filled": "Rempli",
+      "skipped": "Laissé pour vous",
+      "blocked": "Refusé par Alex",
+      "failed": "La page ne l’a pas accepté"
+    },
+    "job": "À propos du poste",
+    "requirements": "Ce que le poste exige"
+  }
+}

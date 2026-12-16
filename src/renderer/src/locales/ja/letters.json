@@ -1,0 +1,104 @@
+{
+  "title": "カバーレター",
+  "about": "以前に書いたカバーレターを追加すると、Alex はあなたと同じ書き方で新しいカバーレターを書きます: 口調、長さ、書き出し、結びの言葉。Alex が学ぶのは文章の読み味だけです。新しいカバーレターの事実は、これまでどおり履歴書から取られます。",
+  "add": {
+    "title": "過去のカバーレターを追加",
+    "formats": "PDF、Word(DOCX)、TXT、Markdown(各 20 MB まで)。Alex は最大 30 通まで保管します。",
+    "choose": "カバーレターを選ぶ",
+    "drop": "このボックスにファイルをドロップすることもできます。",
+    "reading": "{file} を開いています…",
+    "added": "{file} を追加しました。",
+    "local": "Alex は、このコンピューター上の {model} でカバーレターを読みます。",
+    "remote": "Alex は、このコンピューターの外にある {model} でカバーレターを読みます。その前に、Alex は見つかった名前、会社名、メールアドレス、電話番号を取り除きます。残りの文章は、あなたのスタイルを学ぶために一度だけ送信されます。",
+    "noModel": "まだ AI モデルが設定されていません。今カバーレターを追加しておけば、モデルを設定したときに Alex が読み取ります。",
+    "setUp": "モデルを設定"
+  },
+  "problem": {
+    "unsupported": "{file}: Alex はこの種類のファイルを開けません。PDF、DOCX、TXT のいずれかで保存して、もう一度追加してください。",
+    "too_big": "{file}: このファイルは 20 MB を超えています。小さいコピーを保存して、それを追加してください。",
+    "locked": "{file}: このファイルにはパスワードがかかっています。パスワードなしのコピーを保存して、それを追加してください。",
+    "damaged": "{file}: このファイルは壊れているため開けません。作成したプログラムからもう一度保存してください。",
+    "no_text": "{file}: このファイルには文字が含まれていないため、スキャンや写真の可能性があります。元になった書類を追加してください。",
+    "too_long": "{file}: この文章はカバーレターとしては長すぎます。カバーレターが 1 通だけのファイルを追加してください。",
+    "too_many": "{file}: Alex が保管できる過去のカバーレターは 30 通までです。別のものを追加するには、1 通削除してください。",
+    "failed": "{file}: Alex はこのファイルを保存できませんでした。ディスクがいっぱいでないか確認して、もう一度追加してください。"
+  },
+  "letters": {
+    "title": "過去のカバーレター",
+    "reading": "Alex が読んでいます",
+    "failed": "Alex は読み取れませんでした",
+    "learned": "学習済み",
+    "readAgain": "もう一度読み取る",
+    "remove": "削除",
+    "removeTitle": "このカバーレターを削除しますか?",
+    "removeMessage": "{file} は Alex から削除されます。そこから学んだスタイルは残ります。",
+    "removed": "{file} を削除しました。"
+  },
+  "styles": {
+    "title": "あなたのスタイル",
+    "none": "まだスタイルはありません。カバーレターを追加するまで、Alex は下のスタイルで書きます。",
+    "name": "このスタイルの名前",
+    "unnamed": "スタイル {number}",
+    "nameThem": "あなたのカバーレターから {count, plural, other {# 種類のスタイル}}が見つかりました。区別できるようにそれぞれに名前を付け、特に指定しないときに Alex が使うものを選んでください。",
+    "summary": "{tone, select, formal {フォーマルな文体} warm {温かく親しみやすい文体} plain {簡潔で率直な文体} other {生き生きとした文体}}で、約 {words, number} 語、{paragraphs, plural, other {# 段落}}。{opening, select, why_company {その会社に惹かれる理由から始まり} about_me {自己紹介から始まり} the_role {応募する職種を挙げて始まり} other {短いエピソードから始まり}}、{body, select, achievements {成果を示します。} story {1 つの例をエピソードとして語ります。} skills {スキルを順に説明します。} other {要点を列挙します。}}",
+    "greeting": "書き出し:「{text}」",
+    "signOff": "結び:「{text}」",
+    "phrases": "よく使う言い回し: {list}",
+    "letters": "{count, plural, other {# 通のカバーレター}}から学習",
+    "default": "既定で使用",
+    "makeDefault": "既定にする",
+    "madeDefault": "{name} が既定になりました。",
+    "change": "このスタイルを変更",
+    "remove": "スタイルを削除",
+    "removeTitle": "このスタイルを削除しますか?",
+    "removeMessage": "{name} と、その学習元になった{count, plural, other {# 通のカバーレター}}が Alex から削除されます。",
+    "removed": "{name} を削除しました。"
+  },
+  "field": {
+    "tone": "口調",
+    "opening": "書き出し方",
+    "body": "本文の中心",
+    "words": "語数(約)",
+    "paragraphs": "段落数",
+    "greeting": "書き出しの挨拶",
+    "greetingHint": "[name] は宛先の人の名前を表します。",
+    "signOff": "結びの言葉"
+  },
+  "tone": {
+    "formal": "フォーマル",
+    "warm": "温かく親しみやすい",
+    "plain": "簡潔で率直",
+    "lively": "生き生きとした"
+  },
+  "opening": {
+    "why_company": "その会社に惹かれる理由",
+    "about_me": "自己紹介",
+    "the_role": "応募する職種",
+    "story": "短いエピソード"
+  },
+  "body": {
+    "achievements": "成果",
+    "story": "エピソードとして語る 1 つの例",
+    "skills": "スキル",
+    "bullets": "要点の箇条書き"
+  },
+  "length": {
+    "short": "短め(約 200 語)",
+    "medium": "標準(約 320 語)",
+    "long": "長め(約 450 語)"
+  },
+  "choice": {
+    "legend": "新しいカバーレターごとに",
+    "default": "既定のスタイルを使う",
+    "suggest": "求人に合うスタイルを Alex に提案してもらう",
+    "ask": "毎回確認する"
+  },
+  "builtIn": {
+    "title": "過去のカバーレターがない場合",
+    "about": "スタイルがないとき、または求人ごとにこれを選んだとき、Alex はこのスタイルを使います。",
+    "name": "Alex 独自のスタイル",
+    "tone": "口調",
+    "length": "長さ"
+  },
+  "keep": "残す"
+}

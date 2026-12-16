@@ -1,0 +1,104 @@
+{
+  "title": "求职信",
+  "about": "添加你以前写过的求职信，Alex就能按你的方式写新的求职信：你的语气、篇幅、问候语和结尾敬语。Alex只学习这些信读起来的感觉。新求职信中的事实仍然来自你的简历。",
+  "add": {
+    "title": "添加以前的求职信",
+    "formats": "PDF、Word（DOCX）、TXT或Markdown，每个最大20 MB。Alex最多保留30封。",
+    "choose": "选择求职信",
+    "drop": "你也可以把文件拖放到此框中。",
+    "reading": "正在打开 {file}…",
+    "added": "已添加 {file}。",
+    "local": "Alex在你的电脑上用 {model} 读取这些信。",
+    "remote": "Alex用 {model} 读取这些信，该模型不在你的电脑上。Alex会先去掉找到的姓名、公司、电子邮件地址和电话号码。其余文本只发送一次，用于学习你的风格。",
+    "noModel": "还没有设置AI模型。你可以现在添加求职信，设置好模型后Alex再读取。",
+    "setUp": "设置模型"
+  },
+  "problem": {
+    "unsupported": "{file}：Alex无法打开这种文件。请另存为PDF、DOCX或TXT后重新添加。",
+    "too_big": "{file}：此文件大于20 MB。请保存一个较小的副本再添加。",
+    "locked": "{file}：此文件设有密码。请保存一个无密码的副本再添加。",
+    "damaged": "{file}：此文件已损坏，无法打开。请用创建它的程序重新保存。",
+    "no_text": "{file}：此文件中没有文字，可能是扫描件或照片。请添加它的原始文档。",
+    "too_long": "{file}：这段文本作为求职信太长了。请添加只包含一封信的文件。",
+    "too_many": "{file}：Alex最多保留30封以前的求职信。请删除一封再添加。",
+    "failed": "{file}：Alex无法保存此文件。请检查磁盘是否已满，然后重新添加。"
+  },
+  "letters": {
+    "title": "你以前的求职信",
+    "reading": "Alex正在读取",
+    "failed": "Alex无法读取",
+    "learned": "已学习",
+    "readAgain": "重新读取",
+    "remove": "删除",
+    "removeTitle": "删除这封信？",
+    "removeMessage": "{file} 将从Alex中删除。从中学到的风格会保留。",
+    "removed": "{file} 已删除。"
+  },
+  "styles": {
+    "title": "你的风格",
+    "none": "还没有风格。在你添加求职信之前，Alex会使用下面的风格写信。",
+    "name": "此风格的名称",
+    "unnamed": "风格{number}",
+    "nameThem": "Alex在你的求职信中发现了{count, plural, other {#种风格}}。请为每种风格命名以便区分，并选出Alex默认使用的那一种。",
+    "summary": "{tone, select, formal {正式} warm {亲切且个人化} plain {简洁直接} other {生动活泼}}，约{words, number}字，共{paragraphs, plural, other {#段}}。{opening, select, why_company {开头说明公司吸引你的地方} about_me {开头介绍你是谁} the_role {开头点明所申请的职位} other {开头讲一个小故事}}，{body, select, achievements {然后列举成果。} story {然后以故事形式讲述一个例子。} skills {然后逐一介绍技能。} other {然后列出要点。}}",
+    "greeting": "问候语：“{text}”",
+    "signOff": "结尾敬语：“{text}”",
+    "phrases": "你喜欢的措辞：{list}",
+    "letters": "从{count, plural, other {#封信}}中学习",
+    "default": "默认使用",
+    "makeDefault": "设为默认",
+    "madeDefault": "现在默认使用{name}。",
+    "change": "修改此风格",
+    "remove": "删除风格",
+    "removeTitle": "删除此风格？",
+    "removeMessage": "{name}以及学习它所用的{count, plural, other {#封信}}将从Alex中删除。",
+    "removed": "{name} 已删除。"
+  },
+  "field": {
+    "tone": "语气",
+    "opening": "开头方式",
+    "body": "信的主体内容",
+    "words": "字数（大约）",
+    "paragraphs": "段落数",
+    "greeting": "问候语",
+    "greetingHint": "[name] 代表收信人的姓名。",
+    "signOff": "结尾敬语"
+  },
+  "tone": {
+    "formal": "正式",
+    "warm": "亲切且个人化",
+    "plain": "简洁直接",
+    "lively": "生动活泼"
+  },
+  "opening": {
+    "why_company": "公司吸引你的地方",
+    "about_me": "你是谁",
+    "the_role": "你申请的职位",
+    "story": "一个小故事"
+  },
+  "body": {
+    "achievements": "成果",
+    "story": "以故事形式讲述的一个例子",
+    "skills": "技能",
+    "bullets": "要点列表"
+  },
+  "length": {
+    "short": "短，约200字",
+    "medium": "中等，约320字",
+    "long": "长，约450字"
+  },
+  "choice": {
+    "legend": "每封新求职信",
+    "default": "使用默认风格",
+    "suggest": "让Alex推荐适合该职位的风格",
+    "ask": "每次都问我"
+  },
+  "builtIn": {
+    "title": "没有以前的求职信时",
+    "about": "当你没有任何风格，或为某个职位选择它时，Alex会使用此风格。",
+    "name": "Alex自带的风格",
+    "tone": "语气",
+    "length": "篇幅"
+  },
+  "keep": "保留"
+}

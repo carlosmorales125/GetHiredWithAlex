@@ -1,0 +1,72 @@
+{
+  "app": {
+    "about": "Sobre Alex",
+    "services": "Serviços",
+    "hide": "Ocultar Alex",
+    "hideOthers": "Ocultar outros",
+    "showAll": "Mostrar tudo",
+    "quit": "Sair de Alex"
+  },
+  "file": "Ficheiro",
+  "edit": {
+    "title": "Editar",
+    "undo": "Desfazer",
+    "redo": "Refazer",
+    "cut": "Cortar",
+    "copy": "Copiar",
+    "paste": "Colar",
+    "pastePlain": "Colar sem formatação",
+    "delete": "Eliminar",
+    "selectAll": "Selecionar tudo"
+  },
+  "view": {
+    "title": "Visualização",
+    "larger": "Texto maior",
+    "smaller": "Texto menor",
+    "resetSize": "Tamanho de texto normal",
+    "theme": "Tema",
+    "themeSystem": "Igual ao sistema",
+    "themeLight": "Claro",
+    "themeDark": "Escuro",
+    "highContrast": "Alto contraste",
+    "language": "Idioma",
+    "languageSystem": "Igual ao sistema",
+    "fullScreen": "Ecrã inteiro",
+    "reload": "Recarregar",
+    "devTools": "Ferramentas de programador"
+  },
+  "window": {
+    "title": "Janela",
+    "minimize": "Minimizar",
+    "zoom": "Zoom",
+    "close": "Fechar janela",
+    "front": "Trazer tudo para a frente"
+  },
+  "help": {
+    "title": "Ajuda",
+    "website": "Site de Alex",
+    "privacy": "Privacidade",
+    "report": "Comunicar um problema"
+  },
+  "startupFailed": {
+    "title": "Alex não conseguiu iniciar",
+    "message": "Abra Alex novamente. Se isto continuar a acontecer, reinicie o computador ou reinstale Alex. Os seus dados guardados ficam no seu computador."
+  },
+  "saveCopy": {
+    "title": "Guardar uma cópia",
+    "pdf": "Documento PDF",
+    "docx": "Documento Word"
+  },
+  "tray": {
+    "tooltip": "Alex",
+    "show": "Mostrar Alex",
+    "pause": "Pausar a fila",
+    "resume": "Retomar a fila",
+    "quit": "Sair de Alex"
+  },
+  "saveCsv": {
+    "title": "Guardar a lista de candidaturas",
+    "fileType": "Folha de cálculo (CSV)",
+    "name": "Candidaturas Alex.csv"
+  }
+}

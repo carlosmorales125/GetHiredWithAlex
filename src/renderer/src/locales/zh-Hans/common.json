@@ -1,0 +1,40 @@
+{
+  "appName": "Alex",
+  "windowTitle": "{screen} – Alex",
+  "skipToContent": "跳到内容",
+  "nav": {
+    "label": "主导航",
+    "home": "首页",
+    "jobs": "职位",
+    "history": "历史记录",
+    "resumes": "简历",
+    "details": "你的信息",
+    "settings": "设置",
+    "about": "关于"
+  },
+  "restarted": {
+    "message": "Alex在出现问题后已重新启动。你的工作已保存。",
+    "dismiss": "关闭"
+  },
+  "opensInBrowser": "（在浏览器中打开）",
+  "loadError": "Alex无法加载此信息。请关闭Alex后重新打开。",
+  "providerNotice": {
+    "title": "你的数据与AI提供商",
+    "text": "Alex正在使用你电脑以外的AI提供商（{who, select, openrouter {OpenRouter和模型的托管方} local {你设置的AI服务器} other {OpenRouter、模型的托管方和你设置的AI服务器}}）。为完成这项工作，你的工作经历、教育背景、技能、申请问题的回答以及职位页面内容会发送给他们。Alex会把你的联系方式、地址和人口统计信息回答保留在你的电脑上，但发送出去的任何内容都可能被这些提供商按其自身政策存储。如需完全保护隐私，请使用本地模型。",
+    "understand": "我已了解",
+    "openRouterPrivacy": "OpenRouter隐私设置",
+    "providers": "选择AI提供商",
+    "private": "隐私模式：任何内容都不会离开你的电脑。",
+    "beforeTitle": "在Alex准备文件之前",
+    "prepare": "我已了解，准备文件",
+    "notNow": "以后再说",
+    "beforeFill": "在Alex填写表单之前",
+    "fill": "我已了解，帮我填写"
+  },
+  "reportTranslation": {
+    "link": "报告翻译问题",
+    "opensMail": "（打开你的电子邮件应用）",
+    "subject": "Alex：{language}中的翻译问题",
+    "body": "语言：{language}（{code}）\nAlex版本：{version}\n界面：\n现在的文字：\n应该是：\n"
+  }
+}

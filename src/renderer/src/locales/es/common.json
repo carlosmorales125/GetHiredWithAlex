@@ -1,0 +1,40 @@
+{
+  "appName": "Alex",
+  "windowTitle": "{screen} – Alex",
+  "skipToContent": "Ir al contenido",
+  "nav": {
+    "label": "Principal",
+    "home": "Inicio",
+    "jobs": "Empleos",
+    "history": "Historial",
+    "resumes": "Currículums",
+    "details": "Tus datos",
+    "settings": "Configuración",
+    "about": "Acerca de"
+  },
+  "restarted": {
+    "message": "Alex se reinició tras un problema. Tu trabajo está guardado.",
+    "dismiss": "Cerrar"
+  },
+  "opensInBrowser": "(se abre en tu navegador)",
+  "loadError": "Alex no pudo cargar esta información. Cierra Alex y vuelve a abrir la app.",
+  "providerNotice": {
+    "title": "Tus datos y los proveedores de IA",
+    "text": "Alex está usando un proveedor de IA fuera de tu computadora ({who, select, openrouter {OpenRouter y el proveedor que aloja el modelo} local {el servidor de IA que configuraste} other {OpenRouter, el proveedor que aloja el modelo y el servidor de IA que configuraste}}). Tu historial laboral, tu formación, tus habilidades, tus respuestas a las preguntas de las solicitudes y el contenido de las páginas de empleo se les envían para hacer este trabajo. Alex guarda en tu computadora tus datos de contacto, tu dirección y tus respuestas demográficas, pero lo que se envía puede quedar almacenado por esos proveedores según sus propias políticas. Para una privacidad total, usa modelos locales.",
+    "understand": "Entendido",
+    "openRouterPrivacy": "Configuración de privacidad de OpenRouter",
+    "providers": "Elegir proveedores de IA",
+    "private": "Modo privado: nada sale de tu computadora.",
+    "beforeTitle": "Antes de que Alex prepare los documentos",
+    "prepare": "Entendido, preparar documentos",
+    "notNow": "Ahora no",
+    "beforeFill": "Antes de que Alex rellene el formulario",
+    "fill": "Entendido, rellénalo por mí"
+  },
+  "reportTranslation": {
+    "link": "Informar de un problema de traducción",
+    "opensMail": "(se abre tu app de correo)",
+    "subject": "Alex: un problema de traducción en {language}",
+    "body": "Idioma: {language} ({code})\nVersión de Alex: {version}\nPantalla:\nEl texto tal como aparece:\nLo que debería decir:\n"
+  }
+}

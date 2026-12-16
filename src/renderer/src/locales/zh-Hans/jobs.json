@@ -1,0 +1,178 @@
+{
+  "title": "职位",
+  "lead": "添加你想申请的职位。Alex会读取每则招聘信息，并列出其中的要求。",
+  "tabs": {
+    "label": "添加职位的方式",
+    "links": "链接",
+    "text": "粘贴招聘信息"
+  },
+  "add": {
+    "links": "招聘信息的链接，每行一个",
+    "linksHint": "Alex会在你的电脑上打开并读取每个页面，不使用你的登录信息或Cookie。",
+    "linksButton": "添加职位",
+    "tooMany": "这里有 {count} 个链接。每次最多添加 {max} 个。",
+    "text": "招聘信息的文本",
+    "textHint": "复制从职位名称到结尾的全部内容。每次添加一则招聘信息。",
+    "textButton": "添加此职位",
+    "added": "{count, plural, other {已添加#个职位。}}",
+    "invalid": "{count, plural, other {以下内容不是网址。请改正后重新添加。}}",
+    "known": "{count, plural, other {以下职位已在你的列表中：}}",
+    "knownText": "这则招聘信息已在你的列表中。",
+    "again": "仍然添加",
+    "blankLinks": "请输入或粘贴至少一个链接。",
+    "blankText": "请粘贴招聘信息的文本。",
+    "error": "无法保存。请检查磁盘是否已满，然后重试。",
+    "local": "Alex在你的电脑上用 {model} 整理这则招聘信息。",
+    "remote": "Alex用 {model} 整理这则招聘信息，该模型不在你的电脑上。只会发送招聘信息，不会发送任何关于你的信息。",
+    "noModel": "还没有设置AI模型。你可以现在添加职位并自己填写详细信息，也可以先设置模型。",
+    "setUp": "设置模型",
+    "full": "{count, plural, other {有#个链接未添加，因为队列已满。}}队列最多容纳{max, plural, other {#个职位}}；等Alex完成一些后再添加。",
+    "fullText": "这则招聘信息未添加，因为队列已满。队列最多容纳{max, plural, other {#个职位}}；等Alex完成一些后再添加。"
+  },
+  "problem": {
+    "unreachable": "Alex无法打开此页面。请检查链接和网络连接，或粘贴招聘信息的文本。",
+    "not_found": "此页面已不存在，该职位可能已招满。如果你有招聘信息的文本，请粘贴进来。",
+    "blocked": "此网站不允许Alex读取页面。请在浏览器中打开，复制招聘信息并粘贴到这里。",
+    "empty": "Alex在此页面上没有找到招聘信息。请在浏览器中打开，复制招聘信息并粘贴到这里。"
+  },
+  "list": {
+    "title": "你的职位",
+    "empty": "还没有职位。",
+    "untitled": "粘贴的招聘信息",
+    "at": "{company}，{location}",
+    "ready": "就绪",
+    "waiting": "等待轮到",
+    "reading": "Alex正在读取这则招聘信息",
+    "stopped": "Alex在完成此职位之前停止了。",
+    "same": "这似乎与你列表中的另一个职位相同。",
+    "view": "查看和编辑",
+    "open": "打开页面",
+    "paste": "粘贴文本",
+    "stop": "停止",
+    "again": "重试",
+    "byHand": "自己填写",
+    "delete": "删除",
+    "error": "操作未成功。请重试。"
+  },
+  "paste": {
+    "title": "粘贴这则招聘信息的文本",
+    "message": "复制从职位名称到结尾的全部内容。",
+    "label": "招聘信息的文本",
+    "save": "使用此文本",
+    "cancel": "取消"
+  },
+  "delete": {
+    "title": "删除“{name}”？",
+    "message": "这会删除该职位以及Alex为它记录的所有内容。",
+    "confirm": "删除",
+    "cancel": "保留"
+  },
+  "news": {
+    "ready": "{name} 已就绪。",
+    "failed": "Alex无法读取 {name}。",
+    "deleted": "{name} 已删除。"
+  },
+  "editor": {
+    "back": "所有职位",
+    "gone": "此职位已不存在。",
+    "original": "招聘信息的文本",
+    "language": "这则招聘信息使用的语言是{language}。",
+    "about": "关于此职位",
+    "asks": "职位要求"
+  },
+  "field": {
+    "title": "职位名称",
+    "company": "公司",
+    "location": "地点",
+    "employmentType": "雇佣类型",
+    "keywords": "关键词（每行一个）"
+  },
+  "points": {
+    "requirementsMust": {
+      "label": "必备条件",
+      "item": "要求{number}",
+      "add": "添加要求"
+    },
+    "requirementsNice": {
+      "label": "加分项",
+      "item": "加分项{number}",
+      "add": "添加加分项"
+    },
+    "responsibilities": {
+      "label": "你的工作内容",
+      "item": "任务{number}",
+      "add": "添加任务"
+    },
+    "questions": {
+      "label": "招聘信息中的问题",
+      "item": "问题{number}",
+      "add": "添加问题"
+    }
+  },
+  "batch": {
+    "legend": "Alex读完招聘信息后",
+    "read": "到此为止",
+    "documents": "准备简历和求职信",
+    "fill": "准备好后，再填写申请表"
+  },
+  "queue": {
+    "title": "队列",
+    "working": "Alex正在处理 {name}。",
+    "starting": "Alex即将开始下一个职位。",
+    "idle": "在你添加职位或回答问题之前，Alex没有要做的事。",
+    "paused": "队列已暂停。在你继续之前，Alex不会开始任何新工作。",
+    "waitUntil": "Alex会等到{until, time, short}，因为{reason}。之后会自动继续。",
+    "waitForYou": "Alex正在等待，因为{reason}。请在“设置”中解决，或点继续重试。",
+    "reason": {
+      "rate_limited": "AI服务要求放慢速度",
+      "service": "AI服务出现问题",
+      "daily_limit": "此模型今天的免费请求已用完",
+      "no_model": "没有设置AI模型",
+      "bad_key": "OpenRouter密钥无效",
+      "no_credits": "你的OpenRouter额度已用完",
+      "data_policy": "你的OpenRouter隐私设置排除了此模型",
+      "model_missing": "所选模型已不可用",
+      "offline": "这台电脑没有连接到互联网",
+      "local_offline": "这台电脑上的AI服务器没有响应"
+    },
+    "pause": "暂停",
+    "resume": "继续",
+    "needsYou": "等待你处理（{count, number}）",
+    "needsYouNews": "{count, plural, other {有#个职位需要你处理。}}",
+    "waiting": {
+      "fit_check": "检查此职位是否匹配。",
+      "choose_letter_style": "为求职信选择一种风格。",
+      "review_documents": "查看简历和求职信。",
+      "choose_apply_mode": "选择申请方式。",
+      "download_browser": "允许下载浏览器以填写表单。",
+      "ask_person": "回答表单上的一个问题。",
+      "review_drafts": "查看Alex起草的回答。",
+      "takeover": "在浏览器中接手：登录或证明你是真人。",
+      "budget": "决定Alex是否继续：已接近费用上限。",
+      "review_before_submit": "检查已填好的表单，然后自己提交。",
+      "await_manual_outcome": "告诉Alex你是否已发送申请。",
+      "read_problem": "Alex无法读取这则招聘信息。",
+      "duplicate": "这似乎与你列表中的另一个职位相同。",
+      "notice": "在Alex准备文件之前，请先了解你的简历会发送到哪里。",
+      "no_resume": "请先添加一份简历：Alex会根据你的简历准备文件。",
+      "problem": "Alex遇到了问题。"
+    },
+    "open": "打开",
+    "allow": "仍然准备",
+    "readNotice": "阅读并继续",
+    "takeOut": "移出队列",
+    "takenOut": "{name} 已移出队列。",
+    "upNext": "接下来",
+    "up": "上移",
+    "down": "下移",
+    "movedUp": "{name} 已上移。",
+    "movedDown": "{name} 已下移。",
+    "state": {
+      "queued": "等待轮到。",
+      "stopped": "已停止。轮到时会从停止的地方继续。",
+      "answered": "你已回答。接下来会继续。"
+    },
+    "finished": "Alex已完成的申请及其进展，都在“历史记录”中。",
+    "openHistory": "打开历史记录"
+  }
+}

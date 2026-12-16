@@ -1,0 +1,52 @@
+{
+  "title": "応募履歴",
+  "lead": "始めたすべての応募と、その結果、かかった費用です。",
+  "empty": "まだ応募はありません。Alex が求人の書類を準備すると、その応募がここに表示されます。",
+  "totals": {
+    "title": "合計",
+    "week": "今週",
+    "month": "今月",
+    "added": "開始",
+    "sent": "送信済み",
+    "cost": "費用"
+  },
+  "filter": "表示",
+  "filters": {
+    "all": "すべての応募",
+    "in_progress": "進行中",
+    "submitted": "送信済み",
+    "interviewing": "面接中",
+    "offer": "内定",
+    "rejected": "不採用",
+    "not_a_match": "条件に合わない"
+  },
+  "search": "求人名または会社名で検索",
+  "count": "{shown, plural, other {{total, number} 件中 # 件を表示}}",
+  "caption": "あなたの応募(新しい順)",
+  "column": {
+    "job": "求人",
+    "company": "会社",
+    "status": "状況",
+    "added": "開始日",
+    "sent": "送信日",
+    "cost": "費用(米ドル)",
+    "notes": "メモ"
+  },
+  "status": {
+    "waiting": "待機中",
+    "working": "Alex が作業中",
+    "documents_ready": "書類の準備完了",
+    "applying": "応募中",
+    "submitted": "送信済み",
+    "interviewing": "面接中",
+    "offer": "内定",
+    "rejected": "不採用",
+    "not_a_match": "条件に合わない"
+  },
+  "notSent": "未送信",
+  "csv": {
+    "button": "表計算ファイル(CSV)として保存",
+    "saved": "一覧を保存しました。",
+    "error": "Alex は一覧を保存できませんでした。別のフォルダーをお試しください。"
+  }
+}

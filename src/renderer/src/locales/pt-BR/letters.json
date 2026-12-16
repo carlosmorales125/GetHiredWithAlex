@@ -1,0 +1,104 @@
+{
+  "title": "Cartas de apresentação",
+  "about": "Adicione cartas de apresentação que você já escreveu, e o Alex escreve novas do seu jeito: seu tom, tamanho, saudação e despedida. O Alex aprende só a forma como elas soam. Os fatos de uma carta nova continuam vindo do seu currículo.",
+  "add": {
+    "title": "Adicionar cartas antigas",
+    "formats": "PDF, Word (DOCX), TXT ou Markdown, até 20 MB cada. O Alex guarda até 30.",
+    "choose": "Escolher cartas",
+    "drop": "Você também pode soltar arquivos nesta caixa.",
+    "reading": "Abrindo {file}…",
+    "added": "{file} foi adicionado.",
+    "local": "O Alex lê as cartas com {model}, no seu computador.",
+    "remote": "O Alex lê as cartas com {model}, que não está no seu computador. Antes, o Alex remove os nomes, empresas, endereços de e-mail e números de telefone que encontra. O restante do texto é enviado uma vez, para aprender seu estilo.",
+    "noModel": "Nenhum modelo de IA foi configurado ainda. Você pode adicionar cartas agora, e o Alex vai lê-las assim que um modelo for configurado.",
+    "setUp": "Configurar um modelo"
+  },
+  "problem": {
+    "unsupported": "{file}: o Alex não consegue abrir este tipo de arquivo. Salve como PDF, DOCX ou TXT e adicione de novo.",
+    "too_big": "{file}: este arquivo tem mais de 20 MB. Salve uma cópia menor e adicione essa cópia.",
+    "locked": "{file}: este arquivo tem senha. Salve uma cópia sem senha e adicione essa cópia.",
+    "damaged": "{file}: este arquivo está danificado e não pode ser aberto. Salve de novo pelo programa em que você o criou.",
+    "no_text": "{file}: não há texto neste arquivo, então pode ser uma digitalização ou uma foto. Adicione o documento original.",
+    "too_long": "{file}: este texto é longo demais para uma carta de apresentação. Adicione um arquivo com uma carta só.",
+    "too_many": "{file}: o Alex guarda até 30 cartas de apresentação antigas. Exclua uma para adicionar outra.",
+    "failed": "{file}: o Alex não conseguiu salvar este arquivo. Verifique se o disco não está cheio e adicione de novo."
+  },
+  "letters": {
+    "title": "Suas cartas antigas",
+    "reading": "O Alex está lendo",
+    "failed": "O Alex não conseguiu ler",
+    "learned": "Estilo aprendido",
+    "readAgain": "Tentar ler de novo",
+    "remove": "Excluir",
+    "removeTitle": "Excluir esta carta?",
+    "removeMessage": "{file} será excluído do Alex. O estilo aprendido com ele continua.",
+    "removed": "{file} foi excluído."
+  },
+  "styles": {
+    "title": "Seus estilos",
+    "none": "Nenhum estilo ainda. Até você adicionar cartas, o Alex escreve no estilo abaixo.",
+    "name": "Nome deste estilo",
+    "unnamed": "Estilo {number}",
+    "nameThem": "O Alex encontrou {count, plural, one {# estilo} other {# estilos diferentes}} nas suas cartas. Dê um nome a cada um, para poder diferenciá-los, e escolha o que o Alex usa quando você não disser outra coisa.",
+    "summary": "{tone, select, formal {Formal} warm {Caloroso e pessoal} plain {Simples e direto} other {Animado}}, com cerca de {words, number} palavras em {paragraphs, plural, one {# parágrafo} other {# parágrafos}}. {opening, select, why_company {Começa dizendo por que a empresa atrai você} about_me {Começa dizendo quem você é} the_role {Começa citando a vaga} other {Começa com uma história curta}} e {body, select, achievements {apresenta resultados.} story {conta um exemplo como uma história.} skills {percorre as habilidades.} other {lista tópicos.}}",
+    "greeting": "Saudação: “{text}”",
+    "signOff": "Despedida: “{text}”",
+    "phrases": "Frases de que você gosta: {list}",
+    "letters": "Aprendido com {count, plural, one {# carta} other {# cartas}}",
+    "default": "Usado como padrão",
+    "makeDefault": "Usar como padrão",
+    "madeDefault": "{name} agora é usado como padrão.",
+    "change": "Alterar este estilo",
+    "remove": "Excluir estilo",
+    "removeTitle": "Excluir este estilo?",
+    "removeMessage": "{name} e {count, plural, one {a carta} other {as # cartas}} com que foi aprendido serão excluídos do Alex.",
+    "removed": "{name} foi excluído."
+  },
+  "field": {
+    "tone": "Tom",
+    "opening": "Como começa",
+    "body": "O que sustenta a carta",
+    "words": "Palavras, aproximadamente",
+    "paragraphs": "Parágrafos",
+    "greeting": "Saudação",
+    "greetingHint": "[name] representa o nome da pessoa para quem você escreve.",
+    "signOff": "Despedida"
+  },
+  "tone": {
+    "formal": "Formal",
+    "warm": "Caloroso e pessoal",
+    "plain": "Simples e direto",
+    "lively": "Animado"
+  },
+  "opening": {
+    "why_company": "Por que a empresa atrai você",
+    "about_me": "Quem você é",
+    "the_role": "A vaga a que você se candidata",
+    "story": "Uma história curta"
+  },
+  "body": {
+    "achievements": "Resultados",
+    "story": "Um exemplo, contado como uma história",
+    "skills": "Habilidades",
+    "bullets": "Uma lista de tópicos"
+  },
+  "length": {
+    "short": "Curta, cerca de 200 palavras",
+    "medium": "Média, cerca de 320 palavras",
+    "long": "Longa, cerca de 450 palavras"
+  },
+  "choice": {
+    "legend": "Para cada carta nova",
+    "default": "Usar o estilo padrão",
+    "suggest": "Deixar o Alex sugerir o estilo que combina com a vaga",
+    "ask": "Perguntar sempre"
+  },
+  "builtIn": {
+    "title": "Sem cartas antigas",
+    "about": "O Alex usa este estilo quando você não tem estilos ou quando você o escolhe para uma vaga.",
+    "name": "Estilo próprio do Alex",
+    "tone": "Tom",
+    "length": "Tamanho"
+  },
+  "keep": "Manter"
+}

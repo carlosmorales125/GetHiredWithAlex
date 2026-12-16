@@ -1,0 +1,20 @@
+{
+  "resume": "Currículum",
+  "coverLetter": "Carta de presentación",
+  "dates": "{start} – {end}",
+  "section": {
+    "summary": "Resumen",
+    "work": "Experiencia",
+    "education": "Formación",
+    "skills": "Habilidades",
+    "projects": "Proyectos",
+    "certifications": "Licencias y certificaciones",
+    "awards": "Premios",
+    "languages": "Idiomas",
+    "other": "Otros"
+  },
+  "degree": "{degree}, {field}",
+  "titleAt": "{title}, {place}",
+  "skillGroup": "{name}: {skills}",
+  "languageLevel": "{language}: {level}"
+}

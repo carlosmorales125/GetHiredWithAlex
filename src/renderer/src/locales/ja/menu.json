@@ -1,0 +1,72 @@
+{
+  "app": {
+    "about": "Alex について",
+    "services": "サービス",
+    "hide": "Alex を非表示",
+    "hideOthers": "ほかを非表示",
+    "showAll": "すべてを表示",
+    "quit": "Alex を終了"
+  },
+  "file": "ファイル",
+  "edit": {
+    "title": "編集",
+    "undo": "取り消す",
+    "redo": "やり直す",
+    "cut": "カット",
+    "copy": "コピー",
+    "paste": "ペースト",
+    "pastePlain": "書式なしでペースト",
+    "delete": "削除",
+    "selectAll": "すべてを選択"
+  },
+  "view": {
+    "title": "表示",
+    "larger": "文字を大きく",
+    "smaller": "文字を小さく",
+    "resetSize": "標準の文字サイズ",
+    "theme": "テーマ",
+    "themeSystem": "システムと同じ",
+    "themeLight": "ライト",
+    "themeDark": "ダーク",
+    "highContrast": "ハイコントラスト",
+    "language": "言語",
+    "languageSystem": "システムと同じ",
+    "fullScreen": "フルスクリーン",
+    "reload": "再読み込み",
+    "devTools": "開発者ツール"
+  },
+  "window": {
+    "title": "ウインドウ",
+    "minimize": "しまう",
+    "zoom": "拡大/縮小",
+    "close": "ウインドウを閉じる",
+    "front": "すべてを手前に移動"
+  },
+  "help": {
+    "title": "ヘルプ",
+    "website": "Alex のウェブサイト",
+    "privacy": "プライバシー",
+    "report": "問題を報告"
+  },
+  "startupFailed": {
+    "title": "Alex を起動できませんでした",
+    "message": "Alex をもう一度開いてください。何度も起きる場合は、コンピューターを再起動するか、Alex を再インストールしてください。保存されたデータはこのコンピューターに残ります。"
+  },
+  "saveCopy": {
+    "title": "コピーを保存",
+    "pdf": "PDF 書類",
+    "docx": "Word 書類"
+  },
+  "tray": {
+    "tooltip": "Alex",
+    "show": "Alex を表示",
+    "pause": "キューを一時停止",
+    "resume": "キューを再開",
+    "quit": "Alex を終了"
+  },
+  "saveCsv": {
+    "title": "応募の一覧を保存",
+    "fileType": "表計算ファイル(CSV)",
+    "name": "Alex 応募一覧.csv"
+  }
+}

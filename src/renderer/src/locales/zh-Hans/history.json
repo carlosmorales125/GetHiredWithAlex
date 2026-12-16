@@ -1,0 +1,52 @@
+{
+  "title": "历史记录",
+  "lead": "你开始的每一份申请、进展如何，以及花费多少。",
+  "empty": "还没有申请。Alex为某个职位准备文件后，申请会显示在这里。",
+  "totals": {
+    "title": "合计",
+    "week": "本周",
+    "month": "本月",
+    "added": "已开始",
+    "sent": "已发送",
+    "cost": "费用"
+  },
+  "filter": "显示",
+  "filters": {
+    "all": "全部申请",
+    "in_progress": "进行中",
+    "submitted": "已发送",
+    "interviewing": "面试中",
+    "offer": "已获录用",
+    "rejected": "未通过",
+    "not_a_match": "不匹配"
+  },
+  "search": "按职位或公司搜索",
+  "count": "{shown, plural, other {显示#项，共{total, number}项}}",
+  "caption": "你的申请，最新的在前",
+  "column": {
+    "job": "职位",
+    "company": "公司",
+    "status": "状态",
+    "added": "开始日期",
+    "sent": "发送日期",
+    "cost": "费用（美元）",
+    "notes": "备注"
+  },
+  "status": {
+    "waiting": "等待中",
+    "working": "Alex正在处理",
+    "documents_ready": "文件已就绪",
+    "applying": "申请中",
+    "submitted": "已发送",
+    "interviewing": "面试中",
+    "offer": "已获录用",
+    "rejected": "未通过",
+    "not_a_match": "不匹配"
+  },
+  "notSent": "尚未发送",
+  "csv": {
+    "button": "另存为电子表格（CSV）",
+    "saved": "列表已保存。",
+    "error": "Alex无法保存列表。请换一个文件夹试试。"
+  }
+}

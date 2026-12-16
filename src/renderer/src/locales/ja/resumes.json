@@ -1,0 +1,161 @@
+{
+  "title": "履歴書",
+  "lead": "Alex はすべての応募をこれらの履歴書から始めます。お持ちの履歴書を追加してください。たとえば、探している職種ごとに 1 つずつ用意できます。",
+  "add": {
+    "title": "履歴書を追加",
+    "formats": "PDF、Word(DOCX)、TXT、Markdown(各 20 MB まで)。",
+    "choose": "ファイルを選ぶ",
+    "drop": "ここにファイルをドロップすることもできます。",
+    "reading": "{file} を開いています…",
+    "added": "{file} を追加しました。",
+    "local": "Alex は、このコンピューター上の {model} で履歴書を読みます。",
+    "remote": "Alex は、このコンピューターの外にある {model} で履歴書を読みます。その前に、Alex は見つかった氏名、メールアドレス、電話番号、住所を取り除きます。勤務先、学校、日付を含む残りの文章は送信されます。",
+    "noModel": "まだ AI モデルが設定されていません。今すぐファイルを追加して詳細を自分で入力するか、先にモデルを設定してください。",
+    "setUp": "モデルを設定"
+  },
+  "problem": {
+    "unsupported": "{file}: Alex はこの種類のファイルを開けません。PDF、DOCX、TXT のいずれかで保存して、もう一度追加してください。",
+    "too_big": "{file}: このファイルは 20 MB を超えています。小さいコピーを保存して、それを追加してください。",
+    "locked": "{file}: このファイルにはパスワードがかかっています。パスワードなしのコピーを保存して、それを追加してください。",
+    "damaged": "{file}: このファイルは壊れているため開けません。作成したプログラムからもう一度保存してください。",
+    "no_text": "{file}: このファイルには文字が含まれていないため、スキャンや写真の可能性があります。元になった書類を追加してください。",
+    "too_long": "{file}: この文章は履歴書としては長すぎます。履歴書だけが入ったファイルを追加してください。",
+    "failed": "{file}: Alex はこのファイルを保存できませんでした。ディスクがいっぱいでないか確認して、もう一度追加してください。",
+    "too_many": "{file}: Alex が保管できる過去のカバーレターは 30 通までです。別のものを追加するには、1 通削除してください。"
+  },
+  "list": {
+    "title": "あなたの履歴書",
+    "empty": "まだ履歴書はありません。",
+    "default": "既定",
+    "from": "元のファイル: {file}",
+    "ready": "準備完了",
+    "checks": "{count, plural, other {準備完了(確認事項 # 件)}}",
+    "waiting": "順番待ち",
+    "reading": "Alex がこの履歴書を読んでいます",
+    "stopped": "この履歴書の処理が終わる前に Alex が停止しました。",
+    "edit": "編集",
+    "rename": "名前を変更",
+    "makeDefault": "既定にする",
+    "duplicate": "複製",
+    "delete": "削除",
+    "stop": "停止",
+    "again": "再試行",
+    "byHand": "自分で入力",
+    "error": "うまくいきませんでした。もう一度お試しください。"
+  },
+  "news": {
+    "ready": "{name} の準備ができました。",
+    "failed": "Alex は {name} を読み取れませんでした。",
+    "default": "{name} が既定になりました。",
+    "duplicated": "{name} を複製しました。",
+    "deleted": "{name} を削除しました。",
+    "renamed": "名前を {name} に変更しました。"
+  },
+  "rename": {
+    "title": "この履歴書の名前を変更",
+    "message": "この名前はあなたにしか表示されません。",
+    "label": "名前",
+    "save": "名前を変更",
+    "cancel": "キャンセル"
+  },
+  "delete": {
+    "title": "「{name}」を削除しますか?",
+    "message": "この履歴書と、Alex が保管している元ファイルのコピーが削除されます。あなた自身のファイルはそのまま残ります。",
+    "newDefault": "代わりに既定として使う履歴書",
+    "confirm": "削除",
+    "cancel": "残す"
+  },
+  "editor": {
+    "back": "すべての履歴書",
+    "saving": "変更は入力するたびに保存されます。",
+    "saveError": "最後の変更を保存できませんでした。ディスクがいっぱいでないか確認してから、何かを変更してもう一度お試しください。",
+    "gone": "この履歴書はもう存在しません。",
+    "original": "元のファイルのテキスト",
+    "add": "追加",
+    "up": "上へ移動",
+    "down": "下へ移動",
+    "remove": "削除",
+    "undo": "元に戻す",
+    "removed": "削除しました。"
+  },
+  "checks": {
+    "title": "確認してください",
+    "unsupported": "以下は Alex が書いたものですが、あなたのファイルにはありません。誤りがあれば修正または削除してください:",
+    "missing": "ファイルの次の行が、下の内容から抜けている可能性があります:",
+    "done": "確認しました"
+  },
+  "section": {
+    "basics": "基本情報",
+    "work": "職歴",
+    "education": "学歴",
+    "skills": "スキル",
+    "projects": "プロジェクト",
+    "certifications": "免許・資格",
+    "awards": "受賞歴",
+    "languages": "語学",
+    "other": "その他のセクション"
+  },
+  "entry": {
+    "work": "職歴 {number}",
+    "education": "学校 {number}",
+    "skills": "スキルグループ {number}",
+    "projects": "プロジェクト {number}",
+    "certifications": "免許・資格 {number}",
+    "awards": "受賞 {number}",
+    "languages": "言語 {number}",
+    "other": "セクション {number}"
+  },
+  "addEntry": {
+    "work": "職歴を追加",
+    "education": "学校を追加",
+    "skills": "スキルグループを追加",
+    "projects": "プロジェクトを追加",
+    "certifications": "免許・資格を追加",
+    "awards": "受賞を追加",
+    "languages": "言語を追加",
+    "other": "セクションを追加"
+  },
+  "field": {
+    "fullName": "氏名",
+    "label": "肩書き",
+    "email": "メールアドレス",
+    "phone": "電話番号",
+    "place": "所在地",
+    "links": "リンク(1 行に 1 つ)",
+    "summary": "概要",
+    "company": "勤務先",
+    "position": "職種名",
+    "start": "開始",
+    "end": "終了",
+    "institution": "学校",
+    "degree": "学位",
+    "field": "専攻",
+    "group": "グループ名(任意)",
+    "keywords": "スキル(1 行に 1 つ)",
+    "name": "名前",
+    "url": "ウェブアドレス",
+    "issuer": "発行元",
+    "date": "日付",
+    "award": "賞",
+    "language": "言語",
+    "level": "レベル",
+    "heading": "見出し"
+  },
+  "points": {
+    "highlights": {
+      "label": "実績・取り組み",
+      "item": "項目 {number}",
+      "add": "項目を追加"
+    },
+    "details": {
+      "label": "詳細",
+      "item": "詳細 {number}",
+      "add": "詳細を追加"
+    },
+    "items": {
+      "label": "内容",
+      "item": "行 {number}",
+      "add": "行を追加"
+    }
+  }
+}

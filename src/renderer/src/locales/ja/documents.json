@@ -1,0 +1,20 @@
+{
+  "resume": "履歴書",
+  "coverLetter": "カバーレター",
+  "dates": "{start} – {end}",
+  "section": {
+    "summary": "概要",
+    "work": "職歴",
+    "education": "学歴",
+    "skills": "スキル",
+    "projects": "プロジェクト",
+    "certifications": "免許・資格",
+    "awards": "受賞歴",
+    "languages": "語学",
+    "other": "その他"
+  },
+  "degree": "{degree}、{field}",
+  "titleAt": "{title}、{place}",
+  "skillGroup": "{name}: {skills}",
+  "languageLevel": "{language}: {level}"
+}

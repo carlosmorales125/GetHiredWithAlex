@@ -1,0 +1,40 @@
+{
+  "appName": "Alex",
+  "windowTitle": "{screen} – Alex",
+  "skipToContent": "Pular para o conteúdo",
+  "nav": {
+    "label": "Principal",
+    "home": "Início",
+    "jobs": "Vagas",
+    "history": "Histórico",
+    "resumes": "Currículos",
+    "details": "Seus dados",
+    "settings": "Configurações",
+    "about": "Sobre"
+  },
+  "restarted": {
+    "message": "O Alex reiniciou depois de um problema. Seu trabalho está salvo.",
+    "dismiss": "Dispensar"
+  },
+  "opensInBrowser": "(abre no seu navegador)",
+  "loadError": "O Alex não conseguiu carregar estas informações. Feche o Alex e abra de novo.",
+  "providerNotice": {
+    "title": "Seus dados e os provedores de IA",
+    "text": "O Alex está usando um provedor de IA fora do seu computador ({who, select, openrouter {o OpenRouter e o host do modelo} local {o servidor de IA que você configurou} other {o OpenRouter, o host do modelo e o servidor de IA que você configurou}}). Seu histórico profissional, formação, habilidades, respostas a perguntas de candidatura e o conteúdo das páginas de vagas são enviados a eles para fazer esse trabalho. O Alex mantém seus dados de contato, endereço e respostas demográficas no seu computador, mas tudo o que for enviado pode ser guardado por esses provedores conforme as políticas deles. Para privacidade total, use modelos locais.",
+    "understand": "Entendi",
+    "openRouterPrivacy": "Configurações de privacidade do OpenRouter",
+    "providers": "Escolher provedores de IA",
+    "private": "Modo privado: nada sai do seu computador.",
+    "beforeTitle": "Antes de o Alex preparar os documentos",
+    "prepare": "Entendi, preparar documentos",
+    "notNow": "Agora não",
+    "beforeFill": "Antes de o Alex preencher o formulário",
+    "fill": "Entendi, preencha para mim"
+  },
+  "reportTranslation": {
+    "link": "Informar um problema de tradução",
+    "opensMail": "(abre seu app de e-mail)",
+    "subject": "Alex: um problema de tradução em {language}",
+    "body": "Idioma: {language} ({code})\nVersão do Alex: {version}\nTela:\nO texto como está:\nO que deveria dizer:\n"
+  }
+}

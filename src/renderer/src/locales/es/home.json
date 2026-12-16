@@ -1,0 +1,24 @@
+{
+  "title": "Alex ya funciona",
+  "titleProblem": "Alex necesita tu atención",
+  "lead": "Esta versión temprana comprueba que todo lo que Alex necesita funciona en tu computadora. Adaptar currículums y cartas de presentación viene a continuación.",
+  "status": {
+    "label": "Estado",
+    "version": "Versión",
+    "database": "Datos guardados",
+    "databaseOk": "Funcionan y están cifrados en esta computadora",
+    "databasePlain": "Funcionan, pero no están cifrados: esta computadora no tiene un llavero del sistema que Alex pueda usar para guardar la clave de forma segura",
+    "databaseError": "No se pueden abrir. Los cambios que hagas ahora se perderán al cerrar Alex.",
+    "databaseLocked": "Cerrados, porque Alex no puede leer su clave del llavero del sistema en este momento. Desbloquea el llavero y reinicia Alex. Los cambios que hagas ahora se perderán al cerrar Alex.",
+    "worker": "Trabajo en segundo plano",
+    "workerRunning": "En marcha",
+    "workerStarting": "Iniciando",
+    "workerRestarting": "Reiniciando",
+    "workerStopped": "Detenido"
+  },
+  "ping": {
+    "button": "Probar el trabajo en segundo plano",
+    "success": "El trabajo en segundo plano respondió en {ms, plural, one {# milisegundo} other {# milisegundos}}.",
+    "failure": "El trabajo en segundo plano no respondió. Espera unos segundos y vuelve a probar."
+  }
+}

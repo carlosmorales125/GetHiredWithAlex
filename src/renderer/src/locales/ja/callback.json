@@ -1,0 +1,6 @@
+{
+  "approvedTitle": "Alex に戻って完了してください",
+  "approvedMessage": "このタブは閉じてかまいません。",
+  "deniedTitle": "Alex は接続されませんでした",
+  "deniedMessage": "このタブを閉じて、いつでも Alex からもう一度お試しください。"
+}

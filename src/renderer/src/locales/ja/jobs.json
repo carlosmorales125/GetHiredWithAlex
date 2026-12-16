@@ -1,0 +1,178 @@
+{
+  "title": "求人",
+  "lead": "応募したい求人を追加してください。Alex が各求人票を読み、求められていることを一覧にします。",
+  "tabs": {
+    "label": "求人の追加方法",
+    "links": "リンク",
+    "text": "求人票を貼り付け"
+  },
+  "add": {
+    "links": "求人票へのリンク(1 行に 1 つ)",
+    "linksHint": "Alex は各ページをこのコンピューター上で、あなたのログイン情報や Cookie を使わずに開いて読み取ります。",
+    "linksButton": "求人を追加",
+    "tooMany": "リンクが {count} 件あります。一度に追加できるのは {max} 件までです。",
+    "text": "求人票のテキスト",
+    "textHint": "職種名から最後までをすべてコピーしてください。求人票は 1 件ずつ追加してください。",
+    "textButton": "この求人を追加",
+    "added": "{count, plural, other {# 件の求人を追加しました。}}",
+    "invalid": "{count, plural, other {ウェブアドレスではないものがあります。修正して、もう一度追加してください。}}",
+    "known": "{count, plural, other {次の求人はすでに一覧にあります:}}",
+    "knownText": "この求人票はすでに一覧にあります。",
+    "again": "それでも追加",
+    "blankLinks": "リンクを 1 つ以上入力するか貼り付けてください。",
+    "blankText": "求人票のテキストを貼り付けてください。",
+    "error": "保存できませんでした。ディスクがいっぱいでないか確認して、もう一度お試しください。",
+    "local": "Alex は、このコンピューター上の {model} で求人票を整理します。",
+    "remote": "Alex は、このコンピューターの外にある {model} で求人票を整理します。送信されるのは求人票だけで、あなたに関する情報は何も送信されません。",
+    "noModel": "まだ AI モデルが設定されていません。今すぐ求人を追加して詳細を自分で入力するか、先にモデルを設定してください。",
+    "setUp": "モデルを設定",
+    "full": "{count, plural, other {キューがいっぱいのため、# 件のリンクを追加できませんでした。}}キューに入るのは {max, plural, other {# 件}}までです。Alex がいくつか終えてから追加してください。",
+    "fullText": "キューがいっぱいのため、この求人票を追加できませんでした。キューに入るのは {max, plural, other {# 件}}までです。Alex がいくつか終えてから追加してください。"
+  },
+  "problem": {
+    "unreachable": "Alex はこのページを開けませんでした。リンクとインターネット接続を確認するか、求人票のテキストを貼り付けてください。",
+    "not_found": "このページはもう存在しないため、募集が終了した可能性があります。求人票のテキストがあれば貼り付けてください。",
+    "blocked": "このサイトでは Alex がページを読み取れません。ブラウザで開き、求人票をコピーしてここに貼り付けてください。",
+    "empty": "Alex はこのページで求人票を見つけられませんでした。ブラウザで開き、求人票をコピーしてここに貼り付けてください。"
+  },
+  "list": {
+    "title": "あなたの求人",
+    "empty": "まだ求人はありません。",
+    "untitled": "貼り付けた求人票",
+    "at": "{company}、{location}",
+    "ready": "準備完了",
+    "waiting": "順番待ち",
+    "reading": "Alex がこの求人票を読んでいます",
+    "stopped": "この求人の処理が終わる前に Alex が停止しました。",
+    "same": "一覧にある別の求人と同じもののようです。",
+    "view": "表示・編集",
+    "open": "ページを開く",
+    "paste": "テキストを貼り付け",
+    "stop": "停止",
+    "again": "再試行",
+    "byHand": "自分で入力",
+    "delete": "削除",
+    "error": "うまくいきませんでした。もう一度お試しください。"
+  },
+  "paste": {
+    "title": "この求人票のテキストを貼り付け",
+    "message": "職種名から最後までをすべてコピーしてください。",
+    "label": "求人票のテキスト",
+    "save": "このテキストを使う",
+    "cancel": "キャンセル"
+  },
+  "delete": {
+    "title": "「{name}」を削除しますか?",
+    "message": "この求人と、それについて Alex が記録した内容がすべて削除されます。",
+    "confirm": "削除",
+    "cancel": "残す"
+  },
+  "news": {
+    "ready": "{name} の準備ができました。",
+    "failed": "Alex は {name} を読み取れませんでした。",
+    "deleted": "{name} を削除しました。"
+  },
+  "editor": {
+    "back": "すべての求人",
+    "gone": "この求人はもう存在しません。",
+    "original": "求人票のテキスト",
+    "language": "この求人票は{language}で書かれています。",
+    "about": "求人について",
+    "asks": "求められていること"
+  },
+  "field": {
+    "title": "職種名",
+    "company": "会社",
+    "location": "勤務地",
+    "employmentType": "雇用形態",
+    "keywords": "重要な言葉(1 行に 1 つ)"
+  },
+  "points": {
+    "requirementsMust": {
+      "label": "必須",
+      "item": "必須条件 {number}",
+      "add": "必須条件を追加"
+    },
+    "requirementsNice": {
+      "label": "歓迎",
+      "item": "歓迎条件 {number}",
+      "add": "歓迎条件を追加"
+    },
+    "responsibilities": {
+      "label": "仕事内容",
+      "item": "業務 {number}",
+      "add": "業務を追加"
+    },
+    "questions": {
+      "label": "求人票にある質問",
+      "item": "質問 {number}",
+      "add": "質問を追加"
+    }
+  },
+  "batch": {
+    "legend": "Alex が求人票を読み終えたら",
+    "read": "そこで止める",
+    "documents": "履歴書とカバーレターを準備する",
+    "fill": "それらを準備してから応募フォームに入力する"
+  },
+  "queue": {
+    "title": "キュー",
+    "working": "Alex は {name} の作業をしています。",
+    "starting": "Alex はまもなく次の求人を始めます。",
+    "idle": "求人を追加するか質問に答えるまで、Alex がすることはありません。",
+    "paused": "キューは一時停止中です。再開するまで、Alex は新しい作業を始めません。",
+    "waitUntil": "{reason}ため、Alex は {until, time, short} まで待機します。その後、自動的に続行します。",
+    "waitForYou": "{reason}ため、Alex は待機しています。設定で解決するか、再開してもう一度お試しください。",
+    "reason": {
+      "rate_limited": "AI サービスから速度を落とすよう求められた",
+      "service": "AI サービスに問題が起きている",
+      "daily_limit": "このモデルの今日の無料リクエストを使い切った",
+      "no_model": "AI モデルが設定されていない",
+      "bad_key": "OpenRouter のキーが機能しない",
+      "no_credits": "OpenRouter のクレジットを使い切った",
+      "data_policy": "OpenRouter のプライバシー設定でこのモデルが除外されている",
+      "model_missing": "選んだモデルがもう利用できない",
+      "offline": "このコンピューターがインターネットに接続されていない",
+      "local_offline": "このコンピューター上の AI サーバーが応答しない"
+    },
+    "pause": "一時停止",
+    "resume": "再開",
+    "needsYou": "あなたの対応待ち({count, number})",
+    "needsYouNews": "{count, plural, other {# 件の求人であなたの対応が必要です。}}",
+    "waiting": {
+      "fit_check": "この求人が合っているか確認してください。",
+      "choose_letter_style": "カバーレターのスタイルを選んでください。",
+      "review_documents": "履歴書とカバーレターを確認してください。",
+      "choose_apply_mode": "応募の方法を選んでください。",
+      "download_browser": "フォームに入力するため、ブラウザのダウンロードを許可してください。",
+      "ask_person": "フォームの質問に答えてください。",
+      "review_drafts": "Alex が下書きした回答を確認してください。",
+      "takeover": "ブラウザで操作を代わってください: ログインするか、人間であることを示してください。",
+      "budget": "Alex が続けるかどうかを決めてください: 費用の上限の大部分に達しました。",
+      "review_before_submit": "入力済みのフォームを確認し、ご自身で送信してください。",
+      "await_manual_outcome": "応募を送信したかどうかを教えてください。",
+      "read_problem": "Alex は求人票を読み取れませんでした。",
+      "duplicate": "一覧にある別の求人と同じもののようです。",
+      "notice": "Alex が書類を準備する前に、履歴書の送信先を確認してください。",
+      "no_resume": "先に履歴書を追加してください: Alex はあなたの履歴書のいずれかをもとに書類を準備します。",
+      "problem": "Alex で問題が発生しました。"
+    },
+    "open": "開く",
+    "allow": "それでも準備する",
+    "readNotice": "読んで続ける",
+    "takeOut": "キューから外す",
+    "takenOut": "{name} をキューから外しました。",
+    "upNext": "次の予定",
+    "up": "上へ移動",
+    "down": "下へ移動",
+    "movedUp": "{name} を上へ移動しました。",
+    "movedDown": "{name} を下へ移動しました。",
+    "state": {
+      "queued": "順番を待っています。",
+      "stopped": "停止中。順番が来たら、止まったところから続けます。",
+      "answered": "回答済み。次に続けます。"
+    },
+    "finished": "Alex が終えた応募とその結果は「応募履歴」にあります。",
+    "openHistory": "応募履歴を開く"
+  }
+}

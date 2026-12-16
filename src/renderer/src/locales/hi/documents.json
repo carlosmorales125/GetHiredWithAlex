@@ -1,0 +1,20 @@
+{
+  "resume": "रिज़्यूमे",
+  "coverLetter": "कवर लेटर",
+  "dates": "{start} – {end}",
+  "section": {
+    "summary": "सारांश",
+    "work": "अनुभव",
+    "education": "शिक्षा",
+    "skills": "कौशल",
+    "projects": "प्रोजेक्ट",
+    "certifications": "लाइसेंस और प्रमाणपत्र",
+    "awards": "पुरस्कार",
+    "languages": "भाषाएँ",
+    "other": "अन्य"
+  },
+  "degree": "{degree}, {field}",
+  "titleAt": "{title}, {place}",
+  "skillGroup": "{name}: {skills}",
+  "languageLevel": "{language}: {level}"
+}

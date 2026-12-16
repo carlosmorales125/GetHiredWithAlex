@@ -1,0 +1,361 @@
+{
+  "title": "Seus dados",
+  "lead": "Os dados que as candidaturas pedem, guardados neste computador para que o Alex possa preencher formulários sem perguntar a você toda vez. Preencha o quanto quiser.",
+  "notEncrypted": "Seus dados não estão criptografados, porque este computador não tem um chaveiro do sistema que o Alex possa usar para guardar uma chave com segurança.",
+  "import": {
+    "title": "Pegar dados de um currículo",
+    "lead": "O Alex lê estes dados do seu currículo com código simples. Desmarque o que você não quer guardar e depois adicione o resto.",
+    "noResume": "Adicione um currículo primeiro, e o Alex poderá pegar seus dados dele.",
+    "resume": "Currículo",
+    "found": "Encontrado em {name}",
+    "nothing": "Tudo o que o Alex encontrou neste currículo já está em Seus dados.",
+    "add": "Adicionar os dados escolhidos",
+    "added": "{count, plural, one {# dado adicionado a Seus dados.} other {# dados adicionados a Seus dados.}}",
+    "item": {
+      "person": "Nome: {value}",
+      "email": "E-mail: {value}",
+      "phone": "Telefone: {value}",
+      "address": "Endereço: {value}",
+      "link": "Link: {value}",
+      "job": "Emprego: {value}",
+      "school": "Instituição: {value}",
+      "certification": "Certificação: {value}",
+      "skill": "Habilidade: {value}"
+    }
+  },
+  "bank": {
+    "page": "Respostas salvas",
+    "title": "Respostas salvas",
+    "lead": "Respostas a perguntas de candidatura, que o Alex reutiliza quando a mesma pergunta aparece de novo. Informe uma empresa para guardar uma resposta só para essa empresa.",
+    "saved": "Suas respostas salvas",
+    "none": "Nenhuma resposta salva ainda. Adicione uma abaixo ou salve uma quando o Alex fizer uma pergunta sobre um formulário.",
+    "search": "Pesquisar respostas salvas",
+    "showing": "{count, plural, one {Mostrando # de {total} respostas.} other {Mostrando # de {total} respostas.}}",
+    "byYou": "Digitada por você",
+    "approved": "Escrita com o Alex e aprovada por você",
+    "used": "{count, plural, =0 {Ainda não usada} one {Usada uma vez} other {Usada # vezes}}",
+    "needsQuestion": "Escreva a pergunta para salvar suas alterações.",
+    "company": "Só para esta empresa (deixe em branco para qualquer uma)",
+    "deleteMessage": "O Alex vai perguntar a você de novo na próxima vez que um formulário tiver esta pergunta.",
+    "add": "Adicionar uma resposta",
+    "save": "Salvar a resposta",
+    "added": "Resposta salva."
+  },
+  "pages": "Páginas de Seus dados",
+  "category": {
+    "contact": {
+      "title": "Informações pessoais",
+      "lead": "Seu nome, como entrar em contato com você e links para o seu trabalho."
+    },
+    "employment": {
+      "title": "Histórico profissional",
+      "lead": "Um item para cada emprego, do mais recente ao mais antigo."
+    },
+    "education": {
+      "title": "Formação",
+      "lead": "Instituições de ensino, diplomas, certificações e licenças."
+    },
+    "qualifications": {
+      "title": "Habilidades e qualificações",
+      "lead": "O Alex responde a perguntas como “Quantos anos de experiência com esta ferramenta?” com base nestes dados e nos seus empregos, nunca por adivinhação."
+    },
+    "eligibility": {
+      "title": "Autorização de trabalho",
+      "lead": "Suas respostas para cada país em que você se candidata."
+    },
+    "availability": {
+      "title": "Disponibilidade e remuneração",
+      "lead": "Quando você pode começar, quanto pede e como prefere trabalhar."
+    },
+    "screening": {
+      "title": "Perguntas comuns",
+      "lead": "Respostas que muitas candidaturas pedem."
+    },
+    "answers": {
+      "title": "Respostas abertas",
+      "lead": "Suas próprias respostas a perguntas como “Fale sobre você”. O Alex escreve versões específicas para cada vaga a partir delas, dos seus currículos e da vaga."
+    },
+    "eeo": {
+      "title": "Perguntas demográficas",
+      "lead": "Estas perguntas são voluntárias, e suas respostas não afetam a possibilidade de você se candidatar. Toda resposta é “Prefiro não me identificar”, a menos que você escolha outra. O Alex nunca tenta adivinhá-las e nunca as envia a nenhum modelo de IA."
+    },
+    "custom": {
+      "title": "Suas próprias perguntas",
+      "lead": "Tudo o que não aparece em outro lugar, como um nível de credencial de segurança ou uma categoria de carteira de motorista."
+    }
+  },
+  "kind": {
+    "email": "Endereços de e-mail",
+    "phone": "Números de telefone",
+    "link": "Links",
+    "job": "Empregos",
+    "school": "Instituições de ensino",
+    "certification": "Certificações e licenças",
+    "skill": "Habilidades e ferramentas",
+    "authorization": "Países",
+    "answer": "Respostas",
+    "custom": "Perguntas",
+    "person": "Nome",
+    "address": "Endereço residencial",
+    "employment": "Sobre seu histórico profissional",
+    "education": "Escolaridade",
+    "qualifications": "Liderança e trabalho remoto"
+  },
+  "add": {
+    "email": "Adicionar um endereço de e-mail",
+    "phone": "Adicionar um número de telefone",
+    "link": "Adicionar um link",
+    "job": "Adicionar um emprego",
+    "school": "Adicionar uma instituição de ensino",
+    "certification": "Adicionar uma certificação ou licença",
+    "skill": "Adicionar uma habilidade ou ferramenta",
+    "authorization": "Adicionar um país",
+    "answer": "Adicionar uma resposta",
+    "custom": "Adicionar uma pergunta"
+  },
+  "item": {
+    "email": "E-mail {number}",
+    "phone": "Telefone {number}",
+    "link": "Link {number}",
+    "job": "Emprego {number}",
+    "school": "Instituição {number}",
+    "certification": "Certificação {number}",
+    "skill": "Habilidade {number}",
+    "authorization": "País {number}",
+    "answer": "Resposta {number}",
+    "custom": "Pergunta {number}"
+  },
+  "source": {
+    "typed": "Digitado por você",
+    "resume": "Do currículo {name}",
+    "resumeGone": "De um currículo",
+    "application": "Salvo de uma candidatura"
+  },
+  "lastUsed": "Usado pela última vez em {date}",
+  "neverUsed": "Ainda não usado",
+  "move": {
+    "up": "Mover para cima",
+    "down": "Mover para baixo"
+  },
+  "delete": {
+    "button": "Excluir",
+    "title": "Excluir este item?",
+    "message": "Ele será removido de Seus dados neste computador.",
+    "confirm": "Excluir",
+    "cancel": "Manter",
+    "done": "Excluído."
+  },
+  "forbidden": "O Alex não guarda números de documentos de identidade, datas de nascimento, dados de pagamento nem senhas. Quando um formulário pedir um desses dados, preencha por conta própria.",
+  "saveError": "Não foi possível salvar. Confira os valores e tente de novo.",
+  "yes": "Sim",
+  "no": "Não",
+  "notAnswered": "Sem resposta",
+  "notChosen": "Nada escolhido",
+  "year": "Ano",
+  "month": "Mês",
+  "anyMonth": "Mês desconhecido",
+  "field": {
+    "person": {
+      "firstName": "Nome",
+      "lastName": "Sobrenome",
+      "preferredName": "Nome preferido",
+      "country": "País onde você mora"
+    },
+    "email": {
+      "address": "Endereço de e-mail",
+      "primary": "Usar este primeiro"
+    },
+    "phone": {
+      "number": "Número de telefone",
+      "label": "Tipo de telefone",
+      "primary": "Usar este primeiro"
+    },
+    "address": {
+      "street": "Endereço",
+      "city": "Cidade",
+      "region": "Estado ou região",
+      "postalCode": "CEP ou código postal",
+      "country": "País"
+    },
+    "link": {
+      "type": "Tipo de link",
+      "label": "Nome",
+      "url": "Endereço (URL)"
+    },
+    "job": {
+      "company": "Empresa",
+      "title": "Cargo",
+      "start": "Início",
+      "end": "Término",
+      "current": "Trabalho aqui atualmente",
+      "city": "Cidade",
+      "region": "Estado ou região",
+      "responsibilities": "Responsabilidades",
+      "accomplishments": "Principais conquistas",
+      "reasonForLeaving": "Motivo da saída",
+      "supervisorName": "Nome do supervisor",
+      "supervisorContact": "Telefone ou e-mail do supervisor",
+      "mayContact": "Pode entrar em contato com este empregador?"
+    },
+    "employment": {
+      "currentlyEmployed": "Você tem emprego atualmente?",
+      "yearsOverride": "Anos de experiência profissional (deixe em branco para contar a partir dos seus empregos)",
+      "everTerminated": "Você já passou por uma demissão?",
+      "terminationExplanation": "Explicação, se quiser dar uma"
+    },
+    "school": {
+      "school": "Instituição de ensino",
+      "degree": "Diploma",
+      "field": "Curso ou área",
+      "graduation": "Conclusão",
+      "expected": "Ainda não concluído: a data é a prevista",
+      "gpa": "Média (GPA)",
+      "coursework": "Disciplinas relevantes"
+    },
+    "certification": {
+      "name": "Nome",
+      "issuer": "Emitido por",
+      "number": "Número do certificado ou da licença",
+      "issued": "Data de emissão",
+      "expires": "Data de validade"
+    },
+    "education": {
+      "highestLevel": "Maior nível concluído"
+    },
+    "skill": {
+      "name": "Habilidade, ferramenta ou idioma",
+      "years": "Anos de experiência",
+      "lastUsed": "Último uso"
+    },
+    "qualifications": {
+      "managedTeam": "Você já gerenciou uma equipe?",
+      "teamSize": "Maior equipe gerenciada",
+      "managementYears": "Anos gerenciando pessoas",
+      "remoteExperience": "Você já trabalhou remotamente?"
+    },
+    "authorization": {
+      "country": "País",
+      "authorized": "Tem autorização para trabalhar lá?",
+      "needsSponsorship": "Precisa de patrocínio de visto, agora ou no futuro?",
+      "atLeast18": "Tem pelo menos 18 anos?",
+      "backgroundCheck": "Aceita passar por verificação de antecedentes?",
+      "drugScreening": "Aceita fazer exame toxicológico?",
+      "nonCompete": "Tem um acordo de não concorrência em vigor?",
+      "nonCompeteDetails": "Detalhes do acordo"
+    },
+    "availability": {
+      "salaryAmount": "Salário desejado",
+      "salaryCurrency": "Moeda (como BRL)",
+      "salaryPeriod": "Salário por",
+      "hourlyRate": "Valor por hora desejado",
+      "startDate": "Data de início mais próxima",
+      "noticePeriod": "Aviso prévio",
+      "relocate": "Aceita se mudar?",
+      "relocateWhere": "Para onde você se mudaria",
+      "travelPercent": "Viagens que você aceita (porcentagem do tempo)",
+      "overtime": "Aceita fazer horas extras?",
+      "weekends": "Aceita trabalhar nos fins de semana?",
+      "arrangements": "Formas de trabalho que você aceita"
+    },
+    "screening": {
+      "heardAbout": "Como você costuma ficar sabendo de vagas",
+      "contactMethod": "Como você prefere que entrem em contato",
+      "interviewingElsewhere": "Em outros processos seletivos?"
+    },
+    "answer": {
+      "question": "Pergunta",
+      "answer": "Sua resposta"
+    },
+    "eeo": {
+      "gender": "Gênero",
+      "ethnicity": "Raça ou etnia (categorias dos EUA)",
+      "disability": "Situação de deficiência",
+      "veteran": "Status de veterano (EUA)"
+    },
+    "custom": {
+      "question": "Pergunta",
+      "answer": "Sua resposta"
+    }
+  },
+  "option": {
+    "phoneLabel": {
+      "mobile": "Celular",
+      "home": "Residencial",
+      "work": "Trabalho",
+      "other": "Outro"
+    },
+    "linkType": {
+      "linkedin": "LinkedIn",
+      "github": "GitHub",
+      "portfolio": "Portfólio",
+      "website": "Site",
+      "custom": "Outro"
+    },
+    "highestLevel": {
+      "secondary": "Ensino médio ou equivalente",
+      "vocational": "Curso técnico ou profissionalizante",
+      "associate": "Tecnólogo (associate degree)",
+      "bachelor": "Bacharelado",
+      "master": "Mestrado",
+      "doctorate": "Doutorado"
+    },
+    "salaryPeriod": {
+      "year": "Ano",
+      "month": "Mês",
+      "hour": "Hora"
+    },
+    "arrangement": {
+      "remote": "Remoto",
+      "hybrid": "Híbrido",
+      "onsite": "Presencial"
+    },
+    "contactMethod": {
+      "email": "E-mail",
+      "phone": "Ligação",
+      "text": "Mensagem de texto"
+    },
+    "gender": {
+      "decline": "Prefiro não me identificar",
+      "female": "Feminino",
+      "male": "Masculino",
+      "nonbinary": "Não binário"
+    },
+    "ethnicity": {
+      "decline": "Prefiro não me identificar",
+      "hispanic_latino": "Hispânica ou latina",
+      "white": "Branca",
+      "black": "Negra ou afro-americana",
+      "asian": "Asiática",
+      "native_hawaiian_pacific": "Nativa do Havaí ou de outras ilhas do Pacífico",
+      "american_indian_alaska": "Indígena americana ou nativa do Alasca",
+      "two_or_more": "Duas ou mais raças"
+    },
+    "disability": {
+      "decline": "Prefiro não me identificar",
+      "yes": "Sim, tenho uma deficiência",
+      "no": "Não, não tenho deficiência"
+    },
+    "veteran": {
+      "decline": "Prefiro não me identificar",
+      "protected": "Sou veterano(a) protegido(a) pela lei dos EUA",
+      "not_protected": "Não sou veterano(a) protegido(a) pela lei dos EUA"
+    }
+  },
+  "draft": {
+    "button": "Rascunhar com o Alex",
+    "writing": "O Alex está escrevendo um rascunho a partir do seu currículo e de Seus dados.",
+    "stop": "Parar",
+    "busy": "O Alex está ocupado com outra tarefa. Tente de novo quando terminar.",
+    "needsQuestion": "Escreva a pergunta primeiro, e depois o Alex pode rascunhar uma resposta.",
+    "stopped": "O Alex parou antes de terminar o rascunho.",
+    "again": "Tentar de novo",
+    "title": "Rascunho do Alex",
+    "problems": "Confira este rascunho com atenção. O Alex não encontrou isto no seu currículo nem em Seus dados: {claims}.",
+    "check": "Leia e altere o que não estiver certo. Nada é salvo até você usar o rascunho.",
+    "use": "Usar este rascunho",
+    "discard": "Descartar o rascunho",
+    "ready": "O rascunho do Alex está pronto.",
+    "used": "O rascunho está na sua resposta. Você pode alterá-lo lá.",
+    "discarded": "O rascunho foi descartado."
+  }
+}

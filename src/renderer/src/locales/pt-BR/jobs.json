@@ -1,0 +1,178 @@
+{
+  "title": "Vagas",
+  "lead": "Adicione as vagas para as quais você quer se candidatar. O Alex lê cada anúncio e lista o que ele pede.",
+  "tabs": {
+    "label": "Como adicionar vagas",
+    "links": "Links",
+    "text": "Colar um anúncio"
+  },
+  "add": {
+    "links": "Links de anúncios de vagas, um por linha",
+    "linksHint": "O Alex abre cada página no seu computador, sem seus logins nem cookies, e faz a leitura.",
+    "linksButton": "Adicionar vagas",
+    "tooMany": "São {count} links. Adicione no máximo {max} de cada vez.",
+    "text": "Texto do anúncio da vaga",
+    "textHint": "Copie tudo, do cargo até o final. Adicione um anúncio de cada vez.",
+    "textButton": "Adicionar esta vaga",
+    "added": "{count, plural, one {# vaga foi adicionada.} other {# vagas foram adicionadas.}}",
+    "invalid": "{count, plural, one {Isto não é um endereço da web. Corrija e adicione de novo.} other {Estes não são endereços da web. Corrija e adicione de novo.}}",
+    "known": "{count, plural, one {Esta vaga já está na sua lista:} other {Estas vagas já estão na sua lista:}}",
+    "knownText": "Este anúncio já está na sua lista.",
+    "again": "Adicionar mesmo assim",
+    "blankLinks": "Digite ou cole pelo menos um link.",
+    "blankText": "Cole o texto do anúncio.",
+    "error": "Não foi possível salvar. Verifique se o disco não está cheio e tente de novo.",
+    "local": "O Alex organiza o anúncio com {model}, no seu computador.",
+    "remote": "O Alex organiza o anúncio com {model}, que não está no seu computador. Só o anúncio é enviado, nada sobre você.",
+    "noModel": "Nenhum modelo de IA foi configurado ainda. Você pode adicionar vagas agora e preencher os detalhes por conta própria, ou configurar um modelo primeiro.",
+    "setUp": "Configurar um modelo",
+    "full": "{count, plural, one {Este link não foi adicionado porque a fila está cheia.} other {# links não foram adicionados porque a fila está cheia.}} Ela comporta {max, plural, one {# vaga} other {# vagas}}; adicione mais quando o Alex tiver concluído algumas.",
+    "fullText": "Este anúncio não foi adicionado porque a fila está cheia. Ela comporta {max, plural, one {# vaga} other {# vagas}}; adicione-o quando o Alex tiver concluído algumas."
+  },
+  "problem": {
+    "unreachable": "O Alex não conseguiu abrir esta página. Verifique o link e sua conexão com a internet, ou cole o texto do anúncio.",
+    "not_found": "Esta página não existe mais, então a vaga pode já ter sido preenchida. Se você tiver o texto do anúncio, cole-o.",
+    "blocked": "Este site não permite que o Alex leia a página. Abra-a no seu navegador, copie o anúncio e cole aqui.",
+    "empty": "O Alex não encontrou nenhum anúncio de vaga nesta página. Abra-a no seu navegador, copie o anúncio e cole aqui."
+  },
+  "list": {
+    "title": "Suas vagas",
+    "empty": "Nenhuma vaga ainda.",
+    "untitled": "Anúncio colado",
+    "at": "{company}, {location}",
+    "ready": "Pronta",
+    "waiting": "Aguardando a vez",
+    "reading": "O Alex está lendo este anúncio",
+    "stopped": "O Alex parou antes de terminar esta vaga.",
+    "same": "Parece ser igual a outra vaga da sua lista.",
+    "view": "Ver e editar",
+    "open": "Abrir a página",
+    "paste": "Colar o texto",
+    "stop": "Parar",
+    "again": "Tentar de novo",
+    "byHand": "Preencher por conta própria",
+    "delete": "Excluir",
+    "error": "Não deu certo. Tente de novo."
+  },
+  "paste": {
+    "title": "Cole o texto deste anúncio",
+    "message": "Copie tudo, do cargo até o final.",
+    "label": "Texto do anúncio da vaga",
+    "save": "Usar este texto",
+    "cancel": "Cancelar"
+  },
+  "delete": {
+    "title": "Excluir “{name}”?",
+    "message": "Isso exclui a vaga e tudo o que o Alex anotou sobre ela.",
+    "confirm": "Excluir",
+    "cancel": "Manter"
+  },
+  "news": {
+    "ready": "{name} está pronta.",
+    "failed": "O Alex não conseguiu ler {name}.",
+    "deleted": "{name} foi excluída."
+  },
+  "editor": {
+    "back": "Todas as vagas",
+    "gone": "Esta vaga não existe mais.",
+    "original": "Texto do anúncio",
+    "language": "O anúncio está em {language}.",
+    "about": "Sobre a vaga",
+    "asks": "O que a vaga pede"
+  },
+  "field": {
+    "title": "Cargo",
+    "company": "Empresa",
+    "location": "Local",
+    "employmentType": "Tipo de contratação",
+    "keywords": "Palavras importantes (uma por linha)"
+  },
+  "points": {
+    "requirementsMust": {
+      "label": "Obrigatório",
+      "item": "Requisito {number}",
+      "add": "Adicionar um requisito"
+    },
+    "requirementsNice": {
+      "label": "Desejável",
+      "item": "Desejável {number}",
+      "add": "Adicionar algo desejável"
+    },
+    "responsibilities": {
+      "label": "O que você faria",
+      "item": "Tarefa {number}",
+      "add": "Adicionar uma tarefa"
+    },
+    "questions": {
+      "label": "Perguntas do anúncio",
+      "item": "Pergunta {number}",
+      "add": "Adicionar uma pergunta"
+    }
+  },
+  "batch": {
+    "legend": "Quando o Alex terminar de ler os anúncios",
+    "read": "Parar aí",
+    "documents": "Preparar o currículo e a carta de apresentação",
+    "fill": "Preparar e depois preencher o formulário de candidatura"
+  },
+  "queue": {
+    "title": "Fila",
+    "working": "O Alex está trabalhando em {name}.",
+    "starting": "O Alex vai começar a próxima vaga.",
+    "idle": "O Alex não tem nada a fazer até você adicionar vagas ou responder a uma pergunta.",
+    "paused": "A fila está pausada. O Alex não começa nada novo até você retomá-la.",
+    "waitUntil": "O Alex vai aguardar até {until, time, short}, porque {reason}. Depois, continua sozinho.",
+    "waitForYou": "O Alex está aguardando, porque {reason}. Resolva isso em Configurações ou retome para tentar de novo.",
+    "reason": {
+      "rate_limited": "o serviço de IA pediu para ir mais devagar",
+      "service": "o serviço de IA está com um problema",
+      "daily_limit": "as solicitações gratuitas de hoje para este modelo acabaram",
+      "no_model": "nenhum modelo de IA está configurado",
+      "bad_key": "a chave do OpenRouter não funciona",
+      "no_credits": "seus créditos do OpenRouter acabaram",
+      "data_policy": "suas configurações de privacidade do OpenRouter não permitem este modelo",
+      "model_missing": "o modelo escolhido não está mais disponível",
+      "offline": "este computador não está conectado à internet",
+      "local_offline": "o servidor de IA deste computador não responde"
+    },
+    "pause": "Pausar",
+    "resume": "Retomar",
+    "needsYou": "Aguardando você ({count, number})",
+    "needsYouNews": "{count, plural, one {# vaga precisa de você.} other {# vagas precisam de você.}}",
+    "waiting": {
+      "fit_check": "Verifique se esta vaga combina com você.",
+      "choose_letter_style": "Escolha um estilo para a carta de apresentação.",
+      "review_documents": "Revise o currículo e a carta de apresentação.",
+      "choose_apply_mode": "Escolha como se candidatar.",
+      "download_browser": "Permita baixar o navegador para preencher o formulário.",
+      "ask_person": "Responda a uma pergunta do formulário.",
+      "review_drafts": "Revise as respostas que o Alex rascunhou.",
+      "takeover": "Assuma o navegador: faça login ou mostre que você é uma pessoa.",
+      "budget": "Decida se o Alex continua: a maior parte do limite de custo já foi usada.",
+      "review_before_submit": "Confira o formulário preenchido e depois envie por conta própria.",
+      "await_manual_outcome": "Diga se você enviou a candidatura.",
+      "read_problem": "O Alex não conseguiu ler o anúncio.",
+      "duplicate": "Parece ser igual a outra vaga da sua lista.",
+      "notice": "Leia para onde seu currículo vai antes de o Alex preparar os documentos.",
+      "no_resume": "Adicione um currículo primeiro: o Alex prepara os documentos a partir de um dos seus.",
+      "problem": "O Alex encontrou um problema."
+    },
+    "open": "Abrir",
+    "allow": "Preparar mesmo assim",
+    "readNotice": "Ler e continuar",
+    "takeOut": "Tirar da fila",
+    "takenOut": "{name} foi tirada da fila.",
+    "upNext": "Próximas",
+    "up": "Mover para cima",
+    "down": "Mover para baixo",
+    "movedUp": "{name} subiu.",
+    "movedDown": "{name} desceu.",
+    "state": {
+      "queued": "Aguardando a vez.",
+      "stopped": "Parada. Continua de onde estava quando chegar a vez dela.",
+      "answered": "Você respondeu. Ela é a próxima."
+    },
+    "finished": "As candidaturas que o Alex concluiu, e como foram, estão em Histórico.",
+    "openHistory": "Abrir Histórico"
+  }
+}

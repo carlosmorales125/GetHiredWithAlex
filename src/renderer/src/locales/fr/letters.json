@@ -1,0 +1,104 @@
+{
+  "title": "Lettres de motivation",
+  "about": "Ajoutez des lettres de motivation que vous avez déjà écrites, et Alex en rédige de nouvelles à votre façon : votre ton, votre longueur, votre formule d’appel et votre formule de politesse. Alex n’en apprend que la manière d’écrire. Les faits d’une nouvelle lettre viennent toujours de votre CV.",
+  "add": {
+    "title": "Ajouter d’anciennes lettres",
+    "formats": "PDF, Word (DOCX), TXT ou Markdown, jusqu’à 20 Mo chacune. Alex en garde jusqu’à 30.",
+    "choose": "Choisir des lettres",
+    "drop": "Vous pouvez aussi déposer des fichiers dans ce cadre.",
+    "reading": "Ouverture de {file}…",
+    "added": "{file} a été ajouté.",
+    "local": "Alex les lit avec {model}, sur votre ordinateur.",
+    "remote": "Alex les lit avec {model}, qui n’est pas sur votre ordinateur. Alex retire d’abord les noms, entreprises, adresses e-mail et numéros de téléphone trouvés. Le reste du texte est envoyé une fois, pour apprendre votre style.",
+    "noModel": "Aucun modèle d’IA n’est encore configuré. Vous pouvez ajouter des lettres maintenant, et Alex les lira dès qu’un modèle sera configuré.",
+    "setUp": "Configurer un modèle"
+  },
+  "problem": {
+    "unsupported": "{file} : Alex ne peut pas ouvrir ce type de fichier. Enregistrez-le en PDF, DOCX ou TXT et ajoutez-le à nouveau.",
+    "too_big": "{file} : Ce fichier dépasse 20 Mo. Enregistrez-en une copie plus légère et ajoutez-la.",
+    "locked": "{file} : Ce fichier est protégé par un mot de passe. Enregistrez-en une copie sans mot de passe et ajoutez-la.",
+    "damaged": "{file} : Ce fichier est endommagé et ne peut pas être ouvert. Enregistrez-le à nouveau depuis le programme qui a servi à le créer.",
+    "no_text": "{file} : Ce fichier ne contient pas de texte, c’est peut-être un scan ou une photo. Ajoutez le document d’origine.",
+    "too_long": "{file} : Ce texte est trop long pour une lettre de motivation. Ajoutez un fichier qui ne contient qu’une seule lettre.",
+    "too_many": "{file} : Alex garde jusqu’à 30 anciennes lettres de motivation. Supprimez-en une pour en ajouter une autre.",
+    "failed": "{file} : Alex n’a pas pu enregistrer ce fichier. Vérifiez que votre disque n’est pas plein et ajoutez-le à nouveau."
+  },
+  "letters": {
+    "title": "Vos anciennes lettres",
+    "reading": "Lecture par Alex en cours",
+    "failed": "Alex n’a pas pu la lire",
+    "learned": "Style appris",
+    "readAgain": "Relancer la lecture",
+    "remove": "Supprimer",
+    "removeTitle": "Supprimer cette lettre ?",
+    "removeMessage": "{file} est supprimé d’Alex. Le style appris à partir de ce fichier est conservé.",
+    "removed": "{file} a été supprimé."
+  },
+  "styles": {
+    "title": "Vos styles",
+    "none": "Aucun style pour l’instant. Tant que vous n’ajoutez pas de lettres, Alex écrit dans le style ci-dessous.",
+    "name": "Nom de ce style",
+    "unnamed": "Style {number}",
+    "nameThem": "Alex a trouvé {count, plural, one {# style} other {# styles différents}} dans vos lettres. Donnez un nom à chacun pour les distinguer, et choisissez celui qu’Alex utilise sauf indication contraire.",
+    "summary": "{tone, select, formal {Formel} warm {Chaleureux et personnel} plain {Simple et direct} other {Vivant}}, environ {words, number} mots en {paragraphs, plural, one {# paragraphe} other {# paragraphes}}. {opening, select, why_company {Commence par ce qui attire dans l’entreprise} about_me {Commence par qui vous êtes} the_role {Commence par nommer le poste} other {Commence par une courte histoire}}, et {body, select, achievements {présente des résultats.} story {raconte un exemple sous forme d’histoire.} skills {passe en revue les compétences.} other {énumère des points.}}",
+    "greeting": "Formule d’appel : « {text} »",
+    "signOff": "Formule de politesse : « {text} »",
+    "phrases": "Expressions que vous aimez : {list}",
+    "letters": "Appris à partir de {count, plural, one {# lettre} other {# lettres}}",
+    "default": "Utilisé par défaut",
+    "makeDefault": "Utiliser par défaut",
+    "madeDefault": "Le style « {name} » est maintenant utilisé par défaut.",
+    "change": "Modifier ce style",
+    "remove": "Supprimer le style",
+    "removeTitle": "Supprimer ce style ?",
+    "removeMessage": "Le style « {name} » et {count, plural, one {la lettre} other {les # lettres}} dont il est tiré sont supprimés d’Alex.",
+    "removed": "Le style « {name} » a été supprimé."
+  },
+  "field": {
+    "tone": "Ton",
+    "opening": "Début de la lettre",
+    "body": "Ce qui porte la lettre",
+    "words": "Nombre de mots, environ",
+    "paragraphs": "Paragraphes",
+    "greeting": "Formule d’appel",
+    "greetingHint": "[name] remplace le nom de la personne à qui vous écrivez.",
+    "signOff": "Formule de politesse"
+  },
+  "tone": {
+    "formal": "Formel",
+    "warm": "Chaleureux et personnel",
+    "plain": "Simple et direct",
+    "lively": "Vivant"
+  },
+  "opening": {
+    "why_company": "Ce qui attire dans l’entreprise",
+    "about_me": "Qui vous êtes",
+    "the_role": "Le poste visé",
+    "story": "Une courte histoire"
+  },
+  "body": {
+    "achievements": "Résultats",
+    "story": "Un exemple, raconté comme une histoire",
+    "skills": "Compétences",
+    "bullets": "Une liste de points"
+  },
+  "length": {
+    "short": "Courte, environ 200 mots",
+    "medium": "Moyenne, environ 320 mots",
+    "long": "Longue, environ 450 mots"
+  },
+  "choice": {
+    "legend": "Pour chaque nouvelle lettre",
+    "default": "Utiliser le style par défaut",
+    "suggest": "Laisser Alex proposer le style adapté à l’offre",
+    "ask": "Me demander à chaque fois"
+  },
+  "builtIn": {
+    "title": "Sans anciennes lettres",
+    "about": "Alex utilise ce style quand vous n’avez aucun style, ou quand vous le choisissez pour une offre.",
+    "name": "Style propre à Alex",
+    "tone": "Ton",
+    "length": "Longueur"
+  },
+  "keep": "Conserver"
+}

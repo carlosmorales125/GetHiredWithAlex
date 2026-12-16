@@ -1,0 +1,40 @@
+{
+  "appName": "Alex",
+  "windowTitle": "{screen} – Alex",
+  "skipToContent": "Saltar para o conteúdo",
+  "nav": {
+    "label": "Principal",
+    "home": "Início",
+    "jobs": "Empregos",
+    "history": "Histórico",
+    "resumes": "Currículos",
+    "details": "Os seus dados",
+    "settings": "Definições",
+    "about": "Sobre"
+  },
+  "restarted": {
+    "message": "Alex reiniciou após um problema. O seu trabalho está guardado.",
+    "dismiss": "Fechar"
+  },
+  "opensInBrowser": "(abre no seu navegador)",
+  "loadError": "Alex não conseguiu carregar esta informação. Feche Alex e volte a abrir.",
+  "providerNotice": {
+    "title": "Os seus dados e os fornecedores de IA",
+    "text": "Alex está a usar um fornecedor de IA fora do seu computador ({who, select, openrouter {OpenRouter e o anfitrião do modelo} local {o servidor de IA que configurou} other {OpenRouter, o anfitrião do modelo e o servidor de IA que configurou}}). O seu percurso profissional, formação, competências, respostas a perguntas de candidaturas e o conteúdo das páginas de emprego são-lhes enviados para fazer este trabalho. Alex guarda os seus dados de contacto, morada e respostas demográficas no seu computador, mas tudo o que for enviado pode ser guardado por esses fornecedores segundo as suas próprias políticas. Para total privacidade, use modelos locais.",
+    "understand": "Compreendo",
+    "openRouterPrivacy": "Definições de privacidade do OpenRouter",
+    "providers": "Escolher fornecedores de IA",
+    "private": "Modo privado: nada sai do seu computador.",
+    "beforeTitle": "Antes de Alex preparar documentos",
+    "prepare": "Compreendo, preparar documentos",
+    "notNow": "Agora não",
+    "beforeFill": "Antes de Alex preencher o formulário",
+    "fill": "Compreendo, preencher por mim"
+  },
+  "reportTranslation": {
+    "link": "Comunicar um problema de tradução",
+    "opensMail": "(abre a sua aplicação de email)",
+    "subject": "Alex: um problema de tradução em {language}",
+    "body": "Idioma: {language} ({code})\nVersão de Alex: {version}\nEcrã:\nO texto atual:\nO que deveria dizer:\n"
+  }
+}

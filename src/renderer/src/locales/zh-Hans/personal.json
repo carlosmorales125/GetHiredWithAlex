@@ -1,0 +1,361 @@
+{
+  "title": "你的信息",
+  "lead": "求职申请会询问的各项信息，保存在这台电脑上，这样Alex填写表单时就不必每次都问你。想填多少都可以。",
+  "notEncrypted": "你的信息未加密，因为这台电脑没有可供Alex安全保管密钥的系统钥匙串。",
+  "import": {
+    "title": "从简历中提取信息",
+    "lead": "Alex用普通代码从你的简历中读取这些信息。取消勾选你不想保存的内容，然后添加其余内容。",
+    "noResume": "请先添加一份简历，Alex就能从中提取你的信息。",
+    "resume": "简历",
+    "found": "在 {name} 中找到",
+    "nothing": "Alex在这份简历中找到的所有内容都已在“你的信息”中。",
+    "add": "添加所选信息",
+    "added": "{count, plural, other {已将#项信息添加到“你的信息”。}}",
+    "item": {
+      "person": "姓名：{value}",
+      "email": "电子邮件：{value}",
+      "phone": "电话：{value}",
+      "address": "地址：{value}",
+      "link": "链接：{value}",
+      "job": "工作：{value}",
+      "school": "学校：{value}",
+      "certification": "证书：{value}",
+      "skill": "技能：{value}"
+    }
+  },
+  "bank": {
+    "page": "已保存的回答",
+    "title": "已保存的回答",
+    "lead": "申请问题的回答。同一问题再次出现时，Alex会重复使用。填写公司名称，可让某个回答只用于该公司。",
+    "saved": "你已保存的回答",
+    "none": "还没有已保存的回答。可以在下方添加，或在Alex就表单问你问题时保存。",
+    "search": "搜索已保存的回答",
+    "showing": "{count, plural, other {显示#个回答，共{total}个。}}",
+    "byYou": "由你输入",
+    "approved": "与Alex一起撰写并经你确认",
+    "used": "{count, plural, =0 {尚未使用} other {已使用#次}}",
+    "needsQuestion": "请填写问题以保存你的更改。",
+    "company": "仅用于此公司（留空则适用于所有公司）",
+    "deleteMessage": "下次表单中出现此问题时，Alex会再次询问你。",
+    "add": "添加回答",
+    "save": "保存回答",
+    "added": "回答已保存。"
+  },
+  "pages": "“你的信息”的各个页面",
+  "category": {
+    "contact": {
+      "title": "个人信息",
+      "lead": "你的姓名、联系方式以及作品链接。"
+    },
+    "employment": {
+      "title": "工作经历",
+      "lead": "每份工作一条记录，最新的在前。"
+    },
+    "education": {
+      "title": "教育背景",
+      "lead": "学校、学位、证书和执照。"
+    },
+    "qualifications": {
+      "title": "技能和资历",
+      "lead": "对于“使用这个工具几年了？”之类的问题，Alex会根据这些信息和你的工作经历回答，绝不靠猜测。"
+    },
+    "eligibility": {
+      "title": "工作资格",
+      "lead": "你在每个申请国家的回答。"
+    },
+    "availability": {
+      "title": "到岗时间和薪酬",
+      "lead": "你何时可以入职、期望的薪酬，以及你喜欢的工作方式。"
+    },
+    "screening": {
+      "title": "常见问题",
+      "lead": "许多申请都会问到的问题的回答。"
+    },
+    "answers": {
+      "title": "开放式回答",
+      "lead": "你自己对“介绍一下你自己”之类问题的回答。Alex会根据这些回答、你的简历和职位，写出针对该职位的版本。"
+    },
+    "eeo": {
+      "title": "人口统计问题",
+      "lead": "这些问题是自愿回答的，你的回答不会影响你能否申请。除非你另作选择，否则每个回答都是“不愿透露”。Alex绝不会猜测这些回答，也绝不会把它们发送给任何AI模型。"
+    },
+    "custom": {
+      "title": "你自己的问题",
+      "lead": "其他地方没有列出的内容，例如安全许可级别或驾照类别。"
+    }
+  },
+  "kind": {
+    "email": "电子邮件地址",
+    "phone": "电话号码",
+    "link": "链接",
+    "job": "工作",
+    "school": "学校",
+    "certification": "证书和执照",
+    "skill": "技能和工具",
+    "authorization": "国家",
+    "answer": "回答",
+    "custom": "问题",
+    "person": "姓名",
+    "address": "住址",
+    "employment": "关于你的工作经历",
+    "education": "教育程度",
+    "qualifications": "管理和远程工作"
+  },
+  "add": {
+    "email": "添加电子邮件地址",
+    "phone": "添加电话号码",
+    "link": "添加链接",
+    "job": "添加工作",
+    "school": "添加学校",
+    "certification": "添加证书或执照",
+    "skill": "添加技能或工具",
+    "authorization": "添加国家",
+    "answer": "添加回答",
+    "custom": "添加问题"
+  },
+  "item": {
+    "email": "电子邮件{number}",
+    "phone": "电话{number}",
+    "link": "链接{number}",
+    "job": "工作{number}",
+    "school": "学校{number}",
+    "certification": "证书{number}",
+    "skill": "技能{number}",
+    "authorization": "国家{number}",
+    "answer": "回答{number}",
+    "custom": "问题{number}"
+  },
+  "source": {
+    "typed": "由你输入",
+    "resume": "来自简历 {name}",
+    "resumeGone": "来自一份简历",
+    "application": "从申请中保存"
+  },
+  "lastUsed": "上次使用：{date}",
+  "neverUsed": "尚未使用",
+  "move": {
+    "up": "上移",
+    "down": "下移"
+  },
+  "delete": {
+    "button": "删除",
+    "title": "删除此项？",
+    "message": "此项将从这台电脑上的“你的信息”中移除。",
+    "confirm": "删除",
+    "cancel": "保留",
+    "done": "已删除。"
+  },
+  "forbidden": "Alex不会保存身份证件号码、出生日期、付款信息或密码。表单要求填写这些内容时，请你自己填写。",
+  "saveError": "无法保存。请检查填写的内容后重试。",
+  "yes": "是",
+  "no": "否",
+  "notAnswered": "未回答",
+  "notChosen": "未选择",
+  "year": "年",
+  "month": "月",
+  "anyMonth": "月份不详",
+  "field": {
+    "person": {
+      "firstName": "名",
+      "lastName": "姓",
+      "preferredName": "常用名",
+      "country": "居住国家"
+    },
+    "email": {
+      "address": "电子邮件地址",
+      "primary": "优先使用此地址"
+    },
+    "phone": {
+      "number": "电话号码",
+      "label": "电话类型",
+      "primary": "优先使用此号码"
+    },
+    "address": {
+      "street": "街道地址",
+      "city": "城市",
+      "region": "州/省/地区",
+      "postalCode": "邮政编码",
+      "country": "国家"
+    },
+    "link": {
+      "type": "链接类型",
+      "label": "名称",
+      "url": "地址（URL）"
+    },
+    "job": {
+      "company": "公司",
+      "title": "职位名称",
+      "start": "开始时间",
+      "end": "结束时间",
+      "current": "我目前在这里工作",
+      "city": "城市",
+      "region": "州/省/地区",
+      "responsibilities": "职责",
+      "accomplishments": "主要成就",
+      "reasonForLeaving": "离职原因",
+      "supervisorName": "主管姓名",
+      "supervisorContact": "主管的电话或电子邮件",
+      "mayContact": "可以联系这位雇主吗？"
+    },
+    "employment": {
+      "currentlyEmployed": "你目前在职吗？",
+      "yearsOverride": "专业工作年限（留空则根据你的工作经历计算）",
+      "everTerminated": "你是否曾被解雇？",
+      "terminationExplanation": "说明（如果你愿意提供）"
+    },
+    "school": {
+      "school": "学校",
+      "degree": "学位",
+      "field": "专业或领域",
+      "graduation": "毕业时间",
+      "expected": "尚未毕业：此日期为预计时间",
+      "gpa": "GPA",
+      "coursework": "相关课程"
+    },
+    "certification": {
+      "name": "名称",
+      "issuer": "颁发机构",
+      "number": "证书或执照编号",
+      "issued": "颁发日期",
+      "expires": "到期日期"
+    },
+    "education": {
+      "highestLevel": "已完成的最高学历"
+    },
+    "skill": {
+      "name": "技能、工具或语言",
+      "years": "经验年限",
+      "lastUsed": "上次使用"
+    },
+    "qualifications": {
+      "managedTeam": "你管理过团队吗？",
+      "teamSize": "最大团队规模",
+      "managementYears": "管理人员的年限",
+      "remoteExperience": "你远程工作过吗？"
+    },
+    "authorization": {
+      "country": "国家",
+      "authorized": "有在当地工作的许可吗？",
+      "needsSponsorship": "现在或将来需要签证担保吗？",
+      "atLeast18": "年满18岁吗？",
+      "backgroundCheck": "愿意接受背景调查吗？",
+      "drugScreening": "愿意接受药物检测吗？",
+      "nonCompete": "受竞业限制协议约束吗？",
+      "nonCompeteDetails": "协议详情"
+    },
+    "availability": {
+      "salaryAmount": "期望薪资",
+      "salaryCurrency": "货币（如CNY）",
+      "salaryPeriod": "薪资计算周期",
+      "hourlyRate": "期望时薪",
+      "startDate": "最早入职日期",
+      "noticePeriod": "离职通知期",
+      "relocate": "愿意搬迁吗？",
+      "relocateWhere": "你愿意搬到哪里",
+      "travelPercent": "可接受的出差比例（占工作时间的百分比）",
+      "overtime": "愿意加班吗？",
+      "weekends": "愿意周末工作吗？",
+      "arrangements": "可接受的工作方式"
+    },
+    "screening": {
+      "heardAbout": "你通常从哪里得知职位信息",
+      "contactMethod": "你希望的联系方式",
+      "interviewingElsewhere": "正在其他公司面试吗？"
+    },
+    "answer": {
+      "question": "问题",
+      "answer": "你的回答"
+    },
+    "eeo": {
+      "gender": "性别",
+      "ethnicity": "种族或族裔（美国分类）",
+      "disability": "残障状况",
+      "veteran": "退伍军人身份"
+    },
+    "custom": {
+      "question": "问题",
+      "answer": "你的回答"
+    }
+  },
+  "option": {
+    "phoneLabel": {
+      "mobile": "手机",
+      "home": "住宅",
+      "work": "工作",
+      "other": "其他"
+    },
+    "linkType": {
+      "linkedin": "LinkedIn",
+      "github": "GitHub",
+      "portfolio": "作品集",
+      "website": "网站",
+      "custom": "其他"
+    },
+    "highestLevel": {
+      "secondary": "高中或同等学历",
+      "vocational": "职业或技工学校",
+      "associate": "副学士学位（大专）",
+      "bachelor": "学士学位",
+      "master": "硕士学位",
+      "doctorate": "博士学位"
+    },
+    "salaryPeriod": {
+      "year": "年",
+      "month": "月",
+      "hour": "小时"
+    },
+    "arrangement": {
+      "remote": "远程",
+      "hybrid": "混合",
+      "onsite": "现场办公"
+    },
+    "contactMethod": {
+      "email": "电子邮件",
+      "phone": "电话",
+      "text": "短信"
+    },
+    "gender": {
+      "decline": "不愿透露",
+      "female": "女",
+      "male": "男",
+      "nonbinary": "非二元性别"
+    },
+    "ethnicity": {
+      "decline": "不愿透露",
+      "hispanic_latino": "西班牙裔或拉丁裔",
+      "white": "白人",
+      "black": "黑人或非裔美国人",
+      "asian": "亚裔",
+      "native_hawaiian_pacific": "夏威夷原住民或其他太平洋岛民",
+      "american_indian_alaska": "美洲印第安人或阿拉斯加原住民",
+      "two_or_more": "两个或以上种族"
+    },
+    "disability": {
+      "decline": "不愿透露",
+      "yes": "是，我有残障",
+      "no": "否，我没有残障"
+    },
+    "veteran": {
+      "decline": "不愿透露",
+      "protected": "我是受保护的退伍军人",
+      "not_protected": "我不是受保护的退伍军人"
+    }
+  },
+  "draft": {
+    "button": "让Alex起草",
+    "writing": "Alex正在根据你的简历和“你的信息”撰写草稿。",
+    "stop": "停止",
+    "busy": "Alex正忙于其他工作。完成后请重试。",
+    "needsQuestion": "请先填写问题，Alex才能起草回答。",
+    "stopped": "Alex在草稿完成之前停止了。",
+    "again": "重试",
+    "title": "Alex的草稿",
+    "problems": "请仔细检查这份草稿。Alex在你的简历或“你的信息”中找不到以下内容：{claims}。",
+    "check": "请阅读并修改任何不对的地方。在你使用之前，不会保存任何内容。",
+    "use": "使用此草稿",
+    "discard": "放弃草稿",
+    "ready": "Alex的草稿已准备好。",
+    "used": "草稿已放入你的回答中。你可以在那里修改。",
+    "discarded": "草稿已放弃。"
+  }
+}

@@ -1,0 +1,161 @@
+{
+  "title": "Currículos",
+  "lead": "O Alex começa cada candidatura a partir destes currículos. Adicione os que você tem, por exemplo um para cada tipo de vaga que você procura.",
+  "add": {
+    "title": "Adicionar um currículo",
+    "formats": "PDF, Word (DOCX), TXT ou Markdown, até 20 MB cada.",
+    "choose": "Escolher arquivos",
+    "drop": "Você também pode soltar arquivos aqui.",
+    "reading": "Abrindo {file}…",
+    "added": "{file} foi adicionado.",
+    "local": "O Alex lê os currículos com {model}, no seu computador.",
+    "remote": "O Alex lê os currículos com {model}, que não está no seu computador. Antes, o Alex remove o nome, os endereços de e-mail, os números de telefone e o endereço residencial que encontra. O restante do texto é enviado, incluindo empregadores, instituições de ensino e datas.",
+    "noModel": "Nenhum modelo de IA foi configurado ainda. Você pode adicionar arquivos agora e preencher os detalhes por conta própria, ou configurar um modelo primeiro.",
+    "setUp": "Configurar um modelo"
+  },
+  "problem": {
+    "unsupported": "{file}: o Alex não consegue abrir este tipo de arquivo. Salve como PDF, DOCX ou TXT e adicione de novo.",
+    "too_big": "{file}: este arquivo tem mais de 20 MB. Salve uma cópia menor e adicione essa cópia.",
+    "locked": "{file}: este arquivo tem senha. Salve uma cópia sem senha e adicione essa cópia.",
+    "damaged": "{file}: este arquivo está danificado e não pode ser aberto. Salve de novo pelo programa em que você o criou.",
+    "no_text": "{file}: não há texto neste arquivo, então pode ser uma digitalização ou uma foto. Adicione o documento original.",
+    "too_long": "{file}: este texto é longo demais para um currículo. Adicione um arquivo só com o seu currículo.",
+    "failed": "{file}: o Alex não conseguiu salvar este arquivo. Verifique se o disco não está cheio e adicione de novo.",
+    "too_many": "{file}: o Alex guarda até 30 cartas de apresentação antigas. Exclua uma para adicionar outra."
+  },
+  "list": {
+    "title": "Seus currículos",
+    "empty": "Nenhum currículo ainda.",
+    "default": "Padrão",
+    "from": "De {file}",
+    "ready": "Pronto",
+    "checks": "{count, plural, one {Pronto, com # item para conferir} other {Pronto, com # itens para conferir}}",
+    "waiting": "Aguardando a vez",
+    "reading": "O Alex está lendo este currículo",
+    "stopped": "O Alex parou antes de terminar este currículo.",
+    "edit": "Editar",
+    "rename": "Renomear",
+    "makeDefault": "Tornar padrão",
+    "duplicate": "Duplicar",
+    "delete": "Excluir",
+    "stop": "Parar",
+    "again": "Tentar de novo",
+    "byHand": "Preencher por conta própria",
+    "error": "Não deu certo. Tente de novo."
+  },
+  "news": {
+    "ready": "{name} está pronto.",
+    "failed": "O Alex não conseguiu ler {name}.",
+    "default": "{name} agora é o padrão.",
+    "duplicated": "{name} foi duplicado.",
+    "deleted": "{name} foi excluído.",
+    "renamed": "Renomeado para {name}."
+  },
+  "rename": {
+    "title": "Renomear este currículo",
+    "message": "Só você vê este nome.",
+    "label": "Nome",
+    "save": "Renomear",
+    "cancel": "Cancelar"
+  },
+  "delete": {
+    "title": "Excluir “{name}”?",
+    "message": "Isso exclui o currículo e a cópia do arquivo original feita pelo Alex. O seu próprio arquivo continua onde está.",
+    "newDefault": "Currículo a usar como padrão no lugar dele",
+    "confirm": "Excluir",
+    "cancel": "Manter"
+  },
+  "editor": {
+    "back": "Todos os currículos",
+    "saving": "As alterações são salvas enquanto você digita.",
+    "saveError": "Não foi possível salvar sua última alteração. Verifique se o disco não está cheio e depois altere algo para tentar de novo.",
+    "gone": "Este currículo não existe mais.",
+    "original": "Texto do arquivo original",
+    "add": "Adicionar",
+    "up": "Mover para cima",
+    "down": "Mover para baixo",
+    "remove": "Remover",
+    "undo": "Desfazer",
+    "removed": "Removido."
+  },
+  "checks": {
+    "title": "Confira, por favor",
+    "unsupported": "O Alex escreveu isto, mas não está no seu arquivo. Corrija ou remova se estiver errado:",
+    "missing": "Estas linhas do seu arquivo podem estar faltando abaixo:",
+    "done": "Já conferi"
+  },
+  "section": {
+    "basics": "Sobre você",
+    "work": "Experiência profissional",
+    "education": "Formação",
+    "skills": "Habilidades",
+    "projects": "Projetos",
+    "certifications": "Licenças e certificações",
+    "awards": "Prêmios",
+    "languages": "Idiomas",
+    "other": "Outras seções"
+  },
+  "entry": {
+    "work": "Emprego {number}",
+    "education": "Instituição {number}",
+    "skills": "Grupo de habilidades {number}",
+    "projects": "Projeto {number}",
+    "certifications": "Licença ou certificação {number}",
+    "awards": "Prêmio {number}",
+    "languages": "Idioma {number}",
+    "other": "Seção {number}"
+  },
+  "addEntry": {
+    "work": "Adicionar um emprego",
+    "education": "Adicionar uma instituição de ensino",
+    "skills": "Adicionar um grupo de habilidades",
+    "projects": "Adicionar um projeto",
+    "certifications": "Adicionar uma licença ou certificação",
+    "awards": "Adicionar um prêmio",
+    "languages": "Adicionar um idioma",
+    "other": "Adicionar uma seção"
+  },
+  "field": {
+    "fullName": "Nome completo",
+    "label": "Título profissional",
+    "email": "Endereço de e-mail",
+    "phone": "Número de telefone",
+    "place": "Local",
+    "links": "Links, um por linha",
+    "summary": "Resumo",
+    "company": "Empregador",
+    "position": "Cargo",
+    "start": "Início",
+    "end": "Fim",
+    "institution": "Instituição de ensino",
+    "degree": "Grau",
+    "field": "Área de estudo",
+    "group": "Nome do grupo (opcional)",
+    "keywords": "Habilidades, uma por linha",
+    "name": "Nome",
+    "url": "Endereço da web",
+    "issuer": "Concedido por",
+    "date": "Data",
+    "award": "Prêmio",
+    "language": "Idioma",
+    "level": "Nível",
+    "heading": "Título"
+  },
+  "points": {
+    "highlights": {
+      "label": "O que você fez",
+      "item": "Item {number}",
+      "add": "Adicionar um item"
+    },
+    "details": {
+      "label": "Detalhes",
+      "item": "Detalhe {number}",
+      "add": "Adicionar um detalhe"
+    },
+    "items": {
+      "label": "Conteúdo",
+      "item": "Linha {number}",
+      "add": "Adicionar uma linha"
+    }
+  }
+}

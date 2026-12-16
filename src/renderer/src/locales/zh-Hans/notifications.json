@@ -1,0 +1,6 @@
+{
+  "title": "Alex",
+  "question": "{company, select, none {Alex对一个职位有疑问。} other {Alex对 {company} 的申请有疑问。}}",
+  "documents": "{company, select, none {一个职位的文件已可查看。} other {{company} 的文件已可查看。}}",
+  "problem": "{company, select, none {Alex无法继续处理一个职位。} other {Alex无法继续处理 {company} 的申请。}}"
+}

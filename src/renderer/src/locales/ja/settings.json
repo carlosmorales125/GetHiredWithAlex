@@ -1,0 +1,268 @@
+{
+  "title": "設定",
+  "contents": "このページの内容",
+  "saveError": "この変更を保存できませんでした。もう一度お試しください。",
+  "providers": {
+    "title": "AI プロバイダー",
+    "description": "Alex が文章を書くには AI モデルが必要です。インターネット経由の OpenRouter、このコンピューター上のモデル、またはその両方を使えます。"
+  },
+  "openRouter": {
+    "title": "OpenRouter",
+    "description": "OpenRouter を使うと、Alex は無料のものを含め、多くの会社の AI モデルを利用できます。OpenRouter のアカウント(無料で作成できます)が必要です。",
+    "connect": "OpenRouter と接続",
+    "waiting": "ブラウザが開いています。OpenRouter にログインして Alex を許可してから、ここに戻ってください。",
+    "cancel": "キャンセル",
+    "connected": "末尾が {ending} のキーで接続済み",
+    "connectedAnnouncement": "Alex は OpenRouter に接続されました。",
+    "notSaved": "Alex を閉じると、このキーは消去されます。",
+    "freeRequests": "今日の残りの無料リクエスト",
+    "freeRequestsValue": "{limit} 件中 {remaining} 件",
+    "usage": "このキーでの利用額",
+    "limitRemaining": "このキーで使える残額",
+    "expires": "キーの有効期限",
+    "check": "キーをテスト",
+    "checkSuccess": "キーは機能しています。",
+    "remove": "キーを削除",
+    "removed": "キーをこのコンピューターから削除しました。",
+    "manage": "OpenRouter でキーを管理",
+    "privacy": "Alex が OpenRouter のモデルで文章を書くとき、履歴書と求人の説明は OpenRouter と、そのモデルを運営する会社に送信されます。一部の無料モデルでは、その文章が保存されたり、学習に使われたりする場合があります。",
+    "privacyLink": "OpenRouter のプライバシー設定を確認",
+    "weakProtection": "このコンピューターにはキーリングがないため、Alex は保存したキーを十分に保護できません。保存を選ばない限り、Alex を閉じるとキーは消去されます。",
+    "noProtection": "このコンピューターではキーを暗号化できないため、Alex を閉じるとキーは消去されます。",
+    "rememberWeak": "それでもキーを保存",
+    "use": "OpenRouter を使う"
+  },
+  "paste": {
+    "open": "代わりに API キーを貼り付ける",
+    "openReplace": "キーを置き換える",
+    "step1": "OpenRouter にログインし、Keys ページを開きます。",
+    "step2": "Create Key を選び、Alex などの名前を付けてコピーします。",
+    "step3": "下に貼り付けます。",
+    "link": "Keys ページを開く",
+    "label": "API キー",
+    "save": "キーを保存",
+    "saving": "キーを確認しています"
+  },
+  "removeDialog": {
+    "title": "末尾が {ending} のキーを削除しますか?",
+    "message": "もう一度接続するまで、Alex は OpenRouter を使えなくなります。また、キーは OpenRouter のアカウントで削除するまで有効なままです。",
+    "confirm": "キーを削除",
+    "cancel": "キーを残す"
+  },
+  "problem": {
+    "bad_key": "OpenRouter はこのキーを受け付けませんでした。すべてコピーしたか、削除されたり期限切れになったりしていないかを確認してください。",
+    "offline": "Alex は OpenRouter に接続できませんでした。インターネット接続を確認して、もう一度お試しください。",
+    "service": "現在 OpenRouter で問題が起きています。数分後にもう一度お試しください。",
+    "denied": "Alex にアクセスが許可されませんでした。接続するには、もう一度「OpenRouter と接続」を選び、ブラウザで Alex を許可してください。",
+    "timeout": "ログインに時間がかかりすぎたため、中止しました。準備ができたら、もう一度お試しください。",
+    "cancelled": "ログインはキャンセルされました。",
+    "browser": "Alex はブラウザを開けませんでした。代わりに API キーを貼り付けることができます。",
+    "unknown": "問題が起きたため、キーは変更されていません。もう一度お試しください。"
+  },
+  "local": {
+    "title": "このコンピューター上のモデル",
+    "description": "Ollama や LM Studio などの無料プログラムを使うと、このコンピューター上で AI モデルを動かせます。ここで動くモデルなら、書いた内容は何もコンピューターの外に出ず、使うたびの費用もかかりません。メモリが 16 GB 以上のコンピューターで最もよく動作します。",
+    "use": "このコンピューター上のモデルを使う",
+    "found": "このコンピューターで {server} が動作しています。",
+    "useFound": "{server} を使う",
+    "server": "プログラム",
+    "kind": {
+      "ollama": "Ollama",
+      "lmstudio": "LM Studio",
+      "custom": "その他のプログラム"
+    },
+    "customHint": "llama.cpp、Jan、LocalAI など、OpenAI 互換のアドレスを持つプログラムなら使えます。",
+    "address": "アドレス",
+    "key": "API キー(プログラムが求める場合のみ)",
+    "keepKey": "キーが保存されています。そのまま使う場合は空欄にしてください。",
+    "save": "接続",
+    "addressProblem": {
+      "invalid": "Alex が使えるウェブアドレスではありません。{example} のような形式にしてください。",
+      "needs_https": "Alex はこのアドレスに履歴書を送信します。ローカルネットワークの外にあるため、https:// で始まる必要があります。"
+    },
+    "networkWarning": "これはネットワーク上の別のコンピューターです。履歴書と求人の説明がそこに送信されます。",
+    "internetWarning": "このアドレスはインターネット上にあります。履歴書と求人の説明は、その運営者に送信されます。",
+    "checking": "モデルを探しています",
+    "state": {
+      "running": "{count, plural, =0 {接続済み。まだモデルはインストールされていません} other {接続済み。モデル # 個}}",
+      "not_running": "このアドレスからの応答がありません。{server} を開いてから、もう一度確認してください。",
+      "needs_key": "このプログラムは API キーを求めています。上に入力してください。",
+      "not_recognized": "このアドレスから応答はありますが、{server} ではありません。"
+    },
+    "checkAgain": "もう一度確認",
+    "models": "インストール済みのモデル",
+    "test": "テスト",
+    "testing": "{model} をテストしています",
+    "stopTest": "テストを停止",
+    "testDone": "{model} をテストしました。",
+    "testFailed": "{model} をテストできませんでした。プログラムが動作していて、Alex がほかの作業中でないことを確認してください。",
+    "downloads": "モデルをダウンロード",
+    "downloadsHint": "これらのモデルはこのコンピューターに合っています。大きいモデルほど通常は文章がうまく、動作は遅くなります。",
+    "download": "{model} をダウンロード",
+    "downloadSize": "ダウンロードサイズ {size}",
+    "downloadTitle": "{model} をダウンロードしますか?",
+    "downloadMessage": "Ollama が ollama.com から {size} をダウンロードします。時間がかかることがあり、ディスクの空き容量も同じだけ使います。",
+    "downloadConfirm": "ダウンロード",
+    "downloadCancel": "今はしない",
+    "downloading": "{model} をダウンロードしています",
+    "stopDownload": "ダウンロードを停止",
+    "downloadDone": "{model} を使用できます。",
+    "downloadFailed": "{model} をダウンロードできませんでした。インターネット接続とディスクの空き容量を確認して、もう一度お試しください。",
+    "context": "Alex が一度に読めるテキストの量",
+    "contextHint": "テキストが多いほどメモリを多く使い、動作が遅くなります。モデルがとても遅い場合は、少なめを選んでください。",
+    "words": "約 {words} 語",
+    "none": "このコンピューターでは Ollama も LM Studio も動作していないようです。どちらも無料です。どちらかをインストールして開いてから、ここに戻ってください。",
+    "lookAgain": "もう一度探す",
+    "getOllama": "Ollama を入手",
+    "getLmStudio": "LM Studio を入手"
+  },
+  "models": {
+    "title": "AI モデル",
+    "description": "各作業に使うモデルを選んでください。",
+    "task": {
+      "resume": "履歴書の作成",
+      "cover_letter": "カバーレターの作成",
+      "apply": "応募フォームへの入力"
+    },
+    "automatic": "Alex が選択",
+    "none": "まだモデルがありません。OpenRouter と接続するか、このコンピューター上のモデルを使ってください。",
+    "noneAble": "この作業をこなせるモデルがありません。別のモデルを選ぶか、ダウンロードしてください。",
+    "local": "このコンピューター上で動作。無料でプライベート",
+    "ownServer": "あなたが設定したサーバー上で動作",
+    "passedOn": "このコンピューター上のプログラムを通じて、インターネット上で動作",
+    "free": "OpenRouter、無料",
+    "cost": "OpenRouter、1 回あたり約 {cost}",
+    "costRange": "OpenRouter、1 回あたり {cost}~{highest}(時間帯によります)",
+    "unlisted": "このモデルは現在の一覧にありません。",
+    "change": "変更",
+    "changeLabel": "モデルを変更: {task}",
+    "cheaper": "{model} なら約 {cost} でこの作業ができます。",
+    "cheaperUse": "これを使う",
+    "reset": "無料モデルを Alex に選ばせる",
+    "resetDone": "これからは、すべての作業で Alex が無料モデルを選びます。",
+    "estimate": "費用は、今日の OpenRouter の料金と一般的な使い方にもとづく見積もりです。",
+    "limits": "OpenRouter では無料モデルに 1 日 {limit} 件のリクエストを送ることができ、今日の残りは {remaining} 件です。履歴書とカバーレターには数件が必要です。応募フォーム 1 件の入力には 30~80 件が必要になることがあります。",
+    "old": "OpenRouter に接続できないため、料金が最新でない可能性があります。",
+    "unavailable": "OpenRouter のモデル一覧を読み込めませんでした。インターネット接続を確認してください。",
+    "problem": {
+      "no_tools": "応募フォームに入力できません",
+      "small_context": "この作業に必要な量のテキストを一度に読めません",
+      "too_big": "このコンピューターのメモリには大きすぎる可能性があります",
+      "untested": "未テスト",
+      "sends_out": "履歴書と求人の説明をインターネット経由で送信します",
+      "unknown_context": "一度に {words} 語以上読めることを確認してください"
+    }
+  },
+  "details": {
+    "title": "あなたの情報",
+    "description": "連絡先、職歴、就労資格など、応募書類で求められる情報は「あなたの情報」画面に保管されます。",
+    "open": "あなたの情報を開く"
+  },
+  "picker": {
+    "title": "モデルを選ぶ",
+    "search": "モデルを検索",
+    "use": "このモデルを使う",
+    "cancel": "キャンセル",
+    "results": "{count, plural, =0 {一致するモデルはありません} other {# 個のモデル}}",
+    "limited": "{count} 個のうち最初の {shown} 個を表示しています。ほかのモデルは検索してください。",
+    "legend": "モデル"
+  },
+  "resumes": {
+    "title": "履歴書",
+    "description": "「履歴書」画面と同じ履歴書です。"
+  },
+  "runError": {
+    "no_model": "この作業用のモデルが設定されていません。OpenRouter と接続するか、このコンピューター上のモデルを使ってください。",
+    "bad_key": "AI プロバイダーがキーを受け付けませんでした。「AI プロバイダー」で確認してください。",
+    "no_credits": "OpenRouter のアカウントに、このモデル用のクレジットがありません。OpenRouter でクレジットを追加するか、無料モデルを選んでください。",
+    "rate_limited": "現在このモデルへのリクエストが多すぎます。1 分待ってから続けるか、別のモデルを選んでください。",
+    "daily_limit": "OpenRouter の今日の無料リクエストをすべて使いました。明日また使えるようになります。有料モデルや、このコンピューター上のモデルを選ぶこともできます。",
+    "data_policy": "OpenRouter のプライバシー設定では、このモデルを使えません。別のモデルを選ぶか、OpenRouter で設定を変更してください。",
+    "prompt_too_long": "このモデルにはテキストが長すぎます。一度に多く読めるモデルを選んでください。",
+    "model_missing": "このモデルはもう利用できません。別のモデルを選んでください。",
+    "offline": "Alex は OpenRouter に接続できませんでした。インターネット接続を確認してから続けてください。",
+    "local_offline": "モデルを動かすプログラムが応答しません。プログラムを開いてから続けてください。",
+    "refused": "AI プロバイダーがこのリクエストを拒否しました。別のモデルを選んでください。",
+    "service": "現在 AI プロバイダーで問題が起きています。数分後にもう一度試すか、別のモデルを選んでください。",
+    "timeout": "モデルの応答に時間がかかりすぎました。続けて再試行するか、より速いモデルを選んでください。",
+    "bad_answer": "モデルの回答を使えませんでした。続けて再試行するか、別のモデルを選んでください。",
+    "unknown": "問題が起きました。続けて再試行してください。"
+  },
+  "agent": {
+    "title": "ブラウザエージェント",
+    "description": "Alex はブラウザで応募フォームに代わりに入力できます。フォームの確認と送信は、必ずあなた自身が行います。文章の作成よりもはるかに多くの AI リクエストを使います。",
+    "label": "応募の準備ができたら",
+    "ask": "毎回確認する",
+    "always": "常に入力を任せる",
+    "off": "任せない。自分で応募する",
+    "limits": "応募ごとの上限",
+    "limitsHint": "いずれかに達すると、Alex は止まってあなたに確認します。このコンピューター上のモデルは費用がかかりません。",
+    "maxCost": "OpenRouter での利用額の上限(米ドル、0 で無制限)",
+    "maxSteps": "ブラウザでの最大ステップ数",
+    "maxMinutes": "最大時間(分)",
+    "signIns": "Alex のブラウザでの求人サイトへのログイン状態はこのコンピューターに保存されるため、毎回ログインする必要はありません。",
+    "forget": "ブラウザのログイン状態を消去",
+    "keep": "残す",
+    "forgetTitle": "ブラウザのログイン状態を消去しますか?",
+    "forgetText": "次に Alex が求人サイトでフォームに入力するとき、もう一度ログインする必要があります。",
+    "forgotten": "ブラウザのログイン状態を消去しました。",
+    "forgetBusy": "Alex が応募フォームに入力中です。終わってからもう一度お試しください。"
+  },
+  "appearance": {
+    "title": "外観",
+    "theme": "色",
+    "themeOption": {
+      "system": "このコンピューターと同じ",
+      "light": "ライト",
+      "dark": "ダーク"
+    },
+    "highContrast": "ハイコントラスト",
+    "fontScale": "文字サイズ",
+    "smaller": "文字を小さく",
+    "larger": "文字を大きく",
+    "preview": "文字はこのように表示されます。",
+    "font": "フォント",
+    "fontOption": {
+      "hyperlegible": "Atkinson Hyperlegible(読みやすさを重視)",
+      "system": "このコンピューターのフォント"
+    },
+    "spacing": "行間",
+    "spacingOption": {
+      "normal": "標準",
+      "relaxed": "やや広め",
+      "loose": "広め"
+    },
+    "reduceMotion": "動きを減らす"
+  },
+  "language": {
+    "title": "言語",
+    "interface": "アプリの言語",
+    "system": "このコンピューターと同じ",
+    "document": "書類の言語",
+    "posting": "求人票と同じ"
+  },
+  "documents": {
+    "title": "書類",
+    "template": "履歴書とカバーレターの見た目",
+    "clear": "すっきり: ゆとりがあり、各見出しの下に線",
+    "compact": "コンパクト: 詰めて、1 ページに多く収める",
+    "pageSize": "用紙サイズ",
+    "auto": "お住まいの地域で一般的なサイズ",
+    "A4": "A4",
+    "Letter": "US レター",
+    "about": "Alex は応募ごとの書類を、それぞれ専用のフォルダーに PDF と Word ファイルで保存します。"
+  },
+  "letters": {
+    "title": "カバーレター"
+  },
+  "queue": {
+    "title": "キュー",
+    "description": "Alex は追加された求人を、「求人」画面のキューの順に 1 件ずつ処理します。",
+    "max": "キューに入れられる求人の最大数",
+    "onStart": "Alex の起動時",
+    "resume": "キューを続ける",
+    "ask": "再開するまで待つ",
+    "tray": "ウインドウを閉じてもトレイで作業を続ける",
+    "trayHint": "トレイのアイコンから終了するまで、Alex はキューの作業を続けます。"
+  }
+}

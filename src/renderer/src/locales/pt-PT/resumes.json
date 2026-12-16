@@ -1,0 +1,161 @@
+{
+  "title": "Currículos",
+  "lead": "Alex começa cada candidatura a partir destes currículos. Adicione os currículos que tem, por exemplo um para cada tipo de emprego que procura.",
+  "add": {
+    "title": "Adicionar um currículo",
+    "formats": "PDF, Word (DOCX), TXT ou Markdown, até 20 MB cada.",
+    "choose": "Escolher ficheiros",
+    "drop": "Também pode largar ficheiros aqui.",
+    "reading": "A abrir {file}…",
+    "added": "{file} foi adicionado.",
+    "local": "Alex lê-os com {model}, no seu computador.",
+    "remote": "Alex lê-os com {model}, que não está no seu computador. Primeiro, Alex retira o nome, os endereços de email, os números de telefone e a morada que encontrar. O resto do texto é enviado, incluindo empregadores, escolas e datas.",
+    "noModel": "Ainda não há nenhum modelo de IA configurado. Pode adicionar ficheiros agora e preencher os detalhes manualmente, ou configurar primeiro um modelo.",
+    "setUp": "Configurar um modelo"
+  },
+  "problem": {
+    "unsupported": "{file}: Alex não consegue abrir este tipo de ficheiro. Guarde-o como PDF, DOCX ou TXT e adicione-o novamente.",
+    "too_big": "{file}: Este ficheiro tem mais de 20 MB. Guarde uma cópia mais pequena e adicione essa.",
+    "locked": "{file}: Este ficheiro tem palavra-passe. Guarde uma cópia sem palavra-passe e adicione essa.",
+    "damaged": "{file}: Este ficheiro está danificado e não pode ser aberto. Guarde-o novamente a partir do programa em que foi criado.",
+    "no_text": "{file}: Este ficheiro não tem texto, por isso pode ser uma digitalização ou uma fotografia. Adicione o documento original.",
+    "too_long": "{file}: Este texto é demasiado longo para um currículo. Adicione um ficheiro só com o seu currículo.",
+    "failed": "{file}: Alex não conseguiu guardar este ficheiro. Verifique se o disco não está cheio e adicione-o novamente.",
+    "too_many": "{file}: Alex guarda até 30 cartas de apresentação antigas. Elimine uma para adicionar outra."
+  },
+  "list": {
+    "title": "Os seus currículos",
+    "empty": "Ainda não há currículos.",
+    "default": "Predefinido",
+    "from": "De {file}",
+    "ready": "Pronto",
+    "checks": "{count, plural, one {Pronto, com # ponto a verificar} other {Pronto, com # pontos a verificar}}",
+    "waiting": "À espera da sua vez",
+    "reading": "Alex está a ler este currículo",
+    "stopped": "Alex parou antes de terminar este currículo.",
+    "edit": "Editar",
+    "rename": "Mudar o nome",
+    "makeDefault": "Tornar predefinido",
+    "duplicate": "Duplicar",
+    "delete": "Eliminar",
+    "stop": "Parar",
+    "again": "Tentar novamente",
+    "byHand": "Preencher manualmente",
+    "error": "Não funcionou. Tente novamente."
+  },
+  "news": {
+    "ready": "{name} está pronto.",
+    "failed": "Alex não conseguiu ler {name}.",
+    "default": "{name} é agora o predefinido.",
+    "duplicated": "{name} foi duplicado.",
+    "deleted": "{name} foi eliminado.",
+    "renamed": "Nome alterado para {name}."
+  },
+  "rename": {
+    "title": "Mudar o nome deste currículo",
+    "message": "Este nome só é visível para si.",
+    "label": "Nome",
+    "save": "Mudar o nome",
+    "cancel": "Cancelar"
+  },
+  "delete": {
+    "title": "Eliminar “{name}”?",
+    "message": "Esta ação elimina o currículo e a cópia do ficheiro original guardada por Alex. O seu próprio ficheiro fica onde está.",
+    "newDefault": "Currículo a usar como predefinido em vez deste",
+    "confirm": "Eliminar",
+    "cancel": "Manter"
+  },
+  "editor": {
+    "back": "Todos os currículos",
+    "saving": "As alterações são guardadas à medida que escreve.",
+    "saveError": "Não foi possível guardar a sua última alteração. Verifique se o disco não está cheio e depois altere algo para tentar novamente.",
+    "gone": "Este currículo já não existe.",
+    "original": "Texto do ficheiro original",
+    "add": "Adicionar",
+    "up": "Mover para cima",
+    "down": "Mover para baixo",
+    "remove": "Remover",
+    "undo": "Desfazer",
+    "removed": "Removido."
+  },
+  "checks": {
+    "title": "Verifique, por favor",
+    "unsupported": "Alex escreveu isto, mas não consta do seu ficheiro. Corrija ou remova o que estiver errado:",
+    "missing": "Estas linhas do seu ficheiro podem estar em falta abaixo:",
+    "done": "Já verifiquei"
+  },
+  "section": {
+    "basics": "Sobre si",
+    "work": "Experiência profissional",
+    "education": "Formação",
+    "skills": "Competências",
+    "projects": "Projetos",
+    "certifications": "Licenças e certificações",
+    "awards": "Prémios",
+    "languages": "Idiomas",
+    "other": "Outras secções"
+  },
+  "entry": {
+    "work": "Emprego {number}",
+    "education": "Escola {number}",
+    "skills": "Grupo de competências {number}",
+    "projects": "Projeto {number}",
+    "certifications": "Licença ou certificação {number}",
+    "awards": "Prémio {number}",
+    "languages": "Idioma {number}",
+    "other": "Secção {number}"
+  },
+  "addEntry": {
+    "work": "Adicionar um emprego",
+    "education": "Adicionar uma escola",
+    "skills": "Adicionar um grupo de competências",
+    "projects": "Adicionar um projeto",
+    "certifications": "Adicionar uma licença ou certificação",
+    "awards": "Adicionar um prémio",
+    "languages": "Adicionar um idioma",
+    "other": "Adicionar uma secção"
+  },
+  "field": {
+    "fullName": "Nome completo",
+    "label": "Título profissional",
+    "email": "Endereço de email",
+    "phone": "Número de telefone",
+    "place": "Localização",
+    "links": "Ligações, uma por linha",
+    "summary": "Resumo",
+    "company": "Empregador",
+    "position": "Cargo",
+    "start": "Início",
+    "end": "Fim",
+    "institution": "Escola",
+    "degree": "Grau",
+    "field": "Área de estudo",
+    "group": "Nome do grupo (opcional)",
+    "keywords": "Competências, uma por linha",
+    "name": "Nome",
+    "url": "Endereço web",
+    "issuer": "Emitido por",
+    "date": "Data",
+    "award": "Prémio",
+    "language": "Idioma",
+    "level": "Nível",
+    "heading": "Título"
+  },
+  "points": {
+    "highlights": {
+      "label": "O que fez",
+      "item": "Ponto {number}",
+      "add": "Adicionar um ponto"
+    },
+    "details": {
+      "label": "Detalhes",
+      "item": "Detalhe {number}",
+      "add": "Adicionar um detalhe"
+    },
+    "items": {
+      "label": "Conteúdo",
+      "item": "Linha {number}",
+      "add": "Adicionar uma linha"
+    }
+  }
+}

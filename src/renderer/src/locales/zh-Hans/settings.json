@@ -1,0 +1,268 @@
+{
+  "title": "设置",
+  "contents": "本页内容",
+  "saveError": "此更改无法保存。请重试。",
+  "providers": {
+    "title": "AI提供商",
+    "description": "Alex需要一个AI模型来写作。可以通过互联网使用OpenRouter，也可以使用你自己电脑上的模型，或两者都用。"
+  },
+  "openRouter": {
+    "title": "OpenRouter",
+    "description": "通过OpenRouter，Alex可以使用许多公司的AI模型，其中包括免费模型。你需要一个OpenRouter账号，创建账号是免费的。",
+    "connect": "连接OpenRouter",
+    "waiting": "已打开你的浏览器。请登录OpenRouter并允许Alex访问，然后回到这里。",
+    "cancel": "取消",
+    "connected": "已使用尾号为 {ending} 的密钥连接",
+    "connectedAnnouncement": "Alex已连接到OpenRouter。",
+    "notSaved": "关闭Alex后，Alex会忘记此密钥。",
+    "freeRequests": "今天剩余的免费请求",
+    "freeRequestsValue": "{remaining}/{limit}",
+    "usage": "此密钥已花费",
+    "limitRemaining": "此密钥剩余可花费",
+    "expires": "密钥到期时间",
+    "check": "测试密钥",
+    "checkSuccess": "密钥有效。",
+    "remove": "移除密钥",
+    "removed": "密钥已从这台电脑上移除。",
+    "manage": "在OpenRouter上管理你的密钥",
+    "privacy": "当Alex使用OpenRouter模型写作时，你的简历和职位描述会发送给OpenRouter以及运行该模型的公司。一些免费模型可能会保留这些文本或用其进行学习。",
+    "privacyLink": "查看你的OpenRouter隐私设置",
+    "weakProtection": "这台电脑没有密钥环，因此Alex无法妥善保护已保存的密钥。除非你选择保存，否则关闭Alex后，Alex会忘记此密钥。",
+    "noProtection": "这台电脑无法加密密钥，因此关闭Alex后，Alex会忘记此密钥。",
+    "rememberWeak": "仍然保存密钥",
+    "use": "使用OpenRouter"
+  },
+  "paste": {
+    "open": "改为粘贴API密钥",
+    "openReplace": "替换密钥",
+    "step1": "登录OpenRouter并打开Keys页面。",
+    "step2": "选择Create Key，起一个名称（例如Alex），然后复制密钥。",
+    "step3": "粘贴到下方。",
+    "link": "打开Keys页面",
+    "label": "API密钥",
+    "save": "保存密钥",
+    "saving": "正在检查密钥"
+  },
+  "removeDialog": {
+    "title": "移除尾号为 {ending} 的密钥？",
+    "message": "在你重新连接之前，Alex将无法使用OpenRouter。在你于OpenRouter账号中删除此密钥之前，它仍然有效。",
+    "confirm": "移除密钥",
+    "cancel": "保留密钥"
+  },
+  "problem": {
+    "bad_key": "OpenRouter不接受此密钥。请检查是否已完整复制，以及密钥是否已被删除或已过期。",
+    "offline": "Alex无法连接到OpenRouter。请检查网络连接后重试。",
+    "service": "OpenRouter目前出现问题。请过几分钟再试。",
+    "denied": "Alex未获得访问权限。要连接，请再次选择“连接OpenRouter”，并在浏览器中允许Alex访问。",
+    "timeout": "登录用时过长，已停止。准备好后请重试。",
+    "cancelled": "登录已取消。",
+    "browser": "Alex无法打开你的浏览器。你可以改为粘贴API密钥。",
+    "unknown": "出了点问题，密钥未更改。请重试。"
+  },
+  "local": {
+    "title": "你电脑上的模型",
+    "description": "Ollama或LM Studio等免费程序可以在你自己的电脑上运行AI模型。使用在本机运行的模型时，你写的任何内容都不会离开这台电脑，而且每次使用都不收费。在内存16 GB或以上的电脑上效果最好。",
+    "use": "使用我电脑上的模型",
+    "found": "{server} 正在这台电脑上运行。",
+    "useFound": "使用 {server}",
+    "server": "程序",
+    "kind": {
+      "ollama": "Ollama",
+      "lmstudio": "LM Studio",
+      "custom": "其他程序"
+    },
+    "customHint": "任何提供OpenAI兼容地址的程序都可以使用，例如llama.cpp、Jan或LocalAI。",
+    "address": "地址",
+    "key": "API密钥（仅当程序要求时填写）",
+    "keepKey": "已保存一个密钥。留空即可保留。",
+    "save": "连接",
+    "addressProblem": {
+      "invalid": "这不是Alex可以使用的网址。格式应类似 {example}。",
+      "needs_https": "Alex会把你的简历发送到此地址，而它位于你的本地网络之外，因此必须以https://开头。"
+    },
+    "networkWarning": "这是你网络中的另一台电脑。你的简历和职位描述将发送给它。",
+    "internetWarning": "此地址位于互联网上。你的简历和职位描述将发送给运行它的人。",
+    "checking": "正在查找模型",
+    "state": {
+      "running": "{count, plural, =0 {已连接，但还没有安装模型} other {已连接，有#个模型}}",
+      "not_running": "此地址没有响应。请打开 {server}，然后再次检查。",
+      "needs_key": "此程序要求提供API密钥。请在上方输入。",
+      "not_recognized": "此地址有响应，但不是 {server}。"
+    },
+    "checkAgain": "再次检查",
+    "models": "已安装的模型",
+    "test": "测试",
+    "testing": "正在测试 {model}",
+    "stopTest": "停止测试",
+    "testDone": "{model} 已测试。",
+    "testFailed": "无法测试 {model}。请检查程序是否正在运行，以及Alex是否正忙。",
+    "downloads": "下载模型",
+    "downloadsHint": "这些模型适合这台电脑。较大的模型通常写得更好，但运行更慢。",
+    "download": "下载 {model}",
+    "downloadSize": "下载大小 {size}",
+    "downloadTitle": "下载 {model}？",
+    "downloadMessage": "Ollama将从ollama.com下载 {size}。这可能需要一些时间，并会占用同样大小的磁盘空间。",
+    "downloadConfirm": "下载",
+    "downloadCancel": "以后再说",
+    "downloading": "正在下载 {model}",
+    "stopDownload": "停止下载",
+    "downloadDone": "{model} 已可以使用。",
+    "downloadFailed": "无法下载 {model}。请检查网络连接和可用磁盘空间，然后重试。",
+    "context": "Alex一次能读取多少文本",
+    "contextHint": "文本越多，需要的内存越多，运行越慢。如果模型非常慢，请选择较少的文本量。",
+    "words": "约 {words} 个词",
+    "none": "这台电脑上似乎没有运行Ollama或LM Studio。两者都是免费的。请安装其中一个并打开，然后回到这里。",
+    "lookAgain": "重新查找",
+    "getOllama": "获取Ollama",
+    "getLmStudio": "获取LM Studio"
+  },
+  "models": {
+    "title": "AI模型",
+    "description": "选择由哪个模型完成每项任务。",
+    "task": {
+      "resume": "撰写简历",
+      "cover_letter": "撰写求职信",
+      "apply": "填写申请"
+    },
+    "automatic": "由Alex选择",
+    "none": "还没有模型。请连接OpenRouter或使用你电脑上的模型。",
+    "noneAble": "你的模型都无法完成此任务。请选择或下载其他模型。",
+    "local": "在你的电脑上，免费且私密",
+    "ownServer": "在你设置的服务器上",
+    "passedOn": "通过你电脑上的程序，在互联网上运行",
+    "free": "OpenRouter，免费",
+    "cost": "OpenRouter，每次约 {cost}",
+    "costRange": "OpenRouter，每次 {cost} 至 {highest}，取决于时段",
+    "unlisted": "此模型不在当前列表中。",
+    "change": "更改",
+    "changeLabel": "更改此任务的模型：{task}",
+    "cheaper": "{model} 完成这项任务约需 {cost}。",
+    "cheaperUse": "使用它",
+    "reset": "让Alex选择免费模型",
+    "resetDone": "现在Alex会为每项任务选择免费模型。",
+    "estimate": "费用是根据OpenRouter今天的价格和一般用量估算的。",
+    "limits": "OpenRouter允许你每天向免费模型发送 {limit} 个请求，你今天还剩 {remaining} 个。一份简历和求职信需要几个请求。填写一份申请可能需要30到80个。",
+    "old": "无法连接OpenRouter，因此价格可能已过时。",
+    "unavailable": "无法加载OpenRouter模型列表。请检查网络连接。",
+    "problem": {
+      "no_tools": "无法填写申请",
+      "small_context": "一次无法读取足够的文本来完成此任务",
+      "too_big": "对这台电脑的内存来说可能太大",
+      "untested": "尚未测试",
+      "sends_out": "会通过互联网发送你的简历和职位描述",
+      "unknown_context": "请确保它一次至少能读取 {words} 个词"
+    }
+  },
+  "details": {
+    "title": "你的信息",
+    "description": "求职申请会询问的信息，例如你的联系方式、工作经历和工作资格，都保存在“你的信息”界面中。",
+    "open": "打开“你的信息”"
+  },
+  "picker": {
+    "title": "选择模型",
+    "search": "搜索模型",
+    "use": "使用此模型",
+    "cancel": "取消",
+    "results": "{count, plural, =0 {没有匹配的模型} other {#个模型}}",
+    "limited": "显示前 {shown} 个，共 {count} 个。搜索可找到其他模型。",
+    "legend": "模型"
+  },
+  "resumes": {
+    "title": "简历",
+    "description": "与“简历”界面中的简历相同。"
+  },
+  "runError": {
+    "no_model": "没有为此任务设置模型。请连接OpenRouter或使用你电脑上的模型。",
+    "bad_key": "AI提供商不接受你的密钥。请在“AI提供商”中检查。",
+    "no_credits": "你的OpenRouter账号没有可用于此模型的额度。请在OpenRouter上充值额度，或选择免费模型。",
+    "rate_limited": "此模型目前收到的请求太多。请等一分钟再继续，或选择其他模型。",
+    "daily_limit": "你已用完OpenRouter今天的全部免费请求。明天会恢复。你也可以选择付费模型，或你电脑上的模型。",
+    "data_policy": "你的OpenRouter隐私设置不允许使用此模型。请选择其他模型，或在OpenRouter上更改设置。",
+    "prompt_too_long": "文本对此模型来说太长了。请选择一次能读取更多内容的模型。",
+    "model_missing": "此模型已不可用。请选择其他模型。",
+    "offline": "Alex无法连接到OpenRouter。请检查网络连接后继续。",
+    "local_offline": "运行你模型的程序没有响应。请打开它，然后继续。",
+    "refused": "AI提供商拒绝了此请求。请选择其他模型。",
+    "service": "AI提供商目前出现问题。请过几分钟再试，或选择其他模型。",
+    "timeout": "模型回答用时过长。点继续可重试，或选择更快的模型。",
+    "bad_answer": "模型的回答无法使用。点继续可重试，或选择其他模型。",
+    "unknown": "出了点问题。点继续可重试。"
+  },
+  "agent": {
+    "title": "浏览器代理",
+    "description": "Alex可以在浏览器中替你填写求职申请。表单始终由你检查并亲自提交。这比写作需要多得多的AI请求。",
+    "label": "申请准备好后",
+    "ask": "每次都问我",
+    "always": "始终帮我填写",
+    "off": "从不，我自己申请",
+    "limits": "每份申请的上限",
+    "limitsHint": "达到其中任一上限时，Alex会停下来询问你。你电脑上的模型不收费。",
+    "maxCost": "在OpenRouter上的最高花费，单位为美元（0表示不限）",
+    "maxSteps": "浏览器中的最多步骤数",
+    "maxMinutes": "最长分钟数",
+    "signIns": "你在Alex浏览器中对求职网站的登录状态保存在这台电脑上，因此你不必每次都登录。",
+    "forget": "清除浏览器登录状态",
+    "keep": "保留",
+    "forgetTitle": "清除浏览器登录状态？",
+    "forgetText": "下次Alex在求职网站上填写表单时，你需要重新登录。",
+    "forgotten": "浏览器登录状态已清除。",
+    "forgetBusy": "Alex正在填写申请。完成后请重试。"
+  },
+  "appearance": {
+    "title": "外观",
+    "theme": "颜色",
+    "themeOption": {
+      "system": "与这台电脑相同",
+      "light": "浅色",
+      "dark": "深色"
+    },
+    "highContrast": "高对比度",
+    "fontScale": "文字大小",
+    "smaller": "缩小文字",
+    "larger": "放大文字",
+    "preview": "你的文字将显示成这样。",
+    "font": "字体",
+    "fontOption": {
+      "hyperlegible": "Atkinson Hyperlegible，专为易读而设计",
+      "system": "这台电脑的字体"
+    },
+    "spacing": "行间距",
+    "spacingOption": {
+      "normal": "正常",
+      "relaxed": "较宽",
+      "loose": "宽松"
+    },
+    "reduceMotion": "减少动态效果"
+  },
+  "language": {
+    "title": "语言",
+    "interface": "应用语言",
+    "system": "与这台电脑相同",
+    "document": "文件语言",
+    "posting": "与招聘信息相同"
+  },
+  "documents": {
+    "title": "文件",
+    "template": "简历和求职信的样式",
+    "clear": "清晰：宽松，每个标题下有一条线",
+    "compact": "紧凑：更紧密，一页能放更多内容",
+    "pageSize": "纸张大小",
+    "auto": "你所在地区的常用尺寸",
+    "A4": "A4",
+    "Letter": "US Letter",
+    "about": "Alex会把每份申请的文件以PDF和Word格式保存在单独的文件夹中。"
+  },
+  "letters": {
+    "title": "求职信"
+  },
+  "queue": {
+    "title": "队列",
+    "description": "Alex会按照“职位”界面上的队列顺序，一次处理一个你添加的职位。",
+    "max": "队列中的最多职位数",
+    "onStart": "Alex启动时",
+    "resume": "继续处理队列",
+    "ask": "等我手动继续",
+    "tray": "关闭窗口后在托盘中继续工作",
+    "trayHint": "Alex会持续处理队列，直到你从托盘图标中退出Alex。"
+  }
+}

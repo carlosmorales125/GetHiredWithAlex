@@ -1,0 +1,352 @@
+{
+  "prepare": "Preparar documentos",
+  "open": "Abrir candidatura",
+  "back": "Todos os empregos",
+  "gone": "Esta candidatura já não existe.",
+  "deletedResume": "Um currículo que eliminou",
+  "title": "Candidatura a {job}",
+  "problem": {
+    "job_not_ready": "Alex ainda não terminou de ler este emprego.",
+    "no_resume": "Adicione primeiro um currículo. Alex escreve a partir de um dos seus currículos."
+  },
+  "status": {
+    "title": "Progresso",
+    "waiting": "À espera que Alex fique livre.",
+    "working": "Alex está a trabalhar nisto.",
+    "question": "Alex precisa de si.",
+    "stopped": "Alex parou antes de terminar.",
+    "not_a_match": "Decidiu que este emprego não é adequado.",
+    "documents_ready": "O seu currículo e a sua carta de apresentação estão prontos.",
+    "answered": "A sua resposta está guardada. Alex continua quando estiver livre.",
+    "applying": "Alex está a preparar a candidatura.",
+    "applying_yourself": "Candidate-se no seu navegador e depois avise Alex quando a tiver enviado.",
+    "submitted": "Enviou esta candidatura.",
+    "interviewing": "Está em entrevistas para este emprego.",
+    "offer": "Recebeu uma proposta.",
+    "rejected": "O empregador disse que não."
+  },
+  "step": {
+    "start": "A começar.",
+    "assess_fit": "A comparar os seus currículos com o que o emprego exige.",
+    "judge_fit": "A verificar o que o modelo encontrou.",
+    "fit_check": "A adaptar o seu currículo ao emprego.",
+    "select_resumes": "A adaptar o seu currículo ao emprego.",
+    "tailor_resume": "A verificar o currículo e depois a escrever a carta de apresentação.",
+    "check_resume_truth": "A verificar o currículo e depois a escrever a carta de apresentação.",
+    "write_cover_letter": "A verificar a carta de apresentação.",
+    "check_letter_truth": "A verificar a carta de apresentação.",
+    "review_documents": "A escrever novamente segundo o seu pedido.",
+    "pick_letter_style": "A escrever a carta de apresentação.",
+    "suggest_letter_style": "A escrever a carta de apresentação.",
+    "choose_letter_style": "A escrever a carta de apresentação."
+  },
+  "spent": {
+    "none": "Ainda sem pedidos de IA.",
+    "free": "{count, plural, one {# pedido de IA, gratuito.} other {# pedidos de IA, gratuitos.}}",
+    "cost": "{count, plural, one {# pedido de IA, {cost} até agora.} other {# pedidos de IA, {cost} até agora.}}",
+    "unknown": "{count, plural, one {# pedido de IA. O fornecedor não indicou quanto custou.} other {# pedidos de IA. O fornecedor não indicou quanto custaram.}}"
+  },
+  "stop": "Parar",
+  "continue": "Continuar",
+  "remove": {
+    "button": "Eliminar candidatura",
+    "title": "Eliminar esta candidatura?",
+    "message": "O emprego continua na sua lista. Pode voltar a preparar documentos para ele.",
+    "confirm": "Eliminar",
+    "cancel": "Cancelar"
+  },
+  "error": "Não funcionou. Tente novamente.",
+  "fit": {
+    "title": "Como os seus currículos se ajustam",
+    "level": {
+      "strong": "Boa correspondência",
+      "partial": "Correspondência parcial",
+      "weak": "Correspondência fraca",
+      "mismatch": "Falta algo que o emprego exige",
+      "unknown": "O anúncio não indica requisitos"
+    },
+    "score": "{score} de 100",
+    "met": "O que o seu currículo mostra",
+    "missing": "O que o seu currículo não mostra",
+    "hard": "{requirement} (obrigatório, não se aprende no emprego)",
+    "partly": "{requirement} (em parte)",
+    "nice": "{requirement} (valorizado)",
+    "evidence": "O seu currículo diz: {evidence}",
+    "transferable": "Pode ajudar: {items}",
+    "chosen": "Alex escreve a partir do currículo {resume}.",
+    "about": "Alex compara os seus currículos apenas com o que o anúncio pede, nunca com nada sobre quem é."
+  },
+  "fitCheck": {
+    "title": "Nenhum dos seus currículos tem tudo o que este emprego exige",
+    "lead": "Pode adicionar um currículo que o mostre, continuar mesmo assim ou desistir deste emprego.",
+    "pick": "Currículo com que continuar",
+    "continue": "Continuar com este currículo",
+    "reassess": "Analisar novamente com os meus currículos",
+    "reassessHint": "Adicionou ou alterou um currículo? Alex compara-os todos novamente.",
+    "addResume": "Adicionar um currículo",
+    "decline": "Não é adequado",
+    "noResume": "Não tem nenhum currículo que Alex possa usar. Adicione um e depois analise novamente."
+  },
+  "news": {
+    "question": "Alex precisa de si para {job}.",
+    "documents_ready": "Os documentos para {job} estão prontos.",
+    "failed": "Alex não conseguiu terminar {job}."
+  },
+  "review": {
+    "title": "Verifique os seus documentos",
+    "lead": "Alex escreveu estes documentos a partir do currículo {resume}. Altere o que quiser; as alterações são guardadas à medida que escreve. Nenhum ficheiro é criado até os aprovar.",
+    "problems": {
+      "title": "Uma pessoa que o anúncio não menciona: {text}",
+      "lead": "O seu currículo não mostra estes pontos. Corrija ou remova cada um que não seja verdade.",
+      "resume": "No currículo",
+      "letter": "Na carta de apresentação",
+      "number": "O número {text}",
+      "name": "{text}",
+      "skill": "A competência {text}",
+      "placeholder": "{text}, que não corresponde a nada no seu currículo",
+      "entry": "Uma parte do seu currículo que não existe ({text})",
+      "heading": "Alex não conseguiu confirmar estes pontos",
+      "copied": "Palavras tiradas de uma das suas cartas antigas: “{text}”. Diga-o por outras palavras."
+    },
+    "changes": "O que Alex alterou",
+    "gaps": "O que o emprego pede e o seu currículo não mostra",
+    "gapsHint": "Alex não acrescentou estes pontos. Se os tiver, acrescente-os manualmente.",
+    "resume": "O seu currículo para este emprego",
+    "label": "Título",
+    "summary": "Resumo",
+    "base": "O seu currículo original",
+    "baseGone": "O currículo de que Alex partiu já não existe.",
+    "letter": "Carta de apresentação",
+    "greeting": "Saudação",
+    "paragraphs": "Parágrafos",
+    "paragraph": "Parágrafo {number}",
+    "addParagraph": "Adicionar um parágrafo",
+    "closing": "Despedida",
+    "rewrite": {
+      "resumeTitle": "Pedir a Alex que escreva o currículo novamente",
+      "letterTitle": "Pedir a Alex que escreva a carta de apresentação novamente",
+      "wish": "O que deve Alex alterar? (opcional)",
+      "part": "Que parte",
+      "whole": "O currículo inteiro",
+      "summary": "Resumo",
+      "work": "Experiência profissional",
+      "projects": "Projetos",
+      "skills": "Competências",
+      "resume": "Escrever o currículo novamente",
+      "letter": "Escrever a carta novamente",
+      "keeps": "As suas alterações ao outro documento são mantidas."
+    },
+    "approve": "Aprovar documentos",
+    "approved": "Aprovado.",
+    "versions": {
+      "title": "Versões anteriores",
+      "resume": "Currículo",
+      "letter": "Carta de apresentação",
+      "alex": "{kind}, versão {number}, escrita por Alex, {time}",
+      "you": "{kind}, versão {number}, alterada por si, {time}",
+      "use": "Usar esta versão",
+      "used": "{kind}, versão {number}, está de volta no formulário."
+    },
+    "switch": {
+      "title": "Recomeçar a partir de outro currículo ou noutro idioma",
+      "resume": "Currículo a partir do qual escrever",
+      "language": "Idioma dos documentos",
+      "button": "Escrever ambos novamente",
+      "lead": "Alex escreve novamente o currículo e a carta de apresentação. As suas versões até agora ficam na lista acima."
+    },
+    "style": {
+      "used": "A carta está escrita em {style}.",
+      "reason": "Alex escolheu {style} para este emprego: {reason}",
+      "title": "Escrever a carta noutro estilo",
+      "lead": "Alex escreve novamente apenas a carta de apresentação. O seu currículo fica como o deixou.",
+      "label": "Estilo",
+      "button": "Escrever a carta neste estilo"
+    }
+  },
+  "files": {
+    "title": "Os seus documentos",
+    "lead": "Alex guardou-os neste computador, como ficheiros PDF e Word. Pode enviá-los pessoalmente ou abri-los para os ler mais uma vez.",
+    "writing": "A guardar os seus documentos…",
+    "failed": "Alex não conseguiu guardar os ficheiros. Verifique se o disco não está cheio e tente novamente.",
+    "retry": "Tentar novamente",
+    "resume": "Currículo",
+    "letter": "Carta de apresentação",
+    "pdf": "PDF",
+    "docx": "Word",
+    "item": "{document}, {format}",
+    "open": "Abrir",
+    "saveCopy": "Guardar uma cópia",
+    "show": "Mostrar na pasta",
+    "saved": "A cópia foi guardada.",
+    "openFailed": "Não foi possível abrir este ficheiro. Pode ter sido movido ou eliminado.",
+    "saveFailed": "Não foi possível guardar a cópia. Experimente outra pasta.",
+    "edit": "Alterar os documentos",
+    "editHint": "Alex volta a abri-los para revisão. Os ficheiros são substituídos quando os aprovar."
+  },
+  "chooseStyle": {
+    "title": "Que estilo para esta carta?",
+    "lead": "Pediu para escolher um estilo para cada carta. Alex escreve a carta assim que escolher um.",
+    "legend": "Estilo",
+    "default": "{name} (usado por predefinição)",
+    "button": "Escrever a carta"
+  },
+  "apply": {
+    "title": "Candidatar-se",
+    "never": "Alex nunca envia uma candidatura. Verifique-a e clique pessoalmente em Submeter.",
+    "start": "Candidatar-se a este emprego",
+    "busy": "Alex está a tratar de outra coisa. Tente novamente quando terminar.",
+    "choose": "Como quer candidatar-se?",
+    "agent": "Preencher por mim",
+    "myself": "Candidato-me por conta própria",
+    "cancel": "Cancelar",
+    "opened": "O emprego está aberto no seu navegador. Candidate-se aí com os ficheiros acima e depois volte e avise Alex.",
+    "noLink": "Candidate-se no próprio site do emprego com os ficheiros acima e depois volte e avise Alex.",
+    "openAgain": "Abrir o emprego novamente",
+    "sent": "Já enviei",
+    "notNow": "Agora não",
+    "submitted": "Enviou esta candidatura em {date}.",
+    "news": {
+      "sent": "Marcada como enviada.",
+      "notNow": "Pode candidatar-se mais tarde."
+    },
+    "cheaper": {
+      "title": "Preencher por menos com outro modelo",
+      "lead": "Estes modelos do OpenRouter também conseguem preencher formulários, por menos do que o que escolheu. Os preços são os atuais do OpenRouter; um modelo mais barato pode cometer mais erros, e verifica sempre cada formulário de qualquer forma.",
+      "cost": "cerca de {cost} por candidatura",
+      "use": "Usar para preencher formulários",
+      "used": "Alex passa a preencher formulários com {model}."
+    }
+  },
+  "agent": {
+    "step": {
+      "working": "Alex está a trabalhar no formulário.",
+      "download_browser": "A transferir o navegador. Pode demorar alguns minutos.",
+      "open_page": "A abrir a página da candidatura.",
+      "snapshot_page": "A ler a página.",
+      "plan_step": "A determinar o que vai em cada campo.",
+      "execute_action": "A preencher o formulário.",
+      "draft_answer": "A redigir uma resposta.",
+      "choose_next": "A determinar como continuar."
+    },
+    "dontType": "Alex trabalha numa janela de navegador própria. Não mexa nela até Alex pedir a sua ajuda.",
+    "spent": "Gasto até agora: {spent} do limite de {limit}",
+    "spentNoLimit": "Gasto até agora: {spent}",
+    "meter": "Custo até agora face ao limite",
+    "stop": "Parar o preenchimento",
+    "continue": "Continuar",
+    "download": {
+      "title": "Alex precisa de um navegador",
+      "text": "O Chrome e o Edge não estão neste computador. Alex pode transferir o Chromium, um navegador gratuito com cerca de 150 MB, usado apenas para preencher candidaturas. É transferido uma única vez, a partir dos servidores do Playwright.",
+      "yes": "Transferir o Chromium"
+    },
+    "ask": {
+      "missing": "Alex não tem resposta para este campo obrigatório.",
+      "unknown": "Alex não sabe o que este campo obrigatório pede.",
+      "no_option": "Nenhuma das opções corresponde a Os seus dados.",
+      "blocked": "Alex não pode preencher este campo a partir de Os seus dados.",
+      "did_not_stick": "A página não manteve o que Alex escreveu.",
+      "pick": "Escolha uma resposta",
+      "useAndSave": "Usar e guardar para a próxima vez",
+      "useOnce": "Usar apenas nesta candidatura",
+      "skip": "Saltar este campo",
+      "saveInDetails": "Para usar esta resposta da próxima vez, adicione-a no ecrã Os seus dados."
+    },
+    "drafts": {
+      "title": "Verifique as respostas redigidas por Alex",
+      "hint": "Alex escreveu-as a partir dos seus dados. Altere o que quiser. As notas entre parênteses retos são para o seu próprio exemplo. Nada é escrito até as usar.",
+      "unchecked": "Alex não conseguiu verificar estas respostas com os seus dados. Leia-as com atenção:",
+      "leaveOut": "Deixar esta em branco",
+      "use": "Usar estas respostas"
+    },
+    "takeover": {
+      "title": "Alex precisa de si na janela do navegador",
+      "sign_in": "Esta página pede que inicie sessão ou crie uma conta. Faça-o na janela do navegador e depois continue.",
+      "captcha": "Esta página quer confirmar que é uma pessoa. Faça-o na janela do navegador e depois continue.",
+      "unknown_button": "Alex não tem a certeza do que faz o próximo botão. Se estiver correto, clique nele e depois continue.",
+      "domain": "A candidatura passou para outro site. Verifique se está correto e depois continue.",
+      "stuck": "Alex não sabe como continuar. Avance para o passo seguinte na janela do navegador e depois continue.",
+      "browser_failed": "O navegador parou. Continue para o abrir novamente."
+    },
+    "budget": {
+      "text": "Alex gastou {spent} do limite de {limit} para esta candidatura.",
+      "goOn": "Continuar",
+      "stop": "Parar aqui"
+    },
+    "review": {
+      "final": "Alex parou antes de enviar.",
+      "finished": "Alex preencheu o que conseguiu.",
+      "budget": "Alex atingiu o limite de custo e parou.",
+      "stopped": "Alex parou o preenchimento.",
+      "check": "Verifique cada resposta na janela do navegador, corrija o que estiver errado e depois clique pessoalmente em Submeter nessa janela.",
+      "caption": "O que Alex preencheu e de onde veio cada resposta",
+      "field": "Campo",
+      "value": "Resposta",
+      "from": "Origem"
+    },
+    "source": {
+      "personal": "Os seus dados",
+      "answer_bank": "Respostas guardadas",
+      "calculation": "Calculado a partir de Os seus dados",
+      "user": "Indicado por si",
+      "draft": "Rascunho verificado",
+      "file": "Os seus documentos",
+      "none": "Não preenchido"
+    },
+    "status": {
+      "skipped": "Deixado em branco",
+      "blocked": "Não preenchido: Alex nunca escreve isto",
+      "failed": "Não foi possível preencher"
+    },
+    "news": {
+      "saved": "Guardado para a próxima vez."
+    },
+    "failed": "Alex não conseguiu terminar de preencher o formulário.",
+    "tryAgain": "Tentar novamente"
+  },
+  "track": {
+    "title": "Como correu",
+    "statusLabel": "Estado",
+    "status": {
+      "none": "Ainda não enviada",
+      "submitted": "Enviada",
+      "interviewing": "Em entrevistas",
+      "offer": "Proposta recebida",
+      "rejected": "Recusada",
+      "not_a_match": "Não é adequado"
+    },
+    "statusBusy": "Pode alterar isto quando Alex terminar o trabalho.",
+    "statusSaved": "Estado alterado para {status}.",
+    "statusError": "Alex não conseguiu alterar o estado. Tente novamente quando Alex terminar o trabalho.",
+    "notes": "Notas",
+    "notesHint": "Só para si, como com quem falou e quando. Guardadas à medida que escreve e nunca enviadas a um modelo de IA.",
+    "notesError": "Não foi possível guardar as suas notas. Continuam aqui; tente escrever novamente.",
+    "cost": "Quanto custou",
+    "costNone": "Nada de que Alex tenha conhecimento. Os modelos no seu computador não custam nada.",
+    "costReading": "Leitura do anúncio",
+    "costDocuments": "Currículo e carta de apresentação",
+    "costAgent": "Preenchimento do formulário",
+    "costTotal": "Total",
+    "fillLog": "{count, plural, one {O que Alex preencheu da última vez (# campo)} other {O que Alex preencheu da última vez (# campos)}}",
+    "fillLogCaption": "Os campos do formulário, de onde veio cada resposta e o que aconteceu. As respostas em si não são guardadas aqui.",
+    "field": "Campo",
+    "source": "Origem da resposta",
+    "result": "O que aconteceu",
+    "sources": {
+      "personal": "Os seus dados",
+      "answer_bank": "Respostas guardadas",
+      "calculation": "Calculado por Alex",
+      "user": "A sua resposta",
+      "draft": "Um rascunho que reviu",
+      "file": "Os seus documentos",
+      "none": "Nada"
+    },
+    "results": {
+      "filled": "Preenchido",
+      "skipped": "Deixado para si",
+      "blocked": "Recusado por Alex",
+      "failed": "A página não aceitou"
+    },
+    "job": "Sobre o emprego",
+    "requirements": "O que o emprego exige"
+  }
+}

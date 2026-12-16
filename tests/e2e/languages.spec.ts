@@ -106,8 +106,8 @@ test('every screen fits in every finished language, at 100% and 200% text size',
           }
           if (scale === 200 && LOOK.has(language)) {
             await page.screenshot({
+              // The window only: Alex scrolls its own content area, which full-page shots repeat.
               path: info.outputPath(`${language}-${name.replaceAll(' ', '-')}.png`),
-              fullPage: true,
             });
           }
         }

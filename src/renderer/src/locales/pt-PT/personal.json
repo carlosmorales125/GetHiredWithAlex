@@ -359,7 +359,7 @@
     "discarded": "O rascunho foi descartado."
   },
   "country": {
-    "notYet": "O Alex ainda não suporta totalmente candidaturas em {country}. As moradas e os números de telefone funcionam, mas as restantes perguntas dos formulários desse país podem ficar por responder.",
+    "notYet": "O Alex ainda não suporta totalmente candidaturas em {country}. As moradas e os números de telefone funcionam, mas as restantes perguntas dos formulários desse país podem ficar para si.",
     "unchecked": "Estes dados de {country} ainda não foram verificados por alguém que viva lá.",
     "report": "Comunicar um problema"
   }

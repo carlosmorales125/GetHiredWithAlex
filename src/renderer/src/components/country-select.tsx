@@ -12,13 +12,18 @@ export function CountrySelect() {
   const { t } = useTranslation('settings');
   const { settings, language, homeCountry } = useAppearance();
   const save = useSaveSettings();
+  const chosen = settings.home_country;
   const options = useMemo(() => {
     const collator = new Intl.Collator(intlLocale(language));
-    return ADDRESS_COUNTRIES.map((code) => ({
-      value: code,
-      label: countryName(code, language),
-    })).sort((a, b) => collator.compare(a.label, b.label));
-  }, [language]);
+    // A saved country the data doesn't list stays visible, so the select never shows a wrong one.
+    const codes =
+      chosen && !ADDRESS_COUNTRIES.includes(chosen)
+        ? [...ADDRESS_COUNTRIES, chosen]
+        : ADDRESS_COUNTRIES;
+    return codes
+      .map((code) => ({ value: code, label: countryName(code, language) }))
+      .sort((a, b) => collator.compare(a.label, b.label));
+  }, [language, chosen]);
   const automatic =
     settings.home_country === null && homeCountry !== null
       ? t('language.countryAuto', { country: countryName(homeCountry, language) })

@@ -56,3 +56,11 @@ describe('licenses', () => {
     expect(readLicense(dir)).toMatchObject({ license: 'ISC', text: null });
   });
 });
+
+describe('address data credit', () => {
+  it('credits the CC-BY address data with its source', async () => {
+    const { ADDRESS_DATA_CREDIT } = await import('../../scripts/lib/licenses.mjs');
+    expect(ADDRESS_DATA_CREDIT.license).toBe('CC-BY-4.0');
+    expect(ADDRESS_DATA_CREDIT.text).toContain('github.com/google/libaddressinput');
+  });
+});

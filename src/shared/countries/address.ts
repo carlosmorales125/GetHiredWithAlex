@@ -1,0 +1,146 @@
+import type { CountryCode } from './schema';
+import snapshot from './address-data.json';
+
+export type AddressField = 'street' | 'area' | 'city' | 'region' | 'postalCode';
+
+export interface RegionOption {
+  /** The value the country's own data uses, such as `KA` or `Karnataka`. */
+  key: string;
+  /** Every name of the region in the scripts the data gives, key included. */
+  names: string[];
+}
+
+export interface AddressLayout {
+  /** Rows of fields, in the order the country writes an address (largest last or first, as it does). */
+  rows: AddressField[][];
+  required: AddressField[];
+  labels: {
+    region: 'state' | 'province' | 'prefecture' | 'county' | 'emirate' | 'district' | 'region';
+    area: 'neighborhood' | 'district' | 'suburb' | 'village_township' | 'locality';
+    postalCode: 'zip' | 'postal' | 'pin' | 'eircode';
+  };
+  postalPattern: RegExp | null;
+  regions: RegionOption[];
+}
+
+/**
+ * Address layouts of the countries Alex covers, from Google's address metadata (libaddressinput,
+ * data licensed CC-BY 4.0), copied into `address-data.json` by `scripts/address-data.ts`.
+ * Alex never fetches it at run time.
+ */
+interface Entry {
+  f?: string;
+  l?: string;
+  r?: string;
+  z?: string;
+  s?: string;
+  a?: string;
+  p?: string;
+  k?: string[][];
+}
+const DATA = snapshot as Record<string, Entry>;
+
+export const ADDRESS_COUNTRIES: CountryCode[] = Object.keys(DATA).sort();
+
+const CODES: Record<string, AddressField> = {
+  A: 'street',
+  D: 'area',
+  C: 'city',
+  S: 'region',
+  Z: 'postalCode',
+};
+
+const REGION_LABELS: Record<string, AddressLayout['labels']['region']> = {
+  state: 'state',
+  province: 'province',
+  prefecture: 'prefecture',
+  county: 'county',
+  emirate: 'emirate',
+  district: 'district',
+};
+
+const AREA_LABELS: Record<string, AddressLayout['labels']['area']> = {
+  neighborhood: 'neighborhood',
+  district: 'district',
+  suburb: 'suburb',
+  village_township: 'village_township',
+};
+
+const POSTAL_LABELS: Record<string, AddressLayout['labels']['postalCode']> = {
+  zip: 'zip',
+  postal: 'postal',
+  pin: 'pin',
+  eircode: 'eircode',
+};
+
+const GENERIC: AddressLayout = {
+  rows: [['street'], ['city', 'region', 'postalCode']],
+  required: ['street', 'city'],
+  labels: { region: 'region', area: 'locality', postalCode: 'postal' },
+  postalPattern: null,
+  regions: [],
+};
+
+function rowsOf(format: string): AddressField[][] {
+  const rows: AddressField[][] = [];
+  for (const line of format.split('%n')) {
+    const row: AddressField[] = [];
+    for (const [, letter] of line.matchAll(/%([A-Za-z])/g)) {
+      const field = CODES[letter!];
+      if (field && !rows.flat().includes(field) && !row.includes(field)) row.push(field);
+    }
+    if (row.length > 0) rows.push(row);
+  }
+  return rows;
+}
+
+function patternOf(zip: string | undefined): RegExp | null {
+  if (!zip) return null;
+  try {
+    return new RegExp(`^(?:${zip})$`, 'i');
+  } catch {
+    return null;
+  }
+}
+
+function build(entry: Entry): AddressLayout {
+  // The country's own order; the Latin-script order only where the data has no other.
+  const rows = rowsOf(entry.f ?? entry.l ?? '');
+  if (rows.length === 0) return GENERIC;
+  const fields = rows.flat();
+  // Some countries (Japan) write the city inside the street line. Alex asks for it on its own,
+  // right after the region, because a resume's header needs it.
+  if (!fields.includes('city') && fields.includes('region')) {
+    const at = rows.findIndex((row) => row.includes('region'));
+    rows.splice(at + 1, 0, ['city']);
+    fields.push('city');
+  }
+  const required = [...(entry.r ?? 'AC')]
+    .map((letter) => CODES[letter])
+    .filter((field): field is AddressField => !!field && fields.includes(field));
+  return {
+    rows,
+    required,
+    labels: {
+      region: REGION_LABELS[entry.s ?? ''] ?? (entry.s ? 'region' : 'province'),
+      area: AREA_LABELS[entry.a ?? ''] ?? (entry.a ? 'locality' : 'suburb'),
+      postalCode: POSTAL_LABELS[entry.p ?? ''] ?? 'postal',
+    },
+    postalPattern: patternOf(entry.z),
+    regions: (entry.k ?? []).map(([key, ...others]) => ({ key: key!, names: [key!, ...others] })),
+  };
+}
+
+const cache = new Map<string, AddressLayout>();
+
+/** How a country writes an address; an unknown country gets the generic layout. */
+export function addressLayout(country: CountryCode): AddressLayout {
+  const known = Object.hasOwn(DATA, country);
+  if (!known) return GENERIC;
+  let layout = cache.get(country);
+  if (!layout) {
+    layout = build(DATA[country]!);
+    cache.set(country, layout);
+  }
+  return layout;
+}

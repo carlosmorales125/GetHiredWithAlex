@@ -53,6 +53,20 @@ function shippedUnbundled(root) {
   );
 }
 
+/** The address layouts in `src/shared/countries/address-data.json` (copied by `scripts/address-data.ts`). */
+export const ADDRESS_DATA_CREDIT = {
+  name: 'Google address metadata (libaddressinput)',
+  version: '2026-12',
+  license: 'CC-BY-4.0',
+  text: [
+    'Address layouts and region names: Google address metadata from libaddressinput',
+    'https://github.com/google/libaddressinput',
+    'Licensed under the Creative Commons Attribution 4.0 International License (CC BY 4.0):',
+    'https://creativecommons.org/licenses/by/4.0/',
+    'Alex copied the data into its own files and kept only the fields it needs.',
+  ].join('\n'),
+};
+
 const seen = new Set();
 
 /** Records the packages a bundle uses. With `write`, also writes `licenses.json` into it. */
@@ -82,6 +96,7 @@ export function licenses({ root, write = false }) {
         const entry = readLicense(folder);
         if (entry) list.set(`${entry.name}@${entry.version}`, entry);
       }
+      list.set(`${ADDRESS_DATA_CREDIT.name}@${ADDRESS_DATA_CREDIT.version}`, ADDRESS_DATA_CREDIT);
       const sorted = [...list.values()].sort((a, b) => a.name.localeCompare(b.name));
       this.emitFile({ type: 'asset', fileName: 'licenses.json', source: JSON.stringify(sorted) });
     },

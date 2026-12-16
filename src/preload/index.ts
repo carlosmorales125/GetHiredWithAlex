@@ -130,6 +130,7 @@ const api = {
     get: () => invoke('queue:get'),
     pause: () => invoke('queue:pause'),
     resume: () => invoke('queue:resume'),
+    online: () => invoke('queue:online'),
     move: (input: IpcInput<'queue:move'>) => invoke('queue:move', input),
     remove: (id: string) => invoke('queue:remove', id),
     onChanged: subscribe('queue:changed'),

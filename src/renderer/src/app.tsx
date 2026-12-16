@@ -3,7 +3,9 @@ import { useTranslation } from 'react-i18next';
 import { ApplicationNews } from '@/components/applications/news';
 import { JobNews } from '@/components/jobs/news';
 import { ResumeNews } from '@/components/resumes/news';
+import { OfflineNote } from '@/components/offline-note';
 import { RestartNotice } from '@/components/restart-notice';
+import { ScreenBoundary } from '@/components/screen-boundary';
 import {
   useApplicationUpdates,
   useJobUpdates,
@@ -118,25 +120,31 @@ export function App() {
           )}
         </header>
         <main id="content" tabIndex={-1} className="flex flex-col gap-4 pb-10 outline-none">
+          <OfflineNote />
           <UpdateBanner />
           <ResumeNews />
           <JobNews />
           <ApplicationNews />
           <RestartNotice />
-          {inSetup ? (
-            <Onboarding step={onboarding} onDone={() => navigate({ screen: 'resumes' })} />
-          ) : (
-            <NavigateContext value={navigate}>
-              <Current
-                key={`${place.screen} ${place.resume ?? place.job ?? place.application ?? place.page ?? ''}`}
-                page={place.page}
-                takeFocus={place.navigated}
-                resume={place.resume}
-                job={place.job}
-                application={place.application}
-              />
-            </NavigateContext>
-          )}
+          {/* A new place starts with a fresh boundary, so a broken screen doesn't follow the user. */}
+          <ScreenBoundary
+            key={`${inSetup ? 'setup' : place.screen} ${place.resume ?? place.job ?? place.application ?? place.page ?? ''}`}
+            onHome={() => navigate({ screen: 'home' })}
+          >
+            {inSetup ? (
+              <Onboarding step={onboarding} onDone={() => navigate({ screen: 'resumes' })} />
+            ) : (
+              <NavigateContext value={navigate}>
+                <Current
+                  page={place.page}
+                  takeFocus={place.navigated}
+                  resume={place.resume}
+                  job={place.job}
+                  application={place.application}
+                />
+              </NavigateContext>
+            )}
+          </ScreenBoundary>
         </main>
       </div>
     </>

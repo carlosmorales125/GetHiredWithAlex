@@ -2,6 +2,7 @@ import { join } from 'node:path';
 import { app, BrowserWindow, nativeTheme, screen, session, type WebContents } from 'electron';
 import type { Appearance } from '@shared/ipc-contract';
 import { WINDOW_BACKGROUND } from '@shared/theme';
+import { CrashReload } from './crash-reload';
 import type { Environment } from './environment';
 import { APP_URL, isAppUrl, isSafeExternalUrl } from './security';
 import {
@@ -74,6 +75,13 @@ export function createWindow(
   if (wasMaximized(saved)) window.maximize();
   rememberWindow(window, environment.windowStateFile);
   window.once('ready-to-show', () => window.show());
+
+  // A crashed page would leave an empty window. Alex's work lives in main and the worker.
+  const crashes = new CrashReload();
+  window.webContents.on('render-process-gone', (_event, { reason }) => {
+    console.error(`The window's page went away (${reason})`);
+    if (!window.isDestroyed() && crashes.mayReload(reason)) window.webContents.reload();
+  });
 
   const repaint = () => window.setBackgroundColor(background());
   nativeTheme.on('updated', repaint);

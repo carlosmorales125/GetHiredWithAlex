@@ -36,5 +36,16 @@
     "opensMail": "(mở ứng dụng email của bạn)",
     "subject": "Alex: lỗi bản dịch trong {language}",
     "body": "Ngôn ngữ: {language} ({code})\nPhiên bản Alex: {version}\nMàn hình:\nVăn bản hiện tại:\nNội dung đúng phải là:\n"
+  },
+  "screenFailed": {
+    "title": "Đã xảy ra lỗi trên màn hình này",
+    "text": "Công việc của bạn đã được lưu. Hãy thử lại, hoặc về Trang chủ.",
+    "retry": "Thử lại",
+    "home": "Về Trang chủ"
+  },
+  "offline": {
+    "title": "Bạn đang ngoại tuyến",
+    "text": "Alex không thể kết nối với OpenRouter hoặc các trang tuyển dụng cho đến khi bạn có mạng trở lại. Các mô hình trên máy tính của bạn vẫn hoạt động, và Alex sẽ tiếp tục với các công việc của bạn khi bạn có mạng trở lại.",
+    "back": "Bạn đã có mạng trở lại."
   }
 }

@@ -146,6 +146,7 @@ export function registerHandlers(
   handle('queue:get', () => queue.view());
   handle('queue:pause', () => queue.pause());
   handle('queue:resume', () => queue.resume());
+  handle('queue:online', () => queue.online());
   handle('queue:move', ({ jobId, direction }) => queue.move(jobId, direction));
   handle('queue:remove', (id) => queue.remove(id));
   handle('jobs:addLinks', ({ links, again, batch }) => jobs.addLinks(links, again, batch));

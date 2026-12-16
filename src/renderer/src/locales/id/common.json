@@ -36,5 +36,16 @@
     "opensMail": "(membuka aplikasi email Anda)",
     "subject": "Alex: masalah terjemahan dalam {language}",
     "body": "Bahasa: {language} ({code})\nVersi Alex: {version}\nLayar:\nTeks saat ini:\nSeharusnya tertulis:\n"
+  },
+  "screenFailed": {
+    "title": "Terjadi masalah di layar ini",
+    "text": "Pekerjaan Anda tersimpan. Coba lagi, atau buka Beranda.",
+    "retry": "Coba lagi",
+    "home": "Buka Beranda"
+  },
+  "offline": {
+    "title": "Anda sedang offline",
+    "text": "Alex tidak bisa menghubungi OpenRouter atau situs lowongan sampai Anda online kembali. Model di komputer Anda tetap berjalan, dan Alex melanjutkan lowongan Anda begitu Anda online kembali.",
+    "back": "Anda sudah online kembali."
   }
 }

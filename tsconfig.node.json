@@ -16,5 +16,6 @@
     "scripts",
     "tests",
     "*.config.ts"
-  ]
+  ],
+  "exclude": ["tests/**/*.tsx"]
 }

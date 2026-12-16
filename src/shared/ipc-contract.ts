@@ -259,6 +259,8 @@ export const ipcContract = {
   'queue:get': { input: z.void(), output: queueViewSchema },
   'queue:pause': { input: z.void(), output: z.void() },
   'queue:resume': { input: z.void(), output: z.void() },
+  /** The renderer saw the computer come back online. A queue that waited for that goes on. */
+  'queue:online': { input: z.void(), output: z.void() },
   'queue:move': {
     input: z.strictObject({ jobId: jobIdSchema, direction: z.enum(['up', 'down']) }),
     output: z.void(),

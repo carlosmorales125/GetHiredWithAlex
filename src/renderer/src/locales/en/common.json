@@ -36,5 +36,16 @@
     "opensMail": "(opens your email app)",
     "subject": "Alex: a translation problem in {language}",
     "body": "Language: {language} ({code})\nAlex version: {version}\nScreen:\nThe text as it is:\nWhat it should say:\n"
+  },
+  "screenFailed": {
+    "title": "Something went wrong on this screen",
+    "text": "Your work is saved. Try the screen again, or go to Home.",
+    "retry": "Try again",
+    "home": "Go to Home"
+  },
+  "offline": {
+    "title": "You're offline",
+    "text": "Alex can't reach OpenRouter or job sites until you're back online. Models on your computer still work, and Alex goes on with your jobs once you're back.",
+    "back": "You're back online."
   }
 }

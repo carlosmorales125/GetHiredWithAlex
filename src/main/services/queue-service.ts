@@ -201,6 +201,14 @@ export class QueueService {
     this.next();
   }
 
+  /** The computer is back online: a queue that waited for the internet goes on. */
+  online(): void {
+    if (this.limit?.reason !== 'offline') return;
+    this.clearLimit();
+    this.options.onChange();
+    this.next();
+  }
+
   /** A change of models or servers may fix what made the queue wait for the user. */
   settingsChanged(): void {
     const noticed = this.needsNotice.size > 0;

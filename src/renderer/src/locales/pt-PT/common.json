@@ -36,5 +36,16 @@
     "opensMail": "(abre a sua aplicação de email)",
     "subject": "Alex: um problema de tradução em {language}",
     "body": "Idioma: {language} ({code})\nVersão de Alex: {version}\nEcrã:\nO texto atual:\nO que deveria dizer:\n"
+  },
+  "screenFailed": {
+    "title": "Algo correu mal neste ecrã",
+    "text": "O seu trabalho está guardado. Tente novamente ou vá para o Início.",
+    "retry": "Tentar novamente",
+    "home": "Ir para o Início"
+  },
+  "offline": {
+    "title": "Está offline",
+    "text": "O Alex não consegue aceder ao OpenRouter nem aos sites de emprego até voltar a estar online. Os modelos no seu computador continuam a funcionar, e o Alex continua com as suas ofertas de emprego assim que voltar.",
+    "back": "Está novamente online."
   }
 }

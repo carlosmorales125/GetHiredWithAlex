@@ -87,7 +87,7 @@
     },
     "languages": {
       "title": "Em 18 idiomas",
-      "text": "O Alex e este site falam 18 idiomas, incluindo árabe e urdu, escritos da direita para a esquerda, e o Alex pode escrever seus documentos em qualquer um deles."
+      "text": "O Alex e este site falam 18 idiomas, incluindo árabe e urdu, escritos da direita para a esquerda. O Alex pode escrever seus documentos em qualquer um deles. O preenchimento de formulários foi feito, por enquanto, para os Estados Unidos, e mais países estão a caminho."
     },
     "support": {
       "title": "Gratuito e apoiado por quem usa",
@@ -226,6 +226,10 @@
     "systems": {
       "q": "Quais computadores e idiomas o Alex suporta?",
       "a": "Windows, macOS e Linux, em 18 idiomas. Veja a <download>página de download</download> para mais detalhes."
+    },
+    "countries": {
+      "q": "O Alex funciona para candidaturas a vagas fora dos Estados Unidos?",
+      "a": "Os documentos do Alex funcionam em qualquer lugar, em 18 idiomas. Seus dados e o preenchimento de formulários foram feitos, por enquanto, para candidaturas nos Estados Unidos. Outros países chegam um de cada vez, começando pela Índia, e cada um ganha um post no blog."
     },
     "source": {
       "q": "O Alex é de código aberto?",

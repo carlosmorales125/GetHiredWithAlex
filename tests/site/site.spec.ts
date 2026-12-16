@@ -431,3 +431,12 @@ test('the consent text is the app’s, in every language', () => {
     expect(own.support.consent, code).toBe(app.email.consent);
   }
 });
+
+test('FAQ says form filling is US-first', async ({ page }) => {
+  for (const path of ['/faq/', '/de/faq/']) {
+    await page.goto(path);
+    const text = (await page.locator('#faq-countries').textContent()) ?? '';
+    expect(text.trim().length, path).toBeGreaterThan(0);
+    if (path === '/faq/') expect(text).toContain('United States');
+  }
+});

@@ -49,7 +49,16 @@ Do the whole list once in English and once in Arabic (Settings → Language), so
 - [ ] Each section is a landmark or heading reachable from "Contents".
 - [ ] The text size buttons announce the new size; the language menu changes the whole app, including the window title.
 - [ ] "Report a translation problem" says it opens your email app.
+- [ ] Updates: "Check for updates" keeps focus while Alex looks, and the result is read ("Alex is up to date…").
+- [ ] Your data: "Export all data" announces "Saved." after you pick a file.
 
 ## Dialogs
-- [ ] Opening a confirmation (Delete, Forget sign-ins) moves focus into it and reads its question.
+- [ ] Opening a confirmation (Delete, Forget sign-ins, Delete all data, Start over) moves focus into it and reads its question.
+- [ ] In "Delete all data?", the checkbox for the documents folder reads the folder's path.
 - [ ] Escape closes it and focus returns to the button that opened it.
+
+## Notes on every screen
+- [ ] A new version is announced once ("New version: …"), and "Not now" moves focus to the content.
+- [ ] Turning the network off announces "You're offline"; turning it back on announces "You're back online."
+- [ ] When a screen breaks, the note "Something went wrong on this screen" is read, and "Try again" and "Go to Home" work.
+- [ ] When Alex can't read its data, Home reads the problem, and "Start over…" opens its confirmation.

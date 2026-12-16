@@ -78,7 +78,7 @@ website does; nothing about you or your applications is sent.
 
 - **Windows and the AppImage:** Alex downloads the new version and installs it when you restart
   or quit Alex.
-- **macOS and the `.deb`:** Alex tells you a new version is out and opens the download page.
+- **macOS and the `.deb`:** Alex tells you a new version is out, with a link to the download page.
   Install it over the old one; your data stays. (macOS only accepts updates of apps signed by
   Apple, and a `.deb` needs your administrator password.)
 

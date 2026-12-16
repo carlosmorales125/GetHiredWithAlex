@@ -47,7 +47,7 @@ import { SettingsService } from './services/settings-service';
 import { spawnWorker } from './services/spawn-worker';
 import { SystemService } from './services/system-service';
 import { FakeUpdater } from './services/fake-updater';
-import { canInstallUpdates, UpdateService } from './services/update-service';
+import { canInstallUpdates, UpdateService, updaterKind } from './services/update-service';
 import { WorkerHost } from './services/worker-host';
 import { runStartup } from './startup';
 import { createWindow, denyPermissions, focusWindow, lockDownWebContents } from './window';
@@ -467,8 +467,14 @@ async function start(environment: Environment): Promise<void> {
     isAppUrl(event.senderFrame?.url ?? '', devServerUrl),
   );
   // A copy started from the source code never checks, so it never needs the real updater.
+  const realUpdater = () =>
+    updaterKind({ platform: process.platform, appImage: process.env.APPIMAGE }) === 'appimage'
+      ? new electronUpdater.AppImageUpdater()
+      : electronUpdater.autoUpdater;
   const updater =
-    app.isPackaged && !environment.fakeUpdate ? electronUpdater.autoUpdater : new FakeUpdater();
+    app.isPackaged && !environment.fakeUpdate
+      ? realUpdater()
+      : new FakeUpdater(environment.fakeUpdate === 'latest');
   // UpdateService logs what matters; electron-updater's own log repeats every failure.
   if ('logger' in updater) updater.logger = null;
   const updates = new UpdateService({

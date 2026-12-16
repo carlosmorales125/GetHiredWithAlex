@@ -1,13 +1,16 @@
+import type { OutgoingHttpHeaders } from 'node:http';
 import { EventEmitter } from 'node:events';
 import { describe, expect, it, vi } from 'vitest';
 import {
   canInstallUpdates,
   UpdateService,
+  updaterKind,
   type Updater,
 } from '../../src/main/services/update-service';
 import type { UpdateStatus } from '../../src/shared/updates';
 
 class FakeUpdater extends EventEmitter implements Updater {
+  requestHeaders: OutgoingHttpHeaders | null = null;
   autoDownload = true;
   autoInstallOnAppQuit = false;
   checks = 0;
@@ -112,6 +115,20 @@ describe('UpdateService', () => {
     expect(updater.installs).toBe(1);
   });
 
+  it('sends the same staging id as every other copy, so GitHub cannot tell copies apart', () => {
+    const { updater } = setup();
+    expect(updater.requestHeaders).toEqual({
+      'x-user-staging-id': '00000000-0000-0000-0000-000000000000',
+    });
+  });
+
+  it('keeps looking for newer versions when it can only tell about them', async () => {
+    const { service, updater } = setup({ install: false });
+    await service.check();
+    await service.check();
+    expect(updater.checks).toBe(2);
+  });
+
   it('only tells about a version it can not install, and downloads nothing', async () => {
     const { service, updater } = setup({ install: false });
     await service.check();
@@ -158,6 +175,14 @@ describe('UpdateService', () => {
     await service.start();
     service.stop();
     expect(timers).toHaveLength(0);
+  });
+});
+
+describe('updaterKind', () => {
+  it('uses the AppImage updater for an AppImage, whatever package type it carries', () => {
+    expect(updaterKind({ platform: 'linux', appImage: '/home/a/Alex.AppImage' })).toBe('appimage');
+    expect(updaterKind({ platform: 'linux', appImage: undefined })).toBe('default');
+    expect(updaterKind({ platform: 'win32', appImage: '/x' })).toBe('default');
   });
 });
 

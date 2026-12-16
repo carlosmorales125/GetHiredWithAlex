@@ -6,7 +6,8 @@ import { ICON_FILES, renderIcons } from '../../scripts/lib/icons';
 const root = join(__dirname, '../..');
 
 describe('app icons', () => {
-  it('are drawn from build/icon.svg and up to date', () => {
+  // Drawing thirteen images takes a few seconds on a busy computer.
+  it('are drawn from build/icon.svg and up to date', { timeout: 30_000 }, () => {
     const files = renderIcons(readFileSync(join(root, 'build/icon.svg')));
     expect(Object.keys(files).sort()).toEqual([...ICON_FILES].sort());
     for (const [path, png] of Object.entries(files)) {

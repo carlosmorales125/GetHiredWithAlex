@@ -49,8 +49,11 @@ test('sends the user to the download page for a version Alex cannot install', as
   const banner = page.getByRole('region', { name: 'New version: 99.0.0' });
   await expect(banner).toContainText('Download it from the Alex download page');
   await expect(banner.getByRole('link', { name: /Open the Alex download page/ })).toBeVisible();
+  // Screen readers hear about the note, which arrived on its own.
+  await expect(page.locator('.sr-only[role="status"]')).toHaveText('New version: 99.0.0');
   await banner.getByRole('button', { name: 'Not now' }).click();
   await expect(banner).toHaveCount(0);
+  await expect(page.locator('#content')).toBeFocused();
 
   await page.getByRole('button', { name: 'Settings' }).click();
   const section = page.getByRole('region', { name: 'Updates' });
@@ -70,4 +73,18 @@ test('the update note and settings are accessible right to left', async ({ launc
     await showTheme(page, theme);
     expect(await violationsOn(page)).toEqual([]);
   }
+});
+
+test('keeps the focus on the check button while it checks', async ({ launch }) => {
+  const { page } = await launch({ ALEX_FAKE_UPDATE: 'latest' });
+  await page.getByRole('button', { name: 'Settings' }).click();
+  const section = page.getByRole('region', { name: 'Updates' });
+  await expect(section.getByRole('status')).toContainText('Alex is up to date');
+  const check = section.getByRole('button', { name: 'Check for updates' });
+  await check.focus();
+  await page.keyboard.press('Enter');
+  await expect(section.getByRole('status')).toContainText('Looking for a new version');
+  await expect(check).toBeFocused();
+  await expect(section.getByRole('status')).toContainText('Alex is up to date');
+  await expect(check).toBeFocused();
 });

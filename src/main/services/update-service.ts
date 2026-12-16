@@ -1,7 +1,10 @@
+import type { OutgoingHttpHeaders } from 'node:http';
 import type { UpdateStatus } from '@shared/updates';
 
 /** What Alex uses of electron-updater's `autoUpdater`, so tests can stand in for it. */
 export interface Updater {
+  /** Sent with every request, after electron-updater's own headers, which it overrides. */
+  requestHeaders: OutgoingHttpHeaders | null;
   autoDownload: boolean;
   autoInstallOnAppQuit: boolean;
   checkForUpdates(): Promise<unknown>;
@@ -34,6 +37,23 @@ interface UpdateOptions {
 }
 
 /**
+ * electron-updater sends a random id kept in `<userData>/.updaterId` with every request, which
+ * would let GitHub follow one copy of Alex. Alex sends this same id from every copy instead.
+ */
+export const SHARED_STAGING_ID = '00000000-0000-0000-0000-000000000000';
+
+/**
+ * Which updater to use. electron-updater picks one from `resources/package-type`, which the
+ * AppImage can carry from the deb built beside it; an AppImage always replaces itself.
+ */
+export function updaterKind(options: {
+  platform: NodeJS.Platform;
+  appImage: string | undefined;
+}): 'appimage' | 'default' {
+  return options.platform === 'linux' && options.appImage ? 'appimage' : 'default';
+}
+
+/**
  * Whether Alex can install an update itself. macOS only accepts an update signed like the copy
  * that runs, so that needs a Developer ID. A Linux .deb belongs to the package manager, which
  * needs the administrator; an AppImage is one file Alex can replace.
@@ -63,6 +83,7 @@ export class UpdateService {
     this.current = options.installed
       ? { state: 'idle', current, checkedAt: null }
       : { state: 'not_installed', current };
+    updater.requestHeaders = { 'x-user-staging-id': SHARED_STAGING_ID };
     // Alex downloads only what a check found, and says so first.
     updater.autoDownload = false;
     updater.autoInstallOnAppQuit = true;
@@ -102,10 +123,14 @@ export class UpdateService {
   /** Looks for a new version now; downloads it when Alex can install it. */
   check(): Promise<void> {
     if (!this.options.installed) return Promise.resolve();
-    // One update at a time: once one is found, a check would only find it again.
+    // One update at a time: once one downloads, a check would only find it again. A version
+    // the user has to download can be followed by a newer one, so that one is looked for.
     const { state } = this.current;
-    if (state === 'available' || state === 'downloading' || state === 'ready')
-      return Promise.resolve();
+    const installing =
+      (state === 'available' && this.current.install) ||
+      state === 'downloading' ||
+      state === 'ready';
+    if (installing) return Promise.resolve();
     this.checking ??= this.run().finally(() => {
       this.checking = null;
     });

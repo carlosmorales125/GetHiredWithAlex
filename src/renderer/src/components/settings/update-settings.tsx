@@ -1,10 +1,11 @@
 import { useMutation, useQuery } from '@tanstack/react-query';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { UpdateStatus } from '@shared/updates';
 import { ExternalLink } from '@/components/external-link';
 import { Section, Toggle } from '@/components/settings/fields';
 import { Button } from '@/components/ui/button';
+import { useAnnounce } from '@/lib/announcer';
 import { useAppearance } from '@/lib/appearance';
 import { useSaveSettings } from '@/lib/queries';
 
@@ -75,9 +76,8 @@ export function UpdateSettings() {
   const save = useSaveSettings();
   const status = useUpdates().data;
   const check = useMutation({ mutationFn: () => window.api.updates.check() });
-  const busy =
-    !status ||
-    ['not_installed', 'checking', 'downloading', 'ready', 'available'].includes(status.state);
+  // The button stays while Alex checks, so keyboard focus stays on it.
+  const busy = !status || ['checking', 'downloading', 'ready', 'available'].includes(status.state);
   return (
     <Section id="updates" title={t('updates.title')}>
       <p className="mt-3">{t('updates.description')}</p>
@@ -89,8 +89,15 @@ export function UpdateSettings() {
       <div role="status" className="mt-4">
         {status && <StatusText status={status} />}
       </div>
-      {!busy && (
-        <Button variant="outline" className="mt-3" onClick={() => check.mutate()}>
+      {status?.state !== 'not_installed' && (
+        <Button
+          variant="outline"
+          className="mt-3"
+          aria-disabled={busy}
+          onClick={() => {
+            if (!busy) check.mutate();
+          }}
+        >
           {t('updates.check')}
         </Button>
       )}
@@ -105,9 +112,15 @@ export function UpdateSettings() {
 export function UpdateBanner() {
   const { t } = useTranslation('settings');
   const status = useUpdates().data;
+  const announce = useAnnounce();
   const [closed, setClosed] = useState<string | null>(null);
   const shown =
     status?.state === 'ready' || (status?.state === 'available' && !status.install) ? status : null;
+  const title = shown ? t('updates.bannerTitle', { version: shown.version }) : null;
+  // The note arrives on its own, on whatever screen the user is.
+  useEffect(() => {
+    if (title) announce(title);
+  }, [title, announce]);
   if (!shown || closed === shown.version) return null;
   return (
     <section
@@ -115,10 +128,18 @@ export function UpdateBanner() {
       className="rounded-lg border border-border bg-card p-4"
     >
       <h2 id="update-banner" className="text-lg font-bold">
-        {t('updates.bannerTitle', { version: shown.version })}
+        {title}
       </h2>
       <StatusText status={shown} />
-      <Button variant="outline" className="mt-3 ms-3" onClick={() => setClosed(shown.version)}>
+      <Button
+        variant="outline"
+        className="mt-3 ms-3"
+        onClick={() => {
+          setClosed(shown.version);
+          // The button goes with the note.
+          document.getElementById('content')?.focus();
+        }}
+      >
         {t('updates.later')}
       </Button>
     </section>

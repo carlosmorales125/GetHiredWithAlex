@@ -39,12 +39,12 @@ export function readEnvironment() {
     macSigned: readPackage(root).alexMacSigned === true,
     /**
      * Tests stand in for the update check: `install` finds a version Alex can install,
-     * `download` one the user has to download.
+     * `download` one the user has to download, `latest` nothing newer.
      */
     fakeUpdate: app.isPackaged
       ? undefined
       : z
-          .enum(['install', 'download'])
+          .enum(['install', 'download', 'latest'])
           .optional()
           .catch(undefined)
           .parse(process.env.ALEX_FAKE_UPDATE),

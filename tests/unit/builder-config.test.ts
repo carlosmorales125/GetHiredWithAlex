@@ -100,3 +100,15 @@ describe('the installer config', () => {
     expect(config().linux.icon).toBe('build/icons');
   });
 });
+
+describe('a build for testing updates', () => {
+  it('can look for updates on a server on this computer instead of GitHub', () => {
+    expect(config({ ALEX_TEST_UPDATE_URL: 'http://127.0.0.1:8765/' }).publish).toEqual([
+      { provider: 'generic', url: 'http://127.0.0.1:8765/' },
+    ]);
+  });
+
+  it('refuses any other server', () => {
+    expect(() => config({ ALEX_TEST_UPDATE_URL: 'https://example.com/' })).toThrow();
+  });
+});

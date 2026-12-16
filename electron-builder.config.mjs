@@ -36,6 +36,18 @@ const AZURE = [
   'AZURE_CERTIFICATE_PROFILE',
 ];
 
+/**
+ * Tests of the update itself serve the new version from this computer (ALEX_TEST_UPDATE_URL);
+ * nothing else may replace GitHub.
+ */
+function publishTo(env) {
+  const url = env.ALEX_TEST_UPDATE_URL;
+  if (!url) return [{ provider: 'github', ...RELEASES, releaseType: 'draft' }];
+  if (!/^http:\/\/127\.0\.0\.1:\d+\/$/.test(url))
+    throw new Error('ALEX_TEST_UPDATE_URL must be http://127.0.0.1:<port>/');
+  return [{ provider: 'generic', url }];
+}
+
 export function builderConfig(env = process.env) {
   const macSigned = Boolean(env.CSC_LINK || env.CSC_NAME);
   const notarize =
@@ -91,7 +103,7 @@ export function builderConfig(env = process.env) {
       onlyLoadAppFromAsar: true,
       grantFileProtocolExtraPrivileges: false,
     },
-    publish: [{ provider: 'github', ...RELEASES, releaseType: 'draft' }],
+    publish: publishTo(env),
     mac: {
       category: 'public.app-category.productivity',
       target: [

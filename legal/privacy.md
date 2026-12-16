@@ -90,7 +90,7 @@ The consent text says: "Share your email with Quanhex LLC so we know who's using
 
 - **Storage.** We store it with Cloudflare (Cloudflare D1), keep it until you remove it, and **never sell or share it**.
 - **Emails.** We send no emails for now. If we ever do, each one will have a way to opt out.
-- **Removing it.** Use Settings → Email in Alex, or write to [carlos@quanhex.com](mailto:carlos@quanhex.com).
+- **Removing it.** Settings → Email in Alex removes what that computer shared. To remove your address everywhere, including what you shared on the website, write to [carlos@quanhex.com](mailto:carlos@quanhex.com).
 - **Your IP address.** When you share or remove an email, our server sees your IP address. It uses the address only to limit repeated requests, and doesn't store it with your email.
 
 ### Tips

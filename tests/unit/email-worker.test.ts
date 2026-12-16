@@ -16,12 +16,6 @@ function fakeD1(db: Database.Database) {
   });
   return {
     prepare: (sql: string) => statement(sql),
-    batch: async (statements: { run: () => Promise<unknown> }[]) => {
-      db.exec('begin');
-      for (const one of statements) await one.run();
-      db.exec('commit');
-      return [];
-    },
   };
 }
 
@@ -81,14 +75,34 @@ describe('email sign-up Worker', () => {
       }),
     ]);
     // Neither the token nor the IP address is stored as such.
-    expect(JSON.stringify(db.prepare('select * from delete_tokens').all())).not.toContain(token);
+    expect(JSON.stringify(rows())).not.toContain(token);
     expect(JSON.stringify(rows())).not.toContain('203.0.113.5');
   });
 
-  it('keeps one row per address', async () => {
-    await post('/signup', app);
-    await post('/signup', { ...app, email: 'ana@example.com', locale: 'en' });
-    expect(rows()).toEqual([expect.objectContaining({ email: 'ana@example.com', locale: 'en' })]);
+  it('never lets a second sign-up of the same address change or remove the first', async () => {
+    const first = (await (await post('/signup', app)).json()) as { token: string };
+    // Someone else types the same address, perhaps to change or delete it.
+    const second = (await (
+      await post('/signup', { ...app, locale: 'en', consent_version: '0' })
+    ).json()) as {
+      token: string;
+    };
+    expect(rows()).toEqual([
+      expect.objectContaining({
+        email: 'ana@example.com',
+        locale: 'es',
+        consent_text_version: '1',
+      }),
+      expect.objectContaining({
+        email: 'ana@example.com',
+        locale: 'en',
+        consent_text_version: '0',
+      }),
+    ]);
+    expect((await post('/delete', { token: second.token })).status).toBe(200);
+    expect(rows()).toEqual([expect.objectContaining({ locale: 'es', consent_text_version: '1' })]);
+    expect((await post('/delete', { token: first.token })).status).toBe(200);
+    expect(rows()).toEqual([]);
   });
 
   it('refuses what isn’t an address, an unknown source, and a missing consent version', async () => {
@@ -133,7 +147,6 @@ describe('email sign-up Worker', () => {
     expect(rows()).toHaveLength(1);
     expect((await post('/delete', { token })).status).toBe(200);
     expect(rows()).toEqual([]);
-    expect(db.prepare('select * from delete_tokens').all()).toEqual([]);
   });
 
   it('answers only POST to its two paths', async () => {

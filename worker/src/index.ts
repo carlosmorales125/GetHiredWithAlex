@@ -1,8 +1,11 @@
 /**
  * The email sign-up Worker (Cloudflare Workers + D1), at https://api.gethiredwithalex.com.
  * `POST /signup` keeps an address someone chose to share, with its consent version, source and
- * language; `POST /delete` removes it with the token `/signup` returned. Nothing else is stored:
- * the IP address only goes to the rate limiter, and tokens only as their SHA-256.
+ * language, as a row of its own; `POST /delete` removes that row with the token `/signup`
+ * returned. Nothing else is stored: the IP address only goes to the rate limiter, and tokens only
+ * as their SHA-256. The site's form must pass Turnstile; the app can't show it, so its sign-ups
+ * rely on the rate limit, and an address isn't proof that its owner shared it (no confirmation
+ * email, by design: see worker/README.md before ever sending email).
  */
 
 /** The parts of Cloudflare's bindings this Worker uses. */
@@ -12,7 +15,7 @@ interface D1Statement {
   first<T>(): Promise<T | null>;
 }
 export interface Env {
-  DB: { prepare(sql: string): D1Statement; batch(statements: D1Statement[]): Promise<unknown> };
+  DB: { prepare(sql: string): D1Statement };
   RATE_LIMITER: { limit(options: { key: string }): Promise<{ success: boolean }> };
   /** Cloudflare Turnstile's secret key (a Worker secret, never in the repo). */
   TURNSTILE_SECRET: string;
@@ -80,20 +83,21 @@ async function signup(env: Env, signup: Signup): Promise<Response> {
   if (signup.source === 'site' && !(await turnstilePassed(env, signup.turnstile))) {
     return Response.json({ error: 'turnstile' }, { status: 403 });
   }
+  // A row of its own: an earlier sign-up of the same address is never changed or revealed.
   const token = hex(crypto.getRandomValues(new Uint8Array(32)));
-  await env.DB.batch([
-    env.DB.prepare(
-      `insert into signups (email, consented_at, consent_text_version, source, locale)
-       values (?, ?, ?, ?, ?)
-       on conflict (email) do update set consented_at = excluded.consented_at,
-         consent_text_version = excluded.consent_text_version,
-         source = excluded.source, locale = excluded.locale`,
-    ).bind(signup.email, Date.now(), signup.consent_version, signup.source, signup.locale),
-    env.DB.prepare('insert into delete_tokens (token_hash, email) values (?, ?)').bind(
-      await sha256(token),
+  await env.DB.prepare(
+    `insert into signups (email, consented_at, consent_text_version, source, locale, token_hash)
+     values (?, ?, ?, ?, ?, ?)`,
+  )
+    .bind(
       signup.email,
-    ),
-  ]);
+      Date.now(),
+      signup.consent_version,
+      signup.source,
+      signup.locale,
+      await sha256(token),
+    )
+    .run();
   return Response.json({ token });
 }
 
@@ -102,14 +106,13 @@ async function remove(env: Env, body: unknown): Promise<Response> {
   if (typeof token !== 'string' || !TOKEN.test(token)) {
     return Response.json({ error: 'invalid' }, { status: 400 });
   }
-  const row = await env.DB.prepare('select email from delete_tokens where token_hash = ?')
-    .bind(await sha256(token))
-    .first<{ email: string }>();
+  // Only the sign-up this token came from.
+  const hash = await sha256(token);
+  const row = await env.DB.prepare('select id from signups where token_hash = ?')
+    .bind(hash)
+    .first<{ id: number }>();
   if (!row) return Response.json({ error: 'not_found' }, { status: 404 });
-  await env.DB.batch([
-    env.DB.prepare('delete from delete_tokens where email = ?').bind(row.email),
-    env.DB.prepare('delete from signups where email = ?').bind(row.email),
-  ]);
+  await env.DB.prepare('delete from signups where id = ?').bind(row.id).run();
   return Response.json({ deleted: true });
 }
 

@@ -5,9 +5,15 @@ Alex or on GetHiredWithAlex.com, as `legal/privacy.md` describes ("Your email").
 sent from here.
 
 - `POST /signup` with `{ email, consent_version, source: "app" | "site", locale, turnstile? }`
-  stores one row per address and returns `{ token }`. The site must send a Turnstile token.
-- `POST /delete` with `{ token }` deletes that address.
+  stores the sign-up as a row of its own and returns `{ token }`. The site must send a Turnstile
+  token; the app can't show Turnstile, so its sign-ups rely on the rate limit alone.
+- `POST /delete` with `{ token }` deletes the sign-up that token came from, and nothing else.
 - Each IP address gets at most 10 requests a minute. The IP address is never stored.
+
+Each sign-up is its own row, so someone who types an address that is already in the list can
+neither change nor delete the earlier sign-up. The same address can appear more than once; the
+export below lists each address once. No one has proved they own an address: there is no
+confirmation email, by design for now.
 
 The code is tested with the app's tests: `pnpm test tests/unit/email-worker.test.ts`.
 
@@ -32,7 +38,7 @@ folder with `npx wrangler`.
 
   ```sh
   npx wrangler d1 execute alex-signups --remote --json \
-    --command "select email, consented_at, consent_text_version, source, locale from signups" \
+    --command "select email, max(consented_at) as consented_at, min(consent_text_version) as consent_text_version, group_concat(distinct source) as source, max(locale) as locale from signups group by email" \
     | node -e "const [{results}]=JSON.parse(require('fs').readFileSync(0,'utf8'));console.log(['email','consented_at','consent_text_version','source','locale'].join(','));for(const r of results)console.log([r.email,new Date(r.consented_at).toISOString(),r.consent_text_version,r.source,r.locale].join(','))" \
     > signups.csv
   ```
@@ -45,7 +51,8 @@ Keep exported files private, and delete them when you no longer need them.
 
 Choose an email service, add a postal address and an unsubscribe link to every email, and email
 only rows whose `consent_text_version` includes "We may occasionally email you" (every version so
-far, starting with `1`).
+far, starting with `1`). Since no address was confirmed, send a confirmation email first (double
+opt-in) and keep only the addresses whose owners confirm.
 
 ## Removing someone by hand
 
@@ -53,5 +60,5 @@ When someone asks by email:
 
 ```sh
 npx wrangler d1 execute alex-signups --remote --command \
-  "delete from delete_tokens where email = 'their@address'; delete from signups where email = 'their@address'"
+  "delete from signups where email = 'their@address'"
 ```

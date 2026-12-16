@@ -1,13 +1,58 @@
+import { createHash } from 'node:crypto';
 import { parse, TYPE, type MessageFormatElement } from '@formatjs/icu-messageformat-parser';
 import { LANGUAGE_CODES, type LanguageCode } from '../../src/shared/languages';
 
 /** Language code, then file name without extension, then its JSON. */
 export type Locales = Record<string, Record<string, unknown>>;
 
+/** A term every translation must say the same way, such as "resume". */
+export interface GlossaryTerm {
+  id: string;
+  /** Where the English uses the term: a case-insensitive regular expression. */
+  english: string;
+  /** Keys whose English uses the word in another sense, such as "Resume" the queue. */
+  skip?: string[];
+  /** Accepted words or word starts per language, matched without case. */
+  forms: Partial<Record<string, string[]>>;
+}
+export interface Glossary {
+  terms: GlossaryTerm[];
+}
+
+/** Language code, then key, then the hash of the English the translation came from. */
+export type Sources = Record<string, Record<string, string>>;
+
+/** A short hash of an English text, to notice when it changes after translation. */
+export const sourceHash = (text: string) =>
+  createHash('sha256').update(text).digest('hex').slice(0, 10);
+
+/** Words that belong to one variety of Portuguese, and the other variety's word for them. */
+const PORTUGUESE: { brazil: string; europe: string }[] = [
+  { brazil: 'tela', europe: 'ecrã' },
+  { brazil: 'telas', europe: 'ecrãs' },
+  { brazil: 'arquivo', europe: 'ficheiro' },
+  { brazil: 'arquivos', europe: 'ficheiros' },
+  { brazil: 'usuário', europe: 'utilizador' },
+  { brazil: 'usuários', europe: 'utilizadores' },
+  { brazil: 'celular', europe: 'telemóvel' },
+  { brazil: 'baixar', europe: 'transferir' },
+  { brazil: 'cadastro', europe: 'registo' },
+  { brazil: 'registro', europe: 'registo' },
+  { brazil: 'equipe', europe: 'equipa' },
+  { brazil: 'contato', europe: 'contacto' },
+  { brazil: 'contatos', europe: 'contactos' },
+];
+const hasWord = (text: string, word: string) =>
+  new RegExp(`(?<![\\p{L}\\p{M}])${word}(?![\\p{L}\\p{M}])`, 'iu').test(text);
+
+/** A text much longer than the English may not fit where the English does. */
+const LONGER = 2;
+const LONG_ENOUGH = 12;
+
 /** Names that must appear unchanged in every translation. */
 const UNTRANSLATED = ['Alex', 'Quanhex', 'OpenRouter', 'Ollama', 'LM Studio'];
 
-function flatten(value: unknown, path: string, out: Map<string, unknown>) {
+export function flatten(value: unknown, path: string, out: Map<string, unknown>) {
   if (typeof value === 'object' && value !== null && !Array.isArray(value)) {
     const separator = path === '' ? '' : path.includes(':') ? '.' : ':';
     for (const [key, child] of Object.entries(value)) {
@@ -41,7 +86,14 @@ function readMessage(text: unknown): { args: string; text: string } | { problem:
   }
 }
 
-export function checkLocales(locales: Locales, { strict = false } = {}) {
+export function checkLocales(
+  locales: Locales,
+  {
+    strict = false,
+    glossary,
+    sources,
+  }: { strict?: boolean; glossary?: Glossary | undefined; sources?: Sources | undefined } = {},
+) {
   const errors: string[] = [];
   const warnings: string[] = [];
   const missing = strict ? errors : warnings;
@@ -86,6 +138,55 @@ export function checkLocales(locales: Locales, { strict = false } = {}) {
           errors.push(`${code}/${key} must keep the name "${name}"`);
         }
       }
+      for (const term of glossary?.terms ?? []) {
+        const forms = term.forms[code];
+        if (!forms || term.skip?.includes(key)) continue;
+        if (!new RegExp(term.english, 'iu').test(source.text)) continue;
+        const lower = result.text.toLocaleLowerCase(code);
+        if (!forms.some((form) => lower.includes(form.toLocaleLowerCase(code)))) {
+          errors.push(
+            `${code}/${key} must use the glossary word for "${term.id}" (${forms.join(', ')})`,
+          );
+        }
+      }
+      for (const pair of PORTUGUESE) {
+        const [wrong, kind] =
+          code === 'pt-PT'
+            ? [pair.brazil, 'Brazilian']
+            : code === 'pt-BR'
+              ? [pair.europe, 'European']
+              : [];
+        if (wrong && hasWord(result.text, wrong)) {
+          errors.push(`${code}/${key} uses the ${kind} word "${wrong}"`);
+        }
+      }
+      if (source.text.length > LONG_ENOUGH && result.text.length > LONGER * source.text.length) {
+        const times = (result.text.length / source.text.length).toFixed(1);
+        warnings.push(`${code}/${key} is ${times} times as long as the English: check the layout`);
+      }
+      const recorded = sources?.[code]?.[key];
+      if (sources && recorded !== sourceHash(source.text)) {
+        warnings.push(
+          recorded
+            ? `${code}/${key} was translated from an older English text`
+            : `${code}/${key} has no record of the English it came from`,
+        );
+      }
+    }
+  }
+
+  // Egyptian Arabic has its own words; a copy of Modern Standard Arabic is no translation.
+  if (locales.ar && locales.arz) {
+    const standard = new Map<string, unknown>();
+    const egyptian = new Map<string, unknown>();
+    flatten(locales.ar, '', standard);
+    flatten(locales.arz, '', egyptian);
+    const shared = [...egyptian.keys()].filter((key) => standard.has(key) && english.has(key));
+    const same = shared.filter((key) => egyptian.get(key) === standard.get(key)).length;
+    if (shared.length > 0 && same * 2 > shared.length) {
+      errors.push(
+        `arz: ${same} of ${shared.length} texts are the same as Modern Standard Arabic (at most half may be)`,
+      );
     }
   }
 

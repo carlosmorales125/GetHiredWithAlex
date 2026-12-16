@@ -23,6 +23,8 @@
     "test:graph": "vitest run tests/graph",
     "test:e2e": "playwright test",
     "i18n:check": "tsx scripts/i18n-check.ts",
+    "i18n:context": "tsx scripts/i18n-context.ts",
+    "i18n:translate": "tsx scripts/i18n-translate.ts",
     "db:generate": "drizzle-kit generate"
   },
   "dependencies": {

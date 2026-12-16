@@ -23,9 +23,6 @@ importers:
       electron-updater:
         specifier: 6.8.11
         version: 6.8.11
-      libphonenumber-js:
-        specifier: 1.13.18
-        version: 1.13.18
     devDependencies:
       '@astrojs/rss':
         specifier: ^4.0.20
@@ -198,6 +195,9 @@ importers:
       jszip:
         specifier: ^3.10.2
         version: 3.10.2
+      libphonenumber-js:
+        specifier: 1.13.18
+        version: 1.13.18
       lighthouse:
         specifier: ^13.8.0
         version: 13.8.0

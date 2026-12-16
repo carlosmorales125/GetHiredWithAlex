@@ -37,3 +37,7 @@ it('says nothing for a fitting or an empty number', () => {
   show('');
   expect(screen.queryByTestId('phone-hint')).toBeNull();
 });
+it('accepts a number valid only in the home country, after the address country fails', () => {
+  show('12345');
+  expect(screen.queryByTestId('phone-hint')).toBeNull();
+});

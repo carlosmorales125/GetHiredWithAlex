@@ -38,8 +38,7 @@
     "@modelcontextprotocol/sdk": "1.32.2",
     "@playwright/mcp": "0.0.87",
     "better-sqlite3": "npm:better-sqlite3-multiple-ciphers@13.2.0",
-    "electron-updater": "6.8.11",
-    "libphonenumber-js": "1.13.18"
+    "electron-updater": "6.8.11"
   },
   "devDependencies": {
     "@astrojs/rss": "^4.0.20",
@@ -99,6 +98,7 @@
     "i18next-icu": "^2.7.1",
     "intl-messageformat": "^12.2.1",
     "jszip": "^3.10.2",
+    "libphonenumber-js": "1.13.18",
     "lighthouse": "^13.8.0",
     "lucide-react": "^1.91.0",
     "mammoth": "^1.13.1",

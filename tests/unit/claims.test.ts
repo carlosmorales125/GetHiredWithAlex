@@ -213,6 +213,7 @@ describe('names in German, where every noun has a capital', () => {
     'Ich übernehme gern den Bau von Backend-Diensten für die Station.',
     'Sehr geehrte Damen und Herren der Personalabteilung,',
     'Als Software-Entwickler arbeite ich mit Epic-Schnittstellen.',
+    'Mich überzeugt, dass Ihr Team und Ihre Station auf Sicherheit achten, wie Sie schreiben.',
   ])('takes ordinary German nouns for nouns, even when the sources are English: %s', (text) => {
     expect(kinds(text, de).filter((kind) => kind.startsWith('name'))).toEqual([]);
   });

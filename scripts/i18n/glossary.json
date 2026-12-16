@@ -1,5 +1,5 @@
 {
-  "about": "Terms every translation of Alex says the same way. `pnpm i18n:check` checks the terms; `style` guides translators. Names that are never translated (Alex, Quanhex, OpenRouter, Ollama, LM Studio) are checked in scripts/lib/check-locales.ts.",
+  "about": "Terms every translation of Alex says the same way. `pnpm i18n:check` checks the terms; `style` guides translators. Names that are never translated (Alex, Quanhex, OpenRouter, Ollama, LM Studio) are checked in scripts/lib/check-locales.ts. The first form of each term is the word translators use; the others are accepted forms, such as word starts for languages whose words change form.",
   "terms": [
     {
       "id": "resume",
@@ -8,21 +8,21 @@
       "forms": {
         "zh-Hans": ["简历"],
         "hi": ["रिज़्यूमे", "रिज्यूमे"],
-        "es": ["currícul"],
-        "ar": ["سير", "سيرة"],
+        "es": ["currículum", "currícul"],
+        "ar": ["السيرة الذاتية", "سير"],
         "fr": ["CV"],
         "bn": ["জীবনবৃত্তান্ত"],
-        "pt-BR": ["currícul"],
-        "pt-PT": ["currícul"],
+        "pt-BR": ["currículo", "currícul"],
+        "pt-PT": ["currículo", "currícul"],
         "id": ["CV"],
         "ur": ["سی وی"],
         "ru": ["резюме"],
-        "de": ["Lebensl"],
+        "de": ["Lebenslauf", "Lebensl"],
         "ja": ["履歴書"],
         "arz": ["سي في", "سي ڤي"],
         "mr": ["रेझ्युमे"],
         "vi": ["CV"],
-        "te": ["రెజ్యూమ"]
+        "te": ["రెజ్యూమ్", "రెజ్యూమ"]
       }
     },
     {
@@ -39,7 +39,7 @@
         "pt-PT": ["carta de apresentação", "cartas de apresentação"],
         "id": ["surat lamaran"],
         "ur": ["کور لیٹر"],
-        "ru": ["сопроводительн"],
+        "ru": ["сопроводительное письмо", "сопроводительн"],
         "de": ["Anschreiben"],
         "ja": ["カバーレター"],
         "arz": ["جواب التقديم", "جوابات التقديم", "جواب تقديم"],

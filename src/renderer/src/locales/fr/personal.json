@@ -357,5 +357,10 @@
     "ready": "Le brouillon d’Alex est prêt.",
     "used": "Le brouillon est dans votre réponse. Vous pouvez l’y modifier.",
     "discarded": "Le brouillon a été abandonné."
+  },
+  "country": {
+    "notYet": "Alex ne prend pas encore pleinement en charge les candidatures pour le pays suivant : {country}. Les adresses et les numéros de téléphone fonctionnent, mais les autres questions des formulaires de ce pays peuvent vous être laissées.",
+    "unchecked": "Ces informations pour {country} n’ont pas encore été vérifiées par une personne qui y vit.",
+    "report": "Signaler un problème"
   }
 }

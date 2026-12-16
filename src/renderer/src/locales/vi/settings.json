@@ -239,7 +239,9 @@
     "interface": "Ngôn ngữ của ứng dụng",
     "system": "Giống máy tính này",
     "document": "Ngôn ngữ của tài liệu",
-    "posting": "Giống tin tuyển dụng"
+    "posting": "Giống tin tuyển dụng",
+    "country": "Quốc gia của bạn",
+    "countryAuto": "Giống máy tính này ({country})"
   },
   "documents": {
     "title": "Tài liệu",

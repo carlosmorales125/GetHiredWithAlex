@@ -239,7 +239,9 @@
     "interface": "应用语言",
     "system": "与这台电脑相同",
     "document": "文件语言",
-    "posting": "与招聘信息相同"
+    "posting": "与招聘信息相同",
+    "country": "你的国家",
+    "countryAuto": "与这台电脑相同（{country}）"
   },
   "documents": {
     "title": "文件",

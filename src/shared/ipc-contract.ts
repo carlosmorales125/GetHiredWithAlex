@@ -67,6 +67,11 @@ const supportChoiceSchema = z.enum(SUPPORT_CHOICES);
 export const appearanceSchema = z.object({
   settings: settingsSchema,
   language: z.enum([...LANGUAGE_CODES, PSEUDO_RTL]),
+  /** The country Alex works for: the chosen one, or the region of this computer. */
+  homeCountry: z
+    .string()
+    .regex(/^[A-Z]{2}$/)
+    .nullable(),
 });
 export type Appearance = z.infer<typeof appearanceSchema>;
 

@@ -357,5 +357,10 @@
     "ready": "Bản nháp của Alex đã sẵn sàng.",
     "used": "Bản nháp đã nằm trong câu trả lời của bạn. Bạn có thể sửa ở đó.",
     "discarded": "Đã bỏ bản nháp."
+  },
+  "country": {
+    "notYet": "Alex chưa hỗ trợ đầy đủ việc nộp đơn xin việc tại {country}. Địa chỉ và số điện thoại vẫn dùng được, nhưng các câu hỏi khác trong biểu mẫu ở đó có thể được để lại cho bạn.",
+    "unchecked": "Những thông tin này cho {country} chưa được người sống ở đó kiểm tra.",
+    "report": "Báo lỗi"
   }
 }

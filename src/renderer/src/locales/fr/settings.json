@@ -239,7 +239,9 @@
     "interface": "Langue de l’app",
     "system": "Comme cet ordinateur",
     "document": "Langue de vos documents",
-    "posting": "Comme l’offre d’emploi"
+    "posting": "Comme l’offre d’emploi",
+    "country": "Votre pays",
+    "countryAuto": "Comme cet ordinateur ({country})"
   },
   "documents": {
     "title": "Documents",

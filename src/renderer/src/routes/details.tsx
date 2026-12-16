@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { PERSONAL_CATEGORY_NAMES, type PersonalCategory } from '@shared/personal';
 import { CategoryPage } from '@/components/personal/category';
 import { SavedAnswers } from '@/components/personal/answers';
+import { CountryNote } from '@/components/personal/country-note';
 import { FromResume } from '@/components/personal/from-resume';
 import { ProviderNotice } from '@/components/provider-notice';
 import { Screen } from '@/components/screen';
@@ -29,6 +30,7 @@ export function Details(props: { takeFocus: boolean; page?: string | undefined }
           <ProblemText>{t('notEncrypted')}</ProblemText>
         </div>
       )}
+      <CountryNote />
       <ProviderNotice level={2} />
       <details className="mt-6">
         <summary className="min-h-6 w-fit cursor-pointer font-semibold text-primary underline-offset-4 hover:underline">

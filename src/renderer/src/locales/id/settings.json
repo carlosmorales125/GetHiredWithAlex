@@ -239,7 +239,9 @@
     "interface": "Bahasa aplikasi",
     "system": "Sama seperti komputer ini",
     "document": "Bahasa dokumen Anda",
-    "posting": "Sama seperti lowongan kerja"
+    "posting": "Sama seperti lowongan kerja",
+    "country": "Negara Anda",
+    "countryAuto": "Sama seperti komputer ini ({country})"
   },
   "documents": {
     "title": "Dokumen",

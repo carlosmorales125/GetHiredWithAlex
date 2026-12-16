@@ -357,5 +357,10 @@
     "ready": "Der Entwurf von Alex ist fertig.",
     "used": "Der Entwurf steht in Ihrer Antwort. Sie können ihn dort ändern.",
     "discarded": "Der Entwurf wurde verworfen."
+  },
+  "country": {
+    "notYet": "Alex unterstützt Bewerbungen in {country} noch nicht vollständig. Adressen und Telefonnummern funktionieren, aber andere Fragen in den dortigen Formularen bleiben möglicherweise Ihnen überlassen.",
+    "unchecked": "Diese Angaben für {country} wurden noch nicht von jemandem geprüft, der dort lebt.",
+    "report": "Problem melden"
   }
 }

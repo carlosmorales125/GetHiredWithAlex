@@ -239,7 +239,9 @@
     "interface": "Sprache der App",
     "system": "Wie auf diesem Computer",
     "document": "Sprache Ihrer Dokumente",
-    "posting": "Wie die Stellenanzeige"
+    "posting": "Wie die Stellenanzeige",
+    "country": "Ihr Land",
+    "countryAuto": "Wie auf diesem Computer ({country})"
   },
   "documents": {
     "title": "Dokumente",

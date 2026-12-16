@@ -43,6 +43,11 @@ export const settingsSchema = z.strictObject({
   document_template: z.enum(['clear', 'compact']),
   /** `auto` follows the country this computer is set to. */
   page_size: z.enum(['auto', 'A4', 'Letter']),
+  /** An ISO country code. `null` follows the region this computer is set to. */
+  home_country: z
+    .string()
+    .regex(/^[A-Z]{2}$/)
+    .nullable(),
   /** Which style a new cover letter is written in. */
   letter_style_choice: z.enum(['default', 'suggest', 'ask']),
   /** For the built-in style, used when there are no past letters. */
@@ -133,6 +138,7 @@ export const DEFAULT_SETTINGS: Settings = {
   document_language: null,
   document_template: 'clear',
   page_size: 'auto',
+  home_country: null,
   letter_style_choice: 'default',
   letter_tone: 'warm',
   letter_length: 'medium',

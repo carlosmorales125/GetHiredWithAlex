@@ -239,7 +239,9 @@
     "interface": "Idioma da aplicação",
     "system": "Igual a este computador",
     "document": "Idioma dos seus documentos",
-    "posting": "Igual ao anúncio de emprego"
+    "posting": "Igual ao anúncio de emprego",
+    "country": "O seu país",
+    "countryAuto": "Igual a este computador ({country})"
   },
   "documents": {
     "title": "Documentos",

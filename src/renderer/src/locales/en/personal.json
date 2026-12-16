@@ -357,5 +357,10 @@
     "ready": "Alex's draft is ready.",
     "used": "The draft is in your answer. You can change it there.",
     "discarded": "The draft was discarded."
+  },
+  "country": {
+    "notYet": "Alex doesn't fully support job applications in {country} yet. Addresses and phone numbers work, but other questions on forms there may be left for you.",
+    "unchecked": "These details for {country} haven't been checked by someone who lives there yet.",
+    "report": "Report a problem"
   }
 }

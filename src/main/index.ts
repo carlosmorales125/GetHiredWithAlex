@@ -22,6 +22,7 @@ import { electronVault } from './services/electron-vault';
 import { exportPdf } from './services/export-service';
 import { documentFontCss } from './templates/font-files';
 import { exportDocuments } from './documents/export';
+import { homeCountryFor } from '@shared/countries/home';
 import { pageSizeFor } from './documents/page-size';
 import { LetterService } from './services/letter-service';
 import { JobService } from './services/job-service';
@@ -134,6 +135,7 @@ async function start(environment: Environment): Promise<void> {
 
   const appearance = (): Appearance => ({
     settings: settings.get(),
+    homeCountry: homeCountryFor(settings.get().home_country, app.getLocaleCountryCode()),
     language:
       environment.forcedLanguage ??
       resolveUiLanguage({

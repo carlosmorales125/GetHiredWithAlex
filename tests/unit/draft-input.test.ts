@@ -189,6 +189,13 @@ describe('company claims in every language', () => {
     },
   );
 
+  it('reads a company name with $ and regex characters as plain text', () => {
+    expect(companyClaims('Ich schätze die Werte von Ca$h&Co (US).', 'Ca$h&Co (US)', 'de')).toEqual([
+      'Ich schätze die Werte von Ca$h&Co (US).',
+    ]);
+    expect(companyClaims('Ich schätze die Werte von Acme.', '$&', 'de')).toEqual([]);
+  });
+
   it('reads a draft only with the words of its own language, and English', () => {
     // "passion" is an aim in French, but this English sentence is the person's own.
     const own = 'At Acme I would bring my passion for logistics.';

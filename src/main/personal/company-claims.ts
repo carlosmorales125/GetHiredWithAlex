@@ -124,7 +124,8 @@ const END = '(?![\\p{L}\\p{M}])';
 
 /** Whether a sentence says what the company aims for, in one of the languages above. */
 function claimIn(sentence: string, language: Language, company: string): boolean {
-  const cues = language.cues.replace('{company}', escape(company));
+  // A function, so "$&" in a company name isn't read as a replacement pattern.
+  const cues = language.cues.replace('{company}', () => escape(company));
   const [start, end] = language.noSpaces ? ['', ''] : [START, END];
   if (
     language.yours &&

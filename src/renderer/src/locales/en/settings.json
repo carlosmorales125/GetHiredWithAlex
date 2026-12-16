@@ -239,7 +239,9 @@
     "interface": "Language of the app",
     "system": "Same as this computer",
     "document": "Language of your documents",
-    "posting": "Same as the job posting"
+    "posting": "Same as the job posting",
+    "country": "Your country",
+    "countryAuto": "Same as this computer ({country})"
   },
   "documents": {
     "title": "Documents",

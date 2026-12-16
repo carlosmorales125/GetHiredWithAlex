@@ -239,7 +239,9 @@
     "interface": "لغة التطبيق",
     "system": "زي الجهاز ده",
     "document": "لغة مستنداتك",
-    "posting": "زي إعلان الوظيفة"
+    "posting": "زي إعلان الوظيفة",
+    "country": "بلدك",
+    "countryAuto": "زي الجهاز ده ({country})"
   },
   "documents": {
     "title": "المستندات",

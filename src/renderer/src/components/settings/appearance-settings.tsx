@@ -3,6 +3,7 @@ import { useId, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { createFormatters } from '@shared/format';
 import { LANGUAGES, type LanguageCode } from '@shared/languages';
+import { CountrySelect } from '@/components/country-select';
 import { ReportTranslation } from '@/components/report-translation';
 import { FONT_SCALE, stepFontScale } from '@shared/settings';
 import { Choice, ProblemText, Section, Select, Toggle } from '@/components/settings/fields';
@@ -163,6 +164,7 @@ export function LanguageSettings() {
         options={[{ value: '', label: t('language.posting') }, ...LANGUAGES.map(toOption)]}
         onChange={(value) => save.mutateAsync({ document_language: readLanguage(value) })}
       />
+      <CountrySelect />
       {save.isError && (
         <div className="mt-4">
           <ProblemText>{t('saveError')}</ProblemText>

@@ -239,7 +239,9 @@
     "interface": "لغة التطبيق",
     "system": "مثل هذا الكمبيوتر",
     "document": "لغة مستنداتك",
-    "posting": "مثل إعلان الوظيفة"
+    "posting": "مثل إعلان الوظيفة",
+    "country": "بلدك",
+    "countryAuto": "مثل هذا الكمبيوتر ({country})"
   },
   "documents": {
     "title": "المستندات",

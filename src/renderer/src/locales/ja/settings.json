@@ -239,7 +239,9 @@
     "interface": "アプリの言語",
     "system": "このコンピューターと同じ",
     "document": "書類の言語",
-    "posting": "求人票と同じ"
+    "posting": "求人票と同じ",
+    "country": "あなたの国",
+    "countryAuto": "このコンピューターと同じ（{country}）"
   },
   "documents": {
     "title": "書類",

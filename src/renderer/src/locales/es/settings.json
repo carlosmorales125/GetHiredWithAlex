@@ -239,7 +239,9 @@
     "interface": "Idioma de la app",
     "system": "Igual que esta computadora",
     "document": "Idioma de tus documentos",
-    "posting": "Igual que la oferta de empleo"
+    "posting": "Igual que la oferta de empleo",
+    "country": "Tu país",
+    "countryAuto": "Igual que esta computadora ({country})"
   },
   "documents": {
     "title": "Documentos",

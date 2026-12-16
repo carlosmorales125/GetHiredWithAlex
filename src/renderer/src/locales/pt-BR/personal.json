@@ -357,5 +357,10 @@
     "ready": "O rascunho do Alex está pronto.",
     "used": "O rascunho está na sua resposta. Você pode alterá-lo lá.",
     "discarded": "O rascunho foi descartado."
+  },
+  "country": {
+    "notYet": "O Alex ainda não oferece suporte completo a candidaturas em {country}. Endereços e telefones funcionam, mas as outras perguntas dos formulários de lá podem ficar para você responder.",
+    "unchecked": "Estes dados de {country} ainda não foram conferidos por alguém que more lá.",
+    "report": "Informar um problema"
   }
 }

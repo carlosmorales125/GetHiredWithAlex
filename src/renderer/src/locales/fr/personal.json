@@ -362,5 +362,8 @@
     "notYet": "Alex ne prend pas encore pleinement en charge les candidatures pour le pays suivant : {country}. Les adresses et les numéros de téléphone fonctionnent, mais les autres questions des formulaires de ce pays peuvent vous être laissées.",
     "unchecked": "Ces informations pour {country} n’ont pas encore été vérifiées par une personne qui y vit.",
     "report": "Signaler un problème"
+  },
+  "phone": {
+    "check": "Cela ne ressemble pas à un numéro de téléphone pour ce pays : {country}. Vérifiez-le, ou commencez-le par + et l’indicatif du pays."
   }
 }

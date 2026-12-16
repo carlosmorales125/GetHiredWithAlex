@@ -362,5 +362,8 @@
     "notYet": "Alex doesn't fully support job applications in {country} yet. Addresses and phone numbers work, but other questions on forms there may be left for you.",
     "unchecked": "These details for {country} haven't been checked by someone who lives there yet.",
     "report": "Report a problem"
+  },
+  "phone": {
+    "check": "This doesn't look like a phone number for this country: {country}. Check it, or start it with + and the country code."
   }
 }

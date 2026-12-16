@@ -362,5 +362,8 @@
     "notYet": "O Alex ainda não oferece suporte completo a candidaturas em {country}. Endereços e telefones funcionam, mas as outras perguntas dos formulários de lá podem ficar para você responder.",
     "unchecked": "Estes dados de {country} ainda não foram conferidos por alguém que more lá.",
     "report": "Informar um problema"
+  },
+  "phone": {
+    "check": "Isto não parece um número de telefone para este país: {country}. Confira o número ou comece com + e o código do país."
   }
 }

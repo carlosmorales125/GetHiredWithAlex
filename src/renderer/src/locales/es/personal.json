@@ -362,5 +362,8 @@
     "notYet": "Alex todavía no admite del todo las solicitudes de empleo en {country}. Las direcciones y los números de teléfono funcionan, pero es posible que las demás preguntas de los formularios de allí queden para ti.",
     "unchecked": "Estos datos de {country} aún no los ha revisado una persona que viva allí.",
     "report": "Informar de un problema"
+  },
+  "phone": {
+    "check": "Esto no parece un número de teléfono de este país: {country}. Revíselo, o empiécelo con + y el código del país."
   }
 }

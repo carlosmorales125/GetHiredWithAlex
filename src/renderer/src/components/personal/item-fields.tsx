@@ -1,8 +1,11 @@
 import { useId, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { countryName } from '@shared/countries/home';
+import { checkPhone } from '@shared/countries/phone';
 import type { PersonalData, PersonalKind } from '@shared/personal';
 import { fieldClass } from '@/components/settings/fields';
 import { useAppearance } from '@/lib/appearance';
+import { usePersonal } from '@/lib/queries';
 import { FIELD_SPECS, OPTIONAL_CHOICES, type FieldSpec } from './field-specs';
 
 type Values = Record<string, unknown>;
@@ -50,7 +53,14 @@ function SpecField(props: {
     case 'email':
     case 'tel':
     case 'url':
-      return (
+      return props.kind === 'phone' && spec.key === 'number' ? (
+        <PhoneField
+          id={id}
+          label={labelElement}
+          value={typeof props.value === 'string' ? props.value : ''}
+          onChange={props.onChange}
+        />
+      ) : (
         <div>
           {labelElement}
           <input
@@ -251,5 +261,55 @@ function MonthField(props: { label: string; value: string; onChange: (value: str
         </div>
       </div>
     </fieldset>
+  );
+}
+
+/** The countries a phone number may belong to: those of the saved addresses, then the home country. */
+function usePhoneCountries(): string[] {
+  const { homeCountry } = useAppearance();
+  const items = usePersonal().data ?? [];
+  const found: string[] = [];
+  for (const item of items) {
+    if (item.kind !== 'address') continue;
+    const raw = (item.data as Values).country;
+    const country = typeof raw === 'string' ? raw.trim().toUpperCase() : '';
+    if (/^[A-Z]{2}$/.test(country)) found.push(country);
+  }
+  if (homeCountry) found.push(homeCountry);
+  return [...new Set(found)];
+}
+
+/** A phone number with a hint, never a block, when it doesn't fit the country. */
+function PhoneField(props: {
+  id: string;
+  label: React.ReactNode;
+  value: string;
+  onChange: (value: unknown) => void;
+}) {
+  const { t } = useTranslation('personal');
+  const { language } = useAppearance();
+  const countries = usePhoneCountries();
+  const first = countries[0];
+  const hint =
+    props.value.trim() !== '' && first !== undefined && !checkPhone(props.value, countries).ok;
+  return (
+    <div>
+      {props.label}
+      <input
+        id={props.id}
+        type="tel"
+        dir="auto"
+        maxLength={2_000}
+        value={props.value}
+        aria-describedby={hint ? `${props.id}-hint` : undefined}
+        onChange={(event) => props.onChange(event.target.value)}
+        className={`mt-1 ${fieldClass}`}
+      />
+      {hint && (
+        <p id={`${props.id}-hint`} className="mt-1" data-testid="phone-hint">
+          {t('phone.check', { country: countryName(first, language) })}
+        </p>
+      )}
+    </div>
   );
 }

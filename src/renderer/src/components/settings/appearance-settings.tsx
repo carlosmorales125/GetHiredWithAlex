@@ -3,6 +3,7 @@ import { useId, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { createFormatters } from '@shared/format';
 import { LANGUAGES, type LanguageCode } from '@shared/languages';
+import { ReportTranslation } from '@/components/report-translation';
 import { FONT_SCALE, stepFontScale } from '@shared/settings';
 import { Choice, ProblemText, Section, Select, Toggle } from '@/components/settings/fields';
 import { Button } from '@/components/ui/button';
@@ -153,6 +154,9 @@ export function LanguageSettings() {
   return (
     <Section id="language" title={t('language.title')}>
       <InterfaceLanguage />
+      <p>
+        <ReportTranslation />
+      </p>
       <Select
         label={t('language.document')}
         value={settings.document_language ?? ''}

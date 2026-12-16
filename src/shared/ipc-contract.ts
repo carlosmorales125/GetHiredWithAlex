@@ -96,6 +96,10 @@ export const ipcContract = {
   /** Goes to the harness worker and back. */
   'app:ping': { input: z.void(), output: z.object({ roundTripMs: z.number() }) },
   'app:openLink': { input: externalLinkSchema, output: z.void() },
+  'app:reportTranslation': {
+    input: z.object({ subject: z.string().max(200), body: z.string().max(2000) }),
+    output: z.void(),
+  },
   'settings:get': { input: z.void(), output: appearanceSchema },
   'settings:set': { input: interfacePatchSchema, output: appearanceSchema },
   'worker:status': { input: z.void(), output: workerStatusSchema },

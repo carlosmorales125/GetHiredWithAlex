@@ -30,5 +30,11 @@
     "notNow": "Not now",
     "beforeFill": "Before Alex fills in the form",
     "fill": "I understand, fill it for me"
+  },
+  "reportTranslation": {
+    "link": "Report a translation problem",
+    "opensMail": "(opens your email app)",
+    "subject": "Alex: a translation problem in {language}",
+    "body": "Language: {language} ({code})\nAlex version: {version}\nScreen:\nThe text as it is:\nWhat it should say:\n"
   }
 }

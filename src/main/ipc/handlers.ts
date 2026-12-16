@@ -79,6 +79,7 @@ export function registerHandlers(
     return { roundTripMs: Math.max(1, Math.round(performance.now() - start)) };
   });
   handle('app:openLink', (link) => system.openLink(link, appearance().language));
+  handle('app:reportTranslation', (report) => system.reportTranslation(report));
   handle('settings:get', () => appearance());
   handle('settings:set', (patch) => {
     settings.update(patch as Parameters<SettingsService['update']>[0]);

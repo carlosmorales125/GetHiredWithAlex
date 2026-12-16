@@ -15,7 +15,9 @@
   },
   "about:publisher": {
     "screen": "about",
-    "uses": ["src/renderer/src/routes/about.tsx: <p className=\"mt-6\">{t('publisher')}</p>"]
+    "uses": [
+      "src/renderer/src/routes/about.tsx: <p className=\"mt-6\">{t('publisher')}</p>"
+    ]
   },
   "about:publisherLink": {
     "screen": "about",
@@ -98,7 +100,9 @@
   },
   "applications:status.title": {
     "screen": "applications",
-    "uses": ["src/renderer/src/components/applications/application-view.tsx: {t('status.title')}"]
+    "uses": [
+      "src/renderer/src/components/applications/application-view.tsx: {t('status.title')}"
+    ]
   },
   "applications:status.waiting": {
     "screen": "applications",
@@ -322,7 +326,9 @@
   },
   "applications:remove.button": {
     "screen": "applications",
-    "uses": ["src/renderer/src/components/applications/application-view.tsx: {t('remove.button')}"]
+    "uses": [
+      "src/renderer/src/components/applications/application-view.tsx: {t('remove.button')}"
+    ]
   },
   "applications:remove.title": {
     "screen": "applications",
@@ -358,7 +364,9 @@
   },
   "applications:fit.title": {
     "screen": "applications",
-    "uses": ["src/renderer/src/components/applications/application-view.tsx: {t('fit.title')}"]
+    "uses": [
+      "src/renderer/src/components/applications/application-view.tsx: {t('fit.title')}"
+    ]
   },
   "applications:fit.level.strong": {
     "screen": "applications",
@@ -457,7 +465,9 @@
   },
   "applications:fitCheck.title": {
     "screen": "applications",
-    "uses": ["src/renderer/src/components/applications/fit.tsx: {t('fitCheck.title')}"]
+    "uses": [
+      "src/renderer/src/components/applications/fit.tsx: {t('fitCheck.title')}"
+    ]
   },
   "applications:fitCheck.lead": {
     "screen": "applications",
@@ -473,7 +483,9 @@
   },
   "applications:fitCheck.continue": {
     "screen": "applications",
-    "uses": ["src/renderer/src/components/applications/fit.tsx: {t('fitCheck.continue')}"]
+    "uses": [
+      "src/renderer/src/components/applications/fit.tsx: {t('fitCheck.continue')}"
+    ]
   },
   "applications:fitCheck.reassess": {
     "screen": "applications",
@@ -490,11 +502,15 @@
   },
   "applications:fitCheck.addResume": {
     "screen": "applications",
-    "uses": ["src/renderer/src/components/applications/fit.tsx: {t('fitCheck.addResume')}"]
+    "uses": [
+      "src/renderer/src/components/applications/fit.tsx: {t('fitCheck.addResume')}"
+    ]
   },
   "applications:fitCheck.decline": {
     "screen": "applications",
-    "uses": ["src/renderer/src/components/applications/fit.tsx: {t('fitCheck.decline')}"]
+    "uses": [
+      "src/renderer/src/components/applications/fit.tsx: {t('fitCheck.decline')}"
+    ]
   },
   "applications:fitCheck.noResume": {
     "screen": "applications",
@@ -528,7 +544,9 @@
   },
   "applications:review.title": {
     "screen": "applications",
-    "uses": ["src/renderer/src/components/applications/review.tsx: {t('review.title')}"]
+    "uses": [
+      "src/renderer/src/components/applications/review.tsx: {t('review.title')}"
+    ]
   },
   "applications:review.lead": {
     "screen": "applications",
@@ -600,7 +618,9 @@
   },
   "applications:review.problems.heading": {
     "screen": "applications",
-    "uses": ["src/renderer/src/components/applications/review.tsx: {t('review.problems.heading')}"]
+    "uses": [
+      "src/renderer/src/components/applications/review.tsx: {t('review.problems.heading')}"
+    ]
   },
   "applications:review.problems.copied": {
     "screen": "applications",
@@ -629,20 +649,28 @@
   },
   "applications:review.resume": {
     "screen": "applications",
-    "uses": ["src/renderer/src/components/applications/review.tsx: {t('review.resume')}"]
+    "uses": [
+      "src/renderer/src/components/applications/review.tsx: {t('review.resume')}"
+    ]
   },
   "applications:review.label": {
     "screen": "applications",
-    "uses": ["src/renderer/src/components/applications/review.tsx: label={t('review.label')}"],
+    "uses": [
+      "src/renderer/src/components/applications/review.tsx: label={t('review.label')}"
+    ],
     "note": "The short title under the name at the top of a resume, such as 'Registered nurse'."
   },
   "applications:review.summary": {
     "screen": "applications",
-    "uses": ["src/renderer/src/components/applications/review.tsx: label={t('review.summary')}"]
+    "uses": [
+      "src/renderer/src/components/applications/review.tsx: label={t('review.summary')}"
+    ]
   },
   "applications:review.base": {
     "screen": "applications",
-    "uses": ["src/renderer/src/components/applications/review.tsx: {t('review.base')}"]
+    "uses": [
+      "src/renderer/src/components/applications/review.tsx: {t('review.base')}"
+    ]
   },
   "applications:review.baseGone": {
     "screen": "applications",
@@ -652,16 +680,22 @@
   },
   "applications:review.letter": {
     "screen": "applications",
-    "uses": ["src/renderer/src/components/applications/review.tsx: {t('review.letter')}"]
+    "uses": [
+      "src/renderer/src/components/applications/review.tsx: {t('review.letter')}"
+    ]
   },
   "applications:review.greeting": {
     "screen": "applications",
-    "uses": ["src/renderer/src/components/applications/review.tsx: label={t('review.greeting')}"],
+    "uses": [
+      "src/renderer/src/components/applications/review.tsx: label={t('review.greeting')}"
+    ],
     "note": "The opening of a letter, such as 'Dear hiring team'."
   },
   "applications:review.paragraphs": {
     "screen": "applications",
-    "uses": ["src/renderer/src/components/applications/review.tsx: label={t('review.paragraphs')}"]
+    "uses": [
+      "src/renderer/src/components/applications/review.tsx: label={t('review.paragraphs')}"
+    ]
   },
   "applications:review.paragraph": {
     "screen": "applications",
@@ -677,7 +711,9 @@
   },
   "applications:review.closing": {
     "screen": "applications",
-    "uses": ["src/renderer/src/components/applications/review.tsx: label={t('review.closing')}"],
+    "uses": [
+      "src/renderer/src/components/applications/review.tsx: label={t('review.closing')}"
+    ],
     "note": "The closing line of a letter before the name, such as 'Kind regards'."
   },
   "applications:review.rewrite.resumeTitle": {
@@ -704,7 +740,9 @@
   },
   "applications:review.rewrite.part": {
     "screen": "applications",
-    "uses": ["src/renderer/src/components/applications/review.tsx: {t('review.rewrite.part')}"]
+    "uses": [
+      "src/renderer/src/components/applications/review.tsx: {t('review.rewrite.part')}"
+    ]
   },
   "applications:review.rewrite.whole": {
     "screen": "applications",
@@ -770,7 +808,9 @@
   },
   "applications:review.approve": {
     "screen": "applications",
-    "uses": ["src/renderer/src/components/applications/review.tsx: {t('review.approve')}"]
+    "uses": [
+      "src/renderer/src/components/applications/review.tsx: {t('review.approve')}"
+    ]
   },
   "applications:review.approved": {
     "screen": "applications",
@@ -778,7 +818,9 @@
   },
   "applications:review.versions.title": {
     "screen": "applications",
-    "uses": ["src/renderer/src/components/applications/review.tsx: {t('review.versions.title')}"]
+    "uses": [
+      "src/renderer/src/components/applications/review.tsx: {t('review.versions.title')}"
+    ]
   },
   "applications:review.versions.resume": {
     "screen": "applications",
@@ -810,7 +852,9 @@
   },
   "applications:review.versions.use": {
     "screen": "applications",
-    "uses": ["src/renderer/src/components/applications/review.tsx: {t('review.versions.use')}"]
+    "uses": [
+      "src/renderer/src/components/applications/review.tsx: {t('review.versions.use')}"
+    ]
   },
   "applications:review.versions.used": {
     "screen": "applications",
@@ -820,19 +864,27 @@
   },
   "applications:review.switch.title": {
     "screen": "applications",
-    "uses": ["src/renderer/src/components/applications/review.tsx: {t('review.switch.title')}"]
+    "uses": [
+      "src/renderer/src/components/applications/review.tsx: {t('review.switch.title')}"
+    ]
   },
   "applications:review.switch.resume": {
     "screen": "applications",
-    "uses": ["src/renderer/src/components/applications/review.tsx: {t('review.switch.resume')}"]
+    "uses": [
+      "src/renderer/src/components/applications/review.tsx: {t('review.switch.resume')}"
+    ]
   },
   "applications:review.switch.language": {
     "screen": "applications",
-    "uses": ["src/renderer/src/components/applications/review.tsx: {t('review.switch.language')}"]
+    "uses": [
+      "src/renderer/src/components/applications/review.tsx: {t('review.switch.language')}"
+    ]
   },
   "applications:review.switch.button": {
     "screen": "applications",
-    "uses": ["src/renderer/src/components/applications/review.tsx: {t('review.switch.button')}"]
+    "uses": [
+      "src/renderer/src/components/applications/review.tsx: {t('review.switch.button')}"
+    ]
   },
   "applications:review.switch.lead": {
     "screen": "applications",
@@ -854,7 +906,9 @@
   },
   "applications:review.style.title": {
     "screen": "applications",
-    "uses": ["src/renderer/src/components/applications/review.tsx: {t('review.style.title')}"]
+    "uses": [
+      "src/renderer/src/components/applications/review.tsx: {t('review.style.title')}"
+    ]
   },
   "applications:review.style.lead": {
     "screen": "applications",
@@ -864,15 +918,21 @@
   },
   "applications:review.style.label": {
     "screen": "applications",
-    "uses": ["src/renderer/src/components/applications/review.tsx: {t('review.style.label')}"]
+    "uses": [
+      "src/renderer/src/components/applications/review.tsx: {t('review.style.label')}"
+    ]
   },
   "applications:review.style.button": {
     "screen": "applications",
-    "uses": ["src/renderer/src/components/applications/review.tsx: {t('review.style.button')}"]
+    "uses": [
+      "src/renderer/src/components/applications/review.tsx: {t('review.style.button')}"
+    ]
   },
   "applications:files.title": {
     "screen": "applications",
-    "uses": ["src/renderer/src/components/applications/files.tsx: {t('files.title')}"]
+    "uses": [
+      "src/renderer/src/components/applications/files.tsx: {t('files.title')}"
+    ]
   },
   "applications:files.lead": {
     "screen": "applications",
@@ -894,7 +954,9 @@
   },
   "applications:files.retry": {
     "screen": "applications",
-    "uses": ["src/renderer/src/components/applications/files.tsx: {t('files.retry')}"]
+    "uses": [
+      "src/renderer/src/components/applications/files.tsx: {t('files.retry')}"
+    ]
   },
   "applications:files.resume": {
     "screen": "applications",
@@ -927,20 +989,28 @@
   },
   "applications:files.item": {
     "screen": "applications",
-    "uses": ["src/renderer/src/components/applications/files.tsx: const label = t('files.item', {"]
+    "uses": [
+      "src/renderer/src/components/applications/files.tsx: const label = t('files.item', {"
+    ]
   },
   "applications:files.open": {
     "screen": "applications",
-    "uses": ["src/renderer/src/components/applications/files.tsx: {t('files.open')}"],
+    "uses": [
+      "src/renderer/src/components/applications/files.tsx: {t('files.open')}"
+    ],
     "note": "A verb on a button: open the exported file."
   },
   "applications:files.saveCopy": {
     "screen": "applications",
-    "uses": ["src/renderer/src/components/applications/files.tsx: {t('files.saveCopy')}"]
+    "uses": [
+      "src/renderer/src/components/applications/files.tsx: {t('files.saveCopy')}"
+    ]
   },
   "applications:files.show": {
     "screen": "applications",
-    "uses": ["src/renderer/src/components/applications/files.tsx: {t('files.show')}"]
+    "uses": [
+      "src/renderer/src/components/applications/files.tsx: {t('files.show')}"
+    ]
   },
   "applications:files.saved": {
     "screen": "applications",
@@ -962,7 +1032,9 @@
   },
   "applications:files.edit": {
     "screen": "applications",
-    "uses": ["src/renderer/src/components/applications/files.tsx: {t('files.edit')}"]
+    "uses": [
+      "src/renderer/src/components/applications/files.tsx: {t('files.edit')}"
+    ]
   },
   "applications:files.editHint": {
     "screen": "applications",
@@ -972,7 +1044,9 @@
   },
   "applications:chooseStyle.title": {
     "screen": "applications",
-    "uses": ["src/renderer/src/components/letters/choose-style.tsx: {t('chooseStyle.title')}"]
+    "uses": [
+      "src/renderer/src/components/letters/choose-style.tsx: {t('chooseStyle.title')}"
+    ]
   },
   "applications:chooseStyle.lead": {
     "screen": "applications",
@@ -994,11 +1068,15 @@
   },
   "applications:chooseStyle.button": {
     "screen": "applications",
-    "uses": ["src/renderer/src/components/letters/choose-style.tsx: {t('chooseStyle.button')}"]
+    "uses": [
+      "src/renderer/src/components/letters/choose-style.tsx: {t('chooseStyle.button')}"
+    ]
   },
   "applications:apply.title": {
     "screen": "applications",
-    "uses": ["src/renderer/src/components/applications/apply.tsx: {t('apply.title')}"],
+    "uses": [
+      "src/renderer/src/components/applications/apply.tsx: {t('apply.title')}"
+    ],
     "note": "Heading of the part where the user applies for the job (sends the application)."
   },
   "applications:apply.never": {
@@ -1009,7 +1087,9 @@
   },
   "applications:apply.start": {
     "screen": "applications",
-    "uses": ["src/renderer/src/components/applications/apply.tsx: {t('apply.start')}"]
+    "uses": [
+      "src/renderer/src/components/applications/apply.tsx: {t('apply.start')}"
+    ]
   },
   "applications:apply.busy": {
     "screen": "applications",
@@ -1041,7 +1121,9 @@
   },
   "applications:apply.cancel": {
     "screen": "applications",
-    "uses": ["src/renderer/src/components/applications/apply.tsx: {t('apply.cancel')}"]
+    "uses": [
+      "src/renderer/src/components/applications/apply.tsx: {t('apply.cancel')}"
+    ]
   },
   "applications:apply.opened": {
     "screen": "applications",
@@ -1057,7 +1139,9 @@
   },
   "applications:apply.openAgain": {
     "screen": "applications",
-    "uses": ["src/renderer/src/components/applications/apply.tsx: {t('apply.openAgain')}"]
+    "uses": [
+      "src/renderer/src/components/applications/apply.tsx: {t('apply.openAgain')}"
+    ]
   },
   "applications:apply.sent": {
     "screen": "applications",
@@ -1075,7 +1159,9 @@
   },
   "applications:apply.submitted": {
     "screen": "applications",
-    "uses": ["src/renderer/src/components/applications/apply.tsx: {t('apply.submitted', {"]
+    "uses": [
+      "src/renderer/src/components/applications/apply.tsx: {t('apply.submitted', {"
+    ]
   },
   "applications:apply.news.sent": {
     "screen": "applications",
@@ -1281,11 +1367,15 @@
   },
   "applications:agent.ask.useOnce": {
     "screen": "applications",
-    "uses": ["src/renderer/src/components/applications/apply-agent.tsx: {t('agent.ask.useOnce')}"]
+    "uses": [
+      "src/renderer/src/components/applications/apply-agent.tsx: {t('agent.ask.useOnce')}"
+    ]
   },
   "applications:agent.ask.skip": {
     "screen": "applications",
-    "uses": ["src/renderer/src/components/applications/apply-agent.tsx: {t('agent.ask.skip')}"]
+    "uses": [
+      "src/renderer/src/components/applications/apply-agent.tsx: {t('agent.ask.skip')}"
+    ]
   },
   "applications:agent.ask.saveInDetails": {
     "screen": "applications",
@@ -1319,7 +1409,9 @@
   },
   "applications:agent.drafts.use": {
     "screen": "applications",
-    "uses": ["src/renderer/src/components/applications/apply-agent.tsx: {t('agent.drafts.use')}"]
+    "uses": [
+      "src/renderer/src/components/applications/apply-agent.tsx: {t('agent.drafts.use')}"
+    ]
   },
   "applications:agent.takeover.title": {
     "screen": "applications",
@@ -1383,7 +1475,9 @@
   },
   "applications:agent.budget.stop": {
     "screen": "applications",
-    "uses": ["src/renderer/src/components/applications/apply-agent.tsx: {t('agent.budget.stop')}"]
+    "uses": [
+      "src/renderer/src/components/applications/apply-agent.tsx: {t('agent.budget.stop')}"
+    ]
   },
   "applications:agent.review.final": {
     "screen": "applications",
@@ -1427,16 +1521,22 @@
   },
   "applications:agent.review.field": {
     "screen": "applications",
-    "uses": ["src/renderer/src/components/applications/apply-agent.tsx: {t('agent.review.field')}"]
+    "uses": [
+      "src/renderer/src/components/applications/apply-agent.tsx: {t('agent.review.field')}"
+    ]
   },
   "applications:agent.review.value": {
     "screen": "applications",
-    "uses": ["src/renderer/src/components/applications/apply-agent.tsx: {t('agent.review.value')}"],
+    "uses": [
+      "src/renderer/src/components/applications/apply-agent.tsx: {t('agent.review.value')}"
+    ],
     "note": "Column heading: the value Alex typed into a form field."
   },
   "applications:agent.review.from": {
     "screen": "applications",
-    "uses": ["src/renderer/src/components/applications/apply-agent.tsx: {t('agent.review.from')}"]
+    "uses": [
+      "src/renderer/src/components/applications/apply-agent.tsx: {t('agent.review.from')}"
+    ]
   },
   "applications:agent.source.personal": {
     "screen": "applications",
@@ -1528,15 +1628,21 @@
   },
   "applications:track.title": {
     "screen": "applications",
-    "uses": ["src/renderer/src/components/applications/tracking.tsx: {t('track.title')}"]
+    "uses": [
+      "src/renderer/src/components/applications/tracking.tsx: {t('track.title')}"
+    ]
   },
   "applications:track.statusLabel": {
     "screen": "applications",
-    "uses": ["src/renderer/src/components/applications/tracking.tsx: {t('track.statusLabel')}"]
+    "uses": [
+      "src/renderer/src/components/applications/tracking.tsx: {t('track.statusLabel')}"
+    ]
   },
   "applications:track.status.none": {
     "screen": "applications",
-    "uses": ["src/renderer/src/components/applications/tracking.tsx: {t('track.status.none')}"]
+    "uses": [
+      "src/renderer/src/components/applications/tracking.tsx: {t('track.status.none')}"
+    ]
   },
   "applications:track.status.submitted": {
     "screen": "applications",
@@ -1582,7 +1688,9 @@
   },
   "applications:track.statusBusy": {
     "screen": "applications",
-    "uses": ["src/renderer/src/components/applications/tracking.tsx: {t('track.statusBusy')}"]
+    "uses": [
+      "src/renderer/src/components/applications/tracking.tsx: {t('track.statusBusy')}"
+    ]
   },
   "applications:track.statusSaved": {
     "screen": "applications",
@@ -1598,7 +1706,9 @@
   },
   "applications:track.notes": {
     "screen": "applications",
-    "uses": ["src/renderer/src/components/applications/tracking.tsx: {t('track.notes')}"]
+    "uses": [
+      "src/renderer/src/components/applications/tracking.tsx: {t('track.notes')}"
+    ]
   },
   "applications:track.notesHint": {
     "screen": "applications",
@@ -1620,23 +1730,33 @@
   },
   "applications:track.costNone": {
     "screen": "applications",
-    "uses": ["src/renderer/src/components/applications/tracking.tsx: <p>{t('track.costNone')}</p>"]
+    "uses": [
+      "src/renderer/src/components/applications/tracking.tsx: <p>{t('track.costNone')}</p>"
+    ]
   },
   "applications:track.costReading": {
     "screen": "applications",
-    "uses": ["src/renderer/src/components/applications/tracking.tsx: {t(`track.${key}`)}"]
+    "uses": [
+      "src/renderer/src/components/applications/tracking.tsx: {t(`track.${key}`)}"
+    ]
   },
   "applications:track.costDocuments": {
     "screen": "applications",
-    "uses": ["src/renderer/src/components/applications/tracking.tsx: {t(`track.${key}`)}"]
+    "uses": [
+      "src/renderer/src/components/applications/tracking.tsx: {t(`track.${key}`)}"
+    ]
   },
   "applications:track.costAgent": {
     "screen": "applications",
-    "uses": ["src/renderer/src/components/applications/tracking.tsx: {t(`track.${key}`)}"]
+    "uses": [
+      "src/renderer/src/components/applications/tracking.tsx: {t(`track.${key}`)}"
+    ]
   },
   "applications:track.costTotal": {
     "screen": "applications",
-    "uses": ["src/renderer/src/components/applications/tracking.tsx: {t(`track.${key}`)}"]
+    "uses": [
+      "src/renderer/src/components/applications/tracking.tsx: {t(`track.${key}`)}"
+    ]
   },
   "applications:track.fillLog": {
     "screen": "applications",
@@ -1652,15 +1772,21 @@
   },
   "applications:track.field": {
     "screen": "applications",
-    "uses": ["src/renderer/src/components/applications/tracking.tsx: {t('track.field')}"]
+    "uses": [
+      "src/renderer/src/components/applications/tracking.tsx: {t('track.field')}"
+    ]
   },
   "applications:track.source": {
     "screen": "applications",
-    "uses": ["src/renderer/src/components/applications/tracking.tsx: {t('track.source')}"]
+    "uses": [
+      "src/renderer/src/components/applications/tracking.tsx: {t('track.source')}"
+    ]
   },
   "applications:track.result": {
     "screen": "applications",
-    "uses": ["src/renderer/src/components/applications/tracking.tsx: {t('track.result')}"]
+    "uses": [
+      "src/renderer/src/components/applications/tracking.tsx: {t('track.result')}"
+    ]
   },
   "applications:track.sources.personal": {
     "screen": "applications",
@@ -1741,7 +1867,9 @@
   },
   "applications:track.job": {
     "screen": "applications",
-    "uses": ["src/renderer/src/components/applications/tracking.tsx: {t('track.job')}"]
+    "uses": [
+      "src/renderer/src/components/applications/tracking.tsx: {t('track.job')}"
+    ]
   },
   "applications:track.requirements": {
     "screen": "applications",
@@ -1787,11 +1915,15 @@
   },
   "common:skipToContent": {
     "screen": "common",
-    "uses": ["src/renderer/src/app.tsx: {t('skipToContent')}"]
+    "uses": [
+      "src/renderer/src/app.tsx: {t('skipToContent')}"
+    ]
   },
   "common:nav.label": {
     "screen": "common",
-    "uses": ["src/renderer/src/app.tsx: <nav aria-label={t('nav.label')}>"],
+    "uses": [
+      "src/renderer/src/app.tsx: <nav aria-label={t('nav.label')}>"
+    ],
     "note": "Accessible name of the main navigation landmark (the list of screens), read by screen readers: 'Main'."
   },
   "common:nav.home": {
@@ -1803,23 +1935,33 @@
   },
   "common:nav.jobs": {
     "screen": "common",
-    "uses": ["src/renderer/src/app.tsx: ['jobs', t('nav.jobs')],"]
+    "uses": [
+      "src/renderer/src/app.tsx: ['jobs', t('nav.jobs')],"
+    ]
   },
   "common:nav.history": {
     "screen": "common",
-    "uses": ["src/renderer/src/app.tsx: ['history', t('nav.history')],"]
+    "uses": [
+      "src/renderer/src/app.tsx: ['history', t('nav.history')],"
+    ]
   },
   "common:nav.resumes": {
     "screen": "common",
-    "uses": ["src/renderer/src/app.tsx: ['resumes', t('nav.resumes')],"]
+    "uses": [
+      "src/renderer/src/app.tsx: ['resumes', t('nav.resumes')],"
+    ]
   },
   "common:nav.details": {
     "screen": "common",
-    "uses": ["src/renderer/src/app.tsx: ['details', t('nav.details')],"]
+    "uses": [
+      "src/renderer/src/app.tsx: ['details', t('nav.details')],"
+    ]
   },
   "common:nav.settings": {
     "screen": "common",
-    "uses": ["src/renderer/src/app.tsx: ['settings', t('nav.settings')],"]
+    "uses": [
+      "src/renderer/src/app.tsx: ['settings', t('nav.settings')],"
+    ]
   },
   "common:nav.about": {
     "screen": "common",
@@ -1837,7 +1979,9 @@
   },
   "common:restarted.dismiss": {
     "screen": "common",
-    "uses": ["src/renderer/src/components/restart-notice.tsx: {t('restarted.dismiss')}"]
+    "uses": [
+      "src/renderer/src/components/restart-notice.tsx: {t('restarted.dismiss')}"
+    ]
   },
   "common:opensInBrowser": {
     "screen": "common",
@@ -1856,7 +2000,9 @@
   },
   "common:providerNotice.title": {
     "screen": "common",
-    "uses": ["src/renderer/src/components/provider-notice.tsx: {t('providerNotice.title')}"]
+    "uses": [
+      "src/renderer/src/components/provider-notice.tsx: {t('providerNotice.title')}"
+    ]
   },
   "common:providerNotice.text": {
     "screen": "common",
@@ -1866,7 +2012,9 @@
   },
   "common:providerNotice.understand": {
     "screen": "common",
-    "uses": ["src/renderer/src/components/provider-notice.tsx: {t('providerNotice.understand')}"]
+    "uses": [
+      "src/renderer/src/components/provider-notice.tsx: {t('providerNotice.understand')}"
+    ]
   },
   "common:providerNotice.openRouterPrivacy": {
     "screen": "common",
@@ -1878,7 +2026,9 @@
   },
   "common:providerNotice.providers": {
     "screen": "common",
-    "uses": ["src/renderer/src/components/provider-notice.tsx: {t('providerNotice.providers')}"]
+    "uses": [
+      "src/renderer/src/components/provider-notice.tsx: {t('providerNotice.providers')}"
+    ]
   },
   "common:providerNotice.private": {
     "screen": "common",
@@ -1921,6 +2071,30 @@
       "src/renderer/src/components/applications/apply.tsx: confirmLabel={t('common:providerNotice.fill')}"
     ]
   },
+  "common:reportTranslation.link": {
+    "screen": "common",
+    "uses": [
+      "src/renderer/src/components/report-translation.tsx: {t('reportTranslation.link')}{' '}"
+    ]
+  },
+  "common:reportTranslation.opensMail": {
+    "screen": "common",
+    "uses": [
+      "src/renderer/src/components/report-translation.tsx: <span className=\"sr-only\">{t('reportTranslation.opensMail')}</span>"
+    ]
+  },
+  "common:reportTranslation.subject": {
+    "screen": "common",
+    "uses": [
+      "src/renderer/src/components/report-translation.tsx: subject: t('reportTranslation.subject', { language: name }),"
+    ]
+  },
+  "common:reportTranslation.body": {
+    "screen": "common",
+    "uses": [
+      "src/renderer/src/components/report-translation.tsx: body: t('reportTranslation.body', {"
+    ]
+  },
   "documents:resume": {
     "screen": "documents",
     "uses": [
@@ -1931,11 +2105,15 @@
   },
   "documents:coverLetter": {
     "screen": "documents",
-    "uses": ["src/main/i18n.ts: coverLetter: t('coverLetter'),"]
+    "uses": [
+      "src/main/i18n.ts: coverLetter: t('coverLetter'),"
+    ]
   },
   "documents:dates": {
     "screen": "documents",
-    "uses": ["src/main/i18n.ts: dates: (start, end) => t('dates', { start, end }),"]
+    "uses": [
+      "src/main/i18n.ts: dates: (start, end) => t('dates', { start, end }),"
+    ]
   },
   "documents:section.summary": {
     "screen": "documents",
@@ -2010,11 +2188,15 @@
   },
   "documents:titleAt": {
     "screen": "documents",
-    "uses": ["src/main/i18n.ts: titleAt: (title, place) => t('titleAt', { title, place }),"]
+    "uses": [
+      "src/main/i18n.ts: titleAt: (title, place) => t('titleAt', { title, place }),"
+    ]
   },
   "documents:skillGroup": {
     "screen": "documents",
-    "uses": ["src/main/i18n.ts: skillGroup: (name, skills) => t('skillGroup', { name, skills }),"]
+    "uses": [
+      "src/main/i18n.ts: skillGroup: (name, skills) => t('skillGroup', { name, skills }),"
+    ]
   },
   "documents:languageLevel": {
     "screen": "documents",
@@ -2047,7 +2229,9 @@
   },
   "history:totals.title": {
     "screen": "history",
-    "uses": ["src/renderer/src/routes/history.tsx: {t('totals.title')}"]
+    "uses": [
+      "src/renderer/src/routes/history.tsx: {t('totals.title')}"
+    ]
   },
   "history:totals.week": {
     "screen": "history",
@@ -2063,49 +2247,71 @@
   },
   "history:totals.added": {
     "screen": "history",
-    "uses": ["src/renderer/src/routes/history.tsx: <dt>{t('totals.added')}</dt>"]
+    "uses": [
+      "src/renderer/src/routes/history.tsx: <dt>{t('totals.added')}</dt>"
+    ]
   },
   "history:totals.sent": {
     "screen": "history",
-    "uses": ["src/renderer/src/routes/history.tsx: <dt>{t('totals.sent')}</dt>"]
+    "uses": [
+      "src/renderer/src/routes/history.tsx: <dt>{t('totals.sent')}</dt>"
+    ]
   },
   "history:totals.cost": {
     "screen": "history",
-    "uses": ["src/renderer/src/routes/history.tsx: <dt>{t('totals.cost')}</dt>"]
+    "uses": [
+      "src/renderer/src/routes/history.tsx: <dt>{t('totals.cost')}</dt>"
+    ]
   },
   "history:filter": {
     "screen": "history",
-    "uses": ["src/renderer/src/routes/history.tsx: {t('filter')}"],
+    "uses": [
+      "src/renderer/src/routes/history.tsx: {t('filter')}"
+    ],
     "note": "Label of a filter: which applications to show."
   },
   "history:filters.all": {
     "screen": "history",
-    "uses": ["src/renderer/src/routes/history.tsx: {t(`filters.${key}`)}"]
+    "uses": [
+      "src/renderer/src/routes/history.tsx: {t(`filters.${key}`)}"
+    ]
   },
   "history:filters.in_progress": {
     "screen": "history",
-    "uses": ["src/renderer/src/routes/history.tsx: {t(`filters.${key}`)}"]
+    "uses": [
+      "src/renderer/src/routes/history.tsx: {t(`filters.${key}`)}"
+    ]
   },
   "history:filters.submitted": {
     "screen": "history",
-    "uses": ["src/renderer/src/routes/history.tsx: {t(`filters.${key}`)}"]
+    "uses": [
+      "src/renderer/src/routes/history.tsx: {t(`filters.${key}`)}"
+    ]
   },
   "history:filters.interviewing": {
     "screen": "history",
-    "uses": ["src/renderer/src/routes/history.tsx: {t(`filters.${key}`)}"]
+    "uses": [
+      "src/renderer/src/routes/history.tsx: {t(`filters.${key}`)}"
+    ]
   },
   "history:filters.offer": {
     "screen": "history",
-    "uses": ["src/renderer/src/routes/history.tsx: {t(`filters.${key}`)}"],
+    "uses": [
+      "src/renderer/src/routes/history.tsx: {t(`filters.${key}`)}"
+    ],
     "note": "Filter: applications that got a job offer."
   },
   "history:filters.rejected": {
     "screen": "history",
-    "uses": ["src/renderer/src/routes/history.tsx: {t(`filters.${key}`)}"]
+    "uses": [
+      "src/renderer/src/routes/history.tsx: {t(`filters.${key}`)}"
+    ]
   },
   "history:filters.not_a_match": {
     "screen": "history",
-    "uses": ["src/renderer/src/routes/history.tsx: {t(`filters.${key}`)}"]
+    "uses": [
+      "src/renderer/src/routes/history.tsx: {t(`filters.${key}`)}"
+    ]
   },
   "history:search": {
     "screen": "history",
@@ -2129,31 +2335,45 @@
   },
   "history:column.job": {
     "screen": "history",
-    "uses": ["src/renderer/src/routes/history.tsx: t('column.job'),"]
+    "uses": [
+      "src/renderer/src/routes/history.tsx: t('column.job'),"
+    ]
   },
   "history:column.company": {
     "screen": "history",
-    "uses": ["src/renderer/src/routes/history.tsx: t('column.company'),"]
+    "uses": [
+      "src/renderer/src/routes/history.tsx: t('column.company'),"
+    ]
   },
   "history:column.status": {
     "screen": "history",
-    "uses": ["src/renderer/src/routes/history.tsx: t('column.status'),"]
+    "uses": [
+      "src/renderer/src/routes/history.tsx: t('column.status'),"
+    ]
   },
   "history:column.added": {
     "screen": "history",
-    "uses": ["src/renderer/src/routes/history.tsx: t('column.added'),"]
+    "uses": [
+      "src/renderer/src/routes/history.tsx: t('column.added'),"
+    ]
   },
   "history:column.sent": {
     "screen": "history",
-    "uses": ["src/renderer/src/routes/history.tsx: t('column.sent'),"]
+    "uses": [
+      "src/renderer/src/routes/history.tsx: t('column.sent'),"
+    ]
   },
   "history:column.cost": {
     "screen": "history",
-    "uses": ["src/renderer/src/routes/history.tsx: t('column.cost'),"]
+    "uses": [
+      "src/renderer/src/routes/history.tsx: t('column.cost'),"
+    ]
   },
   "history:column.notes": {
     "screen": "history",
-    "uses": ["src/renderer/src/routes/history.tsx: t('column.notes'),"]
+    "uses": [
+      "src/renderer/src/routes/history.tsx: t('column.notes'),"
+    ]
   },
   "history:status.waiting": {
     "screen": "history",
@@ -2230,11 +2450,15 @@
   },
   "history:notSent": {
     "screen": "history",
-    "uses": ["src/renderer/src/routes/history.tsx: ? t('notSent')"]
+    "uses": [
+      "src/renderer/src/routes/history.tsx: ? t('notSent')"
+    ]
   },
   "history:csv.button": {
     "screen": "history",
-    "uses": ["src/renderer/src/routes/history.tsx: {t('csv.button')}"]
+    "uses": [
+      "src/renderer/src/routes/history.tsx: {t('csv.button')}"
+    ]
   },
   "history:csv.saved": {
     "screen": "history",
@@ -2244,7 +2468,9 @@
   },
   "history:csv.error": {
     "screen": "history",
-    "uses": ["src/renderer/src/routes/history.tsx: <ProblemText>{t('csv.error')}</ProblemText>"]
+    "uses": [
+      "src/renderer/src/routes/history.tsx: <ProblemText>{t('csv.error')}</ProblemText>"
+    ]
   },
   "home:title": {
     "screen": "home",
@@ -2256,7 +2482,9 @@
   },
   "home:titleProblem": {
     "screen": "home",
-    "uses": ["src/renderer/src/routes/home.tsx: heading={problem ? t('titleProblem') : t('title')}"]
+    "uses": [
+      "src/renderer/src/routes/home.tsx: heading={problem ? t('titleProblem') : t('title')}"
+    ]
   },
   "home:lead": {
     "screen": "home",
@@ -2274,47 +2502,69 @@
   },
   "home:status.version": {
     "screen": "home",
-    "uses": ["src/renderer/src/routes/home.tsx: <Row label={t('status.version')}>"]
+    "uses": [
+      "src/renderer/src/routes/home.tsx: <Row label={t('status.version')}>"
+    ]
   },
   "home:status.database": {
     "screen": "home",
-    "uses": ["src/renderer/src/routes/home.tsx: <Row label={t('status.database')}>"]
+    "uses": [
+      "src/renderer/src/routes/home.tsx: <Row label={t('status.database')}>"
+    ]
   },
   "home:status.databaseOk": {
     "screen": "home",
-    "uses": ["src/renderer/src/routes/home.tsx: ? t('status.databaseOk')"]
+    "uses": [
+      "src/renderer/src/routes/home.tsx: ? t('status.databaseOk')"
+    ]
   },
   "home:status.databasePlain": {
     "screen": "home",
-    "uses": ["src/renderer/src/routes/home.tsx: : t('status.databasePlain')}"]
+    "uses": [
+      "src/renderer/src/routes/home.tsx: : t('status.databasePlain')}"
+    ]
   },
   "home:status.databaseError": {
     "screen": "home",
-    "uses": ["src/renderer/src/routes/home.tsx: ? t('status.databaseError')"]
+    "uses": [
+      "src/renderer/src/routes/home.tsx: ? t('status.databaseError')"
+    ]
   },
   "home:status.databaseLocked": {
     "screen": "home",
-    "uses": ["src/renderer/src/routes/home.tsx: ? t('status.databaseLocked')"]
+    "uses": [
+      "src/renderer/src/routes/home.tsx: ? t('status.databaseLocked')"
+    ]
   },
   "home:status.worker": {
     "screen": "home",
-    "uses": ["src/renderer/src/routes/home.tsx: <Row label={t('status.worker')}>"]
+    "uses": [
+      "src/renderer/src/routes/home.tsx: <Row label={t('status.worker')}>"
+    ]
   },
   "home:status.workerRunning": {
     "screen": "home",
-    "uses": ["src/renderer/src/routes/home.tsx: running: t('status.workerRunning'),"]
+    "uses": [
+      "src/renderer/src/routes/home.tsx: running: t('status.workerRunning'),"
+    ]
   },
   "home:status.workerStarting": {
     "screen": "home",
-    "uses": ["src/renderer/src/routes/home.tsx: starting: t('status.workerStarting'),"]
+    "uses": [
+      "src/renderer/src/routes/home.tsx: starting: t('status.workerStarting'),"
+    ]
   },
   "home:status.workerRestarting": {
     "screen": "home",
-    "uses": ["src/renderer/src/routes/home.tsx: restarting: t('status.workerRestarting'),"]
+    "uses": [
+      "src/renderer/src/routes/home.tsx: restarting: t('status.workerRestarting'),"
+    ]
   },
   "home:status.workerStopped": {
     "screen": "home",
-    "uses": ["src/renderer/src/routes/home.tsx: stopped: t('status.workerStopped'),"]
+    "uses": [
+      "src/renderer/src/routes/home.tsx: stopped: t('status.workerStopped'),"
+    ]
   },
   "home:ping.button": {
     "screen": "home",
@@ -2360,23 +2610,33 @@
   },
   "jobs:tabs.links": {
     "screen": "jobs",
-    "uses": ["src/renderer/src/components/jobs/add-jobs.tsx: {t('tabs.links')}"]
+    "uses": [
+      "src/renderer/src/components/jobs/add-jobs.tsx: {t('tabs.links')}"
+    ]
   },
   "jobs:tabs.text": {
     "screen": "jobs",
-    "uses": ["src/renderer/src/components/jobs/add-jobs.tsx: {t('tabs.text')}"]
+    "uses": [
+      "src/renderer/src/components/jobs/add-jobs.tsx: {t('tabs.text')}"
+    ]
   },
   "jobs:add.links": {
     "screen": "jobs",
-    "uses": ["src/renderer/src/components/jobs/add-jobs.tsx: label={t('add.links')}"]
+    "uses": [
+      "src/renderer/src/components/jobs/add-jobs.tsx: label={t('add.links')}"
+    ]
   },
   "jobs:add.linksHint": {
     "screen": "jobs",
-    "uses": ["src/renderer/src/components/jobs/add-jobs.tsx: hint={t('add.linksHint')}"]
+    "uses": [
+      "src/renderer/src/components/jobs/add-jobs.tsx: hint={t('add.linksHint')}"
+    ]
   },
   "jobs:add.linksButton": {
     "screen": "jobs",
-    "uses": ["src/renderer/src/components/jobs/add-jobs.tsx: button={t('add.linksButton')}"]
+    "uses": [
+      "src/renderer/src/components/jobs/add-jobs.tsx: button={t('add.linksButton')}"
+    ]
   },
   "jobs:add.tooMany": {
     "screen": "jobs",
@@ -2386,15 +2646,21 @@
   },
   "jobs:add.text": {
     "screen": "jobs",
-    "uses": ["src/renderer/src/components/jobs/add-jobs.tsx: label={t('add.text')}"]
+    "uses": [
+      "src/renderer/src/components/jobs/add-jobs.tsx: label={t('add.text')}"
+    ]
   },
   "jobs:add.textHint": {
     "screen": "jobs",
-    "uses": ["src/renderer/src/components/jobs/add-jobs.tsx: hint={t('add.textHint')}"]
+    "uses": [
+      "src/renderer/src/components/jobs/add-jobs.tsx: hint={t('add.textHint')}"
+    ]
   },
   "jobs:add.textButton": {
     "screen": "jobs",
-    "uses": ["src/renderer/src/components/jobs/add-jobs.tsx: button={t('add.textButton')}"]
+    "uses": [
+      "src/renderer/src/components/jobs/add-jobs.tsx: button={t('add.textButton')}"
+    ]
   },
   "jobs:add.added": {
     "screen": "jobs",
@@ -2418,7 +2684,9 @@
   },
   "jobs:add.knownText": {
     "screen": "jobs",
-    "uses": ["src/renderer/src/components/jobs/add-jobs.tsx: <p>{t('add.knownText')}</p>"]
+    "uses": [
+      "src/renderer/src/components/jobs/add-jobs.tsx: <p>{t('add.knownText')}</p>"
+    ]
   },
   "jobs:add.again": {
     "screen": "jobs",
@@ -2429,7 +2697,9 @@
   },
   "jobs:add.blankLinks": {
     "screen": "jobs",
-    "uses": ["src/renderer/src/components/jobs/add-jobs.tsx: blank={t('add.blankLinks')}"]
+    "uses": [
+      "src/renderer/src/components/jobs/add-jobs.tsx: blank={t('add.blankLinks')}"
+    ]
   },
   "jobs:add.blankText": {
     "screen": "jobs",
@@ -2447,19 +2717,27 @@
   },
   "jobs:add.local": {
     "screen": "jobs",
-    "uses": ["src/renderer/src/components/personal/category.tsx: {t(`add.${kind}`)}"]
+    "uses": [
+      "src/renderer/src/components/personal/category.tsx: {t(`add.${kind}`)}"
+    ]
   },
   "jobs:add.remote": {
     "screen": "jobs",
-    "uses": ["src/renderer/src/components/personal/category.tsx: {t(`add.${kind}`)}"]
+    "uses": [
+      "src/renderer/src/components/personal/category.tsx: {t(`add.${kind}`)}"
+    ]
   },
   "jobs:add.noModel": {
     "screen": "jobs",
-    "uses": ["src/renderer/src/components/personal/category.tsx: {t(`add.${kind}`)}"]
+    "uses": [
+      "src/renderer/src/components/personal/category.tsx: {t(`add.${kind}`)}"
+    ]
   },
   "jobs:add.setUp": {
     "screen": "jobs",
-    "uses": ["src/renderer/src/components/personal/category.tsx: {t(`add.${kind}`)}"]
+    "uses": [
+      "src/renderer/src/components/personal/category.tsx: {t(`add.${kind}`)}"
+    ]
   },
   "jobs:add.full": {
     "screen": "jobs",
@@ -2585,7 +2863,9 @@
   },
   "jobs:list.paste": {
     "screen": "jobs",
-    "uses": ["src/renderer/src/components/jobs/job-list.tsx: {t('list.paste')}"]
+    "uses": [
+      "src/renderer/src/components/jobs/job-list.tsx: {t('list.paste')}"
+    ]
   },
   "jobs:list.stop": {
     "screen": "jobs",
@@ -2624,11 +2904,15 @@
   },
   "jobs:paste.title": {
     "screen": "jobs",
-    "uses": ["src/renderer/src/components/jobs/job-list.tsx: title={t('paste.title')}"]
+    "uses": [
+      "src/renderer/src/components/jobs/job-list.tsx: title={t('paste.title')}"
+    ]
   },
   "jobs:paste.message": {
     "screen": "jobs",
-    "uses": ["src/renderer/src/components/jobs/job-list.tsx: message={t('paste.message')}"]
+    "uses": [
+      "src/renderer/src/components/jobs/job-list.tsx: message={t('paste.message')}"
+    ]
   },
   "jobs:paste.label": {
     "screen": "jobs",
@@ -2646,7 +2930,9 @@
   },
   "jobs:paste.cancel": {
     "screen": "jobs",
-    "uses": ["src/renderer/src/components/jobs/job-list.tsx: cancelLabel={t('paste.cancel')}"]
+    "uses": [
+      "src/renderer/src/components/jobs/job-list.tsx: cancelLabel={t('paste.cancel')}"
+    ]
   },
   "jobs:delete.title": {
     "screen": "jobs",
@@ -2776,7 +3062,9 @@
   },
   "jobs:field.keywords": {
     "screen": "jobs",
-    "uses": ["src/renderer/src/components/jobs/editor.tsx: label={t('field.keywords')}"]
+    "uses": [
+      "src/renderer/src/components/jobs/editor.tsx: label={t('field.keywords')}"
+    ]
   },
   "jobs:points.requirementsMust.label": {
     "screen": "jobs",
@@ -2876,15 +3164,21 @@
   },
   "jobs:batch.legend": {
     "screen": "jobs",
-    "uses": ["src/renderer/src/components/jobs/add-jobs.tsx: legend={t('batch.legend')}"]
+    "uses": [
+      "src/renderer/src/components/jobs/add-jobs.tsx: legend={t('batch.legend')}"
+    ]
   },
   "jobs:batch.read": {
     "screen": "jobs",
-    "uses": ["src/renderer/src/components/jobs/add-jobs.tsx: ['read', t('batch.read')],"]
+    "uses": [
+      "src/renderer/src/components/jobs/add-jobs.tsx: ['read', t('batch.read')],"
+    ]
   },
   "jobs:batch.documents": {
     "screen": "jobs",
-    "uses": ["src/renderer/src/components/jobs/add-jobs.tsx: ['documents', t('batch.documents')],"]
+    "uses": [
+      "src/renderer/src/components/jobs/add-jobs.tsx: ['documents', t('batch.documents')],"
+    ]
   },
   "jobs:batch.fill": {
     "screen": "jobs",
@@ -2913,7 +3207,9 @@
   },
   "jobs:queue.idle": {
     "screen": "jobs",
-    "uses": ["src/renderer/src/components/jobs/queue.tsx: else text = t('queue.idle');"]
+    "uses": [
+      "src/renderer/src/components/jobs/queue.tsx: else text = t('queue.idle');"
+    ]
   },
   "jobs:queue.paused": {
     "screen": "jobs",
@@ -2923,7 +3219,9 @@
   },
   "jobs:queue.waitUntil": {
     "screen": "jobs",
-    "uses": ["src/renderer/src/components/jobs/queue.tsx: text = t('queue.waitUntil', {"]
+    "uses": [
+      "src/renderer/src/components/jobs/queue.tsx: text = t('queue.waitUntil', {"
+    ]
   },
   "jobs:queue.waitForYou": {
     "screen": "jobs",
@@ -3013,12 +3311,16 @@
   },
   "jobs:queue.pause": {
     "screen": "jobs",
-    "uses": ["src/renderer/src/components/jobs/queue.tsx: {t('queue.pause')}"],
+    "uses": [
+      "src/renderer/src/components/jobs/queue.tsx: {t('queue.pause')}"
+    ],
     "note": "A verb on a button: pause the queue."
   },
   "jobs:queue.resume": {
     "screen": "jobs",
-    "uses": ["src/renderer/src/components/jobs/queue.tsx: {t('queue.resume')}"],
+    "uses": [
+      "src/renderer/src/components/jobs/queue.tsx: {t('queue.resume')}"
+    ],
     "note": "A verb on a button: go on with the paused queue. Not the document."
   },
   "jobs:queue.needsYou": {
@@ -3147,16 +3449,22 @@
   },
   "jobs:queue.open": {
     "screen": "jobs",
-    "uses": ["src/renderer/src/components/jobs/queue.tsx: {t('queue.open')}"],
+    "uses": [
+      "src/renderer/src/components/jobs/queue.tsx: {t('queue.open')}"
+    ],
     "note": "A verb on a button: open this job to answer its question."
   },
   "jobs:queue.allow": {
     "screen": "jobs",
-    "uses": ["src/renderer/src/components/jobs/queue.tsx: {t('queue.allow')}"]
+    "uses": [
+      "src/renderer/src/components/jobs/queue.tsx: {t('queue.allow')}"
+    ]
   },
   "jobs:queue.readNotice": {
     "screen": "jobs",
-    "uses": ["src/renderer/src/components/jobs/queue.tsx: {t('queue.readNotice')}"]
+    "uses": [
+      "src/renderer/src/components/jobs/queue.tsx: {t('queue.readNotice')}"
+    ]
   },
   "jobs:queue.takeOut": {
     "screen": "jobs",
@@ -3173,15 +3481,21 @@
   },
   "jobs:queue.upNext": {
     "screen": "jobs",
-    "uses": ["src/renderer/src/components/jobs/queue.tsx: {t('queue.upNext')}"]
+    "uses": [
+      "src/renderer/src/components/jobs/queue.tsx: {t('queue.upNext')}"
+    ]
   },
   "jobs:queue.up": {
     "screen": "jobs",
-    "uses": ["src/renderer/src/components/jobs/queue.tsx: {t('queue.up')}"]
+    "uses": [
+      "src/renderer/src/components/jobs/queue.tsx: {t('queue.up')}"
+    ]
   },
   "jobs:queue.down": {
     "screen": "jobs",
-    "uses": ["src/renderer/src/components/jobs/queue.tsx: {t('queue.down')}"]
+    "uses": [
+      "src/renderer/src/components/jobs/queue.tsx: {t('queue.down')}"
+    ]
   },
   "jobs:queue.movedUp": {
     "screen": "jobs",
@@ -3218,11 +3532,15 @@
   },
   "jobs:queue.finished": {
     "screen": "jobs",
-    "uses": ["src/renderer/src/components/jobs/queue.tsx: {t('queue.finished')}{' '}"]
+    "uses": [
+      "src/renderer/src/components/jobs/queue.tsx: {t('queue.finished')}{' '}"
+    ]
   },
   "jobs:queue.openHistory": {
     "screen": "jobs",
-    "uses": ["src/renderer/src/components/jobs/queue.tsx: {t('queue.openHistory')}"]
+    "uses": [
+      "src/renderer/src/components/jobs/queue.tsx: {t('queue.openHistory')}"
+    ]
   },
   "letters:title": {
     "screen": "letters",
@@ -3242,7 +3560,9 @@
   },
   "letters:add.title": {
     "screen": "letters",
-    "uses": ["src/renderer/src/components/personal/category.tsx: {t(`add.${kind}`)}"]
+    "uses": [
+      "src/renderer/src/components/personal/category.tsx: {t(`add.${kind}`)}"
+    ]
   },
   "letters:add.formats": {
     "screen": "letters",
@@ -3252,7 +3572,9 @@
   },
   "letters:add.choose": {
     "screen": "letters",
-    "uses": ["src/renderer/src/components/add-files.tsx: {t('add.choose')}"]
+    "uses": [
+      "src/renderer/src/components/add-files.tsx: {t('add.choose')}"
+    ]
   },
   "letters:add.drop": {
     "screen": "letters",
@@ -3276,19 +3598,27 @@
   },
   "letters:add.local": {
     "screen": "letters",
-    "uses": ["src/renderer/src/components/personal/category.tsx: {t(`add.${kind}`)}"]
+    "uses": [
+      "src/renderer/src/components/personal/category.tsx: {t(`add.${kind}`)}"
+    ]
   },
   "letters:add.remote": {
     "screen": "letters",
-    "uses": ["src/renderer/src/components/personal/category.tsx: {t(`add.${kind}`)}"]
+    "uses": [
+      "src/renderer/src/components/personal/category.tsx: {t(`add.${kind}`)}"
+    ]
   },
   "letters:add.noModel": {
     "screen": "letters",
-    "uses": ["src/renderer/src/components/personal/category.tsx: {t(`add.${kind}`)}"]
+    "uses": [
+      "src/renderer/src/components/personal/category.tsx: {t(`add.${kind}`)}"
+    ]
   },
   "letters:add.setUp": {
     "screen": "letters",
-    "uses": ["src/renderer/src/components/personal/category.tsx: {t(`add.${kind}`)}"]
+    "uses": [
+      "src/renderer/src/components/personal/category.tsx: {t(`add.${kind}`)}"
+    ]
   },
   "letters:problem.unsupported": {
     "screen": "letters",
@@ -3362,20 +3692,28 @@
   },
   "letters:letters.reading": {
     "screen": "letters",
-    "uses": ["src/renderer/src/components/letters/letter-settings.tsx: ? t('letters.reading')"]
+    "uses": [
+      "src/renderer/src/components/letters/letter-settings.tsx: ? t('letters.reading')"
+    ]
   },
   "letters:letters.failed": {
     "screen": "letters",
-    "uses": ["src/renderer/src/components/letters/letter-settings.tsx: ? t('letters.failed')"]
+    "uses": [
+      "src/renderer/src/components/letters/letter-settings.tsx: ? t('letters.failed')"
+    ]
   },
   "letters:letters.learned": {
     "screen": "letters",
-    "uses": ["src/renderer/src/components/letters/letter-settings.tsx: : t('letters.learned');"],
+    "uses": [
+      "src/renderer/src/components/letters/letter-settings.tsx: : t('letters.learned');"
+    ],
     "note": "Status of a cover letter style: Alex has learned it from the user's letters."
   },
   "letters:letters.readAgain": {
     "screen": "letters",
-    "uses": ["src/renderer/src/components/letters/letter-settings.tsx: {t('letters.readAgain')}"]
+    "uses": [
+      "src/renderer/src/components/letters/letter-settings.tsx: {t('letters.readAgain')}"
+    ]
   },
   "letters:letters.remove": {
     "screen": "letters",
@@ -3416,7 +3754,9 @@
   },
   "letters:styles.name": {
     "screen": "letters",
-    "uses": ["src/renderer/src/components/letters/letter-settings.tsx: label={t('styles.name')}"]
+    "uses": [
+      "src/renderer/src/components/letters/letter-settings.tsx: label={t('styles.name')}"
+    ]
   },
   "letters:styles.unnamed": {
     "screen": "letters",
@@ -3432,7 +3772,9 @@
   },
   "letters:styles.summary": {
     "screen": "letters",
-    "uses": ["src/renderer/src/components/letters/style-text.tsx: {t('styles.summary', {"]
+    "uses": [
+      "src/renderer/src/components/letters/style-text.tsx: {t('styles.summary', {"
+    ]
   },
   "letters:styles.greeting": {
     "screen": "letters",
@@ -3448,7 +3790,9 @@
   },
   "letters:styles.phrases": {
     "screen": "letters",
-    "uses": ["src/renderer/src/components/letters/style-text.tsx: {t('styles.phrases', {"]
+    "uses": [
+      "src/renderer/src/components/letters/style-text.tsx: {t('styles.phrases', {"
+    ]
   },
   "letters:styles.letters": {
     "screen": "letters",
@@ -3464,7 +3808,9 @@
   },
   "letters:styles.makeDefault": {
     "screen": "letters",
-    "uses": ["src/renderer/src/components/letters/letter-settings.tsx: {t('styles.makeDefault')}"]
+    "uses": [
+      "src/renderer/src/components/letters/letter-settings.tsx: {t('styles.makeDefault')}"
+    ]
   },
   "letters:styles.madeDefault": {
     "screen": "letters",
@@ -3474,7 +3820,9 @@
   },
   "letters:styles.change": {
     "screen": "letters",
-    "uses": ["src/renderer/src/components/letters/letter-settings.tsx: {t('styles.change')}"]
+    "uses": [
+      "src/renderer/src/components/letters/letter-settings.tsx: {t('styles.change')}"
+    ]
   },
   "letters:styles.remove": {
     "screen": "letters",
@@ -3503,19 +3851,27 @@
   },
   "letters:field.tone": {
     "screen": "letters",
-    "uses": ["src/renderer/src/components/letters/letter-settings.tsx: label={t('field.tone')}"]
+    "uses": [
+      "src/renderer/src/components/letters/letter-settings.tsx: label={t('field.tone')}"
+    ]
   },
   "letters:field.opening": {
     "screen": "letters",
-    "uses": ["src/renderer/src/components/letters/letter-settings.tsx: label={t('field.opening')}"]
+    "uses": [
+      "src/renderer/src/components/letters/letter-settings.tsx: label={t('field.opening')}"
+    ]
   },
   "letters:field.body": {
     "screen": "letters",
-    "uses": ["src/renderer/src/components/letters/letter-settings.tsx: label={t('field.body')}"]
+    "uses": [
+      "src/renderer/src/components/letters/letter-settings.tsx: label={t('field.body')}"
+    ]
   },
   "letters:field.words": {
     "screen": "letters",
-    "uses": ["src/renderer/src/components/letters/letter-settings.tsx: label={t('field.words')}"]
+    "uses": [
+      "src/renderer/src/components/letters/letter-settings.tsx: label={t('field.words')}"
+    ]
   },
   "letters:field.paragraphs": {
     "screen": "letters",
@@ -3525,7 +3881,9 @@
   },
   "letters:field.greeting": {
     "screen": "letters",
-    "uses": ["src/renderer/src/components/letters/letter-settings.tsx: label={t('field.greeting')}"]
+    "uses": [
+      "src/renderer/src/components/letters/letter-settings.tsx: label={t('field.greeting')}"
+    ]
   },
   "letters:field.greetingHint": {
     "screen": "letters",
@@ -3535,7 +3893,9 @@
   },
   "letters:field.signOff": {
     "screen": "letters",
-    "uses": ["src/renderer/src/components/letters/letter-settings.tsx: label={t('field.signOff')}"],
+    "uses": [
+      "src/renderer/src/components/letters/letter-settings.tsx: label={t('field.signOff')}"
+    ],
     "note": "The closing line of a letter before the name, such as 'Best regards'."
   },
   "letters:tone.formal": {
@@ -3635,7 +3995,9 @@
   },
   "letters:choice.legend": {
     "screen": "letters",
-    "uses": ["src/renderer/src/components/letters/letter-settings.tsx: legend={t('choice.legend')}"]
+    "uses": [
+      "src/renderer/src/components/letters/letter-settings.tsx: legend={t('choice.legend')}"
+    ]
   },
   "letters:choice.default": {
     "screen": "letters",
@@ -3675,11 +4037,15 @@
   },
   "letters:builtIn.tone": {
     "screen": "letters",
-    "uses": ["src/renderer/src/components/letters/letter-settings.tsx: label={t('builtIn.tone')}"]
+    "uses": [
+      "src/renderer/src/components/letters/letter-settings.tsx: label={t('builtIn.tone')}"
+    ]
   },
   "letters:builtIn.length": {
     "screen": "letters",
-    "uses": ["src/renderer/src/components/letters/letter-settings.tsx: label={t('builtIn.length')}"]
+    "uses": [
+      "src/renderer/src/components/letters/letter-settings.tsx: label={t('builtIn.length')}"
+    ]
   },
   "letters:keep": {
     "screen": "letters",
@@ -3690,23 +4056,33 @@
   },
   "menu:app.about": {
     "screen": "menu",
-    "uses": ["src/main/menu.ts: { role: 'about', label: t('app.about') },"]
+    "uses": [
+      "src/main/menu.ts: { role: 'about', label: t('app.about') },"
+    ]
   },
   "menu:app.services": {
     "screen": "menu",
-    "uses": ["src/main/menu.ts: { role: 'services', label: t('app.services') },"]
+    "uses": [
+      "src/main/menu.ts: { role: 'services', label: t('app.services') },"
+    ]
   },
   "menu:app.hide": {
     "screen": "menu",
-    "uses": ["src/main/menu.ts: { role: 'hide', label: t('app.hide') },"]
+    "uses": [
+      "src/main/menu.ts: { role: 'hide', label: t('app.hide') },"
+    ]
   },
   "menu:app.hideOthers": {
     "screen": "menu",
-    "uses": ["src/main/menu.ts: { role: 'hideOthers', label: t('app.hideOthers') },"]
+    "uses": [
+      "src/main/menu.ts: { role: 'hideOthers', label: t('app.hideOthers') },"
+    ]
   },
   "menu:app.showAll": {
     "screen": "menu",
-    "uses": ["src/main/menu.ts: { role: 'unhide', label: t('app.showAll') },"]
+    "uses": [
+      "src/main/menu.ts: { role: 'unhide', label: t('app.showAll') },"
+    ]
   },
   "menu:app.quit": {
     "screen": "menu",
@@ -3725,46 +4101,66 @@
   },
   "menu:edit.title": {
     "screen": "menu",
-    "uses": ["src/main/menu.ts: label: t('edit.title'),"]
+    "uses": [
+      "src/main/menu.ts: label: t('edit.title'),"
+    ]
   },
   "menu:edit.undo": {
     "screen": "menu",
-    "uses": ["src/main/menu.ts: { role: 'undo', label: t('edit.undo') },"]
+    "uses": [
+      "src/main/menu.ts: { role: 'undo', label: t('edit.undo') },"
+    ]
   },
   "menu:edit.redo": {
     "screen": "menu",
-    "uses": ["src/main/menu.ts: { role: 'redo', label: t('edit.redo') },"]
+    "uses": [
+      "src/main/menu.ts: { role: 'redo', label: t('edit.redo') },"
+    ]
   },
   "menu:edit.cut": {
     "screen": "menu",
-    "uses": ["src/main/menu.ts: { role: 'cut', label: t('edit.cut') },"],
+    "uses": [
+      "src/main/menu.ts: { role: 'cut', label: t('edit.cut') },"
+    ],
     "note": "Edit menu command (cut text). Use the standard word of the operating system in this language."
   },
   "menu:edit.copy": {
     "screen": "menu",
-    "uses": ["src/main/menu.ts: { role: 'copy', label: t('edit.copy') },"],
+    "uses": [
+      "src/main/menu.ts: { role: 'copy', label: t('edit.copy') },"
+    ],
     "note": "Edit menu command (copy text). Use the standard word of the operating system in this language."
   },
   "menu:edit.paste": {
     "screen": "menu",
-    "uses": ["src/main/menu.ts: { role: 'paste', label: t('edit.paste') },"],
+    "uses": [
+      "src/main/menu.ts: { role: 'paste', label: t('edit.paste') },"
+    ],
     "note": "Edit menu command (paste text). Use the standard word of the operating system in this language."
   },
   "menu:edit.pastePlain": {
     "screen": "menu",
-    "uses": ["src/main/menu.ts: { role: 'pasteAndMatchStyle', label: t('edit.pastePlain') },"]
+    "uses": [
+      "src/main/menu.ts: { role: 'pasteAndMatchStyle', label: t('edit.pastePlain') },"
+    ]
   },
   "menu:edit.delete": {
     "screen": "menu",
-    "uses": ["src/main/menu.ts: { role: 'delete', label: t('edit.delete') },"]
+    "uses": [
+      "src/main/menu.ts: { role: 'delete', label: t('edit.delete') },"
+    ]
   },
   "menu:edit.selectAll": {
     "screen": "menu",
-    "uses": ["src/main/menu.ts: { role: 'selectAll', label: t('edit.selectAll') },"]
+    "uses": [
+      "src/main/menu.ts: { role: 'selectAll', label: t('edit.selectAll') },"
+    ]
   },
   "menu:view.title": {
     "screen": "menu",
-    "uses": ["src/main/menu.ts: label: t('view.title'),"],
+    "uses": [
+      "src/main/menu.ts: label: t('view.title'),"
+    ],
     "note": "The View menu in the menu bar. Use the standard word of the operating system."
   },
   "menu:view.larger": {
@@ -3776,60 +4172,88 @@
   },
   "menu:view.smaller": {
     "screen": "menu",
-    "uses": ["src/main/menu.ts: label: t('view.smaller'),"]
+    "uses": [
+      "src/main/menu.ts: label: t('view.smaller'),"
+    ]
   },
   "menu:view.resetSize": {
     "screen": "menu",
-    "uses": ["src/main/menu.ts: label: t('view.resetSize'),"]
+    "uses": [
+      "src/main/menu.ts: label: t('view.resetSize'),"
+    ]
   },
   "menu:view.theme": {
     "screen": "menu",
-    "uses": ["src/main/menu.ts: label: t('view.theme'),"]
+    "uses": [
+      "src/main/menu.ts: label: t('view.theme'),"
+    ]
   },
   "menu:view.themeSystem": {
     "screen": "menu",
-    "uses": ["src/main/menu.ts: theme('system', t('view.themeSystem')),"]
+    "uses": [
+      "src/main/menu.ts: theme('system', t('view.themeSystem')),"
+    ]
   },
   "menu:view.themeLight": {
     "screen": "menu",
-    "uses": ["src/main/menu.ts: theme('light', t('view.themeLight')),"]
+    "uses": [
+      "src/main/menu.ts: theme('light', t('view.themeLight')),"
+    ]
   },
   "menu:view.themeDark": {
     "screen": "menu",
-    "uses": ["src/main/menu.ts: theme('dark', t('view.themeDark')),"]
+    "uses": [
+      "src/main/menu.ts: theme('dark', t('view.themeDark')),"
+    ]
   },
   "menu:view.highContrast": {
     "screen": "menu",
-    "uses": ["src/main/menu.ts: label: t('view.highContrast'),"]
+    "uses": [
+      "src/main/menu.ts: label: t('view.highContrast'),"
+    ]
   },
   "menu:view.language": {
     "screen": "menu",
-    "uses": ["src/main/menu.ts: label: t('view.language'),"]
+    "uses": [
+      "src/main/menu.ts: label: t('view.language'),"
+    ]
   },
   "menu:view.languageSystem": {
     "screen": "menu",
-    "uses": ["src/main/menu.ts: language(null, t('view.languageSystem')),"]
+    "uses": [
+      "src/main/menu.ts: language(null, t('view.languageSystem')),"
+    ]
   },
   "menu:view.fullScreen": {
     "screen": "menu",
-    "uses": ["src/main/menu.ts: { role: 'togglefullscreen', label: t('view.fullScreen') },"]
+    "uses": [
+      "src/main/menu.ts: { role: 'togglefullscreen', label: t('view.fullScreen') },"
+    ]
   },
   "menu:view.reload": {
     "screen": "menu",
-    "uses": ["src/main/menu.ts: { role: 'reload', label: t('view.reload') },"]
+    "uses": [
+      "src/main/menu.ts: { role: 'reload', label: t('view.reload') },"
+    ]
   },
   "menu:view.devTools": {
     "screen": "menu",
-    "uses": ["src/main/menu.ts: { role: 'toggleDevTools', label: t('view.devTools') },"]
+    "uses": [
+      "src/main/menu.ts: { role: 'toggleDevTools', label: t('view.devTools') },"
+    ]
   },
   "menu:window.title": {
     "screen": "menu",
-    "uses": ["src/main/menu.ts: label: t('window.title'),"],
+    "uses": [
+      "src/main/menu.ts: label: t('window.title'),"
+    ],
     "note": "The Window menu in the menu bar. Use the standard word of the operating system."
   },
   "menu:window.minimize": {
     "screen": "menu",
-    "uses": ["src/main/menu.ts: { role: 'minimize', label: t('window.minimize') },"]
+    "uses": [
+      "src/main/menu.ts: { role: 'minimize', label: t('window.minimize') },"
+    ]
   },
   "menu:window.zoom": {
     "screen": "menu",
@@ -3839,7 +4263,9 @@
   },
   "menu:window.close": {
     "screen": "menu",
-    "uses": ["src/main/menu.ts: { role: 'close', label: t('window.close') },"]
+    "uses": [
+      "src/main/menu.ts: { role: 'close', label: t('window.close') },"
+    ]
   },
   "menu:window.front": {
     "screen": "menu",
@@ -3849,19 +4275,27 @@
   },
   "menu:help.title": {
     "screen": "menu",
-    "uses": ["src/main/menu.ts: label: t('help.title'),"]
+    "uses": [
+      "src/main/menu.ts: label: t('help.title'),"
+    ]
   },
   "menu:help.website": {
     "screen": "menu",
-    "uses": ["src/main/menu.ts: { label: t('help.website'), click: () => openLink('website') },"]
+    "uses": [
+      "src/main/menu.ts: { label: t('help.website'), click: () => openLink('website') },"
+    ]
   },
   "menu:help.privacy": {
     "screen": "menu",
-    "uses": ["src/main/menu.ts: { label: t('help.privacy'), click: () => openLink('privacy') },"]
+    "uses": [
+      "src/main/menu.ts: { label: t('help.privacy'), click: () => openLink('privacy') },"
+    ]
   },
   "menu:help.report": {
     "screen": "menu",
-    "uses": ["src/main/menu.ts: { label: t('help.report'), click: () => openLink('report') },"]
+    "uses": [
+      "src/main/menu.ts: { label: t('help.report'), click: () => openLink('report') },"
+    ]
   },
   "menu:startupFailed.title": {
     "screen": "menu",
@@ -3877,7 +4311,9 @@
   },
   "menu:saveCopy.title": {
     "screen": "menu",
-    "uses": ["src/main/index.ts: title: i18n.t('menu:saveCopy.title'),"]
+    "uses": [
+      "src/main/index.ts: title: i18n.t('menu:saveCopy.title'),"
+    ]
   },
   "menu:saveCopy.pdf": {
     "screen": "menu",
@@ -3889,7 +4325,9 @@
   },
   "menu:tray.tooltip": {
     "screen": "menu",
-    "uses": ["src/main/index.ts: tray.setToolTip(i18n.t('menu:tray.tooltip'));"]
+    "uses": [
+      "src/main/index.ts: tray.setToolTip(i18n.t('menu:tray.tooltip'));"
+    ]
   },
   "menu:tray.show": {
     "screen": "menu",
@@ -3922,15 +4360,21 @@
   },
   "menu:saveCsv.title": {
     "screen": "menu",
-    "uses": ["src/main/index.ts: title: i18n.t('menu:saveCsv.title'),"]
+    "uses": [
+      "src/main/index.ts: title: i18n.t('menu:saveCsv.title'),"
+    ]
   },
   "menu:saveCsv.fileType": {
     "screen": "menu",
-    "uses": ["src/main/index.ts: fileType: i18n.t('menu:saveCsv.fileType'),"]
+    "uses": [
+      "src/main/index.ts: fileType: i18n.t('menu:saveCsv.fileType'),"
+    ]
   },
   "menu:saveCsv.name": {
     "screen": "menu",
-    "uses": ["src/main/index.ts: name: i18n.t('menu:saveCsv.name'),"]
+    "uses": [
+      "src/main/index.ts: name: i18n.t('menu:saveCsv.name'),"
+    ]
   },
   "notifications:title": {
     "screen": "notifications",
@@ -4029,15 +4473,21 @@
   },
   "onboarding:welcome.free": {
     "screen": "onboarding",
-    "uses": ["src/renderer/src/routes/onboarding.tsx: <li>{t('welcome.free')}</li>"]
+    "uses": [
+      "src/renderer/src/routes/onboarding.tsx: <li>{t('welcome.free')}</li>"
+    ]
   },
   "onboarding:welcome.private": {
     "screen": "onboarding",
-    "uses": ["src/renderer/src/routes/onboarding.tsx: <li>{t('welcome.private')}</li>"]
+    "uses": [
+      "src/renderer/src/routes/onboarding.tsx: <li>{t('welcome.private')}</li>"
+    ]
   },
   "onboarding:welcome.truthful": {
     "screen": "onboarding",
-    "uses": ["src/renderer/src/routes/onboarding.tsx: <li>{t('welcome.truthful')}</li>"]
+    "uses": [
+      "src/renderer/src/routes/onboarding.tsx: <li>{t('welcome.truthful')}</li>"
+    ]
   },
   "onboarding:welcome.next": {
     "screen": "onboarding",
@@ -4051,7 +4501,9 @@
   },
   "onboarding:ai.lead": {
     "screen": "onboarding",
-    "uses": ["src/renderer/src/routes/onboarding.tsx: <p className=\"mt-3\">{t('ai.lead')}</p>"]
+    "uses": [
+      "src/renderer/src/routes/onboarding.tsx: <p className=\"mt-3\">{t('ai.lead')}</p>"
+    ]
   },
   "onboarding:resumes.title": {
     "screen": "onboarding",
@@ -4101,7 +4553,9 @@
   },
   "onboarding:ready.model": {
     "screen": "onboarding",
-    "uses": ["src/renderer/src/routes/onboarding.tsx: <Done>{t('ready.model')}</Done>"]
+    "uses": [
+      "src/renderer/src/routes/onboarding.tsx: <Done>{t('ready.model')}</Done>"
+    ]
   },
   "onboarding:ready.noModel": {
     "screen": "onboarding",
@@ -4145,15 +4599,21 @@
   },
   "personal:notEncrypted": {
     "screen": "personal",
-    "uses": ["src/renderer/src/routes/details.tsx: <ProblemText>{t('notEncrypted')}</ProblemText>"]
+    "uses": [
+      "src/renderer/src/routes/details.tsx: <ProblemText>{t('notEncrypted')}</ProblemText>"
+    ]
   },
   "personal:import.title": {
     "screen": "personal",
-    "uses": ["src/renderer/src/routes/details.tsx: {t('import.title')}"]
+    "uses": [
+      "src/renderer/src/routes/details.tsx: {t('import.title')}"
+    ]
   },
   "personal:import.lead": {
     "screen": "personal",
-    "uses": ["src/renderer/src/routes/details.tsx: <p className=\"mt-3\">{t('import.lead')}</p>"]
+    "uses": [
+      "src/renderer/src/routes/details.tsx: <p className=\"mt-3\">{t('import.lead')}</p>"
+    ]
   },
   "personal:import.noResume": {
     "screen": "personal",
@@ -4163,7 +4623,9 @@
   },
   "personal:import.resume": {
     "screen": "personal",
-    "uses": ["src/renderer/src/components/personal/from-resume.tsx: {t('import.resume')}"]
+    "uses": [
+      "src/renderer/src/components/personal/from-resume.tsx: {t('import.resume')}"
+    ]
   },
   "personal:import.found": {
     "screen": "personal",
@@ -4179,7 +4641,9 @@
   },
   "personal:import.add": {
     "screen": "personal",
-    "uses": ["src/renderer/src/components/personal/from-resume.tsx: {t('import.add')}"]
+    "uses": [
+      "src/renderer/src/components/personal/from-resume.tsx: {t('import.add')}"
+    ]
   },
   "personal:import.added": {
     "screen": "personal",
@@ -4249,7 +4713,9 @@
   },
   "personal:bank.title": {
     "screen": "personal",
-    "uses": ["src/renderer/src/components/personal/answers.tsx: {t('bank.title')}"]
+    "uses": [
+      "src/renderer/src/components/personal/answers.tsx: {t('bank.title')}"
+    ]
   },
   "personal:bank.lead": {
     "screen": "personal",
@@ -4259,7 +4725,9 @@
   },
   "personal:bank.saved": {
     "screen": "personal",
-    "uses": ["src/renderer/src/components/personal/answers.tsx: {t('bank.saved')}"]
+    "uses": [
+      "src/renderer/src/components/personal/answers.tsx: {t('bank.saved')}"
+    ]
   },
   "personal:bank.none": {
     "screen": "personal",
@@ -4269,7 +4737,9 @@
   },
   "personal:bank.search": {
     "screen": "personal",
-    "uses": ["src/renderer/src/components/personal/answers.tsx: {t('bank.search')}"]
+    "uses": [
+      "src/renderer/src/components/personal/answers.tsx: {t('bank.search')}"
+    ]
   },
   "personal:bank.showing": {
     "screen": "personal",
@@ -4309,19 +4779,27 @@
   },
   "personal:bank.deleteMessage": {
     "screen": "personal",
-    "uses": ["src/renderer/src/components/personal/answers.tsx: message={t('bank.deleteMessage')}"]
+    "uses": [
+      "src/renderer/src/components/personal/answers.tsx: message={t('bank.deleteMessage')}"
+    ]
   },
   "personal:bank.add": {
     "screen": "personal",
-    "uses": ["src/renderer/src/components/personal/answers.tsx: {t('bank.add')}"]
+    "uses": [
+      "src/renderer/src/components/personal/answers.tsx: {t('bank.add')}"
+    ]
   },
   "personal:bank.save": {
     "screen": "personal",
-    "uses": ["src/renderer/src/components/personal/answers.tsx: {t('bank.save')}"]
+    "uses": [
+      "src/renderer/src/components/personal/answers.tsx: {t('bank.save')}"
+    ]
   },
   "personal:bank.added": {
     "screen": "personal",
-    "uses": ["src/renderer/src/components/personal/answers.tsx: announce(t('bank.added'));"]
+    "uses": [
+      "src/renderer/src/components/personal/answers.tsx: announce(t('bank.added'));"
+    ]
   },
   "personal:pages": {
     "screen": "personal",
@@ -4596,43 +5074,63 @@
   },
   "personal:add.email": {
     "screen": "personal",
-    "uses": ["src/renderer/src/components/personal/category.tsx: {t(`add.${kind}`)}"]
+    "uses": [
+      "src/renderer/src/components/personal/category.tsx: {t(`add.${kind}`)}"
+    ]
   },
   "personal:add.phone": {
     "screen": "personal",
-    "uses": ["src/renderer/src/components/personal/category.tsx: {t(`add.${kind}`)}"]
+    "uses": [
+      "src/renderer/src/components/personal/category.tsx: {t(`add.${kind}`)}"
+    ]
   },
   "personal:add.link": {
     "screen": "personal",
-    "uses": ["src/renderer/src/components/personal/category.tsx: {t(`add.${kind}`)}"]
+    "uses": [
+      "src/renderer/src/components/personal/category.tsx: {t(`add.${kind}`)}"
+    ]
   },
   "personal:add.job": {
     "screen": "personal",
-    "uses": ["src/renderer/src/components/personal/category.tsx: {t(`add.${kind}`)}"]
+    "uses": [
+      "src/renderer/src/components/personal/category.tsx: {t(`add.${kind}`)}"
+    ]
   },
   "personal:add.school": {
     "screen": "personal",
-    "uses": ["src/renderer/src/components/personal/category.tsx: {t(`add.${kind}`)}"]
+    "uses": [
+      "src/renderer/src/components/personal/category.tsx: {t(`add.${kind}`)}"
+    ]
   },
   "personal:add.certification": {
     "screen": "personal",
-    "uses": ["src/renderer/src/components/personal/category.tsx: {t(`add.${kind}`)}"]
+    "uses": [
+      "src/renderer/src/components/personal/category.tsx: {t(`add.${kind}`)}"
+    ]
   },
   "personal:add.skill": {
     "screen": "personal",
-    "uses": ["src/renderer/src/components/personal/category.tsx: {t(`add.${kind}`)}"]
+    "uses": [
+      "src/renderer/src/components/personal/category.tsx: {t(`add.${kind}`)}"
+    ]
   },
   "personal:add.authorization": {
     "screen": "personal",
-    "uses": ["src/renderer/src/components/personal/category.tsx: {t(`add.${kind}`)}"]
+    "uses": [
+      "src/renderer/src/components/personal/category.tsx: {t(`add.${kind}`)}"
+    ]
   },
   "personal:add.answer": {
     "screen": "personal",
-    "uses": ["src/renderer/src/components/personal/category.tsx: {t(`add.${kind}`)}"]
+    "uses": [
+      "src/renderer/src/components/personal/category.tsx: {t(`add.${kind}`)}"
+    ]
   },
   "personal:add.custom": {
     "screen": "personal",
-    "uses": ["src/renderer/src/components/personal/category.tsx: {t(`add.${kind}`)}"]
+    "uses": [
+      "src/renderer/src/components/personal/category.tsx: {t(`add.${kind}`)}"
+    ]
   },
   "personal:item.email": {
     "screen": "personal",
@@ -4727,15 +5225,21 @@
   },
   "personal:neverUsed": {
     "screen": "personal",
-    "uses": ["src/renderer/src/components/personal/category.tsx: ? t('neverUsed')"]
+    "uses": [
+      "src/renderer/src/components/personal/category.tsx: ? t('neverUsed')"
+    ]
   },
   "personal:move.up": {
     "screen": "personal",
-    "uses": ["src/renderer/src/components/personal/category.tsx: {t('move.up')}"]
+    "uses": [
+      "src/renderer/src/components/personal/category.tsx: {t('move.up')}"
+    ]
   },
   "personal:move.down": {
     "screen": "personal",
-    "uses": ["src/renderer/src/components/personal/category.tsx: {t('move.down')}"]
+    "uses": [
+      "src/renderer/src/components/personal/category.tsx: {t('move.down')}"
+    ]
   },
   "personal:delete.button": {
     "screen": "personal",
@@ -5824,7 +6328,9 @@
   },
   "personal:draft.button": {
     "screen": "personal",
-    "uses": ["src/renderer/src/components/personal/draft.tsx: {t('draft.button')}"]
+    "uses": [
+      "src/renderer/src/components/personal/draft.tsx: {t('draft.button')}"
+    ]
   },
   "personal:draft.writing": {
     "screen": "personal",
@@ -5834,7 +6340,9 @@
   },
   "personal:draft.stop": {
     "screen": "personal",
-    "uses": ["src/renderer/src/components/personal/draft.tsx: {t('draft.stop')}"]
+    "uses": [
+      "src/renderer/src/components/personal/draft.tsx: {t('draft.stop')}"
+    ]
   },
   "personal:draft.busy": {
     "screen": "personal",
@@ -5856,15 +6364,21 @@
   },
   "personal:draft.again": {
     "screen": "personal",
-    "uses": ["src/renderer/src/components/personal/draft.tsx: {t('draft.again')}"]
+    "uses": [
+      "src/renderer/src/components/personal/draft.tsx: {t('draft.again')}"
+    ]
   },
   "personal:draft.title": {
     "screen": "personal",
-    "uses": ["src/renderer/src/components/personal/draft.tsx: {t('draft.title')}"]
+    "uses": [
+      "src/renderer/src/components/personal/draft.tsx: {t('draft.title')}"
+    ]
   },
   "personal:draft.problems": {
     "screen": "personal",
-    "uses": ["src/renderer/src/components/personal/draft.tsx: {t('draft.problems', {"]
+    "uses": [
+      "src/renderer/src/components/personal/draft.tsx: {t('draft.problems', {"
+    ]
   },
   "personal:draft.check": {
     "screen": "personal",
@@ -5874,7 +6388,9 @@
   },
   "personal:draft.use": {
     "screen": "personal",
-    "uses": ["src/renderer/src/components/personal/draft.tsx: {t('draft.use')}"]
+    "uses": [
+      "src/renderer/src/components/personal/draft.tsx: {t('draft.use')}"
+    ]
   },
   "personal:draft.discard": {
     "screen": "personal",
@@ -5885,15 +6401,21 @@
   },
   "personal:draft.ready": {
     "screen": "personal",
-    "uses": ["src/renderer/src/components/personal/draft.tsx: announce(t('draft.ready'));"]
+    "uses": [
+      "src/renderer/src/components/personal/draft.tsx: announce(t('draft.ready'));"
+    ]
   },
   "personal:draft.used": {
     "screen": "personal",
-    "uses": ["src/renderer/src/components/personal/draft.tsx: announce(t('draft.used'));"]
+    "uses": [
+      "src/renderer/src/components/personal/draft.tsx: announce(t('draft.used'));"
+    ]
   },
   "personal:draft.discarded": {
     "screen": "personal",
-    "uses": ["src/renderer/src/components/personal/draft.tsx: announce(t('draft.discarded'));"]
+    "uses": [
+      "src/renderer/src/components/personal/draft.tsx: announce(t('draft.discarded'));"
+    ]
   },
   "resumes:title": {
     "screen": "resumes",
@@ -5913,7 +6435,9 @@
   },
   "resumes:add.title": {
     "screen": "resumes",
-    "uses": ["src/renderer/src/components/personal/category.tsx: {t(`add.${kind}`)}"]
+    "uses": [
+      "src/renderer/src/components/personal/category.tsx: {t(`add.${kind}`)}"
+    ]
   },
   "resumes:add.formats": {
     "screen": "resumes",
@@ -5923,7 +6447,9 @@
   },
   "resumes:add.choose": {
     "screen": "resumes",
-    "uses": ["src/renderer/src/components/add-files.tsx: {t('add.choose')}"]
+    "uses": [
+      "src/renderer/src/components/add-files.tsx: {t('add.choose')}"
+    ]
   },
   "resumes:add.drop": {
     "screen": "resumes",
@@ -5947,19 +6473,27 @@
   },
   "resumes:add.local": {
     "screen": "resumes",
-    "uses": ["src/renderer/src/components/personal/category.tsx: {t(`add.${kind}`)}"]
+    "uses": [
+      "src/renderer/src/components/personal/category.tsx: {t(`add.${kind}`)}"
+    ]
   },
   "resumes:add.remote": {
     "screen": "resumes",
-    "uses": ["src/renderer/src/components/personal/category.tsx: {t(`add.${kind}`)}"]
+    "uses": [
+      "src/renderer/src/components/personal/category.tsx: {t(`add.${kind}`)}"
+    ]
   },
   "resumes:add.noModel": {
     "screen": "resumes",
-    "uses": ["src/renderer/src/components/personal/category.tsx: {t(`add.${kind}`)}"]
+    "uses": [
+      "src/renderer/src/components/personal/category.tsx: {t(`add.${kind}`)}"
+    ]
   },
   "resumes:add.setUp": {
     "screen": "resumes",
-    "uses": ["src/renderer/src/components/personal/category.tsx: {t(`add.${kind}`)}"]
+    "uses": [
+      "src/renderer/src/components/personal/category.tsx: {t(`add.${kind}`)}"
+    ]
   },
   "resumes:problem.unsupported": {
     "screen": "resumes",
@@ -6041,7 +6575,9 @@
   },
   "resumes:list.default": {
     "screen": "resumes",
-    "uses": ["src/renderer/src/components/resumes/library.tsx: {t('list.default')}"],
+    "uses": [
+      "src/renderer/src/components/resumes/library.tsx: {t('list.default')}"
+    ],
     "note": "Label on the resume used by default."
   },
   "resumes:list.from": {
@@ -6093,7 +6629,9 @@
   },
   "resumes:list.rename": {
     "screen": "resumes",
-    "uses": ["src/renderer/src/components/resumes/library.tsx: {t('list.rename')}"]
+    "uses": [
+      "src/renderer/src/components/resumes/library.tsx: {t('list.rename')}"
+    ]
   },
   "resumes:list.makeDefault": {
     "screen": "resumes",
@@ -6188,23 +6726,33 @@
   },
   "resumes:rename.title": {
     "screen": "resumes",
-    "uses": ["src/renderer/src/components/resumes/library.tsx: title={t('rename.title')}"]
+    "uses": [
+      "src/renderer/src/components/resumes/library.tsx: title={t('rename.title')}"
+    ]
   },
   "resumes:rename.message": {
     "screen": "resumes",
-    "uses": ["src/renderer/src/components/resumes/library.tsx: message={t('rename.message')}"]
+    "uses": [
+      "src/renderer/src/components/resumes/library.tsx: message={t('rename.message')}"
+    ]
   },
   "resumes:rename.label": {
     "screen": "resumes",
-    "uses": ["src/renderer/src/components/resumes/library.tsx: {t('rename.label')}"]
+    "uses": [
+      "src/renderer/src/components/resumes/library.tsx: {t('rename.label')}"
+    ]
   },
   "resumes:rename.save": {
     "screen": "resumes",
-    "uses": ["src/renderer/src/components/resumes/library.tsx: confirmLabel={t('rename.save')}"]
+    "uses": [
+      "src/renderer/src/components/resumes/library.tsx: confirmLabel={t('rename.save')}"
+    ]
   },
   "resumes:rename.cancel": {
     "screen": "resumes",
-    "uses": ["src/renderer/src/components/resumes/library.tsx: cancelLabel={t('rename.cancel')}"]
+    "uses": [
+      "src/renderer/src/components/resumes/library.tsx: cancelLabel={t('rename.cancel')}"
+    ]
   },
   "resumes:delete.title": {
     "screen": "resumes",
@@ -6224,7 +6772,9 @@
   },
   "resumes:delete.newDefault": {
     "screen": "resumes",
-    "uses": ["src/renderer/src/components/resumes/library.tsx: label={t('delete.newDefault')}"]
+    "uses": [
+      "src/renderer/src/components/resumes/library.tsx: label={t('delete.newDefault')}"
+    ]
   },
   "resumes:delete.confirm": {
     "screen": "resumes",
@@ -6305,7 +6855,9 @@
   },
   "resumes:editor.undo": {
     "screen": "resumes",
-    "uses": ["src/renderer/src/components/editing.tsx: {t('editor.undo')}"]
+    "uses": [
+      "src/renderer/src/components/editing.tsx: {t('editor.undo')}"
+    ]
   },
   "resumes:editor.removed": {
     "screen": "resumes",
@@ -6316,7 +6868,9 @@
   },
   "resumes:checks.title": {
     "screen": "resumes",
-    "uses": ["src/renderer/src/components/resumes/editor.tsx: {t('checks.title')}"]
+    "uses": [
+      "src/renderer/src/components/resumes/editor.tsx: {t('checks.title')}"
+    ]
   },
   "resumes:checks.unsupported": {
     "screen": "resumes",
@@ -6332,11 +6886,15 @@
   },
   "resumes:checks.done": {
     "screen": "resumes",
-    "uses": ["src/renderer/src/components/resumes/editor.tsx: {t('checks.done')}"]
+    "uses": [
+      "src/renderer/src/components/resumes/editor.tsx: {t('checks.done')}"
+    ]
   },
   "resumes:section.basics": {
     "screen": "resumes",
-    "uses": ["src/renderer/src/components/resumes/editor.tsx: {t('section.basics')}"]
+    "uses": [
+      "src/renderer/src/components/resumes/editor.tsx: {t('section.basics')}"
+    ]
   },
   "resumes:section.work": {
     "screen": "resumes",
@@ -6443,35 +7001,51 @@
   },
   "resumes:addEntry.work": {
     "screen": "resumes",
-    "uses": ["src/renderer/src/components/resumes/editor.tsx: addLabel={t(`addEntry.${section}`)}"]
+    "uses": [
+      "src/renderer/src/components/resumes/editor.tsx: addLabel={t(`addEntry.${section}`)}"
+    ]
   },
   "resumes:addEntry.education": {
     "screen": "resumes",
-    "uses": ["src/renderer/src/components/resumes/editor.tsx: addLabel={t(`addEntry.${section}`)}"]
+    "uses": [
+      "src/renderer/src/components/resumes/editor.tsx: addLabel={t(`addEntry.${section}`)}"
+    ]
   },
   "resumes:addEntry.skills": {
     "screen": "resumes",
-    "uses": ["src/renderer/src/components/resumes/editor.tsx: addLabel={t(`addEntry.${section}`)}"]
+    "uses": [
+      "src/renderer/src/components/resumes/editor.tsx: addLabel={t(`addEntry.${section}`)}"
+    ]
   },
   "resumes:addEntry.projects": {
     "screen": "resumes",
-    "uses": ["src/renderer/src/components/resumes/editor.tsx: addLabel={t(`addEntry.${section}`)}"]
+    "uses": [
+      "src/renderer/src/components/resumes/editor.tsx: addLabel={t(`addEntry.${section}`)}"
+    ]
   },
   "resumes:addEntry.certifications": {
     "screen": "resumes",
-    "uses": ["src/renderer/src/components/resumes/editor.tsx: addLabel={t(`addEntry.${section}`)}"]
+    "uses": [
+      "src/renderer/src/components/resumes/editor.tsx: addLabel={t(`addEntry.${section}`)}"
+    ]
   },
   "resumes:addEntry.awards": {
     "screen": "resumes",
-    "uses": ["src/renderer/src/components/resumes/editor.tsx: addLabel={t(`addEntry.${section}`)}"]
+    "uses": [
+      "src/renderer/src/components/resumes/editor.tsx: addLabel={t(`addEntry.${section}`)}"
+    ]
   },
   "resumes:addEntry.languages": {
     "screen": "resumes",
-    "uses": ["src/renderer/src/components/resumes/editor.tsx: addLabel={t(`addEntry.${section}`)}"]
+    "uses": [
+      "src/renderer/src/components/resumes/editor.tsx: addLabel={t(`addEntry.${section}`)}"
+    ]
   },
   "resumes:addEntry.other": {
     "screen": "resumes",
-    "uses": ["src/renderer/src/components/resumes/editor.tsx: addLabel={t(`addEntry.${section}`)}"]
+    "uses": [
+      "src/renderer/src/components/resumes/editor.tsx: addLabel={t(`addEntry.${section}`)}"
+    ]
   },
   "resumes:field.fullName": {
     "screen": "resumes",
@@ -6515,11 +7089,15 @@
   },
   "resumes:field.links": {
     "screen": "resumes",
-    "uses": ["src/renderer/src/components/resumes/editor.tsx: label={t('field.links')}"]
+    "uses": [
+      "src/renderer/src/components/resumes/editor.tsx: label={t('field.links')}"
+    ]
   },
   "resumes:field.summary": {
     "screen": "resumes",
-    "uses": ["src/renderer/src/components/resumes/editor.tsx: label={t('field.summary')}"]
+    "uses": [
+      "src/renderer/src/components/resumes/editor.tsx: label={t('field.summary')}"
+    ]
   },
   "resumes:field.company": {
     "screen": "resumes",
@@ -6589,7 +7167,9 @@
   },
   "resumes:field.keywords": {
     "screen": "resumes",
-    "uses": ["src/renderer/src/components/jobs/editor.tsx: label={t('field.keywords')}"]
+    "uses": [
+      "src/renderer/src/components/jobs/editor.tsx: label={t('field.keywords')}"
+    ]
   },
   "resumes:field.name": {
     "screen": "resumes",
@@ -7055,7 +7635,9 @@
   },
   "settings:local.title": {
     "screen": "settings",
-    "uses": ["src/renderer/src/components/settings/local-settings.tsx: {t('local.title')}"]
+    "uses": [
+      "src/renderer/src/components/settings/local-settings.tsx: {t('local.title')}"
+    ]
   },
   "settings:local.description": {
     "screen": "settings",
@@ -7065,7 +7647,9 @@
   },
   "settings:local.use": {
     "screen": "settings",
-    "uses": ["src/renderer/src/components/settings/local-settings.tsx: label={t('local.use')}"]
+    "uses": [
+      "src/renderer/src/components/settings/local-settings.tsx: label={t('local.use')}"
+    ]
   },
   "settings:local.found": {
     "screen": "settings",
@@ -7081,7 +7665,9 @@
   },
   "settings:local.server": {
     "screen": "settings",
-    "uses": ["src/renderer/src/components/settings/local-settings.tsx: legend={t('local.server')}"],
+    "uses": [
+      "src/renderer/src/components/settings/local-settings.tsx: legend={t('local.server')}"
+    ],
     "note": "Legend: which local AI program (Ollama, LM Studio or another)."
   },
   "settings:local.kind.ollama": {
@@ -7116,19 +7702,27 @@
   },
   "settings:local.address": {
     "screen": "settings",
-    "uses": ["src/renderer/src/components/settings/local-settings.tsx: {t('local.address')}"]
+    "uses": [
+      "src/renderer/src/components/settings/local-settings.tsx: {t('local.address')}"
+    ]
   },
   "settings:local.key": {
     "screen": "settings",
-    "uses": ["src/renderer/src/components/settings/local-settings.tsx: {t('local.key')}"]
+    "uses": [
+      "src/renderer/src/components/settings/local-settings.tsx: {t('local.key')}"
+    ]
   },
   "settings:local.keepKey": {
     "screen": "settings",
-    "uses": ["src/renderer/src/components/settings/local-settings.tsx: {t('local.keepKey')}"]
+    "uses": [
+      "src/renderer/src/components/settings/local-settings.tsx: {t('local.keepKey')}"
+    ]
   },
   "settings:local.save": {
     "screen": "settings",
-    "uses": ["src/renderer/src/components/settings/local-settings.tsx: {t('local.save')}"],
+    "uses": [
+      "src/renderer/src/components/settings/local-settings.tsx: {t('local.save')}"
+    ],
     "note": "A verb on a button: connect to the local AI program."
   },
   "settings:local.addressProblem.invalid": {
@@ -7187,7 +7781,9 @@
   },
   "settings:local.checkAgain": {
     "screen": "settings",
-    "uses": ["src/renderer/src/components/settings/local-settings.tsx: {t('local.checkAgain')}"]
+    "uses": [
+      "src/renderer/src/components/settings/local-settings.tsx: {t('local.checkAgain')}"
+    ]
   },
   "settings:local.models": {
     "screen": "settings",
@@ -7283,7 +7879,9 @@
   },
   "settings:local.stopDownload": {
     "screen": "settings",
-    "uses": ["src/renderer/src/components/settings/local-settings.tsx: {t('local.stopDownload')}"]
+    "uses": [
+      "src/renderer/src/components/settings/local-settings.tsx: {t('local.stopDownload')}"
+    ]
   },
   "settings:local.downloadDone": {
     "screen": "settings",
@@ -7300,7 +7898,9 @@
   },
   "settings:local.context": {
     "screen": "settings",
-    "uses": ["src/renderer/src/components/settings/local-settings.tsx: {t('local.context')}"]
+    "uses": [
+      "src/renderer/src/components/settings/local-settings.tsx: {t('local.context')}"
+    ]
   },
   "settings:local.contextHint": {
     "screen": "settings",
@@ -7322,7 +7922,9 @@
   },
   "settings:local.lookAgain": {
     "screen": "settings",
-    "uses": ["src/renderer/src/components/settings/local-settings.tsx: {t('local.lookAgain')}"]
+    "uses": [
+      "src/renderer/src/components/settings/local-settings.tsx: {t('local.lookAgain')}"
+    ]
   },
   "settings:local.getOllama": {
     "screen": "settings",
@@ -7392,19 +7994,27 @@
   },
   "settings:models.local": {
     "screen": "settings",
-    "uses": ["src/renderer/src/lib/model-texts.ts: return t(`models.${places[model.runs]}`);"]
+    "uses": [
+      "src/renderer/src/lib/model-texts.ts: return t(`models.${places[model.runs]}`);"
+    ]
   },
   "settings:models.ownServer": {
     "screen": "settings",
-    "uses": ["src/renderer/src/lib/model-texts.ts: return t(`models.${places[model.runs]}`);"]
+    "uses": [
+      "src/renderer/src/lib/model-texts.ts: return t(`models.${places[model.runs]}`);"
+    ]
   },
   "settings:models.passedOn": {
     "screen": "settings",
-    "uses": ["src/renderer/src/lib/model-texts.ts: return t(`models.${places[model.runs]}`);"]
+    "uses": [
+      "src/renderer/src/lib/model-texts.ts: return t(`models.${places[model.runs]}`);"
+    ]
   },
   "settings:models.free": {
     "screen": "settings",
-    "uses": ["src/renderer/src/lib/model-texts.ts: if (isFree(model)) return t('models.free');"]
+    "uses": [
+      "src/renderer/src/lib/model-texts.ts: if (isFree(model)) return t('models.free');"
+    ]
   },
   "settings:models.cost": {
     "screen": "settings",
@@ -7426,7 +8036,9 @@
   },
   "settings:models.change": {
     "screen": "settings",
-    "uses": ["src/renderer/src/components/settings/model-picker.tsx: {t('models.change')}"],
+    "uses": [
+      "src/renderer/src/components/settings/model-picker.tsx: {t('models.change')}"
+    ],
     "note": "A verb on a button: change the model."
   },
   "settings:models.changeLabel": {
@@ -7437,15 +8049,21 @@
   },
   "settings:models.cheaper": {
     "screen": "settings",
-    "uses": ["src/renderer/src/components/settings/model-settings.tsx: {t('models.cheaper', {"]
+    "uses": [
+      "src/renderer/src/components/settings/model-settings.tsx: {t('models.cheaper', {"
+    ]
   },
   "settings:models.cheaperUse": {
     "screen": "settings",
-    "uses": ["src/renderer/src/components/settings/model-settings.tsx: {t('models.cheaperUse')}"]
+    "uses": [
+      "src/renderer/src/components/settings/model-settings.tsx: {t('models.cheaperUse')}"
+    ]
   },
   "settings:models.reset": {
     "screen": "settings",
-    "uses": ["src/renderer/src/components/settings/model-settings.tsx: {t('models.reset')}"]
+    "uses": [
+      "src/renderer/src/components/settings/model-settings.tsx: {t('models.reset')}"
+    ]
   },
   "settings:models.resetDone": {
     "screen": "settings",
@@ -7461,7 +8079,9 @@
   },
   "settings:models.limits": {
     "screen": "settings",
-    "uses": ["src/renderer/src/components/settings/model-settings.tsx: {t('models.limits', {"]
+    "uses": [
+      "src/renderer/src/components/settings/model-settings.tsx: {t('models.limits', {"
+    ]
   },
   "settings:models.old": {
     "screen": "settings",
@@ -7537,23 +8157,33 @@
   },
   "settings:details.open": {
     "screen": "settings",
-    "uses": ["src/renderer/src/routes/settings.tsx: {t('details.open')}"]
+    "uses": [
+      "src/renderer/src/routes/settings.tsx: {t('details.open')}"
+    ]
   },
   "settings:picker.title": {
     "screen": "settings",
-    "uses": ["src/renderer/src/components/settings/model-picker.tsx: {t('picker.title')}"]
+    "uses": [
+      "src/renderer/src/components/settings/model-picker.tsx: {t('picker.title')}"
+    ]
   },
   "settings:picker.search": {
     "screen": "settings",
-    "uses": ["src/renderer/src/components/settings/model-picker.tsx: {t('picker.search')}"]
+    "uses": [
+      "src/renderer/src/components/settings/model-picker.tsx: {t('picker.search')}"
+    ]
   },
   "settings:picker.use": {
     "screen": "settings",
-    "uses": ["src/renderer/src/components/settings/model-picker.tsx: {t('picker.use')}"]
+    "uses": [
+      "src/renderer/src/components/settings/model-picker.tsx: {t('picker.use')}"
+    ]
   },
   "settings:picker.cancel": {
     "screen": "settings",
-    "uses": ["src/renderer/src/components/settings/model-picker.tsx: {t('picker.cancel')}"]
+    "uses": [
+      "src/renderer/src/components/settings/model-picker.tsx: {t('picker.cancel')}"
+    ]
   },
   "settings:picker.results": {
     "screen": "settings",
@@ -7689,7 +8319,9 @@
   },
   "settings:agent.label": {
     "screen": "settings",
-    "uses": ["src/renderer/src/components/settings/agent-settings.tsx: legend={t('agent.label')}"]
+    "uses": [
+      "src/renderer/src/components/settings/agent-settings.tsx: legend={t('agent.label')}"
+    ]
   },
   "settings:agent.ask": {
     "screen": "settings",
@@ -7723,11 +8355,15 @@
   },
   "settings:agent.maxCost": {
     "screen": "settings",
-    "uses": ["src/renderer/src/components/settings/agent-settings.tsx: label={t('agent.maxCost')}"]
+    "uses": [
+      "src/renderer/src/components/settings/agent-settings.tsx: label={t('agent.maxCost')}"
+    ]
   },
   "settings:agent.maxSteps": {
     "screen": "settings",
-    "uses": ["src/renderer/src/components/settings/agent-settings.tsx: label={t('agent.maxSteps')}"]
+    "uses": [
+      "src/renderer/src/components/settings/agent-settings.tsx: label={t('agent.maxSteps')}"
+    ]
   },
   "settings:agent.maxMinutes": {
     "screen": "settings",
@@ -7998,15 +8634,21 @@
   },
   "settings:queue.max": {
     "screen": "settings",
-    "uses": ["src/renderer/src/components/settings/queue-settings.tsx: label={t('queue.max')}"]
+    "uses": [
+      "src/renderer/src/components/settings/queue-settings.tsx: label={t('queue.max')}"
+    ]
   },
   "settings:queue.onStart": {
     "screen": "settings",
-    "uses": ["src/renderer/src/components/settings/queue-settings.tsx: legend={t('queue.onStart')}"]
+    "uses": [
+      "src/renderer/src/components/settings/queue-settings.tsx: legend={t('queue.onStart')}"
+    ]
   },
   "settings:queue.resume": {
     "screen": "settings",
-    "uses": ["src/renderer/src/components/jobs/queue.tsx: {t('queue.resume')}"]
+    "uses": [
+      "src/renderer/src/components/jobs/queue.tsx: {t('queue.resume')}"
+    ]
   },
   "settings:queue.ask": {
     "screen": "settings",
@@ -8016,7 +8658,9 @@
   },
   "settings:queue.tray": {
     "screen": "settings",
-    "uses": ["src/renderer/src/components/settings/queue-settings.tsx: label={t('queue.tray')}"]
+    "uses": [
+      "src/renderer/src/components/settings/queue-settings.tsx: label={t('queue.tray')}"
+    ]
   },
   "settings:queue.trayHint": {
     "screen": "settings",

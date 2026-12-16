@@ -3,6 +3,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
+const opened: string[] = [];
 const chosen: { path: string | undefined; asked: unknown[] } = { path: undefined, asked: [] };
 vi.mock('electron', () => ({
   app: { getPath: () => '/Documents' },
@@ -15,7 +16,12 @@ vi.mock('electron', () => ({
   },
   Notification: { isSupported: () => false },
   powerSaveBlocker: {},
-  shell: {},
+  shell: {
+    openExternal: (url: string) => {
+      opened.push(url);
+      return Promise.resolve();
+    },
+  },
 }));
 
 const { SystemService } = await import('../../src/main/services/system-service');
@@ -48,5 +54,18 @@ describe('saving text', () => {
   it('writes nothing when the user cancels', async () => {
     chosen.path = undefined;
     expect(await new SystemService().saveText('a', words)).toBe('canceled');
+  });
+});
+
+describe('reporting a translation problem', () => {
+  it('opens a mail to Quanhex with the subject and body, encoded', async () => {
+    opened.length = 0;
+    await new SystemService().reportTranslation({
+      subject: 'Alex: problème de traduction',
+      body: 'Langue : français (fr)\nÉcran :&x=1',
+    });
+    expect(opened).toEqual([
+      'mailto:carlos@quanhex.com?subject=Alex%3A%20probl%C3%A8me%20de%20traduction&body=Langue%20%3A%20fran%C3%A7ais%20(fr)%0A%C3%89cran%20%3A%26x%3D1',
+    ]);
   });
 });

@@ -9,7 +9,9 @@ import type { CountryCode } from './schema';
  * Sources: the CIA World Factbook "Languages" entries and the ISO 3166 / UN lists of
  * official languages by country, for `en` and `fr` (the Francophonie and the Commonwealth
  * member lists agree with them); the Arab League member list for `ar`.
- * Puerto Rico (PR) is counted for `es` as Spanish is co-official there.
+ * Puerto Rico is not counted for `es`: it follows US rules and the US pack.
+ * hi, mr, te, bn and ur count India because the Eighth Schedule recognises them
+ * constitutionally: an intended exception to the national-official rule.
  */
 export const LANGUAGE_COUNTRIES: Record<LanguageCode, CountryCode[]> = {
   en: [
@@ -92,7 +94,6 @@ export const LANGUAGE_COUNTRIES: Record<LanguageCode, CountryCode[]> = {
     'PA',
     'PY',
     'PE',
-    'PR',
     'ES',
     'UY',
     'VE',
@@ -120,6 +121,7 @@ export const LANGUAGE_COUNTRIES: Record<LanguageCode, CountryCode[]> = {
     'TN',
     'AE',
     'YE',
+    'TD',
   ],
   fr: [
     'FR',
@@ -154,7 +156,7 @@ export const LANGUAGE_COUNTRIES: Record<LanguageCode, CountryCode[]> = {
   ],
   bn: ['BD', 'IN'],
   'pt-BR': ['BR'],
-  'pt-PT': ['PT', 'AO', 'MZ', 'CV', 'GW', 'ST', 'TL'],
+  'pt-PT': ['PT', 'AO', 'MZ', 'CV', 'GW', 'ST', 'TL', 'GQ'],
   id: ['ID'],
   ur: ['IN', 'PK'],
   ru: ['RU', 'BY', 'KZ', 'KG'],

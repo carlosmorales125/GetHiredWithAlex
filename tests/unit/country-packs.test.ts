@@ -21,6 +21,9 @@ describe('country packs', () => {
     }
     expect(packFor('ZZ')).toBeNull();
   });
+  it('keys every pack by its code', () => {
+    for (const [key, pack] of Object.entries(COUNTRY_PACKS)) expect(key).toBe(pack.code);
+  });
   it('uses known languages', () => {
     for (const pack of Object.values(COUNTRY_PACKS)) {
       for (const l of pack.formLanguages) expect(LANGUAGE_CODES).toContain(l);
@@ -33,8 +36,11 @@ describe('country packs', () => {
     expect(LANGUAGE_COUNTRIES.bn).toEqual(['BD', 'IN']);
     expect(LANGUAGE_COUNTRIES.ur).toEqual(['IN', 'PK']);
     expect(LANGUAGE_COUNTRIES.ja).toEqual(['JP']);
-    expect(LANGUAGE_COUNTRIES.es).toHaveLength(21);
-    expect(LANGUAGE_COUNTRIES.ar).toHaveLength(22);
+    expect(LANGUAGE_COUNTRIES.es).toHaveLength(20);
+    expect(LANGUAGE_COUNTRIES.ar).toHaveLength(23);
+    expect(LANGUAGE_COUNTRIES['pt-PT']).toHaveLength(8);
+    expect(LANGUAGE_COUNTRIES['pt-PT']).toContain('GQ');
+    expect(LANGUAGE_COUNTRIES.fr).toEqual(expect.arrayContaining(['TD', 'GQ']));
     expect(LANGUAGE_COUNTRIES.arz).toEqual(['EG']);
     expect(LANGUAGE_COUNTRIES['zh-Hans']).toEqual(['CN', 'SG']);
     for (const code of LANGUAGE_CODES) {

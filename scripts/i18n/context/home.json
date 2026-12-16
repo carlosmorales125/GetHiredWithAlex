@@ -1,0 +1,96 @@
+{
+ "title": {
+  "uses": [
+   "src/renderer/src/lib/job-name.ts: export function jobName({ title, url }: Pick<JobSummary, 'title' | 'url'>): string | null {",
+   "src/renderer/src/routes/about.tsx: <Screen name={t('common:nav.about')} heading={t('title')} takeFocus={takeFocus}>"
+  ]
+ },
+ "titleProblem": {
+  "uses": [
+   "src/renderer/src/routes/home.tsx: heading={problem ? t('titleProblem') : t('title')}"
+  ]
+ },
+ "lead": {
+  "uses": [
+   "src/renderer/src/routes/details.tsx: <p className=\"mt-4\">{t('lead')}</p>",
+   "src/renderer/src/routes/history.tsx: <p className=\"mt-4 text-lg\">{t('lead')}</p>"
+  ]
+ },
+ "status.label": {
+  "uses": [
+   "src/renderer/src/routes/home.tsx: <section aria-label={t('status.label')} className=\"mt-8\">"
+  ]
+ },
+ "status.version": {
+  "uses": [
+   "src/renderer/src/routes/home.tsx: <Row label={t('status.version')}>"
+  ]
+ },
+ "status.database": {
+  "uses": [
+   "src/renderer/src/routes/home.tsx: <Row label={t('status.database')}>"
+  ]
+ },
+ "status.databaseOk": {
+  "uses": [
+   "src/renderer/src/routes/home.tsx: ? t('status.databaseOk')"
+  ]
+ },
+ "status.databasePlain": {
+  "uses": [
+   "src/renderer/src/routes/home.tsx: : t('status.databasePlain')}"
+  ]
+ },
+ "status.databaseError": {
+  "uses": [
+   "src/renderer/src/routes/home.tsx: ? t('status.databaseError')"
+  ]
+ },
+ "status.databaseLocked": {
+  "uses": [
+   "src/renderer/src/routes/home.tsx: ? t('status.databaseLocked')"
+  ]
+ },
+ "status.worker": {
+  "uses": [
+   "src/renderer/src/routes/home.tsx: <Row label={t('status.worker')}>"
+  ]
+ },
+ "status.workerRunning": {
+  "uses": [
+   "src/renderer/src/routes/home.tsx: running: t('status.workerRunning'),"
+  ]
+ },
+ "status.workerStarting": {
+  "uses": [
+   "src/renderer/src/routes/home.tsx: starting: t('status.workerStarting'),"
+  ]
+ },
+ "status.workerRestarting": {
+  "uses": [
+   "src/renderer/src/routes/home.tsx: restarting: t('status.workerRestarting'),"
+  ]
+ },
+ "status.workerStopped": {
+  "uses": [
+   "src/renderer/src/routes/home.tsx: stopped: t('status.workerStopped'),"
+  ]
+ },
+ "ping.button": {
+  "uses": [
+   "src/renderer/src/routes/home.tsx: <Button onClick={() => ping.mutate()}>{t('ping.button')}</Button>"
+  ]
+ },
+ "ping.success": {
+  "uses": [
+   "src/renderer/src/routes/home.tsx: onSuccess: ({ roundTripMs }) => announce(t('ping.success', { ms: roundTripMs })),",
+   "src/renderer/src/routes/home.tsx: {ping.isSuccess && <p>{t('ping.success', { ms: ping.data.roundTripMs })}</p>}"
+  ]
+ },
+ "ping.failure": {
+  "uses": [
+   "src/renderer/src/routes/home.tsx: onError: () => announce(t('ping.failure')),",
+   "src/renderer/src/routes/home.tsx: {ping.isError && <p>{t('ping.failure')}</p>}"
+  ]
+ }
+}

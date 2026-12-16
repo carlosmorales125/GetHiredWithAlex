@@ -1,0 +1,1467 @@
+{
+ "title": {
+  "uses": [
+   "src/renderer/src/lib/job-name.ts: export function jobName({ title, url }: Pick<JobSummary, 'title' | 'url'>): string | null {",
+   "src/renderer/src/routes/about.tsx: <Screen name={t('common:nav.about')} heading={t('title')} takeFocus={takeFocus}>"
+  ]
+ },
+ "lead": {
+  "uses": [
+   "src/renderer/src/routes/details.tsx: <p className=\"mt-4\">{t('lead')}</p>",
+   "src/renderer/src/routes/history.tsx: <p className=\"mt-4 text-lg\">{t('lead')}</p>"
+  ]
+ },
+ "notEncrypted": {
+  "uses": [
+   "src/renderer/src/routes/details.tsx: <ProblemText>{t('notEncrypted')}</ProblemText>"
+  ]
+ },
+ "import.title": {
+  "uses": [
+   "src/renderer/src/routes/details.tsx: {t('import.title')}"
+  ]
+ },
+ "import.lead": {
+  "uses": [
+   "src/renderer/src/routes/details.tsx: <p className=\"mt-3\">{t('import.lead')}</p>"
+  ]
+ },
+ "import.noResume": {
+  "uses": [
+   "src/renderer/src/components/personal/from-resume.tsx: if (resumes.length === 0) return <p className=\"mt-3\">{t('import.noResume')}</p>;"
+  ]
+ },
+ "import.resume": {
+  "uses": [
+   "src/renderer/src/components/personal/from-resume.tsx: {t('import.resume')}"
+  ]
+ },
+ "import.found": {
+  "uses": [
+   "src/renderer/src/components/personal/from-resume.tsx: {t('import.found', { name: isolate(props.resumeName) })}"
+  ]
+ },
+ "import.nothing": {
+  "uses": [
+   "src/renderer/src/components/personal/from-resume.tsx: if (found.length === 0) return <p className=\"mt-3\">{t('import.nothing')}</p>;"
+  ]
+ },
+ "import.add": {
+  "uses": [
+   "src/renderer/src/components/personal/from-resume.tsx: {t('import.add')}"
+  ]
+ },
+ "import.added": {
+  "uses": [
+   "src/renderer/src/components/personal/from-resume.tsx: announce(t('import.added', { count }));"
+  ]
+ },
+ "import.item.person": {
+  "uses": [
+   "src/renderer/src/components/personal/from-resume.tsx: {t(`import.item.${input.kind}` as never, { value: isolate(describe(input)) })}"
+  ]
+ },
+ "import.item.email": {
+  "uses": [
+   "src/renderer/src/components/personal/from-resume.tsx: {t(`import.item.${input.kind}` as never, { value: isolate(describe(input)) })}"
+  ]
+ },
+ "import.item.phone": {
+  "uses": [
+   "src/renderer/src/components/personal/from-resume.tsx: {t(`import.item.${input.kind}` as never, { value: isolate(describe(input)) })}"
+  ]
+ },
+ "import.item.address": {
+  "uses": [
+   "src/renderer/src/components/personal/from-resume.tsx: {t(`import.item.${input.kind}` as never, { value: isolate(describe(input)) })}"
+  ]
+ },
+ "import.item.link": {
+  "uses": [
+   "src/renderer/src/components/personal/from-resume.tsx: {t(`import.item.${input.kind}` as never, { value: isolate(describe(input)) })}"
+  ]
+ },
+ "import.item.job": {
+  "uses": [
+   "src/renderer/src/components/personal/from-resume.tsx: {t(`import.item.${input.kind}` as never, { value: isolate(describe(input)) })}"
+  ]
+ },
+ "import.item.school": {
+  "uses": [
+   "src/renderer/src/components/personal/from-resume.tsx: {t(`import.item.${input.kind}` as never, { value: isolate(describe(input)) })}"
+  ]
+ },
+ "import.item.certification": {
+  "uses": [
+   "src/renderer/src/components/personal/from-resume.tsx: {t(`import.item.${input.kind}` as never, { value: isolate(describe(input)) })}"
+  ]
+ },
+ "import.item.skill": {
+  "uses": [
+   "src/renderer/src/components/personal/from-resume.tsx: {t(`import.item.${input.kind}` as never, { value: isolate(describe(input)) })}"
+  ]
+ },
+ "bank.page": {
+  "uses": [
+   "src/renderer/src/routes/details.tsx: {category === 'bank' ? t('bank.page') : t(`category.${category}.title`)}"
+  ]
+ },
+ "bank.title": {
+  "uses": [
+   "src/renderer/src/components/personal/answers.tsx: {t('bank.title')}"
+  ]
+ },
+ "bank.lead": {
+  "uses": [
+   "src/renderer/src/components/personal/answers.tsx: <p className=\"mt-2\">{t('bank.lead')}</p>"
+  ]
+ },
+ "bank.saved": {
+  "uses": [
+   "src/renderer/src/components/personal/answers.tsx: {t('bank.saved')}"
+  ]
+ },
+ "bank.none": {
+  "uses": [
+   "src/renderer/src/components/personal/answers.tsx: <p className=\"mt-4\">{t('bank.none')}</p>"
+  ]
+ },
+ "bank.search": {
+  "uses": [
+   "src/renderer/src/components/personal/answers.tsx: {t('bank.search')}"
+  ]
+ },
+ "bank.showing": {
+  "uses": [
+   "src/renderer/src/components/personal/answers.tsx: {words ? t('bank.showing', { count: shown.length, total: answers.length }) : ''}"
+  ]
+ },
+ "bank.byYou": {
+  "uses": [
+   "src/renderer/src/components/personal/answers.tsx: <p>{t(answer.source === 'user' ? 'bank.byYou' : 'bank.approved')}</p>"
+  ]
+ },
+ "bank.approved": {
+  "uses": [
+   "src/renderer/src/components/personal/answers.tsx: <p>{t(answer.source === 'user' ? 'bank.byYou' : 'bank.approved')}</p>"
+  ]
+ },
+ "bank.used": {
+  "uses": [
+   "src/renderer/src/components/personal/answers.tsx: <p>{t('bank.used', { count: answer.timesUsed })}</p>"
+  ]
+ },
+ "bank.needsQuestion": {
+  "uses": [
+   "src/renderer/src/components/personal/answers.tsx: {!draft.question.trim() && <p className=\"mt-3\">{t('bank.needsQuestion')}</p>}"
+  ]
+ },
+ "bank.company": {
+  "uses": [
+   "src/renderer/src/components/personal/answers.tsx: {field('company', t('bank.company'))}"
+  ]
+ },
+ "bank.deleteMessage": {
+  "uses": [
+   "src/renderer/src/components/personal/answers.tsx: message={t('bank.deleteMessage')}"
+  ]
+ },
+ "bank.add": {
+  "uses": [
+   "src/renderer/src/components/personal/answers.tsx: {t('bank.add')}"
+  ]
+ },
+ "bank.save": {
+  "uses": [
+   "src/renderer/src/components/personal/answers.tsx: {t('bank.save')}"
+  ]
+ },
+ "bank.added": {
+  "uses": [
+   "src/renderer/src/components/personal/answers.tsx: announce(t('bank.added'));"
+  ]
+ },
+ "pages": {
+  "uses": [
+   "src/renderer/src/routes/details.tsx: <nav aria-label={t('pages')} className=\"mt-6\">"
+  ]
+ },
+ "category.contact.title": {
+  "uses": [
+   "src/renderer/src/routes/details.tsx: {category === 'bank' ? t('bank.page') : t(`category.${category}.title`)}",
+   "src/renderer/src/components/personal/category.tsx: {t(`category.${category}.title`)}"
+  ]
+ },
+ "category.contact.lead": {
+  "uses": [
+   "src/renderer/src/routes/details.tsx: {category === 'bank' ? t('bank.page') : t(`category.${category}.title`)}",
+   "src/renderer/src/components/personal/category.tsx: {t(`category.${category}.title`)}"
+  ]
+ },
+ "category.employment.title": {
+  "uses": [
+   "src/renderer/src/routes/details.tsx: {category === 'bank' ? t('bank.page') : t(`category.${category}.title`)}",
+   "src/renderer/src/components/personal/category.tsx: {t(`category.${category}.title`)}"
+  ]
+ },
+ "category.employment.lead": {
+  "uses": [
+   "src/renderer/src/routes/details.tsx: {category === 'bank' ? t('bank.page') : t(`category.${category}.title`)}",
+   "src/renderer/src/components/personal/category.tsx: {t(`category.${category}.title`)}"
+  ]
+ },
+ "category.education.title": {
+  "uses": [
+   "src/renderer/src/routes/details.tsx: {category === 'bank' ? t('bank.page') : t(`category.${category}.title`)}",
+   "src/renderer/src/components/personal/category.tsx: {t(`category.${category}.title`)}"
+  ]
+ },
+ "category.education.lead": {
+  "uses": [
+   "src/renderer/src/routes/details.tsx: {category === 'bank' ? t('bank.page') : t(`category.${category}.title`)}",
+   "src/renderer/src/components/personal/category.tsx: {t(`category.${category}.title`)}"
+  ]
+ },
+ "category.qualifications.title": {
+  "uses": [
+   "src/renderer/src/routes/details.tsx: {category === 'bank' ? t('bank.page') : t(`category.${category}.title`)}",
+   "src/renderer/src/components/personal/category.tsx: {t(`category.${category}.title`)}"
+  ]
+ },
+ "category.qualifications.lead": {
+  "uses": [
+   "src/renderer/src/routes/details.tsx: {category === 'bank' ? t('bank.page') : t(`category.${category}.title`)}",
+   "src/renderer/src/components/personal/category.tsx: {t(`category.${category}.title`)}"
+  ]
+ },
+ "category.eligibility.title": {
+  "uses": [
+   "src/renderer/src/routes/details.tsx: {category === 'bank' ? t('bank.page') : t(`category.${category}.title`)}",
+   "src/renderer/src/components/personal/category.tsx: {t(`category.${category}.title`)}"
+  ]
+ },
+ "category.eligibility.lead": {
+  "uses": [
+   "src/renderer/src/routes/details.tsx: {category === 'bank' ? t('bank.page') : t(`category.${category}.title`)}",
+   "src/renderer/src/components/personal/category.tsx: {t(`category.${category}.title`)}"
+  ]
+ },
+ "category.availability.title": {
+  "uses": [
+   "src/renderer/src/routes/details.tsx: {category === 'bank' ? t('bank.page') : t(`category.${category}.title`)}",
+   "src/renderer/src/components/personal/category.tsx: {t(`category.${category}.title`)}"
+  ]
+ },
+ "category.availability.lead": {
+  "uses": [
+   "src/renderer/src/routes/details.tsx: {category === 'bank' ? t('bank.page') : t(`category.${category}.title`)}",
+   "src/renderer/src/components/personal/category.tsx: {t(`category.${category}.title`)}"
+  ]
+ },
+ "category.screening.title": {
+  "uses": [
+   "src/renderer/src/routes/details.tsx: {category === 'bank' ? t('bank.page') : t(`category.${category}.title`)}",
+   "src/renderer/src/components/personal/category.tsx: {t(`category.${category}.title`)}"
+  ]
+ },
+ "category.screening.lead": {
+  "uses": [
+   "src/renderer/src/routes/details.tsx: {category === 'bank' ? t('bank.page') : t(`category.${category}.title`)}",
+   "src/renderer/src/components/personal/category.tsx: {t(`category.${category}.title`)}"
+  ]
+ },
+ "category.answers.title": {
+  "uses": [
+   "src/renderer/src/routes/details.tsx: {category === 'bank' ? t('bank.page') : t(`category.${category}.title`)}",
+   "src/renderer/src/components/personal/category.tsx: {t(`category.${category}.title`)}"
+  ]
+ },
+ "category.answers.lead": {
+  "uses": [
+   "src/renderer/src/routes/details.tsx: {category === 'bank' ? t('bank.page') : t(`category.${category}.title`)}",
+   "src/renderer/src/components/personal/category.tsx: {t(`category.${category}.title`)}"
+  ]
+ },
+ "category.eeo.title": {
+  "uses": [
+   "src/renderer/src/routes/details.tsx: {category === 'bank' ? t('bank.page') : t(`category.${category}.title`)}",
+   "src/renderer/src/components/personal/category.tsx: {t(`category.${category}.title`)}"
+  ]
+ },
+ "category.eeo.lead": {
+  "uses": [
+   "src/renderer/src/routes/details.tsx: {category === 'bank' ? t('bank.page') : t(`category.${category}.title`)}",
+   "src/renderer/src/components/personal/category.tsx: {t(`category.${category}.title`)}"
+  ]
+ },
+ "category.custom.title": {
+  "uses": [
+   "src/renderer/src/routes/details.tsx: {category === 'bank' ? t('bank.page') : t(`category.${category}.title`)}",
+   "src/renderer/src/components/personal/category.tsx: {t(`category.${category}.title`)}"
+  ]
+ },
+ "category.custom.lead": {
+  "uses": [
+   "src/renderer/src/routes/details.tsx: {category === 'bank' ? t('bank.page') : t(`category.${category}.title`)}",
+   "src/renderer/src/components/personal/category.tsx: {t(`category.${category}.title`)}"
+  ]
+ },
+ "kind.email": {
+  "uses": [
+   "src/renderer/src/components/personal/category.tsx: {t(`kind.${kind}` as never)}",
+   "src/renderer/src/components/personal/category.tsx: {t(`kind.${kind}`)}"
+  ]
+ },
+ "kind.phone": {
+  "uses": [
+   "src/renderer/src/components/personal/category.tsx: {t(`kind.${kind}` as never)}",
+   "src/renderer/src/components/personal/category.tsx: {t(`kind.${kind}`)}"
+  ]
+ },
+ "kind.link": {
+  "uses": [
+   "src/renderer/src/components/personal/category.tsx: {t(`kind.${kind}` as never)}",
+   "src/renderer/src/components/personal/category.tsx: {t(`kind.${kind}`)}"
+  ]
+ },
+ "kind.job": {
+  "uses": [
+   "src/renderer/src/components/personal/category.tsx: {t(`kind.${kind}` as never)}",
+   "src/renderer/src/components/personal/category.tsx: {t(`kind.${kind}`)}"
+  ]
+ },
+ "kind.school": {
+  "uses": [
+   "src/renderer/src/components/personal/category.tsx: {t(`kind.${kind}` as never)}",
+   "src/renderer/src/components/personal/category.tsx: {t(`kind.${kind}`)}"
+  ]
+ },
+ "kind.certification": {
+  "uses": [
+   "src/renderer/src/components/personal/category.tsx: {t(`kind.${kind}` as never)}",
+   "src/renderer/src/components/personal/category.tsx: {t(`kind.${kind}`)}"
+  ]
+ },
+ "kind.skill": {
+  "uses": [
+   "src/renderer/src/components/personal/category.tsx: {t(`kind.${kind}` as never)}",
+   "src/renderer/src/components/personal/category.tsx: {t(`kind.${kind}`)}"
+  ]
+ },
+ "kind.authorization": {
+  "uses": [
+   "src/renderer/src/components/personal/category.tsx: {t(`kind.${kind}` as never)}",
+   "src/renderer/src/components/personal/category.tsx: {t(`kind.${kind}`)}"
+  ]
+ },
+ "kind.answer": {
+  "uses": [
+   "src/renderer/src/components/personal/category.tsx: {t(`kind.${kind}` as never)}",
+   "src/renderer/src/components/personal/category.tsx: {t(`kind.${kind}`)}"
+  ]
+ },
+ "kind.custom": {
+  "uses": [
+   "src/renderer/src/components/personal/category.tsx: {t(`kind.${kind}` as never)}",
+   "src/renderer/src/components/personal/category.tsx: {t(`kind.${kind}`)}"
+  ]
+ },
+ "kind.person": {
+  "uses": [
+   "src/renderer/src/components/personal/category.tsx: {t(`kind.${kind}` as never)}",
+   "src/renderer/src/components/personal/category.tsx: {t(`kind.${kind}`)}"
+  ]
+ },
+ "kind.address": {
+  "uses": [
+   "src/renderer/src/components/personal/category.tsx: {t(`kind.${kind}` as never)}",
+   "src/renderer/src/components/personal/category.tsx: {t(`kind.${kind}`)}"
+  ]
+ },
+ "kind.employment": {
+  "uses": [
+   "src/renderer/src/components/personal/category.tsx: {t(`kind.${kind}` as never)}",
+   "src/renderer/src/components/personal/category.tsx: {t(`kind.${kind}`)}"
+  ]
+ },
+ "kind.education": {
+  "uses": [
+   "src/renderer/src/components/personal/category.tsx: {t(`kind.${kind}` as never)}",
+   "src/renderer/src/components/personal/category.tsx: {t(`kind.${kind}`)}"
+  ]
+ },
+ "kind.qualifications": {
+  "uses": [
+   "src/renderer/src/components/personal/category.tsx: {t(`kind.${kind}` as never)}",
+   "src/renderer/src/components/personal/category.tsx: {t(`kind.${kind}`)}"
+  ]
+ },
+ "add.email": {
+  "uses": [
+   "src/renderer/src/components/personal/category.tsx: {t(`add.${kind}`)}"
+  ]
+ },
+ "add.phone": {
+  "uses": [
+   "src/renderer/src/components/personal/category.tsx: {t(`add.${kind}`)}"
+  ]
+ },
+ "add.link": {
+  "uses": [
+   "src/renderer/src/components/personal/category.tsx: {t(`add.${kind}`)}"
+  ]
+ },
+ "add.job": {
+  "uses": [
+   "src/renderer/src/components/personal/category.tsx: {t(`add.${kind}`)}"
+  ]
+ },
+ "add.school": {
+  "uses": [
+   "src/renderer/src/components/personal/category.tsx: {t(`add.${kind}`)}"
+  ]
+ },
+ "add.certification": {
+  "uses": [
+   "src/renderer/src/components/personal/category.tsx: {t(`add.${kind}`)}"
+  ]
+ },
+ "add.skill": {
+  "uses": [
+   "src/renderer/src/components/personal/category.tsx: {t(`add.${kind}`)}"
+  ]
+ },
+ "add.authorization": {
+  "uses": [
+   "src/renderer/src/components/personal/category.tsx: {t(`add.${kind}`)}"
+  ]
+ },
+ "add.answer": {
+  "uses": [
+   "src/renderer/src/components/personal/category.tsx: {t(`add.${kind}`)}"
+  ]
+ },
+ "add.custom": {
+  "uses": [
+   "src/renderer/src/components/personal/category.tsx: {t(`add.${kind}`)}"
+  ]
+ },
+ "item.email": {
+  "uses": [
+   "src/renderer/src/components/personal/category.tsx: itemName(item.kind, data) || t(`item.${item.kind as ListKind}`, { number: index + 1 });"
+  ]
+ },
+ "item.phone": {
+  "uses": [
+   "src/renderer/src/components/personal/category.tsx: itemName(item.kind, data) || t(`item.${item.kind as ListKind}`, { number: index + 1 });"
+  ]
+ },
+ "item.link": {
+  "uses": [
+   "src/renderer/src/components/personal/category.tsx: itemName(item.kind, data) || t(`item.${item.kind as ListKind}`, { number: index + 1 });"
+  ]
+ },
+ "item.job": {
+  "uses": [
+   "src/renderer/src/components/personal/category.tsx: itemName(item.kind, data) || t(`item.${item.kind as ListKind}`, { number: index + 1 });"
+  ]
+ },
+ "item.school": {
+  "uses": [
+   "src/renderer/src/components/personal/category.tsx: itemName(item.kind, data) || t(`item.${item.kind as ListKind}`, { number: index + 1 });"
+  ]
+ },
+ "item.certification": {
+  "uses": [
+   "src/renderer/src/components/personal/category.tsx: itemName(item.kind, data) || t(`item.${item.kind as ListKind}`, { number: index + 1 });"
+  ]
+ },
+ "item.skill": {
+  "uses": [
+   "src/renderer/src/components/personal/category.tsx: itemName(item.kind, data) || t(`item.${item.kind as ListKind}`, { number: index + 1 });"
+  ]
+ },
+ "item.authorization": {
+  "uses": [
+   "src/renderer/src/components/personal/category.tsx: itemName(item.kind, data) || t(`item.${item.kind as ListKind}`, { number: index + 1 });"
+  ]
+ },
+ "item.answer": {
+  "uses": [
+   "src/renderer/src/components/personal/category.tsx: itemName(item.kind, data) || t(`item.${item.kind as ListKind}`, { number: index + 1 });"
+  ]
+ },
+ "item.custom": {
+  "uses": [
+   "src/renderer/src/components/personal/category.tsx: itemName(item.kind, data) || t(`item.${item.kind as ListKind}`, { number: index + 1 });"
+  ]
+ },
+ "source.typed": {
+  "uses": [
+   "src/renderer/src/components/personal/category.tsx: if (item.source === 'typed') source = t('source.typed');"
+  ]
+ },
+ "source.resume": {
+  "uses": [
+   "src/renderer/src/components/personal/category.tsx: source = resume ? t('source.resume', { name: isolate(resume.name) }) : t('source.resumeGone');"
+  ]
+ },
+ "source.resumeGone": {
+  "uses": [
+   "src/renderer/src/components/personal/category.tsx: source = resume ? t('source.resume', { name: isolate(resume.name) }) : t('source.resumeGone');"
+  ]
+ },
+ "source.application": {
+  "uses": [
+   "src/renderer/src/components/personal/category.tsx: else if (item.source.startsWith('application:')) source = t('source.application');"
+  ]
+ },
+ "lastUsed": {
+  "uses": [
+   "src/renderer/src/components/personal/category.tsx: : t('lastUsed', { date: date(new Date(item.lastUsedAt)) })}",
+   "src/renderer/src/components/personal/field-specs.ts: { key: 'lastUsed', type: 'month' },"
+  ]
+ },
+ "neverUsed": {
+  "uses": [
+   "src/renderer/src/components/personal/category.tsx: ? t('neverUsed')"
+  ]
+ },
+ "move.up": {
+  "uses": [
+   "src/renderer/src/components/personal/category.tsx: {t('move.up')}"
+  ]
+ },
+ "move.down": {
+  "uses": [
+   "src/renderer/src/components/personal/category.tsx: {t('move.down')}"
+  ]
+ },
+ "delete.button": {
+  "uses": [
+   "src/renderer/src/components/personal/answers.tsx: {t('delete.button')}",
+   "src/renderer/src/components/personal/category.tsx: {t('delete.button')}"
+  ]
+ },
+ "delete.title": {
+  "uses": [
+   "src/renderer/src/components/jobs/job-list.tsx: title={t('delete.title', { name })}",
+   "src/renderer/src/components/personal/answers.tsx: title={t('delete.title')}"
+  ]
+ },
+ "delete.message": {
+  "uses": [
+   "src/renderer/src/components/jobs/job-list.tsx: message={t('delete.message')}",
+   "src/renderer/src/components/personal/category.tsx: message={t('delete.message')}"
+  ]
+ },
+ "delete.confirm": {
+  "uses": [
+   "src/renderer/src/components/jobs/job-list.tsx: confirmLabel={t('delete.confirm')}",
+   "src/renderer/src/components/personal/answers.tsx: confirmLabel={t('delete.confirm')}"
+  ]
+ },
+ "delete.cancel": {
+  "uses": [
+   "src/renderer/src/components/jobs/job-list.tsx: cancelLabel={t('delete.cancel')}",
+   "src/renderer/src/components/personal/answers.tsx: cancelLabel={t('delete.cancel')}"
+  ]
+ },
+ "delete.done": {
+  "uses": [
+   "src/renderer/src/components/personal/answers.tsx: announce(t('delete.done'));",
+   "src/renderer/src/components/personal/category.tsx: announce(t('delete.done'));"
+  ]
+ },
+ "forbidden": {
+  "uses": [
+   "src/renderer/src/components/personal/answers.tsx: type Problem = 'forbidden' | 'error' | null;",
+   "src/renderer/src/components/personal/answers.tsx: return result.ok ? null : 'forbidden';"
+  ]
+ },
+ "saveError": {
+  "uses": [
+   "src/renderer/src/routes/onboarding.tsx: <ProblemText>{t('saveError')}</ProblemText>",
+   "src/renderer/src/components/personal/answers.tsx: <ProblemText>{t(problem === 'forbidden' ? 'forbidden' : 'saveError')}</ProblemText>"
+  ]
+ },
+ "yes": {
+  "uses": [
+   "src/renderer/src/components/applications/fit.tsx: const missing = fit.requirements.filter(({ met }) => met !== 'yes');",
+   "src/renderer/src/components/personal/item-fields.tsx: {(['yes', 'no', null] as const).map((value) => ("
+  ]
+ },
+ "no": {
+  "uses": [
+   "src/renderer/src/components/applications/fit.tsx: const met = fit.requirements.filter(({ met }) => met !== 'no');",
+   "src/renderer/src/components/personal/item-fields.tsx: {(['yes', 'no', null] as const).map((value) => ("
+  ]
+ },
+ "notAnswered": {
+  "uses": [
+   "src/renderer/src/components/personal/item-fields.tsx: {t(value === null ? 'notAnswered' : value)}"
+  ]
+ },
+ "notChosen": {
+  "uses": [
+   "src/renderer/src/components/personal/item-fields.tsx: {OPTIONAL_CHOICES.has(spec.key) && <option value=\"\">{t('notChosen')}</option>}"
+  ]
+ },
+ "year": {
+  "uses": [
+   "src/renderer/src/components/personal/item-fields.tsx: {t('year')}",
+   "src/renderer/src/components/personal/item-fields.tsx: placeholder={t('year')}"
+  ]
+ },
+ "month": {
+  "uses": [
+   "src/renderer/src/routes/history.tsx: const show = (key: 'week' | 'month', total: PeriodTotal) => (",
+   "src/renderer/src/routes/history.tsx: {show('month', totals.month)}"
+  ]
+ },
+ "anyMonth": {
+  "uses": [
+   "src/renderer/src/components/personal/item-fields.tsx: <option value=\"\">{t('anyMonth')}</option>"
+  ]
+ },
+ "field.person.firstName": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
+   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+  ]
+ },
+ "field.person.lastName": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
+   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+  ]
+ },
+ "field.person.preferredName": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
+   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+  ]
+ },
+ "field.person.country": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
+   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+  ]
+ },
+ "field.email.address": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
+   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+  ]
+ },
+ "field.email.primary": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
+   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+  ]
+ },
+ "field.phone.number": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
+   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+  ]
+ },
+ "field.phone.label": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
+   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+  ]
+ },
+ "field.phone.primary": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
+   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+  ]
+ },
+ "field.address.street": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
+   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+  ]
+ },
+ "field.address.city": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
+   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+  ]
+ },
+ "field.address.region": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
+   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+  ]
+ },
+ "field.address.postalCode": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
+   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+  ]
+ },
+ "field.address.country": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
+   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+  ]
+ },
+ "field.link.type": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
+   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+  ]
+ },
+ "field.link.label": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
+   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+  ]
+ },
+ "field.link.url": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
+   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+  ]
+ },
+ "field.job.company": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
+   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+  ]
+ },
+ "field.job.title": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
+   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+  ]
+ },
+ "field.job.start": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
+   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+  ]
+ },
+ "field.job.end": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
+   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+  ],
+  "note": "Form label: when a job ended (a date)."
+ },
+ "field.job.current": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
+   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+  ]
+ },
+ "field.job.city": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
+   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+  ]
+ },
+ "field.job.region": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
+   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+  ]
+ },
+ "field.job.responsibilities": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
+   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+  ]
+ },
+ "field.job.accomplishments": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
+   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+  ]
+ },
+ "field.job.reasonForLeaving": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
+   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+  ]
+ },
+ "field.job.supervisorName": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
+   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+  ]
+ },
+ "field.job.supervisorContact": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
+   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+  ]
+ },
+ "field.job.mayContact": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
+   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+  ]
+ },
+ "field.employment.currentlyEmployed": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
+   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+  ]
+ },
+ "field.employment.yearsOverride": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
+   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+  ]
+ },
+ "field.employment.everTerminated": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
+   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+  ]
+ },
+ "field.employment.terminationExplanation": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
+   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+  ]
+ },
+ "field.school.school": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
+   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+  ]
+ },
+ "field.school.degree": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
+   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+  ]
+ },
+ "field.school.field": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
+   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+  ]
+ },
+ "field.school.graduation": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
+   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+  ]
+ },
+ "field.school.expected": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
+   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+  ]
+ },
+ "field.school.gpa": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
+   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+  ]
+ },
+ "field.school.coursework": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
+   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+  ]
+ },
+ "field.certification.name": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
+   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+  ]
+ },
+ "field.certification.issuer": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
+   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+  ]
+ },
+ "field.certification.number": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
+   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+  ]
+ },
+ "field.certification.issued": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
+   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+  ],
+  "note": "Form label: when a certification was issued (a date)."
+ },
+ "field.certification.expires": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
+   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+  ],
+  "note": "Form label: when a certification expires (a date)."
+ },
+ "field.education.highestLevel": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
+   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+  ]
+ },
+ "field.skill.name": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
+   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+  ]
+ },
+ "field.skill.years": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
+   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+  ]
+ },
+ "field.skill.lastUsed": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
+   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+  ]
+ },
+ "field.qualifications.managedTeam": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
+   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+  ]
+ },
+ "field.qualifications.teamSize": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
+   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+  ]
+ },
+ "field.qualifications.managementYears": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
+   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+  ]
+ },
+ "field.qualifications.remoteExperience": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
+   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+  ]
+ },
+ "field.authorization.country": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
+   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+  ]
+ },
+ "field.authorization.authorized": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
+   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+  ]
+ },
+ "field.authorization.needsSponsorship": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
+   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+  ]
+ },
+ "field.authorization.atLeast18": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
+   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+  ]
+ },
+ "field.authorization.backgroundCheck": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
+   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+  ]
+ },
+ "field.authorization.drugScreening": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
+   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+  ]
+ },
+ "field.authorization.nonCompete": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
+   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+  ]
+ },
+ "field.authorization.nonCompeteDetails": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
+   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+  ]
+ },
+ "field.availability.salaryAmount": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
+   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+  ]
+ },
+ "field.availability.salaryCurrency": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
+   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+  ]
+ },
+ "field.availability.salaryPeriod": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
+   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+  ]
+ },
+ "field.availability.hourlyRate": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
+   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+  ]
+ },
+ "field.availability.startDate": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
+   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+  ]
+ },
+ "field.availability.noticePeriod": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
+   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+  ]
+ },
+ "field.availability.relocate": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
+   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+  ]
+ },
+ "field.availability.relocateWhere": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
+   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+  ]
+ },
+ "field.availability.travelPercent": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
+   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+  ]
+ },
+ "field.availability.overtime": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
+   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+  ]
+ },
+ "field.availability.weekends": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
+   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+  ]
+ },
+ "field.availability.arrangements": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
+   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+  ]
+ },
+ "field.screening.heardAbout": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
+   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+  ]
+ },
+ "field.screening.contactMethod": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
+   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+  ]
+ },
+ "field.screening.interviewingElsewhere": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
+   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+  ]
+ },
+ "field.answer.question": {
+  "uses": [
+   "src/renderer/src/components/personal/answers.tsx: {field('question', t('field.answer.question'))}"
+  ]
+ },
+ "field.answer.answer": {
+  "uses": [
+   "src/renderer/src/components/personal/answers.tsx: {field('answer', t('field.answer.answer'), true)}"
+  ]
+ },
+ "field.eeo.gender": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
+   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+  ]
+ },
+ "field.eeo.ethnicity": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
+   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+  ]
+ },
+ "field.eeo.disability": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
+   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+  ]
+ },
+ "field.eeo.veteran": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
+   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+  ]
+ },
+ "field.custom.question": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
+   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+  ]
+ },
+ "field.custom.answer": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
+   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+  ]
+ },
+ "option.phoneLabel.mobile": {
+  "uses": [
+   "src/renderer/src/components/personal/item-fields.tsx: {t(`option.${spec.options}.${value}` as never)}",
+   "src/renderer/src/components/personal/item-fields.tsx: {t(`option.${spec.options}.${value}` as never)}"
+  ]
+ },
+ "option.phoneLabel.home": {
+  "uses": [
+   "src/renderer/src/components/personal/item-fields.tsx: {t(`option.${spec.options}.${value}` as never)}",
+   "src/renderer/src/components/personal/item-fields.tsx: {t(`option.${spec.options}.${value}` as never)}"
+  ]
+ },
+ "option.phoneLabel.work": {
+  "uses": [
+   "src/renderer/src/components/personal/item-fields.tsx: {t(`option.${spec.options}.${value}` as never)}",
+   "src/renderer/src/components/personal/item-fields.tsx: {t(`option.${spec.options}.${value}` as never)}"
+  ]
+ },
+ "option.phoneLabel.other": {
+  "uses": [
+   "src/renderer/src/components/personal/item-fields.tsx: {t(`option.${spec.options}.${value}` as never)}",
+   "src/renderer/src/components/personal/item-fields.tsx: {t(`option.${spec.options}.${value}` as never)}"
+  ]
+ },
+ "option.linkType.linkedin": {
+  "uses": [
+   "src/renderer/src/components/personal/item-fields.tsx: {t(`option.${spec.options}.${value}` as never)}",
+   "src/renderer/src/components/personal/item-fields.tsx: {t(`option.${spec.options}.${value}` as never)}"
+  ]
+ },
+ "option.linkType.github": {
+  "uses": [
+   "src/renderer/src/components/personal/item-fields.tsx: {t(`option.${spec.options}.${value}` as never)}",
+   "src/renderer/src/components/personal/item-fields.tsx: {t(`option.${spec.options}.${value}` as never)}"
+  ]
+ },
+ "option.linkType.portfolio": {
+  "uses": [
+   "src/renderer/src/components/personal/item-fields.tsx: {t(`option.${spec.options}.${value}` as never)}",
+   "src/renderer/src/components/personal/item-fields.tsx: {t(`option.${spec.options}.${value}` as never)}"
+  ]
+ },
+ "option.linkType.website": {
+  "uses": [
+   "src/renderer/src/components/personal/item-fields.tsx: {t(`option.${spec.options}.${value}` as never)}",
+   "src/renderer/src/components/personal/item-fields.tsx: {t(`option.${spec.options}.${value}` as never)}"
+  ]
+ },
+ "option.linkType.custom": {
+  "uses": [
+   "src/renderer/src/components/personal/item-fields.tsx: {t(`option.${spec.options}.${value}` as never)}",
+   "src/renderer/src/components/personal/item-fields.tsx: {t(`option.${spec.options}.${value}` as never)}"
+  ]
+ },
+ "option.highestLevel.secondary": {
+  "uses": [
+   "src/renderer/src/components/personal/item-fields.tsx: {t(`option.${spec.options}.${value}` as never)}",
+   "src/renderer/src/components/personal/item-fields.tsx: {t(`option.${spec.options}.${value}` as never)}"
+  ]
+ },
+ "option.highestLevel.vocational": {
+  "uses": [
+   "src/renderer/src/components/personal/item-fields.tsx: {t(`option.${spec.options}.${value}` as never)}",
+   "src/renderer/src/components/personal/item-fields.tsx: {t(`option.${spec.options}.${value}` as never)}"
+  ]
+ },
+ "option.highestLevel.associate": {
+  "uses": [
+   "src/renderer/src/components/personal/item-fields.tsx: {t(`option.${spec.options}.${value}` as never)}",
+   "src/renderer/src/components/personal/item-fields.tsx: {t(`option.${spec.options}.${value}` as never)}"
+  ]
+ },
+ "option.highestLevel.bachelor": {
+  "uses": [
+   "src/renderer/src/components/personal/item-fields.tsx: {t(`option.${spec.options}.${value}` as never)}",
+   "src/renderer/src/components/personal/item-fields.tsx: {t(`option.${spec.options}.${value}` as never)}"
+  ]
+ },
+ "option.highestLevel.master": {
+  "uses": [
+   "src/renderer/src/components/personal/item-fields.tsx: {t(`option.${spec.options}.${value}` as never)}",
+   "src/renderer/src/components/personal/item-fields.tsx: {t(`option.${spec.options}.${value}` as never)}"
+  ]
+ },
+ "option.highestLevel.doctorate": {
+  "uses": [
+   "src/renderer/src/components/personal/item-fields.tsx: {t(`option.${spec.options}.${value}` as never)}",
+   "src/renderer/src/components/personal/item-fields.tsx: {t(`option.${spec.options}.${value}` as never)}"
+  ]
+ },
+ "option.salaryPeriod.year": {
+  "uses": [
+   "src/renderer/src/components/personal/item-fields.tsx: {t(`option.${spec.options}.${value}` as never)}",
+   "src/renderer/src/components/personal/item-fields.tsx: {t(`option.${spec.options}.${value}` as never)}"
+  ]
+ },
+ "option.salaryPeriod.month": {
+  "uses": [
+   "src/renderer/src/components/personal/item-fields.tsx: {t(`option.${spec.options}.${value}` as never)}",
+   "src/renderer/src/components/personal/item-fields.tsx: {t(`option.${spec.options}.${value}` as never)}"
+  ]
+ },
+ "option.salaryPeriod.hour": {
+  "uses": [
+   "src/renderer/src/components/personal/item-fields.tsx: {t(`option.${spec.options}.${value}` as never)}",
+   "src/renderer/src/components/personal/item-fields.tsx: {t(`option.${spec.options}.${value}` as never)}"
+  ]
+ },
+ "option.arrangement.remote": {
+  "uses": [
+   "src/renderer/src/components/personal/item-fields.tsx: {t(`option.${spec.options}.${value}` as never)}",
+   "src/renderer/src/components/personal/item-fields.tsx: {t(`option.${spec.options}.${value}` as never)}"
+  ]
+ },
+ "option.arrangement.hybrid": {
+  "uses": [
+   "src/renderer/src/components/personal/item-fields.tsx: {t(`option.${spec.options}.${value}` as never)}",
+   "src/renderer/src/components/personal/item-fields.tsx: {t(`option.${spec.options}.${value}` as never)}"
+  ]
+ },
+ "option.arrangement.onsite": {
+  "uses": [
+   "src/renderer/src/components/personal/item-fields.tsx: {t(`option.${spec.options}.${value}` as never)}",
+   "src/renderer/src/components/personal/item-fields.tsx: {t(`option.${spec.options}.${value}` as never)}"
+  ]
+ },
+ "option.contactMethod.email": {
+  "uses": [
+   "src/renderer/src/components/personal/item-fields.tsx: {t(`option.${spec.options}.${value}` as never)}",
+   "src/renderer/src/components/personal/item-fields.tsx: {t(`option.${spec.options}.${value}` as never)}"
+  ]
+ },
+ "option.contactMethod.phone": {
+  "uses": [
+   "src/renderer/src/components/personal/item-fields.tsx: {t(`option.${spec.options}.${value}` as never)}",
+   "src/renderer/src/components/personal/item-fields.tsx: {t(`option.${spec.options}.${value}` as never)}"
+  ]
+ },
+ "option.contactMethod.text": {
+  "uses": [
+   "src/renderer/src/components/personal/item-fields.tsx: {t(`option.${spec.options}.${value}` as never)}",
+   "src/renderer/src/components/personal/item-fields.tsx: {t(`option.${spec.options}.${value}` as never)}"
+  ]
+ },
+ "option.gender.decline": {
+  "uses": [
+   "src/renderer/src/components/personal/item-fields.tsx: {t(`option.${spec.options}.${value}` as never)}",
+   "src/renderer/src/components/personal/item-fields.tsx: {t(`option.${spec.options}.${value}` as never)}"
+  ]
+ },
+ "option.gender.female": {
+  "uses": [
+   "src/renderer/src/components/personal/item-fields.tsx: {t(`option.${spec.options}.${value}` as never)}",
+   "src/renderer/src/components/personal/item-fields.tsx: {t(`option.${spec.options}.${value}` as never)}"
+  ]
+ },
+ "option.gender.male": {
+  "uses": [
+   "src/renderer/src/components/personal/item-fields.tsx: {t(`option.${spec.options}.${value}` as never)}",
+   "src/renderer/src/components/personal/item-fields.tsx: {t(`option.${spec.options}.${value}` as never)}"
+  ]
+ },
+ "option.gender.nonbinary": {
+  "uses": [
+   "src/renderer/src/components/personal/item-fields.tsx: {t(`option.${spec.options}.${value}` as never)}",
+   "src/renderer/src/components/personal/item-fields.tsx: {t(`option.${spec.options}.${value}` as never)}"
+  ]
+ },
+ "option.ethnicity.decline": {
+  "uses": [
+   "src/renderer/src/components/personal/item-fields.tsx: {t(`option.${spec.options}.${value}` as never)}",
+   "src/renderer/src/components/personal/item-fields.tsx: {t(`option.${spec.options}.${value}` as never)}"
+  ]
+ },
+ "option.ethnicity.hispanic_latino": {
+  "uses": [
+   "src/renderer/src/components/personal/item-fields.tsx: {t(`option.${spec.options}.${value}` as never)}",
+   "src/renderer/src/components/personal/item-fields.tsx: {t(`option.${spec.options}.${value}` as never)}"
+  ]
+ },
+ "option.ethnicity.white": {
+  "uses": [
+   "src/renderer/src/components/personal/item-fields.tsx: {t(`option.${spec.options}.${value}` as never)}",
+   "src/renderer/src/components/personal/item-fields.tsx: {t(`option.${spec.options}.${value}` as never)}"
+  ],
+  "note": "An ethnicity answer on job forms (US government categories). Use the standard term in this language."
+ },
+ "option.ethnicity.black": {
+  "uses": [
+   "src/renderer/src/components/personal/item-fields.tsx: {t(`option.${spec.options}.${value}` as never)}",
+   "src/renderer/src/components/personal/item-fields.tsx: {t(`option.${spec.options}.${value}` as never)}"
+  ]
+ },
+ "option.ethnicity.asian": {
+  "uses": [
+   "src/renderer/src/components/personal/item-fields.tsx: {t(`option.${spec.options}.${value}` as never)}",
+   "src/renderer/src/components/personal/item-fields.tsx: {t(`option.${spec.options}.${value}` as never)}"
+  ]
+ },
+ "option.ethnicity.native_hawaiian_pacific": {
+  "uses": [
+   "src/renderer/src/components/personal/item-fields.tsx: {t(`option.${spec.options}.${value}` as never)}",
+   "src/renderer/src/components/personal/item-fields.tsx: {t(`option.${spec.options}.${value}` as never)}"
+  ]
+ },
+ "option.ethnicity.american_indian_alaska": {
+  "uses": [
+   "src/renderer/src/components/personal/item-fields.tsx: {t(`option.${spec.options}.${value}` as never)}",
+   "src/renderer/src/components/personal/item-fields.tsx: {t(`option.${spec.options}.${value}` as never)}"
+  ]
+ },
+ "option.ethnicity.two_or_more": {
+  "uses": [
+   "src/renderer/src/components/personal/item-fields.tsx: {t(`option.${spec.options}.${value}` as never)}",
+   "src/renderer/src/components/personal/item-fields.tsx: {t(`option.${spec.options}.${value}` as never)}"
+  ]
+ },
+ "option.disability.decline": {
+  "uses": [
+   "src/renderer/src/components/personal/item-fields.tsx: {t(`option.${spec.options}.${value}` as never)}",
+   "src/renderer/src/components/personal/item-fields.tsx: {t(`option.${spec.options}.${value}` as never)}"
+  ]
+ },
+ "option.disability.yes": {
+  "uses": [
+   "src/renderer/src/components/personal/item-fields.tsx: {t(`option.${spec.options}.${value}` as never)}",
+   "src/renderer/src/components/personal/item-fields.tsx: {t(`option.${spec.options}.${value}` as never)}"
+  ]
+ },
+ "option.disability.no": {
+  "uses": [
+   "src/renderer/src/components/personal/item-fields.tsx: {t(`option.${spec.options}.${value}` as never)}",
+   "src/renderer/src/components/personal/item-fields.tsx: {t(`option.${spec.options}.${value}` as never)}"
+  ]
+ },
+ "option.veteran.decline": {
+  "uses": [
+   "src/renderer/src/components/personal/item-fields.tsx: {t(`option.${spec.options}.${value}` as never)}",
+   "src/renderer/src/components/personal/item-fields.tsx: {t(`option.${spec.options}.${value}` as never)}"
+  ]
+ },
+ "option.veteran.protected": {
+  "uses": [
+   "src/renderer/src/components/personal/item-fields.tsx: {t(`option.${spec.options}.${value}` as never)}",
+   "src/renderer/src/components/personal/item-fields.tsx: {t(`option.${spec.options}.${value}` as never)}"
+  ]
+ },
+ "option.veteran.not_protected": {
+  "uses": [
+   "src/renderer/src/components/personal/item-fields.tsx: {t(`option.${spec.options}.${value}` as never)}",
+   "src/renderer/src/components/personal/item-fields.tsx: {t(`option.${spec.options}.${value}` as never)}"
+  ]
+ },
+ "draft.button": {
+  "uses": [
+   "src/renderer/src/components/personal/draft.tsx: {t('draft.button')}"
+  ]
+ },
+ "draft.writing": {
+  "uses": [
+   "src/renderer/src/components/personal/draft.tsx: {running && <p>{t('draft.writing')}</p>}"
+  ]
+ },
+ "draft.stop": {
+  "uses": [
+   "src/renderer/src/components/personal/draft.tsx: {t('draft.stop')}"
+  ]
+ },
+ "draft.busy": {
+  "uses": [
+   "src/renderer/src/components/personal/draft.tsx: {refused === 'busy' && <p>{t('draft.busy')}</p>}"
+  ]
+ },
+ "draft.needsQuestion": {
+  "uses": [
+   "src/renderer/src/components/personal/draft.tsx: <p className=\"text-muted-foreground\">{t('draft.needsQuestion')}</p>"
+  ]
+ },
+ "draft.stopped": {
+  "uses": [
+   "src/renderer/src/components/personal/draft.tsx: {run.error ? settingsT(`runError.${run.error}`) : t('draft.stopped')}"
+  ]
+ },
+ "draft.again": {
+  "uses": [
+   "src/renderer/src/components/personal/draft.tsx: {t('draft.again')}"
+  ]
+ },
+ "draft.title": {
+  "uses": [
+   "src/renderer/src/components/personal/draft.tsx: {t('draft.title')}"
+  ]
+ },
+ "draft.problems": {
+  "uses": [
+   "src/renderer/src/components/personal/draft.tsx: {t('draft.problems', {"
+  ]
+ },
+ "draft.check": {
+  "uses": [
+   "src/renderer/src/components/personal/draft.tsx: <p className=\"mt-3 text-muted-foreground\">{t('draft.check')}</p>"
+  ]
+ },
+ "draft.use": {
+  "uses": [
+   "src/renderer/src/components/personal/draft.tsx: {t('draft.use')}"
+  ]
+ },
+ "draft.discard": {
+  "uses": [
+   "src/renderer/src/components/personal/draft.tsx: {t('draft.discard')}",
+   "src/renderer/src/components/personal/draft.tsx: {t('draft.discard')}"
+  ]
+ },
+ "draft.ready": {
+  "uses": [
+   "src/renderer/src/components/personal/draft.tsx: announce(t('draft.ready'));"
+  ]
+ },
+ "draft.used": {
+  "uses": [
+   "src/renderer/src/components/personal/draft.tsx: announce(t('draft.used'));"
+  ]
+ },
+ "draft.discarded": {
+  "uses": [
+   "src/renderer/src/components/personal/draft.tsx: announce(t('draft.discarded'));"
+  ]
+ }
+}

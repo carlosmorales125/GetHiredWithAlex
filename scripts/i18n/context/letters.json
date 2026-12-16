@@ -1,0 +1,423 @@
+{
+ "title": {
+  "uses": [
+   "src/renderer/src/lib/job-name.ts: export function jobName({ title, url }: Pick<JobSummary, 'title' | 'url'>): string | null {",
+   "src/renderer/src/routes/about.tsx: <Screen name={t('common:nav.about')} heading={t('title')} takeFocus={takeFocus}>"
+  ]
+ },
+ "about": {
+  "uses": [
+   "src/renderer/src/app.tsx: ['about', t('nav.about')],",
+   "src/renderer/src/lib/navigation.tsx: export type ScreenName = 'home' | 'jobs' | 'history' | 'resumes' | 'details' | 'settings' | 'about';"
+  ]
+ },
+ "add.title": {
+  "uses": [
+   "src/renderer/src/components/personal/category.tsx: {t(`add.${kind}`)}"
+  ]
+ },
+ "add.formats": {
+  "uses": [
+   "src/renderer/src/components/add-files.tsx: <p className=\"mt-3 text-muted-foreground\">{t('add.formats')}</p>"
+  ]
+ },
+ "add.choose": {
+  "uses": [
+   "src/renderer/src/components/add-files.tsx: {t('add.choose')}"
+  ]
+ },
+ "add.drop": {
+  "uses": [
+   "src/renderer/src/components/add-files.tsx: <p>{opening === null ? t('add.drop') : t('add.reading', { file: opening })}</p>"
+  ]
+ },
+ "add.reading": {
+  "uses": [
+   "src/renderer/src/components/add-files.tsx: <p>{opening === null ? t('add.drop') : t('add.reading', { file: opening })}</p>"
+  ]
+ },
+ "add.added": {
+  "uses": [
+   "src/renderer/src/components/add-files.tsx: : t('add.added', { file: file.name }),",
+   "src/renderer/src/components/jobs/add-jobs.tsx: } else if (reply.added > 0) announce(t('add.added', { count: reply.added }));"
+  ]
+ },
+ "add.local": {
+  "uses": [
+   "src/renderer/src/components/personal/category.tsx: {t(`add.${kind}`)}"
+  ]
+ },
+ "add.remote": {
+  "uses": [
+   "src/renderer/src/components/personal/category.tsx: {t(`add.${kind}`)}"
+  ]
+ },
+ "add.noModel": {
+  "uses": [
+   "src/renderer/src/components/personal/category.tsx: {t(`add.${kind}`)}"
+  ]
+ },
+ "add.setUp": {
+  "uses": [
+   "src/renderer/src/components/personal/category.tsx: {t(`add.${kind}`)}"
+  ]
+ },
+ "problem.unsupported": {
+  "uses": [
+   "src/renderer/src/components/add-files.tsx: ? t(`problem.${problem}`, { file: file.name })",
+   "src/renderer/src/components/add-files.tsx: <ProblemText>{t(`problem.${problem}`, { file })}</ProblemText>"
+  ]
+ },
+ "problem.too_big": {
+  "uses": [
+   "src/renderer/src/components/add-files.tsx: ? t(`problem.${problem}`, { file: file.name })",
+   "src/renderer/src/components/add-files.tsx: <ProblemText>{t(`problem.${problem}`, { file })}</ProblemText>"
+  ]
+ },
+ "problem.locked": {
+  "uses": [
+   "src/renderer/src/components/add-files.tsx: ? t(`problem.${problem}`, { file: file.name })",
+   "src/renderer/src/components/add-files.tsx: <ProblemText>{t(`problem.${problem}`, { file })}</ProblemText>"
+  ]
+ },
+ "problem.damaged": {
+  "uses": [
+   "src/renderer/src/components/add-files.tsx: ? t(`problem.${problem}`, { file: file.name })",
+   "src/renderer/src/components/add-files.tsx: <ProblemText>{t(`problem.${problem}`, { file })}</ProblemText>"
+  ]
+ },
+ "problem.no_text": {
+  "uses": [
+   "src/renderer/src/components/add-files.tsx: ? t(`problem.${problem}`, { file: file.name })",
+   "src/renderer/src/components/add-files.tsx: <ProblemText>{t(`problem.${problem}`, { file })}</ProblemText>"
+  ]
+ },
+ "problem.too_long": {
+  "uses": [
+   "src/renderer/src/components/add-files.tsx: ? t(`problem.${problem}`, { file: file.name })",
+   "src/renderer/src/components/add-files.tsx: <ProblemText>{t(`problem.${problem}`, { file })}</ProblemText>"
+  ]
+ },
+ "problem.too_many": {
+  "uses": [
+   "src/renderer/src/components/add-files.tsx: ? t(`problem.${problem}`, { file: file.name })",
+   "src/renderer/src/components/add-files.tsx: <ProblemText>{t(`problem.${problem}`, { file })}</ProblemText>"
+  ]
+ },
+ "problem.failed": {
+  "uses": [
+   "src/renderer/src/components/add-files.tsx: ? t(`problem.${problem}`, { file: file.name })",
+   "src/renderer/src/components/add-files.tsx: <ProblemText>{t(`problem.${problem}`, { file })}</ProblemText>"
+  ]
+ },
+ "letters.title": {
+  "uses": [
+   "src/renderer/src/components/letters/letter-settings.tsx: <h3 className=\"mt-8 text-xl font-bold\">{t('letters.title')}</h3>"
+  ]
+ },
+ "letters.reading": {
+  "uses": [
+   "src/renderer/src/components/letters/letter-settings.tsx: ? t('letters.reading')"
+  ]
+ },
+ "letters.failed": {
+  "uses": [
+   "src/renderer/src/components/letters/letter-settings.tsx: ? t('letters.failed')"
+  ]
+ },
+ "letters.learned": {
+  "uses": [
+   "src/renderer/src/components/letters/letter-settings.tsx: : t('letters.learned');"
+  ],
+  "note": "Status of a cover letter style: Alex has learned it from the user's letters."
+ },
+ "letters.readAgain": {
+  "uses": [
+   "src/renderer/src/components/letters/letter-settings.tsx: {t('letters.readAgain')}"
+  ]
+ },
+ "letters.remove": {
+  "uses": [
+   "src/renderer/src/components/letters/letter-settings.tsx: confirmLabel={t('letters.remove')}",
+   "src/renderer/src/components/letters/letter-settings.tsx: {t('letters.remove')}"
+  ]
+ },
+ "letters.removeTitle": {
+  "uses": [
+   "src/renderer/src/components/letters/letter-settings.tsx: title={t('letters.removeTitle')}"
+  ]
+ },
+ "letters.removeMessage": {
+  "uses": [
+   "src/renderer/src/components/letters/letter-settings.tsx: message={t('letters.removeMessage', { file: sample.sourceName })}"
+  ]
+ },
+ "letters.removed": {
+  "uses": [
+   "src/renderer/src/components/letters/letter-settings.tsx: onSuccess: () => announce(t('letters.removed', { file: sample.sourceName })),"
+  ]
+ },
+ "styles.title": {
+  "uses": [
+   "src/renderer/src/components/letters/letter-settings.tsx: <h3 className=\"mt-8 text-xl font-bold\">{t('styles.title')}</h3>"
+  ]
+ },
+ "styles.none": {
+  "uses": [
+   "src/renderer/src/components/letters/letter-settings.tsx: <p className=\"mt-2\">{t('styles.none')}</p>"
+  ]
+ },
+ "styles.name": {
+  "uses": [
+   "src/renderer/src/components/letters/letter-settings.tsx: label={t('styles.name')}"
+  ]
+ },
+ "styles.unnamed": {
+  "uses": [
+   "src/renderer/src/components/letters/style-text.tsx: style === null ? t('builtIn.name') : style.name?.trim() || t('styles.unnamed', { number });"
+  ]
+ },
+ "styles.nameThem": {
+  "uses": [
+   "src/renderer/src/components/letters/letter-settings.tsx: {t('styles.nameThem', { count: styles.length })}"
+  ]
+ },
+ "styles.summary": {
+  "uses": [
+   "src/renderer/src/components/letters/style-text.tsx: {t('styles.summary', {"
+  ]
+ },
+ "styles.greeting": {
+  "uses": [
+   "src/renderer/src/components/letters/style-text.tsx: {style.greeting && <p>{t('styles.greeting', { text: isolate(style.greeting) })}</p>}"
+  ]
+ },
+ "styles.signOff": {
+  "uses": [
+   "src/renderer/src/components/letters/style-text.tsx: {style.signOff && <p>{t('styles.signOff', { text: isolate(style.signOff) })}</p>}"
+  ]
+ },
+ "styles.phrases": {
+  "uses": [
+   "src/renderer/src/components/letters/style-text.tsx: {t('styles.phrases', {"
+  ]
+ },
+ "styles.letters": {
+  "uses": [
+   "src/renderer/src/components/letters/letter-settings.tsx: {t('styles.letters', { count: style.letters })}"
+  ]
+ },
+ "styles.default": {
+  "uses": [
+   "src/renderer/src/components/letters/letter-settings.tsx: {style.isDefault && <p className=\"font-semibold\">{t('styles.default')}</p>}"
+  ]
+ },
+ "styles.makeDefault": {
+  "uses": [
+   "src/renderer/src/components/letters/letter-settings.tsx: {t('styles.makeDefault')}"
+  ]
+ },
+ "styles.madeDefault": {
+  "uses": [
+   "src/renderer/src/components/letters/letter-settings.tsx: onSuccess: () => announce(t('styles.madeDefault', { name })),"
+  ]
+ },
+ "styles.change": {
+  "uses": [
+   "src/renderer/src/components/letters/letter-settings.tsx: {t('styles.change')}"
+  ]
+ },
+ "styles.remove": {
+  "uses": [
+   "src/renderer/src/components/letters/letter-settings.tsx: confirmLabel={t('styles.remove')}",
+   "src/renderer/src/components/letters/letter-settings.tsx: {t('styles.remove')}"
+  ]
+ },
+ "styles.removeTitle": {
+  "uses": [
+   "src/renderer/src/components/letters/letter-settings.tsx: title={t('styles.removeTitle')}"
+  ]
+ },
+ "styles.removeMessage": {
+  "uses": [
+   "src/renderer/src/components/letters/letter-settings.tsx: message={t('styles.removeMessage', { name, count: style.letters })}"
+  ]
+ },
+ "styles.removed": {
+  "uses": [
+   "src/renderer/src/components/letters/letter-settings.tsx: onSuccess: () => announce(t('styles.removed', { name })),"
+  ]
+ },
+ "field.tone": {
+  "uses": [
+   "src/renderer/src/components/letters/letter-settings.tsx: label={t('field.tone')}"
+  ]
+ },
+ "field.opening": {
+  "uses": [
+   "src/renderer/src/components/letters/letter-settings.tsx: label={t('field.opening')}"
+  ]
+ },
+ "field.body": {
+  "uses": [
+   "src/renderer/src/components/letters/letter-settings.tsx: label={t('field.body')}"
+  ]
+ },
+ "field.words": {
+  "uses": [
+   "src/renderer/src/components/letters/letter-settings.tsx: label={t('field.words')}"
+  ]
+ },
+ "field.paragraphs": {
+  "uses": [
+   "src/renderer/src/components/letters/letter-settings.tsx: label={t('field.paragraphs')}"
+  ]
+ },
+ "field.greeting": {
+  "uses": [
+   "src/renderer/src/components/letters/letter-settings.tsx: label={t('field.greeting')}"
+  ]
+ },
+ "field.greetingHint": {
+  "uses": [
+   "src/renderer/src/components/letters/letter-settings.tsx: <p className=\"mt-1 text-muted-foreground\">{t('field.greetingHint')}</p>"
+  ]
+ },
+ "field.signOff": {
+  "uses": [
+   "src/renderer/src/components/letters/letter-settings.tsx: label={t('field.signOff')}"
+  ],
+  "note": "The closing line of a letter before the name, such as 'Best regards'."
+ },
+ "tone.formal": {
+  "uses": [
+   "src/renderer/src/components/letters/letter-settings.tsx: text={(tone) => t(`tone.${tone}`)}",
+   "src/renderer/src/components/letters/letter-settings.tsx: options={LETTER_TONES.map((value) => ({ value, label: t(`tone.${value}`) }))}"
+  ]
+ },
+ "tone.warm": {
+  "uses": [
+   "src/renderer/src/components/letters/letter-settings.tsx: text={(tone) => t(`tone.${tone}`)}",
+   "src/renderer/src/components/letters/letter-settings.tsx: options={LETTER_TONES.map((value) => ({ value, label: t(`tone.${value}`) }))}"
+  ]
+ },
+ "tone.plain": {
+  "uses": [
+   "src/renderer/src/components/letters/letter-settings.tsx: text={(tone) => t(`tone.${tone}`)}",
+   "src/renderer/src/components/letters/letter-settings.tsx: options={LETTER_TONES.map((value) => ({ value, label: t(`tone.${value}`) }))}"
+  ]
+ },
+ "tone.lively": {
+  "uses": [
+   "src/renderer/src/components/letters/letter-settings.tsx: text={(tone) => t(`tone.${tone}`)}",
+   "src/renderer/src/components/letters/letter-settings.tsx: options={LETTER_TONES.map((value) => ({ value, label: t(`tone.${value}`) }))}"
+  ],
+  "note": "Tone of a cover letter: lively, energetic."
+ },
+ "opening.why_company": {
+  "uses": [
+   "src/renderer/src/components/letters/letter-settings.tsx: text={(opening) => t(`opening.${opening}`)}"
+  ]
+ },
+ "opening.about_me": {
+  "uses": [
+   "src/renderer/src/components/letters/letter-settings.tsx: text={(opening) => t(`opening.${opening}`)}"
+  ]
+ },
+ "opening.the_role": {
+  "uses": [
+   "src/renderer/src/components/letters/letter-settings.tsx: text={(opening) => t(`opening.${opening}`)}"
+  ]
+ },
+ "opening.story": {
+  "uses": [
+   "src/renderer/src/components/letters/letter-settings.tsx: text={(opening) => t(`opening.${opening}`)}"
+  ]
+ },
+ "body.achievements": {
+  "uses": [
+   "src/renderer/src/components/letters/letter-settings.tsx: text={(body) => t(`body.${body}`)}"
+  ]
+ },
+ "body.story": {
+  "uses": [
+   "src/renderer/src/components/letters/letter-settings.tsx: text={(body) => t(`body.${body}`)}"
+  ]
+ },
+ "body.skills": {
+  "uses": [
+   "src/renderer/src/components/letters/letter-settings.tsx: text={(body) => t(`body.${body}`)}"
+  ]
+ },
+ "body.bullets": {
+  "uses": [
+   "src/renderer/src/components/letters/letter-settings.tsx: text={(body) => t(`body.${body}`)}"
+  ]
+ },
+ "length.short": {
+  "uses": [
+   "src/renderer/src/components/letters/letter-settings.tsx: options={LETTER_LENGTHS.map((value) => ({ value, label: t(`length.${value}`) }))}"
+  ]
+ },
+ "length.medium": {
+  "uses": [
+   "src/renderer/src/components/letters/letter-settings.tsx: options={LETTER_LENGTHS.map((value) => ({ value, label: t(`length.${value}`) }))}"
+  ]
+ },
+ "length.long": {
+  "uses": [
+   "src/renderer/src/components/letters/letter-settings.tsx: options={LETTER_LENGTHS.map((value) => ({ value, label: t(`length.${value}`) }))}"
+  ]
+ },
+ "choice.legend": {
+  "uses": [
+   "src/renderer/src/components/letters/letter-settings.tsx: legend={t('choice.legend')}"
+  ]
+ },
+ "choice.default": {
+  "uses": [
+   "src/renderer/src/components/letters/letter-settings.tsx: (value) => [value, t(`choice.${value}`)] as const,"
+  ]
+ },
+ "choice.suggest": {
+  "uses": [
+   "src/renderer/src/components/letters/letter-settings.tsx: (value) => [value, t(`choice.${value}`)] as const,"
+  ]
+ },
+ "choice.ask": {
+  "uses": [
+   "src/renderer/src/components/letters/letter-settings.tsx: (value) => [value, t(`choice.${value}`)] as const,"
+  ]
+ },
+ "builtIn.title": {
+  "uses": [
+   "src/renderer/src/components/letters/letter-settings.tsx: <h3 className=\"mt-8 text-xl font-bold\">{t('builtIn.title')}</h3>"
+  ]
+ },
+ "builtIn.about": {
+  "uses": [
+   "src/renderer/src/components/letters/letter-settings.tsx: <p className=\"mt-2\">{t('builtIn.about')}</p>"
+  ]
+ },
+ "builtIn.name": {
+  "uses": [
+   "src/renderer/src/components/letters/style-text.tsx: style === null ? t('builtIn.name') : style.name?.trim() || t('styles.unnamed', { number });"
+  ]
+ },
+ "builtIn.tone": {
+  "uses": [
+   "src/renderer/src/components/letters/letter-settings.tsx: label={t('builtIn.tone')}"
+  ]
+ },
+ "builtIn.length": {
+  "uses": [
+   "src/renderer/src/components/letters/letter-settings.tsx: label={t('builtIn.length')}"
+  ]
+ },
+ "keep": {
+  "uses": [
+   "src/renderer/src/components/letters/letter-settings.tsx: cancelLabel={t('keep')}",
+   "src/renderer/src/components/letters/letter-settings.tsx: cancelLabel={t('keep')}"
+  ]
+ }
+}

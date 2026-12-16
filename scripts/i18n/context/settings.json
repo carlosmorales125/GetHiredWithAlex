@@ -1,0 +1,1124 @@
+{
+ "title": {
+  "uses": [
+   "src/renderer/src/lib/job-name.ts: export function jobName({ title, url }: Pick<JobSummary, 'title' | 'url'>): string | null {",
+   "src/renderer/src/routes/about.tsx: <Screen name={t('common:nav.about')} heading={t('title')} takeFocus={takeFocus}>"
+  ]
+ },
+ "contents": {
+  "uses": [
+   "src/renderer/src/routes/settings.tsx: <nav aria-label={t('contents')} className=\"mt-4\">",
+   "src/renderer/src/components/applications/tracking.tsx: <div key={key} className=\"contents\">"
+  ]
+ },
+ "saveError": {
+  "uses": [
+   "src/renderer/src/routes/onboarding.tsx: <ProblemText>{t('saveError')}</ProblemText>",
+   "src/renderer/src/components/letters/letter-settings.tsx: <ProblemText>{t('settings:saveError')}</ProblemText>"
+  ]
+ },
+ "providers.title": {
+  "uses": [
+   "src/renderer/src/routes/settings.tsx: <Section id=\"providers\" title={t('providers.title')}>"
+  ]
+ },
+ "providers.description": {
+  "uses": [
+   "src/renderer/src/routes/settings.tsx: <p className=\"mt-3\">{t('providers.description')}</p>"
+  ]
+ },
+ "openRouter.title": {
+  "uses": [
+   "src/renderer/src/components/settings/openrouter-settings.tsx: {t('openRouter.title')}"
+  ]
+ },
+ "openRouter.description": {
+  "uses": [
+   "src/renderer/src/components/settings/openrouter-settings.tsx: <p className=\"mt-2\">{t('openRouter.description')}</p>"
+  ]
+ },
+ "openRouter.connect": {
+  "uses": [
+   "src/renderer/src/components/settings/openrouter-settings.tsx: <Button onClick={() => connect.mutate()}>{t('openRouter.connect')}</Button>"
+  ]
+ },
+ "openRouter.waiting": {
+  "uses": [
+   "src/renderer/src/components/settings/openrouter-settings.tsx: <p role=\"status\">{t('openRouter.waiting')}</p>"
+  ]
+ },
+ "openRouter.cancel": {
+  "uses": [
+   "src/renderer/src/components/settings/openrouter-settings.tsx: {t('openRouter.cancel')}"
+  ]
+ },
+ "openRouter.connected": {
+  "uses": [
+   "src/renderer/src/components/settings/openrouter-settings.tsx: <span>{t('openRouter.connected', { ending: status.keyEnding ?? '' })}</span>"
+  ]
+ },
+ "openRouter.connectedAnnouncement": {
+  "uses": [
+   "src/renderer/src/components/settings/openrouter-settings.tsx: announce(t('openRouter.connectedAnnouncement'));",
+   "src/renderer/src/components/settings/openrouter-settings.tsx: onSuccess: () => settle(t('openRouter.connectedAnnouncement')),"
+  ]
+ },
+ "openRouter.notSaved": {
+  "uses": [
+   "src/renderer/src/components/settings/openrouter-settings.tsx: {!status.saved && <p className=\"mt-2\">{t('openRouter.notSaved')}</p>}"
+  ]
+ },
+ "openRouter.freeRequests": {
+  "uses": [
+   "src/renderer/src/components/settings/openrouter-settings.tsx: t('openRouter.freeRequests'),"
+  ]
+ },
+ "openRouter.freeRequestsValue": {
+  "uses": [
+   "src/renderer/src/components/settings/openrouter-settings.tsx: t('openRouter.freeRequestsValue', {"
+  ]
+ },
+ "openRouter.usage": {
+  "uses": [
+   "src/renderer/src/components/settings/openrouter-settings.tsx: rows.push([t('openRouter.usage'), format.currency(account.usage, 'USD')]);"
+  ]
+ },
+ "openRouter.limitRemaining": {
+  "uses": [
+   "src/renderer/src/components/settings/openrouter-settings.tsx: rows.push([t('openRouter.limitRemaining'), format.currency(account.limitRemaining, 'USD')]);"
+  ]
+ },
+ "openRouter.expires": {
+  "uses": [
+   "src/renderer/src/components/settings/openrouter-settings.tsx: rows.push([t('openRouter.expires'), format.date(new Date(account.expiresAt))]);"
+  ]
+ },
+ "openRouter.check": {
+  "uses": [
+   "src/renderer/src/components/settings/openrouter-settings.tsx: {t('openRouter.check')}"
+  ]
+ },
+ "openRouter.checkSuccess": {
+  "uses": [
+   "src/renderer/src/components/settings/openrouter-settings.tsx: onSuccess: (_status, byUser) => byUser && announce(t('openRouter.checkSuccess')),",
+   "src/renderer/src/components/settings/openrouter-settings.tsx: {check.isSuccess && check.variables && <p>{t('openRouter.checkSuccess')}</p>}"
+  ]
+ },
+ "openRouter.remove": {
+  "uses": [
+   "src/renderer/src/components/settings/openrouter-settings.tsx: {t('openRouter.remove')}"
+  ]
+ },
+ "openRouter.removed": {
+  "uses": [
+   "src/renderer/src/components/settings/openrouter-settings.tsx: settle(t('openRouter.removed'));"
+  ]
+ },
+ "openRouter.manage": {
+  "uses": [
+   "src/renderer/src/components/settings/openrouter-settings.tsx: <ExternalLink to=\"openRouterKeys\">{t('openRouter.manage')}</ExternalLink>"
+  ]
+ },
+ "openRouter.privacy": {
+  "uses": [
+   "src/renderer/src/components/settings/openrouter-settings.tsx: <p className=\"mt-8\">{t('openRouter.privacy')}</p>"
+  ]
+ },
+ "openRouter.privacyLink": {
+  "uses": [
+   "src/renderer/src/components/settings/openrouter-settings.tsx: <ExternalLink to=\"openRouterPrivacy\">{t('openRouter.privacyLink')}</ExternalLink>"
+  ]
+ },
+ "openRouter.weakProtection": {
+  "uses": [
+   "src/renderer/src/components/settings/openrouter-settings.tsx: <p>{t('openRouter.weakProtection')}</p>"
+  ]
+ },
+ "openRouter.noProtection": {
+  "uses": [
+   "src/renderer/src/components/settings/openrouter-settings.tsx: {status.protection === 'none' && <p className=\"mt-4\">{t('openRouter.noProtection')}</p>}"
+  ]
+ },
+ "openRouter.rememberWeak": {
+  "uses": [
+   "src/renderer/src/components/settings/openrouter-settings.tsx: {t('openRouter.rememberWeak')}"
+  ]
+ },
+ "openRouter.use": {
+  "uses": [
+   "src/renderer/src/components/settings/openrouter-settings.tsx: label={t('openRouter.use')}"
+  ]
+ },
+ "paste.open": {
+  "uses": [
+   "src/renderer/src/components/settings/openrouter-settings.tsx: {replace ? t('paste.openReplace') : t('paste.open')}"
+  ]
+ },
+ "paste.openReplace": {
+  "uses": [
+   "src/renderer/src/components/settings/openrouter-settings.tsx: {replace ? t('paste.openReplace') : t('paste.open')}"
+  ]
+ },
+ "paste.step1": {
+  "uses": [
+   "src/renderer/src/components/settings/openrouter-settings.tsx: {t('paste.step1')} <ExternalLink to=\"openRouterKeys\">{t('paste.link')}</ExternalLink>"
+  ]
+ },
+ "paste.step2": {
+  "uses": [
+   "src/renderer/src/components/settings/openrouter-settings.tsx: <li>{t('paste.step2')}</li>"
+  ]
+ },
+ "paste.step3": {
+  "uses": [
+   "src/renderer/src/components/settings/openrouter-settings.tsx: <li>{t('paste.step3')}</li>"
+  ]
+ },
+ "paste.link": {
+  "uses": [
+   "src/renderer/src/components/settings/openrouter-settings.tsx: {t('paste.step1')} <ExternalLink to=\"openRouterKeys\">{t('paste.link')}</ExternalLink>"
+  ]
+ },
+ "paste.label": {
+  "uses": [
+   "src/renderer/src/components/jobs/job-list.tsx: {t('paste.label')}",
+   "src/renderer/src/components/settings/openrouter-settings.tsx: {t('paste.label')}"
+  ]
+ },
+ "paste.save": {
+  "uses": [
+   "src/renderer/src/components/jobs/job-list.tsx: confirmLabel={t('paste.save')}",
+   "src/renderer/src/components/settings/openrouter-settings.tsx: <Button type=\"submit\">{save.isPending ? t('paste.saving') : t('paste.save')}</Button>"
+  ]
+ },
+ "paste.saving": {
+  "uses": [
+   "src/renderer/src/components/settings/openrouter-settings.tsx: <Button type=\"submit\">{save.isPending ? t('paste.saving') : t('paste.save')}</Button>"
+  ]
+ },
+ "removeDialog.title": {
+  "uses": [
+   "src/renderer/src/components/settings/openrouter-settings.tsx: title={t('removeDialog.title', { ending: status.keyEnding ?? '' })}"
+  ]
+ },
+ "removeDialog.message": {
+  "uses": [
+   "src/renderer/src/components/settings/openrouter-settings.tsx: message={t('removeDialog.message')}"
+  ]
+ },
+ "removeDialog.confirm": {
+  "uses": [
+   "src/renderer/src/components/settings/openrouter-settings.tsx: confirmLabel={t('removeDialog.confirm')}"
+  ]
+ },
+ "removeDialog.cancel": {
+  "uses": [
+   "src/renderer/src/components/settings/openrouter-settings.tsx: cancelLabel={t('removeDialog.cancel')}"
+  ]
+ },
+ "problem.bad_key": {
+  "uses": [
+   "src/renderer/src/components/add-files.tsx: ? t(`problem.${problem}`, { file: file.name })",
+   "src/renderer/src/components/add-files.tsx: <ProblemText>{t(`problem.${problem}`, { file })}</ProblemText>"
+  ]
+ },
+ "problem.offline": {
+  "uses": [
+   "src/renderer/src/components/add-files.tsx: ? t(`problem.${problem}`, { file: file.name })",
+   "src/renderer/src/components/add-files.tsx: <ProblemText>{t(`problem.${problem}`, { file })}</ProblemText>"
+  ]
+ },
+ "problem.service": {
+  "uses": [
+   "src/renderer/src/components/add-files.tsx: ? t(`problem.${problem}`, { file: file.name })",
+   "src/renderer/src/components/add-files.tsx: <ProblemText>{t(`problem.${problem}`, { file })}</ProblemText>"
+  ]
+ },
+ "problem.denied": {
+  "uses": [
+   "src/renderer/src/components/add-files.tsx: ? t(`problem.${problem}`, { file: file.name })",
+   "src/renderer/src/components/add-files.tsx: <ProblemText>{t(`problem.${problem}`, { file })}</ProblemText>"
+  ]
+ },
+ "problem.timeout": {
+  "uses": [
+   "src/renderer/src/components/add-files.tsx: ? t(`problem.${problem}`, { file: file.name })",
+   "src/renderer/src/components/add-files.tsx: <ProblemText>{t(`problem.${problem}`, { file })}</ProblemText>"
+  ]
+ },
+ "problem.cancelled": {
+  "uses": [
+   "src/renderer/src/components/add-files.tsx: ? t(`problem.${problem}`, { file: file.name })",
+   "src/renderer/src/components/add-files.tsx: <ProblemText>{t(`problem.${problem}`, { file })}</ProblemText>"
+  ]
+ },
+ "problem.browser": {
+  "uses": [
+   "src/renderer/src/components/add-files.tsx: ? t(`problem.${problem}`, { file: file.name })",
+   "src/renderer/src/components/add-files.tsx: <ProblemText>{t(`problem.${problem}`, { file })}</ProblemText>"
+  ]
+ },
+ "problem.unknown": {
+  "uses": [
+   "src/renderer/src/components/add-files.tsx: ? t(`problem.${problem}`, { file: file.name })",
+   "src/renderer/src/components/add-files.tsx: <ProblemText>{t(`problem.${problem}`, { file })}</ProblemText>"
+  ]
+ },
+ "local.title": {
+  "uses": [
+   "src/renderer/src/components/settings/local-settings.tsx: {t('local.title')}"
+  ]
+ },
+ "local.description": {
+  "uses": [
+   "src/renderer/src/components/settings/local-settings.tsx: <p className=\"mt-2\">{t('local.description')}</p>"
+  ]
+ },
+ "local.use": {
+  "uses": [
+   "src/renderer/src/components/settings/local-settings.tsx: label={t('local.use')}"
+  ]
+ },
+ "local.found": {
+  "uses": [
+   "src/renderer/src/components/settings/local-settings.tsx: <p>{t('local.found', { server: name })}</p>"
+  ]
+ },
+ "local.useFound": {
+  "uses": [
+   "src/renderer/src/components/settings/local-settings.tsx: {t('local.useFound', { server: name })}"
+  ]
+ },
+ "local.server": {
+  "uses": [
+   "src/renderer/src/components/settings/local-settings.tsx: legend={t('local.server')}"
+  ],
+  "note": "Legend: which local AI program (Ollama, LM Studio or another)."
+ },
+ "local.kind.ollama": {
+  "uses": [
+   "src/renderer/src/components/settings/local-settings.tsx: options={LOCAL_SERVER_KINDS.map((value) => [value, t(`local.kind.${value}`)])}",
+   "src/renderer/src/components/settings/local-settings.tsx: const server = t(`local.kind.${kind}`);"
+  ]
+ },
+ "local.kind.lmstudio": {
+  "uses": [
+   "src/renderer/src/components/settings/local-settings.tsx: options={LOCAL_SERVER_KINDS.map((value) => [value, t(`local.kind.${value}`)])}",
+   "src/renderer/src/components/settings/local-settings.tsx: const server = t(`local.kind.${kind}`);"
+  ]
+ },
+ "local.kind.custom": {
+  "uses": [
+   "src/renderer/src/components/settings/local-settings.tsx: options={LOCAL_SERVER_KINDS.map((value) => [value, t(`local.kind.${value}`)])}",
+   "src/renderer/src/components/settings/local-settings.tsx: const server = t(`local.kind.${kind}`);"
+  ]
+ },
+ "local.customHint": {
+  "uses": [
+   "src/renderer/src/components/settings/local-settings.tsx: {kind === 'custom' && <p className=\"mt-2 text-muted-foreground\">{t('local.customHint')}</p>}"
+  ]
+ },
+ "local.address": {
+  "uses": [
+   "src/renderer/src/components/settings/local-settings.tsx: {t('local.address')}"
+  ]
+ },
+ "local.key": {
+  "uses": [
+   "src/renderer/src/components/settings/local-settings.tsx: {t('local.key')}"
+  ]
+ },
+ "local.keepKey": {
+  "uses": [
+   "src/renderer/src/components/settings/local-settings.tsx: {t('local.keepKey')}"
+  ]
+ },
+ "local.save": {
+  "uses": [
+   "src/renderer/src/components/settings/local-settings.tsx: {t('local.save')}"
+  ],
+  "note": "A verb on a button: connect to the local AI program."
+ },
+ "local.addressProblem.invalid": {
+  "uses": [
+   "src/renderer/src/components/settings/local-settings.tsx: `local.addressProblem.${connect.error.message === 'needs_https' ? 'needs_https' : 'invalid'}`,"
+  ]
+ },
+ "local.addressProblem.needs_https": {
+  "uses": [
+   "src/renderer/src/components/settings/local-settings.tsx: `local.addressProblem.${connect.error.message === 'needs_https' ? 'needs_https' : 'invalid'}`,"
+  ]
+ },
+ "local.networkWarning": {
+  "uses": [
+   "src/renderer/src/components/settings/local-settings.tsx: {scope === 'local_network' && <ProblemText>{t('local.networkWarning')}</ProblemText>}"
+  ]
+ },
+ "local.internetWarning": {
+  "uses": [
+   "src/renderer/src/components/settings/local-settings.tsx: {scope === 'internet' && <ProblemText>{t('local.internetWarning')}</ProblemText>}"
+  ]
+ },
+ "local.checking": {
+  "uses": [
+   "src/renderer/src/components/settings/local-settings.tsx: {models.isFetching && <p>{t('local.checking')}</p>}"
+  ]
+ },
+ "local.state.running": {
+  "uses": [
+   "src/renderer/src/components/settings/local-settings.tsx: <span>{t('local.state.running', { count: local.models.length })}</span>"
+  ]
+ },
+ "local.state.not_running": {
+  "uses": [
+   "src/renderer/src/components/settings/local-settings.tsx: <ProblemText>{t(`local.state.${local.state}`, { server })}</ProblemText>"
+  ]
+ },
+ "local.state.needs_key": {
+  "uses": [
+   "src/renderer/src/components/settings/local-settings.tsx: <ProblemText>{t(`local.state.${local.state}`, { server })}</ProblemText>"
+  ]
+ },
+ "local.state.not_recognized": {
+  "uses": [
+   "src/renderer/src/components/settings/local-settings.tsx: <ProblemText>{t(`local.state.${local.state}`, { server })}</ProblemText>"
+  ]
+ },
+ "local.checkAgain": {
+  "uses": [
+   "src/renderer/src/components/settings/local-settings.tsx: {t('local.checkAgain')}"
+  ]
+ },
+ "local.models": {
+  "uses": [
+   "src/renderer/src/components/settings/local-settings.tsx: <h4 className=\"mt-6 font-semibold\">{t('local.models')}</h4>"
+  ]
+ },
+ "local.test": {
+  "uses": [
+   "src/renderer/src/components/settings/local-settings.tsx: {testing ? t('local.stopTest') : t('local.test')}{' '}"
+  ],
+  "note": "A verb on a button: try the connection."
+ },
+ "local.testing": {
+  "uses": [
+   "src/renderer/src/components/settings/local-settings.tsx: announce(t('local.testing', { model }));"
+  ]
+ },
+ "local.stopTest": {
+  "uses": [
+   "src/renderer/src/components/settings/local-settings.tsx: {testing ? t('local.stopTest') : t('local.test')}{' '}"
+  ]
+ },
+ "local.testDone": {
+  "uses": [
+   "src/renderer/src/components/settings/local-settings.tsx: announce(t('local.testDone', { model }));"
+  ]
+ },
+ "local.testFailed": {
+  "uses": [
+   "src/renderer/src/components/settings/local-settings.tsx: onError: (_error, model) => announce(t('local.testFailed', { model })),",
+   "src/renderer/src/components/settings/local-settings.tsx: <ProblemText>{t('local.testFailed', { model: test.variables })}</ProblemText>"
+  ]
+ },
+ "local.downloads": {
+  "uses": [
+   "src/renderer/src/components/settings/local-settings.tsx: <h4 className=\"mt-6 font-semibold\">{t('local.downloads')}</h4>"
+  ]
+ },
+ "local.downloadsHint": {
+  "uses": [
+   "src/renderer/src/components/settings/local-settings.tsx: <p className=\"mt-1 text-muted-foreground\">{t('local.downloadsHint')}</p>"
+  ]
+ },
+ "local.download": {
+  "uses": [
+   "src/renderer/src/components/settings/local-settings.tsx: {t('local.download', { model })}"
+  ]
+ },
+ "local.downloadSize": {
+  "uses": [
+   "src/renderer/src/components/settings/local-settings.tsx: <span className=\"block font-normal\">{t('local.downloadSize', { size })}</span>"
+  ]
+ },
+ "local.downloadTitle": {
+  "uses": [
+   "src/renderer/src/components/settings/local-settings.tsx: title={t('local.downloadTitle', { model })}"
+  ]
+ },
+ "local.downloadMessage": {
+  "uses": [
+   "src/renderer/src/components/settings/local-settings.tsx: message={t('local.downloadMessage', { size })}"
+  ]
+ },
+ "local.downloadConfirm": {
+  "uses": [
+   "src/renderer/src/components/settings/local-settings.tsx: confirmLabel={t('local.downloadConfirm')}"
+  ]
+ },
+ "local.downloadCancel": {
+  "uses": [
+   "src/renderer/src/components/settings/local-settings.tsx: cancelLabel={t('local.downloadCancel')}"
+  ]
+ },
+ "local.downloading": {
+  "uses": [
+   "src/renderer/src/components/settings/local-settings.tsx: {t('local.downloading', { model: download.variables })}"
+  ]
+ },
+ "local.stopDownload": {
+  "uses": [
+   "src/renderer/src/components/settings/local-settings.tsx: {t('local.stopDownload')}"
+  ]
+ },
+ "local.downloadDone": {
+  "uses": [
+   "src/renderer/src/components/settings/local-settings.tsx: if (result === 'done') announce(t('local.downloadDone', { model }));"
+  ]
+ },
+ "local.downloadFailed": {
+  "uses": [
+   "src/renderer/src/components/settings/local-settings.tsx: onError: (_error, model) => announce(t('local.downloadFailed', { model })),",
+   "src/renderer/src/components/settings/local-settings.tsx: <ProblemText>{t('local.downloadFailed', { model: download.variables })}</ProblemText>"
+  ]
+ },
+ "local.context": {
+  "uses": [
+   "src/renderer/src/components/settings/local-settings.tsx: {t('local.context')}"
+  ]
+ },
+ "local.contextHint": {
+  "uses": [
+   "src/renderer/src/components/settings/local-settings.tsx: <p className=\"mt-2 text-muted-foreground\">{t('local.contextHint')}</p>"
+  ]
+ },
+ "local.words": {
+  "uses": [
+   "src/renderer/src/components/settings/local-settings.tsx: label: t('local.words', { words: format.number(wordsFor(tokens)) }),"
+  ]
+ },
+ "local.none": {
+  "uses": [
+   "src/renderer/src/components/settings/local-settings.tsx: <p className=\"mt-4\">{t('local.none')}</p>"
+  ]
+ },
+ "local.lookAgain": {
+  "uses": [
+   "src/renderer/src/components/settings/local-settings.tsx: {t('local.lookAgain')}"
+  ]
+ },
+ "local.getOllama": {
+  "uses": [
+   "src/renderer/src/components/settings/local-settings.tsx: <ExternalLink to=\"ollama\">{t('local.getOllama')}</ExternalLink>"
+  ]
+ },
+ "local.getLmStudio": {
+  "uses": [
+   "src/renderer/src/components/settings/local-settings.tsx: <ExternalLink to=\"lmStudio\">{t('local.getLmStudio')}</ExternalLink>"
+  ]
+ },
+ "models.title": {
+  "uses": [
+   "src/renderer/src/components/settings/model-settings.tsx: <Section id=\"models\" title={t('models.title')}>"
+  ]
+ },
+ "models.description": {
+  "uses": [
+   "src/renderer/src/components/settings/model-settings.tsx: <p className=\"mt-3\">{t('models.description')}</p>"
+  ]
+ },
+ "models.task.resume": {
+  "uses": [
+   "src/renderer/src/lib/model-texts.ts: return t(`models.${places[model.runs]}`);",
+   "src/renderer/src/components/settings/local-settings.tsx: label={t(`models.task.${task}`)}"
+  ]
+ },
+ "models.task.cover_letter": {
+  "uses": [
+   "src/renderer/src/lib/model-texts.ts: return t(`models.${places[model.runs]}`);",
+   "src/renderer/src/components/settings/local-settings.tsx: label={t(`models.task.${task}`)}"
+  ]
+ },
+ "models.task.apply": {
+  "uses": [
+   "src/renderer/src/lib/model-texts.ts: return t(`models.${places[model.runs]}`);",
+   "src/renderer/src/components/settings/local-settings.tsx: label={t(`models.task.${task}`)}"
+  ]
+ },
+ "models.automatic": {
+  "uses": [
+   "src/renderer/src/components/settings/model-settings.tsx: {automatic && <p className=\"text-muted-foreground\">{t('models.automatic')}</p>}"
+  ]
+ },
+ "models.none": {
+  "uses": [
+   "src/renderer/src/components/settings/model-settings.tsx: <p>{models.length > 0 ? t('models.noneAble') : t('models.none')}</p>"
+  ]
+ },
+ "models.noneAble": {
+  "uses": [
+   "src/renderer/src/components/settings/model-settings.tsx: <p>{models.length > 0 ? t('models.noneAble') : t('models.none')}</p>"
+  ]
+ },
+ "models.local": {
+  "uses": [
+   "src/renderer/src/lib/model-texts.ts: return t(`models.${places[model.runs]}`);"
+  ]
+ },
+ "models.ownServer": {
+  "uses": [
+   "src/renderer/src/lib/model-texts.ts: return t(`models.${places[model.runs]}`);"
+  ]
+ },
+ "models.passedOn": {
+  "uses": [
+   "src/renderer/src/lib/model-texts.ts: return t(`models.${places[model.runs]}`);"
+  ]
+ },
+ "models.free": {
+  "uses": [
+   "src/renderer/src/lib/model-texts.ts: if (isFree(model)) return t('models.free');"
+  ]
+ },
+ "models.cost": {
+  "uses": [
+   "src/renderer/src/lib/model-texts.ts: return t('models.cost', { cost: money(cost.usual) });"
+  ]
+ },
+ "models.costRange": {
+  "uses": [
+   "src/renderer/src/lib/model-texts.ts: return t('models.costRange', { cost: money(cost.usual), highest: money(cost.highest) });"
+  ]
+ },
+ "models.unlisted": {
+  "uses": [
+   "src/renderer/src/components/settings/model-settings.tsx: {model ? texts.price(model) : t('models.unlisted')}"
+  ]
+ },
+ "models.change": {
+  "uses": [
+   "src/renderer/src/components/settings/model-picker.tsx: {t('models.change')}"
+  ],
+  "note": "A verb on a button: change the model."
+ },
+ "models.changeLabel": {
+  "uses": [
+   "src/renderer/src/components/settings/model-picker.tsx: aria-label={t('models.changeLabel', { task: t(`models.task.${task}`) })}"
+  ]
+ },
+ "models.cheaper": {
+  "uses": [
+   "src/renderer/src/components/settings/model-settings.tsx: {t('models.cheaper', {"
+  ]
+ },
+ "models.cheaperUse": {
+  "uses": [
+   "src/renderer/src/components/settings/model-settings.tsx: {t('models.cheaperUse')}"
+  ]
+ },
+ "models.reset": {
+  "uses": [
+   "src/renderer/src/components/settings/model-settings.tsx: {t('models.reset')}"
+  ]
+ },
+ "models.resetDone": {
+  "uses": [
+   "src/renderer/src/components/settings/model-settings.tsx: { onSuccess: () => announce(t('models.resetDone')) },"
+  ]
+ },
+ "models.estimate": {
+  "uses": [
+   "src/renderer/src/components/settings/model-settings.tsx: <p>{t('models.estimate')}</p>"
+  ]
+ },
+ "models.limits": {
+  "uses": [
+   "src/renderer/src/components/settings/model-settings.tsx: {t('models.limits', {"
+  ]
+ },
+ "models.old": {
+  "uses": [
+   "src/renderer/src/components/settings/model-settings.tsx: {overview.openRouter.state === 'old' && <p>{t('models.old')}</p>}"
+  ]
+ },
+ "models.unavailable": {
+  "uses": [
+   "src/renderer/src/components/settings/model-settings.tsx: {overview.openRouter.state === 'unavailable' && <p>{t('models.unavailable')}</p>}"
+  ]
+ },
+ "models.problem.no_tools": {
+  "uses": [
+   "src/renderer/src/lib/model-texts.ts: return t(`models.${places[model.runs]}`);",
+   "src/renderer/src/lib/model-texts.ts: t(`models.problem.${problem}`, { words: format.number(wordsFor(TASK_NEEDS[task].context)) }),"
+  ]
+ },
+ "models.problem.small_context": {
+  "uses": [
+   "src/renderer/src/lib/model-texts.ts: return t(`models.${places[model.runs]}`);",
+   "src/renderer/src/lib/model-texts.ts: t(`models.problem.${problem}`, { words: format.number(wordsFor(TASK_NEEDS[task].context)) }),"
+  ]
+ },
+ "models.problem.too_big": {
+  "uses": [
+   "src/renderer/src/lib/model-texts.ts: return t(`models.${places[model.runs]}`);",
+   "src/renderer/src/lib/model-texts.ts: t(`models.problem.${problem}`, { words: format.number(wordsFor(TASK_NEEDS[task].context)) }),"
+  ]
+ },
+ "models.problem.untested": {
+  "uses": [
+   "src/renderer/src/lib/model-texts.ts: return t(`models.${places[model.runs]}`);",
+   "src/renderer/src/lib/model-texts.ts: t(`models.problem.${problem}`, { words: format.number(wordsFor(TASK_NEEDS[task].context)) }),"
+  ]
+ },
+ "models.problem.sends_out": {
+  "uses": [
+   "src/renderer/src/lib/model-texts.ts: return t(`models.${places[model.runs]}`);",
+   "src/renderer/src/lib/model-texts.ts: t(`models.problem.${problem}`, { words: format.number(wordsFor(TASK_NEEDS[task].context)) }),"
+  ]
+ },
+ "models.problem.unknown_context": {
+  "uses": [
+   "src/renderer/src/lib/model-texts.ts: return t(`models.${places[model.runs]}`);",
+   "src/renderer/src/lib/model-texts.ts: t(`models.problem.${problem}`, { words: format.number(wordsFor(TASK_NEEDS[task].context)) }),"
+  ]
+ },
+ "details.title": {
+  "uses": [
+   "src/renderer/src/routes/settings.tsx: <Section id=\"details\" title={t('details.title')}>"
+  ]
+ },
+ "details.description": {
+  "uses": [
+   "src/renderer/src/routes/settings.tsx: <p className=\"mt-3\">{t('details.description')}</p>"
+  ]
+ },
+ "details.open": {
+  "uses": [
+   "src/renderer/src/routes/settings.tsx: {t('details.open')}"
+  ]
+ },
+ "picker.title": {
+  "uses": [
+   "src/renderer/src/components/settings/model-picker.tsx: {t('picker.title')}"
+  ]
+ },
+ "picker.search": {
+  "uses": [
+   "src/renderer/src/components/settings/model-picker.tsx: {t('picker.search')}"
+  ]
+ },
+ "picker.use": {
+  "uses": [
+   "src/renderer/src/components/settings/model-picker.tsx: {t('picker.use')}"
+  ]
+ },
+ "picker.cancel": {
+  "uses": [
+   "src/renderer/src/components/settings/model-picker.tsx: {t('picker.cancel')}"
+  ]
+ },
+ "picker.results": {
+  "uses": [
+   "src/renderer/src/components/settings/model-picker.tsx: : t('picker.results', { count: matches.length })}"
+  ]
+ },
+ "picker.limited": {
+  "uses": [
+   "src/renderer/src/components/settings/model-picker.tsx: ? t('picker.limited', { shown: SHOWN, count: matches.length })"
+  ]
+ },
+ "picker.legend": {
+  "uses": [
+   "src/renderer/src/components/settings/model-picker.tsx: <legend className=\"sr-only\">{t('picker.legend')}</legend>"
+  ]
+ },
+ "resumes.title": {
+  "uses": [
+   "src/renderer/src/routes/settings.tsx: <Section id=\"resumes\" title={t('resumes.title')}>"
+  ]
+ },
+ "resumes.description": {
+  "uses": [
+   "src/renderer/src/routes/settings.tsx: <p className=\"mt-3\">{t('resumes.description')}</p>"
+  ]
+ },
+ "runError.no_model": {
+  "uses": [
+   "src/renderer/src/components/personal/draft.tsx: {run.error ? settingsT(`runError.${run.error}`) : t('draft.stopped')}"
+  ]
+ },
+ "runError.bad_key": {
+  "uses": [
+   "src/renderer/src/components/personal/draft.tsx: {run.error ? settingsT(`runError.${run.error}`) : t('draft.stopped')}"
+  ]
+ },
+ "runError.no_credits": {
+  "uses": [
+   "src/renderer/src/components/personal/draft.tsx: {run.error ? settingsT(`runError.${run.error}`) : t('draft.stopped')}"
+  ]
+ },
+ "runError.rate_limited": {
+  "uses": [
+   "src/renderer/src/components/personal/draft.tsx: {run.error ? settingsT(`runError.${run.error}`) : t('draft.stopped')}"
+  ]
+ },
+ "runError.daily_limit": {
+  "uses": [
+   "src/renderer/src/components/personal/draft.tsx: {run.error ? settingsT(`runError.${run.error}`) : t('draft.stopped')}"
+  ]
+ },
+ "runError.data_policy": {
+  "uses": [
+   "src/renderer/src/components/personal/draft.tsx: {run.error ? settingsT(`runError.${run.error}`) : t('draft.stopped')}"
+  ]
+ },
+ "runError.prompt_too_long": {
+  "uses": [
+   "src/renderer/src/components/personal/draft.tsx: {run.error ? settingsT(`runError.${run.error}`) : t('draft.stopped')}"
+  ]
+ },
+ "runError.model_missing": {
+  "uses": [
+   "src/renderer/src/components/personal/draft.tsx: {run.error ? settingsT(`runError.${run.error}`) : t('draft.stopped')}"
+  ]
+ },
+ "runError.offline": {
+  "uses": [
+   "src/renderer/src/components/personal/draft.tsx: {run.error ? settingsT(`runError.${run.error}`) : t('draft.stopped')}"
+  ]
+ },
+ "runError.local_offline": {
+  "uses": [
+   "src/renderer/src/components/personal/draft.tsx: {run.error ? settingsT(`runError.${run.error}`) : t('draft.stopped')}"
+  ]
+ },
+ "runError.refused": {
+  "uses": [
+   "src/renderer/src/components/personal/draft.tsx: {run.error ? settingsT(`runError.${run.error}`) : t('draft.stopped')}"
+  ]
+ },
+ "runError.service": {
+  "uses": [
+   "src/renderer/src/components/personal/draft.tsx: {run.error ? settingsT(`runError.${run.error}`) : t('draft.stopped')}"
+  ]
+ },
+ "runError.timeout": {
+  "uses": [
+   "src/renderer/src/components/personal/draft.tsx: {run.error ? settingsT(`runError.${run.error}`) : t('draft.stopped')}"
+  ]
+ },
+ "runError.bad_answer": {
+  "uses": [
+   "src/renderer/src/components/personal/draft.tsx: {run.error ? settingsT(`runError.${run.error}`) : t('draft.stopped')}"
+  ]
+ },
+ "runError.unknown": {
+  "uses": [
+   "src/renderer/src/components/personal/draft.tsx: {run.error ? settingsT(`runError.${run.error}`) : t('draft.stopped')}"
+  ]
+ },
+ "agent.title": {
+  "uses": [
+   "src/renderer/src/components/settings/agent-settings.tsx: <Section id=\"agent\" title={t('agent.title')}>"
+  ]
+ },
+ "agent.description": {
+  "uses": [
+   "src/renderer/src/components/settings/agent-settings.tsx: <p className=\"mt-3\">{t('agent.description')}</p>"
+  ]
+ },
+ "agent.label": {
+  "uses": [
+   "src/renderer/src/components/settings/agent-settings.tsx: legend={t('agent.label')}"
+  ]
+ },
+ "agent.ask": {
+  "uses": [
+   "src/renderer/src/components/settings/agent-settings.tsx: options={(['ask', 'always', 'off'] as const).map((mode) => [mode, t(`agent.${mode}`)])}"
+  ]
+ },
+ "agent.always": {
+  "uses": [
+   "src/renderer/src/components/settings/agent-settings.tsx: options={(['ask', 'always', 'off'] as const).map((mode) => [mode, t(`agent.${mode}`)])}"
+  ]
+ },
+ "agent.off": {
+  "uses": [
+   "src/renderer/src/components/settings/agent-settings.tsx: options={(['ask', 'always', 'off'] as const).map((mode) => [mode, t(`agent.${mode}`)])}"
+  ]
+ },
+ "agent.limits": {
+  "uses": [
+   "src/renderer/src/components/settings/agent-settings.tsx: <legend className=\"font-semibold\">{t('agent.limits')}</legend>"
+  ]
+ },
+ "agent.limitsHint": {
+  "uses": [
+   "src/renderer/src/components/settings/agent-settings.tsx: <p className=\"mt-1\">{t('agent.limitsHint')}</p>"
+  ]
+ },
+ "agent.maxCost": {
+  "uses": [
+   "src/renderer/src/components/settings/agent-settings.tsx: label={t('agent.maxCost')}"
+  ]
+ },
+ "agent.maxSteps": {
+  "uses": [
+   "src/renderer/src/components/settings/agent-settings.tsx: label={t('agent.maxSteps')}"
+  ]
+ },
+ "agent.maxMinutes": {
+  "uses": [
+   "src/renderer/src/components/settings/agent-settings.tsx: label={t('agent.maxMinutes')}"
+  ]
+ },
+ "agent.signIns": {
+  "uses": [
+   "src/renderer/src/components/settings/agent-settings.tsx: <p className=\"mb-2\">{t('agent.signIns')}</p>"
+  ]
+ },
+ "agent.forget": {
+  "uses": [
+   "src/renderer/src/components/settings/agent-settings.tsx: confirmLabel={t('agent.forget')}",
+   "src/renderer/src/components/settings/agent-settings.tsx: {t('agent.forget')}"
+  ]
+ },
+ "agent.keep": {
+  "uses": [
+   "src/renderer/src/components/settings/agent-settings.tsx: cancelLabel={t('agent.keep')}"
+  ]
+ },
+ "agent.forgetTitle": {
+  "uses": [
+   "src/renderer/src/components/settings/agent-settings.tsx: title={t('agent.forgetTitle')}"
+  ]
+ },
+ "agent.forgetText": {
+  "uses": [
+   "src/renderer/src/components/settings/agent-settings.tsx: message={t('agent.forgetText')}"
+  ]
+ },
+ "agent.forgotten": {
+  "uses": [
+   "src/renderer/src/components/settings/agent-settings.tsx: onSuccess: (done) => announce(t(done ? 'agent.forgotten' : 'agent.forgetBusy')),"
+  ]
+ },
+ "agent.forgetBusy": {
+  "uses": [
+   "src/renderer/src/components/settings/agent-settings.tsx: onSuccess: (done) => announce(t(done ? 'agent.forgotten' : 'agent.forgetBusy')),",
+   "src/renderer/src/components/settings/agent-settings.tsx: <ProblemText>{t('agent.forgetBusy')}</ProblemText>"
+  ]
+ },
+ "appearance.title": {
+  "uses": [
+   "src/renderer/src/components/settings/appearance-settings.tsx: <Section id=\"appearance\" title={t('appearance.title')}>"
+  ]
+ },
+ "appearance.theme": {
+  "uses": [
+   "src/renderer/src/components/settings/appearance-settings.tsx: legend={t('appearance.theme')}"
+  ]
+ },
+ "appearance.themeOption.system": {
+  "uses": [
+   "src/renderer/src/components/settings/appearance-settings.tsx: t(`appearance.themeOption.${theme}`),"
+  ]
+ },
+ "appearance.themeOption.light": {
+  "uses": [
+   "src/renderer/src/components/settings/appearance-settings.tsx: t(`appearance.themeOption.${theme}`),"
+  ]
+ },
+ "appearance.themeOption.dark": {
+  "uses": [
+   "src/renderer/src/components/settings/appearance-settings.tsx: t(`appearance.themeOption.${theme}`),"
+  ]
+ },
+ "appearance.highContrast": {
+  "uses": [
+   "src/renderer/src/components/settings/appearance-settings.tsx: label={t('appearance.highContrast')}"
+  ]
+ },
+ "appearance.fontScale": {
+  "uses": [
+   "src/renderer/src/components/settings/appearance-settings.tsx: {t('appearance.fontScale')}"
+  ]
+ },
+ "appearance.smaller": {
+  "uses": [
+   "src/renderer/src/components/settings/appearance-settings.tsx: aria-label={t('appearance.smaller')}"
+  ]
+ },
+ "appearance.larger": {
+  "uses": [
+   "src/renderer/src/components/settings/appearance-settings.tsx: aria-label={t('appearance.larger')}"
+  ]
+ },
+ "appearance.preview": {
+  "uses": [
+   "src/renderer/src/components/settings/appearance-settings.tsx: {t('appearance.preview')}"
+  ]
+ },
+ "appearance.font": {
+  "uses": [
+   "src/renderer/src/components/settings/appearance-settings.tsx: legend={t('appearance.font')}"
+  ]
+ },
+ "appearance.fontOption.hyperlegible": {
+  "uses": [
+   "src/renderer/src/components/settings/appearance-settings.tsx: t(`appearance.fontOption.${font}`),"
+  ]
+ },
+ "appearance.fontOption.system": {
+  "uses": [
+   "src/renderer/src/components/settings/appearance-settings.tsx: t(`appearance.fontOption.${font}`),"
+  ]
+ },
+ "appearance.spacing": {
+  "uses": [
+   "src/renderer/src/components/settings/appearance-settings.tsx: legend={t('appearance.spacing')}"
+  ]
+ },
+ "appearance.spacingOption.normal": {
+  "uses": [
+   "src/renderer/src/components/settings/appearance-settings.tsx: t(`appearance.spacingOption.${spacing}`),"
+  ]
+ },
+ "appearance.spacingOption.relaxed": {
+  "uses": [
+   "src/renderer/src/components/settings/appearance-settings.tsx: t(`appearance.spacingOption.${spacing}`),"
+  ]
+ },
+ "appearance.spacingOption.loose": {
+  "uses": [
+   "src/renderer/src/components/settings/appearance-settings.tsx: t(`appearance.spacingOption.${spacing}`),"
+  ],
+  "note": "Text spacing option, the widest of three: normal, relaxed, loose."
+ },
+ "appearance.reduceMotion": {
+  "uses": [
+   "src/renderer/src/components/settings/appearance-settings.tsx: label={t('appearance.reduceMotion')}"
+  ]
+ },
+ "language.title": {
+  "uses": [
+   "src/renderer/src/components/settings/appearance-settings.tsx: <Section id=\"language\" title={t('language.title')}>"
+  ]
+ },
+ "language.interface": {
+  "uses": [
+   "src/renderer/src/components/settings/appearance-settings.tsx: label={t('language.interface')}"
+  ]
+ },
+ "language.system": {
+  "uses": [
+   "src/renderer/src/components/settings/appearance-settings.tsx: options={[{ value: '', label: t('language.system') }, ...availableLanguages.map(toOption)]}"
+  ]
+ },
+ "language.document": {
+  "uses": [
+   "src/renderer/src/components/settings/appearance-settings.tsx: label={t('language.document')}"
+  ]
+ },
+ "language.posting": {
+  "uses": [
+   "src/renderer/src/components/settings/appearance-settings.tsx: options={[{ value: '', label: t('language.posting') }, ...LANGUAGES.map(toOption)]}"
+  ]
+ },
+ "documents.title": {
+  "uses": [
+   "src/renderer/src/components/settings/document-settings.tsx: <Section id=\"documents\" title={t('documents.title')}>"
+  ]
+ },
+ "documents.template": {
+  "uses": [
+   "src/renderer/src/components/settings/document-settings.tsx: label={t('documents.template')}"
+  ]
+ },
+ "documents.clear": {
+  "uses": [
+   "src/renderer/src/components/settings/document-settings.tsx: options={TEMPLATES.map((value) => ({ value, label: t(`documents.${value}`) }))}",
+   "src/renderer/src/components/settings/document-settings.tsx: options={PAGE_SIZES.map((value) => ({ value, label: t(`documents.${value}`) }))}"
+  ]
+ },
+ "documents.compact": {
+  "uses": [
+   "src/renderer/src/components/settings/document-settings.tsx: options={TEMPLATES.map((value) => ({ value, label: t(`documents.${value}`) }))}",
+   "src/renderer/src/components/settings/document-settings.tsx: options={PAGE_SIZES.map((value) => ({ value, label: t(`documents.${value}`) }))}"
+  ]
+ },
+ "documents.pageSize": {
+  "uses": [
+   "src/renderer/src/components/settings/document-settings.tsx: label={t('documents.pageSize')}"
+  ]
+ },
+ "documents.auto": {
+  "uses": [
+   "src/renderer/src/components/settings/document-settings.tsx: options={TEMPLATES.map((value) => ({ value, label: t(`documents.${value}`) }))}",
+   "src/renderer/src/components/settings/document-settings.tsx: options={PAGE_SIZES.map((value) => ({ value, label: t(`documents.${value}`) }))}"
+  ]
+ },
+ "documents.A4": {
+  "uses": [
+   "src/renderer/src/components/settings/document-settings.tsx: options={TEMPLATES.map((value) => ({ value, label: t(`documents.${value}`) }))}",
+   "src/renderer/src/components/settings/document-settings.tsx: options={PAGE_SIZES.map((value) => ({ value, label: t(`documents.${value}`) }))}"
+  ]
+ },
+ "documents.Letter": {
+  "uses": [
+   "src/renderer/src/components/settings/document-settings.tsx: options={TEMPLATES.map((value) => ({ value, label: t(`documents.${value}`) }))}",
+   "src/renderer/src/components/settings/document-settings.tsx: options={PAGE_SIZES.map((value) => ({ value, label: t(`documents.${value}`) }))}"
+  ]
+ },
+ "documents.about": {
+  "uses": [
+   "src/renderer/src/components/settings/document-settings.tsx: <p className=\"mt-3\">{t('documents.about')}</p>"
+  ]
+ },
+ "letters.title": {
+  "uses": [
+   "src/renderer/src/components/letters/letter-settings.tsx: <h3 className=\"mt-8 text-xl font-bold\">{t('letters.title')}</h3>"
+  ]
+ },
+ "queue.title": {
+  "uses": [
+   "src/renderer/src/components/jobs/queue.tsx: {t('queue.title')}",
+   "src/renderer/src/components/settings/queue-settings.tsx: <Section id=\"queue\" title={t('queue.title')}>"
+  ]
+ },
+ "queue.description": {
+  "uses": [
+   "src/renderer/src/components/settings/queue-settings.tsx: <p className=\"mt-3\">{t('queue.description')}</p>"
+  ]
+ },
+ "queue.max": {
+  "uses": [
+   "src/renderer/src/components/settings/queue-settings.tsx: label={t('queue.max')}"
+  ]
+ },
+ "queue.onStart": {
+  "uses": [
+   "src/renderer/src/components/settings/queue-settings.tsx: legend={t('queue.onStart')}"
+  ]
+ },
+ "queue.resume": {
+  "uses": [
+   "src/renderer/src/components/jobs/queue.tsx: {t('queue.resume')}"
+  ]
+ },
+ "queue.ask": {
+  "uses": [
+   "src/renderer/src/components/settings/queue-settings.tsx: options={(['resume', 'ask'] as const).map((mode) => [mode, t(`queue.${mode}`)])}"
+  ]
+ },
+ "queue.tray": {
+  "uses": [
+   "src/renderer/src/components/settings/queue-settings.tsx: label={t('queue.tray')}"
+  ]
+ },
+ "queue.trayHint": {
+  "uses": [
+   "src/renderer/src/components/settings/queue-settings.tsx: <p className=\"mt-1\">{t('queue.trayHint')}</p>"
+  ]
+ }
+}

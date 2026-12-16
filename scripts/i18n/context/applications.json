@@ -1,0 +1,1521 @@
+{
+ "prepare": {
+  "uses": [
+   "src/renderer/src/components/jobs/job-list.tsx: {t('prepare')}",
+   "src/renderer/src/components/jobs/job-list.tsx: {t('prepare')}"
+  ]
+ },
+ "open": {
+  "uses": [
+   "src/renderer/src/components/jobs/job-list.tsx: key: 'view' | 'open' | 'stop' | 'again' | 'byHand',",
+   "src/renderer/src/components/jobs/job-list.tsx: {key === 'open' && <span className=\"sr-only\">{t('common:opensInBrowser')}</span>}"
+  ]
+ },
+ "back": {
+  "uses": [
+   "src/renderer/src/routes/onboarding.tsx: {t('back')}",
+   "src/renderer/src/components/applications/application-view.tsx: {t('back')}"
+  ]
+ },
+ "gone": {
+  "uses": [
+   "src/renderer/src/components/applications/application-view.tsx: <ProblemText>{t('gone')}</ProblemText>"
+  ]
+ },
+ "deletedResume": {
+  "uses": [
+   "src/renderer/src/components/applications/fit.tsx: return (id) => resumes.find((resume) => resume.id === id)?.name ?? t('deletedResume');"
+  ]
+ },
+ "title": {
+  "uses": [
+   "src/renderer/src/lib/job-name.ts: export function jobName({ title, url }: Pick<JobSummary, 'title' | 'url'>): string | null {",
+   "src/renderer/src/routes/about.tsx: <Screen name={t('common:nav.about')} heading={t('title')} takeFocus={takeFocus}>"
+  ]
+ },
+ "problem.job_not_ready": {
+  "uses": [
+   "src/renderer/src/components/add-files.tsx: ? t(`problem.${problem}`, { file: file.name })",
+   "src/renderer/src/components/add-files.tsx: <ProblemText>{t(`problem.${problem}`, { file })}</ProblemText>"
+  ]
+ },
+ "problem.no_resume": {
+  "uses": [
+   "src/renderer/src/components/add-files.tsx: ? t(`problem.${problem}`, { file: file.name })",
+   "src/renderer/src/components/add-files.tsx: <ProblemText>{t(`problem.${problem}`, { file })}</ProblemText>"
+  ]
+ },
+ "status.title": {
+  "uses": [
+   "src/renderer/src/components/applications/application-view.tsx: {t('status.title')}"
+  ]
+ },
+ "status.waiting": {
+  "uses": [
+   "src/renderer/src/routes/history.tsx: t(`status.${application.status}`),",
+   "src/renderer/src/routes/history.tsx: <td className=\"py-2 pe-4\">{t(`status.${application.status}`)}</td>"
+  ]
+ },
+ "status.working": {
+  "uses": [
+   "src/renderer/src/routes/history.tsx: t(`status.${application.status}`),",
+   "src/renderer/src/routes/history.tsx: <td className=\"py-2 pe-4\">{t(`status.${application.status}`)}</td>"
+  ]
+ },
+ "status.question": {
+  "uses": [
+   "src/renderer/src/routes/history.tsx: t(`status.${application.status}`),",
+   "src/renderer/src/routes/history.tsx: <td className=\"py-2 pe-4\">{t(`status.${application.status}`)}</td>"
+  ]
+ },
+ "status.stopped": {
+  "uses": [
+   "src/renderer/src/components/applications/status.tsx: <ProblemText>{error ? t(`settings:runError.${error}`) : t('status.stopped')}</ProblemText>"
+  ]
+ },
+ "status.not_a_match": {
+  "uses": [
+   "src/renderer/src/routes/history.tsx: t(`status.${application.status}`),",
+   "src/renderer/src/routes/history.tsx: <td className=\"py-2 pe-4\">{t(`status.${application.status}`)}</td>"
+  ]
+ },
+ "status.documents_ready": {
+  "uses": [
+   "src/renderer/src/routes/history.tsx: t(`status.${application.status}`),",
+   "src/renderer/src/routes/history.tsx: <td className=\"py-2 pe-4\">{t(`status.${application.status}`)}</td>"
+  ]
+ },
+ "status.answered": {
+  "uses": [
+   "src/renderer/src/routes/history.tsx: t(`status.${application.status}`),",
+   "src/renderer/src/routes/history.tsx: <td className=\"py-2 pe-4\">{t(`status.${application.status}`)}</td>"
+  ]
+ },
+ "status.applying": {
+  "uses": [
+   "src/renderer/src/routes/history.tsx: t(`status.${application.status}`),",
+   "src/renderer/src/routes/history.tsx: <td className=\"py-2 pe-4\">{t(`status.${application.status}`)}</td>"
+  ]
+ },
+ "status.applying_yourself": {
+  "uses": [
+   "src/renderer/src/routes/history.tsx: t(`status.${application.status}`),",
+   "src/renderer/src/routes/history.tsx: <td className=\"py-2 pe-4\">{t(`status.${application.status}`)}</td>"
+  ]
+ },
+ "status.submitted": {
+  "uses": [
+   "src/renderer/src/routes/history.tsx: t(`status.${application.status}`),",
+   "src/renderer/src/routes/history.tsx: <td className=\"py-2 pe-4\">{t(`status.${application.status}`)}</td>"
+  ]
+ },
+ "status.interviewing": {
+  "uses": [
+   "src/renderer/src/routes/history.tsx: t(`status.${application.status}`),",
+   "src/renderer/src/routes/history.tsx: <td className=\"py-2 pe-4\">{t(`status.${application.status}`)}</td>"
+  ]
+ },
+ "status.offer": {
+  "uses": [
+   "src/renderer/src/routes/history.tsx: t(`status.${application.status}`),",
+   "src/renderer/src/routes/history.tsx: <td className=\"py-2 pe-4\">{t(`status.${application.status}`)}</td>"
+  ]
+ },
+ "status.rejected": {
+  "uses": [
+   "src/renderer/src/routes/history.tsx: t(`status.${application.status}`),",
+   "src/renderer/src/routes/history.tsx: <td className=\"py-2 pe-4\">{t(`status.${application.status}`)}</td>"
+  ]
+ },
+ "step.start": {
+  "uses": [
+   "src/renderer/src/components/applications/application-view.tsx: return <p className=\"text-muted-foreground\">{t(`step.${step}`)}</p>;"
+  ]
+ },
+ "step.assess_fit": {
+  "uses": [
+   "src/renderer/src/components/applications/application-view.tsx: return <p className=\"text-muted-foreground\">{t(`step.${step}`)}</p>;"
+  ]
+ },
+ "step.judge_fit": {
+  "uses": [
+   "src/renderer/src/components/applications/application-view.tsx: return <p className=\"text-muted-foreground\">{t(`step.${step}`)}</p>;"
+  ]
+ },
+ "step.fit_check": {
+  "uses": [
+   "src/renderer/src/components/applications/application-view.tsx: return <p className=\"text-muted-foreground\">{t(`step.${step}`)}</p>;"
+  ]
+ },
+ "step.select_resumes": {
+  "uses": [
+   "src/renderer/src/components/applications/application-view.tsx: return <p className=\"text-muted-foreground\">{t(`step.${step}`)}</p>;"
+  ]
+ },
+ "step.tailor_resume": {
+  "uses": [
+   "src/renderer/src/components/applications/application-view.tsx: return <p className=\"text-muted-foreground\">{t(`step.${step}`)}</p>;"
+  ]
+ },
+ "step.check_resume_truth": {
+  "uses": [
+   "src/renderer/src/components/applications/application-view.tsx: return <p className=\"text-muted-foreground\">{t(`step.${step}`)}</p>;"
+  ]
+ },
+ "step.write_cover_letter": {
+  "uses": [
+   "src/renderer/src/components/applications/application-view.tsx: return <p className=\"text-muted-foreground\">{t(`step.${step}`)}</p>;"
+  ]
+ },
+ "step.check_letter_truth": {
+  "uses": [
+   "src/renderer/src/components/applications/application-view.tsx: return <p className=\"text-muted-foreground\">{t(`step.${step}`)}</p>;"
+  ]
+ },
+ "step.review_documents": {
+  "uses": [
+   "src/renderer/src/components/applications/application-view.tsx: return <p className=\"text-muted-foreground\">{t(`step.${step}`)}</p>;"
+  ]
+ },
+ "step.pick_letter_style": {
+  "uses": [
+   "src/renderer/src/components/applications/application-view.tsx: return <p className=\"text-muted-foreground\">{t(`step.${step}`)}</p>;"
+  ]
+ },
+ "step.suggest_letter_style": {
+  "uses": [
+   "src/renderer/src/components/applications/application-view.tsx: return <p className=\"text-muted-foreground\">{t(`step.${step}`)}</p>;"
+  ]
+ },
+ "step.choose_letter_style": {
+  "uses": [
+   "src/renderer/src/components/applications/application-view.tsx: return <p className=\"text-muted-foreground\">{t(`step.${step}`)}</p>;"
+  ]
+ },
+ "spent.none": {
+  "uses": [
+   "src/renderer/src/components/applications/application-view.tsx: if (count === 0) return <p>{t('spent.none')}</p>;"
+  ]
+ },
+ "spent.free": {
+  "uses": [
+   "src/renderer/src/components/applications/application-view.tsx: if (cost === 0) return <p>{t('spent.free', { count })}</p>;"
+  ]
+ },
+ "spent.cost": {
+  "uses": [
+   "src/renderer/src/components/applications/application-view.tsx: <p>{t('spent.cost', { count, cost: createFormatters(language).currency(cost, 'USD') })}</p>"
+  ]
+ },
+ "spent.unknown": {
+  "uses": [
+   "src/renderer/src/components/applications/application-view.tsx: if (cost === null) return <p>{t('spent.unknown', { count })}</p>;"
+  ]
+ },
+ "stop": {
+  "uses": [
+   "src/renderer/src/components/applications/application-view.tsx: {t('stop')}",
+   "src/renderer/src/components/applications/apply-agent.tsx: <Button variant=\"outline\" onClick={() => reply({ action: 'stop' })}>"
+  ]
+ },
+ "continue": {
+  "uses": [
+   "src/renderer/src/routes/onboarding.tsx: {next ? t('continue') : t('finish')}",
+   "src/renderer/src/components/applications/application-view.tsx: {t('continue')}"
+  ]
+ },
+ "remove.button": {
+  "uses": [
+   "src/renderer/src/components/applications/application-view.tsx: {t('remove.button')}"
+  ]
+ },
+ "remove.title": {
+  "uses": [
+   "src/renderer/src/components/applications/application-view.tsx: title={t('remove.title')}"
+  ]
+ },
+ "remove.message": {
+  "uses": [
+   "src/renderer/src/components/applications/application-view.tsx: message={t('remove.message')}"
+  ]
+ },
+ "remove.confirm": {
+  "uses": [
+   "src/renderer/src/components/applications/application-view.tsx: confirmLabel={t('remove.confirm')}"
+  ]
+ },
+ "remove.cancel": {
+  "uses": [
+   "src/renderer/src/components/applications/application-view.tsx: cancelLabel={t('remove.cancel')}"
+  ]
+ },
+ "error": {
+  "uses": [
+   "src/renderer/src/routes/home.tsx: : info.data.database === 'error'",
+   "src/renderer/src/components/applications/application-view.tsx: <ProblemText>{t('error')}</ProblemText>"
+  ]
+ },
+ "fit.title": {
+  "uses": [
+   "src/renderer/src/components/applications/application-view.tsx: {t('fit.title')}"
+  ]
+ },
+ "fit.level.strong": {
+  "uses": [
+   "src/renderer/src/components/applications/fit.tsx: {t(`fit.level.${fit.fit}`)}",
+   "src/renderer/src/components/applications/fit.tsx: <span className=\"text-muted-foreground\"> {t(`fit.level.${fit.fit}`)}</span>"
+  ]
+ },
+ "fit.level.partial": {
+  "uses": [
+   "src/renderer/src/components/applications/fit.tsx: {t(`fit.level.${fit.fit}`)}",
+   "src/renderer/src/components/applications/fit.tsx: <span className=\"text-muted-foreground\"> {t(`fit.level.${fit.fit}`)}</span>"
+  ]
+ },
+ "fit.level.weak": {
+  "uses": [
+   "src/renderer/src/components/applications/fit.tsx: {t(`fit.level.${fit.fit}`)}",
+   "src/renderer/src/components/applications/fit.tsx: <span className=\"text-muted-foreground\"> {t(`fit.level.${fit.fit}`)}</span>"
+  ]
+ },
+ "fit.level.mismatch": {
+  "uses": [
+   "src/renderer/src/components/applications/fit.tsx: {t(`fit.level.${fit.fit}`)}",
+   "src/renderer/src/components/applications/fit.tsx: <span className=\"text-muted-foreground\"> {t(`fit.level.${fit.fit}`)}</span>"
+  ]
+ },
+ "fit.level.unknown": {
+  "uses": [
+   "src/renderer/src/components/applications/fit.tsx: {t(`fit.level.${fit.fit}`)}",
+   "src/renderer/src/components/applications/fit.tsx: <span className=\"text-muted-foreground\"> {t(`fit.level.${fit.fit}`)}</span>"
+  ]
+ },
+ "fit.score": {
+  "uses": [
+   "src/renderer/src/components/applications/fit.tsx: {fit.score !== null && <>, {t('fit.score', { score: fit.score })}</>}"
+  ]
+ },
+ "fit.met": {
+  "uses": [
+   "src/renderer/src/components/applications/fit.tsx: <p className=\"mt-3 font-semibold\">{t('fit.met')}</p>"
+  ]
+ },
+ "fit.missing": {
+  "uses": [
+   "src/renderer/src/components/applications/fit.tsx: <p className=\"mt-3 font-semibold\">{t('fit.missing')}</p>"
+  ]
+ },
+ "fit.hard": {
+  "uses": [
+   "src/renderer/src/components/applications/fit.tsx: t('fit.hard', { requirement: isolate(requirement) })"
+  ]
+ },
+ "fit.partly": {
+  "uses": [
+   "src/renderer/src/components/applications/fit.tsx: t('fit.partly', { requirement: isolate(requirement) })"
+  ]
+ },
+ "fit.nice": {
+  "uses": [
+   "src/renderer/src/components/applications/fit.tsx: t('fit.nice', { requirement: isolate(requirement) })"
+  ]
+ },
+ "fit.evidence": {
+  "uses": [
+   "src/renderer/src/components/applications/fit.tsx: {t('fit.evidence', { evidence: isolate(evidence) })}"
+  ]
+ },
+ "fit.transferable": {
+  "uses": [
+   "src/renderer/src/components/applications/fit.tsx: {t('fit.transferable', { items: format.list(fit.transferable.map(isolate)) })}"
+  ]
+ },
+ "fit.chosen": {
+  "uses": [
+   "src/renderer/src/components/applications/application-view.tsx: <p className=\"mt-2\">{t('fit.chosen', { resume: isolate(nameOf(resumeId)) })}</p>"
+  ]
+ },
+ "fit.about": {
+  "uses": [
+   "src/renderer/src/components/applications/application-view.tsx: <p className=\"mt-8 text-muted-foreground\">{t('fit.about')}</p>"
+  ]
+ },
+ "fitCheck.title": {
+  "uses": [
+   "src/renderer/src/components/applications/fit.tsx: {t('fitCheck.title')}"
+  ]
+ },
+ "fitCheck.lead": {
+  "uses": [
+   "src/renderer/src/components/applications/fit.tsx: <p className=\"mt-2\">{t('fitCheck.lead')}</p>"
+  ]
+ },
+ "fitCheck.pick": {
+  "uses": [
+   "src/renderer/src/components/applications/fit.tsx: <legend className=\"font-semibold\">{t('fitCheck.pick')}</legend>"
+  ]
+ },
+ "fitCheck.continue": {
+  "uses": [
+   "src/renderer/src/components/applications/fit.tsx: {t('fitCheck.continue')}"
+  ]
+ },
+ "fitCheck.reassess": {
+  "uses": [
+   "src/renderer/src/components/applications/application-view.tsx: {t('fitCheck.reassess')}",
+   "src/renderer/src/components/applications/fit.tsx: {t('fitCheck.reassess')}"
+  ]
+ },
+ "fitCheck.reassessHint": {
+  "uses": [
+   "src/renderer/src/components/applications/fit.tsx: <p className=\"mt-3 text-muted-foreground\">{t('fitCheck.reassessHint')}</p>"
+  ]
+ },
+ "fitCheck.addResume": {
+  "uses": [
+   "src/renderer/src/components/applications/fit.tsx: {t('fitCheck.addResume')}"
+  ]
+ },
+ "fitCheck.decline": {
+  "uses": [
+   "src/renderer/src/components/applications/fit.tsx: {t('fitCheck.decline')}"
+  ]
+ },
+ "fitCheck.noResume": {
+  "uses": [
+   "src/renderer/src/components/applications/fit.tsx: <ProblemText>{answer.isError ? t('error') : t('fitCheck.noResume')}</ProblemText>"
+  ]
+ },
+ "news.question": {
+  "uses": [
+   "src/renderer/src/components/applications/news.tsx: announce(t(`news.${news}`, { job: name }));",
+   "src/renderer/src/components/jobs/news.tsx: announce(t(`news.${state}`, { name: jobName(job) ?? t('list.untitled') }));"
+  ]
+ },
+ "news.documents_ready": {
+  "uses": [
+   "src/renderer/src/components/applications/news.tsx: announce(t(`news.${news}`, { job: name }));",
+   "src/renderer/src/components/jobs/news.tsx: announce(t(`news.${state}`, { name: jobName(job) ?? t('list.untitled') }));"
+  ]
+ },
+ "news.failed": {
+  "uses": [
+   "src/renderer/src/components/applications/news.tsx: announce(t(`news.${news}`, { job: name }));",
+   "src/renderer/src/components/jobs/news.tsx: announce(t(`news.${state}`, { name: jobName(job) ?? t('list.untitled') }));"
+  ]
+ },
+ "review.title": {
+  "uses": [
+   "src/renderer/src/components/applications/review.tsx: {t('review.title')}"
+  ]
+ },
+ "review.lead": {
+  "uses": [
+   "src/renderer/src/components/applications/review.tsx: <p className=\"mt-2\">{t('review.lead', { resume: isolate(nameOf(review.resumeId)) })}</p>"
+  ]
+ },
+ "review.problems.title": {
+  "uses": [
+   "src/renderer/src/components/applications/review.tsx: t(`review.problems.${kind}`, { text: isolate(text) });",
+   "src/renderer/src/components/applications/review.tsx: <p className=\"font-semibold\">{t(`review.problems.${part}`)}</p>"
+  ]
+ },
+ "review.problems.lead": {
+  "uses": [
+   "src/renderer/src/components/applications/review.tsx: <p className=\"mt-1\">{t('review.problems.lead')}</p>"
+  ]
+ },
+ "review.problems.resume": {
+  "uses": [
+   "src/renderer/src/components/applications/review.tsx: t(`review.problems.${kind}`, { text: isolate(text) });",
+   "src/renderer/src/components/applications/review.tsx: <p className=\"font-semibold\">{t(`review.problems.${part}`)}</p>"
+  ]
+ },
+ "review.problems.letter": {
+  "uses": [
+   "src/renderer/src/components/applications/review.tsx: t(`review.problems.${kind}`, { text: isolate(text) });",
+   "src/renderer/src/components/applications/review.tsx: <p className=\"font-semibold\">{t(`review.problems.${part}`)}</p>"
+  ]
+ },
+ "review.problems.number": {
+  "uses": [
+   "src/renderer/src/components/applications/review.tsx: t(`review.problems.${kind}`, { text: isolate(text) });",
+   "src/renderer/src/components/applications/review.tsx: <p className=\"font-semibold\">{t(`review.problems.${part}`)}</p>"
+  ]
+ },
+ "review.problems.name": {
+  "uses": [
+   "src/renderer/src/components/applications/review.tsx: t(`review.problems.${kind}`, { text: isolate(text) });",
+   "src/renderer/src/components/applications/review.tsx: <p className=\"font-semibold\">{t(`review.problems.${part}`)}</p>"
+  ]
+ },
+ "review.problems.skill": {
+  "uses": [
+   "src/renderer/src/components/applications/review.tsx: t(`review.problems.${kind}`, { text: isolate(text) });",
+   "src/renderer/src/components/applications/review.tsx: <p className=\"font-semibold\">{t(`review.problems.${part}`)}</p>"
+  ]
+ },
+ "review.problems.placeholder": {
+  "uses": [
+   "src/renderer/src/components/applications/review.tsx: t(`review.problems.${kind}`, { text: isolate(text) });",
+   "src/renderer/src/components/applications/review.tsx: <p className=\"font-semibold\">{t(`review.problems.${part}`)}</p>"
+  ]
+ },
+ "review.problems.entry": {
+  "uses": [
+   "src/renderer/src/components/applications/review.tsx: t(`review.problems.${kind}`, { text: isolate(text) });",
+   "src/renderer/src/components/applications/review.tsx: <p className=\"font-semibold\">{t(`review.problems.${part}`)}</p>"
+  ]
+ },
+ "review.problems.heading": {
+  "uses": [
+   "src/renderer/src/components/applications/review.tsx: {t('review.problems.heading')}"
+  ]
+ },
+ "review.problems.copied": {
+  "uses": [
+   "src/renderer/src/components/applications/review.tsx: t(`review.problems.${kind}`, { text: isolate(text) });",
+   "src/renderer/src/components/applications/review.tsx: <p className=\"font-semibold\">{t(`review.problems.${part}`)}</p>"
+  ]
+ },
+ "review.changes": {
+  "uses": [
+   "src/renderer/src/components/applications/review.tsx: <Notes title={t('review.changes')} items={review.changes} />"
+  ]
+ },
+ "review.gaps": {
+  "uses": [
+   "src/renderer/src/components/applications/review.tsx: <Notes title={t('review.gaps')} hint={t('review.gapsHint')} items={review.gaps} />"
+  ]
+ },
+ "review.gapsHint": {
+  "uses": [
+   "src/renderer/src/components/applications/review.tsx: <Notes title={t('review.gaps')} hint={t('review.gapsHint')} items={review.gaps} />"
+  ]
+ },
+ "review.resume": {
+  "uses": [
+   "src/renderer/src/components/applications/review.tsx: {t('review.resume')}"
+  ]
+ },
+ "review.label": {
+  "uses": [
+   "src/renderer/src/components/applications/review.tsx: label={t('review.label')}"
+  ],
+  "note": "The short title under the name at the top of a resume, such as 'Registered nurse'."
+ },
+ "review.summary": {
+  "uses": [
+   "src/renderer/src/components/applications/review.tsx: label={t('review.summary')}"
+  ]
+ },
+ "review.base": {
+  "uses": [
+   "src/renderer/src/components/applications/review.tsx: {t('review.base')}"
+  ]
+ },
+ "review.baseGone": {
+  "uses": [
+   "src/renderer/src/components/applications/review.tsx: <p className=\"mt-2\">{t('review.baseGone')}</p>"
+  ]
+ },
+ "review.letter": {
+  "uses": [
+   "src/renderer/src/components/applications/review.tsx: {t('review.letter')}"
+  ]
+ },
+ "review.greeting": {
+  "uses": [
+   "src/renderer/src/components/applications/review.tsx: label={t('review.greeting')}"
+  ],
+  "note": "The opening of a letter, such as 'Dear hiring team'."
+ },
+ "review.paragraphs": {
+  "uses": [
+   "src/renderer/src/components/applications/review.tsx: label={t('review.paragraphs')}"
+  ]
+ },
+ "review.paragraph": {
+  "uses": [
+   "src/renderer/src/components/applications/review.tsx: itemLabel={(number) => t('review.paragraph', { number })}"
+  ]
+ },
+ "review.addParagraph": {
+  "uses": [
+   "src/renderer/src/components/applications/review.tsx: addLabel={t('review.addParagraph')}"
+  ]
+ },
+ "review.closing": {
+  "uses": [
+   "src/renderer/src/components/applications/review.tsx: label={t('review.closing')}"
+  ],
+  "note": "The closing line of a letter before the name, such as 'Kind regards'."
+ },
+ "review.rewrite.resumeTitle": {
+  "uses": [
+   "src/renderer/src/components/applications/review.tsx: {t(`review.rewrite.${part}Title`)}",
+   "src/renderer/src/components/applications/review.tsx: {t(`review.rewrite.${option}`)}"
+  ]
+ },
+ "review.rewrite.letterTitle": {
+  "uses": [
+   "src/renderer/src/components/applications/review.tsx: {t(`review.rewrite.${part}Title`)}",
+   "src/renderer/src/components/applications/review.tsx: {t(`review.rewrite.${option}`)}"
+  ]
+ },
+ "review.rewrite.wish": {
+  "uses": [
+   "src/renderer/src/components/applications/review.tsx: label={t('review.rewrite.wish')}"
+  ]
+ },
+ "review.rewrite.part": {
+  "uses": [
+   "src/renderer/src/components/applications/review.tsx: {t('review.rewrite.part')}"
+  ]
+ },
+ "review.rewrite.whole": {
+  "uses": [
+   "src/renderer/src/components/applications/review.tsx: {t(`review.rewrite.${part}Title`)}",
+   "src/renderer/src/components/applications/review.tsx: {t(`review.rewrite.${option}`)}"
+  ]
+ },
+ "review.rewrite.summary": {
+  "uses": [
+   "src/renderer/src/components/applications/review.tsx: {t(`review.rewrite.${part}Title`)}",
+   "src/renderer/src/components/applications/review.tsx: {t(`review.rewrite.${option}`)}"
+  ]
+ },
+ "review.rewrite.work": {
+  "uses": [
+   "src/renderer/src/components/applications/review.tsx: {t(`review.rewrite.${part}Title`)}",
+   "src/renderer/src/components/applications/review.tsx: {t(`review.rewrite.${option}`)}"
+  ]
+ },
+ "review.rewrite.projects": {
+  "uses": [
+   "src/renderer/src/components/applications/review.tsx: {t(`review.rewrite.${part}Title`)}",
+   "src/renderer/src/components/applications/review.tsx: {t(`review.rewrite.${option}`)}"
+  ]
+ },
+ "review.rewrite.skills": {
+  "uses": [
+   "src/renderer/src/components/applications/review.tsx: {t(`review.rewrite.${part}Title`)}",
+   "src/renderer/src/components/applications/review.tsx: {t(`review.rewrite.${option}`)}"
+  ]
+ },
+ "review.rewrite.resume": {
+  "uses": [
+   "src/renderer/src/components/applications/review.tsx: {t(`review.rewrite.${part}Title`)}",
+   "src/renderer/src/components/applications/review.tsx: {t(`review.rewrite.${option}`)}"
+  ]
+ },
+ "review.rewrite.letter": {
+  "uses": [
+   "src/renderer/src/components/applications/review.tsx: {t(`review.rewrite.${part}Title`)}",
+   "src/renderer/src/components/applications/review.tsx: {t(`review.rewrite.${option}`)}"
+  ]
+ },
+ "review.rewrite.keeps": {
+  "uses": [
+   "src/renderer/src/components/applications/review.tsx: <p className=\"mt-2 text-muted-foreground\">{t('review.rewrite.keeps')}</p>"
+  ]
+ },
+ "review.approve": {
+  "uses": [
+   "src/renderer/src/components/applications/review.tsx: {t('review.approve')}"
+  ]
+ },
+ "review.approved": {
+  "uses": []
+ },
+ "review.versions.title": {
+  "uses": [
+   "src/renderer/src/components/applications/review.tsx: {t('review.versions.title')}"
+  ]
+ },
+ "review.versions.resume": {
+  "uses": [
+   "src/renderer/src/components/applications/review.tsx: const words = { kind: t(`review.versions.${version.kind}`), number: version.version };",
+   "src/renderer/src/components/applications/review.tsx: const name = t(`review.versions.${version.author}`, {"
+  ]
+ },
+ "review.versions.letter": {
+  "uses": [
+   "src/renderer/src/components/applications/review.tsx: const words = { kind: t(`review.versions.${version.kind}`), number: version.version };",
+   "src/renderer/src/components/applications/review.tsx: const name = t(`review.versions.${version.author}`, {"
+  ]
+ },
+ "review.versions.alex": {
+  "uses": [
+   "src/renderer/src/components/applications/review.tsx: const words = { kind: t(`review.versions.${version.kind}`), number: version.version };",
+   "src/renderer/src/components/applications/review.tsx: const name = t(`review.versions.${version.author}`, {"
+  ]
+ },
+ "review.versions.you": {
+  "uses": [
+   "src/renderer/src/components/applications/review.tsx: const words = { kind: t(`review.versions.${version.kind}`), number: version.version };",
+   "src/renderer/src/components/applications/review.tsx: const name = t(`review.versions.${version.author}`, {"
+  ]
+ },
+ "review.versions.use": {
+  "uses": [
+   "src/renderer/src/components/applications/review.tsx: {t('review.versions.use')}"
+  ]
+ },
+ "review.versions.used": {
+  "uses": [
+   "src/renderer/src/components/applications/review.tsx: announce(t('review.versions.used', words));"
+  ]
+ },
+ "review.switch.title": {
+  "uses": [
+   "src/renderer/src/components/applications/review.tsx: {t('review.switch.title')}"
+  ]
+ },
+ "review.switch.resume": {
+  "uses": [
+   "src/renderer/src/components/applications/review.tsx: {t('review.switch.resume')}"
+  ]
+ },
+ "review.switch.language": {
+  "uses": [
+   "src/renderer/src/components/applications/review.tsx: {t('review.switch.language')}"
+  ]
+ },
+ "review.switch.button": {
+  "uses": [
+   "src/renderer/src/components/applications/review.tsx: {t('review.switch.button')}"
+  ]
+ },
+ "review.switch.lead": {
+  "uses": [
+   "src/renderer/src/components/applications/review.tsx: <p className=\"mt-1\">{t('review.switch.lead')}</p>"
+  ]
+ },
+ "review.style.used": {
+  "uses": [
+   "src/renderer/src/components/applications/review.tsx: : t('review.style.used', { style: isolate(style) })}"
+  ]
+ },
+ "review.style.reason": {
+  "uses": [
+   "src/renderer/src/components/applications/review.tsx: ? t('review.style.reason', { style: isolate(style), reason: review.styleReason })"
+  ]
+ },
+ "review.style.title": {
+  "uses": [
+   "src/renderer/src/components/applications/review.tsx: {t('review.style.title')}"
+  ]
+ },
+ "review.style.lead": {
+  "uses": [
+   "src/renderer/src/components/applications/review.tsx: <p className=\"mt-1\">{t('review.style.lead')}</p>"
+  ]
+ },
+ "review.style.label": {
+  "uses": [
+   "src/renderer/src/components/applications/review.tsx: {t('review.style.label')}"
+  ]
+ },
+ "review.style.button": {
+  "uses": [
+   "src/renderer/src/components/applications/review.tsx: {t('review.style.button')}"
+  ]
+ },
+ "files.title": {
+  "uses": [
+   "src/renderer/src/components/applications/files.tsx: {t('files.title')}"
+  ]
+ },
+ "files.lead": {
+  "uses": [
+   "src/renderer/src/components/applications/files.tsx: <p className=\"mt-2\">{t('files.lead')}</p>"
+  ]
+ },
+ "files.writing": {
+  "uses": [
+   "src/renderer/src/components/applications/files.tsx: <p className=\"mt-2 text-muted-foreground\">{t('files.writing')}</p>"
+  ]
+ },
+ "files.failed": {
+  "uses": [
+   "src/renderer/src/components/applications/files.tsx: <ProblemText>{t('files.failed')}</ProblemText>"
+  ]
+ },
+ "files.retry": {
+  "uses": [
+   "src/renderer/src/components/applications/files.tsx: {t('files.retry')}"
+  ]
+ },
+ "files.resume": {
+  "uses": [
+   "src/renderer/src/components/applications/files.tsx: document: t(`files.${file.kind}`),",
+   "src/renderer/src/components/applications/files.tsx: format: t(`files.${file.format}`),"
+  ]
+ },
+ "files.letter": {
+  "uses": [
+   "src/renderer/src/components/applications/files.tsx: document: t(`files.${file.kind}`),",
+   "src/renderer/src/components/applications/files.tsx: format: t(`files.${file.format}`),"
+  ]
+ },
+ "files.pdf": {
+  "uses": [
+   "src/renderer/src/components/applications/files.tsx: document: t(`files.${file.kind}`),",
+   "src/renderer/src/components/applications/files.tsx: format: t(`files.${file.format}`),"
+  ]
+ },
+ "files.docx": {
+  "uses": [
+   "src/renderer/src/components/applications/files.tsx: document: t(`files.${file.kind}`),",
+   "src/renderer/src/components/applications/files.tsx: format: t(`files.${file.format}`),"
+  ],
+  "note": "The Microsoft Word file format. Keep 'Word' as the product name."
+ },
+ "files.item": {
+  "uses": [
+   "src/renderer/src/components/applications/files.tsx: const label = t('files.item', {"
+  ]
+ },
+ "files.open": {
+  "uses": [
+   "src/renderer/src/components/applications/files.tsx: {t('files.open')}"
+  ],
+  "note": "A verb on a button: open the exported file."
+ },
+ "files.saveCopy": {
+  "uses": [
+   "src/renderer/src/components/applications/files.tsx: {t('files.saveCopy')}"
+  ]
+ },
+ "files.show": {
+  "uses": [
+   "src/renderer/src/components/applications/files.tsx: {t('files.show')}"
+  ]
+ },
+ "files.saved": {
+  "uses": [
+   "src/renderer/src/components/applications/files.tsx: if (result === 'saved') announce(t('files.saved'));"
+  ]
+ },
+ "files.openFailed": {
+  "uses": [
+   "src/renderer/src/components/applications/files.tsx: <ProblemText>{t('files.openFailed')}</ProblemText>"
+  ]
+ },
+ "files.saveFailed": {
+  "uses": [
+   "src/renderer/src/components/applications/files.tsx: <ProblemText>{t('files.saveFailed')}</ProblemText>"
+  ]
+ },
+ "files.edit": {
+  "uses": [
+   "src/renderer/src/components/applications/files.tsx: {t('files.edit')}"
+  ]
+ },
+ "files.editHint": {
+  "uses": [
+   "src/renderer/src/components/applications/files.tsx: <p className=\"mt-2 text-muted-foreground\">{t('files.editHint')}</p>"
+  ]
+ },
+ "chooseStyle.title": {
+  "uses": [
+   "src/renderer/src/components/letters/choose-style.tsx: {t('chooseStyle.title')}"
+  ]
+ },
+ "chooseStyle.lead": {
+  "uses": [
+   "src/renderer/src/components/letters/choose-style.tsx: <p className=\"mt-2\">{t('chooseStyle.lead')}</p>"
+  ]
+ },
+ "chooseStyle.legend": {
+  "uses": [
+   "src/renderer/src/components/letters/choose-style.tsx: <legend className=\"font-semibold\">{t('chooseStyle.legend')}</legend>"
+  ]
+ },
+ "chooseStyle.default": {
+  "uses": [
+   "src/renderer/src/components/letters/choose-style.tsx: t('chooseStyle.default', { name: isolate(option.name) })"
+  ]
+ },
+ "chooseStyle.button": {
+  "uses": [
+   "src/renderer/src/components/letters/choose-style.tsx: {t('chooseStyle.button')}"
+  ]
+ },
+ "apply.title": {
+  "uses": [
+   "src/renderer/src/components/applications/apply.tsx: {t('apply.title')}"
+  ],
+  "note": "Heading of the part where the user applies for the job (sends the application)."
+ },
+ "apply.never": {
+  "uses": [
+   "src/renderer/src/components/applications/apply.tsx: <p className=\"mt-2\">{t('apply.never')}</p>"
+  ]
+ },
+ "apply.start": {
+  "uses": [
+   "src/renderer/src/components/applications/apply.tsx: {t('apply.start')}"
+  ]
+ },
+ "apply.busy": {
+  "uses": [
+   "src/renderer/src/components/applications/apply.tsx: onSuccess: (ok) => !ok && announce(t('apply.busy')),",
+   "src/renderer/src/components/applications/apply.tsx: onSuccess: (ok) => !ok && announce(t('apply.busy')),"
+  ]
+ },
+ "apply.choose": {
+  "uses": [
+   "src/renderer/src/components/applications/apply.tsx: <legend className=\"font-semibold\">{t('apply.choose')}</legend>"
+  ]
+ },
+ "apply.agent": {
+  "uses": [
+   "src/renderer/src/components/applications/apply.tsx: {t('apply.agent')}",
+   "src/renderer/src/components/applications/apply.tsx: return <Button onClick={onFill}>{t('apply.agent')}</Button>;"
+  ]
+ },
+ "apply.myself": {
+  "uses": [
+   "src/renderer/src/components/applications/apply-agent.tsx: {t('apply.myself')}",
+   "src/renderer/src/components/applications/apply.tsx: {t('apply.myself')}"
+  ]
+ },
+ "apply.cancel": {
+  "uses": [
+   "src/renderer/src/components/applications/apply.tsx: {t('apply.cancel')}"
+  ]
+ },
+ "apply.opened": {
+  "uses": [
+   "src/renderer/src/components/applications/apply.tsx: <p>{question.url ? t('apply.opened') : t('apply.noLink')}</p>"
+  ]
+ },
+ "apply.noLink": {
+  "uses": [
+   "src/renderer/src/components/applications/apply.tsx: <p>{question.url ? t('apply.opened') : t('apply.noLink')}</p>"
+  ]
+ },
+ "apply.openAgain": {
+  "uses": [
+   "src/renderer/src/components/applications/apply.tsx: {t('apply.openAgain')}"
+  ]
+ },
+ "apply.sent": {
+  "uses": [
+   "src/renderer/src/components/applications/apply-agent.tsx: {t('apply.sent')}",
+   "src/renderer/src/components/applications/apply.tsx: {t('apply.sent')}"
+  ]
+ },
+ "apply.notNow": {
+  "uses": [
+   "src/renderer/src/components/applications/apply-agent.tsx: {t('apply.notNow')}",
+   "src/renderer/src/components/applications/apply.tsx: {t('apply.notNow')}"
+  ]
+ },
+ "apply.submitted": {
+  "uses": [
+   "src/renderer/src/components/applications/apply.tsx: {t('apply.submitted', {"
+  ]
+ },
+ "apply.news.sent": {
+  "uses": [
+   "src/renderer/src/components/applications/apply-agent.tsx: <Button onClick={() => reply({ action: 'submitted' }, t('apply.news.sent'))}>",
+   "src/renderer/src/components/applications/apply.tsx: <Button onClick={() => reply({ action: 'submitted' }, t('apply.news.sent'))}>"
+  ]
+ },
+ "apply.news.notNow": {
+  "uses": [
+   "src/renderer/src/components/applications/apply-agent.tsx: onClick={() => reply({ action: 'not_now' }, t('apply.news.notNow'))}",
+   "src/renderer/src/components/applications/apply.tsx: onClick={() => reply({ action: 'not_now' }, t('apply.news.notNow'))}"
+  ]
+ },
+ "apply.cheaper.title": {
+  "uses": [
+   "src/renderer/src/components/applications/cheaper-models.tsx: {t('apply.cheaper.title')}"
+  ]
+ },
+ "apply.cheaper.lead": {
+  "uses": [
+   "src/renderer/src/components/applications/cheaper-models.tsx: <p className=\"mt-2\">{t('apply.cheaper.lead')}</p>"
+  ]
+ },
+ "apply.cheaper.cost": {
+  "uses": [
+   "src/renderer/src/components/applications/cheaper-models.tsx: {t('apply.cheaper.cost', { cost: money(cost) })}"
+  ]
+ },
+ "apply.cheaper.use": {
+  "uses": [
+   "src/renderer/src/components/applications/cheaper-models.tsx: {t('apply.cheaper.use')}"
+  ]
+ },
+ "apply.cheaper.used": {
+  "uses": [
+   "src/renderer/src/components/applications/cheaper-models.tsx: { onSuccess: () => announce(t('apply.cheaper.used', { model: model.name })) },"
+  ]
+ },
+ "agent.step.working": {
+  "uses": [
+   "src/renderer/src/components/applications/apply-agent.tsx: <p aria-live=\"polite\">{t(step ? `agent.step.${step}` : 'agent.step.working')}</p>"
+  ]
+ },
+ "agent.step.download_browser": {
+  "uses": [
+   "src/renderer/src/components/applications/apply-agent.tsx: <p aria-live=\"polite\">{t(step ? `agent.step.${step}` : 'agent.step.working')}</p>",
+   "src/renderer/src/components/settings/agent-settings.tsx: options={(['ask', 'always', 'off'] as const).map((mode) => [mode, t(`agent.${mode}`)])}"
+  ]
+ },
+ "agent.step.open_page": {
+  "uses": [
+   "src/renderer/src/components/applications/apply-agent.tsx: <p aria-live=\"polite\">{t(step ? `agent.step.${step}` : 'agent.step.working')}</p>",
+   "src/renderer/src/components/settings/agent-settings.tsx: options={(['ask', 'always', 'off'] as const).map((mode) => [mode, t(`agent.${mode}`)])}"
+  ]
+ },
+ "agent.step.snapshot_page": {
+  "uses": [
+   "src/renderer/src/components/applications/apply-agent.tsx: <p aria-live=\"polite\">{t(step ? `agent.step.${step}` : 'agent.step.working')}</p>",
+   "src/renderer/src/components/settings/agent-settings.tsx: options={(['ask', 'always', 'off'] as const).map((mode) => [mode, t(`agent.${mode}`)])}"
+  ]
+ },
+ "agent.step.plan_step": {
+  "uses": [
+   "src/renderer/src/components/applications/apply-agent.tsx: <p aria-live=\"polite\">{t(step ? `agent.step.${step}` : 'agent.step.working')}</p>",
+   "src/renderer/src/components/settings/agent-settings.tsx: options={(['ask', 'always', 'off'] as const).map((mode) => [mode, t(`agent.${mode}`)])}"
+  ]
+ },
+ "agent.step.execute_action": {
+  "uses": [
+   "src/renderer/src/components/applications/apply-agent.tsx: <p aria-live=\"polite\">{t(step ? `agent.step.${step}` : 'agent.step.working')}</p>",
+   "src/renderer/src/components/settings/agent-settings.tsx: options={(['ask', 'always', 'off'] as const).map((mode) => [mode, t(`agent.${mode}`)])}"
+  ]
+ },
+ "agent.step.draft_answer": {
+  "uses": [
+   "src/renderer/src/components/applications/apply-agent.tsx: <p aria-live=\"polite\">{t(step ? `agent.step.${step}` : 'agent.step.working')}</p>",
+   "src/renderer/src/components/settings/agent-settings.tsx: options={(['ask', 'always', 'off'] as const).map((mode) => [mode, t(`agent.${mode}`)])}"
+  ]
+ },
+ "agent.step.choose_next": {
+  "uses": [
+   "src/renderer/src/components/applications/apply-agent.tsx: <p aria-live=\"polite\">{t(step ? `agent.step.${step}` : 'agent.step.working')}</p>",
+   "src/renderer/src/components/settings/agent-settings.tsx: options={(['ask', 'always', 'off'] as const).map((mode) => [mode, t(`agent.${mode}`)])}"
+  ]
+ },
+ "agent.dontType": {
+  "uses": [
+   "src/renderer/src/components/applications/apply-agent.tsx: <p className=\"mt-1 text-sm text-muted-foreground\">{t('agent.dontType')}</p>"
+  ]
+ },
+ "agent.spent": {
+  "uses": [
+   "src/renderer/src/components/applications/apply-agent.tsx: ? t('agent.spent', { spent: money(cost), limit: money(limit) })"
+  ]
+ },
+ "agent.spentNoLimit": {
+  "uses": [
+   "src/renderer/src/components/applications/apply-agent.tsx: : t('agent.spentNoLimit', { spent: money(cost) })}"
+  ]
+ },
+ "agent.meter": {
+  "uses": [
+   "src/renderer/src/components/applications/apply-agent.tsx: aria-label={t('agent.meter')}"
+  ]
+ },
+ "agent.stop": {
+  "uses": [
+   "src/renderer/src/components/applications/apply-agent.tsx: {t('agent.stop')}",
+   "src/renderer/src/components/applications/apply.tsx: {t('agent.stop')}"
+  ]
+ },
+ "agent.continue": {
+  "uses": [
+   "src/renderer/src/components/applications/apply-agent.tsx: <Button onClick={() => reply({ action: 'continue' })}>{t('agent.continue')}</Button>"
+  ]
+ },
+ "agent.download.title": {
+  "uses": [
+   "src/renderer/src/components/applications/apply-agent.tsx: <p className=\"font-semibold\">{t('agent.download.title')}</p>"
+  ]
+ },
+ "agent.download.text": {
+  "uses": [
+   "src/renderer/src/components/applications/apply-agent.tsx: <p className=\"mt-1\">{t('agent.download.text')}</p>"
+  ]
+ },
+ "agent.download.yes": {
+  "uses": [
+   "src/renderer/src/components/applications/apply-agent.tsx: <Button onClick={() => reply({ action: 'download' })}>{t('agent.download.yes')}</Button>"
+  ]
+ },
+ "agent.ask.missing": {
+  "uses": [
+   "src/renderer/src/components/applications/apply-agent.tsx: <legend className=\"font-semibold\">{t(`agent.ask.${question.reason}`)}</legend>",
+   "src/renderer/src/components/settings/agent-settings.tsx: options={(['ask', 'always', 'off'] as const).map((mode) => [mode, t(`agent.${mode}`)])}"
+  ]
+ },
+ "agent.ask.unknown": {
+  "uses": [
+   "src/renderer/src/components/applications/apply-agent.tsx: <legend className=\"font-semibold\">{t(`agent.ask.${question.reason}`)}</legend>",
+   "src/renderer/src/components/settings/agent-settings.tsx: options={(['ask', 'always', 'off'] as const).map((mode) => [mode, t(`agent.${mode}`)])}"
+  ]
+ },
+ "agent.ask.no_option": {
+  "uses": [
+   "src/renderer/src/components/applications/apply-agent.tsx: <legend className=\"font-semibold\">{t(`agent.ask.${question.reason}`)}</legend>",
+   "src/renderer/src/components/settings/agent-settings.tsx: options={(['ask', 'always', 'off'] as const).map((mode) => [mode, t(`agent.${mode}`)])}"
+  ]
+ },
+ "agent.ask.blocked": {
+  "uses": [
+   "src/renderer/src/components/applications/apply-agent.tsx: <legend className=\"font-semibold\">{t(`agent.ask.${question.reason}`)}</legend>",
+   "src/renderer/src/components/settings/agent-settings.tsx: options={(['ask', 'always', 'off'] as const).map((mode) => [mode, t(`agent.${mode}`)])}"
+  ]
+ },
+ "agent.ask.did_not_stick": {
+  "uses": [
+   "src/renderer/src/components/applications/apply-agent.tsx: <legend className=\"font-semibold\">{t(`agent.ask.${question.reason}`)}</legend>",
+   "src/renderer/src/components/settings/agent-settings.tsx: options={(['ask', 'always', 'off'] as const).map((mode) => [mode, t(`agent.${mode}`)])}"
+  ]
+ },
+ "agent.ask.pick": {
+  "uses": [
+   "src/renderer/src/components/applications/apply-agent.tsx: <option value=\"\">{t('agent.ask.pick')}</option>"
+  ]
+ },
+ "agent.ask.useAndSave": {
+  "uses": [
+   "src/renderer/src/components/applications/apply-agent.tsx: {t('agent.ask.useAndSave')}"
+  ]
+ },
+ "agent.ask.useOnce": {
+  "uses": [
+   "src/renderer/src/components/applications/apply-agent.tsx: {t('agent.ask.useOnce')}"
+  ]
+ },
+ "agent.ask.skip": {
+  "uses": [
+   "src/renderer/src/components/applications/apply-agent.tsx: {t('agent.ask.skip')}"
+  ]
+ },
+ "agent.ask.saveInDetails": {
+  "uses": [
+   "src/renderer/src/components/applications/apply-agent.tsx: {!question.canSave && <p className=\"mt-2\">{t('agent.ask.saveInDetails')}</p>}"
+  ]
+ },
+ "agent.drafts.title": {
+  "uses": [
+   "src/renderer/src/components/applications/apply-agent.tsx: <legend className=\"font-semibold\">{t('agent.drafts.title')}</legend>"
+  ]
+ },
+ "agent.drafts.hint": {
+  "uses": [
+   "src/renderer/src/components/applications/apply-agent.tsx: <p className=\"mt-1\">{t('agent.drafts.hint')}</p>"
+  ]
+ },
+ "agent.drafts.unchecked": {
+  "uses": [
+   "src/renderer/src/components/applications/apply-agent.tsx: <p>{t('agent.drafts.unchecked')}</p>"
+  ]
+ },
+ "agent.drafts.leaveOut": {
+  "uses": [
+   "src/renderer/src/components/applications/apply-agent.tsx: {t('agent.drafts.leaveOut')}"
+  ]
+ },
+ "agent.drafts.use": {
+  "uses": [
+   "src/renderer/src/components/applications/apply-agent.tsx: {t('agent.drafts.use')}"
+  ]
+ },
+ "agent.takeover.title": {
+  "uses": [
+   "src/renderer/src/components/applications/apply-agent.tsx: <p className=\"font-semibold\">{t('agent.takeover.title')}</p>"
+  ]
+ },
+ "agent.takeover.sign_in": {
+  "uses": [
+   "src/renderer/src/components/applications/apply-agent.tsx: <p className=\"mt-1\">{t(`agent.takeover.${question.reason}`)}</p>",
+   "src/renderer/src/components/settings/agent-settings.tsx: options={(['ask', 'always', 'off'] as const).map((mode) => [mode, t(`agent.${mode}`)])}"
+  ]
+ },
+ "agent.takeover.captcha": {
+  "uses": [
+   "src/renderer/src/components/applications/apply-agent.tsx: <p className=\"mt-1\">{t(`agent.takeover.${question.reason}`)}</p>",
+   "src/renderer/src/components/settings/agent-settings.tsx: options={(['ask', 'always', 'off'] as const).map((mode) => [mode, t(`agent.${mode}`)])}"
+  ]
+ },
+ "agent.takeover.unknown_button": {
+  "uses": [
+   "src/renderer/src/components/applications/apply-agent.tsx: <p className=\"mt-1\">{t(`agent.takeover.${question.reason}`)}</p>",
+   "src/renderer/src/components/settings/agent-settings.tsx: options={(['ask', 'always', 'off'] as const).map((mode) => [mode, t(`agent.${mode}`)])}"
+  ]
+ },
+ "agent.takeover.domain": {
+  "uses": [
+   "src/renderer/src/components/applications/apply-agent.tsx: <p className=\"mt-1\">{t(`agent.takeover.${question.reason}`)}</p>",
+   "src/renderer/src/components/settings/agent-settings.tsx: options={(['ask', 'always', 'off'] as const).map((mode) => [mode, t(`agent.${mode}`)])}"
+  ]
+ },
+ "agent.takeover.stuck": {
+  "uses": [
+   "src/renderer/src/components/applications/apply-agent.tsx: <p className=\"mt-1\">{t(`agent.takeover.${question.reason}`)}</p>",
+   "src/renderer/src/components/settings/agent-settings.tsx: options={(['ask', 'always', 'off'] as const).map((mode) => [mode, t(`agent.${mode}`)])}"
+  ]
+ },
+ "agent.takeover.browser_failed": {
+  "uses": [
+   "src/renderer/src/components/applications/apply-agent.tsx: <p className=\"mt-1\">{t(`agent.takeover.${question.reason}`)}</p>",
+   "src/renderer/src/components/settings/agent-settings.tsx: options={(['ask', 'always', 'off'] as const).map((mode) => [mode, t(`agent.${mode}`)])}"
+  ]
+ },
+ "agent.budget.text": {
+  "uses": [
+   "src/renderer/src/components/applications/apply-agent.tsx: {t('agent.budget.text', { spent: money(question.spent), limit: money(question.limit) })}"
+  ]
+ },
+ "agent.budget.goOn": {
+  "uses": [
+   "src/renderer/src/components/applications/apply-agent.tsx: <Button onClick={() => reply({ action: 'continue' })}>{t('agent.budget.goOn')}</Button>"
+  ]
+ },
+ "agent.budget.stop": {
+  "uses": [
+   "src/renderer/src/components/applications/apply-agent.tsx: {t('agent.budget.stop')}"
+  ]
+ },
+ "agent.review.final": {
+  "uses": [
+   "src/renderer/src/components/applications/apply-agent.tsx: <p className=\"font-semibold\">{t(`agent.review.${question.reason}`)}</p>",
+   "src/renderer/src/components/settings/agent-settings.tsx: options={(['ask', 'always', 'off'] as const).map((mode) => [mode, t(`agent.${mode}`)])}"
+  ]
+ },
+ "agent.review.finished": {
+  "uses": [
+   "src/renderer/src/components/applications/apply-agent.tsx: <p className=\"font-semibold\">{t(`agent.review.${question.reason}`)}</p>",
+   "src/renderer/src/components/settings/agent-settings.tsx: options={(['ask', 'always', 'off'] as const).map((mode) => [mode, t(`agent.${mode}`)])}"
+  ]
+ },
+ "agent.review.budget": {
+  "uses": [
+   "src/renderer/src/components/applications/apply-agent.tsx: <p className=\"font-semibold\">{t(`agent.review.${question.reason}`)}</p>",
+   "src/renderer/src/components/settings/agent-settings.tsx: options={(['ask', 'always', 'off'] as const).map((mode) => [mode, t(`agent.${mode}`)])}"
+  ]
+ },
+ "agent.review.stopped": {
+  "uses": [
+   "src/renderer/src/components/applications/apply-agent.tsx: <p className=\"font-semibold\">{t(`agent.review.${question.reason}`)}</p>",
+   "src/renderer/src/components/settings/agent-settings.tsx: options={(['ask', 'always', 'off'] as const).map((mode) => [mode, t(`agent.${mode}`)])}"
+  ]
+ },
+ "agent.review.check": {
+  "uses": [
+   "src/renderer/src/components/applications/apply-agent.tsx: <p className=\"mt-1\">{t('agent.review.check')}</p>"
+  ]
+ },
+ "agent.review.caption": {
+  "uses": [
+   "src/renderer/src/components/applications/apply-agent.tsx: {t('agent.review.caption')}"
+  ]
+ },
+ "agent.review.field": {
+  "uses": [
+   "src/renderer/src/components/applications/apply-agent.tsx: {t('agent.review.field')}"
+  ]
+ },
+ "agent.review.value": {
+  "uses": [
+   "src/renderer/src/components/applications/apply-agent.tsx: {t('agent.review.value')}"
+  ],
+  "note": "Column heading: the value Alex typed into a form field."
+ },
+ "agent.review.from": {
+  "uses": [
+   "src/renderer/src/components/applications/apply-agent.tsx: {t('agent.review.from')}"
+  ]
+ },
+ "agent.source.personal": {
+  "uses": [
+   "src/renderer/src/components/applications/apply-agent.tsx: {entry.source ? t(`agent.source.${entry.source}`) : t('agent.source.none')}",
+   "src/renderer/src/components/settings/agent-settings.tsx: options={(['ask', 'always', 'off'] as const).map((mode) => [mode, t(`agent.${mode}`)])}"
+  ]
+ },
+ "agent.source.answer_bank": {
+  "uses": [
+   "src/renderer/src/components/applications/apply-agent.tsx: {entry.source ? t(`agent.source.${entry.source}`) : t('agent.source.none')}",
+   "src/renderer/src/components/settings/agent-settings.tsx: options={(['ask', 'always', 'off'] as const).map((mode) => [mode, t(`agent.${mode}`)])}"
+  ]
+ },
+ "agent.source.calculation": {
+  "uses": [
+   "src/renderer/src/components/applications/apply-agent.tsx: {entry.source ? t(`agent.source.${entry.source}`) : t('agent.source.none')}",
+   "src/renderer/src/components/settings/agent-settings.tsx: options={(['ask', 'always', 'off'] as const).map((mode) => [mode, t(`agent.${mode}`)])}"
+  ]
+ },
+ "agent.source.user": {
+  "uses": [
+   "src/renderer/src/components/applications/apply-agent.tsx: {entry.source ? t(`agent.source.${entry.source}`) : t('agent.source.none')}",
+   "src/renderer/src/components/settings/agent-settings.tsx: options={(['ask', 'always', 'off'] as const).map((mode) => [mode, t(`agent.${mode}`)])}"
+  ],
+  "note": "Where a form value came from: the user gave it."
+ },
+ "agent.source.draft": {
+  "uses": [
+   "src/renderer/src/components/applications/apply-agent.tsx: {entry.source ? t(`agent.source.${entry.source}`) : t('agent.source.none')}",
+   "src/renderer/src/components/settings/agent-settings.tsx: options={(['ask', 'always', 'off'] as const).map((mode) => [mode, t(`agent.${mode}`)])}"
+  ]
+ },
+ "agent.source.file": {
+  "uses": [
+   "src/renderer/src/components/applications/apply-agent.tsx: {entry.source ? t(`agent.source.${entry.source}`) : t('agent.source.none')}",
+   "src/renderer/src/components/settings/agent-settings.tsx: options={(['ask', 'always', 'off'] as const).map((mode) => [mode, t(`agent.${mode}`)])}"
+  ]
+ },
+ "agent.source.none": {
+  "uses": [
+   "src/renderer/src/components/applications/apply-agent.tsx: {entry.source ? t(`agent.source.${entry.source}`) : t('agent.source.none')}"
+  ]
+ },
+ "agent.status.skipped": {
+  "uses": [
+   "src/renderer/src/components/applications/apply-agent.tsx: return <span className=\"font-semibold\">{t(`agent.status.${entry.status}`)}</span>;",
+   "src/renderer/src/components/settings/agent-settings.tsx: options={(['ask', 'always', 'off'] as const).map((mode) => [mode, t(`agent.${mode}`)])}"
+  ]
+ },
+ "agent.status.blocked": {
+  "uses": [
+   "src/renderer/src/components/applications/apply-agent.tsx: return <span className=\"font-semibold\">{t(`agent.status.${entry.status}`)}</span>;",
+   "src/renderer/src/components/settings/agent-settings.tsx: options={(['ask', 'always', 'off'] as const).map((mode) => [mode, t(`agent.${mode}`)])}"
+  ]
+ },
+ "agent.status.failed": {
+  "uses": [
+   "src/renderer/src/components/applications/apply-agent.tsx: return <span className=\"font-semibold\">{t(`agent.status.${entry.status}`)}</span>;",
+   "src/renderer/src/components/settings/agent-settings.tsx: options={(['ask', 'always', 'off'] as const).map((mode) => [mode, t(`agent.${mode}`)])}"
+  ]
+ },
+ "agent.news.saved": {
+  "uses": [
+   "src/renderer/src/components/applications/apply-agent.tsx: onClick={() => reply({ action: 'answer', value, save }, t('agent.news.saved'))}"
+  ]
+ },
+ "agent.failed": {
+  "uses": [
+   "src/renderer/src/components/applications/apply.tsx: {run.error ? t(`settings:runError.${run.error}`) : t('agent.failed')}"
+  ]
+ },
+ "agent.tryAgain": {
+  "uses": [
+   "src/renderer/src/components/applications/apply.tsx: <Button onClick={() => resume.mutate()}>{t('agent.tryAgain')}</Button>"
+  ]
+ },
+ "track.title": {
+  "uses": [
+   "src/renderer/src/components/applications/tracking.tsx: {t('track.title')}"
+  ]
+ },
+ "track.statusLabel": {
+  "uses": [
+   "src/renderer/src/components/applications/tracking.tsx: {t('track.statusLabel')}"
+  ]
+ },
+ "track.status.none": {
+  "uses": [
+   "src/renderer/src/components/applications/tracking.tsx: {t('track.status.none')}"
+  ]
+ },
+ "track.status.submitted": {
+  "uses": [
+   "src/renderer/src/components/applications/tracking.tsx: if (done) announce(t('track.statusSaved', { status: t(`track.status.${status}`) }));",
+   "src/renderer/src/components/applications/tracking.tsx: {t(`track.status.${status}`)}"
+  ],
+  "note": "Status of a job application: the user sent it."
+ },
+ "track.status.interviewing": {
+  "uses": [
+   "src/renderer/src/components/applications/tracking.tsx: if (done) announce(t('track.statusSaved', { status: t(`track.status.${status}`) }));",
+   "src/renderer/src/components/applications/tracking.tsx: {t(`track.status.${status}`)}"
+  ]
+ },
+ "track.status.offer": {
+  "uses": [
+   "src/renderer/src/components/applications/tracking.tsx: if (done) announce(t('track.statusSaved', { status: t(`track.status.${status}`) }));",
+   "src/renderer/src/components/applications/tracking.tsx: {t(`track.status.${status}`)}"
+  ],
+  "note": "Status of a job application: the user got a job offer."
+ },
+ "track.status.rejected": {
+  "uses": [
+   "src/renderer/src/components/applications/tracking.tsx: if (done) announce(t('track.statusSaved', { status: t(`track.status.${status}`) }));",
+   "src/renderer/src/components/applications/tracking.tsx: {t(`track.status.${status}`)}"
+  ]
+ },
+ "track.status.not_a_match": {
+  "uses": [
+   "src/renderer/src/components/applications/tracking.tsx: if (done) announce(t('track.statusSaved', { status: t(`track.status.${status}`) }));",
+   "src/renderer/src/components/applications/tracking.tsx: {t(`track.status.${status}`)}"
+  ]
+ },
+ "track.statusBusy": {
+  "uses": [
+   "src/renderer/src/components/applications/tracking.tsx: {t('track.statusBusy')}"
+  ]
+ },
+ "track.statusSaved": {
+  "uses": [
+   "src/renderer/src/components/applications/tracking.tsx: if (done) announce(t('track.statusSaved', { status: t(`track.status.${status}`) }));"
+  ]
+ },
+ "track.statusError": {
+  "uses": [
+   "src/renderer/src/components/applications/tracking.tsx: <ProblemText>{t('track.statusError')}</ProblemText>"
+  ]
+ },
+ "track.notes": {
+  "uses": [
+   "src/renderer/src/components/applications/tracking.tsx: {t('track.notes')}"
+  ]
+ },
+ "track.notesHint": {
+  "uses": [
+   "src/renderer/src/components/applications/tracking.tsx: <p className=\"text-muted-foreground\">{t('track.notesHint')}</p>"
+  ]
+ },
+ "track.notesError": {
+  "uses": [
+   "src/renderer/src/components/applications/tracking.tsx: <ProblemText>{t('track.notesError')}</ProblemText>"
+  ]
+ },
+ "track.cost": {
+  "uses": [
+   "src/renderer/src/components/applications/tracking.tsx: <h3 className=\"font-semibold\">{t('track.cost')}</h3>"
+  ]
+ },
+ "track.costNone": {
+  "uses": [
+   "src/renderer/src/components/applications/tracking.tsx: <p>{t('track.costNone')}</p>"
+  ]
+ },
+ "track.costReading": {
+  "uses": [
+   "src/renderer/src/components/applications/tracking.tsx: {t(`track.${key}`)}"
+  ]
+ },
+ "track.costDocuments": {
+  "uses": [
+   "src/renderer/src/components/applications/tracking.tsx: {t(`track.${key}`)}"
+  ]
+ },
+ "track.costAgent": {
+  "uses": [
+   "src/renderer/src/components/applications/tracking.tsx: {t(`track.${key}`)}"
+  ]
+ },
+ "track.costTotal": {
+  "uses": [
+   "src/renderer/src/components/applications/tracking.tsx: {t(`track.${key}`)}"
+  ]
+ },
+ "track.fillLog": {
+  "uses": [
+   "src/renderer/src/components/applications/tracking.tsx: {t('track.fillLog', { count: application.fillLog.length })}"
+  ]
+ },
+ "track.fillLogCaption": {
+  "uses": [
+   "src/renderer/src/components/applications/tracking.tsx: <caption className=\"sr-only\">{t('track.fillLogCaption')}</caption>"
+  ]
+ },
+ "track.field": {
+  "uses": [
+   "src/renderer/src/components/applications/tracking.tsx: {t('track.field')}"
+  ]
+ },
+ "track.source": {
+  "uses": [
+   "src/renderer/src/components/applications/tracking.tsx: {t('track.source')}"
+  ]
+ },
+ "track.result": {
+  "uses": [
+   "src/renderer/src/components/applications/tracking.tsx: {t('track.result')}"
+  ]
+ },
+ "track.sources.personal": {
+  "uses": [
+   "src/renderer/src/components/applications/tracking.tsx: {t(`track.${key}`)}",
+   "src/renderer/src/components/applications/tracking.tsx: <td className=\"pe-4 align-top\">{t(`track.sources.${entry.source ?? 'none'}`)}</td>"
+  ]
+ },
+ "track.sources.answer_bank": {
+  "uses": [
+   "src/renderer/src/components/applications/tracking.tsx: {t(`track.${key}`)}",
+   "src/renderer/src/components/applications/tracking.tsx: <td className=\"pe-4 align-top\">{t(`track.sources.${entry.source ?? 'none'}`)}</td>"
+  ]
+ },
+ "track.sources.calculation": {
+  "uses": [
+   "src/renderer/src/components/applications/tracking.tsx: {t(`track.${key}`)}",
+   "src/renderer/src/components/applications/tracking.tsx: <td className=\"pe-4 align-top\">{t(`track.sources.${entry.source ?? 'none'}`)}</td>"
+  ]
+ },
+ "track.sources.user": {
+  "uses": [
+   "src/renderer/src/components/applications/tracking.tsx: {t(`track.${key}`)}",
+   "src/renderer/src/components/applications/tracking.tsx: <td className=\"pe-4 align-top\">{t(`track.sources.${entry.source ?? 'none'}`)}</td>"
+  ]
+ },
+ "track.sources.draft": {
+  "uses": [
+   "src/renderer/src/components/applications/tracking.tsx: {t(`track.${key}`)}",
+   "src/renderer/src/components/applications/tracking.tsx: <td className=\"pe-4 align-top\">{t(`track.sources.${entry.source ?? 'none'}`)}</td>"
+  ]
+ },
+ "track.sources.file": {
+  "uses": [
+   "src/renderer/src/components/applications/tracking.tsx: {t(`track.${key}`)}",
+   "src/renderer/src/components/applications/tracking.tsx: <td className=\"pe-4 align-top\">{t(`track.sources.${entry.source ?? 'none'}`)}</td>"
+  ]
+ },
+ "track.sources.none": {
+  "uses": [
+   "src/renderer/src/components/applications/tracking.tsx: {t(`track.${key}`)}",
+   "src/renderer/src/components/applications/tracking.tsx: <td className=\"pe-4 align-top\">{t(`track.sources.${entry.source ?? 'none'}`)}</td>"
+  ]
+ },
+ "track.results.filled": {
+  "uses": [
+   "src/renderer/src/components/applications/tracking.tsx: {t(`track.${key}`)}",
+   "src/renderer/src/components/applications/tracking.tsx: <td className=\"align-top\">{t(`track.results.${entry.status}`)}</td>"
+  ]
+ },
+ "track.results.skipped": {
+  "uses": [
+   "src/renderer/src/components/applications/tracking.tsx: {t(`track.${key}`)}",
+   "src/renderer/src/components/applications/tracking.tsx: <td className=\"align-top\">{t(`track.results.${entry.status}`)}</td>"
+  ]
+ },
+ "track.results.blocked": {
+  "uses": [
+   "src/renderer/src/components/applications/tracking.tsx: {t(`track.${key}`)}",
+   "src/renderer/src/components/applications/tracking.tsx: <td className=\"align-top\">{t(`track.results.${entry.status}`)}</td>"
+  ]
+ },
+ "track.results.failed": {
+  "uses": [
+   "src/renderer/src/components/applications/tracking.tsx: {t(`track.${key}`)}",
+   "src/renderer/src/components/applications/tracking.tsx: <td className=\"align-top\">{t(`track.results.${entry.status}`)}</td>"
+  ]
+ },
+ "track.job": {
+  "uses": [
+   "src/renderer/src/components/applications/tracking.tsx: {t('track.job')}"
+  ]
+ },
+ "track.requirements": {
+  "uses": [
+   "src/renderer/src/components/applications/tracking.tsx: <h3 className=\"mt-3 font-semibold\">{t('track.requirements')}</h3>"
+  ]
+ }
+}

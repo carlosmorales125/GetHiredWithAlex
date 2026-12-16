@@ -1,0 +1,163 @@
+{
+ "appName": {
+  "uses": [
+   "src/renderer/src/app.tsx: <span className=\"text-2xl font-extrabold\">{t('appName')}</span>"
+  ]
+ },
+ "windowTitle": {
+  "uses": [
+   "src/renderer/src/components/screen.tsx: document.title = t('windowTitle', { screen: name });"
+  ]
+ },
+ "skipToContent": {
+  "uses": [
+   "src/renderer/src/app.tsx: {t('skipToContent')}"
+  ]
+ },
+ "nav.label": {
+  "uses": [
+   "src/renderer/src/app.tsx: <nav aria-label={t('nav.label')}>"
+  ],
+  "note": "Accessible name of the main navigation landmark (the list of screens), read by screen readers: 'Main'."
+ },
+ "nav.home": {
+  "uses": [
+   "src/renderer/src/app.tsx: ['home', t('nav.home')],",
+   "src/renderer/src/routes/home.tsx: name={t('common:nav.home')}"
+  ]
+ },
+ "nav.jobs": {
+  "uses": [
+   "src/renderer/src/app.tsx: ['jobs', t('nav.jobs')],"
+  ]
+ },
+ "nav.history": {
+  "uses": [
+   "src/renderer/src/app.tsx: ['history', t('nav.history')],"
+  ]
+ },
+ "nav.resumes": {
+  "uses": [
+   "src/renderer/src/app.tsx: ['resumes', t('nav.resumes')],"
+  ]
+ },
+ "nav.details": {
+  "uses": [
+   "src/renderer/src/app.tsx: ['details', t('nav.details')],"
+  ]
+ },
+ "nav.settings": {
+  "uses": [
+   "src/renderer/src/app.tsx: ['settings', t('nav.settings')],"
+  ]
+ },
+ "nav.about": {
+  "uses": [
+   "src/renderer/src/app.tsx: ['about', t('nav.about')],",
+   "src/renderer/src/routes/about.tsx: <Screen name={t('common:nav.about')} heading={t('title')} takeFocus={takeFocus}>"
+  ]
+ },
+ "restarted.message": {
+  "uses": [
+   "src/renderer/src/components/restart-notice.tsx: announce(t('restarted.message'));",
+   "src/renderer/src/components/restart-notice.tsx: <p>{t('restarted.message')}</p>"
+  ]
+ },
+ "restarted.dismiss": {
+  "uses": [
+   "src/renderer/src/components/restart-notice.tsx: {t('restarted.dismiss')}"
+  ]
+ },
+ "opensInBrowser": {
+  "uses": [
+   "src/renderer/src/components/external-link.tsx: {children} <span className=\"sr-only\">{t('opensInBrowser')}</span>",
+   "src/renderer/src/components/jobs/job-list.tsx: {key === 'open' && <span className=\"sr-only\">{t('common:opensInBrowser')}</span>}"
+  ]
+ },
+ "loadError": {
+  "uses": [
+   "src/renderer/src/routes/home.tsx: <StatusText tone=\"problem\">{t('common:loadError')}</StatusText>",
+   "src/renderer/src/components/jobs/editor.tsx: <ProblemText>{isError ? t('common:loadError') : t('editor.gone')}</ProblemText>"
+  ]
+ },
+ "providerNotice.title": {
+  "uses": [
+   "src/renderer/src/components/provider-notice.tsx: {t('providerNotice.title')}"
+  ]
+ },
+ "providerNotice.text": {
+  "uses": [
+   "src/renderer/src/components/provider-notice.tsx: return (providers: string) => t('providerNotice.text', { who: whoOf(providers) });"
+  ]
+ },
+ "providerNotice.understand": {
+  "uses": [
+   "src/renderer/src/components/provider-notice.tsx: {t('providerNotice.understand')}"
+  ]
+ },
+ "providerNotice.openRouterPrivacy": {
+  "uses": [
+   "src/renderer/src/components/provider-notice.tsx: {t('providerNotice.openRouterPrivacy')}",
+   "src/renderer/src/components/applications/apply.tsx: {t('common:providerNotice.openRouterPrivacy')}"
+  ]
+ },
+ "providerNotice.providers": {
+  "uses": [
+   "src/renderer/src/components/provider-notice.tsx: {t('providerNotice.providers')}"
+  ]
+ },
+ "providerNotice.private": {
+  "uses": [
+   "src/renderer/src/components/provider-notice.tsx: <span>{t('providerNotice.private')}</span>",
+   "src/renderer/src/components/settings/model-settings.tsx: <span>{t('common:providerNotice.private')}</span>"
+  ]
+ },
+ "providerNotice.beforeTitle": {
+  "uses": [
+   "src/renderer/src/components/jobs/job-list.tsx: title={t('common:providerNotice.beforeTitle')}",
+   "src/renderer/src/components/jobs/queue.tsx: title={t('common:providerNotice.beforeTitle')}"
+  ]
+ },
+ "providerNotice.prepare": {
+  "uses": [
+   "src/renderer/src/components/jobs/job-list.tsx: confirmLabel={t('common:providerNotice.prepare')}",
+   "src/renderer/src/components/jobs/queue.tsx: confirmLabel={t('common:providerNotice.prepare')}"
+  ]
+ },
+ "providerNotice.notNow": {
+  "uses": [
+   "src/renderer/src/components/applications/apply.tsx: cancelLabel={t('common:providerNotice.notNow')}",
+   "src/renderer/src/components/jobs/job-list.tsx: cancelLabel={t('common:providerNotice.notNow')}"
+  ]
+ },
+ "providerNotice.beforeFill": {
+  "uses": [
+   "src/renderer/src/components/applications/apply.tsx: title={t('common:providerNotice.beforeFill')}"
+  ]
+ },
+ "providerNotice.fill": {
+  "uses": [
+   "src/renderer/src/components/applications/apply.tsx: confirmLabel={t('common:providerNotice.fill')}"
+  ]
+ },
+ "reportTranslation.link": {
+  "uses": [
+   "src/renderer/src/components/report-translation.tsx: {t('reportTranslation.link')}{' '}"
+  ]
+ },
+ "reportTranslation.opensMail": {
+  "uses": [
+   "src/renderer/src/components/report-translation.tsx: <span className=\"sr-only\">{t('reportTranslation.opensMail')}</span>"
+  ]
+ },
+ "reportTranslation.subject": {
+  "uses": [
+   "src/renderer/src/components/report-translation.tsx: subject: t('reportTranslation.subject', { language: name }),"
+  ]
+ },
+ "reportTranslation.body": {
+  "uses": [
+   "src/renderer/src/components/report-translation.tsx: body: t('reportTranslation.body', {"
+  ]
+ }
+}

@@ -42,6 +42,8 @@ const api = {
     info: () => invoke('app:info'),
     ping: () => invoke('app:ping'),
     openLink: (link: ExternalLink) => invoke('app:openLink', link),
+    reportTranslation: (report: { subject: string; body: string }) =>
+      invoke('app:reportTranslation', report),
   },
   settings: {
     get: () => invoke('settings:get'),

@@ -1,0 +1,95 @@
+{
+  "about": "Terms every translation of Alex says the same way. `pnpm i18n:check` checks the terms; `style` guides translators. Names that are never translated (Alex, Quanhex, OpenRouter, Ollama, LM Studio) are checked in scripts/lib/check-locales.ts. The first form of each term is the word translators use; the others are accepted forms, such as word starts for languages whose words change form.",
+  "terms": [
+    {
+      "id": "resume",
+      "english": "\\bresumes?\\b",
+      "skip": ["jobs:queue.resume", "menu:tray.resume"],
+      "forms": {
+        "zh-Hans": ["简历"],
+        "hi": ["रिज़्यूमे", "रिज्यूमे"],
+        "es": ["currículum", "currícul"],
+        "ar": ["السيرة الذاتية", "سير"],
+        "fr": ["CV"],
+        "bn": ["জীবনবৃত্তান্ত"],
+        "pt-BR": ["currículo", "currícul"],
+        "pt-PT": ["currículo", "currícul"],
+        "id": ["CV"],
+        "ur": ["سی وی"],
+        "ru": ["резюме"],
+        "de": ["Lebenslauf", "Lebensl"],
+        "ja": ["履歴書"],
+        "arz": ["سي في", "سي ڤي"],
+        "mr": ["रेझ्युमे"],
+        "vi": ["CV"],
+        "te": ["రెజ్యూమ్", "రెజ్యూమ"]
+      }
+    },
+    {
+      "id": "cover letter",
+      "english": "\\bcover letters?\\b",
+      "forms": {
+        "zh-Hans": ["求职信"],
+        "hi": ["कवर लेटर"],
+        "es": ["carta de presentación", "cartas de presentación"],
+        "ar": ["خطاب التقديم", "خطابات التقديم", "خطاب تقديم", "خطابات تقديم"],
+        "fr": ["lettre de motivation", "lettres de motivation"],
+        "bn": ["কভার লেটার"],
+        "pt-BR": ["carta de apresentação", "cartas de apresentação"],
+        "pt-PT": ["carta de apresentação", "cartas de apresentação"],
+        "id": ["surat lamaran"],
+        "ur": ["کور لیٹر"],
+        "ru": ["сопроводительное письмо", "сопроводительн"],
+        "de": ["Anschreiben"],
+        "ja": ["カバーレター"],
+        "arz": ["جواب التقديم", "جوابات التقديم", "جواب تقديم"],
+        "mr": ["कव्हर लेटर"],
+        "vi": ["thư xin việc"],
+        "te": ["కవర్ లెటర్"]
+      }
+    },
+    {
+      "id": "API key",
+      "english": "\\bAPI keys?\\b",
+      "forms": {
+        "zh-Hans": ["API 密钥", "API密钥"],
+        "hi": ["API कुंजी", "API कुंजियाँ"],
+        "es": ["clave de API", "claves de API"],
+        "ar": ["مفتاح API", "مفاتيح API"],
+        "fr": ["clé API", "clés API"],
+        "bn": ["API কী"],
+        "pt-BR": ["chave de API", "chaves de API"],
+        "pt-PT": ["chave de API", "chaves de API"],
+        "id": ["kunci API"],
+        "ur": ["API کلید"],
+        "ru": ["API-ключ", "API-ключа", "API-ключи", "API-ключом", "API-ключу", "API-ключей"],
+        "de": ["API-Schlüssel"],
+        "ja": ["API キー", "APIキー"],
+        "arz": ["مفتاح API", "مفاتيح API"],
+        "mr": ["API की"],
+        "vi": ["khóa API"],
+        "te": ["API కీ"]
+      }
+    }
+  ],
+  "style": {
+    "all": "Plain, friendly and short, like the English. Alex is an app and an AI, never a person: no gendered words for Alex in any language (rephrase around verbs or use the name). Address the user in one consistent form. Keep screen names the same everywhere they appear (the nav names the screens). Keep {placeholders}, <tags> and ICU plural and select structure exactly; translate only the words inside them, and use the plural categories the language needs (# stays #). Never translate Alex, Quanhex, OpenRouter, Ollama, LM Studio, Greenhouse, Lever, Ashby, Workday, Chrome, Edge, Chromium, PDF, Word, DOCX, CSV.",
+    "zh-Hans": "Simplified Chinese for mainland China. Address the user as 你. No spaces between Chinese and Latin words except around placeholders where English has them.",
+    "hi": "Standard Hindi in Devanagari, address with आप. Use common English loan words in Devanagari where Indian software does (रिज़्यूमे, ऐप), not rare Sanskrit coinages.",
+    "es": "Neutral international Spanish, understood in Spain and Latin America. Address with tú. Avoid vosotros and region-only words.",
+    "ar": "Modern Standard Arabic, address with أنت in a neutral form; avoid gendered verb forms for the user where a neutral phrasing exists.",
+    "fr": "French for France, address with vous. Use French typography: a narrow no-break space before : ; ! ? is fine to omit, but keep « » for quotes.",
+    "bn": "Standard Bengali (Bangladesh and India), address with আপনি.",
+    "pt-BR": "Brazilian Portuguese, address with você. Brazilian words: tela, arquivo, usuário, celular, baixar, equipe, contato.",
+    "pt-PT": "European Portuguese (Portugal). Address politely without você where natural (third person or infinitive). European words: ecrã, ficheiro, utilizador, telemóvel, transferir, equipa, contacto, registo.",
+    "id": "Standard Indonesian, address with Anda.",
+    "ur": "Standard Urdu in Nastaliq, address with آپ.",
+    "ru": "Russian, address with вы (lower case). Use correct plural forms for one, few, many and other.",
+    "de": "German for Germany, address with Sie. Keep compound words readable; prefer short words for buttons.",
+    "ja": "Japanese, polite です/ます form for sentences, short noun forms for buttons and labels.",
+    "arz": "Egyptian Arabic as written in Egyptian apps and social media: Egyptian words and grammar (عايز، دلوقتي، إزاي، بتاع، مش), not Modern Standard Arabic. Address with إنت/حضرتك consistently (prefer neutral phrasing).",
+    "mr": "Standard Marathi in Devanagari, address with तुम्ही or आपण consistently.",
+    "vi": "Vietnamese, address with bạn.",
+    "te": "Standard Telugu, address with మీరు."
+  }
+}

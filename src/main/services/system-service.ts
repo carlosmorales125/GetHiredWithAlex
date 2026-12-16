@@ -91,6 +91,15 @@ export class SystemService {
     await shell.openExternal(url);
   }
 
+  /**
+   * Opens the user's email app with a report about a translation, to Quanhex. The interface writes
+   * the subject and body in the user's language; only the address is fixed here.
+   */
+  async reportTranslation({ subject, body }: { subject: string; body: string }): Promise<void> {
+    const query = `subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    await shell.openExternal(`mailto:carlos@quanhex.com?${query}`);
+  }
+
   /** Opens one of the app's own links, in the language the app is using. */
   async openLink(link: ExternalLink, language: UiLanguage): Promise<void> {
     const prefix = language === 'en' ? '' : `/${language}`;

@@ -64,8 +64,8 @@ describe('long names in Latin letters', () => {
 
   it('still finds an English sentence written with capitals', () => {
     expect(notWrittenIn(['Led a team of nine nurses on night shifts.'], 'ja')).toBe(true);
-    expect(
-      notWrittenIn(['経験豊富。 I Led The Night Team Of Nine Nurses Every Week.'], 'ja'),
-    ).toBe(true);
+    expect(notWrittenIn(['経験豊富。 I Led The Night Team Of Nine Nurses Every Week.'], 'ja')).toBe(
+      true,
+    );
   });
 });

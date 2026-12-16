@@ -292,7 +292,7 @@
     "export": "Alle Daten exportieren",
     "saved": "Gespeichert.",
     "failed": "Alex konnte die Datei nicht speichern. Versuchen Sie es erneut oder wählen Sie einen anderen Ordner.",
-    "unavailable": "Alex kann seine Daten gerade nicht lesen, daher gibt es nichts zu exportieren.",
+    "unavailable": "Alex kann die gespeicherten Daten gerade nicht lesen, daher gibt es nichts zu exportieren.",
     "delete": "Alle Daten löschen …",
     "deleteTitle": "Alle Daten löschen?",
     "deleteText": "Alex löscht alles, was auf diesem Computer gespeichert ist: Ihre Angaben, Lebensläufe, Jobs, Bewerbungen, gespeicherten Antworten, Einstellungen, Ihren OpenRouter-Schlüssel und die Anmeldungen im Browser. Danach startet Alex neu, wie am ersten Tag. Das lässt sich nicht rückgängig machen.",

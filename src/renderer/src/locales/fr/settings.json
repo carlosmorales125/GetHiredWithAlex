@@ -295,7 +295,7 @@
     "unavailable": "Alex ne peut pas lire ses données pour le moment : il n’y a donc rien à exporter.",
     "delete": "Supprimer toutes les données…",
     "deleteTitle": "Supprimer toutes les données ?",
-    "deleteText": "Alex supprime tout ce qu’il conserve sur cet ordinateur : vos informations, CV, offres d’emploi, candidatures, réponses enregistrées, réglages, votre clé OpenRouter et les connexions du navigateur. Ensuite, Alex redémarre comme au premier jour. Cette action est irréversible.",
+    "deleteText": "Alex supprime tout ce qui est conservé sur cet ordinateur : vos informations, CV, offres d’emploi, candidatures, réponses enregistrées, réglages, votre clé OpenRouter et les connexions du navigateur. Ensuite, Alex redémarre comme au premier jour. Cette action est irréversible.",
     "deleteDocuments": "Supprimer aussi les documents dans {folder}",
     "deleteConfirm": "Tout supprimer",
     "keep": "Garder mes données"

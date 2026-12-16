@@ -24,7 +24,7 @@
   "startOver": {
     "button": "Repartir de zéro…",
     "title": "Repartir de zéro ?",
-    "text": "Alex déplace les données qu’il ne peut pas lire dans un dossier à part et redémarre sans rien d’enregistré, comme au premier jour. Les documents qu’Alex a enregistrés pour vous restent où ils sont.",
+    "text": "Alex déplace les données illisibles dans un dossier à part et redémarre sans rien d’enregistré, comme au premier jour. Les documents qu’Alex a enregistrés pour vous restent où ils sont.",
     "confirm": "Repartir de zéro",
     "cancel": "Pas maintenant"
   }

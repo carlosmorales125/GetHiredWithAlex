@@ -1,3 +1,5 @@
+import { join } from 'node:path';
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { builderConfig } from '../../electron-builder.config.mjs';
 import { checkPackage } from '../../scripts/lib/package-contents.mjs';
@@ -116,4 +118,14 @@ describe('a build for testing updates', () => {
   it('refuses any other server', () => {
     expect(() => config({ ALEX_TEST_UPDATE_URL: 'https://example.com/' })).toThrow();
   });
+});
+
+it('lets a signed Mac build load only code signed by its own team', () => {
+  const plist = readFileSync(
+    join(import.meta.dirname, '../../build/entitlements.mac.plist'),
+    'utf8',
+  );
+  // With it, a program that runs Alex as Node could load its own code under Alex's signature,
+  // and read Alex's keychain item.
+  expect(plist).not.toContain('disable-library-validation');
 });

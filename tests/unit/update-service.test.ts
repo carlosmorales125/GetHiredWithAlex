@@ -231,4 +231,26 @@ describe('UpdateService logging', () => {
     await service.check();
     expect(logged).toEqual(['update check failed: net::ERR_INTERNET_DISCONNECTED']);
   });
+
+  it('logs only the first line of a failure, not the server answer that follows', async () => {
+    const updater = new FakeUpdater();
+    updater.checkForUpdates = () =>
+      Promise.reject(
+        new Error('404 \n"method: GET url: https://github.com/a/b/releases.atom"\nHeaders: {}'),
+      );
+    const logged: string[] = [];
+    const service = new UpdateService({
+      updater,
+      current: '1.0.0',
+      installed: true,
+      install: true,
+      automatic: () => true,
+      now: () => 1,
+      every: () => () => {},
+      onChange: () => {},
+      log: (message) => void logged.push(message),
+    });
+    await service.check();
+    expect(logged).toEqual(['update check failed: 404']);
+  });
 });

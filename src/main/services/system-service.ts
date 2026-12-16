@@ -1,16 +1,36 @@
 import { copyFile, writeFile } from 'node:fs/promises';
 import { basename, extname, join } from 'node:path';
-import { app, BrowserWindow, dialog, Notification, powerSaveBlocker, shell } from 'electron';
+import {
+  app,
+  BrowserWindow,
+  dialog,
+  Notification,
+  powerSaveBlocker,
+  shell,
+  type NativeImage,
+} from 'electron';
 import type { ExternalLink } from '@shared/ipc-contract';
 import type { UiLanguage } from '@shared/languages';
 import { RpcError } from '@shared/rpc';
+import { RELEASES_PAGE } from '@shared/updates';
 import { isSafeExternalUrl } from '../security';
 
 const SITE = 'https://gethiredwithalex.com';
 
 /** Operating system features that only the main process can use. */
+interface SystemOptions {
+  platform: NodeJS.Platform;
+  /** The main window, if one is open. */
+  window: () => Pick<BrowserWindow, 'setOverlayIcon'> | null;
+  /** Windows' badge: a dot on the task bar button, and words that say the number. */
+  badge: { image: () => NativeImage; text: (count: number) => string };
+}
+
 export class SystemService {
   private blocker: number | null = null;
+  private badgeCount = 0;
+
+  constructor(private readonly options: SystemOptions) {}
 
   /** Opens a file in the program the user chose for its type. */
   async openFile(path: string): Promise<boolean> {
@@ -70,11 +90,24 @@ export class SystemService {
   }
 
   /**
-   * The number on the app's icon. Windows has no number badge; it would need an overlay image for
-   * each number.
+   * The number on the app's icon. Windows has no number badge, so it gets a dot on the task bar
+   * button, with the number in words for screen readers.
    */
   setBadge(count: number): void {
-    if (process.platform !== 'win32') app.setBadgeCount(count);
+    this.badgeCount = count;
+    if (this.options.platform !== 'win32') {
+      app.setBadgeCount(count);
+      return;
+    }
+    const { badge } = this.options;
+    this.options
+      .window()
+      ?.setOverlayIcon(count > 0 ? badge.image() : null, count > 0 ? badge.text(count) : '');
+  }
+
+  /** Windows' badge belongs to a window: a window opened later needs it again. */
+  refreshBadge(): void {
+    if (this.options.platform === 'win32' && this.badgeCount > 0) this.setBadge(this.badgeCount);
   }
 
   keepAwake(active: boolean): void {
@@ -118,6 +151,8 @@ export class SystemService {
         return this.openExternal('https://ollama.com/download');
       case 'lmStudio':
         return this.openExternal('https://lmstudio.ai/download');
+      case 'releases':
+        return this.openExternal(RELEASES_PAGE);
       case 'report':
         // A fixed address, so it can skip the web-only check.
         return shell.openExternal('mailto:carlos@quanhex.com?subject=Alex');

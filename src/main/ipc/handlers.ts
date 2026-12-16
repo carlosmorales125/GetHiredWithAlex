@@ -19,6 +19,7 @@ import { fromResume } from '../personal/from-resume';
 import type { AnswerBankService } from '../services/answer-bank-service';
 import type { PersonalDataService } from '../services/personal-data-service';
 import type { SystemService } from '../services/system-service';
+import type { UpdateService } from '../services/update-service';
 import type { WorkerHost } from '../services/worker-host';
 import type { HandleIpc } from './register';
 
@@ -44,6 +45,7 @@ export function registerHandlers(
     applications: ApplicationService;
     apply: ApplyService;
     queue: QueueService;
+    updates: UpdateService;
     onDownloadProgress: (progress: { model: string; fraction: number | null }) => void;
     appearance: () => Appearance;
     focusApp: () => void;
@@ -138,6 +140,9 @@ export function registerHandlers(
   handle('jobs:list', () => jobs.list());
   handle('jobs:get', (id) => jobs.get(id));
   handle('jobs:allowDuplicate', (id) => jobs.allowDuplicate(id));
+  handle('updates:status', () => services.updates.status());
+  handle('updates:check', () => services.updates.check());
+  handle('updates:install', () => services.updates.install());
   handle('queue:get', () => queue.view());
   handle('queue:pause', () => queue.pause());
   handle('queue:resume', () => queue.resume());

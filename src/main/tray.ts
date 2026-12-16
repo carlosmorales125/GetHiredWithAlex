@@ -28,28 +28,3 @@ export function trayMenuTemplate(context: TrayMenuContext): MenuItemConstructorO
  */
 export const keepsRunningInTray = (platform: NodeJS.Platform, chosen: boolean) =>
   chosen && platform !== 'darwin';
-
-/**
- * A plain round icon, drawn in code until Alex has brand icons (M9): BGRA pixels, as
- * `nativeImage.createFromBitmap` takes them.
- */
-export function trayIconBitmap(): { size: number; pixels: Buffer } {
-  const size = 32;
-  const pixels = Buffer.alloc(size * size * 4);
-  const middle = (size - 1) / 2;
-  for (let y = 0; y < size; y++) {
-    for (let x = 0; x < size; x++) {
-      const distance = Math.hypot(x - middle, y - middle);
-      if (distance > size / 2 - 1) continue;
-      const at = (y * size + x) * 4;
-      // A dark ring around a light middle, visible on light and dark task bars.
-      const ring = distance > size / 2 - 5;
-      const shade = ring ? 0x30 : 0xf0;
-      pixels[at] = shade;
-      pixels[at + 1] = shade;
-      pixels[at + 2] = shade;
-      pixels[at + 3] = 255;
-    }
-  }
-  return { size, pixels };
-}

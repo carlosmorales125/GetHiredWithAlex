@@ -1,9 +1,21 @@
+import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { app } from 'electron';
 import { DEFAULT_ADDRESSES } from '@shared/local-server';
 import { PSEUDO_RTL, type UiLanguage } from '@shared/languages';
+import { z } from 'zod';
 import { queueBatchSchema } from '@shared/queue';
 import { TRACING_OFF } from './startup';
+
+const readPackage = (root: string): { alexMacSigned?: unknown } => {
+  try {
+    return JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')) as {
+      alexMacSigned?: unknown;
+    };
+  } catch {
+    return {};
+  }
+};
 
 /** Test switches do nothing in a packaged app. */
 const testSwitch = (name: string) => !app.isPackaged && process.env[name] === '1';
@@ -23,11 +35,28 @@ export function readEnvironment() {
     forcedLanguage,
     /** Most tests are about what comes after the first setup. */
     skipOnboarding: testSwitch('ALEX_SKIP_ONBOARDING'),
+    /** Set by electron-builder.config.mjs when the macOS build has a Developer ID signature. */
+    macSigned: readPackage(root).alexMacSigned === true,
+    /**
+     * Tests stand in for the update check: `install` finds a version Alex can install,
+     * `download` one the user has to download.
+     */
+    fakeUpdate: app.isPackaged
+      ? undefined
+      : z
+          .enum(['install', 'download'])
+          .optional()
+          .catch(undefined)
+          .parse(process.env.ALEX_FAKE_UPDATE),
     /** Most tests add jobs to read only, as Alex did before the queue. */
     queueBatch: app.isPackaged
       ? undefined
       : queueBatchSchema.optional().catch(undefined).parse(process.env.ALEX_QUEUE_BATCH),
     rendererFolder: join(root, 'out/renderer'),
+    /** The tray icon, Windows' badge dot and Linux's window icon (`pnpm icons`). */
+    iconsFolder: app.isPackaged
+      ? join(process.resourcesPath, 'icons')
+      : join(root, 'build/resources'),
     preloadFile: join(root, 'out/preload/index.cjs'),
     workerFile: join(root, 'out/main/worker.js'),
     migrationsFolder: app.isPackaged

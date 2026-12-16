@@ -1,6 +1,7 @@
 {
   "title": "About Alex",
   "description": "Alex is a free desktop app that helps you apply for jobs. Alex is an AI, not a person.",
+  "version": "Version {version}",
   "publisher": "Published by Quanhex LLC, Roswell, Georgia, USA.",
   "publisherLink": "Visit the Quanhex website",
   "fontsTitle": "Fonts",

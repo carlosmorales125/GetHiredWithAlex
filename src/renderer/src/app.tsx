@@ -14,6 +14,7 @@ import {
   useAnswerUpdates,
   useResumeUpdates,
   useQueueUpdates,
+  useUpdateUpdates,
   useRunUpdates,
   useWorkerStatusUpdates,
 } from '@/lib/queries';
@@ -28,6 +29,7 @@ import { Jobs } from '@/routes/jobs';
 import { Onboarding } from '@/routes/onboarding';
 import { Resumes } from '@/routes/resumes';
 import { Settings } from '@/routes/settings';
+import { UpdateBanner } from '@/components/settings/update-settings';
 
 const SCREENS = {
   home: Home,
@@ -50,6 +52,7 @@ export function App() {
   useModelUpdates();
   useRunUpdates();
   useQueueUpdates();
+  useUpdateUpdates();
   useResumeUpdates();
   useLetterUpdates();
   usePersonalUpdates();
@@ -115,6 +118,7 @@ export function App() {
           )}
         </header>
         <main id="content" tabIndex={-1} className="flex flex-col gap-4 pb-10 outline-none">
+          <UpdateBanner />
           <ResumeNews />
           <JobNews />
           <ApplicationNews />

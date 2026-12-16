@@ -120,6 +120,12 @@ const api = {
   history: {
     saveCsv: (input: IpcInput<'history:saveCsv'>) => invoke('history:saveCsv', input),
   },
+  updates: {
+    status: () => invoke('updates:status'),
+    check: () => invoke('updates:check'),
+    install: () => invoke('updates:install'),
+    onChanged: subscribe('updates:changed'),
+  },
   queue: {
     get: () => invoke('queue:get'),
     pause: () => invoke('queue:pause'),

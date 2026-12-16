@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { trayMenuTemplate, keepsRunningInTray, trayIconBitmap } from '../../src/main/tray';
+import { trayMenuTemplate, keepsRunningInTray } from '../../src/main/tray';
 
 const t = (key: string) => key;
 
@@ -32,13 +32,5 @@ describe('the tray', () => {
     expect(keepsRunningInTray('linux', false)).toBe(false);
     // macOS apps keep running when their window closes anyway.
     expect(keepsRunningInTray('darwin', true)).toBe(false);
-  });
-
-  it('draws its own small icon until Alex has brand icons', () => {
-    const { size, pixels } = trayIconBitmap();
-    expect(pixels).toHaveLength(size * size * 4);
-    // Some pixels are drawn, and the corners are left clear.
-    expect(pixels.some((value, index) => index % 4 === 3 && value === 255)).toBe(true);
-    expect(pixels[3]).toBe(0);
   });
 });

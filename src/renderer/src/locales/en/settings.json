@@ -264,5 +264,25 @@
     "ask": "Wait until I resume it",
     "tray": "Keep working in the tray when I close the window",
     "trayHint": "Alex keeps working on the queue until you quit it from the icon in the tray."
+  },
+  "updates": {
+    "title": "Updates",
+    "description": "Alex looks for a new version on its download page on GitHub. GitHub sees your IP address, as any website does. Nothing about you or your applications is sent.",
+    "automatic": "Look for updates when Alex starts and once a day",
+    "check": "Check for updates",
+    "notInstalled": "Version {current}. Only an installed copy of Alex looks for updates.",
+    "idle": "Version {current}.",
+    "checking": "Looking for a new version…",
+    "latest": "Alex is up to date (version {current}). Last checked {checkedAt, date, medium}, {checkedAt, time, short}.",
+    "failed": "Alex couldn't check for updates ({checkedAt, time, short}). Check your internet connection, then try again.",
+    "found": "Version {version} is out. Alex is getting it.",
+    "download": "Version {version} is out. Download it from the Alex download page and install it over version {current}. Your data stays.",
+    "downloadPage": "Open the Alex download page",
+    "downloading": "Downloading version {version}…",
+    "progress": "Downloading version {version}",
+    "ready": "Version {version} is ready. Restart Alex to use it, or it is installed the next time you quit Alex. Work in progress picks up where it left off.",
+    "restart": "Restart Alex now",
+    "bannerTitle": "New version: {version}",
+    "later": "Not now"
   }
 }

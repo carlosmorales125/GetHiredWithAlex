@@ -15,6 +15,7 @@ import { OpenRouterSettings } from '@/components/settings/openrouter-settings';
 import { QueueSettings } from '@/components/settings/queue-settings';
 import { DataSettings } from '@/components/settings/data-settings';
 import { UpdateSettings } from '@/components/settings/update-settings';
+import { EmailSettings } from '@/components/settings/email-settings';
 
 const SECTIONS = [
   'providers',
@@ -28,6 +29,7 @@ const SECTIONS = [
   'language',
   'documents',
   'updates',
+  'email',
   'data',
 ] as const;
 
@@ -80,6 +82,7 @@ export function Settings({ takeFocus }: { takeFocus: boolean }) {
       <LanguageSettings />
       <DocumentSettings />
       <UpdateSettings />
+      <EmailSettings />
       <DataSettings />
     </Screen>
   );

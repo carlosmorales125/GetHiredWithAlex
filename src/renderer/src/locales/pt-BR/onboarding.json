@@ -30,6 +30,11 @@
     "title": "Adicione seus dados (opcional)",
     "lead": "Candidaturas pedem os mesmos dados várias vezes. O Alex guarda esses dados neste computador, em Seus dados, e preenche tudo para você. Veja o que o Alex encontrou no seu currículo."
   },
+  "email": {
+    "title": "Vamos manter contato (opcional)",
+    "lead": "A Quanhex, empresa que cria o Alex, gostaria de saber quem usa o app. Compartilhar seu e-mail é opcional, e o Alex funciona do mesmo jeito em qualquer caso.",
+    "skipHint": "Escolha Pular para não compartilhar nada."
+  },
   "ready": {
     "title": "O Alex está pronto",
     "titleMissing": "Quase pronto",

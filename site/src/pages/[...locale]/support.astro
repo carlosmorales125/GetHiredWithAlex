@@ -1,0 +1,110 @@
+---
+import Base from '../../layouts/Base.astro';
+import { codeOfSlug, languagePaths, localePath } from '../../i18n/languages';
+import { translator } from '../../i18n';
+import { CONTACT } from '../../lib/links';
+import { EMAIL_API, EMAIL_CONSENT_VERSION, TURNSTILE_SITE_KEY, emailApi } from '../../config';
+import { SUPPORT_AMOUNTS, SUPPORT_CHOICES, SUPPORT_LINKS } from '../../../../src/shared/support';
+
+export const getStaticPaths = languagePaths;
+const i18n = translator(codeOfSlug(Astro.params.locale));
+const { t, html, code } = i18n;
+const usd = (amount: number) =>
+  i18n.number(amount, { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
+const tips = SUPPORT_CHOICES.flatMap((choice) => {
+  const url = SUPPORT_LINKS[choice];
+  if (!url) return [];
+  const label =
+    choice === 'custom'
+      ? t('support.custom')
+      : t('support.amount', { amount: usd(SUPPORT_AMOUNTS[choice]) });
+  return [{ choice, url, label }];
+});
+const messages = {
+  sending: t('support.sending'),
+  shared: t('support.shared'),
+  invalid: t('support.invalid'),
+  needConsent: t('support.needConsent'),
+  robot: t('support.robot'),
+  failed: t('support.failed'),
+};
+---
+
+<Base i18n={i18n} path="/support" title={t('support.title')} description={t('support.lead')}>
+  <article class="wrap prose-page">
+    <h1>{t('support.title')}</h1>
+    <p class="lead">{t('support.lead')}</p>
+
+    <section aria-labelledby="coffee-title">
+      <h2 id="coffee-title">{t('support.coffeeTitle')}</h2>
+      {
+        tips.length > 0 ? (
+          <>
+            <ul class="tips">
+              {tips.map((tip) => (
+                <li>
+                  <a class="button primary" href={tip.url} rel="noopener">
+                    {tip.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <p class="small">{t('support.stripe')}</p>
+          </>
+        ) : (
+          <p class="note">{t('support.notReady')}</p>
+        )
+      }
+    </section>
+
+    <section aria-labelledby="email-title">
+      <h2 id="email-title">{t('support.emailTitle')}</h2>
+      <p>{t('support.emailLead')}</p>
+      <form
+        class="email-form"
+        novalidate
+        data-email-form
+        data-api={emailApi(EMAIL_API)}
+        data-consent-version={EMAIL_CONSENT_VERSION}
+        data-locale={code}
+        data-site-key={TURNSTILE_SITE_KEY}
+        data-messages={JSON.stringify(messages)}
+      >
+        <p class="field">
+          <label for="email">{t('support.emailLabel')}</label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            autocomplete="email"
+            inputmode="email"
+            dir="ltr"
+            required
+            maxlength="254"
+            aria-describedby="email-status"
+          />
+        </p>
+        <p class="consent">
+          <input id="consent" name="consent" type="checkbox" required />
+          <label for="consent">{t('support.consent')}</label>
+        </p>
+        <div class="turnstile" data-turnstile></div>
+        <p><button class="button primary" type="submit">{t('support.share')}</button></p>
+        <p id="email-status" class="status" role="status" aria-live="polite"></p>
+      </form>
+      <p
+        class="small"
+        set:html={html(
+          'support.privacy',
+          { email: { html: `<a href="mailto:${CONTACT}">${CONTACT}</a>` } },
+          { policy: localePath(code, '/privacy') },
+        )}
+      />
+      <p class="small">{t('support.turnstile')}</p>
+    </section>
+  </article>
+  <script>
+    import { setUpEmailForm } from '../../components/email-form';
+    setUpEmailForm();
+  </script>
+</Base>

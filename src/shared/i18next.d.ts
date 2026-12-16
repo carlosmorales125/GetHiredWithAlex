@@ -5,6 +5,7 @@ import type common from '../renderer/src/locales/en/common.json';
 import type documents from '../renderer/src/locales/en/documents.json';
 import type history from '../renderer/src/locales/en/history.json';
 import type home from '../renderer/src/locales/en/home.json';
+import type legal from '../renderer/src/locales/en/legal.json';
 import type jobs from '../renderer/src/locales/en/jobs.json';
 import type letters from '../renderer/src/locales/en/letters.json';
 import type personal from '../renderer/src/locales/en/personal.json';
@@ -27,6 +28,7 @@ declare module 'i18next' {
       history: typeof history;
       home: typeof home;
       jobs: typeof jobs;
+      legal: typeof legal;
       letters: typeof letters;
       onboarding: typeof onboarding;
       personal: typeof personal;

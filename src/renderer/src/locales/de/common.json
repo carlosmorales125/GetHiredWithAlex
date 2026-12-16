@@ -47,5 +47,13 @@
     "title": "Sie sind offline",
     "text": "Alex kann OpenRouter und Jobseiten erst erreichen, wenn Sie wieder online sind. Modelle auf Ihrem Computer funktionieren weiter, und Alex macht mit Ihren Jobs weiter, sobald Sie wieder online sind.",
     "back": "Sie sind wieder online."
+  },
+  "support": {
+    "link": "Den Entwickler unterstützen",
+    "bannerTitle": "Danke, dass Sie Alex nutzen",
+    "bannerText": "Sie haben mit Alex {count, plural, one {# Bewerbung} other {# Bewerbungen}} gesendet. Alex ist kostenlos; wenn Alex Ihnen geholfen hat, können Sie dem Entwickler einen Kaffee spendieren.",
+    "button": "Einen Kaffee spendieren",
+    "later": "Nicht jetzt",
+    "never": "Nicht mehr anzeigen"
   }
 }

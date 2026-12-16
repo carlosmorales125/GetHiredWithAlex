@@ -1,6 +1,7 @@
 import { CircleCheck } from 'lucide-react';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
+import { EmailForm } from '@/components/email/email-form';
 import { ONBOARDING_STEPS, type OnboardingStep } from '@shared/settings';
 import { AddFiles } from '@/components/add-files';
 import { FromResume } from '@/components/personal/from-resume';
@@ -116,12 +117,24 @@ function AddDetails() {
   );
 }
 
+function ShareEmail({ onSkip }: { onSkip: () => void }) {
+  const { t } = useTranslation('onboarding');
+  return (
+    <>
+      <p className="mt-3">{t('email.lead')}</p>
+      <p className="mt-2">{t('email.skipHint')}</p>
+      <EmailForm onSkip={onSkip} />
+    </>
+  );
+}
+
 const STEPS = {
   welcome: Welcome,
   ai: ChooseAi,
   resumes: AddResumes,
   letters: AddLetters,
   details: AddDetails,
+  email: ShareEmail,
   ready: Ready,
 };
 
@@ -179,7 +192,13 @@ export function Onboarding({ step, onDone }: { step: OnboardingStep; onDone: () 
             <h2 ref={heading} tabIndex={-1} className="mt-6 text-2xl font-bold outline-none">
               {missing ? t('ready.titleMissing') : t(`${step}.title`)}
             </h2>
-            <Content />
+            <Content
+              onSkip={() => {
+                // Skipping sends nothing; it is only remembered.
+                void window.api.email.skip();
+                go('ready');
+              }}
+            />
           </div>
           <div className="mt-10 flex flex-wrap gap-3 border-t border-border pt-6">
             {previous && (

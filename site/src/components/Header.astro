@@ -1,0 +1,47 @@
+---
+import { getCollection } from 'astro:content';
+import Brand from './Brand.astro';
+import LanguagePicker from './LanguagePicker.astro';
+import { localePath } from '../i18n/languages';
+import type { Key, Translator } from '../i18n';
+
+interface Props {
+  i18n: Translator;
+  path: string;
+  languagePath: string;
+}
+const { i18n, path, languagePath } = Astro.props;
+const { t, code } = i18n;
+const hasPosts = (await getCollection('blog', ({ data }) => !data.draft)).length > 0;
+const links: [string, Key][] = [
+  ['/privacy-by-design', 'nav.privacy'],
+  ['/download', 'nav.download'],
+  ['/faq', 'nav.faq'],
+  ...(hasPosts ? ([['/blog', 'nav.blog']] as [string, Key][]) : []),
+  ['/support', 'nav.support'],
+];
+const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`);
+---
+
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href={localePath(code, '/')} aria-label={t('nav.home')}>
+      <Brand />
+      <span>Alex</span>
+    </a>
+    <nav class="site-nav" aria-label={t('nav.label')}>
+      <ul>
+        {
+          links.map(([href, key]) => (
+            <li>
+              <a href={localePath(code, href)} aria-current={isCurrent(href) ? 'page' : undefined}>
+                {t(key)}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+    <LanguagePicker i18n={i18n} path={languagePath} variant="header" />
+  </div>
+</header>

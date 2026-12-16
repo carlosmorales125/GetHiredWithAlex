@@ -14,6 +14,9 @@
     "eslint-rules",
     "src/renderer/src/locales",
     "scripts",
+    "worker/src",
+    "site/functions",
+    "site/src/**/*.ts",
     "tests",
     "*.config.ts"
   ],

@@ -300,5 +300,29 @@
     "deleteDocuments": "同时删除{folder}中的文档",
     "deleteConfirm": "全部删除",
     "keep": "保留我的数据"
+  },
+  "email": {
+    "title": "电子邮箱",
+    "field": "你的电子邮箱地址",
+    "consent": "与Quanhex LLC分享你的电子邮箱，让我们知道谁在使用Alex。我们可能会偶尔就重要更新给你发送电子邮件；你可以随时退订。",
+    "share": "分享",
+    "skip": "跳过",
+    "mustConsent": "要分享你的电子邮箱，请勾选上方的复选框。",
+    "shared": "已分享。谢谢！",
+    "sharedOn": "这台电脑已于{date}与Quanhex分享了一个电子邮箱地址。",
+    "skipped": "你选择了不分享电子邮箱。",
+    "none": "这台电脑尚未分享电子邮箱地址。",
+    "remove": "删除我的电子邮箱",
+    "removeTitle": "要删除你的电子邮箱吗？",
+    "removeText": "Quanhex会删除这台电脑分享的电子邮箱地址。",
+    "removeConfirm": "删除",
+    "keep": "保留",
+    "removed": "已删除。",
+    "invalid": "这看起来不像电子邮箱地址。",
+    "offline": "Alex无法连接到Quanhex。请检查网络连接后重试。",
+    "rateLimited": "尝试次数过多。请等几分钟后再试。",
+    "failed": "出了点问题。请稍后再试。",
+    "noToken": "Alex已无法再从这台电脑上删除这个地址。如需删除，请写信至carlos@quanhex.com。",
+    "privacy": "Quanhex如何处理它，请阅读“关于Alex”中的隐私政策。"
   }
 }

@@ -7,14 +7,22 @@ Published by **Quanhex LLC** (Roswell, Georgia; https://www.quanhex.com; contact
 The full plan with milestones and acceptance criteria is in `docs/IMPLEMENTATION_PLAN.md`. Read it before starting a milestone.
 
 ## Status
-- Current milestone: M10 (hardening and polish)
+- Current milestone: none; M0–M11 are built. Next: the first public release (see "Still to set up" in the README).
+- Done: M11 (legal, website, email sign-up and tips)
+  - Legal: `legal/terms.md` and `legal/privacy.md` (AGPL-3.0, Georgia law), marked "DRAFT: needs legal review" until a lawyer signs off. The app and the site render the same files (`src/shared/legal-text.ts`); a site test checks they match. Setup can't finish without accepting the User Agreement; a new version (front matter) asks again. Settings → About lists the open-source licenses.
+  - Email sign-up (optional, setup step and Settings → Email; the site's Support page): only email, consent version, source and language go to the Worker in `worker/` (D1, a row per sign-up, removal only with that row's token, Turnstile for the site, a rate limit). Skipping sends nothing. No emails are sent yet; double opt-in before any.
+  - "Buy Me a Coffee": Stripe Payment Links for $3, $5, $10 and any amount (`SUPPORT_LINKS` in `src/shared/support.ts`, still null: Alex and the site say tips open soon). The banner shows once after 3 applications sent, never after "Don't show again".
+  - Site (`site/`, Astro): Home, Privacy by design, Download (newest GitHub release and its `SHA256SUMS.txt`, read at build time), FAQ, Privacy Policy, User Agreement, Accessibility, Changelog, Support, Blog with RSS, in 18 languages (`site/src/i18n/<code>.json`, translated and back-checked like the app's; `scripts/i18n/site-sources.json`). No cookies or trackers; localStorage keeps only a picked language. The Pages Function on `/` sends a browser to its language (`Accept-Language`) unless a language was picked; deep links never redirect.
+  - `pnpm site:check`: build with test releases, posts and email address (`SITE_*` variables), site i18n check, secrets scan, Playwright tests on the installed Chrome (hreflang, links, axe in light, dark and RTL, 200% text at 390 px, the email form, Turnstile only on Support) and Lighthouse (95+ for performance and accessibility, light and dark). The Site workflow deploys to Cloudflare Pages when a release is published or by hand; it has never run.
+  - `pnpm blog:translate <slug>` translates posts with the app's checked pipeline, plus checks for links, image paths, lists and headings; tested with a fake model only.
+  - Not done here: the domain, Cloudflare and Stripe accounts, the Turnstile key and D1 id, a lawyer's review.
+- Done: M10 (hardening and polish)
   - Built so far: a crash screen per screen (`components/screen-boundary.tsx`; the error is never shown), the window's page reloads after a crash (at most 3 a minute, `crash-reload.ts`), an offline note, and the queue goes on by itself when the computer is back online (`queue:online`).
   - Settings → Your data: "Export all data" (a zip: every `alex.db` table as JSON and the files in `Documents/Alex`; no keys, no checkpoints; not encrypted, and it says so) and "Delete all data" (optionally with `Documents/Alex`). Home offers "Start over" when Alex can't read its data: the unreadable files move to `unreadable <date>` in the data folder. Both run on the next start, synchronously before the app is ready (`services/data-reset.ts`); a delete that can't remove everything tries only what is left again, and Settings says so. In E2E tests Alex quits instead of relaunching.
   - Letters get the company-claims check drafts had: a sentence about what the company aims for that its posting doesn't back is sent back (prompt write-letter.v4) and shown at the review (`company` claims).
   - Eval suite: `pnpm eval` (`tests/evals/`, `vitest.evals.config.ts`), ten pairs in six languages (one RTL, one that doesn't fit), options in `ALEX_EVAL_*` variables; writes `report.md`. Local models only so far (no OpenRouter key here, and no spending).
   - Security review against the Electron checklist: no high findings. Fixed: a held file stopped "Delete all data"; signed Mac builds no longer turn off library validation. Left: the `runAsNode` fuse stays on, because Playwright MCP runs on Electron's Node; moving MCP to a `utilityProcess` from main would allow turning it off.
   - CI (still by hand) now runs the end-to-end tests, with their axe checks, on all three systems.
-  - `legal/privacy.md` (M11) must cover: the export file isn't encrypted; "Delete all data" deletes everything Alex keeps on this computer, and the documents folder only when asked.
 - Done: M9 (packaging, icons and updates)
   - Built: the app icon (`build/icon.svg`, `pnpm icons` draws every size, the tray icon, Windows' badge dot and Linux's window icon; a unit test fails while they are stale). Windows shows a dot on the task bar button with the count in words for screen readers.
   - Installers: `electron-builder.config.mjs`, passed with `--config` (electron-builder doesn't look for `.mjs` itself). macOS dmg and zip for Apple silicon and Intel, Windows NSIS x64 (one click, per user), Linux AppImage and deb x64; all build from a Mac, since SQLite ships ready binaries for every system. A system's own `files` replaces the shared list, so each repeats it whole; `afterPack` (`scripts/lib/package-contents.mjs`) stops the build if the archive holds anything but `out/`, `package.json` and `node_modules`, or another system's SQLite binary.
@@ -24,7 +32,6 @@ The full plan with milestones and acceptance criteria is in `docs/IMPLEMENTATION
   - Release: push a tag `v<version>` matching `package.json`; the Release workflow checks, builds on the three systems, uploads to a draft release with `SHA256SUMS.txt`; publishing the draft is by hand. It has never run (no GitHub repo yet).
   - Checked on macOS arm64: all five installers build; both Mac apps start (Intel through Rosetta) and encrypt their data; an unsigned 0.1.0 finds 0.1.1 on a stand-in server and offers the download page; a copy marked signed downloads and checks it, and macOS refuses it for lack of a real signature, as expected.
   - Not checked (no machines or certificates here): installing and starting on clean Windows 11 and Ubuntu, Playwright MCP from the packaged app there, and an update installing itself (Windows, AppImage, or a Developer ID Mac build).
-  - `legal/privacy.md` (M11) must cover the update check: GitHub sees the IP address and the version asked for; it can be turned off.
 - Done: M8 (translations and accessibility audit)
   - Built: all 18 languages, translated by Claude with `scripts/i18n/glossary.json` and per-key context (`pnpm i18n:context`), then translated back blind by a second model and scored; texts whose meaning moved were translated again. `scripts/i18n/sources.json` records the English each translation came from. `pnpm i18n:check` is strict: a missing text or language is an error; it also checks glossary terms, kept names, the Portuguese and Arabic varieties, and warns about long texts and out-of-date translations.
   - `pnpm i18n:translate` translates new or changed English texts with OpenRouter (`OPENROUTER_API_KEY`) or a local server (`--base-url`), checks them in code, translates back and retries drifted ones; it shows the cost and asks first. Without a key, Claude translates by hand the same way, then `pnpm i18n:translate --record`.
@@ -51,7 +58,6 @@ The full plan with milestones and acceptance criteria is in `docs/IMPLEMENTATION
   - Once a run filled anything, apply words mean sending on every page. Back buttons never lead on. The minutes limit counts only time Alex works, not time it waits for the user.
   - With "Always fill it for me", the agent starts unasked only when filling sends nothing off this computer or the notice was read (`shared/provider-notice.ts`, used by the interface and main).
   - Drafts follow prompt v4. A small model still says what the company aims for and puts facts under the wrong employer; code marks the first (`companyClaims`, every language), the user reviews every draft.
-  - `legal/privacy.md` (M11) must cover: pages the agent opens and what it types there; the browser profile in `<userData>/browser-profile` that keeps job-site sign-ins (Settings → "Forget browser sign-ins"); the Chromium download from `cdn.playwright.dev` (FFmpeg may come from `playwright.download.prss.microsoft.com`), only after the user agrees.
   - Still to check by hand: "Fill it for me" on a real Greenhouse and a real Lever posting with your own Chrome, and the Chromium download on a computer without Chrome or Edge.
 - Done: M5 (personal data and answer bank)
   - Built: encryption of `alex.db` and `checkpoints.db` (key from `SecretsService`, plain files encrypted in place on first start), the Your details screen (10 categories, import from a resume with per-item confirmation, saved answers, an onboarding step), document headers from Your details, the provider notice (onboarding, Settings, before the first cloud Prepare documents), form-field answers in code (`fill/field-labels.ts`, `fill/resolve.ts`), the fill guard (`guards/fill.ts`), and the `draft_answer` graph with "Draft with Alex". Checked on macOS arm64 with `qwen3:4b` and in the packaged app.
@@ -59,7 +65,6 @@ The full plan with milestones and acceptance criteria is in `docs/IMPLEMENTATION
   - Without a safe keychain (Linux without a keyring) the data stays plain and Your details says so. A keychain that can't be read never leads to a new key over old data.
   - Moved to M6 and done there: the two E2E criteria on the mock form site, `checkFill` in `guard_action` with the form's company, and the provider notice before the first fill.
   - Drafts follow prompt v3: a small model made up whole stories for "Describe a mistake", so it now leaves a bracketed note for the user's own example. Notes aren't checked as claims.
-  - `legal/privacy.md` (M11) must cover: Your details stay on this computer and models see placeholders; drafts send the default resume and work facts from Your details; the provider notice acknowledgment; encryption and what happens without a keychain; resume and letter originals in `Documents/Alex` are not encrypted.
   - If the database key is gone for good (secrets file deleted, keychain reset), Alex keeps the encrypted files closed and shows "Closed, because Alex can't read its key", with "Start over" (M10).
   - Still to check by hand: filling in Your details yourself, and reading the notice texts.
 - Done: M4 (tailored resume and cover letter)
@@ -71,7 +76,6 @@ The full plan with milestones and acceptance criteria is in `docs/IMPLEMENTATION
 - Done: M3 (job intake)
   - Built: the Jobs screen (links or pasted text), reading pages in a hidden window, public data of Greenhouse, Lever, Ashby and Workday, and the first nodes of the application graph (`ingest_job`, `extract_job`, `check_job`). Checked on macOS arm64 in the packaged app with five real public postings and `qwen3:4b`.
   - A job's `run_id` is the run that reads it. Preparing documents is a separate run of the same `application` graph, whose id is the `applications` row's id; services only touch finished runs whose id is their own.
-  - `legal/privacy.md` (M11) must also cover resume content and sample letters sent to the chosen provider for the fit check, tailoring and style analysis.
 - Done: M2 (base resume library)
   - Built: import of PDF, DOCX, TXT and MD, the resume library (Resumes screen and Settings), the form editor, and the first setup. Checked on macOS arm64 with stand-ins and with `qwen3:4b` on a real Ollama.
   - Small models such as `llama3.2` (3B) leave things out or fail on some resumes. Alex shows what is missing.
@@ -86,7 +90,6 @@ The full plan with milestones and acceptance criteria is in `docs/IMPLEMENTATION
   - TypeScript stays on 6.0 (typescript-eslint) and ESLint on 9 (eslint-plugin-jsx-a11y) until those plugins support newer versions.
   - Only languages with translation files are offered or auto-detected. E2E tests use a right-to-left pseudo-locale (`ALEX_PSEUDO_RTL=1`, ignored in packaged apps).
   - OpenRouter's `/credits` needs a management key, so a normal key can't read the account's credit balance. Settings shows what `/key` gives: spend, the key's own limit, and free requests left today.
-  - `legal/privacy.md` doesn't exist until M11. It must cover the OpenRouter sign-in, key check, model list and AI requests, the job pages Alex opens, servers the user sets up, and Ollama's model downloads and cloud models (rule 9).
   - Model requests go through `fetchOnlyFrom` in `harness/models.ts`, which refuses any other server. LangChain's own token counter downloads a file, so `tokens.ts` replaces it. Keep both when upgrading LangChain.
   - A local server's key is saved with its address and only sent there. That is why `settings:set` can't change `local_server`.
   - Promise privacy ("Private mode") only for models with `runs: 'this_computer'`. Ollama can pass requests on to its cloud.
@@ -116,8 +119,8 @@ The full plan with milestones and acceptance criteria is in `docs/IMPLEMENTATION
 - `pnpm build` then `pnpm package`: build installers for the current OS (`pnpm package --mac --win --linux` for all three, from a Mac)
 - `pnpm icons`: draw every icon from `build/icon.svg`
 - `pnpm site:dev` / `pnpm site:build`: run or build the marketing site
-- `pnpm blog:translate <slug>`: AI-translate an English blog post into the other 17 languages, with automated checks
-- `pnpm site:check`: site build, site i18n check, link check, axe and alt-text checks
+- `pnpm blog:translate <slug> --model <id>`: AI-translate an English blog post into the other 17 languages, with automated checks (OpenRouter key from `OPENROUTER_API_KEY`, or `--base-url` for a local server; shows the cost and asks first)
+- `pnpm site:check`: site build, site i18n check, secrets scan, links, axe and alt-text checks, Lighthouse (`--no-lighthouse` to skip)
 
 ## Stack
 Electron + electron-vite, TypeScript (strict), React, Tailwind, shadcn/ui (Radix), TanStack Query, i18next + react-i18next + i18next-icu, SQLite (better-sqlite3 + Drizzle), zod, LangGraph.js (`@langchain/langgraph`, `@langchain/langgraph-checkpoint-sqlite`, `@langchain/openai` pointed at `https://openrouter.ai/api/v1`, `@langchain/ollama` for local Ollama models), Astro for the site, `openai` SDK for simple calls, `@modelcontextprotocol/sdk`, `@playwright/mcp`, electron-builder, electron-updater, Vitest, Playwright.
@@ -197,7 +200,7 @@ Blog posts for GetHiredWithAlex.com are usually written by Claude on request ("w
 - **Images:** put them in `site/src/assets/blog/<slug>/`, use Astro's `<Image>` (or Markdown images, which Astro optimizes), and keep each under 300 KB. Only use images Quanhex has rights to (own screenshots, generated images, or properly licensed images with credit).
 
 **2. Translate**
-- Run `pnpm blog:translate <slug>`. It creates the other 17 languages in `site/src/content/blog/<code>/<slug>.md` with AI, using the shared glossary, and runs the automated checks (front matter preserved, links and image paths intact, back-translation drift check, "Alex" untranslated). There is no human review step.
+- Run `pnpm blog:translate <slug> --model <id>`. It creates the other 17 languages in `site/src/content/blog/<code>/<slug>.md` with AI, using the shared glossary, and runs the automated checks (front matter preserved, links and image paths intact, back-translation drift check, "Alex" untranslated). There is no human review step.
 - Don't hand-edit translations. If something is wrong, fix the English and rerun the command, or fix the glossary.
 
 **3. Check and finish**

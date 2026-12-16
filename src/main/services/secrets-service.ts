@@ -19,6 +19,11 @@ const contentsSchema = z.object({
     .string()
     .regex(/^[0-9a-f]{64}$/)
     .optional(),
+  /** Lets this computer remove the email address it shared (`EmailService`). */
+  emailToken: z
+    .string()
+    .regex(/^[0-9a-f]{64}$/)
+    .optional(),
 });
 type Contents = z.infer<typeof contentsSchema>;
 type SecretName = keyof Contents;
@@ -69,6 +74,15 @@ export class SecretsService {
 
   get localServerKey(): LocalServerKey | null {
     return this.current.localServerKey ?? null;
+  }
+
+  get emailToken(): string | null {
+    return this.current.emailToken ?? null;
+  }
+
+  /** Kept in memory only where the system can't protect it. */
+  async setEmailToken(token: string | null): Promise<void> {
+    await this.set('emailToken', token, this.protection !== 'none');
   }
 
   /**

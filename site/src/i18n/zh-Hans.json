@@ -1,0 +1,303 @@
+{
+  "meta": {
+    "title": "{page} | Alex",
+    "homeTitle": "Alex：为每份工作量身定制求职申请，隐私从设计开始",
+    "description": "Alex是一款免费开源的桌面应用，在你的电脑上用AI为每份工作量身定制简历和求职信，绝不凭空编造。",
+    "ogAlt": "Alex：为每份工作量身定制求职申请，隐私从设计开始"
+  },
+  "nav": {
+    "skip": "跳到正文",
+    "label": "主导航",
+    "home": "Alex首页",
+    "privacy": "隐私设计",
+    "download": "下载",
+    "faq": "常见问题",
+    "blog": "博客",
+    "support": "支持Alex"
+  },
+  "language": {
+    "label": "语言",
+    "choose": "语言：{language}",
+    "list": "用其他语言阅读本页"
+  },
+  "footer": {
+    "label": "网站",
+    "product": "<quanhex>QUANHEX.</quanhex>出品",
+    "source": "GitHub上的源代码",
+    "license": "许可证：AGPL-3.0",
+    "privacy": "隐私政策",
+    "terms": "用户协议",
+    "accessibility": "无障碍",
+    "changelog": "更新日志",
+    "contact": "联系方式：{email}",
+    "coffee": "请我喝杯咖啡",
+    "copyright": "© {year} Quanhex LLC"
+  },
+  "home": {
+    "title": "用贴合每份工作的简历去申请。",
+    "lead": "你添加的每份工作，Alex都会为它量身定制简历和求职信，而且只用关于你的真实内容。Alex在你的电脑上运行，使用你选择的AI，完全免费。",
+    "download": "下载Alex",
+    "privacyLink": "Alex如何保护你的隐私",
+    "platforms": "免费开源，支持Windows、macOS和Linux。",
+    "example": {
+      "caption": "Alex匹配度检查的示例，在动笔写任何内容之前进行。",
+      "job": "注册护士，重症监护",
+      "requirement1": "注册护士执照",
+      "found1": "在你的简历中",
+      "requirement2": "两年重症护理经验",
+      "found2": "四年，在你的简历中",
+      "requirement3": "ACLS认证",
+      "missing3": "不在你的简历中。请补充，或选择另一份简历。",
+      "foundLabel": "已找到",
+      "missingLabel": "缺少"
+    },
+    "steps": {
+      "title": "从招聘信息到求职申请",
+      "one": "添加你的简历",
+      "oneText": "导入PDF、Word或文本文件。Alex只读取一次，并把它保存在你的电脑上。",
+      "two": "添加职位",
+      "twoText": "粘贴招聘信息的链接或文本。你可以添加很多个，Alex会逐一处理。",
+      "three": "检查匹配度",
+      "threeText": "在动笔之前，Alex会把招聘信息的要求和你的简历对比，告诉你还缺什么。",
+      "four": "审阅你的文档",
+      "fourText": "阅读量身定制的简历和求职信，进行修改，然后导出为PDF或Word文件。",
+      "five": "申请",
+      "fiveText": "你可以自己提交申请，也可以让可选的浏览器代理填写表单。无论哪种方式，点击“提交”的都是你。"
+    },
+    "private": {
+      "title": "隐私从设计开始",
+      "dataTitle": "你的数据留在你的电脑上",
+      "dataText": "你的简历、信息和申请都保存在你的电脑上，存放在加密的数据库中。Quanhex从不会收到这些内容。",
+      "localTitle": "每项任务都可在你的电脑上运行",
+      "localText": "使用Ollama或LM Studio中的本地AI模型，你写的任何内容都不会离开你的电脑。",
+      "placeholdersTitle": "AI看到的是占位符，而不是你的联系方式",
+      "placeholdersText": "“你的信息”中的电话、电子邮箱、地址和推荐人的联系方式，以及你的平等就业机会相关的回答，都在你的电脑上填写，从不发送给AI。Alex还会删除在你的简历中找到的联系方式，不过所用的规则可能会漏掉一些。",
+      "accountTitle": "无需账号，没有跟踪",
+      "accountText": "无论是应用还是本网站，都无需注册，没有数据分析，也没有遥测。",
+      "more": "了解Alex如何处理你的数据"
+    },
+    "honest": {
+      "title": "绝不凭空编造",
+      "text": "Alex可以改写措辞、调整顺序、突出重点，但绝不会编造雇主、职位、日期、学位、技能或数字。程序代码会将每份文档与你的简历核对，凡是在简历中找不到的名称和数字都会被退回。Alex从不猜测表单上的答案，也从不替你提交申请。",
+      "note": "AI模型仍会出错，尤其是小模型。发送之前，请通读每份文档。"
+    },
+    "choice": {
+      "title": "你的AI，你做主",
+      "text": "你可以通过自己的OpenRouter账号使用免费或付费模型，也可以使用你电脑上的模型，或按任务混合使用。你直接向提供商付费，Alex不额外收取任何费用。"
+    },
+    "languages": {
+      "title": "支持18种语言",
+      "text": "Alex和本网站支持18种语言，包括从右向左书写的阿拉伯语和乌尔都语，Alex还能用其中任何一种语言撰写你的文档。"
+    },
+    "support": {
+      "title": "免费，由用户支持",
+      "text": "Alex没有广告、没有订阅，也没有付费功能。如果它对你有帮助，你可以请开发者喝杯咖啡。",
+      "button": "支持Alex"
+    }
+  },
+  "pbd": {
+    "title": "隐私设计",
+    "lead": "求职意味着分享你的整个职业经历。下面用通俗的话说明：使用Alex时，这些信息会去哪里，又不会去哪里。",
+    "policyNote": "本页说明Alex的工作方式。具有约束力的是<policy>隐私政策</policy>。",
+    "local": {
+      "title": "一切都保存在你的电脑上",
+      "text": "Alex把你的简历、信息、申请和密钥保存在你电脑上的Alex文件夹中。数据库经过加密，密钥保存在你系统的钥匙串中。没有账号，无需登录，Alex也不发送任何数据分析或遥测信息。",
+      "exception": "有两个例外：在没有密钥环的Linux上，Alex无法加密，并会告诉你；另外，Documents/Alex中的文件，也就是你添加的原始文件和Alex导出的文档，都是普通文件。"
+    },
+    "diagram": {
+      "title": "你的信息去向",
+      "computer": "你的电脑",
+      "computerItems": "简历、你的信息、申请和密钥，存放在加密的数据库中",
+      "localAi": "你电脑上的AI（Ollama、LM Studio）",
+      "localAiNote": "任何内容都不会离开你的电脑",
+      "cloudAi": "互联网上的AI（OpenRouter）",
+      "cloudAiNote": "仅当你选择它时：工作经历、技能、招聘信息",
+      "never": "从不发送给任何AI",
+      "neverItems": "“你的信息”中的电话、电子邮箱、地址和推荐人的联系方式，以及平等就业机会相关的回答",
+      "quanhex": "Quanhex",
+      "quanhexNote": "什么都不会收到，除非你分享了电子邮箱"
+    },
+    "privateMode": {
+      "title": "隐私模式",
+      "text": "为每项任务都选择本地模型，Alex就会显示“隐私模式：任何内容都不会离开你的电脑。”你的简历和你添加的职位都在你自己的电脑上读取和撰写。Alex只对在你电脑上运行的模型做出这一承诺：如果你选择了Ollama的云端模型，Ollama可能会把请求转发到它的云端。"
+    },
+    "placeholders": {
+      "title": "用占位符代替你的信息",
+      "text": "当互联网上的AI参与时，它处理的是{placeholder}这样的占位符。Alex在你的电脑上，把你真实的电话号码、电子邮箱、地址和推荐人填入最终的文档或表单。平等就业机会相关的回答、薪酬和工作许可相关的回答，根本不会进入任何AI请求。",
+      "note": "Alex用规则在你以前的求职信中查找姓名和联系方式，并在把这些信用作风格范例之前删除它们。规则可能会有遗漏，尤其是格式特殊时。"
+    },
+    "sent": {
+      "title": "坦白说，会发送什么",
+      "text": "如果你使用OpenRouter，你所选模型的提供商会收到每项任务所需的内容：",
+      "items": "<li>你的简历文本，以及工作经历、技能和教育背景；</li><li>你添加的招聘信息；</li><li>你以前的求职信，作为风格范例，并会先删除姓名和联系方式；</li><li>你对求职表单上开放式问题的回答；</li><li>浏览器代理读取的职位页面内容。</li>",
+      "notice": "Alex第一次把这类信息发送给互联网上的提供商之前，会先告诉你。免费模型可能会记录请求或将其用于训练，具体取决于提供商和你的OpenRouter设置。"
+    },
+    "fresh": {
+      "title": "每份申请都从头开始",
+      "text": "每份申请都在独立的AI会话中进行，只基于该职位以及你自己的简历、信息和已保存的回答。一家公司申请中的内容，不会混入另一家公司的申请。"
+    },
+    "never": {
+      "title": "Alex绝不会做的事",
+      "items": "<li>绝不编造雇主、职位、日期、学位、技能或数字。</li><li>绝不编造表单上的答案：每个值都来自你的信息、你已保存的回答、计算结果、你自己的回答，或你审阅过的草稿。</li><li>绝不猜测性别、种族、残障情况、退伍军人身份或其他平等就业机会相关的回答。</li><li>绝不提交申请。点击“提交”的是你。</li>"
+    },
+    "open": {
+      "title": "开源，人人都能核查",
+      "text": "Alex的代码以AGPL-3.0许可证公开。任何人都能查看它如何处理你的数据，本页的每一项说法都可以在<source>GitHub上的源代码</source>中核实。"
+    }
+  },
+  "download": {
+    "title": "下载Alex",
+    "lead": "免费支持Windows、macOS和Linux。无需账号。",
+    "version": "版本{version}，发布于{date}",
+    "notYet": "首个版本尚未发布。发布后，安装文件会出现在这里以及<releases>GitHub上的发布页面</releases>。",
+    "yourSystem": "适合你的电脑",
+    "allSystems": "全部下载",
+    "windows": "Windows 10或11",
+    "macArm": "搭载Apple芯片的Mac",
+    "macIntel": "搭载Intel处理器的Mac",
+    "deb": "Linux：Ubuntu、Debian、Mint",
+    "appImage": "Linux：其他发行版（AppImage）",
+    "file": "文件：{name}",
+    "whichMac": "不确定你的Mac是哪种？打开苹果菜单，然后选择“关于本机”：显示“芯片”就是Apple芯片，显示“处理器”就是Intel。",
+    "checksums": {
+      "title": "校验你的下载",
+      "text": "每个文件的SHA-256校验和列在下方，也列在发布页的SHA256SUMS.txt中。请将它与你下载的文件的校验和进行比较：",
+      "windows": "Windows（PowerShell）：",
+      "mac": "macOS：",
+      "linux": "Linux：",
+      "file": "文件",
+      "sum": "SHA-256"
+    },
+    "requirements": {
+      "title": "系统要求",
+      "items": "<li>Windows 10或11，64位（x64）。</li><li>macOS 13 Ventura或更高版本，Apple芯片或Intel均可。</li><li>Linux，64位（x64）：Ubuntu、Debian、Fedora或类似发行版的当前版本。</li><li>要在你的电脑上运行AI模型：需要有足够的空闲内存运行你选择的模型。qwen3:4b这样的小模型大约需要4 GB。</li>"
+    },
+    "unsigned": {
+      "title": "第一次打开Alex时",
+      "text": "在Alex使用付费证书签名之前，你的系统可能会在第一次打开时发出警告：",
+      "windows": "Windows：如果提示“Windows 已保护你的电脑”，请选择“更多信息”，然后选择“仍要运行”。",
+      "mac": "macOS：选择“完成”，然后打开“系统设置”，进入“隐私与安全性”，在关于Alex的提示旁选择“仍要打开”。",
+      "linux": "Linux：打开AppImage之前，先给它可执行权限（chmod +x）。AppImage需要libfuse2；.deb软件包则不需要。"
+    }
+  },
+  "faq": {
+    "title": "常见问题",
+    "lead": "如何设置Alex、费用多少，以及它如何处理你的信息。",
+    "cost": {
+      "q": "Alex要花多少钱？",
+      "a": "Alex本身免费，没有付费功能。它使用的AI也可以免费：你电脑上的模型不花一分钱，OpenRouter也提供免费模型。OpenRouter上的付费模型按OpenRouter的收费标准计费，直接付给OpenRouter。Alex会根据OpenRouter的实时列表显示每个模型的价格，你还可以设置浏览器代理在一份申请上最多可以花多少钱。"
+    },
+    "openrouter": {
+      "q": "如何设置OpenRouter？",
+      "a": "在Alex的首次设置或“设置”中，选择用OpenRouter登录。你在OpenRouter的页面上登录，OpenRouter会为你的账号给Alex一个密钥。你也可以粘贴自己在OpenRouter上创建的密钥。Alex会把它加密保存在你的电脑上。"
+    },
+    "local": {
+      "q": "如何使用我电脑上的AI模型？",
+      "a": "安装Ollama或LM Studio，在其中下载一个模型，然后在Alex的设置中选择它。你也可以使用其他与OpenAI API兼容的服务器。小模型速度更快，但出错更多；Alex会检查它们的结果，并告诉你哪些内容无法核实。"
+    },
+    "free": {
+      "q": "免费模型有哪些限制？",
+      "a": "OpenRouter限制你每天可发出的免费请求数量，Alex会显示你还剩多少次。达到上限后，Alex会等到第二天。部分免费模型的提供商可能会记录请求或将其用于训练。"
+    },
+    "agent": {
+      "q": "浏览器代理是做什么的？为什么费用更高？",
+      "a": "浏览器代理是可选的。它会在你电脑上的浏览器中打开职位的申请表单，用程序代码根据你的信息和已保存的回答填写所有能填的字段。AI只为开放式问题起草回答，由你审阅，并在代码无法判断时决定下一步去哪里。读取网页需要的AI请求比撰写简历多得多，因此使用付费模型时费用更高。你可以设置费用上限，而且代理总会在“提交”之前停下。"
+    },
+    "seeData": {
+      "q": "Alex或Quanhex能看到我的数据吗？",
+      "a": "不能。Alex把你的信息保存在你的电脑上，Quanhex从不会收到。Quanhex唯一可能收到的是你的电子邮箱地址，前提是你选择分享。"
+    },
+    "offline": {
+      "q": "我能完全离线使用Alex吗？",
+      "a": "使用本地模型时，AI工作可以全部留在你的电脑上。当然，通过链接读取招聘信息、在招聘网站上申请以及检查更新都需要联网。你可以在“设置”中关闭更新检查。"
+    },
+    "openrouterGets": {
+      "q": "OpenRouter会收到什么？",
+      "a": "每项任务所需的内容：你的简历文本、工作经历和技能，你添加的招聘信息，作为风格范例且已删除姓名和联系方式的以前的求职信，你对开放式问题的回答，以及浏览器代理读取的页面。绝不包括“你的信息”中的联系方式、地址和推荐人的联系方式，也绝不包括你的平等就业机会相关的回答。Alex还会删除在你的简历中找到的联系方式，不过所用的规则可能会漏掉一些。参见<pbd>隐私设计</pbd>。"
+    },
+    "truth": {
+      "q": "Alex会在我的简历上编造内容吗？",
+      "a": "它的设计就是不这么做。Alex可以改写措辞、调整顺序、突出重点，程序代码会将每份文档与你的简历核对，凡是在简历中找不到的名称和数字都会被退回。AI模型仍会出错，所以发送之前请通读你的文档。"
+    },
+    "submit": {
+      "q": "Alex会替我发送申请吗？",
+      "a": "不会。Alex从不点击“提交”。使用浏览器代理时，它会填写表单，向你展示每个值及其来源，然后停下。由你检查表单并亲自提交。"
+    },
+    "systems": {
+      "q": "Alex支持哪些电脑和语言？",
+      "a": "Windows、macOS和Linux，支持18种语言。详情请见<download>下载页面</download>。"
+    },
+    "source": {
+      "q": "Alex是开源的吗？",
+      "a": "是的，采用GNU Affero通用公共许可证3.0。代码在<github>GitHub</github>上。"
+    }
+  },
+  "legal": {
+    "binding": "这些文本为英文，以英文版本为准。",
+    "version": "{date}版",
+    "draft": "这是一份尚未经律师审阅的草案。"
+  },
+  "a11y": {
+    "title": "无障碍",
+    "lead": "Alex和本网站面向所有人，无论你以何种方式使用电脑。",
+    "goalTitle": "我们的目标",
+    "goal": "我们的目标是在应用和本网站上达到《Web内容无障碍指南》（WCAG）2.2的AA级。",
+    "testedTitle": "我们测试的内容",
+    "tested": "<li>对每个界面进行自动无障碍检查，涵盖浅色和深色模式、高对比度，以及从左到右和从右到左的语言。</li><li>只用键盘完成从首次设置到发送前审阅的每一步。</li><li>以两倍正常字号查看每个界面，涵盖全部18种语言。</li><li>在系统要求时减少动态效果。</li>",
+    "limitsTitle": "已知限制",
+    "limits": "<li>使用屏幕阅读器（VoiceOver、NVDA和Orca）的检查仍在进行中。</li><li>用户协议和隐私政策仅提供英文版，并附有翻译说明。</li>",
+    "reportTitle": "告诉我们遇到的问题",
+    "report": "如果Alex或本网站中有任何难以使用的地方，请写信至{email}。说明你当时在做什么，以及你使用的工具，例如屏幕阅读器或缩放。每条消息我们都会阅读。",
+    "updated": "最后审查于{date}。"
+  },
+  "changelog": {
+    "title": "更新日志",
+    "lead": "Alex每个版本的变化。",
+    "none": "尚未发布任何版本。",
+    "release": "版本{version}",
+    "released": "发布于{date}",
+    "notes": "在GitHub上阅读完整说明"
+  },
+  "support": {
+    "title": "支持Alex",
+    "lead": "Alex免费，没有广告，也没有付费功能。如果它对你有帮助，你可以请开发者喝杯咖啡。打赏不会解锁任何功能；Alex对每个人都一样。",
+    "coffeeTitle": "请我喝杯咖啡",
+    "amount": "请我喝杯咖啡（{amount}）",
+    "custom": "自选金额",
+    "stripe": "你在Stripe的页面上付款。Alex和本网站从不会看到你的银行卡信息。",
+    "notReady": "打赏即将开放。",
+    "emailTitle": "保持联系（可选）",
+    "emailLead": "分享你的电子邮箱，让我们知道谁在使用Alex。",
+    "emailLabel": "电子邮箱地址",
+    "consent": "与Quanhex LLC分享你的电子邮箱，让我们知道谁在使用Alex。我们可能会偶尔就重要更新给你发送电子邮件；你可以随时退订。",
+    "share": "分享我的电子邮箱",
+    "sending": "正在分享…",
+    "shared": "已分享。谢谢你！",
+    "invalid": "请输入完整的电子邮箱地址，例如name@example.com。",
+    "needConsent": "请先勾选方框表示同意。",
+    "robot": "请等待表单下方的验证完成，然后重试。",
+    "failed": "未能分享你的电子邮箱。请稍后重试。",
+    "privacy": "我们将你的电子邮箱存储在Cloudflare，绝不出售或分享。如需删除，请写信至{email}。详情见<policy>隐私政策</policy>。",
+    "turnstile": "此表单使用Cloudflare Turnstile来确认你是真人。它只在这里加载。"
+  },
+  "blog": {
+    "title": "博客",
+    "lead": "求职、使用Alex以及隐私。",
+    "none": "还没有文章。",
+    "inEnglish": "英文",
+    "englishNote": "这篇文章还没有你的语言版本，因此以英文显示。",
+    "translations": "其他语言版本",
+    "tag": "标签为{tag}的文章",
+    "tags": "标签",
+    "published": "发布于{date}",
+    "updated": "更新于{date}",
+    "by": "作者：{author}",
+    "rss": "RSS订阅",
+    "back": "全部文章"
+  },
+  "notFound": {
+    "title": "找不到页面",
+    "text": "此页面不存在，可能已被移动。",
+    "home": "前往首页"
+  }
+}

@@ -30,6 +30,11 @@
     "title": "Ihre Angaben hinzufügen (optional)",
     "lead": "Bewerbungen fragen immer wieder nach denselben Fakten. Alex bewahrt sie auf diesem Computer unter „Ihre Angaben“ auf und füllt sie für Sie aus. Das hat Alex in Ihrem Lebenslauf gefunden."
   },
+  "email": {
+    "title": "In Kontakt bleiben (optional)",
+    "lead": "Quanhex, das Unternehmen hinter Alex, möchte gern wissen, wer Alex nutzt. Die Angabe Ihrer E-Mail-Adresse ist freiwillig, und Alex funktioniert in beiden Fällen gleich.",
+    "skipHint": "Wählen Sie „Überspringen“, um nichts zu teilen."
+  },
   "ready": {
     "title": "Alex ist bereit",
     "titleMissing": "Fast bereit",

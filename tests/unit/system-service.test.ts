@@ -77,6 +77,20 @@ describe('reporting a translation problem', () => {
   });
 });
 
+describe('links to the website', () => {
+  it('opens the page in the app language, with the site lowercase codes', async () => {
+    opened.length = 0;
+    await plainSystem().openLink('website', 'en');
+    await plainSystem().openLink('privacy', 'pt-BR');
+    await plainSystem().openLink('website', 'zh-Hans');
+    expect(opened).toEqual([
+      'https://gethiredwithalex.com/',
+      'https://gethiredwithalex.com/pt-br/privacy',
+      'https://gethiredwithalex.com/zh-hans/',
+    ]);
+  });
+});
+
 describe('the badge', () => {
   const window = () => {
     const calls: unknown[][] = [];

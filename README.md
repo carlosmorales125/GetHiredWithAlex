@@ -4,8 +4,10 @@ Alex is a free desktop app for Windows, macOS and Linux that helps you apply for
 your resume and cover letter with AI and, if you want, fills in the application. You always review
 and submit it yourself.
 
-**Status: not released yet.** The app works from start to finish; the website, legal texts and the
-first public release are still to come. See [the plan](docs/IMPLEMENTATION_PLAN.md).
+**Status: not released yet.** The app and the website ([GetHiredWithAlex.com](https://gethiredwithalex.com))
+are built; the first public release, the site's hosting and a lawyer's review of the
+[User Agreement](legal/terms.md) and [Privacy Policy](legal/privacy.md) are still to come. See
+[the plan](docs/IMPLEMENTATION_PLAN.md).
 
 ## Install
 
@@ -126,6 +128,41 @@ Signing is optional and turns on when these repository secrets exist (see
 - **Windows:** Azure Trusted Signing: `AZURE_TENANT_ID`, `AZURE_CLIENT_ID`,
   `AZURE_CLIENT_SECRET`, `AZURE_SIGNING_ENDPOINT`, `AZURE_SIGNING_ACCOUNT`,
   `AZURE_CERTIFICATE_PROFILE`.
+
+### Website
+
+The site is an [Astro](https://astro.build) project in `site/`, in all 18 languages, with the
+legal texts read from `legal/` (the same files the app shows).
+
+```sh
+pnpm site:dev     # run it locally
+pnpm site:check   # build with test data, check texts, links, axe, 200% text, Lighthouse
+pnpm blog:translate <slug> --model <id>   # translate an English post (see CLAUDE.md)
+```
+
+The **Site** workflow checks, builds and deploys it to Cloudflare Pages when a release is
+published, or by hand. It needs `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` (secrets), and
+`SITE_TURNSTILE_SITE_KEY` (a variable).
+
+### Email sign-up
+
+The optional email sign-up goes to a Cloudflare Worker in `worker/` (D1 database, Turnstile, a
+rate limit); see [worker/README.md](worker/README.md) to create it. No email is sent yet.
+
+### Still to set up
+
+- Stripe Payment Links for "Buy Me a Coffee": `SUPPORT_LINKS` in `src/shared/support.ts`. Until
+  then Alex and the site say tips open soon.
+- The Turnstile site key (`SITE_TURNSTILE_SITE_KEY`) and the D1 database id in
+  `worker/wrangler.toml`.
+- The domain, the Cloudflare Pages project `gethiredwithalex`, and `api.gethiredwithalex.com` for
+  the Worker.
+
+## License
+
+Alex is free software under the [GNU Affero General Public License v3.0](LICENSE). Anyone may use,
+study, change and share it; changed versions that are shared or offered over a network must be
+under the same license, with their source.
 
 ---
 

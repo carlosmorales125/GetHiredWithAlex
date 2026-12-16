@@ -1,0 +1,34 @@
+{
+  "terms": "Ketentuan Penggunaan",
+  "privacy": "Kebijakan Privasi",
+  "licenses": "Lisensi sumber terbuka",
+  "binding": "Teks ini dalam bahasa Inggris, versi yang berlaku secara hukum.",
+  "version": "Versi {date}",
+  "back": "Kembali",
+  "gate": {
+    "title": "Selamat datang di Alex",
+    "lead": "Sebelum memulai, harap baca Ketentuan Penggunaan dan Kebijakan Privasi. Keduanya menjelaskan apa yang dilakukan Alex dengan informasi Anda, dan apa yang Anda setujui.",
+    "changedTitle": "Ketentuan Penggunaan telah berubah",
+    "changedLead": "Harap baca versi baru dan setujui untuk terus menggunakan Alex. Yang berubah:",
+    "readTerms": "Baca Ketentuan Penggunaan",
+    "readPrivacy": "Baca Kebijakan Privasi",
+    "accept": "Saya telah membaca dan menyetujui Ketentuan Penggunaan",
+    "continue": "Lanjutkan",
+    "mustAccept": "Untuk melanjutkan, centang kotak untuk menyetujui Ketentuan Penggunaan.",
+    "failed": "Alex tidak dapat menyimpan jawaban Anda. Coba lagi."
+  },
+  "privacyNotice": {
+    "title": "Kebijakan Privasi telah berubah",
+    "text": "Baca apa yang berubah dalam cara Alex menangani informasi Anda.",
+    "read": "Baca Kebijakan Privasi",
+    "close": "Tutup"
+  },
+  "licensesPage": {
+    "lead": "Alex dibuat dengan program dan font sumber terbuka berikut. Masing-masing dibagikan di bawah lisensinya sendiri, yang ditampilkan di sini sebagaimana ditulis oleh pembuatnya.",
+    "own": "Alex sendiri adalah perangkat lunak bebas di bawah GNU Affero General Public License, versi 3.",
+    "count": "{count, plural, other {# paket}}",
+    "loading": "Memuat lisensi…",
+    "failed": "Alex tidak dapat memuat daftar lisensi.",
+    "text": "Teks lisensi {name}"
+  }
+}

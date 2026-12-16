@@ -1,0 +1,123 @@
+---
+import Base from '../../layouts/Base.astro';
+import { codeOfSlug, languagePaths, localePath } from '../../i18n/languages';
+import { translator, type Key } from '../../i18n';
+
+export const getStaticPaths = languagePaths;
+const i18n = translator(codeOfSlug(Astro.params.locale));
+const { t, code } = i18n;
+
+const requirements: { name: Key; note: Key; found: boolean }[] = [
+  { name: 'home.example.requirement1', note: 'home.example.found1', found: true },
+  { name: 'home.example.requirement2', note: 'home.example.found2', found: true },
+  { name: 'home.example.requirement3', note: 'home.example.missing3', found: false },
+];
+const steps: [Key, Key][] = [
+  ['home.steps.one', 'home.steps.oneText'],
+  ['home.steps.two', 'home.steps.twoText'],
+  ['home.steps.three', 'home.steps.threeText'],
+  ['home.steps.four', 'home.steps.fourText'],
+  ['home.steps.five', 'home.steps.fiveText'],
+];
+const privacy: [Key, Key][] = [
+  ['home.private.dataTitle', 'home.private.dataText'],
+  ['home.private.localTitle', 'home.private.localText'],
+  ['home.private.placeholdersTitle', 'home.private.placeholdersText'],
+  ['home.private.accountTitle', 'home.private.accountText'],
+];
+---
+
+<Base i18n={i18n} path="/">
+  <section class="hero wrap" aria-labelledby="hero-title">
+    <div class="hero-text">
+      <h1 id="hero-title">{t('home.title')}</h1>
+      <p class="lead">{t('home.lead')}</p>
+      <p class="actions">
+        <a class="button primary" href={localePath(code, '/download')}>{t('home.download')}</a>
+        <a class="button" href={localePath(code, '/privacy-by-design')}>{t('home.privacyLink')}</a>
+      </p>
+      <p class="small">{t('home.platforms')}</p>
+    </div>
+    <figure class="sheet" aria-labelledby="example-caption">
+      <p class="sheet-job" dir="auto">{t('home.example.job')}</p>
+      <ul class="checks">
+        {
+          requirements.map((requirement) => (
+            <li class={requirement.found ? 'found' : 'missing'}>
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                {requirement.found ? (
+                  <path d="M5 12.5l4.5 4.5L19 7.5" />
+                ) : (
+                  <path d="M12 6v8M12 18h.01" />
+                )}
+              </svg>
+              <span class="visually-hidden">
+                {t(requirement.found ? 'home.example.foundLabel' : 'home.example.missingLabel')}:
+              </span>
+              <span>
+                <strong>{t(requirement.name)}</strong>
+                <span class="check-note">{t(requirement.note)}</span>
+              </span>
+            </li>
+          ))
+        }
+      </ul>
+      <figcaption id="example-caption">{t('home.example.caption')}</figcaption>
+    </figure>
+  </section>
+
+  <section class="wrap band" aria-labelledby="steps-title">
+    <h2 id="steps-title">{t('home.steps.title')}</h2>
+    <ol class="steps">
+      {
+        steps.map(([title, text]) => (
+          <li>
+            <h3>{t(title)}</h3>
+            <p>{t(text)}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section class="private" aria-labelledby="private-title">
+    <div class="wrap">
+      <h2 id="private-title">{t('home.private.title')}</h2>
+      <ul class="points">
+        {
+          privacy.map(([title, text]) => (
+            <li>
+              <h3>{t(title)}</h3>
+              <p>{t(text)}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <p>
+        <a class="button on-dark" href={localePath(code, '/privacy-by-design')}>
+          {t('home.private.more')}
+        </a>
+      </p>
+    </div>
+  </section>
+
+  <section class="wrap band two" aria-labelledby="honest-title">
+    <div>
+      <h2 id="honest-title">{t('home.honest.title')}</h2>
+      <p>{t('home.honest.text')}</p>
+      <p class="note">{t('home.honest.note')}</p>
+    </div>
+    <div>
+      <h2>{t('home.choice.title')}</h2>
+      <p>{t('home.choice.text')}</p>
+      <h2>{t('home.languages.title')}</h2>
+      <p>{t('home.languages.text')}</p>
+    </div>
+  </section>
+
+  <section class="wrap band support-band" aria-labelledby="support-title">
+    <h2 id="support-title">{t('home.support.title')}</h2>
+    <p>{t('home.support.text')}</p>
+    <p><a class="button" href={localePath(code, '/support')}>{t('home.support.button')}</a></p>
+  </section>
+</Base>

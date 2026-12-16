@@ -152,3 +152,21 @@ export function useDocuments(id: string, round: number) {
     gcTime: 0,
   });
 }
+
+/** The versions of the User Agreement and Privacy Policy this build ships. */
+export function useLegalStatus() {
+  return useQuery({
+    queryKey: ['legal:status'],
+    queryFn: () => window.api.legal.status(),
+    staleTime: Infinity,
+  });
+}
+
+/** Which "Buy Me a Coffee" links exist. */
+export function useSupportInfo() {
+  return useQuery({
+    queryKey: ['support:info'],
+    queryFn: () => window.api.support.info(),
+    staleTime: Infinity,
+  });
+}

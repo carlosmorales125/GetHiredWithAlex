@@ -2,6 +2,7 @@
   "name": "alex",
   "productName": "Alex",
   "version": "0.1.0",
+  "license": "AGPL-3.0-only",
   "private": true,
   "description": "Free desktop app that tailors resumes and cover letters and helps you apply.",
   "author": "Quanhex LLC <carlos@quanhex.com>",
@@ -18,7 +19,7 @@
     "package": "electron-builder --config electron-builder.config.mjs --publish never",
     "lint": "eslint . --max-warnings 0 && prettier --check .",
     "format": "prettier --write .",
-    "typecheck": "tsc -p tsconfig.node.json && tsc -p tsconfig.web.json",
+    "typecheck": "node scripts/site.mjs sync && tsc -p tsconfig.node.json && tsc -p tsconfig.web.json",
     "test": "vitest run",
     "test:graph": "vitest run tests/graph",
     "eval": "vitest run --config vitest.evals.config.ts",
@@ -27,7 +28,11 @@
     "i18n:context": "tsx scripts/i18n-context.ts",
     "i18n:translate": "tsx scripts/i18n-translate.ts",
     "db:generate": "drizzle-kit generate",
-    "icons": "tsx scripts/make-icons.ts"
+    "icons": "tsx scripts/make-icons.ts",
+    "site:dev": "node scripts/site.mjs dev",
+    "site:build": "node scripts/site.mjs build",
+    "site:check": "node scripts/site-check.mjs",
+    "blog:translate": "tsx scripts/blog-translate.ts"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "1.32.2",
@@ -36,6 +41,8 @@
     "electron-updater": "6.8.11"
   },
   "devDependencies": {
+    "@astrojs/rss": "^4.0.20",
+    "@astrojs/sitemap": "^3.7.8",
     "@axe-core/playwright": "^4.14.1",
     "@electron/asar": "^4.3.4",
     "@eslint/js": "^9.39.5",
@@ -73,6 +80,7 @@
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
+    "astro": "^7.5.2",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "docx": "~9.16.2",
@@ -90,8 +98,10 @@
     "i18next-icu": "^2.7.1",
     "intl-messageformat": "^12.2.1",
     "jszip": "^3.10.2",
+    "lighthouse": "^13.8.0",
     "lucide-react": "^1.91.0",
     "mammoth": "^1.13.1",
+    "marked": "^17.0.6",
     "prettier": "^3.10.3",
     "radix-ui": "^1.8.4",
     "react": "^19.3.1",
@@ -105,6 +115,7 @@
     "unpdf": "^3.1.0",
     "vite": "^8.4.3",
     "vitest": "^5.1.2",
+    "yaml": "^2.9.1",
     "zod": "^4.6.7"
   }
 }

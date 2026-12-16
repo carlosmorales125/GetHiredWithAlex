@@ -1,0 +1,46 @@
+---
+import LanguagePicker from './LanguagePicker.astro';
+import { localePath } from '../i18n/languages';
+import { REPO_URL } from '../lib/links';
+import type { Translator } from '../i18n';
+
+interface Props {
+  i18n: Translator;
+  languagePath: string;
+}
+const { i18n, languagePath } = Astro.props;
+const { t, html, code } = i18n;
+const email = 'carlos@quanhex.com';
+---
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <nav aria-label={t('footer.label')}>
+      <ul class="footer-links">
+        <li><a href={localePath(code, '/privacy')}>{t('footer.privacy')}</a></li>
+        <li><a href={localePath(code, '/terms')}>{t('footer.terms')}</a></li>
+        <li><a href={localePath(code, '/accessibility')}>{t('footer.accessibility')}</a></li>
+        <li><a href={localePath(code, '/changelog')}>{t('footer.changelog')}</a></li>
+        <li><a href={REPO_URL}>{t('footer.source')}</a></li>
+        <li><a href={`${REPO_URL}/blob/main/LICENSE`}>{t('footer.license')}</a></li>
+        <li><a href={localePath(code, '/support')}>{t('footer.coffee')}</a></li>
+        <li>
+          <Fragment
+            set:html={html('footer.contact', {
+              email: { html: `<a href="mailto:${email}">${email}</a>` },
+            })}
+          />
+        </li>
+      </ul>
+    </nav>
+    <LanguagePicker i18n={i18n} path={languagePath} variant="footer" />
+    <p class="credit">
+      <span
+        set:html={html('footer.product', {}, {
+          quanhex: (inner) => `<a class="wordmark" href="https://www.quanhex.com" lang="en">${inner}</a>`,
+        })}
+      />
+      <span>{t('footer.copyright', { year: i18n.number(new Date().getUTCFullYear(), { useGrouping: false }) })}</span>
+    </p>
+  </div>
+</footer>

@@ -1,0 +1,68 @@
+---
+/** The language switcher: every language in its own name, keeping the reader on this page. */
+import { SITE_LANGUAGES, localePath } from '../i18n/languages';
+import type { Translator } from '../i18n';
+
+interface Props {
+  i18n: Translator;
+  path: string;
+  /** In the footer: a plain list. In the header: a disclosure. */
+  variant: 'header' | 'footer';
+}
+const { i18n, path, variant } = Astro.props;
+const current = SITE_LANGUAGES.find((language) => language.code === i18n.code)!;
+const links = SITE_LANGUAGES.map((language) => ({
+  ...language,
+  href: localePath(language.code, path),
+  current: language.code === i18n.code,
+}));
+---
+
+{
+  variant === 'header' ? (
+    <details class="picker">
+      <summary>
+        <svg class="globe" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M3 12h18M12 3c2.5 3 2.5 15 0 18M12 3c-2.5 3-2.5 15 0 18" />
+        </svg>
+        <span>{i18n.t('language.choose', { language: current.name })}</span>
+      </summary>
+      <ul class="picker-list" aria-label={i18n.t('language.list')}>
+        {links.map((link) => (
+          <li>
+            <a
+              href={link.href}
+              lang={link.code}
+              hreflang={link.code}
+              dir={link.dir}
+              data-pick-language={link.code}
+              aria-current={link.current ? 'page' : undefined}
+            >
+              {link.name}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </details>
+  ) : (
+    <nav class="footer-languages" aria-label={i18n.t('language.label')}>
+      <ul>
+        {links.map((link) => (
+          <li>
+            <a
+              href={link.href}
+              lang={link.code}
+              hreflang={link.code}
+              dir={link.dir}
+              data-pick-language={link.code}
+              aria-current={link.current ? 'page' : undefined}
+            >
+              {link.name}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  )
+}

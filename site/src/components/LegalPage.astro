@@ -1,0 +1,28 @@
+---
+/** The User Agreement or Privacy Policy: chrome in the reader's language, text in English. */
+import Base from '../layouts/Base.astro';
+import { LEGAL, renderLegal, type LegalName } from '../../../src/shared/legal';
+import type { Translator } from '../i18n';
+import '../../../src/renderer/src/styles/legal.css';
+
+interface Props {
+  i18n: Translator;
+  name: LegalName;
+  path: string;
+}
+const { i18n, name, path } = Astro.props;
+const document = LEGAL[name];
+const title = i18n.t(name === 'terms' ? 'footer.terms' : 'footer.privacy');
+---
+
+<Base i18n={i18n} path={path} title={title}>
+  <div class="wrap prose-page">
+    <h1>{title}</h1>
+    <p class="note">
+      {i18n.code !== 'en' && <span>{i18n.t('legal.binding')} </span>}
+      <span>{i18n.t('legal.version', { date: i18n.date(document.version) })}</span>
+    </p>
+    {document.draft && <p class="note">{i18n.t('legal.draft')}</p>}
+    <article class="legal" lang="en" dir="ltr" data-legal={name} set:html={renderLegal(document.body)} />
+  </div>
+</Base>

@@ -34,6 +34,15 @@ const JOINER = /^(?:of|and|&|for|de|del|da|do|du|la|le|der|von|van)$/iu;
 export const NOT_NAMES = new Set(
   [
     'I',
+    // German writes the polite "you" with a capital.
+    'Sie',
+    'Ihnen',
+    'Ihr',
+    'Ihre',
+    'Ihrem',
+    'Ihren',
+    'Ihrer',
+    'Ihres',
     'January',
     'February',
     'March',

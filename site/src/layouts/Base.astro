@@ -1,0 +1,85 @@
+---
+/**
+ * Every page: `<html lang dir>`, hreflang links to the page in every language plus x-default,
+ * the header, the footer and the language memory.
+ */
+import '../../../src/renderer/src/styles/fonts.css';
+import '../../../src/renderer/src/styles/tokens.css';
+import '../styles/site.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { SITE_LANGUAGES, localePath } from '../i18n/languages';
+import type { Translator } from '../i18n';
+
+interface Props {
+  i18n: Translator;
+  /** The page's address without its language, such as `/download`. */
+  path: string;
+  /** The page's own title; the home page leaves it out. */
+  title?: string;
+  description?: string;
+  /** Only these languages have this page (blog posts); every language otherwise. */
+  languages?: readonly string[];
+  /** Pages that shouldn't be indexed, such as 404. */
+  noindex?: boolean;
+  /** Where the language switcher goes, when other languages don't have this page. */
+  languagePath?: string;
+}
+
+const { i18n, path, title, description, languages, noindex = false, languagePath = path } =
+  Astro.props;
+const { t, code, dir } = i18n;
+const site = Astro.site!;
+const pageTitle = title ? t('meta.title', { page: title }) : t('meta.homeTitle');
+const alternates = SITE_LANGUAGES.filter(
+  (language) => !languages || languages.includes(language.code),
+).map((language) => ({
+  code: language.code,
+  href: new URL(localePath(language.code, path), site).href,
+}));
+const canonical = new URL(localePath(code, path), site).href;
+const ogImage = new URL(`/og.png`, site).href;
+const isHome = path === '/';
+---
+
+<!doctype html>
+<html lang={code} dir={dir} data-language={code} data-home={isHome ? '' : undefined}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description ?? t('meta.description')} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={canonical} />
+    {
+      alternates.map((alternate) => (
+        <link rel="alternate" hreflang={alternate.code} href={alternate.href} />
+      ))
+    }
+    <link rel="alternate" hreflang="x-default" href={new URL(localePath('en', path), site).href} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="color-scheme" content="light dark" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Alex" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description ?? t('meta.description')} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:alt" content={t('meta.ogAlt')} />
+    <meta property="og:locale" content={code.replace('-', '_')} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="alternate" type="application/rss+xml" title={t('blog.rss')} href={localePath(code, '/blog/rss.xml')} />
+  </head>
+  <body>
+    <a class="skip" href="#main">{t('nav.skip')}</a>
+    <Header i18n={i18n} path={path} languagePath={languagePath} />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer i18n={i18n} languagePath={languagePath} />
+    <script>
+      import { rememberLanguage } from '../components/language-memory';
+      rememberLanguage();
+    </script>
+  </body>
+</html>

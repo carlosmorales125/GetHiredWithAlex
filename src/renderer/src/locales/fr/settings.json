@@ -300,5 +300,29 @@
     "deleteDocuments": "Supprimer aussi les documents dans {folder}",
     "deleteConfirm": "Tout supprimer",
     "keep": "Garder mes données"
+  },
+  "email": {
+    "title": "E-mail",
+    "field": "Votre adresse e-mail",
+    "consent": "Partager votre adresse e-mail avec Quanhex LLC pour que nous sachions qui utilise Alex. Nous pourrons occasionnellement vous envoyer des e-mails au sujet de mises à jour importantes ; vous pouvez vous désinscrire à tout moment.",
+    "share": "Partager",
+    "skip": "Passer",
+    "mustConsent": "Pour partager votre adresse e-mail, cochez la case ci-dessus.",
+    "shared": "C’est partagé. Merci !",
+    "sharedOn": "Cet ordinateur a partagé une adresse e-mail avec Quanhex le {date}.",
+    "skipped": "Vous avez choisi de ne pas partager votre adresse e-mail.",
+    "none": "Cet ordinateur n’a partagé aucune adresse e-mail.",
+    "remove": "Retirer mon adresse e-mail",
+    "removeTitle": "Retirer votre adresse e-mail ?",
+    "removeText": "Quanhex supprime l’adresse e-mail partagée par cet ordinateur.",
+    "removeConfirm": "Retirer",
+    "keep": "La garder",
+    "removed": "C’est retiré.",
+    "invalid": "Cela ne ressemble pas à une adresse e-mail.",
+    "offline": "Alex n’a pas pu joindre Quanhex. Vérifiez votre connexion Internet et réessayez.",
+    "rateLimited": "Trop d’essais. Attendez quelques minutes et réessayez.",
+    "failed": "Un problème est survenu. Réessayez plus tard.",
+    "noToken": "Alex ne peut plus retirer cette adresse depuis cet ordinateur. Pour la faire retirer, écrivez à carlos@quanhex.com.",
+    "privacy": "Découvrez comment Quanhex la traite dans la Politique de confidentialité, sous À propos d’Alex."
   }
 }

@@ -1,0 +1,303 @@
+{
+  "meta": {
+    "title": "{page} | Alex",
+    "homeTitle": "Alex: lamaran kerja yang disesuaikan, privat sejak awal",
+    "description": "Alex adalah aplikasi desktop gratis dan open source yang menyesuaikan CV dan surat lamaran Anda untuk setiap pekerjaan dengan AI, di komputer Anda, tanpa mengarang.",
+    "ogAlt": "Alex: lamaran kerja yang disesuaikan, privat sejak awal"
+  },
+  "nav": {
+    "skip": "Langsung ke konten",
+    "label": "Utama",
+    "home": "Beranda Alex",
+    "privacy": "Privasi sejak rancangan",
+    "download": "Unduh",
+    "faq": "Tanya jawab",
+    "blog": "Blog",
+    "support": "Dukung Alex"
+  },
+  "language": {
+    "label": "Bahasa",
+    "choose": "Bahasa: {language}",
+    "list": "Baca halaman ini dalam bahasa lain"
+  },
+  "footer": {
+    "label": "Situs",
+    "product": "Produk dari <quanhex>QUANHEX.</quanhex>",
+    "source": "Kode sumber di GitHub",
+    "license": "Lisensi: AGPL-3.0",
+    "privacy": "Kebijakan Privasi",
+    "terms": "Ketentuan Penggunaan",
+    "accessibility": "Aksesibilitas",
+    "changelog": "Catatan perubahan",
+    "contact": "Kontak: {email}",
+    "coffee": "Traktir saya kopi",
+    "copyright": "© {year} Quanhex LLC"
+  },
+  "home": {
+    "title": "Lamar dengan CV yang cocok untuk setiap pekerjaan.",
+    "lead": "Alex menyesuaikan CV dan surat lamaran Anda untuk setiap pekerjaan yang Anda tambahkan, hanya dengan hal yang benar tentang Anda. Alex berjalan di komputer Anda, dengan AI pilihan Anda, dan gratis.",
+    "download": "Unduh Alex",
+    "privacyLink": "Cara Alex melindungi privasi Anda",
+    "platforms": "Gratis dan open source, untuk Windows, macOS, dan Linux.",
+    "example": {
+      "caption": "Contoh pemeriksaan kecocokan oleh Alex, sebelum menulis apa pun.",
+      "job": "Perawat terdaftar, perawatan intensif",
+      "requirement1": "Surat tanda registrasi perawat",
+      "found1": "Ada di CV Anda",
+      "requirement2": "Dua tahun di perawatan kritis",
+      "found2": "Empat tahun, ada di CV Anda",
+      "requirement3": "Sertifikasi ACLS",
+      "missing3": "Tidak ada di CV Anda. Tambahkan, atau pilih CV lain.",
+      "foundLabel": "Ditemukan",
+      "missingLabel": "Tidak ada"
+    },
+    "steps": {
+      "title": "Dari lowongan kerja ke lamaran",
+      "one": "Tambahkan CV Anda",
+      "oneText": "Impor berkas PDF, Word, atau teks. Alex membacanya sekali dan menyimpannya di komputer Anda.",
+      "two": "Tambahkan pekerjaan",
+      "twoText": "Tempel tautan atau teks lowongan. Anda dapat menambahkan banyak, dan Alex mengerjakannya satu per satu.",
+      "three": "Periksa kecocokan",
+      "threeText": "Sebelum menulis apa pun, Alex membandingkan persyaratan lowongan dengan CV Anda dan memberi tahu apa yang kurang.",
+      "four": "Tinjau dokumen Anda",
+      "fourText": "Baca CV dan surat lamaran yang sudah disesuaikan, edit, lalu ekspor sebagai berkas PDF atau Word.",
+      "five": "Lamar",
+      "fiveText": "Kirim lamaran sendiri, atau biarkan agen browser opsional mengisi formulirnya. Apa pun caranya, Anda sendiri yang mengklik Kirim."
+    },
+    "private": {
+      "title": "Privasi sejak rancangan",
+      "dataTitle": "Data Anda tetap di komputer Anda",
+      "dataText": "CV, data, dan lamaran Anda disimpan di komputer Anda, dalam basis data terenkripsi. Quanhex tidak pernah menerimanya.",
+      "localTitle": "Jalankan setiap tugas di komputer Anda",
+      "localText": "Dengan model AI lokal di Ollama atau LM Studio, tidak ada yang Anda tulis keluar dari komputer Anda.",
+      "placeholdersTitle": "AI melihat placeholder, bukan detail kontak Anda",
+      "placeholdersText": "Nomor telepon, email, alamat, dan detail kontak referensi di Data Anda, serta jawaban kesetaraan kesempatan Anda, diisi di komputer Anda, tidak pernah dikirim ke AI. Alex juga menghapus detail kontak yang ditemukan di CV Anda, meski aturan yang dipakai bisa melewatkan sebagian.",
+      "accountTitle": "Tanpa akun, tanpa pelacakan",
+      "accountText": "Tanpa pendaftaran, tanpa analitik, dan tanpa telemetri, di aplikasi maupun di situs ini.",
+      "more": "Baca cara Alex menangani data Anda"
+    },
+    "honest": {
+      "title": "Alex tidak mengarang",
+      "text": "Alex boleh menyusun ulang kalimat, mengubah urutan, dan menonjolkan, tetapi tidak pernah mengarang pemberi kerja, jabatan, tanggal, gelar, keahlian, atau angka. Kode memeriksa setiap dokumen terhadap CV Anda dan mengembalikan nama dan angka yang tidak ditemukan di sana. Alex tidak pernah menebak jawaban di formulir, dan tidak pernah mengirim lamaran atas nama Anda.",
+      "note": "Model AI tetap bisa keliru, terutama model kecil. Baca setiap dokumen sebelum Anda mengirimnya."
+    },
+    "choice": {
+      "title": "AI Anda, pilihan Anda",
+      "text": "Gunakan model gratis atau berbayar melalui akun OpenRouter Anda sendiri, model di komputer Anda, atau campuran keduanya, per tugas. Anda membayar penyedia secara langsung, dan Alex tidak menambahkan biaya apa pun."
+    },
+    "languages": {
+      "title": "Dalam 18 bahasa",
+      "text": "Alex dan situs ini tersedia dalam 18 bahasa, termasuk bahasa Arab dan Urdu yang ditulis dari kanan ke kiri, dan Alex dapat menulis dokumen Anda dalam bahasa mana pun di antaranya."
+    },
+    "support": {
+      "title": "Gratis, dan didukung oleh para penggunanya",
+      "text": "Alex tidak memiliki iklan, langganan, atau fitur berbayar. Jika Alex membantu Anda, Anda dapat mentraktir pengembangnya kopi.",
+      "button": "Dukung Alex"
+    }
+  },
+  "pbd": {
+    "title": "Privasi sejak rancangan",
+    "lead": "Melamar kerja berarti membagikan seluruh riwayat kerja Anda. Berikut, dengan kata-kata sederhana, ke mana informasi itu pergi saat Anda menggunakan Alex, dan ke mana tidak.",
+    "policyNote": "Halaman ini menjelaskan cara kerja Alex. <policy>Kebijakan Privasi</policy> adalah versi yang mengikat.",
+    "local": {
+      "title": "Semuanya disimpan di komputer Anda",
+      "text": "Alex menyimpan CV, data, lamaran, dan kunci Anda di foldernya di komputer Anda. Basis datanya dienkripsi, dengan kunci yang disimpan di keychain sistem Anda. Tidak ada akun dan tidak ada login, dan Alex tidak mengirim analitik atau telemetri.",
+      "exception": "Dua pengecualian: di Linux tanpa keyring, Alex tidak dapat mengenkripsi dan memberi tahu Anda; dan berkas di Documents/Alex, yaitu berkas asli yang Anda tambahkan dan dokumen yang diekspor Alex, adalah berkas biasa."
+    },
+    "diagram": {
+      "title": "Ke mana informasi Anda pergi",
+      "computer": "Komputer Anda",
+      "computerItems": "CV, data Anda, lamaran, dan kunci, dalam basis data terenkripsi",
+      "localAi": "AI di komputer Anda (Ollama, LM Studio)",
+      "localAiNote": "Tidak ada yang keluar dari komputer Anda",
+      "cloudAi": "AI di internet (OpenRouter)",
+      "cloudAiNote": "Hanya jika Anda memilihnya: riwayat kerja, keahlian, lowongan kerja",
+      "never": "Tidak pernah dikirim ke AI mana pun",
+      "neverItems": "Nomor telepon, email, alamat, dan detail kontak referensi di Data Anda, serta jawaban kesetaraan kesempatan",
+      "quanhex": "Quanhex",
+      "quanhexNote": "Tidak menerima apa pun, kecuali Anda membagikan email Anda"
+    },
+    "privateMode": {
+      "title": "Mode privat",
+      "text": "Pilih model lokal untuk setiap tugas, dan Alex akan menampilkan “Mode privat: tidak ada yang keluar dari komputer Anda.” CV Anda dan pekerjaan yang Anda tambahkan dibaca dan ditulis di komputer Anda sendiri. Alex hanya menjanjikan hal ini untuk model yang berjalan di komputer Anda: Ollama dapat meneruskan permintaan ke cloud-nya jika Anda memilih salah satu model cloud Ollama."
+    },
+    "placeholders": {
+      "title": "Placeholder, bukan data Anda",
+      "text": "Saat AI di internet membantu, AI itu bekerja dengan placeholder seperti {placeholder}. Alex mengisi nomor telepon, email, alamat, dan referensi asli Anda di komputer Anda, pada dokumen atau formulir akhir. Jawaban tentang kesetaraan kesempatan, gaji, dan izin kerja sama sekali tidak pernah masuk ke permintaan AI.",
+      "note": "Alex menemukan nama dan detail kontak dalam surat-surat Anda sebelumnya dengan aturan, lalu menghapusnya sebelum surat itu dipakai sebagai contoh gaya. Aturan bisa melewatkan beberapa, terutama pada format yang tidak biasa."
+    },
+    "sent": {
+      "title": "Apa yang dikirim, secara jujur",
+      "text": "Jika Anda menggunakan OpenRouter, penyedia model yang Anda pilih menerima apa yang dibutuhkan setiap tugas:",
+      "items": "<li>teks CV Anda serta riwayat kerja, keahlian, dan pendidikan Anda;</li><li>lowongan kerja yang Anda tambahkan;</li><li>surat lamaran Anda sebelumnya, sebagai contoh gaya, setelah nama dan detail kontak dihapus;</li><li>jawaban Anda untuk pertanyaan terbuka di formulir lamaran;</li><li>isi halaman lowongan yang dibaca agen browser.</li>",
+      "notice": "Alex memberi tahu Anda sebelum pertama kali mengirim informasi jenis ini ke penyedia di internet. Model gratis mungkin mencatat permintaan atau menggunakannya untuk pelatihan, tergantung penyedia dan pengaturan OpenRouter Anda."
+    },
+    "fresh": {
+      "title": "Awal yang baru untuk setiap lamaran",
+      "text": "Setiap lamaran berjalan dalam sesi AI-nya sendiri, yang dibangun hanya dari pekerjaan itu dan dari CV, data, serta jawaban tersimpan milik Anda sendiri. Tidak ada apa pun dari lamaran ke satu perusahaan yang terbawa ke lamaran ke perusahaan lain."
+    },
+    "never": {
+      "title": "Yang tidak pernah dilakukan Alex",
+      "items": "<li>Alex tidak pernah mengarang pemberi kerja, jabatan, tanggal, gelar, keahlian, atau angka.</li><li>Alex tidak pernah mengarang jawaban di formulir: setiap nilai berasal dari data Anda, jawaban tersimpan Anda, perhitungan, jawaban Anda sendiri, atau draf yang sudah Anda tinjau.</li><li>Alex tidak pernah menebak gender, ras, disabilitas, status veteran, atau jawaban kesetaraan kesempatan lainnya.</li><li>Alex tidak pernah mengirim lamaran. Anda sendiri yang mengklik Kirim.</li>"
+    },
+    "open": {
+      "title": "Open source, agar siapa pun dapat memeriksa",
+      "text": "Kode Alex bersifat publik di bawah lisensi AGPL-3.0. Siapa pun dapat membaca cara Alex menangani data Anda, dan setiap klaim di halaman ini dapat diperiksa di <source>kode sumber di GitHub</source>."
+    }
+  },
+  "download": {
+    "title": "Unduh Alex",
+    "lead": "Gratis untuk Windows, macOS, dan Linux. Tanpa akun.",
+    "version": "Versi {version}, dirilis {date}",
+    "notYet": "Rilis pertama belum keluar. Setelah keluar, berkasnya akan muncul di sini dan di <releases>halaman rilis di GitHub</releases>.",
+    "yourSystem": "Untuk komputer Anda",
+    "allSystems": "Semua unduhan",
+    "windows": "Windows 10 atau 11",
+    "macArm": "Mac dengan chip Apple",
+    "macIntel": "Mac dengan prosesor Intel",
+    "deb": "Linux: Ubuntu, Debian, Mint",
+    "appImage": "Linux: distribusi lain (AppImage)",
+    "file": "Berkas: {name}",
+    "whichMac": "Tidak yakin Mac mana yang Anda miliki? Buka menu Apple, lalu “Tentang Mac Ini”: “Chip” berarti chip Apple, “Prosesor” berarti Intel.",
+    "checksums": {
+      "title": "Periksa unduhan Anda",
+      "text": "Checksum SHA-256 setiap berkas tercantum di bawah dan di SHA256SUMS.txt pada rilis. Bandingkan dengan checksum berkas yang Anda unduh:",
+      "windows": "Windows (PowerShell):",
+      "mac": "macOS:",
+      "linux": "Linux:",
+      "file": "Berkas",
+      "sum": "SHA-256"
+    },
+    "requirements": {
+      "title": "Persyaratan sistem",
+      "items": "<li>Windows 10 atau 11, 64-bit (x64).</li><li>macOS 13 Ventura atau yang lebih baru, dengan chip Apple atau Intel.</li><li>Linux, 64-bit (x64): versi terbaru Ubuntu, Debian, Fedora, atau distribusi serupa.</li><li>Untuk menjalankan model AI di komputer Anda: memori kosong yang cukup untuk model yang Anda pilih. Model kecil seperti qwen3:4b membutuhkan sekitar 4 GB.</li>"
+    },
+    "unsigned": {
+      "title": "Saat pertama kali membuka Alex",
+      "text": "Selama Alex belum ditandatangani dengan sertifikat berbayar, sistem Anda mungkin menampilkan peringatan saat pertama kali:",
+      "windows": "Windows: jika muncul “Windows melindungi PC Anda”, pilih “Info selengkapnya”, lalu “Tetap jalankan”.",
+      "mac": "macOS: pilih “Selesai”, lalu buka Pengaturan Sistem, lalu “Privasi & Keamanan”, dan pilih “Tetap Buka” di samping pesan tentang Alex.",
+      "linux": "Linux: jadikan AppImage dapat dieksekusi (chmod +x) sebelum Anda membukanya. AppImage membutuhkan libfuse2; paket .deb tidak."
+    }
+  },
+  "faq": {
+    "title": "Tanya jawab",
+    "lead": "Cara menyiapkan Alex, berapa biayanya, dan apa yang dilakukan Alex dengan informasi Anda.",
+    "cost": {
+      "q": "Berapa biaya Alex?",
+      "a": "Alex sendiri gratis, tanpa fitur berbayar. AI yang digunakannya juga bisa gratis: model di komputer Anda tidak memerlukan biaya, dan OpenRouter menyediakan model gratis. Model berbayar di OpenRouter dikenai biaya sesuai tarif OpenRouter, yang dibayarkan langsung ke OpenRouter. Alex menampilkan harga setiap model dari daftar terkini OpenRouter, dan Anda dapat menetapkan jumlah maksimal yang boleh dibelanjakan agen browser untuk satu lamaran."
+    },
+    "openrouter": {
+      "q": "Bagaimana cara menyiapkan OpenRouter?",
+      "a": "Saat penyiapan awal Alex atau di Pengaturan, pilih untuk masuk dengan OpenRouter. Anda masuk di halaman OpenRouter, lalu OpenRouter memberi Alex kunci untuk akun Anda. Anda juga dapat menempelkan kunci yang Anda buat di OpenRouter. Alex menyimpannya dalam keadaan terenkripsi di komputer Anda."
+    },
+    "local": {
+      "q": "Bagaimana cara menggunakan model AI di komputer saya?",
+      "a": "Pasang Ollama atau LM Studio, unduh model di sana, lalu pilih model itu di pengaturan Alex. Anda juga dapat menggunakan server lain yang bekerja seperti API OpenAI. Model kecil lebih cepat tetapi lebih sering keliru; Alex memeriksa hasil kerjanya dan menunjukkan apa yang tidak dapat diverifikasi."
+    },
+    "free": {
+      "q": "Apa batasan model gratis?",
+      "a": "OpenRouter membatasi jumlah permintaan gratis yang dapat Anda buat setiap hari, dan Alex menunjukkan berapa yang tersisa. Saat Anda mencapai batas, Alex menunggu sampai hari berikutnya. Beberapa penyedia model gratis mungkin mencatat permintaan atau menggunakannya untuk pelatihan."
+    },
+    "agent": {
+      "q": "Apa yang dilakukan agen browser, dan mengapa biayanya lebih mahal?",
+      "a": "Agen browser bersifat opsional. Agen ini membuka formulir lamaran pekerjaan di browser di komputer Anda dan, dengan kode, mengisi setiap kolom yang bisa diisi dari data dan jawaban tersimpan Anda. AI hanya membuat draf jawaban untuk pertanyaan terbuka, yang Anda tinjau, dan menentukan langkah berikutnya saat kode tidak dapat memastikannya. Membaca halaman membutuhkan jauh lebih banyak permintaan AI daripada menulis CV, sehingga biayanya lebih mahal dengan model berbayar. Anda dapat menetapkan batas biaya, dan agen selalu berhenti sebelum Kirim."
+    },
+    "seeData": {
+      "q": "Apakah Alex atau Quanhex melihat data saya?",
+      "a": "Tidak. Alex menyimpan informasi Anda di komputer Anda, dan Quanhex tidak pernah menerimanya. Satu-satunya hal yang dapat diterima Quanhex adalah alamat email Anda, jika Anda memilih untuk membagikannya."
+    },
+    "offline": {
+      "q": "Bisakah saya menggunakan Alex sepenuhnya secara offline?",
+      "a": "Pekerjaan AI dapat tetap di komputer Anda dengan model lokal. Membaca lowongan kerja dari tautan, melamar di situs lowongan, dan memeriksa pembaruan tentu membutuhkan internet. Anda dapat mematikan pemeriksaan pembaruan di Pengaturan."
+    },
+    "openrouterGets": {
+      "q": "Apa yang diterima OpenRouter?",
+      "a": "Apa yang dibutuhkan setiap tugas: teks CV, riwayat kerja, dan keahlian Anda, lowongan yang Anda tambahkan, surat-surat Anda sebelumnya sebagai contoh gaya dengan nama dan detail kontak dihapus, jawaban Anda untuk pertanyaan terbuka, dan halaman yang dibaca agen browser. Tidak pernah detail kontak, alamat, dan detail kontak referensi di Data Anda, atau jawaban kesetaraan kesempatan Anda. Alex juga menghapus detail kontak yang ditemukan di CV Anda, meski aturan yang dipakai bisa melewatkan sebagian. Lihat <pbd>Privasi sejak rancangan</pbd>."
+    },
+    "truth": {
+      "q": "Apakah Alex akan mengarang isi CV saya?",
+      "a": "Alex dibuat agar tidak melakukannya. Alex boleh menyusun ulang kalimat, mengubah urutan, dan menonjolkan, dan kode memeriksa setiap dokumen terhadap CV Anda dan mengembalikan nama dan angka yang tidak ditemukan di sana. Model AI tetap bisa keliru, jadi baca dokumen Anda sebelum mengirimnya."
+    },
+    "submit": {
+      "q": "Apakah Alex mengirim lamaran untuk saya?",
+      "a": "Tidak. Alex tidak pernah mengklik Kirim. Dengan agen browser, Alex mengisi formulir, menunjukkan setiap nilai beserta asalnya, lalu berhenti. Anda meninjau formulir dan mengirimnya sendiri."
+    },
+    "systems": {
+      "q": "Komputer dan bahasa apa saja yang didukung Alex?",
+      "a": "Windows, macOS, dan Linux, dalam 18 bahasa. Lihat <download>halaman unduhan</download> untuk detailnya."
+    },
+    "source": {
+      "q": "Apakah Alex open source?",
+      "a": "Ya, di bawah GNU Affero General Public License 3.0. Kodenya ada di <github>GitHub</github>."
+    }
+  },
+  "legal": {
+    "binding": "Teks ini dalam bahasa Inggris, versi yang berlaku secara hukum.",
+    "version": "Versi tanggal {date}",
+    "draft": "Ini adalah draf yang belum ditinjau oleh pengacara."
+  },
+  "a11y": {
+    "title": "Aksesibilitas",
+    "lead": "Alex dan situs ini dibuat untuk semua orang, apa pun cara Anda menggunakan komputer.",
+    "goalTitle": "Tujuan kami",
+    "goal": "Kami berupaya memenuhi Web Content Accessibility Guidelines (WCAG) 2.2 level AA, di aplikasi dan di situs ini.",
+    "testedTitle": "Apa yang kami uji",
+    "tested": "<li>Pemeriksaan aksesibilitas otomatis pada setiap layar, dalam mode terang dan gelap, kontras tinggi, serta bahasa yang ditulis dari kiri ke kanan dan dari kanan ke kiri.</li><li>Setiap langkah, dari penyiapan awal sampai peninjauan sebelum mengirim, hanya dengan keyboard.</li><li>Setiap layar dengan ukuran teks dua kali lipat dari normal, dalam ke-18 bahasa.</li><li>Gerakan yang dikurangi, saat sistem Anda memintanya.</li>",
+    "limitsTitle": "Keterbatasan yang diketahui",
+    "limits": "<li>Pengujian dengan pembaca layar (VoiceOver, NVDA, dan Orca) masih berlangsung.</li><li>Ketentuan Penggunaan dan Kebijakan Privasi hanya tersedia dalam bahasa Inggris, dengan catatan terjemahan.</li>",
+    "reportTitle": "Laporkan masalah kepada kami",
+    "report": "Jika ada yang sulit digunakan di Alex atau di situs ini, tulis ke {email}. Sebutkan apa yang sedang Anda lakukan dan apa yang Anda gunakan, seperti pembaca layar atau zoom. Kami membaca setiap pesan.",
+    "updated": "Terakhir ditinjau {date}."
+  },
+  "changelog": {
+    "title": "Catatan perubahan",
+    "lead": "Apa yang berubah di setiap versi Alex.",
+    "none": "Belum ada versi yang dirilis.",
+    "release": "Versi {version}",
+    "released": "Dirilis {date}",
+    "notes": "Baca catatan lengkapnya di GitHub"
+  },
+  "support": {
+    "title": "Dukung Alex",
+    "lead": "Alex gratis, tanpa iklan dan tanpa fitur berbayar. Jika Alex membantu Anda, Anda dapat mentraktir pengembangnya kopi. Tip tidak membuka fitur apa pun; Alex tetap sama untuk semua orang.",
+    "coffeeTitle": "Traktir saya kopi",
+    "amount": "Traktir saya kopi ({amount})",
+    "custom": "Pilih jumlah Anda",
+    "stripe": "Anda membayar di halaman Stripe. Alex dan situs ini tidak pernah melihat detail kartu Anda.",
+    "notReady": "Tip segera dibuka.",
+    "emailTitle": "Tetap terhubung (opsional)",
+    "emailLead": "Bagikan email Anda agar kami tahu siapa yang menggunakan Alex.",
+    "emailLabel": "Alamat email",
+    "consent": "Bagikan email Anda kepada Quanhex LLC agar kami tahu siapa yang menggunakan Alex. Sesekali kami mungkin mengirimi Anda email tentang pembaruan penting; Anda dapat berhenti kapan saja.",
+    "share": "Bagikan email saya",
+    "sending": "Membagikan…",
+    "shared": "Sudah dibagikan. Terima kasih!",
+    "invalid": "Masukkan alamat email lengkap, seperti nama@contoh.com.",
+    "needConsent": "Centang kotaknya dulu untuk menyetujui.",
+    "robot": "Tunggu sampai pemeriksaan di bawah formulir selesai, lalu coba lagi.",
+    "failed": "Email Anda tidak dapat dibagikan. Coba lagi nanti.",
+    "privacy": "Kami menyimpan email Anda di Cloudflare dan tidak pernah menjual atau membagikannya. Untuk menghapusnya, tulis ke {email}. Detailnya ada di <policy>Kebijakan Privasi</policy>.",
+    "turnstile": "Formulir ini menggunakan Cloudflare Turnstile untuk memeriksa bahwa Anda manusia. Turnstile hanya dimuat di sini."
+  },
+  "blog": {
+    "title": "Blog",
+    "lead": "Mencari kerja, menggunakan Alex, dan privasi.",
+    "none": "Belum ada tulisan.",
+    "inEnglish": "Dalam bahasa Inggris",
+    "englishNote": "Tulisan ini belum tersedia dalam bahasa Anda, jadi ditampilkan dalam bahasa Inggris.",
+    "translations": "Juga tersedia dalam",
+    "tag": "Tulisan dengan tag {tag}",
+    "tags": "Tag",
+    "published": "Diterbitkan {date}",
+    "updated": "Diperbarui {date}",
+    "by": "Oleh {author}",
+    "rss": "Feed RSS",
+    "back": "Semua tulisan"
+  },
+  "notFound": {
+    "title": "Halaman tidak ditemukan",
+    "text": "Halaman ini tidak ada. Mungkin sudah dipindahkan.",
+    "home": "Ke halaman beranda"
+  }
+}

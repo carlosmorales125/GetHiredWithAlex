@@ -5,5 +5,13 @@
   "publisher": "Publicado por Quanhex LLC, Roswell, Geórgia, EUA.",
   "publisherLink": "Visitar o site da Quanhex",
   "fontsTitle": "Tipos de letra",
-  "fonts": "Alex usa Atkinson Hyperlegible Next, criado pelo Braille Institute para ser fácil de ler, e os tipos de letra Noto. Ambos são partilhados ao abrigo da SIL Open Font License."
+  "fonts": "Alex usa Atkinson Hyperlegible Next, criado pelo Braille Institute para ser fácil de ler, e os tipos de letra Noto. Ambos são partilhados ao abrigo da SIL Open Font License.",
+  "legalTitle": "Informações legais",
+  "license": "Alex é software livre, partilhado ao abrigo da GNU Affero General Public License, versão 3.",
+  "supportTitle": "Apoiar Alex",
+  "support": "Alex não tem custos. Se Alex ajudou na sua procura de emprego, pode pagar um café ao programador.",
+  "supportButton": "Pague-me um café",
+  "supportAmount": "Pague-me um café ({amount})",
+  "supportCustom": "Escolher outro valor",
+  "supportNote": "Abre a página de pagamento da Stripe no seu navegador. As gorjetas são opcionais e não desbloqueiam nada: todas as funcionalidades continuam gratuitas."
 }

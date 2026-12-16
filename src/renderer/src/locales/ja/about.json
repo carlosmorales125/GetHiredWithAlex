@@ -5,5 +5,13 @@
   "publisher": "発行元: Quanhex LLC(米国ジョージア州ロズウェル)",
   "publisherLink": "Quanhex のウェブサイトを開く",
   "fontsTitle": "フォント",
-  "fonts": "Alex では、読みやすさを重視して Braille Institute がデザインした Atkinson Hyperlegible Next と、Noto フォントを使用しています。どちらも SIL Open Font License のもとで公開されています。"
+  "fonts": "Alex では、読みやすさを重視して Braille Institute がデザインした Atkinson Hyperlegible Next と、Noto フォントを使用しています。どちらも SIL Open Font License のもとで公開されています。",
+  "legalTitle": "法的情報",
+  "license": "Alex はフリーソフトウェアで、GNU Affero General Public License バージョン 3 のもとで公開されています。",
+  "supportTitle": "Alex を応援する",
+  "support": "Alex は無料です。仕事探しの役に立ったら、開発者にコーヒーを 1 杯おごっていただけるとうれしいです。",
+  "supportButton": "コーヒーをおごる",
+  "supportAmount": "コーヒーをおごる({amount})",
+  "supportCustom": "金額を自分で決める",
+  "supportNote": "ブラウザで Stripe の支払いページが開きます。チップは任意で、何かが使えるようになるわけではありません。すべての機能は無料のままです。"
 }

@@ -47,5 +47,13 @@
     "title": "You're offline",
     "text": "Alex can't reach OpenRouter or job sites until you're back online. Models on your computer still work, and Alex goes on with your jobs once you're back.",
     "back": "You're back online."
+  },
+  "support": {
+    "link": "Support the developer",
+    "bannerTitle": "Thanks for using Alex",
+    "bannerText": "You've sent {count, plural, one {# application} other {# applications}} with Alex. Alex is free; if it helped, you can buy the developer a coffee.",
+    "button": "Buy Me a Coffee",
+    "later": "Not now",
+    "never": "Don't show again"
   }
 }

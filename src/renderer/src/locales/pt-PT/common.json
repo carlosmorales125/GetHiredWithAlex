@@ -47,5 +47,13 @@
     "title": "Está offline",
     "text": "O Alex não consegue aceder ao OpenRouter nem aos sites de emprego até voltar a estar online. Os modelos no seu computador continuam a funcionar, e o Alex continua com as suas ofertas de emprego assim que voltar.",
     "back": "Está novamente online."
+  },
+  "support": {
+    "link": "Apoiar o programador",
+    "bannerTitle": "Obrigado por usar Alex",
+    "bannerText": "Enviou {count, plural, one {# candidatura} other {# candidaturas}} com Alex. Alex não tem custos; se ajudou, pode pagar um café ao programador.",
+    "button": "Pague-me um café",
+    "later": "Agora não",
+    "never": "Não mostrar novamente"
   }
 }

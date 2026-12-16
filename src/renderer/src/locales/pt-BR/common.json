@@ -47,5 +47,13 @@
     "title": "Você está off-line",
     "text": "O Alex não consegue acessar o OpenRouter nem os sites de vagas até você voltar a ficar on-line. Os modelos no seu computador continuam funcionando, e o Alex continua com suas vagas assim que você voltar.",
     "back": "Você está on-line de novo."
+  },
+  "support": {
+    "link": "Apoie o desenvolvedor",
+    "bannerTitle": "Obrigado por usar o Alex",
+    "bannerText": "Você enviou {count, plural, one {# candidatura} other {# candidaturas}} com o Alex. O Alex é gratuito; se ajudou, você pode pagar um café para o desenvolvedor.",
+    "button": "Me paga um café",
+    "later": "Agora não",
+    "never": "Não mostrar de novo"
   }
 }

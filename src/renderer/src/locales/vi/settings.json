@@ -300,5 +300,29 @@
     "deleteDocuments": "Xóa cả các tài liệu trong {folder}",
     "deleteConfirm": "Xóa tất cả",
     "keep": "Giữ dữ liệu của tôi"
+  },
+  "email": {
+    "title": "Email",
+    "field": "Địa chỉ email của bạn",
+    "consent": "Chia sẻ email của bạn với Quanhex LLC để chúng tôi biết những ai đang dùng Alex. Thỉnh thoảng chúng tôi có thể gửi email cho bạn về các cập nhật quan trọng; bạn có thể từ chối nhận bất cứ lúc nào.",
+    "share": "Chia sẻ",
+    "skip": "Bỏ qua",
+    "mustConsent": "Để chia sẻ email, hãy đánh dấu vào ô ở trên.",
+    "shared": "Đã chia sẻ. Cảm ơn bạn!",
+    "sharedOn": "Máy tính này đã chia sẻ một địa chỉ email với Quanhex vào {date}.",
+    "skipped": "Bạn đã chọn không chia sẻ email.",
+    "none": "Máy tính này chưa chia sẻ địa chỉ email nào.",
+    "remove": "Xóa email của tôi",
+    "removeTitle": "Xóa email của bạn?",
+    "removeText": "Quanhex sẽ xóa địa chỉ email mà máy tính này đã chia sẻ.",
+    "removeConfirm": "Xóa",
+    "keep": "Giữ lại",
+    "removed": "Đã xóa.",
+    "invalid": "Đây có vẻ không phải là địa chỉ email.",
+    "offline": "Alex không kết nối được với Quanhex. Hãy kiểm tra kết nối internet rồi thử lại.",
+    "rateLimited": "Bạn đã thử quá nhiều lần. Hãy đợi vài phút rồi thử lại.",
+    "failed": "Đã có lỗi xảy ra. Hãy thử lại sau.",
+    "noToken": "Alex không còn xóa được địa chỉ này từ máy tính này. Để yêu cầu xóa, hãy viết thư cho carlos@quanhex.com.",
+    "privacy": "Xem cách Quanhex xử lý email này trong Chính sách quyền riêng tư, ở mục Giới thiệu về Alex."
   }
 }

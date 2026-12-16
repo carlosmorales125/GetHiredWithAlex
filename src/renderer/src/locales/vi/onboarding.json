@@ -30,6 +30,11 @@
     "title": "Thêm thông tin của bạn (không bắt buộc)",
     "lead": "Đơn ứng tuyển cứ hỏi đi hỏi lại cùng những thông tin. Alex giữ các thông tin đó trên máy tính này, trong mục Thông tin của bạn, và điền giúp bạn. Đây là những gì Alex tìm thấy trong CV của bạn."
   },
+  "email": {
+    "title": "Giữ liên lạc (không bắt buộc)",
+    "lead": "Quanhex, công ty làm ra Alex, muốn biết những ai đang dùng Alex. Chia sẻ email là không bắt buộc, và Alex vẫn hoạt động như nhau dù bạn chọn thế nào.",
+    "skipHint": "Chọn Bỏ qua để không chia sẻ gì."
+  },
   "ready": {
     "title": "Alex đã sẵn sàng",
     "titleMissing": "Sắp xong",

@@ -1,0 +1,74 @@
+[
+  {
+    "tag_name": "v0.2.0",
+    "name": "Alex 0.2.0",
+    "draft": false,
+    "prerelease": false,
+    "published_at": "2027-02-01T12:00:00Z",
+    "html_url": "https://github.com/carlosmorales125/GetHiredWithAlex/releases/tag/v0.2.0",
+    "body": "## What's new\n\n- Faster fit checks.\n- [Details](https://example.com/notes) and <script>alert(1)</script> and [bad](javascript:alert(1)).",
+    "assets": [
+      {
+        "name": "Alex-0.2.0-win-x64.exe",
+        "size": 104857600,
+        "browser_download_url": "https://github.com/carlosmorales125/GetHiredWithAlex/releases/download/v0.2.0/Alex-0.2.0-win-x64.exe"
+      },
+      {
+        "name": "Alex-0.2.0-win-x64.exe.blockmap",
+        "size": 100,
+        "browser_download_url": "https://github.com/carlosmorales125/GetHiredWithAlex/releases/download/v0.2.0/Alex-0.2.0-win-x64.exe.blockmap"
+      },
+      {
+        "name": "Alex-0.2.0-mac-arm64.dmg",
+        "size": 125829120,
+        "browser_download_url": "https://github.com/carlosmorales125/GetHiredWithAlex/releases/download/v0.2.0/Alex-0.2.0-mac-arm64.dmg"
+      },
+      {
+        "name": "Alex-0.2.0-mac-x64.dmg",
+        "size": 131072000,
+        "browser_download_url": "https://github.com/carlosmorales125/GetHiredWithAlex/releases/download/v0.2.0/Alex-0.2.0-mac-x64.dmg"
+      },
+      {
+        "name": "Alex-0.2.0-mac-arm64.zip",
+        "size": 120000000,
+        "browser_download_url": "https://github.com/carlosmorales125/GetHiredWithAlex/releases/download/v0.2.0/Alex-0.2.0-mac-arm64.zip"
+      },
+      {
+        "name": "Alex-0.2.0-linux-amd64.deb",
+        "size": 94371840,
+        "browser_download_url": "https://github.com/carlosmorales125/GetHiredWithAlex/releases/download/v0.2.0/Alex-0.2.0-linux-amd64.deb"
+      },
+      {
+        "name": "Alex-0.2.0-linux-x86_64.AppImage",
+        "size": 136314880,
+        "browser_download_url": "https://github.com/carlosmorales125/GetHiredWithAlex/releases/download/v0.2.0/Alex-0.2.0-linux-x86_64.AppImage"
+      },
+      {
+        "name": "latest.yml",
+        "size": 300,
+        "browser_download_url": "https://github.com/carlosmorales125/GetHiredWithAlex/releases/download/v0.2.0/latest.yml"
+      },
+      { "name": "SHA256SUMS.txt", "size": 600, "browser_download_url": "SHA256SUMS.txt" }
+    ]
+  },
+  {
+    "tag_name": "v0.3.0-beta.1",
+    "name": "Alex 0.3.0 beta",
+    "draft": false,
+    "prerelease": true,
+    "published_at": "2027-03-01T12:00:00Z",
+    "html_url": "https://github.com/carlosmorales125/GetHiredWithAlex/releases/tag/v0.3.0-beta.1",
+    "body": "Beta.",
+    "assets": []
+  },
+  {
+    "tag_name": "v0.1.0",
+    "name": "Alex 0.1.0",
+    "draft": false,
+    "prerelease": false,
+    "published_at": "2027-01-10T12:00:00Z",
+    "html_url": "https://github.com/carlosmorales125/GetHiredWithAlex/releases/tag/v0.1.0",
+    "body": "First release.",
+    "assets": []
+  }
+]

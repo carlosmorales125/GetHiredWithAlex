@@ -47,5 +47,13 @@
     "title": "Estás sin conexión",
     "text": "Alex no puede conectarse a OpenRouter ni a los sitios de empleo hasta que vuelvas a tener conexión. Los modelos de tu computadora siguen funcionando, y Alex continuará con tus empleos cuando vuelvas a estar en línea.",
     "back": "Vuelves a tener conexión."
+  },
+  "support": {
+    "link": "Apoya al desarrollador",
+    "bannerTitle": "Gracias por usar Alex",
+    "bannerText": "Has enviado {count, plural, one {# solicitud} other {# solicitudes}} con Alex. Alex es gratis; si te ayudó, puedes invitar a un café al desarrollador.",
+    "button": "Invítame a un café",
+    "later": "Ahora no",
+    "never": "No volver a mostrar"
   }
 }

@@ -17,7 +17,18 @@ export const ICON_FILES = [
   'build/resources/tray@2x.png',
   'build/resources/badge.png',
   'build/resources/window.png',
+  // The site's preview picture for links shared in chats and social posts; no text, so one for all languages.
+  'site/public/og.png',
 ] as const;
+
+/** The icon in the middle of a 1200 × 630 card in the site's page color. */
+const ogCard = (svg: Buffer) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#eef1fb"/>
+  <svg x="390" y="105" width="420" height="420" viewBox="0 0 1024 1024">${svg
+    .toString('utf8')
+    .replace(/^[\s\S]*?<svg[^>]*>/, '')
+    .replace(/<\/svg>\s*$/, '')}</svg>
+</svg>`;
 
 const png = (svg: Buffer | string, size: number) =>
   Buffer.from(new Resvg(svg, { fitTo: { mode: 'width', value: size } }).render().asPng());
@@ -35,5 +46,6 @@ export function renderIcons(svg: Buffer): Record<(typeof ICON_FILES)[number], Bu
     'build/resources/badge.png': png(BADGE_SVG, 32),
     // Linux shows this one in the window list; macOS and Windows take the app's own icon.
     'build/resources/window.png': png(svg, 512),
+    'site/public/og.png': png(ogCard(svg), 1200),
   };
 }

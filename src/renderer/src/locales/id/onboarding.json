@@ -30,6 +30,11 @@
     "title": "Tambahkan data Anda (opsional)",
     "lead": "Lamaran kerja menanyakan fakta yang sama berulang kali. Alex menyimpannya di komputer ini, di Data Anda, dan mengisikannya untuk Anda. Berikut yang ditemukan Alex di CV Anda."
   },
+  "email": {
+    "title": "Tetap terhubung (opsional)",
+    "lead": "Quanhex, perusahaan pembuat Alex, ingin tahu siapa saja yang menggunakan Alex. Membagikan email Anda bersifat opsional, dan Alex tetap berfungsi sama apa pun pilihan Anda.",
+    "skipHint": "Pilih Lewati untuk tidak membagikan apa pun."
+  },
   "ready": {
     "title": "Alex sudah siap",
     "titleMissing": "Hampir siap",

@@ -1,0 +1,78 @@
+---
+import Base from '../../layouts/Base.astro';
+import { codeOfSlug, languagePaths, localePath } from '../../i18n/languages';
+import { translator } from '../../i18n';
+import { REPO_URL } from '../../lib/links';
+
+export const getStaticPaths = languagePaths;
+const i18n = translator(codeOfSlug(Astro.params.locale));
+const { t, html, code } = i18n;
+---
+
+<Base i18n={i18n} path="/privacy-by-design" title={t('pbd.title')} description={t('pbd.lead')}>
+  <article class="wrap prose-page">
+    <h1>{t('pbd.title')}</h1>
+    <p class="lead">{t('pbd.lead')}</p>
+    <p class="note" set:html={html('pbd.policyNote', {}, { policy: localePath(code, '/privacy') })} />
+
+    <figure class="flow" aria-labelledby="flow-title">
+      <figcaption id="flow-title" class="flow-title">{t('pbd.diagram.title')}</figcaption>
+      <div class="flow-grid">
+        <section class="flow-box computer">
+          <h2 class="flow-heading">{t('pbd.diagram.computer')}</h2>
+          <p>{t('pbd.diagram.computerItems')}</p>
+          <div class="flow-box inner">
+            <h3 class="flow-heading">{t('pbd.diagram.localAi')}</h3>
+            <p>{t('pbd.diagram.localAiNote')}</p>
+          </div>
+          <div class="flow-box never">
+            <h3 class="flow-heading">{t('pbd.diagram.never')}</h3>
+            <p>{t('pbd.diagram.neverItems')}</p>
+          </div>
+        </section>
+        <div class="flow-arrows" aria-hidden="true">
+          <svg viewBox="0 0 40 24"><path d="M2 12h34M28 5l8 7-8 7" /></svg>
+        </div>
+        <div class="flow-outside">
+          <section class="flow-box cloud">
+            <h2 class="flow-heading">{t('pbd.diagram.cloudAi')}</h2>
+            <p>{t('pbd.diagram.cloudAiNote')}</p>
+          </section>
+          <section class="flow-box quanhex">
+            <h2 class="flow-heading">{t('pbd.diagram.quanhex')}</h2>
+            <p>{t('pbd.diagram.quanhexNote')}</p>
+          </section>
+        </div>
+      </div>
+    </figure>
+
+    <h2>{t('pbd.local.title')}</h2>
+    <p>{t('pbd.local.text')}</p>
+    <p>{t('pbd.local.exception')}</p>
+
+    <h2>{t('pbd.privateMode.title')}</h2>
+    <p>{t('pbd.privateMode.text')}</p>
+
+    <h2>{t('pbd.placeholders.title')}</h2>
+    <p
+      set:html={html('pbd.placeholders.text', {
+        placeholder: { html: '<code dir="ltr">{{phone.primary}}</code>' },
+      })}
+    />
+    <p class="note">{t('pbd.placeholders.note')}</p>
+
+    <h2>{t('pbd.sent.title')}</h2>
+    <p>{t('pbd.sent.text')}</p>
+    <ul set:html={html('pbd.sent.items')} />
+    <p>{t('pbd.sent.notice')}</p>
+
+    <h2>{t('pbd.fresh.title')}</h2>
+    <p>{t('pbd.fresh.text')}</p>
+
+    <h2>{t('pbd.never.title')}</h2>
+    <ul set:html={html('pbd.never.items')} />
+
+    <h2>{t('pbd.open.title')}</h2>
+    <p set:html={html('pbd.open.text', {}, { source: REPO_URL })} />
+  </article>
+</Base>

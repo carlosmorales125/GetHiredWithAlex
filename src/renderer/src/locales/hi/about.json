@@ -5,5 +5,13 @@
   "publisher": "Quanhex LLC, Roswell, Georgia, USA द्वारा प्रकाशित।",
   "publisherLink": "Quanhex की वेबसाइट पर जाएँ",
   "fontsTitle": "फ़ॉन्ट",
-  "fonts": "Alex में Atkinson Hyperlegible Next का उपयोग होता है, जिसे Braille Institute ने आसानी से पढ़ने लायक बनाया है, और Noto फ़ॉन्ट का भी। दोनों SIL Open Font License के तहत साझा किए गए हैं।"
+  "fonts": "Alex में Atkinson Hyperlegible Next का उपयोग होता है, जिसे Braille Institute ने आसानी से पढ़ने लायक बनाया है, और Noto फ़ॉन्ट का भी। दोनों SIL Open Font License के तहत साझा किए गए हैं।",
+  "legalTitle": "कानूनी जानकारी",
+  "license": "Alex मुफ़्त सॉफ़्टवेयर है, जिसे GNU Affero General Public License, वर्शन 3 के तहत साझा किया गया है।",
+  "supportTitle": "Alex का साथ दें",
+  "support": "Alex मुफ़्त है। अगर इससे नौकरी की तलाश में आपको मदद मिली, तो आप डेवलपर को एक कॉफ़ी पिला सकते हैं।",
+  "supportButton": "एक कॉफ़ी पिलाएँ",
+  "supportAmount": "एक कॉफ़ी पिलाएँ ({amount})",
+  "supportCustom": "अपनी रकम चुनें",
+  "supportNote": "आपके ब्राउज़र में Stripe का भुगतान पेज खुलता है। टिप देना वैकल्पिक है और इससे कुछ भी अनलॉक नहीं होता: हर सुविधा मुफ़्त ही रहती है।"
 }

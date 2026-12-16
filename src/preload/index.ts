@@ -163,6 +163,21 @@ const api = {
     draft: (input: IpcInput<'personal:draft'>) => invoke('personal:draft', input),
     onChanged: subscribe('personal:changed'),
   },
+  legal: {
+    status: () => invoke('legal:status'),
+    accept: (input: IpcInput<'legal:accept'>) => invoke('legal:accept', input),
+    seenPrivacy: () => invoke('legal:seenPrivacy'),
+    openLink: (input: IpcInput<'legal:openLink'>) => invoke('legal:openLink', input),
+  },
+  support: {
+    info: () => invoke('support:info'),
+    open: (input: IpcInput<'support:open'>) => invoke('support:open', input),
+  },
+  email: {
+    share: (input: IpcInput<'email:share'>) => invoke('email:share', input),
+    skip: () => invoke('email:skip'),
+    remove: () => invoke('email:remove'),
+  },
   data: {
     info: () => invoke('data:info'),
     export: () => invoke('data:export'),

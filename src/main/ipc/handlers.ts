@@ -1,3 +1,6 @@
+import type { EmailService } from '../services/email-service';
+import type { LegalService } from '../services/legal-service';
+import type { SupportService } from '../services/support-service';
 import { totalmem } from 'node:os';
 import { app } from 'electron';
 import type { Appearance } from '@shared/ipc-contract';
@@ -46,6 +49,9 @@ export function registerHandlers(
     apply: ApplyService;
     queue: QueueService;
     updates: UpdateService;
+    legal: LegalService;
+    email: EmailService;
+    support: SupportService;
     onDownloadProgress: (progress: { model: string; fraction: number | null }) => void;
     appearance: () => Appearance;
     focusApp: () => void;
@@ -156,6 +162,17 @@ export function registerHandlers(
   handle('data:export', () => services.data.export().catch(() => 'failed' as const));
   handle('data:delete', (input) => services.data.deleteAll(input));
   handle('data:startOver', () => services.data.startOver());
+  handle('legal:status', () => services.legal.current());
+  handle('legal:accept', ({ version }) => services.legal.accept(version));
+  handle('legal:seenPrivacy', () => services.legal.seenPrivacy());
+  handle('legal:openLink', ({ url }) => services.legal.openLink(url));
+  handle('support:info', () => ({ choices: services.support.choices() }));
+  handle('support:open', ({ choice }) => services.support.open(choice));
+  handle('email:share', ({ email }) =>
+    services.email.share({ email, language: services.appearance().language }),
+  );
+  handle('email:skip', () => services.email.skip());
+  handle('email:remove', () => services.email.remove());
   handle('queue:resume', () => queue.resume());
   handle('queue:online', () => queue.online());
   handle('queue:move', ({ jobId, direction }) => queue.move(jobId, direction));

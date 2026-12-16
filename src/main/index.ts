@@ -2,7 +2,7 @@ import { rm } from 'node:fs/promises';
 import { basename, dirname, join } from 'node:path';
 import { totalmem } from 'node:os';
 import type { BrowserWindow } from 'electron';
-import { app, dialog, ipcMain, Menu, nativeImage, nativeTheme, net, Tray } from 'electron';
+import { app, dialog, ipcMain, Menu, nativeImage, nativeTheme, net, shell, Tray } from 'electron';
 import electronUpdater from 'electron-updater';
 import type { Appearance, IpcEvent, IpcEventPayload } from '@shared/ipc-contract';
 import { LANGUAGE_CODES, resolveUiLanguage, type LanguageCode } from '@shared/languages';
@@ -42,6 +42,10 @@ import { AnswerBankService } from './services/answer-bank-service';
 import { contactFor } from './personal/contact';
 import { knownValues } from './personal/known';
 import { PersonalDataService } from './services/personal-data-service';
+import { EmailService } from './services/email-service';
+import { LegalService } from './services/legal-service';
+import { SupportService } from './services/support-service';
+import { EMAIL_API } from '@shared/email';
 import { SecretsService, type DatabaseKey } from './services/secrets-service';
 import { SettingsService } from './services/settings-service';
 import { spawnWorker } from './services/spawn-worker';
@@ -104,7 +108,28 @@ async function start(environment: Environment): Promise<void> {
     },
   });
 
-  if (environment.skipOnboarding) settings.update({ onboarding: 'done' });
+  const legal = new LegalService({
+    update: (patch) => settings.update(patch),
+    // Legal documents hold email addresses; those open the user's email app.
+    open: (url) => (url.startsWith('mailto:') ? shell.openExternal(url) : system.openExternal(url)),
+    versions: environment.legalVersions,
+  });
+  const email = new EmailService({
+    api: environment.emailApi ?? EMAIL_API,
+    update: (patch) => settings.update(patch),
+    shared: () => settings.get().email_optin?.status === 'shared',
+    token: { get: () => secrets.emailToken, set: (token) => secrets.setEmailToken(token) },
+  });
+  const support = new SupportService({
+    open: (url) => system.openExternal(url),
+    testUrl: environment.supportUrl,
+  });
+
+  if (environment.skipOnboarding) {
+    settings.update({ onboarding: 'done' });
+    // Once, as a user would: a later start may bring a newer version to accept or read.
+    if (settings.get().legal_accepted === null) legal.accept(legal.current().terms);
+  }
   if (environment.queueBatch) settings.update({ queue_batch: environment.queueBatch });
 
   const appearance = (): Appearance => ({
@@ -528,6 +553,9 @@ async function start(environment: Environment): Promise<void> {
     apply,
     queue,
     updates,
+    legal,
+    email,
+    support,
     onDownloadProgress: (progress) => send('models:downloadProgress', progress),
     appearance,
     focusApp: () => {

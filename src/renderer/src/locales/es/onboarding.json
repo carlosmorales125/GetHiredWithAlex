@@ -30,6 +30,11 @@
     "title": "Añade tus datos (opcional)",
     "lead": "Las solicitudes de empleo piden los mismos datos una y otra vez. Alex los guarda en esta computadora, en Tus datos, y los rellena por ti. Esto es lo que Alex encontró en tu currículum."
   },
+  "email": {
+    "title": "Sigamos en contacto (opcional)",
+    "lead": "Quanhex, la empresa que crea Alex, quiere saber quién usa Alex. Compartir tu correo electrónico es opcional, y Alex funciona igual en ambos casos.",
+    "skipHint": "Elige Omitir para no compartir nada."
+  },
   "ready": {
     "title": "Todo listo para usar Alex",
     "titleMissing": "Casi listo",

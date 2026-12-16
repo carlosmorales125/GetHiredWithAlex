@@ -1,0 +1,34 @@
+{
+  "terms": "Conditions d’utilisation",
+  "privacy": "Politique de confidentialité",
+  "licenses": "Licences open source",
+  "binding": "Ces textes sont en anglais, la version qui fait foi.",
+  "version": "Version du {date}",
+  "back": "Retour",
+  "gate": {
+    "title": "Bienvenue dans Alex",
+    "lead": "Avant de commencer, veuillez lire les Conditions d’utilisation et la Politique de confidentialité. Elles expliquent ce qu’Alex fait de vos informations et ce que vous acceptez.",
+    "changedTitle": "Les Conditions d’utilisation ont changé",
+    "changedLead": "Veuillez lire la nouvelle version et l’accepter pour continuer à utiliser Alex. Ce qui a changé :",
+    "readTerms": "Lire les Conditions d’utilisation",
+    "readPrivacy": "Lire la Politique de confidentialité",
+    "accept": "J’ai lu et j’accepte les Conditions d’utilisation",
+    "continue": "Continuer",
+    "mustAccept": "Pour continuer, cochez la case pour accepter les Conditions d’utilisation.",
+    "failed": "Alex n’a pas pu enregistrer votre réponse. Réessayez."
+  },
+  "privacyNotice": {
+    "title": "La Politique de confidentialité a changé",
+    "text": "Découvrez ce qui a changé dans la façon dont Alex traite vos informations.",
+    "read": "Lire la Politique de confidentialité",
+    "close": "Fermer"
+  },
+  "licensesPage": {
+    "lead": "Alex repose sur ces programmes et polices open source. Chacun est distribué sous sa propre licence, affichée ici telle que ses auteurs l’ont rédigée.",
+    "own": "Quant à Alex, c’est un logiciel libre sous la GNU Affero General Public License, version 3.",
+    "count": "{count, plural, one {# paquet} other {# paquets}}",
+    "loading": "Chargement des licences…",
+    "failed": "Alex n’a pas pu charger la liste des licences.",
+    "text": "Texte de licence de {name}"
+  }
+}

@@ -1,0 +1,303 @@
+{
+  "meta": {
+    "title": "{page} | Alex",
+    "homeTitle": "Alex: candidaturas à medida, com privacidade de raiz",
+    "description": "Alex é uma aplicação gratuita e de código aberto que adapta o seu currículo e a sua carta de apresentação a cada emprego com IA, no seu computador, sem inventar nada.",
+    "ogAlt": "Alex: candidaturas à medida, com privacidade de raiz"
+  },
+  "nav": {
+    "skip": "Saltar para o conteúdo",
+    "label": "Principal",
+    "home": "Página inicial de Alex",
+    "privacy": "Privacidade desde a conceção",
+    "download": "Transferir",
+    "faq": "Perguntas frequentes",
+    "blog": "Blogue",
+    "support": "Apoiar Alex"
+  },
+  "language": {
+    "label": "Idioma",
+    "choose": "Idioma: {language}",
+    "list": "Ler esta página noutro idioma"
+  },
+  "footer": {
+    "label": "Site",
+    "product": "Um produto da <quanhex>QUANHEX.</quanhex>",
+    "source": "Código-fonte no GitHub",
+    "license": "Licença: AGPL-3.0",
+    "privacy": "Política de privacidade",
+    "terms": "Termos de utilização",
+    "accessibility": "Acessibilidade",
+    "changelog": "Registo de alterações",
+    "contact": "Contacto: {email}",
+    "coffee": "Pague-me um café",
+    "copyright": "© {year} Quanhex LLC"
+  },
+  "home": {
+    "title": "Candidate-se com um currículo à medida de cada emprego.",
+    "lead": "Alex adapta o seu currículo e a sua carta de apresentação a cada emprego que adicionar, usando apenas o que é verdade sobre si. Funciona no seu computador, com a IA que escolher, e é gratuita.",
+    "download": "Transferir Alex",
+    "privacyLink": "Como Alex protege a sua privacidade",
+    "platforms": "Gratuita e de código aberto, para Windows, macOS e Linux.",
+    "example": {
+      "caption": "Um exemplo da verificação de adequação de Alex, antes de escrever seja o que for.",
+      "job": "Enfermeiro(a), cuidados intensivos",
+      "requirement1": "Cédula profissional de enfermeiro",
+      "found1": "No seu currículo",
+      "requirement2": "Dois anos em cuidados críticos",
+      "found2": "Quatro anos, no seu currículo",
+      "requirement3": "Certificação ACLS",
+      "missing3": "Não consta do seu currículo. Adicione-a ou escolha outro currículo.",
+      "foundLabel": "Encontrado",
+      "missingLabel": "Em falta"
+    },
+    "steps": {
+      "title": "Do anúncio de emprego à candidatura",
+      "one": "Adicione o seu currículo",
+      "oneText": "Importe um ficheiro PDF, Word ou de texto. Alex lê-o uma vez e guarda-o no seu computador.",
+      "two": "Adicione um emprego",
+      "twoText": "Cole uma ligação ou o texto de um anúncio. Pode adicionar muitos, e Alex trata deles um de cada vez.",
+      "three": "Verifique a adequação",
+      "threeText": "Antes de escrever seja o que for, Alex compara os requisitos do anúncio com o seu currículo e diz-lhe o que falta.",
+      "four": "Reveja os seus documentos",
+      "fourText": "Leia o currículo e a carta de apresentação adaptados, edite-os e exporte-os como ficheiros PDF ou Word.",
+      "five": "Candidate-se",
+      "fiveText": "Envie a candidatura pessoalmente ou deixe o agente de navegador opcional preencher o formulário. Em qualquer dos casos, o clique em Submeter é sempre seu."
+    },
+    "private": {
+      "title": "Privacidade desde a conceção",
+      "dataTitle": "Os seus dados ficam no seu computador",
+      "dataText": "Os seus currículos, dados e candidaturas ficam guardados no seu computador, numa base de dados encriptada. A Quanhex nunca os recebe.",
+      "localTitle": "Todas as tarefas no seu computador",
+      "localText": "Com modelos de IA locais no Ollama ou no LM Studio, nada do que escreve sai do seu computador.",
+      "placeholdersTitle": "A IA vê marcadores, não os seus dados de contacto",
+      "placeholdersText": "O telefone, o email, a morada e os dados de contacto das referências guardados em Os seus dados, e as suas respostas sobre igualdade de oportunidades, são preenchidos no seu computador e nunca enviados a uma IA. Alex também remove os dados de contacto que encontrar no seu currículo, mas as regras usadas podem deixar escapar alguns.",
+      "accountTitle": "Sem conta, sem rastreamento",
+      "accountText": "Sem registo, sem estatísticas de utilização e sem telemetria, na aplicação ou neste site.",
+      "more": "Saiba como Alex trata os seus dados"
+    },
+    "honest": {
+      "title": "Sem inventar nada",
+      "text": "Alex pode reformular, reordenar e destacar, mas nunca inventa empregadores, cargos, datas, graus académicos, competências ou números. Um código verifica cada documento face ao seu currículo e devolve os nomes e números que não encontra nele. Alex nunca adivinha uma resposta num formulário e nunca submete uma candidatura por si.",
+      "note": "Os modelos de IA continuam a cometer erros, sobretudo os pequenos. Leia cada documento antes de o enviar."
+    },
+    "choice": {
+      "title": "A sua IA, a sua escolha",
+      "text": "Use modelos gratuitos ou pagos através da sua própria conta OpenRouter, modelos no seu computador ou uma combinação, tarefa a tarefa. Paga diretamente ao fornecedor, e Alex não acrescenta nada."
+    },
+    "languages": {
+      "title": "Em 18 idiomas",
+      "text": "Alex e este site falam 18 idiomas, incluindo árabe e urdu, escritos da direita para a esquerda, e Alex pode escrever os seus documentos em qualquer um deles."
+    },
+    "support": {
+      "title": "Gratuita e apoiada por quem a utiliza",
+      "text": "Alex não tem anúncios, subscrições nem funcionalidades pagas. Se Alex lhe for útil, pode pagar um café ao programador.",
+      "button": "Apoiar Alex"
+    }
+  },
+  "pbd": {
+    "title": "Privacidade desde a conceção",
+    "lead": "Candidatar-se a empregos significa partilhar toda a sua vida profissional. Eis, em palavras simples, para onde vai essa informação quando usa Alex, e para onde não vai.",
+    "policyNote": "Esta página explica como Alex funciona. A versão vinculativa é a <policy>Política de privacidade</policy>.",
+    "local": {
+      "title": "Tudo fica guardado no seu computador",
+      "text": "Alex guarda os seus currículos, os seus dados, as suas candidaturas e as suas chaves na respetiva pasta no seu computador. A base de dados é encriptada, com uma chave guardada no porta-chaves do seu sistema. Não há conta nem início de sessão, e Alex não envia estatísticas de utilização nem telemetria.",
+      "exception": "Duas exceções: no Linux sem porta-chaves, Alex não consegue encriptar e diz-lhe isso; e os ficheiros em Documents/Alex, os originais que adicionou e os documentos que Alex exporta, são ficheiros comuns."
+    },
+    "diagram": {
+      "title": "Para onde vai a sua informação",
+      "computer": "O seu computador",
+      "computerItems": "Currículos, os seus dados, candidaturas e chaves, numa base de dados encriptada",
+      "localAi": "IA no seu computador (Ollama, LM Studio)",
+      "localAiNote": "Nada sai do seu computador",
+      "cloudAi": "IA na Internet (OpenRouter)",
+      "cloudAiNote": "Só se a escolher: percurso profissional, competências, anúncios de emprego",
+      "never": "Nunca enviado a nenhuma IA",
+      "neverItems": "O telefone, o email, a morada e os dados de contacto das referências em Os seus dados, e as respostas sobre igualdade de oportunidades",
+      "quanhex": "Quanhex",
+      "quanhexNote": "Não recebe nada, a não ser que partilhe o seu email"
+    },
+    "privateMode": {
+      "title": "Modo privado",
+      "text": "Escolha modelos locais para todas as tarefas, e Alex mostra “Modo privado: nada sai do seu computador.” O seu currículo e os empregos que adicionar são lidos e escritos no seu próprio computador. Alex só promete isto para modelos que funcionam no seu computador: o Ollama pode passar um pedido para a respetiva nuvem se escolher um dos modelos na nuvem do Ollama."
+    },
+    "placeholders": {
+      "title": "Marcadores em vez dos seus dados",
+      "text": "Quando uma IA na Internet ajuda, trabalha com marcadores como {placeholder}. Alex preenche o seu número de telefone, email, morada e referências reais no seu computador, no documento ou formulário final. As respostas sobre igualdade de oportunidades, remuneração e autorização de trabalho nunca entram em nenhum pedido a uma IA.",
+      "note": "Alex encontra nomes e dados de contacto nas suas cartas anteriores através de regras e retira-os antes de as usar como exemplos de estilo. As regras podem falhar alguns, sobretudo em formatos invulgares."
+    },
+    "sent": {
+      "title": "O que é enviado, com toda a franqueza",
+      "text": "Se usar o OpenRouter, o fornecedor do modelo que escolheu recebe aquilo de que cada tarefa precisa:",
+      "items": "<li>o texto do seu currículo e o seu percurso profissional, competências e formação;</li><li>os anúncios de emprego que adicionar;</li><li>as suas cartas de apresentação anteriores, como exemplos de estilo, depois de retirados os nomes e os dados de contacto;</li><li>as suas respostas a perguntas abertas em formulários de candidatura;</li><li>o conteúdo das páginas de emprego que o agente de navegador lê.</li>",
+      "notice": "Alex avisa antes da primeira vez que envia este tipo de informação a um fornecedor na Internet. Os modelos gratuitos podem registar os pedidos ou usá-los para treino, consoante o fornecedor e as suas definições do OpenRouter."
+    },
+    "fresh": {
+      "title": "Um recomeço para cada candidatura",
+      "text": "Cada candidatura decorre na sua própria sessão de IA, criada apenas a partir desse emprego e dos seus próprios currículos, dados e respostas guardadas. Nada da candidatura a uma empresa passa para a de outra."
+    },
+    "never": {
+      "title": "O que Alex nunca faz",
+      "items": "<li>Nunca inventa empregadores, cargos, datas, graus académicos, competências ou números.</li><li>Nunca inventa uma resposta num formulário: cada valor vem dos seus dados, das suas respostas guardadas, de um cálculo, da sua própria resposta ou de um rascunho que reviu.</li><li>Nunca adivinha o género, a raça, a deficiência, o estatuto de veterano ou outras respostas sobre igualdade de oportunidades.</li><li>Nunca submete uma candidatura. O clique em Submeter é sempre seu.</li>"
+    },
+    "open": {
+      "title": "Código aberto, para qualquer pessoa verificar",
+      "text": "O código de Alex é público, ao abrigo da licença AGPL-3.0. Qualquer pessoa pode ler como Alex trata os seus dados, e cada afirmação desta página pode ser verificada no <source>código-fonte no GitHub</source>."
+    }
+  },
+  "download": {
+    "title": "Transferir Alex",
+    "lead": "Gratuita para Windows, macOS e Linux. Não precisa de conta.",
+    "version": "Versão {version}, publicada a {date}",
+    "notYet": "A primeira versão ainda não saiu. Quando sair, os ficheiros vão aparecer aqui e na <releases>página de versões no GitHub</releases>.",
+    "yourSystem": "Para o seu computador",
+    "allSystems": "Todas as transferências",
+    "windows": "Windows 10 ou 11",
+    "macArm": "Mac com chip Apple",
+    "macIntel": "Mac com processador Intel",
+    "deb": "Linux: Ubuntu, Debian, Mint",
+    "appImage": "Linux: outras distribuições (AppImage)",
+    "file": "Ficheiro: {name}",
+    "whichMac": "Não sabe que Mac tem? Abra o menu Apple e depois “Acerca deste Mac”: “Chip” significa chip Apple, “Processador” significa Intel.",
+    "checksums": {
+      "title": "Verifique a sua transferência",
+      "text": "O checksum SHA-256 de cada ficheiro está indicado abaixo e no SHA256SUMS.txt da versão. Compare-o com o checksum do ficheiro que transferiu:",
+      "windows": "Windows (PowerShell):",
+      "mac": "macOS:",
+      "linux": "Linux:",
+      "file": "Ficheiro",
+      "sum": "SHA-256"
+    },
+    "requirements": {
+      "title": "Requisitos do sistema",
+      "items": "<li>Windows 10 ou 11, 64 bits (x64).</li><li>macOS 13 Ventura ou posterior, com chip Apple ou Intel.</li><li>Linux, 64 bits (x64): uma versão atual do Ubuntu, Debian, Fedora ou de uma distribuição semelhante.</li><li>Para executar modelos de IA no seu computador: memória livre suficiente para o modelo escolhido. Modelos pequenos como o qwen3:4b precisam de cerca de 4 GB.</li>"
+    },
+    "unsigned": {
+      "title": "Da primeira vez que abrir Alex",
+      "text": "Enquanto Alex não estiver assinada com certificados pagos, o seu sistema pode mostrar um aviso da primeira vez:",
+      "windows": "Windows: se aparecer “O Windows protegeu o computador”, escolha “Mais informações” e depois “Executar mesmo assim”.",
+      "mac": "macOS: escolha “OK”, abra as Definições do Sistema, depois “Privacidade e segurança”, e escolha “Abrir mesmo assim” junto à mensagem sobre Alex.",
+      "linux": "Linux: torne o AppImage executável (chmod +x) antes de o abrir. O AppImage precisa de libfuse2; o pacote .deb não precisa."
+    }
+  },
+  "faq": {
+    "title": "Perguntas e respostas",
+    "lead": "Como configurar Alex, quanto custa e o que faz com a sua informação.",
+    "cost": {
+      "q": "Quanto custa Alex?",
+      "a": "Alex é uma aplicação gratuita, sem funcionalidades pagas. A IA que utiliza também pode ser gratuita: os modelos no seu computador não custam nada, e o OpenRouter oferece modelos gratuitos. Os modelos pagos no OpenRouter custam o que o OpenRouter cobrar, pago diretamente ao OpenRouter. Alex mostra o preço de cada modelo a partir da lista atualizada do OpenRouter, e pode definir quanto o agente de navegador pode gastar, no máximo, numa candidatura."
+    },
+    "openrouter": {
+      "q": "Como configuro o OpenRouter?",
+      "a": "Na configuração inicial de Alex ou nas Definições, escolha iniciar sessão com o OpenRouter. Inicia sessão na página do OpenRouter, e o OpenRouter dá a Alex uma chave para a sua conta. Também pode colar uma chave que tenha criado no OpenRouter. Alex guarda-a encriptada no seu computador."
+    },
+    "local": {
+      "q": "Como uso modelos de IA no meu computador?",
+      "a": "Instale o Ollama ou o LM Studio, transfira lá um modelo e depois escolha-o nas definições de Alex. Também pode usar outro servidor que funcione como a API da OpenAI. Os modelos pequenos são mais rápidos, mas cometem mais erros; Alex verifica o trabalho deles e mostra-lhe o que não conseguiu confirmar."
+    },
+    "free": {
+      "q": "Quais são os limites dos modelos gratuitos?",
+      "a": "O OpenRouter limita o número de pedidos gratuitos que pode fazer por dia, e Alex mostra quantos lhe restam. Quando chegar ao limite, Alex espera até ao dia seguinte. Alguns fornecedores de modelos gratuitos podem registar os pedidos ou usá-los para treino."
+    },
+    "agent": {
+      "q": "O que faz o agente de navegador, e porque custa mais?",
+      "a": "O agente de navegador é opcional. Abre o formulário de candidatura do emprego num navegador no seu computador e preenche, através de código, todos os campos que conseguir a partir dos seus dados e das suas respostas guardadas. A IA apenas redige respostas a perguntas abertas, que revê, e decide para onde avançar quando o código não consegue saber. Ler páginas exige muitos mais pedidos de IA do que escrever um currículo, por isso custa mais com modelos pagos. Pode definir um limite de custo, e o agente para sempre antes de Submeter."
+    },
+    "seeData": {
+      "q": "Alex ou a Quanhex veem os meus dados?",
+      "a": "Não. Alex guarda a sua informação no seu computador, e a Quanhex nunca a recebe. A única coisa que a Quanhex pode receber é o seu endereço de email, se optar por partilhá-lo."
+    },
+    "offline": {
+      "q": "Posso usar Alex totalmente offline?",
+      "a": "O trabalho de IA pode ficar no seu computador com modelos locais. Ler um anúncio de emprego a partir de uma ligação, candidatar-se num site de emprego e procurar atualizações precisam de Internet, claro. Pode desativar a procura de atualizações nas Definições."
+    },
+    "openrouterGets": {
+      "q": "O que recebe o OpenRouter?",
+      "a": "Aquilo de que cada tarefa precisa: o texto do seu currículo, o seu percurso profissional e as suas competências, os anúncios que adicionar, as suas cartas anteriores como exemplos de estilo, sem nomes nem dados de contacto, as suas respostas a perguntas abertas e as páginas que o agente de navegador lê. Nunca os seus dados de contacto, a sua morada e os dados de contacto das referências guardados em Os seus dados, nem as suas respostas sobre igualdade de oportunidades. Alex também remove os dados de contacto que encontrar no seu currículo, mas as regras usadas podem deixar escapar alguns. Consulte <pbd>Privacidade desde a conceção</pbd>."
+    },
+    "truth": {
+      "q": "Alex vai inventar coisas no meu currículo?",
+      "a": "Alex foi pensada para não o fazer. Pode reformular, reordenar e destacar, e um código verifica cada documento face ao seu currículo e devolve os nomes e números que não encontra nele. Os modelos de IA continuam a cometer erros, por isso leia os seus documentos antes de os enviar."
+    },
+    "submit": {
+      "q": "Alex envia candidaturas por mim?",
+      "a": "Não. Alex nunca clica em Submeter. Com o agente de navegador, Alex preenche o formulário, mostra-lhe cada valor e de onde veio, e para. Revê o formulário e submete-o pessoalmente."
+    },
+    "systems": {
+      "q": "Que computadores e idiomas Alex suporta?",
+      "a": "Windows, macOS e Linux, em 18 idiomas. Consulte a <download>página de transferência</download> para mais detalhes."
+    },
+    "source": {
+      "q": "Alex é de código aberto?",
+      "a": "Sim, ao abrigo da GNU Affero General Public License 3.0. O código está no <github>GitHub</github>."
+    }
+  },
+  "legal": {
+    "binding": "Estes textos estão em inglês, a versão que prevalece.",
+    "version": "Versão de {date}",
+    "draft": "Isto é um rascunho que ainda não foi revisto por um advogado."
+  },
+  "a11y": {
+    "title": "Acessibilidade",
+    "lead": "Alex e este site destinam-se a todas as pessoas, seja qual for a forma como usam o computador.",
+    "goalTitle": "O nosso objetivo",
+    "goal": "O nosso objetivo é cumprir as Diretrizes de Acessibilidade para Conteúdo Web (WCAG) 2.2 no nível AA, na aplicação e neste site.",
+    "testedTitle": "O que testamos",
+    "tested": "<li>Verificações automáticas de acessibilidade em todos os ecrãs, nos modos claro e escuro, em alto contraste e em idiomas escritos da esquerda para a direita e da direita para a esquerda.</li><li>Cada passo, da configuração inicial à revisão antes de enviar, só com o teclado.</li><li>Todos os ecrãs com o texto ao dobro do tamanho normal, nos 18 idiomas.</li><li>Movimento reduzido, quando o seu sistema o pede.</li>",
+    "limitsTitle": "Limitações conhecidas",
+    "limits": "<li>Os testes com leitores de ecrã (VoiceOver, NVDA e Orca) ainda estão em curso.</li><li>Os Termos de utilização e a Política de privacidade estão apenas em inglês, com uma nota traduzida.</li>",
+    "reportTitle": "Comunique-nos um problema",
+    "report": "Se alguma coisa em Alex ou neste site for difícil de usar, escreva para {email}. Diga o que estava a fazer e o que utiliza, como um leitor de ecrã ou o zoom. Lemos todas as mensagens.",
+    "updated": "Última revisão: {date}."
+  },
+  "changelog": {
+    "title": "Registo de alterações",
+    "lead": "O que mudou em cada versão de Alex.",
+    "none": "Ainda não foi publicada nenhuma versão.",
+    "release": "Versão {version}",
+    "released": "Publicada a {date}",
+    "notes": "Ler as notas completas no GitHub"
+  },
+  "support": {
+    "title": "Apoiar Alex",
+    "lead": "Alex é uma aplicação gratuita, sem anúncios e sem funcionalidades pagas. Se Alex lhe for útil, pode pagar um café ao programador. Um donativo não desbloqueia nada; Alex é igual para todas as pessoas.",
+    "coffeeTitle": "Pague-me um café",
+    "amount": "Pague-me um café ({amount})",
+    "custom": "Escolher o valor",
+    "stripe": "Paga na página da Stripe. Nem Alex nem este site veem os dados do seu cartão.",
+    "notReady": "Os donativos abrem em breve.",
+    "emailTitle": "Manter o contacto (opcional)",
+    "emailLead": "Partilhe o seu email para sabermos quem está a usar Alex.",
+    "emailLabel": "Endereço de email",
+    "consent": "Partilhar o seu email com a Quanhex LLC para sabermos quem está a usar Alex. Poderemos ocasionalmente enviar-lhe emails sobre atualizações importantes; pode cancelar a qualquer momento.",
+    "share": "Partilhar o meu email",
+    "sending": "A partilhar…",
+    "shared": "Partilhado. Obrigado!",
+    "invalid": "Introduza um endereço de email completo, como nome@exemplo.com.",
+    "needConsent": "Assinale primeiro a caixa para concordar.",
+    "robot": "Aguarde até a verificação por baixo do formulário terminar e tente novamente.",
+    "failed": "Não foi possível partilhar o seu email. Tente novamente mais tarde.",
+    "privacy": "Guardamos o seu email na Cloudflare e nunca o vendemos nem partilhamos. Para o remover, escreva para {email}. Os detalhes estão na <policy>Política de privacidade</policy>.",
+    "turnstile": "Este formulário usa o Cloudflare Turnstile para confirmar que é uma pessoa. Só é carregado aqui."
+  },
+  "blog": {
+    "title": "Blogue",
+    "lead": "Procura de emprego, como usar Alex e privacidade.",
+    "none": "Ainda não há artigos.",
+    "inEnglish": "Em inglês",
+    "englishNote": "Este artigo ainda não está disponível no seu idioma, por isso é apresentado em inglês.",
+    "translations": "Também disponível em",
+    "tag": "Artigos com a etiqueta {tag}",
+    "tags": "Etiquetas",
+    "published": "Publicado a {date}",
+    "updated": "Atualizado a {date}",
+    "by": "Por {author}",
+    "rss": "Feed RSS",
+    "back": "Todos os artigos"
+  },
+  "notFound": {
+    "title": "Página não encontrada",
+    "text": "Esta página não existe. Pode ter mudado de sítio.",
+    "home": "Ir para a página inicial"
+  }
+}

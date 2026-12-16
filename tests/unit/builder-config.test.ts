@@ -1,0 +1,101 @@
+import { describe, expect, it } from 'vitest';
+// @ts-expect-error: a plain JavaScript file, read by electron-builder.
+import { builderConfig } from '../../electron-builder.config.mjs';
+
+interface Config {
+  appId: string;
+  extraMetadata: { alexMacSigned: boolean };
+  publish: { provider: string; owner: string; repo: string; releaseType: string }[];
+  mac: {
+    identity?: string | null;
+    hardenedRuntime: boolean;
+    notarize: boolean;
+    entitlements?: string;
+    target: { target: string; arch: string[] }[];
+    files: string[];
+  };
+  win: { azureSignOptions?: Record<string, string>; target: unknown; files: string[] };
+  linux: { files: string[]; icon: string };
+  extraResources: { from: string; to: string }[];
+}
+const config = (env: Record<string, string> = {}) => builderConfig(env) as Config;
+
+const APPLE = { APPLE_API_KEY: '/k.p8', APPLE_API_KEY_ID: 'id', APPLE_API_ISSUER: 'issuer' };
+const AZURE = {
+  AZURE_TENANT_ID: 't',
+  AZURE_CLIENT_ID: 'c',
+  AZURE_CLIENT_SECRET: 's',
+  AZURE_SIGNING_ENDPOINT: 'https://eus.codesigning.azure.net',
+  AZURE_SIGNING_ACCOUNT: 'quanhex',
+  AZURE_CERTIFICATE_PROFILE: 'alex',
+};
+
+describe('the installer config', () => {
+  it('signs nothing for real without secrets: macOS gets a local signature only', () => {
+    const { mac, win, extraMetadata } = config();
+    expect(mac.identity).toBe('-');
+    expect(mac.hardenedRuntime).toBe(false);
+    expect(mac.notarize).toBe(false);
+    expect(win.azureSignOptions).toBeUndefined();
+    expect(extraMetadata.alexMacSigned).toBe(false);
+  });
+
+  it('signs and notarizes macOS with a Developer ID and an App Store Connect key', () => {
+    const { mac, extraMetadata } = config({ CSC_LINK: 'base64', ...APPLE });
+    expect(mac.identity).toBeUndefined();
+    expect(mac.hardenedRuntime).toBe(true);
+    expect(mac.entitlements).toBe('build/entitlements.mac.plist');
+    expect(mac.notarize).toBe(true);
+    // Only a signed copy can install its own updates on macOS.
+    expect(extraMetadata.alexMacSigned).toBe(true);
+  });
+
+  it('signs without notarizing when only the certificate is there', () => {
+    expect(config({ CSC_LINK: 'base64' }).mac.notarize).toBe(false);
+  });
+
+  it('signs Windows with Azure Trusted Signing only when every setting is there', () => {
+    expect(config(AZURE).win.azureSignOptions).toEqual({
+      publisherName: 'Quanhex LLC',
+      endpoint: AZURE.AZURE_SIGNING_ENDPOINT,
+      codeSigningAccountName: AZURE.AZURE_SIGNING_ACCOUNT,
+      certificateProfileName: AZURE.AZURE_CERTIFICATE_PROFILE,
+    });
+    const { AZURE_CLIENT_SECRET: _left, ...partial } = AZURE;
+    expect(config(partial).win.azureSignOptions).toBeUndefined();
+  });
+
+  it('builds macOS for Apple Silicon and Intel, with the zip that updates need', () => {
+    expect(config().mac.target).toEqual([
+      { target: 'dmg', arch: ['arm64', 'x64'] },
+      { target: 'zip', arch: ['arm64', 'x64'] },
+    ]);
+  });
+
+  it('publishes drafts to the public releases repo', () => {
+    expect(config().publish).toEqual([
+      {
+        provider: 'github',
+        owner: 'carlosmorales125',
+        repo: 'GetHiredWithAlex',
+        releaseType: 'draft',
+      },
+    ]);
+  });
+
+  it("leaves out other systems' SQLite binaries", () => {
+    const { mac, win, linux } = config();
+    expect(mac.files).toEqual(
+      expect.arrayContaining(['!**/prebuilds/{win32,linux,linuxmusl}-*.node']),
+    );
+    expect(win.files).toEqual(
+      expect.arrayContaining(['!**/prebuilds/{darwin,linux,linuxmusl}-*.node']),
+    );
+    expect(linux.files).toEqual(expect.arrayContaining(['!**/prebuilds/{darwin,win32}-*.node']));
+  });
+
+  it('ships the icons the app uses at run time', () => {
+    expect(config().extraResources).toContainEqual({ from: 'build/resources', to: 'icons' });
+    expect(config().linux.icon).toBe('build/icons');
+  });
+});

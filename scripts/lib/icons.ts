@@ -12,7 +12,7 @@ export const ICON_FILES = [
   // electron-builder makes the macOS .icns and the Windows .ico from this one.
   'build/icon.png',
   ...LINUX_SIZES.map((size) => `build/icons/${size}x${size}.png`),
-  // Copied into the app's resources (electron-builder.yml, extraResources).
+  // Copied into the app's resources (electron-builder.config.mjs, extraResources).
   'build/resources/tray.png',
   'build/resources/tray@2x.png',
   'build/resources/badge.png',

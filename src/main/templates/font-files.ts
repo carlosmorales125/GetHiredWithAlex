@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import { app } from 'electron';
 import { fontCss, loadFontFaces, type FontFace } from './fonts';
 
-/** The font packages documents use, in regular and bold. See `electron-builder.yml`. */
+/** The font packages documents use, in regular and bold. See `electron-builder.config.mjs`. */
 const PACKAGES = [
   'noto-sans',
   'noto-sans-arabic',

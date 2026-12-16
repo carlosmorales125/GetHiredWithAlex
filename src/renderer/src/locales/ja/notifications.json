@@ -2,5 +2,6 @@
   "title": "Alex",
   "question": "{company, select, none {ある求人について Alex から質問があります。} other {{company} への応募について Alex から質問があります。}}",
   "documents": "{company, select, none {求人の書類を確認できます。} other {{company} の書類を確認できます。}}",
-  "problem": "{company, select, none {Alex は求人の処理を続けられませんでした。} other {Alex は {company} への応募を続けられませんでした。}}"
+  "problem": "{company, select, none {Alex は求人の処理を続けられませんでした。} other {Alex は {company} への応募を続けられませんでした。}}",
+  "badge": "{count, plural, other {# 件の求人が対応待ちです}}"
 }

@@ -1,6 +1,7 @@
 {
   "title": "Über Alex",
   "description": "Alex ist eine kostenlose Desktop-App, die Ihnen bei Bewerbungen hilft. Alex ist eine KI, kein Mensch.",
+  "version": "Version {version}",
   "publisher": "Herausgegeben von Quanhex LLC, Roswell, Georgia, USA.",
   "publisherLink": "Website von Quanhex besuchen",
   "fontsTitle": "Schriften",

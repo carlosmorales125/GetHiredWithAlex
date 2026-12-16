@@ -264,5 +264,25 @@
     "ask": "等我手动继续",
     "tray": "关闭窗口后在托盘中继续工作",
     "trayHint": "Alex会持续处理队列，直到你从托盘图标中退出Alex。"
+  },
+  "updates": {
+    "title": "更新",
+    "description": "Alex 会在 GitHub 上的下载页面查找新版本。和访问任何网站一样，GitHub 会看到你的 IP 地址。不会发送任何关于你或你的申请的信息。",
+    "automatic": "在 Alex 启动时和每天一次查找更新",
+    "check": "检查更新",
+    "notInstalled": "版本 {current}。只有已安装的 Alex 才会查找更新。",
+    "idle": "版本 {current}。",
+    "checking": "正在查找新版本…",
+    "latest": "Alex 已是最新版本（版本 {current}）。上次检查：{checkedAt, date, medium} {checkedAt, time, short}。",
+    "failed": "Alex 无法检查更新（{checkedAt, time, short}）。请检查网络连接，然后重试。",
+    "found": "版本 {version} 已发布。Alex 正在下载。",
+    "download": "版本 {version} 已发布。请从 Alex 下载页面下载，并覆盖安装版本 {current}。你的数据会保留。",
+    "downloadPage": "打开 Alex 下载页面",
+    "downloading": "正在下载版本 {version}…",
+    "progress": "正在下载版本 {version}",
+    "ready": "版本 {version} 已就绪。重启 Alex 即可使用，或在你下次退出 Alex 时自动安装。进行中的工作会从中断处继续。",
+    "restart": "立即重启 Alex",
+    "bannerTitle": "新版本：{version}",
+    "later": "稍后"
   }
 }

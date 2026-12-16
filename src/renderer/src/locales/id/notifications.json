@@ -2,5 +2,6 @@
   "title": "Alex",
   "question": "{company, select, none {Alex punya pertanyaan tentang sebuah pekerjaan.} other {Alex punya pertanyaan tentang lamaran ke {company}.}}",
   "documents": "{company, select, none {Dokumen untuk sebuah pekerjaan siap ditinjau.} other {Dokumen untuk {company} siap ditinjau.}}",
-  "problem": "{company, select, none {Alex tidak dapat melanjutkan sebuah pekerjaan.} other {Alex tidak dapat melanjutkan lamaran ke {company}.}}"
+  "problem": "{company, select, none {Alex tidak dapat melanjutkan sebuah pekerjaan.} other {Alex tidak dapat melanjutkan lamaran ke {company}.}}",
+  "badge": "{count, plural, other {# lowongan membutuhkan Anda}}"
 }

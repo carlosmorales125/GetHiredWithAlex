@@ -264,5 +264,25 @@
     "ask": "Aguardar até eu a retomar",
     "tray": "Continuar a trabalhar na área de notificação quando fechar a janela",
     "trayHint": "Alex continua a trabalhar na fila até sair de Alex através do ícone na área de notificação."
+  },
+  "updates": {
+    "title": "Atualizações",
+    "description": "O Alex procura uma versão nova na respetiva página de transferências no GitHub. O GitHub vê o seu endereço IP, como qualquer site. Nada sobre si ou sobre as suas candidaturas é enviado.",
+    "automatic": "Procurar atualizações ao iniciar o Alex e uma vez por dia",
+    "check": "Procurar atualizações",
+    "notInstalled": "Versão {current}. Só uma cópia instalada do Alex procura atualizações.",
+    "idle": "Versão {current}.",
+    "checking": "A procurar uma versão nova…",
+    "latest": "O Alex está atualizado (versão {current}). Última verificação: {checkedAt, date, medium}, {checkedAt, time, short}.",
+    "failed": "O Alex não conseguiu procurar atualizações ({checkedAt, time, short}). Verifique a ligação à internet e tente novamente.",
+    "found": "Saiu a versão {version}. O Alex está a transferi-la.",
+    "download": "Saiu a versão {version}. Transfira-a da página de transferências do Alex e instale-a por cima da versão {current}. Os seus dados mantêm-se.",
+    "downloadPage": "Abrir a página de transferências do Alex",
+    "downloading": "A transferir a versão {version}…",
+    "progress": "A transferir a versão {version}",
+    "ready": "A versão {version} está pronta. Reinicie o Alex para a usar, ou será instalada da próxima vez que fechar o Alex. O trabalho em curso continua onde ficou.",
+    "restart": "Reiniciar o Alex agora",
+    "bannerTitle": "Versão nova: {version}",
+    "later": "Agora não"
   }
 }

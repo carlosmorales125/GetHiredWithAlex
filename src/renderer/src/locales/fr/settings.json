@@ -264,5 +264,25 @@
     "ask": "Attendre que je la reprenne",
     "tray": "Continuer à travailler dans la zone de notification quand je ferme la fenêtre",
     "trayHint": "Alex continue à traiter la file jusqu’à ce que vous quittiez l’app depuis l’icône de la zone de notification."
+  },
+  "updates": {
+    "title": "Mises à jour",
+    "description": "Alex cherche une nouvelle version sur sa page de téléchargement GitHub. GitHub voit votre adresse IP, comme tout site web. Rien sur vous ni sur vos candidatures n’est envoyé.",
+    "automatic": "Chercher les mises à jour au démarrage d’Alex et une fois par jour",
+    "check": "Chercher les mises à jour",
+    "notInstalled": "Version {current}. Seule une copie installée d’Alex cherche les mises à jour.",
+    "idle": "Version {current}.",
+    "checking": "Recherche d’une nouvelle version…",
+    "latest": "Alex est à jour (version {current}). Dernière vérification : {checkedAt, date, medium}, {checkedAt, time, short}.",
+    "failed": "Alex n’a pas pu chercher les mises à jour ({checkedAt, time, short}). Vérifiez votre connexion internet, puis réessayez.",
+    "found": "La version {version} est sortie. Alex la télécharge.",
+    "download": "La version {version} est sortie. Téléchargez-la sur la page de téléchargement d’Alex et installez-la par-dessus la version {current}. Vos données sont conservées.",
+    "downloadPage": "Ouvrir la page de téléchargement d’Alex",
+    "downloading": "Téléchargement de la version {version}…",
+    "progress": "Téléchargement de la version {version}",
+    "ready": "La version {version} est prête. Redémarrez Alex pour l’utiliser, sinon elle s’installera la prochaine fois que vous quitterez Alex. Le travail en cours reprend là où il s’était arrêté.",
+    "restart": "Redémarrer Alex maintenant",
+    "bannerTitle": "Nouvelle version : {version}",
+    "later": "Plus tard"
   }
 }

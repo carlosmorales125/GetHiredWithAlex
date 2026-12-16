@@ -264,5 +264,25 @@
     "ask": "Esperar a que la reanude",
     "tray": "Seguir trabajando en la bandeja del sistema al cerrar la ventana",
     "trayHint": "Alex sigue trabajando en la cola hasta que salgas de la app desde el icono de la bandeja del sistema."
+  },
+  "updates": {
+    "title": "Actualizaciones",
+    "description": "Alex busca una versión nueva en su página de descargas de GitHub. GitHub ve tu dirección IP, como cualquier sitio web. No se envía nada sobre ti ni sobre tus solicitudes.",
+    "automatic": "Buscar actualizaciones al iniciar Alex y una vez al día",
+    "check": "Buscar actualizaciones",
+    "notInstalled": "Versión {current}. Solo una copia instalada de Alex busca actualizaciones.",
+    "idle": "Versión {current}.",
+    "checking": "Buscando una versión nueva…",
+    "latest": "Alex está al día (versión {current}). Última comprobación: {checkedAt, date, medium}, {checkedAt, time, short}.",
+    "failed": "Alex no pudo buscar actualizaciones ({checkedAt, time, short}). Revisa tu conexión a internet y vuelve a intentarlo.",
+    "found": "Ya salió la versión {version}. Alex la está descargando.",
+    "download": "Ya salió la versión {version}. Descárgala de la página de descargas de Alex e instálala sobre la versión {current}. Tus datos se conservan.",
+    "downloadPage": "Abrir la página de descargas de Alex",
+    "downloading": "Descargando la versión {version}…",
+    "progress": "Descargando la versión {version}",
+    "ready": "La versión {version} está lista. Reinicia Alex para usarla, o se instalará la próxima vez que cierres Alex. El trabajo en curso continúa donde se quedó.",
+    "restart": "Reiniciar Alex ahora",
+    "bannerTitle": "Versión nueva: {version}",
+    "later": "Ahora no"
   }
 }

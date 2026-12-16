@@ -1,6 +1,7 @@
 {
   "title": "Tentang Alex",
   "description": "Alex adalah aplikasi desktop gratis yang membantu Anda melamar pekerjaan. Alex adalah AI, bukan manusia.",
+  "version": "Versi {version}",
   "publisher": "Diterbitkan oleh Quanhex LLC, Roswell, Georgia, AS.",
   "publisherLink": "Kunjungi situs web Quanhex",
   "fontsTitle": "Font",

@@ -1,6 +1,7 @@
 {
   "title": "关于Alex",
   "description": "Alex是一款帮你求职的免费桌面应用。Alex是AI，不是真人。",
+  "version": "版本 {version}",
   "publisher": "由Quanhex LLC发布，美国佐治亚州罗斯威尔。",
   "publisherLink": "访问Quanhex网站",
   "fontsTitle": "字体",

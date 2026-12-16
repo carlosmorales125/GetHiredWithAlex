@@ -2,5 +2,6 @@
   "title": "Alex",
   "question": "{company, select, none {ఒక ఉద్యోగం గురించి Alexకు ఒక ప్రశ్న ఉంది.} other {{company} దరఖాస్తు గురించి Alexకు ఒక ప్రశ్న ఉంది.}}",
   "documents": "{company, select, none {ఒక ఉద్యోగం కోసం డాక్యుమెంట్‌లు సమీక్షకు సిద్ధంగా ఉన్నాయి.} other {{company} కోసం డాక్యుమెంట్‌లు సమీక్షకు సిద్ధంగా ఉన్నాయి.}}",
-  "problem": "{company, select, none {Alex ఒక ఉద్యోగంతో ముందుకు వెళ్లలేకపోయింది.} other {Alex {company} దరఖాస్తుతో ముందుకు వెళ్లలేకపోయింది.}}"
+  "problem": "{company, select, none {Alex ఒక ఉద్యోగంతో ముందుకు వెళ్లలేకపోయింది.} other {Alex {company} దరఖాస్తుతో ముందుకు వెళ్లలేకపోయింది.}}",
+  "badge": "{count, plural, one {# ఉద్యోగానికి మీరు అవసరం} other {# ఉద్యోగాలకు మీరు అవసరం}}"
 }

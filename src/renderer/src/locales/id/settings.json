@@ -264,5 +264,25 @@
     "ask": "Tunggu sampai saya melanjutkannya",
     "tray": "Tetap bekerja di baki sistem saat saya menutup jendela",
     "trayHint": "Alex terus mengerjakan antrean sampai Anda keluar dari Alex melalui ikon di baki sistem."
+  },
+  "updates": {
+    "title": "Pembaruan",
+    "description": "Alex mencari versi baru di halaman unduhannya di GitHub. GitHub melihat alamat IP Anda, seperti situs web lain. Tidak ada data tentang Anda atau lamaran Anda yang dikirim.",
+    "automatic": "Cari pembaruan saat Alex dibuka dan sekali sehari",
+    "check": "Cari pembaruan",
+    "notInstalled": "Versi {current}. Hanya salinan Alex yang terpasang yang mencari pembaruan.",
+    "idle": "Versi {current}.",
+    "checking": "Mencari versi baru…",
+    "latest": "Alex sudah terbaru (versi {current}). Terakhir diperiksa {checkedAt, date, medium}, {checkedAt, time, short}.",
+    "failed": "Alex tidak bisa mencari pembaruan ({checkedAt, time, short}). Periksa koneksi internet Anda, lalu coba lagi.",
+    "found": "Versi {version} sudah keluar. Alex sedang mengunduhnya.",
+    "download": "Versi {version} sudah keluar. Unduh dari halaman unduhan Alex dan pasang di atas versi {current}. Data Anda tetap ada.",
+    "downloadPage": "Buka halaman unduhan Alex",
+    "downloading": "Mengunduh versi {version}…",
+    "progress": "Mengunduh versi {version}",
+    "ready": "Versi {version} sudah siap. Mulai ulang Alex untuk memakainya, atau versi ini dipasang saat berikutnya Anda menutup Alex. Pekerjaan yang sedang berjalan dilanjutkan dari titik terakhir.",
+    "restart": "Mulai ulang Alex sekarang",
+    "bannerTitle": "Versi baru: {version}",
+    "later": "Nanti saja"
   }
 }

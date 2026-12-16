@@ -2,5 +2,6 @@
   "title": "Alex",
   "question": "{company, select, none {لدى Alex سؤال بشأن وظيفة.} other {لدى Alex سؤال بشأن طلب التوظيف في {company}.}}",
   "documents": "{company, select, none {مستندات إحدى الوظائف جاهزة للمراجعة.} other {مستندات {company} جاهزة للمراجعة.}}",
-  "problem": "{company, select, none {تعذّر على Alex متابعة العمل على إحدى الوظائف.} other {تعذّر على Alex متابعة العمل على طلب التوظيف في {company}.}}"
+  "problem": "{company, select, none {تعذّر على Alex متابعة العمل على إحدى الوظائف.} other {تعذّر على Alex متابعة العمل على طلب التوظيف في {company}.}}",
+  "badge": "{count, plural, zero {لا وظائف تحتاج إليك} one {وظيفة واحدة تحتاج إليك} two {وظيفتان تحتاجان إليك} few {# وظائف تحتاج إليك} many {# وظيفة تحتاج إليك} other {# وظيفة تحتاج إليك}}"
 }

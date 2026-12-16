@@ -1,6 +1,7 @@
 {
   "title": "حول Alex",
   "description": "Alex تطبيق مجاني لسطح المكتب يساعدك على التقدّم إلى الوظائف. Alex ذكاء اصطناعي، وليس إنسانًا.",
+  "version": "الإصدار {version}",
   "publisher": "تنشره شركة Quanhex LLC، روزويل، جورجيا، الولايات المتحدة الأمريكية.",
   "publisherLink": "زيارة موقع Quanhex",
   "fontsTitle": "الخطوط",

@@ -15,6 +15,12 @@ export const layoutProblems = (page: Page) =>
       const element = walker.currentNode.parentElement!;
       const text = walker.currentNode.textContent!.trim();
       if (!text || element.closest('.sr-only') || !element.checkVisibility()) continue;
+      // A wide table scrolls inside its own area, which the keyboard can reach and scroll.
+      const scroller = element.closest<HTMLElement>('[data-scroll-x]');
+      if (scroller) {
+        if (scroller.tabIndex < 0) problems.push(`a scroll area the keyboard can't reach: ${text}`);
+        continue;
+      }
       const range = document.createRange();
       range.selectNodeContents(walker.currentNode);
       const rect = range.getBoundingClientRect();

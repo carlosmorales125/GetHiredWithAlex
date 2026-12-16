@@ -14,6 +14,7 @@ import { useAppearance } from '@/lib/appearance';
 import { jobName } from '@/lib/job-name';
 import { useNavigate } from '@/lib/navigation';
 import { useApplications, useJobs } from '@/lib/queries';
+import { ScrollX } from '@/components/scroll-x';
 
 /** The statuses the filter offers, with what each one covers. */
 const FILTERS = {
@@ -209,9 +210,11 @@ export function History({ takeFocus }: { takeFocus: boolean }) {
           <p className="mt-3" aria-live="polite">
             {t('count', { shown: shown.length, total: rows.length })}
           </p>
-          <div className="mt-3 overflow-x-auto">
+          <ScrollX labelledBy={`${tableId}-caption`} className="mt-3">
             <table id={tableId} className="w-full text-start">
-              <caption className="sr-only">{t('caption')}</caption>
+              <caption id={`${tableId}-caption`} className="sr-only">
+                {t('caption')}
+              </caption>
               <thead>
                 <tr className="border-b border-border">
                   {(['job', 'company', 'status', 'added', 'sent', 'cost'] as const).map((key) => (
@@ -252,7 +255,7 @@ export function History({ takeFocus }: { takeFocus: boolean }) {
                 ))}
               </tbody>
             </table>
-          </div>
+          </ScrollX>
           <SaveCsv rows={shown} />
         </>
       )}

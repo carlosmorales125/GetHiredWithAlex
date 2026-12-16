@@ -5,6 +5,7 @@ import { createFormatters } from '@shared/format';
 import type { RunView } from '@shared/harness';
 import { Button } from '@/components/ui/button';
 import { useAppearance } from '@/lib/appearance';
+import { ScrollX } from '@/components/scroll-x';
 
 type Reply = (given: ApplyAnswer, news?: string) => void;
 type Of<K extends ApplyQuestion['kind']> = Extract<ApplyQuestion, { kind: K }>;
@@ -267,7 +268,7 @@ export function ReviewBeforeSubmit({
       <p className="font-semibold">{t(`agent.review.${question.reason}`)}</p>
       <p className="mt-1">{t('agent.review.check')}</p>
       {question.fills.length > 0 && (
-        <div className="mt-3 overflow-x-auto">
+        <ScrollX labelledBy={caption} className="mt-3">
           <table className="w-full max-w-3xl text-start" aria-describedby={caption}>
             <caption id={caption} className="sr-only">
               {t('agent.review.caption')}
@@ -301,7 +302,7 @@ export function ReviewBeforeSubmit({
               ))}
             </tbody>
           </table>
-        </div>
+        </ScrollX>
       )}
       <div className="mt-4 flex flex-wrap gap-3">
         <Button onClick={() => reply({ action: 'submitted' }, t('apply.news.sent'))}>

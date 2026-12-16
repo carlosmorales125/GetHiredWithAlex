@@ -45,7 +45,7 @@
   },
   "offline": {
     "title": "Vous êtes hors ligne",
-    "text": "Alex ne peut pas joindre OpenRouter ni les sites d'emploi tant que vous n'êtes pas reconnecté. Les modèles sur votre ordinateur fonctionnent toujours, et Alex reprendra vos offres d'emploi dès votre retour en ligne.",
+    "text": "Alex ne peut pas joindre OpenRouter ni les sites d'emploi tant que vous n'êtes pas reconnecté. Les modèles sur votre ordinateur fonctionnent toujours, et Alex reprendra le travail sur vos offres d'emploi dès votre retour en ligne.",
     "back": "Vous êtes de nouveau en ligne."
   }
 }

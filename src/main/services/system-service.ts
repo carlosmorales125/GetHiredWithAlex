@@ -63,6 +63,25 @@ export class SystemService {
     return 'saved';
   }
 
+  /** Asks where to save a file, then makes it. Nothing is made when the user cancels. */
+  async saveMade(
+    make: () => Promise<Buffer>,
+    words: { title: string; fileType: string; name: string; extension: string },
+  ): Promise<'saved' | 'canceled'> {
+    const window = BrowserWindow.getFocusedWindow();
+    const options = {
+      title: words.title,
+      defaultPath: join(app.getPath('documents'), words.name),
+      filters: [{ name: words.fileType, extensions: [words.extension] }],
+    };
+    const { canceled, filePath } = window
+      ? await dialog.showSaveDialog(window, options)
+      : await dialog.showSaveDialog(options);
+    if (canceled || !filePath) return 'canceled';
+    await writeFile(filePath, await make());
+    return 'saved';
+  }
+
   /** Asks where to put a copy of a file, in the user's Documents to begin with. */
   async saveCopy(
     path: string,

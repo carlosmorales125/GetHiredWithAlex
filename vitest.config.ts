@@ -5,7 +5,7 @@ export default defineConfig({
   resolve: { alias: { '@shared': resolve('src/shared'), '@': resolve('src/renderer/src') } },
   test: {
     include: [
-      'tests/{unit,graph}/**/*.test.ts',
+      'tests/{unit,graph}/**/*.test.{ts,tsx}',
       // A real browser, through Playwright MCP. Skipped where there is none.
       'tests/browser/**/*.test.ts',
       // Real models. Slow, so only on request.

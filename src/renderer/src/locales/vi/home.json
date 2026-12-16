@@ -20,5 +20,12 @@
     "button": "Kiểm tra xử lý nền",
     "success": "Xử lý nền đã phản hồi sau {ms, plural, other {# mili giây}}.",
     "failure": "Xử lý nền không phản hồi. Hãy đợi vài giây rồi kiểm tra lại."
+  },
+  "startOver": {
+    "button": "Bắt đầu lại…",
+    "title": "Bắt đầu lại?",
+    "text": "Alex sẽ chuyển dữ liệu không đọc được sang một thư mục riêng và bắt đầu lại mà không có dữ liệu đã lưu, như ngày đầu tiên. Các tài liệu Alex đã lưu cho bạn vẫn ở nguyên chỗ cũ.",
+    "confirm": "Bắt đầu lại",
+    "cancel": "Để sau"
   }
 }

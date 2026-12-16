@@ -68,5 +68,10 @@
     "title": "保存申请列表",
     "fileType": "电子表格（CSV）",
     "name": "Alex申请.csv"
+  },
+  "saveData": {
+    "title": "导出Alex的全部数据",
+    "fileType": "ZIP文件",
+    "name": "Alex数据 {date}.zip"
   }
 }

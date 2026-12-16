@@ -68,5 +68,10 @@
     "title": "سيّف قايمة التقديمات",
     "fileType": "جدول (CSV)",
     "name": "تقديمات Alex.csv"
+  },
+  "saveData": {
+    "title": "صدّر كل بيانات Alex",
+    "fileType": "ملف ZIP",
+    "name": "بيانات Alex {date}.zip"
   }
 }

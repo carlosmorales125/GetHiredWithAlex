@@ -20,5 +20,12 @@
     "button": "Tester le travail en arrière-plan",
     "success": "Le travail en arrière-plan a répondu en {ms, plural, one {# milliseconde} other {# millisecondes}}.",
     "failure": "Le travail en arrière-plan n’a pas répondu. Attendez quelques secondes et testez à nouveau."
+  },
+  "startOver": {
+    "button": "Repartir de zéro…",
+    "title": "Repartir de zéro ?",
+    "text": "Alex déplace les données illisibles dans un dossier à part et redémarre sans rien d’enregistré, comme au premier jour. Les documents qu’Alex a enregistrés pour vous restent où ils sont.",
+    "confirm": "Repartir de zéro",
+    "cancel": "Pas maintenant"
   }
 }

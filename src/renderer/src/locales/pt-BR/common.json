@@ -36,5 +36,16 @@
     "opensMail": "(abre seu app de e-mail)",
     "subject": "Alex: um problema de tradução em {language}",
     "body": "Idioma: {language} ({code})\nVersão do Alex: {version}\nTela:\nO texto como está:\nO que deveria dizer:\n"
+  },
+  "screenFailed": {
+    "title": "Algo deu errado nesta tela",
+    "text": "Seu trabalho está salvo. Tente de novo ou vá para o Início.",
+    "retry": "Tentar de novo",
+    "home": "Ir para o Início"
+  },
+  "offline": {
+    "title": "Você está off-line",
+    "text": "O Alex não consegue acessar o OpenRouter nem os sites de vagas até você voltar a ficar on-line. Os modelos no seu computador continuam funcionando, e o Alex continua com suas vagas assim que você voltar.",
+    "back": "Você está on-line de novo."
   }
 }

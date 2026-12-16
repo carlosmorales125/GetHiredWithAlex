@@ -284,5 +284,20 @@
     "restart": "Alex jetzt neu starten",
     "bannerTitle": "Neue Version: {version}",
     "later": "Später"
+  },
+  "data": {
+    "title": "Alle Daten",
+    "description": "Alles, was Alex speichert, bleibt auf diesem Computer. Sie können eine Kopie mitnehmen oder alles löschen.",
+    "exportHint": "Beim Exportieren entsteht eine ZIP-Datei mit Ihren Angaben, Lebensläufen, Jobs, Bewerbungen, gespeicherten Antworten, Einstellungen und den Dokumenten, die Alex erstellt hat. Die Datei ist nicht verschlüsselt, bewahren Sie sie also sicher auf. Ihr OpenRouter-Schlüssel ist nicht darin enthalten.",
+    "export": "Alle Daten exportieren",
+    "saved": "Gespeichert.",
+    "failed": "Alex konnte die Datei nicht speichern. Versuchen Sie es erneut oder wählen Sie einen anderen Ordner.",
+    "unavailable": "Alex kann die gespeicherten Daten gerade nicht lesen, daher gibt es nichts zu exportieren.",
+    "delete": "Alle Daten löschen …",
+    "deleteTitle": "Alle Daten löschen?",
+    "deleteText": "Alex löscht alles, was auf diesem Computer gespeichert ist: Ihre Angaben, Lebensläufe, Jobs, Bewerbungen, gespeicherten Antworten, Einstellungen, Ihren OpenRouter-Schlüssel und die Anmeldungen im Browser. Danach startet Alex neu, wie am ersten Tag. Das lässt sich nicht rückgängig machen.",
+    "deleteDocuments": "Auch die Dokumente in {folder} löschen",
+    "deleteConfirm": "Alles löschen",
+    "keep": "Daten behalten"
   }
 }

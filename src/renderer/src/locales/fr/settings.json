@@ -284,5 +284,20 @@
     "restart": "Redémarrer Alex maintenant",
     "bannerTitle": "Nouvelle version : {version}",
     "later": "Plus tard"
+  },
+  "data": {
+    "title": "Toutes vos données",
+    "description": "Tout ce qu’Alex conserve reste sur cet ordinateur. Vous pouvez en emporter une copie ou tout supprimer.",
+    "exportHint": "L’exportation crée un fichier ZIP avec vos informations, CV, offres d’emploi, candidatures, réponses enregistrées, réglages et les documents créés par Alex. Le fichier n’est pas chiffré : gardez-le en lieu sûr. Votre clé OpenRouter n’y figure pas.",
+    "export": "Exporter toutes les données",
+    "saved": "Enregistré.",
+    "failed": "Alex n’a pas pu enregistrer le fichier. Réessayez ou choisissez un autre dossier.",
+    "unavailable": "Alex ne peut pas lire ses données pour le moment : il n’y a donc rien à exporter.",
+    "delete": "Supprimer toutes les données…",
+    "deleteTitle": "Supprimer toutes les données ?",
+    "deleteText": "Alex supprime tout ce qui est conservé sur cet ordinateur : vos informations, CV, offres d’emploi, candidatures, réponses enregistrées, réglages, votre clé OpenRouter et les connexions du navigateur. Ensuite, Alex redémarre comme au premier jour. Cette action est irréversible.",
+    "deleteDocuments": "Supprimer aussi les documents dans {folder}",
+    "deleteConfirm": "Tout supprimer",
+    "keep": "Garder mes données"
   }
 }

@@ -68,5 +68,10 @@
     "title": "Salvar a lista de candidaturas",
     "fileType": "Planilha (CSV)",
     "name": "Candidaturas do Alex.csv"
+  },
+  "saveData": {
+    "title": "Exportar todos os dados do Alex",
+    "fileType": "Arquivo ZIP",
+    "name": "Dados do Alex {date}.zip"
   }
 }

@@ -284,5 +284,20 @@
     "restart": "Reiniciar o Alex agora",
     "bannerTitle": "Versão nova: {version}",
     "later": "Agora não"
+  },
+  "data": {
+    "title": "Todos os seus dados",
+    "description": "Tudo o que o Alex guarda fica neste computador. Pode levar uma cópia consigo ou apagar tudo.",
+    "exportHint": "A exportação cria um ficheiro ZIP com os seus dados, currículos, ofertas de emprego, candidaturas, respostas guardadas, definições e os documentos que o Alex criou. O ficheiro não está encriptado, por isso guarde-o num local seguro. A sua chave do OpenRouter não está incluída.",
+    "export": "Exportar todos os dados",
+    "saved": "Guardado.",
+    "failed": "O Alex não conseguiu guardar o ficheiro. Tente novamente ou escolha outra pasta.",
+    "unavailable": "O Alex não consegue ler os dados neste momento, por isso não há nada para exportar.",
+    "delete": "Apagar todos os dados…",
+    "deleteTitle": "Apagar todos os dados?",
+    "deleteText": "O Alex apaga tudo o que guarda neste computador: os seus dados, currículos, ofertas de emprego, candidaturas, respostas guardadas, definições, a sua chave do OpenRouter e as sessões iniciadas no navegador. Depois, o Alex recomeça, como no primeiro dia. Esta ação não pode ser anulada.",
+    "deleteDocuments": "Apagar também os documentos em {folder}",
+    "deleteConfirm": "Apagar tudo",
+    "keep": "Manter os meus dados"
   }
 }

@@ -20,5 +20,12 @@
     "button": "Test background work",
     "success": "Background work answered in {ms, plural, one {# millisecond} other {# milliseconds}}.",
     "failure": "Background work didn't answer. Wait a few seconds and test again."
+  },
+  "startOver": {
+    "button": "Start over…",
+    "title": "Start over?",
+    "text": "Alex moves the data it can't read into a separate folder and starts again with nothing saved, as on the first day. The documents Alex saved for you stay where they are.",
+    "confirm": "Start over",
+    "cancel": "Not now"
   }
 }

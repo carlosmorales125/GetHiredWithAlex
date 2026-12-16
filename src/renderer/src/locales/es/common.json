@@ -36,5 +36,16 @@
     "opensMail": "(se abre tu app de correo)",
     "subject": "Alex: un problema de traducción en {language}",
     "body": "Idioma: {language} ({code})\nVersión de Alex: {version}\nPantalla:\nEl texto tal como aparece:\nLo que debería decir:\n"
+  },
+  "screenFailed": {
+    "title": "Algo salió mal en esta pantalla",
+    "text": "Tu trabajo está guardado. Vuelve a intentarlo o ve a Inicio.",
+    "retry": "Reintentar",
+    "home": "Ir a Inicio"
+  },
+  "offline": {
+    "title": "Estás sin conexión",
+    "text": "Alex no puede conectarse a OpenRouter ni a los sitios de empleo hasta que vuelvas a tener conexión. Los modelos de tu computadora siguen funcionando, y Alex continuará con tus empleos cuando vuelvas a estar en línea.",
+    "back": "Vuelves a tener conexión."
   }
 }

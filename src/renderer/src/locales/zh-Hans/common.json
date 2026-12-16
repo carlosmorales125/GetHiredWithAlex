@@ -36,5 +36,16 @@
     "opensMail": "（打开你的电子邮件应用）",
     "subject": "Alex：{language}中的翻译问题",
     "body": "语言：{language}（{code}）\nAlex版本：{version}\n界面：\n现在的文字：\n应该是：\n"
+  },
+  "screenFailed": {
+    "title": "此屏幕出现问题",
+    "text": "你的工作已保存。请重试，或前往首页。",
+    "retry": "重试",
+    "home": "前往首页"
+  },
+  "offline": {
+    "title": "你已离线",
+    "text": "在你恢复联网之前，Alex无法连接OpenRouter或招聘网站。你电脑上的模型仍可使用，恢复联网后Alex会继续处理你的职位。",
+    "back": "你已恢复联网。"
   }
 }

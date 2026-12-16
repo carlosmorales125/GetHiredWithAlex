@@ -68,5 +68,10 @@
     "title": "దరఖాస్తుల జాబితాను సేవ్ చేయి",
     "fileType": "స్ప్రెడ్‌షీట్ (CSV)",
     "name": "Alex దరఖాస్తులు.csv"
+  },
+  "saveData": {
+    "title": "Alex మొత్తం డేటాను ఎగుమతి చేయండి",
+    "fileType": "ZIP ఫైల్",
+    "name": "Alex డేటా {date}.zip"
   }
 }

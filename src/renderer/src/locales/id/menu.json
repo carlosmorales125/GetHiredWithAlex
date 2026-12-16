@@ -68,5 +68,10 @@
     "title": "Simpan daftar lamaran",
     "fileType": "Spreadsheet (CSV)",
     "name": "Lamaran Alex.csv"
+  },
+  "saveData": {
+    "title": "Ekspor semua data Alex",
+    "fileType": "File ZIP",
+    "name": "Data Alex {date}.zip"
   }
 }

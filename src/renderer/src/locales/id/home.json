@@ -20,5 +20,12 @@
     "button": "Uji proses latar belakang",
     "success": "Proses latar belakang menjawab dalam {ms, plural, other {# milidetik}}.",
     "failure": "Proses latar belakang tidak menjawab. Tunggu beberapa detik lalu uji lagi."
+  },
+  "startOver": {
+    "button": "Mulai dari awal…",
+    "title": "Mulai dari awal?",
+    "text": "Alex memindahkan data yang tidak bisa dibacanya ke folder terpisah dan mulai lagi tanpa data tersimpan, seperti di hari pertama. Dokumen yang disimpan Alex untuk Anda tetap di tempatnya.",
+    "confirm": "Mulai dari awal",
+    "cancel": "Jangan sekarang"
   }
 }

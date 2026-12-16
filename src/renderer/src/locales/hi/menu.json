@@ -68,5 +68,10 @@
     "title": "आवेदनों की सूची सहेजें",
     "fileType": "स्प्रेडशीट (CSV)",
     "name": "Alex applications.csv"
+  },
+  "saveData": {
+    "title": "Alex का सारा डेटा एक्सपोर्ट करें",
+    "fileType": "ZIP फ़ाइल",
+    "name": "Alex डेटा {date}.zip"
   }
 }

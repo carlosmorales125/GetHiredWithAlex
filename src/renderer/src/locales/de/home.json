@@ -20,5 +20,12 @@
     "button": "Hintergrundarbeit testen",
     "success": "Die Hintergrundarbeit hat in {ms, plural, one {# Millisekunde} other {# Millisekunden}} geantwortet.",
     "failure": "Die Hintergrundarbeit hat nicht geantwortet. Warten Sie ein paar Sekunden und testen Sie erneut."
+  },
+  "startOver": {
+    "button": "Neu beginnen …",
+    "title": "Neu beginnen?",
+    "text": "Alex verschiebt die nicht lesbaren Daten in einen eigenen Ordner und beginnt ohne gespeicherte Daten neu, wie am ersten Tag. Die Dokumente, die Alex für Sie gespeichert hat, bleiben, wo sie sind.",
+    "confirm": "Neu beginnen",
+    "cancel": "Nicht jetzt"
   }
 }

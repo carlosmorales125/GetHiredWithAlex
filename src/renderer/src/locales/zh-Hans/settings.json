@@ -284,5 +284,20 @@
     "restart": "立即重启 Alex",
     "bannerTitle": "新版本：{version}",
     "later": "稍后"
+  },
+  "data": {
+    "title": "全部数据",
+    "description": "Alex保存的所有内容都留在这台电脑上。你可以带走一份副本，也可以全部删除。",
+    "exportHint": "导出会生成一个ZIP文件，包含你的信息、简历、职位、申请、已保存的回答、设置以及Alex制作的文档。该文件未加密，请妥善保管。其中不包含你的OpenRouter密钥。",
+    "export": "导出全部数据",
+    "saved": "已保存。",
+    "failed": "Alex无法保存该文件。请重试，或选择其他文件夹。",
+    "unavailable": "Alex目前无法读取其数据，因此没有可导出的内容。",
+    "delete": "删除全部数据…",
+    "deleteTitle": "要删除全部数据吗？",
+    "deleteText": "Alex会删除它在这台电脑上保存的所有内容：你的信息、简历、职位、申请、已保存的回答、设置、你的OpenRouter密钥以及浏览器中的登录状态。之后Alex会重新开始，就像第一天一样。此操作无法撤销。",
+    "deleteDocuments": "同时删除{folder}中的文档",
+    "deleteConfirm": "全部删除",
+    "keep": "保留我的数据"
   }
 }

@@ -394,4 +394,24 @@ describe('limits', () => {
     await stack.waitForCommands(2);
     expect(stack.queue.view().limit).toBeNull();
   });
+
+  it('goes on by itself when the computer is back online', async () => {
+    const [first] = add(LINKS.slice(0, 1));
+    await stack.waitForCommands(1);
+    stack.fail(stack.readRun(first!), 'offline');
+    expect(stack.queue.view().limit).toEqual({ reason: 'offline', until: null });
+    stack.queue.online();
+    await stack.waitForCommands(2);
+    expect(stack.queue.view().limit).toBeNull();
+  });
+
+  it('keeps waiting for a problem that being online does not fix', async () => {
+    const [first] = add(LINKS.slice(0, 1));
+    await stack.waitForCommands(1);
+    stack.fail(stack.readRun(first!), 'local_offline');
+    stack.queue.online();
+    await settle();
+    expect(stack.commands()).toHaveLength(1);
+    expect(stack.queue.view().limit).toEqual({ reason: 'local_offline', until: null });
+  });
 });

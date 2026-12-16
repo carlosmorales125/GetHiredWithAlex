@@ -68,5 +68,10 @@
     "title": "Lưu danh sách hồ sơ ứng tuyển",
     "fileType": "Bảng tính (CSV)",
     "name": "Alex applications.csv"
+  },
+  "saveData": {
+    "title": "Xuất tất cả dữ liệu của Alex",
+    "fileType": "Tệp ZIP",
+    "name": "Dữ liệu Alex {date}.zip"
   }
 }

@@ -68,5 +68,10 @@
     "title": "応募の一覧を保存",
     "fileType": "表計算ファイル(CSV)",
     "name": "Alex 応募一覧.csv"
+  },
+  "saveData": {
+    "title": "Alex のすべてのデータをエクスポート",
+    "fileType": "ZIP ファイル",
+    "name": "Alex のデータ {date}.zip"
   }
 }

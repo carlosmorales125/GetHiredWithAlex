@@ -36,5 +36,16 @@
     "opensMail": "(öffnet Ihr E-Mail-Programm)",
     "subject": "Alex: ein Übersetzungsfehler in {language}",
     "body": "Sprache: {language} ({code})\nAlex-Version: {version}\nBildschirm:\nDer Text, wie er jetzt ist:\nWas dort stehen sollte:\n"
+  },
+  "screenFailed": {
+    "title": "Auf diesem Bildschirm ist etwas schiefgelaufen",
+    "text": "Ihre Arbeit ist gespeichert. Versuchen Sie es erneut oder gehen Sie zum Start.",
+    "retry": "Erneut versuchen",
+    "home": "Zum Start"
+  },
+  "offline": {
+    "title": "Sie sind offline",
+    "text": "Alex kann OpenRouter und Jobseiten erst erreichen, wenn Sie wieder online sind. Modelle auf Ihrem Computer funktionieren weiter, und Alex macht mit Ihren Jobs weiter, sobald Sie wieder online sind.",
+    "back": "Sie sind wieder online."
   }
 }

@@ -68,5 +68,10 @@
     "title": "Guardar la lista de solicitudes",
     "fileType": "Hoja de cálculo (CSV)",
     "name": "Solicitudes de Alex.csv"
+  },
+  "saveData": {
+    "title": "Exportar todos los datos de Alex",
+    "fileType": "Archivo ZIP",
+    "name": "Datos de Alex {date}.zip"
   }
 }

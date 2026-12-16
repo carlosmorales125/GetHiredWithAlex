@@ -68,5 +68,10 @@
     "title": "Liste der Bewerbungen speichern",
     "fileType": "Tabelle (CSV)",
     "name": "Alex Bewerbungen.csv"
+  },
+  "saveData": {
+    "title": "Alle Daten von Alex exportieren",
+    "fileType": "ZIP-Datei",
+    "name": "Alex-Daten {date}.zip"
   }
 }

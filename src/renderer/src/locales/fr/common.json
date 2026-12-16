@@ -36,5 +36,16 @@
     "opensMail": "(ouvre votre app de messagerie)",
     "subject": "Alex : un problème de traduction en {language}",
     "body": "Langue : {language} ({code})\nVersion d’Alex : {version}\nÉcran :\nLe texte actuel :\nCe qu’il devrait dire :\n"
+  },
+  "screenFailed": {
+    "title": "Un problème est survenu sur cet écran",
+    "text": "Votre travail est enregistré. Réessayez, ou revenez à l'Accueil.",
+    "retry": "Réessayer",
+    "home": "Aller à l'Accueil"
+  },
+  "offline": {
+    "title": "Vous êtes hors ligne",
+    "text": "Alex ne peut pas joindre OpenRouter ni les sites d'emploi tant que vous n'êtes pas reconnecté. Les modèles sur votre ordinateur fonctionnent toujours, et Alex reprendra le travail sur vos offres d'emploi dès votre retour en ligne.",
+    "back": "Vous êtes de nouveau en ligne."
   }
 }

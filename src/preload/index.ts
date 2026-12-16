@@ -130,6 +130,7 @@ const api = {
     get: () => invoke('queue:get'),
     pause: () => invoke('queue:pause'),
     resume: () => invoke('queue:resume'),
+    online: () => invoke('queue:online'),
     move: (input: IpcInput<'queue:move'>) => invoke('queue:move', input),
     remove: (id: string) => invoke('queue:remove', id),
     onChanged: subscribe('queue:changed'),
@@ -161,6 +162,12 @@ const api = {
     years: () => invoke('personal:years'),
     draft: (input: IpcInput<'personal:draft'>) => invoke('personal:draft', input),
     onChanged: subscribe('personal:changed'),
+  },
+  data: {
+    info: () => invoke('data:info'),
+    export: () => invoke('data:export'),
+    deleteAll: (input: IpcInput<'data:delete'>) => invoke('data:delete', input),
+    startOver: () => invoke('data:startOver'),
   },
   answers: {
     list: () => invoke('answers:list'),

@@ -206,6 +206,21 @@ describe('names in German, where every noun has a capital', () => {
     expect(kinds(text, de)).toContain(`name: ${name}`);
   });
 
+  // From the eval suite: German documents written from an English resume and posting.
+  it.each([
+    'Ich bringe fünf Jahre Erfahrung in der Notaufnahme mit.',
+    'Mein Fokus liegt auf der Triage, mit Fokus auf Sicherheit.',
+    'Ich übernehme gern den Bau von Backend-Diensten für die Station.',
+    'Sehr geehrte Damen und Herren der Personalabteilung,',
+    'Als Software-Entwickler arbeite ich mit Epic-Schnittstellen.',
+  ])('takes ordinary German nouns for nouns, even when the sources are English: %s', (text) => {
+    expect(kinds(text, de).filter((kind) => kind.startsWith('name'))).toEqual([]);
+  });
+
+  it('still finds a made-up tool in a German compound', () => {
+    expect(kinds('Ich kenne mich mit AWS-Diensten aus.', de)).toContain('name: AWS-Diensten');
+  });
+
   it('accepts ordinary nouns and names from the sources', () => {
     expect(
       kinds(

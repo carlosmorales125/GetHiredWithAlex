@@ -9,3 +9,4 @@ CLAUDE.md
 scripts/i18n/context/
 site/dist/
 site/.astro/
+src/shared/countries/address-data.json

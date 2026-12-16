@@ -54,7 +54,7 @@ export function registerHandlers(
     saveCsvWords: () => { title: string; fileType: string; name: string };
     /** Export, "Delete all data" and "Start over" (`services/data-export.ts`, `data-reset.ts`). */
     data: {
-      info: () => { documentsFolder: string };
+      info: () => { documentsFolder: string; deleteIncomplete: boolean };
       export: () => Promise<'saved' | 'canceled' | 'unavailable'>;
       deleteAll: (input: { documents: boolean }) => void;
       startOver: () => void;

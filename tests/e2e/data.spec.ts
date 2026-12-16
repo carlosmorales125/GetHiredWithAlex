@@ -1,4 +1,11 @@
-import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import {
+  chmodSync,
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  writeFileSync,
+} from 'node:fs';
 import { join } from 'node:path';
 import type { Page } from '@playwright/test';
 import JSZip from 'jszip';
@@ -95,4 +102,36 @@ test('starts over when Alex can no longer read its key, keeping the old data asi
   expect(readdirSync(join(userData, aside!))).toEqual(
     expect.arrayContaining(['alex.db', 'checkpoints.db', 'secrets.bin']),
   );
+});
+
+test('says so when it could not delete everything, and tries again', async ({
+  launch,
+  userData,
+}) => {
+  test.skip(process.platform === 'win32', 'Folder permissions work differently on Windows');
+  const first = await launch();
+  // Files that can't be removed, as when another program holds them.
+  const held = join(userData, 'held');
+  mkdirSync(held);
+  writeFileSync(join(held, 'inside'), 'x');
+  chmodSync(held, 0o500);
+  try {
+    await first.page.getByRole('button', { name: 'Settings' }).click();
+    await first.page.getByRole('button', { name: 'Delete all data…' }).click();
+    const quit = new Promise((done) => first.app.process().once('exit', done));
+    await first.page
+      .getByRole('dialog', { name: 'Delete all data?' })
+      .getByRole('button', { name: 'Delete everything' })
+      .click();
+    await quit;
+
+    const { page } = await launch();
+    await page.getByRole('button', { name: 'Settings' }).click();
+    await expect(page.getByRole('region', { name: 'Your data' })).toContainText(
+      "Alex couldn't delete everything",
+    );
+  } finally {
+    // The test's folder must be removable afterwards.
+    chmodSync(held, 0o755);
+  }
 });

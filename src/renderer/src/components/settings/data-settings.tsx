@@ -2,7 +2,7 @@ import { useMutation, useQuery } from '@tanstack/react-query';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ConfirmButton } from '@/components/confirm-dialog';
-import { Section } from '@/components/settings/fields';
+import { ProblemText, Section } from '@/components/settings/fields';
 import { Button } from '@/components/ui/button';
 import { isolate } from '@/lib/words';
 
@@ -15,6 +15,7 @@ export function DataSettings() {
   const result = exported.data;
   return (
     <Section id="data" title={t('data.title')}>
+      {info.data?.deleteIncomplete && <ProblemText>{t('data.deleteIncomplete')}</ProblemText>}
       <p className="mt-3">{t('data.description')}</p>
       <p className="mt-3">{t('data.exportHint')}</p>
       <Button

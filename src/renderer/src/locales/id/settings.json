@@ -287,6 +287,7 @@
   },
   "data": {
     "title": "Semua data",
+    "deleteIncomplete": "Alex tidak bisa menghapus semuanya: mungkin ada program lain yang sedang memakai beberapa filenya. Alex akan mencoba lagi saat dibuka berikutnya.",
     "description": "Semua yang disimpan Alex tetap ada di komputer ini. Anda bisa membawa salinannya, atau menghapus semuanya.",
     "exportHint": "Ekspor membuat file ZIP berisi data Anda, CV, lowongan, lamaran, jawaban tersimpan, pengaturan, dan dokumen yang dibuat Alex. File ini tidak dienkripsi, jadi simpan di tempat yang aman. Kunci OpenRouter Anda tidak termasuk di dalamnya.",
     "export": "Ekspor semua data",

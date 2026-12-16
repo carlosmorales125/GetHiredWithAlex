@@ -107,6 +107,7 @@
       "entry": "Một phần không có trong CV của bạn ({text})",
       "heading": "Alex không xác nhận được những điều này",
       "copied": "Câu chữ lấy từ một thư cũ của bạn: “{text}”. Hãy diễn đạt bằng từ ngữ mới.",
+      "company": "Một điều về công ty mà tin tuyển dụng không nói: “{text}”. Chỉ giữ lại nếu bạn biết điều đó là đúng.",
       "language": "Không được viết bằng {text}: hãy sửa, hoặc nhờ Alex viết lại."
     },
     "changes": "Những gì Alex đã thay đổi",

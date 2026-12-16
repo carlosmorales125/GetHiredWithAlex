@@ -287,6 +287,7 @@
   },
   "data": {
     "title": "Your data",
+    "deleteIncomplete": "Alex couldn't delete everything: another program may be using some of its files. Alex tries again the next time it starts.",
     "description": "Everything Alex keeps stays on this computer. You can take a copy with you, or delete it all.",
     "exportHint": "Export makes a zip file with your details, resumes, jobs, applications, saved answers, settings and the documents Alex made. The file isn't encrypted, so keep it somewhere safe. Your OpenRouter key isn't in it.",
     "export": "Export all data",

@@ -287,6 +287,7 @@
   },
   "data": {
     "title": "Alle Daten",
+    "deleteIncomplete": "Alex konnte nicht alles löschen: Ein anderes Programm verwendet vielleicht einige der Dateien. Alex versucht es beim nächsten Start erneut.",
     "description": "Alles, was Alex speichert, bleibt auf diesem Computer. Sie können eine Kopie mitnehmen oder alles löschen.",
     "exportHint": "Beim Exportieren entsteht eine ZIP-Datei mit Ihren Angaben, Lebensläufen, Jobs, Bewerbungen, gespeicherten Antworten, Einstellungen und den Dokumenten, die Alex erstellt hat. Die Datei ist nicht verschlüsselt, bewahren Sie sie also sicher auf. Ihr OpenRouter-Schlüssel ist nicht darin enthalten.",
     "export": "Alle Daten exportieren",

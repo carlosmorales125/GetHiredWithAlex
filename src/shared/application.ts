@@ -46,8 +46,19 @@ export const claimSchema = z.object({
   /**
    * `entry` is a part of the resume that doesn't exist. `title` is a person's name in a letter.
    * `language`: written in another language than the one asked for (`text` is its code).
+   * `company`: a sentence about the company that its posting doesn't back up.
    */
-  kind: z.enum(['number', 'name', 'skill', 'placeholder', 'entry', 'title', 'copied', 'language']),
+  kind: z.enum([
+    'number',
+    'name',
+    'skill',
+    'placeholder',
+    'entry',
+    'title',
+    'copied',
+    'language',
+    'company',
+  ]),
   text: z.string(),
 });
 export type ClaimProblem = z.infer<typeof claimSchema>;

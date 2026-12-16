@@ -287,6 +287,7 @@
   },
   "data": {
     "title": "Todos os seus dados",
+    "deleteIncomplete": "O Alex não conseguiu apagar tudo: outro programa pode estar usando alguns arquivos. O Alex tenta de novo na próxima vez que for aberto.",
     "description": "Tudo o que o Alex guarda fica neste computador. Você pode levar uma cópia ou apagar tudo.",
     "exportHint": "A exportação cria um arquivo ZIP com seus dados, currículos, vagas, candidaturas, respostas salvas, configurações e os documentos que o Alex fez. O arquivo não é criptografado, então guarde-o em um lugar seguro. Sua chave do OpenRouter não vai nele.",
     "export": "Exportar todos os dados",

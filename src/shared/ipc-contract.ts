@@ -97,7 +97,14 @@ const modelNameSchema = z.string().min(1).max(300);
 export const ipcContract = {
   'app:info': { input: z.void(), output: appInfoSchema },
   /** Where Alex keeps the user's documents, for "Delete all data" to name. */
-  'data:info': { input: z.void(), output: z.object({ documentsFolder: z.string() }) },
+  'data:info': {
+    input: z.void(),
+    output: z.object({
+      documentsFolder: z.string(),
+      /** "Delete all data" couldn't delete everything; it tries again on the next start. */
+      deleteIncomplete: z.boolean(),
+    }),
+  },
   /** Asks where to save, then writes a zip of all data. `unavailable` when the data is closed. */
   'data:export': {
     input: z.void(),

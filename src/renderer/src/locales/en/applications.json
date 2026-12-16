@@ -107,6 +107,7 @@
       "entry": "A part of your resume that doesn't exist ({text})",
       "heading": "Alex couldn't confirm these",
       "copied": "Words taken from one of your old letters: “{text}”. Say it in new words.",
+      "company": "Something about the company that its posting doesn't say: “{text}”. Keep it only if you know it's true.",
       "language": "Not written in {text}: edit it, or ask Alex to write it again."
     },
     "changes": "What Alex changed",

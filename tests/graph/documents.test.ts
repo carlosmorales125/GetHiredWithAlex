@@ -151,7 +151,7 @@ describe('writing the documents', () => {
   it('writes the resume and the letter, then always stops for the user', async () => {
     const { start, prompts, tasks } = setup([fits, tailoring(), letter()]);
     await start();
-    expect(prompts()).toEqual(['assess-fit.v1', 'tailor-resume.v2', 'write-letter.v3']);
+    expect(prompts()).toEqual(['assess-fit.v1', 'tailor-resume.v2', 'write-letter.v4']);
     expect(tasks).toEqual(['resume', 'resume', 'cover_letter']);
     const question = review();
     expect(question).toMatchObject({
@@ -271,6 +271,14 @@ describe('writing the documents', () => {
     expect(review().letterProblems).toEqual([]);
   });
 
+  it('sends a letter back that says what the company aims for when the posting does not', async () => {
+    const claim = 'I admire Peachtree Valley Hospital’s commitment to innovative patient care.';
+    const { start, requests } = setup([fits, tailoring(), letter(claim), letter()]);
+    await start();
+    expect(requests[3]!.input).toMatchObject({ notBackedUp: [claim] });
+    expect(review().letterProblems).toEqual([]);
+  });
+
   it('never shows the model contact details', async () => {
     const withReference: ResumeForRun = {
       ...nurseResume,
@@ -312,7 +320,7 @@ describe('the review', () => {
     ]);
     await start();
     await answer({ action: 'rewrite', part: 'letter', wish: 'Make it shorter' });
-    expect(prompts().at(-1)).toBe('write-letter.v3');
+    expect(prompts().at(-1)).toBe('write-letter.v4');
     expect(requests).toHaveLength(4);
     expect(requests[3]!.input).toMatchObject({ wish: 'Make it shorter', previous: letter() });
     expect(review()).toMatchObject({ round: 1, letter: letter('Shorter.') });
@@ -375,7 +383,7 @@ describe('starting over', () => {
     ]);
     await start([nurseResume, otherNurse]);
     await answer({ action: 'switch', resumeId: otherNurse.id, language: 'es' });
-    expect(prompts().slice(-2)).toEqual(['tailor-resume.v2', 'write-letter.v3']);
+    expect(prompts().slice(-2)).toEqual(['tailor-resume.v2', 'write-letter.v4']);
     // Named, not only coded: a small model can't tell what "ja" or "mr" means.
     expect(requests.at(-2)!.input).toMatchObject({ language: 'Spanish (es)' });
     expect(requests.at(-1)!.input).toMatchObject({ language: 'Spanish (es)' });
@@ -421,7 +429,7 @@ describe('after a crash', () => {
     expect(last()).toMatchObject({ type: 'harness:error' });
     const second = setup([letter()]);
     await second.runner.resume({ runId, graph: 'application' });
-    expect(second.prompts()).toEqual(['write-letter.v3']);
+    expect(second.prompts()).toEqual(['write-letter.v4']);
     expect(review().letter).toEqual(letter());
   });
 });

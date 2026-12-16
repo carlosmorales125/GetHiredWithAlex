@@ -134,7 +134,7 @@ describe('the style of the letter', () => {
   it('is the default style, without asking', async () => {
     const { start, prompts, requests } = setup([fits, tailoring(), letter()]);
     await start();
-    expect(prompts()).toEqual(['assess-fit.v1', 'tailor-resume.v2', 'write-letter.v3']);
+    expect(prompts()).toEqual(['assess-fit.v1', 'tailor-resume.v2', 'write-letter.v4']);
     expect(styleSent(requests)).toEqual(formalSent);
     expect(review()).toMatchObject({ letterStyleId: FORMAL, styleReason: null });
   });
@@ -219,7 +219,7 @@ describe('the style of the letter', () => {
     await start();
     const edited = { ...review().resume, summary: 'My own words.' };
     await answer({ action: 'switch', styleId: LIVELY, resume: edited });
-    expect(prompts().slice(3)).toEqual(['write-letter.v3']);
+    expect(prompts().slice(3)).toEqual(['write-letter.v4']);
     expect(styleSent(requests.slice(3))).toEqual(lively);
     expect(review()).toMatchObject({ letterStyleId: LIVELY, resume: edited });
   });
@@ -246,6 +246,6 @@ describe('after a crash', () => {
     await second.runner.resume({ runId, graph: 'application' });
     expect(asked()).toMatchObject({ kind: 'choose_letter_style' });
     await second.answer({ action: 'style', styleId: FORMAL });
-    expect(second.prompts()).toEqual(['write-letter.v3']);
+    expect(second.prompts()).toEqual(['write-letter.v4']);
   });
 });

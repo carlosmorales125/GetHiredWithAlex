@@ -535,7 +535,10 @@ async function start(environment: Environment): Promise<void> {
       if (mainWindow) focusWindow(mainWindow);
     },
     data: {
-      info: () => ({ documentsFolder: environment.documentsFolder }),
+      info: () => ({
+        documentsFolder: environment.documentsFolder,
+        deleteIncomplete: resetResult === 'incomplete',
+      }),
       export: async () => {
         if (!database) return 'unavailable';
         const date = new Date().toISOString().slice(0, 10);
@@ -653,6 +656,8 @@ async function start(environment: Environment): Promise<void> {
 
 /** Whether Alex keeps working in the tray once its window is closed. */
 let keepRunning = () => false;
+/** What a "Delete all data" or "Start over" asked for before the last quit did on this start. */
+let resetResult: ReturnType<typeof applyReset> = null;
 
 /** Keeps the tray's Pause or Resume up to date. */
 let queueChanged = () => {};
@@ -679,7 +684,12 @@ if (app.requestSingleInstanceLock()) {
   const environment = readEnvironment();
   // Before the app is ready, when nothing has opened Alex's files yet.
   try {
-    applyReset({ userData: app.getPath('userData'), documents: environment.documentsFolder });
+    resetResult = applyReset({
+      userData: app.getPath('userData'),
+      documents: environment.documentsFolder,
+    });
+    if (resetResult === 'incomplete')
+      console.error('Could not delete all data; trying again later');
   } catch (error) {
     const code = error instanceof Error && 'code' in error ? String(error.code) : 'unknown';
     console.error(`Could not reset the data (${code})`);

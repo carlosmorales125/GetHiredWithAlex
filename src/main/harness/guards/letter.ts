@@ -1,5 +1,6 @@
 import type { Letter, TailoredResume } from '@shared/application';
 import type { Job } from '@shared/job';
+import { companyClaims } from '../../personal/company-claims';
 import { checkClaims, type Claim } from './claims';
 import { notWrittenIn } from './script';
 import { copiedPassages } from './letter-samples';
@@ -81,6 +82,14 @@ export function checkLetter(
       claims.push(claim);
     }
   }
+  // Alex knows the company only from its posting: anything else said about it is made up.
+  for (const text of letter.paragraphs) {
+    for (const sentence of companyClaims(text, job.company, language)) {
+      if (!saidIn(sentence, jobText, job.company, language)) {
+        claims.push({ kind: 'company', text: sentence });
+      }
+    }
+  }
   // Stand-ins from a redacted past letter stand for nothing in a new one.
   const all = [letter.greeting, ...letter.paragraphs, letter.closing].join('\n');
   for (const [standIn] of new Set(all.matchAll(/\[(?:name|contact)\]/g))) {
@@ -93,6 +102,32 @@ export function checkLetter(
   }
   if (letterNotIn(letter, language)) claims.push({ kind: 'language', text: language });
   return claims;
+}
+
+/** Words that say nothing about the company in particular. */
+const PLAIN = new Set(
+  'your their with that this have been from what which about into also especially following really truly deeply always'.split(
+    ' ',
+  ),
+);
+
+/** Whether most of what a sentence says about the company is in the posting. */
+function saidIn(sentence: string, jobText: string, company: string, language: string): boolean {
+  const words = (text: string) =>
+    [...new Intl.Segmenter(language, { granularity: 'word' }).segment(text.toLowerCase())]
+      .filter(({ isWordLike }) => isWordLike)
+      .map(({ segment }) => segment);
+  const own = new Set(words(company));
+  const posting = new Set(words(jobText));
+  // Short words carry little in spaced scripts; in others, each segment counts.
+  const content = words(sentence).filter(
+    (word) =>
+      !own.has(word) &&
+      !PLAIN.has(word) &&
+      (word.length > 3 || !/^[\p{Script=Latin}]+$/u.test(word)),
+  );
+  if (content.length === 0) return true;
+  return content.filter((word) => posting.has(word)).length / content.length >= 0.5;
 }
 
 /** Whether a letter isn't in the language asked for. */

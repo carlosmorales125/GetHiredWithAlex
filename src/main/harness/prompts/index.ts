@@ -8,7 +8,7 @@ import importResume from './import-resume.v1.md?raw';
 import probe from './probe.v1.md?raw';
 import tailorResume from './tailor-resume.v2.md?raw';
 import suggestLetterStyle from './suggest-letter-style.v1.md?raw';
-import writeLetter from './write-letter.v3.md?raw';
+import writeLetter from './write-letter.v4.md?raw';
 import type { Prompt } from '../models';
 
 /** To change a prompt, add a new file with the next version, so past runs stay comparable. */
@@ -23,5 +23,5 @@ export const prompts = {
   probe: { version: 'probe.v1', text: probe.trim() },
   tailorResume: { version: 'tailor-resume.v2', text: tailorResume.trim() },
   suggestLetterStyle: { version: 'suggest-letter-style.v1', text: suggestLetterStyle.trim() },
-  writeLetter: { version: 'write-letter.v3', text: writeLetter.trim() },
+  writeLetter: { version: 'write-letter.v4', text: writeLetter.trim() },
 } satisfies Record<string, Prompt>;

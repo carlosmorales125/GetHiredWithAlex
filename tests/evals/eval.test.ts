@@ -31,6 +31,7 @@ const only = process.env.ALEX_EVAL_PAIRS?.split(',');
 const pairs = PAIRS.filter(({ id }) => !only || only.includes(id));
 const out = process.env.ALEX_EVAL_OUT ?? mkdtempSync(join(tmpdir(), 'alex evals '));
 const openRouterKey = process.env.ALEX_EVAL_OPENROUTER_KEY ?? null;
+mkdirSync(out, { recursive: true });
 
 const target = (model: string, contextLength: number) =>
   model.startsWith('openrouter:')

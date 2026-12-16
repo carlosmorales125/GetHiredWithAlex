@@ -107,6 +107,7 @@
       "entry": "Ein Teil Ihres Lebenslaufs, den es nicht gibt ({text})",
       "heading": "Alex konnte das nicht bestätigen",
       "copied": "Worte aus einem Ihrer alten Anschreiben: „{text}“. Sagen Sie es mit neuen Worten.",
+      "company": "Etwas über das Unternehmen, das nicht in der Anzeige steht: „{text}“. Behalten Sie es nur, wenn Sie wissen, dass es stimmt.",
       "language": "Nicht auf {text} geschrieben: Bearbeiten Sie es, oder lassen Sie es von Alex neu schreiben."
     },
     "changes": "Was Alex geändert hat",

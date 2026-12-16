@@ -7,7 +7,8 @@ and submit it yourself.
 **Status: not released yet.** The app and the website ([GetHiredWithAlex.com](https://gethiredwithalex.com))
 are built; the first public release, the site's hosting and a lawyer's review of the
 [User Agreement](legal/terms.md) and [Privacy Policy](legal/privacy.md) are still to come. See
-[the plan](docs/IMPLEMENTATION_PLAN.md).
+[the plan](docs/IMPLEMENTATION_PLAN.md). Your details and form filling are built for US job
+applications so far; other countries follow, one release at a time.
 
 ## Install
 

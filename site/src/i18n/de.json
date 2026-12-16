@@ -87,7 +87,7 @@
     },
     "languages": {
       "title": "In 18 Sprachen",
-      "text": "Alex und diese Website sprechen 18 Sprachen, darunter Arabisch und Urdu, die von rechts nach links geschrieben werden, und Alex kann Ihre Dokumente in jeder davon schreiben."
+      "text": "Alex und diese Website sprechen 18 Sprachen, darunter Arabisch und Urdu, die von rechts nach links geschrieben werden. Alex kann Ihre Dokumente in jeder dieser Sprachen schreiben. Das Ausfüllen von Formularen ist bisher für die Vereinigten Staaten gebaut, weitere Länder folgen."
     },
     "support": {
       "title": "Kostenlos und getragen von den Menschen, die Alex nutzen",
@@ -226,6 +226,10 @@
     "systems": {
       "q": "Welche Computer und Sprachen unterstützt Alex?",
       "a": "Windows, macOS und Linux, in 18 Sprachen. Details finden Sie auf der <download>Download-Seite</download>."
+    },
+    "countries": {
+      "q": "Funktioniert Alex auch für Bewerbungen außerhalb der Vereinigten Staaten?",
+      "a": "Die Dokumente von Alex funktionieren überall, in 18 Sprachen. Ihre Angaben und das Ausfüllen von Formularen sind bisher für Bewerbungen in den Vereinigten Staaten gebaut. Weitere Länder kommen nacheinander, zuerst Indien, und zu jedem Land gibt es einen Beitrag im Blog."
     },
     "source": {
       "q": "Ist Alex Open Source?",

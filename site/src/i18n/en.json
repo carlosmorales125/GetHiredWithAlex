@@ -87,7 +87,7 @@
     },
     "languages": {
       "title": "In 18 languages",
-      "text": "Alex and this site speak 18 languages, including Arabic and Urdu written right to left, and Alex can write your documents in any of them."
+      "text": "Alex and this site speak 18 languages, including Arabic and Urdu written right to left. Alex can write your documents in any of them. Form filling is built for the United States so far, with more countries coming."
     },
     "support": {
       "title": "Free, and supported by people who use it",
@@ -226,6 +226,10 @@
     "systems": {
       "q": "Which computers and languages does Alex support?",
       "a": "Windows, macOS and Linux, in 18 languages. See the <download>download page</download> for details."
+    },
+    "countries": {
+      "q": "Does Alex work for job applications outside the United States?",
+      "a": "Alex's documents work anywhere, in 18 languages. Your details and form filling are built for applications in the United States so far. Other countries are coming one at a time, starting with India, and each one gets a post on the blog."
     },
     "source": {
       "q": "Is Alex open source?",

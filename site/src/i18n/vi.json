@@ -87,7 +87,7 @@
     },
     "languages": {
       "title": "Bằng 18 ngôn ngữ",
-      "text": "Alex và trang web này dùng được 18 ngôn ngữ, kể cả tiếng Ả Rập và tiếng Urdu viết từ phải sang trái, và Alex có thể viết tài liệu của bạn bằng bất kỳ ngôn ngữ nào trong số đó."
+      "text": "Alex và trang web này nói 18 ngôn ngữ, gồm cả tiếng Ả Rập và tiếng Urdu viết từ phải sang trái. Alex có thể viết tài liệu của bạn bằng bất kỳ ngôn ngữ nào trong số đó. Việc điền biểu mẫu hiện được xây dựng cho Hoa Kỳ, và sẽ có thêm nhiều quốc gia."
     },
     "support": {
       "title": "Miễn phí, nhờ sự ủng hộ của người dùng",
@@ -226,6 +226,10 @@
     "systems": {
       "q": "Alex hỗ trợ những máy tính và ngôn ngữ nào?",
       "a": "Windows, macOS và Linux, bằng 18 ngôn ngữ. Xem chi tiết tại <download>trang tải xuống</download>."
+    },
+    "countries": {
+      "q": "Alex có dùng được cho hồ sơ xin việc ngoài Hoa Kỳ không?",
+      "a": "Các tài liệu của Alex dùng được ở bất cứ đâu, bằng 18 ngôn ngữ. Thông tin của bạn và việc điền biểu mẫu hiện được xây dựng cho hồ sơ xin việc tại Hoa Kỳ. Các quốc gia khác sẽ lần lượt được hỗ trợ, bắt đầu từ Ấn Độ, và mỗi nước sẽ có một bài trên blog."
     },
     "source": {
       "q": "Alex có phải mã nguồn mở không?",

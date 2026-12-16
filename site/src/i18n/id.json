@@ -87,7 +87,7 @@
     },
     "languages": {
       "title": "Dalam 18 bahasa",
-      "text": "Alex dan situs ini tersedia dalam 18 bahasa, termasuk bahasa Arab dan Urdu yang ditulis dari kanan ke kiri, dan Alex dapat menulis dokumen Anda dalam bahasa mana pun di antaranya."
+      "text": "Alex dan situs ini berbicara dalam 18 bahasa, termasuk bahasa Arab dan Urdu yang ditulis dari kanan ke kiri. Alex dapat menulis dokumen Anda dalam bahasa mana pun. Pengisian formulir sejauh ini dibuat untuk Amerika Serikat, dengan lebih banyak negara menyusul."
     },
     "support": {
       "title": "Gratis, dan didukung oleh para penggunanya",
@@ -226,6 +226,10 @@
     "systems": {
       "q": "Komputer dan bahasa apa saja yang didukung Alex?",
       "a": "Windows, macOS, dan Linux, dalam 18 bahasa. Lihat <download>halaman unduhan</download> untuk detailnya."
+    },
+    "countries": {
+      "q": "Apakah Alex bisa dipakai untuk lamaran kerja di luar Amerika Serikat?",
+      "a": "Dokumen Alex bisa dipakai di mana saja, dalam 18 bahasa. Data Anda dan pengisian formulir sejauh ini dibuat untuk lamaran kerja di Amerika Serikat. Negara lain menyusul satu per satu, dimulai dari India, dan setiap negara akan punya satu tulisan di blog."
     },
     "source": {
       "q": "Apakah Alex open source?",

@@ -19,6 +19,7 @@ const questions = [
   'truth',
   'submit',
   'systems',
+  'countries',
   'source',
 ] as const;
 const tags = {
@@ -34,7 +35,7 @@ const tags = {
     <p class="lead">{t('faq.lead')}</p>
     {
       questions.map((id) => (
-        <section class="question" aria-labelledby={`q-${id}`}>
+        <section class="question" id={`faq-${id}`} aria-labelledby={`q-${id}`}>
           <h2 id={`q-${id}`}>{t(`faq.${id}.q` as Key)}</h2>
           <p set:html={html(`faq.${id}.a` as Key, {}, tags)} />
         </section>

@@ -264,5 +264,25 @@
     "ask": "Chờ đến khi tôi cho tiếp tục",
     "tray": "Tiếp tục làm việc trong khay hệ thống khi tôi đóng cửa sổ",
     "trayHint": "Alex tiếp tục xử lý hàng đợi cho đến khi bạn thoát Alex từ biểu tượng trong khay hệ thống."
+  },
+  "updates": {
+    "title": "Cập nhật",
+    "description": "Alex tìm phiên bản mới trên trang tải xuống của mình trên GitHub. Như mọi trang web, GitHub thấy địa chỉ IP của bạn. Không có gì về bạn hay hồ sơ ứng tuyển của bạn được gửi đi.",
+    "automatic": "Tìm bản cập nhật khi Alex khởi động và mỗi ngày một lần",
+    "check": "Kiểm tra cập nhật",
+    "notInstalled": "Phiên bản {current}. Chỉ bản Alex đã cài đặt mới tìm bản cập nhật.",
+    "idle": "Phiên bản {current}.",
+    "checking": "Đang tìm phiên bản mới…",
+    "latest": "Alex đã là bản mới nhất (phiên bản {current}). Kiểm tra lần cuối: {checkedAt, date, medium}, {checkedAt, time, short}.",
+    "failed": "Alex không kiểm tra được bản cập nhật ({checkedAt, time, short}). Hãy kiểm tra kết nối internet rồi thử lại.",
+    "found": "Đã có phiên bản {version}. Alex đang tải xuống.",
+    "download": "Đã có phiên bản {version}. Hãy tải xuống từ trang tải xuống của Alex và cài đè lên phiên bản {current}. Dữ liệu của bạn vẫn được giữ.",
+    "downloadPage": "Mở trang tải xuống của Alex",
+    "downloading": "Đang tải xuống phiên bản {version}…",
+    "progress": "Đang tải xuống phiên bản {version}",
+    "ready": "Phiên bản {version} đã sẵn sàng. Hãy khởi động lại Alex để dùng, nếu không bản này sẽ được cài vào lần tới bạn thoát Alex. Công việc đang làm sẽ tiếp tục từ chỗ đã dừng.",
+    "restart": "Khởi động lại Alex ngay",
+    "bannerTitle": "Phiên bản mới: {version}",
+    "later": "Để sau"
   }
 }

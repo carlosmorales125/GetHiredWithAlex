@@ -18,6 +18,7 @@ import {
 } from './job';
 import { z } from 'zod';
 import { letterIdSchema, lettersSchema, letterStyleSchema, styleIdSchema } from './letters';
+import { updateStatusSchema } from './updates';
 import {
   applicationAnswerSchema,
   applicationIdSchema,
@@ -85,6 +86,8 @@ export const externalLinkSchema = z.enum([
   'openRouterPrivacy',
   'ollama',
   'lmStudio',
+  /** Alex's download page, for an update Alex can't install itself. */
+  'releases',
 ]);
 export type ExternalLink = z.infer<typeof externalLinkSchema>;
 
@@ -319,6 +322,11 @@ export const ipcContract = {
     }),
     output: z.void(),
   },
+  'updates:status': { input: z.void(), output: updateStatusSchema },
+  /** Looks for a new version now, whatever the automatic check is set to. */
+  'updates:check': { input: z.void(), output: z.void() },
+  /** Restarts into a downloaded version. */
+  'updates:install': { input: z.void(), output: z.void() },
   'harness:runs': { input: z.void(), output: z.array(runViewSchema) },
   'harness:resume': { input: runIdSchema, output: z.void() },
   'harness:cancel': { input: runIdSchema, output: z.void() },
@@ -338,6 +346,7 @@ export const ipcEvents = {
   'jobs:changed': z.array(jobSummarySchema),
   'applications:changed': z.array(applicationSummarySchema),
   'queue:changed': queueViewSchema,
+  'updates:changed': updateStatusSchema,
   /** Main asks the interface to show a screen, as when the user clicks a notification. */
   'app:open': z.object({ screen: z.enum(['jobs']) }),
   /** `fraction` is null while the size isn't known. */

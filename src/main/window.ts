@@ -1,3 +1,4 @@
+import { join } from 'node:path';
 import { app, BrowserWindow, nativeTheme, screen, session, type WebContents } from 'electron';
 import type { Appearance } from '@shared/ipc-contract';
 import { WINDOW_BACKGROUND } from '@shared/theme';
@@ -57,6 +58,8 @@ export function createWindow(
     show: false,
     backgroundColor: background(),
     title: 'Alex',
+    // macOS and Windows show the app's own icon; Linux needs it on the window.
+    ...(process.platform === 'linux' && { icon: join(environment.iconsFolder, 'window.png') }),
     webPreferences: {
       preload: environment.preloadFile,
       contextIsolation: true,

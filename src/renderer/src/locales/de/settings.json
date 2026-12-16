@@ -264,5 +264,25 @@
     "ask": "Warten, bis ich sie fortsetze",
     "tray": "Beim Schließen des Fensters im Infobereich weiterarbeiten",
     "trayHint": "Alex arbeitet weiter an der Warteschlange, bis Sie die App über das Symbol im Infobereich beenden."
+  },
+  "updates": {
+    "title": "Updates",
+    "description": "Alex sucht auf der Download-Seite von Alex bei GitHub nach einer neuen Version. GitHub sieht Ihre IP-Adresse, wie jede Website. Nichts über Sie oder Ihre Bewerbungen wird gesendet.",
+    "automatic": "Beim Start von Alex und einmal täglich nach Updates suchen",
+    "check": "Nach Updates suchen",
+    "notInstalled": "Version {current}. Nur eine installierte Kopie von Alex sucht nach Updates.",
+    "idle": "Version {current}.",
+    "checking": "Suche nach einer neuen Version …",
+    "latest": "Alex ist aktuell (Version {current}). Zuletzt geprüft: {checkedAt, date, medium}, {checkedAt, time, short}.",
+    "failed": "Alex konnte nicht nach Updates suchen ({checkedAt, time, short}). Prüfen Sie Ihre Internetverbindung und versuchen Sie es erneut.",
+    "found": "Version {version} ist erschienen. Alex lädt sie herunter.",
+    "download": "Version {version} ist erschienen. Laden Sie sie von der Download-Seite von Alex herunter und installieren Sie sie über Version {current}. Ihre Daten bleiben erhalten.",
+    "downloadPage": "Download-Seite von Alex öffnen",
+    "downloading": "Version {version} wird heruntergeladen …",
+    "progress": "Version {version} wird heruntergeladen",
+    "ready": "Version {version} ist bereit. Starten Sie Alex neu, um sie zu nutzen, sonst wird sie beim nächsten Beenden von Alex installiert. Laufende Arbeit geht dort weiter, wo sie stand.",
+    "restart": "Alex jetzt neu starten",
+    "bannerTitle": "Neue Version: {version}",
+    "later": "Später"
   }
 }

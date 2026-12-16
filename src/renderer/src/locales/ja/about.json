@@ -1,6 +1,7 @@
 {
   "title": "Alex について",
   "description": "Alex は、求人への応募を手伝う無料のデスクトップアプリです。Alex は AI であり、人間ではありません。",
+  "version": "バージョン {version}",
   "publisher": "発行元: Quanhex LLC(米国ジョージア州ロズウェル)",
   "publisherLink": "Quanhex のウェブサイトを開く",
   "fontsTitle": "フォント",

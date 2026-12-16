@@ -264,5 +264,25 @@
     "ask": "再開するまで待つ",
     "tray": "ウインドウを閉じてもトレイで作業を続ける",
     "trayHint": "トレイのアイコンから終了するまで、Alex はキューの作業を続けます。"
+  },
+  "updates": {
+    "title": "アップデート",
+    "description": "Alex は GitHub のダウンロードページで新しいバージョンを確認します。ほかのウェブサイトと同じく、GitHub にはあなたの IP アドレスが見えます。あなたや応募についての情報は送信されません。",
+    "automatic": "Alex の起動時と 1 日 1 回アップデートを確認する",
+    "check": "アップデートを確認",
+    "notInstalled": "バージョン {current}。アップデートを確認するのはインストールした Alex だけです。",
+    "idle": "バージョン {current}。",
+    "checking": "新しいバージョンを確認しています…",
+    "latest": "Alex は最新です（バージョン {current}）。最終確認：{checkedAt, date, medium} {checkedAt, time, short}。",
+    "failed": "Alex はアップデートを確認できませんでした（{checkedAt, time, short}）。インターネット接続を確認して、もう一度お試しください。",
+    "found": "バージョン {version} が公開されました。Alex がダウンロードしています。",
+    "download": "バージョン {version} が公開されました。Alex のダウンロードページから入手し、バージョン {current} に上書きでインストールしてください。データはそのまま残ります。",
+    "downloadPage": "Alex のダウンロードページを開く",
+    "downloading": "バージョン {version} をダウンロードしています…",
+    "progress": "バージョン {version} をダウンロード中",
+    "ready": "バージョン {version} の準備ができました。Alex を再起動すると使えます。再起動しない場合は、次に Alex を終了したときにインストールされます。進行中の作業は中断したところから再開します。",
+    "restart": "今すぐ Alex を再起動",
+    "bannerTitle": "新しいバージョン：{version}",
+    "later": "後で"
   }
 }

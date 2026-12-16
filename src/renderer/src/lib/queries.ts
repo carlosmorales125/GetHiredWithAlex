@@ -129,6 +129,8 @@ export const useApplicationUpdates = () =>
   useLiveUpdates(APPLICATIONS, window.api.applications.onChanged);
 export const useRunUpdates = () => useLiveUpdates(RUNS, window.api.harness.onChanged);
 export const useQueueUpdates = () => useLiveUpdates(QUEUE, window.api.queue.onChanged);
+const UPDATES = ['updates:status'];
+export const useUpdateUpdates = () => useLiveUpdates(UPDATES, window.api.updates.onChanged);
 
 /** Settings and the OpenRouter connection both decide which models there are. */
 export function useModelUpdates() {

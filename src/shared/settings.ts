@@ -86,6 +86,8 @@ export const settingsSchema = z.strictObject({
   queue_paused: z.boolean(),
   /** On Windows and Linux, closing the window keeps Alex working in the tray. */
   tray: z.boolean(),
+  /** Look for a new version of Alex on start and once a day (GitHub Releases). */
+  update_check: z.boolean(),
   /** The step of the first setup the user is at. */
   onboarding: z.enum([...ONBOARDING_STEPS, 'done']),
 });
@@ -135,6 +137,7 @@ export const DEFAULT_SETTINGS: Settings = {
   queue_batch: 'documents',
   queue_paused: false,
   tray: false,
+  update_check: true,
   onboarding: 'welcome',
 };
 

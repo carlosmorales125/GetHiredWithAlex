@@ -4,8 +4,92 @@ Alex is a free desktop app for Windows, macOS and Linux that helps you apply for
 your resume and cover letter with AI and, if you want, fills in the application. You always review
 and submit it yourself.
 
-**Status: early development.** The app opens and checks itself; the job features are not built yet.
-See [the plan](docs/IMPLEMENTATION_PLAN.md).
+**Status: not released yet.** The app works from start to finish; the website, legal texts and the
+first public release are still to come. See [the plan](docs/IMPLEMENTATION_PLAN.md).
+
+## Install
+
+Download the installer for your computer from the
+[releases page](https://github.com/carlosmorales125/GetHiredWithAlex/releases/latest).
+`SHA256SUMS.txt` there lists a checksum for each file, if you want to check your download.
+
+| Computer                       | File                                   |
+| ------------------------------ | -------------------------------------- |
+| Windows 10 or 11               | `Alex-<version>-win-x64.exe`           |
+| Mac with Apple silicon (M1 on) | `Alex-<version>-mac-arm64.dmg`         |
+| Mac with an Intel processor    | `Alex-<version>-mac-x64.dmg`           |
+| Linux (Ubuntu, Debian, Mint…)  | `Alex-<version>-linux-amd64.deb`       |
+| Linux (other distributions)    | `Alex-<version>-linux-x86_64.AppImage` |
+
+Not sure which Mac you have? Open the Apple menu → **About This Mac**: "Chip" means Apple silicon,
+"Processor" means Intel.
+
+Alex doesn't need an account, and it doesn't need Node, Python or anything else installed.
+
+### Windows
+
+1. Open the `.exe`. Alex installs for your user only, without asking for an administrator.
+2. If Windows says **"Windows protected your PC"**, choose **More info**, then **Run anyway**.
+   Windows shows this for apps that aren't signed with a paid certificate yet.
+
+To remove Alex: **Settings → Apps → Installed apps → Alex → Uninstall**.
+
+### macOS
+
+1. Open the `.dmg` and drag **Alex** into **Applications**.
+2. Open Alex from Applications. Until Alex is signed by Apple, macOS stops it the first time:
+   - Choose **Done** (not "Move to Trash").
+   - Open **System Settings → Privacy & Security**, scroll down to the message about Alex, and
+     choose **Open Anyway**. Confirm with your password or Touch ID.
+   - If macOS instead says Alex **"is damaged and can't be opened"**, open Terminal and run
+     `xattr -dr com.apple.quarantine /Applications/Alex.app`, then open Alex again. This removes
+     the "downloaded from the internet" mark that macOS checks.
+3. Alex asks once to use your **keychain** ("Alex Safe Storage"). Allow it: that is where Alex
+   keeps the key that encrypts your data.
+
+To remove Alex: drag it from Applications to the Trash.
+
+### Linux
+
+**Ubuntu, Debian and Mint:** install the `.deb` from a terminal in your Downloads folder:
+
+```sh
+sudo apt install ./Alex-<version>-linux-amd64.deb
+```
+
+**Other distributions:** make the AppImage executable, then open it:
+
+```sh
+chmod +x Alex-<version>-linux-x86_64.AppImage
+./Alex-<version>-linux-x86_64.AppImage
+```
+
+- The AppImage needs `libfuse2`, which newer Ubuntu versions don't include
+  (`sudo apt install libfuse2t64`). The `.deb` package doesn't need it.
+- Alex keeps its encryption key in your system's keyring (GNOME Keyring or KWallet). Without one,
+  your data stays unencrypted, and **Your details** says so.
+- On GNOME, tray icons need the AppIndicator extension. KDE shows them as is.
+
+### Updates
+
+Alex looks for a new version on the releases page when it starts and once a day. You can turn
+this off, or check by hand, in **Settings → Updates**. GitHub sees your IP address, as any
+website does; nothing about you or your applications is sent.
+
+- **Windows and the AppImage:** Alex downloads the new version and installs it when you restart
+  or quit Alex.
+- **macOS and the `.deb`:** Alex tells you a new version is out, with a link to the download page.
+  Install it over the old one; your data stays. (macOS only accepts updates of apps signed by
+  Apple, and a `.deb` needs your administrator password.)
+
+### Your data
+
+Alex keeps everything on your computer:
+
+- **Settings, resumes, jobs and applications:** `%APPDATA%\Alex` on Windows,
+  `~/Library/Application Support/Alex` on macOS, `~/.config/Alex` on Linux. Uninstalling Alex
+  leaves this folder, in case you install Alex again; delete it to remove your data.
+- **Exported resumes and cover letters:** `Documents/Alex`.
 
 ## Develop
 
@@ -17,15 +101,31 @@ pnpm dev          # run with hot reload
 pnpm lint && pnpm typecheck && pnpm test && pnpm i18n:check
 pnpm build && pnpm test:e2e
 pnpm build && pnpm package   # installers for this computer's system, in dist/
+pnpm build && pnpm package --mac --win --linux   # all three, from a Mac
+pnpm icons        # after changing build/icon.svg
 ```
 
-Builds are not signed yet. On macOS, right-click the app and choose Open the first time.
+Local builds are unsigned. A Mac build is signed for this computer only.
 
-### Linux
+### Release
 
-- The AppImage needs `libfuse2`, which newer Ubuntu versions don't include
-  (`sudo apt install libfuse2t64`). The `.deb` package doesn't need it.
-- On GNOME, tray icons need the AppIndicator extension. KDE shows them as is.
+1. Raise `version` in `package.json` and commit.
+2. Tag the commit and push the tag: `git tag v0.2.0 && git push origin v0.2.0`.
+3. The **Release** workflow checks the code, builds the installers on Windows, macOS and Linux,
+   and uploads them with `SHA256SUMS.txt` to a draft release.
+4. Read the draft on GitHub, write the notes, and publish it. Installed copies of Alex only see
+   published releases.
+
+Signing is optional and turns on when these repository secrets exist (see
+`.github/workflows/release.yml` and `electron-builder.config.mjs`):
+
+- **macOS:** `MAC_CERTIFICATE` (a Developer ID Application certificate as a base64 `.p12`),
+  `MAC_CERTIFICATE_PASSWORD`, and for notarization an App Store Connect API key:
+  `APPLE_API_KEY_P8` (the `.p8` file's text), `APPLE_API_KEY_ID`, `APPLE_API_ISSUER`. A signed
+  Mac build also installs its own updates.
+- **Windows:** Azure Trusted Signing: `AZURE_TENANT_ID`, `AZURE_CLIENT_ID`,
+  `AZURE_CLIENT_SECRET`, `AZURE_SIGNING_ENDPOINT`, `AZURE_SIGNING_ACCOUNT`,
+  `AZURE_CERTIFICATE_PROFILE`.
 
 ---
 

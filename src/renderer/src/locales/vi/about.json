@@ -1,6 +1,7 @@
 {
   "title": "Giới thiệu về Alex",
   "description": "Alex là một ứng dụng máy tính miễn phí giúp bạn ứng tuyển việc làm. Alex là AI, không phải con người.",
+  "version": "Phiên bản {version}",
   "publisher": "Phát hành bởi Quanhex LLC, Roswell, Georgia, Hoa Kỳ.",
   "publisherLink": "Truy cập trang web Quanhex",
   "fontsTitle": "Phông chữ",

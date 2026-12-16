@@ -1,6 +1,7 @@
 {
   "title": "Sobre o Alex",
   "description": "Alex é um app gratuito para computador que ajuda você a se candidatar a vagas. Alex é uma IA, não uma pessoa.",
+  "version": "Versão {version}",
   "publisher": "Publicado por Quanhex LLC, Roswell, Geórgia, EUA.",
   "publisherLink": "Visitar o site da Quanhex",
   "fontsTitle": "Fontes",

@@ -30,6 +30,7 @@ test('keeps the page away from Node and the outside', async ({ launch }) => {
       'queue',
       'resumes',
       'settings',
+      'updates',
       'worker',
     ],
     popup: null,

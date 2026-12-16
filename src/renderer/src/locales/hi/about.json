@@ -1,6 +1,7 @@
 {
   "title": "Alex के बारे में",
   "description": "Alex एक मुफ़्त डेस्कटॉप ऐप है जो नौकरियों के लिए आवेदन करने में आपकी मदद करता है। Alex एक AI है, कोई इंसान नहीं।",
+  "version": "वर्शन {version}",
   "publisher": "Quanhex LLC, Roswell, Georgia, USA द्वारा प्रकाशित।",
   "publisherLink": "Quanhex की वेबसाइट पर जाएँ",
   "fontsTitle": "फ़ॉन्ट",

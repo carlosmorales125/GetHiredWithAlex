@@ -3,6 +3,7 @@ import { basename, dirname, join } from 'node:path';
 import { totalmem } from 'node:os';
 import type { BrowserWindow } from 'electron';
 import { app, dialog, ipcMain, Menu, nativeImage, nativeTheme, net, Tray } from 'electron';
+import electronUpdater from 'electron-updater';
 import type { Appearance, IpcEvent, IpcEventPayload } from '@shared/ipc-contract';
 import { LANGUAGE_CODES, resolveUiLanguage, type LanguageCode } from '@shared/languages';
 import { DEFAULT_ADDRESSES } from '@shared/local-server';
@@ -34,7 +35,7 @@ import { ApplicationService } from './services/application-service';
 import { ResumeService } from './services/resume-service';
 import type { Settings } from '@shared/settings';
 import { AttentionService } from './services/attention-service';
-import { keepsRunningInTray, trayIconBitmap, trayMenuTemplate } from './tray';
+import { keepsRunningInTray, trayMenuTemplate } from './tray';
 import { QueueService } from './services/queue-service';
 import { RunService } from './services/run-service';
 import { AnswerBankService } from './services/answer-bank-service';
@@ -45,6 +46,8 @@ import { SecretsService, type DatabaseKey } from './services/secrets-service';
 import { SettingsService } from './services/settings-service';
 import { spawnWorker } from './services/spawn-worker';
 import { SystemService } from './services/system-service';
+import { FakeUpdater } from './services/fake-updater';
+import { canInstallUpdates, UpdateService, updaterKind } from './services/update-service';
 import { WorkerHost } from './services/worker-host';
 import { runStartup } from './startup';
 import { createWindow, denyPermissions, focusWindow, lockDownWebContents } from './window';
@@ -90,7 +93,14 @@ async function start(environment: Environment): Promise<void> {
     canMake: ![environment.databaseFile, environment.checkpointsFile].some(looksEncrypted),
   });
   const { database, settings } = openStorage(environment, databaseKey);
-  const system = new SystemService();
+  const system = new SystemService({
+    platform: process.platform,
+    window: () => mainWindow,
+    badge: {
+      image: () => nativeImage.createFromPath(join(environment.iconsFolder, 'badge.png')),
+      text: (count) => i18n.t('notifications:badge', { count }),
+    },
+  });
 
   if (environment.skipOnboarding) settings.update({ onboarding: 'done' });
   if (environment.queueBatch) settings.update({ queue_batch: environment.queueBatch });
@@ -456,6 +466,38 @@ async function start(environment: Environment): Promise<void> {
   const handle = createIpcRegistrar(ipcMain, (event) =>
     isAppUrl(event.senderFrame?.url ?? '', devServerUrl),
   );
+  // A copy started from the source code never checks, so it never needs the real updater.
+  const realUpdater = () =>
+    updaterKind({ platform: process.platform, appImage: process.env.APPIMAGE }) === 'appimage'
+      ? new electronUpdater.AppImageUpdater()
+      : electronUpdater.autoUpdater;
+  const updater =
+    app.isPackaged && !environment.fakeUpdate
+      ? realUpdater()
+      : new FakeUpdater(environment.fakeUpdate === 'latest');
+  // UpdateService logs what matters; electron-updater's own log repeats every failure.
+  if ('logger' in updater) updater.logger = null;
+  const updates = new UpdateService({
+    updater,
+    current: app.getVersion(),
+    installed: app.isPackaged || environment.fakeUpdate !== undefined,
+    install: environment.fakeUpdate
+      ? environment.fakeUpdate === 'install'
+      : canInstallUpdates({
+          platform: process.platform,
+          macSigned: environment.macSigned,
+          appImage: process.env.APPIMAGE,
+        }),
+    automatic: () => settings.get().update_check,
+    now: Date.now,
+    every: (run) => {
+      const timer = setInterval(() => void run(), 24 * 60 * 60 * 1000);
+      return () => clearInterval(timer);
+    },
+    onChange: (status) => send('updates:changed', status),
+    log: (message) => console.warn(message),
+  });
+
   registerHandlers(handle, {
     database: database ? 'ok' : databaseKey.state === 'locked' ? 'locked' : 'error',
     encrypted: database !== null && databaseKey.state === 'key',
@@ -475,6 +517,7 @@ async function start(environment: Environment): Promise<void> {
     applications,
     apply,
     queue,
+    updates,
     onDownloadProgress: (progress) => send('models:downloadProgress', progress),
     appearance,
     focusApp: () => {
@@ -500,6 +543,7 @@ async function start(environment: Environment): Promise<void> {
     if (mainWindow) return focusWindow(mainWindow);
     const { window, loaded } = createWindow(environment, appearance());
     mainWindow = window;
+    system.refreshBadge();
     window.once('closed', () => {
       mainWindow = null;
     });
@@ -527,8 +571,8 @@ async function start(environment: Environment): Promise<void> {
       return;
     }
     if (!tray) {
-      const { size, pixels } = trayIconBitmap();
-      tray = new Tray(nativeImage.createFromBitmap(pixels, { width: size, height: size }));
+      // Electron picks tray@2x.png on screens that need it.
+      tray = new Tray(nativeImage.createFromPath(join(environment.iconsFolder, 'tray.png')));
       tray.on('click', reopenWindow);
     }
     tray.setToolTip(i18n.t('menu:tray.tooltip'));
@@ -543,6 +587,7 @@ async function start(environment: Environment): Promise<void> {
 
   let stopped = false;
   app.on('will-quit', (event) => {
+    updates.stop();
     if (stopped) return;
     event.preventDefault();
     void worker.stop().finally(() => {
@@ -554,10 +599,17 @@ async function start(environment: Environment): Promise<void> {
 
   if (environment.testHooks) {
     Object.assign(globalThis, {
-      alexTest: { worker, hostServices, documentFontCss, database: database?.client ?? null },
+      alexTest: {
+        worker,
+        hostServices,
+        documentFontCss,
+        database: database?.client ?? null,
+        updater,
+      },
     });
   }
   await openWindow();
+  void updates.start();
 }
 
 /** Whether Alex keeps working in the tray once its window is closed. */

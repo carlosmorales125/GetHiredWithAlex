@@ -13,6 +13,7 @@ import { LocalSettings } from '@/components/settings/local-settings';
 import { ModelSettings } from '@/components/settings/model-settings';
 import { OpenRouterSettings } from '@/components/settings/openrouter-settings';
 import { QueueSettings } from '@/components/settings/queue-settings';
+import { UpdateSettings } from '@/components/settings/update-settings';
 
 const SECTIONS = [
   'providers',
@@ -25,6 +26,7 @@ const SECTIONS = [
   'appearance',
   'language',
   'documents',
+  'updates',
 ] as const;
 
 export function Settings({ takeFocus }: { takeFocus: boolean }) {
@@ -75,6 +77,7 @@ export function Settings({ takeFocus }: { takeFocus: boolean }) {
       <AppearanceSettings />
       <LanguageSettings />
       <DocumentSettings />
+      <UpdateSettings />
     </Screen>
   );
 }

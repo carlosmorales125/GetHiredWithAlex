@@ -120,7 +120,7 @@ alex/
   CLAUDE.md
   package.json
   electron.vite.config.ts
-  electron-builder.yml
+  electron-builder.config.mjs   # installers and optional signing (passed with --config)
   drizzle.config.ts
   src/
     main/

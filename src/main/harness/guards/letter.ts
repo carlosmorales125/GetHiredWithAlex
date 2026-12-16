@@ -1,6 +1,7 @@
 import type { Letter, TailoredResume } from '@shared/application';
 import type { Job } from '@shared/job';
 import { checkClaims, type Claim } from './claims';
+import { notWrittenIn } from './script';
 import { copiedPassages } from './letter-samples';
 import { factsOf, textsIn } from './truth';
 
@@ -85,6 +86,9 @@ export function checkLetter(
   for (const text of letter.paragraphs) {
     for (const passage of copiedPassages(text, samples))
       claims.push({ kind: 'copied', text: passage });
+  }
+  if (notWrittenIn([letter.greeting, ...letter.paragraphs, letter.closing], language)) {
+    claims.push({ kind: 'language', text: language });
   }
   return claims;
 }

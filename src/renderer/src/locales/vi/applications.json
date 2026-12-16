@@ -106,7 +106,8 @@
       "placeholder": "{text}, không tương ứng với điều gì trong CV của bạn",
       "entry": "Một phần không có trong CV của bạn ({text})",
       "heading": "Alex không xác nhận được những điều này",
-      "copied": "Câu chữ lấy từ một thư cũ của bạn: “{text}”. Hãy diễn đạt bằng từ ngữ mới."
+      "copied": "Câu chữ lấy từ một thư cũ của bạn: “{text}”. Hãy diễn đạt bằng từ ngữ mới.",
+      "language": "Không được viết bằng {text}: hãy sửa, hoặc nhờ Alex viết lại."
     },
     "changes": "Những gì Alex đã thay đổi",
     "gaps": "Những yêu cầu của việc làm mà CV của bạn chưa thể hiện",

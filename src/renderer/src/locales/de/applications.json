@@ -106,7 +106,8 @@
       "placeholder": "{text}, das für nichts in Ihrem Lebenslauf steht",
       "entry": "Ein Teil Ihres Lebenslaufs, den es nicht gibt ({text})",
       "heading": "Alex konnte das nicht bestätigen",
-      "copied": "Worte aus einem Ihrer alten Anschreiben: „{text}“. Sagen Sie es mit neuen Worten."
+      "copied": "Worte aus einem Ihrer alten Anschreiben: „{text}“. Sagen Sie es mit neuen Worten.",
+      "language": "Nicht auf {text} geschrieben: Bearbeiten Sie es, oder lassen Sie es von Alex neu schreiben."
     },
     "changes": "Was Alex geändert hat",
     "gaps": "Was der Job verlangt und Ihr Lebenslauf nicht zeigt",

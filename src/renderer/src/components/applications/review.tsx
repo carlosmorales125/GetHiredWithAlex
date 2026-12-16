@@ -44,8 +44,11 @@ function Problems({ review }: { review: Review }) {
     ['letter', review.letterProblems],
   ] as const;
   if (parts.every(([, problems]) => problems.length === 0)) return null;
+  // A language is shown by its own name, as in the language menu.
+  const shown = (kind: ClaimProblem['kind'], text: string) =>
+    kind === 'language' ? (LANGUAGES.find(({ code }) => code === text)?.name ?? text) : text;
   const line = ({ kind, text }: ClaimProblem) =>
-    t(`review.problems.${kind}`, { text: isolate(text) });
+    t(`review.problems.${kind}`, { text: isolate(shown(kind, text)) });
   return (
     <section aria-labelledby={id} className="mt-6 border-s-4 border-primary bg-background p-5">
       <h3 id={id} className="text-xl font-bold">

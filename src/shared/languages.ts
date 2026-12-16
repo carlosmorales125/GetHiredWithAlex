@@ -106,3 +106,19 @@ export function resolveUiLanguage(options: {
   }
   return 'en';
 }
+
+/**
+ * A language as a model reads it: its English name and its code, such as "Japanese (ja)".
+ * Small models don't know every code, and write English when they can't tell.
+ */
+export function languageForModel(code: string): string {
+  let name: string | undefined;
+  try {
+    name = new Intl.DisplayNames('en', { type: 'language', fallback: 'none' }).of(
+      intlLocale(code as UiLanguage),
+    );
+  } catch {
+    name = undefined;
+  }
+  return name ? `${name} (${code})` : code;
+}

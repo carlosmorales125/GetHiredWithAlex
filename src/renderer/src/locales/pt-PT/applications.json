@@ -106,7 +106,8 @@
       "placeholder": "{text}, que não corresponde a nada no seu currículo",
       "entry": "Uma parte do seu currículo que não existe ({text})",
       "heading": "Alex não conseguiu confirmar estes pontos",
-      "copied": "Palavras tiradas de uma das suas cartas antigas: “{text}”. Diga-o por outras palavras."
+      "copied": "Palavras tiradas de uma das suas cartas antigas: “{text}”. Diga-o por outras palavras.",
+      "language": "Não está escrito em {text}: edite-o ou peça a Alex para o escrever de novo."
     },
     "changes": "O que Alex alterou",
     "gaps": "O que o emprego pede e o seu currículo não mostra",

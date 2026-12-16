@@ -106,7 +106,8 @@
       "placeholder": "{text}, qui ne correspond à rien dans votre CV",
       "entry": "Une partie de votre CV qui n’existe pas ({text})",
       "heading": "Alex n’a pas pu confirmer ces éléments",
-      "copied": "Des mots repris d’une de vos anciennes lettres : « {text} ». Dites-le avec d’autres mots."
+      "copied": "Des mots repris d’une de vos anciennes lettres : « {text} ». Dites-le avec d’autres mots.",
+      "language": "Pas écrit en {text} : modifiez-le, ou demandez à Alex de le réécrire."
     },
     "changes": "Ce qu’Alex a modifié",
     "gaps": "Ce que demande le poste et que votre CV ne montre pas",

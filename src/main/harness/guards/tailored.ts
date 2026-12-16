@@ -2,6 +2,7 @@ import { z } from 'zod';
 import type { RewrittenSection, TailoredResume } from '@shared/application';
 import type { Job } from '@shared/job';
 import { checkClaims, type Claim } from './claims';
+import { notWrittenIn } from './script';
 import { factsOf, textsIn } from './truth';
 
 /** What the model answers. Only ids point to entries: it can't change what they say. */
@@ -135,6 +136,12 @@ export function checkTailored(
         claims.push(claim);
       }
     }
+  }
+  // Only what the model wrote: parts it left alone are copied from the base, in its language.
+  const copied = new Set(textsIn(base));
+  const rewritten = [resume.label, ...written].filter((text) => !copied.has(text));
+  if (notWrittenIn(rewritten, language)) {
+    claims.push({ kind: 'language', text: language });
   }
   return claims;
 }

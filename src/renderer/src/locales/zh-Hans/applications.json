@@ -106,7 +106,8 @@
       "placeholder": "{text}，在你的简历中没有对应内容",
       "entry": "你的简历中不存在的部分（{text}）",
       "heading": "Alex无法确认以下内容",
-      "copied": "取自你某封旧信的措辞：“{text}”。请换种说法。"
+      "copied": "取自你某封旧信的措辞：“{text}”。请换种说法。",
+      "language": "不是用{text}写的：请编辑，或让Alex重新写。"
     },
     "changes": "Alex做了哪些更改",
     "gaps": "职位要求但你的简历没有体现的内容",

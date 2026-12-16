@@ -106,7 +106,8 @@
       "placeholder": "{text}, que no corresponde a nada de tu currículum",
       "entry": "Una parte de tu currículum que no existe ({text})",
       "heading": "Alex no pudo confirmar esto",
-      "copied": "Palabras tomadas de una de tus cartas anteriores: «{text}». Dilo con otras palabras."
+      "copied": "Palabras tomadas de una de tus cartas anteriores: «{text}». Dilo con otras palabras.",
+      "language": "No está escrito en {text}: edítalo o pide a Alex que lo vuelva a escribir."
     },
     "changes": "Lo que cambió Alex",
     "gaps": "Lo que pide el empleo y tu currículum no muestra",

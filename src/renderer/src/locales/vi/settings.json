@@ -287,6 +287,7 @@
   },
   "data": {
     "title": "Tất cả dữ liệu",
+    "deleteIncomplete": "Alex không thể xóa hết: có thể một chương trình khác đang dùng một số tệp. Alex sẽ thử lại vào lần khởi động tới.",
     "description": "Mọi thứ Alex lưu đều ở trên máy tính này. Bạn có thể mang theo một bản sao, hoặc xóa tất cả.",
     "exportHint": "Xuất dữ liệu sẽ tạo một tệp ZIP gồm thông tin của bạn, CV, công việc, đơn ứng tuyển, câu trả lời đã lưu, cài đặt và các tài liệu Alex đã tạo. Tệp này không được mã hóa, vì vậy hãy cất giữ ở nơi an toàn. Khóa OpenRouter của bạn không có trong tệp.",
     "export": "Xuất tất cả dữ liệu",

@@ -1,4 +1,12 @@
-import { existsSync, mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import {
+  chmodSync,
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readdirSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, expect, it } from 'vitest';
@@ -31,7 +39,11 @@ beforeEach(() => {
   }
   writeFileSync(join(documents, 'Acme_Nurse_1', 'resume.pdf'), 'x');
 });
-afterEach(() => rmSync(folder, { recursive: true, force: true }));
+afterEach(() => {
+  if (existsSync(join(userData, 'browser-profile')))
+    chmodSync(join(userData, 'browser-profile'), 0o755);
+  rmSync(folder, { recursive: true, force: true });
+});
 
 it('does nothing unless a reset was asked for', () => {
   expect(applyReset({ userData, documents, now: () => 0 })).toBe(null);
@@ -83,3 +95,25 @@ it('ignores a request it cannot read', () => {
   expect(existsSync(join(userData, 'alex.db'))).toBe(true);
   expect(existsSync(join(userData, '.alex-reset'))).toBe(false);
 });
+
+it.skipIf(process.platform === 'win32')(
+  'deletes everything it can when one entry is held, and tries again on the next start',
+  () => {
+    // A folder whose files can't be removed, as when another program holds them.
+    chmodSync(join(userData, 'browser-profile'), 0o500);
+    requestReset(userData, { mode: 'delete', documents: true });
+    expect(applyReset({ userData, documents, now: () => 0 })).toBe('incomplete');
+    expect(readdirSync(userData).sort()).toEqual([
+      '.alex-reset',
+      'SingletonLock',
+      'browser-profile',
+    ]);
+    expect(existsSync(documents)).toBe(false);
+
+    // What the user makes before the next start stays: only what was left is tried again.
+    writeFileSync(join(userData, 'alex.db'), 'new');
+    chmodSync(join(userData, 'browser-profile'), 0o755);
+    expect(applyReset({ userData, documents, now: () => 0 })).toBe('delete');
+    expect(readdirSync(userData).sort()).toEqual(['SingletonLock', 'alex.db']);
+  },
+);

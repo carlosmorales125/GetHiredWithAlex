@@ -68,5 +68,10 @@
     "title": "अर्जांची यादी जतन करा",
     "fileType": "स्प्रेडशीट (CSV)",
     "name": "Alex applications.csv"
+  },
+  "saveData": {
+    "title": "Alex चा सर्व डेटा एक्सपोर्ट करा",
+    "fileType": "ZIP फाइल",
+    "name": "Alex डेटा {date}.zip"
   }
 }

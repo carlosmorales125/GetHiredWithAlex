@@ -20,5 +20,12 @@
     "button": "Probar el trabajo en segundo plano",
     "success": "El trabajo en segundo plano respondió en {ms, plural, one {# milisegundo} other {# milisegundos}}.",
     "failure": "El trabajo en segundo plano no respondió. Espera unos segundos y vuelve a probar."
+  },
+  "startOver": {
+    "button": "Empezar de nuevo…",
+    "title": "¿Empezar de nuevo?",
+    "text": "Alex mueve los datos que no puede leer a una carpeta aparte y vuelve a empezar sin nada guardado, como el primer día. Los documentos que Alex guardó para ti se quedan donde están.",
+    "confirm": "Empezar de nuevo",
+    "cancel": "Ahora no"
   }
 }

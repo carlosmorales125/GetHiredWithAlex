@@ -284,5 +284,20 @@
     "restart": "Restart Alex now",
     "bannerTitle": "New version: {version}",
     "later": "Not now"
+  },
+  "data": {
+    "title": "Your data",
+    "description": "Everything Alex keeps stays on this computer. You can take a copy with you, or delete it all.",
+    "exportHint": "Export makes a zip file with your details, resumes, jobs, applications, saved answers, settings and the documents Alex made. The file isn't encrypted, so keep it somewhere safe. Your OpenRouter key isn't in it.",
+    "export": "Export all data",
+    "saved": "Saved.",
+    "failed": "Alex couldn't save the file. Try again, or choose another folder.",
+    "unavailable": "Alex can't read its data right now, so there's nothing to export.",
+    "delete": "Delete all data…",
+    "deleteTitle": "Delete all data?",
+    "deleteText": "Alex deletes everything it keeps on this computer: your details, resumes, jobs, applications, saved answers, settings, your OpenRouter key and browser sign-ins. Then Alex starts again, as on the first day. This can’t be undone.",
+    "deleteDocuments": "Also delete the documents in {folder}",
+    "deleteConfirm": "Delete everything",
+    "keep": "Keep my data"
   }
 }

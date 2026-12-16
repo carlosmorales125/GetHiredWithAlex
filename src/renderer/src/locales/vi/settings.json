@@ -284,5 +284,20 @@
     "restart": "Khởi động lại Alex ngay",
     "bannerTitle": "Phiên bản mới: {version}",
     "later": "Để sau"
+  },
+  "data": {
+    "title": "Tất cả dữ liệu",
+    "description": "Mọi thứ Alex lưu đều ở trên máy tính này. Bạn có thể mang theo một bản sao, hoặc xóa tất cả.",
+    "exportHint": "Xuất dữ liệu sẽ tạo một tệp ZIP gồm thông tin của bạn, CV, công việc, đơn ứng tuyển, câu trả lời đã lưu, cài đặt và các tài liệu Alex đã tạo. Tệp này không được mã hóa, vì vậy hãy cất giữ ở nơi an toàn. Khóa OpenRouter của bạn không có trong tệp.",
+    "export": "Xuất tất cả dữ liệu",
+    "saved": "Đã lưu.",
+    "failed": "Alex không thể lưu tệp. Hãy thử lại, hoặc chọn thư mục khác.",
+    "unavailable": "Hiện Alex không đọc được dữ liệu của mình, nên không có gì để xuất.",
+    "delete": "Xóa tất cả dữ liệu…",
+    "deleteTitle": "Xóa tất cả dữ liệu?",
+    "deleteText": "Alex sẽ xóa mọi thứ đã lưu trên máy tính này: thông tin của bạn, CV, công việc, đơn ứng tuyển, câu trả lời đã lưu, cài đặt, khóa OpenRouter và thông tin đăng nhập trong trình duyệt. Sau đó Alex bắt đầu lại như ngày đầu tiên. Không thể hoàn tác thao tác này.",
+    "deleteDocuments": "Xóa cả các tài liệu trong {folder}",
+    "deleteConfirm": "Xóa tất cả",
+    "keep": "Giữ dữ liệu của tôi"
   }
 }

@@ -68,5 +68,10 @@
     "title": "আবেদনের তালিকা সংরক্ষণ করুন",
     "fileType": "স্প্রেডশিট (CSV)",
     "name": "Alex আবেদন.csv"
+  },
+  "saveData": {
+    "title": "Alex-এর সব ডেটা এক্সপোর্ট করুন",
+    "fileType": "ZIP ফাইল",
+    "name": "Alex ডেটা {date}.zip"
   }
 }

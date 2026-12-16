@@ -68,5 +68,10 @@
     "title": "Save the list of applications",
     "fileType": "Spreadsheet (CSV)",
     "name": "Alex applications.csv"
+  },
+  "saveData": {
+    "title": "Export all of Alex's data",
+    "fileType": "Zip file",
+    "name": "Alex data {date}.zip"
   }
 }

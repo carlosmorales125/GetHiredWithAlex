@@ -284,5 +284,20 @@
     "restart": "Mulai ulang Alex sekarang",
     "bannerTitle": "Versi baru: {version}",
     "later": "Nanti saja"
+  },
+  "data": {
+    "title": "Semua data",
+    "description": "Semua yang disimpan Alex tetap ada di komputer ini. Anda bisa membawa salinannya, atau menghapus semuanya.",
+    "exportHint": "Ekspor membuat file ZIP berisi data Anda, CV, lowongan, lamaran, jawaban tersimpan, pengaturan, dan dokumen yang dibuat Alex. File ini tidak dienkripsi, jadi simpan di tempat yang aman. Kunci OpenRouter Anda tidak termasuk di dalamnya.",
+    "export": "Ekspor semua data",
+    "saved": "Tersimpan.",
+    "failed": "Alex tidak bisa menyimpan file. Coba lagi, atau pilih folder lain.",
+    "unavailable": "Alex tidak bisa membaca datanya saat ini, jadi tidak ada yang bisa diekspor.",
+    "delete": "Hapus semua data…",
+    "deleteTitle": "Hapus semua data?",
+    "deleteText": "Alex menghapus semua yang disimpannya di komputer ini: data Anda, CV, lowongan, lamaran, jawaban tersimpan, pengaturan, kunci OpenRouter Anda, dan info masuk di browser. Lalu Alex mulai lagi, seperti di hari pertama. Ini tidak bisa dibatalkan.",
+    "deleteDocuments": "Hapus juga dokumen di {folder}",
+    "deleteConfirm": "Hapus semuanya",
+    "keep": "Simpan data saya"
   }
 }

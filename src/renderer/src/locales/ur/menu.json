@@ -68,5 +68,10 @@
     "title": "درخواستوں کی فہرست محفوظ کریں",
     "fileType": "اسپریڈشیٹ (CSV)",
     "name": "Alex applications.csv"
+  },
+  "saveData": {
+    "title": "Alex کا سارا ڈیٹا ایکسپورٹ کریں",
+    "fileType": "ZIP فائل",
+    "name": "Alex ڈیٹا {date}.zip"
   }
 }

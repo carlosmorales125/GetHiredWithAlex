@@ -4,6 +4,7 @@ import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { WorkerStatus } from '@shared/worker-protocol';
 import { Screen } from '@/components/screen';
+import { ConfirmButton } from '@/components/confirm-dialog';
 import { Button } from '@/components/ui/button';
 import { useAnnounce } from '@/lib/announcer';
 import { useAppInfo, useWorkerStatus } from '@/lib/queries';
@@ -99,6 +100,20 @@ export function Home({ takeFocus }: { takeFocus: boolean }) {
               )}
             </Row>
           </dl>
+        )}
+        {info.data && info.data.database !== 'ok' && (
+          <div className="mt-6">
+            <ConfirmButton
+              tone="danger"
+              title={t('startOver.title')}
+              message={t('startOver.text')}
+              confirmLabel={t('startOver.confirm')}
+              cancelLabel={t('startOver.cancel')}
+              onConfirm={() => void window.api.data.startOver()}
+            >
+              {t('startOver.button')}
+            </ConfirmButton>
+          </div>
         )}
       </section>
 

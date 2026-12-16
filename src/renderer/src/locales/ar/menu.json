@@ -68,5 +68,10 @@
     "title": "حفظ قائمة الطلبات",
     "fileType": "جدول بيانات (CSV)",
     "name": "طلبات Alex.csv"
+  },
+  "saveData": {
+    "title": "تصدير كل بيانات Alex",
+    "fileType": "ملف ZIP",
+    "name": "بيانات Alex {date}.zip"
   }
 }

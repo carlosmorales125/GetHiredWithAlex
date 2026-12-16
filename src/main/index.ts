@@ -47,6 +47,8 @@ import { SettingsService } from './services/settings-service';
 import { spawnWorker } from './services/spawn-worker';
 import { SystemService } from './services/system-service';
 import { FakeUpdater } from './services/fake-updater';
+import { buildExport } from './services/data-export';
+import { applyReset, requestReset } from './services/data-reset';
 import { canInstallUpdates, UpdateService, updaterKind } from './services/update-service';
 import { WorkerHost } from './services/worker-host';
 import { runStartup } from './startup';
@@ -498,6 +500,14 @@ async function start(environment: Environment): Promise<void> {
     log: (message) => console.warn(message),
   });
 
+  /** Quits the usual way, which stops the worker and closes the data, and starts Alex again. */
+  const restart = () => {
+    // Tests start the next copy themselves.
+    if (!environment.testHooks) app.relaunch();
+    keepRunning = () => false;
+    app.quit();
+  };
+
   registerHandlers(handle, {
     database: database ? 'ok' : databaseKey.state === 'locked' ? 'locked' : 'error',
     encrypted: database !== null && databaseKey.state === 'key',
@@ -523,6 +533,35 @@ async function start(environment: Environment): Promise<void> {
     focusApp: () => {
       app.focus({ steal: true });
       if (mainWindow) focusWindow(mainWindow);
+    },
+    data: {
+      info: () => ({ documentsFolder: environment.documentsFolder }),
+      export: async () => {
+        if (!database) return 'unavailable';
+        const date = new Date().toISOString().slice(0, 10);
+        return system.saveMade(
+          () =>
+            buildExport({
+              client: database.client,
+              documents: environment.documentsFolder,
+              version: app.getVersion(),
+            }),
+          {
+            title: i18n.t('menu:saveData.title'),
+            fileType: i18n.t('menu:saveData.fileType'),
+            name: i18n.t('menu:saveData.name', { date }),
+            extension: 'zip',
+          },
+        );
+      },
+      deleteAll: ({ documents }) => {
+        requestReset(app.getPath('userData'), { mode: 'delete', documents });
+        restart();
+      },
+      startOver: () => {
+        requestReset(app.getPath('userData'), { mode: 'aside', documents: false });
+        restart();
+      },
     },
     saveCsvWords: () => ({
       title: i18n.t('menu:saveCsv.title'),
@@ -614,6 +653,7 @@ async function start(environment: Environment): Promise<void> {
 
 /** Whether Alex keeps working in the tray once its window is closed. */
 let keepRunning = () => false;
+
 /** Keeps the tray's Pause or Resume up to date. */
 let queueChanged = () => {};
 
@@ -637,6 +677,13 @@ registerAppScheme();
 
 if (app.requestSingleInstanceLock()) {
   const environment = readEnvironment();
+  // Before the app is ready, when nothing has opened Alex's files yet.
+  try {
+    applyReset({ userData: app.getPath('userData'), documents: environment.documentsFolder });
+  } catch (error) {
+    const code = error instanceof Error && 'code' in error ? String(error.code) : 'unknown';
+    console.error(`Could not reset the data (${code})`);
+  }
   lockDownWebContents(environment.devServerUrl);
   app.on('window-all-closed', () => {
     // On macOS, apps stay open until the user quits them; elsewhere only with the tray on.

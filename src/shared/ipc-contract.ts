@@ -96,6 +96,17 @@ const modelNameSchema = z.string().min(1).max(300);
 /** Every request the renderer can make. Handlers are in src/main/ipc/. */
 export const ipcContract = {
   'app:info': { input: z.void(), output: appInfoSchema },
+  /** Where Alex keeps the user's documents, for "Delete all data" to name. */
+  'data:info': { input: z.void(), output: z.object({ documentsFolder: z.string() }) },
+  /** Asks where to save, then writes a zip of all data. `unavailable` when the data is closed. */
+  'data:export': {
+    input: z.void(),
+    output: z.enum(['saved', 'canceled', 'failed', 'unavailable']),
+  },
+  /** Deletes all data when Alex next starts, and restarts it. */
+  'data:delete': { input: z.strictObject({ documents: z.boolean() }), output: z.void() },
+  /** Moves the data Alex can't read aside when it next starts, and restarts it. */
+  'data:startOver': { input: z.void(), output: z.void() },
   /** Goes to the harness worker and back. */
   'app:ping': { input: z.void(), output: z.object({ roundTripMs: z.number() }) },
   'app:openLink': { input: externalLinkSchema, output: z.void() },

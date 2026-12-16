@@ -52,6 +52,13 @@ export function registerHandlers(
     /** Words for the save dialog, in the interface's language. */
     saveCopyWords: (format: 'pdf' | 'docx') => { title: string; fileType: string };
     saveCsvWords: () => { title: string; fileType: string; name: string };
+    /** Export, "Delete all data" and "Start over" (`services/data-export.ts`, `data-reset.ts`). */
+    data: {
+      info: () => { documentsFolder: string };
+      export: () => Promise<'saved' | 'canceled' | 'unavailable'>;
+      deleteAll: (input: { documents: boolean }) => void;
+      startOver: () => void;
+    };
   },
 ): void {
   const {
@@ -145,6 +152,10 @@ export function registerHandlers(
   handle('updates:install', () => services.updates.install());
   handle('queue:get', () => queue.view());
   handle('queue:pause', () => queue.pause());
+  handle('data:info', () => services.data.info());
+  handle('data:export', () => services.data.export().catch(() => 'failed' as const));
+  handle('data:delete', (input) => services.data.deleteAll(input));
+  handle('data:startOver', () => services.data.startOver());
   handle('queue:resume', () => queue.resume());
   handle('queue:online', () => queue.online());
   handle('queue:move', ({ jobId, direction }) => queue.move(jobId, direction));

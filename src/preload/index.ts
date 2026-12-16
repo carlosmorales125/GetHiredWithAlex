@@ -163,6 +163,12 @@ const api = {
     draft: (input: IpcInput<'personal:draft'>) => invoke('personal:draft', input),
     onChanged: subscribe('personal:changed'),
   },
+  data: {
+    info: () => invoke('data:info'),
+    export: () => invoke('data:export'),
+    deleteAll: (input: IpcInput<'data:delete'>) => invoke('data:delete', input),
+    startOver: () => invoke('data:startOver'),
+  },
   answers: {
     list: () => invoke('answers:list'),
     save: (input: IpcInput<'answers:save'>) => invoke('answers:save', input),

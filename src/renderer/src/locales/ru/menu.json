@@ -68,5 +68,10 @@
     "title": "Сохранить список заявок",
     "fileType": "Таблица (CSV)",
     "name": "Заявки Alex.csv"
+  },
+  "saveData": {
+    "title": "Экспорт всех данных Alex",
+    "fileType": "ZIP-файл",
+    "name": "Данные Alex {date}.zip"
   }
 }

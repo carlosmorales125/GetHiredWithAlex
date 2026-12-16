@@ -38,5 +38,20 @@
   "settings:local.save": "A verb on a button: connect to the local AI program.",
   "settings:local.test": "A verb on a button: try the connection.",
   "settings:models.change": "A verb on a button: change the model.",
-  "settings:appearance.spacingOption.loose": "Text spacing option, the widest of three: normal, relaxed, loose."
+  "settings:appearance.spacingOption.loose": "Text spacing option, the widest of three: normal, relaxed, loose.",
+  "applications:step.start": "Status line shown after the step named in the key has finished: it says what Alex is doing now, the next step. Not a description of the named step.",
+  "applications:step.assess_fit": "Status line shown after the step named in the key has finished: it says what Alex is doing now, the next step. Not a description of the named step.",
+  "applications:step.judge_fit": "Status line shown after the step named in the key has finished: it says what Alex is doing now, the next step. Not a description of the named step.",
+  "applications:step.fit_check": "Status line shown after the step named in the key has finished: it says what Alex is doing now, the next step. Not a description of the named step.",
+  "applications:step.select_resumes": "Status line shown after the step named in the key has finished: it says what Alex is doing now, the next step. Not a description of the named step.",
+  "applications:step.tailor_resume": "Status line shown after the step named in the key has finished: it says what Alex is doing now, the next step. Not a description of the named step.",
+  "applications:step.check_resume_truth": "Status line shown after the step named in the key has finished: it says what Alex is doing now, the next step. Not a description of the named step.",
+  "applications:step.write_cover_letter": "Status line shown after the step named in the key has finished: it says what Alex is doing now, the next step. Not a description of the named step.",
+  "applications:step.check_letter_truth": "Status line shown after the step named in the key has finished: it says what Alex is doing now, the next step. Not a description of the named step.",
+  "applications:step.review_documents": "Status line shown after the step named in the key has finished: it says what Alex is doing now, the next step. Not a description of the named step.",
+  "applications:step.pick_letter_style": "Status line shown after the step named in the key has finished: it says what Alex is doing now, the next step. Not a description of the named step.",
+  "applications:step.suggest_letter_style": "Status line shown after the step named in the key has finished: it says what Alex is doing now, the next step. Not a description of the named step.",
+  "applications:step.choose_letter_style": "Status line shown after the step named in the key has finished: it says what Alex is doing now, the next step. Not a description of the named step.",
+  "applications:review.problems.title": "A problem Alex found in a written document: the greeting or text names a person (such as 'Dear Ms. Smith') that the job posting doesn't name. {text} is that person's name.",
+  "personal:field.availability.salaryCurrency": "Label for the currency of the expected salary, with an example ISO code. The example may be a currency common for speakers of this language (EUR, INR, BRL…)."
 }

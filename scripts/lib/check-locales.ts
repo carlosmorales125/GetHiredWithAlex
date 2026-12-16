@@ -76,6 +76,19 @@ function argumentsOf(elements: MessageFormatElement[], found = new Set<string>()
   return found;
 }
 
+/** How long a message can look on screen: its longest plural or select form, placeholders as 6. */
+function shownLength(elements: MessageFormatElement[]): number {
+  let length = 0;
+  for (const element of elements) {
+    if (element.type === TYPE.literal) length += element.value.length;
+    else if (element.type === TYPE.tag) length += shownLength(element.children);
+    else if (element.type === TYPE.select || element.type === TYPE.plural) {
+      length += Math.max(...Object.values(element.options).map(({ value }) => shownLength(value)));
+    } else length += 6;
+  }
+  return length;
+}
+
 function readMessage(text: unknown): { args: string; text: string } | { problem: string } {
   if (typeof text !== 'string') return { problem: 'is not text' };
   if (text.trim() === '') return { problem: 'is empty' };
@@ -160,8 +173,9 @@ export function checkLocales(
           errors.push(`${code}/${key} uses the ${kind} word "${wrong}"`);
         }
       }
-      if (source.text.length > LONG_ENOUGH && result.text.length > LONGER * source.text.length) {
-        const times = (result.text.length / source.text.length).toFixed(1);
+      const [shown, original] = [shownLength(parse(result.text)), shownLength(parse(source.text))];
+      if (original > LONG_ENOUGH && shown > LONGER * original) {
+        const times = (shown / original).toFixed(1);
         warnings.push(`${code}/${key} is ${times} times as long as the English: check the layout`);
       }
       const recorded = sources?.[code]?.[key];

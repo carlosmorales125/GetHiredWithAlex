@@ -1009,7 +1009,8 @@
   "uses": [
    "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
    "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
-  ]
+  ],
+  "note": "Label for the currency of the expected salary, with an example ISO code. The example may be a currency common for speakers of this language (EUR, INR, BRL…)."
  },
  "field.availability.salaryPeriod": {
   "uses": [

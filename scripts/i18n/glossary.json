@@ -4,7 +4,13 @@
     {
       "id": "resume",
       "english": "\\bresumes?\\b",
-      "skip": ["jobs:queue.resume", "menu:tray.resume"],
+      "skip": [
+        "jobs:queue.paused",
+        "jobs:queue.resume",
+        "jobs:queue.waitForYou",
+        "menu:tray.resume",
+        "settings:queue.ask"
+      ],
       "forms": {
         "zh-Hans": ["简历"],
         "hi": ["रिज़्यूमे", "रिज्यूमे"],

@@ -101,3 +101,58 @@ describe('checkClaims', () => {
     expect(kinds('Leitung von 12 Pflegekräften.', german)).toEqual(['number: 12']);
   });
 });
+
+describe('checkClaims in scripts without capitals', () => {
+  const ja = { ...sources, language: 'ja' };
+  const hi = { ...sources, language: 'hi' };
+
+  it('finds a tool in Latin letters that the sources lack, in any case', () => {
+    expect(kinds('Epic EHRとkubernetesを使って、救急部門を運営しました。', ja)).toEqual([
+      'name: kubernetes',
+    ]);
+    expect(kinds('मैंने Epic EHR और Cerner का उपयोग किया।', hi)).toEqual(['name: Cerner']);
+  });
+
+  it('lets through Latin-script words from the resume or the posting', () => {
+    expect(kinds('Grady Health SystemでACLSとEpicを使いました。', ja)).toEqual([]);
+    expect(kinds('मैंने Peachtree Valley Medical Center में ACLS के साथ काम किया।', hi)).toEqual([]);
+  });
+});
+
+describe('checkClaims with numbers written as words', () => {
+  it.each([
+    ['en', 'Led a team of twelve nurses.', 'twelve'],
+    ['es', 'Dirigí un equipo de doce enfermeras.', 'doce'],
+    ['de', 'Leitete ein Team aus zwölf Pflegekräften.', 'zwölf'],
+    ['ru', 'Руководил командой из двенадцати медсестёр.', 'двенадцати'],
+    ['ja', '十二人の看護師チームを率いました。', '十二'],
+    ['zh-Hans', '带领十二名护士的团队。', '十二'],
+    ['hi', 'बारह नर्सों की टीम का नेतृत्व किया।', 'बारह'],
+    ['ar', 'قدت فريقًا من اثني عشر ممرضًا.', 'اثني عشر'],
+  ])('finds a number the resume lacks, written as a word in %s', (language, text, word) => {
+    expect(kinds(text, { ...sources, language })).toEqual([`number: ${word}`]);
+  });
+
+  it.each([
+    ['en', 'Led a team of nine nurses.'],
+    ['fr', 'J’ai dirigé une équipe de neuf infirmières.'],
+    ['ja', '九人の看護師チームを率いました。'],
+    ['te', 'తొమ్మిది మంది నర్సుల బృందానికి నాయకత్వం వహించాను.'],
+  ])('accepts a number the resume has, written as a word in %s', (language, text) => {
+    expect(kinds(text, { ...sources, language })).toEqual([]);
+  });
+
+  it('accepts a number the resume writes as a word, given in digits', () => {
+    const resume = { ...sources, resume: 'Led a team of twelve nurses.' };
+    expect(kinds('Led a team of 12 nurses.', resume)).toEqual([]);
+  });
+
+  it('never counts "one", or words that also mean something else', () => {
+    expect(kinds('One of the nurses who cut triage time.', sources)).toEqual([]);
+    expect(kinds('Năm 2019, tôi dẫn dắt 9 y tá.', { ...sources, language: 'vi' })).toEqual([
+      'number: 2019',
+    ]);
+    // 十分 is "very" in Chinese and Japanese.
+    expect(kinds('团队十分高效。', { ...sources, language: 'zh-Hans' })).toEqual([]);
+  });
+});

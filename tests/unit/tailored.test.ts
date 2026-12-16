@@ -123,4 +123,16 @@ describe('checkTailored', () => {
     const { resume } = assemble(base, answer());
     expect(checkTailored(resume, base, nurseJob, 'en')).toEqual([]);
   });
+
+  it.each([
+    ['ja', '救急看護師として、kubernetesで十五人のチームを管理しました。', '十五'],
+    ['hi', 'आपातकालीन नर्स के रूप में Cerner के साथ पंद्रह नहीं, बारह नर्सों का नेतृत्व किया।', 'बारह'],
+  ])('finds a made-up tool and number in a resume written in %s', (language, summary, number) => {
+    const { resume } = assemble(base, answer({ summary }));
+    const claims = checkTailored(resume, base, nurseJob, language);
+    expect(claims).toContainEqual({ kind: 'number', text: number });
+    expect(claims.filter(({ kind }) => kind === 'name').map(({ text }) => text)).toEqual([
+      language === 'ja' ? 'kubernetes' : 'Cerner',
+    ]);
+  });
 });

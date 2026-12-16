@@ -1,3 +1,4 @@
+import { numberWords, NUMBER_LANGUAGES } from './number-words';
 import { factsOf } from './truth';
 
 import type { ClaimProblem } from '@shared/application';
@@ -19,6 +20,12 @@ export interface ClaimSources {
 }
 
 const PLACEHOLDER = /\{\{\s*\w+\s*\}\}/g;
+/** Languages whose scripts have no capital letters to show names. */
+const WITHOUT_CAPITALS = /^(?:zh|ja|hi|mr|bn|te|ar|arz|ur)(?:-|$)/i;
+const SCRIPT_CHANGE =
+  /(\p{Script=Latin}(?=[\p{L}\p{M}](?<!\p{Script=Latin}))|[\p{L}\p{M}](?<!\p{Script=Latin})(?=\p{Script=Latin}))/gu;
+const NOT_LATIN = /[\p{L}\p{M}](?<![\p{Script=Latin}\p{Script=Inherited}])/u;
+const LATIN_WORD = /\p{Script=Latin}[\p{Script=Latin}\p{M}\p{N}'’&+#.-]*/gu;
 const NUMBER = /\p{Nd}+(?:[.,]\p{Nd}+)*/gu;
 const WORD = /[\p{L}\p{M}][\p{L}\p{M}\p{N}'’&+#.-]*/gu;
 /** Words that join the parts of a name, as in "University of Georgia". */
@@ -176,19 +183,40 @@ export function checkClaims(text: string, sources: ClaimSources): Claim[] {
   }
   const plain = text.replace(PLACEHOLDER, ' ');
 
-  const known = new Set(
-    [...sources.resume.replace(PLACEHOLDER, ' ').matchAll(NUMBER)].map(([n]) => digitsOf(n)),
-  );
+  const resumeText = sources.resume.replace(PLACEHOLDER, ' ');
+  const known = new Set([
+    ...[...resumeText.matchAll(NUMBER)].map(([n]) => digitsOf(n)),
+    // The resume may write a number as a word, in whatever language it is in.
+    ...numberWords(resumeText, NUMBER_LANGUAGES).map(({ value }) => String(value)),
+  ]);
   for (const [number] of plain.matchAll(NUMBER)) {
     if (!known.has(digitsOf(number))) add('number', number);
+  }
+  for (const { word, value } of numberWords(plain, [sources.language, 'en'])) {
+    if (!known.has(String(value))) add('number', word);
   }
 
   const all = `${sources.resume}\n${sources.job}`;
   const { hasFact } = factsOf(all);
   const words = new Set([...lower(all).matchAll(WORD)].map(([word]) => word.replace(/[.-]+$/, '')));
-  for (const { words: name, text: value } of nameRuns(plain, sources.language)) {
+  // Japanese and Chinese put no space between "EHR" and the next word: split where scripts change.
+  // A text left in English inside such a document has capitals to go by; one in the document's
+  // own script has at least one letter that isn't Latin.
+  const caseless = WITHOUT_CAPITALS.test(sources.language) && NOT_LATIN.test(plain);
+  const scan = caseless ? plain.replace(SCRIPT_CHANGE, '$1 ') : plain;
+  for (const { words: name, text: value } of nameRuns(scan, sources.language)) {
     const backed = name.every((word) => JOINER.test(word) || words.has(lower(word)));
     if (!backed && !hasFact(value)) add('name', value);
+  }
+  // Scripts without capitals can't show names, but a tool or company made up in Latin letters can
+  // still be found: any Latin word must be in the sources, whatever its case.
+  if (caseless) {
+    const named = found.filter(({ kind }) => kind === 'name').map(({ text }) => text);
+    for (const [match] of scan.matchAll(LATIN_WORD)) {
+      const word = match.replace(/[.-]+$/, '');
+      if (word.length < 2 || named.some((name) => name.split(' ').includes(word))) continue;
+      if (!words.has(lower(word)) && !hasFact(word)) add('name', word);
+    }
   }
 
   const { hasFact: inResume } = factsOf(sources.resume);

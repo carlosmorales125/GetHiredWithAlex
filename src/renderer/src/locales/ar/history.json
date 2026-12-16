@@ -1,0 +1,52 @@
+{
+  "title": "السجل",
+  "lead": "كل طلب توظيف بدأته، وما آل إليه، وكم كلّف.",
+  "empty": "لا توجد طلبات بعد. عندما يُعِدّ Alex المستندات لوظيفة ما، يظهر الطلب هنا.",
+  "totals": {
+    "title": "الإجماليات",
+    "week": "هذا الأسبوع",
+    "month": "هذا الشهر",
+    "added": "بدأت",
+    "sent": "أُرسلت",
+    "cost": "التكلفة"
+  },
+  "filter": "عرض",
+  "filters": {
+    "all": "كل الطلبات",
+    "in_progress": "قيد التنفيذ",
+    "submitted": "مُرسَل",
+    "interviewing": "في مرحلة المقابلات",
+    "offer": "عرض عمل",
+    "rejected": "مرفوض",
+    "not_a_match": "غير مناسب"
+  },
+  "search": "البحث حسب الوظيفة أو الشركة",
+  "count": "{shown, plural, zero {عرض # من {total, number}} one {عرض # من {total, number}} two {عرض # من {total, number}} few {عرض # من {total, number}} many {عرض # من {total, number}} other {عرض # من {total, number}}}",
+  "caption": "طلباتك، الأحدث أولًا",
+  "column": {
+    "job": "الوظيفة",
+    "company": "الشركة",
+    "status": "الحالة",
+    "added": "تاريخ البدء",
+    "sent": "تاريخ الإرسال",
+    "cost": "التكلفة (بالدولار الأمريكي)",
+    "notes": "ملاحظات"
+  },
+  "status": {
+    "waiting": "في الانتظار",
+    "working": "Alex يعمل عليه",
+    "documents_ready": "المستندات جاهزة",
+    "applying": "جارٍ التقديم",
+    "submitted": "مُرسَل",
+    "interviewing": "في مرحلة المقابلات",
+    "offer": "عرض عمل",
+    "rejected": "مرفوض",
+    "not_a_match": "غير مناسب"
+  },
+  "notSent": "ليس بعد",
+  "csv": {
+    "button": "الحفظ كجدول بيانات (CSV)",
+    "saved": "تم حفظ القائمة.",
+    "error": "تعذّر على Alex حفظ القائمة. يُرجى تجربة مجلد آخر."
+  }
+}

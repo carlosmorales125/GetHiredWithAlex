@@ -1,0 +1,161 @@
+{
+  "title": "Lebensläufe",
+  "lead": "Alex beginnt jede Bewerbung mit diesen Lebensläufen. Fügen Sie die Lebensläufe hinzu, die Sie haben, zum Beispiel einen für jede Art von Job, die Sie suchen.",
+  "add": {
+    "title": "Lebenslauf hinzufügen",
+    "formats": "PDF, Word (DOCX), TXT oder Markdown, jeweils bis zu 20 MB.",
+    "choose": "Dateien auswählen",
+    "drop": "Sie können Dateien auch hierher ziehen.",
+    "reading": "{file} wird geöffnet …",
+    "added": "{file} wurde hinzugefügt.",
+    "local": "Alex liest sie mit {model} auf Ihrem Computer.",
+    "remote": "Alex liest sie mit {model}, das nicht auf Ihrem Computer läuft. Alex entfernt zuerst den gefundenen Namen sowie gefundene E-Mail-Adressen, Telefonnummern und Postanschriften. Der restliche Text wird gesendet, einschließlich Arbeitgebern, Schulen und Daten.",
+    "noModel": "Es ist noch kein KI-Modell eingerichtet. Sie können jetzt Dateien hinzufügen und die Angaben selbst ausfüllen oder zuerst ein Modell einrichten.",
+    "setUp": "Modell einrichten"
+  },
+  "problem": {
+    "unsupported": "{file}: Alex kann diese Art von Datei nicht öffnen. Speichern Sie sie als PDF, DOCX oder TXT und fügen Sie sie erneut hinzu.",
+    "too_big": "{file}: Diese Datei ist größer als 20 MB. Speichern Sie eine kleinere Kopie und fügen Sie diese hinzu.",
+    "locked": "{file}: Diese Datei hat ein Passwort. Speichern Sie eine Kopie ohne Passwort und fügen Sie diese hinzu.",
+    "damaged": "{file}: Diese Datei ist beschädigt und kann nicht geöffnet werden. Speichern Sie sie erneut aus dem Programm, mit dem Sie sie erstellt haben.",
+    "no_text": "{file}: Diese Datei enthält keinen Text. Vielleicht ist sie ein Scan oder ein Foto. Fügen Sie das Dokument hinzu, aus dem sie erstellt wurde.",
+    "too_long": "{file}: Dieser Text ist zu lang für einen Lebenslauf. Fügen Sie eine Datei hinzu, die nur Ihren Lebenslauf enthält.",
+    "failed": "{file}: Alex konnte diese Datei nicht speichern. Prüfen Sie, ob noch genug Speicherplatz frei ist, und fügen Sie sie erneut hinzu.",
+    "too_many": "{file}: Alex bewahrt bis zu 30 frühere Anschreiben auf. Löschen Sie eines, um ein weiteres hinzuzufügen."
+  },
+  "list": {
+    "title": "Ihre Lebensläufe",
+    "empty": "Noch keine Lebensläufe.",
+    "default": "Standard",
+    "from": "Aus {file}",
+    "ready": "Bereit",
+    "checks": "{count, plural, one {Bereit, # Punkt zu prüfen} other {Bereit, # Punkte zu prüfen}}",
+    "waiting": "Wartet, bis er an der Reihe ist",
+    "reading": "Alex liest diesen Lebenslauf",
+    "stopped": "Alex hat aufgehört, bevor dieser Lebenslauf fertig war.",
+    "edit": "Bearbeiten",
+    "rename": "Umbenennen",
+    "makeDefault": "Als Standard festlegen",
+    "duplicate": "Duplizieren",
+    "delete": "Löschen",
+    "stop": "Stoppen",
+    "again": "Erneut versuchen",
+    "byHand": "Selbst ausfüllen",
+    "error": "Das hat nicht funktioniert. Versuchen Sie es erneut."
+  },
+  "news": {
+    "ready": "{name} ist bereit.",
+    "failed": "Alex konnte {name} nicht lesen.",
+    "default": "{name} ist jetzt der Standard.",
+    "duplicated": "{name} wurde dupliziert.",
+    "deleted": "{name} wurde gelöscht.",
+    "renamed": "Umbenannt in {name}."
+  },
+  "rename": {
+    "title": "Diesen Lebenslauf umbenennen",
+    "message": "Nur Sie sehen diesen Namen.",
+    "label": "Name",
+    "save": "Umbenennen",
+    "cancel": "Abbrechen"
+  },
+  "delete": {
+    "title": "„{name}“ löschen?",
+    "message": "Dadurch werden der Lebenslauf und die Kopie der Originaldatei in Alex gelöscht. Ihre eigene Datei bleibt, wo sie ist.",
+    "newDefault": "Lebenslauf, der stattdessen als Standard dient",
+    "confirm": "Löschen",
+    "cancel": "Behalten"
+  },
+  "editor": {
+    "back": "Alle Lebensläufe",
+    "saving": "Änderungen werden beim Tippen gespeichert.",
+    "saveError": "Ihre letzte Änderung konnte nicht gespeichert werden. Prüfen Sie, ob noch genug Speicherplatz frei ist, und ändern Sie dann etwas, um es erneut zu versuchen.",
+    "gone": "Diesen Lebenslauf gibt es nicht mehr.",
+    "original": "Text der Originaldatei",
+    "add": "Hinzufügen",
+    "up": "Nach oben",
+    "down": "Nach unten",
+    "remove": "Entfernen",
+    "undo": "Rückgängig",
+    "removed": "Entfernt."
+  },
+  "checks": {
+    "title": "Bitte prüfen",
+    "unsupported": "Alex hat das geschrieben, aber es steht nicht in Ihrer Datei. Korrigieren oder entfernen Sie es, falls es falsch ist:",
+    "missing": "Diese Zeilen Ihrer Datei fehlen unten möglicherweise:",
+    "done": "Ich habe sie geprüft"
+  },
+  "section": {
+    "basics": "Über Sie",
+    "work": "Berufserfahrung",
+    "education": "Ausbildung",
+    "skills": "Kenntnisse",
+    "projects": "Projekte",
+    "certifications": "Lizenzen und Zertifikate",
+    "awards": "Auszeichnungen",
+    "languages": "Sprachen",
+    "other": "Weitere Abschnitte"
+  },
+  "entry": {
+    "work": "Job {number}",
+    "education": "Schule {number}",
+    "skills": "Kenntnisgruppe {number}",
+    "projects": "Projekt {number}",
+    "certifications": "Lizenz oder Zertifikat {number}",
+    "awards": "Auszeichnung {number}",
+    "languages": "Sprache {number}",
+    "other": "Abschnitt {number}"
+  },
+  "addEntry": {
+    "work": "Job hinzufügen",
+    "education": "Schule hinzufügen",
+    "skills": "Kenntnisgruppe hinzufügen",
+    "projects": "Projekt hinzufügen",
+    "certifications": "Lizenz oder Zertifikat hinzufügen",
+    "awards": "Auszeichnung hinzufügen",
+    "languages": "Sprache hinzufügen",
+    "other": "Abschnitt hinzufügen"
+  },
+  "field": {
+    "fullName": "Vollständiger Name",
+    "label": "Berufsbezeichnung",
+    "email": "E-Mail-Adresse",
+    "phone": "Telefonnummer",
+    "place": "Ort",
+    "links": "Links, einer pro Zeile",
+    "summary": "Profil",
+    "company": "Arbeitgeber",
+    "position": "Jobtitel",
+    "start": "Beginn",
+    "end": "Ende",
+    "institution": "Schule",
+    "degree": "Abschluss",
+    "field": "Fachrichtung",
+    "group": "Gruppenname (optional)",
+    "keywords": "Kenntnisse, eine pro Zeile",
+    "name": "Name",
+    "url": "Webadresse",
+    "issuer": "Ausgestellt von",
+    "date": "Datum",
+    "award": "Auszeichnung",
+    "language": "Sprache",
+    "level": "Niveau",
+    "heading": "Überschrift"
+  },
+  "points": {
+    "highlights": {
+      "label": "Was Sie getan haben",
+      "item": "Punkt {number}",
+      "add": "Punkt hinzufügen"
+    },
+    "details": {
+      "label": "Details",
+      "item": "Detail {number}",
+      "add": "Detail hinzufügen"
+    },
+    "items": {
+      "label": "Inhalt",
+      "item": "Zeile {number}",
+      "add": "Zeile hinzufügen"
+    }
+  }
+}

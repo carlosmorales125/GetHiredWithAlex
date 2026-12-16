@@ -1,0 +1,40 @@
+{
+  "appName": "Alex",
+  "windowTitle": "{screen} – Alex",
+  "skipToContent": "Zum Inhalt springen",
+  "nav": {
+    "label": "Hauptnavigation",
+    "home": "Start",
+    "jobs": "Jobs",
+    "history": "Verlauf",
+    "resumes": "Lebensläufe",
+    "details": "Ihre Angaben",
+    "settings": "Einstellungen",
+    "about": "Über"
+  },
+  "restarted": {
+    "message": "Alex wurde nach einem Problem neu gestartet. Ihre Arbeit ist gespeichert.",
+    "dismiss": "Schließen"
+  },
+  "opensInBrowser": "(öffnet sich in Ihrem Browser)",
+  "loadError": "Alex konnte diese Informationen nicht laden. Schließen Sie Alex und öffnen Sie die App erneut.",
+  "providerNotice": {
+    "title": "Ihre Daten und KI-Anbieter",
+    "text": "Alex nutzt einen KI-Anbieter außerhalb Ihres Computers ({who, select, openrouter {OpenRouter und der Host des Modells} local {der von Ihnen eingerichtete KI-Server} other {OpenRouter, der Host des Modells und der von Ihnen eingerichtete KI-Server}}). Ihr beruflicher Werdegang, Ihre Ausbildung, Ihre Fähigkeiten, Ihre Antworten auf Bewerbungsfragen und der Inhalt von Jobseiten werden für diese Arbeit an sie gesendet. Alex behält Ihre Kontaktdaten, Ihre Adresse und Ihre demografischen Angaben auf Ihrem Computer, aber alles, was gesendet wird, kann von diesen Anbietern nach ihren eigenen Richtlinien gespeichert werden. Für volle Privatsphäre nutzen Sie lokale Modelle.",
+    "understand": "Verstanden",
+    "openRouterPrivacy": "Datenschutzeinstellungen von OpenRouter",
+    "providers": "KI-Anbieter wählen",
+    "private": "Privater Modus: Nichts verlässt Ihren Computer.",
+    "beforeTitle": "Bevor Alex Dokumente erstellt",
+    "prepare": "Verstanden, Dokumente erstellen",
+    "notNow": "Nicht jetzt",
+    "beforeFill": "Bevor Alex das Formular ausfüllt",
+    "fill": "Verstanden, für mich ausfüllen"
+  },
+  "reportTranslation": {
+    "link": "Übersetzungsfehler melden",
+    "opensMail": "(öffnet Ihr E-Mail-Programm)",
+    "subject": "Alex: ein Übersetzungsfehler in {language}",
+    "body": "Sprache: {language} ({code})\nAlex-Version: {version}\nBildschirm:\nDer Text, wie er jetzt ist:\nWas dort stehen sollte:\n"
+  }
+}

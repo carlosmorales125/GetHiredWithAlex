@@ -108,7 +108,8 @@
   "uses": [
    "src/renderer/src/components/add-files.tsx: ? t(`problem.${problem}`, { file: file.name })",
    "src/renderer/src/components/add-files.tsx: <ProblemText>{t(`problem.${problem}`, { file })}</ProblemText>"
-  ]
+  ],
+  "note": "Shown when the user adds a past cover letter (letters share these file problems with resumes)."
  },
  "list.title": {
   "uses": [

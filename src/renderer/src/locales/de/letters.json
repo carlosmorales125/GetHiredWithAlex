@@ -1,0 +1,104 @@
+{
+  "title": "Anschreiben",
+  "about": "Fügen Sie Anschreiben hinzu, die Sie früher verfasst haben, und Alex schreibt neue so, wie Sie es tun: mit Ihrem Ton, Ihrer Länge, Ihrer Anrede und Ihrer Grußformel. Alex lernt nur, wie sie klingen. Die Fakten in einem neuen Anschreiben kommen weiterhin aus Ihrem Lebenslauf.",
+  "add": {
+    "title": "Frühere Anschreiben hinzufügen",
+    "formats": "PDF, Word (DOCX), TXT oder Markdown, jeweils bis zu 20 MB. Alex bewahrt bis zu 30 auf.",
+    "choose": "Anschreiben auswählen",
+    "drop": "Sie können Dateien auch in dieses Feld ziehen.",
+    "reading": "{file} wird geöffnet …",
+    "added": "{file} wurde hinzugefügt.",
+    "local": "Alex liest sie mit {model} auf Ihrem Computer.",
+    "remote": "Alex liest sie mit {model}, das nicht auf Ihrem Computer läuft. Alex entfernt zuerst die gefundenen Namen, Unternehmen, E-Mail-Adressen und Telefonnummern. Der restliche Text wird einmal gesendet, um Ihren Stil zu lernen.",
+    "noModel": "Es ist noch kein KI-Modell eingerichtet. Sie können jetzt Anschreiben hinzufügen. Alex liest sie, sobald ein Modell eingerichtet ist.",
+    "setUp": "Modell einrichten"
+  },
+  "problem": {
+    "unsupported": "{file}: Alex kann diese Art von Datei nicht öffnen. Speichern Sie sie als PDF, DOCX oder TXT und fügen Sie sie erneut hinzu.",
+    "too_big": "{file}: Diese Datei ist größer als 20 MB. Speichern Sie eine kleinere Kopie und fügen Sie diese hinzu.",
+    "locked": "{file}: Diese Datei hat ein Passwort. Speichern Sie eine Kopie ohne Passwort und fügen Sie diese hinzu.",
+    "damaged": "{file}: Diese Datei ist beschädigt und kann nicht geöffnet werden. Speichern Sie sie erneut aus dem Programm, mit dem Sie sie erstellt haben.",
+    "no_text": "{file}: Diese Datei enthält keinen Text. Vielleicht ist sie ein Scan oder ein Foto. Fügen Sie das Dokument hinzu, aus dem sie erstellt wurde.",
+    "too_long": "{file}: Dieser Text ist zu lang für ein Anschreiben. Fügen Sie eine Datei mit nur einem Anschreiben hinzu.",
+    "too_many": "{file}: Alex bewahrt bis zu 30 frühere Anschreiben auf. Löschen Sie eines, um ein weiteres hinzuzufügen.",
+    "failed": "{file}: Alex konnte diese Datei nicht speichern. Prüfen Sie, ob noch genug Speicherplatz frei ist, und fügen Sie sie erneut hinzu."
+  },
+  "letters": {
+    "title": "Ihre früheren Anschreiben",
+    "reading": "Alex liest es",
+    "failed": "Alex konnte es nicht lesen",
+    "learned": "Gelernt",
+    "readAgain": "Erneut lesen",
+    "remove": "Löschen",
+    "removeTitle": "Dieses Anschreiben löschen?",
+    "removeMessage": "{file} wird aus Alex gelöscht. Der daraus gelernte Stil bleibt erhalten.",
+    "removed": "{file} wurde gelöscht."
+  },
+  "styles": {
+    "title": "Ihre Stile",
+    "none": "Noch keine Stile. Bis Sie Anschreiben hinzufügen, schreibt Alex im Stil unten.",
+    "name": "Name dieses Stils",
+    "unnamed": "Stil {number}",
+    "nameThem": "Alex hat {count, plural, one {# Stil} other {# verschiedene Stile}} in Ihren Anschreiben gefunden. Geben Sie jedem einen Namen, damit Sie sie unterscheiden können, und wählen Sie den, den Alex verwendet, wenn Sie nichts anderes sagen.",
+    "summary": "{tone, select, formal {Förmlich} warm {Herzlich und persönlich} plain {Schlicht und direkt} other {Lebhaft}}, etwa {words, number} Wörter in {paragraphs, plural, one {# Absatz} other {# Absätzen}}. {opening, select, why_company {Beginnt damit, was am Unternehmen reizt} about_me {Beginnt damit, wer Sie sind} the_role {Beginnt mit der Nennung des Jobs} other {Beginnt mit einer kurzen Geschichte}} und {body, select, achievements {nennt Ergebnisse.} story {erzählt ein Beispiel als Geschichte.} skills {geht die Fähigkeiten durch.} other {listet Punkte auf.}}",
+    "greeting": "Anrede: „{text}“",
+    "signOff": "Grußformel: „{text}“",
+    "phrases": "Formulierungen, die Sie mögen: {list}",
+    "letters": "Gelernt aus {count, plural, one {# Anschreiben} other {# Anschreiben}}",
+    "default": "Standardmäßig verwendet",
+    "makeDefault": "Als Standard verwenden",
+    "madeDefault": "{name} wird jetzt standardmäßig verwendet.",
+    "change": "Diesen Stil ändern",
+    "remove": "Stil löschen",
+    "removeTitle": "Diesen Stil löschen?",
+    "removeMessage": "{name} und {count, plural, one {das Anschreiben} other {die # Anschreiben}}, aus denen er gelernt wurde, werden aus Alex gelöscht.",
+    "removed": "{name} wurde gelöscht."
+  },
+  "field": {
+    "tone": "Ton",
+    "opening": "Wie es beginnt",
+    "body": "Was das Anschreiben trägt",
+    "words": "Wörter, etwa",
+    "paragraphs": "Absätze",
+    "greeting": "Anrede",
+    "greetingHint": "[name] steht für den Namen der Person, an die Sie schreiben.",
+    "signOff": "Grußformel"
+  },
+  "tone": {
+    "formal": "Förmlich",
+    "warm": "Herzlich und persönlich",
+    "plain": "Schlicht und direkt",
+    "lively": "Lebhaft"
+  },
+  "opening": {
+    "why_company": "Was am Unternehmen reizt",
+    "about_me": "Wer Sie sind",
+    "the_role": "Der Job, auf den Sie sich bewerben",
+    "story": "Eine kurze Geschichte"
+  },
+  "body": {
+    "achievements": "Ergebnisse",
+    "story": "Ein Beispiel, als Geschichte erzählt",
+    "skills": "Fähigkeiten",
+    "bullets": "Eine Liste von Punkten"
+  },
+  "length": {
+    "short": "Kurz, etwa 200 Wörter",
+    "medium": "Mittel, etwa 320 Wörter",
+    "long": "Lang, etwa 450 Wörter"
+  },
+  "choice": {
+    "legend": "Für jedes neue Anschreiben",
+    "default": "Den Standardstil verwenden",
+    "suggest": "Alex den passenden Stil für den Job vorschlagen lassen",
+    "ask": "Jedes Mal fragen"
+  },
+  "builtIn": {
+    "title": "Ohne frühere Anschreiben",
+    "about": "Alex verwendet diesen Stil, wenn Sie keine Stile haben oder ihn für einen Job wählen.",
+    "name": "Der eigene Stil von Alex",
+    "tone": "Ton",
+    "length": "Länge"
+  },
+  "keep": "Behalten"
+}

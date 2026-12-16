@@ -1,0 +1,268 @@
+{
+  "title": "Einstellungen",
+  "contents": "Auf dieser Seite",
+  "saveError": "Diese Änderung konnte nicht gespeichert werden. Versuchen Sie es erneut.",
+  "providers": {
+    "title": "KI-Anbieter",
+    "description": "Alex braucht ein KI-Modell zum Schreiben. Nutzen Sie OpenRouter über das Internet, ein Modell auf Ihrem eigenen Computer oder beides."
+  },
+  "openRouter": {
+    "title": "OpenRouter",
+    "description": "Mit OpenRouter kann Alex KI-Modelle vieler Unternehmen nutzen, auch kostenlose. Sie brauchen ein OpenRouter-Konto, das kostenlos erstellt werden kann.",
+    "connect": "Mit OpenRouter verbinden",
+    "waiting": "Ihr Browser ist geöffnet. Melden Sie sich bei OpenRouter an, erlauben Sie Alex den Zugriff und kehren Sie dann hierher zurück.",
+    "cancel": "Abbrechen",
+    "connected": "Verbunden mit dem Schlüssel, der auf {ending} endet",
+    "connectedAnnouncement": "Alex ist mit OpenRouter verbunden.",
+    "notSaved": "Alex vergisst diesen Schlüssel, wenn Sie die App schließen.",
+    "freeRequests": "Verbleibende kostenlose Anfragen heute",
+    "freeRequestsValue": "{remaining} von {limit}",
+    "usage": "Mit diesem Schlüssel ausgegeben",
+    "limitRemaining": "Mit diesem Schlüssel noch verfügbar",
+    "expires": "Schlüssel läuft ab",
+    "check": "Schlüssel testen",
+    "checkSuccess": "Der Schlüssel funktioniert.",
+    "remove": "Schlüssel entfernen",
+    "removed": "Der Schlüssel wurde von diesem Computer entfernt.",
+    "manage": "Ihre Schlüssel bei OpenRouter verwalten",
+    "privacy": "Wenn Alex mit einem OpenRouter-Modell schreibt, gehen Ihr Lebenslauf und die Stellenbeschreibung an OpenRouter und an das Unternehmen, das das Modell betreibt. Manche kostenlosen Modelle können diesen Text speichern oder daraus lernen.",
+    "privacyLink": "Ihre Datenschutzeinstellungen bei OpenRouter prüfen",
+    "weakProtection": "Dieser Computer hat keinen Schlüsselbund, daher kann Alex einen gespeicherten Schlüssel nicht gut schützen. Alex vergisst den Schlüssel, wenn Sie die App schließen, es sei denn, Sie entscheiden sich, ihn zu speichern.",
+    "noProtection": "Dieser Computer kann den Schlüssel nicht verschlüsseln, daher vergisst Alex ihn, wenn Sie die App schließen.",
+    "rememberWeak": "Schlüssel trotzdem speichern",
+    "use": "OpenRouter nutzen"
+  },
+  "paste": {
+    "open": "Stattdessen einen API-Schlüssel einfügen",
+    "openReplace": "Schlüssel ersetzen",
+    "step1": "Melden Sie sich bei OpenRouter an und öffnen Sie die Seite „Keys“.",
+    "step2": "Wählen Sie „Create Key“, geben Sie ihm einen Namen wie Alex und kopieren Sie ihn.",
+    "step3": "Fügen Sie ihn unten ein.",
+    "link": "Seite „Keys“ öffnen",
+    "label": "API-Schlüssel",
+    "save": "Schlüssel speichern",
+    "saving": "Schlüssel wird geprüft"
+  },
+  "removeDialog": {
+    "title": "Den Schlüssel, der auf {ending} endet, entfernen?",
+    "message": "Alex kann OpenRouter erst wieder nutzen, wenn Sie sich erneut verbinden. Der Schlüssel bleibt außerdem in Ihrem OpenRouter-Konto aktiv, bis Sie ihn dort löschen.",
+    "confirm": "Schlüssel entfernen",
+    "cancel": "Schlüssel behalten"
+  },
+  "problem": {
+    "bad_key": "OpenRouter hat diesen Schlüssel nicht akzeptiert. Prüfen Sie, ob Sie ihn vollständig kopiert haben und ob er nicht gelöscht oder abgelaufen ist.",
+    "offline": "Alex konnte OpenRouter nicht erreichen. Prüfen Sie Ihre Internetverbindung und versuchen Sie es erneut.",
+    "service": "OpenRouter hat gerade ein Problem. Versuchen Sie es in ein paar Minuten erneut.",
+    "denied": "Alex hat keinen Zugriff erhalten. Um sich zu verbinden, wählen Sie erneut „Mit OpenRouter verbinden“ und erlauben Sie Alex den Zugriff in Ihrem Browser.",
+    "timeout": "Die Anmeldung hat zu lange gedauert und wurde abgebrochen. Versuchen Sie es erneut, wenn Sie bereit sind.",
+    "cancelled": "Die Anmeldung wurde abgebrochen.",
+    "browser": "Alex konnte Ihren Browser nicht öffnen. Sie können stattdessen einen API-Schlüssel einfügen.",
+    "unknown": "Etwas ist schiefgelaufen, und der Schlüssel wurde nicht geändert. Versuchen Sie es erneut."
+  },
+  "local": {
+    "title": "Modelle auf Ihrem Computer",
+    "description": "Ein kostenloses Programm wie Ollama oder LM Studio kann KI-Modelle auf Ihrem eigenen Computer ausführen. Mit einem Modell, das dort läuft, verlässt nichts, was Sie schreiben, Ihren Computer, und es fallen keine Kosten pro Nutzung an. Das funktioniert am besten auf einem Computer mit 16 GB Arbeitsspeicher oder mehr.",
+    "use": "Modelle auf meinem Computer nutzen",
+    "found": "{server} läuft auf diesem Computer.",
+    "useFound": "{server} nutzen",
+    "server": "Programm",
+    "kind": {
+      "ollama": "Ollama",
+      "lmstudio": "LM Studio",
+      "custom": "Anderes Programm"
+    },
+    "customHint": "Jedes Programm mit einer OpenAI-kompatiblen Adresse funktioniert, etwa llama.cpp, Jan oder LocalAI.",
+    "address": "Adresse",
+    "key": "API-Schlüssel (nur wenn das Programm danach fragt)",
+    "keepKey": "Ein Schlüssel ist gespeichert. Lassen Sie dieses Feld leer, um ihn zu behalten.",
+    "save": "Verbinden",
+    "addressProblem": {
+      "invalid": "Das ist keine Webadresse, die Alex nutzen kann. Sie sollte etwa so aussehen: {example}.",
+      "needs_https": "Alex sendet Ihren Lebenslauf an diese Adresse. Daher muss sie mit https:// beginnen, weil sie außerhalb Ihres lokalen Netzwerks liegt."
+    },
+    "networkWarning": "Das ist ein anderer Computer in Ihrem Netzwerk. Ihr Lebenslauf und die Stellenbeschreibung werden an ihn gesendet.",
+    "internetWarning": "Diese Adresse liegt im Internet. Ihr Lebenslauf und die Stellenbeschreibung werden an den gesendet, der sie betreibt.",
+    "checking": "Suche nach Modellen",
+    "state": {
+      "running": "{count, plural, =0 {Verbunden, aber noch keine Modelle installiert} one {Verbunden, mit # Modell} other {Verbunden, mit # Modellen}}",
+      "not_running": "Unter dieser Adresse antwortet nichts. Öffnen Sie {server} und prüfen Sie dann erneut.",
+      "needs_key": "Dieses Programm verlangt einen API-Schlüssel. Geben Sie ihn oben ein.",
+      "not_recognized": "Unter dieser Adresse antwortet etwas, aber es ist nicht {server}."
+    },
+    "checkAgain": "Erneut prüfen",
+    "models": "Installierte Modelle",
+    "test": "Testen",
+    "testing": "{model} wird getestet",
+    "stopTest": "Test stoppen",
+    "testDone": "{model} wurde getestet.",
+    "testFailed": "{model} konnte nicht getestet werden. Prüfen Sie, ob das Programm läuft und Alex nicht gerade beschäftigt ist.",
+    "downloads": "Modell herunterladen",
+    "downloadsHint": "Diese Modelle passen zu diesem Computer. Größere schreiben meist besser und laufen langsamer.",
+    "download": "{model} herunterladen",
+    "downloadSize": "{size} Download",
+    "downloadTitle": "{model} herunterladen?",
+    "downloadMessage": "Ollama lädt {size} von ollama.com herunter. Das kann eine Weile dauern und belegt so viel Platz auf Ihrem Datenträger.",
+    "downloadConfirm": "Herunterladen",
+    "downloadCancel": "Nicht jetzt",
+    "downloading": "{model} wird heruntergeladen",
+    "stopDownload": "Download stoppen",
+    "downloadDone": "{model} ist einsatzbereit.",
+    "downloadFailed": "{model} konnte nicht heruntergeladen werden. Prüfen Sie Ihre Internetverbindung und den freien Speicherplatz und versuchen Sie es dann erneut.",
+    "context": "Wie viel Text Alex auf einmal lesen kann",
+    "contextHint": "Mehr Text braucht mehr Arbeitsspeicher und läuft langsamer. Wenn ein Modell sehr langsam ist, wählen Sie weniger.",
+    "words": "Etwa {words} Wörter",
+    "none": "Ollama oder LM Studio scheint auf diesem Computer nicht zu laufen. Beide sind kostenlos. Installieren und öffnen Sie eines davon und kehren Sie dann hierher zurück.",
+    "lookAgain": "Erneut suchen",
+    "getOllama": "Ollama herunterladen",
+    "getLmStudio": "LM Studio herunterladen"
+  },
+  "models": {
+    "title": "KI-Modelle",
+    "description": "Wählen Sie, welches Modell welche Aufgabe übernimmt.",
+    "task": {
+      "resume": "Lebensläufe schreiben",
+      "cover_letter": "Anschreiben schreiben",
+      "apply": "Bewerbungen ausfüllen"
+    },
+    "automatic": "Von Alex gewählt",
+    "none": "Noch kein Modell. Verbinden Sie OpenRouter oder nutzen Sie ein Modell auf Ihrem Computer.",
+    "noneAble": "Keines Ihrer Modelle kann diese Aufgabe übernehmen. Wählen Sie ein anderes oder laden Sie eines herunter.",
+    "local": "Auf Ihrem Computer, kostenlos und privat",
+    "ownServer": "Auf dem Server, den Sie eingerichtet haben",
+    "passedOn": "Läuft im Internet, über das Programm auf Ihrem Computer",
+    "free": "OpenRouter, kostenlos",
+    "cost": "OpenRouter, etwa {cost} pro Vorgang",
+    "costRange": "OpenRouter, {cost} bis {highest} pro Vorgang, je nach Uhrzeit",
+    "unlisted": "Dieses Modell ist nicht in der aktuellen Liste.",
+    "change": "Ändern",
+    "changeLabel": "Modell ändern für: {task}",
+    "cheaper": "{model} kann das für etwa {cost}.",
+    "cheaperUse": "Verwenden",
+    "reset": "Alex kostenlose Modelle wählen lassen",
+    "resetDone": "Alex wählt jetzt für jede Aufgabe kostenlose Modelle.",
+    "estimate": "Die Kosten sind Schätzungen auf Basis der heutigen OpenRouter-Preise und einer typischen Nutzung.",
+    "limits": "OpenRouter erlaubt Ihnen {limit} Anfragen an kostenlose Modelle pro Tag, und heute haben Sie noch {remaining} übrig. Ein Lebenslauf und ein Anschreiben brauchen einige davon. Das Ausfüllen einer Bewerbung kann 30 bis 80 brauchen.",
+    "old": "OpenRouter ist nicht erreichbar, daher sind die Preise möglicherweise veraltet.",
+    "unavailable": "Die Liste der OpenRouter-Modelle konnte nicht geladen werden. Prüfen Sie Ihre Internetverbindung.",
+    "problem": {
+      "no_tools": "Kann keine Bewerbungen ausfüllen",
+      "small_context": "Kann für diese Aufgabe nicht genug Text auf einmal lesen",
+      "too_big": "Vermutlich zu groß für den Arbeitsspeicher dieses Computers",
+      "untested": "Noch nicht getestet",
+      "sends_out": "Sendet Ihren Lebenslauf und die Stellenbeschreibung über das Internet",
+      "unknown_context": "Stellen Sie sicher, dass es mindestens {words} Wörter auf einmal lesen kann"
+    }
+  },
+  "details": {
+    "title": "Ihre Angaben",
+    "description": "Die Fakten, nach denen Bewerbungen fragen, etwa Ihre Kontaktdaten, Ihr beruflicher Werdegang und Ihre Arbeitserlaubnis, werden auf dem Bildschirm „Ihre Angaben“ gespeichert.",
+    "open": "„Ihre Angaben“ öffnen"
+  },
+  "picker": {
+    "title": "Modell wählen",
+    "search": "Modelle durchsuchen",
+    "use": "Dieses Modell verwenden",
+    "cancel": "Abbrechen",
+    "results": "{count, plural, =0 {Keine passenden Modelle} one {# Modell} other {# Modelle}}",
+    "limited": "Die ersten {shown} von {count} werden angezeigt. Suchen Sie, um weitere zu finden.",
+    "legend": "Modelle"
+  },
+  "resumes": {
+    "title": "Lebensläufe",
+    "description": "Dieselben Lebensläufe wie auf dem Bildschirm „Lebensläufe“."
+  },
+  "runError": {
+    "no_model": "Für diese Aufgabe ist kein Modell eingerichtet. Verbinden Sie OpenRouter oder nutzen Sie ein Modell auf Ihrem Computer.",
+    "bad_key": "Der KI-Anbieter hat Ihren Schlüssel nicht akzeptiert. Prüfen Sie ihn unter „KI-Anbieter“.",
+    "no_credits": "Ihr OpenRouter-Konto hat kein Guthaben für dieses Modell. Laden Sie Guthaben bei OpenRouter auf oder wählen Sie ein kostenloses Modell.",
+    "rate_limited": "Dieses Modell erhält gerade zu viele Anfragen. Warten Sie eine Minute und fahren Sie fort oder wählen Sie ein anderes Modell.",
+    "daily_limit": "Sie haben alle kostenlosen Anfragen für heute bei OpenRouter aufgebraucht. Morgen stehen sie wieder zur Verfügung. Sie können auch ein kostenpflichtiges Modell oder eines auf Ihrem Computer wählen.",
+    "data_policy": "Ihre Datenschutzeinstellungen bei OpenRouter lassen dieses Modell nicht zu. Wählen Sie ein anderes Modell oder ändern Sie die Einstellungen bei OpenRouter.",
+    "prompt_too_long": "Der Text ist zu lang für dieses Modell. Wählen Sie ein Modell, das mehr auf einmal lesen kann.",
+    "model_missing": "Dieses Modell ist nicht mehr verfügbar. Wählen Sie ein anderes.",
+    "offline": "Alex konnte OpenRouter nicht erreichen. Prüfen Sie Ihre Internetverbindung und fahren Sie fort.",
+    "local_offline": "Das Programm, das Ihre Modelle ausführt, antwortet nicht. Öffnen Sie es und fahren Sie dann fort.",
+    "refused": "Der KI-Anbieter hat diese Anfrage abgelehnt. Wählen Sie ein anderes Modell.",
+    "service": "Der KI-Anbieter hat gerade ein Problem. Versuchen Sie es in ein paar Minuten erneut oder wählen Sie ein anderes Modell.",
+    "timeout": "Das Modell hat zu lange für die Antwort gebraucht. Fahren Sie fort, um es erneut zu versuchen, oder wählen Sie ein schnelleres Modell.",
+    "bad_answer": "Die Antwort des Modells war nicht verwendbar. Fahren Sie fort, um es erneut zu versuchen, oder wählen Sie ein anderes Modell.",
+    "unknown": "Etwas ist schiefgelaufen. Fahren Sie fort, um es erneut zu versuchen."
+  },
+  "agent": {
+    "title": "Browser-Agent",
+    "description": "Alex kann Bewerbungen für Sie in einem Browser ausfüllen. Sie prüfen das Formular immer selbst und senden es selbst ab. Das braucht viel mehr KI-Anfragen als das Schreiben.",
+    "label": "Wenn eine Bewerbung bereit ist",
+    "ask": "Jedes Mal fragen",
+    "always": "Immer für mich ausfüllen",
+    "off": "Nie. Ich bewerbe mich selbst",
+    "limits": "Limits für jede Bewerbung",
+    "limitsHint": "Alex hält an und fragt Sie, wenn eines davon erreicht ist. Modelle auf Ihrem Computer kosten nichts.",
+    "maxCost": "Höchstbetrag für OpenRouter in US-Dollar (0 für kein Limit)",
+    "maxSteps": "Höchstzahl an Schritten im Browser",
+    "maxMinutes": "Höchstzahl an Minuten",
+    "signIns": "Anmeldungen bei Jobseiten im Browser von Alex bleiben auf diesem Computer gespeichert, damit Sie sich nicht jedes Mal anmelden müssen.",
+    "forget": "Browser-Anmeldungen vergessen",
+    "keep": "Behalten",
+    "forgetTitle": "Browser-Anmeldungen vergessen?",
+    "forgetText": "Sie müssen sich bei Jobseiten erneut anmelden, wenn Alex dort das nächste Mal ein Formular ausfüllt.",
+    "forgotten": "Browser-Anmeldungen vergessen.",
+    "forgetBusy": "Alex füllt gerade eine Bewerbung aus. Versuchen Sie es erneut, wenn das erledigt ist."
+  },
+  "appearance": {
+    "title": "Erscheinungsbild",
+    "theme": "Farben",
+    "themeOption": {
+      "system": "Wie auf diesem Computer",
+      "light": "Hell",
+      "dark": "Dunkel"
+    },
+    "highContrast": "Hoher Kontrast",
+    "fontScale": "Textgröße",
+    "smaller": "Kleinerer Text",
+    "larger": "Größerer Text",
+    "preview": "So wird Ihr Text aussehen.",
+    "font": "Schrift",
+    "fontOption": {
+      "hyperlegible": "Atkinson Hyperlegible, für gute Lesbarkeit gestaltet",
+      "system": "Schrift dieses Computers"
+    },
+    "spacing": "Zeilenabstand",
+    "spacingOption": {
+      "normal": "Normal",
+      "relaxed": "Weit",
+      "loose": "Sehr weit"
+    },
+    "reduceMotion": "Bewegung reduzieren"
+  },
+  "language": {
+    "title": "Sprache",
+    "interface": "Sprache der App",
+    "system": "Wie auf diesem Computer",
+    "document": "Sprache Ihrer Dokumente",
+    "posting": "Wie die Stellenanzeige"
+  },
+  "documents": {
+    "title": "Dokumente",
+    "template": "Aussehen Ihrer Lebensläufe und Anschreiben",
+    "clear": "Klar: luftig, mit einer Linie unter jeder Überschrift",
+    "compact": "Kompakt: enger, damit mehr auf eine Seite passt",
+    "pageSize": "Papierformat",
+    "auto": "Das übliche Format dort, wo Sie leben",
+    "A4": "A4",
+    "Letter": "US Letter",
+    "about": "Alex speichert die Dokumente jeder Bewerbung in einem eigenen Ordner, als PDF- und Word-Dateien."
+  },
+  "letters": {
+    "title": "Anschreiben"
+  },
+  "queue": {
+    "title": "Warteschlange",
+    "description": "Alex bearbeitet die Jobs, die Sie hinzufügen, nacheinander, in der Reihenfolge der Warteschlange auf dem Bildschirm „Jobs“.",
+    "max": "Höchstzahl an Jobs in der Warteschlange",
+    "onStart": "Wenn Alex startet",
+    "resume": "Mit der Warteschlange weitermachen",
+    "ask": "Warten, bis ich sie fortsetze",
+    "tray": "Beim Schließen des Fensters im Infobereich weiterarbeiten",
+    "trayHint": "Alex arbeitet weiter an der Warteschlange, bis Sie die App über das Symbol im Infobereich beenden."
+  }
+}

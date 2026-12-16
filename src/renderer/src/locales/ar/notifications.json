@@ -1,0 +1,6 @@
+{
+  "title": "Alex",
+  "question": "{company, select, none {لدى Alex سؤال بشأن وظيفة.} other {لدى Alex سؤال بشأن طلب التوظيف في {company}.}}",
+  "documents": "{company, select, none {مستندات إحدى الوظائف جاهزة للمراجعة.} other {مستندات {company} جاهزة للمراجعة.}}",
+  "problem": "{company, select, none {تعذّر على Alex متابعة العمل على إحدى الوظائف.} other {تعذّر على Alex متابعة العمل على طلب التوظيف في {company}.}}"
+}

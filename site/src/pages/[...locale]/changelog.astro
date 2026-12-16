@@ -1,0 +1,31 @@
+---
+import Base from '../../layouts/Base.astro';
+import { codeOfSlug, languagePaths } from '../../i18n/languages';
+import { translator } from '../../i18n';
+import { releases, renderNotes } from '../../lib/releases';
+
+export const getStaticPaths = languagePaths;
+const i18n = translator(codeOfSlug(Astro.params.locale));
+const { t } = i18n;
+const all = await releases();
+---
+
+<Base i18n={i18n} path="/changelog" title={t('changelog.title')} description={t('changelog.lead')}>
+  <article class="wrap prose-page">
+    <h1>{t('changelog.title')}</h1>
+    <p class="lead">{t('changelog.lead')}</p>
+    {all.length === 0 && <p class="note">{t('changelog.none')}</p>}
+    {
+      all.map((release) => (
+        <section class="release" aria-labelledby={`v-${release.version}`}>
+          <h2 id={`v-${release.version}`}>{t('changelog.release', { version: release.version })}</h2>
+          <p class="small">{t('changelog.released', { date: i18n.date(release.date) })}</p>
+          <div class="notes" lang="en" dir="ltr" set:html={renderNotes(release.notes)} />
+          <p>
+            <a href={release.url}>{t('changelog.notes')}</a>
+          </p>
+        </section>
+      ))
+    }
+  </article>
+</Base>

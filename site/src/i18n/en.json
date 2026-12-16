@@ -1,0 +1,303 @@
+{
+  "meta": {
+    "title": "{page} | Alex",
+    "homeTitle": "Alex: tailored job applications, private by design",
+    "description": "Alex is a free, open-source desktop app that tailors your resume and cover letter to each job with AI, on your computer, without making things up.",
+    "ogAlt": "Alex: tailored job applications, private by design"
+  },
+  "nav": {
+    "skip": "Skip to content",
+    "label": "Main",
+    "home": "Alex home",
+    "privacy": "Privacy by design",
+    "download": "Download",
+    "faq": "FAQ",
+    "blog": "Blog",
+    "support": "Support Alex"
+  },
+  "language": {
+    "label": "Language",
+    "choose": "Language: {language}",
+    "list": "Read this page in another language"
+  },
+  "footer": {
+    "label": "Site",
+    "product": "A product by <quanhex>QUANHEX.</quanhex>",
+    "source": "Source code on GitHub",
+    "license": "License: AGPL-3.0",
+    "privacy": "Privacy Policy",
+    "terms": "User Agreement",
+    "accessibility": "Accessibility",
+    "changelog": "Changelog",
+    "contact": "Contact: {email}",
+    "coffee": "Buy Me a Coffee",
+    "copyright": "© {year} Quanhex LLC"
+  },
+  "home": {
+    "title": "Apply with a resume that fits each job.",
+    "lead": "Alex tailors your resume and cover letter to every job you add, using only what's true about you. It runs on your computer, with the AI you choose, and it's free.",
+    "download": "Download Alex",
+    "privacyLink": "How Alex protects your privacy",
+    "platforms": "Free and open source, for Windows, macOS and Linux.",
+    "example": {
+      "caption": "An example of Alex's fit check, before it writes anything.",
+      "job": "Registered nurse, intensive care",
+      "requirement1": "Registered nurse license",
+      "found1": "In your resume",
+      "requirement2": "Two years in critical care",
+      "found2": "Four years, in your resume",
+      "requirement3": "ACLS certification",
+      "missing3": "Not in your resume. Add it, or pick another resume.",
+      "foundLabel": "Found",
+      "missingLabel": "Missing"
+    },
+    "steps": {
+      "title": "From job posting to application",
+      "one": "Add your resume",
+      "oneText": "Import a PDF, Word or text file. Alex reads it once and keeps it on your computer.",
+      "two": "Add a job",
+      "twoText": "Paste a link or the text of a posting. You can add many, and Alex works through them one at a time.",
+      "three": "Check the fit",
+      "threeText": "Before writing anything, Alex compares the posting's requirements with your resume and tells you what's missing.",
+      "four": "Review your documents",
+      "fourText": "Read the tailored resume and cover letter, edit them, and export them as PDF or Word files.",
+      "five": "Apply",
+      "fiveText": "Send the application yourself, or let the optional browser agent fill in the form. Either way, you click Submit."
+    },
+    "private": {
+      "title": "Private by design",
+      "dataTitle": "Your data stays on your computer",
+      "dataText": "Your resumes, details and applications are stored on your computer, in an encrypted database. Quanhex never receives them.",
+      "localTitle": "Run every task on your computer",
+      "localText": "With local AI models in Ollama or LM Studio, nothing you write leaves your computer.",
+      "placeholdersTitle": "The AI sees placeholders, not your contact details",
+      "placeholdersText": "The phone, email, address and references' contact details in Your details, and your equal-opportunity answers, are filled in on your computer, never sent to an AI. Alex also removes the contact details it finds in your resume, though its rules can miss some.",
+      "accountTitle": "No account, no tracking",
+      "accountText": "No sign-up, no analytics and no telemetry, in the app or on this site.",
+      "more": "Read how Alex handles your data"
+    },
+    "honest": {
+      "title": "It won't make things up",
+      "text": "Alex may rephrase, reorder and emphasize, but it never invents employers, titles, dates, degrees, skills or numbers. Code checks every document against your resume and sends back names and numbers it can't find there. Alex never guesses an answer on a form, and it never submits an application for you.",
+      "note": "AI models still make mistakes, especially small ones. Read every document before you send it."
+    },
+    "choice": {
+      "title": "Your AI, your choice",
+      "text": "Use free or paid models through your own OpenRouter account, models on your computer, or a mix, task by task. You pay the provider directly, and Alex adds nothing on top."
+    },
+    "languages": {
+      "title": "In 18 languages",
+      "text": "Alex and this site speak 18 languages, including Arabic and Urdu written right to left, and Alex can write your documents in any of them."
+    },
+    "support": {
+      "title": "Free, and supported by people who use it",
+      "text": "Alex has no ads, no subscriptions and no paid features. If it helps you, you can buy the developer a coffee.",
+      "button": "Support Alex"
+    }
+  },
+  "pbd": {
+    "title": "Privacy by design",
+    "lead": "Applying for jobs means sharing your whole working life. Here is, in plain words, where that information goes when you use Alex, and where it doesn't.",
+    "policyNote": "This page explains how Alex works. The <policy>Privacy Policy</policy> is the binding version.",
+    "local": {
+      "title": "Everything is stored on your computer",
+      "text": "Alex keeps your resumes, your details, your applications and your keys in its folder on your computer. Its database is encrypted, with a key kept in your system's keychain. There is no account and no login, and Alex sends no analytics or telemetry.",
+      "exception": "Two exceptions: on Linux without a keyring, Alex can't encrypt and tells you so; and the files in Documents/Alex, the originals you added and the documents Alex exports, are ordinary files."
+    },
+    "diagram": {
+      "title": "Where your information goes",
+      "computer": "Your computer",
+      "computerItems": "Resumes, your details, applications and keys, in an encrypted database",
+      "localAi": "AI on your computer (Ollama, LM Studio)",
+      "localAiNote": "Nothing leaves your computer",
+      "cloudAi": "AI on the internet (OpenRouter)",
+      "cloudAiNote": "Only if you choose it: work history, skills, job postings",
+      "never": "Never sent to any AI",
+      "neverItems": "The phone, email, address and references' contact details in Your details, and equal-opportunity answers",
+      "quanhex": "Quanhex",
+      "quanhexNote": "Receives nothing, unless you share your email"
+    },
+    "privateMode": {
+      "title": "Private mode",
+      "text": "Choose local models for every task, and Alex shows \"Private mode: nothing leaves your computer.\" Your resume and the jobs you add are read and written on your own computer. Alex only promises this for models that run on your computer: Ollama can pass a request on to its cloud if you pick one of its cloud models."
+    },
+    "placeholders": {
+      "title": "Placeholders instead of your details",
+      "text": "When an AI on the internet helps, it works with placeholders such as {placeholder}. Alex fills in your real phone number, email, address and references on your computer, in the finished document or form. Equal-opportunity answers, pay and work permit answers never go into an AI request at all.",
+      "note": "Alex finds names and contact details in your past letters with rules, and removes them before they're used as style examples. Rules can miss some, especially in unusual formats."
+    },
+    "sent": {
+      "title": "What is sent, honestly",
+      "text": "If you use OpenRouter, the provider of the model you chose receives what each task needs:",
+      "items": "<li>your resume text and work history, skills and education;</li><li>the job postings you add;</li><li>your past cover letters, as style examples, with names and contact details removed first;</li><li>your answers to open-ended questions on job forms;</li><li>the content of the job pages the browser agent reads.</li>",
+      "notice": "Alex tells you before the first time it sends this kind of information to a provider on the internet. Free models may log requests or use them for training, depending on the provider and your OpenRouter settings."
+    },
+    "fresh": {
+      "title": "A fresh start for every application",
+      "text": "Each application runs in its own AI session, built only from that job and your own resumes, details and saved answers. Nothing from one company's application slips into another's."
+    },
+    "never": {
+      "title": "What Alex never does",
+      "items": "<li>It never makes up employers, titles, dates, degrees, skills or numbers.</li><li>It never makes up an answer on a form: every value comes from your details, your saved answers, a calculation, your own answer or a draft you reviewed.</li><li>It never guesses gender, race, disability, veteran status or other equal-opportunity answers.</li><li>It never submits an application. You click Submit.</li>"
+    },
+    "open": {
+      "title": "Open source, so anyone can check",
+      "text": "Alex's code is public under the AGPL-3.0 license. Anyone can read how it handles your data, and every claim on this page can be checked in the <source>source code on GitHub</source>."
+    }
+  },
+  "download": {
+    "title": "Download Alex",
+    "lead": "Free for Windows, macOS and Linux. No account needed.",
+    "version": "Version {version}, released {date}",
+    "notYet": "The first release isn't out yet. When it is, its files will appear here and on the <releases>releases page on GitHub</releases>.",
+    "yourSystem": "For your computer",
+    "allSystems": "Every download",
+    "windows": "Windows 10 or 11",
+    "macArm": "Mac with Apple silicon",
+    "macIntel": "Mac with an Intel processor",
+    "deb": "Linux: Ubuntu, Debian, Mint",
+    "appImage": "Linux: other distributions (AppImage)",
+    "file": "File: {name}",
+    "whichMac": "Not sure which Mac you have? Open the Apple menu, then About This Mac: \"Chip\" means Apple silicon, \"Processor\" means Intel.",
+    "checksums": {
+      "title": "Check your download",
+      "text": "Each file's SHA-256 checksum is listed below and in SHA256SUMS.txt on the release. Compare it with the checksum of the file you downloaded:",
+      "windows": "Windows (PowerShell):",
+      "mac": "macOS:",
+      "linux": "Linux:",
+      "file": "File",
+      "sum": "SHA-256"
+    },
+    "requirements": {
+      "title": "System requirements",
+      "items": "<li>Windows 10 or 11, 64-bit (x64).</li><li>macOS 13 Ventura or later, on Apple silicon or Intel.</li><li>Linux, 64-bit (x64): a current version of Ubuntu, Debian, Fedora or a similar distribution.</li><li>To run AI models on your computer: enough free memory for the model you choose. Small models such as qwen3:4b need about 4 GB.</li>"
+    },
+    "unsigned": {
+      "title": "The first time you open Alex",
+      "text": "Until Alex is signed with paid certificates, your system may warn you the first time:",
+      "windows": "Windows: if it says \"Windows protected your PC\", choose More info, then Run anyway.",
+      "mac": "macOS: choose Done, then open System Settings, then Privacy & Security, and choose Open Anyway next to the message about Alex.",
+      "linux": "Linux: make the AppImage executable (chmod +x) before you open it. The AppImage needs libfuse2; the .deb package doesn't."
+    }
+  },
+  "faq": {
+    "title": "Questions and answers",
+    "lead": "How to set Alex up, what it costs and what it does with your information.",
+    "cost": {
+      "q": "What does Alex cost?",
+      "a": "Alex itself is free, with no paid features. The AI it uses can be free too: models on your computer cost nothing, and OpenRouter offers free models. Paid models on OpenRouter cost what OpenRouter charges, paid to OpenRouter directly. Alex shows each model's price from OpenRouter's live list, and you can set the most the browser agent may spend on one application."
+    },
+    "openrouter": {
+      "q": "How do I set up OpenRouter?",
+      "a": "In Alex's first setup or in Settings, choose to sign in with OpenRouter. You sign in on OpenRouter's page, and OpenRouter gives Alex a key for your account. You can also paste a key you created on OpenRouter. Alex keeps it encrypted on your computer."
+    },
+    "local": {
+      "q": "How do I use AI models on my computer?",
+      "a": "Install Ollama or LM Studio, download a model there, then choose it in Alex's settings. You can also use another server that works like OpenAI's API. Small models are faster but make more mistakes; Alex checks their work and shows you what it couldn't verify."
+    },
+    "free": {
+      "q": "What are the limits of free models?",
+      "a": "OpenRouter limits how many free requests you can make each day, and Alex shows how many you have left. When you reach the limit, Alex waits until the next day. Some free models' providers may log requests or use them for training."
+    },
+    "agent": {
+      "q": "What does the browser agent do, and why does it cost more?",
+      "a": "The browser agent is optional. It opens the job's application form in a browser on your computer and fills in every field it can from your details and saved answers, in code. The AI only drafts answers to open-ended questions, which you review, and decides where to go next when code can't tell. Reading pages takes many more AI requests than writing a resume, so it costs more with paid models. You can set a cost limit, and the agent always stops before Submit."
+    },
+    "seeData": {
+      "q": "Does Alex or Quanhex see my data?",
+      "a": "No. Alex keeps your information on your computer, and Quanhex never receives it. The only thing Quanhex can receive is your email address, if you choose to share it."
+    },
+    "offline": {
+      "q": "Can I use Alex fully offline?",
+      "a": "The AI work can stay on your computer with local models. Reading a job posting from a link, applying on a job site and checking for updates need the internet, of course. You can turn off the update check in Settings."
+    },
+    "openrouterGets": {
+      "q": "What does OpenRouter receive?",
+      "a": "What each task needs: your resume text, work history and skills, the postings you add, your past letters as style examples with names and contact details removed, your answers to open-ended questions, and pages the browser agent reads. Never the contact details, address and references' contact details in Your details, or your equal-opportunity answers. Alex also removes the contact details it finds in your resume, though its rules can miss some. See <pbd>Privacy by design</pbd>."
+    },
+    "truth": {
+      "q": "Will Alex make things up on my resume?",
+      "a": "It's built not to. Alex can rephrase, reorder and emphasize, and code checks every document against your resume and sends back names and numbers it can't find there. AI models still make mistakes, so read your documents before you send them."
+    },
+    "submit": {
+      "q": "Does Alex send applications for me?",
+      "a": "No. Alex never clicks Submit. With the browser agent, it fills in the form, shows you every value and where it came from, and stops. You review the form and submit it yourself."
+    },
+    "systems": {
+      "q": "Which computers and languages does Alex support?",
+      "a": "Windows, macOS and Linux, in 18 languages. See the <download>download page</download> for details."
+    },
+    "source": {
+      "q": "Is Alex open source?",
+      "a": "Yes, under the GNU Affero General Public License 3.0. The code is on <github>GitHub</github>."
+    }
+  },
+  "legal": {
+    "binding": "These texts are in English, the version that counts.",
+    "version": "Version of {date}",
+    "draft": "This is a draft that a lawyer hasn't reviewed yet."
+  },
+  "a11y": {
+    "title": "Accessibility",
+    "lead": "Alex and this site are meant for everyone, whatever way you use a computer.",
+    "goalTitle": "Our goal",
+    "goal": "We aim to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA, in the app and on this site.",
+    "testedTitle": "What we test",
+    "tested": "<li>Automated accessibility checks of every screen, in light and dark mode, in high contrast, and in left-to-right and right-to-left languages.</li><li>Every step from the first setup to the review before sending, with the keyboard only.</li><li>Every screen at twice the normal text size, in all 18 languages.</li><li>Reduced motion, when your system asks for it.</li>",
+    "limitsTitle": "Known limits",
+    "limits": "<li>Checks with screen readers (VoiceOver, NVDA and Orca) are still in progress.</li><li>The User Agreement and Privacy Policy are in English only, with a translated note.</li>",
+    "reportTitle": "Tell us about a problem",
+    "report": "If something in Alex or on this site is hard to use, write to {email}. Say what you were doing and what you use, such as a screen reader or zoom. We read every message.",
+    "updated": "Last reviewed {date}."
+  },
+  "changelog": {
+    "title": "Changelog",
+    "lead": "What changed in each version of Alex.",
+    "none": "No versions have been released yet.",
+    "release": "Version {version}",
+    "released": "Released {date}",
+    "notes": "Read the full notes on GitHub"
+  },
+  "support": {
+    "title": "Support Alex",
+    "lead": "Alex is free, with no ads and no paid features. If it helps you, you can buy the developer a coffee. A tip unlocks nothing; Alex stays the same for everyone.",
+    "coffeeTitle": "Buy Me a Coffee",
+    "amount": "Buy Me a Coffee ({amount})",
+    "custom": "Choose your amount",
+    "stripe": "You pay on Stripe's page. Alex and this site never see your card details.",
+    "notReady": "Tips open soon.",
+    "emailTitle": "Stay in touch (optional)",
+    "emailLead": "Share your email so we know who's using Alex.",
+    "emailLabel": "Email address",
+    "consent": "Share your email with Quanhex LLC so we know who's using Alex. We may occasionally email you about important updates; you can opt out anytime.",
+    "share": "Share my email",
+    "sending": "Sharing…",
+    "shared": "Shared. Thank you!",
+    "invalid": "Enter a whole email address, such as name@example.com.",
+    "needConsent": "Tick the box to agree first.",
+    "robot": "Wait for the check below the form to finish, then try again.",
+    "failed": "Your email couldn't be shared. Try again later.",
+    "privacy": "We store your email with Cloudflare and never sell or share it. To remove it, write to {email}. Details are in the <policy>Privacy Policy</policy>.",
+    "turnstile": "This form uses Cloudflare Turnstile to check that you're a person. It loads only here."
+  },
+  "blog": {
+    "title": "Blog",
+    "lead": "Job searching, using Alex, and privacy.",
+    "none": "No posts yet.",
+    "inEnglish": "In English",
+    "englishNote": "This post isn't available in your language yet, so it's shown in English.",
+    "translations": "Also available in",
+    "tag": "Posts tagged {tag}",
+    "tags": "Tags",
+    "published": "Published {date}",
+    "updated": "Updated {date}",
+    "by": "By {author}",
+    "rss": "RSS feed",
+    "back": "All posts"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "This page doesn't exist. It may have moved.",
+    "home": "Go to the home page"
+  }
+}

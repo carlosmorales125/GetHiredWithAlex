@@ -1,0 +1,96 @@
+---
+import { render } from 'astro:content';
+import { Image } from 'astro:assets';
+import Base from '../../../layouts/Base.astro';
+import { SITE_LANGUAGES, localePath, slugOf } from '../../../i18n/languages';
+import { translator } from '../../../i18n';
+import { postsFor, tagSlug } from '../../../lib/blog';
+
+export async function getStaticPaths() {
+  const pages = await Promise.all(
+    SITE_LANGUAGES.map(async ({ code }) =>
+      (await postsFor(code)).map((shown) => ({
+        params: { locale: code === 'en' ? undefined : slugOf(code), slug: shown.slug },
+        props: { code, shown },
+      })),
+    ),
+  );
+  return pages.flat();
+}
+
+const { code, shown } = Astro.props;
+const i18n = translator(code);
+const { t } = i18n;
+const { post, inEnglish, languages } = shown;
+const { Content } = await render(post);
+const others = SITE_LANGUAGES.filter(
+  (language) => language.code !== code && languages.includes(language.code),
+);
+---
+
+<Base
+  i18n={i18n}
+  path={`/blog/${shown.slug}`}
+  title={post.data.title}
+  description={post.data.description}
+  languages={languages}
+>
+  <div class="wrap prose-page">
+    <p><a href={localePath(code, '/blog')}>{t('blog.back')}</a></p>
+    {inEnglish && <p class="note">{t('blog.englishNote')}</p>}
+    <article class="post" lang={inEnglish ? 'en' : undefined} dir={inEnglish ? 'ltr' : undefined}>
+      <h1>{post.data.title}</h1>
+      <p class="small">
+        <span>{post.data.author}</span>
+        <time datetime={post.data.date.toISOString()} lang={code} dir={i18n.dir}>
+          {t('blog.published', { date: i18n.date(post.data.date) })}
+        </time>
+        {
+          post.data.updated && (
+            <time datetime={post.data.updated.toISOString()} lang={code} dir={i18n.dir}>
+              {t('blog.updated', { date: i18n.date(post.data.updated) })}
+            </time>
+          )
+        }
+      </p>
+      {
+        post.data.heroImage && post.data.heroAlt && (
+          <Image src={post.data.heroImage} alt={post.data.heroAlt} class="hero-image" />
+        )
+      }
+      <div class="post-body"><Content /></div>
+    </article>
+    <ul class="tags" aria-label={t('blog.tags')}>
+      {
+        post.data.tags.map((tag) => (
+          <li>
+            <a href={localePath(code, `/blog/tags/${tagSlug(tag)}`)} dir="auto">
+              {tag}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    {
+      others.length > 0 && (
+        <nav aria-labelledby="translations-title">
+          <h2 id="translations-title">{t('blog.translations')}</h2>
+          <ul class="tags">
+            {others.map((language) => (
+              <li>
+                <a
+                  href={localePath(language.code, `/blog/${shown.slug}`)}
+                  lang={language.code}
+                  hreflang={language.code}
+                  dir={language.dir}
+                >
+                  {language.name}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )
+    }
+  </div>
+</Base>

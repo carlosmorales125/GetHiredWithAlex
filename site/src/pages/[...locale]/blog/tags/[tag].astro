@@ -1,0 +1,39 @@
+---
+import Base from '../../../../layouts/Base.astro';
+import PostList from '../../../../components/PostList.astro';
+import { SITE_LANGUAGES, slugOf } from '../../../../i18n/languages';
+import { translator } from '../../../../i18n';
+import { postsFor, tagSlug, type Shown } from '../../../../lib/blog';
+
+export async function getStaticPaths() {
+  const pages = await Promise.all(
+    SITE_LANGUAGES.map(async ({ code }) => {
+      const posts = await postsFor(code);
+      const tags = new Map<string, { name: string; posts: Shown[] }>();
+      for (const shown of posts) {
+        for (const name of shown.post.data.tags) {
+          const entry = tags.get(tagSlug(name)) ?? { name, posts: [] };
+          entry.posts.push(shown);
+          tags.set(tagSlug(name), entry);
+        }
+      }
+      return [...tags].map(([tag, entry]) => ({
+        params: { locale: code === 'en' ? undefined : slugOf(code), tag },
+        props: { code, ...entry },
+      }));
+    }),
+  );
+  return pages.flat();
+}
+
+const { code, name, posts } = Astro.props;
+const i18n = translator(code);
+const title = i18n.t('blog.tag', { tag: name });
+---
+
+<Base i18n={i18n} path={`/blog/tags/${Astro.params.tag}`} title={title} noindex languagePath="/blog">
+  <div class="wrap prose-page">
+    <h1>{title}</h1>
+    <PostList i18n={i18n} posts={posts} />
+  </div>
+</Base>

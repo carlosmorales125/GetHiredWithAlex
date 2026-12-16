@@ -1,0 +1,303 @@
+{
+  "meta": {
+    "title": "{page} | Alex",
+    "homeTitle": "Alex: solicitudes de empleo a medida y privadas por diseño",
+    "description": "Alex es una app de escritorio gratuita y de código abierto que adapta tu currículum y tu carta de presentación a cada empleo con IA, en tu computadora, sin inventar nada.",
+    "ogAlt": "Alex: solicitudes de empleo a medida y privadas por diseño"
+  },
+  "nav": {
+    "skip": "Saltar al contenido",
+    "label": "Principal",
+    "home": "Inicio de Alex",
+    "privacy": "Privacidad por diseño",
+    "download": "Descargar",
+    "faq": "Preguntas frecuentes",
+    "blog": "Blog",
+    "support": "Apoya a Alex"
+  },
+  "language": {
+    "label": "Idioma",
+    "choose": "Idioma: {language}",
+    "list": "Lee esta página en otro idioma"
+  },
+  "footer": {
+    "label": "Sitio",
+    "product": "Un producto de <quanhex>QUANHEX.</quanhex>",
+    "source": "Código fuente en GitHub",
+    "license": "Licencia: AGPL-3.0",
+    "privacy": "Política de privacidad",
+    "terms": "Condiciones de uso",
+    "accessibility": "Accesibilidad",
+    "changelog": "Historial de cambios",
+    "contact": "Contacto: {email}",
+    "coffee": "Invítame a un café",
+    "copyright": "© {year} Quanhex LLC"
+  },
+  "home": {
+    "title": "Postúlate con un currículum que encaje con cada empleo.",
+    "lead": "Alex adapta tu currículum y tu carta de presentación a cada empleo que añades, usando solo lo que es cierto sobre ti. Funciona en tu computadora, con la IA que elijas, y es gratis.",
+    "download": "Descargar Alex",
+    "privacyLink": "Cómo protege Alex tu privacidad",
+    "platforms": "Gratis y de código abierto, para Windows, macOS y Linux.",
+    "example": {
+      "caption": "Un ejemplo de la comprobación de encaje de Alex, antes de escribir nada.",
+      "job": "Enfermero/a titulado/a, cuidados intensivos",
+      "requirement1": "Título y licencia de enfermería",
+      "found1": "En tu currículum",
+      "requirement2": "Dos años en cuidados críticos",
+      "found2": "Cuatro años, en tu currículum",
+      "requirement3": "Certificación ACLS",
+      "missing3": "No está en tu currículum. Añádela o elige otro currículum.",
+      "foundLabel": "Encontrado",
+      "missingLabel": "Falta"
+    },
+    "steps": {
+      "title": "De la oferta de empleo a la solicitud",
+      "one": "Añade tu currículum",
+      "oneText": "Importa un archivo PDF, Word o de texto. Alex lo lee una vez y lo guarda en tu computadora.",
+      "two": "Añade un empleo",
+      "twoText": "Pega un enlace o el texto de una oferta. Puedes añadir muchas, y Alex las trabaja de una en una.",
+      "three": "Comprueba el encaje",
+      "threeText": "Antes de escribir nada, Alex compara los requisitos de la oferta con tu currículum y te dice qué falta.",
+      "four": "Revisa tus documentos",
+      "fourText": "Lee el currículum y la carta de presentación adaptados, edítalos y expórtalos como archivos PDF o Word.",
+      "five": "Postúlate",
+      "fiveText": "Envía tú la solicitud o deja que el agente de navegador opcional rellene el formulario. En cualquier caso, eres tú quien hace clic en Enviar."
+    },
+    "private": {
+      "title": "Privacidad por diseño",
+      "dataTitle": "Tus datos se quedan en tu computadora",
+      "dataText": "Tus currículums, tus datos y tus solicitudes se guardan en tu computadora, en una base de datos cifrada. Quanhex nunca los recibe.",
+      "localTitle": "Haz cada tarea en tu computadora",
+      "localText": "Con modelos de IA locales en Ollama o LM Studio, nada de lo que escribes sale de tu computadora.",
+      "placeholdersTitle": "La IA ve marcadores, no tus datos de contacto",
+      "placeholdersText": "El teléfono, el correo electrónico, la dirección y los datos de contacto de tus referencias que guardas en Tus datos, y tus respuestas sobre igualdad de oportunidades, se completan en tu computadora y nunca se envían a una IA. Alex también quita los datos de contacto que encuentra en tu currículum, aunque las reglas que usa pueden pasar por alto algunos.",
+      "accountTitle": "Sin cuenta y sin rastreo",
+      "accountText": "Sin registro, sin analíticas y sin telemetría, ni en la app ni en este sitio.",
+      "more": "Lee cómo trata Alex tus datos"
+    },
+    "honest": {
+      "title": "No se inventa nada",
+      "text": "Alex puede reformular, reordenar y destacar, pero nunca inventa empleadores, cargos, fechas, títulos, habilidades ni cifras. El código comprueba cada documento con tu currículum y devuelve los nombres y números que no encuentra en él. Alex nunca adivina una respuesta en un formulario y nunca envía una solicitud por ti.",
+      "note": "Los modelos de IA aún cometen errores, sobre todo los pequeños. Lee cada documento antes de enviarlo."
+    },
+    "choice": {
+      "title": "Tu IA, tu elección",
+      "text": "Usa modelos gratuitos o de pago con tu propia cuenta de OpenRouter, modelos en tu computadora o una combinación, tarea por tarea. Pagas directamente al proveedor, y Alex no añade nada encima."
+    },
+    "languages": {
+      "title": "En 18 idiomas",
+      "text": "Alex y este sitio hablan 18 idiomas, incluidos el árabe y el urdu, que se escriben de derecha a izquierda, y Alex puede escribir tus documentos en cualquiera de ellos."
+    },
+    "support": {
+      "title": "Gratis, y con el apoyo de quienes usan Alex",
+      "text": "Alex no tiene anuncios, ni suscripciones, ni funciones de pago. Si te ayuda, puedes invitar a un café al desarrollador.",
+      "button": "Apoya a Alex"
+    }
+  },
+  "pbd": {
+    "title": "Privacidad por diseño",
+    "lead": "Buscar empleo significa compartir toda tu vida laboral. Aquí tienes, en palabras sencillas, adónde va esa información cuando usas Alex, y adónde no va.",
+    "policyNote": "Esta página explica cómo funciona Alex. La <policy>Política de privacidad</policy> es la versión vinculante.",
+    "local": {
+      "title": "Todo se guarda en tu computadora",
+      "text": "Alex guarda tus currículums, tus datos, tus solicitudes y tus claves en su carpeta de tu computadora. Su base de datos está cifrada, con una clave guardada en el llavero de tu sistema. No hay cuenta ni inicio de sesión, y Alex no envía analíticas ni telemetría.",
+      "exception": "Dos excepciones: en Linux sin llavero, Alex no puede cifrar y te lo dice; y los archivos de Documents/Alex, los originales que añadiste y los documentos que exporta Alex, son archivos normales."
+    },
+    "diagram": {
+      "title": "Adónde va tu información",
+      "computer": "Tu computadora",
+      "computerItems": "Currículums, tus datos, solicitudes y claves, en una base de datos cifrada",
+      "localAi": "IA en tu computadora (Ollama, LM Studio)",
+      "localAiNote": "Nada sale de tu computadora",
+      "cloudAi": "IA en internet (OpenRouter)",
+      "cloudAiNote": "Solo si la eliges: historial laboral, habilidades, ofertas de empleo",
+      "never": "Nunca se envía a ninguna IA",
+      "neverItems": "El teléfono, el correo electrónico, la dirección y los datos de contacto de las referencias en Tus datos, y las respuestas sobre igualdad de oportunidades",
+      "quanhex": "Quanhex",
+      "quanhexNote": "No recibe nada, salvo que compartas tu correo electrónico"
+    },
+    "privateMode": {
+      "title": "Modo privado",
+      "text": "Elige modelos locales para cada tarea, y Alex mostrará: «Modo privado: nada sale de tu computadora.» Tu currículum y los empleos que añades se leen y se escriben en tu propia computadora. Alex solo promete esto con modelos que funcionan en tu computadora: Ollama puede pasar una solicitud a su nube si eliges uno de sus modelos en la nube."
+    },
+    "placeholders": {
+      "title": "Marcadores en lugar de tus datos",
+      "text": "Cuando ayuda una IA en internet, trabaja con marcadores como {placeholder}. Alex completa tu número de teléfono, tu correo electrónico, tu dirección y tus referencias reales en tu computadora, en el documento o formulario terminado. Las respuestas sobre igualdad de oportunidades, salario y permiso de trabajo nunca entran en una petición a una IA.",
+      "note": "Alex encuentra nombres y datos de contacto en tus cartas anteriores mediante reglas y los quita antes de usarlas como ejemplos de estilo. Las reglas pueden pasar algunos por alto, sobre todo en formatos poco habituales."
+    },
+    "sent": {
+      "title": "Lo que se envía, con total sinceridad",
+      "text": "Si usas OpenRouter, el proveedor del modelo que elegiste recibe lo que necesita cada tarea:",
+      "items": "<li>el texto de tu currículum y tu historial laboral, habilidades y formación;</li><li>las ofertas de empleo que añades;</li><li>tus cartas de presentación anteriores, como ejemplos de estilo, después de quitar los nombres y los datos de contacto;</li><li>tus respuestas a preguntas abiertas en formularios de empleo;</li><li>el contenido de las páginas de empleo que lee el agente de navegador.</li>",
+      "notice": "Alex te avisa antes de la primera vez que envía este tipo de información a un proveedor en internet. Los modelos gratuitos pueden registrar las peticiones o usarlas para entrenamiento, según el proveedor y tu configuración de OpenRouter."
+    },
+    "fresh": {
+      "title": "Un comienzo limpio para cada solicitud",
+      "text": "Cada solicitud se ejecuta en su propia sesión de IA, creada solo a partir de ese empleo y de tus propios currículums, datos y respuestas guardadas. Nada de la solicitud a una empresa se cuela en la de otra."
+    },
+    "never": {
+      "title": "Lo que Alex nunca hace",
+      "items": "<li>Nunca inventa empleadores, cargos, fechas, títulos, habilidades ni cifras.</li><li>Nunca inventa una respuesta en un formulario: cada valor sale de tus datos, tus respuestas guardadas, un cálculo, tu propia respuesta o un borrador que revisaste.</li><li>Nunca adivina el género, la raza, la discapacidad, la condición de veterano ni otras respuestas sobre igualdad de oportunidades.</li><li>Nunca envía una solicitud. Eres tú quien hace clic en Enviar.</li>"
+    },
+    "open": {
+      "title": "Código abierto, para que cualquiera lo compruebe",
+      "text": "El código de Alex es público bajo la licencia AGPL-3.0. Cualquiera puede leer cómo trata tus datos, y cada afirmación de esta página se puede comprobar en el <source>código fuente en GitHub</source>."
+    }
+  },
+  "download": {
+    "title": "Descargar Alex",
+    "lead": "Gratis para Windows, macOS y Linux. No necesitas cuenta.",
+    "version": "Versión {version}, publicada el {date}",
+    "notYet": "La primera versión aún no ha salido. Cuando salga, sus archivos aparecerán aquí y en la <releases>página de versiones en GitHub</releases>.",
+    "yourSystem": "Para tu computadora",
+    "allSystems": "Todas las descargas",
+    "windows": "Windows 10 u 11",
+    "macArm": "Mac con chip de Apple",
+    "macIntel": "Mac con procesador Intel",
+    "deb": "Linux: Ubuntu, Debian, Mint",
+    "appImage": "Linux: otras distribuciones (AppImage)",
+    "file": "Archivo: {name}",
+    "whichMac": "¿No sabes qué Mac tienes? Abre el menú Apple y luego «Acerca de este Mac»: «Chip» significa chip de Apple, «Procesador» significa Intel.",
+    "checksums": {
+      "title": "Comprueba tu descarga",
+      "text": "La suma de comprobación SHA-256 de cada archivo aparece abajo y en SHA256SUMS.txt en la versión publicada. Compárala con la suma de comprobación del archivo que descargaste:",
+      "windows": "Windows (PowerShell):",
+      "mac": "macOS:",
+      "linux": "Linux:",
+      "file": "Archivo",
+      "sum": "SHA-256"
+    },
+    "requirements": {
+      "title": "Requisitos del sistema",
+      "items": "<li>Windows 10 u 11, de 64 bits (x64).</li><li>macOS 13 Ventura o posterior, con chip de Apple o Intel.</li><li>Linux de 64 bits (x64): una versión actual de Ubuntu, Debian, Fedora o una distribución similar.</li><li>Para usar modelos de IA en tu computadora: suficiente memoria libre para el modelo que elijas. Los modelos pequeños como qwen3:4b necesitan unos 4 GB.</li>"
+    },
+    "unsigned": {
+      "title": "La primera vez que abras Alex",
+      "text": "Hasta que Alex se firme con certificados de pago, es posible que tu sistema te avise la primera vez:",
+      "windows": "Windows: si dice «Windows protegió su PC», elige «Más información» y luego «Ejecutar de todas formas».",
+      "mac": "macOS: elige «OK», abre Ajustes del Sistema, luego «Privacidad y seguridad», y elige «Abrir igualmente» junto al mensaje sobre Alex.",
+      "linux": "Linux: haz que el AppImage sea ejecutable (chmod +x) antes de abrirlo. El AppImage necesita libfuse2; el paquete .deb no."
+    }
+  },
+  "faq": {
+    "title": "Preguntas y respuestas",
+    "lead": "Cómo configurar Alex, cuánto cuesta y qué hace con tu información.",
+    "cost": {
+      "q": "¿Cuánto cuesta Alex?",
+      "a": "Alex en sí es gratis, sin funciones de pago. La IA que usa también puede ser gratis: los modelos en tu computadora no cuestan nada, y OpenRouter ofrece modelos gratuitos. Los modelos de pago en OpenRouter cuestan lo que cobra OpenRouter, y se pagan directamente a OpenRouter. Alex muestra el precio de cada modelo según la lista actualizada de OpenRouter, y puedes fijar lo máximo que el agente de navegador puede gastar en una solicitud."
+    },
+    "openrouter": {
+      "q": "¿Cómo configuro OpenRouter?",
+      "a": "En la configuración inicial de Alex o en Configuración, elige iniciar sesión con OpenRouter. Inicias sesión en la página de OpenRouter, y OpenRouter le da a Alex una clave para tu cuenta. También puedes pegar una clave que hayas creado en OpenRouter. Alex la guarda cifrada en tu computadora."
+    },
+    "local": {
+      "q": "¿Cómo uso modelos de IA en mi computadora?",
+      "a": "Instala Ollama o LM Studio, descarga allí un modelo y luego elígelo en la configuración de Alex. También puedes usar otro servidor que funcione como la API de OpenAI. Los modelos pequeños son más rápidos pero cometen más errores; Alex revisa su trabajo y te muestra lo que no pudo verificar."
+    },
+    "free": {
+      "q": "¿Qué límites tienen los modelos gratuitos?",
+      "a": "OpenRouter limita cuántas peticiones gratuitas puedes hacer cada día, y Alex te muestra cuántas te quedan. Cuando llegas al límite, Alex espera hasta el día siguiente. Algunos proveedores de modelos gratuitos pueden registrar las peticiones o usarlas para entrenamiento."
+    },
+    "agent": {
+      "q": "¿Qué hace el agente de navegador y por qué cuesta más?",
+      "a": "El agente de navegador es opcional. Abre el formulario de solicitud del empleo en un navegador de tu computadora y rellena con código cada campo que puede a partir de tus datos y tus respuestas guardadas. La IA solo redacta respuestas a preguntas abiertas, que tú revisas, y decide adónde ir después cuando el código no puede saberlo. Leer páginas requiere muchas más peticiones de IA que escribir un currículum, así que cuesta más con modelos de pago. Puedes fijar un límite de costo, y el agente siempre se detiene antes de Enviar."
+    },
+    "seeData": {
+      "q": "¿Alex o Quanhex ven mis datos?",
+      "a": "No. Alex guarda tu información en tu computadora, y Quanhex nunca la recibe. Lo único que Quanhex puede recibir es tu dirección de correo electrónico, si eliges compartirla."
+    },
+    "offline": {
+      "q": "¿Puedo usar Alex totalmente sin conexión?",
+      "a": "El trabajo de IA puede quedarse en tu computadora con modelos locales. Leer una oferta de empleo desde un enlace, postularte en un sitio de empleo y buscar actualizaciones necesitan internet, claro. Puedes desactivar la búsqueda de actualizaciones en Configuración."
+    },
+    "openrouterGets": {
+      "q": "¿Qué recibe OpenRouter?",
+      "a": "Lo que necesita cada tarea: el texto de tu currículum, tu historial laboral y tus habilidades, las ofertas que añades, tus cartas anteriores como ejemplos de estilo sin nombres ni datos de contacto, tus respuestas a preguntas abiertas y las páginas que lee el agente de navegador. Nunca tus datos de contacto, tu dirección ni los datos de contacto de tus referencias que guardas en Tus datos, ni tus respuestas sobre igualdad de oportunidades. Alex también quita los datos de contacto que encuentra en tu currículum, aunque las reglas que usa pueden pasar por alto algunos. Consulta <pbd>Privacidad por diseño</pbd>."
+    },
+    "truth": {
+      "q": "¿Inventará Alex cosas en mi currículum?",
+      "a": "Todo en Alex está pensado para evitarlo. Alex puede reformular, reordenar y destacar, y el código comprueba cada documento con tu currículum y devuelve los nombres y números que no encuentra en él. Los modelos de IA aún cometen errores, así que lee tus documentos antes de enviarlos."
+    },
+    "submit": {
+      "q": "¿Alex envía las solicitudes por mí?",
+      "a": "No. Alex nunca hace clic en Enviar. Con el agente de navegador, rellena el formulario, te muestra cada valor y de dónde salió, y se detiene. Tú revisas el formulario y lo envías."
+    },
+    "systems": {
+      "q": "¿Qué computadoras e idiomas admite Alex?",
+      "a": "Windows, macOS y Linux, en 18 idiomas. Consulta la <download>página de descarga</download> para más detalles."
+    },
+    "source": {
+      "q": "¿Alex es de código abierto?",
+      "a": "Sí, bajo la GNU Affero General Public License 3.0. El código está en <github>GitHub</github>."
+    }
+  },
+  "legal": {
+    "binding": "Estos textos están en inglés, que es la versión con validez legal.",
+    "version": "Versión del {date}",
+    "draft": "Este es un borrador que aún no ha revisado ningún abogado."
+  },
+  "a11y": {
+    "title": "Accesibilidad",
+    "lead": "Alex y este sitio están pensados para todo el mundo, uses como uses una computadora.",
+    "goalTitle": "Nuestro objetivo",
+    "goal": "Queremos cumplir las Pautas de Accesibilidad para el Contenido Web (WCAG) 2.2 en el nivel AA, en la app y en este sitio.",
+    "testedTitle": "Lo que probamos",
+    "tested": "<li>Comprobaciones automáticas de accesibilidad de cada pantalla, en modo claro y oscuro, en alto contraste y en idiomas que se escriben de izquierda a derecha y de derecha a izquierda.</li><li>Cada paso, desde la configuración inicial hasta la revisión antes de enviar, solo con el teclado.</li><li>Cada pantalla con el texto al doble de su tamaño normal, en los 18 idiomas.</li><li>Movimiento reducido, cuando tu sistema lo pide.</li>",
+    "limitsTitle": "Límites conocidos",
+    "limits": "<li>Las pruebas con lectores de pantalla (VoiceOver, NVDA y Orca) aún están en curso.</li><li>Las Condiciones de uso y la Política de privacidad solo están en inglés, con una nota traducida.</li>",
+    "reportTitle": "Cuéntanos un problema",
+    "report": "Si algo en Alex o en este sitio es difícil de usar, escribe a {email}. Di qué estabas haciendo y qué usas, como un lector de pantalla o el zoom. Leemos todos los mensajes.",
+    "updated": "Última revisión: {date}."
+  },
+  "changelog": {
+    "title": "Historial de cambios",
+    "lead": "Qué cambió en cada versión de Alex.",
+    "none": "Aún no se ha publicado ninguna versión.",
+    "release": "Versión {version}",
+    "released": "Publicada el {date}",
+    "notes": "Lee las notas completas en GitHub"
+  },
+  "support": {
+    "title": "Apoya a Alex",
+    "lead": "Alex es gratis, sin anuncios y sin funciones de pago. Si te ayuda, puedes invitar a un café al desarrollador. Una propina no desbloquea nada; Alex es igual para todo el mundo.",
+    "coffeeTitle": "Invítame a un café",
+    "amount": "Invítame a un café ({amount})",
+    "custom": "Elige el importe",
+    "stripe": "Pagas en la página de Stripe. Ni Alex ni este sitio ven nunca los datos de tu tarjeta.",
+    "notReady": "Las propinas se abren pronto.",
+    "emailTitle": "Sigamos en contacto (opcional)",
+    "emailLead": "Comparte tu correo electrónico para que sepamos quién usa Alex.",
+    "emailLabel": "Correo electrónico",
+    "consent": "Compartir tu correo electrónico con Quanhex LLC para que sepamos quién usa Alex. Es posible que de vez en cuando te enviemos correos sobre actualizaciones importantes; puedes darte de baja en cualquier momento.",
+    "share": "Compartir mi correo",
+    "sending": "Compartiendo…",
+    "shared": "Compartido. ¡Gracias!",
+    "invalid": "Escribe una dirección de correo electrónico completa, como nombre@ejemplo.com.",
+    "needConsent": "Primero marca la casilla para aceptar.",
+    "robot": "Espera a que termine la comprobación que hay debajo del formulario y vuelve a intentarlo.",
+    "failed": "No se pudo compartir tu correo electrónico. Vuelve a intentarlo más tarde.",
+    "privacy": "Guardamos tu correo electrónico con Cloudflare y nunca lo vendemos ni lo compartimos. Para eliminarlo, escribe a {email}. Encontrarás los detalles en la <policy>Política de privacidad</policy>.",
+    "turnstile": "Este formulario usa Cloudflare Turnstile para comprobar que eres una persona. Solo se carga aquí."
+  },
+  "blog": {
+    "title": "Blog",
+    "lead": "Búsqueda de empleo, cómo usar Alex y privacidad.",
+    "none": "Aún no hay artículos.",
+    "inEnglish": "En inglés",
+    "englishNote": "Este artículo aún no está disponible en tu idioma, así que se muestra en inglés.",
+    "translations": "También disponible en",
+    "tag": "Artículos con la etiqueta {tag}",
+    "tags": "Etiquetas",
+    "published": "Publicado el {date}",
+    "updated": "Actualizado el {date}",
+    "by": "Por {author}",
+    "rss": "Fuente RSS",
+    "back": "Todos los artículos"
+  },
+  "notFound": {
+    "title": "Página no encontrada",
+    "text": "Esta página no existe. Puede que se haya movido.",
+    "home": "Ir a la página de inicio"
+  }
+}

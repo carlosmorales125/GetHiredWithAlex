@@ -58,7 +58,7 @@ Alex's AI work runs where you choose, task by task.
   - your work history, skills and education, and your answers to open-ended questions on job forms;
   - the content of the job pages the browser agent reads.
 
-  **Alex never sends an AI provider your contact details, address, references' contact details, or equal-opportunity answers.** The AI sees placeholders such as `{{phone.primary}}`, and Alex fills in the real values on your computer.
+  **Alex never sends an AI provider the contact details, address and references' contact details you keep in Your details, or your equal-opportunity answers.** The AI sees placeholders such as `{{phone.primary}}`, and Alex fills in the real values on your computer. Alex also removes the contact details it finds in your resumes before they go to a provider (see below).
 
   Alex shows you a notice before the first time it sends this kind of information to a provider on the internet.
 

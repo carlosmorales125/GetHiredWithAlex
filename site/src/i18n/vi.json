@@ -1,0 +1,303 @@
+{
+  "meta": {
+    "title": "{page} | Alex",
+    "homeTitle": "Alex: hồ sơ ứng tuyển đúng từng việc, riêng tư từ thiết kế",
+    "description": "Alex là ứng dụng máy tính miễn phí, mã nguồn mở, dùng AI điều chỉnh CV và thư xin việc cho từng công việc, ngay trên máy bạn, không bịa đặt.",
+    "ogAlt": "Alex: hồ sơ ứng tuyển đúng từng việc, riêng tư từ thiết kế"
+  },
+  "nav": {
+    "skip": "Chuyển đến nội dung",
+    "label": "Chính",
+    "home": "Trang chủ Alex",
+    "privacy": "Riêng tư từ thiết kế",
+    "download": "Tải xuống",
+    "faq": "Hỏi đáp",
+    "blog": "Blog",
+    "support": "Ủng hộ Alex"
+  },
+  "language": {
+    "label": "Ngôn ngữ",
+    "choose": "Ngôn ngữ: {language}",
+    "list": "Đọc trang này bằng ngôn ngữ khác"
+  },
+  "footer": {
+    "label": "Trang web",
+    "product": "Một sản phẩm của <quanhex>QUANHEX.</quanhex>",
+    "source": "Mã nguồn trên GitHub",
+    "license": "Giấy phép: AGPL-3.0",
+    "privacy": "Chính sách quyền riêng tư",
+    "terms": "Thỏa thuận người dùng",
+    "accessibility": "Trợ năng",
+    "changelog": "Nhật ký thay đổi",
+    "contact": "Liên hệ: {email}",
+    "coffee": "Mời tôi một ly cà phê",
+    "copyright": "© {year} Quanhex LLC"
+  },
+  "home": {
+    "title": "Ứng tuyển với CV hợp với từng công việc.",
+    "lead": "Alex điều chỉnh CV và thư xin việc cho từng công việc bạn thêm vào, chỉ dùng những gì đúng sự thật về bạn. Alex chạy trên máy tính của bạn, với AI bạn chọn, và hoàn toàn miễn phí.",
+    "download": "Tải Alex",
+    "privacyLink": "Cách Alex bảo vệ quyền riêng tư của bạn",
+    "platforms": "Miễn phí và mã nguồn mở, cho Windows, macOS và Linux.",
+    "example": {
+      "caption": "Ví dụ về bước kiểm tra độ phù hợp của Alex, trước khi viết bất cứ điều gì.",
+      "job": "Điều dưỡng viên, hồi sức tích cực",
+      "requirement1": "Giấy phép hành nghề điều dưỡng",
+      "found1": "Có trong CV của bạn",
+      "requirement2": "Hai năm kinh nghiệm hồi sức cấp cứu",
+      "found2": "Bốn năm, có trong CV của bạn",
+      "requirement3": "Chứng chỉ ACLS",
+      "missing3": "Không có trong CV của bạn. Hãy thêm vào, hoặc chọn CV khác.",
+      "foundLabel": "Có",
+      "missingLabel": "Thiếu"
+    },
+    "steps": {
+      "title": "Từ tin tuyển dụng đến hồ sơ ứng tuyển",
+      "one": "Thêm CV của bạn",
+      "oneText": "Nhập tệp PDF, Word hoặc văn bản. Alex đọc một lần và giữ CV trên máy tính của bạn.",
+      "two": "Thêm công việc",
+      "twoText": "Dán đường liên kết hoặc nội dung tin tuyển dụng. Bạn có thể thêm nhiều tin, Alex sẽ xử lý lần lượt từng tin.",
+      "three": "Kiểm tra độ phù hợp",
+      "threeText": "Trước khi viết, Alex so sánh yêu cầu của tin tuyển dụng với CV của bạn và cho bạn biết còn thiếu gì.",
+      "four": "Xem lại tài liệu",
+      "fourText": "Đọc CV và thư xin việc đã điều chỉnh, sửa chúng, rồi xuất ra tệp PDF hoặc Word.",
+      "five": "Ứng tuyển",
+      "fiveText": "Tự gửi hồ sơ ứng tuyển, hoặc để trợ lý trình duyệt (không bắt buộc) điền biểu mẫu. Dù cách nào, bạn vẫn là người bấm Submit."
+    },
+    "private": {
+      "title": "Riêng tư từ thiết kế",
+      "dataTitle": "Dữ liệu của bạn ở lại trên máy tính của bạn",
+      "dataText": "CV, thông tin và hồ sơ ứng tuyển của bạn được lưu trên máy tính của bạn, trong một cơ sở dữ liệu được mã hóa. Quanhex không bao giờ nhận được chúng.",
+      "localTitle": "Chạy mọi tác vụ trên máy tính của bạn",
+      "localText": "Với các mô hình AI cục bộ trong Ollama hoặc LM Studio, không có gì bạn viết rời khỏi máy tính của bạn.",
+      "placeholdersTitle": "AI chỉ thấy ký hiệu thay thế, không thấy thông tin liên hệ của bạn",
+      "placeholdersText": "Số điện thoại, email, địa chỉ và thông tin liên hệ của người tham chiếu trong Thông tin của bạn, cùng câu trả lời của bạn về cơ hội bình đẳng, được điền trên máy tính của bạn, không bao giờ gửi cho AI. Alex cũng xóa thông tin liên hệ tìm thấy trong CV của bạn, dù các quy tắc được dùng có thể bỏ sót một số.",
+      "accountTitle": "Không tài khoản, không theo dõi",
+      "accountText": "Không đăng ký, không phân tích và không thu thập dữ liệu sử dụng, trong ứng dụng lẫn trên trang web này.",
+      "more": "Xem cách Alex xử lý dữ liệu của bạn"
+    },
+    "honest": {
+      "title": "Alex không bịa đặt",
+      "text": "Alex có thể diễn đạt lại, sắp xếp lại và nhấn mạnh, nhưng không bao giờ bịa ra nhà tuyển dụng, chức danh, ngày tháng, bằng cấp, kỹ năng hay con số. Mã chương trình đối chiếu mọi tài liệu với CV của bạn và trả lại những tên và con số không tìm thấy trong đó. Alex không bao giờ đoán câu trả lời trên biểu mẫu, và không bao giờ nộp hồ sơ ứng tuyển thay bạn.",
+      "note": "Các mô hình AI vẫn có thể mắc lỗi, nhất là mô hình nhỏ. Hãy đọc kỹ mọi tài liệu trước khi gửi."
+    },
+    "choice": {
+      "title": "AI của bạn, bạn chọn",
+      "text": "Dùng mô hình miễn phí hoặc trả phí qua tài khoản OpenRouter của chính bạn, mô hình trên máy tính của bạn, hoặc kết hợp, tùy từng tác vụ. Bạn trả tiền trực tiếp cho nhà cung cấp, Alex không thu thêm gì."
+    },
+    "languages": {
+      "title": "Bằng 18 ngôn ngữ",
+      "text": "Alex và trang web này dùng được 18 ngôn ngữ, kể cả tiếng Ả Rập và tiếng Urdu viết từ phải sang trái, và Alex có thể viết tài liệu của bạn bằng bất kỳ ngôn ngữ nào trong số đó."
+    },
+    "support": {
+      "title": "Miễn phí, nhờ sự ủng hộ của người dùng",
+      "text": "Alex không có quảng cáo, không có gói thuê bao và không có tính năng trả phí. Nếu Alex giúp được bạn, bạn có thể mời nhà phát triển một ly cà phê.",
+      "button": "Ủng hộ Alex"
+    }
+  },
+  "pbd": {
+    "title": "Riêng tư từ thiết kế",
+    "lead": "Đi xin việc nghĩa là chia sẻ toàn bộ quá trình làm việc của bạn. Dưới đây là lời giải thích đơn giản về nơi những thông tin đó đi đến khi bạn dùng Alex, và nơi chúng không đi đến.",
+    "policyNote": "Trang này giải thích cách Alex hoạt động. <policy>Chính sách quyền riêng tư</policy> là văn bản có giá trị ràng buộc.",
+    "local": {
+      "title": "Mọi thứ được lưu trên máy tính của bạn",
+      "text": "Alex giữ CV, thông tin, hồ sơ ứng tuyển và các khóa của bạn trong thư mục của Alex trên máy tính của bạn. Cơ sở dữ liệu được mã hóa, với khóa giữ trong chuỗi khóa của hệ thống. Không có tài khoản, không cần đăng nhập, và Alex không gửi dữ liệu phân tích hay dữ liệu sử dụng nào.",
+      "exception": "Có hai ngoại lệ: trên Linux không có chuỗi khóa, Alex không thể mã hóa và sẽ báo cho bạn biết; và các tệp trong Documents/Alex, gồm bản gốc bạn đã thêm và tài liệu Alex xuất ra, là các tệp thông thường."
+    },
+    "diagram": {
+      "title": "Thông tin của bạn đi đâu",
+      "computer": "Máy tính của bạn",
+      "computerItems": "CV, thông tin của bạn, hồ sơ ứng tuyển và các khóa, trong một cơ sở dữ liệu được mã hóa",
+      "localAi": "AI trên máy tính của bạn (Ollama, LM Studio)",
+      "localAiNote": "Không có gì rời khỏi máy tính của bạn",
+      "cloudAi": "AI trên internet (OpenRouter)",
+      "cloudAiNote": "Chỉ khi bạn chọn: quá trình làm việc, kỹ năng, tin tuyển dụng",
+      "never": "Không bao giờ gửi cho AI nào",
+      "neverItems": "Số điện thoại, email, địa chỉ và thông tin liên hệ của người tham chiếu trong Thông tin của bạn, cùng câu trả lời về cơ hội bình đẳng",
+      "quanhex": "Quanhex",
+      "quanhexNote": "Không nhận gì cả, trừ khi bạn chia sẻ email"
+    },
+    "privateMode": {
+      "title": "Chế độ riêng tư",
+      "text": "Chọn mô hình cục bộ cho mọi tác vụ, và Alex sẽ hiển thị \"Chế độ riêng tư: không có gì rời khỏi máy tính của bạn.\" CV của bạn và các công việc bạn thêm được đọc và viết ngay trên máy tính của bạn. Alex chỉ cam kết điều này với các mô hình chạy trên máy tính của bạn: Ollama có thể chuyển yêu cầu lên đám mây của Ollama nếu bạn chọn một trong các mô hình đám mây của Ollama."
+    },
+    "placeholders": {
+      "title": "Ký hiệu thay thế thay cho thông tin của bạn",
+      "text": "Khi một AI trên internet hỗ trợ, AI đó làm việc với các ký hiệu thay thế như {placeholder}. Alex điền số điện thoại, email, địa chỉ và người tham chiếu thật của bạn ngay trên máy tính của bạn, vào tài liệu hoặc biểu mẫu hoàn chỉnh. Câu trả lời về cơ hội bình đẳng, mức lương và giấy phép lao động không bao giờ được đưa vào yêu cầu gửi AI.",
+      "note": "Alex dùng quy tắc để tìm tên và thông tin liên hệ trong các thư cũ của bạn, và xóa chúng trước khi dùng thư làm mẫu văn phong. Quy tắc có thể bỏ sót, nhất là với định dạng khác thường."
+    },
+    "sent": {
+      "title": "Những gì được gửi đi, nói thật",
+      "text": "Nếu bạn dùng OpenRouter, nhà cung cấp của mô hình bạn chọn sẽ nhận những gì mỗi tác vụ cần:",
+      "items": "<li>nội dung CV và quá trình làm việc, kỹ năng, học vấn của bạn;</li><li>các tin tuyển dụng bạn thêm;</li><li>các thư xin việc trước đây của bạn, làm mẫu văn phong, sau khi đã xóa tên và thông tin liên hệ;</li><li>câu trả lời của bạn cho các câu hỏi mở trên biểu mẫu ứng tuyển;</li><li>nội dung các trang tuyển dụng mà trợ lý trình duyệt đọc.</li>",
+      "notice": "Alex báo cho bạn trước lần đầu gửi loại thông tin này đến một nhà cung cấp trên internet. Các mô hình miễn phí có thể ghi lại yêu cầu hoặc dùng chúng để huấn luyện, tùy nhà cung cấp và cài đặt OpenRouter của bạn."
+    },
+    "fresh": {
+      "title": "Khởi đầu mới cho mỗi hồ sơ ứng tuyển",
+      "text": "Mỗi hồ sơ ứng tuyển chạy trong một phiên AI riêng, chỉ dựa trên công việc đó và CV, thông tin cùng câu trả lời đã lưu của chính bạn. Không có gì từ hồ sơ gửi công ty này lọt sang hồ sơ gửi công ty khác."
+    },
+    "never": {
+      "title": "Những điều Alex không bao giờ làm",
+      "items": "<li>Không bao giờ bịa ra nhà tuyển dụng, chức danh, ngày tháng, bằng cấp, kỹ năng hay con số.</li><li>Không bao giờ bịa câu trả lời trên biểu mẫu: mọi giá trị đều đến từ thông tin của bạn, câu trả lời đã lưu, một phép tính, câu trả lời của chính bạn hoặc một bản nháp bạn đã xem lại.</li><li>Không bao giờ đoán giới tính, chủng tộc, tình trạng khuyết tật, tư cách cựu chiến binh hay các câu trả lời khác về cơ hội bình đẳng.</li><li>Không bao giờ nộp hồ sơ ứng tuyển. Bạn là người bấm Submit.</li>"
+    },
+    "open": {
+      "title": "Mã nguồn mở, ai cũng kiểm tra được",
+      "text": "Mã của Alex được công khai theo giấy phép AGPL-3.0. Ai cũng có thể đọc cách Alex xử lý dữ liệu của bạn, và mọi khẳng định trên trang này đều có thể kiểm chứng trong <source>mã nguồn trên GitHub</source>."
+    }
+  },
+  "download": {
+    "title": "Tải Alex",
+    "lead": "Miễn phí cho Windows, macOS và Linux. Không cần tài khoản.",
+    "version": "Phiên bản {version}, phát hành {date}",
+    "notYet": "Bản phát hành đầu tiên chưa ra mắt. Khi có, các tệp sẽ xuất hiện ở đây và trên <releases>trang phát hành trên GitHub</releases>.",
+    "yourSystem": "Cho máy tính của bạn",
+    "allSystems": "Tất cả bản tải xuống",
+    "windows": "Windows 10 hoặc 11",
+    "macArm": "Mac dùng chip Apple",
+    "macIntel": "Mac dùng bộ xử lý Intel",
+    "deb": "Linux: Ubuntu, Debian, Mint",
+    "appImage": "Linux: các bản phân phối khác (AppImage)",
+    "file": "Tệp: {name}",
+    "whichMac": "Không chắc máy Mac của bạn là loại nào? Mở menu Apple, rồi chọn Giới thiệu về máy Mac này: \"Chip\" nghĩa là chip Apple, \"Bộ xử lý\" nghĩa là Intel.",
+    "checksums": {
+      "title": "Kiểm tra tệp đã tải",
+      "text": "Mã kiểm tra SHA-256 của từng tệp được liệt kê bên dưới và trong SHA256SUMS.txt của bản phát hành. Hãy so sánh với mã kiểm tra của tệp bạn đã tải:",
+      "windows": "Windows (PowerShell):",
+      "mac": "macOS:",
+      "linux": "Linux:",
+      "file": "Tệp",
+      "sum": "SHA-256"
+    },
+    "requirements": {
+      "title": "Yêu cầu hệ thống",
+      "items": "<li>Windows 10 hoặc 11, 64-bit (x64).</li><li>macOS 13 Ventura trở lên, trên chip Apple hoặc Intel.</li><li>Linux, 64-bit (x64): phiên bản hiện hành của Ubuntu, Debian, Fedora hoặc bản phân phối tương tự.</li><li>Để chạy mô hình AI trên máy tính của bạn: đủ bộ nhớ trống cho mô hình bạn chọn. Các mô hình nhỏ như qwen3:4b cần khoảng 4 GB.</li>"
+    },
+    "unsigned": {
+      "title": "Lần đầu bạn mở Alex",
+      "text": "Cho đến khi Alex được ký bằng chứng chỉ trả phí, hệ thống của bạn có thể cảnh báo trong lần mở đầu tiên:",
+      "windows": "Windows: nếu thấy \"Windows đã bảo vệ PC của bạn\", hãy chọn Thông tin thêm, rồi Vẫn chạy.",
+      "mac": "macOS: chọn Xong, rồi mở Cài đặt hệ thống, vào Quyền riêng tư & Bảo mật, và chọn Vẫn mở bên cạnh thông báo về Alex.",
+      "linux": "Linux: cấp quyền thực thi cho tệp AppImage (chmod +x) trước khi mở. AppImage cần libfuse2; gói .deb thì không."
+    }
+  },
+  "faq": {
+    "title": "Hỏi và đáp",
+    "lead": "Cách thiết lập Alex, chi phí ra sao và Alex làm gì với thông tin của bạn.",
+    "cost": {
+      "q": "Alex tốn bao nhiêu tiền?",
+      "a": "Bản thân Alex miễn phí, không có tính năng trả phí. AI mà Alex dùng cũng có thể miễn phí: mô hình trên máy tính của bạn không tốn gì, và OpenRouter có các mô hình miễn phí. Mô hình trả phí trên OpenRouter có giá theo mức OpenRouter tính, trả trực tiếp cho OpenRouter. Alex hiển thị giá của từng mô hình từ danh sách trực tiếp của OpenRouter, và bạn có thể đặt mức tối đa mà trợ lý trình duyệt được chi cho một hồ sơ ứng tuyển."
+    },
+    "openrouter": {
+      "q": "Làm sao để thiết lập OpenRouter?",
+      "a": "Trong phần thiết lập ban đầu của Alex hoặc trong Cài đặt, chọn đăng nhập bằng OpenRouter. Bạn đăng nhập trên trang của OpenRouter, và OpenRouter cấp cho Alex một khóa cho tài khoản của bạn. Bạn cũng có thể dán một khóa bạn đã tạo trên OpenRouter. Alex giữ khóa ở dạng mã hóa trên máy tính của bạn."
+    },
+    "local": {
+      "q": "Làm sao để dùng mô hình AI trên máy tính của tôi?",
+      "a": "Cài Ollama hoặc LM Studio, tải một mô hình về đó, rồi chọn mô hình trong cài đặt của Alex. Bạn cũng có thể dùng máy chủ khác hoạt động giống API của OpenAI. Mô hình nhỏ chạy nhanh hơn nhưng mắc lỗi nhiều hơn; Alex kiểm tra kết quả và cho bạn thấy những gì Alex không xác minh được."
+    },
+    "free": {
+      "q": "Mô hình miễn phí có những giới hạn gì?",
+      "a": "OpenRouter giới hạn số yêu cầu miễn phí bạn có thể gửi mỗi ngày, và Alex hiển thị số lượt bạn còn lại. Khi chạm giới hạn, Alex chờ đến ngày hôm sau. Nhà cung cấp của một số mô hình miễn phí có thể ghi lại yêu cầu hoặc dùng chúng để huấn luyện."
+    },
+    "agent": {
+      "q": "Trợ lý trình duyệt làm gì, và vì sao tốn chi phí hơn?",
+      "a": "Trợ lý trình duyệt là tùy chọn, không bắt buộc. Trợ lý mở biểu mẫu ứng tuyển của công việc trong một trình duyệt trên máy tính của bạn và điền mọi ô có thể từ thông tin và câu trả lời đã lưu của bạn, bằng mã chương trình. AI chỉ soạn nháp câu trả lời cho các câu hỏi mở, để bạn xem lại, và quyết định bước tiếp theo khi mã chương trình không xác định được. Đọc trang web cần nhiều yêu cầu AI hơn hẳn việc viết CV, nên tốn chi phí hơn với mô hình trả phí. Bạn có thể đặt giới hạn chi phí, và trợ lý luôn dừng lại trước Submit."
+    },
+    "seeData": {
+      "q": "Alex hay Quanhex có thấy dữ liệu của tôi không?",
+      "a": "Không. Alex giữ thông tin của bạn trên máy tính của bạn, và Quanhex không bao giờ nhận được. Thứ duy nhất Quanhex có thể nhận là địa chỉ email của bạn, nếu bạn chọn chia sẻ."
+    },
+    "offline": {
+      "q": "Tôi có thể dùng Alex hoàn toàn ngoại tuyến không?",
+      "a": "Phần việc của AI có thể ở lại trên máy tính của bạn với mô hình cục bộ. Đương nhiên, việc đọc tin tuyển dụng từ đường liên kết, ứng tuyển trên trang tuyển dụng và kiểm tra cập nhật cần có internet. Bạn có thể tắt kiểm tra cập nhật trong Cài đặt."
+    },
+    "openrouterGets": {
+      "q": "OpenRouter nhận được những gì?",
+      "a": "Những gì mỗi tác vụ cần: nội dung CV, quá trình làm việc và kỹ năng của bạn, các tin tuyển dụng bạn thêm, các thư cũ của bạn làm mẫu văn phong sau khi đã xóa tên và thông tin liên hệ, câu trả lời của bạn cho các câu hỏi mở, và các trang mà trợ lý trình duyệt đọc. Không bao giờ có thông tin liên hệ, địa chỉ và thông tin liên hệ của người tham chiếu trong Thông tin của bạn, hay câu trả lời của bạn về cơ hội bình đẳng. Alex cũng xóa thông tin liên hệ tìm thấy trong CV của bạn, dù các quy tắc được dùng có thể bỏ sót một số. Xem <pbd>Riêng tư từ thiết kế</pbd>."
+    },
+    "truth": {
+      "q": "Alex có bịa thông tin trong CV của tôi không?",
+      "a": "Alex được xây dựng để không làm vậy. Alex có thể diễn đạt lại, sắp xếp lại và nhấn mạnh, còn mã chương trình đối chiếu mọi tài liệu với CV của bạn và trả lại những tên và con số không tìm thấy trong đó. Các mô hình AI vẫn có thể mắc lỗi, nên hãy đọc tài liệu trước khi gửi."
+    },
+    "submit": {
+      "q": "Alex có gửi hồ sơ ứng tuyển thay tôi không?",
+      "a": "Không. Alex không bao giờ bấm Submit. Với trợ lý trình duyệt, Alex điền biểu mẫu, cho bạn xem từng giá trị và nguồn gốc của nó, rồi dừng lại. Bạn xem lại biểu mẫu và tự mình nộp."
+    },
+    "systems": {
+      "q": "Alex hỗ trợ những máy tính và ngôn ngữ nào?",
+      "a": "Windows, macOS và Linux, bằng 18 ngôn ngữ. Xem chi tiết tại <download>trang tải xuống</download>."
+    },
+    "source": {
+      "q": "Alex có phải mã nguồn mở không?",
+      "a": "Có, theo Giấy phép Công cộng GNU Affero 3.0. Mã nguồn có trên <github>GitHub</github>."
+    }
+  },
+  "legal": {
+    "binding": "Các văn bản này bằng tiếng Anh, là phiên bản có hiệu lực pháp lý.",
+    "version": "Phiên bản ngày {date}",
+    "draft": "Đây là bản nháp chưa được luật sư xem xét."
+  },
+  "a11y": {
+    "title": "Trợ năng",
+    "lead": "Alex và trang web này dành cho mọi người, dù bạn dùng máy tính theo cách nào.",
+    "goalTitle": "Mục tiêu của chúng tôi",
+    "goal": "Chúng tôi hướng tới đáp ứng Hướng dẫn về khả năng truy cập nội dung web (WCAG) 2.2 ở mức AA, trong ứng dụng và trên trang web này.",
+    "testedTitle": "Những gì chúng tôi kiểm thử",
+    "tested": "<li>Kiểm tra trợ năng tự động trên mọi màn hình, ở chế độ sáng và tối, độ tương phản cao, và với ngôn ngữ viết từ trái sang phải lẫn từ phải sang trái.</li><li>Mọi bước từ thiết lập ban đầu đến bước xem lại trước khi gửi, chỉ bằng bàn phím.</li><li>Mọi màn hình với cỡ chữ gấp đôi bình thường, bằng cả 18 ngôn ngữ.</li><li>Giảm chuyển động, khi hệ thống của bạn yêu cầu.</li>",
+    "limitsTitle": "Hạn chế đã biết",
+    "limits": "<li>Việc kiểm tra với trình đọc màn hình (VoiceOver, NVDA và Orca) vẫn đang tiến hành.</li><li>Thỏa thuận người dùng và Chính sách quyền riêng tư chỉ có bằng tiếng Anh, kèm một ghi chú đã dịch.</li>",
+    "reportTitle": "Báo cho chúng tôi một vấn đề",
+    "report": "Nếu có gì trong Alex hoặc trên trang web này khó sử dụng, hãy viết cho {email}. Cho biết bạn đang làm gì và bạn dùng công cụ gì, chẳng hạn trình đọc màn hình hay phóng to. Chúng tôi đọc mọi tin nhắn.",
+    "updated": "Xem xét lần cuối ngày {date}."
+  },
+  "changelog": {
+    "title": "Nhật ký thay đổi",
+    "lead": "Những thay đổi trong từng phiên bản của Alex.",
+    "none": "Chưa có phiên bản nào được phát hành.",
+    "release": "Phiên bản {version}",
+    "released": "Phát hành ngày {date}",
+    "notes": "Đọc ghi chú đầy đủ trên GitHub"
+  },
+  "support": {
+    "title": "Ủng hộ Alex",
+    "lead": "Alex miễn phí, không quảng cáo và không có tính năng trả phí. Nếu Alex giúp được bạn, bạn có thể mời nhà phát triển một ly cà phê. Tiền ủng hộ không mở khóa gì cả; Alex vẫn như nhau với mọi người.",
+    "coffeeTitle": "Mời tôi một ly cà phê",
+    "amount": "Mời tôi một ly cà phê ({amount})",
+    "custom": "Chọn số tiền của bạn",
+    "stripe": "Bạn thanh toán trên trang của Stripe. Alex và trang web này không bao giờ thấy thông tin thẻ của bạn.",
+    "notReady": "Sắp mở nhận ủng hộ.",
+    "emailTitle": "Giữ liên lạc (không bắt buộc)",
+    "emailLead": "Chia sẻ email để chúng tôi biết những ai đang dùng Alex.",
+    "emailLabel": "Địa chỉ email",
+    "consent": "Chia sẻ email của bạn với Quanhex LLC để chúng tôi biết những ai đang dùng Alex. Thỉnh thoảng chúng tôi có thể gửi email cho bạn về các cập nhật quan trọng; bạn có thể từ chối nhận bất cứ lúc nào.",
+    "share": "Chia sẻ email của tôi",
+    "sending": "Đang chia sẻ…",
+    "shared": "Đã chia sẻ. Cảm ơn bạn!",
+    "invalid": "Nhập địa chỉ email đầy đủ, chẳng hạn name@example.com.",
+    "needConsent": "Hãy đánh dấu vào ô để đồng ý trước.",
+    "robot": "Chờ bước kiểm tra bên dưới biểu mẫu hoàn tất, rồi thử lại.",
+    "failed": "Không chia sẻ được email của bạn. Hãy thử lại sau.",
+    "privacy": "Chúng tôi lưu email của bạn tại Cloudflare và không bao giờ bán hay chia sẻ email đó. Để xóa email, hãy viết cho {email}. Chi tiết có trong <policy>Chính sách quyền riêng tư</policy>.",
+    "turnstile": "Biểu mẫu này dùng Cloudflare Turnstile để kiểm tra bạn là người thật. Turnstile chỉ tải ở trang này."
+  },
+  "blog": {
+    "title": "Blog",
+    "lead": "Tìm việc, cách dùng Alex, và quyền riêng tư.",
+    "none": "Chưa có bài viết nào.",
+    "inEnglish": "Bằng tiếng Anh",
+    "englishNote": "Bài viết này chưa có bằng ngôn ngữ của bạn, nên được hiển thị bằng tiếng Anh.",
+    "translations": "Cũng có bằng",
+    "tag": "Bài viết gắn thẻ {tag}",
+    "tags": "Thẻ",
+    "published": "Đăng ngày {date}",
+    "updated": "Cập nhật ngày {date}",
+    "by": "Tác giả: {author}",
+    "rss": "Nguồn cấp RSS",
+    "back": "Tất cả bài viết"
+  },
+  "notFound": {
+    "title": "Không tìm thấy trang",
+    "text": "Trang này không tồn tại. Có thể trang đã được chuyển đi.",
+    "home": "Về trang chủ"
+  }
+}

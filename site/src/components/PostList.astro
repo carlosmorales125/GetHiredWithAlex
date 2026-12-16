@@ -1,0 +1,46 @@
+---
+import { localePath } from '../i18n/languages';
+import { tagSlug, type Shown } from '../lib/blog';
+import type { Translator } from '../i18n';
+
+interface Props {
+  i18n: Translator;
+  posts: Shown[];
+}
+const { i18n, posts } = Astro.props;
+const { t, code } = i18n;
+---
+
+{
+  posts.length === 0 ? (
+    <p class="note">{t('blog.none')}</p>
+  ) : (
+    <ul class="posts">
+      {posts.map(({ post, slug, inEnglish }) => (
+        <li>
+          <article lang={inEnglish ? 'en' : undefined} dir={inEnglish ? 'ltr' : undefined}>
+            <h2>
+              <a href={localePath(code, `/blog/${slug}`)}>{post.data.title}</a>
+            </h2>
+            <p class="small" lang={code} dir={i18n.dir}>
+              {inEnglish && <span class="label">{t('blog.inEnglish')}</span>}
+              <time datetime={post.data.date.toISOString()}>
+                {t('blog.published', { date: i18n.date(post.data.date) })}
+              </time>
+            </p>
+            <p>{post.data.description}</p>
+            <ul class="tags" aria-label={t('blog.tags')} lang={code} dir={i18n.dir}>
+              {post.data.tags.map((tag) => (
+                <li>
+                  <a href={localePath(code, `/blog/tags/${tagSlug(tag)}`)} dir="auto">
+                    {tag}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </article>
+        </li>
+      ))}
+    </ul>
+  )
+}

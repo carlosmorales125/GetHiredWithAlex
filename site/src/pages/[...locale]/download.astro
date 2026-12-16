@@ -1,0 +1,116 @@
+---
+import Base from '../../layouts/Base.astro';
+import { codeOfSlug, languagePaths } from '../../i18n/languages';
+import { translator, type Key } from '../../i18n';
+import { RELEASES_URL } from '../../lib/links';
+import { releases, type Platform } from '../../lib/releases';
+
+export const getStaticPaths = languagePaths;
+const i18n = translator(codeOfSlug(Astro.params.locale));
+const { t, html } = i18n;
+const [latest] = await releases();
+const labels: Record<Platform, Key> = {
+  windows: 'download.windows',
+  macArm: 'download.macArm',
+  macIntel: 'download.macIntel',
+  deb: 'download.deb',
+  appImage: 'download.appImage',
+};
+const size = (bytes: number) =>
+  i18n.number(bytes / 1_000_000, { style: 'unit', unit: 'megabyte', maximumFractionDigits: 0 });
+const example = (platform: Platform) =>
+  latest?.downloads.find((download) => download.platform === platform)?.name ??
+  {
+    windows: 'Alex-<version>-win-x64.exe',
+    macArm: 'Alex-<version>-mac-arm64.dmg',
+    macIntel: 'Alex-<version>-mac-x64.dmg',
+    deb: 'Alex-<version>-linux-amd64.deb',
+    appImage: 'Alex-<version>-linux-x86_64.AppImage',
+  }[platform];
+---
+
+<Base i18n={i18n} path="/download" title={t('download.title')} description={t('download.lead')}>
+  <article class="wrap prose-page">
+    <h1>{t('download.title')}</h1>
+    <p class="lead">{t('download.lead')}</p>
+    {
+      latest ? (
+        <>
+          <p>{t('download.version', { version: latest.version, date: i18n.date(latest.date) })}</p>
+          <ul class="downloads" data-downloads>
+            {latest.downloads.map((download) => (
+              <li data-platform={download.platform}>
+                <p class="for-you" hidden>
+                  {t('download.yourSystem')}
+                </p>
+                <a class="download" href={download.url}>
+                  <span class="download-name">{t(labels[download.platform])}</span>
+                  <span class="download-file" dir="ltr">
+                    {t('download.file', { name: download.name })}
+                  </span>
+                  <span class="download-size">{size(download.size)}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </>
+      ) : (
+        <p class="note" set:html={html('download.notYet', {}, { releases: RELEASES_URL })} />
+      )
+    }
+    <p class="small">{t('download.whichMac')}</p>
+
+    <h2>{t('download.unsigned.title')}</h2>
+    <p>{t('download.unsigned.text')}</p>
+    <ul>
+      <li>{t('download.unsigned.windows')}</li>
+      <li>{t('download.unsigned.mac')}</li>
+      <li>{t('download.unsigned.linux')}</li>
+    </ul>
+
+    <h2>{t('download.requirements.title')}</h2>
+    <ul set:html={html('download.requirements.items')} />
+
+    <h2>{t('download.checksums.title')}</h2>
+    <p>{t('download.checksums.text')}</p>
+    <dl class="commands">
+      <dt>{t('download.checksums.windows')}</dt>
+      <dd><code dir="ltr">{`Get-FileHash .\\${example('windows')} -Algorithm SHA256`}</code></dd>
+      <dt>{t('download.checksums.mac')}</dt>
+      <dd><code dir="ltr">{`shasum -a 256 ${example('macArm')}`}</code></dd>
+      <dt>{t('download.checksums.linux')}</dt>
+      <dd><code dir="ltr">{`sha256sum ${example('deb')}`}</code></dd>
+    </dl>
+    {
+      latest && latest.downloads.some((download) => download.sha256) && (
+        <div class="scroll-x" tabindex="0" role="region" aria-labelledby="sums-caption">
+          <table class="sums">
+            <caption id="sums-caption" class="visually-hidden">
+              {t('download.checksums.title')}
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">{t('download.checksums.file')}</th>
+                <th scope="col">{t('download.checksums.sum')}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {latest.downloads.map((download) => (
+                <tr>
+                  <td dir="ltr">{download.name}</td>
+                  <td dir="ltr">
+                    <code data-sha256={download.name}>{download.sha256 ?? '—'}</code>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )
+    }
+  </article>
+  <script>
+    import { markYourSystem } from '../../components/download-system';
+    markYourSystem();
+  </script>
+</Base>

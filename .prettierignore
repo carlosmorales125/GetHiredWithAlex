@@ -7,3 +7,5 @@ src/main/db/migrations/
 docs/
 CLAUDE.md
 scripts/i18n/context/
+site/dist/
+site/.astro/

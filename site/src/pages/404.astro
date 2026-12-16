@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import { translator } from '../i18n';
+
+const i18n = translator('en');
+---
+
+<Base i18n={i18n} path="/404" title={i18n.t('notFound.title')} noindex languagePath="/">
+  <article class="wrap prose-page">
+    <h1>{i18n.t('notFound.title')}</h1>
+    <p>{i18n.t('notFound.text')}</p>
+    <p><a class="button primary" href="/">{i18n.t('notFound.home')}</a></p>
+  </article>
+</Base>

@@ -28,6 +28,8 @@ jobs:
       - run: pnpm test
       - run: pnpm i18n:check
       - run: pnpm build
+      # No key, token or private key may ship in the app.
+      - run: node scripts/site-secrets.mjs out
       # End-to-end tests, with the axe checks on every screen. Linux has no screen of its own.
       - if: runner.os == 'Linux'
         run: xvfb-run -a pnpm test:e2e

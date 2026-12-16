@@ -7,7 +7,14 @@ import tseslint from 'typescript-eslint';
 import logicalClasses from './eslint-rules/logical-classes.js';
 
 export default defineConfig(
-  globalIgnores(['out/', 'dist/', 'test-results/', 'playwright-report/']),
+  globalIgnores([
+    'out/',
+    'dist/',
+    'site/dist/',
+    'site/.astro/',
+    'test-results/',
+    'playwright-report/',
+  ]),
   js.configs.recommended,
   {
     files: ['**/*.{ts,tsx}'],
@@ -23,7 +30,7 @@ export default defineConfig(
       '@typescript-eslint/switch-exhaustiveness-check': 'error',
     },
   },
-  { files: ['**/*.js'], languageOptions: { globals: globals.node } },
+  { files: ['**/*.js', '**/*.mjs'], languageOptions: { globals: globals.node } },
   {
     files: ['src/main/jobs/in-page.js'],
     languageOptions: { globals: { document: 'readonly', Readability: 'readonly' } },

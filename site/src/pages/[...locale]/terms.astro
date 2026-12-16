@@ -1,0 +1,9 @@
+---
+import LegalPage from '../../components/LegalPage.astro';
+import { codeOfSlug, languagePaths } from '../../i18n/languages';
+import { translator } from '../../i18n';
+
+export const getStaticPaths = languagePaths;
+---
+
+<LegalPage i18n={translator(codeOfSlug(Astro.params.locale))} name="terms" path="/terms" />

@@ -82,6 +82,8 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
+      # No key, token or private key may ship in the app.
+      - run: node scripts/site-secrets.mjs out
       - name: App Store Connect key for notarizing
         if: matrix.os == 'macos-latest' && env.HAS_APPLE_KEY == 'true'
         shell: bash

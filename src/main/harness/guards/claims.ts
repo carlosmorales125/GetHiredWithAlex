@@ -78,19 +78,8 @@ const TITLES = /^(?:mr|mrs|ms|mx|dr|prof|sr|sra|srta|dra|herr|frau|mme|mlle|m)$/
  * school ("bei Siemens"), or odd capitals.
  */
 const CAPITAL_NOUNS = /^(?:de|lb)(?:-|$)/i;
-const BEFORE_NAMES = new Set([
-  'bei',
-  'beim',
-  'für',
-  'von',
-  'vom',
-  'an',
-  'am',
-  'mit',
-  'zu',
-  'zur',
-  'zum',
-]);
+/** Only these lead to an employer often enough: "mit", "für" or "von" come before any noun. */
+const BEFORE_NAMES = new Set(['bei', 'beim']);
 
 const digitsOf = (number: string) =>
   number
@@ -104,8 +93,15 @@ const digitsOf = (number: string) =>
 
 const lower = (text: string) => text.normalize('NFKC').toLowerCase();
 
-/** "AWS", "iOS" and "McKinsey" look like names wherever they are. */
-const oddCapitals = (word: string) => /.\p{Lu}/u.test(word) && word.length > 1;
+/**
+ * "AWS", "iOS" and "McKinsey" look like names wherever they are. A capital after a hyphen doesn't
+ * count, as in German "Backend-Dienste": only a part with odd capitals of its own ("AWS-Dienste").
+ */
+const oddCapitals = (word: string) => word.split('-').some((part) => /.\p{Lu}/u.test(part));
+
+/** A number in digits or in words: "5", "fünf". */
+const isCount = (word: string, language: string) =>
+  /^\p{Nd}+$/u.test(word) || numberWords(word, [language]).length > 0;
 
 export interface NameRun {
   /** The words, joined by single spaces. */
@@ -130,6 +126,8 @@ export function nameRuns(
 ): NameRun[] {
   const runs: NameRun[] = [];
   const capitalNouns = CAPITAL_NOUNS.test(language);
+  // "der" and "von" join German nouns ("Bau von Diensten"), not the parts of a name.
+  const joins = (word: string) => !capitalNouns && JOINER.test(word);
   const isNameWord = (word: string, start: boolean) => {
     if (notNames.has(lower(word))) return false;
     if (oddCapitals(word)) return true;
@@ -175,9 +173,11 @@ export function nameRuns(
     if (isNameWord(word, start)) {
       if (name.length === 0) lead = apart ? null : previous;
       if (starter && !apart && name.length === 0) name.push(starter);
-      name.push(...pending, here);
+      // What a number counts is a noun: "fünf Jahre Erfahrung".
+      const counted = capitalNouns && name.length === 0 && lead !== null && isCount(lead, language);
+      if (!counted) name.push(...pending, here);
       pending = [];
-    } else if (name.length > 0 && JOINER.test(word) && pending.length === 0) {
+    } else if (name.length > 0 && joins(word) && pending.length === 0) {
       pending.push(here);
     } else {
       endName();
@@ -231,7 +231,16 @@ export function checkClaims(text: string, sources: ClaimSources): Claim[] {
   const caseless = WITHOUT_CAPITALS.test(sources.language) && NOT_LATIN.test(plain);
   const scan = caseless ? plain.replace(SCRIPT_CHANGE, '$1 ') : plain;
   for (const { words: name, text: value } of nameRuns(scan, sources.language)) {
-    const backed = name.every((word) => JOINER.test(word) || words.has(lower(word)));
+    // In "AWS-Dienste" only the part with odd capitals is a name; the rest is the language's own.
+    const odd = (word: string) => word.split('-').filter((part) => /.\p{Lu}/u.test(part));
+    const backed = name.every(
+      (word) =>
+        JOINER.test(word) ||
+        words.has(lower(word)) ||
+        (word.includes('-') &&
+          odd(word).length > 0 &&
+          odd(word).every((part) => words.has(lower(part)))),
+    );
     if (!backed && !hasFact(value)) add('name', value);
   }
   // Scripts without capitals can't show names, but a tool or company made up in Latin letters can

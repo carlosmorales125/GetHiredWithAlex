@@ -107,6 +107,7 @@
       "entry": "Une partie de votre CV qui n’existe pas ({text})",
       "heading": "Alex n’a pas pu confirmer ces éléments",
       "copied": "Des mots repris d’une de vos anciennes lettres : « {text} ». Dites-le avec d’autres mots.",
+      "company": "Une affirmation sur l’entreprise que l’annonce ne contient pas : « {text} ». Gardez-la seulement si vous savez qu’elle est vraie.",
       "language": "Pas écrit en {text} : modifiez-le, ou demandez à Alex de le réécrire."
     },
     "changes": "Ce qu’Alex a modifié",

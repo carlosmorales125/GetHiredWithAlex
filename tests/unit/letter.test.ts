@@ -40,6 +40,38 @@ describe('checkLetter', () => {
     }
   });
 
+  it('finds what the letter says about the company that the posting does not', () => {
+    const made = letter({
+      paragraphs: [
+        'I’ve been following Peachtree Valley Hospital’s commitment to innovative patient care, especially your recent focus on reducing wait times.',
+        'At Peachtree Valley Medical Center I lead a team of 9 nurses on night shifts.',
+      ],
+    });
+    expect(checkLetter(made, nurseResume.resume, nurseJob, 'en')).toEqual([
+      {
+        kind: 'company',
+        text: 'I’ve been following Peachtree Valley Hospital’s commitment to innovative patient care, especially your recent focus on reducing wait times.',
+      },
+    ]);
+  });
+
+  it('accepts what the letter says about the company when the posting says it', () => {
+    const job = {
+      ...nurseJob,
+      responsibilities: [
+        ...nurseJob.responsibilities,
+        'Help us keep our promise of shorter emergency wait times for every patient.',
+      ],
+    };
+    const made = letter({
+      paragraphs: [
+        'Your promise of shorter emergency wait times for every patient is why I am applying.',
+        'At Peachtree Valley Medical Center I lead a team of 9 nurses on night shifts.',
+      ],
+    });
+    expect(checkLetter(made, nurseResume.resume, job, 'en')).toEqual([]);
+  });
+
   it('finds a stand-in from a past letter left in the text', () => {
     const made = letter({ greeting: 'Dear [name],' });
     expect(checkLetter(made, nurseResume.resume, nurseJob, 'en')).toEqual([

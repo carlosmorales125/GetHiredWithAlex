@@ -107,6 +107,7 @@
       "entry": "Bagian CV Anda yang tidak ada ({text})",
       "heading": "Alex tidak dapat memastikan hal-hal ini",
       "copied": "Kata-kata yang diambil dari salah satu surat lama Anda: “{text}”. Sampaikan dengan kata-kata baru.",
+      "company": "Sesuatu tentang perusahaan yang tidak disebut dalam lowongan: “{text}”. Pertahankan hanya jika Anda tahu itu benar.",
       "language": "Tidak ditulis dalam {text}: edit, atau minta Alex menulisnya lagi."
     },
     "changes": "Yang diubah Alex",

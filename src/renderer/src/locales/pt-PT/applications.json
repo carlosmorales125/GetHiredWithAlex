@@ -107,6 +107,7 @@
       "entry": "Uma parte do seu currículo que não existe ({text})",
       "heading": "Alex não conseguiu confirmar estes pontos",
       "copied": "Palavras tiradas de uma das suas cartas antigas: “{text}”. Diga-o por outras palavras.",
+      "company": "Algo sobre a empresa que o anúncio não diz: “{text}”. Mantenha-o apenas se souber que é verdade.",
       "language": "Não está escrito em {text}: edite-o ou peça a Alex para o escrever de novo."
     },
     "changes": "O que Alex alterou",

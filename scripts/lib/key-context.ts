@@ -8,8 +8,8 @@ export interface KeyContext {
   note?: string;
 }
 
-const MAX_USES = 3;
-const MAX_LINE = 160;
+const MAX_USES = 2;
+const MAX_LINE = 140;
 
 /** Finds the lines that use each key: by its full name, or by a template that builds it. */
 export function keyContexts(

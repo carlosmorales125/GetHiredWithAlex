@@ -1,0 +1,22 @@
+{
+ "approvedTitle": {
+  "uses": [
+   "src/main/services/callback-page.ts: const title = escape(outcome === 'approved' ? t('approvedTitle') : t('deniedTitle'));"
+  ]
+ },
+ "approvedMessage": {
+  "uses": [
+   "src/main/services/callback-page.ts: const message = escape(outcome === 'approved' ? t('approvedMessage') : t('deniedMessage'));"
+  ]
+ },
+ "deniedTitle": {
+  "uses": [
+   "src/main/services/callback-page.ts: const title = escape(outcome === 'approved' ? t('approvedTitle') : t('deniedTitle'));"
+  ]
+ },
+ "deniedMessage": {
+  "uses": [
+   "src/main/services/callback-page.ts: const message = escape(outcome === 'approved' ? t('approvedMessage') : t('deniedMessage'));"
+  ]
+ }
+}

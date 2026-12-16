@@ -1,0 +1,719 @@
+{
+ "title": {
+  "uses": [
+   "src/renderer/src/lib/job-name.ts: export function jobName({ title, url }: Pick<JobSummary, 'title' | 'url'>): string | null {",
+   "src/renderer/src/routes/about.tsx: <Screen name={t('common:nav.about')} heading={t('title')} takeFocus={takeFocus}>"
+  ]
+ },
+ "lead": {
+  "uses": [
+   "src/renderer/src/routes/details.tsx: <p className=\"mt-4\">{t('lead')}</p>",
+   "src/renderer/src/routes/history.tsx: <p className=\"mt-4 text-lg\">{t('lead')}</p>"
+  ]
+ },
+ "add.title": {
+  "uses": [
+   "src/renderer/src/components/personal/category.tsx: {t(`add.${kind}`)}"
+  ]
+ },
+ "add.formats": {
+  "uses": [
+   "src/renderer/src/components/add-files.tsx: <p className=\"mt-3 text-muted-foreground\">{t('add.formats')}</p>"
+  ]
+ },
+ "add.choose": {
+  "uses": [
+   "src/renderer/src/components/add-files.tsx: {t('add.choose')}"
+  ]
+ },
+ "add.drop": {
+  "uses": [
+   "src/renderer/src/components/add-files.tsx: <p>{opening === null ? t('add.drop') : t('add.reading', { file: opening })}</p>"
+  ]
+ },
+ "add.reading": {
+  "uses": [
+   "src/renderer/src/components/add-files.tsx: <p>{opening === null ? t('add.drop') : t('add.reading', { file: opening })}</p>"
+  ]
+ },
+ "add.added": {
+  "uses": [
+   "src/renderer/src/components/add-files.tsx: : t('add.added', { file: file.name }),",
+   "src/renderer/src/components/jobs/add-jobs.tsx: } else if (reply.added > 0) announce(t('add.added', { count: reply.added }));"
+  ]
+ },
+ "add.local": {
+  "uses": [
+   "src/renderer/src/components/personal/category.tsx: {t(`add.${kind}`)}"
+  ]
+ },
+ "add.remote": {
+  "uses": [
+   "src/renderer/src/components/personal/category.tsx: {t(`add.${kind}`)}"
+  ]
+ },
+ "add.noModel": {
+  "uses": [
+   "src/renderer/src/components/personal/category.tsx: {t(`add.${kind}`)}"
+  ]
+ },
+ "add.setUp": {
+  "uses": [
+   "src/renderer/src/components/personal/category.tsx: {t(`add.${kind}`)}"
+  ]
+ },
+ "problem.unsupported": {
+  "uses": [
+   "src/renderer/src/components/add-files.tsx: ? t(`problem.${problem}`, { file: file.name })",
+   "src/renderer/src/components/add-files.tsx: <ProblemText>{t(`problem.${problem}`, { file })}</ProblemText>"
+  ]
+ },
+ "problem.too_big": {
+  "uses": [
+   "src/renderer/src/components/add-files.tsx: ? t(`problem.${problem}`, { file: file.name })",
+   "src/renderer/src/components/add-files.tsx: <ProblemText>{t(`problem.${problem}`, { file })}</ProblemText>"
+  ]
+ },
+ "problem.locked": {
+  "uses": [
+   "src/renderer/src/components/add-files.tsx: ? t(`problem.${problem}`, { file: file.name })",
+   "src/renderer/src/components/add-files.tsx: <ProblemText>{t(`problem.${problem}`, { file })}</ProblemText>"
+  ]
+ },
+ "problem.damaged": {
+  "uses": [
+   "src/renderer/src/components/add-files.tsx: ? t(`problem.${problem}`, { file: file.name })",
+   "src/renderer/src/components/add-files.tsx: <ProblemText>{t(`problem.${problem}`, { file })}</ProblemText>"
+  ]
+ },
+ "problem.no_text": {
+  "uses": [
+   "src/renderer/src/components/add-files.tsx: ? t(`problem.${problem}`, { file: file.name })",
+   "src/renderer/src/components/add-files.tsx: <ProblemText>{t(`problem.${problem}`, { file })}</ProblemText>"
+  ]
+ },
+ "problem.too_long": {
+  "uses": [
+   "src/renderer/src/components/add-files.tsx: ? t(`problem.${problem}`, { file: file.name })",
+   "src/renderer/src/components/add-files.tsx: <ProblemText>{t(`problem.${problem}`, { file })}</ProblemText>"
+  ]
+ },
+ "problem.failed": {
+  "uses": [
+   "src/renderer/src/components/add-files.tsx: ? t(`problem.${problem}`, { file: file.name })",
+   "src/renderer/src/components/add-files.tsx: <ProblemText>{t(`problem.${problem}`, { file })}</ProblemText>"
+  ]
+ },
+ "problem.too_many": {
+  "uses": [
+   "src/renderer/src/components/add-files.tsx: ? t(`problem.${problem}`, { file: file.name })",
+   "src/renderer/src/components/add-files.tsx: <ProblemText>{t(`problem.${problem}`, { file })}</ProblemText>"
+  ]
+ },
+ "list.title": {
+  "uses": [
+   "src/renderer/src/components/jobs/job-list.tsx: aria-label={t('list.title')}",
+   "src/renderer/src/components/resumes/library.tsx: aria-label={t('list.title')}"
+  ]
+ },
+ "list.empty": {
+  "uses": [
+   "src/renderer/src/components/jobs/job-list.tsx: {jobs?.length === 0 && <p>{t('list.empty')}</p>}",
+   "src/renderer/src/components/resumes/library.tsx: {resumes?.length === 0 && <p>{t('list.empty')}</p>}"
+  ]
+ },
+ "list.default": {
+  "uses": [
+   "src/renderer/src/components/resumes/library.tsx: {t('list.default')}"
+  ],
+  "note": "Label on the resume used by default."
+ },
+ "list.from": {
+  "uses": [
+   "src/renderer/src/components/resumes/library.tsx: {t('list.from', { file: resume.sourceName })}"
+  ]
+ },
+ "list.ready": {
+  "uses": [
+   "src/renderer/src/components/jobs/job-list.tsx: <span>{job.ready ? t('list.ready') : reading}</span>",
+   "src/renderer/src/components/resumes/library.tsx: if (resume.ready) return t('list.ready');"
+  ]
+ },
+ "list.checks": {
+  "uses": [
+   "src/renderer/src/components/resumes/library.tsx: if (resume.checks > 0) return t('list.checks', { count: resume.checks });"
+  ]
+ },
+ "list.waiting": {
+  "uses": [
+   "src/renderer/src/components/jobs/job-list.tsx: const reading = run ? t('list.reading') : t('list.waiting');",
+   "src/renderer/src/components/resumes/library.tsx: return run ? t('list.reading') : t('list.waiting');"
+  ]
+ },
+ "list.reading": {
+  "uses": [
+   "src/renderer/src/components/jobs/job-list.tsx: const reading = run ? t('list.reading') : t('list.waiting');",
+   "src/renderer/src/components/resumes/library.tsx: return run ? t('list.reading') : t('list.waiting');"
+  ]
+ },
+ "list.stopped": {
+  "uses": [
+   "src/renderer/src/components/jobs/job-list.tsx: {run.error ? t(`settings:runError.${run.error}`) : t('list.stopped')}",
+   "src/renderer/src/components/resumes/library.tsx: {run.error ? t(`settings:runError.${run.error}`) : t('list.stopped')}"
+  ]
+ },
+ "list.edit": {
+  "uses": [
+   "src/renderer/src/components/jobs/job-list.tsx: {t(`list.${key}`)}",
+   "src/renderer/src/components/resumes/library.tsx: {t(`list.${key}`)}"
+  ]
+ },
+ "list.rename": {
+  "uses": [
+   "src/renderer/src/components/resumes/library.tsx: {t('list.rename')}"
+  ]
+ },
+ "list.makeDefault": {
+  "uses": [
+   "src/renderer/src/components/jobs/job-list.tsx: {t(`list.${key}`)}",
+   "src/renderer/src/components/resumes/library.tsx: {t(`list.${key}`)}"
+  ]
+ },
+ "list.duplicate": {
+  "uses": [
+   "src/renderer/src/components/jobs/job-list.tsx: {t(`list.${key}`)}",
+   "src/renderer/src/components/resumes/library.tsx: {t(`list.${key}`)}"
+  ],
+  "note": "A verb on a button: make a copy."
+ },
+ "list.delete": {
+  "uses": [
+   "src/renderer/src/components/jobs/job-list.tsx: {t('list.delete')}",
+   "src/renderer/src/components/resumes/library.tsx: {t('list.delete')}"
+  ]
+ },
+ "list.stop": {
+  "uses": [
+   "src/renderer/src/components/jobs/job-list.tsx: {t(`list.${key}`)}",
+   "src/renderer/src/components/resumes/library.tsx: {t(`list.${key}`)}"
+  ]
+ },
+ "list.again": {
+  "uses": [
+   "src/renderer/src/components/jobs/job-list.tsx: {t(`list.${key}`)}",
+   "src/renderer/src/components/resumes/library.tsx: {t(`list.${key}`)}"
+  ]
+ },
+ "list.byHand": {
+  "uses": [
+   "src/renderer/src/components/jobs/job-list.tsx: {t(`list.${key}`)}",
+   "src/renderer/src/components/resumes/library.tsx: {t(`list.${key}`)}"
+  ]
+ },
+ "list.error": {
+  "uses": [
+   "src/renderer/src/components/jobs/job-list.tsx: <ProblemText>{t('list.error')}</ProblemText>",
+   "src/renderer/src/components/resumes/library.tsx: <ProblemText>{t('list.error')}</ProblemText>"
+  ]
+ },
+ "news.ready": {
+  "uses": [
+   "src/renderer/src/components/applications/news.tsx: announce(t(`news.${news}`, { job: name }));",
+   "src/renderer/src/components/jobs/news.tsx: announce(t(`news.${state}`, { name: jobName(job) ?? t('list.untitled') }));"
+  ]
+ },
+ "news.failed": {
+  "uses": [
+   "src/renderer/src/components/applications/news.tsx: announce(t(`news.${news}`, { job: name }));",
+   "src/renderer/src/components/jobs/news.tsx: announce(t(`news.${state}`, { name: jobName(job) ?? t('list.untitled') }));"
+  ]
+ },
+ "news.default": {
+  "uses": [
+   "src/renderer/src/components/resumes/library.tsx: actAndLeave(() => api.setDefault(resume.id), t('news.default', { name: resume.name })),"
+  ]
+ },
+ "news.duplicated": {
+  "uses": [
+   "src/renderer/src/components/resumes/library.tsx: onSuccess: () => announce(t('news.duplicated', { name: resume.name })),"
+  ]
+ },
+ "news.deleted": {
+  "uses": [
+   "src/renderer/src/components/jobs/job-list.tsx: announce(t('news.deleted', { name }));",
+   "src/renderer/src/components/resumes/library.tsx: announce(t('news.deleted', { name: resume.name }));"
+  ]
+ },
+ "news.renamed": {
+  "uses": [
+   "src/renderer/src/components/resumes/library.tsx: onSuccess: () => announce(t('news.renamed', { name: name.trim() })),"
+  ]
+ },
+ "rename.title": {
+  "uses": [
+   "src/renderer/src/components/resumes/library.tsx: title={t('rename.title')}"
+  ]
+ },
+ "rename.message": {
+  "uses": [
+   "src/renderer/src/components/resumes/library.tsx: message={t('rename.message')}"
+  ]
+ },
+ "rename.label": {
+  "uses": [
+   "src/renderer/src/components/resumes/library.tsx: {t('rename.label')}"
+  ]
+ },
+ "rename.save": {
+  "uses": [
+   "src/renderer/src/components/resumes/library.tsx: confirmLabel={t('rename.save')}"
+  ]
+ },
+ "rename.cancel": {
+  "uses": [
+   "src/renderer/src/components/resumes/library.tsx: cancelLabel={t('rename.cancel')}"
+  ]
+ },
+ "delete.title": {
+  "uses": [
+   "src/renderer/src/components/jobs/job-list.tsx: title={t('delete.title', { name })}",
+   "src/renderer/src/components/personal/answers.tsx: title={t('delete.title')}"
+  ]
+ },
+ "delete.message": {
+  "uses": [
+   "src/renderer/src/components/jobs/job-list.tsx: message={t('delete.message')}",
+   "src/renderer/src/components/personal/category.tsx: message={t('delete.message')}"
+  ]
+ },
+ "delete.newDefault": {
+  "uses": [
+   "src/renderer/src/components/resumes/library.tsx: label={t('delete.newDefault')}"
+  ]
+ },
+ "delete.confirm": {
+  "uses": [
+   "src/renderer/src/components/jobs/job-list.tsx: confirmLabel={t('delete.confirm')}",
+   "src/renderer/src/components/personal/answers.tsx: confirmLabel={t('delete.confirm')}"
+  ]
+ },
+ "delete.cancel": {
+  "uses": [
+   "src/renderer/src/components/jobs/job-list.tsx: cancelLabel={t('delete.cancel')}",
+   "src/renderer/src/components/personal/answers.tsx: cancelLabel={t('delete.cancel')}"
+  ]
+ },
+ "editor.back": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: {t('editor.back')}",
+   "src/renderer/src/components/resumes/editor.tsx: {t('editor.back')}"
+  ]
+ },
+ "editor.saving": {
+  "uses": [
+   "src/renderer/src/components/editing.tsx: <p className=\"mt-2 text-muted-foreground\">{t('editor.saving')}</p>"
+  ]
+ },
+ "editor.saveError": {
+  "uses": [
+   "src/renderer/src/components/editing.tsx: <ProblemText>{t('editor.saveError')}</ProblemText>"
+  ]
+ },
+ "editor.gone": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: <ProblemText>{isError ? t('common:loadError') : t('editor.gone')}</ProblemText>",
+   "src/renderer/src/components/resumes/editor.tsx: <ProblemText>{isError ? t('common:loadError') : t('editor.gone')}</ProblemText>"
+  ]
+ },
+ "editor.original": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: {details.text && <SourceText title={t('editor.original')} text={details.text} />}",
+   "src/renderer/src/components/resumes/editor.tsx: <SourceText title={t('editor.original')} text={details.text} />"
+  ]
+ },
+ "editor.add": {
+  "uses": [
+   "src/renderer/src/components/editing.tsx: aria-label={t(`editor.${key}`)}",
+   "src/renderer/src/components/editing.tsx: title={t(`editor.${key}`)}"
+  ]
+ },
+ "editor.up": {
+  "uses": [
+   "src/renderer/src/components/editing.tsx: aria-label={t(`editor.${key}`)}",
+   "src/renderer/src/components/editing.tsx: title={t(`editor.${key}`)}"
+  ]
+ },
+ "editor.down": {
+  "uses": [
+   "src/renderer/src/components/editing.tsx: aria-label={t(`editor.${key}`)}",
+   "src/renderer/src/components/editing.tsx: title={t(`editor.${key}`)}"
+  ]
+ },
+ "editor.remove": {
+  "uses": [
+   "src/renderer/src/components/editing.tsx: aria-label={t(`editor.${key}`)}",
+   "src/renderer/src/components/editing.tsx: title={t(`editor.${key}`)}"
+  ]
+ },
+ "editor.undo": {
+  "uses": [
+   "src/renderer/src/components/editing.tsx: {t('editor.undo')}"
+  ]
+ },
+ "editor.removed": {
+  "uses": [
+   "src/renderer/src/components/editing.tsx: announce(t('editor.removed'));",
+   "src/renderer/src/components/editing.tsx: <span id={`${props.list}-removed`}>{t('editor.removed')}</span>{' '}"
+  ]
+ },
+ "checks.title": {
+  "uses": [
+   "src/renderer/src/components/resumes/editor.tsx: {t('checks.title')}"
+  ]
+ },
+ "checks.unsupported": {
+  "uses": [
+   "src/renderer/src/components/resumes/editor.tsx: <p className=\"mt-3\">{t(`checks.${kind}`)}</p>"
+  ]
+ },
+ "checks.missing": {
+  "uses": [
+   "src/renderer/src/components/resumes/editor.tsx: <p className=\"mt-3\">{t(`checks.${kind}`)}</p>"
+  ]
+ },
+ "checks.done": {
+  "uses": [
+   "src/renderer/src/components/resumes/editor.tsx: {t('checks.done')}"
+  ]
+ },
+ "section.basics": {
+  "uses": [
+   "src/renderer/src/components/resumes/editor.tsx: {t('section.basics')}"
+  ]
+ },
+ "section.work": {
+  "uses": [
+   "src/renderer/src/components/resumes/editor.tsx: {t(`section.${section}`)}",
+   "src/main/i18n.ts: section: (name) => t(`section.${name}`),"
+  ]
+ },
+ "section.education": {
+  "uses": [
+   "src/renderer/src/components/resumes/editor.tsx: {t(`section.${section}`)}",
+   "src/main/i18n.ts: section: (name) => t(`section.${name}`),"
+  ]
+ },
+ "section.skills": {
+  "uses": [
+   "src/renderer/src/components/applications/review.tsx: <p className=\"font-semibold\">{t('resumes:section.skills')}</p>"
+  ]
+ },
+ "section.projects": {
+  "uses": [
+   "src/renderer/src/components/resumes/editor.tsx: {t(`section.${section}`)}",
+   "src/main/i18n.ts: section: (name) => t(`section.${name}`),"
+  ]
+ },
+ "section.certifications": {
+  "uses": [
+   "src/renderer/src/components/resumes/editor.tsx: {t(`section.${section}`)}",
+   "src/main/i18n.ts: section: (name) => t(`section.${name}`),"
+  ]
+ },
+ "section.awards": {
+  "uses": [
+   "src/renderer/src/components/resumes/editor.tsx: {t(`section.${section}`)}",
+   "src/main/i18n.ts: section: (name) => t(`section.${name}`),"
+  ]
+ },
+ "section.languages": {
+  "uses": [
+   "src/renderer/src/components/resumes/editor.tsx: {t(`section.${section}`)}",
+   "src/main/i18n.ts: section: (name) => t(`section.${name}`),"
+  ]
+ },
+ "section.other": {
+  "uses": [
+   "src/renderer/src/components/resumes/editor.tsx: {t(`section.${section}`)}",
+   "src/main/i18n.ts: section: (name) => t(`section.${name}`),"
+  ]
+ },
+ "entry.work": {
+  "uses": [
+   "src/renderer/src/components/resumes/editor.tsx: {t(`entry.${section}`, { number: index + 1 })}"
+  ]
+ },
+ "entry.education": {
+  "uses": [
+   "src/renderer/src/components/resumes/editor.tsx: {t(`entry.${section}`, { number: index + 1 })}"
+  ]
+ },
+ "entry.skills": {
+  "uses": [
+   "src/renderer/src/components/resumes/editor.tsx: {t(`entry.${section}`, { number: index + 1 })}"
+  ]
+ },
+ "entry.projects": {
+  "uses": [
+   "src/renderer/src/components/resumes/editor.tsx: {t(`entry.${section}`, { number: index + 1 })}"
+  ]
+ },
+ "entry.certifications": {
+  "uses": [
+   "src/renderer/src/components/resumes/editor.tsx: {t(`entry.${section}`, { number: index + 1 })}"
+  ]
+ },
+ "entry.awards": {
+  "uses": [
+   "src/renderer/src/components/resumes/editor.tsx: {t(`entry.${section}`, { number: index + 1 })}"
+  ]
+ },
+ "entry.languages": {
+  "uses": [
+   "src/renderer/src/components/resumes/editor.tsx: {t(`entry.${section}`, { number: index + 1 })}"
+  ]
+ },
+ "entry.other": {
+  "uses": [
+   "src/renderer/src/components/resumes/editor.tsx: {t(`entry.${section}`, { number: index + 1 })}"
+  ]
+ },
+ "addEntry.work": {
+  "uses": [
+   "src/renderer/src/components/resumes/editor.tsx: addLabel={t(`addEntry.${section}`)}"
+  ]
+ },
+ "addEntry.education": {
+  "uses": [
+   "src/renderer/src/components/resumes/editor.tsx: addLabel={t(`addEntry.${section}`)}"
+  ]
+ },
+ "addEntry.skills": {
+  "uses": [
+   "src/renderer/src/components/resumes/editor.tsx: addLabel={t(`addEntry.${section}`)}"
+  ]
+ },
+ "addEntry.projects": {
+  "uses": [
+   "src/renderer/src/components/resumes/editor.tsx: addLabel={t(`addEntry.${section}`)}"
+  ]
+ },
+ "addEntry.certifications": {
+  "uses": [
+   "src/renderer/src/components/resumes/editor.tsx: addLabel={t(`addEntry.${section}`)}"
+  ]
+ },
+ "addEntry.awards": {
+  "uses": [
+   "src/renderer/src/components/resumes/editor.tsx: addLabel={t(`addEntry.${section}`)}"
+  ]
+ },
+ "addEntry.languages": {
+  "uses": [
+   "src/renderer/src/components/resumes/editor.tsx: addLabel={t(`addEntry.${section}`)}"
+  ]
+ },
+ "addEntry.other": {
+  "uses": [
+   "src/renderer/src/components/resumes/editor.tsx: addLabel={t(`addEntry.${section}`)}"
+  ]
+ },
+ "field.fullName": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
+   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+  ]
+ },
+ "field.label": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
+   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+  ]
+ },
+ "field.email": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
+   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+  ]
+ },
+ "field.phone": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
+   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+  ]
+ },
+ "field.place": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
+   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+  ]
+ },
+ "field.links": {
+  "uses": [
+   "src/renderer/src/components/resumes/editor.tsx: label={t('field.links')}"
+  ]
+ },
+ "field.summary": {
+  "uses": [
+   "src/renderer/src/components/resumes/editor.tsx: label={t('field.summary')}"
+  ]
+ },
+ "field.company": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
+   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+  ]
+ },
+ "field.position": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
+   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+  ]
+ },
+ "field.start": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
+   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+  ],
+  "note": "Form label: start date."
+ },
+ "field.end": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
+   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+  ],
+  "note": "Form label: end date."
+ },
+ "field.institution": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
+   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+  ]
+ },
+ "field.degree": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
+   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+  ]
+ },
+ "field.field": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
+   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+  ]
+ },
+ "field.group": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
+   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+  ]
+ },
+ "field.keywords": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t('field.keywords')}"
+  ]
+ },
+ "field.name": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
+   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+  ]
+ },
+ "field.url": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
+   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+  ]
+ },
+ "field.issuer": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
+   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+  ]
+ },
+ "field.date": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
+   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+  ]
+ },
+ "field.award": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
+   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+  ]
+ },
+ "field.language": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
+   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+  ]
+ },
+ "field.level": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
+   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+  ]
+ },
+ "field.heading": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
+   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+  ]
+ },
+ "points.highlights.label": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`points.${key}.label`)}",
+   "src/renderer/src/components/jobs/editor.tsx: itemLabel={(number) => t(`points.${key}.item`, { number })}"
+  ]
+ },
+ "points.highlights.item": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`points.${key}.label`)}",
+   "src/renderer/src/components/jobs/editor.tsx: itemLabel={(number) => t(`points.${key}.item`, { number })}"
+  ]
+ },
+ "points.highlights.add": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`points.${key}.label`)}",
+   "src/renderer/src/components/jobs/editor.tsx: itemLabel={(number) => t(`points.${key}.item`, { number })}"
+  ]
+ },
+ "points.details.label": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`points.${key}.label`)}",
+   "src/renderer/src/components/jobs/editor.tsx: itemLabel={(number) => t(`points.${key}.item`, { number })}"
+  ]
+ },
+ "points.details.item": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`points.${key}.label`)}",
+   "src/renderer/src/components/jobs/editor.tsx: itemLabel={(number) => t(`points.${key}.item`, { number })}"
+  ]
+ },
+ "points.details.add": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`points.${key}.label`)}",
+   "src/renderer/src/components/jobs/editor.tsx: itemLabel={(number) => t(`points.${key}.item`, { number })}"
+  ]
+ },
+ "points.items.label": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`points.${key}.label`)}",
+   "src/renderer/src/components/jobs/editor.tsx: itemLabel={(number) => t(`points.${key}.item`, { number })}"
+  ],
+  "note": "Form label for the bullet points of a resume entry."
+ },
+ "points.items.item": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`points.${key}.label`)}",
+   "src/renderer/src/components/jobs/editor.tsx: itemLabel={(number) => t(`points.${key}.item`, { number })}"
+  ]
+ },
+ "points.items.add": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`points.${key}.label`)}",
+   "src/renderer/src/components/jobs/editor.tsx: itemLabel={(number) => t(`points.${key}.item`, { number })}"
+  ]
+ }
+}

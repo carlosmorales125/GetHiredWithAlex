@@ -7,8 +7,7 @@ import { createInterface } from 'node:readline/promises';
 import { parseArgs } from 'node:util';
 import { LANGUAGES } from '../src/shared/languages';
 import { flatten, sourceHash, type Glossary, type Sources } from './lib/check-locales';
-import type { KeyContext } from './lib/key-context';
-import { I18N, LOCALES, readI18n, readLocales } from './lib/locale-files';
+import { I18N, LOCALES, readContexts, readI18n, readLocales } from './lib/locale-files';
 import { openAiChat, pricesOf, tokensIn } from './lib/openai-chat';
 import { nest, translateLanguage } from './lib/translate';
 
@@ -91,7 +90,7 @@ const apiKey = openRouter ? process.env.OPENROUTER_API_KEY : process.env.LOCAL_A
 if (openRouter && !apiKey) throw new Error('Set OPENROUTER_API_KEY first.');
 
 const glossary = readI18n<Glossary & { style: Record<string, string> }>('glossary.json');
-const contexts = readI18n<Record<string, KeyContext>>('context.json') ?? {};
+const contexts = readContexts();
 
 // What it may cost, from the live prices, before anything is sent.
 const todo = (code: string) =>

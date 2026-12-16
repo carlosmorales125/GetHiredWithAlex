@@ -1,6 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { basename, join } from 'node:path';
 import type { Locales } from './check-locales';
+import type { KeyContext } from './key-context';
 
 export const LOCALES = join(import.meta.dirname, '../../src/renderer/src/locales');
 export const I18N = join(import.meta.dirname, '../i18n');
@@ -26,4 +27,22 @@ export function readLocales(root = LOCALES): Locales {
 export function readI18n<T>(file: string): T | undefined {
   const path = join(I18N, file);
   return existsSync(path) ? (JSON.parse(readFileSync(path, 'utf8')) as T) : undefined;
+}
+
+/** Where each English text is used (scripts/i18n/context/), keyed "file:path" again. */
+export function readContexts(): Record<string, KeyContext> {
+  const folder = join(I18N, 'context');
+  if (!existsSync(folder)) return {};
+  const out: Record<string, KeyContext> = {};
+  for (const file of readdirSync(folder)) {
+    if (!file.endsWith('.json')) continue;
+    const screen = basename(file, '.json');
+    const texts = JSON.parse(readFileSync(join(folder, file), 'utf8')) as Record<
+      string,
+      Omit<KeyContext, 'screen'>
+    >;
+    for (const [path, context] of Object.entries(texts))
+      out[`${screen}:${path}`] = { screen, ...context };
+  }
+  return out;
 }

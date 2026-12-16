@@ -1,0 +1,34 @@
+{
+ "title": {
+  "uses": [
+   "src/renderer/src/lib/job-name.ts: export function jobName({ title, url }: Pick<JobSummary, 'title' | 'url'>): string | null {",
+   "src/renderer/src/routes/about.tsx: <Screen name={t('common:nav.about')} heading={t('title')} takeFocus={takeFocus}>"
+  ]
+ },
+ "description": {
+  "uses": [
+   "src/renderer/src/routes/about.tsx: <p className=\"mt-4 text-lg\">{t('description')}</p>"
+  ]
+ },
+ "publisher": {
+  "uses": [
+   "src/renderer/src/routes/about.tsx: <p className=\"mt-6\">{t('publisher')}</p>"
+  ]
+ },
+ "publisherLink": {
+  "uses": [
+   "src/renderer/src/routes/about.tsx: <ExternalLink to=\"quanhex\">{t('publisherLink')}</ExternalLink>"
+  ]
+ },
+ "fontsTitle": {
+  "uses": [
+   "src/renderer/src/routes/about.tsx: <h2 className=\"mt-10 text-xl font-bold\">{t('fontsTitle')}</h2>"
+  ]
+ },
+ "fonts": {
+  "uses": [
+   "src/renderer/src/routes/about.tsx: <p className=\"mt-2\">{t('fonts')}</p>",
+   "src/main/templates/font-files.ts: ? join(process.resourcesPath, 'fonts')"
+  ]
+ }
+}

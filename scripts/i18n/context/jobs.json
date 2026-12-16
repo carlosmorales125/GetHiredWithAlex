@@ -1,0 +1,780 @@
+{
+ "title": {
+  "uses": [
+   "src/renderer/src/lib/job-name.ts: export function jobName({ title, url }: Pick<JobSummary, 'title' | 'url'>): string | null {",
+   "src/renderer/src/routes/about.tsx: <Screen name={t('common:nav.about')} heading={t('title')} takeFocus={takeFocus}>"
+  ]
+ },
+ "lead": {
+  "uses": [
+   "src/renderer/src/routes/details.tsx: <p className=\"mt-4\">{t('lead')}</p>",
+   "src/renderer/src/routes/history.tsx: <p className=\"mt-4 text-lg\">{t('lead')}</p>"
+  ]
+ },
+ "tabs.label": {
+  "uses": [
+   "src/renderer/src/components/jobs/add-jobs.tsx: <Tabs.List aria-label={t('tabs.label')} className=\"flex flex-wrap border-b border-border\">"
+  ]
+ },
+ "tabs.links": {
+  "uses": [
+   "src/renderer/src/components/jobs/add-jobs.tsx: {t('tabs.links')}"
+  ]
+ },
+ "tabs.text": {
+  "uses": [
+   "src/renderer/src/components/jobs/add-jobs.tsx: {t('tabs.text')}"
+  ]
+ },
+ "add.links": {
+  "uses": [
+   "src/renderer/src/components/jobs/add-jobs.tsx: label={t('add.links')}"
+  ]
+ },
+ "add.linksHint": {
+  "uses": [
+   "src/renderer/src/components/jobs/add-jobs.tsx: hint={t('add.linksHint')}"
+  ]
+ },
+ "add.linksButton": {
+  "uses": [
+   "src/renderer/src/components/jobs/add-jobs.tsx: button={t('add.linksButton')}"
+  ]
+ },
+ "add.tooMany": {
+  "uses": [
+   "src/renderer/src/components/jobs/add-jobs.tsx: <ProblemText>{t('add.tooMany', { count: links.length, max: MAX_LINKS })}</ProblemText>"
+  ]
+ },
+ "add.text": {
+  "uses": [
+   "src/renderer/src/components/jobs/add-jobs.tsx: label={t('add.text')}"
+  ]
+ },
+ "add.textHint": {
+  "uses": [
+   "src/renderer/src/components/jobs/add-jobs.tsx: hint={t('add.textHint')}"
+  ]
+ },
+ "add.textButton": {
+  "uses": [
+   "src/renderer/src/components/jobs/add-jobs.tsx: button={t('add.textButton')}"
+  ]
+ },
+ "add.added": {
+  "uses": [
+   "src/renderer/src/components/add-files.tsx: : t('add.added', { file: file.name }),",
+   "src/renderer/src/components/jobs/add-jobs.tsx: } else if (reply.added > 0) announce(t('add.added', { count: reply.added }));"
+  ]
+ },
+ "add.invalid": {
+  "uses": [
+   "src/renderer/src/components/jobs/add-jobs.tsx: <ProblemText>{t('add.invalid', { count: result.invalid.length })}</ProblemText>"
+  ]
+ },
+ "add.known": {
+  "uses": [
+   "src/renderer/src/components/jobs/add-jobs.tsx: <p>{t('add.known', { count: result.known.length })}</p>"
+  ]
+ },
+ "add.knownText": {
+  "uses": [
+   "src/renderer/src/components/jobs/add-jobs.tsx: <p>{t('add.knownText')}</p>"
+  ]
+ },
+ "add.again": {
+  "uses": [
+   "src/renderer/src/components/jobs/add-jobs.tsx: {t('add.again')}",
+   "src/renderer/src/components/jobs/add-jobs.tsx: {t('add.again')}"
+  ]
+ },
+ "add.blankLinks": {
+  "uses": [
+   "src/renderer/src/components/jobs/add-jobs.tsx: blank={t('add.blankLinks')}"
+  ]
+ },
+ "add.blankText": {
+  "uses": [
+   "src/renderer/src/components/jobs/add-jobs.tsx: blank={t('add.blankText')}",
+   "src/renderer/src/components/jobs/job-list.tsx: event.target.value.trim() ? '' : t('add.blankText'),"
+  ]
+ },
+ "add.error": {
+  "uses": [
+   "src/renderer/src/components/jobs/add-jobs.tsx: {add.isError && <ProblemText>{t('add.error')}</ProblemText>}",
+   "src/renderer/src/components/jobs/add-jobs.tsx: {add.isError && <ProblemText>{t('add.error')}</ProblemText>}"
+  ]
+ },
+ "add.local": {
+  "uses": [
+   "src/renderer/src/components/personal/category.tsx: {t(`add.${kind}`)}"
+  ]
+ },
+ "add.remote": {
+  "uses": [
+   "src/renderer/src/components/personal/category.tsx: {t(`add.${kind}`)}"
+  ]
+ },
+ "add.noModel": {
+  "uses": [
+   "src/renderer/src/components/personal/category.tsx: {t(`add.${kind}`)}"
+  ]
+ },
+ "add.setUp": {
+  "uses": [
+   "src/renderer/src/components/personal/category.tsx: {t(`add.${kind}`)}"
+  ]
+ },
+ "add.full": {
+  "uses": [
+   "src/renderer/src/components/jobs/add-jobs.tsx: announce(t('add.full', { count: reply.full.length, max: settings.queue_max }));",
+   "src/renderer/src/components/jobs/add-jobs.tsx: {t('add.full', { count: result.full.length, max: settings.queue_max })}"
+  ]
+ },
+ "add.fullText": {
+  "uses": [
+   "src/renderer/src/components/jobs/add-jobs.tsx: if (added === 'full') announce(t('add.fullText', { max: settings.queue_max }));",
+   "src/renderer/src/components/jobs/add-jobs.tsx: <ProblemText>{t('add.fullText', { max: settings.queue_max })}</ProblemText>"
+  ]
+ },
+ "problem.unreachable": {
+  "uses": [
+   "src/renderer/src/components/add-files.tsx: ? t(`problem.${problem}`, { file: file.name })",
+   "src/renderer/src/components/add-files.tsx: <ProblemText>{t(`problem.${problem}`, { file })}</ProblemText>"
+  ]
+ },
+ "problem.not_found": {
+  "uses": [
+   "src/renderer/src/components/add-files.tsx: ? t(`problem.${problem}`, { file: file.name })",
+   "src/renderer/src/components/add-files.tsx: <ProblemText>{t(`problem.${problem}`, { file })}</ProblemText>"
+  ]
+ },
+ "problem.blocked": {
+  "uses": [
+   "src/renderer/src/components/add-files.tsx: ? t(`problem.${problem}`, { file: file.name })",
+   "src/renderer/src/components/add-files.tsx: <ProblemText>{t(`problem.${problem}`, { file })}</ProblemText>"
+  ]
+ },
+ "problem.empty": {
+  "uses": [
+   "src/renderer/src/components/add-files.tsx: ? t(`problem.${problem}`, { file: file.name })",
+   "src/renderer/src/components/add-files.tsx: <ProblemText>{t(`problem.${problem}`, { file })}</ProblemText>"
+  ]
+ },
+ "list.title": {
+  "uses": [
+   "src/renderer/src/components/jobs/job-list.tsx: aria-label={t('list.title')}",
+   "src/renderer/src/components/resumes/library.tsx: aria-label={t('list.title')}"
+  ]
+ },
+ "list.empty": {
+  "uses": [
+   "src/renderer/src/components/jobs/job-list.tsx: {jobs?.length === 0 && <p>{t('list.empty')}</p>}",
+   "src/renderer/src/components/resumes/library.tsx: {resumes?.length === 0 && <p>{t('list.empty')}</p>}"
+  ]
+ },
+ "list.untitled": {
+  "uses": [
+   "src/renderer/src/routes/history.tsx: name: (job && jobName(job)) ?? t('jobs:list.untitled'),",
+   "src/renderer/src/components/applications/application-view.tsx: const name = (job && jobName(job)) ?? t('jobs:list.untitled');"
+  ]
+ },
+ "list.at": {
+  "uses": [
+   "src/renderer/src/components/jobs/job-list.tsx: ? t('list.at', { company: job.company, location: job.location })"
+  ]
+ },
+ "list.ready": {
+  "uses": [
+   "src/renderer/src/components/jobs/job-list.tsx: <span>{job.ready ? t('list.ready') : reading}</span>",
+   "src/renderer/src/components/resumes/library.tsx: if (resume.ready) return t('list.ready');"
+  ]
+ },
+ "list.waiting": {
+  "uses": [
+   "src/renderer/src/components/jobs/job-list.tsx: const reading = run ? t('list.reading') : t('list.waiting');",
+   "src/renderer/src/components/resumes/library.tsx: return run ? t('list.reading') : t('list.waiting');"
+  ]
+ },
+ "list.reading": {
+  "uses": [
+   "src/renderer/src/components/jobs/job-list.tsx: const reading = run ? t('list.reading') : t('list.waiting');",
+   "src/renderer/src/components/resumes/library.tsx: return run ? t('list.reading') : t('list.waiting');"
+  ]
+ },
+ "list.stopped": {
+  "uses": [
+   "src/renderer/src/components/jobs/job-list.tsx: {run.error ? t(`settings:runError.${run.error}`) : t('list.stopped')}",
+   "src/renderer/src/components/resumes/library.tsx: {run.error ? t(`settings:runError.${run.error}`) : t('list.stopped')}"
+  ]
+ },
+ "list.same": {
+  "uses": [
+   "src/renderer/src/components/jobs/job-list.tsx: {job.sameAs && <ProblemText>{t('list.same')}</ProblemText>}"
+  ]
+ },
+ "list.view": {
+  "uses": [
+   "src/renderer/src/components/jobs/job-list.tsx: {t(`list.${key}`)}",
+   "src/renderer/src/components/resumes/library.tsx: {t(`list.${key}`)}"
+  ]
+ },
+ "list.open": {
+  "uses": [
+   "src/renderer/src/components/jobs/job-list.tsx: {t(`list.${key}`)}",
+   "src/renderer/src/components/resumes/library.tsx: {t(`list.${key}`)}"
+  ]
+ },
+ "list.paste": {
+  "uses": [
+   "src/renderer/src/components/jobs/job-list.tsx: {t('list.paste')}"
+  ]
+ },
+ "list.stop": {
+  "uses": [
+   "src/renderer/src/components/jobs/job-list.tsx: {t(`list.${key}`)}",
+   "src/renderer/src/components/resumes/library.tsx: {t(`list.${key}`)}"
+  ]
+ },
+ "list.again": {
+  "uses": [
+   "src/renderer/src/components/jobs/job-list.tsx: {t(`list.${key}`)}",
+   "src/renderer/src/components/resumes/library.tsx: {t(`list.${key}`)}"
+  ]
+ },
+ "list.byHand": {
+  "uses": [
+   "src/renderer/src/components/jobs/job-list.tsx: {t(`list.${key}`)}",
+   "src/renderer/src/components/resumes/library.tsx: {t(`list.${key}`)}"
+  ]
+ },
+ "list.delete": {
+  "uses": [
+   "src/renderer/src/components/jobs/job-list.tsx: {t('list.delete')}",
+   "src/renderer/src/components/resumes/library.tsx: {t('list.delete')}"
+  ]
+ },
+ "list.error": {
+  "uses": [
+   "src/renderer/src/components/jobs/job-list.tsx: <ProblemText>{t('list.error')}</ProblemText>",
+   "src/renderer/src/components/resumes/library.tsx: <ProblemText>{t('list.error')}</ProblemText>"
+  ]
+ },
+ "paste.title": {
+  "uses": [
+   "src/renderer/src/components/jobs/job-list.tsx: title={t('paste.title')}"
+  ]
+ },
+ "paste.message": {
+  "uses": [
+   "src/renderer/src/components/jobs/job-list.tsx: message={t('paste.message')}"
+  ]
+ },
+ "paste.label": {
+  "uses": [
+   "src/renderer/src/components/jobs/job-list.tsx: {t('paste.label')}",
+   "src/renderer/src/components/settings/openrouter-settings.tsx: {t('paste.label')}"
+  ]
+ },
+ "paste.save": {
+  "uses": [
+   "src/renderer/src/components/jobs/job-list.tsx: confirmLabel={t('paste.save')}",
+   "src/renderer/src/components/settings/openrouter-settings.tsx: <Button type=\"submit\">{save.isPending ? t('paste.saving') : t('paste.save')}</Button>"
+  ]
+ },
+ "paste.cancel": {
+  "uses": [
+   "src/renderer/src/components/jobs/job-list.tsx: cancelLabel={t('paste.cancel')}"
+  ]
+ },
+ "delete.title": {
+  "uses": [
+   "src/renderer/src/components/jobs/job-list.tsx: title={t('delete.title', { name })}",
+   "src/renderer/src/components/personal/answers.tsx: title={t('delete.title')}"
+  ]
+ },
+ "delete.message": {
+  "uses": [
+   "src/renderer/src/components/jobs/job-list.tsx: message={t('delete.message')}",
+   "src/renderer/src/components/personal/category.tsx: message={t('delete.message')}"
+  ]
+ },
+ "delete.confirm": {
+  "uses": [
+   "src/renderer/src/components/jobs/job-list.tsx: confirmLabel={t('delete.confirm')}",
+   "src/renderer/src/components/personal/answers.tsx: confirmLabel={t('delete.confirm')}"
+  ]
+ },
+ "delete.cancel": {
+  "uses": [
+   "src/renderer/src/components/jobs/job-list.tsx: cancelLabel={t('delete.cancel')}",
+   "src/renderer/src/components/personal/answers.tsx: cancelLabel={t('delete.cancel')}"
+  ]
+ },
+ "news.ready": {
+  "uses": [
+   "src/renderer/src/components/applications/news.tsx: announce(t(`news.${news}`, { job: name }));",
+   "src/renderer/src/components/jobs/news.tsx: announce(t(`news.${state}`, { name: jobName(job) ?? t('list.untitled') }));"
+  ]
+ },
+ "news.failed": {
+  "uses": [
+   "src/renderer/src/components/applications/news.tsx: announce(t(`news.${news}`, { job: name }));",
+   "src/renderer/src/components/jobs/news.tsx: announce(t(`news.${state}`, { name: jobName(job) ?? t('list.untitled') }));"
+  ]
+ },
+ "news.deleted": {
+  "uses": [
+   "src/renderer/src/components/jobs/job-list.tsx: announce(t('news.deleted', { name }));",
+   "src/renderer/src/components/resumes/library.tsx: announce(t('news.deleted', { name: resume.name }));"
+  ]
+ },
+ "editor.back": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: {t('editor.back')}",
+   "src/renderer/src/components/resumes/editor.tsx: {t('editor.back')}"
+  ]
+ },
+ "editor.gone": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: <ProblemText>{isError ? t('common:loadError') : t('editor.gone')}</ProblemText>",
+   "src/renderer/src/components/resumes/editor.tsx: <ProblemText>{isError ? t('common:loadError') : t('editor.gone')}</ProblemText>"
+  ]
+ },
+ "editor.original": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: {details.text && <SourceText title={t('editor.original')} text={details.text} />}",
+   "src/renderer/src/components/resumes/editor.tsx: <SourceText title={t('editor.original')} text={details.text} />"
+  ]
+ },
+ "editor.language": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: {language && <p className=\"mt-2\">{t('editor.language', { language })}</p>}"
+  ]
+ },
+ "editor.about": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: <Part id=\"job-about\" title={t('editor.about')}>"
+  ]
+ },
+ "editor.asks": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: <Part id=\"job-asks\" title={t('editor.asks')}>"
+  ]
+ },
+ "field.title": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
+   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+  ]
+ },
+ "field.company": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
+   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+  ]
+ },
+ "field.location": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
+   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+  ]
+ },
+ "field.employmentType": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
+   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+  ]
+ },
+ "field.keywords": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t('field.keywords')}"
+  ]
+ },
+ "points.requirementsMust.label": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`points.${key}.label`)}",
+   "src/renderer/src/components/jobs/editor.tsx: itemLabel={(number) => t(`points.${key}.item`, { number })}"
+  ]
+ },
+ "points.requirementsMust.item": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`points.${key}.label`)}",
+   "src/renderer/src/components/jobs/editor.tsx: itemLabel={(number) => t(`points.${key}.item`, { number })}"
+  ]
+ },
+ "points.requirementsMust.add": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`points.${key}.label`)}",
+   "src/renderer/src/components/jobs/editor.tsx: itemLabel={(number) => t(`points.${key}.item`, { number })}"
+  ]
+ },
+ "points.requirementsNice.label": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`points.${key}.label`)}",
+   "src/renderer/src/components/jobs/editor.tsx: itemLabel={(number) => t(`points.${key}.item`, { number })}"
+  ]
+ },
+ "points.requirementsNice.item": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`points.${key}.label`)}",
+   "src/renderer/src/components/jobs/editor.tsx: itemLabel={(number) => t(`points.${key}.item`, { number })}"
+  ]
+ },
+ "points.requirementsNice.add": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`points.${key}.label`)}",
+   "src/renderer/src/components/jobs/editor.tsx: itemLabel={(number) => t(`points.${key}.item`, { number })}"
+  ]
+ },
+ "points.responsibilities.label": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`points.${key}.label`)}",
+   "src/renderer/src/components/jobs/editor.tsx: itemLabel={(number) => t(`points.${key}.item`, { number })}"
+  ]
+ },
+ "points.responsibilities.item": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`points.${key}.label`)}",
+   "src/renderer/src/components/jobs/editor.tsx: itemLabel={(number) => t(`points.${key}.item`, { number })}"
+  ]
+ },
+ "points.responsibilities.add": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`points.${key}.label`)}",
+   "src/renderer/src/components/jobs/editor.tsx: itemLabel={(number) => t(`points.${key}.item`, { number })}"
+  ]
+ },
+ "points.questions.label": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`points.${key}.label`)}",
+   "src/renderer/src/components/jobs/editor.tsx: itemLabel={(number) => t(`points.${key}.item`, { number })}"
+  ]
+ },
+ "points.questions.item": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`points.${key}.label`)}",
+   "src/renderer/src/components/jobs/editor.tsx: itemLabel={(number) => t(`points.${key}.item`, { number })}"
+  ]
+ },
+ "points.questions.add": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`points.${key}.label`)}",
+   "src/renderer/src/components/jobs/editor.tsx: itemLabel={(number) => t(`points.${key}.item`, { number })}"
+  ]
+ },
+ "batch.legend": {
+  "uses": [
+   "src/renderer/src/components/jobs/add-jobs.tsx: legend={t('batch.legend')}"
+  ]
+ },
+ "batch.read": {
+  "uses": [
+   "src/renderer/src/components/jobs/add-jobs.tsx: ['read', t('batch.read')],"
+  ]
+ },
+ "batch.documents": {
+  "uses": [
+   "src/renderer/src/components/jobs/add-jobs.tsx: ['documents', t('batch.documents')],"
+  ]
+ },
+ "batch.fill": {
+  "uses": [
+   "src/renderer/src/components/jobs/add-jobs.tsx: ...(agent ? [['fill', t('batch.fill')] as const] : []),"
+  ]
+ },
+ "queue.title": {
+  "uses": [
+   "src/renderer/src/components/jobs/queue.tsx: {t('queue.title')}",
+   "src/renderer/src/components/settings/queue-settings.tsx: <Section id=\"queue\" title={t('queue.title')}>"
+  ]
+ },
+ "queue.working": {
+  "uses": [
+   "src/renderer/src/components/jobs/queue.tsx: } else if (running !== null) text = t('queue.working', { name: running });"
+  ]
+ },
+ "queue.starting": {
+  "uses": [
+   "src/renderer/src/components/jobs/queue.tsx: else if (view.items.some(({ state }) => state !== 'needs_you')) text = t('queue.starting');"
+  ]
+ },
+ "queue.idle": {
+  "uses": [
+   "src/renderer/src/components/jobs/queue.tsx: else text = t('queue.idle');"
+  ]
+ },
+ "queue.paused": {
+  "uses": [
+   "src/renderer/src/components/jobs/queue.tsx: if (view.paused) text = t('queue.paused');"
+  ]
+ },
+ "queue.waitUntil": {
+  "uses": [
+   "src/renderer/src/components/jobs/queue.tsx: text = t('queue.waitUntil', {"
+  ]
+ },
+ "queue.waitForYou": {
+  "uses": [
+   "src/renderer/src/components/jobs/queue.tsx: text = t('queue.waitForYou', { reason: t(`queue.reason.${view.limit.reason}`) });"
+  ]
+ },
+ "queue.reason.rate_limited": {
+  "uses": [
+   "src/renderer/src/components/jobs/queue.tsx: reason: t(`queue.reason.${view.limit.reason}`),",
+   "src/renderer/src/components/jobs/queue.tsx: text = t('queue.waitForYou', { reason: t(`queue.reason.${view.limit.reason}`) });"
+  ]
+ },
+ "queue.reason.service": {
+  "uses": [
+   "src/renderer/src/components/jobs/queue.tsx: reason: t(`queue.reason.${view.limit.reason}`),",
+   "src/renderer/src/components/jobs/queue.tsx: text = t('queue.waitForYou', { reason: t(`queue.reason.${view.limit.reason}`) });"
+  ]
+ },
+ "queue.reason.daily_limit": {
+  "uses": [
+   "src/renderer/src/components/jobs/queue.tsx: reason: t(`queue.reason.${view.limit.reason}`),",
+   "src/renderer/src/components/jobs/queue.tsx: text = t('queue.waitForYou', { reason: t(`queue.reason.${view.limit.reason}`) });"
+  ]
+ },
+ "queue.reason.no_model": {
+  "uses": [
+   "src/renderer/src/components/jobs/queue.tsx: reason: t(`queue.reason.${view.limit.reason}`),",
+   "src/renderer/src/components/jobs/queue.tsx: text = t('queue.waitForYou', { reason: t(`queue.reason.${view.limit.reason}`) });"
+  ]
+ },
+ "queue.reason.bad_key": {
+  "uses": [
+   "src/renderer/src/components/jobs/queue.tsx: reason: t(`queue.reason.${view.limit.reason}`),",
+   "src/renderer/src/components/jobs/queue.tsx: text = t('queue.waitForYou', { reason: t(`queue.reason.${view.limit.reason}`) });"
+  ]
+ },
+ "queue.reason.no_credits": {
+  "uses": [
+   "src/renderer/src/components/jobs/queue.tsx: reason: t(`queue.reason.${view.limit.reason}`),",
+   "src/renderer/src/components/jobs/queue.tsx: text = t('queue.waitForYou', { reason: t(`queue.reason.${view.limit.reason}`) });"
+  ]
+ },
+ "queue.reason.data_policy": {
+  "uses": [
+   "src/renderer/src/components/jobs/queue.tsx: reason: t(`queue.reason.${view.limit.reason}`),",
+   "src/renderer/src/components/jobs/queue.tsx: text = t('queue.waitForYou', { reason: t(`queue.reason.${view.limit.reason}`) });"
+  ]
+ },
+ "queue.reason.model_missing": {
+  "uses": [
+   "src/renderer/src/components/jobs/queue.tsx: reason: t(`queue.reason.${view.limit.reason}`),",
+   "src/renderer/src/components/jobs/queue.tsx: text = t('queue.waitForYou', { reason: t(`queue.reason.${view.limit.reason}`) });"
+  ]
+ },
+ "queue.reason.offline": {
+  "uses": [
+   "src/renderer/src/components/jobs/queue.tsx: reason: t(`queue.reason.${view.limit.reason}`),",
+   "src/renderer/src/components/jobs/queue.tsx: text = t('queue.waitForYou', { reason: t(`queue.reason.${view.limit.reason}`) });"
+  ]
+ },
+ "queue.reason.local_offline": {
+  "uses": [
+   "src/renderer/src/components/jobs/queue.tsx: reason: t(`queue.reason.${view.limit.reason}`),",
+   "src/renderer/src/components/jobs/queue.tsx: text = t('queue.waitForYou', { reason: t(`queue.reason.${view.limit.reason}`) });"
+  ]
+ },
+ "queue.pause": {
+  "uses": [
+   "src/renderer/src/components/jobs/queue.tsx: {t('queue.pause')}"
+  ],
+  "note": "A verb on a button: pause the queue."
+ },
+ "queue.resume": {
+  "uses": [
+   "src/renderer/src/components/jobs/queue.tsx: {t('queue.resume')}"
+  ],
+  "note": "A verb on a button: go on with the paused queue. Not the document."
+ },
+ "queue.needsYou": {
+  "uses": [
+   "src/renderer/src/components/jobs/queue.tsx: {t('queue.needsYou', { count: needsYou.length })}"
+  ]
+ },
+ "queue.needsYouNews": {
+  "uses": [
+   "src/renderer/src/components/jobs/queue.tsx: announce(t('queue.needsYouNews', { count }));"
+  ]
+ },
+ "queue.waiting.fit_check": {
+  "uses": [
+   "src/renderer/src/components/jobs/queue.tsx: <p>{t(`queue.waiting.${item.waitingFor ?? 'problem'}`)}</p>",
+   "src/renderer/src/components/settings/queue-settings.tsx: options={(['resume', 'ask'] as const).map((mode) => [mode, t(`queue.${mode}`)])}"
+  ]
+ },
+ "queue.waiting.choose_letter_style": {
+  "uses": [
+   "src/renderer/src/components/jobs/queue.tsx: <p>{t(`queue.waiting.${item.waitingFor ?? 'problem'}`)}</p>",
+   "src/renderer/src/components/settings/queue-settings.tsx: options={(['resume', 'ask'] as const).map((mode) => [mode, t(`queue.${mode}`)])}"
+  ]
+ },
+ "queue.waiting.review_documents": {
+  "uses": [
+   "src/renderer/src/components/jobs/queue.tsx: <p>{t(`queue.waiting.${item.waitingFor ?? 'problem'}`)}</p>",
+   "src/renderer/src/components/settings/queue-settings.tsx: options={(['resume', 'ask'] as const).map((mode) => [mode, t(`queue.${mode}`)])}"
+  ]
+ },
+ "queue.waiting.choose_apply_mode": {
+  "uses": [
+   "src/renderer/src/components/jobs/queue.tsx: <p>{t(`queue.waiting.${item.waitingFor ?? 'problem'}`)}</p>",
+   "src/renderer/src/components/settings/queue-settings.tsx: options={(['resume', 'ask'] as const).map((mode) => [mode, t(`queue.${mode}`)])}"
+  ]
+ },
+ "queue.waiting.download_browser": {
+  "uses": [
+   "src/renderer/src/components/jobs/queue.tsx: <p>{t(`queue.waiting.${item.waitingFor ?? 'problem'}`)}</p>",
+   "src/renderer/src/components/settings/queue-settings.tsx: options={(['resume', 'ask'] as const).map((mode) => [mode, t(`queue.${mode}`)])}"
+  ]
+ },
+ "queue.waiting.ask_person": {
+  "uses": [
+   "src/renderer/src/components/jobs/queue.tsx: <p>{t(`queue.waiting.${item.waitingFor ?? 'problem'}`)}</p>",
+   "src/renderer/src/components/settings/queue-settings.tsx: options={(['resume', 'ask'] as const).map((mode) => [mode, t(`queue.${mode}`)])}"
+  ]
+ },
+ "queue.waiting.review_drafts": {
+  "uses": [
+   "src/renderer/src/components/jobs/queue.tsx: <p>{t(`queue.waiting.${item.waitingFor ?? 'problem'}`)}</p>",
+   "src/renderer/src/components/settings/queue-settings.tsx: options={(['resume', 'ask'] as const).map((mode) => [mode, t(`queue.${mode}`)])}"
+  ]
+ },
+ "queue.waiting.takeover": {
+  "uses": [
+   "src/renderer/src/components/jobs/queue.tsx: <p>{t(`queue.waiting.${item.waitingFor ?? 'problem'}`)}</p>",
+   "src/renderer/src/components/settings/queue-settings.tsx: options={(['resume', 'ask'] as const).map((mode) => [mode, t(`queue.${mode}`)])}"
+  ]
+ },
+ "queue.waiting.budget": {
+  "uses": [
+   "src/renderer/src/components/jobs/queue.tsx: <p>{t(`queue.waiting.${item.waitingFor ?? 'problem'}`)}</p>",
+   "src/renderer/src/components/settings/queue-settings.tsx: options={(['resume', 'ask'] as const).map((mode) => [mode, t(`queue.${mode}`)])}"
+  ]
+ },
+ "queue.waiting.review_before_submit": {
+  "uses": [
+   "src/renderer/src/components/jobs/queue.tsx: <p>{t(`queue.waiting.${item.waitingFor ?? 'problem'}`)}</p>",
+   "src/renderer/src/components/settings/queue-settings.tsx: options={(['resume', 'ask'] as const).map((mode) => [mode, t(`queue.${mode}`)])}"
+  ]
+ },
+ "queue.waiting.await_manual_outcome": {
+  "uses": [
+   "src/renderer/src/components/jobs/queue.tsx: <p>{t(`queue.waiting.${item.waitingFor ?? 'problem'}`)}</p>",
+   "src/renderer/src/components/settings/queue-settings.tsx: options={(['resume', 'ask'] as const).map((mode) => [mode, t(`queue.${mode}`)])}"
+  ]
+ },
+ "queue.waiting.read_problem": {
+  "uses": [
+   "src/renderer/src/components/jobs/queue.tsx: <p>{t(`queue.waiting.${item.waitingFor ?? 'problem'}`)}</p>",
+   "src/renderer/src/components/settings/queue-settings.tsx: options={(['resume', 'ask'] as const).map((mode) => [mode, t(`queue.${mode}`)])}"
+  ]
+ },
+ "queue.waiting.duplicate": {
+  "uses": [
+   "src/renderer/src/components/jobs/queue.tsx: <p>{t(`queue.waiting.${item.waitingFor ?? 'problem'}`)}</p>",
+   "src/renderer/src/components/settings/queue-settings.tsx: options={(['resume', 'ask'] as const).map((mode) => [mode, t(`queue.${mode}`)])}"
+  ]
+ },
+ "queue.waiting.notice": {
+  "uses": [
+   "src/renderer/src/components/jobs/queue.tsx: <p>{t(`queue.waiting.${item.waitingFor ?? 'problem'}`)}</p>",
+   "src/renderer/src/components/settings/queue-settings.tsx: options={(['resume', 'ask'] as const).map((mode) => [mode, t(`queue.${mode}`)])}"
+  ]
+ },
+ "queue.waiting.no_resume": {
+  "uses": [
+   "src/renderer/src/components/jobs/queue.tsx: <p>{t(`queue.waiting.${item.waitingFor ?? 'problem'}`)}</p>",
+   "src/renderer/src/components/settings/queue-settings.tsx: options={(['resume', 'ask'] as const).map((mode) => [mode, t(`queue.${mode}`)])}"
+  ]
+ },
+ "queue.waiting.problem": {
+  "uses": [
+   "src/renderer/src/components/jobs/queue.tsx: <p>{t(`queue.waiting.${item.waitingFor ?? 'problem'}`)}</p>",
+   "src/renderer/src/components/settings/queue-settings.tsx: options={(['resume', 'ask'] as const).map((mode) => [mode, t(`queue.${mode}`)])}"
+  ]
+ },
+ "queue.open": {
+  "uses": [
+   "src/renderer/src/components/jobs/queue.tsx: {t('queue.open')}"
+  ],
+  "note": "A verb on a button: open this job to answer its question."
+ },
+ "queue.allow": {
+  "uses": [
+   "src/renderer/src/components/jobs/queue.tsx: {t('queue.allow')}"
+  ]
+ },
+ "queue.readNotice": {
+  "uses": [
+   "src/renderer/src/components/jobs/queue.tsx: {t('queue.readNotice')}"
+  ]
+ },
+ "queue.takeOut": {
+  "uses": [
+   "src/renderer/src/components/jobs/queue.tsx: {t('queue.takeOut')}",
+   "src/renderer/src/components/jobs/queue.tsx: {t('queue.takeOut')}"
+  ]
+ },
+ "queue.takenOut": {
+  "uses": [
+   "src/renderer/src/components/jobs/queue.tsx: onSuccess: () => announce(t('queue.takenOut', { name })),"
+  ]
+ },
+ "queue.upNext": {
+  "uses": [
+   "src/renderer/src/components/jobs/queue.tsx: {t('queue.upNext')}"
+  ]
+ },
+ "queue.up": {
+  "uses": [
+   "src/renderer/src/components/jobs/queue.tsx: {t('queue.up')}"
+  ]
+ },
+ "queue.down": {
+  "uses": [
+   "src/renderer/src/components/jobs/queue.tsx: {t('queue.down')}"
+  ]
+ },
+ "queue.movedUp": {
+  "uses": [
+   "src/renderer/src/components/jobs/queue.tsx: announce(t(direction === 'up' ? 'queue.movedUp' : 'queue.movedDown', { name }));"
+  ]
+ },
+ "queue.movedDown": {
+  "uses": [
+   "src/renderer/src/components/jobs/queue.tsx: announce(t(direction === 'up' ? 'queue.movedUp' : 'queue.movedDown', { name }));"
+  ]
+ },
+ "queue.state.queued": {
+  "uses": [
+   "src/renderer/src/components/jobs/queue.tsx: <p className=\"text-muted-foreground\">{t(`queue.state.${stateOf(item)}`)}</p>",
+   "src/renderer/src/components/settings/queue-settings.tsx: options={(['resume', 'ask'] as const).map((mode) => [mode, t(`queue.${mode}`)])}"
+  ]
+ },
+ "queue.state.stopped": {
+  "uses": [
+   "src/renderer/src/components/jobs/queue.tsx: <p className=\"text-muted-foreground\">{t(`queue.state.${stateOf(item)}`)}</p>",
+   "src/renderer/src/components/settings/queue-settings.tsx: options={(['resume', 'ask'] as const).map((mode) => [mode, t(`queue.${mode}`)])}"
+  ]
+ },
+ "queue.state.answered": {
+  "uses": [
+   "src/renderer/src/components/jobs/queue.tsx: <p className=\"text-muted-foreground\">{t(`queue.state.${stateOf(item)}`)}</p>",
+   "src/renderer/src/components/settings/queue-settings.tsx: options={(['resume', 'ask'] as const).map((mode) => [mode, t(`queue.${mode}`)])}"
+  ]
+ },
+ "queue.finished": {
+  "uses": [
+   "src/renderer/src/components/jobs/queue.tsx: {t('queue.finished')}{' '}"
+  ]
+ },
+ "queue.openHistory": {
+  "uses": [
+   "src/renderer/src/components/jobs/queue.tsx: {t('queue.openHistory')}"
+  ]
+ }
+}

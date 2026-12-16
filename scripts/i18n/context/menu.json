@@ -1,0 +1,271 @@
+{
+ "app.about": {
+  "uses": [
+   "src/main/menu.ts: { role: 'about', label: t('app.about') },"
+  ]
+ },
+ "app.services": {
+  "uses": [
+   "src/main/menu.ts: { role: 'services', label: t('app.services') },"
+  ]
+ },
+ "app.hide": {
+  "uses": [
+   "src/main/menu.ts: { role: 'hide', label: t('app.hide') },"
+  ]
+ },
+ "app.hideOthers": {
+  "uses": [
+   "src/main/menu.ts: { role: 'hideOthers', label: t('app.hideOthers') },"
+  ]
+ },
+ "app.showAll": {
+  "uses": [
+   "src/main/menu.ts: { role: 'unhide', label: t('app.showAll') },"
+  ]
+ },
+ "app.quit": {
+  "uses": [
+   "src/main/menu.ts: { role: 'quit', label: t('app.quit') },",
+   "src/main/menu.ts: mac ? appMenu : { label: t('file'), submenu: [{ role: 'quit', label: t('app.quit') }] },"
+  ]
+ },
+ "file": {
+  "uses": [
+   "src/renderer/src/components/add-files.tsx: type=\"file\"",
+   "src/main/menu.ts: mac ? appMenu : { label: t('file'), submenu: [{ role: 'quit', label: t('app.quit') }] },"
+  ]
+ },
+ "edit.title": {
+  "uses": [
+   "src/main/menu.ts: label: t('edit.title'),"
+  ]
+ },
+ "edit.undo": {
+  "uses": [
+   "src/main/menu.ts: { role: 'undo', label: t('edit.undo') },"
+  ]
+ },
+ "edit.redo": {
+  "uses": [
+   "src/main/menu.ts: { role: 'redo', label: t('edit.redo') },"
+  ]
+ },
+ "edit.cut": {
+  "uses": [
+   "src/main/menu.ts: { role: 'cut', label: t('edit.cut') },"
+  ],
+  "note": "Edit menu command (cut text). Use the standard word of the operating system in this language."
+ },
+ "edit.copy": {
+  "uses": [
+   "src/main/menu.ts: { role: 'copy', label: t('edit.copy') },"
+  ],
+  "note": "Edit menu command (copy text). Use the standard word of the operating system in this language."
+ },
+ "edit.paste": {
+  "uses": [
+   "src/main/menu.ts: { role: 'paste', label: t('edit.paste') },"
+  ],
+  "note": "Edit menu command (paste text). Use the standard word of the operating system in this language."
+ },
+ "edit.pastePlain": {
+  "uses": [
+   "src/main/menu.ts: { role: 'pasteAndMatchStyle', label: t('edit.pastePlain') },"
+  ]
+ },
+ "edit.delete": {
+  "uses": [
+   "src/main/menu.ts: { role: 'delete', label: t('edit.delete') },"
+  ]
+ },
+ "edit.selectAll": {
+  "uses": [
+   "src/main/menu.ts: { role: 'selectAll', label: t('edit.selectAll') },"
+  ]
+ },
+ "view.title": {
+  "uses": [
+   "src/main/menu.ts: label: t('view.title'),"
+  ],
+  "note": "The View menu in the menu bar. Use the standard word of the operating system."
+ },
+ "view.larger": {
+  "uses": [
+   "src/main/menu.ts: { label: t('view.larger'), accelerator: 'CmdOrCtrl+Plus', click: larger },",
+   "src/main/menu.ts: label: t('view.larger'),"
+  ]
+ },
+ "view.smaller": {
+  "uses": [
+   "src/main/menu.ts: label: t('view.smaller'),"
+  ]
+ },
+ "view.resetSize": {
+  "uses": [
+   "src/main/menu.ts: label: t('view.resetSize'),"
+  ]
+ },
+ "view.theme": {
+  "uses": [
+   "src/main/menu.ts: label: t('view.theme'),"
+  ]
+ },
+ "view.themeSystem": {
+  "uses": [
+   "src/main/menu.ts: theme('system', t('view.themeSystem')),"
+  ]
+ },
+ "view.themeLight": {
+  "uses": [
+   "src/main/menu.ts: theme('light', t('view.themeLight')),"
+  ]
+ },
+ "view.themeDark": {
+  "uses": [
+   "src/main/menu.ts: theme('dark', t('view.themeDark')),"
+  ]
+ },
+ "view.highContrast": {
+  "uses": [
+   "src/main/menu.ts: label: t('view.highContrast'),"
+  ]
+ },
+ "view.language": {
+  "uses": [
+   "src/main/menu.ts: label: t('view.language'),"
+  ]
+ },
+ "view.languageSystem": {
+  "uses": [
+   "src/main/menu.ts: language(null, t('view.languageSystem')),"
+  ]
+ },
+ "view.fullScreen": {
+  "uses": [
+   "src/main/menu.ts: { role: 'togglefullscreen', label: t('view.fullScreen') },"
+  ]
+ },
+ "view.reload": {
+  "uses": [
+   "src/main/menu.ts: { role: 'reload', label: t('view.reload') },"
+  ]
+ },
+ "view.devTools": {
+  "uses": [
+   "src/main/menu.ts: { role: 'toggleDevTools', label: t('view.devTools') },"
+  ]
+ },
+ "window.title": {
+  "uses": [
+   "src/main/menu.ts: label: t('window.title'),"
+  ],
+  "note": "The Window menu in the menu bar. Use the standard word of the operating system."
+ },
+ "window.minimize": {
+  "uses": [
+   "src/main/menu.ts: { role: 'minimize', label: t('window.minimize') },"
+  ]
+ },
+ "window.zoom": {
+  "uses": [
+   "src/main/menu.ts: ...(mac ? ([{ role: 'zoom', label: t('window.zoom') }] satisfies Item[]) : []),"
+  ]
+ },
+ "window.close": {
+  "uses": [
+   "src/main/menu.ts: { role: 'close', label: t('window.close') },"
+  ]
+ },
+ "window.front": {
+  "uses": [
+   "src/main/menu.ts: ...(mac ? ([separator, { role: 'front', label: t('window.front') }] satisfies Item[]) : []),"
+  ]
+ },
+ "help.title": {
+  "uses": [
+   "src/main/menu.ts: label: t('help.title'),"
+  ]
+ },
+ "help.website": {
+  "uses": [
+   "src/main/menu.ts: { label: t('help.website'), click: () => openLink('website') },"
+  ]
+ },
+ "help.privacy": {
+  "uses": [
+   "src/main/menu.ts: { label: t('help.privacy'), click: () => openLink('privacy') },"
+  ]
+ },
+ "help.report": {
+  "uses": [
+   "src/main/menu.ts: { label: t('help.report'), click: () => openLink('report') },"
+  ]
+ },
+ "startupFailed.title": {
+  "uses": [
+   "src/main/index.ts: dialog.showErrorBox(t('menu:startupFailed.title'), t('menu:startupFailed.message'));"
+  ]
+ },
+ "startupFailed.message": {
+  "uses": [
+   "src/main/index.ts: dialog.showErrorBox(t('menu:startupFailed.title'), t('menu:startupFailed.message'));"
+  ]
+ },
+ "saveCopy.title": {
+  "uses": [
+   "src/main/index.ts: title: i18n.t('menu:saveCopy.title'),"
+  ]
+ },
+ "saveCopy.pdf": {
+  "uses": []
+ },
+ "saveCopy.docx": {
+  "uses": []
+ },
+ "tray.tooltip": {
+  "uses": [
+   "src/main/index.ts: tray.setToolTip(i18n.t('menu:tray.tooltip'));"
+  ]
+ },
+ "tray.show": {
+  "uses": [
+   "src/main/tray.ts: t: (key: 'tray.show' | 'tray.pause' | 'tray.resume' | 'tray.quit') => string;",
+   "src/main/tray.ts: { label: t('tray.show'), click: () => context.show() },"
+  ]
+ },
+ "tray.pause": {
+  "uses": [
+   "src/main/tray.ts: t: (key: 'tray.show' | 'tray.pause' | 'tray.resume' | 'tray.quit') => string;",
+   "src/main/tray.ts: : { label: t('tray.pause'), click: () => context.pause() },"
+  ]
+ },
+ "tray.resume": {
+  "uses": [
+   "src/main/tray.ts: t: (key: 'tray.show' | 'tray.pause' | 'tray.resume' | 'tray.quit') => string;",
+   "src/main/tray.ts: ? { label: t('tray.resume'), click: () => context.resume() }"
+  ],
+  "note": "A verb in the tray menu: go on with the paused queue. Not the document."
+ },
+ "tray.quit": {
+  "uses": [
+   "src/main/tray.ts: t: (key: 'tray.show' | 'tray.pause' | 'tray.resume' | 'tray.quit') => string;",
+   "src/main/tray.ts: { label: t('tray.quit'), click: () => context.quit() },"
+  ]
+ },
+ "saveCsv.title": {
+  "uses": [
+   "src/main/index.ts: title: i18n.t('menu:saveCsv.title'),"
+  ]
+ },
+ "saveCsv.fileType": {
+  "uses": [
+   "src/main/index.ts: fileType: i18n.t('menu:saveCsv.fileType'),"
+  ]
+ },
+ "saveCsv.name": {
+  "uses": [
+   "src/main/index.ts: name: i18n.t('menu:saveCsv.name'),"
+  ]
+ }
+}

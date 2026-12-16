@@ -1,0 +1,142 @@
+{
+ "title": {
+  "uses": [
+   "src/renderer/src/lib/job-name.ts: export function jobName({ title, url }: Pick<JobSummary, 'title' | 'url'>): string | null {",
+   "src/renderer/src/routes/about.tsx: <Screen name={t('common:nav.about')} heading={t('title')} takeFocus={takeFocus}>"
+  ]
+ },
+ "step": {
+  "uses": [
+   "src/renderer/src/routes/onboarding.tsx: {t('step', { number: index + 1, total: ONBOARDING_STEPS.length })}"
+  ]
+ },
+ "back": {
+  "uses": [
+   "src/renderer/src/routes/onboarding.tsx: {t('back')}",
+   "src/renderer/src/components/applications/application-view.tsx: {t('back')}"
+  ]
+ },
+ "continue": {
+  "uses": [
+   "src/renderer/src/routes/onboarding.tsx: {next ? t('continue') : t('finish')}",
+   "src/renderer/src/components/applications/application-view.tsx: {t('continue')}"
+  ]
+ },
+ "finish": {
+  "uses": [
+   "src/renderer/src/routes/onboarding.tsx: {next ? t('continue') : t('finish')}",
+   "src/main/harness/guards/submit.ts: 'finish',"
+  ]
+ },
+ "skip": {
+  "uses": [
+   "src/renderer/src/routes/onboarding.tsx: {t('skip')}",
+   "src/renderer/src/components/applications/apply-agent.tsx: <Button variant=\"outline\" onClick={() => reply({ action: 'skip' })}>"
+  ]
+ },
+ "saveError": {
+  "uses": [
+   "src/renderer/src/routes/onboarding.tsx: <ProblemText>{t('saveError')}</ProblemText>",
+   "src/renderer/src/components/personal/answers.tsx: <ProblemText>{t(problem === 'forbidden' ? 'forbidden' : 'saveError')}</ProblemText>"
+  ]
+ },
+ "welcome.title": {
+  "uses": []
+ },
+ "welcome.lead": {
+  "uses": [
+   "src/renderer/src/routes/onboarding.tsx: <p className=\"mt-3 text-lg\">{t('welcome.lead')}</p>"
+  ]
+ },
+ "welcome.free": {
+  "uses": [
+   "src/renderer/src/routes/onboarding.tsx: <li>{t('welcome.free')}</li>"
+  ]
+ },
+ "welcome.private": {
+  "uses": [
+   "src/renderer/src/routes/onboarding.tsx: <li>{t('welcome.private')}</li>"
+  ]
+ },
+ "welcome.truthful": {
+  "uses": [
+   "src/renderer/src/routes/onboarding.tsx: <li>{t('welcome.truthful')}</li>"
+  ]
+ },
+ "welcome.next": {
+  "uses": [
+   "src/renderer/src/routes/onboarding.tsx: <p className=\"mt-5\">{t('welcome.next')}</p>"
+  ]
+ },
+ "ai.title": {
+  "uses": []
+ },
+ "ai.lead": {
+  "uses": [
+   "src/renderer/src/routes/onboarding.tsx: <p className=\"mt-3\">{t('ai.lead')}</p>"
+  ]
+ },
+ "resumes.title": {
+  "uses": [
+   "src/renderer/src/routes/settings.tsx: <Section id=\"resumes\" title={t('resumes.title')}>"
+  ]
+ },
+ "resumes.lead": {
+  "uses": [
+   "src/renderer/src/routes/onboarding.tsx: <p className=\"mt-3\">{t('resumes.lead')}</p>"
+  ]
+ },
+ "letters.title": {
+  "uses": [
+   "src/renderer/src/components/letters/letter-settings.tsx: <h3 className=\"mt-8 text-xl font-bold\">{t('letters.title')}</h3>"
+  ]
+ },
+ "letters.lead": {
+  "uses": [
+   "src/renderer/src/routes/onboarding.tsx: <p className=\"mt-3\">{t('letters.lead')}</p>"
+  ]
+ },
+ "details.title": {
+  "uses": [
+   "src/renderer/src/routes/settings.tsx: <Section id=\"details\" title={t('details.title')}>"
+  ]
+ },
+ "details.lead": {
+  "uses": [
+   "src/renderer/src/routes/onboarding.tsx: <p className=\"mt-3\">{t('details.lead')}</p>"
+  ]
+ },
+ "ready.title": {
+  "uses": []
+ },
+ "ready.titleMissing": {
+  "uses": [
+   "src/renderer/src/routes/onboarding.tsx: {missing ? t('ready.titleMissing') : t(`${step}.title`)}"
+  ]
+ },
+ "ready.model": {
+  "uses": [
+   "src/renderer/src/routes/onboarding.tsx: <Done>{t('ready.model')}</Done>"
+  ]
+ },
+ "ready.noModel": {
+  "uses": [
+   "src/renderer/src/routes/onboarding.tsx: <ProblemText>{t('ready.noModel')}</ProblemText>"
+  ]
+ },
+ "ready.resumes": {
+  "uses": [
+   "src/renderer/src/routes/onboarding.tsx: <Done>{t('ready.resumes', { count: progress.resumes })}</Done>"
+  ]
+ },
+ "ready.noResume": {
+  "uses": [
+   "src/renderer/src/routes/onboarding.tsx: <ProblemText>{t('ready.noResume')}</ProblemText>"
+  ]
+ },
+ "ready.next": {
+  "uses": [
+   "src/renderer/src/routes/onboarding.tsx: {progress.resumes > 0 && <p className=\"mt-5\">{t('ready.next')}</p>}"
+  ]
+ }
+}

@@ -1,0 +1,93 @@
+{
+ "resume": {
+  "uses": [
+   "src/renderer/src/components/who-reads.tsx: const { ref } = overview.tasks[what === 'letters' ? 'cover_letter' : 'resume'];",
+   "src/renderer/src/components/applications/review.tsx: ['resume', review.resumeProblems],"
+  ]
+ },
+ "coverLetter": {
+  "uses": [
+   "src/main/i18n.ts: coverLetter: t('coverLetter'),"
+  ]
+ },
+ "dates": {
+  "uses": [
+   "src/main/i18n.ts: dates: (start, end) => t('dates', { start, end }),"
+  ]
+ },
+ "section.summary": {
+  "uses": [
+   "src/renderer/src/components/resumes/editor.tsx: {t(`section.${section}`)}",
+   "src/main/i18n.ts: section: (name) => t(`section.${name}`),"
+  ]
+ },
+ "section.work": {
+  "uses": [
+   "src/renderer/src/components/resumes/editor.tsx: {t(`section.${section}`)}",
+   "src/main/i18n.ts: section: (name) => t(`section.${name}`),"
+  ]
+ },
+ "section.education": {
+  "uses": [
+   "src/renderer/src/components/resumes/editor.tsx: {t(`section.${section}`)}",
+   "src/main/i18n.ts: section: (name) => t(`section.${name}`),"
+  ]
+ },
+ "section.skills": {
+  "uses": [
+   "src/renderer/src/components/resumes/editor.tsx: {t(`section.${section}`)}",
+   "src/main/i18n.ts: section: (name) => t(`section.${name}`),"
+  ]
+ },
+ "section.projects": {
+  "uses": [
+   "src/renderer/src/components/resumes/editor.tsx: {t(`section.${section}`)}",
+   "src/main/i18n.ts: section: (name) => t(`section.${name}`),"
+  ]
+ },
+ "section.certifications": {
+  "uses": [
+   "src/renderer/src/components/resumes/editor.tsx: {t(`section.${section}`)}",
+   "src/main/i18n.ts: section: (name) => t(`section.${name}`),"
+  ]
+ },
+ "section.awards": {
+  "uses": [
+   "src/renderer/src/components/resumes/editor.tsx: {t(`section.${section}`)}",
+   "src/main/i18n.ts: section: (name) => t(`section.${name}`),"
+  ]
+ },
+ "section.languages": {
+  "uses": [
+   "src/renderer/src/components/resumes/editor.tsx: {t(`section.${section}`)}",
+   "src/main/i18n.ts: section: (name) => t(`section.${name}`),"
+  ]
+ },
+ "section.other": {
+  "uses": [
+   "src/renderer/src/components/resumes/editor.tsx: {t(`section.${section}`)}",
+   "src/main/i18n.ts: section: (name) => t(`section.${name}`),"
+  ]
+ },
+ "degree": {
+  "uses": [
+   "src/renderer/src/components/personal/field-specs.ts: { key: 'degree', type: 'text' },",
+   "src/renderer/src/components/personal/field-specs.ts: school: ['school', 'degree'],"
+  ]
+ },
+ "titleAt": {
+  "uses": [
+   "src/main/i18n.ts: titleAt: (title, place) => t('titleAt', { title, place }),"
+  ]
+ },
+ "skillGroup": {
+  "uses": [
+   "src/main/i18n.ts: skillGroup: (name, skills) => t('skillGroup', { name, skills }),"
+  ]
+ },
+ "languageLevel": {
+  "uses": [
+   "src/main/i18n.ts: languageLevel: (language, level) => t('languageLevel', { language, level }),"
+  ]
+ }
+}

@@ -1,0 +1,218 @@
+{
+ "title": {
+  "uses": [
+   "src/renderer/src/lib/job-name.ts: export function jobName({ title, url }: Pick<JobSummary, 'title' | 'url'>): string | null {",
+   "src/renderer/src/routes/about.tsx: <Screen name={t('common:nav.about')} heading={t('title')} takeFocus={takeFocus}>"
+  ]
+ },
+ "lead": {
+  "uses": [
+   "src/renderer/src/routes/details.tsx: <p className=\"mt-4\">{t('lead')}</p>",
+   "src/renderer/src/routes/history.tsx: <p className=\"mt-4 text-lg\">{t('lead')}</p>"
+  ]
+ },
+ "empty": {
+  "uses": [
+   "src/renderer/src/routes/history.tsx: <p className=\"mt-6\">{t('empty')}</p>",
+   "src/main/jobs/page-content.ts: if (!usable(best)) return { ok: false, problem: 'empty' };"
+  ]
+ },
+ "totals.title": {
+  "uses": [
+   "src/renderer/src/routes/history.tsx: {t('totals.title')}"
+  ]
+ },
+ "totals.week": {
+  "uses": [
+   "src/renderer/src/routes/history.tsx: <h3 className=\"font-semibold\">{t(`totals.${key}`)}</h3>"
+  ]
+ },
+ "totals.month": {
+  "uses": [
+   "src/renderer/src/routes/history.tsx: <h3 className=\"font-semibold\">{t(`totals.${key}`)}</h3>"
+  ]
+ },
+ "totals.added": {
+  "uses": [
+   "src/renderer/src/routes/history.tsx: <dt>{t('totals.added')}</dt>"
+  ]
+ },
+ "totals.sent": {
+  "uses": [
+   "src/renderer/src/routes/history.tsx: <dt>{t('totals.sent')}</dt>"
+  ]
+ },
+ "totals.cost": {
+  "uses": [
+   "src/renderer/src/routes/history.tsx: <dt>{t('totals.cost')}</dt>"
+  ]
+ },
+ "filter": {
+  "uses": [
+   "src/renderer/src/routes/history.tsx: {t('filter')}"
+  ],
+  "note": "Label of a filter: which applications to show."
+ },
+ "filters.all": {
+  "uses": [
+   "src/renderer/src/routes/history.tsx: {t(`filters.${key}`)}"
+  ]
+ },
+ "filters.in_progress": {
+  "uses": [
+   "src/renderer/src/routes/history.tsx: {t(`filters.${key}`)}"
+  ]
+ },
+ "filters.submitted": {
+  "uses": [
+   "src/renderer/src/routes/history.tsx: {t(`filters.${key}`)}"
+  ]
+ },
+ "filters.interviewing": {
+  "uses": [
+   "src/renderer/src/routes/history.tsx: {t(`filters.${key}`)}"
+  ]
+ },
+ "filters.offer": {
+  "uses": [
+   "src/renderer/src/routes/history.tsx: {t(`filters.${key}`)}"
+  ],
+  "note": "Filter: applications that got a job offer."
+ },
+ "filters.rejected": {
+  "uses": [
+   "src/renderer/src/routes/history.tsx: {t(`filters.${key}`)}"
+  ]
+ },
+ "filters.not_a_match": {
+  "uses": [
+   "src/renderer/src/routes/history.tsx: {t(`filters.${key}`)}"
+  ]
+ },
+ "search": {
+  "uses": [
+   "src/renderer/src/routes/history.tsx: {t('search')}",
+   "src/renderer/src/routes/history.tsx: type=\"search\""
+  ]
+ },
+ "count": {
+  "uses": [
+   "src/renderer/src/routes/history.tsx: {t('count', { shown: shown.length, total: rows.length })}"
+  ]
+ },
+ "caption": {
+  "uses": [
+   "src/renderer/src/routes/history.tsx: <caption className=\"sr-only\">{t('caption')}</caption>"
+  ]
+ },
+ "column.job": {
+  "uses": [
+   "src/renderer/src/routes/history.tsx: t('column.job'),"
+  ]
+ },
+ "column.company": {
+  "uses": [
+   "src/renderer/src/routes/history.tsx: t('column.company'),"
+  ]
+ },
+ "column.status": {
+  "uses": [
+   "src/renderer/src/routes/history.tsx: t('column.status'),"
+  ]
+ },
+ "column.added": {
+  "uses": [
+   "src/renderer/src/routes/history.tsx: t('column.added'),"
+  ]
+ },
+ "column.sent": {
+  "uses": [
+   "src/renderer/src/routes/history.tsx: t('column.sent'),"
+  ]
+ },
+ "column.cost": {
+  "uses": [
+   "src/renderer/src/routes/history.tsx: t('column.cost'),"
+  ]
+ },
+ "column.notes": {
+  "uses": [
+   "src/renderer/src/routes/history.tsx: t('column.notes'),"
+  ]
+ },
+ "status.waiting": {
+  "uses": [
+   "src/renderer/src/routes/history.tsx: t(`status.${application.status}`),",
+   "src/renderer/src/routes/history.tsx: <td className=\"py-2 pe-4\">{t(`status.${application.status}`)}</td>"
+  ]
+ },
+ "status.working": {
+  "uses": [
+   "src/renderer/src/routes/history.tsx: t(`status.${application.status}`),",
+   "src/renderer/src/routes/history.tsx: <td className=\"py-2 pe-4\">{t(`status.${application.status}`)}</td>"
+  ]
+ },
+ "status.documents_ready": {
+  "uses": [
+   "src/renderer/src/routes/history.tsx: t(`status.${application.status}`),",
+   "src/renderer/src/routes/history.tsx: <td className=\"py-2 pe-4\">{t(`status.${application.status}`)}</td>"
+  ]
+ },
+ "status.applying": {
+  "uses": [
+   "src/renderer/src/routes/history.tsx: t(`status.${application.status}`),",
+   "src/renderer/src/routes/history.tsx: <td className=\"py-2 pe-4\">{t(`status.${application.status}`)}</td>"
+  ]
+ },
+ "status.submitted": {
+  "uses": [
+   "src/renderer/src/routes/history.tsx: t(`status.${application.status}`),",
+   "src/renderer/src/routes/history.tsx: <td className=\"py-2 pe-4\">{t(`status.${application.status}`)}</td>"
+  ]
+ },
+ "status.interviewing": {
+  "uses": [
+   "src/renderer/src/routes/history.tsx: t(`status.${application.status}`),",
+   "src/renderer/src/routes/history.tsx: <td className=\"py-2 pe-4\">{t(`status.${application.status}`)}</td>"
+  ]
+ },
+ "status.offer": {
+  "uses": [
+   "src/renderer/src/routes/history.tsx: t(`status.${application.status}`),",
+   "src/renderer/src/routes/history.tsx: <td className=\"py-2 pe-4\">{t(`status.${application.status}`)}</td>"
+  ],
+  "note": "Status of a job application: the user got a job offer."
+ },
+ "status.rejected": {
+  "uses": [
+   "src/renderer/src/routes/history.tsx: t(`status.${application.status}`),",
+   "src/renderer/src/routes/history.tsx: <td className=\"py-2 pe-4\">{t(`status.${application.status}`)}</td>"
+  ]
+ },
+ "status.not_a_match": {
+  "uses": [
+   "src/renderer/src/routes/history.tsx: t(`status.${application.status}`),",
+   "src/renderer/src/routes/history.tsx: <td className=\"py-2 pe-4\">{t(`status.${application.status}`)}</td>"
+  ]
+ },
+ "notSent": {
+  "uses": [
+   "src/renderer/src/routes/history.tsx: ? t('notSent')"
+  ]
+ },
+ "csv.button": {
+  "uses": [
+   "src/renderer/src/routes/history.tsx: {t('csv.button')}"
+  ]
+ },
+ "csv.saved": {
+  "uses": [
+   "src/renderer/src/routes/history.tsx: if (result === 'saved') announce(t('csv.saved'));"
+  ]
+ },
+ "csv.error": {
+  "uses": [
+   "src/renderer/src/routes/history.tsx: <ProblemText>{t('csv.error')}</ProblemText>"
+  ]
+ }
+}

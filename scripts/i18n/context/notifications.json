@@ -1,0 +1,26 @@
+{
+ "title": {
+  "uses": [
+   "src/renderer/src/lib/job-name.ts: export function jobName({ title, url }: Pick<JobSummary, 'title' | 'url'>): string | null {",
+   "src/renderer/src/routes/about.tsx: <Screen name={t('common:nav.about')} heading={t('title')} takeFocus={takeFocus}>"
+  ]
+ },
+ "question": {
+  "uses": [
+   "src/renderer/src/components/applications/application-view.tsx: const asked = run?.status === 'question' && question.success && !application.answered;",
+   "src/renderer/src/components/applications/apply.tsx: run?.status === 'question' && parsed.success && !application.answered ? parsed.data : null;"
+  ]
+ },
+ "documents": {
+  "uses": [
+   "src/renderer/src/routes/settings.tsx: 'documents',",
+   "src/renderer/src/components/jobs/add-jobs.tsx: ['documents', t('batch.documents')],"
+  ]
+ },
+ "problem": {
+  "uses": [
+   "src/renderer/src/routes/home.tsx: type Tone = 'ok' | 'waiting' | 'problem';",
+   "src/renderer/src/routes/home.tsx: stopped: 'problem',"
+  ]
+ }
+}

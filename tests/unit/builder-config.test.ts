@@ -1,8 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { builderConfig } from '../../electron-builder.config.mjs';
+import { checkPackage } from '../../scripts/lib/package-contents.mjs';
 
 interface Config {
   appId: string;
+  files: string[];
+  afterPack: unknown;
   extraMetadata: { alexMacSigned: boolean };
   publish: { provider: string; owner: string; repo: string; releaseType: string }[];
   mac: {
@@ -14,7 +17,7 @@ interface Config {
     files: string[];
   };
   win: { azureSignOptions?: Record<string, string>; target: unknown; files: string[] };
-  linux: { files: string[]; icon: string };
+  linux: { icon: string; files: string[] };
   extraResources: { from: string; to: string }[];
 }
 const config = (env: Record<string, string> = {}) => builderConfig(env) as Config;
@@ -84,15 +87,17 @@ describe('the installer config', () => {
     ]);
   });
 
-  it("leaves out other systems' SQLite binaries", () => {
-    const { mac, win, linux } = config();
-    expect(mac.files).toEqual(
-      expect.arrayContaining(['!**/prebuilds/{win32,linux,linuxmusl}-*.node']),
-    );
-    expect(win.files).toEqual(
-      expect.arrayContaining(['!**/prebuilds/{darwin,linux,linuxmusl}-*.node']),
-    );
-    expect(linux.files).toEqual(expect.arrayContaining(['!**/prebuilds/{darwin,win32}-*.node']));
+  it("leaves out other systems' SQLite binaries, and keeps the app's own files", () => {
+    const { files, mac, win, linux } = config();
+    // A system's own list replaces the shared one: each repeats it whole.
+    expect(mac.files).toEqual([...files, '!**/prebuilds/{win32,linux,linuxmusl}-*.node']);
+    expect(win.files).toEqual([...files, '!**/prebuilds/{darwin,linux,linuxmusl}-*.node']);
+    expect(linux.files).toEqual([...files, '!**/prebuilds/{darwin,win32}-*.node']);
+    expect(files.slice(0, 2)).toEqual(['out/**', 'package.json']);
+  });
+
+  it('checks what got into the app after packing', () => {
+    expect(config().afterPack).toBe(checkPackage);
   });
 
   it('ships the icons the app uses at run time', () => {

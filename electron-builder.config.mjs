@@ -8,6 +8,7 @@
 //   AZURE_SIGNING_ENDPOINT, AZURE_SIGNING_ACCOUNT and AZURE_CERTIFICATE_PROFILE.
 
 import process from 'node:process';
+import { checkPackage } from './scripts/lib/package-contents.mjs';
 
 /** Where installers are published, and where Alex looks for updates (src/shared/updates.ts). */
 const RELEASES = { owner: 'carlosmorales125', repo: 'GetHiredWithAlex' };
@@ -24,8 +25,20 @@ const FONTS = [
   'noto-sans-jp',
 ];
 
-/** SQLite ships ready-made binaries for every system; each installer keeps its own. */
-const withoutBinariesOf = (systems) => [`!**/prebuilds/{${systems}}-*.node`];
+/** What goes into the app's archive (checked after packing by `checkPackage`). */
+const APP_FILES = [
+  'out/**',
+  'package.json',
+  // Only the files SQLite needs at run time, not its C sources.
+  '!node_modules/better-sqlite3/{deps,src}/**',
+  '!node_modules/node-addon-api/**',
+];
+
+/**
+ * SQLite ships ready-made binaries for every system; each installer keeps its own. A system's
+ * own `files` replaces the shared list rather than adding to it, so it repeats the whole list.
+ */
+const filesWithout = (systems) => [...APP_FILES, `!**/prebuilds/{${systems}}-*.node`];
 
 const AZURE = [
   'AZURE_TENANT_ID',
@@ -61,13 +74,9 @@ export function builderConfig(env = process.env) {
     directories: { output: 'dist', buildResources: 'build' },
     // Read by the app (src/main/environment.ts): only a signed copy installs updates on macOS.
     extraMetadata: { alexMacSigned: macSigned },
-    files: [
-      'out/**',
-      'package.json',
-      // Only the files SQLite needs at run time, not its C sources.
-      '!node_modules/better-sqlite3/{deps,src}/**',
-      '!node_modules/node-addon-api/**',
-    ],
+    files: APP_FILES,
+    // Stops the build if anything else got into the app.
+    afterPack: checkPackage,
     extraResources: [
       { from: 'src/main/db/migrations', to: 'migrations' },
       // The tray icon, Windows' badge and Linux's window icon (`pnpm icons`).
@@ -120,7 +129,7 @@ export function builderConfig(env = process.env) {
         entitlementsInherit: 'build/entitlements.mac.plist',
       }),
       notarize,
-      files: withoutBinariesOf('win32,linux,linuxmusl'),
+      files: filesWithout('win32,linux,linuxmusl'),
     },
     dmg: { writeUpdateInfo: false },
     win: {
@@ -133,7 +142,7 @@ export function builderConfig(env = process.env) {
           certificateProfileName: env.AZURE_CERTIFICATE_PROFILE,
         },
       }),
-      files: withoutBinariesOf('darwin,linux,linuxmusl'),
+      files: filesWithout('darwin,linux,linuxmusl'),
     },
     nsis: {
       // Installs for the current user, without asking for an administrator.
@@ -150,7 +159,7 @@ export function builderConfig(env = process.env) {
         { target: 'AppImage', arch: ['x64'] },
         { target: 'deb', arch: ['x64'] },
       ],
-      files: withoutBinariesOf('darwin,win32'),
+      files: filesWithout('darwin,win32'),
     },
   };
 }

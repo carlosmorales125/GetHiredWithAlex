@@ -1,0 +1,20 @@
+{
+  "resume": "Lebenslauf",
+  "coverLetter": "Anschreiben",
+  "dates": "{start} – {end}",
+  "section": {
+    "summary": "Profil",
+    "work": "Berufserfahrung",
+    "education": "Ausbildung",
+    "skills": "Kenntnisse",
+    "projects": "Projekte",
+    "certifications": "Lizenzen und Zertifikate",
+    "awards": "Auszeichnungen",
+    "languages": "Sprachen",
+    "other": "Weiteres"
+  },
+  "degree": "{degree}, {field}",
+  "titleAt": "{title}, {place}",
+  "skillGroup": "{name}: {skills}",
+  "languageLevel": "{language}: {level}"
+}

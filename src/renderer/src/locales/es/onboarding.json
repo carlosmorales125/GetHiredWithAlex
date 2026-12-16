@@ -1,0 +1,42 @@
+{
+  "title": "Configurar Alex",
+  "step": "Paso {number} de {total}",
+  "back": "Atrás",
+  "continue": "Continuar",
+  "finish": "Terminar",
+  "skip": "Omitir la configuración",
+  "saveError": "No se pudo guardar este paso. Inténtalo de nuevo.",
+  "welcome": {
+    "title": "Te damos la bienvenida",
+    "lead": "Alex es una app de IA que te ayuda a postularte a empleos a partir de los currículums que ya tienes.",
+    "free": "Alex es gratis y de código abierto, y no tiene cuentas propias.",
+    "private": "Tus currículums se guardan en esta computadora. Su texto solo se envía al modelo de IA que elijas, después de que Alex quite los datos de contacto que encuentre.",
+    "truthful": "Alex compara lo que lee con tu propio archivo y te muestra todo lo que debas revisar. Tú tienes la última palabra.",
+    "next": "La configuración tiene unos pocos pasos cortos: elegir una IA, añadir tus currículums y, si quieres, cartas de presentación anteriores. Puedes cambiarlo todo después en Configuración."
+  },
+  "ai": {
+    "title": "Elige tu IA",
+    "lead": "Alex necesita un modelo de IA para funcionar. Elige OpenRouter si quieres empezar ya mismo. Elige un modelo en tu computadora si no quieres que nada salga de ella. Puedes usar ambos."
+  },
+  "resumes": {
+    "title": "Añade tus currículums",
+    "lead": "Añade uno o más. Alex lee cada uno y lo convierte en un formulario que puedes corregir."
+  },
+  "letters": {
+    "title": "Añade cartas de presentación anteriores (opcional)",
+    "lead": "¿Tienes cartas de presentación que hayas escrito antes? Alex puede aprender cómo escribes y adaptarse a tu estilo. Puedes omitir este paso y añadir cartas más tarde en Configuración."
+  },
+  "details": {
+    "title": "Añade tus datos (opcional)",
+    "lead": "Las solicitudes de empleo piden los mismos datos una y otra vez. Alex los guarda en esta computadora, en Tus datos, y los rellena por ti. Esto es lo que Alex encontró en tu currículum."
+  },
+  "ready": {
+    "title": "Todo listo para usar Alex",
+    "titleMissing": "Casi listo",
+    "model": "Tienes un modelo de IA configurado.",
+    "noModel": "Aún no tienes ningún modelo de IA. Puedes configurar uno en Configuración.",
+    "resumes": "{count, plural, one {Tienes # currículum.} other {Tienes # currículums.}}",
+    "noResume": "Aún no tienes ningún currículum. Puedes añadir uno en la pantalla Currículums.",
+    "next": "Ahora abre tu currículum y comprueba que todo lo que contiene es correcto."
+  }
+}

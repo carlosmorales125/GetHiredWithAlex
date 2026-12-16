@@ -130,67 +130,80 @@
  "step.start": {
   "uses": [
    "src/renderer/src/components/applications/application-view.tsx: return <p className=\"text-muted-foreground\">{t(`step.${step}`)}</p>;"
-  ]
+  ],
+  "note": "Status line shown after the step named in the key has finished: it says what Alex is doing now, the next step. Not a description of the named step."
  },
  "step.assess_fit": {
   "uses": [
    "src/renderer/src/components/applications/application-view.tsx: return <p className=\"text-muted-foreground\">{t(`step.${step}`)}</p>;"
-  ]
+  ],
+  "note": "Status line shown after the step named in the key has finished: it says what Alex is doing now, the next step. Not a description of the named step."
  },
  "step.judge_fit": {
   "uses": [
    "src/renderer/src/components/applications/application-view.tsx: return <p className=\"text-muted-foreground\">{t(`step.${step}`)}</p>;"
-  ]
+  ],
+  "note": "Status line shown after the step named in the key has finished: it says what Alex is doing now, the next step. Not a description of the named step."
  },
  "step.fit_check": {
   "uses": [
    "src/renderer/src/components/applications/application-view.tsx: return <p className=\"text-muted-foreground\">{t(`step.${step}`)}</p>;"
-  ]
+  ],
+  "note": "Status line shown after the step named in the key has finished: it says what Alex is doing now, the next step. Not a description of the named step."
  },
  "step.select_resumes": {
   "uses": [
    "src/renderer/src/components/applications/application-view.tsx: return <p className=\"text-muted-foreground\">{t(`step.${step}`)}</p>;"
-  ]
+  ],
+  "note": "Status line shown after the step named in the key has finished: it says what Alex is doing now, the next step. Not a description of the named step."
  },
  "step.tailor_resume": {
   "uses": [
    "src/renderer/src/components/applications/application-view.tsx: return <p className=\"text-muted-foreground\">{t(`step.${step}`)}</p>;"
-  ]
+  ],
+  "note": "Status line shown after the step named in the key has finished: it says what Alex is doing now, the next step. Not a description of the named step."
  },
  "step.check_resume_truth": {
   "uses": [
    "src/renderer/src/components/applications/application-view.tsx: return <p className=\"text-muted-foreground\">{t(`step.${step}`)}</p>;"
-  ]
+  ],
+  "note": "Status line shown after the step named in the key has finished: it says what Alex is doing now, the next step. Not a description of the named step."
  },
  "step.write_cover_letter": {
   "uses": [
    "src/renderer/src/components/applications/application-view.tsx: return <p className=\"text-muted-foreground\">{t(`step.${step}`)}</p>;"
-  ]
+  ],
+  "note": "Status line shown after the step named in the key has finished: it says what Alex is doing now, the next step. Not a description of the named step."
  },
  "step.check_letter_truth": {
   "uses": [
    "src/renderer/src/components/applications/application-view.tsx: return <p className=\"text-muted-foreground\">{t(`step.${step}`)}</p>;"
-  ]
+  ],
+  "note": "Status line shown after the step named in the key has finished: it says what Alex is doing now, the next step. Not a description of the named step."
  },
  "step.review_documents": {
   "uses": [
    "src/renderer/src/components/applications/application-view.tsx: return <p className=\"text-muted-foreground\">{t(`step.${step}`)}</p>;"
-  ]
+  ],
+  "note": "Status line shown after the step named in the key has finished: it says what Alex is doing now, the next step. Not a description of the named step."
  },
  "step.pick_letter_style": {
   "uses": [
    "src/renderer/src/components/applications/application-view.tsx: return <p className=\"text-muted-foreground\">{t(`step.${step}`)}</p>;"
-  ]
+  ],
+  "note": "Status line shown after the step named in the key has finished: it says what Alex is doing now, the next step. Not a description of the named step."
  },
  "step.suggest_letter_style": {
   "uses": [
    "src/renderer/src/components/applications/application-view.tsx: return <p className=\"text-muted-foreground\">{t(`step.${step}`)}</p>;"
-  ]
+  ],
+  "note": "Status line shown after the step named in the key has finished: it says what Alex is doing now, the next step. Not a description of the named step."
  },
  "step.choose_letter_style": {
   "uses": [
    "src/renderer/src/components/applications/application-view.tsx: return <p className=\"text-muted-foreground\">{t(`step.${step}`)}</p>;"
-  ]
+  ],
+  "note": "Status line shown after the step named in the key has finished: it says what Alex is doing now, the next step. Not a description of the named step."
  },
  "spent.none": {
   "uses": [
@@ -418,7 +431,8 @@
   "uses": [
    "src/renderer/src/components/applications/review.tsx: t(`review.problems.${kind}`, { text: isolate(text) });",
    "src/renderer/src/components/applications/review.tsx: <p className=\"font-semibold\">{t(`review.problems.${part}`)}</p>"
-  ]
+  ],
+  "note": "A problem Alex found in a written document: the greeting or text names a person (such as 'Dear Ms. Smith') that the job posting doesn't name. {text} is that person's name."
  },
  "review.problems.lead": {
   "uses": [

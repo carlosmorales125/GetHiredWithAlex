@@ -1,0 +1,20 @@
+{
+  "resume": "简历",
+  "coverLetter": "求职信",
+  "dates": "{start} – {end}",
+  "section": {
+    "summary": "个人简介",
+    "work": "工作经历",
+    "education": "教育背景",
+    "skills": "技能",
+    "projects": "项目",
+    "certifications": "执照和证书",
+    "awards": "奖项",
+    "languages": "语言",
+    "other": "其他"
+  },
+  "degree": "{degree}，{field}",
+  "titleAt": "{title}，{place}",
+  "skillGroup": "{name}：{skills}",
+  "languageLevel": "{language}：{level}"
+}

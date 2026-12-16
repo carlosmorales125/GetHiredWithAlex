@@ -1,0 +1,42 @@
+{
+  "title": "Alex einrichten",
+  "step": "Schritt {number} von {total}",
+  "back": "Zurück",
+  "continue": "Weiter",
+  "finish": "Fertig",
+  "skip": "Einrichtung überspringen",
+  "saveError": "Dieser Schritt konnte nicht gespeichert werden. Versuchen Sie es erneut.",
+  "welcome": {
+    "title": "Willkommen",
+    "lead": "Alex ist ein KI-Assistent, der Ihnen bei Bewerbungen hilft – ausgehend von den Lebensläufen, die Sie schon haben.",
+    "free": "Alex ist kostenlos und Open Source und hat keine eigenen Konten.",
+    "private": "Ihre Lebensläufe bleiben auf diesem Computer. Ihr Text wird nur an das KI-Modell gesendet, das Sie wählen, nachdem Alex die gefundenen Kontaktdaten entfernt hat.",
+    "truthful": "Alex vergleicht das Gelesene mit Ihrer eigenen Datei und zeigt Ihnen alles, was Sie prüfen sollten. Das letzte Wort haben Sie.",
+    "next": "Die Einrichtung hat ein paar kurze Schritte: eine KI wählen, Ihre Lebensläufe hinzufügen und, wenn Sie möchten, frühere Anschreiben. Sie können alles später in den Einstellungen ändern."
+  },
+  "ai": {
+    "title": "Ihre KI wählen",
+    "lead": "Alex braucht ein KI-Modell, um zu arbeiten. Wählen Sie OpenRouter, wenn Sie sofort loslegen möchten. Wählen Sie ein Modell auf Ihrem Computer, wenn nichts den Computer verlassen soll. Sie können beides nutzen."
+  },
+  "resumes": {
+    "title": "Ihre Lebensläufe hinzufügen",
+    "lead": "Fügen Sie einen oder mehrere hinzu. Alex liest jeden davon und macht daraus ein Formular, das Sie korrigieren können."
+  },
+  "letters": {
+    "title": "Frühere Anschreiben hinzufügen (optional)",
+    "lead": "Haben Sie schon einmal Anschreiben verfasst? Alex kann lernen, wie Sie schreiben, und Ihren Stil treffen. Sie können diesen Schritt überspringen und Anschreiben später in den Einstellungen hinzufügen."
+  },
+  "details": {
+    "title": "Ihre Angaben hinzufügen (optional)",
+    "lead": "Bewerbungen fragen immer wieder nach denselben Fakten. Alex bewahrt sie auf diesem Computer unter „Ihre Angaben“ auf und füllt sie für Sie aus. Das hat Alex in Ihrem Lebenslauf gefunden."
+  },
+  "ready": {
+    "title": "Alex ist bereit",
+    "titleMissing": "Fast bereit",
+    "model": "Sie haben ein KI-Modell eingerichtet.",
+    "noModel": "Sie haben noch kein KI-Modell. Sie können eines in den Einstellungen einrichten.",
+    "resumes": "{count, plural, one {Sie haben # Lebenslauf.} other {Sie haben # Lebensläufe.}}",
+    "noResume": "Sie haben noch keinen Lebenslauf. Sie können einen auf dem Bildschirm „Lebensläufe“ hinzufügen.",
+    "next": "Öffnen Sie als Nächstes Ihren Lebenslauf und prüfen Sie, ob alles darin stimmt."
+  }
+}

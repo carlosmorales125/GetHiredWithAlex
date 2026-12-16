@@ -1,0 +1,353 @@
+{
+  "prepare": "Dokumente erstellen",
+  "open": "Bewerbung öffnen",
+  "back": "Alle Jobs",
+  "gone": "Diese Bewerbung gibt es nicht mehr.",
+  "deletedResume": "Ein Lebenslauf, den Sie gelöscht haben",
+  "title": "Bewerbung für {job}",
+  "problem": {
+    "job_not_ready": "Alex hat diesen Job noch nicht fertig gelesen.",
+    "no_resume": "Fügen Sie zuerst einen Lebenslauf hinzu. Alex schreibt auf Basis eines Ihrer Lebensläufe."
+  },
+  "status": {
+    "title": "Fortschritt",
+    "waiting": "Wartet, bis Alex frei ist.",
+    "working": "Alex arbeitet daran.",
+    "question": "Alex braucht Sie.",
+    "stopped": "Alex hat aufgehört, bevor das fertig war.",
+    "not_a_match": "Sie haben entschieden, dass dieser Job nicht passt.",
+    "documents_ready": "Ihr Lebenslauf und Ihr Anschreiben sind fertig.",
+    "answered": "Ihre Antwort ist gespeichert. Alex macht weiter, sobald die App frei ist.",
+    "applying": "Alex bereitet die Bewerbung vor.",
+    "applying_yourself": "Bewerben Sie sich in Ihrem Browser und sagen Sie Alex dann Bescheid, wenn Sie die Bewerbung gesendet haben.",
+    "submitted": "Sie haben diese Bewerbung gesendet.",
+    "interviewing": "Sie sind im Bewerbungsgespräch für diesen Job.",
+    "offer": "Sie haben ein Angebot erhalten.",
+    "rejected": "Der Arbeitgeber hat abgesagt."
+  },
+  "step": {
+    "start": "Es geht los.",
+    "assess_fit": "Ihre Lebensläufe werden mit den Anforderungen des Jobs verglichen.",
+    "judge_fit": "Die Ergebnisse des Modells werden geprüft.",
+    "fit_check": "Ihr Lebenslauf wird an den Job angepasst.",
+    "select_resumes": "Ihr Lebenslauf wird an den Job angepasst.",
+    "tailor_resume": "Der Lebenslauf wird geprüft, dann wird das Anschreiben geschrieben.",
+    "check_resume_truth": "Der Lebenslauf wird geprüft, dann wird das Anschreiben geschrieben.",
+    "write_cover_letter": "Das Anschreiben wird geprüft.",
+    "check_letter_truth": "Das Anschreiben wird geprüft.",
+    "review_documents": "Es wird nach Ihrem Wunsch neu geschrieben.",
+    "pick_letter_style": "Das Anschreiben wird geschrieben.",
+    "suggest_letter_style": "Das Anschreiben wird geschrieben.",
+    "choose_letter_style": "Das Anschreiben wird geschrieben."
+  },
+  "spent": {
+    "none": "Noch keine KI-Anfragen.",
+    "free": "{count, plural, one {# KI-Anfrage, kostenlos.} other {# KI-Anfragen, kostenlos.}}",
+    "cost": "{count, plural, one {# KI-Anfrage, bisher {cost}.} other {# KI-Anfragen, bisher {cost}.}}",
+    "unknown": "{count, plural, one {# KI-Anfrage. Der Anbieter hat nicht angegeben, was sie gekostet hat.} other {# KI-Anfragen. Der Anbieter hat nicht angegeben, was sie gekostet haben.}}"
+  },
+  "stop": "Stoppen",
+  "continue": "Fortfahren",
+  "remove": {
+    "button": "Bewerbung löschen",
+    "title": "Diese Bewerbung löschen?",
+    "message": "Der Job bleibt in Ihrer Liste. Sie können erneut Dokumente dafür erstellen.",
+    "confirm": "Löschen",
+    "cancel": "Abbrechen"
+  },
+  "error": "Das hat nicht funktioniert. Versuchen Sie es erneut.",
+  "fit": {
+    "title": "Wie gut Ihre Lebensläufe passen",
+    "level": {
+      "strong": "Passt gut",
+      "partial": "Passt teilweise",
+      "weak": "Passt kaum",
+      "mismatch": "Es fehlt etwas, das der Job verlangt",
+      "unknown": "Die Anzeige nennt keine Anforderungen"
+    },
+    "score": "{score} von 100",
+    "met": "Was Ihr Lebenslauf zeigt",
+    "missing": "Was Ihr Lebenslauf nicht zeigt",
+    "hard": "{requirement} (erforderlich, kann nicht im Job erlernt werden)",
+    "partly": "{requirement} (teilweise)",
+    "nice": "{requirement} (wünschenswert)",
+    "evidence": "In Ihrem Lebenslauf steht: {evidence}",
+    "transferable": "Könnte helfen: {items}",
+    "chosen": "Alex schreibt auf Basis des Lebenslaufs {resume}.",
+    "about": "Alex vergleicht Ihre Lebensläufe nur mit dem, was die Anzeige verlangt, nie mit etwas, das Ihre Person betrifft."
+  },
+  "fitCheck": {
+    "title": "Keiner Ihrer Lebensläufe enthält alles, was dieser Job verlangt",
+    "lead": "Sie können einen Lebenslauf hinzufügen, der es zeigt, trotzdem weitermachen oder diesen Job lassen.",
+    "pick": "Lebenslauf, mit dem es weitergeht",
+    "continue": "Mit diesem Lebenslauf weitermachen",
+    "reassess": "Mit meinen Lebensläufen neu prüfen",
+    "reassessHint": "Einen Lebenslauf hinzugefügt oder geändert? Alex vergleicht alle erneut.",
+    "addResume": "Lebenslauf hinzufügen",
+    "decline": "Passt nicht",
+    "noResume": "Sie haben keinen Lebenslauf, den Alex verwenden kann. Fügen Sie einen hinzu und prüfen Sie dann erneut."
+  },
+  "news": {
+    "question": "Alex braucht Sie für {job}.",
+    "documents_ready": "Die Dokumente für {job} sind fertig.",
+    "failed": "Alex konnte {job} nicht abschließen."
+  },
+  "review": {
+    "title": "Ihre Dokumente prüfen",
+    "lead": "Alex hat diese auf Basis des Lebenslaufs {resume} geschrieben. Ändern Sie, was Sie möchten; Ihre Änderungen werden beim Tippen gespeichert. Es wird keine Datei erstellt, bevor Sie zustimmen.",
+    "problems": {
+      "title": "Eine Person, die die Anzeige nicht nennt: {text}",
+      "lead": "Ihr Lebenslauf zeigt das nicht. Korrigieren oder entfernen Sie alles, was nicht stimmt.",
+      "resume": "Im Lebenslauf",
+      "letter": "Im Anschreiben",
+      "number": "Die Zahl {text}",
+      "name": "{text}",
+      "skill": "Die Kenntnis {text}",
+      "placeholder": "{text}, das für nichts in Ihrem Lebenslauf steht",
+      "entry": "Ein Teil Ihres Lebenslaufs, den es nicht gibt ({text})",
+      "heading": "Alex konnte das nicht bestätigen",
+      "copied": "Worte aus einem Ihrer alten Anschreiben: „{text}“. Sagen Sie es mit neuen Worten.",
+      "language": "Nicht auf {text} geschrieben: Bearbeiten Sie es, oder lassen Sie es von Alex neu schreiben."
+    },
+    "changes": "Was Alex geändert hat",
+    "gaps": "Was der Job verlangt und Ihr Lebenslauf nicht zeigt",
+    "gapsHint": "Alex hat das nicht hinzugefügt. Wenn es auf Sie zutrifft, fügen Sie es selbst hinzu.",
+    "resume": "Ihr Lebenslauf für diesen Job",
+    "label": "Berufsbezeichnung",
+    "summary": "Profil",
+    "base": "Ihr Lebenslauf, wie er war",
+    "baseGone": "Den Lebenslauf, mit dem Alex begonnen hat, gibt es nicht mehr.",
+    "letter": "Anschreiben",
+    "greeting": "Anrede",
+    "paragraphs": "Absätze",
+    "paragraph": "Absatz {number}",
+    "addParagraph": "Absatz hinzufügen",
+    "closing": "Grußformel",
+    "rewrite": {
+      "resumeTitle": "Alex den Lebenslauf neu schreiben lassen",
+      "letterTitle": "Alex das Anschreiben neu schreiben lassen",
+      "wish": "Was soll Alex ändern? (optional)",
+      "part": "Welcher Teil",
+      "whole": "Der ganze Lebenslauf",
+      "summary": "Profil",
+      "work": "Berufserfahrung",
+      "projects": "Projekte",
+      "skills": "Kenntnisse",
+      "resume": "Lebenslauf neu schreiben",
+      "letter": "Anschreiben neu schreiben",
+      "keeps": "Ihre Änderungen am anderen Dokument bleiben erhalten."
+    },
+    "approve": "Dokumente freigeben",
+    "approved": "Freigegeben.",
+    "versions": {
+      "title": "Frühere Versionen",
+      "resume": "Lebenslauf",
+      "letter": "Anschreiben",
+      "alex": "{kind}, Version {number}, von Alex geschrieben, {time}",
+      "you": "{kind}, Version {number}, von Ihnen geändert, {time}",
+      "use": "Diese Version verwenden",
+      "used": "{kind}, Version {number}, ist wieder im Formular."
+    },
+    "switch": {
+      "title": "Mit einem anderen Lebenslauf oder in einer anderen Sprache neu beginnen",
+      "resume": "Lebenslauf als Grundlage",
+      "language": "Sprache der Dokumente",
+      "button": "Beides neu schreiben",
+      "lead": "Alex schreibt Lebenslauf und Anschreiben neu. Ihre bisherigen Versionen bleiben in der Liste oben."
+    },
+    "style": {
+      "used": "Das Anschreiben ist im Stil {style} geschrieben.",
+      "reason": "Alex hat {style} für diesen Job gewählt: {reason}",
+      "title": "Anschreiben in einem anderen Stil schreiben",
+      "lead": "Alex schreibt nur das Anschreiben neu. Ihr Lebenslauf bleibt, wie Sie ihn gelassen haben.",
+      "label": "Stil",
+      "button": "Anschreiben in diesem Stil schreiben"
+    }
+  },
+  "files": {
+    "title": "Ihre Dokumente",
+    "lead": "Alex hat sie auf diesem Computer als PDF- und Word-Dateien gespeichert. Sie können sie selbst senden oder öffnen, um sie noch einmal zu lesen.",
+    "writing": "Ihre Dokumente werden gespeichert …",
+    "failed": "Alex konnte die Dateien nicht speichern. Prüfen Sie, ob noch genug Speicherplatz frei ist, und versuchen Sie es dann erneut.",
+    "retry": "Erneut versuchen",
+    "resume": "Lebenslauf",
+    "letter": "Anschreiben",
+    "pdf": "PDF",
+    "docx": "Word",
+    "item": "{document}, {format}",
+    "open": "Öffnen",
+    "saveCopy": "Kopie speichern",
+    "show": "Im Ordner zeigen",
+    "saved": "Die Kopie ist gespeichert.",
+    "openFailed": "Diese Datei konnte nicht geöffnet werden. Vielleicht wurde sie verschoben oder gelöscht.",
+    "saveFailed": "Die Kopie konnte nicht gespeichert werden. Versuchen Sie einen anderen Ordner.",
+    "edit": "Dokumente ändern",
+    "editHint": "Alex öffnet sie erneut zur Prüfung. Die Dateien werden ersetzt, wenn Sie zustimmen."
+  },
+  "chooseStyle": {
+    "title": "Welcher Stil für dieses Anschreiben?",
+    "lead": "Sie wollten für jedes Anschreiben einen Stil wählen. Alex schreibt das Anschreiben, sobald Sie einen gewählt haben.",
+    "legend": "Stil",
+    "default": "{name} (standardmäßig verwendet)",
+    "button": "Anschreiben schreiben"
+  },
+  "apply": {
+    "title": "Bewerben",
+    "never": "Alex sendet nie eine Bewerbung ab. Sie prüfen sie und klicken selbst auf „Absenden“.",
+    "start": "Auf diesen Job bewerben",
+    "busy": "Alex ist mit etwas anderem beschäftigt. Versuchen Sie es erneut, wenn das erledigt ist.",
+    "choose": "Wie möchten Sie sich bewerben?",
+    "agent": "Für mich ausfüllen",
+    "myself": "Ich bewerbe mich selbst",
+    "cancel": "Abbrechen",
+    "opened": "Der Job ist in Ihrem Browser geöffnet. Bewerben Sie sich dort mit den Dateien oben, kommen Sie dann zurück und sagen Sie Alex Bescheid.",
+    "noLink": "Bewerben Sie sich auf der Website des Jobs mit den Dateien oben, kommen Sie dann zurück und sagen Sie Alex Bescheid.",
+    "openAgain": "Job erneut öffnen",
+    "sent": "Ich habe sie gesendet",
+    "notNow": "Nicht jetzt",
+    "submitted": "Sie haben diese Bewerbung am {date} gesendet.",
+    "news": {
+      "sent": "Als gesendet markiert.",
+      "notNow": "Sie können sich später bewerben."
+    },
+    "cheaper": {
+      "title": "Mit einem anderen Modell günstiger ausfüllen",
+      "lead": "Diese OpenRouter-Modelle können ebenfalls Formulare ausfüllen, günstiger als das von Ihnen gewählte. Die Preise sind die aktuellen von OpenRouter; ein günstigeres Modell macht vielleicht mehr Fehler, und Sie prüfen in jedem Fall jedes Formular.",
+      "cost": "etwa {cost} pro Bewerbung",
+      "use": "Zum Ausfüllen von Formularen verwenden",
+      "used": "Alex füllt Formulare jetzt mit {model} aus."
+    }
+  },
+  "agent": {
+    "step": {
+      "working": "Alex arbeitet am Formular.",
+      "download_browser": "Der Browser wird heruntergeladen. Das kann ein paar Minuten dauern.",
+      "open_page": "Die Bewerbungsseite wird geöffnet.",
+      "snapshot_page": "Die Seite wird gelesen.",
+      "plan_step": "Es wird ermittelt, was in jedes Feld gehört.",
+      "execute_action": "Das Formular wird ausgefüllt.",
+      "draft_answer": "Eine Antwort wird entworfen.",
+      "choose_next": "Es wird ermittelt, wie es weitergeht."
+    },
+    "dontType": "Alex arbeitet in einem eigenen Browserfenster. Lassen Sie es in Ruhe, bis Alex Sie braucht.",
+    "spent": "Bisher ausgegeben: {spent} von {limit} Limit",
+    "spentNoLimit": "Bisher ausgegeben: {spent}",
+    "meter": "Bisherige Kosten im Verhältnis zum Limit",
+    "stop": "Ausfüllen stoppen",
+    "continue": "Fortfahren",
+    "download": {
+      "title": "Alex braucht einen Browser",
+      "text": "Chrome und Edge sind auf diesem Computer nicht installiert. Alex kann Chromium herunterladen, einen kostenlosen Browser mit etwa 150 MB, der nur zum Ausfüllen von Bewerbungen dient. Er wird einmalig von den Servern von Playwright heruntergeladen.",
+      "yes": "Chromium herunterladen"
+    },
+    "ask": {
+      "missing": "Alex hat keine Antwort für dieses Pflichtfeld.",
+      "unknown": "Alex weiß nicht, wonach dieses Pflichtfeld fragt.",
+      "no_option": "Keine der Auswahlmöglichkeiten passt zu „Ihre Angaben“.",
+      "blocked": "Alex kann dieses Feld nicht aus „Ihre Angaben“ ausfüllen.",
+      "did_not_stick": "Die Seite hat nicht übernommen, was Alex eingegeben hat.",
+      "pick": "Antwort wählen",
+      "useAndSave": "Verwenden und für das nächste Mal speichern",
+      "useOnce": "Nur für diese Bewerbung verwenden",
+      "skip": "Dieses Feld überspringen",
+      "saveInDetails": "Um diese Antwort beim nächsten Mal zu verwenden, fügen Sie sie auf dem Bildschirm „Ihre Angaben“ hinzu."
+    },
+    "drafts": {
+      "title": "Antwortentwürfe von Alex prüfen",
+      "hint": "Alex hat diese auf Basis Ihrer Angaben geschrieben. Ändern Sie, was Sie möchten. Notizen in Klammern sind für Ihr eigenes Beispiel gedacht. Nichts wird eingegeben, bevor Sie sie verwenden.",
+      "unchecked": "Alex konnte diese nicht mit Ihren Angaben abgleichen. Lesen Sie sie genau:",
+      "leaveOut": "Dieses Feld leer lassen",
+      "use": "Diese Antworten verwenden"
+    },
+    "takeover": {
+      "title": "Alex braucht Sie im Browserfenster",
+      "sign_in": "Diese Seite verlangt, dass Sie sich anmelden oder ein Konto erstellen. Tun Sie das selbst im Browserfenster und fahren Sie dann fort.",
+      "captcha": "Diese Seite möchte prüfen, ob Sie ein Mensch sind. Erledigen Sie das im Browserfenster und fahren Sie dann fort.",
+      "unknown_button": "Alex ist nicht sicher, was die nächste Schaltfläche bewirkt. Wenn sie richtig ist, klicken Sie selbst darauf und fahren Sie dann fort.",
+      "domain": "Die Bewerbung ist auf eine andere Website gewechselt. Prüfen Sie, ob das stimmt, und fahren Sie dann fort.",
+      "stuck": "Alex weiß nicht, wie es weitergeht. Gehen Sie im Browserfenster selbst zum nächsten Schritt und fahren Sie dann fort.",
+      "browser_failed": "Der Browser wurde beendet. Fahren Sie fort, um ihn erneut zu öffnen."
+    },
+    "budget": {
+      "text": "Alex hat für diese Bewerbung {spent} von {limit} Limit ausgegeben.",
+      "goOn": "Weitermachen",
+      "stop": "Hier aufhören"
+    },
+    "review": {
+      "final": "Alex hat vor dem Absenden angehalten.",
+      "finished": "Alex hat ausgefüllt, was möglich war.",
+      "budget": "Alex hat das Kostenlimit erreicht und angehalten.",
+      "stopped": "Alex hat das Ausfüllen gestoppt.",
+      "check": "Prüfen Sie jede Antwort im Browserfenster, korrigieren Sie alles, was falsch ist, und klicken Sie dann dort selbst auf „Absenden“.",
+      "caption": "Was Alex ausgefüllt hat und woher jede Antwort stammt",
+      "field": "Feld",
+      "value": "Antwort",
+      "from": "Quelle"
+    },
+    "source": {
+      "personal": "Ihre Angaben",
+      "answer_bank": "Gespeicherte Antworten",
+      "calculation": "Aus „Ihre Angaben“ berechnet",
+      "user": "Sie",
+      "draft": "Von Ihnen geprüfter Entwurf",
+      "file": "Ihre Dokumente",
+      "none": "Nicht ausgefüllt"
+    },
+    "status": {
+      "skipped": "Leer gelassen",
+      "blocked": "Nicht ausgefüllt: Alex gibt das nie ein",
+      "failed": "Nicht ausfüllbar"
+    },
+    "news": {
+      "saved": "Für das nächste Mal gespeichert."
+    },
+    "failed": "Alex konnte das Formular nicht fertig ausfüllen.",
+    "tryAgain": "Erneut versuchen"
+  },
+  "track": {
+    "title": "Wie es gelaufen ist",
+    "statusLabel": "Status",
+    "status": {
+      "none": "Noch nicht gesendet",
+      "submitted": "Gesendet",
+      "interviewing": "Im Gespräch",
+      "offer": "Angebot",
+      "rejected": "Abgelehnt",
+      "not_a_match": "Passt nicht"
+    },
+    "statusBusy": "Sie können das ändern, wenn Alex mit der Arbeit daran fertig ist.",
+    "statusSaved": "Status geändert in {status}.",
+    "statusError": "Alex konnte den Status nicht ändern. Versuchen Sie es erneut, wenn Alex mit der Arbeit daran fertig ist.",
+    "notes": "Notizen",
+    "notesHint": "Nur für Sie, etwa mit wem Sie wann gesprochen haben. Wird beim Tippen gespeichert und nie an ein KI-Modell gesendet.",
+    "notesError": "Ihre Notizen konnten nicht gespeichert werden. Sie bleiben hier; versuchen Sie es erneut mit der Eingabe.",
+    "cost": "Was es gekostet hat",
+    "costNone": "Nichts, soweit Alex bekannt. Modelle auf Ihrem Computer kosten nichts.",
+    "costReading": "Anzeige lesen",
+    "costDocuments": "Lebenslauf und Anschreiben",
+    "costAgent": "Formular ausfüllen",
+    "costTotal": "Gesamt",
+    "fillLog": "{count, plural, one {Was Alex zuletzt ausgefüllt hat (# Feld)} other {Was Alex zuletzt ausgefüllt hat (# Felder)}}",
+    "fillLogCaption": "Die Felder des Formulars, woher jede Antwort stammt und was passiert ist. Die Antworten selbst werden hier nicht gespeichert.",
+    "field": "Feld",
+    "source": "Antwort aus",
+    "result": "Was passiert ist",
+    "sources": {
+      "personal": "Ihre Angaben",
+      "answer_bank": "Gespeicherte Antworten",
+      "calculation": "Von Alex berechnet",
+      "user": "Ihre Antwort",
+      "draft": "Ein Entwurf, den Sie geprüft haben",
+      "file": "Ihre Dokumente",
+      "none": "Nichts"
+    },
+    "results": {
+      "filled": "Ausgefüllt",
+      "skipped": "Für Sie gelassen",
+      "blocked": "Von Alex verweigert",
+      "failed": "Die Seite hat es nicht übernommen"
+    },
+    "job": "Über den Job",
+    "requirements": "Was der Job verlangt"
+  }
+}

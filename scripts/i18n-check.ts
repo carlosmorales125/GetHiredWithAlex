@@ -1,12 +1,12 @@
 // Checks the app's translation files: keys, ICU messages, kept names, glossary terms, the two
 // Portuguese and the two Arabic varieties, long texts and out-of-date translations. Missing
-// translations are warnings unless --strict.
+// translations, and languages without files, are errors: every language ships complete.
 import { checkLocales, type Glossary, type Sources } from './lib/check-locales';
 import { readI18n, readLocales } from './lib/locale-files';
 
 const locales = readLocales();
 const { errors, warnings } = checkLocales(locales, {
-  strict: process.argv.includes('--strict'),
+  strict: true,
   glossary: readI18n<Glossary>('glossary.json'),
   sources: readI18n<Sources>('sources.json'),
 });

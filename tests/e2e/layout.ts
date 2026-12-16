@@ -15,6 +15,12 @@ export const layoutProblems = (page: Page) =>
       const element = walker.currentNode.parentElement!;
       const text = walker.currentNode.textContent!.trim();
       if (!text || element.closest('.sr-only') || !element.checkVisibility()) continue;
+      // A wide table scrolls inside its own area, which the keyboard can reach and scroll.
+      const scroller = element.closest<HTMLElement>('[data-scroll-x]');
+      if (scroller) {
+        if (scroller.tabIndex < 0) problems.push(`a scroll area the keyboard can't reach: ${text}`);
+        continue;
+      }
       const range = document.createRange();
       range.selectNodeContents(walker.currentNode);
       const rect = range.getBoundingClientRect();
@@ -49,11 +55,22 @@ export async function showTheme(page: Page, theme: 'light' | 'dark') {
     .toBe(theme === 'dark');
 }
 
-/** Waits for colors that are still changing, which would count as bad contrast. */
-export async function violationsOn(page: Page) {
-  await page.evaluate(() =>
-    Promise.allSettled(document.getAnimations().map((animation) => animation.finished)),
+/**
+ * Colors still changing would count as bad contrast. A change of theme starts its transitions
+ * on the next frames, so those come first; then each one jumps to its end, since waiting for
+ * them can hang when a transition never gets its next frame.
+ */
+export async function settle(page: Page) {
+  await page.evaluate(
+    () => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))),
   );
+  await page.evaluate(() => {
+    for (const animation of document.getAnimations()) animation.finish();
+  });
+}
+
+export async function violationsOn(page: Page) {
+  await settle(page);
   // Electron can't open the blank page axe uses by default.
   return (await new AxeBuilder({ page }).setLegacyMode().analyze()).violations;
 }

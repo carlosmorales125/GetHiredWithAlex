@@ -5,6 +5,7 @@ import {
   directionOf,
   fallbackChain,
   intlLocale,
+  languageForModel,
   matchLanguage,
   resolveUiLanguage,
   type LanguageCode,
@@ -78,5 +79,17 @@ describe('resolveUiLanguage', () => {
 
   it('tries the next system language when the first has no translations', () => {
     expect(resolve(null, ['de-DE', 'es-ES'])).toBe('es');
+  });
+});
+
+describe('languageForModel', () => {
+  it.each([
+    ['ja', 'Japanese (ja)'],
+    ['arz', 'Arabic (Egypt) (arz)'],
+    ['pt-BR', 'Brazilian Portuguese (pt-BR)'],
+    ['zh-Hans', 'Simplified Chinese (zh-Hans)'],
+    ['xx', 'xx'],
+  ])('names %s', (code, named) => {
+    expect(languageForModel(code)).toBe(named);
   });
 });

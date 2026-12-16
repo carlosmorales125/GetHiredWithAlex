@@ -1,0 +1,42 @@
+{
+  "title": "Configurar o Alex",
+  "step": "Etapa {number} de {total}",
+  "back": "Voltar",
+  "continue": "Continuar",
+  "finish": "Concluir",
+  "skip": "Pular configuração",
+  "saveError": "Não foi possível salvar esta etapa. Tente de novo.",
+  "welcome": {
+    "title": "Boas-vindas",
+    "lead": "Alex é um assistente de IA que ajuda você a se candidatar a vagas, começando pelos currículos que você já tem.",
+    "free": "Alex é gratuito e de código aberto, e não tem contas próprias.",
+    "private": "Seus currículos ficam guardados neste computador. O texto deles só é enviado ao modelo de IA que você escolher, depois que o Alex remove os dados de contato que encontra.",
+    "truthful": "O Alex compara o que lê com o seu próprio arquivo e mostra tudo o que você deve conferir. A palavra final é sua.",
+    "next": "A configuração tem algumas etapas curtas: escolher uma IA, adicionar seus currículos e, se quiser, cartas de apresentação antigas. Você pode mudar tudo depois em Configurações."
+  },
+  "ai": {
+    "title": "Escolha sua IA",
+    "lead": "O Alex precisa de um modelo de IA para funcionar. Escolha o OpenRouter se quiser começar agora mesmo. Escolha um modelo no seu computador se quiser que nada saia dele. Você pode usar os dois."
+  },
+  "resumes": {
+    "title": "Adicione seus currículos",
+    "lead": "Adicione um ou mais. O Alex lê cada um e o transforma em um formulário que você pode corrigir."
+  },
+  "letters": {
+    "title": "Adicione cartas de apresentação antigas (opcional)",
+    "lead": "Você tem cartas de apresentação que já escreveu antes? O Alex pode aprender como você escreve e seguir o seu estilo. Você pode pular esta etapa e adicionar cartas depois em Configurações."
+  },
+  "details": {
+    "title": "Adicione seus dados (opcional)",
+    "lead": "Candidaturas pedem os mesmos dados várias vezes. O Alex guarda esses dados neste computador, em Seus dados, e preenche tudo para você. Veja o que o Alex encontrou no seu currículo."
+  },
+  "ready": {
+    "title": "O Alex está pronto",
+    "titleMissing": "Quase pronto",
+    "model": "Você tem um modelo de IA configurado.",
+    "noModel": "Você ainda não tem um modelo de IA. Você pode configurar um em Configurações.",
+    "resumes": "{count, plural, one {Você tem # currículo.} other {Você tem # currículos.}}",
+    "noResume": "Você ainda não tem um currículo. Você pode adicionar um na tela Currículos.",
+    "next": "Em seguida, abra seu currículo e confira se está tudo certo."
+  }
+}

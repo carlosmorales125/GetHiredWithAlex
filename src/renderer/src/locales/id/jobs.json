@@ -1,0 +1,178 @@
+{
+  "title": "Pekerjaan",
+  "lead": "Tambahkan pekerjaan yang ingin Anda lamar. Alex membaca setiap lowongan dan mencantumkan apa saja yang diminta.",
+  "tabs": {
+    "label": "Cara menambahkan pekerjaan",
+    "links": "Tautan",
+    "text": "Tempel lowongan"
+  },
+  "add": {
+    "links": "Tautan ke lowongan kerja, satu per baris",
+    "linksHint": "Alex membuka setiap halaman di komputer Anda, tanpa info masuk atau cookie Anda, lalu membacanya.",
+    "linksButton": "Tambahkan pekerjaan",
+    "tooMany": "Itu {count} tautan. Tambahkan paling banyak {max} sekaligus.",
+    "text": "Teks lowongan kerja",
+    "textHint": "Salin semuanya dari judul pekerjaan sampai akhir. Tambahkan satu lowongan setiap kali.",
+    "textButton": "Tambahkan pekerjaan ini",
+    "added": "{count, plural, other {# pekerjaan telah ditambahkan.}}",
+    "invalid": "{count, plural, other {Ini bukan alamat web. Perbaiki lalu tambahkan lagi.}}",
+    "known": "{count, plural, other {Pekerjaan ini sudah ada di daftar Anda:}}",
+    "knownText": "Lowongan ini sudah ada di daftar Anda.",
+    "again": "Tetap tambahkan",
+    "blankLinks": "Ketik atau tempel setidaknya satu tautan.",
+    "blankText": "Tempel teks lowongan.",
+    "error": "Itu tidak dapat disimpan. Pastikan disk Anda tidak penuh lalu coba lagi.",
+    "local": "Alex memilah lowongan dengan {model}, di komputer Anda.",
+    "remote": "Alex memilah lowongan dengan {model}, yang tidak berada di komputer Anda. Hanya lowongan yang dikirim, tidak ada apa pun tentang Anda.",
+    "noModel": "Belum ada model AI yang disiapkan. Anda dapat menambahkan pekerjaan sekarang dan mengisi detailnya sendiri, atau menyiapkan model terlebih dahulu.",
+    "setUp": "Siapkan model",
+    "full": "{count, plural, other {# tautan tidak ditambahkan, karena antrean penuh.}} Antrean menampung {max, plural, other {# pekerjaan}}; tambahkan lagi setelah Alex menyelesaikan beberapa.",
+    "fullText": "Lowongan ini tidak ditambahkan, karena antrean penuh. Antrean menampung {max, plural, other {# pekerjaan}}; tambahkan setelah Alex menyelesaikan beberapa."
+  },
+  "problem": {
+    "unreachable": "Alex tidak dapat membuka halaman ini. Periksa tautan dan koneksi internet Anda, atau tempel teks lowongan.",
+    "not_found": "Halaman ini sudah tidak ada, jadi lowongan ini mungkin sudah terisi. Jika Anda punya teks lowongannya, tempel di sini.",
+    "blocked": "Situs ini tidak mengizinkan Alex membaca halamannya. Buka di browser Anda, salin lowongannya, lalu tempel di sini.",
+    "empty": "Alex tidak menemukan lowongan kerja di halaman ini. Buka di browser Anda, salin lowongannya, lalu tempel di sini."
+  },
+  "list": {
+    "title": "Pekerjaan Anda",
+    "empty": "Belum ada pekerjaan.",
+    "untitled": "Lowongan yang ditempel",
+    "at": "{company}, {location}",
+    "ready": "Siap",
+    "waiting": "Menunggu giliran",
+    "reading": "Alex sedang membaca lowongan ini",
+    "stopped": "Alex berhenti sebelum pekerjaan ini selesai.",
+    "same": "Ini tampak sama dengan pekerjaan lain di daftar Anda.",
+    "view": "Lihat dan edit",
+    "open": "Buka halaman",
+    "paste": "Tempel teksnya",
+    "stop": "Hentikan",
+    "again": "Coba lagi",
+    "byHand": "Isi sendiri",
+    "delete": "Hapus",
+    "error": "Itu tidak berhasil. Coba lagi."
+  },
+  "paste": {
+    "title": "Tempel teks lowongan ini",
+    "message": "Salin semuanya dari judul pekerjaan sampai akhir.",
+    "label": "Teks lowongan kerja",
+    "save": "Gunakan teks ini",
+    "cancel": "Batal"
+  },
+  "delete": {
+    "title": "Hapus “{name}”?",
+    "message": "Ini menghapus pekerjaan tersebut dan semua yang dicatat Alex tentangnya.",
+    "confirm": "Hapus",
+    "cancel": "Jangan hapus"
+  },
+  "news": {
+    "ready": "{name} sudah siap.",
+    "failed": "Alex tidak dapat membaca {name}.",
+    "deleted": "{name} telah dihapus."
+  },
+  "editor": {
+    "back": "Semua pekerjaan",
+    "gone": "Pekerjaan ini sudah tidak ada.",
+    "original": "Teks lowongan",
+    "language": "Lowongan ini dalam {language}.",
+    "about": "Tentang pekerjaan",
+    "asks": "Yang diminta"
+  },
+  "field": {
+    "title": "Judul pekerjaan",
+    "company": "Perusahaan",
+    "location": "Lokasi",
+    "employmentType": "Jenis pekerjaan",
+    "keywords": "Kata penting (satu per baris)"
+  },
+  "points": {
+    "requirementsMust": {
+      "label": "Yang Anda butuhkan",
+      "item": "Persyaratan {number}",
+      "add": "Tambahkan persyaratan"
+    },
+    "requirementsNice": {
+      "label": "Nilai tambah",
+      "item": "Nilai tambah {number}",
+      "add": "Tambahkan nilai tambah"
+    },
+    "responsibilities": {
+      "label": "Yang akan Anda kerjakan",
+      "item": "Tugas {number}",
+      "add": "Tambahkan tugas"
+    },
+    "questions": {
+      "label": "Pertanyaan di lowongan",
+      "item": "Pertanyaan {number}",
+      "add": "Tambahkan pertanyaan"
+    }
+  },
+  "batch": {
+    "legend": "Setelah Alex membaca lowongan",
+    "read": "Berhenti di situ",
+    "documents": "Siapkan CV dan surat lamaran",
+    "fill": "Siapkan keduanya, lalu isi formulir lamaran"
+  },
+  "queue": {
+    "title": "Antrean",
+    "working": "Alex sedang mengerjakan {name}.",
+    "starting": "Alex akan segera memulai pekerjaan berikutnya.",
+    "idle": "Alex tidak punya tugas sampai Anda menambahkan pekerjaan atau menjawab pertanyaan.",
+    "paused": "Antrean dijeda. Alex tidak memulai hal baru sampai Anda melanjutkannya.",
+    "waitUntil": "Alex menunggu sampai {until, time, short}, karena {reason}. Setelah itu Alex melanjutkan dengan sendirinya.",
+    "waitForYou": "Alex menunggu, karena {reason}. Perbaiki ini di Pengaturan, atau lanjutkan untuk mencoba lagi.",
+    "reason": {
+      "rate_limited": "layanan AI meminta Alex untuk memperlambat",
+      "service": "layanan AI sedang bermasalah",
+      "daily_limit": "permintaan gratis hari ini untuk model ini sudah habis",
+      "no_model": "belum ada model AI yang disiapkan",
+      "bad_key": "kunci OpenRouter tidak berfungsi",
+      "no_credits": "kredit OpenRouter Anda sudah habis",
+      "data_policy": "pengaturan privasi OpenRouter Anda tidak mengizinkan model ini",
+      "model_missing": "model yang dipilih sudah tidak tersedia",
+      "offline": "komputer ini tidak tersambung ke internet",
+      "local_offline": "server AI di komputer ini tidak menjawab"
+    },
+    "pause": "Jeda",
+    "resume": "Lanjutkan",
+    "needsYou": "Menunggu Anda ({count, number})",
+    "needsYouNews": "{count, plural, other {# pekerjaan membutuhkan Anda.}}",
+    "waiting": {
+      "fit_check": "Periksa apakah pekerjaan ini cocok.",
+      "choose_letter_style": "Pilih gaya untuk surat lamaran.",
+      "review_documents": "Tinjau CV dan surat lamaran.",
+      "choose_apply_mode": "Pilih cara melamar.",
+      "download_browser": "Izinkan unduhan browser untuk mengisi formulir.",
+      "ask_person": "Jawab pertanyaan di formulir.",
+      "review_drafts": "Tinjau jawaban yang disusun Alex.",
+      "takeover": "Ambil alih di browser: masuk atau buktikan bahwa Anda manusia.",
+      "budget": "Putuskan apakah Alex melanjutkan: sebagian besar batas biaya sudah terpakai.",
+      "review_before_submit": "Periksa formulir yang sudah diisi, lalu kirim sendiri.",
+      "await_manual_outcome": "Beri tahu apakah Anda sudah mengirim lamaran.",
+      "read_problem": "Alex tidak dapat membaca lowongan.",
+      "duplicate": "Ini tampak sama dengan pekerjaan lain di daftar Anda.",
+      "notice": "Baca ke mana CV Anda dikirim sebelum Alex menyiapkan dokumen.",
+      "no_resume": "Tambahkan CV terlebih dahulu: Alex menyiapkan dokumen dari salah satu CV Anda.",
+      "problem": "Alex mengalami masalah."
+    },
+    "open": "Buka",
+    "allow": "Tetap siapkan",
+    "readNotice": "Baca dan lanjutkan",
+    "takeOut": "Keluarkan dari antrean",
+    "takenOut": "{name} dikeluarkan dari antrean.",
+    "upNext": "Berikutnya",
+    "up": "Naikkan",
+    "down": "Turunkan",
+    "movedUp": "{name} dinaikkan.",
+    "movedDown": "{name} diturunkan.",
+    "state": {
+      "queued": "Menunggu giliran.",
+      "stopped": "Dihentikan. Akan dilanjutkan dari titik terakhir saat tiba gilirannya.",
+      "answered": "Anda sudah menjawab. Ini dilanjutkan berikutnya."
+    },
+    "finished": "Lamaran yang sudah diselesaikan Alex, beserta hasilnya, ada di Riwayat.",
+    "openHistory": "Buka Riwayat"
+  }
+}

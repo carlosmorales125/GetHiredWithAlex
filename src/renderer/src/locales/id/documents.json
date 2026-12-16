@@ -1,0 +1,20 @@
+{
+  "resume": "CV",
+  "coverLetter": "Surat lamaran",
+  "dates": "{start} – {end}",
+  "section": {
+    "summary": "Ringkasan",
+    "work": "Pengalaman",
+    "education": "Pendidikan",
+    "skills": "Keahlian",
+    "projects": "Proyek",
+    "certifications": "Lisensi dan sertifikasi",
+    "awards": "Penghargaan",
+    "languages": "Bahasa",
+    "other": "Lainnya"
+  },
+  "degree": "{degree}, {field}",
+  "titleAt": "{title}, {place}",
+  "skillGroup": "{name}: {skills}",
+  "languageLevel": "{language}: {level}"
+}

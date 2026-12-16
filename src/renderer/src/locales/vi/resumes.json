@@ -1,0 +1,161 @@
+{
+  "title": "CV",
+  "lead": "Alex bắt đầu mọi hồ sơ ứng tuyển từ những CV này. Hãy thêm các CV bạn có, ví dụ mỗi CV cho một loại việc bạn đang tìm.",
+  "add": {
+    "title": "Thêm CV",
+    "formats": "PDF, Word (DOCX), TXT hoặc Markdown, mỗi tệp tối đa 20 MB.",
+    "choose": "Chọn tệp",
+    "drop": "Bạn cũng có thể thả tệp vào đây.",
+    "reading": "Đang mở {file}…",
+    "added": "Đã thêm {file}.",
+    "local": "Alex đọc các CV bằng {model}, trên máy tính của bạn.",
+    "remote": "Alex đọc các CV bằng {model}, mô hình không nằm trên máy tính của bạn. Trước tiên, Alex bỏ đi tên, địa chỉ email, số điện thoại và địa chỉ nhà tìm thấy. Phần còn lại của văn bản được gửi đi, bao gồm nhà tuyển dụng, trường học và ngày tháng.",
+    "noModel": "Chưa thiết lập mô hình AI nào. Bạn có thể thêm tệp ngay bây giờ và tự điền thông tin, hoặc thiết lập mô hình trước.",
+    "setUp": "Thiết lập mô hình"
+  },
+  "problem": {
+    "unsupported": "{file}: Alex không mở được loại tệp này. Hãy lưu thành PDF, DOCX hoặc TXT rồi thêm lại.",
+    "too_big": "{file}: Tệp này lớn hơn 20 MB. Hãy lưu một bản nhỏ hơn rồi thêm bản đó.",
+    "locked": "{file}: Tệp này có mật khẩu. Hãy lưu một bản không có mật khẩu rồi thêm bản đó.",
+    "damaged": "{file}: Tệp này bị hỏng và không mở được. Hãy lưu lại từ chương trình bạn đã dùng để tạo tệp.",
+    "no_text": "{file}: Tệp này không có văn bản, có thể là bản quét hoặc ảnh chụp. Hãy thêm tài liệu gốc.",
+    "too_long": "{file}: Văn bản này quá dài so với một CV. Hãy thêm tệp chỉ chứa CV của bạn.",
+    "failed": "{file}: Alex không lưu được tệp này. Hãy kiểm tra ổ đĩa chưa đầy rồi thêm lại.",
+    "too_many": "{file}: Alex giữ tối đa 30 thư xin việc trước đây. Hãy xóa một thư để thêm thư khác."
+  },
+  "list": {
+    "title": "CV của bạn",
+    "empty": "Chưa có CV nào.",
+    "default": "Mặc định",
+    "from": "Từ {file}",
+    "ready": "Sẵn sàng",
+    "checks": "{count, plural, other {Sẵn sàng, có # điểm cần kiểm tra}}",
+    "waiting": "Đang chờ đến lượt",
+    "reading": "Alex đang đọc CV này",
+    "stopped": "Alex đã dừng trước khi xong CV này.",
+    "edit": "Sửa",
+    "rename": "Đổi tên",
+    "makeDefault": "Đặt làm mặc định",
+    "duplicate": "Nhân bản",
+    "delete": "Xóa",
+    "stop": "Dừng",
+    "again": "Thử lại",
+    "byHand": "Tự điền",
+    "error": "Không thực hiện được. Hãy thử lại."
+  },
+  "news": {
+    "ready": "{name} đã sẵn sàng.",
+    "failed": "Alex không đọc được {name}.",
+    "default": "{name} giờ là mặc định.",
+    "duplicated": "Đã nhân bản {name}.",
+    "deleted": "Đã xóa {name}.",
+    "renamed": "Đã đổi tên thành {name}."
+  },
+  "rename": {
+    "title": "Đổi tên CV này",
+    "message": "Chỉ bạn thấy tên này.",
+    "label": "Tên",
+    "save": "Đổi tên",
+    "cancel": "Hủy"
+  },
+  "delete": {
+    "title": "Xóa “{name}”?",
+    "message": "Thao tác này sẽ xóa CV và bản sao tệp gốc mà Alex lưu. Tệp của chính bạn vẫn nằm nguyên chỗ cũ.",
+    "newDefault": "CV dùng làm mặc định thay thế",
+    "confirm": "Xóa",
+    "cancel": "Giữ lại"
+  },
+  "editor": {
+    "back": "Tất cả CV",
+    "saving": "Thay đổi được lưu ngay khi bạn gõ.",
+    "saveError": "Không lưu được thay đổi gần nhất của bạn. Hãy kiểm tra ổ đĩa chưa đầy, rồi thay đổi một điều gì đó để thử lại.",
+    "gone": "CV này không còn tồn tại.",
+    "original": "Nội dung tệp gốc",
+    "add": "Thêm",
+    "up": "Lên trên",
+    "down": "Xuống dưới",
+    "remove": "Bỏ",
+    "undo": "Hoàn tác",
+    "removed": "Đã bỏ."
+  },
+  "checks": {
+    "title": "Vui lòng kiểm tra",
+    "unsupported": "Alex đã viết những nội dung này, nhưng chúng không có trong tệp của bạn. Hãy sửa hoặc bỏ nếu chúng sai:",
+    "missing": "Những dòng này trong tệp của bạn có thể bị thiếu ở dưới:",
+    "done": "Tôi đã kiểm tra"
+  },
+  "section": {
+    "basics": "Về bạn",
+    "work": "Kinh nghiệm làm việc",
+    "education": "Học vấn",
+    "skills": "Kỹ năng",
+    "projects": "Dự án",
+    "certifications": "Giấy phép và chứng chỉ",
+    "awards": "Giải thưởng",
+    "languages": "Ngôn ngữ",
+    "other": "Mục khác"
+  },
+  "entry": {
+    "work": "Công việc {number}",
+    "education": "Trường {number}",
+    "skills": "Nhóm kỹ năng {number}",
+    "projects": "Dự án {number}",
+    "certifications": "Giấy phép hoặc chứng chỉ {number}",
+    "awards": "Giải thưởng {number}",
+    "languages": "Ngôn ngữ {number}",
+    "other": "Mục {number}"
+  },
+  "addEntry": {
+    "work": "Thêm công việc",
+    "education": "Thêm trường",
+    "skills": "Thêm nhóm kỹ năng",
+    "projects": "Thêm dự án",
+    "certifications": "Thêm giấy phép hoặc chứng chỉ",
+    "awards": "Thêm giải thưởng",
+    "languages": "Thêm ngôn ngữ",
+    "other": "Thêm mục"
+  },
+  "field": {
+    "fullName": "Họ và tên",
+    "label": "Chức danh nghề nghiệp",
+    "email": "Địa chỉ email",
+    "phone": "Số điện thoại",
+    "place": "Địa điểm",
+    "links": "Liên kết, mỗi dòng một liên kết",
+    "summary": "Tóm tắt",
+    "company": "Nhà tuyển dụng",
+    "position": "Chức danh",
+    "start": "Bắt đầu",
+    "end": "Kết thúc",
+    "institution": "Trường",
+    "degree": "Bằng cấp",
+    "field": "Ngành học",
+    "group": "Tên nhóm (không bắt buộc)",
+    "keywords": "Kỹ năng, mỗi dòng một kỹ năng",
+    "name": "Tên",
+    "url": "Địa chỉ web",
+    "issuer": "Cấp bởi",
+    "date": "Ngày",
+    "award": "Giải thưởng",
+    "language": "Ngôn ngữ",
+    "level": "Trình độ",
+    "heading": "Tiêu đề"
+  },
+  "points": {
+    "highlights": {
+      "label": "Những gì bạn đã làm",
+      "item": "Ý {number}",
+      "add": "Thêm ý"
+    },
+    "details": {
+      "label": "Chi tiết",
+      "item": "Chi tiết {number}",
+      "add": "Thêm chi tiết"
+    },
+    "items": {
+      "label": "Nội dung",
+      "item": "Dòng {number}",
+      "add": "Thêm dòng"
+    }
+  }
+}

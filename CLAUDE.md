@@ -7,7 +7,16 @@ Published by **Quanhex LLC** (Roswell, Georgia; https://www.quanhex.com; contact
 The full plan with milestones and acceptance criteria is in `docs/IMPLEMENTATION_PLAN.md`. Read it before starting a milestone.
 
 ## Status
-- Current milestone: M8 (translations and accessibility audit)
+- Current milestone: M9 (packaging, icons and updates)
+- Done: M8 (translations and accessibility audit)
+  - Built: all 18 languages, translated by Claude with `scripts/i18n/glossary.json` and per-key context (`pnpm i18n:context`), then translated back blind by a second model and scored; texts whose meaning moved were translated again. `scripts/i18n/sources.json` records the English each translation came from. `pnpm i18n:check` is strict: a missing text or language is an error; it also checks glossary terms, kept names, the Portuguese and Arabic varieties, and warns about long texts and out-of-date translations.
+  - `pnpm i18n:translate` translates new or changed English texts with OpenRouter (`OPENROUTER_API_KEY`) or a local server (`--base-url`), checks them in code, translates back and retries drifted ones; it shows the cost and asks first. Without a key, Claude translates by hand the same way, then `pnpm i18n:translate --record`.
+  - Settings → Language and About: "Report a translation problem" opens the user's email app (`mailto:`, nothing sent by Alex).
+  - Draft checks (`companyClaims`) and truth checks work in every language: number words count as numbers; in scripts without capitals every Latin-letter word must be in the sources; documents not written in the script of the language asked for are sent back (`guards/script.ts`) and shown after three tries. Requests name the language ("Japanese (ja)"). Languages in Latin letters aren't checked for language: a small model can leave a Spanish resume's summary in English.
+  - Audits: axe on every screen and first-setup step in light, dark, high contrast and forced colors, left to right, Arabic and pseudo right to left (`a11y.spec.ts`); layout in every language at 100% and 200% text in the smallest window (`languages.spec.ts`); keyboard only from the first setup to the review before sending (`keyboard.spec.ts`); reduced motion (`motion.spec.ts`). Wide tables scroll in a focusable region (`components/scroll-x.tsx`).
+  - Translator rulings: gendered verb agreement with Alex follows the word for "app" (pronouns never); US equal-opportunity texts may say "(US categories)"; examples such as the salary currency may use a local one.
+  - Checked with `qwen3:4b`: Spanish and Japanese documents.
+  - Still to check by hand: screen readers with `docs/accessibility-checklist.md` (VoiceOver, NVDA, Orca), and a few screens read by someone who knows the language.
 - Done: M7 (job queue and application tracker)
   - Built: one queue (`services/queue-service.ts`) that decides what the worker runs next: answers first, then resume imports and letter styles, then jobs in their order; work the user starts goes next in line. It lives in main, not in the worker as the plan said, because main owns the database and the list of runs and outlives a worker crash. The worker still runs one graph at a time. Queue items are jobs (`jobs.queue_position`, `batch`: read, documents or fill); what each job does next comes from its job, application and runs, never a stored queue state.
   - The Jobs screen shows the queue: what Alex works on, the jobs waiting for the user (oldest first, announced), and those up next with Move up, Move down and Take out. Pause cancels the running queue run; it goes on from its checkpoint. Stop takes a job out of the queue; Continue puts it next. Limits: rate limits and service errors back off 1, 2, 4… minutes (at most 30), the daily free limit waits until midnight UTC, setup problems (no model, key, credits, offline) wait for a model setting change or Resume; any other failure parks only that job. Same company and title as another job parks as a duplicate. With `queue_on_start: 'ask'` a restart starts paused.
@@ -24,7 +33,7 @@ The full plan with milestones and acceptance criteria is in `docs/IMPLEMENTATION
   - "Use and save" keeps an answer as the user's own question, except demographic answers, pay and work permits (`mayKeep`), which belong in their own part of Your details. Drafts never get a kept answer to a field Alex knows, such as Email or Gender.
   - Once a run filled anything, apply words mean sending on every page. Back buttons never lead on. The minutes limit counts only time Alex works, not time it waits for the user.
   - With "Always fill it for me", the agent starts unasked only when filling sends nothing off this computer or the notice was read (`shared/provider-notice.ts`, used by the interface and main).
-  - Drafts follow prompt v4. A small model still says what the company aims for and puts facts under the wrong employer; code marks the first (`companyClaims`, English only, M8 must add other languages), the user reviews every draft.
+  - Drafts follow prompt v4. A small model still says what the company aims for and puts facts under the wrong employer; code marks the first (`companyClaims`, every language), the user reviews every draft.
   - `legal/privacy.md` (M11) must cover: pages the agent opens and what it types there; the browser profile in `<userData>/browser-profile` that keeps job-site sign-ins (Settings → "Forget browser sign-ins"); the Chromium download from `cdn.playwright.dev` (FFmpeg may come from `playwright.download.prss.microsoft.com`), only after the user agrees.
   - Still to check by hand: "Fill it for me" on a real Greenhouse and a real Lever posting with your own Chrome, and the Chromium download on a computer without Chrome or Edge.
 - Done: M5 (personal data and answer bank)
@@ -39,7 +48,7 @@ The full plan with milestones and acceptance criteria is in `docs/IMPLEMENTATION
 - Done: M4 (tailored resume and cover letter)
   - Built: "Prepare documents" on a job, the fit check (`fit_check` asks before any writing when a hard requirement is missing), the tailored resume and cover letter with plain-code truth checks and up to 2 retries, the review screen (edit, rewrite a part with a wish, switch resume, language or style, versions), PDF and Word export to `Documents/Alex/<company_title_id>/`, and cover letter styles learned from past letters (Settings → Cover letters and an optional setup step). Checked on macOS arm64 in the packaged app with `qwen3:4b`, from resume and letters to exported files.
   - The model only points to resume entries and rewrites text; code fills in employers, titles, schools and dates. Code decides fit and groups letters into styles; the model only judges what code can't measure.
-  - Past letters are always redacted, whatever the provider (`guards/letter-samples.ts`), and a letter mostly in a script without capitals goes to no model, since its names can't be found. Truth checks find names by capitals too, so in such scripts they check only numbers, and they don't catch a made-up name that starts a sentence or a number written as a word. M8 must add checks for those languages.
+  - Past letters are always redacted, whatever the provider (`guards/letter-samples.ts`), and a letter mostly in a script without capitals goes to no model, since its names can't be found. Truth checks find names by capitals; in scripts without capitals they check Latin-letter words and numbers instead (M8).
   - Exported files are written by main after approval, and again on start if Alex was closed before. Contact details come from the base resume until M5 brings personal data.
   - Still to check by hand: an exported DOCX in Word and LibreOffice, and the tone of a tailored resume.
 - Done: M3 (job intake)
@@ -58,7 +67,7 @@ The full plan with milestones and acceptance criteria is in `docs/IMPLEMENTATION
 - Notes:
   - `better-sqlite3` is an alias for `better-sqlite3-multiple-ciphers` (see `pnpm-workspace.yaml`), ready for encryption in M5. It ships N-API binaries, so nothing is rebuilt for Electron. The override also covers `langgraph-checkpoint-sqlite`, which asks for v12 but works with v13, also in the packaged app.
   - TypeScript stays on 6.0 (typescript-eslint) and ESLint on 9 (eslint-plugin-jsx-a11y) until those plugins support newer versions.
-  - Only languages with translation files are offered or auto-detected, so the app is English-only until M8. E2E tests use a right-to-left pseudo-locale (`ALEX_PSEUDO_RTL=1`, ignored in packaged apps).
+  - Only languages with translation files are offered or auto-detected. E2E tests use a right-to-left pseudo-locale (`ALEX_PSEUDO_RTL=1`, ignored in packaged apps).
   - OpenRouter's `/credits` needs a management key, so a normal key can't read the account's credit balance. Settings shows what `/key` gives: spend, the key's own limit, and free requests left today.
   - `legal/privacy.md` doesn't exist until M11. It must cover the OpenRouter sign-in, key check, model list and AI requests, the job pages Alex opens, servers the user sets up, and Ollama's model downloads and cloud models (rule 9).
   - Model requests go through `fetchOnlyFrom` in `harness/models.ts`, which refuses any other server. LangChain's own token counter downloads a file, so `tokens.ts` replaces it. Keep both when upgrading LangChain.
@@ -82,7 +91,8 @@ The full plan with milestones and acceptance criteria is in `docs/IMPLEMENTATION
 - `pnpm dev`: run the app with hot reload
 - `pnpm lint` / `pnpm typecheck` / `pnpm test`: run after every task
 - `pnpm test:e2e`: Playwright E2E against the built app
-- `pnpm i18n:check`: verify all 18 locale files have the same keys and valid ICU messages
+- `pnpm i18n:check`: verify all 18 locale files have every key, valid ICU messages and glossary terms
+- `pnpm i18n:translate --only-changed`: translate new or changed English texts (see M8 in Status)
 - `pnpm test:graph`: harness graph tests with fake models
 - `pnpm eval`: opt-in harness evals with real models (`RUN_LIVE_TESTS=1`)
 - `pnpm db:generate`: create a Drizzle migration after changing `src/main/db/schema.ts`
@@ -131,7 +141,7 @@ Electron + electron-vite, TypeScript (strict), React, Tailwind, shadcn/ui (Radix
 9. **No telemetry and no new network destinations** beyond OpenRouter, the local model server address the user configured, job sites the user opens, the update check, and the email sign-up Worker (only when the user opts in or removes their email; the only data sent is email, consent version, source and language). No login is ever required. No emails are sent for now. Never ship any secret or API key in the app or site. If a change adds any new data flow, update `legal/privacy.md` in the same change and bump its version.
 10. **Logs are redacted:** no keys, no full resume text, no personal profile data.
 11. Long operations stream progress and must be cancellable.
-12. **No hard-coded UI text.** Every user-visible string, including aria-labels, alt text, tooltips, errors and window titles, goes through `t()` with a key in `locales/en/`. Add the key to English only; run `pnpm i18n:check`. Never concatenate translated fragments; use ICU placeholders and plurals.
+12. **No hard-coded UI text.** Every user-visible string, including aria-labels, alt text, tooltips, errors and window titles, goes through `t()` with a key in `locales/en/`. Write the English, then translate it into the other 17 languages (`pnpm i18n:translate --only-changed`, or by hand with the glossary and `--record`); run `pnpm i18n:check`. Never concatenate translated fragments; use ICU placeholders and plurals.
 12b. **The site is multilingual too.** Every site page and UI string ships in all 18 languages (`site/src/i18n/`), blog posts live under `site/src/content/blog/<code>/`, and shared terms come from the common glossary. Both the app and site auto-detect the language and always offer a visible switcher.
 13. **RTL-safe layout:** use logical CSS only (`ms-`/`me-`/`ps-`/`pe-`/`start-`/`end-`/`text-start`), never `ml-`/`mr-`/`pl-`/`pr-`/`left-`/`right-`/`text-left`/`text-right`. Mirror directional icons. Wrap user content in `dir="auto"`.
 14. **Format with `Intl`**, never by hand (dates, numbers, currency, lists).

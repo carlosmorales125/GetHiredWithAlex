@@ -1,0 +1,178 @@
+{
+  "title": "Việc làm",
+  "lead": "Thêm những việc làm bạn muốn ứng tuyển. Alex đọc từng tin tuyển dụng và liệt kê những yêu cầu trong đó.",
+  "tabs": {
+    "label": "Cách thêm việc làm",
+    "links": "Liên kết",
+    "text": "Dán tin tuyển dụng"
+  },
+  "add": {
+    "links": "Liên kết đến tin tuyển dụng, mỗi dòng một liên kết",
+    "linksHint": "Alex mở từng trang trên máy tính của bạn, không dùng thông tin đăng nhập hay cookie của bạn, và đọc trang đó.",
+    "linksButton": "Thêm việc làm",
+    "tooMany": "Đó là {count} liên kết. Mỗi lần chỉ thêm tối đa {max}.",
+    "text": "Nội dung tin tuyển dụng",
+    "textHint": "Sao chép toàn bộ từ chức danh đến hết. Mỗi lần thêm một tin tuyển dụng.",
+    "textButton": "Thêm việc làm này",
+    "added": "{count, plural, other {Đã thêm # việc làm.}}",
+    "invalid": "{count, plural, other {Đây không phải là địa chỉ web. Hãy sửa lại rồi thêm lần nữa.}}",
+    "known": "{count, plural, other {Những việc làm này đã có trong danh sách của bạn:}}",
+    "knownText": "Tin tuyển dụng này đã có trong danh sách của bạn.",
+    "again": "Vẫn thêm",
+    "blankLinks": "Hãy nhập hoặc dán ít nhất một liên kết.",
+    "blankText": "Hãy dán nội dung tin tuyển dụng.",
+    "error": "Không lưu được. Hãy kiểm tra ổ đĩa chưa đầy rồi thử lại.",
+    "local": "Alex sắp xếp tin tuyển dụng bằng {model}, trên máy tính của bạn.",
+    "remote": "Alex sắp xếp tin tuyển dụng bằng {model}, mô hình không nằm trên máy tính của bạn. Chỉ tin tuyển dụng được gửi đi, không có gì về bạn.",
+    "noModel": "Chưa thiết lập mô hình AI nào. Bạn có thể thêm việc làm ngay bây giờ và tự điền thông tin, hoặc thiết lập mô hình trước.",
+    "setUp": "Thiết lập mô hình",
+    "full": "{count, plural, other {# liên kết chưa được thêm vì hàng đợi đã đầy.}} Hàng đợi chứa được {max, plural, other {# việc làm}}; hãy thêm khi Alex đã xong một số việc.",
+    "fullText": "Tin tuyển dụng này chưa được thêm vì hàng đợi đã đầy. Hàng đợi chứa được {max, plural, other {# việc làm}}; hãy thêm khi Alex đã xong một số việc."
+  },
+  "problem": {
+    "unreachable": "Alex không mở được trang này. Hãy kiểm tra liên kết và kết nối internet, hoặc dán nội dung tin tuyển dụng.",
+    "not_found": "Trang này không còn tồn tại, có thể vị trí đã được tuyển. Nếu bạn có nội dung tin tuyển dụng, hãy dán vào.",
+    "blocked": "Trang web này không cho Alex đọc trang. Hãy mở trang trong trình duyệt, sao chép tin tuyển dụng và dán vào đây.",
+    "empty": "Alex không tìm thấy tin tuyển dụng nào trên trang này. Hãy mở trang trong trình duyệt, sao chép tin tuyển dụng và dán vào đây."
+  },
+  "list": {
+    "title": "Việc làm của bạn",
+    "empty": "Chưa có việc làm nào.",
+    "untitled": "Tin tuyển dụng đã dán",
+    "at": "{company}, {location}",
+    "ready": "Sẵn sàng",
+    "waiting": "Đang chờ đến lượt",
+    "reading": "Alex đang đọc tin tuyển dụng này",
+    "stopped": "Alex đã dừng trước khi xong việc làm này.",
+    "same": "Việc làm này có vẻ trùng với một việc làm khác trong danh sách của bạn.",
+    "view": "Xem và sửa",
+    "open": "Mở trang",
+    "paste": "Dán nội dung",
+    "stop": "Dừng",
+    "again": "Thử lại",
+    "byHand": "Tự điền",
+    "delete": "Xóa",
+    "error": "Không thực hiện được. Hãy thử lại."
+  },
+  "paste": {
+    "title": "Dán nội dung tin tuyển dụng này",
+    "message": "Sao chép toàn bộ từ chức danh đến hết.",
+    "label": "Nội dung tin tuyển dụng",
+    "save": "Dùng nội dung này",
+    "cancel": "Hủy"
+  },
+  "delete": {
+    "title": "Xóa “{name}”?",
+    "message": "Thao tác này sẽ xóa việc làm và mọi thứ Alex đã ghi lại về việc làm đó.",
+    "confirm": "Xóa",
+    "cancel": "Giữ lại"
+  },
+  "news": {
+    "ready": "{name} đã sẵn sàng.",
+    "failed": "Alex không đọc được {name}.",
+    "deleted": "Đã xóa {name}."
+  },
+  "editor": {
+    "back": "Tất cả việc làm",
+    "gone": "Việc làm này không còn tồn tại.",
+    "original": "Nội dung tin tuyển dụng",
+    "language": "Tin tuyển dụng viết bằng {language}.",
+    "about": "Về việc làm",
+    "asks": "Yêu cầu"
+  },
+  "field": {
+    "title": "Chức danh",
+    "company": "Công ty",
+    "location": "Địa điểm",
+    "employmentType": "Hình thức làm việc",
+    "keywords": "Từ khóa quan trọng (mỗi dòng một từ)"
+  },
+  "points": {
+    "requirementsMust": {
+      "label": "Bắt buộc",
+      "item": "Yêu cầu {number}",
+      "add": "Thêm yêu cầu"
+    },
+    "requirementsNice": {
+      "label": "Ưu tiên",
+      "item": "Ưu tiên {number}",
+      "add": "Thêm điểm ưu tiên"
+    },
+    "responsibilities": {
+      "label": "Công việc bạn sẽ làm",
+      "item": "Nhiệm vụ {number}",
+      "add": "Thêm nhiệm vụ"
+    },
+    "questions": {
+      "label": "Câu hỏi trong tin tuyển dụng",
+      "item": "Câu hỏi {number}",
+      "add": "Thêm câu hỏi"
+    }
+  },
+  "batch": {
+    "legend": "Khi Alex đã đọc xong các tin tuyển dụng",
+    "read": "Dừng ở đó",
+    "documents": "Chuẩn bị CV và thư xin việc",
+    "fill": "Chuẩn bị tài liệu, rồi điền đơn ứng tuyển"
+  },
+  "queue": {
+    "title": "Hàng đợi",
+    "working": "Alex đang xử lý {name}.",
+    "starting": "Alex sắp bắt đầu việc làm tiếp theo.",
+    "idle": "Alex không có việc gì cho đến khi bạn thêm việc làm hoặc trả lời một câu hỏi.",
+    "paused": "Hàng đợi đang tạm dừng. Alex không bắt đầu việc mới nào cho đến khi bạn tiếp tục.",
+    "waitUntil": "Alex chờ đến {until, time, short}, vì {reason}. Sau đó Alex tự tiếp tục.",
+    "waitForYou": "Alex đang chờ, vì {reason}. Hãy sửa trong Cài đặt, hoặc bấm tiếp tục để thử lại.",
+    "reason": {
+      "rate_limited": "dịch vụ AI yêu cầu Alex chậm lại",
+      "service": "dịch vụ AI đang gặp sự cố",
+      "daily_limit": "đã dùng hết lượt yêu cầu miễn phí hôm nay của mô hình này",
+      "no_model": "chưa thiết lập mô hình AI nào",
+      "bad_key": "khóa OpenRouter không hoạt động",
+      "no_credits": "bạn đã dùng hết tín dụng OpenRouter",
+      "data_policy": "cài đặt quyền riêng tư OpenRouter của bạn không cho phép mô hình này",
+      "model_missing": "mô hình đã chọn không còn khả dụng",
+      "offline": "máy tính này không kết nối internet",
+      "local_offline": "máy chủ AI trên máy tính này không phản hồi"
+    },
+    "pause": "Tạm dừng",
+    "resume": "Tiếp tục",
+    "needsYou": "Đang chờ bạn ({count, number})",
+    "needsYouNews": "{count, plural, other {# việc làm cần bạn xử lý.}}",
+    "waiting": {
+      "fit_check": "Kiểm tra xem việc làm này có phù hợp không.",
+      "choose_letter_style": "Chọn phong cách cho thư xin việc.",
+      "review_documents": "Xem lại CV và thư xin việc.",
+      "choose_apply_mode": "Chọn cách ứng tuyển.",
+      "download_browser": "Cho phép tải trình duyệt về để điền biểu mẫu.",
+      "ask_person": "Trả lời một câu hỏi trong biểu mẫu.",
+      "review_drafts": "Xem lại các câu trả lời Alex đã soạn.",
+      "takeover": "Tự thao tác trong trình duyệt: đăng nhập hoặc xác minh bạn là người thật.",
+      "budget": "Quyết định xem Alex có tiếp tục không: đã dùng gần hết giới hạn chi phí.",
+      "review_before_submit": "Kiểm tra biểu mẫu đã điền, rồi tự gửi.",
+      "await_manual_outcome": "Cho biết bạn đã gửi hồ sơ ứng tuyển chưa.",
+      "read_problem": "Alex không đọc được tin tuyển dụng.",
+      "duplicate": "Việc làm này có vẻ trùng với một việc làm khác trong danh sách của bạn.",
+      "notice": "Đọc xem CV của bạn được gửi đến đâu trước khi Alex chuẩn bị tài liệu.",
+      "no_resume": "Hãy thêm CV trước: Alex chuẩn bị tài liệu từ một CV của bạn.",
+      "problem": "Alex đã gặp sự cố."
+    },
+    "open": "Mở",
+    "allow": "Vẫn chuẩn bị",
+    "readNotice": "Đọc và tiếp tục",
+    "takeOut": "Bỏ khỏi hàng đợi",
+    "takenOut": "Đã bỏ {name} khỏi hàng đợi.",
+    "upNext": "Tiếp theo",
+    "up": "Lên trên",
+    "down": "Xuống dưới",
+    "movedUp": "Đã chuyển {name} lên trên.",
+    "movedDown": "Đã chuyển {name} xuống dưới.",
+    "state": {
+      "queued": "Đang chờ đến lượt.",
+      "stopped": "Đã dừng. Khi đến lượt, việc làm sẽ tiếp tục từ chỗ đã dừng.",
+      "answered": "Bạn đã trả lời. Việc làm này sẽ được xử lý tiếp theo."
+    },
+    "finished": "Các hồ sơ ứng tuyển Alex đã xong và kết quả của chúng có trong Lịch sử.",
+    "openHistory": "Mở Lịch sử"
+  }
+}

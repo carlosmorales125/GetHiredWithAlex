@@ -151,7 +151,7 @@ describe('writing the documents', () => {
   it('writes the resume and the letter, then always stops for the user', async () => {
     const { start, prompts, tasks } = setup([fits, tailoring(), letter()]);
     await start();
-    expect(prompts()).toEqual(['assess-fit.v1', 'tailor-resume.v1', 'write-letter.v2']);
+    expect(prompts()).toEqual(['assess-fit.v1', 'tailor-resume.v2', 'write-letter.v3']);
     expect(tasks).toEqual(['resume', 'resume', 'cover_letter']);
     const question = review();
     expect(question).toMatchObject({
@@ -186,8 +186,77 @@ describe('writing the documents', () => {
     const wrong = tailoring('Led 15 nurses.');
     const { start, prompts } = setup([fits, wrong, wrong, wrong, letter()]);
     await start();
-    expect(prompts().filter((version) => version === 'tailor-resume.v1')).toHaveLength(3);
+    expect(prompts().filter((version) => version === 'tailor-resume.v2')).toHaveLength(3);
     expect(review().resumeProblems).toEqual([{ kind: 'number', text: '15' }]);
+  });
+
+  describe('in a language with its own script', () => {
+    const tailoringJa = {
+      ...tailoring('夜勤チームを率いる救急チャージナース。'),
+      label: '救急部門チャージナース',
+      work: [{ id: 'w1', highlights: ['42床の救急部門で夜勤の看護師9名を率いた。'] }],
+    };
+    const letterJa = {
+      greeting: '採用ご担当者様',
+      paragraphs: [
+        '救急部門の夜勤チームを率いる職に応募します。',
+        'Peachtree Valley Medical Centerでは9名の看護師のチームを率いています。',
+      ],
+      closing: '敬具',
+    };
+
+    it('sends documents written in English back, asking for the language by name', async () => {
+      const { start, requests } = setup([fits, tailoring(), tailoringJa, letter(), letterJa]);
+      await start(undefined, { language: 'ja' });
+      expect(requests[2]!.input).toMatchObject({ rewriteIn: 'Japanese (ja)' });
+      expect(requests[2]!.input).not.toHaveProperty('notBackedUp');
+      expect(requests[4]!.input).toMatchObject({ rewriteIn: 'Japanese (ja)' });
+      expect(review()).toMatchObject({ resumeProblems: [], letterProblems: [] });
+    });
+
+    it('keeps the wrong language shown while that document stays as it was', async () => {
+      const english = [tailoring(), tailoring(), tailoring(), letter(), letter(), letter()];
+      const { start, answer } = setup([fits, ...english, letterJa]);
+      await start(undefined, { language: 'zh-Hans' });
+      expect(review().resumeProblems).toEqual([{ kind: 'language', text: 'zh-Hans' }]);
+      // Only the letter is written again; the resume is still in English.
+      await answer({ action: 'rewrite', part: 'letter', wish: 'Shorter' });
+      expect(review().resumeProblems).toEqual([{ kind: 'language', text: 'zh-Hans' }]);
+    });
+
+    it('drops the wrong language once the user rewrote that document in it', async () => {
+      const english = [tailoring(), tailoring(), tailoring(), letter(), letter(), letter()];
+      const { start, answer } = setup([fits, ...english, letterJa]);
+      await start(undefined, { language: 'ja' });
+      const { resume } = review();
+      const mine = {
+        ...resume,
+        summary: '夜勤チームを率いる救急チャージナース。',
+        work: resume.work.map((entry) => ({
+          ...entry,
+          highlights: ['42床の救急部門で夜勤の看護師9名を率いた。'],
+        })),
+      };
+      await answer({ action: 'rewrite', part: 'letter', wish: 'Shorter', resume: mine });
+      expect(review().resumeProblems).toEqual([]);
+    });
+
+    it('shows the user when every try was in another language', async () => {
+      const { start } = setup([
+        fits,
+        tailoring(),
+        tailoring(),
+        tailoring(),
+        letter(),
+        letter(),
+        letter(),
+      ]);
+      await start(undefined, { language: 'ja' });
+      expect(review()).toMatchObject({
+        resumeProblems: [{ kind: 'language', text: 'ja' }],
+        letterProblems: [{ kind: 'language', text: 'ja' }],
+      });
+    });
   });
 
   it('sends a letter with a made-up fact back too', async () => {
@@ -243,7 +312,7 @@ describe('the review', () => {
     ]);
     await start();
     await answer({ action: 'rewrite', part: 'letter', wish: 'Make it shorter' });
-    expect(prompts().at(-1)).toBe('write-letter.v2');
+    expect(prompts().at(-1)).toBe('write-letter.v3');
     expect(requests).toHaveLength(4);
     expect(requests[3]!.input).toMatchObject({ wish: 'Make it shorter', previous: letter() });
     expect(review()).toMatchObject({ round: 1, letter: letter('Shorter.') });
@@ -306,8 +375,10 @@ describe('starting over', () => {
     ]);
     await start([nurseResume, otherNurse]);
     await answer({ action: 'switch', resumeId: otherNurse.id, language: 'es' });
-    expect(prompts().slice(-2)).toEqual(['tailor-resume.v1', 'write-letter.v2']);
-    expect(requests.at(-2)!.input).toMatchObject({ language: 'es' });
+    expect(prompts().slice(-2)).toEqual(['tailor-resume.v2', 'write-letter.v3']);
+    // Named, not only coded: a small model can't tell what "ja" or "mr" means.
+    expect(requests.at(-2)!.input).toMatchObject({ language: 'Spanish (es)' });
+    expect(requests.at(-1)!.input).toMatchObject({ language: 'Spanish (es)' });
     expect(requests.at(-2)!.input).not.toHaveProperty('wish');
     expect(review()).toMatchObject({ resumeId: otherNurse.id, round: 1 });
   });
@@ -350,7 +421,7 @@ describe('after a crash', () => {
     expect(last()).toMatchObject({ type: 'harness:error' });
     const second = setup([letter()]);
     await second.runner.resume({ runId, graph: 'application' });
-    expect(second.prompts()).toEqual(['write-letter.v2']);
+    expect(second.prompts()).toEqual(['write-letter.v3']);
     expect(review().letter).toEqual(letter());
   });
 });

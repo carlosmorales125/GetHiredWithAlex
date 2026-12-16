@@ -1,0 +1,72 @@
+{
+  "app": {
+    "about": "Giới thiệu về Alex",
+    "services": "Dịch vụ",
+    "hide": "Ẩn Alex",
+    "hideOthers": "Ẩn các ứng dụng khác",
+    "showAll": "Hiện tất cả",
+    "quit": "Thoát Alex"
+  },
+  "file": "Tệp",
+  "edit": {
+    "title": "Sửa",
+    "undo": "Hoàn tác",
+    "redo": "Làm lại",
+    "cut": "Cắt",
+    "copy": "Sao chép",
+    "paste": "Dán",
+    "pastePlain": "Dán không kèm định dạng",
+    "delete": "Xóa",
+    "selectAll": "Chọn tất cả"
+  },
+  "view": {
+    "title": "Xem",
+    "larger": "Chữ lớn hơn",
+    "smaller": "Chữ nhỏ hơn",
+    "resetSize": "Cỡ chữ bình thường",
+    "theme": "Giao diện",
+    "themeSystem": "Giống hệ thống",
+    "themeLight": "Sáng",
+    "themeDark": "Tối",
+    "highContrast": "Tương phản cao",
+    "language": "Ngôn ngữ",
+    "languageSystem": "Giống hệ thống",
+    "fullScreen": "Toàn màn hình",
+    "reload": "Tải lại",
+    "devTools": "Công cụ nhà phát triển"
+  },
+  "window": {
+    "title": "Cửa sổ",
+    "minimize": "Thu nhỏ",
+    "zoom": "Phóng to",
+    "close": "Đóng cửa sổ",
+    "front": "Đưa tất cả ra trước"
+  },
+  "help": {
+    "title": "Trợ giúp",
+    "website": "Trang web Alex",
+    "privacy": "Quyền riêng tư",
+    "report": "Báo cáo sự cố"
+  },
+  "startupFailed": {
+    "title": "Alex không khởi động được",
+    "message": "Hãy mở lại Alex. Nếu lỗi này cứ lặp lại, hãy khởi động lại máy tính hoặc cài đặt lại Alex. Dữ liệu bạn đã lưu vẫn nằm trên máy tính của bạn."
+  },
+  "saveCopy": {
+    "title": "Lưu một bản sao",
+    "pdf": "Tài liệu PDF",
+    "docx": "Tài liệu Word"
+  },
+  "tray": {
+    "tooltip": "Alex",
+    "show": "Hiện Alex",
+    "pause": "Tạm dừng hàng đợi",
+    "resume": "Tiếp tục hàng đợi",
+    "quit": "Thoát Alex"
+  },
+  "saveCsv": {
+    "title": "Lưu danh sách hồ sơ ứng tuyển",
+    "fileType": "Bảng tính (CSV)",
+    "name": "Alex applications.csv"
+  }
+}

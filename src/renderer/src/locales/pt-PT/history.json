@@ -1,0 +1,52 @@
+{
+  "title": "Histórico",
+  "lead": "Todas as candidaturas que iniciou, como correram e quanto custaram.",
+  "empty": "Ainda não há candidaturas. Quando Alex preparar documentos para um emprego, a candidatura aparece aqui.",
+  "totals": {
+    "title": "Totais",
+    "week": "Esta semana",
+    "month": "Este mês",
+    "added": "Iniciadas",
+    "sent": "Enviadas",
+    "cost": "Custo"
+  },
+  "filter": "Mostrar",
+  "filters": {
+    "all": "Todas as candidaturas",
+    "in_progress": "Em curso",
+    "submitted": "Enviadas",
+    "interviewing": "Em entrevistas",
+    "offer": "Com proposta",
+    "rejected": "Recusadas",
+    "not_a_match": "Sem correspondência"
+  },
+  "search": "Pesquisar por emprego ou empresa",
+  "count": "{shown, plural, one {A mostrar # de {total, number}} other {A mostrar # de {total, number}}}",
+  "caption": "As suas candidaturas, das mais recentes para as mais antigas",
+  "column": {
+    "job": "Emprego",
+    "company": "Empresa",
+    "status": "Estado",
+    "added": "Iniciada",
+    "sent": "Enviada",
+    "cost": "Custo (dólares americanos)",
+    "notes": "Notas"
+  },
+  "status": {
+    "waiting": "Em espera",
+    "working": "Alex está a trabalhar nisto",
+    "documents_ready": "Documentos prontos",
+    "applying": "A candidatar",
+    "submitted": "Enviada",
+    "interviewing": "Em entrevistas",
+    "offer": "Proposta recebida",
+    "rejected": "Recusada",
+    "not_a_match": "Sem correspondência"
+  },
+  "notSent": "Ainda não",
+  "csv": {
+    "button": "Guardar como folha de cálculo (CSV)",
+    "saved": "A lista foi guardada.",
+    "error": "Alex não conseguiu guardar a lista. Experimente outra pasta."
+  }
+}

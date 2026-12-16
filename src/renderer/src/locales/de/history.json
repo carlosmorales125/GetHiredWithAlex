@@ -1,0 +1,52 @@
+{
+  "title": "Verlauf",
+  "lead": "Jede Bewerbung, die Sie begonnen haben, wie sie gelaufen ist und was sie gekostet hat.",
+  "empty": "Noch keine Bewerbungen. Wenn Alex Dokumente für einen Job erstellt, erscheint die Bewerbung hier.",
+  "totals": {
+    "title": "Summen",
+    "week": "Diese Woche",
+    "month": "Diesen Monat",
+    "added": "Begonnen",
+    "sent": "Gesendet",
+    "cost": "Kosten"
+  },
+  "filter": "Anzeigen",
+  "filters": {
+    "all": "Alle Bewerbungen",
+    "in_progress": "In Arbeit",
+    "submitted": "Gesendet",
+    "interviewing": "Im Gespräch",
+    "offer": "Angebot",
+    "rejected": "Abgelehnt",
+    "not_a_match": "Passt nicht"
+  },
+  "search": "Nach Job oder Unternehmen suchen",
+  "count": "{shown, plural, one {# von {total, number} angezeigt} other {# von {total, number} angezeigt}}",
+  "caption": "Ihre Bewerbungen, neueste zuerst",
+  "column": {
+    "job": "Job",
+    "company": "Unternehmen",
+    "status": "Status",
+    "added": "Begonnen",
+    "sent": "Gesendet",
+    "cost": "Kosten (US-Dollar)",
+    "notes": "Notizen"
+  },
+  "status": {
+    "waiting": "Wartet",
+    "working": "Alex arbeitet daran",
+    "documents_ready": "Dokumente bereit",
+    "applying": "Bewerbung läuft",
+    "submitted": "Gesendet",
+    "interviewing": "Im Gespräch",
+    "offer": "Angebot",
+    "rejected": "Abgelehnt",
+    "not_a_match": "Passt nicht"
+  },
+  "notSent": "Noch nicht",
+  "csv": {
+    "button": "Als Tabelle speichern (CSV)",
+    "saved": "Die Liste ist gespeichert.",
+    "error": "Alex konnte die Liste nicht speichern. Versuchen Sie einen anderen Ordner."
+  }
+}

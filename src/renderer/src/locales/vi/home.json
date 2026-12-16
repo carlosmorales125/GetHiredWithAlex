@@ -1,0 +1,24 @@
+{
+  "title": "Alex đã được thiết lập",
+  "titleProblem": "Alex cần bạn chú ý",
+  "lead": "Phiên bản đầu tiên này kiểm tra xem mọi thứ Alex cần có hoạt động trên máy tính của bạn không. Tính năng điều chỉnh CV và thư xin việc sẽ có sau.",
+  "status": {
+    "label": "Trạng thái",
+    "version": "Phiên bản",
+    "database": "Dữ liệu đã lưu",
+    "databaseOk": "Đang hoạt động và được mã hóa trên máy tính này",
+    "databasePlain": "Đang hoạt động nhưng chưa được mã hóa: máy tính này không có chuỗi khóa hệ thống nào mà Alex có thể dùng để giữ khóa an toàn",
+    "databaseError": "Không mở được. Những thay đổi bạn thực hiện bây giờ sẽ bị mất khi bạn đóng Alex.",
+    "databaseLocked": "Đã đóng, vì hiện tại Alex không đọc được khóa của Alex từ chuỗi khóa của hệ thống. Hãy mở khóa chuỗi khóa rồi khởi động lại Alex. Những thay đổi bạn thực hiện bây giờ sẽ bị mất khi bạn đóng Alex.",
+    "worker": "Xử lý nền",
+    "workerRunning": "Đang chạy",
+    "workerStarting": "Đang khởi động",
+    "workerRestarting": "Đang khởi động lại",
+    "workerStopped": "Đã dừng"
+  },
+  "ping": {
+    "button": "Kiểm tra xử lý nền",
+    "success": "Xử lý nền đã phản hồi sau {ms, plural, other {# mili giây}}.",
+    "failure": "Xử lý nền không phản hồi. Hãy đợi vài giây rồi kiểm tra lại."
+  }
+}

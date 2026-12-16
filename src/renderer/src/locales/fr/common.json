@@ -1,0 +1,40 @@
+{
+  "appName": "Alex",
+  "windowTitle": "{screen} – Alex",
+  "skipToContent": "Aller au contenu",
+  "nav": {
+    "label": "Principal",
+    "home": "Accueil",
+    "jobs": "Offres",
+    "history": "Historique",
+    "resumes": "CV",
+    "details": "Vos informations",
+    "settings": "Paramètres",
+    "about": "À propos"
+  },
+  "restarted": {
+    "message": "Alex a redémarré après un problème. Votre travail est enregistré.",
+    "dismiss": "Fermer"
+  },
+  "opensInBrowser": "(s’ouvre dans votre navigateur)",
+  "loadError": "Alex n’a pas pu charger ces informations. Fermez Alex et ouvrez l’app à nouveau.",
+  "providerNotice": {
+    "title": "Vos données et les fournisseurs d’IA",
+    "text": "Alex utilise un fournisseur d’IA extérieur à votre ordinateur ({who, select, openrouter {OpenRouter et l’hébergeur du modèle} local {le serveur d’IA que vous avez configuré} other {OpenRouter, l’hébergeur du modèle et le serveur d’IA que vous avez configuré}}). Votre parcours professionnel, votre formation, vos compétences, vos réponses aux questions de candidature et le contenu des pages d’offres leur sont envoyés pour effectuer ce travail. Alex garde vos coordonnées, votre adresse et vos réponses démographiques sur votre ordinateur, mais tout ce qui est envoyé peut être conservé par ces fournisseurs selon leurs propres règles. Pour une confidentialité totale, utilisez des modèles locaux.",
+    "understand": "J’ai compris",
+    "openRouterPrivacy": "Paramètres de confidentialité d’OpenRouter",
+    "providers": "Choisir les fournisseurs d’IA",
+    "private": "Mode privé : rien ne quitte votre ordinateur.",
+    "beforeTitle": "Avant qu’Alex prépare les documents",
+    "prepare": "J’ai compris, préparer les documents",
+    "notNow": "Pas maintenant",
+    "beforeFill": "Avant qu’Alex remplisse le formulaire",
+    "fill": "J’ai compris, remplir pour moi"
+  },
+  "reportTranslation": {
+    "link": "Signaler un problème de traduction",
+    "opensMail": "(ouvre votre app de messagerie)",
+    "subject": "Alex : un problème de traduction en {language}",
+    "body": "Langue : {language} ({code})\nVersion d’Alex : {version}\nÉcran :\nLe texte actuel :\nCe qu’il devrait dire :\n"
+  }
+}

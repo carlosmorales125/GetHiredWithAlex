@@ -1,0 +1,353 @@
+{
+  "prepare": "准备文件",
+  "open": "打开申请",
+  "back": "所有职位",
+  "gone": "此申请已不存在。",
+  "deletedResume": "你已删除的一份简历",
+  "title": "{job} 的申请",
+  "problem": {
+    "job_not_ready": "Alex还没有读完这个职位。",
+    "no_resume": "请先添加一份简历。Alex会根据你的某份简历撰写。"
+  },
+  "status": {
+    "title": "进度",
+    "waiting": "等待Alex空闲。",
+    "working": "Alex正在处理。",
+    "question": "Alex需要你处理。",
+    "stopped": "Alex在完成之前停止了。",
+    "not_a_match": "你认为这个职位不匹配。",
+    "documents_ready": "你的简历和求职信已准备好。",
+    "answered": "你的回答已保存。Alex空闲时会继续。",
+    "applying": "Alex正在准备申请。",
+    "applying_yourself": "请在浏览器中申请，发送后告诉Alex。",
+    "submitted": "你已发送此申请。",
+    "interviewing": "你正在面试这个职位。",
+    "offer": "你获得了录用通知。",
+    "rejected": "雇主拒绝了。"
+  },
+  "step": {
+    "start": "正在开始。",
+    "assess_fit": "正在将你的简历与职位要求进行比较。",
+    "judge_fit": "正在检查模型发现的内容。",
+    "fit_check": "正在根据职位定制你的简历。",
+    "select_resumes": "正在根据职位定制你的简历。",
+    "tailor_resume": "正在检查简历，然后撰写求职信。",
+    "check_resume_truth": "正在检查简历，然后撰写求职信。",
+    "write_cover_letter": "正在检查求职信。",
+    "check_letter_truth": "正在检查求职信。",
+    "review_documents": "正在按你的要求重新撰写。",
+    "pick_letter_style": "正在撰写求职信。",
+    "suggest_letter_style": "正在撰写求职信。",
+    "choose_letter_style": "正在撰写求职信。"
+  },
+  "spent": {
+    "none": "还没有AI请求。",
+    "free": "{count, plural, other {#个AI请求，免费。}}",
+    "cost": "{count, plural, other {#个AI请求，目前花费 {cost}。}}",
+    "unknown": "{count, plural, other {#个AI请求。提供商没有说明费用。}}"
+  },
+  "stop": "停止",
+  "continue": "继续",
+  "remove": {
+    "button": "删除申请",
+    "title": "删除此申请？",
+    "message": "该职位仍会保留在你的列表中。你可以再次为它准备文件。",
+    "confirm": "删除",
+    "cancel": "取消"
+  },
+  "error": "操作未成功。请重试。",
+  "fit": {
+    "title": "你的简历匹配程度",
+    "level": {
+      "strong": "高度匹配",
+      "partial": "部分匹配",
+      "weak": "匹配度低",
+      "mismatch": "缺少职位要求的某项条件",
+      "unknown": "招聘信息没有列出要求"
+    },
+    "score": "{score}/100",
+    "met": "你的简历体现了什么",
+    "missing": "你的简历没有体现什么",
+    "hard": "{requirement}（必需，无法在工作中学会）",
+    "partly": "{requirement}（部分满足）",
+    "nice": "{requirement}（加分项）",
+    "evidence": "你的简历中写道：{evidence}",
+    "transferable": "可能有帮助：{items}",
+    "chosen": "Alex会根据简历 {resume} 撰写。",
+    "about": "Alex只把你的简历与招聘信息的要求进行比较，绝不涉及与你个人身份有关的任何信息。"
+  },
+  "fitCheck": {
+    "title": "你的简历都不满足这个职位的全部要求",
+    "lead": "你可以添加一份体现这些条件的简历，也可以照样继续，或者放弃这个职位。",
+    "pick": "用于继续的简历",
+    "continue": "使用这份简历继续",
+    "reassess": "用我的简历重新比较",
+    "reassessHint": "添加或修改了简历？Alex会重新比较所有简历。",
+    "addResume": "添加简历",
+    "decline": "不匹配",
+    "noResume": "你没有Alex可以使用的简历。请添加一份，然后重新比较。"
+  },
+  "news": {
+    "question": "Alex在处理 {job} 时需要你。",
+    "documents_ready": "{job} 的文件已准备好。",
+    "failed": "Alex无法完成 {job}。"
+  },
+  "review": {
+    "title": "检查你的文件",
+    "lead": "这些文件是Alex根据简历 {resume} 撰写的。你可以随意修改，更改会在你输入时自动保存。在你批准之前，不会生成任何文件。",
+    "problems": {
+      "title": "招聘信息中没有提到的人：{text}",
+      "lead": "你的简历中没有体现这些内容。请改正或移除每一处不属实的内容。",
+      "resume": "简历中",
+      "letter": "求职信中",
+      "number": "数字 {text}",
+      "name": "{text}",
+      "skill": "技能 {text}",
+      "placeholder": "{text}，在你的简历中没有对应内容",
+      "entry": "你的简历中不存在的部分（{text}）",
+      "heading": "Alex无法确认以下内容",
+      "copied": "取自你某封旧信的措辞：“{text}”。请换种说法。",
+      "language": "不是用{text}写的：请编辑，或让Alex重新写。"
+    },
+    "changes": "Alex做了哪些更改",
+    "gaps": "职位要求但你的简历没有体现的内容",
+    "gapsHint": "Alex没有添加这些内容。如果你具备，请自己添加。",
+    "resume": "你针对此职位的简历",
+    "label": "头衔",
+    "summary": "个人简介",
+    "base": "你原来的简历",
+    "baseGone": "Alex所依据的简历已不存在。",
+    "letter": "求职信",
+    "greeting": "问候语",
+    "paragraphs": "段落",
+    "paragraph": "第{number}段",
+    "addParagraph": "添加段落",
+    "closing": "结尾敬语",
+    "rewrite": {
+      "resumeTitle": "让Alex重写简历",
+      "letterTitle": "让Alex重写求职信",
+      "wish": "需要Alex修改什么？（可选）",
+      "part": "哪个部分",
+      "whole": "整份简历",
+      "summary": "个人简介",
+      "work": "工作经历",
+      "projects": "项目",
+      "skills": "技能",
+      "resume": "重写简历",
+      "letter": "重写求职信",
+      "keeps": "你对另一份文件的更改会保留。"
+    },
+    "approve": "批准文件",
+    "approved": "已批准。",
+    "versions": {
+      "title": "以前的版本",
+      "resume": "简历",
+      "letter": "求职信",
+      "alex": "{kind}，第{number}版，由Alex撰写，{time}",
+      "you": "{kind}，第{number}版，由你修改，{time}",
+      "use": "使用此版本",
+      "used": "{kind}第{number}版已恢复到表单中。"
+    },
+    "switch": {
+      "title": "从另一份简历或用另一种语言重新开始",
+      "resume": "用于撰写的简历",
+      "language": "文件语言",
+      "button": "两份都重写",
+      "lead": "Alex会重新撰写简历和求职信。你目前的各个版本仍保留在上方列表中。"
+    },
+    "style": {
+      "used": "这封信使用的风格是{style}。",
+      "reason": "Alex为此职位选择了{style}：{reason}",
+      "title": "用另一种风格撰写这封信",
+      "lead": "Alex只会重写求职信。你的简历保持你离开时的样子。",
+      "label": "风格",
+      "button": "用此风格撰写这封信"
+    }
+  },
+  "files": {
+    "title": "你的文件",
+    "lead": "Alex已将它们以PDF和Word格式保存在这台电脑上。你可以自己发送，或打开再读一遍。",
+    "writing": "正在保存你的文件…",
+    "failed": "Alex无法保存这些文件。请检查磁盘是否已满，然后重试。",
+    "retry": "重试",
+    "resume": "简历",
+    "letter": "求职信",
+    "pdf": "PDF",
+    "docx": "Word",
+    "item": "{document}，{format}",
+    "open": "打开",
+    "saveCopy": "保存副本",
+    "show": "在文件夹中显示",
+    "saved": "副本已保存。",
+    "openFailed": "无法打开此文件。它可能已被移动或删除。",
+    "saveFailed": "无法保存副本。请换一个文件夹试试。",
+    "edit": "修改文件",
+    "editHint": "Alex会重新打开它们供你检查。在你批准后，文件会被替换。"
+  },
+  "chooseStyle": {
+    "title": "这封信用哪种风格？",
+    "lead": "你选择了为每封信单独挑选风格。你选好后，Alex就会撰写这封信。",
+    "legend": "风格",
+    "default": "{name}（默认使用）",
+    "button": "撰写这封信"
+  },
+  "apply": {
+    "title": "申请",
+    "never": "Alex绝不会发送申请。由你检查并亲自点击“提交”。",
+    "start": "申请这个职位",
+    "busy": "Alex正忙于其他工作。完成后请重试。",
+    "choose": "你想如何申请？",
+    "agent": "帮我填写",
+    "myself": "我自己申请",
+    "cancel": "取消",
+    "opened": "已在你的浏览器中打开这个职位。请在那里用上面的文件申请，然后回来告诉Alex。",
+    "noLink": "请在该职位自己的网站上用上面的文件申请，然后回来告诉Alex。",
+    "openAgain": "再次打开职位",
+    "sent": "我已发送",
+    "notNow": "以后再说",
+    "submitted": "你已于{date}发送此申请。",
+    "news": {
+      "sent": "已标记为已发送。",
+      "notNow": "你可以稍后再申请。"
+    },
+    "cheaper": {
+      "title": "换一个模型，以更低费用填写",
+      "lead": "这些OpenRouter模型也能填写表单，费用比你选择的模型低。价格为OpenRouter当前的价格；较便宜的模型可能会出更多错误，但无论如何，每份表单都由你检查。",
+      "cost": "一份申请约 {cost}",
+      "use": "用于填写表单",
+      "used": "现在Alex使用 {model} 填写表单。"
+    }
+  },
+  "agent": {
+    "step": {
+      "working": "Alex正在处理表单。",
+      "download_browser": "正在下载浏览器。这可能需要几分钟。",
+      "open_page": "正在打开申请页面。",
+      "snapshot_page": "正在读取页面。",
+      "plan_step": "正在确定每个字段要填什么。",
+      "execute_action": "正在填写表单。",
+      "draft_answer": "正在起草回答。",
+      "choose_next": "正在确定下一步怎么做。"
+    },
+    "dontType": "Alex在自己的浏览器窗口中工作。在Alex需要你之前，请不要操作该窗口。",
+    "spent": "目前花费：{spent}，上限为 {limit}",
+    "spentNoLimit": "目前花费：{spent}",
+    "meter": "目前花费与上限对比",
+    "stop": "停止填写",
+    "continue": "继续",
+    "download": {
+      "title": "Alex需要一个浏览器",
+      "text": "这台电脑上没有Chrome和Edge。Alex可以下载Chromium，这是一个约150 MB的免费浏览器，仅用于填写申请。它只需从Playwright的服务器下载一次。",
+      "yes": "下载Chromium"
+    },
+    "ask": {
+      "missing": "Alex没有这个必填字段的答案。",
+      "unknown": "Alex不清楚这个必填字段问的是什么。",
+      "no_option": "没有选项与“你的信息”相符。",
+      "blocked": "Alex无法根据“你的信息”填写此字段。",
+      "did_not_stick": "页面没有保留Alex输入的内容。",
+      "pick": "选择一个答案",
+      "useAndSave": "使用并保存以便下次使用",
+      "useOnce": "仅用于此申请",
+      "skip": "跳过此字段",
+      "saveInDetails": "要在下次使用此答案，请在“你的信息”界面中添加。"
+    },
+    "drafts": {
+      "title": "检查Alex起草的回答",
+      "hint": "这些回答是Alex根据你的信息撰写的。你可以随意修改。方括号中的备注是留给你填写自己的例子的。在你使用之前，不会输入任何内容。",
+      "unchecked": "Alex无法根据你的信息核对以下内容。请仔细阅读：",
+      "leaveOut": "此项留空",
+      "use": "使用这些回答"
+    },
+    "takeover": {
+      "title": "Alex需要你在浏览器窗口中操作",
+      "sign_in": "此页面要求你登录或创建账号。请在浏览器窗口中自行完成，然后继续。",
+      "captcha": "此页面要验证你是真人。请在浏览器窗口中完成验证，然后继续。",
+      "unknown_button": "Alex不确定下一个按钮的作用。如果没问题，请自己点击，然后继续。",
+      "domain": "申请转到了另一个网站。请确认无误，然后继续。",
+      "stuck": "Alex不知道接下来怎么做。请在浏览器窗口中自己进入下一步，然后继续。",
+      "browser_failed": "浏览器已停止。点继续可重新打开。"
+    },
+    "budget": {
+      "text": "Alex在此申请上已花费 {spent}，上限为 {limit}。",
+      "goOn": "继续",
+      "stop": "到此为止"
+    },
+    "review": {
+      "final": "Alex在发送之前停了下来。",
+      "finished": "Alex已填写了能填的内容。",
+      "budget": "Alex已达到费用上限并停止。",
+      "stopped": "Alex已停止填写。",
+      "check": "请在浏览器窗口中检查每个答案，改正任何错误，然后在那里亲自点击“提交”。",
+      "caption": "Alex填写了什么，以及每个答案的来源",
+      "field": "字段",
+      "value": "答案",
+      "from": "来源"
+    },
+    "source": {
+      "personal": "你的信息",
+      "answer_bank": "已保存的回答",
+      "calculation": "根据“你的信息”计算",
+      "user": "你",
+      "draft": "你检查过的草稿",
+      "file": "你的文件",
+      "none": "未填写"
+    },
+    "status": {
+      "skipped": "留空",
+      "blocked": "未填写：Alex绝不输入此项",
+      "failed": "无法填写"
+    },
+    "news": {
+      "saved": "已保存，下次可用。"
+    },
+    "failed": "Alex无法完成表单填写。",
+    "tryAgain": "重试"
+  },
+  "track": {
+    "title": "进展如何",
+    "statusLabel": "状态",
+    "status": {
+      "none": "尚未发送",
+      "submitted": "已发送",
+      "interviewing": "面试中",
+      "offer": "已获录用",
+      "rejected": "未通过",
+      "not_a_match": "不匹配"
+    },
+    "statusBusy": "Alex处理完成后，你就可以更改此项。",
+    "statusSaved": "状态已更改为{status}。",
+    "statusError": "Alex无法更改状态。请在Alex处理完成后重试。",
+    "notes": "备注",
+    "notesHint": "仅供你自己查看，例如你和谁谈过、什么时候谈的。输入时自动保存，绝不会发送给AI模型。",
+    "notesError": "你的备注无法保存。备注仍保留在这里；请再次输入试试。",
+    "cost": "花费",
+    "costNone": "据Alex所知没有花费。你电脑上的模型不收费。",
+    "costReading": "读取招聘信息",
+    "costDocuments": "简历和求职信",
+    "costAgent": "填写表单",
+    "costTotal": "合计",
+    "fillLog": "{count, plural, other {Alex上次填写的内容（#个字段）}}",
+    "fillLogCaption": "表单的字段、每个答案的来源以及结果。答案本身不保存在这里。",
+    "field": "字段",
+    "source": "答案来源",
+    "result": "结果",
+    "sources": {
+      "personal": "你的信息",
+      "answer_bank": "已保存的回答",
+      "calculation": "由Alex计算",
+      "user": "你的回答",
+      "draft": "你检查过的草稿",
+      "file": "你的文件",
+      "none": "无"
+    },
+    "results": {
+      "filled": "已填写",
+      "skipped": "留给你填写",
+      "blocked": "Alex拒绝填写",
+      "failed": "页面未接受"
+    },
+    "job": "关于此职位",
+    "requirements": "职位要求"
+  }
+}

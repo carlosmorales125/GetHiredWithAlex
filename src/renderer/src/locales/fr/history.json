@@ -1,0 +1,52 @@
+{
+  "title": "Historique",
+  "lead": "Toutes les candidatures que vous avez commencées, leur suivi et leur coût.",
+  "empty": "Aucune candidature pour l’instant. Quand Alex prépare des documents pour une offre, la candidature apparaît ici.",
+  "totals": {
+    "title": "Totaux",
+    "week": "Cette semaine",
+    "month": "Ce mois-ci",
+    "added": "Commencées",
+    "sent": "Envoyées",
+    "cost": "Coût"
+  },
+  "filter": "Afficher",
+  "filters": {
+    "all": "Toutes les candidatures",
+    "in_progress": "En cours",
+    "submitted": "Envoyées",
+    "interviewing": "Entretiens",
+    "offer": "Offre d’emploi reçue",
+    "rejected": "Refusées",
+    "not_a_match": "Ne correspondent pas"
+  },
+  "search": "Rechercher par poste ou entreprise",
+  "count": "{shown, plural, one {# sur {total, number} affichée} other {# sur {total, number} affichées}}",
+  "caption": "Vos candidatures, les plus récentes d’abord",
+  "column": {
+    "job": "Poste",
+    "company": "Entreprise",
+    "status": "État",
+    "added": "Commencée",
+    "sent": "Envoyée",
+    "cost": "Coût (dollars US)",
+    "notes": "Notes"
+  },
+  "status": {
+    "waiting": "En attente",
+    "working": "Alex y travaille",
+    "documents_ready": "Documents prêts",
+    "applying": "Candidature en cours",
+    "submitted": "Envoyée",
+    "interviewing": "Entretiens en cours",
+    "offer": "Offre d’emploi reçue",
+    "rejected": "Refusée",
+    "not_a_match": "Ne correspond pas"
+  },
+  "notSent": "Pas encore",
+  "csv": {
+    "button": "Enregistrer comme feuille de calcul (CSV)",
+    "saved": "La liste est enregistrée.",
+    "error": "Alex n’a pas pu enregistrer la liste. Essayez un autre dossier."
+  }
+}

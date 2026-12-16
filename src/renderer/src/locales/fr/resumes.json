@@ -1,0 +1,161 @@
+{
+  "title": "CV",
+  "lead": "Alex part de ces CV pour chaque candidature. Ajoutez les CV que vous avez, par exemple un pour chaque type de poste que vous recherchez.",
+  "add": {
+    "title": "Ajouter un CV",
+    "formats": "PDF, Word (DOCX), TXT ou Markdown, jusqu’à 20 Mo chacun.",
+    "choose": "Choisir des fichiers",
+    "drop": "Vous pouvez aussi déposer des fichiers ici.",
+    "reading": "Ouverture de {file}…",
+    "added": "{file} a été ajouté.",
+    "local": "Alex les lit avec {model}, sur votre ordinateur.",
+    "remote": "Alex les lit avec {model}, qui n’est pas sur votre ordinateur. Alex retire d’abord le nom, les adresses e-mail, les numéros de téléphone et l’adresse postale trouvés. Le reste du texte est envoyé, y compris les employeurs, les établissements et les dates.",
+    "noModel": "Aucun modèle d’IA n’est encore configuré. Vous pouvez ajouter des fichiers maintenant et remplir les détails vous-même, ou configurer d’abord un modèle.",
+    "setUp": "Configurer un modèle"
+  },
+  "problem": {
+    "unsupported": "{file} : Alex ne peut pas ouvrir ce type de fichier. Enregistrez-le en PDF, DOCX ou TXT et ajoutez-le à nouveau.",
+    "too_big": "{file} : Ce fichier dépasse 20 Mo. Enregistrez-en une copie plus légère et ajoutez-la.",
+    "locked": "{file} : Ce fichier est protégé par un mot de passe. Enregistrez-en une copie sans mot de passe et ajoutez-la.",
+    "damaged": "{file} : Ce fichier est endommagé et ne peut pas être ouvert. Enregistrez-le à nouveau depuis le programme qui a servi à le créer.",
+    "no_text": "{file} : Ce fichier ne contient pas de texte, c’est peut-être un scan ou une photo. Ajoutez le document d’origine.",
+    "too_long": "{file} : Ce texte est trop long pour un CV. Ajoutez un fichier qui ne contient que votre CV.",
+    "failed": "{file} : Alex n’a pas pu enregistrer ce fichier. Vérifiez que votre disque n’est pas plein et ajoutez-le à nouveau.",
+    "too_many": "{file} : Alex garde jusqu’à 30 anciennes lettres de motivation. Supprimez-en une pour en ajouter une autre."
+  },
+  "list": {
+    "title": "Vos CV",
+    "empty": "Aucun CV pour l’instant.",
+    "default": "Par défaut",
+    "from": "D’après {file}",
+    "ready": "Prêt",
+    "checks": "{count, plural, one {Prêt, avec # point à vérifier} other {Prêt, avec # points à vérifier}}",
+    "waiting": "En attente de son tour",
+    "reading": "Alex lit ce CV",
+    "stopped": "Alex a cessé de travailler avant d’avoir terminé ce CV.",
+    "edit": "Modifier",
+    "rename": "Renommer",
+    "makeDefault": "Définir par défaut",
+    "duplicate": "Dupliquer",
+    "delete": "Supprimer",
+    "stop": "Arrêter",
+    "again": "Réessayer",
+    "byHand": "Remplir vous-même",
+    "error": "Cela n’a pas fonctionné. Réessayez."
+  },
+  "news": {
+    "ready": "Le CV « {name} » est prêt.",
+    "failed": "Alex n’a pas pu lire le CV « {name} ».",
+    "default": "Le CV « {name} » est maintenant celui par défaut.",
+    "duplicated": "Le CV « {name} » a été dupliqué.",
+    "deleted": "Le CV « {name} » a été supprimé.",
+    "renamed": "Renommé en « {name} »."
+  },
+  "rename": {
+    "title": "Renommer ce CV",
+    "message": "Ce nom n’est visible que par vous.",
+    "label": "Nom",
+    "save": "Renommer",
+    "cancel": "Annuler"
+  },
+  "delete": {
+    "title": "Supprimer « {name} » ?",
+    "message": "Cela supprime le CV et la copie du fichier d’origine gardée par Alex. Votre propre fichier reste où il est.",
+    "newDefault": "CV à utiliser par défaut à la place",
+    "confirm": "Supprimer",
+    "cancel": "Conserver"
+  },
+  "editor": {
+    "back": "Tous les CV",
+    "saving": "Les modifications sont enregistrées pendant la saisie.",
+    "saveError": "Votre dernière modification n’a pas pu être enregistrée. Vérifiez que votre disque n’est pas plein, puis modifiez quelque chose pour réessayer.",
+    "gone": "Ce CV n’existe plus.",
+    "original": "Texte du fichier d’origine",
+    "add": "Ajouter",
+    "up": "Monter",
+    "down": "Descendre",
+    "remove": "Retirer",
+    "undo": "Annuler",
+    "removed": "Retiré."
+  },
+  "checks": {
+    "title": "À vérifier",
+    "unsupported": "Alex a écrit ceci, mais cela ne figure pas dans votre fichier. Corrigez ou retirez ces éléments s’ils sont faux :",
+    "missing": "Ces lignes de votre fichier manquent peut-être ci-dessous :",
+    "done": "J’ai vérifié"
+  },
+  "section": {
+    "basics": "À propos de vous",
+    "work": "Expérience professionnelle",
+    "education": "Formation",
+    "skills": "Compétences",
+    "projects": "Projets",
+    "certifications": "Licences et certifications",
+    "awards": "Distinctions",
+    "languages": "Langues",
+    "other": "Autres sections"
+  },
+  "entry": {
+    "work": "Poste {number}",
+    "education": "Établissement {number}",
+    "skills": "Groupe de compétences {number}",
+    "projects": "Projet {number}",
+    "certifications": "Licence ou certification {number}",
+    "awards": "Distinction {number}",
+    "languages": "Langue {number}",
+    "other": "Section {number}"
+  },
+  "addEntry": {
+    "work": "Ajouter un poste",
+    "education": "Ajouter un établissement",
+    "skills": "Ajouter un groupe de compétences",
+    "projects": "Ajouter un projet",
+    "certifications": "Ajouter une licence ou une certification",
+    "awards": "Ajouter une distinction",
+    "languages": "Ajouter une langue",
+    "other": "Ajouter une section"
+  },
+  "field": {
+    "fullName": "Nom complet",
+    "label": "Titre professionnel",
+    "email": "Adresse e-mail",
+    "phone": "Numéro de téléphone",
+    "place": "Lieu",
+    "links": "Liens, un par ligne",
+    "summary": "Profil",
+    "company": "Employeur",
+    "position": "Intitulé du poste",
+    "start": "Début",
+    "end": "Fin",
+    "institution": "Établissement",
+    "degree": "Diplôme",
+    "field": "Domaine d’études",
+    "group": "Nom du groupe (facultatif)",
+    "keywords": "Compétences, une par ligne",
+    "name": "Nom",
+    "url": "Adresse web",
+    "issuer": "Délivré par",
+    "date": "Date",
+    "award": "Distinction",
+    "language": "Langue",
+    "level": "Niveau",
+    "heading": "Titre"
+  },
+  "points": {
+    "highlights": {
+      "label": "Ce que vous avez fait",
+      "item": "Point {number}",
+      "add": "Ajouter un point"
+    },
+    "details": {
+      "label": "Détails",
+      "item": "Détail {number}",
+      "add": "Ajouter un détail"
+    },
+    "items": {
+      "label": "Contenu",
+      "item": "Ligne {number}",
+      "add": "Ajouter une ligne"
+    }
+  }
+}

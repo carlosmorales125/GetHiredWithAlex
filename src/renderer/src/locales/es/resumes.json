@@ -1,0 +1,161 @@
+{
+  "title": "Currículums",
+  "lead": "Alex empieza cada solicitud a partir de estos. Añade los currículums que tengas, por ejemplo uno para cada tipo de empleo que buscas.",
+  "add": {
+    "title": "Añadir un currículum",
+    "formats": "PDF, Word (DOCX), TXT o Markdown, de hasta 20 MB cada uno.",
+    "choose": "Elegir archivos",
+    "drop": "También puedes soltar archivos aquí.",
+    "reading": "Abriendo {file}…",
+    "added": "Se añadió {file}.",
+    "local": "Alex los lee con {model}, en tu computadora.",
+    "remote": "Alex los lee con {model}, que no está en tu computadora. Primero Alex quita el nombre, las direcciones de correo electrónico, los números de teléfono y la dirección postal que encuentre. Se envía el resto del texto, incluidos empleadores, centros de estudio y fechas.",
+    "noModel": "Aún no hay ningún modelo de IA configurado. Puedes añadir archivos ahora y completar tú los detalles, o configurar primero un modelo.",
+    "setUp": "Configurar un modelo"
+  },
+  "problem": {
+    "unsupported": "{file}: Alex no puede abrir este tipo de archivo. Guárdalo como PDF, DOCX o TXT y vuelve a añadirlo.",
+    "too_big": "{file}: este archivo supera los 20 MB. Guarda una copia más pequeña y añádela.",
+    "locked": "{file}: este archivo tiene contraseña. Guarda una copia sin contraseña y añádela.",
+    "damaged": "{file}: este archivo está dañado y no se puede abrir. Vuelve a guardarlo desde el programa con el que lo creaste.",
+    "no_text": "{file}: este archivo no tiene texto, así que puede ser un escaneo o una foto. Añade el documento original.",
+    "too_long": "{file}: este texto es demasiado largo para un currículum. Añade un archivo que contenga solo tu currículum.",
+    "failed": "{file}: Alex no pudo guardar este archivo. Comprueba que tu disco no esté lleno y vuelve a añadirlo.",
+    "too_many": "{file}: Alex guarda hasta 30 cartas de presentación anteriores. Elimina una para añadir otra."
+  },
+  "list": {
+    "title": "Tus currículums",
+    "empty": "Aún no hay currículums.",
+    "default": "Predeterminado",
+    "from": "De {file}",
+    "ready": "Listo",
+    "checks": "{count, plural, one {Listo, con # cosa que revisar} other {Listo, con # cosas que revisar}}",
+    "waiting": "Esperando su turno",
+    "reading": "Alex está leyendo este currículum",
+    "stopped": "Alex se detuvo antes de terminar este currículum.",
+    "edit": "Editar",
+    "rename": "Cambiar nombre",
+    "makeDefault": "Hacer predeterminado",
+    "duplicate": "Duplicar",
+    "delete": "Eliminar",
+    "stop": "Detener",
+    "again": "Reintentar",
+    "byHand": "Completarlo tú",
+    "error": "No funcionó. Inténtalo de nuevo."
+  },
+  "news": {
+    "ready": "{name} está listo.",
+    "failed": "Alex no pudo leer {name}.",
+    "default": "Ahora {name} es el predeterminado.",
+    "duplicated": "Se duplicó {name}.",
+    "deleted": "Se eliminó {name}.",
+    "renamed": "Nuevo nombre: {name}."
+  },
+  "rename": {
+    "title": "Cambiar el nombre de este currículum",
+    "message": "Solo tú ves este nombre.",
+    "label": "Nombre",
+    "save": "Cambiar nombre",
+    "cancel": "Cancelar"
+  },
+  "delete": {
+    "title": "¿Eliminar «{name}»?",
+    "message": "Se eliminarán el currículum y la copia del archivo original que guarda Alex. Tu propio archivo se queda donde está.",
+    "newDefault": "Currículum que se usará como predeterminado en su lugar",
+    "confirm": "Eliminar",
+    "cancel": "Conservarlo"
+  },
+  "editor": {
+    "back": "Todos los currículums",
+    "saving": "Los cambios se guardan mientras escribes.",
+    "saveError": "No se pudo guardar tu último cambio. Comprueba que tu disco no esté lleno y luego cambia algo para volver a intentarlo.",
+    "gone": "Este currículum ya no existe.",
+    "original": "Texto del archivo original",
+    "add": "Añadir",
+    "up": "Subir",
+    "down": "Bajar",
+    "remove": "Quitar",
+    "undo": "Deshacer",
+    "removed": "Quitado."
+  },
+  "checks": {
+    "title": "Revisa esto",
+    "unsupported": "Alex escribió esto, pero no está en tu archivo. Corrígelo o quítalo si es incorrecto:",
+    "missing": "Puede que estas líneas de tu archivo falten abajo:",
+    "done": "Ya lo revisé"
+  },
+  "section": {
+    "basics": "Sobre ti",
+    "work": "Experiencia laboral",
+    "education": "Formación",
+    "skills": "Habilidades",
+    "projects": "Proyectos",
+    "certifications": "Licencias y certificaciones",
+    "awards": "Premios",
+    "languages": "Idiomas",
+    "other": "Otras secciones"
+  },
+  "entry": {
+    "work": "Empleo {number}",
+    "education": "Centro de estudios {number}",
+    "skills": "Grupo de habilidades {number}",
+    "projects": "Proyecto {number}",
+    "certifications": "Licencia o certificación {number}",
+    "awards": "Premio {number}",
+    "languages": "Idioma {number}",
+    "other": "Sección {number}"
+  },
+  "addEntry": {
+    "work": "Añadir un empleo",
+    "education": "Añadir un centro de estudios",
+    "skills": "Añadir un grupo de habilidades",
+    "projects": "Añadir un proyecto",
+    "certifications": "Añadir una licencia o certificación",
+    "awards": "Añadir un premio",
+    "languages": "Añadir un idioma",
+    "other": "Añadir una sección"
+  },
+  "field": {
+    "fullName": "Nombre completo",
+    "label": "Título profesional",
+    "email": "Correo electrónico",
+    "phone": "Número de teléfono",
+    "place": "Ubicación",
+    "links": "Enlaces, uno por línea",
+    "summary": "Resumen",
+    "company": "Empleador",
+    "position": "Puesto",
+    "start": "Inicio",
+    "end": "Fin",
+    "institution": "Centro de estudios",
+    "degree": "Título",
+    "field": "Área de estudio",
+    "group": "Nombre del grupo (opcional)",
+    "keywords": "Habilidades, una por línea",
+    "name": "Nombre",
+    "url": "Dirección web",
+    "issuer": "Otorgado por",
+    "date": "Fecha",
+    "award": "Premio",
+    "language": "Idioma",
+    "level": "Nivel",
+    "heading": "Encabezado"
+  },
+  "points": {
+    "highlights": {
+      "label": "Lo que hiciste",
+      "item": "Punto {number}",
+      "add": "Añadir un punto"
+    },
+    "details": {
+      "label": "Detalles",
+      "item": "Detalle {number}",
+      "add": "Añadir un detalle"
+    },
+    "items": {
+      "label": "Contenido",
+      "item": "Línea {number}",
+      "add": "Añadir una línea"
+    }
+  }
+}

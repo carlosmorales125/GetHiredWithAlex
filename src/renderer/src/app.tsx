@@ -92,7 +92,7 @@ export function App() {
           <span className="text-2xl font-extrabold">{t('appName')}</span>
           {!inSetup && (
             <nav aria-label={t('nav.label')}>
-              <ul className="flex flex-wrap gap-x-3">
+              <ul className="flex flex-wrap gap-x-3 gap-y-2">
                 {links.map(([screen, label]) => (
                   <li key={screen}>
                     <button

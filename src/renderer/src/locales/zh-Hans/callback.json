@@ -1,0 +1,6 @@
+{
+  "approvedTitle": "请回到Alex完成操作",
+  "approvedMessage": "你可以关闭此标签页。",
+  "deniedTitle": "Alex未能连接",
+  "deniedMessage": "你可以关闭此标签页，随时在Alex中重试。"
+}

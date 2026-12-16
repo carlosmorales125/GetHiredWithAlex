@@ -1,0 +1,178 @@
+{
+  "title": "Jobs",
+  "lead": "Fügen Sie die Jobs hinzu, auf die Sie sich bewerben möchten. Alex liest jede Stellenanzeige und listet auf, was sie verlangt.",
+  "tabs": {
+    "label": "Wie Sie Jobs hinzufügen",
+    "links": "Links",
+    "text": "Anzeige einfügen"
+  },
+  "add": {
+    "links": "Links zu Stellenanzeigen, einer pro Zeile",
+    "linksHint": "Alex öffnet jede Seite auf Ihrem Computer, ohne Ihre Anmeldungen oder Cookies, und liest sie.",
+    "linksButton": "Jobs hinzufügen",
+    "tooMany": "Das sind {count} Links. Fügen Sie höchstens {max} auf einmal hinzu.",
+    "text": "Text der Stellenanzeige",
+    "textHint": "Kopieren Sie alles vom Jobtitel bis zum Ende. Fügen Sie jeweils nur eine Anzeige hinzu.",
+    "textButton": "Diesen Job hinzufügen",
+    "added": "{count, plural, one {# Job wurde hinzugefügt.} other {# Jobs wurden hinzugefügt.}}",
+    "invalid": "{count, plural, one {Das ist keine Webadresse. Korrigieren Sie sie und fügen Sie sie erneut hinzu.} other {Das sind keine Webadressen. Korrigieren Sie sie und fügen Sie sie erneut hinzu.}}",
+    "known": "{count, plural, one {Dieser Job ist schon in Ihrer Liste:} other {Diese Jobs sind schon in Ihrer Liste:}}",
+    "knownText": "Diese Anzeige ist schon in Ihrer Liste.",
+    "again": "Trotzdem hinzufügen",
+    "blankLinks": "Geben Sie mindestens einen Link ein oder fügen Sie ihn ein.",
+    "blankText": "Fügen Sie den Text der Anzeige ein.",
+    "error": "Das konnte nicht gespeichert werden. Prüfen Sie, ob noch genug Speicherplatz frei ist, und versuchen Sie es erneut.",
+    "local": "Alex ordnet die Anzeige mit {model} auf Ihrem Computer.",
+    "remote": "Alex ordnet die Anzeige mit {model}, das nicht auf Ihrem Computer läuft. Nur die Anzeige wird gesendet, nichts über Sie.",
+    "noModel": "Es ist noch kein KI-Modell eingerichtet. Sie können jetzt Jobs hinzufügen und die Angaben selbst ausfüllen oder zuerst ein Modell einrichten.",
+    "setUp": "Modell einrichten",
+    "full": "{count, plural, one {Dieser Link wurde nicht hinzugefügt, weil die Warteschlange voll ist.} other {# Links wurden nicht hinzugefügt, weil die Warteschlange voll ist.}} Sie fasst {max, plural, one {# Job} other {# Jobs}}. Fügen Sie weitere hinzu, wenn Alex einige erledigt hat.",
+    "fullText": "Diese Anzeige wurde nicht hinzugefügt, weil die Warteschlange voll ist. Sie fasst {max, plural, one {# Job} other {# Jobs}}. Fügen Sie die Anzeige hinzu, wenn Alex einige erledigt hat."
+  },
+  "problem": {
+    "unreachable": "Alex konnte diese Seite nicht öffnen. Prüfen Sie den Link und Ihre Internetverbindung oder fügen Sie den Text der Anzeige ein.",
+    "not_found": "Diese Seite gibt es nicht mehr, die Stelle ist also vielleicht schon besetzt. Wenn Sie den Text der Anzeige haben, fügen Sie ihn ein.",
+    "blocked": "Diese Website lässt Alex die Seite nicht lesen. Öffnen Sie sie in Ihrem Browser, kopieren Sie die Anzeige und fügen Sie sie hier ein.",
+    "empty": "Alex hat auf dieser Seite keine Stellenanzeige gefunden. Öffnen Sie sie in Ihrem Browser, kopieren Sie die Anzeige und fügen Sie sie hier ein."
+  },
+  "list": {
+    "title": "Ihre Jobs",
+    "empty": "Noch keine Jobs.",
+    "untitled": "Eingefügte Anzeige",
+    "at": "{company}, {location}",
+    "ready": "Bereit",
+    "waiting": "Wartet, bis er an der Reihe ist",
+    "reading": "Alex liest diese Anzeige",
+    "stopped": "Alex hat aufgehört, bevor dieser Job fertig war.",
+    "same": "Das sieht nach einem anderen Job in Ihrer Liste aus.",
+    "view": "Ansehen und bearbeiten",
+    "open": "Seite öffnen",
+    "paste": "Text einfügen",
+    "stop": "Stoppen",
+    "again": "Erneut versuchen",
+    "byHand": "Selbst ausfüllen",
+    "delete": "Löschen",
+    "error": "Das hat nicht funktioniert. Versuchen Sie es erneut."
+  },
+  "paste": {
+    "title": "Text dieser Anzeige einfügen",
+    "message": "Kopieren Sie alles vom Jobtitel bis zum Ende.",
+    "label": "Text der Stellenanzeige",
+    "save": "Diesen Text verwenden",
+    "cancel": "Abbrechen"
+  },
+  "delete": {
+    "title": "„{name}“ löschen?",
+    "message": "Dadurch werden der Job und alles, was Alex dazu notiert hat, gelöscht.",
+    "confirm": "Löschen",
+    "cancel": "Behalten"
+  },
+  "news": {
+    "ready": "{name} ist bereit.",
+    "failed": "Alex konnte {name} nicht lesen.",
+    "deleted": "{name} wurde gelöscht."
+  },
+  "editor": {
+    "back": "Alle Jobs",
+    "gone": "Diesen Job gibt es nicht mehr.",
+    "original": "Text der Anzeige",
+    "language": "Die Anzeige ist auf {language}.",
+    "about": "Über den Job",
+    "asks": "Was verlangt wird"
+  },
+  "field": {
+    "title": "Jobtitel",
+    "company": "Unternehmen",
+    "location": "Ort",
+    "employmentType": "Art der Anstellung",
+    "keywords": "Wichtige Begriffe (einer pro Zeile)"
+  },
+  "points": {
+    "requirementsMust": {
+      "label": "Erforderlich",
+      "item": "Anforderung {number}",
+      "add": "Anforderung hinzufügen"
+    },
+    "requirementsNice": {
+      "label": "Wünschenswert",
+      "item": "Wünschenswert {number}",
+      "add": "Etwas Wünschenswertes hinzufügen"
+    },
+    "responsibilities": {
+      "label": "Was Sie tun würden",
+      "item": "Aufgabe {number}",
+      "add": "Aufgabe hinzufügen"
+    },
+    "questions": {
+      "label": "Fragen in der Anzeige",
+      "item": "Frage {number}",
+      "add": "Frage hinzufügen"
+    }
+  },
+  "batch": {
+    "legend": "Wenn Alex die Anzeigen gelesen hat",
+    "read": "Dort aufhören",
+    "documents": "Lebenslauf und Anschreiben erstellen",
+    "fill": "Beides erstellen, dann das Bewerbungsformular ausfüllen"
+  },
+  "queue": {
+    "title": "Warteschlange",
+    "working": "Alex arbeitet an {name}.",
+    "starting": "Alex beginnt gleich mit dem nächsten Job.",
+    "idle": "Alex hat nichts zu tun, bis Sie Jobs hinzufügen oder eine Frage beantworten.",
+    "paused": "Die Warteschlange ist pausiert. Alex beginnt nichts Neues, bis Sie sie fortsetzen.",
+    "waitUntil": "Alex wartet bis {until, time, short}, weil {reason}. Danach geht es von selbst weiter.",
+    "waitForYou": "Alex wartet, weil {reason}. Beheben Sie das in den Einstellungen oder setzen Sie fort, um es erneut zu versuchen.",
+    "reason": {
+      "rate_limited": "der KI-Dienst gebeten hat, langsamer zu machen",
+      "service": "der KI-Dienst ein Problem hat",
+      "daily_limit": "die kostenlosen Anfragen für dieses Modell heute aufgebraucht sind",
+      "no_model": "kein KI-Modell eingerichtet ist",
+      "bad_key": "der OpenRouter-Schlüssel nicht funktioniert",
+      "no_credits": "Ihr OpenRouter-Guthaben aufgebraucht ist",
+      "data_policy": "Ihre Datenschutzeinstellungen bei OpenRouter dieses Modell ausschließen",
+      "model_missing": "das gewählte Modell nicht mehr verfügbar ist",
+      "offline": "dieser Computer nicht mit dem Internet verbunden ist",
+      "local_offline": "der KI-Server auf diesem Computer nicht antwortet"
+    },
+    "pause": "Pausieren",
+    "resume": "Fortsetzen",
+    "needsYou": "Wartet auf Sie ({count, number})",
+    "needsYouNews": "{count, plural, one {# Job braucht Sie.} other {# Jobs brauchen Sie.}}",
+    "waiting": {
+      "fit_check": "Prüfen Sie, ob dieser Job passt.",
+      "choose_letter_style": "Wählen Sie einen Stil für das Anschreiben.",
+      "review_documents": "Prüfen Sie Lebenslauf und Anschreiben.",
+      "choose_apply_mode": "Wählen Sie, wie Sie sich bewerben.",
+      "download_browser": "Erlauben Sie den Browser-Download, um das Formular auszufüllen.",
+      "ask_person": "Beantworten Sie eine Frage im Formular.",
+      "review_drafts": "Prüfen Sie die Antworten, die Alex entworfen hat.",
+      "takeover": "Übernehmen Sie im Browser: Melden Sie sich an oder zeigen Sie, dass Sie ein Mensch sind.",
+      "budget": "Entscheiden Sie, ob Alex weitermacht: Der Großteil des Kostenlimits ist erreicht.",
+      "review_before_submit": "Prüfen Sie das ausgefüllte Formular und senden Sie es dann selbst ab.",
+      "await_manual_outcome": "Geben Sie an, ob Sie die Bewerbung gesendet haben.",
+      "read_problem": "Alex konnte die Anzeige nicht lesen.",
+      "duplicate": "Das sieht nach einem anderen Job in Ihrer Liste aus.",
+      "notice": "Lesen Sie, wohin Ihr Lebenslauf geht, bevor Alex die Dokumente erstellt.",
+      "no_resume": "Fügen Sie zuerst einen Lebenslauf hinzu: Alex erstellt die Dokumente aus einem Ihrer Lebensläufe.",
+      "problem": "Alex ist auf ein Problem gestoßen."
+    },
+    "open": "Öffnen",
+    "allow": "Trotzdem erstellen",
+    "readNotice": "Lesen und weiter",
+    "takeOut": "Aus der Warteschlange nehmen",
+    "takenOut": "{name} wurde aus der Warteschlange genommen.",
+    "upNext": "Als Nächstes",
+    "up": "Nach oben",
+    "down": "Nach unten",
+    "movedUp": "{name} wurde nach oben verschoben.",
+    "movedDown": "{name} wurde nach unten verschoben.",
+    "state": {
+      "queued": "Wartet, bis er an der Reihe ist.",
+      "stopped": "Gestoppt. Wenn der Job an der Reihe ist, geht es dort weiter, wo er aufgehört hat.",
+      "answered": "Sie haben geantwortet. Der Job ist als Nächstes dran."
+    },
+    "finished": "Bewerbungen, die Alex erledigt hat, und wie sie gelaufen sind, finden Sie im Verlauf.",
+    "openHistory": "Verlauf öffnen"
+  }
+}

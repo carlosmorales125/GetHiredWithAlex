@@ -1,0 +1,161 @@
+{
+  "title": "简历",
+  "lead": "Alex的每一份申请都从这些简历开始。添加你已有的简历，例如为你想找的每类工作各准备一份。",
+  "add": {
+    "title": "添加简历",
+    "formats": "PDF、Word（DOCX）、TXT或Markdown，每个最大20 MB。",
+    "choose": "选择文件",
+    "drop": "你也可以把文件拖放到这里。",
+    "reading": "正在打开 {file}…",
+    "added": "已添加 {file}。",
+    "local": "Alex在你的电脑上用 {model} 读取这些简历。",
+    "remote": "Alex用 {model} 读取这些简历，该模型不在你的电脑上。Alex会先去掉找到的姓名、电子邮件地址、电话号码和街道地址。其余文本会被发送，包括雇主、学校和日期。",
+    "noModel": "还没有设置AI模型。你可以现在添加文件并自己填写详细信息，也可以先设置模型。",
+    "setUp": "设置模型"
+  },
+  "problem": {
+    "unsupported": "{file}：Alex无法打开这种文件。请另存为PDF、DOCX或TXT后重新添加。",
+    "too_big": "{file}：此文件大于20 MB。请保存一个较小的副本再添加。",
+    "locked": "{file}：此文件设有密码。请保存一个无密码的副本再添加。",
+    "damaged": "{file}：此文件已损坏，无法打开。请用创建它的程序重新保存。",
+    "no_text": "{file}：此文件中没有文字，可能是扫描件或照片。请添加它的原始文档。",
+    "too_long": "{file}：这段文本作为简历太长了。请添加只包含你简历的文件。",
+    "failed": "{file}：Alex无法保存此文件。请检查磁盘是否已满，然后重新添加。",
+    "too_many": "{file}：Alex最多保留30封以前的求职信。请删除一封再添加。"
+  },
+  "list": {
+    "title": "你的简历",
+    "empty": "还没有简历。",
+    "default": "默认",
+    "from": "来自 {file}",
+    "ready": "就绪",
+    "checks": "{count, plural, other {就绪，有#处需要检查}}",
+    "waiting": "等待轮到",
+    "reading": "Alex正在读取这份简历",
+    "stopped": "Alex在完成这份简历之前停止了。",
+    "edit": "编辑",
+    "rename": "重命名",
+    "makeDefault": "设为默认",
+    "duplicate": "复制",
+    "delete": "删除",
+    "stop": "停止",
+    "again": "重试",
+    "byHand": "自己填写",
+    "error": "操作未成功。请重试。"
+  },
+  "news": {
+    "ready": "{name} 已就绪。",
+    "failed": "Alex无法读取 {name}。",
+    "default": "{name} 现在是默认简历。",
+    "duplicated": "已复制 {name}。",
+    "deleted": "{name} 已删除。",
+    "renamed": "已重命名为 {name}。"
+  },
+  "rename": {
+    "title": "重命名这份简历",
+    "message": "只有你能看到这个名称。",
+    "label": "名称",
+    "save": "重命名",
+    "cancel": "取消"
+  },
+  "delete": {
+    "title": "删除“{name}”？",
+    "message": "这会删除这份简历以及Alex保存的原始文件副本。你自己的文件仍保留在原处。",
+    "newDefault": "改为默认使用的简历",
+    "confirm": "删除",
+    "cancel": "保留"
+  },
+  "editor": {
+    "back": "所有简历",
+    "saving": "更改会在你输入时自动保存。",
+    "saveError": "你最后的更改无法保存。请检查磁盘是否已满，然后再改动一处以重试。",
+    "gone": "这份简历已不存在。",
+    "original": "原始文件的文本",
+    "add": "添加",
+    "up": "上移",
+    "down": "下移",
+    "remove": "移除",
+    "undo": "撤销",
+    "removed": "已移除。"
+  },
+  "checks": {
+    "title": "请检查",
+    "unsupported": "以下内容是Alex写的，但不在你的文件中。如有错误，请改正或移除：",
+    "missing": "你文件中的这些行可能在下方缺失：",
+    "done": "我已检查"
+  },
+  "section": {
+    "basics": "关于你",
+    "work": "工作经历",
+    "education": "教育背景",
+    "skills": "技能",
+    "projects": "项目",
+    "certifications": "执照和证书",
+    "awards": "奖项",
+    "languages": "语言",
+    "other": "其他部分"
+  },
+  "entry": {
+    "work": "工作{number}",
+    "education": "学校{number}",
+    "skills": "技能组{number}",
+    "projects": "项目{number}",
+    "certifications": "执照或证书{number}",
+    "awards": "奖项{number}",
+    "languages": "语言{number}",
+    "other": "部分{number}"
+  },
+  "addEntry": {
+    "work": "添加工作",
+    "education": "添加学校",
+    "skills": "添加技能组",
+    "projects": "添加项目",
+    "certifications": "添加执照或证书",
+    "awards": "添加奖项",
+    "languages": "添加语言",
+    "other": "添加部分"
+  },
+  "field": {
+    "fullName": "全名",
+    "label": "职业头衔",
+    "email": "电子邮件地址",
+    "phone": "电话号码",
+    "place": "地点",
+    "links": "链接，每行一个",
+    "summary": "个人简介",
+    "company": "雇主",
+    "position": "职位名称",
+    "start": "开始日期",
+    "end": "结束日期",
+    "institution": "学校",
+    "degree": "学位",
+    "field": "专业",
+    "group": "组名（可选）",
+    "keywords": "技能，每行一个",
+    "name": "名称",
+    "url": "网址",
+    "issuer": "颁发机构",
+    "date": "日期",
+    "award": "奖项",
+    "language": "语言",
+    "level": "水平",
+    "heading": "标题"
+  },
+  "points": {
+    "highlights": {
+      "label": "你做了什么",
+      "item": "要点{number}",
+      "add": "添加要点"
+    },
+    "details": {
+      "label": "详细信息",
+      "item": "详情{number}",
+      "add": "添加详情"
+    },
+    "items": {
+      "label": "内容",
+      "item": "第{number}行",
+      "add": "添加一行"
+    }
+  }
+}

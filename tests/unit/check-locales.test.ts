@@ -32,6 +32,16 @@ describe('checkLocales', () => {
       'home:nested.hello',
     ],
     ['a dropped placeholder', { home: { nested: { hello: 'Hola' } } }, 'home:nested.hello'],
+    [
+      'a plural turned into a select',
+      { home: { jobs: '{count, select, one {# empleo} other {# empleos}}' } },
+      'home:jobs',
+    ],
+    [
+      'a placeholder given a format English lacks',
+      { home: { nested: { hello: 'Hola {name, number}' } } },
+      'home:nested.hello',
+    ],
     ['a translated Alex', { home: { title: 'Alejandro está listo' } }, 'home:title'],
     ['an empty text', { home: { title: ' ' } }, 'home:title'],
     ['a non-text value', { home: { title: 3 } }, 'home:title'],
@@ -126,6 +136,16 @@ describe('checkLocales warnings', () => {
     expect(checkLocales({ en: english, de }).warnings).toEqual([
       'de/home:title is 3.4 times as long as the English: check the layout',
     ]);
+  });
+
+  it('measures plurals by their longest form, not by all their forms together', () => {
+    const plural = { home: { jobs: '{count, plural, one {# job} other {# jobs}}' } };
+    const ar = {
+      home: {
+        jobs: '{count, plural, zero {لا وظائف} one {وظيفة} two {وظيفتان} few {# وظائف} many {# وظيفة} other {# وظيفة}}',
+      },
+    };
+    expect(checkLocales({ en: plural, ar }).warnings).toEqual([]);
   });
 
   it('warns when the English changed since the translation', () => {

@@ -1,0 +1,361 @@
+{
+  "title": "Thông tin của bạn",
+  "lead": "Những thông tin mà đơn ứng tuyển hay hỏi, được giữ trên máy tính này để Alex có thể điền biểu mẫu mà không phải hỏi bạn mỗi lần. Bạn muốn điền nhiều hay ít tùy ý.",
+  "notEncrypted": "Thông tin của bạn chưa được mã hóa, vì máy tính này không có chuỗi khóa hệ thống nào mà Alex có thể dùng để giữ khóa an toàn.",
+  "import": {
+    "title": "Lấy thông tin từ CV",
+    "lead": "Alex đọc những thông tin này từ CV của bạn bằng mã lập trình thông thường. Bỏ chọn những gì bạn không muốn giữ, rồi thêm phần còn lại.",
+    "noResume": "Hãy thêm CV trước, rồi Alex có thể lấy thông tin của bạn từ CV đó.",
+    "resume": "CV",
+    "found": "Tìm thấy trong {name}",
+    "nothing": "Mọi thứ Alex tìm thấy trong CV này đều đã có trong Thông tin của bạn.",
+    "add": "Thêm thông tin đã chọn",
+    "added": "{count, plural, other {Đã thêm # thông tin vào Thông tin của bạn.}}",
+    "item": {
+      "person": "Tên: {value}",
+      "email": "Email: {value}",
+      "phone": "Điện thoại: {value}",
+      "address": "Địa chỉ: {value}",
+      "link": "Liên kết: {value}",
+      "job": "Công việc: {value}",
+      "school": "Trường: {value}",
+      "certification": "Chứng chỉ: {value}",
+      "skill": "Kỹ năng: {value}"
+    }
+  },
+  "bank": {
+    "page": "Câu trả lời đã lưu",
+    "title": "Câu trả lời đã lưu",
+    "lead": "Câu trả lời cho các câu hỏi ứng tuyển, được Alex dùng lại khi gặp lại cùng câu hỏi. Nhập tên công ty nếu chỉ muốn giữ câu trả lời cho riêng công ty đó.",
+    "saved": "Câu trả lời đã lưu của bạn",
+    "none": "Chưa có câu trả lời nào được lưu. Hãy thêm một câu trả lời bên dưới, hoặc lưu lại khi Alex hỏi bạn một câu hỏi trong biểu mẫu.",
+    "search": "Tìm câu trả lời đã lưu",
+    "showing": "{count, plural, other {Đang hiển thị # trên {total} câu trả lời.}}",
+    "byYou": "Do bạn nhập",
+    "approved": "Viết cùng Alex và được bạn duyệt",
+    "used": "{count, plural, =0 {Chưa dùng lần nào} other {Đã dùng # lần}}",
+    "needsQuestion": "Hãy viết câu hỏi để lưu thay đổi của bạn.",
+    "company": "Chỉ cho công ty này (để trống nếu dùng cho mọi công ty)",
+    "deleteMessage": "Alex sẽ hỏi lại bạn vào lần tới khi một biểu mẫu có câu hỏi này.",
+    "add": "Thêm câu trả lời",
+    "save": "Lưu câu trả lời",
+    "added": "Đã lưu câu trả lời."
+  },
+  "pages": "Các trang của Thông tin của bạn",
+  "category": {
+    "contact": {
+      "title": "Thông tin cá nhân",
+      "lead": "Tên của bạn, cách liên hệ với bạn và liên kết đến các sản phẩm của bạn."
+    },
+    "employment": {
+      "title": "Quá trình làm việc",
+      "lead": "Mỗi công việc một mục, mới nhất trước."
+    },
+    "education": {
+      "title": "Học vấn",
+      "lead": "Trường học, bằng cấp, chứng chỉ và giấy phép."
+    },
+    "qualifications": {
+      "title": "Kỹ năng và trình độ",
+      "lead": "Alex trả lời những câu hỏi như “Bạn có bao nhiêu năm dùng công cụ này?” dựa trên các thông tin này và các công việc của bạn, không bao giờ đoán."
+    },
+    "eligibility": {
+      "title": "Quyền làm việc",
+      "lead": "Câu trả lời của bạn cho từng quốc gia bạn ứng tuyển."
+    },
+    "availability": {
+      "title": "Thời gian và mức lương",
+      "lead": "Khi nào bạn có thể bắt đầu, mức lương bạn đề nghị và cách bạn muốn làm việc."
+    },
+    "screening": {
+      "title": "Câu hỏi thường gặp",
+      "lead": "Những câu trả lời mà nhiều đơn ứng tuyển yêu cầu."
+    },
+    "answers": {
+      "title": "Câu trả lời mở",
+      "lead": "Câu trả lời của chính bạn cho những câu hỏi như “Hãy giới thiệu về bản thân”. Alex viết các phiên bản riêng cho từng việc làm từ những câu trả lời này, CV của bạn và việc làm."
+    },
+    "eeo": {
+      "title": "Câu hỏi về nhân khẩu học",
+      "lead": "Những câu hỏi này là tự nguyện, và câu trả lời của bạn không ảnh hưởng đến việc bạn có thể ứng tuyển hay không. Mọi câu trả lời đều là “Không muốn tự xác định” trừ khi bạn chọn khác. Alex không bao giờ đoán các câu trả lời này và không bao giờ gửi chúng cho bất kỳ mô hình AI nào."
+    },
+    "custom": {
+      "title": "Câu hỏi của riêng bạn",
+      "lead": "Bất cứ điều gì không có ở mục khác, như cấp độ thẩm định an ninh hay hạng giấy phép lái xe."
+    }
+  },
+  "kind": {
+    "email": "Địa chỉ email",
+    "phone": "Số điện thoại",
+    "link": "Liên kết",
+    "job": "Công việc",
+    "school": "Trường học",
+    "certification": "Chứng chỉ và giấy phép",
+    "skill": "Kỹ năng và công cụ",
+    "authorization": "Quốc gia",
+    "answer": "Câu trả lời",
+    "custom": "Câu hỏi",
+    "person": "Tên",
+    "address": "Địa chỉ nhà",
+    "employment": "Về quá trình làm việc của bạn",
+    "education": "Trình độ học vấn",
+    "qualifications": "Quản lý và làm việc từ xa"
+  },
+  "add": {
+    "email": "Thêm địa chỉ email",
+    "phone": "Thêm số điện thoại",
+    "link": "Thêm liên kết",
+    "job": "Thêm công việc",
+    "school": "Thêm trường",
+    "certification": "Thêm chứng chỉ hoặc giấy phép",
+    "skill": "Thêm kỹ năng hoặc công cụ",
+    "authorization": "Thêm quốc gia",
+    "answer": "Thêm câu trả lời",
+    "custom": "Thêm câu hỏi"
+  },
+  "item": {
+    "email": "Email {number}",
+    "phone": "Điện thoại {number}",
+    "link": "Liên kết {number}",
+    "job": "Công việc {number}",
+    "school": "Trường {number}",
+    "certification": "Chứng chỉ {number}",
+    "skill": "Kỹ năng {number}",
+    "authorization": "Quốc gia {number}",
+    "answer": "Câu trả lời {number}",
+    "custom": "Câu hỏi {number}"
+  },
+  "source": {
+    "typed": "Do bạn nhập",
+    "resume": "Từ CV {name}",
+    "resumeGone": "Từ một CV",
+    "application": "Lưu từ một hồ sơ ứng tuyển"
+  },
+  "lastUsed": "Dùng lần cuối {date}",
+  "neverUsed": "Chưa dùng lần nào",
+  "move": {
+    "up": "Lên trên",
+    "down": "Xuống dưới"
+  },
+  "delete": {
+    "button": "Xóa",
+    "title": "Xóa mục này?",
+    "message": "Mục này sẽ bị xóa khỏi Thông tin của bạn trên máy tính này.",
+    "confirm": "Xóa",
+    "cancel": "Giữ lại",
+    "done": "Đã xóa."
+  },
+  "forbidden": "Alex không lưu số giấy tờ tùy thân do nhà nước cấp, ngày sinh, thông tin thanh toán hay mật khẩu. Khi biểu mẫu hỏi những thông tin này, bạn tự điền.",
+  "saveError": "Không lưu được. Hãy kiểm tra các giá trị rồi thử lại.",
+  "yes": "Có",
+  "no": "Không",
+  "notAnswered": "Chưa trả lời",
+  "notChosen": "Chưa chọn",
+  "year": "Năm",
+  "month": "Tháng",
+  "anyMonth": "Không rõ tháng",
+  "field": {
+    "person": {
+      "firstName": "Tên",
+      "lastName": "Họ",
+      "preferredName": "Tên thường gọi",
+      "country": "Quốc gia bạn đang sống"
+    },
+    "email": {
+      "address": "Địa chỉ email",
+      "primary": "Ưu tiên dùng địa chỉ này"
+    },
+    "phone": {
+      "number": "Số điện thoại",
+      "label": "Loại điện thoại",
+      "primary": "Ưu tiên dùng số này"
+    },
+    "address": {
+      "street": "Số nhà, tên đường",
+      "city": "Thành phố",
+      "region": "Bang hoặc tỉnh",
+      "postalCode": "Mã ZIP hoặc mã bưu chính",
+      "country": "Quốc gia"
+    },
+    "link": {
+      "type": "Loại liên kết",
+      "label": "Tên",
+      "url": "Địa chỉ (URL)"
+    },
+    "job": {
+      "company": "Công ty",
+      "title": "Chức danh",
+      "start": "Ngày bắt đầu",
+      "end": "Ngày kết thúc",
+      "current": "Tôi đang làm việc ở đây",
+      "city": "Thành phố",
+      "region": "Bang hoặc tỉnh",
+      "responsibilities": "Trách nhiệm",
+      "accomplishments": "Thành tích chính",
+      "reasonForLeaving": "Lý do nghỉ việc",
+      "supervisorName": "Tên người quản lý",
+      "supervisorContact": "Điện thoại hoặc email của người quản lý",
+      "mayContact": "Có được liên hệ với nhà tuyển dụng này không?"
+    },
+    "employment": {
+      "currentlyEmployed": "Hiện tại bạn có đang đi làm không?",
+      "yearsOverride": "Số năm kinh nghiệm chuyên môn (để trống để tính từ các công việc của bạn)",
+      "everTerminated": "Bạn đã từng bị cho thôi việc chưa?",
+      "terminationExplanation": "Giải thích, nếu bạn muốn"
+    },
+    "school": {
+      "school": "Trường",
+      "degree": "Bằng cấp",
+      "field": "Chuyên ngành",
+      "graduation": "Tốt nghiệp",
+      "expected": "Chưa hoàn thành: đây là ngày dự kiến",
+      "gpa": "Điểm trung bình (GPA)",
+      "coursework": "Các môn học liên quan"
+    },
+    "certification": {
+      "name": "Tên",
+      "issuer": "Cấp bởi",
+      "number": "Số chứng chỉ hoặc giấy phép",
+      "issued": "Ngày cấp",
+      "expires": "Ngày hết hạn"
+    },
+    "education": {
+      "highestLevel": "Trình độ cao nhất đã hoàn thành"
+    },
+    "skill": {
+      "name": "Kỹ năng, công cụ hoặc ngôn ngữ",
+      "years": "Số năm kinh nghiệm",
+      "lastUsed": "Lần dùng gần nhất"
+    },
+    "qualifications": {
+      "managedTeam": "Bạn đã từng quản lý một nhóm chưa?",
+      "teamSize": "Quy mô nhóm lớn nhất",
+      "managementYears": "Số năm quản lý nhân sự",
+      "remoteExperience": "Bạn đã từng làm việc từ xa chưa?"
+    },
+    "authorization": {
+      "country": "Quốc gia",
+      "authorized": "Được phép làm việc ở đó?",
+      "needsSponsorship": "Cần bảo lãnh thị thực, hiện tại hoặc sau này?",
+      "atLeast18": "Đủ 18 tuổi trở lên?",
+      "backgroundCheck": "Đồng ý kiểm tra lý lịch?",
+      "drugScreening": "Đồng ý xét nghiệm ma túy?",
+      "nonCompete": "Bị ràng buộc bởi thỏa thuận không cạnh tranh?",
+      "nonCompeteDetails": "Chi tiết của thỏa thuận"
+    },
+    "availability": {
+      "salaryAmount": "Mức lương mong muốn",
+      "salaryCurrency": "Tiền tệ (ví dụ VND)",
+      "salaryPeriod": "Lương tính theo",
+      "hourlyRate": "Mức lương theo giờ mong muốn",
+      "startDate": "Ngày sớm nhất có thể bắt đầu",
+      "noticePeriod": "Thời gian báo trước",
+      "relocate": "Sẵn sàng chuyển nơi ở?",
+      "relocateWhere": "Nơi bạn sẽ chuyển đến",
+      "travelPercent": "Mức độ đi công tác bạn chấp nhận (phần trăm thời gian)",
+      "overtime": "Sẵn sàng làm thêm giờ?",
+      "weekends": "Sẵn sàng làm cuối tuần?",
+      "arrangements": "Hình thức làm việc bạn chấp nhận"
+    },
+    "screening": {
+      "heardAbout": "Bạn thường biết đến việc làm qua đâu",
+      "contactMethod": "Cách bạn muốn được liên hệ",
+      "interviewingElsewhere": "Đang phỏng vấn ở nơi khác?"
+    },
+    "answer": {
+      "question": "Câu hỏi",
+      "answer": "Câu trả lời của bạn"
+    },
+    "eeo": {
+      "gender": "Giới tính",
+      "ethnicity": "Chủng tộc hoặc sắc tộc",
+      "disability": "Tình trạng khuyết tật",
+      "veteran": "Tình trạng cựu chiến binh"
+    },
+    "custom": {
+      "question": "Câu hỏi",
+      "answer": "Câu trả lời của bạn"
+    }
+  },
+  "option": {
+    "phoneLabel": {
+      "mobile": "Di động",
+      "home": "Nhà riêng",
+      "work": "Nơi làm việc",
+      "other": "Khác"
+    },
+    "linkType": {
+      "linkedin": "LinkedIn",
+      "github": "GitHub",
+      "portfolio": "Hồ sơ năng lực",
+      "website": "Trang web",
+      "custom": "Khác"
+    },
+    "highestLevel": {
+      "secondary": "Trung học phổ thông hoặc tương đương",
+      "vocational": "Trường nghề hoặc trung cấp",
+      "associate": "Cao đẳng",
+      "bachelor": "Cử nhân",
+      "master": "Thạc sĩ",
+      "doctorate": "Tiến sĩ"
+    },
+    "salaryPeriod": {
+      "year": "Năm",
+      "month": "Tháng",
+      "hour": "Giờ"
+    },
+    "arrangement": {
+      "remote": "Từ xa",
+      "hybrid": "Kết hợp",
+      "onsite": "Tại văn phòng"
+    },
+    "contactMethod": {
+      "email": "Email",
+      "phone": "Gọi điện",
+      "text": "Tin nhắn"
+    },
+    "gender": {
+      "decline": "Không muốn tự xác định",
+      "female": "Nữ",
+      "male": "Nam",
+      "nonbinary": "Phi nhị nguyên giới"
+    },
+    "ethnicity": {
+      "decline": "Không muốn tự xác định",
+      "hispanic_latino": "Người gốc Tây Ban Nha hoặc Latinh",
+      "white": "Người da trắng",
+      "black": "Người da đen hoặc người Mỹ gốc Phi",
+      "asian": "Người châu Á",
+      "native_hawaiian_pacific": "Người Hawaii bản địa hoặc người dân các đảo Thái Bình Dương khác",
+      "american_indian_alaska": "Người Mỹ bản địa hoặc người Alaska bản địa",
+      "two_or_more": "Hai chủng tộc trở lên"
+    },
+    "disability": {
+      "decline": "Không muốn tự xác định",
+      "yes": "Có, tôi bị khuyết tật",
+      "no": "Không, tôi không bị khuyết tật"
+    },
+    "veteran": {
+      "decline": "Không muốn tự xác định",
+      "protected": "Tôi là cựu chiến binh được bảo vệ",
+      "not_protected": "Tôi không phải là cựu chiến binh được bảo vệ"
+    }
+  },
+  "draft": {
+    "button": "Soạn cùng Alex",
+    "writing": "Alex đang soạn bản nháp từ CV và Thông tin của bạn.",
+    "stop": "Dừng",
+    "busy": "Alex đang bận việc khác. Hãy thử lại khi Alex xong việc.",
+    "needsQuestion": "Hãy viết câu hỏi trước, rồi Alex có thể soạn câu trả lời.",
+    "stopped": "Alex đã dừng trước khi bản nháp hoàn thành.",
+    "again": "Thử lại",
+    "title": "Bản nháp của Alex",
+    "problems": "Hãy kiểm tra kỹ bản nháp này. Alex không tìm thấy những điều sau trong CV hoặc Thông tin của bạn: {claims}.",
+    "check": "Hãy đọc và sửa bất cứ điều gì chưa đúng. Không có gì được lưu cho đến khi bạn dùng bản nháp.",
+    "use": "Dùng bản nháp này",
+    "discard": "Bỏ bản nháp",
+    "ready": "Bản nháp của Alex đã sẵn sàng.",
+    "used": "Bản nháp đã nằm trong câu trả lời của bạn. Bạn có thể sửa ở đó.",
+    "discarded": "Đã bỏ bản nháp."
+  }
+}

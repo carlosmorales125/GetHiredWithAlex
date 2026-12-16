@@ -1,0 +1,72 @@
+{
+  "app": {
+    "about": "حول Alex",
+    "services": "الخدمات",
+    "hide": "إخفاء Alex",
+    "hideOthers": "إخفاء الآخرين",
+    "showAll": "إظهار الكل",
+    "quit": "إنهاء Alex"
+  },
+  "file": "ملف",
+  "edit": {
+    "title": "تحرير",
+    "undo": "تراجع",
+    "redo": "إعادة",
+    "cut": "قص",
+    "copy": "نسخ",
+    "paste": "لصق",
+    "pastePlain": "لصق بدون تنسيق",
+    "delete": "حذف",
+    "selectAll": "تحديد الكل"
+  },
+  "view": {
+    "title": "عرض",
+    "larger": "نص أكبر",
+    "smaller": "نص أصغر",
+    "resetSize": "حجم النص العادي",
+    "theme": "المظهر",
+    "themeSystem": "مثل النظام",
+    "themeLight": "فاتح",
+    "themeDark": "داكن",
+    "highContrast": "تباين عالٍ",
+    "language": "اللغة",
+    "languageSystem": "مثل النظام",
+    "fullScreen": "ملء الشاشة",
+    "reload": "إعادة التحميل",
+    "devTools": "أدوات المطوّر"
+  },
+  "window": {
+    "title": "نافذة",
+    "minimize": "تصغير",
+    "zoom": "تكبير/تصغير",
+    "close": "إغلاق النافذة",
+    "front": "إحضار الكل إلى الأمام"
+  },
+  "help": {
+    "title": "مساعدة",
+    "website": "موقع Alex",
+    "privacy": "الخصوصية",
+    "report": "الإبلاغ عن مشكلة"
+  },
+  "startupFailed": {
+    "title": "تعذّر بدء تشغيل Alex",
+    "message": "يُرجى فتح Alex مجددًا. إذا استمر حدوث ذلك، فيُرجى إعادة تشغيل جهاز الكمبيوتر أو إعادة تثبيت Alex. تبقى بياناتك المحفوظة على جهاز الكمبيوتر الخاص بك."
+  },
+  "saveCopy": {
+    "title": "حفظ نسخة",
+    "pdf": "مستند PDF",
+    "docx": "مستند Word"
+  },
+  "tray": {
+    "tooltip": "Alex",
+    "show": "إظهار Alex",
+    "pause": "إيقاف قائمة الانتظار مؤقتًا",
+    "resume": "استئناف قائمة الانتظار",
+    "quit": "إنهاء Alex"
+  },
+  "saveCsv": {
+    "title": "حفظ قائمة الطلبات",
+    "fileType": "جدول بيانات (CSV)",
+    "name": "طلبات Alex.csv"
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "app": {
+    "about": "Alex बद्दल",
+    "services": "सेवा",
+    "hide": "Alex लपवा",
+    "hideOthers": "इतर लपवा",
+    "showAll": "सर्व दाखवा",
+    "quit": "Alex बंद करा"
+  },
+  "file": "फाइल",
+  "edit": {
+    "title": "संपादन",
+    "undo": "पूर्ववत करा",
+    "redo": "पुन्हा करा",
+    "cut": "कट करा",
+    "copy": "कॉपी करा",
+    "paste": "पेस्ट करा",
+    "pastePlain": "फॉरमॅटिंगशिवाय पेस्ट करा",
+    "delete": "हटवा",
+    "selectAll": "सर्व निवडा"
+  },
+  "view": {
+    "title": "दृश्य",
+    "larger": "मोठा मजकूर",
+    "smaller": "लहान मजकूर",
+    "resetSize": "सामान्य मजकूर आकार",
+    "theme": "थीम",
+    "themeSystem": "सिस्टमप्रमाणे",
+    "themeLight": "फिकट",
+    "themeDark": "गडद",
+    "highContrast": "उच्च कॉन्ट्रास्ट",
+    "language": "भाषा",
+    "languageSystem": "सिस्टमप्रमाणे",
+    "fullScreen": "पूर्ण स्क्रीन",
+    "reload": "पुन्हा लोड करा",
+    "devTools": "डेव्हलपर टूल्स"
+  },
+  "window": {
+    "title": "विंडो",
+    "minimize": "लहान करा",
+    "zoom": "झूम",
+    "close": "विंडो बंद करा",
+    "front": "सर्व समोर आणा"
+  },
+  "help": {
+    "title": "मदत",
+    "website": "Alex वेबसाइट",
+    "privacy": "गोपनीयता",
+    "report": "अडचण कळवा"
+  },
+  "startupFailed": {
+    "title": "Alex सुरू होऊ शकले नाही",
+    "message": "Alex पुन्हा उघडा. असे वारंवार होत असल्यास, तुमचा संगणक पुन्हा सुरू करा किंवा Alex पुन्हा इन्स्टॉल करा. तुमचा जतन केलेला डेटा तुमच्या संगणकावरच राहतो."
+  },
+  "saveCopy": {
+    "title": "प्रत जतन करा",
+    "pdf": "PDF दस्तऐवज",
+    "docx": "Word दस्तऐवज"
+  },
+  "tray": {
+    "tooltip": "Alex",
+    "show": "Alex दाखवा",
+    "pause": "रांग थांबवा",
+    "resume": "रांग पुन्हा सुरू करा",
+    "quit": "Alex बंद करा"
+  },
+  "saveCsv": {
+    "title": "अर्जांची यादी जतन करा",
+    "fileType": "स्प्रेडशीट (CSV)",
+    "name": "Alex applications.csv"
+  }
+}

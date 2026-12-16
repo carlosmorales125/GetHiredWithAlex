@@ -1,6 +1,7 @@
 import type { Letter, TailoredResume } from '@shared/application';
 import type { Job } from '@shared/job';
 import { checkClaims, type Claim } from './claims';
+import { notWrittenIn } from './script';
 import { copiedPassages } from './letter-samples';
 import { factsOf, textsIn } from './truth';
 
@@ -31,6 +32,10 @@ const GENERAL = new Set([
   'madam',
   'colleagues',
   'people',
+  // The same in other languages: "Madame, Monsieur", "Estimados Señores", "Yth. Bapak/Ibu".
+  ...'madame monsieur mesdames messieurs señor señora señores señoras senhor senhora senhores senhoras exmos exmo exma exmas prezados prezadas bapak ibu yth quý damen herren'.split(
+    ' ',
+  ),
 ]);
 
 /** What a cover letter claims that the resume and the posting don't back up. */
@@ -86,5 +91,10 @@ export function checkLetter(
     for (const passage of copiedPassages(text, samples))
       claims.push({ kind: 'copied', text: passage });
   }
+  if (letterNotIn(letter, language)) claims.push({ kind: 'language', text: language });
   return claims;
 }
+
+/** Whether a letter isn't in the language asked for. */
+export const letterNotIn = (letter: Letter, language: string) =>
+  notWrittenIn([letter.greeting, ...letter.paragraphs, letter.closing], language);

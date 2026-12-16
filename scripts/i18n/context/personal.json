@@ -1009,7 +1009,8 @@
   "uses": [
    "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
    "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
-  ]
+  ],
+  "note": "Label for the currency of the expected salary, with an example ISO code. The example may be a currency common for speakers of this language (EUR, INR, BRL…)."
  },
  "field.availability.salaryPeriod": {
   "uses": [
@@ -1109,7 +1110,8 @@
   "uses": [
    "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
    "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
-  ]
+  ],
+  "note": "US equal-opportunity forms ask for race or ethnicity together. Keep both ideas; use the words that language's speakers know for these US categories."
  },
  "field.eeo.disability": {
   "uses": [
@@ -1350,7 +1352,8 @@
   "uses": [
    "src/renderer/src/components/personal/item-fields.tsx: {t(`option.${spec.options}.${value}` as never)}",
    "src/renderer/src/components/personal/item-fields.tsx: {t(`option.${spec.options}.${value}` as never)}"
-  ]
+  ],
+  "note": "US equal-opportunity category: two or more races. Keep 'race' in the meaning."
  },
  "option.disability.decline": {
   "uses": [

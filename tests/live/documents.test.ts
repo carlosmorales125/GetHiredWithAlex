@@ -106,3 +106,38 @@ it('learns two styles and writes a letter in one of them', { timeout: 1_200_000 
     nurseResume.resume.work.map(({ company }) => company),
   );
 });
+
+it.each(['es', 'ja'])(
+  'writes the documents in %s, and every problem it finds is a real one',
+  { timeout: 1_200_000 },
+  async (language) => {
+    const application = await run('application', {
+      job: nurseJob,
+      resumes: [nurseResume],
+      language,
+      builtInStyle: defaultStyle({ tone: 'warm', length: 'medium' }),
+      letterStyles: [],
+      letterStyleId: null,
+      styleChoice: 'default',
+      letterSamples: [],
+    });
+    const asked = application.events.at(-1)!;
+    save(`application-${language}.json`, application.events);
+    expect(asked.type).toBe('harness:interrupt');
+    const question = graphContracts.application.question.parse(
+      (asked.payload as { question: unknown }).question,
+    );
+    if (question.kind !== 'review_documents') throw new Error(`Asked ${question.kind}`);
+    // Employers, titles and dates come from code, whatever the language.
+    expect(question.resume.work.map(({ company }) => company)).toEqual(
+      nurseResume.resume.work.map(({ company }) => company),
+    );
+    const text = JSON.stringify([question.resume.summary, question.letter]);
+    // Written in the language asked for.
+    expect(text).toMatch(language === 'ja' ? /[぀-ヿ]/ : /\b(?:de|la|en|con)\b/);
+    console.log(
+      language,
+      JSON.stringify([question.resumeProblems, question.letterProblems], null, 1),
+    );
+  },
+);

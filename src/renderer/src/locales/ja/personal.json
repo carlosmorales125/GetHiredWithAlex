@@ -1,0 +1,361 @@
+{
+  "title": "あなたの情報",
+  "lead": "応募書類で求められる情報を、このコンピューターに保管します。Alex が毎回あなたに尋ねなくてもフォームに入力できるようにするためです。入力する量はお好みでかまいません。",
+  "notEncrypted": "このコンピューターには、Alex が鍵を安全に保管するために使えるシステムのキーチェーンがないため、「あなたの情報」は暗号化されていません。",
+  "import": {
+    "title": "履歴書から情報を取り込む",
+    "lead": "Alex は通常のプログラム処理で履歴書からこれらを読み取ります。保管したくない項目のチェックを外し、残りを追加してください。",
+    "noResume": "先に履歴書を追加すると、Alex がそこから情報を取り込めます。",
+    "resume": "履歴書",
+    "found": "{name} で見つかった情報",
+    "nothing": "この履歴書で Alex が見つけた情報は、すべて「あなたの情報」にあります。",
+    "add": "選んだ情報を追加",
+    "added": "{count, plural, other {「あなたの情報」に # 件の情報を追加しました。}}",
+    "item": {
+      "person": "氏名: {value}",
+      "email": "メール: {value}",
+      "phone": "電話: {value}",
+      "address": "住所: {value}",
+      "link": "リンク: {value}",
+      "job": "職歴: {value}",
+      "school": "学校: {value}",
+      "certification": "資格: {value}",
+      "skill": "スキル: {value}"
+    }
+  },
+  "bank": {
+    "page": "保存した回答",
+    "title": "保存した回答",
+    "lead": "応募書類の質問への回答です。同じ質問がまた出てきたときに Alex が再利用します。会社名を入れると、その会社にだけ使う回答として保管されます。",
+    "saved": "保存した回答",
+    "none": "まだ保存した回答はありません。下で追加するか、フォームで Alex から質問されたときに保存してください。",
+    "search": "保存した回答を検索",
+    "showing": "{count, plural, other {{total} 件中 # 件の回答を表示しています。}}",
+    "byYou": "あなたが入力",
+    "approved": "Alex と作成し、あなたが承認",
+    "used": "{count, plural, =0 {未使用} other {# 回使用}}",
+    "needsQuestion": "変更を保存するには、質問を入力してください。",
+    "company": "この会社のみ(すべての会社に使う場合は空欄)",
+    "deleteMessage": "次にフォームでこの質問が出たとき、Alex はもう一度あなたに尋ねます。",
+    "add": "回答を追加",
+    "save": "回答を保存",
+    "added": "回答を保存しました。"
+  },
+  "pages": "「あなたの情報」のページ",
+  "category": {
+    "contact": {
+      "title": "個人情報",
+      "lead": "氏名、連絡先、作品などへのリンク。"
+    },
+    "employment": {
+      "title": "職歴",
+      "lead": "仕事ごとに 1 項目、新しい順に。"
+    },
+    "education": {
+      "title": "学歴",
+      "lead": "学校、学位、資格、免許。"
+    },
+    "qualifications": {
+      "title": "スキルと能力",
+      "lead": "「このツールの経験は何年ですか?」のような質問には、Alex がこれらとあなたの職歴から回答します。推測は決してしません。"
+    },
+    "eligibility": {
+      "title": "就労資格",
+      "lead": "応募する国ごとの回答。"
+    },
+    "availability": {
+      "title": "勤務条件と給与",
+      "lead": "勤務開始可能日、希望条件、希望する働き方。"
+    },
+    "screening": {
+      "title": "よくある質問",
+      "lead": "多くの応募で求められる回答。"
+    },
+    "answers": {
+      "title": "自由記述の回答",
+      "lead": "「自己紹介をしてください」のような質問へのあなた自身の回答です。Alex はこれらと履歴書、求人をもとに、求人ごとの回答を書きます。"
+    },
+    "eeo": {
+      "title": "属性に関する質問",
+      "lead": "これらの質問への回答は任意で、回答しても応募できるかどうかには影響しません。別の選択をしない限り、すべての回答は「回答しない」になります。Alex がこれらを推測することはなく、どの AI モデルにも送信しません。"
+    },
+    "custom": {
+      "title": "独自の質問",
+      "lead": "セキュリティクリアランスのレベルや運転免許の種類など、ほかに当てはまらないもの。"
+    }
+  },
+  "kind": {
+    "email": "メールアドレス",
+    "phone": "電話番号",
+    "link": "リンク",
+    "job": "職歴",
+    "school": "学校",
+    "certification": "資格・免許",
+    "skill": "スキルとツール",
+    "authorization": "国",
+    "answer": "回答",
+    "custom": "質問",
+    "person": "氏名",
+    "address": "自宅住所",
+    "employment": "職歴について",
+    "education": "最終学歴",
+    "qualifications": "マネジメント経験とリモートワーク"
+  },
+  "add": {
+    "email": "メールアドレスを追加",
+    "phone": "電話番号を追加",
+    "link": "リンクを追加",
+    "job": "職歴を追加",
+    "school": "学校を追加",
+    "certification": "資格・免許を追加",
+    "skill": "スキル・ツールを追加",
+    "authorization": "国を追加",
+    "answer": "回答を追加",
+    "custom": "質問を追加"
+  },
+  "item": {
+    "email": "メール {number}",
+    "phone": "電話 {number}",
+    "link": "リンク {number}",
+    "job": "職歴 {number}",
+    "school": "学校 {number}",
+    "certification": "資格 {number}",
+    "skill": "スキル {number}",
+    "authorization": "国 {number}",
+    "answer": "回答 {number}",
+    "custom": "質問 {number}"
+  },
+  "source": {
+    "typed": "あなたが入力",
+    "resume": "履歴書「{name}」から",
+    "resumeGone": "履歴書から",
+    "application": "応募から保存"
+  },
+  "lastUsed": "最終使用日: {date}",
+  "neverUsed": "未使用",
+  "move": {
+    "up": "上へ移動",
+    "down": "下へ移動"
+  },
+  "delete": {
+    "button": "削除",
+    "title": "この項目を削除しますか?",
+    "message": "このコンピューターの「あなたの情報」から削除されます。",
+    "confirm": "削除",
+    "cancel": "残す",
+    "done": "削除しました。"
+  },
+  "forbidden": "Alex は、公的な身分証明書の番号、生年月日、支払い情報、パスワードを保管しません。フォームでこれらを求められたときは、ご自身で入力してください。",
+  "saveError": "保存できませんでした。値を確認して、もう一度お試しください。",
+  "yes": "はい",
+  "no": "いいえ",
+  "notAnswered": "未回答",
+  "notChosen": "未選択",
+  "year": "年",
+  "month": "月",
+  "anyMonth": "月は不明",
+  "field": {
+    "person": {
+      "firstName": "名",
+      "lastName": "姓",
+      "preferredName": "呼ばれたい名前",
+      "country": "居住国"
+    },
+    "email": {
+      "address": "メールアドレス",
+      "primary": "これを優先して使う"
+    },
+    "phone": {
+      "number": "電話番号",
+      "label": "電話の種類",
+      "primary": "これを優先して使う"
+    },
+    "address": {
+      "street": "番地・建物名",
+      "city": "市区町村",
+      "region": "都道府県・州",
+      "postalCode": "郵便番号",
+      "country": "国"
+    },
+    "link": {
+      "type": "リンクの種類",
+      "label": "名前",
+      "url": "アドレス(URL)"
+    },
+    "job": {
+      "company": "会社",
+      "title": "職種名",
+      "start": "入社",
+      "end": "退社",
+      "current": "現在ここで働いている",
+      "city": "市区町村",
+      "region": "都道府県・州",
+      "responsibilities": "担当業務",
+      "accomplishments": "主な実績",
+      "reasonForLeaving": "退職理由",
+      "supervisorName": "上司の氏名",
+      "supervisorContact": "上司の電話番号またはメール",
+      "mayContact": "この勤務先に連絡してもよいですか?"
+    },
+    "employment": {
+      "currentlyEmployed": "現在就業中ですか?",
+      "yearsOverride": "職務経験の年数(空欄にすると職歴から計算します)",
+      "everTerminated": "解雇されたことがありますか?",
+      "terminationExplanation": "説明(記入したい場合)"
+    },
+    "school": {
+      "school": "学校",
+      "degree": "学位",
+      "field": "専攻・分野",
+      "graduation": "卒業",
+      "expected": "まだ修了していない: 日付は見込み",
+      "gpa": "GPA",
+      "coursework": "関連する履修科目"
+    },
+    "certification": {
+      "name": "名前",
+      "issuer": "発行元",
+      "number": "証明書・免許の番号",
+      "issued": "取得日",
+      "expires": "有効期限"
+    },
+    "education": {
+      "highestLevel": "最終学歴"
+    },
+    "skill": {
+      "name": "スキル、ツール、言語",
+      "years": "経験年数",
+      "lastUsed": "最終使用"
+    },
+    "qualifications": {
+      "managedTeam": "チームを管理したことがありますか?",
+      "teamSize": "最大のチーム人数",
+      "managementYears": "人を管理した年数",
+      "remoteExperience": "リモートで働いたことがありますか?"
+    },
+    "authorization": {
+      "country": "国",
+      "authorized": "その国で働く資格がありますか?",
+      "needsSponsorship": "現在または将来、ビザのスポンサーが必要ですか?",
+      "atLeast18": "18 歳以上ですか?",
+      "backgroundCheck": "経歴調査を受けてもよいですか?",
+      "drugScreening": "薬物検査を受けてもよいですか?",
+      "nonCompete": "競業避止契約に拘束されていますか?",
+      "nonCompeteDetails": "契約の詳細"
+    },
+    "availability": {
+      "salaryAmount": "希望給与",
+      "salaryCurrency": "通貨(例: USD)",
+      "salaryPeriod": "給与の単位",
+      "hourlyRate": "希望時給",
+      "startDate": "最短の勤務開始日",
+      "noticePeriod": "退職予告期間",
+      "relocate": "転居してもよいですか?",
+      "relocateWhere": "転居できる場所",
+      "travelPercent": "受け入れられる出張(時間の割合、%)",
+      "overtime": "残業してもよいですか?",
+      "weekends": "週末に働いてもよいですか?",
+      "arrangements": "受け入れられる働き方"
+    },
+    "screening": {
+      "heardAbout": "求人をふだん知る方法",
+      "contactMethod": "希望する連絡方法",
+      "interviewingElsewhere": "ほかの会社でも面接中ですか?"
+    },
+    "answer": {
+      "question": "質問",
+      "answer": "あなたの回答"
+    },
+    "eeo": {
+      "gender": "性別",
+      "ethnicity": "人種または民族(米国の区分)",
+      "disability": "障害の有無",
+      "veteran": "退役軍人の区分"
+    },
+    "custom": {
+      "question": "質問",
+      "answer": "あなたの回答"
+    }
+  },
+  "option": {
+    "phoneLabel": {
+      "mobile": "携帯",
+      "home": "自宅",
+      "work": "勤務先",
+      "other": "その他"
+    },
+    "linkType": {
+      "linkedin": "LinkedIn",
+      "github": "GitHub",
+      "portfolio": "ポートフォリオ",
+      "website": "ウェブサイト",
+      "custom": "その他"
+    },
+    "highestLevel": {
+      "secondary": "高校卒業またはそれと同等",
+      "vocational": "職業訓練校・専門学校",
+      "associate": "準学士号",
+      "bachelor": "学士号",
+      "master": "修士号",
+      "doctorate": "博士号"
+    },
+    "salaryPeriod": {
+      "year": "年",
+      "month": "月",
+      "hour": "時間"
+    },
+    "arrangement": {
+      "remote": "リモート",
+      "hybrid": "ハイブリッド",
+      "onsite": "出社"
+    },
+    "contactMethod": {
+      "email": "メール",
+      "phone": "電話",
+      "text": "SMS"
+    },
+    "gender": {
+      "decline": "回答しない",
+      "female": "女性",
+      "male": "男性",
+      "nonbinary": "ノンバイナリー"
+    },
+    "ethnicity": {
+      "decline": "回答しない",
+      "hispanic_latino": "ヒスパニックまたはラテン系",
+      "white": "白人",
+      "black": "黒人またはアフリカ系アメリカ人",
+      "asian": "アジア系",
+      "native_hawaiian_pacific": "ハワイ先住民またはその他の太平洋諸島系",
+      "american_indian_alaska": "アメリカ先住民またはアラスカ先住民",
+      "two_or_more": "2 つ以上の人種"
+    },
+    "disability": {
+      "decline": "回答しない",
+      "yes": "はい、障害があります",
+      "no": "いいえ、障害はありません"
+    },
+    "veteran": {
+      "decline": "回答しない",
+      "protected": "保護対象の退役軍人です",
+      "not_protected": "保護対象の退役軍人ではありません"
+    }
+  },
+  "draft": {
+    "button": "Alex と下書き",
+    "writing": "Alex が履歴書と「あなたの情報」をもとに下書きを書いています。",
+    "stop": "停止",
+    "busy": "Alex はほかの作業中です。終わってからもう一度お試しください。",
+    "needsQuestion": "先に質問を入力すると、Alex が回答を下書きできます。",
+    "stopped": "下書きが終わる前に Alex が停止しました。",
+    "again": "再試行",
+    "title": "Alex の下書き",
+    "problems": "この下書きをよく確認してください。次の内容は、Alex が履歴書にも「あなたの情報」にも見つけられませんでした: {claims}。",
+    "check": "読んで、正しくない点を修正してください。使うまでは何も保存されません。",
+    "use": "この下書きを使う",
+    "discard": "下書きを破棄",
+    "ready": "Alex の下書きができました。",
+    "used": "下書きを回答に入れました。そこで変更できます。",
+    "discarded": "下書きを破棄しました。"
+  }
+}

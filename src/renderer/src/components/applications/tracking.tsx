@@ -13,6 +13,7 @@ import { fieldClass, ProblemText } from '@/components/settings/fields';
 import { useAnnounce } from '@/lib/announcer';
 import { useAppearance } from '@/lib/appearance';
 import { useJob } from '@/lib/queries';
+import { ScrollX } from '@/components/scroll-x';
 
 /** Alex works on these, so the user can't change their status yet. */
 const BUSY = new Set(['waiting', 'working', 'applying']);
@@ -143,39 +144,44 @@ function Cost({ application }: { application: ApplicationSummary }) {
 
 function FillLog({ application }: { application: ApplicationSummary }) {
   const { t } = useTranslation('applications');
+  const caption = useId();
   if (application.fillLog.length === 0) return null;
   return (
     <details className="mt-5">
       <summary className="min-h-6 w-fit cursor-pointer font-semibold text-primary underline-offset-4 hover:underline">
         {t('track.fillLog', { count: application.fillLog.length })}
       </summary>
-      <table className="mt-2 w-full text-start">
-        <caption className="sr-only">{t('track.fillLogCaption')}</caption>
-        <thead>
-          <tr>
-            <th scope="col" className="pe-4 text-start">
-              {t('track.field')}
-            </th>
-            <th scope="col" className="pe-4 text-start">
-              {t('track.source')}
-            </th>
-            <th scope="col" className="text-start">
-              {t('track.result')}
-            </th>
-          </tr>
-        </thead>
-        <tbody>
-          {application.fillLog.map((entry, index) => (
-            <tr key={index} className="border-t border-border">
-              <td className="pe-4 align-top">
-                <bdi>{entry.label}</bdi>
-              </td>
-              <td className="pe-4 align-top">{t(`track.sources.${entry.source ?? 'none'}`)}</td>
-              <td className="align-top">{t(`track.results.${entry.status}`)}</td>
+      <ScrollX labelledBy={caption} className="mt-2">
+        <table className="w-full text-start">
+          <caption id={caption} className="sr-only">
+            {t('track.fillLogCaption')}
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col" className="pe-4 text-start">
+                {t('track.field')}
+              </th>
+              <th scope="col" className="pe-4 text-start">
+                {t('track.source')}
+              </th>
+              <th scope="col" className="text-start">
+                {t('track.result')}
+              </th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {application.fillLog.map((entry, index) => (
+              <tr key={index} className="border-t border-border">
+                <td className="pe-4 align-top">
+                  <bdi>{entry.label}</bdi>
+                </td>
+                <td className="pe-4 align-top">{t(`track.sources.${entry.source ?? 'none'}`)}</td>
+                <td className="align-top">{t(`track.results.${entry.status}`)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </ScrollX>
     </details>
   );
 }

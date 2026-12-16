@@ -6,47 +6,7 @@ import { readPdfRuns } from '../fixtures/pdf-text';
 import { startModelServer, type ModelServer } from '../fixtures/local-server';
 import { expect, resize, root, test } from './app';
 import { layoutProblems, showTheme, violationsOn } from './layout';
-
-const developer = JSON.stringify(
-  (
-    JSON.parse(readFileSync(join(root, 'tests/fixtures/resumes/developer.json'), 'utf8')) as {
-      answer: unknown;
-    }
-  ).answer,
-);
-const posting = [
-  'Family Medicine Physician at Magnolia Family Clinic, Macon, GA.',
-  'See patients of all ages in a busy outpatient clinic.',
-  ...physicianJob.requirementsMust,
-  'Nice to have: experience with electronic health records.',
-].join('\n');
-/** What the model says about the developer's resume and this job: nothing fits. */
-const noFit = JSON.stringify({
-  requirements: [1, 2, 3, 4].map((number) => ({
-    number,
-    met: 'no',
-    evidence: '',
-    hard: number < 4,
-  })),
-  transferable: ['Moved 14 services from virtual machines to Kubernetes with no downtime.'],
-});
-
-const letter = JSON.stringify({
-  greeting: 'Dear Hiring Manager,',
-  paragraphs: ['I would like to bring my experience to Magnolia Family Clinic.'],
-  closing: 'Sincerely,',
-});
-
-/** A tailored resume with a number the developer's resume doesn't have. */
-const madeUp = JSON.stringify({
-  label: 'Backend Developer',
-  summary: 'Backend developer with 25 years of experience.',
-  work: [],
-  projects: [],
-  skills: [],
-  changes: ['Wrote a summary for this job.'],
-  gaps: ['Active, unrestricted Georgia medical license'],
-});
+import { developer, letter, madeUp, noFit, posting } from './sample';
 
 let server: ModelServer;
 test.beforeEach(async () => {
@@ -298,7 +258,7 @@ test('puts an earlier version back, and writes both again in another language', 
       const [system, user] = chat.body.messages as { content: string }[];
       return (
         system!.content.startsWith(prompt) &&
-        (JSON.parse(user!.content) as { language: string }).language === 'es'
+        (JSON.parse(user!.content) as { language: string }).language === 'Spanish (es)'
       );
     }).length;
   await expect.poll(() => inSpanish('You write a cover letter')).toBe(1);

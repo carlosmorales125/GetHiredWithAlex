@@ -1,0 +1,72 @@
+{
+  "app": {
+    "about": "Über Alex",
+    "services": "Dienste",
+    "hide": "Alex ausblenden",
+    "hideOthers": "Andere ausblenden",
+    "showAll": "Alle einblenden",
+    "quit": "Alex beenden"
+  },
+  "file": "Datei",
+  "edit": {
+    "title": "Bearbeiten",
+    "undo": "Rückgängig",
+    "redo": "Wiederholen",
+    "cut": "Ausschneiden",
+    "copy": "Kopieren",
+    "paste": "Einfügen",
+    "pastePlain": "Ohne Formatierung einfügen",
+    "delete": "Löschen",
+    "selectAll": "Alles auswählen"
+  },
+  "view": {
+    "title": "Ansicht",
+    "larger": "Größerer Text",
+    "smaller": "Kleinerer Text",
+    "resetSize": "Normale Textgröße",
+    "theme": "Erscheinungsbild",
+    "themeSystem": "Wie das System",
+    "themeLight": "Hell",
+    "themeDark": "Dunkel",
+    "highContrast": "Hoher Kontrast",
+    "language": "Sprache",
+    "languageSystem": "Wie das System",
+    "fullScreen": "Vollbild",
+    "reload": "Neu laden",
+    "devTools": "Entwicklertools"
+  },
+  "window": {
+    "title": "Fenster",
+    "minimize": "Minimieren",
+    "zoom": "Zoomen",
+    "close": "Fenster schließen",
+    "front": "Alle nach vorne bringen"
+  },
+  "help": {
+    "title": "Hilfe",
+    "website": "Alex-Website",
+    "privacy": "Datenschutz",
+    "report": "Problem melden"
+  },
+  "startupFailed": {
+    "title": "Alex konnte nicht starten",
+    "message": "Öffnen Sie Alex erneut. Wenn das weiterhin passiert, starten Sie Ihren Computer neu oder installieren Sie Alex neu. Ihre gespeicherten Daten bleiben auf Ihrem Computer."
+  },
+  "saveCopy": {
+    "title": "Kopie speichern",
+    "pdf": "PDF-Dokument",
+    "docx": "Word-Dokument"
+  },
+  "tray": {
+    "tooltip": "Alex",
+    "show": "Alex anzeigen",
+    "pause": "Warteschlange pausieren",
+    "resume": "Warteschlange fortsetzen",
+    "quit": "Alex beenden"
+  },
+  "saveCsv": {
+    "title": "Liste der Bewerbungen speichern",
+    "fileType": "Tabelle (CSV)",
+    "name": "Alex Bewerbungen.csv"
+  }
+}

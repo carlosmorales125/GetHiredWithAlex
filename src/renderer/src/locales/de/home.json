@@ -1,0 +1,24 @@
+{
+  "title": "Alex ist eingerichtet",
+  "titleProblem": "Alex braucht Ihre Aufmerksamkeit",
+  "lead": "Diese frühe Version prüft, ob alles, was Alex braucht, auf Ihrem Computer funktioniert. Das Anpassen von Lebensläufen und Anschreiben kommt als Nächstes.",
+  "status": {
+    "label": "Status",
+    "version": "Version",
+    "database": "Gespeicherte Daten",
+    "databaseOk": "Funktioniert und ist auf diesem Computer verschlüsselt",
+    "databasePlain": "Funktioniert, ist aber nicht verschlüsselt: Dieser Computer hat keinen Systemschlüsselbund, mit dem Alex den Schlüssel sicher aufbewahren kann",
+    "databaseError": "Kann nicht geöffnet werden. Änderungen, die Sie jetzt vornehmen, gehen verloren, wenn Sie Alex schließen.",
+    "databaseLocked": "Geschlossen, weil Alex den Schlüssel gerade nicht aus dem Schlüsselbund Ihres Systems lesen kann. Entsperren Sie den Schlüsselbund und starten Sie Alex neu. Änderungen, die Sie jetzt vornehmen, gehen verloren, wenn Sie Alex schließen.",
+    "worker": "Hintergrundarbeit",
+    "workerRunning": "Läuft",
+    "workerStarting": "Wird gestartet",
+    "workerRestarting": "Wird neu gestartet",
+    "workerStopped": "Angehalten"
+  },
+  "ping": {
+    "button": "Hintergrundarbeit testen",
+    "success": "Die Hintergrundarbeit hat in {ms, plural, one {# Millisekunde} other {# Millisekunden}} geantwortet.",
+    "failure": "Die Hintergrundarbeit hat nicht geantwortet. Warten Sie ein paar Sekunden und testen Sie erneut."
+  }
+}

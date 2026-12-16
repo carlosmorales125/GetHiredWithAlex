@@ -1,0 +1,24 @@
+{
+  "title": "Alex已设置好",
+  "titleProblem": "Alex需要你处理",
+  "lead": "这个早期版本会检查Alex所需的一切能否在你的电脑上正常运行。定制简历和求职信的功能即将推出。",
+  "status": {
+    "label": "状态",
+    "version": "版本",
+    "database": "已保存的数据",
+    "databaseOk": "正常运行，并已在这台电脑上加密",
+    "databasePlain": "正常运行，但未加密：这台电脑没有可供Alex安全保管密钥的系统钥匙串",
+    "databaseError": "无法打开。关闭Alex后，你现在所做的更改将会丢失。",
+    "databaseLocked": "已关闭，因为Alex目前无法从你的系统钥匙串读取其密钥。请解锁钥匙串并重新启动Alex。关闭Alex后，你现在所做的更改将会丢失。",
+    "worker": "后台工作",
+    "workerRunning": "运行中",
+    "workerStarting": "正在启动",
+    "workerRestarting": "正在重新启动",
+    "workerStopped": "已停止"
+  },
+  "ping": {
+    "button": "测试后台工作",
+    "success": "后台工作在{ms, plural, other {#毫秒}}内作出了响应。",
+    "failure": "后台工作没有响应。请等几秒钟后再测试。"
+  }
+}

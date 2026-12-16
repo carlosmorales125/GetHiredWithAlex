@@ -1,71 +1,9 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import type { ElectronApplication, Page } from '@playwright/test';
+import type { Page } from '@playwright/test';
 import { expect, test } from './app';
+import { addApplications, STATES } from './sample';
 import { showTheme, violationsOn } from './layout';
-
-/** One application in each state the user can see, newest first. */
-const STATES = [
-  ['documents_ready', 'Magnolia Family Clinic', 'Night Nurse'],
-  ['submitted', 'Peach Grove Health', 'Day Nurse'],
-  ['interviewing', 'River Bend Medical', 'Charge Nurse'],
-  ['offer', 'Oak Hill Hospital', 'Nurse Educator'],
-  ['rejected', '=HYPERLINK("http://example.com")', 'School Nurse'],
-  ['not_a_match', 'Pine Street Clinic', 'Surgeon'],
-] as const;
-
-const quote = (text: string) => `'${text.replaceAll("'", "''")}'`;
-
-/** Puts the applications straight into Alex's database, as if Alex had made them. */
-async function addApplications(app: ElectronApplication, userData: string) {
-  const now = Date.now();
-  const sql = STATES.map(([status, company, title], index) => {
-    const job = crypto.randomUUID();
-    const application = crypto.randomUUID();
-    const time = now - index * 60_000;
-    const files = JSON.stringify({
-      folder: join(userData, 'files', title),
-      files: [
-        {
-          kind: 'resume',
-          format: 'pdf',
-          path: join(userData, 'files', title, `${title} resume.pdf`),
-        },
-        {
-          kind: 'letter',
-          format: 'docx',
-          path: join(userData, 'files', title, `${title} letter.docx`),
-        },
-      ],
-    });
-    const structured = JSON.stringify({
-      company,
-      title,
-      location: 'Macon, GA',
-      employmentType: '',
-      responsibilities: [],
-      requirementsMust: ['Active nursing license'],
-      requirementsNice: [],
-      keywords: [],
-      questions: [],
-      language: 'en',
-    });
-    const sent = ['submitted', 'interviewing', 'offer', 'rejected'].includes(status) ? time : null;
-    return `
-      insert into jobs (id, url, page_json, structured_json, problem, run_id, batch, created_at, updated_at)
-        values (${quote(job)}, null, null, ${quote(structured)}, null, null, 'read', ${time}, ${time});
-      insert into applications (id, job_id, status, language, files_json, submitted_at, created_at, updated_at)
-        values (${quote(application)}, ${quote(job)}, ${quote(status)}, 'en',
-          ${status === 'not_a_match' ? 'null' : quote(files)}, ${sent ?? 'null'}, ${time}, ${time});
-      insert into llm_usage (run_id, task, provider, model, prompt_version, cost, created_at)
-        values (${quote(application)}, 'resume', 'openrouter', 'm', 'v1', ${(index + 1) / 100}, ${time});`;
-  }).join('\n');
-  await app.evaluate((_, statements) => globalThis.alexTest.database!.exec(statements), sql);
-  // The page shows what it was told before; it reads everything again on a reload.
-  const page = await app.firstWindow();
-  await page.reload();
-  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-}
 
 const rowsOf = (page: Page) => page.getByRole('table').getByRole('row');
 

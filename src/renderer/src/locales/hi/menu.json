@@ -1,0 +1,72 @@
+{
+  "app": {
+    "about": "Alex के बारे में",
+    "services": "सेवाएँ",
+    "hide": "Alex छिपाएँ",
+    "hideOthers": "अन्य छिपाएँ",
+    "showAll": "सभी दिखाएँ",
+    "quit": "Alex बंद करें"
+  },
+  "file": "फ़ाइल",
+  "edit": {
+    "title": "संपादित करें",
+    "undo": "पूर्ववत करें",
+    "redo": "फिर से करें",
+    "cut": "काटें",
+    "copy": "कॉपी करें",
+    "paste": "पेस्ट करें",
+    "pastePlain": "फ़ॉर्मेटिंग के बिना पेस्ट करें",
+    "delete": "डिलीट करें",
+    "selectAll": "सभी चुनें"
+  },
+  "view": {
+    "title": "देखें",
+    "larger": "बड़ा टेक्स्ट",
+    "smaller": "छोटा टेक्स्ट",
+    "resetSize": "सामान्य टेक्स्ट आकार",
+    "theme": "थीम",
+    "themeSystem": "सिस्टम के अनुसार",
+    "themeLight": "लाइट",
+    "themeDark": "डार्क",
+    "highContrast": "हाई कंट्रास्ट",
+    "language": "भाषा",
+    "languageSystem": "सिस्टम के अनुसार",
+    "fullScreen": "फ़ुल स्क्रीन",
+    "reload": "रीलोड करें",
+    "devTools": "डेवलपर टूल"
+  },
+  "window": {
+    "title": "विंडो",
+    "minimize": "छोटा करें",
+    "zoom": "ज़ूम करें",
+    "close": "विंडो बंद करें",
+    "front": "सभी को सामने लाएँ"
+  },
+  "help": {
+    "title": "सहायता",
+    "website": "Alex वेबसाइट",
+    "privacy": "निजता",
+    "report": "समस्या बताएँ"
+  },
+  "startupFailed": {
+    "title": "Alex शुरू नहीं हो सका",
+    "message": "Alex को फिर से खोलें। अगर ऐसा होता रहे, तो अपना कंप्यूटर रीस्टार्ट करें या Alex को फिर से इंस्टॉल करें। आपका सहेजा हुआ डेटा आपके कंप्यूटर पर ही रहता है।"
+  },
+  "saveCopy": {
+    "title": "एक कॉपी सहेजें",
+    "pdf": "PDF दस्तावेज़",
+    "docx": "Word दस्तावेज़"
+  },
+  "tray": {
+    "tooltip": "Alex",
+    "show": "Alex दिखाएँ",
+    "pause": "कतार रोकें",
+    "resume": "कतार फिर से शुरू करें",
+    "quit": "Alex बंद करें"
+  },
+  "saveCsv": {
+    "title": "आवेदनों की सूची सहेजें",
+    "fileType": "स्प्रेडशीट (CSV)",
+    "name": "Alex applications.csv"
+  }
+}

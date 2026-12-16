@@ -1,0 +1,42 @@
+{
+  "title": "Configurer Alex",
+  "step": "Étape {number} sur {total}",
+  "back": "Retour",
+  "continue": "Continuer",
+  "finish": "Terminer",
+  "skip": "Passer la configuration",
+  "saveError": "Cette étape n’a pas pu être enregistrée. Réessayez.",
+  "welcome": {
+    "title": "Bienvenue",
+    "lead": "Alex est une IA qui vous aide à postuler à des offres d’emploi, à partir des CV que vous avez déjà.",
+    "free": "Alex est une app gratuite et open source, sans système de comptes propre.",
+    "private": "Vos CV sont conservés sur cet ordinateur. Leur texte est envoyé uniquement au modèle d’IA que vous choisissez, après qu’Alex en a retiré les coordonnées trouvées.",
+    "truthful": "Alex compare ce qui a été lu avec votre propre fichier et vous montre tout ce qui est à vérifier. Le dernier mot vous revient.",
+    "next": "La configuration comporte quelques étapes courtes : choisir une IA, ajouter vos CV et, si vous le souhaitez, d’anciennes lettres de motivation. Vous pourrez tout modifier plus tard dans Paramètres."
+  },
+  "ai": {
+    "title": "Choisissez votre IA",
+    "lead": "Alex a besoin d’un modèle d’IA pour fonctionner. Choisissez OpenRouter pour commencer tout de suite. Choisissez un modèle sur votre ordinateur si vous voulez que rien n’en sorte. Vous pouvez utiliser les deux."
+  },
+  "resumes": {
+    "title": "Ajoutez vos CV",
+    "lead": "Ajoutez-en un ou plusieurs. Alex lit chacun d’eux et le transforme en formulaire que vous pouvez corriger."
+  },
+  "letters": {
+    "title": "Ajoutez d’anciennes lettres de motivation (facultatif)",
+    "lead": "Avez-vous des lettres de motivation déjà écrites ? Alex peut apprendre votre façon d’écrire et reprendre votre style. Vous pouvez passer cette étape et ajouter des lettres plus tard dans Paramètres."
+  },
+  "details": {
+    "title": "Ajoutez vos informations (facultatif)",
+    "lead": "Les candidatures demandent sans cesse les mêmes informations. Alex les garde sur cet ordinateur, dans Vos informations, et les remplit pour vous. Voici ce qu’Alex a trouvé dans votre CV."
+  },
+  "ready": {
+    "title": "Alex : tout est prêt",
+    "titleMissing": "C’est presque prêt",
+    "model": "Vous avez configuré un modèle d’IA.",
+    "noModel": "Vous n’avez pas encore de modèle d’IA. Vous pouvez en configurer un dans Paramètres.",
+    "resumes": "{count, plural, one {Vous avez # CV.} other {Vous avez # CV.}}",
+    "noResume": "Vous n’avez pas encore de CV. Vous pouvez en ajouter un sur l’écran CV.",
+    "next": "Ensuite, ouvrez votre CV et vérifiez que tout y est correct."
+  }
+}

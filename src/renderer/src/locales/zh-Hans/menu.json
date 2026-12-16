@@ -1,0 +1,72 @@
+{
+  "app": {
+    "about": "关于Alex",
+    "services": "服务",
+    "hide": "隐藏Alex",
+    "hideOthers": "隐藏其他",
+    "showAll": "全部显示",
+    "quit": "退出Alex"
+  },
+  "file": "文件",
+  "edit": {
+    "title": "编辑",
+    "undo": "撤销",
+    "redo": "重做",
+    "cut": "剪切",
+    "copy": "复制",
+    "paste": "粘贴",
+    "pastePlain": "粘贴为纯文本",
+    "delete": "删除",
+    "selectAll": "全选"
+  },
+  "view": {
+    "title": "视图",
+    "larger": "放大文字",
+    "smaller": "缩小文字",
+    "resetSize": "正常文字大小",
+    "theme": "主题",
+    "themeSystem": "与系统相同",
+    "themeLight": "浅色",
+    "themeDark": "深色",
+    "highContrast": "高对比度",
+    "language": "语言",
+    "languageSystem": "与系统相同",
+    "fullScreen": "全屏",
+    "reload": "重新加载",
+    "devTools": "开发者工具"
+  },
+  "window": {
+    "title": "窗口",
+    "minimize": "最小化",
+    "zoom": "缩放",
+    "close": "关闭窗口",
+    "front": "前置全部窗口"
+  },
+  "help": {
+    "title": "帮助",
+    "website": "Alex网站",
+    "privacy": "隐私",
+    "report": "报告问题"
+  },
+  "startupFailed": {
+    "title": "Alex无法启动",
+    "message": "请重新打开Alex。如果问题反复出现，请重新启动电脑或重新安装Alex。你保存的数据仍会留在你的电脑上。"
+  },
+  "saveCopy": {
+    "title": "保存副本",
+    "pdf": "PDF文档",
+    "docx": "Word文档"
+  },
+  "tray": {
+    "tooltip": "Alex",
+    "show": "显示Alex",
+    "pause": "暂停队列",
+    "resume": "继续队列",
+    "quit": "退出Alex"
+  },
+  "saveCsv": {
+    "title": "保存申请列表",
+    "fileType": "电子表格（CSV）",
+    "name": "Alex申请.csv"
+  }
+}

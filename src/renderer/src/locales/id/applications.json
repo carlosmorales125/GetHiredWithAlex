@@ -1,0 +1,353 @@
+{
+  "prepare": "Siapkan dokumen",
+  "open": "Buka lamaran",
+  "back": "Semua pekerjaan",
+  "gone": "Lamaran ini sudah tidak ada.",
+  "deletedResume": "CV yang sudah Anda hapus",
+  "title": "Lamaran untuk {job}",
+  "problem": {
+    "job_not_ready": "Alex belum selesai membaca pekerjaan ini.",
+    "no_resume": "Tambahkan CV terlebih dahulu. Alex menulis berdasarkan salah satu CV Anda."
+  },
+  "status": {
+    "title": "Kemajuan",
+    "waiting": "Menunggu sampai Alex tidak sibuk.",
+    "working": "Alex sedang mengerjakannya.",
+    "question": "Alex membutuhkan Anda.",
+    "stopped": "Alex berhenti sebelum ini selesai.",
+    "not_a_match": "Anda memutuskan pekerjaan ini tidak cocok.",
+    "documents_ready": "CV dan surat lamaran Anda sudah siap.",
+    "answered": "Jawaban Anda tersimpan. Alex melanjutkan saat tidak sibuk.",
+    "applying": "Alex sedang menyiapkan lamaran.",
+    "applying_yourself": "Lamar di browser Anda, lalu beri tahu Alex setelah Anda mengirimnya.",
+    "submitted": "Anda sudah mengirim lamaran ini.",
+    "interviewing": "Anda sedang dalam tahap wawancara untuk pekerjaan ini.",
+    "offer": "Anda mendapat tawaran kerja.",
+    "rejected": "Pemberi kerja menolak."
+  },
+  "step": {
+    "start": "Memulai.",
+    "assess_fit": "Membandingkan CV Anda dengan persyaratan pekerjaan.",
+    "judge_fit": "Memeriksa temuan model.",
+    "fit_check": "Menyesuaikan CV Anda dengan pekerjaan.",
+    "select_resumes": "Menyesuaikan CV Anda dengan pekerjaan.",
+    "tailor_resume": "Memeriksa CV, lalu menulis surat lamaran.",
+    "check_resume_truth": "Memeriksa CV, lalu menulis surat lamaran.",
+    "write_cover_letter": "Memeriksa surat lamaran.",
+    "check_letter_truth": "Memeriksa surat lamaran.",
+    "review_documents": "Menulis ulang sesuai keinginan Anda.",
+    "pick_letter_style": "Menulis surat lamaran.",
+    "suggest_letter_style": "Menulis surat lamaran.",
+    "choose_letter_style": "Menulis surat lamaran."
+  },
+  "spent": {
+    "none": "Belum ada permintaan AI.",
+    "free": "{count, plural, other {# permintaan AI, gratis.}}",
+    "cost": "{count, plural, other {# permintaan AI, {cost} sejauh ini.}}",
+    "unknown": "{count, plural, other {# permintaan AI. Penyedia tidak menyebutkan biayanya.}}"
+  },
+  "stop": "Hentikan",
+  "continue": "Lanjutkan",
+  "remove": {
+    "button": "Hapus lamaran",
+    "title": "Hapus lamaran ini?",
+    "message": "Pekerjaan ini tetap ada di daftar Anda. Anda dapat menyiapkan dokumen untuknya lagi.",
+    "confirm": "Hapus",
+    "cancel": "Batal"
+  },
+  "error": "Itu tidak berhasil. Coba lagi.",
+  "fit": {
+    "title": "Seberapa cocok CV Anda",
+    "level": {
+      "strong": "Sangat cocok",
+      "partial": "Cukup cocok",
+      "weak": "Kurang cocok",
+      "mismatch": "Ada persyaratan pekerjaan yang tidak terpenuhi",
+      "unknown": "Lowongan tidak mencantumkan persyaratan"
+    },
+    "score": "{score} dari 100",
+    "met": "Yang ditunjukkan CV Anda",
+    "missing": "Yang tidak ditunjukkan CV Anda",
+    "hard": "{requirement} (wajib, tidak dapat dipelajari sambil bekerja)",
+    "partly": "{requirement} (sebagian)",
+    "nice": "{requirement} (nilai tambah)",
+    "evidence": "CV Anda menyebutkan: {evidence}",
+    "transferable": "Dapat membantu: {items}",
+    "chosen": "Alex menulis berdasarkan CV {resume}.",
+    "about": "Alex membandingkan CV Anda hanya dengan apa yang diminta lowongan, tidak pernah dengan apa pun tentang siapa diri Anda."
+  },
+  "fitCheck": {
+    "title": "Tidak ada CV Anda yang memenuhi semua persyaratan pekerjaan ini",
+    "lead": "Anda dapat menambahkan CV yang menunjukkannya, tetap melanjutkan, atau meninggalkan pekerjaan ini.",
+    "pick": "CV yang digunakan untuk melanjutkan",
+    "continue": "Lanjutkan dengan CV ini",
+    "reassess": "Periksa lagi dengan CV saya",
+    "reassessHint": "Sudah menambahkan atau mengubah CV? Alex membandingkan semuanya lagi.",
+    "addResume": "Tambahkan CV",
+    "decline": "Tidak cocok",
+    "noResume": "Anda tidak punya CV yang dapat digunakan Alex. Tambahkan satu, lalu periksa lagi."
+  },
+  "news": {
+    "question": "Alex membutuhkan Anda untuk {job}.",
+    "documents_ready": "Dokumen untuk {job} sudah siap.",
+    "failed": "Alex tidak dapat menyelesaikan {job}."
+  },
+  "review": {
+    "title": "Periksa dokumen Anda",
+    "lead": "Alex menulis dokumen ini berdasarkan CV {resume}. Ubah apa pun yang Anda mau; perubahan Anda disimpan saat Anda mengetik. Tidak ada berkas yang dibuat sampai Anda menyetujuinya.",
+    "problems": {
+      "title": "Orang yang tidak disebut dalam lowongan: {text}",
+      "lead": "CV Anda tidak menunjukkan hal-hal ini. Perbaiki atau hapus setiap hal yang tidak benar.",
+      "resume": "Di CV",
+      "letter": "Di surat lamaran",
+      "number": "Angka {text}",
+      "name": "{text}",
+      "skill": "Keahlian {text}",
+      "placeholder": "{text}, yang tidak mewakili apa pun di CV Anda",
+      "entry": "Bagian CV Anda yang tidak ada ({text})",
+      "heading": "Alex tidak dapat memastikan hal-hal ini",
+      "copied": "Kata-kata yang diambil dari salah satu surat lama Anda: “{text}”. Sampaikan dengan kata-kata baru.",
+      "language": "Tidak ditulis dalam {text}: edit, atau minta Alex menulisnya lagi."
+    },
+    "changes": "Yang diubah Alex",
+    "gaps": "Yang diminta pekerjaan tetapi tidak ditunjukkan CV Anda",
+    "gapsHint": "Alex tidak menambahkan hal-hal ini. Jika Anda memilikinya, tambahkan sendiri.",
+    "resume": "CV Anda untuk pekerjaan ini",
+    "label": "Jabatan",
+    "summary": "Ringkasan",
+    "base": "CV Anda sebelumnya",
+    "baseGone": "CV yang menjadi dasar Alex sudah tidak ada.",
+    "letter": "Surat lamaran",
+    "greeting": "Salam pembuka",
+    "paragraphs": "Paragraf",
+    "paragraph": "Paragraf {number}",
+    "addParagraph": "Tambahkan paragraf",
+    "closing": "Salam penutup",
+    "rewrite": {
+      "resumeTitle": "Minta Alex menulis ulang CV",
+      "letterTitle": "Minta Alex menulis ulang surat lamaran",
+      "wish": "Apa yang perlu diubah Alex? (opsional)",
+      "part": "Bagian mana",
+      "whole": "Seluruh CV",
+      "summary": "Ringkasan",
+      "work": "Pengalaman kerja",
+      "projects": "Proyek",
+      "skills": "Keahlian",
+      "resume": "Tulis ulang CV",
+      "letter": "Tulis ulang surat",
+      "keeps": "Perubahan Anda pada dokumen lainnya tetap disimpan."
+    },
+    "approve": "Setujui dokumen",
+    "approved": "Disetujui.",
+    "versions": {
+      "title": "Versi sebelumnya",
+      "resume": "CV",
+      "letter": "Surat lamaran",
+      "alex": "{kind}, versi {number}, ditulis oleh Alex, {time}",
+      "you": "{kind}, versi {number}, diubah oleh Anda, {time}",
+      "use": "Gunakan versi ini",
+      "used": "{kind}, versi {number}, kembali ke formulir."
+    },
+    "switch": {
+      "title": "Mulai lagi dari CV lain atau dalam bahasa lain",
+      "resume": "CV yang menjadi dasar tulisan",
+      "language": "Bahasa dokumen",
+      "button": "Tulis ulang keduanya",
+      "lead": "Alex menulis ulang CV dan surat lamaran. Versi Anda sejauh ini tetap ada di daftar di atas."
+    },
+    "style": {
+      "used": "Surat ini ditulis dengan gaya {style}.",
+      "reason": "Alex memilih {style} untuk pekerjaan ini: {reason}",
+      "title": "Tulis surat dengan gaya lain",
+      "lead": "Alex hanya menulis ulang surat lamaran. CV Anda tetap seperti yang Anda tinggalkan.",
+      "label": "Gaya",
+      "button": "Tulis surat dengan gaya ini"
+    }
+  },
+  "files": {
+    "title": "Dokumen Anda",
+    "lead": "Alex menyimpannya di komputer ini, sebagai berkas PDF dan Word. Anda dapat mengirimnya sendiri, atau membukanya untuk membaca sekali lagi.",
+    "writing": "Menyimpan dokumen Anda…",
+    "failed": "Alex tidak dapat menyimpan berkas. Pastikan disk Anda tidak penuh, lalu coba lagi.",
+    "retry": "Coba lagi",
+    "resume": "CV",
+    "letter": "Surat lamaran",
+    "pdf": "PDF",
+    "docx": "Word",
+    "item": "{document}, {format}",
+    "open": "Buka",
+    "saveCopy": "Simpan salinan",
+    "show": "Tampilkan di folder",
+    "saved": "Salinan telah disimpan.",
+    "openFailed": "Berkas ini tidak dapat dibuka. Mungkin sudah dipindahkan atau dihapus.",
+    "saveFailed": "Salinan tidak dapat disimpan. Coba folder lain.",
+    "edit": "Ubah dokumen",
+    "editHint": "Alex membukanya lagi untuk ditinjau. Berkas akan diganti saat Anda menyetujuinya."
+  },
+  "chooseStyle": {
+    "title": "Gaya mana untuk surat ini?",
+    "lead": "Anda meminta untuk memilih gaya untuk setiap surat. Alex menulis surat setelah Anda memilih satu.",
+    "legend": "Gaya",
+    "default": "{name} (digunakan secara default)",
+    "button": "Tulis surat"
+  },
+  "apply": {
+    "title": "Lamar",
+    "never": "Alex tidak pernah mengirim lamaran. Anda memeriksanya dan mengklik Kirim sendiri.",
+    "start": "Lamar pekerjaan ini",
+    "busy": "Alex sedang mengerjakan hal lain. Coba lagi setelah selesai.",
+    "choose": "Bagaimana Anda ingin melamar?",
+    "agent": "Isikan untuk saya",
+    "myself": "Saya akan melamar sendiri",
+    "cancel": "Batal",
+    "opened": "Pekerjaan ini terbuka di browser Anda. Lamar di sana dengan berkas di atas, lalu kembali dan beri tahu Alex.",
+    "noLink": "Lamar di situs pekerjaan itu sendiri dengan berkas di atas, lalu kembali dan beri tahu Alex.",
+    "openAgain": "Buka pekerjaan lagi",
+    "sent": "Saya sudah mengirimnya",
+    "notNow": "Jangan sekarang",
+    "submitted": "Anda mengirim lamaran ini pada {date}.",
+    "news": {
+      "sent": "Ditandai sebagai terkirim.",
+      "notNow": "Anda dapat melamar nanti."
+    },
+    "cheaper": {
+      "title": "Isi dengan biaya lebih rendah menggunakan model lain",
+      "lead": "Model OpenRouter ini juga dapat mengisi formulir, dengan biaya lebih rendah daripada model yang Anda pilih. Harga adalah harga OpenRouter saat ini; model yang lebih murah mungkin membuat lebih banyak kesalahan, dan bagaimanapun juga Anda memeriksa setiap formulir.",
+      "cost": "sekitar {cost} untuk satu lamaran",
+      "use": "Gunakan untuk mengisi formulir",
+      "used": "Alex sekarang mengisi formulir dengan {model}."
+    }
+  },
+  "agent": {
+    "step": {
+      "working": "Alex sedang mengerjakan formulir.",
+      "download_browser": "Mengunduh browser. Ini dapat memakan waktu beberapa menit.",
+      "open_page": "Membuka halaman lamaran.",
+      "snapshot_page": "Membaca halaman.",
+      "plan_step": "Menentukan isi setiap kolom.",
+      "execute_action": "Mengisi formulir.",
+      "draft_answer": "Menulis draf jawaban.",
+      "choose_next": "Menentukan cara melanjutkan."
+    },
+    "dontType": "Alex bekerja di jendela browser milik Alex sendiri. Jangan sentuh jendela itu sampai Alex meminta bantuan Anda.",
+    "spent": "Terpakai sejauh ini: {spent} dari batas {limit}",
+    "spentNoLimit": "Terpakai sejauh ini: {spent}",
+    "meter": "Biaya sejauh ini dibandingkan batas",
+    "stop": "Hentikan pengisian",
+    "continue": "Lanjutkan",
+    "download": {
+      "title": "Alex membutuhkan browser",
+      "text": "Chrome dan Edge tidak ada di komputer ini. Alex dapat mengunduh Chromium, browser gratis berukuran sekitar 150 MB, yang hanya digunakan untuk mengisi lamaran. Browser ini diunduh sekali, dari server Playwright.",
+      "yes": "Unduh Chromium"
+    },
+    "ask": {
+      "missing": "Alex tidak punya jawaban untuk kolom wajib ini.",
+      "unknown": "Alex tidak tahu apa yang ditanyakan kolom wajib ini.",
+      "no_option": "Tidak ada pilihan yang cocok dengan Data Anda.",
+      "blocked": "Alex tidak dapat mengisi kolom ini dari Data Anda.",
+      "did_not_stick": "Halaman tidak menyimpan apa yang diketik Alex.",
+      "pick": "Pilih jawaban",
+      "useAndSave": "Gunakan dan simpan untuk lain kali",
+      "useOnce": "Gunakan untuk lamaran ini saja",
+      "skip": "Lewati kolom ini",
+      "saveInDetails": "Untuk menggunakan jawaban ini lain kali, tambahkan di layar Data Anda."
+    },
+    "drafts": {
+      "title": "Periksa draf jawaban dari Alex",
+      "hint": "Alex menulis jawaban ini dari data Anda. Ubah apa pun yang Anda mau. Catatan dalam kurung adalah tempat untuk contoh Anda sendiri. Tidak ada yang diketik sampai Anda menggunakannya.",
+      "unchecked": "Alex tidak dapat mencocokkan hal-hal ini dengan data Anda. Baca dengan cermat:",
+      "leaveOut": "Biarkan yang ini kosong",
+      "use": "Gunakan jawaban ini"
+    },
+    "takeover": {
+      "title": "Alex membutuhkan Anda di jendela browser",
+      "sign_in": "Halaman ini meminta Anda masuk atau membuat akun. Lakukan sendiri di jendela browser, lalu lanjutkan.",
+      "captcha": "Halaman ini ingin memastikan bahwa Anda manusia. Lakukan di jendela browser, lalu lanjutkan.",
+      "unknown_button": "Alex tidak yakin apa fungsi tombol berikutnya. Jika memang benar, klik sendiri, lalu lanjutkan.",
+      "domain": "Lamaran pindah ke situs web lain. Pastikan itu benar, lalu lanjutkan.",
+      "stuck": "Alex tidak tahu cara melanjutkan. Lanjutkan sendiri ke langkah berikutnya di jendela browser, lalu lanjutkan.",
+      "browser_failed": "Browser berhenti. Lanjutkan untuk membukanya lagi."
+    },
+    "budget": {
+      "text": "Alex sudah memakai {spent} dari batas {limit} untuk lamaran ini.",
+      "goOn": "Lanjutkan",
+      "stop": "Berhenti di sini"
+    },
+    "review": {
+      "final": "Alex berhenti sebelum mengirim.",
+      "finished": "Alex sudah mengisi apa yang dapat diisi.",
+      "budget": "Alex mencapai batas biaya dan berhenti.",
+      "stopped": "Alex berhenti mengisi.",
+      "check": "Periksa setiap jawaban di jendela browser, perbaiki apa pun yang salah, lalu klik Kirim sendiri di sana.",
+      "caption": "Yang diisi Alex, dan asal setiap jawaban",
+      "field": "Kolom",
+      "value": "Jawaban",
+      "from": "Asal"
+    },
+    "source": {
+      "personal": "Data Anda",
+      "answer_bank": "Jawaban tersimpan",
+      "calculation": "Dihitung dari Data Anda",
+      "user": "Anda",
+      "draft": "Draf yang Anda periksa",
+      "file": "Dokumen Anda",
+      "none": "Tidak diisi"
+    },
+    "status": {
+      "skipped": "Dibiarkan kosong",
+      "blocked": "Tidak diisi: Alex tidak pernah mengetik ini",
+      "failed": "Tidak dapat diisi"
+    },
+    "news": {
+      "saved": "Disimpan untuk lain kali."
+    },
+    "failed": "Alex tidak dapat selesai mengisi formulir.",
+    "tryAgain": "Coba lagi"
+  },
+  "track": {
+    "title": "Hasilnya",
+    "statusLabel": "Status",
+    "status": {
+      "none": "Belum dikirim",
+      "submitted": "Terkirim",
+      "interviewing": "Wawancara",
+      "offer": "Tawaran kerja",
+      "rejected": "Ditolak",
+      "not_a_match": "Tidak cocok"
+    },
+    "statusBusy": "Anda dapat mengubah ini setelah Alex selesai mengerjakannya.",
+    "statusSaved": "Status diubah menjadi {status}.",
+    "statusError": "Alex tidak dapat mengubah status. Coba lagi setelah Alex selesai mengerjakannya.",
+    "notes": "Catatan",
+    "notesHint": "Hanya untuk Anda, misalnya dengan siapa Anda berbicara dan kapan. Disimpan saat Anda mengetik, dan tidak pernah dikirim ke model AI.",
+    "notesError": "Catatan Anda tidak dapat disimpan. Catatan tetap ada di sini; coba ketik lagi.",
+    "cost": "Biayanya",
+    "costNone": "Tidak ada yang diketahui Alex. Model di komputer Anda tidak memerlukan biaya.",
+    "costReading": "Membaca lowongan",
+    "costDocuments": "CV dan surat lamaran",
+    "costAgent": "Mengisi formulir",
+    "costTotal": "Total",
+    "fillLog": "{count, plural, other {Yang diisi Alex terakhir kali (# kolom)}}",
+    "fillLogCaption": "Kolom-kolom formulir, asal setiap jawaban, dan apa yang terjadi. Jawabannya sendiri tidak disimpan di sini.",
+    "field": "Kolom",
+    "source": "Jawaban dari",
+    "result": "Yang terjadi",
+    "sources": {
+      "personal": "Data Anda",
+      "answer_bank": "Jawaban tersimpan",
+      "calculation": "Dihitung oleh Alex",
+      "user": "Jawaban Anda",
+      "draft": "Draf yang Anda tinjau",
+      "file": "Dokumen Anda",
+      "none": "Tidak ada"
+    },
+    "results": {
+      "filled": "Terisi",
+      "skipped": "Disisakan untuk Anda",
+      "blocked": "Ditolak oleh Alex",
+      "failed": "Halaman tidak menerimanya"
+    },
+    "job": "Tentang pekerjaan",
+    "requirements": "Persyaratan pekerjaan"
+  }
+}

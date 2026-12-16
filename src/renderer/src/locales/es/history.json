@@ -1,0 +1,52 @@
+{
+  "title": "Historial",
+  "lead": "Cada solicitud que empezaste, cómo fue y cuánto costó.",
+  "empty": "Aún no hay solicitudes. Cuando Alex prepare documentos para un empleo, la solicitud aparecerá aquí.",
+  "totals": {
+    "title": "Totales",
+    "week": "Esta semana",
+    "month": "Este mes",
+    "added": "Empezadas",
+    "sent": "Enviadas",
+    "cost": "Costo"
+  },
+  "filter": "Mostrar",
+  "filters": {
+    "all": "Todas las solicitudes",
+    "in_progress": "En curso",
+    "submitted": "Enviadas",
+    "interviewing": "En entrevistas",
+    "offer": "Con oferta",
+    "rejected": "Rechazadas",
+    "not_a_match": "No encajan"
+  },
+  "search": "Buscar por empleo o empresa",
+  "count": "{shown, plural, one {Se muestra # de {total, number}} other {Se muestran # de {total, number}}}",
+  "caption": "Tus solicitudes, de la más reciente a la más antigua",
+  "column": {
+    "job": "Empleo",
+    "company": "Empresa",
+    "status": "Estado",
+    "added": "Empezada",
+    "sent": "Enviada",
+    "cost": "Costo (dólares estadounidenses)",
+    "notes": "Notas"
+  },
+  "status": {
+    "waiting": "En espera",
+    "working": "Alex está trabajando en ella",
+    "documents_ready": "Documentos listos",
+    "applying": "Postulando",
+    "submitted": "Enviada",
+    "interviewing": "En entrevistas",
+    "offer": "Oferta",
+    "rejected": "Rechazada",
+    "not_a_match": "No encaja"
+  },
+  "notSent": "Aún no",
+  "csv": {
+    "button": "Guardar como hoja de cálculo (CSV)",
+    "saved": "La lista está guardada.",
+    "error": "Alex no pudo guardar la lista. Prueba con otra carpeta."
+  }
+}

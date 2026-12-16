@@ -1,0 +1,20 @@
+{
+  "resume": "السيرة الذاتية",
+  "coverLetter": "خطاب التقديم",
+  "dates": "{start} – {end}",
+  "section": {
+    "summary": "الملخص",
+    "work": "الخبرة",
+    "education": "التعليم",
+    "skills": "المهارات",
+    "projects": "المشاريع",
+    "certifications": "التراخيص والشهادات",
+    "awards": "الجوائز",
+    "languages": "اللغات",
+    "other": "المزيد"
+  },
+  "degree": "{degree}، {field}",
+  "titleAt": "{title}، {place}",
+  "skillGroup": "{name}: {skills}",
+  "languageLevel": "{language}: {level}"
+}

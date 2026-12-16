@@ -1,0 +1,24 @@
+{
+  "title": "Alex: tudo configurado",
+  "titleProblem": "Alex precisa da sua atenção",
+  "lead": "Esta versão inicial verifica se tudo o que Alex precisa funciona no seu computador. A adaptação de currículos e cartas de apresentação vem a seguir.",
+  "status": {
+    "label": "Estado",
+    "version": "Versão",
+    "database": "Dados guardados",
+    "databaseOk": "A funcionar e encriptados neste computador",
+    "databasePlain": "A funcionar, mas não encriptados: este computador não tem um porta-chaves do sistema que Alex possa usar para guardar a chave em segurança",
+    "databaseError": "Não é possível abrir. As alterações que fizer agora perdem-se quando fechar Alex.",
+    "databaseLocked": "Fechados, porque Alex não consegue ler a chave no porta-chaves do sistema neste momento. Desbloqueie o porta-chaves e reinicie Alex. As alterações que fizer agora perdem-se quando fechar Alex.",
+    "worker": "Trabalho em segundo plano",
+    "workerRunning": "Em execução",
+    "workerStarting": "A iniciar",
+    "workerRestarting": "A reiniciar",
+    "workerStopped": "Parado"
+  },
+  "ping": {
+    "button": "Testar o trabalho em segundo plano",
+    "success": "O trabalho em segundo plano respondeu em {ms, plural, one {# milissegundo} other {# milissegundos}}.",
+    "failure": "O trabalho em segundo plano não respondeu. Aguarde alguns segundos e teste novamente."
+  }
+}

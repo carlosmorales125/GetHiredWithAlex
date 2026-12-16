@@ -1,0 +1,353 @@
+{
+  "prepare": "Chuẩn bị tài liệu",
+  "open": "Mở hồ sơ ứng tuyển",
+  "back": "Tất cả việc làm",
+  "gone": "Hồ sơ ứng tuyển này không còn tồn tại.",
+  "deletedResume": "Một CV bạn đã xóa",
+  "title": "Hồ sơ ứng tuyển cho {job}",
+  "problem": {
+    "job_not_ready": "Alex chưa đọc xong việc làm này.",
+    "no_resume": "Hãy thêm CV trước. Alex viết dựa trên một CV của bạn."
+  },
+  "status": {
+    "title": "Tiến độ",
+    "waiting": "Đang chờ đến khi Alex rảnh.",
+    "working": "Alex đang xử lý.",
+    "question": "Alex cần bạn.",
+    "stopped": "Alex đã dừng trước khi xong việc này.",
+    "not_a_match": "Bạn đã quyết định việc làm này không phù hợp.",
+    "documents_ready": "CV và thư xin việc của bạn đã sẵn sàng.",
+    "answered": "Câu trả lời của bạn đã được lưu. Alex sẽ tiếp tục khi rảnh.",
+    "applying": "Alex đang chuẩn bị hồ sơ ứng tuyển.",
+    "applying_yourself": "Hãy ứng tuyển trong trình duyệt, rồi báo cho Alex khi bạn đã gửi.",
+    "submitted": "Bạn đã gửi hồ sơ ứng tuyển này.",
+    "interviewing": "Bạn đang phỏng vấn cho việc làm này.",
+    "offer": "Bạn đã nhận được lời mời làm việc.",
+    "rejected": "Nhà tuyển dụng đã từ chối."
+  },
+  "step": {
+    "start": "Đang bắt đầu.",
+    "assess_fit": "Đang so sánh CV của bạn với yêu cầu của việc làm.",
+    "judge_fit": "Đang kiểm tra những gì mô hình tìm thấy.",
+    "fit_check": "Đang điều chỉnh CV của bạn cho phù hợp với việc làm.",
+    "select_resumes": "Đang điều chỉnh CV của bạn cho phù hợp với việc làm.",
+    "tailor_resume": "Đang kiểm tra CV, sau đó viết thư xin việc.",
+    "check_resume_truth": "Đang kiểm tra CV, sau đó viết thư xin việc.",
+    "write_cover_letter": "Đang kiểm tra thư xin việc.",
+    "check_letter_truth": "Đang kiểm tra thư xin việc.",
+    "review_documents": "Đang viết lại theo mong muốn của bạn.",
+    "pick_letter_style": "Đang viết thư xin việc.",
+    "suggest_letter_style": "Đang viết thư xin việc.",
+    "choose_letter_style": "Đang viết thư xin việc."
+  },
+  "spent": {
+    "none": "Chưa có yêu cầu AI nào.",
+    "free": "{count, plural, other {# yêu cầu AI, miễn phí.}}",
+    "cost": "{count, plural, other {# yêu cầu AI, đến nay là {cost}.}}",
+    "unknown": "{count, plural, other {# yêu cầu AI. Nhà cung cấp không cho biết chi phí.}}"
+  },
+  "stop": "Dừng",
+  "continue": "Tiếp tục",
+  "remove": {
+    "button": "Xóa hồ sơ ứng tuyển",
+    "title": "Xóa hồ sơ ứng tuyển này?",
+    "message": "Việc làm vẫn nằm trong danh sách của bạn. Bạn có thể chuẩn bị lại tài liệu cho việc làm này.",
+    "confirm": "Xóa",
+    "cancel": "Hủy"
+  },
+  "error": "Không thực hiện được. Hãy thử lại.",
+  "fit": {
+    "title": "Mức độ phù hợp của CV",
+    "level": {
+      "strong": "Rất phù hợp",
+      "partial": "Phù hợp một phần",
+      "weak": "Ít phù hợp",
+      "mismatch": "Thiếu một yêu cầu bắt buộc của việc làm",
+      "unknown": "Tin tuyển dụng không nêu yêu cầu nào"
+    },
+    "score": "{score} trên 100",
+    "met": "Những gì CV của bạn thể hiện",
+    "missing": "Những gì CV của bạn chưa thể hiện",
+    "hard": "{requirement} (bắt buộc, không thể học trong lúc làm việc)",
+    "partly": "{requirement} (một phần)",
+    "nice": "{requirement} (ưu tiên)",
+    "evidence": "CV của bạn ghi: {evidence}",
+    "transferable": "Có thể giúp ích: {items}",
+    "chosen": "Alex viết dựa trên CV {resume}.",
+    "about": "Alex chỉ so sánh CV của bạn với những gì tin tuyển dụng yêu cầu, không bao giờ với bất cứ điều gì về con người bạn."
+  },
+  "fitCheck": {
+    "title": "Không CV nào của bạn có đủ mọi yêu cầu của việc làm này",
+    "lead": "Bạn có thể thêm một CV thể hiện yêu cầu đó, vẫn tiếp tục, hoặc bỏ qua việc làm này.",
+    "pick": "CV dùng để tiếp tục",
+    "continue": "Tiếp tục với CV này",
+    "reassess": "Xem lại với các CV của tôi",
+    "reassessHint": "Bạn đã thêm hoặc sửa CV? Alex sẽ so sánh lại tất cả.",
+    "addResume": "Thêm CV",
+    "decline": "Không phù hợp",
+    "noResume": "Bạn chưa có CV nào Alex có thể dùng. Hãy thêm một CV, rồi xem lại."
+  },
+  "news": {
+    "question": "Alex cần bạn cho {job}.",
+    "documents_ready": "Tài liệu cho {job} đã sẵn sàng.",
+    "failed": "Alex không hoàn thành được {job}."
+  },
+  "review": {
+    "title": "Kiểm tra tài liệu của bạn",
+    "lead": "Alex đã viết những tài liệu này dựa trên CV {resume}. Bạn có thể thay đổi bất cứ điều gì; thay đổi được lưu ngay khi bạn gõ. Chưa có tệp nào được tạo cho đến khi bạn duyệt.",
+    "problems": {
+      "title": "Một người mà tin tuyển dụng không nêu tên: {text}",
+      "lead": "CV của bạn không thể hiện những điều này. Hãy sửa hoặc bỏ từng điều không đúng.",
+      "resume": "Trong CV",
+      "letter": "Trong thư xin việc",
+      "number": "Con số {text}",
+      "name": "{text}",
+      "skill": "Kỹ năng {text}",
+      "placeholder": "{text}, không tương ứng với điều gì trong CV của bạn",
+      "entry": "Một phần không có trong CV của bạn ({text})",
+      "heading": "Alex không xác nhận được những điều này",
+      "copied": "Câu chữ lấy từ một thư cũ của bạn: “{text}”. Hãy diễn đạt bằng từ ngữ mới.",
+      "language": "Không được viết bằng {text}: hãy sửa, hoặc nhờ Alex viết lại."
+    },
+    "changes": "Những gì Alex đã thay đổi",
+    "gaps": "Những yêu cầu của việc làm mà CV của bạn chưa thể hiện",
+    "gapsHint": "Alex không thêm những điều này. Nếu bạn có, hãy tự thêm vào.",
+    "resume": "CV của bạn cho việc làm này",
+    "label": "Dòng tiêu đề",
+    "summary": "Tóm tắt",
+    "base": "CV ban đầu của bạn",
+    "baseGone": "CV mà Alex dùng để bắt đầu không còn tồn tại.",
+    "letter": "Thư xin việc",
+    "greeting": "Lời chào",
+    "paragraphs": "Các đoạn",
+    "paragraph": "Đoạn {number}",
+    "addParagraph": "Thêm đoạn",
+    "closing": "Lời kết",
+    "rewrite": {
+      "resumeTitle": "Nhờ Alex viết lại CV",
+      "letterTitle": "Nhờ Alex viết lại thư xin việc",
+      "wish": "Alex nên thay đổi điều gì? (không bắt buộc)",
+      "part": "Phần nào",
+      "whole": "Toàn bộ CV",
+      "summary": "Tóm tắt",
+      "work": "Kinh nghiệm làm việc",
+      "projects": "Dự án",
+      "skills": "Kỹ năng",
+      "resume": "Viết lại CV",
+      "letter": "Viết lại thư",
+      "keeps": "Những thay đổi của bạn ở tài liệu còn lại vẫn được giữ."
+    },
+    "approve": "Duyệt tài liệu",
+    "approved": "Đã duyệt.",
+    "versions": {
+      "title": "Các phiên bản trước",
+      "resume": "CV",
+      "letter": "Thư xin việc",
+      "alex": "{kind}, phiên bản {number}, do Alex viết, {time}",
+      "you": "{kind}, phiên bản {number}, do bạn sửa, {time}",
+      "use": "Dùng phiên bản này",
+      "used": "{kind}, phiên bản {number}, đã được đưa trở lại biểu mẫu."
+    },
+    "switch": {
+      "title": "Bắt đầu lại từ một CV khác hoặc bằng ngôn ngữ khác",
+      "resume": "CV dùng để viết",
+      "language": "Ngôn ngữ của tài liệu",
+      "button": "Viết lại cả hai",
+      "lead": "Alex sẽ viết lại cả CV và thư xin việc. Các phiên bản hiện có của bạn vẫn nằm trong danh sách ở trên."
+    },
+    "style": {
+      "used": "Thư được viết theo {style}.",
+      "reason": "Alex đã chọn {style} cho việc làm này: {reason}",
+      "title": "Viết thư theo phong cách khác",
+      "lead": "Alex chỉ viết lại thư xin việc. CV của bạn vẫn giữ nguyên như bạn đã để.",
+      "label": "Phong cách",
+      "button": "Viết thư theo phong cách này"
+    }
+  },
+  "files": {
+    "title": "Tài liệu của bạn",
+    "lead": "Alex đã lưu các tài liệu trên máy tính này, dưới dạng tệp PDF và Word. Bạn có thể tự gửi đi, hoặc mở ra để đọc lại.",
+    "writing": "Đang lưu tài liệu của bạn…",
+    "failed": "Alex không lưu được các tệp. Hãy kiểm tra ổ đĩa chưa đầy, rồi thử lại.",
+    "retry": "Thử lại",
+    "resume": "CV",
+    "letter": "Thư xin việc",
+    "pdf": "PDF",
+    "docx": "Word",
+    "item": "{document}, {format}",
+    "open": "Mở",
+    "saveCopy": "Lưu một bản sao",
+    "show": "Hiện trong thư mục",
+    "saved": "Đã lưu bản sao.",
+    "openFailed": "Không mở được tệp này. Có thể tệp đã bị di chuyển hoặc xóa.",
+    "saveFailed": "Không lưu được bản sao. Hãy thử thư mục khác.",
+    "edit": "Thay đổi tài liệu",
+    "editHint": "Alex sẽ mở lại các tài liệu để bạn xem lại. Các tệp sẽ được thay thế khi bạn duyệt."
+  },
+  "chooseStyle": {
+    "title": "Dùng phong cách nào cho thư này?",
+    "lead": "Bạn đã yêu cầu được chọn phong cách cho mỗi thư. Alex sẽ viết thư khi bạn chọn xong.",
+    "legend": "Phong cách",
+    "default": "{name} (dùng mặc định)",
+    "button": "Viết thư"
+  },
+  "apply": {
+    "title": "Ứng tuyển",
+    "never": "Alex không bao giờ gửi hồ sơ ứng tuyển. Bạn tự kiểm tra và tự bấm Submit.",
+    "start": "Ứng tuyển việc làm này",
+    "busy": "Alex đang bận việc khác. Hãy thử lại khi Alex xong việc.",
+    "choose": "Bạn muốn ứng tuyển như thế nào?",
+    "agent": "Điền giúp tôi",
+    "myself": "Tôi sẽ tự ứng tuyển",
+    "cancel": "Hủy",
+    "opened": "Việc làm đang được mở trong trình duyệt của bạn. Hãy ứng tuyển ở đó với các tệp ở trên, rồi quay lại báo cho Alex.",
+    "noLink": "Hãy ứng tuyển trên trang web của việc làm với các tệp ở trên, rồi quay lại báo cho Alex.",
+    "openAgain": "Mở lại việc làm",
+    "sent": "Tôi đã gửi",
+    "notNow": "Để sau",
+    "submitted": "Bạn đã gửi hồ sơ ứng tuyển này vào {date}.",
+    "news": {
+      "sent": "Đã đánh dấu là đã gửi.",
+      "notNow": "Bạn có thể ứng tuyển sau."
+    },
+    "cheaper": {
+      "title": "Điền với chi phí thấp hơn bằng mô hình khác",
+      "lead": "Những mô hình OpenRouter này cũng có thể điền biểu mẫu, với giá thấp hơn mô hình bạn đã chọn. Giá là giá hiện tại của OpenRouter; mô hình rẻ hơn có thể mắc nhiều lỗi hơn, và dù thế nào bạn cũng kiểm tra từng biểu mẫu.",
+      "cost": "khoảng {cost} cho một hồ sơ ứng tuyển",
+      "use": "Dùng để điền biểu mẫu",
+      "used": "Giờ Alex điền biểu mẫu bằng {model}."
+    }
+  },
+  "agent": {
+    "step": {
+      "working": "Alex đang xử lý biểu mẫu.",
+      "download_browser": "Đang tải trình duyệt về. Việc này có thể mất vài phút.",
+      "open_page": "Đang mở trang ứng tuyển.",
+      "snapshot_page": "Đang đọc trang.",
+      "plan_step": "Đang xác định nội dung cho từng ô.",
+      "execute_action": "Đang điền biểu mẫu.",
+      "draft_answer": "Đang soạn bản nháp câu trả lời.",
+      "choose_next": "Đang xác định cách tiếp tục."
+    },
+    "dontType": "Alex làm việc trong cửa sổ trình duyệt riêng của Alex. Đừng thao tác trên cửa sổ đó cho đến khi Alex cần đến bạn.",
+    "spent": "Đã chi đến nay: {spent} trên giới hạn {limit}",
+    "spentNoLimit": "Đã chi đến nay: {spent}",
+    "meter": "Chi phí đến nay so với giới hạn",
+    "stop": "Dừng điền",
+    "continue": "Tiếp tục",
+    "download": {
+      "title": "Alex cần một trình duyệt",
+      "text": "Máy tính này không có Chrome và Edge. Alex có thể tải về Chromium, một trình duyệt miễn phí khoảng 150 MB, chỉ dùng để điền đơn ứng tuyển. Trình duyệt được tải về một lần, từ máy chủ của Playwright.",
+      "yes": "Tải Chromium về"
+    },
+    "ask": {
+      "missing": "Alex không có câu trả lời cho ô bắt buộc này.",
+      "unknown": "Alex không biết ô bắt buộc này hỏi gì.",
+      "no_option": "Không lựa chọn nào khớp với Thông tin của bạn.",
+      "blocked": "Alex không thể điền ô này từ Thông tin của bạn.",
+      "did_not_stick": "Trang không giữ lại những gì Alex đã nhập.",
+      "pick": "Chọn một câu trả lời",
+      "useAndSave": "Dùng và lưu cho lần sau",
+      "useOnce": "Chỉ dùng cho hồ sơ ứng tuyển này",
+      "skip": "Bỏ qua ô này",
+      "saveInDetails": "Để dùng câu trả lời này lần sau, hãy thêm vào màn hình Thông tin của bạn."
+    },
+    "drafts": {
+      "title": "Kiểm tra các câu trả lời nháp của Alex",
+      "hint": "Alex đã viết những câu trả lời này từ thông tin của bạn. Bạn có thể thay đổi bất cứ điều gì. Ghi chú trong ngoặc là chỗ để bạn đưa ví dụ của chính mình. Chưa có gì được nhập cho đến khi bạn dùng các câu trả lời.",
+      "unchecked": "Alex không đối chiếu được những câu trả lời này với thông tin của bạn. Hãy đọc kỹ:",
+      "leaveOut": "Để trống ô này",
+      "use": "Dùng các câu trả lời này"
+    },
+    "takeover": {
+      "title": "Alex cần bạn trong cửa sổ trình duyệt",
+      "sign_in": "Trang này yêu cầu bạn đăng nhập hoặc tạo tài khoản. Hãy tự làm trong cửa sổ trình duyệt, rồi tiếp tục.",
+      "captcha": "Trang này muốn xác minh bạn là người thật. Hãy làm trong cửa sổ trình duyệt, rồi tiếp tục.",
+      "unknown_button": "Alex không chắc nút tiếp theo làm gì. Nếu đúng, hãy tự bấm, rồi tiếp tục.",
+      "domain": "Hồ sơ ứng tuyển đã chuyển sang một trang web khác. Hãy kiểm tra xem có đúng không, rồi tiếp tục.",
+      "stuck": "Alex không biết cách tiếp tục. Hãy tự chuyển sang bước tiếp theo trong cửa sổ trình duyệt, rồi tiếp tục.",
+      "browser_failed": "Trình duyệt đã dừng. Hãy tiếp tục để mở lại."
+    },
+    "budget": {
+      "text": "Alex đã chi {spent} trên giới hạn {limit} cho hồ sơ ứng tuyển này.",
+      "goOn": "Tiếp tục",
+      "stop": "Dừng ở đây"
+    },
+    "review": {
+      "final": "Alex đã dừng trước khi gửi.",
+      "finished": "Alex đã điền những gì có thể.",
+      "budget": "Alex đã chạm giới hạn chi phí và dừng lại.",
+      "stopped": "Alex đã dừng điền.",
+      "check": "Hãy kiểm tra từng câu trả lời trong cửa sổ trình duyệt, sửa những gì sai, rồi tự bấm Submit ở đó.",
+      "caption": "Những gì Alex đã điền, và nguồn của từng câu trả lời",
+      "field": "Ô",
+      "value": "Câu trả lời",
+      "from": "Nguồn"
+    },
+    "source": {
+      "personal": "Thông tin của bạn",
+      "answer_bank": "Câu trả lời đã lưu",
+      "calculation": "Tính từ Thông tin của bạn",
+      "user": "Bạn",
+      "draft": "Bản nháp bạn đã kiểm tra",
+      "file": "Tài liệu của bạn",
+      "none": "Chưa điền"
+    },
+    "status": {
+      "skipped": "Để trống",
+      "blocked": "Chưa điền: Alex không bao giờ nhập thông tin này",
+      "failed": "Không điền được"
+    },
+    "news": {
+      "saved": "Đã lưu cho lần sau."
+    },
+    "failed": "Alex không điền xong biểu mẫu.",
+    "tryAgain": "Thử lại"
+  },
+  "track": {
+    "title": "Kết quả",
+    "statusLabel": "Trạng thái",
+    "status": {
+      "none": "Chưa gửi",
+      "submitted": "Đã gửi",
+      "interviewing": "Đang phỏng vấn",
+      "offer": "Được mời làm việc",
+      "rejected": "Bị từ chối",
+      "not_a_match": "Không phù hợp"
+    },
+    "statusBusy": "Bạn có thể thay đổi trạng thái khi Alex đã xử lý xong.",
+    "statusSaved": "Đã đổi trạng thái thành {status}.",
+    "statusError": "Alex không đổi được trạng thái. Hãy thử lại khi Alex đã xử lý xong.",
+    "notes": "Ghi chú",
+    "notesHint": "Chỉ dành cho bạn, ví dụ bạn đã nói chuyện với ai và khi nào. Được lưu ngay khi bạn gõ, và không bao giờ được gửi đến mô hình AI.",
+    "notesError": "Không lưu được ghi chú của bạn. Ghi chú vẫn còn ở đây; hãy thử gõ lại.",
+    "cost": "Chi phí",
+    "costNone": "Không có chi phí nào mà Alex biết. Mô hình trên máy tính của bạn không tốn phí.",
+    "costReading": "Đọc tin tuyển dụng",
+    "costDocuments": "CV và thư xin việc",
+    "costAgent": "Điền biểu mẫu",
+    "costTotal": "Tổng cộng",
+    "fillLog": "{count, plural, other {Những gì Alex đã điền lần trước (# ô)}}",
+    "fillLogCaption": "Các ô của biểu mẫu, nguồn của từng câu trả lời và kết quả. Bản thân các câu trả lời không được lưu ở đây.",
+    "field": "Ô",
+    "source": "Nguồn câu trả lời",
+    "result": "Kết quả",
+    "sources": {
+      "personal": "Thông tin của bạn",
+      "answer_bank": "Câu trả lời đã lưu",
+      "calculation": "Do Alex tính ra",
+      "user": "Câu trả lời của bạn",
+      "draft": "Bản nháp bạn đã xem lại",
+      "file": "Tài liệu của bạn",
+      "none": "Không có"
+    },
+    "results": {
+      "filled": "Đã điền",
+      "skipped": "Để bạn điền",
+      "blocked": "Alex từ chối điền",
+      "failed": "Trang không nhận"
+    },
+    "job": "Về việc làm",
+    "requirements": "Yêu cầu của việc làm"
+  }
+}

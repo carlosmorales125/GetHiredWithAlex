@@ -15,13 +15,20 @@ import {
   type TailoredResume,
 } from '@shared/application';
 import type { Job } from '@shared/job';
-import { checkLetter } from '../../guards/letter';
+import { checkLetter, letterNotIn } from '../../guards/letter';
 import { hideForModel } from '../../guards/private-details';
-import { assemble, checkTailored, entriesOf, tailoredAnswerSchema } from '../../guards/tailored';
+import {
+  assemble,
+  checkTailored,
+  entriesOf,
+  resumeNotIn,
+  tailoredAnswerSchema,
+} from '../../guards/tailored';
 import { prompts } from '../../prompts';
 import { estimateTokens } from '../../tokens';
 import { knownStyle, styleForModel, styleOf, type LetterStyleState } from './letter-style';
 import type { GraphContext } from '../context';
+import { languageForModel } from '@shared/languages';
 
 /** One first try and up to two to fix what the checks found. */
 export const MAX_ATTEMPTS = 3;
@@ -100,6 +107,15 @@ const aboutJob = (job: Job) => ({
 
 const texts = (problems: ClaimProblem[]) => problems.map(({ text }) => text);
 
+/** What the model hears about its last try: facts it made up, and a wrong language by name. */
+function retryHints(problems: ClaimProblem[], language: string) {
+  const claims = problems.filter(({ kind }) => kind !== 'language');
+  return {
+    ...(claims.length > 0 ? { notBackedUp: texts(claims) } : {}),
+    ...(claims.length < problems.length ? { rewriteIn: languageForModel(language) } : {}),
+  };
+}
+
 /** Rewrites the base resume for this job. Facts are copied from it by code. */
 export function tailorResume({ modelFor }: GraphContext) {
   return async (state: DocumentState, { signal }: { signal?: AbortSignal }): Promise<Update> => {
@@ -110,9 +126,9 @@ export function tailorResume({ modelFor }: GraphContext) {
     const { value: input, restore } = hideForModel(
       {
         job: aboutJob(job!),
-        language,
+        language: languageForModel(language),
         resume: entriesOf(base),
-        ...(resumeAttempts > 0 && draftResume ? { notBackedUp: texts(draftResume.problems) } : {}),
+        ...(resumeAttempts > 0 && draftResume ? retryHints(draftResume.problems, language) : {}),
         ...(forResume
           ? {
               wish: forResume.text,
@@ -182,10 +198,10 @@ export function writeCoverLetter({ modelFor }: GraphContext) {
     const { value: input, restore } = hideForModel(
       {
         job: aboutJob(job!),
-        language,
+        language: languageForModel(language),
         resume: tailored!,
         style: styleForModel(styleOf(state), language),
-        ...(letterAttempts > 0 && draftLetter ? { notBackedUp: texts(draftLetter.problems) } : {}),
+        ...(letterAttempts > 0 && draftLetter ? retryHints(draftLetter.problems, language) : {}),
         ...(forLetter
           ? { wish: forLetter.text, ...(letterFrom ? { previous: letterFrom } : {}) }
           : {}),
@@ -266,7 +282,9 @@ export const reviewDocuments = (state: DocumentState): Update => {
         wish: null,
         round: state.round + 1,
         tailored: resume,
-        resumeProblems: stillIn(resume, state.resumeProblems),
+        resumeProblems: stillIn(resume, state.resumeProblems, (language) =>
+          resumeNotIn(resume, baseOf(state), language),
+        ),
         letter: null,
         letterProblems: [],
         letterAttempts: 0,
@@ -288,7 +306,9 @@ export const reviewDocuments = (state: DocumentState): Update => {
         resumeProblems: [],
         resumeAttempts: 0,
         letter,
-        letterProblems: stillIn(letter, state.letterProblems),
+        letterProblems: stillIn(letter, state.letterProblems, (language) =>
+          letterNotIn(letter, language),
+        ),
       }
     : {
         ...next,
@@ -297,7 +317,9 @@ export const reviewDocuments = (state: DocumentState): Update => {
         letterProblems: [],
         letterAttempts: 0,
         tailored: resume,
-        resumeProblems: stillIn(resume, state.resumeProblems),
+        resumeProblems: stillIn(resume, state.resumeProblems, (language) =>
+          resumeNotIn(resume, baseOf(state), language),
+        ),
       };
 };
 
@@ -315,10 +337,19 @@ const afresh = {
   letterFrom: null,
 } satisfies Update;
 
-/** The problems the user hasn't taken out of the text. */
-const stillIn = (document: unknown, problems: ClaimProblem[]) => {
+/**
+ * The problems the user hasn't taken out of the text. A wrong language is checked again, since
+ * its text is the language's code, not words in the document.
+ */
+const stillIn = (
+  document: unknown,
+  problems: ClaimProblem[],
+  notIn: (language: string) => boolean,
+) => {
   const text = JSON.stringify(document);
-  return problems.filter((problem) => text.includes(problem.text));
+  return problems.filter((problem) =>
+    problem.kind === 'language' ? notIn(problem.text) : text.includes(problem.text),
+  );
 };
 
 /** Writes what is missing, or asks again. */

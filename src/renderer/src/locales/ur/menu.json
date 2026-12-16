@@ -1,0 +1,72 @@
+{
+  "app": {
+    "about": "Alex کا تعارف",
+    "services": "سروسز",
+    "hide": "Alex چھپائیں",
+    "hideOthers": "دیگر چھپائیں",
+    "showAll": "سب دکھائیں",
+    "quit": "Alex بند کریں"
+  },
+  "file": "فائل",
+  "edit": {
+    "title": "ترمیم",
+    "undo": "کالعدم کریں",
+    "redo": "دوبارہ کریں",
+    "cut": "کاٹیں",
+    "copy": "کاپی کریں",
+    "paste": "چسپاں کریں",
+    "pastePlain": "فارمیٹنگ کے بغیر چسپاں کریں",
+    "delete": "حذف کریں",
+    "selectAll": "سب منتخب کریں"
+  },
+  "view": {
+    "title": "منظر",
+    "larger": "بڑا متن",
+    "smaller": "چھوٹا متن",
+    "resetSize": "متن کا عام سائز",
+    "theme": "تھیم",
+    "themeSystem": "سسٹم کے مطابق",
+    "themeLight": "روشن",
+    "themeDark": "تاریک",
+    "highContrast": "ہائی کنٹراسٹ",
+    "language": "زبان",
+    "languageSystem": "سسٹم کے مطابق",
+    "fullScreen": "پوری اسکرین",
+    "reload": "دوبارہ لوڈ کریں",
+    "devTools": "ڈویلپر ٹولز"
+  },
+  "window": {
+    "title": "ونڈو",
+    "minimize": "چھوٹا کریں",
+    "zoom": "زوم",
+    "close": "ونڈو بند کریں",
+    "front": "سب کو سامنے لائیں"
+  },
+  "help": {
+    "title": "مدد",
+    "website": "Alex کی ویب سائٹ",
+    "privacy": "رازداری",
+    "report": "مسئلہ رپورٹ کریں"
+  },
+  "startupFailed": {
+    "title": "Alex شروع نہیں ہو سکی",
+    "message": "Alex دوبارہ کھولیں۔ اگر ایسا بار بار ہو تو اپنا کمپیوٹر دوبارہ شروع کریں یا Alex دوبارہ انسٹال کریں۔ آپ کا محفوظ کردہ ڈیٹا آپ کے کمپیوٹر پر ہی رہتا ہے۔"
+  },
+  "saveCopy": {
+    "title": "ایک کاپی محفوظ کریں",
+    "pdf": "PDF دستاویز",
+    "docx": "Word دستاویز"
+  },
+  "tray": {
+    "tooltip": "Alex",
+    "show": "Alex دکھائیں",
+    "pause": "قطار روکیں",
+    "resume": "قطار جاری رکھیں",
+    "quit": "Alex بند کریں"
+  },
+  "saveCsv": {
+    "title": "درخواستوں کی فہرست محفوظ کریں",
+    "fileType": "اسپریڈشیٹ (CSV)",
+    "name": "Alex applications.csv"
+  }
+}

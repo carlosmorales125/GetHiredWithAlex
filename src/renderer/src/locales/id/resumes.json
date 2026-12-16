@@ -1,0 +1,161 @@
+{
+  "title": "CV",
+  "lead": "Alex memulai setiap lamaran dari CV ini. Tambahkan CV yang Anda miliki, misalnya satu untuk setiap jenis pekerjaan yang Anda cari.",
+  "add": {
+    "title": "Tambahkan CV",
+    "formats": "PDF, Word (DOCX), TXT, atau Markdown, masing-masing hingga 20 MB.",
+    "choose": "Pilih berkas",
+    "drop": "Anda juga dapat meletakkan berkas di sini.",
+    "reading": "Membuka {file}…",
+    "added": "{file} telah ditambahkan.",
+    "local": "Alex membacanya dengan {model}, di komputer Anda.",
+    "remote": "Alex membacanya dengan {model}, yang tidak berada di komputer Anda. Alex terlebih dahulu menghapus nama, alamat email, nomor telepon, dan alamat jalan yang ditemukan. Sisa teksnya dikirim, termasuk pemberi kerja, sekolah, dan tanggal.",
+    "noModel": "Belum ada model AI yang disiapkan. Anda dapat menambahkan berkas sekarang dan mengisi detailnya sendiri, atau menyiapkan model terlebih dahulu.",
+    "setUp": "Siapkan model"
+  },
+  "problem": {
+    "unsupported": "{file}: Alex tidak dapat membuka jenis berkas ini. Simpan sebagai PDF, DOCX, atau TXT lalu tambahkan lagi.",
+    "too_big": "{file}: Berkas ini lebih besar dari 20 MB. Simpan salinan yang lebih kecil lalu tambahkan salinan itu.",
+    "locked": "{file}: Berkas ini memiliki kata sandi. Simpan salinan tanpa kata sandi lalu tambahkan salinan itu.",
+    "damaged": "{file}: Berkas ini rusak dan tidak dapat dibuka. Simpan lagi dari program yang Anda gunakan untuk membuatnya.",
+    "no_text": "{file}: Tidak ada teks dalam berkas ini, jadi mungkin berupa hasil pindaian atau foto. Tambahkan dokumen asalnya.",
+    "too_long": "{file}: Teks ini terlalu panjang untuk sebuah CV. Tambahkan berkas yang hanya berisi CV Anda.",
+    "failed": "{file}: Alex tidak dapat menyimpan berkas ini. Pastikan disk Anda tidak penuh lalu tambahkan lagi.",
+    "too_many": "{file}: Alex menyimpan hingga 30 surat lamaran lama. Hapus satu untuk menambahkan yang lain."
+  },
+  "list": {
+    "title": "CV Anda",
+    "empty": "Belum ada CV.",
+    "default": "Default",
+    "from": "Dari {file}",
+    "ready": "Siap",
+    "checks": "{count, plural, other {Siap, dengan # hal yang perlu diperiksa}}",
+    "waiting": "Menunggu giliran",
+    "reading": "Alex sedang membaca CV ini",
+    "stopped": "Alex berhenti sebelum CV ini selesai.",
+    "edit": "Edit",
+    "rename": "Ganti nama",
+    "makeDefault": "Jadikan default",
+    "duplicate": "Duplikat",
+    "delete": "Hapus",
+    "stop": "Hentikan",
+    "again": "Coba lagi",
+    "byHand": "Isi sendiri",
+    "error": "Itu tidak berhasil. Coba lagi."
+  },
+  "news": {
+    "ready": "{name} sudah siap.",
+    "failed": "Alex tidak dapat membaca {name}.",
+    "default": "{name} sekarang menjadi default.",
+    "duplicated": "{name} telah diduplikat.",
+    "deleted": "{name} telah dihapus.",
+    "renamed": "Nama diganti menjadi {name}."
+  },
+  "rename": {
+    "title": "Ganti nama CV ini",
+    "message": "Hanya Anda yang melihat nama ini.",
+    "label": "Nama",
+    "save": "Ganti nama",
+    "cancel": "Batal"
+  },
+  "delete": {
+    "title": "Hapus “{name}”?",
+    "message": "Ini menghapus CV tersebut dan salinan berkas asli milik Alex. Berkas Anda sendiri tetap berada di tempatnya.",
+    "newDefault": "CV yang digunakan sebagai default sebagai gantinya",
+    "confirm": "Hapus",
+    "cancel": "Jangan hapus"
+  },
+  "editor": {
+    "back": "Semua CV",
+    "saving": "Perubahan disimpan saat Anda mengetik.",
+    "saveError": "Perubahan terakhir Anda tidak dapat disimpan. Pastikan disk Anda tidak penuh, lalu ubah sesuatu untuk mencoba lagi.",
+    "gone": "CV ini sudah tidak ada.",
+    "original": "Teks berkas asli",
+    "add": "Tambah",
+    "up": "Naikkan",
+    "down": "Turunkan",
+    "remove": "Hapus",
+    "undo": "Urungkan",
+    "removed": "Dihapus."
+  },
+  "checks": {
+    "title": "Mohon periksa",
+    "unsupported": "Alex menulis ini, tetapi tidak ada di berkas Anda. Perbaiki atau hapus jika salah:",
+    "missing": "Baris-baris dari berkas Anda ini mungkin tidak ada di bawah:",
+    "done": "Saya sudah memeriksanya"
+  },
+  "section": {
+    "basics": "Tentang Anda",
+    "work": "Pengalaman kerja",
+    "education": "Pendidikan",
+    "skills": "Keahlian",
+    "projects": "Proyek",
+    "certifications": "Lisensi dan sertifikasi",
+    "awards": "Penghargaan",
+    "languages": "Bahasa",
+    "other": "Bagian lain"
+  },
+  "entry": {
+    "work": "Pekerjaan {number}",
+    "education": "Sekolah {number}",
+    "skills": "Kelompok keahlian {number}",
+    "projects": "Proyek {number}",
+    "certifications": "Lisensi atau sertifikasi {number}",
+    "awards": "Penghargaan {number}",
+    "languages": "Bahasa {number}",
+    "other": "Bagian {number}"
+  },
+  "addEntry": {
+    "work": "Tambahkan pekerjaan",
+    "education": "Tambahkan sekolah",
+    "skills": "Tambahkan kelompok keahlian",
+    "projects": "Tambahkan proyek",
+    "certifications": "Tambahkan lisensi atau sertifikasi",
+    "awards": "Tambahkan penghargaan",
+    "languages": "Tambahkan bahasa",
+    "other": "Tambahkan bagian"
+  },
+  "field": {
+    "fullName": "Nama lengkap",
+    "label": "Jabatan profesional",
+    "email": "Alamat email",
+    "phone": "Nomor telepon",
+    "place": "Lokasi",
+    "links": "Tautan, satu per baris",
+    "summary": "Ringkasan",
+    "company": "Pemberi kerja",
+    "position": "Judul pekerjaan",
+    "start": "Mulai",
+    "end": "Selesai",
+    "institution": "Sekolah",
+    "degree": "Gelar",
+    "field": "Bidang studi",
+    "group": "Nama kelompok (opsional)",
+    "keywords": "Keahlian, satu per baris",
+    "name": "Nama",
+    "url": "Alamat web",
+    "issuer": "Diberikan oleh",
+    "date": "Tanggal",
+    "award": "Penghargaan",
+    "language": "Bahasa",
+    "level": "Tingkat",
+    "heading": "Judul"
+  },
+  "points": {
+    "highlights": {
+      "label": "Yang Anda kerjakan",
+      "item": "Poin {number}",
+      "add": "Tambahkan poin"
+    },
+    "details": {
+      "label": "Detail",
+      "item": "Detail {number}",
+      "add": "Tambahkan detail"
+    },
+    "items": {
+      "label": "Isi",
+      "item": "Baris {number}",
+      "add": "Tambahkan baris"
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "title": "Alex est en place",
+  "titleProblem": "Alex a besoin de votre attention",
+  "lead": "Cette première version vérifie que tout ce dont Alex a besoin fonctionne sur votre ordinateur. L’adaptation des CV et des lettres de motivation arrive ensuite.",
+  "status": {
+    "label": "État",
+    "version": "Version",
+    "database": "Données enregistrées",
+    "databaseOk": "Fonctionnent, et sont chiffrées sur cet ordinateur",
+    "databasePlain": "Fonctionnent, mais ne sont pas chiffrées : cet ordinateur n’a pas de trousseau système qu’Alex puisse utiliser pour protéger la clé",
+    "databaseError": "Impossible de les ouvrir. Les modifications que vous faites maintenant seront perdues à la fermeture d’Alex.",
+    "databaseLocked": "Fermées, car Alex ne peut pas lire sa clé dans le trousseau de votre système pour le moment. Déverrouillez le trousseau et redémarrez Alex. Les modifications que vous faites maintenant seront perdues à la fermeture d’Alex.",
+    "worker": "Travail en arrière-plan",
+    "workerRunning": "En cours",
+    "workerStarting": "Démarrage",
+    "workerRestarting": "Redémarrage",
+    "workerStopped": "Arrêté"
+  },
+  "ping": {
+    "button": "Tester le travail en arrière-plan",
+    "success": "Le travail en arrière-plan a répondu en {ms, plural, one {# milliseconde} other {# millisecondes}}.",
+    "failure": "Le travail en arrière-plan n’a pas répondu. Attendez quelques secondes et testez à nouveau."
+  }
+}

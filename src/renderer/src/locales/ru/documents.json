@@ -1,0 +1,20 @@
+{
+  "resume": "Резюме",
+  "coverLetter": "Сопроводительное письмо",
+  "dates": "{start} – {end}",
+  "section": {
+    "summary": "О себе",
+    "work": "Опыт работы",
+    "education": "Образование",
+    "skills": "Навыки",
+    "projects": "Проекты",
+    "certifications": "Лицензии и сертификаты",
+    "awards": "Награды",
+    "languages": "Языки",
+    "other": "Дополнительно"
+  },
+  "degree": "{degree}, {field}",
+  "titleAt": "{title}, {place}",
+  "skillGroup": "{name}: {skills}",
+  "languageLevel": "{language}: {level}"
+}

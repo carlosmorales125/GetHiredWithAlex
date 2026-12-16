@@ -1,0 +1,55 @@
+# Screen reader checklist
+
+Automated tests cover axe rules, layout at 200% text, keyboard-only use and reduced motion. They can't tell whether a screen reader says the right thing at the right time. Run this list by hand before a release, on each system:
+
+- **macOS:** VoiceOver (Cmd+F5), in Alex's packaged app.
+- **Windows:** NVDA (free from nvaccess.org), in browse mode and focus mode.
+- **Linux:** Orca (Super+Alt+S on GNOME).
+
+Do the whole list once in English and once in Arabic (Settings → Language), so right-to-left reading order is checked too. Write down what you heard when something is wrong, with the screen and the step.
+
+## Every screen
+- [ ] The window title is read when the screen opens, and names the screen.
+- [ ] Focus lands on the screen's heading after you move to it from the main navigation.
+- [ ] "Skip to content" is the first thing Tab reaches, and it works.
+- [ ] Headings are in order (H1, then H2…), and the heading list (VoiceOver rotor, NVDA H / Insert+F7) makes sense on its own.
+- [ ] Every button, link and field has a name that says what it does, without the screen around it.
+- [ ] Icons that carry meaning (status, warnings) are read as words; decorative icons are silent.
+
+## First setup
+- [ ] "Step N of 6" is read on each step, and focus moves to the new step's heading.
+- [ ] "Use Ollama" announces the result ("Connected, with 2 models" or the problem) without moving focus.
+- [ ] Adding a resume announces "Reading…" and then "Ready" or the problem.
+- [ ] The found details are a group of checkboxes, each read with its kind and value.
+
+## Jobs and the queue
+- [ ] Adding jobs announces how many were added, and any links that weren't job postings.
+- [ ] The queue announces when Alex starts a job, finishes it, or needs you, once each, without repeating.
+- [ ] Move up, Move down and Take out say which job they act on, and announce the new position.
+- [ ] Pause and Resume announce the queue's new state.
+
+## Preparing documents
+- [ ] Progress is announced while Alex works ("Reading the posting…", "Writing your cover letter…"), and Cancel is reachable at all times.
+- [ ] The fit check reads the missing requirement and the choices.
+- [ ] On the review, each problem Alex couldn't confirm is read with what it refers to.
+- [ ] Editing a resume entry and moving it up or down announce the change.
+
+## Filling a form ("Fill it for me")
+- [ ] The provider notice, if shown, is read in full before its buttons.
+- [ ] Each question Alex asks is read with the field's label, why Alex asks, and the choices.
+- [ ] Draft answers are read before "Use these answers".
+- [ ] The review before sending reads as a table: field, value, where it came from. The table scrolls with the arrow keys at 200% text.
+- [ ] "Alex stopped before sending." is announced.
+
+## History
+- [ ] The table is read with its caption and column headers; the filter and search announce how many applications are shown.
+- [ ] Changing an application's status announces the new status.
+
+## Settings
+- [ ] Each section is a landmark or heading reachable from "Contents".
+- [ ] The text size buttons announce the new size; the language menu changes the whole app, including the window title.
+- [ ] "Report a translation problem" says it opens your email app.
+
+## Dialogs
+- [ ] Opening a confirmation (Delete, Forget sign-ins) moves focus into it and reads its question.
+- [ ] Escape closes it and focus returns to the button that opened it.

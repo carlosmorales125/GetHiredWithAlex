@@ -1,0 +1,72 @@
+{
+  "app": {
+    "about": "عن Alex",
+    "services": "الخدمات",
+    "hide": "إخفاء Alex",
+    "hideOthers": "إخفاء الباقي",
+    "showAll": "إظهار الكل",
+    "quit": "اقفل Alex"
+  },
+  "file": "ملف",
+  "edit": {
+    "title": "تحرير",
+    "undo": "تراجع",
+    "redo": "إعادة",
+    "cut": "قص",
+    "copy": "نسخ",
+    "paste": "لصق",
+    "pastePlain": "لصق من غير تنسيق",
+    "delete": "حذف",
+    "selectAll": "تحديد الكل"
+  },
+  "view": {
+    "title": "عرض",
+    "larger": "كبّر الكلام",
+    "smaller": "صغّر الكلام",
+    "resetSize": "حجم الكلام العادي",
+    "theme": "المظهر",
+    "themeSystem": "زي النظام",
+    "themeLight": "فاتح",
+    "themeDark": "غامق",
+    "highContrast": "تباين عالي",
+    "language": "اللغة",
+    "languageSystem": "زي النظام",
+    "fullScreen": "ملء الشاشة",
+    "reload": "إعادة تحميل",
+    "devTools": "أدوات المطورين"
+  },
+  "window": {
+    "title": "نافذة",
+    "minimize": "تصغير",
+    "zoom": "تكبير",
+    "close": "اقفل النافذة",
+    "front": "هات الكل لقدام"
+  },
+  "help": {
+    "title": "مساعدة",
+    "website": "موقع Alex",
+    "privacy": "الخصوصية",
+    "report": "بلّغ عن مشكلة"
+  },
+  "startupFailed": {
+    "title": "Alex مقدرش يشتغل",
+    "message": "افتح Alex تاني. لو ده فضل يحصل، اعمل ريستارت للجهاز أو نزّل Alex من جديد. بياناتك المتسيّفة بتفضل على جهازك."
+  },
+  "saveCopy": {
+    "title": "سيّف نسخة",
+    "pdf": "مستند PDF",
+    "docx": "مستند Word"
+  },
+  "tray": {
+    "tooltip": "Alex",
+    "show": "اعرض Alex",
+    "pause": "وقّف الطابور مؤقتًا",
+    "resume": "كمّل الطابور",
+    "quit": "اقفل Alex"
+  },
+  "saveCsv": {
+    "title": "سيّف قايمة التقديمات",
+    "fileType": "جدول (CSV)",
+    "name": "تقديمات Alex.csv"
+  }
+}

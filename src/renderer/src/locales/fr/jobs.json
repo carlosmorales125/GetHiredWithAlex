@@ -1,0 +1,178 @@
+{
+  "title": "Offres",
+  "lead": "Ajoutez les offres auxquelles vous voulez postuler. Alex lit chaque annonce et liste ce qu’elle demande.",
+  "tabs": {
+    "label": "Comment ajouter des offres",
+    "links": "Liens",
+    "text": "Coller une annonce"
+  },
+  "add": {
+    "links": "Liens vers des offres d’emploi, un par ligne",
+    "linksHint": "Alex ouvre chaque page sur votre ordinateur, sans vos connexions ni vos cookies, et la lit.",
+    "linksButton": "Ajouter les offres",
+    "tooMany": "Cela fait {count} liens. Ajoutez-en {max} au maximum à la fois.",
+    "text": "Texte de l’offre d’emploi",
+    "textHint": "Copiez tout, de l’intitulé du poste jusqu’à la fin. Ajoutez une annonce à la fois.",
+    "textButton": "Ajouter cette offre",
+    "added": "{count, plural, one {# offre a été ajoutée.} other {# offres ont été ajoutées.}}",
+    "invalid": "{count, plural, one {Ceci n’est pas une adresse web. Corrigez-la et ajoutez-la à nouveau.} other {Ce ne sont pas des adresses web. Corrigez-les et ajoutez-les à nouveau.}}",
+    "known": "{count, plural, one {Cette offre est déjà dans votre liste :} other {Ces offres sont déjà dans votre liste :}}",
+    "knownText": "Cette annonce est déjà dans votre liste.",
+    "again": "Ajouter quand même",
+    "blankLinks": "Saisissez ou collez au moins un lien.",
+    "blankText": "Collez le texte de l’annonce.",
+    "error": "L’enregistrement a échoué. Vérifiez que votre disque n’est pas plein et réessayez.",
+    "local": "Alex trie l’annonce avec {model}, sur votre ordinateur.",
+    "remote": "Alex trie l’annonce avec {model}, qui n’est pas sur votre ordinateur. Seule l’annonce est envoyée, rien sur vous.",
+    "noModel": "Aucun modèle d’IA n’est encore configuré. Vous pouvez ajouter des offres maintenant et remplir les détails vous-même, ou configurer d’abord un modèle.",
+    "setUp": "Configurer un modèle",
+    "full": "{count, plural, one {Ce lien n’a pas été ajouté, car la file est pleine.} other {# liens n’ont pas été ajoutés, car la file est pleine.}} Elle contient {max, plural, one {# offre} other {# offres}} ; ajoutez-en d’autres quand Alex en aura terminé quelques-unes.",
+    "fullText": "Cette annonce n’a pas été ajoutée, car la file est pleine. Elle contient {max, plural, one {# offre} other {# offres}} ; ajoutez-la quand Alex en aura terminé quelques-unes."
+  },
+  "problem": {
+    "unreachable": "Alex n’a pas pu ouvrir cette page. Vérifiez le lien et votre connexion internet, ou collez le texte de l’annonce.",
+    "not_found": "Cette page n’existe plus, le poste est donc peut-être pourvu. Si vous avez le texte de l’annonce, collez-le.",
+    "blocked": "Ce site ne permet pas à Alex de lire la page. Ouvrez-la dans votre navigateur, copiez l’annonce et collez-la ici.",
+    "empty": "Alex n’a trouvé aucune offre d’emploi sur cette page. Ouvrez-la dans votre navigateur, copiez l’annonce et collez-la ici."
+  },
+  "list": {
+    "title": "Vos offres",
+    "empty": "Aucune offre pour l’instant.",
+    "untitled": "Annonce collée",
+    "at": "{company}, {location}",
+    "ready": "Prête",
+    "waiting": "En attente de son tour",
+    "reading": "Alex lit cette annonce",
+    "stopped": "Alex a cessé de travailler avant d’avoir terminé cette offre.",
+    "same": "Cette offre ressemble à une autre de votre liste.",
+    "view": "Voir et modifier",
+    "open": "Ouvrir la page",
+    "paste": "Coller le texte",
+    "stop": "Arrêter",
+    "again": "Réessayer",
+    "byHand": "Remplir vous-même",
+    "delete": "Supprimer",
+    "error": "Cela n’a pas fonctionné. Réessayez."
+  },
+  "paste": {
+    "title": "Collez le texte de cette annonce",
+    "message": "Copiez tout, de l’intitulé du poste jusqu’à la fin.",
+    "label": "Texte de l’offre d’emploi",
+    "save": "Utiliser ce texte",
+    "cancel": "Annuler"
+  },
+  "delete": {
+    "title": "Supprimer « {name} » ?",
+    "message": "Cela supprime l’offre et tout ce qu’Alex a noté à son sujet.",
+    "confirm": "Supprimer",
+    "cancel": "Conserver"
+  },
+  "news": {
+    "ready": "L’offre « {name} » est prête.",
+    "failed": "Alex n’a pas pu lire l’offre « {name} ».",
+    "deleted": "L’offre « {name} » a été supprimée."
+  },
+  "editor": {
+    "back": "Toutes les offres",
+    "gone": "Cette offre n’existe plus.",
+    "original": "Texte de l’annonce",
+    "language": "L’annonce est en {language}.",
+    "about": "À propos du poste",
+    "asks": "Ce qui est demandé"
+  },
+  "field": {
+    "title": "Intitulé du poste",
+    "company": "Entreprise",
+    "location": "Lieu",
+    "employmentType": "Type de contrat",
+    "keywords": "Mots importants (un par ligne)"
+  },
+  "points": {
+    "requirementsMust": {
+      "label": "Exigé",
+      "item": "Exigence {number}",
+      "add": "Ajouter une exigence"
+    },
+    "requirementsNice": {
+      "label": "Souhaité",
+      "item": "Atout {number}",
+      "add": "Ajouter un atout"
+    },
+    "responsibilities": {
+      "label": "Ce que vous feriez",
+      "item": "Tâche {number}",
+      "add": "Ajouter une tâche"
+    },
+    "questions": {
+      "label": "Questions de l’annonce",
+      "item": "Question {number}",
+      "add": "Ajouter une question"
+    }
+  },
+  "batch": {
+    "legend": "Quand Alex a lu les annonces",
+    "read": "S’arrêter là",
+    "documents": "Préparer le CV et la lettre de motivation",
+    "fill": "Les préparer, puis remplir le formulaire de candidature"
+  },
+  "queue": {
+    "title": "File d’attente",
+    "working": "Alex travaille sur l’offre « {name} ».",
+    "starting": "Alex va commencer l’offre suivante.",
+    "idle": "Alex n’a rien à faire tant que vous n’ajoutez pas d’offres ou ne répondez pas à une question.",
+    "paused": "La file est en pause. Alex ne commence rien de nouveau tant que vous ne la reprenez pas.",
+    "waitUntil": "Alex attend jusqu’à {until, time, short}, car {reason}. Ensuite, le travail reprend tout seul.",
+    "waitForYou": "Alex attend, car {reason}. Corrigez cela dans Paramètres, ou reprenez pour réessayer.",
+    "reason": {
+      "rate_limited": "le service d’IA a demandé de ralentir",
+      "service": "le service d’IA a un problème",
+      "daily_limit": "les requêtes gratuites du jour pour ce modèle sont épuisées",
+      "no_model": "aucun modèle d’IA n’est configuré",
+      "bad_key": "la clé OpenRouter ne fonctionne pas",
+      "no_credits": "vos crédits OpenRouter sont épuisés",
+      "data_policy": "vos paramètres de confidentialité OpenRouter excluent ce modèle",
+      "model_missing": "le modèle choisi n’est plus disponible",
+      "offline": "cet ordinateur n’est pas connecté à internet",
+      "local_offline": "le serveur d’IA de cet ordinateur ne répond pas"
+    },
+    "pause": "Mettre en pause",
+    "resume": "Reprendre",
+    "needsYou": "En attente de vous ({count, number})",
+    "needsYouNews": "{count, plural, one {# offre a besoin de vous.} other {# offres ont besoin de vous.}}",
+    "waiting": {
+      "fit_check": "Vérifiez si cette offre vous correspond.",
+      "choose_letter_style": "Choisissez un style pour la lettre de motivation.",
+      "review_documents": "Relisez le CV et la lettre de motivation.",
+      "choose_apply_mode": "Choisissez comment postuler.",
+      "download_browser": "Autorisez le téléchargement du navigateur pour remplir le formulaire.",
+      "ask_person": "Répondez à une question du formulaire.",
+      "review_drafts": "Relisez les réponses rédigées par Alex.",
+      "takeover": "Prenez la main dans le navigateur : connectez-vous ou prouvez que vous êtes humain.",
+      "budget": "Décidez si Alex continue : la plus grande partie de la limite de coût est atteinte.",
+      "review_before_submit": "Vérifiez le formulaire rempli, puis envoyez-le vous-même.",
+      "await_manual_outcome": "Indiquez si vous avez envoyé la candidature.",
+      "read_problem": "Alex n’a pas pu lire l’annonce.",
+      "duplicate": "Cette offre ressemble à une autre de votre liste.",
+      "notice": "Lisez où va votre CV avant qu’Alex prépare les documents.",
+      "no_resume": "Ajoutez d’abord un CV : Alex prépare les documents à partir de l’un des vôtres.",
+      "problem": "Alex a rencontré un problème."
+    },
+    "open": "Ouvrir",
+    "allow": "Préparer quand même",
+    "readNotice": "Lire et continuer",
+    "takeOut": "Retirer de la file",
+    "takenOut": "L’offre « {name} » a été retirée de la file.",
+    "upNext": "À suivre",
+    "up": "Monter",
+    "down": "Descendre",
+    "movedUp": "L’offre « {name} » est montée.",
+    "movedDown": "L’offre « {name} » est descendue.",
+    "state": {
+      "queued": "Attend son tour.",
+      "stopped": "Arrêtée. Elle reprendra là où elle en était quand son tour viendra.",
+      "answered": "Vous avez répondu. Elle passe ensuite."
+    },
+    "finished": "Les candidatures terminées par Alex, et leur suivi, sont dans Historique.",
+    "openHistory": "Ouvrir Historique"
+  }
+}

@@ -1,0 +1,268 @@
+{
+  "title": "Paramètres",
+  "contents": "Sur cette page",
+  "saveError": "Cette modification n’a pas pu être enregistrée. Réessayez.",
+  "providers": {
+    "title": "Fournisseurs d’IA",
+    "description": "Alex a besoin d’un modèle d’IA pour écrire. Utilisez OpenRouter via internet, un modèle sur votre propre ordinateur, ou les deux."
+  },
+  "openRouter": {
+    "title": "OpenRouter",
+    "description": "OpenRouter permet à Alex d’utiliser des modèles d’IA de nombreuses entreprises, dont des modèles gratuits. Il vous faut un compte OpenRouter, dont la création est gratuite.",
+    "connect": "Se connecter avec OpenRouter",
+    "waiting": "Votre navigateur est ouvert. Connectez-vous à OpenRouter et autorisez Alex, puis revenez ici.",
+    "cancel": "Annuler",
+    "connected": "Connecté avec la clé se terminant par {ending}",
+    "connectedAnnouncement": "Alex a maintenant accès à OpenRouter.",
+    "notSaved": "Alex oubliera cette clé à la fermeture de l’app.",
+    "freeRequests": "Requêtes gratuites restantes aujourd’hui",
+    "freeRequestsValue": "{remaining} sur {limit}",
+    "usage": "Dépensé avec cette clé",
+    "limitRemaining": "Reste à dépenser avec cette clé",
+    "expires": "Expiration de la clé",
+    "check": "Tester la clé",
+    "checkSuccess": "La clé fonctionne.",
+    "remove": "Supprimer la clé",
+    "removed": "La clé a été supprimée de cet ordinateur.",
+    "manage": "Gérer vos clés sur OpenRouter",
+    "privacy": "Quand Alex écrit avec un modèle OpenRouter, votre CV et la description du poste sont envoyés à OpenRouter et à l’entreprise qui fait tourner le modèle. Certains modèles gratuits peuvent conserver ce texte ou s’en servir pour apprendre.",
+    "privacyLink": "Vérifier vos paramètres de confidentialité OpenRouter",
+    "weakProtection": "Cet ordinateur n’a pas de trousseau de clés, donc Alex ne peut pas bien protéger une clé enregistrée. Alex oubliera la clé à la fermeture de l’app, sauf si vous choisissez de l’enregistrer.",
+    "noProtection": "Cet ordinateur ne peut pas chiffrer la clé, donc Alex l’oubliera à la fermeture de l’app.",
+    "rememberWeak": "Enregistrer la clé quand même",
+    "use": "Utiliser OpenRouter"
+  },
+  "paste": {
+    "open": "Coller plutôt une clé API",
+    "openReplace": "Remplacer la clé",
+    "step1": "Connectez-vous à OpenRouter et ouvrez la page Keys.",
+    "step2": "Choisissez Create Key, donnez-lui un nom comme Alex, puis copiez-la.",
+    "step3": "Collez-la ci-dessous.",
+    "link": "Ouvrir la page Keys",
+    "label": "Clé API",
+    "save": "Enregistrer la clé",
+    "saving": "Vérification de la clé"
+  },
+  "removeDialog": {
+    "title": "Supprimer la clé se terminant par {ending} ?",
+    "message": "Alex ne pourra plus utiliser OpenRouter tant que vous ne vous reconnecterez pas. La clé reste aussi active dans votre compte OpenRouter jusqu’à ce que vous l’y supprimiez.",
+    "confirm": "Supprimer la clé",
+    "cancel": "Garder la clé"
+  },
+  "problem": {
+    "bad_key": "OpenRouter n’a pas accepté cette clé. Vérifiez que vous l’avez copiée en entier et qu’elle n’a pas été supprimée ni n’a expiré.",
+    "offline": "Alex n’a pas pu joindre OpenRouter. Vérifiez votre connexion internet et réessayez.",
+    "service": "OpenRouter rencontre un problème en ce moment. Réessayez dans quelques minutes.",
+    "denied": "L’accès n’a pas été accordé à Alex. Pour vous connecter, choisissez à nouveau Se connecter avec OpenRouter et autorisez Alex dans votre navigateur.",
+    "timeout": "La connexion a pris trop de temps et a été arrêtée. Réessayez quand vous le souhaitez.",
+    "cancelled": "La connexion a été annulée.",
+    "browser": "Alex n’a pas pu ouvrir votre navigateur. Vous pouvez coller une clé API à la place.",
+    "unknown": "Un problème est survenu, et la clé n’a pas été modifiée. Réessayez."
+  },
+  "local": {
+    "title": "Modèles sur votre ordinateur",
+    "description": "Un programme gratuit comme Ollama ou LM Studio peut faire tourner des modèles d’IA sur votre propre ordinateur. Avec un modèle qui tourne sur votre ordinateur, rien de ce que vous écrivez n’en sort, et l’utilisation ne coûte rien. Cela fonctionne mieux sur un ordinateur avec 16 Go de mémoire ou plus.",
+    "use": "Utiliser des modèles sur mon ordinateur",
+    "found": "{server} est ouvert sur cet ordinateur.",
+    "useFound": "Utiliser {server}",
+    "server": "Programme",
+    "kind": {
+      "ollama": "Ollama",
+      "lmstudio": "LM Studio",
+      "custom": "Un autre programme"
+    },
+    "customHint": "Tout programme avec une adresse compatible OpenAI fonctionne, comme llama.cpp, Jan ou LocalAI.",
+    "address": "Adresse",
+    "key": "Clé API (seulement si le programme en demande une)",
+    "keepKey": "Une clé est enregistrée. Laissez ce champ vide pour la garder.",
+    "save": "Connecter",
+    "addressProblem": {
+      "invalid": "Alex ne peut pas utiliser cette adresse web. Elle devrait ressembler à {example}.",
+      "needs_https": "Alex envoie votre CV à cette adresse, elle doit donc commencer par https:// car elle se trouve en dehors de votre réseau local."
+    },
+    "networkWarning": "Il s’agit d’un autre ordinateur de votre réseau. Votre CV et la description du poste lui seront envoyés.",
+    "internetWarning": "Cette adresse se trouve sur internet. Votre CV et la description du poste seront envoyés à la personne ou l’organisation qui la gère.",
+    "checking": "Recherche de modèles",
+    "state": {
+      "running": "{count, plural, =0 {Connecté, mais aucun modèle n’est encore installé} one {Connecté, avec # modèle} other {Connecté, avec # modèles}}",
+      "not_running": "Rien ne répond à cette adresse. Ouvrez {server}, puis vérifiez à nouveau.",
+      "needs_key": "Ce programme demande une clé API. Saisissez-la ci-dessus.",
+      "not_recognized": "Quelque chose répond à cette adresse, mais ce n’est pas {server}."
+    },
+    "checkAgain": "Vérifier à nouveau",
+    "models": "Modèles installés",
+    "test": "Tester",
+    "testing": "Test de {model}",
+    "stopTest": "Arrêter le test",
+    "testDone": "{model} a été testé.",
+    "testFailed": "Impossible de tester {model}. Vérifiez que le programme est ouvert et qu’Alex n’a pas d’autre tâche en cours.",
+    "downloads": "Télécharger un modèle",
+    "downloadsHint": "Ces modèles conviennent à cet ordinateur. Les plus grands écrivent généralement mieux et fonctionnent plus lentement.",
+    "download": "Télécharger {model}",
+    "downloadSize": "Téléchargement de {size}",
+    "downloadTitle": "Télécharger {model} ?",
+    "downloadMessage": "Ollama va télécharger {size} depuis ollama.com. Cela peut prendre du temps et occupe autant d’espace sur votre disque.",
+    "downloadConfirm": "Télécharger",
+    "downloadCancel": "Pas maintenant",
+    "downloading": "Téléchargement de {model}",
+    "stopDownload": "Arrêter le téléchargement",
+    "downloadDone": "{model} est prêt à être utilisé.",
+    "downloadFailed": "Impossible de télécharger {model}. Vérifiez votre connexion internet et l’espace libre sur votre disque, puis réessayez.",
+    "context": "Quantité de texte qu’Alex peut lire en une fois",
+    "contextHint": "Plus de texte demande plus de mémoire et fonctionne plus lentement. Si un modèle est très lent, choisissez moins.",
+    "words": "Environ {words} mots",
+    "none": "Ollama ou LM Studio ne semble pas ouvert sur cet ordinateur. Les deux sont gratuits. Installez-en un et ouvrez-le, puis revenez ici.",
+    "lookAgain": "Chercher à nouveau",
+    "getOllama": "Obtenir Ollama",
+    "getLmStudio": "Obtenir LM Studio"
+  },
+  "models": {
+    "title": "Modèles d’IA",
+    "description": "Choisissez quel modèle effectue chaque tâche.",
+    "task": {
+      "resume": "Rédaction des CV",
+      "cover_letter": "Rédaction des lettres de motivation",
+      "apply": "Remplissage des candidatures"
+    },
+    "automatic": "Choisi par Alex",
+    "none": "Aucun modèle pour l’instant. Connectez OpenRouter ou utilisez un modèle sur votre ordinateur.",
+    "noneAble": "Aucun de vos modèles ne peut effectuer cette tâche. Choisissez-en ou téléchargez-en un autre.",
+    "local": "Sur votre ordinateur, gratuit et privé",
+    "ownServer": "Sur le serveur que vous avez configuré",
+    "passedOn": "Tourne sur internet, via le programme de votre ordinateur",
+    "free": "OpenRouter, gratuit",
+    "cost": "OpenRouter, environ {cost} à chaque fois",
+    "costRange": "OpenRouter, de {cost} à {highest} à chaque fois, selon l’heure",
+    "unlisted": "Ce modèle ne figure pas dans la liste actuelle.",
+    "change": "Changer",
+    "changeLabel": "Changer le modèle pour : {task}",
+    "cheaper": "{model} peut faire ceci pour environ {cost}.",
+    "cheaperUse": "L’utiliser",
+    "reset": "Laisser Alex choisir des modèles gratuits",
+    "resetDone": "Alex choisit maintenant des modèles gratuits pour chaque tâche.",
+    "estimate": "Les coûts sont des estimations d’après les prix OpenRouter du jour et une utilisation typique.",
+    "limits": "OpenRouter vous permet d’envoyer {limit} requêtes par jour aux modèles gratuits, et il vous en reste {remaining} aujourd’hui. Un CV et une lettre de motivation en demandent quelques-unes. Remplir une seule candidature peut en demander de 30 à 80.",
+    "old": "OpenRouter est injoignable, les prix ne sont donc peut-être pas à jour.",
+    "unavailable": "La liste des modèles OpenRouter n’a pas pu être chargée. Vérifiez votre connexion internet.",
+    "problem": {
+      "no_tools": "Ne peut pas remplir de candidatures",
+      "small_context": "Ne peut pas lire assez de texte en une fois pour cette tâche",
+      "too_big": "Probablement trop grand pour la mémoire de cet ordinateur",
+      "untested": "Pas encore testé",
+      "sends_out": "Envoie votre CV et la description du poste via internet",
+      "unknown_context": "Vérifiez qu’il peut lire au moins {words} mots en une fois"
+    }
+  },
+  "details": {
+    "title": "Vos informations",
+    "description": "Les informations que demandent les candidatures, comme vos coordonnées, votre parcours professionnel et votre autorisation de travail, sont conservées sur l’écran Vos informations.",
+    "open": "Ouvrir Vos informations"
+  },
+  "picker": {
+    "title": "Choisir un modèle",
+    "search": "Rechercher des modèles",
+    "use": "Utiliser ce modèle",
+    "cancel": "Annuler",
+    "results": "{count, plural, =0 {Aucun modèle ne correspond} one {# modèle} other {# modèles}}",
+    "limited": "Affichage des {shown} premiers sur {count}. Faites une recherche pour trouver les autres.",
+    "legend": "Modèles"
+  },
+  "resumes": {
+    "title": "CV",
+    "description": "Les mêmes CV que sur l’écran CV."
+  },
+  "runError": {
+    "no_model": "Aucun modèle n’est configuré pour cette tâche. Connectez OpenRouter ou utilisez un modèle sur votre ordinateur.",
+    "bad_key": "Le fournisseur d’IA n’a pas accepté votre clé. Vérifiez-la dans Fournisseurs d’IA.",
+    "no_credits": "Votre compte OpenRouter n’a pas de crédits pour ce modèle. Ajoutez des crédits sur OpenRouter, ou choisissez un modèle gratuit.",
+    "rate_limited": "Ce modèle reçoit trop de requêtes en ce moment. Attendez une minute et continuez, ou choisissez un autre modèle.",
+    "daily_limit": "Vous avez utilisé toutes les requêtes gratuites du jour sur OpenRouter. Elles reviennent demain. Vous pouvez aussi choisir un modèle payant, ou un modèle sur votre ordinateur.",
+    "data_policy": "Vos paramètres de confidentialité OpenRouter n’autorisent pas ce modèle. Choisissez un autre modèle, ou modifiez les paramètres sur OpenRouter.",
+    "prompt_too_long": "Le texte est trop long pour ce modèle. Choisissez un modèle capable de lire plus de texte en une fois.",
+    "model_missing": "Ce modèle n’est plus disponible. Choisissez-en un autre.",
+    "offline": "Alex n’a pas pu joindre OpenRouter. Vérifiez votre connexion internet et continuez.",
+    "local_offline": "Le programme qui fait tourner vos modèles ne répond pas. Ouvrez-le, puis continuez.",
+    "refused": "Le fournisseur d’IA a refusé cette requête. Choisissez un autre modèle.",
+    "service": "Le fournisseur d’IA rencontre un problème en ce moment. Réessayez dans quelques minutes, ou choisissez un autre modèle.",
+    "timeout": "Le modèle a mis trop de temps à répondre. Continuez pour réessayer, ou choisissez un modèle plus rapide.",
+    "bad_answer": "La réponse du modèle n’a pas pu être utilisée. Continuez pour réessayer, ou choisissez un autre modèle.",
+    "unknown": "Un problème est survenu. Continuez pour réessayer."
+  },
+  "agent": {
+    "title": "Agent de navigation",
+    "description": "Alex peut remplir les candidatures pour vous dans un navigateur. Vous vérifiez toujours le formulaire et l’envoyez vous-même. Cela utilise beaucoup plus de requêtes d’IA que la rédaction.",
+    "label": "Quand une candidature est prête",
+    "ask": "Me demander à chaque fois",
+    "always": "Toujours la remplir pour moi",
+    "off": "Jamais. Je postulerai moi-même",
+    "limits": "Limites pour chaque candidature",
+    "limitsHint": "Alex s’arrête et vous demande quoi faire quand l’une de ces limites est atteinte. Les modèles sur votre ordinateur ne coûtent rien.",
+    "maxCost": "Dépense maximale sur OpenRouter, en dollars US (0 pour aucune limite)",
+    "maxSteps": "Nombre maximal d’étapes dans le navigateur",
+    "maxMinutes": "Nombre maximal de minutes",
+    "signIns": "Les connexions aux sites d’emploi dans le navigateur d’Alex sont conservées sur cet ordinateur, pour que vous n’ayez pas à vous connecter à chaque fois.",
+    "forget": "Oublier les connexions du navigateur",
+    "keep": "Les garder",
+    "forgetTitle": "Oublier les connexions du navigateur ?",
+    "forgetText": "Vous devrez vous reconnecter aux sites d’emploi la prochaine fois qu’Alex y remplira un formulaire.",
+    "forgotten": "Connexions du navigateur oubliées.",
+    "forgetBusy": "Alex remplit une candidature. Réessayez quand ce sera terminé."
+  },
+  "appearance": {
+    "title": "Apparence",
+    "theme": "Couleurs",
+    "themeOption": {
+      "system": "Comme cet ordinateur",
+      "light": "Clair",
+      "dark": "Sombre"
+    },
+    "highContrast": "Contraste élevé",
+    "fontScale": "Taille du texte",
+    "smaller": "Texte plus petit",
+    "larger": "Texte plus grand",
+    "preview": "Voici à quoi ressemblera votre texte.",
+    "font": "Police",
+    "fontOption": {
+      "hyperlegible": "Atkinson Hyperlegible, conçue pour être facile à lire",
+      "system": "La police de cet ordinateur"
+    },
+    "spacing": "Espace entre les lignes",
+    "spacingOption": {
+      "normal": "Normal",
+      "relaxed": "Aéré",
+      "loose": "Très aéré"
+    },
+    "reduceMotion": "Réduire les animations"
+  },
+  "language": {
+    "title": "Langue",
+    "interface": "Langue de l’app",
+    "system": "Comme cet ordinateur",
+    "document": "Langue de vos documents",
+    "posting": "Comme l’offre d’emploi"
+  },
+  "documents": {
+    "title": "Documents",
+    "template": "Apparence de vos CV et lettres de motivation",
+    "clear": "Clair : aéré, avec un trait sous chaque titre",
+    "compact": "Compact : plus serré, pour tenir davantage sur une page",
+    "pageSize": "Format du papier",
+    "auto": "Le format habituel là où vous vivez",
+    "A4": "A4",
+    "Letter": "US Letter",
+    "about": "Alex enregistre les documents de chaque candidature dans un dossier distinct, en fichiers PDF et Word."
+  },
+  "letters": {
+    "title": "Lettres de motivation"
+  },
+  "queue": {
+    "title": "File d’attente",
+    "description": "Alex traite les offres que vous ajoutez une par une, dans l’ordre de la file d’attente de l’écran Offres.",
+    "max": "Nombre maximal d’offres dans la file",
+    "onStart": "Au démarrage d’Alex",
+    "resume": "Continuer la file",
+    "ask": "Attendre que je la reprenne",
+    "tray": "Continuer à travailler dans la zone de notification quand je ferme la fenêtre",
+    "trayHint": "Alex continue à traiter la file jusqu’à ce que vous quittiez l’app depuis l’icône de la zone de notification."
+  }
+}

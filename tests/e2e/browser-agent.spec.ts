@@ -1,60 +1,19 @@
 import { execFileSync } from 'node:child_process';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Page } from '@playwright/test';
 import { findBrowser } from '../../src/main/mcp/browsers';
 import { fullProfile } from '../fixtures/forms/common-fields';
-import { emptyJob } from '@shared/job';
 import { startModelServer, type ModelServer } from '../fixtures/local-server';
 import { GOOD_KEY, startOpenRouterStub } from '../fixtures/openrouter-server';
 import { startMockAts } from '../fixtures/mock-ats';
 import { expect, root, test } from './app';
 import { showTheme, violationsOn } from './layout';
+import { acmeJob, developer, draft, fits, tailored, acmeLetter as letter } from './sample';
 
 // Fills a real form in a real browser: Chrome or Edge as installed here.
 test.skip(findBrowser() === null, 'Needs Chrome or Edge');
 test.setTimeout(240_000);
-
-const developer = JSON.stringify(
-  (
-    JSON.parse(readFileSync(join(root, 'tests/fixtures/resumes/developer.json'), 'utf8')) as {
-      answer: unknown;
-    }
-  ).answer,
-);
-/** What the model reads out of the mock site's posting. */
-const acmeJob = JSON.stringify({
-  ...emptyJob(),
-  company: 'Acme',
-  title: 'Senior Engineer',
-  location: 'Atlanta',
-  responsibilities: [
-    'Design and run the services that plan freight routes for thousands of trucks every day.',
-  ],
-  requirementsMust: ['Five or more years of backend development in Python or Go.'],
-  requirementsNice: ['Experience with Kubernetes, PostgreSQL and message queues.'],
-  keywords: ['Python', 'Kubernetes'],
-  language: 'en',
-});
-const fits = JSON.stringify({
-  requirements: [1, 2].map((number) => ({ number, met: 'yes', evidence: '', hard: false })),
-  transferable: [],
-});
-const tailored = JSON.stringify({
-  label: 'Backend Developer',
-  summary: 'Backend developer.',
-  work: [],
-  projects: [],
-  skills: [],
-  changes: [],
-  gaps: [],
-});
-const letter = JSON.stringify({
-  greeting: 'Dear Hiring Manager,',
-  paragraphs: ['I would like to bring my experience to your team.'],
-  closing: 'Sincerely,',
-});
-const draft = JSON.stringify({ answer: 'I want to build software that keeps freight moving.' });
 
 let models: ModelServer;
 let site: Awaited<ReturnType<typeof startMockAts>>;

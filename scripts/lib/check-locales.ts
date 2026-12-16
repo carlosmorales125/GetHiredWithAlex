@@ -63,17 +63,45 @@ export function flatten(value: unknown, path: string, out: Map<string, unknown>)
   }
 }
 
-/** Placeholder and tag names in a message. */
+/** What each kind of placeholder is called, so a plural turned into a select shows. */
+const KINDS: Partial<Record<TYPE, string>> = {
+  [TYPE.argument]: '',
+  [TYPE.number]: ', number',
+  [TYPE.date]: ', date',
+  [TYPE.time]: ', time',
+  [TYPE.select]: ', select',
+  [TYPE.plural]: ', plural',
+};
+
+/** Placeholder and tag names in a message, with their kinds. */
 function argumentsOf(elements: MessageFormatElement[], found = new Set<string>()): Set<string> {
   for (const element of elements) {
     if (element.type === TYPE.literal || element.type === TYPE.pound) continue;
-    found.add(element.type === TYPE.tag ? `<${element.value}>` : element.value);
+    if (element.type === TYPE.tag) found.add(`<${element.value}>`);
+    else {
+      const ordinal =
+        element.type === TYPE.plural && element.pluralType === 'ordinal' ? 'ordinal' : '';
+      found.add(`{${element.value}${KINDS[element.type] ?? ''}${ordinal}}`);
+    }
     if (element.type === TYPE.tag) argumentsOf(element.children, found);
     if (element.type === TYPE.select || element.type === TYPE.plural) {
       for (const option of Object.values(element.options)) argumentsOf(option.value, found);
     }
   }
   return found;
+}
+
+/** How long a message can look on screen: its longest plural or select form, placeholders as 6. */
+function shownLength(elements: MessageFormatElement[]): number {
+  let length = 0;
+  for (const element of elements) {
+    if (element.type === TYPE.literal) length += element.value.length;
+    else if (element.type === TYPE.tag) length += shownLength(element.children);
+    else if (element.type === TYPE.select || element.type === TYPE.plural) {
+      length += Math.max(...Object.values(element.options).map(({ value }) => shownLength(value)));
+    } else length += 6;
+  }
+  return length;
 }
 
 function readMessage(text: unknown): { args: string; text: string } | { problem: string } {
@@ -160,8 +188,9 @@ export function checkLocales(
           errors.push(`${code}/${key} uses the ${kind} word "${wrong}"`);
         }
       }
-      if (source.text.length > LONG_ENOUGH && result.text.length > LONGER * source.text.length) {
-        const times = (result.text.length / source.text.length).toFixed(1);
+      const [shown, original] = [shownLength(parse(result.text)), shownLength(parse(source.text))];
+      if (original > LONG_ENOUGH && shown > LONGER * original) {
+        const times = (shown / original).toFixed(1);
         warnings.push(`${code}/${key} is ${times} times as long as the English: check the layout`);
       }
       const recorded = sources?.[code]?.[key];

@@ -24,7 +24,7 @@
   "startOver": {
     "button": "Neu beginnen …",
     "title": "Neu beginnen?",
-    "text": "Alex verschiebt die Daten, die Alex nicht lesen kann, in einen eigenen Ordner und beginnt ohne gespeicherte Daten neu, wie am ersten Tag. Die Dokumente, die Alex für Sie gespeichert hat, bleiben, wo sie sind.",
+    "text": "Alex verschiebt die nicht lesbaren Daten in einen eigenen Ordner und beginnt ohne gespeicherte Daten neu, wie am ersten Tag. Die Dokumente, die Alex für Sie gespeichert hat, bleiben, wo sie sind.",
     "confirm": "Neu beginnen",
     "cancel": "Nicht jetzt"
   }

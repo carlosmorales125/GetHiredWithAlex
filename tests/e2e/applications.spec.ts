@@ -258,7 +258,7 @@ test('puts an earlier version back, and writes both again in another language', 
       const [system, user] = chat.body.messages as { content: string }[];
       return (
         system!.content.startsWith(prompt) &&
-        (JSON.parse(user!.content) as { language: string }).language === 'es'
+        (JSON.parse(user!.content) as { language: string }).language === 'Spanish (es)'
       );
     }).length;
   await expect.poll(() => inSpanish('You write a cover letter')).toBe(1);

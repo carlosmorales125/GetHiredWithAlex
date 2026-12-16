@@ -52,3 +52,20 @@ describe('notWrittenIn', () => {
     expect(notWrittenIn(['42'], 'ja')).toBe(false);
   });
 });
+
+describe('long names in Latin letters', () => {
+  it.each([
+    ['ja', 'University of Texas Health Science Center で看護学を学んだ。'],
+    ['ru', 'Работала с Amazon Web Services Elastic Kubernetes Service три года.'],
+    ['hi', 'Peachtree Valley Medical Center Emergency Department में काम किया।'],
+  ])('accepts a long name in a %s text', (language, text) => {
+    expect(notWrittenIn([text], language)).toBe(false);
+  });
+
+  it('still finds an English sentence written with capitals', () => {
+    expect(notWrittenIn(['Led a team of nine nurses on night shifts.'], 'ja')).toBe(true);
+    expect(
+      notWrittenIn(['経験豊富。 I Led The Night Team Of Nine Nurses Every Week.'], 'ja'),
+    ).toBe(true);
+  });
+});

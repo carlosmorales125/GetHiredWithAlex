@@ -15,9 +15,15 @@ import {
   type TailoredResume,
 } from '@shared/application';
 import type { Job } from '@shared/job';
-import { checkLetter } from '../../guards/letter';
+import { checkLetter, letterNotIn } from '../../guards/letter';
 import { hideForModel } from '../../guards/private-details';
-import { assemble, checkTailored, entriesOf, tailoredAnswerSchema } from '../../guards/tailored';
+import {
+  assemble,
+  checkTailored,
+  entriesOf,
+  resumeNotIn,
+  tailoredAnswerSchema,
+} from '../../guards/tailored';
 import { prompts } from '../../prompts';
 import { estimateTokens } from '../../tokens';
 import { knownStyle, styleForModel, styleOf, type LetterStyleState } from './letter-style';
@@ -276,7 +282,9 @@ export const reviewDocuments = (state: DocumentState): Update => {
         wish: null,
         round: state.round + 1,
         tailored: resume,
-        resumeProblems: stillIn(resume, state.resumeProblems),
+        resumeProblems: stillIn(resume, state.resumeProblems, (language) =>
+          resumeNotIn(resume, baseOf(state), language),
+        ),
         letter: null,
         letterProblems: [],
         letterAttempts: 0,
@@ -298,7 +306,9 @@ export const reviewDocuments = (state: DocumentState): Update => {
         resumeProblems: [],
         resumeAttempts: 0,
         letter,
-        letterProblems: stillIn(letter, state.letterProblems),
+        letterProblems: stillIn(letter, state.letterProblems, (language) =>
+          letterNotIn(letter, language),
+        ),
       }
     : {
         ...next,
@@ -307,7 +317,9 @@ export const reviewDocuments = (state: DocumentState): Update => {
         letterProblems: [],
         letterAttempts: 0,
         tailored: resume,
-        resumeProblems: stillIn(resume, state.resumeProblems),
+        resumeProblems: stillIn(resume, state.resumeProblems, (language) =>
+          resumeNotIn(resume, baseOf(state), language),
+        ),
       };
 };
 
@@ -325,10 +337,19 @@ const afresh = {
   letterFrom: null,
 } satisfies Update;
 
-/** The problems the user hasn't taken out of the text. */
-const stillIn = (document: unknown, problems: ClaimProblem[]) => {
+/**
+ * The problems the user hasn't taken out of the text. A wrong language is checked again, since
+ * its text is the language's code, not words in the document.
+ */
+const stillIn = (
+  document: unknown,
+  problems: ClaimProblem[],
+  notIn: (language: string) => boolean,
+) => {
   const text = JSON.stringify(document);
-  return problems.filter((problem) => text.includes(problem.text));
+  return problems.filter((problem) =>
+    problem.kind === 'language' ? notIn(problem.text) : text.includes(problem.text),
+  );
 };
 
 /** Writes what is missing, or asks again. */

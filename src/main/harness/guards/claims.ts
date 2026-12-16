@@ -1,4 +1,4 @@
-import { numberWords, NUMBER_LANGUAGES } from './number-words';
+import { numberWords } from './number-words';
 import { factsOf } from './truth';
 
 import type { ClaimProblem } from '@shared/application';
@@ -72,8 +72,25 @@ const bare = (text: string) =>
 
 /** Courtesy titles: the full stop after them doesn't end the sentence, and a name follows. */
 const TITLES = /^(?:mr|mrs|ms|mx|dr|prof|sr|sra|srta|dra|herr|frau|mme|mlle|m)$/iu;
-/** Languages that write every noun with a capital, where only odd capitals point to names. */
+/**
+ * Languages that write every noun with a capital. There a name shows as two capital words in a row
+ * ("Deutsche Bahn", "Universität Heidelberg"), one after a word that leads to an employer or
+ * school ("bei Siemens"), or odd capitals.
+ */
 const CAPITAL_NOUNS = /^(?:de|lb)(?:-|$)/i;
+const BEFORE_NAMES = new Set([
+  'bei',
+  'beim',
+  'für',
+  'von',
+  'vom',
+  'an',
+  'am',
+  'mit',
+  'zu',
+  'zur',
+  'zum',
+]);
 
 const digitsOf = (number: string) =>
   number
@@ -116,14 +133,21 @@ export function nameRuns(
   const isNameWord = (word: string, start: boolean) => {
     if (notNames.has(lower(word))) return false;
     if (oddCapitals(word)) return true;
-    return !start && !capitalNouns && /^\p{Lu}/u.test(word);
+    return !start && /^\p{Lu}/u.test(word);
   };
   type Word = { word: string; start: number; end: number };
   let name: Word[] = [];
   let pending: Word[] = [];
   let starter: Word | null = null;
+  /** The word before the current name, for languages that capitalize nouns. */
+  let lead: string | null = null;
   const endName = () => {
-    if (name.length > 0) {
+    const isName =
+      !capitalNouns ||
+      name.length > 1 ||
+      name.some(({ word }) => oddCapitals(word)) ||
+      (lead !== null && BEFORE_NAMES.has(lower(lead)));
+    if (name.length > 0 && isName) {
       runs.push({
         text: name.map(({ word }) => word).join(' '),
         words: name.map(({ word }) => word),
@@ -149,6 +173,7 @@ export function nameRuns(
     const apart = !afterTitle && (/[^\s]/.test(between) || between.includes('\n'));
     if (apart) endName();
     if (isNameWord(word, start)) {
+      if (name.length === 0) lead = apart ? null : previous;
       if (starter && !apart && name.length === 0) name.push(starter);
       name.push(...pending, here);
       pending = [];
@@ -186,8 +211,9 @@ export function checkClaims(text: string, sources: ClaimSources): Claim[] {
   const resumeText = sources.resume.replace(PLACEHOLDER, ' ');
   const known = new Set([
     ...[...resumeText.matchAll(NUMBER)].map(([n]) => digitsOf(n)),
-    // The resume may write a number as a word, in whatever language it is in.
-    ...numberWords(resumeText, NUMBER_LANGUAGES).map(({ value }) => String(value)),
+    // Number words in the document's language and English only: in every language at once,
+    // English "once" would be Spanish 11 and "Sept" French 7.
+    ...numberWords(resumeText, [sources.language, 'en']).map(({ value }) => String(value)),
   ]);
   for (const [number] of plain.matchAll(NUMBER)) {
     if (!known.has(digitsOf(number))) add('number', number);

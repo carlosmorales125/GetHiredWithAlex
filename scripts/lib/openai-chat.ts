@@ -111,3 +111,13 @@ export async function pricesOf(baseUrl: string, model: string) {
 
 /** A rough token count: about three characters a token over these mixed texts. */
 export const tokensIn = (characters: number) => Math.ceil(characters / 3);
+
+/** OpenRouter itself, over https: only there does the OpenRouter key go. */
+export function isOpenRouter(baseUrl: string): boolean {
+  try {
+    const url = new URL(baseUrl);
+    return url.protocol === 'https:' && url.hostname === 'openrouter.ai' && url.username === '';
+  } catch {
+    return false;
+  }
+}

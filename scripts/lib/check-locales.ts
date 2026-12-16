@@ -63,11 +63,26 @@ export function flatten(value: unknown, path: string, out: Map<string, unknown>)
   }
 }
 
-/** Placeholder and tag names in a message. */
+/** What each kind of placeholder is called, so a plural turned into a select shows. */
+const KINDS: Partial<Record<TYPE, string>> = {
+  [TYPE.argument]: '',
+  [TYPE.number]: ', number',
+  [TYPE.date]: ', date',
+  [TYPE.time]: ', time',
+  [TYPE.select]: ', select',
+  [TYPE.plural]: ', plural',
+};
+
+/** Placeholder and tag names in a message, with their kinds. */
 function argumentsOf(elements: MessageFormatElement[], found = new Set<string>()): Set<string> {
   for (const element of elements) {
     if (element.type === TYPE.literal || element.type === TYPE.pound) continue;
-    found.add(element.type === TYPE.tag ? `<${element.value}>` : element.value);
+    if (element.type === TYPE.tag) found.add(`<${element.value}>`);
+    else {
+      const ordinal =
+        element.type === TYPE.plural && element.pluralType === 'ordinal' ? 'ordinal' : '';
+      found.add(`{${element.value}${KINDS[element.type] ?? ''}${ordinal}}`);
+    }
     if (element.type === TYPE.tag) argumentsOf(element.children, found);
     if (element.type === TYPE.select || element.type === TYPE.plural) {
       for (const option of Object.values(element.options)) argumentsOf(option.value, found);

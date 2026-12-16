@@ -151,3 +151,15 @@ describe('the model requests of i18n-translate', () => {
     expect(() => jsonIn('no')).toThrow();
   });
 });
+
+describe('isOpenRouter', () => {
+  it('is true only for OpenRouter itself, over https', async () => {
+    const { isOpenRouter } = await import('../../scripts/lib/openai-chat');
+    expect(isOpenRouter('https://openrouter.ai/api/v1')).toBe(true);
+    expect(isOpenRouter('https://openrouter.ai.example.net/v1')).toBe(false);
+    expect(isOpenRouter('https://openrouter.ai@example.net/v1')).toBe(false);
+    expect(isOpenRouter('http://openrouter.ai/api/v1')).toBe(false);
+    expect(isOpenRouter('http://localhost:11434/v1')).toBe(false);
+    expect(isOpenRouter('not a url')).toBe(false);
+  });
+});

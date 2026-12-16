@@ -8,7 +8,7 @@ import { parseArgs } from 'node:util';
 import { LANGUAGES } from '../src/shared/languages';
 import { flatten, sourceHash, type Glossary, type Sources } from './lib/check-locales';
 import { I18N, LOCALES, readContexts, readI18n, readLocales } from './lib/locale-files';
-import { openAiChat, pricesOf, tokensIn } from './lib/openai-chat';
+import { isOpenRouter, openAiChat, pricesOf, tokensIn } from './lib/openai-chat';
 import { nest, translateLanguage } from './lib/translate';
 
 const { values } = parseArgs({
@@ -85,7 +85,7 @@ if (values.record) {
 if (!values.model) throw new Error('Give a model with --model (see --help).');
 const baseUrl = values['base-url'].replace(/\/$/, '');
 const checkModel = values['check-model'] ?? values.model;
-const openRouter = baseUrl.startsWith('https://openrouter.ai');
+const openRouter = isOpenRouter(baseUrl);
 const apiKey = openRouter ? process.env.OPENROUTER_API_KEY : process.env.LOCAL_API_KEY;
 if (openRouter && !apiKey) throw new Error('Set OPENROUTER_API_KEY first.');
 

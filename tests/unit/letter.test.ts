@@ -59,3 +59,19 @@ describe('checkLetter', () => {
     ]);
   });
 });
+
+describe('greetings and closings in other languages', () => {
+  it.each([
+    ['fr', 'Madame, Monsieur,', 'Veuillez agréer, Madame, Monsieur, mes salutations distinguées.'],
+    ['es', 'Estimados Señores:', 'Atentamente,'],
+    ['es', 'Estimado equipo de selección:', 'Un cordial saludo,'],
+    ['pt-BR', 'Prezados Senhores,', 'Atenciosamente,'],
+    ['pt-PT', 'Exmos. Senhores,', 'Com os melhores cumprimentos,'],
+    ['id', 'Yth. Bapak/Ibu,', 'Hormat saya,'],
+    ['vi', 'Kính gửi Quý công ty,', 'Trân trọng,'],
+    ['de', 'Sehr geehrte Damen und Herren,', 'Mit freundlichen Grüßen'],
+  ])('accepts the usual greeting in %s', (language, greeting, closing) => {
+    const plain = letter({ greeting, closing, paragraphs: ['Peachtree Valley Medical Center'] });
+    expect(checkLetter(plain, nurseResume.resume, nurseJob, language)).toEqual([]);
+  });
+});

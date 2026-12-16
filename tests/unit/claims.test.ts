@@ -156,3 +156,62 @@ describe('checkClaims with numbers written as words', () => {
     expect(kinds('团队十分高效。', { ...sources, language: 'zh-Hans' })).toEqual([]);
   });
 });
+
+describe('numbers written as words, after review', () => {
+  it("doesn't take an English word as a number in another language", () => {
+    const given = { ...sources, resume: `${sources.resume}\nReviewed charts once a week.` };
+    // "once" is 11 in Spanish.
+    expect(kinds('Led a team of 11 nurses.', given)).toEqual(['number: 11']);
+    expect(kinds('Led a team of eleven nurses.', given)).toEqual(['number: eleven']);
+  });
+
+  it.each([
+    ['de', 'Ich habe fünfundzwanzig Pflegekräfte geleitet.', 'fünfundzwanzig'],
+    ['de', 'Ich habe zweihundert Betten betreut.', 'zweihundert'],
+    ['es', 'Dirigí a dieciséis enfermeras.', 'dieciséis'],
+    ['es', 'Dirigí a veinticinco enfermeras.', 'veinticinco'],
+    ['pt-BR', 'Liderei dezesseis enfermeiros.', 'dezesseis'],
+    ['ru', 'Руководила пятнадцатью медсёстрами и пятнадцать лет работала.', 'пятнадцать'],
+    ['ru', 'Работала шестьдесят смен.', 'шестьдесят'],
+    ['hi', 'मैंने पंद्रह नर्सों का नेतृत्व किया।', 'पंद्रह'],
+    ['en', 'Served a million patients.', 'million'],
+    ['en', 'Served three thousand patients.', 'three thousand'],
+    ['fr', 'J’ai dirigé dix-sept infirmières.', 'dix-sept'],
+    ['zh-Hans', '服务三千名患者。', '三千'],
+    ['zh-Hans', '两万名用户。', '两万'],
+  ])('finds a made-up number written out in %s: %s', (language, text, word) => {
+    expect(kinds(text, { ...sources, language })).toContain(`number: ${word}`);
+  });
+
+  it('knows a number the resume writes out the same way', () => {
+    const given = { ...sources, resume: `${sources.resume}\nServed 3,000 patients.` };
+    expect(kinds('Served three thousand patients.', given)).toEqual([]);
+  });
+
+  it.each([
+    ['ja', '三月から救急部門で働いています。'],
+    ['zh-Hans', '十二月加入急诊科。'],
+  ])('reads a month name in %s as a month, not a number', (language, text) => {
+    expect(kinds(text, { ...sources, language })).toEqual([]);
+  });
+});
+
+describe('names in German, where every noun has a capital', () => {
+  const de = { ...sources, language: 'de' };
+  it.each([
+    ['Während meiner Zeit bei Siemens leitete ich das Team.', 'Siemens'],
+    ['Ich habe an der Universität Heidelberg studiert.', 'Universität Heidelberg'],
+    ['Ich arbeitete für Deutsche Bahn als Pflegekraft.', 'Deutsche Bahn'],
+  ])('finds a made-up employer or school: %s', (text, name) => {
+    expect(kinds(text, de)).toContain(`name: ${name}`);
+  });
+
+  it('accepts ordinary nouns and names from the sources', () => {
+    expect(
+      kinds(
+        'Bei Peachtree Valley Medical Center leite ich nachts ein Team aus 9 Pflegekräften in der Notaufnahme.',
+        de,
+      ),
+    ).toEqual([]);
+  });
+});

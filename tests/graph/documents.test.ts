@@ -214,6 +214,33 @@ describe('writing the documents', () => {
       expect(review()).toMatchObject({ resumeProblems: [], letterProblems: [] });
     });
 
+    it('keeps the wrong language shown while that document stays as it was', async () => {
+      const english = [tailoring(), tailoring(), tailoring(), letter(), letter(), letter()];
+      const { start, answer } = setup([fits, ...english, letterJa]);
+      await start(undefined, { language: 'zh-Hans' });
+      expect(review().resumeProblems).toEqual([{ kind: 'language', text: 'zh-Hans' }]);
+      // Only the letter is written again; the resume is still in English.
+      await answer({ action: 'rewrite', part: 'letter', wish: 'Shorter' });
+      expect(review().resumeProblems).toEqual([{ kind: 'language', text: 'zh-Hans' }]);
+    });
+
+    it('drops the wrong language once the user rewrote that document in it', async () => {
+      const english = [tailoring(), tailoring(), tailoring(), letter(), letter(), letter()];
+      const { start, answer } = setup([fits, ...english, letterJa]);
+      await start(undefined, { language: 'ja' });
+      const { resume } = review();
+      const mine = {
+        ...resume,
+        summary: '夜勤チームを率いる救急チャージナース。',
+        work: resume.work.map((entry) => ({
+          ...entry,
+          highlights: ['42床の救急部門で夜勤の看護師9名を率いた。'],
+        })),
+      };
+      await answer({ action: 'rewrite', part: 'letter', wish: 'Shorter', resume: mine });
+      expect(review().resumeProblems).toEqual([]);
+    });
+
     it('shows the user when every try was in another language', async () => {
       const { start } = setup([
         fits,

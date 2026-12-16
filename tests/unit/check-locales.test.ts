@@ -32,6 +32,16 @@ describe('checkLocales', () => {
       'home:nested.hello',
     ],
     ['a dropped placeholder', { home: { nested: { hello: 'Hola' } } }, 'home:nested.hello'],
+    [
+      'a plural turned into a select',
+      { home: { jobs: '{count, select, one {# empleo} other {# empleos}}' } },
+      'home:jobs',
+    ],
+    [
+      'a placeholder given a format English lacks',
+      { home: { nested: { hello: 'Hola {name, number}' } } },
+      'home:nested.hello',
+    ],
     ['a translated Alex', { home: { title: 'Alejandro está listo' } }, 'home:title'],
     ['an empty text', { home: { title: ' ' } }, 'home:title'],
     ['a non-text value', { home: { title: 3 } }, 'home:title'],

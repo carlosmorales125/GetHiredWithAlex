@@ -28,7 +28,7 @@ export function RestartNotice() {
   return (
     <div
       data-testid="restart-notice"
-      className="flex max-w-3xl flex-wrap items-center justify-between gap-x-6 gap-y-3 border border-transparent bg-highlight px-6 py-3 text-highlight-foreground"
+      className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border border-transparent bg-highlight px-6 py-3 text-highlight-foreground"
     >
       <p>{t('restarted.message')}</p>
       <Button

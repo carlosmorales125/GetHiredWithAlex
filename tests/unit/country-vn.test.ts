@@ -405,3 +405,15 @@ describe('whole labels with a note in brackets', () => {
     expect(yourselfReason('(nếu có)', 'vi', 'VN')).toBeNull();
   });
 });
+
+describe('province-level fields', () => {
+  it.each(['Tỉnh/Thành phố', 'Tỉnh / Thành phố', 'Tỉnh/TP', 'Tỉnh, thành phố', 'Tỉnh'])(
+    '"%s" asks for the province, not the city',
+    (label) => {
+      expect(labelKey(label, 'vi')).toBe('region');
+    },
+  );
+  it('"Thành phố" alone is still the city', () => {
+    expect(labelKey('Thành phố', 'vi')).toBe('city');
+  });
+});

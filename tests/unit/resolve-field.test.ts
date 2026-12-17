@@ -411,7 +411,7 @@ describe('the parts of the address on the ID card', () => {
     ['Provinsi sesuai KTP', 'id', 'region', 'Jawa Barat'],
     ['Kelurahan sesuai KTP', 'id', 'area', 'Cempaka Putih'],
     ['Nomor rumah sesuai KTP', 'id', 'streetNumber', '7'],
-    ['Tỉnh/Thành phố thường trú', 'vi', 'city', 'Bandung'],
+    ['Tỉnh/Thành phố thường trú', 'vi', 'region', 'Jawa Barat'],
     ['Phường/Xã theo CCCD', 'vi', 'area', 'Cempaka Putih'],
   ] as const)('fills "%s" from the registered address', (label, language, key, value) => {
     const result = fill(resolveField({ label, type: 'text' }, on([lives, registered], language)));

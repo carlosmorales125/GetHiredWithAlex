@@ -392,3 +392,16 @@ describe('Vietnam, fix round 1: blood type, military service, dependants and pho
       expect(removeForbidden(line), line).toBe(line);
   });
 });
+
+describe('whole labels with a note in brackets', () => {
+  it.each(['Số con (nếu có)', 'Số con (if any)', 'NVQS (nếu có)', 'Ảnh [bắt buộc]'])(
+    '%s is left to the person and never kept',
+    (label) => {
+      expect(yourselfReason(label, 'vi', 'VN')).toBe('sensitive');
+      expect(mayKeep(label)).toBe(false);
+    },
+  );
+  it('a note alone is not a label', () => {
+    expect(yourselfReason('(nếu có)', 'vi', 'VN')).toBeNull();
+  });
+});

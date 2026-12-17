@@ -379,8 +379,8 @@
     "discarded": "Der Entwurf wurde verworfen."
   },
   "country": {
-    "notYet": "Alex unterstützt Bewerbungen in {country} noch nicht vollständig. Adressen und Telefonnummern funktionieren, aber andere Fragen in den dortigen Formularen bleiben möglicherweise Ihnen überlassen.",
-    "unchecked": "Diese Angaben für {country} wurden noch nicht von jemandem geprüft, der dort lebt.",
+    "notYet": "Alex unterstützt Bewerbungen in diesem Land noch nicht vollständig: {country}. Adressen und Telefonnummern funktionieren, aber andere Fragen in den dortigen Formularen bleiben möglicherweise Ihnen überlassen.",
+    "unchecked": "Diese Angaben wurden noch nicht von jemandem geprüft, der in diesem Land lebt: {country}.",
     "report": "Problem melden"
   },
   "phone": {

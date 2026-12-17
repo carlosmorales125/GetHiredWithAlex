@@ -229,30 +229,49 @@ const FORBIDDEN: readonly string[] = [
 const BORN =
   /^(?:born|née?|geboren|nacid[oa]|nascid[oa]|родил(?:ся|ась)|lahir)(?:\s+\p{L}+)?\s+\d/iu;
 /**
- * The most characters a label can have. Only this much text before a colon is read as its label,
- * so a long line with many colons is read quickly, and a label after any number of colons is
- * still found.
+ * The most characters read as a label before a colon, besides the segment's start and the colon
+ * before (whose label is read only up to its first bracket when longer).
  */
 const LONGEST_LABEL = 100;
+/** Labels tried in one segment. A segment that needs more is dropped, never sent on unread. */
+const MOST_TRIES = 2000;
+
+/** The part of a long label Alex reads: up to its first bracket, or its first characters. */
+function labelHead(text: string): string {
+  if (text.length <= LONGEST_LABEL) return text;
+  const bracket = text.search(/[(（[]/);
+  return bracket > 0 && bracket <= LONGEST_LABEL
+    ? text.slice(0, bracket)
+    : text.slice(0, LONGEST_LABEL);
+}
 
 /**
  * The value of a "label: value" segment whose label Alex never sends on, or null: the labels
  * above, or any country pack's ID and sensitive labels (`namesPackLabel`). Every colon may end
- * the label, and the label may start at the segment's start, after any colon before it, or (in
- * running text) up to `LONGEST_LABEL` characters before it, so "Q1: Religion: …", "Personal
- * details: Aadhaar: …" and "Religion (10:30): …" all count.
+ * the label, and the label may start at the segment's start, after the colon before, or after
+ * any colon in the `LONGEST_LABEL` characters before it, so "Q1: Religion: …", "Personal details:
+ * Aadhaar: …" and "Religion (10:30): …" all count. A segment too costly to read comes back whole,
+ * so it is dropped.
  */
 function forbiddenValue(segment: string): string | null {
-  const folded = segment.normalize('NFKC').replace(/[’`´]/g, "'");
+  const folded = segment
+    .normalize('NFKC')
+    .replace(/[’`´]/g, "'")
+    .replace(/[^\S\n]+/g, ' ');
   const colons = [...folded.matchAll(/[:：]/g)].map(({ index }) => index);
+  const tried = new Set<string>();
   for (const [end, colon] of colons.entries()) {
     const earliest = Math.max(0, colon - LONGEST_LABEL);
-    const starts = new Set([earliest]);
+    const starts = new Set([0, end > 0 ? colons[end - 1]! + 1 : 0, earliest]);
     for (let before = end - 1; before >= 0 && colons[before]! + 1 >= earliest; before--)
       starts.add(colons[before]! + 1);
-    for (const start of starts)
-      if (namesPackLabel(folded.slice(start, colon), undefined, FORBIDDEN))
-        return folded.slice(colon + 1).trim();
+    for (const start of starts) {
+      const label = labelHead(folded.slice(start, colon));
+      if (tried.has(label) || !/\p{L}/u.test(label)) continue;
+      if (tried.size >= MOST_TRIES) return segment;
+      tried.add(label);
+      if (namesPackLabel(label, undefined, FORBIDDEN)) return folded.slice(colon + 1).trim();
+    }
   }
   return null;
 }
@@ -664,7 +683,10 @@ export function hideForModel<T>(value: T, known: readonly KnownValue[]) {
  * ID labels are checked too, in `isNeverKept`.
  */
 const NEVER_KEPT_QUESTION =
-  /social security|\bssn\b|national (?:id|insurance)|\bid (?:card|number)|passport|tax (?:id|number)|\b(?:tin|itin|nin)\b|date of birth|birth ?date|\bd\.?o\.?b\b|password|passcode|(?<!postal[\s-]?)\bpin\b(?![\s-]?code)|card number|credit card|debit card|\bcvv\b|\bcvc\b|bank account|account number|routing number|\biban\b|\bswift\b|fecha de nacimiento|contraseña|seguridad social|seguro social|date de naissance|mot de passe|geburtsdatum|passwort|data de nascimento|senha|出生日期|密码|身份证|生年月日|パスワード|マイナンバー|जन्म ?तिथि|पासवर्ड|आधार/iu;
+  /\bbirthday\b|social security|\bssn\b|national (?:id|insurance)|\bid (?:card|number)|passport|tax (?:id|number)|\b(?:tin|itin|nin)\b|date of birth|birth ?date|\bd\.?o\.?b\b|password|passcode|(?<!postal[\s-]?)\bpin\b(?![\s-]?code)|card number|credit card|debit card|\bcvv\b|\bcvc\b|bank account|account number|routing number|\biban\b|\bswift\b|fecha de nacimiento|contraseña|seguridad social|seguro social|date de naissance|mot de passe|geburtsdatum|passwort|data de nascimento|senha|出生日期|密码|身份证|生年月日|パスワード|マイナンバー|जन्म ?तिथि|पासवर्ड|आधार/iu;
+/** Labels about the body, only as the whole label, so "lift a weight of 50 lbs" isn't one. */
+const BODY_LABEL =
+  /^\s*(?:your\s+)?(?:height|weight|blood (?:group|type))\s*(?:\([^)]*\))?\s*[:?*]?\s*$/iu;
 const SSN = /\b\d{3}-\d{2}-\d{4}\b/;
 const NINE_DIGITS = /(?<!\d)\d{3}[ ]?\d{2}[ ]?\d{4}(?!\d)/;
 const SSN_QUESTION = /social security|seguro social|seguridad social|\bssn\b/iu;
@@ -1061,6 +1083,7 @@ export function isNeverKept(
   } = {},
 ): boolean {
   if (!options.yesNo && NEVER_KEPT_QUESTION.test(question)) return true;
+  if (BODY_LABEL.test(question)) return true;
   if ((options.packIds ?? true) && isIdLabel(question)) return true;
   if (isBirthDateLabel(question)) return true;
   const value = plainValue(answer);

@@ -24,16 +24,30 @@ function withoutLatinAccents(text: string): string {
   return text.normalize('NFD').replace(LATIN_MARKS, '$1').normalize('NFC');
 }
 
-/** A degree sign written for the ordinal "º" ("N° da CNH" for "Nº da CNH"). */
-const DEGREE = /°/g;
+/**
+ * A degree sign written for the ordinal "º", only right after a number abbreviation ("N° da CNH",
+ * "n.° do RG", the dot dropped as in "Nº"). Any other "°" stays punctuation: NFKC makes "º" the letter "o", so "° Religion"
+ * or "Religion°" read as "º" would hide the label.
+ */
+const ORDINAL_DEGREE = /(?<![\p{L}\p{M}\p{N}])(n)\.?[°º]/giu;
+/** A leading ordinal list mark ("1º ", "2ª ", "1° "), taken away before NFKC makes it "1o". */
+const ORDINAL_MARK = /^[^\p{L}\p{N}]*\d+\s*[ºª°]\.?/u;
 
 /**
- * A label as pack labels are compared: normalized (`normalizeLabel`), "°" read as "º", and the
+ * A label with its ordinal list mark taken away, and a number abbreviation read as "Nº" ("N°",
+ * "N.º", "n.°"). Before NFKC, which makes "º" the letter "o".
+ */
+export function readDegrees(label: string): string {
+  return label.replace(ORDINAL_MARK, ' ').replace(ORDINAL_DEGREE, '$1º');
+}
+
+/**
+ * A label as pack labels are compared: normalized (`normalizeLabel`), "°" read as `readDegrees` reads it, and the
  * accents on Latin letters left out, so "Religiao" is "Religião". Devanagari, Japanese, Arabic
  * and other scripts keep their marks.
  */
 function foldLabel(label: string): string {
-  return withoutLatinAccents(normalizeLabel(label.replace(DEGREE, 'º')));
+  return withoutLatinAccents(normalizeLabel(readDegrees(label)));
 }
 
 /** Which exact labels count: all of them, or those an entry's id and language pass. */
@@ -192,7 +206,7 @@ function trimmed(part: string): string[] {
  * counts as itself.
  */
 function labelReadings(head: string): { texts: Set<string>; parts: Set<string> } {
-  const folded = head.replace(DEGREE, 'º').normalize('NFKC').replace(/[’`´]/g, "'");
+  const folded = readDegrees(head).normalize('NFKC').replace(/[’`´]/g, "'");
   const inside = [...folded.matchAll(BRACKETS)].map((match) => match[1] ?? '');
   const pieces = [folded, folded.replace(BRACKETS, ' '), ...inside];
   const texts = new Set<string>();

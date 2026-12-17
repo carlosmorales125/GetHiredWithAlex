@@ -303,3 +303,30 @@ describe('Brazilian labels in text before a model reads it', () => {
       expect(removeForbidden(line), line).toBe(line);
   });
 });
+
+describe('Brazil, fix round 2: a degree sign is an ordinal only after a number abbreviation', () => {
+  const removed = (line: string) => removeForbidden(`Manter\n${line}\nE isto`) === 'Manter\nE isto';
+
+  it('takes out labels after a stray degree sign or an ordinal list mark', () => {
+    for (const line of [
+      '° Religion: X',
+      '1° CPF: X',
+      '1º Religião: X',
+      '2ª Religião: X',
+      '1 ° CPF: X',
+      'Religion°: X',
+    ])
+      expect(removed(line), line).toBe(true);
+  });
+
+  it('keeps ordinary lines with a degree sign or an ordinal', () => {
+    for (const line of ['Temperature 20° C: stable', '1º lugar: maratona', '2° lugar: 10 km'])
+      expect(removeForbidden(line), line).toBe(line);
+  });
+
+  it('still reads N° as Nº', () => {
+    for (const label of ['N° da CNH', 'n° do RG', 'N.° do passaporte'])
+      expect(reason(label), label).toBe('id');
+    expect(removed('N° da CNH: 12345678900')).toBe(true);
+  });
+});

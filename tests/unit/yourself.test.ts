@@ -113,3 +113,10 @@ describe('isIdLabel', () => {
     expect(isIdLabel('Email')).toBe(false);
   });
 });
+
+describe('a question asked in kana', () => {
+  it('is still the question under the kana marker', () => {
+    expect(yourselfReason('性別（カナ）', 'ja', 'JP')).toBe('sensitive');
+    expect(yourselfReason('性別（フリガナ）', 'ja', null)).toBe('sensitive');
+  });
+});

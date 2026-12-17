@@ -1,6 +1,6 @@
 import { COUNTRY_PACKS, type CountryCode, type CountryPack } from '@shared/countries';
 import type { LanguageCode } from '@shared/languages';
-import { FIELD_LABELS, holds, labelKey, normalizeLabel, YES_NO } from './field-labels';
+import { FIELD_LABELS, fieldKey, holds, normalizeLabel, YES_NO } from './field-labels';
 import type { FormField } from './resolve';
 
 /** Why Alex leaves a field to the person: an ID number, or a sensitive question. */
@@ -334,7 +334,7 @@ export function yourselfReason(
   const pack = jobCountry !== null && Object.hasOwn(packs, jobCountry) ? packs[jobCountry] : null;
   if (pack && names(label, pack.sensitiveQuestions)) return 'sensitive';
   if (jobCountry !== 'US') {
-    const key = labelKey(label, language);
+    const key = fieldKey(label, language);
     if (key && US_EQUAL_OPPORTUNITY.has(key)) return 'sensitive';
   }
   return null;

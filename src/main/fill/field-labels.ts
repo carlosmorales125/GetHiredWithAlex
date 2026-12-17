@@ -835,11 +835,22 @@ function bestKey(text: string, language: LanguageCode): FieldKey | null {
   return null;
 }
 
-/** Words that make a field ask for how something is written in kana (カナダ, Canada, is not one). */
-const KANA_MARKERS =
-  /フリガナ|ふりがな|カタカナ|ひらがな|カナ(?!ダ)|かな|\b(?:furigana|katakana|hiragana|kana)\b/g;
+const KANA = '\\p{Script=Hiragana}\\p{Script=Katakana}ー';
+/**
+ * Words that make a field ask for how something is written in kana, each only as a word of its
+ * own: not next to other kana (カナダ, Canada, is no marker), and かな not after a kanji either
+ * (確かな is a word, 氏名カナ asks for the reading).
+ */
+const KANA_MARKERS = new RegExp(
+  [
+    `(?<![${KANA}])(?:フリガナ|ふりがな|カタカナ|ひらがな|カナ)(?![${KANA}])`,
+    `(?<![${KANA}\\p{Script=Han}])かな(?![${KANA}\\p{Script=Han}])`,
+    '\\b(?:furigana|katakana|hiragana|kana)\\b',
+  ].join('|'),
+  'gu',
+);
 /** A weaker marker: "Name reading" asks for the reading, "Reading" alone may ask anything. */
-const READING_MARKER = /\breading\b/g;
+const READING_MARKER = /\breading\b/gu;
 
 /** The reading that goes with each part of a name. */
 const READING_OF: Partial<Record<FieldKey, FieldKey>> = {
@@ -851,28 +862,45 @@ const READING_OF: Partial<Record<FieldKey, FieldKey>> = {
   fullNameReading: 'fullNameReading',
 };
 
-/** The label without its reading markers, and which part of a name the rest asks for. */
-function readingOf(text: string, marker: RegExp, language: LanguageCode) {
+const holdsMarker = (text: string, marker: RegExp) => new RegExp(marker.source, 'u').test(text);
+
+/** The label without its markers, and the field the rest asks for (null when nothing is left). */
+function withoutMarker(text: string, marker: RegExp, language: LanguageCode) {
   const rest = text.replace(marker, ' ').replace(/\s+/g, ' ').trim();
-  if (!rest) return { rest, key: 'fullNameReading' as const };
-  const key = bestKey(rest, language);
-  return { rest, key: key ? (READING_OF[key] ?? null) : null };
+  return { rest, key: rest ? bestKey(rest, language) : null };
 }
 
 /**
- * What a form field asks for, by its label: in the page's language first, then in English, which
- * many forms use whatever their language. Null when no label fits. A label that asks for kana
- * (フリガナ（セイ）, 氏名（カナ）) is always a name's reading, never the name itself; a kana field
- * for anything else, such as an address, is left to the person.
+ * What a form field asks for, by its label, so Alex can fill it: in the page's language first,
+ * then in English, which many forms use whatever their language. Null when no label fits. A label
+ * that asks for kana (フリガナ（セイ）, 氏名（カナ）) is always a name's reading, never the name
+ * itself; a kana field for anything else, such as an address, is not filled (null). The guards use
+ * `fieldKey`, which still sees the field under the marker.
  */
 export function labelKey(label: string, language: LanguageCode = 'en'): FieldKey | null {
   const text = normalizeLabel(label);
   if (!text) return null;
-  if (new RegExp(KANA_MARKERS.source).test(text))
-    return readingOf(text, KANA_MARKERS, language).key;
-  if (new RegExp(READING_MARKER.source).test(text)) {
-    const { rest, key } = readingOf(text, READING_MARKER, language);
-    if (rest && key) return key;
+  if (holdsMarker(text, KANA_MARKERS)) {
+    const { rest, key } = withoutMarker(text, KANA_MARKERS, language);
+    if (!rest) return 'fullNameReading';
+    return key ? (READING_OF[key] ?? null) : null;
+  }
+  if (holdsMarker(text, READING_MARKER)) {
+    const { key } = withoutMarker(text, READING_MARKER, language);
+    const reading = key ? READING_OF[key] : undefined;
+    if (reading) return reading;
   }
   return bestKey(text, language);
+}
+
+/**
+ * What a form field is about, for the guards: as `labelKey`, but a field asked in kana is still
+ * the field under the marker (住所（フリガナ） is the street, 性別（カナ） the gender), so what is
+ * sensitive or kept from models stays so in any script.
+ */
+export function fieldKey(label: string, language: LanguageCode = 'en'): FieldKey | null {
+  const key = labelKey(label, language);
+  if (key) return key;
+  const text = normalizeLabel(label);
+  return holdsMarker(text, KANA_MARKERS) ? withoutMarker(text, KANA_MARKERS, language).key : null;
 }

@@ -107,6 +107,21 @@ describe('answers kept for next time', () => {
       expect(details).not.toContain(value);
   });
 
+  it('knows a field asked in kana, such as an address, and keeps it from a model', () => {
+    const address = item('custom', {
+      question: '住所（フリガナ）',
+      answer: 'トウキョウトミナトク',
+    });
+    const company = item('custom', {
+      question: '現在の勤務先（カナ）',
+      answer: 'カブシキガイシャ',
+    });
+    const details = draftDetails([address, company]).join('\n');
+    expect(details).not.toContain('トウキョウ');
+    expect(details).not.toContain('カブシキ');
+    expect(mayKeep('希望年収（カナ）')).toBe(false);
+  });
+
   it('keeps no demographic, pay or work permit answer as a question of the user', () => {
     expect(mayKeep('Badge color')).toBe(true);
     expect(mayKeep("Do you have a valid driver's license?")).toBe(true);

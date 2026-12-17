@@ -6,7 +6,7 @@ import { countryName } from '@shared/countries/home';
 import type { PersonalData, PersonalItem, PersonalKind, SavedAnswer } from '@shared/personal';
 import { normalizeQuestion } from '../services/answer-bank-service';
 import { yearsFromJobs, YEARS_RULE } from '../personal/years';
-import { holds, labelKey, normalizeLabel, YES_NO, type FieldKey } from './field-labels';
+import { fieldKey, holds, labelKey, normalizeLabel, YES_NO, type FieldKey } from './field-labels';
 import { isNeverKept } from '../harness/guards/private-details';
 import {
   holdsOtherSensitive,
@@ -485,7 +485,7 @@ export function resolveField(field: FormField, profile: Profile): Resolution {
   // details (a father's name is not the person's own name). The US equal-opportunity questions
   // still fill from their own part of Your details, unless the label also asks another one.
   const sensitive = isSensitiveLabel(field.label);
-  const eeoKey = labelKey(field.label, language);
+  const eeoKey = fieldKey(field.label, language);
   if (sensitive && !(eeoKey && EEO_KEYS.has(eeoKey) && !holdsOtherSensitive(field.label)))
     return { kind: 'yourself', reason: 'sensitive' };
   const label = normalizeLabel(field.label);

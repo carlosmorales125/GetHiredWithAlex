@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { orderedName, toHiragana } from '../../src/shared/countries/person-name';
-import { labelKey } from '../../src/main/fill/field-labels';
+import { fieldKey, labelKey } from '../../src/main/fill/field-labels';
 
 describe('orderedName', () => {
   it('puts the family name first where the country writes it so', () => {
@@ -54,6 +54,22 @@ describe('labels for name readings', () => {
     expect(labelKey('住所（フリガナ）', 'ja')).toBeNull();
     // Canada is not a kana marker.
     expect(labelKey('カナダの電話番号', 'ja')).toBe('phone');
+  });
+
+  it('finds kana markers only as a word of their own, not inside other words', () => {
+    expect(String(labelKey('確かな経験', 'ja'))).not.toMatch(/Reading$/);
+    expect(String(labelKey('かなり詳しい自己PR', 'ja'))).not.toMatch(/Reading$/);
+    expect(labelKey('氏名カナ', 'ja')).toBe('fullNameReading');
+    expect(labelKey('確かな電話番号', 'ja')).toBe('phone');
+    expect(labelKey('カナダの電話番号', 'ja')).toBe('phone');
+  });
+
+  it('keeps the field under a kana marker for the guards', () => {
+    expect(fieldKey('住所（フリガナ）', 'ja')).toBe('street');
+    expect(fieldKey('性別（カナ）', 'ja')).toBe('gender');
+    expect(fieldKey('希望年収（かな）', 'ja')).toBe('salary');
+    expect(fieldKey('セイ（カナ）', 'ja')).toBe('lastNameReading');
+    expect(fieldKey('電話番号', 'ja')).toBe('phone');
   });
 
   it('still finds the names themselves', () => {

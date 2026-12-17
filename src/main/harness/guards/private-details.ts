@@ -1,6 +1,6 @@
 import type { KnownValue } from '@shared/personal';
 import { LANGUAGE_CODES } from '@shared/languages';
-import { asciiDigits, labelKey } from '../../fill/field-labels';
+import { asciiDigits, fieldKey } from '../../fill/field-labels';
 import { isBirthDateLabel, isIdLabel } from '../../fill/yourself';
 /**
  * Keeps contact details and other private facts away from AI models, whichever model is used. The
@@ -575,7 +575,7 @@ function phoneNotAadhaar(
   if (phones.some((phone) => digitsOf(phone) === digits)) return true;
   if (!INDIAN_MOBILE.test(digits)) return false;
   if (value[match.index! - 1] === '+') return true;
-  return LANGUAGE_CODES.some((language) => labelKey(question, language) === 'phone');
+  return LANGUAGE_CODES.some((language) => fieldKey(question, language) === 'phone');
 }
 
 /** Whether a question or its answer is something Alex never keeps. */

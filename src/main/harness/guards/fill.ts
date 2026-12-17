@@ -1,7 +1,7 @@
 import type { CountryCode } from '@shared/countries';
 import type { LanguageCode } from '@shared/languages';
 import type { PersonalData, PersonalItem, SavedAnswer } from '@shared/personal';
-import { labelKey } from '../../fill/field-labels';
+import { fieldKey } from '../../fill/field-labels';
 import {
   eeoOption,
   matchingOption,
@@ -101,7 +101,7 @@ export function checkFill(fill: Fill, context: FillContext): FillCheck {
   if (yourself === 'sensitive') return block('left_to_person');
   // Any country's sensitive question, on any form, as `resolveField` reads it: only the US
   // equal-opportunity questions are answered, and only when the label asks nothing else.
-  const eeoKey = labelKey(field.label, language);
+  const eeoKey = fieldKey(field.label, language);
   if (
     isSensitiveLabel(field.label) &&
     !(eeoKey && EEO.has(eeoKey) && !holdsOtherSensitive(field.label))
@@ -110,7 +110,7 @@ export function checkFill(fill: Fill, context: FillContext): FillCheck {
   if (!source || typeof source !== 'object' || !SOURCES.has(source.kind)) return block('no_source');
   const notAnOption = CHOICES.has(field.type) && !(field.options ?? []).includes(value);
 
-  const key = labelKey(field.label, language);
+  const key = fieldKey(field.label, language);
   if (key && EEO.has(key)) {
     if (source.kind === 'user') return notAnOption ? block('not_an_option') : { ok: true };
     if (source.kind !== 'personal' || !CHOICES.has(field.type)) return block('eeo_not_chosen');

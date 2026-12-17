@@ -483,6 +483,21 @@ const PUERTO_RICO = new Set([
   normalize('Toa Alta'),
   normalize('Trujillo Alto'),
   normalize('Cayey'),
+  normalize('Rincón'),
+  normalize('Rincon'),
+  normalize('Añasco'),
+  normalize('Anasco'),
+  normalize('Loíza'),
+  normalize('Loiza'),
+  normalize('Cataño'),
+  normalize('Catano'),
+  normalize('Peñuelas'),
+  normalize('Penuelas'),
+  normalize('Canóvanas'),
+  normalize('Canovanas'),
+  normalize('Juncos'),
+  normalize('Ceiba'),
+  normalize('Naguabo'),
   normalize('Vega Baja'),
   normalize('Manatí'),
   normalize('Isabela'),
@@ -495,6 +510,9 @@ const PUERTO_RICO = new Set([
 
 /** Codes Brazil shares with US states: Brazilian only with a sign of Brazil, else the US state. */
 const PORTUGUESE_LETTERS = /[ãõçáéíóúâêôà]/i;
+
+/** Words of Indonesian addresses that no US place has. */
+const INDONESIAN_WORDS = /(^| )(kota|kabupaten|kab|kecamatan|kelurahan|jl|jalan)( |$)/;
 
 /** Short names that mean a city only as the whole location, not inside a phrase ("Remote (Solo)"). */
 const WHOLE_LOCATION_ONLY = new Set(['hcm', 'bsd', 'solo']);
@@ -587,7 +605,7 @@ function fromStateCode(location: string): CountryCode | null {
 
 /** Whether a text is a place of a country: its region, well-known city, or a listed place. */
 function isPlaceOf(text: string, country: CountryCode): boolean {
-  if (fromRegion(text) === country) return true;
+  if (fromRegion(text, true) === country) return true;
   const places = PLACES[country]?.map(normalize);
   return places !== undefined && phrases(text).some((phrase) => places.includes(phrase));
 }
@@ -597,7 +615,11 @@ function isPlaceOf(text: string, country: CountryCode): boolean {
  * or a US state code. A place of another country that writes its states with codes too ("Mumbai,
  * MH") or a place of the country the code names ("Berlin, DE") wins over a US state.
  */
-function fromLastPart(location: string, brazilHint = false): CountryCode | null {
+function fromLastPart(
+  location: string,
+  brazilHint = false,
+  indonesiaHint = false,
+): CountryCode | null {
   const all = parts(location);
   if (all.length < 2) return null;
   const last = all.at(-1)!;
@@ -620,6 +642,14 @@ function fromLastPart(location: string, brazilHint = false): CountryCode | null 
         // India's code and Indiana's: an Indian place, a known Indiana town, or unknown.
         if (before.some(({ text }) => isPlaceOf(text, 'IN'))) return 'IN';
         return before.some(({ text }) => INDIANA.has(normalize(text))) ? 'US' : null;
+      }
+      if (last.text === 'ID') {
+        // Indonesia's code and Idaho's: US unless a sign of Indonesia shows.
+        const indonesian =
+          indonesiaHint ||
+          before.some(({ text }) => isPlaceOf(text, 'ID')) ||
+          before.some(({ text }) => INDONESIAN_WORDS.test(normalize(text)));
+        return indonesian ? 'ID' : 'US';
       }
       if (US_STATES.has(last.text)) {
         return named && before.some(({ text }) => isPlaceOf(text, named)) ? named : 'US';
@@ -662,14 +692,15 @@ function fromCountryName(location: string): CountryCode | null {
 }
 
 /** A region or well-known city, trying the parts last to first: "Kochi, Kerala" is Kerala's. */
-function fromRegion(location: string): CountryCode | null {
+function fromRegion(location: string, anywhere = false): CountryCode | null {
   const { spaced, unspaced } = regionLookup();
   const all = parts(location);
   const lone = all.length === 1;
   for (const { text: part } of all.toReversed()) {
     for (const phrase of phrases(part)) {
       if (phrase === 'georgia' && lone) continue;
-      if (WHOLE_LOCATION_ONLY.has(phrase) && !(lone && phrase === normalize(part))) continue;
+      if (!anywhere && WHOLE_LOCATION_ONLY.has(phrase) && !(lone && phrase === normalize(part)))
+        continue;
       const code = spaced.get(phrase);
       if (code) return code;
     }
@@ -703,7 +734,9 @@ export function jobCountryOf(input: {
   const countries = LANGUAGE_COUNTRIES[input.formLanguage] ?? [];
   const brazilHint =
     fromHost(input.url) === 'BR' || (countries.length === 1 && countries[0] === 'BR');
-  const last = fromLastPart(input.location, brazilHint);
+  const indonesiaHint =
+    fromHost(input.url) === 'ID' || (countries.length === 1 && countries[0] === 'ID');
+  const last = fromLastPart(input.location, brazilHint, indonesiaHint);
   // "<place>, IN" or ", PR" that is neither a place of that code's country nor a known Indiana
   // town: unknown, never the US.
   const lastPart = parts(input.location).at(-1);

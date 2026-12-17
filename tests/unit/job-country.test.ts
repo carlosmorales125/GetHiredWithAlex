@@ -217,3 +217,28 @@ describe('jobCountryOf, Brazilian codes shared with US states', () => {
     expect(of('Xyzville, SC')).toBe('US');
   });
 });
+
+describe('jobCountryOf, Indonesian places with the ID code', () => {
+  const cases: [string, string | null][] = [
+    ['BSD City, ID', 'ID'],
+    ['Kota Solo, ID', 'ID'],
+    ['Kabupaten Sleman, ID', 'ID'],
+    ['Kota Bekasi, ID', 'ID'],
+    ['Jakarta, ID', 'ID'],
+    ['Boise, ID', 'US'],
+    ["Coeur d'Alene, ID", 'US'],
+    ['Rincón, PR', 'US'],
+    ['Añasco, PR', 'US'],
+    ['Loíza, PR', 'US'],
+    ['Cataño, PR', 'US'],
+    ['Peñuelas, PR', 'US'],
+    ['Canóvanas, PR', 'US'],
+  ];
+  for (const [location, country] of cases) {
+    it(`${location} is ${country}`, () => expect(of(location)).toBe(country));
+  }
+  it('lets an id form or a .id site place an unlisted town', () => {
+    expect(of('Xyzville, ID', 'https://x.example.com/', 'id')).toBe('ID');
+    expect(of('Xyzville, ID', 'https://karir.example.co.id/x')).toBe('ID');
+  });
+});

@@ -308,6 +308,28 @@ test('the address on the ID card has its own form where it differs', async ({ la
     .click();
   await expect(home.getByRole('textbox', { name: 'City' })).toHaveValue('Jakarta Selatan');
   await expect(card.getByRole('textbox', { name: 'City' })).toHaveValue('Bandung');
+
+  // Deleted, the ID card's address is gone, its form starts empty, and the home address can be
+  // marked as the one on the card again.
+  await card.getByRole('button', { name: 'Delete Address on your ID card' }).click();
+  const dialog = page.getByRole('dialog', { name: 'Delete this item?' });
+  expect(await violationsOn(page)).toEqual([]);
+  await dialog.getByRole('button', { name: 'Delete' }).click();
+  await expect.poll(addresses).toEqual([['Jakarta Selatan', false]]);
+  await expect(card.getByRole('heading', { name: 'Address on your ID card' })).toBeFocused();
+  await expect(card.getByRole('textbox', { name: 'City' })).toHaveValue('');
+  await expect(card.getByRole('button', { name: /^Delete/ })).toHaveCount(0);
+  const mark = home.getByRole('checkbox', { name: 'This is the address on my ID card' });
+  await expect(mark).toBeVisible();
+  expect(await violationsOn(page)).toEqual([]);
+  await page.reload();
+  await page
+    .getByRole('navigation', { name: 'Main' })
+    .getByRole('button', { name: 'Your details' })
+    .click();
+  await expect(card.getByRole('textbox', { name: 'City' })).toHaveValue('');
+  await expect(mark).toBeVisible();
+  await expect.poll(addresses).toEqual([['Jakarta Selatan', false]]);
 });
 
 test('a home address marked as on the ID card needs no second form', async ({ launch }) => {

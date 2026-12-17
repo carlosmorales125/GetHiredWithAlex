@@ -131,6 +131,9 @@ export class PersonalDataService {
     const kind = row.kind as PersonalKind;
     const data = personalKinds[kind].parse(given);
     if (forbidden(kind, data)) return { ok: false, problem: 'forbidden' };
+    // One address per mark, as `add` keeps them.
+    const other = sameSingle(kind, data, this.list(kind));
+    if (kind === 'address' && other && other.id !== id) return { ok: false, problem: 'invalid' };
     const { db } = this.options.database;
     db.transaction((tx) => {
       if (this.primaryOf(kind, data, false)) this.dropPrimary(tx, kind);

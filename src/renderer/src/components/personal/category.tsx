@@ -146,6 +146,19 @@ function Addresses({ titled }: { titled: boolean }) {
   const { homeCountry } = useAppearance();
   const items = usePersonal().data;
   const [ids, setIds] = useState<{ home: string | null; card: string | null } | null>(null);
+  // A new, empty form for the ID card's address after its item is deleted.
+  const [cardForm, setCardForm] = useState(0);
+  const announce = useAnnounce();
+  // After a delete, the focus goes to the ID card's heading, or the home address's when the
+  // second form is gone too.
+  const focusAfterDelete = useRef(false);
+  useLayoutEffect(() => {
+    if (!focusAfterDelete.current) return;
+    focusAfterDelete.current = false;
+    (
+      document.getElementById('kind-address-card') ?? document.getElementById('kind-address')
+    )?.focus();
+  });
   if (!items) return null;
   const addresses = items.filter((item) => item.kind === 'address');
   // Which item each form holds, chosen once: where the person lives, else the only address.
@@ -175,7 +188,11 @@ function Addresses({ titled }: { titled: boolean }) {
     <>
       {titled ? (
         <section aria-labelledby="kind-address" className="mt-8">
-          <h3 id="kind-address" className="border-b border-border pb-2 text-xl font-bold">
+          <h3
+            id="kind-address"
+            tabIndex={-1}
+            className="border-b border-border pb-2 text-xl font-bold outline-none"
+          >
             {t('kind.address')}
           </h3>
           {homeForm}
@@ -185,17 +202,46 @@ function Addresses({ titled }: { titled: boolean }) {
       )}
       {showCard && (
         <section aria-labelledby="kind-address-card" className="mt-8">
-          <h3 id="kind-address-card" className="border-b border-border pb-2 text-xl font-bold">
+          <h3
+            id="kind-address-card"
+            tabIndex={-1}
+            className="border-b border-border pb-2 text-xl font-bold outline-none"
+          >
             {t('registeredAddress.title')}
           </h3>
           {chosen.card === null && <p className="mt-2">{t('registeredAddress.lead')}</p>}
           <SingleForm
+            key={cardForm}
             kind="address"
             item={card}
             empty={{ registered: true }}
             registeredMark={false}
             onSaved={(id) => keep({ card: id })}
           />
+          {chosen.card !== null && (
+            <div className="mt-4">
+              <ConfirmButton
+                tone="danger"
+                about="kind-address-card"
+                title={t('delete.title')}
+                message={t('delete.message')}
+                confirmLabel={t('delete.confirm')}
+                cancelLabel={t('delete.cancel')}
+                onConfirm={() => {
+                  const id = chosen.card!;
+                  // Deleting, not emptying, so main forgets the old values too.
+                  void window.api.personal.remove(id).then(() => {
+                    focusAfterDelete.current = true;
+                    keep({ card: null });
+                    setCardForm((count) => count + 1);
+                    announce(t('delete.done'));
+                  });
+                }}
+              >
+                {t('delete.button')}
+              </ConfirmButton>
+            </div>
+          )}
         </section>
       )}
     </>

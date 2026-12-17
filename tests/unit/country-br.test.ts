@@ -383,3 +383,84 @@ describe('Brazil, fix round 3: symbols that NFKC turns into letters never hide a
                 expect(removed(line), `${pack.code} ${line}`).toBe(true);
   }, 20_000);
 });
+
+describe('Brazil, fix round 4: labels in both readings, without a sentinel, through invisible characters', () => {
+  const removed = (line: string) => removeForbidden(`Manter\n${line}\nE isto`) === 'Manter\nE isto';
+
+  it('takes out labels written in circled, modifier or compatibility letters', () => {
+    for (const line of [
+      'Ⓡⓔⓛⓘⓖⓘⓞⓝ: X',
+      'ᴿᵉˡⁱᵍⁱᵒⁿ: X',
+      'Ⓐadhaar: X',
+      'ⒸⓅⒻ: X',
+      'ʳeligion: X',
+      'Religion: X',
+      'Religion: X',
+    ])
+      expect(removed(line), line).toBe(true);
+  });
+
+  it('takes out labels with an invisible character inside them', () => {
+    for (const line of [
+      'Data de nas­cimento: X',
+      'Reli​gion: X',
+      'Aad⁠haar: X',
+      '﻿CPF: X',
+      'Reli‍gion: X',
+      'Reli‌gion: X',
+      'Reli‎gion: X',
+      'مذ‏ہب: اسلام',
+      'Reli᠎gion: X',
+      '本​籍：東京都',
+    ])
+      expect(removed(line), line).toBe(true);
+  });
+
+  it('keeps ordinary lines, and still reads Nº as a number', () => {
+    for (const line of [
+      'Temperature 20° C: stable',
+      '1º lugar: maratona',
+      'Sales™ team lead: 5 years',
+      'Weight loss coaching: 3 years',
+    ])
+      expect(removeForbidden(line), line).toBe(line);
+    for (const label of ['N° da CNH', 'Nº do passaporte', 'N.º do passaporte'])
+      expect(reason(label), label).toBe('id');
+  });
+
+  it('leaves invisible and letter-like characters to no form label either', () => {
+    expect(reason('Reli­gião')).toBe('sensitive');
+    expect(reason('Ⓡⓔⓛⓘⓖⓘãⓞ')).toBe('sensitive');
+    expect(reason('C​PF')).toBe('id');
+  });
+
+  it('takes out every pack label with a symbol or an invisible character around or inside it', () => {
+    const symbols = ['º', 'ª', '¹', '™', '°', '­', '​'];
+    const invisible = new Set(['­', '​']);
+    for (const pack of Object.values(COUNTRY_PACKS))
+      for (const { labels, exact } of [...pack.idFields, ...pack.sensitiveQuestions])
+        for (const list of [...Object.values(labels), ...Object.values(exact ?? {})])
+          for (const label of (list ?? []).filter(
+            (one) => !/^(?:licen[cs]e number|número de licencia)$/i.test(one),
+          ))
+            for (const symbol of symbols) {
+              const chars = [...label];
+              const middle = Math.floor(chars.length / 2);
+              const lines = [`${label}${symbol}: X`, `${symbol}${label}: X`];
+              if (invisible.has(symbol))
+                lines.push(
+                  `${chars.slice(0, middle).join('')}${symbol}${chars.slice(middle).join('')}: X`,
+                );
+              for (const line of lines)
+                expect(removed(line), `${pack.code} ${JSON.stringify(line)}`).toBe(true);
+            }
+  }, 30_000);
+
+  it('reads a long line with many colons, symbols and invisible characters quickly', () => {
+    const line = Array.from({ length: 200 }, (_, i) => `part­${i}º: value ${i}`).join(' ');
+    const plain = Array.from({ length: 200 }, (_, i) => `part ${i}: value ${i}`).join(' ');
+    const started = performance.now();
+    removeForbidden(Array.from({ length: 20 }, (_, i) => (i % 2 ? line : plain)).join('\n'));
+    expect(performance.now() - started).toBeLessThan(5000);
+  });
+});

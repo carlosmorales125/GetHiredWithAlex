@@ -24,28 +24,28 @@ function withoutLatinAccents(text: string): string {
   return text.normalize('NFD').replace(LATIN_MARKS, '$1').normalize('NFC');
 }
 
+/** Characters that are never seen (soft hyphens, zero-width spaces, joiners, direction marks). */
+const IGNORABLE = /\p{Default_Ignorable_Code_Point}/gu;
 /**
- * A number abbreviation: "N" and an ordinal sign or a degree sign written for it ("Nº", "N°",
- * "N.º", "n.°"), read as "Nº" with the dot dropped. An "º" or "ª" before the "N" is no letter
- * here ("ºNº do CPF").
+ * An ordinal list mark at any word start, after a colon too ("1º ", "2ª ", "1° ", "1.º ",
+ * "Dados pessoais: 1º "), or a number abbreviation: "N" and an ordinal sign or a degree sign
+ * written for it ("Nº", "N°", "N.º", "n.°"). Before the "N", a symbol that is no letter of its
+ * own (º ª ¹ ʳ) doesn't count as a letter ("ºNº do CPF").
  */
-const NUMBER_ABBREVIATION = /(?<!(?![ºª])[\p{L}\p{M}\p{N}])(n)\.?[°º]/giu;
-/** Stands for the "º" of a number abbreviation while other ordinal signs are taken away. */
-const KEPT_ORDINAL = '\uE000';
-/**
- * An ordinal list mark at any word start, after a colon too: "1º ", "2ª ", "1° ", "1.º ",
- * "Dados pessoais: 1º ".
- */
-const ORDINAL_MARK = /(?<![\p{L}\p{M}\p{N}])\d+\s*\.?\s*[ºª°]\.?/gu;
-/** Characters that might be one NFKC turns into Latin letters or digits ("º", "¹", "™", "℃"). */
-const MAYBE_COMPAT = /[^\p{Lu}\p{Ll}\p{Lt}\p{Nd}\p{M}\p{Z}\p{Cc}\p{ASCII}]/gu;
+const ORDINAL_OR_NUMBER =
+  /(?<![\p{L}\p{M}\p{N}])\d+\s*\.?\s*[ºª°]\.?|(?<!(?![ºª])[\p{Lu}\p{Ll}\p{Lt}\p{Lo}\p{M}\p{Nd}])(n)\.?[°º]/giu;
+/** The same, and every character that might be one NFKC turns into Latin letters or digits. */
+const ORDINAL_NUMBER_OR_SYMBOL = new RegExp(
+  `${ORDINAL_OR_NUMBER.source}|[^\\p{Lu}\\p{Ll}\\p{Lt}\\p{Nd}\\p{M}\\p{Z}\\p{Cc}\\p{ASCII}]`,
+  'giu',
+);
 const turnsIntoLetters = new Map<string, boolean>();
 
 /**
  * Whether NFKC turns a character that is not itself a letter or digit into Latin letters or
- * digits: ordinal indicators (º ª), superscripts and subscripts, modifier letters, circled and
- * roman numerals, and letterlike symbols (™ ℠ ℃ ℉). Letters of every script stay, fullwidth Latin
- * and halfwidth katakana included, which NFKC reads as the same letters.
+ * digits: ordinal indicators (º ª), superscripts and subscripts, modifier letters, circled letters
+ * and numerals, roman numerals, and letterlike symbols (™ ℠ ℃ ℉). Letters of every script stay,
+ * fullwidth Latin and halfwidth katakana included, which NFKC reads as the same letters.
  */
 function compatSymbol(char: string): boolean {
   let known = turnsIntoLetters.get(char);
@@ -57,32 +57,43 @@ function compatSymbol(char: string): boolean {
   return known;
 }
 
-/**
- * A label read before NFKC, which would make "º" the letter "o", "¹" the digit 1 and "™" the
- * letters "TM", and so hide a label ("Religionº", "ºReligião", "Religion™"): a number
- * abbreviation is read as "Nº", an ordinal list mark anywhere ("1º ", "2.ª ") and every other
- * such symbol becomes a space. Any other "°" stays punctuation, which `normalizeLabel` makes a
- * space. Only ever makes a label easier to find.
- */
-export function readDegrees(label: string): string {
-  return (
-    label
-      .replace(ORDINAL_MARK, ' ')
-      // Every such symbol but "º", which may still be a number abbreviation's.
-      .replace(MAYBE_COMPAT, (char) => (char !== 'º' && compatSymbol(char) ? ' ' : char))
-      .replace(NUMBER_ABBREVIATION, `$1${KEPT_ORDINAL}`)
-      .replace(/º/g, ' ')
-      .replaceAll(KEPT_ORDINAL, 'º')
-  );
+/** An ordinal list mark becomes a space, and a number abbreviation is read as "Nº". */
+function ordinalOrNumber(letter: string | undefined): string {
+  return letter === undefined ? ' ' : `${letter}º`;
 }
 
 /**
- * A label as pack labels are compared: read as `readDegrees` reads it, normalized
+ * The ways a label is read before NFKC, which would make "º" the letter "o", "¹" the digit 1,
+ * "™" the letters "TM" and "Ⓡ" the letter "R". Both without invisible characters, which would
+ * split a word ("Reli\u00ADgion"), with every ordinal list mark ("1º ", "2.ª ") a space and every
+ * number abbreviation read as "Nº":
+ * 1. every other symbol that NFKC turns into Latin letters or digits a space, so a symbol glued
+ *    to a label ("Religionº", "ºReligião", "Religion™") doesn't hide it;
+ * 2. those symbols left to NFKC, so a label written in such letters ("Ⓡⓔⓛⓘⓖⓘⓞⓝ", "ʳeligion")
+ *    reads as itself.
+ * A label counts when either reading names it, so each only ever makes a label easier to find.
+ * Any other "°" stays punctuation, which `normalizeLabel` makes a space.
+ */
+export function readSymbols(label: string): string[] {
+  const visible = label.replace(IGNORABLE, '');
+  const spaced = visible.replace(ORDINAL_NUMBER_OR_SYMBOL, (match, letter?: string) =>
+    letter !== undefined || /^\d/.test(match) || compatSymbol(match)
+      ? ordinalOrNumber(letter)
+      : match,
+  );
+  const letters = visible.replace(ORDINAL_OR_NUMBER, (_match, letter?: string) =>
+    ordinalOrNumber(letter),
+  );
+  return spaced === letters ? [spaced] : [spaced, letters];
+}
+
+/**
+ * A label as pack labels are compared, in each of its readings (`readSymbols`): normalized
  * (`normalizeLabel`), and the accents on Latin letters left out, so "Religiao" is "Religião".
  * Devanagari, Japanese, Arabic and other scripts keep their marks.
  */
-function foldLabel(label: string): string {
-  return withoutLatinAccents(normalizeLabel(readDegrees(label)));
+function foldLabel(label: string): string[] {
+  return [...new Set(readSymbols(label).map((one) => withoutLatinAccents(normalizeLabel(one))))];
 }
 
 /** Which exact labels count: all of them, or those an entry's id and language pass. */
@@ -93,23 +104,24 @@ type ExactRule = boolean | ((id: string, language: string) => boolean);
  * in scripts without spaces. Exact labels must be the whole label, and count only as `exact` says.
  */
 function names(label: string, fields: Labelled, exact: ExactRule = true): boolean {
-  const text = foldLabel(label);
-  if (!text) return false;
+  const texts = foldLabel(label).filter(Boolean);
+  if (texts.length === 0) return false;
+  const holdsAny = (one: string) =>
+    foldLabel(one).some((synonym) => synonym !== '' && texts.some((text) => holds(text, synonym)));
   return fields.some(
     ({ id, labels, exact: whole, words }) =>
-      Object.values(labels).some((list) =>
-        (list ?? []).some((one) => {
-          const synonym = foldLabel(one);
-          return synonym !== '' && holds(text, synonym);
-        }),
-      ) ||
+      Object.values(labels).some((list) => (list ?? []).some(holdsAny)) ||
       Object.entries(whole ?? {}).some(
         ([language, list]) =>
           (typeof exact === 'function' ? exact(id, language) : exact) &&
-          (list ?? []).some((one) => foldLabel(one) === text),
+          (list ?? []).some((one) => foldLabel(one).some((synonym) => texts.includes(synonym))),
       ) ||
       Object.values(words ?? {}).some((sets) =>
-        (sets ?? []).some((set) => set.every((word) => holds(text, foldLabel(word)))),
+        (sets ?? []).some((set) =>
+          texts.some((text) =>
+            set.every((word) => foldLabel(word).some((one) => holds(text, one))),
+          ),
+        ),
       ),
   );
 }
@@ -171,7 +183,7 @@ const BREAKDOWN = /^[層別]+([^\s/-]?)/u;
  * professional license, not a driver's license. Forms still hand them over (`isIdLabel`).
  */
 const NOT_ON_A_RESUME = new Set(
-  ['License number', 'Licence number', 'Número de licencia'].map(foldLabel),
+  ['License number', 'Licence number', 'Número de licencia'].flatMap(foldLabel),
 );
 
 /** A bracketed part of a label, read apart from it: "Religion (if any)", "本籍（フリガナ）". */
@@ -231,8 +243,8 @@ function trimmed(part: string): string[] {
 }
 
 /**
- * The ways a line's label may be read, folded (`foldLabel`: widths, apostrophes, case, Latin
- * accents):
+ * The ways a line's label may be read, in each of its readings (`readSymbols`), folded
+ * (`foldLabel`: widths, apostrophes, case, Latin accents):
  * `texts`, the label as a whole, and `parts`, every label it may hold. It is read with and
  * without brackets (their contents read apart), with and without leading marks and list marks
  * ("1. ", "(a)", "Q1.", "IV)", "الف)", "ア）", "№1"), with and without dots ("P.A.N."), and split
@@ -241,9 +253,11 @@ function trimmed(part: string): string[] {
  * counts as itself.
  */
 function labelReadings(head: string): { texts: Set<string>; parts: Set<string> } {
-  const folded = readDegrees(head).normalize('NFKC').replace(/[’`´]/g, "'");
-  const inside = [...folded.matchAll(BRACKETS)].map((match) => match[1] ?? '');
-  const pieces = [folded, folded.replace(BRACKETS, ' '), ...inside];
+  const pieces = readSymbols(head).flatMap((reading) => {
+    const folded = reading.normalize('NFKC').replace(/[’`´]/g, "'");
+    const inside = [...folded.matchAll(BRACKETS)].map((match) => match[1] ?? '');
+    return [folded, folded.replace(BRACKETS, ' '), ...inside];
+  });
   const texts = new Set<string>();
   const parts = new Set<string>();
   for (const piece of pieces)
@@ -277,8 +291,11 @@ interface LabelIndex {
   whole: Set<string>;
   /** Labels in a script without spaces, which count anywhere in a label. */
   unspaced: string[];
-  /** Sets of words that count together anywhere in a label ("father" and "name"). */
-  words: string[][];
+  /**
+   * Sets of words that count together anywhere in a label ("father" and "name"), each word in
+   * each of its readings.
+   */
+  words: string[][][];
 }
 
 const indexes = new WeakMap<Packs, Map<readonly string[], LabelIndex>>();
@@ -290,10 +307,11 @@ function labelIndex(packs: Packs, more: readonly string[]): LabelIndex {
   if (known) return known;
   const index: LabelIndex = { whole: new Set(), unspaced: [], words: [] };
   const add = (label: string, anywhere: boolean) => {
-    const one = foldLabel(label);
-    if (!one || NOT_ON_A_RESUME.has(one)) return;
-    index.whole.add(one);
-    if (anywhere && UNSPACED.test(one)) index.unspaced.push(one);
+    for (const one of foldLabel(label)) {
+      if (!one || NOT_ON_A_RESUME.has(one)) continue;
+      index.whole.add(one);
+      if (anywhere && UNSPACED.test(one)) index.unspaced.push(one);
+    }
   };
   for (const pack of Object.values(packs))
     for (const { labels, exact, words } of [...pack.idFields, ...pack.sensitiveQuestions]) {
@@ -325,7 +343,8 @@ export function namesPackLabel(
   for (const part of parts) if (index.whole.has(part)) return true;
   for (const text of texts) {
     if (index.unspaced.some((label) => holdsUnspaced(text, label))) return true;
-    if (index.words.some((set) => set.every((word) => holds(text, word)))) return true;
+    if (index.words.some((set) => set.every((word) => word.some((one) => holds(text, one)))))
+      return true;
   }
   return false;
 }

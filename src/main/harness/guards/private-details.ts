@@ -1,7 +1,7 @@
 import type { KnownValue } from '@shared/personal';
 import { LANGUAGE_CODES } from '@shared/languages';
 import { asciiDigits, fieldKey } from '../../fill/field-labels';
-import { isBirthDateLabel, isIdLabel, namesPackLabel, readDegrees } from '../../fill/yourself';
+import { isBirthDateLabel, isIdLabel, namesPackLabel, readSymbols } from '../../fill/yourself';
 /**
  * Keeps contact details and other private facts away from AI models, whichever model is used. The
  * model sees `{{phone_1}}`, and the real value is put back on this computer.
@@ -254,8 +254,18 @@ function labelHead(text: string): string {
  * so it is dropped.
  */
 function forbiddenValue(segment: string): string | null {
-  // An ordinal list mark ("1º ") goes before NFKC makes it "1o" (`readDegrees`).
-  const folded = readDegrees(segment)
+  // Each reading of its symbols, before NFKC makes "1º " "1o" or "Religionº" "religiono"
+  // (`readSymbols`). Either reading may name a label.
+  for (const reading of readSymbols(segment)) {
+    const value = forbiddenIn(segment, reading);
+    if (value !== null) return value;
+  }
+  return null;
+}
+
+/** `forbiddenValue` in one reading of a segment. */
+function forbiddenIn(segment: string, reading: string): string | null {
+  const folded = reading
     .normalize('NFKC')
     .replace(/[’`´]/g, "'")
     .replace(/[^\S\n]+/g, ' ');
@@ -295,7 +305,7 @@ export function removeForbidden(text: string): string {
           waiting -= 1;
           return false;
         }
-        return !BORN.test(segment);
+        return !BORN.test(segment.replace(/\p{Default_Ignorable_Code_Point}/gu, ''));
       });
       if (kept.length === segments.length) return [line];
       return kept.some(Boolean) ? [kept.join(' | ')] : [];

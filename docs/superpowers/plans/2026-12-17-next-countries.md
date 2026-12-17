@@ -534,3 +534,11 @@ A second export for Japanese jobs: the standard rirekisho layout, based on MHLW'
 - Confirm the review note for Brazil (`applications:review.country.note`, 18 languages): "Written for a job in Brazil. If employers there expect a photo or date of birth, add them yourself; Alex leaves them out." Brazil's pack says `dateOfBirth: 'common'`, `photo: 'avoid'`.
 - Before setting `verified: true` in `br.ts`: someone who lives in Brazil checks the Portuguese labels (IDs, sensitive questions, address parts, salary) on real forms, such as Gupy's and InfoJobs', and reads the Caixa page and the ABNT NBR 14724 PDF that Alex's research couldn't read automatically.
 - By hand: "Fill it for me" on a real Brazilian application form (Portuguese and English labels), with a house number and complement saved in Your details, and an exported resume for a São Paulo job on A4.
+
+### Egypt
+- After Brazil's release (Egypt's post says it is the fifth country, after the US, India, Japan and Brazil): set `draft: false` in the 18 `alex-in-egypt.md` files.
+- Change the FAQ answer about countries (`site/src/i18n/<code>.json`) to name Egypt too, in 18 languages.
+- Confirm the blog tags `privacy` and `resumes`.
+- Confirm the review note for Egypt (`applications:review.country.note`, 18 languages): "Written for a job in Egypt. If employers there expect a photo or date of birth, add them yourself; Alex leaves them out." Egypt's pack says `photo: 'common'`, `dateOfBirth: 'common'`, from one source only (Africarrières' CV guide); the post says "often".
+- Before setting `verified: true` in `eg.ts`: someone who lives in Egypt checks the Arabic labels (IDs, the four-part name, military service status, religion, the address and governorate) on real forms, in Modern Standard and Egyptian wording, such as Wuzzuf's and Forasna's, and reads the Civil Status Organization (cso.gov.eg), Forasna and NATLEX pages that Alex's research couldn't read automatically.
+- By hand: "Fill it for me" on a real Egyptian application form (Arabic and English labels), and an exported resume for a Cairo job on A4.

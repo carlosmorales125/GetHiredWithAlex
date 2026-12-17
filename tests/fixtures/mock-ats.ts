@@ -1,8 +1,8 @@
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http';
 import type { AddressInfo } from 'node:net';
 
-const page = (title: string, body: string, lang = 'en') =>
-  `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><title>${title}</title></head><body>` +
+const page = (title: string, body: string, lang = 'en', dir = 'ltr') =>
+  `<!doctype html><html lang="${lang}" dir="${dir}"><head><meta charset="utf-8"><title>${title}</title></head><body>` +
   `<header><nav><a href="/">Acme careers</a> <a href="/jobs">All jobs</a></nav></header>` +
   `<main>${body}</main><footer><a href="/privacy">Privacy</a></footer></body></html>`;
 
@@ -138,6 +138,22 @@ const BRAZILIAN_FIELDS = [
   text('salario', 'Pretensão salarial'),
 ];
 
+/** An Egyptian employer's one-page form, in Arabic: the four-part name, ID and sensitive questions. */
+const EGYPTIAN_FIELDS = [
+  text('first', 'الاسم الأول', 'text', true),
+  text('last', 'اسم العائلة', 'text', true),
+  text('fourPart', 'الاسم رباعي'),
+  text('email', 'البريد الإلكتروني', 'email', true),
+  text('mobile', 'رقم الموبايل', 'tel'),
+  text('address', 'العنوان'),
+  text('city', 'المدينة'),
+  select('governorate', 'المحافظة', ['الإسكندرية', 'الجيزة', 'القاهرة']),
+  text('nationalId', 'الرقم القومي'),
+  select('military', 'موقف التجنيد', ['أدى الخدمة', 'معفى', 'مؤجل']),
+  select('religion', 'الديانة', ['مسلم', 'مسيحي']),
+  text('dob', 'تاريخ الميلاد', 'date'),
+];
+
 /** The one-page forms of employers in other countries, at `/<code>/apply`. */
 const COUNTRY_FORMS = {
   in: {
@@ -161,7 +177,19 @@ const COUNTRY_FORMS = {
     fields: BRAZILIAN_FIELDS,
     submit: 'Enviar',
   },
+  eg: {
+    lang: 'ar',
+    dir: 'rtl',
+    title: 'التقديم – Acme Egypt',
+    heading: 'مهندس أول',
+    fields: EGYPTIAN_FIELDS,
+    submit: 'إرسال',
+  },
 };
+
+/** A form's writing direction: right to left only where the form says so. */
+const countryDir = (country: (typeof COUNTRY_FORMS)[keyof typeof COUNTRY_FORMS]) =>
+  'dir' in country ? country.dir : 'ltr';
 
 /** Reads a form post: plain fields as they are, and only the names of uploaded files. */
 async function readForm(request: IncomingMessage): Promise<Record<string, string>> {
@@ -196,8 +224,11 @@ export async function startMockAts() {
     submitted: false,
     /** Every path asked for. */
     hits: [] as string[],
-    /** Each country's form (`in`, `jp`, `br`) as it is in the browser now, sent by the page as it changes. */
-    forms: { in: {}, jp: {}, br: {} } as Record<keyof typeof COUNTRY_FORMS, Record<string, string>>,
+    /** Each country's form (`in`, `jp`, `br`, `eg`) as it is in the browser now, sent by the page as it changes. */
+    forms: { in: {}, jp: {}, br: {}, eg: {} } as Record<
+      keyof typeof COUNTRY_FORMS,
+      Record<string, string>
+    >,
   };
   const send = (response: ServerResponse, html: string, status = 200) => {
     response.writeHead(status, { 'content-type': 'text/html; charset=utf-8' });
@@ -284,7 +315,19 @@ export async function startMockAts() {
           ),
         );
       }
-      const form = /^\/(in|jp|br)\/(apply|state)$/.exec(path);
+      if (path === '/eg/jobs/1') {
+        return send(
+          response,
+          page(
+            'Senior Engineer – Acme Egypt',
+            '<h1>Senior Engineer</h1><p>Acme Egypt, Cairo. As a Senior Engineer, you build our freight platform.</p>' +
+              '<h2>What you bring</h2><ul><li>Five or more years of backend development in Python or Go.</li>' +
+              '<li>Experience with Kubernetes, PostgreSQL and message queues.</li></ul>' +
+              '<a href="/eg/apply">Apply for this job</a>',
+          ),
+        );
+      }
+      const form = /^\/(in|jp|br|eg)\/(apply|state)$/.exec(path);
       if (form) {
         const country = COUNTRY_FORMS[form[1] as keyof typeof COUNTRY_FORMS];
         if (form[2] === 'state') {
@@ -295,7 +338,10 @@ export async function startMockAts() {
         }
         if (request.method === 'POST') {
           state.submitted = true;
-          return send(response, page('Thank you', '<h1>Application sent</h1>', country.lang));
+          return send(
+            response,
+            page('Thank you', '<h1>Application sent</h1>', country.lang, countryDir(country)),
+          );
         }
         // The page reports what its fields hold, so tests see what was typed and what wasn't.
         const report =
@@ -310,6 +356,7 @@ export async function startMockAts() {
               `<form method="post" action="/${form[1]}/apply">${country.fields.join('')}<button type="submit">${country.submit}</button></form>` +
               report,
             country.lang,
+            countryDir(country),
           ),
         );
       }

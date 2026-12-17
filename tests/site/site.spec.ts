@@ -217,8 +217,15 @@ test.describe('accessibility', () => {
         await page.goto(
           `${prefix(code)}${route === '/' ? '/' : route}${route === '/' && code === 'en' ? '?lang=en' : ''}`,
         );
-        await page.evaluate(() => {
+        await page.evaluate(async () => {
+          await document.fonts.ready;
           document.documentElement.style.fontSize = '200%';
+          // Chrome on Linux and Windows has no hyphenation dictionaries until it downloads them, so
+          // pages must fit without hyphens too.
+          // A constructed sheet, since the page's CSP refuses an added <style> element.
+          const noHyphens = new CSSStyleSheet();
+          noHyphens.replaceSync('* { hyphens: manual !important; }');
+          document.adoptedStyleSheets = [...document.adoptedStyleSheets, noHyphens];
         });
         const overflow = await page.evaluate(
           () => document.documentElement.scrollWidth - document.documentElement.clientWidth,

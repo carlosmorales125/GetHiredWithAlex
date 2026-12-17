@@ -526,3 +526,11 @@ A second export for Japanese jobs: the standard rirekisho layout, based on MHLW'
 - Confirm the review note for Japan (`applications:review.country.spots`, 18 languages): "Your resume has a labeled empty space for each; add them yourself in the Word file."
 - Before setting `verified: true` in `jp.ts`: someone who lives in Japan checks the Japanese labels (IDs, sensitive questions, address parts, readings) on real forms, and reads the Immigration Services Agency, PPC and doda pages that Alex's research couldn't read automatically.
 - By hand: "Fill it for me" on a real Japanese application form (Japanese and English labels), and an exported resume for a Tokyo job opened in Word, with the photo box and the date of birth line.
+
+### Brazil
+- After Japan's release (Brazil's post says it is the fourth country, after the US, India and Japan): set `draft: false` in the 18 `alex-in-brazil.md` files.
+- Change the FAQ answer about countries (`site/src/i18n/<code>.json`) to name Brazil too, in 18 languages.
+- Confirm the blog tags `privacy` and `resumes`.
+- Confirm the review note for Brazil (`applications:review.country.note`, 18 languages): "Written for a job in Brazil. If employers there expect a photo or date of birth, add them yourself; Alex leaves them out." Brazil's pack says `dateOfBirth: 'common'`, `photo: 'avoid'`.
+- Before setting `verified: true` in `br.ts`: someone who lives in Brazil checks the Portuguese labels (IDs, sensitive questions, address parts, salary) on real forms, such as Gupy's and InfoJobs', and reads the Caixa page and the ABNT NBR 14724 PDF that Alex's research couldn't read automatically.
+- By hand: "Fill it for me" on a real Brazilian application form (Portuguese and English labels), with a house number and complement saved in Your details, and an exported resume for a São Paulo job on A4.

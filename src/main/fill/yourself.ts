@@ -663,6 +663,7 @@ export function yourselfReason(
  * form (姓, セイ) for a job posted in English. A label in Latin letters only, on a job posted in a
  * language with its own script, is read in the job country's form language without one, such as
  * an English form ("Full name") for a job posted in Japanese, so the name is given name first.
+ * Between two languages in Latin letters, a label only the other one knows is read in it.
  * By script only: a posting in Chinese for a Japanese job would read kanji labels as Chinese.
  */
 export function labelLanguage(
@@ -681,6 +682,15 @@ export function labelLanguage(
     /\p{Script=Latin}/u.test(label) && !/[^\p{Script=Latin}\p{Script=Common}\p{M}]/u.test(label);
   if (scriptOf(language) && latinOnly) {
     return pack?.formLanguages.find((code) => scriptOf(code) === null) ?? language;
+  }
+  // Both in Latin letters: the posting's language unless only another form language knows the
+  // label, such as a Portuguese form (Nome completo, Logradouro) for a job in Brazil posted in
+  // English.
+  if (latinOnly && fieldKey(label, language) === null) {
+    const known = pack?.formLanguages.find(
+      (code) => code !== language && scriptOf(code) === null && fieldKey(label, code) !== null,
+    );
+    if (known) return known;
   }
   return language;
 }

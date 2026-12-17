@@ -49,16 +49,15 @@ const WORLD_TLDS = new Set([
   'to',
 ]);
 
-/** US state codes (military mail codes excluded: AE is also the Emirates). */
-let stateCodes: Set<string> | null = null;
-function usStateCodes(): Set<string> {
-  stateCodes ??= new Set(
-    addressLayout('US')
-      .regions.map(({ key }) => key)
-      .filter((key) => /^[A-Z]{2}$/.test(key) && !['AA', 'AE', 'AP'].includes(key)),
-  );
-  return stateCodes;
-}
+/** The 50 US states and DC. Territories and freely associated states (MH, PW, FM...) are left out. */
+const US_STATES = new Set(
+  'AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY'.split(
+    ' ',
+  ),
+);
+
+/** Words that say how a job is worked, not where. */
+const WORK_MODE = /\b(remote|hybrid|on site|onsite|anywhere|worldwide|work from home|wfh)\b/g;
 
 interface Lookup {
   spaced: Map<string, CountryCode>;
@@ -110,24 +109,53 @@ function phrases(text: string): string[] {
   return out;
 }
 
+/** A country code as people write it: UK means GB. */
+const codeOf = (text: string): CountryCode | null =>
+  /^uk$/i.test(text) ? 'GB' : countryCodeOf(text);
+
+/** The text's parts and the separator before each: a comma, or something else (dash, bracket). */
+function parts(location: string): { text: string; afterComma: boolean }[] {
+  const pieces = location.split(/([,;/|()]|\s[-–—]\s)/);
+  const out: { text: string; afterComma: boolean }[] = [];
+  let comma = false;
+  for (const [index, piece] of pieces.entries()) {
+    if (index % 2 === 1) {
+      comma = piece === ',';
+      continue;
+    }
+    if (piece.trim()) out.push({ text: piece.trim(), afterComma: comma });
+  }
+  return out;
+}
+
+/** A US state code after a comma: "Austin, TX". */
+function fromStateCode(location: string): CountryCode | null {
+  return parts(location).some(({ text, afterComma }) => afterComma && US_STATES.has(text))
+    ? 'US'
+    : null;
+}
+
 function fromCountryName(location: string): CountryCode | null {
-  const segments = location.split(/[,;/|()]/).map((s) => s.trim());
-  const filled = segments.filter(Boolean);
-  const states = usStateCodes();
-  // Two letters alone: a country code ("DE"). After a comma, a US state wins ("Austin, TX").
-  if (filled.length === 1 && /^[A-Za-z]{2}$/.test(filled[0]!)) return countryCodeOf(filled[0]!);
-  for (const [index, segment] of filled.entries()) {
-    if (/^[A-Z]{2}$/.test(segment) && index > 0 && states.has(segment)) return 'US';
-  }
-  for (const [index, segment] of filled.entries()) {
+  const all = parts(location);
+  if (all.length === 1 && /^[A-Za-z]{2}$/.test(all[0]!.text)) return codeOf(all[0]!.text);
+  for (const [index, { text, afterComma }] of all.entries()) {
+    if (/^[A-Za-z]{2}$/.test(text)) {
+      // "Remote - US", "Remote (AU)", "Berlin, DE"
+      if (index > 0 && /^[A-Z]{2}$/i.test(text)) {
+        const code = codeOf(text);
+        if (code && (!afterComma || index === all.length - 1)) return code;
+      }
+      continue;
+    }
     // "Atlanta, Georgia" is the US state; only a lone "Georgia" is the country.
-    if (index > 0 && /^georgia$/i.test(segment)) continue;
-    const code = countryCodeOf(segment);
-    if (code && !/^[A-Za-z]{2}$/.test(segment)) return code;
-    if (code && index === filled.length - 1 && !states.has(segment.toUpperCase())) return code;
+    if (index > 0 && /^georgia$/i.test(text)) continue;
+    const code = codeOf(text);
+    if (code) return code;
   }
-  for (const phrase of phrases(location)) {
-    if (phrase.length < 3 || /^georgia$/.test(phrase)) continue;
+  // "North America" is a region of the world, not "America".
+  const worded = location.replace(/\b(north|south|central|latin) america\b/gi, ' ');
+  for (const phrase of phrases(worded)) {
+    if (phrase.length < 3 || phrase === 'georgia') continue;
     const code = countryCodeOf(phrase);
     if (code) return code;
   }
@@ -137,7 +165,9 @@ function fromCountryName(location: string): CountryCode | null {
 function fromRegion(location: string): CountryCode | null {
   const { spaced, unspaced } = regionLookup();
   const text = normalize(location);
+  const lone = parts(location).length === 1;
   for (const phrase of phrases(location)) {
+    if (phrase === 'georgia' && lone) continue;
     const code = spaced.get(phrase);
     if (code) return code;
   }
@@ -154,9 +184,11 @@ function fromHost(url: string): CountryCode | null {
 }
 
 /**
- * The country a job is in, from the most to the least certain sign: its location (a country, then
- * a region or well-known city), the site's country domain, the language of its form, and last
- * the user's own country.
+ * The country a job is in, from the most to the least certain sign: its location (a region or
+ * well-known city, a US state code after a comma, a country name or code). A location that names a
+ * place Alex can't place gives null, with no fallback. Only an empty location, or one of only
+ * work-mode words ("Remote", "Hybrid"), goes on to the site's country domain, the language of its
+ * form, and last the user's own country.
  */
 export function jobCountryOf(input: {
   location: string;
@@ -165,11 +197,10 @@ export function jobCountryOf(input: {
   home: CountryCode | null;
 }): CountryCode | null {
   const countries = LANGUAGE_COUNTRIES[input.formLanguage] ?? [];
-  return (
-    fromCountryName(input.location) ??
-    fromRegion(input.location) ??
-    fromHost(input.url) ??
-    (countries.length === 1 ? countries[0]! : null) ??
-    input.home
-  );
+  const placed =
+    fromRegion(input.location) ?? fromStateCode(input.location) ?? fromCountryName(input.location);
+  if (placed) return placed;
+  // A place Alex can't place isn't the site's, the form's or the user's country.
+  if (normalize(input.location).replace(WORK_MODE, ' ').trim() !== '') return null;
+  return fromHost(input.url) ?? (countries.length === 1 ? countries[0]! : null) ?? input.home;
 }

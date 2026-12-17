@@ -45,6 +45,40 @@ describe('jobCountryOf', () => {
   });
 });
 
+describe('jobCountryOf, fix round 1', () => {
+  it('reads Indian cities with a state code as India, not the US', () => {
+    expect(of('Mumbai, MH')).toBe('IN');
+    expect(of('Chennai, TN')).toBe('IN');
+    expect(of('Pune, MH')).toBe('IN');
+  });
+  it('keeps US places with a state code in the US', () => {
+    expect(of('Roswell, GA')).toBe('US');
+    expect(of('Paris, TX')).toBe('US');
+    expect(of('Jordan, MN')).toBe('US');
+    expect(of('Atlanta, Georgia')).toBe('US');
+  });
+  it('reads a short country code after a dash or in brackets', () => {
+    expect(of('Remote - US')).toBe('US');
+    expect(of('Remote - UK')).toBe('GB');
+    expect(of('Remote - IN')).toBe('IN');
+    expect(of('Remote (AU)')).toBe('AU');
+  });
+  it('gives null for a place Alex cannot place, without falling back', () => {
+    expect(of('Hybrid - London', 'https://jobs.example.co.in/x', 'ja', 'US')).toBeNull();
+    expect(of('Berlin', 'https://jobs.example.co.in/x', 'ja', 'US')).toBeNull();
+    expect(of('Remote (EMEA)', 'https://jobs.example.co.in/x', 'ja', 'US')).toBeNull();
+    expect(of('Remote - North America', 'https://jobs.example.co.in/x', 'ja', 'US')).toBeNull();
+  });
+  it('falls back only for an empty or work-mode-only location', () => {
+    expect(of('Remote', 'https://jobs.example.co.in/x')).toBe('IN');
+    expect(of('Hybrid / On-site', 'https://jobs.example.co.in/x')).toBe('IN');
+    expect(of('Anywhere (Worldwide)', 'https://jobs.example.co.in/x')).toBe('IN');
+    expect(of('Work from home', 'https://boards.greenhouse.io/x', 'ja', 'US')).toBe('JP');
+    expect(of('Remote', 'https://boards.greenhouse.io/x', 'ja', 'US')).toBe('JP');
+    expect(of('', 'https://boards.greenhouse.io/x', 'en', 'US')).toBe('US');
+  });
+});
+
 describe('the apply setup', () => {
   it('still loads a setup saved without a job country', async () => {
     const { fillSetupSchema } = await import('../../src/shared/apply');

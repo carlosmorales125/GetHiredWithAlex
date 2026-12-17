@@ -69,12 +69,18 @@ export const personalKinds = {
   }),
   address: z.strictObject({
     street: text(300),
+    /** The house number, where the country's forms ask for it apart from the street (Brazil). */
+    number: text(30),
+    /** The apartment, suite, floor or building: Complemento, 建物名・部屋番号. */
+    unit: text(200),
     area: text(200),
     city: text(200),
     region: text(200),
     postalCode: text(30),
     /** An ISO country code; older items hold the country's name as typed. */
     country: text(100),
+    /** The address on the person's ID card or residence record, which some countries' forms ask for. */
+    registered: z.boolean().default(false),
   }),
   link: z.strictObject({
     type: z.enum(LINK_TYPES).default('website'),

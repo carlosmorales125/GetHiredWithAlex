@@ -281,3 +281,159 @@ describe('names on a form for a job in a country that writes the family name fir
     });
   });
 });
+
+describe('the house number, complement and registered address', () => {
+  const on = (items: ReturnType<typeof item>[], language: 'pt-BR' | 'id' | 'vi' | 'en') => ({
+    items,
+    bank: () => null,
+    language,
+    now,
+    jobCountry: null,
+  });
+  const brazil = item('address', {
+    street: 'Rua das Flores',
+    number: '123',
+    unit: 'Apto 45',
+    area: 'Centro',
+    city: 'São Paulo',
+    region: 'SP',
+    postalCode: '01001-000',
+    country: 'BR',
+  });
+
+  it('fills the number and the complement from their own fields', () => {
+    expect(fill(resolveField({ label: 'Número', type: 'text' }, on([brazil], 'pt-BR'))).value).toBe(
+      '123',
+    );
+    expect(
+      fill(resolveField({ label: 'Complemento', type: 'text' }, on([brazil], 'pt-BR'))).value,
+    ).toBe('Apto 45');
+    expect(
+      fill(resolveField({ label: 'Endereço', type: 'text' }, on([brazil], 'pt-BR'))).value,
+    ).toBe('Rua das Flores');
+  });
+
+  it('fills a field asking for the street and number together, in the country order', () => {
+    expect(
+      fill(resolveField({ label: 'Logradouro e número', type: 'text' }, on([brazil], 'pt-BR')))
+        .value,
+    ).toBe('Rua das Flores, 123');
+    const hanoi = item('address', { street: 'Lê Lợi', number: '7', country: 'VN' });
+    expect(
+      fill(resolveField({ label: 'Số nhà, tên đường', type: 'text' }, on([hanoi], 'vi'))).value,
+    ).toBe('7 Lê Lợi');
+    const together = item('address', { street: 'Rua das Flores, 123', country: 'BR' });
+    expect(
+      fill(resolveField({ label: 'Logradouro e número', type: 'text' }, on([together], 'pt-BR')))
+        .value,
+    ).toBe('Rua das Flores, 123');
+  });
+
+  it('never takes the number out of the street', () => {
+    const together = item('address', { street: 'Rua das Flores, 123', country: 'BR' });
+    expect(resolveField({ label: 'Número', type: 'text' }, on([together], 'pt-BR'))).toEqual({
+      kind: 'ask',
+      key: 'streetNumber',
+      reason: 'missing',
+    });
+  });
+
+  it('asks for the registered address when no address is marked as registered', () => {
+    expect(resolveField({ label: 'Alamat sesuai KTP', type: 'text' }, on([brazil], 'id'))).toEqual({
+      kind: 'ask',
+      key: 'registeredAddress',
+      reason: 'missing',
+    });
+  });
+
+  it('fills the registered address on one line, from the address marked as registered', () => {
+    const lives = item('address', {
+      street: 'Jl. Sudirman',
+      number: '5',
+      city: 'Jakarta',
+      country: 'ID',
+    });
+    const registered = item('address', {
+      street: 'Jl. Melati',
+      number: '7',
+      area: 'Cempaka Putih',
+      city: 'Bandung',
+      region: 'Jawa Barat',
+      postalCode: '40115',
+      country: 'ID',
+      registered: true,
+    });
+    const result = fill(
+      resolveField({ label: 'Alamat sesuai KTP', type: 'text' }, on([lives, registered], 'id')),
+    );
+    expect(result.value).toBe('Jl. Melati, 7, Cempaka Putih, Bandung, Jawa Barat 40115');
+    expect(result.source).toEqual({ kind: 'personal', itemIds: [registered.id] });
+    expect(
+      fill(resolveField({ label: 'Địa chỉ thường trú', type: 'text' }, on([registered], 'vi')))
+        .value,
+    ).toBe('Jl. Melati, 7, Cempaka Putih, Bandung, Jawa Barat 40115');
+  });
+});
+
+describe('the parts of the address on the ID card', () => {
+  const on = (items: ReturnType<typeof item>[], language: 'id' | 'vi') => ({
+    items,
+    bank: () => null,
+    language,
+    now,
+    jobCountry: null,
+  });
+  const lives = item('address', {
+    street: 'Jl. Sudirman',
+    number: '5',
+    unit: 'Lt. 3',
+    area: 'Senayan',
+    city: 'Jakarta',
+    region: 'DKI Jakarta',
+    postalCode: '10270',
+    country: 'ID',
+  });
+  const registered = item('address', {
+    street: 'Jl. Melati',
+    number: '7',
+    unit: 'Blok B',
+    area: 'Cempaka Putih',
+    city: 'Bandung',
+    region: 'Jawa Barat',
+    postalCode: '40115',
+    country: 'ID',
+    registered: true,
+  });
+
+  it.each([
+    ['Kota sesuai KTP', 'id', 'city', 'Bandung'],
+    ['Kode pos sesuai KTP', 'id', 'postalCode', '40115'],
+    ['Provinsi sesuai KTP', 'id', 'region', 'Jawa Barat'],
+    ['Kelurahan sesuai KTP', 'id', 'area', 'Cempaka Putih'],
+    ['Nomor rumah sesuai KTP', 'id', 'streetNumber', '7'],
+    ['Tỉnh/Thành phố thường trú', 'vi', 'city', 'Bandung'],
+    ['Phường/Xã theo CCCD', 'vi', 'area', 'Cempaka Putih'],
+  ] as const)('fills "%s" from the registered address', (label, language, key, value) => {
+    const result = fill(resolveField({ label, type: 'text' }, on([lives, registered], language)));
+    expect([result.key, result.value]).toEqual([key, value]);
+    expect(result.source).toEqual({ kind: 'personal', itemIds: [registered.id] });
+  });
+
+  it('asks for a part of the ID card address when no address is marked as registered', () => {
+    for (const [label, language] of [
+      ['Kota sesuai KTP', 'id'],
+      ['Kode pos sesuai KTP', 'id'],
+      ['Nomor rumah sesuai KTP', 'id'],
+      ['Phường/Xã theo CCCD', 'vi'],
+    ] as const) {
+      const result = resolveField({ label, type: 'text' }, on([lives], language));
+      expect(result.kind, label).toBe('ask');
+    }
+  });
+
+  it('still fills the current address when the label names no ID card', () => {
+    expect(
+      fill(resolveField({ label: 'Kota', type: 'text' }, on([lives, registered], 'id'))).value,
+    ).toBe('Jakarta');
+  });
+});

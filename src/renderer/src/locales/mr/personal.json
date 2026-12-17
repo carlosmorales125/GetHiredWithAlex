@@ -174,6 +174,8 @@
     },
     "address": {
       "street": "रस्त्याचा पत्ता",
+      "number": "घर क्रमांक",
+      "unit": "सदनिका, मजला इ.",
       "area": {
         "neighborhood": "मोहल्ला",
         "district": "जिल्हा",
@@ -197,7 +199,8 @@
         "pin": "पिन कोड",
         "eircode": "Eircode"
       },
-      "country": "देश"
+      "country": "देश",
+      "registered": "हा माझ्या ओळखपत्रावरील पत्ता आहे"
     },
     "link": {
       "type": "लिंकचा प्रकार",

@@ -51,15 +51,31 @@ export function ItemFields<K extends PersonalKind>(props: {
   );
 }
 
+/** The parts of an address only some countries ask for on their own. */
+const ADDRESS_PARTS = ['number', 'unit'] as const;
+const filledText = (value: unknown) => typeof value === 'string' && value.trim() !== '';
+
 /**
  * An address as its country writes it: the fields and their order come from the country's own
- * layout. A field the layout leaves out keeps what was saved in it.
+ * layout. A field the layout leaves out keeps what was saved in it. The house number and the
+ * complement show where the address's country asks for them apart from the street (Brazil), and
+ * "the address on my ID card" where the home country's forms ask for it; each also shows when it
+ * held something as the editor opened, so emptying it while typing doesn't take it away.
  */
 function AddressFields(props: { data: Values; onChange: (data: Values) => void }) {
   const { t } = useTranslation('personal');
   const { homeCountry } = useAppearance();
+  const [filledBefore] = useState(() => ({
+    parts: ADDRESS_PARTS.some((key) => filledText(props.data[key])),
+    registered: props.data.registered === true,
+  }));
   const country = typeof props.data.country === 'string' ? props.data.country : '';
-  const layout = addressLayout(countryCodeOf(country) ?? homeCountry ?? '');
+  const code = countryCodeOf(country) ?? homeCountry ?? '';
+  const layout = addressLayout(code);
+  const parts = filledBefore.parts || packFor(code)?.address.splitNumber === true;
+  const registered =
+    filledBefore.registered ||
+    (homeCountry !== null && packFor(homeCountry)?.address.registered === true);
   const label = (field: string) => {
     const types = layout.labels as Record<string, string>;
     return t(
@@ -68,6 +84,10 @@ function AddressFields(props: { data: Values; onChange: (data: Values) => void }
         : `field.address.${field}`) as never,
     );
   };
+  // The street's row gets the house number, and the complement comes right after it.
+  const rows = layout.rows.flatMap((row): string[][] =>
+    parts && row.includes('street') ? [[...row, 'number'], ['unit']] : [row],
+  );
   return (
     <div className="mt-3 grid gap-4">
       <div className="max-w-md">
@@ -78,7 +98,7 @@ function AddressFields(props: { data: Values; onChange: (data: Values) => void }
           onChange={(value) => props.onChange({ ...props.data, country: value })}
         />
       </div>
-      {layout.rows.map((row) => (
+      {rows.map((row) => (
         <div
           key={row.join()}
           className="grid gap-4 @xl:grid-cols-[repeat(auto-fit,minmax(10rem,1fr))]"
@@ -95,6 +115,14 @@ function AddressFields(props: { data: Values; onChange: (data: Values) => void }
           ))}
         </div>
       ))}
+      {registered && (
+        <SpecField
+          kind="address"
+          spec={{ key: 'registered', type: 'check' }}
+          value={props.data.registered}
+          onChange={(value) => props.onChange({ ...props.data, registered: value })}
+        />
+      )}
     </div>
   );
 }

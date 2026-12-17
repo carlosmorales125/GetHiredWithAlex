@@ -2,11 +2,21 @@ import type { LanguageCode } from '@shared/languages';
 import type { CountryCode, CountryPack } from '@shared/countries';
 import { familyFirst, orderedName, toHiragana, toKatakana } from '@shared/countries/person-name';
 import { ADDRESS_COUNTRIES } from '@shared/countries/address';
+import { addressLine, streetAndNumber } from '@shared/countries/address-line';
 import { countryName } from '@shared/countries/home';
 import type { PersonalData, PersonalItem, PersonalKind, SavedAnswer } from '@shared/personal';
 import { normalizeQuestion } from '../services/answer-bank-service';
 import { yearsFromJobs, YEARS_RULE } from '../personal/years';
-import { fieldKey, holds, labelKey, normalizeLabel, YES_NO, type FieldKey } from './field-labels';
+import {
+  asksNumberToo,
+  asksRegisteredAddress,
+  fieldKey,
+  holds,
+  labelKey,
+  normalizeLabel,
+  YES_NO,
+  type FieldKey,
+} from './field-labels';
 import { isNeverKept } from '../harness/guards/private-details';
 import {
   holdsOtherSensitive,
@@ -165,6 +175,18 @@ function readingFor(reading: string, label: string): string {
   return reading;
 }
 
+/** The fields that are one part of an address. */
+const ADDRESS_PART_FIELDS: ReadonlySet<FieldKey> = new Set([
+  'street',
+  'streetNumber',
+  'unit',
+  'area',
+  'city',
+  'region',
+  'postalCode',
+  'country',
+]);
+
 function lookUp(
   key: FieldKey,
   items: readonly PersonalItem[],
@@ -174,7 +196,12 @@ function lookUp(
   profile: Pick<Profile, 'jobCountry' | 'packs'>,
 ): Found | null {
   const person = ofKind(items, 'person')[0];
-  const address = ofKind(items, 'address')[0];
+  // A part of the address on the ID card ("Kota sesuai KTP") comes only from the address marked
+  // as registered; with none, it is asked. Any other address field takes the first address.
+  const registeredOnly = ADDRESS_PART_FIELDS.has(key) && asksRegisteredAddress(label, language);
+  const address = registeredOnly
+    ? ofKind(items, 'address').find(({ data }) => data.registered)
+    : ofKind(items, 'address')[0];
   const primary = <T extends Of<'email'> | Of<'phone'>>(list: T[]) =>
     list.find(({ data }) => data.primary) ?? list[0];
   const link = (...types: string[]) =>
@@ -224,7 +251,23 @@ function lookUp(
       return text(phone?.data.number, phone);
     }
     case 'street':
-      return text(address?.data.street, address);
+      // "Logradouro e número": the street with its number, in the country's order.
+      return text(
+        address && asksNumberToo(label, language)
+          ? streetAndNumber(address.data)
+          : address?.data.street,
+        address,
+      );
+    // Only from their own fields: a number is never taken out of the street.
+    case 'streetNumber':
+      return text(address?.data.number, address);
+    case 'unit':
+      return text(address?.data.unit, address);
+    case 'registeredAddress': {
+      // Only an address the person marked as the one on their ID card; never another one.
+      const registered = ofKind(items, 'address').find(({ data }) => data.registered);
+      return registered ? text(addressLine(registered.data), registered) : null;
+    }
     case 'area':
       return text(address?.data.area, address);
     case 'city':
@@ -236,7 +279,7 @@ function lookUp(
     case 'country':
       return (
         text(countryText(address?.data.country, language), address) ??
-        text(countryText(person?.data.country, language), person)
+        (registeredOnly ? null : text(countryText(person?.data.country, language), person))
       );
     case 'linkedin': {
       const found = link('linkedin');

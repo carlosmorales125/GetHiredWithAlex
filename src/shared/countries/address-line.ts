@@ -1,0 +1,118 @@
+import snapshot from './address-data.json';
+import { countryCodeOf } from './names';
+import type { CountryCode } from './schema';
+
+/** An address as Your details keep it. */
+export interface AddressParts {
+  street: string;
+  /** The house number, where the country writes it apart from the street (Brazil). */
+  number: string;
+  /** The apartment, suite or building (Complemento, 建物名・部屋番号). */
+  unit: string;
+  area: string;
+  city: string;
+  region: string;
+  postalCode: string;
+  /** An ISO country code, or the country's name as typed. */
+  country: string;
+}
+
+type Part = 'street' | 'area' | 'city' | 'region' | 'postalCode';
+const CODES: Record<string, Part> = {
+  A: 'street',
+  D: 'area',
+  C: 'city',
+  S: 'region',
+  Z: 'postalCode',
+};
+const FORMATS = snapshot as Record<string, { f?: string; l?: string }>;
+const GENERIC = '%A%n%C, %S %Z';
+
+/** Countries that write the house number before the street ("18 Magnolia Lane"). */
+const NUMBER_FIRST: ReadonlySet<CountryCode> = new Set([
+  'US',
+  'CA',
+  'GB',
+  'IE',
+  'AU',
+  'NZ',
+  'FR',
+  'IN',
+  'VN',
+  'PH',
+  'SG',
+  'MY',
+  'ZA',
+]);
+/** Countries that write an address without commas, largest part first (Japan). */
+const NO_COMMAS: ReadonlySet<CountryCode> = new Set(['JP']);
+
+/**
+ * The street with its house number, in the order the address's country writes them: "18 Magnolia
+ * Lane", "Rua das Flores, 123". The street alone when no number is kept apart from it.
+ */
+export function streetAndNumber(address: Pick<AddressParts, 'street' | 'number' | 'country'>) {
+  const country = countryCodeOf(address.country) ?? '';
+  const street = address.street.trim();
+  const number = address.number.trim();
+  return NUMBER_FIRST.has(country)
+    ? [number, street].filter(Boolean).join(' ')
+    : [street, number].filter(Boolean).join(NO_COMMAS.has(country) ? ' ' : ', ');
+}
+
+/** One line of the format: the text before each field, and the field. */
+function tokens(line: string): { before: string; part: Part | null }[] {
+  const found: { before: string; part: Part | null }[] = [];
+  let rest = line;
+  for (;;) {
+    const at = rest.search(/%[A-Za-z]/);
+    if (at < 0) break;
+    found.push({ before: rest.slice(0, at), part: CODES[rest[at + 1]!] ?? null });
+    rest = rest.slice(at + 2);
+  }
+  return found;
+}
+
+/**
+ * A whole address on one line, in the order its country writes it, for a form field that asks
+ * for all of it (an address as registered). Only used on this computer. Empty parts are left out;
+ * a part the country's format has no place for comes right after the street (the city after the
+ * region where the street holds it, as in Japan), so nothing saved is lost.
+ */
+export function addressLine(address: AddressParts): string {
+  const country = countryCodeOf(address.country) ?? '';
+  const entry = Object.hasOwn(FORMATS, country) ? FORMATS[country]! : undefined;
+  const format = entry?.f ?? entry?.l ?? GENERIC;
+  const joiner = NO_COMMAS.has(country) ? ' ' : ', ';
+  const clean = (text: string) => text.trim();
+  const streetLine = [streetAndNumber(address), clean(address.unit)].filter(Boolean).join(joiner);
+  const value = (part: Part) => (part === 'street' ? streetLine : clean(address[part]));
+
+  const lines = format.split('%n').map(tokens);
+  const placed = new Set(lines.flat().map(({ part }) => part));
+  // Parts the format leaves out, as lines of their own.
+  const missing = (['area', 'city'] as const).filter((part) => !placed.has(part));
+  for (const part of missing) {
+    const after =
+      part === 'city' && placed.has('region')
+        ? lines.findIndex((line) => line.some((token) => token.part === 'region'))
+        : lines.findIndex((line) => line.some((token) => token.part === 'street'));
+    const line = [{ before: '', part }];
+    if (after < 0) lines.push(line);
+    else lines.splice(after + 1, 0, line);
+  }
+
+  const written = lines.map((line) => {
+    let text = '';
+    let first = true;
+    for (const { before, part } of line) {
+      const shown = part ? value(part) : '';
+      if (!shown) continue;
+      // The text before a line's first field is a prefix such as 〒; between fields, a separator.
+      text += first ? (line[0]!.part === part ? before : '') + shown : before + shown;
+      first = false;
+    }
+    return text.trim();
+  });
+  return written.filter(Boolean).join(joiner);
+}

@@ -74,5 +74,8 @@
   "settings:email.share": "Button: send the email address to Quanhex.",
   "onboarding:email.title": "Title of an optional step of the first setup where the user may share an email address with the company that makes Alex.",
   "personal:field.person.firstNameReading": "How the name is said aloud, written in a phonetic script (furigana in Japan). Use the word for pronunciation, not for reading a text. A label of a text field; keep it as short as the name labels around it.",
-  "personal:field.person.lastNameReading": "How the name is said aloud, written in a phonetic script (furigana in Japan). Use the word for pronunciation, not for reading a text. A label of a text field; keep it as short as the name labels around it."
+  "personal:field.person.lastNameReading": "How the name is said aloud, written in a phonetic script (furigana in Japan). Use the word for pronunciation, not for reading a text. A label of a text field; keep it as short as the name labels around it.",
+  "personal:field.address.number": "Form label: the house or building number of an address, asked apart from the street where a country's forms do (Brazil's 'Número'). Short, like the other address labels.",
+  "personal:field.address.unit": "Form label: the part of an address after the street and number, such as the apartment, floor or building (Brazil's 'Complemento', Japan's 建物名・部屋番号). Use the term forms in this language use.",
+  "personal:field.address.registered": "Checkbox label: the person marks this address as the one written on their identity card or residence record, which some countries' forms ask for. Use the everyday word for an ID card in this language, kept generic (not one country's card name unless the language has only one)."
 }

@@ -699,6 +699,20 @@
    "src/renderer/src/components/personal/item-fields.tsx: ? `field.address.${field}.${types[field]}`"
   ]
  },
+ "field.address.number": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
+   "src/renderer/src/components/personal/item-fields.tsx: ? `field.address.${field}.${types[field]}`"
+  ],
+  "note": "Form label: the house or building number of an address, asked apart from the street where a country's forms do (Brazil's 'Número'). Short, like the other address labels."
+ },
+ "field.address.unit": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
+   "src/renderer/src/components/personal/item-fields.tsx: ? `field.address.${field}.${types[field]}`"
+  ],
+  "note": "Form label: the part of an address after the street and number, such as the apartment, floor or building (Brazil's 'Complemento', Japan's 建物名・部屋番号). Use the term forms in this language use."
+ },
  "field.address.area.neighborhood": {
   "uses": [
    "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
@@ -805,6 +819,13 @@
   "uses": [
    "src/renderer/src/components/personal/item-fields.tsx: label={t('field.address.country')}"
   ]
+ },
+ "field.address.registered": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
+   "src/renderer/src/components/personal/item-fields.tsx: ? `field.address.${field}.${types[field]}`"
+  ],
+  "note": "Checkbox label: the person marks this address as the one written on their identity card or residence record, which some countries' forms ask for. Use the everyday word for an ID card in this language, kept generic (not one country's card name unless the language has only one)."
  },
  "field.link.type": {
   "uses": [

@@ -1,7 +1,14 @@
 {
   "title": "O Alex está configurado",
   "titleProblem": "O Alex precisa de atenção",
-  "lead": "Esta versão inicial verifica se tudo de que o Alex precisa funciona no seu computador. A adaptação de currículos e cartas de apresentação vem em seguida.",
+  "lead": "Você só precisa de um sim. Cada candidatura que você envia é mais uma chance de conseguir.",
+  "counts": {
+    "label": "Suas candidaturas",
+    "applied": "Enviadas",
+    "pending": "Aguardando resposta",
+    "rejected": "Recusadas",
+    "value": "{count, number}"
+  },
   "status": {
     "label": "Status",
     "version": "Versão",
@@ -14,7 +21,13 @@
     "workerRunning": "Em execução",
     "workerStarting": "Iniciando",
     "workerRestarting": "Reiniciando",
-    "workerStopped": "Parado"
+    "workerStopped": "Parado",
+    "openRouter": "OpenRouter",
+    "openRouterConnected": "Conectado",
+    "freeRequests": "Solicitações gratuitas restantes hoje",
+    "freeRequestsValue": "{remaining} de {limit}",
+    "spent": "Gasto com esta chave",
+    "leftToSpend": "Restante para gastar com esta chave"
   },
   "ping": {
     "button": "Testar o trabalho em segundo plano",

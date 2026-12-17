@@ -17,7 +17,7 @@
     "dev": "electron-vite dev",
     "build": "electron-vite build",
     "package": "electron-builder --config electron-builder.config.mjs --publish never",
-    "lint": "eslint . --max-warnings 0 && prettier --check .",
+    "lint": "node scripts/site.mjs sync && eslint . --max-warnings 0 && prettier --check .",
     "format": "prettier --write .",
     "typecheck": "node scripts/site.mjs sync && tsc -p tsconfig.node.json && tsc -p tsconfig.web.json",
     "test": "vitest run",

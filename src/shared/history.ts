@@ -1,4 +1,4 @@
-import type { ApplicationCost } from './application';
+import type { ApplicationCost, ApplicationStatus } from './application';
 
 /** A cell a spreadsheet would read as a formula, even after spaces. */
 const FORMULA_START = /^\s*[=+\-@\t\r]/;
@@ -65,4 +65,31 @@ export function periodTotals(
     };
   };
   return { week: total(starts.week), month: total(starts.month) };
+}
+
+/** Statuses of an application the user said they sent. */
+const SENT: ReadonlySet<ApplicationStatus> = new Set([
+  'submitted',
+  'interviewing',
+  'offer',
+  'rejected',
+]);
+
+/**
+ * Applications the user sent, those still waiting for an answer, and those turned down. An
+ * application waits for an answer while it is only "submitted": interviewing, an offer and a
+ * rejection are all answers.
+ */
+export function sentCounts(applications: readonly { status: ApplicationStatus }[]): {
+  applied: number;
+  pending: number;
+  rejected: number;
+} {
+  const count = (test: (status: ApplicationStatus) => boolean) =>
+    applications.filter(({ status }) => test(status)).length;
+  return {
+    applied: count((status) => SENT.has(status)),
+    pending: count((status) => status === 'submitted'),
+    rejected: count((status) => status === 'rejected'),
+  };
 }

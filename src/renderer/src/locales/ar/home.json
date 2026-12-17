@@ -1,7 +1,14 @@
 {
   "title": "تم إعداد Alex",
   "titleProblem": "Alex يحتاج إلى انتباهك",
-  "lead": "يتحقق هذا الإصدار المبكر من أن كل ما يحتاجه Alex يعمل على جهاز الكمبيوتر الخاص بك. تخصيص السير الذاتية وخطابات التقديم هو الخطوة التالية.",
+  "lead": "كل ما تحتاجه هو «نعم» واحدة. كل طلب توظيف ترسله فرصة أخرى للحصول عليها.",
+  "counts": {
+    "label": "طلبات التوظيف",
+    "applied": "تم التقديم",
+    "pending": "بانتظار الرد",
+    "rejected": "مرفوض",
+    "value": "{count, number}"
+  },
   "status": {
     "label": "الحالة",
     "version": "الإصدار",
@@ -14,7 +21,13 @@
     "workerRunning": "قيد التشغيل",
     "workerStarting": "جارٍ البدء",
     "workerRestarting": "جارٍ إعادة التشغيل",
-    "workerStopped": "متوقف"
+    "workerStopped": "متوقف",
+    "openRouter": "OpenRouter",
+    "openRouterConnected": "متصل",
+    "freeRequests": "الطلبات المجانية المتبقية اليوم",
+    "freeRequestsValue": "{remaining} من {limit}",
+    "spent": "المبلغ المُنفَق بهذا المفتاح",
+    "leftToSpend": "المبلغ المتبقي للإنفاق بهذا المفتاح"
   },
   "ping": {
     "button": "اختبار العمل في الخلفية",

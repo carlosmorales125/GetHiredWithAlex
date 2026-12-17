@@ -1,7 +1,14 @@
 {
   "title": "Alex est en place",
   "titleProblem": "Alex a besoin de votre attention",
-  "lead": "Cette première version vérifie que tout ce dont Alex a besoin fonctionne sur votre ordinateur. L’adaptation des CV et des lettres de motivation arrive ensuite.",
+  "lead": "Il suffit d’un seul oui. Chaque candidature que vous envoyez est une chance de plus de l’obtenir.",
+  "counts": {
+    "label": "Vos candidatures",
+    "applied": "Envoyées",
+    "pending": "En attente de réponse",
+    "rejected": "Refusées",
+    "value": "{count, number}"
+  },
   "status": {
     "label": "État",
     "version": "Version",
@@ -14,7 +21,13 @@
     "workerRunning": "En cours",
     "workerStarting": "Démarrage",
     "workerRestarting": "Redémarrage",
-    "workerStopped": "Arrêté"
+    "workerStopped": "Arrêté",
+    "openRouter": "OpenRouter",
+    "openRouterConnected": "Connecté",
+    "freeRequests": "Requêtes gratuites restantes aujourd’hui",
+    "freeRequestsValue": "{remaining} sur {limit}",
+    "spent": "Dépensé avec cette clé",
+    "leftToSpend": "Reste à dépenser avec cette clé"
   },
   "ping": {
     "button": "Tester le travail en arrière-plan",

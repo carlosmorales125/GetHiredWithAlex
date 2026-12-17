@@ -125,3 +125,18 @@ test('a new key clears what was wrong with the old one', async ({ launch }) => {
   await page.getByRole('button', { name: 'Save key' }).click();
   await expect(problem).toHaveCount(0);
 });
+
+test('shows what the key allows today on Home', async ({ launch }) => {
+  const { page } = await openSettings(launch);
+  await page.getByText('Paste an API key instead').click();
+  await page.getByLabel('API key').fill(GOOD_KEY);
+  await page.keyboard.press('Enter');
+  await expect(page.getByText(connected)).toBeVisible();
+
+  await page.getByRole('navigation').getByRole('button', { name: 'Home' }).click();
+  const status = page.getByRole('region', { name: 'Status' });
+  await expect(status.getByText('Free requests left today')).toBeVisible();
+  await expect(status.getByText('47 of 50')).toBeVisible();
+  await expect(status.getByText('$1.25')).toBeVisible();
+  expect(await violationsOn(page)).toEqual([]);
+});

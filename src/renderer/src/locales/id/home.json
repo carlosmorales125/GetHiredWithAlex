@@ -1,7 +1,14 @@
 {
   "title": "Alex sudah siap digunakan",
   "titleProblem": "Alex perlu perhatian",
-  "lead": "Versi awal ini memeriksa bahwa semua yang dibutuhkan Alex berfungsi di komputer Anda. Penyesuaian CV dan surat lamaran akan hadir berikutnya.",
+  "lead": "Anda hanya butuh satu jawaban “ya”. Setiap lamaran yang Anda kirim adalah satu peluang lagi untuk mendapatkannya.",
+  "counts": {
+    "label": "Lamaran Anda",
+    "applied": "Dikirim",
+    "pending": "Menunggu jawaban",
+    "rejected": "Ditolak",
+    "value": "{count, number}"
+  },
   "status": {
     "label": "Status",
     "version": "Versi",
@@ -14,7 +21,13 @@
     "workerRunning": "Berjalan",
     "workerStarting": "Memulai",
     "workerRestarting": "Memulai ulang",
-    "workerStopped": "Berhenti"
+    "workerStopped": "Berhenti",
+    "openRouter": "OpenRouter",
+    "openRouterConnected": "Terhubung",
+    "freeRequests": "Sisa permintaan gratis hari ini",
+    "freeRequestsValue": "{remaining} dari {limit}",
+    "spent": "Terpakai dengan kunci ini",
+    "leftToSpend": "Sisa yang dapat dipakai dengan kunci ini"
   },
   "ping": {
     "button": "Uji proses latar belakang",

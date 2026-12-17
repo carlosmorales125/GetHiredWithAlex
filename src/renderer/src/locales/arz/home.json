@@ -1,7 +1,14 @@
 {
   "title": "Alex جاهز",
   "titleProblem": "Alex محتاج انتباهك",
-  "lead": "النسخة الأولية دي بتتأكد إن كل حاجة Alex محتاجها شغالة على جهازك. تظبيط السي ڤي وجوابات التقديم على الوظيفة جاي بعد كده.",
+  "lead": "كل اللي محتاجه «أيوه» واحدة. كل تقديم بتبعته فرصة تانية تاخدها.",
+  "counts": {
+    "label": "تقديماتك",
+    "applied": "اتبعتت",
+    "pending": "مستني رد",
+    "rejected": "اترفض",
+    "value": "{count, number}"
+  },
   "status": {
     "label": "الحالة",
     "version": "النسخة",
@@ -14,7 +21,13 @@
     "workerRunning": "شغال",
     "workerStarting": "بيبدأ",
     "workerRestarting": "بيشتغل من جديد",
-    "workerStopped": "واقف"
+    "workerStopped": "واقف",
+    "openRouter": "OpenRouter",
+    "openRouterConnected": "متصل",
+    "freeRequests": "الطلبات المجانية الباقية النهارده",
+    "freeRequestsValue": "{remaining} من {limit}",
+    "spent": "اللي اتصرف بالمفتاح ده",
+    "leftToSpend": "الباقي للصرف بالمفتاح ده"
   },
   "ping": {
     "button": "جرّب الشغل في الخلفية",

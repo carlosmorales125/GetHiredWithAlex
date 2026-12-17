@@ -827,7 +827,7 @@ describe('India, fix round 5', () => {
 
 describe('India, final review fixes', () => {
   const profileWith = (...extra: ReturnType<typeof item>[]) => [...fullProfile, ...extra];
-  const indianEmail = item('email', { address: 'karan1995s@gmail.com', primary: false });
+  const indianEmail = item('email', { address: 'karan1995s@example.com', primary: false });
   const indianLink = item('link', {
     type: 'linkedin',
     url: 'https://linkedin.com/in/rohan1998p',
@@ -835,13 +835,13 @@ describe('India, final review fixes', () => {
 
   it('I1: reads no PAN inside an email address or a link', () => {
     for (const [label, value] of [
-      ['Email', 'karan1995s@gmail.com'],
+      ['Email', 'karan1995s@example.com'],
       ['Email', 'priya.karan1995s@example.in'],
-      ['Email', 'dev_karan1995s@gmail.com'],
+      ['Email', 'dev_karan1995s@example.com'],
       ['LinkedIn', 'https://linkedin.com/in/rohan1998p'],
       ['LinkedIn', 'linkedin.com/in/rohan1998p/'],
       ['Website', 'rohan1998p.github.io'],
-      ['Anything', 'Write to karan1995s@gmail.com or see linkedin.com/in/rohan1998p'],
+      ['Anything', 'Write to karan1995s@example.com or see linkedin.com/in/rohan1998p'],
     ])
       expect(isNeverKept(label!, value!), value).toBe(false);
     for (const value of [
@@ -867,7 +867,7 @@ describe('India, final review fixes', () => {
       'see linkedin.com/x,ABCPE1234F',
     ])
       expect(isNeverKept('Anything', value), value).toBe(true);
-    for (const value of ['karan1995s@gmail.com', 'linkedin.com/in/rohan1998p'])
+    for (const value of ['karan1995s@example.com', 'linkedin.com/in/rohan1998p'])
       expect(isNeverKept('Anything', value), value).toBe(false);
   });
 
@@ -878,14 +878,14 @@ describe('India, final review fixes', () => {
       checkFill(
         {
           field: { label: 'Email', type: 'email' },
-          value: 'karan1995s@gmail.com',
+          value: 'karan1995s@example.com',
           source: { kind: 'personal', itemIds: [indianEmail.id] },
         },
         context,
       ),
     ).toEqual({ ok: true });
     for (const [label, value] of [
-      ['Email', 'karan1995s@gmail.com'],
+      ['Email', 'karan1995s@example.com'],
       ['LinkedIn Profile', 'https://linkedin.com/in/rohan1998p'],
     ])
       expect(

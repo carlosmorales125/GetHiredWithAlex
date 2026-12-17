@@ -1,7 +1,14 @@
 {
   "title": "Alex سیٹ اپ ہو گئی ہے",
   "titleProblem": "Alex کو توجہ کی ضرورت ہے",
-  "lead": "یہ ابتدائی ورژن جانچتا ہے کہ Alex کو جن چیزوں کی ضرورت ہے وہ سب آپ کے کمپیوٹر پر کام کرتی ہیں۔ سی وی اور کور لیٹر کو ملازمت کے مطابق بنانا اگلے مرحلے میں آئے گا۔",
+  "lead": "آپ کو بس ایک ہاں چاہیے۔ آپ کی بھیجی ہوئی ہر درخواست اسے پانے کا ایک اور موقع ہے۔",
+  "counts": {
+    "label": "آپ کی درخواستیں",
+    "applied": "بھیجی گئیں",
+    "pending": "جواب کا انتظار",
+    "rejected": "مسترد",
+    "value": "{count, number}"
+  },
   "status": {
     "label": "صورتحال",
     "version": "ورژن",
@@ -14,7 +21,13 @@
     "workerRunning": "چل رہا ہے",
     "workerStarting": "شروع ہو رہا ہے",
     "workerRestarting": "دوبارہ شروع ہو رہا ہے",
-    "workerStopped": "رک گیا"
+    "workerStopped": "رک گیا",
+    "openRouter": "OpenRouter",
+    "openRouterConnected": "منسلک ہے",
+    "freeRequests": "آج کی باقی مفت درخواستیں",
+    "freeRequestsValue": "{limit} میں سے {remaining}",
+    "spent": "اس کلید سے خرچ ہوا",
+    "leftToSpend": "اس کلید سے خرچ کرنے کو باقی"
   },
   "ping": {
     "button": "پس منظر کا کام جانچیں",

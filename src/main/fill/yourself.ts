@@ -84,16 +84,15 @@ export function isSensitiveLabel(
   return Object.values(packs).some((pack) => names(label, pack.sensitiveQuestions, rule));
 }
 
-/** Scripts written without spaces, where a pack's label counts anywhere in a longer one. */
+/** Scripts written without spaces, where a label counts anywhere in a longer one. */
 const UNSPACED =
   /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Thai}\p{Script=Lao}\p{Script=Khmer}\p{Script=Myanmar}]/u;
 /**
- * What may follow a label in a script without spaces and make it something else: 年齢層 (an age
- * group) or 国籍別 (by nationality) is a breakdown, never the question itself.
+ * A breakdown in a script without spaces: 層 or 別 and more of the same word after them
+ * (年齢層別売上, 国籍別の営業担当), never the question itself. A label that ends in 層 or 別
+ * (年齢層, 国籍別) still asks it.
  */
-const BREAKDOWN = /^[層別]/u;
-/** What a line's label may end with after the label itself: "Passport no", "パスポート番号". */
-const NUMBER_SUFFIX = /\s*(?:no|nr|number|番号|号码|号)$/u;
+const BREAKDOWN = /^[層別]+([^\s/-]?)/u;
 /**
  * Pack labels that are no ID on a resume: a nurse's "License number: RN-12345" is a
  * professional license, not a driver's license. Forms still hand them over (`isIdLabel`).
@@ -102,65 +101,158 @@ const NOT_ON_A_RESUME = new Set(
   ['License number', 'Licence number', 'Número de licencia'].map(normalizeLabel),
 );
 
-/** A list mark: "a)", "(a)", "a.", "iv.", "क)", "ア）", "No 1", with or without a space after it. */
-const LIST_MARK = /^(?:no\.?\s*\d+[.):]?|(?:\p{L}\p{M}*|[ivx]{1,4})\s*[.)\]）．])[^\p{L}]*/iu;
+/** A bracketed part of a label, read apart from it: "Religion (if any)", "本籍（フリガナ）". */
+const BRACKETS = /[([【「『]([^)\]】」』]*)[)\]】」』]?/gu;
+/**
+ * A list mark after any leading numbers and marks: one to three letters or digits of any script
+ * ("a", "A", "Q1", "IV", "الف", "क", "ア") or a roman numeral, then . ) ] ． : or -; or "No 1"
+ * ("№1" after NFKC).
+ */
+const LIST_MARK =
+  /^(?:no\.?\s*\d+\s*[.):-]?|(?:(?:\p{L}\p{M}*|\p{N}){1,3}|[ivx]{1,4})\s*[.)\]．:–-])[^\p{L}]*/iu;
+/** Where a label holds several: "Religion & Caste", "Religion/Caste", "国籍・在留資格". */
+const JOINS = /[&,、;+/・]|\s[-–—]\s|-/u;
+/** Words for "and" and "or" between two labels, in the app's languages. */
+const CONJUNCTIONS =
+  /\s(?:and|or|y|e|o|u|ou|et|und|oder|и|или|dan|atau|và|hoặc|و|أو|او|और|या|एवं|व|आणि|किंवा|اور|یا|এবং|ও|বা|మరియు|లేదా)\s/u;
+/** A possessive or qualifier before a label: "Your religion", "My caste", "आपका धर्म". */
+const QUALIFIER =
+  /^(?:your|my|the|his|her|their|applicant'?s?|candidate'?s?|current|present|tu|su|mi|sus|votre|ton|ta|mon|ma|ihr|ihre|dein|deine|mein|meine|seu|sua|meu|minha|ваш|ваша|ваше|мой|моя|моё|आपका|आपकी|आपके|मेरा|मेरी|तुमचा|तुमची|మీ|తమ|আপনার|আমার|آپ کا|آپ کی|میرا|میری)\s+/u;
+/** A qualifier after a label: "agama anda", "giới tính của bạn". */
+const AFTER_QUALIFIER = /\s+(?:anda|kamu|saya|của bạn|của tôi)$/u;
+/** What a label may end with after an ID's name: "Aadhaar Card No.", "Passport details", "番号". */
+const SUFFIX = /\s*(?:no|nr|num|number|card|id|details|info|#|№|नंबर|番号|号码|号)$/u;
+
+/** A text, its leading marks and numbers taken away, and each list mark after them in turn. */
+function unmarked(text: string): string[] {
+  const out: string[] = [];
+  let rest = text.replace(/^[^\p{L}]*/u, '');
+  for (let round = 0; round < 3 && rest; round++) {
+    out.push(rest);
+    const next = rest.replace(LIST_MARK, '');
+    if (next === rest) break;
+    rest = next;
+  }
+  if (rest) out.push(rest);
+  return out;
+}
+
+/** A normalized part, with and without a qualifier before or after it and a suffix after it. */
+function trimmed(part: string): string[] {
+  const out = new Set<string>([part]);
+  let text = part;
+  for (let round = 0; round < 2; round++) {
+    const next = text.replace(QUALIFIER, '').replace(AFTER_QUALIFIER, '').trim();
+    if (next === text) break;
+    out.add((text = next));
+  }
+  for (const one of [...out]) {
+    let rest = one;
+    for (let round = 0; round < 3; round++) {
+      const next = rest.replace(SUFFIX, '').trim();
+      if (next === rest || !next) break;
+      out.add((rest = next));
+    }
+  }
+  return [...out].filter(Boolean);
+}
 
 /**
- * The ways a line's label may be read: as it is after any leading numbers and marks ("- ", "• ",
- * "1. ", "1: ", "(1) ", "#1 "), and without a list mark ("(a)", "a)", "iv.", "क)", "ア）", "№1"),
- * each also without dots ("P.A.N."). Reading it every way, so a label that really starts with a
- * letter and a dot still counts as itself.
+ * The ways a line's label may be read, normalized (`normalizeLabel`: widths, apostrophes, case):
+ * `texts`, the label as a whole, and `parts`, every label it may hold. It is read with and
+ * without brackets (their contents read apart), with and without leading marks and list marks
+ * ("1. ", "(a)", "Q1.", "IV)", "الف)", "ア）", "№1"), with and without dots ("P.A.N."), and split
+ * into parts at & , / - "and" "or"; each part also without a qualifier ("Your") or a suffix
+ * ("Card No."). Read every way, so a label that really starts with a letter and a dot still
+ * counts as itself.
  */
-function readings(head: string): string[] {
-  const bare = head.normalize('NFKC').replace(/^[^\p{L}]*/u, '');
-  const unmarked = bare.replace(LIST_MARK, '');
-  return [...new Set([bare, unmarked, bare.replace(/\./g, ''), unmarked.replace(/\./g, '')])];
+function labelReadings(head: string): { texts: Set<string>; parts: Set<string> } {
+  const folded = head.normalize('NFKC').replace(/[’`´]/g, "'");
+  const inside = [...folded.matchAll(BRACKETS)].map((match) => match[1] ?? '');
+  const pieces = [folded, folded.replace(BRACKETS, ' '), ...inside];
+  const texts = new Set<string>();
+  const parts = new Set<string>();
+  for (const piece of pieces)
+    for (const reading of unmarked(piece))
+      for (const variant of new Set([reading, reading.replace(/\./g, '')])) {
+        const text = normalizeLabel(variant)
+          .replace(/[\s/#№-]+$/u, '')
+          .trim();
+        if (!text) continue;
+        texts.add(text);
+        const split = [variant, ...variant.split(JOINS)]
+          .map((one) => normalizeLabel(one))
+          .flatMap((one) => [one, ...one.split(CONJUNCTIONS)])
+          .flatMap((one) => unmarked(one.trim()))
+          .map((one) => one.replace(/[\s/#№-]+$/u, '').trim());
+        for (const part of split) for (const one of trimmed(part)) parts.add(one);
+      }
+  return { texts, parts };
 }
 
 /** Whether a normalized label holds a label in a script without spaces, as more than a breakdown. */
 function holdsUnspaced(text: string, label: string): boolean {
   for (let at = text.indexOf(label); at !== -1; at = text.indexOf(label, at + 1))
-    if (!BREAKDOWN.test(text.slice(at + label.length))) return true;
+    if (!BREAKDOWN.exec(text.slice(at + label.length))?.[1]) return true;
   return false;
+}
+
+interface LabelIndex {
+  /** Labels that count as a whole label, or a whole part of one. */
+  whole: Set<string>;
+  /** Labels in a script without spaces, which count anywhere in a label. */
+  unspaced: string[];
+  /** Sets of words that count together anywhere in a label ("father" and "name"). */
+  words: string[][];
+}
+
+const indexes = new WeakMap<Packs, Map<readonly string[], LabelIndex>>();
+
+function labelIndex(packs: Packs, more: readonly string[]): LabelIndex {
+  let byMore = indexes.get(packs);
+  if (!byMore) indexes.set(packs, (byMore = new Map<readonly string[], LabelIndex>()));
+  const known = byMore.get(more);
+  if (known) return known;
+  const index: LabelIndex = { whole: new Set(), unspaced: [], words: [] };
+  const add = (label: string, anywhere: boolean) => {
+    const one = normalizeLabel(label);
+    if (!one || NOT_ON_A_RESUME.has(one)) return;
+    index.whole.add(one);
+    if (anywhere && UNSPACED.test(one)) index.unspaced.push(one);
+  };
+  for (const pack of Object.values(packs))
+    for (const { labels, exact, words } of [...pack.idFields, ...pack.sensitiveQuestions]) {
+      for (const list of Object.values(labels)) for (const one of list ?? []) add(one, true);
+      for (const list of Object.values(exact ?? {})) for (const one of list ?? []) add(one, false);
+      for (const sets of Object.values(words ?? {}))
+        for (const set of sets ?? []) index.words.push(set.map(normalizeLabel));
+    }
+  for (const one of more) add(one, true);
+  byMore.set(more, index);
+  return index;
 }
 
 /**
  * Whether the label of a "label: value" line in a text names an ID number or a sensitive
- * question of any pack, read as forms' labels are (`normalizeLabel`: widths, apostrophes, case):
- * after any list mark, the whole label or any part of it between "/" or "-" (with or without "no"
- * or "number" after it), a label in a script without spaces anywhere in it (本籍 in
- * 本籍地都道府県 or 現在の在留資格, but never as a breakdown: 年齢層別売上), or a pack's set of
- * words ("father" and "name"). Used to take such lines out of text before a model reads it, so
- * when in doubt it counts.
+ * question of any pack, or one of `more` labels: one of the label's readings (`labelReadings`)
+ * is such a label or a whole part of one, a label in a script without spaces is anywhere in it
+ * (本籍 in 本籍地都道府県 or 現在の在留資格, but never as a breakdown: 年齢層別売上), or it holds
+ * a pack's set of words ("father" and "name"). Used to take such lines out of text before a model
+ * reads it, so when in doubt it counts.
  */
-export function namesPackLabel(head: string, packs: Packs = COUNTRY_PACKS): boolean {
-  return readings(head).some((reading) => namesPackLabelOnce(reading, packs));
-}
-
-function namesPackLabelOnce(head: string, packs: Packs): boolean {
-  const text = normalizeLabel(head)
-    .replace(/[\s/-]+$/u, '')
-    .trim();
-  if (!text) return false;
-  const parts = [text, ...text.split(/\s*[/-]\s*|\s+-\s+/u)].map((part) => part.trim());
-  const whole = new Set(
-    parts.flatMap((part) => [part, part.replace(NUMBER_SUFFIX, '').trim()]).filter(Boolean),
-  );
-  const counts = (label: string, anywhere: boolean) => {
-    const one = normalizeLabel(label);
-    if (!one || NOT_ON_A_RESUME.has(one)) return false;
-    return whole.has(one) || (anywhere && UNSPACED.test(one) && holdsUnspaced(text, one));
-  };
-  return Object.values(packs).some((pack) =>
-    [...pack.idFields, ...pack.sensitiveQuestions].some(
-      ({ labels, exact, words }) =>
-        Object.values(labels).some((list) => (list ?? []).some((one) => counts(one, true))) ||
-        Object.values(exact ?? {}).some((list) => (list ?? []).some((one) => counts(one, false))) ||
-        Object.values(words ?? {}).some((sets) =>
-          (sets ?? []).some((set) => set.every((word) => holds(text, normalizeLabel(word)))),
-        ),
-    ),
-  );
+export function namesPackLabel(
+  head: string,
+  packs: Packs = COUNTRY_PACKS,
+  more: readonly string[] = [],
+): boolean {
+  const index = labelIndex(packs, more);
+  const { texts, parts } = labelReadings(head);
+  for (const part of parts) if (index.whole.has(part)) return true;
+  for (const text of texts) {
+    if (index.unspaced.some((label) => holdsUnspaced(text, label))) return true;
+    if (index.words.some((set) => set.every((word) => holds(text, word)))) return true;
+  }
+  return false;
 }
 
 /** Packs' sensitive questions that are the US equal-opportunity ones, answered on US forms. */

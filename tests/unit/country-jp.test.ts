@@ -422,3 +422,199 @@ describe('Japan, fix round 4', () => {
       expect(removeForbidden(line), line).toBe(line);
   });
 });
+
+describe('Japan, fix round 5: one label rule for redaction', () => {
+  const removed = (line: string) =>
+    removeForbidden(`Keep this\n${line}\nAnd this`) === 'Keep this\nAnd this';
+
+  it.each([
+    // Every colon may end the label.
+    '№1: Caste: X',
+    'No. 1: PAN: ABCDE1234F',
+    'a: Religion: X',
+    'Q1: Religion: x',
+    'b: Aadhaar: 1234 5678 9012',
+    'Personal details: Religion: Hindu',
+    'Personal Information: Aadhaar: 1234 5678 9012',
+    // Compound labels and brackets.
+    'Religion & Caste: Hindu, OBC',
+    'Religion and Caste: Hindu',
+    'Nationality & Religion: Indian, Hindu',
+    'Category (SC/ST/OBC): OBC',
+    'Caste (OBC/SC/ST): OBC',
+    'Religion (if any): Hindu',
+    'Religion (if applicable): Hindu',
+    'Religion (10:30): Hindu',
+    'Aadhaar (UID): 1234 5678 9012',
+    'Fecha de nacimiento y lugar: 1990, Lima',
+    'Geburtsdatum und -ort: 1.1.1990, Köln',
+    // A qualifier before, "card" or "no." after.
+    'Your religion: Hindu',
+    'My caste: X',
+    'Aadhaar Card No.: 1234 5678 9012',
+    'Aadhaar card: 1234 5678 9012',
+    'Passport details: X1234567',
+    'Passport #: X1234567',
+    'SSN#: 123-45-6789',
+    'National ID #: 1234567',
+    'Aadhaar No.#: 1234 5678 9012',
+    'PAN №: ABCDE1234F',
+    // Letter list marks of any script, before hand-written labels too.
+    'a) Race: White',
+    '(a)Ethnicity: Asian',
+    'A. Geburtsdatum: 1.1.1990',
+    'iv. Familienstand: ledig',
+    'a) Sexo: M',
+    'a) Nationalité: française',
+    'أ) الديانة: الإسلام',
+    'а) Пол: м',
+    'a) giới tính: nam',
+    'a) agama: Islam',
+    'a) Estado civil: soltero',
+    'Q1. Religion: Hindu',
+    'الف) Religion: Hindu',
+    'IV) Caste: X',
+    'a- SC/ST/OBC: OBC',
+    // A label in a script without spaces that ends in 層 or 別.
+    '年齢層：30代前半',
+    '年齢別: 35',
+    '年齢層別: 30代',
+    '在留資格別: 永住者',
+    '国籍別: 日本',
+    '宗教別: 仏教',
+    '本籍別: 東京',
+    '血液型別: A',
+  ])('takes out %s', (line) => {
+    expect(removed(line)).toBe(true);
+  });
+
+  it.each([
+    'Front-end: React',
+    'e-Commerce: Shopify',
+    '写真撮影：趣味',
+    '年齢層別売上: 20%増',
+    '国籍別の営業担当: 日本',
+    '1. Photography: hobby',
+    'License number: RN-12345',
+    'Nursing license number: RN-12345',
+    'Gender studies: minor',
+    'Age of Empires: champion',
+    'Spousal support: none',
+    'Managed passport services: 20 staff',
+    'Meeting at 10:30',
+    'Q1: revenue up 20%',
+    'A. Skills: Go',
+    'Sales/Marketing: 5 years',
+    'Self-taught: yes',
+    'Category management: 3 years',
+  ])('keeps %s', (line) => {
+    expect(removeForbidden(line)).toBe(line);
+  });
+
+  const PREFIXES = [
+    '',
+    '- ',
+    '1. ',
+    '(a) ',
+    'a) ',
+    'A. ',
+    'IV) ',
+    'Q1. ',
+    'Q1: ',
+    'b: ',
+    'الف) ',
+    'أ) ',
+    'а) ',
+    'क) ',
+    'ア）',
+    '№1 ',
+    '№1: ',
+    'a- ',
+    '(a)',
+    'iv.',
+    '【',
+  ];
+  const COLONS = [': ', '：', ':', ' : '];
+
+  it('takes out every pack label after any list mark, with any colon', () => {
+    for (const code of Object.keys(COUNTRY_PACKS))
+      for (const { labels, exact } of [
+        ...COUNTRY_PACKS[code]!.idFields,
+        ...COUNTRY_PACKS[code]!.sensitiveQuestions,
+      ])
+        for (const list of [...Object.values(labels), ...Object.values(exact ?? {})])
+          for (const label of (list ?? []).filter(
+            (one) => !/^(?:licen[cs]e number|número de licencia)$/i.test(one),
+          ))
+            for (const prefix of PREFIXES)
+              for (const colon of COLONS) {
+                const line = `${prefix}${label}${colon}secret`;
+                expect(removed(line), `${code} ${line}`).toBe(true);
+              }
+  });
+
+  it('takes out the hand-written labels after any list mark, with any colon', () => {
+    const labels = [
+      // English
+      'Date of birth',
+      'Place of birth',
+      'DOB',
+      'Age',
+      'SSN',
+      'Social security number',
+      'Passport',
+      'National ID',
+      'Marital status',
+      'Gender',
+      'Sex',
+      'Religion',
+      'Nationality',
+      'Race',
+      'Ethnicity',
+      // Spanish
+      'Fecha de nacimiento',
+      'Lugar de nacimiento',
+      'Edad',
+      'Estado civil',
+      'Sexo',
+      'Género',
+      'Religión',
+      'Nacionalidad',
+      'DNI',
+      'Pasaporte',
+      // German
+      'Geburtsdatum',
+      'Geburtsort',
+      'Alter',
+      'Familienstand',
+      'Geschlecht',
+      'Konfession',
+      'Staatsangehörigkeit',
+      'Steuer-ID',
+      'Reisepass',
+      // Arabic
+      'تاريخ الميلاد',
+      'العمر',
+      'الحالة الاجتماعية',
+      'الجنس',
+      'الديانة',
+      'الجنسية',
+      'رقم الهوية',
+      'جواز السفر',
+      // Russian
+      'Дата рождения',
+      'Возраст',
+      'Семейное положение',
+      'Пол',
+      'Гражданство',
+      'Национальность',
+      'Паспорт',
+    ];
+    for (const label of labels)
+      for (const prefix of PREFIXES)
+        for (const colon of COLONS) {
+          const line = `${prefix}${label}${colon}secret`;
+          expect(removed(line), line).toBe(true);
+        }
+  });
+});

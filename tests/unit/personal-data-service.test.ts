@@ -206,7 +206,7 @@ describe('AnswerBankService', () => {
 
   it('keeps an answer holding an Indian-style email, never a whole-label caste or a Spanish SSN', () => {
     expect(() =>
-      bank.save({ question: 'Other email', answer: 'karan1995s@gmail.com', company: null }),
+      bank.save({ question: 'Other email', answer: 'karan1995s@example.com', company: null }),
     ).not.toThrow();
     expect(() =>
       bank.save({

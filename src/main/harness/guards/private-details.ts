@@ -473,7 +473,7 @@ function luhn(digits: string): boolean {
  * fourth letter tells the holder type (P for a person). Read as one when it is the whole answer,
  * in capitals as one word, or otherwise with a holder-type fourth letter; never when it is both
  * spaced and in small letters, so "since 2019 I" is no PAN. Never inside a real email address or
- * link ("karan1995s@gmail.com", "linkedin.com/in/rohan1998p"), but next to anything else, such as
+ * link ("karan1995s@example.com", "linkedin.com/in/rohan1998p"), but next to anything else, such as
  * "PAN/ABCPE1234F" or "ABCPE1234F,me@x.com", it counts.
  */
 const PAN = /(?<![\p{L}\p{N}])([A-Za-z]{5})([ -]*)\d{4}([ -]*)[A-Za-z](?![\p{L}\p{N}])/gu;

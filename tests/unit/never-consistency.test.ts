@@ -15,7 +15,7 @@ import { fullProfile, item } from '../fixtures/forms/common-fields';
  */
 
 // Someone whose email and profile link look like a PAN to a careless check.
-const email = item('email', { address: 'karan1995s@gmail.com', primary: true });
+const email = item('email', { address: 'karan1995s@example.com', primary: true });
 const link = item('link', { type: 'linkedin', url: 'https://linkedin.com/in/rohan1998p' });
 const items = fullProfile.map((one) =>
   one.kind === 'email'
@@ -47,7 +47,7 @@ const rows: Row[] = [
     label: 'Email',
     field: { type: 'email' },
     jobCountry: 'IN',
-    value: 'karan1995s@gmail.com',
+    value: 'karan1995s@example.com',
     plan: 'fill',
     refused: false,
   },
@@ -63,7 +63,7 @@ const rows: Row[] = [
     label: 'Email',
     field: { type: 'email' },
     jobCountry: 'US',
-    value: 'karan1995s@gmail.com',
+    value: 'karan1995s@example.com',
     plan: 'fill',
     refused: false,
   },
@@ -250,11 +250,11 @@ describe('what is never kept, sent or filled: every layer agrees', () => {
 
 describe("the person's own email or link is let off only for a PAN", () => {
   it('still refuses an own email that holds a CPF', () => {
-    const own = item('email', { address: '38491572619@gmail.com', primary: true });
+    const own = item('email', { address: '38491572619@example.com', primary: true });
     const result = checkFill(
       {
         field: { label: 'Email', type: 'email' },
-        value: '38491572619@gmail.com',
+        value: '38491572619@example.com',
         source: { kind: 'personal', itemIds: [own.id] },
       },
       { items: [own], answers: [], language: 'en', jobCountry: 'BR' },

@@ -406,8 +406,8 @@ describe('isNeverKept: ID numbers of Brazil, Japan, Egypt, Indonesia and Vietnam
   });
 
   it("reads ID numbers in the person's own email or link too, and only a PAN is let off", () => {
-    const own = ['38491572619@gmail.com', 'https://example.com/in/abcpe1234f'];
-    expect(isNeverKept('Email', '38491572619@gmail.com', { own })).toBe(true);
+    const own = ['38491572619@example.com', 'https://example.com/in/abcpe1234f'];
+    expect(isNeverKept('Email', '38491572619@example.com', { own })).toBe(true);
     expect(isNeverKept('Website', 'https://example.com/in/abcpe1234f', { own })).toBe(false);
   });
 });

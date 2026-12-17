@@ -64,20 +64,55 @@ const japaneseJob = JSON.stringify({
   location: 'Tokyo',
 });
 
-/** Your details, a resume, the Japanese job, and its documents approved. */
-async function documentsApproved(page: Page, atReview?: () => Promise<void>) {
+/** Someone in São Paulo with a house number and complement, who once saved US equal-opportunity answers. */
+const brazilianProfile = [
+  { kind: 'person', data: { firstName: 'Ana', lastName: 'Souza' } },
+  { kind: 'email', data: { address: 'ana.souza@example.com', primary: true } },
+  { kind: 'phone', data: { number: '+55 11 91234-5678', primary: true } },
+  {
+    kind: 'address',
+    data: {
+      street: 'Avenida Paulista',
+      number: '123',
+      unit: 'apto 45',
+      area: 'Bela Vista',
+      city: 'São Paulo',
+      region: 'São Paulo',
+      postalCode: '01310-100',
+      country: 'BR',
+    },
+  },
+  {
+    kind: 'availability',
+    data: { salaryAmount: 15000, salaryCurrency: 'BRL', salaryPeriod: 'month' },
+  },
+  { kind: 'eeo', data: { gender: 'female', ethnicity: 'hispanic_latino' } },
+];
+
+const brazilianJob = JSON.stringify({
+  ...JSON.parse(acmeJob),
+  company: 'Acme Brasil',
+  location: 'São Paulo',
+});
+
+/** Your details, a resume, a job in another country, and its documents approved. */
+async function documentsApproved(
+  page: Page,
+  { profile, job, code }: { profile: unknown[]; job: string; code: string },
+  atReview?: () => Promise<void>,
+) {
   await page.evaluate(async (items) => {
     await window.api.settings.set({ use_local: true, use_openrouter: false });
     for (const item of items) await window.api.personal.add(item as never);
-  }, japaneseProfile);
-  models.state.answers = [developer, japaneseJob];
+  }, profile);
+  models.state.answers = [developer, job];
   await page.getByRole('navigation').getByRole('button', { name: 'Resumes' }).click();
   await page
     .locator('input[type=file]')
     .setInputFiles(join(root, 'tests/fixtures/resumes/developer.docx'));
   await expect(page.getByText(/^Ready/)).toHaveCount(1);
   await page.getByRole('navigation').getByRole('button', { name: 'Jobs' }).click();
-  await page.getByLabel('Links to job postings').fill(`${site.url}/jp/jobs/1`);
+  await page.getByLabel('Links to job postings').fill(`${site.url}/${code}/jobs/1`);
   await page.getByRole('button', { name: 'Add jobs' }).click();
   await expect(page.getByText('Ready', { exact: true })).toBeVisible();
   models.state.answers = [fits, tailored, letter];
@@ -90,11 +125,14 @@ async function documentsApproved(page: Page, atReview?: () => Promise<void>) {
   );
 }
 
+const japan = { profile: japaneseProfile, job: japaneseJob, code: 'jp' };
+const brazil = { profile: brazilianProfile, job: brazilianJob, code: 'br' };
+
 test.describe('Japan', () => {
   test('fills a Japanese form and leaves ID and sensitive fields', async ({ launch }) => {
     test.skip(findBrowser() === null, 'Needs Chrome or Edge');
     const { page } = await launch(env());
-    await documentsApproved(page);
+    await documentsApproved(page, japan);
     const before = models.chats.length;
     const apply = page.getByRole('region', { name: 'Apply' });
     await apply.getByRole('button', { name: 'Apply for this job' }).click();
@@ -154,7 +192,7 @@ test.describe('Japan', () => {
   test('resume for a Japanese job has photo and birth date spots', async ({ launch }) => {
     const { app, page } = await launch(env());
     // The review says the resume has a space for each, for the person to fill in.
-    await documentsApproved(page, async () => {
+    await documentsApproved(page, japan, async () => {
       await expect(page.getByTestId('country-conventions')).toHaveText(
         'Written for a job in Japan, where employers expect a photo and date of birth on a resume. ' +
           'Your resume has a labeled empty space for each; add them yourself in the Word file.',
@@ -195,5 +233,76 @@ test.describe('Japan', () => {
       .file('word/document.xml')!
       .async('string');
     expect(letterXml).not.toContain('Date of birth');
+  });
+});
+
+test.describe('Brazil', () => {
+  test('fills a Brazilian form and leaves ID and sensitive fields', async ({ launch }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    // Brazilian resumes often hold a date of birth: the review says so, and Alex leaves it out.
+    await documentsApproved(page, brazil, async () => {
+      await expect(page.getByTestId('country-conventions')).toHaveText(
+        'Written for a job in Brazil. If employers there expect a photo or date of birth, add ' +
+          'them yourself; Alex leaves them out.',
+      );
+    });
+    const before = models.chats.length;
+    const apply = page.getByRole('region', { name: 'Apply' });
+    await apply.getByRole('button', { name: 'Apply for this job' }).click();
+    await apply.getByRole('button', { name: 'Fill it for me' }).click();
+
+    await expect(apply).toContainText('Alex stopped before sending.', { timeout: 120_000 });
+    const table = apply.getByRole('table');
+    for (const value of ['01310-100', 'Avenida Paulista', 'apto 45', 'Bela Vista', '15000']) {
+      await expect(table).toContainText(value);
+    }
+    const yourself = apply.getByRole('list', { name: 'Fill these in yourself before you send' });
+    await expect(yourself.getByRole('listitem')).toHaveText([
+      'Nome social',
+      'CPF',
+      'RG',
+      'Data de nascimento',
+      'Cor/raça',
+      'PcD',
+    ]);
+    for (const theme of ['light', 'dark'] as const) {
+      await showTheme(page, theme);
+      expect(await violationsOn(page), theme).toEqual([]);
+    }
+    await page.evaluate(() => window.api.settings.set({ ui_language: 'ar' }));
+    await expect.poll(() => page.evaluate(() => document.documentElement.dir)).toBe('rtl');
+    await expect(
+      page.getByRole('main').getByRole('listitem').filter({ hasText: 'Nome social' }),
+    ).toBeVisible();
+    for (const theme of ['light', 'dark'] as const) {
+      await showTheme(page, theme);
+      expect(await violationsOn(page), `${theme}, right to left`).toEqual([]);
+    }
+
+    // What the form in the browser holds: the address in parts with its own house number, the
+    // pay the person wants, and nothing for the person's own.
+    await expect.poll(() => site.state.forms.br.salario).toBe('15000');
+    expect(site.state.forms.br).toMatchObject({
+      nome: 'Ana Souza',
+      email: 'ana.souza@example.com',
+      cep: '01310-100',
+      logradouro: 'Avenida Paulista',
+      numero: '123',
+      complemento: 'apto 45',
+      bairro: 'Bela Vista',
+      cidade: 'São Paulo',
+      estado: 'São Paulo',
+      nomeSocial: '',
+      cpf: '',
+      rg: '',
+      nascimento: '',
+      cor: '',
+      pcd: '',
+    });
+    expect(site.state.forms.br.celular?.replace(/\D/g, '')).toContain('11912345678');
+    expect(site.state.submitted).toBe(false);
+    // Nothing was drafted, so no model saw the form.
+    expect(models.chats.length - before).toBe(0);
   });
 });

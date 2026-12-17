@@ -117,6 +117,27 @@ const JAPANESE_FIELDS = [
   file('photo', '写真'),
 ];
 
+/** A Brazilian employer's one-page form: the address in parts, ID numbers and sensitive questions. */
+const BRAZILIAN_FIELDS = [
+  text('nome', 'Nome completo', 'text', true),
+  text('nomeSocial', 'Nome social'),
+  text('email', 'E-mail', 'email', true),
+  text('celular', 'Celular', 'tel'),
+  text('cep', 'CEP'),
+  text('logradouro', 'Logradouro'),
+  text('numero', 'Número'),
+  text('complemento', 'Complemento'),
+  text('bairro', 'Bairro'),
+  text('cidade', 'Cidade'),
+  select('estado', 'Estado', ['Bahia', 'Minas Gerais', 'Rio de Janeiro', 'São Paulo']),
+  text('cpf', 'CPF'),
+  text('rg', 'RG'),
+  text('nascimento', 'Data de nascimento', 'date'),
+  select('cor', 'Cor/raça', ['Amarela', 'Branca', 'Indígena', 'Parda', 'Preta']),
+  select('pcd', 'PcD', ['Sim', 'Não']),
+  text('salario', 'Pretensão salarial'),
+];
+
 /** The one-page forms of employers in other countries, at `/<code>/apply`. */
 const COUNTRY_FORMS = {
   in: {
@@ -132,6 +153,13 @@ const COUNTRY_FORMS = {
     heading: 'シニアエンジニア',
     fields: JAPANESE_FIELDS,
     submit: '送信',
+  },
+  br: {
+    lang: 'pt-BR',
+    title: 'Candidatura – Acme Brasil',
+    heading: 'Engenheiro Sênior',
+    fields: BRAZILIAN_FIELDS,
+    submit: 'Enviar',
   },
 };
 
@@ -168,8 +196,8 @@ export async function startMockAts() {
     submitted: false,
     /** Every path asked for. */
     hits: [] as string[],
-    /** Each country's form (`in`, `jp`) as it is in the browser now, sent by the page as it changes. */
-    forms: { in: {}, jp: {} } as Record<keyof typeof COUNTRY_FORMS, Record<string, string>>,
+    /** Each country's form (`in`, `jp`, `br`) as it is in the browser now, sent by the page as it changes. */
+    forms: { in: {}, jp: {}, br: {} } as Record<keyof typeof COUNTRY_FORMS, Record<string, string>>,
   };
   const send = (response: ServerResponse, html: string, status = 200) => {
     response.writeHead(status, { 'content-type': 'text/html; charset=utf-8' });
@@ -244,7 +272,19 @@ export async function startMockAts() {
           ),
         );
       }
-      const form = /^\/(in|jp)\/(apply|state)$/.exec(path);
+      if (path === '/br/jobs/1') {
+        return send(
+          response,
+          page(
+            'Senior Engineer – Acme Brasil',
+            '<h1>Senior Engineer</h1><p>Acme Brasil, São Paulo. As a Senior Engineer, you build our freight platform.</p>' +
+              '<h2>What you bring</h2><ul><li>Five or more years of backend development in Python or Go.</li>' +
+              '<li>Experience with Kubernetes, PostgreSQL and message queues.</li></ul>' +
+              '<a href="/br/apply">Apply for this job</a>',
+          ),
+        );
+      }
+      const form = /^\/(in|jp|br)\/(apply|state)$/.exec(path);
       if (form) {
         const country = COUNTRY_FORMS[form[1] as keyof typeof COUNTRY_FORMS];
         if (form[2] === 'state') {

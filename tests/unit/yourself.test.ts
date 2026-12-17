@@ -144,6 +144,24 @@ describe('labelLanguage on a Japanese posting', () => {
   });
 });
 
+describe('labelLanguage, two form languages in Latin letters', () => {
+  it("reads a label the posting's language doesn't know in the job country's other one", () => {
+    // A Brazilian form in Portuguese for a job posted in English.
+    expect(labelLanguage('Nome completo', 'en', 'BR')).toBe('pt-BR');
+    expect(labelLanguage('Logradouro', 'en', 'BR')).toBe('pt-BR');
+    expect(labelLanguage('Pretensão salarial', 'en', 'BR')).toBe('pt-BR');
+  });
+
+  it("keeps the posting's language for a label it knows, and outside the job country", () => {
+    expect(labelLanguage('E-mail', 'en', 'BR')).toBe('en');
+    // Labels in Portuguese are read in English too, so an English form keeps the posting's.
+    expect(labelLanguage('Full name', 'pt-BR', 'BR')).toBe('pt-BR');
+    expect(labelLanguage('Nome completo', 'en', 'US')).toBe('en');
+    expect(labelLanguage('Nome completo', 'en', null)).toBe('en');
+    expect(labelLanguage('Favorite color', 'en', 'BR')).toBe('en');
+  });
+});
+
 describe('yourselfReason, labels joined by hyphens', () => {
   it('leaves a hyphenated birth date or marital status to the person', () => {
     expect(yourselfReason('Date-of-Birth', 'en', 'JP')).toBe('sensitive');

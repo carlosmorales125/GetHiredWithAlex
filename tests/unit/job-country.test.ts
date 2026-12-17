@@ -188,3 +188,32 @@ describe('jobCountryOf, Japan, Brazil, Egypt, Indonesia and Vietnam', () => {
     it(`${location} is ${country}`, () => expect(of(location)).toBe(country));
   }
 });
+
+describe('jobCountryOf, Brazilian codes shared with US states', () => {
+  const cases: [string, string | null][] = [
+    ['Maringá, PR', 'BR'],
+    ['Ponta Grossa, PR', 'BR'],
+    ['Blumenau, SC', 'BR'],
+    ['Santarém, PA', 'BR'],
+    ['Cascavel, PR', 'BR'],
+    ['Bayamón, PR', 'US'],
+    ['San Juan, PR', 'US'],
+    ['Somewhere, PR', null],
+    ['Boston, MA', 'US'],
+    ['Pittsburgh, PA', 'US'],
+    ['Charleston, SC', 'US'],
+    ['Mobile, AL', 'US'],
+    ['Remote (Solo)', null],
+    ['Remote (HCM)', null],
+    ['Solo', 'ID'],
+    ['HCM', 'VN'],
+  ];
+  for (const [location, country] of cases) {
+    it(`${location} is ${country}`, () => expect(of(location)).toBe(country));
+  }
+  it('lets a pt-BR form or a .br site place an unlisted town', () => {
+    expect(of('Xyzville, MA', 'https://x.example.com/', 'pt-BR')).toBe('BR');
+    expect(of('Xyzville, SC', 'https://vagas.example.com.br/x')).toBe('BR');
+    expect(of('Xyzville, SC')).toBe('US');
+  });
+});

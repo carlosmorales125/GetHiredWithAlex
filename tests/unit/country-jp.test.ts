@@ -374,3 +374,51 @@ describe('Japan, fix round 3', () => {
       expect(removeForbidden(line), line).toBe(line);
   });
 });
+
+describe('Japan, fix round 4', () => {
+  const removed = (line: string) =>
+    removeForbidden(`Keep this\n${line}\nAnd this`) === 'Keep this\nAnd this';
+
+  it('takes out a label in a script without spaces anywhere in a longer label', () => {
+    for (const line of [
+      '現在の在留資格：技術・人文知識・国際業務',
+      '在留資格の種類：永住者',
+      '国籍/在留資格：日本',
+      '本籍地都道府県：東京都',
+      '国籍-在留資格：日本',
+      'Religion/Caste: X',
+      'Caste - Religion: X',
+    ])
+      expect(removed(line), line).toBe(true);
+    // A label followed by 層 or 別 is a breakdown, not the question.
+    for (const line of ['年齢層別売上: 20%増', '国籍別の営業担当: 日本'])
+      expect(removeForbidden(line), line).toBe(line);
+  });
+
+  it('takes out pack label lines after a list mark without a space, in any script', () => {
+    for (const code of ['JP', 'IN', 'US'])
+      for (const { labels, exact } of [
+        ...COUNTRY_PACKS[code]!.idFields,
+        ...COUNTRY_PACKS[code]!.sensitiveQuestions,
+      ])
+        for (const list of [...Object.values(labels), ...Object.values(exact ?? {})])
+          for (const label of (list ?? []).filter(
+            (one) => !/^(?:licen[cs]e number|número de licencia)$/i.test(one),
+          ))
+            for (const prefix of ['(a)', 'a)', 'iv.', 'क)', 'ア）', '1:', '№1 ', '#1 '])
+              expect(removed(`${prefix}${label}: secret`), `${code} ${prefix}${label}`).toBe(true);
+    for (const line of [
+      '(a)PAN: ABCDE1234F',
+      'a)Caste: X',
+      'iv.PAN: ABCDE1234F',
+      'क) जाति: X',
+      'ア）本籍：東京都',
+      '1: Aadhaar: 1234 5678 9012',
+      '№1 Aadhaar: 1234 5678 9012',
+      'P.A.N.: ABCDE1234F',
+    ])
+      expect(removed(line), line).toBe(true);
+    for (const line of ['a)Photography: hobby', '1: Gender studies: minor'])
+      expect(removeForbidden(line), line).toBe(line);
+  });
+});

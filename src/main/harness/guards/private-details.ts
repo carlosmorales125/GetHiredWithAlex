@@ -53,8 +53,12 @@ function forbiddenValue(segment: string): string | null {
   const folded = segment.normalize('NFKC').replace(/[’`´]/g, "'");
   const label = FORBIDDEN_LABEL.exec(folded);
   if (label) return label[1]!;
-  const colon = folded.search(/[:：]/);
-  if (colon <= 0) return null;
+  // The label's colon: the first one after a letter, so "1: Aadhaar: …" reads "Aadhaar".
+  const letter = folded.search(/\p{L}/u);
+  if (letter < 0) return null;
+  const after = folded.slice(letter).search(/[:：]/);
+  if (after < 0) return null;
+  const colon = letter + after;
   return namesPackLabel(folded.slice(0, colon)) ? folded.slice(colon + 1).trim() : null;
 }
 

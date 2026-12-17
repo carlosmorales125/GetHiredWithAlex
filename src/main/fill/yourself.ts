@@ -85,7 +85,13 @@ export function isSensitiveLabel(
 }
 
 /** Scripts written without spaces, where a pack's label counts anywhere in a longer one. */
-const UNSPACED = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u;
+const UNSPACED =
+  /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Thai}\p{Script=Lao}\p{Script=Khmer}\p{Script=Myanmar}]/u;
+/**
+ * What may follow a label in a script without spaces and make it something else: 年齢層 (an age
+ * group) or 国籍別 (by nationality) is a breakdown, never the question itself.
+ */
+const BREAKDOWN = /^[層別]/u;
 /** What a line's label may end with after the label itself: "Passport no", "パスポート番号". */
 const NUMBER_SUFFIX = /\s*(?:no|nr|number|番号|号码|号)$/u;
 /**
@@ -96,33 +102,54 @@ const NOT_ON_A_RESUME = new Set(
   ['License number', 'Licence number', 'Número de licencia'].map(normalizeLabel),
 );
 
+/** A list mark: "a)", "(a)", "a.", "iv.", "क)", "ア）", "No 1", with or without a space after it. */
+const LIST_MARK = /^(?:no\.?\s*\d+[.):]?|(?:\p{L}\p{M}*|[ivx]{1,4})\s*[.)\]）．])[^\p{L}]*/iu;
+
 /**
- * A line's label without the list mark or number before it: "- ", "• ", "1. ", "1) ", "(1) ",
- * "(a) ", "a) ", "iv. ".
+ * The ways a line's label may be read: as it is after any leading numbers and marks ("- ", "• ",
+ * "1. ", "1: ", "(1) ", "#1 "), and without a list mark ("(a)", "a)", "iv.", "क)", "ア）", "№1"),
+ * each also without dots ("P.A.N."). Reading it every way, so a label that really starts with a
+ * letter and a dot still counts as itself.
  */
-function withoutListMark(head: string): string {
-  return head.replace(/^[^\p{L}]*/u, '').replace(/^(?:[a-z]|[ivx]{1,4})[.)]\s+[^\p{L}]*/iu, '');
+function readings(head: string): string[] {
+  const bare = head.normalize('NFKC').replace(/^[^\p{L}]*/u, '');
+  const unmarked = bare.replace(LIST_MARK, '');
+  return [...new Set([bare, unmarked, bare.replace(/\./g, ''), unmarked.replace(/\./g, '')])];
+}
+
+/** Whether a normalized label holds a label in a script without spaces, as more than a breakdown. */
+function holdsUnspaced(text: string, label: string): boolean {
+  for (let at = text.indexOf(label); at !== -1; at = text.indexOf(label, at + 1))
+    if (!BREAKDOWN.test(text.slice(at + label.length))) return true;
+  return false;
 }
 
 /**
  * Whether the label of a "label: value" line in a text names an ID number or a sensitive
  * question of any pack, read as forms' labels are (`normalizeLabel`: widths, apostrophes, case):
- * after any list mark, the whole label (with or without "no" or "number" after it), a label in a
- * script without spaces as one word of it (本籍 in 本籍（フリガナ） or 現住所・本籍, never in
- * 年齢層別売上), or a pack's set of words ("father" and "name"). Used to take such lines out of
- * text before a model reads it.
+ * after any list mark, the whole label or any part of it between "/" or "-" (with or without "no"
+ * or "number" after it), a label in a script without spaces anywhere in it (本籍 in
+ * 本籍地都道府県 or 現在の在留資格, but never as a breakdown: 年齢層別売上), or a pack's set of
+ * words ("father" and "name"). Used to take such lines out of text before a model reads it, so
+ * when in doubt it counts.
  */
 export function namesPackLabel(head: string, packs: Packs = COUNTRY_PACKS): boolean {
-  const text = normalizeLabel(withoutListMark(head))
+  return readings(head).some((reading) => namesPackLabelOnce(reading, packs));
+}
+
+function namesPackLabelOnce(head: string, packs: Packs): boolean {
+  const text = normalizeLabel(head)
     .replace(/[\s/-]+$/u, '')
     .trim();
   if (!text) return false;
-  const whole = new Set([text, text.replace(NUMBER_SUFFIX, '').trim()]);
-  const words = new Set(text.split(' '));
+  const parts = [text, ...text.split(/\s*[/-]\s*|\s+-\s+/u)].map((part) => part.trim());
+  const whole = new Set(
+    parts.flatMap((part) => [part, part.replace(NUMBER_SUFFIX, '').trim()]).filter(Boolean),
+  );
   const counts = (label: string, anywhere: boolean) => {
     const one = normalizeLabel(label);
     if (!one || NOT_ON_A_RESUME.has(one)) return false;
-    return whole.has(one) || (anywhere && UNSPACED.test(one) && words.has(one));
+    return whole.has(one) || (anywhere && UNSPACED.test(one) && holdsUnspaced(text, one));
   };
   return Object.values(packs).some((pack) =>
     [...pack.idFields, ...pack.sensitiveQuestions].some(

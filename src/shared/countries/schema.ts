@@ -16,6 +16,11 @@ const labelsSchema = z.object({
    * label they mean something else ("PAN India", "Job category").
    */
   exact: z.partialRecord(languageSchema, z.array(z.string().min(1))).optional(),
+  /**
+   * Sets of words that count when the label holds every one of them, in any order and with other
+   * words between ("father" and "name": "What is your father's full name as per records?").
+   */
+  words: z.partialRecord(languageSchema, z.array(z.array(z.string().min(1)).min(2))).optional(),
 });
 
 export const countryPackSchema = z.object({

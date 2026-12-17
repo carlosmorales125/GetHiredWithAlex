@@ -424,6 +424,8 @@ function fit(
   return fill(found.value);
 }
 
+const EEO_KEYS: ReadonlySet<FieldKey> = new Set(['gender', 'ethnicity', 'disability', 'veteran']);
+
 /**
  * Whether a saved question and answer is one Alex would refuse to keep now: a sensitive question,
  * an ID number or a reservation category. Rows saved before these rules are never used to fill.
@@ -446,6 +448,13 @@ export function resolveField(field: FormField, profile: Profile): Resolution {
   // Before any lookup: what the person fills in themselves is never looked up at all.
   const yourself = yourselfReason(field.label, language, profile.jobCountry, { field });
   if (yourself) return { kind: 'yourself', reason: yourself };
+  // Any country's sensitive question, on any form: never drafted, and never filled from Your
+  // details (a father's name is not the person's own name). The US equal-opportunity questions
+  // still fill from their own part of Your details.
+  const sensitive = isSensitiveLabel(field.label);
+  const eeoKey = labelKey(field.label, language);
+  if (sensitive && !(eeoKey && EEO_KEYS.has(eeoKey)))
+    return { kind: 'yourself', reason: 'sensitive' };
   const label = normalizeLabel(field.label);
   const key = labelKey(field.label, language);
   if (key) {

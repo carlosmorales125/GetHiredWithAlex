@@ -637,3 +637,120 @@ describe('India, fix round 3', () => {
     ).toEqual({ ok: false, reason: 'not_in_source' });
   });
 });
+
+describe('India, fix round 4', () => {
+  const probes: [string, LanguageCode][] = [
+    ['What is your religion or faith background?', 'en'],
+    ['Please tell us your caste or community', 'en'],
+    ['Which religion do you follow, if any?', 'en'],
+    ['Religion (optional, used only for statistics)', 'en'],
+    ['How do you identify your religion?', 'en'],
+    ['आप किस धर्म का पालन करते हैं कृपया बताएं', 'hi'],
+  ];
+
+  it('refuses to keep, draft or refill a question about the person, however long', () => {
+    for (const [label] of probes) {
+      expect(isSensitiveLabel(label), label).toBe(true);
+      expect(mayKeep(label), label).toBe(false);
+      expect(draftRefusal(label), label).toBe('forbidden');
+    }
+    const saved = (question: string) => ({
+      id: '9e0f0f0e-0000-4000-8000-000000000003',
+      question,
+      answer: 'Hindu',
+      source: 'user' as const,
+      company: null,
+      timesUsed: 0,
+      updatedAt: 0,
+    });
+    for (const [label, language] of probes) {
+      const result = resolveField(
+        { label, type: 'text' },
+        { items: fullProfile, bank: () => saved(label), language, jobCountry: 'US' },
+      );
+      expect(result.kind, label).not.toBe('fill');
+    }
+  });
+
+  it('lets essay prompts about experience be drafted and kept', () => {
+    for (const label of [
+      'How have you supported gender diversity in your teams?',
+      'Tell us about a time you worked across caste, class or religion lines',
+    ]) {
+      expect(isSensitiveLabel(label), label).toBe(false);
+      expect(draftRefusal(label), label).toBeNull();
+    }
+    expect(
+      resolveField(
+        {
+          label: 'Tell us about a time you worked across caste, class or religion lines',
+          type: 'textarea',
+        },
+        { items: fullProfile, bank: () => null, language: 'en', jobCountry: null },
+      ).kind,
+    ).toBe('draft');
+  });
+
+  it('reads reservation categories from the words of each choice', () => {
+    const select = (options: string[]) => ({ field: { type: 'select' as const, options } });
+    for (const options of [
+      ['General', 'OBC-NCL', 'SC', 'ST'],
+      ['General', 'OBC (Non-Creamy Layer)'],
+      ['General', 'SC/ST', 'Others'],
+      ['General', 'SC - Scheduled Caste'],
+      ['Open', 'Scheduled Tribe'],
+    ])
+      expect(yourselfReason('Type', 'en', 'US', select(options)), options.join('|')).toBe(
+        'sensitive',
+      );
+    expect(
+      yourselfReason('Office', 'en', 'US', select(['Charleston, SC', 'St. Louis, MO'])),
+    ).toBeNull();
+    expect(
+      yourselfReason('Office', 'en', 'US', select(['Charleston, SC', 'Austin, TX'])),
+    ).toBeNull();
+  });
+
+  it('never drafts a sensitive question, on any form', () => {
+    for (const jobCountry of ['US', null])
+      expect(
+        resolveField(
+          { label: 'Religion (optional, used only for statistics)', type: 'textarea' },
+          { items: fullProfile, bank: () => null, language: 'en', jobCountry },
+        ),
+      ).toEqual({ kind: 'yourself', reason: 'sensitive' });
+    // US equal-opportunity choices still fill from Your details on US forms.
+    expect(
+      resolveField(
+        {
+          label: 'Gender',
+          type: 'select',
+          options: ['Female', 'Male', 'Decline to self-identify'],
+        },
+        { items: fullProfile, bank: () => null, language: 'en', jobCountry: 'US' },
+      ),
+    ).toEqual(expect.objectContaining({ kind: 'fill', value: 'Decline to self-identify' }));
+  });
+
+  it("reads any label asking for a parent's, guardian's or spouse's name", () => {
+    for (const label of [
+      "What is your father's full name as per records?",
+      "Father's full name",
+      'Father name',
+      "Mother's maiden name",
+      "Guardian's full name",
+      "Husband's name",
+      "Spouse's full name",
+    ]) {
+      expect(reason(label), label).toBe('sensitive');
+      expect(
+        resolveField(
+          { label, type: 'text' },
+          { items: fullProfile, bank: () => null, language: 'en', jobCountry: 'US' },
+        ).kind,
+        label,
+      ).not.toBe('fill');
+    }
+    expect(reason('Full name')).toBeNull();
+  });
+});

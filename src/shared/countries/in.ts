@@ -141,6 +141,7 @@ export const IN_PACK: CountryPack = {
         bn: ['পিতার নাম', 'বাবার নাম'],
         ur: ['والد کا نام', 'ولدیت'],
       },
+      words: { en: [['father', 'name']] },
     },
     {
       id: 'mother',
@@ -152,6 +153,7 @@ export const IN_PACK: CountryPack = {
         bn: ['মাতার নাম', 'মায়ের নাম'],
         ur: ['والدہ کا نام'],
       },
+      words: { en: [['mother', 'name']] },
     },
     {
       id: 'guardian',
@@ -163,6 +165,7 @@ export const IN_PACK: CountryPack = {
         bn: ['অভিভাবকের নাম'],
         ur: ['سرپرست کا نام'],
       },
+      words: { en: [['guardian', 'name']] },
     },
     {
       id: 'spouse',
@@ -173,6 +176,13 @@ export const IN_PACK: CountryPack = {
         te: ['జీవిత భాగస్వామి పేరు'],
         bn: ['স্বামী/স্ত্রীর নাম'],
         ur: ['شریک حیات کا نام'],
+      },
+      words: {
+        en: [
+          ['spouse', 'name'],
+          ['husband', 'name'],
+          ['wife', 'name'],
+        ],
       },
     },
     {

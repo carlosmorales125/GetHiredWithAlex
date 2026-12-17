@@ -326,3 +326,69 @@ describe('Vietnamese labels in text before a model reads it', () => {
       expect(removeForbidden(line), line).toBe(line);
   });
 });
+
+describe('Vietnam, fix round 1: blood type, military service, dependants and photos', () => {
+  const sensitive = [
+    'Nhóm máu',
+    'Nhom mau',
+    'Nghĩa vụ quân sự',
+    'Nghia vu quan su',
+    'Tình trạng nghĩa vụ quân sự',
+    'Tinh trang nghia vu quan su',
+    'Đã hoàn thành nghĩa vụ quân sự',
+    'NVQS',
+    'Số con',
+    'So con',
+    'Con cái',
+    'Con cai',
+    'Số người phụ thuộc',
+    'So nguoi phu thuoc',
+    'Người phụ thuộc',
+    'Ảnh 4x6',
+    'Anh 4x6',
+    'Ảnh chân dung',
+    'Ảnh thẻ',
+    'Ảnh',
+    'Tuổi',
+    'Tuổi của bạn',
+  ];
+
+  it('hands over, takes out and never keeps them', () => {
+    for (const label of sensitive) {
+      expect(reason(label), label).toBe('sensitive');
+      expect(mayKeep(label, 'X'), label).toBe(false);
+      expect(removed(`${label}: X`), label).toBe(true);
+    }
+    for (const label of [
+      'Blood type',
+      'Blood group',
+      'Military service status',
+      'Number of children',
+    ])
+      expect(reason(label, 'en'), label).toBe('sensitive');
+  });
+
+  it('hands over a personal tax code written with MST', () => {
+    for (const label of ['MST cá nhân', 'MST ca nhan']) {
+      expect(reason(label), label).toBe('id');
+      expect(mayKeep(label, 'X'), label).toBe(false);
+      expect(removed(`${label}: 8012345678`), label).toBe(true);
+    }
+  });
+
+  it('never takes an ordinary field for one of them', () => {
+    for (const label of [
+      'Số con dấu',
+      'Số điện thoại',
+      'Kinh nghiệm quản lý nhóm',
+      'Ảnh hưởng',
+      'Ảnh hưởng của dự án',
+      'Kỹ năng chỉnh sửa ảnh',
+      'Quân sự hóa',
+      'Giảm trừ gia cảnh',
+    ])
+      expect(reason(label), label).toBeNull();
+    for (const line of ['Kỹ năng: chỉnh sửa ảnh', 'Số con dấu: 12', 'Ảnh hưởng: lớn'])
+      expect(removeForbidden(line), line).toBe(line);
+  });
+});

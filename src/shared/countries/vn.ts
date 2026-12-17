@@ -13,7 +13,9 @@ import type { CountryPack } from './schema';
  * status, nationality, family relations and ID numbers as basic data; Decree 356/2025, under the
  * Personal Data Protection Law (91/2025), replaced it on 1 January 2026. Job applications in
  * Vietnam (the sơ yếu lý lịch) ask for most of them, and for the dates the person joined the
- * Communist Youth Union and the Party; the plan leaves all of them to the person.
+ * Communist Youth Union and the Party; the plan leaves all of them to the person. Blood type,
+ * military service status, dependants and the photo are left to the person too, by Alex's own
+ * rule for every country, although Decree 13 excludes blood type from sensitive data.
  */
 export const VN_PACK: CountryPack = {
   code: 'VN',
@@ -76,7 +78,7 @@ export const VN_PACK: CountryPack = {
     {
       id: 'tax-code',
       labels: {
-        vi: ['Mã số thuế', 'Mã số thuế cá nhân', 'Mã số thuế thu nhập cá nhân'],
+        vi: ['Mã số thuế', 'Mã số thuế cá nhân', 'Mã số thuế thu nhập cá nhân', 'MST cá nhân'],
         en: ['Personal tax code', 'Tax code', 'Tax identification number'],
       },
       exact: { vi: ['MST'] },
@@ -183,7 +185,7 @@ export const VN_PACK: CountryPack = {
     },
     {
       id: 'age',
-      labels: { vi: ['Năm sinh', 'Độ tuổi'] },
+      labels: { vi: ['Năm sinh', 'Độ tuổi', 'Tuổi của bạn'] },
       exact: { vi: ['Tuổi'], en: ['Age'] },
     },
     {
@@ -204,14 +206,50 @@ export const VN_PACK: CountryPack = {
       exact: { vi: ['Hôn nhân'] },
     },
     {
-      // Health and physical attributes are sensitive data.
+      // Health and physical attributes are sensitive data; blood type is left to the person by
+      // Alex's own rule, although Decree 13 excludes it.
       id: 'body',
       labels: {
-        vi: ['Tình trạng sức khỏe', 'Chiều cao', 'Cân nặng'],
-        en: ['Health status', 'Height (cm)', 'Weight (kg)'],
+        vi: ['Tình trạng sức khỏe', 'Chiều cao', 'Cân nặng', 'Nhóm máu'],
+        en: ['Health status', 'Height (cm)', 'Weight (kg)', 'Blood type', 'Blood group'],
       },
       // "Sức khỏe" alone: "Bảo hiểm sức khỏe" is a benefit.
       exact: { vi: ['Sức khỏe'], en: ['Height', 'Weight'] },
+    },
+    {
+      // Vietnam has compulsory military service (NVQS); left to the person, as in Egypt.
+      id: 'military-service',
+      labels: {
+        vi: [
+          'Nghĩa vụ quân sự',
+          'Tình trạng nghĩa vụ quân sự',
+          'Đã hoàn thành nghĩa vụ quân sự',
+          'Đã đi nghĩa vụ quân sự',
+        ],
+        // Not the bare English "Military service": a resume line about a veteran's service.
+        en: ['Military service status', 'Military status'],
+      },
+      exact: { vi: ['NVQS'] },
+    },
+    {
+      // Children and other dependants. "Số con" and "Người phụ thuộc" only as the whole label:
+      // "Số con dấu" is a seal's number, "Giảm trừ người phụ thuộc" a tax allowance.
+      id: 'dependants',
+      labels: {
+        vi: ['Con cái', 'Số người phụ thuộc', 'Số con hiện có'],
+        en: ['Number of children', 'Dependants', 'Dependents', 'Number of dependants'],
+      },
+      exact: { vi: ['Số con', 'Người phụ thuộc'] },
+    },
+    {
+      // The sơ yếu lý lịch has a 4×6 photo; Alex has none to give. A bare "Ảnh" only as the whole
+      // label ("Ảnh hưởng" is influence, "chỉnh sửa ảnh" photo editing).
+      id: 'photo',
+      labels: {
+        vi: ['Ảnh 4x6', 'Ảnh 3x4', 'Ảnh chân dung', 'Ảnh thẻ', 'Ảnh đại diện'],
+        en: ['ID photo', 'Passport photo'],
+      },
+      exact: { vi: ['Ảnh', 'Hình ảnh'], en: ['Photo', 'Photograph'] },
     },
     {
       // The sơ yếu lý lịch's family section: the parents' names, years of birth and work.

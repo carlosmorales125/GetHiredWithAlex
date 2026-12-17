@@ -1,5 +1,6 @@
 import type { LanguageCode } from '@shared/languages';
 import { ADDRESS_COUNTRIES, addressLayout } from '@shared/countries/address';
+import { COUNTRY_PACKS } from '@shared/countries';
 import { countryCodeOf } from '@shared/countries/names';
 import type { CountryCode } from '@shared/countries/schema';
 import { LANGUAGE_COUNTRIES } from '@shared/countries/targets';
@@ -30,8 +31,104 @@ const CITIES: Record<CountryCode, string[]> = {
     'Noida',
     'Kolkata',
     'Ahmedabad',
+    'Kochi',
+    'Cochin',
+    'Indore',
+    'Jaipur',
+    'Lucknow',
+    'Kanpur',
+    'Bhopal',
+    'Nagpur',
+    'Surat',
+    'Vadodara',
+    'Baroda',
+    'Rajkot',
+    'Coimbatore',
+    'Madurai',
+    'Thiruvananthapuram',
+    'Trivandrum',
+    'Visakhapatnam',
+    'Vizag',
+    'Vijayawada',
+    'Patna',
+    'Ranchi',
+    'Chandigarh',
+    'Mohali',
+    'Ludhiana',
+    'Amritsar',
+    'Bhubaneswar',
+    'Guwahati',
+    'Mysuru',
+    'Mysore',
+    'Mangaluru',
+    'Mangalore',
+    'Hubballi',
+    'Navi Mumbai',
+    'Thane',
+    'Nashik',
+    'Aurangabad',
+    'Raipur',
+    'Dehradun',
+    'Varanasi',
+    'Agra',
+    'Ghaziabad',
+    'Faridabad',
+    'Jodhpur',
+    'Gwalior',
+    'Jabalpur',
+    'Kozhikode',
+    'Thrissur',
   ],
 };
+
+/**
+ * Indiana's towns that job postings name with the state code "IN", so "Carmel, IN" stays the US.
+ * Any other "<place>, IN" that is no Indian place either is left unknown: the code is India's too.
+ */
+const INDIANA = new Set(
+  [
+    'Indianapolis',
+    'Fort Wayne',
+    'Evansville',
+    'South Bend',
+    'Carmel',
+    'Fishers',
+    'Bloomington',
+    'Hammond',
+    'Gary',
+    'Lafayette',
+    'West Lafayette',
+    'Muncie',
+    'Terre Haute',
+    'Kokomo',
+    'Noblesville',
+    'Anderson',
+    'Greenwood',
+    'Elkhart',
+    'Mishawaka',
+    'Lawrence',
+    'Jeffersonville',
+    'Columbus',
+    'Westfield',
+    'Portage',
+    'New Albany',
+    'Richmond',
+    'Valparaiso',
+    'Goshen',
+    'Zionsville',
+    'Merrillville',
+    'Plainfield',
+    'Brownsburg',
+    'Crown Point',
+    'Schererville',
+    'Michigan City',
+    'Avon',
+    'Franklin',
+    'Warsaw',
+    'Whitestown',
+    'Batesville',
+  ].map((town) => town.toLowerCase()),
+);
 
 /** Not countries' own sites: they are used worldwide. */
 const WORLD_TLDS = new Set([
@@ -100,7 +197,11 @@ interface Lookup {
 }
 let lookup: Lookup | null = null;
 
-/** Region and city names to the one country that has them. Names shared by countries are left out. */
+/**
+ * Region and city names to the one country that has them. A name shared by countries goes to the
+ * one of them with a pack that makes Alex more careful (India's "Kochi", not Japan's), else it is
+ * left out. A shared name never goes to the US: its answers would fill another country's form.
+ */
 function regionLookup(): Lookup {
   if (lookup) return lookup;
   const found = new Map<string, Set<CountryCode>>();
@@ -121,8 +222,11 @@ function regionLookup(): Lookup {
   const spaced = new Map<string, CountryCode>();
   const unspaced: [string, CountryCode][] = [];
   for (const [key, countries] of found) {
-    if (countries.size !== 1) continue;
-    const [country] = [...countries];
+    const careful = [...countries].filter(
+      (code) => Object.hasOwn(COUNTRY_PACKS, code) && !COUNTRY_PACKS[code]!.usEqualOpportunity,
+    );
+    if (countries.size !== 1 && careful.length !== 1) continue;
+    const country = countries.size === 1 ? [...countries][0] : careful[0];
     if (UNSPACED.test(key)) unspaced.push([key, country!]);
     else spaced.set(key, country!);
   }
@@ -194,6 +298,11 @@ function fromLastPart(location: string): CountryCode | null {
           return country;
       }
       const named = codeOf(last.text);
+      if (last.text === 'IN') {
+        // India's code and Indiana's: an Indian place, a known Indiana town, or unknown.
+        if (before.some(({ text }) => isPlaceOf(text, 'IN'))) return 'IN';
+        return before.some(({ text }) => INDIANA.has(normalize(text))) ? 'US' : null;
+      }
       if (US_STATES.has(last.text)) {
         return named && before.some(({ text }) => isPlaceOf(text, named)) ? named : 'US';
       }
@@ -234,16 +343,20 @@ function fromCountryName(location: string): CountryCode | null {
   return null;
 }
 
+/** A region or well-known city, trying the parts last to first: "Kochi, Kerala" is Kerala's. */
 function fromRegion(location: string): CountryCode | null {
   const { spaced, unspaced } = regionLookup();
-  const text = normalize(location);
-  const lone = parts(location).length === 1;
-  for (const phrase of phrases(location)) {
-    if (phrase === 'georgia' && lone) continue;
-    const code = spaced.get(phrase);
-    if (code) return code;
+  const all = parts(location);
+  const lone = all.length === 1;
+  for (const { text: part } of all.toReversed()) {
+    for (const phrase of phrases(part)) {
+      if (phrase === 'georgia' && lone) continue;
+      const code = spaced.get(phrase);
+      if (code) return code;
+    }
+    const text = normalize(part);
+    for (const [name, code] of unspaced) if (text.includes(name)) return code;
   }
-  for (const [name, code] of unspaced) if (text.includes(name)) return code;
   return null;
 }
 
@@ -269,8 +382,12 @@ export function jobCountryOf(input: {
   home: CountryCode | null;
 }): CountryCode | null {
   const countries = LANGUAGE_COUNTRIES[input.formLanguage] ?? [];
+  const last = fromLastPart(input.location);
+  // "<place>, IN" that is neither an Indian place nor a known Indiana town: unknown, never the US.
+  const lastPart = parts(input.location).at(-1);
+  if (!last && lastPart?.text === 'IN' && lastPart.afterComma) return null;
   const placed =
-    fromLastPart(input.location) ??
+    last ??
     fromRegion(input.location) ??
     fromStateCode(input.location) ??
     fromCountryName(input.location);

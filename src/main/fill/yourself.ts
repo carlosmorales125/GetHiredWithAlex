@@ -1,6 +1,6 @@
 import { COUNTRY_PACKS, type CountryCode, type CountryPack } from '@shared/countries';
 import type { LanguageCode } from '@shared/languages';
-import { holds, labelKey, normalizeLabel, YES_NO } from './field-labels';
+import { FIELD_LABELS, holds, labelKey, normalizeLabel, YES_NO } from './field-labels';
 import type { FormField } from './resolve';
 
 /** Why Alex leaves a field to the person: an ID number, or a sensitive question. */
@@ -12,46 +12,62 @@ type Labelled = CountryPack['idFields'];
 /** The US equal-opportunity questions, answered from the US answers on US forms only. */
 const US_EQUAL_OPPORTUNITY = new Set(['gender', 'ethnicity', 'disability', 'veteran']);
 
+/** Which exact labels count: all of them, or those an entry's id and language pass. */
+type ExactRule = boolean | ((id: string, language: string) => boolean);
+
 /**
  * Whether a label holds one of these labels, in any of their languages: whole words, or anywhere
- * in scripts without spaces. Exact labels must be the whole label, and count only when `exact`.
+ * in scripts without spaces. Exact labels must be the whole label, and count only as `exact` says.
  */
-function names(label: string, fields: Labelled, exact = true): boolean {
+function names(label: string, fields: Labelled, exact: ExactRule = true): boolean {
   const text = normalizeLabel(label);
   if (!text) return false;
   return fields.some(
-    ({ labels, exact: whole, words }) =>
+    ({ id, labels, exact: whole, words }) =>
       Object.values(labels).some((list) =>
         (list ?? []).some((one) => {
           const synonym = normalizeLabel(one);
           return synonym !== '' && holds(text, synonym);
         }),
       ) ||
-      (exact &&
-        Object.values(whole ?? {}).some((list) =>
+      Object.entries(whole ?? {}).some(
+        ([language, list]) =>
+          (typeof exact === 'function' ? exact(id, language) : exact) &&
           (list ?? []).some((one) => normalizeLabel(one) === text),
-        )) ||
+      ) ||
       Object.values(words ?? {}).some((sets) =>
         (sets ?? []).some((set) => set.every((word) => holds(text, normalizeLabel(word)))),
       ),
   );
 }
 
-/** Whether a label asks for an ID number of any country Alex has a pack for. */
-export function isIdLabel(label: string, packs: Packs = COUNTRY_PACKS): boolean {
-  return Object.values(packs).some((pack) => names(label, pack.idFields));
+/** Whether a label asks for an ID number of any country Alex has a pack for, or only this one. */
+export function isIdLabel(label: string, packs: Packs = COUNTRY_PACKS, id?: string): boolean {
+  return Object.values(packs).some((pack) =>
+    names(
+      label,
+      id === undefined ? pack.idFields : pack.idFields.filter((field) => field.id === id),
+    ),
+  );
 }
+
+/**
+ * Exact labels that count on any form: all but the English "Category", which is a reservation
+ * category only on that country's forms ("Category" elsewhere is a job's). Whole-label words in
+ * other languages, such as Urdu ذات or Marathi जात, always count.
+ */
+const ANYWHERE: ExactRule = (id, language) => !(id === 'category' && language === 'en');
 
 /**
  * Whether a label holds one of the sensitive questions of any country Alex has a pack for, such
  * as India's religion or father's name, however long the label and in any language: a question
  * can hide inside an essay prompt ("Tell us about a time you faced bias. What religion are
- * you?"). A pack's whole-label words ("Category") count only on that country's forms, in
- * `yourselfReason`. Used where the job's country doesn't matter: what is kept, drafted, and
- * filled from Your details or saved answers.
+ * you?"). A pack's whole-label words count too, except the English "Category", which counts only
+ * on that country's forms, in `yourselfReason`. Used where the job's country doesn't matter: what
+ * is kept, drafted, and filled from Your details or saved answers.
  */
 export function isSensitiveLabel(label: string, packs: Packs = COUNTRY_PACKS): boolean {
-  return Object.values(packs).some((pack) => names(label, pack.sensitiveQuestions, false));
+  return Object.values(packs).some((pack) => names(label, pack.sensitiveQuestions, ANYWHERE));
 }
 
 /** Packs' sensitive questions that are the US equal-opportunity ones, answered on US forms. */
@@ -66,7 +82,7 @@ export function holdsOtherSensitive(label: string, packs: Packs = COUNTRY_PACKS)
     names(
       label,
       pack.sensitiveQuestions.filter(({ id }) => !EQUAL_OPPORTUNITY_IDS.has(id)),
-      false,
+      ANYWHERE,
     ),
   );
 }
@@ -222,10 +238,16 @@ function bareReservation(answer: string): boolean {
   );
 }
 
+/** Labels that are a question for a state or region as a whole, in any language ("State *"). */
+const REGION_LABELS = new Set(
+  Object.values(FIELD_LABELS).flatMap((labels) => labels.region.map(normalizeLabel)),
+);
+
 /**
  * Whether an answer gives a reservation category: to a question about a category ("Job
- * category: OBC"), or as the whole answer to any question ("Which group?": "OBC"), except to a
- * question for a state, where "SC" is South Carolina. Such an answer is never kept.
+ * category: OBC"), or as the whole answer to any question ("Which group?": "OBC"), except
+ * exactly "SC" (or "S.C.") as the answer to a question that is only a state's, where it is South
+ * Carolina. Such an answer is never kept.
  */
 export function namesReservation(question: string, answer: string): boolean {
   const asked = normalizeLabel(question);
@@ -235,7 +257,9 @@ export function namesReservation(question: string, answer: string): boolean {
     RESERVATION_ANSWERS.some((word) => holds(given, word))
   )
     return true;
-  return bareReservation(answer) && labelKey(question) !== 'region';
+  const southCarolina =
+    /^s\.?\s?c\.?$/iu.test(answer.trim()) && REGION_LABELS.has(normalizeLabel(question));
+  return bareReservation(answer) && !southCarolina;
 }
 
 /** India's reservation categories, as a form's choices spell them out. */
@@ -275,7 +299,10 @@ function asksReservation(field: Pick<FormField, 'type' | 'options'>): boolean {
 }
 
 /** A list or radio buttons whose only choices are yes and no, in the form's language or English. */
-function onlyYesNo(field: Pick<FormField, 'type' | 'options'>, language: LanguageCode): boolean {
+export function onlyYesNo(
+  field: Pick<FormField, 'type' | 'options'>,
+  language: LanguageCode,
+): boolean {
   if (field.type !== 'select' && field.type !== 'radio') return false;
   const options = field.options ?? [];
   const words = new Set(

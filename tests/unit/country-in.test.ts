@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { packFor } from '@shared/countries';
 import type { LanguageCode } from '@shared/languages';
 import { labelKey } from '../../src/main/fill/field-labels';
-import { resolveField } from '../../src/main/fill/resolve';
+import { resolveField, unusableAnswer } from '../../src/main/fill/resolve';
 import { isSensitiveLabel, namesReservation, yourselfReason } from '../../src/main/fill/yourself';
 import { checkFill } from '../../src/main/harness/guards/fill';
 import { isNeverKept } from '../../src/main/harness/guards/private-details';
@@ -621,7 +621,8 @@ describe('India, fix round 3', () => {
         },
         { items: fullProfile, answers: [religion], jobCountry: 'US' },
       ),
-    ).toEqual({ ok: false, reason: 'not_in_source' });
+      // Any country's sensitive question is the person's, on any form, before the source is read.
+    ).toEqual({ ok: false, reason: 'left_to_person' });
   });
 });
 
@@ -821,5 +822,202 @@ describe('India, fix round 5', () => {
       expect(mayKeep('Which group?', answer), answer).toBe(false);
     expect(mayKeep('Which group?', 'Platform team')).toBe(true);
     expect(namesReservation('Which group?', 'OBC')).toBe(true);
+  });
+});
+
+describe('India, final review fixes', () => {
+  const profileWith = (...extra: ReturnType<typeof item>[]) => [...fullProfile, ...extra];
+  const indianEmail = item('email', { address: 'karan1995s@gmail.com', primary: false });
+  const indianLink = item('link', {
+    type: 'linkedin',
+    url: 'https://linkedin.com/in/rohan1998p',
+  });
+
+  it('I1: reads no PAN inside an email address or a link', () => {
+    for (const [label, value] of [
+      ['Email', 'karan1995s@gmail.com'],
+      ['Email', 'priya.karan1995s@example.in'],
+      ['Email', 'dev_karan1995s@gmail.com'],
+      ['LinkedIn', 'https://linkedin.com/in/rohan1998p'],
+      ['LinkedIn', 'linkedin.com/in/rohan1998p/'],
+      ['Website', 'rohan1998p.github.io'],
+      ['Anything', 'Write to karan1995s@gmail.com or see linkedin.com/in/rohan1998p'],
+    ])
+      expect(isNeverKept(label!, value!), value).toBe(false);
+    for (const value of [
+      'ABCPE1234F',
+      'abcpe1234f',
+      'My PAN is ABCPE1234F.',
+      'PAN: abcpe1234f',
+      'ABCPE 1234 F',
+    ])
+      expect(isNeverKept('Anything', value), value).toBe(true);
+  });
+
+  it("I1: fills and keeps the person's own email and link", () => {
+    const items = profileWith(indianEmail, indianLink);
+    const context = { items, answers: [], jobCountry: 'IN' };
+    expect(
+      checkFill(
+        {
+          field: { label: 'Email', type: 'email' },
+          value: 'karan1995s@gmail.com',
+          source: { kind: 'personal', itemIds: [indianEmail.id] },
+        },
+        context,
+      ),
+    ).toEqual({ ok: true });
+    for (const [label, value] of [
+      ['Email', 'karan1995s@gmail.com'],
+      ['LinkedIn Profile', 'https://linkedin.com/in/rohan1998p'],
+    ])
+      expect(
+        checkFill(
+          { field: { label: label!, type: 'text' }, value: value!, source: { kind: 'user' } },
+          context,
+        ),
+        value,
+      ).toEqual({ ok: true });
+    // The person's own stored values are never read as an ID number.
+    expect(isNeverKept('Website', 'ABCPE1234F', { own: ['ABCPE1234F'] })).toBe(false);
+    expect(isNeverKept('Website', 'ABCPE1234F')).toBe(true);
+    // A real PAN is still blocked in the guard.
+    expect(
+      checkFill(
+        { field: { label: 'Notes', type: 'text' }, value: 'ABCPE1234F', source: { kind: 'user' } },
+        context,
+      ),
+    ).toEqual({ ok: false, reason: 'never_kept' });
+  });
+
+  it("I2: a pack's whole-label words stay sensitive on any country's form", () => {
+    for (const [label, language] of [
+      ['ذات', 'ur'],
+      ['जात', 'mr'],
+      ['زمرہ', 'ur'],
+      ['కేటగిరీ', 'te'],
+      ['ক্যাটাগরি', 'bn'],
+    ] as const) {
+      expect(isSensitiveLabel(label), label).toBe(true);
+      expect(mayKeep(label, 'Something'), label).toBe(false);
+      expect(draftRefusal(label), label).toBe('forbidden');
+      expect(unusableAnswer(label, 'Something'), label).toBe(true);
+      expect(draftDetails([item('custom', { question: label, answer: 'Something' })])).toEqual([]);
+      for (const jobCountry of [null, 'US', 'PK'])
+        expect(
+          resolveField(
+            { label, type: 'text' },
+            { items: fullProfile, bank: () => null, language, jobCountry },
+          ),
+          `${label} ${jobCountry}`,
+        ).toEqual({ kind: 'yourself', reason: 'sensitive' });
+    }
+    // Only the English "Category" stays to India's forms.
+    expect(isSensitiveLabel('Category')).toBe(false);
+    expect(mayKeep('Category', 'Engineering')).toBe(true);
+    expect(
+      resolveField(
+        { label: 'Category', type: 'text' },
+        { items: fullProfile, bank: () => null, language: 'en', jobCountry: 'US' },
+      ).kind,
+    ).not.toBe('yourself');
+  });
+
+  it('I3: knows the US Spanish ID labels', () => {
+    for (const label of [
+      'Número de Seguro Social',
+      'número de seguro social',
+      'SSN',
+      'ITIN',
+      'Número de Identificación Personal del Contribuyente',
+      'número de licencia de conducir',
+    ]) {
+      expect(yourselfReason(label, 'es', 'US'), label).toBe('id');
+      expect(isNeverKept(label, ''), label).toBe(true);
+      expect(mayKeep(label, 'x'), label).toBe(false);
+    }
+    expect(isNeverKept('¿Cuál es su seguro social?', '', { packIds: false })).toBe(true);
+  });
+
+  it('I3: a nine-digit SSN answering an SSN question is never kept', () => {
+    for (const question of ['Número de Seguro Social', 'Social Security number', 'SSN'])
+      expect(isNeverKept(question, '123456789', { packIds: false, yesNo: true }), question).toBe(
+        true,
+      );
+    expect(isNeverKept('Employee number', '123456789')).toBe(false);
+  });
+
+  it('M5: a bare "SC" is exempt only as the whole answer to a state question', () => {
+    for (const [question, answer] of [
+      ['State', 'SC'],
+      ['State *', 'S.C.'],
+      ['Estado', 'SC'],
+    ])
+      expect(namesReservation(question!, answer!), `${question}: ${answer}`).toBe(false);
+    for (const [question, answer] of [
+      ['State', 'OBC'],
+      ['Region', 'ST'],
+      ['Province', 'EWS'],
+      ['State', 'Scheduled Caste'],
+      ['Home state', 'SC'],
+      ['Which group?', 'SC'],
+    ])
+      expect(namesReservation(question!, answer!), `${question}: ${answer}`).toBe(true);
+  });
+
+  it("M6: the guard refuses other countries' sensitive questions on a US form", () => {
+    const context = { items: fullProfile, answers: [], jobCountry: 'US' };
+    for (const [label, type, source] of [
+      ['Religion', 'textarea', { kind: 'draft', reviewed: true }],
+      ['Religion', 'text', { kind: 'user' }],
+      ["Father's name", 'text', { kind: 'user' }],
+      ['Gender / Religion', 'text', { kind: 'user' }],
+    ] as const)
+      expect(
+        checkFill({ field: { label, type }, value: 'Something', source }, context),
+        label,
+      ).toEqual({ ok: false, reason: 'left_to_person' });
+    // The US equal-opportunity answers still fill on US forms.
+    expect(
+      checkFill(
+        {
+          field: { label: 'Gender', type: 'select', options: ['Female', 'Male'] },
+          value: 'Female',
+          source: { kind: 'user' },
+        },
+        context,
+      ),
+    ).toEqual({ ok: true });
+  });
+
+  it('M7: a yes or no question about a passport is asked and then let through', () => {
+    const field = {
+      label: 'Do you have a valid passport?',
+      type: 'radio' as const,
+      options: ['Yes', 'No'],
+    };
+    for (const jobCountry of ['IN', 'US', null]) {
+      expect(
+        resolveField(field, { items: fullProfile, bank: () => null, language: 'en', jobCountry })
+          .kind,
+      ).toBe('ask');
+      expect(
+        checkFill(
+          { field, value: 'Yes', source: { kind: 'user' } },
+          { items: fullProfile, answers: [], jobCountry },
+        ),
+        String(jobCountry),
+      ).toEqual({ ok: true });
+    }
+    expect(
+      checkFill(
+        {
+          field: { label: 'Passport number', type: 'text' },
+          value: 'K1234567',
+          source: { kind: 'user' },
+        },
+        { items: fullProfile, answers: [], jobCountry: 'IN' },
+      ),
+    ).toEqual({ ok: false, reason: 'never_kept' });
   });
 });

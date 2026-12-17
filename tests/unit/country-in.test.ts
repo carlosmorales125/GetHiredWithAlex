@@ -854,6 +854,23 @@ describe('India, final review fixes', () => {
       expect(isNeverKept('Anything', value), value).toBe(true);
   });
 
+  it('I1: exempts only a real email address or link, never text next to one', () => {
+    for (const value of [
+      'PAN/ABCPE1234F',
+      'ABCPE1234F/Name',
+      'PAN_ABCPE1234F',
+      'ABCPE1234F,me@x.com',
+      'ABCPE1234F;me@x.com',
+      'ABCPE1234F me@x.com',
+      'Name.ABCPE1234F',
+      'ABCPE1234F.Name',
+      'see linkedin.com/x,ABCPE1234F',
+    ])
+      expect(isNeverKept('Anything', value), value).toBe(true);
+    for (const value of ['karan1995s@gmail.com', 'linkedin.com/in/rohan1998p'])
+      expect(isNeverKept('Anything', value), value).toBe(false);
+  });
+
   it("I1: fills and keeps the person's own email and link", () => {
     const items = profileWith(indianEmail, indianLink);
     const context = { items, answers: [], jobCountry: 'IN' };

@@ -472,17 +472,34 @@ function luhn(digits: string): boolean {
  * An Indian PAN: five letters, four digits and a letter, with or without spaces or dashes. The
  * fourth letter tells the holder type (P for a person). Read as one when it is the whole answer,
  * in capitals as one word, or otherwise with a holder-type fourth letter; never when it is both
- * spaced and in small letters, so "since 2019 I" is no PAN. Never inside an email address or a
- * link, nor right next to "@", "/", "_" or a dot within a name ("rohan1998p.github.io").
+ * spaced and in small letters, so "since 2019 I" is no PAN. Never inside a real email address or
+ * link ("karan1995s@gmail.com", "linkedin.com/in/rohan1998p"), but next to anything else, such as
+ * "PAN/ABCPE1234F" or "ABCPE1234F,me@x.com", it counts.
  */
-const PAN =
-  /(?<![\p{L}\p{N}@/_]|[\p{L}\p{N}]\.)([A-Za-z]{5})([ -]*)\d{4}([ -]*)[A-Za-z](?![\p{L}\p{N}@/_]|\.[\p{L}\p{N}])/gu;
-/** Email addresses and links, whose names often look like a PAN ("karan1995s@gmail.com"). */
-const ADDRESS_TOKEN = /\S*@\S+|\S*(?:https?:\/\/|www\.)\S*|\S+\.[a-z]{2,}\/\S*/giu;
+const PAN = /(?<![\p{L}\p{N}])([A-Za-z]{5})([ -]*)\d{4}([ -]*)[A-Za-z](?![\p{L}\p{N}])/gu;
 const HOLDER = /[ABCFGHJLPT]/i;
 
+/**
+ * An email address: a local part with no commas, colons or spaces, at a host with a top-level
+ * domain.
+ */
+const PAN_FREE_EMAIL =
+  /(?<![A-Za-z0-9._%+-])[A-Za-z0-9._%+-]+@(?:[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?\.)+[A-Za-z]{2,}(?![A-Za-z0-9-])/g;
+/** A host name: dotted labels ending in a top-level domain of letters. */
+const PAN_FREE_HOST =
+  '(?:[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?\\.)+[A-Za-z]{2,}(?![A-Za-z0-9-])';
+/**
+ * A link: with a scheme or "www.", or a host written in small letters ("rohan1998p.github.io"),
+ * then an optional port and path up to a space, comma or semicolon. A host in capitals without a
+ * scheme ("ABCPE1234F.Name") is no link.
+ */
+const PAN_FREE_LINK = new RegExp(
+  `(?<![\\w.@-])(?:(?:https?://|www\\.)${PAN_FREE_HOST}|(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\\.)+[a-z]{2,}(?![A-Za-z0-9-]))(?::\\d+)?(?:/[^\\s,;]*)?`,
+  'gu',
+);
+
 function holdsPan(answer: string): boolean {
-  const value = answer.replace(ADDRESS_TOKEN, ' ');
+  const value = answer.replace(PAN_FREE_EMAIL, ' ').replace(PAN_FREE_LINK, ' ');
   const whole = value.trim();
   return [...value.matchAll(PAN)].some(([found, letters, before, after]) => {
     if (found === whole) return true;

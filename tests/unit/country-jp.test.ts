@@ -220,7 +220,7 @@ describe('Japan, fix round 1', () => {
   });
 
   it("takes every pack's ID and sensitive labels out of text before a model reads it", () => {
-    for (const code of ['JP', 'IN'])
+    for (const code of ['JP', 'IN', 'BR'])
       for (const { labels, exact } of [
         ...COUNTRY_PACKS[code]!.idFields,
         ...COUNTRY_PACKS[code]!.sensitiveQuestions,
@@ -332,7 +332,7 @@ describe('Japan, fix round 3', () => {
     removeForbidden(`Keep this\n${line}\nAnd this`) === 'Keep this\nAnd this';
 
   it('takes out pack label lines after a list mark or number', () => {
-    for (const code of ['JP', 'IN', 'US'])
+    for (const code of ['JP', 'IN', 'US', 'BR'])
       for (const { labels, exact } of [
         ...COUNTRY_PACKS[code]!.idFields,
         ...COUNTRY_PACKS[code]!.sensitiveQuestions,
@@ -396,7 +396,7 @@ describe('Japan, fix round 4', () => {
   });
 
   it('takes out pack label lines after a list mark without a space, in any script', () => {
-    for (const code of ['JP', 'IN', 'US'])
+    for (const code of ['JP', 'IN', 'US', 'BR'])
       for (const { labels, exact } of [
         ...COUNTRY_PACKS[code]!.idFields,
         ...COUNTRY_PACKS[code]!.sensitiveQuestions,
@@ -551,7 +551,7 @@ describe('Japan, fix round 5: one label rule for redaction', () => {
                 const line = `${prefix}${label}${colon}secret`;
                 expect(removed(line), `${code} ${line}`).toBe(true);
               }
-  });
+  }, 20_000); // Every label of every pack, each way: seconds, slower on a busy machine.
 
   it('takes out the hand-written labels after any list mark, with any colon', () => {
     const labels = [

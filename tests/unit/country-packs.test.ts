@@ -54,6 +54,7 @@ describe('country packs', () => {
   it('reports coverage', () => {
     expect(coverage('ja')).toEqual({ covered: ['JP'], missing: [] });
     expect(coverage('en').covered).toContain('US');
+    expect(coverage('pt-BR')).toEqual({ covered: ['BR'], missing: [] });
   });
 });
 

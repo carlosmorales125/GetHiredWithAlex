@@ -13,6 +13,127 @@ type Labelled = CountryPack['idFields'];
 /** The US equal-opportunity questions, answered from the US answers on US forms only. */
 const US_EQUAL_OPPORTUNITY = new Set(['gender', 'ethnicity', 'disability', 'veteran']);
 
+/** Accents on Latin letters, which forms often leave out ("Religiao", "Titulo de eleitor"). */
+const LATIN_MARKS = /(\p{Script=Latin})\p{M}+/gu;
+/** A Latin letter with an accent, precomposed or not: only these texts need folding. */
+const ACCENTED_LATIN = /[\u00C0-\u024F\u1E00-\u1EFF]|\p{Script=Latin}\p{M}/u;
+
+/** A normalized text without the accents on its Latin letters; other scripts keep their marks. */
+function withoutLatinAccents(text: string): string {
+  if (!ACCENTED_LATIN.test(text)) return text;
+  return text.normalize('NFD').replace(LATIN_MARKS, '$1').normalize('NFC');
+}
+
+/** Characters that are never seen (soft hyphens, zero-width spaces, joiners, direction marks). */
+const IGNORABLE = /\p{Default_Ignorable_Code_Point}/gu;
+/** Hyphens between letters, read as spaces too: "Date-of-Birth" is "Date of Birth". */
+const JOINED = /(?<=\p{L})[-\u2010\u2011](?=\p{L})/gu;
+/**
+ * An ordinal list mark at any word start, after a colon too ("1º ", "2ª ", "1° ", "1.º ",
+ * "Dados pessoais: 1º "), or a number abbreviation: "N" and an ordinal sign or a degree sign
+ * written for it ("Nº", "N°", "N.º", "n.°"). Before the "N", a symbol that is no letter of its
+ * own (º ª ¹ ʳ) doesn't count as a letter ("ºNº do CPF").
+ */
+const ORDINAL_OR_NUMBER =
+  /(?<![\p{L}\p{M}\p{N}])\d+\s*\.?\s*[ºª°]\.?|(?<!(?![ºª])[\p{Lu}\p{Ll}\p{Lt}\p{Lo}\p{M}\p{Nd}])(n)\.?[°º]/giu;
+/** Characters that might be one NFKC turns into Latin letters or digits. */
+const MAYBE_COMPAT = /[^\p{Lu}\p{Ll}\p{Lt}\p{Nd}\p{M}\p{Z}\p{Cc}\p{ASCII}]/gu;
+/** The same, and every character that might be one NFKC turns into Latin letters or digits. */
+const ORDINAL_NUMBER_OR_SYMBOL = new RegExp(
+  `${ORDINAL_OR_NUMBER.source}|${MAYBE_COMPAT.source}`,
+  'giu',
+);
+const turnsIntoLetters = new Map<string, boolean>();
+
+/**
+ * Whether NFKC turns a character that is not itself a letter or digit into Latin letters or
+ * digits: ordinal indicators (º ª), superscripts and subscripts, modifier letters, circled letters
+ * and numerals, roman numerals, and letterlike symbols (™ ℠ ℃ ℉). Letters of every script stay,
+ * fullwidth Latin and halfwidth katakana included, which NFKC reads as the same letters.
+ */
+function compatSymbol(char: string): boolean {
+  let known = turnsIntoLetters.get(char);
+  if (known === undefined) {
+    const folded = char.normalize('NFKC');
+    known = folded !== char && /[\p{Script=Latin}\p{N}]/u.test(folded);
+    turnsIntoLetters.set(char, known);
+  }
+  return known;
+}
+
+/** An ordinal list mark becomes a space, and a number abbreviation is read as "Nº". */
+function ordinalOrNumber(letter: string | undefined): string {
+  return letter === undefined ? ' ' : `${letter}º`;
+}
+
+/**
+ * A symbol that NFKC turns into one Latin letter and that is written as a letter ("Ⓡ", "ʳ",
+ * "ᴿ"); not the ordinal signs "º" and "ª", which are glued to labels as marks.
+ */
+function letterLike(char: string): boolean {
+  return char !== 'º' && char !== 'ª' && /^\p{Script=Latin}$/u.test(char.normalize('NFKC'));
+}
+
+/** Symbols written as letters ("Ⓡ", "ʳ"), read as those letters. */
+function lettersAsLetters(text: string): string {
+  return text.replace(MAYBE_COMPAT, (char) =>
+    compatSymbol(char) && letterLike(char) ? char.normalize('NFKC') : char,
+  );
+}
+
+/**
+ * The ways a label is read before NFKC, which would make "º" the letter "o", "¹" the digit 1,
+ * "™" the letters "TM" and "Ⓡ" the letter "R". A label counts when any reading names it, so
+ * each only ever makes a label easier to find. Invisible characters are read both deleted
+ * ("Reli\u00ADgion") and as a space ("Date\u200Bof\u200Bbirth"). In every reading an ordinal
+ * list mark ("1º ", "2.ª ") is a space and a number abbreviation is read as "Nº". Every other
+ * symbol NFKC turns into Latin letters or digits is read:
+ * - left to NFKC, so a label written in such letters ("Ⓡⓔⓛⓘⓖⓘⓞⓝ", "ʳeligion") reads as itself;
+ * - as a space, so one glued to a label ("Religionº", "ºReligião", "Religion™") doesn't hide it;
+ * - deleted, so one inside a word ("Reli¹gion", "CºPF") doesn't split it;
+ * - as a letter when written as one, and as a space or deleted when not ("Ⓡeligion™",
+ *   "ʳeligionº", "Ⓡeli¹gion", "Ⓝº do CPF").
+ * Readings that come out the same are read once: text without such characters has one.
+ * Any other "°" stays punctuation, which `normalizeLabel` makes a space.
+ */
+export function readSymbols(label: string): string[] {
+  const readings = symbolReadings(label);
+  // Hyphens between letters: "Date-of-Birth" is also read "Date of Birth".
+  for (const reading of [...readings]) readings.add(reading.replace(JOINED, ' '));
+  return [...readings];
+}
+
+function symbolReadings(label: string): Set<string> {
+  if (/^\p{ASCII}*$/u.test(label)) return new Set([label]);
+  const readings = new Set<string>();
+  for (const visible of new Set([label.replace(IGNORABLE, ''), label.replace(IGNORABLE, ' ')])) {
+    readings.add(
+      visible.replace(ORDINAL_OR_NUMBER, (_match, letter?: string) => ordinalOrNumber(letter)),
+    );
+    for (const base of new Set([visible, lettersAsLetters(visible)]))
+      for (const symbol of [' ', ''])
+        readings.add(
+          base.replace(ORDINAL_NUMBER_OR_SYMBOL, (match, letter?: string) =>
+            letter !== undefined || /^\d/.test(match)
+              ? ordinalOrNumber(letter)
+              : compatSymbol(match)
+                ? symbol
+                : match,
+          ),
+        );
+  }
+  return readings;
+}
+
+/**
+ * A label as pack labels are compared, in each of its readings (`readSymbols`): normalized
+ * (`normalizeLabel`), and the accents on Latin letters left out, so "Religiao" is "Religião".
+ * Devanagari, Japanese, Arabic and other scripts keep their marks.
+ */
+function foldLabel(label: string): string[] {
+  return [...new Set(readSymbols(label).map((one) => withoutLatinAccents(normalizeLabel(one))))];
+}
+
 /** Which exact labels count: all of them, or those an entry's id and language pass. */
 type ExactRule = boolean | ((id: string, language: string) => boolean);
 
@@ -21,23 +142,24 @@ type ExactRule = boolean | ((id: string, language: string) => boolean);
  * in scripts without spaces. Exact labels must be the whole label, and count only as `exact` says.
  */
 function names(label: string, fields: Labelled, exact: ExactRule = true): boolean {
-  const text = normalizeLabel(label);
-  if (!text) return false;
+  const texts = foldLabel(label).filter(Boolean);
+  if (texts.length === 0) return false;
+  const holdsAny = (one: string) =>
+    foldLabel(one).some((synonym) => synonym !== '' && texts.some((text) => holds(text, synonym)));
   return fields.some(
     ({ id, labels, exact: whole, words }) =>
-      Object.values(labels).some((list) =>
-        (list ?? []).some((one) => {
-          const synonym = normalizeLabel(one);
-          return synonym !== '' && holds(text, synonym);
-        }),
-      ) ||
+      Object.values(labels).some((list) => (list ?? []).some(holdsAny)) ||
       Object.entries(whole ?? {}).some(
         ([language, list]) =>
           (typeof exact === 'function' ? exact(id, language) : exact) &&
-          (list ?? []).some((one) => normalizeLabel(one) === text),
+          (list ?? []).some((one) => foldLabel(one).some((synonym) => texts.includes(synonym))),
       ) ||
       Object.values(words ?? {}).some((sets) =>
-        (sets ?? []).some((set) => set.every((word) => holds(text, normalizeLabel(word)))),
+        (sets ?? []).some((set) =>
+          texts.some((text) =>
+            set.every((word) => foldLabel(word).some((one) => holds(text, one))),
+          ),
+        ),
       ),
   );
 }
@@ -99,7 +221,7 @@ const BREAKDOWN = /^[層別]+([^\s/-]?)/u;
  * professional license, not a driver's license. Forms still hand them over (`isIdLabel`).
  */
 const NOT_ON_A_RESUME = new Set(
-  ['License number', 'Licence number', 'Número de licencia'].map(normalizeLabel),
+  ['License number', 'Licence number', 'Número de licencia'].flatMap(foldLabel),
 );
 
 /** A bracketed part of a label, read apart from it: "Religion (if any)", "本籍（フリガナ）". */
@@ -159,7 +281,8 @@ function trimmed(part: string): string[] {
 }
 
 /**
- * The ways a line's label may be read, normalized (`normalizeLabel`: widths, apostrophes, case):
+ * The ways a line's label may be read, in each of its readings (`readSymbols`), folded
+ * (`foldLabel`: widths, apostrophes, case, Latin accents):
  * `texts`, the label as a whole, and `parts`, every label it may hold. It is read with and
  * without brackets (their contents read apart), with and without leading marks and list marks
  * ("1. ", "(a)", "Q1.", "IV)", "الف)", "ア）", "№1"), with and without dots ("P.A.N."), and split
@@ -168,9 +291,11 @@ function trimmed(part: string): string[] {
  * counts as itself.
  */
 function labelReadings(head: string): { texts: Set<string>; parts: Set<string> } {
-  const folded = head.normalize('NFKC').replace(/[’`´]/g, "'");
-  const inside = [...folded.matchAll(BRACKETS)].map((match) => match[1] ?? '');
-  const pieces = [folded, folded.replace(BRACKETS, ' '), ...inside];
+  const pieces = readSymbols(head).flatMap((reading) => {
+    const folded = reading.normalize('NFKC').replace(/[’`´]/g, "'");
+    const inside = [...folded.matchAll(BRACKETS)].map((match) => match[1] ?? '');
+    return [folded, folded.replace(BRACKETS, ' '), ...inside];
+  });
   const texts = new Set<string>();
   const parts = new Set<string>();
   for (const piece of pieces)
@@ -180,13 +305,14 @@ function labelReadings(head: string): { texts: Set<string>; parts: Set<string> }
           .replace(/[\s/#№-]+$/u, '')
           .trim();
         if (!text) continue;
-        texts.add(text);
+        texts.add(withoutLatinAccents(text));
         const split = [variant, ...variant.split(JOINS)]
           .map((one) => normalizeLabel(one))
           .flatMap((one) => [one, ...one.split(CONJUNCTIONS)])
           .flatMap((one) => unmarked(one.trim()))
           .map((one) => one.replace(/[\s/#№-]+$/u, '').trim());
-        for (const part of split) for (const one of trimmed(part)) parts.add(one);
+        for (const part of split)
+          for (const one of trimmed(part)) parts.add(withoutLatinAccents(one));
       }
   return { texts, parts };
 }
@@ -203,8 +329,11 @@ interface LabelIndex {
   whole: Set<string>;
   /** Labels in a script without spaces, which count anywhere in a label. */
   unspaced: string[];
-  /** Sets of words that count together anywhere in a label ("father" and "name"). */
-  words: string[][];
+  /**
+   * Sets of words that count together anywhere in a label ("father" and "name"), each word in
+   * each of its readings.
+   */
+  words: string[][][];
 }
 
 const indexes = new WeakMap<Packs, Map<readonly string[], LabelIndex>>();
@@ -216,17 +345,18 @@ function labelIndex(packs: Packs, more: readonly string[]): LabelIndex {
   if (known) return known;
   const index: LabelIndex = { whole: new Set(), unspaced: [], words: [] };
   const add = (label: string, anywhere: boolean) => {
-    const one = normalizeLabel(label);
-    if (!one || NOT_ON_A_RESUME.has(one)) return;
-    index.whole.add(one);
-    if (anywhere && UNSPACED.test(one)) index.unspaced.push(one);
+    for (const one of foldLabel(label)) {
+      if (!one || NOT_ON_A_RESUME.has(one)) continue;
+      index.whole.add(one);
+      if (anywhere && UNSPACED.test(one)) index.unspaced.push(one);
+    }
   };
   for (const pack of Object.values(packs))
     for (const { labels, exact, words } of [...pack.idFields, ...pack.sensitiveQuestions]) {
       for (const list of Object.values(labels)) for (const one of list ?? []) add(one, true);
       for (const list of Object.values(exact ?? {})) for (const one of list ?? []) add(one, false);
       for (const sets of Object.values(words ?? {}))
-        for (const set of sets ?? []) index.words.push(set.map(normalizeLabel));
+        for (const set of sets ?? []) index.words.push(set.map(foldLabel));
     }
   for (const one of more) add(one, true);
   byMore.set(more, index);
@@ -251,7 +381,8 @@ export function namesPackLabel(
   for (const part of parts) if (index.whole.has(part)) return true;
   for (const text of texts) {
     if (index.unspaced.some((label) => holdsUnspaced(text, label))) return true;
-    if (index.words.some((set) => set.every((word) => holds(text, word)))) return true;
+    if (index.words.some((set) => set.every((word) => word.some((one) => holds(text, one)))))
+      return true;
   }
   return false;
 }

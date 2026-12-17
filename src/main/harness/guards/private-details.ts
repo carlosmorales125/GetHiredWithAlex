@@ -1,7 +1,7 @@
 import type { KnownValue } from '@shared/personal';
 import { LANGUAGE_CODES } from '@shared/languages';
 import { asciiDigits, fieldKey } from '../../fill/field-labels';
-import { isBirthDateLabel, isIdLabel, namesPackLabel } from '../../fill/yourself';
+import { isBirthDateLabel, isIdLabel, namesPackLabel, readSymbols } from '../../fill/yourself';
 /**
  * Keeps contact details and other private facts away from AI models, whichever model is used. The
  * model sees `{{phone_1}}`, and the real value is put back on this computer.
@@ -254,12 +254,29 @@ function labelHead(text: string): string {
  * so it is dropped.
  */
 function forbiddenValue(segment: string): string | null {
-  const folded = segment
+  // Each reading of its symbols, before NFKC makes "1º " "1o" or "Religionº" "religiono"
+  // (`readSymbols`). Any reading may name a label. The `MOST_TRIES` budget is for all of them.
+  const tried = new Set<string>();
+  for (const reading of readSymbols(segment)) {
+    const value = forbiddenIn(segment, reading, tried);
+    if (value !== null) return value;
+  }
+  return null;
+}
+
+/**
+ * Colons, and characters written for one that NFKC keeps as they are: ratio, modifier letter
+ * colons, the Armenian, Hebrew and Ethiopic colons, Lisu and two-dot punctuation.
+ */
+const COLON = /[:：∶꞉ː։׃፡ꓽ⁚]/g;
+
+/** `forbiddenValue` in one reading of a segment, counting tries in `tried`. */
+function forbiddenIn(segment: string, reading: string, tried: Set<string>): string | null {
+  const folded = reading
     .normalize('NFKC')
     .replace(/[’`´]/g, "'")
     .replace(/[^\S\n]+/g, ' ');
-  const colons = [...folded.matchAll(/[:：]/g)].map(({ index }) => index);
-  const tried = new Set<string>();
+  const colons = [...folded.matchAll(COLON)].map(({ index }) => index);
   for (const [end, colon] of colons.entries()) {
     const earliest = Math.max(0, colon - LONGEST_LABEL);
     const starts = new Set([0, end > 0 ? colons[end - 1]! + 1 : 0, earliest]);
@@ -294,7 +311,9 @@ export function removeForbidden(text: string): string {
           waiting -= 1;
           return false;
         }
-        return !BORN.test(segment);
+        // The segment as written too: the readings take out ordinals, and "1º de janeiro" is a day.
+        const visible = segment.replace(/\p{Default_Ignorable_Code_Point}/gu, '');
+        return ![visible, ...readSymbols(segment)].some((reading) => BORN.test(reading));
       });
       if (kept.length === segments.length) return [line];
       return kept.some(Boolean) ? [kept.join(' | ')] : [];

@@ -566,3 +566,35 @@ describe('removeForbidden, long labels and long lines', () => {
     expect(removeForbidden(`Jane\n${line}\nNurse`)).toBe('Jane\nNurse');
   });
 });
+
+describe('removeForbidden, a birth date with an ordinal day', () => {
+  it('takes out a birth date whose day is written as an ordinal', () => {
+    for (const line of [
+      'Nascido em 1º de janeiro de 1990',
+      'Nacida el 1º de enero de 1990',
+      'Né le 1er janvier 1990',
+    ])
+      expect(removeForbidden(`Jane\n${line}\nNurse`), line).toBe('Jane\nNurse');
+  });
+});
+
+describe('removeForbidden, labels joined by hyphens', () => {
+  it('takes out a label whose words are joined by hyphens', () => {
+    for (const line of [
+      'Date-of-Birth: 1990-01-01',
+      'Place-of-birth: Lyon',
+      'Marital-Status: single',
+      'Data‐de‐nascimento: 01/01/1990',
+    ])
+      expect(removeForbidden(`Jane\n${line}\nNurse`), line).toBe('Jane\nNurse');
+  });
+
+  it('keeps ordinary hyphenated lines', () => {
+    for (const line of [
+      'Full-stack developer: 5 years',
+      'Self-employed: 2019 to 2021',
+      'E-commerce: Shopify, Magento',
+    ])
+      expect(removeForbidden(`Jane\n${line}\nNurse`), line).toBe(`Jane\n${line}\nNurse`);
+  });
+});

@@ -3,70 +3,53 @@ import type { CountryPack } from './schema';
 /**
  * Egypt. Forms are in Arabic, in Modern Standard or Egyptian wording, sometimes in English; the
  * Arabic labels are listed once and used for both. Egyptian writing often drops the hamza
- * (الاسم, الإسم) and the dots of a final yaa (القومي, القومى), and labels are compared letter for
- * letter, so both spellings are listed. Words an ordinary text also uses count only as the whole
- * label: الدين is part of many names (نور الدين), التجنيد and العمر are words of a longer
- * question. The four-part name (الاسم رباعي) holds the father's and grandfather's names, so it is
- * left to the person like the parents' names (plan ruling), and so is military service status.
+ * (الاسم, الإسم), writes taa marbuta as haa (الحالة, الحاله) and leaves the dots off a final yaa
+ * (القومي, القومى); label matching folds these (`normalizeLabel`), so each label is listed in one
+ * spelling. Words an ordinary text also uses count only as the whole label: الدين is part of many
+ * names (نور الدين), التجنيد and العمر are words of a longer question. The four-part name (الاسم
+ * رباعي) holds the father's and grandfather's names, so it is left to the person like the
+ * parents' names (plan ruling), and so is military service status.
  */
 const NATIONAL_ID = [
   'الرقم القومي',
-  'الرقم القومى',
   'رقم البطاقة',
   'رقم بطاقة الرقم القومي',
-  'رقم بطاقة الرقم القومى',
   'بطاقة الرقم القومي',
   'رقم البطاقة الشخصية',
 ];
 const PASSPORT = ['رقم جواز السفر', 'رقم الجواز'];
 const SOCIAL_INSURANCE = [
   'الرقم التأميني',
-  'الرقم التأمينى',
   'رقم التأمينات',
   'رقم التأمين الاجتماعي',
   'رقم التأمينات الاجتماعية',
 ];
 const DRIVING_LICENCE = ['رقم رخصة القيادة', 'رقم رخصة السواقة'];
-const RELIGION = ['الديانة', 'الديانه'];
+const RELIGION = ['الديانة'];
 const MILITARY = [
   'موقف التجنيد',
   'الموقف من التجنيد',
   'الموقف التجنيدي',
-  'الموقف التجنيدى',
   'حالة التجنيد',
+  'الحالة التجنيدية',
   'الخدمة العسكرية',
   'موقف الخدمة العسكرية',
   'الموقف من الخدمة العسكرية',
 ];
-const MARITAL = ['الحالة الاجتماعية', 'الحالة الإجتماعية', 'الحاله الاجتماعيه'];
-const BIRTH_DATE = ['تاريخ الميلاد'];
-const BIRTHPLACE = ['محل الميلاد', 'مكان الميلاد', 'محافظة الميلاد'];
+const MARITAL = ['الحالة الاجتماعية', 'الحالة العائلية'];
+const BIRTH_DATE = ['تاريخ الميلاد', 'تاريخ الولادة'];
+const BIRTHPLACE = ['محل الميلاد', 'مكان الميلاد', 'محافظة الميلاد', 'محل الولادة', 'مكان الولادة'];
 const GENDER = ['الجنس', 'النوع'];
-const NATIONALITY = ['الجنسية', 'الجنسيه'];
+const NATIONALITY = ['الجنسية'];
 const FULL_NAME = [
   'الاسم رباعي',
   'الاسم الرباعي',
-  'الاسم رباعى',
-  'الاسم الرباعى',
-  'الإسم رباعي',
-  'الإسم الرباعي',
-  'الإسم رباعى',
-  'الإسم الرباعى',
   'الاسم ثلاثي',
   'الاسم الثلاثي',
-  'الاسم ثلاثى',
-  'الاسم الثلاثى',
-  'الإسم ثلاثي',
-  'الإسم الثلاثي',
-  'الإسم ثلاثى',
-  'الإسم الثلاثى',
   'الاسم كما في البطاقة',
-  'الاسم كما فى البطاقة',
-  'الإسم كما في البطاقة',
-  'الإسم كما فى البطاقة',
 ];
-const FATHER = ['اسم الأب', 'اسم الاب', 'اسم الوالد'];
-const MOTHER = ['اسم الأم', 'اسم الام', 'اسم الوالدة'];
+const FATHER = ['اسم الأب', 'اسم الوالد'];
+const MOTHER = ['اسم الأم', 'اسم الوالدة'];
 
 /** The same Arabic labels for Modern Standard and Egyptian Arabic forms, and English ones. */
 function arabic(labels: string[], en: string[]) {
@@ -151,16 +134,7 @@ export const EG_PACK: CountryPack = {
         'Name as on ID card',
         'Full name as on ID card',
       ]),
-      words: {
-        ar: [
-          ['الاسم', 'البطاقة'],
-          ['الإسم', 'البطاقة'],
-        ],
-        arz: [
-          ['الاسم', 'البطاقة'],
-          ['الإسم', 'البطاقة'],
-        ],
-      },
+      words: { ar: [['الاسم', 'البطاقة']], arz: [['الاسم', 'البطاقة']] },
     },
     {
       id: 'father',

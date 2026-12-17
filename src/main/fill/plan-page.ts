@@ -62,7 +62,7 @@ export const questionKey = (label: string) => normalizeQuestion(label);
 const COVER_LETTER =
   /cover ?letter|motivation|carta de presentaci[oó]n|carta de apresenta[cç][aã]o|lettre de motivation|anschreiben|anschreibung|сопроводительн|カバーレター|送付状|求职信|自荐信|cover/iu;
 const RESUME =
-  /r[eé]sum[eé]|\bcv\b|curr[ií]cul|lebenslauf|резюме|履歴書|職務経歴書|简历|सीवी|बायोडाटा|सारांश|জীবনবৃত্তান্ত|سيرة ذاتية|سی وی|riwayat hidup|sơ yếu lý lịch|రెజ్యూమ్/iu;
+  /r[eé]sum[eé]|\bcv\b|curr[ií]cul|lebenslauf|резюме|履歴書|職務経歴書|简历|सीवी|बायोडाटा|सारांश|জীবনবৃত্তান্ত|سير[ةه] ذاتي[ةه]|سی وی|riwayat hidup|sơ yếu lý lịch|రెజ్యూమ్/iu;
 
 /** Which of the application's files an upload field asks for. */
 export function fileFor(label: string): 'resume' | 'cover_letter' | null {

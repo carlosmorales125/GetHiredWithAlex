@@ -828,11 +828,30 @@ export function asciiDigits(text: string): string {
 }
 
 /**
+ * Arabic letters written several ways, as one: alef with hamza or madda and alef wasla as alef,
+ * taa marbuta as haa, alef maqsura and Persian yeh as yaa, Persian kaf as kaf, hamza on waw or
+ * yaa as the bare letter, and no tatweel. Egyptian forms write الإسم and الاسم, الحالة and
+ * الحاله, القومي and القومى for the same label. The form's label and the labels it is compared
+ * with are both folded.
+ */
+export function foldArabic(text: string): string {
+  if (!/[؀-ۿ]/u.test(text)) return text;
+  return text
+    .replace(/[أإآٱ]/gu, 'ا')
+    .replace(/ة/gu, 'ه')
+    .replace(/[ىی]/gu, 'ي')
+    .replace(/ک/gu, 'ك')
+    .replace(/ؤ/gu, 'و')
+    .replace(/ئ/gu, 'ي')
+    .replace(/ـ/gu, '');
+}
+
+/**
  * A label as it is compared: one form of each letter, lower case, digits in 0 to 9, without
- * Arabic vowel marks, joiners, stars and "(required)".
+ * Arabic vowel marks, joiners, stars and "(required)"; Arabic letters folded (`foldArabic`).
  */
 export function normalizeLabel(label: string): string {
-  return asciiDigits(label.normalize('NFKC').toLowerCase().replace(/[’`´]/g, "'"))
+  return foldArabic(asciiDigits(label.normalize('NFKC').toLowerCase().replace(/[’`´]/g, "'")))
     .replace(/[ً-ٰٟ‌‍]/g, '')
     .replace(/\((?:optional|required)\)|\*/g, ' ')
     .replace(/[^\p{L}\p{M}\p{N}'/-]+/gu, ' ')

@@ -253,3 +253,65 @@ describe('Egyptian labels in text before a model reads it', () => {
       expect(removeForbidden(line), line).toBe(line);
   });
 });
+
+describe('Egypt, fix round 1: Arabic spellings', () => {
+  const spellings = [
+    'الحالة الاجتماعيه',
+    'الحاله الإجتماعية',
+    'الحالة العائلية',
+    'الخدمه العسكريه',
+    'الحالة التجنيدية',
+    'تاريخ الولادة',
+    'مكان الولادة',
+    'الأسم رباعي',
+  ];
+
+  it('hands over, takes out and never keeps the spellings Egyptian forms use', () => {
+    for (const label of spellings) {
+      for (const language of ['ar', 'arz'] as const)
+        expect(reason(label, language), `${language} ${label}`).toBe('sensitive');
+      expect(removed(`${label}: X`), label).toBe(true);
+      expect(mayKeep(label, 'X'), label).toBe(false);
+    }
+  });
+
+  it('reads every Egypt label in its other spellings, with harakat and tatweel', () => {
+    const variants = (label: string) => [
+      label.replace(/ا/g, 'أ'),
+      label.replace(/ا/g, 'إ'),
+      label.replace(/ة/g, 'ه'),
+      label.replace(/ي/g, 'ى'),
+      label.replace(/ي/g, 'ی'),
+      label.replace(/[أإآ]/g, 'ا'),
+      label.replace(/ه/g, 'ة'),
+      label.replace(/(\p{Script=Arabic})(?=\p{Script=Arabic})/u, '$1ـ'),
+      label.replace(/(\p{Script=Arabic})/u, '$1َ'),
+    ];
+    const pack = packFor('EG')!;
+    for (const [kind, items] of [
+      ['id', pack.idFields],
+      ['sensitive', pack.sensitiveQuestions],
+    ] as const)
+      for (const { labels, exact } of items)
+        for (const label of [...(labels.ar ?? []), ...(exact?.ar ?? [])])
+          for (const variant of new Set(variants(label))) {
+            expect(reason(variant), `${label} → ${variant}`).toBe(kind);
+            expect(removed(`${variant}: X`), `${label} → ${variant}`).toBe(true);
+            if (kind === 'sensitive') expect(mayKeep(variant, 'X'), variant).toBe(false);
+          }
+  }, 30_000);
+
+  it('still reads ordinary Arabic fields in any spelling', () => {
+    expect(labelKey('المحافظه', 'ar')).toBe('region');
+    expect(labelKey('الأسم الأول', 'ar')).toBe('firstName');
+    expect(labelKey('البريد الالكتروني', 'ar')).toBe('email');
+    expect(labelKey('المدينه', 'arz')).toBe('city');
+    expect(reason('نور الدين')).toBeNull();
+    expect(reason('الأسم الأول')).toBeNull();
+  });
+
+  it('still reads Urdu and Arabic qualifiers and conjunctions, now that letters are folded', () => {
+    for (const line of ['آپ کا مذہب: X', 'میرا مذہب: X', 'ذات یا مذہب: X', 'الديانة أو الجنسية: X'])
+      expect(removed(line), line).toBe(true);
+  });
+});

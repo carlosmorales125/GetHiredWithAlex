@@ -110,6 +110,7 @@ describe('PersonalDataService', () => {
       ['Religion', 'Hindu'],
       ["Father's name", 'Ravi Kumar'],
       ['Reservation category', 'OBC'],
+      ['Job category', 'OBC'],
       ['Anything', '2345 6789 0124'],
     ])
       for (const kind of ['custom', 'answer'] as const)
@@ -205,6 +206,7 @@ describe('AnswerBankService', () => {
       ['Caste', 'Kept private'],
       ["Father's name", 'Ravi Kumar'],
       ['Anything', 'ABCDE1234F'],
+      ['Job category', 'Scheduled Caste'],
     ])
       expect(() => bank.save({ question, answer, company: null }), question).toThrow();
   });

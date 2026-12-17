@@ -11,6 +11,11 @@ const languageSchema = z.enum(LANGUAGE_CODES);
 const labelsSchema = z.object({
   id: z.string().min(1),
   labels: z.partialRecord(languageSchema, z.array(z.string().min(1))),
+  /**
+   * Labels that count only as the whole label, such as "PAN" or "Category": inside a longer
+   * label they mean something else ("PAN India", "Job category").
+   */
+  exact: z.partialRecord(languageSchema, z.array(z.string().min(1))).optional(),
 });
 
 export const countryPackSchema = z.object({

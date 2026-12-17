@@ -72,7 +72,10 @@ export function checkFill(fill: Fill, context: FillContext): FillCheck {
   const { field, value, source } = fill;
   const language = context.language ?? 'en';
   const jobCountry = context.jobCountry ?? null;
-  if (isNeverKept(field.label, value, { packIds: false })) return block('never_kept');
+  const phones = context.items.flatMap((item) =>
+    item.kind === 'phone' ? [(item.data as PersonalData<'phone'>).number] : [],
+  );
+  if (isNeverKept(field.label, value, { packIds: false, phones })) return block('never_kept');
   // The country packs' ID numbers (not a yes or no choice), and sensitive questions the person
   // answers on this form, whoever the value came from.
   const yourself = yourselfReason(field.label, language, jobCountry, { field });

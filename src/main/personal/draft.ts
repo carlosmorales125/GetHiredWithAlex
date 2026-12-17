@@ -3,7 +3,7 @@ import type { ResumeForRun } from '@shared/application';
 import type { PersonalData, PersonalItem, PersonalKind } from '@shared/personal';
 import { LANGUAGE_CODES } from '@shared/languages';
 import { labelKey, type FieldKey } from '../fill/field-labels';
-import { isSensitiveLabel } from '../fill/yourself';
+import { isSensitiveLabel, namesReservation } from '../fill/yourself';
 import { isNeverKept } from '../harness/guards/private-details';
 import { knownValues } from './known';
 
@@ -57,8 +57,15 @@ function detailOf(item: PersonalItem): string | null {
   if (is(item, 'answer') || is(item, 'custom')) {
     const { question, answer } = item.data;
     // An answer to a field such as Email or Gender, kept from a form: personal, never for a model.
-    // Or to a sensitive question such as religion or a parent's name, of any country.
-    if (knownField(question) || isSensitiveLabel(question)) return null;
+    // Or to a sensitive question such as religion or a parent's name, of any country, or an
+    // answer Alex never keeps, saved before these rules.
+    if (
+      knownField(question) ||
+      isSensitiveLabel(question) ||
+      isNeverKept(question, answer) ||
+      namesReservation(question, answer)
+    )
+      return null;
     return answer.trim() ? `Earlier answer to "${question.trim()}": ${answer.trim()}` : null;
   }
   return null;
@@ -116,11 +123,15 @@ const KEPT_ELSEWHERE: ReadonlySet<FieldKey> = new Set([
 /**
  * Whether the answer to a form field may be kept as one of the user's own questions. Demographic
  * answers, pay and work permits are kept only in their own part of Your details; any country's
- * sensitive questions (religion, caste, a parent's name) are never kept.
+ * sensitive questions (religion, caste, a parent's name) and reservation categories given as an
+ * answer are never kept.
  */
-export function mayKeep(label: string): boolean {
+export function mayKeep(label: string, answer?: string): boolean {
   const key = knownField(label);
   return (
-    !(key && KEPT_ELSEWHERE.has(key)) && !isNeverKept(label, label) && !isSensitiveLabel(label)
+    !(key && KEPT_ELSEWHERE.has(key)) &&
+    !isNeverKept(label, label) &&
+    !isSensitiveLabel(label) &&
+    !(answer !== undefined && namesReservation(label, answer))
   );
 }

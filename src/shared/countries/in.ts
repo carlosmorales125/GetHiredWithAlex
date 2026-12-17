@@ -34,6 +34,8 @@ export const IN_PACK: CountryPack = {
         bn: ['প্যান কার্ড', 'প্যান নম্বর', 'প্যান কার্ড নম্বর'],
         ur: ['پین کارڈ', 'پین کارڈ نمبر', 'پین نمبر'],
       },
+      // Bare, only as the whole label.
+      exact: { en: ['PAN'], mr: ['पॅन'] },
     },
     {
       id: 'voter-id',
@@ -83,17 +85,19 @@ export const IN_PACK: CountryPack = {
   ],
   sensitiveQuestions: [
     {
-      // Reservation category: General, SC, ST, OBC, EWS. Never a bare "Category" ("Job
-      // category"); a list whose choices are SC, ST or OBC is found by its choices instead.
+      // Reservation category: General, SC, ST, OBC, EWS. A bare "Category" only as the whole
+      // label ("Job category" is not one); a list whose choices are SC, ST or OBC is found by
+      // its choices, on any form.
       id: 'category',
       labels: {
         en: ['Caste category', 'Reservation category', 'Social category', 'SC/ST/OBC'],
         hi: ['श्रेणी', 'आरक्षण श्रेणी', 'जाति श्रेणी'],
         mr: ['प्रवर्ग', 'आरक्षण प्रवर्ग'],
         te: ['రిజర్వేషన్ కేటగిరీ', 'కుల కేటగిరీ'],
-        bn: ['সংরক্ষণ শ্রেণি', 'সংরক্ষণ শ্রেণী', 'ক্যাটাগরি'],
+        bn: ['সংরক্ষণ শ্রেণি', 'সংরক্ষণ শ্রেণী'],
         ur: ['ریزرویشن زمرہ', 'ذات کا زمرہ'],
       },
+      exact: { en: ['Category'], te: ['కేటగిరీ'], bn: ['ক্যাটাগরি'], ur: ['زمرہ'] },
     },
     {
       id: 'caste',
@@ -106,6 +110,7 @@ export const IN_PACK: CountryPack = {
         bn: ['জাত'],
         ur: ['ذات/برادری', 'ذات / برادری', 'برادری'],
       },
+      exact: { mr: ['जात'], ur: ['ذات'] },
     },
     {
       id: 'religion',

@@ -12,17 +12,24 @@ type Labelled = CountryPack['idFields'];
 /** The US equal-opportunity questions, answered from the US answers on US forms only. */
 const US_EQUAL_OPPORTUNITY = new Set(['gender', 'ethnicity', 'disability', 'veteran']);
 
-/** Whether a label holds one of these labels, in any of their languages: whole words, or anywhere in scripts without spaces. */
+/**
+ * Whether a label holds one of these labels, in any of their languages: whole words, or anywhere
+ * in scripts without spaces. Exact labels must be the whole label.
+ */
 function names(label: string, fields: Labelled): boolean {
   const text = normalizeLabel(label);
   if (!text) return false;
-  return fields.some(({ labels }) =>
-    Object.values(labels).some((list) =>
-      (list ?? []).some((one) => {
-        const synonym = normalizeLabel(one);
-        return synonym !== '' && holds(text, synonym);
-      }),
-    ),
+  return fields.some(
+    ({ labels, exact }) =>
+      Object.values(labels).some((list) =>
+        (list ?? []).some((one) => {
+          const synonym = normalizeLabel(one);
+          return synonym !== '' && holds(text, synonym);
+        }),
+      ) ||
+      Object.values(exact ?? {}).some((list) =>
+        (list ?? []).some((one) => normalizeLabel(one) === text),
+      ),
   );
 }
 
@@ -47,6 +54,45 @@ export function isBirthDateLabel(label: string, packs: Packs = COUNTRY_PACKS): b
       label,
       pack.sensitiveQuestions.filter(({ id }) => id === 'date-of-birth'),
     ),
+  );
+}
+
+/** Words for a category in the questions forms ask about it. */
+const CATEGORY_WORDS = [
+  'category',
+  'श्रेणी',
+  'वर्ग',
+  'प्रवर्ग',
+  'కేటగిరీ',
+  'వర్గం',
+  'শ্রেণি',
+  'শ্রেণী',
+  'ক্যাটাগরি',
+  'زمرہ',
+  'کیٹیگری',
+].map(normalizeLabel);
+/** India's reservation categories, as an answer names them. */
+const RESERVATION_ANSWERS = [
+  'obc',
+  'sc',
+  'st',
+  'ews',
+  'scheduled caste',
+  'scheduled tribe',
+  'other backward class',
+  'other backward classes',
+].map(normalizeLabel);
+
+/**
+ * Whether an answer gives a reservation category to a question about a category ("Job
+ * category: OBC"). Such an answer is never kept, whatever the question's other words.
+ */
+export function namesReservation(question: string, answer: string): boolean {
+  const asked = normalizeLabel(question);
+  const given = normalizeLabel(answer);
+  return (
+    CATEGORY_WORDS.some((word) => holds(asked, word)) &&
+    RESERVATION_ANSWERS.some((word) => holds(given, word))
   );
 }
 

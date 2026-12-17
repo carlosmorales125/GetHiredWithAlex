@@ -13,7 +13,7 @@ import {
 } from '@shared/personal';
 import type { AlexDatabase } from '../db';
 import { personalItems } from '../db/schema';
-import { isSensitiveLabel } from '../fill/yourself';
+import { isSensitiveLabel, namesReservation } from '../fill/yourself';
 import { isNeverKept } from '../harness/guards/private-details';
 
 type Row = typeof personalItems.$inferSelect;
@@ -33,7 +33,11 @@ interface Options {
 function forbidden(kind: PersonalKind, data: PersonalData): boolean {
   if (kind === 'custom' || kind === 'answer') {
     const { question, answer } = data as PersonalData<'custom'>;
-    return isNeverKept(question, answer) || isSensitiveLabel(question);
+    return (
+      isNeverKept(question, answer) ||
+      isSensitiveLabel(question) ||
+      namesReservation(question, answer)
+    );
   }
   if (kind === 'certification')
     return isNeverKept('', (data as PersonalData<'certification'>).number);

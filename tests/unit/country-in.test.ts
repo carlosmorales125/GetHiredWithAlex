@@ -4,6 +4,7 @@ import type { LanguageCode } from '@shared/languages';
 import { labelKey } from '../../src/main/fill/field-labels';
 import { resolveField } from '../../src/main/fill/resolve';
 import { isSensitiveLabel, yourselfReason } from '../../src/main/fill/yourself';
+import { checkFill } from '../../src/main/harness/guards/fill';
 import { isNeverKept } from '../../src/main/harness/guards/private-details';
 import { draftDetails, draftRefusal, mayKeep } from '../../src/main/personal/draft';
 import { fullProfile, item } from '../fixtures/forms/common-fields';
@@ -305,7 +306,6 @@ describe('India, fix round 1', () => {
       ['पिता / पति का नाम', 'hi'],
       ['కులము', 'te'],
       ['పుట్టిన తేది', 'te'],
-      ['ক্যাটাগরি', 'bn'],
     ] as const)
       expect(reason(label, language), label).toBe('sensitive');
     expect(reason('व्होटर आयडी', 'mr')).toBe('id');
@@ -314,7 +314,6 @@ describe('India, fix round 1', () => {
   it('never reads PAN in other words', () => {
     for (const country of ['US', 'IN'])
       for (const label of [
-        'PAN',
         'Experience with PAN-OS',
         'Pan-European experience',
         'Open to PAN India relocation?',
@@ -324,7 +323,6 @@ describe('India, fix round 1', () => {
 
   it('reads a reservation category only when the label or the choices say so', () => {
     expect(reason('Job category')).toBeNull();
-    expect(reason('Category')).toBeNull();
     expect(reason('اپنی ذات کے بارے میں بتائیں', 'ur')).toBeNull();
     const choices = (options: string[]) => ({ field: { type: 'radio' as const, options } });
     for (const country of ['IN', 'US', null]) {
@@ -402,5 +400,111 @@ describe('India, fix round 1', () => {
       '15 years',
     ])
       expect(isNeverKept('Anything', answer), answer).toBe(false);
+  });
+});
+
+describe('India, fix round 2', () => {
+  // Made up: 91 and ten digits that happen to pass the Verhoeff check.
+  const mobile = '919876543216';
+
+  it('never reads a phone number as an Aadhaar number', () => {
+    expect(isNeverKept('Mobile number', mobile)).toBe(false);
+    expect(isNeverKept('मोबाइल नंबर', mobile)).toBe(false);
+    expect(isNeverKept('Anything', `+${mobile}`)).toBe(false);
+    expect(isNeverKept('Anything', mobile, { phones: ['+91 98765 43216'] })).toBe(false);
+  });
+
+  it('still never keeps the same number elsewhere', () => {
+    expect(isNeverKept('Aadhaar', mobile)).toBe(true);
+    expect(isNeverKept('Anything', mobile)).toBe(true);
+    expect(isNeverKept('Anything', '9198 7654 3216')).toBe(true);
+  });
+
+  it("fills the person's own mobile number", () => {
+    const phone = item('phone', { number: mobile, primary: true });
+    const context = { items: [phone], answers: [], jobCountry: 'IN' };
+    const fill = (label: string) =>
+      checkFill(
+        {
+          field: { label, type: 'text' },
+          value: mobile,
+          source: { kind: 'personal', itemIds: [phone.id] },
+        },
+        context,
+      );
+    expect(fill('Mobile number')).toEqual({ ok: true });
+    expect(fill('Aadhaar')).toEqual({ ok: false, reason: 'never_kept' });
+    // Stored as the phone in Your details, so it is no Aadhaar number in any field.
+    const typed = (items: (typeof context)['items']) =>
+      checkFill(
+        { field: { label: 'Contact', type: 'text' }, value: mobile, source: { kind: 'user' } },
+        { ...context, items },
+      );
+    expect(typed([phone])).toEqual({ ok: true });
+    expect(typed([])).toEqual({ ok: false, reason: 'never_kept' });
+  });
+});
+
+describe('India, fix round 2: exact labels, answers and old rows', () => {
+  it('reads a bare PAN or Category only when it is the whole label', () => {
+    for (const label of ['PAN', 'PAN *', 'PAN (Permanent Account Number)', 'PAN / Aadhaar'])
+      expect(reason(label), label).toBe('id');
+    expect(yourselfReason('PAN', 'en', 'US')).toBe('id');
+    expect(reason('पॅन', 'mr')).toBe('id');
+    for (const label of ['PAN India relocation', 'PAN-OS', 'Experience with PAN-OS'])
+      expect(reason(label), label).toBeNull();
+    expect(reason('Category')).toBe('sensitive');
+    expect(reason('Category *')).toBe('sensitive');
+    expect(reason('Job category')).toBeNull();
+    for (const [label, language] of [
+      ['जात', 'mr'],
+      ['ذات', 'ur'],
+      ['زمرہ', 'ur'],
+      ['కేటగిరీ', 'te'],
+      ['ক্যাটাগরি', 'bn'],
+    ] as const)
+      expect(reason(label, language), label).toBe('sensitive');
+    expect(reason('اپنی ذات کے بارے میں بتائیں', 'ur')).toBeNull();
+    expect(yourselfReason('Category', 'en', 'US')).toBeNull();
+  });
+
+  it('reads ID numbers written in other digits, widths and cases', () => {
+    for (const answer of [
+      '２３４５６７８９０１２４',
+      '२३४५ ६७८९ ०१२४',
+      '2345\u00a06789\u00a00124',
+      '2345\u20116789\u20110124',
+      'abcde1234f',
+      'My PAN is abcpk9876z',
+      'ABCDE 1234 F',
+      'ABCDE-1234-F',
+      'ＡＢＣＤＥ１２３４Ｆ',
+    ])
+      expect(isNeverKept('Anything', answer), answer).toBe(true);
+    for (const answer of ['Since 2019 I led the team', 'since 2019 i led it', 'Hello 1234 world'])
+      expect(isNeverKept('Anything', answer), answer).toBe(false);
+  });
+
+  it('sends no old saved answer that holds an ID number to a model', () => {
+    const details = draftDetails([
+      item('answer', { question: 'Tax details', answer: 'ABCDE1234F' }),
+      item('custom', { question: 'Notes', answer: 'Aadhaar 2345 6789 0124' }),
+      item('answer', { question: 'Preferred shift?', answer: 'Nights' }),
+    ]).join('\n');
+    expect(details).not.toContain('ABCDE');
+    expect(details).not.toContain('2345');
+    expect(details).toContain('Nights');
+  });
+
+  it('never keeps a reservation category given as an answer', () => {
+    for (const [question, answer] of [
+      ['Job category', 'OBC'],
+      ['Category of applicant', 'SC'],
+      ['Applicant category', 'Scheduled Tribe'],
+      ['श्रेणी', 'EWS'],
+    ] as const)
+      expect(mayKeep(question, answer), `${question}: ${answer}`).toBe(false);
+    expect(mayKeep('Job category', 'Engineering')).toBe(true);
+    expect(mayKeep('Badge color', 'Steel')).toBe(true);
   });
 });

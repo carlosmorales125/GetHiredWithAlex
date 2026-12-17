@@ -1,3 +1,4 @@
+import type { CountryCode } from '@shared/countries';
 import type { KnownValue } from '@shared/personal';
 import { basename } from 'node:path';
 import { randomUUID } from 'node:crypto';
@@ -52,6 +53,8 @@ interface Options {
   resumes: () => ResumeForRun[];
   /** The language to write the documents for this job in. */
   languageFor: (job: Job) => string;
+  /** The job's country, from the job and the documents' language. Null when Alex can't tell. */
+  countryOf?: (jobId: string, language: string) => CountryCode | null;
   /** The user's letter styles, the default, and how to choose one. */
   letterStyles?: () => ApplicationStyles;
   /** Values from Your details that no model may see. */
@@ -94,7 +97,11 @@ const fitsOf = (row: Row) => parseOr(z.array(resumeFitSchema), row.fitsJson, [])
 const fillLogOf = (row: Row) => parseOr(z.array(fillLogEntrySchema), row.fillLogJson, []);
 const NO_COST: ApplicationCost = { reading: 0, documents: 0, agent: 0 };
 
-function toSummary(row: Row, cost: ApplicationCost = NO_COST): ApplicationSummary {
+function toSummary(
+  row: Row,
+  cost: ApplicationCost = NO_COST,
+  jobCountry: CountryCode | null = null,
+): ApplicationSummary {
   const status = statusSchema.safeParse(row.status).data ?? 'waiting';
   const files = filesOf(row);
   return {
@@ -115,6 +122,7 @@ function toSummary(row: Row, cost: ApplicationCost = NO_COST): ApplicationSummar
     notes: row.notes,
     fillLog: fillLogOf(row),
     cost,
+    jobCountry,
     createdAt: row.createdAt,
     updatedAt: row.updatedAt,
   };
@@ -139,10 +147,10 @@ export class ApplicationService {
 
   list(): ApplicationSummary[] {
     const costs = this.costs();
-    return this.rows().map((row) => toSummary(row, costs(row)));
+    return this.rows().map((row) => toSummary(row, costs(row), this.countryOf(row)));
   }
 
-  /** A job's application, without adding up its cost: for the queue, which asks often. */
+  /** A job's application, without its cost or country: for the queue, which asks often. */
   forJob(jobId: string): ApplicationSummary | null {
     const row = this.options.database?.db.select().from(table).where(eq(table.jobId, jobId)).get();
     return row ? toSummary(row) : null;
@@ -150,7 +158,11 @@ export class ApplicationService {
 
   get(id: string): ApplicationSummary | null {
     const row = this.row(id);
-    return row ? toSummary(row, this.costs()(row)) : null;
+    return row ? toSummary(row, this.costs()(row), this.countryOf(row)) : null;
+  }
+
+  private countryOf(row: Row): CountryCode | null {
+    return this.options.countryOf?.(row.jobId, row.language) ?? null;
   }
 
   /**

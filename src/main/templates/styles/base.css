@@ -65,3 +65,23 @@ p {
 .entry {
   break-inside: avoid;
 }
+/* Labelled empty spots for what a job's country expects on a resume, filled in by the person. */
+.spot {
+  margin-block-start: 0.6em;
+}
+.spot.photo {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 35mm;
+  height: 45mm;
+  padding: 0.3em;
+  border: 1px solid #777;
+  color: #444;
+}
+.spot .blank {
+  display: inline-block;
+  width: 12em;
+  margin-inline-start: 0.4em;
+  border-block-end: 1px solid #777;
+}

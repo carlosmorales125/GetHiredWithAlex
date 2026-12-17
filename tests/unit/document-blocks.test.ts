@@ -27,6 +27,7 @@ const words: DocumentWords = {
   languageLevel: (language, level) => `${language}: ${level}`,
   list: (items) => items.join(', '),
   date: () => 'December 15, 2026',
+  spot: (name) => (name === 'photo' ? 'Photo' : 'Date of birth'),
 };
 const contact = {
   name: 'Maria Santos',
@@ -73,6 +74,30 @@ describe('resumeBlocks', () => {
     ]);
   });
 });
+
+describe('resumeBlocks with spots', () => {
+  it("leaves a labelled empty spot after the contact details for what the job's country expects", () => {
+    const blocks = resumeBlocks(
+      { ...emptyResume(), label: '', summary: '' },
+      { ...contact, links: [], phone: '' },
+      words,
+      ['photo', 'dateOfBirth'],
+    );
+    expect(blocks).toEqual([
+      { kind: 'title', text: 'Maria Santos' },
+      { kind: 'contact', items: ['Atlanta, GA', 'maria@example.com'] },
+      { kind: 'spot', name: 'photo', text: 'Photo' },
+      { kind: 'spot', name: 'dateOfBirth', text: 'Date of birth' },
+    ]);
+    expect(textOf(blocks)).toContain('Date of birth');
+  });
+
+  it('leaves no spot by default', () => {
+    expect(blocks().some((block) => block.kind === 'spot')).toBe(false);
+  });
+});
+
+const blocks = () => resumeBlocks(nurseResume.resume, contact, words);
 
 describe('letterBlocks', () => {
   it('signs with the name and contact details, which no model saw', () => {

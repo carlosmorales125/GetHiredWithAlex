@@ -10,6 +10,9 @@ import {
   type Letter,
   type TailoredResume,
 } from '@shared/application';
+import { countryName } from '@shared/countries/home';
+import { resumeConventions } from '@shared/countries/resume';
+import type { CountryCode } from '@shared/countries/schema';
 import { createFormatters } from '@shared/format';
 import { LANGUAGE_CODES, LANGUAGES, type LanguageCode } from '@shared/languages';
 import { SECTIONS, type Resume } from '@shared/resume';
@@ -348,12 +351,14 @@ function Editor({
   start,
   resumeIds,
   language,
+  jobCountry,
 }: {
   id: string;
   review: Review;
   start: Documents;
   resumeIds: string[];
   language: LanguageCode;
+  jobCountry: CountryCode | null;
 }) {
   const { t } = useTranslation(['applications', 'resumes']);
   const nameOf = useResumeNames();
@@ -390,6 +395,7 @@ function Editor({
         {t('review.title')}
       </h2>
       <p className="mt-2">{t('review.lead', { resume: isolate(nameOf(review.resumeId)) })}</p>
+      <Conventions jobCountry={jobCountry} />
       <Problems review={review} />
       <div className="mt-6 grid gap-6 @3xl:grid-cols-2">
         <StyleUsed review={review} />
@@ -512,12 +518,14 @@ export function ReviewDocuments({
   review,
   resumeIds,
   language,
+  jobCountry,
 }: {
   id: string;
   review: Review;
   /** The resumes this application started with. */
   resumeIds: string[];
   language: string;
+  jobCountry: CountryCode | null;
 }) {
   const { data: versions, isPending } = useDocuments(id, review.round);
   if (isPending) return null;
@@ -537,7 +545,23 @@ export function ReviewDocuments({
       start={start}
       resumeIds={resumeIds}
       language={known}
+      jobCountry={jobCountry}
     />
+  );
+}
+
+/**
+ * For a job in a country whose resumes often hold a photo or date of birth: Alex leaves these out,
+ * since it never keeps them, and says so.
+ */
+function Conventions({ jobCountry }: { jobCountry: CountryCode | null }) {
+  const { t } = useTranslation('applications');
+  const { language } = useAppearance();
+  if (!resumeConventions(jobCountry).note || jobCountry === null) return null;
+  return (
+    <p className="mt-2" data-testid="country-conventions">
+      {t('review.country.note', { country: countryName(jobCountry, language) })}
+    </p>
   );
 }
 

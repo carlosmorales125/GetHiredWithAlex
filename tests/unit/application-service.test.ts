@@ -76,6 +76,7 @@ function create() {
     resumes: () => resumes,
     letterStyles: () => styles,
     languageFor: ({ language }) => documentLanguage ?? (language || 'en'),
+    countryOf: (jobId, language) => countries.get(jobId)?.(language) ?? null,
     exportDocuments: (application, documents) => {
       exported.push({ ...application, ...documents });
       if (exportFails) return Promise.reject(new Error('disk full'));
@@ -92,6 +93,8 @@ function create() {
     onChange: () => {},
   });
 }
+/** The job's country, worked out in main from the job and the documents' language. */
+const countries = new Map<string, (language: string) => string | null>();
 let exported: Record<string, unknown>[] = [];
 let exportFails = false;
 let exportHangs = false;
@@ -176,6 +179,16 @@ describe('starting an application', () => {
       input: { job, resumes: [NURSE, TEACHER], language: 'pt-BR' },
     });
     expect(service.list()).toMatchObject([{ id, status: 'working', runId: id }]);
+  });
+
+  it("says the job's country, so the review can note its resume conventions", () => {
+    const indian = addJob();
+    countries.set(indian, (language) => (language === 'en' ? 'IN' : null));
+    const id = prepare(indian);
+    const other = prepare(addJob());
+    expect(service.get(id)?.jobCountry).toBe('IN');
+    expect(service.list().find((application) => application.id === id)?.jobCountry).toBe('IN');
+    expect(service.get(other)?.jobCountry).toBeNull();
   });
 
   it('keeps one application for each job', async () => {

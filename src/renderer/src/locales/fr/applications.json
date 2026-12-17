@@ -163,6 +163,9 @@
       "lead": "Alex réécrit seulement la lettre de motivation. Votre CV reste tel que vous l’avez laissé.",
       "label": "Style",
       "button": "Rédiger la lettre dans ce style"
+    },
+    "country": {
+      "note": "Rédigé pour un poste dans ce pays : {country}. Si les employeurs y attendent une photo ou la date de naissance, ajoutez-les vous-même ; Alex ne les ajoute pas."
     }
   },
   "files": {

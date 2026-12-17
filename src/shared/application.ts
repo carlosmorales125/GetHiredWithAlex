@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { countryCodeSchema } from './countries/schema';
 import { FILL_SOURCES } from './fill-sources';
 import { LANGUAGE_CODES } from './languages';
 import { jobSchema } from './job';
@@ -320,6 +321,8 @@ export const applicationSummarySchema = z.object({
   /** The last time Alex filled the form. */
   fillLog: z.array(fillLogEntrySchema),
   cost: applicationCostSchema,
+  /** The job's country, worked out in main. Null when Alex can't tell. */
+  jobCountry: countryCodeSchema.nullable(),
   createdAt: z.number(),
   updatedAt: z.number(),
 });

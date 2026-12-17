@@ -25,6 +25,7 @@ import { exportDocuments } from './documents/export';
 import { jobCountryOf } from './jobs/country';
 import { homeCountryFor } from '@shared/countries/home';
 import { pageSizeFor } from './documents/page-size';
+import { resumeConventions } from '@shared/countries/resume';
 import { LetterService } from './services/letter-service';
 import { JobService } from './services/job-service';
 import { LocalModels } from './services/local-models';
@@ -337,6 +338,12 @@ async function start(environment: Environment): Promise<void> {
     // The interface's language when the posting's isn't known.
     languageFor: (job) =>
       settings.get().document_language ?? (job.language || appearance().language),
+    countryOf: (jobId, language) => {
+      const details = jobs.get(jobId);
+      return details?.job
+        ? jobCountryFor(details.job, details.url ?? null, language as LanguageCode)
+        : null;
+    },
     exportDocuments: ({ id, jobId, resumeId, language, letterStyleId }, { resume, letter }) => {
       const details = jobs.get(jobId);
       const job = details?.job;
@@ -346,6 +353,9 @@ async function start(environment: Environment): Promise<void> {
       const current = settings.get();
       const { contact, used } = contactFor(personal.list(), basics, language);
       personal.markUsed(used);
+      const jobCountry = job
+        ? jobCountryFor(job, details?.url ?? null, language as LanguageCode)
+        : null;
       return exportDocuments(
         {
           id,
@@ -355,12 +365,9 @@ async function start(environment: Environment): Promise<void> {
           letter,
           language,
           template: current.document_template,
-          pageSize: pageSizeFor(
-            current.page_size,
-            app.getLocaleCountryCode(),
-            job ? jobCountryFor(job, details?.url ?? null, language as LanguageCode) : null,
-          ),
+          pageSize: pageSizeFor(current.page_size, app.getLocaleCountryCode(), jobCountry),
           letterLayout: letters.layoutOf(letterStyleId),
+          spots: resumeConventions(jobCountry).spots,
         },
         {
           folder: environment.documentsFolder,

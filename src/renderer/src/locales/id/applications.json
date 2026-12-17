@@ -163,6 +163,9 @@
       "lead": "Alex hanya menulis ulang surat lamaran. CV Anda tetap seperti yang Anda tinggalkan.",
       "label": "Gaya",
       "button": "Tulis surat dengan gaya ini"
+    },
+    "country": {
+      "note": "Ditulis untuk pekerjaan di {country}. Jika pemberi kerja di sana mengharapkan foto atau tanggal lahir, tambahkan sendiri; Alex tidak menyertakannya."
     }
   },
   "files": {

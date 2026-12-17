@@ -78,6 +78,11 @@ function blockHtml(block: Block): string {
     case 'closing':
     case 'signature':
       return `<p class="${block.kind}">${escape(block.text)}</p>`;
+    case 'spot':
+      // Left empty for the person: a box for a photo, a line for a date.
+      return block.name === 'photo'
+        ? `<div class="spot photo"><span>${escape(block.text)}</span></div>`
+        : `<p class="spot"><span>${escape(block.text)}</span><span class="blank"></span></p>`;
   }
 }
 

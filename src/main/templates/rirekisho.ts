@@ -34,6 +34,8 @@ import { documentFamilies } from './fonts';
 /** The form's own words. */
 export const RIREKISHO_LABELS = {
   document: '履歴書',
+  /** In file names: the Japanese documents call the tailored resume 履歴書 too. */
+  fileName: '履歴書_定型',
   title: '履 歴 書',
   asOf: (year: number, month: number, day: number) => `${year}年${month}月${day}日現在`,
   reading: 'ふりがな',
@@ -162,6 +164,9 @@ const inOrder = (events: Event[]) =>
     .sort((a, b) => keyOf(a.event.when) - keyOf(b.event.when) || a.index - b.index)
     .flatMap(({ event }) => event.rows);
 
+/** An end date that is only planned: "expected 2027", 卒業予定, 卒業見込み. */
+const EXPECTED = /expected|anticipated|予定|見込/iu;
+
 function educationRows(resume: TailoredResume, today: YearMonth): RirekishoRow[] {
   const later = (when: YearMonth) =>
     when.year > today.year || (when.year === today.year && (when.month ?? 0) > (today.month ?? 0));
@@ -177,14 +182,20 @@ function educationRows(resume: TailoredResume, today: YearMonth): RirekishoRow[]
         const when = yearMonthOf(start);
         events.push({ when, rows: [row(when, join(place, L.entered))] });
       }
+      // 卒業 only for a readable end date that is past and not just planned: never a degree the
+      // resume doesn't show as finished.
+      const when = yearMonthOf(end);
       if (isPresent(end)) {
         events.push({ when: null, rows: [row(null, join(place, school.degree, L.enrolled))] });
-      } else if (end) {
-        const when = yearMonthOf(end);
-        const word = when && later(when) ? L.graduating : L.graduated;
-        events.push({ when, rows: [row(when, join(place, school.degree, word))] });
+      } else if (when && later(when)) {
+        events.push({ when, rows: [row(when, join(place, school.degree, L.graduating))] });
+      } else if (when && !EXPECTED.test(end)) {
+        events.push({ when, rows: [row(when, join(place, school.degree, L.graduated))] });
       }
-      return events;
+      // An end that can't be read: the school alone, with no claim about finishing.
+      return events.length > 0
+        ? events
+        : [{ when: null, rows: [row(null, join(place, school.degree))] }];
     }),
   );
 }
@@ -206,11 +217,10 @@ function workRows(resume: TailoredResume): { rows: RirekishoRow[]; current: bool
         },
       ];
       const end = job.end.trim();
+      const when = yearMonthOf(end);
       if (isPresent(end)) current = true;
-      else if (end) {
-        const when = yearMonthOf(end);
-        events.push({ when, rows: [row(when, join(company, L.left))] });
-      }
+      // 退社 only for a readable end date: an end that can't be read is left out, never guessed.
+      else if (when) events.push({ when, rows: [row(when, join(company, L.left))] });
       return events;
     }),
   );
@@ -230,7 +240,7 @@ export const MOTIVATION_WIDTH = 300;
 
 /**
  * The letter's body, word for word, as much as fits the box: whole paragraphs, then whole
- * sentences of the next. Nothing is added.
+ * sentences of the next. Nothing is added, and no sentence is cut.
  */
 function motivationOf(letter: Letter): string[] {
   const kept: string[] = [];
@@ -250,16 +260,8 @@ function motivationOf(letter: Letter): string[] {
       if (used + widthOf(part + sentence) > MOTIVATION_WIDTH) break;
       part += sentence;
     }
+    // Not even one sentence fits: the box stays empty rather than hold half a sentence.
     if (part.trim()) kept.push(part.trim());
-    else if (kept.length === 0) {
-      // Not even one sentence fits: as many characters as do.
-      let cut = '';
-      for (const { segment } of graphemes.segment(paragraph)) {
-        if (widthOf(cut + segment) > MOTIVATION_WIDTH) break;
-        cut += segment;
-      }
-      kept.push(cut);
-    }
     break;
   }
   return kept;

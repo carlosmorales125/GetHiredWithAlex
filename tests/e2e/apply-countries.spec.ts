@@ -343,14 +343,14 @@ test.describe('Japan', () => {
     // The 履歴書: the name family name first with its reading, the address, the history from the
     // resume, and the letter's body; the photo, date of birth and gender left empty and labelled.
     const formXml = await (
-      await JSZip.loadAsync(named(/履歴書/, 'docx'))
+      await JSZip.loadAsync(named(/履歴書_定型/, 'docx'))
     )
       .file('word/document.xml')!
       .async('string');
     // The PDF's text comes out in runs, split between Japanese words: compared without spaces.
     const squash = (text: string) => text.replace(/\s+/g, '');
     const formPdf = squash(
-      readPdfRuns(named(/履歴書/, 'pdf'))
+      readPdfRuns(named(/履歴書_定型/, 'pdf'))
         .flat()
         .join(''),
     );

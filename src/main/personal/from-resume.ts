@@ -49,7 +49,7 @@ export function toMonth(text: string): string {
 
 /** "Present", "current" and the like in a resume's end date. */
 const NOW =
-  /^(?:present|current|now|today|ongoing|actual(?:idad)?|presente|hoy|aujourd'hui|heute|atual|attuale|настоящее|至今|现在|現在)/iu;
+  /^(?:present|current|now|today|ongoing|actual(?:idad)?|presente|hoy|aujourd'hui|heute|atual|attuale|настоящее|至今|现在|現在|在学中|在籍中)/iu;
 
 /** Whether a resume's end date says the person is still there. */
 export const isPresent = (text: string) => NOW.test(text.trim());

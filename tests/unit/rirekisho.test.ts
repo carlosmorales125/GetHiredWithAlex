@@ -150,6 +150,50 @@ describe('rirekishoOf', () => {
     expect(rows(history)).not.toContain('||現在に至る');
   });
 
+  it('never claims a degree finished or a job left when the end date says otherwise or cannot be read', () => {
+    const school = resume.education[0]!;
+    const { history } = rirekishoOf({
+      resume: {
+        ...resume,
+        work: [
+          { ...resume.work[1]!, end: 'sometime' },
+          { ...resume.work[0]!, company: 'Initech', start: '2022-01', end: '在籍中' },
+        ],
+        education: [
+          { ...school, end: '在学中' },
+          { ...school, institution: '京都大学', start: '2015-04', end: 'expected 2027' },
+          { ...school, institution: '大阪大学', start: '2016-04', end: '2020年3月卒業予定' },
+          { ...school, institution: '名古屋大学', start: '2017-04', end: 'someday' },
+          { ...school, institution: '九州大学', start: '2018-04', end: 'Present' },
+        ],
+      },
+      letter,
+      person,
+      today,
+    });
+    const lines = rows(history);
+    expect(lines).toEqual([
+      '||学歴',
+      '2014|4|東京大学 工学部 入学',
+      '2015|4|京都大学 工学部 入学',
+      '2016|4|大阪大学 工学部 入学',
+      '2017|4|名古屋大学 工学部 入学',
+      '2018|4|九州大学 工学部 入学',
+      '2027||京都大学 工学部 学士 卒業見込み',
+      '||東京大学 工学部 学士 在学中',
+      '||九州大学 工学部 学士 在学中',
+      '||職歴',
+      '2018|4|Globex 入社',
+      '||Software Engineer',
+      '2022|1|Initech 入社',
+      '||バックエンドエンジニア',
+      '||現在に至る',
+      '||以上',
+    ]);
+    // An expected date already past, or an end that can't be read: no 卒業 and no 退社 at all.
+    expect(lines.join('\n')).not.toMatch(/大阪大学.*卒業|名古屋大学.*卒業|退社/);
+  });
+
   it('puts entries without a readable date last, never guessing one', () => {
     const { history } = rirekishoOf({
       resume: {
@@ -209,6 +253,16 @@ describe('rirekishoOf', () => {
     expect(text.endsWith('文です。')).toBe(true);
     expect(long.join('').startsWith(text)).toBe(true);
     expect(motivation).toHaveLength(1);
+  });
+
+  it('leaves the box empty rather than cut a sentence in two', () => {
+    const { motivation } = rirekishoOf({
+      resume,
+      letter: { ...letter, paragraphs: ['あ'.repeat(400) + '。'] },
+      person,
+      today,
+    });
+    expect(motivation).toEqual([]);
   });
 
   it('leaves 本人希望記入欄 empty, and dates the form today', () => {
@@ -271,6 +325,15 @@ describe('rirekishoPersonFor', () => {
     ]) {
       expect(rirekishoPersonFor(profile, answers, null).person.addressReading).toBe('');
     }
+    // Not a reading saved before the address last changed: it may be the old address's.
+    const moved = { ...tokyo, updatedAt: 10 };
+    expect(
+      rirekishoPersonFor(
+        [...profile.filter((entry) => entry !== tokyo), moved],
+        [{ ...answer('住所（ふりがな）', reading), updatedAt: 5 }],
+        null,
+      ).person.addressReading,
+    ).toBe('');
     // Also from Your details' own questions.
     expect(
       rirekishoPersonFor(

@@ -16,11 +16,13 @@ const KANA_ONLY = /^[\p{Script=Hiragana}\p{Script=Katakana}ー・\s\d\-－‐ー
 
 /**
  * The address's reading, only as the person gave it: their own saved answer (not a draft a model
- * wrote) or a question of their own in Your details, in kana. Alex never makes a reading up.
+ * wrote) or a question of their own in Your details, in kana. Alex never makes a reading up. Only
+ * a reading saved since the address last changed: an older one may be the old address's.
  */
 function addressReadingOf(
   items: readonly PersonalItem[],
   answers: readonly SavedAnswer[],
+  since: number,
 ): { text: string; item: PersonalItem | null } {
   const asks = (question: string) => {
     const text = question.normalize('NFKC');
@@ -33,11 +35,12 @@ function addressReadingOf(
       : '';
   };
   for (const custom of ofKind(items, 'custom')) {
+    if (custom.updatedAt < since) continue;
     const text = asks(custom.data.question) ? reading(custom.data.answer) : '';
     if (text) return { text, item: custom };
   }
   for (const saved of answers) {
-    if (saved.source !== 'user' || saved.company !== null) continue;
+    if (saved.source !== 'user' || saved.company !== null || saved.updatedAt < since) continue;
     const text = asks(saved.question) ? reading(saved.answer) : '';
     if (text) return { text, item: null };
   }
@@ -77,7 +80,9 @@ export function rirekishoPersonFor(
   // Where the person lives: the address not marked as the one on their ID card, else the only one.
   const addresses = ofKind(items, 'address');
   const home = addresses.find(({ data }) => !data.registered) ?? addresses[0];
-  const reading = addressReadingOf(items, answers);
+  const reading = home
+    ? addressReadingOf(items, answers, home.updatedAt)
+    : { text: '', item: null };
   const found: RirekishoPerson = {
     name: name || basics?.name.trim() || '',
     nameReading,

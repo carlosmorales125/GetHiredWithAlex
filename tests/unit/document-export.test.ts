@@ -4,7 +4,9 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import JSZip from 'jszip';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { LANGUAGE_CODES } from '@shared/languages';
 import { exportDocuments } from '../../src/main/documents/export';
+import { documentWords } from '../../src/main/i18n';
 import type { DocumentWords } from '../../src/main/templates/blocks';
 import { nurseResume } from '../fixtures/jobs/postings';
 
@@ -49,6 +51,15 @@ const input = {
   language: 'en',
   template: 'clear' as const,
   pageSize: 'Letter' as const,
+};
+const person = {
+  name: '山田 花子',
+  nameReading: 'やまだ はなこ',
+  postalCode: '100-0001',
+  address: '東京都 千代田区 千代田 1-1',
+  addressReading: '',
+  phone: '+81 90-1234-5678',
+  email: 'hanako@example.com',
 };
 const options = () => ({
   folder,
@@ -123,15 +134,6 @@ describe('exportDocuments', () => {
   });
 
   it('writes the Japanese resume form beside them, for a job in Japan only', async () => {
-    const person = {
-      name: '山田 花子',
-      nameReading: 'やまだ はなこ',
-      postalCode: '100-0001',
-      address: '東京都 千代田区 千代田 1-1',
-      addressReading: '',
-      phone: '+81 90-1234-5678',
-      email: 'hanako@example.com',
-    };
     const result = await exportDocuments(
       { ...input, contact: { ...input.contact, name: '山田 花子' }, rirekisho: person },
       options(),
@@ -144,7 +146,9 @@ describe('exportDocuments', () => {
       'rirekisho pdf',
       'rirekisho docx',
     ]);
-    expect(readdirSync(result.folder)).toContain('山田_花子_履歴書_Peachtree_Valley_Hospital.pdf');
+    expect(readdirSync(result.folder)).toContain(
+      '山田_花子_履歴書_定型_Peachtree_Valley_Hospital.pdf',
+    );
     const page = pages[2]!.html;
     expect(page).toContain('<html lang="ja" dir="ltr">');
     expect(page).toContain('<title>山田 花子 – 履歴書</title>');
@@ -152,6 +156,28 @@ describe('exportDocuments', () => {
     // The letter's body, not its greeting.
     expect(page).toContain('I would like this job.');
     expect(page).not.toContain('Dear Hiring Manager');
+  });
+
+  it('gives every file its own name, in every document language', async () => {
+    for (const language of LANGUAGE_CODES) {
+      const own = mkdtempSync(join(tmpdir(), 'alex export '));
+      try {
+        const result = await exportDocuments(
+          {
+            ...input,
+            language,
+            contact: { ...input.contact, name: '山田 花子' },
+            rirekisho: { ...person, name: '山田 花子' },
+          },
+          { ...options(), folder: own, words: documentWords },
+        );
+        const paths = result.files.map(({ path }) => path);
+        expect(new Set(paths).size, language).toBe(6);
+        expect(readdirSync(result.folder), language).toHaveLength(6);
+      } finally {
+        rmSync(own, { recursive: true, force: true });
+      }
+    }
   });
 
   it('replaces the files when the documents change', async () => {

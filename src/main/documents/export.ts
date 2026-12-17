@@ -84,6 +84,25 @@ export async function exportDocuments(
     },
   ] as const;
   const files: ExportedFile[] = [];
+  /**
+   * A file name no other file of this export has, even where two documents share a word (the
+   * Japanese for "resume" is 履歴書): the document's kind is added until it is unique. Compared
+   * without case, as Windows and macOS do.
+   */
+  const nameFor = (
+    kind: DocumentKind,
+    naming: { name: string; document: string; company: string },
+    extension: FileFormat,
+  ) => {
+    const taken = (path: string) =>
+      files.some((file) => file.path.toLowerCase() === path.toLowerCase());
+    let path = join(folder, documentFileName(naming, extension));
+    for (let tries = 1; taken(path); tries++) {
+      const document = [naming.document, ...Array<string>(tries).fill(kind)].join(' ');
+      path = join(folder, documentFileName({ ...naming, document }, extension));
+    }
+    return path;
+  };
   for (const { kind, document, blocks } of documents) {
     const naming = { name: input.contact.name, document, company: input.job.company };
     const page = {
@@ -95,11 +114,11 @@ export async function exportDocuments(
       kind,
       layout: kind === 'letter' ? (input.letterLayout ?? null) : null,
     };
-    const pdf = join(folder, documentFileName(naming, 'pdf'));
+    const pdf = nameFor(kind, naming, 'pdf');
     const fontCss = await options.fontCss(textOf(blocks).join('\n'), input.language);
     await options.printPdf(documentHtml(blocks, { ...page, fontCss }), pdf);
     files.push({ kind, format: 'pdf', path: pdf });
-    const docx = join(folder, documentFileName(naming, 'docx'));
+    const docx = nameFor(kind, naming, 'docx');
     await writeFile(docx, await documentDocx(blocks, page));
     files.push({ kind, format: 'docx', path: docx });
   }
@@ -113,13 +132,14 @@ export async function exportDocuments(
     });
     const name = input.rirekisho.name.trim() || input.contact.name.trim();
     const document = RIREKISHO_LABELS.document;
-    const naming = { name, document, company: input.job.company };
+    // A file-name word of its own: the Japanese resume is also called 履歴書.
+    const naming = { name, document: RIREKISHO_LABELS.fileName, company: input.job.company };
     const title = [name, document].filter(Boolean).join(' – ');
-    const pdf = join(folder, documentFileName(naming, 'pdf'));
+    const pdf = nameFor('rirekisho', naming, 'pdf');
     const fontCss = await options.fontCss(rirekishoText(form), 'ja');
     await options.printPdf(rirekishoHtml(form, { fontCss, title }), pdf);
     files.push({ kind: 'rirekisho', format: 'pdf', path: pdf });
-    const docx = join(folder, documentFileName(naming, 'docx'));
+    const docx = nameFor('rirekisho', naming, 'docx');
     await writeFile(docx, await rirekishoDocx(form, { title }));
     files.push({ kind: 'rirekisho', format: 'docx', path: docx });
   }

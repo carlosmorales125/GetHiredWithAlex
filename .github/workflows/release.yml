@@ -107,7 +107,15 @@ jobs:
           AZURE_SIGNING_ENDPOINT: ${{ matrix.os == 'windows-latest' && secrets.AZURE_SIGNING_ENDPOINT || '' }}
           AZURE_SIGNING_ACCOUNT: ${{ matrix.os == 'windows-latest' && secrets.AZURE_SIGNING_ACCOUNT || '' }}
           AZURE_CERTIFICATE_PROFILE: ${{ matrix.os == 'windows-latest' && secrets.AZURE_CERTIFICATE_PROFILE || '' }}
-        run: pnpm exec electron-builder --config electron-builder.config.mjs ${{ matrix.platform }} --publish always
+        # A secret that isn't set arrives as an empty variable, and electron-builder reads an empty
+        # CSC_LINK as a path (the working folder). Unset them, so a build without certificates is
+        # simply unsigned.
+        shell: bash
+        run: |
+          for name in CSC_LINK CSC_KEY_PASSWORD APPLE_API_KEY_ID APPLE_API_ISSUER; do
+            if [ -z "${!name}" ]; then unset "$name"; fi
+          done
+          pnpm exec electron-builder --config electron-builder.config.mjs ${{ matrix.platform }} --publish always
 
   checksums:
     needs: build

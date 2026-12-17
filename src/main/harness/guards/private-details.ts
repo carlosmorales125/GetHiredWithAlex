@@ -32,6 +32,10 @@ const FORBIDDEN: readonly string[] = [
   'born',
   'dob',
   'd o b',
+  'birthday',
+  'blood group',
+  'height',
+  'weight',
   'place of birth',
   'age',
   'social security',
@@ -224,27 +228,32 @@ const FORBIDDEN: readonly string[] = [
 ];
 const BORN =
   /^(?:born|née?|geboren|nacid[oa]|nascid[oa]|родил(?:ся|ась)|lahir)(?:\s+\p{L}+)?\s+\d/iu;
-/** Colons read in a segment: enough for any label, so a long line isn't read for minutes. */
-const MOST_COLONS = 8;
+/**
+ * The most characters a label can have. Only this much text before a colon is read as its label,
+ * so a long line with many colons is read quickly, and a label after any number of colons is
+ * still found.
+ */
+const LONGEST_LABEL = 100;
 
 /**
  * The value of a "label: value" segment whose label Alex never sends on, or null: the labels
  * above, or any country pack's ID and sensitive labels (`namesPackLabel`). Every colon may end
- * the label, and the label may start at the segment's start or after any colon before it, so
- * "Q1: Religion: …", "Personal details: Aadhaar: …" and "Religion (10:30): …" all count.
+ * the label, and the label may start at the segment's start, after any colon before it, or (in
+ * running text) up to `LONGEST_LABEL` characters before it, so "Q1: Religion: …", "Personal
+ * details: Aadhaar: …" and "Religion (10:30): …" all count.
  */
 function forbiddenValue(segment: string): string | null {
   const folded = segment.normalize('NFKC').replace(/[’`´]/g, "'");
-  const colons: number[] = [];
-  for (let at = folded.search(/[:：]/); at !== -1 && colons.length < MOST_COLONS;) {
-    colons.push(at);
-    const next = folded.slice(at + 1).search(/[:：]/);
-    at = next === -1 ? -1 : at + 1 + next;
-  }
-  for (const [end, colon] of colons.entries())
-    for (const start of [0, ...colons.slice(0, end).map((at) => at + 1)])
+  const colons = [...folded.matchAll(/[:：]/g)].map(({ index }) => index);
+  for (const [end, colon] of colons.entries()) {
+    const earliest = Math.max(0, colon - LONGEST_LABEL);
+    const starts = new Set([earliest]);
+    for (let before = end - 1; before >= 0 && colons[before]! + 1 >= earliest; before--)
+      starts.add(colons[before]! + 1);
+    for (const start of starts)
       if (namesPackLabel(folded.slice(start, colon), undefined, FORBIDDEN))
         return folded.slice(colon + 1).trim();
+  }
   return null;
 }
 

@@ -640,8 +640,8 @@ const isField = (control: Control | undefined) =>
     control.tag === 'textarea' ||
     (control.tag === 'input' && VALUE_INPUTS.has(control.type ?? '')));
 
-/** Arabic letters written in more than one way, as one. */
-const compare = (text: string) => normalizeLabel(text).replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي');
+/** A name as words are compared; `normalizeLabel` folds Arabic letters written several ways. */
+const compare = (text: string) => normalizeLabel(text);
 
 const UNSPACED = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u;
 const WORD = /[\p{L}\p{M}\p{N}]/u;

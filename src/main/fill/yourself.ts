@@ -1,6 +1,13 @@
 import { COUNTRY_PACKS, type CountryCode, type CountryPack } from '@shared/countries';
 import type { LanguageCode } from '@shared/languages';
-import { FIELD_LABELS, fieldKey, holds, normalizeLabel, YES_NO } from './field-labels';
+import {
+  FIELD_LABELS,
+  fieldKey,
+  foldedPattern,
+  holds,
+  normalizeLabel,
+  YES_NO,
+} from './field-labels';
 import type { FormField } from './resolve';
 import { scriptOf } from '../harness/guards/script';
 
@@ -236,11 +243,13 @@ const LIST_MARK =
 /** Where a label holds several: "Religion & Caste", "Religion/Caste", "国籍・在留資格". */
 const JOINS = /[&,、;+/・]|\s[-–—]\s|-/u;
 /** Words for "and" and "or" between two labels, in the app's languages. */
-const CONJUNCTIONS =
-  /\s(?:and|or|y|e|o|u|ou|et|und|oder|и|или|dan|atau|và|hoặc|و|أو|او|और|या|एवं|व|आणि|किंवा|اور|یا|এবং|ও|বা|మరియు|లేదా)\s/u;
+const CONJUNCTIONS = foldedPattern(
+  /\s(?:and|or|y|e|o|u|ou|et|und|oder|и|или|dan|atau|và|hoặc|و|أو|او|और|या|एवं|व|आणि|किंवा|اور|یا|এবং|ও|বা|మరియు|లేదా)\s/u,
+);
 /** A possessive or qualifier before a label: "Your religion", "My caste", "आपका धर्म". */
-const QUALIFIER =
-  /^(?:your|my|the|his|her|their|applicant'?s?|candidate'?s?|current|present|tu|su|mi|sus|votre|ton|ta|mon|ma|ihr|ihre|dein|deine|mein|meine|seu|sua|meu|minha|ваш|ваша|ваше|мой|моя|моё|आपका|आपकी|आपके|मेरा|मेरी|तुमचा|तुमची|మీ|తమ|আপনার|আমার|آپ کا|آپ کی|میرا|میری)\s+/u;
+const QUALIFIER = foldedPattern(
+  /^(?:your|my|the|his|her|their|applicant'?s?|candidate'?s?|current|present|tu|su|mi|sus|votre|ton|ta|mon|ma|ihr|ihre|dein|deine|mein|meine|seu|sua|meu|minha|ваш|ваша|ваше|мой|моя|моё|आपका|आपकी|आपके|मेरा|मेरी|तुमचा|तुमची|మీ|తమ|আপনার|আমার|آپ کا|آپ کی|میرا|میری)\s+/u,
+);
 /** A qualifier after a label: "agama anda", "giới tính của bạn". */
 const AFTER_QUALIFIER = /\s+(?:anda|kamu|saya|của bạn|của tôi)$/u;
 /** What a label may end with after an ID's name: "Aadhaar Card No.", "Passport details", "番号". */

@@ -362,5 +362,8 @@
     "notYet": "Alex unterstützt Bewerbungen in {country} noch nicht vollständig. Adressen und Telefonnummern funktionieren, aber andere Fragen in den dortigen Formularen bleiben möglicherweise Ihnen überlassen.",
     "unchecked": "Diese Angaben für {country} wurden noch nicht von jemandem geprüft, der dort lebt.",
     "report": "Problem melden"
+  },
+  "phone": {
+    "check": "Das sieht nicht wie eine Telefonnummer für dieses Land aus: {country}. Prüfen Sie die Nummer, oder beginnen Sie sie mit + und der Landesvorwahl."
   }
 }

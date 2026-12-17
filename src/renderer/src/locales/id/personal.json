@@ -362,5 +362,8 @@
     "notYet": "Alex belum sepenuhnya mendukung lamaran kerja di {country}. Alamat dan nomor telepon berfungsi, tetapi pertanyaan lain di formulir di sana mungkin dibiarkan untuk Anda isi.",
     "unchecked": "Detail untuk {country} ini belum diperiksa oleh orang yang tinggal di sana.",
     "report": "Laporkan masalah"
+  },
+  "phone": {
+    "check": "Ini tidak tampak seperti nomor telepon untuk negara ini: {country}. Periksa kembali, atau awali dengan + dan kode negara."
   }
 }

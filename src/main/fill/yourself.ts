@@ -26,6 +26,8 @@ function withoutLatinAccents(text: string): string {
 
 /** Characters that are never seen (soft hyphens, zero-width spaces, joiners, direction marks). */
 const IGNORABLE = /\p{Default_Ignorable_Code_Point}/gu;
+/** Hyphens between letters, read as spaces too: "Date-of-Birth" is "Date of Birth". */
+const JOINED = /(?<=\p{L})[-\u2010\u2011](?=\p{L})/gu;
 /**
  * An ordinal list mark at any word start, after a colon too ("1º ", "2ª ", "1° ", "1.º ",
  * "Dados pessoais: 1º "), or a number abbreviation: "N" and an ordinal sign or a degree sign
@@ -95,7 +97,14 @@ function lettersAsLetters(text: string): string {
  * Any other "°" stays punctuation, which `normalizeLabel` makes a space.
  */
 export function readSymbols(label: string): string[] {
-  if (/^\p{ASCII}*$/u.test(label)) return [label];
+  const readings = symbolReadings(label);
+  // Hyphens between letters: "Date-of-Birth" is also read "Date of Birth".
+  for (const reading of [...readings]) readings.add(reading.replace(JOINED, ' '));
+  return [...readings];
+}
+
+function symbolReadings(label: string): Set<string> {
+  if (/^\p{ASCII}*$/u.test(label)) return new Set([label]);
   const readings = new Set<string>();
   for (const visible of new Set([label.replace(IGNORABLE, ''), label.replace(IGNORABLE, ' ')])) {
     readings.add(
@@ -113,7 +122,7 @@ export function readSymbols(label: string): string[] {
           ),
         );
   }
-  return [...readings];
+  return readings;
 }
 
 /**

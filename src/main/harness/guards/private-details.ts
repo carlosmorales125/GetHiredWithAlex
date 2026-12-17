@@ -311,7 +311,9 @@ export function removeForbidden(text: string): string {
           waiting -= 1;
           return false;
         }
-        return !readSymbols(segment).some((reading) => BORN.test(reading));
+        // The segment as written too: the readings take out ordinals, and "1º de janeiro" is a day.
+        const visible = segment.replace(/\p{Default_Ignorable_Code_Point}/gu, '');
+        return ![visible, ...readSymbols(segment)].some((reading) => BORN.test(reading));
       });
       if (kept.length === segments.length) return [line];
       return kept.some(Boolean) ? [kept.join(' | ')] : [];

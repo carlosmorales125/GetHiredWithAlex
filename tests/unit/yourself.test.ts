@@ -143,3 +143,10 @@ describe('labelLanguage on a Japanese posting', () => {
     expect(labelLanguage('Full name', 'ja', null)).toBe('ja');
   });
 });
+
+describe('yourselfReason, labels joined by hyphens', () => {
+  it('leaves a hyphenated birth date or marital status to the person', () => {
+    expect(yourselfReason('Date-of-Birth', 'en', 'JP')).toBe('sensitive');
+    expect(yourselfReason('Marital-Status', 'en', 'BR')).toBe('sensitive');
+  });
+});

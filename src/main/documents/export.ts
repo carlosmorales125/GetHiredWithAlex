@@ -13,9 +13,17 @@ import {
 } from '../templates/blocks';
 import { documentDocx } from '../templates/docx';
 import { documentHtml, type Template } from '../templates/html';
+import {
+  RIREKISHO_LABELS,
+  rirekishoDocx,
+  rirekishoHtml,
+  rirekishoOf,
+  rirekishoText,
+  type RirekishoPerson,
+} from '../templates/rirekisho';
 import { documentFileName, folderName } from './file-names';
 
-export type DocumentKind = 'resume' | 'letter';
+export type DocumentKind = 'resume' | 'letter' | 'rirekisho';
 export type FileFormat = 'pdf' | 'docx';
 export interface ExportedFile {
   kind: DocumentKind;
@@ -38,6 +46,8 @@ export interface ExportInput {
   letterLayout?: LetterLayout | null;
   /** What the job's country expects on a resume and Alex never keeps, left empty for the person. */
   spots?: readonly ResumeSpot[];
+  /** For a job in Japan: the person on the Japanese resume form (履歴書), written beside the others. */
+  rirekisho?: RirekishoPerson | null;
 }
 
 export interface ExportOptions {
@@ -92,6 +102,26 @@ export async function exportDocuments(
     const docx = join(folder, documentFileName(naming, 'docx'));
     await writeFile(docx, await documentDocx(blocks, page));
     files.push({ kind, format: 'docx', path: docx });
+  }
+  if (input.rirekisho) {
+    // Filled in code only, from the approved documents and the person's own details.
+    const form = rirekishoOf({
+      resume: input.resume,
+      letter: input.letter,
+      person: input.rirekisho,
+      today: new Date(),
+    });
+    const name = input.rirekisho.name.trim() || input.contact.name.trim();
+    const document = RIREKISHO_LABELS.document;
+    const naming = { name, document, company: input.job.company };
+    const title = [name, document].filter(Boolean).join(' – ');
+    const pdf = join(folder, documentFileName(naming, 'pdf'));
+    const fontCss = await options.fontCss(rirekishoText(form), 'ja');
+    await options.printPdf(rirekishoHtml(form, { fontCss, title }), pdf);
+    files.push({ kind: 'rirekisho', format: 'pdf', path: pdf });
+    const docx = join(folder, documentFileName(naming, 'docx'));
+    await writeFile(docx, await rirekishoDocx(form, { title }));
+    files.push({ kind: 'rirekisho', format: 'docx', path: docx });
   }
   return { folder, files };
 }

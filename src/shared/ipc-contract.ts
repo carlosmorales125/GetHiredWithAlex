@@ -25,6 +25,7 @@ import {
   applicationAnswerSchema,
   applicationIdSchema,
   applicationSummarySchema,
+  FILE_KINDS,
   NOTES_MAX,
   userStatusSchema,
   documentVersionSchema,
@@ -59,7 +60,7 @@ import { workerStatusSchema } from './worker-protocol';
 
 const applicationFileSchema = z.strictObject({
   id: applicationIdSchema,
-  kind: z.enum(['resume', 'letter']),
+  kind: z.enum(FILE_KINDS),
   format: z.enum(['pdf', 'docx']),
 });
 const supportChoiceSchema = z.enum(SUPPORT_CHOICES);

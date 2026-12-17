@@ -7,6 +7,8 @@ import { z } from 'zod';
 import {
   APPLICATION_STATUSES,
   applicationQuestionSchema,
+  FILE_KINDS,
+  type FileKind,
   fillLogEntrySchema,
   NOTES_MAX,
   type ApplicationCost,
@@ -78,7 +80,7 @@ const filesSchema = z.union([
     folder: z.string(),
     files: z.array(
       z.object({
-        kind: z.enum(['resume', 'letter']),
+        kind: z.enum(FILE_KINDS),
         format: z.enum(['pdf', 'docx']),
         path: z.string(),
       }),
@@ -321,7 +323,7 @@ export class ApplicationService {
   }
 
   /** Where one of the application's files is, if it was written. */
-  fileOf(id: string, kind: 'resume' | 'letter', format: 'pdf' | 'docx'): string | null {
+  fileOf(id: string, kind: FileKind, format: 'pdf' | 'docx'): string | null {
     const row = this.row(id);
     const files = row && filesOf(row);
     if (!files || !('files' in files)) return null;

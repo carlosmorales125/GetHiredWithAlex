@@ -51,6 +51,9 @@ export function toMonth(text: string): string {
 const NOW =
   /^(?:present|current|now|today|ongoing|actual(?:idad)?|presente|hoy|aujourd'hui|heute|atual|attuale|настоящее|至今|现在|現在)/iu;
 
+/** Whether a resume's end date says the person is still there. */
+export const isPresent = (text: string) => NOW.test(text.trim());
+
 const POSTAL = /^(.*?)\s*\b(\d{4,6}(?:-\d{4})?|[A-Z]\d[A-Z] ?\d[A-Z]\d)$/;
 
 /** "1420 Juniper Street, Apt 3B, Decatur, GA 30030" in its parts. */

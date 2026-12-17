@@ -304,7 +304,8 @@ test.describe('Japan', () => {
       );
     });
     const userData = await app.evaluate(({ app: electron }) => electron.getPath('userData'));
-    // Main writes the four files once the documents are approved.
+    // Main writes the six files once the documents are approved: the resume, the letter and the
+    // Japanese resume form (履歴書), each as PDF and Word.
     const files = join(userData, 'files');
     const listed = () => {
       const name = existsSync(files)
@@ -312,7 +313,7 @@ test.describe('Japan', () => {
         : undefined;
       return name ? readdirSync(join(files, name)).map((file) => join(files, name, file)) : [];
     };
-    await expect.poll(() => listed().filter((file) => /\.(pdf|docx)$/.test(file))).toHaveLength(4);
+    await expect.poll(() => listed().filter((file) => /\.(pdf|docx)$/.test(file))).toHaveLength(6);
     const named = (kind: RegExp, extension: string) => {
       const path = listed().find(
         (file) => kind.test(basename(file)) && file.endsWith(`.${extension}`),
@@ -338,6 +339,58 @@ test.describe('Japan', () => {
       .file('word/document.xml')!
       .async('string');
     expect(letterXml).not.toContain('Date of birth');
+
+    // The 履歴書: the name family name first with its reading, the address, the history from the
+    // resume, and the letter's body; the photo, date of birth and gender left empty and labelled.
+    const formXml = await (
+      await JSZip.loadAsync(named(/履歴書/, 'docx'))
+    )
+      .file('word/document.xml')!
+      .async('string');
+    // The PDF's text comes out in runs, split between Japanese words: compared without spaces.
+    const squash = (text: string) => text.replace(/\s+/g, '');
+    const formPdf = squash(
+      readPdfRuns(named(/履歴書/, 'pdf'))
+        .flat()
+        .join(''),
+    );
+    for (const text of [squash(formXml), formPdf]) {
+      for (const value of [
+        '山田 花子',
+        'やまだ はなこ',
+        '〒100-0001',
+        '千代田区',
+        '学歴',
+        '入学',
+        '職歴',
+        '以上',
+        'I would like to bring my experience to your team.',
+        '写真をはる位置',
+        '生年月日',
+        '※性別',
+      ]) {
+        expect(text, value).toContain(squash(value));
+      }
+      // Nothing Alex never keeps, though the person once saved a US gender answer.
+      for (const value of ['female', '女性', '男性', 'DearHiringManager', 'Sincerely']) {
+        expect(text, value).not.toContain(value);
+      }
+    }
+    // The history in date order, from the resume's own entries.
+    expect(formPdf).toContain(
+      squash(
+        '2013 Texas State University Computer Science 入学 2017 Texas State University ' +
+          'Computer Science B.S. 卒業 職歴 2017 7 Bluebonnet Apps LLC 入社',
+      ),
+    );
+    expect(formPdf).toContain(
+      squash('Lantern Freight Systems 入社 Senior Software Engineer 現在に至る 以上'),
+    );
+
+    // The review lists them with the others.
+    const documents = page.getByRole('region', { name: 'Your documents' });
+    await expect(documents.getByText('Rirekisho (Japanese resume form), PDF')).toBeVisible();
+    await expect(documents.getByText('Rirekisho (Japanese resume form), Word')).toBeVisible();
   });
 });
 

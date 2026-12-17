@@ -122,6 +122,38 @@ describe('exportDocuments', () => {
     expect(pages[0]!.html).not.toContain('class="spot');
   });
 
+  it('writes the Japanese resume form beside them, for a job in Japan only', async () => {
+    const person = {
+      name: '山田 花子',
+      nameReading: 'やまだ はなこ',
+      postalCode: '100-0001',
+      address: '東京都 千代田区 千代田 1-1',
+      addressReading: '',
+      phone: '+81 90-1234-5678',
+      email: 'hanako@example.com',
+    };
+    const result = await exportDocuments(
+      { ...input, contact: { ...input.contact, name: '山田 花子' }, rirekisho: person },
+      options(),
+    );
+    expect(result.files.map(({ kind, format }) => `${kind} ${format}`)).toEqual([
+      'resume pdf',
+      'resume docx',
+      'letter pdf',
+      'letter docx',
+      'rirekisho pdf',
+      'rirekisho docx',
+    ]);
+    expect(readdirSync(result.folder)).toContain('山田_花子_履歴書_Peachtree_Valley_Hospital.pdf');
+    const page = pages[2]!.html;
+    expect(page).toContain('<html lang="ja" dir="ltr">');
+    expect(page).toContain('<title>山田 花子 – 履歴書</title>');
+    expect(page).toContain('/* fonts */');
+    // The letter's body, not its greeting.
+    expect(page).toContain('I would like this job.');
+    expect(page).not.toContain('Dear Hiring Manager');
+  });
+
   it('replaces the files when the documents change', async () => {
     await exportDocuments(input, options());
     await exportDocuments({ ...input, letter: { ...input.letter, closing: 'Best,' } }, options());

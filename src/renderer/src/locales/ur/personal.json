@@ -172,9 +172,29 @@
     },
     "address": {
       "street": "گلی کا پتہ",
+      "area": {
+        "neighborhood": "محلہ",
+        "district": "ضلع",
+        "suburb": "مضافات",
+        "village_township": "گاؤں یا قصبہ",
+        "locality": "علاقہ"
+      },
       "city": "شہر",
-      "region": "ریاست یا علاقہ",
-      "postalCode": "ZIP یا پوسٹل کوڈ",
+      "region": {
+        "state": "ریاست",
+        "province": "صوبہ",
+        "prefecture": "پریفیکچر",
+        "county": "کاؤنٹی",
+        "emirate": "امارت",
+        "district": "ضلع",
+        "region": "خطہ"
+      },
+      "postalCode": {
+        "zip": "زپ کوڈ",
+        "postal": "پوسٹل کوڈ",
+        "pin": "پن کوڈ",
+        "eircode": "Eircode"
+      },
       "country": "ملک"
     },
     "link": {

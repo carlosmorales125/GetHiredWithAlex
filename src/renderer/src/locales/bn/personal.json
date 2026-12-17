@@ -172,9 +172,29 @@
     },
     "address": {
       "street": "রাস্তার ঠিকানা",
+      "area": {
+        "neighborhood": "এলাকা",
+        "district": "জেলা",
+        "suburb": "শহরতলি",
+        "village_township": "গ্রাম বা টাউনশিপ",
+        "locality": "স্থানীয় এলাকা"
+      },
       "city": "শহর",
-      "region": "রাজ্য বা অঞ্চল",
-      "postalCode": "ZIP বা পোস্ট কোড",
+      "region": {
+        "state": "রাজ্য",
+        "province": "প্রদেশ",
+        "prefecture": "প্রিফেকচার",
+        "county": "কাউন্টি",
+        "emirate": "আমিরাত",
+        "district": "জেলা",
+        "region": "অঞ্চল"
+      },
+      "postalCode": {
+        "zip": "জিপ কোড",
+        "postal": "পোস্টাল কোড",
+        "pin": "পিন কোড",
+        "eircode": "Eircode"
+      },
       "country": "দেশ"
     },
     "link": {

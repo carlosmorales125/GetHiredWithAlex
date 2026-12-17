@@ -39,8 +39,10 @@ export const FIELD_SPECS: Record<PersonalKind, FieldSpec[]> = {
     choice('label', PHONE_LABELS, 'phoneLabel'),
     { key: 'primary', type: 'check' },
   ],
+  // The address editor takes its fields and their order from the address's country.
   address: [
     { key: 'street', type: 'text' },
+    { key: 'area', type: 'text' },
     { key: 'city', type: 'text' },
     { key: 'region', type: 'text' },
     { key: 'postalCode', type: 'text' },

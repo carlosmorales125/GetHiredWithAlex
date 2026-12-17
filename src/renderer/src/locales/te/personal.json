@@ -172,9 +172,29 @@
     },
     "address": {
       "street": "వీధి చిరునామా",
+      "area": {
+        "neighborhood": "కాలనీ",
+        "district": "జిల్లా",
+        "suburb": "శివారు ప్రాంతం",
+        "village_township": "గ్రామం లేదా టౌన్‌షిప్",
+        "locality": "స్థానిక ప్రాంతం"
+      },
       "city": "నగరం",
-      "region": "రాష్ట్రం లేదా ప్రాంతం",
-      "postalCode": "ZIP లేదా పిన్ కోడ్",
+      "region": {
+        "state": "రాష్ట్రం",
+        "province": "ప్రావిన్స్",
+        "prefecture": "ప్రిఫెక్చర్",
+        "county": "కౌంటీ",
+        "emirate": "ఎమిరేట్",
+        "district": "జిల్లా",
+        "region": "ప్రాంతం"
+      },
+      "postalCode": {
+        "zip": "ZIP కోడ్",
+        "postal": "పోస్టల్ కోడ్",
+        "pin": "పిన్ కోడ్",
+        "eircode": "Eircode"
+      },
       "country": "దేశం"
     },
     "link": {

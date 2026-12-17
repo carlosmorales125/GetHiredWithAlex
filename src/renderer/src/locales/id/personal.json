@@ -172,9 +172,29 @@
     },
     "address": {
       "street": "Alamat jalan",
+      "area": {
+        "neighborhood": "Lingkungan",
+        "district": "Distrik",
+        "suburb": "Pinggiran kota",
+        "village_township": "Desa atau kelurahan",
+        "locality": "Lokalitas"
+      },
       "city": "Kota",
-      "region": "Provinsi atau wilayah",
-      "postalCode": "Kode pos",
+      "region": {
+        "state": "Negara bagian",
+        "province": "Provinsi",
+        "prefecture": "Prefektur",
+        "county": "Kabupaten",
+        "emirate": "Emirat",
+        "district": "Distrik",
+        "region": "Wilayah"
+      },
+      "postalCode": {
+        "zip": "Kode ZIP",
+        "postal": "Kode pos",
+        "pin": "Kode PIN",
+        "eircode": "Eircode"
+      },
       "country": "Negara"
     },
     "link": {

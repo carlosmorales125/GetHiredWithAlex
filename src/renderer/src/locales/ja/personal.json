@@ -172,9 +172,29 @@
     },
     "address": {
       "street": "番地・建物名",
+      "area": {
+        "neighborhood": "町名・地区",
+        "district": "区",
+        "suburb": "郊外",
+        "village_township": "町・村",
+        "locality": "地域"
+      },
       "city": "市区町村",
-      "region": "都道府県・州",
-      "postalCode": "郵便番号",
+      "region": {
+        "state": "州",
+        "province": "省",
+        "prefecture": "都道府県",
+        "county": "郡",
+        "emirate": "首長国",
+        "district": "地区",
+        "region": "地方"
+      },
+      "postalCode": {
+        "zip": "ZIPコード",
+        "postal": "郵便番号",
+        "pin": "PINコード",
+        "eircode": "Eircode"
+      },
       "country": "国"
     },
     "link": {

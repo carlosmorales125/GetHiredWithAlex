@@ -172,9 +172,29 @@
     },
     "address": {
       "street": "Улица, дом, квартира",
+      "area": {
+        "neighborhood": "Район",
+        "district": "Округ",
+        "suburb": "Пригород",
+        "village_township": "Деревня или посёлок",
+        "locality": "Населённый пункт"
+      },
       "city": "Город",
-      "region": "Штат или регион",
-      "postalCode": "Почтовый индекс",
+      "region": {
+        "state": "Штат",
+        "province": "Провинция",
+        "prefecture": "Префектура",
+        "county": "Графство",
+        "emirate": "Эмират",
+        "district": "Округ",
+        "region": "Регион"
+      },
+      "postalCode": {
+        "zip": "ZIP-код",
+        "postal": "Почтовый индекс",
+        "pin": "PIN-код",
+        "eircode": "Eircode"
+      },
       "country": "Страна"
     },
     "link": {

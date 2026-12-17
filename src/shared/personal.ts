@@ -66,9 +66,11 @@ export const personalKinds = {
   }),
   address: z.strictObject({
     street: text(300),
+    area: text(200),
     city: text(200),
     region: text(200),
     postalCode: text(30),
+    /** An ISO country code; older items hold the country's name as typed. */
     country: text(100),
   }),
   link: z.strictObject({

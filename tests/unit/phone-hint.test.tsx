@@ -6,8 +6,9 @@ import { startI18n } from '../../src/renderer/src/i18n';
 vi.mock('@/lib/appearance', () => ({
   useAppearance: () => ({ language: 'en', homeCountry: 'DE' }),
 }));
+const addresses = vi.hoisted(() => ({ country: 'jp' }));
 vi.mock('@/lib/queries', () => ({
-  usePersonal: () => ({ data: [{ kind: 'address', data: { country: 'jp' } }] }),
+  usePersonal: () => ({ data: [{ kind: 'address', data: { country: addresses.country } }] }),
 }));
 
 const { ItemFields } = await import('../../src/renderer/src/components/personal/item-fields');
@@ -40,4 +41,9 @@ it('says nothing for a fitting or an empty number', () => {
 it('accepts a number valid only in the home country, after the address country fails', () => {
   show('12345');
   expect(screen.queryByTestId('phone-hint')).toBeNull();
+});
+it('reads an address country written as a name, as older addresses hold it', () => {
+  addresses.country = 'Japan';
+  show('abc 1');
+  expect(screen.getByTestId('phone-hint').textContent).toContain('Japan');
 });

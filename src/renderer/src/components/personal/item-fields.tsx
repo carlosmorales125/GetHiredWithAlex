@@ -1,8 +1,11 @@
 import { useId, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { countryName } from '@shared/countries/home';
+import { addressLayout } from '@shared/countries/address';
+import { countryCodeOf } from '@shared/countries/names';
 import { checkPhone } from '@shared/countries/phone';
 import type { PersonalData, PersonalKind } from '@shared/personal';
+import { CountryField } from '@/components/country-select';
 import { fieldClass } from '@/components/settings/fields';
 import { useAppearance } from '@/lib/appearance';
 import { usePersonal } from '@/lib/queries';
@@ -18,6 +21,9 @@ export function ItemFields<K extends PersonalKind>(props: {
   onChange: (data: PersonalData<K>) => void;
 }) {
   const values = props.data as Values;
+  if (props.kind === 'address') {
+    return <AddressFields data={values} onChange={(next) => props.onChange(next as never)} />;
+  }
   return (
     <div className="mt-3 grid gap-4 @xl:grid-cols-2">
       {FIELD_SPECS[props.kind].map((spec) => (
@@ -33,16 +39,66 @@ export function ItemFields<K extends PersonalKind>(props: {
   );
 }
 
+/**
+ * An address as its country writes it: the fields and their order come from the country's own
+ * layout. A field the layout leaves out keeps what was saved in it.
+ */
+function AddressFields(props: { data: Values; onChange: (data: Values) => void }) {
+  const { t } = useTranslation('personal');
+  const { homeCountry } = useAppearance();
+  const country = typeof props.data.country === 'string' ? props.data.country : '';
+  const layout = addressLayout(countryCodeOf(country) ?? homeCountry ?? '');
+  const label = (field: string) => {
+    const types = layout.labels as Record<string, string>;
+    return t(
+      (field in types
+        ? `field.address.${field}.${types[field]}`
+        : `field.address.${field}`) as never,
+    );
+  };
+  return (
+    <div className="mt-3 grid gap-4">
+      <div className="max-w-md">
+        <CountryField
+          label={t('field.address.country')}
+          notChosen={t('notChosen')}
+          value={country}
+          onChange={(value) => props.onChange({ ...props.data, country: value })}
+        />
+      </div>
+      {layout.rows.map((row) => (
+        <div
+          key={row.join()}
+          className="grid gap-4 @xl:grid-cols-[repeat(auto-fit,minmax(10rem,1fr))]"
+        >
+          {row.map((field) => (
+            <SpecField
+              key={field}
+              kind="address"
+              spec={{ key: field, type: 'text' }}
+              label={label(field)}
+              value={props.data[field]}
+              onChange={(value) => props.onChange({ ...props.data, [field]: value })}
+            />
+          ))}
+        </div>
+      ))}
+    </div>
+  );
+}
+
 function SpecField(props: {
   kind: PersonalKind;
   spec: FieldSpec;
+  /** The label, where it doesn't come from the kind and key. */
+  label?: string;
   value: unknown;
   onChange: (value: unknown) => void;
 }) {
   const { t } = useTranslation('personal');
   const id = useId();
   const { spec } = props;
-  const label = t(`field.${props.kind}.${spec.key}` as never);
+  const label = props.label ?? t(`field.${props.kind}.${spec.key}` as never);
   const labelElement = (
     <label htmlFor={id} className="font-semibold">
       {label}
@@ -264,7 +320,7 @@ function MonthField(props: { label: string; value: string; onChange: (value: str
   );
 }
 
-/** The countries a phone number may belong to: those of the saved addresses, then the home country. */
+/** The countries a phone number may belong to: those of the saved addresses (a code or a country's name), then the home country. */
 function usePhoneCountries(): string[] {
   const { homeCountry } = useAppearance();
   const items = usePersonal().data ?? [];
@@ -272,8 +328,8 @@ function usePhoneCountries(): string[] {
   for (const item of items) {
     if (item.kind !== 'address') continue;
     const raw = (item.data as Values).country;
-    const country = typeof raw === 'string' ? raw.trim().toUpperCase() : '';
-    if (/^[A-Z]{2}$/.test(country)) found.push(country);
+    const country = typeof raw === 'string' ? countryCodeOf(raw) : null;
+    if (country) found.push(country);
   }
   if (homeCountry) found.push(homeCountry);
   return [...new Set(found)];

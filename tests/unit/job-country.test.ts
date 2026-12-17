@@ -91,7 +91,7 @@ describe('jobCountryOf, fix round 2', () => {
     expect(of('San Francisco, CA, United States')).toBe('US');
     expect(of('Portland, OR, USA')).toBe('US');
   });
-  it('lets a place of the code\'s own country win', () => {
+  it("lets a place of the code's own country win", () => {
     expect(of('Berlin, DE')).toBe('DE');
     expect(of('Hyderabad, TS')).toBe('IN');
     expect(of('Mumbai, MH')).toBe('IN');

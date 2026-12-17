@@ -7,6 +7,8 @@ import {
   packFor,
 } from '../../src/shared/countries';
 import { LANGUAGE_CODES } from '../../src/shared/languages';
+import { familyFirst } from '../../src/shared/countries/person-name';
+import type { CountryPack } from '../../src/shared/countries';
 
 describe('country packs', () => {
   it('parses every pack', () => {
@@ -52,5 +54,32 @@ describe('country packs', () => {
   it('reports coverage', () => {
     expect(coverage('ja')).toEqual({ covered: [], missing: ['JP'] });
     expect(coverage('en').covered).toContain('US');
+  });
+});
+
+describe('pack name, reading and address fields', () => {
+  it('rejects a pack missing any new field', () => {
+    for (const key of ['familyFirstLanguages', 'nameReading', 'address'] as const) {
+      const rest: Record<string, unknown> = structuredClone(COUNTRY_PACKS.US!);
+      delete rest[key];
+      expect(countryPackSchema.safeParse(rest).success).toBe(false);
+    }
+  });
+  it('gives US and IN the plain values', () => {
+    for (const code of ['US', 'IN']) {
+      const pack = packFor(code)!;
+      expect(pack.familyFirstLanguages).toEqual([]);
+      expect(pack.nameReading).toBe(false);
+      expect(pack.address).toEqual({ splitNumber: false, registered: false });
+    }
+  });
+  it('decides family-name-first by language', () => {
+    expect(familyFirst('US', 'en')).toBe(false);
+    expect(familyFirst(null, 'ja')).toBe(false);
+    const packs = {
+      JP: { ...COUNTRY_PACKS.US!, code: 'JP', familyFirstLanguages: ['ja'] } as CountryPack,
+    };
+    expect(familyFirst('JP', 'ja', packs)).toBe(true);
+    expect(familyFirst('JP', 'en', packs)).toBe(false);
   });
 });

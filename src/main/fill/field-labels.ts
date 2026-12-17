@@ -98,7 +98,7 @@ const en: Labels = {
     'ctc',
   ],
   heardAbout: ['how did you hear', 'hear about us', 'how did you find'],
-  gender: ['gender'],
+  gender: ['gender', 'sex'],
   ethnicity: ['race', 'ethnicity', 'race/ethnicity'],
   disability: ['disability'],
   veteran: ['veteran', 'protected veteran'],

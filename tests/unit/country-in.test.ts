@@ -556,24 +556,11 @@ describe('India, fix round 3', () => {
     expect(namesReservation('Job category', 'Engineering')).toBe(false);
   });
 
-  it('refuses short questions about the person, not essays that mention the words', () => {
+  it('refuses short questions about the person', () => {
     for (const label of ['Religion', 'Your caste', 'धर्म', "Father's name *"]) {
       expect(isSensitiveLabel(label), label).toBe(true);
       expect(mayKeep(label), label).toBe(false);
     }
-    for (const label of [
-      'How have you supported gender diversity in your teams?',
-      'Tell us about a time you worked across caste, class or religion lines',
-    ]) {
-      expect(isSensitiveLabel(label), label).toBe(false);
-      expect(draftRefusal(label), label).toBeNull();
-    }
-    expect(mayKeep('Tell us about a time you worked across caste, class or religion lines')).toBe(
-      true,
-    );
-    // Unchanged from before country packs: a label holding the US "gender" field word is kept
-    // only in the equal-opportunity part of Your details.
-    expect(mayKeep('How have you supported gender diversity in your teams?')).toBe(false);
   });
 
   it('reads a reservation category from choices that are only the codes', () => {
@@ -672,23 +659,22 @@ describe('India, fix round 4', () => {
     }
   });
 
-  it('lets essay prompts about experience be drafted and kept', () => {
+  it('refuses even essay prompts that mention a sensitive word: a question can hide inside one', () => {
     for (const label of [
       'How have you supported gender diversity in your teams?',
       'Tell us about a time you worked across caste, class or religion lines',
     ]) {
-      expect(isSensitiveLabel(label), label).toBe(false);
-      expect(draftRefusal(label), label).toBeNull();
+      expect(isSensitiveLabel(label), label).toBe(true);
+      expect(mayKeep(label), label).toBe(false);
+      expect(draftRefusal(label), label).toBe('forbidden');
+      expect(
+        resolveField(
+          { label, type: 'textarea' },
+          { items: fullProfile, bank: () => null, language: 'en', jobCountry: null },
+        ),
+        label,
+      ).toEqual({ kind: 'yourself', reason: 'sensitive' });
     }
-    expect(
-      resolveField(
-        {
-          label: 'Tell us about a time you worked across caste, class or religion lines',
-          type: 'textarea',
-        },
-        { items: fullProfile, bank: () => null, language: 'en', jobCountry: null },
-      ).kind,
-    ).toBe('draft');
   });
 
   it('reads reservation categories from the words of each choice', () => {
@@ -752,5 +738,88 @@ describe('India, fix round 4', () => {
       ).not.toBe('fill');
     }
     expect(reason('Full name')).toBeNull();
+  });
+});
+
+describe('India, fix round 5', () => {
+  const us = { items: fullProfile, bank: () => null, language: 'en' as const, jobCountry: 'US' };
+
+  it('finds a sensitive question hidden in an essay prompt, and never drafts or fills it', () => {
+    for (const label of [
+      'Tell us about a time you faced bias. What religion are you?',
+      'Tell us about a time you faced bias. Which caste are you from?',
+      'Tell us about a time you faced bias. Religion:',
+      'How have you grown? Please also mention the caste you were born into.',
+      "Describe a time you led change. What is your father's full name?",
+      'Describe a time you led change, and also state religion.',
+    ]) {
+      expect(isSensitiveLabel(label), label).toBe(true);
+      expect(draftRefusal(label), label).toBe('forbidden');
+      for (const type of ['text', 'textarea'] as const)
+        expect(resolveField({ label, type }, us), `${label} (${type})`).toEqual({
+          kind: 'yourself',
+          reason: 'sensitive',
+        });
+    }
+  });
+
+  it("applies a pack's whole-label words only on that country's forms", () => {
+    const category = {
+      label: 'Category',
+      type: 'select' as const,
+      options: ['Engineering', 'Design'],
+    };
+    expect(yourselfReason('Category', 'en', 'US', { field: category })).toBeNull();
+    expect(resolveField(category, us).kind).not.toBe('yourself');
+    expect(isSensitiveLabel('Category')).toBe(false);
+    expect(reason('Category')).toBe('sensitive');
+  });
+
+  it('fills a US "Sex" question from the equal-opportunity answers', () => {
+    expect(labelKey('Sex', 'en')).toBe('gender');
+    expect(
+      resolveField(
+        { label: 'Sex', type: 'select', options: ['Female', 'Male', 'Decline to self-identify'] },
+        us,
+      ),
+    ).toEqual(expect.objectContaining({ kind: 'fill', value: 'Decline to self-identify' }));
+  });
+
+  it('never fills a US equal-opportunity question that also asks another sensitive one', () => {
+    expect(
+      resolveField(
+        {
+          label: 'Gender / Religion',
+          type: 'select',
+          options: ['Female', 'Male', 'Decline to self-identify'],
+        },
+        us,
+      ),
+    ).toEqual({ kind: 'yourself', reason: 'sensitive' });
+  });
+
+  it('reads reservation choices however they are spelled', () => {
+    const select = (options: string[]) => ({ field: { type: 'select' as const, options } });
+    for (const options of [
+      ['General', 'SC, ST'],
+      ['General', 'ST, SC'],
+      ['General', 'O.B.C.'],
+      ['General', 'o b c'],
+      ['General', 'OBC_NCL'],
+      ['General', 'S.C./S.T.'],
+    ])
+      expect(yourselfReason('Type', 'en', 'US', select(options)), options.join('|')).toBe(
+        'sensitive',
+      );
+    expect(
+      yourselfReason('Office', 'en', 'US', select(['Charleston, SC', 'St. Louis, MO'])),
+    ).toBeNull();
+  });
+
+  it('never keeps a bare reservation category, whatever the question', () => {
+    for (const answer of ['OBC', 'O.B.C.', 'SC', 'OBC-NCL', 'Scheduled Tribe', 'ओबीसी'])
+      expect(mayKeep('Which group?', answer), answer).toBe(false);
+    expect(mayKeep('Which group?', 'Platform team')).toBe(true);
+    expect(namesReservation('Which group?', 'OBC')).toBe(true);
   });
 });

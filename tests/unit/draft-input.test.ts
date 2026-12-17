@@ -127,8 +127,10 @@ describe('answers kept for next time', () => {
     const unit = item('custom', { question: 'Complemento', answer: 'Apto 45' });
     const ktp = item('custom', { question: 'Alamat sesuai KTP', answer: 'Jl. Melati No. 7' });
     const vn = item('custom', { question: 'Địa chỉ thường trú', answer: '12 Lê Lợi' });
-    const details = draftDetails([number, unit, ktp, vn]).join('\n');
-    for (const value of ['123', 'Apto 45', 'Jl. Melati', 'Lê Lợi'])
+    const city = item('custom', { question: 'Kota sesuai KTP', answer: 'Bandung' });
+    const ward = item('custom', { question: 'Phường/Xã theo CCCD', answer: 'Bến Nghé' });
+    const details = draftDetails([number, unit, ktp, vn, city, ward]).join('\n');
+    for (const value of ['123', 'Apto 45', 'Jl. Melati', 'Lê Lợi', 'Bandung', 'Bến Nghé'])
       expect(details).not.toContain(value);
   });
 

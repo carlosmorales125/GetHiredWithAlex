@@ -9,6 +9,7 @@ import { normalizeQuestion } from '../services/answer-bank-service';
 import { yearsFromJobs, YEARS_RULE } from '../personal/years';
 import {
   asksNumberToo,
+  asksRegisteredAddress,
   fieldKey,
   holds,
   labelKey,
@@ -174,6 +175,18 @@ function readingFor(reading: string, label: string): string {
   return reading;
 }
 
+/** The fields that are one part of an address. */
+const ADDRESS_PART_FIELDS: ReadonlySet<FieldKey> = new Set([
+  'street',
+  'streetNumber',
+  'unit',
+  'area',
+  'city',
+  'region',
+  'postalCode',
+  'country',
+]);
+
 function lookUp(
   key: FieldKey,
   items: readonly PersonalItem[],
@@ -183,7 +196,12 @@ function lookUp(
   profile: Pick<Profile, 'jobCountry' | 'packs'>,
 ): Found | null {
   const person = ofKind(items, 'person')[0];
-  const address = ofKind(items, 'address')[0];
+  // A part of the address on the ID card ("Kota sesuai KTP") comes only from the address marked
+  // as registered; with none, it is asked. Any other address field takes the first address.
+  const registeredOnly = ADDRESS_PART_FIELDS.has(key) && asksRegisteredAddress(label, language);
+  const address = registeredOnly
+    ? ofKind(items, 'address').find(({ data }) => data.registered)
+    : ofKind(items, 'address')[0];
   const primary = <T extends Of<'email'> | Of<'phone'>>(list: T[]) =>
     list.find(({ data }) => data.primary) ?? list[0];
   const link = (...types: string[]) =>
@@ -261,7 +279,7 @@ function lookUp(
     case 'country':
       return (
         text(countryText(address?.data.country, language), address) ??
-        text(countryText(person?.data.country, language), person)
+        (registeredOnly ? null : text(countryText(person?.data.country, language), person))
       );
     case 'linkedin': {
       const found = link('linkedin');

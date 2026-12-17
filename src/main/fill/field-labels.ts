@@ -980,6 +980,14 @@ const asksRegistered = (text: string, language: LanguageCode) =>
     .flatMap((code) => REGISTERED_WORDS[code] ?? [])
     .some((word) => holds(text, normalizeLabel(word)));
 
+/**
+ * Whether a field asks about the address on the ID card or residence record ("Kota sesuai KTP",
+ * "Phường/Xã theo CCCD"): its part then comes only from the address marked as registered.
+ */
+export function asksRegisteredAddress(label: string, language: LanguageCode = 'en'): boolean {
+  return asksRegistered(normalizeLabel(label), language);
+}
+
 /** Street-level fields: a street and number together, or a registered address, read rightly. */
 function addressPart(key: FieldKey | null, text: string, language: LanguageCode) {
   if (key === 'streetNumber') {

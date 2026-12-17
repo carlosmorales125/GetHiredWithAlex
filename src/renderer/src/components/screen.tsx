@@ -23,7 +23,7 @@ export function Screen(props: {
   }, [takeFocus]);
 
   return (
-    <div className="@container max-w-3xl border border-border bg-card px-6 py-8 sm:px-10 sm:py-10">
+    <div className="@container border border-border bg-card px-6 py-8 sm:px-10 sm:py-10">
       <h1 ref={heading} tabIndex={-1} className="text-4xl leading-tight font-bold text-balance">
         {props.heading}
       </h1>

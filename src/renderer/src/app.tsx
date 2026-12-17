@@ -113,7 +113,7 @@ export function App() {
       >
         {t('skipToContent')}
       </a>
-      <div className="mx-auto flex min-h-dvh max-w-6xl flex-col px-6 sm:px-10">
+      <div className="flex min-h-dvh flex-col px-6 sm:px-10">
         <header className="flex flex-wrap items-baseline gap-x-10 gap-y-2 py-6">
           <span className="text-2xl font-extrabold">{t('appName')}</span>
           {!inSetup && (

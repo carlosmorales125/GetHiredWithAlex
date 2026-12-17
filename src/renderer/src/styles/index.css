@@ -47,6 +47,22 @@
   dd {
     max-width: 70ch;
   }
+  /*
+   * Single-choice dropdowns draw their own arrow, set in from the edge (the native one touches the
+   * border): one triangle in the text color, so it follows every theme, at the inline end and
+   * mirrored right to left.
+   */
+  select:not([multiple]) {
+    appearance: none;
+    padding-inline-end: 2.5rem;
+    background-image: conic-gradient(from -37deg at 50% 100%, currentColor 74deg, transparent 0);
+    background-position: right 1rem center;
+    background-size: 0.6rem 0.4rem;
+    background-repeat: no-repeat;
+  }
+  [dir='rtl'] select:not([multiple]) {
+    background-position: left 1rem center;
+  }
   :focus-visible {
     outline: 0.1875rem solid var(--ring);
     outline-offset: 0.1875rem;
@@ -79,6 +95,11 @@
   .highlighter {
     text-decoration: underline;
     text-decoration-thickness: 0.1875rem;
+  }
+  /* Forced colors drop background images, so dropdowns keep the system's own arrow there. */
+  select:not([multiple]) {
+    appearance: auto;
+    background-image: none;
   }
 }
 

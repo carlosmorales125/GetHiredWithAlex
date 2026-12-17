@@ -11,8 +11,12 @@ describe('resumeConventions', () => {
     expect(resumeConventions('US')).toEqual({ note: false, spots: [] });
   });
 
+  it('notes Brazil, where a date of birth is common, and leaves no spot', () => {
+    expect(resumeConventions('BR')).toEqual({ note: true, spots: [] });
+  });
+
   it('says nothing for a country without a pack, or an unknown one', () => {
-    expect(resumeConventions('BR')).toEqual({ note: false, spots: [] });
+    expect(resumeConventions('DE')).toEqual({ note: false, spots: [] });
     expect(resumeConventions(null)).toEqual({ note: false, spots: [] });
   });
 

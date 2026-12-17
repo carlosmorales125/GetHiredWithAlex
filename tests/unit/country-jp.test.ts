@@ -220,7 +220,7 @@ describe('Japan, fix round 1', () => {
   });
 
   it("takes every pack's ID and sensitive labels out of text before a model reads it", () => {
-    for (const code of ['JP', 'IN'])
+    for (const code of ['JP', 'IN', 'BR'])
       for (const { labels, exact } of [
         ...COUNTRY_PACKS[code]!.idFields,
         ...COUNTRY_PACKS[code]!.sensitiveQuestions,
@@ -332,7 +332,7 @@ describe('Japan, fix round 3', () => {
     removeForbidden(`Keep this\n${line}\nAnd this`) === 'Keep this\nAnd this';
 
   it('takes out pack label lines after a list mark or number', () => {
-    for (const code of ['JP', 'IN', 'US'])
+    for (const code of ['JP', 'IN', 'US', 'BR'])
       for (const { labels, exact } of [
         ...COUNTRY_PACKS[code]!.idFields,
         ...COUNTRY_PACKS[code]!.sensitiveQuestions,
@@ -396,7 +396,7 @@ describe('Japan, fix round 4', () => {
   });
 
   it('takes out pack label lines after a list mark without a space, in any script', () => {
-    for (const code of ['JP', 'IN', 'US'])
+    for (const code of ['JP', 'IN', 'US', 'BR'])
       for (const { labels, exact } of [
         ...COUNTRY_PACKS[code]!.idFields,
         ...COUNTRY_PACKS[code]!.sensitiveQuestions,

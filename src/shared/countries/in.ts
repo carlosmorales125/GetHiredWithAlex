@@ -17,20 +17,22 @@ export const IN_PACK: CountryPack = {
         en: ['Aadhaar', 'Aadhaar number', 'Aadhaar card number', 'Aadhar', 'Aadhar number'],
         hi: ['आधार संख्या', 'आधार नंबर', 'आधार कार्ड नंबर'],
         mr: ['आधार क्रमांक', 'आधार नंबर', 'आधार कार्ड क्रमांक'],
-        te: ['ఆధార్ సంఖ్య', 'ఆధార్ నంబర్', 'ఆధార్ కార్డు నంబర్'],
-        bn: ['আধার নম্বর', 'আধার সংখ্যা', 'আধার কার্ড নম্বর'],
-        ur: ['آدھار نمبر', 'آدھار کارڈ نمبر'],
+        // The bare name too: no ordinary word in these languages (Telugu "basis" is ఆధారం).
+        te: ['ఆధార్', 'ఆధార్ సంఖ్య', 'ఆధార్ నంబర్', 'ఆధార్ కార్డు నంబర్'],
+        bn: ['আধার', 'আধার নম্বর', 'আধার সংখ্যা', 'আধার কার্ড নম্বর'],
+        ur: ['آدھار', 'آدھار نمبر', 'آدھار کارڈ نمبر'],
       },
     },
     {
       id: 'pan',
       labels: {
-        en: ['PAN', 'PAN number', 'PAN card number', 'Permanent Account Number'],
+        // Never bare "PAN": "PAN India", "PAN-OS", "Pan-European".
+        en: ['PAN number', 'PAN card', 'PAN card number', 'PAN no', 'Permanent Account Number'],
         hi: ['पैन', 'पैन नंबर', 'पैन कार्ड नंबर', 'पैन संख्या', 'स्थायी खाता संख्या'],
-        mr: ['पॅन', 'पॅन क्रमांक', 'पॅन कार्ड क्रमांक', 'पॅन नंबर'],
-        te: ['పాన్ నంబర్', 'పాన్ కార్డ్ నంబర్', 'పాన్ సంఖ్య'],
-        bn: ['প্যান নম্বর', 'প্যান কার্ড নম্বর'],
-        ur: ['پین کارڈ نمبر', 'پین نمبر'],
+        mr: ['पॅन क्रमांक', 'पॅन कार्ड', 'पॅन कार्ड क्रमांक', 'पॅन नंबर'],
+        te: ['పాన్ కార్డ్', 'పాన్ కార్డు', 'పాన్ నంబర్', 'పాన్ కార్డ్ నంబర్', 'పాన్ సంఖ్య'],
+        bn: ['প্যান কার্ড', 'প্যান নম্বর', 'প্যান কার্ড নম্বর'],
+        ur: ['پین کارڈ', 'پین کارڈ نمبر', 'پین نمبر'],
       },
     },
     {
@@ -38,7 +40,7 @@ export const IN_PACK: CountryPack = {
       labels: {
         en: ['Voter ID', 'Voter ID number', 'Voter card number', 'EPIC number', 'EPIC no'],
         hi: ['मतदाता पहचान पत्र', 'वोटर आईडी', 'ईपीआईसी नंबर'],
-        mr: ['मतदार ओळखपत्र', 'वोटर आयडी'],
+        mr: ['मतदार ओळखपत्र', 'वोटर आयडी', 'व्होटर आयडी'],
         te: ['ఓటరు గుర్తింపు కార్డు', 'ఓటర్ ఐడి'],
         bn: ['ভোটার পরিচয়পত্র', 'ভোটার আইডি'],
         ur: ['ووٹر شناختی کارڈ', 'ووٹر آئی ڈی'],
@@ -81,15 +83,16 @@ export const IN_PACK: CountryPack = {
   ],
   sensitiveQuestions: [
     {
-      // Reservation category: General, SC, ST, OBC, EWS.
+      // Reservation category: General, SC, ST, OBC, EWS. Never a bare "Category" ("Job
+      // category"); a list whose choices are SC, ST or OBC is found by its choices instead.
       id: 'category',
       labels: {
-        en: ['Category', 'Caste category', 'Reservation category', 'Social category', 'SC/ST/OBC'],
-        hi: ['श्रेणी', 'आरक्षण श्रेणी'],
+        en: ['Caste category', 'Reservation category', 'Social category', 'SC/ST/OBC'],
+        hi: ['श्रेणी', 'आरक्षण श्रेणी', 'जाति श्रेणी'],
         mr: ['प्रवर्ग', 'आरक्षण प्रवर्ग'],
-        te: ['కేటగిరీ', 'రిజర్వేషన్ కేటగిరీ'],
-        bn: ['শ্রেণি', 'শ্রেণী', 'সংরক্ষণ শ্রেণি'],
-        ur: ['زمرہ'],
+        te: ['రిజర్వేషన్ కేటగిరీ', 'కుల కేటగిరీ'],
+        bn: ['সংরক্ষণ শ্রেণি', 'সংরক্ষণ শ্রেণী', 'ক্যাটাগরি'],
+        ur: ['ریزرویشن زمرہ', 'ذات کا زمرہ'],
       },
     },
     {
@@ -97,10 +100,11 @@ export const IN_PACK: CountryPack = {
       labels: {
         en: ['Caste'],
         hi: ['जाति'],
-        mr: ['जात'],
-        te: ['కులం'],
+        // Not bare: Marathi जात is also "kind", Urdu ذات also "self".
+        mr: ['जात/पोटजात', 'जातीचे नाव'],
+        te: ['కులం', 'కులము'],
         bn: ['জাত'],
-        ur: ['ذات'],
+        ur: ['ذات/برادری', 'ذات / برادری', 'برادری'],
       },
     },
     {
@@ -117,8 +121,16 @@ export const IN_PACK: CountryPack = {
     {
       id: 'father',
       labels: {
-        en: ["Father's name", 'Father name', "Father's/Husband's name"],
-        hi: ['पिता का नाम'],
+        en: [
+          "Father's name",
+          'Father name',
+          'Father/Husband name',
+          'Father / Husband name',
+          "Father's/Husband's name",
+          "Father's / Husband's name",
+          "Father/Husband's name",
+        ],
+        hi: ['पिता का नाम', 'पिता/पति का नाम', 'पिता / पति का नाम'],
         mr: ['वडिलांचे नाव'],
         te: ['తండ్రి పేరు'],
         bn: ['পিতার নাম', 'বাবার নাম'],
@@ -134,6 +146,28 @@ export const IN_PACK: CountryPack = {
         te: ['తల్లి పేరు'],
         bn: ['মাতার নাম', 'মায়ের নাম'],
         ur: ['والدہ کا نام'],
+      },
+    },
+    {
+      id: 'guardian',
+      labels: {
+        en: ['Guardian name', "Guardian's name"],
+        hi: ['अभिभावक का नाम'],
+        mr: ['पालकाचे नाव'],
+        te: ['సంరక్షకుని పేరు'],
+        bn: ['অভিভাবকের নাম'],
+        ur: ['سرپرست کا نام'],
+      },
+    },
+    {
+      id: 'spouse',
+      labels: {
+        en: ['Spouse name', "Spouse's name"],
+        hi: ['पति/पत्नी का नाम', 'जीवनसाथी का नाम'],
+        mr: ['जोडीदाराचे नाव'],
+        te: ['జీవిత భాగస్వామి పేరు'],
+        bn: ['স্বামী/স্ত্রীর নাম'],
+        ur: ['شریک حیات کا نام'],
       },
     },
     {
@@ -153,7 +187,7 @@ export const IN_PACK: CountryPack = {
         en: ['Date of birth', 'Birth date', 'DOB'],
         hi: ['जन्म तिथि', 'जन्मतिथि', 'जन्म की तारीख'],
         mr: ['जन्म दिनांक', 'जन्म तारीख', 'जन्मतारीख'],
-        te: ['పుట్టిన తేదీ', 'జన్మ తేదీ'],
+        te: ['పుట్టిన తేదీ', 'పుట్టిన తేది', 'జన్మ తేదీ'],
         bn: ['জন্ম তারিখ', 'জন্মতারিখ'],
         ur: ['تاریخ پیدائش'],
       },
@@ -183,7 +217,7 @@ export const IN_PACK: CountryPack = {
     {
       id: 'gender',
       labels: {
-        en: ['Gender'],
+        en: ['Gender', 'Sex'],
         hi: ['लिंग'],
         mr: ['लिंग'],
         te: ['లింగం'],
@@ -203,12 +237,14 @@ export const IN_PACK: CountryPack = {
     {
       url: 'https://www.incometaxindia.gov.in/w/how-pan-is-formed-and-how-it-gets-its-unique-identity-',
       read: '2026-12-16',
-      covers: 'PAN: the ten-character Permanent Account Number of the Income Tax Department',
+      covers:
+        'PAN: the ten-character Permanent Account Number (five letters, four digits, a letter); from search results; the page refused automated reads',
     },
     {
       url: 'https://voters.eci.gov.in/',
       read: '2026-12-16',
-      covers: "Voter ID: the Election Commission's EPIC (Elector's Photo Identity Card) number",
+      covers:
+        "Voter ID: the Election Commission's EPIC (Elector's Photo Identity Card) number; from search results; the page showed automated reads only its title",
     },
     {
       url: 'https://unifiedportal-mem.epfindia.gov.in/memberinterface/',
@@ -219,29 +255,25 @@ export const IN_PACK: CountryPack = {
       url: 'https://socialjustice.gov.in/',
       read: '2026-12-16',
       covers:
-        'Department of Social Justice and Empowerment: Scheduled Castes and Other Backward Classes',
+        'Department of Social Justice and Empowerment (Scheduled Castes, Other Backward Classes); from search results; the page named only the department to automated reads',
     },
     {
       url: 'https://pib.gov.in/PressReleasePage.aspx?PRID=1564231',
       read: '2026-12-16',
       covers:
-        'Reservation for SC, ST and OBC in central government recruitment (Ministry of Personnel)',
+        'Reservation for SC, ST and OBC in central government recruitment (Ministry of Personnel); from search results; the page refused automated reads',
     },
     {
       url: 'https://www.naukri.com/recruit/learning-center/guides/job-posting',
       read: '2026-12-16',
       covers:
-        'Naukri: questions candidates answer when applying (current CTC, expected CTC, notice period)',
+        'Naukri: questions candidates answer when applying (current CTC, expected CTC, notice period); from search results; the page refused automated reads',
     },
     {
       url: 'https://www.naukri.com/blog/how-to-answer-what-is-your-current-ctc/',
       read: '2026-12-16',
-      covers: 'Naukri: current CTC, as forms and recruiters ask it',
-    },
-    {
-      url: 'https://www.weekday.works/post/expected-ctc-meaning',
-      read: '2026-12-16',
-      covers: 'Expected CTC (ECTC) and the notice period, asked together on Indian applications',
+      covers:
+        'Naukri: current CTC, as forms and recruiters ask it; from search results; the page was not read',
     },
     {
       url: 'https://competition.careers360.com/hi/articles/ssc-mts-application-form-2026',

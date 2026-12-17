@@ -3,6 +3,7 @@ import { desc, eq, sql } from 'drizzle-orm';
 import { answerInputSchema, type SavedAnswer } from '@shared/personal';
 import type { AlexDatabase } from '../db';
 import { answerBank } from '../db/schema';
+import { isSensitiveLabel } from '../fill/yourself';
 import { isNeverKept } from '../harness/guards/private-details';
 
 type Row = typeof answerBank.$inferSelect;
@@ -46,7 +47,8 @@ export class AnswerBankService {
   /** Adds an answer, or changes the one with the given id. Returns its id. */
   save(given: unknown, source: SavedAnswer['source'] = 'user'): string {
     const input = answerInputSchema.parse(given);
-    if (isNeverKept(input.question, input.answer)) throw new Error('Alex never keeps this');
+    if (isNeverKept(input.question, input.answer) || isSensitiveLabel(input.question))
+      throw new Error('Alex never keeps this');
     const { db } = this.options.database;
     const now = Date.now();
     const values = {

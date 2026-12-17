@@ -1,5 +1,5 @@
 import type { KnownValue } from '@shared/personal';
-import { isIdLabel } from '../../fill/yourself';
+import { isBirthDateLabel, isIdLabel } from '../../fill/yourself';
 /**
  * Keeps contact details and other private facts away from AI models, whichever model is used. The
  * model sees `{{phone_1}}`, and the real value is put back on this computer.
@@ -464,6 +464,43 @@ function luhn(digits: string): boolean {
   return sum % 10 === 0;
 }
 
+/** An Indian PAN: five capital letters, four digits and a capital letter, as one word. */
+const PAN = /(?<![\p{L}\p{N}])[A-Z]{5}\d{4}[A-Z](?![\p{L}\p{N}])/u;
+/** Twelve digits, as one block or in groups of four. An Aadhaar number never starts with 0 or 1. */
+const AADHAAR = /(?<![\d+])[2-9]\d{3}([ -]?)\d{4}\1\d{4}(?!\d)/g;
+
+const VERHOEFF_D = [
+  [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+  [1, 2, 3, 4, 0, 6, 7, 8, 9, 5],
+  [2, 3, 4, 0, 1, 7, 8, 9, 5, 6],
+  [3, 4, 0, 1, 2, 8, 9, 5, 6, 7],
+  [4, 0, 1, 2, 3, 9, 5, 6, 7, 8],
+  [5, 9, 8, 7, 6, 0, 4, 3, 2, 1],
+  [6, 5, 9, 8, 7, 1, 0, 4, 3, 2],
+  [7, 6, 5, 9, 8, 2, 1, 0, 4, 3],
+  [8, 7, 6, 5, 9, 3, 2, 1, 0, 4],
+  [9, 8, 7, 6, 5, 4, 3, 2, 1, 0],
+];
+const VERHOEFF_P = [
+  [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+  [1, 5, 7, 6, 2, 8, 3, 0, 9, 4],
+  [5, 8, 0, 3, 7, 9, 6, 1, 4, 2],
+  [8, 9, 1, 6, 0, 4, 3, 5, 2, 7],
+  [9, 4, 5, 3, 1, 2, 6, 8, 7, 0],
+  [4, 2, 8, 6, 5, 7, 3, 9, 0, 1],
+  [2, 7, 9, 3, 8, 0, 6, 4, 1, 5],
+  [7, 0, 4, 6, 9, 1, 3, 2, 5, 8],
+];
+
+/** Aadhaar numbers pass the Verhoeff check. */
+function verhoeff(digits: string): boolean {
+  let check = 0;
+  [...digits].reverse().forEach((digit, at) => {
+    check = VERHOEFF_D[check]![VERHOEFF_P[at % 8]![Number(digit)]!]!;
+  });
+  return check === 0;
+}
+
 /** Whether a question or its answer is something Alex never keeps. */
 export function isNeverKept(
   question: string,
@@ -473,6 +510,9 @@ export function isNeverKept(
 ): boolean {
   if (NEVER_KEPT_QUESTION.test(question)) return true;
   if ((options.packIds ?? true) && isIdLabel(question)) return true;
-  if (SSN.test(answer)) return true;
+  if (isBirthDateLabel(question)) return true;
+  if (SSN.test(answer) || PAN.test(answer)) return true;
+  if ([...answer.matchAll(AADHAAR)].some(([found]) => verhoeff(found.replace(/\D/g, ''))))
+    return true;
   return [...answer.matchAll(CARD)].some(([found]) => luhn(found.replace(/\D/g, '')));
 }

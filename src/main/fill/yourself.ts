@@ -31,6 +31,40 @@ export function isIdLabel(label: string, packs: Packs = COUNTRY_PACKS): boolean 
   return Object.values(packs).some((pack) => names(label, pack.idFields));
 }
 
+/**
+ * Whether a label asks one of the sensitive questions of any country Alex has a pack for, such as
+ * India's religion or father's name. Used where the job's country doesn't matter: what is kept,
+ * and what reaches a model.
+ */
+export function isSensitiveLabel(label: string, packs: Packs = COUNTRY_PACKS): boolean {
+  return Object.values(packs).some((pack) => names(label, pack.sensitiveQuestions));
+}
+
+/** Whether a label asks for a date of birth, in any pack's words. Alex never keeps one. */
+export function isBirthDateLabel(label: string, packs: Packs = COUNTRY_PACKS): boolean {
+  return Object.values(packs).some((pack) =>
+    names(
+      label,
+      pack.sensitiveQuestions.filter(({ id }) => id === 'date-of-birth'),
+    ),
+  );
+}
+
+/** India's reservation categories, as a form's choices name them. */
+const RESERVED = ['obc', 'scheduled caste', 'scheduled tribe', 'other backward'];
+
+/**
+ * A list or radio buttons that asks for an Indian reservation category, on any form: one of its
+ * choices is OBC or names a scheduled caste or tribe, or two are SC and ST. One "St." in a list
+ * of places is not enough.
+ */
+function asksReservation(field: Pick<FormField, 'type' | 'options'>): boolean {
+  if (field.type !== 'select' && field.type !== 'radio') return false;
+  const options = (field.options ?? []).map(normalizeLabel);
+  if (options.some((option) => RESERVED.some((word) => holds(option, word)))) return true;
+  return (['sc', 'st'] as const).every((code) => options.some((option) => holds(option, code)));
+}
+
 /** A list or radio buttons whose only choices are yes and no, in the form's language or English. */
 function onlyYesNo(field: Pick<FormField, 'type' | 'options'>, language: LanguageCode): boolean {
   if (field.type !== 'select' && field.type !== 'radio') return false;
@@ -60,6 +94,7 @@ export function yourselfReason(
   const packs = more.packs ?? COUNTRY_PACKS;
   const yesNo = more.field ? onlyYesNo(more.field, language) : false;
   if (!yesNo && isIdLabel(label, packs)) return 'id';
+  if (more.field && asksReservation(more.field)) return 'sensitive';
   const pack = jobCountry !== null && Object.hasOwn(packs, jobCountry) ? packs[jobCountry] : null;
   if (pack && names(label, pack.sensitiveQuestions)) return 'sensitive';
   if (jobCountry !== 'US') {

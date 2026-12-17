@@ -240,7 +240,7 @@ function lookUp(
       return text(availability?.data.noticePeriod, availability);
     case 'salary': {
       // Your details hold the pay the person wants, never what they earn now.
-      if (CURRENT_PAY.some((words) => holds(label, words))) return null;
+      if (asksPayNow(label, language)) return null;
       const amount = availability?.data.salaryAmount ?? availability?.data.hourlyRate;
       return amount === null || amount === undefined ? null : text(String(amount), availability);
     }
@@ -257,24 +257,47 @@ function lookUp(
   }
 }
 
-/** How forms ask for the pay the person earns now, which Your details don't hold. */
-const CURRENT_PAY = [
-  'current ctc',
-  'current salary',
-  'current compensation',
-  'current pay',
-  'वर्तमान सीटीसी',
-  'वर्तमान वेतन',
-  'सध्याचा सीटीसी',
-  'सध्याचा पगार',
-  'सध्याचे वेतन',
-  'ప్రస్తుత సీటీసీ',
-  'ప్రస్తుత జీతం',
-  'বর্তমান সিটিসি',
-  'বর্তমান বেতন',
-  'موجودہ سی ٹی سی',
-  'موجودہ تنخواہ',
-].map(normalizeLabel);
+/**
+ * Words that make a pay field ask what the person earns now or earned last ("Current CTC", "Last
+ * drawn salary"), which Your details don't hold: they hold the pay the person wants.
+ */
+const NOW_OR_BEFORE: Record<LanguageCode, readonly string[]> = {
+  en: ['current', 'present', 'existing', 'last drawn', 'drawn', 'previous', 'last'],
+  es: ['actual', 'anterior', 'último'],
+  fr: ['actuel', 'actuelle', 'précédent', 'dernier'],
+  de: [
+    'aktuell',
+    'aktuelles',
+    'aktuelle',
+    'derzeitig',
+    'derzeitiges',
+    'jetziges',
+    'bisheriges',
+    'letztes',
+  ],
+  'pt-BR': ['atual', 'anterior', 'último'],
+  'pt-PT': ['atual', 'actual', 'anterior', 'último'],
+  id: ['saat ini', 'sekarang', 'terakhir'],
+  vi: ['hiện tại', 'hiện nay', 'trước đây'],
+  ru: ['текущая', 'текущий', 'текущей', 'нынешняя', 'предыдущая', 'последняя'],
+  ar: ['الحالي', 'الحالية', 'السابق', 'السابقة', 'الأخير'],
+  arz: ['الحالي', 'الحالية', 'السابق', 'السابقة', 'الأخير'],
+  ur: ['موجودہ', 'حالیہ', 'سابقہ', 'پچھلی'],
+  hi: ['वर्तमान', 'मौजूदा', 'पिछला', 'पिछली', 'पिछले', 'अंतिम'],
+  mr: ['सध्याचा', 'सध्याचे', 'सध्याची', 'सद्य', 'मागील'],
+  bn: ['বর্তমান', 'আগের', 'সর্বশেষ'],
+  te: ['ప్రస్తుత', 'మునుపటి', 'గత'],
+  ja: ['現在', '現行', '前職'],
+  'zh-Hans': ['当前', '目前', '现在', '上一份'],
+};
+const nowOrBefore = Object.fromEntries(
+  Object.entries(NOW_OR_BEFORE).map(([code, words]) => [code, words.map(normalizeLabel)]),
+) as Record<LanguageCode, string[]>;
+
+/** Whether a pay field asks for the pay the person earns now, in the form's language or English. */
+function asksPayNow(label: string, language: LanguageCode): boolean {
+  return [...nowOrBefore[language], ...nowOrBefore.en].some((word) => holds(label, word));
+}
 
 /** How demographic options are worded, in the order to check them: declining first. */
 const DECLINE = [

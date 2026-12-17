@@ -3,7 +3,9 @@ import { packFor } from '@shared/countries';
 import type { LanguageCode } from '@shared/languages';
 import { labelKey } from '../../src/main/fill/field-labels';
 import { resolveField } from '../../src/main/fill/resolve';
-import { yourselfReason } from '../../src/main/fill/yourself';
+import { isSensitiveLabel, yourselfReason } from '../../src/main/fill/yourself';
+import { isNeverKept } from '../../src/main/harness/guards/private-details';
+import { draftDetails, draftRefusal, mayKeep } from '../../src/main/personal/draft';
 import { fullProfile, item } from '../fixtures/forms/common-fields';
 
 const reason = (label: string, language: LanguageCode = 'en') =>
@@ -23,8 +25,11 @@ describe('the India pack', () => {
   it('hands over Indian ID numbers', () => {
     for (const label of [
       'Aadhaar number',
-      'PAN',
+      'PAN number',
+      'PAN card',
       'PAN card number',
+      'PAN no.',
+      'Permanent Account Number',
       'Voter ID',
       'EPIC number',
       'UAN',
@@ -58,7 +63,10 @@ describe('the India pack', () => {
 
   it('hands over the sensitive questions of Indian forms', () => {
     for (const label of [
-      'Category',
+      'Reservation category',
+      'Caste category',
+      'Social category',
+      'Category (SC/ST/OBC)',
       'Caste',
       'SC/ST/OBC',
       'Religion',
@@ -114,7 +122,7 @@ describe('the India pack', () => {
       ],
       sensitive: [
         'प्रवर्ग',
-        'जात',
+        'जात प्रवर्ग',
         'धर्म',
         'वडिलांचे नाव',
         'आईचे नाव',
@@ -135,7 +143,7 @@ describe('the India pack', () => {
         'డ్రైవింగ్ లైసెన్స్ నంబర్',
       ],
       sensitive: [
-        'కేటగిరీ',
+        'రిజర్వేషన్ కేటగిరీ',
         'కులం',
         'మతం',
         'తండ్రి పేరు',
@@ -157,7 +165,7 @@ describe('the India pack', () => {
         'ড্রাইভিং লাইসেন্স নম্বর',
       ],
       sensitive: [
-        'শ্রেণি',
+        'সংরক্ষণ শ্রেণি',
         'জাত',
         'ধর্ম',
         'পিতার নাম',
@@ -179,8 +187,8 @@ describe('the India pack', () => {
         'ڈرائیونگ لائسنس نمبر',
       ],
       sensitive: [
-        'زمرہ',
-        'ذات',
+        'ریزرویشن زمرہ',
+        'ذات/برادری',
         'مذہب',
         'والد کا نام',
         'والدہ کا نام',
@@ -246,5 +254,153 @@ describe('Indian form fields Alex fills', () => {
         key: 'salary',
         reason: 'missing',
       });
+  });
+});
+
+describe('India, fix round 1', () => {
+  const profile = {
+    items: fullProfile,
+    bank: () => null,
+    language: 'en' as const,
+    now: new Date('2026-12-15T12:00:00Z'),
+    jobCountry: 'IN',
+  };
+
+  it('asks for the pay a person earns now, whatever words go with it', () => {
+    for (const [label, language] of [
+      ['Last drawn salary', 'en'],
+      ['Present CTC', 'en'],
+      ['Current annual CTC', 'en'],
+      ['Current fixed CTC', 'en'],
+      ['Previous salary', 'en'],
+      ['Existing CTC', 'en'],
+      ['वर्तमान CTC', 'hi'],
+      ['मौजूदा वेतन', 'hi'],
+      ['ప్రస్తుత జీతం', 'te'],
+      ['Salario actual', 'es'],
+    ] as const)
+      expect(resolveField({ label, type: 'text' }, { ...profile, language }), label).toEqual({
+        kind: 'ask',
+        key: 'salary',
+        reason: 'missing',
+      });
+    for (const label of ['Expected CTC', 'Salary expectation', 'Desired salary'])
+      expect(resolveField({ label, type: 'text' }, profile), label).toEqual(
+        expect.objectContaining({ kind: 'fill', key: 'salary', value: '150000' }),
+      );
+  });
+
+  it('hands over more ways of asking the sensitive questions', () => {
+    for (const [label, language] of [
+      ['Sex', 'en'],
+      ['Father/Husband name', 'en'],
+      ['Father / Husband name', 'en'],
+      ["Father's/Husband's name", 'en'],
+      ["Father's / Husband's name", 'en'],
+      ['Guardian name', 'en'],
+      ["Guardian's name", 'en'],
+      ['Spouse name', 'en'],
+      ["Spouse's name", 'en'],
+      ['पिता/पति का नाम', 'hi'],
+      ['पिता / पति का नाम', 'hi'],
+      ['కులము', 'te'],
+      ['పుట్టిన తేది', 'te'],
+      ['ক্যাটাগরি', 'bn'],
+    ] as const)
+      expect(reason(label, language), label).toBe('sensitive');
+    expect(reason('व्होटर आयडी', 'mr')).toBe('id');
+  });
+
+  it('never reads PAN in other words', () => {
+    for (const country of ['US', 'IN'])
+      for (const label of [
+        'PAN',
+        'Experience with PAN-OS',
+        'Pan-European experience',
+        'Open to PAN India relocation?',
+      ])
+        expect(yourselfReason(label, 'en', country), `${label} (${country})`).toBeNull();
+  });
+
+  it('reads a reservation category only when the label or the choices say so', () => {
+    expect(reason('Job category')).toBeNull();
+    expect(reason('Category')).toBeNull();
+    expect(reason('اپنی ذات کے بارے میں بتائیں', 'ur')).toBeNull();
+    const choices = (options: string[]) => ({ field: { type: 'radio' as const, options } });
+    for (const country of ['IN', 'US', null]) {
+      expect(
+        yourselfReason('Category', 'en', country, choices(['General', 'OBC', 'SC', 'ST', 'EWS'])),
+      ).toBe('sensitive');
+      expect(
+        yourselfReason('Belongs to', 'en', country, {
+          field: { type: 'select', options: ['Scheduled Caste', 'Scheduled Tribe', 'None'] },
+        }),
+      ).toBe('sensitive');
+    }
+    // One "St." in a list of places is no reservation category.
+    expect(
+      yourselfReason('Preferred office', 'en', 'US', choices(['St. Louis', 'Austin', 'Remote'])),
+    ).toBeNull();
+  });
+
+  it("knows every pack's sensitive questions, on any form", () => {
+    expect(isSensitiveLabel('Religion')).toBe(true);
+    expect(isSensitiveLabel("Father's name")).toBe(true);
+    expect(isSensitiveLabel('जाति')).toBe(true);
+    expect(isSensitiveLabel('Badge color')).toBe(false);
+    expect(isSensitiveLabel('Job category')).toBe(false);
+  });
+
+  it('never keeps or drafts a sensitive answer, and sends none to a model', () => {
+    for (const label of ['Religion', "Father's name", 'Caste', 'Marital status', 'धर्म'])
+      expect(mayKeep(label), label).toBe(false);
+    expect(draftRefusal('Religion')).toBe('forbidden');
+    const details = draftDetails([
+      item('custom', { question: 'Religion', answer: 'Hindu' }),
+      item('answer', { question: "Father's name", answer: 'Ravi Kumar' }),
+      item('answer', { question: 'Preferred shift?', answer: 'Nights' }),
+    ]).join('\n');
+    expect(details).not.toContain('Hindu');
+    expect(details).not.toContain('Ravi');
+    expect(details).toContain('Nights');
+  });
+
+  it("never keeps a date of birth, in any pack's words", () => {
+    for (const label of ['जन्म दिनांक', 'పుట్టిన తేదీ', 'জন্ম তারিখ', 'تاریخ پیدائش', 'DOB'])
+      expect(isNeverKept(label, ''), label).toBe(true);
+  });
+
+  it('knows the card forms of Indian IDs in every form language', () => {
+    for (const [label, language] of [
+      ['పాన్ కార్డ్', 'te'],
+      ['పాన్ కార్డు', 'te'],
+      ['প্যান কার্ড', 'bn'],
+      ['پین کارڈ', 'ur'],
+      ['ఆధార్', 'te'],
+      ['আধার', 'bn'],
+      ['آدھار', 'ur'],
+    ] as const)
+      expect(reason(label, language), label).toBe('id');
+  });
+
+  it('never keeps a PAN or an Aadhaar number, whatever the question', () => {
+    // Made-up numbers: the Aadhaar ones pass or fail the Verhoeff check on purpose.
+    for (const answer of [
+      'ABCDE1234F',
+      'Mine is ABCPK9876Z.',
+      '234567890124',
+      '2345 6789 0124',
+      '9876-5432-1096',
+    ])
+      expect(isNeverKept('Anything', answer), answer).toBe(true);
+    for (const answer of [
+      'ABCDE12345',
+      '234567890125',
+      '2345 6789 0125',
+      '123456789012',
+      'Call +91 98765 43210',
+      '15 years',
+    ])
+      expect(isNeverKept('Anything', answer), answer).toBe(false);
   });
 });

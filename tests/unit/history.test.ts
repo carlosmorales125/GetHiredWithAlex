@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { csvCell, toCsv, periodTotals, periodStarts } from '../../src/shared/history';
+import { csvCell, toCsv, periodTotals, periodStarts, sentCounts } from '../../src/shared/history';
 
 describe('CSV', () => {
   it('keeps a formula hidden after a semicolon or spaces from running', () => {
@@ -61,5 +61,35 @@ describe('totals', () => {
     );
     expect(totals.week).toEqual({ added: 1, sent: 2, cost: 0.25 });
     expect(totals.month).toEqual({ added: 3, sent: 3, cost: 1.75 });
+  });
+});
+
+describe('sentCounts', () => {
+  it('counts sent applications, those with no answer yet, and those turned down', () => {
+    const statuses = [
+      'waiting',
+      'working',
+      'not_a_match',
+      'documents_ready',
+      'applying',
+      'submitted',
+      'submitted',
+      'interviewing',
+      'offer',
+      'rejected',
+    ] as const;
+    expect(sentCounts(statuses.map((status) => ({ status })))).toEqual({
+      applied: 5,
+      pending: 2,
+      rejected: 1,
+    });
+  });
+
+  it('is all zeros with nothing sent', () => {
+    expect(sentCounts([{ status: 'documents_ready' }])).toEqual({
+      applied: 0,
+      pending: 0,
+      rejected: 0,
+    });
   });
 });

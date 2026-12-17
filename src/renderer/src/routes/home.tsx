@@ -2,12 +2,16 @@ import { useMutation } from '@tanstack/react-query';
 import { CircleCheck, LoaderCircle, TriangleAlert } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
+import { createFormatters } from '@shared/format';
+import { sentCounts } from '@shared/history';
+import type { OpenRouterStatus } from '@shared/openrouter';
 import type { WorkerStatus } from '@shared/worker-protocol';
 import { Screen } from '@/components/screen';
 import { ConfirmButton } from '@/components/confirm-dialog';
 import { Button } from '@/components/ui/button';
 import { useAnnounce } from '@/lib/announcer';
-import { useAppInfo, useWorkerStatus } from '@/lib/queries';
+import { useAppearance } from '@/lib/appearance';
+import { useAppInfo, useApplications, useOpenRouterStatus, useWorkerStatus } from '@/lib/queries';
 
 type Tone = 'ok' | 'waiting' | 'problem';
 
@@ -43,11 +47,67 @@ function Row({ label, children }: { label: string; children: ReactNode }) {
   );
 }
 
+/**
+ * What the OpenRouter key allows today. A normal key can't read the account's credit balance (that
+ * needs a management key), so this shows what the key itself reports.
+ */
+function OpenRouterRows({ status }: { status: OpenRouterStatus }) {
+  const { t } = useTranslation('home');
+  const { language } = useAppearance();
+  const format = createFormatters(language);
+  const { account } = status;
+  return (
+    <>
+      <Row label={t('status.openRouter')}>
+        <StatusText tone="ok">{t('status.openRouterConnected')}</StatusText>
+      </Row>
+      {account?.freeRequests && (
+        <Row label={t('status.freeRequests')}>
+          {t('status.freeRequestsValue', {
+            remaining: format.number(account.freeRequests.remaining),
+            limit: format.number(account.freeRequests.limit),
+          })}
+        </Row>
+      )}
+      {account && <Row label={t('status.spent')}>{format.currency(account.usage, 'USD')}</Row>}
+      {account && account.limitRemaining !== null && (
+        <Row label={t('status.leftToSpend')}>{format.currency(account.limitRemaining, 'USD')}</Row>
+      )}
+    </>
+  );
+}
+
+/** How many applications the user sent, and how many still wait for an answer or were turned down. */
+function Counts() {
+  const { t } = useTranslation('home');
+  const applications = useApplications().data;
+  if (!applications) return null;
+  const counts = sentCounts(applications);
+  return (
+    <section aria-labelledby="home-counts" className="mt-8">
+      <h2 id="home-counts" className="text-lg font-semibold">
+        {t('counts.label')}
+      </h2>
+      <dl className="mt-3 grid gap-3 @md:grid-cols-3">
+        {(['applied', 'pending', 'rejected'] as const).map((key) => (
+          <div key={key} className="rounded-lg border border-border px-5 py-4">
+            <dt className="text-muted-foreground">{t(`counts.${key}`)}</dt>
+            <dd className="mt-1 text-3xl font-semibold tabular-nums" data-testid={`count-${key}`}>
+              {t('counts.value', { count: counts[key] })}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  );
+}
+
 export function Home({ takeFocus }: { takeFocus: boolean }) {
   const { t } = useTranslation(['home', 'common']);
   const announce = useAnnounce();
   const info = useAppInfo();
   const worker = useWorkerStatus();
+  const openRouter = useOpenRouterStatus().data;
 
   const ping = useMutation({
     mutationFn: () => window.api.app.ping(),
@@ -70,6 +130,7 @@ export function Home({ takeFocus }: { takeFocus: boolean }) {
       takeFocus={takeFocus}
     >
       <p className="mt-4 text-lg">{t('lead')}</p>
+      {!problem && <Counts />}
 
       <section aria-label={t('status.label')} className="mt-8">
         {info.isError || worker.isError ? (
@@ -99,6 +160,7 @@ export function Home({ takeFocus }: { takeFocus: boolean }) {
                 </StatusText>
               )}
             </Row>
+            {openRouter?.connected && <OpenRouterRows status={openRouter} />}
           </dl>
         )}
         {info.data && info.data.database !== 'ok' && (

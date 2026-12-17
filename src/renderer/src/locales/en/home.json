@@ -1,7 +1,14 @@
 {
   "title": "Alex is set up",
   "titleProblem": "Alex needs attention",
-  "lead": "This early version checks that everything Alex needs works on your computer. Tailoring resumes and cover letters comes next.",
+  "lead": "All you need is one yes. Every application you send is another chance at it.",
+  "counts": {
+    "label": "Your applications",
+    "applied": "Applied",
+    "pending": "Waiting for an answer",
+    "rejected": "Turned down",
+    "value": "{count, number}"
+  },
   "status": {
     "label": "Status",
     "version": "Version",
@@ -14,7 +21,13 @@
     "workerRunning": "Running",
     "workerStarting": "Starting",
     "workerRestarting": "Restarting",
-    "workerStopped": "Stopped"
+    "workerStopped": "Stopped",
+    "openRouter": "OpenRouter",
+    "openRouterConnected": "Connected",
+    "freeRequests": "Free requests left today",
+    "freeRequestsValue": "{remaining} of {limit}",
+    "spent": "Spent with this key",
+    "leftToSpend": "Left to spend with this key"
   },
   "ping": {
     "button": "Test background work",

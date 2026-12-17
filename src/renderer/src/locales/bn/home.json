@@ -1,7 +1,14 @@
 {
   "title": "Alex সেট আপ করা হয়েছে",
   "titleProblem": "Alex-এর দিকে নজর দেওয়া দরকার",
-  "lead": "এই প্রাথমিক সংস্করণটি যাচাই করে যে Alex-এর প্রয়োজনীয় সবকিছু আপনার কম্পিউটারে কাজ করছে। জীবনবৃত্তান্ত ও কভার লেটার মানানসই করা আসছে এর পরে।",
+  "lead": "আপনার দরকার শুধু একটি হ্যাঁ। আপনার পাঠানো প্রতিটি আবেদন সেটি পাওয়ার আরেকটি সুযোগ।",
+  "counts": {
+    "label": "আপনার আবেদন",
+    "applied": "পাঠানো",
+    "pending": "উত্তরের অপেক্ষায়",
+    "rejected": "প্রত্যাখ্যাত",
+    "value": "{count, number}"
+  },
   "status": {
     "label": "অবস্থা",
     "version": "সংস্করণ",
@@ -14,7 +21,13 @@
     "workerRunning": "চলছে",
     "workerStarting": "শুরু হচ্ছে",
     "workerRestarting": "আবার শুরু হচ্ছে",
-    "workerStopped": "থেমে আছে"
+    "workerStopped": "থেমে আছে",
+    "openRouter": "OpenRouter",
+    "openRouterConnected": "সংযুক্ত",
+    "freeRequests": "আজ বাকি বিনামূল্যের অনুরোধ",
+    "freeRequestsValue": "{limit}টির মধ্যে {remaining}টি",
+    "spent": "এই কী দিয়ে খরচ হয়েছে",
+    "leftToSpend": "এই কী দিয়ে আর খরচ করা যাবে"
   },
   "ping": {
     "button": "পটভূমির কাজ পরীক্ষা করুন",

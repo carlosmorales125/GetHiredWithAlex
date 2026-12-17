@@ -520,8 +520,6 @@ function plainValue(answer: string): string {
     .replace(/[\p{Zs}\t]/gu, ' ')
     .replace(/[\u2010-\u2015\u2212\uFE58\uFE63\uFF0D]/g, '-');
 }
-/** Twelve digits, as one block or in groups of four. An Aadhaar number never starts with 0 or 1. */
-const AADHAAR = /(?<!\d)[2-9]\d{3}([ -]?)\d{4}\1\d{4}(?!\d)/g;
 
 const VERHOEFF_D = [
   [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
@@ -546,8 +544,9 @@ const VERHOEFF_P = [
   [7, 0, 4, 6, 9, 1, 3, 2, 5, 8],
 ];
 
-/** Aadhaar numbers pass the Verhoeff check. */
-function verhoeff(digits: string): boolean {
+/** Aadhaar numbers: twelve digits, never starting with 0 or 1, passing the Verhoeff check. */
+function aadhaar(digits: string): boolean {
+  if (!/^[2-9]/.test(digits)) return false;
   let check = 0;
   [...digits].reverse().forEach((digit, at) => {
     check = VERHOEFF_D[check]![VERHOEFF_P[at % 8]![Number(digit)]!]!;
@@ -558,39 +557,91 @@ function verhoeff(digits: string): boolean {
 const digitsOf = (text: string) => text.replace(/\D/g, '');
 
 /**
- * Phone numbers, as digits only, in the formats of the countries Alex knows: with the country
- * code (India, Japan, Brazil, Egypt, Indonesia, Vietnam, the US), or in the country's own form.
- * Only the lengths an ID number shares matter (11 to 13 digits).
+ * Phone numbers, as digits only, by country: with the country code, or in the country's own form
+ * (with its trunk 0 where it has one). Only lengths an ID number can share matter.
  */
-const PHONE_SHAPES = [
-  /^91[6-9]\d{9}$/, // India: 91, then a mobile starting with 6 to 9
-  /^81[1-9]\d{8,9}$/, // Japan: 81, then the number without its leading 0
-  /^0[1-9]\d{8,9}$/, // a number with its trunk 0: Japan, Egypt (01…), Vietnam, India
-  /^55[1-9]{2}9?\d{8}$/, // Brazil: 55, area code, then the number
-  /^[1-9]{2}9\d{8}$/, // Brazil: area code and a mobile starting with 9
-  /^201[0125]\d{8}$/, // Egypt: 20, then a mobile
-  /^628[1-9]\d{7,10}$/, // Indonesia: 62, then a mobile starting with 8
-  /^08[1-9]\d{7,10}$/, // Indonesia: a mobile starting with 08
-  /^84[35789]\d{8}$/, // Vietnam: 84, then a mobile
-  /^1[2-9]\d{9}$/, // the US and Canada: 1, then ten digits
-];
-
-/** A country code written just before a number: "+55 " or "+62-". */
-const COUNTRY_CODE_BEFORE = /\+(\d{1,3})[ .-]?$/;
+const PHONE_SHAPES = {
+  in: [/^91[6-9]\d{9}$/, /^0?[6-9]\d{9}$/],
+  jp: [/^81[1-9]\d{8,9}$/, /^0[1-9]\d{8,9}$/],
+  br: [/^55[1-9]{2}9?\d{8}$/, /^0?[1-9]{2}9?\d{8}$/],
+  eg: [/^201[0125]\d{8}$/, /^01[0125]\d{8}$/],
+  id: [/^628[1-9]\d{7,10}$/, /^08[1-9]\d{7,10}$/],
+  vn: [/^84[35789]\d{8}$/, /^0[35789]\d{8}$/],
+  us: [/^1[2-9]\d{9}$/],
+} satisfies Record<string, RegExp[]>;
+const ANY_PHONE = Object.values(PHONE_SHAPES).flat();
 
 /**
- * Whether one match of an ID number's shape is a phone number instead: one of the person's own
- * phones, or shaped like a phone right after "+" (with or without a country code apart) or in a
- * field for a phone. Each match is judged on its own, so a "+" elsewhere in the answer exempts
- * nothing.
+ * Digits with at most one space, dot or dash between two of them: "384.915.726-19",
+ * "2 950315 01 2345 6", "+55 11 91234 0020" (from the 55).
+ */
+const DIGIT_RUN = /\d(?:[ .-]?\d)*/g;
+
+interface Run {
+  /** The run as written, its digits, and where it starts in the answer. */
+  text: string;
+  digits: string;
+  start: number;
+}
+
+/**
+ * The windows of `length` digits of every run in the answer, with the run each is in. An ID number
+ * with a check digit is looked for at every start, so a year or another group before or after it
+ * ("2024 4827 1905 3615", "4827 1905 3615 0000") hides nothing. One without (CCCD, Egypt's ID,
+ * NIK) only in `grouped` windows, which start and end where the run's groups do: inside a longer
+ * run its structure alone matches too often ("3201 0132 0598 0001" holds "010132059800", a
+ * CCCD-shaped window). So a longer number of another kind, such as a tracking number, is refused
+ * when a window of it passes a check-digit ID (security first), never for a chance structure.
+ */
+function* windows(
+  value: string,
+  length: number,
+  grouped: boolean,
+): Generator<{ digits: string; run: Run }> {
+  for (const match of value.matchAll(DIGIT_RUN)) {
+    const run = { text: match[0], digits: digitsOf(match[0]), start: match.index };
+    // Where each group of digits starts and ends, counted in digits.
+    const starts = new Set([0]);
+    const ends = new Set([run.digits.length]);
+    let count = 0;
+    for (const char of run.text) {
+      if (/\d/.test(char)) count++;
+      else {
+        starts.add(count);
+        ends.add(count);
+      }
+    }
+    for (let at = 0; at + length <= run.digits.length; at++)
+      if (!grouped || (starts.has(at) && ends.has(at + length)))
+        yield { digits: run.digits.slice(at, at + length), run };
+  }
+}
+
+/** A CPF written out: never a phone number. */
+const CPF_PUNCTUATION = /\d{3}\.\d{3}\.\d{3}-\d{2}/;
+
+/** An ID number's name right before the number ("CPF:", "NIK", "マイナンバー"): never a phone. */
+const ID_LABEL_BEFORE =
+  /(?:(?<![\p{L}\p{N}])(?:cpf|rg|nik|ktp|npwp|cccd|cmnd|aadhaa?r|uidai|pan|my ?number|national id|id(?: card)?|căn cước|định danh)|マイナンバー|個人番号|الرقم القومي|رقم الهوية|आधार)(?:\s*(?:no\.?|n[º°]|number|nomor|số|番号))?\s*[:：#.-]?\s*$/iu;
+
+/**
+ * Whether a window that passes an ID number's check is a phone number instead, judged on its whole
+ * run, so a window inside a phone ("+55 11 91234 0020") is let off with it. Never a run in CPF
+ * punctuation or right after an ID number's name. Otherwise one of the person's own phones, any
+ * country's phone right after "+", or, in a field for a phone, a phone of the ID's own country
+ * that is the whole answer. A longer run of another kind (a tracking or order number) is no
+ * phone, so an ID number in it counts: security first.
  */
 function phoneNotId(
-  match: RegExpMatchArray,
+  run: Run,
   value: string,
   question: string,
   phones: readonly string[],
+  shapes: readonly RegExp[],
 ): boolean {
-  const digits = digitsOf(match[0]);
+  if (CPF_PUNCTUATION.test(run.text)) return false;
+  if (ID_LABEL_BEFORE.test(value.slice(0, run.start))) return false;
+  const { digits } = run;
   // The same number with or without its country code and trunk 0: "+62 821…" and "0821…".
   const national = digits.replace(/^0/, '');
   if (
@@ -600,26 +651,20 @@ function phoneNotId(
     })
   )
     return true;
-  const before = value.slice(0, match.index);
-  const code = COUNTRY_CODE_BEFORE.exec(before);
-  const shaped = (number: string) => PHONE_SHAPES.some((shape) => shape.test(number));
-  if (before.endsWith('+') && shaped(digits)) return true;
-  if (code && shaped(code[1]! + digits)) return true;
-  if (!shaped(digits)) return false;
+  if (value[run.start - 1] === '+') return ANY_PHONE.some((shape) => shape.test(digits));
+  if (value.trim() !== run.text || !shapes.some((shape) => shape.test(digits))) return false;
   return LANGUAGE_CODES.some((language) => fieldKey(question, language) === 'phone');
 }
 
 // ── ID numbers of the country packs, by their shape ────────────────────────
 
 /**
- * Brazil's CPF: eleven digits, plain or "000.000.000-00", whose last two are mod-11 check digits
+ * Brazil's CPF: eleven digits, written in any way, whose last two are mod-11 check digits
  * (weights 10 to 2, then 11 to 2; a remainder under 2 gives 0). Never all one digit. Receita
  * Federal publishes no page on the algorithm itself; it is the one described in
  * https://homepages.dcc.ufmg.br/~rodolfo/aedsi-1-12/Digitos%20verificadores%20de%20CPF.pdf and
  * used by every validator, such as https://wiki.postgresql.org/wiki/CPF.
  */
-const CPF = /(?<!\d)\d{3}(\.?)\d{3}\1\d{3}-?\d{2}(?!\d)/g;
-
 function cpf(digits: string): boolean {
   if (/^(\d)\1+$/.test(digits)) return false;
   const check = (length: number) => {
@@ -630,9 +675,6 @@ function cpf(digits: string): boolean {
   };
   return check(9) === Number(digits[9]) && check(10) === Number(digits[10]);
 }
-
-/** Twelve digits, as one block or in groups of four: Japan's My Number and Vietnam's CCCD. */
-const TWELVE = /(?<!\d)\d{4}([ -]?)\d{4}\1\d{4}(?!\d)/g;
 
 /**
  * Japan's My Number (個人番号): the twelfth digit checks the other eleven. Counted from the right,
@@ -686,9 +728,6 @@ function cccd(digits: string): boolean {
   return year <= new Date().getUTCFullYear();
 }
 
-/** Fourteen digits, starting with the century: 2 for 1900–1999, 3 for 2000–2099. */
-const EGYPT_ID = /(?<!\d)[23]\d{13}(?!\d)/g;
-
 /**
  * Egypt's governorate codes (digits 8 and 9; 88 for born abroad). The Civil Status Organization
  * publishes no specification; the structure and codes are those in
@@ -731,14 +770,12 @@ const EG_GOVERNORATES = new Set([
  * then a serial and a check digit whose algorithm isn't public. Same sources.
  */
 function egyptId(digits: string): boolean {
+  if (digits[0] !== '2' && digits[0] !== '3') return false;
   const year = (digits[0] === '2' ? 1900 : 2000) + Number(digits.slice(1, 3));
   const month = Number(digits.slice(3, 5));
   const day = Number(digits.slice(5, 7));
   return realDate(year, month, day) && EG_GOVERNORATES.has(digits.slice(7, 9));
 }
-
-/** Sixteen digits, as one block or in groups of four. */
-const SIXTEEN = /(?<!\d)\d{4}([ .-]?)\d{4}\1\d{4}\1\d{4}(?!\d)/g;
 
 /**
  * Indonesia's province codes, the first two digits of an NIK: Permendagri 72/2019 on area codes,
@@ -763,12 +800,24 @@ function nik(digits: string): boolean {
   return realDate(1900 + year, month, day) || realDate(2000 + year, month, day);
 }
 
-/** Each country's ID number shape and the check its digits pass. */
-const PACK_IDS: readonly { shape: RegExp; check: (digits: string) => boolean }[] = [
-  { shape: CPF, check: cpf },
-  { shape: TWELVE, check: (digits) => myNumber(digits) || cccd(digits) },
-  { shape: EGYPT_ID, check: egyptId },
-  { shape: SIXTEEN, check: nik },
+/**
+ * Each ID number by its length, the check its digits pass, and its own country's phones. `pack`
+ * marks the shapes of this plan's packs, which certification numbers aren't checked against.
+ */
+const ID_NUMBERS: readonly {
+  length: number;
+  check: (digits: string) => boolean;
+  /** No check digit: looked for only in windows along the run's groups. */
+  grouped: boolean;
+  phones: readonly RegExp[];
+  pack: boolean;
+}[] = [
+  { length: 12, check: aadhaar, grouped: false, phones: PHONE_SHAPES.in, pack: false },
+  { length: 11, check: cpf, grouped: false, phones: PHONE_SHAPES.br, pack: true },
+  { length: 12, check: myNumber, grouped: false, phones: PHONE_SHAPES.jp, pack: true },
+  { length: 12, check: cccd, grouped: true, phones: PHONE_SHAPES.vn, pack: true },
+  { length: 14, check: egyptId, grouped: true, phones: PHONE_SHAPES.eg, pack: true },
+  { length: 16, check: nik, grouped: true, phones: PHONE_SHAPES.id, pack: true },
 ];
 
 /** Whether a question or its answer is something Alex never keeps. */
@@ -790,6 +839,12 @@ export function isNeverKept(
      * asks no number, so only the answer is checked, as in `yourselfReason`.
      */
     yesNo?: boolean;
+    /**
+     * The answer is a certification or license number from Your details: the shapes of CPF, My
+     * Number, Egypt's ID, NIK and CCCD are common in such numbers, so only US, Indian and card
+     * numbers are checked in it.
+     */
+    certification?: boolean;
   } = {},
 ): boolean {
   if (!options.yesNo && NEVER_KEPT_QUESTION.test(question)) return true;
@@ -811,16 +866,12 @@ export function isNeverKept(
   if (!mine && holdsPan(value)) return true;
   const phones = options.phones ?? [];
   if (
-    PACK_IDS.some(({ shape, check }) =>
-      [...value.matchAll(shape)].some(
-        (match) => check(digitsOf(match[0])) && !phoneNotId(match, value, question, phones),
-      ),
-    )
-  )
-    return true;
-  if (
-    [...value.matchAll(AADHAAR)].some(
-      (match) => verhoeff(digitsOf(match[0])) && !phoneNotId(match, value, question, phones),
+    ID_NUMBERS.some(
+      ({ length, check, grouped, phones: shapes, pack }) =>
+        !(pack && options.certification) &&
+        [...windows(value, length, grouped)].some(
+          ({ digits, run }) => check(digits) && !phoneNotId(run, value, question, phones, shapes),
+        ),
     )
   )
     return true;

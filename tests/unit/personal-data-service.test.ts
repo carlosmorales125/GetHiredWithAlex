@@ -105,6 +105,22 @@ describe('PersonalDataService', () => {
     ).toBe(true);
   });
 
+  it('keeps a certification number shaped like a My Number, but no Aadhaar number', () => {
+    const certification = (number: string) => ({
+      kind: 'certification' as const,
+      data: personalKinds.certification.parse({ name: 'AWS Solutions Architect', number }),
+    });
+    // Made up: it passes the My Number check.
+    expect(service.add(certification('482719053615')).ok).toBe(true);
+    expect(service.add(certification('2345 6789 0124'))).toEqual({
+      ok: false,
+      problem: 'forbidden',
+    });
+    expect(
+      service.add({ kind: 'custom', data: { question: 'Notes', answer: '482719053615' } }),
+    ).toEqual({ ok: false, problem: 'forbidden' });
+  });
+
   it("refuses any country's sensitive questions as custom questions", () => {
     for (const [question, answer] of [
       ['Religion', 'Hindu'],

@@ -394,24 +394,24 @@ describe('Brazil, fix round 4: labels in both readings, without a sentinel, thro
       'Ⓐadhaar: X',
       'ⒸⓅⒻ: X',
       'ʳeligion: X',
-      'Religion: X',
-      'Religion: X',
+      '\uE000Religion: X',
+      'Religion\uE000: X',
     ])
       expect(removed(line), line).toBe(true);
   });
 
   it('takes out labels with an invisible character inside them', () => {
     for (const line of [
-      'Data de nas­cimento: X',
-      'Reli​gion: X',
-      'Aad⁠haar: X',
-      '﻿CPF: X',
-      'Reli‍gion: X',
-      'Reli‌gion: X',
-      'Reli‎gion: X',
-      'مذ‏ہب: اسلام',
-      'Reli᠎gion: X',
-      '本​籍：東京都',
+      'Data de nas\u00ADcimento: X',
+      'Reli\u200Bgion: X',
+      'Aad\u2060haar: X',
+      '\uFEFFCPF: X',
+      'Reli\u200Dgion: X',
+      'Reli\u200Cgion: X',
+      'Reli\u200Egion: X',
+      'مذ\u200Fہب: اسلام',
+      'Reli\u180Egion: X',
+      '本\u200B籍：東京都',
     ])
       expect(removed(line), line).toBe(true);
   });
@@ -429,14 +429,14 @@ describe('Brazil, fix round 4: labels in both readings, without a sentinel, thro
   });
 
   it('leaves invisible and letter-like characters to no form label either', () => {
-    expect(reason('Reli­gião')).toBe('sensitive');
+    expect(reason('Reli\u00ADgião')).toBe('sensitive');
     expect(reason('Ⓡⓔⓛⓘⓖⓘãⓞ')).toBe('sensitive');
-    expect(reason('C​PF')).toBe('id');
+    expect(reason('C\u200BPF')).toBe('id');
   });
 
   it('takes out every pack label with a symbol or an invisible character around or inside it', () => {
-    const symbols = ['º', 'ª', '¹', '™', '°', '­', '​'];
-    const invisible = new Set(['­', '​']);
+    const symbols = ['º', 'ª', '¹', '™', '°', '\u00AD', '\u200B'];
+    const invisible = new Set(['\u00AD', '\u200B']);
     for (const pack of Object.values(COUNTRY_PACKS))
       for (const { labels, exact } of [...pack.idFields, ...pack.sensitiveQuestions])
         for (const list of [...Object.values(labels), ...Object.values(exact ?? {})])
@@ -457,10 +457,103 @@ describe('Brazil, fix round 4: labels in both readings, without a sentinel, thro
   }, 30_000);
 
   it('reads a long line with many colons, symbols and invisible characters quickly', () => {
-    const line = Array.from({ length: 200 }, (_, i) => `part­${i}º: value ${i}`).join(' ');
+    const line = Array.from({ length: 200 }, (_, i) => `part\u00AD${i}º: value ${i}`).join(' ');
     const plain = Array.from({ length: 200 }, (_, i) => `part ${i}: value ${i}`).join(' ');
     const started = performance.now();
     removeForbidden(Array.from({ length: 20 }, (_, i) => (i % 2 ? line : plain)).join('\n'));
+    expect(performance.now() - started).toBeLessThan(5000);
+  });
+});
+
+describe('Brazil, fix round 5: every reading of a label, invisible gaps, colon look-alikes', () => {
+  const removed = (line: string) => removeForbidden(`Manter\n${line}\nE isto`) === 'Manter\nE isto';
+  const circled = (char: string) =>
+    /[A-Z]/.test(char)
+      ? String.fromCodePoint(0x24b6 + char.charCodeAt(0) - 65)
+      : /[a-z]/.test(char)
+        ? String.fromCodePoint(0x24d0 + char.charCodeAt(0) - 97)
+        : char;
+
+  it('takes out labels with an invisible character as the gap between words', () => {
+    for (const line of [
+      'Date\u200Bof\u200Bbirth: X',
+      'Your\u200Breligion: X',
+      'Data\u2060de\u2060nascimento: X',
+      'Nome\u00ADda\u00ADmãe: X',
+    ])
+      expect(removed(line), line).toBe(true);
+  });
+
+  it('takes out labels mixing letter-like symbols and glued symbols, or with one inside a word', () => {
+    for (const line of [
+      'Ⓡeligion™: X',
+      'ʳeligionº: X',
+      'Ⓒⓟⓕ¹: X',
+      'Ⓡeli¹gion: X',
+      'Reli¹gion: X',
+      'Religºion: X',
+      'CºPF: X',
+      'Aadh²aar: X',
+    ])
+      expect(removed(line), line).toBe(true);
+  });
+
+  it('reads colon look-alikes as colons', () => {
+    for (const colon of ['∶', '꞉', 'ː', '։', '׃', '፡', 'ꓽ', '⁚'])
+      for (const line of [
+        `Religion${colon} X`,
+        `CPF${colon} 123.456.789-00`,
+        `Date of birth${colon} 1990`,
+      ])
+        expect(removed(line), JSON.stringify(line)).toBe(true);
+  });
+
+  it('takes out a "born" line in any reading', () => {
+    expect(removed('Born\u200B1990')).toBe(true);
+    expect(removed('Bo\u00ADrn 1990')).toBe(true);
+  });
+
+  it('keeps ordinary lines, and still reads Nº as a number and other scripts', () => {
+    for (const line of [
+      'Temperature 20° C: stable',
+      '1º lugar: maratona',
+      'Sales™ team lead: 5 years',
+      'Weight loss coaching: 3 years',
+      'Microsoft® Office: 5 years',
+      'Python³: 4 years',
+      'Nº de projetos: 12',
+      'Ⓒ 2020 Acme: lead',
+    ])
+      expect(removeForbidden(line), line).toBe(line);
+    for (const label of ['N° da CNH', 'N.º do passaporte']) expect(reason(label), label).toBe('id');
+    expect(yourselfReason('आधार संख्या', 'hi', 'IN')).toBe('id');
+    expect(yourselfReason('धर्म', 'hi', 'IN')).toBe('sensitive');
+    expect(yourselfReason('マイナンバー', 'ja', 'JP')).toBe('id');
+    expect(yourselfReason('本籍', 'ja', 'JP')).toBe('sensitive');
+    expect(removed('धर्म: हिंदू')).toBe(true);
+    expect(removed('本籍：東京都')).toBe(true);
+  });
+
+  it('takes out every pack label with invisible gaps or a circled first letter and a glued ™', () => {
+    for (const pack of Object.values(COUNTRY_PACKS))
+      for (const { labels, exact } of [...pack.idFields, ...pack.sensitiveQuestions])
+        for (const list of [...Object.values(labels), ...Object.values(exact ?? {})])
+          for (const label of (list ?? []).filter(
+            (one) => !/^(?:licen[cs]e number|número de licencia)$/i.test(one),
+          )) {
+            const lines: string[] = [];
+            if (label.includes(' ')) lines.push(`${label.replaceAll(' ', '\u200B')}: X`);
+            if (/^[A-Za-z]/.test(label)) lines.push(`${circled(label[0]!)}${label.slice(1)}™: X`);
+            for (const line of lines)
+              expect(removed(line), `${pack.code} ${JSON.stringify(line)}`).toBe(true);
+          }
+  }, 30_000);
+
+  it('reads a long line with many colons quickly', () => {
+    const plain = Array.from({ length: 200 }, (_, i) => `part ${i}: value ${i}`).join(' ');
+    const marked = Array.from({ length: 200 }, (_, i) => `Ⓟart\u200B${i}™º: value ${i}`).join(' ');
+    const started = performance.now();
+    removeForbidden(Array.from({ length: 20 }, (_, i) => (i % 2 ? marked : plain)).join('\n'));
     expect(performance.now() - started).toBeLessThan(5000);
   });
 });

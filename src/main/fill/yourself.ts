@@ -34,9 +34,11 @@ const IGNORABLE = /\p{Default_Ignorable_Code_Point}/gu;
  */
 const ORDINAL_OR_NUMBER =
   /(?<![\p{L}\p{M}\p{N}])\d+\s*\.?\s*[ºª°]\.?|(?<!(?![ºª])[\p{Lu}\p{Ll}\p{Lt}\p{Lo}\p{M}\p{Nd}])(n)\.?[°º]/giu;
+/** Characters that might be one NFKC turns into Latin letters or digits. */
+const MAYBE_COMPAT = /[^\p{Lu}\p{Ll}\p{Lt}\p{Nd}\p{M}\p{Z}\p{Cc}\p{ASCII}]/gu;
 /** The same, and every character that might be one NFKC turns into Latin letters or digits. */
 const ORDINAL_NUMBER_OR_SYMBOL = new RegExp(
-  `${ORDINAL_OR_NUMBER.source}|[^\\p{Lu}\\p{Ll}\\p{Lt}\\p{Nd}\\p{M}\\p{Z}\\p{Cc}\\p{ASCII}]`,
+  `${ORDINAL_OR_NUMBER.source}|${MAYBE_COMPAT.source}`,
   'giu',
 );
 const turnsIntoLetters = new Map<string, boolean>();
@@ -63,28 +65,55 @@ function ordinalOrNumber(letter: string | undefined): string {
 }
 
 /**
+ * A symbol that NFKC turns into one Latin letter and that is written as a letter ("Ⓡ", "ʳ",
+ * "ᴿ"); not the ordinal signs "º" and "ª", which are glued to labels as marks.
+ */
+function letterLike(char: string): boolean {
+  return char !== 'º' && char !== 'ª' && /^\p{Script=Latin}$/u.test(char.normalize('NFKC'));
+}
+
+/** Symbols written as letters ("Ⓡ", "ʳ"), read as those letters. */
+function lettersAsLetters(text: string): string {
+  return text.replace(MAYBE_COMPAT, (char) =>
+    compatSymbol(char) && letterLike(char) ? char.normalize('NFKC') : char,
+  );
+}
+
+/**
  * The ways a label is read before NFKC, which would make "º" the letter "o", "¹" the digit 1,
- * "™" the letters "TM" and "Ⓡ" the letter "R". Both without invisible characters, which would
- * split a word ("Reli\u00ADgion"), with every ordinal list mark ("1º ", "2.ª ") a space and every
- * number abbreviation read as "Nº":
- * 1. every other symbol that NFKC turns into Latin letters or digits a space, so a symbol glued
- *    to a label ("Religionº", "ºReligião", "Religion™") doesn't hide it;
- * 2. those symbols left to NFKC, so a label written in such letters ("Ⓡⓔⓛⓘⓖⓘⓞⓝ", "ʳeligion")
- *    reads as itself.
- * A label counts when either reading names it, so each only ever makes a label easier to find.
+ * "™" the letters "TM" and "Ⓡ" the letter "R". A label counts when any reading names it, so
+ * each only ever makes a label easier to find. Invisible characters are read both deleted
+ * ("Reli\u00ADgion") and as a space ("Date\u200Bof\u200Bbirth"). In every reading an ordinal
+ * list mark ("1º ", "2.ª ") is a space and a number abbreviation is read as "Nº". Every other
+ * symbol NFKC turns into Latin letters or digits is read:
+ * - left to NFKC, so a label written in such letters ("Ⓡⓔⓛⓘⓖⓘⓞⓝ", "ʳeligion") reads as itself;
+ * - as a space, so one glued to a label ("Religionº", "ºReligião", "Religion™") doesn't hide it;
+ * - deleted, so one inside a word ("Reli¹gion", "CºPF") doesn't split it;
+ * - as a letter when written as one, and as a space or deleted when not ("Ⓡeligion™",
+ *   "ʳeligionº", "Ⓡeli¹gion", "Ⓝº do CPF").
+ * Readings that come out the same are read once: text without such characters has one.
  * Any other "°" stays punctuation, which `normalizeLabel` makes a space.
  */
 export function readSymbols(label: string): string[] {
-  const visible = label.replace(IGNORABLE, '');
-  const spaced = visible.replace(ORDINAL_NUMBER_OR_SYMBOL, (match, letter?: string) =>
-    letter !== undefined || /^\d/.test(match) || compatSymbol(match)
-      ? ordinalOrNumber(letter)
-      : match,
-  );
-  const letters = visible.replace(ORDINAL_OR_NUMBER, (_match, letter?: string) =>
-    ordinalOrNumber(letter),
-  );
-  return spaced === letters ? [spaced] : [spaced, letters];
+  if (/^\p{ASCII}*$/u.test(label)) return [label];
+  const readings = new Set<string>();
+  for (const visible of new Set([label.replace(IGNORABLE, ''), label.replace(IGNORABLE, ' ')])) {
+    readings.add(
+      visible.replace(ORDINAL_OR_NUMBER, (_match, letter?: string) => ordinalOrNumber(letter)),
+    );
+    for (const base of new Set([visible, lettersAsLetters(visible)]))
+      for (const symbol of [' ', ''])
+        readings.add(
+          base.replace(ORDINAL_NUMBER_OR_SYMBOL, (match, letter?: string) =>
+            letter !== undefined || /^\d/.test(match)
+              ? ordinalOrNumber(letter)
+              : compatSymbol(match)
+                ? symbol
+                : match,
+          ),
+        );
+  }
+  return [...readings];
 }
 
 /**

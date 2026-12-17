@@ -295,3 +295,112 @@ describe('isNeverKept', () => {
     expect(isNeverKept('Email', 'maya@example.com')).toBe(false);
   });
 });
+
+describe('isNeverKept: ID numbers of Brazil, Japan, Egypt, Indonesia and Vietnam', () => {
+  // Every number here is made up and generated to pass (or, on purpose, fail) its check.
+  const never = (answer: string, question = 'Anything') => isNeverKept(question, answer);
+
+  it('refuses a CPF, plain or written out, but not one with a wrong check digit', () => {
+    for (const answer of ['38491572619', '384.915.726-19', 'Meu CPF: 384.915.726-19'])
+      expect(never(answer), answer).toBe(true);
+    for (const answer of ['38491572618', '384.915.726-10', '11111111111', '111.111.111-11'])
+      expect(never(answer), answer).toBe(false);
+  });
+
+  it("refuses Japan's My Number, plain or in groups of four, but not a wrong check digit", () => {
+    for (const answer of [
+      '482719053615',
+      '4827 1905 3615',
+      '4827-1905-3615',
+      '個人番号 482719053615',
+    ])
+      expect(never(answer), answer).toBe(true);
+    for (const answer of ['482719053614', '4827 1905 3614'])
+      expect(never(answer), answer).toBe(false);
+  });
+
+  it("refuses Egypt's national ID, but not an impossible date or governorate", () => {
+    for (const answer of ['29503150123456', 'الرقم القومي ٢٩٥٠٣١٥٠١٢٣٤٥٦'])
+      expect(never(answer), answer).toBe(true);
+    for (const answer of [
+      '29502300123456', // 30 February
+      '29503150523456', // no governorate 05
+      '49503150123456', // no century 4
+      '39903150123456', // born in 2099
+    ])
+      expect(never(answer), answer).toBe(false);
+  });
+
+  it("refuses Indonesia's NIK, a woman's day plus 40, but not an impossible date", () => {
+    for (const answer of [
+      '3201011505980002',
+      '3201015505980001',
+      '3201 0155 0598 0001',
+      'NIK: 3201015505980001',
+    ])
+      expect(never(answer), answer).toBe(true);
+    for (const answer of [
+      '3201013205980001', // day 32
+      '3201011513980002', // month 13
+      '1001011505980001', // no province 10
+    ])
+      expect(never(answer), answer).toBe(false);
+  });
+
+  it("refuses Vietnam's CCCD, but not an unknown province or a birth year to come", () => {
+    for (const answer of ['079195012345', '0791 9501 2345', 'Số CCCD 001203012345'])
+      expect(never(answer), answer).toBe(true);
+    for (const answer of [
+      '003195012345', // no province 003
+      '079345012345', // born in 2045
+      '079595012345', // born in the 22nd century
+    ])
+      expect(never(answer), answer).toBe(false);
+  });
+
+  it("never refuses phone numbers in each country's format, dates or order numbers", () => {
+    for (const answer of [
+      '+81 90-1234-5678',
+      '090-1234-5678',
+      '+55 11 91234-5678',
+      '(11) 91234-5678',
+      '+20 10 1234 5678',
+      '+62 812-3456-7890',
+      '+84 912 345 678',
+      '0912345678',
+      '2024-01-15',
+      '20240115',
+      'Order 123456789012',
+    ])
+      expect(never(answer), answer).toBe(false);
+  });
+
+  it('reads a number shaped like a phone as one only in a phone field, after "+" or as their own', () => {
+    // Made up: phone numbers that happen to pass an ID number's check.
+    const cases = [
+      { phone: '11912340020', international: '+55 11912340020' }, // a Brazilian mobile, as a CPF
+      { phone: '819012340000', international: '+819012340000' }, // Japan with 81, as a My Number
+      { phone: '201012340007', international: '+201012340007' }, // Egypt with 20, as a My Number
+      { phone: '84912340049', international: '+84912340049' }, // Vietnam with 84, as a CPF
+      { phone: '082112345678', international: '+62 82112345678' }, // Indonesia, as a CCCD
+    ];
+    for (const { phone, international } of cases) {
+      expect(never(phone, 'Mobile number'), phone).toBe(false);
+      expect(never(phone, 'Telefone'), phone).toBe(false);
+      expect(never(phone, '電話番号'), phone).toBe(false);
+      expect(never(international), international).toBe(false);
+      expect(isNeverKept('Anything', phone, { phones: [international] }), phone).toBe(false);
+      // The same digits anywhere else are read as the ID number they could be.
+      expect(never(phone), phone).toBe(true);
+    }
+    // In a phone field, an ID number that isn't shaped like a phone is still refused.
+    expect(never('+1 555 0100, CPF 38491572619', 'Mobile number')).toBe(true);
+    expect(never('+1 555 0100, CCCD 079195012345', 'Mobile number')).toBe(true);
+  });
+
+  it("reads ID numbers in the person's own email or link too, and only a PAN is let off", () => {
+    const own = ['38491572619@gmail.com', 'https://example.com/in/abcpe1234f'];
+    expect(isNeverKept('Email', '38491572619@gmail.com', { own })).toBe(true);
+    expect(isNeverKept('Website', 'https://example.com/in/abcpe1234f', { own })).toBe(false);
+  });
+});

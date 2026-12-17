@@ -557,26 +557,219 @@ function verhoeff(digits: string): boolean {
 
 const digitsOf = (text: string) => text.replace(/\D/g, '');
 
-/** An Indian mobile number with its country code: 91 and ten digits starting with 6 to 9. */
-const INDIAN_MOBILE = /^91[6-9]\d{9}$/;
+/**
+ * Phone numbers, as digits only, in the formats of the countries Alex knows: with the country
+ * code (India, Japan, Brazil, Egypt, Indonesia, Vietnam, the US), or in the country's own form.
+ * Only the lengths an ID number shares matter (11 to 13 digits).
+ */
+const PHONE_SHAPES = [
+  /^91[6-9]\d{9}$/, // India: 91, then a mobile starting with 6 to 9
+  /^81[1-9]\d{8,9}$/, // Japan: 81, then the number without its leading 0
+  /^0[1-9]\d{8,9}$/, // a number with its trunk 0: Japan, Egypt (01…), Vietnam, India
+  /^55[1-9]{2}9?\d{8}$/, // Brazil: 55, area code, then the number
+  /^[1-9]{2}9\d{8}$/, // Brazil: area code and a mobile starting with 9
+  /^201[0125]\d{8}$/, // Egypt: 20, then a mobile
+  /^628[1-9]\d{7,10}$/, // Indonesia: 62, then a mobile starting with 8
+  /^08[1-9]\d{7,10}$/, // Indonesia: a mobile starting with 08
+  /^84[35789]\d{8}$/, // Vietnam: 84, then a mobile
+  /^1[2-9]\d{9}$/, // the US and Canada: 1, then ten digits
+];
+
+/** A country code written just before a number: "+55 " or "+62-". */
+const COUNTRY_CODE_BEFORE = /\+(\d{1,3})[ .-]?$/;
 
 /**
- * Whether one twelve-digit match is a phone number rather than an Aadhaar number: one of the
- * person's own phones, or an Indian mobile right after "+" or in a field for a phone. Each match
- * is judged on its own, so a "+" elsewhere in the answer exempts nothing.
+ * Whether one match of an ID number's shape is a phone number instead: one of the person's own
+ * phones, or shaped like a phone right after "+" (with or without a country code apart) or in a
+ * field for a phone. Each match is judged on its own, so a "+" elsewhere in the answer exempts
+ * nothing.
  */
-function phoneNotAadhaar(
+function phoneNotId(
   match: RegExpMatchArray,
   value: string,
   question: string,
   phones: readonly string[],
 ): boolean {
   const digits = digitsOf(match[0]);
-  if (phones.some((phone) => digitsOf(phone) === digits)) return true;
-  if (!INDIAN_MOBILE.test(digits)) return false;
-  if (value[match.index! - 1] === '+') return true;
+  // The same number with or without its country code and trunk 0: "+62 821…" and "0821…".
+  const national = digits.replace(/^0/, '');
+  if (
+    phones.some((phone) => {
+      const own = digitsOf(phone);
+      return own === digits || (own.endsWith(national) && own.length - national.length <= 3);
+    })
+  )
+    return true;
+  const before = value.slice(0, match.index);
+  const code = COUNTRY_CODE_BEFORE.exec(before);
+  const shaped = (number: string) => PHONE_SHAPES.some((shape) => shape.test(number));
+  if (before.endsWith('+') && shaped(digits)) return true;
+  if (code && shaped(code[1]! + digits)) return true;
+  if (!shaped(digits)) return false;
   return LANGUAGE_CODES.some((language) => fieldKey(question, language) === 'phone');
 }
+
+// ── ID numbers of the country packs, by their shape ────────────────────────
+
+/**
+ * Brazil's CPF: eleven digits, plain or "000.000.000-00", whose last two are mod-11 check digits
+ * (weights 10 to 2, then 11 to 2; a remainder under 2 gives 0). Never all one digit. Receita
+ * Federal publishes no page on the algorithm itself; it is the one described in
+ * https://homepages.dcc.ufmg.br/~rodolfo/aedsi-1-12/Digitos%20verificadores%20de%20CPF.pdf and
+ * used by every validator, such as https://wiki.postgresql.org/wiki/CPF.
+ */
+const CPF = /(?<!\d)\d{3}(\.?)\d{3}\1\d{3}-?\d{2}(?!\d)/g;
+
+function cpf(digits: string): boolean {
+  if (/^(\d)\1+$/.test(digits)) return false;
+  const check = (length: number) => {
+    let sum = 0;
+    for (let at = 0; at < length; at++) sum += Number(digits[at]) * (length + 1 - at);
+    const rest = sum % 11;
+    return rest < 2 ? 0 : 11 - rest;
+  };
+  return check(9) === Number(digits[9]) && check(10) === Number(digits[10]);
+}
+
+/** Twelve digits, as one block or in groups of four: Japan's My Number and Vietnam's CCCD. */
+const TWELVE = /(?<!\d)\d{4}([ -]?)\d{4}\1\d{4}(?!\d)/g;
+
+/**
+ * Japan's My Number (個人番号): the twelfth digit checks the other eleven. Counted from the right,
+ * digit n weighs n + 1 for n 1 to 6 and n − 5 for n 7 to 11; a remainder of the sum by 11 under 2
+ * gives 0, any other 11 minus it. 平成二十六年総務省令第八十五号 第五条:
+ * https://laws.e-gov.go.jp/law/426M60000008085
+ */
+function myNumber(digits: string): boolean {
+  let sum = 0;
+  for (let n = 1; n <= 11; n++) sum += Number(digits[11 - n]) * (n <= 6 ? n + 1 : n - 5);
+  const rest = sum % 11;
+  return Number(digits[11]) === (rest <= 1 ? 0 : 11 - rest);
+}
+
+/** Whether day, month and year make a date that was. */
+function realDate(year: number, month: number, day: number): boolean {
+  const date = new Date(Date.UTC(year, month - 1, day));
+  return (
+    date.getUTCFullYear() === year &&
+    date.getUTCMonth() === month - 1 &&
+    date.getUTCDate() === day &&
+    date.getTime() <= Date.now()
+  );
+}
+
+/**
+ * Vietnam's province codes, the first three digits of a personal ID number (CCCD), from Appendix
+ * 1 of Circular 07/2016/TT-BCA (Article 7), kept by Circular 59/2021/TT-BCA:
+ * https://luatvietnam.vn/tin-phap-luat/y-nghia-12-chu-so-tren-the-can-cuoc-cong-dan-230-17670-article.html
+ * The 2025 merger into 34 provinces changes no number already given, and each new province kept
+ * one of these codes.
+ */
+const VN_PROVINCES = new Set(
+  [
+    1, 2, 4, 6, 8, 10, 11, 12, 14, 15, 17, 19, 20, 22, 24, 25, 26, 27, 30, 31, 33, 34, 35, 36, 37,
+    38, 40, 42, 44, 45, 46, 48, 49, 51, 52, 54, 56, 58, 60, 62, 64, 66, 67, 68, 70, 72, 74, 75, 77,
+    79, 80, 82, 83, 84, 86, 87, 89, 91, 92, 93, 94, 95, 96,
+  ].map((code) => String(code).padStart(3, '0')),
+);
+
+/**
+ * Vietnam's CCCD has no check digit, so its structure decides: a province code, then the century
+ * and sex (0 or 1 for 1900–1999, 2 or 3 for 2000–2099; higher digits are for centuries to come),
+ * then the year's last two digits, which can't be later than this year. Same sources.
+ */
+function cccd(digits: string): boolean {
+  if (!VN_PROVINCES.has(digits.slice(0, 3))) return false;
+  const century = Number(digits[3]);
+  if (century > 3) return false;
+  const year = (century < 2 ? 1900 : 2000) + Number(digits.slice(4, 6));
+  return year <= new Date().getUTCFullYear();
+}
+
+/** Fourteen digits, starting with the century: 2 for 1900–1999, 3 for 2000–2099. */
+const EGYPT_ID = /(?<!\d)[23]\d{13}(?!\d)/g;
+
+/**
+ * Egypt's governorate codes (digits 8 and 9; 88 for born abroad). The Civil Status Organization
+ * publishes no specification; the structure and codes are those in
+ * https://en.wikipedia.org/wiki/Egyptian_National_Identity_Card and validators such as
+ * https://django-localflavor.readthedocs.io/en/stable/_modules/localflavor/eg/forms/
+ */
+const EG_GOVERNORATES = new Set([
+  '01',
+  '02',
+  '03',
+  '04',
+  '11',
+  '12',
+  '13',
+  '14',
+  '15',
+  '16',
+  '17',
+  '18',
+  '19',
+  '21',
+  '22',
+  '23',
+  '24',
+  '25',
+  '26',
+  '27',
+  '28',
+  '29',
+  '31',
+  '32',
+  '33',
+  '34',
+  '35',
+  '88',
+]);
+
+/**
+ * Egypt's national ID (الرقم القومي): the century, a real birth date YYMMDD, the governorate,
+ * then a serial and a check digit whose algorithm isn't public. Same sources.
+ */
+function egyptId(digits: string): boolean {
+  const year = (digits[0] === '2' ? 1900 : 2000) + Number(digits.slice(1, 3));
+  const month = Number(digits.slice(3, 5));
+  const day = Number(digits.slice(5, 7));
+  return realDate(year, month, day) && EG_GOVERNORATES.has(digits.slice(7, 9));
+}
+
+/** Sixteen digits, as one block or in groups of four. */
+const SIXTEEN = /(?<!\d)\d{4}([ .-]?)\d{4}\1\d{4}\1\d{4}(?!\d)/g;
+
+/**
+ * Indonesia's province codes, the first two digits of an NIK: Permendagri 72/2019 on area codes,
+ * with the Papua provinces of 2022 (93 to 96, Kepmendagri 100.1.1-6117/2022).
+ */
+const ID_PROVINCES = new Set([
+  11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 31, 32, 33, 34, 35, 36, 51, 52, 53, 61, 62, 63, 64, 65,
+  71, 72, 73, 74, 75, 76, 81, 82, 91, 92, 93, 94, 95, 96,
+]);
+
+/**
+ * Indonesia's NIK: six digits of area (province first), the birth date DDMMYY with 40 added to a
+ * woman's day, then a four-digit serial. Dukcapil, as quoted in
+ * https://news.detik.com/berita/d-8191210/mengenal-struktur-nik-ktp-dan-arti-di-balik-16-digit-kodenya
+ */
+function nik(digits: string): boolean {
+  if (!ID_PROVINCES.has(Number(digits.slice(0, 2)))) return false;
+  let day = Number(digits.slice(6, 8));
+  if (day > 40) day -= 40;
+  const month = Number(digits.slice(8, 10));
+  const year = Number(digits.slice(10, 12));
+  return realDate(1900 + year, month, day) || realDate(2000 + year, month, day);
+}
+
+/** Each country's ID number shape and the check its digits pass. */
+const PACK_IDS: readonly { shape: RegExp; check: (digits: string) => boolean }[] = [
+  { shape: CPF, check: cpf },
+  { shape: TWELVE, check: (digits) => myNumber(digits) || cccd(digits) },
+  { shape: EGYPT_ID, check: egyptId },
+  { shape: SIXTEEN, check: nik },
+];
 
 /** Whether a question or its answer is something Alex never keeps. */
 export function isNeverKept(
@@ -585,11 +778,11 @@ export function isNeverKept(
   options: {
     /** `false` when the caller checks the country packs' ID labels itself, with the field. */
     packIds?: boolean;
-    /** The person's own phone numbers, which are never taken for an Aadhaar number. */
+    /** The person's own phone numbers, which are never taken for an ID number. */
     phones?: readonly string[];
     /**
      * The person's own email addresses and links from Your details: an answer that is one of
-     * them is never read as an ID number.
+     * them is never read as a PAN.
      */
     own?: readonly string[];
     /**
@@ -610,15 +803,24 @@ export function isNeverKept(
     (SSN_QUESTION.test(question) || isIdLabel(question, undefined, 'ssn'))
   )
     return true;
+  // A PAN's letters and digits turn up in ordinary email addresses and links; the other ID
+  // numbers are read in the person's own ones too.
   const mine = (options.own ?? []).some(
     (one) => one.trim() !== '' && one.trim().toLowerCase() === answer.trim().toLowerCase(),
   );
-  if (mine) return false;
-  if (holdsPan(value)) return true;
+  if (!mine && holdsPan(value)) return true;
   const phones = options.phones ?? [];
   if (
+    PACK_IDS.some(({ shape, check }) =>
+      [...value.matchAll(shape)].some(
+        (match) => check(digitsOf(match[0])) && !phoneNotId(match, value, question, phones),
+      ),
+    )
+  )
+    return true;
+  if (
     [...value.matchAll(AADHAAR)].some(
-      (match) => verhoeff(digitsOf(match[0])) && !phoneNotAadhaar(match, value, question, phones),
+      (match) => verhoeff(digitsOf(match[0])) && !phoneNotId(match, value, question, phones),
     )
   )
     return true;

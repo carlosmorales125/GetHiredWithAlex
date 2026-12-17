@@ -173,11 +173,11 @@
     "address": {
       "street": "街道地址",
       "area": {
-        "neighborhood": "社区",
+        "neighborhood": "街区",
         "district": "区",
         "suburb": "郊区",
         "village_township": "乡镇",
-        "locality": "地区"
+        "locality": "社区"
       },
       "city": "城市",
       "region": {

@@ -174,6 +174,8 @@
     },
     "address": {
       "street": "Số nhà, tên đường",
+      "number": "Số nhà",
+      "unit": "Căn hộ, tầng, v.v.",
       "area": {
         "neighborhood": "Khu phố",
         "district": "Quận",
@@ -197,7 +199,8 @@
         "pin": "Mã PIN",
         "eircode": "Eircode"
       },
-      "country": "Quốc gia"
+      "country": "Quốc gia",
+      "registered": "Đây là địa chỉ trên căn cước của tôi"
     },
     "link": {
       "type": "Loại liên kết",

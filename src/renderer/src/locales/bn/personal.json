@@ -174,6 +174,8 @@
     },
     "address": {
       "street": "রাস্তার ঠিকানা",
+      "number": "বাড়ির নম্বর",
+      "unit": "ফ্ল্যাট, তলা ইত্যাদি",
       "area": {
         "neighborhood": "এলাকা",
         "district": "জেলা",
@@ -197,7 +199,8 @@
         "pin": "পিন কোড",
         "eircode": "Eircode"
       },
-      "country": "দেশ"
+      "country": "দেশ",
+      "registered": "এটি আমার পরিচয়পত্রে থাকা ঠিকানা"
     },
     "link": {
       "type": "লিংকের ধরন",

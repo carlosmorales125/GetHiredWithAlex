@@ -1,4 +1,5 @@
 import { expect, test } from './app';
+import { packFor } from '@shared/countries';
 import { showTheme, violationsOn } from './layout';
 
 test('Your details says when a country is not supported yet', async ({ launch }) => {
@@ -141,4 +142,110 @@ test('name readings show only where they are used or already filled', async ({ l
     await showTheme(page, theme);
     expect(await violationsOn(page), `${theme}`).toEqual([]);
   }
+});
+
+test('the house number and complement show where the country asks for them', async ({ launch }) => {
+  const { page } = await launch();
+  await page.evaluate(() => window.api.settings.set({ home_country: 'US' }));
+  await page
+    .getByRole('navigation', { name: 'Main' })
+    .getByRole('button', { name: 'Your details' })
+    .click();
+  const country = page.getByRole('combobox', { name: 'Country', exact: true });
+  const number = page.getByRole('textbox', { name: 'House number' });
+  const unit = page.getByRole('textbox', { name: 'Apartment, suite, etc.' });
+  const registered = page.getByRole('checkbox', { name: 'This is the address on my ID card' });
+
+  await country.selectOption('US');
+  await expect(page.getByRole('textbox', { name: 'ZIP code' })).toBeVisible();
+  await expect(number).toHaveCount(0);
+  await expect(unit).toHaveCount(0);
+  await expect(registered).toHaveCount(0);
+
+  // Brazil's forms ask for the number and the complement apart from the street (its pack).
+  if (packFor('BR')?.address.splitNumber) {
+    await country.selectOption('BR');
+    await expect(number).toBeVisible();
+    await expect(unit).toBeVisible();
+    await number.fill('123');
+    await expect
+      .poll(() => page.evaluate(() => window.api.personal.list()))
+      .toEqual(
+        expect.arrayContaining([
+          expect.objectContaining({
+            kind: 'address',
+            data: expect.objectContaining({ country: 'BR', number: '123' }),
+          }),
+        ]),
+      );
+  }
+
+  // Saved before, they show whatever the country, and so does the registered mark.
+  const addresses = () =>
+    page.evaluate(() =>
+      window.api.personal.list().then((items) => items.filter(({ kind }) => kind === 'address')),
+    );
+  await expect.poll(async () => (await addresses()).length).toBe(1);
+  const [address] = await addresses();
+  await page.evaluate(
+    (id) =>
+      window.api.personal.update({
+        id,
+        data: {
+          street: 'Rua das Flores',
+          number: '123',
+          unit: 'Apto 45',
+          country: 'US',
+          registered: true,
+        },
+      }),
+    address!.id,
+  );
+  await page.reload();
+  await page
+    .getByRole('navigation', { name: 'Main' })
+    .getByRole('button', { name: 'Your details' })
+    .click();
+  await expect(number).toHaveValue('123');
+  await expect(unit).toHaveValue('Apto 45');
+  await expect(registered).toBeChecked();
+  await number.fill('');
+  await expect(number).toBeVisible();
+  await registered.uncheck();
+  await expect
+    .poll(() => page.evaluate(() => window.api.personal.list()))
+    .toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          kind: 'address',
+          data: expect.objectContaining({ number: '', registered: false }),
+        }),
+      ]),
+    );
+  await expect(registered).toBeVisible();
+  for (const theme of ['light', 'dark'] as const) {
+    await showTheme(page, theme);
+    expect(await violationsOn(page), `${theme}`).toEqual([]);
+  }
+});
+
+test('the parts of an address pass axe right to left', async ({ launch }) => {
+  const { page } = await launch({ ALEX_PSEUDO_RTL: '1' });
+  await expect.poll(() => page.evaluate(() => document.documentElement.dir)).toBe('rtl');
+  await page.evaluate(() =>
+    window.api.personal.add({
+      kind: 'address',
+      data: { street: 'Rua das Flores', number: '123', unit: 'Apto 45', registered: true },
+    } as never),
+  );
+  await page.evaluate(() => window.api.settings.set({ home_country: 'US' }));
+  await page
+    .getByRole('navigation', { name: 'Main' })
+    .getByRole('button', { name: 'Your details' })
+    .click();
+  await expect(page.getByRole('textbox', { name: 'House number' })).toHaveValue('123');
+  await expect(
+    page.getByRole('checkbox', { name: 'This is the address on my ID card' }),
+  ).toBeChecked();
+  expect(await violationsOn(page)).toEqual([]);
 });

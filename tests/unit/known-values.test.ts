@@ -92,6 +92,19 @@ describe('known values', () => {
     expect(restore('At {{address.street}}, {{ email.primary }}.')).toBe('At , .');
   });
 
+  it('hides the apartment or building of an address, as the street', () => {
+    const known = knownValues([
+      item('address', { street: 'Rua das Flores', number: '123', unit: 'Apto 45', country: 'BR' }),
+    ]);
+    expect(known).toEqual([
+      { key: 'address.street', value: 'Rua das Flores' },
+      { key: 'address.unit', value: 'Apto 45' },
+    ]);
+    const { value, restore } = redactKnown('Rua das Flores, 123, Apto 45', known);
+    expect(value).not.toContain('Apto 45');
+    expect(restore(value)).toBe('Rua das Flores, 123, Apto 45');
+  });
+
   it('leaves short values alone, so common words are not hidden', () => {
     const known = knownValues([item('address', { postalCode: '12' })]);
     expect(known).toEqual([]);

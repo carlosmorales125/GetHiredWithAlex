@@ -2,6 +2,7 @@ import type { LanguageCode } from '@shared/languages';
 import type { CountryCode, CountryPack } from '@shared/countries';
 import { familyFirst, orderedName, toHiragana, toKatakana } from '@shared/countries/person-name';
 import { ADDRESS_COUNTRIES } from '@shared/countries/address';
+import { addressLine } from '@shared/countries/address-line';
 import { countryName } from '@shared/countries/home';
 import type { PersonalData, PersonalItem, PersonalKind, SavedAnswer } from '@shared/personal';
 import { normalizeQuestion } from '../services/answer-bank-service';
@@ -225,6 +226,16 @@ function lookUp(
     }
     case 'street':
       return text(address?.data.street, address);
+    // Only from their own fields: a number is never taken out of the street.
+    case 'streetNumber':
+      return text(address?.data.number, address);
+    case 'unit':
+      return text(address?.data.unit, address);
+    case 'registeredAddress': {
+      // Only an address the person marked as the one on their ID card; never another one.
+      const registered = ofKind(items, 'address').find(({ data }) => data.registered);
+      return registered ? text(addressLine(registered.data), registered) : null;
+    }
     case 'area':
       return text(address?.data.area, address);
     case 'city':

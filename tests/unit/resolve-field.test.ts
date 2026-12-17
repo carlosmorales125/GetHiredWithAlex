@@ -281,3 +281,80 @@ describe('names on a form for a job in a country that writes the family name fir
     });
   });
 });
+
+describe('the house number, complement and registered address', () => {
+  const on = (items: ReturnType<typeof item>[], language: 'pt-BR' | 'id' | 'vi' | 'en') => ({
+    items,
+    bank: () => null,
+    language,
+    now,
+    jobCountry: null,
+  });
+  const brazil = item('address', {
+    street: 'Rua das Flores',
+    number: '123',
+    unit: 'Apto 45',
+    area: 'Centro',
+    city: 'São Paulo',
+    region: 'SP',
+    postalCode: '01001-000',
+    country: 'BR',
+  });
+
+  it('fills the number and the complement from their own fields', () => {
+    expect(fill(resolveField({ label: 'Número', type: 'text' }, on([brazil], 'pt-BR'))).value).toBe(
+      '123',
+    );
+    expect(
+      fill(resolveField({ label: 'Complemento', type: 'text' }, on([brazil], 'pt-BR'))).value,
+    ).toBe('Apto 45');
+    expect(
+      fill(resolveField({ label: 'Endereço', type: 'text' }, on([brazil], 'pt-BR'))).value,
+    ).toBe('Rua das Flores');
+  });
+
+  it('never takes the number out of the street', () => {
+    const together = item('address', { street: 'Rua das Flores, 123', country: 'BR' });
+    expect(resolveField({ label: 'Número', type: 'text' }, on([together], 'pt-BR'))).toEqual({
+      kind: 'ask',
+      key: 'streetNumber',
+      reason: 'missing',
+    });
+  });
+
+  it('asks for the registered address when no address is marked as registered', () => {
+    expect(resolveField({ label: 'Alamat sesuai KTP', type: 'text' }, on([brazil], 'id'))).toEqual({
+      kind: 'ask',
+      key: 'registeredAddress',
+      reason: 'missing',
+    });
+  });
+
+  it('fills the registered address on one line, from the address marked as registered', () => {
+    const lives = item('address', {
+      street: 'Jl. Sudirman',
+      number: '5',
+      city: 'Jakarta',
+      country: 'ID',
+    });
+    const registered = item('address', {
+      street: 'Jl. Melati',
+      number: '7',
+      area: 'Cempaka Putih',
+      city: 'Bandung',
+      region: 'Jawa Barat',
+      postalCode: '40115',
+      country: 'ID',
+      registered: true,
+    });
+    const result = fill(
+      resolveField({ label: 'Alamat sesuai KTP', type: 'text' }, on([lives, registered], 'id')),
+    );
+    expect(result.value).toBe('Jl. Melati, 7, Cempaka Putih, Bandung, Jawa Barat 40115');
+    expect(result.source).toEqual({ kind: 'personal', itemIds: [registered.id] });
+    expect(
+      fill(resolveField({ label: 'Địa chỉ thường trú', type: 'text' }, on([registered], 'vi')))
+        .value,
+    ).toBe('Jl. Melati, 7, Cempaka Putih, Bandung, Jawa Barat 40115');
+  });
+});

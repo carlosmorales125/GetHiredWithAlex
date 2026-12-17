@@ -3,6 +3,8 @@ import { LANGUAGE_CODES } from '@shared/languages';
 import {
   FIELD_KEYS,
   FIELD_LABELS,
+  ADDRESS_PART_KEYS,
+  fieldKey,
   labelKey,
   READING_KEYS,
   YES_NO,
@@ -13,11 +15,16 @@ describe.each(LANGUAGE_CODES)('form labels in %s', (language) => {
 
   it('has a label for every field, and each one finds its own field', () => {
     // Name readings are asked for only in some countries: English and Japanese have their labels.
+    // The parts of an address (house number, complement, registered address) likewise: English
+    // and the languages of the countries that ask for them.
     const readings: readonly string[] = READING_KEYS;
+    const parts: readonly string[] = ADDRESS_PART_KEYS;
     for (const key of FIELD_KEYS) {
       const own = labels[key] ?? [];
-      if (!readings.includes(key) || language === 'en' || language === 'ja')
-        expect(own.length, key).toBeGreaterThan(0);
+      const needed = readings.includes(key)
+        ? language === 'en' || language === 'ja'
+        : !parts.includes(key) || language === 'en';
+      if (needed) expect(own.length, key).toBeGreaterThan(0);
       for (const label of own) expect([label, labelKey(label, language)]).toEqual([label, key]);
     }
   });
@@ -58,6 +65,34 @@ describe('form labels', () => {
     expect(labelKey('Colonia', 'es')).toBe('area');
     expect(labelKey('Stadtteil', 'de')).toBe('area');
     expect(labelKey('町名', 'ja')).toBe('area');
+  });
+
+  it('finds the house number only when it is the whole label', () => {
+    expect(labelKey('Número', 'pt-BR')).toBe('streetNumber');
+    expect(labelKey('Número *', 'pt-BR')).toBe('streetNumber');
+    expect(labelKey('Número de telefone', 'pt-BR')).toBe('phone');
+    expect(labelKey('Número do documento', 'pt-BR')).not.toBe('streetNumber');
+    expect(labelKey('Número do endereço', 'pt-BR')).toBe('streetNumber');
+    expect(labelKey('House number')).toBe('streetNumber');
+  });
+
+  it('finds the complement of an address', () => {
+    expect(labelKey('Complemento', 'pt-BR')).toBe('unit');
+    expect(labelKey('Address line 2')).toBe('unit');
+    expect(labelKey('Apartment, suite, etc.')).toBe('unit');
+    expect(labelKey('建物名', 'ja')).toBe('unit');
+    expect(labelKey('部屋番号', 'ja')).toBe('unit');
+    expect(labelKey('建物名・部屋番号', 'ja')).toBe('unit');
+  });
+
+  it('finds the registered address', () => {
+    expect(labelKey('Alamat sesuai KTP', 'id')).toBe('registeredAddress');
+    expect(labelKey('Alamat KTP', 'id')).toBe('registeredAddress');
+    expect(labelKey('Alamat', 'id')).toBe('street');
+    expect(labelKey('Địa chỉ thường trú', 'vi')).toBe('registeredAddress');
+    expect(labelKey('Hộ khẩu thường trú', 'vi')).toBe('registeredAddress');
+    expect(labelKey('Địa chỉ', 'vi')).toBe('street');
+    expect(fieldKey('Alamat sesuai KTP', 'id')).toBe('registeredAddress');
   });
 
   it('reads digits from other scripts', () => {

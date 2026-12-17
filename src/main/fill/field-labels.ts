@@ -12,6 +12,9 @@ export const FIELD_KEYS = [
   'email',
   'phone',
   'street',
+  'streetNumber',
+  'unit',
+  'registeredAddress',
   'city',
   'area',
   'region',
@@ -45,8 +48,17 @@ export type FieldKey = (typeof FIELD_KEYS)[number];
 export const READING_KEYS = ['firstNameReading', 'lastNameReading', 'fullNameReading'] as const;
 type ReadingKey = (typeof READING_KEYS)[number];
 
-type Labels = Record<Exclude<FieldKey, ReadingKey>, readonly string[]> &
-  Partial<Record<ReadingKey, readonly string[]>>;
+/**
+ * The parts of an address some countries' forms ask for on their own: the house number and the
+ * complement (Brazil, Japan), and the address as registered (Indonesia, Vietnam). English and the
+ * languages of those countries have labels.
+ */
+export const ADDRESS_PART_KEYS = ['streetNumber', 'unit', 'registeredAddress'] as const;
+type AddressPartKey = (typeof ADDRESS_PART_KEYS)[number];
+type OptionalKey = ReadingKey | AddressPartKey;
+
+type Labels = Record<Exclude<FieldKey, OptionalKey>, readonly string[]> &
+  Partial<Record<OptionalKey, readonly string[]>>;
 
 /**
  * How forms label each field, in each language, written by hand. The first label of each is the
@@ -69,6 +81,16 @@ const en: Labels = {
   email: ['email', 'e-mail', 'email address'],
   phone: ['phone', 'phone number', 'mobile', 'telephone', 'cell phone', 'mobile number'],
   street: ['street address', 'address', 'street', 'address line 1'],
+  streetNumber: ['house number', 'street number', 'building number'],
+  unit: [
+    'address line 2',
+    'apartment',
+    'apt',
+    'suite',
+    'apartment number',
+    'apartment, suite, etc.',
+  ],
+  registeredAddress: ['registered address', 'address as registered'],
   city: ['city', 'town'],
   area: ['neighborhood', 'district', 'suburb', 'locality'],
   region: ['state', 'province', 'region', 'state/province'],
@@ -236,6 +258,8 @@ const ptBR: Labels = {
   email: ['e-mail', 'email', 'endereço de e-mail'],
   phone: ['telefone', 'celular', 'número de telefone'],
   street: ['endereço', 'rua', 'logradouro'],
+  streetNumber: ['número do endereço', 'número da residência', 'número residencial'],
+  unit: ['complemento'],
   city: ['cidade', 'município'],
   area: ['bairro', 'distrito'],
   region: ['estado', 'uf'],
@@ -308,6 +332,8 @@ const id: Labels = {
   email: ['email', 'e-mail', 'surel', 'alamat email'],
   phone: ['nomor telepon', 'telepon', 'nomor hp', 'ponsel'],
   street: ['alamat', 'alamat jalan', 'jalan'],
+  streetNumber: ['nomor rumah'],
+  registeredAddress: ['alamat sesuai ktp', 'alamat ktp', 'alamat sesuai kartu identitas'],
   city: ['kota'],
   area: ['kelurahan', 'kecamatan', 'desa'],
   region: ['provinsi'],
@@ -344,6 +370,8 @@ const vi: Labels = {
   email: ['email', 'thư điện tử', 'địa chỉ email'],
   phone: ['số điện thoại', 'điện thoại'],
   street: ['địa chỉ', 'đường'],
+  streetNumber: ['số nhà'],
+  registeredAddress: ['địa chỉ thường trú', 'hộ khẩu thường trú', 'nơi thường trú'],
   city: ['thành phố'],
   area: ['phường', 'quận', 'huyện'],
   region: ['tỉnh', 'bang'],
@@ -658,6 +686,7 @@ const ja: Labels = {
   email: ['メールアドレス', 'メール', 'eメール', '電子メール'],
   phone: ['電話番号', '電話', '携帯電話', '携帯番号'],
   street: ['住所', '番地'],
+  unit: ['建物名', '部屋番号', '建物名・部屋番号', 'マンション名'],
   city: ['市区町村', '市'],
   area: ['町名', '地区', '町域'],
   region: ['都道府県', '州'],
@@ -816,9 +845,30 @@ const normalized = Object.fromEntries(
   ]),
 ) as Record<LanguageCode, { key: FieldKey; synonyms: string[] }[]>;
 
+/**
+ * Labels that ask for a field only when they are the whole label: Brazilian forms ask for the
+ * house number as just "Número", while "Número de telefone" or "Número do documento" ask for
+ * something else.
+ */
+const WHOLE_LABELS: Partial<Record<LanguageCode, Partial<Record<FieldKey, readonly string[]>>>> = {
+  'pt-BR': { streetNumber: ['número', 'numero'] },
+};
+const whole = Object.fromEntries(
+  Object.entries(WHOLE_LABELS).map(([language, labels]) => [
+    language,
+    new Map(
+      Object.entries(labels).flatMap(([key, synonyms]) =>
+        synonyms.map((synonym) => [normalizeLabel(synonym), key as FieldKey] as const),
+      ),
+    ),
+  ]),
+) as Partial<Record<LanguageCode, Map<string, FieldKey>>>;
+
 /** The best field for a normalized label, in the page's language first, then in English. */
 function bestKey(text: string, language: LanguageCode): FieldKey | null {
   for (const code of language === 'en' ? (['en'] as const) : [language, 'en' as const]) {
+    const exact = whole[code]?.get(text);
+    if (exact) return exact;
     let best: { key: FieldKey; length: number; exact: boolean } | null = null;
     for (const { key, synonyms } of normalized[code]) {
       for (const synonym of synonyms) {

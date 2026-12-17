@@ -35,6 +35,9 @@ export function knownValues(items: readonly PersonalItem[]): KnownValue[] {
   ];
   for (const address of ofKind(items, 'address')) {
     known.push({ key: 'address.street', value: address.street });
+    // The apartment or building names the place as the street does. The house number alone is
+    // left out: hiding every "123" would hide numbers in the resume too.
+    known.push({ key: 'address.unit', value: address.unit });
     known.push({ key: 'address.postalCode', value: address.postalCode });
   }
   const links = ofKind(items, 'link');

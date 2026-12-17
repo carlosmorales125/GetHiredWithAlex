@@ -122,6 +122,16 @@ describe('answers kept for next time', () => {
     expect(mayKeep('希望年収（カナ）')).toBe(false);
   });
 
+  it('keeps the parts of an address from a model: house number, complement, registered address', () => {
+    const number = item('custom', { question: 'Número', answer: '123' });
+    const unit = item('custom', { question: 'Complemento', answer: 'Apto 45' });
+    const ktp = item('custom', { question: 'Alamat sesuai KTP', answer: 'Jl. Melati No. 7' });
+    const vn = item('custom', { question: 'Địa chỉ thường trú', answer: '12 Lê Lợi' });
+    const details = draftDetails([number, unit, ktp, vn]).join('\n');
+    for (const value of ['123', 'Apto 45', 'Jl. Melati', 'Lê Lợi'])
+      expect(details).not.toContain(value);
+  });
+
   it('keeps no demographic, pay or work permit answer as a question of the user', () => {
     expect(mayKeep('Badge color')).toBe(true);
     expect(mayKeep("Do you have a valid driver's license?")).toBe(true);

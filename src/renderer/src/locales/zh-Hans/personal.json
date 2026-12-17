@@ -174,6 +174,8 @@
     },
     "address": {
       "street": "街道地址",
+      "number": "门牌号",
+      "unit": "公寓、楼层等",
       "area": {
         "neighborhood": "街区",
         "district": "区",
@@ -197,7 +199,8 @@
         "pin": "PIN 码",
         "eircode": "Eircode"
       },
-      "country": "国家"
+      "country": "国家",
+      "registered": "这是我身份证件上的地址"
     },
     "link": {
       "type": "链接类型",

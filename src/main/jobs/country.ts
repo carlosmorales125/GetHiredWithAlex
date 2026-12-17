@@ -56,6 +56,41 @@ const US_STATES = new Set(
   ),
 );
 
+/**
+ * State abbreviations of countries that also write a place with a comma and a short code, such as
+ * "Mumbai, MH". Used only after an earlier part of the location is a place of that country.
+ */
+const REGION_CODES: Record<CountryCode, Set<string>> = {
+  IN: new Set(
+    'AP AR AS BR CG DL GA GJ HP HR JH JK KA KL MH ML MN MP MZ NL OD OR PB RJ SK TN TR TS UK UP UT WB'.split(
+      ' ',
+    ),
+  ),
+};
+
+/** Places of a country whose code is also a US state's, which the address data doesn't list. */
+const PLACES: Record<CountryCode, string[]> = {
+  DE: [
+    'Berlin',
+    'Hamburg',
+    'Bremen',
+    'Bayern',
+    'Bavaria',
+    'München',
+    'Munich',
+    'Köln',
+    'Cologne',
+    'Frankfurt',
+    'Stuttgart',
+    'Düsseldorf',
+    'Nordrhein-Westfalen',
+    'Baden-Württemberg',
+    'Hessen',
+    'Sachsen',
+    'Niedersachsen',
+  ],
+};
+
 /** Words that say how a job is worked, not where. */
 const WORK_MODE = /\b(remote|hybrid|on site|onsite|anywhere|worldwide|work from home|wfh)\b/g;
 
@@ -135,6 +170,43 @@ function fromStateCode(location: string): CountryCode | null {
     : null;
 }
 
+/** Whether a text is a place of a country: its region, well-known city, or a listed place. */
+function isPlaceOf(text: string, country: CountryCode): boolean {
+  if (fromRegion(text) === country) return true;
+  const places = PLACES[country]?.map(normalize);
+  return places !== undefined && phrases(text).some((phrase) => places.includes(phrase));
+}
+
+/**
+ * The last part of a location is usually its most specific country sign: a country name, a code,
+ * or a US state code. A place of another country that writes its states with codes too ("Mumbai,
+ * MH") or a place of the country the code names ("Berlin, DE") wins over a US state.
+ */
+function fromLastPart(location: string): CountryCode | null {
+  const all = parts(location);
+  if (all.length < 2) return null;
+  const last = all.at(-1)!;
+  const before = all.slice(0, -1);
+  if (/^[A-Z]{2}$/.test(last.text)) {
+    if (last.afterComma) {
+      for (const [country, codes] of Object.entries(REGION_CODES)) {
+        if (codes.has(last.text) && before.some(({ text }) => isPlaceOf(text, country)))
+          return country;
+      }
+      const named = codeOf(last.text);
+      if (US_STATES.has(last.text)) {
+        return named && before.some(({ text }) => isPlaceOf(text, named)) ? named : 'US';
+      }
+      return named;
+    }
+    return codeOf(last.text);
+  }
+  if (/^[A-Za-z]{2}$/.test(last.text)) return null;
+  // "Atlanta, Georgia" is the US state.
+  if (/^georgia$/i.test(last.text)) return null;
+  return codeOf(last.text);
+}
+
 function fromCountryName(location: string): CountryCode | null {
   const all = parts(location);
   if (all.length === 1 && /^[A-Za-z]{2}$/.test(all[0]!.text)) return codeOf(all[0]!.text);
@@ -198,7 +270,10 @@ export function jobCountryOf(input: {
 }): CountryCode | null {
   const countries = LANGUAGE_COUNTRIES[input.formLanguage] ?? [];
   const placed =
-    fromRegion(input.location) ?? fromStateCode(input.location) ?? fromCountryName(input.location);
+    fromLastPart(input.location) ??
+    fromRegion(input.location) ??
+    fromStateCode(input.location) ??
+    fromCountryName(input.location);
   if (placed) return placed;
   // A place Alex can't place isn't the site's, the form's or the user's country.
   if (normalize(input.location).replace(WORK_MODE, ' ').trim() !== '') return null;

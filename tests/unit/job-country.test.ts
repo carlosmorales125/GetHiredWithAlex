@@ -79,6 +79,29 @@ describe('jobCountryOf, fix round 1', () => {
   });
 });
 
+describe('jobCountryOf, fix round 2', () => {
+  it('keeps US places whose names are also Jamaican parishes in the US', () => {
+    expect(of('Portland, OR')).toBe('US');
+    expect(of('Manchester, NH')).toBe('US');
+    expect(of('Hanover, NH')).toBe('US');
+    expect(of('New York, NY')).toBe('US');
+  });
+  it('reads the last part first', () => {
+    expect(of('Toronto, ON, Canada')).toBe('CA');
+    expect(of('San Francisco, CA, United States')).toBe('US');
+    expect(of('Portland, OR, USA')).toBe('US');
+  });
+  it('lets a place of the code\'s own country win', () => {
+    expect(of('Berlin, DE')).toBe('DE');
+    expect(of('Hyderabad, TS')).toBe('IN');
+    expect(of('Mumbai, MH')).toBe('IN');
+    expect(of('Pune, MH')).toBe('IN');
+    expect(of('Chennai, TN')).toBe('IN');
+    expect(of('Roswell, GA')).toBe('US');
+    expect(of('Jordan, MN')).toBe('US');
+  });
+});
+
 describe('the apply setup', () => {
   it('still loads a setup saved without a job country', async () => {
     const { fillSetupSchema } = await import('../../src/shared/apply');

@@ -847,6 +847,15 @@ export function foldArabic(text: string): string {
 }
 
 /**
+ * A pattern matched against normalized labels, its Arabic-script letters folded as
+ * `normalizeLabel` folds the label (آپ کا is read اپ كا, سی وی سي وي). Every pattern with
+ * Arabic-script letters that reads `normalizeLabel` output must go through this.
+ */
+export function foldedPattern(pattern: RegExp): RegExp {
+  return new RegExp(foldArabic(pattern.source), pattern.flags);
+}
+
+/**
  * A label as it is compared: one form of each letter, lower case, digits in 0 to 9, without
  * Arabic vowel marks, joiners, stars and "(required)"; Arabic letters folded (`foldArabic`).
  */

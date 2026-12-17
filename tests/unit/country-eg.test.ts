@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { COUNTRY_PACKS, packFor } from '@shared/countries';
 import type { LanguageCode } from '@shared/languages';
 import { labelKey } from '../../src/main/fill/field-labels';
+import { fileFor } from '../../src/main/fill/plan-page';
 import { resolveField } from '../../src/main/fill/resolve';
 import { isSensitiveLabel, labelLanguage, yourselfReason } from '../../src/main/fill/yourself';
 import { checkFill } from '../../src/main/harness/guards/fill';
@@ -313,5 +314,19 @@ describe('Egypt, fix round 1: Arabic spellings', () => {
   it('still reads Urdu and Arabic qualifiers and conjunctions, now that letters are folded', () => {
     for (const line of ['آپ کا مذہب: X', 'میرا مذہب: X', 'ذات یا مذہب: X', 'الديانة أو الجنسية: X'])
       expect(removed(line), line).toBe(true);
+  });
+});
+
+describe('Egypt, fix round 2: upload labels after Arabic folding', () => {
+  it('reads Urdu and Arabic resume upload fields', () => {
+    for (const label of [
+      'سی وی',
+      'سی وی اپ لوڈ کریں',
+      'السيرة الذاتية',
+      'السيره الذاتيه',
+      'أرفق السيرة الذاتية',
+      'سيرة ذاتية',
+    ])
+      expect(fileFor(label), label).toBe('resume');
   });
 });

@@ -22,6 +22,7 @@ import { electronVault } from './services/electron-vault';
 import { exportPdf } from './services/export-service';
 import { documentFontCss } from './templates/font-files';
 import { exportDocuments } from './documents/export';
+import { jobCountryOf } from './jobs/country';
 import { homeCountryFor } from '@shared/countries/home';
 import { pageSizeFor } from './documents/page-size';
 import { LetterService } from './services/letter-service';
@@ -312,6 +313,17 @@ async function start(environment: Environment): Promise<void> {
       sendQueue();
     },
   });
+  const jobCountryFor = (
+    job: { location: string },
+    url: string | null,
+    formLanguage: LanguageCode,
+  ) =>
+    jobCountryOf({
+      location: job.location,
+      url: url ?? '',
+      formLanguage,
+      home: homeCountryFor(settings.get().home_country, app.getLocaleCountryCode()),
+    });
   const applications: ApplicationService = new ApplicationService({
     database,
     runs,
@@ -326,7 +338,8 @@ async function start(environment: Environment): Promise<void> {
     languageFor: (job) =>
       settings.get().document_language ?? (job.language || appearance().language),
     exportDocuments: ({ id, jobId, resumeId, language, letterStyleId }, { resume, letter }) => {
-      const job = jobs.get(jobId)?.job;
+      const details = jobs.get(jobId);
+      const job = details?.job;
       // The contact details come from Your details, or else the base resume, on this computer.
       // No model saw them.
       const basics = (resumeId ? resumes.get(resumeId)?.resume?.basics : null) ?? null;
@@ -342,7 +355,11 @@ async function start(environment: Environment): Promise<void> {
           letter,
           language,
           template: current.document_template,
-          pageSize: pageSizeFor(current.page_size, app.getLocaleCountryCode()),
+          pageSize: pageSizeFor(
+            current.page_size,
+            app.getLocaleCountryCode(),
+            job ? jobCountryFor(job, details?.url ?? null, language as LanguageCode) : null,
+          ),
           letterLayout: letters.layoutOf(letterStyleId),
         },
         {
@@ -374,7 +391,8 @@ async function start(environment: Environment): Promise<void> {
     },
     fillSetup: (id) => {
       const application = applications.get(id);
-      const job = application && jobs.get(application.jobId)?.job;
+      const details = application && jobs.get(application.jobId);
+      const job = details?.job;
       if (!application || !job) return null;
       const current = settings.get();
       // The form's language: the posting's, else the documents'.
@@ -384,6 +402,7 @@ async function start(environment: Environment): Promise<void> {
       return {
         company: job.company || null,
         language: language ?? 'en',
+        jobCountry: jobCountryFor(job, details.url, language ?? 'en'),
         files: {
           resume: applications.fileOf(id, 'resume', 'pdf'),
           cover_letter: applications.fileOf(id, 'letter', 'pdf'),

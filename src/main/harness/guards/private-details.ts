@@ -465,8 +465,14 @@ function luhn(digits: string): boolean {
 }
 
 /** Whether a question or its answer is something Alex never keeps. */
-export function isNeverKept(question: string, answer: string): boolean {
-  if (NEVER_KEPT_QUESTION.test(question) || isIdLabel(question)) return true;
+export function isNeverKept(
+  question: string,
+  answer: string,
+  /** `packIds: false` when the caller checks the country packs' ID labels itself, with the field. */
+  options: { packIds?: boolean } = {},
+): boolean {
+  if (NEVER_KEPT_QUESTION.test(question)) return true;
+  if ((options.packIds ?? true) && isIdLabel(question)) return true;
   if (SSN.test(answer)) return true;
   return [...answer.matchAll(CARD)].some(([found]) => luhn(found.replace(/\D/g, '')));
 }

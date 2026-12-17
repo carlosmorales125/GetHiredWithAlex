@@ -220,7 +220,7 @@
     },
     "yourself": {
       "title": "Preencha estes campos pessoalmente antes de submeter",
-      "why": "Alex nunca guarda números de identificação, datas de nascimento nem respostas como estas."
+      "why": "Alex não preenche números de identificação, datas de nascimento nem respostas como estas."
     }
   },
   "agent": {

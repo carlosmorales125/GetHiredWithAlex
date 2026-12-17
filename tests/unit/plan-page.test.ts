@@ -274,6 +274,27 @@ describe('planning a page in code', () => {
     expect(again.yourself).toEqual(['Social Security Number']);
   });
 
+  it('lists a field to fill yourself that is already filled, and never touches it', () => {
+    const ssn = field('e1', 'Social Security Number', { filled: true });
+    const gender = field('e2', 'Gender', {
+      type: 'select',
+      options: ['Female', 'Male', 'Decline to self-identify'],
+      filled: true,
+      chosen: 'Male',
+    });
+    const result = planPage({
+      page: page([ssn, gender]),
+      setup: { ...setup, jobCountry: 'IN' },
+      given: {},
+      drafted: {},
+      tries: {},
+      uploaded: [],
+    });
+    expect(result.yourself).toEqual(['Social Security Number', 'Gender']);
+    expect(result.next === 'act' && result.plan.some(({ check }) => check !== null)).toBe(false);
+    expect(result.kept).toEqual([]);
+  });
+
   it('declines demographic questions unless the user chose an answer', () => {
     const noChoice = fullProfile.filter(({ kind }) => kind !== 'eeo');
     const gender = field('e1', 'Gender', {

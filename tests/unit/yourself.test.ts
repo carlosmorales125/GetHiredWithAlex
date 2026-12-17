@@ -36,21 +36,21 @@ describe('yourselfReason', () => {
       expect(yourselfReason('SSN *', 'en', country)).toBe('id');
       expect(yourselfReason('Tax ID number (optional)', 'en', country)).toBe('id');
       expect(yourselfReason("Driver's license number", 'en', country)).toBe('id');
-      expect(yourselfReason('Your PAN number', 'en', country, packs)).toBe('id');
+      expect(yourselfReason('Your PAN number', 'en', country, { packs })).toBe('id');
     }
   });
 
   it('matches whole words, and anywhere in scripts without spaces', () => {
-    expect(yourselfReason('Expansion plans', 'en', 'US', packs)).toBeNull();
+    expect(yourselfReason('Expansion plans', 'en', 'US', { packs })).toBeNull();
     expect(yourselfReason('Lessons learned', 'en', 'US')).toBeNull();
-    expect(yourselfReason('あなたの個人番号を入力', 'ja', 'JP', packs)).toBe('id');
-    expect(yourselfReason('本籍地', 'ja', 'JP', packs)).toBe('sensitive');
+    expect(yourselfReason('あなたの個人番号を入力', 'ja', 'JP', { packs })).toBe('id');
+    expect(yourselfReason('本籍地', 'ja', 'JP', { packs })).toBe('sensitive');
   });
 
   it("hands over the job country's sensitive questions, and only that country's", () => {
-    expect(yourselfReason('Religion', 'en', 'IN', packs)).toBe('sensitive');
-    expect(yourselfReason("Father's name", 'en', 'IN', packs)).toBe('sensitive');
-    expect(yourselfReason('Religion', 'en', 'US', packs)).toBeNull();
+    expect(yourselfReason('Religion', 'en', 'IN', { packs })).toBe('sensitive');
+    expect(yourselfReason("Father's name", 'en', 'IN', { packs })).toBe('sensitive');
+    expect(yourselfReason('Religion', 'en', 'US', { packs })).toBeNull();
   });
 
   it('answers US equal-opportunity questions only on US forms; an unknown country is not the US', () => {
@@ -69,9 +69,39 @@ describe('yourselfReason', () => {
 
   it('leaves every other common field to Alex', () => {
     for (const { key, label } of commonFields.filter(({ key }) => !key || !EEO.has(key))) {
-      expect(yourselfReason(label, 'en', 'IN', packs), `${key}: ${label}`).toBeNull();
+      expect(yourselfReason(label, 'en', 'IN', { packs }), `${key}: ${label}`).toBeNull();
       expect(yourselfReason(label, 'en', null), `${key}: ${label}`).toBeNull();
     }
+  });
+});
+
+describe('a yes or no question is no ID number', () => {
+  it('leaves license yes or no questions to Alex, in the form language or English', () => {
+    const label = "Do you have a valid driver's license?";
+    expect(yourselfReason(label, 'en', 'US')).toBeNull();
+    expect(
+      yourselfReason("Driver's license number", 'en', 'US', {
+        field: { type: 'radio', options: ['Yes', 'No'] },
+      }),
+    ).toBeNull();
+    expect(
+      yourselfReason('Your PAN number', 'es', 'IN', {
+        packs,
+        field: { type: 'select', options: ['Sí', 'No'] },
+      }),
+    ).toBeNull();
+    // Any other choice is still an ID question.
+    expect(
+      yourselfReason('Your PAN number', 'en', 'IN', {
+        packs,
+        field: { type: 'select', options: ['Yes', 'No', 'ABCDE1234F'] },
+      }),
+    ).toBe('id');
+    expect(yourselfReason("Driver's license number", 'en', 'US', { field: { type: 'text' } })).toBe(
+      'id',
+    );
+    expect(yourselfReason('DL number', 'en', 'US')).toBe('id');
+    expect(yourselfReason('License number', 'en', 'US')).toBe('id');
   });
 });
 
@@ -79,6 +109,7 @@ describe('isIdLabel', () => {
   it("finds every pack's ID labels in a question", () => {
     expect(isIdLabel("What is your driver's license number?")).toBe(true);
     expect(isIdLabel('ITIN')).toBe(true);
+    expect(isIdLabel("Do you have a valid driver's license?")).toBe(false);
     expect(isIdLabel('Email')).toBe(false);
   });
 });

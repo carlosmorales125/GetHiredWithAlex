@@ -17,7 +17,10 @@ export const US_PACK: CountryPack = {
     },
     {
       id: 'drivers-license',
-      labels: { en: ["Driver's license number", "Driver's license", 'Driver license number'] },
+      // Number forms only: "Do you have a valid driver's license?" is a yes or no question.
+      labels: {
+        en: ["Driver's license number", 'Driver license number', 'DL number', 'License number'],
+      },
     },
   ],
   // US answers are handled by `usEqualOpportunity`.

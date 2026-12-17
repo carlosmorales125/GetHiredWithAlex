@@ -220,7 +220,7 @@
     },
     "yourself": {
       "title": "Remplissez ces champs vous-même avant d’envoyer",
-      "why": "Alex ne conserve jamais les numéros d’identité, les dates de naissance ni les réponses de ce type."
+      "why": "Alex ne remplit pas les numéros d’identité, les dates de naissance ni les réponses de ce type."
     }
   },
   "agent": {

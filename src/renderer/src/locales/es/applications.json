@@ -220,7 +220,7 @@
     },
     "yourself": {
       "title": "Rellena estos campos tú antes de enviar",
-      "why": "Alex nunca guarda números de identificación, fechas de nacimiento ni respuestas como estas."
+      "why": "Alex no rellena números de identificación, fechas de nacimiento ni respuestas como estas."
     }
   },
   "agent": {

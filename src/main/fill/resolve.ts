@@ -380,7 +380,7 @@ function fit(
 export function resolveField(field: FormField, profile: Profile): Resolution {
   const { items, language } = profile;
   // Before any lookup: what the person fills in themselves is never looked up at all.
-  const yourself = yourselfReason(field.label, language, profile.jobCountry);
+  const yourself = yourselfReason(field.label, language, profile.jobCountry, { field });
   if (yourself) return { kind: 'yourself', reason: yourself };
   const label = normalizeLabel(field.label);
   const key = labelKey(field.label, language);

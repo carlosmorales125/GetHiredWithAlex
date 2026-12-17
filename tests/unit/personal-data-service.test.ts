@@ -72,6 +72,18 @@ describe('PersonalDataService', () => {
     });
   });
 
+  it('keeps a yes or no question about a license as a custom question', () => {
+    expect(
+      service.add({
+        kind: 'custom',
+        data: { question: "Do you have a valid driver's license?", answer: 'Yes' },
+      }).ok,
+    ).toBe(true);
+    expect(
+      service.add({ kind: 'custom', data: { question: "Driver's license number", answer: 'D1' } }),
+    ).toEqual({ ok: false, problem: 'forbidden' });
+  });
+
   it('refuses government ID numbers, dates of birth, payment details and passwords', () => {
     for (const [question, answer] of [
       ['Social Security number', '123-45-6789'],
@@ -172,5 +184,15 @@ describe('AnswerBankService', () => {
 
   it('refuses answers that Alex never keeps', () => {
     expect(() => bank.save({ question: 'SSN', answer: '123-45-6789', company: null })).toThrow();
+  });
+
+  it('keeps a yes or no answer about a license, which is no ID number', () => {
+    expect(() =>
+      bank.save({
+        question: "Do you have a valid driver's license?",
+        answer: 'Yes',
+        company: null,
+      }),
+    ).not.toThrow();
   });
 });

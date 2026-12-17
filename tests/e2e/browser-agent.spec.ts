@@ -137,7 +137,7 @@ test('leaves equal-opportunity questions to the user when the job may not be in 
   launch,
 }) => {
   const { page } = await launch(env());
-  // "Atlanta" alone could be in Georgia the country: Alex can't place it, so it isn't the US.
+  // A bare city name can't be placed, so the job's country is unknown: not the US.
   const unplaced = JSON.stringify({ ...JSON.parse(acmeJob), location: 'Atlanta' });
   await readyToApply(page, [], unplaced);
   models.state.answers = [draft];
@@ -148,7 +148,7 @@ test('leaves equal-opportunity questions to the user when the job may not be in 
   const yourself = apply.getByRole('list', { name: 'Fill these in yourself before you send' });
   await expect(yourself.getByRole('listitem')).toHaveText(['Gender', 'Veteran Status']);
   await expect(apply).toContainText(
-    'Alex never keeps ID numbers, dates of birth or answers like these.',
+    "Alex doesn't fill in ID numbers, dates of birth or answers like these.",
   );
   await expect(apply.getByRole('table')).not.toContainText('Gender');
   for (const theme of ['light', 'dark'] as const) {

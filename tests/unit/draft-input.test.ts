@@ -109,6 +109,8 @@ describe('answers kept for next time', () => {
 
   it('keeps no demographic, pay or work permit answer as a question of the user', () => {
     expect(mayKeep('Badge color')).toBe(true);
+    expect(mayKeep("Do you have a valid driver's license?")).toBe(true);
+    expect(mayKeep("Driver's license number")).toBe(false);
     expect(mayKeep('Email *')).toBe(true);
     for (const label of [
       'Gender',

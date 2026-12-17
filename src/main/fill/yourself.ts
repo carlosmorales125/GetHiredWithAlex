@@ -1,6 +1,7 @@
 import { COUNTRY_PACKS, type CountryCode, type CountryPack } from '@shared/countries';
 import type { LanguageCode } from '@shared/languages';
-import { holds, labelKey, normalizeLabel } from './field-labels';
+import { holds, labelKey, normalizeLabel, YES_NO } from './field-labels';
+import type { FormField } from './resolve';
 
 /** Why Alex leaves a field to the person: an ID number, or a sensitive question. */
 export type YourselfReason = 'id' | 'sensitive';
@@ -30,9 +31,19 @@ export function isIdLabel(label: string, packs: Packs = COUNTRY_PACKS): boolean 
   return Object.values(packs).some((pack) => names(label, pack.idFields));
 }
 
+/** A list or radio buttons whose only choices are yes and no, in the form's language or English. */
+function onlyYesNo(field: Pick<FormField, 'type' | 'options'>, language: LanguageCode): boolean {
+  if (field.type !== 'select' && field.type !== 'radio') return false;
+  const options = field.options ?? [];
+  const words = new Set(
+    [YES_NO[language], YES_NO.en].flatMap(({ yes, no }) => [...yes, ...no]).map(normalizeLabel),
+  );
+  return options.length > 0 && options.every((option) => words.has(normalizeLabel(option)));
+}
+
 /**
  * Whether the person fills this field in themselves, and why. Alex never fills, plans or asks
- * for it: ID numbers of every country, the job country's sensitive questions, and the US
+ * for it: ID numbers of every country (unless the field's only choices are yes and no), the job country's sensitive questions, and the US
  * equal-opportunity questions on any form that is not for a US job. An unknown country
  * (`null`) is not the US.
  */
@@ -40,9 +51,15 @@ export function yourselfReason(
   label: string,
   language: LanguageCode,
   jobCountry: CountryCode | null,
-  packs: Packs = COUNTRY_PACKS,
+  more: {
+    /** The field's kind and choices: a yes or no choice asks no ID number. */
+    field?: Pick<FormField, 'type' | 'options'>;
+    packs?: Packs;
+  } = {},
 ): YourselfReason | null {
-  if (isIdLabel(label, packs)) return 'id';
+  const packs = more.packs ?? COUNTRY_PACKS;
+  const yesNo = more.field ? onlyYesNo(more.field, language) : false;
+  if (!yesNo && isIdLabel(label, packs)) return 'id';
   const pack = jobCountry !== null && Object.hasOwn(packs, jobCountry) ? packs[jobCountry] : null;
   if (pack && names(label, pack.sensitiveQuestions)) return 'sensitive';
   if (jobCountry !== 'US') {

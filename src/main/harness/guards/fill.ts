@@ -43,8 +43,9 @@ export type FillCheck =
       ok: false;
       reason:
         | 'never_kept'
-        /** A US equal-opportunity answer, or another question the person answers, on this form. */
-        | 'not_us_form'
+        /** A question the person answers on this form: a US equal-opportunity question on a
+         * form for a job outside the US, or the job country's own sensitive questions. */
+        | 'left_to_person'
         | 'no_source'
         | 'not_an_option'
         | 'eeo_not_chosen'
@@ -71,12 +72,12 @@ export function checkFill(fill: Fill, context: FillContext): FillCheck {
   const { field, value, source } = fill;
   const language = context.language ?? 'en';
   const jobCountry = context.jobCountry ?? null;
-  // Every country pack's ID numbers are among what Alex never keeps.
-  if (isNeverKept(field.label, value)) return block('never_kept');
-  // A sensitive question the person answers on this form, whoever the value came from.
-  if (yourselfReason(field.label, language, jobCountry) === 'sensitive') {
-    return block('not_us_form');
-  }
+  if (isNeverKept(field.label, value, { packIds: false })) return block('never_kept');
+  // The country packs' ID numbers (not a yes or no choice), and sensitive questions the person
+  // answers on this form, whoever the value came from.
+  const yourself = yourselfReason(field.label, language, jobCountry, { field });
+  if (yourself === 'id') return block('never_kept');
+  if (yourself === 'sensitive') return block('left_to_person');
   if (!source || typeof source !== 'object' || !SOURCES.has(source.kind)) return block('no_source');
   const notAnOption = CHOICES.has(field.type) && !(field.options ?? []).includes(value);
 

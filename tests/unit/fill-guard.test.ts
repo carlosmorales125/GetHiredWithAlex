@@ -244,14 +244,14 @@ describe('the fill guard', () => {
     expect(checkFill(fill, { ...context, items: [chose], jobCountry: 'US' })).toEqual({ ok: true });
     expect(checkFill(fill, { ...context, items: [chose], jobCountry: 'IN' })).toEqual({
       ok: false,
-      reason: 'not_us_form',
+      reason: 'left_to_person',
     });
     // Unknown, or not given: not the US.
     const noCountry = { items: fullProfile, answers: [why], now, company: 'Stripe' };
     for (const unknown of [{ ...context, jobCountry: null }, noCountry]) {
       expect(checkFill(fill, { ...unknown, items: [chose] })).toEqual({
         ok: false,
-        reason: 'not_us_form',
+        reason: 'left_to_person',
       });
     }
     // Not typed for the user either: the person fills it in.
@@ -260,7 +260,31 @@ describe('the fill guard', () => {
         { field: gender, value: 'Female', source: { kind: 'user' } },
         { ...context, jobCountry: 'IN' },
       ),
-    ).toEqual({ ok: false, reason: 'not_us_form' });
+    ).toEqual({ ok: false, reason: 'left_to_person' });
+  });
+
+  it('lets a yes or no answer about a license through', () => {
+    expect(
+      check({
+        field: {
+          label: "Do you have a valid driver's license?",
+          type: 'radio',
+          options: ['Yes', 'No'],
+        },
+        value: 'Yes',
+        source: { kind: 'user' },
+      }),
+    ).toEqual({ ok: true });
+  });
+
+  it('lets a yes or no choice through even when its label names an ID number', () => {
+    expect(
+      check({
+        field: { label: "Driver's license number", type: 'radio', options: ['Yes', 'No'] },
+        value: 'Yes',
+        source: { kind: 'user' },
+      }),
+    ).toEqual({ ok: true });
   });
 
   it("blocks every pack's ID numbers", () => {

@@ -220,7 +220,7 @@
     },
     "yourself": {
       "title": "Preencha estes campos por conta própria antes de enviar",
-      "why": "O Alex nunca guarda números de documentos, datas de nascimento ou respostas como estas."
+      "why": "O Alex não preenche números de documentos, datas de nascimento nem respostas como estas."
     }
   },
   "agent": {

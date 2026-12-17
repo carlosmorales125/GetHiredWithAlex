@@ -220,7 +220,7 @@
     },
     "yourself": {
       "title": "Fill these in yourself before you send",
-      "why": "Alex never keeps ID numbers, dates of birth or answers like these."
+      "why": "Alex doesn't fill in ID numbers, dates of birth or answers like these."
     }
   },
   "agent": {

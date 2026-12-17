@@ -185,12 +185,16 @@ export function planPage(input: {
       }
       continue;
     }
-    if (field.kind !== 'value' || field.filled) continue;
-    // Before any answer, even one the user gave: the person fills it in, in the browser.
-    if (yourselfReason(field.label, setup.language, profile.jobCountry)) {
+    if (field.kind !== 'value') continue;
+    // Before any answer, even one the user gave: the person fills it in, in the browser. Listed
+    // even when the page already filled it, so the person checks what is there.
+    if (
+      yourselfReason(field.label, setup.language, profile.jobCountry, { field: formFieldOf(field) })
+    ) {
       yourself.push(field.label);
       continue;
     }
+    if (field.filled) continue;
 
     const answer = given[key];
     if ((tries[key] ?? 0) >= 2) {

@@ -133,6 +133,25 @@ describe('answering a form from Your details', () => {
     }
   });
 
+  it('answers a yes or no question about a license from a saved answer', () => {
+    const question = "Do you have a valid driver's license?";
+    const saved = () => ({ ...why, question, answer: 'Yes', company: null });
+    expect(
+      fill(
+        resolveField(
+          { label: question, type: 'radio', options: ['Yes', 'No'] },
+          {
+            ...profile,
+            bank: saved,
+          },
+        ),
+      ).value,
+    ).toBe('Yes');
+    expect(
+      resolveField({ label: "Driver's license number", type: 'text' }, { ...profile, bank: saved }),
+    ).toEqual({ kind: 'yourself', reason: 'id' });
+  });
+
   it('answers for the country the question names', () => {
     const items = [
       item('authorization', { country: 'United States', authorized: 'yes' }),

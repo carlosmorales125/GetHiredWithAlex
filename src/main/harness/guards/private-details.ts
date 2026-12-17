@@ -1,8 +1,7 @@
-import { COUNTRY_PACKS } from '@shared/countries';
 import type { KnownValue } from '@shared/personal';
 import { LANGUAGE_CODES } from '@shared/languages';
 import { asciiDigits, fieldKey } from '../../fill/field-labels';
-import { isBirthDateLabel, isIdLabel } from '../../fill/yourself';
+import { isBirthDateLabel, isIdLabel, namesPackLabel } from '../../fill/yourself';
 /**
  * Keeps contact details and other private facts away from AI models, whichever model is used. The
  * model sees `{{phone_1}}`, and the real value is put back on this computer.
@@ -38,30 +37,26 @@ const FORBIDDEN = [
   'ngày sinh|nơi sinh|tuổi|giới tính|tình trạng hôn nhân|tôn giáo|dân tộc|quốc tịch|cccd|cmnd|hộ chiếu',
   'పుట్టిన ?తేదీ|వయస్సు|లింగం|మతం|వైవాహిక స్థితి|జాతీయత|ఆధార్|పాస్‌పోర్ట్|తండ్రి పేరు',
 ].join('|');
-/**
- * Every country pack's ID and sensitive-question labels, in every language, longest first. A
- * label only counts at the start of a line and right before its colon, so a whole-label word
- * such as "Age" or "Photo" never takes out "Age of Empires" or "Photography: hobby".
- */
-const PACK_LABELS = [
-  ...new Set(
-    Object.values(COUNTRY_PACKS).flatMap((pack) =>
-      [...pack.idFields, ...pack.sensitiveQuestions].flatMap(({ labels, exact }) =>
-        [...Object.values(labels), ...Object.values(exact ?? {})].flat(),
-      ),
-    ),
-  ),
-]
-  .filter((label): label is string => typeof label === 'string' && label.trim() !== '')
-  .sort((a, b) => b.length - a.length)
-  .map((label) => label.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s*'))
-  .join('|');
 const FORBIDDEN_LABEL = new RegExp(
-  `^[^\\p{L}]*(?:${PACK_LABELS}|${FORBIDDEN})\\s*(?:no\\.?|nr\\.?|number|#|号码?|番号)?\\s*[:：]\\s*(.*)$`,
+  `^[^\\p{L}]*(?:${FORBIDDEN})\\s*(?:no\\.?|nr\\.?|number|#|号码?|番号)?\\s*[:：]\\s*(.*)$`,
   'iu',
 );
 const BORN =
   /^(?:born|née?|geboren|nacid[oa]|nascid[oa]|родил(?:ся|ась)|lahir)(?:\s+\p{L}+)?\s+\d/iu;
+
+/**
+ * The value of a "label: value" segment whose label Alex never sends on, or null: the hand-written
+ * labels above, or any country pack's ID and sensitive labels as forms' labels are read
+ * (`namesPackLabel`), with other widths and apostrophes folded first.
+ */
+function forbiddenValue(segment: string): string | null {
+  const folded = segment.normalize('NFKC').replace(/[’`´]/g, "'");
+  const label = FORBIDDEN_LABEL.exec(folded);
+  if (label) return label[1]!;
+  const colon = folded.search(/[:：]/);
+  if (colon <= 0) return null;
+  return namesPackLabel(folded.slice(0, colon)) ? folded.slice(colon + 1).trim() : null;
+}
 
 /** Takes out facts that Alex never keeps, such as a date of birth. */
 export function removeForbidden(text: string): string {
@@ -72,9 +67,9 @@ export function removeForbidden(text: string): string {
     .flatMap((line) => {
       const segments = line.split(SEPARATOR);
       const kept = segments.filter((segment) => {
-        const label = FORBIDDEN_LABEL.exec(segment);
-        if (label) {
-          if (label[1] === '') waiting += 1;
+        const value = forbiddenValue(segment);
+        if (value !== null) {
+          if (value === '') waiting += 1;
           return false;
         }
         if (waiting > 0 && segment) {

@@ -120,6 +120,12 @@ export function checkFill(fill: Fill, context: FillContext): FillCheck {
     return expected === value ? { ok: true } : block('eeo_not_chosen');
   }
   if (source.kind === 'draft' && field.type !== 'textarea') return block('written_in_fact_field');
+  // A model never wrote the answer to a question Alex never keeps or drafts.
+  if (
+    source.kind === 'draft' &&
+    (isSensitiveLabel(field.label) || isNeverKept(field.label, field.label))
+  )
+    return block('left_to_person');
   if (notAnOption) return block('not_an_option');
 
   switch (source.kind) {

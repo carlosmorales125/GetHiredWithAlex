@@ -566,6 +566,12 @@ export function resolveField(field: FormField, profile: Profile): Resolution {
     );
 
   if (key) return { kind: 'ask', key, reason: 'missing' };
-  if (field.type === 'textarea') return { kind: 'draft', question: field.label };
+  if (field.type === 'textarea') {
+    // Never drafted: a question Alex would never keep (as `draftRefusal` reads it), such as a
+    // bare "Visa status" on any form, though it is left to the person only on Japanese forms.
+    if (isNeverKept(field.label, field.label)) return { kind: 'yourself', reason: 'id' };
+    if (isSensitiveLabel(field.label)) return { kind: 'yourself', reason: 'sensitive' };
+    return { kind: 'draft', question: field.label };
+  }
   return { kind: 'ask', key: null, reason: 'unknown' };
 }

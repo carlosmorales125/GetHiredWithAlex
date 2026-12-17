@@ -101,19 +101,33 @@ export const JP_PACK: CountryPack = {
       id: 'spouse',
       labels: {
         ja: ['配偶者', '配偶者の扶養義務'],
-        en: ['Spouse dependency', 'Dependent spouse'],
+        en: [
+          'Spouse dependency',
+          'Dependent spouse',
+          "Spouse's occupation",
+          "Spouse's income",
+          "Spouse's employer",
+        ],
       },
-      // Bare only as the whole label: "Do you have a spouse or family members employed by
-      // Acme?" is a conflict-of-interest question US forms ask.
-      exact: { en: ['Spouse'] },
+      // Bare, and the yes or no question, only as the whole label: "Do you have a spouse or
+      // family members employed by Acme?" is a conflict-of-interest question US forms ask.
+      exact: { en: ['Spouse', 'Do you have a spouse?'] },
     },
     {
       // 家族に関すること (MHLW), and 扶養家族数, dropped from the 2021 example form.
       id: 'family',
       labels: {
         ja: ['扶養家族', '扶養家族数', '家族構成', '家族の職業'],
-        en: ['Number of dependents', 'Family structure', 'Family composition'],
+        en: [
+          'Number of dependents',
+          'Family structure',
+          'Family composition',
+          "Family members' occupations",
+          "Family member's occupation",
+        ],
       },
+      // Bare only as the whole label, as for "Spouse".
+      exact: { en: ['Family members'] },
     },
     {
       id: 'nationality',

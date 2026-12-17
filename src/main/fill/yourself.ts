@@ -84,6 +84,46 @@ export function isSensitiveLabel(
   return Object.values(packs).some((pack) => names(label, pack.sensitiveQuestions, rule));
 }
 
+/** Scripts written without spaces, where a pack's label counts anywhere in a longer one. */
+const UNSPACED = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u;
+/** What a line's label may end with after the label itself: "Passport no", "パスポート番号". */
+const NUMBER_SUFFIX = /\s*(?:no|nr|number|番号|号码|号)$/u;
+/**
+ * Pack labels that are no ID on a resume: a nurse's "License number: RN-12345" is a
+ * professional license, not a driver's license. Forms still hand them over (`isIdLabel`).
+ */
+const NOT_ON_A_RESUME = new Set(
+  ['License number', 'Licence number', 'Número de licencia'].map(normalizeLabel),
+);
+
+/**
+ * Whether the label of a "label: value" line in a text names an ID number or a sensitive
+ * question of any pack, read as forms' labels are (`normalizeLabel`: widths, apostrophes, case):
+ * the whole label (with or without "no" or "number" after it), a label in a script without spaces
+ * anywhere in it, or a pack's set of words ("father" and "name"). Used to take such lines out of
+ * text before a model reads it.
+ */
+export function namesPackLabel(head: string, packs: Packs = COUNTRY_PACKS): boolean {
+  const text = normalizeLabel(head);
+  if (!text) return false;
+  const whole = new Set([text, text.replace(NUMBER_SUFFIX, '').trim()]);
+  const counts = (label: string, anywhere: boolean) => {
+    const one = normalizeLabel(label);
+    if (!one || NOT_ON_A_RESUME.has(one)) return false;
+    return whole.has(one) || (anywhere && UNSPACED.test(one) && holds(text, one));
+  };
+  return Object.values(packs).some((pack) =>
+    [...pack.idFields, ...pack.sensitiveQuestions].some(
+      ({ labels, exact, words }) =>
+        Object.values(labels).some((list) => (list ?? []).some((one) => counts(one, true))) ||
+        Object.values(exact ?? {}).some((list) => (list ?? []).some((one) => counts(one, false))) ||
+        Object.values(words ?? {}).some((sets) =>
+          (sets ?? []).some((set) => set.every((word) => holds(text, normalizeLabel(word)))),
+        ),
+    ),
+  );
+}
+
 /** Packs' sensitive questions that are the US equal-opportunity ones, answered on US forms. */
 const EQUAL_OPPORTUNITY_IDS = new Set(['gender', 'ethnicity', 'race', 'disability', 'veteran']);
 

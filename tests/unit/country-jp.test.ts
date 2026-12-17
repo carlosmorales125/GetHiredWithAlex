@@ -3,6 +3,7 @@ import { packFor } from '@shared/countries';
 import type { LanguageCode } from '@shared/languages';
 import { asksNumberToo, labelKey } from '../../src/main/fill/field-labels';
 import { isSensitiveLabel, yourselfReason } from '../../src/main/fill/yourself';
+import { checkFill } from '../../src/main/harness/guards/fill';
 import { jobCountryOf } from '../../src/main/jobs/country';
 import { isNeverKept, removeForbidden } from '../../src/main/harness/guards/private-details';
 import { resolveField, unusableAnswer } from '../../src/main/fill/resolve';
@@ -225,7 +226,10 @@ describe('Japan, fix round 1', () => {
         ...COUNTRY_PACKS[code]!.sensitiveQuestions,
       ])
         for (const list of [...Object.values(labels), ...Object.values(exact ?? {})])
-          for (const label of list ?? [])
+          for (const label of (list ?? []).filter(
+            // A professional license on a resume (fix round 2).
+            (one) => !/^licen[cs]e number$/i.test(one),
+          ))
             for (const line of [`${label}：secret`, `${label}: secret`]) {
               const out = removeForbidden(`Keep this\n${line}\nAnd this`);
               expect(out, `${code} ${line}`).toBe('Keep this\nAnd this');
@@ -244,5 +248,81 @@ describe('Japan, fix round 1', () => {
     expect(labelKey('住所２', 'ja')).toBe('unit');
     expect(asksNumberToo('住所2', 'ja')).toBe(false);
     expect(labelKey('住所1', 'ja')).toBe('street');
+  });
+});
+
+describe('Japan, fix round 2', () => {
+  it('takes out labels written with other apostrophes, widths and word orders', () => {
+    for (const line of [
+      'Father’s name: Ravi Kumar',
+      "Father's full name: Ravi Kumar",
+      'What is your father’s name?: Ravi Kumar',
+      'ＰＡＮ：ABCDE1234F',
+      'Ｐａｓｓｐｏｒｔ ｎｕｍｂｅｒ： X1234567',
+      '本籍（フリガナ）：トウキョウ',
+      'マイナンバー：123456789012',
+      'Spouse’s occupation: teacher',
+    ])
+      expect(removeForbidden(`Keep this\n${line}\nAnd this`), line).toBe('Keep this\nAnd this');
+    for (const line of [
+      'Gender studies: minor',
+      'License number: RN-12345',
+      'Licence number: RN-12345',
+      'Nursing license number: RN-12345',
+    ])
+      expect(removeForbidden(line), line).toBe(line);
+  });
+
+  it("hands over Japanese forms' English spouse and family questions, not the US one", () => {
+    for (const label of [
+      "Spouse's occupation",
+      'Spouse’s income',
+      'Do you have a spouse?',
+      "Family members' occupations",
+      'Family members',
+    ])
+      expect(reason(label, 'en'), label).toBe('sensitive');
+    const us = 'Do you have a spouse or family members employed by Acme?';
+    expect(yourselfReason(us, 'en', 'US')).toBeNull();
+    expect(yourselfReason(us, 'en', 'JP')).toBeNull();
+    expect(mayKeep(us, 'No')).toBe(true);
+  });
+
+  it('never drafts, nor types a draft for, a question Alex never keeps', () => {
+    const profile = {
+      items: fullProfile,
+      bank: () => null,
+      language: 'en' as const,
+      now: new Date('2026-12-17T12:00:00Z'),
+      jobCountry: 'US',
+    };
+    expect(resolveField({ label: 'Visa status', type: 'textarea' }, profile)).toEqual({
+      kind: 'yourself',
+      reason: 'sensitive',
+    });
+    expect(
+      resolveField({ label: 'Describe a challenge you overcame.', type: 'textarea' }, profile),
+    ).toEqual({ kind: 'draft', question: 'Describe a challenge you overcame.' });
+    expect(
+      checkFill(
+        {
+          field: { label: 'Visa status', type: 'textarea' },
+          value: 'I hold an H-1B.',
+          source: { kind: 'draft', reviewed: true },
+        },
+        { items: fullProfile, answers: [], jobCountry: 'US' },
+      ),
+    ).toEqual({ ok: false, reason: 'left_to_person' });
+    // The person's own answer still goes in.
+    expect(
+      checkFill(
+        {
+          field: { label: 'Visa status', type: 'textarea' },
+          value: 'I hold an H-1B.',
+          source: { kind: 'user' },
+        },
+        { items: fullProfile, answers: [], jobCountry: 'US' },
+      ),
+    ).toEqual({ ok: true });
   });
 });

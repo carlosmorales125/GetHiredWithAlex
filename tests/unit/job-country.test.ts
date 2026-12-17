@@ -154,3 +154,37 @@ describe('jobCountryOf, final review fixes', () => {
     expect(of('Kochi, Kerala, India')).toBe('IN');
   });
 });
+
+describe('jobCountryOf, Japan, Brazil, Egypt, Indonesia and Vietnam', () => {
+  const cases: [string, string | null][] = [
+    ['Tokyo', 'JP'],
+    ['東京都港区', 'JP'],
+    ['大阪', 'JP'],
+    ['Osaka, Japan', 'JP'],
+    ['São Paulo, SP', 'BR'],
+    ['Belém, PA', 'BR'],
+    ['Curitiba, PR', 'BR'],
+    ['Natal, RN', 'BR'],
+    ['Cairo', 'EG'],
+    ['القاهرة', 'EG'],
+    ['الإسكندرية', 'EG'],
+    ['Alexandria, Egypt', 'EG'],
+    ['Jakarta Selatan', 'ID'],
+    ['Jakarta Pusat', 'ID'],
+    ['Surabaya', 'ID'],
+    ['Hà Nội', 'VN'],
+    ['TP. Hồ Chí Minh', 'VN'],
+    ['HCMC', 'VN'],
+    ['Da Nang', 'VN'],
+    ['Đà Nẵng', 'VN'],
+    ['Cairo, GA', 'US'],
+    ['Cairo, IL', 'US'],
+    ['Alexandria, VA', 'US'],
+    ['Pittsburgh, PA', 'US'],
+    ['San Juan, PR', 'US'],
+    ['Alexandria', null],
+  ];
+  for (const [location, country] of cases) {
+    it(`${location} is ${country}`, () => expect(of(location)).toBe(country));
+  }
+});

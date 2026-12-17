@@ -236,7 +236,11 @@ function lookUp(
         text(availability?.data.startDate, availability) ??
         text(availability?.data.noticePeriod, availability)
       );
+    case 'noticePeriod':
+      return text(availability?.data.noticePeriod, availability);
     case 'salary': {
+      // Your details hold the pay the person wants, never what they earn now.
+      if (CURRENT_PAY.some((words) => holds(label, words))) return null;
       const amount = availability?.data.salaryAmount ?? availability?.data.hourlyRate;
       return amount === null || amount === undefined ? null : text(String(amount), availability);
     }
@@ -252,6 +256,25 @@ function lookUp(
         : { kind: 'eeo', field: key, value: 'decline', source: { kind: 'personal', itemIds: [] } };
   }
 }
+
+/** How forms ask for the pay the person earns now, which Your details don't hold. */
+const CURRENT_PAY = [
+  'current ctc',
+  'current salary',
+  'current compensation',
+  'current pay',
+  'वर्तमान सीटीसी',
+  'वर्तमान वेतन',
+  'सध्याचा सीटीसी',
+  'सध्याचा पगार',
+  'सध्याचे वेतन',
+  'ప్రస్తుత సీటీసీ',
+  'ప్రస్తుత జీతం',
+  'বর্তমান সিটিসি',
+  'বর্তমান বেতন',
+  'موجودہ سی ٹی سی',
+  'موجودہ تنخواہ',
+].map(normalizeLabel);
 
 /** How demographic options are worded, in the order to check them: declining first. */
 const DECLINE = [

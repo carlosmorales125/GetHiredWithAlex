@@ -2,6 +2,7 @@ import { z } from 'zod';
 import { resumeForRunSchema } from './application';
 import { FILL_SOURCES } from './fill-sources';
 import { LANGUAGE_CODES } from './languages';
+import { countryCodeSchema } from './countries/schema';
 import { personalItemSchema, savedAnswerSchema } from './personal';
 
 /** How the user wants to apply: Alex asks, Alex fills the form, or the user does it. */
@@ -21,6 +22,8 @@ export const DEFAULT_AGENT_LIMITS: AgentLimits = { maxSteps: 80, maxMinutes: 20,
 export const fillSetupSchema = z.strictObject({
   company: z.string().nullable(),
   language: z.enum(LANGUAGE_CODES),
+  /** The country the job is in. Missing in runs saved before: read as null. */
+  jobCountry: countryCodeSchema.nullable().optional(),
   /** The application's exported files. */
   files: z.strictObject({ resume: z.string().nullable(), cover_letter: z.string().nullable() }),
   items: z.array(personalItemSchema).max(500),

@@ -25,26 +25,61 @@ function withoutLatinAccents(text: string): string {
 }
 
 /**
- * A degree sign written for the ordinal "º", only right after a number abbreviation ("N° da CNH",
- * "n.° do RG", the dot dropped as in "Nº"). Any other "°" stays punctuation: NFKC makes "º" the letter "o", so "° Religion"
- * or "Religion°" read as "º" would hide the label.
+ * A number abbreviation: "N" and an ordinal sign or a degree sign written for it ("Nº", "N°",
+ * "N.º", "n.°"), read as "Nº" with the dot dropped. An "º" or "ª" before the "N" is no letter
+ * here ("ºNº do CPF").
  */
-const ORDINAL_DEGREE = /(?<![\p{L}\p{M}\p{N}])(n)\.?[°º]/giu;
-/** A leading ordinal list mark ("1º ", "2ª ", "1° "), taken away before NFKC makes it "1o". */
-const ORDINAL_MARK = /^[^\p{L}\p{N}]*\d+\s*[ºª°]\.?/u;
+const NUMBER_ABBREVIATION = /(?<!(?![ºª])[\p{L}\p{M}\p{N}])(n)\.?[°º]/giu;
+/** Stands for the "º" of a number abbreviation while other ordinal signs are taken away. */
+const KEPT_ORDINAL = '\uE000';
+/**
+ * An ordinal list mark at any word start, after a colon too: "1º ", "2ª ", "1° ", "1.º ",
+ * "Dados pessoais: 1º ".
+ */
+const ORDINAL_MARK = /(?<![\p{L}\p{M}\p{N}])\d+\s*\.?\s*[ºª°]\.?/gu;
+/** Characters that might be one NFKC turns into Latin letters or digits ("º", "¹", "™", "℃"). */
+const MAYBE_COMPAT = /[^\p{Lu}\p{Ll}\p{Lt}\p{Nd}\p{M}\p{Z}\p{Cc}\p{ASCII}]/gu;
+const turnsIntoLetters = new Map<string, boolean>();
 
 /**
- * A label with its ordinal list mark taken away, and a number abbreviation read as "Nº" ("N°",
- * "N.º", "n.°"). Before NFKC, which makes "º" the letter "o".
+ * Whether NFKC turns a character that is not itself a letter or digit into Latin letters or
+ * digits: ordinal indicators (º ª), superscripts and subscripts, modifier letters, circled and
+ * roman numerals, and letterlike symbols (™ ℠ ℃ ℉). Letters of every script stay, fullwidth Latin
+ * and halfwidth katakana included, which NFKC reads as the same letters.
  */
-export function readDegrees(label: string): string {
-  return label.replace(ORDINAL_MARK, ' ').replace(ORDINAL_DEGREE, '$1º');
+function compatSymbol(char: string): boolean {
+  let known = turnsIntoLetters.get(char);
+  if (known === undefined) {
+    const folded = char.normalize('NFKC');
+    known = folded !== char && /[\p{Script=Latin}\p{N}]/u.test(folded);
+    turnsIntoLetters.set(char, known);
+  }
+  return known;
 }
 
 /**
- * A label as pack labels are compared: normalized (`normalizeLabel`), "°" read as `readDegrees` reads it, and the
- * accents on Latin letters left out, so "Religiao" is "Religião". Devanagari, Japanese, Arabic
- * and other scripts keep their marks.
+ * A label read before NFKC, which would make "º" the letter "o", "¹" the digit 1 and "™" the
+ * letters "TM", and so hide a label ("Religionº", "ºReligião", "Religion™"): a number
+ * abbreviation is read as "Nº", an ordinal list mark anywhere ("1º ", "2.ª ") and every other
+ * such symbol becomes a space. Any other "°" stays punctuation, which `normalizeLabel` makes a
+ * space. Only ever makes a label easier to find.
+ */
+export function readDegrees(label: string): string {
+  return (
+    label
+      .replace(ORDINAL_MARK, ' ')
+      // Every such symbol but "º", which may still be a number abbreviation's.
+      .replace(MAYBE_COMPAT, (char) => (char !== 'º' && compatSymbol(char) ? ' ' : char))
+      .replace(NUMBER_ABBREVIATION, `$1${KEPT_ORDINAL}`)
+      .replace(/º/g, ' ')
+      .replaceAll(KEPT_ORDINAL, 'º')
+  );
+}
+
+/**
+ * A label as pack labels are compared: read as `readDegrees` reads it, normalized
+ * (`normalizeLabel`), and the accents on Latin letters left out, so "Religiao" is "Religião".
+ * Devanagari, Japanese, Arabic and other scripts keep their marks.
  */
 function foldLabel(label: string): string {
   return withoutLatinAccents(normalizeLabel(readDegrees(label)));

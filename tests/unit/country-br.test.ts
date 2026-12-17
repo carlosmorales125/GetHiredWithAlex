@@ -330,3 +330,56 @@ describe('Brazil, fix round 2: a degree sign is an ordinal only after a number a
     expect(removed('N° da CNH: 12345678900')).toBe(true);
   });
 });
+
+describe('Brazil, fix round 3: symbols that NFKC turns into letters never hide a label', () => {
+  const removed = (line: string) => removeForbidden(`Manter\n${line}\nE isto`) === 'Manter\nE isto';
+
+  it('takes out a label after a mid-line ordinal or with a symbol glued to it', () => {
+    for (const line of [
+      'Q1: 1º Religião: X',
+      '(a) 1º Religião: X',
+      '1) 1º CPF: X',
+      'Religionº: X',
+      'Religionª: X',
+      'Religion¹: X',
+      'Religion™: X',
+      'ºReligião: X',
+      'Ｒｅｌｉｇｉｏｎ: X',
+      '1.º Religião: X',
+      '2.ª Religião: X',
+      'Dados pessoais: 1º Religião: X',
+    ])
+      expect(removed(line), line).toBe(true);
+  });
+
+  it('keeps ordinary lines, and still reads Nº as a number', () => {
+    for (const line of [
+      'Temperature 20° C: stable',
+      '1º lugar: maratona',
+      'Sales™ team lead: 5 years',
+    ])
+      expect(removeForbidden(line), line).toBe(line);
+    for (const label of ['N° da CNH', 'Nº do passaporte']) expect(reason(label), label).toBe('id');
+  });
+
+  it('still reads labels in other scripts', () => {
+    expect(yourselfReason('आधार संख्या', 'hi', 'IN')).toBe('id');
+    expect(yourselfReason('ﾏｲﾅﾝﾊﾞｰ', 'ja', 'JP')).toBe('id');
+    expect(removed('धर्म™: हिंदू')).toBe(true);
+    expect(removed('本籍¹：東京都')).toBe(true);
+    expect(removed('مذہب: اسلام')).toBe(true);
+  });
+
+  it('takes out every pack label with any such symbol before or after it', () => {
+    const symbols = ['º', 'ª', '¹', '²', '™', '℃', '°'];
+    for (const pack of Object.values(COUNTRY_PACKS))
+      for (const { labels, exact } of [...pack.idFields, ...pack.sensitiveQuestions])
+        for (const list of [...Object.values(labels), ...Object.values(exact ?? {})])
+          for (const label of (list ?? []).filter(
+            (one) => !/^(?:licen[cs]e number|número de licencia)$/i.test(one),
+          ))
+            for (const symbol of symbols)
+              for (const line of [`${label}${symbol}: X`, `${symbol}${label}: X`])
+                expect(removed(line), `${pack.code} ${line}`).toBe(true);
+  }, 20_000);
+});

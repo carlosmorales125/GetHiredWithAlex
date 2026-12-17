@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { packFor } from '@shared/countries';
+import { COUNTRY_PACKS, packFor } from '@shared/countries';
 import type { LanguageCode } from '@shared/languages';
 import { labelKey } from '../../src/main/fill/field-labels';
-import { resolveField } from '../../src/main/fill/resolve';
+import { resolveField, unusableAnswer } from '../../src/main/fill/resolve';
 import { isSensitiveLabel, yourselfReason } from '../../src/main/fill/yourself';
 import { checkFill } from '../../src/main/harness/guards/fill';
 import { isNeverKept, removeForbidden } from '../../src/main/harness/guards/private-details';
 import { mayKeep } from '../../src/main/personal/draft';
-import { fullProfile } from '../fixtures/forms/common-fields';
+import { commonFields, fullProfile } from '../fixtures/forms/common-fields';
 
 const reason = (label: string, language: LanguageCode = 'pt-BR') =>
   yourselfReason(label, language, 'BR');
@@ -149,9 +149,106 @@ describe('the Brazil pack', () => {
     ).toEqual({ ok: false, reason: 'left_to_person' });
   });
 
-  it('still answers the US equal-opportunity questions on US forms', () => {
-    for (const label of ['Gender', 'Race/Ethnicity', 'Disability status'])
-      expect(yourselfReason(label, 'en', 'US'), label).toBeNull();
+  it('still answers the US equal-opportunity questions on US forms, with the Brazil pack loaded', () => {
+    expect(Object.keys(COUNTRY_PACKS)).toContain('BR');
+    const profile = {
+      items: fullProfile,
+      bank: () => null,
+      language: 'en' as const,
+      now: new Date('2026-12-17T12:00:00Z'),
+      jobCountry: 'US',
+    };
+    const eeo = commonFields.filter(({ key }) =>
+      ['gender', 'ethnicity', 'disability'].includes(key ?? ''),
+    );
+    expect(eeo.map(({ label }) => label)).toEqual([
+      'Gender',
+      'Race/Ethnicity',
+      'Disability Status',
+    ]);
+    for (const field of [...eeo, { ...eeo[0]!, label: 'Gender identity' }]) {
+      const result = resolveField(field, profile);
+      expect(result.kind, field.label).toBe('fill');
+      if (result.kind !== 'fill') continue;
+      expect(
+        checkFill(
+          { field, value: result.value, source: result.source },
+          { items: fullProfile, answers: [], jobCountry: 'US', language: 'en' },
+        ),
+        field.label,
+      ).toEqual({ ok: true });
+    }
+  });
+
+  it('leaves sexual orientation to the person on a US form, and never keeps it', () => {
+    expect(yourselfReason('Sexual orientation', 'en', 'US', { packs: COUNTRY_PACKS })).toBeNull();
+    expect(
+      resolveField(
+        { label: 'Sexual orientation', type: 'text' },
+        {
+          items: fullProfile,
+          bank: () => null,
+          language: 'en',
+          now: new Date('2026-12-17T12:00:00Z'),
+          jobCountry: 'US',
+        },
+      ),
+    ).toEqual({ kind: 'yourself', reason: 'sensitive' });
+    expect(mayKeep('Sexual orientation', 'Straight')).toBe(false);
+    expect(unusableAnswer('Sexual orientation', 'Straight')).toBe(true);
+  });
+});
+
+describe('Brazil, fix round 1', () => {
+  const removed = (line: string) => removeForbidden(`Manter\n${line}\nE isto`) === 'Manter\nE isto';
+
+  it('hands over, takes out and never keeps a disability', () => {
+    for (const label of ['Deficiência', 'Tipo de deficiência', 'Possui deficiência?'])
+      expect(reason(label), label).toBe('sensitive');
+    for (const line of ['Deficiência: auditiva', 'Tipo de deficiência: visual'])
+      expect(removed(line), line).toBe(true);
+    for (const label of ['Deficiência', 'Tipo de deficiência'])
+      expect(mayKeep(label, 'auditiva'), label).toBe(false);
+    expect(unusableAnswer('Deficiência', 'auditiva')).toBe(true);
+  });
+
+  it('reads labels written without accents, and N° as Nº', () => {
+    for (const label of ['Religiao', 'Nome da mae', 'Orientacao sexual', 'Raca', 'Genero'])
+      expect(reason(label), label).toBe('sensitive');
+    for (const label of ['Titulo de eleitor', 'N° da CNH', 'N° do RG', 'Numero do passaporte'])
+      expect(reason(label), label).toBe('id');
+    for (const line of ['Religiao: catolica', 'Titulo de eleitor: 1234', 'Nome da mae: Maria'])
+      expect(removed(line), line).toBe(true);
+    expect(mayKeep('Orientacao sexual')).toBe(false);
+  });
+
+  it('still reads labels in other scripts as they are', () => {
+    expect(yourselfReason('आधार संख्या', 'hi', 'IN')).toBe('id');
+    expect(yourselfReason('पिता का नाम', 'hi', 'IN')).toBe('sensitive');
+    expect(yourselfReason('マイナンバー', 'ja', 'JP')).toBe('id');
+    expect(yourselfReason('本籍（フリガナ）', 'ja', 'JP')).toBe('sensitive');
+    expect(yourselfReason('ジェンダー', 'ja', 'JP')).toBeNull();
+    expect(yourselfReason('والد کا نام', 'ur', 'IN')).toBe('sensitive');
+    expect(removed('マイナンバー：123456789012')).toBe(true);
+    expect(removed('धर्म: हिंदू')).toBe(true);
+  });
+
+  it('hands over political opinion and union or party membership', () => {
+    for (const label of [
+      'Filiação sindical',
+      'Filiação partidária',
+      'Filiação política',
+      'Partido político',
+      'Opinião política',
+      'Sindicalizado',
+      'Filiacao sindical',
+    ])
+      expect(reason(label), label).toBe('sensitive');
+    for (const label of ['Political opinion', 'Political affiliation', 'Union membership'])
+      expect(reason(label, 'en'), label).toBe('sensitive');
+    for (const label of ['Filiação partidária', 'Political affiliation', 'Union membership'])
+      expect(mayKeep(label, 'X'), label).toBe(false);
+    expect(removed('Filiação sindical: Sindicato dos Bancários')).toBe(true);
   });
 });
 

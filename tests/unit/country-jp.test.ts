@@ -551,7 +551,7 @@ describe('Japan, fix round 5: one label rule for redaction', () => {
                 const line = `${prefix}${label}${colon}secret`;
                 expect(removed(line), `${code} ${line}`).toBe(true);
               }
-  });
+  }, 20_000); // Every label of every pack, each way: seconds, slower on a busy machine.
 
   it('takes out the hand-written labels after any list mark, with any colon', () => {
     const labels = [

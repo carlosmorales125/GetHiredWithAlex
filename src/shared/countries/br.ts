@@ -14,7 +14,6 @@ export const BR_PACK: CountryPack = {
   formLanguages: ['pt-BR', 'en'],
   idFields: [
     {
-      // The CTPS Digital's number is the CPF (gov.br), so both are one number to keep away.
       id: 'cpf',
       labels: {
         'pt-BR': ['CPF', 'Número do CPF', 'Nº do CPF', 'Cadastro de Pessoas Físicas'],
@@ -48,6 +47,8 @@ export const BR_PACK: CountryPack = {
       },
     },
     {
+      // The CTPS Digital's number is the CPF (gov.br); an older paper card has its own number
+      // and série.
       id: 'ctps',
       labels: {
         'pt-BR': [
@@ -124,7 +125,15 @@ export const BR_PACK: CountryPack = {
       // Lei 8.213/1991 art. 93's quota; a health detail under LGPD art. 5 II. The US id, as above.
       id: 'disability',
       labels: {
-        'pt-BR': ['PcD', 'Pessoa com deficiência', 'Pessoas com deficiência', 'Laudo PcD'],
+        'pt-BR': [
+          'PcD',
+          'Pessoa com deficiência',
+          'Pessoas com deficiência',
+          'Laudo PcD',
+          'Deficiência',
+          'Tipo de deficiência',
+          'Possui deficiência',
+        ],
         en: ['Person with disability', 'Person with a disability', 'PwD'],
       },
     },
@@ -190,6 +199,22 @@ export const BR_PACK: CountryPack = {
       labels: {
         'pt-BR': ['Religião', 'Crença religiosa'],
         en: ['Religion'],
+      },
+    },
+    {
+      // Political opinion and union or party membership (LGPD art. 5 II). The id is Japan's,
+      // whose English "Political party" counts too.
+      id: 'politics',
+      labels: {
+        'pt-BR': [
+          'Filiação sindical',
+          'Filiação partidária',
+          'Filiação política',
+          'Partido político',
+          'Opinião política',
+          'Sindicalizado',
+        ],
+        en: ['Political opinion', 'Political affiliation', 'Union membership'],
       },
     },
     {

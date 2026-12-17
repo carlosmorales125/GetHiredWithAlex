@@ -467,20 +467,37 @@ function luhn(digits: string): boolean {
 }
 
 /**
- * An Indian PAN: five letters, four digits and a letter, as one word in any case ("abcde1234f"),
- * or in capitals with spaces or dashes ("ABCDE 1234 F"). Not "since 2019 I".
+ * An Indian PAN: five letters, four digits and a letter, with or without spaces or dashes. The
+ * fourth letter tells the holder type (P for a person). Read as one when it is the whole answer,
+ * in capitals as one word, or otherwise with a holder-type fourth letter; never when it is both
+ * spaced and in small letters, so "since 2019 I" is no PAN.
  */
-const PAN = /(?<![\p{L}\p{N}])[A-Za-z]{5}\d{4}[A-Za-z](?![\p{L}\p{N}])/u;
-const PAN_SPACED = /(?<![\p{L}\p{N}])[A-Z]{5}[ -]\d{4}[ -][A-Z](?![\p{L}\p{N}])/u;
+const PAN = /(?<![\p{L}\p{N}])([A-Za-z]{5})([ -]*)\d{4}([ -]*)[A-Za-z](?![\p{L}\p{N}])/gu;
+const HOLDER = /[ABCFGHJLPT]/i;
 
-/** An answer as the value checks read it: one width, digits 0 to 9, plain spaces and dashes. */
+function holdsPan(value: string): boolean {
+  const whole = value.trim();
+  return [...value.matchAll(PAN)].some(([found, letters, before, after]) => {
+    if (found === whole) return true;
+    const capitals = found === found.toUpperCase();
+    const spaced = Boolean(before || after);
+    if (capitals && !spaced) return true;
+    return (capitals || !spaced) && HOLDER.test(letters![3]!);
+  });
+}
+
+/**
+ * An answer as the value checks read it: one width, no invisible characters, digits 0 to 9,
+ * plain spaces and dashes.
+ */
 function plainValue(answer: string): string {
   return asciiDigits(answer.normalize('NFKC'))
+    .replace(/\p{Default_Ignorable_Code_Point}/gu, '')
     .replace(/[\p{Zs}\t]/gu, ' ')
     .replace(/[\u2010-\u2015\u2212\uFE58\uFE63\uFF0D]/g, '-');
 }
 /** Twelve digits, as one block or in groups of four. An Aadhaar number never starts with 0 or 1. */
-const AADHAAR = /(?<![\d+])[2-9]\d{3}([ -]?)\d{4}\1\d{4}(?!\d)/g;
+const AADHAAR = /(?<!\d)[2-9]\d{3}([ -]?)\d{4}\1\d{4}(?!\d)/g;
 
 const VERHOEFF_D = [
   [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
@@ -516,16 +533,25 @@ function verhoeff(digits: string): boolean {
 
 const digitsOf = (text: string) => text.replace(/\D/g, '');
 
+/** An Indian mobile number with its country code: 91 and ten digits starting with 6 to 9. */
+const INDIAN_MOBILE = /^91[6-9]\d{9}$/;
+
 /**
- * Whether a twelve-digit answer may be a phone number rather than an Aadhaar number: an Indian
- * mobile is 91 and ten digits. So the field asks for a phone, in any language, the answer starts
- * with "+", or it is one of the person's own phone numbers.
+ * Whether one twelve-digit match is a phone number rather than an Aadhaar number: one of the
+ * person's own phones, or an Indian mobile right after "+" or in a field for a phone. Each match
+ * is judged on its own, so a "+" elsewhere in the answer exempts nothing.
  */
-function mayBePhone(question: string, answer: string, phones: readonly string[]): boolean {
-  if (answer.trim().startsWith('+')) return true;
-  if (LANGUAGE_CODES.some((language) => labelKey(question, language) === 'phone')) return true;
-  const digits = digitsOf(answer);
-  return phones.some((phone) => digitsOf(phone) === digits);
+function phoneNotAadhaar(
+  match: RegExpMatchArray,
+  value: string,
+  question: string,
+  phones: readonly string[],
+): boolean {
+  const digits = digitsOf(match[0]);
+  if (phones.some((phone) => digitsOf(phone) === digits)) return true;
+  if (!INDIAN_MOBILE.test(digits)) return false;
+  if (value[match.index! - 1] === '+') return true;
+  return LANGUAGE_CODES.some((language) => labelKey(question, language) === 'phone');
 }
 
 /** Whether a question or its answer is something Alex never keeps. */
@@ -543,10 +569,12 @@ export function isNeverKept(
   if ((options.packIds ?? true) && isIdLabel(question)) return true;
   if (isBirthDateLabel(question)) return true;
   const value = plainValue(answer);
-  if (SSN.test(value) || PAN.test(value) || PAN_SPACED.test(value)) return true;
+  if (SSN.test(value) || holdsPan(value)) return true;
+  const phones = options.phones ?? [];
   if (
-    [...value.matchAll(AADHAAR)].some(([found]) => verhoeff(digitsOf(found))) &&
-    !mayBePhone(question, value, options.phones ?? [])
+    [...value.matchAll(AADHAAR)].some(
+      (match) => verhoeff(digitsOf(match[0])) && !phoneNotAadhaar(match, value, question, phones),
+    )
   )
     return true;
   return [...value.matchAll(CARD)].some(([found]) => luhn(found.replace(/\D/g, '')));

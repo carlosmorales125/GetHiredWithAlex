@@ -6,6 +6,7 @@ import {
   eeoOption,
   matchingOption,
   resolveField,
+  unusableAnswer,
   type FillSource,
   type FormField,
 } from '../../fill/resolve';
@@ -111,7 +112,8 @@ export function checkFill(fill: Fill, context: FillContext): FillCheck {
           (context.company !== null &&
             context.company !== undefined &&
             normalizeQuestion(saved.company) === normalizeQuestion(context.company)));
-      if (!forThis) return block('not_in_source');
+      // Never a row saved before Alex refused to keep such answers.
+      if (!forThis || unusableAnswer(saved.question, saved.answer)) return block('not_in_source');
       const fits = CHOICES.has(field.type)
         ? matchingOption(saved.answer, field.options ?? []) === value
         : same(saved.answer, value);

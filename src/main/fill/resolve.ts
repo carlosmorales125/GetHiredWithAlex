@@ -6,7 +6,13 @@ import type { PersonalData, PersonalItem, PersonalKind, SavedAnswer } from '@sha
 import { normalizeQuestion } from '../services/answer-bank-service';
 import { yearsFromJobs, YEARS_RULE } from '../personal/years';
 import { holds, labelKey, normalizeLabel, YES_NO, type FieldKey } from './field-labels';
-import { yourselfReason, type YourselfReason } from './yourself';
+import { isNeverKept } from '../harness/guards/private-details';
+import {
+  isSensitiveLabel,
+  namesReservation,
+  yourselfReason,
+  type YourselfReason,
+} from './yourself';
 
 /** One field of an application form, as the page shows it. */
 export interface FormField {
@@ -419,6 +425,18 @@ function fit(
 }
 
 /**
+ * Whether a saved question and answer is one Alex would refuse to keep now: a sensitive question,
+ * an ID number or a reservation category. Rows saved before these rules are never used to fill.
+ */
+export function unusableAnswer(question: string, answer: string): boolean {
+  return (
+    isSensitiveLabel(question) ||
+    isNeverKept(question, answer) ||
+    namesReservation(question, answer)
+  );
+}
+
+/**
  * The answer to one form field, and where it came from: Your details, then saved answers, then
  * the user's own open-ended answers. Long open questions get a draft; anything else is asked.
  * ID numbers and sensitive questions are left to the person. Nothing is ever guessed.
@@ -435,7 +453,8 @@ export function resolveField(field: FormField, profile: Profile): Resolution {
     if (found) return fit(field, key, found, language);
   }
 
-  const saved = profile.bank(field.label);
+  const found = profile.bank(field.label);
+  const saved = found && !unusableAnswer(found.question, found.answer) ? found : null;
   if (saved) {
     const answer: Found = {
       kind: 'text',
@@ -448,7 +467,10 @@ export function resolveField(field: FormField, profile: Profile): Resolution {
   const question = normalizeQuestion(field.label);
   // The user's own questions and answers: open-ended ones, and their own fields.
   const own = [...ofKind(items, 'answer'), ...ofKind(items, 'custom')].find(
-    ({ data }) => data.answer.trim() && normalizeQuestion(data.question) === question,
+    ({ data }) =>
+      data.answer.trim() &&
+      normalizeQuestion(data.question) === question &&
+      !unusableAnswer(data.question, data.answer),
   );
   if (own)
     return fit(

@@ -3,7 +3,7 @@ import { packFor } from '@shared/countries';
 import type { LanguageCode } from '@shared/languages';
 import { labelKey } from '../../src/main/fill/field-labels';
 import { resolveField } from '../../src/main/fill/resolve';
-import { isSensitiveLabel, yourselfReason } from '../../src/main/fill/yourself';
+import { isSensitiveLabel, namesReservation, yourselfReason } from '../../src/main/fill/yourself';
 import { checkFill } from '../../src/main/harness/guards/fill';
 import { isNeverKept } from '../../src/main/harness/guards/private-details';
 import { draftDetails, draftRefusal, mayKeep } from '../../src/main/personal/draft';
@@ -506,5 +506,134 @@ describe('India, fix round 2: exact labels, answers and old rows', () => {
       expect(mayKeep(question, answer), `${question}: ${answer}`).toBe(false);
     expect(mayKeep('Job category', 'Engineering')).toBe(true);
     expect(mayKeep('Badge color', 'Steel')).toBe(true);
+  });
+});
+
+describe('India, fix round 3', () => {
+  it('exempts a phone number only where it stands, never a whole answer', () => {
+    expect(isNeverKept('Anything', '+1 555 0100, Aadhaar 2345 6789 0124')).toBe(true);
+    expect(isNeverKept('Phone', '+1 555 0100 or 2345 6789 0124')).toBe(true);
+    expect(isNeverKept('Mobile number', '+91 98765 43210')).toBe(false);
+    expect(isNeverKept('Mobile number', '+919876543216')).toBe(false);
+    expect(isNeverKept('Anything', 'Call +919876543216')).toBe(false);
+    // The Indian mobile shape alone, in a field that isn't for a phone, is not enough.
+    expect(isNeverKept('Anything', 'Call 919876543216')).toBe(true);
+  });
+
+  it('reads a PAN with any separators or hidden characters, but not ordinary words', () => {
+    for (const answer of [
+      'ABCDE1234 F',
+      'ABCDE 1234F',
+      'ABCDE\u200b1234\u200dF',
+      'abcpe1234f',
+      'My PAN: abcpe1234f',
+      'Mine is ABCPE 1234 F',
+    ])
+      expect(isNeverKept('Anything', answer), answer).toBe(true);
+    for (const answer of [
+      'since 2019 I led it',
+      'Since 2019 I led the team',
+      'Mine is ABCDE 1234 F, I think',
+      'about 2020 a lot changed',
+    ])
+      expect(isNeverKept('Anything', answer), answer).toBe(false);
+  });
+
+  it("reads a reservation category given in any of India's languages", () => {
+    for (const [question, answer] of [
+      ['Category', 'O.B.C.'],
+      ['Category', 'S.C.'],
+      ['Category', 'Scheduled Castes'],
+      ['Category', 'OBCs'],
+      ['आवेदक की श्रेणी', 'ओबीसी'],
+      ['आवेदक की श्रेणी', 'अनुसूचित जनजाति'],
+      ['अर्जदाराचा प्रवर्ग', 'इतर मागास वर्ग'],
+      ['దరఖాస్తుదారు కేటగిరీ', 'షెడ్యూల్డ్ కులం'],
+      ['আবেদনকারীর শ্রেণি', 'তফসিলি জাতি'],
+      ['درخواست گزار کا زمرہ', 'درج فہرست ذات'],
+    ])
+      expect(namesReservation(question!, answer!), `${question}: ${answer}`).toBe(true);
+    expect(namesReservation('Job category', 'Engineering')).toBe(false);
+  });
+
+  it('refuses short questions about the person, not essays that mention the words', () => {
+    for (const label of ['Religion', 'Your caste', 'धर्म', "Father's name *"]) {
+      expect(isSensitiveLabel(label), label).toBe(true);
+      expect(mayKeep(label), label).toBe(false);
+    }
+    for (const label of [
+      'How have you supported gender diversity in your teams?',
+      'Tell us about a time you worked across caste, class or religion lines',
+    ]) {
+      expect(isSensitiveLabel(label), label).toBe(false);
+      expect(draftRefusal(label), label).toBeNull();
+    }
+    expect(mayKeep('Tell us about a time you worked across caste, class or religion lines')).toBe(
+      true,
+    );
+    // Unchanged from before country packs: a label holding the US "gender" field word is kept
+    // only in the equal-opportunity part of Your details.
+    expect(mayKeep('How have you supported gender diversity in your teams?')).toBe(false);
+  });
+
+  it('reads a reservation category from choices that are only the codes', () => {
+    const select = (options: string[]) => ({ field: { type: 'select' as const, options } });
+    expect(
+      yourselfReason(
+        'Preferred office',
+        'en',
+        'US',
+        select(['Charleston, SC', 'St. Louis, MO', 'Austin, TX']),
+      ),
+    ).toBeNull();
+    expect(yourselfReason('State', 'en', 'US', select(['GA', 'SC', 'TX']))).toBeNull();
+    expect(
+      yourselfReason('Applicant type', 'en', null, select(['General', 'SC', 'ST', 'OBC'])),
+    ).toBe('sensitive');
+    expect(
+      yourselfReason(
+        'Applicant type',
+        'en',
+        null,
+        select(['General', 'SC - Scheduled Caste', 'ST - Scheduled Tribe']),
+      ),
+    ).toBe('sensitive');
+  });
+
+  it('never fills a form from an old saved answer Alex would not keep now', () => {
+    const religion = {
+      id: '9e0f0f0e-0000-4000-8000-000000000002',
+      question: 'Religion',
+      answer: 'Hindu',
+      source: 'user' as const,
+      company: null,
+      timesUsed: 0,
+      updatedAt: 0,
+    };
+    const us = {
+      items: fullProfile,
+      bank: (question: string) => (question === 'Religion' ? religion : null),
+      language: 'en' as const,
+      now: new Date('2026-12-15T12:00:00Z'),
+      jobCountry: 'US',
+    };
+    expect(resolveField({ label: 'Religion', type: 'text' }, us).kind).not.toBe('fill');
+    const own = item('custom', { question: 'Religion', answer: 'Hindu' });
+    const pan = item('custom', { question: 'Tax number of record', answer: 'ABCPE1234F' });
+    const withOwn = { ...us, bank: () => null, items: [...fullProfile, own, pan] };
+    expect(resolveField({ label: 'Religion', type: 'text' }, withOwn).kind).not.toBe('fill');
+    expect(resolveField({ label: 'Tax number of record', type: 'text' }, withOwn).kind).not.toBe(
+      'fill',
+    );
+    expect(
+      checkFill(
+        {
+          field: { label: 'Religion', type: 'text' },
+          value: 'Hindu',
+          source: { kind: 'answer_bank', answerId: religion.id },
+        },
+        { items: fullProfile, answers: [religion], jobCountry: 'US' },
+      ),
+    ).toEqual({ ok: false, reason: 'not_in_source' });
   });
 });

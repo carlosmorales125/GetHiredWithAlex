@@ -27,8 +27,11 @@ html {
 body {
   margin: 0;
   font-size: 1.0625rem;
-  /* Long words (and long translations) wrap instead of running off narrow screens at large text. */
-  overflow-wrap: break-word;
+  /* Long words (and long translations) wrap instead of running off narrow screens at large text.
+     Hyphens help where the browser has the language's dictionary; Chrome on Linux and Windows
+     often doesn't, so a word longer than the line breaks anywhere. "anywhere", not "break-word",
+     so links and buttons in flex rows shrink too. */
+  overflow-wrap: anywhere;
   hyphens: auto;
 }
 

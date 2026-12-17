@@ -433,7 +433,7 @@ const vi: Labels = {
   // Since 1 July 2025 the commune level (xã, phường, đặc khu) is the only one below the
   // province; quận and huyện stay for addresses written before.
   area: ['phường', 'đặc khu', 'quận', 'huyện'],
-  region: ['tỉnh', 'bang'],
+  region: ['tỉnh', 'bang', 'tỉnh/thành phố', 'tỉnh / thành phố', 'tỉnh thành phố'],
   postalCode: ['mã bưu điện', 'mã bưu chính'],
   country: ['quốc gia'],
   linkedin: ['linkedin', 'hồ sơ linkedin'],

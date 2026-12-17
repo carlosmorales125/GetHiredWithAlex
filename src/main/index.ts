@@ -43,6 +43,7 @@ import { QueueService } from './services/queue-service';
 import { RunService } from './services/run-service';
 import { AnswerBankService } from './services/answer-bank-service';
 import { contactFor } from './personal/contact';
+import { rirekishoPersonFor } from './personal/rirekisho';
 import { knownValues } from './personal/known';
 import { PersonalDataService } from './services/personal-data-service';
 import { EmailService } from './services/email-service';
@@ -354,8 +355,12 @@ async function start(environment: Environment): Promise<void> {
       const jobCountry = job
         ? jobCountryFor(job, details?.url ?? null, language as LanguageCode)
         : null;
-      const { contact, used } = contactFor(personal.list(), basics, language, { jobCountry });
-      personal.markUsed(used);
+      const items = personal.list();
+      const { contact, used } = contactFor(items, basics, language, { jobCountry });
+      // A job in Japan gets the Japanese resume form too, filled from the same details.
+      const rirekisho =
+        jobCountry === 'JP' ? rirekishoPersonFor(items, answers.list(), basics) : null;
+      personal.markUsed([...new Set([...used, ...(rirekisho?.used ?? [])])]);
       return exportDocuments(
         {
           id,
@@ -368,6 +373,7 @@ async function start(environment: Environment): Promise<void> {
           pageSize: pageSizeFor(current.page_size, app.getLocaleCountryCode(), jobCountry),
           letterLayout: letters.layoutOf(letterStyleId),
           spots: resumeConventions(jobCountry).spots,
+          rirekisho: rirekisho?.person ?? null,
         },
         {
           folder: environment.documentsFolder,

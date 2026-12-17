@@ -26,6 +26,10 @@ export const resumeForRunSchema = z.object({
 });
 export type ResumeForRun = z.infer<typeof resumeForRunSchema>;
 
+/** The files written from approved documents. */
+export const FILE_KINDS = ['resume', 'letter', 'rirekisho'] as const;
+export type FileKind = (typeof FILE_KINDS)[number];
+
 /** A resume written for one job. Contact details are added when the files are made. */
 export const tailoredResumeSchema = resumeForRunSchema.shape.resume;
 export type TailoredResume = z.infer<typeof tailoredResumeSchema>;
@@ -308,7 +312,8 @@ export const applicationSummarySchema = z.object({
   /** The files written from the approved documents. Their folder stays in main. */
   files: z.array(
     z.object({
-      kind: z.enum(['resume', 'letter']),
+      /** `rirekisho`: the Japanese resume form, only for a job in Japan. */
+      kind: z.enum(FILE_KINDS),
       format: z.enum(['pdf', 'docx']),
       name: z.string(),
     }),

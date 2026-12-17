@@ -177,6 +177,7 @@
     "retry": "再試行",
     "resume": "履歴書",
     "letter": "カバーレター",
+    "rirekisho": "履歴書（日本の定型書式）",
     "pdf": "PDF",
     "docx": "Word",
     "item": "{document}、{format}",

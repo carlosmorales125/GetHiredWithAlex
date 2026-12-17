@@ -171,6 +171,26 @@ const INDONESIAN_FIELDS = [
   text('tinggi', 'Tinggi badan', 'number'),
 ];
 
+/**
+ * A Vietnamese employer's one-page form: the full name and its parts, where the person lives now
+ * and the permanent registered residence (thường trú) apart.
+ */
+const VIETNAMESE_FIELDS = [
+  text('hoTen', 'Họ và tên', 'text', true),
+  text('ho', 'Họ'),
+  text('ten', 'Tên'),
+  text('email', 'Email', 'email', true),
+  text('sdt', 'Số điện thoại', 'tel'),
+  text('choO', 'Chỗ ở hiện tại'),
+  select('tinh', 'Tỉnh/Thành phố', ['Hà Nội', 'Nghệ An', 'Thành phố Hồ Chí Minh']),
+  text('thuongTru', 'Địa chỉ thường trú'),
+  text('cccd', 'Số CCCD'),
+  text('danToc', 'Dân tộc'),
+  select('tonGiao', 'Tôn giáo', ['Không', 'Phật giáo', 'Công giáo', 'Khác']),
+  text('ngaySinh', 'Ngày sinh', 'date'),
+  text('queQuan', 'Quê quán'),
+];
+
 /** The one-page forms of employers in other countries, at `/<code>/apply`. */
 const COUNTRY_FORMS = {
   in: {
@@ -208,6 +228,13 @@ const COUNTRY_FORMS = {
     heading: 'Insinyur Senior',
     fields: INDONESIAN_FIELDS,
     submit: 'Kirim',
+  },
+  vn: {
+    lang: 'vi',
+    title: 'Ứng tuyển – Acme Vietnam',
+    heading: 'Kỹ sư cấp cao',
+    fields: VIETNAMESE_FIELDS,
+    submit: 'Gửi',
   },
 };
 
@@ -248,8 +275,8 @@ export async function startMockAts() {
     submitted: false,
     /** Every path asked for. */
     hits: [] as string[],
-    /** Each country's form (`in`, `jp`, `br`, `eg`, `id`) as it is in the browser now, sent by the page as it changes. */
-    forms: { in: {}, jp: {}, br: {}, eg: {}, id: {} } as Record<
+    /** Each country's form (`in`, `jp`, `br`, `eg`, `id`, `vn`) as it is in the browser now, sent by the page as it changes. */
+    forms: { in: {}, jp: {}, br: {}, eg: {}, id: {}, vn: {} } as Record<
       keyof typeof COUNTRY_FORMS,
       Record<string, string>
     >,
@@ -363,7 +390,19 @@ export async function startMockAts() {
           ),
         );
       }
-      const form = /^\/(in|jp|br|eg|id)\/(apply|state)$/.exec(path);
+      if (path === '/vn/jobs/1') {
+        return send(
+          response,
+          page(
+            'Senior Engineer – Acme Vietnam',
+            '<h1>Senior Engineer</h1><p>Acme Vietnam, Hanoi. As a Senior Engineer, you build our freight platform.</p>' +
+              '<h2>What you bring</h2><ul><li>Five or more years of backend development in Python or Go.</li>' +
+              '<li>Experience with Kubernetes, PostgreSQL and message queues.</li></ul>' +
+              '<a href="/vn/apply">Apply for this job</a>',
+          ),
+        );
+      }
+      const form = /^\/(in|jp|br|eg|id|vn)\/(apply|state)$/.exec(path);
       if (form) {
         const country = COUNTRY_FORMS[form[1] as keyof typeof COUNTRY_FORMS];
         if (form[2] === 'state') {

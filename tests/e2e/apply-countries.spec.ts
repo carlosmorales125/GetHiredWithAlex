@@ -157,6 +157,46 @@ const indonesianJob = JSON.stringify({
   location: 'Jakarta',
 });
 
+/**
+ * Someone in Hanoi whose permanent registered residence (thường trú) is still in Vinh. The given
+ * names hold the middle name, so a full name the Western way round ("Văn An Nguyễn") would show.
+ * The registered address comes first, so a field that took the first address would show the
+ * mix-up.
+ */
+const vietnameseProfile = [
+  { kind: 'person', data: { firstName: 'Văn An', lastName: 'Nguyễn' } },
+  { kind: 'email', data: { address: 'nguyen.van.an@example.com', primary: true } },
+  { kind: 'phone', data: { number: '+84 912 345 678', primary: true } },
+  {
+    kind: 'address',
+    data: {
+      street: '45 Đường Lê Lợi',
+      area: 'Phường Thành Vinh',
+      city: 'Vinh',
+      region: 'Nghệ An',
+      country: 'VN',
+      registered: true,
+    },
+  },
+  {
+    kind: 'address',
+    data: {
+      street: '12 Phố Huế',
+      area: 'Phường Hai Bà Trưng',
+      city: 'Hà Nội',
+      region: 'Hà Nội',
+      country: 'VN',
+    },
+  },
+  { kind: 'eeo', data: { gender: 'male', ethnicity: 'asian' } },
+];
+
+const vietnameseJob = JSON.stringify({
+  ...JSON.parse(acmeJob),
+  company: 'Acme Vietnam',
+  location: 'Hanoi',
+});
+
 /** Your details, a resume, a job in another country, and its documents approved. */
 async function documentsApproved(
   page: Page,
@@ -191,6 +231,7 @@ const japan = { profile: japaneseProfile, job: japaneseJob, code: 'jp' };
 const brazil = { profile: brazilianProfile, job: brazilianJob, code: 'br' };
 const egypt = { profile: egyptianProfile, job: egyptianJob, code: 'eg' };
 const indonesia = { profile: indonesianProfile, job: indonesianJob, code: 'id' };
+const vietnam = { profile: vietnameseProfile, job: vietnameseJob, code: 'vn' };
 
 test.describe('Japan', () => {
   test('fills a Japanese form and leaves ID and sensitive fields', async ({ launch }) => {
@@ -263,7 +304,8 @@ test.describe('Japan', () => {
       );
     });
     const userData = await app.evaluate(({ app: electron }) => electron.getPath('userData'));
-    // Main writes the four files once the documents are approved.
+    // Main writes the six files once the documents are approved: the resume, the letter and the
+    // Japanese resume form (履歴書), each as PDF and Word.
     const files = join(userData, 'files');
     const listed = () => {
       const name = existsSync(files)
@@ -271,7 +313,7 @@ test.describe('Japan', () => {
         : undefined;
       return name ? readdirSync(join(files, name)).map((file) => join(files, name, file)) : [];
     };
-    await expect.poll(() => listed().filter((file) => /\.(pdf|docx)$/.test(file))).toHaveLength(4);
+    await expect.poll(() => listed().filter((file) => /\.(pdf|docx)$/.test(file))).toHaveLength(6);
     const named = (kind: RegExp, extension: string) => {
       const path = listed().find(
         (file) => kind.test(basename(file)) && file.endsWith(`.${extension}`),
@@ -297,6 +339,58 @@ test.describe('Japan', () => {
       .file('word/document.xml')!
       .async('string');
     expect(letterXml).not.toContain('Date of birth');
+
+    // The 履歴書: the name family name first with its reading, the address, the history from the
+    // resume, and the letter's body; the photo, date of birth and gender left empty and labelled.
+    const formXml = await (
+      await JSZip.loadAsync(named(/履歴書_定型/, 'docx'))
+    )
+      .file('word/document.xml')!
+      .async('string');
+    // The PDF's text comes out in runs, split between Japanese words: compared without spaces.
+    const squash = (text: string) => text.replace(/\s+/g, '');
+    const formPdf = squash(
+      readPdfRuns(named(/履歴書_定型/, 'pdf'))
+        .flat()
+        .join(''),
+    );
+    for (const text of [squash(formXml), formPdf]) {
+      for (const value of [
+        '山田 花子',
+        'やまだ はなこ',
+        '〒100-0001',
+        '千代田区',
+        '学歴',
+        '入学',
+        '職歴',
+        '以上',
+        'I would like to bring my experience to your team.',
+        '写真をはる位置',
+        '生年月日',
+        '※性別',
+      ]) {
+        expect(text, value).toContain(squash(value));
+      }
+      // Nothing Alex never keeps, though the person once saved a US gender answer.
+      for (const value of ['female', '女性', '男性', 'DearHiringManager', 'Sincerely']) {
+        expect(text, value).not.toContain(value);
+      }
+    }
+    // The history in date order, from the resume's own entries.
+    expect(formPdf).toContain(
+      squash(
+        '2013 Texas State University Computer Science 入学 2017 Texas State University ' +
+          'Computer Science B.S. 卒業 職歴 2017 7 Bluebonnet Apps LLC 入社',
+      ),
+    );
+    expect(formPdf).toContain(
+      squash('Lantern Freight Systems 入社 Senior Software Engineer 現在に至る 以上'),
+    );
+
+    // The review lists them with the others.
+    const documents = page.getByRole('region', { name: 'Your documents' });
+    await expect(documents.getByText('Rirekisho (Japanese resume form), PDF')).toBeVisible();
+    await expect(documents.getByText('Rirekisho (Japanese resume form), Word')).toBeVisible();
   });
 });
 
@@ -511,6 +605,84 @@ test.describe('Indonesia', () => {
     expect(site.state.forms.id.alamatKtp).toContain('40111');
     expect(site.state.forms.id.alamatKtp).not.toContain('Sudirman');
     expect(site.state.forms.id.hp?.replace(/\D/g, '')).toContain('8123456789');
+    expect(site.state.submitted).toBe(false);
+    // Nothing was drafted, so no model saw the form.
+    expect(models.chats.length - before).toBe(0);
+  });
+});
+
+test.describe('Vietnam', () => {
+  test('fills the name family first and both addresses, and leaves ID and sensitive fields', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    // Vietnamese resumes often hold a photo and date of birth: the review says so, and Alex
+    // leaves them out.
+    await documentsApproved(page, vietnam, async () => {
+      await expect(page.getByTestId('country-conventions')).toHaveText(
+        'Written for a job in Vietnam. If employers there expect a photo or date of birth, add ' +
+          'them yourself; Alex leaves them out.',
+      );
+    });
+    const before = models.chats.length;
+    const apply = page.getByRole('region', { name: 'Apply' });
+    await apply.getByRole('button', { name: 'Apply for this job' }).click();
+    await apply.getByRole('button', { name: 'Fill it for me' }).click();
+
+    await expect(apply).toContainText('Alex stopped before sending.', { timeout: 120_000 });
+    const table = apply.getByRole('table');
+    for (const value of [
+      'Nguyễn Văn An',
+      'nguyen.van.an@example.com',
+      '12 Phố Huế',
+      'Hà Nội',
+      '45 Đường Lê Lợi',
+    ]) {
+      await expect(table).toContainText(value);
+    }
+    const yourself = apply.getByRole('list', { name: 'Fill these in yourself before you send' });
+    await expect(yourself.getByRole('listitem')).toHaveText([
+      'Số CCCD',
+      'Dân tộc',
+      'Tôn giáo',
+      'Ngày sinh',
+      'Quê quán',
+    ]);
+    for (const theme of ['light', 'dark'] as const) {
+      await showTheme(page, theme);
+      expect(await violationsOn(page), theme).toEqual([]);
+    }
+    await page.evaluate(() => window.api.settings.set({ ui_language: 'ar' }));
+    await expect.poll(() => page.evaluate(() => document.documentElement.dir)).toBe('rtl');
+    await expect(
+      page.getByRole('main').getByRole('listitem').filter({ hasText: 'Số CCCD' }),
+    ).toBeVisible();
+    for (const theme of ['light', 'dark'] as const) {
+      await showTheme(page, theme);
+      expect(await violationsOn(page), `${theme}, right to left`).toEqual([]);
+    }
+
+    // What the form in the browser holds: the full name family first, where the person lives in
+    // the current-residence fields, the registered residence in its own field, and nothing for
+    // the person's own.
+    await expect.poll(() => site.state.forms.vn.thuongTru).toContain('45 Đường Lê Lợi');
+    expect(site.state.forms.vn).toMatchObject({
+      hoTen: 'Nguyễn Văn An',
+      ho: 'Nguyễn',
+      ten: 'Văn An',
+      email: 'nguyen.van.an@example.com',
+      choO: '12 Phố Huế',
+      tinh: 'Hà Nội',
+      cccd: '',
+      danToc: '',
+      tonGiao: '',
+      ngaySinh: '',
+      queQuan: '',
+    });
+    expect(site.state.forms.vn.thuongTru).toContain('Vinh');
+    expect(site.state.forms.vn.thuongTru).not.toContain('Phố Huế');
+    expect(site.state.forms.vn.sdt?.replace(/\D/g, '')).toContain('912345678');
     expect(site.state.submitted).toBe(false);
     // Nothing was drafted, so no model saw the form.
     expect(models.chats.length - before).toBe(0);

@@ -4,7 +4,9 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import JSZip from 'jszip';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { LANGUAGE_CODES } from '@shared/languages';
 import { exportDocuments } from '../../src/main/documents/export';
+import { documentWords } from '../../src/main/i18n';
 import type { DocumentWords } from '../../src/main/templates/blocks';
 import { nurseResume } from '../fixtures/jobs/postings';
 
@@ -49,6 +51,15 @@ const input = {
   language: 'en',
   template: 'clear' as const,
   pageSize: 'Letter' as const,
+};
+const person = {
+  name: '山田 花子',
+  nameReading: 'やまだ はなこ',
+  postalCode: '100-0001',
+  address: '東京都 千代田区 千代田 1-1',
+  addressReading: '',
+  phone: '+81 90-1234-5678',
+  email: 'hanako@example.com',
 };
 const options = () => ({
   folder,
@@ -121,6 +132,64 @@ describe('exportDocuments', () => {
     await exportDocuments(input, options());
     expect(pages[0]!.html).not.toContain('class="spot');
   });
+
+  it('writes the Japanese resume form beside them, for a job in Japan only', async () => {
+    const result = await exportDocuments(
+      { ...input, contact: { ...input.contact, name: '山田 花子' }, rirekisho: person },
+      options(),
+    );
+    expect(result.files.map(({ kind, format }) => `${kind} ${format}`)).toEqual([
+      'resume pdf',
+      'resume docx',
+      'letter pdf',
+      'letter docx',
+      'rirekisho pdf',
+      'rirekisho docx',
+    ]);
+    expect(readdirSync(result.folder)).toContain(
+      '山田_花子_履歴書_定型_Peachtree_Valley_Hospital.pdf',
+    );
+    const page = pages[2]!.html;
+    expect(page).toContain('<html lang="ja" dir="ltr">');
+    expect(page).toContain('<title>山田 花子 – 履歴書</title>');
+    expect(page).toContain('/* fonts */');
+    // The letter's body, not its greeting.
+    expect(page).toContain('I would like this job.');
+    expect(page).not.toContain('Dear Hiring Manager');
+  });
+
+  // Names long enough that file names are cut before the document's word: every file must still
+  // have its own name, and the export must end.
+  const NAMES = [
+    { name: '山田 花子', company: input.job.company, title: input.job.title },
+    { name: '山田 花子', company: 'Acme '.repeat(40), title: 'Engineer '.repeat(40) },
+    { name: 'やまだはなこ'.repeat(20), company: '株式会社'.repeat(30), title: input.job.title },
+    { name: 'Maria '.repeat(30), company: input.job.company, title: input.job.title },
+  ];
+  it('gives every file its own name, in every document language, however long', async () => {
+    for (const { name, company, title } of NAMES) {
+      for (const language of LANGUAGE_CODES) {
+        const own = mkdtempSync(join(tmpdir(), 'alex export '));
+        try {
+          const result = await exportDocuments(
+            {
+              ...input,
+              language,
+              job: { company, title },
+              contact: { ...input.contact, name },
+              rirekisho: { ...person, name },
+            },
+            { ...options(), folder: own, words: documentWords },
+          );
+          const paths = result.files.map(({ path }) => path.toLowerCase());
+          expect(new Set(paths).size, `${language} ${name}`).toBe(6);
+          expect(readdirSync(result.folder), language).toHaveLength(6);
+        } finally {
+          rmSync(own, { recursive: true, force: true });
+        }
+      }
+    }
+  }, 20_000);
 
   it('replaces the files when the documents change', async () => {
     await exportDocuments(input, options());

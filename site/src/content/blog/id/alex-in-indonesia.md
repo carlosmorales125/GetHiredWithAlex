@@ -15,7 +15,7 @@ draft: true
 
 Alex sudah bisa menulis CV dan surat lamaran Anda dalam bahasa Indonesia, tetapi mengisi formulir lamaran kerja Indonesia adalah cerita lain. Formulir di Indonesia biasanya berbahasa Indonesia, kadang berbahasa Inggris. Formulir itu sering meminta dua alamat: tempat Anda tinggal sekarang (alamat domisili) dan alamat di kartu identitas Anda (alamat sesuai KTP). Dan formulir itu sering menanyakan hal yang tidak pernah ditanyakan formulir AS: NIK, agama, tempat, tanggal lahir, nama ibu kandung, bahkan tinggi badan dan golongan darah Anda.
 
-Rilis ini mengubah hal itu. Alex kini memahami susunan formulir kerja Indonesia, mengisi apa yang bisa diisinya dari data Anda, dan sengaja menyerahkan sisanya kembali kepada Anda. Tulisan ini menjelaskan apa yang sudah berfungsi, apa yang Alex serahkan kepada Anda dan alasannya, serta bagaimana Anda bisa membantu kami membuatnya tepat.
+Rilis ini mengubah hal itu. Alex kini memahami susunan formulir kerja Indonesia, mengisi apa yang bisa Alex isi dari data Anda, dan sengaja menyerahkan sisanya kembali kepada Anda. Tulisan ini menjelaskan apa yang sudah berfungsi, apa yang Alex serahkan kepada Anda dan alasannya, serta bagaimana Anda bisa membantu kami membuatnya tepat.
 
 ## Apa yang berfungsi untuk lamaran di Indonesia
 
@@ -53,7 +53,7 @@ Data yang memang disimpan Alex tetap ada di komputer Anda, dalam database terenk
 
 ## Alex tetap tidak pernah mengirim lamaran Anda
 
-Rilis ini tidak mengubah aturan terpenting: **Alex tidak pernah mengirimkan lamaran.** Alex berhenti sebelum tombol terakhir (seperti “Kirim”), menunjukkan apa yang diisinya dan dari mana setiap jawaban berasal, serta mencantumkan apa yang masih harus Anda isi sendiri. Anda memeriksa semuanya di jendela browser dan mengklik tombol itu saat Anda siap.
+Rilis ini tidak mengubah aturan terpenting: **Alex tidak pernah mengirimkan lamaran.** Alex berhenti sebelum tombol terakhir (seperti “Kirim”), menunjukkan apa yang sudah Alex isi dan dari mana setiap jawaban berasal, serta mencantumkan apa yang masih harus Anda isi sendiri. Anda memeriksa semuanya di jendela browser dan mengklik tombol itu saat Anda siap.
 
 Agen browser juga opsional. Jika Anda lebih suka mengisi formulir Indonesia sendiri, Alex tetap menulis CV dan surat lamaran yang disesuaikan untuk Anda, dan Anda mengirimnya sendiri.
 
@@ -73,4 +73,4 @@ Indonesia adalah negara keenam yang didukung Alex, setelah Amerika Serikat, Indi
 
 Alex kini mengisi formulir lamaran kerja Indonesia dengan nama lengkap, email, nomor HP, alamat domisili Anda beserta kota, provinsi, dan kode posnya, serta alamat di KTP dari alamat yang Anda tandai, dalam bahasa Indonesia atau Inggris. Alex menyerahkan NIK dan nomor identitas lainnya, agama, suku, status perkawinan, jenis kelamin, kewarganegaraan, tinggi badan, berat badan, golongan darah, nama orang tua, serta tanggal dan tempat lahir untuk Anda isi sendiri, dan tidak pernah menyimpan nomor identitas atau tanggal lahir Anda. Alex tetap tidak pernah mengklik tombol kirim.
 
-[Unduh Alex](/download) untuk mencobanya pada lamaran Anda berikutnya di Indonesia, dan baca cara Alex menyimpan data Anda di komputer Anda di [halaman privasi sejak rancangan](/privacy-by-design).
+[Unduh Alex](/download) untuk mencoba Alex pada lamaran Anda berikutnya di Indonesia, dan baca cara Alex menyimpan data Anda di komputer Anda di [halaman privasi sejak rancangan](/privacy-by-design).

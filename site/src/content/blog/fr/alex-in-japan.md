@@ -70,4 +70,4 @@ Le Japon est le troisième pays pris en charge par Alex, après les États-Unis 
 
 Alex remplit désormais les formulaires de candidature japonais avec votre nom et sa lecture, votre e-mail, votre numéro de téléphone et votre adresse en plusieurs parties, en japonais ou en anglais. Alex vous laisse remplir vous-même My Number, votre date de naissance, votre photo et les questions sensibles, ne conserve jamais vos numéros d’identité ni votre date de naissance, et laisse sur votre CV un espace avec un libellé pour la photo et la date de naissance qu’attendent les employeurs japonais. Et Alex ne clique toujours jamais sur le bouton d’envoi.
 
-[Téléchargez Alex](/download) pour l’essayer sur votre prochaine candidature au Japon, et découvrez comment Alex garde vos informations sur votre ordinateur sur la [page Confidentialité dès la conception](/privacy-by-design).
+[Téléchargez Alex](/download) pour essayer Alex sur votre prochaine candidature au Japon, et découvrez comment Alex garde vos informations sur votre ordinateur sur la [page Confidentialité dès la conception](/privacy-by-design).

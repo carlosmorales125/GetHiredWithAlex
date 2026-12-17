@@ -750,8 +750,14 @@
  },
  "review.country.note": {
   "uses": [
-   "src/renderer/src/components/applications/review.tsx: {t('review.country.note', { country: countryName(jobCountry, language) })}"
+   "src/renderer/src/components/applications/review.tsx: : t('review.country.note', { country })}"
   ]
+ },
+ "review.country.spots": {
+  "uses": [
+   "src/renderer/src/components/applications/review.tsx: ? t('review.country.spots', {"
+  ],
+  "note": "Shown at the review of documents for a job in a country whose employers expect a photo and/or date of birth on a resume (Japan). The exported resume (PDF and Word) has a labeled empty box or line for each; the user fills it in. Keep the select: photo, dateOfBirth, other (both)."
  },
  "files.title": {
   "uses": [
@@ -789,6 +795,13 @@
    "src/renderer/src/components/applications/files.tsx: document: t(`files.${file.kind}`),",
    "src/renderer/src/components/applications/files.tsx: format: t(`files.${file.format}`),"
   ]
+ },
+ "files.rirekisho": {
+  "uses": [
+   "src/renderer/src/components/applications/files.tsx: document: t(`files.${file.kind}`),",
+   "src/renderer/src/components/applications/files.tsx: format: t(`files.${file.format}`),"
+  ],
+  "note": "The name of an exported file, in the list of documents Alex saved: the Japanese resume form (履歴書, rirekisho), written only for a job in Japan beside the resume and the cover letter. Keep the name Rirekisho in Latin or local letters; in Japanese, set it apart from the ordinary resume (履歴書)."
  },
  "files.pdf": {
   "uses": [

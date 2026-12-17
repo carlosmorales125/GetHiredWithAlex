@@ -15,7 +15,7 @@ draft: true
 
 Alex sudah bisa menulis CV dan surat lamaran Anda dalam bahasa Jepang, tetapi mengisi formulir lamaran Jepang adalah cerita lain. Formulir Jepang meminta nama keluarga dan nama depan Anda di kotak terpisah, biasanya diikuti cara membaca masing-masing dalam katakana (セイ dan メイ). Formulir itu membagi alamat Anda menjadi kode pos, prefektur, kota, nomor blok (番地), serta gedung dan nomor kamar. Dan formulir itu mungkin menanyakan hal yang tidak pernah ditanyakan formulir AS: My Number, domisili terdaftar (本籍), tanggal lahir, dan foto Anda.
 
-Rilis ini mengubah hal itu. Alex kini memahami susunan formulir kerja Jepang, mengisi apa yang bisa diisinya dari data Anda, dan sengaja menyerahkan sisanya kembali kepada Anda. Tulisan ini menjelaskan apa yang sudah berfungsi, apa yang Alex serahkan kepada Anda dan alasannya, serta bagaimana Anda bisa membantu kami membuatnya tepat.
+Rilis ini mengubah hal itu. Alex kini memahami susunan formulir kerja Jepang, mengisi apa yang bisa Alex isi dari data Anda, dan sengaja menyerahkan sisanya kembali kepada Anda. Tulisan ini menjelaskan apa yang sudah berfungsi, apa yang Alex serahkan kepada Anda dan alasannya, serta bagaimana Anda bisa membantu kami membuatnya tepat.
 
 ## Apa yang berfungsi untuk lamaran di Jepang
 
@@ -50,7 +50,7 @@ Semua hal lain tetap seperti sebelumnya. Data yang memang disimpan Alex tetap ad
 
 ## Alex tetap tidak pernah mengirim lamaran Anda
 
-Rilis ini tidak mengubah aturan terpenting: **Alex tidak pernah mengirimkan lamaran.** Alex berhenti sebelum tombol terakhir (送信 di banyak formulir Jepang), menunjukkan apa yang diisinya dan dari mana setiap jawaban berasal, serta mencantumkan apa yang masih harus Anda isi sendiri. Anda memeriksa semuanya di jendela browser dan mengklik tombol itu saat Anda siap.
+Rilis ini tidak mengubah aturan terpenting: **Alex tidak pernah mengirimkan lamaran.** Alex berhenti sebelum tombol terakhir (送信 di banyak formulir Jepang), menunjukkan apa yang sudah Alex isi dan dari mana setiap jawaban berasal, serta mencantumkan apa yang masih harus Anda isi sendiri. Anda memeriksa semuanya di jendela browser dan mengklik tombol itu saat Anda siap.
 
 Agen browser juga opsional. Jika Anda lebih suka mengisi formulir Jepang sendiri, Alex tetap menulis CV dan surat lamaran yang disesuaikan untuk Anda, dan Anda mengirimnya sendiri.
 
@@ -70,4 +70,4 @@ Jepang adalah negara ketiga yang didukung Alex, setelah Amerika Serikat dan Indi
 
 Alex kini mengisi formulir lamaran kerja Jepang dengan nama Anda beserta cara bacanya, email, nomor telepon, dan alamat per bagian, dalam bahasa Jepang atau Inggris. Alex menyerahkan My Number, tanggal lahir, foto, dan pertanyaan sensitif untuk Anda isi sendiri, tidak pernah menyimpan nomor identitas atau tanggal lahir Anda, dan menyediakan ruang berlabel di CV Anda untuk foto dan tanggal lahir yang diharapkan pemberi kerja Jepang. Alex tetap tidak pernah mengklik tombol kirim.
 
-[Unduh Alex](/download) untuk mencobanya pada lamaran Anda berikutnya di Jepang, dan baca cara Alex menyimpan data Anda di komputer Anda di [halaman privasi sejak rancangan](/privacy-by-design).
+[Unduh Alex](/download) untuk mencoba Alex pada lamaran Anda berikutnya di Jepang, dan baca cara Alex menyimpan data Anda di komputer Anda di [halaman privasi sejak rancangan](/privacy-by-design).

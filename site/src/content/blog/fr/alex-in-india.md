@@ -70,4 +70,4 @@ L’Inde est le premier pays après les États-Unis. Chaque nouveau pays arrive 
 
 Alex remplit désormais les formulaires de candidature indiens avec votre adresse, votre code PIN, votre État, votre numéro de mobile et votre préavis, en anglais et dans cinq langues indiennes. Alex vous demande votre CTC actuel, vous laisse remplir vous-même les numéros d’identité et les questions sensibles, et ne conserve jamais vos numéros d’identité ni votre date de naissance. Et Alex ne clique toujours jamais sur Envoyer.
 
-[Téléchargez Alex](/download) pour l’essayer sur votre prochaine candidature en Inde, et découvrez comment Alex garde vos informations sur votre ordinateur sur la [page Confidentialité dès la conception](/privacy-by-design).
+[Téléchargez Alex](/download) pour essayer Alex sur votre prochaine candidature en Inde, et découvrez comment Alex garde vos informations sur votre ordinateur sur la [page Confidentialité dès la conception](/privacy-by-design).

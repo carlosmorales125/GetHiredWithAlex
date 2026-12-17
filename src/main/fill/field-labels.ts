@@ -685,7 +685,9 @@ const ja: Labels = {
   preferredName: ['呼び名', '通称'],
   email: ['メールアドレス', 'メール', 'eメール', '電子メール'],
   phone: ['電話番号', '電話', '携帯電話', '携帯番号'],
-  street: ['住所', '番地'],
+  // 番地 alone is the block and lot number; a street field in Japanese holds it too.
+  street: ['住所', '町名・番地', '町名番地', '丁目'],
+  streetNumber: ['番地'],
   unit: ['建物名', '部屋番号', '建物名・部屋番号', 'マンション名'],
   city: ['市区町村', '市'],
   area: ['町名', '地区', '町域'],
@@ -934,6 +936,11 @@ const NUMBER_WORDS: Partial<Record<LanguageCode, readonly string[]>> = {
   id: ['nomor', 'nomor rumah'],
   vi: ['số nhà', 'số'],
 };
+/**
+ * Street labels that hold the house number without naming it: a Japanese 住所 line is written
+ * with its 番地 (千代田1-1).
+ */
+const STREET_HOLDS_NUMBER: Partial<Record<LanguageCode, readonly string[]>> = { ja: ['住所'] };
 const numberWords = (language: LanguageCode) =>
   [
     ...new Set(
@@ -963,7 +970,11 @@ function withoutNumber(text: string, language: LanguageCode): string {
  */
 export function asksNumberToo(label: string, language: LanguageCode = 'en'): boolean {
   const text = normalizeLabel(label);
-  return labelKey(label, language) === 'street' && withoutNumber(text, language) !== text;
+  return (
+    labelKey(label, language) === 'street' &&
+    (withoutNumber(text, language) !== text ||
+      (STREET_HOLDS_NUMBER[language] ?? []).some((word) => holds(text, normalizeLabel(word))))
+  );
 }
 
 /**

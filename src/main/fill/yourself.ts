@@ -53,10 +53,13 @@ export function isIdLabel(label: string, packs: Packs = COUNTRY_PACKS, id?: stri
 
 /**
  * Exact labels that count on any form: all but the English "Category", which is a reservation
- * category only on that country's forms ("Category" elsewhere is a job's). Whole-label words in
- * other languages, such as Urdu ذات or Marathi जात, always count.
+ * category only on that country's forms ("Category" elsewhere is a job's), and the English "Visa
+ * status", Japan's status of residence only on Japanese forms (elsewhere it asks for work
+ * permission, answered from Your details). Whole-label words in other languages, such as Urdu ذات
+ * or Marathi जात, always count.
  */
-const ANYWHERE: ExactRule = (id, language) => !(id === 'category' && language === 'en');
+const LOCAL_ONLY = new Set(['category', 'residence-status']);
+const ANYWHERE: ExactRule = (id, language) => !(LOCAL_ONLY.has(id) && language === 'en');
 
 /**
  * Whether a label holds one of the sensitive questions of any country Alex has a pack for, such

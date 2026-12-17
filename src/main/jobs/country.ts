@@ -528,17 +528,20 @@ let lookup: Lookup | null = null;
 
 /**
  * Region and city names to the one country that has them. A name shared by countries goes to the
- * one of them with a pack that makes Alex more careful (India's "Kochi", not Japan's), else it is
- * left out. A shared name never goes to the US: its answers would fill another country's form.
+ * one of them with a pack that makes Alex more careful; among several such, to the one whose
+ * well-known cities list it (India's city "Kochi", not Japan's prefecture); else it is left out.
+ * A shared name never goes to the US: its answers would fill another country's form.
  */
 function regionLookup(): Lookup {
   if (lookup) return lookup;
   const found = new Map<string, Set<CountryCode>>();
-  const add = (name: string, country: CountryCode) => {
+  const listed = new Map<string, Set<CountryCode>>();
+  const add = (name: string, country: CountryCode, city = false) => {
     const key = normalize(name);
     if (key.length < 3 && !UNSPACED.test(key)) return;
     if (key.length < 2) return;
     (found.get(key) ?? found.set(key, new Set()).get(key)!).add(country);
+    if (city) (listed.get(key) ?? listed.set(key, new Set()).get(key)!).add(country);
   };
   for (const country of ADDRESS_COUNTRIES) {
     for (const { names } of addressLayout(country).regions) {
@@ -546,14 +549,15 @@ function regionLookup(): Lookup {
     }
   }
   for (const [country, cities] of Object.entries(CITIES)) {
-    for (const city of cities) add(city, country);
+    for (const city of cities) add(city, country, true);
   }
   const spaced = new Map<string, CountryCode>();
   const unspaced: [string, CountryCode][] = [];
   for (const [key, countries] of found) {
-    const careful = [...countries].filter(
+    let careful = [...countries].filter(
       (code) => Object.hasOwn(COUNTRY_PACKS, code) && !COUNTRY_PACKS[code]!.usEqualOpportunity,
     );
+    if (careful.length > 1) careful = careful.filter((code) => listed.get(key)?.has(code));
     if (countries.size !== 1 && careful.length !== 1) continue;
     const country = countries.size === 1 ? [...countries][0] : careful[0];
     if (UNSPACED.test(key)) unspaced.push([key, country!]);

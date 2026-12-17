@@ -25,10 +25,14 @@ const LATIN_MARKS = /(\p{Script=Latin})\p{M}+/gu;
 /** A Latin letter with an accent, precomposed or not: only these texts need folding. */
 const ACCENTED_LATIN = /[\u00C0-\u024F\u1E00-\u1EFF]|\p{Script=Latin}\p{M}/u;
 
-/** A normalized text without the accents on its Latin letters; other scripts keep their marks. */
+/**
+ * A normalized text without the accents on its Latin letters; other scripts keep their marks. The
+ * Vietnamese đ, a letter of its own that no mark can be taken from, is read as d too, as forms
+ * written without accents spell it ("Dang vien" for "Đảng viên").
+ */
 function withoutLatinAccents(text: string): string {
   if (!ACCENTED_LATIN.test(text)) return text;
-  return text.normalize('NFD').replace(LATIN_MARKS, '$1').normalize('NFC');
+  return text.normalize('NFD').replace(LATIN_MARKS, '$1').normalize('NFC').replace(/đ/gu, 'd');
 }
 
 /** Characters that are never seen (soft hyphens, zero-width spaces, joiners, direction marks). */

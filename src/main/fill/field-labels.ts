@@ -392,17 +392,47 @@ const id: Labels = {
 };
 
 const vi: Labels = {
-  firstName: ['tên'],
+  // "Tên" alone is the given name (a whole label below); "Tên đệm" and "Tên lót" ask for the
+  // middle name, "Tên công ty" for a company's.
+  firstName: ['tên riêng'],
   lastName: ['họ'],
-  fullName: ['họ và tên', 'họ tên'],
+  fullName: ['họ và tên', 'họ tên', 'họ và tên đầy đủ', 'tên đầy đủ'],
   preferredName: ['tên thường gọi'],
-  email: ['email', 'thư điện tử', 'địa chỉ email'],
-  phone: ['số điện thoại', 'điện thoại'],
-  street: ['địa chỉ', 'đường'],
+  email: ['email', 'thư điện tử', 'địa chỉ email', 'địa chỉ thư điện tử'],
+  phone: [
+    'số điện thoại',
+    'điện thoại',
+    'số điện thoại di động',
+    'điện thoại di động',
+    'số di động',
+    'sđt',
+    'số zalo',
+    'điện thoại liên hệ',
+  ],
+  // Where the person lives now; the permanent registered residence (thường trú) is apart.
+  street: [
+    'địa chỉ',
+    'đường',
+    'nơi ở hiện tại',
+    'nơi ở hiện nay',
+    'chỗ ở hiện nay',
+    'chỗ ở hiện tại',
+    'địa chỉ hiện tại',
+    'địa chỉ tạm trú',
+    'địa chỉ liên hệ',
+    'nơi ở',
+  ],
   streetNumber: ['số nhà'],
-  registeredAddress: ['địa chỉ thường trú', 'hộ khẩu thường trú', 'nơi thường trú'],
+  registeredAddress: [
+    'địa chỉ thường trú',
+    'hộ khẩu thường trú',
+    'nơi thường trú',
+    'nơi đăng ký thường trú',
+  ],
   city: ['thành phố'],
-  area: ['phường', 'quận', 'huyện'],
+  // Since 1 July 2025 the commune level (xã, phường, đặc khu) is the only one below the
+  // province; quận and huyện stay for addresses written before.
+  area: ['phường', 'đặc khu', 'quận', 'huyện'],
   region: ['tỉnh', 'bang'],
   postalCode: ['mã bưu điện', 'mã bưu chính'],
   country: ['quốc gia'],
@@ -421,7 +451,15 @@ const vi: Labels = {
   relocate: ['chuyển địa điểm', 'chuyển nơi ở'],
   startDate: ['ngày bắt đầu', 'ngày có thể bắt đầu'],
   noticePeriod: ['thời gian báo trước'],
-  salary: ['mức lương', 'lương mong muốn', 'lương'],
+  salary: [
+    'mức lương',
+    'lương mong muốn',
+    'lương',
+    'mức lương mong muốn',
+    'mức lương kỳ vọng',
+    'lương kỳ vọng',
+    'mức lương đề xuất',
+  ],
   heardAbout: ['biết đến chúng tôi', 'nguồn thông tin tuyển dụng'],
   gender: ['giới tính'],
   ethnicity: ['dân tộc', 'chủng tộc'],
@@ -922,6 +960,9 @@ const WHOLE_LABELS: Partial<Record<LanguageCode, Partial<Record<FieldKey, readon
   'pt-BR': { streetNumber: ['número', 'numero'] },
   // "Nama perusahaan", "Nama atasan" and "Nama sekolah" are the names of something else.
   id: { fullName: ['nama'] },
+  // "Tên công ty" and "Tên đệm" are something else; "Xã" alone is the commune, while "Mạng xã
+  // hội" is social media and "Bảo hiểm xã hội" social insurance.
+  vi: { firstName: ['tên'], area: ['xã'] },
 };
 const whole = Object.fromEntries(
   Object.entries(WHOLE_LABELS).map(([language, labels]) => [

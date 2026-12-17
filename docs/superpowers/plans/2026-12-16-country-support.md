@@ -347,3 +347,13 @@
 - **Name order** (family name first): needed for Japan, China and Vietnam. It goes into the pack schema with the Japan plan.
 - **Pack `workPermit` questions:** today's `authorization` items are already per country and cover India's forms (authorized, sponsorship). Add it to the schema when a country's forms ask something they can't answer.
 - **Form languages outside Alex's 18,** each with its own submit-blocker words and tests: first needed for Belgium (Dutch) and Switzerland (Italian).
+
+## Follow-ups found while building (for the next country plans)
+From the final review and the task reviews; none blocks the India release.
+- **Release checklist (Carlos):** set `draft: false` in the 18 `alex-in-india.md` files and change the FAQ "starting with India" to "now in India" (18 languages); confirm the blog tags `privacy` and `resumes`.
+- **Never-keep checks:** `isNeverKept` returns early when a value equals one of the person's own emails or links, which skips the Aadhaar and card checks too (apply it to the PAN check only); a PAN inside a real link or email is exempt by design.
+- **Job country:** an unlisted "<Indiana town>, IN" now reads as unknown (US answers left to the person); "Lahore, Punjab" reads as India until a Pakistan pack exists; "Berlin, DE" (Delaware) reads as Germany; an old in-flight apply run has no job country (re-derive it); documents and filling work the job country out separately, and `src/main/index.ts` computes it twice; `ApplicationService.list()` parses every location on each call.
+- **Texts:** `personal.country.notYet`/`unchecked` in mr and bn put a postposition after `{country}`; `review.country.note` needs its own wording for a future pack with `expected`; pt-PT shows "Localidade" twice for Ireland.
+- **Labels:** "License number"/"Número de licencia" also catch professional licences; "Tax ID" can catch EIN fields; bare "SC"/"ST" answers are refused outside state questions; "Bharat" isn't read as India in free-text addresses; the EEOC source URL is the EEO-1 page.
+- **UI and tests:** the "Fill these in yourself" section has no RTL axe pass and shows a label once when two pages share it; the country-note test leaves `home_country = 'ZZ'`; the region field is free text; `addressLayout` returns shared mutable objects; `AddressEntry` and the `CountryField` select markup are duplicated.
+- **Before Pakistan:** review every pack's whole-label (`exact`) words against `isSensitiveLabel` again; the bare Urdu "زمرہ" (category) is now sensitive on every form.

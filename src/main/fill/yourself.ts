@@ -97,20 +97,32 @@ const NOT_ON_A_RESUME = new Set(
 );
 
 /**
+ * A line's label without the list mark or number before it: "- ", "• ", "1. ", "1) ", "(1) ",
+ * "(a) ", "a) ", "iv. ".
+ */
+function withoutListMark(head: string): string {
+  return head.replace(/^[^\p{L}]*/u, '').replace(/^(?:[a-z]|[ivx]{1,4})[.)]\s+[^\p{L}]*/iu, '');
+}
+
+/**
  * Whether the label of a "label: value" line in a text names an ID number or a sensitive
  * question of any pack, read as forms' labels are (`normalizeLabel`: widths, apostrophes, case):
- * the whole label (with or without "no" or "number" after it), a label in a script without spaces
- * anywhere in it, or a pack's set of words ("father" and "name"). Used to take such lines out of
+ * after any list mark, the whole label (with or without "no" or "number" after it), a label in a
+ * script without spaces as one word of it (本籍 in 本籍（フリガナ） or 現住所・本籍, never in
+ * 年齢層別売上), or a pack's set of words ("father" and "name"). Used to take such lines out of
  * text before a model reads it.
  */
 export function namesPackLabel(head: string, packs: Packs = COUNTRY_PACKS): boolean {
-  const text = normalizeLabel(head);
+  const text = normalizeLabel(withoutListMark(head))
+    .replace(/[\s/-]+$/u, '')
+    .trim();
   if (!text) return false;
   const whole = new Set([text, text.replace(NUMBER_SUFFIX, '').trim()]);
+  const words = new Set(text.split(' '));
   const counts = (label: string, anywhere: boolean) => {
     const one = normalizeLabel(label);
     if (!one || NOT_ON_A_RESUME.has(one)) return false;
-    return whole.has(one) || (anywhere && UNSPACED.test(one) && holds(text, one));
+    return whole.has(one) || (anywhere && UNSPACED.test(one) && words.has(one));
   };
   return Object.values(packs).some((pack) =>
     [...pack.idFields, ...pack.sensitiveQuestions].some(

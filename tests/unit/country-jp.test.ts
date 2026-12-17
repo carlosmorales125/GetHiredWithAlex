@@ -326,3 +326,51 @@ describe('Japan, fix round 2', () => {
     ).toEqual({ ok: true });
   });
 });
+
+describe('Japan, fix round 3', () => {
+  const removed = (line: string) =>
+    removeForbidden(`Keep this\n${line}\nAnd this`) === 'Keep this\nAnd this';
+
+  it('takes out pack label lines after a list mark or number', () => {
+    for (const code of ['JP', 'IN', 'US'])
+      for (const { labels, exact } of [
+        ...COUNTRY_PACKS[code]!.idFields,
+        ...COUNTRY_PACKS[code]!.sensitiveQuestions,
+      ])
+        for (const list of [...Object.values(labels), ...Object.values(exact ?? {})])
+          for (const label of (list ?? []).filter(
+            (one) => !/^(?:licen[cs]e number|número de licencia)$/i.test(one),
+          ))
+            for (const prefix of ['- ', '1. ', '(a) ', '• ', '1) ', '(1) ', 'a) ', '– ', '* '])
+              expect(removed(`${prefix}${label}: secret`), `${code} ${prefix}${label}`).toBe(true);
+    for (const line of [
+      '- Aadhaar: 1234 5678 9012',
+      '1. Aadhaar: 1234 5678 9012',
+      '(a) PAN: ABCDE1234F',
+      '- Caste: X',
+      '- Religion: X',
+      '(1) Religion: Hindu',
+      'Religion -: Hindu',
+      'Religion /: Hindu',
+    ])
+      expect(removed(line), line).toBe(true);
+    for (const line of [
+      '1. Photography: hobby',
+      '- Gender studies: minor',
+      'a) Age of Empires: fan',
+    ])
+      expect(removeForbidden(line), line).toBe(line);
+  });
+
+  it('takes out a Japanese label only as a word of the label, not inside another word', () => {
+    for (const line of [
+      '本籍（フリガナ）：トウキョウ',
+      '- 本籍：東京都',
+      'マイナンバー（個人番号）：123456789012',
+      '現住所・本籍：東京都',
+    ])
+      expect(removed(line), line).toBe(true);
+    for (const line of ['年齢層別売上: 20%増', '国籍別の営業担当: 日本'])
+      expect(removeForbidden(line), line).toBe(line);
+  });
+});

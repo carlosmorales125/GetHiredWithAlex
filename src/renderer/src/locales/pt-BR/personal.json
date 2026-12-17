@@ -390,5 +390,9 @@
   },
   "phone": {
     "check": "Isto não parece um número de telefone para este país: {country}. Confira o número ou comece com + e o código do país."
+  },
+  "registeredAddress": {
+    "title": "Endereço do documento de identidade",
+    "lead": "Preencha isto só se o seu documento de identidade tiver outro endereço. Se for o mesmo do seu endereço residencial, marque “Este é o endereço do meu documento de identidade” acima."
   }
 }

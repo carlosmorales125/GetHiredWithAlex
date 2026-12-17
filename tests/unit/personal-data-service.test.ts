@@ -63,6 +63,51 @@ describe('PersonalDataService', () => {
     expect(service.single('person').firstName).toBe('May');
   });
 
+  it('keeps one address where the person lives and one on their ID card', () => {
+    const address = (city: string, registered = false) => ({
+      kind: 'address' as const,
+      data: personalKinds.address.parse({ city, registered }),
+    });
+    service.add(address('Bandung', true));
+    service.add(address('Jakarta'));
+    service.add(address('Jakarta Selatan'));
+    service.add(address('Cimahi', true));
+    expect(service.list('address').map(({ data }) => [data.city, data.registered])).toEqual([
+      ['Cimahi', true],
+      ['Jakarta Selatan', false],
+    ]);
+
+    // Removing the ID card's address deletes its row, and forgets it.
+    const forget = vi.spyOn(database, 'forgetDeleted');
+    const card = service.list('address').find(({ data }) => data.registered)!;
+    service.remove(card.id);
+    expect(service.list('address').map(({ data }) => data.city)).toEqual(['Jakarta Selatan']);
+    expect(forget).toHaveBeenCalled();
+  });
+
+  it('never marks a second address as the one on the ID card', () => {
+    const address = (city: string, registered = false) => ({
+      kind: 'address' as const,
+      data: personalKinds.address.parse({ city, registered }),
+    });
+    service.add(address('Bandung', true));
+    const home = service.add(address('Jakarta'));
+    if (!home.ok) throw new Error('not added');
+    expect(service.update(home.id, { city: 'Jakarta', registered: true })).toEqual({
+      ok: false,
+      problem: 'invalid',
+    });
+    expect(service.list('address').map(({ data }) => [data.city, data.registered])).toEqual([
+      ['Bandung', true],
+      ['Jakarta', false],
+    ]);
+    // Nor the other way round: two home addresses.
+    const card = service.list('address').find(({ data }) => data.registered)!;
+    expect(service.update(card.id, { city: 'Bandung', registered: false }).ok).toBe(false);
+    // Changing an address within its own mark is fine.
+    expect(service.update(home.id, { city: 'Jakarta Selatan' }).ok).toBe(true);
+  });
+
   it('gives "Decline to self-identify" for every EEO question until the user chooses', () => {
     expect(service.single('eeo')).toEqual({
       gender: 'decline',

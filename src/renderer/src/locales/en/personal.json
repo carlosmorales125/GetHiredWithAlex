@@ -390,5 +390,9 @@
   },
   "phone": {
     "check": "This doesn't look like a phone number for this country: {country}. Check it, or start it with + and the country code."
+  },
+  "registeredAddress": {
+    "title": "Address on your ID card",
+    "lead": "Fill this in only if your ID card shows a different address. If it's the same as your home address, check “This is the address on my ID card” above instead."
   }
 }

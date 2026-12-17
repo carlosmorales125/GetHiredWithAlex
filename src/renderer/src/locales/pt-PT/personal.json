@@ -390,5 +390,9 @@
   },
   "phone": {
     "check": "Isto não parece um número de telefone para este país: {country}. Verifique o número ou comece-o com + e o indicativo do país."
+  },
+  "registeredAddress": {
+    "title": "Morada do documento de identificação",
+    "lead": "Preencha isto só se o seu documento de identificação tiver outra morada. Se for a mesma da sua morada, assinale antes «Esta é a morada do meu documento de identificação» acima."
   }
 }

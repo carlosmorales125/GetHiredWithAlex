@@ -20,6 +20,8 @@ export function ItemFields<K extends PersonalKind>(props: {
   kind: K;
   data: PersonalData<K>;
   onChange: (data: PersonalData<K>) => void;
+  /** For an address: whether "This is the address on my ID card" may show. Default: yes. */
+  registeredMark?: boolean;
 }) {
   const values = props.data as Values;
   const { homeCountry } = useAppearance();
@@ -29,7 +31,13 @@ export function ItemFields<K extends PersonalKind>(props: {
     NAME_READINGS.some((key) => typeof values[key] === 'string' && values[key].trim() !== ''),
   );
   if (props.kind === 'address') {
-    return <AddressFields data={values} onChange={(next) => props.onChange(next as never)} />;
+    return (
+      <AddressFields
+        data={values}
+        registeredMark={props.registeredMark ?? true}
+        onChange={(next) => props.onChange(next as never)}
+      />
+    );
   }
   const readings =
     filledBefore || (homeCountry !== null && packFor(homeCountry)?.nameReading === true);
@@ -62,7 +70,11 @@ const filledText = (value: unknown) => typeof value === 'string' && value.trim()
  * "the address on my ID card" where the home country's forms ask for it; each also shows when it
  * held something as the editor opened, so emptying it while typing doesn't take it away.
  */
-function AddressFields(props: { data: Values; onChange: (data: Values) => void }) {
+function AddressFields(props: {
+  data: Values;
+  registeredMark: boolean;
+  onChange: (data: Values) => void;
+}) {
   const { t } = useTranslation('personal');
   const { homeCountry } = useAppearance();
   const [filledBefore] = useState(() => ({
@@ -74,8 +86,9 @@ function AddressFields(props: { data: Values; onChange: (data: Values) => void }
   const layout = addressLayout(code);
   const parts = filledBefore.parts || packFor(code)?.address.splitNumber === true;
   const registered =
-    filledBefore.registered ||
-    (homeCountry !== null && packFor(homeCountry)?.address.registered === true);
+    props.registeredMark &&
+    (filledBefore.registered ||
+      (homeCountry !== null && packFor(homeCountry)?.address.registered === true));
   const label = (field: string) => {
     const types = layout.labels as Record<string, string>;
     return t(

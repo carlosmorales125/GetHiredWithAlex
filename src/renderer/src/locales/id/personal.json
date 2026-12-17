@@ -390,5 +390,9 @@
   },
   "phone": {
     "check": "Ini tidak tampak seperti nomor telepon untuk negara ini: {country}. Periksa kembali, atau awali dengan + dan kode negara."
+  },
+  "registeredAddress": {
+    "title": "Alamat di KTP",
+    "lead": "Isi ini hanya jika alamat di KTP Anda berbeda. Jika sama dengan alamat rumah Anda, centang “Ini alamat di KTP saya” di atas."
   }
 }

@@ -7,6 +7,7 @@ import { ID_PACK } from './id';
 import { IN_PACK } from './in';
 import { JP_PACK } from './jp';
 import { US_PACK } from './us';
+import { VN_PACK } from './vn';
 
 export { countryPackSchema, type CountryCode, type CountryPack } from './schema';
 export { LANGUAGE_COUNTRIES } from './targets';
@@ -18,6 +19,7 @@ export const COUNTRY_PACKS: Readonly<Record<CountryCode, CountryPack>> = Object.
   IN: countryPackSchema.parse(IN_PACK),
   JP: countryPackSchema.parse(JP_PACK),
   US: countryPackSchema.parse(US_PACK),
+  VN: countryPackSchema.parse(VN_PACK),
 });
 
 export function packFor(code: CountryCode): CountryPack | null {

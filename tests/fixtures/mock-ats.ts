@@ -154,6 +154,23 @@ const EGYPTIAN_FIELDS = [
   text('dob', 'تاريخ الميلاد', 'date'),
 ];
 
+/** An Indonesian employer's one-page form: where the person lives and the KTP address apart. */
+const INDONESIAN_FIELDS = [
+  text('nama', 'Nama lengkap', 'text', true),
+  text('email', 'Email', 'email', true),
+  text('hp', 'Nomor HP', 'tel'),
+  text('domisili', 'Alamat domisili'),
+  text('kota', 'Kota'),
+  select('provinsi', 'Provinsi', ['DKI Jakarta', 'Jawa Barat', 'Jawa Timur']),
+  text('kodePos', 'Kode pos'),
+  text('alamatKtp', 'Alamat sesuai KTP'),
+  text('nik', 'NIK'),
+  select('agama', 'Agama', ['Islam', 'Kristen', 'Katolik', 'Hindu', 'Buddha', 'Khonghucu']),
+  text('ttl', 'Tempat, tanggal lahir'),
+  text('ibu', 'Nama ibu kandung'),
+  text('tinggi', 'Tinggi badan', 'number'),
+];
+
 /** The one-page forms of employers in other countries, at `/<code>/apply`. */
 const COUNTRY_FORMS = {
   in: {
@@ -184,6 +201,13 @@ const COUNTRY_FORMS = {
     heading: 'مهندس أول',
     fields: EGYPTIAN_FIELDS,
     submit: 'إرسال',
+  },
+  id: {
+    lang: 'id',
+    title: 'Lamaran – Acme Indonesia',
+    heading: 'Insinyur Senior',
+    fields: INDONESIAN_FIELDS,
+    submit: 'Kirim',
   },
 };
 
@@ -224,8 +248,8 @@ export async function startMockAts() {
     submitted: false,
     /** Every path asked for. */
     hits: [] as string[],
-    /** Each country's form (`in`, `jp`, `br`, `eg`) as it is in the browser now, sent by the page as it changes. */
-    forms: { in: {}, jp: {}, br: {}, eg: {} } as Record<
+    /** Each country's form (`in`, `jp`, `br`, `eg`, `id`) as it is in the browser now, sent by the page as it changes. */
+    forms: { in: {}, jp: {}, br: {}, eg: {}, id: {} } as Record<
       keyof typeof COUNTRY_FORMS,
       Record<string, string>
     >,
@@ -327,7 +351,19 @@ export async function startMockAts() {
           ),
         );
       }
-      const form = /^\/(in|jp|br|eg)\/(apply|state)$/.exec(path);
+      if (path === '/id/jobs/1') {
+        return send(
+          response,
+          page(
+            'Senior Engineer – Acme Indonesia',
+            '<h1>Senior Engineer</h1><p>Acme Indonesia, Jakarta. As a Senior Engineer, you build our freight platform.</p>' +
+              '<h2>What you bring</h2><ul><li>Five or more years of backend development in Python or Go.</li>' +
+              '<li>Experience with Kubernetes, PostgreSQL and message queues.</li></ul>' +
+              '<a href="/id/apply">Apply for this job</a>',
+          ),
+        );
+      }
+      const form = /^\/(in|jp|br|eg|id)\/(apply|state)$/.exec(path);
       if (form) {
         const country = COUNTRY_FORMS[form[1] as keyof typeof COUNTRY_FORMS];
         if (form[2] === 'state') {

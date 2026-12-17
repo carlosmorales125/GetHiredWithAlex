@@ -15,7 +15,7 @@ draft: true
 
 Alex sudah bisa menulis CV dan surat lamaran Anda dalam bahasa Portugis Brasil, tetapi mengisi formulir lamaran Brasil adalah cerita lain. Formulir Brasil membagi alamat Anda menjadi CEP (kode pos), jalan (logradouro), nomor rumah (número), keterangan tambahan (complemento), lingkungan (bairro), kota, dan negara bagian. Formulir itu menanyakan pretensão salarial, yaitu gaji yang Anda inginkan. Dan formulir itu mungkin menanyakan hal yang tidak pernah ditanyakan formulir AS: CPF dan RG Anda, nome social (nama sosial) Anda, nama ibu Anda, cor/raça (warna kulit/ras) Anda, dan apakah Anda penyandang disabilitas (PcD).
 
-Rilis ini mengubah hal itu. Alex kini memahami susunan formulir kerja Brasil, mengisi apa yang bisa diisinya dari data Anda, dan sengaja menyerahkan sisanya kembali kepada Anda. Tulisan ini menjelaskan apa yang sudah berfungsi, apa yang Alex serahkan kepada Anda dan alasannya, serta bagaimana Anda bisa membantu kami membuatnya tepat.
+Rilis ini mengubah hal itu. Alex kini memahami susunan formulir kerja Brasil, mengisi apa yang bisa Alex isi dari data Anda, dan sengaja menyerahkan sisanya kembali kepada Anda. Tulisan ini menjelaskan apa yang sudah berfungsi, apa yang Alex serahkan kepada Anda dan alasannya, serta bagaimana Anda bisa membantu kami membuatnya tepat.
 
 ## Apa yang berfungsi untuk lamaran di Brasil
 
@@ -54,7 +54,7 @@ Data yang memang disimpan Alex tetap ada di komputer Anda, dalam database terenk
 
 ## Alex tetap tidak pernah mengirim lamaran Anda
 
-Rilis ini tidak mengubah aturan terpenting: **Alex tidak pernah mengirimkan lamaran.** Alex berhenti sebelum tombol terakhir (“Enviar” di banyak formulir Brasil), menunjukkan apa yang diisinya dan dari mana setiap jawaban berasal, serta mencantumkan apa yang masih harus Anda isi sendiri. Anda memeriksa semuanya di jendela browser dan mengklik tombol itu saat Anda siap.
+Rilis ini tidak mengubah aturan terpenting: **Alex tidak pernah mengirimkan lamaran.** Alex berhenti sebelum tombol terakhir (“Enviar” di banyak formulir Brasil), menunjukkan apa yang sudah Alex isi dan dari mana setiap jawaban berasal, serta mencantumkan apa yang masih harus Anda isi sendiri. Anda memeriksa semuanya di jendela browser dan mengklik tombol itu saat Anda siap.
 
 Agen browser juga opsional. Jika Anda lebih suka mengisi formulir Brasil sendiri, Alex tetap menulis CV dan surat lamaran yang disesuaikan untuk Anda, dan Anda mengirimnya sendiri.
 
@@ -74,4 +74,4 @@ Brasil adalah negara keempat yang didukung Alex, setelah Amerika Serikat, India,
 
 Alex kini mengisi formulir lamaran kerja Brasil dengan nama, email, nomor telepon, alamat Anda per bagian dengan número dan complemento di kolomnya sendiri, serta gaji yang Anda inginkan, dalam bahasa Portugis atau Inggris. Alex menyerahkan CPF, RG, dan nomor identitas lainnya, nome social, cor/raça, status PcD, data keluarga, dan tanggal lahir untuk Anda isi sendiri, dan tidak pernah menyimpan nomor identitas atau tanggal lahir Anda. Alex tetap tidak pernah mengklik tombol kirim.
 
-[Unduh Alex](/download) untuk mencobanya pada lamaran Anda berikutnya di Brasil, dan baca cara Alex menyimpan data Anda di komputer Anda di [halaman privasi sejak rancangan](/privacy-by-design).
+[Unduh Alex](/download) untuk mencoba Alex pada lamaran Anda berikutnya di Brasil, dan baca cara Alex menyimpan data Anda di komputer Anda di [halaman privasi sejak rancangan](/privacy-by-design).

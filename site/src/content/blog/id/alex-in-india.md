@@ -15,7 +15,7 @@ draft: true
 
 Sampai sekarang, data pribadi dan pengisian formulir di Alex dibuat untuk lamaran kerja di Amerika Serikat. Alex sudah bisa menulis CV dan surat lamaran Anda dalam bahasa Hindi, Marathi, Telugu, Bengali, Urdu, atau Inggris, tetapi formulir lamaran India adalah cerita lain. Formulir itu meminta kode PIN, bukan kode ZIP, dan negara bagian dari daftar milik India sendiri. Formulir itu mungkin menanyakan masa pemberitahuan (notice period) dan CTC Anda. Dan sering kali menanyakan hal yang tidak pernah ditanyakan formulir AS: nomor Aadhaar, PAN, kategori reservasi, dan nama ayah Anda.
 
-Rilis ini mengubah hal itu. Alex kini memahami susunan formulir kerja India, mengisi apa yang bisa diisinya dari data Anda, dan sengaja menyerahkan sisanya kembali kepada Anda. Tulisan ini menjelaskan apa yang sudah berfungsi, apa yang Alex serahkan kepada Anda dan alasannya, serta bagaimana Anda bisa membantu kami membuatnya tepat.
+Rilis ini mengubah hal itu. Alex kini memahami susunan formulir kerja India, mengisi apa yang bisa Alex isi dari data Anda, dan sengaja menyerahkan sisanya kembali kepada Anda. Tulisan ini menjelaskan apa yang sudah berfungsi, apa yang Alex serahkan kepada Anda dan alasannya, serta bagaimana Anda bisa membantu kami membuatnya tepat.
 
 ## Apa yang berfungsi untuk lamaran di India
 
@@ -50,7 +50,7 @@ Semua hal lain tetap seperti sebelumnya. Data yang memang disimpan Alex tetap ad
 
 ## Alex tetap tidak pernah mengirim lamaran Anda
 
-Rilis ini tidak mengubah aturan terpenting: **Alex tidak pernah mengirimkan lamaran.** Alex berhenti sebelum tombol terakhir, menunjukkan apa yang diisinya dan dari mana setiap jawaban berasal, serta mencantumkan apa yang masih harus Anda isi sendiri. Anda memeriksa semuanya di jendela browser dan mengklik Kirim saat Anda siap.
+Rilis ini tidak mengubah aturan terpenting: **Alex tidak pernah mengirimkan lamaran.** Alex berhenti sebelum tombol terakhir, menunjukkan apa yang sudah Alex isi dan dari mana setiap jawaban berasal, serta mencantumkan apa yang masih harus Anda isi sendiri. Anda memeriksa semuanya di jendela browser dan mengklik Kirim saat Anda siap.
 
 Agen browser juga opsional. Jika Anda lebih suka mengisi formulir India sendiri, Alex tetap menulis CV dan surat lamaran yang disesuaikan untuk Anda, dan Anda mengirimnya sendiri.
 
@@ -70,4 +70,4 @@ India adalah negara pertama setelah Amerika Serikat. Setiap negara baru hadir da
 
 Alex kini mengisi formulir lamaran kerja India dengan alamat, kode PIN, negara bagian, nomor ponsel, dan masa pemberitahuan Anda, dalam bahasa Inggris dan lima bahasa India. Alex menanyakan CTC Anda saat ini kepada Anda, menyerahkan nomor identitas dan pertanyaan sensitif untuk Anda isi sendiri, dan tidak pernah menyimpan nomor identitas atau tanggal lahir Anda. Alex tetap tidak pernah mengklik Kirim.
 
-[Unduh Alex](/download) untuk mencobanya pada lamaran Anda berikutnya di India, dan baca cara Alex menyimpan data Anda di komputer Anda di [halaman privasi sejak rancangan](/privacy-by-design).
+[Unduh Alex](/download) untuk mencoba Alex pada lamaran Anda berikutnya di India, dan baca cara Alex menyimpan data Anda di komputer Anda di [halaman privasi sejak rancangan](/privacy-by-design).

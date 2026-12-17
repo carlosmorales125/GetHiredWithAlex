@@ -15,7 +15,7 @@ draft: true
 
 Alex sudah bisa menulis CV dan surat lamaran Anda dalam bahasa Arab, tetapi mengisi formulir lamaran Mesir adalah cerita lain. Formulir Mesir biasanya berbahasa Arab, dengan bahasa Arab baku atau ungkapan khas Mesir, dan kadang berbahasa Inggris. Formulir itu menanyakan alamat Anda sampai ke kegubernuran (المحافظة). Dan formulir itu sering menanyakan hal yang tidak pernah ditanyakan formulir AS: nomor identitas nasional Anda (الرقم القومي), nama empat bagian Anda (الاسم رباعي), status wajib militer Anda (موقف التجنيد), dan agama Anda (الديانة).
 
-Rilis ini mengubah hal itu. Alex kini memahami susunan formulir kerja Mesir, mengisi apa yang bisa diisinya dari data Anda, dan sengaja menyerahkan sisanya kembali kepada Anda. Tulisan ini menjelaskan apa yang sudah berfungsi, apa yang Alex serahkan kepada Anda dan alasannya, serta bagaimana Anda bisa membantu kami membuatnya tepat.
+Rilis ini mengubah hal itu. Alex kini memahami susunan formulir kerja Mesir, mengisi apa yang bisa Alex isi dari data Anda, dan sengaja menyerahkan sisanya kembali kepada Anda. Tulisan ini menjelaskan apa yang sudah berfungsi, apa yang Alex serahkan kepada Anda dan alasannya, serta bagaimana Anda bisa membantu kami membuatnya tepat.
 
 ## Apa yang berfungsi untuk lamaran di Mesir
 
@@ -51,7 +51,7 @@ Data yang memang disimpan Alex tetap ada di komputer Anda, dalam database terenk
 
 ## Alex tetap tidak pernah mengirim lamaran Anda
 
-Rilis ini tidak mengubah aturan terpenting: **Alex tidak pernah mengirimkan lamaran.** Alex berhenti sebelum tombol terakhir (seperti “إرسال”, kirim), menunjukkan apa yang diisinya dan dari mana setiap jawaban berasal, serta mencantumkan apa yang masih harus Anda isi sendiri. Anda memeriksa semuanya di jendela browser dan mengklik tombol itu saat Anda siap.
+Rilis ini tidak mengubah aturan terpenting: **Alex tidak pernah mengirimkan lamaran.** Alex berhenti sebelum tombol terakhir (seperti “إرسال”, kirim), menunjukkan apa yang sudah Alex isi dan dari mana setiap jawaban berasal, serta mencantumkan apa yang masih harus Anda isi sendiri. Anda memeriksa semuanya di jendela browser dan mengklik tombol itu saat Anda siap.
 
 Agen browser juga opsional. Jika Anda lebih suka mengisi formulir Mesir sendiri, Alex tetap menulis CV dan surat lamaran yang disesuaikan untuk Anda, dan Anda mengirimnya sendiri.
 
@@ -71,4 +71,4 @@ Mesir adalah negara kelima yang didukung Alex, setelah Amerika Serikat, India, J
 
 Alex kini mengisi formulir lamaran kerja Mesir dengan nama depan dan nama keluarga, email, nomor ponsel, serta alamat Anda beserta kota dan kegubernurannya, dalam bahasa Arab atau Inggris. Alex menyerahkan nomor identitas nasional dan nomor identitas lainnya, nama empat bagian, nama orang tua, status wajib militer, agama, status perkawinan, jenis kelamin, kewarganegaraan, serta tanggal dan tempat lahir untuk Anda isi sendiri, dan tidak pernah menyimpan nomor identitas atau tanggal lahir Anda. Alex tetap tidak pernah mengklik tombol kirim.
 
-[Unduh Alex](/download) untuk mencobanya pada lamaran Anda berikutnya di Mesir, dan baca cara Alex menyimpan data Anda di komputer Anda di [halaman privasi sejak rancangan](/privacy-by-design).
+[Unduh Alex](/download) untuk mencoba Alex pada lamaran Anda berikutnya di Mesir, dan baca cara Alex menyimpan data Anda di komputer Anda di [halaman privasi sejak rancangan](/privacy-by-design).

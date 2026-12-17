@@ -74,4 +74,4 @@ Le Brésil est le quatrième pays pris en charge par Alex, après les États-Uni
 
 Alex remplit désormais les formulaires de candidature brésiliens avec votre nom, votre e-mail, votre numéro de téléphone, votre adresse en plusieurs parties avec son propre número et son propre complemento, et le salaire que vous souhaitez, en portugais ou en anglais. Alex vous laisse remplir vous-même votre CPF, votre RG et vos autres numéros d’identité, votre nome social, cor/raça, statut PcD, informations familiales et date de naissance, et ne conserve jamais vos numéros d’identité ni votre date de naissance. Et Alex ne clique toujours jamais sur le bouton d’envoi.
 
-[Téléchargez Alex](/download) pour l’essayer sur votre prochaine candidature au Brésil, et découvrez comment Alex garde vos informations sur votre ordinateur sur la [page Confidentialité dès la conception](/privacy-by-design).
+[Téléchargez Alex](/download) pour essayer Alex sur votre prochaine candidature au Brésil, et découvrez comment Alex garde vos informations sur votre ordinateur sur la [page Confidentialité dès la conception](/privacy-by-design).

@@ -5,6 +5,9 @@ export const FIELD_KEYS = [
   'firstName',
   'lastName',
   'fullName',
+  'firstNameReading',
+  'lastNameReading',
+  'fullNameReading',
   'preferredName',
   'email',
   'phone',
@@ -38,7 +41,12 @@ export const FIELD_KEYS = [
 ] as const;
 export type FieldKey = (typeof FIELD_KEYS)[number];
 
-type Labels = Record<FieldKey, readonly string[]>;
+/** How a name is read (furigana): asked only on forms in some countries, so not every language has labels. */
+export const READING_KEYS = ['firstNameReading', 'lastNameReading', 'fullNameReading'] as const;
+type ReadingKey = (typeof READING_KEYS)[number];
+
+type Labels = Record<Exclude<FieldKey, ReadingKey>, readonly string[]> &
+  Partial<Record<ReadingKey, readonly string[]>>;
 
 /**
  * How forms label each field, in each language, written by hand. The first label of each is the
@@ -49,6 +57,9 @@ const en: Labels = {
   firstName: ['first name', 'given name', 'forename', 'legal first name'],
   lastName: ['last name', 'family name', 'surname', 'legal last name'],
   fullName: ['full name', 'name', 'your name', 'legal name'],
+  firstNameReading: ['first name furigana', 'first name reading', 'first name katakana'],
+  lastNameReading: ['last name furigana', 'last name reading', 'last name katakana'],
+  fullNameReading: ['furigana', 'name furigana', 'name reading', 'name in katakana'],
   preferredName: ['preferred name', 'nickname', 'preferred first name'],
   email: ['email', 'e-mail', 'email address'],
   phone: ['phone', 'phone number', 'mobile', 'telephone', 'cell phone', 'mobile number'],
@@ -621,6 +632,9 @@ const ja: Labels = {
   firstName: ['名', 'ファーストネーム'],
   lastName: ['姓', '苗字', '名字'],
   fullName: ['氏名', 'フルネーム', '名前', 'お名前'],
+  firstNameReading: ['メイ', '名（フリガナ）', '名（ふりがな）'],
+  lastNameReading: ['セイ', '姓（フリガナ）', '姓（ふりがな）'],
+  fullNameReading: ['フリガナ', 'ふりがな', '氏名（フリガナ）', '氏名（ふりがな）'],
   preferredName: ['呼び名', '通称'],
   email: ['メールアドレス', 'メール', 'eメール', '電子メール'],
   phone: ['電話番号', '電話', '携帯電話', '携帯番号'],

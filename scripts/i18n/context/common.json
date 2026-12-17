@@ -159,5 +159,75 @@
   "uses": [
    "src/renderer/src/components/report-translation.tsx: body: t('reportTranslation.body', {"
   ]
+ },
+ "screenFailed.title": {
+  "uses": [
+   "src/renderer/src/components/screen-boundary.tsx: <h2 className=\"text-lg font-bold\">{t('screenFailed.title')}</h2>"
+  ]
+ },
+ "screenFailed.text": {
+  "uses": [
+   "src/renderer/src/components/screen-boundary.tsx: <p className=\"mt-1\">{t('screenFailed.text')}</p>"
+  ]
+ },
+ "screenFailed.retry": {
+  "uses": [
+   "src/renderer/src/components/screen-boundary.tsx: <Button onClick={onRetry}>{t('screenFailed.retry')}</Button>"
+  ]
+ },
+ "screenFailed.home": {
+  "uses": [
+   "src/renderer/src/components/screen-boundary.tsx: {t('screenFailed.home')}"
+  ]
+ },
+ "offline.title": {
+  "uses": [
+   "src/renderer/src/components/offline-note.tsx: announce(t('offline.title'));",
+   "src/renderer/src/components/offline-note.tsx: {t('offline.title')}"
+  ]
+ },
+ "offline.text": {
+  "uses": [
+   "src/renderer/src/components/offline-note.tsx: <p className=\"mt-1\">{t('offline.text')}</p>"
+  ]
+ },
+ "offline.back": {
+  "uses": [
+   "src/renderer/src/components/offline-note.tsx: announce(t('offline.back'));"
+  ]
+ },
+ "support.link": {
+  "uses": [
+   "src/renderer/src/components/support/support.tsx: {t('support.link')}"
+  ],
+  "note": "Small link at the bottom of every screen that opens the tip page. 'Developer' is the person who makes Alex."
+ },
+ "support.bannerTitle": {
+  "uses": [
+   "src/renderer/src/components/support/support.tsx: {t('support.bannerTitle')}"
+  ]
+ },
+ "support.bannerText": {
+  "uses": [
+   "src/renderer/src/components/support/support.tsx: <p className=\"mt-1\">{t('support.bannerText', { count: sent })}</p>"
+  ]
+ },
+ "support.button": {
+  "uses": [
+   "src/renderer/src/components/support/support.tsx: {t('support.button')}"
+  ],
+  "note": "Same 'Buy Me a Coffee' tip button: the natural, friendly equivalent in this language."
+ },
+ "support.later": {
+  "uses": [
+   "src/renderer/src/components/support/support.tsx: {t('support.later')}"
+  ],
+  "note": "Button that closes the tip note for now."
+ },
+ "support.never": {
+  "uses": [
+   "src/renderer/src/components/support/support.tsx: {t('support.never')}"
+  ],
+  "note": "Button: never show the tip note again."
  }
 }

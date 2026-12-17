@@ -89,5 +89,15 @@
   "uses": [
    "src/main/i18n.ts: languageLevel: (language, level) => t('languageLevel', { language, level }),"
   ]
+ },
+ "spot.photo": {
+  "uses": [
+   "src/main/i18n.ts: spot: (name) => t(`spot.${name}`),"
+  ]
+ },
+ "spot.dateOfBirth": {
+  "uses": [
+   "src/main/i18n.ts: spot: (name) => t(`spot.${name}`),"
+  ]
  }
 }

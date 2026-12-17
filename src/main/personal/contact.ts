@@ -1,3 +1,6 @@
+import type { CountryCode, CountryPack } from '@shared/countries';
+import { familyFirst, orderedName } from '@shared/countries/person-name';
+import type { LanguageCode } from '@shared/languages';
 import type { PersonalData, PersonalItem, PersonalKind } from '@shared/personal';
 import type { Resume } from '@shared/resume';
 import type { Contact } from '../templates/blocks';
@@ -11,12 +14,17 @@ const filled = (text: string | undefined) => text?.trim() ?? '';
 
 /**
  * The contact details at the top of the documents: from Your details, and for anything not
- * there, from the base resume. Only used on this computer. `used` lists the items it took.
+ * there, from the base resume. Only used on this computer. `used` lists the items it took. The
+ * name is in the order the job's country writes it in the documents' language.
  */
 export function contactFor(
   items: readonly PersonalItem[],
   basics: Resume['basics'] | null,
   language: string,
+  job: {
+    jobCountry: CountryCode | null;
+    packs?: Readonly<Record<CountryCode, CountryPack>>;
+  } = { jobCountry: null },
 ): { contact: Contact; used: string[] } {
   const used: string[] = [];
   const take = <T extends PersonalItem | undefined>(item: T, text: string) => {
@@ -27,7 +35,11 @@ export function contactFor(
   const person = ofKind(items, 'person')[0];
   const name = take(
     person,
-    [person?.data.firstName, person?.data.lastName].map(filled).filter(Boolean).join(' '),
+    orderedName(
+      filled(person?.data.firstName),
+      filled(person?.data.lastName),
+      familyFirst(job.jobCountry, language as LanguageCode, job.packs),
+    ),
   );
   const primary = <T extends Of<'email'> | Of<'phone'>>(list: T[]) =>
     list.find(({ data }) => data.primary) ?? list[0];

@@ -1,5 +1,6 @@
 import { useId, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { packFor } from '@shared/countries';
 import { countryName } from '@shared/countries/home';
 import { addressLayout } from '@shared/countries/address';
 import { countryCodeOf } from '@shared/countries/names';
@@ -9,7 +10,7 @@ import { CountryField } from '@/components/country-select';
 import { fieldClass } from '@/components/settings/fields';
 import { useAppearance } from '@/lib/appearance';
 import { usePersonal } from '@/lib/queries';
-import { FIELD_SPECS, OPTIONAL_CHOICES, type FieldSpec } from './field-specs';
+import { FIELD_SPECS, NAME_READINGS, OPTIONAL_CHOICES, type FieldSpec } from './field-specs';
 
 type Values = Record<string, unknown>;
 const checkClass = 'size-5 shrink-0 accent-primary';
@@ -21,12 +22,23 @@ export function ItemFields<K extends PersonalKind>(props: {
   onChange: (data: PersonalData<K>) => void;
 }) {
   const values = props.data as Values;
+  const { homeCountry } = useAppearance();
+  // The name's readings (furigana): where the home country uses them, or when one was filled
+  // as the editor opened, so that emptying one while typing doesn't take the fields away.
+  const [filledBefore] = useState(() =>
+    NAME_READINGS.some((key) => typeof values[key] === 'string' && values[key].trim() !== ''),
+  );
   if (props.kind === 'address') {
     return <AddressFields data={values} onChange={(next) => props.onChange(next as never)} />;
   }
+  const readings =
+    filledBefore || (homeCountry !== null && packFor(homeCountry)?.nameReading === true);
+  const specs = FIELD_SPECS[props.kind].filter(
+    (spec) => readings || !NAME_READINGS.includes(spec.key),
+  );
   return (
     <div className="mt-3 grid gap-4 @xl:grid-cols-2">
-      {FIELD_SPECS[props.kind].map((spec) => (
+      {specs.map((spec) => (
         <SpecField
           key={spec.key}
           kind={props.kind}

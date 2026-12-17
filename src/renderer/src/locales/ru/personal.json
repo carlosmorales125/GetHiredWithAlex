@@ -158,6 +158,8 @@
     "person": {
       "firstName": "Имя",
       "lastName": "Фамилия",
+      "firstNameReading": "Имя (чтение)",
+      "lastNameReading": "Фамилия (чтение)",
       "preferredName": "Как к вам обращаться",
       "country": "Страна проживания"
     },

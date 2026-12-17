@@ -158,6 +158,8 @@
     "person": {
       "firstName": "Tên",
       "lastName": "Họ",
+      "firstNameReading": "Tên (cách đọc)",
+      "lastNameReading": "Họ (cách đọc)",
       "preferredName": "Tên thường gọi",
       "country": "Quốc gia bạn đang sống"
     },

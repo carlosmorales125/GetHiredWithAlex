@@ -10,6 +10,12 @@
    "src/renderer/src/routes/about.tsx: <p className=\"mt-4 text-lg\">{t('description')}</p>"
   ]
  },
+ "version": {
+  "uses": [
+   "src/renderer/src/routes/about.tsx: {info && <p className=\"mt-2\">{t('version', { version: info.version })}</p>}",
+   "src/renderer/src/routes/home.tsx: <bdi data-testid=\"version\">{info.data?.version}</bdi>"
+  ]
+ },
  "publisher": {
   "uses": [
    "src/renderer/src/routes/about.tsx: <p className=\"mt-6\">{t('publisher')}</p>"
@@ -29,6 +35,50 @@
   "uses": [
    "src/renderer/src/routes/about.tsx: <p className=\"mt-2\">{t('fonts')}</p>",
    "src/main/templates/font-files.ts: ? join(process.resourcesPath, 'fonts')"
+  ]
+ },
+ "legalTitle": {
+  "uses": [
+   "src/renderer/src/routes/about.tsx: <h2 className=\"mt-10 text-xl font-bold\">{t('legalTitle')}</h2>"
+  ]
+ },
+ "license": {
+  "uses": [
+   "src/renderer/src/routes/about.tsx: <p className=\"mt-2\">{t('license')}</p>"
+  ]
+ },
+ "supportTitle": {
+  "uses": [
+   "src/renderer/src/components/support/support.tsx: {t('supportTitle')}"
+  ]
+ },
+ "support": {
+  "uses": [
+   "src/renderer/src/lib/queries.ts: queryKey: ['support:info'],",
+   "src/renderer/src/components/support/support.tsx: aria-labelledby=\"support\""
+  ]
+ },
+ "supportButton": {
+  "uses": [
+   "src/renderer/src/components/support/support.tsx: {choices.length === 1 ? t('supportButton') : t('supportCustom')}"
+  ],
+  "note": "Button that opens a page to send the developer a small tip. The English phrase 'Buy Me a Coffee' is deliberate: use the natural, friendly equivalent in this language (as if inviting someone for a coffee), not a literal word-for-word translation. It is not a brand name here."
+ },
+ "supportAmount": {
+  "uses": [
+   "src/renderer/src/components/support/support.tsx: {t('supportAmount', { amount: money(SUPPORT_AMOUNTS[choice]) })}"
+  ],
+  "note": "Same 'Buy Me a Coffee' tip button, with the amount in parentheses, such as '($5)'. Keep {amount} as is."
+ },
+ "supportCustom": {
+  "uses": [
+   "src/renderer/src/components/support/support.tsx: {choices.length === 1 ? t('supportButton') : t('supportCustom')}"
+  ],
+  "note": "Button: send a tip of an amount the person types, with no maximum."
+ },
+ "supportNote": {
+  "uses": [
+   "src/renderer/src/components/support/support.tsx: <p className=\"mt-3 text-muted-foreground\">{t('supportNote')}</p>"
   ]
  }
 }

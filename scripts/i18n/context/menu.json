@@ -267,5 +267,20 @@
   "uses": [
    "src/main/index.ts: name: i18n.t('menu:saveCsv.name'),"
   ]
+ },
+ "saveData.title": {
+  "uses": [
+   "src/main/index.ts: title: i18n.t('menu:saveData.title'),"
+  ]
+ },
+ "saveData.fileType": {
+  "uses": [
+   "src/main/index.ts: fileType: i18n.t('menu:saveData.fileType'),"
+  ]
+ },
+ "saveData.name": {
+  "uses": [
+   "src/main/index.ts: name: i18n.t('menu:saveData.name', { date }),"
+  ]
  }
 }

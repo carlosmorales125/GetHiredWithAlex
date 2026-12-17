@@ -82,7 +82,7 @@ export function fieldsIn(language: LanguageCode) {
       ? field
       : {
           ...field,
-          label: FIELD_LABELS[language][field.key][0]!,
+          label: FIELD_LABELS[language][field.key]![0]!,
           ...(field.options === yesNo ? { options } : {}),
         },
   );

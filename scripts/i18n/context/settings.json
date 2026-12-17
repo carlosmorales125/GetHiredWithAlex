@@ -1012,6 +1012,7 @@
  },
  "language.system": {
   "uses": [
+   "src/renderer/src/components/country-select.tsx: : t('language.system');",
    "src/renderer/src/components/settings/appearance-settings.tsx: options={[{ value: '', label: t('language.system') }, ...availableLanguages.map(toOption)]}"
   ]
  },
@@ -1023,6 +1024,16 @@
  "language.posting": {
   "uses": [
    "src/renderer/src/components/settings/appearance-settings.tsx: options={[{ value: '', label: t('language.posting') }, ...LANGUAGES.map(toOption)]}"
+  ]
+ },
+ "language.country": {
+  "uses": [
+   "src/renderer/src/components/country-select.tsx: label={t('language.country')}"
+  ]
+ },
+ "language.countryAuto": {
+  "uses": [
+   "src/renderer/src/components/country-select.tsx: ? t('language.countryAuto', { country: countryName(homeCountry, language) })"
   ]
  },
  "documents.title": {
@@ -1119,6 +1130,282 @@
  "queue.trayHint": {
   "uses": [
    "src/renderer/src/components/settings/queue-settings.tsx: <p className=\"mt-1\">{t('queue.trayHint')}</p>"
+  ]
+ },
+ "updates.title": {
+  "uses": [
+   "src/renderer/src/components/settings/update-settings.tsx: <Section id=\"updates\" title={t('updates.title')}>"
+  ]
+ },
+ "updates.description": {
+  "uses": [
+   "src/renderer/src/components/settings/update-settings.tsx: <p className=\"mt-3\">{t('updates.description')}</p>"
+  ]
+ },
+ "updates.automatic": {
+  "uses": [
+   "src/renderer/src/components/settings/update-settings.tsx: label={t('updates.automatic')}"
+  ]
+ },
+ "updates.check": {
+  "uses": [
+   "src/renderer/src/components/settings/update-settings.tsx: {t('updates.check')}"
+  ]
+ },
+ "updates.notInstalled": {
+  "uses": [
+   "src/renderer/src/components/settings/update-settings.tsx: return <p>{t('updates.notInstalled', { current: status.current })}</p>;"
+  ]
+ },
+ "updates.idle": {
+  "uses": [
+   "src/renderer/src/components/settings/update-settings.tsx: return <p>{t('updates.idle', { current: status.current })}</p>;"
+  ]
+ },
+ "updates.checking": {
+  "uses": [
+   "src/renderer/src/components/settings/update-settings.tsx: return <p>{t('updates.checking')}</p>;"
+  ]
+ },
+ "updates.latest": {
+  "uses": [
+   "src/renderer/src/components/settings/update-settings.tsx: return <p>{t('updates.latest', { current: status.current, checkedAt: status.checkedAt })}</p>;"
+  ]
+ },
+ "updates.failed": {
+  "uses": [
+   "src/renderer/src/components/settings/update-settings.tsx: return <p>{t('updates.failed', { checkedAt: status.checkedAt })}</p>;"
+  ]
+ },
+ "updates.found": {
+  "uses": [
+   "src/renderer/src/components/settings/update-settings.tsx: <p>{t('updates.found', { version: status.version })}</p>"
+  ]
+ },
+ "updates.download": {
+  "uses": [
+   "src/renderer/src/components/settings/update-settings.tsx: <p>{t('updates.download', { version: status.version, current: status.current })}</p>"
+  ]
+ },
+ "updates.downloadPage": {
+  "uses": [
+   "src/renderer/src/components/settings/update-settings.tsx: <ExternalLink to=\"releases\">{t('updates.downloadPage')}</ExternalLink>"
+  ]
+ },
+ "updates.downloading": {
+  "uses": [
+   "src/renderer/src/components/settings/update-settings.tsx: <p>{t('updates.downloading', { version: status.version })}</p>"
+  ]
+ },
+ "updates.progress": {
+  "uses": [
+   "src/renderer/src/components/settings/update-settings.tsx: aria-label={t('updates.progress', { version: status.version })}"
+  ]
+ },
+ "updates.ready": {
+  "uses": [
+   "src/renderer/src/components/settings/update-settings.tsx: <p>{t('updates.ready', { version: status.version })}</p>"
+  ]
+ },
+ "updates.restart": {
+  "uses": [
+   "src/renderer/src/components/settings/update-settings.tsx: {t('updates.restart')}"
+  ]
+ },
+ "updates.bannerTitle": {
+  "uses": [
+   "src/renderer/src/components/settings/update-settings.tsx: const title = shown ? t('updates.bannerTitle', { version: shown.version }) : null;"
+  ]
+ },
+ "updates.later": {
+  "uses": [
+   "src/renderer/src/components/settings/update-settings.tsx: {t('updates.later')}"
+  ]
+ },
+ "data.title": {
+  "uses": [
+   "src/renderer/src/components/settings/data-settings.tsx: <Section id=\"data\" title={t('data.title')}>"
+  ]
+ },
+ "data.deleteIncomplete": {
+  "uses": [
+   "src/renderer/src/components/settings/data-settings.tsx: {info.data?.deleteIncomplete && <ProblemText>{t('data.deleteIncomplete')}</ProblemText>}"
+  ]
+ },
+ "data.description": {
+  "uses": [
+   "src/renderer/src/components/settings/data-settings.tsx: <p className=\"mt-3\">{t('data.description')}</p>"
+  ]
+ },
+ "data.exportHint": {
+  "uses": [
+   "src/renderer/src/components/settings/data-settings.tsx: <p className=\"mt-3\">{t('data.exportHint')}</p>"
+  ]
+ },
+ "data.export": {
+  "uses": [
+   "src/renderer/src/components/settings/data-settings.tsx: {t('data.export')}"
+  ]
+ },
+ "data.saved": {
+  "uses": [
+   "src/renderer/src/components/settings/data-settings.tsx: {result === 'saved' && t('data.saved')}"
+  ]
+ },
+ "data.failed": {
+  "uses": [
+   "src/renderer/src/components/settings/data-settings.tsx: {(result === 'failed' || exported.isError) && t('data.failed')}"
+  ]
+ },
+ "data.unavailable": {
+  "uses": [
+   "src/renderer/src/components/settings/data-settings.tsx: {result === 'unavailable' && t('data.unavailable')}"
+  ]
+ },
+ "data.delete": {
+  "uses": [
+   "src/renderer/src/components/settings/data-settings.tsx: {t('data.delete')}"
+  ]
+ },
+ "data.deleteTitle": {
+  "uses": [
+   "src/renderer/src/components/settings/data-settings.tsx: title={t('data.deleteTitle')}"
+  ]
+ },
+ "data.deleteText": {
+  "uses": [
+   "src/renderer/src/components/settings/data-settings.tsx: message={t('data.deleteText')}"
+  ]
+ },
+ "data.deleteDocuments": {
+  "uses": [
+   "src/renderer/src/components/settings/data-settings.tsx: {t('data.deleteDocuments', { folder: isolate(info.data?.documentsFolder ?? '') })}"
+  ]
+ },
+ "data.deleteConfirm": {
+  "uses": [
+   "src/renderer/src/components/settings/data-settings.tsx: confirmLabel={t('data.deleteConfirm')}"
+  ]
+ },
+ "data.keep": {
+  "uses": [
+   "src/renderer/src/components/settings/data-settings.tsx: cancelLabel={t('data.keep')}"
+  ]
+ },
+ "email.title": {
+  "uses": [
+   "src/renderer/src/components/settings/email-settings.tsx: <Section id=\"email\" title={t('email.title')}>"
+  ]
+ },
+ "email.field": {
+  "uses": [
+   "src/renderer/src/components/email/email-form.tsx: {t('email.field')}"
+  ]
+ },
+ "email.consent": {
+  "uses": [
+   "src/renderer/src/components/email/email-form.tsx: <span>{t('email.consent')}</span>"
+  ],
+  "note": "The consent text the user agrees to by ticking a box. Translate the meaning exactly, with nothing added or left out: Quanhex LLC receives the email to know who uses Alex, may occasionally send emails about important updates, and the person can opt out anytime. Keep 'Quanhex LLC' and 'Alex'."
+ },
+ "email.share": {
+  "uses": [
+   "src/renderer/src/components/email/email-form.tsx: {t('email.share')}"
+  ],
+  "note": "Button: send the email address to Quanhex."
+ },
+ "email.skip": {
+  "uses": [
+   "src/renderer/src/components/email/email-form.tsx: {t('email.skip')}"
+  ],
+  "note": "Button: go on without sharing an email address."
+ },
+ "email.mustConsent": {
+  "uses": [
+   "src/renderer/src/components/email/email-form.tsx: ? ('email.mustConsent' as const)"
+  ]
+ },
+ "email.shared": {
+  "uses": [
+   "src/renderer/src/components/email/email-form.tsx: <SharedMessage>{t('email.shared')}</SharedMessage>"
+  ]
+ },
+ "email.sharedOn": {
+  "uses": [
+   "src/renderer/src/components/email/email-form.tsx: <p className=\"mt-3\">{t('email.sharedOn', { date })}</p>"
+  ]
+ },
+ "email.skipped": {
+  "uses": [
+   "src/renderer/src/components/email/email-form.tsx: <p className=\"mt-3\">{optin?.status === 'skipped' ? t('email.skipped') : t('email.none')}</p>"
+  ]
+ },
+ "email.none": {
+  "uses": [
+   "src/renderer/src/components/email/email-form.tsx: <p className=\"mt-3\">{optin?.status === 'skipped' ? t('email.skipped') : t('email.none')}</p>"
+  ]
+ },
+ "email.remove": {
+  "uses": [
+   "src/renderer/src/components/email/email-form.tsx: {t('email.remove')}"
+  ]
+ },
+ "email.removeTitle": {
+  "uses": [
+   "src/renderer/src/components/email/email-form.tsx: title={t('email.removeTitle')}"
+  ]
+ },
+ "email.removeText": {
+  "uses": [
+   "src/renderer/src/components/email/email-form.tsx: message={t('email.removeText')}"
+  ]
+ },
+ "email.removeConfirm": {
+  "uses": [
+   "src/renderer/src/components/email/email-form.tsx: confirmLabel={t('email.removeConfirm')}"
+  ]
+ },
+ "email.keep": {
+  "uses": [
+   "src/renderer/src/components/email/email-form.tsx: cancelLabel={t('email.keep')}"
+  ]
+ },
+ "email.removed": {
+  "uses": [
+   "src/renderer/src/components/email/email-form.tsx: {remove.data === 'removed' && t('email.removed')}"
+  ]
+ },
+ "email.invalid": {
+  "uses": [
+   "src/renderer/src/components/email/email-form.tsx: invalid: 'email.invalid',"
+  ]
+ },
+ "email.offline": {
+  "uses": [
+   "src/renderer/src/components/email/email-form.tsx: offline: 'email.offline',",
+   "src/renderer/src/components/email/email-form.tsx: {remove.data === 'offline' && t('email.offline')}"
+  ]
+ },
+ "email.rateLimited": {
+  "uses": [
+   "src/renderer/src/components/email/email-form.tsx: rate_limited: 'email.rateLimited',"
+  ]
+ },
+ "email.failed": {
+  "uses": [
+   "src/renderer/src/components/email/email-form.tsx: failed: 'email.failed',",
+   "src/renderer/src/components/email/email-form.tsx: {share.isError && <p className=\"font-semibold text-destructive\">{t('email.failed')}</p>}"
+  ]
+ },
+ "email.noToken": {
+  "uses": [
+   "src/renderer/src/components/email/email-form.tsx: {remove.data === 'no_token' && t('email.noToken')}"
+  ]
+ },
+ "email.privacy": {
+  "uses": [
+   "src/renderer/src/components/email/email-form.tsx: <p className=\"text-muted-foreground\">{t('email.privacy')}</p>",
+   "src/renderer/src/components/email/email-form.tsx: <p className=\"text-muted-foreground\">{t('email.privacy')}</p>"
   ]
  }
 }

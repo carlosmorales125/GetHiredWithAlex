@@ -351,11 +351,11 @@ async function start(environment: Environment): Promise<void> {
       // No model saw them.
       const basics = (resumeId ? resumes.get(resumeId)?.resume?.basics : null) ?? null;
       const current = settings.get();
-      const { contact, used } = contactFor(personal.list(), basics, language);
-      personal.markUsed(used);
       const jobCountry = job
         ? jobCountryFor(job, details?.url ?? null, language as LanguageCode)
         : null;
+      const { contact, used } = contactFor(personal.list(), basics, language, { jobCountry });
+      personal.markUsed(used);
       return exportDocuments(
         {
           id,

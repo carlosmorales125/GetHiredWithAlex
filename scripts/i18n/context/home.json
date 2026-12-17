@@ -92,5 +92,30 @@
    "src/renderer/src/routes/home.tsx: onError: () => announce(t('ping.failure')),",
    "src/renderer/src/routes/home.tsx: {ping.isError && <p>{t('ping.failure')}</p>}"
   ]
+ },
+ "startOver.button": {
+  "uses": [
+   "src/renderer/src/routes/home.tsx: {t('startOver.button')}"
+  ]
+ },
+ "startOver.title": {
+  "uses": [
+   "src/renderer/src/routes/home.tsx: title={t('startOver.title')}"
+  ]
+ },
+ "startOver.text": {
+  "uses": [
+   "src/renderer/src/routes/home.tsx: message={t('startOver.text')}"
+  ]
+ },
+ "startOver.confirm": {
+  "uses": [
+   "src/renderer/src/routes/home.tsx: confirmLabel={t('startOver.confirm')}"
+  ]
+ },
+ "startOver.cancel": {
+  "uses": [
+   "src/renderer/src/routes/home.tsx: cancelLabel={t('startOver.cancel')}"
+  ]
  }
 }

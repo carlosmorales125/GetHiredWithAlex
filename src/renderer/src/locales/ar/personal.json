@@ -158,6 +158,8 @@
     "person": {
       "firstName": "الاسم الأول",
       "lastName": "اسم العائلة",
+      "firstNameReading": "الاسم الأول (طريقة النطق)",
+      "lastNameReading": "اسم العائلة (طريقة النطق)",
       "preferredName": "الاسم المفضّل",
       "country": "بلد الإقامة"
     },

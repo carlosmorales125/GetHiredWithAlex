@@ -158,6 +158,8 @@
     "person": {
       "firstName": "名",
       "lastName": "姓",
+      "firstNameReading": "名（读音）",
+      "lastNameReading": "姓（读音）",
       "preferredName": "常用名",
       "country": "居住国家"
     },

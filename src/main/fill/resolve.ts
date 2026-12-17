@@ -1,5 +1,6 @@
 import type { LanguageCode } from '@shared/languages';
-import type { CountryCode } from '@shared/countries';
+import type { CountryCode, CountryPack } from '@shared/countries';
+import { familyFirst, orderedName, toHiragana, toKatakana } from '@shared/countries/person-name';
 import { ADDRESS_COUNTRIES } from '@shared/countries/address';
 import { countryName } from '@shared/countries/home';
 import type { PersonalData, PersonalItem, PersonalKind, SavedAnswer } from '@shared/personal';
@@ -64,6 +65,8 @@ export interface Profile {
   /** The country the job is in. Null: unknown, which is not the US. */
   jobCountry: CountryCode | null;
   now?: Date;
+  /** The country packs; tests give their own. */
+  packs?: Readonly<Record<CountryCode, CountryPack>>;
 }
 
 type Of<K extends PersonalKind> = PersonalItem & { data: PersonalData<K> };
@@ -152,12 +155,23 @@ function countryText(value: string | undefined, language: LanguageCode): string 
     : trimmed;
 }
 
+/**
+ * A name's reading as the label asks for it: hiragana for ふりがな or ひらがな, katakana for フリガナ
+ * or カタカナ, and as the user typed it otherwise.
+ */
+function readingFor(reading: string, label: string): string {
+  if (/ふりがな|ひらがな/.test(label)) return toHiragana(reading);
+  if (/フリガナ|カタカナ|katakana/.test(label)) return toKatakana(reading);
+  return reading;
+}
+
 function lookUp(
   key: FieldKey,
   items: readonly PersonalItem[],
   label: string,
   now: Date,
   language: LanguageCode,
+  profile: Pick<Profile, 'jobCountry' | 'packs'>,
 ): Found | null {
   const person = ofKind(items, 'person')[0];
   const address = ofKind(items, 'address')[0];
@@ -171,6 +185,8 @@ function lookUp(
   const screening = ofKind(items, 'screening')[0];
   const eeo = ofKind(items, 'eeo')[0];
   const permit = authorizationFor(items, label);
+  // In the order the job's country writes names in the form's language.
+  const namesFamilyFirst = () => familyFirst(profile.jobCountry, language, profile.packs);
   switch (key) {
     case 'firstName':
       return text(person?.data.firstName, person);
@@ -178,7 +194,23 @@ function lookUp(
       return text(person?.data.lastName, person);
     case 'fullName':
       return text(
-        [person?.data.firstName, person?.data.lastName].filter(Boolean).join(' '),
+        orderedName(person?.data.firstName ?? '', person?.data.lastName ?? '', namesFamilyFirst()),
+        person,
+      );
+    case 'firstNameReading':
+      return text(readingFor(person?.data.firstNameReading ?? '', label), person);
+    case 'lastNameReading':
+      return text(readingFor(person?.data.lastNameReading ?? '', label), person);
+    case 'fullNameReading':
+      return text(
+        readingFor(
+          orderedName(
+            person?.data.firstNameReading ?? '',
+            person?.data.lastNameReading ?? '',
+            namesFamilyFirst(),
+          ),
+          label,
+        ),
         person,
       );
     case 'preferredName':
@@ -459,7 +491,7 @@ export function resolveField(field: FormField, profile: Profile): Resolution {
   const label = normalizeLabel(field.label);
   const key = labelKey(field.label, language);
   if (key) {
-    const found = lookUp(key, items, label, profile.now ?? new Date(), language);
+    const found = lookUp(key, items, label, profile.now ?? new Date(), language, profile);
     if (found) return fit(field, key, found, language);
   }
 

@@ -429,7 +429,7 @@
  },
  "review.problems.title": {
   "uses": [
-   "src/renderer/src/components/applications/review.tsx: t(`review.problems.${kind}`, { text: isolate(text) });",
+   "src/renderer/src/components/applications/review.tsx: t(`review.problems.${kind}`, { text: isolate(shown(kind, text)) });",
    "src/renderer/src/components/applications/review.tsx: <p className=\"font-semibold\">{t(`review.problems.${part}`)}</p>"
   ],
   "note": "A problem Alex found in a written document: the greeting or text names a person (such as 'Dear Ms. Smith') that the job posting doesn't name. {text} is that person's name."
@@ -441,43 +441,43 @@
  },
  "review.problems.resume": {
   "uses": [
-   "src/renderer/src/components/applications/review.tsx: t(`review.problems.${kind}`, { text: isolate(text) });",
+   "src/renderer/src/components/applications/review.tsx: t(`review.problems.${kind}`, { text: isolate(shown(kind, text)) });",
    "src/renderer/src/components/applications/review.tsx: <p className=\"font-semibold\">{t(`review.problems.${part}`)}</p>"
   ]
  },
  "review.problems.letter": {
   "uses": [
-   "src/renderer/src/components/applications/review.tsx: t(`review.problems.${kind}`, { text: isolate(text) });",
+   "src/renderer/src/components/applications/review.tsx: t(`review.problems.${kind}`, { text: isolate(shown(kind, text)) });",
    "src/renderer/src/components/applications/review.tsx: <p className=\"font-semibold\">{t(`review.problems.${part}`)}</p>"
   ]
  },
  "review.problems.number": {
   "uses": [
-   "src/renderer/src/components/applications/review.tsx: t(`review.problems.${kind}`, { text: isolate(text) });",
+   "src/renderer/src/components/applications/review.tsx: t(`review.problems.${kind}`, { text: isolate(shown(kind, text)) });",
    "src/renderer/src/components/applications/review.tsx: <p className=\"font-semibold\">{t(`review.problems.${part}`)}</p>"
   ]
  },
  "review.problems.name": {
   "uses": [
-   "src/renderer/src/components/applications/review.tsx: t(`review.problems.${kind}`, { text: isolate(text) });",
+   "src/renderer/src/components/applications/review.tsx: t(`review.problems.${kind}`, { text: isolate(shown(kind, text)) });",
    "src/renderer/src/components/applications/review.tsx: <p className=\"font-semibold\">{t(`review.problems.${part}`)}</p>"
   ]
  },
  "review.problems.skill": {
   "uses": [
-   "src/renderer/src/components/applications/review.tsx: t(`review.problems.${kind}`, { text: isolate(text) });",
+   "src/renderer/src/components/applications/review.tsx: t(`review.problems.${kind}`, { text: isolate(shown(kind, text)) });",
    "src/renderer/src/components/applications/review.tsx: <p className=\"font-semibold\">{t(`review.problems.${part}`)}</p>"
   ]
  },
  "review.problems.placeholder": {
   "uses": [
-   "src/renderer/src/components/applications/review.tsx: t(`review.problems.${kind}`, { text: isolate(text) });",
+   "src/renderer/src/components/applications/review.tsx: t(`review.problems.${kind}`, { text: isolate(shown(kind, text)) });",
    "src/renderer/src/components/applications/review.tsx: <p className=\"font-semibold\">{t(`review.problems.${part}`)}</p>"
   ]
  },
  "review.problems.entry": {
   "uses": [
-   "src/renderer/src/components/applications/review.tsx: t(`review.problems.${kind}`, { text: isolate(text) });",
+   "src/renderer/src/components/applications/review.tsx: t(`review.problems.${kind}`, { text: isolate(shown(kind, text)) });",
    "src/renderer/src/components/applications/review.tsx: <p className=\"font-semibold\">{t(`review.problems.${part}`)}</p>"
   ]
  },
@@ -488,7 +488,19 @@
  },
  "review.problems.copied": {
   "uses": [
-   "src/renderer/src/components/applications/review.tsx: t(`review.problems.${kind}`, { text: isolate(text) });",
+   "src/renderer/src/components/applications/review.tsx: t(`review.problems.${kind}`, { text: isolate(shown(kind, text)) });",
+   "src/renderer/src/components/applications/review.tsx: <p className=\"font-semibold\">{t(`review.problems.${part}`)}</p>"
+  ]
+ },
+ "review.problems.company": {
+  "uses": [
+   "src/renderer/src/components/applications/review.tsx: t(`review.problems.${kind}`, { text: isolate(shown(kind, text)) });",
+   "src/renderer/src/components/applications/review.tsx: <p className=\"font-semibold\">{t(`review.problems.${part}`)}</p>"
+  ]
+ },
+ "review.problems.language": {
+  "uses": [
+   "src/renderer/src/components/applications/review.tsx: t(`review.problems.${kind}`, { text: isolate(shown(kind, text)) });",
    "src/renderer/src/components/applications/review.tsx: <p className=\"font-semibold\">{t(`review.problems.${part}`)}</p>"
   ]
  },
@@ -736,6 +748,11 @@
    "src/renderer/src/components/applications/review.tsx: {t('review.style.button')}"
   ]
  },
+ "review.country.note": {
+  "uses": [
+   "src/renderer/src/components/applications/review.tsx: {t('review.country.note', { country: countryName(jobCountry, language) })}"
+  ]
+ },
  "files.title": {
   "uses": [
    "src/renderer/src/components/applications/files.tsx: {t('files.title')}"
@@ -968,6 +985,16 @@
  "apply.cheaper.used": {
   "uses": [
    "src/renderer/src/components/applications/cheaper-models.tsx: { onSuccess: () => announce(t('apply.cheaper.used', { model: model.name })) },"
+  ]
+ },
+ "apply.yourself.title": {
+  "uses": [
+   "src/renderer/src/components/applications/apply-agent.tsx: {t('apply.yourself.title')}"
+  ]
+ },
+ "apply.yourself.why": {
+  "uses": [
+   "src/renderer/src/components/applications/apply-agent.tsx: <p className=\"mt-1 text-muted-foreground\">{t('apply.yourself.why')}</p>"
   ]
  },
  "agent.step.working": {
@@ -1438,7 +1465,7 @@
  },
  "track.fillLogCaption": {
   "uses": [
-   "src/renderer/src/components/applications/tracking.tsx: <caption className=\"sr-only\">{t('track.fillLogCaption')}</caption>"
+   "src/renderer/src/components/applications/tracking.tsx: {t('track.fillLogCaption')}"
   ]
  },
  "track.field": {

@@ -158,6 +158,8 @@
     "person": {
       "firstName": "Nama depan",
       "lastName": "Nama belakang",
+      "firstNameReading": "Nama depan (cara baca)",
+      "lastNameReading": "Nama belakang (cara baca)",
       "preferredName": "Nama panggilan",
       "country": "Negara tempat tinggal Anda"
     },

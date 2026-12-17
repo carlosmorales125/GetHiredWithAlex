@@ -328,3 +328,41 @@ describe('the fill guard', () => {
     ).toEqual({ ok: true });
   });
 });
+
+describe('a Japanese form for a job posted in English', () => {
+  const japanese = item('person', {
+    firstName: '花子',
+    lastName: '山田',
+    firstNameReading: 'ハナコ',
+    lastNameReading: 'ヤマダ',
+  });
+  const jp = { items: [japanese], answers: [], now, company: 'Acme', jobCountry: 'JP' as const };
+
+  it('reads the label in Japanese, as the planner does', () => {
+    for (const [label, value] of [
+      ['姓', '山田'],
+      ['セイ', 'ヤマダ'],
+    ]) {
+      expect(
+        checkFill(
+          {
+            field: { label: label!, type: 'text' },
+            value: value!,
+            source: { kind: 'personal', itemIds: [japanese.id] },
+          },
+          { ...jp, language: 'en' },
+        ),
+        label,
+      ).toEqual({ ok: true });
+    }
+  });
+
+  it('blocks a sensitive Japanese question, whoever gave the value', () => {
+    expect(
+      checkFill(
+        { field: { label: '本籍', type: 'text' }, value: '東京都', source: { kind: 'user' } },
+        { ...jp, language: 'en' },
+      ),
+    ).toMatchObject({ ok: false, reason: 'left_to_person' });
+  });
+});

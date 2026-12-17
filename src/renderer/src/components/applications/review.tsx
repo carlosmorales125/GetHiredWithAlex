@@ -552,15 +552,23 @@ export function ReviewDocuments({
 
 /**
  * For a job in a country whose resumes often hold a photo or date of birth: Alex leaves these out,
- * since it never keeps them, and says so.
+ * since it never keeps them, and says so. Where employers expect them, the exported resume has a
+ * labelled empty space for each, which the note names.
  */
 function Conventions({ jobCountry }: { jobCountry: CountryCode | null }) {
   const { t } = useTranslation('applications');
   const { language } = useAppearance();
-  if (!resumeConventions(jobCountry).note || jobCountry === null) return null;
+  const { note, spots } = resumeConventions(jobCountry);
+  if (!note || jobCountry === null) return null;
+  const country = countryName(jobCountry, language);
   return (
     <p className="mt-2" data-testid="country-conventions">
-      {t('review.country.note', { country: countryName(jobCountry, language) })}
+      {spots.length > 0
+        ? t('review.country.spots', {
+            country,
+            spots: spots.length === 1 ? spots[0] : 'both',
+          })
+        : t('review.country.note', { country })}
     </p>
   );
 }

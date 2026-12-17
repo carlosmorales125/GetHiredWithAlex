@@ -6,7 +6,7 @@ import type { PageButton, PageField } from '../mcp/snapshot';
 import { normalizeQuestion } from '../services/answer-bank-service';
 import { normalizeLabel, YES_NO } from './field-labels';
 import { resolveField, type FormField } from './resolve';
-import { yourselfReason } from './yourself';
+import { labelLanguage, yourselfReason } from './yourself';
 
 /** The page the agent is on, as Alex's code read it. */
 export interface PageState {
@@ -169,6 +169,17 @@ export function planPage(input: {
 
   for (const field of page.fields) {
     const key = questionKey(field.label);
+    // Before any answer or upload, even one the user gave: the person fills it in, in the
+    // browser (a 写真 upload is their own photo). Listed even when the page already filled it,
+    // so the person checks what is there.
+    const language = labelLanguage(field.label, setup.language, profile.jobCountry);
+    if (
+      field.kind !== 'password' &&
+      yourselfReason(field.label, language, profile.jobCountry, { field: formFieldOf(field) })
+    ) {
+      yourself.push(field.label);
+      continue;
+    }
     if (field.kind === 'file') {
       const file = fileFor(field.label);
       const done = uploaded.includes(`${page.url}|${key}`);
@@ -186,14 +197,6 @@ export function planPage(input: {
       continue;
     }
     if (field.kind !== 'value') continue;
-    // Before any answer, even one the user gave: the person fills it in, in the browser. Listed
-    // even when the page already filled it, so the person checks what is there.
-    if (
-      yourselfReason(field.label, setup.language, profile.jobCountry, { field: formFieldOf(field) })
-    ) {
-      yourself.push(field.label);
-      continue;
-    }
     if (field.filled) continue;
 
     const answer = given[key];

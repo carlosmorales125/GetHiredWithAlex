@@ -165,7 +165,8 @@
       "button": "Escribir la carta con este estilo"
     },
     "country": {
-      "note": "Escrito para un empleo en {country}. Si allí los empleadores esperan una foto o la fecha de nacimiento, añádelas tú; Alex no las incluye."
+      "note": "Escrito para un empleo en {country}. Si allí los empleadores esperan una foto o la fecha de nacimiento, añádelas tú; Alex no las incluye.",
+      "spots": "{spots, select, photo {Escrito para un empleo en {country}, donde los empleadores esperan una foto en el currículum. Tu currículum tiene un espacio vacío con su etiqueta para ella; añádela tú en el archivo de Word.} dateOfBirth {Escrito para un empleo en {country}, donde los empleadores esperan la fecha de nacimiento en el currículum. Tu currículum tiene un espacio vacío con su etiqueta para ella; añádela tú en el archivo de Word.} other {Escrito para un empleo en {country}, donde los empleadores esperan una foto y la fecha de nacimiento en el currículum. Tu currículum tiene un espacio vacío con su etiqueta para cada una; añádelas tú en el archivo de Word.}}"
     }
   },
   "files": {

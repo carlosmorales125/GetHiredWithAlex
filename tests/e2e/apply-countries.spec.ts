@@ -1,0 +1,199 @@
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { basename, join } from 'node:path';
+import type { Page } from '@playwright/test';
+import JSZip from 'jszip';
+import { findBrowser } from '../../src/main/mcp/browsers';
+import { startModelServer, type ModelServer } from '../fixtures/local-server';
+import { startMockAts } from '../fixtures/mock-ats';
+import { readPdfRuns } from '../fixtures/pdf-text';
+import { expect, root, test } from './app';
+import { showTheme, violationsOn } from './layout';
+import { acmeJob, developer, fits, tailored, acmeLetter as letter } from './sample';
+
+// One row per country: its form at `/<code>/apply` on the mock site, filled in a real browser.
+test.setTimeout(240_000);
+
+let models: ModelServer;
+let site: Awaited<ReturnType<typeof startMockAts>>;
+test.beforeEach(async () => {
+  models = await startModelServer();
+  site = await startMockAts();
+});
+test.afterEach(async () => {
+  await models.close();
+  await site.close();
+});
+
+const env = () => ({
+  ALEX_OLLAMA_URL: models.url,
+  ALEX_PRIVATE_PAGES: '1',
+  ALEX_AGENT_HEADLESS: '1',
+});
+
+/** Someone in Tokyo, with the name's reading, who once saved US equal-opportunity answers. */
+const japaneseProfile = [
+  {
+    kind: 'person',
+    data: {
+      firstName: '花子',
+      lastName: '山田',
+      firstNameReading: 'ハナコ',
+      lastNameReading: 'ヤマダ',
+    },
+  },
+  { kind: 'email', data: { address: 'hanako.yamada@example.com', primary: true } },
+  { kind: 'phone', data: { number: '+81 90-1234-5678', primary: true } },
+  {
+    kind: 'address',
+    data: {
+      street: '千代田',
+      number: '1-1',
+      unit: '千代田ハイツ101',
+      city: '千代田区',
+      region: '東京都',
+      postalCode: '100-0001',
+      country: 'JP',
+    },
+  },
+  { kind: 'eeo', data: { gender: 'female', ethnicity: 'asian' } },
+];
+
+const japaneseJob = JSON.stringify({
+  ...JSON.parse(acmeJob),
+  company: 'Acme Japan',
+  location: 'Tokyo',
+});
+
+/** Your details, a resume, the Japanese job, and its documents approved. */
+async function documentsApproved(page: Page, atReview?: () => Promise<void>) {
+  await page.evaluate(async (items) => {
+    await window.api.settings.set({ use_local: true, use_openrouter: false });
+    for (const item of items) await window.api.personal.add(item as never);
+  }, japaneseProfile);
+  models.state.answers = [developer, japaneseJob];
+  await page.getByRole('navigation').getByRole('button', { name: 'Resumes' }).click();
+  await page
+    .locator('input[type=file]')
+    .setInputFiles(join(root, 'tests/fixtures/resumes/developer.docx'));
+  await expect(page.getByText(/^Ready/)).toHaveCount(1);
+  await page.getByRole('navigation').getByRole('button', { name: 'Jobs' }).click();
+  await page.getByLabel('Links to job postings').fill(`${site.url}/jp/jobs/1`);
+  await page.getByRole('button', { name: 'Add jobs' }).click();
+  await expect(page.getByText('Ready', { exact: true })).toBeVisible();
+  models.state.answers = [fits, tailored, letter];
+  await page.getByRole('button', { name: 'Prepare documents Senior Engineer' }).click();
+  await expect(page.getByRole('heading', { name: 'Check your documents' })).toBeVisible();
+  await atReview?.();
+  await page.getByRole('button', { name: 'Approve documents' }).click();
+  await expect(page.getByRole('region', { name: 'Apply' })).toContainText(
+    'Alex never sends an application.',
+  );
+}
+
+test.describe('Japan', () => {
+  test('fills a Japanese form and leaves ID and sensitive fields', async ({ launch }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await documentsApproved(page);
+    const before = models.chats.length;
+    const apply = page.getByRole('region', { name: 'Apply' });
+    await apply.getByRole('button', { name: 'Apply for this job' }).click();
+    await apply.getByRole('button', { name: 'Fill it for me' }).click();
+
+    await expect(apply).toContainText('Alex stopped before sending.', { timeout: 120_000 });
+    const table = apply.getByRole('table');
+    for (const value of ['山田', '花子', 'ヤマダ', 'ハナコ', '100-0001', '千代田ハイツ101']) {
+      await expect(table).toContainText(value);
+    }
+    const yourself = apply.getByRole('list', { name: 'Fill these in yourself before you send' });
+    await expect(yourself.getByRole('listitem')).toHaveText([
+      'マイナンバー',
+      '生年月日',
+      '性別',
+      '本籍',
+      '写真',
+    ]);
+    for (const theme of ['light', 'dark'] as const) {
+      await showTheme(page, theme);
+      expect(await violationsOn(page), theme).toEqual([]);
+    }
+    await page.evaluate(() => window.api.settings.set({ ui_language: 'ar' }));
+    await expect.poll(() => page.evaluate(() => document.documentElement.dir)).toBe('rtl');
+    await expect(
+      page.getByRole('main').getByRole('listitem').filter({ hasText: 'マイナンバー' }),
+    ).toBeVisible();
+    for (const theme of ['light', 'dark'] as const) {
+      await showTheme(page, theme);
+      expect(await violationsOn(page), `${theme}, right to left`).toEqual([]);
+    }
+
+    // What the form in the browser holds: the name, its reading and the address in parts, and
+    // nothing for the person's own.
+    await expect.poll(() => site.state.forms.jp.building).toBe('千代田ハイツ101');
+    expect(site.state.forms.jp).toMatchObject({
+      sei: '山田',
+      mei: '花子',
+      seiKana: 'ヤマダ',
+      meiKana: 'ハナコ',
+      email: 'hanako.yamada@example.com',
+      postal: '100-0001',
+      prefecture: '東京都',
+      city: '千代田区',
+      banchi: '1-1',
+      myNumber: '',
+      dob: '',
+      gender: '',
+      honseki: '',
+    });
+    expect(site.state.forms.jp.phone?.replace(/\D/g, '')).toContain('9012345678');
+    expect(site.state.submitted).toBe(false);
+    // Nothing was drafted, so no model saw the form.
+    expect(models.chats.length - before).toBe(0);
+  });
+
+  test('resume for a Japanese job has photo and birth date spots', async ({ launch }) => {
+    const { app, page } = await launch(env());
+    // The review says the resume has a space for each, for the person to fill in.
+    await documentsApproved(page, async () => {
+      await expect(page.getByTestId('country-conventions')).toHaveText(
+        'Written for a job in Japan, where employers expect a photo and date of birth on a resume. ' +
+          'Your resume has a labeled empty space for each; add them yourself in the Word file.',
+      );
+    });
+    const userData = await app.evaluate(({ app: electron }) => electron.getPath('userData'));
+    // Main writes the four files once the documents are approved.
+    const files = join(userData, 'files');
+    const listed = () => {
+      const name = existsSync(files)
+        ? readdirSync(files).find((folder) => folder.startsWith('Acme_Japan_'))
+        : undefined;
+      return name ? readdirSync(join(files, name)).map((file) => join(files, name, file)) : [];
+    };
+    await expect.poll(() => listed().filter((file) => /\.(pdf|docx)$/.test(file))).toHaveLength(4);
+    const named = (kind: RegExp, extension: string) => {
+      const path = listed().find(
+        (file) => kind.test(basename(file)) && file.endsWith(`.${extension}`),
+      );
+      expect(path, listed().join(', ')).toBeDefined();
+      return readFileSync(path!);
+    };
+
+    // The Word file: a labelled box for the photo, a labelled line for the date of birth.
+    const docx = await JSZip.loadAsync(named(/Resume/, 'docx'));
+    const xml = await docx.file('word/document.xml')!.async('string');
+    expect(xml).toContain('Photo');
+    expect(xml).toContain('Date of birth');
+    // The PDF too.
+    const pdf = named(/Resume/, 'pdf');
+    const text = readPdfRuns(pdf).flat().join(' ');
+    expect(text).toContain('Photo');
+    expect(text).toContain('Date of birth');
+    // The letter has neither.
+    const letterXml = await (
+      await JSZip.loadAsync(named(/Letter/i, 'docx'))
+    )
+      .file('word/document.xml')!
+      .async('string');
+    expect(letterXml).not.toContain('Date of birth');
+  });
+});

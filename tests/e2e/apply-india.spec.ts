@@ -121,8 +121,8 @@ test('fills an Indian form and leaves ID and sensitive fields', async ({ launch 
   }
 
   // What the form in the browser holds: the usual fields filled, the person's own left empty.
-  await expect.poll(() => site.state.indian.pin).toBe('560001');
-  expect(site.state.indian).toMatchObject({
+  await expect.poll(() => site.state.forms.in.pin).toBe('560001');
+  expect(site.state.forms.in).toMatchObject({
     state: 'Karnataka',
     notice: '30 days',
     ctc: '18 LPA',
@@ -133,7 +133,7 @@ test('fills an Indian form and leaves ID and sensitive fields', async ({ launch 
     dob: '',
     gender: '',
   });
-  expect(site.state.indian.mobile?.replace(/\D/g, '')).toContain('9845012345');
+  expect(site.state.forms.in.mobile?.replace(/\D/g, '')).toContain('9845012345');
   expect(site.state.submitted).toBe(false);
   // Nothing was drafted, so no model saw the form.
   expect(models.chats.length - before).toBe(0);

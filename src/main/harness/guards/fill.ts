@@ -13,6 +13,7 @@ import {
 import {
   holdsOtherSensitive,
   isSensitiveLabel,
+  labelLanguage,
   onlyYesNo,
   yourselfReason,
 } from '../../fill/yourself';
@@ -76,8 +77,9 @@ const block = (reason: Extract<FillCheck, { ok: false }>['reason']): FillCheck =
  */
 export function checkFill(fill: Fill, context: FillContext): FillCheck {
   const { field, value, source } = fill;
-  const language = context.language ?? 'en';
   const jobCountry = context.jobCountry ?? null;
+  // As `resolveField` reads the label, so the planner and the guard agree.
+  const language = labelLanguage(field.label, context.language ?? 'en', jobCountry);
   const phones = context.items.flatMap((item) =>
     item.kind === 'phone' ? [(item.data as PersonalData<'phone'>).number] : [],
   );

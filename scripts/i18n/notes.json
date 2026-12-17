@@ -1,4 +1,5 @@
 {
+  "applications:review.country.spots": "Shown at the review of documents for a job in a country whose employers expect a photo and/or date of birth on a resume (Japan). The exported resume (PDF and Word) has a labeled empty box or line for each; the user fills it in. Keep the select: photo, dateOfBirth, other (both).",
   "common:nav.label": "Accessible name of the main navigation landmark (the list of screens), read by screen readers: 'Main'.",
   "jobs:queue.resume": "A verb on a button: go on with the paused queue. Not the document.",
   "menu:tray.resume": "A verb in the tray menu: go on with the paused queue. Not the document.",

@@ -2,6 +2,7 @@ import { COUNTRY_PACKS, type CountryCode, type CountryPack } from '@shared/count
 import type { LanguageCode } from '@shared/languages';
 import { FIELD_LABELS, fieldKey, holds, normalizeLabel, YES_NO } from './field-labels';
 import type { FormField } from './resolve';
+import { scriptOf } from '../harness/guards/script';
 
 /** Why Alex leaves a field to the person: an ID number, or a sensitive question. */
 export type YourselfReason = 'id' | 'sensitive';
@@ -523,4 +524,21 @@ export function yourselfReason(
     if (key && US_EQUAL_OPPORTUNITY.has(key)) return 'sensitive';
   }
   return null;
+}
+
+/**
+ * The language a form field's label is written in: the posting's, unless the label is in a script
+ * that language doesn't use and one of the job country's form languages does, such as a Japanese
+ * form (姓, セイ) for a job posted in English. Latin labels stay in the posting's language.
+ */
+export function labelLanguage(
+  label: string,
+  language: LanguageCode,
+  jobCountry: CountryCode | null,
+  packs: Packs = COUNTRY_PACKS,
+): LanguageCode {
+  const inScript = (code: LanguageCode) => scriptOf(code)?.test(label) ?? false;
+  if (inScript(language)) return language;
+  const pack = jobCountry !== null && Object.hasOwn(packs, jobCountry) ? packs[jobCountry] : null;
+  return pack?.formLanguages.find((code) => code !== language && inScript(code)) ?? language;
 }

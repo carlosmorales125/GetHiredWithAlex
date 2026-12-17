@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { COUNTRY_PACKS, type CountryPack } from '@shared/countries';
-import { isIdLabel, yourselfReason } from '../../src/main/fill/yourself';
+import { isIdLabel, labelLanguage, yourselfReason } from '../../src/main/fill/yourself';
 import { commonFields, fieldsIn } from '../fixtures/forms/common-fields';
 
 const EEO = new Set(['gender', 'ethnicity', 'disability', 'veteran']);
@@ -118,5 +118,20 @@ describe('a question asked in kana', () => {
   it('is still the question under the kana marker', () => {
     expect(yourselfReason('性別（カナ）', 'ja', 'JP')).toBe('sensitive');
     expect(yourselfReason('性別（フリガナ）', 'ja', null)).toBe('sensitive');
+  });
+});
+
+describe('labelLanguage', () => {
+  it("reads a label in the job country's script in that form language", () => {
+    expect(labelLanguage('姓', 'en', 'JP')).toBe('ja');
+    expect(labelLanguage('建物名・部屋番号', 'en', 'JP')).toBe('ja');
+    expect(labelLanguage('आधार संख्या', 'en', 'IN')).toBe('hi');
+  });
+
+  it("keeps the posting's language for Latin labels, its own script and other countries", () => {
+    expect(labelLanguage('Email', 'en', 'JP')).toBe('en');
+    expect(labelLanguage('姓', 'ja', 'JP')).toBe('ja');
+    expect(labelLanguage('姓', 'en', 'US')).toBe('en');
+    expect(labelLanguage('姓', 'en', null)).toBe('en');
   });
 });

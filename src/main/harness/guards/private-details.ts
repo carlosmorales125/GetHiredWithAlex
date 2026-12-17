@@ -1,4 +1,5 @@
 import type { KnownValue } from '@shared/personal';
+import { isIdLabel } from '../../fill/yourself';
 /**
  * Keeps contact details and other private facts away from AI models, whichever model is used. The
  * model sees `{{phone_1}}`, and the real value is put back on this computer.
@@ -442,9 +443,13 @@ export function hideForModel<T>(value: T, known: readonly KnownValue[]) {
   };
 }
 
-/** Questions about what Alex never keeps: government IDs, dates of birth, payment, passwords. */
+/**
+ * Questions about what Alex never keeps: government IDs, dates of birth, payment, passwords. A
+ * secret PIN, but not a postal PIN code ("PIN code", "Pincode", "Postal PIN"). The country packs'
+ * ID labels are checked too, in `isNeverKept`.
+ */
 const NEVER_KEPT_QUESTION =
-  /social security|\bssn\b|national (?:id|insurance)|\bid (?:card|number)|passport|tax (?:id|number)|\b(?:tin|itin|nin)\b|date of birth|birth ?date|\bd\.?o\.?b\b|password|passcode|\bpin\b|card number|credit card|debit card|\bcvv\b|\bcvc\b|bank account|account number|routing number|\biban\b|\bswift\b|fecha de nacimiento|contraseña|seguridad social|date de naissance|mot de passe|geburtsdatum|passwort|data de nascimento|senha|出生日期|密码|身份证|生年月日|パスワード|マイナンバー|जन्म ?तिथि|पासवर्ड|आधार/iu;
+  /social security|\bssn\b|national (?:id|insurance)|\bid (?:card|number)|passport|tax (?:id|number)|\b(?:tin|itin|nin)\b|date of birth|birth ?date|\bd\.?o\.?b\b|password|passcode|(?<!postal[\s-]?)\bpin\b(?![\s-]?code)|card number|credit card|debit card|\bcvv\b|\bcvc\b|bank account|account number|routing number|\biban\b|\bswift\b|fecha de nacimiento|contraseña|seguridad social|date de naissance|mot de passe|geburtsdatum|passwort|data de nascimento|senha|出生日期|密码|身份证|生年月日|パスワード|マイナンバー|जन्म ?तिथि|पासवर्ड|आधार/iu;
 const SSN = /\b\d{3}-\d{2}-\d{4}\b/;
 const CARD = /\b(?:\d[ -]?){13,19}\b/g;
 
@@ -460,8 +465,14 @@ function luhn(digits: string): boolean {
 }
 
 /** Whether a question or its answer is something Alex never keeps. */
-export function isNeverKept(question: string, answer: string): boolean {
+export function isNeverKept(
+  question: string,
+  answer: string,
+  /** `packIds: false` when the caller checks the country packs' ID labels itself, with the field. */
+  options: { packIds?: boolean } = {},
+): boolean {
   if (NEVER_KEPT_QUESTION.test(question)) return true;
+  if ((options.packIds ?? true) && isIdLabel(question)) return true;
   if (SSN.test(answer)) return true;
   return [...answer.matchAll(CARD)].some(([found]) => luhn(found.replace(/\D/g, '')));
 }

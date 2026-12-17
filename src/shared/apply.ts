@@ -107,6 +107,8 @@ export const applyQuestionSchema = z.discriminatedUnion('kind', [
     kind: z.literal('review_before_submit'),
     reason: z.enum(REVIEW_REASONS),
     fills: z.array(fillEntrySchema),
+    /** Labels of the fields the person fills in themselves, such as ID numbers. */
+    yourself: z.array(z.string()).default([]),
   }),
 ]);
 export type ApplyQuestion = z.infer<typeof applyQuestionSchema>;

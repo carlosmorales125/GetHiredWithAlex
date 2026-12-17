@@ -1,3 +1,4 @@
+import type { CountryCode } from '@shared/countries';
 import type { LanguageCode } from '@shared/languages';
 import type { PersonalData, PersonalItem, SavedAnswer } from '@shared/personal';
 import { labelKey } from '../../fill/field-labels';
@@ -8,6 +9,7 @@ import {
   type FillSource,
   type FormField,
 } from '../../fill/resolve';
+import { yourselfReason } from '../../fill/yourself';
 import { yearsFromJobs, YEARS_RULE } from '../../personal/years';
 import { normalizeQuestion } from '../../services/answer-bank-service';
 import { isNeverKept } from './private-details';
@@ -30,6 +32,8 @@ export interface FillContext {
   /** The company the form is for, so an answer saved for another company isn't used. */
   company?: string | null;
   language?: LanguageCode;
+  /** The country the job is in. Null or missing: unknown, which is not the US. */
+  jobCountry?: CountryCode | null;
   now?: Date;
 }
 
@@ -39,6 +43,9 @@ export type FillCheck =
       ok: false;
       reason:
         | 'never_kept'
+        /** A question the person answers on this form: a US equal-opportunity question on a
+         * form for a job outside the US, or the job country's own sensitive questions. */
+        | 'left_to_person'
         | 'no_source'
         | 'not_an_option'
         | 'eeo_not_chosen'
@@ -64,7 +71,13 @@ const block = (reason: Extract<FillCheck, { ok: false }>['reason']): FillCheck =
 export function checkFill(fill: Fill, context: FillContext): FillCheck {
   const { field, value, source } = fill;
   const language = context.language ?? 'en';
-  if (isNeverKept(field.label, value)) return block('never_kept');
+  const jobCountry = context.jobCountry ?? null;
+  if (isNeverKept(field.label, value, { packIds: false })) return block('never_kept');
+  // The country packs' ID numbers (not a yes or no choice), and sensitive questions the person
+  // answers on this form, whoever the value came from.
+  const yourself = yourselfReason(field.label, language, jobCountry, { field });
+  if (yourself === 'id') return block('never_kept');
+  if (yourself === 'sensitive') return block('left_to_person');
   if (!source || typeof source !== 'object' || !SOURCES.has(source.kind)) return block('no_source');
   const notAnOption = CHOICES.has(field.type) && !(field.options ?? []).includes(value);
 
@@ -126,6 +139,7 @@ export function checkFill(fill: Fill, context: FillContext): FillCheck {
         items,
         bank: () => null,
         language,
+        jobCountry,
         ...(context.now ? { now: context.now } : {}),
       });
       return again.kind === 'fill' && same(again.value, value)

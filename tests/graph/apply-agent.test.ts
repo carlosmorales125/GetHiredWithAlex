@@ -34,6 +34,7 @@ const acme = item('answer', {
 const setup = (more: Partial<FillSetup> = {}): FillSetup => ({
   company: 'Acme',
   language: 'en',
+  jobCountry: 'US',
   files: { resume: '/docs/Alex/acme/resume.pdf', cover_letter: '/docs/Alex/acme/letter.pdf' },
   items: [...fullProfile, acme],
   answers: [],
@@ -133,6 +134,42 @@ describe('the browser agent', () => {
       payload: { result: { mode: 'agent', outcome: 'submitted' } },
     });
     expect(log.closed).toBe(1);
+  });
+
+  it('fields to fill yourself are listed at the review', async () => {
+    const pages = mockSite();
+    pages[1]!.fields.push({
+      ref: 'e13',
+      role: 'textbox',
+      name: 'Social Security Number',
+      required: true,
+    });
+    const { start, log } = run({ pages });
+    await start();
+    // Nothing asked: the review is the only question.
+    expect(questions().map(({ kind }) => kind)).toEqual(['review_before_submit']);
+    expect(log.typed).toContainEqual({ ref: 'e3', text: 'maya.okafor@example.com' });
+    expect(log.typed.some(({ ref }) => ref === 'e13')).toBe(false);
+    const review = question() as Extract<ApplyQuestion, { kind: 'review_before_submit' }>;
+    expect(review.yourself).toEqual(['Social Security Number']);
+    expect(review.fills.some(({ label }) => label === 'Social Security Number')).toBe(false);
+  });
+
+  it('leaves equal-opportunity questions to the person on a form for a job outside the US', async () => {
+    for (const jobCountry of ['IN', null]) {
+      events = [];
+      runId = randomUUID();
+      const { start, log } = run();
+      await start(setup({ jobCountry }));
+      expect(questions().map(({ kind }) => kind)).toEqual(['review_before_submit']);
+      const review = question() as Extract<ApplyQuestion, { kind: 'review_before_submit' }>;
+      expect(review.yourself).toEqual(['Gender', 'Veteran Status']);
+      expect(review.fills.some(({ label }) => label === 'Gender')).toBe(false);
+      // Nothing chosen in either list.
+      expect(log.calls.some(({ args }) => args.target === 'e40' || args.target === 'e41')).toBe(
+        false,
+      );
+    }
   });
 
   it('asks for a required answer it lacks, uses it, and never asks for it again in the run', async () => {

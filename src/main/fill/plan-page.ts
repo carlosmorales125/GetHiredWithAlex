@@ -6,6 +6,7 @@ import type { PageButton, PageField } from '../mcp/snapshot';
 import { normalizeQuestion } from '../services/answer-bank-service';
 import { normalizeLabel, YES_NO } from './field-labels';
 import { resolveField, type FormField } from './resolve';
+import { yourselfReason } from './yourself';
 
 /** The page the agent is on, as Alex's code read it. */
 export interface PageState {
@@ -33,8 +34,11 @@ export interface Given {
   source: 'user' | 'draft';
 }
 
-/** What happens next on this page. `skipped` lists the optional fields Alex has no answer for. */
-export type PagePlan = { skipped: string[]; kept: Kept[] } & (
+/**
+ * What happens next on this page. `skipped` lists the optional fields Alex has no answer for;
+ * `yourself` the fields the person fills in themselves, such as ID numbers, never planned or asked.
+ */
+export type PagePlan = { skipped: string[]; kept: Kept[]; yourself: string[] } & (
   | { next: 'act'; plan: Planned[] }
   | { next: 'draft'; questions: string[] }
   | { next: 'review_drafts' }
@@ -143,7 +147,8 @@ export function planPage(input: {
   const filledBefore = input.filledBefore ?? false;
   const skipped: string[] = [];
   const kept: Kept[] = [];
-  const notes = { skipped, kept };
+  const yourself: string[] = [];
+  const notes = { skipped, kept, yourself };
   const words = [page.title ?? '', ...page.outline, ...page.buttons.map(({ name }) => name)];
   if (words.some((text) => CAPTCHA.test(text)))
     return { next: 'takeover', reason: 'captcha', ...notes };
@@ -159,6 +164,7 @@ export function planPage(input: {
     items: setup.items as PersonalItem[],
     bank: bankFor(setup.answers, setup.company),
     language: setup.language,
+    jobCountry: setup.jobCountry ?? null,
   };
 
   for (const field of page.fields) {
@@ -179,7 +185,16 @@ export function planPage(input: {
       }
       continue;
     }
-    if (field.kind !== 'value' || field.filled) continue;
+    if (field.kind !== 'value') continue;
+    // Before any answer, even one the user gave: the person fills it in, in the browser. Listed
+    // even when the page already filled it, so the person checks what is there.
+    if (
+      yourselfReason(field.label, setup.language, profile.jobCountry, { field: formFieldOf(field) })
+    ) {
+      yourself.push(field.label);
+      continue;
+    }
+    if (field.filled) continue;
 
     const answer = given[key];
     if ((tries[key] ?? 0) >= 2) {
@@ -234,6 +249,9 @@ export function planPage(input: {
       case 'ask':
         if (field.required) ask ??= { next: 'ask', field, reason: resolution.reason, ...notes };
         else skipped.push(field.label);
+        break;
+      case 'yourself':
+        yourself.push(field.label);
         break;
     }
   }

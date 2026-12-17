@@ -15,7 +15,7 @@ const why: SavedAnswer = {
   updatedAt: 0,
 };
 const bank = (question: string) => (question === why.question ? why : null);
-const profile = { items: fullProfile, bank, language: 'en' as const, now };
+const profile = { items: fullProfile, bank, language: 'en' as const, now, jobCountry: 'US' };
 const fill = (result: Resolution) => {
   if (result.kind !== 'fill') throw new Error(`${result.kind}: ${JSON.stringify(result)}`);
   return result;
@@ -76,7 +76,7 @@ describe('answering a form from Your details', () => {
   );
 
   it('asks when Your details have no answer, and never guesses', () => {
-    const empty = { items: [], bank: () => null, language: 'en' as const, now };
+    const empty = { items: [], bank: () => null, language: 'en' as const, now, jobCountry: 'US' };
     expect(resolveField({ label: 'First name', type: 'text' }, empty)).toMatchObject({
       kind: 'ask',
       reason: 'missing',
@@ -102,6 +102,54 @@ describe('answering a form from Your details', () => {
     });
     // Never typed into a free text field.
     expect(resolveField({ label: 'Gender', type: 'text' }, profile)).toMatchObject({ kind: 'ask' });
+  });
+
+  it('answers equal-opportunity questions from the US answers only on US forms', () => {
+    const gender = {
+      label: 'Gender',
+      type: 'select' as const,
+      options: ['Male', 'Female', 'Prefer not to say'],
+    };
+    const chose = { ...profile, items: [item('eeo', { gender: 'female' })] };
+    expect(resolveField(gender, { ...chose, jobCountry: 'IN' })).toEqual({
+      kind: 'yourself',
+      reason: 'sensitive',
+    });
+    expect(resolveField(gender, { ...chose, jobCountry: null })).toEqual({
+      kind: 'yourself',
+      reason: 'sensitive',
+    });
+    expect(fill(resolveField(gender, { ...chose, jobCountry: 'US' })).value).toBe('Female');
+  });
+
+  it('leaves ID numbers to the person, even with a saved answer or one of their own', () => {
+    const ssn = { label: 'Social Security Number', type: 'text' as const };
+    const own = item('custom', { question: 'Social Security Number', answer: '123-45-6789' });
+    const saved = () => ({ ...why, question: 'Social Security Number', answer: '123-45-6789' });
+    for (const jobCountry of ['US', 'IN', null]) {
+      expect(
+        resolveField(ssn, { ...profile, items: [...fullProfile, own], bank: saved, jobCountry }),
+      ).toEqual({ kind: 'yourself', reason: 'id' });
+    }
+  });
+
+  it('answers a yes or no question about a license from a saved answer', () => {
+    const question = "Do you have a valid driver's license?";
+    const saved = () => ({ ...why, question, answer: 'Yes', company: null });
+    expect(
+      fill(
+        resolveField(
+          { label: question, type: 'radio', options: ['Yes', 'No'] },
+          {
+            ...profile,
+            bank: saved,
+          },
+        ),
+      ).value,
+    ).toBe('Yes');
+    expect(
+      resolveField({ label: "Driver's license number", type: 'text' }, { ...profile, bank: saved }),
+    ).toEqual({ kind: 'yourself', reason: 'id' });
   });
 
   it('answers for the country the question names', () => {

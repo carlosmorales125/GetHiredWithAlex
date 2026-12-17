@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import {
   hideContacts,
   hideDetails,
+  isNeverKept,
   removeForbidden,
 } from '../../src/main/harness/guards/private-details';
 
@@ -273,5 +274,24 @@ describe('hideContacts', () => {
     expect(restore({ said: ['Write to {{email_1}}', '{{link_1}}', '{{phone_9}}'] })).toEqual({
       said: ['Write to dana.lee@example.com', 'https://trailhead.example.org/map', ''],
     });
+  });
+});
+
+describe('isNeverKept', () => {
+  it('keeps a secret PIN out, but not a postal PIN code', () => {
+    expect(isNeverKept('PIN', '')).toBe(true);
+    expect(isNeverKept('Your card PIN', '')).toBe(true);
+    expect(isNeverKept('PIN code', '')).toBe(false);
+    expect(isNeverKept('Pincode', '')).toBe(false);
+    expect(isNeverKept('PIN-code', '')).toBe(false);
+    expect(isNeverKept('Postal PIN code', '')).toBe(false);
+    expect(isNeverKept('Postal PIN', '')).toBe(false);
+    expect(isNeverKept('पिन कोड', '')).toBe(false);
+  });
+
+  it("knows every country pack's ID numbers", () => {
+    expect(isNeverKept("Driver's license number", '')).toBe(true);
+    expect(isNeverKept('Individual Taxpayer Identification Number', '')).toBe(true);
+    expect(isNeverKept('Email', 'maya@example.com')).toBe(false);
   });
 });

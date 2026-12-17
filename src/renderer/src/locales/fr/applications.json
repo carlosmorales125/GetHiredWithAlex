@@ -217,6 +217,10 @@
       "cost": "environ {cost} par candidature",
       "use": "Utiliser pour remplir les formulaires",
       "used": "Alex remplit maintenant les formulaires avec {model}."
+    },
+    "yourself": {
+      "title": "Remplissez ces champs vous-même avant d’envoyer",
+      "why": "Alex ne remplit pas les numéros d’identité, les dates de naissance ni les réponses de ce type."
     }
   },
   "agent": {

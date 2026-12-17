@@ -193,7 +193,7 @@ export const acmeJob = JSON.stringify({
   ...emptyJob(),
   company: 'Acme',
   title: 'Senior Engineer',
-  location: 'Atlanta',
+  location: 'Atlanta, GA',
   responsibilities: [
     'Design and run the services that plan freight routes for thousands of trucks every day.',
   ],

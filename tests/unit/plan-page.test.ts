@@ -7,6 +7,7 @@ import { fullProfile, item } from '../fixtures/forms/common-fields';
 const setup: FillSetup = {
   company: 'Acme',
   language: 'en',
+  jobCountry: 'US',
   files: { resume: '/docs/resume.pdf', cover_letter: '/docs/letter.pdf' },
   items: fullProfile,
   answers: [],
@@ -235,6 +236,63 @@ describe('planning a page in code', () => {
         given: { 'badge number': { value: null, source: 'user' } },
       }).next,
     ).toBe('act');
+  });
+
+  it('leaves ID numbers and sensitive questions to the person: never planned, never asked', () => {
+    const ssn = field('e1', 'Social Security Number', { required: true });
+    const email = field('e2', 'Email', { required: true });
+    const gender = field('e3', 'Gender', {
+      type: 'select',
+      options: ['Female', 'Male', 'Decline to self-identify'],
+    });
+    const plan = (jobCountry: FillSetup['jobCountry'], given = {}) =>
+      planPage({
+        page: page([ssn, email, gender]),
+        setup: { ...setup, jobCountry },
+        given,
+        drafted: {},
+        tries: {},
+        uploaded: [],
+      });
+    const us = plan('US');
+    expect(us).toMatchObject({ next: 'act', yourself: ['Social Security Number'] });
+    expect(us.next === 'act' && us.plan.map(({ label }) => label)).toEqual(['Email', 'Gender']);
+    for (const jobCountry of ['IN', null, undefined]) {
+      const other = plan(jobCountry);
+      expect(other).toMatchObject({ next: 'act', yourself: ['Social Security Number', 'Gender'] });
+      expect(other.next === 'act' && other.plan.map(({ label }) => label)).toEqual(['Email']);
+    }
+    // Not even an answer the user gave in this run is typed.
+    const given = {
+      [questionKey('Social Security Number')]: { value: '123-45-6789', source: 'user' as const },
+    };
+    const again = plan('US', given);
+    expect(again.next === 'act' && again.plan.map(({ label }) => label)).toEqual([
+      'Email',
+      'Gender',
+    ]);
+    expect(again.yourself).toEqual(['Social Security Number']);
+  });
+
+  it('lists a field to fill yourself that is already filled, and never touches it', () => {
+    const ssn = field('e1', 'Social Security Number', { filled: true });
+    const gender = field('e2', 'Gender', {
+      type: 'select',
+      options: ['Female', 'Male', 'Decline to self-identify'],
+      filled: true,
+      chosen: 'Male',
+    });
+    const result = planPage({
+      page: page([ssn, gender]),
+      setup: { ...setup, jobCountry: 'IN' },
+      given: {},
+      drafted: {},
+      tries: {},
+      uploaded: [],
+    });
+    expect(result.yourself).toEqual(['Social Security Number', 'Gender']);
+    expect(result.next === 'act' && result.plan.some(({ check }) => check !== null)).toBe(false);
+    expect(result.kept).toEqual([]);
   });
 
   it('declines demographic questions unless the user chose an answer', () => {

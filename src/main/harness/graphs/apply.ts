@@ -87,6 +87,8 @@ const State = new StateSchema({
   /** Where `plan_step` sends the run. */
   next: z.string().default(''),
   fills: z.array(fillEntrySchema).default([]),
+  /** Labels of the fields the person fills in themselves, on any page so far, once each. */
+  yourself: z.array(z.string()).default([]),
   steps: z.number().default(0),
   cost: z.number().default(0),
   /** Time Alex spent working on the form, in milliseconds; waiting for the user isn't counted. */
@@ -223,22 +225,30 @@ function planStep(state: State, minutes: number) {
       status: 'filled' as const,
     })),
   ]);
+  // The fields the person fills in themselves, from every page, once each.
+  const yourself = [
+    ...state.yourself,
+    ...result.yourself.filter(
+      (label, at, all) => !state.yourself.includes(label) && all.indexOf(label) === at,
+    ),
+  ];
+  const noted = { fills, yourself };
   switch (result.next) {
     case 'act':
-      return { fills, plan: result.plan, next: 'act' };
+      return { ...noted, plan: result.plan, next: 'act' };
     case 'draft':
-      return { fills, questions: result.questions, next: 'draft' };
+      return { ...noted, questions: result.questions, next: 'draft' };
     case 'review_drafts': {
       const questions = (state.page as PageState).fields
         .filter(
           ({ label }) => state.drafted[questionKey(label)] && !state.given[questionKey(label)],
         )
         .map(({ label }) => label);
-      return { fills, questions, next: 'review_drafts' };
+      return { ...noted, questions, next: 'review_drafts' };
     }
     case 'ask':
       return {
-        fills,
+        ...noted,
         asking: {
           label: result.field.label,
           type: result.field.type,
@@ -248,11 +258,11 @@ function planStep(state: State, minutes: number) {
         next: 'ask',
       };
     case 'choose':
-      return { fills, next: 'choose' };
+      return { ...noted, next: 'choose' };
     case 'review':
-      return { fills, review: 'final' as const, next: 'review' };
+      return { ...noted, review: 'final' as const, next: 'review' };
     case 'takeover':
-      return { fills, takeoverReason: result.reason, next: 'takeover' };
+      return { ...noted, takeoverReason: result.reason, next: 'takeover' };
   }
 }
 
@@ -368,6 +378,7 @@ export function buildApply({ openJob, browser, modelFor, retry, spent, secrets }
             answers: setup.answers,
             company: setup.company,
             language: setup.language,
+            jobCountry: setup.jobCountry ?? null,
           });
           if (!fill.ok) {
             const field = page.fields.find(({ label }) => label === planned.label);
@@ -647,9 +658,9 @@ export function buildApply({ openJob, browser, modelFor, retry, spent, secrets }
           return { budgetAsked: true, review: 'stopped' as const, next: 'review' };
         return { budgetAsked: true, next: 'plan', activeSince: Date.now() };
       })
-      .addNode('review_before_submit', ({ review, fills }: State) => {
+      .addNode('review_before_submit', ({ review, fills, yourself }: State) => {
         const answer = answerTo(
-          { kind: 'review_before_submit', reason: review ?? 'final', fills },
+          { kind: 'review_before_submit', reason: review ?? 'final', fills, yourself },
           APPLY_OUTCOMES,
         );
         return answer ? { outcome: answer.action } : {};

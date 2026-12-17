@@ -84,6 +84,21 @@ const rows: Row[] = [
     valueOk: false,
     refused: false,
   },
+  // ID numbers of Brazil, Japan, Egypt, Indonesia and Vietnam, made up to pass their checks.
+  ...[
+    ['BR', '384.915.726-19'],
+    ['JP', '4827 1905 3615'],
+    ['EG', '29503150123456'],
+    ['ID', '3201015505980001'],
+    ['VN', '079195012345'],
+  ].map(([jobCountry, value]) => ({
+    label: 'Notes',
+    jobCountry: jobCountry!,
+    value: value!,
+    plan: 'ask' as const,
+    valueOk: false,
+    refused: false,
+  })),
   // Whole-label words of the India pack, on any country's form (I2).
   { label: 'ذات', language: 'ur', jobCountry: null, value: 'x', plan: 'yourself', refused: true },
   { label: 'ذات', language: 'ur', jobCountry: 'PK', value: 'x', plan: 'yourself', refused: true },
@@ -230,5 +245,20 @@ describe('what is never kept, sent or filled: every layer agrees', () => {
       expect(draftDetails([item('custom', { question: row.label, answer: row.value })])).toEqual(
         [],
       );
+  });
+});
+
+describe("the person's own email or link is let off only for a PAN", () => {
+  it('still refuses an own email that holds a CPF', () => {
+    const own = item('email', { address: '38491572619@gmail.com', primary: true });
+    const result = checkFill(
+      {
+        field: { label: 'Email', type: 'email' },
+        value: '38491572619@gmail.com',
+        source: { kind: 'personal', itemIds: [own.id] },
+      },
+      { items: [own], answers: [], language: 'en', jobCountry: 'BR' },
+    );
+    expect(result).toEqual({ ok: false, reason: 'never_kept' });
   });
 });

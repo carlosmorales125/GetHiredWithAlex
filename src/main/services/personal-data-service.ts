@@ -40,7 +40,9 @@ function forbidden(kind: PersonalKind, data: PersonalData): boolean {
     );
   }
   if (kind === 'certification')
-    return isNeverKept('', (data as PersonalData<'certification'>).number);
+    return isNeverKept('', (data as PersonalData<'certification'>).number, {
+      certification: true,
+    });
   return false;
 }
 

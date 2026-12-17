@@ -520,8 +520,6 @@ function plainValue(answer: string): string {
     .replace(/[\p{Zs}\t]/gu, ' ')
     .replace(/[\u2010-\u2015\u2212\uFE58\uFE63\uFF0D]/g, '-');
 }
-/** Twelve digits, as one block or in groups of four. An Aadhaar number never starts with 0 or 1. */
-const AADHAAR = /(?<!\d)[2-9]\d{3}([ -]?)\d{4}\1\d{4}(?!\d)/g;
 
 const VERHOEFF_D = [
   [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
@@ -546,8 +544,9 @@ const VERHOEFF_P = [
   [7, 0, 4, 6, 9, 1, 3, 2, 5, 8],
 ];
 
-/** Aadhaar numbers pass the Verhoeff check. */
-function verhoeff(digits: string): boolean {
+/** Aadhaar numbers: twelve digits, never starting with 0 or 1, passing the Verhoeff check. */
+function aadhaar(digits: string): boolean {
+  if (!/^[2-9]/.test(digits)) return false;
   let check = 0;
   [...digits].reverse().forEach((digit, at) => {
     check = VERHOEFF_D[check]![VERHOEFF_P[at % 8]![Number(digit)]!]!;
@@ -557,26 +556,269 @@ function verhoeff(digits: string): boolean {
 
 const digitsOf = (text: string) => text.replace(/\D/g, '');
 
-/** An Indian mobile number with its country code: 91 and ten digits starting with 6 to 9. */
-const INDIAN_MOBILE = /^91[6-9]\d{9}$/;
+/**
+ * Phone numbers, as digits only, by country: with the country code, or in the country's own form
+ * (with its trunk 0 where it has one). Only lengths an ID number can share matter.
+ */
+const PHONE_SHAPES = {
+  in: [/^91[6-9]\d{9}$/, /^0?[6-9]\d{9}$/],
+  jp: [/^81[1-9]\d{8,9}$/, /^0[1-9]\d{8,9}$/],
+  br: [/^55[1-9]{2}9?\d{8}$/, /^0?[1-9]{2}9?\d{8}$/],
+  eg: [/^201[0125]\d{8}$/, /^01[0125]\d{8}$/],
+  id: [/^628[1-9]\d{7,10}$/, /^08[1-9]\d{7,10}$/],
+  vn: [/^84[35789]\d{8}$/, /^0[35789]\d{8}$/],
+  us: [/^1[2-9]\d{9}$/],
+} satisfies Record<string, RegExp[]>;
+const ANY_PHONE = Object.values(PHONE_SHAPES).flat();
 
 /**
- * Whether one twelve-digit match is a phone number rather than an Aadhaar number: one of the
- * person's own phones, or an Indian mobile right after "+" or in a field for a phone. Each match
- * is judged on its own, so a "+" elsewhere in the answer exempts nothing.
+ * Digits with at most one space, dot or dash between two of them: "384.915.726-19",
+ * "2 950315 01 2345 6", "+55 11 91234 0020" (from the 55).
  */
-function phoneNotAadhaar(
-  match: RegExpMatchArray,
+const DIGIT_RUN = /\d(?:[ .-]?\d)*/g;
+
+interface Run {
+  /** The run as written, its digits, and where it starts in the answer. */
+  text: string;
+  digits: string;
+  start: number;
+}
+
+/**
+ * The windows of `length` digits of every run in the answer, with the run each is in. An ID number
+ * with a check digit is looked for at every start, so a year or another group before or after it
+ * ("2024 4827 1905 3615", "4827 1905 3615 0000") hides nothing. One without (CCCD, Egypt's ID,
+ * NIK) only in `grouped` windows, which start and end where the run's groups do: inside a longer
+ * run its structure alone matches too often ("3201 0132 0598 0001" holds "010132059800", a
+ * CCCD-shaped window). So a longer number of another kind, such as a tracking number, is refused
+ * when a window of it passes a check-digit ID (security first), never for a chance structure.
+ */
+function* windows(
+  value: string,
+  length: number,
+  grouped: boolean,
+): Generator<{ digits: string; run: Run }> {
+  for (const match of value.matchAll(DIGIT_RUN)) {
+    const run = { text: match[0], digits: digitsOf(match[0]), start: match.index };
+    // Where each group of digits starts and ends, counted in digits.
+    const starts = new Set([0]);
+    const ends = new Set([run.digits.length]);
+    let count = 0;
+    for (const char of run.text) {
+      if (/\d/.test(char)) count++;
+      else {
+        starts.add(count);
+        ends.add(count);
+      }
+    }
+    for (let at = 0; at + length <= run.digits.length; at++)
+      if (!grouped || (starts.has(at) && ends.has(at + length)))
+        yield { digits: run.digits.slice(at, at + length), run };
+  }
+}
+
+/** A CPF written out: never a phone number. */
+const CPF_PUNCTUATION = /\d{3}\.\d{3}\.\d{3}-\d{2}/;
+
+/** An ID number's name right before the number ("CPF:", "NIK", "マイナンバー"): never a phone. */
+const ID_LABEL_BEFORE =
+  /(?:(?<![\p{L}\p{N}])(?:cpf|rg|nik|ktp|npwp|cccd|cmnd|aadhaa?r|uidai|pan|my ?number|national id|id(?: card)?|căn cước|định danh)|マイナンバー|個人番号|الرقم القومي|رقم الهوية|आधार)(?:\s*(?:no\.?|n[º°]|number|nomor|số|番号))?\s*[:：#.-]?\s*$/iu;
+
+/**
+ * Whether a window that passes an ID number's check is a phone number instead, judged on its whole
+ * run, so a window inside a phone ("+55 11 91234 0020") is let off with it. Never a run in CPF
+ * punctuation or right after an ID number's name. Otherwise one of the person's own phones, any
+ * country's phone right after "+", or, in a field for a phone, a phone of the ID's own country
+ * that is the whole answer. A longer run of another kind (a tracking or order number) is no
+ * phone, so an ID number in it counts: security first.
+ */
+function phoneNotId(
+  run: Run,
   value: string,
   question: string,
   phones: readonly string[],
+  shapes: readonly RegExp[],
 ): boolean {
-  const digits = digitsOf(match[0]);
-  if (phones.some((phone) => digitsOf(phone) === digits)) return true;
-  if (!INDIAN_MOBILE.test(digits)) return false;
-  if (value[match.index! - 1] === '+') return true;
+  if (CPF_PUNCTUATION.test(run.text)) return false;
+  if (ID_LABEL_BEFORE.test(value.slice(0, run.start))) return false;
+  const { digits } = run;
+  // The same number with or without its country code and trunk 0: "+62 821…" and "0821…".
+  const national = digits.replace(/^0/, '');
+  if (
+    phones.some((phone) => {
+      const own = digitsOf(phone);
+      return own === digits || (own.endsWith(national) && own.length - national.length <= 3);
+    })
+  )
+    return true;
+  if (value[run.start - 1] === '+') return ANY_PHONE.some((shape) => shape.test(digits));
+  if (value.trim() !== run.text || !shapes.some((shape) => shape.test(digits))) return false;
   return LANGUAGE_CODES.some((language) => fieldKey(question, language) === 'phone');
 }
+
+// ── ID numbers of the country packs, by their shape ────────────────────────
+
+/**
+ * Brazil's CPF: eleven digits, written in any way, whose last two are mod-11 check digits
+ * (weights 10 to 2, then 11 to 2; a remainder under 2 gives 0). Never all one digit. Receita
+ * Federal publishes no page on the algorithm itself; it is the one described in
+ * https://homepages.dcc.ufmg.br/~rodolfo/aedsi-1-12/Digitos%20verificadores%20de%20CPF.pdf and
+ * used by every validator, such as https://wiki.postgresql.org/wiki/CPF.
+ */
+function cpf(digits: string): boolean {
+  if (/^(\d)\1+$/.test(digits)) return false;
+  const check = (length: number) => {
+    let sum = 0;
+    for (let at = 0; at < length; at++) sum += Number(digits[at]) * (length + 1 - at);
+    const rest = sum % 11;
+    return rest < 2 ? 0 : 11 - rest;
+  };
+  return check(9) === Number(digits[9]) && check(10) === Number(digits[10]);
+}
+
+/**
+ * Japan's My Number (個人番号): the twelfth digit checks the other eleven. Counted from the right,
+ * digit n weighs n + 1 for n 1 to 6 and n − 5 for n 7 to 11; a remainder of the sum by 11 under 2
+ * gives 0, any other 11 minus it. 平成二十六年総務省令第八十五号 第五条:
+ * https://laws.e-gov.go.jp/law/426M60000008085
+ */
+function myNumber(digits: string): boolean {
+  let sum = 0;
+  for (let n = 1; n <= 11; n++) sum += Number(digits[11 - n]) * (n <= 6 ? n + 1 : n - 5);
+  const rest = sum % 11;
+  return Number(digits[11]) === (rest <= 1 ? 0 : 11 - rest);
+}
+
+/** Whether day, month and year make a date that was. */
+function realDate(year: number, month: number, day: number): boolean {
+  const date = new Date(Date.UTC(year, month - 1, day));
+  return (
+    date.getUTCFullYear() === year &&
+    date.getUTCMonth() === month - 1 &&
+    date.getUTCDate() === day &&
+    date.getTime() <= Date.now()
+  );
+}
+
+/**
+ * Vietnam's province codes, the first three digits of a personal ID number (CCCD), from Appendix
+ * 1 of Circular 07/2016/TT-BCA (Article 7), kept by Circular 59/2021/TT-BCA:
+ * https://luatvietnam.vn/tin-phap-luat/y-nghia-12-chu-so-tren-the-can-cuoc-cong-dan-230-17670-article.html
+ * The 2025 merger into 34 provinces changes no number already given, and each new province kept
+ * one of these codes.
+ */
+const VN_PROVINCES = new Set(
+  [
+    1, 2, 4, 6, 8, 10, 11, 12, 14, 15, 17, 19, 20, 22, 24, 25, 26, 27, 30, 31, 33, 34, 35, 36, 37,
+    38, 40, 42, 44, 45, 46, 48, 49, 51, 52, 54, 56, 58, 60, 62, 64, 66, 67, 68, 70, 72, 74, 75, 77,
+    79, 80, 82, 83, 84, 86, 87, 89, 91, 92, 93, 94, 95, 96,
+  ].map((code) => String(code).padStart(3, '0')),
+);
+
+/**
+ * Vietnam's CCCD has no check digit, so its structure decides: a province code, then the century
+ * and sex (0 or 1 for 1900–1999, 2 or 3 for 2000–2099; higher digits are for centuries to come),
+ * then the year's last two digits, which can't be later than this year. Same sources.
+ */
+function cccd(digits: string): boolean {
+  if (!VN_PROVINCES.has(digits.slice(0, 3))) return false;
+  const century = Number(digits[3]);
+  if (century > 3) return false;
+  const year = (century < 2 ? 1900 : 2000) + Number(digits.slice(4, 6));
+  return year <= new Date().getUTCFullYear();
+}
+
+/**
+ * Egypt's governorate codes (digits 8 and 9; 88 for born abroad). The Civil Status Organization
+ * publishes no specification; the structure and codes are those in
+ * https://en.wikipedia.org/wiki/Egyptian_National_Identity_Card and validators such as
+ * https://django-localflavor.readthedocs.io/en/stable/_modules/localflavor/eg/forms/
+ */
+const EG_GOVERNORATES = new Set([
+  '01',
+  '02',
+  '03',
+  '04',
+  '11',
+  '12',
+  '13',
+  '14',
+  '15',
+  '16',
+  '17',
+  '18',
+  '19',
+  '21',
+  '22',
+  '23',
+  '24',
+  '25',
+  '26',
+  '27',
+  '28',
+  '29',
+  '31',
+  '32',
+  '33',
+  '34',
+  '35',
+  '88',
+]);
+
+/**
+ * Egypt's national ID (الرقم القومي): the century, a real birth date YYMMDD, the governorate,
+ * then a serial and a check digit whose algorithm isn't public. Same sources.
+ */
+function egyptId(digits: string): boolean {
+  if (digits[0] !== '2' && digits[0] !== '3') return false;
+  const year = (digits[0] === '2' ? 1900 : 2000) + Number(digits.slice(1, 3));
+  const month = Number(digits.slice(3, 5));
+  const day = Number(digits.slice(5, 7));
+  return realDate(year, month, day) && EG_GOVERNORATES.has(digits.slice(7, 9));
+}
+
+/**
+ * Indonesia's province codes, the first two digits of an NIK: Permendagri 72/2019 on area codes,
+ * with the Papua provinces of 2022 (93 to 96, Kepmendagri 100.1.1-6117/2022).
+ */
+const ID_PROVINCES = new Set([
+  11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 31, 32, 33, 34, 35, 36, 51, 52, 53, 61, 62, 63, 64, 65,
+  71, 72, 73, 74, 75, 76, 81, 82, 91, 92, 93, 94, 95, 96,
+]);
+
+/**
+ * Indonesia's NIK: six digits of area (province first), the birth date DDMMYY with 40 added to a
+ * woman's day, then a four-digit serial. Dukcapil, as quoted in
+ * https://news.detik.com/berita/d-8191210/mengenal-struktur-nik-ktp-dan-arti-di-balik-16-digit-kodenya
+ */
+function nik(digits: string): boolean {
+  if (!ID_PROVINCES.has(Number(digits.slice(0, 2)))) return false;
+  let day = Number(digits.slice(6, 8));
+  if (day > 40) day -= 40;
+  const month = Number(digits.slice(8, 10));
+  const year = Number(digits.slice(10, 12));
+  return realDate(1900 + year, month, day) || realDate(2000 + year, month, day);
+}
+
+/**
+ * Each ID number by its length, the check its digits pass, and its own country's phones. `pack`
+ * marks the shapes of this plan's packs, which certification numbers aren't checked against.
+ */
+const ID_NUMBERS: readonly {
+  length: number;
+  check: (digits: string) => boolean;
+  /** No check digit: looked for only in windows along the run's groups. */
+  grouped: boolean;
+  phones: readonly RegExp[];
+  pack: boolean;
+}[] = [
+  { length: 12, check: aadhaar, grouped: false, phones: PHONE_SHAPES.in, pack: false },
+  { length: 11, check: cpf, grouped: false, phones: PHONE_SHAPES.br, pack: true },
+  { length: 12, check: myNumber, grouped: false, phones: PHONE_SHAPES.jp, pack: true },
+  { length: 12, check: cccd, grouped: true, phones: PHONE_SHAPES.vn, pack: true },
+  { length: 14, check: egyptId, grouped: true, phones: PHONE_SHAPES.eg, pack: true },
+  { length: 16, check: nik, grouped: true, phones: PHONE_SHAPES.id, pack: true },
+];
 
 /** Whether a question or its answer is something Alex never keeps. */
 export function isNeverKept(
@@ -585,11 +827,11 @@ export function isNeverKept(
   options: {
     /** `false` when the caller checks the country packs' ID labels itself, with the field. */
     packIds?: boolean;
-    /** The person's own phone numbers, which are never taken for an Aadhaar number. */
+    /** The person's own phone numbers, which are never taken for an ID number. */
     phones?: readonly string[];
     /**
      * The person's own email addresses and links from Your details: an answer that is one of
-     * them is never read as an ID number.
+     * them is never read as a PAN.
      */
     own?: readonly string[];
     /**
@@ -597,6 +839,12 @@ export function isNeverKept(
      * asks no number, so only the answer is checked, as in `yourselfReason`.
      */
     yesNo?: boolean;
+    /**
+     * The answer is a certification or license number from Your details: the shapes of CPF, My
+     * Number, Egypt's ID, NIK and CCCD are common in such numbers, so only US, Indian and card
+     * numbers are checked in it.
+     */
+    certification?: boolean;
   } = {},
 ): boolean {
   if (!options.yesNo && NEVER_KEPT_QUESTION.test(question)) return true;
@@ -610,15 +858,20 @@ export function isNeverKept(
     (SSN_QUESTION.test(question) || isIdLabel(question, undefined, 'ssn'))
   )
     return true;
+  // A PAN's letters and digits turn up in ordinary email addresses and links; the other ID
+  // numbers are read in the person's own ones too.
   const mine = (options.own ?? []).some(
     (one) => one.trim() !== '' && one.trim().toLowerCase() === answer.trim().toLowerCase(),
   );
-  if (mine) return false;
-  if (holdsPan(value)) return true;
+  if (!mine && holdsPan(value)) return true;
   const phones = options.phones ?? [];
   if (
-    [...value.matchAll(AADHAAR)].some(
-      (match) => verhoeff(digitsOf(match[0])) && !phoneNotAadhaar(match, value, question, phones),
+    ID_NUMBERS.some(
+      ({ length, check, grouped, phones: shapes, pack }) =>
+        !(pack && options.certification) &&
+        [...windows(value, length, grouped)].some(
+          ({ digits, run }) => check(digits) && !phoneNotId(run, value, question, phones, shapes),
+        ),
     )
   )
     return true;

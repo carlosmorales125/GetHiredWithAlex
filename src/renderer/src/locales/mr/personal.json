@@ -172,9 +172,29 @@
     },
     "address": {
       "street": "रस्त्याचा पत्ता",
+      "area": {
+        "neighborhood": "मोहल्ला",
+        "district": "जिल्हा",
+        "suburb": "उपनगर",
+        "village_township": "गाव किंवा तालुका",
+        "locality": "परिसर"
+      },
       "city": "शहर",
-      "region": "राज्य किंवा प्रदेश",
-      "postalCode": "ZIP किंवा पिन कोड",
+      "region": {
+        "state": "राज्य",
+        "province": "प्रांत",
+        "prefecture": "प्रीफेक्चर",
+        "county": "काउंटी",
+        "emirate": "अमिरात",
+        "district": "जिल्हा",
+        "region": "प्रदेश"
+      },
+      "postalCode": {
+        "zip": "ZIP कोड",
+        "postal": "पोस्टल कोड",
+        "pin": "पिन कोड",
+        "eircode": "Eircode"
+      },
       "country": "देश"
     },
     "link": {

@@ -172,9 +172,29 @@
     },
     "address": {
       "street": "सड़क का पता",
+      "area": {
+        "neighborhood": "मोहल्ला",
+        "district": "ज़िला",
+        "suburb": "उपनगर",
+        "village_township": "गाँव या कस्बा",
+        "locality": "इलाका"
+      },
       "city": "शहर",
-      "region": "राज्य या क्षेत्र",
-      "postalCode": "ZIP या पिन कोड",
+      "region": {
+        "state": "राज्य",
+        "province": "प्रांत",
+        "prefecture": "प्रीफ़ेक्चर",
+        "county": "काउंटी",
+        "emirate": "अमीरात",
+        "district": "ज़िला",
+        "region": "क्षेत्र"
+      },
+      "postalCode": {
+        "zip": "ZIP कोड",
+        "postal": "पोस्टल कोड",
+        "pin": "पिन कोड",
+        "eircode": "Eircode"
+      },
       "country": "देश"
     },
     "link": {

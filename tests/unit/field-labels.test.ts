@@ -42,6 +42,15 @@ describe('form labels', () => {
     expect(labelKey('Zip code', 'de')).toBe('postalCode');
   });
 
+  it('finds the postal code of India, and the area of an address', () => {
+    expect(labelKey('PIN code', 'en')).toBe('postalCode');
+    expect(labelKey('पिन कोड', 'hi')).toBe('postalCode');
+    expect(labelKey('Bairro', 'pt-BR')).toBe('area');
+    expect(labelKey('Colonia', 'es')).toBe('area');
+    expect(labelKey('Stadtteil', 'de')).toBe('area');
+    expect(labelKey('町名', 'ja')).toBe('area');
+  });
+
   it('reads digits from other scripts', () => {
     expect(labelKey('১৮ বছর', 'bn')).toBe('atLeast18');
     expect(labelKey('١٨ سنة', 'ar')).toBe('atLeast18');

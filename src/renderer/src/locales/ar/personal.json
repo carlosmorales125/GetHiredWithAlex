@@ -172,9 +172,29 @@
     },
     "address": {
       "street": "عنوان الشارع",
+      "area": {
+        "neighborhood": "الحي",
+        "district": "الدائرة",
+        "suburb": "الضاحية",
+        "village_township": "القرية أو البلدة",
+        "locality": "المنطقة المحلية"
+      },
       "city": "المدينة",
-      "region": "الولاية أو المنطقة",
-      "postalCode": "الرمز البريدي",
+      "region": {
+        "state": "الولاية",
+        "province": "الإقليم",
+        "prefecture": "المحافظة",
+        "county": "المقاطعة",
+        "emirate": "الإمارة",
+        "district": "الدائرة",
+        "region": "المنطقة"
+      },
+      "postalCode": {
+        "zip": "الرمز البريدي (ZIP)",
+        "postal": "الرمز البريدي",
+        "pin": "رمز PIN",
+        "eircode": "Eircode"
+      },
       "country": "البلد"
     },
     "link": {

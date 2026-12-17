@@ -172,9 +172,29 @@
     },
     "address": {
       "street": "Morada",
+      "area": {
+        "neighborhood": "Bairro",
+        "district": "Distrito",
+        "suburb": "Subúrbio",
+        "village_township": "Aldeia ou concelho",
+        "locality": "Localidade"
+      },
       "city": "Localidade",
-      "region": "Distrito, estado ou região",
-      "postalCode": "Código postal",
+      "region": {
+        "state": "Estado",
+        "province": "Província",
+        "prefecture": "Prefeitura",
+        "county": "Condado",
+        "emirate": "Emirado",
+        "district": "Distrito",
+        "region": "Região"
+      },
+      "postalCode": {
+        "zip": "Código ZIP",
+        "postal": "Código postal",
+        "pin": "Código PIN",
+        "eircode": "Eircode"
+      },
       "country": "País"
     },
     "link": {

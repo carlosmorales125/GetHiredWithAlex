@@ -172,9 +172,29 @@
     },
     "address": {
       "street": "街道地址",
+      "area": {
+        "neighborhood": "社区",
+        "district": "区",
+        "suburb": "郊区",
+        "village_township": "乡镇",
+        "locality": "地区"
+      },
       "city": "城市",
-      "region": "州/省/地区",
-      "postalCode": "邮政编码",
+      "region": {
+        "state": "州",
+        "province": "省",
+        "prefecture": "都道府县",
+        "county": "县",
+        "emirate": "酋长国",
+        "district": "区",
+        "region": "地区"
+      },
+      "postalCode": {
+        "zip": "ZIP 码",
+        "postal": "邮政编码",
+        "pin": "PIN 码",
+        "eircode": "Eircode"
+      },
       "country": "国家"
     },
     "link": {

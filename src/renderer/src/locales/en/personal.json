@@ -172,9 +172,29 @@
     },
     "address": {
       "street": "Street address",
+      "area": {
+        "neighborhood": "Neighborhood",
+        "district": "District",
+        "suburb": "Suburb",
+        "village_township": "Village or township",
+        "locality": "Locality"
+      },
       "city": "City",
-      "region": "State or region",
-      "postalCode": "ZIP or postal code",
+      "region": {
+        "state": "State",
+        "province": "Province",
+        "prefecture": "Prefecture",
+        "county": "County",
+        "emirate": "Emirate",
+        "district": "District",
+        "region": "Region"
+      },
+      "postalCode": {
+        "zip": "ZIP code",
+        "postal": "Postal code",
+        "pin": "PIN code",
+        "eircode": "Eircode"
+      },
       "country": "Country"
     },
     "link": {

@@ -172,9 +172,29 @@
     },
     "address": {
       "street": "Straße und Hausnummer",
+      "area": {
+        "neighborhood": "Stadtteil",
+        "district": "Bezirk",
+        "suburb": "Vorort",
+        "village_township": "Dorf oder Gemeinde",
+        "locality": "Ortsteil"
+      },
       "city": "Ort",
-      "region": "Bundesland oder Region",
-      "postalCode": "Postleitzahl",
+      "region": {
+        "state": "Bundesstaat",
+        "province": "Provinz",
+        "prefecture": "Präfektur",
+        "county": "County",
+        "emirate": "Emirat",
+        "district": "Bezirk",
+        "region": "Region"
+      },
+      "postalCode": {
+        "zip": "ZIP-Code",
+        "postal": "Postleitzahl",
+        "pin": "PIN-Code",
+        "eircode": "Eircode"
+      },
       "country": "Land"
     },
     "link": {

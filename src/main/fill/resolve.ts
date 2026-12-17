@@ -1,4 +1,6 @@
 import type { LanguageCode } from '@shared/languages';
+import { ADDRESS_COUNTRIES } from '@shared/countries/address';
+import { countryName } from '@shared/countries/home';
 import type { PersonalData, PersonalItem, PersonalKind, SavedAnswer } from '@shared/personal';
 import { normalizeQuestion } from '../services/answer-bank-service';
 import { yearsFromJobs, YEARS_RULE } from '../personal/years';
@@ -126,11 +128,20 @@ function years(items: readonly PersonalItem[], label: string, now: Date): Found 
   };
 }
 
+/** A stored country code as the country's name in the form's language; free text as typed. */
+function countryText(value: string | undefined, language: LanguageCode): string | undefined {
+  const trimmed = value?.trim();
+  return trimmed && /^[A-Z]{2}$/.test(trimmed) && ADDRESS_COUNTRIES.includes(trimmed)
+    ? countryName(trimmed, language)
+    : trimmed;
+}
+
 function lookUp(
   key: FieldKey,
   items: readonly PersonalItem[],
   label: string,
   now: Date,
+  language: LanguageCode,
 ): Found | null {
   const person = ofKind(items, 'person')[0];
   const address = ofKind(items, 'address')[0];
@@ -166,6 +177,8 @@ function lookUp(
     }
     case 'street':
       return text(address?.data.street, address);
+    case 'area':
+      return text(address?.data.area, address);
     case 'city':
       return text(address?.data.city, address);
     case 'region':
@@ -173,7 +186,10 @@ function lookUp(
     case 'postalCode':
       return text(address?.data.postalCode, address);
     case 'country':
-      return text(address?.data.country, address) ?? text(person?.data.country, person);
+      return (
+        text(countryText(address?.data.country, language), address) ??
+        text(countryText(person?.data.country, language), person)
+      );
     case 'linkedin': {
       const found = link('linkedin');
       return text(found?.data.url, found);
@@ -357,7 +373,7 @@ export function resolveField(field: FormField, profile: Profile): Resolution {
   const label = normalizeLabel(field.label);
   const key = labelKey(field.label, language);
   if (key) {
-    const found = lookUp(key, items, label, profile.now ?? new Date());
+    const found = lookUp(key, items, label, profile.now ?? new Date(), language);
     if (found) return fit(field, key, found, language);
   }
 

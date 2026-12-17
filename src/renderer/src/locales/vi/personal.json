@@ -172,9 +172,29 @@
     },
     "address": {
       "street": "Số nhà, tên đường",
+      "area": {
+        "neighborhood": "Khu phố",
+        "district": "Quận",
+        "suburb": "Vùng ngoại ô",
+        "village_township": "Làng hoặc xã",
+        "locality": "Địa phương"
+      },
       "city": "Thành phố",
-      "region": "Bang hoặc tỉnh",
-      "postalCode": "Mã ZIP hoặc mã bưu chính",
+      "region": {
+        "state": "Tiểu bang",
+        "province": "Tỉnh",
+        "prefecture": "Tỉnh (prefecture)",
+        "county": "Hạt",
+        "emirate": "Tiểu vương quốc",
+        "district": "Quận",
+        "region": "Vùng"
+      },
+      "postalCode": {
+        "zip": "Mã ZIP",
+        "postal": "Mã bưu chính",
+        "pin": "Mã PIN",
+        "eircode": "Eircode"
+      },
       "country": "Quốc gia"
     },
     "link": {

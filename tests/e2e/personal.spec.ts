@@ -44,3 +44,59 @@ test('the country note and the country select pass axe right to left', async ({ 
     .toBe('IN');
   expect(await violationsOn(page)).toEqual([]);
 });
+
+test('address fields follow the country', async ({ launch }) => {
+  const { page } = await launch();
+  await page
+    .getByRole('navigation', { name: 'Main' })
+    .getByRole('button', { name: 'Your details' })
+    .click();
+  const country = page.getByRole('combobox', { name: 'Country', exact: true });
+  const order = () =>
+    page.evaluate(() =>
+      [...document.querySelectorAll('#details-page ~ section [id]')]
+        .filter(
+          (el) =>
+            el.matches('input,select') && el.closest('section[aria-labelledby="kind-address"]'),
+        )
+        .map((el) => document.querySelector(`label[for="${el.id}"]`)?.textContent ?? ''),
+    );
+
+  await country.selectOption('IN');
+  await expect(page.getByRole('textbox', { name: 'State', exact: true })).toBeVisible();
+  await expect(page.getByRole('textbox', { name: 'PIN code' })).toBeVisible();
+  await page.getByRole('textbox', { name: 'PIN code' }).fill('560001');
+  await expect
+    .poll(() => page.evaluate(() => window.api.personal.list()))
+    .toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          kind: 'address',
+          data: expect.objectContaining({ country: 'IN', postalCode: '560001' }),
+        }),
+      ]),
+    );
+  for (const theme of ['light', 'dark'] as const) {
+    await showTheme(page, theme);
+    expect(await violationsOn(page), `${theme}`).toEqual([]);
+  }
+
+  await country.selectOption('JP');
+  await expect(page.getByRole('textbox', { name: 'Prefecture' })).toBeVisible();
+  const labels = await order();
+  expect(labels.indexOf('Postal code')).toBeGreaterThan(-1);
+  expect(labels.indexOf('Postal code')).toBeLessThan(labels.indexOf('Prefecture'));
+  expect(labels.indexOf('Prefecture')).toBeLessThan(labels.indexOf('City'));
+  // What the layout hides stays saved.
+  await expect
+    .poll(() => page.evaluate(() => window.api.personal.list()))
+    .toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          kind: 'address',
+          data: expect.objectContaining({ country: 'JP', postalCode: '560001' }),
+        }),
+      ]),
+    );
+  expect(await violationsOn(page)).toEqual([]);
+});

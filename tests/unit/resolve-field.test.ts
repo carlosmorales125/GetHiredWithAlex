@@ -137,3 +137,32 @@ describe('answering a form from Your details', () => {
     ).toMatchObject({ kind: 'fill', value: 'Hispanic or Latino' });
   });
 });
+
+describe('the country of an address', () => {
+  const withCountry = (country: string, language: 'en' | 'es' = 'en') => ({
+    ...profile,
+    language,
+    items: [item('address', { street: '1 Main Road', country })],
+  });
+  const field = { label: 'Country', type: 'text' as const };
+
+  it('fills the name of a stored country code in the language of the form', () => {
+    expect(fill(resolveField(field, withCountry('IN'))).value).toBe('India');
+    expect(fill(resolveField({ label: 'País', type: 'text' }, withCountry('US', 'es'))).value).toBe(
+      'Estados Unidos',
+    );
+  });
+
+  it('fills a country typed as free text just as it was typed', () => {
+    expect(fill(resolveField(field, withCountry('India'))).value).toBe('India');
+    expect(fill(resolveField(field, withCountry('United States'))).value).toBe('United States');
+  });
+
+  it('fills the area of an address', () => {
+    const area = resolveField(
+      { label: 'Neighborhood', type: 'text' },
+      { ...profile, items: [item('address', { street: 'x', area: 'Jayanagar' })] },
+    );
+    expect(fill(area).value).toBe('Jayanagar');
+  });
+});

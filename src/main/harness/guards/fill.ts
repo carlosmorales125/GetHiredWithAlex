@@ -6,6 +6,7 @@ import {
   eeoOption,
   matchingOption,
   resolveField,
+  unusableAnswer,
   type FillSource,
   type FormField,
 } from '../../fill/resolve';
@@ -72,7 +73,10 @@ export function checkFill(fill: Fill, context: FillContext): FillCheck {
   const { field, value, source } = fill;
   const language = context.language ?? 'en';
   const jobCountry = context.jobCountry ?? null;
-  if (isNeverKept(field.label, value, { packIds: false })) return block('never_kept');
+  const phones = context.items.flatMap((item) =>
+    item.kind === 'phone' ? [(item.data as PersonalData<'phone'>).number] : [],
+  );
+  if (isNeverKept(field.label, value, { packIds: false, phones })) return block('never_kept');
   // The country packs' ID numbers (not a yes or no choice), and sensitive questions the person
   // answers on this form, whoever the value came from.
   const yourself = yourselfReason(field.label, language, jobCountry, { field });
@@ -108,7 +112,8 @@ export function checkFill(fill: Fill, context: FillContext): FillCheck {
           (context.company !== null &&
             context.company !== undefined &&
             normalizeQuestion(saved.company) === normalizeQuestion(context.company)));
-      if (!forThis) return block('not_in_source');
+      // Never a row saved before Alex refused to keep such answers.
+      if (!forThis || unusableAnswer(saved.question, saved.answer)) return block('not_in_source');
       const fits = CHOICES.has(field.type)
         ? matchingOption(saved.answer, field.options ?? []) === value
         : same(saved.answer, value);

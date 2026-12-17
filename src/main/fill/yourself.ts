@@ -12,23 +12,266 @@ type Labelled = CountryPack['idFields'];
 /** The US equal-opportunity questions, answered from the US answers on US forms only. */
 const US_EQUAL_OPPORTUNITY = new Set(['gender', 'ethnicity', 'disability', 'veteran']);
 
-/** Whether a label holds one of these labels, in any of their languages: whole words, or anywhere in scripts without spaces. */
-function names(label: string, fields: Labelled): boolean {
+/**
+ * Whether a label holds one of these labels, in any of their languages: whole words, or anywhere
+ * in scripts without spaces. Exact labels must be the whole label, and count only when `exact`.
+ */
+function names(label: string, fields: Labelled, exact = true): boolean {
   const text = normalizeLabel(label);
   if (!text) return false;
-  return fields.some(({ labels }) =>
-    Object.values(labels).some((list) =>
-      (list ?? []).some((one) => {
-        const synonym = normalizeLabel(one);
-        return synonym !== '' && holds(text, synonym);
-      }),
-    ),
+  return fields.some(
+    ({ labels, exact: whole, words }) =>
+      Object.values(labels).some((list) =>
+        (list ?? []).some((one) => {
+          const synonym = normalizeLabel(one);
+          return synonym !== '' && holds(text, synonym);
+        }),
+      ) ||
+      (exact &&
+        Object.values(whole ?? {}).some((list) =>
+          (list ?? []).some((one) => normalizeLabel(one) === text),
+        )) ||
+      Object.values(words ?? {}).some((sets) =>
+        (sets ?? []).some((set) => set.every((word) => holds(text, normalizeLabel(word)))),
+      ),
   );
 }
 
 /** Whether a label asks for an ID number of any country Alex has a pack for. */
 export function isIdLabel(label: string, packs: Packs = COUNTRY_PACKS): boolean {
   return Object.values(packs).some((pack) => names(label, pack.idFields));
+}
+
+/**
+ * Whether a label holds one of the sensitive questions of any country Alex has a pack for, such
+ * as India's religion or father's name, however long the label and in any language: a question
+ * can hide inside an essay prompt ("Tell us about a time you faced bias. What religion are
+ * you?"). A pack's whole-label words ("Category") count only on that country's forms, in
+ * `yourselfReason`. Used where the job's country doesn't matter: what is kept, drafted, and
+ * filled from Your details or saved answers.
+ */
+export function isSensitiveLabel(label: string, packs: Packs = COUNTRY_PACKS): boolean {
+  return Object.values(packs).some((pack) => names(label, pack.sensitiveQuestions, false));
+}
+
+/** Packs' sensitive questions that are the US equal-opportunity ones, answered on US forms. */
+const EQUAL_OPPORTUNITY_IDS = new Set(['gender', 'ethnicity', 'race', 'disability', 'veteran']);
+
+/**
+ * Whether a label holds a sensitive question other than the US equal-opportunity ones
+ * ("Gender / Religion"), so it is never answered from the US answers.
+ */
+export function holdsOtherSensitive(label: string, packs: Packs = COUNTRY_PACKS): boolean {
+  return Object.values(packs).some((pack) =>
+    names(
+      label,
+      pack.sensitiveQuestions.filter(({ id }) => !EQUAL_OPPORTUNITY_IDS.has(id)),
+      false,
+    ),
+  );
+}
+
+/** Whether a label asks for a date of birth, in any pack's words. Alex never keeps one. */
+export function isBirthDateLabel(label: string, packs: Packs = COUNTRY_PACKS): boolean {
+  return Object.values(packs).some((pack) =>
+    names(
+      label,
+      pack.sensitiveQuestions.filter(({ id }) => id === 'date-of-birth'),
+    ),
+  );
+}
+
+/** Words for a category in the questions forms ask about it. */
+const CATEGORY_WORDS = [
+  'category',
+  'श्रेणी',
+  'वर्ग',
+  'प्रवर्ग',
+  'కేటగిరీ',
+  'వర్గం',
+  'শ্রেণি',
+  'শ্রেণী',
+  'ক্যাটাগরি',
+  'زمرہ',
+  'کیٹیگری',
+].map(normalizeLabel);
+/** India's reservation categories, as an answer names them. */
+const RESERVATION_ANSWERS = [
+  // English, with plurals and dotted forms ("O.B.C." reads as "o b c").
+  'obc',
+  'obcs',
+  'o b c',
+  'sc',
+  'scs',
+  's c',
+  'st',
+  'sts',
+  's t',
+  'ews',
+  'e w s',
+  'scheduled caste',
+  'scheduled castes',
+  'scheduled tribe',
+  'scheduled tribes',
+  'other backward class',
+  'other backward classes',
+  'economically weaker section',
+  'economically weaker sections',
+  // Hindi
+  'ओबीसी',
+  'एससी',
+  'एसटी',
+  'ईडब्ल्यूएस',
+  'अनुसूचित जाति',
+  'अनुसूचित जनजाति',
+  'अन्य पिछड़ा वर्ग',
+  'आर्थिक रूप से कमजोर वर्ग',
+  // Marathi
+  'इतर मागास वर्ग',
+  'अनुसूचित जाती',
+  'अनुसूचित जमाती',
+  'आर्थिकदृष्ट्या दुर्बल घटक',
+  // Telugu
+  'ఓబీసీ',
+  'ఎస్సీ',
+  'ఎస్టీ',
+  'బీసీ',
+  'షెడ్యూల్డ్ కులం',
+  'షెడ్యూల్డ్ కులాలు',
+  'షెడ్యూల్డ్ తెగ',
+  'షెడ్యూల్డ్ తెగలు',
+  'వెనుకబడిన తరగతులు',
+  // Bengali
+  'ওবিসি',
+  'এসসি',
+  'এসটি',
+  'তফসিলি জাতি',
+  'তফসিলি উপজাতি',
+  'অনগ্রসর শ্রেণি',
+  'অনগ্রসর শ্রেণী',
+  // Urdu
+  'او بی سی',
+  'ایس سی',
+  'ایس ٹی',
+  'درج فہرست ذات',
+  'درج فہرست ذاتیں',
+  'درج فہرست قبائل',
+  'دیگر پسماندہ طبقات',
+].map(normalizeLabel);
+
+/**
+ * The words of a text as reservation codes are spelled: split on anything but letters and digits,
+ * with dotted or spaced single letters joined ("O.B.C.", "o b c", "S.C." read as obc and sc).
+ */
+function codeWords(text: string): string[] {
+  const words: string[] = [];
+  let joining = false;
+  for (const piece of text
+    .normalize('NFKC')
+    .toLowerCase()
+    .split(/[^\p{L}\p{N}.]+/u)) {
+    const word = piece.replace(/\./g, '');
+    if (!word) continue;
+    const letter = [...word].length === 1 && /\p{L}/u.test(word);
+    if (letter && joining) {
+      words[words.length - 1] += word;
+      continue;
+    }
+    words.push(word);
+    joining = letter;
+  }
+  return words;
+}
+
+const CODES = new Set(['obc', 'sc', 'st', 'ews']);
+/** Words a bare reservation answer may hold besides the codes ("OBC-NCL", "Scheduled Tribe"). */
+const CODE_EXTRAS = new Set([
+  'ncl',
+  'non',
+  'creamy',
+  'layer',
+  'scheduled',
+  'caste',
+  'castes',
+  'tribe',
+  'tribes',
+  'other',
+  'backward',
+  'class',
+  'classes',
+  'economically',
+  'weaker',
+  'section',
+  'sections',
+  'obcs',
+  'scs',
+  'sts',
+]);
+
+/** Whether a whole answer is a reservation category and nothing else ("OBC", "O.B.C.", "ओबीसी"). */
+function bareReservation(answer: string): boolean {
+  const text = normalizeLabel(answer);
+  if (RESERVATION_ANSWERS.includes(text)) return true;
+  const words = codeWords(answer);
+  return (
+    words.length > 0 &&
+    words.every((word) => CODES.has(word) || CODE_EXTRAS.has(word)) &&
+    words.some(
+      (word) => CODES.has(word) || ['scheduled', 'backward', 'obcs', 'scs', 'sts'].includes(word),
+    )
+  );
+}
+
+/**
+ * Whether an answer gives a reservation category: to a question about a category ("Job
+ * category: OBC"), or as the whole answer to any question ("Which group?": "OBC"), except to a
+ * question for a state, where "SC" is South Carolina. Such an answer is never kept.
+ */
+export function namesReservation(question: string, answer: string): boolean {
+  const asked = normalizeLabel(question);
+  const given = normalizeLabel(answer);
+  if (
+    CATEGORY_WORDS.some((word) => holds(asked, word)) &&
+    RESERVATION_ANSWERS.some((word) => holds(given, word))
+  )
+    return true;
+  return bareReservation(answer) && labelKey(question) !== 'region';
+}
+
+/** India's reservation categories, as a form's choices spell them out. */
+const RESERVED = ['scheduled caste', 'scheduled tribe', 'other backward'];
+
+/**
+ * "Charleston, SC": a place, whose last two letters are a state code, not a category. "SC, ST"
+ * is no place: the part before the comma is itself a code.
+ */
+function isPlace(option: string): boolean {
+  const place = /^(.*),\s*[a-z]{2}\s*$/iu.exec(option);
+  return place !== null && !codeWords(place[1]!).some((word) => CODES.has(word));
+}
+
+/**
+ * A list or radio buttons that asks for an Indian reservation category, on any form, by the words
+ * of its choices (`codeWords`): a choice spells out a scheduled caste or tribe or other backward
+ * class, a choice holds the word OBC or EWS ("OBC-NCL", "OBC_NCL", "O.B.C."), a choice holds both
+ * SC and ST ("SC/ST", "SC, ST") and is no place, or two choices are just SC and ST. Places
+ * ("Charleston, SC", "St. Louis, MO") never count.
+ */
+function asksReservation(field: Pick<FormField, 'type' | 'options'>): boolean {
+  if (field.type !== 'select' && field.type !== 'radio') return false;
+  const options = field.options ?? [];
+  if (options.some((option) => RESERVED.some((word) => holds(normalizeLabel(option), word))))
+    return true;
+  const words = options.map(codeWords);
+  if (words.some((list) => list.includes('obc') || list.includes('ews'))) return true;
+  if (
+    options.some(
+      (option, at) => !isPlace(option) && words[at]!.includes('sc') && words[at]!.includes('st'),
+    )
+  )
+    return true;
+  const just = new Set(words.filter((list) => list.length === 1).map((list) => list[0]));
+  return just.has('sc') && just.has('st');
 }
 
 /** A list or radio buttons whose only choices are yes and no, in the form's language or English. */
@@ -60,6 +303,7 @@ export function yourselfReason(
   const packs = more.packs ?? COUNTRY_PACKS;
   const yesNo = more.field ? onlyYesNo(more.field, language) : false;
   if (!yesNo && isIdLabel(label, packs)) return 'id';
+  if (more.field && asksReservation(more.field)) return 'sensitive';
   const pack = jobCountry !== null && Object.hasOwn(packs, jobCountry) ? packs[jobCountry] : null;
   if (pack && names(label, pack.sensitiveQuestions)) return 'sensitive';
   if (jobCountry !== 'US') {

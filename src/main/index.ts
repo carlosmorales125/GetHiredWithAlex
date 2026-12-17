@@ -426,7 +426,7 @@ async function start(environment: Environment): Promise<void> {
     },
     keep: (where, question, answer) => {
       // Demographic answers, pay and work permits are kept only in their own part of Your details.
-      if (!mayKeep(question)) return false;
+      if (!mayKeep(question, answer)) return false;
       try {
         if (where === 'answers') {
           answers.save({ question, answer, company: null });

@@ -1,5 +1,7 @@
 import type { KnownValue } from '@shared/personal';
-import { isIdLabel } from '../../fill/yourself';
+import { LANGUAGE_CODES } from '@shared/languages';
+import { asciiDigits, labelKey } from '../../fill/field-labels';
+import { isBirthDateLabel, isIdLabel } from '../../fill/yourself';
 /**
  * Keeps contact details and other private facts away from AI models, whichever model is used. The
  * model sees `{{phone_1}}`, and the real value is put back on this computer.
@@ -464,15 +466,116 @@ function luhn(digits: string): boolean {
   return sum % 10 === 0;
 }
 
+/**
+ * An Indian PAN: five letters, four digits and a letter, with or without spaces or dashes. The
+ * fourth letter tells the holder type (P for a person). Read as one when it is the whole answer,
+ * in capitals as one word, or otherwise with a holder-type fourth letter; never when it is both
+ * spaced and in small letters, so "since 2019 I" is no PAN.
+ */
+const PAN = /(?<![\p{L}\p{N}])([A-Za-z]{5})([ -]*)\d{4}([ -]*)[A-Za-z](?![\p{L}\p{N}])/gu;
+const HOLDER = /[ABCFGHJLPT]/i;
+
+function holdsPan(value: string): boolean {
+  const whole = value.trim();
+  return [...value.matchAll(PAN)].some(([found, letters, before, after]) => {
+    if (found === whole) return true;
+    const capitals = found === found.toUpperCase();
+    const spaced = Boolean(before || after);
+    if (capitals && !spaced) return true;
+    return (capitals || !spaced) && HOLDER.test(letters![3]!);
+  });
+}
+
+/**
+ * An answer as the value checks read it: one width, no invisible characters, digits 0 to 9,
+ * plain spaces and dashes.
+ */
+function plainValue(answer: string): string {
+  return asciiDigits(answer.normalize('NFKC'))
+    .replace(/\p{Default_Ignorable_Code_Point}/gu, '')
+    .replace(/[\p{Zs}\t]/gu, ' ')
+    .replace(/[\u2010-\u2015\u2212\uFE58\uFE63\uFF0D]/g, '-');
+}
+/** Twelve digits, as one block or in groups of four. An Aadhaar number never starts with 0 or 1. */
+const AADHAAR = /(?<!\d)[2-9]\d{3}([ -]?)\d{4}\1\d{4}(?!\d)/g;
+
+const VERHOEFF_D = [
+  [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+  [1, 2, 3, 4, 0, 6, 7, 8, 9, 5],
+  [2, 3, 4, 0, 1, 7, 8, 9, 5, 6],
+  [3, 4, 0, 1, 2, 8, 9, 5, 6, 7],
+  [4, 0, 1, 2, 3, 9, 5, 6, 7, 8],
+  [5, 9, 8, 7, 6, 0, 4, 3, 2, 1],
+  [6, 5, 9, 8, 7, 1, 0, 4, 3, 2],
+  [7, 6, 5, 9, 8, 2, 1, 0, 4, 3],
+  [8, 7, 6, 5, 9, 3, 2, 1, 0, 4],
+  [9, 8, 7, 6, 5, 4, 3, 2, 1, 0],
+];
+const VERHOEFF_P = [
+  [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+  [1, 5, 7, 6, 2, 8, 3, 0, 9, 4],
+  [5, 8, 0, 3, 7, 9, 6, 1, 4, 2],
+  [8, 9, 1, 6, 0, 4, 3, 5, 2, 7],
+  [9, 4, 5, 3, 1, 2, 6, 8, 7, 0],
+  [4, 2, 8, 6, 5, 7, 3, 9, 0, 1],
+  [2, 7, 9, 3, 8, 0, 6, 4, 1, 5],
+  [7, 0, 4, 6, 9, 1, 3, 2, 5, 8],
+];
+
+/** Aadhaar numbers pass the Verhoeff check. */
+function verhoeff(digits: string): boolean {
+  let check = 0;
+  [...digits].reverse().forEach((digit, at) => {
+    check = VERHOEFF_D[check]![VERHOEFF_P[at % 8]![Number(digit)]!]!;
+  });
+  return check === 0;
+}
+
+const digitsOf = (text: string) => text.replace(/\D/g, '');
+
+/** An Indian mobile number with its country code: 91 and ten digits starting with 6 to 9. */
+const INDIAN_MOBILE = /^91[6-9]\d{9}$/;
+
+/**
+ * Whether one twelve-digit match is a phone number rather than an Aadhaar number: one of the
+ * person's own phones, or an Indian mobile right after "+" or in a field for a phone. Each match
+ * is judged on its own, so a "+" elsewhere in the answer exempts nothing.
+ */
+function phoneNotAadhaar(
+  match: RegExpMatchArray,
+  value: string,
+  question: string,
+  phones: readonly string[],
+): boolean {
+  const digits = digitsOf(match[0]);
+  if (phones.some((phone) => digitsOf(phone) === digits)) return true;
+  if (!INDIAN_MOBILE.test(digits)) return false;
+  if (value[match.index! - 1] === '+') return true;
+  return LANGUAGE_CODES.some((language) => labelKey(question, language) === 'phone');
+}
+
 /** Whether a question or its answer is something Alex never keeps. */
 export function isNeverKept(
   question: string,
   answer: string,
-  /** `packIds: false` when the caller checks the country packs' ID labels itself, with the field. */
-  options: { packIds?: boolean } = {},
+  options: {
+    /** `false` when the caller checks the country packs' ID labels itself, with the field. */
+    packIds?: boolean;
+    /** The person's own phone numbers, which are never taken for an Aadhaar number. */
+    phones?: readonly string[];
+  } = {},
 ): boolean {
   if (NEVER_KEPT_QUESTION.test(question)) return true;
   if ((options.packIds ?? true) && isIdLabel(question)) return true;
-  if (SSN.test(answer)) return true;
-  return [...answer.matchAll(CARD)].some(([found]) => luhn(found.replace(/\D/g, '')));
+  if (isBirthDateLabel(question)) return true;
+  const value = plainValue(answer);
+  if (SSN.test(value) || holdsPan(value)) return true;
+  const phones = options.phones ?? [];
+  if (
+    [...value.matchAll(AADHAAR)].some(
+      (match) => verhoeff(digitsOf(match[0])) && !phoneNotAadhaar(match, value, question, phones),
+    )
+  )
+    return true;
+  return [...value.matchAll(CARD)].some(([found]) => luhn(found.replace(/\D/g, '')));
 }

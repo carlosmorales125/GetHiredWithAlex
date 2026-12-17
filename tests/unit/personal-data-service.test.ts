@@ -105,6 +105,21 @@ describe('PersonalDataService', () => {
     ).toBe(true);
   });
 
+  it("refuses any country's sensitive questions as custom questions", () => {
+    for (const [question, answer] of [
+      ['Religion', 'Hindu'],
+      ["Father's name", 'Ravi Kumar'],
+      ['Reservation category', 'OBC'],
+      ['Job category', 'OBC'],
+      ['Anything', '2345 6789 0124'],
+    ])
+      for (const kind of ['custom', 'answer'] as const)
+        expect(service.add({ kind, data: { question, answer } }), question).toEqual({
+          ok: false,
+          problem: 'forbidden',
+        });
+  });
+
   it('changes, moves and deletes items, and forgets what was deleted', () => {
     const forget = vi.spyOn(database, 'forgetDeleted');
     const a = service.add(email('a@example.com'));
@@ -184,6 +199,16 @@ describe('AnswerBankService', () => {
 
   it('refuses answers that Alex never keeps', () => {
     expect(() => bank.save({ question: 'SSN', answer: '123-45-6789', company: null })).toThrow();
+  });
+
+  it("refuses any country's sensitive questions and Indian ID numbers", () => {
+    for (const [question, answer] of [
+      ['Caste', 'Kept private'],
+      ["Father's name", 'Ravi Kumar'],
+      ['Anything', 'ABCDE1234F'],
+      ['Job category', 'Scheduled Caste'],
+    ])
+      expect(() => bank.save({ question, answer, company: null }), question).toThrow();
   });
 
   it('keeps a yes or no answer about a license, which is no ID number', () => {

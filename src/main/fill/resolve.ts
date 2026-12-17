@@ -6,7 +6,14 @@ import type { PersonalData, PersonalItem, PersonalKind, SavedAnswer } from '@sha
 import { normalizeQuestion } from '../services/answer-bank-service';
 import { yearsFromJobs, YEARS_RULE } from '../personal/years';
 import { holds, labelKey, normalizeLabel, YES_NO, type FieldKey } from './field-labels';
-import { yourselfReason, type YourselfReason } from './yourself';
+import { isNeverKept } from '../harness/guards/private-details';
+import {
+  holdsOtherSensitive,
+  isSensitiveLabel,
+  namesReservation,
+  yourselfReason,
+  type YourselfReason,
+} from './yourself';
 
 /** One field of an application form, as the page shows it. */
 export interface FormField {
@@ -236,7 +243,11 @@ function lookUp(
         text(availability?.data.startDate, availability) ??
         text(availability?.data.noticePeriod, availability)
       );
+    case 'noticePeriod':
+      return text(availability?.data.noticePeriod, availability);
     case 'salary': {
+      // Your details hold the pay the person wants, never what they earn now.
+      if (asksPayNow(label, language)) return null;
       const amount = availability?.data.salaryAmount ?? availability?.data.hourlyRate;
       return amount === null || amount === undefined ? null : text(String(amount), availability);
     }
@@ -251,6 +262,48 @@ function lookUp(
         ? { kind: 'eeo', field: key, value: eeo.data[key], source: personal(eeo) }
         : { kind: 'eeo', field: key, value: 'decline', source: { kind: 'personal', itemIds: [] } };
   }
+}
+
+/**
+ * Words that make a pay field ask what the person earns now or earned last ("Current CTC", "Last
+ * drawn salary"), which Your details don't hold: they hold the pay the person wants.
+ */
+const NOW_OR_BEFORE: Record<LanguageCode, readonly string[]> = {
+  en: ['current', 'present', 'existing', 'last drawn', 'drawn', 'previous', 'last'],
+  es: ['actual', 'anterior', 'último'],
+  fr: ['actuel', 'actuelle', 'précédent', 'dernier'],
+  de: [
+    'aktuell',
+    'aktuelles',
+    'aktuelle',
+    'derzeitig',
+    'derzeitiges',
+    'jetziges',
+    'bisheriges',
+    'letztes',
+  ],
+  'pt-BR': ['atual', 'anterior', 'último'],
+  'pt-PT': ['atual', 'actual', 'anterior', 'último'],
+  id: ['saat ini', 'sekarang', 'terakhir'],
+  vi: ['hiện tại', 'hiện nay', 'trước đây'],
+  ru: ['текущая', 'текущий', 'текущей', 'нынешняя', 'предыдущая', 'последняя'],
+  ar: ['الحالي', 'الحالية', 'السابق', 'السابقة', 'الأخير'],
+  arz: ['الحالي', 'الحالية', 'السابق', 'السابقة', 'الأخير'],
+  ur: ['موجودہ', 'حالیہ', 'سابقہ', 'پچھلی'],
+  hi: ['वर्तमान', 'मौजूदा', 'पिछला', 'पिछली', 'पिछले', 'अंतिम'],
+  mr: ['सध्याचा', 'सध्याचे', 'सध्याची', 'सद्य', 'मागील'],
+  bn: ['বর্তমান', 'আগের', 'সর্বশেষ'],
+  te: ['ప్రస్తుత', 'మునుపటి', 'గత'],
+  ja: ['現在', '現行', '前職'],
+  'zh-Hans': ['当前', '目前', '现在', '上一份'],
+};
+const nowOrBefore = Object.fromEntries(
+  Object.entries(NOW_OR_BEFORE).map(([code, words]) => [code, words.map(normalizeLabel)]),
+) as Record<LanguageCode, string[]>;
+
+/** Whether a pay field asks for the pay the person earns now, in the form's language or English. */
+function asksPayNow(label: string, language: LanguageCode): boolean {
+  return [...nowOrBefore[language], ...nowOrBefore.en].some((word) => holds(label, word));
 }
 
 /** How demographic options are worded, in the order to check them: declining first. */
@@ -372,6 +425,20 @@ function fit(
   return fill(found.value);
 }
 
+const EEO_KEYS: ReadonlySet<FieldKey> = new Set(['gender', 'ethnicity', 'disability', 'veteran']);
+
+/**
+ * Whether a saved question and answer is one Alex would refuse to keep now: a sensitive question,
+ * an ID number or a reservation category. Rows saved before these rules are never used to fill.
+ */
+export function unusableAnswer(question: string, answer: string): boolean {
+  return (
+    isSensitiveLabel(question) ||
+    isNeverKept(question, answer) ||
+    namesReservation(question, answer)
+  );
+}
+
 /**
  * The answer to one form field, and where it came from: Your details, then saved answers, then
  * the user's own open-ended answers. Long open questions get a draft; anything else is asked.
@@ -382,6 +449,13 @@ export function resolveField(field: FormField, profile: Profile): Resolution {
   // Before any lookup: what the person fills in themselves is never looked up at all.
   const yourself = yourselfReason(field.label, language, profile.jobCountry, { field });
   if (yourself) return { kind: 'yourself', reason: yourself };
+  // Any country's sensitive question, on any form: never drafted, and never filled from Your
+  // details (a father's name is not the person's own name). The US equal-opportunity questions
+  // still fill from their own part of Your details, unless the label also asks another one.
+  const sensitive = isSensitiveLabel(field.label);
+  const eeoKey = labelKey(field.label, language);
+  if (sensitive && !(eeoKey && EEO_KEYS.has(eeoKey) && !holdsOtherSensitive(field.label)))
+    return { kind: 'yourself', reason: 'sensitive' };
   const label = normalizeLabel(field.label);
   const key = labelKey(field.label, language);
   if (key) {
@@ -389,7 +463,8 @@ export function resolveField(field: FormField, profile: Profile): Resolution {
     if (found) return fit(field, key, found, language);
   }
 
-  const saved = profile.bank(field.label);
+  const found = profile.bank(field.label);
+  const saved = found && !unusableAnswer(found.question, found.answer) ? found : null;
   if (saved) {
     const answer: Found = {
       kind: 'text',
@@ -402,7 +477,10 @@ export function resolveField(field: FormField, profile: Profile): Resolution {
   const question = normalizeQuestion(field.label);
   // The user's own questions and answers: open-ended ones, and their own fields.
   const own = [...ofKind(items, 'answer'), ...ofKind(items, 'custom')].find(
-    ({ data }) => data.answer.trim() && normalizeQuestion(data.question) === question,
+    ({ data }) =>
+      data.answer.trim() &&
+      normalizeQuestion(data.question) === question &&
+      !unusableAnswer(data.question, data.answer),
   );
   if (own)
     return fit(

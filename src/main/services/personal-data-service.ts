@@ -13,6 +13,7 @@ import {
 } from '@shared/personal';
 import type { AlexDatabase } from '../db';
 import { personalItems } from '../db/schema';
+import { isSensitiveLabel, namesReservation } from '../fill/yourself';
 import { isNeverKept } from '../harness/guards/private-details';
 
 type Row = typeof personalItems.$inferSelect;
@@ -25,11 +26,18 @@ interface Options {
   onChange: () => void;
 }
 
-/** Whether an item holds something Alex never keeps, such as an ID number in a custom field. */
+/**
+ * Whether an item holds something Alex never keeps, such as an ID number in a custom field, or
+ * answers any country's sensitive question, such as religion or a parent's name.
+ */
 function forbidden(kind: PersonalKind, data: PersonalData): boolean {
   if (kind === 'custom' || kind === 'answer') {
     const { question, answer } = data as PersonalData<'custom'>;
-    return isNeverKept(question, answer);
+    return (
+      isNeverKept(question, answer) ||
+      isSensitiveLabel(question) ||
+      namesReservation(question, answer)
+    );
   }
   if (kind === 'certification')
     return isNeverKept('', (data as PersonalData<'certification'>).number);

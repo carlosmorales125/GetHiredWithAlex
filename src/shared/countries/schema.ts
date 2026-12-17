@@ -31,6 +31,16 @@ export const countryPackSchema = z.object({
   idFields: z.array(labelsSchema),
   sensitiveQuestions: z.array(labelsSchema),
   usEqualOpportunity: z.boolean(),
+  /** Languages in which a name is written family name first. */
+  familyFirstLanguages: z.array(languageSchema),
+  /** Whether forms ask for a reading of the name (furigana and the like). */
+  nameReading: z.boolean(),
+  address: z.object({
+    /** The street number is its own field. */
+    splitNumber: z.boolean(),
+    /** Forms ask for the address as registered (a residence record), not where the person lives. */
+    registered: z.boolean(),
+  }),
   resume: z.object({
     photo: z.enum(['expected', 'common', 'avoid']),
     dateOfBirth: z.enum(['expected', 'common', 'avoid']),

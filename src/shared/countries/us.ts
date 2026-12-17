@@ -30,6 +30,9 @@ export const US_PACK: CountryPack = {
   ],
   // US answers are handled by `usEqualOpportunity`.
   sensitiveQuestions: [],
+  familyFirstLanguages: [],
+  nameReading: false,
+  address: { splitNumber: false, registered: false },
   usEqualOpportunity: true,
   resume: { photo: 'avoid', dateOfBirth: 'avoid', pageSize: 'Letter' },
   sources: [

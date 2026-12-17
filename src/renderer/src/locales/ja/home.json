@@ -1,7 +1,14 @@
 {
   "title": "Alex の準備ができました",
   "titleProblem": "Alex で確認が必要です",
-  "lead": "この初期バージョンでは、Alex に必要なものがすべてこのコンピューターで動作するかを確認します。履歴書とカバーレターの調整は次の段階で対応します。",
+  "lead": "必要なのは、たった一つの「はい」です。送る応募の一つひとつが、そのチャンスになります。",
+  "counts": {
+    "label": "あなたの応募",
+    "applied": "応募済み",
+    "pending": "返事待ち",
+    "rejected": "不採用",
+    "value": "{count, number}"
+  },
   "status": {
     "label": "状態",
     "version": "バージョン",
@@ -14,7 +21,13 @@
     "workerRunning": "実行中",
     "workerStarting": "起動中",
     "workerRestarting": "再起動中",
-    "workerStopped": "停止"
+    "workerStopped": "停止",
+    "openRouter": "OpenRouter",
+    "openRouterConnected": "接続済み",
+    "freeRequests": "今日の残りの無料リクエスト",
+    "freeRequestsValue": "{limit} 件中 {remaining} 件",
+    "spent": "このキーでの利用額",
+    "leftToSpend": "このキーで使える残額"
   },
   "ping": {
     "button": "バックグラウンド処理をテスト",

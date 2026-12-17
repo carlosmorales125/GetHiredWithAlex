@@ -1,7 +1,14 @@
 {
   "title": "Alex đã được thiết lập",
   "titleProblem": "Alex cần bạn chú ý",
-  "lead": "Phiên bản đầu tiên này kiểm tra xem mọi thứ Alex cần có hoạt động trên máy tính của bạn không. Tính năng điều chỉnh CV và thư xin việc sẽ có sau.",
+  "lead": "Bạn chỉ cần một câu trả lời “có”. Mỗi hồ sơ ứng tuyển bạn gửi là thêm một cơ hội để nhận được nó.",
+  "counts": {
+    "label": "Hồ sơ ứng tuyển của bạn",
+    "applied": "Đã ứng tuyển",
+    "pending": "Đang chờ phản hồi",
+    "rejected": "Bị từ chối",
+    "value": "{count, number}"
+  },
   "status": {
     "label": "Trạng thái",
     "version": "Phiên bản",
@@ -14,7 +21,13 @@
     "workerRunning": "Đang chạy",
     "workerStarting": "Đang khởi động",
     "workerRestarting": "Đang khởi động lại",
-    "workerStopped": "Đã dừng"
+    "workerStopped": "Đã dừng",
+    "openRouter": "OpenRouter",
+    "openRouterConnected": "Đã kết nối",
+    "freeRequests": "Số yêu cầu miễn phí còn lại hôm nay",
+    "freeRequestsValue": "{remaining} trên {limit}",
+    "spent": "Đã chi bằng khóa này",
+    "leftToSpend": "Còn có thể chi bằng khóa này"
   },
   "ping": {
     "button": "Kiểm tra xử lý nền",

@@ -1,7 +1,14 @@
 {
   "title": "Alex सेट हो गया है",
   "titleProblem": "Alex पर ध्यान देने की ज़रूरत है",
-  "lead": "यह शुरुआती संस्करण जाँचता है कि Alex के लिए ज़रूरी हर चीज़ आपके कंप्यूटर पर काम करती है। रिज़्यूमे और कवर लेटर को नौकरी के हिसाब से ढालना अगला कदम है।",
+  "lead": "आपको बस एक हाँ चाहिए। आपका भेजा हर आवेदन उसे पाने का एक और मौका है।",
+  "counts": {
+    "label": "आपके आवेदन",
+    "applied": "आवेदन किए",
+    "pending": "जवाब का इंतज़ार",
+    "rejected": "अस्वीकार",
+    "value": "{count, number}"
+  },
   "status": {
     "label": "स्थिति",
     "version": "संस्करण",
@@ -14,7 +21,13 @@
     "workerRunning": "चल रहा है",
     "workerStarting": "शुरू हो रहा है",
     "workerRestarting": "फिर से शुरू हो रहा है",
-    "workerStopped": "रुका हुआ"
+    "workerStopped": "रुका हुआ",
+    "openRouter": "OpenRouter",
+    "openRouterConnected": "कनेक्ट है",
+    "freeRequests": "आज बचे मुफ़्त अनुरोध",
+    "freeRequestsValue": "{limit} में से {remaining}",
+    "spent": "इस कुंजी से खर्च",
+    "leftToSpend": "इस कुंजी से खर्च करने के लिए बाकी"
   },
   "ping": {
     "button": "बैकग्राउंड काम जाँचें",

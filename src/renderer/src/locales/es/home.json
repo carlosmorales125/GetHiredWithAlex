@@ -1,7 +1,14 @@
 {
   "title": "Alex ya funciona",
   "titleProblem": "Alex necesita tu atención",
-  "lead": "Esta versión temprana comprueba que todo lo que Alex necesita funciona en tu computadora. Adaptar currículums y cartas de presentación viene a continuación.",
+  "lead": "Solo necesitas un sí. Cada solicitud que envías es otra oportunidad de conseguirlo.",
+  "counts": {
+    "label": "Tus solicitudes",
+    "applied": "Enviadas",
+    "pending": "Esperando respuesta",
+    "rejected": "Rechazadas",
+    "value": "{count, number}"
+  },
   "status": {
     "label": "Estado",
     "version": "Versión",
@@ -14,7 +21,13 @@
     "workerRunning": "En marcha",
     "workerStarting": "Iniciando",
     "workerRestarting": "Reiniciando",
-    "workerStopped": "Detenido"
+    "workerStopped": "Detenido",
+    "openRouter": "OpenRouter",
+    "openRouterConnected": "Conectado",
+    "freeRequests": "Solicitudes gratuitas que quedan hoy",
+    "freeRequestsValue": "{remaining} de {limit}",
+    "spent": "Gastado con esta clave",
+    "leftToSpend": "Disponible para gastar con esta clave"
   },
   "ping": {
     "button": "Probar el trabajo en segundo plano",

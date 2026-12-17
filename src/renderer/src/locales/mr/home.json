@@ -1,7 +1,14 @@
 {
   "title": "Alex सेट झाले आहे",
   "titleProblem": "Alex कडे लक्ष देणे आवश्यक आहे",
-  "lead": "ही सुरुवातीची आवृत्ती Alex ला लागणारे सर्व काही तुमच्या संगणकावर चालते का ते तपासते. रेझ्युमे आणि कव्हर लेटर नोकरीनुसार तयार करण्याची सुविधा पुढे येईल.",
+  "lead": "तुम्हाला फक्त एक होकार हवा आहे. तुम्ही पाठवलेला प्रत्येक अर्ज तो मिळवण्याची आणखी एक संधी आहे.",
+  "counts": {
+    "label": "तुमचे अर्ज",
+    "applied": "अर्ज केलेले",
+    "pending": "उत्तराची प्रतीक्षा",
+    "rejected": "नाकारले",
+    "value": "{count, number}"
+  },
   "status": {
     "label": "स्थिती",
     "version": "आवृत्ती",
@@ -14,7 +21,13 @@
     "workerRunning": "चालू आहे",
     "workerStarting": "सुरू होत आहे",
     "workerRestarting": "पुन्हा सुरू होत आहे",
-    "workerStopped": "थांबले आहे"
+    "workerStopped": "थांबले आहे",
+    "openRouter": "OpenRouter",
+    "openRouterConnected": "जोडलेले आहे",
+    "freeRequests": "आज उरलेल्या मोफत विनंत्या",
+    "freeRequestsValue": "{limit} पैकी {remaining}",
+    "spent": "या की ने केलेला खर्च",
+    "leftToSpend": "या की ने अजून खर्च करता येणारी रक्कम"
   },
   "ping": {
     "button": "पार्श्वभूमीतील काम तपासा",

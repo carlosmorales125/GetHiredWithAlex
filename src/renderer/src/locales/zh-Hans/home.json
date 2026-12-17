@@ -1,7 +1,14 @@
 {
   "title": "Alex已设置好",
   "titleProblem": "Alex需要你处理",
-  "lead": "这个早期版本会检查Alex所需的一切能否在你的电脑上正常运行。定制简历和求职信的功能即将推出。",
+  "lead": "你只需要一个“是”。你发出的每一份申请，都是又一次机会。",
+  "counts": {
+    "label": "你的申请",
+    "applied": "已申请",
+    "pending": "等待回复",
+    "rejected": "未通过",
+    "value": "{count, number}"
+  },
   "status": {
     "label": "状态",
     "version": "版本",
@@ -14,7 +21,13 @@
     "workerRunning": "运行中",
     "workerStarting": "正在启动",
     "workerRestarting": "正在重新启动",
-    "workerStopped": "已停止"
+    "workerStopped": "已停止",
+    "openRouter": "OpenRouter",
+    "openRouterConnected": "已连接",
+    "freeRequests": "今天剩余的免费请求",
+    "freeRequestsValue": "{remaining}/{limit}",
+    "spent": "此密钥已花费",
+    "leftToSpend": "此密钥剩余可花费"
   },
   "ping": {
     "button": "测试后台工作",

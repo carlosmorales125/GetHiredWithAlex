@@ -1,4 +1,5 @@
 import { expect, resize, test } from './app';
+import { addApplications } from './sample';
 import { layoutProblems, showTheme, violationsOn } from './layout';
 
 const version = (process.env.npm_package_version ??= '0.1.0');
@@ -17,19 +18,40 @@ test('shows the version and the state of the database and the worker', async ({ 
   expect(consoleErrors).toEqual([]);
 });
 
+test('counts the applications sent, those waiting for an answer, and those turned down', async ({
+  launch,
+  userData,
+}) => {
+  const { app, page } = await launch();
+  await expect(page.getByText('All you need is one yes.', { exact: false })).toBeVisible();
+  await expect(page.getByTestId('count-applied')).toHaveText('0');
+
+  // Sent, interviewing, an offer and a rejection: four sent, one still waiting, one turned down.
+  await addApplications(app, userData);
+  await page.reload();
+  const counts = page.getByRole('region', { name: 'Your applications' });
+  await expect(counts.getByRole('definition')).toHaveText(['4', '1', '1']);
+  await expect(counts.getByRole('term')).toHaveText([
+    'Applied',
+    'Waiting for an answer',
+    'Turned down',
+  ]);
+});
+
 for (const theme of ['light', 'dark'] as const) {
   for (const direction of ['ltr', 'rtl'] as const) {
     test(`is accessible in ${theme} ${direction}`, async ({ launch }, info) => {
       const { page } = await launch(direction === 'rtl' ? { ALEX_PSEUDO_RTL: '1' } : {});
       await showTheme(page, theme);
       await expect(page.locator('html')).toHaveAttribute('dir', direction);
-      await expect(page.locator('dl dd')).toHaveText([/\S/, /\S/, /\S/]);
+      const status = page.getByRole('region', { name: 'Status' });
+      await expect(status.locator('dd')).toHaveText([/\S/, /\S/, /\S/]);
 
       // Mirrored: the app name and the sheet's text start at the side where reading starts.
       const name = (await page.locator('header > span').boundingBox())!;
       const nav = (await page.getByRole('navigation').boundingBox())!;
-      const label = (await page.locator('dl dt').first().boundingBox())!;
-      const value = (await page.locator('dl dd').first().boundingBox())!;
+      const label = (await status.locator('dt').first().boundingBox())!;
+      const value = (await status.locator('dd').first().boundingBox())!;
       expect(name.x < nav.x).toBe(direction === 'ltr');
       expect(label.x < value.x).toBe(direction === 'ltr');
 

@@ -1,7 +1,14 @@
 {
   "title": "Alex ist eingerichtet",
   "titleProblem": "Alex braucht Ihre Aufmerksamkeit",
-  "lead": "Diese frühe Version prüft, ob alles, was Alex braucht, auf Ihrem Computer funktioniert. Das Anpassen von Lebensläufen und Anschreiben kommt als Nächstes.",
+  "lead": "Sie brauchen nur ein Ja. Jede Bewerbung, die Sie senden, ist eine weitere Chance darauf.",
+  "counts": {
+    "label": "Ihre Bewerbungen",
+    "applied": "Gesendet",
+    "pending": "Warten auf Antwort",
+    "rejected": "Abgelehnt",
+    "value": "{count, number}"
+  },
   "status": {
     "label": "Status",
     "version": "Version",
@@ -14,7 +21,13 @@
     "workerRunning": "Läuft",
     "workerStarting": "Wird gestartet",
     "workerRestarting": "Wird neu gestartet",
-    "workerStopped": "Angehalten"
+    "workerStopped": "Angehalten",
+    "openRouter": "OpenRouter",
+    "openRouterConnected": "Verbunden",
+    "freeRequests": "Verbleibende kostenlose Anfragen heute",
+    "freeRequestsValue": "{remaining} von {limit}",
+    "spent": "Mit diesem Schlüssel ausgegeben",
+    "leftToSpend": "Mit diesem Schlüssel noch verfügbar"
   },
   "ping": {
     "button": "Hintergrundarbeit testen",

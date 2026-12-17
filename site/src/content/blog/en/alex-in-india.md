@@ -40,7 +40,7 @@ Why not just save them once and fill them every time? Because they are exactly t
 
 - **ID numbers and dates of birth are never stored.** Alex has never kept government ID numbers or dates of birth, and that hasn't changed for India. What Alex never keeps can't leak from Alex's data, and Alex never fills them in for you.
 - **Answers to sensitive questions are never stored either.** When Alex recognizes a question as asking for your reservation category or caste, your religion, or a parent's, guardian's or spouse's name, it never saves your answer and never asks an AI model to draft one.
-- **US equal-opportunity answers stay on US forms.** If you saved answers to US voluntary self-identification questions, Alex uses them only on forms for jobs in the United States. An Indian form's Gender question is always yours to answer.
+- **US equal-opportunity answers stay on US forms.** If you saved answers to US voluntary self-identification questions, Alex uses them only on forms for jobs it places in the United States: from the posting's location, or, when the posting doesn't name a place, from the site, the form's language or your own country. When Alex can't tell where a job is, it treats it as not in the United States. An Indian form's Gender question is always yours to answer.
 
 Everything else works as before. The details Alex does keep stay on your computer, in an encrypted database where your system supports it. AI models see placeholders such as `{{phone.primary}}` instead of your contact details and address, and Alex puts the real values in on your computer. The [privacy by design page](/privacy-by-design) explains how this works.
 

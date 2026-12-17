@@ -154,3 +154,91 @@ describe('jobCountryOf, final review fixes', () => {
     expect(of('Kochi, Kerala, India')).toBe('IN');
   });
 });
+
+describe('jobCountryOf, Japan, Brazil, Egypt, Indonesia and Vietnam', () => {
+  const cases: [string, string | null][] = [
+    ['Tokyo', 'JP'],
+    ['東京都港区', 'JP'],
+    ['大阪', 'JP'],
+    ['Osaka, Japan', 'JP'],
+    ['São Paulo, SP', 'BR'],
+    ['Belém, PA', 'BR'],
+    ['Curitiba, PR', 'BR'],
+    ['Natal, RN', 'BR'],
+    ['Cairo', 'EG'],
+    ['القاهرة', 'EG'],
+    ['الإسكندرية', 'EG'],
+    ['Alexandria, Egypt', 'EG'],
+    ['Jakarta Selatan', 'ID'],
+    ['Jakarta Pusat', 'ID'],
+    ['Surabaya', 'ID'],
+    ['Hà Nội', 'VN'],
+    ['TP. Hồ Chí Minh', 'VN'],
+    ['HCMC', 'VN'],
+    ['Da Nang', 'VN'],
+    ['Đà Nẵng', 'VN'],
+    ['Cairo, GA', 'US'],
+    ['Cairo, IL', 'US'],
+    ['Alexandria, VA', 'US'],
+    ['Pittsburgh, PA', 'US'],
+    ['San Juan, PR', 'US'],
+    ['Alexandria', null],
+  ];
+  for (const [location, country] of cases) {
+    it(`${location} is ${country}`, () => expect(of(location)).toBe(country));
+  }
+});
+
+describe('jobCountryOf, Brazilian codes shared with US states', () => {
+  const cases: [string, string | null][] = [
+    ['Maringá, PR', 'BR'],
+    ['Ponta Grossa, PR', 'BR'],
+    ['Blumenau, SC', 'BR'],
+    ['Santarém, PA', 'BR'],
+    ['Cascavel, PR', 'BR'],
+    ['Bayamón, PR', 'US'],
+    ['San Juan, PR', 'US'],
+    ['Somewhere, PR', null],
+    ['Boston, MA', 'US'],
+    ['Pittsburgh, PA', 'US'],
+    ['Charleston, SC', 'US'],
+    ['Mobile, AL', 'US'],
+    ['Remote (Solo)', null],
+    ['Remote (HCM)', null],
+    ['Solo', 'ID'],
+    ['HCM', 'VN'],
+  ];
+  for (const [location, country] of cases) {
+    it(`${location} is ${country}`, () => expect(of(location)).toBe(country));
+  }
+  it('lets a pt-BR form or a .br site place an unlisted town', () => {
+    expect(of('Xyzville, MA', 'https://x.example.com/', 'pt-BR')).toBe('BR');
+    expect(of('Xyzville, SC', 'https://vagas.example.com.br/x')).toBe('BR');
+    expect(of('Xyzville, SC')).toBe('US');
+  });
+});
+
+describe('jobCountryOf, Indonesian places with the ID code', () => {
+  const cases: [string, string | null][] = [
+    ['BSD City, ID', 'ID'],
+    ['Kota Solo, ID', 'ID'],
+    ['Kabupaten Sleman, ID', 'ID'],
+    ['Kota Bekasi, ID', 'ID'],
+    ['Jakarta, ID', 'ID'],
+    ['Boise, ID', 'US'],
+    ["Coeur d'Alene, ID", 'US'],
+    ['Rincón, PR', 'US'],
+    ['Añasco, PR', 'US'],
+    ['Loíza, PR', 'US'],
+    ['Cataño, PR', 'US'],
+    ['Peñuelas, PR', 'US'],
+    ['Canóvanas, PR', 'US'],
+  ];
+  for (const [location, country] of cases) {
+    it(`${location} is ${country}`, () => expect(of(location)).toBe(country));
+  }
+  it('lets an id form or a .id site place an unlisted town', () => {
+    expect(of('Xyzville, ID', 'https://x.example.com/', 'id')).toBe('ID');
+    expect(of('Xyzville, ID', 'https://karir.example.co.id/x')).toBe('ID');
+  });
+});

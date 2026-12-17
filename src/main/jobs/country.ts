@@ -79,6 +79,277 @@ const CITIES: Record<CountryCode, string[]> = {
     'Kozhikode',
     'Thrissur',
   ],
+  JP: [
+    'Tokyo',
+    'Osaka',
+    'Yokohama',
+    'Nagoya',
+    'Sapporo',
+    'Fukuoka',
+    'Kyoto',
+    'Kobe',
+    'Sendai',
+    'Hiroshima',
+    'Kawasaki',
+    'Saitama',
+    'Chiba',
+    'Kitakyushu',
+    'Niigata',
+    'Okayama',
+    'Kumamoto',
+    'Shizuoka',
+    'Naha',
+    'Okinawa',
+    '東京',
+    '大阪',
+    '横浜',
+    '名古屋',
+    '札幌',
+    '福岡',
+    '京都',
+    '神戸',
+    '仙台',
+    '広島',
+    '川崎',
+    'さいたま',
+    '千葉',
+  ],
+  BR: [
+    'Guarulhos',
+    'Duque de Caxias',
+    'Nova Iguaçu',
+    'Nova Iguacu',
+    'São Gonçalo',
+    'Sao Goncalo',
+    'Osasco',
+    'Santo André',
+    'Santo Andre',
+    'São Bernardo do Campo',
+    'Sao Bernardo do Campo',
+    'São José dos Campos',
+    'Sao Jose dos Campos',
+    'Jaboatão dos Guararapes',
+    'Contagem',
+    'Juiz de Fora',
+    'Niterói',
+    'Niteroi',
+    'Belford Roxo',
+    'Serra',
+    'Caxias do Sul',
+    'Feira de Santana',
+    'Betim',
+    'Anápolis',
+    'Anapolis',
+    'Aparecida de Goiânia',
+    'Mauá',
+    'Carapicuíba',
+    'Diadema',
+    'Piracicaba',
+    'Bauru',
+    'Jundiaí',
+    'Jundiai',
+    'São Vicente',
+    'Montes Claros',
+    'Canoas',
+    'Pelotas',
+    'Ananindeua',
+    'Vila Velha',
+    'Blumenau',
+    'Cascavel',
+    'Maringá',
+    'Maringa',
+    'Ponta Grossa',
+    'Foz do Iguaçu',
+    'Foz do Iguacu',
+    'Santarém',
+    'Santarem',
+    'Marabá',
+    'Maraba',
+    'Macapá',
+    'Macapa',
+    'Rio Branco',
+    'Porto Velho',
+    'Boa Vista',
+    'Palmas',
+    'Petrolina',
+    'Campina Grande',
+    'Caruaru',
+    'Olinda',
+    'Mossoró',
+    'Imperatriz',
+    'Vitória da Conquista',
+    'Ilhéus',
+    'Uberaba',
+    'Ipatinga',
+    'Governador Valadares',
+    'Divinópolis',
+    'Americana',
+    'Limeira',
+    'Taubaté',
+    'Praia Grande',
+    'Mogi das Cruzes',
+    'Suzano',
+    'Cotia',
+    'Santana de Parnaíba',
+    'Paulínia',
+    'Paulinia',
+    'Indaiatuba',
+    'São José do Rio Preto',
+    'Sao Jose do Rio Preto',
+    'Marília',
+    'Presidente Prudente',
+    'Araraquara',
+    'São Carlos',
+    'Sao Carlos',
+    'Rio Verde',
+    'Dourados',
+    'Chapecó',
+    'Chapeco',
+    'Itajaí',
+    'Itajai',
+    'Balneário Camboriú',
+    'São José dos Pinhais',
+    'Novo Hamburgo',
+    'São Leopoldo',
+    'Passo Fundo',
+    'Santa Maria',
+    'Gravataí',
+    'Viamão',
+    'Volta Redonda',
+    'Petrópolis',
+    'Petropolis',
+    'Macaé',
+    'Cabo Frio',
+    'Campos dos Goytacazes',
+    'São Paulo',
+    'Sao Paulo',
+    'Rio de Janeiro',
+    'Brasília',
+    'Brasilia',
+    'Belo Horizonte',
+    'Curitiba',
+    'Porto Alegre',
+    'Salvador',
+    'Fortaleza',
+    'Recife',
+    'Belém',
+    'Belem',
+    'Manaus',
+    'Goiânia',
+    'Goiania',
+    'Campinas',
+    'Florianópolis',
+    'Florianopolis',
+    'Natal',
+    'Vitória',
+    'Barueri',
+    'Santos',
+    'Ribeirão Preto',
+    'Joinville',
+    'Londrina',
+    'Uberlândia',
+    'Sorocaba',
+    'Campo Grande',
+    'Cuiabá',
+    'João Pessoa',
+    'Maceió',
+    'Teresina',
+    'São Luís',
+    'Aracaju',
+  ],
+  EG: [
+    'Cairo',
+    'Giza',
+    'Maadi',
+    'New Cairo',
+    'Heliopolis',
+    'Nasr City',
+    '6th of October',
+    'Sheikh Zayed',
+    'Mansoura',
+    'Tanta',
+    'Port Said',
+    'Suez',
+    'Luxor',
+    'Aswan',
+    'Hurghada',
+    'Sharm El Sheikh',
+    'New Administrative Capital',
+    'القاهرة',
+    'الجيزة',
+    'الإسكندرية',
+    'الاسكندرية',
+    'المنصورة',
+    'طنطا',
+    'بورسعيد',
+    'السويس',
+    'الأقصر',
+    'أسوان',
+    'الغردقة',
+  ],
+  ID: [
+    'Jakarta',
+    'Jakarta Selatan',
+    'Jakarta Pusat',
+    'Jakarta Barat',
+    'Jakarta Utara',
+    'Jakarta Timur',
+    'Surabaya',
+    'Bandung',
+    'Medan',
+    'Semarang',
+    'Makassar',
+    'Palembang',
+    'Tangerang',
+    'Bekasi',
+    'Depok',
+    'Bogor',
+    'Yogyakarta',
+    'Malang',
+    'Denpasar',
+    'Balikpapan',
+    'Batam',
+    'Pekanbaru',
+    'Banjarmasin',
+    'Manado',
+    'Solo',
+    'Surakarta',
+    'Cikarang',
+    'BSD',
+  ],
+  VN: [
+    'Hà Nội',
+    'Hanoi',
+    'Ha Noi',
+    'Hồ Chí Minh',
+    'Ho Chi Minh',
+    'Ho Chi Minh City',
+    'TP.HCM',
+    'TPHCM',
+    'HCMC',
+    'HCM',
+    'Saigon',
+    'Sài Gòn',
+    'Đà Nẵng',
+    'Da Nang',
+    'Danang',
+    'Hải Phòng',
+    'Hai Phong',
+    'Cần Thơ',
+    'Can Tho',
+    'Huế',
+    'Nha Trang',
+    'Biên Hòa',
+    'Bien Hoa',
+    'Vũng Tàu',
+    'Vung Tau',
+    'Bình Dương',
+    'Binh Duong',
+    'Đà Lạt',
+    'Da Lat',
+    'Hải Dương',
+    'Quy Nhon',
+  ],
 };
 
 /**
@@ -163,6 +434,10 @@ const REGION_CODES: Record<CountryCode, Set<string>> = {
       ' ',
     ),
   ),
+  // Brazil's codes clash with US states' (PA, MA, AL, SC...): they count only after a Brazilian place.
+  BR: new Set(
+    'AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR SC SP SE TO'.split(' '),
+  ),
 };
 
 /** Places of a country whose code is also a US state's, which the address data doesn't list. */
@@ -187,6 +462,60 @@ const PLACES: Record<CountryCode, string[]> = {
     'Niedersachsen',
   ],
 };
+
+/** Places of Puerto Rico, whose code "PR" is also Brazil's Paraná: a US territory only after one of these. */
+const PUERTO_RICO = new Set([
+  normalize('San Juan'),
+  normalize('Bayamón'),
+  normalize('Bayamon'),
+  normalize('Carolina'),
+  normalize('Ponce'),
+  normalize('Caguas'),
+  normalize('Guaynabo'),
+  normalize('Mayagüez'),
+  normalize('Mayaguez'),
+  normalize('Arecibo'),
+  normalize('Humacao'),
+  normalize('Dorado'),
+  normalize('Aguadilla'),
+  normalize('Fajardo'),
+  normalize('Toa Baja'),
+  normalize('Toa Alta'),
+  normalize('Trujillo Alto'),
+  normalize('Cayey'),
+  normalize('Rincón'),
+  normalize('Rincon'),
+  normalize('Añasco'),
+  normalize('Anasco'),
+  normalize('Loíza'),
+  normalize('Loiza'),
+  normalize('Cataño'),
+  normalize('Catano'),
+  normalize('Peñuelas'),
+  normalize('Penuelas'),
+  normalize('Canóvanas'),
+  normalize('Canovanas'),
+  normalize('Juncos'),
+  normalize('Ceiba'),
+  normalize('Naguabo'),
+  normalize('Vega Baja'),
+  normalize('Manatí'),
+  normalize('Isabela'),
+  normalize('Río Piedras'),
+  normalize('Hato Rey'),
+  normalize('Condado'),
+  normalize('Vieques'),
+  normalize('Culebra'),
+]);
+
+/** Codes Brazil shares with US states: Brazilian only with a sign of Brazil, else the US state. */
+const PORTUGUESE_LETTERS = /[ãõçáéíóúâêôà]/i;
+
+/** Words of Indonesian addresses that no US place has. */
+const INDONESIAN_WORDS = /(^| )(kota|kabupaten|kab|kecamatan|kelurahan|jl|jalan)( |$)/;
+
+/** Short names that mean a city only as the whole location, not inside a phrase ("Remote (Solo)"). */
+const WHOLE_LOCATION_ONLY = new Set(['hcm', 'bsd', 'solo']);
 
 /** Words that say how a job is worked, not where. */
 const WORK_MODE = /\b(remote|hybrid|on site|onsite|anywhere|worldwide|work from home|wfh)\b/g;
@@ -276,7 +605,7 @@ function fromStateCode(location: string): CountryCode | null {
 
 /** Whether a text is a place of a country: its region, well-known city, or a listed place. */
 function isPlaceOf(text: string, country: CountryCode): boolean {
-  if (fromRegion(text) === country) return true;
+  if (fromRegion(text, true) === country) return true;
   const places = PLACES[country]?.map(normalize);
   return places !== undefined && phrases(text).some((phrase) => places.includes(phrase));
 }
@@ -286,7 +615,11 @@ function isPlaceOf(text: string, country: CountryCode): boolean {
  * or a US state code. A place of another country that writes its states with codes too ("Mumbai,
  * MH") or a place of the country the code names ("Berlin, DE") wins over a US state.
  */
-function fromLastPart(location: string): CountryCode | null {
+function fromLastPart(
+  location: string,
+  brazilHint = false,
+  indonesiaHint = false,
+): CountryCode | null {
   const all = parts(location);
   if (all.length < 2) return null;
   const last = all.at(-1)!;
@@ -298,10 +631,25 @@ function fromLastPart(location: string): CountryCode | null {
           return country;
       }
       const named = codeOf(last.text);
+      const brazil = brazilHint || before.some(({ text }) => PORTUGUESE_LETTERS.test(text));
+      if (last.text === 'PR') {
+        // Puerto Rico's code and Brazil's Paraná: a Puerto Rican place, a sign of Brazil, or unknown.
+        if (before.some(({ text }) => phrases(text).some((p) => PUERTO_RICO.has(p)))) return 'US';
+        return brazil ? 'BR' : null;
+      }
+      if (REGION_CODES.BR!.has(last.text) && US_STATES.has(last.text) && brazil) return 'BR';
       if (last.text === 'IN') {
         // India's code and Indiana's: an Indian place, a known Indiana town, or unknown.
         if (before.some(({ text }) => isPlaceOf(text, 'IN'))) return 'IN';
         return before.some(({ text }) => INDIANA.has(normalize(text))) ? 'US' : null;
+      }
+      if (last.text === 'ID') {
+        // Indonesia's code and Idaho's: US unless a sign of Indonesia shows.
+        const indonesian =
+          indonesiaHint ||
+          before.some(({ text }) => isPlaceOf(text, 'ID')) ||
+          before.some(({ text }) => INDONESIAN_WORDS.test(normalize(text)));
+        return indonesian ? 'ID' : 'US';
       }
       if (US_STATES.has(last.text)) {
         return named && before.some(({ text }) => isPlaceOf(text, named)) ? named : 'US';
@@ -344,13 +692,15 @@ function fromCountryName(location: string): CountryCode | null {
 }
 
 /** A region or well-known city, trying the parts last to first: "Kochi, Kerala" is Kerala's. */
-function fromRegion(location: string): CountryCode | null {
+function fromRegion(location: string, anywhere = false): CountryCode | null {
   const { spaced, unspaced } = regionLookup();
   const all = parts(location);
   const lone = all.length === 1;
   for (const { text: part } of all.toReversed()) {
     for (const phrase of phrases(part)) {
       if (phrase === 'georgia' && lone) continue;
+      if (!anywhere && WHOLE_LOCATION_ONLY.has(phrase) && !(lone && phrase === normalize(part)))
+        continue;
       const code = spaced.get(phrase);
       if (code) return code;
     }
@@ -382,10 +732,16 @@ export function jobCountryOf(input: {
   home: CountryCode | null;
 }): CountryCode | null {
   const countries = LANGUAGE_COUNTRIES[input.formLanguage] ?? [];
-  const last = fromLastPart(input.location);
-  // "<place>, IN" that is neither an Indian place nor a known Indiana town: unknown, never the US.
+  const brazilHint =
+    fromHost(input.url) === 'BR' || (countries.length === 1 && countries[0] === 'BR');
+  const indonesiaHint =
+    fromHost(input.url) === 'ID' || (countries.length === 1 && countries[0] === 'ID');
+  const last = fromLastPart(input.location, brazilHint, indonesiaHint);
+  // "<place>, IN" or ", PR" that is neither a place of that code's country nor a known Indiana
+  // town: unknown, never the US.
   const lastPart = parts(input.location).at(-1);
-  if (!last && lastPart?.text === 'IN' && lastPart.afterComma) return null;
+  if (!last && (lastPart?.text === 'IN' || lastPart?.text === 'PR') && lastPart.afterComma)
+    return null;
   const placed =
     last ??
     fromRegion(input.location) ??

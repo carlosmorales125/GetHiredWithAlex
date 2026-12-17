@@ -242,6 +242,8 @@ export const IN_PACK: CountryPack = {
     },
   ],
   usEqualOpportunity: false,
+  // 'common' is unsourced: no readable source was found on 2026-12-16. It only shows the review's
+  // note, which makes no claim about the country; it never leaves a spot in the resume.
   resume: { photo: 'common', dateOfBirth: 'common', pageSize: 'A4' },
   sources: [
     {

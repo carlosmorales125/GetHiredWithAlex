@@ -38,7 +38,7 @@ async function reachReview(page: Page, path: string, location: string) {
 }
 
 const NOTE =
-  'Resumes there often include a photo and date of birth. Alex leaves these out; add them yourself if you want to.';
+  'If employers there expect a photo or date of birth, add them yourself; Alex leaves them out.';
 
 test('review notes Indian resume conventions', async ({ launch }) => {
   const { page } = await launch(env());

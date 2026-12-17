@@ -165,7 +165,7 @@
       "button": "Anschreiben in diesem Stil schreiben"
     },
     "country": {
-      "note": "Geschrieben für eine Stelle in folgendem Land: {country}. Lebensläufe enthalten dort oft ein Foto und das Geburtsdatum. Alex lässt beides weg; fügen Sie es selbst hinzu, wenn Sie möchten."
+      "note": "Geschrieben für eine Stelle in folgendem Land: {country}. Wenn Arbeitgeber dort ein Foto oder das Geburtsdatum erwarten, fügen Sie es selbst hinzu; Alex lässt beides weg."
     }
   },
   "files": {

@@ -165,7 +165,7 @@
       "button": "Write the letter in this style"
     },
     "country": {
-      "note": "Written for a job in {country}. Resumes there often include a photo and date of birth. Alex leaves these out; add them yourself if you want to."
+      "note": "Written for a job in {country}. If employers there expect a photo or date of birth, add them yourself; Alex leaves them out."
     }
   },
   "files": {

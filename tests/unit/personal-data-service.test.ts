@@ -188,6 +188,30 @@ describe('AnswerBankService', () => {
     expect(bank.match('Why do you want to work here?', 'Grady')?.answer).toBe('Anywhere');
   });
 
+  it('keeps an answer holding an Indian-style email, never a whole-label caste or a Spanish SSN', () => {
+    expect(() =>
+      bank.save({ question: 'Other email', answer: 'karan1995s@gmail.com', company: null }),
+    ).not.toThrow();
+    expect(() =>
+      bank.save({
+        question: 'Profile link',
+        answer: 'https://linkedin.com/in/rohan1998p',
+        company: null,
+      }),
+    ).not.toThrow();
+    for (const [question, answer] of [
+      ['ذات', 'Something'],
+      ['जात', 'Something'],
+      ['Número de Seguro Social', '123456789'],
+    ])
+      expect(() => bank.save({ question, answer, company: null }), question).toThrow();
+    for (const kind of ['custom', 'answer'] as const)
+      expect(service.add({ kind, data: { question: 'ذات', answer: 'Something' } })).toEqual({
+        ok: false,
+        problem: 'forbidden',
+      });
+  });
+
   it('changes, counts uses and deletes answers', () => {
     const id = bank.save({ question: 'Shift?', answer: 'Nights', company: null });
     bank.save({ id, question: 'Preferred shift?', answer: 'Nights', company: null });

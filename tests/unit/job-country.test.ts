@@ -118,3 +118,39 @@ describe('the apply setup', () => {
     expect(fillSetupSchema.parse({ ...old, jobCountry: 'IN' }).jobCountry).toBe('IN');
   });
 });
+
+describe('jobCountryOf, final review fixes', () => {
+  it('M2: reads "<Indian city>, IN" as India, and an unplaceable one as unknown', () => {
+    for (const city of [
+      'Kochi',
+      'Indore',
+      'Jaipur',
+      'Lucknow',
+      'Bhopal',
+      'Nagpur',
+      'Surat',
+      'Vadodara',
+      'Coimbatore',
+      'Thiruvananthapuram',
+      'Visakhapatnam',
+      'Patna',
+      'Chandigarh',
+      'Bhubaneswar',
+      'Guwahati',
+      'Mysuru',
+      'Mangaluru',
+    ])
+      expect(of(`${city}, IN`), city).toBe('IN');
+    expect(of('Springfieldia, IN')).toBeNull();
+    expect(of('Remote, IN')).toBeNull();
+    for (const town of ['Carmel', 'Indianapolis', 'Fort Wayne', 'Bloomington', 'South Bend'])
+      expect(of(`${town}, IN`), town).toBe('US');
+    expect(of('Indianapolis, IN, USA')).toBe('US');
+  });
+
+  it('M1: tries the parts last to first, preferring a country Alex has a pack for', () => {
+    expect(of('Kochi, Kerala')).toBe('IN');
+    expect(of('Kochi')).toBe('IN');
+    expect(of('Kochi, Kerala, India')).toBe('IN');
+  });
+});

@@ -451,8 +451,10 @@ export function hideForModel<T>(value: T, known: readonly KnownValue[]) {
  * ID labels are checked too, in `isNeverKept`.
  */
 const NEVER_KEPT_QUESTION =
-  /social security|\bssn\b|national (?:id|insurance)|\bid (?:card|number)|passport|tax (?:id|number)|\b(?:tin|itin|nin)\b|date of birth|birth ?date|\bd\.?o\.?b\b|password|passcode|(?<!postal[\s-]?)\bpin\b(?![\s-]?code)|card number|credit card|debit card|\bcvv\b|\bcvc\b|bank account|account number|routing number|\biban\b|\bswift\b|fecha de nacimiento|contraseña|seguridad social|date de naissance|mot de passe|geburtsdatum|passwort|data de nascimento|senha|出生日期|密码|身份证|生年月日|パスワード|マイナンバー|जन्म ?तिथि|पासवर्ड|आधार/iu;
+  /social security|\bssn\b|national (?:id|insurance)|\bid (?:card|number)|passport|tax (?:id|number)|\b(?:tin|itin|nin)\b|date of birth|birth ?date|\bd\.?o\.?b\b|password|passcode|(?<!postal[\s-]?)\bpin\b(?![\s-]?code)|card number|credit card|debit card|\bcvv\b|\bcvc\b|bank account|account number|routing number|\biban\b|\bswift\b|fecha de nacimiento|contraseña|seguridad social|seguro social|date de naissance|mot de passe|geburtsdatum|passwort|data de nascimento|senha|出生日期|密码|身份证|生年月日|パスワード|マイナンバー|जन्म ?तिथि|पासवर्ड|आधार/iu;
 const SSN = /\b\d{3}-\d{2}-\d{4}\b/;
+const NINE_DIGITS = /(?<!\d)\d{3}[ ]?\d{2}[ ]?\d{4}(?!\d)/;
+const SSN_QUESTION = /social security|seguro social|seguridad social|\bssn\b/iu;
 const CARD = /\b(?:\d[ -]?){13,19}\b/g;
 
 /** Card numbers pass the Luhn check. */
@@ -470,12 +472,34 @@ function luhn(digits: string): boolean {
  * An Indian PAN: five letters, four digits and a letter, with or without spaces or dashes. The
  * fourth letter tells the holder type (P for a person). Read as one when it is the whole answer,
  * in capitals as one word, or otherwise with a holder-type fourth letter; never when it is both
- * spaced and in small letters, so "since 2019 I" is no PAN.
+ * spaced and in small letters, so "since 2019 I" is no PAN. Never inside a real email address or
+ * link ("karan1995s@gmail.com", "linkedin.com/in/rohan1998p"), but next to anything else, such as
+ * "PAN/ABCPE1234F" or "ABCPE1234F,me@x.com", it counts.
  */
 const PAN = /(?<![\p{L}\p{N}])([A-Za-z]{5})([ -]*)\d{4}([ -]*)[A-Za-z](?![\p{L}\p{N}])/gu;
 const HOLDER = /[ABCFGHJLPT]/i;
 
-function holdsPan(value: string): boolean {
+/**
+ * An email address: a local part with no commas, colons or spaces, at a host with a top-level
+ * domain.
+ */
+const PAN_FREE_EMAIL =
+  /(?<![A-Za-z0-9._%+-])[A-Za-z0-9._%+-]+@(?:[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?\.)+[A-Za-z]{2,}(?![A-Za-z0-9-])/g;
+/** A host name: dotted labels ending in a top-level domain of letters. */
+const PAN_FREE_HOST =
+  '(?:[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?\\.)+[A-Za-z]{2,}(?![A-Za-z0-9-])';
+/**
+ * A link: with a scheme or "www.", or a host written in small letters ("rohan1998p.github.io"),
+ * then an optional port and path up to a space, comma or semicolon. A host in capitals without a
+ * scheme ("ABCPE1234F.Name") is no link.
+ */
+const PAN_FREE_LINK = new RegExp(
+  `(?<![\\w.@-])(?:(?:https?://|www\\.)${PAN_FREE_HOST}|(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\\.)+[a-z]{2,}(?![A-Za-z0-9-]))(?::\\d+)?(?:/[^\\s,;]*)?`,
+  'gu',
+);
+
+function holdsPan(answer: string): boolean {
+  const value = answer.replace(PAN_FREE_EMAIL, ' ').replace(PAN_FREE_LINK, ' ');
   const whole = value.trim();
   return [...value.matchAll(PAN)].some(([found, letters, before, after]) => {
     if (found === whole) return true;
@@ -563,13 +587,34 @@ export function isNeverKept(
     packIds?: boolean;
     /** The person's own phone numbers, which are never taken for an Aadhaar number. */
     phones?: readonly string[];
+    /**
+     * The person's own email addresses and links from Your details: an answer that is one of
+     * them is never read as an ID number.
+     */
+    own?: readonly string[];
+    /**
+     * The field's only choices are yes and no ("Do you have a valid passport?"): the question
+     * asks no number, so only the answer is checked, as in `yourselfReason`.
+     */
+    yesNo?: boolean;
   } = {},
 ): boolean {
-  if (NEVER_KEPT_QUESTION.test(question)) return true;
+  if (!options.yesNo && NEVER_KEPT_QUESTION.test(question)) return true;
   if ((options.packIds ?? true) && isIdLabel(question)) return true;
   if (isBirthDateLabel(question)) return true;
   const value = plainValue(answer);
-  if (SSN.test(value) || holdsPan(value)) return true;
+  if (SSN.test(value)) return true;
+  // A Social Security number written without dashes, answering a question about one.
+  if (
+    NINE_DIGITS.test(value) &&
+    (SSN_QUESTION.test(question) || isIdLabel(question, undefined, 'ssn'))
+  )
+    return true;
+  const mine = (options.own ?? []).some(
+    (one) => one.trim() !== '' && one.trim().toLowerCase() === answer.trim().toLowerCase(),
+  );
+  if (mine) return false;
+  if (holdsPan(value)) return true;
   const phones = options.phones ?? [];
   if (
     [...value.matchAll(AADHAAR)].some(

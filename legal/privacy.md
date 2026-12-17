@@ -42,7 +42,7 @@ Alex keeps everything it knows in two places on your computer:
 - your contact details, address, work history, references, saved answers, and the answers to equal-opportunity questions you choose to give;
 - Alex never stores government ID numbers, dates of birth, payment details or passwords;
 - when Alex recognizes a form question as asking for your reservation category or caste, your religion, or a parent's, guardian's or spouse's name, it never keeps your answer and never sends it to an AI provider: you fill it in yourself;
-- your answers to US equal-opportunity questions are used only on forms for jobs in the United States.
+- your answers to US equal-opportunity questions are used only on forms for jobs Alex places in the United States: from the posting's location, or, when the posting doesn't name a place, from the site, the form's language or your own country. When Alex can't tell where a job is, it treats it as not in the United States.
 
 ## 3. When information leaves your computer
 

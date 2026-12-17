@@ -10,7 +10,12 @@ import {
   type FillSource,
   type FormField,
 } from '../../fill/resolve';
-import { yourselfReason } from '../../fill/yourself';
+import {
+  holdsOtherSensitive,
+  isSensitiveLabel,
+  onlyYesNo,
+  yourselfReason,
+} from '../../fill/yourself';
 import { yearsFromJobs, YEARS_RULE } from '../../personal/years';
 import { normalizeQuestion } from '../../services/answer-bank-service';
 import { isNeverKept } from './private-details';
@@ -76,12 +81,32 @@ export function checkFill(fill: Fill, context: FillContext): FillCheck {
   const phones = context.items.flatMap((item) =>
     item.kind === 'phone' ? [(item.data as PersonalData<'phone'>).number] : [],
   );
-  if (isNeverKept(field.label, value, { packIds: false, phones })) return block('never_kept');
+  // The person's own email addresses and links, which are never read as an ID number.
+  const own = context.items.flatMap((item) =>
+    item.kind === 'email'
+      ? [(item.data as PersonalData<'email'>).address]
+      : item.kind === 'link'
+        ? [(item.data as PersonalData<'link'>).url]
+        : [],
+  );
+  // A yes or no choice asks no number, as `yourselfReason` reads it, so the planner and the
+  // guard agree ("Do you have a valid passport?").
+  const yesNo = onlyYesNo(field, language);
+  if (isNeverKept(field.label, value, { packIds: false, phones, own, yesNo }))
+    return block('never_kept');
   // The country packs' ID numbers (not a yes or no choice), and sensitive questions the person
   // answers on this form, whoever the value came from.
   const yourself = yourselfReason(field.label, language, jobCountry, { field });
   if (yourself === 'id') return block('never_kept');
   if (yourself === 'sensitive') return block('left_to_person');
+  // Any country's sensitive question, on any form, as `resolveField` reads it: only the US
+  // equal-opportunity questions are answered, and only when the label asks nothing else.
+  const eeoKey = labelKey(field.label, language);
+  if (
+    isSensitiveLabel(field.label) &&
+    !(eeoKey && EEO.has(eeoKey) && !holdsOtherSensitive(field.label))
+  )
+    return block('left_to_person');
   if (!source || typeof source !== 'object' || !SOURCES.has(source.kind)) return block('no_source');
   const notAnOption = CHOICES.has(field.type) && !(field.options ?? []).includes(value);
 

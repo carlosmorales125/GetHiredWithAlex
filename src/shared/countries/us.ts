@@ -7,12 +7,16 @@ export const US_PACK: CountryPack = {
   idFields: [
     {
       id: 'ssn',
-      labels: { en: ['Social Security number', 'SSN', 'Social security no.'] },
+      labels: {
+        en: ['Social Security number', 'SSN', 'Social security no.'],
+        es: ['Número de Seguro Social', 'Seguro Social', 'SSN'],
+      },
     },
     {
       id: 'itin',
       labels: {
         en: ['Individual Taxpayer Identification Number', 'ITIN', 'Tax ID', 'Tax ID number'],
+        es: ['Número de Identificación Personal del Contribuyente', 'ITIN'],
       },
     },
     {
@@ -20,6 +24,7 @@ export const US_PACK: CountryPack = {
       // Number forms only: "Do you have a valid driver's license?" is a yes or no question.
       labels: {
         en: ["Driver's license number", 'Driver license number', 'DL number', 'License number'],
+        es: ['Número de licencia de conducir', 'Número de licencia'],
       },
     },
   ],

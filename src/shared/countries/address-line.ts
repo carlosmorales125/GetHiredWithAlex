@@ -47,6 +47,19 @@ const NUMBER_FIRST: ReadonlySet<CountryCode> = new Set([
 /** Countries that write an address without commas, largest part first (Japan). */
 const NO_COMMAS: ReadonlySet<CountryCode> = new Set(['JP']);
 
+/**
+ * The street with its house number, in the order the address's country writes them: "18 Magnolia
+ * Lane", "Rua das Flores, 123". The street alone when no number is kept apart from it.
+ */
+export function streetAndNumber(address: Pick<AddressParts, 'street' | 'number' | 'country'>) {
+  const country = countryCodeOf(address.country) ?? '';
+  const street = address.street.trim();
+  const number = address.number.trim();
+  return NUMBER_FIRST.has(country)
+    ? [number, street].filter(Boolean).join(' ')
+    : [street, number].filter(Boolean).join(NO_COMMAS.has(country) ? ' ' : ', ');
+}
+
 /** One line of the format: the text before each field, and the field. */
 function tokens(line: string): { before: string; part: Part | null }[] {
   const found: { before: string; part: Part | null }[] = [];
@@ -72,16 +85,7 @@ export function addressLine(address: AddressParts): string {
   const format = entry?.f ?? entry?.l ?? GENERIC;
   const joiner = NO_COMMAS.has(country) ? ' ' : ', ';
   const clean = (text: string) => text.trim();
-  const street = clean(address.street);
-  const number = clean(address.number);
-  const streetLine = [
-    NUMBER_FIRST.has(country)
-      ? [number, street].filter(Boolean).join(' ')
-      : [street, number].filter(Boolean).join(joiner),
-    clean(address.unit),
-  ]
-    .filter(Boolean)
-    .join(joiner);
+  const streetLine = [streetAndNumber(address), clean(address.unit)].filter(Boolean).join(joiner);
   const value = (part: Part) => (part === 'street' ? streetLine : clean(address[part]));
 
   const lines = format.split('%n').map(tokens);

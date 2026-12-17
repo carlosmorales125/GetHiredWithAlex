@@ -313,6 +313,22 @@ describe('the house number, complement and registered address', () => {
     ).toBe('Rua das Flores');
   });
 
+  it('fills a field asking for the street and number together, in the country order', () => {
+    expect(
+      fill(resolveField({ label: 'Logradouro e número', type: 'text' }, on([brazil], 'pt-BR')))
+        .value,
+    ).toBe('Rua das Flores, 123');
+    const hanoi = item('address', { street: 'Lê Lợi', number: '7', country: 'VN' });
+    expect(
+      fill(resolveField({ label: 'Số nhà, tên đường', type: 'text' }, on([hanoi], 'vi'))).value,
+    ).toBe('7 Lê Lợi');
+    const together = item('address', { street: 'Rua das Flores, 123', country: 'BR' });
+    expect(
+      fill(resolveField({ label: 'Logradouro e número', type: 'text' }, on([together], 'pt-BR')))
+        .value,
+    ).toBe('Rua das Flores, 123');
+  });
+
   it('never takes the number out of the street', () => {
     const together = item('address', { street: 'Rua das Flores, 123', country: 'BR' });
     expect(resolveField({ label: 'Número', type: 'text' }, on([together], 'pt-BR'))).toEqual({

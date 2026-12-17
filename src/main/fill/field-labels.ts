@@ -921,6 +921,77 @@ function withoutMarker(text: string, marker: RegExp, language: LanguageCode) {
 }
 
 /**
+ * Words for the house number, in the street labels that ask for the street and number together
+ * ("Calle y número", "Straße und Hausnummer"). Each language's `streetNumber` labels count too.
+ */
+const NUMBER_WORDS: Partial<Record<LanguageCode, readonly string[]>> = {
+  en: ['number', 'house number'],
+  es: ['número', 'numero'],
+  fr: ['numéro', 'numero'],
+  de: ['hausnummer', 'nummer', 'nr'],
+  'pt-BR': ['número', 'numero'],
+  'pt-PT': ['número', 'numero', 'número da porta'],
+  id: ['nomor', 'nomor rumah'],
+  vi: ['số nhà', 'số'],
+};
+const numberWords = (language: LanguageCode) =>
+  [
+    ...new Set(
+      [language, 'en' as const].flatMap((code) => [
+        ...(NUMBER_WORDS[code] ?? []),
+        ...(FIELD_LABELS[code].streetNumber ?? []),
+      ]),
+    ),
+  ]
+    .map(normalizeLabel)
+    .filter(Boolean)
+    .sort((a, b) => [...b].length - [...a].length);
+
+/** The label without its words for the house number. */
+function withoutNumber(text: string, language: LanguageCode): string {
+  let rest = text;
+  for (const word of numberWords(language)) {
+    const escaped = word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    rest = rest.replace(new RegExp(`(?<![${WORD}])${escaped}(?![${WORD}])`, 'gu'), ' ');
+  }
+  return rest.replace(/\s+/g, ' ').trim();
+}
+
+/**
+ * Whether a street field asks for the house number with it ("Logradouro e número", "Số nhà, tên
+ * đường"), so the street is filled with its number, in the country's order.
+ */
+export function asksNumberToo(label: string, language: LanguageCode = 'en'): boolean {
+  const text = normalizeLabel(label);
+  return labelKey(label, language) === 'street' && withoutNumber(text, language) !== text;
+}
+
+/**
+ * Words that make an address field ask for the address on the ID card or the residence record,
+ * whatever words come between: "Alamat lengkap sesuai KTP", "Địa chỉ theo CCCD".
+ */
+const REGISTERED_WORDS: Partial<Record<LanguageCode, readonly string[]>> = {
+  en: ['registered', 'id card'],
+  id: ['ktp', 'e-ktp', 'kartu identitas', 'identitas', 'kartu tanda penduduk'],
+  vi: ['thường trú', 'căn cước', 'cccd', 'cmnd', 'hộ khẩu'],
+};
+const asksRegistered = (text: string, language: LanguageCode) =>
+  [language, 'en' as const]
+    .flatMap((code) => REGISTERED_WORDS[code] ?? [])
+    .some((word) => holds(text, normalizeLabel(word)));
+
+/** Street-level fields: a street and number together, or a registered address, read rightly. */
+function addressPart(key: FieldKey | null, text: string, language: LanguageCode) {
+  if (key === 'streetNumber') {
+    // "House number and street" asks for both: the street, with its number.
+    const rest = withoutNumber(text, language);
+    if (rest && rest !== text && bestKey(rest, language) === 'street') return 'street';
+  }
+  if (key === 'street' && asksRegistered(text, language)) return 'registeredAddress';
+  return key;
+}
+
+/**
  * What a form field asks for, by its label, so Alex can fill it: in the page's language first,
  * then in English, which many forms use whatever their language. Null when no label fits. A label
  * that asks for kana (フリガナ（セイ）, 氏名（カナ）) is always a name's reading, never the name
@@ -940,7 +1011,7 @@ export function labelKey(label: string, language: LanguageCode = 'en'): FieldKey
     const reading = key ? READING_OF[key] : undefined;
     if (reading) return reading;
   }
-  return bestKey(text, language);
+  return addressPart(bestKey(text, language), text, language);
 }
 
 /**

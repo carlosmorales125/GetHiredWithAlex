@@ -1,3 +1,4 @@
+import { streetAndNumber } from '@shared/countries/address-line';
 import type { KnownValue, PersonalData, PersonalItem, PersonalKind } from '@shared/personal';
 
 /** Shorter values are common words or numbers, and hiding them would hide other text. */
@@ -35,6 +36,9 @@ export function knownValues(items: readonly PersonalItem[]): KnownValue[] {
   ];
   for (const address of ofKind(items, 'address')) {
     known.push({ key: 'address.street', value: address.street });
+    // The street with its number, as a combined field holds it, so the number never shows
+    // beside the street. Hidden first, as the longer value.
+    if (address.number.trim()) known.push({ key: 'address.line', value: streetAndNumber(address) });
     // The apartment or building names the place as the street does. The house number alone is
     // left out: hiding every "123" would hide numbers in the resume too.
     known.push({ key: 'address.unit', value: address.unit });

@@ -4,6 +4,7 @@ import {
   FIELD_KEYS,
   FIELD_LABELS,
   ADDRESS_PART_KEYS,
+  asksNumberToo,
   fieldKey,
   labelKey,
   READING_KEYS,
@@ -83,6 +84,33 @@ describe('form labels', () => {
     expect(labelKey('建物名', 'ja')).toBe('unit');
     expect(labelKey('部屋番号', 'ja')).toBe('unit');
     expect(labelKey('建物名・部屋番号', 'ja')).toBe('unit');
+  });
+
+  it('sends a label asking for the street and number together to the street', () => {
+    expect(labelKey('Số nhà, tên đường', 'vi')).toBe('street');
+    expect(labelKey('Số nhà và tên đường', 'vi')).toBe('street');
+    expect(labelKey('House number and street')).toBe('street');
+    expect(labelKey('Street and house number')).toBe('street');
+    expect(labelKey('Logradouro e número', 'pt-BR')).toBe('street');
+    expect(labelKey('Calle y número', 'es')).toBe('street');
+    expect(labelKey('Straße und Hausnummer', 'de')).toBe('street');
+    expect(labelKey('Street number')).toBe('streetNumber');
+    expect(labelKey('Số nhà', 'vi')).toBe('streetNumber');
+    expect(asksNumberToo('Logradouro e número', 'pt-BR')).toBe(true);
+    expect(asksNumberToo('Straße und Hausnummer', 'de')).toBe(true);
+    expect(asksNumberToo('House number and street')).toBe(true);
+    expect(asksNumberToo('Street address')).toBe(false);
+    expect(asksNumberToo('Endereço', 'pt-BR')).toBe(false);
+  });
+
+  it('finds the address on the ID card with other words in between', () => {
+    expect(labelKey('Alamat lengkap sesuai KTP', 'id')).toBe('registeredAddress');
+    expect(labelKey('Alamat sesuai KTP/identitas', 'id')).toBe('registeredAddress');
+    expect(labelKey('Địa chỉ thường trú (theo căn cước)', 'vi')).toBe('registeredAddress');
+    expect(labelKey('Địa chỉ thường trú theo CCCD', 'vi')).toBe('registeredAddress');
+    expect(labelKey('Địa chỉ theo CCCD', 'vi')).toBe('registeredAddress');
+    expect(labelKey('Alamat domisili', 'id')).toBe('street');
+    expect(labelKey('Nomor KTP', 'id')).not.toBe('registeredAddress');
   });
 
   it('finds the registered address', () => {

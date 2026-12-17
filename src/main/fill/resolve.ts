@@ -2,12 +2,20 @@ import type { LanguageCode } from '@shared/languages';
 import type { CountryCode, CountryPack } from '@shared/countries';
 import { familyFirst, orderedName, toHiragana, toKatakana } from '@shared/countries/person-name';
 import { ADDRESS_COUNTRIES } from '@shared/countries/address';
-import { addressLine } from '@shared/countries/address-line';
+import { addressLine, streetAndNumber } from '@shared/countries/address-line';
 import { countryName } from '@shared/countries/home';
 import type { PersonalData, PersonalItem, PersonalKind, SavedAnswer } from '@shared/personal';
 import { normalizeQuestion } from '../services/answer-bank-service';
 import { yearsFromJobs, YEARS_RULE } from '../personal/years';
-import { fieldKey, holds, labelKey, normalizeLabel, YES_NO, type FieldKey } from './field-labels';
+import {
+  asksNumberToo,
+  fieldKey,
+  holds,
+  labelKey,
+  normalizeLabel,
+  YES_NO,
+  type FieldKey,
+} from './field-labels';
 import { isNeverKept } from '../harness/guards/private-details';
 import {
   holdsOtherSensitive,
@@ -225,7 +233,13 @@ function lookUp(
       return text(phone?.data.number, phone);
     }
     case 'street':
-      return text(address?.data.street, address);
+      // "Logradouro e número": the street with its number, in the country's order.
+      return text(
+        address && asksNumberToo(label, language)
+          ? streetAndNumber(address.data)
+          : address?.data.street,
+        address,
+      );
     // Only from their own fields: a number is never taken out of the street.
     case 'streetNumber':
       return text(address?.data.number, address);

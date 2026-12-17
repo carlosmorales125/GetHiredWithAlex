@@ -1,6 +1,6 @@
 ---
 title: O Alex agora funciona para vagas no Vietnã
-description: O Alex agora preenche formulários de vagas vietnamitas em vietnamita ou inglês, sobrenome primeiro, com seus dois endereços. CCCD e religião ficam com você.
+description: O Alex agora preenche formulários vietnamitas em vietnamita ou inglês, sobrenome primeiro, com seus dois endereços. CCCD e religião ficam com você.
 date: 2026-12-17
 author: Quanhex
 tags:

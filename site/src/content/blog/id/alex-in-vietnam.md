@@ -1,6 +1,6 @@
 ---
 title: Alex kini bisa dipakai untuk lamaran kerja di Vietnam
-description: Alex kini mengisi formulir kerja Vietnam berbahasa Vietnam atau Inggris, nama keluarga lebih dulu, dengan kedua alamat Anda. CCCD dan agama tetap milik Anda.
+description: Alex kini mengisi formulir kerja Vietnam berbahasa Vietnam atau Inggris, nama keluarga dulu, dengan kedua alamat Anda. CCCD dan agama Anda isi sendiri.
 date: 2026-12-17
 author: Quanhex
 tags:

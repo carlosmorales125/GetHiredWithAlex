@@ -163,6 +163,9 @@
       "lead": "Alex writes only the cover letter again. Your resume stays as you left it.",
       "label": "Style",
       "button": "Write the letter in this style"
+    },
+    "country": {
+      "note": "Written for a job in {country}. Resumes there often include a photo and date of birth. Alex leaves these out; add them yourself if you want to."
     }
   },
   "files": {

@@ -1,4 +1,5 @@
 import type { Letter, TailoredResume } from '@shared/application';
+import type { ResumeSpot } from '@shared/countries/resume';
 import type { SectionName } from '@shared/resume';
 
 /**
@@ -18,7 +19,9 @@ export type Block =
   | { kind: 'bullets'; items: string[] }
   | { kind: 'date'; text: string }
   | { kind: 'closing'; text: string }
-  | { kind: 'signature'; text: string };
+  | { kind: 'signature'; text: string }
+  /** A labelled empty spot the person fills in: Alex never keeps a photo or date of birth. */
+  | { kind: 'spot'; name: ResumeSpot; text: string };
 
 /** The user's own details. They stay on this computer and are only put in here. */
 export interface Contact {
@@ -43,6 +46,8 @@ export interface DocumentWords {
   list: (items: string[]) => string;
   /** Today, written out. */
   date: () => string;
+  /** The label of an empty spot for a photo or date of birth. */
+  spot: (name: ResumeSpot) => string;
 }
 
 const filled = (items: readonly string[]) => items.map((item) => item.trim()).filter(Boolean);
@@ -63,17 +68,22 @@ function both(join: (a: string, b: string) => string, a: string, b: string) {
 
 const when = (words: DocumentWords, start: string, end: string) => both(words.dates, start, end);
 
-/** A tailored resume, signed with the user's details. */
+/**
+ * A tailored resume, signed with the user's details. `spots` are what the job's country expects on
+ * a resume and Alex never keeps, left empty for the person.
+ */
 export function resumeBlocks(
   resume: TailoredResume,
   contact: Contact,
   words: DocumentWords,
+  spots: readonly ResumeSpot[] = [],
 ): Block[] {
   const [title, ...rest] = header(contact);
   const blocks: Block[] = [
     ...(title ? [title] : []),
     ...(resume.label.trim() ? [{ kind: 'subtitle', text: resume.label.trim() } as const] : []),
     ...rest,
+    ...spots.map((name) => ({ kind: 'spot', name, text: words.spot(name) }) as const),
   ];
   const section = (name: SectionName | 'summary', content: Block[]) => {
     if (content.length > 0) blocks.push({ kind: 'heading', text: words.section(name) }, ...content);
@@ -183,6 +193,7 @@ export function textOf(blocks: readonly Block[]): string[] {
       case 'date':
       case 'closing':
       case 'signature':
+      case 'spot':
         return [block.text];
     }
   });

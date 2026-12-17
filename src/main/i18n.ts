@@ -56,5 +56,6 @@ export async function documentWords(language: string): Promise<DocumentWords> {
     languageLevel: (language, level) => t('languageLevel', { language, level }),
     list: (items) => list.format(items),
     date: () => date.format(new Date()),
+    spot: (name) => t(`spot.${name}`),
   };
 }

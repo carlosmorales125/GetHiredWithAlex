@@ -2,6 +2,7 @@ import type { LetterLayout } from '@shared/letters';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import type { Letter, TailoredResume } from '@shared/application';
+import type { ResumeSpot } from '@shared/countries/resume';
 import { LANGUAGES } from '@shared/languages';
 import {
   letterBlocks,
@@ -35,6 +36,8 @@ export interface ExportInput {
   pageSize: 'A4' | 'Letter';
   /** The margins and text size of the user's own letters, for the cover letter. */
   letterLayout?: LetterLayout | null;
+  /** What the job's country expects on a resume and Alex never keeps, left empty for the person. */
+  spots?: readonly ResumeSpot[];
 }
 
 export interface ExportOptions {
@@ -62,7 +65,7 @@ export async function exportDocuments(
     {
       kind: 'resume',
       document: words.resume,
-      blocks: resumeBlocks(input.resume, input.contact, words),
+      blocks: resumeBlocks(input.resume, input.contact, words, input.spots ?? []),
     },
     {
       kind: 'letter',

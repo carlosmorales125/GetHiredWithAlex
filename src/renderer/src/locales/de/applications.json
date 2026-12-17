@@ -163,6 +163,9 @@
       "lead": "Alex schreibt nur das Anschreiben neu. Ihr Lebenslauf bleibt, wie Sie ihn gelassen haben.",
       "label": "Stil",
       "button": "Anschreiben in diesem Stil schreiben"
+    },
+    "country": {
+      "note": "Geschrieben für eine Stelle in folgendem Land: {country}. Lebensläufe enthalten dort oft ein Foto und das Geburtsdatum. Alex lässt beides weg; fügen Sie es selbst hinzu, wenn Sie möchten."
     }
   },
   "files": {

@@ -144,6 +144,7 @@ function Body({ application, run }: { application: ApplicationSummary; run: RunV
           review={review}
           resumeIds={application.fits.map((fit) => fit.resumeId)}
           language={review.language}
+          jobCountry={application.jobCountry}
         />
       )}
       {READY.has(application.status) && <Files application={application} />}

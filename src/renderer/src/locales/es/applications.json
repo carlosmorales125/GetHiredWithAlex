@@ -163,6 +163,9 @@
       "lead": "Alex vuelve a escribir solo la carta de presentación. Tu currículum se queda como lo dejaste.",
       "label": "Estilo",
       "button": "Escribir la carta con este estilo"
+    },
+    "country": {
+      "note": "Escrito para un empleo en {country}. Allí, los currículums suelen incluir una foto y la fecha de nacimiento. Alex no los incluye; añádelos tú si quieres."
     }
   },
   "files": {

@@ -19,6 +19,7 @@ const words: DocumentWords = {
   languageLevel: (language, level) => `${language}: ${level}`,
   list: (items) => items.join(', '),
   date: () => 'December 15, 2026',
+  spot: (name) => (name === 'photo' ? 'Photo' : 'Date of birth'),
 };
 
 let folder: string;
@@ -96,6 +97,29 @@ describe('exportDocuments', () => {
   it('writes Arabic right to left', async () => {
     await exportDocuments({ ...input, language: 'ar' }, options());
     expect(pages[0]!.html).toContain('<html lang="ar" dir="rtl">');
+  });
+
+  it("leaves labelled empty spots in the resume, not the letter, where the job's country expects them", async () => {
+    await exportDocuments({ ...input, spots: ['photo', 'dateOfBirth'] }, options());
+    const [resume, letter] = pages;
+    expect(resume!.html).toContain('<div class="spot photo"><span>Photo</span></div>');
+    expect(resume!.html).toContain(
+      '<p class="spot"><span>Date of birth</span><span class="blank"></span></p>',
+    );
+    expect(letter!.html).not.toContain('class="spot');
+    const zip = await JSZip.loadAsync(
+      readFileSync(
+        join(folder, readdirSync(folder)[0]!, 'Maria_Santos_Resume_Peachtree_Valley_Hospital.docx'),
+      ),
+    );
+    const xml = await zip.file('word/document.xml')!.async('string');
+    expect(xml).toContain('Photo');
+    expect(xml).toContain('Date of birth');
+  });
+
+  it('leaves no spot unless asked', async () => {
+    await exportDocuments(input, options());
+    expect(pages[0]!.html).not.toContain('class="spot');
   });
 
   it('replaces the files when the documents change', async () => {

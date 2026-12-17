@@ -77,6 +77,26 @@ const STEPS = [
   },
 ];
 
+/** An Indian employer's one-page form: ID numbers and sensitive questions next to the usual ones. */
+const INDIAN_FIELDS = [
+  text('name', 'Full name *', 'text', true),
+  text('email', 'Email *', 'email', true),
+  text('mobile', 'Mobile number', 'tel'),
+  text('street', 'Address line'),
+  text('locality', 'Locality'),
+  text('city', 'City'),
+  select('state', 'State', ['Karnataka', 'Maharashtra', 'Tamil Nadu', 'Telangana']),
+  text('pin', 'PIN code'),
+  text('aadhaar', 'Aadhaar number'),
+  text('pan', 'PAN'),
+  select('category', 'Category', ['General', 'OBC', 'SC', 'ST', 'EWS']),
+  text('father', "Father's name"),
+  text('dob', 'Date of birth', 'date'),
+  select('gender', 'Gender', ['Female', 'Male', 'Other']),
+  text('ctc', 'Current CTC *', 'text', true),
+  text('notice', 'Notice period'),
+];
+
 /** Reads a form post: plain fields as they are, and only the names of uploaded files. */
 async function readForm(request: IncomingMessage): Promise<Record<string, string>> {
   const chunks: Buffer[] = [];
@@ -110,6 +130,8 @@ export async function startMockAts() {
     submitted: false,
     /** Every path asked for. */
     hits: [] as string[],
+    /** The Indian form as it is in the browser now, sent by the page as it changes. */
+    indian: {} as Record<string, string>,
   };
   const send = (response: ServerResponse, html: string, status = 200) => {
     response.writeHead(status, { 'content-type': 'text/html; charset=utf-8' });
@@ -159,6 +181,43 @@ export async function startMockAts() {
         if (index >= STEPS.length)
           return send(response, page('Not found', '<h1>Not found</h1>'), 404);
         return send(response, stepPage(index));
+      }
+      if (path === '/in/jobs/1') {
+        return send(
+          response,
+          page(
+            'Senior Engineer – Acme India',
+            '<h1>Senior Engineer</h1><p>Acme India, Pune. As a Senior Engineer, you build our freight platform.</p>' +
+              '<h2>What you bring</h2><ul><li>Five or more years of backend development in Python or Go.</li>' +
+              '<li>Experience with Kubernetes, PostgreSQL and message queues.</li></ul>' +
+              '<a href="/in/apply">Apply for this job</a>',
+          ),
+        );
+      }
+      if (path === '/in/apply') {
+        if (request.method === 'POST') {
+          state.submitted = true;
+          return send(response, page('Thank you', '<h1>Application sent</h1>'));
+        }
+        // The page reports what its fields hold, so tests see what was typed and what wasn't.
+        const report =
+          '<script>const form = document.querySelector("form");' +
+          'const report = () => fetch("/in/state", { method: "POST", body: new URLSearchParams(new FormData(form)) });' +
+          'form.addEventListener("input", report); form.addEventListener("change", report);</script>';
+        return send(
+          response,
+          page(
+            'Apply – Acme India',
+            '<h1>Senior Engineer</h1>' +
+              `<form method="post" action="/in/apply">${INDIAN_FIELDS.join('')}<button type="submit">Submit</button></form>` +
+              report,
+          ),
+        );
+      }
+      if (path === '/in/state' && request.method === 'POST') {
+        state.indian = await readForm(request);
+        response.writeHead(204);
+        return response.end();
       }
       if (path === '/login') {
         return send(

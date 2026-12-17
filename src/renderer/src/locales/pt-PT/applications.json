@@ -163,6 +163,9 @@
       "lead": "Alex escreve novamente apenas a carta de apresentação. O seu currículo fica como o deixou.",
       "label": "Estilo",
       "button": "Escrever a carta neste estilo"
+    },
+    "country": {
+      "note": "Escrito para uma vaga neste país: {country}. Lá, os currículos incluem muitas vezes fotografia e data de nascimento. Alex não os inclui; acrescente-os manualmente, se quiser."
     }
   },
   "files": {

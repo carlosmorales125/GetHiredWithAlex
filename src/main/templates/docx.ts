@@ -93,6 +93,25 @@ export async function documentDocx(
         return [paragraph(block.text, { spacing: { before: size.gap } })];
       case 'signature':
         return [paragraph(block.text, { spacing: { before: size.gap * 3 } })];
+      case 'spot': {
+        const line = { style: BorderStyle.SINGLE, size: 6, color: '777777', space: 4 };
+        return block.name === 'photo'
+          ? // A framed box with room for a passport-size photo.
+            [
+              paragraph(block.text, {
+                border: { top: line, bottom: line, left: line, right: line },
+                spacing: { before: 120, after: 1400 },
+                indent: { end: 7200 },
+              }),
+            ]
+          : [
+              new Paragraph({
+                ...(rtl ? { bidirectional: true } : {}),
+                spacing: { before: 120, after: 120 },
+                children: [run(`${block.text} `), run('\u00a0'.repeat(30), { underline: {} })],
+              }),
+            ];
+      }
     }
   });
 

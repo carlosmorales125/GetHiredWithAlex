@@ -16,5 +16,9 @@
   "degree": "{degree}, {field}",
   "titleAt": "{title}, {place}",
   "skillGroup": "{name}: {skills}",
-  "languageLevel": "{language}: {level}"
+  "languageLevel": "{language}: {level}",
+  "spot": {
+    "photo": "फ़ोटो",
+    "dateOfBirth": "जन्म तिथि"
+  }
 }

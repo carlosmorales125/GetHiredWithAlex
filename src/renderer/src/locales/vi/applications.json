@@ -163,6 +163,9 @@
       "lead": "Alex chỉ viết lại thư xin việc. CV của bạn vẫn giữ nguyên như bạn đã để.",
       "label": "Phong cách",
       "button": "Viết thư theo phong cách này"
+    },
+    "country": {
+      "note": "Được viết cho một công việc tại {country}. CV ở đó thường có ảnh và ngày sinh. Alex không đưa những thông tin này vào; bạn có thể tự thêm nếu muốn."
     }
   },
   "files": {

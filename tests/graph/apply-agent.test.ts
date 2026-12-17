@@ -155,6 +155,23 @@ describe('the browser agent', () => {
     expect(review.fills.some(({ label }) => label === 'Social Security Number')).toBe(false);
   });
 
+  it('never drafts an open question Alex would never keep, such as a bare visa status', async () => {
+    const pages = mockSite();
+    pages[1]!.fields.push({
+      ref: 'e14',
+      role: 'textbox',
+      name: 'Visa status',
+      control: { tag: 'textarea', type: 'textarea' },
+    });
+    const { start, log, requests } = run({ pages });
+    await start();
+    expect(questions().map(({ kind }) => kind)).toEqual(['review_before_submit']);
+    expect(JSON.stringify(requests.map(({ input }) => input))).not.toContain('Visa status');
+    expect(log.typed.some(({ ref }) => ref === 'e14')).toBe(false);
+    const review = question() as Extract<ApplyQuestion, { kind: 'review_before_submit' }>;
+    expect(review.yourself).toEqual(['Visa status']);
+  });
+
   it('leaves equal-opportunity questions to the person on a form for a job outside the US', async () => {
     for (const jobCountry of ['IN', null]) {
       events = [];

@@ -19,7 +19,7 @@ import { pageForModel } from '../../fill/page-view';
 import { planPage, questionKey, type PagePlan, type PageState } from '../../fill/plan-page';
 import { pageButtons, pageFields, readSnapshot } from '../../mcp/snapshot';
 import { knownValues } from '../../personal/known';
-import { companyClaims, draftDetails, mayKeep } from '../../personal/draft';
+import { companyClaims, draftDetails, draftRefusal, mayKeep } from '../../personal/draft';
 import { budgetState, checkAction, isAllowedAddress, type McpCall } from '../guards/browse';
 import { checkClaims } from '../guards/claims';
 import { checkFill, type Fill } from '../guards/fill';
@@ -509,6 +509,12 @@ export function buildApply({ openJob, browser, modelFor, retry, spent, secrets }
         async (state: State, { signal }) => {
           const setup = state.fill!;
           const question = state.questions[0]!;
+          // A question Alex never drafts reaches no model: an empty draft the person writes.
+          if (draftRefusal(question))
+            return {
+              drafted: { ...state.drafted, [questionKey(question)]: { text: '', problems: [] } },
+              questions: state.questions.slice(1),
+            };
           const items = setup.items as PersonalItem[];
           const details = draftDetails(items);
           const before = spentSoFar();

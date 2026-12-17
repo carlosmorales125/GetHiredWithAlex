@@ -499,3 +499,70 @@ describe('isNeverKept: fix round 1, every position, any separators, narrower pho
     expect(isNeverKept('', '482719053615')).toBe(true);
   });
 });
+
+describe('removeForbidden, long lines and missing labels', () => {
+  it('still reads a label after many colons before it', () => {
+    expect(removeForbidden('Jane\na:b:c:d:e:f:g:h:i: Religion: Hindu\nNurse')).toBe('Jane\nNurse');
+    const schedule =
+      'Schedule: 9:00, 10:00, 11:00, 12:00, 13:00, 14:00, 15:00, 16:00. Aadhaar: 2345 6789 0124';
+    expect(removeForbidden(`Jane\n${schedule}\nNurse`)).toBe('Jane\nNurse');
+  });
+
+  it('reads a long line with many colons quickly', () => {
+    const line = Array.from({ length: 200 }, (_, i) => `part ${i}: value ${i}`).join(' ');
+    const started = performance.now();
+    removeForbidden(Array.from({ length: 20 }, () => line).join('\n'));
+    expect(performance.now() - started).toBeLessThan(5000);
+  });
+
+  it('takes out a birthday, blood group, height and weight', () => {
+    for (const line of [
+      'Birthday: 14 March 1988',
+      'Blood group: O+',
+      'Height: 170 cm',
+      'Weight: 60 kg',
+    ])
+      expect(removeForbidden(`Jane Doe\n${line}\nNurse`), line).toBe('Jane Doe\nNurse');
+    expect(removeForbidden('Jane Doe\nWeight loss coaching: 3 years\nNurse')).toBe(
+      'Jane Doe\nWeight loss coaching: 3 years\nNurse',
+    );
+  });
+});
+
+describe('never kept: birthdays and the body', () => {
+  it('keeps no birthday, blood group, height or weight', () => {
+    for (const label of [
+      'Birthday',
+      'Your birthday',
+      'Blood group',
+      'Height',
+      'Weight',
+      'Height (cm)',
+    ])
+      expect(isNeverKept(label, '170'), label).toBe(true);
+    for (const label of ['Can you lift a weight of 50 lbs?', 'Weight loss coaching experience'])
+      expect(isNeverKept(label, 'Yes'), label).toBe(false);
+  });
+});
+
+describe('removeForbidden, long labels and long lines', () => {
+  it('reads a label longer than the window', () => {
+    const long =
+      'Category (SC/ST/OBC, as listed in the notification of the Government of India, if this applies to you)';
+    expect(removeForbidden(`Jane\n${long}: OBC\nNurse`)).toBe('Jane\nNurse');
+    expect(removeForbidden(`Jane\nReligion${' '.repeat(150)}: Hindu\nNurse`)).toBe('Jane\nNurse');
+  });
+
+  it('reads a long line of colons quickly, and still finds a label at its end', () => {
+    const line = 'a:'.repeat(30_000);
+    const started = performance.now();
+    expect(removeForbidden(`Jane\n${line}\nNurse`)).toBe(`Jane\n${line}\nNurse`);
+    expect(removeForbidden(`Jane\n${line} Religion: Hindu\nNurse`)).toBe('Jane\nNurse');
+    expect(performance.now() - started).toBeLessThan(5000);
+  });
+
+  it('drops a line too costly to read rather than sending it', () => {
+    const line = Array.from({ length: 5000 }, (_, i) => `w${i}:`).join('');
+    expect(removeForbidden(`Jane\n${line}\nNurse`)).toBe('Jane\nNurse');
+  });
+});

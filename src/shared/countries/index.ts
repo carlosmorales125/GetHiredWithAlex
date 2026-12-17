@@ -2,6 +2,7 @@ import type { LanguageCode } from '../languages';
 import { countryPackSchema, type CountryCode, type CountryPack } from './schema';
 import { LANGUAGE_COUNTRIES } from './targets';
 import { IN_PACK } from './in';
+import { JP_PACK } from './jp';
 import { US_PACK } from './us';
 
 export { countryPackSchema, type CountryCode, type CountryPack } from './schema';
@@ -9,6 +10,7 @@ export { LANGUAGE_COUNTRIES } from './targets';
 
 export const COUNTRY_PACKS: Readonly<Record<CountryCode, CountryPack>> = Object.freeze({
   IN: countryPackSchema.parse(IN_PACK),
+  JP: countryPackSchema.parse(JP_PACK),
   US: countryPackSchema.parse(US_PACK),
 });
 

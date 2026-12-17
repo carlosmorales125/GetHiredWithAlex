@@ -1,7 +1,7 @@
 import type { KnownValue } from '@shared/personal';
 import { LANGUAGE_CODES } from '@shared/languages';
 import { asciiDigits, fieldKey } from '../../fill/field-labels';
-import { isBirthDateLabel, isIdLabel } from '../../fill/yourself';
+import { isBirthDateLabel, isIdLabel, namesPackLabel } from '../../fill/yourself';
 /**
  * Keeps contact details and other private facts away from AI models, whichever model is used. The
  * model sees `{{phone_1}}`, and the real value is put back on this computer.
@@ -19,30 +19,262 @@ const SEPARATOR = /\s*(?:[|•·‧●▪◦]|\t)\s*/;
 
 // ── Never stored and never sent ────────────────────────────────────────────
 
-/** In the 18 languages of the app: birth, ID and tax numbers, family, religion, gender. */
-const FORBIDDEN = [
-  'date of birth|birth ?date|born|d\\.?o\\.?b\\.?|place of birth|age|social security|ssn|passport|national id|id card|marital status|gender|sex|religion|nationality|race|ethnicity',
-  '出生日期|出生年月|生日|年龄|身份证|身份证号码?|护照|婚姻状况|性别|民族|宗教|政治面貌|国籍|籍贯',
-  'जन्म ?तिथि|जन्म ?तारीख|जन्मतारीख|आयु|वय|लिंग|धर्म|जाति|जात|वैवाहिक स्थिति|राष्ट्रीयता|राष्ट्रीयत्व|आधार|पासपोर्ट|पिता का नाम|वडिलांचे नाव',
-  'fecha de nacimiento|lugar de nacimiento|edad|estado civil|sexo|género|religión|nacionalidad|dni|nie|curp|rfc|cédula|pasaporte|número de seguridad social',
-  'تاريخ الميلاد|محل الميلاد|العمر|السن|الحالة الاجتماعية|الجنس|النوع|الديانة|الجنسية|رقم الهوية|الرقم القومي|جواز السفر',
-  'date de naissance|lieu de naissance|âge|état civil|situation familiale|sexe|genre|nationalité|numéro de sécurité sociale|passeport',
-  'জন্ম ?তারিখ|বয়স|লিঙ্গ|ধর্ম|বৈবাহিক অবস্থা|জাতীয়তা|জাতীয় পরিচয়পত্র|পাসপোর্ট|পিতার নাম|মাতার নাম',
-  'data de nascimento|idade|estado civil|nacionalidade|cpf|rg|nif|passaporte|cartão de cidadão|filhos',
-  'tanggal lahir|tempat,? tanggal lahir|usia|umur|status pernikahan|status perkawinan|jenis kelamin|agama|kewarganegaraan|nik|no\\.? ktp',
-  'تاریخ پیدائش|عمر|جنس|مذہب|ازدواجی حیثیت|قومیت|شناختی کارڈ|پاسپورٹ|والد کا نام',
-  'дата рождения|место рождения|возраст|семейное положение|пол|гражданство|национальность|паспорт|инн|снилс',
-  'geburtsdatum|geburtsort|geboren|alter|familienstand|geschlecht|konfession|staatsangehörigkeit|nationalität|steuer-?id|reisepass',
-  '生年月日|年齢|性別|国籍|配偶者|扶養家族|マイナンバー|パスポート',
-  'ngày sinh|nơi sinh|tuổi|giới tính|tình trạng hôn nhân|tôn giáo|dân tộc|quốc tịch|cccd|cmnd|hộ chiếu',
-  'పుట్టిన ?తేదీ|వయస్సు|లింగం|మతం|వైవాహిక స్థితి|జాతీయత|ఆధార్|పాస్‌పోర్ట్|తండ్రి పేరు',
-].join('|');
-const FORBIDDEN_LABEL = new RegExp(
-  `^[^\\p{L}]*(?:${FORBIDDEN})\\s*(?:no\\.?|nr\\.?|number|#|号码?|番号)?\\s*[:：]\\s*(.*)$`,
-  'iu',
-);
+/**
+ * In the 18 languages of the app: birth, ID and tax numbers, family, religion, gender. Read as
+ * the country packs' labels are (`namesPackLabel`): the whole label or a whole part of it, after
+ * any list mark, or anywhere in a label in a script without spaces.
+ */
+const FORBIDDEN: readonly string[] = [
+  // English
+  'date of birth',
+  'birthdate',
+  'birth date',
+  'born',
+  'dob',
+  'd o b',
+  'birthday',
+  'blood group',
+  'height',
+  'weight',
+  'place of birth',
+  'age',
+  'social security',
+  'social security number',
+  'ssn',
+  'passport',
+  'national id',
+  'id card',
+  'marital status',
+  'gender',
+  'sex',
+  'religion',
+  'nationality',
+  'race',
+  'ethnicity',
+  // Chinese
+  '出生日期',
+  '出生年月',
+  '生日',
+  '年龄',
+  '身份证',
+  '护照',
+  '婚姻状况',
+  '性别',
+  '民族',
+  '宗教',
+  '政治面貌',
+  '国籍',
+  '籍贯',
+  // Hindi and Marathi
+  'जन्म तिथि',
+  'जन्मतिथि',
+  'जन्म तारीख',
+  'जन्मतारीख',
+  'आयु',
+  'वय',
+  'लिंग',
+  'धर्म',
+  'जाति',
+  'जात',
+  'वैवाहिक स्थिति',
+  'राष्ट्रीयता',
+  'राष्ट्रीयत्व',
+  'आधार',
+  'पासपोर्ट',
+  'पिता का नाम',
+  'वडिलांचे नाव',
+  // Spanish
+  'fecha de nacimiento',
+  'lugar de nacimiento',
+  'edad',
+  'estado civil',
+  'sexo',
+  'género',
+  'religión',
+  'nacionalidad',
+  'dni',
+  'nie',
+  'curp',
+  'rfc',
+  'cédula',
+  'pasaporte',
+  'número de seguridad social',
+  // Arabic
+  'تاريخ الميلاد',
+  'محل الميلاد',
+  'العمر',
+  'السن',
+  'الحالة الاجتماعية',
+  'الجنس',
+  'النوع',
+  'الديانة',
+  'الجنسية',
+  'رقم الهوية',
+  'الرقم القومي',
+  'جواز السفر',
+  // French
+  'date de naissance',
+  'lieu de naissance',
+  'âge',
+  'état civil',
+  'situation familiale',
+  'sexe',
+  'genre',
+  'nationalité',
+  'numéro de sécurité sociale',
+  'passeport',
+  // Bengali
+  'জন্ম তারিখ',
+  'জন্মতারিখ',
+  'বয়স',
+  'লিঙ্গ',
+  'ধর্ম',
+  'বৈবাহিক অবস্থা',
+  'জাতীয়তা',
+  'জাতীয় পরিচয়পত্র',
+  'পাসপোর্ট',
+  'পিতার নাম',
+  'মাতার নাম',
+  // Portuguese
+  'data de nascimento',
+  'idade',
+  'nacionalidade',
+  'cpf',
+  'rg',
+  'nif',
+  'passaporte',
+  'cartão de cidadão',
+  'filhos',
+  // Indonesian
+  'tanggal lahir',
+  'tempat tanggal lahir',
+  'usia',
+  'umur',
+  'status pernikahan',
+  'status perkawinan',
+  'jenis kelamin',
+  'agama',
+  'kewarganegaraan',
+  'nik',
+  'ktp',
+  'no ktp',
+  // Urdu
+  'تاریخ پیدائش',
+  'عمر',
+  'جنس',
+  'مذہب',
+  'ازدواجی حیثیت',
+  'قومیت',
+  'شناختی کارڈ',
+  'پاسپورٹ',
+  'والد کا نام',
+  // Russian
+  'дата рождения',
+  'место рождения',
+  'возраст',
+  'семейное положение',
+  'пол',
+  'гражданство',
+  'национальность',
+  'паспорт',
+  'инн',
+  'снилс',
+  // German
+  'geburtsdatum',
+  'geburtsort',
+  'geboren',
+  'alter',
+  'familienstand',
+  'geschlecht',
+  'konfession',
+  'staatsangehörigkeit',
+  'nationalität',
+  'steuer-id',
+  'steuerid',
+  'steuer id',
+  'reisepass',
+  // Japanese
+  '生年月日',
+  '年齢',
+  '性別',
+  '国籍',
+  '配偶者',
+  '扶養家族',
+  'マイナンバー',
+  'パスポート',
+  // Vietnamese
+  'ngày sinh',
+  'nơi sinh',
+  'tuổi',
+  'giới tính',
+  'tình trạng hôn nhân',
+  'tôn giáo',
+  'dân tộc',
+  'quốc tịch',
+  'cccd',
+  'cmnd',
+  'hộ chiếu',
+  // Telugu
+  'పుట్టిన తేదీ',
+  'పుట్టినతేదీ',
+  'వయస్సు',
+  'లింగం',
+  'మతం',
+  'వైవాహిక స్థితి',
+  'జాతీయత',
+  'ఆధార్',
+  'పాస్‌పోర్ట్',
+  'తండ్రి పేరు',
+];
 const BORN =
   /^(?:born|née?|geboren|nacid[oa]|nascid[oa]|родил(?:ся|ась)|lahir)(?:\s+\p{L}+)?\s+\d/iu;
+/**
+ * The most characters read as a label before a colon, besides the segment's start and the colon
+ * before (whose label is read only up to its first bracket when longer).
+ */
+const LONGEST_LABEL = 100;
+/** Labels tried in one segment. A segment that needs more is dropped, never sent on unread. */
+const MOST_TRIES = 2000;
+
+/** The part of a long label Alex reads: up to its first bracket, or its first characters. */
+function labelHead(text: string): string {
+  if (text.length <= LONGEST_LABEL) return text;
+  const bracket = text.search(/[(（[]/);
+  return bracket > 0 && bracket <= LONGEST_LABEL
+    ? text.slice(0, bracket)
+    : text.slice(0, LONGEST_LABEL);
+}
+
+/**
+ * The value of a "label: value" segment whose label Alex never sends on, or null: the labels
+ * above, or any country pack's ID and sensitive labels (`namesPackLabel`). Every colon may end
+ * the label, and the label may start at the segment's start, after the colon before, or after
+ * any colon in the `LONGEST_LABEL` characters before it, so "Q1: Religion: …", "Personal details:
+ * Aadhaar: …" and "Religion (10:30): …" all count. A segment too costly to read comes back whole,
+ * so it is dropped.
+ */
+function forbiddenValue(segment: string): string | null {
+  const folded = segment
+    .normalize('NFKC')
+    .replace(/[’`´]/g, "'")
+    .replace(/[^\S\n]+/g, ' ');
+  const colons = [...folded.matchAll(/[:：]/g)].map(({ index }) => index);
+  const tried = new Set<string>();
+  for (const [end, colon] of colons.entries()) {
+    const earliest = Math.max(0, colon - LONGEST_LABEL);
+    const starts = new Set([0, end > 0 ? colons[end - 1]! + 1 : 0, earliest]);
+    for (let before = end - 1; before >= 0 && colons[before]! + 1 >= earliest; before--)
+      starts.add(colons[before]! + 1);
+    for (const start of starts) {
+      const label = labelHead(folded.slice(start, colon));
+      if (tried.has(label) || !/\p{L}/u.test(label)) continue;
+      if (tried.size >= MOST_TRIES) return segment;
+      tried.add(label);
+      if (namesPackLabel(label, undefined, FORBIDDEN)) return folded.slice(colon + 1).trim();
+    }
+  }
+  return null;
+}
 
 /** Takes out facts that Alex never keeps, such as a date of birth. */
 export function removeForbidden(text: string): string {
@@ -53,9 +285,9 @@ export function removeForbidden(text: string): string {
     .flatMap((line) => {
       const segments = line.split(SEPARATOR);
       const kept = segments.filter((segment) => {
-        const label = FORBIDDEN_LABEL.exec(segment);
-        if (label) {
-          if (label[1] === '') waiting += 1;
+        const value = forbiddenValue(segment);
+        if (value !== null) {
+          if (value === '') waiting += 1;
           return false;
         }
         if (waiting > 0 && segment) {
@@ -451,7 +683,10 @@ export function hideForModel<T>(value: T, known: readonly KnownValue[]) {
  * ID labels are checked too, in `isNeverKept`.
  */
 const NEVER_KEPT_QUESTION =
-  /social security|\bssn\b|national (?:id|insurance)|\bid (?:card|number)|passport|tax (?:id|number)|\b(?:tin|itin|nin)\b|date of birth|birth ?date|\bd\.?o\.?b\b|password|passcode|(?<!postal[\s-]?)\bpin\b(?![\s-]?code)|card number|credit card|debit card|\bcvv\b|\bcvc\b|bank account|account number|routing number|\biban\b|\bswift\b|fecha de nacimiento|contraseña|seguridad social|seguro social|date de naissance|mot de passe|geburtsdatum|passwort|data de nascimento|senha|出生日期|密码|身份证|生年月日|パスワード|マイナンバー|जन्म ?तिथि|पासवर्ड|आधार/iu;
+  /\bbirthday\b|social security|\bssn\b|national (?:id|insurance)|\bid (?:card|number)|passport|tax (?:id|number)|\b(?:tin|itin|nin)\b|date of birth|birth ?date|\bd\.?o\.?b\b|password|passcode|(?<!postal[\s-]?)\bpin\b(?![\s-]?code)|card number|credit card|debit card|\bcvv\b|\bcvc\b|bank account|account number|routing number|\biban\b|\bswift\b|fecha de nacimiento|contraseña|seguridad social|seguro social|date de naissance|mot de passe|geburtsdatum|passwort|data de nascimento|senha|出生日期|密码|身份证|生年月日|パスワード|マイナンバー|जन्म ?तिथि|पासवर्ड|आधार/iu;
+/** Labels about the body, only as the whole label, so "lift a weight of 50 lbs" isn't one. */
+const BODY_LABEL =
+  /^\s*(?:your\s+)?(?:height|weight|blood (?:group|type))\s*(?:\([^)]*\))?\s*[:?*]?\s*$/iu;
 const SSN = /\b\d{3}-\d{2}-\d{4}\b/;
 const NINE_DIGITS = /(?<!\d)\d{3}[ ]?\d{2}[ ]?\d{4}(?!\d)/;
 const SSN_QUESTION = /social security|seguro social|seguridad social|\bssn\b/iu;
@@ -848,6 +1083,7 @@ export function isNeverKept(
   } = {},
 ): boolean {
   if (!options.yesNo && NEVER_KEPT_QUESTION.test(question)) return true;
+  if (BODY_LABEL.test(question)) return true;
   if ((options.packIds ?? true) && isIdLabel(question)) return true;
   if (isBirthDateLabel(question)) return true;
   const value = plainValue(answer);

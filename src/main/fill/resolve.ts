@@ -527,7 +527,7 @@ export function resolveField(field: FormField, profile: Profile): Resolution {
   // Any country's sensitive question, on any form: never drafted, and never filled from Your
   // details (a father's name is not the person's own name). The US equal-opportunity questions
   // still fill from their own part of Your details, unless the label also asks another one.
-  const sensitive = isSensitiveLabel(field.label);
+  const sensitive = isSensitiveLabel(field.label, undefined, 'fill');
   const eeoKey = fieldKey(field.label, language);
   if (sensitive && !(eeoKey && EEO_KEYS.has(eeoKey) && !holdsOtherSensitive(field.label)))
     return { kind: 'yourself', reason: 'sensitive' };
@@ -566,6 +566,12 @@ export function resolveField(field: FormField, profile: Profile): Resolution {
     );
 
   if (key) return { kind: 'ask', key, reason: 'missing' };
-  if (field.type === 'textarea') return { kind: 'draft', question: field.label };
+  if (field.type === 'textarea') {
+    // Never drafted: a question Alex would never keep (as `draftRefusal` reads it), such as a
+    // bare "Visa status" on any form, though it is left to the person only on Japanese forms.
+    if (isNeverKept(field.label, field.label)) return { kind: 'yourself', reason: 'id' };
+    if (isSensitiveLabel(field.label)) return { kind: 'yourself', reason: 'sensitive' };
+    return { kind: 'draft', question: field.label };
+  }
   return { kind: 'ask', key: null, reason: 'unknown' };
 }

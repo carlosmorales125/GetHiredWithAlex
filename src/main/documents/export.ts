@@ -1,6 +1,6 @@
 import type { LetterLayout } from '@shared/letters';
 import { mkdir, writeFile } from 'node:fs/promises';
-import { join } from 'node:path';
+import { basename, join } from 'node:path';
 import type { Letter, TailoredResume } from '@shared/application';
 import type { ResumeSpot } from '@shared/countries/resume';
 import { LANGUAGES } from '@shared/languages';
@@ -21,7 +21,7 @@ import {
   rirekishoText,
   type RirekishoPerson,
 } from '../templates/rirekisho';
-import { documentFileName, folderName } from './file-names';
+import { folderName, uniqueFileName } from './file-names';
 
 export type DocumentKind = 'resume' | 'letter' | 'rirekisho';
 export type FileFormat = 'pdf' | 'docx';
@@ -86,23 +86,20 @@ export async function exportDocuments(
   const files: ExportedFile[] = [];
   /**
    * A file name no other file of this export has, even where two documents share a word (the
-   * Japanese for "resume" is 履歴書): the document's kind is added until it is unique. Compared
-   * without case, as Windows and macOS do.
+   * Japanese for "resume" is 履歴書) or a long name is cut before it. Compared without case, as
+   * Windows and macOS do.
    */
   const nameFor = (
     kind: DocumentKind,
     naming: { name: string; document: string; company: string },
     extension: FileFormat,
-  ) => {
-    const taken = (path: string) =>
-      files.some((file) => file.path.toLowerCase() === path.toLowerCase());
-    let path = join(folder, documentFileName(naming, extension));
-    for (let tries = 1; taken(path); tries++) {
-      const document = [naming.document, ...Array<string>(tries).fill(kind)].join(' ');
-      path = join(folder, documentFileName({ ...naming, document }, extension));
-    }
-    return path;
-  };
+  ) =>
+    join(
+      folder,
+      uniqueFileName(naming, extension, kind, (name) =>
+        files.some((file) => basename(file.path).toLowerCase() === name.toLowerCase()),
+      ),
+    );
   for (const { kind, document, blocks } of documents) {
     const naming = { name: input.contact.name, document, company: input.job.company };
     const page = {

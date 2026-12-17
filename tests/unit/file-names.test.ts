@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { documentFileName, folderName, safeName } from '../../src/main/documents/file-names';
+import {
+  documentFileName,
+  folderName,
+  safeName,
+  uniqueFileName,
+} from '../../src/main/documents/file-names';
 
 describe('safeName', () => {
   it('keeps letters of any script, and joins words with underscores', () => {
@@ -66,5 +71,35 @@ describe('folderName', () => {
     expect(folderName({ company: '', title: '', id: 'a1b2c3d4-0000-4000-8000-000000000000' })).toBe(
       'a1b2c3d4',
     );
+  });
+});
+
+describe('uniqueFileName', () => {
+  const words = { name: 'Ana López', document: 'Resume', company: 'Acme' };
+  const graphemes = (text: string) => [...new Intl.Segmenter().segment(text)].length;
+
+  it('is the plain name while nothing else has it', () => {
+    expect(uniqueFileName(words, 'pdf', 'resume', () => false)).toBe('Ana_López_Resume_Acme.pdf');
+  });
+
+  it("adds the document's kind, then a number, without case mattering", () => {
+    const taken = new Set(['ana_lópez_resume_acme.pdf', 'ana_lópez_resume_acme_rirekisho.pdf']);
+    const has = (name: string) => taken.has(name.toLowerCase());
+    expect(uniqueFileName(words, 'pdf', 'rirekisho', has)).toBe(
+      'Ana_López_Resume_Acme_rirekisho_2.pdf',
+    );
+  });
+
+  it('keeps the part that tells files apart when a long name is cut', () => {
+    const long = { name: 'やまだはなこ'.repeat(30), document: '履歴書', company: 'Acme' };
+    const first = uniqueFileName(long, 'docx', 'resume', () => false);
+    const second = uniqueFileName(long, 'docx', 'rirekisho', (name) => name === first);
+    expect(second).not.toBe(first);
+    expect(second.endsWith('_rirekisho.docx')).toBe(true);
+    expect(graphemes(second.replace(/\.docx$/, ''))).toBeLessThanOrEqual(80);
+  });
+
+  it('gives up after a fixed number of tries instead of looping or overwriting', () => {
+    expect(() => uniqueFileName(words, 'pdf', 'resume', () => true)).toThrow();
   });
 });

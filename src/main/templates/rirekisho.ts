@@ -164,12 +164,15 @@ const inOrder = (events: Event[]) =>
     .sort((a, b) => keyOf(a.event.when) - keyOf(b.event.when) || a.index - b.index)
     .flatMap(({ event }) => event.rows);
 
+/** Whether a date is after today's month: a year alone counts only when it is a later year. */
+const laterThan = (when: YearMonth, today: YearMonth) =>
+  when.year > today.year || (when.year === today.year && (when.month ?? 0) > (today.month ?? 0));
+
 /** An end date that is only planned: "expected 2027", 卒業予定, 卒業見込み. */
 const EXPECTED = /expected|anticipated|予定|見込/iu;
 
 function educationRows(resume: TailoredResume, today: YearMonth): RirekishoRow[] {
-  const later = (when: YearMonth) =>
-    when.year > today.year || (when.year === today.year && (when.month ?? 0) > (today.month ?? 0));
+  const later = (when: YearMonth) => laterThan(when, today);
   return inOrder(
     resume.education.flatMap((school): Event[] => {
       const place = join(school.institution, school.field);
@@ -200,7 +203,10 @@ function educationRows(resume: TailoredResume, today: YearMonth): RirekishoRow[]
   );
 }
 
-function workRows(resume: TailoredResume): { rows: RirekishoRow[]; current: boolean } {
+function workRows(
+  resume: TailoredResume,
+  today: YearMonth,
+): { rows: RirekishoRow[]; current: boolean } {
   let current = false;
   const rows = inOrder(
     resume.work.flatMap((job): Event[] => {
@@ -218,7 +224,8 @@ function workRows(resume: TailoredResume): { rows: RirekishoRow[]; current: bool
       ];
       const end = job.end.trim();
       const when = yearMonthOf(end);
-      if (isPresent(end)) current = true;
+      // An end after today is a job the person still holds: no 退社 yet.
+      if (isPresent(end) || (when && laterThan(when, today))) current = true;
       // 退社 only for a readable end date: an end that can't be read is left out, never guessed.
       else if (when) events.push({ when, rows: [row(when, join(company, L.left))] });
       return events;
@@ -278,7 +285,7 @@ export function rirekishoOf(input: {
   const now = { year: today.getFullYear(), month: today.getMonth() + 1 };
   const heading = (text: string): RirekishoRow => ({ year: '', month: '', text, align: 'center' });
   const education = educationRows(resume, now);
-  const work = workRows(resume);
+  const work = workRows(resume, now);
   const history = [
     ...(education.length > 0 ? [heading(L.education), ...education] : []),
     ...(work.rows.length > 0 ? [heading(L.work), ...work.rows] : []),

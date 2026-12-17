@@ -194,6 +194,22 @@ describe('rirekishoOf', () => {
     expect(lines.join('\n')).not.toMatch(/大阪大学.*卒業|名古屋大学.*卒業|退社/);
   });
 
+  it('has no 退社 for a job that ends after today: it is the current one', () => {
+    const { history } = rirekishoOf({
+      resume: { ...resume, education: [], work: [{ ...resume.work[1]!, end: '2027-03' }] },
+      letter,
+      person,
+      today,
+    });
+    expect(rows(history)).toEqual([
+      '||職歴',
+      '2018|4|Globex 入社',
+      '||Software Engineer',
+      '||現在に至る',
+      '||以上',
+    ]);
+  });
+
   it('puts entries without a readable date last, never guessing one', () => {
     const { history } = rirekishoOf({
       resume: {

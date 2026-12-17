@@ -158,27 +158,38 @@ describe('exportDocuments', () => {
     expect(page).not.toContain('Dear Hiring Manager');
   });
 
-  it('gives every file its own name, in every document language', async () => {
-    for (const language of LANGUAGE_CODES) {
-      const own = mkdtempSync(join(tmpdir(), 'alex export '));
-      try {
-        const result = await exportDocuments(
-          {
-            ...input,
-            language,
-            contact: { ...input.contact, name: '山田 花子' },
-            rirekisho: { ...person, name: '山田 花子' },
-          },
-          { ...options(), folder: own, words: documentWords },
-        );
-        const paths = result.files.map(({ path }) => path);
-        expect(new Set(paths).size, language).toBe(6);
-        expect(readdirSync(result.folder), language).toHaveLength(6);
-      } finally {
-        rmSync(own, { recursive: true, force: true });
+  // Names long enough that file names are cut before the document's word: every file must still
+  // have its own name, and the export must end.
+  const NAMES = [
+    { name: '山田 花子', company: input.job.company, title: input.job.title },
+    { name: '山田 花子', company: 'Acme '.repeat(40), title: 'Engineer '.repeat(40) },
+    { name: 'やまだはなこ'.repeat(20), company: '株式会社'.repeat(30), title: input.job.title },
+    { name: 'Maria '.repeat(30), company: input.job.company, title: input.job.title },
+  ];
+  it('gives every file its own name, in every document language, however long', async () => {
+    for (const { name, company, title } of NAMES) {
+      for (const language of LANGUAGE_CODES) {
+        const own = mkdtempSync(join(tmpdir(), 'alex export '));
+        try {
+          const result = await exportDocuments(
+            {
+              ...input,
+              language,
+              job: { company, title },
+              contact: { ...input.contact, name },
+              rirekisho: { ...person, name },
+            },
+            { ...options(), folder: own, words: documentWords },
+          );
+          const paths = result.files.map(({ path }) => path.toLowerCase());
+          expect(new Set(paths).size, `${language} ${name}`).toBe(6);
+          expect(readdirSync(result.folder), language).toHaveLength(6);
+        } finally {
+          rmSync(own, { recursive: true, force: true });
+        }
       }
     }
-  });
+  }, 20_000);
 
   it('replaces the files when the documents change', async () => {
     await exportDocuments(input, options());

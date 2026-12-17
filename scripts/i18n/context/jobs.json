@@ -365,25 +365,25 @@
  "field.title": {
   "uses": [
    "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
-   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+   "src/renderer/src/components/personal/item-fields.tsx: const label = props.label ?? t(`field.${props.kind}.${spec.key}` as never);"
   ]
  },
  "field.company": {
   "uses": [
    "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
-   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+   "src/renderer/src/components/personal/item-fields.tsx: const label = props.label ?? t(`field.${props.kind}.${spec.key}` as never);"
   ]
  },
  "field.location": {
   "uses": [
    "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
-   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+   "src/renderer/src/components/personal/item-fields.tsx: const label = props.label ?? t(`field.${props.kind}.${spec.key}` as never);"
   ]
  },
  "field.employmentType": {
   "uses": [
    "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
-   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+   "src/renderer/src/components/personal/item-fields.tsx: const label = props.label ?? t(`field.${props.kind}.${spec.key}` as never);"
   ]
  },
  "field.keywords": {

@@ -16,6 +16,9 @@ export type FieldSpec =
   /** One of the options, whose texts are `option.<options>.<value>`. */
   | { key: string; type: 'choice' | 'many'; options: string; values: readonly string[] };
 
+/** The name's readings, shown when the home country asks for them or one already holds a value. */
+export const NAME_READINGS: readonly string[] = ['firstNameReading', 'lastNameReading'];
+
 const choice = (key: string, values: readonly string[], options = key): FieldSpec => ({
   key,
   type: 'choice',
@@ -27,6 +30,9 @@ export const FIELD_SPECS: Record<PersonalKind, FieldSpec[]> = {
   person: [
     { key: 'firstName', type: 'text' },
     { key: 'lastName', type: 'text' },
+    // Shown only where names are read aloud from their own letters (`NAME_READINGS`).
+    { key: 'firstNameReading', type: 'text' },
+    { key: 'lastNameReading', type: 'text' },
     { key: 'preferredName', type: 'text' },
     { key: 'country', type: 'text' },
   ],

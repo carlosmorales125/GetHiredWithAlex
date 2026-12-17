@@ -604,6 +604,7 @@
  },
  "notChosen": {
   "uses": [
+   "src/renderer/src/components/personal/item-fields.tsx: notChosen={t('notChosen')}",
    "src/renderer/src/components/personal/item-fields.tsx: {OPTIONAL_CHOICES.has(spec.key) && <option value=\"\">{t('notChosen')}</option>}"
   ]
  },
@@ -627,467 +628,564 @@
  "field.person.firstName": {
   "uses": [
    "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
-   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+   "src/renderer/src/components/personal/item-fields.tsx: const label = props.label ?? t(`field.${props.kind}.${spec.key}` as never);"
   ]
  },
  "field.person.lastName": {
   "uses": [
    "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
-   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+   "src/renderer/src/components/personal/item-fields.tsx: const label = props.label ?? t(`field.${props.kind}.${spec.key}` as never);"
   ]
+ },
+ "field.person.firstNameReading": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
+   "src/renderer/src/components/personal/item-fields.tsx: const label = props.label ?? t(`field.${props.kind}.${spec.key}` as never);"
+  ],
+  "note": "How the name is said aloud, written in a phonetic script (furigana in Japan). Use the word for pronunciation, not for reading a text. A label of a text field; keep it as short as the name labels around it."
+ },
+ "field.person.lastNameReading": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
+   "src/renderer/src/components/personal/item-fields.tsx: const label = props.label ?? t(`field.${props.kind}.${spec.key}` as never);"
+  ],
+  "note": "How the name is said aloud, written in a phonetic script (furigana in Japan). Use the word for pronunciation, not for reading a text. A label of a text field; keep it as short as the name labels around it."
  },
  "field.person.preferredName": {
   "uses": [
    "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
-   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+   "src/renderer/src/components/personal/item-fields.tsx: const label = props.label ?? t(`field.${props.kind}.${spec.key}` as never);"
   ]
  },
  "field.person.country": {
   "uses": [
    "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
-   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+   "src/renderer/src/components/personal/item-fields.tsx: const label = props.label ?? t(`field.${props.kind}.${spec.key}` as never);"
   ]
  },
  "field.email.address": {
   "uses": [
    "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
-   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+   "src/renderer/src/components/personal/item-fields.tsx: const label = props.label ?? t(`field.${props.kind}.${spec.key}` as never);"
   ]
  },
  "field.email.primary": {
   "uses": [
    "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
-   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+   "src/renderer/src/components/personal/item-fields.tsx: const label = props.label ?? t(`field.${props.kind}.${spec.key}` as never);"
   ]
  },
  "field.phone.number": {
   "uses": [
    "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
-   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+   "src/renderer/src/components/personal/item-fields.tsx: const label = props.label ?? t(`field.${props.kind}.${spec.key}` as never);"
   ]
  },
  "field.phone.label": {
   "uses": [
    "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
-   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+   "src/renderer/src/components/personal/item-fields.tsx: const label = props.label ?? t(`field.${props.kind}.${spec.key}` as never);"
   ]
  },
  "field.phone.primary": {
   "uses": [
    "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
-   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+   "src/renderer/src/components/personal/item-fields.tsx: const label = props.label ?? t(`field.${props.kind}.${spec.key}` as never);"
   ]
  },
  "field.address.street": {
   "uses": [
    "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
-   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+   "src/renderer/src/components/personal/item-fields.tsx: ? `field.address.${field}.${types[field]}`"
+  ]
+ },
+ "field.address.area.neighborhood": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
+   "src/renderer/src/components/personal/item-fields.tsx: ? `field.address.${field}.${types[field]}`"
+  ]
+ },
+ "field.address.area.district": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
+   "src/renderer/src/components/personal/item-fields.tsx: ? `field.address.${field}.${types[field]}`"
+  ]
+ },
+ "field.address.area.suburb": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
+   "src/renderer/src/components/personal/item-fields.tsx: ? `field.address.${field}.${types[field]}`"
+  ]
+ },
+ "field.address.area.village_township": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
+   "src/renderer/src/components/personal/item-fields.tsx: ? `field.address.${field}.${types[field]}`"
+  ]
+ },
+ "field.address.area.locality": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
+   "src/renderer/src/components/personal/item-fields.tsx: ? `field.address.${field}.${types[field]}`"
   ]
  },
  "field.address.city": {
   "uses": [
    "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
-   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+   "src/renderer/src/components/personal/item-fields.tsx: ? `field.address.${field}.${types[field]}`"
   ]
  },
- "field.address.region": {
+ "field.address.region.state": {
   "uses": [
    "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
-   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+   "src/renderer/src/components/personal/item-fields.tsx: ? `field.address.${field}.${types[field]}`"
   ]
  },
- "field.address.postalCode": {
+ "field.address.region.province": {
   "uses": [
    "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
-   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+   "src/renderer/src/components/personal/item-fields.tsx: ? `field.address.${field}.${types[field]}`"
+  ]
+ },
+ "field.address.region.prefecture": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
+   "src/renderer/src/components/personal/item-fields.tsx: ? `field.address.${field}.${types[field]}`"
+  ]
+ },
+ "field.address.region.county": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
+   "src/renderer/src/components/personal/item-fields.tsx: ? `field.address.${field}.${types[field]}`"
+  ]
+ },
+ "field.address.region.emirate": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
+   "src/renderer/src/components/personal/item-fields.tsx: ? `field.address.${field}.${types[field]}`"
+  ]
+ },
+ "field.address.region.district": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
+   "src/renderer/src/components/personal/item-fields.tsx: ? `field.address.${field}.${types[field]}`"
+  ]
+ },
+ "field.address.region.region": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
+   "src/renderer/src/components/personal/item-fields.tsx: ? `field.address.${field}.${types[field]}`"
+  ]
+ },
+ "field.address.postalCode.zip": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
+   "src/renderer/src/components/personal/item-fields.tsx: ? `field.address.${field}.${types[field]}`"
+  ]
+ },
+ "field.address.postalCode.postal": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
+   "src/renderer/src/components/personal/item-fields.tsx: ? `field.address.${field}.${types[field]}`"
+  ]
+ },
+ "field.address.postalCode.pin": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
+   "src/renderer/src/components/personal/item-fields.tsx: ? `field.address.${field}.${types[field]}`"
+  ]
+ },
+ "field.address.postalCode.eircode": {
+  "uses": [
+   "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
+   "src/renderer/src/components/personal/item-fields.tsx: ? `field.address.${field}.${types[field]}`"
   ]
  },
  "field.address.country": {
   "uses": [
-   "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
-   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+   "src/renderer/src/components/personal/item-fields.tsx: label={t('field.address.country')}"
   ]
  },
  "field.link.type": {
   "uses": [
    "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
-   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+   "src/renderer/src/components/personal/item-fields.tsx: const label = props.label ?? t(`field.${props.kind}.${spec.key}` as never);"
   ]
  },
  "field.link.label": {
   "uses": [
    "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
-   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+   "src/renderer/src/components/personal/item-fields.tsx: const label = props.label ?? t(`field.${props.kind}.${spec.key}` as never);"
   ]
  },
  "field.link.url": {
   "uses": [
    "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
-   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+   "src/renderer/src/components/personal/item-fields.tsx: const label = props.label ?? t(`field.${props.kind}.${spec.key}` as never);"
   ]
  },
  "field.job.company": {
   "uses": [
    "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
-   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+   "src/renderer/src/components/personal/item-fields.tsx: const label = props.label ?? t(`field.${props.kind}.${spec.key}` as never);"
   ]
  },
  "field.job.title": {
   "uses": [
    "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
-   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+   "src/renderer/src/components/personal/item-fields.tsx: const label = props.label ?? t(`field.${props.kind}.${spec.key}` as never);"
   ]
  },
  "field.job.start": {
   "uses": [
    "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
-   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+   "src/renderer/src/components/personal/item-fields.tsx: const label = props.label ?? t(`field.${props.kind}.${spec.key}` as never);"
   ]
  },
  "field.job.end": {
   "uses": [
    "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
-   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+   "src/renderer/src/components/personal/item-fields.tsx: const label = props.label ?? t(`field.${props.kind}.${spec.key}` as never);"
   ],
   "note": "Form label: when a job ended (a date)."
  },
  "field.job.current": {
   "uses": [
    "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
-   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+   "src/renderer/src/components/personal/item-fields.tsx: const label = props.label ?? t(`field.${props.kind}.${spec.key}` as never);"
   ]
  },
  "field.job.city": {
   "uses": [
    "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
-   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+   "src/renderer/src/components/personal/item-fields.tsx: const label = props.label ?? t(`field.${props.kind}.${spec.key}` as never);"
   ]
  },
  "field.job.region": {
   "uses": [
    "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
-   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+   "src/renderer/src/components/personal/item-fields.tsx: const label = props.label ?? t(`field.${props.kind}.${spec.key}` as never);"
   ]
  },
  "field.job.responsibilities": {
   "uses": [
    "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
-   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+   "src/renderer/src/components/personal/item-fields.tsx: const label = props.label ?? t(`field.${props.kind}.${spec.key}` as never);"
   ]
  },
  "field.job.accomplishments": {
   "uses": [
    "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
-   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+   "src/renderer/src/components/personal/item-fields.tsx: const label = props.label ?? t(`field.${props.kind}.${spec.key}` as never);"
   ]
  },
  "field.job.reasonForLeaving": {
   "uses": [
    "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
-   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+   "src/renderer/src/components/personal/item-fields.tsx: const label = props.label ?? t(`field.${props.kind}.${spec.key}` as never);"
   ]
  },
  "field.job.supervisorName": {
   "uses": [
    "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
-   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+   "src/renderer/src/components/personal/item-fields.tsx: const label = props.label ?? t(`field.${props.kind}.${spec.key}` as never);"
   ]
  },
  "field.job.supervisorContact": {
   "uses": [
    "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
-   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+   "src/renderer/src/components/personal/item-fields.tsx: const label = props.label ?? t(`field.${props.kind}.${spec.key}` as never);"
   ]
  },
  "field.job.mayContact": {
   "uses": [
    "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
-   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+   "src/renderer/src/components/personal/item-fields.tsx: const label = props.label ?? t(`field.${props.kind}.${spec.key}` as never);"
   ]
  },
  "field.employment.currentlyEmployed": {
   "uses": [
    "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
-   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+   "src/renderer/src/components/personal/item-fields.tsx: const label = props.label ?? t(`field.${props.kind}.${spec.key}` as never);"
   ]
  },
  "field.employment.yearsOverride": {
   "uses": [
    "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
-   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+   "src/renderer/src/components/personal/item-fields.tsx: const label = props.label ?? t(`field.${props.kind}.${spec.key}` as never);"
   ]
  },
  "field.employment.everTerminated": {
   "uses": [
    "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
-   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+   "src/renderer/src/components/personal/item-fields.tsx: const label = props.label ?? t(`field.${props.kind}.${spec.key}` as never);"
   ]
  },
  "field.employment.terminationExplanation": {
   "uses": [
    "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
-   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+   "src/renderer/src/components/personal/item-fields.tsx: const label = props.label ?? t(`field.${props.kind}.${spec.key}` as never);"
   ]
  },
  "field.school.school": {
   "uses": [
    "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
-   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+   "src/renderer/src/components/personal/item-fields.tsx: const label = props.label ?? t(`field.${props.kind}.${spec.key}` as never);"
   ]
  },
  "field.school.degree": {
   "uses": [
    "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
-   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+   "src/renderer/src/components/personal/item-fields.tsx: const label = props.label ?? t(`field.${props.kind}.${spec.key}` as never);"
   ]
  },
  "field.school.field": {
   "uses": [
    "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
-   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+   "src/renderer/src/components/personal/item-fields.tsx: const label = props.label ?? t(`field.${props.kind}.${spec.key}` as never);"
   ]
  },
  "field.school.graduation": {
   "uses": [
    "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
-   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+   "src/renderer/src/components/personal/item-fields.tsx: const label = props.label ?? t(`field.${props.kind}.${spec.key}` as never);"
   ]
  },
  "field.school.expected": {
   "uses": [
    "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
-   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+   "src/renderer/src/components/personal/item-fields.tsx: const label = props.label ?? t(`field.${props.kind}.${spec.key}` as never);"
   ]
  },
  "field.school.gpa": {
   "uses": [
    "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
-   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+   "src/renderer/src/components/personal/item-fields.tsx: const label = props.label ?? t(`field.${props.kind}.${spec.key}` as never);"
   ]
  },
  "field.school.coursework": {
   "uses": [
    "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
-   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+   "src/renderer/src/components/personal/item-fields.tsx: const label = props.label ?? t(`field.${props.kind}.${spec.key}` as never);"
   ]
  },
  "field.certification.name": {
   "uses": [
    "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
-   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+   "src/renderer/src/components/personal/item-fields.tsx: const label = props.label ?? t(`field.${props.kind}.${spec.key}` as never);"
   ]
  },
  "field.certification.issuer": {
   "uses": [
    "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
-   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+   "src/renderer/src/components/personal/item-fields.tsx: const label = props.label ?? t(`field.${props.kind}.${spec.key}` as never);"
   ]
  },
  "field.certification.number": {
   "uses": [
    "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
-   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+   "src/renderer/src/components/personal/item-fields.tsx: const label = props.label ?? t(`field.${props.kind}.${spec.key}` as never);"
   ]
  },
  "field.certification.issued": {
   "uses": [
    "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
-   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+   "src/renderer/src/components/personal/item-fields.tsx: const label = props.label ?? t(`field.${props.kind}.${spec.key}` as never);"
   ],
   "note": "Form label: when a certification was issued (a date)."
  },
  "field.certification.expires": {
   "uses": [
    "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
-   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+   "src/renderer/src/components/personal/item-fields.tsx: const label = props.label ?? t(`field.${props.kind}.${spec.key}` as never);"
   ],
   "note": "Form label: when a certification expires (a date)."
  },
  "field.education.highestLevel": {
   "uses": [
    "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
-   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+   "src/renderer/src/components/personal/item-fields.tsx: const label = props.label ?? t(`field.${props.kind}.${spec.key}` as never);"
   ]
  },
  "field.skill.name": {
   "uses": [
    "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
-   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+   "src/renderer/src/components/personal/item-fields.tsx: const label = props.label ?? t(`field.${props.kind}.${spec.key}` as never);"
   ]
  },
  "field.skill.years": {
   "uses": [
    "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
-   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+   "src/renderer/src/components/personal/item-fields.tsx: const label = props.label ?? t(`field.${props.kind}.${spec.key}` as never);"
   ]
  },
  "field.skill.lastUsed": {
   "uses": [
    "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
-   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+   "src/renderer/src/components/personal/item-fields.tsx: const label = props.label ?? t(`field.${props.kind}.${spec.key}` as never);"
   ]
  },
  "field.qualifications.managedTeam": {
   "uses": [
    "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
-   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+   "src/renderer/src/components/personal/item-fields.tsx: const label = props.label ?? t(`field.${props.kind}.${spec.key}` as never);"
   ]
  },
  "field.qualifications.teamSize": {
   "uses": [
    "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
-   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+   "src/renderer/src/components/personal/item-fields.tsx: const label = props.label ?? t(`field.${props.kind}.${spec.key}` as never);"
   ]
  },
  "field.qualifications.managementYears": {
   "uses": [
    "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
-   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+   "src/renderer/src/components/personal/item-fields.tsx: const label = props.label ?? t(`field.${props.kind}.${spec.key}` as never);"
   ]
  },
  "field.qualifications.remoteExperience": {
   "uses": [
    "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
-   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+   "src/renderer/src/components/personal/item-fields.tsx: const label = props.label ?? t(`field.${props.kind}.${spec.key}` as never);"
   ]
  },
  "field.authorization.country": {
   "uses": [
    "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
-   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+   "src/renderer/src/components/personal/item-fields.tsx: const label = props.label ?? t(`field.${props.kind}.${spec.key}` as never);"
   ]
  },
  "field.authorization.authorized": {
   "uses": [
    "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
-   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+   "src/renderer/src/components/personal/item-fields.tsx: const label = props.label ?? t(`field.${props.kind}.${spec.key}` as never);"
   ]
  },
  "field.authorization.needsSponsorship": {
   "uses": [
    "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
-   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+   "src/renderer/src/components/personal/item-fields.tsx: const label = props.label ?? t(`field.${props.kind}.${spec.key}` as never);"
   ]
  },
  "field.authorization.atLeast18": {
   "uses": [
    "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
-   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+   "src/renderer/src/components/personal/item-fields.tsx: const label = props.label ?? t(`field.${props.kind}.${spec.key}` as never);"
   ]
  },
  "field.authorization.backgroundCheck": {
   "uses": [
    "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
-   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+   "src/renderer/src/components/personal/item-fields.tsx: const label = props.label ?? t(`field.${props.kind}.${spec.key}` as never);"
   ]
  },
  "field.authorization.drugScreening": {
   "uses": [
    "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
-   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+   "src/renderer/src/components/personal/item-fields.tsx: const label = props.label ?? t(`field.${props.kind}.${spec.key}` as never);"
   ]
  },
  "field.authorization.nonCompete": {
   "uses": [
    "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
-   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+   "src/renderer/src/components/personal/item-fields.tsx: const label = props.label ?? t(`field.${props.kind}.${spec.key}` as never);"
   ]
  },
  "field.authorization.nonCompeteDetails": {
   "uses": [
    "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
-   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+   "src/renderer/src/components/personal/item-fields.tsx: const label = props.label ?? t(`field.${props.kind}.${spec.key}` as never);"
   ]
  },
  "field.availability.salaryAmount": {
   "uses": [
    "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
-   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+   "src/renderer/src/components/personal/item-fields.tsx: const label = props.label ?? t(`field.${props.kind}.${spec.key}` as never);"
   ]
  },
  "field.availability.salaryCurrency": {
   "uses": [
    "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
-   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+   "src/renderer/src/components/personal/item-fields.tsx: const label = props.label ?? t(`field.${props.kind}.${spec.key}` as never);"
   ],
   "note": "Label for the currency of the expected salary, with an example ISO code. The example may be a currency common for speakers of this language (EUR, INR, BRL…)."
  },
  "field.availability.salaryPeriod": {
   "uses": [
    "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
-   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+   "src/renderer/src/components/personal/item-fields.tsx: const label = props.label ?? t(`field.${props.kind}.${spec.key}` as never);"
   ]
  },
  "field.availability.hourlyRate": {
   "uses": [
    "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
-   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+   "src/renderer/src/components/personal/item-fields.tsx: const label = props.label ?? t(`field.${props.kind}.${spec.key}` as never);"
   ]
  },
  "field.availability.startDate": {
   "uses": [
    "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
-   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+   "src/renderer/src/components/personal/item-fields.tsx: const label = props.label ?? t(`field.${props.kind}.${spec.key}` as never);"
   ]
  },
  "field.availability.noticePeriod": {
   "uses": [
    "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
-   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+   "src/renderer/src/components/personal/item-fields.tsx: const label = props.label ?? t(`field.${props.kind}.${spec.key}` as never);"
   ]
  },
  "field.availability.relocate": {
   "uses": [
    "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
-   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+   "src/renderer/src/components/personal/item-fields.tsx: const label = props.label ?? t(`field.${props.kind}.${spec.key}` as never);"
   ]
  },
  "field.availability.relocateWhere": {
   "uses": [
    "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
-   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+   "src/renderer/src/components/personal/item-fields.tsx: const label = props.label ?? t(`field.${props.kind}.${spec.key}` as never);"
   ]
  },
  "field.availability.travelPercent": {
   "uses": [
    "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
-   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+   "src/renderer/src/components/personal/item-fields.tsx: const label = props.label ?? t(`field.${props.kind}.${spec.key}` as never);"
   ]
  },
  "field.availability.overtime": {
   "uses": [
    "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
-   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+   "src/renderer/src/components/personal/item-fields.tsx: const label = props.label ?? t(`field.${props.kind}.${spec.key}` as never);"
   ]
  },
  "field.availability.weekends": {
   "uses": [
    "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
-   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+   "src/renderer/src/components/personal/item-fields.tsx: const label = props.label ?? t(`field.${props.kind}.${spec.key}` as never);"
   ]
  },
  "field.availability.arrangements": {
   "uses": [
    "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
-   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+   "src/renderer/src/components/personal/item-fields.tsx: const label = props.label ?? t(`field.${props.kind}.${spec.key}` as never);"
   ]
  },
  "field.screening.heardAbout": {
   "uses": [
    "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
-   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+   "src/renderer/src/components/personal/item-fields.tsx: const label = props.label ?? t(`field.${props.kind}.${spec.key}` as never);"
   ]
  },
  "field.screening.contactMethod": {
   "uses": [
    "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
-   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+   "src/renderer/src/components/personal/item-fields.tsx: const label = props.label ?? t(`field.${props.kind}.${spec.key}` as never);"
   ]
  },
  "field.screening.interviewingElsewhere": {
   "uses": [
    "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
-   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+   "src/renderer/src/components/personal/item-fields.tsx: const label = props.label ?? t(`field.${props.kind}.${spec.key}` as never);"
   ]
  },
  "field.answer.question": {
@@ -1103,38 +1201,38 @@
  "field.eeo.gender": {
   "uses": [
    "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
-   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+   "src/renderer/src/components/personal/item-fields.tsx: const label = props.label ?? t(`field.${props.kind}.${spec.key}` as never);"
   ]
  },
  "field.eeo.ethnicity": {
   "uses": [
    "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
-   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+   "src/renderer/src/components/personal/item-fields.tsx: const label = props.label ?? t(`field.${props.kind}.${spec.key}` as never);"
   ],
   "note": "US equal-opportunity forms ask for race or ethnicity together. Keep both ideas; use the words that language's speakers know for these US categories."
  },
  "field.eeo.disability": {
   "uses": [
    "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
-   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+   "src/renderer/src/components/personal/item-fields.tsx: const label = props.label ?? t(`field.${props.kind}.${spec.key}` as never);"
   ]
  },
  "field.eeo.veteran": {
   "uses": [
    "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
-   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+   "src/renderer/src/components/personal/item-fields.tsx: const label = props.label ?? t(`field.${props.kind}.${spec.key}` as never);"
   ]
  },
  "field.custom.question": {
   "uses": [
    "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
-   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+   "src/renderer/src/components/personal/item-fields.tsx: const label = props.label ?? t(`field.${props.kind}.${spec.key}` as never);"
   ]
  },
  "field.custom.answer": {
   "uses": [
    "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
-   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+   "src/renderer/src/components/personal/item-fields.tsx: const label = props.label ?? t(`field.${props.kind}.${spec.key}` as never);"
   ]
  },
  "option.phoneLabel.mobile": {
@@ -1465,6 +1563,26 @@
  "draft.discarded": {
   "uses": [
    "src/renderer/src/components/personal/draft.tsx: announce(t('draft.discarded'));"
+  ]
+ },
+ "country.notYet": {
+  "uses": [
+   "src/renderer/src/components/personal/country-note.tsx: {pack === null ? t('country.notYet', { country }) : t('country.unchecked', { country })}"
+  ]
+ },
+ "country.unchecked": {
+  "uses": [
+   "src/renderer/src/components/personal/country-note.tsx: {pack === null ? t('country.notYet', { country }) : t('country.unchecked', { country })}"
+  ]
+ },
+ "country.report": {
+  "uses": [
+   "src/renderer/src/components/personal/country-note.tsx: <ExternalLink to=\"report\">{t('country.report')}</ExternalLink>"
+  ]
+ },
+ "phone.check": {
+  "uses": [
+   "src/renderer/src/components/personal/item-fields.tsx: {t('phone.check', { country: countryName(first, language) })}"
   ]
  }
 }

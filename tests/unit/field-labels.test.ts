@@ -1,15 +1,24 @@
 import { describe, expect, it } from 'vitest';
 import { LANGUAGE_CODES } from '@shared/languages';
-import { FIELD_KEYS, FIELD_LABELS, labelKey, YES_NO } from '../../src/main/fill/field-labels';
+import {
+  FIELD_KEYS,
+  FIELD_LABELS,
+  labelKey,
+  READING_KEYS,
+  YES_NO,
+} from '../../src/main/fill/field-labels';
 
 describe.each(LANGUAGE_CODES)('form labels in %s', (language) => {
   const labels = FIELD_LABELS[language];
 
   it('has a label for every field, and each one finds its own field', () => {
+    // Name readings are asked for only in some countries: English and Japanese have their labels.
+    const readings: readonly string[] = READING_KEYS;
     for (const key of FIELD_KEYS) {
-      expect(labels[key].length, key).toBeGreaterThan(0);
-      for (const label of labels[key])
-        expect([label, labelKey(label, language)]).toEqual([label, key]);
+      const own = labels[key] ?? [];
+      if (!readings.includes(key) || language === 'en' || language === 'ja')
+        expect(own.length, key).toBeGreaterThan(0);
+      for (const label of own) expect([label, labelKey(label, language)]).toEqual([label, key]);
     }
   });
 

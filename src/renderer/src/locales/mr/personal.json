@@ -158,6 +158,8 @@
     "person": {
       "firstName": "पहिले नाव",
       "lastName": "आडनाव",
+      "firstNameReading": "पहिले नाव (उच्चार)",
+      "lastNameReading": "आडनाव (उच्चार)",
       "preferredName": "पसंतीचे नाव",
       "country": "तुम्ही राहता तो देश"
     },

@@ -106,6 +106,22 @@
    "src/renderer/src/routes/onboarding.tsx: <p className=\"mt-3\">{t('details.lead')}</p>"
   ]
  },
+ "email.title": {
+  "uses": [
+   "src/renderer/src/components/settings/email-settings.tsx: <Section id=\"email\" title={t('email.title')}>"
+  ],
+  "note": "Title of an optional step of the first setup where the user may share an email address with the company that makes Alex."
+ },
+ "email.lead": {
+  "uses": [
+   "src/renderer/src/routes/onboarding.tsx: <p className=\"mt-3\">{t('email.lead')}</p>"
+  ]
+ },
+ "email.skipHint": {
+  "uses": [
+   "src/renderer/src/routes/onboarding.tsx: <p className=\"mt-2\">{t('email.skipHint')}</p>"
+  ]
+ },
  "ready.title": {
   "uses": []
  },

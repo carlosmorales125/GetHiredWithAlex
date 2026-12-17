@@ -158,6 +158,8 @@
     "person": {
       "firstName": "নামের প্রথম অংশ",
       "lastName": "নামের শেষ অংশ",
+      "firstNameReading": "নামের প্রথম অংশ (উচ্চারণ)",
+      "lastNameReading": "নামের শেষ অংশ (উচ্চারণ)",
       "preferredName": "পছন্দের নাম",
       "country": "যে দেশে থাকেন"
     },

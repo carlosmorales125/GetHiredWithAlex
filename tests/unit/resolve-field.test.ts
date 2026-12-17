@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { LANGUAGE_CODES } from '@shared/languages';
+import { COUNTRY_PACKS, countryPackSchema } from '@shared/countries';
 import type { SavedAnswer } from '@shared/personal';
 import { resolveField, type Resolution } from '../../src/main/fill/resolve';
 import { commonFields, fieldsIn, fullProfile, item } from '../fixtures/forms/common-fields';
@@ -212,5 +213,71 @@ describe('the country of an address', () => {
       { ...profile, items: [item('address', { street: 'x', area: 'Jayanagar' })] },
     );
     expect(fill(area).value).toBe('Jayanagar');
+  });
+});
+
+describe('names on a form for a job in a country that writes the family name first', () => {
+  const jp = countryPackSchema.parse({
+    ...COUNTRY_PACKS.US,
+    code: 'JP',
+    familyFirstLanguages: ['ja'],
+    nameReading: true,
+  });
+  const packs = { JP: jp };
+  const items = [
+    item('person', {
+      firstName: '太郎',
+      lastName: '山田',
+      firstNameReading: 'タロウ',
+      lastNameReading: 'ヤマダ',
+    }),
+  ];
+  const on = (language: 'ja' | 'en', people = items) => ({
+    items: people,
+    bank: () => null,
+    language,
+    now,
+    jobCountry: 'JP',
+    packs,
+  });
+
+  it('puts the family name first on a Japanese form, and the given name first in English', () => {
+    expect(fill(resolveField({ label: '氏名', type: 'text' }, on('ja'))).value).toBe('山田 太郎');
+    expect(fill(resolveField({ label: 'Full name', type: 'text' }, on('en'))).value).toBe(
+      '太郎 山田',
+    );
+  });
+
+  it('gives the reading in hiragana or katakana, as the label asks', () => {
+    expect(fill(resolveField({ label: 'ふりがな', type: 'text' }, on('ja'))).value).toBe(
+      'やまだ たろう',
+    );
+    expect(fill(resolveField({ label: 'フリガナ', type: 'text' }, on('ja'))).value).toBe(
+      'ヤマダ タロウ',
+    );
+    expect(fill(resolveField({ label: 'セイ', type: 'text' }, on('ja'))).value).toBe('ヤマダ');
+    expect(fill(resolveField({ label: 'フリガナ（メイ）', type: 'text' }, on('ja'))).value).toBe(
+      'タロウ',
+    );
+    expect(fill(resolveField({ label: '氏名（カナ）', type: 'text' }, on('ja'))).value).toBe(
+      'ヤマダ タロウ',
+    );
+    expect(fill(resolveField({ label: '名（ふりがな）', type: 'text' }, on('ja'))).value).toBe(
+      'たろう',
+    );
+  });
+
+  it('asks for a reading that is not in Your details, never guesses it', () => {
+    const noReading = [item('person', { firstName: '太郎', lastName: '山田' })];
+    expect(resolveField({ label: 'フリガナ', type: 'text' }, on('ja', noReading))).toEqual({
+      kind: 'ask',
+      key: 'fullNameReading',
+      reason: 'missing',
+    });
+    expect(resolveField({ label: 'メイ', type: 'text' }, on('ja', noReading))).toEqual({
+      kind: 'ask',
+      key: 'firstNameReading',
+      reason: 'missing',
+    });
   });
 });

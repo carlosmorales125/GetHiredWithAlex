@@ -1,0 +1,142 @@
+{
+ "terms": {
+  "uses": [
+   "src/renderer/src/app.tsx: key={`${needsTerms ? 'terms' : inSetup ? 'setup' : place.screen} ${place.resume ?? place.job ?? place.application ?? place.page ?? ''}`}",
+   "src/renderer/src/routes/about.tsx: const PAGES = ['terms', 'privacy', 'licenses'] as const;"
+  ],
+  "note": "Title of the legal terms of use of the app. Use the usual legal term in this language ('terms of use' / 'user agreement')."
+ },
+ "privacy": {
+  "uses": [
+   "src/renderer/src/routes/about.tsx: const PAGES = ['terms', 'privacy', 'licenses'] as const;",
+   "src/renderer/src/components/legal/privacy-notice.tsx: navigate({ screen: 'about', page: 'privacy' });"
+  ],
+  "note": "Title of the legal document about personal data: the usual term for 'privacy policy' in this language."
+ },
+ "licenses": {
+  "uses": [
+   "src/renderer/src/routes/about.tsx: const PAGES = ['terms', 'privacy', 'licenses'] as const;",
+   "src/renderer/src/routes/about.tsx: {page === 'licenses' ? <Licenses /> : <LegalText name={page} />}"
+  ]
+ },
+ "binding": {
+  "uses": [
+   "src/renderer/src/components/legal/legal-text.tsx: <p className=\"mt-3\">{t('binding')}</p>"
+  ],
+  "note": "Note above the legal texts, which stay in English: the English text is the one that is legally binding."
+ },
+ "version": {
+  "uses": [
+   "src/renderer/src/routes/about.tsx: {info && <p className=\"mt-2\">{t('version', { version: info.version })}</p>}",
+   "src/renderer/src/routes/home.tsx: <bdi data-testid=\"version\">{info.data?.version}</bdi>"
+  ]
+ },
+ "back": {
+  "uses": [
+   "src/renderer/src/routes/about.tsx: {t('legal:back')}",
+   "src/renderer/src/routes/onboarding.tsx: {t('back')}"
+  ]
+ },
+ "gate.title": {
+  "uses": [
+   "src/renderer/src/components/legal/terms-gate.tsx: const title = again ? t('gate.changedTitle') : t('gate.title');"
+  ]
+ },
+ "gate.lead": {
+  "uses": [
+   "src/renderer/src/components/legal/terms-gate.tsx: <p className=\"mt-4 text-lg\">{t('gate.lead')}</p>"
+  ]
+ },
+ "gate.changedTitle": {
+  "uses": [
+   "src/renderer/src/components/legal/terms-gate.tsx: const title = again ? t('gate.changedTitle') : t('gate.title');"
+  ]
+ },
+ "gate.changedLead": {
+  "uses": [
+   "src/renderer/src/components/legal/terms-gate.tsx: <p className=\"mt-4\">{t('gate.changedLead')}</p>"
+  ]
+ },
+ "gate.readTerms": {
+  "uses": [
+   "src/renderer/src/components/legal/terms-gate.tsx: {t('gate.readTerms')}"
+  ]
+ },
+ "gate.readPrivacy": {
+  "uses": [
+   "src/renderer/src/components/legal/terms-gate.tsx: {t('gate.readPrivacy')}"
+  ]
+ },
+ "gate.accept": {
+  "uses": [
+   "src/renderer/src/components/legal/terms-gate.tsx: <span>{t('gate.accept')}</span>"
+  ],
+  "note": "Checkbox label. The user agrees to the User Agreement (the terms of use)."
+ },
+ "gate.continue": {
+  "uses": [
+   "src/renderer/src/components/legal/terms-gate.tsx: {t('gate.continue')}"
+  ]
+ },
+ "gate.mustAccept": {
+  "uses": [
+   "src/renderer/src/components/legal/terms-gate.tsx: {t('gate.mustAccept')}"
+  ]
+ },
+ "gate.failed": {
+  "uses": [
+   "src/renderer/src/components/legal/terms-gate.tsx: {accept.isError && <p className=\"font-semibold text-destructive\">{t('gate.failed')}</p>}"
+  ]
+ },
+ "privacyNotice.title": {
+  "uses": [
+   "src/renderer/src/components/legal/privacy-notice.tsx: {t('privacyNotice.title')}"
+  ]
+ },
+ "privacyNotice.text": {
+  "uses": [
+   "src/renderer/src/components/legal/privacy-notice.tsx: <p className=\"mt-1\">{t('privacyNotice.text')}</p>"
+  ]
+ },
+ "privacyNotice.read": {
+  "uses": [
+   "src/renderer/src/components/legal/privacy-notice.tsx: {t('privacyNotice.read')}"
+  ]
+ },
+ "privacyNotice.close": {
+  "uses": [
+   "src/renderer/src/components/legal/privacy-notice.tsx: {t('privacyNotice.close')}"
+  ]
+ },
+ "licensesPage.lead": {
+  "uses": [
+   "src/renderer/src/components/legal/licenses.tsx: <p className=\"mt-2\">{t('licensesPage.lead')}</p>"
+  ]
+ },
+ "licensesPage.own": {
+  "uses": [
+   "src/renderer/src/components/legal/licenses.tsx: <p className=\"mt-4\">{t('licensesPage.own')}</p>"
+  ]
+ },
+ "licensesPage.count": {
+  "uses": [
+   "src/renderer/src/components/legal/licenses.tsx: {list.data && t('licensesPage.count', { count: list.data.length })}"
+  ]
+ },
+ "licensesPage.loading": {
+  "uses": [
+   "src/renderer/src/components/legal/licenses.tsx: {list.isPending && t('licensesPage.loading')}"
+  ]
+ },
+ "licensesPage.failed": {
+  "uses": [
+   "src/renderer/src/components/legal/licenses.tsx: {list.isError && t('licensesPage.failed')}"
+  ]
+ },
+ "licensesPage.text": {
+  "uses": [
+   "src/renderer/src/components/legal/licenses.tsx: aria-label={t('licensesPage.text', { name })}"
+  ],
+  "note": "Accessible name of a box with the full license text of one software package, {name}."
+ }
+}

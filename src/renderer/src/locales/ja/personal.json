@@ -158,6 +158,8 @@
     "person": {
       "firstName": "名",
       "lastName": "姓",
+      "firstNameReading": "名（フリガナ）",
+      "lastNameReading": "姓（フリガナ）",
       "preferredName": "呼ばれたい名前",
       "country": "居住国"
     },

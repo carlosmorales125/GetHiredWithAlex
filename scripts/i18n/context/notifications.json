@@ -22,5 +22,10 @@
    "src/renderer/src/routes/home.tsx: type Tone = 'ok' | 'waiting' | 'problem';",
    "src/renderer/src/routes/home.tsx: stopped: 'problem',"
   ]
+ },
+ "badge": {
+  "uses": [
+   "src/main/index.ts: text: (count) => i18n.t('notifications:badge', { count }),"
+  ]
  }
 }

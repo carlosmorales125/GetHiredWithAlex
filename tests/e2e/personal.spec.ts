@@ -100,3 +100,45 @@ test('address fields follow the country', async ({ launch }) => {
     );
   expect(await violationsOn(page)).toEqual([]);
 });
+
+test('name readings show only where they are used or already filled', async ({ launch }) => {
+  const { page } = await launch();
+  await page.evaluate(() => window.api.settings.set({ home_country: 'US' }));
+  await page.evaluate(() =>
+    window.api.personal.add({
+      kind: 'person',
+      data: { firstName: 'Maya', lastName: 'Okafor' },
+    } as never),
+  );
+  await page
+    .getByRole('navigation', { name: 'Main' })
+    .getByRole('button', { name: 'Your details' })
+    .click();
+  await expect(page.getByRole('textbox', { name: 'First name', exact: true })).toHaveValue('Maya');
+  await expect(page.getByRole('textbox', { name: 'First name (pronunciation)' })).toHaveCount(0);
+
+  const [person] = await page.evaluate(() =>
+    window.api.personal.list().then((items) => items.filter(({ kind }) => kind === 'person')),
+  );
+  await page.evaluate(
+    (id) =>
+      window.api.personal.update({
+        id,
+        data: { firstName: '太郎', lastName: '山田', firstNameReading: 'タロウ' },
+      }),
+    person!.id,
+  );
+  await page.reload();
+  await page
+    .getByRole('navigation', { name: 'Main' })
+    .getByRole('button', { name: 'Your details' })
+    .click();
+  await expect(page.getByRole('textbox', { name: 'First name (pronunciation)' })).toHaveValue(
+    'タロウ',
+  );
+  await expect(page.getByRole('textbox', { name: 'Last name (pronunciation)' })).toHaveValue('');
+  for (const theme of ['light', 'dark'] as const) {
+    await showTheme(page, theme);
+    expect(await violationsOn(page), `${theme}`).toEqual([]);
+  }
+});

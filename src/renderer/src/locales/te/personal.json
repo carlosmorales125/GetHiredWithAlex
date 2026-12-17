@@ -158,6 +158,8 @@
     "person": {
       "firstName": "మొదటి పేరు",
       "lastName": "ఇంటి పేరు",
+      "firstNameReading": "మొదటి పేరు (ఉచ్చారణ)",
+      "lastNameReading": "ఇంటి పేరు (ఉచ్చారణ)",
       "preferredName": "పిలవాలనుకునే పేరు",
       "country": "మీరు నివసించే దేశం"
     },

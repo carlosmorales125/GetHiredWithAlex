@@ -3,6 +3,10 @@ import { personalKinds, type PersonalItem, type PersonalKind } from '@shared/per
 import { redactKnown } from '../../src/main/harness/guards/private-details';
 import { contactFor } from '../../src/main/personal/contact';
 import { knownValues } from '../../src/main/personal/known';
+import { draftDetails } from '../../src/main/personal/draft';
+import { resumeBlocks, type DocumentWords } from '../../src/main/templates/blocks';
+import { tailoredResumeSchema } from '@shared/application';
+import { COUNTRY_PACKS, countryPackSchema } from '@shared/countries';
 
 let position = 0;
 function item<K extends PersonalKind>(kind: K, data: Record<string, unknown>): PersonalItem {
@@ -135,5 +139,47 @@ describe('contact details for documents', () => {
       location: '',
       links: [],
     });
+  });
+});
+
+describe('the name at the top of the documents', () => {
+  const jp = countryPackSchema.parse({
+    ...COUNTRY_PACKS.US,
+    code: 'JP',
+    familyFirstLanguages: ['ja'],
+    nameReading: true,
+  });
+  const packs = { JP: jp };
+  const taro = [
+    item('person', {
+      firstName: '太郎',
+      lastName: '山田',
+      firstNameReading: 'タロウ',
+      lastNameReading: 'ヤマダ',
+    }),
+  ];
+  const titleOf = (language: string, jobCountry: string | null) => {
+    const { contact } = contactFor(taro, null, language, { jobCountry, packs });
+    const words = { section: (name: string) => name, spot: () => '' } as unknown as DocumentWords;
+    return resumeBlocks(tailoredResumeSchema.parse({}), contact, words).find(
+      ({ kind }) => kind === 'title',
+    );
+  };
+
+  it('puts the family name first for a job in Japan in Japanese, and second in English', () => {
+    expect(titleOf('ja', 'JP')).toEqual({ kind: 'title', text: '山田 太郎' });
+    expect(titleOf('en', 'JP')).toEqual({ kind: 'title', text: '太郎 山田' });
+    expect(titleOf('ja', null)).toEqual({ kind: 'title', text: '太郎 山田' });
+  });
+
+  it('signs the letter the same way', () => {
+    const { contact } = contactFor(taro, null, 'ja', { jobCountry: 'JP', packs });
+    expect(contact.name).toBe('山田 太郎');
+  });
+
+  it('never shows the readings to a model', () => {
+    const known = knownValues(taro).map(({ value }) => value);
+    expect(known).not.toContain('タロウ');
+    expect(draftDetails(taro).join('\n')).not.toMatch(/タロウ|ヤマダ/);
   });
 });

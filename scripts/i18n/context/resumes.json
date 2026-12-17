@@ -522,31 +522,31 @@
  "field.fullName": {
   "uses": [
    "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
-   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+   "src/renderer/src/components/personal/item-fields.tsx: const label = props.label ?? t(`field.${props.kind}.${spec.key}` as never);"
   ]
  },
  "field.label": {
   "uses": [
    "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
-   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+   "src/renderer/src/components/personal/item-fields.tsx: const label = props.label ?? t(`field.${props.kind}.${spec.key}` as never);"
   ]
  },
  "field.email": {
   "uses": [
    "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
-   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+   "src/renderer/src/components/personal/item-fields.tsx: const label = props.label ?? t(`field.${props.kind}.${spec.key}` as never);"
   ]
  },
  "field.phone": {
   "uses": [
    "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
-   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+   "src/renderer/src/components/personal/item-fields.tsx: const label = props.label ?? t(`field.${props.kind}.${spec.key}` as never);"
   ]
  },
  "field.place": {
   "uses": [
    "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
-   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+   "src/renderer/src/components/personal/item-fields.tsx: const label = props.label ?? t(`field.${props.kind}.${spec.key}` as never);"
   ]
  },
  "field.links": {
@@ -562,51 +562,51 @@
  "field.company": {
   "uses": [
    "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
-   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+   "src/renderer/src/components/personal/item-fields.tsx: const label = props.label ?? t(`field.${props.kind}.${spec.key}` as never);"
   ]
  },
  "field.position": {
   "uses": [
    "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
-   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+   "src/renderer/src/components/personal/item-fields.tsx: const label = props.label ?? t(`field.${props.kind}.${spec.key}` as never);"
   ]
  },
  "field.start": {
   "uses": [
    "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
-   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+   "src/renderer/src/components/personal/item-fields.tsx: const label = props.label ?? t(`field.${props.kind}.${spec.key}` as never);"
   ],
   "note": "Form label: start date."
  },
  "field.end": {
   "uses": [
    "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
-   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+   "src/renderer/src/components/personal/item-fields.tsx: const label = props.label ?? t(`field.${props.kind}.${spec.key}` as never);"
   ],
   "note": "Form label: end date."
  },
  "field.institution": {
   "uses": [
    "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
-   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+   "src/renderer/src/components/personal/item-fields.tsx: const label = props.label ?? t(`field.${props.kind}.${spec.key}` as never);"
   ]
  },
  "field.degree": {
   "uses": [
    "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
-   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+   "src/renderer/src/components/personal/item-fields.tsx: const label = props.label ?? t(`field.${props.kind}.${spec.key}` as never);"
   ]
  },
  "field.field": {
   "uses": [
    "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
-   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+   "src/renderer/src/components/personal/item-fields.tsx: const label = props.label ?? t(`field.${props.kind}.${spec.key}` as never);"
   ]
  },
  "field.group": {
   "uses": [
    "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
-   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+   "src/renderer/src/components/personal/item-fields.tsx: const label = props.label ?? t(`field.${props.kind}.${spec.key}` as never);"
   ]
  },
  "field.keywords": {
@@ -617,49 +617,49 @@
  "field.name": {
   "uses": [
    "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
-   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+   "src/renderer/src/components/personal/item-fields.tsx: const label = props.label ?? t(`field.${props.kind}.${spec.key}` as never);"
   ]
  },
  "field.url": {
   "uses": [
    "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
-   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+   "src/renderer/src/components/personal/item-fields.tsx: const label = props.label ?? t(`field.${props.kind}.${spec.key}` as never);"
   ]
  },
  "field.issuer": {
   "uses": [
    "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
-   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+   "src/renderer/src/components/personal/item-fields.tsx: const label = props.label ?? t(`field.${props.kind}.${spec.key}` as never);"
   ]
  },
  "field.date": {
   "uses": [
    "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
-   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+   "src/renderer/src/components/personal/item-fields.tsx: const label = props.label ?? t(`field.${props.kind}.${spec.key}` as never);"
   ]
  },
  "field.award": {
   "uses": [
    "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
-   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+   "src/renderer/src/components/personal/item-fields.tsx: const label = props.label ?? t(`field.${props.kind}.${spec.key}` as never);"
   ]
  },
  "field.language": {
   "uses": [
    "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
-   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+   "src/renderer/src/components/personal/item-fields.tsx: const label = props.label ?? t(`field.${props.kind}.${spec.key}` as never);"
   ]
  },
  "field.level": {
   "uses": [
    "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
-   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+   "src/renderer/src/components/personal/item-fields.tsx: const label = props.label ?? t(`field.${props.kind}.${spec.key}` as never);"
   ]
  },
  "field.heading": {
   "uses": [
    "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
-   "src/renderer/src/components/personal/item-fields.tsx: const label = t(`field.${props.kind}.${spec.key}` as never);"
+   "src/renderer/src/components/personal/item-fields.tsx: const label = props.label ?? t(`field.${props.kind}.${spec.key}` as never);"
   ]
  },
  "points.highlights.label": {

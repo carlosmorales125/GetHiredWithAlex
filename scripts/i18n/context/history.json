@@ -102,7 +102,7 @@
  },
  "caption": {
   "uses": [
-   "src/renderer/src/routes/history.tsx: <caption className=\"sr-only\">{t('caption')}</caption>"
+   "src/renderer/src/routes/history.tsx: {t('caption')}"
   ]
  },
  "column.job": {

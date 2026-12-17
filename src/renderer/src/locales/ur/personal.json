@@ -158,6 +158,8 @@
     "person": {
       "firstName": "پہلا نام",
       "lastName": "آخری نام",
+      "firstNameReading": "پہلا نام (تلفظ)",
+      "lastNameReading": "آخری نام (تلفظ)",
       "preferredName": "پسندیدہ نام",
       "country": "رہائش کا ملک"
     },

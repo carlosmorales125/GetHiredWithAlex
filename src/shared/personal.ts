@@ -55,6 +55,9 @@ export const personalKinds = {
   person: z.strictObject({
     firstName: text(200),
     lastName: text(200),
+    /** How the name is read, where the script doesn't show it (furigana in Japan). */
+    firstNameReading: text(200),
+    lastNameReading: text(200),
     preferredName: text(200),
     country: text(100),
   }),

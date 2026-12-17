@@ -217,6 +217,10 @@
       "cost": "etwa {cost} pro Bewerbung",
       "use": "Zum Ausfüllen von Formularen verwenden",
       "used": "Alex füllt Formulare jetzt mit {model} aus."
+    },
+    "yourself": {
+      "title": "Füllen Sie diese Felder vor dem Absenden selbst aus",
+      "why": "Alex speichert nie Ausweisnummern, Geburtsdaten oder Antworten wie diese."
     }
   },
   "agent": {

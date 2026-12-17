@@ -1,10 +1,12 @@
 import type { LanguageCode } from '@shared/languages';
+import type { CountryCode } from '@shared/countries';
 import { ADDRESS_COUNTRIES } from '@shared/countries/address';
 import { countryName } from '@shared/countries/home';
 import type { PersonalData, PersonalItem, PersonalKind, SavedAnswer } from '@shared/personal';
 import { normalizeQuestion } from '../services/answer-bank-service';
 import { yearsFromJobs, YEARS_RULE } from '../personal/years';
 import { holds, labelKey, normalizeLabel, YES_NO, type FieldKey } from './field-labels';
+import { yourselfReason, type YourselfReason } from './yourself';
 
 /** One field of an application form, as the page shows it. */
 export interface FormField {
@@ -39,7 +41,12 @@ export type Resolution =
       key: FieldKey | null;
       /** `unknown`: not a field Alex knows. `missing`: not in Your details. `no_option`: none of the choices fits. */
       reason: 'unknown' | 'missing' | 'no_option';
-    };
+    }
+  /**
+   * Left to the person, never filled or asked: an ID number, or a sensitive question such as a
+   * US equal-opportunity question on a form for a job outside the US.
+   */
+  | { kind: 'yourself'; reason: YourselfReason };
 
 export interface Profile {
   items: readonly PersonalItem[];
@@ -47,6 +54,8 @@ export interface Profile {
   bank: (question: string) => SavedAnswer | null;
   /** The language of the form. */
   language: LanguageCode;
+  /** The country the job is in. Null: unknown, which is not the US. */
+  jobCountry: CountryCode | null;
   now?: Date;
 }
 
@@ -366,10 +375,13 @@ function fit(
 /**
  * The answer to one form field, and where it came from: Your details, then saved answers, then
  * the user's own open-ended answers. Long open questions get a draft; anything else is asked.
- * Nothing is ever guessed.
+ * ID numbers and sensitive questions are left to the person. Nothing is ever guessed.
  */
 export function resolveField(field: FormField, profile: Profile): Resolution {
   const { items, language } = profile;
+  // Before any lookup: what the person fills in themselves is never looked up at all.
+  const yourself = yourselfReason(field.label, language, profile.jobCountry);
+  if (yourself) return { kind: 'yourself', reason: yourself };
   const label = normalizeLabel(field.label);
   const key = labelKey(field.label, language);
   if (key) {

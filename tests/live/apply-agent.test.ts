@@ -64,6 +64,8 @@ it.skipIf(findBrowser() === null)(
       const fill: FillSetup = {
         company: 'Acme',
         language: 'en',
+        // The mock job site is a US form.
+        jobCountry: 'US',
         files,
         items: fullProfile,
         answers: [],

@@ -217,6 +217,10 @@
       "cost": "unos {cost} por solicitud",
       "use": "Usar para rellenar formularios",
       "used": "Ahora Alex rellena formularios con {model}."
+    },
+    "yourself": {
+      "title": "Rellena estos campos tú antes de enviar",
+      "why": "Alex nunca guarda números de identificación, fechas de nacimiento ni respuestas como estas."
     }
   },
   "agent": {

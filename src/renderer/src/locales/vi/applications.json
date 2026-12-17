@@ -217,6 +217,10 @@
       "cost": "khoảng {cost} cho một hồ sơ ứng tuyển",
       "use": "Dùng để điền biểu mẫu",
       "used": "Giờ Alex điền biểu mẫu bằng {model}."
+    },
+    "yourself": {
+      "title": "Hãy tự điền các mục này trước khi gửi",
+      "why": "Alex không bao giờ lưu số giấy tờ tùy thân, ngày sinh hay những câu trả lời như thế này."
     }
   },
   "agent": {

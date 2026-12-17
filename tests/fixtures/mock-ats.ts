@@ -135,7 +135,7 @@ export async function startMockAts() {
           response,
           page(
             'Senior Engineer – Acme',
-            '<h1>Senior Engineer</h1><p>Acme, Atlanta. As a Senior Engineer, you build our freight platform.</p>' +
+            '<h1>Senior Engineer</h1><p>Acme, Atlanta, GA. As a Senior Engineer, you build our freight platform.</p>' +
               '<h2>What you will do</h2><ul><li>Design and run the services that plan freight routes for thousands of trucks every day.</li>' +
               '<li>Work with dispatchers and product managers to make planning faster and more reliable.</li>' +
               '<li>Review code, mentor engineers and improve how the team ships software.</li></ul>' +

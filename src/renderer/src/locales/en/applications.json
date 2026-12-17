@@ -217,6 +217,10 @@
       "cost": "about {cost} for one application",
       "use": "Use for filling forms",
       "used": "Alex now fills forms with {model}."
+    },
+    "yourself": {
+      "title": "Fill these in yourself before you send",
+      "why": "Alex never keeps ID numbers, dates of birth or answers like these."
     }
   },
   "agent": {

@@ -217,6 +217,10 @@
       "cost": "cerca de {cost} por candidatura",
       "use": "Usar para preencher formulários",
       "used": "Agora o Alex preenche formulários com {model}."
+    },
+    "yourself": {
+      "title": "Preencha estes campos por conta própria antes de enviar",
+      "why": "O Alex nunca guarda números de documentos, datas de nascimento ou respostas como estas."
     }
   },
   "agent": {

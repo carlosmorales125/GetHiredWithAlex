@@ -263,10 +263,26 @@ export function ReviewBeforeSubmit({
 }) {
   const { t } = useTranslation('applications');
   const caption = useId();
+  const yourself = useId();
   return (
     <div className="mt-4">
       <p className="font-semibold">{t(`agent.review.${question.reason}`)}</p>
       <p className="mt-1">{t('agent.review.check')}</p>
+      {question.yourself.length > 0 && (
+        <section aria-labelledby={yourself} className="mt-3 max-w-3xl">
+          <h3 id={yourself} className="font-semibold">
+            {t('apply.yourself.title')}
+          </h3>
+          <ul aria-labelledby={yourself} className="mt-1 list-disc ps-6">
+            {question.yourself.map((label) => (
+              <li key={label} dir="auto">
+                {label}
+              </li>
+            ))}
+          </ul>
+          <p className="mt-1 text-muted-foreground">{t('apply.yourself.why')}</p>
+        </section>
+      )}
       {question.fills.length > 0 && (
         <ScrollX labelledBy={caption} className="mt-3">
           <table className="w-full max-w-3xl text-start" aria-describedby={caption}>

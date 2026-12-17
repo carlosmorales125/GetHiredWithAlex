@@ -13,7 +13,7 @@ const why: SavedAnswer = {
   timesUsed: 0,
   updatedAt: 0,
 };
-const context = { items: fullProfile, answers: [why], now, company: 'Stripe' };
+const context = { items: fullProfile, answers: [why], now, company: 'Stripe', jobCountry: 'US' };
 const person = fullProfile[0]!;
 const email = fullProfile[1]!;
 const eeo = fullProfile.find(({ kind }) => kind === 'eeo')!;
@@ -232,6 +232,45 @@ describe('the fill guard', () => {
       ok: false,
       reason: 'not_an_option',
     });
+  });
+
+  it('blocks US equal-opportunity answers on a form that is not for a US job', () => {
+    const chose = item('eeo', { gender: 'female' });
+    const fill: Fill = {
+      field: gender,
+      value: 'Female',
+      source: { kind: 'personal', itemIds: [chose.id] },
+    };
+    expect(checkFill(fill, { ...context, items: [chose], jobCountry: 'US' })).toEqual({ ok: true });
+    expect(checkFill(fill, { ...context, items: [chose], jobCountry: 'IN' })).toEqual({
+      ok: false,
+      reason: 'not_us_form',
+    });
+    // Unknown, or not given: not the US.
+    const noCountry = { items: fullProfile, answers: [why], now, company: 'Stripe' };
+    for (const unknown of [{ ...context, jobCountry: null }, noCountry]) {
+      expect(checkFill(fill, { ...unknown, items: [chose] })).toEqual({
+        ok: false,
+        reason: 'not_us_form',
+      });
+    }
+    // Not typed for the user either: the person fills it in.
+    expect(
+      checkFill(
+        { field: gender, value: 'Female', source: { kind: 'user' } },
+        { ...context, jobCountry: 'IN' },
+      ),
+    ).toEqual({ ok: false, reason: 'not_us_form' });
+  });
+
+  it("blocks every pack's ID numbers", () => {
+    expect(
+      check({
+        field: { label: "Driver's license number", type: 'text' },
+        value: 'D1234567',
+        source: { kind: 'user' },
+      }),
+    ).toEqual({ ok: false, reason: 'never_kept' });
   });
 
   it('blocks government IDs, dates of birth and anything not among the options', () => {

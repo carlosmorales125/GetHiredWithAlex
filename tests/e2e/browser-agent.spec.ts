@@ -33,7 +33,7 @@ const env = () => ({
 });
 
 /** Your details, a resume, a job from the mock site, and approved documents. */
-async function readyToApply(page: Page, leaveOut: string[] = []) {
+async function readyToApply(page: Page, leaveOut: string[] = [], job = acmeJob) {
   await page.evaluate(
     async (items) => {
       await window.api.settings.set({ use_local: true, use_openrouter: false });
@@ -43,7 +43,7 @@ async function readyToApply(page: Page, leaveOut: string[] = []) {
       .filter(({ kind }) => !leaveOut.includes(kind))
       .map(({ kind, data }) => ({ kind, data })),
   );
-  models.state.answers = [developer, acmeJob];
+  models.state.answers = [developer, job];
   await page.getByRole('navigation').getByRole('button', { name: 'Resumes' }).click();
   await page
     .locator('input[type=file]')
@@ -92,6 +92,10 @@ test('fills every field, uploads both files and stops before Submit', async ({ l
   const table = apply.getByRole('table');
   await expect(table).toContainText('maya.okafor@example.com');
   await expect(table).toContainText('Draft you checked');
+  // A US job: nothing left for the user to fill in.
+  await expect(
+    apply.getByRole('heading', { name: 'Fill these in yourself before you send' }),
+  ).toHaveCount(0);
   for (const theme of ['light', 'dark'] as const) {
     await showTheme(page, theme);
     expect(await violationsOn(page), theme).toEqual([]);
@@ -127,6 +131,31 @@ test('fills every field, uploads both files and stops before Submit', async ({ l
 
   await apply.getByRole('button', { name: 'Not now' }).click();
   await expect(apply.getByRole('button', { name: 'Apply for this job' })).toBeVisible();
+});
+
+test('leaves equal-opportunity questions to the user when the job may not be in the US', async ({
+  launch,
+}) => {
+  const { page } = await launch(env());
+  // "Atlanta" alone could be in Georgia the country: Alex can't place it, so it isn't the US.
+  const unplaced = JSON.stringify({ ...JSON.parse(acmeJob), location: 'Atlanta' });
+  await readyToApply(page, [], unplaced);
+  models.state.answers = [draft];
+  const apply = await fillIt(page);
+  await apply.getByRole('button', { name: 'Use these answers' }).click({ timeout: 120_000 });
+  await expect(apply).toContainText('Alex stopped before sending.', { timeout: 120_000 });
+
+  const yourself = apply.getByRole('list', { name: 'Fill these in yourself before you send' });
+  await expect(yourself.getByRole('listitem')).toHaveText(['Gender', 'Veteran Status']);
+  await expect(apply).toContainText(
+    'Alex never keeps ID numbers, dates of birth or answers like these.',
+  );
+  await expect(apply.getByRole('table')).not.toContainText('Gender');
+  for (const theme of ['light', 'dark'] as const) {
+    await showTheme(page, theme);
+    expect(await violationsOn(page), theme).toEqual([]);
+  }
+  expect(site.state.submitted).toBe(false);
 });
 
 test('asks for a missing answer once, and not again after "Use and save"', async ({ launch }) => {

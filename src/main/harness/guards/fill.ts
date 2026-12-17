@@ -103,7 +103,7 @@ export function checkFill(fill: Fill, context: FillContext): FillCheck {
   // equal-opportunity questions are answered, and only when the label asks nothing else.
   const eeoKey = fieldKey(field.label, language);
   if (
-    isSensitiveLabel(field.label) &&
+    isSensitiveLabel(field.label, undefined, 'fill') &&
     !(eeoKey && EEO.has(eeoKey) && !holdsOtherSensitive(field.label))
   )
     return block('left_to_person');

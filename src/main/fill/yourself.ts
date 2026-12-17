@@ -52,14 +52,19 @@ export function isIdLabel(label: string, packs: Packs = COUNTRY_PACKS, id?: stri
 }
 
 /**
- * Exact labels that count on any form: all but the English "Category", which is a reservation
- * category only on that country's forms ("Category" elsewhere is a job's), and the English "Visa
- * status", Japan's status of residence only on Japanese forms (elsewhere it asks for work
- * permission, answered from Your details). Whole-label words in other languages, such as Urdu ذات
- * or Marathi जात, always count.
+ * Exact labels that count on any form when filling: all but the English "Category", which is a
+ * reservation category only on that country's forms ("Category" elsewhere is a job's), and the
+ * English "Visa status", Japan's status of residence only on Japanese forms (elsewhere Alex leaves
+ * it to the user's answer). Whole-label words in other languages, such as Urdu ذات or Marathi
+ * जात, always count.
  */
-const LOCAL_ONLY = new Set(['category', 'residence-status']);
-const ANYWHERE: ExactRule = (id, language) => !(LOCAL_ONLY.has(id) && language === 'en');
+const ANYWHERE: ExactRule = (id, language) =>
+  !((id === 'category' || id === 'residence-status') && language === 'en');
+/**
+ * Exact labels that count on any form when keeping or drafting: all but the English "Category".
+ * A bare "Visa status" is never kept or sent to a model, whatever the form's country.
+ */
+const KEEPING: ExactRule = (id, language) => !(id === 'category' && language === 'en');
 
 /**
  * Whether a label holds one of the sensitive questions of any country Alex has a pack for, such
@@ -67,10 +72,16 @@ const ANYWHERE: ExactRule = (id, language) => !(LOCAL_ONLY.has(id) && language =
  * can hide inside an essay prompt ("Tell us about a time you faced bias. What religion are
  * you?"). A pack's whole-label words count too, except the English "Category", which counts only
  * on that country's forms, in `yourselfReason`. Used where the job's country doesn't matter: what
- * is kept, drafted, and filled from Your details or saved answers.
+ * is kept and drafted (`'keep'`, the default), and what is filled (`'fill'`), where the English
+ * "Visa status" also counts only on Japanese forms.
  */
-export function isSensitiveLabel(label: string, packs: Packs = COUNTRY_PACKS): boolean {
-  return Object.values(packs).some((pack) => names(label, pack.sensitiveQuestions, ANYWHERE));
+export function isSensitiveLabel(
+  label: string,
+  packs: Packs = COUNTRY_PACKS,
+  use: 'keep' | 'fill' = 'keep',
+): boolean {
+  const rule = use === 'fill' ? ANYWHERE : KEEPING;
+  return Object.values(packs).some((pack) => names(label, pack.sensitiveQuestions, rule));
 }
 
 /** Packs' sensitive questions that are the US equal-opportunity ones, answered on US forms. */

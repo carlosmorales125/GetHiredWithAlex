@@ -688,7 +688,7 @@ const ja: Labels = {
   // 番地 alone is the block and lot number; a street field in Japanese holds it too.
   street: ['住所', '町名・番地', '町名番地', '丁目'],
   streetNumber: ['番地'],
-  unit: ['建物名', '部屋番号', '建物名・部屋番号', 'マンション名'],
+  unit: ['建物名', '部屋番号', '建物名・部屋番号', 'マンション名', '住所2'],
   city: ['市区町村', '市'],
   area: ['町名', '地区', '町域'],
   region: ['都道府県', '州'],

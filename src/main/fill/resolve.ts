@@ -527,7 +527,7 @@ export function resolveField(field: FormField, profile: Profile): Resolution {
   // Any country's sensitive question, on any form: never drafted, and never filled from Your
   // details (a father's name is not the person's own name). The US equal-opportunity questions
   // still fill from their own part of Your details, unless the label also asks another one.
-  const sensitive = isSensitiveLabel(field.label);
+  const sensitive = isSensitiveLabel(field.label, undefined, 'fill');
   const eeoKey = fieldKey(field.label, language);
   if (sensitive && !(eeoKey && EEO_KEYS.has(eeoKey) && !holdsOtherSensitive(field.label)))
     return { kind: 'yourself', reason: 'sensitive' };

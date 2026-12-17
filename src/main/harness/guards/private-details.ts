@@ -1,3 +1,4 @@
+import { COUNTRY_PACKS } from '@shared/countries';
 import type { KnownValue } from '@shared/personal';
 import { LANGUAGE_CODES } from '@shared/languages';
 import { asciiDigits, fieldKey } from '../../fill/field-labels';
@@ -37,8 +38,26 @@ const FORBIDDEN = [
   'ngày sinh|nơi sinh|tuổi|giới tính|tình trạng hôn nhân|tôn giáo|dân tộc|quốc tịch|cccd|cmnd|hộ chiếu',
   'పుట్టిన ?తేదీ|వయస్సు|లింగం|మతం|వైవాహిక స్థితి|జాతీయత|ఆధార్|పాస్‌పోర్ట్|తండ్రి పేరు',
 ].join('|');
+/**
+ * Every country pack's ID and sensitive-question labels, in every language, longest first. A
+ * label only counts at the start of a line and right before its colon, so a whole-label word
+ * such as "Age" or "Photo" never takes out "Age of Empires" or "Photography: hobby".
+ */
+const PACK_LABELS = [
+  ...new Set(
+    Object.values(COUNTRY_PACKS).flatMap((pack) =>
+      [...pack.idFields, ...pack.sensitiveQuestions].flatMap(({ labels, exact }) =>
+        [...Object.values(labels), ...Object.values(exact ?? {})].flat(),
+      ),
+    ),
+  ),
+]
+  .filter((label): label is string => typeof label === 'string' && label.trim() !== '')
+  .sort((a, b) => b.length - a.length)
+  .map((label) => label.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s*'))
+  .join('|');
 const FORBIDDEN_LABEL = new RegExp(
-  `^[^\\p{L}]*(?:${FORBIDDEN})\\s*(?:no\\.?|nr\\.?|number|#|号码?|番号)?\\s*[:：]\\s*(.*)$`,
+  `^[^\\p{L}]*(?:${PACK_LABELS}|${FORBIDDEN})\\s*(?:no\\.?|nr\\.?|number|#|号码?|番号)?\\s*[:：]\\s*(.*)$`,
   'iu',
 );
 const BORN =

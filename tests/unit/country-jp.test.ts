@@ -4,8 +4,12 @@ import type { LanguageCode } from '@shared/languages';
 import { asksNumberToo, labelKey } from '../../src/main/fill/field-labels';
 import { isSensitiveLabel, yourselfReason } from '../../src/main/fill/yourself';
 import { jobCountryOf } from '../../src/main/jobs/country';
-import { isNeverKept } from '../../src/main/harness/guards/private-details';
-import { mayKeep } from '../../src/main/personal/draft';
+import { isNeverKept, removeForbidden } from '../../src/main/harness/guards/private-details';
+import { resolveField, unusableAnswer } from '../../src/main/fill/resolve';
+import { COUNTRY_PACKS } from '@shared/countries';
+import type { SavedAnswer } from '@shared/personal';
+import { draftDetails, draftRefusal, mayKeep } from '../../src/main/personal/draft';
+import { fullProfile, item } from '../fixtures/forms/common-fields';
 
 const reason = (label: string, language: LanguageCode = 'ja') =>
   yourselfReason(label, language, 'JP');
@@ -79,9 +83,11 @@ describe('the Japan pack', () => {
       expect(reason(label), label).toBe('sensitive');
     for (const label of ['Date of birth', 'Visa status'])
       expect(reason(label, 'en'), label).toBe('sensitive');
-    // A bare "Visa status" is Japan's only: elsewhere it is answered from Your details.
+    // A bare "Visa status" is left to the person only on Japanese forms.
     expect(yourselfReason('Visa status', 'en', 'US')).toBeNull();
-    expect(isSensitiveLabel('Visa status')).toBe(false);
+    expect(isSensitiveLabel('Visa status', undefined, 'fill')).toBe(false);
+    // Never kept or drafted, though (fix round 1).
+    expect(isSensitiveLabel('Visa status')).toBe(true);
     expect(
       yourselfReason('Will you require sponsorship for employment visa status?', 'en', 'JP'),
     ).toBeNull();
@@ -158,5 +164,85 @@ describe('places Japan shares with another country that has a pack', () => {
     expect(of('Kochi, Kerala')).toBe('IN');
     expect(of('高知県高知市')).toBe('JP');
     expect(of('Tokyo')).toBe('JP');
+  });
+});
+
+describe('Japan, fix round 1', () => {
+  const saved = (question: string, answer: string): SavedAnswer => ({
+    id: '9e0f0f0e-0000-4000-8000-000000000002',
+    question,
+    answer,
+    source: 'user',
+    company: null,
+    timesUsed: 0,
+    updatedAt: 0,
+  });
+  const on = (question: string, answer: string) => ({
+    items: fullProfile,
+    bank: (asked: string) => (asked === question ? saved(question, answer) : null),
+    language: 'en' as const,
+    now: new Date('2026-12-17T12:00:00Z'),
+    jobCountry: 'US',
+  });
+
+  it('leaves a US question about a spouse or family members at the company alone', () => {
+    const question = 'Do you have a spouse or family members employed by Acme?';
+    expect(yourselfReason(question, 'en', 'US')).toBeNull();
+    expect(isSensitiveLabel(question)).toBe(false);
+    expect(mayKeep(question, 'No')).toBe(true);
+    expect(unusableAnswer(question, 'No')).toBe(false);
+    expect(resolveField({ label: question, type: 'text' }, on(question, 'No'))).toEqual(
+      expect.objectContaining({ kind: 'fill', value: 'No' }),
+    );
+    // Japan's own spouse questions still count.
+    expect(reason('配偶者')).toBe('sensitive');
+    expect(reason('Spouse', 'en')).toBe('sensitive');
+  });
+
+  it('never keeps or drafts a bare visa status, on any form, but fills a saved one as before', () => {
+    for (const label of ['Visa status', 'Residence status', 'Status of residence'])
+      expect(mayKeep(label), label).toBe(false);
+    expect(draftRefusal('Visa status')).toBe('forbidden');
+    expect(unusableAnswer('Visa status', 'H-1B')).toBe(true);
+    const details = draftDetails([
+      item('custom', { question: 'Visa status', answer: 'H-1B holder' }),
+      item('answer', { question: 'Preferred shift?', answer: 'Nights' }),
+    ]).join('\n');
+    expect(details).not.toContain('H-1B');
+    expect(details).toContain('Nights');
+    // Filling on a US form is as before: not left to the person.
+    expect(yourselfReason('Visa status', 'en', 'US')).toBeNull();
+    const question = 'What is your current visa status?';
+    expect(resolveField({ label: question, type: 'text' }, on(question, 'H-1B'))).toEqual(
+      expect.objectContaining({ kind: 'fill', value: 'H-1B' }),
+    );
+  });
+
+  it("takes every pack's ID and sensitive labels out of text before a model reads it", () => {
+    for (const code of ['JP', 'IN'])
+      for (const { labels, exact } of [
+        ...COUNTRY_PACKS[code]!.idFields,
+        ...COUNTRY_PACKS[code]!.sensitiveQuestions,
+      ])
+        for (const list of [...Object.values(labels), ...Object.values(exact ?? {})])
+          for (const label of list ?? [])
+            for (const line of [`${label}：secret`, `${label}: secret`]) {
+              const out = removeForbidden(`Keep this\n${line}\nAnd this`);
+              expect(out, `${code} ${line}`).toBe('Keep this\nAnd this');
+            }
+    for (const line of [
+      'Photography: hobby',
+      'Age of Empires',
+      'Age of Empires: champion',
+      'Spousal support: none',
+    ])
+      expect(removeForbidden(line), line).toBe(line);
+  });
+
+  it('reads 住所2 as the building and room', () => {
+    expect(labelKey('住所2', 'ja')).toBe('unit');
+    expect(labelKey('住所２', 'ja')).toBe('unit');
+    expect(asksNumberToo('住所2', 'ja')).toBe(false);
+    expect(labelKey('住所1', 'ja')).toBe('street');
   });
 });

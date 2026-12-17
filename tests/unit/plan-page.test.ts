@@ -416,3 +416,32 @@ describe('a Japanese form for a job posted in English', () => {
     );
   });
 });
+
+describe('name order on a Japanese job, by the language of each label', () => {
+  const planned = (items: ReturnType<typeof item>[], language: 'en' | 'ja', labels: string[]) => {
+    const result = plan(page(labels.map((label, index) => field(`e${index + 1}`, label))), {
+      setup: { ...setup, language, jobCountry: 'JP', items },
+    });
+    return result.next === 'act' && result.plan.map(({ label, shown }) => [label, shown]);
+  };
+  const latin = [item('person', { firstName: 'Taro', lastName: 'Yamada' })];
+  const kanji = [item('person', { firstName: '太郎', lastName: '山田' })];
+
+  it('writes the given name first on an English form for a job posted in Japanese', () => {
+    expect(planned(latin, 'ja', ['Full name'])).toEqual([['Full name', 'Taro Yamada']]);
+    expect(planned(latin, 'ja', ['First name', 'Last name'])).toEqual([
+      ['First name', 'Taro'],
+      ['Last name', 'Yamada'],
+    ]);
+  });
+
+  it('writes the family name first on a Japanese form, whatever the posting', () => {
+    for (const language of ['en', 'ja'] as const) {
+      expect(planned(kanji, language, ['氏名']), language).toEqual([['氏名', '山田 太郎']]);
+      expect(planned(kanji, language, ['姓', '名']), language).toEqual([
+        ['姓', '山田'],
+        ['名', '太郎'],
+      ]);
+    }
+  });
+});

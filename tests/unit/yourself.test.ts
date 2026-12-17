@@ -135,3 +135,11 @@ describe('labelLanguage', () => {
     expect(labelLanguage('姓', 'en', null)).toBe('en');
   });
 });
+
+describe('labelLanguage on a Japanese posting', () => {
+  it("reads a Latin label in the job country's Latin form language", () => {
+    expect(labelLanguage('Full name', 'ja', 'JP')).toBe('en');
+    expect(labelLanguage('Email / メールアドレス', 'ja', 'JP')).toBe('ja');
+    expect(labelLanguage('Full name', 'ja', null)).toBe('ja');
+  });
+});

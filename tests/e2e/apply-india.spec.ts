@@ -37,7 +37,6 @@ const indianProfile = [
     kind: 'address',
     data: {
       street: '14 Residency Road',
-      area: 'Shanthala Nagar',
       city: 'Bengaluru',
       region: 'Karnataka',
       postalCode: '560001',

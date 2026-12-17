@@ -140,6 +140,15 @@ describe('contact details for documents', () => {
     });
   });
 
+  it('show where the person lives, not the address on the ID card', () => {
+    const registered = item('address', { city: 'Bandung', region: 'Jawa Barat', registered: true });
+    const lives = item('address', { city: 'Jakarta Selatan', region: 'DKI Jakarta' });
+    expect(contactFor([registered, lives], null, 'en').contact.location).toBe(
+      'Jakarta Selatan, DKI Jakarta',
+    );
+    expect(contactFor([registered], null, 'en').contact.location).toBe('Bandung, Jawa Barat');
+  });
+
   it('fall back to the resume, one by one', () => {
     expect(
       contactFor([item('phone', { number: '770 555 0199', primary: true })], basics, 'en').contact,

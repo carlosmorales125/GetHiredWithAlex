@@ -390,5 +390,9 @@
   },
   "phone": {
     "check": "Số này trông không giống số điện thoại của quốc gia này: {country}. Hãy kiểm tra lại, hoặc bắt đầu bằng + và mã quốc gia."
+  },
+  "registeredAddress": {
+    "title": "Địa chỉ trên căn cước",
+    "lead": "Chỉ điền mục này nếu căn cước của bạn ghi một địa chỉ khác. Nếu giống địa chỉ nhà, hãy đánh dấu “Đây là địa chỉ trên căn cước của tôi” ở trên."
   }
 }

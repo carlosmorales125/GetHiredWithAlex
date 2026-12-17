@@ -436,4 +436,23 @@ describe('the parts of the address on the ID card', () => {
       fill(resolveField({ label: 'Kota', type: 'text' }, on([lives, registered], 'id'))).value,
     ).toBe('Jakarta');
   });
+
+  it('fills the current address when the registered one comes first', () => {
+    const first = { ...registered, position: 0 };
+    const second = { ...lives, position: 1 };
+    for (const [label, value] of [
+      ['Alamat domisili', 'Jl. Sudirman'],
+      ['Kota', 'Jakarta'],
+      ['Provinsi', 'DKI Jakarta'],
+      ['Kode pos', '10270'],
+    ] as const) {
+      const result = fill(resolveField({ label, type: 'text' }, on([first, second], 'id')));
+      expect(result.value, label).toBe(value);
+      expect(result.source).toEqual({ kind: 'personal', itemIds: [lives.id] });
+    }
+    // With only the registered address, it is where the person lives too.
+    expect(fill(resolveField({ label: 'Kota', type: 'text' }, on([registered], 'id'))).value).toBe(
+      'Bandung',
+    );
+  });
 });

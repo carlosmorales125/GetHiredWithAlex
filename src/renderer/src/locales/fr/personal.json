@@ -390,5 +390,9 @@
   },
   "phone": {
     "check": "Cela ne ressemble pas à un numéro de téléphone pour ce pays : {country}. Vérifiez-le, ou commencez-le par + et l’indicatif du pays."
+  },
+  "registeredAddress": {
+    "title": "Adresse figurant sur votre pièce d'identité",
+    "lead": "Ne remplissez ceci que si votre pièce d'identité indique une autre adresse. Si c'est la même que l'adresse de votre domicile, cochez plutôt « C'est l'adresse figurant sur ma pièce d'identité » plus haut."
   }
 }

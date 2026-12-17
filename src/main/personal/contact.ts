@@ -47,7 +47,9 @@ export function contactFor(
   const emailText = take(email, filled(email?.data.address));
   const phone = primary(ofKind(items, 'phone'));
   const phoneText = take(phone, filled(phone?.data.number));
-  const address = ofKind(items, 'address')[0];
+  // Where the person lives: the address not marked as the one on their ID card, else the only one.
+  const addresses = ofKind(items, 'address');
+  const address = addresses.find(({ data }) => !data.registered) ?? addresses[0];
   const place = [address?.data.city, address?.data.region].map(filled).filter(Boolean);
   const location = take(
     address,

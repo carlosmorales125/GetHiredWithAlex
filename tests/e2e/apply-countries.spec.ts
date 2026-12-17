@@ -119,6 +119,44 @@ const egyptianJob = JSON.stringify({
   location: 'Cairo',
 });
 
+/**
+ * Someone in Jakarta whose KTP still holds an address in Bandung. The registered address comes
+ * first in Your details, so a form field that took the first address would show the mix-up.
+ */
+const indonesianProfile = [
+  { kind: 'person', data: { firstName: 'Siti', lastName: 'Rahayu' } },
+  { kind: 'email', data: { address: 'siti.rahayu@example.com', primary: true } },
+  { kind: 'phone', data: { number: '+62 812-3456-7890', primary: true } },
+  {
+    kind: 'address',
+    data: {
+      street: 'Jl. Merdeka No. 5',
+      city: 'Bandung',
+      region: 'Jawa Barat',
+      postalCode: '40111',
+      country: 'ID',
+      registered: true,
+    },
+  },
+  {
+    kind: 'address',
+    data: {
+      street: 'Jl. Jenderal Sudirman No. 10',
+      city: 'Jakarta Selatan',
+      region: 'DKI Jakarta',
+      postalCode: '12190',
+      country: 'ID',
+    },
+  },
+  { kind: 'eeo', data: { gender: 'female', ethnicity: 'asian' } },
+];
+
+const indonesianJob = JSON.stringify({
+  ...JSON.parse(acmeJob),
+  company: 'Acme Indonesia',
+  location: 'Jakarta',
+});
+
 /** Your details, a resume, a job in another country, and its documents approved. */
 async function documentsApproved(
   page: Page,
@@ -152,6 +190,7 @@ async function documentsApproved(
 const japan = { profile: japaneseProfile, job: japaneseJob, code: 'jp' };
 const brazil = { profile: brazilianProfile, job: brazilianJob, code: 'br' };
 const egypt = { profile: egyptianProfile, job: egyptianJob, code: 'eg' };
+const indonesia = { profile: indonesianProfile, job: indonesianJob, code: 'id' };
 
 test.describe('Japan', () => {
   test('fills a Japanese form and leaves ID and sensitive fields', async ({ launch }) => {
@@ -394,6 +433,84 @@ test.describe('Egypt', () => {
       dob: '',
     });
     expect(site.state.forms.eg.mobile?.replace(/\D/g, '')).toContain('1012345678');
+    expect(site.state.submitted).toBe(false);
+    // Nothing was drafted, so no model saw the form.
+    expect(models.chats.length - before).toBe(0);
+  });
+});
+
+test.describe('Indonesia', () => {
+  test('fills the domicile and KTP addresses apart and leaves ID and sensitive fields', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    // Indonesian resumes often hold a photo and date of birth: the review says so, and Alex
+    // leaves them out.
+    await documentsApproved(page, indonesia, async () => {
+      await expect(page.getByTestId('country-conventions')).toHaveText(
+        'Written for a job in Indonesia. If employers there expect a photo or date of birth, add ' +
+          'them yourself; Alex leaves them out.',
+      );
+    });
+    const before = models.chats.length;
+    const apply = page.getByRole('region', { name: 'Apply' });
+    await apply.getByRole('button', { name: 'Apply for this job' }).click();
+    await apply.getByRole('button', { name: 'Fill it for me' }).click();
+
+    await expect(apply).toContainText('Alex stopped before sending.', { timeout: 120_000 });
+    const table = apply.getByRole('table');
+    for (const value of [
+      'Siti Rahayu',
+      'siti.rahayu@example.com',
+      'Jl. Jenderal Sudirman No. 10',
+      'Jakarta Selatan',
+      'Jl. Merdeka No. 5',
+    ]) {
+      await expect(table).toContainText(value);
+    }
+    const yourself = apply.getByRole('list', { name: 'Fill these in yourself before you send' });
+    await expect(yourself.getByRole('listitem')).toHaveText([
+      'NIK',
+      'Agama',
+      'Tempat, tanggal lahir',
+      'Nama ibu kandung',
+      'Tinggi badan',
+    ]);
+    for (const theme of ['light', 'dark'] as const) {
+      await showTheme(page, theme);
+      expect(await violationsOn(page), theme).toEqual([]);
+    }
+    await page.evaluate(() => window.api.settings.set({ ui_language: 'ar' }));
+    await expect.poll(() => page.evaluate(() => document.documentElement.dir)).toBe('rtl');
+    await expect(
+      page.getByRole('main').getByRole('listitem').filter({ hasText: 'NIK' }),
+    ).toBeVisible();
+    for (const theme of ['light', 'dark'] as const) {
+      await showTheme(page, theme);
+      expect(await violationsOn(page), `${theme}, right to left`).toEqual([]);
+    }
+
+    // What the form in the browser holds: where the person lives in the domicile fields, the
+    // address on the KTP in its own field, and nothing for the person's own.
+    await expect.poll(() => site.state.forms.id.alamatKtp).toContain('Jl. Merdeka No. 5');
+    expect(site.state.forms.id).toMatchObject({
+      nama: 'Siti Rahayu',
+      email: 'siti.rahayu@example.com',
+      domisili: 'Jl. Jenderal Sudirman No. 10',
+      kota: 'Jakarta Selatan',
+      provinsi: 'DKI Jakarta',
+      kodePos: '12190',
+      nik: '',
+      agama: '',
+      ttl: '',
+      ibu: '',
+      tinggi: '',
+    });
+    expect(site.state.forms.id.alamatKtp).toContain('Bandung');
+    expect(site.state.forms.id.alamatKtp).toContain('40111');
+    expect(site.state.forms.id.alamatKtp).not.toContain('Sudirman');
+    expect(site.state.forms.id.hp?.replace(/\D/g, '')).toContain('8123456789');
     expect(site.state.submitted).toBe(false);
     // Nothing was drafted, so no model saw the form.
     expect(models.chats.length - before).toBe(0);

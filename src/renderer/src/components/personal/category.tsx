@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { packFor } from '@shared/countries';
 import { createFormatters } from '@shared/format';
 import {
   isSingle,
@@ -58,7 +59,9 @@ export function CategoryPage({ category }: { category: PersonalCategory }) {
       </h2>
       <p className="mt-2">{t(`category.${category}.lead`)}</p>
       {kinds.map((kind) =>
-        isSingle(kind) ? (
+        kind === 'address' ? (
+          <Addresses key={kind} titled={kinds.length > 1} />
+        ) : isSingle(kind) ? (
           <SingleItem key={kind} kind={kind} titled={kinds.length > 1} />
         ) : (
           <ItemList key={kind} kind={kind as ListKind} />
@@ -87,9 +90,25 @@ function SingleItem({ kind, titled }: { kind: PersonalKind; titled: boolean }) {
   );
 }
 
-function SingleForm({ kind, item }: { kind: PersonalKind; item: PersonalItem | null }) {
+function SingleForm({
+  kind,
+  item,
+  empty = {},
+  registeredMark,
+  onSaved,
+}: {
+  kind: PersonalKind;
+  item: PersonalItem | null;
+  /** What a new item starts with. */
+  empty?: Record<string, unknown>;
+  /** For an address: whether "This is the address on my ID card" may show. */
+  registeredMark?: boolean;
+  onSaved?: (id: string | null) => void;
+}) {
   const id = useRef(item?.id ?? null);
-  const [data, setData] = useState<PersonalData>(() => item?.data ?? personalKinds[kind].parse({}));
+  const [data, setData] = useState<PersonalData>(
+    () => item?.data ?? personalKinds[kind].parse(empty),
+  );
   const [problem, setProblem] = useState<'forbidden' | 'error' | null>(null);
   return (
     <div className="mt-4">
@@ -99,12 +118,87 @@ function SingleForm({ kind, item }: { kind: PersonalKind; item: PersonalItem | n
           const result = await save(id.current, kind, next);
           id.current = result.id;
           setProblem(result.problem);
+          onSaved?.(result.id);
         }}
       >
         <Problem problem={problem} />
-        <ItemFields kind={kind} data={data} onChange={setData} />
+        <ItemFields
+          kind={kind}
+          data={data}
+          onChange={setData}
+          {...(registeredMark === undefined ? {} : { registeredMark })}
+        />
       </EditingForm>
     </div>
+  );
+}
+
+const isRegistered = (item: PersonalItem | undefined) =>
+  (item?.data as PersonalData<'address'> | undefined)?.registered === true;
+
+/**
+ * The home address, and where the home country's forms ask for it apart (Indonesia, Vietnam), the
+ * address on the ID card when it differs: an address item marked registered of its own. Each form
+ * keeps the item it opened with, so typing in one never moves it to the other.
+ */
+function Addresses({ titled }: { titled: boolean }) {
+  const { t } = useTranslation('personal');
+  const { homeCountry } = useAppearance();
+  const items = usePersonal().data;
+  const [ids, setIds] = useState<{ home: string | null; card: string | null } | null>(null);
+  if (!items) return null;
+  const addresses = items.filter((item) => item.kind === 'address');
+  // Which item each form holds, chosen once: where the person lives, else the only address.
+  let chosen = ids;
+  if (!chosen) {
+    const home = addresses.find((item) => !isRegistered(item)) ?? addresses[0];
+    const card = addresses.find((item) => isRegistered(item) && item.id !== home?.id);
+    chosen = { home: home?.id ?? null, card: card?.id ?? null };
+  }
+  const home = addresses.find((item) => item.id === chosen.home) ?? null;
+  const card = addresses.find((item) => item.id === chosen.card) ?? null;
+  const asked = homeCountry !== null && packFor(homeCountry)?.address.registered === true;
+  // The second form shows while the home address isn't marked as the one on the ID card.
+  const showCard = chosen.card !== null || (asked && !isRegistered(home ?? undefined));
+  const keep = (next: Partial<{ home: string | null; card: string | null }>) =>
+    setIds((before) => ({ ...(before ?? chosen), ...next }));
+
+  const homeForm = (
+    <SingleForm
+      kind="address"
+      item={home}
+      registeredMark={chosen.card === null}
+      onSaved={(id) => keep({ home: id })}
+    />
+  );
+  return (
+    <>
+      {titled ? (
+        <section aria-labelledby="kind-address" className="mt-8">
+          <h3 id="kind-address" className="border-b border-border pb-2 text-xl font-bold">
+            {t('kind.address')}
+          </h3>
+          {homeForm}
+        </section>
+      ) : (
+        homeForm
+      )}
+      {showCard && (
+        <section aria-labelledby="kind-address-card" className="mt-8">
+          <h3 id="kind-address-card" className="border-b border-border pb-2 text-xl font-bold">
+            {t('registeredAddress.title')}
+          </h3>
+          {chosen.card === null && <p className="mt-2">{t('registeredAddress.lead')}</p>}
+          <SingleForm
+            kind="address"
+            item={card}
+            empty={{ registered: true }}
+            registeredMark={false}
+            onSaved={(id) => keep({ card: id })}
+          />
+        </section>
+      )}
+    </>
   );
 }
 

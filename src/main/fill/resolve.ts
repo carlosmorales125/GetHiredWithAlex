@@ -198,11 +198,13 @@ function lookUp(
 ): Found | null {
   const person = ofKind(items, 'person')[0];
   // A part of the address on the ID card ("Kota sesuai KTP") comes only from the address marked
-  // as registered; with none, it is asked. Any other address field takes the first address.
+  // as registered; with none, it is asked. Any other address field takes where the person lives:
+  // the address not marked registered, else the only one.
   const registeredOnly = ADDRESS_PART_FIELDS.has(key) && asksRegisteredAddress(label, language);
+  const addresses = ofKind(items, 'address');
   const address = registeredOnly
-    ? ofKind(items, 'address').find(({ data }) => data.registered)
-    : ofKind(items, 'address')[0];
+    ? addresses.find(({ data }) => data.registered)
+    : (addresses.find(({ data }) => !data.registered) ?? addresses[0]);
   const primary = <T extends Of<'email'> | Of<'phone'>>(list: T[]) =>
     list.find(({ data }) => data.primary) ?? list[0];
   const link = (...types: string[]) =>

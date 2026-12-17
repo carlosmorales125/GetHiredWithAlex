@@ -63,6 +63,21 @@ describe('PersonalDataService', () => {
     expect(service.single('person').firstName).toBe('May');
   });
 
+  it('keeps one address where the person lives and one on their ID card', () => {
+    const address = (city: string, registered = false) => ({
+      kind: 'address' as const,
+      data: personalKinds.address.parse({ city, registered }),
+    });
+    service.add(address('Bandung', true));
+    service.add(address('Jakarta'));
+    service.add(address('Jakarta Selatan'));
+    service.add(address('Cimahi', true));
+    expect(service.list('address').map(({ data }) => [data.city, data.registered])).toEqual([
+      ['Cimahi', true],
+      ['Jakarta Selatan', false],
+    ]);
+  });
+
   it('gives "Decline to self-identify" for every EEO question until the user chooses', () => {
     expect(service.single('eeo')).toEqual({
       gender: 'decline',

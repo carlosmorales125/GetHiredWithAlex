@@ -46,6 +46,21 @@ function forbidden(kind: PersonalKind, data: PersonalData): boolean {
   return false;
 }
 
+/**
+ * The item a new one of a single kind replaces. An address is single per mark: the one where the
+ * person lives, and the one on their ID card where it differs (Indonesia, Vietnam).
+ */
+function sameSingle(
+  kind: PersonalKind,
+  data: PersonalData,
+  existing: readonly PersonalItem[],
+): PersonalItem | undefined {
+  if (!isSingle(kind)) return undefined;
+  if (kind !== 'address') return existing[0];
+  const registered = (data as PersonalData<'address'>).registered;
+  return existing.find((item) => (item.data as PersonalData<'address'>).registered === registered);
+}
+
 /** "2021-03" as a count of months, so spans add up exactly. "2021" is its January. */
 
 /**
@@ -85,9 +100,8 @@ export class PersonalDataService {
     const data = personalKinds[input.kind].parse(input.data);
     if (forbidden(input.kind, data)) return { ok: false, problem: 'forbidden' };
     const existing = this.list(input.kind);
-    if (isSingle(input.kind) && existing[0]) {
-      return this.update(existing[0].id, data);
-    }
+    const same = sameSingle(input.kind, data, existing);
+    if (same) return this.update(same.id, data);
     const id = randomUUID();
     const now = Date.now();
     const { db } = this.options.database;

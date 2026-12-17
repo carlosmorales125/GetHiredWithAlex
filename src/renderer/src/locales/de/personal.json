@@ -390,5 +390,9 @@
   },
   "phone": {
     "check": "Das sieht nicht wie eine Telefonnummer für dieses Land aus: {country}. Prüfen Sie die Nummer, oder beginnen Sie sie mit + und der Landesvorwahl."
+  },
+  "registeredAddress": {
+    "title": "Adresse auf deinem Ausweis",
+    "lead": "Fülle dies nur aus, wenn auf deinem Ausweis eine andere Adresse steht. Ist es dieselbe wie deine Wohnadresse, setze stattdessen oben das Häkchen bei „Das ist die Adresse auf meinem Ausweis“."
   }
 }

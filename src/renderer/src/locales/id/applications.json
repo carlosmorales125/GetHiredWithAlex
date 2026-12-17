@@ -165,7 +165,8 @@
       "button": "Tulis surat dengan gaya ini"
     },
     "country": {
-      "note": "Ditulis untuk pekerjaan di {country}. Jika pemberi kerja di sana mengharapkan foto atau tanggal lahir, tambahkan sendiri; Alex tidak menyertakannya."
+      "note": "Ditulis untuk pekerjaan di {country}. Jika pemberi kerja di sana mengharapkan foto atau tanggal lahir, tambahkan sendiri; Alex tidak menyertakannya.",
+      "spots": "{spots, select, photo {Ditulis untuk pekerjaan di {country}, tempat pemberi kerja mengharapkan foto di CV. CV Anda memiliki ruang kosong berlabel untuk foto; tambahkan sendiri di berkas Word.} dateOfBirth {Ditulis untuk pekerjaan di {country}, tempat pemberi kerja mengharapkan tanggal lahir di CV. CV Anda memiliki ruang kosong berlabel untuk tanggal lahir; tambahkan sendiri di berkas Word.} other {Ditulis untuk pekerjaan di {country}, tempat pemberi kerja mengharapkan foto dan tanggal lahir di CV. CV Anda memiliki ruang kosong berlabel untuk masing-masing; tambahkan sendiri di berkas Word.}}"
     }
   },
   "files": {

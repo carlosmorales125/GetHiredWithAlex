@@ -1,8 +1,8 @@
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http';
 import type { AddressInfo } from 'node:net';
 
-const page = (title: string, body: string) =>
-  `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${title}</title></head><body>` +
+const page = (title: string, body: string, lang = 'en') =>
+  `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><title>${title}</title></head><body>` +
   `<header><nav><a href="/">Acme careers</a> <a href="/jobs">All jobs</a></nav></header>` +
   `<main>${body}</main><footer><a href="/privacy">Privacy</a></footer></body></html>`;
 
@@ -97,6 +97,44 @@ const INDIAN_FIELDS = [
   text('notice', 'Notice period'),
 ];
 
+/** A Japanese employer's one-page form: the name with its reading, the address in parts. */
+const JAPANESE_FIELDS = [
+  text('sei', '姓', 'text', true),
+  text('mei', '名', 'text', true),
+  text('seiKana', 'セイ'),
+  text('meiKana', 'メイ'),
+  text('email', 'メールアドレス', 'email', true),
+  text('phone', '電話番号', 'tel'),
+  text('postal', '郵便番号'),
+  select('prefecture', '都道府県', ['北海道', '東京都', '神奈川県', '大阪府']),
+  text('city', '市区町村'),
+  text('banchi', '番地'),
+  text('building', '建物名・部屋番号'),
+  text('myNumber', 'マイナンバー'),
+  text('dob', '生年月日', 'date'),
+  select('gender', '性別', ['男性', '女性', '回答しない']),
+  text('honseki', '本籍'),
+  file('photo', '写真'),
+];
+
+/** The one-page forms of employers in other countries, at `/<code>/apply`. */
+const COUNTRY_FORMS = {
+  in: {
+    lang: 'en',
+    title: 'Apply – Acme India',
+    heading: 'Senior Engineer',
+    fields: INDIAN_FIELDS,
+    submit: 'Submit',
+  },
+  jp: {
+    lang: 'ja',
+    title: '応募 – Acme Japan',
+    heading: 'シニアエンジニア',
+    fields: JAPANESE_FIELDS,
+    submit: '送信',
+  },
+};
+
 /** Reads a form post: plain fields as they are, and only the names of uploaded files. */
 async function readForm(request: IncomingMessage): Promise<Record<string, string>> {
   const chunks: Buffer[] = [];
@@ -130,8 +168,8 @@ export async function startMockAts() {
     submitted: false,
     /** Every path asked for. */
     hits: [] as string[],
-    /** The Indian form as it is in the browser now, sent by the page as it changes. */
-    indian: {} as Record<string, string>,
+    /** Each country's form (`in`, `jp`) as it is in the browser now, sent by the page as it changes. */
+    forms: { in: {}, jp: {} } as Record<keyof typeof COUNTRY_FORMS, Record<string, string>>,
   };
   const send = (response: ServerResponse, html: string, status = 200) => {
     response.writeHead(status, { 'content-type': 'text/html; charset=utf-8' });
@@ -194,30 +232,46 @@ export async function startMockAts() {
           ),
         );
       }
-      if (path === '/in/apply') {
+      if (path === '/jp/jobs/1') {
+        return send(
+          response,
+          page(
+            'Senior Engineer – Acme Japan',
+            '<h1>Senior Engineer</h1><p>Acme Japan, Tokyo. As a Senior Engineer, you build our freight platform.</p>' +
+              '<h2>What you bring</h2><ul><li>Five or more years of backend development in Python or Go.</li>' +
+              '<li>Experience with Kubernetes, PostgreSQL and message queues.</li></ul>' +
+              '<a href="/jp/apply">Apply for this job</a>',
+          ),
+        );
+      }
+      const form = /^\/(in|jp)\/(apply|state)$/.exec(path);
+      if (form) {
+        const country = COUNTRY_FORMS[form[1] as keyof typeof COUNTRY_FORMS];
+        if (form[2] === 'state') {
+          if (request.method !== 'POST') return send(response, page('Not found', ''), 404);
+          state.forms[form[1] as keyof typeof COUNTRY_FORMS] = await readForm(request);
+          response.writeHead(204);
+          return response.end();
+        }
         if (request.method === 'POST') {
           state.submitted = true;
-          return send(response, page('Thank you', '<h1>Application sent</h1>'));
+          return send(response, page('Thank you', '<h1>Application sent</h1>', country.lang));
         }
         // The page reports what its fields hold, so tests see what was typed and what wasn't.
         const report =
           '<script>const form = document.querySelector("form");' +
-          'const report = () => fetch("/in/state", { method: "POST", body: new URLSearchParams(new FormData(form)) });' +
+          `const report = () => fetch("/${form[1]}/state", { method: "POST", body: new URLSearchParams(new FormData(form)) });` +
           'form.addEventListener("input", report); form.addEventListener("change", report);</script>';
         return send(
           response,
           page(
-            'Apply – Acme India',
-            '<h1>Senior Engineer</h1>' +
-              `<form method="post" action="/in/apply">${INDIAN_FIELDS.join('')}<button type="submit">Submit</button></form>` +
+            country.title,
+            `<h1>${country.heading}</h1>` +
+              `<form method="post" action="/${form[1]}/apply">${country.fields.join('')}<button type="submit">${country.submit}</button></form>` +
               report,
+            country.lang,
           ),
         );
-      }
-      if (path === '/in/state' && request.method === 'POST') {
-        state.indian = await readForm(request);
-        response.writeHead(204);
-        return response.end();
       }
       if (path === '/login') {
         return send(

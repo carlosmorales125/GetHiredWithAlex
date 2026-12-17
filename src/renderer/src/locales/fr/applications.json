@@ -165,7 +165,8 @@
       "button": "Rédiger la lettre dans ce style"
     },
     "country": {
-      "note": "Rédigé pour un poste dans ce pays : {country}. Si les employeurs y attendent une photo ou la date de naissance, ajoutez-les vous-même ; Alex ne les ajoute pas."
+      "note": "Rédigé pour un poste dans ce pays : {country}. Si les employeurs y attendent une photo ou la date de naissance, ajoutez-les vous-même ; Alex ne les ajoute pas.",
+      "spots": "{spots, select, photo {Rédigé pour un poste dans ce pays : {country}. Les employeurs y attendent une photo sur le CV. Votre CV comporte un emplacement vide et légendé pour elle ; ajoutez-la vous-même dans le fichier Word.} dateOfBirth {Rédigé pour un poste dans ce pays : {country}. Les employeurs y attendent la date de naissance sur le CV. Votre CV comporte un emplacement vide et légendé pour elle ; ajoutez-la vous-même dans le fichier Word.} other {Rédigé pour un poste dans ce pays : {country}. Les employeurs y attendent une photo et la date de naissance sur le CV. Votre CV comporte un emplacement vide et légendé pour chacune ; ajoutez-les vous-même dans le fichier Word.}}"
     }
   },
   "files": {

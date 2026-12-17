@@ -165,7 +165,8 @@
       "button": "Write the letter in this style"
     },
     "country": {
-      "note": "Written for a job in {country}. If employers there expect a photo or date of birth, add them yourself; Alex leaves them out."
+      "note": "Written for a job in {country}. If employers there expect a photo or date of birth, add them yourself; Alex leaves them out.",
+      "spots": "{spots, select, photo {Written for a job in {country}, where employers expect a photo on a resume. Your resume has a labeled empty space for it; add it yourself in the Word file.} dateOfBirth {Written for a job in {country}, where employers expect a date of birth on a resume. Your resume has a labeled empty space for it; add it yourself in the Word file.} other {Written for a job in {country}, where employers expect a photo and date of birth on a resume. Your resume has a labeled empty space for each; add them yourself in the Word file.}}"
     }
   },
   "files": {

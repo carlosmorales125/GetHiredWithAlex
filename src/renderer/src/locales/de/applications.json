@@ -165,7 +165,8 @@
       "button": "Anschreiben in diesem Stil schreiben"
     },
     "country": {
-      "note": "Geschrieben für eine Stelle in folgendem Land: {country}. Wenn Arbeitgeber dort ein Foto oder das Geburtsdatum erwarten, fügen Sie es selbst hinzu; Alex lässt beides weg."
+      "note": "Geschrieben für eine Stelle in folgendem Land: {country}. Wenn Arbeitgeber dort ein Foto oder das Geburtsdatum erwarten, fügen Sie es selbst hinzu; Alex lässt beides weg.",
+      "spots": "{spots, select, photo {Geschrieben für eine Stelle in folgendem Land: {country}. Arbeitgeber dort erwarten im Lebenslauf ein Foto. Ihr Lebenslauf hat dafür einen beschrifteten leeren Platz; fügen Sie es selbst in der Word-Datei ein.} dateOfBirth {Geschrieben für eine Stelle in folgendem Land: {country}. Arbeitgeber dort erwarten im Lebenslauf das Geburtsdatum. Ihr Lebenslauf hat dafür einen beschrifteten leeren Platz; fügen Sie es selbst in der Word-Datei ein.} other {Geschrieben für eine Stelle in folgendem Land: {country}. Arbeitgeber dort erwarten im Lebenslauf ein Foto und das Geburtsdatum. Ihr Lebenslauf hat für jedes davon einen eigenen beschrifteten leeren Platz; fügen Sie beides selbst in der Word-Datei ein.}}"
     }
   },
   "files": {

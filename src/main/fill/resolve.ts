@@ -21,6 +21,7 @@ import { isNeverKept } from '../harness/guards/private-details';
 import {
   holdsOtherSensitive,
   isSensitiveLabel,
+  labelLanguage,
   namesReservation,
   yourselfReason,
   type YourselfReason,
@@ -520,7 +521,8 @@ export function unusableAnswer(question: string, answer: string): boolean {
  * ID numbers and sensitive questions are left to the person. Nothing is ever guessed.
  */
 export function resolveField(field: FormField, profile: Profile): Resolution {
-  const { items, language } = profile;
+  const { items } = profile;
+  const language = labelLanguage(field.label, profile.language, profile.jobCountry, profile.packs);
   // Before any lookup: what the person fills in themselves is never looked up at all.
   const yourself = yourselfReason(field.label, language, profile.jobCountry, { field });
   if (yourself) return { kind: 'yourself', reason: yourself };

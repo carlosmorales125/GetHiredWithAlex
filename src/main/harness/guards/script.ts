@@ -32,8 +32,13 @@ const isSentence = (run: string) => {
   return small >= 2 || plain >= 3;
 };
 
+/** The script of a language with its own, such as kana and kanji for Japanese; null for Latin. */
+export function scriptOf(language: string): RegExp | null {
+  return SCRIPTS.find(([code]) => code.test(language))?.[1] ?? null;
+}
+
 export function notWrittenIn(texts: string[], language: string): boolean {
-  const script = SCRIPTS.find(([code]) => code.test(language))?.[1];
+  const script = scriptOf(language);
   if (!script) return false;
   const text = texts.join('\n');
   if (!/\p{L}/u.test(text)) return false;

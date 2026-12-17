@@ -165,7 +165,8 @@
       "button": "Escrever a carta neste estilo"
     },
     "country": {
-      "note": "Escrito para uma vaga neste país: {country}. Se os empregadores de lá esperam foto ou data de nascimento, adicione por conta própria; o Alex não as inclui."
+      "note": "Escrito para uma vaga neste país: {country}. Se os empregadores de lá esperam foto ou data de nascimento, adicione por conta própria; o Alex não as inclui.",
+      "spots": "{spots, select, photo {Escrito para uma vaga neste país: {country}. Lá, os empregadores esperam uma foto no currículo. Seu currículo tem um espaço vazio identificado para ela; adicione-a por conta própria no arquivo do Word.} dateOfBirth {Escrito para uma vaga neste país: {country}. Lá, os empregadores esperam a data de nascimento no currículo. Seu currículo tem um espaço vazio identificado para ela; adicione-a por conta própria no arquivo do Word.} other {Escrito para uma vaga neste país: {country}. Lá, os empregadores esperam foto e data de nascimento no currículo. Seu currículo tem um espaço vazio identificado para cada uma; adicione-as por conta própria no arquivo do Word.}}"
     }
   },
   "files": {

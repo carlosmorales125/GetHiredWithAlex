@@ -516,3 +516,13 @@ A second export for Japanese jobs: the standard rirekisho layout, based on MHLW'
 - **Japanese forms' address reading and 最寄り駅 (nearest station)** are asked as normal questions and kept in saved answers if the person chooses.
 - **One shared E2E spec with a row per country,** instead of five copies of the India spec.
 - **The 履歴書 export is optional** and comes last, so it can't hold up the other four countries.
+
+## Release checklists (Carlos)
+
+### Japan
+- After India's release (Japan's post says it comes second, after India): set `draft: false` in the 18 `alex-in-japan.md` files.
+- Change the FAQ answer about countries (`site/src/i18n/<code>.json`, "starting with India", or "now in India" after India's release) to name Japan too, in 18 languages.
+- Confirm the blog tags `privacy` and `resumes`.
+- Confirm the review note for Japan (`applications:review.country.spots`, 18 languages): "Your resume has a labeled empty space for each; add them yourself in the Word file."
+- Before setting `verified: true` in `jp.ts`: someone who lives in Japan checks the Japanese labels (IDs, sensitive questions, address parts, readings) on real forms, and reads the Immigration Services Agency, PPC and doda pages that Alex's research couldn't read automatically.
+- By hand: "Fill it for me" on a real Japanese application form (Japanese and English labels), and an exported resume for a Tokyo job opened in Word, with the photo box and the date of birth line.

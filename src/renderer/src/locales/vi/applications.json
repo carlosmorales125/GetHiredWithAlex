@@ -165,7 +165,8 @@
       "button": "Viết thư theo phong cách này"
     },
     "country": {
-      "note": "Được viết cho một công việc tại {country}. Nếu nhà tuyển dụng ở đó muốn có ảnh hoặc ngày sinh, bạn hãy tự thêm vào; Alex không đưa những thông tin này vào."
+      "note": "Được viết cho một công việc tại {country}. Nếu nhà tuyển dụng ở đó muốn có ảnh hoặc ngày sinh, bạn hãy tự thêm vào; Alex không đưa những thông tin này vào.",
+      "spots": "{spots, select, photo {Được viết cho một công việc tại {country}, nơi nhà tuyển dụng muốn CV có ảnh. CV của bạn có một chỗ trống có ghi nhãn cho ảnh; bạn hãy tự thêm vào trong tệp Word.} dateOfBirth {Được viết cho một công việc tại {country}, nơi nhà tuyển dụng muốn CV có ngày sinh. CV của bạn có một chỗ trống có ghi nhãn cho ngày sinh; bạn hãy tự thêm vào trong tệp Word.} other {Được viết cho một công việc tại {country}, nơi nhà tuyển dụng muốn CV có ảnh và ngày sinh. CV của bạn có một chỗ trống có ghi nhãn cho từng mục; bạn hãy tự thêm vào trong tệp Word.}}"
     }
   },
   "files": {

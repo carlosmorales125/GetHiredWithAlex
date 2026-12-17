@@ -354,3 +354,94 @@ describe('planning a page in code', () => {
     expect(result).toMatchObject({ next: 'act', plan: [{ action: { kind: 'click' } }] });
   });
 });
+
+describe('a Japanese form for a job posted in English', () => {
+  const items = [
+    item('person', {
+      firstName: '花子',
+      lastName: '山田',
+      firstNameReading: 'ハナコ',
+      lastNameReading: 'ヤマダ',
+    }),
+    item('email', { address: 'hanako.yamada@example.com', primary: true }),
+    item('address', {
+      street: '千代田',
+      number: '1-1',
+      unit: '千代田ハイツ101',
+      city: '千代田区',
+      region: '東京都',
+      postalCode: '100-0001',
+      country: 'JP',
+    }),
+  ];
+  const japanese = { ...setup, language: 'en' as const, jobCountry: 'JP' as const, items };
+
+  it('reads the labels in Japanese and fills the name, its reading and the address parts', () => {
+    const result = plan(
+      page([
+        field('e1', '姓'),
+        field('e2', '名'),
+        field('e3', 'セイ'),
+        field('e4', 'メイ'),
+        field('e5', 'Email'),
+        field('e6', '番地'),
+        field('e7', '建物名・部屋番号'),
+      ]),
+      { setup: japanese },
+    );
+    expect(result.next === 'act' && result.plan.map(({ label, shown }) => [label, shown])).toEqual([
+      ['姓', '山田'],
+      ['名', '花子'],
+      ['セイ', 'ヤマダ'],
+      ['メイ', 'ハナコ'],
+      ['Email', 'hanako.yamada@example.com'],
+      ['番地', '1-1'],
+      ['建物名・部屋番号', '千代田ハイツ101'],
+    ]);
+  });
+
+  it('lists a photo upload to fill yourself, with the sensitive fields, and never uploads to it', () => {
+    const result = plan(
+      page([
+        field('e1', 'マイナンバー'),
+        field('e2', '生年月日', { type: 'date' }),
+        field('e3', '写真', { kind: 'file' }),
+      ]),
+      { setup: japanese },
+    );
+    expect(result.yourself).toEqual(['マイナンバー', '生年月日', '写真']);
+    expect(result.skipped).toEqual([]);
+    expect(result.next === 'act' && result.plan.filter(({ label }) => label !== 'Next')).toEqual(
+      [],
+    );
+  });
+});
+
+describe('name order on a Japanese job, by the language of each label', () => {
+  const planned = (items: ReturnType<typeof item>[], language: 'en' | 'ja', labels: string[]) => {
+    const result = plan(page(labels.map((label, index) => field(`e${index + 1}`, label))), {
+      setup: { ...setup, language, jobCountry: 'JP', items },
+    });
+    return result.next === 'act' && result.plan.map(({ label, shown }) => [label, shown]);
+  };
+  const latin = [item('person', { firstName: 'Taro', lastName: 'Yamada' })];
+  const kanji = [item('person', { firstName: '太郎', lastName: '山田' })];
+
+  it('writes the given name first on an English form for a job posted in Japanese', () => {
+    expect(planned(latin, 'ja', ['Full name'])).toEqual([['Full name', 'Taro Yamada']]);
+    expect(planned(latin, 'ja', ['First name', 'Last name'])).toEqual([
+      ['First name', 'Taro'],
+      ['Last name', 'Yamada'],
+    ]);
+  });
+
+  it('writes the family name first on a Japanese form, whatever the posting', () => {
+    for (const language of ['en', 'ja'] as const) {
+      expect(planned(kanji, language, ['氏名']), language).toEqual([['氏名', '山田 太郎']]);
+      expect(planned(kanji, language, ['姓', '名']), language).toEqual([
+        ['姓', '山田'],
+        ['名', '太郎'],
+      ]);
+    }
+  });
+});

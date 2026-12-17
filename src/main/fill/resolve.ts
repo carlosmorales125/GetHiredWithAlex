@@ -156,12 +156,12 @@ function countryText(value: string | undefined, language: LanguageCode): string 
 }
 
 /**
- * A name's reading as the label asks for it: hiragana for ふりがな or ひらがな, katakana for フリガナ
- * or カタカナ, and as the user typed it otherwise.
+ * A name's reading as the label asks for it: hiragana for ふりがな, ひらがな or かな, katakana for
+ * フリガナ, カタカナ or カナ, and as the user typed it otherwise.
  */
 function readingFor(reading: string, label: string): string {
-  if (/ふりがな|ひらがな/.test(label)) return toHiragana(reading);
-  if (/フリガナ|カタカナ|katakana/.test(label)) return toKatakana(reading);
+  if (/ふりがな|ひらがな|かな|hiragana/.test(label)) return toHiragana(reading);
+  if (/フリガナ|カタカナ|カナ|katakana/.test(label)) return toKatakana(reading);
   return reading;
 }
 

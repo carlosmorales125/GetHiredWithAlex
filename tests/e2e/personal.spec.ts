@@ -115,7 +115,7 @@ test('name readings show only where they are used or already filled', async ({ l
     .getByRole('button', { name: 'Your details' })
     .click();
   await expect(page.getByRole('textbox', { name: 'First name', exact: true })).toHaveValue('Maya');
-  await expect(page.getByRole('textbox', { name: 'First name (reading)' })).toHaveCount(0);
+  await expect(page.getByRole('textbox', { name: 'First name (pronunciation)' })).toHaveCount(0);
 
   const [person] = await page.evaluate(() =>
     window.api.personal.list().then((items) => items.filter(({ kind }) => kind === 'person')),
@@ -133,8 +133,10 @@ test('name readings show only where they are used or already filled', async ({ l
     .getByRole('navigation', { name: 'Main' })
     .getByRole('button', { name: 'Your details' })
     .click();
-  await expect(page.getByRole('textbox', { name: 'First name (reading)' })).toHaveValue('タロウ');
-  await expect(page.getByRole('textbox', { name: 'Last name (reading)' })).toHaveValue('');
+  await expect(page.getByRole('textbox', { name: 'First name (pronunciation)' })).toHaveValue(
+    'タロウ',
+  );
+  await expect(page.getByRole('textbox', { name: 'Last name (pronunciation)' })).toHaveValue('');
   for (const theme of ['light', 'dark'] as const) {
     await showTheme(page, theme);
     expect(await violationsOn(page), `${theme}`).toEqual([]);

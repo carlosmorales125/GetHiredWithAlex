@@ -36,6 +36,26 @@ describe('labels for name readings', () => {
     expect(labelKey('名（フリガナ）', 'ja')).toBe('firstNameReading');
   });
 
+  it('finds which half of a split reading a label asks for', () => {
+    expect(labelKey('フリガナ（セイ）', 'ja')).toBe('lastNameReading');
+    expect(labelKey('フリガナ（メイ）', 'ja')).toBe('firstNameReading');
+    expect(labelKey('フリガナ(姓)', 'ja')).toBe('lastNameReading');
+    expect(labelKey('セイ（カナ）', 'ja')).toBe('lastNameReading');
+    expect(labelKey('名（カナ）', 'ja')).toBe('firstNameReading');
+    expect(labelKey('Furigana (last name)', 'ja')).toBe('lastNameReading');
+    expect(labelKey('Furigana (last name)', 'en')).toBe('lastNameReading');
+  });
+
+  it('never takes a kana field for the name itself', () => {
+    expect(labelKey('氏名（カナ）', 'ja')).toBe('fullNameReading');
+    expect(labelKey('氏名（ふりがな）', 'ja')).toBe('fullNameReading');
+    expect(labelKey('お名前（かな）', 'ja')).toBe('fullNameReading');
+    // A kana field for something other than a name is not filled from the kanji.
+    expect(labelKey('住所（フリガナ）', 'ja')).toBeNull();
+    // Canada is not a kana marker.
+    expect(labelKey('カナダの電話番号', 'ja')).toBe('phone');
+  });
+
   it('still finds the names themselves', () => {
     expect(labelKey('姓', 'ja')).toBe('lastName');
     expect(labelKey('名', 'ja')).toBe('firstName');

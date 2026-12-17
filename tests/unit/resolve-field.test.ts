@@ -256,6 +256,12 @@ describe('names on a form for a job in a country that writes the family name fir
       'ヤマダ タロウ',
     );
     expect(fill(resolveField({ label: 'セイ', type: 'text' }, on('ja'))).value).toBe('ヤマダ');
+    expect(fill(resolveField({ label: 'フリガナ（メイ）', type: 'text' }, on('ja'))).value).toBe(
+      'タロウ',
+    );
+    expect(fill(resolveField({ label: '氏名（カナ）', type: 'text' }, on('ja'))).value).toBe(
+      'ヤマダ タロウ',
+    );
     expect(fill(resolveField({ label: '名（ふりがな）', type: 'text' }, on('ja'))).value).toBe(
       'たろう',
     );

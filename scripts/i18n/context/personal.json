@@ -642,14 +642,14 @@
    "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
    "src/renderer/src/components/personal/item-fields.tsx: const label = props.label ?? t(`field.${props.kind}.${spec.key}` as never);"
   ],
-  "note": "How the name is read aloud, written in a phonetic script (furigana in Japan). A label of a text field; keep it as short as the name labels around it."
+  "note": "How the name is said aloud, written in a phonetic script (furigana in Japan). Use the word for pronunciation, not for reading a text. A label of a text field; keep it as short as the name labels around it."
  },
  "field.person.lastNameReading": {
   "uses": [
    "src/renderer/src/components/jobs/editor.tsx: label={t(`field.${key}`)}",
    "src/renderer/src/components/personal/item-fields.tsx: const label = props.label ?? t(`field.${props.kind}.${spec.key}` as never);"
   ],
-  "note": "How the name is read aloud, written in a phonetic script (furigana in Japan). A label of a text field; keep it as short as the name labels around it."
+  "note": "How the name is said aloud, written in a phonetic script (furigana in Japan). Use the word for pronunciation, not for reading a text. A label of a text field; keep it as short as the name labels around it."
  },
  "field.person.preferredName": {
   "uses": [

@@ -158,8 +158,8 @@
     "person": {
       "firstName": "Prénom",
       "lastName": "Nom",
-      "firstNameReading": "Prénom (lecture)",
-      "lastNameReading": "Nom (lecture)",
+      "firstNameReading": "Prénom (prononciation)",
+      "lastNameReading": "Nom (prononciation)",
       "preferredName": "Nom d’usage",
       "country": "Pays de résidence"
     },

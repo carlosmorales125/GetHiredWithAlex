@@ -58,7 +58,12 @@ const en: Labels = {
   lastName: ['last name', 'family name', 'surname', 'legal last name'],
   fullName: ['full name', 'name', 'your name', 'legal name'],
   firstNameReading: ['first name furigana', 'first name reading', 'first name katakana'],
-  lastNameReading: ['last name furigana', 'last name reading', 'last name katakana'],
+  lastNameReading: [
+    'last name furigana',
+    'last name reading',
+    'last name katakana',
+    'furigana (last name)',
+  ],
   fullNameReading: ['furigana', 'name furigana', 'name reading', 'name in katakana'],
   preferredName: ['preferred name', 'nickname', 'preferred first name'],
   email: ['email', 'e-mail', 'email address'],
@@ -632,9 +637,23 @@ const ja: Labels = {
   firstName: ['名', 'ファーストネーム'],
   lastName: ['姓', '苗字', '名字'],
   fullName: ['氏名', 'フルネーム', '名前', 'お名前'],
-  firstNameReading: ['メイ', '名（フリガナ）', '名（ふりがな）'],
-  lastNameReading: ['セイ', '姓（フリガナ）', '姓（ふりがな）'],
-  fullNameReading: ['フリガナ', 'ふりがな', '氏名（フリガナ）', '氏名（ふりがな）'],
+  firstNameReading: [
+    'メイ',
+    '名（フリガナ）',
+    '名（ふりがな）',
+    '名（カナ）',
+    'フリガナ（メイ）',
+    'メイ（カナ）',
+  ],
+  lastNameReading: [
+    'セイ',
+    '姓（フリガナ）',
+    '姓（ふりがな）',
+    '姓（カナ）',
+    'フリガナ（セイ）',
+    'セイ（カナ）',
+  ],
+  fullNameReading: ['フリガナ', 'ふりがな', '氏名（フリガナ）', '氏名（ふりがな）', '氏名（カナ）'],
   preferredName: ['呼び名', '通称'],
   email: ['メールアドレス', 'メール', 'eメール', '電子メール'],
   phone: ['電話番号', '電話', '携帯電話', '携帯番号'],
@@ -797,13 +816,8 @@ const normalized = Object.fromEntries(
   ]),
 ) as Record<LanguageCode, { key: FieldKey; synonyms: string[] }[]>;
 
-/**
- * What a form field asks for, by its label: in the page's language first, then in English, which
- * many forms use whatever their language. Null when no label fits.
- */
-export function labelKey(label: string, language: LanguageCode = 'en'): FieldKey | null {
-  const text = normalizeLabel(label);
-  if (!text) return null;
+/** The best field for a normalized label, in the page's language first, then in English. */
+function bestKey(text: string, language: LanguageCode): FieldKey | null {
   for (const code of language === 'en' ? (['en'] as const) : [language, 'en' as const]) {
     let best: { key: FieldKey; length: number; exact: boolean } | null = null;
     for (const { key, synonyms } of normalized[code]) {
@@ -819,4 +833,46 @@ export function labelKey(label: string, language: LanguageCode = 'en'): FieldKey
     if (best) return best.key;
   }
   return null;
+}
+
+/** Words that make a field ask for how something is written in kana (カナダ, Canada, is not one). */
+const KANA_MARKERS =
+  /フリガナ|ふりがな|カタカナ|ひらがな|カナ(?!ダ)|かな|\b(?:furigana|katakana|hiragana|kana)\b/g;
+/** A weaker marker: "Name reading" asks for the reading, "Reading" alone may ask anything. */
+const READING_MARKER = /\breading\b/g;
+
+/** The reading that goes with each part of a name. */
+const READING_OF: Partial<Record<FieldKey, FieldKey>> = {
+  firstName: 'firstNameReading',
+  firstNameReading: 'firstNameReading',
+  lastName: 'lastNameReading',
+  lastNameReading: 'lastNameReading',
+  fullName: 'fullNameReading',
+  fullNameReading: 'fullNameReading',
+};
+
+/** The label without its reading markers, and which part of a name the rest asks for. */
+function readingOf(text: string, marker: RegExp, language: LanguageCode) {
+  const rest = text.replace(marker, ' ').replace(/\s+/g, ' ').trim();
+  if (!rest) return { rest, key: 'fullNameReading' as const };
+  const key = bestKey(rest, language);
+  return { rest, key: key ? (READING_OF[key] ?? null) : null };
+}
+
+/**
+ * What a form field asks for, by its label: in the page's language first, then in English, which
+ * many forms use whatever their language. Null when no label fits. A label that asks for kana
+ * (フリガナ（セイ）, 氏名（カナ）) is always a name's reading, never the name itself; a kana field
+ * for anything else, such as an address, is left to the person.
+ */
+export function labelKey(label: string, language: LanguageCode = 'en'): FieldKey | null {
+  const text = normalizeLabel(label);
+  if (!text) return null;
+  if (new RegExp(KANA_MARKERS.source).test(text))
+    return readingOf(text, KANA_MARKERS, language).key;
+  if (new RegExp(READING_MARKER.source).test(text)) {
+    const { rest, key } = readingOf(text, READING_MARKER, language);
+    if (rest && key) return key;
+  }
+  return bestKey(text, language);
 }

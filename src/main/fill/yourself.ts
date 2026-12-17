@@ -153,7 +153,7 @@ type ExactRule = boolean | ((id: string, language: string) => boolean);
  * counts with a note after it. Only ever adds a reading: matching gets stricter, never looser.
  */
 function withoutNotes(label: string): string {
-  return label.replace(/[(\[（【][^)\]）】]*[)\]）】]/gu, ' ');
+  return label.replace(/[([（【][^)\]）】]*[)\]）】]/gu, ' ');
 }
 
 /**

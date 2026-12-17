@@ -271,3 +271,82 @@ describe('Indonesian labels in text before a model reads it', () => {
       expect(removeForbidden(line), line).toBe(line);
   });
 });
+
+describe('Indonesia, fix round 1: nationality, mother, blood type, ID and names', () => {
+  const sensitive = [
+    'Warga Negara',
+    'Warganegara',
+    'Kewarganegaraan',
+    'Status kewarganegaraan',
+    'Nama Gadis Ibu Kandung',
+    'Nama gadis ibu',
+    'Nama ibu',
+    'Ibu kandung',
+    'Gol. Darah',
+    'Gol Darah',
+    'Golongan darah',
+    'Suku / Ras',
+    'Usia (tahun)',
+    'Umur (tahun)',
+  ];
+  const ids = [
+    'Nomor identitas',
+    'No. identitas',
+    'No identitas',
+    'Nomor kartu identitas',
+    'No. kartu identitas',
+    'Nomor tanda pengenal',
+    'No. e-KTP',
+    'No e-KTP',
+    'Nomor Kartu BPJS',
+    'No. Kartu BPJS',
+  ];
+
+  it('hands over, takes out and never keeps them', () => {
+    for (const label of sensitive) {
+      expect(reason(label), label).toBe('sensitive');
+      expect(mayKeep(label, 'X'), label).toBe(false);
+      expect(removed(`${label}: X`), label).toBe(true);
+    }
+    for (const label of ids) {
+      expect(reason(label), label).toBe('id');
+      expect(mayKeep(label, 'X'), label).toBe(false);
+      expect(removed(`${label}: X`), label).toBe(true);
+    }
+  });
+
+  it('takes out an identity number of a passport shape and never keeps it', () => {
+    expect(removed('Nomor identitas: B1234567')).toBe(true);
+    expect(removed('No. kartu identitas: X9876543')).toBe(true);
+    expect(isNeverKept('Nomor identitas', 'B1234567')).toBe(true);
+  });
+
+  it('never fills nationality or the mother’s name from Your details', () => {
+    const profile = {
+      items: fullProfile,
+      bank: () => null,
+      language: 'id' as const,
+      now: new Date('2026-12-17T12:00:00Z'),
+      jobCountry: 'ID',
+    };
+    for (const label of ['Warga Negara', 'Nama Gadis Ibu Kandung'])
+      expect(resolveField({ label, type: 'text' }, profile), label).toEqual({
+        kind: 'yourself',
+        reason: 'sensitive',
+      });
+  });
+
+  it('reads a bare "Nama" as the name only when it is the whole label', () => {
+    expect(labelKey('Nama', 'id')).toBe('fullName');
+    expect(labelKey('Nama:', 'id')).toBe('fullName');
+    expect(labelKey('Nama lengkap', 'id')).toBe('fullName');
+    expect(labelKey('Nama sesuai KTP', 'id')).toBe('fullName');
+    expect(reason('Nama sesuai KTP')).toBeNull();
+    expect(labelKey('Nama depan', 'id')).toBe('firstName');
+    expect(labelKey('Nama belakang', 'id')).toBe('lastName');
+    expect(labelKey('Nama sekolah', 'id')).toBe('school');
+    expect(labelKey('Nama universitas', 'id')).toBe('school');
+    for (const label of ['Nama perusahaan', 'Nama atasan', 'Nama referensi'])
+      expect(labelKey(label, 'id'), label).toBeNull();
+  });
+});

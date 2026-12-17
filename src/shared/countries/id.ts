@@ -32,6 +32,8 @@ export const ID_PACK: CountryPack = {
           'No. KTP',
           'No KTP',
           'Nomor e-KTP',
+          'No. e-KTP',
+          'No e-KTP',
           'NIK KTP',
           'Nomor NIK',
           'Nomor Induk Kependudukan',
@@ -40,6 +42,23 @@ export const ID_PACK: CountryPack = {
         en: ['NIK', 'KTP number', 'Indonesian ID number', 'Indonesian identity card number'],
       },
       exact: { id: ['KTP', 'e-KTP'], en: ['KTP'] },
+    },
+    {
+      // An identity number of any kind (KTP, passport or SIM): left to the person whichever it is.
+      id: 'identity-number',
+      labels: {
+        id: [
+          'Nomor identitas',
+          'No. identitas',
+          'No identitas',
+          'Nomor kartu identitas',
+          'No. kartu identitas',
+          'No kartu identitas',
+          'Nomor tanda pengenal',
+          'No. tanda pengenal',
+        ],
+        en: ['Identity number', 'ID card number'],
+      },
     },
     {
       // A form asks "Memiliki NPWP?" as a yes or no question; as a text field it is left to the
@@ -71,6 +90,9 @@ export const ID_PACK: CountryPack = {
           'No. BPJS',
           'Nomor BPJS Kesehatan',
           'Nomor BPJS Ketenagakerjaan',
+          'Nomor Kartu BPJS',
+          'No. Kartu BPJS',
+          'No Kartu BPJS',
           'Nomor JKN',
           'Nomor KIS',
           'Nomor KPJ',
@@ -111,7 +133,7 @@ export const ID_PACK: CountryPack = {
       // The US id, so a US form's "Race/Ethnicity" still fills from the US answers there.
       id: 'ethnicity',
       labels: {
-        id: ['Suku bangsa', 'Suku/etnis', 'Suku/ras', 'Etnis'],
+        id: ['Suku bangsa', 'Suku/etnis', 'Suku/ras', 'Suku / ras', 'Etnis'],
         en: ['Ethnic group'],
       },
       exact: { id: ['Suku', 'Ras'] },
@@ -149,7 +171,7 @@ export const ID_PACK: CountryPack = {
     },
     {
       id: 'age',
-      labels: { id: ['Usia Anda', 'Umur Anda'] },
+      labels: { id: ['Usia Anda', 'Umur Anda', 'Usia (tahun)', 'Umur (tahun)'] },
       exact: { id: ['Usia', 'Umur'], en: ['Age'] },
     },
     {
@@ -164,7 +186,14 @@ export const ID_PACK: CountryPack = {
       // Health data under UU 27/2022 art. 4 (2); biodata ask for them, and some jobs set limits.
       id: 'body',
       labels: {
-        id: ['Tinggi badan', 'Berat badan', 'Golongan darah', 'Tinggi/berat badan'],
+        id: [
+          'Tinggi badan',
+          'Berat badan',
+          'Golongan darah',
+          'Gol. darah',
+          'Gol darah',
+          'Tinggi/berat badan',
+        ],
         en: ['Blood type', 'Height (cm)', 'Weight (kg)'],
       },
       exact: { en: ['Height', 'Weight'] },
@@ -173,7 +202,15 @@ export const ID_PACK: CountryPack = {
       // SIAPkerja (Kemnaker) asks for the mother's name when checking an NIK with Dukcapil.
       id: 'mother',
       labels: {
-        id: ['Nama ibu kandung', 'Nama ibu', 'Nama lengkap ibu kandung'],
+        id: [
+          'Nama ibu kandung',
+          'Nama ibu',
+          'Nama lengkap ibu kandung',
+          // The mother's maiden name, a common security question.
+          'Nama gadis ibu kandung',
+          'Nama gadis ibu',
+          'Ibu kandung',
+        ],
         en: ["Mother's maiden name", "Mother's name", 'Mother name'],
       },
     },
@@ -194,7 +231,14 @@ export const ID_PACK: CountryPack = {
     {
       id: 'nationality',
       labels: {
-        id: ['Kewarganegaraan', 'Kebangsaan'],
+        // "Warga negara" (WNI or WNA) asks for the nationality, never the country of the address.
+        id: [
+          'Kewarganegaraan',
+          'Status kewarganegaraan',
+          'Kebangsaan',
+          'Warga negara',
+          'Warganegara',
+        ],
         en: ['Nationality'],
       },
       // Only the whole label: "Citizenship status" on a US form asks about work authorization.

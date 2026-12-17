@@ -334,7 +334,7 @@ const ptPT: Labels = {
 const id: Labels = {
   firstName: ['nama depan'],
   lastName: ['nama belakang'],
-  fullName: ['nama lengkap', 'nama'],
+  fullName: ['nama lengkap', 'nama sesuai ktp', 'nama sesuai identitas'],
   preferredName: ['nama panggilan'],
   email: ['email', 'e-mail', 'surel', 'alamat email', 'alamat surel'],
   phone: [
@@ -916,10 +916,12 @@ const normalized = Object.fromEntries(
 /**
  * Labels that ask for a field only when they are the whole label: Brazilian forms ask for the
  * house number as just "Número", while "Número de telefone" or "Número do documento" ask for
- * something else.
+ * something else; Indonesian forms ask for the name as just "Nama".
  */
 const WHOLE_LABELS: Partial<Record<LanguageCode, Partial<Record<FieldKey, readonly string[]>>>> = {
   'pt-BR': { streetNumber: ['número', 'numero'] },
+  // "Nama perusahaan", "Nama atasan" and "Nama sekolah" are the names of something else.
+  id: { fullName: ['nama'] },
 };
 const whole = Object.fromEntries(
   Object.entries(WHOLE_LABELS).map(([language, labels]) => [

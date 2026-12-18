@@ -191,6 +191,47 @@ const VIETNAMESE_FIELDS = [
   text('queQuan', 'Quê quán'),
 ];
 
+/**
+ * A Pakistani employer's one-page form, in English: the present address and the permanent one
+ * (on the CNIC) apart, the CNIC and the sensitive questions government forms ask.
+ */
+const PAKISTANI_FIELDS = [
+  text('name', 'Full Name', 'text', true),
+  text('email', 'Email', 'email', true),
+  text('mobile', 'Mobile Number', 'tel'),
+  text('present', 'Present Address'),
+  text('city', 'City'),
+  select('province', 'Province', ['Balochistan', 'Khyber Pakhtunkhwa', 'Punjab', 'Sindh']),
+  text('postal', 'Postal Code'),
+  text('permanent', 'Permanent Address'),
+  text('cnic', 'CNIC Number'),
+  text('father', "Father's/Husband's Name"),
+  text('domicile', 'Domicile'),
+  select('religion', 'Religion', ['Islam', 'Christianity', 'Hinduism', 'Other']),
+  text('dob', 'Date of Birth', 'date'),
+];
+
+/**
+ * A Bangladeshi employer's one-page form, in English with the two addresses in Bengali: the
+ * present address with its district and post code, the permanent one (on the NID) apart, the NID
+ * and the sensitive questions government forms ask.
+ */
+const BANGLADESHI_FIELDS = [
+  text('name', 'Full Name', 'text', true),
+  text('email', 'Email', 'email', true),
+  text('mobile', 'Mobile', 'tel'),
+  text('present', 'বর্তমান ঠিকানা'),
+  select('district', 'District', ['Chattogram', 'Dhaka', 'Sylhet']),
+  text('postCode', 'Post Code'),
+  text('permanent', 'স্থায়ী ঠিকানা'),
+  text('nid', 'NID Number'),
+  text('father', "Father's Name"),
+  text('mother', "Mother's Name"),
+  select('religion', 'Religion', ['Islam', 'Hinduism', 'Buddhism', 'Christianity', 'Other']),
+  text('dob', 'Date of Birth', 'date'),
+  select('homeDistrict', 'Home District', ['Chattogram', 'Dhaka', 'Sylhet']),
+];
+
 /** The one-page forms of employers in other countries, at `/<code>/apply`. */
 const COUNTRY_FORMS = {
   in: {
@@ -236,6 +277,20 @@ const COUNTRY_FORMS = {
     fields: VIETNAMESE_FIELDS,
     submit: 'Gửi',
   },
+  pk: {
+    lang: 'en',
+    title: 'Apply – Acme Pakistan',
+    heading: 'Senior Engineer',
+    fields: PAKISTANI_FIELDS,
+    submit: 'Submit',
+  },
+  bd: {
+    lang: 'en',
+    title: 'Apply – Acme Bangladesh',
+    heading: 'Senior Engineer',
+    fields: BANGLADESHI_FIELDS,
+    submit: 'Submit',
+  },
 };
 
 /** A form's writing direction: right to left only where the form says so. */
@@ -275,8 +330,8 @@ export async function startMockAts() {
     submitted: false,
     /** Every path asked for. */
     hits: [] as string[],
-    /** Each country's form (`in`, `jp`, `br`, `eg`, `id`, `vn`) as it is in the browser now, sent by the page as it changes. */
-    forms: { in: {}, jp: {}, br: {}, eg: {}, id: {}, vn: {} } as Record<
+    /** Each country's form (`in`, `jp`, `br`, `eg`, `id`, `vn`, `pk`, `bd`) as it is in the browser now, sent by the page as it changes. */
+    forms: { in: {}, jp: {}, br: {}, eg: {}, id: {}, vn: {}, pk: {}, bd: {} } as Record<
       keyof typeof COUNTRY_FORMS,
       Record<string, string>
     >,
@@ -402,7 +457,31 @@ export async function startMockAts() {
           ),
         );
       }
-      const form = /^\/(in|jp|br|eg|id|vn)\/(apply|state)$/.exec(path);
+      if (path === '/pk/jobs/1') {
+        return send(
+          response,
+          page(
+            'Senior Engineer – Acme Pakistan',
+            '<h1>Senior Engineer</h1><p>Acme Pakistan, Lahore. As a Senior Engineer, you build our freight platform.</p>' +
+              '<h2>What you bring</h2><ul><li>Five or more years of backend development in Python or Go.</li>' +
+              '<li>Experience with Kubernetes, PostgreSQL and message queues.</li></ul>' +
+              '<a href="/pk/apply">Apply for this job</a>',
+          ),
+        );
+      }
+      if (path === '/bd/jobs/1') {
+        return send(
+          response,
+          page(
+            'Senior Engineer – Acme Bangladesh',
+            '<h1>Senior Engineer</h1><p>Acme Bangladesh, Dhaka. As a Senior Engineer, you build our freight platform.</p>' +
+              '<h2>What you bring</h2><ul><li>Five or more years of backend development in Python or Go.</li>' +
+              '<li>Experience with Kubernetes, PostgreSQL and message queues.</li></ul>' +
+              '<a href="/bd/apply">Apply for this job</a>',
+          ),
+        );
+      }
+      const form = /^\/(in|jp|br|eg|id|vn|pk|bd)\/(apply|state)$/.exec(path);
       if (form) {
         const country = COUNTRY_FORMS[form[1] as keyof typeof COUNTRY_FORMS];
         if (form[2] === 'state') {

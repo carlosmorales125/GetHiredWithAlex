@@ -905,6 +905,9 @@ const PHONE_SHAPES = {
   eg: [/^201[0125]\d{8}$/, /^01[0125]\d{8}$/],
   id: [/^628[1-9]\d{7,10}$/, /^08[1-9]\d{7,10}$/],
   vn: [/^84[35789]\d{8}$/, /^0[35789]\d{8}$/],
+  pk: [/^923\d{9}$/, /^03\d{9}$/],
+  // With 880 a Bangladeshi mobile has 13 digits and starts with 8, as an Azad Kashmir CNIC does.
+  bd: [/^8801[3-9]\d{8}$/, /^01[3-9]\d{8}$/],
   us: [/^1[2-9]\d{9}$/],
 } satisfies Record<string, RegExp[]>;
 const ANY_PHONE = Object.values(PHONE_SHAPES).flat();
@@ -926,7 +929,7 @@ interface Run {
  * The windows of `length` digits of every run in the answer, with the run each is in. An ID number
  * with a check digit is looked for at every start, so a year or another group before or after it
  * ("2024 4827 1905 3615", "4827 1905 3615 0000") hides nothing. One without (CCCD, Egypt's ID,
- * NIK) only in `grouped` windows, which start and end where the run's groups do: inside a longer
+ * NIK, CNIC) only in `grouped` windows, which start and end where the run's groups do: inside a longer
  * run its structure alone matches too often ("3201 0132 0598 0001" holds "010132059800", a
  * CCCD-shaped window). So a longer number of another kind, such as a tracking number, is refused
  * when a window of it passes a check-digit ID (security first), never for a chance structure.
@@ -958,9 +961,30 @@ function* windows(
 /** A CPF written out: never a phone number. */
 const CPF_PUNCTUATION = /\d{3}\.\d{3}\.\d{3}-\d{2}/;
 
+/**
+ * Bangladesh's tax number, "TIN" or "e-TIN", in capitals only: the Vietnamese "tin" (thông tin,
+ * information; tin học, computing) is an ordinary word.
+ */
+const TIN = '(?<![\\p{L}\\p{N}])[eE]?-?TIN(?![\\p{L}\\p{N}])';
+/**
+ * "tin" in any case with a number word or mark after it ("Tin:", "tin no."), but never after
+ * "thông" or "thong": "Thông tin: …" is "Information: …".
+ */
+const ANY_CASE_TIN =
+  '(?<!th[oô]ng\\s+)(?<![\\p{L}\\p{N}])e?-?tin(?=\\s*(?:no\\.?(?![\\p{L}\\p{N}])|number|n[º°]|#|:))';
+const TIN_CAPS = new RegExp(TIN, 'u');
+const TIN_ANY_CASE = new RegExp(ANY_CASE_TIN, 'iu');
+/** Whether a text names the tax number. */
+const namesTin = (text: string) => TIN_CAPS.test(text) || TIN_ANY_CASE.test(text);
+/** The tax number's name right before the number ("TIN:", "Tin no."): never a phone. */
+const TIN_BEFORE = [
+  new RegExp(`${TIN}(?:\\s*(?:[Nn]o\\.?|NO\\.?|[Nn]umber|নম্বর|নং))?\\s*[:：#.-]?\\s*$`, 'u'),
+  new RegExp(`${ANY_CASE_TIN}(?:\\s*(?:no\\.?|number|n[º°]))?\\s*[:：#.-]?\\s*$`, 'iu'),
+];
+
 /** An ID number's name right before the number ("CPF:", "NIK", "マイナンバー"): never a phone. */
 const ID_LABEL_BEFORE =
-  /(?:(?<![\p{L}\p{N}])(?:cpf|rg|nik|ktp|npwp|cccd|cmnd|aadhaa?r|uidai|pan|my ?number|national id|id(?: card)?|căn cước|định danh)|マイナンバー|個人番号|الرقم القومي|رقم الهوية|आधार)(?:\s*(?:no\.?|n[º°]|number|nomor|số|番号))?\s*[:：#.-]?\s*$/iu;
+  /(?:(?<![\p{L}\p{N}])(?:cpf|rg|nik|ktp|npwp|cccd|cmnd|cnic|nicop|nic|nid|brn|e-tin|ntn|b-?form|aadhaa?r|uidai|pan|my ?number|national id(?:entification)?|tax(?:payer)? identification|tax id|id(?: card)?|căn cước|định danh)|マイナンバー|個人番号|الرقم القومي|رقم الهوية|شناختی کارڈ|आधार|এনআইডি|জাতীয় পরিচয়পত্র|জন্ম নিবন্ধন|টিআইএন)(?:\s*(?:no\.?|n[º°]|number|nomor|số|番号|نمبر|নম্বর|নং))?\s*[:：#.-]?\s*$/iu;
 
 /**
  * Whether a window that passes an ID number's check is a phone number instead, judged on its whole
@@ -978,7 +1002,8 @@ function phoneNotId(
   shapes: readonly RegExp[],
 ): boolean {
   if (CPF_PUNCTUATION.test(run.text)) return false;
-  if (ID_LABEL_BEFORE.test(value.slice(0, run.start))) return false;
+  const before = value.slice(0, run.start);
+  if (ID_LABEL_BEFORE.test(before) || TIN_BEFORE.some((tin) => tin.test(before))) return false;
   const { digits } = run;
   // The same number with or without its country code and trunk 0: "+62 821…" and "0821…".
   const national = digits.replace(/^0/, '');
@@ -1139,6 +1164,139 @@ function nik(digits: string): boolean {
 }
 
 /**
+ * Pakistan's CNIC (and the NICOP and B-Form, which share its number): thirteen digits, written
+ * xxxxx-xxxxxxx-x, with no check digit, so its structure decides. The first digit is the
+ * province: 1 to 7 (Khyber Pakhtunkhwa, FATA, Punjab, Sindh, Balochistan, Islamabad,
+ * Gilgit-Baltistan; Geo News, The Express Tribune and python-stdnum's validator, see `pk.ts`),
+ * and 8 for Azad Kashmir (search results only; kept, security first). The last digit is odd for
+ * men and even for women, so any digit counts.
+ */
+function cnic(digits: string): boolean {
+  return /^[1-8]/.test(digits);
+}
+
+/**
+ * A CNIC written in its own groups, 5-7-1, with any spaces or punctuation between them
+ * ("35202-1234567-1", "35202.1234567.1", "35202 / 1234567 / 1"). Never after "+".
+ */
+const CNIC_GROUPS = /(?<![\d+])(\d{5})[\s\p{P}]{1,3}(\d{7})[\s\p{P}]{1,3}(\d)(?!\d)/gu;
+
+/** The name of a CNIC or of the cards that share its number, anywhere on the same line. */
+const CNIC_LABEL =
+  /(?<![\p{L}\p{N}])(?:cnic|nicop|nic|b-?form|ntn|(?:national )?identity card|id card)(?![\p{L}\p{N}])|شناختی کارڈ|نائیکوپ/iu;
+
+/**
+ * A word that names another kind of number: order, reference and invoice numbers, tracking and
+ * transaction numbers, timestamps, barcodes (EAN, GTIN, ISBN), SKUs and serial numbers. In Urdu,
+ * آرڈر (order) and انوائس (invoice), loanwords Urdu forms write as in English.
+ */
+const OTHER_NUMBER_WORD =
+  /(?:(?<![\p{L}\p{N}])(?:order|ref|reference|invoice|tracking|transaction|txn|timestamp|ean|barcode|gtin|isbn|sku|serial)(?![\p{L}\p{N}])|آرڈر|انوائس)/giu;
+/** Such a word with at most two more words between it and the number ("Order no. "). */
+const OTHER_NUMBER_BEFORE = new RegExp(
+  `${OTHER_NUMBER_WORD.source}(?:[\\s\\p{P}]+[\\p{L}\\p{N}]+){0,2}[\\s\\p{P}]*$`,
+  'iu',
+);
+/**
+ * A word for an ID number, of any country: the names `ID_LABEL_BEFORE` knows, and "ID",
+ * "identity", "identification", شناخت and পরিচয়পত্র on their own.
+ */
+const ID_WORD =
+  /(?<![\p{L}\p{N}])(?:cpf|rg|nik|ktp|npwp|cccd|cmnd|cnic|nicop|nic|nid|brn|e-tin|ntn|b-?form|aadhaa?r|uidai|pan|my ?number|id|identity|identification|căn cước|định danh)(?![\p{L}\p{N}])|マイナンバー|個人番号|الرقم القومي|رقم الهوية|شناخت|आधार|এনআইডি|পরিচয়পত্র|জন্ম নিবন্ধন|টিআইএন/iu;
+
+/**
+ * Whether the text right before a number names another kind of number, and that word is the
+ * nearest label before it: an ID word after it ("Reference: my ID ", "Txn ID ") wins.
+ */
+function namesOtherNumber(before: string): boolean {
+  if (!OTHER_NUMBER_BEFORE.test(before)) return false;
+  const last = [...before.matchAll(OTHER_NUMBER_WORD)].at(-1);
+  if (!last) return false;
+  const after = before.slice(last.index + last[0].length);
+  return !ID_WORD.test(after) && !namesTin(after);
+}
+
+/** Whether a CNIC written in its own groups is anywhere in the answer. */
+function holdsCnicGroups(value: string): boolean {
+  return [...value.matchAll(CNIC_GROUPS)].some(([, a, b, c]) => cnic(`${a}${b}${c}`));
+}
+
+/**
+ * Whether a lone 13-digit run is a CNIC: by default it is (security first). It is let off only
+ * when it is clearly something else: right after "+" (a CNIC is never written with one), part of a
+ * longer run of digits, or right after a word that names another kind of number ("Order no.",
+ * "Timestamp", "EAN") with no ID word between them, unless a CNIC's name is on the same line.
+ */
+const loneCnic = loneId(13, (line) => CNIC_LABEL.test(line), true);
+
+/**
+ * The line of the answer a run of digits is on, and the few words before it on that line. A run
+ * that starts its line is named by the line before too, whose end is often its label ("NID:"
+ * above the number); only its own line's words count as a word for another number, so a run
+ * under "Order no." is read as before.
+ */
+function lineOf(run: Run, value: string): { line: string; before: string } {
+  const lineStart = value.lastIndexOf('\n', run.start - 1) + 1;
+  const startsLine = lineStart > 0 && value.slice(lineStart, run.start).trim() === '';
+  const namedFrom = startsLine ? value.lastIndexOf('\n', lineStart - 2) + 1 : lineStart;
+  const lineEnd = value.indexOf('\n', run.start);
+  return {
+    line: value.slice(namedFrom, lineEnd === -1 ? undefined : lineEnd),
+    // The last 60 characters are plenty, and keep a long line cheap.
+    before: value.slice(Math.max(lineStart, run.start - 60), run.start),
+  };
+}
+
+/**
+ * Bangladesh's NID (10 digits on the smart card, 13 or 17 on older cards), the 17-digit birth
+ * registration number, and the e-TIN (12 digits, 10 for the old TIN): Election Commission, the
+ * Registrar General and NBR, as quoted in `bd.ts`. None has a check digit that is public.
+ */
+const BD_LABEL =
+  /(?<![\p{L}\p{N}])(?:nid|brn|e-tin|national id(?:entity|entification)?(?: card)?|tax(?:payer)? identification|tax id|smart card|birth registration|birth certificate)(?![\p{L}\p{N}])|এনআইডি|জাতীয় পরিচয়|জন্ম নিবন্ধন|জন্ম সনদ|টিআইএন|স্মার্ট কার্ড/iu;
+
+/**
+ * The 17-digit NID or birth registration number starts with the year of birth: 1900 to this
+ * year.
+ */
+function birthYearFirst(digits: string): boolean {
+  const year = Number(digits.slice(0, 4));
+  return year >= 1900 && year <= new Date().getUTCFullYear();
+}
+
+/**
+ * Whether a lone run of exactly `length` digits counts as an ID number, as `loneCnic` reads a
+ * CNIC: never right after "+" or inside a longer run. When `bare`, it counts when its line is
+ * `named` (holds the number's name), and otherwise unless a word for another number is the
+ * nearest label before it. When not `bare`, it counts only on a `named` line, and not when a word
+ * for another number is nearer.
+ */
+function loneId(
+  length: number,
+  named: (line: string) => boolean,
+  bare: boolean,
+): (digits: string, run: Run, value: string) => boolean {
+  return (_digits, run, value) => {
+    if (value[run.start - 1] === '+') return false;
+    if (run.digits.length !== length) return false;
+    const { line, before } = lineOf(run, value);
+    const known = named(line);
+    if (bare && known) return true;
+    if (!bare && !known) return false;
+    return !namesOtherNumber(before);
+  };
+}
+
+/** Whether a line names one of Bangladesh's numbers. */
+const namesBdNumber = (line: string) => BD_LABEL.test(line) || namesTin(line);
+/**
+ * Bangladesh's 10-, 12- and 13-digit numbers: refused only with their name on the line (bare
+ * ones are too common), unless a word for another number is nearer. A bare 13-digit one starting
+ * 1 to 8 is already refused as a CNIC.
+ */
+const labelledBd = (length: number) => loneId(length, namesBdNumber, false);
+
+/**
  * Each ID number by its length, the check its digits pass, and its own country's phones. `pack`
  * marks the shapes of this plan's packs, which certification numbers aren't checked against.
  */
@@ -1149,6 +1307,8 @@ const ID_NUMBERS: readonly {
   grouped: boolean;
   phones: readonly RegExp[];
   pack: boolean;
+  /** How a window must be written to count, beyond its digits' check. */
+  written?: (digits: string, run: Run, value: string) => boolean;
 }[] = [
   { length: 12, check: aadhaar, grouped: false, phones: PHONE_SHAPES.in, pack: false },
   { length: 11, check: cpf, grouped: false, phones: PHONE_SHAPES.br, pack: true },
@@ -1156,6 +1316,33 @@ const ID_NUMBERS: readonly {
   { length: 12, check: cccd, grouped: true, phones: PHONE_SHAPES.vn, pack: true },
   { length: 14, check: egyptId, grouped: true, phones: PHONE_SHAPES.eg, pack: true },
   { length: 16, check: nik, grouped: true, phones: PHONE_SHAPES.id, pack: true },
+  {
+    length: 13,
+    check: cnic,
+    grouped: true,
+    phones: [...PHONE_SHAPES.pk, ...PHONE_SHAPES.bd],
+    pack: true,
+    written: loneCnic,
+  },
+  // Bangladesh: the 17-digit NID or birth registration number is refused like a CNIC; the
+  // 10-digit smart card NID or old TIN, the 12-digit e-TIN and the 13-digit NID only next to
+  // their names.
+  {
+    length: 17,
+    check: birthYearFirst,
+    grouped: true,
+    phones: PHONE_SHAPES.bd,
+    pack: true,
+    written: loneId(17, namesBdNumber, true),
+  },
+  ...[10, 12, 13].map((length) => ({
+    length,
+    check: () => true,
+    grouped: true,
+    phones: PHONE_SHAPES.bd,
+    pack: true,
+    written: labelledBd(length),
+  })),
 ];
 
 /** Whether a question or its answer is something Alex never keeps. */
@@ -1179,7 +1366,7 @@ export function isNeverKept(
     yesNo?: boolean;
     /**
      * The answer is a certification or license number from Your details: the shapes of CPF, My
-     * Number, Egypt's ID, NIK and CCCD are common in such numbers, so only US, Indian and card
+     * Number, Egypt's ID, NIK, CCCD and CNIC are common in such numbers, so only US, Indian and card
      * numbers are checked in it.
      */
     certification?: boolean;
@@ -1204,12 +1391,17 @@ export function isNeverKept(
   );
   if (!mine && holdsPan(value)) return true;
   const phones = options.phones ?? [];
+  // A CNIC in its own groups is never a phone, an order number or anything else.
+  if (!options.certification && holdsCnicGroups(value)) return true;
   if (
     ID_NUMBERS.some(
-      ({ length, check, grouped, phones: shapes, pack }) =>
+      ({ length, check, grouped, phones: shapes, pack, written }) =>
         !(pack && options.certification) &&
         [...windows(value, length, grouped)].some(
-          ({ digits, run }) => check(digits) && !phoneNotId(run, value, question, phones, shapes),
+          ({ digits, run }) =>
+            check(digits) &&
+            (written?.(digits, run, value) ?? true) &&
+            !phoneNotId(run, value, question, phones, shapes),
         ),
     )
   )

@@ -1038,3 +1038,43 @@ describe('India, final review fixes', () => {
     ).toEqual({ ok: false, reason: 'never_kept' });
   });
 });
+
+describe('India, the permanent address', () => {
+  const present = item('address', {
+    street: '14 MG Road',
+    city: 'Bengaluru',
+    region: 'Karnataka',
+    postalCode: '560001',
+    country: 'India',
+  });
+  const permanent = item('address', {
+    street: '22 Civil Lines',
+    city: 'Jaipur',
+    region: 'Rajasthan',
+    postalCode: '302006',
+    country: 'India',
+    registered: true,
+  });
+  const others = fullProfile.filter(({ kind }) => kind !== 'address');
+  const resolve = (label: string, items: typeof fullProfile) =>
+    resolveField(
+      { label, type: 'text' },
+      { items, bank: () => null, language: 'en', now: new Date(), jobCountry: 'IN' },
+    );
+
+  it('lets an Indian user mark an address as the permanent one', () => {
+    expect(packFor('IN')!.address).toEqual({ splitNumber: false, registered: true });
+  });
+
+  it('fills "Permanent Address" from the address marked registered, and asks when none is', () => {
+    const filled = resolve('Permanent Address', [...others, present, permanent]);
+    expect(filled.kind).toBe('fill');
+    if (filled.kind === 'fill') {
+      expect(filled.value).toContain('Jaipur');
+      expect(filled.value).not.toContain('Bengaluru');
+    }
+    expect(resolve('Permanent Address', [...others, present]).kind).toBe('ask');
+    const current = resolve('Correspondence Address', [...others, present, permanent]);
+    expect(current.kind === 'fill' && current.value).toContain('14 MG Road');
+  });
+});

@@ -197,6 +197,82 @@ const vietnameseJob = JSON.stringify({
   location: 'Hanoi',
 });
 
+/**
+ * Someone in Lahore whose CNIC still holds an address in Multan. The registered address comes
+ * first in Your details, so a field that took the first address would show the mix-up. The
+ * present address's province is typed in Your details by the test.
+ */
+const pakistaniProfile = [
+  { kind: 'person', data: { firstName: 'Ayesha', lastName: 'Khan' } },
+  { kind: 'email', data: { address: 'ayesha.khan@example.com', primary: true } },
+  { kind: 'phone', data: { number: '+92 300 1234567', primary: true } },
+  {
+    kind: 'address',
+    data: {
+      street: '45 Hussain Agahi Road',
+      city: 'Multan',
+      region: 'Punjab',
+      postalCode: '60000',
+      country: 'PK',
+      registered: true,
+    },
+  },
+  {
+    kind: 'address',
+    data: {
+      street: '12 Main Boulevard, Gulberg III',
+      city: 'Lahore',
+      postalCode: '54660',
+      country: 'PK',
+    },
+  },
+  { kind: 'eeo', data: { gender: 'female', ethnicity: 'asian' } },
+];
+
+const pakistaniJob = JSON.stringify({
+  ...JSON.parse(acmeJob),
+  company: 'Acme Pakistan',
+  location: 'Lahore',
+});
+
+/**
+ * Someone in Dhaka whose NID holds an address in Sylhet. The registered address comes first in
+ * Your details, so a field that took the first address would show the mix-up. The present
+ * address's district is typed in Your details by the test.
+ */
+const bangladeshiProfile = [
+  { kind: 'person', data: { firstName: 'Nusrat', lastName: 'Jahan' } },
+  { kind: 'email', data: { address: 'nusrat.jahan@example.com', primary: true } },
+  { kind: 'phone', data: { number: '+880 1712-345678', primary: true } },
+  {
+    kind: 'address',
+    data: {
+      street: 'Zindabazar Road 7',
+      city: 'Sylhet',
+      region: 'Sylhet',
+      postalCode: '3100',
+      country: 'BD',
+      registered: true,
+    },
+  },
+  {
+    kind: 'address',
+    data: {
+      street: 'House 12, Road 5, Dhanmondi',
+      city: 'Dhaka',
+      postalCode: '1205',
+      country: 'BD',
+    },
+  },
+  { kind: 'eeo', data: { gender: 'female', ethnicity: 'asian' } },
+];
+
+const bangladeshiJob = JSON.stringify({
+  ...JSON.parse(acmeJob),
+  company: 'Acme Bangladesh',
+  location: 'Dhaka',
+});
+
 /** Your details, a resume, a job in another country, and its documents approved. */
 async function documentsApproved(
   page: Page,
@@ -232,6 +308,8 @@ const brazil = { profile: brazilianProfile, job: brazilianJob, code: 'br' };
 const egypt = { profile: egyptianProfile, job: egyptianJob, code: 'eg' };
 const indonesia = { profile: indonesianProfile, job: indonesianJob, code: 'id' };
 const vietnam = { profile: vietnameseProfile, job: vietnameseJob, code: 'vn' };
+const pakistan = { profile: pakistaniProfile, job: pakistaniJob, code: 'pk' };
+const bangladesh = { profile: bangladeshiProfile, job: bangladeshiJob, code: 'bd' };
 
 test.describe('Japan', () => {
   test('fills a Japanese form and leaves ID and sensitive fields', async ({ launch }) => {
@@ -683,6 +761,203 @@ test.describe('Vietnam', () => {
     expect(site.state.forms.vn.thuongTru).toContain('Vinh');
     expect(site.state.forms.vn.thuongTru).not.toContain('Phố Huế');
     expect(site.state.forms.vn.sdt?.replace(/\D/g, '')).toContain('912345678');
+    expect(site.state.submitted).toBe(false);
+    // Nothing was drafted, so no model saw the form.
+    expect(models.chats.length - before).toBe(0);
+  });
+});
+
+test.describe('Pakistan', () => {
+  test('fills the present and CNIC addresses apart and leaves ID and sensitive fields', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    // The province, which Pakistani forms ask for apart, typed in Your details.
+    await page.evaluate(async (items) => {
+      await window.api.settings.set({ home_country: 'PK' });
+      for (const item of items) await window.api.personal.add(item as never);
+    }, pakistaniProfile);
+    await page
+      .getByRole('navigation', { name: 'Main' })
+      .getByRole('button', { name: 'Your details' })
+      .click();
+    await page
+      .getByRole('region', { name: 'Home address', exact: true })
+      .getByRole('textbox', { name: 'Province' })
+      .fill('Punjab');
+    await expect
+      .poll(() => page.evaluate(() => window.api.personal.list()))
+      .toEqual(
+        expect.arrayContaining([
+          expect.objectContaining({
+            kind: 'address',
+            data: expect.objectContaining({ city: 'Lahore', region: 'Punjab' }),
+          }),
+        ]),
+      );
+    // No reputable source says Pakistani resumes hold a photo or date of birth: no note.
+    await documentsApproved(page, { ...pakistan, profile: [] }, async () => {
+      await expect(page.getByTestId('country-conventions')).toHaveCount(0);
+    });
+    const before = models.chats.length;
+    const apply = page.getByRole('region', { name: 'Apply' });
+    await apply.getByRole('button', { name: 'Apply for this job' }).click();
+    await apply.getByRole('button', { name: 'Fill it for me' }).click();
+
+    await expect(apply).toContainText('Alex stopped before sending.', { timeout: 120_000 });
+    const table = apply.getByRole('table');
+    for (const value of [
+      'Ayesha Khan',
+      'ayesha.khan@example.com',
+      '12 Main Boulevard, Gulberg III',
+      'Lahore',
+      '45 Hussain Agahi Road',
+    ]) {
+      await expect(table).toContainText(value);
+    }
+    const yourself = apply.getByRole('list', { name: 'Fill these in yourself before you send' });
+    await expect(yourself.getByRole('listitem')).toHaveText([
+      'CNIC Number',
+      "Father's/Husband's Name",
+      'Domicile',
+      'Religion',
+      'Date of Birth',
+    ]);
+    for (const theme of ['light', 'dark'] as const) {
+      await showTheme(page, theme);
+      expect(await violationsOn(page), theme).toEqual([]);
+    }
+    await page.evaluate(() => window.api.settings.set({ ui_language: 'ar' }));
+    await expect.poll(() => page.evaluate(() => document.documentElement.dir)).toBe('rtl');
+    await expect(
+      page.getByRole('main').getByRole('listitem').filter({ hasText: 'CNIC Number' }),
+    ).toBeVisible();
+    for (const theme of ['light', 'dark'] as const) {
+      await showTheme(page, theme);
+      expect(await violationsOn(page), `${theme}, right to left`).toEqual([]);
+    }
+
+    // What the form in the browser holds: where the person lives in the present-address fields,
+    // the address on the CNIC in the permanent one, and nothing for the person's own.
+    await expect.poll(() => site.state.forms.pk.permanent).toContain('45 Hussain Agahi Road');
+    expect(site.state.forms.pk).toMatchObject({
+      name: 'Ayesha Khan',
+      email: 'ayesha.khan@example.com',
+      present: '12 Main Boulevard, Gulberg III',
+      city: 'Lahore',
+      province: 'Punjab',
+      postal: '54660',
+      cnic: '',
+      father: '',
+      domicile: '',
+      religion: '',
+      dob: '',
+    });
+    expect(site.state.forms.pk.permanent).toContain('Multan');
+    expect(site.state.forms.pk.permanent).toContain('60000');
+    expect(site.state.forms.pk.permanent).not.toContain('Gulberg');
+    expect(site.state.forms.pk.mobile?.replace(/\D/g, '')).toContain('3001234567');
+    expect(site.state.submitted).toBe(false);
+    // Nothing was drafted, so no model saw the form.
+    expect(models.chats.length - before).toBe(0);
+  });
+});
+
+test.describe('Bangladesh', () => {
+  test('fills the present and NID addresses apart and leaves ID and sensitive fields', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    // The district, which Bangladeshi forms ask for apart, typed in Your details.
+    await page.evaluate(async (items) => {
+      await window.api.settings.set({ home_country: 'BD' });
+      for (const item of items) await window.api.personal.add(item as never);
+    }, bangladeshiProfile);
+    await page
+      .getByRole('navigation', { name: 'Main' })
+      .getByRole('button', { name: 'Your details' })
+      .click();
+    await page
+      .getByRole('region', { name: 'Home address', exact: true })
+      .getByRole('textbox', { name: 'District' })
+      .fill('Dhaka');
+    await expect
+      .poll(() => page.evaluate(() => window.api.personal.list()))
+      .toEqual(
+        expect.arrayContaining([
+          expect.objectContaining({
+            kind: 'address',
+            data: expect.objectContaining({ city: 'Dhaka', region: 'Dhaka' }),
+          }),
+        ]),
+      );
+    // No reputable source settles a photo or date of birth on Bangladeshi resumes: no note.
+    await documentsApproved(page, { ...bangladesh, profile: [] }, async () => {
+      await expect(page.getByTestId('country-conventions')).toHaveCount(0);
+    });
+    const before = models.chats.length;
+    const apply = page.getByRole('region', { name: 'Apply' });
+    await apply.getByRole('button', { name: 'Apply for this job' }).click();
+    await apply.getByRole('button', { name: 'Fill it for me' }).click();
+
+    await expect(apply).toContainText('Alex stopped before sending.', { timeout: 120_000 });
+    const table = apply.getByRole('table');
+    for (const value of [
+      'Nusrat Jahan',
+      'nusrat.jahan@example.com',
+      'House 12, Road 5, Dhanmondi',
+      '1205',
+      'Zindabazar Road 7',
+    ]) {
+      await expect(table).toContainText(value);
+    }
+    const yourself = apply.getByRole('list', { name: 'Fill these in yourself before you send' });
+    await expect(yourself.getByRole('listitem')).toHaveText([
+      'NID Number',
+      "Father's Name",
+      "Mother's Name",
+      'Religion',
+      'Date of Birth',
+      'Home District',
+    ]);
+    for (const theme of ['light', 'dark'] as const) {
+      await showTheme(page, theme);
+      expect(await violationsOn(page), theme).toEqual([]);
+    }
+    await page.evaluate(() => window.api.settings.set({ ui_language: 'ar' }));
+    await expect.poll(() => page.evaluate(() => document.documentElement.dir)).toBe('rtl');
+    await expect(
+      page.getByRole('main').getByRole('listitem').filter({ hasText: 'NID Number' }),
+    ).toBeVisible();
+    for (const theme of ['light', 'dark'] as const) {
+      await showTheme(page, theme);
+      expect(await violationsOn(page), `${theme}, right to left`).toEqual([]);
+    }
+
+    // What the form in the browser holds: where the person lives in the present-address fields,
+    // with the district typed in Your details, the address on the NID in the permanent one,
+    // and nothing for the person's own.
+    await expect.poll(() => site.state.forms.bd.permanent).toContain('Zindabazar Road 7');
+    expect(site.state.forms.bd).toMatchObject({
+      name: 'Nusrat Jahan',
+      email: 'nusrat.jahan@example.com',
+      district: 'Dhaka',
+      postCode: '1205',
+      nid: '',
+      father: '',
+      mother: '',
+      religion: '',
+      dob: '',
+      homeDistrict: '',
+    });
+    expect(site.state.forms.bd.present).toContain('House 12, Road 5, Dhanmondi');
+    expect(site.state.forms.bd.present).not.toContain('Zindabazar');
+    expect(site.state.forms.bd.permanent).toContain('Sylhet');
+    expect(site.state.forms.bd.permanent).toContain('3100');
+    expect(site.state.forms.bd.permanent).not.toContain('Dhanmondi');
+    expect(site.state.forms.bd.mobile?.replace(/\D/g, '')).toContain('1712345678');
     expect(site.state.submitted).toBe(false);
     // Nothing was drafted, so no model saw the form.
     expect(models.chats.length - before).toBe(0);

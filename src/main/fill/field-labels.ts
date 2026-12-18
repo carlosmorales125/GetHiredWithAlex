@@ -50,7 +50,7 @@ type ReadingKey = (typeof READING_KEYS)[number];
 
 /**
  * The parts of an address some countries' forms ask for on their own: the house number and the
- * complement (Brazil, Japan), and the address as registered (Indonesia, Vietnam). English and the
+ * complement (Brazil, Japan), and the address as registered (Indonesia, Vietnam, Pakistan). English and the
  * languages of those countries have labels.
  */
 export const ADDRESS_PART_KEYS = ['streetNumber', 'unit', 'registeredAddress'] as const;
@@ -90,10 +90,20 @@ const en: Labels = {
     'apartment number',
     'apartment, suite, etc.',
   ],
-  registeredAddress: ['registered address', 'address as registered'],
+  // Pakistan's, Bangladesh's (and India's) "Permanent address" is the one on the ID card; the
+  // present or postal address is where the person lives.
+  registeredAddress: [
+    'registered address',
+    'address as registered',
+    'permanent address',
+    'address as per cnic',
+    'address as per nid',
+  ],
   city: ['city', 'town'],
-  area: ['neighborhood', 'district', 'suburb', 'locality'],
-  region: ['state', 'province', 'region', 'state/province'],
+  area: ['neighborhood', 'suburb', 'locality'],
+  // "District" is read as the region, Bangladesh's level under the division; where the job
+  // country's addresses have a state or an area of their own, `resolve` fills it from the area.
+  region: ['state', 'province', 'region', 'state/province', 'district'],
   postalCode: [
     'zip code',
     'zip',
@@ -564,9 +574,11 @@ const ur: Labels = {
   preferredName: ['پسندیدہ نام'],
   email: ['ای میل', 'ای میل ایڈریس'],
   phone: ['فون نمبر', 'فون', 'موبائل نمبر'],
-  street: ['پتہ', 'گلی'],
+  street: ['پتہ', 'گلی', 'موجودہ پتہ', 'رہائشی پتہ', 'ڈاک کا پتہ'],
+  // The permanent address, on the CNIC.
+  registeredAddress: ['مستقل پتہ', 'شناختی کارڈ کے مطابق پتہ'],
   city: ['شہر'],
-  area: ['محلہ', 'علاقہ'],
+  area: ['محلہ', 'علاقہ', 'ضلع', 'تحصیل'],
   region: ['صوبہ', 'ریاست'],
   postalCode: ['پوسٹل کوڈ', 'زپ کوڈ', 'پن کوڈ', 'پنکوڈ'],
   country: ['ملک'],
@@ -672,11 +684,14 @@ const bn: Labels = {
   preferredName: ['পছন্দের নাম', 'ডাকনাম'],
   email: ['ইমেল', 'ইমেইল', 'ইমেল ঠিকানা'],
   phone: ['ফোন নম্বর', 'ফোন', 'মোবাইল নম্বর'],
-  street: ['ঠিকানা', 'রাস্তা'],
+  street: ['ঠিকানা', 'রাস্তা', 'বর্তমান ঠিকানা', 'যোগাযোগের ঠিকানা'],
+  // Bangladesh's permanent address, on the NID.
+  registeredAddress: ['স্থায়ী ঠিকানা'],
   city: ['শহর'],
   area: ['এলাকা', 'মহল্লা', 'থানা'],
-  region: ['রাজ্য', 'বিভাগ', 'প্রদেশ'],
-  postalCode: ['পোস্টাল কোড', 'পিন কোড', 'ডাক কোড', 'পিনকোড'],
+  // জেলা (district), as "District" in English.
+  region: ['রাজ্য', 'বিভাগ', 'প্রদেশ', 'জেলা'],
+  postalCode: ['পোস্টাল কোড', 'পিন কোড', 'ডাক কোড', 'পিনকোড', 'পোস্ট কোড', 'পোস্টকোড'],
   country: ['দেশ'],
   linkedin: ['লিংকডইন', 'linkedin'],
   github: ['github'],
@@ -1134,21 +1149,68 @@ export function asksWholeAddress(label: string): boolean {
  * whatever words come between: "Alamat lengkap sesuai KTP", "Địa chỉ theo CCCD".
  */
 const REGISTERED_WORDS: Partial<Record<LanguageCode, readonly string[]>> = {
-  en: ['registered', 'id card'],
+  en: ['registered', 'id card', 'cnic', 'nid'],
   id: ['ktp', 'e-ktp', 'kartu identitas', 'identitas', 'kartu tanda penduduk'],
   vi: ['thường trú', 'căn cước', 'cccd', 'cmnd', 'hộ khẩu'],
+  ur: ['شناختی کارڈ'],
+  bn: ['এনআইডি', 'জাতীয় পরিচয়পত্র'],
 };
-const asksRegistered = (text: string, language: LanguageCode) =>
+/**
+ * "Permanent": the address on the ID card only where the job country's forms ask for one
+ * (`address.registered`: India, Pakistan, Bangladesh). Elsewhere, as on US campus forms, the
+ * permanent address is the home one.
+ */
+const PERMANENT_WORDS: Partial<Record<LanguageCode, readonly string[]>> = {
+  en: ['permanent'],
+  ur: ['مستقل'],
+  bn: ['স্থায়ী'],
+};
+const holdsAnyOf = (
+  text: string,
+  language: LanguageCode,
+  table: Partial<Record<LanguageCode, readonly string[]>>,
+) =>
   [language, 'en' as const]
-    .flatMap((code) => REGISTERED_WORDS[code] ?? [])
+    .flatMap((code) => table[code] ?? [])
     .some((word) => holds(text, normalizeLabel(word)));
+const asksRegistered = (text: string, language: LanguageCode, permanentToo = true) =>
+  holdsAnyOf(text, language, REGISTERED_WORDS) ||
+  (permanentToo && holdsAnyOf(text, language, PERMANENT_WORDS));
 
 /**
  * Whether a field asks about the address on the ID card or residence record ("Kota sesuai KTP",
- * "Phường/Xã theo CCCD"): its part then comes only from the address marked as registered.
+ * "Phường/Xã theo CCCD"): its part then comes only from the address marked as registered. With
+ * `registers` false (the job country's forms ask for no registered address), "permanent" alone
+ * doesn't count.
  */
-export function asksRegisteredAddress(label: string, language: LanguageCode = 'en'): boolean {
-  return asksRegistered(normalizeLabel(label), language);
+export function asksRegisteredAddress(
+  label: string,
+  language: LanguageCode = 'en',
+  registers = true,
+): boolean {
+  return asksRegistered(normalizeLabel(label), language, registers);
+}
+
+/** Words that ask for a number: "NID Number", "CNIC No.", "NID #", নম্বর, نمبر. */
+const ID_NUMBER = /(?<![\p{L}\p{N}])(?:number|no|nr|num)(?![\p{L}\p{N}])|#|নম্বর|নং|نمبر|نمبرز/u;
+
+/**
+ * Whether a label asks for the address on an ID card ("Address as per NID", "এনআইডি অনুযায়ী
+ * ঠিকানা") and no number: the ID check lets it through, though it names the card.
+ */
+export function asksCardAddress(label: string, language: LanguageCode = 'en'): boolean {
+  return (
+    labelKey(label, language) === 'registeredAddress' && !ID_NUMBER.test(normalizeLabel(label))
+  );
+}
+
+/** Words for a district, which `labelKey` reads as the region. */
+const DISTRICT_WORDS = ['district', 'জেলা'].map(normalizeLabel);
+
+/** Whether a field asks for the district ("District", জেলা). */
+export function namesDistrict(label: string): boolean {
+  const text = normalizeLabel(label);
+  return DISTRICT_WORDS.some((word) => holds(text, word));
 }
 
 /** Street-level fields: a street and number together, or a registered address, read rightly. */

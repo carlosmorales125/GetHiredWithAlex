@@ -1,7 +1,7 @@
 import type { LanguageCode } from '@shared/languages';
-import type { CountryCode, CountryPack } from '@shared/countries';
+import { COUNTRY_PACKS, type CountryCode, type CountryPack } from '@shared/countries';
 import { familyFirst, orderedName, toHiragana, toKatakana } from '@shared/countries/person-name';
-import { ADDRESS_COUNTRIES } from '@shared/countries/address';
+import { ADDRESS_COUNTRIES, addressLayout } from '@shared/countries/address';
 import { addressLine, streetAndNumber } from '@shared/countries/address-line';
 import { countryName } from '@shared/countries/home';
 import { countryCodeOf } from '@shared/countries/names';
@@ -15,6 +15,7 @@ import {
   fieldKey,
   holds,
   labelKey,
+  namesDistrict,
   namesHouseNumber,
   normalizeLabel,
   YES_NO,
@@ -244,7 +245,9 @@ function lookUp(
   // A part of the address on the ID card ("Kota sesuai KTP") comes only from the address marked
   // as registered; with none, it is asked. Any other address field takes where the person lives:
   // the address not marked registered, else the only one.
-  const registeredOnly = ADDRESS_PART_FIELDS.has(key) && asksRegisteredAddress(label, language);
+  const registeredOnly =
+    ADDRESS_PART_FIELDS.has(key) &&
+    asksRegisteredAddress(label, language, registersAddress(profile.jobCountry, profile.packs));
   const addresses = ofKind(items, 'address');
   const address = registeredOnly
     ? addresses.find(({ data }) => data.registered)
@@ -557,6 +560,53 @@ export function unusableAnswer(question: string, answer: string): boolean {
   );
 }
 
+/** Whether the job country's forms ask for the address on the ID card apart (its pack says so). */
+function registersAddress(
+  jobCountry: CountryCode | null,
+  packs: Readonly<Record<CountryCode, CountryPack>> = COUNTRY_PACKS,
+): boolean {
+  return (
+    jobCountry !== null &&
+    Object.hasOwn(packs, jobCountry) &&
+    packs[jobCountry]!.address.registered === true
+  );
+}
+
+/**
+ * "Permanent Address" is the street, from where the person lives, on forms of a country that asks
+ * for no registered address (the US, Britain, an unknown country). A label that names the ID card
+ * or a registered address ("Address as per CNIC") still asks for the one marked registered.
+ */
+function registeredKey(
+  key: FieldKey | null,
+  label: string,
+  language: LanguageCode,
+  profile: Pick<Profile, 'jobCountry' | 'packs'>,
+): FieldKey | null {
+  if (key !== 'registeredAddress' || registersAddress(profile.jobCountry, profile.packs))
+    return key;
+  return asksRegisteredAddress(label, language, false) ? key : 'street';
+}
+
+/**
+ * "District" (জেলা) is the region where the job country's address layout calls its region a
+ * district (Bangladesh, whose districts come under its divisions), or has neither a region nor an
+ * area field: Britain, Germany, France, Kenya, Sri Lanka, Nepal, Singapore, Saudi Arabia and the
+ * like. Where the layout has one of them, as in India, Pakistan, China or Korea, or for an
+ * unknown country (the generic layout has a region), it is the area.
+ */
+function districtKey(
+  key: FieldKey | null,
+  label: string,
+  jobCountry: CountryCode | null,
+): FieldKey | null {
+  if (key !== 'region' || !namesDistrict(label)) return key;
+  const layout = addressLayout(jobCountry ?? '');
+  const fields = layout.rows.flat();
+  if (fields.includes('region') && layout.labels.region === 'district') return 'region';
+  return fields.includes('region') || fields.includes('area') ? 'area' : 'region';
+}
+
 /**
  * The answer to one form field, and where it came from: Your details, then saved answers, then
  * the user's own open-ended answers. Long open questions get a draft; anything else is asked.
@@ -576,7 +626,11 @@ export function resolveField(field: FormField, profile: Profile): Resolution {
   if (sensitive && !(eeoKey && EEO_KEYS.has(eeoKey) && !holdsOtherSensitive(field.label)))
     return { kind: 'yourself', reason: 'sensitive' };
   const label = normalizeLabel(field.label);
-  const key = labelKey(field.label, language);
+  const key = districtKey(
+    registeredKey(labelKey(field.label, language), field.label, language, profile),
+    field.label,
+    profile.jobCountry,
+  );
   if (key) {
     const found = lookUp(key, items, label, profile.now ?? new Date(), language, profile);
     if (found) return fit(field, key, found, language);

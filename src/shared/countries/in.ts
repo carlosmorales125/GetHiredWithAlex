@@ -243,7 +243,9 @@ export const IN_PACK: CountryPack = {
   ],
   familyFirstLanguages: [],
   nameReading: false,
-  address: { splitNumber: false, registered: false },
+  // Forms ask for the permanent address beside the present or correspondence one: the person may
+  // mark one address as permanent (registered), which only those fields take.
+  address: { splitNumber: false, registered: true },
   usEqualOpportunity: false,
   // 'common' is unsourced: no readable source was found on 2026-12-16. It only shows the review's
   // note, which makes no claim about the country; it never leaves a spot in the resume.

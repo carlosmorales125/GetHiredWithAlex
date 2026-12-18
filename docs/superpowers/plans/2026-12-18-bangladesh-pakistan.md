@@ -154,3 +154,22 @@ Then, as in Task 3: `CLAUDE.md` (Bangladesh pack; bn is finished), the post `ale
 - A bare 10- or 13-digit number is not refused as a Bangladeshi NID without an ID label; the 13-digit CNIC is, because it has its own dashed form and Pakistani phone numbers have 11 digits (or 12 with 92).
 
 ## Release checklists (Carlos)
+
+### Pakistan
+- After Vietnam's release (Pakistan's post says it is the eighth country, after the US, India, Japan, Brazil, Egypt, Indonesia and Vietnam): set `draft: false` in the 18 `alex-in-pakistan.md` files.
+- Change the FAQ answer about countries (`site/src/i18n/<code>.json`) to name Pakistan too, in 18 languages.
+- Confirm the blog tags `privacy` and `resumes`.
+- Confirm there is no review note for Pakistan: its pack says `photo: 'avoid'`, `dateOfBirth: 'avoid'`, since only commercial CV guides and government templates (NACTA) speak of them; the post says the review adds no note and why. If a reputable source turns up, change both to `'common'` and the post with them.
+- With Pakistan (or India, which now has `address.registered` too) as home country, try both forms in Your details: typing the CNIC address in "Address on your ID card", and marking the home address as on the card.
+- Before setting `verified: true` in `pk.ts`: someone who lives in Pakistan checks the English and Urdu labels (CNIC, NICOP and B-Form, NTN, father's or husband's name, S/O D/O W/O, domicile, quota, religion, sect, caste, Hafiz-e-Quran, present and permanent address) on real forms, such as Rozee.pk's, Mustakbil's and FPSC's, and reads the NADRA, FPSC and MoITT (draft Personal Data Protection Bill) pages that Alex's research couldn't read automatically.
+- By hand: "Fill it for me" on a real Pakistani application form (English and Urdu labels), with a present address and a different CNIC address saved in Your details, and an exported resume for a Lahore job on A4.
+
+### Bangladesh
+- After Pakistan's release (Bangladesh's post says it is the ninth country, after the US, India, Japan, Brazil, Egypt, Indonesia, Vietnam and Pakistan): translate the post (`pnpm blog:translate alex-in-bangladesh`), then set `draft: false` in the 18 `alex-in-bangladesh.md` files.
+- Change the FAQ answer about countries (`site/src/i18n/<code>.json`) to name Bangladesh too, in 18 languages.
+- Confirm the blog tags `privacy` and `resumes`.
+- Confirm there is no review note for Bangladesh: its pack says `photo: 'avoid'`, `dateOfBirth: 'avoid'`, since only sample CVs (Daffodil International University's) and a commercial résumé builder speak of personal details; the post says the review adds no note and why. If a reputable source turns up, change both to `'common'` and the post with them.
+- Your details' Bangladeshi address form asks for the district (free text, kept as the region; `FORM_OVERRIDES` in `src/shared/countries/address.ts`, while written addresses keep the bundled format), and "District" fields fill from it. The post claims only the city and post code; if the district is wanted there, add it (the post is near its 1,500-word cap). Consider offering the 64 districts as a list.
+- With Bangladesh as home country, try both forms in Your details: typing the NID address in "Address on your ID card", and marking the home address as on the card.
+- Before setting `verified: true` in `bd.ts`: someone who lives in Bangladesh checks the English and Bengali labels (NID, birth registration, e-TIN, TIN and BIN, father's and mother's names, home district, freedom fighter and other quotas, religion, present and permanent address, District, Post Code) on real forms, such as Bdjobs', Chakri's and BPSC's (Teletalk), and reads the Election Commission (nidw.gov.bd), NBR and BPSC pages that Alex's research couldn't read automatically, and the gazetted Personal Data Protection Ordinance.
+- By hand: "Fill it for me" on a real Bangladeshi application form (English and Bengali labels), with a present address and a different NID address saved in Your details, and an exported resume for a Dhaka job on A4.

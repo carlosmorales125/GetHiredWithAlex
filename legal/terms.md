@@ -39,7 +39,7 @@ Don't use Alex to:
 - send applications in bulk without reading them, or spam employers;
 - break a job site's terms, the law, or anyone's rights.
 
-## 6. Tips ("Buy Me a Coffee")
+## 6. Tips ("Support Alex")
 
 Alex is free, and every feature stays free. You can choose to send Quanhex a tip through the payment provider's page (Stripe). Tips are **voluntary**, are **not donations** (Quanhex LLC isn't a charity, so they aren't tax-deductible), **don't buy any goods, services or features**, and are **non-refundable**, except where the law requires a refund.
 

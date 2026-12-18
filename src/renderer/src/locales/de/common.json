@@ -51,8 +51,8 @@
   "support": {
     "link": "Den Entwickler unterstützen",
     "bannerTitle": "Danke, dass Sie Alex nutzen",
-    "bannerText": "Sie haben mit Alex {count, plural, one {# Bewerbung} other {# Bewerbungen}} gesendet. Alex ist kostenlos; wenn Alex Ihnen geholfen hat, können Sie dem Entwickler einen Kaffee spendieren.",
-    "button": "Einen Kaffee spendieren",
+    "bannerText": "Sie haben mit Alex {count, plural, one {# Bewerbung} other {# Bewerbungen}} gesendet. Alex ist kostenlos; wenn Alex Ihnen geholfen hat, können Sie Alex mit einem Trinkgeld unterstützen.",
+    "button": "Alex unterstützen",
     "later": "Nicht jetzt",
     "never": "Nicht mehr anzeigen"
   }

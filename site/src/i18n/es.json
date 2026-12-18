@@ -30,7 +30,7 @@
     "accessibility": "Accesibilidad",
     "changelog": "Historial de cambios",
     "contact": "Contacto: {email}",
-    "coffee": "Invítame a un café",
+    "coffee": "Apoya a Alex",
     "copyright": "© {year} Quanhex LLC"
   },
   "home": {
@@ -91,7 +91,7 @@
     },
     "support": {
       "title": "Gratis, y con el apoyo de quienes usan Alex",
-      "text": "Alex no tiene anuncios, ni suscripciones, ni funciones de pago. Si te ayuda, puedes invitar a un café al desarrollador.",
+      "text": "Alex no tiene anuncios, ni suscripciones, ni funciones de pago. Si te ayuda, puedes apoyar a Alex con una propina.",
       "button": "Apoya a Alex"
     }
   },
@@ -264,9 +264,9 @@
   },
   "support": {
     "title": "Apoya a Alex",
-    "lead": "Alex es gratis, sin anuncios y sin funciones de pago. Si te ayuda, puedes invitar a un café al desarrollador. Una propina no desbloquea nada; Alex es igual para todo el mundo.",
-    "coffeeTitle": "Invítame a un café",
-    "amount": "Invítame a un café ({amount})",
+    "lead": "Alex es gratis, sin anuncios y sin funciones de pago. Si te ayuda, puedes apoyar a Alex con una propina. Una propina no desbloquea nada; Alex es igual para todo el mundo.",
+    "coffeeTitle": "Envía una propina",
+    "amount": "Propina de {amount}",
     "custom": "Elige el importe",
     "stripe": "Pagas en la página de Stripe. Ni Alex ni este sitio ven nunca los datos de tu tarjeta.",
     "notReady": "Las propinas se abren pronto.",

@@ -51,8 +51,8 @@
   "support": {
     "link": "Apoya al desarrollador",
     "bannerTitle": "Gracias por usar Alex",
-    "bannerText": "Has enviado {count, plural, one {# solicitud} other {# solicitudes}} con Alex. Alex es gratis; si te ayudó, puedes invitar a un café al desarrollador.",
-    "button": "Invítame a un café",
+    "bannerText": "Has enviado {count, plural, one {# solicitud} other {# solicitudes}} con Alex. Alex es gratis; si te ayudó, puedes apoyar a Alex con una propina.",
+    "button": "Apoya a Alex",
     "later": "Ahora no",
     "never": "No volver a mostrar"
   }

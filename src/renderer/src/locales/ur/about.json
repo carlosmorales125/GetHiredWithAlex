@@ -9,9 +9,9 @@
   "legalTitle": "قانونی معلومات",
   "license": "Alex مفت سافٹ ویئر ہے، جو GNU Affero General Public License، ورژن 3 کے تحت شیئر کیا گیا ہے۔",
   "supportTitle": "Alex کا ساتھ دیں",
-  "support": "Alex مفت ہے۔ اگر اس سے ملازمت کی تلاش میں آپ کو مدد ملی، تو آپ ڈویلپر کو ایک کافی پلا سکتے ہیں۔",
-  "supportButton": "ایک کافی پلائیں",
-  "supportAmount": "ایک کافی پلائیں ({amount})",
+  "support": "Alex مفت ہے۔ اگر اس سے ملازمت کی تلاش میں آپ کو مدد ملی، تو آپ ٹپ دے کر Alex کا ساتھ دے سکتے ہیں۔",
+  "supportButton": "Alex کا ساتھ دیں",
+  "supportAmount": "{amount} کی ٹپ دیں",
   "supportCustom": "اپنی مرضی کی رقم چنیں",
   "supportNote": "آپ کے براؤزر میں Stripe کا ادائیگی کا صفحہ کھلتا ہے۔ ٹپ دینا اختیاری ہے اور اس سے کچھ بھی ان لاک نہیں ہوتا: ہر فیچر مفت ہی رہتا ہے۔"
 }

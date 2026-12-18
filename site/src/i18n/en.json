@@ -30,7 +30,7 @@
     "accessibility": "Accessibility",
     "changelog": "Changelog",
     "contact": "Contact: {email}",
-    "coffee": "Buy Me a Coffee",
+    "coffee": "Support Alex",
     "copyright": "© {year} Quanhex LLC"
   },
   "home": {
@@ -91,7 +91,7 @@
     },
     "support": {
       "title": "Free, and supported by people who use it",
-      "text": "Alex has no ads, no subscriptions and no paid features. If it helps you, you can buy the developer a coffee.",
+      "text": "Alex has no ads, no subscriptions and no paid features. If it helps you, you can support Alex with a tip.",
       "button": "Support Alex"
     }
   },
@@ -264,9 +264,9 @@
   },
   "support": {
     "title": "Support Alex",
-    "lead": "Alex is free, with no ads and no paid features. If it helps you, you can buy the developer a coffee. A tip unlocks nothing; Alex stays the same for everyone.",
-    "coffeeTitle": "Buy Me a Coffee",
-    "amount": "Buy Me a Coffee ({amount})",
+    "lead": "Alex is free, with no ads and no paid features. If it helps you, you can support Alex with a tip. A tip unlocks nothing; Alex stays the same for everyone.",
+    "coffeeTitle": "Send a tip",
+    "amount": "Tip {amount}",
     "custom": "Choose your amount",
     "stripe": "You pay on Stripe's page. Alex and this site never see your card details.",
     "notReady": "Tips open soon.",

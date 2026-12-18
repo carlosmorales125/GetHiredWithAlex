@@ -51,8 +51,8 @@
   "support": {
     "link": "Ủng hộ nhà phát triển",
     "bannerTitle": "Cảm ơn bạn đã dùng Alex",
-    "bannerText": "Bạn đã gửi {count, plural, other {# đơn ứng tuyển}} bằng Alex. Alex miễn phí; nếu Alex có ích, bạn có thể mời nhà phát triển một ly cà phê.",
-    "button": "Mời tôi một ly cà phê",
+    "bannerText": "Bạn đã gửi {count, plural, other {# đơn ứng tuyển}} bằng Alex. Alex miễn phí; nếu Alex có ích, bạn có thể gửi tiền ủng hộ Alex.",
+    "button": "Ủng hộ Alex",
     "later": "Để sau",
     "never": "Không hiện lại"
   }

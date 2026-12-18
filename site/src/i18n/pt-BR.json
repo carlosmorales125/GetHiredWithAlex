@@ -30,7 +30,7 @@
     "accessibility": "Acessibilidade",
     "changelog": "Histórico de versões",
     "contact": "Contato: {email}",
-    "coffee": "Me paga um café",
+    "coffee": "Apoie o Alex",
     "copyright": "© {year} Quanhex LLC"
   },
   "home": {
@@ -91,7 +91,7 @@
     },
     "support": {
       "title": "Gratuito e apoiado por quem usa",
-      "text": "O Alex não tem anúncios, assinaturas nem recursos pagos. Se o Alex ajudar você, você pode pagar um café para o desenvolvedor.",
+      "text": "O Alex não tem anúncios, assinaturas nem recursos pagos. Se o Alex ajudar você, você pode apoiar o Alex com uma contribuição.",
       "button": "Apoie o Alex"
     }
   },
@@ -264,9 +264,9 @@
   },
   "support": {
     "title": "Apoie o Alex",
-    "lead": "O Alex é gratuito, sem anúncios e sem recursos pagos. Se o Alex ajudar você, você pode pagar um café para o desenvolvedor. Uma contribuição não libera nada; o Alex continua igual para todo mundo.",
-    "coffeeTitle": "Me paga um café",
-    "amount": "Me paga um café ({amount})",
+    "lead": "O Alex é gratuito, sem anúncios e sem recursos pagos. Se o Alex ajudar você, você pode apoiar o Alex com uma contribuição. Uma contribuição não libera nada; o Alex continua igual para todo mundo.",
+    "coffeeTitle": "Envie uma contribuição",
+    "amount": "Contribuir com {amount}",
     "custom": "Escolha o valor",
     "stripe": "Você paga na página da Stripe. O Alex e este site nunca veem os dados do seu cartão.",
     "notReady": "Contribuições em breve.",

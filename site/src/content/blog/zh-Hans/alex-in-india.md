@@ -10,7 +10,7 @@ translationKey: alex-in-india
 translatedFrom:
   language: en
   hash: 53e5decf2025c7bc
-draft: true
+draft: false
 ---
 
 在此之前，Alex的个人信息和表格填写功能都是为美国的求职申请打造的。Alex早就能用印地语、马拉地语、泰卢固语、孟加拉语、乌尔都语或英语撰写你的简历和求职信，但印度的申请表格就是另一回事了。它要的是PIN码而不是ZIP码，还要你从印度自己的列表里选择所在的邦。它可能会问你的离职通知期和CTC。它还经常问一些美国表格从来不问的东西：你的Aadhaar号码、PAN、保留类别，以及你父亲的姓名。

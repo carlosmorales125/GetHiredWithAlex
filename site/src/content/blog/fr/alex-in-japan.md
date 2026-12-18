@@ -10,7 +10,7 @@ translationKey: alex-in-japan
 translatedFrom:
   language: en
   hash: 71ace1d083c0f924
-draft: true
+draft: false
 ---
 
 Alex savait déjà rédiger votre CV et votre lettre de motivation en japonais, mais remplir un formulaire de candidature japonais, c’était une autre histoire. Un formulaire japonais demande votre nom de famille et votre prénom dans des cases séparées, généralement suivis de leur lecture en katakana (セイ et メイ). Il découpe votre adresse en code postal, préfecture, ville, numéro de bloc (番地), et bâtiment et appartement. Et il peut demander ce qu’un formulaire américain ne demande jamais : votre My Number, votre domicile enregistré (本籍), votre date de naissance, une photo.

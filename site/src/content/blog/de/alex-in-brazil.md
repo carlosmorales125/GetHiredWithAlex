@@ -10,7 +10,7 @@ translationKey: alex-in-brazil
 translatedFrom:
   language: en
   hash: 1f1ab4cd4d03f253
-draft: true
+draft: false
 ---
 
 Alex konnte Ihren Lebenslauf und Ihr Anschreiben schon auf brasilianischem Portugiesisch schreiben, aber ein brasilianisches Bewerbungsformular auszufüllen war etwas anderes. Ein brasilianisches Formular teilt Ihre Adresse in CEP (Postleitzahl), Straße (logradouro), Hausnummer (número), Zusatz (complemento), Stadtviertel (bairro), Stadt und Bundesstaat auf. Es fragt nach Ihrer pretensão salarial, also dem Gehalt, das Sie sich wünschen. Und es fragt vielleicht nach Dingen, die ein US-Formular nie wissen will: Ihre CPF und Ihr RG, Ihr nome social, den Namen Ihrer Mutter, Ihre cor/raça (Hautfarbe oder ethnische Zugehörigkeit), ob Sie eine Person mit Behinderung sind (PcD).

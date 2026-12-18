@@ -10,7 +10,7 @@ translationKey: alex-in-brazil
 translatedFrom:
   language: en
   hash: 1f1ab4cd4d03f253
-draft: true
+draft: false
 ---
 
 Alex savait déjà rédiger votre CV et votre lettre de motivation en portugais du Brésil, mais remplir un formulaire de candidature brésilien, c’était une autre histoire. Un formulaire brésilien découpe votre adresse en CEP (code postal), rue (logradouro), numéro de la maison (número), complément (complemento), quartier (bairro), ville et État. Il demande votre pretensão salarial, le salaire que vous souhaitez. Et il peut demander ce qu’un formulaire américain ne demande jamais : votre CPF et votre RG, votre nome social, le nom de votre mère, votre cor/raça (couleur ou race), si vous êtes une personne en situation de handicap (PcD).

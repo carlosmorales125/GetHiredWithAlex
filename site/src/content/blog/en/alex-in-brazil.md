@@ -6,7 +6,7 @@ author: 'Quanhex'
 tags: ['privacy', 'resumes']
 translationKey: 'alex-in-brazil'
 translatedFrom: null
-draft: true
+draft: false
 ---
 
 Alex could already write your resume and cover letter in Brazilian Portuguese, but filling in a Brazilian application form was another matter. A Brazilian form splits your address into a CEP, a street (logradouro), a house number (número), a complement (complemento), a neighborhood (bairro), a city and a state. It asks for your pretensão salarial, the pay you want. And it may ask things a US form never does: your CPF and RG, your nome social, your mother's name, your cor/raça, whether you are a person with a disability (PcD).

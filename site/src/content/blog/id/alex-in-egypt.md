@@ -10,7 +10,7 @@ translationKey: alex-in-egypt
 translatedFrom:
   language: en
   hash: 28cc80a6bf769de1
-draft: true
+draft: false
 ---
 
 Alex sudah bisa menulis CV dan surat lamaran Anda dalam bahasa Arab, tetapi mengisi formulir lamaran Mesir adalah cerita lain. Formulir Mesir biasanya berbahasa Arab, dengan bahasa Arab baku atau ungkapan khas Mesir, dan kadang berbahasa Inggris. Formulir itu menanyakan alamat Anda sampai ke kegubernuran (المحافظة). Dan formulir itu sering menanyakan hal yang tidak pernah ditanyakan formulir AS: nomor identitas nasional Anda (الرقم القومي), nama empat bagian Anda (الاسم رباعي), status wajib militer Anda (موقف التجنيد), dan agama Anda (الديانة).

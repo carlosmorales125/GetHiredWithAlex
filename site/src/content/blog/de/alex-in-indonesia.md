@@ -10,7 +10,7 @@ translationKey: alex-in-indonesia
 translatedFrom:
   language: en
   hash: a2926d2b8148702b
-draft: true
+draft: false
 ---
 
 Alex konnte Ihren Lebenslauf und Ihr Anschreiben schon auf Indonesisch schreiben, aber ein indonesisches Bewerbungsformular auszufüllen war etwas anderes. Indonesische Formulare sind meist auf Indonesisch, manchmal auf Englisch. Sie fragen oft nach zwei Adressen: wo Sie jetzt wohnen (alamat domisili) und die Adresse auf Ihrem Personalausweis (alamat sesuai KTP). Und sie fragen oft nach Dingen, die ein US-Formular nie wissen will: Ihre NIK, Ihre Religion (agama), Ihren Geburtsort und Ihr Geburtsdatum (tempat, tanggal lahir), den Namen Ihrer Mutter (nama ibu kandung), sogar Ihre Körpergröße und Ihre Blutgruppe.

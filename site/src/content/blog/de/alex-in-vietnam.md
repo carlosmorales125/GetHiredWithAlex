@@ -10,7 +10,7 @@ translationKey: alex-in-vietnam
 translatedFrom:
   language: en
   hash: 12607aed3294f825
-draft: true
+draft: false
 ---
 
 Alex konnte Ihren Lebenslauf und Ihr Anschreiben schon auf Vietnamesisch schreiben, aber ein vietnamesisches Bewerbungsformular auszufüllen war etwas anderes. Vietnamesische Formulare sind meist auf Vietnamesisch, manchmal auf Englisch und manchmal ohne Akzente geschrieben. Sie nennen Ihren Familiennamen zuerst („Nguyễn Văn An“). Sie fragen oft nach zwei Adressen: wo Sie jetzt wohnen (chỗ ở hiện tại) und Ihren ständigen gemeldeten Wohnsitz (địa chỉ thường trú). Und viele folgen dem alten Personalbogen, dem sơ yếu lý lịch, der Dinge fragt, die ein US-Formular nie wissen will: Ihre CCCD-Nummer, Ihre ethnische Gruppe (dân tộc), Ihre Religion, Ihren Heimatort (quê quán) und wann Sie dem Jugendverband und der Partei beigetreten sind.

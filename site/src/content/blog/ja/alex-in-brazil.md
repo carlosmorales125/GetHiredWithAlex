@@ -10,7 +10,7 @@ translationKey: alex-in-brazil
 translatedFrom:
   language: en
   hash: 1f1ab4cd4d03f253
-draft: true
+draft: false
 ---
 
 Alex はこれまでもブラジルのポルトガル語で履歴書とカバーレターを書けましたが、ブラジルの応募フォームへの入力となると話は別でした。ブラジルのフォームでは、住所が CEP（郵便番号）、通り（logradouro）、番地（número）、補足（complemento）、地区（bairro）、市、州に分かれています。pretensão salarial、つまり希望給与も尋ねられます。さらに、アメリカのフォームでは決して聞かれないことを尋ねることもあります。CPF や RG、nome social、母親の名前、cor/raça（肌の色・人種）、障害のある人（PcD）かどうかなどです。

@@ -10,7 +10,7 @@ translationKey: alex-in-vietnam
 translatedFrom:
   language: en
   hash: 12607aed3294f825
-draft: true
+draft: false
 ---
 
 Alex ya podía escribir tu currículum y tu carta de presentación en vietnamita, pero rellenar un formulario de solicitud vietnamita era otra historia. Los formularios vietnamitas suelen estar en vietnamita, a veces en inglés y a veces escritos sin tildes. Ponen el apellido primero («Nguyễn Văn An»). A menudo piden dos direcciones: dónde vives ahora (chỗ ở hiện tại) y tu residencia permanente registrada (địa chỉ thường trú). Y muchos siguen el antiguo formulario de datos personales, el sơ yếu lý lịch, que pregunta cosas que un formulario de Estados Unidos nunca pregunta: tu número de CCCD, tu grupo étnico (dân tộc), tu religión, tu lugar de origen (quê quán) y las fechas en que entraste en la Unión de la Juventud y en el Partido.

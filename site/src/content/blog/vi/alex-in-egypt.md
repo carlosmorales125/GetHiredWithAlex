@@ -10,7 +10,7 @@ translationKey: alex-in-egypt
 translatedFrom:
   language: en
   hash: 28cc80a6bf769de1
-draft: true
+draft: false
 ---
 
 Alex vốn đã có thể viết CV và thư xin việc của bạn bằng tiếng Ả Rập, nhưng điền biểu mẫu ứng tuyển của Ai Cập lại là chuyện khác. Biểu mẫu Ai Cập thường bằng tiếng Ả Rập, theo lối chuẩn hiện đại hoặc theo cách nói của người Ai Cập, đôi khi bằng tiếng Anh. Chúng hỏi địa chỉ của bạn đến tận cấp tỉnh (المحافظة). Và chúng thường hỏi những điều mà biểu mẫu Hoa Kỳ không bao giờ hỏi: số căn cước quốc gia (الرقم القومي), tên gồm bốn phần (الاسم رباعي), tình trạng nghĩa vụ quân sự (موقف التجنيد), tôn giáo (الديانة) của bạn.

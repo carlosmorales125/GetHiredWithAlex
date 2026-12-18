@@ -10,7 +10,7 @@ translationKey: alex-in-japan
 translatedFrom:
   language: en
   hash: 71ace1d083c0f924
-draft: true
+draft: false
 ---
 
 Alex vốn đã có thể viết CV và thư xin việc của bạn bằng tiếng Nhật, nhưng điền biểu mẫu ứng tuyển của Nhật Bản lại là chuyện khác. Biểu mẫu Nhật Bản hỏi họ và tên của bạn trong các ô riêng, thường kèm theo cách đọc của từng phần bằng katakana (セイ và メイ). Nó chia địa chỉ của bạn thành mã bưu chính, tỉnh, thành phố, số khu phố (番地), tòa nhà và số phòng. Và nó có thể hỏi những điều mà biểu mẫu Hoa Kỳ không bao giờ hỏi: My Number của bạn, nơi đăng ký hộ tịch (本籍), ngày sinh, một tấm ảnh.

@@ -10,7 +10,7 @@ translationKey: alex-in-japan
 translatedFrom:
   language: en
   hash: 71ace1d083c0f924
-draft: true
+draft: false
 ---
 
 Alex já conseguia escrever o seu currículo e a sua carta de apresentação em japonês, mas preencher um formulário de candidatura japonês era outra história. Um formulário japonês pede o apelido e o nome próprio em campos separados, normalmente seguidos da leitura de cada um em katakana (セイ e メイ). Divide a morada em código postal, província, cidade, número do quarteirão (番地) e edifício e apartamento. E pode perguntar coisas que um formulário dos EUA nunca pergunta: o seu My Number, o seu domicílio de registo (本籍), a sua data de nascimento, uma fotografia.

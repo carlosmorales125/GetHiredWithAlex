@@ -10,7 +10,7 @@ translationKey: alex-in-indonesia
 translatedFrom:
   language: en
   hash: a2926d2b8148702b
-draft: true
+draft: false
 ---
 
 Alex sudah bisa menulis CV dan surat lamaran Anda dalam bahasa Indonesia, tetapi mengisi formulir lamaran kerja Indonesia adalah cerita lain. Formulir di Indonesia biasanya berbahasa Indonesia, kadang berbahasa Inggris. Formulir itu sering meminta dua alamat: tempat Anda tinggal sekarang (alamat domisili) dan alamat di kartu identitas Anda (alamat sesuai KTP). Dan formulir itu sering menanyakan hal yang tidak pernah ditanyakan formulir AS: NIK, agama, tempat, tanggal lahir, nama ibu kandung, bahkan tinggi badan dan golongan darah Anda.

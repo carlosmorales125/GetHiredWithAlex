@@ -6,7 +6,7 @@ author: 'Quanhex'
 tags: ['privacy', 'resumes']
 translationKey: 'alex-in-vietnam'
 translatedFrom: null
-draft: true
+draft: false
 ---
 
 Alex could already write your resume and cover letter in Vietnamese, but filling in a Vietnamese application form was another matter. Vietnamese forms are usually in Vietnamese, sometimes in English, and sometimes written without accents. They put your family name first ("Nguyễn Văn An"). They often ask for two addresses: where you live now (chỗ ở hiện tại) and your permanent registered residence (địa chỉ thường trú). And many follow the old personal history form, the sơ yếu lý lịch, which asks things a US form never does: your CCCD number, your ethnic group (dân tộc), your religion, your hometown (quê quán), and the dates you joined the Youth Union and the Party.

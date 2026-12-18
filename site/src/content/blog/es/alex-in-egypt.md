@@ -10,7 +10,7 @@ translationKey: alex-in-egypt
 translatedFrom:
   language: en
   hash: 28cc80a6bf769de1
-draft: true
+draft: false
 ---
 
 Alex ya podía escribir tu currículum y tu carta de presentación en árabe, pero rellenar un formulario de solicitud egipcio era otra historia. Los formularios egipcios suelen estar en árabe, en árabe estándar o con expresiones egipcias, y a veces en inglés. Piden tu dirección hasta la gobernación (المحافظة). Y a menudo preguntan cosas que un formulario de Estados Unidos nunca pregunta: tu número de identidad nacional (الرقم القومي), tu nombre de cuatro partes (الاسم رباعي), tu situación respecto al servicio militar (موقف التجنيد), tu religión (الديانة).

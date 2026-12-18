@@ -10,7 +10,7 @@ translationKey: alex-in-brazil
 translatedFrom:
   language: en
   hash: 1f1ab4cd4d03f253
-draft: true
+draft: false
 ---
 
 Alex já conseguia escrever o seu currículo e a sua carta de apresentação em português do Brasil, mas preencher um formulário de candidatura brasileiro era outra história. Um formulário brasileiro divide a morada em CEP (código postal), logradouro (rua), número (da porta), complemento, bairro, cidade e estado. Pede a sua pretensão salarial, o salário que pretende. E pode perguntar coisas que um formulário dos EUA nunca pergunta: o seu CPF e RG, o seu nome social, o nome da sua mãe, a sua cor/raça, se é uma pessoa com deficiência (PcD).

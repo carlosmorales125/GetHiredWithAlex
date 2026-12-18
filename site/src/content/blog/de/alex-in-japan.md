@@ -10,7 +10,7 @@ translationKey: alex-in-japan
 translatedFrom:
   language: en
   hash: 71ace1d083c0f924
-draft: true
+draft: false
 ---
 
 Alex konnte Ihren Lebenslauf und Ihr Anschreiben schon auf Japanisch schreiben, aber ein japanisches Bewerbungsformular auszufüllen war etwas anderes. Ein japanisches Formular fragt Familienname und Vorname in getrennten Feldern ab, meist gefolgt davon, wie beide in Katakana gelesen werden (セイ und メイ). Es teilt Ihre Adresse in Postleitzahl, Präfektur, Stadt, Blocknummer (番地) sowie Gebäude und Wohnungsnummer auf. Und es fragt vielleicht nach Dingen, die ein US-Formular nie wissen will: Ihre My Number, Ihr eingetragener Stammsitz (本籍), Ihr Geburtsdatum, ein Foto.

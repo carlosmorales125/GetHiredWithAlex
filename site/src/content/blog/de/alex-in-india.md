@@ -10,7 +10,7 @@ translationKey: alex-in-india
 translatedFrom:
   language: en
   hash: 53e5decf2025c7bc
-draft: true
+draft: false
 ---
 
 Bisher waren die persönlichen Angaben und das Ausfüllen von Formularen in Alex auf Bewerbungen in den USA ausgelegt. Alex konnte Ihren Lebenslauf und Ihr Anschreiben schon auf Hindi, Marathi, Telugu, Bengalisch, Urdu oder Englisch schreiben, aber ein indisches Bewerbungsformular war etwas anderes. Es fragt nach einem PIN-Code statt einer ZIP-Postleitzahl und nach einem Bundesstaat aus Indiens eigener Liste. Es fragt vielleicht nach Ihrer Kündigungsfrist und Ihrem CTC. Und es fragt oft nach Dingen, die ein US-Formular nie wissen will: Ihre Aadhaar-Nummer, Ihre PAN, Ihre Reservierungskategorie, den Namen Ihres Vaters.

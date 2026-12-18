@@ -191,6 +191,26 @@ const VIETNAMESE_FIELDS = [
   text('queQuan', 'Quê quán'),
 ];
 
+/**
+ * A Pakistani employer's one-page form, in English: the present address and the permanent one
+ * (on the CNIC) apart, the CNIC and the sensitive questions government forms ask.
+ */
+const PAKISTANI_FIELDS = [
+  text('name', 'Full Name', 'text', true),
+  text('email', 'Email', 'email', true),
+  text('mobile', 'Mobile Number', 'tel'),
+  text('present', 'Present Address'),
+  text('city', 'City'),
+  select('province', 'Province', ['Balochistan', 'Khyber Pakhtunkhwa', 'Punjab', 'Sindh']),
+  text('postal', 'Postal Code'),
+  text('permanent', 'Permanent Address'),
+  text('cnic', 'CNIC Number'),
+  text('father', "Father's/Husband's Name"),
+  text('domicile', 'Domicile'),
+  select('religion', 'Religion', ['Islam', 'Christianity', 'Hinduism', 'Other']),
+  text('dob', 'Date of Birth', 'date'),
+];
+
 /** The one-page forms of employers in other countries, at `/<code>/apply`. */
 const COUNTRY_FORMS = {
   in: {
@@ -236,6 +256,13 @@ const COUNTRY_FORMS = {
     fields: VIETNAMESE_FIELDS,
     submit: 'Gửi',
   },
+  pk: {
+    lang: 'en',
+    title: 'Apply – Acme Pakistan',
+    heading: 'Senior Engineer',
+    fields: PAKISTANI_FIELDS,
+    submit: 'Submit',
+  },
 };
 
 /** A form's writing direction: right to left only where the form says so. */
@@ -275,8 +302,8 @@ export async function startMockAts() {
     submitted: false,
     /** Every path asked for. */
     hits: [] as string[],
-    /** Each country's form (`in`, `jp`, `br`, `eg`, `id`, `vn`) as it is in the browser now, sent by the page as it changes. */
-    forms: { in: {}, jp: {}, br: {}, eg: {}, id: {}, vn: {} } as Record<
+    /** Each country's form (`in`, `jp`, `br`, `eg`, `id`, `vn`, `pk`) as it is in the browser now, sent by the page as it changes. */
+    forms: { in: {}, jp: {}, br: {}, eg: {}, id: {}, vn: {}, pk: {} } as Record<
       keyof typeof COUNTRY_FORMS,
       Record<string, string>
     >,
@@ -402,7 +429,19 @@ export async function startMockAts() {
           ),
         );
       }
-      const form = /^\/(in|jp|br|eg|id|vn)\/(apply|state)$/.exec(path);
+      if (path === '/pk/jobs/1') {
+        return send(
+          response,
+          page(
+            'Senior Engineer – Acme Pakistan',
+            '<h1>Senior Engineer</h1><p>Acme Pakistan, Lahore. As a Senior Engineer, you build our freight platform.</p>' +
+              '<h2>What you bring</h2><ul><li>Five or more years of backend development in Python or Go.</li>' +
+              '<li>Experience with Kubernetes, PostgreSQL and message queues.</li></ul>' +
+              '<a href="/pk/apply">Apply for this job</a>',
+          ),
+        );
+      }
+      const form = /^\/(in|jp|br|eg|id|vn|pk)\/(apply|state)$/.exec(path);
       if (form) {
         const country = COUNTRY_FORMS[form[1] as keyof typeof COUNTRY_FORMS];
         if (form[2] === 'state') {

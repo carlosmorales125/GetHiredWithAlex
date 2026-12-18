@@ -10,7 +10,7 @@ translationKey: alex-in-indonesia
 translatedFrom:
   language: en
   hash: a2926d2b8148702b
-draft: true
+draft: false
 ---
 
 Alex早就能用印尼语撰写你的简历和求职信，但填写印度尼西亚的申请表格就是另一回事了。印度尼西亚的表格通常是印尼语，有时也会是英语。这些表格常常要求填写两个地址：你现在住的地方（alamat domisili）和你身份证上的地址（alamat sesuai KTP）。这些表格还常常问一些美国表格从来不问的东西：你的NIK、你的宗教（agama）、你的出生地和出生日期（tempat, tanggal lahir）、你母亲的姓名（nama ibu kandung），甚至你的身高和血型。

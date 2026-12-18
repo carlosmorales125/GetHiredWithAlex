@@ -10,7 +10,7 @@ translationKey: alex-in-brazil
 translatedFrom:
   language: en
   hash: 1f1ab4cd4d03f253
-draft: true
+draft: false
 ---
 
 Alex sudah bisa menulis CV dan surat lamaran Anda dalam bahasa Portugis Brasil, tetapi mengisi formulir lamaran Brasil adalah cerita lain. Formulir Brasil membagi alamat Anda menjadi CEP (kode pos), jalan (logradouro), nomor rumah (número), keterangan tambahan (complemento), lingkungan (bairro), kota, dan negara bagian. Formulir itu menanyakan pretensão salarial, yaitu gaji yang Anda inginkan. Dan formulir itu mungkin menanyakan hal yang tidak pernah ditanyakan formulir AS: CPF dan RG Anda, nome social (nama sosial) Anda, nama ibu Anda, cor/raça (warna kulit/ras) Anda, dan apakah Anda penyandang disabilitas (PcD).

@@ -10,7 +10,7 @@ translationKey: alex-in-india
 translatedFrom:
   language: en
   hash: 53e5decf2025c7bc
-draft: true
+draft: false
 ---
 
 Sampai sekarang, data pribadi dan pengisian formulir di Alex dibuat untuk lamaran kerja di Amerika Serikat. Alex sudah bisa menulis CV dan surat lamaran Anda dalam bahasa Hindi, Marathi, Telugu, Bengali, Urdu, atau Inggris, tetapi formulir lamaran India adalah cerita lain. Formulir itu meminta kode PIN, bukan kode ZIP, dan negara bagian dari daftar milik India sendiri. Formulir itu mungkin menanyakan masa pemberitahuan (notice period) dan CTC Anda. Dan sering kali menanyakan hal yang tidak pernah ditanyakan formulir AS: nomor Aadhaar, PAN, kategori reservasi, dan nama ayah Anda.

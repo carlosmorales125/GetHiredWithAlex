@@ -10,7 +10,7 @@ translationKey: alex-in-indonesia
 translatedFrom:
   language: en
   hash: a2926d2b8148702b
-draft: true
+draft: false
 ---
 
 Alex はこれまでもインドネシア語で履歴書とカバーレターを書けましたが、インドネシアの応募フォームへの入力となると話は別でした。インドネシアのフォームはたいていインドネシア語で、英語のこともあります。住所を2つ尋ねることもよくあります。今住んでいる場所（alamat domisili）と、身分証明書に記載の住所（alamat sesuai KTP）です。さらに、アメリカのフォームでは決して聞かれないことをよく尋ねます。NIK、宗教（agama）、出生地と生年月日（tempat, tanggal lahir）、母親の名前（nama ibu kandung）、さらには身長や血液型までです。

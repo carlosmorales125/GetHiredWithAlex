@@ -10,7 +10,7 @@ translationKey: alex-in-indonesia
 translatedFrom:
   language: en
   hash: a2926d2b8148702b
-draft: true
+draft: false
 ---
 
 Alex vốn đã có thể viết CV và thư xin việc của bạn bằng tiếng Indonesia, nhưng điền biểu mẫu ứng tuyển của Indonesia lại là chuyện khác. Biểu mẫu Indonesia thường bằng tiếng Indonesia, đôi khi bằng tiếng Anh. Chúng thường hỏi hai địa chỉ: nơi bạn đang sống (alamat domisili) và địa chỉ trên thẻ căn cước của bạn (alamat sesuai KTP). Và chúng thường hỏi những điều mà biểu mẫu Hoa Kỳ không bao giờ hỏi: số NIK, tôn giáo (agama), nơi sinh và ngày sinh (tempat, tanggal lahir), tên mẹ (nama ibu kandung), thậm chí cả chiều cao và nhóm máu của bạn.

@@ -10,7 +10,7 @@ translationKey: alex-in-vietnam
 translatedFrom:
   language: en
   hash: 12607aed3294f825
-draft: true
+draft: false
 ---
 
 Alex sudah bisa menulis CV dan surat lamaran Anda dalam bahasa Vietnam, tetapi mengisi formulir lamaran kerja Vietnam adalah cerita lain. Formulir di Vietnam biasanya berbahasa Vietnam, kadang berbahasa Inggris, dan kadang ditulis tanpa tanda diakritik. Formulir itu menaruh nama keluarga lebih dulu (“Nguyễn Văn An”). Formulir itu sering meminta dua alamat: tempat Anda tinggal sekarang (chỗ ở hiện tại) dan tempat tinggal tetap Anda yang terdaftar (địa chỉ thường trú). Dan banyak yang mengikuti formulir riwayat hidup lama, sơ yếu lý lịch, yang menanyakan hal yang tidak pernah ditanyakan formulir AS: nomor CCCD, suku (dân tộc), agama, kampung halaman (quê quán), serta tanggal Anda bergabung dengan Persatuan Pemuda dan Partai.

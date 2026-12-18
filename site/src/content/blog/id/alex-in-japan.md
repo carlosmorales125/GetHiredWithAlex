@@ -10,7 +10,7 @@ translationKey: alex-in-japan
 translatedFrom:
   language: en
   hash: 71ace1d083c0f924
-draft: true
+draft: false
 ---
 
 Alex sudah bisa menulis CV dan surat lamaran Anda dalam bahasa Jepang, tetapi mengisi formulir lamaran Jepang adalah cerita lain. Formulir Jepang meminta nama keluarga dan nama depan Anda di kotak terpisah, biasanya diikuti cara membaca masing-masing dalam katakana (セイ dan メイ). Formulir itu membagi alamat Anda menjadi kode pos, prefektur, kota, nomor blok (番地), serta gedung dan nomor kamar. Dan formulir itu mungkin menanyakan hal yang tidak pernah ditanyakan formulir AS: My Number, domisili terdaftar (本籍), tanggal lahir, dan foto Anda.

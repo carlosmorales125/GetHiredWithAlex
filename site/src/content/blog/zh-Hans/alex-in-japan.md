@@ -10,7 +10,7 @@ translationKey: alex-in-japan
 translatedFrom:
   language: en
   hash: 71ace1d083c0f924
-draft: true
+draft: false
 ---
 
 Alex早就能用日语撰写你的简历和求职信，但填写日本的申请表格就是另一回事了。日本的表格会把姓和名分成两个框填写，后面通常还要填写各自的片假名读音（セイ和メイ）。它会把你的地址拆分成邮政编码、都道府县、城市、街区编号（番地）以及建筑物和房间号。它还可能问一些美国表格从来不问的东西：你的My Number、户籍所在地（本籍）、出生日期和照片。

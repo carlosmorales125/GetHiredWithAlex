@@ -6,7 +6,7 @@ author: 'Quanhex'
 tags: ['privacy', 'resumes']
 translationKey: 'alex-in-indonesia'
 translatedFrom: null
-draft: true
+draft: false
 ---
 
 Alex could already write your resume and cover letter in Indonesian, but filling in an Indonesian application form was another matter. Indonesian forms are usually in Indonesian, sometimes in English. They often ask for two addresses: where you live now (alamat domisili) and the address on your ID card (alamat sesuai KTP). And they often ask things a US form never does: your NIK, your religion (agama), your place and date of birth (tempat, tanggal lahir), your mother's name (nama ibu kandung), even your height and blood type.

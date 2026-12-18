@@ -6,7 +6,7 @@ author: 'Quanhex'
 tags: ['privacy', 'resumes']
 translationKey: 'alex-in-japan'
 translatedFrom: null
-draft: true
+draft: false
 ---
 
 Alex could already write your resume and cover letter in Japanese, but filling in a Japanese application form was another matter. A Japanese form asks for your family name and given name in separate boxes, usually followed by how each one is read in katakana (セイ and メイ). It splits your address into a postal code, a prefecture, a city, a block number (番地) and a building and room. And it may ask things a US form never does: your My Number, your registered domicile (本籍), your date of birth, a photo.

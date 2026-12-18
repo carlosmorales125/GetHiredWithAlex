@@ -10,7 +10,7 @@ translationKey: alex-in-india
 translatedFrom:
   language: en
   hash: 53e5decf2025c7bc
-draft: true
+draft: false
 ---
 
 Hasta ahora, los datos personales y el rellenado de formularios de Alex estaban pensados para solicitudes de empleo en Estados Unidos. Alex ya podía escribir tu currículum y tu carta de presentación en hindi, maratí, telugu, bengalí, urdu o inglés, pero un formulario de solicitud indio era otra historia. Pide un código PIN en lugar de un código ZIP y un estado de la lista propia de India. Puede preguntar por tu plazo de preaviso y tu CTC. Y a menudo pide cosas que un formulario de Estados Unidos nunca pide: tu número Aadhaar, tu PAN, tu categoría de reserva, el nombre de tu padre.

@@ -10,7 +10,7 @@ translationKey: alex-in-egypt
 translatedFrom:
   language: en
   hash: 28cc80a6bf769de1
-draft: true
+draft: false
 ---
 
 Alex savait déjà rédiger votre CV et votre lettre de motivation en arabe, mais remplir un formulaire de candidature égyptien, c’était une autre histoire. Les formulaires égyptiens sont généralement en arabe, standard ou avec des tournures égyptiennes, et parfois en anglais. Ils demandent votre adresse jusqu’au gouvernorat (المحافظة). Et ils demandent souvent ce qu’un formulaire américain ne demande jamais : votre numéro d’identité nationale (الرقم القومي), votre nom en quatre parties (الاسم رباعي), votre situation au regard du service militaire (موقف التجنيد), votre religion (الديانة).

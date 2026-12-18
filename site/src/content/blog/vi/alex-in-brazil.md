@@ -10,7 +10,7 @@ translationKey: alex-in-brazil
 translatedFrom:
   language: en
   hash: 1f1ab4cd4d03f253
-draft: true
+draft: false
 ---
 
 Alex vốn đã có thể viết CV và thư xin việc của bạn bằng tiếng Bồ Đào Nha Brazil, nhưng điền biểu mẫu ứng tuyển của Brazil lại là chuyện khác. Biểu mẫu Brazil chia địa chỉ của bạn thành CEP (mã bưu chính), đường (logradouro), số nhà (número), phần bổ sung (complemento), khu phố (bairro), thành phố và bang. Nó hỏi pretensão salarial, tức mức lương bạn mong muốn. Và nó có thể hỏi những điều mà biểu mẫu Hoa Kỳ không bao giờ hỏi: số CPF và RG của bạn, nome social (tên xã hội), tên mẹ bạn, cor/raça (màu da/chủng tộc), và bạn có phải là người khuyết tật (PcD) hay không.

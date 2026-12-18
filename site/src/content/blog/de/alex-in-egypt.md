@@ -10,7 +10,7 @@ translationKey: alex-in-egypt
 translatedFrom:
   language: en
   hash: 28cc80a6bf769de1
-draft: true
+draft: false
 ---
 
 Alex konnte Ihren Lebenslauf und Ihr Anschreiben schon auf Arabisch schreiben, aber ein ägyptisches Bewerbungsformular auszufüllen war etwas anderes. Ägyptische Formulare sind meist auf Arabisch, in Hocharabisch oder ägyptischer Ausdrucksweise, und manchmal auf Englisch. Sie fragen nach Ihrer Adresse bis hin zum Gouvernement (المحافظة). Und sie fragen oft nach Dingen, die ein US-Formular nie wissen will: Ihre nationale Ausweisnummer (الرقم القومي), Ihren vierteiligen Namen (الاسم رباعي), Ihren Wehrdienststatus (موقف التجنيد), Ihre Religion (الديانة).

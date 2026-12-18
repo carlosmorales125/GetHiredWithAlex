@@ -6,7 +6,7 @@ author: 'Quanhex'
 tags: ['privacy', 'resumes']
 translationKey: 'alex-in-india'
 translatedFrom: null
-draft: true
+draft: false
 ---
 
 Until now, Alex's personal details and form filling were built for job applications in the United States. Alex could already write your resume and cover letter in Hindi, Marathi, Telugu, Bengali, Urdu or English, but an Indian application form was a different story. It asks for a PIN code instead of a ZIP code and a state from India's own list. It may ask for your notice period and your CTC. And it often asks for things a US form never does: your Aadhaar number, your PAN, your reservation category, your father's name.

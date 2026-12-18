@@ -10,7 +10,7 @@ translationKey: alex-in-india
 translatedFrom:
   language: en
   hash: 53e5decf2025c7bc
-draft: true
+draft: false
 ---
 
 Jusqu’ici, les informations personnelles et le remplissage de formulaires d’Alex étaient conçus pour les candidatures aux États-Unis. Alex savait déjà rédiger votre CV et votre lettre de motivation en hindi, en marathi, en télougou, en bengali, en ourdou ou en anglais, mais un formulaire de candidature indien, c’était une autre histoire. Il demande un code PIN au lieu d’un code ZIP, et un État pris dans la liste propre à l’Inde. Il peut demander votre préavis et votre CTC. Et il demande souvent ce qu’un formulaire américain ne demande jamais : votre numéro Aadhaar, votre PAN, votre catégorie de réservation, le nom de votre père.

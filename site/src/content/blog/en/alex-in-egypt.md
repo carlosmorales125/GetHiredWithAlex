@@ -6,7 +6,7 @@ author: 'Quanhex'
 tags: ['privacy', 'resumes']
 translationKey: 'alex-in-egypt'
 translatedFrom: null
-draft: true
+draft: false
 ---
 
 Alex could already write your resume and cover letter in Arabic, but filling in an Egyptian application form was another matter. Egyptian forms are usually in Arabic, in Modern Standard or Egyptian wording, and sometimes in English. They ask for your address down to the governorate (المحافظة). And they often ask things a US form never does: your national ID number (الرقم القومي), your four-part name (الاسم رباعي), your military service status (موقف التجنيد), your religion (الديانة).

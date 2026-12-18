@@ -10,7 +10,7 @@ translationKey: alex-in-indonesia
 translatedFrom:
   language: en
   hash: a2926d2b8148702b
-draft: true
+draft: false
 ---
 
 Alex savait déjà rédiger votre CV et votre lettre de motivation en indonésien, mais remplir un formulaire de candidature indonésien, c’était une autre histoire. Les formulaires indonésiens sont généralement en indonésien, parfois en anglais. Ils demandent souvent deux adresses : là où vous vivez aujourd’hui (alamat domisili) et l’adresse figurant sur votre carte d’identité (alamat sesuai KTP). Et ils demandent souvent ce qu’un formulaire américain ne demande jamais : votre NIK, votre religion (agama), votre lieu et votre date de naissance (tempat, tanggal lahir), le nom de votre mère (nama ibu kandung), et même votre taille et votre groupe sanguin.

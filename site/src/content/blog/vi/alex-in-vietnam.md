@@ -10,7 +10,7 @@ translationKey: alex-in-vietnam
 translatedFrom:
   language: en
   hash: 12607aed3294f825
-draft: true
+draft: false
 ---
 
 Alex vốn đã có thể viết CV và thư xin việc của bạn bằng tiếng Việt, nhưng điền biểu mẫu ứng tuyển của Việt Nam lại là chuyện khác. Biểu mẫu ở Việt Nam thường bằng tiếng Việt, đôi khi bằng tiếng Anh, và đôi khi viết không dấu. Họ đứng trước tên (“Nguyễn Văn An”). Biểu mẫu thường hỏi hai địa chỉ: chỗ ở hiện tại và địa chỉ thường trú. Và nhiều biểu mẫu vẫn theo mẫu sơ yếu lý lịch cũ, vốn hỏi những điều mà biểu mẫu Hoa Kỳ không bao giờ hỏi: số CCCD, dân tộc, tôn giáo, quê quán, cùng ngày vào Đoàn và ngày vào Đảng.

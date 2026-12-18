@@ -10,7 +10,7 @@ translationKey: alex-in-vietnam
 translatedFrom:
   language: en
   hash: 12607aed3294f825
-draft: true
+draft: false
 ---
 
 Alex savait déjà rédiger votre CV et votre lettre de motivation en vietnamien, mais remplir un formulaire de candidature vietnamien, c’était une autre histoire. Les formulaires vietnamiens sont généralement en vietnamien, parfois en anglais, et parfois écrits sans accents. Ils placent le nom de famille en premier (« Nguyễn Văn An »). Ils demandent souvent deux adresses : là où vous vivez aujourd’hui (chỗ ở hiện tại) et votre résidence permanente enregistrée (địa chỉ thường trú). Et beaucoup suivent l’ancien formulaire de renseignements personnels, le sơ yếu lý lịch, qui demande ce qu’un formulaire américain ne demande jamais : votre numéro de CCCD, votre groupe ethnique (dân tộc), votre religion, votre lieu d’origine (quê quán) et les dates de votre adhésion à l’Union de la jeunesse et au Parti.

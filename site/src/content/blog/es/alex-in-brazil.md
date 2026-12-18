@@ -10,7 +10,7 @@ translationKey: alex-in-brazil
 translatedFrom:
   language: en
   hash: 1f1ab4cd4d03f253
-draft: true
+draft: false
 ---
 
 Alex ya podía escribir tu currículum y tu carta de presentación en portugués de Brasil, pero rellenar un formulario de solicitud brasileño era otra historia. Un formulario brasileño divide tu dirección en CEP (código postal), calle (logradouro), número de la casa (número), complemento, barrio (bairro), ciudad y estado. Te pide tu pretensão salarial, el salario que quieres. Y puede preguntar cosas que un formulario de Estados Unidos nunca pregunta: tu CPF y tu RG, tu nome social, el nombre de tu madre, tu cor/raça (color o raza), si eres una persona con discapacidad (PcD).

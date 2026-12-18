@@ -10,7 +10,7 @@ translationKey: alex-in-india
 translatedFrom:
   language: en
   hash: 53e5decf2025c7bc
-draft: true
+draft: false
 ---
 
 Trước đây, phần thông tin cá nhân và tính năng điền biểu mẫu của Alex được xây dựng cho các đơn ứng tuyển ở Hoa Kỳ. Alex vốn đã có thể viết CV và thư xin việc của bạn bằng tiếng Hindi, Marathi, Telugu, Bengal, Urdu hoặc tiếng Anh, nhưng biểu mẫu ứng tuyển của Ấn Độ lại là chuyện khác. Nó hỏi mã PIN thay vì mã ZIP, và bang lấy từ danh sách riêng của Ấn Độ. Nó có thể hỏi thời gian báo trước nghỉ việc (notice period) và CTC của bạn. Và nó thường hỏi những điều mà biểu mẫu Hoa Kỳ không bao giờ hỏi: số Aadhaar, số PAN, diện ưu tiên (reservation category) và tên cha của bạn.

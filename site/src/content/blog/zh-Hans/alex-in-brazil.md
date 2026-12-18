@@ -10,7 +10,7 @@ translationKey: alex-in-brazil
 translatedFrom:
   language: en
   hash: 1f1ab4cd4d03f253
-draft: true
+draft: false
 ---
 
 Alex早就能用巴西葡萄牙语撰写你的简历和求职信，但填写巴西的申请表格就是另一回事了。巴西的表格会把你的地址拆分成CEP（邮政编码）、街道（logradouro）、门牌号（número）、地址补充（complemento）、街区（bairro）、城市和州。它会询问你的pretensão salarial，也就是你期望的薪资。它还可能问一些美国表格从来不问的东西：你的CPF和RG、你的nome social、你母亲的姓名、你的cor/raça（肤色或种族），以及你是否为残障人士（PcD）。

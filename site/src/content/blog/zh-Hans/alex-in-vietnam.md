@@ -10,7 +10,7 @@ translationKey: alex-in-vietnam
 translatedFrom:
   language: en
   hash: 12607aed3294f825
-draft: true
+draft: false
 ---
 
 Alex早就能用越南语撰写你的简历和求职信，但填写越南的申请表格就是另一回事了。越南的表格通常是越南语，有时是英语，有时还会不带声调符号。这些表格把姓氏放在前面（“Nguyễn Văn An”）。这些表格常常要求填写两个地址：你现在住的地方（chỗ ở hiện tại）和你的常住户籍地址（địa chỉ thường trú）。而且很多表格沿用旧的个人履历表，即sơ yếu lý lịch，会问一些美国表格从来不问的东西：你的CCCD号码、你的民族（dân tộc）、你的宗教、你的籍贯（quê quán），以及你加入青年团和入党的日期。

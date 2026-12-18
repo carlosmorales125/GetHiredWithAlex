@@ -10,7 +10,7 @@ translationKey: alex-in-indonesia
 translatedFrom:
   language: en
   hash: a2926d2b8148702b
-draft: true
+draft: false
 ---
 
 Alex já conseguia escrever o seu currículo e a sua carta de apresentação em indonésio, mas preencher um formulário de candidatura indonésio era outra história. Os formulários indonésios estão normalmente em indonésio, por vezes em inglês. Pedem muitas vezes duas moradas: onde vive atualmente (alamat domisili) e a morada do seu cartão de identificação (alamat sesuai KTP). E perguntam muitas vezes coisas que um formulário dos EUA nunca pergunta: o seu NIK, a sua religião (agama), o local e a data de nascimento (tempat, tanggal lahir), o nome da sua mãe (nama ibu kandung), e até a sua altura e o seu grupo sanguíneo.

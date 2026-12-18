@@ -6,7 +6,7 @@ author: 'Quanhex'
 tags: ['resumes']
 translationKey: 'rirekisho'
 translatedFrom: null
-draft: true
+draft: false
 ---
 
 If you apply for jobs in Japan, you may be asked for a 履歴書 (rirekisho): a fixed form with boxes for your name and its reading, your address, a photo, your date of birth, and a table of your schooling and jobs, one line per event, each with its year and month. Filling it in by hand means copying the same facts you already wrote in your resume, one box at a time, in a layout that doesn't forgive a missing line.

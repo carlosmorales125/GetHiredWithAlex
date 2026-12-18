@@ -233,16 +233,7 @@ export function isSensitiveLabel(
   );
 }
 
-let familyWords: { name: string[]; family: string[]; quick: string[] } | null = null;
-
-/** A text as the quick check reads it: no invisible characters, NFKC, lower case, no accents. */
-const bareText = (text: string) =>
-  text
-    .replace(IGNORABLE, '')
-    .normalize('NFKC')
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/\p{M}+/gu, '');
+let familyWords: { name: string[]; family: string[] } | null = null;
 
 /**
  * Words as written, and without their accents only when that leaves four letters or more: a
@@ -268,17 +259,16 @@ export function namesFamilyMember(label: string): boolean {
   familyWords ??= {
     name: wordsWithoutAccents(NAME_WORDS),
     family: wordsWithoutAccents(FAMILY_WORDS),
-    quick: [...new Set(NAME_WORDS.map(bareText))],
   };
-  // Most labels hold no word for "name" at all: read no further.
-  const bare = bareText(label);
-  if (!familyWords.quick.some((word) => bare.includes(word))) return false;
   const { name, family } = familyWords;
   const texts = [label, withoutNotes(label)].flatMap((one) => [
     ...readSymbols(one).map(normalizeLabel),
     ...foldLabel(one),
   ]);
-  return texts.some(
+  // Most labels hold no word for "name" at all. A word a text holds is always in it, so this
+  // quick look at the same readings never skips a label the full check below would catch.
+  const named = texts.filter((text) => name.some((word) => text.includes(word)));
+  return named.some(
     (text) => name.some((word) => holds(text, word)) && family.some((word) => holds(text, word)),
   );
 }

@@ -4,6 +4,7 @@ import { resolveField, type FormField } from '../../src/main/fill/resolve';
 import { checkFill, type Fill } from '../../src/main/harness/guards/fill';
 import { draftDetails, draftRefusal, mayKeep } from '../../src/main/personal/draft';
 import { unusableAnswer } from '../../src/main/fill/resolve';
+import { namesFamilyMember } from '../../src/main/fill/yourself';
 import { fullProfile, item } from '../fixtures/forms/common-fields';
 
 /**
@@ -352,5 +353,18 @@ describe("someone else's name is never read by a draft", () => {
       item('custom', { question, answer: 'Jane Doe' }),
     );
     expect(draftDetails(saved)).toEqual([]);
+  });
+});
+
+describe("a family member's name in look-alike forms", () => {
+  it.each([
+    'ٱسم الزوج',
+    'اســم الزوج',
+    'إسم الزوجة',
+    'Na¹me of father',
+    "Father's-name",
+    'Ho ten cha',
+  ])('reads "%s" as a family member\'s name', (label) => {
+    expect(namesFamilyMember(label)).toBe(true);
   });
 });

@@ -156,3 +156,12 @@ Then, as in Task 3: `CLAUDE.md` (the Singapore pack; zh-Hans is finished; Singap
 
 ## Release checklists (Carlos)
 (Added by Tasks 3 and 5.)
+
+### China
+- After Bangladesh's release (China's post says it is the tenth country, after the US, India, Japan, Brazil, Egypt, Indonesia, Vietnam, Pakistan and Bangladesh): set `draft: false` in the 18 `alex-in-china.md` files.
+- Change the FAQ answer about countries (`site/src/i18n/<code>.json`) to name China too, in 18 languages.
+- Confirm the blog tags `privacy` and `resumes`.
+- Confirm the review note for China: its pack says `photo: 'common'`, `dateOfBirth: 'common'` from Zhaopin's privacy policy (its resume's basic information holds 头像 and 出生年月) and a CAS institute's form, not from a guide on resume conventions; the post says so. If a reputable source says otherwise, change both and the post with them.
+- With China as home country, try both forms in Your details: typing the hukou address in "Address on your ID card", and marking the home address as on the card.
+- Before setting `verified: true` in `cn.ts`: someone who lives in mainland China checks the Chinese and English labels (身份证号码, 港澳通行证, 社保 and 公积金 accounts, 民族, 政治面貌, 籍贯, 户口性质, 婚育, 宗教信仰, 健康状况, 家庭成员, 紧急联系人, 现居住地址, 户籍地址, 期望薪资, 目前薪资, 姓名拼音) on real forms, such as Zhaopin's, 51job's, BOSS Zhipin's and an employer's own (Moka, Beisen), and reads GB 11643-1999 and the pages Alex's research couldn't read automatically (npc.gov.cn, 51job.com).
+- By hand: "Fill it for me" on a real Chinese application form, with a current address and a different hukou address saved in Your details, and an exported resume for a Shanghai job on A4 with the name 王小明 written family name first.

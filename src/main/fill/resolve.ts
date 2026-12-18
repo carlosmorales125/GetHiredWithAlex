@@ -9,6 +9,7 @@ import type { PersonalData, PersonalItem, PersonalKind, SavedAnswer } from '@sha
 import { normalizeQuestion } from '../services/answer-bank-service';
 import { yearsFromJobs, YEARS_RULE } from '../personal/years';
 import {
+  asksLatinName,
   asksNumberToo,
   asksRegisteredAddress,
   asksWholeAddress,
@@ -233,6 +234,9 @@ const ADDRESS_PART_FIELDS: ReadonlySet<FieldKey> = new Set([
   'country',
 ]);
 
+/** A name in Latin letters only: "Wang Xiaoming", "Anne-Marie O'Neil". */
+const LATIN_NAME = /^[\p{Script=Latin}\p{M} .'’-]+$/u;
+
 function lookUp(
   key: FieldKey,
   items: readonly PersonalItem[],
@@ -264,14 +268,25 @@ function lookUp(
   const permit = authorizationFor(items, label);
   // In the order the job's country writes names in the form's language.
   const namesFamilyFirst = () => familyFirst(profile.jobCountry, language, profile.packs);
+  // A field for the name in Latin letters (姓名拼音, 英文名, "English name") takes only a name
+  // written so in Your details; a name in Han characters is never spelled out by Alex.
+  const nameIn = (name: string | undefined) =>
+    asksLatinName(label) && name && !LATIN_NAME.test(name) ? '' : name;
   switch (key) {
     case 'firstName':
-      return text(person?.data.firstName, person);
+      return text(nameIn(person?.data.firstName), person);
     case 'lastName':
-      return text(person?.data.lastName, person);
+      return text(nameIn(person?.data.lastName), person);
     case 'fullName':
       return text(
-        orderedName(person?.data.firstName ?? '', person?.data.lastName ?? '', namesFamilyFirst()),
+        nameIn(
+          orderedName(
+            person?.data.firstName ?? '',
+            person?.data.lastName ?? '',
+            namesFamilyFirst(),
+            language,
+          ),
+        ),
         person,
       );
     case 'firstNameReading':
@@ -285,6 +300,7 @@ function lookUp(
             person?.data.firstNameReading ?? '',
             person?.data.lastNameReading ?? '',
             namesFamilyFirst(),
+            language,
           ),
           label,
         ),
@@ -416,7 +432,29 @@ const NOW_OR_BEFORE: Record<LanguageCode, readonly string[]> = {
   bn: ['বর্তমান', 'আগের', 'সর্বশেষ'],
   te: ['ప్రస్తుత', 'మునుపటి', 'గత'],
   ja: ['現在', '現行', '前職'],
-  'zh-Hans': ['当前', '目前', '现在', '上一份'],
+  // 现 (now), 离职前 (before leaving), 以前 (before), 上家 (the last employer), 原 (former);
+  // one-character words count only as a whole label, so each is written with what follows it.
+  'zh-Hans': [
+    '当前',
+    '目前',
+    '现在',
+    '上一份',
+    '现年薪',
+    '现月薪',
+    '现薪',
+    '现工资',
+    '现收入',
+    '离职前',
+    '以前',
+    '上家',
+    '上一家',
+    '原年薪',
+    '原月薪',
+    '原薪',
+    '原工资',
+    '原公司',
+    '原单位',
+  ],
 };
 const nowOrBefore = Object.fromEntries(
   Object.entries(NOW_OR_BEFORE).map(([code, words]) => [code, words.map(normalizeLabel)]),

@@ -98,6 +98,9 @@ const en: Labels = {
     'permanent address',
     'address as per cnic',
     'address as per nid',
+    'registered residence address',
+    'household registration address',
+    'hukou address',
   ],
   city: ['city', 'town'],
   area: ['neighborhood', 'suburb', 'locality'],
@@ -522,6 +525,8 @@ const ar: Labels = {
   phone: [
     'رقم الهاتف',
     'الهاتف',
+    'رقم هاتف',
+    'هاتف',
     'رقم الجوال',
     'الجوال',
     'رقم المحمول',
@@ -811,11 +816,16 @@ const ja: Labels = {
 const zh: Labels = {
   firstName: ['名', '名字'],
   lastName: ['姓', '姓氏'],
-  fullName: ['姓名', '全名'],
+  // The name in Latin letters (姓名拼音, 英文名) fills only from a name written so in Your details
+  // (`asksLatinName`).
+  fullName: ['姓名', '全名', '英文名', '英文姓名', '姓名拼音', '拼音姓名'],
   preferredName: ['常用名', '昵称'],
   email: ['电子邮件', '电子邮箱', '邮箱', '邮件地址'],
   phone: ['电话号码', '电话', '手机号码', '手机'],
-  street: ['地址', '街道地址', '详细地址'],
+  // Where the person lives now (现居住地址) or takes post (通讯地址).
+  street: ['地址', '街道地址', '详细地址', '现居住地址', '现住址', '通讯地址', '联系地址'],
+  // The hukou (household registration) address, on the ID card: 户籍地址, 户口所在地.
+  registeredAddress: ['户籍地址', '户籍所在地', '户口所在地', '户口地址'],
   city: ['城市'],
   area: ['街道', '社区', '地区'],
   region: ['省份', '省', '州'],
@@ -836,7 +846,7 @@ const zh: Labels = {
   relocate: ['搬迁', '异地工作', '调动'],
   startDate: ['入职日期', '到岗时间', '开始日期'],
   noticePeriod: ['离职通知期', '通知期'],
-  salary: ['期望薪资', '薪资', '薪水', '期望工资'],
+  salary: ['期望薪资', '薪资', '薪水', '期望工资', '薪资要求', '年薪', '月薪'],
   heardAbout: ['如何得知', '从哪里得知', '了解渠道'],
   gender: ['性别'],
   ethnicity: ['种族', '民族'],
@@ -1149,11 +1159,13 @@ export function asksWholeAddress(label: string): boolean {
  * whatever words come between: "Alamat lengkap sesuai KTP", "Địa chỉ theo CCCD".
  */
 const REGISTERED_WORDS: Partial<Record<LanguageCode, readonly string[]>> = {
-  en: ['registered', 'id card', 'cnic', 'nid'],
+  en: ['registered', 'id card', 'cnic', 'nid', 'hukou', 'household registration'],
   id: ['ktp', 'e-ktp', 'kartu identitas', 'identitas', 'kartu tanda penduduk'],
   vi: ['thường trú', 'căn cước', 'cccd', 'cmnd', 'hộ khẩu'],
   ur: ['شناختی کارڈ'],
   bn: ['এনআইডি', 'জাতীয় পরিচয়পত্র'],
+  // China's hukou: 户籍 and 户口 (household registration).
+  'zh-Hans': ['户籍', '户口'],
 };
 /**
  * "Permanent": the address on the ID card only where the job country's forms ask for one
@@ -1202,6 +1214,20 @@ export function asksCardAddress(label: string, language: LanguageCode = 'en'): b
   return (
     labelKey(label, language) === 'registeredAddress' && !ID_NUMBER.test(normalizeLabel(label))
   );
+}
+
+/**
+ * Words that ask for a name in Latin letters: pinyin (姓名拼音) or an English name (英文名,
+ * "English name").
+ */
+const LATIN_NAME_WORDS = ['拼音', '英文', 'pinyin', 'english name', 'name in english'].map(
+  normalizeLabel,
+);
+
+/** Whether a name field asks for the name in Latin letters (姓名拼音, 英文名, "English name"). */
+export function asksLatinName(label: string): boolean {
+  const text = normalizeLabel(label);
+  return LATIN_NAME_WORDS.some((word) => holds(text, word));
 }
 
 /** Words for a district, which `labelKey` reads as the region. */
@@ -1636,12 +1662,242 @@ const OTHER_PARTY_WORDS: readonly string[] = [
   '证明人',
 ];
 
-const otherPartyWords = [...new Set(OTHER_PARTY_WORDS.map(normalizeLabel))].filter(Boolean);
+/** The kinds of someone else a form may ask about. */
+export type Party = 'emergency' | 'reference' | 'supervisor' | 'relative' | 'organization';
 
-/** Whether a normalized name label names someone else or an organization ("Company name"). */
+/**
+ * Words for someone else, in every language Alex speaks, by kind, with the plural and genitive
+ * forms whole-word matching needs ("emergencias", "des Managers", "पर्यवेक्षकाचा"). A field for
+ * the person's own details that holds one ("Supervisor phone", 上级电话, "Telefone para
+ * emergências") asks for that party's, never the person's own. Typed by language, so no
+ * language can be left without them; `tests/unit/other-party.test.ts` checks each kind.
+ * Words that are also ordinary words of a personal label are left out ("keluarga", in "Nama
+ * keluarga", family name; the Indonesian "saudara", also "you").
+ */
+export const SOMEONE_ELSE_WORDS: Record<LanguageCode, Record<Party, readonly string[]>> = {
+  en: {
+    emergency: ['emergency', 'emergencies'],
+    reference: ['reference', 'references', "reference's", 'referee', 'referees', "referee's"],
+    supervisor: [
+      'supervisor',
+      'supervisors',
+      'manager',
+      'managers',
+      "manager's",
+      'boss',
+      "boss's",
+      'line manager',
+      'hiring manager',
+    ],
+    relative: [
+      'relative',
+      'relatives',
+      "relative's",
+      'next of kin',
+      'alternate contact',
+      'alternative contact',
+      'secondary contact',
+    ],
+    organization: ['company', 'employer', 'employers', 'organization', 'business'],
+  },
+  es: {
+    emergency: ['emergencia', 'emergencias'],
+    reference: ['referencia', 'referencias', 'referente'],
+    supervisor: ['supervisor', 'supervisora', 'jefe', 'jefa', 'gerente', 'responsable'],
+    relative: ['familiar', 'familiares', 'pariente', 'parientes'],
+    organization: ['empresa', 'empleador', 'empleadora', 'compañía'],
+  },
+  fr: {
+    emergency: ['urgence', 'urgences'],
+    reference: ['référence', 'références', 'référent'],
+    supervisor: ['superviseur', 'responsable', 'supérieur', 'manager', 'chef'],
+    // Not "proche" alone: "la ville la plus proche" is the nearest town.
+    relative: ['un proche', 'proches', 'proche parent'],
+    organization: ['entreprise', 'société', 'employeur'],
+  },
+  de: {
+    emergency: ['notfall', 'notfalls', 'notfälle', 'notfällen'],
+    reference: ['referenz', 'referenzen'],
+    supervisor: [
+      'vorgesetzte',
+      'vorgesetzter',
+      'vorgesetzten',
+      'manager',
+      'managers',
+      'chef',
+      'chefs',
+      'führungskraft',
+    ],
+    relative: ['angehörige', 'angehöriger', 'angehörigen', 'verwandte', 'verwandten'],
+    organization: ['firma', 'unternehmen', 'unternehmens', 'arbeitgeber', 'arbeitgebers'],
+  },
+  'pt-BR': {
+    emergency: ['emergência', 'emergências', 'emergencia', 'emergencias'],
+    reference: ['referência', 'referências', 'referencia'],
+    supervisor: ['supervisor', 'supervisora', 'gestor', 'gestora', 'gerente', 'chefe'],
+    relative: ['parente', 'parentes', 'familiar', 'familiares'],
+    organization: ['empresa', 'empregador', 'empregadora'],
+  },
+  'pt-PT': {
+    emergency: ['emergência', 'emergências', 'urgência'],
+    reference: ['referência', 'referências'],
+    supervisor: ['chefia', 'chefe', 'superior hierárquico', 'gestor', 'supervisor'],
+    relative: ['familiar', 'familiares', 'parente', 'parentes'],
+    organization: ['empresa', 'entidade empregadora', 'empregador'],
+  },
+  id: {
+    emergency: ['darurat'],
+    reference: ['referensi', 'pemberi referensi'],
+    supervisor: ['atasan', 'manajer', 'penyelia', 'supervisor'],
+    relative: ['kerabat'],
+    organization: ['perusahaan', 'pemberi kerja', 'instansi'],
+  },
+  vi: {
+    emergency: ['khẩn cấp'],
+    reference: ['tham chiếu', 'người tham chiếu', 'người giới thiệu'],
+    supervisor: ['cấp trên', 'quản lý', 'người quản lý', 'giám sát'],
+    relative: ['người thân', 'họ hàng'],
+    organization: ['công ty', 'cơ quan', 'nhà tuyển dụng'],
+  },
+  ru: {
+    emergency: ['экстренной', 'экстренный', 'экстренного', 'экстренных', 'чрезвычайной'],
+    reference: ['рекомендателя', 'рекомендатель', 'рекомендующего'],
+    supervisor: ['руководителя', 'руководитель', 'начальника', 'начальник', 'менеджера'],
+    relative: ['родственника', 'родственник', 'родственников', 'родственники'],
+    organization: ['компании', 'компания', 'организации', 'работодателя'],
+  },
+  ar: {
+    emergency: ['الطوارئ', 'طوارئ', 'للطوارئ'],
+    reference: ['المرجع', 'مرجع', 'للمرجع', 'المعرف'],
+    supervisor: ['المشرف', 'مشرف', 'للمشرف', 'المدير', 'مدير', 'للمدير', 'الرئيس المباشر'],
+    relative: ['الأقارب', 'أقارب'],
+    organization: ['الشركة', 'شركة', 'للشركة', 'صاحب العمل', 'جهة العمل', 'المؤسسة'],
+  },
+  arz: {
+    emergency: ['الطوارئ', 'طوارئ', 'للطوارئ'],
+    reference: ['المرجع', 'مرجع', 'للمرجع'],
+    supervisor: ['المشرف', 'مشرف', 'المدير', 'مدير', 'الريس المباشر'],
+    relative: ['الأقارب', 'أقارب', 'قرايب'],
+    organization: ['الشركة', 'شركة', 'صاحب الشغل', 'صاحب العمل'],
+  },
+  ur: {
+    emergency: ['ہنگامی', 'ایمرجنسی'],
+    reference: ['حوالہ', 'ریفرنس'],
+    supervisor: ['نگران', 'سپروائزر', 'مینیجر', 'منیجر', 'باس'],
+    relative: ['رشتہ دار', 'رشتے دار'],
+    organization: ['کمپنی', 'آجر', 'ادارہ', 'ادارے'],
+  },
+  hi: {
+    emergency: ['आपातकालीन', 'आपात'],
+    reference: ['संदर्भ', 'रेफरेंस'],
+    supervisor: ['पर्यवेक्षक', 'प्रबंधक', 'मैनेजर', 'बॉस'],
+    relative: ['रिश्तेदार'],
+    organization: ['कंपनी', 'नियोक्ता', 'संस्था'],
+  },
+  mr: {
+    emergency: ['आपत्कालीन', 'आणीबाणी'],
+    reference: ['संदर्भ'],
+    supervisor: [
+      'पर्यवेक्षक',
+      'पर्यवेक्षकाचा',
+      'पर्यवेक्षकाचे',
+      'व्यवस्थापक',
+      'व्यवस्थापकाचा',
+      'व्यवस्थापकाचे',
+      'मॅनेजर',
+    ],
+    relative: ['नातेवाईक', 'नातेवाईकाचा', 'नातेवाईकाचे'],
+    organization: ['कंपनी', 'कंपनीचा', 'कंपनीचे', 'कंपनीची', 'नियोक्ता', 'नियोक्त्याचा', 'नियोक्त्याचे'],
+  },
+  bn: {
+    emergency: ['জরুরি', 'জরুরী', 'আপৎকালীন'],
+    reference: ['রেফারেন্স', 'রেফারেন্সের'],
+    supervisor: [
+      'সুপারভাইজার',
+      'সুপারভাইজারের',
+      'তত্ত্বাবধায়ক',
+      'তত্ত্বাবধায়কের',
+      'ম্যানেজার',
+      'ম্যানেজারের',
+      'ব্যবস্থাপক',
+      'ব্যবস্থাপকের',
+    ],
+    relative: ['আত্মীয়', 'আত্মীয়ের'],
+    organization: ['কোম্পানি', 'কোম্পানির', 'নিয়োগকর্তা', 'নিয়োগকর্তার', 'প্রতিষ্ঠান', 'প্রতিষ্ঠানের'],
+  },
+  te: {
+    emergency: ['అత్యవసర'],
+    reference: ['రిఫరెన్స్'],
+    supervisor: ['పర్యవేక్షకుడు', 'పర్యవేక్షకుని', 'మేనేజర్', 'నిర్వాహకుడు', 'నిర్వాహకుని'],
+    relative: ['బంధువు', 'బంధువుల', 'బంధువుని'],
+    organization: ['కంపెనీ', 'యజమాని', 'సంస్థ'],
+  },
+  ja: {
+    emergency: ['緊急'],
+    reference: ['推薦者', '照会先', '紹介者', 'リファレンス'],
+    supervisor: ['上司', '管理者', 'マネージャー', 'マネジャー', '責任者'],
+    relative: ['親戚', '親族'],
+    organization: ['会社', '企業', '勤務先', '雇用主', '法人'],
+  },
+  'zh-Hans': {
+    emergency: ['紧急'],
+    reference: ['推荐人', '证明人', '背调'],
+    supervisor: ['上级', '主管', '领导', '经理'],
+    relative: ['亲属', '亲戚'],
+    organization: ['公司', '单位', '雇主', '企业'],
+  },
+};
+
+/** The other-party words and the words for a family member (`FAMILY_WORDS`), normalized. */
+const otherPartyWords = [
+  ...new Set(
+    [
+      ...OTHER_PARTY_WORDS,
+      ...FAMILY_WORDS,
+      ...Object.values(SOMEONE_ELSE_WORDS).flatMap((kinds) => Object.values(kinds).flat()),
+    ].map(normalizeLabel),
+  ),
+].filter(Boolean);
+
+/** Every language's words for an emergency, normalized. */
+const emergencyWords = [
+  ...new Set(Object.values(SOMEONE_ELSE_WORDS).flatMap(({ emergency }) => emergency)),
+]
+  .map(normalizeLabel)
+  .filter(Boolean);
+
+/**
+ * Whether a normalized label names someone else, a family member or an organization ("Company
+ * name", "Reference email", "Spouse's phone", 公司地址).
+ */
 function namesOtherParty(text: string): boolean {
   return otherPartyWords.some((word) => holds(text, word));
 }
+
+/**
+ * The fields filled from the person's own details: their names, email, phone, address and links.
+ * A label for one of them that names someone else or an organization ("Company address",
+ * "Supervisor phone", 父亲电话) asks for that party's, never the person's own. Fields whose own
+ * labels name an organization, such as the current employer or the school ("Institution"), are
+ * not among them.
+ */
+const OWN_KEYS: ReadonlySet<FieldKey> = new Set([
+  ...NAME_KEYS,
+  'email',
+  'phone',
+  'street',
+  'streetNumber',
+  'unit',
+  'registeredAddress',
+  'area',
+  'city',
+  'region',
+  'postalCode',
+  'country',
+  'linkedin',
+  'github',
+  'website',
+]);
 
 /**
  * What a form field asks for, by its label, so Alex can fill it: in the page's language first,
@@ -1652,8 +1908,23 @@ function namesOtherParty(text: string): boolean {
  */
 export function labelKey(label: string, language: LanguageCode = 'en'): FieldKey | null {
   const key = nameKeyOrOther(label, language);
-  // "Company name", "Emergency contact name": a name, but never the person's own.
-  return key && NAME_KEYS.has(key) && namesOtherParty(normalizeLabel(label)) ? null : key;
+  // "Company name", "Reference email", "Spouse's phone": never the person's own.
+  return key && OWN_KEYS.has(key) && namesOtherParty(normalizeLabel(label)) ? null : key;
+}
+
+/**
+ * Whether a label asks for a detail of someone to reach in an emergency: a word for an emergency,
+ * in any language, and a field filled from the person's own details in any language ("Emergency
+ * phone", 紧急电话, "Telefone para emergências", "Phone number where we can reach you in an
+ * emergency"). "Describe an emergency you handled" asks for no such detail.
+ */
+export function asksEmergencyDetail(label: string): boolean {
+  const text = normalizeLabel(label);
+  if (!emergencyWords.some((word) => holds(text, word))) return false;
+  return (Object.keys(FIELD_LABELS) as LanguageCode[]).some((language) => {
+    const key = nameKeyOrOther(label, language);
+    return key !== null && OWN_KEYS.has(key);
+  });
 }
 
 function nameKeyOrOther(label: string, language: LanguageCode): FieldKey | null {

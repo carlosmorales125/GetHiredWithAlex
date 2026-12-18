@@ -308,3 +308,91 @@ describe('jobCountryOf, Pakistan and Bangladesh', () => {
     expect(of('', 'https://x.example.com/', 'bn')).toBeNull();
   });
 });
+
+describe('jobCountryOf for China and Singapore', () => {
+  const cases: [string, string | null][] = [
+    ...[
+      'Beijing',
+      'Shanghai',
+      'Shenzhen',
+      'Guangzhou',
+      'Hangzhou',
+      'Chengdu',
+      'Wuhan',
+      'Nanjing',
+      'Suzhou',
+      "Xi'an",
+      'Xian',
+      'Chongqing',
+      'Tianjin',
+      'Xiamen',
+      '北京',
+      '上海',
+      '深圳',
+      '广州',
+      '杭州',
+      '成都',
+      '武汉',
+      '南京',
+      '苏州',
+      '西安',
+      '重庆',
+      '天津',
+      '厦门',
+      '北京市朝阳区',
+      'Shenzhen, Guangdong',
+      'Shanghai, China',
+      'Remote - China',
+      'Beijing, CN',
+      'Zhejiang',
+      '广东省深圳市',
+    ].map((l): [string, string] => [l, 'CN']),
+    ...[
+      'Singapore',
+      'Singapore 018956',
+      'Remote - Singapore',
+      'Singapore, SG',
+      'Jurong East',
+      'One-North, Singapore',
+      'Changi Business Park',
+      'Tampines',
+      'Raffles Place',
+      'Marina Bay',
+      'Tanjong Pagar',
+      'Singapore, Singapore',
+      '新加坡',
+    ].map((l): [string, string] => [l, 'SG']),
+    ['Canton, OH', 'US'],
+    ['The Woodlands', null],
+    ['Woodlands', null],
+    ['The Woodlands, TX', 'US'],
+    ['Woodlands, Singapore', 'SG'],
+    ['Hong Kong or Shanghai', null],
+    ['Remote, CN', 'CN'],
+    ['Remote, SG', 'SG'],
+    ['CN', 'CN'],
+    ['SG', 'SG'],
+    ['Shanghai, WV', 'US'],
+    ['Hong Kong', null],
+    ['Kowloon', null],
+    ['Macau', null],
+    ['澳门', null],
+    ['Taipei', null],
+    ['台北', null],
+    ['Taiwan', null],
+    ['Hong Kong, China', null],
+  ];
+  for (const [location, country] of cases) {
+    it(`${location} is ${country}`, () => expect(of(location)).toBe(country));
+  }
+  it('uses the .cn and .sg sites', () => {
+    expect(of('Remote', 'https://jobs.example.com.cn/x')).toBe('CN');
+    expect(of('Remote', 'https://jobs.example.com.sg/x')).toBe('SG');
+  });
+  it('reads a Chinese form only with a location or a site', () => {
+    expect(of('', 'https://x.example.com/', 'zh-Hans')).toBeNull();
+    expect(of('Singapore', 'https://x.example.com/', 'zh-Hans')).toBe('SG');
+    expect(of('Shanghai', 'https://x.example.com/', 'zh-Hans')).toBe('CN');
+    expect(of('', 'https://x.example.com.cn/', 'zh-Hans')).toBe('CN');
+  });
+});

@@ -11,6 +11,14 @@ describe('orderedName', () => {
     expect(orderedName('Taro', 'Yamada', false)).toBe('Taro Yamada');
   });
 
+  it('joins a Han name without a space only on Chinese forms', () => {
+    expect(orderedName('小明', '王', true, 'zh-Hans')).toBe('王小明');
+    expect(orderedName('Xiaoming', 'Wang', true, 'zh-Hans')).toBe('Wang Xiaoming');
+    expect(orderedName('小明', 'Wang', true, 'zh-Hans')).toBe('Wang 小明');
+    expect(orderedName('太郎', '山田', true, 'ja')).toBe('山田 太郎');
+    expect(orderedName('小明', '王', false, 'zh-Hans')).toBe('小明 王');
+  });
+
   it('skips an empty part', () => {
     expect(orderedName('', '山田', true)).toBe('山田');
     expect(orderedName(' Taro ', '', false)).toBe('Taro');

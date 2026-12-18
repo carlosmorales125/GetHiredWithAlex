@@ -2,6 +2,7 @@ import { COUNTRY_PACKS, type CountryCode, type CountryPack } from '@shared/count
 import type { LanguageCode } from '@shared/languages';
 import {
   asksCardAddress,
+  asksEmergencyDetail,
   FAMILY_WORDS,
   FIELD_LABELS,
   fieldKey,
@@ -230,6 +231,7 @@ export function isSensitiveLabel(
   const rule = use === 'fill' ? ANYWHERE : KEEPING;
   return (
     namesFamilyMember(label) ||
+    namesEmergencyContact(label) ||
     Object.values(packs).some((pack) => names(label, pack.sensitiveQuestions, rule))
   );
 }
@@ -271,6 +273,56 @@ export function namesFamilyMember(label: string): boolean {
   const named = texts.filter((text) => name.some((word) => text.includes(word)));
   return named.some(
     (text) => name.some((word) => holds(text, word)) && family.some((word) => holds(text, word)),
+  );
+}
+
+/**
+ * Words for an emergency contact, in the languages Alex speaks: someone else's name, phone,
+ * address and relationship, never the person's own, so never filled from Your details, kept or
+ * drafted, on any form.
+ */
+const EMERGENCY_WORDS: readonly string[] = [
+  'emergency contact',
+  'emergency contacts',
+  'emergency phone',
+  'emergency number',
+  'in case of emergency',
+  'in an emergency',
+  'contacto de emergencia',
+  'contacto en caso de emergencia',
+  "contact d'urgence",
+  "contact en cas d'urgence",
+  'personne à prévenir',
+  'notfallkontakt',
+  'contato de emergência',
+  'contacto de emergência',
+  'kontak darurat',
+  'liên hệ khẩn cấp',
+  'liên lạc khẩn cấp',
+  'экстренный контакт',
+  'контакт для экстренной связи',
+  'جهة اتصال الطوارئ',
+  'جهة الاتصال في حالات الطوارئ',
+  'رقم الطوارئ',
+  'رقم للطوارئ',
+  'आपातकालीन संपर्क',
+  'আপৎকালীন যোগাযোগ',
+  'জরুরি যোগাযোগ',
+  'ہنگامی رابطہ',
+  '緊急連絡先',
+  '紧急联系',
+  '紧急联络',
+];
+let emergencyWords: string[] | null = null;
+
+/** Whether a label asks about an emergency contact ("Emergency contact phone", 紧急联系人电话). */
+export function namesEmergencyContact(label: string): boolean {
+  emergencyWords ??= wordsWithoutAccents(EMERGENCY_WORDS);
+  const words = emergencyWords;
+  return (
+    [label, withoutNotes(label)]
+      .flatMap((one) => [...readSymbols(one).map(normalizeLabel), ...foldLabel(one)])
+      .some((text) => words.some((word) => holds(text, word))) || asksEmergencyDetail(label)
   );
 }
 

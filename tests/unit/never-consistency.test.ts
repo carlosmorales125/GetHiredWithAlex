@@ -268,14 +268,30 @@ const rows: Row[] = [
   ...otherName('en', 'US', [
     'Company name',
     'Reference name',
-    'Emergency contact name',
     "Manager's name",
     'Referrer name',
     'Supervisor name',
+    // Someone else's or a company's details, not only names.
+    'Supervisor phone',
+    'Reference email',
+    'Company address',
+    "Spouse's phone",
   ]),
-  ...otherName('pt-BR', 'BR', ['Nome da empresa', 'Nome do contato de emergência']),
-  ...otherName('ja', 'JP', ['緊急連絡先氏名', '推薦者氏名']),
-  ...otherName('id', 'ID', ['Nama perusahaan', 'Nama kontak darurat']),
+  ...otherName('zh-Hans', 'CN', ['公司地址', '证明人电话']),
+  ...otherName('pt-BR', 'BR', ['Nome da empresa']),
+  ...otherName('ja', 'JP', ['推薦者氏名']),
+  ...otherName('id', 'ID', ['Nama perusahaan']),
+  // An emergency contact's details are someone else's: left to the person on every form, like a
+  // family member's name.
+  ...familyName('en', 'US', [
+    'Emergency contact name',
+    'Emergency contact phone',
+    'Emergency phone',
+  ]),
+  ...familyName('pt-BR', 'BR', ['Nome do contato de emergência']),
+  ...familyName('ja', 'JP', ['緊急連絡先氏名']),
+  ...familyName('id', 'ID', ['Nama kontak darurat']),
+  ...familyName('zh-Hans', 'CN', ['紧急联系人姓名', '紧急联系人电话']),
   ...otherName('vi', 'VN', ['Tên công ty']),
   ...otherName('ar', 'EG', ['اسم الشركة']),
   // The person's own name still fills.

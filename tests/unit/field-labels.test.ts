@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { LANGUAGE_CODES } from '@shared/languages';
+import { LANGUAGE_CODES, type LanguageCode } from '@shared/languages';
 import {
   FIELD_KEYS,
   FIELD_LABELS,
@@ -126,5 +126,115 @@ describe('form labels', () => {
   it('reads digits from other scripts', () => {
     expect(labelKey('১৮ বছর', 'bn')).toBe('atLeast18');
     expect(labelKey('١٨ سنة', 'ar')).toBe('atLeast18');
+  });
+});
+
+describe('a field about someone else never takes the person own key', () => {
+  // Other people and organizations × the person's own details, in six languages.
+  const others: Partial<Record<LanguageCode, string[]>> = {
+    en: [
+      'Reference phone',
+      'Reference email',
+      'Referee phone number',
+      'Supervisor phone',
+      "Supervisor's email",
+      "Manager's email",
+      'Manager phone number',
+      "Spouse's phone",
+      "Father's phone number",
+      "Mother's email",
+      'Company address',
+      'Company phone',
+      'Company email',
+      'Employer address',
+      'Business phone',
+      'Emergency phone',
+      'Emergency contact address',
+      'Company website',
+      'Company city',
+      'Company postal code',
+    ],
+    'zh-Hans': [
+      '推荐人电话',
+      '证明人手机号码',
+      '公司地址',
+      '单位电话',
+      '父亲电话',
+      '配偶手机号码',
+      '紧急联系人地址',
+      '公司邮箱',
+    ],
+    es: [
+      'Teléfono de la empresa',
+      'Dirección de la empresa',
+      'Correo electrónico del jefe',
+      'Teléfono del cónyuge',
+      'Teléfono de emergencia',
+    ],
+    de: [
+      'Telefon des Arbeitgebers',
+      'E-Mail des Vorgesetzten',
+      'Telefon der Ehefrau',
+      'Notfallkontakt Telefon',
+      'Firma Adresse',
+    ],
+    ja: [
+      '会社の電話番号',
+      '勤務先住所',
+      '上司のメールアドレス',
+      '配偶者の電話番号',
+      '緊急連絡先電話番号',
+    ],
+    'pt-BR': [
+      'Telefone da empresa',
+      'Endereço do empregador',
+      'E-mail do gestor',
+      'Telefone do cônjuge',
+      'Telefone de emergência',
+    ],
+  };
+  it.each(
+    Object.entries(others).flatMap(([language, labels]) =>
+      labels.map((label) => [language, label]),
+    ),
+  )('%s: %s is never filled from Your details', (language, label) => {
+    expect(labelKey(label, language as LanguageCode)).toBeNull();
+  });
+
+  // The person's own details still have their keys.
+  const own: [LanguageCode, string, string][] = [
+    ['en', 'Phone', 'phone'],
+    ['en', 'Email', 'email'],
+    ['en', 'Contact phone', 'phone'],
+    ['en', 'Contact email', 'email'],
+    ['en', 'Your phone', 'phone'],
+    ['en', 'Work email', 'email'],
+    ['en', 'Home address', 'street'],
+    ['en', 'Current address', 'street'],
+    ['en', 'Family name', 'lastName'],
+    ['en', 'Full name', 'fullName'],
+    ['en', 'City', 'city'],
+    ['en', 'Current company', 'currentCompany'],
+    ['en', 'Current employer', 'currentCompany'],
+    ['en', 'Institution', 'school'],
+    ['zh-Hans', '手机号码', 'phone'],
+    ['zh-Hans', '联系电话', 'phone'],
+    ['zh-Hans', '电子邮箱', 'email'],
+    ['zh-Hans', '现居住地址', 'street'],
+    ['zh-Hans', '姓名', 'fullName'],
+    ['es', 'Teléfono', 'phone'],
+    ['es', 'Dirección', 'street'],
+    ['de', 'Telefonnummer', 'phone'],
+    ['de', 'E-Mail-Adresse', 'email'],
+    ['ja', '電話番号', 'phone'],
+    ['ja', '住所', 'street'],
+    ['ja', 'メールアドレス', 'email'],
+    ['pt-BR', 'Telefone', 'phone'],
+    ['pt-BR', 'E-mail', 'email'],
+    ['id', 'Nomor HP Bapak/Ibu', 'phone'],
+    ['id', 'Nomor HP', 'phone'],
+  ];
+  it.each(own)('%s: %s is still %s', (language, label, key) => {
+    expect(labelKey(label, language)).toBe(key);
   });
 });

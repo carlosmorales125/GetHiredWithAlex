@@ -39,6 +39,7 @@ export function contactFor(
       filled(person?.data.firstName),
       filled(person?.data.lastName),
       familyFirst(job.jobCountry, language as LanguageCode, job.packs),
+      language as LanguageCode,
     ),
   );
   const primary = <T extends Of<'email'> | Of<'phone'>>(list: T[]) =>

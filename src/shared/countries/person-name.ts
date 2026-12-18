@@ -12,13 +12,26 @@ export function familyFirst(
   return pack !== null && pack.familyFirstLanguages.includes(language);
 }
 
-/** A given and a family name joined with one space, in the country's order, skipping an empty part. */
-export function orderedName(first: string, last: string, familyFirst: boolean): string {
-  const parts = familyFirst ? [last, first] : [first, last];
-  return parts
+/** A name written only in Han characters (王, 小明), with no space or other letter. */
+const HAN_ONLY = /^\p{Script=Han}+$/u;
+
+/**
+ * A given and a family name joined with one space, in the country's order, skipping an empty part.
+ * On a Chinese form (`zh-Hans`) a name written family name first in Han characters takes no space
+ * (王小明); a Latin-letter one keeps it (Wang Xiaoming), and Japanese keeps its space (山田 太郎).
+ */
+export function orderedName(
+  first: string,
+  last: string,
+  familyFirst: boolean,
+  language?: LanguageCode,
+): string {
+  const parts = (familyFirst ? [last, first] : [first, last])
     .map((part) => part.trim())
-    .filter(Boolean)
-    .join(' ');
+    .filter(Boolean);
+  const unspaced =
+    familyFirst && language === 'zh-Hans' && parts.every((part) => HAN_ONLY.test(part));
+  return parts.join(unspaced ? '' : ' ');
 }
 
 /** The distance from a katakana letter (U+30A1–U+30F6) to its hiragana (U+3041–U+3096). */

@@ -540,7 +540,6 @@ const CITIES: Record<CountryCode, string[]> = {
     'Singapore',
     'Jurong',
     'Tampines',
-    'Woodlands',
     'Changi',
     'One-North',
     'Raffles Place',
@@ -817,7 +816,9 @@ function regionLookup(): Lookup {
 
 /**
  * Places that are not mainland China (Hong Kong, Macau, Taiwan): they have their own laws and
- * forms, so a job there is unknown, never China. Matched inside the text, in both scripts.
+ * forms, so a job there is unknown, never China. Matched inside the text, in both scripts. A
+ * location naming one of them with a mainland place ("Hong Kong or Shanghai") is null on purpose:
+ * the fail-safe is deliberate.
  */
 const NOT_MAINLAND =
   /hong kong|kowloon|macau|macao|taipei|taiwan|香港|九龙|九龍|新界|澳门|澳門|台北|臺北|台湾|台灣|臺灣/;

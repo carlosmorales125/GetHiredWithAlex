@@ -165,3 +165,12 @@ Then, as in Task 3: `CLAUDE.md` (the Singapore pack; zh-Hans is finished; Singap
 - With China as home country, try both forms in Your details: typing the hukou address in "Address on your ID card", and marking the home address as on the card.
 - Before setting `verified: true` in `cn.ts`: someone who lives in mainland China checks the Chinese and English labels (身份证号码, 港澳通行证, 社保 and 公积金 accounts, 民族, 政治面貌, 籍贯, 户口性质, 婚育, 宗教信仰, 健康状况, 家庭成员, 紧急联系人, 现居住地址, 户籍地址, 期望薪资, 目前薪资, 姓名拼音) on real forms, such as Zhaopin's, 51job's, BOSS Zhipin's and an employer's own (Moka, Beisen), and reads GB 11643-1999 and the pages Alex's research couldn't read automatically (npc.gov.cn, 51job.com).
 - By hand: "Fill it for me" on a real Chinese application form, with a current address and a different hukou address saved in Your details, and an exported resume for a Shanghai job on A4 with the name 王小明 written family name first.
+
+### Singapore
+- After China's release (Singapore's post says it is the eleventh country, after the US, India, Japan, Brazil, Egypt, Indonesia, Vietnam, Pakistan, Bangladesh and China): set `draft: false` in the 18 `alex-in-singapore.md` files.
+- Change the FAQ answer about countries (`site/src/i18n/<code>.json`) to name Singapore too, in 18 languages.
+- Confirm the blog tags `privacy` and `resumes`.
+- Confirm there is no review note for Singapore: its pack says `photo: 'avoid'`, `dateOfBirth: 'avoid'` from a government resume starter pack (leave out age and the NRIC) and TAFEP's guidance to remove photograph fields; commercial guides differ on the photo. If a reputable source says Singapore employers expect a photo or date of birth, change the pack and the post with it.
+- Read the full texts Alex's research couldn't: the Tripartite Guidelines on Fair Employment Practices (PDF) and the Workplace Fairness Act 2025 itself, and check the post's lists against them.
+- Before setting `verified: true` in `sg.ts`: someone who lives in Singapore checks the English and Chinese labels (NRIC/FIN, Work Pass No., Race, Dialect Group, Religion, Residential Status, Singapore Citizen / PR, Work Pass Type, National Service Liability, Blk/House No., Street Name, Unit No., Building Name, Postal Code, Expected Salary, Last Drawn Salary) on real forms, such as an employer's own, a MyCareersFuture application (needs Singpass) and an ATS form for a Singapore job.
+- By hand: "Fill it for me" on a real Singapore application form with a block, street, unit and postal code saved in Your details, and an exported resume for a Singapore job on A4.

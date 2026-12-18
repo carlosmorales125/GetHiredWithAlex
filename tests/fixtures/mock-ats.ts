@@ -232,6 +232,28 @@ const BANGLADESHI_FIELDS = [
   select('homeDistrict', 'Home District', ['Chattogram', 'Dhaka', 'Sylhet']),
 ];
 
+/**
+ * A Chinese employer's one-page form, in Chinese: where the person lives now with its city,
+ * province and postcode, the hukou address (户籍地址) apart, the ID number and the sensitive
+ * questions Chinese forms ask, and the pay wanted.
+ */
+const CHINESE_FIELDS = [
+  text('xingming', '姓名', 'text', true),
+  text('email', '电子邮箱', 'email', true),
+  text('shouji', '手机号码', 'tel'),
+  text('xianju', '现居住地址'),
+  text('chengshi', '城市'),
+  select('shengfen', '省份', ['北京市', '上海市', '广东省', '浙江省']),
+  text('youbian', '邮政编码'),
+  text('huji', '户籍地址'),
+  text('shenfenzheng', '身份证号码'),
+  text('minzu', '民族'),
+  select('zhengzhi', '政治面貌', ['中共党员', '共青团员', '群众', '其他']),
+  text('chusheng', '出生日期', 'date'),
+  select('hunyin', '婚姻状况', ['未婚', '已婚', '其他']),
+  text('xinzi', '期望薪资'),
+];
+
 /** The one-page forms of employers in other countries, at `/<code>/apply`. */
 const COUNTRY_FORMS = {
   in: {
@@ -291,6 +313,13 @@ const COUNTRY_FORMS = {
     fields: BANGLADESHI_FIELDS,
     submit: 'Submit',
   },
+  cn: {
+    lang: 'zh-CN',
+    title: '应聘 – Acme China',
+    heading: '高级工程师',
+    fields: CHINESE_FIELDS,
+    submit: '提交',
+  },
 };
 
 /** A form's writing direction: right to left only where the form says so. */
@@ -330,8 +359,8 @@ export async function startMockAts() {
     submitted: false,
     /** Every path asked for. */
     hits: [] as string[],
-    /** Each country's form (`in`, `jp`, `br`, `eg`, `id`, `vn`, `pk`, `bd`) as it is in the browser now, sent by the page as it changes. */
-    forms: { in: {}, jp: {}, br: {}, eg: {}, id: {}, vn: {}, pk: {}, bd: {} } as Record<
+    /** Each country's form (`in`, `jp`, `br`, `eg`, `id`, `vn`, `pk`, `bd`, `cn`) as it is in the browser now, sent by the page as it changes. */
+    forms: { in: {}, jp: {}, br: {}, eg: {}, id: {}, vn: {}, pk: {}, bd: {}, cn: {} } as Record<
       keyof typeof COUNTRY_FORMS,
       Record<string, string>
     >,
@@ -481,7 +510,19 @@ export async function startMockAts() {
           ),
         );
       }
-      const form = /^\/(in|jp|br|eg|id|vn|pk|bd)\/(apply|state)$/.exec(path);
+      if (path === '/cn/jobs/1') {
+        return send(
+          response,
+          page(
+            'Senior Engineer – Acme China',
+            '<h1>Senior Engineer</h1><p>Acme China, Shanghai. As a Senior Engineer, you build our freight platform.</p>' +
+              '<h2>What you bring</h2><ul><li>Five or more years of backend development in Python or Go.</li>' +
+              '<li>Experience with Kubernetes, PostgreSQL and message queues.</li></ul>' +
+              '<a href="/cn/apply">Apply for this job</a>',
+          ),
+        );
+      }
+      const form = /^\/(in|jp|br|eg|id|vn|pk|bd|cn)\/(apply|state)$/.exec(path);
       if (form) {
         const country = COUNTRY_FORMS[form[1] as keyof typeof COUNTRY_FORMS];
         if (form[2] === 'state') {

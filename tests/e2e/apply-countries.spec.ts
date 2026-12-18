@@ -273,6 +273,49 @@ const bangladeshiJob = JSON.stringify({
   location: 'Dhaka',
 });
 
+/**
+ * Someone in Shanghai whose hukou (household registration) is in Hangzhou. The registered address
+ * comes first in Your details, so a field that took the first address would show the mix-up. The
+ * name is in Han characters, so a full name the Western way round ("小明 王") would show.
+ */
+const chineseProfile = [
+  { kind: 'person', data: { firstName: '小明', lastName: '王' } },
+  { kind: 'email', data: { address: 'xiaoming.wang@example.com', primary: true } },
+  { kind: 'phone', data: { number: '+86 138 0013 8000', primary: true } },
+  {
+    kind: 'address',
+    data: {
+      street: '西湖区文三路100号',
+      city: '杭州市',
+      region: '浙江省',
+      postalCode: '310012',
+      country: 'CN',
+      registered: true,
+    },
+  },
+  {
+    kind: 'address',
+    data: {
+      street: '浦东新区世纪大道200号',
+      city: '上海市',
+      region: '上海市',
+      postalCode: '200120',
+      country: 'CN',
+    },
+  },
+  {
+    kind: 'availability',
+    data: { salaryAmount: 30000, salaryCurrency: 'CNY', salaryPeriod: 'month' },
+  },
+  { kind: 'eeo', data: { gender: 'male', ethnicity: 'asian' } },
+];
+
+const chineseJob = JSON.stringify({
+  ...JSON.parse(acmeJob),
+  company: 'Acme China',
+  location: 'Shanghai',
+});
+
 /** Your details, a resume, a job in another country, and its documents approved. */
 async function documentsApproved(
   page: Page,
@@ -310,6 +353,7 @@ const indonesia = { profile: indonesianProfile, job: indonesianJob, code: 'id' }
 const vietnam = { profile: vietnameseProfile, job: vietnameseJob, code: 'vn' };
 const pakistan = { profile: pakistaniProfile, job: pakistaniJob, code: 'pk' };
 const bangladesh = { profile: bangladeshiProfile, job: bangladeshiJob, code: 'bd' };
+const china = { profile: chineseProfile, job: chineseJob, code: 'cn' };
 
 test.describe('Japan', () => {
   test('fills a Japanese form and leaves ID and sensitive fields', async ({ launch }) => {
@@ -958,6 +1002,86 @@ test.describe('Bangladesh', () => {
     expect(site.state.forms.bd.permanent).toContain('3100');
     expect(site.state.forms.bd.permanent).not.toContain('Dhanmondi');
     expect(site.state.forms.bd.mobile?.replace(/\D/g, '')).toContain('1712345678');
+    expect(site.state.submitted).toBe(false);
+    // Nothing was drafted, so no model saw the form.
+    expect(models.chats.length - before).toBe(0);
+  });
+});
+
+test.describe('China', () => {
+  test('fills the name family first, the current and hukou addresses apart, and leaves ID and sensitive fields', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    // Chinese resumes often hold a photo and date of birth: the review says so, and Alex leaves
+    // them out.
+    await documentsApproved(page, china, async () => {
+      await expect(page.getByTestId('country-conventions')).toHaveText(
+        'Written for a job in China. If employers there expect a photo or date of birth, add ' +
+          'them yourself; Alex leaves them out.',
+      );
+    });
+    const before = models.chats.length;
+    const apply = page.getByRole('region', { name: 'Apply' });
+    await apply.getByRole('button', { name: 'Apply for this job' }).click();
+    await apply.getByRole('button', { name: 'Fill it for me' }).click();
+
+    await expect(apply).toContainText('Alex stopped before sending.', { timeout: 120_000 });
+    const table = apply.getByRole('table');
+    for (const value of [
+      '王小明',
+      'xiaoming.wang@example.com',
+      '浦东新区世纪大道200号',
+      '200120',
+      '西湖区文三路100号',
+      '30000',
+    ]) {
+      await expect(table).toContainText(value);
+    }
+    const yourself = apply.getByRole('list', { name: 'Fill these in yourself before you send' });
+    await expect(yourself.getByRole('listitem')).toHaveText([
+      '身份证号码',
+      '民族',
+      '政治面貌',
+      '出生日期',
+      '婚姻状况',
+    ]);
+    for (const theme of ['light', 'dark'] as const) {
+      await showTheme(page, theme);
+      expect(await violationsOn(page), theme).toEqual([]);
+    }
+    await page.evaluate(() => window.api.settings.set({ ui_language: 'ar' }));
+    await expect.poll(() => page.evaluate(() => document.documentElement.dir)).toBe('rtl');
+    await expect(
+      page.getByRole('main').getByRole('listitem').filter({ hasText: '身份证号码' }),
+    ).toBeVisible();
+    for (const theme of ['light', 'dark'] as const) {
+      await showTheme(page, theme);
+      expect(await violationsOn(page), `${theme}, right to left`).toEqual([]);
+    }
+
+    // What the form in the browser holds: the full name family first without a space, where the
+    // person lives now with its city, province and postcode, the hukou address in its own field,
+    // the pay wanted, and nothing for the person's own.
+    await expect.poll(() => site.state.forms.cn.huji).toContain('西湖区文三路100号');
+    expect(site.state.forms.cn).toMatchObject({
+      xingming: '王小明',
+      email: 'xiaoming.wang@example.com',
+      xianju: '浦东新区世纪大道200号',
+      chengshi: '上海市',
+      shengfen: '上海市',
+      youbian: '200120',
+      xinzi: '30000',
+      shenfenzheng: '',
+      minzu: '',
+      zhengzhi: '',
+      chusheng: '',
+      hunyin: '',
+    });
+    expect(site.state.forms.cn.huji).toContain('杭州市');
+    expect(site.state.forms.cn.huji).not.toContain('浦东');
+    expect(site.state.forms.cn.shouji?.replace(/\D/g, '')).toContain('13800138000');
     expect(site.state.submitted).toBe(false);
     // Nothing was drafted, so no model saw the form.
     expect(models.chats.length - before).toBe(0);

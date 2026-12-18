@@ -79,7 +79,16 @@ const en: Labels = {
   fullNameReading: ['furigana', 'name furigana', 'name reading', 'name in katakana'],
   preferredName: ['preferred name', 'nickname', 'preferred first name'],
   email: ['email', 'e-mail', 'email address'],
-  phone: ['phone', 'phone number', 'mobile', 'telephone', 'cell phone', 'mobile number'],
+  phone: [
+    'phone',
+    'phone number',
+    'mobile',
+    'telephone',
+    'cell phone',
+    'mobile number',
+    'contact no',
+    'contact number',
+  ],
   street: ['street address', 'address', 'street', 'address line 1', 'street name'],
   // Singapore writes the block or house number apart: "Blk/House No.", "Block No.".
   streetNumber: [

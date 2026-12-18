@@ -276,3 +276,11 @@ describe("the person's own details still fill, in every language", () => {
     expect(isSensitiveLabel('Describe an emergency you handled at work')).toBe(false);
   });
 });
+
+describe('common phone labels', () => {
+  for (const label of ['Contact No.', 'Contact number', 'Contact No']) {
+    it(`reads "${label}" as the phone`, () => expect(labelKey(label, 'en')).toBe('phone'));
+  }
+  it('still leaves an emergency contact number to the person', () =>
+    expect(labelKey('Emergency contact number', 'en')).toBeNull());
+});

@@ -254,6 +254,39 @@ const CHINESE_FIELDS = [
   text('xinzi', '期望薪资'),
 ];
 
+/**
+ * A Singapore employer's one-page form, in English: the address as block or house number, street,
+ * unit and postal code, the NRIC or FIN and the questions Singapore forms still ask, and the pay
+ * wanted.
+ */
+const SINGAPOREAN_FIELDS = [
+  text('name', 'Full Name', 'text', true),
+  text('email', 'Email', 'email', true),
+  text('mobile', 'Mobile Number', 'tel'),
+  text('block', 'Blk/House No.'),
+  text('street', 'Street Name'),
+  text('unit', 'Unit No.'),
+  text('postal', 'Postal Code'),
+  text('nric', 'NRIC/FIN'),
+  select('race', 'Race', ['Chinese', 'Malay', 'Indian', 'Others']),
+  select('religion', 'Religion', [
+    'Buddhism',
+    'Christianity',
+    'Islam',
+    'Hinduism',
+    'Taoism',
+    'None',
+  ]),
+  text('dob', 'Date of Birth', 'date'),
+  select('residency', 'Residential Status', [
+    'Singapore Citizen',
+    'Singapore PR',
+    'Employment Pass',
+    'Others',
+  ]),
+  text('salary', 'Expected Salary'),
+];
+
 /** The one-page forms of employers in other countries, at `/<code>/apply`. */
 const COUNTRY_FORMS = {
   in: {
@@ -320,6 +353,13 @@ const COUNTRY_FORMS = {
     fields: CHINESE_FIELDS,
     submit: '提交',
   },
+  sg: {
+    lang: 'en-SG',
+    title: 'Apply – Acme Singapore',
+    heading: 'Senior Engineer',
+    fields: SINGAPOREAN_FIELDS,
+    submit: 'Submit',
+  },
 };
 
 /** A form's writing direction: right to left only where the form says so. */
@@ -359,11 +399,19 @@ export async function startMockAts() {
     submitted: false,
     /** Every path asked for. */
     hits: [] as string[],
-    /** Each country's form (`in`, `jp`, `br`, `eg`, `id`, `vn`, `pk`, `bd`, `cn`) as it is in the browser now, sent by the page as it changes. */
-    forms: { in: {}, jp: {}, br: {}, eg: {}, id: {}, vn: {}, pk: {}, bd: {}, cn: {} } as Record<
-      keyof typeof COUNTRY_FORMS,
-      Record<string, string>
-    >,
+    /** Each country's form (`in`, `jp`, `br`, `eg`, `id`, `vn`, `pk`, `bd`, `cn`, `sg`) as it is in the browser now, sent by the page as it changes. */
+    forms: {
+      in: {},
+      jp: {},
+      br: {},
+      eg: {},
+      id: {},
+      vn: {},
+      pk: {},
+      bd: {},
+      cn: {},
+      sg: {},
+    } as Record<keyof typeof COUNTRY_FORMS, Record<string, string>>,
   };
   const send = (response: ServerResponse, html: string, status = 200) => {
     response.writeHead(status, { 'content-type': 'text/html; charset=utf-8' });
@@ -522,7 +570,19 @@ export async function startMockAts() {
           ),
         );
       }
-      const form = /^\/(in|jp|br|eg|id|vn|pk|bd|cn)\/(apply|state)$/.exec(path);
+      if (path === '/sg/jobs/1') {
+        return send(
+          response,
+          page(
+            'Senior Engineer – Acme Singapore',
+            '<h1>Senior Engineer</h1><p>Acme Singapore, Singapore. As a Senior Engineer, you build our freight platform.</p>' +
+              '<h2>What you bring</h2><ul><li>Five or more years of backend development in Python or Go.</li>' +
+              '<li>Experience with Kubernetes, PostgreSQL and message queues.</li></ul>' +
+              '<a href="/sg/apply">Apply for this job</a>',
+          ),
+        );
+      }
+      const form = /^\/(in|jp|br|eg|id|vn|pk|bd|cn|sg)\/(apply|state)$/.exec(path);
       if (form) {
         const country = COUNTRY_FORMS[form[1] as keyof typeof COUNTRY_FORMS];
         if (form[2] === 'state') {

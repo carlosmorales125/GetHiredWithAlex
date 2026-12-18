@@ -21,6 +21,8 @@ Alex 1.2.0 adds Pakistan, Bangladesh, China and Singapore, a new look with Alex 
 - Current-pay questions in more wordings are asked, never filled with the pay you want.
 - On US and other forms that don't ask for an ID-card address, "Permanent Address" gets your home address again.
 - An ID number is told apart from an order or reference number more reliably.
+- A field for the name of a building, estate or project ("Building Name", "Condo Name") never gets your own name.
+- Answers about your citizenship, residency or work pass status are no longer saved as your own questions or shown to Alex when it drafts; they belong in Your details' work permit answers, which still fill US work authorization questions.
 
 **Agreement**
 - The User Agreement and Privacy Policy have been reviewed by a lawyer and are no longer drafts. The User Agreement now says Quanhex may change it at any time, and may sell Alex or release future versions under another license, including as closed source; versions already released under the AGPL-3.0 stay under it. Alex asks you to accept the new version once.

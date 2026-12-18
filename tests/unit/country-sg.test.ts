@@ -2,12 +2,12 @@ import { describe, expect, it } from 'vitest';
 import { addressLayout } from '@shared/countries/address';
 import { COUNTRY_PACKS, packFor } from '@shared/countries';
 import type { LanguageCode } from '@shared/languages';
-import { labelKey } from '../../src/main/fill/field-labels';
+import { fieldKey, labelKey } from '../../src/main/fill/field-labels';
 import { resolveField } from '../../src/main/fill/resolve';
 import { yourselfReason } from '../../src/main/fill/yourself';
 import { checkFill } from '../../src/main/harness/guards/fill';
 import { isNeverKept, removeForbidden } from '../../src/main/harness/guards/private-details';
-import { mayKeep } from '../../src/main/personal/draft';
+import { draftDetails, mayKeep } from '../../src/main/personal/draft';
 import { commonFields, fullProfile, item } from '../fixtures/forms/common-fields';
 
 const reason = (label: string, language: LanguageCode = 'en') =>
@@ -317,3 +317,102 @@ describe('NRIC and FIN by their shape', () => {
       expect(never(answer, 'Postal Code'), answer).toBe(false);
   });
 });
+
+describe('Singapore, fix round 1', () => {
+  it("never reads the name of a building, estate or other place as the person's name", () => {
+    for (const label of [
+      'Building Name',
+      'Building',
+      'Condo Name',
+      'Condominium Name',
+      'Estate Name',
+      'Name of Building',
+      'Name of the Estate',
+      'Project Name',
+    ]) {
+      expect(labelKey(label, 'en'), label).toBeNull();
+      expect(fieldKey(label, 'en'), label).toBeNull();
+    }
+    for (const label of ['大厦名称', '楼宇名称', '公寓名称'])
+      expect(labelKey(label, 'zh-Hans'), label).toBeNull();
+    expect(labelKey('Street Name', 'en')).toBe('street');
+    expect(labelKey('School Name', 'en')).toBe('school');
+    // The person's own name, however the form asks it.
+    for (const label of ['Name', 'Full Name', 'Name (in block letters)', 'Name (as in NRIC)'])
+      expect(labelKey(label, 'en'), label).toBe('fullName');
+    const result = resolveField({ label: 'Building Name', type: 'text' }, profile('en'));
+    expect(result.kind).not.toBe('fill');
+  });
+
+  const permitLabels = [
+    'Citizenship Status',
+    'Residency Status',
+    'Residential Status',
+    'Pass Type',
+    'Work Pass Type',
+    'Work Permit Type',
+    'What is your citizenship status?',
+  ];
+
+  it('never keeps a citizenship, residency or work pass answer, on any form', () => {
+    for (const label of permitLabels) expect(mayKeep(label, 'Singapore PR'), label).toBe(false);
+  });
+
+  it('never gives a draft an earlier answer about citizenship, residency or a work pass', () => {
+    const answers = permitLabels.map((question) =>
+      item('answer', { question, answer: 'Employment Pass' }),
+    );
+    expect(draftDetails(answers)).toEqual([]);
+  });
+
+  it('still fills a US work authorization question from Your details', () => {
+    const field = commonFields.find(({ key }) => key === 'authorized')!;
+    const result = resolveField(field, profile('en', 'US'));
+    expect(result.kind).toBe('fill');
+  });
+
+  it('refuses an NRIC or FIN written with dashes or spaces', () => {
+    for (const answer of [
+      'S-1234567-D',
+      'S 1234567 D',
+      'S1234567-D',
+      'S-1234567D',
+      'My NRIC is S 1234567 D.',
+      'FIN: G-7654321-K',
+    ])
+      expect(never(answer), answer).toBe(true);
+    for (const answer of [
+      'Flight SQ1234567',
+      'S$1234567',
+      'TS1234567X',
+      'Class S 1234567 Delta',
+      'Plan A 1234567 B',
+    ])
+      expect(never(answer), answer).toBe(false);
+  });
+
+  it('takes out a resume line holding an NRIC, FIN or Chinese ID number, labelled or not', () => {
+    for (const line of ['ID: S1234567D', 'S1234567D', 'FIN G-7654321-K', CN_ID, `证件 ${CN_ID}`])
+      expect(removed(line), line).toBe(true);
+    // In a table, only the segment goes.
+    expect(removeForbidden('Tan Wei Ming | S1234567D | 9123 4567')).toBe(
+      'Tan Wei Ming | 9123 4567',
+    );
+    for (const line of [
+      'Order 12345678901234567X',
+      'Flight SQ1234567 to Tokyo',
+      'Phone: +65 9123 4567',
+      'Postal Code: 560123',
+    ])
+      expect(removeForbidden(line), line).toBe(line);
+  });
+});
+
+/** GB 11643's check character: ISO 7064 MOD 11-2 over the first 17 digits. */
+function withCheck(body: string): string {
+  const weights = [7, 9, 10, 5, 8, 4, 2, 1, 6, 3, 7, 9, 10, 5, 8, 4, 2];
+  const sum = [...body].reduce((total, digit, at) => total + Number(digit) * weights[at]!, 0);
+  return body + '10X98765432'[sum % 11];
+}
+// Made up to fit the shape, as in country-cn.test.ts; not a real person's.
+const CN_ID = withCheck('31011519900101102');

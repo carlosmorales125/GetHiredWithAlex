@@ -2,7 +2,7 @@ export { companyClaims } from './company-claims';
 import type { ResumeForRun } from '@shared/application';
 import type { PersonalData, PersonalItem, PersonalKind } from '@shared/personal';
 import { LANGUAGE_CODES } from '@shared/languages';
-import { fieldKey, type FieldKey } from '../fill/field-labels';
+import { asksPermitStatus, fieldKey, type FieldKey } from '../fill/field-labels';
 import { isSensitiveLabel, namesReservation } from '../fill/yourself';
 import { isNeverKept } from '../harness/guards/private-details';
 import { knownValues } from './known';
@@ -61,6 +61,7 @@ function detailOf(item: PersonalItem): string | null {
     // answer Alex never keeps, saved before these rules.
     if (
       knownField(question) ||
+      asksPermitStatus(question) ||
       isSensitiveLabel(question) ||
       isNeverKept(question, answer) ||
       namesReservation(question, answer)
@@ -122,7 +123,8 @@ const KEPT_ELSEWHERE: ReadonlySet<FieldKey> = new Set([
 
 /**
  * Whether the answer to a form field may be kept as one of the user's own questions. Demographic
- * answers, pay and work permits are kept only in their own part of Your details; any country's
+ * answers, pay and work permits (citizenship, residency and work pass status too) are kept only in
+ * their own part of Your details; any country's
  * sensitive questions (religion, caste, a parent's name) and reservation categories given as an
  * answer are never kept.
  */
@@ -130,6 +132,7 @@ export function mayKeep(label: string, answer?: string): boolean {
   const key = knownField(label);
   return (
     !(key && KEPT_ELSEWHERE.has(key)) &&
+    !asksPermitStatus(label) &&
     !isNeverKept(label, label) &&
     !isSensitiveLabel(label) &&
     !(answer !== undefined && namesReservation(label, answer))

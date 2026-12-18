@@ -1119,6 +1119,425 @@ function addressPart(key: FieldKey | null, text: string, language: LanguageCode)
   return key;
 }
 
+/** The fields that hold the person's own name, or how it is read. */
+const NAME_KEYS: ReadonlySet<FieldKey> = new Set([
+  'firstName',
+  'lastName',
+  'fullName',
+  'firstNameReading',
+  'lastNameReading',
+  'fullNameReading',
+  'preferredName',
+]);
+
+/**
+ * Words for "name" in labels, in every language Alex speaks. A label with one of them and a word
+ * for a family member (`FAMILY_WORDS`) asks for that person's name.
+ */
+export const NAME_WORDS: readonly string[] = [
+  'name',
+  'names',
+  'nombre',
+  'nombres',
+  'nom',
+  'noms',
+  'prénom',
+  'vorname',
+  'nachname',
+  'nome',
+  'nomes',
+  'nama',
+  'tên',
+  'họ tên',
+  'họ và tên',
+  'имя',
+  'фио',
+  'اسم',
+  'الاسم',
+  'أسماء',
+  'الأسماء',
+  'نام',
+  'नाम',
+  'नाव',
+  'নাম',
+  'పేరు',
+  '氏名',
+  '名前',
+  'お名前',
+  'フルネーム',
+  '姓名',
+  '名字',
+  'フリガナ',
+  'ふりがな',
+];
+
+/**
+ * Words for a family member, in every language Alex speaks: with a word for "name" the label asks
+ * for a parent's, spouse's, guardian's or child's name, which is never the person's own, never
+ * kept and never sent to a model. Not "family" alone: "Family name" is the person's surname.
+ * Not the Indonesian "bapak" and "ibu" alone, which also address the applicant ("Nama Bapak/Ibu").
+ * Japanese words without spaces need two characters or more (父の, 父親).
+ */
+export const FAMILY_WORDS: readonly string[] = [
+  // English
+  'father',
+  "father's",
+  'fathers',
+  'mother',
+  "mother's",
+  'mothers',
+  'parent',
+  "parent's",
+  'parents',
+  "parents'",
+  'spouse',
+  "spouse's",
+  'spouses',
+  'husband',
+  "husband's",
+  'wife',
+  "wife's",
+  'guardian',
+  "guardian's",
+  'guardians',
+  'child',
+  "child's",
+  'children',
+  "children's",
+  'son',
+  'daughter',
+  'sibling',
+  'siblings',
+  'brother',
+  'sister',
+  'family member',
+  'family members',
+  "family member's",
+  'next of kin',
+  // Spanish
+  'padre',
+  'madre',
+  'padres',
+  'cónyuge',
+  'esposo',
+  'esposa',
+  'tutor',
+  'hijo',
+  'hija',
+  'hijos',
+  // French
+  'père',
+  'mère',
+  'conjoint',
+  'conjointe',
+  'époux',
+  'épouse',
+  'tuteur',
+  'enfant',
+  'enfants',
+  // German
+  'vater',
+  'vaters',
+  'mutter',
+  'eltern',
+  'ehepartner',
+  'ehepartners',
+  'ehemann',
+  'ehefrau',
+  'vormund',
+  'kinder',
+  // Portuguese
+  'pai',
+  'mãe',
+  'genitor',
+  'genitora',
+  'cônjuge',
+  'esposo',
+  'marido',
+  'companheiro',
+  'companheira',
+  'responsável',
+  'filho',
+  'filha',
+  'filhos',
+  'dependente',
+  'dependentes',
+  // Indonesian
+  'ayah',
+  'ayah kandung',
+  'ibu kandung',
+  'suami',
+  'istri',
+  'isteri',
+  'suami/istri',
+  'pasangan',
+  'wali',
+  'orang tua',
+  'orangtua',
+  'anak',
+  // Vietnamese
+  'cha',
+  'mẹ',
+  'bố',
+  'vợ',
+  'chồng',
+  'vợ/chồng',
+  'cha mẹ',
+  'giám hộ',
+  'người giám hộ',
+  'phụ huynh',
+  // Russian
+  'отец',
+  'отца',
+  'мать',
+  'матери',
+  'родители',
+  'родителей',
+  'супруг',
+  'супруга',
+  'супруги',
+  'опекун',
+  'опекуна',
+  'детей',
+  // Arabic, Modern Standard and Egyptian
+  'الأب',
+  'الوالد',
+  'والد',
+  'الأم',
+  'الوالدة',
+  'والدة',
+  'الوالدين',
+  'الزوج',
+  'الزوجة',
+  'زوج',
+  'زوجة',
+  'ولي الأمر',
+  'الوصي',
+  'الأبناء',
+  'الأولاد',
+  // Urdu
+  'والد',
+  'والدہ',
+  'ولدیت',
+  'شوہر',
+  'بیوی',
+  'سرپرست',
+  'شریک حیات',
+  // Hindi and Marathi
+  'पिता',
+  'माता',
+  'माँ',
+  'पति',
+  'पत्नी',
+  'अभिभावक',
+  'जीवनसाथी',
+  'वडिलांचे',
+  'वडील',
+  'आईचे',
+  'पालकाचे',
+  'जोडीदाराचे',
+  // Bengali
+  'পিতার',
+  'পিতা',
+  'বাবার',
+  'মাতার',
+  'মায়ের',
+  'স্বামী',
+  'স্ত্রী',
+  'স্বামী/স্ত্রীর',
+  'অভিভাবকের',
+  // Telugu
+  'తండ్రి',
+  'తల్లి',
+  'భర్త',
+  'భార్య',
+  'సంరక్షకుని',
+  'జీవిత భాగస్వామి',
+  // Japanese
+  '父の',
+  '母の',
+  '父親',
+  '母親',
+  '父氏名',
+  '母氏名',
+  '両親',
+  '保護者',
+  '親権者',
+  '家族',
+  '配偶者',
+  '夫の',
+  '妻の',
+  '子供',
+  '子ども',
+  '兄弟',
+  '姉妹',
+  '親族',
+  '続柄',
+  // Chinese
+  '父亲',
+  '母亲',
+  '父母',
+  '配偶',
+  '丈夫',
+  '妻子',
+  '监护人',
+  '家属',
+  '家庭成员',
+];
+
+/**
+ * Words for someone other than the person, or for an organization: a name field with one of them
+ * ("Company name", "Reference name", "Emergency contact name", 緊急連絡先氏名) asks for that name,
+ * never the person's own, so it is asked rather than filled. In every language, since a form's
+ * language may be read wrongly.
+ */
+const OTHER_PARTY_WORDS: readonly string[] = [
+  // English
+  'company',
+  "company's",
+  'employer',
+  "employer's",
+  'organization',
+  'organisation',
+  'business',
+  'firm',
+  'institution',
+  'agency',
+  'reference',
+  'references',
+  'referee',
+  'referrer',
+  "referrer's",
+  'referral',
+  'referring',
+  'referred',
+  'emergency',
+  'supervisor',
+  "supervisor's",
+  'manager',
+  "manager's",
+  'recruiter',
+  "recruiter's",
+  'recommender',
+  'contact person',
+  // Spanish
+  'empresa',
+  'compañía',
+  'organización',
+  'institución',
+  'referencia',
+  'emergencia',
+  'jefe',
+  'gerente',
+  // French
+  'entreprise',
+  'société',
+  'employeur',
+  'organisme',
+  'référence',
+  'urgence',
+  'superviseur',
+  'responsable hiérarchique',
+  // German
+  'firma',
+  'unternehmen',
+  'arbeitgeber',
+  'arbeitgebers',
+  'referenz',
+  'notfall',
+  'notfallkontakt',
+  'notfallkontakts',
+  'vorgesetzter',
+  'vorgesetzten',
+  'ansprechpartner',
+  // Portuguese
+  'empresa',
+  'companhia',
+  'organização',
+  'instituição',
+  'empregador',
+  'referência',
+  'emergência',
+  'emergencia',
+  'gestor',
+  'chefe',
+  'recrutador',
+  'indicação',
+  'indicou',
+  // Indonesian
+  'perusahaan',
+  'instansi',
+  'organisasi',
+  'referensi',
+  'darurat',
+  'atasan',
+  'manajer',
+  'perekrut',
+  // Vietnamese
+  'công ty',
+  'tổ chức',
+  'cơ quan',
+  'tham chiếu',
+  'người tham chiếu',
+  'khẩn cấp',
+  'người quản lý',
+  'người giới thiệu',
+  // Russian
+  'компании',
+  'компания',
+  'организации',
+  'работодателя',
+  'руководителя',
+  'рекомендателя',
+  'экстренной',
+  // Arabic
+  'الشركة',
+  'شركة',
+  'المؤسسة',
+  'مؤسسة',
+  'المنظمة',
+  'جهة العمل',
+  'المرجع',
+  'مرجع',
+  'المعرف',
+  'الطوارئ',
+  'طوارئ',
+  'المدير',
+  'المشرف',
+  // Urdu, Hindi, Marathi, Bengali, Telugu
+  'کمپنی',
+  'कंपनी',
+  'कंपनीचे',
+  'আপৎকালীন',
+  'কোম্পানির',
+  'কোম্পানি',
+  'కంపెనీ',
+  // Japanese
+  '会社',
+  '企業',
+  '勤務先',
+  '法人',
+  '団体',
+  '緊急連絡先',
+  '推薦者',
+  '紹介者',
+  '上司',
+  '担当者',
+  // Chinese
+  '公司',
+  '单位',
+  '紧急联系人',
+  '推荐人',
+  '证明人',
+];
+
+const otherPartyWords = [...new Set(OTHER_PARTY_WORDS.map(normalizeLabel))].filter(Boolean);
+
+/** Whether a normalized name label names someone else or an organization ("Company name"). */
+function namesOtherParty(text: string): boolean {
+  return otherPartyWords.some((word) => holds(text, word));
+}
+
 /**
  * What a form field asks for, by its label, so Alex can fill it: in the page's language first,
  * then in English, which many forms use whatever their language. Null when no label fits. A label
@@ -1127,6 +1546,12 @@ function addressPart(key: FieldKey | null, text: string, language: LanguageCode)
  * `fieldKey`, which still sees the field under the marker.
  */
 export function labelKey(label: string, language: LanguageCode = 'en'): FieldKey | null {
+  const key = nameKeyOrOther(label, language);
+  // "Company name", "Emergency contact name": a name, but never the person's own.
+  return key && NAME_KEYS.has(key) && namesOtherParty(normalizeLabel(label)) ? null : key;
+}
+
+function nameKeyOrOther(label: string, language: LanguageCode): FieldKey | null {
   const text = normalizeLabel(label);
   if (!text) return null;
   if (holdsMarker(text, KANA_MARKERS)) {
@@ -1148,7 +1573,8 @@ export function labelKey(label: string, language: LanguageCode = 'en'): FieldKey
  * sensitive or kept from models stays so in any script.
  */
 export function fieldKey(label: string, language: LanguageCode = 'en'): FieldKey | null {
-  const key = labelKey(label, language);
+  // Someone else's name ("Emergency contact name") is still about a name here: never for a model.
+  const key = nameKeyOrOther(label, language);
   if (key) return key;
   const text = normalizeLabel(label);
   return holdsMarker(text, KANA_MARKERS) ? withoutMarker(text, KANA_MARKERS, language).key : null;

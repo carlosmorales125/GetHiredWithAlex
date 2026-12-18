@@ -908,6 +908,7 @@ const PHONE_SHAPES = {
   pk: [/^923\d{9}$/, /^03\d{9}$/],
   // With 880 a Bangladeshi mobile has 13 digits and starts with 8, as an Azad Kashmir CNIC does.
   bd: [/^8801[3-9]\d{8}$/, /^01[3-9]\d{8}$/],
+  cn: [/^861[3-9]\d{9}$/, /^1[3-9]\d{9}$/],
   us: [/^1[2-9]\d{9}$/],
 } satisfies Record<string, RegExp[]>;
 const ANY_PHONE = Object.values(PHONE_SHAPES).flat();
@@ -1345,6 +1346,30 @@ const ID_NUMBERS: readonly {
   })),
 ];
 
+/**
+ * China's citizen ID number (公民身份号码, GB 11643-1999): a six-digit address code (GB/T 2260,
+ * first digit 1 to 8), the birth date YYYYMMDD, a three-digit order code and a check character,
+ * 0 to 9 or X, by ISO 7064 MOD 11-2 over the first seventeen digits. Written whole or in its
+ * 6-8-4 groups, never inside a longer run of digits or right after "+". Sources in `cn.ts`.
+ */
+const CN_ID =
+  /(?<![\d+])([1-8]\d{5})[ -]?(\d{4})(\d{2})(\d{2})[ -]?(\d{3})(\d|[Xx](?![\p{L}\p{N}]))(?!\d)/gu;
+const CN_ID_WEIGHTS = [7, 9, 10, 5, 8, 4, 2, 1, 6, 3, 7, 9, 10, 5, 8, 4, 2];
+const CN_ID_CHECK = '10X98765432';
+
+/** Whether a Chinese ID number, with a real birth date and a right check character, is in it. */
+function holdsChineseId(value: string): boolean {
+  return [...value.matchAll(CN_ID)].some(([, area, year, month, day, order, check]) => {
+    if (!realDate(Number(year), Number(month), Number(day)) || Number(year) < 1900) return false;
+    const body = `${area}${year}${month}${day}${order}`;
+    const sum = [...body].reduce(
+      (total, digit, at) => total + Number(digit) * CN_ID_WEIGHTS[at]!,
+      0,
+    );
+    return CN_ID_CHECK[sum % 11] === check!.toUpperCase();
+  });
+}
+
 /** Whether a question or its answer is something Alex never keeps. */
 export function isNeverKept(
   question: string,
@@ -1393,6 +1418,8 @@ export function isNeverKept(
   const phones = options.phones ?? [];
   // A CNIC in its own groups is never a phone, an order number or anything else.
   if (!options.certification && holdsCnicGroups(value)) return true;
+  // A Chinese ID number, with its check character, is never anything else.
+  if (!options.certification && holdsChineseId(value)) return true;
   if (
     ID_NUMBERS.some(
       ({ length, check, grouped, phones: shapes, pack, written }) =>

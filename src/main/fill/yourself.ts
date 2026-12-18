@@ -200,18 +200,24 @@ export function isIdLabel(label: string, packs: Packs = COUNTRY_PACKS, id?: stri
 
 /**
  * Exact labels that count on any form when filling: all but the English "Category", which is a
- * reservation category only on that country's forms ("Category" elsewhere is a job's), and the
+ * reservation category only on that country's forms ("Category" elsewhere is a job's), the
  * English "Visa status", Japan's status of residence only on Japanese forms (elsewhere Alex leaves
- * it to the user's answer). Whole-label words in other languages, such as Urdu ذات or Marathi
- * जात, always count.
+ * it to the user's answer), and the English "Emergency contact", left to the person only on
+ * Chinese forms (elsewhere it is asked, as someone else's name). Whole-label words in other
+ * languages, such as Urdu ذات or Marathi जात, always count.
  */
 const ANYWHERE: ExactRule = (id, language) =>
-  !((id === 'category' || id === 'residence-status') && language === 'en');
+  !(
+    (id === 'category' || id === 'residence-status' || id === 'emergency-contact') &&
+    language === 'en'
+  );
 /**
- * Exact labels that count on any form when keeping or drafting: all but the English "Category".
- * A bare "Visa status" is never kept or sent to a model, whatever the form's country.
+ * Exact labels that count on any form when keeping or drafting: all but the English "Category"
+ * and "Emergency contact" (whose name is already never drafted, as someone else's). A bare "Visa
+ * status" is never kept or sent to a model, whatever the form's country.
  */
-const KEEPING: ExactRule = (id, language) => !(id === 'category' && language === 'en');
+const KEEPING: ExactRule = (id, language) =>
+  !((id === 'category' || id === 'emergency-contact') && language === 'en');
 
 /**
  * Whether a label holds one of the sensitive questions of any country Alex has a pack for, such

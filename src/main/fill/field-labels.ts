@@ -98,6 +98,9 @@ const en: Labels = {
     'permanent address',
     'address as per cnic',
     'address as per nid',
+    'registered residence address',
+    'household registration address',
+    'hukou address',
   ],
   city: ['city', 'town'],
   area: ['neighborhood', 'suburb', 'locality'],
@@ -811,11 +814,16 @@ const ja: Labels = {
 const zh: Labels = {
   firstName: ['名', '名字'],
   lastName: ['姓', '姓氏'],
-  fullName: ['姓名', '全名'],
+  // The name in Latin letters (姓名拼音, 英文名) fills only from a name written so in Your details
+  // (`asksLatinName`).
+  fullName: ['姓名', '全名', '英文名', '英文姓名', '姓名拼音', '拼音姓名'],
   preferredName: ['常用名', '昵称'],
   email: ['电子邮件', '电子邮箱', '邮箱', '邮件地址'],
   phone: ['电话号码', '电话', '手机号码', '手机'],
-  street: ['地址', '街道地址', '详细地址'],
+  // Where the person lives now (现居住地址) or takes post (通讯地址).
+  street: ['地址', '街道地址', '详细地址', '现居住地址', '现住址', '通讯地址', '联系地址'],
+  // The hukou (household registration) address, on the ID card: 户籍地址, 户口所在地.
+  registeredAddress: ['户籍地址', '户籍所在地', '户口所在地', '户口地址'],
   city: ['城市'],
   area: ['街道', '社区', '地区'],
   region: ['省份', '省', '州'],
@@ -836,7 +844,7 @@ const zh: Labels = {
   relocate: ['搬迁', '异地工作', '调动'],
   startDate: ['入职日期', '到岗时间', '开始日期'],
   noticePeriod: ['离职通知期', '通知期'],
-  salary: ['期望薪资', '薪资', '薪水', '期望工资'],
+  salary: ['期望薪资', '薪资', '薪水', '期望工资', '薪资要求', '年薪', '月薪'],
   heardAbout: ['如何得知', '从哪里得知', '了解渠道'],
   gender: ['性别'],
   ethnicity: ['种族', '民族'],
@@ -1149,11 +1157,13 @@ export function asksWholeAddress(label: string): boolean {
  * whatever words come between: "Alamat lengkap sesuai KTP", "Địa chỉ theo CCCD".
  */
 const REGISTERED_WORDS: Partial<Record<LanguageCode, readonly string[]>> = {
-  en: ['registered', 'id card', 'cnic', 'nid'],
+  en: ['registered', 'id card', 'cnic', 'nid', 'hukou', 'household registration'],
   id: ['ktp', 'e-ktp', 'kartu identitas', 'identitas', 'kartu tanda penduduk'],
   vi: ['thường trú', 'căn cước', 'cccd', 'cmnd', 'hộ khẩu'],
   ur: ['شناختی کارڈ'],
   bn: ['এনআইডি', 'জাতীয় পরিচয়পত্র'],
+  // China's hukou: 户籍 and 户口 (household registration).
+  'zh-Hans': ['户籍', '户口'],
 };
 /**
  * "Permanent": the address on the ID card only where the job country's forms ask for one
@@ -1202,6 +1212,20 @@ export function asksCardAddress(label: string, language: LanguageCode = 'en'): b
   return (
     labelKey(label, language) === 'registeredAddress' && !ID_NUMBER.test(normalizeLabel(label))
   );
+}
+
+/**
+ * Words that ask for a name in Latin letters: pinyin (姓名拼音) or an English name (英文名,
+ * "English name").
+ */
+const LATIN_NAME_WORDS = ['拼音', '英文', 'pinyin', 'english name', 'name in english'].map(
+  normalizeLabel,
+);
+
+/** Whether a name field asks for the name in Latin letters (姓名拼音, 英文名, "English name"). */
+export function asksLatinName(label: string): boolean {
+  const text = normalizeLabel(label);
+  return LATIN_NAME_WORDS.some((word) => holds(text, word));
 }
 
 /** Words for a district, which `labelKey` reads as the region. */

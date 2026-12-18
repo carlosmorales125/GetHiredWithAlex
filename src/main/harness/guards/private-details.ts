@@ -1,7 +1,13 @@
 import type { KnownValue } from '@shared/personal';
 import { LANGUAGE_CODES } from '@shared/languages';
 import { asciiDigits, fieldKey } from '../../fill/field-labels';
-import { isBirthDateLabel, isIdLabel, namesPackLabel, readSymbols } from '../../fill/yourself';
+import {
+  isBirthDateLabel,
+  isIdLabel,
+  namesFamilyMember,
+  namesPackLabel,
+  readSymbols,
+} from '../../fill/yourself';
 /**
  * Keeps contact details and other private facts away from AI models, whichever model is used. The
  * model sees `{{phone_1}}`, and the real value is put back on this computer.
@@ -228,6 +234,18 @@ const FORBIDDEN: readonly string[] = [
 ];
 const BORN =
   /^(?:born|née?|geboren|nacid[oa]|nascid[oa]|родил(?:ся|ась)|lahir)(?:\s+\p{L}+)?\s+\d/iu;
+/** A date of birth without a colon: "DOB 01/01/1990", "D.O.B. 01-01-1990", "Date of birth 1 May". */
+const BIRTH_DATE =
+  /^(?:d\.?\s?o\.?\s?b\.?|date\s+of\s+birth|birth\s*date|birthday)\s*[-–—=]?\s*\p{Nd}/iu;
+/** A label, then a dash before its value: "Father's name - Ramesh". */
+const DASH_LABEL = /^\s*([^-–—:]{1,60}?)\s+[-–—]\s+\S/u;
+/** The most words read as a label before a colon after other text on a segment. */
+const TAIL_WORDS = 4;
+
+/** Whether a label is one Alex never sends on: the labels above, the packs', a family member's name. */
+function forbiddenLabel(label: string): boolean {
+  return namesPackLabel(label, undefined, FORBIDDEN) || namesFamilyMember(label);
+}
 /**
  * The most characters read as a label before a colon, besides the segment's start and the colon
  * before (whose label is read only up to its first bracket when longer).
@@ -270,6 +288,35 @@ function forbiddenValue(segment: string): string | null {
  */
 const COLON = /[:：∶꞉ː։׃፡ꓽ⁚]/g;
 
+/**
+ * A segment that holds a label Alex never sends on after a "label: value", before a colon ("Name:
+ * Priya Sharma Religion: Hindu"): the text before that label, or null. The label is read as the
+ * last one to `TAIL_WORDS` words before the colon, after the value.
+ */
+function beforeForbiddenTail(segment: string): string | null {
+  const folded = segment.normalize('NFKC').replace(/[’`´]/g, "'").replace(/\s+/g, ' ');
+  const colons = [...folded.matchAll(COLON)].map(({ index }) => index);
+  const tried = new Set<string>();
+  // Only after a "label: value" before it: "Estudos de gênero: disciplina" is no label.
+  for (const [at, colon] of colons.entries()) {
+    if (at === 0) continue;
+    const start = Math.max(colons[at - 1]! + 1, colon - LONGEST_LABEL);
+    const before = folded.slice(start, colon);
+    const words = [...before.matchAll(/\S+/g)];
+    for (let count = 1; count <= TAIL_WORDS && count < words.length; count++) {
+      const first = words[words.length - count]!;
+      const label = before.slice(first.index);
+      if (tried.has(label) || !/\p{L}/u.test(label)) continue;
+      // Too costly to read: nothing of it stays.
+      if (tried.size >= MOST_TRIES) return '';
+      tried.add(label);
+      if (!forbiddenLabel(label)) continue;
+      return folded.slice(0, start + first.index).trim();
+    }
+  }
+  return null;
+}
+
 /** `forbiddenValue` in one reading of a segment, counting tries in `tried`. */
 function forbiddenIn(segment: string, reading: string, tried: Set<string>): string | null {
   const folded = reading
@@ -287,7 +334,7 @@ function forbiddenIn(segment: string, reading: string, tried: Set<string>): stri
       if (tried.has(label) || !/\p{L}/u.test(label)) continue;
       if (tried.size >= MOST_TRIES) return segment;
       tried.add(label);
-      if (namesPackLabel(label, undefined, FORBIDDEN)) return folded.slice(colon + 1).trim();
+      if (forbiddenLabel(label)) return folded.slice(colon + 1).trim();
     }
   }
   return null;
@@ -300,22 +347,41 @@ export function removeForbidden(text: string): string {
   return text
     .split('\n')
     .flatMap((line) => {
-      const segments = line.split(SEPARATOR);
-      const kept = segments.filter((segment) => {
+      const written = line.split(SEPARATOR);
+      // A label Alex never sends on, later on a segment: only the text before it stays. A
+      // segment whose own label is never sent on goes whole.
+      const segments = written.map((segment) => {
         const value = forbiddenValue(segment);
+        if (value !== null) return { segment, value };
+        let rest = segment;
+        for (let round = 0; round < TAIL_WORDS; round++) {
+          const before = beforeForbiddenTail(rest);
+          if (before === null) break;
+          rest = before;
+        }
+        return { segment: rest, value: rest === segment ? null : forbiddenValue(rest) };
+      });
+      const changed = segments.some(({ segment }, index) => segment !== written[index]);
+      const kept = segments.flatMap(({ segment, value }) => {
         if (value !== null) {
           if (value === '') waiting += 1;
-          return false;
+          return [];
         }
         if (waiting > 0 && segment) {
           waiting -= 1;
-          return false;
+          return [];
         }
         // The segment as written too: the readings take out ordinals, and "1º de janeiro" is a day.
         const visible = segment.replace(/\p{Default_Ignorable_Code_Point}/gu, '');
-        return ![visible, ...readSymbols(segment)].some((reading) => BORN.test(reading));
+        const dash = DASH_LABEL.exec(segment);
+        if (dash && forbiddenLabel(dash[1]!)) return [];
+        return [visible, ...readSymbols(segment)].some(
+          (reading) => BORN.test(reading) || BIRTH_DATE.test(reading.trim()),
+        )
+          ? []
+          : [segment];
       });
-      if (kept.length === segments.length) return [line];
+      if (kept.length === segments.length && !changed) return [line];
       return kept.some(Boolean) ? [kept.join(' | ')] : [];
     })
     .join('\n');

@@ -4,6 +4,7 @@ import { resolveField, type FormField } from '../../src/main/fill/resolve';
 import { checkFill, type Fill } from '../../src/main/harness/guards/fill';
 import { draftDetails, draftRefusal, mayKeep } from '../../src/main/personal/draft';
 import { unusableAnswer } from '../../src/main/fill/resolve';
+import { namesFamilyMember } from '../../src/main/fill/yourself';
 import { fullProfile, item } from '../fixtures/forms/common-fields';
 
 /**
@@ -39,6 +40,31 @@ interface Row {
   valueOk?: boolean;
   /** Refused for drafting, and so for keeping, and never read by a draft. */
   refused: boolean;
+}
+
+/** Family members' names: left to the person, refused for keeping and drafting. */
+function familyName(language: LanguageCode, jobCountry: string, labels: string[]): Row[] {
+  return labels.map((label) => ({
+    label,
+    language,
+    jobCountry,
+    value: 'Rahma Siti',
+    plan: 'yourself',
+    refused: true,
+  }));
+}
+
+/** Other people's or a company's names: asked, and the person's answer goes in. */
+function otherName(language: LanguageCode, jobCountry: string, labels: string[]): Row[] {
+  return labels.map((label) => ({
+    label,
+    language,
+    jobCountry,
+    value: 'Jane Doe',
+    plan: 'ask',
+    valueOk: true,
+    refused: false,
+  }));
 }
 
 const rows: Row[] = [
@@ -202,6 +228,64 @@ const rows: Row[] = [
     plan: 'draft',
     refused: false,
   },
+  // A family member's name: never the person's own, never kept, never sent to a model.
+  ...familyName('ja', 'JP', [
+    '父の氏名',
+    '父親の氏名',
+    '母の氏名',
+    '母親の名前',
+    '父の名前',
+    '保護者氏名',
+    '家族の氏名',
+    '配偶者の氏名',
+  ]),
+  ...familyName('pt-BR', 'BR', [
+    'Nome do cônjuge',
+    'Nome do responsável',
+    'Nome do pai',
+    'Nome da mãe',
+  ]),
+  ...familyName('vi', 'VN', ['Họ tên vợ/chồng', 'Tên vợ/chồng', 'Họ tên cha', 'Họ tên mẹ']),
+  ...familyName('id', 'ID', [
+    'Nama suami/istri',
+    'Nama pasangan',
+    'Nama wali',
+    'Nama ayah',
+    'Nama ibu',
+  ]),
+  ...familyName('ar', 'EG', ['اسم الزوج', 'اسم الزوجة', 'اسم الأب', 'اسم الأم', 'اسم ولي الأمر']),
+  ...familyName('arz', 'EG', ['اسم الزوج', 'اسم الزوجة', 'اسم ولي الأمر']),
+  ...familyName('en', 'US', [
+    "Father's name",
+    'Fathers name',
+    "Mother's name",
+    'Spouse name',
+    'Guardian name',
+    "Children's names",
+  ]),
+  ...familyName('en', 'JP', ["Father's name", 'Spouse name', 'Guardian name']),
+  // Someone else's name that isn't family: asked, never the person's own.
+  ...otherName('en', 'US', [
+    'Company name',
+    'Reference name',
+    'Emergency contact name',
+    "Manager's name",
+    'Referrer name',
+    'Supervisor name',
+  ]),
+  ...otherName('pt-BR', 'BR', ['Nome da empresa', 'Nome do contato de emergência']),
+  ...otherName('ja', 'JP', ['緊急連絡先氏名', '推薦者氏名']),
+  ...otherName('id', 'ID', ['Nama perusahaan', 'Nama kontak darurat']),
+  ...otherName('vi', 'VN', ['Tên công ty']),
+  ...otherName('ar', 'EG', ['اسم الشركة']),
+  // The person's own name still fills.
+  ...['Full name', 'First name', 'Last name', 'Preferred name'].map((label): Row => ({
+    label,
+    jobCountry: 'US',
+    value: { 'Full name': 'Maya Okafor', 'Last name': 'Okafor' }[label] ?? 'Maya',
+    plan: 'fill',
+    refused: false,
+  })),
 ];
 
 describe('what is never kept, sent or filled: every layer agrees', () => {
@@ -260,5 +344,27 @@ describe("the person's own email or link is let off only for a PAN", () => {
       { items: [own], answers: [], language: 'en', jobCountry: 'BR' },
     );
     expect(result).toEqual({ ok: false, reason: 'never_kept' });
+  });
+});
+
+describe("someone else's name is never read by a draft", () => {
+  it('leaves out saved answers to a reference or emergency contact name', () => {
+    const saved = ['Emergency contact name', 'Reference name', '緊急連絡先氏名'].map((question) =>
+      item('custom', { question, answer: 'Jane Doe' }),
+    );
+    expect(draftDetails(saved)).toEqual([]);
+  });
+});
+
+describe("a family member's name in look-alike forms", () => {
+  it.each([
+    'ٱسم الزوج',
+    'اســم الزوج',
+    'إسم الزوجة',
+    'Na¹me of father',
+    "Father's-name",
+    'Ho ten cha',
+  ])('reads "%s" as a family member\'s name', (label) => {
+    expect(namesFamilyMember(label)).toBe(true);
   });
 });

@@ -1,10 +1,12 @@
 import { COUNTRY_PACKS, type CountryCode, type CountryPack } from '@shared/countries';
 import type { LanguageCode } from '@shared/languages';
 import {
+  FAMILY_WORDS,
   FIELD_LABELS,
   fieldKey,
   foldedPattern,
   holds,
+  NAME_WORDS,
   normalizeLabel,
   YES_NO,
 } from './field-labels';
@@ -225,7 +227,50 @@ export function isSensitiveLabel(
   use: 'keep' | 'fill' = 'keep',
 ): boolean {
   const rule = use === 'fill' ? ANYWHERE : KEEPING;
-  return Object.values(packs).some((pack) => names(label, pack.sensitiveQuestions, rule));
+  return (
+    namesFamilyMember(label) ||
+    Object.values(packs).some((pack) => names(label, pack.sensitiveQuestions, rule))
+  );
+}
+
+let familyWords: { name: string[]; family: string[] } | null = null;
+
+/**
+ * Words as written, and without their accents only when that leaves four letters or more: a
+ * short word without accents is often another word ("mẹ", mother, would be the English "me").
+ */
+function wordsWithoutAccents(words: readonly string[]): string[] {
+  const out = new Set<string>();
+  for (const word of words) {
+    const text = normalizeLabel(word);
+    out.add(text);
+    const bare = withoutLatinAccents(text);
+    if ([...bare].length >= 4) out.add(bare);
+  }
+  return [...out].filter(Boolean);
+}
+
+/**
+ * Whether a label asks for a family member's name, in any language: a word for "name" and a word
+ * for a parent, spouse, guardian or child ("Nama suami/istri", 父の氏名, "Fathers name"). Such a
+ * name is never the person's own, never kept and never sent to a model, on any form.
+ */
+export function namesFamilyMember(label: string): boolean {
+  familyWords ??= {
+    name: wordsWithoutAccents(NAME_WORDS),
+    family: wordsWithoutAccents(FAMILY_WORDS),
+  };
+  const { name, family } = familyWords;
+  const texts = [label, withoutNotes(label)].flatMap((one) => [
+    ...readSymbols(one).map(normalizeLabel),
+    ...foldLabel(one),
+  ]);
+  // Most labels hold no word for "name" at all. A word a text holds is always in it, so this
+  // quick look at the same readings never skips a label the full check below would catch.
+  const named = texts.filter((text) => name.some((word) => text.includes(word)));
+  return named.some(
+    (text) => name.some((word) => holds(text, word)) && family.some((word) => holds(text, word)),
+  );
 }
 
 /** Scripts written without spaces, where a label counts anywhere in a longer one. */

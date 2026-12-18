@@ -308,8 +308,15 @@ describe('the house number, complement and registered address', () => {
     expect(
       fill(resolveField({ label: 'Complemento', type: 'text' }, on([brazil], 'pt-BR'))).value,
     ).toBe('Apto 45');
+    // Next to its own number and complement fields, the address is the street alone.
+    const parts = { streetNumber: true, unit: true };
     expect(
-      fill(resolveField({ label: 'Endereço', type: 'text' }, on([brazil], 'pt-BR'))).value,
+      fill(
+        resolveField(
+          { label: 'Endereço', type: 'text' },
+          { ...on([brazil], 'pt-BR'), page: parts },
+        ),
+      ).value,
     ).toBe('Rua das Flores');
   });
 
@@ -441,7 +448,8 @@ describe('the parts of the address on the ID card', () => {
     const first = { ...registered, position: 0 };
     const second = { ...lives, position: 1 };
     for (const [label, value] of [
-      ['Alamat domisili', 'Jl. Sudirman'],
+      // A one-line address, with the number and unit kept apart (no fields of their own here).
+      ['Alamat domisili', 'Jl. Sudirman, 5, Lt. 3'],
       ['Kota', 'Jakarta'],
       ['Provinsi', 'DKI Jakarta'],
       ['Kode pos', '10270'],

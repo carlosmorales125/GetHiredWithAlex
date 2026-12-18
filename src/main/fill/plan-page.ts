@@ -4,7 +4,7 @@ import type { Fill } from '../harness/guards/fill';
 import { clickKind, isApplyName, sendsForm } from '../harness/guards/submit';
 import type { PageButton, PageField } from '../mcp/snapshot';
 import { normalizeQuestion } from '../services/answer-bank-service';
-import { foldedPattern, normalizeLabel, YES_NO } from './field-labels';
+import { foldedPattern, labelKey, normalizeLabel, YES_NO } from './field-labels';
 import { resolveField, type FormField } from './resolve';
 import { labelLanguage, yourselfReason } from './yourself';
 
@@ -165,11 +165,20 @@ export function planPage(input: {
   const toDraft: string[] = [];
   const toReview: string[] = [];
   let ask: Extract<PagePlan, { next: 'ask' }> | null = null;
+  const jobCountry = setup.jobCountry ?? null;
+  // The parts of an address this page asks for in fields of their own: a one-line address field
+  // then leaves them out.
+  const keys = new Set(
+    page.fields
+      .filter(({ kind }) => kind === 'value')
+      .map(({ label }) => labelKey(label, labelLanguage(label, setup.language, jobCountry))),
+  );
   const profile = {
     items: setup.items as PersonalItem[],
     bank: bankFor(setup.answers, setup.company),
     language: setup.language,
-    jobCountry: setup.jobCountry ?? null,
+    jobCountry,
+    page: { streetNumber: keys.has('streetNumber'), unit: keys.has('unit') },
   };
 
   for (const field of page.fields) {

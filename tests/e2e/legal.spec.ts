@@ -47,7 +47,9 @@ test('asks to accept the User Agreement before anything else, and again when it 
   await expect(
     third.page.getByRole('heading', { level: 1, name: 'The User Agreement has changed' }),
   ).toBeVisible();
-  await expect(third.page.getByText('We may change this agreement at any time', { exact: false })).toBeVisible();
+  await expect(
+    third.page.getByText('We may change this agreement at any time', { exact: false }),
+  ).toBeVisible();
   await third.page
     .getByRole('checkbox', { name: 'I have read and accept the User Agreement' })
     .check();

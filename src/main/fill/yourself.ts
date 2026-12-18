@@ -233,7 +233,16 @@ export function isSensitiveLabel(
   );
 }
 
-let familyWords: { name: string[]; family: string[] } | null = null;
+let familyWords: { name: string[]; family: string[]; quick: string[] } | null = null;
+
+/** A text as the quick check reads it: no invisible characters, NFKC, lower case, no accents. */
+const bareText = (text: string) =>
+  text
+    .replace(IGNORABLE, '')
+    .normalize('NFKC')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/\p{M}+/gu, '');
 
 /**
  * Words as written, and without their accents only when that leaves four letters or more: a
@@ -259,7 +268,11 @@ export function namesFamilyMember(label: string): boolean {
   familyWords ??= {
     name: wordsWithoutAccents(NAME_WORDS),
     family: wordsWithoutAccents(FAMILY_WORDS),
+    quick: [...new Set(NAME_WORDS.map(bareText))],
   };
+  // Most labels hold no word for "name" at all: read no further.
+  const bare = bareText(label);
+  if (!familyWords.quick.some((word) => bare.includes(word))) return false;
   const { name, family } = familyWords;
   const texts = [label, withoutNotes(label)].flatMap((one) => [
     ...readSymbols(one).map(normalizeLabel),

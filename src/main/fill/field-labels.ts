@@ -90,17 +90,20 @@ const en: Labels = {
     'apartment number',
     'apartment, suite, etc.',
   ],
-  // Pakistan's (and India's) "Permanent address" is the one on the ID card; the present or postal
-  // address is where the person lives.
+  // Pakistan's, Bangladesh's (and India's) "Permanent address" is the one on the ID card; the
+  // present or postal address is where the person lives.
   registeredAddress: [
     'registered address',
     'address as registered',
     'permanent address',
     'address as per cnic',
+    'address as per nid',
   ],
   city: ['city', 'town'],
-  area: ['neighborhood', 'district', 'suburb', 'locality'],
-  region: ['state', 'province', 'region', 'state/province'],
+  area: ['neighborhood', 'suburb', 'locality'],
+  // "District" is read as the region, Bangladesh's level under the division; where the job
+  // country's addresses have a state or an area of their own, `resolve` fills it from the area.
+  region: ['state', 'province', 'region', 'state/province', 'district'],
   postalCode: [
     'zip code',
     'zip',
@@ -681,11 +684,14 @@ const bn: Labels = {
   preferredName: ['পছন্দের নাম', 'ডাকনাম'],
   email: ['ইমেল', 'ইমেইল', 'ইমেল ঠিকানা'],
   phone: ['ফোন নম্বর', 'ফোন', 'মোবাইল নম্বর'],
-  street: ['ঠিকানা', 'রাস্তা'],
+  street: ['ঠিকানা', 'রাস্তা', 'বর্তমান ঠিকানা', 'যোগাযোগের ঠিকানা'],
+  // Bangladesh's permanent address, on the NID.
+  registeredAddress: ['স্থায়ী ঠিকানা'],
   city: ['শহর'],
   area: ['এলাকা', 'মহল্লা', 'থানা'],
-  region: ['রাজ্য', 'বিভাগ', 'প্রদেশ'],
-  postalCode: ['পোস্টাল কোড', 'পিন কোড', 'ডাক কোড', 'পিনকোড'],
+  // জেলা (district), as "District" in English.
+  region: ['রাজ্য', 'বিভাগ', 'প্রদেশ', 'জেলা'],
+  postalCode: ['পোস্টাল কোড', 'পিন কোড', 'ডাক কোড', 'পিনকোড', 'পোস্ট কোড', 'পোস্টকোড'],
   country: ['দেশ'],
   linkedin: ['লিংকডইন', 'linkedin'],
   github: ['github'],
@@ -1143,10 +1149,11 @@ export function asksWholeAddress(label: string): boolean {
  * whatever words come between: "Alamat lengkap sesuai KTP", "Địa chỉ theo CCCD".
  */
 const REGISTERED_WORDS: Partial<Record<LanguageCode, readonly string[]>> = {
-  en: ['registered', 'id card', 'permanent', 'cnic'],
+  en: ['registered', 'id card', 'permanent', 'cnic', 'nid'],
   id: ['ktp', 'e-ktp', 'kartu identitas', 'identitas', 'kartu tanda penduduk'],
   vi: ['thường trú', 'căn cước', 'cccd', 'cmnd', 'hộ khẩu'],
   ur: ['مستقل', 'شناختی کارڈ'],
+  bn: ['স্থায়ী', 'এনআইডি', 'জাতীয় পরিচয়পত্র'],
 };
 const asksRegistered = (text: string, language: LanguageCode) =>
   [language, 'en' as const]
@@ -1159,6 +1166,15 @@ const asksRegistered = (text: string, language: LanguageCode) =>
  */
 export function asksRegisteredAddress(label: string, language: LanguageCode = 'en'): boolean {
   return asksRegistered(normalizeLabel(label), language);
+}
+
+/** Words for a district, which `labelKey` reads as the region. */
+const DISTRICT_WORDS = ['district', 'জেলা'].map(normalizeLabel);
+
+/** Whether a field asks for the district ("District", জেলা). */
+export function namesDistrict(label: string): boolean {
+  const text = normalizeLabel(label);
+  return DISTRICT_WORDS.some((word) => holds(text, word));
 }
 
 /** Street-level fields: a street and number together, or a registered address, read rightly. */

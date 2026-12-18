@@ -961,9 +961,20 @@ function* windows(
 /** A CPF written out: never a phone number. */
 const CPF_PUNCTUATION = /\d{3}\.\d{3}\.\d{3}-\d{2}/;
 
+/**
+ * Bangladesh's tax number, "TIN" or "e-TIN", in capitals only: the Vietnamese "tin" (thông tin,
+ * information; tin học, computing) is an ordinary word.
+ */
+const TIN = '(?<![\\p{L}\\p{N}])[eE]?-?TIN(?![\\p{L}\\p{N}])';
+const TIN_WORD = new RegExp(TIN, 'u');
+const TIN_BEFORE = new RegExp(
+  `${TIN}(?:\\s*(?:[Nn]o\\.?|NO\\.?|[Nn]umber|নম্বর|নং))?\\s*[:：#.-]?\\s*$`,
+  'u',
+);
+
 /** An ID number's name right before the number ("CPF:", "NIK", "マイナンバー"): never a phone. */
 const ID_LABEL_BEFORE =
-  /(?:(?<![\p{L}\p{N}])(?:cpf|rg|nik|ktp|npwp|cccd|cmnd|cnic|nicop|nic|ntn|b-?form|aadhaa?r|uidai|pan|my ?number|national id|id(?: card)?|căn cước|định danh)|マイナンバー|個人番号|الرقم القومي|رقم الهوية|شناختی کارڈ|आधार)(?:\s*(?:no\.?|n[º°]|number|nomor|số|番号|نمبر))?\s*[:：#.-]?\s*$/iu;
+  /(?:(?<![\p{L}\p{N}])(?:cpf|rg|nik|ktp|npwp|cccd|cmnd|cnic|nicop|nic|nid|brn|e-tin|ntn|b-?form|aadhaa?r|uidai|pan|my ?number|national id|id(?: card)?|căn cước|định danh)|マイナンバー|個人番号|الرقم القومي|رقم الهوية|شناختی کارڈ|आधार|এনআইডি|জাতীয় পরিচয়পত্র|জন্ম নিবন্ধন|টিআইএন)(?:\s*(?:no\.?|n[º°]|number|nomor|số|番号|نمبر|নম্বর|নং))?\s*[:：#.-]?\s*$/iu;
 
 /**
  * Whether a window that passes an ID number's check is a phone number instead, judged on its whole
@@ -981,7 +992,8 @@ function phoneNotId(
   shapes: readonly RegExp[],
 ): boolean {
   if (CPF_PUNCTUATION.test(run.text)) return false;
-  if (ID_LABEL_BEFORE.test(value.slice(0, run.start))) return false;
+  const before = value.slice(0, run.start);
+  if (ID_LABEL_BEFORE.test(before) || TIN_BEFORE.test(before)) return false;
   const { digits } = run;
   // The same number with or without its country code and trunk 0: "+62 821…" and "0821…".
   const national = digits.replace(/^0/, '');
@@ -1177,10 +1189,10 @@ const OTHER_NUMBER_BEFORE = new RegExp(
 );
 /**
  * A word for an ID number, of any country: the names `ID_LABEL_BEFORE` knows, and "ID",
- * "identity", "identification" and شناخت on their own.
+ * "identity", "identification", شناخت and পরিচয়পত্র on their own.
  */
 const ID_WORD =
-  /(?<![\p{L}\p{N}])(?:cpf|rg|nik|ktp|npwp|cccd|cmnd|cnic|nicop|nic|ntn|b-?form|aadhaa?r|uidai|pan|my ?number|id|identity|identification|căn cước|định danh)(?![\p{L}\p{N}])|マイナンバー|個人番号|الرقم القومي|رقم الهوية|شناخت|आधार/iu;
+  /(?<![\p{L}\p{N}])(?:cpf|rg|nik|ktp|npwp|cccd|cmnd|cnic|nicop|nic|nid|brn|e-tin|ntn|b-?form|aadhaa?r|uidai|pan|my ?number|id|identity|identification|căn cước|định danh)(?![\p{L}\p{N}])|マイナンバー|個人番号|الرقم القومي|رقم الهوية|شناخت|आधार|এনআইডি|পরিচয়পত্র|জন্ম নিবন্ধন|টিআইএন/iu;
 
 /**
  * Whether the text right before a number names another kind of number, and that word is the
@@ -1190,7 +1202,8 @@ function namesOtherNumber(before: string): boolean {
   if (!OTHER_NUMBER_BEFORE.test(before)) return false;
   const last = [...before.matchAll(OTHER_NUMBER_WORD)].at(-1);
   if (!last) return false;
-  return !ID_WORD.test(before.slice(last.index + last[0].length));
+  const after = before.slice(last.index + last[0].length);
+  return !ID_WORD.test(after) && !TIN_WORD.test(after);
 }
 
 /** Whether a CNIC written in its own groups is anywhere in the answer. */
@@ -1204,16 +1217,67 @@ function holdsCnicGroups(value: string): boolean {
  * longer run of digits, or right after a word that names another kind of number ("Order no.",
  * "Timestamp", "EAN") with no ID word between them, unless a CNIC's name is on the same line.
  */
-function loneCnic(_digits: string, run: Run, value: string): boolean {
-  if (value[run.start - 1] === '+') return false;
-  if (run.digits.length !== 13) return false;
+const loneCnic = loneId(13, (line) => CNIC_LABEL.test(line), true);
+
+/** The line of the answer a run of digits is on, and the few words before it on that line. */
+function lineOf(run: Run, value: string): { line: string; before: string } {
   const lineStart = value.lastIndexOf('\n', run.start - 1) + 1;
   const lineEnd = value.indexOf('\n', run.start);
-  const line = value.slice(lineStart, lineEnd === -1 ? undefined : lineEnd);
-  if (CNIC_LABEL.test(line)) return true;
-  // The few words before it: the last 60 characters are plenty, and keep a long line cheap.
-  return !namesOtherNumber(value.slice(Math.max(lineStart, run.start - 60), run.start));
+  return {
+    line: value.slice(lineStart, lineEnd === -1 ? undefined : lineEnd),
+    // The last 60 characters are plenty, and keep a long line cheap.
+    before: value.slice(Math.max(lineStart, run.start - 60), run.start),
+  };
 }
+
+/**
+ * Bangladesh's NID (10 digits on the smart card, 13 or 17 on older cards), the 17-digit birth
+ * registration number, and the e-TIN (12 digits, 10 for the old TIN): Election Commission, the
+ * Registrar General and NBR, as quoted in `bd.ts`. None has a check digit that is public.
+ */
+const BD_LABEL =
+  /(?<![\p{L}\p{N}])(?:nid|brn|e-tin|national id(?:entity)?(?: card)?|smart card|birth registration|birth certificate)(?![\p{L}\p{N}])|এনআইডি|জাতীয় পরিচয়|জন্ম নিবন্ধন|জন্ম সনদ|টিআইএন|স্মার্ট কার্ড/iu;
+
+/**
+ * The 17-digit NID or birth registration number starts with the year of birth: 1900 to this
+ * year.
+ */
+function birthYearFirst(digits: string): boolean {
+  const year = Number(digits.slice(0, 4));
+  return year >= 1900 && year <= new Date().getUTCFullYear();
+}
+
+/**
+ * Whether a lone run of exactly `length` digits counts as an ID number, as `loneCnic` reads a
+ * CNIC: never right after "+" or inside a longer run. When `bare`, it counts when its line is
+ * `named` (holds the number's name), and otherwise unless a word for another number is the
+ * nearest label before it. When not `bare`, it counts only on a `named` line, and not when a word
+ * for another number is nearer.
+ */
+function loneId(
+  length: number,
+  named: (line: string) => boolean,
+  bare: boolean,
+): (digits: string, run: Run, value: string) => boolean {
+  return (_digits, run, value) => {
+    if (value[run.start - 1] === '+') return false;
+    if (run.digits.length !== length) return false;
+    const { line, before } = lineOf(run, value);
+    const known = named(line);
+    if (bare && known) return true;
+    if (!bare && !known) return false;
+    return !namesOtherNumber(before);
+  };
+}
+
+/**
+ * Bangladesh's 10-, 12- and 13-digit numbers: refused only with their name on the line (bare
+ * ones are too common), unless a word for another number is nearer. A bare 13-digit one starting
+ * 1 to 8 is already refused as a CNIC.
+ */
+/** Whether a line names one of Bangladesh's numbers. */
+const namesBdNumber = (line: string) => BD_LABEL.test(line) || TIN_WORD.test(line);
+const labelledBd = (length: number) => loneId(length, namesBdNumber, false);
 
 /**
  * Each ID number by its length, the check its digits pass, and its own country's phones. `pack`
@@ -1243,6 +1307,25 @@ const ID_NUMBERS: readonly {
     pack: true,
     written: loneCnic,
   },
+  // Bangladesh: the 17-digit NID or birth registration number is refused like a CNIC; the
+  // 10-digit smart card NID or old TIN, the 12-digit e-TIN and the 13-digit NID only next to
+  // their names.
+  {
+    length: 17,
+    check: birthYearFirst,
+    grouped: true,
+    phones: PHONE_SHAPES.bd,
+    pack: true,
+    written: loneId(17, namesBdNumber, true),
+  },
+  ...[10, 12, 13].map((length) => ({
+    length,
+    check: () => true,
+    grouped: true,
+    phones: PHONE_SHAPES.bd,
+    pack: true,
+    written: labelledBd(length),
+  })),
 ];
 
 /** Whether a question or its answer is something Alex never keeps. */

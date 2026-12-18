@@ -1,7 +1,7 @@
 import type { LanguageCode } from '@shared/languages';
 import type { CountryCode, CountryPack } from '@shared/countries';
 import { familyFirst, orderedName, toHiragana, toKatakana } from '@shared/countries/person-name';
-import { ADDRESS_COUNTRIES } from '@shared/countries/address';
+import { ADDRESS_COUNTRIES, addressLayout } from '@shared/countries/address';
 import { addressLine, streetAndNumber } from '@shared/countries/address-line';
 import { countryName } from '@shared/countries/home';
 import { countryCodeOf } from '@shared/countries/names';
@@ -15,6 +15,7 @@ import {
   fieldKey,
   holds,
   labelKey,
+  namesDistrict,
   namesHouseNumber,
   normalizeLabel,
   YES_NO,
@@ -558,6 +559,21 @@ export function unusableAnswer(question: string, answer: string): boolean {
 }
 
 /**
+ * "District" is the region only where the job country's addresses have neither a state nor an
+ * area of their own (Bangladesh, whose districts come under its divisions). Elsewhere, as on
+ * Indian, Pakistani, Chinese or Korean forms, or for an unknown country, it is the area.
+ */
+function districtKey(
+  key: FieldKey | null,
+  label: string,
+  jobCountry: CountryCode | null,
+): FieldKey | null {
+  if (key !== 'region' || !namesDistrict(label)) return key;
+  const fields = addressLayout(jobCountry ?? '').rows.flat();
+  return fields.includes('region') || fields.includes('area') ? 'area' : 'region';
+}
+
+/**
  * The answer to one form field, and where it came from: Your details, then saved answers, then
  * the user's own open-ended answers. Long open questions get a draft; anything else is asked.
  * ID numbers and sensitive questions are left to the person. Nothing is ever guessed.
@@ -576,7 +592,7 @@ export function resolveField(field: FormField, profile: Profile): Resolution {
   if (sensitive && !(eeoKey && EEO_KEYS.has(eeoKey) && !holdsOtherSensitive(field.label)))
     return { kind: 'yourself', reason: 'sensitive' };
   const label = normalizeLabel(field.label);
-  const key = labelKey(field.label, language);
+  const key = districtKey(labelKey(field.label, language), field.label, profile.jobCountry);
   if (key) {
     const found = lookUp(key, items, label, profile.now ?? new Date(), language, profile);
     if (found) return fit(field, key, found, language);

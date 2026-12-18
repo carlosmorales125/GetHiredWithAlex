@@ -1,6 +1,7 @@
 import type { LanguageCode } from '../languages';
 import { countryPackSchema, type CountryCode, type CountryPack } from './schema';
 import { LANGUAGE_COUNTRIES } from './targets';
+import { BD_PACK } from './bd';
 import { BR_PACK } from './br';
 import { EG_PACK } from './eg';
 import { ID_PACK } from './id';
@@ -14,6 +15,7 @@ export { countryPackSchema, type CountryCode, type CountryPack } from './schema'
 export { LANGUAGE_COUNTRIES } from './targets';
 
 export const COUNTRY_PACKS: Readonly<Record<CountryCode, CountryPack>> = Object.freeze({
+  BD: countryPackSchema.parse(BD_PACK),
   BR: countryPackSchema.parse(BR_PACK),
   EG: countryPackSchema.parse(EG_PACK),
   ID: countryPackSchema.parse(ID_PACK),

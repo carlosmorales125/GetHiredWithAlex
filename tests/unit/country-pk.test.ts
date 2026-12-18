@@ -390,7 +390,6 @@ describe("Pakistan's CNIC by its shape", () => {
       'Tracking 1234567890123',
       'Tracking number: 1234567890123',
       'Invoice 1234567890123',
-      'Txn ID 1234567890123',
       'آرڈر نمبر 1234567890123',
       // Longer runs that hold a CNIC-shaped 13 digits (and pass no other country's check).
       '35202123456719',
@@ -398,6 +397,25 @@ describe("Pakistan's CNIC by its shape", () => {
     ])
       expect(never(answer), answer).toBe(false);
     expect(never('+234 803 123 4567', 'Phone')).toBe(false);
+  });
+
+  it('lets a number off only when the word for another number is the nearest label before it', () => {
+    for (const answer of [
+      'Reference: my ID 3520212345671',
+      'Order ref, ID 3520212345671',
+      'Invoice for my identity card 3520212345671',
+      // An ID word between the word for another number and the number wins.
+      'Txn ID 1234567890123',
+      'Order شناخت 3520212345671',
+    ])
+      expect(never(answer), answer).toBe(true);
+    for (const answer of [
+      'Order 1234567890123',
+      'Order no. 1234567890123',
+      'Tracking ID? no: Order 1234567890123',
+      'EAN 4006381333931',
+    ])
+      expect(never(answer), answer).toBe(false);
   });
 
   it('refuses a CNIC right after its name, even shaped like a phone of its own', () => {

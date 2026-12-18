@@ -1164,13 +1164,34 @@ const CNIC_LABEL =
   /(?<![\p{L}\p{N}])(?:cnic|nicop|nic|b-?form|ntn|(?:national )?identity card|id card)(?![\p{L}\p{N}])|شناختی کارڈ|نائیکوپ/iu;
 
 /**
- * A word that names another kind of number right before it, with at most two more words between
- * ("Order no. ", "Tracking number: ", "Txn ID "): order, reference and invoice numbers, tracking
- * and transaction numbers, timestamps, barcodes (EAN, GTIN, ISBN), SKUs and serial numbers. In
- * Urdu, آرڈر (order) and انوائس (invoice), loanwords Urdu forms write as in English.
+ * A word that names another kind of number: order, reference and invoice numbers, tracking and
+ * transaction numbers, timestamps, barcodes (EAN, GTIN, ISBN), SKUs and serial numbers. In Urdu,
+ * آرڈر (order) and انوائس (invoice), loanwords Urdu forms write as in English.
  */
-const OTHER_NUMBER_BEFORE =
-  /(?:(?<![\p{L}\p{N}])(?:order|ref|reference|invoice|tracking|transaction|txn|timestamp|ean|barcode|gtin|isbn|sku|serial)|آرڈر|انوائس)(?:[\s\p{P}]+[\p{L}\p{N}]+){0,2}[\s\p{P}]*$/iu;
+const OTHER_NUMBER_WORD =
+  /(?:(?<![\p{L}\p{N}])(?:order|ref|reference|invoice|tracking|transaction|txn|timestamp|ean|barcode|gtin|isbn|sku|serial)(?![\p{L}\p{N}])|آرڈر|انوائس)/giu;
+/** Such a word with at most two more words between it and the number ("Order no. "). */
+const OTHER_NUMBER_BEFORE = new RegExp(
+  `${OTHER_NUMBER_WORD.source}(?:[\\s\\p{P}]+[\\p{L}\\p{N}]+){0,2}[\\s\\p{P}]*$`,
+  'iu',
+);
+/**
+ * A word for an ID number, of any country: the names `ID_LABEL_BEFORE` knows, and "ID",
+ * "identity", "identification" and شناخت on their own.
+ */
+const ID_WORD =
+  /(?<![\p{L}\p{N}])(?:cpf|rg|nik|ktp|npwp|cccd|cmnd|cnic|nicop|nic|ntn|b-?form|aadhaa?r|uidai|pan|my ?number|id|identity|identification|căn cước|định danh)(?![\p{L}\p{N}])|マイナンバー|個人番号|الرقم القومي|رقم الهوية|شناخت|आधार/iu;
+
+/**
+ * Whether the text right before a number names another kind of number, and that word is the
+ * nearest label before it: an ID word after it ("Reference: my ID ", "Txn ID ") wins.
+ */
+function namesOtherNumber(before: string): boolean {
+  if (!OTHER_NUMBER_BEFORE.test(before)) return false;
+  const last = [...before.matchAll(OTHER_NUMBER_WORD)].at(-1);
+  if (!last) return false;
+  return !ID_WORD.test(before.slice(last.index + last[0].length));
+}
 
 /** Whether a CNIC written in its own groups is anywhere in the answer. */
 function holdsCnicGroups(value: string): boolean {
@@ -1181,7 +1202,7 @@ function holdsCnicGroups(value: string): boolean {
  * Whether a lone 13-digit run is a CNIC: by default it is (security first). It is let off only
  * when it is clearly something else: right after "+" (a CNIC is never written with one), part of a
  * longer run of digits, or right after a word that names another kind of number ("Order no.",
- * "Timestamp", "EAN"), unless a CNIC's name is on the same line.
+ * "Timestamp", "EAN") with no ID word between them, unless a CNIC's name is on the same line.
  */
 function loneCnic(_digits: string, run: Run, value: string): boolean {
   if (value[run.start - 1] === '+') return false;
@@ -1191,7 +1212,7 @@ function loneCnic(_digits: string, run: Run, value: string): boolean {
   const line = value.slice(lineStart, lineEnd === -1 ? undefined : lineEnd);
   if (CNIC_LABEL.test(line)) return true;
   // The few words before it: the last 60 characters are plenty, and keep a long line cheap.
-  return !OTHER_NUMBER_BEFORE.test(value.slice(Math.max(lineStart, run.start - 60), run.start));
+  return !namesOtherNumber(value.slice(Math.max(lineStart, run.start - 60), run.start));
 }
 
 /**

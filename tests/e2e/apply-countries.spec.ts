@@ -237,8 +237,8 @@ const pakistaniJob = JSON.stringify({
 
 /**
  * Someone in Dhaka whose NID holds an address in Sylhet. The registered address comes first in
- * Your details, so a field that took the first address would show the mix-up. Bangladesh's
- * address layout has no district of its own, so each address gives it as its region.
+ * Your details, so a field that took the first address would show the mix-up. The present
+ * address's district is typed in Your details by the test.
  */
 const bangladeshiProfile = [
   { kind: 'person', data: { firstName: 'Nusrat', lastName: 'Jahan' } },
@@ -260,7 +260,6 @@ const bangladeshiProfile = [
     data: {
       street: 'House 12, Road 5, Dhanmondi',
       city: 'Dhaka',
-      region: 'Dhaka',
       postalCode: '1205',
       country: 'BD',
     },
@@ -848,8 +847,31 @@ test.describe('Bangladesh', () => {
   }) => {
     test.skip(findBrowser() === null, 'Needs Chrome or Edge');
     const { page } = await launch(env());
+    // The district, which Bangladeshi forms ask for apart, typed in Your details.
+    await page.evaluate(async (items) => {
+      await window.api.settings.set({ home_country: 'BD' });
+      for (const item of items) await window.api.personal.add(item as never);
+    }, bangladeshiProfile);
+    await page
+      .getByRole('navigation', { name: 'Main' })
+      .getByRole('button', { name: 'Your details' })
+      .click();
+    await page
+      .getByRole('region', { name: 'Home address', exact: true })
+      .getByRole('textbox', { name: 'District' })
+      .fill('Dhaka');
+    await expect
+      .poll(() => page.evaluate(() => window.api.personal.list()))
+      .toEqual(
+        expect.arrayContaining([
+          expect.objectContaining({
+            kind: 'address',
+            data: expect.objectContaining({ city: 'Dhaka', region: 'Dhaka' }),
+          }),
+        ]),
+      );
     // No reputable source settles a photo or date of birth on Bangladeshi resumes: no note.
-    await documentsApproved(page, bangladesh, async () => {
+    await documentsApproved(page, { ...bangladesh, profile: [] }, async () => {
       await expect(page.getByTestId('country-conventions')).toHaveCount(0);
     });
     const before = models.chats.length;
@@ -892,7 +914,7 @@ test.describe('Bangladesh', () => {
     }
 
     // What the form in the browser holds: where the person lives in the present-address fields,
-    // with the district from the address's region, the address on the NID in the permanent one,
+    // with the district typed in Your details, the address on the NID in the permanent one,
     // and nothing for the person's own.
     await expect.poll(() => site.state.forms.bd.permanent).toContain('Zindabazar Road 7');
     expect(site.state.forms.bd).toMatchObject({

@@ -40,6 +40,15 @@ interface Entry {
 }
 const DATA = snapshot as Record<string, Entry>;
 
+/**
+ * Where Alex asks for more than the bundled layout writes. Bangladeshi forms ask for the district
+ * apart ("District", জেলা), which the postal layout leaves out; Alex keeps it as the region, free
+ * text, so those fields can fill. Written addresses (`address-line.ts`) keep the bundled format.
+ */
+const FORM_OVERRIDES: Record<string, Partial<Entry>> = {
+  BD: { f: '%N%n%O%n%A%n%C - %Z%n%S', s: 'district' },
+};
+
 export const ADDRESS_COUNTRIES: CountryCode[] = Object.keys(DATA).sort();
 
 const CODES: Record<string, AddressField> = {
@@ -139,7 +148,7 @@ export function addressLayout(country: CountryCode): AddressLayout {
   if (!known) return GENERIC;
   let layout = cache.get(country);
   if (!layout) {
-    layout = build(DATA[country]!);
+    layout = build({ ...DATA[country]!, ...FORM_OVERRIDES[country] });
     cache.set(country, layout);
   }
   return layout;

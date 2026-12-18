@@ -237,7 +237,7 @@ describe('Bangladeshi form fields Alex fills', () => {
     items,
   });
 
-  it('fills the district from the region where addresses have no state or area of their own, and from the area elsewhere', () => {
+  it('fills the district from the region where addresses call it a district, and from the area where they have a state or area', () => {
     const bd = resolveField({ label: 'District', type: 'text' }, withItems([...others, present]));
     expect(bd.kind === 'fill' && bd.value).toBe('Dhaka');
     const bn = resolveField({ label: 'জেলা', type: 'text' }, withItems([...others, present], 'bn'));

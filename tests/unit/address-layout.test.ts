@@ -32,6 +32,16 @@ describe('addressLayout', () => {
     expect(brazil.labels.area).toBe('neighborhood');
   });
 
+  it('asks for the Bangladeshi district, which forms fill "District" from', () => {
+    const bangladesh = addressLayout('BD');
+    expect(bangladesh.rows.flat()).toContain('region');
+    expect(bangladesh.labels.region).toBe('district');
+    expect(bangladesh.regions).toEqual([]);
+    expect(bangladesh.rows.flat().indexOf('region')).toBeGreaterThan(
+      bangladesh.rows.flat().indexOf('city'),
+    );
+  });
+
   it('has no region in the UK', () => {
     expect(addressLayout('GB').rows.flat()).not.toContain('region');
   });

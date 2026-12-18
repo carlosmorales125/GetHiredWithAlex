@@ -1377,6 +1377,16 @@ function holdsChineseId(value: string): boolean {
   });
 }
 
+/**
+ * Singapore's NRIC (S, T: citizens and permanent residents) and FIN (F, G, M: foreigners on
+ * long-term passes): a letter, seven digits and a check letter, never inside a longer word or code.
+ * Also partly masked, as forms and letters show it, when the first letter and the last three
+ * digits and letter stay ("S****567D"). ICA publishes no algorithm for the check letter, so only
+ * the shape counts. A bare "567D", which the PDPC doesn't count as the number, is not one.
+ * Sources in `sg.ts`.
+ */
+const NRIC = /(?<![\p{L}\p{N}])[STFGM](?:\d{4}|[*xX•●·#]{4})\d{3}[A-Z](?![\p{L}\p{N}])/iu;
+
 /** Whether a question or its answer is something Alex never keeps. */
 export function isNeverKept(
   question: string,
@@ -1427,6 +1437,8 @@ export function isNeverKept(
   if (!options.certification && holdsCnicGroups(value)) return true;
   // A Chinese ID number, with its check character, is never anything else.
   if (!options.certification && holdsChineseId(value)) return true;
+  // An NRIC or FIN, with its letters, is never a phone or anything else.
+  if (!options.certification && NRIC.test(value)) return true;
   if (
     ID_NUMBERS.some(
       ({ length, check, grouped, phones: shapes, pack, written }) =>

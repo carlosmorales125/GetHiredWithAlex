@@ -80,8 +80,21 @@ const en: Labels = {
   preferredName: ['preferred name', 'nickname', 'preferred first name'],
   email: ['email', 'e-mail', 'email address'],
   phone: ['phone', 'phone number', 'mobile', 'telephone', 'cell phone', 'mobile number'],
-  street: ['street address', 'address', 'street', 'address line 1'],
-  streetNumber: ['house number', 'street number', 'building number'],
+  street: ['street address', 'address', 'street', 'address line 1', 'street name'],
+  // Singapore writes the block or house number apart: "Blk/House No.", "Block No.".
+  streetNumber: [
+    'house number',
+    'street number',
+    'building number',
+    'blk/house no',
+    'house/block no',
+    'block/house no',
+    'blk no',
+    'block no',
+    'block number',
+    'house no',
+  ],
+  // Singapore's unit: "#05-123".
   unit: [
     'address line 2',
     'apartment',
@@ -89,6 +102,8 @@ const en: Labels = {
     'suite',
     'apartment number',
     'apartment, suite, etc.',
+    'unit no',
+    'unit number',
   ],
   // Pakistan's, Bangladesh's (and India's) "Permanent address" is the one on the ID card; the
   // present or postal address is where the person lives.

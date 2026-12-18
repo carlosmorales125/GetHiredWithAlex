@@ -242,3 +242,62 @@ describe('jobCountryOf, Indonesian places with the ID code', () => {
     expect(of('Xyzville, ID', 'https://karir.example.co.id/x')).toBe('ID');
   });
 });
+
+describe('jobCountryOf, Pakistan and Bangladesh', () => {
+  const cases: [string, string | null][] = [
+    ...[
+      'Karachi',
+      'Lahore',
+      'Islamabad',
+      'Rawalpindi',
+      'Faisalabad',
+      'Peshawar',
+      'Multan',
+      'Quetta',
+      'Sialkot',
+      'Karachi, Sindh',
+      'Remote - Pakistan',
+      'Lahore, Punjab',
+      'Hyderabad, Sindh',
+      'Hyderabad, Pakistan',
+      'Peshawar, Khyber Pakhtunkhwa',
+      'Quetta, Balochistan',
+      'Gilgit-Baltistan',
+      'Lahore, PK',
+    ].map((l): [string, string] => [l, 'PK']),
+    ...[
+      'Dhaka',
+      'Chittagong',
+      'Chattogram',
+      'Sylhet',
+      'Khulna',
+      'Rajshahi',
+      'Gazipur',
+      'Narayanganj',
+      'Dhaka, Bangladesh',
+      'Rangpur',
+      'Barishal',
+      'Mymensingh',
+      'Dhaka, BD',
+    ].map((l): [string, string] => [l, 'BD']),
+    ['Hyderabad', 'IN'],
+    ['Hyderabad, Telangana', 'IN'],
+    ['Ludhiana, Punjab', 'IN'],
+    ['Amritsar, Punjab', 'IN'],
+    ['Kolkata, West Bengal', 'IN'],
+    ['Lahore, PA', 'US'],
+    ['Lucknow', 'IN'],
+  ];
+  for (const [location, country] of cases) {
+    it(`${location} is ${country}`, () => expect(of(location)).toBe(country));
+  }
+  it('uses the .pk and .bd sites', () => {
+    expect(of('Remote', 'https://jobs.example.com.pk/x')).toBe('PK');
+    expect(of('Remote', 'https://jobs.example.com.bd/x')).toBe('BD');
+  });
+  it('reads the language of a form only when it names one country', () => {
+    expect(of('Lucknow', 'https://x.example.com/', 'ur')).toBe('IN');
+    expect(of('', 'https://x.example.com/', 'ur')).toBeNull();
+    expect(of('', 'https://x.example.com/', 'bn')).toBeNull();
+  });
+});

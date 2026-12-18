@@ -42,11 +42,13 @@ const DATA = snapshot as Record<string, Entry>;
 
 /**
  * Where Alex asks for more than the bundled layout writes. Bangladeshi forms ask for the district
- * apart ("District", জেলা), which the postal layout leaves out; Alex keeps it as the region, free
- * text, so those fields can fill. Written addresses (`address-line.ts`) keep the bundled format.
+ * apart ("District", জেলা), and Pakistani ones for the province ("Province", صوبہ), which the
+ * postal layouts leave out; Alex keeps it as the region, free text, so those fields can fill.
+ * Written addresses (`address-line.ts`) keep the bundled format.
  */
 const FORM_OVERRIDES: Record<string, Partial<Entry>> = {
   BD: { f: '%N%n%O%n%A%n%C - %Z%n%S', s: 'district' },
+  PK: { f: '%N%n%O%n%A%n%D%n%C-%Z%n%S', s: 'province' },
 };
 
 export const ADDRESS_COUNTRIES: CountryCode[] = Object.keys(DATA).sort();

@@ -42,6 +42,16 @@ describe('addressLayout', () => {
     );
   });
 
+  it('asks for the Pakistani province, which forms fill "Province" from', () => {
+    const pakistan = addressLayout('PK');
+    expect(pakistan.rows.flat()).toContain('region');
+    expect(pakistan.labels.region).toBe('province');
+    expect(pakistan.regions).toEqual([]);
+    expect(pakistan.rows.flat().indexOf('region')).toBeGreaterThan(
+      pakistan.rows.flat().indexOf('city'),
+    );
+  });
+
   it('has no region in the UK', () => {
     expect(addressLayout('GB').rows.flat()).not.toContain('region');
   });

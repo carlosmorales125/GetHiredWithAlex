@@ -199,7 +199,8 @@ const vietnameseJob = JSON.stringify({
 
 /**
  * Someone in Lahore whose CNIC still holds an address in Multan. The registered address comes
- * first in Your details, so a field that took the first address would show the mix-up.
+ * first in Your details, so a field that took the first address would show the mix-up. The
+ * present address's province is typed in Your details by the test.
  */
 const pakistaniProfile = [
   { kind: 'person', data: { firstName: 'Ayesha', lastName: 'Khan' } },
@@ -221,7 +222,6 @@ const pakistaniProfile = [
     data: {
       street: '12 Main Boulevard, Gulberg III',
       city: 'Lahore',
-      region: 'Punjab',
       postalCode: '54660',
       country: 'PK',
     },
@@ -773,8 +773,31 @@ test.describe('Pakistan', () => {
   }) => {
     test.skip(findBrowser() === null, 'Needs Chrome or Edge');
     const { page } = await launch(env());
+    // The province, which Pakistani forms ask for apart, typed in Your details.
+    await page.evaluate(async (items) => {
+      await window.api.settings.set({ home_country: 'PK' });
+      for (const item of items) await window.api.personal.add(item as never);
+    }, pakistaniProfile);
+    await page
+      .getByRole('navigation', { name: 'Main' })
+      .getByRole('button', { name: 'Your details' })
+      .click();
+    await page
+      .getByRole('region', { name: 'Home address', exact: true })
+      .getByRole('textbox', { name: 'Province' })
+      .fill('Punjab');
+    await expect
+      .poll(() => page.evaluate(() => window.api.personal.list()))
+      .toEqual(
+        expect.arrayContaining([
+          expect.objectContaining({
+            kind: 'address',
+            data: expect.objectContaining({ city: 'Lahore', region: 'Punjab' }),
+          }),
+        ]),
+      );
     // No reputable source says Pakistani resumes hold a photo or date of birth: no note.
-    await documentsApproved(page, pakistan, async () => {
+    await documentsApproved(page, { ...pakistan, profile: [] }, async () => {
       await expect(page.getByTestId('country-conventions')).toHaveCount(0);
     });
     const before = models.chats.length;

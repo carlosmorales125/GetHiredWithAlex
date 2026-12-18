@@ -347,7 +347,7 @@ describe("Pakistan's CNIC by its shape", () => {
       expect(never(answer), answer).toBe(false);
   });
 
-  it('reads a 13-digit run as a CNIC only whole, after its name or written 5-7-1', () => {
+  it('lets off a 13-digit run written as another kind of number, and refuses one in its groups', () => {
     for (const answer of [
       'Order 1234567890123',
       'Timestamp 1734523200000',
@@ -367,6 +367,37 @@ describe("Pakistan's CNIC by its shape", () => {
       '3520212345671',
     ])
       expect(never(answer), answer).toBe(true);
+  });
+
+  it('refuses a lone 13-digit CNIC by default, and lets off only what is clearly something else', () => {
+    for (const answer of [
+      'My CNIC is 3520212345671',
+      'please use 3520212345671 thanks',
+      '35202.1234567.1',
+      '35202/1234567/1',
+      '35202 - 1234567 - 1',
+      'شناختی کارڈ نمبر 3520212345671',
+      'CNIC number of the applicant: 3520212345671',
+      'Ref 3520212345671 is my CNIC',
+    ])
+      expect(never(answer), answer).toBe(true);
+    for (const answer of [
+      'Order 1234567890123',
+      'Order no. 1234567890123',
+      'Order #1234567890123',
+      'Timestamp 1734523200000',
+      'EAN 4006381333931',
+      'Tracking 1234567890123',
+      'Tracking number: 1234567890123',
+      'Invoice 1234567890123',
+      'Txn ID 1234567890123',
+      'آرڈر نمبر 1234567890123',
+      // Longer runs that hold a CNIC-shaped 13 digits (and pass no other country's check).
+      '35202123456719',
+      '135202123456711',
+    ])
+      expect(never(answer), answer).toBe(false);
+    expect(never('+234 803 123 4567', 'Phone')).toBe(false);
   });
 
   it('refuses a CNIC right after its name, even shaped like a phone of its own', () => {

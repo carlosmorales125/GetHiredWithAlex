@@ -963,7 +963,7 @@ const CPF_PUNCTUATION = /\d{3}\.\d{3}\.\d{3}-\d{2}/;
 
 /** An ID number's name right before the number ("CPF:", "NIK", "マイナンバー"): never a phone. */
 const ID_LABEL_BEFORE =
-  /(?:(?<![\p{L}\p{N}])(?:cpf|rg|nik|ktp|npwp|cccd|cmnd|cnic|nicop|nic|ntn|b-?form|aadhaa?r|uidai|pan|my ?number|national id|id(?: card)?|căn cước|định danh)|マイナンバー|個人番号|الرقم القومي|رقم الهوية|شناختی کارڈ|आधार)(?:\s*(?:no\.?|n[º°]|number|nomor|số|番号))?\s*[:：#.-]?\s*$/iu;
+  /(?:(?<![\p{L}\p{N}])(?:cpf|rg|nik|ktp|npwp|cccd|cmnd|cnic|nicop|nic|ntn|b-?form|aadhaa?r|uidai|pan|my ?number|national id|id(?: card)?|căn cước|định danh)|マイナンバー|個人番号|الرقم القومي|رقم الهوية|شناختی کارڈ|आधार)(?:\s*(?:no\.?|n[º°]|number|nomor|số|番号|نمبر))?\s*[:：#.-]?\s*$/iu;
 
 /**
  * Whether a window that passes an ID number's check is a phone number instead, judged on its whole
@@ -1153,21 +1153,45 @@ function cnic(digits: string): boolean {
   return /^[1-8]/.test(digits);
 }
 
-/** A CNIC written in its own groups, 5-7-1, with dashes or spaces. */
-const CNIC_WRITTEN = /(?<![\d+])\d{5}[ -]\d{7}[ -]\d(?!\d)/g;
+/**
+ * A CNIC written in its own groups, 5-7-1, with any spaces or punctuation between them
+ * ("35202-1234567-1", "35202.1234567.1", "35202 / 1234567 / 1"). Never after "+".
+ */
+const CNIC_GROUPS = /(?<![\d+])(\d{5})[\s\p{P}]{1,3}(\d{7})[\s\p{P}]{1,3}(\d)(?!\d)/gu;
+
+/** The name of a CNIC or of the cards that share its number, anywhere on the same line. */
+const CNIC_LABEL =
+  /(?<![\p{L}\p{N}])(?:cnic|nicop|nic|b-?form|ntn|(?:national )?identity card|id card)(?![\p{L}\p{N}])|شناختی کارڈ|نائیکوپ/iu;
 
 /**
- * Whether a 13-digit window is written as a CNIC is, since thirteen digits with a leading 1 to 8
- * are common in order numbers, timestamps and barcodes: in its own groups (5-7-1), as the whole
- * answer without groups, or right after an ID number's name ("CNIC 3520212345671"). Never after
- * "+", which a CNIC is never written with.
+ * A word that names another kind of number right before it, with at most two more words between
+ * ("Order no. ", "Tracking number: ", "Txn ID "): order, reference and invoice numbers, tracking
+ * and transaction numbers, timestamps, barcodes (EAN, GTIN, ISBN), SKUs and serial numbers. In
+ * Urdu, آرڈر (order) and انوائس (invoice), loanwords Urdu forms write as in English.
  */
-function writtenAsCnic(digits: string, run: Run, value: string): boolean {
+const OTHER_NUMBER_BEFORE =
+  /(?:(?<![\p{L}\p{N}])(?:order|ref|reference|invoice|tracking|transaction|txn|timestamp|ean|barcode|gtin|isbn|sku|serial)|آرڈر|انوائس)(?:[\s\p{P}]+[\p{L}\p{N}]+){0,2}[\s\p{P}]*$/iu;
+
+/** Whether a CNIC written in its own groups is anywhere in the answer. */
+function holdsCnicGroups(value: string): boolean {
+  return [...value.matchAll(CNIC_GROUPS)].some(([, a, b, c]) => cnic(`${a}${b}${c}`));
+}
+
+/**
+ * Whether a lone 13-digit run is a CNIC: by default it is (security first). It is let off only
+ * when it is clearly something else: right after "+" (a CNIC is never written with one), part of a
+ * longer run of digits, or right after a word that names another kind of number ("Order no.",
+ * "Timestamp", "EAN"), unless a CNIC's name is on the same line.
+ */
+function loneCnic(_digits: string, run: Run, value: string): boolean {
   if (value[run.start - 1] === '+') return false;
-  if ([...value.matchAll(CNIC_WRITTEN)].some(([found]) => digitsOf(found) === digits)) return true;
-  if (run.digits !== digits) return false;
-  if (value.trim() === run.text && /^\d+$/.test(run.text)) return true;
-  return ID_LABEL_BEFORE.test(value.slice(0, run.start));
+  if (run.digits.length !== 13) return false;
+  const lineStart = value.lastIndexOf('\n', run.start - 1) + 1;
+  const lineEnd = value.indexOf('\n', run.start);
+  const line = value.slice(lineStart, lineEnd === -1 ? undefined : lineEnd);
+  if (CNIC_LABEL.test(line)) return true;
+  // The few words before it: the last 60 characters are plenty, and keep a long line cheap.
+  return !OTHER_NUMBER_BEFORE.test(value.slice(Math.max(lineStart, run.start - 60), run.start));
 }
 
 /**
@@ -1196,7 +1220,7 @@ const ID_NUMBERS: readonly {
     grouped: true,
     phones: [...PHONE_SHAPES.pk, ...PHONE_SHAPES.bd],
     pack: true,
-    written: writtenAsCnic,
+    written: loneCnic,
   },
 ];
 
@@ -1246,6 +1270,8 @@ export function isNeverKept(
   );
   if (!mine && holdsPan(value)) return true;
   const phones = options.phones ?? [];
+  // A CNIC in its own groups is never a phone, an order number or anything else.
+  if (!options.certification && holdsCnicGroups(value)) return true;
   if (
     ID_NUMBERS.some(
       ({ length, check, grouped, phones: shapes, pack, written }) =>

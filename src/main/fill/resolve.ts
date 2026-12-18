@@ -559,9 +559,11 @@ export function unusableAnswer(question: string, answer: string): boolean {
 }
 
 /**
- * "District" is the region only where the job country's addresses have neither a state nor an
- * area of their own (Bangladesh, whose districts come under its divisions). Elsewhere, as on
- * Indian, Pakistani, Chinese or Korean forms, or for an unknown country, it is the area.
+ * "District" (জেলা) is the region whenever the job country's address layout has neither a
+ * region nor an area field: Bangladesh, whose districts come under its divisions, but also
+ * Britain, Germany, France, Kenya, Sri Lanka, Nepal, Singapore, Saudi Arabia and the like.
+ * Where the layout has one of them, as in India, Pakistan, China or Korea, or for an unknown
+ * country (the generic layout has a region), it is the area.
  */
 function districtKey(
   key: FieldKey | null,

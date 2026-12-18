@@ -418,6 +418,13 @@ describe("Pakistan's CNIC by its shape", () => {
       expect(never(answer), answer).toBe(false);
   });
 
+  it('refuses a CNIC whose name is at the end of the line before', () => {
+    expect(never('CNIC:\n3520212345671')).toBe(true);
+    // A lone CNIC is refused by default; a word for another number counts only on its own line.
+    expect(never('Order no.\n3520212345671')).toBe(true);
+    expect(never('Order no. 3520212345671')).toBe(false);
+  });
+
   it('refuses a CNIC right after its name, even shaped like a phone of its own', () => {
     expect(isNeverKept('Anything', `CNIC ${CNIC}`, { phones: ['+92 300 1234567'] })).toBe(true);
   });

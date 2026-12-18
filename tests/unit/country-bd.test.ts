@@ -348,11 +348,40 @@ describe("Bangladesh's NID and birth registration numbers by their shape", () =>
       expect(never(answer), answer).toBe(false);
   });
 
+  it('refuses an NID or tax number under any of its English names, in any case', () => {
+    for (const answer of [
+      `National Identification Number: ${SMART_NID}`,
+      `Taxpayer Identification Number: ${ETIN}`,
+      `Tax ID ${ETIN}`,
+      `Tin: ${ETIN}`,
+      `tin no. ${ETIN}`,
+    ])
+      expect(never(answer), answer).toBe(true);
+    expect(
+      checkFill(
+        {
+          field: { label: 'Notes', type: 'text' },
+          value: `Tin: ${ETIN}`,
+          source: { kind: 'user' },
+        },
+        { items: fullProfile, answers: [], jobCountry: 'BD', language: 'en' },
+      ),
+    ).toEqual({ ok: false, reason: 'never_kept' });
+  });
+
+  it('refuses a number whose name is at the end of the line before', () => {
+    expect(never(`NID\n${SMART_NID}`)).toBe(true);
+    expect(never(`NID:\n${OLD_NID}`)).toBe(true);
+    expect(never(`Order no.\n${SMART_NID}`)).toBe(false);
+  });
+
   it('never reads the Vietnamese word "tin" as the tax number', () => {
     for (const answer of [
       'Thông tin liên hệ: 0912345678',
       'Tin học văn phòng: 1234567890',
       'thông tin 4273619085',
+      'Thông tin: 0912345678',
+      'thong tin no. 4273619085',
     ])
       expect(never(answer), answer).toBe(false);
   });

@@ -966,15 +966,25 @@ const CPF_PUNCTUATION = /\d{3}\.\d{3}\.\d{3}-\d{2}/;
  * information; tin học, computing) is an ordinary word.
  */
 const TIN = '(?<![\\p{L}\\p{N}])[eE]?-?TIN(?![\\p{L}\\p{N}])';
-const TIN_WORD = new RegExp(TIN, 'u');
-const TIN_BEFORE = new RegExp(
-  `${TIN}(?:\\s*(?:[Nn]o\\.?|NO\\.?|[Nn]umber|নম্বর|নং))?\\s*[:：#.-]?\\s*$`,
-  'u',
-);
+/**
+ * "tin" in any case with a number word or mark after it ("Tin:", "tin no."), but never after
+ * "thông" or "thong": "Thông tin: …" is "Information: …".
+ */
+const ANY_CASE_TIN =
+  '(?<!th[oô]ng\\s+)(?<![\\p{L}\\p{N}])e?-?tin(?=\\s*(?:no\\.?(?![\\p{L}\\p{N}])|number|n[º°]|#|:))';
+const TIN_CAPS = new RegExp(TIN, 'u');
+const TIN_ANY_CASE = new RegExp(ANY_CASE_TIN, 'iu');
+/** Whether a text names the tax number. */
+const namesTin = (text: string) => TIN_CAPS.test(text) || TIN_ANY_CASE.test(text);
+/** The tax number's name right before the number ("TIN:", "Tin no."): never a phone. */
+const TIN_BEFORE = [
+  new RegExp(`${TIN}(?:\\s*(?:[Nn]o\\.?|NO\\.?|[Nn]umber|নম্বর|নং))?\\s*[:：#.-]?\\s*$`, 'u'),
+  new RegExp(`${ANY_CASE_TIN}(?:\\s*(?:no\\.?|number|n[º°]))?\\s*[:：#.-]?\\s*$`, 'iu'),
+];
 
 /** An ID number's name right before the number ("CPF:", "NIK", "マイナンバー"): never a phone. */
 const ID_LABEL_BEFORE =
-  /(?:(?<![\p{L}\p{N}])(?:cpf|rg|nik|ktp|npwp|cccd|cmnd|cnic|nicop|nic|nid|brn|e-tin|ntn|b-?form|aadhaa?r|uidai|pan|my ?number|national id|id(?: card)?|căn cước|định danh)|マイナンバー|個人番号|الرقم القومي|رقم الهوية|شناختی کارڈ|आधार|এনআইডি|জাতীয় পরিচয়পত্র|জন্ম নিবন্ধন|টিআইএন)(?:\s*(?:no\.?|n[º°]|number|nomor|số|番号|نمبر|নম্বর|নং))?\s*[:：#.-]?\s*$/iu;
+  /(?:(?<![\p{L}\p{N}])(?:cpf|rg|nik|ktp|npwp|cccd|cmnd|cnic|nicop|nic|nid|brn|e-tin|ntn|b-?form|aadhaa?r|uidai|pan|my ?number|national id(?:entification)?|tax(?:payer)? identification|tax id|id(?: card)?|căn cước|định danh)|マイナンバー|個人番号|الرقم القومي|رقم الهوية|شناختی کارڈ|आधार|এনআইডি|জাতীয় পরিচয়পত্র|জন্ম নিবন্ধন|টিআইএন)(?:\s*(?:no\.?|n[º°]|number|nomor|số|番号|نمبر|নম্বর|নং))?\s*[:：#.-]?\s*$/iu;
 
 /**
  * Whether a window that passes an ID number's check is a phone number instead, judged on its whole
@@ -993,7 +1003,7 @@ function phoneNotId(
 ): boolean {
   if (CPF_PUNCTUATION.test(run.text)) return false;
   const before = value.slice(0, run.start);
-  if (ID_LABEL_BEFORE.test(before) || TIN_BEFORE.test(before)) return false;
+  if (ID_LABEL_BEFORE.test(before) || TIN_BEFORE.some((tin) => tin.test(before))) return false;
   const { digits } = run;
   // The same number with or without its country code and trunk 0: "+62 821…" and "0821…".
   const national = digits.replace(/^0/, '');
@@ -1203,7 +1213,7 @@ function namesOtherNumber(before: string): boolean {
   const last = [...before.matchAll(OTHER_NUMBER_WORD)].at(-1);
   if (!last) return false;
   const after = before.slice(last.index + last[0].length);
-  return !ID_WORD.test(after) && !TIN_WORD.test(after);
+  return !ID_WORD.test(after) && !namesTin(after);
 }
 
 /** Whether a CNIC written in its own groups is anywhere in the answer. */
@@ -1219,12 +1229,19 @@ function holdsCnicGroups(value: string): boolean {
  */
 const loneCnic = loneId(13, (line) => CNIC_LABEL.test(line), true);
 
-/** The line of the answer a run of digits is on, and the few words before it on that line. */
+/**
+ * The line of the answer a run of digits is on, and the few words before it on that line. A run
+ * that starts its line is named by the line before too, whose end is often its label ("NID:"
+ * above the number); only its own line's words count as a word for another number, so a run
+ * under "Order no." is read as before.
+ */
 function lineOf(run: Run, value: string): { line: string; before: string } {
   const lineStart = value.lastIndexOf('\n', run.start - 1) + 1;
+  const startsLine = lineStart > 0 && value.slice(lineStart, run.start).trim() === '';
+  const namedFrom = startsLine ? value.lastIndexOf('\n', lineStart - 2) + 1 : lineStart;
   const lineEnd = value.indexOf('\n', run.start);
   return {
-    line: value.slice(lineStart, lineEnd === -1 ? undefined : lineEnd),
+    line: value.slice(namedFrom, lineEnd === -1 ? undefined : lineEnd),
     // The last 60 characters are plenty, and keep a long line cheap.
     before: value.slice(Math.max(lineStart, run.start - 60), run.start),
   };
@@ -1236,7 +1253,7 @@ function lineOf(run: Run, value: string): { line: string; before: string } {
  * Registrar General and NBR, as quoted in `bd.ts`. None has a check digit that is public.
  */
 const BD_LABEL =
-  /(?<![\p{L}\p{N}])(?:nid|brn|e-tin|national id(?:entity)?(?: card)?|smart card|birth registration|birth certificate)(?![\p{L}\p{N}])|এনআইডি|জাতীয় পরিচয়|জন্ম নিবন্ধন|জন্ম সনদ|টিআইএন|স্মার্ট কার্ড/iu;
+  /(?<![\p{L}\p{N}])(?:nid|brn|e-tin|national id(?:entity|entification)?(?: card)?|tax(?:payer)? identification|tax id|smart card|birth registration|birth certificate)(?![\p{L}\p{N}])|এনআইডি|জাতীয় পরিচয়|জন্ম নিবন্ধন|জন্ম সনদ|টিআইএন|স্মার্ট কার্ড/iu;
 
 /**
  * The 17-digit NID or birth registration number starts with the year of birth: 1900 to this
@@ -1270,13 +1287,13 @@ function loneId(
   };
 }
 
+/** Whether a line names one of Bangladesh's numbers. */
+const namesBdNumber = (line: string) => BD_LABEL.test(line) || namesTin(line);
 /**
  * Bangladesh's 10-, 12- and 13-digit numbers: refused only with their name on the line (bare
  * ones are too common), unless a word for another number is nearer. A bare 13-digit one starting
  * 1 to 8 is already refused as a CNIC.
  */
-/** Whether a line names one of Bangladesh's numbers. */
-const namesBdNumber = (line: string) => BD_LABEL.test(line) || TIN_WORD.test(line);
 const labelledBd = (length: number) => loneId(length, namesBdNumber, false);
 
 /**

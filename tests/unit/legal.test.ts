@@ -13,9 +13,20 @@ describe('legal documents', () => {
     expect(LEGAL.privacy.title).toBe('Privacy Policy');
   });
 
-  it('says it is a draft until a lawyer signs off', () => {
-    expect(LEGAL.terms.draft).toBe(true);
-    expect(renderLegal(LEGAL.terms.body)).toContain('DRAFT: needs legal review');
+  it('is no longer a draft after the legal review', () => {
+    for (const document of [LEGAL.terms, LEGAL.privacy]) {
+      expect(document.draft).toBe(false);
+      expect(renderLegal(document.body)).not.toContain('DRAFT');
+    }
+  });
+
+  it('lets Quanhex change the agreement, sell Alex or close its source later', () => {
+    const terms = renderLegal(LEGAL.terms.body);
+    expect(terms).toContain('at any time and in any way');
+    expect(terms).toContain('including as closed-source software');
+    expect(terms).toContain('sell or transfer Alex');
+    // Rights already given under the AGPL-3.0 can't be taken back.
+    expect(terms).toContain('stay available to you under that license');
   });
 
   it('renders headings, lists and links, and never raw HTML', () => {

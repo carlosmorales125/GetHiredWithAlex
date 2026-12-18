@@ -3,10 +3,8 @@ title: 'Privacy Policy'
 version: '2026-12-16'
 effective_date: '2026-12-16'
 summary: 'First version.'
-draft: true
+draft: false
 ---
-
-> **DRAFT: needs legal review.** This text hasn't been reviewed by a lawyer yet.
 
 This policy explains what happens to your information when you use the Alex desktop app ("Alex") and the website GetHiredWithAlex.com. Both are made by **Quanhex LLC** ("Quanhex", "we", "us"), Roswell, Georgia, USA.
 

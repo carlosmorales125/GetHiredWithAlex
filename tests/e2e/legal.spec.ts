@@ -28,7 +28,7 @@ test('asks to accept the User Agreement before anything else, and again when it 
   // The text can be read first, in English, marked as such.
   await page.getByRole('button', { name: 'Read the User Agreement' }).click();
   await expect(page.getByRole('heading', { level: 1, name: 'User Agreement' })).toBeFocused();
-  await expect(page.locator('article[lang=en]')).toContainText('DRAFT: needs legal review');
+  await expect(page.locator('article[lang=en]')).not.toContainText('DRAFT');
   await expect(page.locator('article[lang=en]')).toContainText('GNU Affero General Public License');
   expect(await violationsOn(page)).toEqual([]);
   await page.getByRole('button', { name: 'Back' }).first().click();
@@ -47,7 +47,7 @@ test('asks to accept the User Agreement before anything else, and again when it 
   await expect(
     third.page.getByRole('heading', { level: 1, name: 'The User Agreement has changed' }),
   ).toBeVisible();
-  await expect(third.page.getByText('First version.')).toBeVisible();
+  await expect(third.page.getByText('We may change this agreement at any time', { exact: false })).toBeVisible();
   await third.page
     .getByRole('checkbox', { name: 'I have read and accept the User Agreement' })
     .check();

@@ -1,18 +1,18 @@
 ---
 title: 'User Agreement'
-version: '2026-12-16'
-effective_date: '2026-12-16'
-summary: 'First version.'
-draft: true
+version: '2026-12-18'
+effective_date: '2026-12-18'
+summary: 'We may change this agreement at any time, and Quanhex may sell Alex or release future versions under another license, including as closed source.'
+draft: false
 ---
-
-> **DRAFT: needs legal review.** This text hasn't been reviewed by a lawyer yet.
 
 This User Agreement is between you and **Quanhex LLC** ("Quanhex", "we", "us"), Roswell, Georgia, USA. It covers the Alex desktop app ("Alex") and the website GetHiredWithAlex.com. By using Alex you agree to it. If you don't agree, don't use Alex.
 
 ## 1. The software and its license
 
 Alex is free and open source. Its code is licensed under the **GNU Affero General Public License, version 3** (AGPL-3.0). That license gives you rights to use, study, change and share the code, and it comes with Alex in the file `LICENSE`. Where this agreement and the AGPL-3.0 differ about the code itself, the AGPL-3.0 wins. This agreement adds the rules for using Alex and our services; it never takes away a right the AGPL-3.0 gives you.
+
+Quanhex owns the copyright in Alex. We may release future versions of Alex under a different license, including as closed-source software, and we may sell or transfer Alex, its code, its name and this agreement to another company. Versions we have already released under the AGPL-3.0 stay available to you under that license.
 
 Alex is provided **"as is"**, without warranty of any kind, as the AGPL-3.0 also says.
 
@@ -55,7 +55,7 @@ Some places don't allow these limits, so some of them may not apply to you.
 
 ## 9. Changes to this agreement
 
-We may change this agreement. Each version has a date at the top. When it changes, Alex shows you a summary of the change and asks you to accept the new version before you go on. If you don't accept it, stop using Alex.
+We may change this agreement at any time and in any way, including replacing it with a different agreement. Each version has a date at the top. When it changes, Alex shows you a summary of the change and asks you to accept the new version before you go on. If you don't accept it, stop using Alex.
 
 ## 10. Governing law
 

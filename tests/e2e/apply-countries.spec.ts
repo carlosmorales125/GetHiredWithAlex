@@ -316,6 +316,37 @@ const chineseJob = JSON.stringify({
   location: 'Shanghai',
 });
 
+/**
+ * Someone in Tampines with a block number, street, unit and postal code, a Singapore mobile, the
+ * pay wanted, and US equal-opportunity answers once saved, which a Singapore form never gets.
+ */
+const singaporeanProfile = [
+  { kind: 'person', data: { firstName: 'Wei Ming', lastName: 'Tan' } },
+  { kind: 'email', data: { address: 'weiming.tan@example.com', primary: true } },
+  { kind: 'phone', data: { number: '+65 9123 4567', primary: true } },
+  {
+    kind: 'address',
+    data: {
+      street: 'Tampines Street 11',
+      number: '123',
+      unit: '#05-123',
+      postalCode: '521123',
+      country: 'SG',
+    },
+  },
+  {
+    kind: 'availability',
+    data: { salaryAmount: 7000, salaryCurrency: 'SGD', salaryPeriod: 'month' },
+  },
+  { kind: 'eeo', data: { gender: 'male', ethnicity: 'asian' } },
+];
+
+const singaporeanJob = JSON.stringify({
+  ...JSON.parse(acmeJob),
+  company: 'Acme Singapore',
+  location: 'Singapore',
+});
+
 /** Your details, a resume, a job in another country, and its documents approved. */
 async function documentsApproved(
   page: Page,
@@ -354,6 +385,7 @@ const vietnam = { profile: vietnameseProfile, job: vietnameseJob, code: 'vn' };
 const pakistan = { profile: pakistaniProfile, job: pakistaniJob, code: 'pk' };
 const bangladesh = { profile: bangladeshiProfile, job: bangladeshiJob, code: 'bd' };
 const china = { profile: chineseProfile, job: chineseJob, code: 'cn' };
+const singapore = { profile: singaporeanProfile, job: singaporeanJob, code: 'sg' };
 
 test.describe('Japan', () => {
   test('fills a Japanese form and leaves ID and sensitive fields', async ({ launch }) => {
@@ -1082,6 +1114,78 @@ test.describe('China', () => {
     expect(site.state.forms.cn.huji).toContain('杭州市');
     expect(site.state.forms.cn.huji).not.toContain('浦东');
     expect(site.state.forms.cn.shouji?.replace(/\D/g, '')).toContain('13800138000');
+    expect(site.state.submitted).toBe(false);
+    // Nothing was drafted, so no model saw the form.
+    expect(models.chats.length - before).toBe(0);
+  });
+});
+
+test.describe('Singapore', () => {
+  test('fills the address in its parts and leaves the NRIC, race, religion and residency', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    // No reputable source says Singapore employers expect a photo or date of birth: no note.
+    await documentsApproved(page, singapore, async () => {
+      await expect(page.getByTestId('country-conventions')).toHaveCount(0);
+    });
+    const before = models.chats.length;
+    const apply = page.getByRole('region', { name: 'Apply' });
+    await apply.getByRole('button', { name: 'Apply for this job' }).click();
+    await apply.getByRole('button', { name: 'Fill it for me' }).click();
+
+    await expect(apply).toContainText('Alex stopped before sending.', { timeout: 120_000 });
+    const table = apply.getByRole('table');
+    for (const value of [
+      'Wei Ming Tan',
+      'weiming.tan@example.com',
+      'Tampines Street 11',
+      '#05-123',
+      '521123',
+      '7000',
+    ]) {
+      await expect(table).toContainText(value);
+    }
+    const yourself = apply.getByRole('list', { name: 'Fill these in yourself before you send' });
+    await expect(yourself.getByRole('listitem')).toHaveText([
+      'NRIC/FIN',
+      'Race',
+      'Religion',
+      'Date of Birth',
+      'Residential Status',
+    ]);
+    for (const theme of ['light', 'dark'] as const) {
+      await showTheme(page, theme);
+      expect(await violationsOn(page), theme).toEqual([]);
+    }
+    await page.evaluate(() => window.api.settings.set({ ui_language: 'ar' }));
+    await expect.poll(() => page.evaluate(() => document.documentElement.dir)).toBe('rtl');
+    await expect(
+      page.getByRole('main').getByRole('listitem').filter({ hasText: 'NRIC/FIN' }),
+    ).toBeVisible();
+    for (const theme of ['light', 'dark'] as const) {
+      await showTheme(page, theme);
+      expect(await violationsOn(page), `${theme}, right to left`).toEqual([]);
+    }
+
+    // What the form in the browser holds: the block, street, unit and postal code apart, the pay
+    // wanted, and nothing for the person's own; the US answers never reach a Singapore form.
+    await expect.poll(() => site.state.forms.sg.salary).toBe('7000');
+    expect(site.state.forms.sg).toMatchObject({
+      name: 'Wei Ming Tan',
+      email: 'weiming.tan@example.com',
+      block: '123',
+      street: 'Tampines Street 11',
+      unit: '#05-123',
+      postal: '521123',
+      nric: '',
+      race: '',
+      religion: '',
+      dob: '',
+      residency: '',
+    });
+    expect(site.state.forms.sg.mobile?.replace(/\D/g, '')).toContain('91234567');
     expect(site.state.submitted).toBe(false);
     // Nothing was drafted, so no model saw the form.
     expect(models.chats.length - before).toBe(0);

@@ -257,6 +257,7 @@ Blog posts for GetHiredWithAlex.com are usually written by Claude on request ("w
 - Tell Carlos the post's URL path (`/blog/<slug>`) and summarize it in two or three lines.
 
 ## Workflow
+- **Release notes:** every change a person using Alex would notice gets a plain-English line in `docs/release-notes/next.md` in the same change (the site's Changelog shows the GitHub release notes, which come from that file). Every new country gets its blog post (`alex-in-<country>`, a draft until its release), and each country post's "What's next" stays true.
 - Work one milestone at a time, task by task. After each task run lint, typecheck and the relevant tests.
 - Before using a library API or a `@playwright/mcp` flag, check the installed version's docs or `--help`; don't rely on memory.
 - Keep cross-platform in mind: use `path.join`, `app.getPath`, no shell-specific commands, test file paths with spaces.

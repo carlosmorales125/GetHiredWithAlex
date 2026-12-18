@@ -283,7 +283,10 @@ export function namesFamilyMember(label: string): boolean {
 const EMERGENCY_WORDS: readonly string[] = [
   'emergency contact',
   'emergency contacts',
+  'emergency phone',
+  'emergency number',
   'in case of emergency',
+  'in an emergency',
   'contacto de emergencia',
   'contacto en caso de emergencia',
   "contact d'urgence",

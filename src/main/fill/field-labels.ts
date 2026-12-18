@@ -1660,12 +1660,43 @@ const OTHER_PARTY_WORDS: readonly string[] = [
   '证明人',
 ];
 
-const otherPartyWords = [...new Set(OTHER_PARTY_WORDS.map(normalizeLabel))].filter(Boolean);
+/** The other-party words and the words for a family member (`FAMILY_WORDS`), normalized. */
+const otherPartyWords = [
+  ...new Set([...OTHER_PARTY_WORDS, ...FAMILY_WORDS].map(normalizeLabel)),
+].filter(Boolean);
 
-/** Whether a normalized name label names someone else or an organization ("Company name"). */
+/**
+ * Whether a normalized label names someone else, a family member or an organization ("Company
+ * name", "Reference email", "Spouse's phone", 公司地址).
+ */
 function namesOtherParty(text: string): boolean {
   return otherPartyWords.some((word) => holds(text, word));
 }
+
+/**
+ * The fields filled from the person's own details: their names, email, phone, address and links.
+ * A label for one of them that names someone else or an organization ("Company address",
+ * "Supervisor phone", 父亲电话) asks for that party's, never the person's own. Fields whose own
+ * labels name an organization, such as the current employer or the school ("Institution"), are
+ * not among them.
+ */
+const OWN_KEYS: ReadonlySet<FieldKey> = new Set([
+  ...NAME_KEYS,
+  'email',
+  'phone',
+  'street',
+  'streetNumber',
+  'unit',
+  'registeredAddress',
+  'area',
+  'city',
+  'region',
+  'postalCode',
+  'country',
+  'linkedin',
+  'github',
+  'website',
+]);
 
 /**
  * What a form field asks for, by its label, so Alex can fill it: in the page's language first,
@@ -1676,8 +1707,8 @@ function namesOtherParty(text: string): boolean {
  */
 export function labelKey(label: string, language: LanguageCode = 'en'): FieldKey | null {
   const key = nameKeyOrOther(label, language);
-  // "Company name", "Emergency contact name": a name, but never the person's own.
-  return key && NAME_KEYS.has(key) && namesOtherParty(normalizeLabel(label)) ? null : key;
+  // "Company name", "Reference email", "Spouse's phone": never the person's own.
+  return key && OWN_KEYS.has(key) && namesOtherParty(normalizeLabel(label)) ? null : key;
 }
 
 function nameKeyOrOther(label: string, language: LanguageCode): FieldKey | null {

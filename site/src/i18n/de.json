@@ -1,15 +1,15 @@
 {
   "meta": {
     "title": "{page} | Alex",
-    "homeTitle": "Alex: passende Bewerbungen, privat von Grund auf",
-    "description": "Alex ist eine kostenlose Open-Source-Desktop-App, die Lebenslauf und Anschreiben mit KI auf jede Stelle zuschneidet – auf Ihrem Computer, ohne etwas zu erfinden.",
-    "ogAlt": "Alex: passende Bewerbungen, privat von Grund auf"
+    "homeTitle": "Alex: kostenlose KI-Hilfe für Ihre Bewerbungen",
+    "description": "Alex ist eine kostenlose Open-Source-App, die Lebenslauf und Anschreiben mit KI an jede Stelle anpasst. Nutzen Sie kostenlose KI-Modelle auf Ihrem PC.",
+    "ogAlt": "Alex: kostenlose KI-Hilfe für Ihre Bewerbungen"
   },
   "nav": {
     "skip": "Zum Inhalt springen",
     "label": "Hauptmenü",
     "home": "Startseite von Alex",
-    "privacy": "Datenschutz von Grund auf",
+    "privacy": "Datenschutz",
     "download": "Herunterladen",
     "faq": "Häufige Fragen",
     "blog": "Blog",
@@ -34,8 +34,8 @@
     "copyright": "© {year} Quanhex LLC"
   },
   "home": {
-    "title": "Bewerben Sie sich mit einem Lebenslauf, der zu jeder Stelle passt.",
-    "lead": "Alex passt Ihren Lebenslauf und Ihr Anschreiben an jede Stelle an, die Sie hinzufügen – nur mit dem, was über Sie wahr ist. Alex läuft auf Ihrem Computer, mit der KI Ihrer Wahl, und ist kostenlos.",
+    "title": "Kostenlose KI-Hilfe für jede Bewerbung.",
+    "lead": "Alex passt Ihren Lebenslauf und Ihr Anschreiben an jede Stelle an – nur mit dem, was über Sie wahr ist – und kann das Bewerbungsformular für Sie ausfüllen, damit Sie es prüfen. Die App ist kostenlos und Open Source, und mit KI-Modellen auf Ihrem eigenen Computer kostet auch die KI nichts.",
     "download": "Alex herunterladen",
     "privacyLink": "So schützt Alex Ihre Privatsphäre",
     "platforms": "Kostenlos und Open Source, für Windows, macOS und Linux.",
@@ -65,25 +65,18 @@
       "fiveText": "Senden Sie die Bewerbung selbst ab, oder lassen Sie den optionalen Browser-Agenten das Formular ausfüllen. So oder so klicken Sie auf „Absenden“."
     },
     "private": {
-      "title": "Datenschutz von Grund auf",
-      "dataTitle": "Ihre Daten bleiben auf Ihrem Computer",
-      "dataText": "Ihre Lebensläufe, Angaben und Bewerbungen werden auf Ihrem Computer gespeichert, in einer verschlüsselten Datenbank. Quanhex erhält sie nie.",
-      "localTitle": "Jede Aufgabe auf Ihrem Computer ausführen",
-      "localText": "Mit lokalen KI-Modellen in Ollama oder LM Studio verlässt nichts, was Sie schreiben, Ihren Computer.",
-      "placeholdersTitle": "Die KI sieht Platzhalter, nicht Ihre Kontaktdaten",
-      "placeholdersText": "Telefon, E-Mail, Adresse und die Kontaktdaten Ihrer Referenzen aus „Ihre Angaben“ sowie Ihre Antworten zur Chancengleichheit werden auf Ihrem Computer eingesetzt und nie an eine KI gesendet. Auch die Kontaktdaten in Ihrem Lebenslauf entfernt Alex, soweit Alex sie findet; die Regeln dafür können manche übersehen.",
+      "title": "Ihre Daten bleiben Ihre Daten",
+      "dataTitle": "Auf Ihrem Computer gespeichert",
+      "dataText": "Ihre Lebensläufe, Angaben und Bewerbungen werden auf Ihrem Computer gespeichert, in einer verschlüsselten Datenbank (unter Linux, wenn ein Schlüsselbund eingerichtet ist). Quanhex erhält sie nie.",
+      "placeholdersTitle": "Online-KI sieht Platzhalter",
+      "placeholdersText": "Mit einem KI-Dienst im Internet gehen Ihr Lebenslauf und die Stelle an diesen Dienst. Telefon, E-Mail, Adresse und Ihre Antworten zur Chancengleichheit aus „Ihre Angaben“ nie: Alex setzt sie auf Ihrem Computer ein. Außerdem entfernt Alex die Kontaktdaten, die Alex in Ihrem Lebenslauf findet; die Regeln dafür können manche übersehen.",
       "accountTitle": "Kein Konto, kein Tracking",
-      "accountText": "Keine Registrierung, keine Analysen und keine Telemetrie – weder in der App noch auf dieser Website.",
-      "more": "Lesen Sie, wie Alex mit Ihren Daten umgeht"
+      "accountText": "Keine Registrierung, keine Analysen und keine Telemetrie – weder in der App noch auf dieser Website."
     },
     "honest": {
       "title": "Alex erfindet nichts",
       "text": "Alex darf umformulieren, umstellen und hervorheben, erfindet aber nie Arbeitgeber, Positionen, Zeitangaben, Abschlüsse, Fähigkeiten oder Zahlen. Code prüft jedes Dokument anhand Ihres Lebenslaufs und schickt Namen und Zahlen zurück, die dort nicht zu finden sind. Alex rät nie eine Antwort in einem Formular und sendet nie eine Bewerbung für Sie ab.",
       "note": "KI-Modelle machen trotzdem Fehler, besonders kleine. Lesen Sie jedes Dokument, bevor Sie es senden."
-    },
-    "choice": {
-      "title": "Ihre KI, Ihre Wahl",
-      "text": "Nutzen Sie kostenlose oder kostenpflichtige Modelle über Ihr eigenes OpenRouter-Konto, Modelle auf Ihrem Computer oder eine Mischung, Aufgabe für Aufgabe. Sie bezahlen den Anbieter direkt, und Alex schlägt nichts auf."
     },
     "languages": {
       "title": "In 18 Sprachen",
@@ -91,8 +84,19 @@
     },
     "support": {
       "title": "Kostenlos und getragen von den Menschen, die Alex nutzen",
-      "text": "Alex hat keine Werbung, keine Abos und keine kostenpflichtigen Funktionen. Wenn Alex Ihnen hilft, können Sie Alex mit einem Trinkgeld unterstützen.",
+      "text": "In Alex gibt es nichts zu kaufen. Wenn Alex Ihnen hilft, können Sie Alex mit einem Trinkgeld unterstützen.",
       "button": "Alex unterstützen"
+    },
+    "howLink": "So funktioniert es",
+    "free": {
+      "title": "Kostenlos nutzbar – und auch die KI kann kostenlos sein",
+      "appTitle": "Die App ist kostenlos",
+      "appText": "Kein Preis, kein Abo, keine Werbung und keine kostenpflichtigen Funktionen. Alex ist Open Source, also kann jeder den Code lesen.",
+      "aiTitle": "Die KI kann nichts kosten",
+      "aiText": "Nutzen Sie kostenlose KI-Modelle auf Ihrem eigenen Computer mit Ollama oder LM Studio – ohne Kosten pro Nutzung und ohne Tageslimit. Dafür braucht es einen leistungsfähigen Computer; ein Gaming-PC eignet sich gut. Oder nutzen Sie die kostenlosen Modelle bei OpenRouter, die ein Tageslimit haben. Kostenpflichtige Modelle sind optional: Sie bezahlen den Anbieter direkt, und Alex schlägt nichts auf.",
+      "gamingLink": "Ihren Gaming-PC für Alex nutzen",
+      "privateTitle": "Privat mit KI auf Ihrem Computer",
+      "privateText": "Wenn die KI-Modelle auf Ihrem eigenen Computer laufen, verlässt nichts, was Sie schreiben, Ihren Computer. Ihr Lebenslauf und Ihre Anschreiben gehen erst hinaus, wenn Sie sich bewerben."
     }
   },
   "pbd": {

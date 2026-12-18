@@ -14,8 +14,8 @@ const { i18n, path, languagePath } = Astro.props;
 const { t, code } = i18n;
 const hasPosts = (await getCollection('blog', ({ data }) => !data.draft)).length > 0;
 const links: [string, Key][] = [
-  ['/privacy-by-design', 'nav.privacy'],
   ['/download', 'nav.download'],
+  ['/privacy-by-design', 'nav.privacy'],
   ['/faq', 'nav.faq'],
   ...(hasPosts ? ([['/blog', 'nav.blog']] as [string, Key][]) : []),
   ['/support', 'nav.support'],

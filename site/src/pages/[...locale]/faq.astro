@@ -1,4 +1,6 @@
 ---
+import { Image } from 'astro:assets';
+import art from '../../assets/marketing/FAQ.png';
 import Base from '../../layouts/Base.astro';
 import { codeOfSlug, languagePaths, localePath } from '../../i18n/languages';
 import { translator, type Key } from '../../i18n';
@@ -31,6 +33,14 @@ const tags = {
 
 <Base i18n={i18n} path="/faq" title={t('faq.title')} description={t('faq.lead')}>
   <article class="wrap prose-page">
+    <Image
+      src={art}
+      alt=""
+      class="wide-art square-art"
+      widths={[256, 512]}
+      sizes="16rem"
+      loading="eager"
+    />
     <h1>{t('faq.title')}</h1>
     <p class="lead">{t('faq.lead')}</p>
     {

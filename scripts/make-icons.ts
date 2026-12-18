@@ -5,7 +5,10 @@ import { dirname, join } from 'node:path';
 import { renderIcons } from './lib/icons';
 
 const root = join(import.meta.dirname, '..');
-const files = renderIcons(readFileSync(join(root, 'build/icon.svg')));
+const files = renderIcons(
+  readFileSync(join(root, 'build/icon.svg')),
+  readFileSync(join(root, 'site/public/favicon.svg')),
+);
 for (const [path, png] of Object.entries(files)) {
   mkdirSync(dirname(join(root, path)), { recursive: true });
   writeFileSync(join(root, path), png);

@@ -1,11 +1,17 @@
 ---
+import { Image } from 'astro:assets';
+import alex from '../../assets/marketing/homepage.png';
+import interview from '../../assets/marketing/homepage-2.png';
 import Base from '../../layouts/Base.astro';
 import { codeOfSlug, languagePaths, localePath } from '../../i18n/languages';
 import { translator, type Key } from '../../i18n';
+import { postsFor } from '../../lib/blog';
 
 export const getStaticPaths = languagePaths;
 const i18n = translator(codeOfSlug(Astro.params.locale));
 const { t, code } = i18n;
+// Linked only while the post is published, so the home page never points at a missing page.
+const gamingPost = (await postsFor(code)).some((shown) => shown.slug === 'gaming-pc-ai-worker');
 
 const requirements: { name: Key; note: Key; found: boolean }[] = [
   { name: 'home.example.requirement1', note: 'home.example.found1', found: true },
@@ -21,7 +27,6 @@ const steps: [Key, Key][] = [
 ];
 const privacy: [Key, Key][] = [
   ['home.private.dataTitle', 'home.private.dataText'],
-  ['home.private.localTitle', 'home.private.localText'],
   ['home.private.placeholdersTitle', 'home.private.placeholdersText'],
   ['home.private.accountTitle', 'home.private.accountText'],
 ];
@@ -34,11 +39,13 @@ const privacy: [Key, Key][] = [
       <p class="lead">{t('home.lead')}</p>
       <p class="actions">
         <a class="button primary" href={localePath(code, '/download')}>{t('home.download')}</a>
-        <a class="button" href={localePath(code, '/privacy-by-design')}>{t('home.privacyLink')}</a>
+        <a class="button" href="#steps-title">{t('home.howLink')}</a>
       </p>
       <p class="small">{t('home.platforms')}</p>
     </div>
-    <figure class="sheet" aria-labelledby="example-caption">
+    <div class="hero-art">
+      <Image src={alex} alt="" class="hero-alex" widths={[192, 384]} sizes="12rem" loading="eager" />
+      <figure class="sheet" aria-labelledby="example-caption">
       <p class="sheet-job" dir="auto">{t('home.example.job')}</p>
       <ul class="checks">
         {
@@ -51,19 +58,49 @@ const privacy: [Key, Key][] = [
                   <path d="M12 6v8M12 18h.01" />
                 )}
               </svg>
-              <span class="visually-hidden">
-                {t(requirement.found ? 'home.example.foundLabel' : 'home.example.missingLabel')}:
-              </span>
               <span>
-                <strong>{t(requirement.name)}</strong>
+                <strong>
+                  <span class="check-label">
+                    {t(requirement.found ? 'home.example.foundLabel' : 'home.example.missingLabel')}:
+                  </span>{' '}
+                  {t(requirement.name)}
+                </strong>
                 <span class="check-note">{t(requirement.note)}</span>
               </span>
             </li>
           ))
         }
       </ul>
-      <figcaption id="example-caption">{t('home.example.caption')}</figcaption>
-    </figure>
+        <figcaption id="example-caption">{t('home.example.caption')}</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="free" aria-labelledby="free-title">
+    <div class="wrap">
+      <h2 id="free-title">{t('home.free.title')}</h2>
+      <ul class="points three">
+        <li>
+          <h3>{t('home.free.appTitle')}</h3>
+          <p>{t('home.free.appText')}</p>
+        </li>
+        <li>
+          <h3>{t('home.free.aiTitle')}</h3>
+          <p>{t('home.free.aiText')}</p>
+          {
+            gamingPost && (
+              <p>
+                <a href={localePath(code, '/blog/gaming-pc-ai-worker')}>{t('home.free.gamingLink')}</a>
+              </p>
+            )
+          }
+        </li>
+        <li>
+          <h3>{t('home.free.privateTitle')}</h3>
+          <p>{t('home.free.privateText')}</p>
+        </li>
+      </ul>
+    </div>
   </section>
 
   <section class="wrap band" aria-labelledby="steps-title">
@@ -78,27 +115,13 @@ const privacy: [Key, Key][] = [
         ))
       }
     </ol>
-  </section>
-
-  <section class="private" aria-labelledby="private-title">
-    <div class="wrap">
-      <h2 id="private-title">{t('home.private.title')}</h2>
-      <ul class="points">
-        {
-          privacy.map(([title, text]) => (
-            <li>
-              <h3>{t(title)}</h3>
-              <p>{t(text)}</p>
-            </li>
-          ))
-        }
-      </ul>
-      <p>
-        <a class="button on-dark" href={localePath(code, '/privacy-by-design')}>
-          {t('home.private.more')}
-        </a>
-      </p>
-    </div>
+    <Image
+      src={interview}
+      alt=""
+      class="scene"
+      widths={[672, 1344]}
+      sizes="(min-width: 48rem) 42rem, 100vw"
+    />
   </section>
 
   <section class="wrap band two" aria-labelledby="honest-title">
@@ -108,11 +131,26 @@ const privacy: [Key, Key][] = [
       <p class="note">{t('home.honest.note')}</p>
     </div>
     <div>
-      <h2>{t('home.choice.title')}</h2>
-      <p>{t('home.choice.text')}</p>
       <h2>{t('home.languages.title')}</h2>
       <p>{t('home.languages.text')}</p>
     </div>
+  </section>
+
+  <section class="wrap band" aria-labelledby="private-title">
+    <h2 id="private-title">{t('home.private.title')}</h2>
+    <ul class="points three">
+      {
+        privacy.map(([title, text]) => (
+          <li>
+            <h3>{t(title)}</h3>
+            <p>{t(text)}</p>
+          </li>
+        ))
+      }
+    </ul>
+    <p>
+      <a class="button" href={localePath(code, '/privacy-by-design')}>{t('home.privacyLink')}</a>
+    </p>
   </section>
 
   <section class="wrap band support-band" aria-labelledby="support-title">

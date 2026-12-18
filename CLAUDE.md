@@ -145,7 +145,7 @@ Electron + electron-vite, TypeScript (strict), React, Tailwind, shadcn/ui (Radix
 - `src/shared/`: zod schemas and the IPC contract, imported by both sides.
 - `src/renderer/`: React UI. No Node APIs here.
 - `src/renderer/src/locales/<code>/`: translations; English (`en`) is the source of truth.
-- `src/renderer/src/styles/tokens.css`: light, dark and high-contrast color tokens.
+- `src/renderer/src/styles/tokens.css`: the app's light, dark and high-contrast color tokens (the site has its own, see "Brand colors").
 - `legal/`: User Agreement and Privacy Policy (Markdown with version front matter), the single source for both the app and the site. Never edit legal text in two places.
 - `site/`: Astro marketing site for GetHiredWithAlex.com (downloads, FAQ, legal pages, blog). Same accessibility rules as the app. Blog posts: `site/src/content/blog/<code>/<slug>.md`, images in `site/src/assets/blog/<slug>/` (see "Writing blog posts").
 - `tests/fixtures/`: sample resumes, saved job pages, and the mock ATS site for agent tests.
@@ -182,6 +182,39 @@ Electron + electron-vite, TypeScript (strict), React, Tailwind, shadcn/ui (Radix
 15. **Accessibility is part of done:** semantic elements, labeled inputs, visible focus, keyboard support, live-region announcements for async results, no color-only meaning, target size at least 24px. Each new screen needs an axe check in E2E that passes in light, dark and RTL.
 16. **Sizes in `rem`**, never fixed `px` for text or containers that hold text, so the 100–200% font scale works. Colors come only from theme tokens; never hard-code hex values in components.
 17. Unit tests mock the LLM and MCP. Real-model tests are opt-in (`RUN_LIVE_TESTS=1`) and never run in CI by default.
+
+## Brand colors (marketing site)
+The site (`site/`) has its own palette, "Robot C: royal blue + lavender", in `site/src/styles/tokens.css`, checked by `tests/unit/site-tokens.test.ts`. It comes from Alex's mascot: a friendly floating robot with a white body, a deep navy visor, cyan eyes and chest core, and royal blue ear pods. The old cobalt (`#2a3fb4`) and yellow highlighter (`#ffe45c`) look is retired on the site.
+
+| Token | Light | Dark |
+|---|---|---|
+| --background | #f3f2f8 | #14132a |
+| --card | #ffffff | #201f3d |
+| --foreground | #1b1a3a | #f0eff9 |
+| --muted-foreground | #52516c | #bdbbd6 |
+| --border | #d9d7e6 | #3a385e |
+| --input | #75738f | #8f8dae |
+| --primary | #3346a8 | #b3bdff |
+| --primary-hover | #27378a | #ccd3ff |
+| --primary-foreground | #ffffff | #14132a |
+| --accent | #24225e | #5fd6f2 |
+| --accent-foreground | #ffffff | #14132a |
+| --highlight | #e4e1f3 | #2e2b57 |
+| --highlight-foreground | #1b1a3a | #f0eff9 |
+| --success | #1f6b3e | #86d9a8 |
+| --warning | #7a5200 | #f2c46b |
+| --destructive | #b0182c | #ffb1b8 |
+| --ring | #3346a8 | #b3bdff |
+| --brand-tile | #3346a8 | #3346a8 |
+| --mascot-cyan (logo and illustrations only, never text) | #2fbde6 | #5fd6f2 |
+
+- `--accent` (with `--accent-foreground`) for small brand marks: highlighted words in headings, the numbered step circles, the current page's underline, note borders. `--primary` for buttons and links.
+- `--warning`, not `--destructive`, for "Missing" items in the fit-check example, always with its icon and the visible "Missing:" label.
+- High contrast keeps its own palettes (7:1 for text): light sets `--primary` and `--ring` to `#1f2a7a`, dark sets `--primary` to `#c9d0ff`; the rest is unchanged.
+- No hard-coded colors in components; where a token can't be used (favicon, the `og.png` card drawn by `pnpm icons`, the theme-color meta tag: `#f3f2f8` light, `#14132a` dark), use these values.
+- Logo and pictures: the header logo is Alex's head (`site/src/assets/brand/alex-logo.svg`, inlined by `Brand.astro`); the tab icon is a simpler head (`site/public/favicon.svg`), from which `pnpm icons` draws `apple-touch-icon.png` and `favicon-48.png`. Page pictures are in `site/src/assets/marketing/` (the home page's two, and one above the title of Download, FAQ, Privacy by design, Blog and Support); they are decorative (`alt=""`). The link preview card (`og.png`) still shows the app's "A".
+- Hyphens only for German and Russian (`:lang(de)`, `:lang(ru)`); every other language wraps between words.
+- The desktop app's colors are separate and unchanged (`src/renderer/src/styles/tokens.css`, `tests/unit/tokens.test.ts`), and so is the app icon (`build/icon.svg`).
 
 ## Writing blog posts
 Blog posts for GetHiredWithAlex.com are usually written by Claude on request ("write a blog post about…"). Follow these steps every time.

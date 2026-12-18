@@ -1,15 +1,15 @@
 {
   "meta": {
     "title": "{page} | Alex",
-    "homeTitle": "Alex: tailored job applications, private by design",
-    "description": "Alex is a free, open-source desktop app that tailors your resume and cover letter to each job with AI, on your computer, without making things up.",
-    "ogAlt": "Alex: tailored job applications, private by design"
+    "homeTitle": "Alex: a free AI helper for your job applications",
+    "description": "Alex is a free, open-source desktop app that tailors your resume and cover letter to each job with AI. Use free AI models on your own computer.",
+    "ogAlt": "Alex: a free AI helper for your job applications"
   },
   "nav": {
     "skip": "Skip to content",
     "label": "Main",
     "home": "Alex home",
-    "privacy": "Privacy by design",
+    "privacy": "Privacy",
     "download": "Download",
     "faq": "FAQ",
     "blog": "Blog",
@@ -34,10 +34,10 @@
     "copyright": "© {year} Quanhex LLC"
   },
   "home": {
-    "title": "Apply with a resume that fits each job.",
-    "lead": "Alex tailors your resume and cover letter to every job you add, using only what's true about you. It runs on your computer, with the AI you choose, and it's free.",
+    "title": "A free AI helper for every job you apply to.",
+    "lead": "Alex tailors your resume and cover letter to each job, using only what's true about you, and can fill in the application form for you to check. The app is free and open source, and with AI models on your own computer, the AI costs nothing either.",
     "download": "Download Alex",
-    "privacyLink": "How Alex protects your privacy",
+    "howLink": "See how it works",
     "platforms": "Free and open source, for Windows, macOS and Linux.",
     "example": {
       "caption": "An example of Alex's fit check, before it writes anything.",
@@ -50,6 +50,16 @@
       "missing3": "Not in your resume. Add it, or pick another resume.",
       "foundLabel": "Found",
       "missingLabel": "Missing"
+    },
+    "free": {
+      "title": "Free to use, and the AI can be free too",
+      "appTitle": "The app is free",
+      "appText": "No price, no subscription, no ads and no paid features. Alex is open source, so anyone can read its code.",
+      "aiTitle": "The AI can cost nothing",
+      "aiText": "Run free AI models on your own computer with Ollama or LM Studio, with no cost per use and no daily limit. They need a capable computer, and a gaming PC works well. Or use the free models on OpenRouter, which have a daily limit. Paid models are optional: you pay the provider directly, and Alex adds nothing on top.",
+      "gamingLink": "Use your gaming PC for Alex",
+      "privateTitle": "Private with AI on your computer",
+      "privateText": "When the AI models run on your own computer, nothing you write leaves it. Your resume and letters go out only when you apply."
     },
     "steps": {
       "title": "From job posting to application",
@@ -64,34 +74,28 @@
       "five": "Apply",
       "fiveText": "Send the application yourself, or let the optional browser agent fill in the form. Either way, you click Submit."
     },
-    "private": {
-      "title": "Private by design",
-      "dataTitle": "Your data stays on your computer",
-      "dataText": "Your resumes, details and applications are stored on your computer, in an encrypted database. Quanhex never receives them.",
-      "localTitle": "Run every task on your computer",
-      "localText": "With local AI models in Ollama or LM Studio, nothing you write leaves your computer.",
-      "placeholdersTitle": "The AI sees placeholders, not your contact details",
-      "placeholdersText": "The phone, email, address and references' contact details in Your details, and your equal-opportunity answers, are filled in on your computer, never sent to an AI. Alex also removes the contact details it finds in your resume, though its rules can miss some.",
-      "accountTitle": "No account, no tracking",
-      "accountText": "No sign-up, no analytics and no telemetry, in the app or on this site.",
-      "more": "Read how Alex handles your data"
-    },
     "honest": {
       "title": "It won't make things up",
       "text": "Alex may rephrase, reorder and emphasize, but it never invents employers, titles, dates, degrees, skills or numbers. Code checks every document against your resume and sends back names and numbers it can't find there. Alex never guesses an answer on a form, and it never submits an application for you.",
       "note": "AI models still make mistakes, especially small ones. Read every document before you send it."
     },
-    "choice": {
-      "title": "Your AI, your choice",
-      "text": "Use free or paid models through your own OpenRouter account, models on your computer, or a mix, task by task. You pay the provider directly, and Alex adds nothing on top."
-    },
     "languages": {
       "title": "In 18 languages",
       "text": "Alex and this site speak 18 languages, including Arabic and Urdu written right to left. Alex can write your documents in any of them. Form filling works in the United States, India, Japan, Brazil, Egypt, Indonesia and Vietnam so far, with more countries coming."
     },
+    "private": {
+      "title": "Your data stays yours",
+      "dataTitle": "Kept on your computer",
+      "dataText": "Your resumes, details and applications are stored on your computer, in an encrypted database (on Linux, when a keyring is set up). Quanhex never receives them.",
+      "placeholdersTitle": "Online AI sees placeholders",
+      "placeholdersText": "With an AI service on the internet, your resume and the job go to that service. Your phone, email, address and equal-opportunity answers from Your details never do: Alex fills them in on your computer. It also removes the contact details it finds in your resume, though its rules can miss some.",
+      "accountTitle": "No account, no tracking",
+      "accountText": "No sign-up, no analytics and no telemetry, in the app or on this site."
+    },
+    "privacyLink": "How Alex protects your privacy",
     "support": {
       "title": "Free, and supported by people who use it",
-      "text": "Alex has no ads, no subscriptions and no paid features. If it helps you, you can support Alex with a tip.",
+      "text": "There's nothing to buy in Alex. If it helps you, you can support Alex with a tip.",
       "button": "Support Alex"
     }
   },

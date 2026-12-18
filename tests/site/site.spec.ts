@@ -102,7 +102,8 @@ test.describe('every page in every language', () => {
     for (const file of pages) {
       const html = read(file);
       for (const [image] of html.matchAll(/<img\b[^>]*>/g)) {
-        expect(image, addressOf(file)).toMatch(/\salt="/);
+        // `alt` with a text, or a bare `alt` (the built form of alt="") for a decorative picture.
+        expect(image, addressOf(file)).toMatch(/\salt(="|[\s>])/);
       }
       expect(html.match(/<h1\b/g)?.length, addressOf(file)).toBe(1);
       let level = 1;
@@ -114,6 +115,22 @@ test.describe('every page in every language', () => {
       }
     }
   });
+});
+
+test('hyphenates only German and Russian, never English', async ({ page }) => {
+  for (const [path, expected] of [
+    ['/?lang=en', 'manual'],
+    ['/es/', 'manual'],
+    ['/de/', 'auto'],
+    ['/ru/', 'auto'],
+  ] as const) {
+    await page.goto(path);
+    const hyphens = await page
+      .locator('main p')
+      .first()
+      .evaluate((el) => getComputedStyle(el).hyphens);
+    expect(hyphens, path).toBe(expected);
+  }
 });
 
 test.describe('security headers', () => {

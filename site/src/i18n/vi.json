@@ -1,15 +1,15 @@
 {
   "meta": {
     "title": "{page} | Alex",
-    "homeTitle": "Alex: hồ sơ ứng tuyển đúng từng việc, riêng tư từ thiết kế",
-    "description": "Alex là ứng dụng máy tính miễn phí, mã nguồn mở, dùng AI điều chỉnh CV và thư xin việc cho từng công việc, ngay trên máy bạn, không bịa đặt.",
-    "ogAlt": "Alex: hồ sơ ứng tuyển đúng từng việc, riêng tư từ thiết kế"
+    "homeTitle": "Alex: trợ lý AI miễn phí cho hồ sơ ứng tuyển của bạn",
+    "description": "Alex là ứng dụng máy tính miễn phí, mã nguồn mở, dùng AI điều chỉnh CV và thư xin việc cho từng công việc. Dùng mô hình AI miễn phí ngay trên máy bạn.",
+    "ogAlt": "Alex: trợ lý AI miễn phí cho hồ sơ ứng tuyển của bạn"
   },
   "nav": {
     "skip": "Chuyển đến nội dung",
     "label": "Chính",
     "home": "Trang chủ Alex",
-    "privacy": "Riêng tư từ thiết kế",
+    "privacy": "Riêng tư",
     "download": "Tải xuống",
     "faq": "Hỏi đáp",
     "blog": "Blog",
@@ -34,8 +34,8 @@
     "copyright": "© {year} Quanhex LLC"
   },
   "home": {
-    "title": "Ứng tuyển với CV hợp với từng công việc.",
-    "lead": "Alex điều chỉnh CV và thư xin việc cho từng công việc bạn thêm vào, chỉ dùng những gì đúng sự thật về bạn. Alex chạy trên máy tính của bạn, với AI bạn chọn, và hoàn toàn miễn phí.",
+    "title": "Trợ lý AI miễn phí cho mọi công việc bạn ứng tuyển.",
+    "lead": "Alex điều chỉnh CV và thư xin việc cho từng công việc, chỉ dùng những gì đúng sự thật về bạn, và có thể điền biểu mẫu ứng tuyển để bạn kiểm tra. Ứng dụng miễn phí và mã nguồn mở, và với các mô hình AI trên chính máy tính của bạn, AI cũng không tốn đồng nào.",
     "download": "Tải Alex",
     "privacyLink": "Cách Alex bảo vệ quyền riêng tư của bạn",
     "platforms": "Miễn phí và mã nguồn mở, cho Windows, macOS và Linux.",
@@ -65,25 +65,18 @@
       "fiveText": "Tự gửi hồ sơ ứng tuyển, hoặc để trợ lý trình duyệt (không bắt buộc) điền biểu mẫu. Dù cách nào, bạn vẫn là người bấm Submit."
     },
     "private": {
-      "title": "Riêng tư từ thiết kế",
-      "dataTitle": "Dữ liệu của bạn ở lại trên máy tính của bạn",
-      "dataText": "CV, thông tin và hồ sơ ứng tuyển của bạn được lưu trên máy tính của bạn, trong một cơ sở dữ liệu được mã hóa. Quanhex không bao giờ nhận được chúng.",
-      "localTitle": "Chạy mọi tác vụ trên máy tính của bạn",
-      "localText": "Với các mô hình AI cục bộ trong Ollama hoặc LM Studio, không có gì bạn viết rời khỏi máy tính của bạn.",
-      "placeholdersTitle": "AI chỉ thấy ký hiệu thay thế, không thấy thông tin liên hệ của bạn",
-      "placeholdersText": "Số điện thoại, email, địa chỉ và thông tin liên hệ của người tham chiếu trong Thông tin của bạn, cùng câu trả lời của bạn về cơ hội bình đẳng, được điền trên máy tính của bạn, không bao giờ gửi cho AI. Alex cũng xóa thông tin liên hệ tìm thấy trong CV của bạn, dù các quy tắc được dùng có thể bỏ sót một số.",
+      "title": "Dữ liệu của bạn là của bạn",
+      "dataTitle": "Lưu trên máy tính của bạn",
+      "dataText": "CV, thông tin và hồ sơ ứng tuyển của bạn được lưu trên máy tính của bạn, trong một cơ sở dữ liệu được mã hóa (trên Linux, khi đã thiết lập keyring). Quanhex không bao giờ nhận được chúng.",
+      "placeholdersTitle": "AI trực tuyến chỉ thấy ký hiệu thay thế",
+      "placeholdersText": "Khi dùng dịch vụ AI trên internet, CV của bạn và tin tuyển dụng được gửi đến dịch vụ đó. Còn số điện thoại, email, địa chỉ và câu trả lời về cơ hội bình đẳng trong Thông tin của bạn thì không bao giờ được gửi: Alex điền chúng trên máy tính của bạn. Alex cũng xóa thông tin liên hệ tìm thấy trong CV của bạn, dù các quy tắc được dùng có thể bỏ sót một số.",
       "accountTitle": "Không tài khoản, không theo dõi",
-      "accountText": "Không đăng ký, không phân tích và không thu thập dữ liệu sử dụng, trong ứng dụng lẫn trên trang web này.",
-      "more": "Xem cách Alex xử lý dữ liệu của bạn"
+      "accountText": "Không đăng ký, không phân tích và không thu thập dữ liệu sử dụng, trong ứng dụng lẫn trên trang web này."
     },
     "honest": {
       "title": "Alex không bịa đặt",
       "text": "Alex có thể diễn đạt lại, sắp xếp lại và nhấn mạnh, nhưng không bao giờ bịa ra nhà tuyển dụng, chức danh, ngày tháng, bằng cấp, kỹ năng hay con số. Mã chương trình đối chiếu mọi tài liệu với CV của bạn và trả lại những tên và con số không tìm thấy trong đó. Alex không bao giờ đoán câu trả lời trên biểu mẫu, và không bao giờ nộp hồ sơ ứng tuyển thay bạn.",
       "note": "Các mô hình AI vẫn có thể mắc lỗi, nhất là mô hình nhỏ. Hãy đọc kỹ mọi tài liệu trước khi gửi."
-    },
-    "choice": {
-      "title": "AI của bạn, bạn chọn",
-      "text": "Dùng mô hình miễn phí hoặc trả phí qua tài khoản OpenRouter của chính bạn, mô hình trên máy tính của bạn, hoặc kết hợp, tùy từng tác vụ. Bạn trả tiền trực tiếp cho nhà cung cấp, Alex không thu thêm gì."
     },
     "languages": {
       "title": "Bằng 18 ngôn ngữ",
@@ -91,8 +84,19 @@
     },
     "support": {
       "title": "Miễn phí, nhờ sự ủng hộ của người dùng",
-      "text": "Alex không có quảng cáo, không có gói thuê bao và không có tính năng trả phí. Nếu Alex giúp được bạn, bạn có thể gửi tiền ủng hộ Alex.",
+      "text": "Trong Alex không có gì phải mua. Nếu Alex giúp được bạn, bạn có thể gửi tiền ủng hộ Alex.",
       "button": "Ủng hộ Alex"
+    },
+    "howLink": "Xem cách hoạt động",
+    "free": {
+      "title": "Dùng miễn phí, và AI cũng có thể miễn phí",
+      "appTitle": "Ứng dụng miễn phí",
+      "appText": "Không giá bán, không gói thuê bao, không quảng cáo và không tính năng trả phí. Alex là mã nguồn mở, nên ai cũng có thể đọc mã của ứng dụng.",
+      "aiTitle": "AI có thể không tốn đồng nào",
+      "aiText": "Chạy mô hình AI miễn phí trên chính máy tính của bạn với Ollama hoặc LM Studio, không tốn phí mỗi lần dùng và không giới hạn mỗi ngày. Các mô hình này cần một máy tính đủ mạnh, và máy tính chơi game là lựa chọn rất tốt. Hoặc dùng các mô hình miễn phí trên OpenRouter, có giới hạn mỗi ngày. Mô hình trả phí là tùy chọn: bạn trả tiền trực tiếp cho nhà cung cấp, Alex không thu thêm gì.",
+      "gamingLink": "Dùng máy tính chơi game của bạn cho Alex",
+      "privateTitle": "Riêng tư với AI trên máy tính của bạn",
+      "privateText": "Khi các mô hình AI chạy trên chính máy tính của bạn, không có gì bạn viết rời khỏi máy. CV và thư của bạn chỉ được gửi đi khi bạn ứng tuyển."
     }
   },
   "pbd": {

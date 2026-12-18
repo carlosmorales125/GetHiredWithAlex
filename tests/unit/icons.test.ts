@@ -8,7 +8,10 @@ const root = join(__dirname, '../..');
 describe('app icons', () => {
   // Drawing thirteen images takes a few seconds on a busy computer.
   it('are drawn from build/icon.svg and up to date', { timeout: 30_000 }, () => {
-    const files = renderIcons(readFileSync(join(root, 'build/icon.svg')));
+    const files = renderIcons(
+      readFileSync(join(root, 'build/icon.svg')),
+      readFileSync(join(root, 'site/public/favicon.svg')),
+    );
     expect(Object.keys(files).sort()).toEqual([...ICON_FILES].sort());
     for (const [path, png] of Object.entries(files)) {
       expect(readFileSync(join(root, path)).equals(png), `${path} is stale: run pnpm icons`).toBe(

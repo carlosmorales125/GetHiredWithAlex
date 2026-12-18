@@ -1,15 +1,15 @@
 {
   "meta": {
     "title": "{page} | Alex",
-    "homeTitle": "Alex: lamaran kerja yang disesuaikan, privat sejak awal",
-    "description": "Alex adalah aplikasi desktop gratis dan open source yang menyesuaikan CV dan surat lamaran Anda untuk setiap pekerjaan dengan AI, di komputer Anda, tanpa mengarang.",
-    "ogAlt": "Alex: lamaran kerja yang disesuaikan, privat sejak awal"
+    "homeTitle": "Alex: asisten AI gratis untuk lamaran kerja Anda",
+    "description": "Alex, aplikasi desktop gratis dan open source, menyesuaikan CV dan surat lamaran Anda untuk tiap pekerjaan dengan AI. Pakai model AI gratis di komputer.",
+    "ogAlt": "Alex: asisten AI gratis untuk lamaran kerja Anda"
   },
   "nav": {
     "skip": "Langsung ke konten",
     "label": "Utama",
     "home": "Beranda Alex",
-    "privacy": "Privasi sejak rancangan",
+    "privacy": "Privasi",
     "download": "Unduh",
     "faq": "Tanya jawab",
     "blog": "Blog",
@@ -34,8 +34,8 @@
     "copyright": "© {year} Quanhex LLC"
   },
   "home": {
-    "title": "Lamar dengan CV yang cocok untuk setiap pekerjaan.",
-    "lead": "Alex menyesuaikan CV dan surat lamaran Anda untuk setiap pekerjaan yang Anda tambahkan, hanya dengan hal yang benar tentang Anda. Alex berjalan di komputer Anda, dengan AI pilihan Anda, dan gratis.",
+    "title": "Asisten AI gratis untuk setiap pekerjaan yang Anda lamar.",
+    "lead": "Alex menyesuaikan CV dan surat lamaran Anda untuk setiap pekerjaan, hanya dengan hal yang benar tentang Anda, dan dapat mengisi formulir lamaran untuk Anda periksa. Aplikasinya gratis dan open source, dan dengan model AI di komputer Anda sendiri, AI-nya pun tidak memakan biaya.",
     "download": "Unduh Alex",
     "privacyLink": "Cara Alex melindungi privasi Anda",
     "platforms": "Gratis dan open source, untuk Windows, macOS, dan Linux.",
@@ -65,25 +65,18 @@
       "fiveText": "Kirim lamaran sendiri, atau biarkan agen browser opsional mengisi formulirnya. Apa pun caranya, Anda sendiri yang mengklik Kirim."
     },
     "private": {
-      "title": "Privasi sejak rancangan",
-      "dataTitle": "Data Anda tetap di komputer Anda",
-      "dataText": "CV, data, dan lamaran Anda disimpan di komputer Anda, dalam basis data terenkripsi. Quanhex tidak pernah menerimanya.",
-      "localTitle": "Jalankan setiap tugas di komputer Anda",
-      "localText": "Dengan model AI lokal di Ollama atau LM Studio, tidak ada yang Anda tulis keluar dari komputer Anda.",
-      "placeholdersTitle": "AI melihat placeholder, bukan detail kontak Anda",
-      "placeholdersText": "Nomor telepon, email, alamat, dan detail kontak referensi di Data Anda, serta jawaban kesetaraan kesempatan Anda, diisi di komputer Anda, tidak pernah dikirim ke AI. Alex juga menghapus detail kontak yang ditemukan di CV Anda, meski aturan yang dipakai bisa melewatkan sebagian.",
+      "title": "Data Anda tetap milik Anda",
+      "dataTitle": "Disimpan di komputer Anda",
+      "dataText": "CV, data, dan lamaran Anda disimpan di komputer Anda, dalam basis data terenkripsi (di Linux, jika keyring sudah disiapkan). Quanhex tidak pernah menerimanya.",
+      "placeholdersTitle": "AI online hanya melihat placeholder",
+      "placeholdersText": "Dengan layanan AI di internet, CV Anda dan lowongannya dikirim ke layanan itu. Nomor telepon, email, alamat, dan jawaban kesetaraan kesempatan Anda dari Data Anda tidak pernah dikirim: Alex mengisinya di komputer Anda. Alex juga menghapus detail kontak yang ditemukan di CV Anda, meski aturan yang dipakai bisa melewatkan sebagian.",
       "accountTitle": "Tanpa akun, tanpa pelacakan",
-      "accountText": "Tanpa pendaftaran, tanpa analitik, dan tanpa telemetri, di aplikasi maupun di situs ini.",
-      "more": "Baca cara Alex menangani data Anda"
+      "accountText": "Tanpa pendaftaran, tanpa analitik, dan tanpa telemetri, di aplikasi maupun di situs ini."
     },
     "honest": {
       "title": "Alex tidak mengarang",
       "text": "Alex boleh menyusun ulang kalimat, mengubah urutan, dan menonjolkan, tetapi tidak pernah mengarang pemberi kerja, jabatan, tanggal, gelar, keahlian, atau angka. Kode memeriksa setiap dokumen terhadap CV Anda dan mengembalikan nama dan angka yang tidak ditemukan di sana. Alex tidak pernah menebak jawaban di formulir, dan tidak pernah mengirim lamaran atas nama Anda.",
       "note": "Model AI tetap bisa keliru, terutama model kecil. Baca setiap dokumen sebelum Anda mengirimnya."
-    },
-    "choice": {
-      "title": "AI Anda, pilihan Anda",
-      "text": "Gunakan model gratis atau berbayar melalui akun OpenRouter Anda sendiri, model di komputer Anda, atau campuran keduanya, per tugas. Anda membayar penyedia secara langsung, dan Alex tidak menambahkan biaya apa pun."
     },
     "languages": {
       "title": "Dalam 18 bahasa",
@@ -91,8 +84,19 @@
     },
     "support": {
       "title": "Gratis, dan didukung oleh para penggunanya",
-      "text": "Alex tidak memiliki iklan, langganan, atau fitur berbayar. Jika Alex membantu Anda, Anda dapat mendukung Alex dengan memberi tip.",
+      "text": "Tidak ada yang perlu dibeli di Alex. Jika Alex membantu Anda, Anda dapat mendukung Alex dengan memberi tip.",
       "button": "Dukung Alex"
+    },
+    "howLink": "Lihat cara kerjanya",
+    "free": {
+      "title": "Gratis dipakai, dan AI-nya pun bisa gratis",
+      "appTitle": "Aplikasinya gratis",
+      "appText": "Tanpa harga, tanpa langganan, tanpa iklan, dan tanpa fitur berbayar. Alex open source, jadi siapa pun dapat membaca kodenya.",
+      "aiTitle": "AI-nya bisa tanpa biaya",
+      "aiText": "Jalankan model AI gratis di komputer Anda sendiri dengan Ollama atau LM Studio, tanpa biaya per pemakaian dan tanpa batas harian. Model ini membutuhkan komputer yang cukup kuat, dan PC gaming sangat cocok. Atau gunakan model gratis di OpenRouter, yang memiliki batas harian. Model berbayar bersifat opsional: Anda membayar penyedia secara langsung, dan Alex tidak menambahkan biaya apa pun.",
+      "gamingLink": "Pakai PC gaming Anda untuk Alex",
+      "privateTitle": "Privat dengan AI di komputer Anda",
+      "privateText": "Saat model AI berjalan di komputer Anda sendiri, tidak ada yang Anda tulis keluar dari komputer itu. CV dan surat lamaran Anda baru dikirim saat Anda melamar."
     }
   },
   "pbd": {

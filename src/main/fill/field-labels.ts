@@ -1087,6 +1087,49 @@ export function asksNumberToo(label: string, language: LanguageCode = 'en'): boo
 }
 
 /**
+ * Whether a street field names the house number itself ("Logradouro e número", "Straße und
+ * Hausnummer"), not only by holding it, as a Japanese 住所 does.
+ */
+export function namesHouseNumber(label: string, language: LanguageCode = 'en'): boolean {
+  const text = normalizeLabel(label);
+  return labelKey(label, language) === 'street' && withoutNumber(text, language) !== text;
+}
+
+/**
+ * Words for a whole address, in every language Alex speaks: a street field with one of them
+ * ("Address", "Endereço completo", "Alamat lengkap", "Địa chỉ", 住所) asks for the whole street
+ * line, while one without ("Logradouro", "Rua", "Street") asks for the street alone.
+ */
+const ADDRESS_WORDS = [
+  'address',
+  'dirección',
+  'domicilio',
+  'adresse',
+  'anschrift',
+  'endereço',
+  'endereco',
+  'morada',
+  'alamat',
+  'địa chỉ',
+  'адрес',
+  'العنوان',
+  'عنوان',
+  'پتہ',
+  'पता',
+  'पत्ता',
+  'ঠিকানা',
+  'చిరునామా',
+  '住所',
+  '地址',
+].map(normalizeLabel);
+
+/** Whether a street field asks for the whole street line, with the number and complement. */
+export function asksWholeAddress(label: string): boolean {
+  const text = normalizeLabel(label);
+  return ADDRESS_WORDS.some((word) => holds(text, word));
+}
+
+/**
  * Words that make an address field ask for the address on the ID card or the residence record,
  * whatever words come between: "Alamat lengkap sesuai KTP", "Địa chỉ theo CCCD".
  */

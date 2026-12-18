@@ -4,15 +4,18 @@ import { familyFirst, orderedName, toHiragana, toKatakana } from '@shared/countr
 import { ADDRESS_COUNTRIES } from '@shared/countries/address';
 import { addressLine, streetAndNumber } from '@shared/countries/address-line';
 import { countryName } from '@shared/countries/home';
+import { countryCodeOf } from '@shared/countries/names';
 import type { PersonalData, PersonalItem, PersonalKind, SavedAnswer } from '@shared/personal';
 import { normalizeQuestion } from '../services/answer-bank-service';
 import { yearsFromJobs, YEARS_RULE } from '../personal/years';
 import {
   asksNumberToo,
   asksRegisteredAddress,
+  asksWholeAddress,
   fieldKey,
   holds,
   labelKey,
+  namesHouseNumber,
   normalizeLabel,
   YES_NO,
   type FieldKey,
@@ -78,7 +81,26 @@ export interface Profile {
   now?: Date;
   /** The country packs; tests give their own. */
   packs?: Readonly<Record<CountryCode, CountryPack>>;
+  /**
+   * Whether the same page asks for the house number and the complement in fields of their own.
+   * Unknown (no page): neither, so a one-line address field holds them.
+   */
+  page?: PageParts;
 }
+
+/** The parts of an address a page asks for in fields of their own. */
+export interface PageParts {
+  streetNumber: boolean;
+  unit: boolean;
+}
+
+/** Every way a page may ask for the parts of an address, for checking a value without the page. */
+export const ALL_PAGE_PARTS: readonly PageParts[] = [
+  { streetNumber: false, unit: false },
+  { streetNumber: true, unit: false },
+  { streetNumber: false, unit: true },
+  { streetNumber: true, unit: true },
+];
 
 type Of<K extends PersonalKind> = PersonalItem & { data: PersonalData<K> };
 type YesNo = 'yes' | 'no';
@@ -176,6 +198,28 @@ function readingFor(reading: string, label: string): string {
   return reading;
 }
 
+/**
+ * What a street field gets. "Logradouro e número" names the number: the street with its number,
+ * in the country's order. A one-line address ("Address", "Endereço completo", 住所) holds the
+ * number and complement kept apart in Your details, unless the page asks for them in fields of
+ * their own. A field for the street alone ("Logradouro", "Rua") is the street. An address whose
+ * number is still inside the street (no number of its own) is the street as typed, as before.
+ */
+function streetLine(
+  address: PersonalData<'address'>,
+  label: string,
+  language: LanguageCode,
+  page: PageParts | undefined,
+): string {
+  if (namesHouseNumber(label, language)) return streetAndNumber(address);
+  const whole = asksWholeAddress(label) || asksNumberToo(label, language);
+  if (!whole || !address.number.trim()) return address.street;
+  const line = page?.streetNumber ? address.street.trim() : streetAndNumber(address);
+  const unit = page?.unit ? '' : address.unit.trim();
+  const joiner = countryCodeOf(address.country) === 'JP' ? ' ' : ', ';
+  return [line, unit].filter(Boolean).join(joiner);
+}
+
 /** The fields that are one part of an address. */
 const ADDRESS_PART_FIELDS: ReadonlySet<FieldKey> = new Set([
   'street',
@@ -194,7 +238,7 @@ function lookUp(
   label: string,
   now: Date,
   language: LanguageCode,
-  profile: Pick<Profile, 'jobCountry' | 'packs'>,
+  profile: Pick<Profile, 'jobCountry' | 'packs' | 'page'>,
 ): Found | null {
   const person = ofKind(items, 'person')[0];
   // A part of the address on the ID card ("Kota sesuai KTP") comes only from the address marked
@@ -254,13 +298,9 @@ function lookUp(
       return text(phone?.data.number, phone);
     }
     case 'street':
-      // "Logradouro e número": the street with its number, in the country's order.
-      return text(
-        address && asksNumberToo(label, language)
-          ? streetAndNumber(address.data)
-          : address?.data.street,
-        address,
-      );
+      return address
+        ? text(streetLine(address.data, label, language, profile.page), address)
+        : null;
     // Only from their own fields: a number is never taken out of the street.
     case 'streetNumber':
       return text(address?.data.number, address);

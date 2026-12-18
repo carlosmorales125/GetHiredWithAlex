@@ -3,6 +3,7 @@ import type { LanguageCode } from '@shared/languages';
 import type { PersonalData, PersonalItem, SavedAnswer } from '@shared/personal';
 import { fieldKey } from '../../fill/field-labels';
 import {
+  ALL_PAGE_PARTS,
   eeoOption,
   matchingOption,
   resolveField,
@@ -173,16 +174,20 @@ export function checkFill(fill: Fill, context: FillContext): FillCheck {
       // The value as Alex would find it from these items alone, or copied straight from one.
       // Only the value Alex would find for this field from these items, so a value can't be
       // borrowed from an item that answers something else, such as a demographic answer.
-      const again = resolveField(field, {
-        items,
-        bank: () => null,
-        language,
-        jobCountry,
-        ...(context.now ? { now: context.now } : {}),
+      // However the page asks for the parts of an address: a one-line address holds the house
+      // number and complement only when the page has no fields of their own for them.
+      const found = ALL_PAGE_PARTS.some((page) => {
+        const again = resolveField(field, {
+          items,
+          bank: () => null,
+          language,
+          jobCountry,
+          page,
+          ...(context.now ? { now: context.now } : {}),
+        });
+        return again.kind === 'fill' && same(again.value, value);
       });
-      return again.kind === 'fill' && same(again.value, value)
-        ? { ok: true }
-        : block('not_in_source');
+      return found ? { ok: true } : block('not_in_source');
     }
   }
 }

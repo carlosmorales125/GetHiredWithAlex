@@ -1,4 +1,6 @@
 ---
+import { Image } from 'astro:assets';
+import art from '../../assets/marketing/support.png';
 import Base from '../../layouts/Base.astro';
 import { codeOfSlug, languagePaths, localePath } from '../../i18n/languages';
 import { translator } from '../../i18n';
@@ -32,6 +34,14 @@ const messages = {
 
 <Base i18n={i18n} path="/support" title={t('support.title')} description={t('support.lead')}>
   <article class="wrap prose-page">
+    <Image
+      src={art}
+      alt=""
+      class="wide-art square-art"
+      widths={[256, 512]}
+      sizes="16rem"
+      loading="eager"
+    />
     <h1>{t('support.title')}</h1>
     <p class="lead">{t('support.lead')}</p>
 

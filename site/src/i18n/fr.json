@@ -1,15 +1,15 @@
 {
   "meta": {
     "title": "{page} | Alex",
-    "homeTitle": "Alex : des candidatures sur mesure, confidentielles par conception",
-    "description": "Alex est une app de bureau gratuite et open source qui adapte votre CV et votre lettre de motivation à chaque offre avec l’IA, sur votre ordinateur, sans rien inventer.",
-    "ogAlt": "Alex : des candidatures sur mesure, confidentielles par conception"
+    "homeTitle": "Alex : une aide IA gratuite pour vos candidatures",
+    "description": "Alex, app gratuite et open source, adapte votre CV et votre lettre de motivation à chaque offre avec l’IA. Des modèles gratuits sur votre ordinateur.",
+    "ogAlt": "Alex : une aide IA gratuite pour vos candidatures"
   },
   "nav": {
     "skip": "Aller au contenu",
     "label": "Principal",
     "home": "Accueil d’Alex",
-    "privacy": "Confidentialité dès la conception",
+    "privacy": "Confidentialité",
     "download": "Télécharger",
     "faq": "FAQ",
     "blog": "Blog",
@@ -34,8 +34,8 @@
     "copyright": "© {year} Quanhex LLC"
   },
   "home": {
-    "title": "Postulez avec un CV adapté à chaque offre.",
-    "lead": "Alex adapte votre CV et votre lettre de motivation à chaque offre que vous ajoutez, en n’utilisant que ce qui est vrai à votre sujet. Alex fonctionne sur votre ordinateur, avec l’IA de votre choix, et c’est gratuit.",
+    "title": "Une aide IA gratuite pour chaque candidature.",
+    "lead": "Alex adapte votre CV et votre lettre de motivation à chaque offre, en n’utilisant que ce qui est vrai à votre sujet, et peut remplir le formulaire de candidature pour que vous le vérifiiez. L’app est gratuite et open source, et avec des modèles d’IA sur votre propre ordinateur, l’IA ne coûte rien non plus.",
     "download": "Télécharger Alex",
     "privacyLink": "Comment Alex protège votre vie privée",
     "platforms": "Une app gratuite et open source, pour Windows, macOS et Linux.",
@@ -65,25 +65,18 @@
       "fiveText": "Envoyez la candidature vous-même, ou laissez l’agent de navigation facultatif remplir le formulaire. Dans les deux cas, c’est vous qui cliquez sur Envoyer."
     },
     "private": {
-      "title": "Confidentialité dès la conception",
-      "dataTitle": "Vos données restent sur votre ordinateur",
-      "dataText": "Vos CV, vos informations et vos candidatures sont enregistrés sur votre ordinateur, dans une base de données chiffrée. Quanhex ne les reçoit jamais.",
-      "localTitle": "Chaque tâche sur votre ordinateur",
-      "localText": "Avec des modèles d’IA locaux dans Ollama ou LM Studio, rien de ce que vous écrivez ne quitte votre ordinateur.",
-      "placeholdersTitle": "L’IA voit des espaces réservés, pas vos coordonnées",
-      "placeholdersText": "Le téléphone, l’e-mail, l’adresse et les coordonnées de vos références enregistrés dans Vos informations, ainsi que vos réponses sur l’égalité des chances, sont remplis sur votre ordinateur, jamais envoyés à une IA. Alex retire aussi les coordonnées trouvées dans votre CV, mais les règles utilisées peuvent en manquer certaines.",
+      "title": "Vos données restent à vous",
+      "dataTitle": "Conservées sur votre ordinateur",
+      "dataText": "Vos CV, vos informations et vos candidatures sont enregistrés sur votre ordinateur, dans une base de données chiffrée (sous Linux, si un trousseau est configuré). Quanhex ne les reçoit jamais.",
+      "placeholdersTitle": "L’IA en ligne voit des espaces réservés",
+      "placeholdersText": "Avec un service d’IA sur Internet, votre CV et l’offre sont envoyés à ce service. Votre téléphone, votre e-mail, votre adresse et vos réponses sur l’égalité des chances enregistrés dans Vos informations, jamais : Alex les remplit sur votre ordinateur. Alex retire aussi les coordonnées trouvées dans votre CV, mais ses règles peuvent en manquer certaines.",
       "accountTitle": "Pas de compte, pas de pistage",
-      "accountText": "Pas d’inscription, pas de statistiques d’audience et pas de télémétrie, ni dans l’app ni sur ce site.",
-      "more": "Découvrez comment Alex traite vos données"
+      "accountText": "Pas d’inscription, pas de statistiques d’audience et pas de télémétrie, ni dans l’app ni sur ce site."
     },
     "honest": {
       "title": "Rien n’est inventé",
       "text": "Alex peut reformuler, réorganiser et mettre en valeur, mais n’invente jamais d’employeurs, d’intitulés de poste, de dates, de diplômes, de compétences ni de chiffres. Du code vérifie chaque document par rapport à votre CV et renvoie les noms et les chiffres qu’il n’y trouve pas. Alex ne devine jamais une réponse dans un formulaire et n’envoie jamais une candidature à votre place.",
       "note": "Les modèles d’IA font encore des erreurs, surtout les petits. Relisez chaque document avant de l’envoyer."
-    },
-    "choice": {
-      "title": "Votre IA, votre choix",
-      "text": "Utilisez des modèles gratuits ou payants avec votre propre compte OpenRouter, des modèles sur votre ordinateur, ou un mélange, tâche par tâche. Vous payez directement le fournisseur, et Alex n’ajoute rien."
     },
     "languages": {
       "title": "En 18 langues",
@@ -91,8 +84,19 @@
     },
     "support": {
       "title": "Une app gratuite, soutenue par celles et ceux qui l’utilisent",
-      "text": "Alex n’a ni publicité, ni abonnement, ni fonctions payantes. Si Alex vous aide, vous pouvez soutenir Alex avec un pourboire.",
+      "text": "Il n’y a rien à acheter dans Alex. Si Alex vous aide, vous pouvez soutenir Alex avec un pourboire.",
       "button": "Soutenir Alex"
+    },
+    "howLink": "Voir comment ça marche",
+    "free": {
+      "title": "Gratuite à utiliser, et l’IA peut l’être aussi",
+      "appTitle": "L’app est gratuite",
+      "appText": "Pas de prix, pas d’abonnement, pas de publicité et pas de fonctions payantes. Alex est open source : tout le monde peut lire son code.",
+      "aiTitle": "L’IA peut ne rien coûter",
+      "aiText": "Faites tourner des modèles d’IA gratuits sur votre propre ordinateur avec Ollama ou LM Studio, sans coût à l’usage ni limite quotidienne. Il faut un ordinateur assez puissant, et un PC de jeu convient bien. Ou utilisez les modèles gratuits d’OpenRouter, qui ont une limite quotidienne. Les modèles payants sont facultatifs : vous payez directement le fournisseur, et Alex n’ajoute rien.",
+      "gamingLink": "Utilisez votre PC de jeu pour Alex",
+      "privateTitle": "Confidentiel avec l’IA sur votre ordinateur",
+      "privateText": "Quand les modèles d’IA tournent sur votre propre ordinateur, rien de ce que vous écrivez n’en sort. Votre CV et vos lettres ne partent que lorsque vous postulez."
     }
   },
   "pbd": {

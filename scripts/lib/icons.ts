@@ -19,22 +19,43 @@ export const ICON_FILES = [
   'build/resources/window.png',
   // The site's preview picture for links shared in chats and social posts; no text, so one for all languages.
   'site/public/og.png',
+  // From the site's tab icon (site/public/favicon.svg): iPhone home screens, and browsers without SVG icons.
+  'site/public/apple-touch-icon.png',
+  'site/public/favicon-48.png',
 ] as const;
 
-/** The icon in the middle of a 1200 × 630 card in the site's page color. */
+/** The icon in the middle of a 1200 × 630 card, in the site's colors (site/src/styles/tokens.css). */
 const ogCard = (svg: Buffer) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
-  <rect width="1200" height="630" fill="#eef1fb"/>
+  <rect width="1200" height="630" fill="#f3f2f8"/>
   <svg x="390" y="105" width="420" height="420" viewBox="0 0 1024 1024">${svg
     .toString('utf8')
     .replace(/^[\s\S]*?<svg[^>]*>/, '')
-    .replace(/<\/svg>\s*$/, '')}</svg>
+    .replace(/<\/svg>\s*$/, '')
+    .replaceAll('#3a50c8', '#3346a8')
+    .replaceAll('#1f2f8c', '#27378a')
+    .replaceAll('#ffd166', '#2fbde6')}</svg>
 </svg>`;
 
 const png = (svg: Buffer | string, size: number) =>
   Buffer.from(new Resvg(svg, { fitTo: { mode: 'width', value: size } }).render().asPng());
 
-/** Draws every icon file from the one drawing in `build/icon.svg`. */
-export function renderIcons(svg: Buffer): Record<(typeof ICON_FILES)[number], Buffer> {
+/** The tab icon on a page-colored square with a margin, since iOS fills transparency with black. */
+const touchIcon = (svg: Buffer) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180">
+  <rect width="180" height="180" fill="#f3f2f8"/>
+  <svg x="22" y="22" width="136" height="136" viewBox="0 0 1024 1024">${svg
+    .toString('utf8')
+    .replace(/^[\s\S]*?<svg[^>]*>/, '')
+    .replace(/<\/svg>\s*$/, '')}</svg>
+</svg>`;
+
+/**
+ * Draws every icon file: the app's from `build/icon.svg`, the site's extra sizes from its tab icon
+ * (`site/public/favicon.svg`).
+ */
+export function renderIcons(
+  svg: Buffer,
+  favicon: Buffer,
+): Record<(typeof ICON_FILES)[number], Buffer> {
   const sizes = Object.fromEntries(
     LINUX_SIZES.map((size) => [`build/icons/${size}x${size}.png`, png(svg, size)]),
   );
@@ -47,5 +68,7 @@ export function renderIcons(svg: Buffer): Record<(typeof ICON_FILES)[number], Bu
     // Linux shows this one in the window list; macOS and Windows take the app's own icon.
     'build/resources/window.png': png(svg, 512),
     'site/public/og.png': png(ogCard(svg), 1200),
+    'site/public/apple-touch-icon.png': png(touchIcon(favicon), 180),
+    'site/public/favicon-48.png': png(favicon, 48),
   };
 }

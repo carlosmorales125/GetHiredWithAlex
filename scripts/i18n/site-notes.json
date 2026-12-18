@@ -2,8 +2,8 @@
   "_reuse": "These site texts must use the exact translation the app already has (src/renderer/src/locales/<code>/...): support.consent = settings.json email.consent; the quoted sentence inside pbd.privateMode.text = common.json providerNotice.private; footer.coffee = common.json support.button; support.amount = about.json supportAmount (same wording, {amount} kept); footer.privacy = legal.json privacy; footer.terms = legal.json terms; legal.binding = legal.json binding; support.emailTitle = onboarding.json email.title.",
   "_tags": "Keep every tag exactly: <li>…</li> wraps list items (translate the text inside, keep one <li> per item, same count); named tags such as <policy>, <source>, <releases>, <pbd>, <download>, <github>, <quanhex> become links: keep the tag names untranslated and put them around the words that should be the link. Keep {placeholders} untranslated.",
   "meta.title": "Browser tab title pattern: page name, then the product name. Keep the ' | Alex' order natural for the language.",
-  "meta.homeTitle": "Title of the home page in search results (about 60 characters at most).",
-  "meta.description": "Description in search results: under about 155 characters.",
+  "meta.homeTitle": "Browser tab and search result title. At most 60 characters.",
+  "meta.description": "Search result description. At most 155 characters.",
   "nav.home": "Accessible name of the logo link that goes to the home page.",
   "nav.support": "Navigation link to the page where people can tip the developer or share their email.",
   "language.choose": "Button that opens the language list; {language} is the current language's own name.",
@@ -14,7 +14,7 @@
   "home.example.job": "A sample job title on an illustration: an ICU nurse.",
   "home.example.requirement3": "ACLS is a US nursing certification (Advanced Cardiovascular Life Support). Keep 'ACLS'.",
   "home.example.foundLabel": "Read by screen readers before a requirement Alex found in the resume.",
-  "home.private.title": "Name of the privacy approach, same idea as pbd.title.",
+  "home.private.title": "Heading of the short privacy section lower on the home page: the user's data belongs to the user.",
   "pbd.title": "Title of a page explaining how the app protects privacy ('privacy by design' as a principle).",
   "pbd.placeholders.text": "{placeholder} becomes a code sample such as {{phone.primary}}: keep it.",
   "download.title": "Page title and button: download the app.",
@@ -27,5 +27,12 @@
   "support.robot": "Turnstile is a check that the visitor is a person, shown under the form.",
   "blog.inEnglish": "Short label on a blog post that isn't translated yet: it's in English.",
   "changelog.release": "Heading of one version: 'Version 1.2.0'.",
-  "a11y.goal": "WCAG 2.2 level AA: keep the names and numbers."
+  "a11y.goal": "WCAG 2.2 level AA: keep the names and numbers.",
+  "nav.privacy": "Navigation link to the 'Privacy by design' page. One short word, as short as the other menu items (Download, FAQ, Blog).",
+  "home.free.title": "Section heading: Alex itself is free, and the AI it uses can be free too (depending on the user's choice). Never say the AI is always free.",
+  "home.free.aiText": "'Capable computer' means one powerful enough to run AI models. Keep Ollama, LM Studio and OpenRouter as names. 'Alex adds nothing on top' = Alex charges no markup.",
+  "home.free.gamingLink": "Link to the blog post about running AI models on a gaming PC for Alex.",
+  "home.free.privateTitle": "'AI on your computer' = AI models that run locally on the user's own computer, not online.",
+  "home.private.placeholdersTitle": "'Online AI' = an AI service on the internet (OpenRouter or a remote server). 'Placeholders' = stand-in markers instead of the real values, like {{phone}}.",
+  "home.private.dataText": "'Keyring' is the system's secure password store on Linux; use the usual technical term in the language."
 }

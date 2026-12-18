@@ -1,0 +1,101 @@
+/*
+ * The site's colors: "Robot C", royal blue and lavender, from Alex's mascot (a white robot with a
+ * deep navy visor, cyan eyes and chest core, and royal blue ear pods). The desktop app keeps its
+ * own colors in src/renderer/src/styles/tokens.css. Every text pair is checked in
+ * tests/unit/site-tokens.test.ts.
+ */
+
+/* palette: light */
+:root {
+  color-scheme: light;
+  --background: #f3f2f8;
+  --card: #ffffff;
+  --foreground: #1b1a3a;
+  --muted-foreground: #52516c;
+  --border: #d9d7e6;
+  --input: #75738f;
+  --primary: #3346a8;
+  --primary-hover: #27378a;
+  --primary-foreground: #ffffff;
+  --accent: #24225e;
+  --accent-foreground: #ffffff;
+  --highlight: #e4e1f3;
+  --highlight-foreground: #1b1a3a;
+  --success: #1f6b3e;
+  --warning: #7a5200;
+  --destructive: #b0182c;
+  --ring: #3346a8;
+  --brand-tile: #3346a8;
+  /* Logo and illustrations only, never text. */
+  --mascot-cyan: #2fbde6;
+}
+
+/* palette: dark */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --background: #14132a;
+    --card: #201f3d;
+    --foreground: #f0eff9;
+    --muted-foreground: #bdbbd6;
+    --border: #3a385e;
+    --input: #8f8dae;
+    --primary: #b3bdff;
+    --primary-hover: #ccd3ff;
+    --primary-foreground: #14132a;
+    --accent: #5fd6f2;
+    --accent-foreground: #14132a;
+    --highlight: #2e2b57;
+    --highlight-foreground: #f0eff9;
+    --success: #86d9a8;
+    --warning: #f2c46b;
+    --destructive: #ffb1b8;
+    --ring: #b3bdff;
+    --brand-tile: #3346a8;
+    --mascot-cyan: #5fd6f2;
+  }
+}
+
+/* palette: high-contrast light */
+:root[data-contrast='high'] {
+  --background: #ffffff;
+  --card: #ffffff;
+  --foreground: #000000;
+  --muted-foreground: #1f2430;
+  --border: #000000;
+  --input: #000000;
+  --primary: #1f2a7a;
+  --primary-hover: #000000;
+  --primary-foreground: #ffffff;
+  --accent: #1f2a7a;
+  --accent-foreground: #ffffff;
+  --highlight: #ffe45c;
+  --highlight-foreground: #000000;
+  --success: #00472a;
+  --warning: #5c3d00;
+  --destructive: #7d0000;
+  --ring: #1f2a7a;
+}
+
+/* palette: high-contrast dark */
+@media (prefers-color-scheme: dark) {
+  :root[data-contrast='high'] {
+    --background: #000000;
+    --card: #000000;
+    --foreground: #ffffff;
+    --muted-foreground: #e6e9f2;
+    --border: #ffffff;
+    --input: #ffffff;
+    --primary: #c9d0ff;
+    --primary-hover: #ffffff;
+    --primary-foreground: #000000;
+    --accent: #c9d0ff;
+    --accent-foreground: #000000;
+    --highlight: #ffe45c;
+    --highlight-foreground: #000000;
+    --success: #a5f5c8;
+    --warning: #ffd88a;
+    --destructive: #ffc9c4;
+    --ring: #ffe45c;
+  }
+}

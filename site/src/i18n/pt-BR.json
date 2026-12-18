@@ -1,15 +1,15 @@
 {
   "meta": {
     "title": "{page} | Alex",
-    "homeTitle": "Alex: candidaturas sob medida, com privacidade desde o início",
-    "description": "O Alex é um app de desktop gratuito e de código aberto que adapta seu currículo e sua carta de apresentação a cada vaga com IA, no seu computador, sem inventar nada.",
-    "ogAlt": "Alex: candidaturas sob medida, com privacidade desde o início"
+    "homeTitle": "Alex: ajuda de IA gratuita para suas candidaturas",
+    "description": "O Alex, app gratuito e de código aberto, adapta seu currículo e sua carta de apresentação a cada vaga com IA. Use modelos gratuitos no seu computador.",
+    "ogAlt": "Alex: ajuda de IA gratuita para suas candidaturas"
   },
   "nav": {
     "skip": "Pular para o conteúdo",
     "label": "Principal",
     "home": "Página inicial do Alex",
-    "privacy": "Privacidade desde a concepção",
+    "privacy": "Privacidade",
     "download": "Baixar",
     "faq": "Perguntas frequentes",
     "blog": "Blog",
@@ -34,8 +34,8 @@
     "copyright": "© {year} Quanhex LLC"
   },
   "home": {
-    "title": "Candidate-se com um currículo que combina com cada vaga.",
-    "lead": "O Alex adapta seu currículo e sua carta de apresentação a cada vaga que você adiciona, usando só o que é verdade sobre você. O Alex roda no seu computador, com a IA que você escolher, e é gratuito.",
+    "title": "Ajuda de IA gratuita para cada vaga que você busca.",
+    "lead": "O Alex adapta seu currículo e sua carta de apresentação a cada vaga, usando só o que é verdade sobre você, e pode preencher o formulário de candidatura para você conferir. O app é gratuito e de código aberto, e com modelos de IA no seu próprio computador, a IA também não custa nada.",
     "download": "Baixar o Alex",
     "privacyLink": "Como o Alex protege sua privacidade",
     "platforms": "Gratuito e de código aberto, para Windows, macOS e Linux.",
@@ -65,25 +65,18 @@
       "fiveText": "Envie a candidatura por conta própria ou deixe o agente de navegador opcional preencher o formulário. De qualquer forma, é você quem clica em Enviar."
     },
     "private": {
-      "title": "Privacidade desde a concepção",
-      "dataTitle": "Seus dados ficam no seu computador",
-      "dataText": "Seus currículos, seus dados e suas candidaturas ficam guardados no seu computador, em um banco de dados criptografado. A Quanhex nunca recebe nada disso.",
-      "localTitle": "Faça cada tarefa no seu computador",
-      "localText": "Com modelos de IA locais no Ollama ou no LM Studio, nada do que você escreve sai do seu computador.",
-      "placeholdersTitle": "A IA vê marcadores, não seus dados de contato",
-      "placeholdersText": "O telefone, o e-mail, o endereço e os dados de contato das referências salvos em Seus dados, e suas respostas sobre igualdade de oportunidades, são preenchidos no seu computador e nunca enviados a uma IA. O Alex também remove os dados de contato que encontra no seu currículo, mas as regras usadas podem deixar passar alguns.",
+      "title": "Seus dados continuam seus",
+      "dataTitle": "Guardados no seu computador",
+      "dataText": "Seus currículos, seus dados e suas candidaturas ficam guardados no seu computador, em um banco de dados criptografado (no Linux, quando há um chaveiro configurado). A Quanhex nunca recebe nada disso.",
+      "placeholdersTitle": "A IA online vê marcadores",
+      "placeholdersText": "Com um serviço de IA na internet, seu currículo e a vaga vão para esse serviço. Seu telefone, e-mail, endereço e respostas sobre igualdade de oportunidades salvos em Seus dados, nunca: o Alex preenche esses dados no seu computador. O Alex também remove os dados de contato que encontra no seu currículo, mas as regras usadas podem deixar passar alguns.",
       "accountTitle": "Sem conta, sem rastreamento",
-      "accountText": "Sem cadastro, sem análises de uso e sem telemetria, no app ou neste site.",
-      "more": "Veja como o Alex cuida dos seus dados"
+      "accountText": "Sem cadastro, sem análises de uso e sem telemetria, no app ou neste site."
     },
     "honest": {
       "title": "Sem inventar nada",
       "text": "O Alex pode reformular, reorganizar e destacar, mas nunca inventa empregadores, cargos, datas, diplomas, habilidades ou números. Um código confere cada documento com seu currículo e devolve nomes e números que não encontra nele. O Alex nunca chuta uma resposta em um formulário e nunca envia uma candidatura por você.",
       "note": "Modelos de IA ainda cometem erros, principalmente os pequenos. Leia cada documento antes de enviar."
-    },
-    "choice": {
-      "title": "Sua IA, sua escolha",
-      "text": "Use modelos gratuitos ou pagos pela sua própria conta do OpenRouter, modelos no seu computador ou uma combinação, tarefa por tarefa. Você paga o provedor diretamente, e o Alex não cobra nada a mais."
     },
     "languages": {
       "title": "Em 18 idiomas",
@@ -91,8 +84,19 @@
     },
     "support": {
       "title": "Gratuito e apoiado por quem usa",
-      "text": "O Alex não tem anúncios, assinaturas nem recursos pagos. Se o Alex ajudar você, você pode apoiar o Alex com uma contribuição.",
+      "text": "Não há nada para comprar no Alex. Se o Alex ajudar você, você pode apoiar o Alex com uma contribuição.",
       "button": "Apoie o Alex"
+    },
+    "howLink": "Veja como funciona",
+    "free": {
+      "title": "Gratuito para usar, e a IA também pode ser",
+      "appTitle": "O app é gratuito",
+      "appText": "Sem preço, sem assinatura, sem anúncios e sem recursos pagos. O Alex é de código aberto, então qualquer pessoa pode ler o código.",
+      "aiTitle": "A IA pode não custar nada",
+      "aiText": "Rode modelos de IA gratuitos no seu próprio computador com o Ollama ou o LM Studio, sem custo por uso e sem limite diário. Eles precisam de um computador potente, e um PC gamer funciona bem. Ou use os modelos gratuitos do OpenRouter, que têm um limite diário. Modelos pagos são opcionais: você paga direto ao provedor, e o Alex não cobra nada a mais.",
+      "gamingLink": "Use seu PC gamer com o Alex",
+      "privateTitle": "Privacidade com IA no seu computador",
+      "privateText": "Quando os modelos de IA rodam no seu próprio computador, nada do que você escreve sai dele. Seu currículo e suas cartas só saem quando você se candidata."
     }
   },
   "pbd": {

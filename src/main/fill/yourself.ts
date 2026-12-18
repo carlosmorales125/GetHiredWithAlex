@@ -203,16 +203,20 @@ export function isIdLabel(label: string, packs: Packs = COUNTRY_PACKS, id?: stri
  * Exact labels that count on any form when filling: all but the English "Category", which is a
  * reservation category only on that country's forms ("Category" elsewhere is a job's), and the
  * English "Visa status", Japan's status of residence only on Japanese forms (elsewhere Alex leaves
- * it to the user's answer). Whole-label words in other languages, such as Urdu ذات or Marathi
- * जात, always count.
+ * it to the user's answer), and Singapore's "Citizenship status" and "Residency status" only on
+ * Singapore's forms. Whole-label words in other languages, such as Urdu ذات or Marathi जात,
+ * always count.
  */
 const ANYWHERE: ExactRule = (id, language) =>
-  !((id === 'category' || id === 'residence-status') && language === 'en');
+  !((id === 'category' || id === 'residence-status' || id === 'sg-residency') && language === 'en');
 /**
- * Exact labels that count on any form when keeping or drafting: all but the English "Category".
- * A bare "Visa status" is never kept or sent to a model, whatever the form's country.
+ * Exact labels that count on any form when keeping or drafting: all but the English "Category"
+ * and Singapore's "Citizenship status" and "Residency status", which on US forms ask about work
+ * authorization (Singapore's own words, "Singapore PR", "Work Pass Type", count everywhere). A
+ * bare "Visa status" is never kept or sent to a model, whatever the form's country.
  */
-const KEEPING: ExactRule = (id, language) => !(id === 'category' && language === 'en');
+const KEEPING: ExactRule = (id, language) =>
+  !((id === 'category' || id === 'sg-residency') && language === 'en');
 
 /**
  * Whether a label holds one of the sensitive questions of any country Alex has a pack for, such

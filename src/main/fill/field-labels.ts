@@ -80,8 +80,21 @@ const en: Labels = {
   preferredName: ['preferred name', 'nickname', 'preferred first name'],
   email: ['email', 'e-mail', 'email address'],
   phone: ['phone', 'phone number', 'mobile', 'telephone', 'cell phone', 'mobile number'],
-  street: ['street address', 'address', 'street', 'address line 1'],
-  streetNumber: ['house number', 'street number', 'building number'],
+  street: ['street address', 'address', 'street', 'address line 1', 'street name'],
+  // Singapore writes the block or house number apart: "Blk/House No.", "Block No.".
+  streetNumber: [
+    'house number',
+    'street number',
+    'building number',
+    'blk/house no',
+    'house/block no',
+    'block/house no',
+    'blk no',
+    'block no',
+    'block number',
+    'house no',
+  ],
+  // Singapore's unit: "#05-123".
   unit: [
     'address line 2',
     'apartment',
@@ -89,6 +102,8 @@ const en: Labels = {
     'suite',
     'apartment number',
     'apartment, suite, etc.',
+    'unit no',
+    'unit number',
   ],
   // Pakistan's, Bangladesh's (and India's) "Permanent address" is the one on the ID card; the
   // present or postal address is where the person lives.
@@ -1230,6 +1245,39 @@ export function asksLatinName(label: string): boolean {
   return LATIN_NAME_WORDS.some((word) => holds(text, word));
 }
 
+/**
+ * Words for a citizenship, residency or work pass status ("Citizenship status", "Singapore PR",
+ * "Work Pass Type"): a work permit answer, kept only in Your details' work permit part, never as
+ * the person's own question and never in a draft, on any form.
+ */
+const PERMIT_STATUS_WORDS = [
+  'citizenship status',
+  'citizenship',
+  'residency status',
+  'residential status',
+  'residence status',
+  'immigration status',
+  'visa status',
+  'visa type',
+  'pass type',
+  'type of pass',
+  'type of work pass',
+  'work permit type',
+  'type of work permit',
+  'permanent resident',
+  '国籍身份',
+  '居民身份',
+  '公民或永久居民',
+  '永久居民',
+  '准证类型',
+].map(normalizeLabel);
+
+/** Whether a label asks for a citizenship, residency or work pass status. */
+export function asksPermitStatus(label: string): boolean {
+  const text = normalizeLabel(label);
+  return PERMIT_STATUS_WORDS.some((word) => holds(text, word));
+}
+
 /** Words for a district, which `labelKey` reads as the region. */
 const DISTRICT_WORDS = ['district', 'জেলা'].map(normalizeLabel);
 
@@ -1927,9 +1975,49 @@ export function asksEmergencyDetail(label: string): boolean {
   });
 }
 
+/**
+ * Things a form may ask the name of, in English: a building, estate or other place, or a project.
+ * "Building Name", "Name of the estate" and "Project name" are never the person's name; Your
+ * details keep no building name (the unit holds "#05-123"), so they are asked. Labels with their
+ * own field keep it ("Street name", "School name"). Chinese labels (大厦名称, 楼宇名称) hold no
+ * word for a person's name, so they never were one.
+ */
+const THING_WORDS = [
+  'building',
+  'buildings',
+  'condo',
+  'condominium',
+  'estate',
+  'apartment',
+  'block',
+  'tower',
+  'property',
+  'development',
+  'project',
+  'product',
+  'program',
+  'programme',
+  'course',
+  'event',
+  'team',
+  'department',
+  'bank',
+  'hotel',
+];
+const THING_NAME = new RegExp(
+  `(?:^|\\s)(?:${THING_WORDS.join('|')})\\s+names?(?:\\s|$)|(?:^|\\s)names?\\s+of\\s+(?:the\\s+|your\\s+)?(?:${THING_WORDS.join('|')})(?:\\s|$)`,
+  'u',
+);
+
 function nameKeyOrOther(label: string, language: LanguageCode): FieldKey | null {
   const text = normalizeLabel(label);
   if (!text) return null;
+  const key = nameKeyOrOtherOf(text, language);
+  // "Building Name", "Name of the estate": a thing's name, never the person's.
+  return key && NAME_KEYS.has(key) && THING_NAME.test(text) ? null : key;
+}
+
+function nameKeyOrOtherOf(text: string, language: LanguageCode): FieldKey | null {
   if (holdsMarker(text, KANA_MARKERS)) {
     const { rest, key } = withoutMarker(text, KANA_MARKERS, language);
     if (!rest) return 'fullNameReading';

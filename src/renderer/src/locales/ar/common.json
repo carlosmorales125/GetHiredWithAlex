@@ -51,8 +51,8 @@
   "support": {
     "link": "ادعم المطوّر",
     "bannerTitle": "شكرًا لاستخدامك Alex",
-    "bannerText": "أرسلت {count, plural, zero {# طلب} one {طلبًا واحدًا} two {طلبين} few {# طلبات} many {# طلبًا} other {# طلب}} باستخدام Alex. Alex مجاني؛ وإذا كان مفيدًا لك، يمكنك أن تدعو المطوّر إلى فنجان قهوة.",
-    "button": "ادعُني إلى فنجان قهوة",
+    "bannerText": "أرسلت {count, plural, zero {# طلب} one {طلبًا واحدًا} two {طلبين} few {# طلبات} many {# طلبًا} other {# طلب}} باستخدام Alex. Alex مجاني؛ وإذا كان مفيدًا لك، يمكنك دعم Alex بإكرامية.",
+    "button": "ادعم Alex",
     "later": "ليس الآن",
     "never": "عدم الإظهار مرة أخرى"
   }

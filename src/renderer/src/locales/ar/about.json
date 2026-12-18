@@ -9,9 +9,9 @@
   "legalTitle": "المعلومات القانونية",
   "license": "Alex برنامج حر، متاح بموجب رخصة GNU Affero General Public License، الإصدار 3.",
   "supportTitle": "ادعم Alex",
-  "support": "Alex مجاني. إذا ساعدك في البحث عن عمل، يمكنك أن تدعو المطوّر إلى فنجان قهوة.",
-  "supportButton": "ادعُني إلى فنجان قهوة",
-  "supportAmount": "ادعُني إلى فنجان قهوة ({amount})",
+  "support": "Alex مجاني. إذا ساعدك في البحث عن عمل، يمكنك دعم Alex بإكرامية.",
+  "supportButton": "ادعم Alex",
+  "supportAmount": "إكرامية {amount}",
   "supportCustom": "اختيار المبلغ بنفسك",
   "supportNote": "تُفتح صفحة الدفع من Stripe في متصفحك. الإكرامية اختيارية ولا تفتح أي ميزة: تبقى كل الميزات مجانية."
 }

@@ -62,13 +62,13 @@
   "uses": [
    "src/renderer/src/components/support/support.tsx: {choices.length === 1 ? t('supportButton') : t('supportCustom')}"
   ],
-  "note": "Button that opens a page to send the developer a small tip. The English phrase 'Buy Me a Coffee' is deliberate: use the natural, friendly equivalent in this language (as if inviting someone for a coffee), not a literal word-for-word translation. It is not a brand name here."
+  "note": "Button that opens a page to send a small tip that supports Alex. Use the same words as the site's 'Support Alex' navigation item in this language."
  },
  "supportAmount": {
   "uses": [
    "src/renderer/src/components/support/support.tsx: {t('supportAmount', { amount: money(SUPPORT_AMOUNTS[choice]) })}"
   ],
-  "note": "Same 'Buy Me a Coffee' tip button, with the amount in parentheses, such as '($5)'. Keep {amount} as is."
+  "note": "Tip button with an amount, such as 'Tip $5'. Keep {amount} as is."
  },
  "supportCustom": {
   "uses": [

@@ -30,7 +30,7 @@
     "accessibility": "Aksesibilitas",
     "changelog": "Catatan perubahan",
     "contact": "Kontak: {email}",
-    "coffee": "Traktir saya kopi",
+    "coffee": "Dukung Alex",
     "copyright": "© {year} Quanhex LLC"
   },
   "home": {
@@ -91,7 +91,7 @@
     },
     "support": {
       "title": "Gratis, dan didukung oleh para penggunanya",
-      "text": "Alex tidak memiliki iklan, langganan, atau fitur berbayar. Jika Alex membantu Anda, Anda dapat mentraktir pengembangnya kopi.",
+      "text": "Alex tidak memiliki iklan, langganan, atau fitur berbayar. Jika Alex membantu Anda, Anda dapat mendukung Alex dengan memberi tip.",
       "button": "Dukung Alex"
     }
   },
@@ -264,9 +264,9 @@
   },
   "support": {
     "title": "Dukung Alex",
-    "lead": "Alex gratis, tanpa iklan dan tanpa fitur berbayar. Jika Alex membantu Anda, Anda dapat mentraktir pengembangnya kopi. Tip tidak membuka fitur apa pun; Alex tetap sama untuk semua orang.",
-    "coffeeTitle": "Traktir saya kopi",
-    "amount": "Traktir saya kopi ({amount})",
+    "lead": "Alex gratis, tanpa iklan dan tanpa fitur berbayar. Jika Alex membantu Anda, Anda dapat mendukung Alex dengan memberi tip. Tip tidak membuka fitur apa pun; Alex tetap sama untuk semua orang.",
+    "coffeeTitle": "Kirim tip",
+    "amount": "Beri tip {amount}",
     "custom": "Pilih jumlah Anda",
     "stripe": "Anda membayar di halaman Stripe. Alex dan situs ini tidak pernah melihat detail kartu Anda.",
     "notReady": "Tip segera dibuka.",

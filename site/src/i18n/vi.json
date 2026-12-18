@@ -30,7 +30,7 @@
     "accessibility": "Trợ năng",
     "changelog": "Nhật ký thay đổi",
     "contact": "Liên hệ: {email}",
-    "coffee": "Mời tôi một ly cà phê",
+    "coffee": "Ủng hộ Alex",
     "copyright": "© {year} Quanhex LLC"
   },
   "home": {
@@ -91,7 +91,7 @@
     },
     "support": {
       "title": "Miễn phí, nhờ sự ủng hộ của người dùng",
-      "text": "Alex không có quảng cáo, không có gói thuê bao và không có tính năng trả phí. Nếu Alex giúp được bạn, bạn có thể mời nhà phát triển một ly cà phê.",
+      "text": "Alex không có quảng cáo, không có gói thuê bao và không có tính năng trả phí. Nếu Alex giúp được bạn, bạn có thể gửi tiền ủng hộ Alex.",
       "button": "Ủng hộ Alex"
     }
   },
@@ -264,9 +264,9 @@
   },
   "support": {
     "title": "Ủng hộ Alex",
-    "lead": "Alex miễn phí, không quảng cáo và không có tính năng trả phí. Nếu Alex giúp được bạn, bạn có thể mời nhà phát triển một ly cà phê. Tiền ủng hộ không mở khóa gì cả; Alex vẫn như nhau với mọi người.",
-    "coffeeTitle": "Mời tôi một ly cà phê",
-    "amount": "Mời tôi một ly cà phê ({amount})",
+    "lead": "Alex miễn phí, không quảng cáo và không có tính năng trả phí. Nếu Alex giúp được bạn, bạn có thể gửi tiền ủng hộ Alex. Tiền ủng hộ không mở khóa gì cả; Alex vẫn như nhau với mọi người.",
+    "coffeeTitle": "Gửi tiền ủng hộ",
+    "amount": "Ủng hộ {amount}",
     "custom": "Chọn số tiền của bạn",
     "stripe": "Bạn thanh toán trên trang của Stripe. Alex và trang web này không bao giờ thấy thông tin thẻ của bạn.",
     "notReady": "Sắp mở nhận ủng hộ.",

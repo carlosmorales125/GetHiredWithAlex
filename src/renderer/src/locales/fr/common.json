@@ -51,8 +51,8 @@
   "support": {
     "link": "Soutenir le développeur",
     "bannerTitle": "Merci d’utiliser Alex",
-    "bannerText": "Vous avez envoyé {count, plural, one {# candidature} other {# candidatures}} avec Alex. Alex ne coûte rien ; si l’app vous a été utile, vous pouvez offrir un café au développeur.",
-    "button": "Offrez-moi un café",
+    "bannerText": "Vous avez envoyé {count, plural, one {# candidature} other {# candidatures}} avec Alex. Alex ne coûte rien ; si l’app vous a été utile, vous pouvez soutenir Alex avec un pourboire.",
+    "button": "Soutenir Alex",
     "later": "Pas maintenant",
     "never": "Ne plus afficher"
   }

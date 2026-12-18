@@ -134,7 +134,7 @@ export const ipcContract = {
   'legal:seenPrivacy': { input: z.void(), output: z.void() },
   /** A link inside a legal document; any other is refused. */
   'legal:openLink': { input: z.strictObject({ url: z.string().max(500) }), output: z.void() },
-  /** Which tip links exist ("Buy Me a Coffee"). */
+  /** Which tip links exist ("Support Alex"). */
   'support:info': { input: z.void(), output: z.object({ choices: z.array(supportChoiceSchema) }) },
   'support:open': { input: z.strictObject({ choice: supportChoiceSchema }), output: z.void() },
   /** Shares an email address with Quanhex. Only after the user ticks the consent box. */

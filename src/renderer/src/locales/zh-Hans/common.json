@@ -51,8 +51,8 @@
   "support": {
     "link": "支持开发者",
     "bannerTitle": "感谢使用Alex",
-    "bannerText": "你已通过Alex发送了{count, plural, other {# 份申请}}。Alex是免费的；如果它帮到了你，可以请开发者喝杯咖啡。",
-    "button": "请我喝杯咖啡",
+    "bannerText": "你已通过Alex发送了{count, plural, other {# 份申请}}。Alex是免费的；如果它帮到了你，可以打赏支持Alex。",
+    "button": "支持Alex",
     "later": "以后再说",
     "never": "不再显示"
   }

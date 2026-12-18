@@ -189,16 +189,16 @@ test('mentions tips once after three applications sent, and never after "Don\'t 
   const banner = page.getByRole('region', { name: 'Thanks for using Alex' });
   await expect(banner).toContainText("You've sent 4 applications with Alex.");
   expect(await violationsOn(page)).toEqual([]);
-  await banner.getByRole('button', { name: 'Buy Me a Coffee' }).click();
+  await banner.getByRole('button', { name: 'Support Alex' }).click();
   await expect
     .poll(() => app.evaluate(() => (globalThis as unknown as { opened: string[] }).opened))
     .toEqual([tip]);
 
-  // The coffee link at the foot of every screen, and the choices in About.
+  // The support link at the foot of every screen, and the choices in About.
   await page.getByRole('button', { name: 'Support the developer' }).click();
   await page.getByRole('navigation').getByRole('button', { name: 'About' }).click();
-  await expect(page.getByRole('button', { name: 'Buy Me a Coffee ($3)' })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Buy Me a Coffee ($10)' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Tip $3' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Tip $10' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Choose your own amount' })).toBeVisible();
 
   await banner.getByRole('button', { name: "Don't show again" }).click();

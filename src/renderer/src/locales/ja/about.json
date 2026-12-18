@@ -9,9 +9,9 @@
   "legalTitle": "法的情報",
   "license": "Alex はフリーソフトウェアで、GNU Affero General Public License バージョン 3 のもとで公開されています。",
   "supportTitle": "Alex を応援する",
-  "support": "Alex は無料です。仕事探しの役に立ったら、開発者にコーヒーを 1 杯おごっていただけるとうれしいです。",
-  "supportButton": "コーヒーをおごる",
-  "supportAmount": "コーヒーをおごる({amount})",
+  "support": "Alex は無料です。仕事探しの役に立ったら、投げ銭で Alex を応援していただけるとうれしいです。",
+  "supportButton": "Alex を応援する",
+  "supportAmount": "{amount} を投げ銭する",
   "supportCustom": "金額を自分で決める",
   "supportNote": "ブラウザで Stripe の支払いページが開きます。チップは任意で、何かが使えるようになるわけではありません。すべての機能は無料のままです。"
 }

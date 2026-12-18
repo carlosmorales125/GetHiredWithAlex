@@ -9,9 +9,9 @@
   "legalTitle": "Informasi hukum",
   "license": "Alex adalah perangkat lunak bebas, dibagikan di bawah GNU Affero General Public License, versi 3.",
   "supportTitle": "Dukung Alex",
-  "support": "Alex gratis. Jika Alex membantu pencarian kerja Anda, Anda bisa mentraktir pengembangnya secangkir kopi.",
-  "supportButton": "Traktir saya kopi",
-  "supportAmount": "Traktir saya kopi ({amount})",
+  "support": "Alex gratis. Jika Alex membantu pencarian kerja Anda, Anda bisa mendukung Alex dengan memberi tip.",
+  "supportButton": "Dukung Alex",
+  "supportAmount": "Beri tip {amount}",
   "supportCustom": "Tentukan jumlah sendiri",
   "supportNote": "Membuka halaman pembayaran Stripe di browser Anda. Tip bersifat opsional dan tidak membuka apa pun: semua fitur tetap gratis."
 }

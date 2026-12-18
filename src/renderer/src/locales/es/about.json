@@ -9,9 +9,9 @@
   "legalTitle": "Información legal",
   "license": "Alex es software libre, distribuido bajo la GNU Affero General Public License, versión 3.",
   "supportTitle": "Apoya a Alex",
-  "support": "Alex es gratis. Si Alex te ayudó en tu búsqueda de empleo, puedes invitar a un café al desarrollador.",
-  "supportButton": "Invítame a un café",
-  "supportAmount": "Invítame a un café ({amount})",
+  "support": "Alex es gratis. Si Alex te ayudó en tu búsqueda de empleo, puedes apoyar a Alex con una propina.",
+  "supportButton": "Apoya a Alex",
+  "supportAmount": "Propina de {amount}",
   "supportCustom": "Elige tu propia cantidad",
   "supportNote": "Abre la página de pago de Stripe en tu navegador. Las propinas son opcionales y no desbloquean nada: todas las funciones siguen siendo gratis."
 }

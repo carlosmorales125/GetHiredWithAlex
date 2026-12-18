@@ -97,7 +97,7 @@ The consent text says: "Share your email with Quanhex LLC so we know who's using
 
 ### Tips
 
-If you send a tip ("Buy Me a Coffee"), you pay on Stripe's page, under [Stripe's privacy policy](https://stripe.com/privacy). Alex and our website never see your payment details. We receive only what Stripe shares with merchants, such as your name, email and the amount.
+If you send a tip ("Support Alex"), you pay on Stripe's page, under [Stripe's privacy policy](https://stripe.com/privacy). Alex and our website never see your payment details. We receive only what Stripe shares with merchants, such as your name, email and the amount.
 
 ### Things Alex opens for you
 

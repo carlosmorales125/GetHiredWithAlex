@@ -51,8 +51,8 @@
   "support": {
     "link": "ادعم المطوّر",
     "bannerTitle": "شكرًا إنك بتستخدم Alex",
-    "bannerText": "إنت بعت {count, plural, zero {# طلب} one {طلب واحد} two {طلبين} few {# طلبات} many {# طلب} other {# طلب}} عن طريق Alex. Alex ببلاش؛ ولو فادك، ممكن تعزم المطوّر على فنجان قهوة.",
-    "button": "اعزمني على قهوة",
+    "bannerText": "إنت بعت {count, plural, zero {# طلب} one {طلب واحد} two {طلبين} few {# طلبات} many {# طلب} other {# طلب}} عن طريق Alex. Alex ببلاش؛ ولو فادك، ممكن تدعم Alex بإكرامية.",
+    "button": "ادعم Alex",
     "later": "مش دلوقتي",
     "never": "متظهرش تاني"
   }

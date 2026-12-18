@@ -9,9 +9,9 @@
   "legalTitle": "Pháp lý",
   "license": "Alex là phần mềm tự do, được chia sẻ theo giấy phép GNU Affero General Public License, phiên bản 3.",
   "supportTitle": "Ủng hộ Alex",
-  "support": "Alex miễn phí. Nếu Alex đã giúp ích cho việc tìm việc của bạn, bạn có thể mời nhà phát triển một ly cà phê.",
-  "supportButton": "Mời tôi một ly cà phê",
-  "supportAmount": "Mời tôi một ly cà phê ({amount})",
+  "support": "Alex miễn phí. Nếu Alex đã giúp ích cho việc tìm việc của bạn, bạn có thể gửi tiền ủng hộ Alex.",
+  "supportButton": "Ủng hộ Alex",
+  "supportAmount": "Ủng hộ {amount}",
   "supportCustom": "Tự chọn số tiền",
   "supportNote": "Mở trang thanh toán của Stripe trong trình duyệt của bạn. Tiền ủng hộ là tùy ý và không mở khóa thêm gì: mọi tính năng vẫn miễn phí."
 }

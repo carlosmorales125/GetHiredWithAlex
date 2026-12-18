@@ -216,7 +216,7 @@
   "uses": [
    "src/renderer/src/components/support/support.tsx: {t('support.button')}"
   ],
-  "note": "Same 'Buy Me a Coffee' tip button: the natural, friendly equivalent in this language."
+  "note": "Same 'Support Alex' tip button as the site's nav item."
  },
  "support.later": {
   "uses": [

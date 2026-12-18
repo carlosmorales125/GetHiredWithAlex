@@ -100,7 +100,7 @@ export const settingsSchema = z.strictObject({
   legal_accepted: z.strictObject({ version: z.string(), at: z.number().int() }).nullable(),
   /** The version of the Privacy Policy the user was shown. A newer one shows a notice once. */
   privacy_seen: z.string().nullable(),
-  /** The one-time "Buy Me a Coffee" note after the third application sent. */
+  /** The one-time "Support Alex" note after the third application sent. */
   support_prompt: z.strictObject({
     dismissed: z.boolean(),
     last_shown: z.number().int().nullable(),

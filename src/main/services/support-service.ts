@@ -1,7 +1,7 @@
 import { RpcError } from '@shared/rpc';
 import { SUPPORT_CHOICES, SUPPORT_LINKS, isSupportUrl, type SupportChoice } from '@shared/support';
 
-/** "Buy Me a Coffee": opens a Stripe payment page in the user's browser. Alex sees no payment. */
+/** "Support Alex": opens a Stripe payment page in the user's browser. Alex sees no payment. */
 export class SupportService {
   constructor(
     private readonly options: {

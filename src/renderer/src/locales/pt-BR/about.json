@@ -9,9 +9,9 @@
   "legalTitle": "Informações legais",
   "license": "O Alex é software livre, distribuído sob a GNU Affero General Public License, versão 3.",
   "supportTitle": "Apoie o Alex",
-  "support": "O Alex é gratuito. Se o Alex ajudou na sua busca por emprego, você pode pagar um café para o desenvolvedor.",
-  "supportButton": "Me paga um café",
-  "supportAmount": "Me paga um café ({amount})",
+  "support": "O Alex é gratuito. Se o Alex ajudou na sua busca por emprego, você pode apoiar o Alex com uma contribuição.",
+  "supportButton": "Apoie o Alex",
+  "supportAmount": "Contribuir com {amount}",
   "supportCustom": "Escolher outro valor",
   "supportNote": "Abre a página de pagamento da Stripe no seu navegador. As gorjetas são opcionais e não liberam nada: todos os recursos continuam gratuitos."
 }

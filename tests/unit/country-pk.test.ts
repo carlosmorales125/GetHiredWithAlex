@@ -429,3 +429,110 @@ describe("Pakistan's CNIC by its shape", () => {
     expect(isNeverKept('Anything', `CNIC ${CNIC}`, { phones: ['+92 300 1234567'] })).toBe(true);
   });
 });
+
+describe('the permanent address, by the job country', () => {
+  const home = item('address', {
+    street: '18 Magnolia Lane',
+    city: 'Roswell',
+    region: 'Georgia',
+    postalCode: '30075',
+    country: 'United States',
+  });
+  const others = fullProfile.filter(({ kind }) => kind !== 'address');
+  const at = (jobCountry: string | null, items: PersonalItem[] = [...others, home]) => ({
+    ...profile('en', jobCountry),
+    items,
+  });
+
+  it('fills "Permanent Address" and its parts from the home address where forms ask no registered one', () => {
+    for (const country of ['US', 'GB', null])
+      for (const [label, value] of [
+        ['Permanent Address', '18 Magnolia Lane'],
+        ['Permanent address (if different)', '18 Magnolia Lane'],
+        ['Permanent City', 'Roswell'],
+        ['Permanent Zip Code', '30075'],
+      ] as const) {
+        const found = resolveField({ label, type: 'text' }, at(country));
+        expect(found.kind, `${label} ${country}`).toBe('fill');
+        if (found.kind === 'fill') expect(found.value, `${label} ${country}`).toContain(value);
+        if (found.kind === 'fill')
+          expect(
+            checkFill(
+              { field: { label, type: 'text' }, value: found.value, source: found.source },
+              { items: at(country).items, answers: [], jobCountry: country, language: 'en' },
+            ),
+            `${label} ${country}`,
+          ).toEqual({ ok: true });
+      }
+  });
+
+  it('still asks for the address on an ID card there, never the home one', () => {
+    for (const country of ['US', null])
+      for (const label of ['Address as per CNIC', 'Registered Address'])
+        expect(resolveField({ label, type: 'text' }, at(country)).kind, `${label} ${country}`).toBe(
+          'ask',
+        );
+  });
+
+  it('keeps "Permanent Address" to the registered one where forms ask for it', () => {
+    for (const country of ['IN', 'PK', 'BD', 'ID', 'VN'])
+      for (const label of ['Permanent Address', 'Permanent City', 'Permanent Zip Code'])
+        expect(resolveField({ label, type: 'text' }, at(country)).kind, `${label} ${country}`).toBe(
+          'ask',
+        );
+  });
+});
+
+describe('the address on the NID', () => {
+  const present = item('address', {
+    street: 'House 12, Road 5, Dhanmondi',
+    city: 'Dhaka',
+    postalCode: '1205',
+    country: 'Bangladesh',
+  });
+  const card = item('address', {
+    street: 'Zindabazar Road 7',
+    city: 'Sylhet',
+    postalCode: '3100',
+    country: 'Bangladesh',
+    registered: true,
+  });
+  const others = fullProfile.filter(({ kind }) => kind !== 'address');
+
+  it('fills "Address as per NID" from the registered address, as "Address as per CNIC"', () => {
+    for (const [label, country] of [
+      ['Address as per NID', 'BD'],
+      ['Address as per CNIC', 'PK'],
+    ] as const) {
+      expect(yourselfReason(label, 'en', country), label).toBeNull();
+      const items = [...others, present, card];
+      const found = resolveField({ label, type: 'text' }, { ...profile('en', country), items });
+      expect(found.kind, label).toBe('fill');
+      if (found.kind === 'fill') {
+        expect(found.value, label).toContain('Zindabazar Road 7');
+        expect(
+          checkFill(
+            { field: { label, type: 'text' }, value: found.value, source: found.source },
+            { items, answers: [], jobCountry: country, language: 'en' },
+          ),
+          label,
+        ).toEqual({ ok: true });
+      }
+    }
+  });
+
+  it('still refuses the NID number itself', () => {
+    for (const label of ['NID', 'NID Number', 'NID No', 'Address as per NID Number'])
+      expect(yourselfReason(label, 'en', 'BD'), label).toBe('id');
+    expect(yourselfReason('এনআইডি নম্বর', 'bn', 'BD')).toBe('id');
+  });
+});
+
+describe("the parents' names on Pakistani forms", () => {
+  it("are the pack's own sensitive questions, with or without the apostrophe", () => {
+    for (const label of ['Fathers Name', "Mother's Name", 'Mother Name', 'Mothers Name'])
+      expect(reason(label), label).toBe('sensitive');
+    for (const label of ['والدہ کا نام', 'ماں کا نام'])
+      expect(reason(label, 'ur'), label).toBe('sensitive');
+  });
+});

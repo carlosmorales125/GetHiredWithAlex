@@ -105,6 +105,7 @@ export const PK_PACK: CountryPack = {
         en: [
           "Father's Name",
           'Father Name',
+          'Fathers Name',
           "Father's/Husband's Name",
           "Father's / Husband's Name",
           'Father/Husband Name',
@@ -113,6 +114,15 @@ export const PK_PACK: CountryPack = {
         ur: ['والد کا نام', 'ولدیت', 'والد/شوہر کا نام', 'والد / شوہر کا نام', 'ولدیت/زوجیت'],
       },
       words: { en: [['father', 'name']] },
+    },
+    {
+      // The mother's name, which some forms ask beside the father's.
+      id: 'mother',
+      labels: {
+        en: ["Mother's Name", 'Mother Name', 'Mothers Name'],
+        ur: ['والدہ کا نام', 'ماں کا نام'],
+      },
+      words: { en: [['mother', 'name']] },
     },
     {
       id: 'spouse',

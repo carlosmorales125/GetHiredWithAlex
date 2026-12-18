@@ -1149,23 +1149,59 @@ export function asksWholeAddress(label: string): boolean {
  * whatever words come between: "Alamat lengkap sesuai KTP", "Địa chỉ theo CCCD".
  */
 const REGISTERED_WORDS: Partial<Record<LanguageCode, readonly string[]>> = {
-  en: ['registered', 'id card', 'permanent', 'cnic', 'nid'],
+  en: ['registered', 'id card', 'cnic', 'nid'],
   id: ['ktp', 'e-ktp', 'kartu identitas', 'identitas', 'kartu tanda penduduk'],
   vi: ['thường trú', 'căn cước', 'cccd', 'cmnd', 'hộ khẩu'],
-  ur: ['مستقل', 'شناختی کارڈ'],
-  bn: ['স্থায়ী', 'এনআইডি', 'জাতীয় পরিচয়পত্র'],
+  ur: ['شناختی کارڈ'],
+  bn: ['এনআইডি', 'জাতীয় পরিচয়পত্র'],
 };
-const asksRegistered = (text: string, language: LanguageCode) =>
+/**
+ * "Permanent": the address on the ID card only where the job country's forms ask for one
+ * (`address.registered`: India, Pakistan, Bangladesh). Elsewhere, as on US campus forms, the
+ * permanent address is the home one.
+ */
+const PERMANENT_WORDS: Partial<Record<LanguageCode, readonly string[]>> = {
+  en: ['permanent'],
+  ur: ['مستقل'],
+  bn: ['স্থায়ী'],
+};
+const holdsAnyOf = (
+  text: string,
+  language: LanguageCode,
+  table: Partial<Record<LanguageCode, readonly string[]>>,
+) =>
   [language, 'en' as const]
-    .flatMap((code) => REGISTERED_WORDS[code] ?? [])
+    .flatMap((code) => table[code] ?? [])
     .some((word) => holds(text, normalizeLabel(word)));
+const asksRegistered = (text: string, language: LanguageCode, permanentToo = true) =>
+  holdsAnyOf(text, language, REGISTERED_WORDS) ||
+  (permanentToo && holdsAnyOf(text, language, PERMANENT_WORDS));
 
 /**
  * Whether a field asks about the address on the ID card or residence record ("Kota sesuai KTP",
- * "Phường/Xã theo CCCD"): its part then comes only from the address marked as registered.
+ * "Phường/Xã theo CCCD"): its part then comes only from the address marked as registered. With
+ * `registers` false (the job country's forms ask for no registered address), "permanent" alone
+ * doesn't count.
  */
-export function asksRegisteredAddress(label: string, language: LanguageCode = 'en'): boolean {
-  return asksRegistered(normalizeLabel(label), language);
+export function asksRegisteredAddress(
+  label: string,
+  language: LanguageCode = 'en',
+  registers = true,
+): boolean {
+  return asksRegistered(normalizeLabel(label), language, registers);
+}
+
+/** Words that ask for a number: "NID Number", "CNIC No.", "NID #", নম্বর, نمبر. */
+const ID_NUMBER = /(?<![\p{L}\p{N}])(?:number|no|nr|num)(?![\p{L}\p{N}])|#|নম্বর|নং|نمبر|نمبرز/u;
+
+/**
+ * Whether a label asks for the address on an ID card ("Address as per NID", "এনআইডি অনুযায়ী
+ * ঠিকানা") and no number: the ID check lets it through, though it names the card.
+ */
+export function asksCardAddress(label: string, language: LanguageCode = 'en'): boolean {
+  return (
+    labelKey(label, language) === 'registeredAddress' && !ID_NUMBER.test(normalizeLabel(label))
+  );
 }
 
 /** Words for a district, which `labelKey` reads as the region. */

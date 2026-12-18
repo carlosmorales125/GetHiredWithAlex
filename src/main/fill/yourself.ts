@@ -1,6 +1,7 @@
 import { COUNTRY_PACKS, type CountryCode, type CountryPack } from '@shared/countries';
 import type { LanguageCode } from '@shared/languages';
 import {
+  asksCardAddress,
   FAMILY_WORDS,
   FIELD_LABELS,
   fieldKey,
@@ -714,7 +715,8 @@ export function yourselfReason(
 ): YourselfReason | null {
   const packs = more.packs ?? COUNTRY_PACKS;
   const yesNo = more.field ? onlyYesNo(more.field, language) : false;
-  if (!yesNo && isIdLabel(label, packs)) return 'id';
+  // The address on the card ("Address as per NID") is an address, not the card's number.
+  if (!yesNo && isIdLabel(label, packs) && !asksCardAddress(label, language)) return 'id';
   if (more.field && asksReservation(more.field)) return 'sensitive';
   const pack = jobCountry !== null && Object.hasOwn(packs, jobCountry) ? packs[jobCountry] : null;
   if (pack && names(label, pack.sensitiveQuestions)) return 'sensitive';

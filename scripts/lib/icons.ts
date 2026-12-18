@@ -17,24 +17,11 @@ export const ICON_FILES = [
   'build/resources/tray@2x.png',
   'build/resources/badge.png',
   'build/resources/window.png',
-  // The site's preview picture for links shared in chats and social posts; no text, so one for all languages.
-  'site/public/og.png',
   // From the site's tab icon (site/public/favicon.svg): iPhone home screens, and browsers without SVG icons.
+  // The site's link preview picture (site/public/og.png) is drawn by hand, not here.
   'site/public/apple-touch-icon.png',
   'site/public/favicon-48.png',
 ] as const;
-
-/** The icon in the middle of a 1200 × 630 card, in the site's colors (site/src/styles/tokens.css). */
-const ogCard = (svg: Buffer) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
-  <rect width="1200" height="630" fill="#f3f2f8"/>
-  <svg x="390" y="105" width="420" height="420" viewBox="0 0 1024 1024">${svg
-    .toString('utf8')
-    .replace(/^[\s\S]*?<svg[^>]*>/, '')
-    .replace(/<\/svg>\s*$/, '')
-    .replaceAll('#3a50c8', '#3346a8')
-    .replaceAll('#1f2f8c', '#27378a')
-    .replaceAll('#ffd166', '#2fbde6')}</svg>
-</svg>`;
 
 const png = (svg: Buffer | string, size: number) =>
   Buffer.from(new Resvg(svg, { fitTo: { mode: 'width', value: size } }).render().asPng());
@@ -62,12 +49,12 @@ export function renderIcons(
   return {
     'build/icon.png': png(svg, 1024),
     ...sizes,
-    'build/resources/tray.png': png(svg, 16),
-    'build/resources/tray@2x.png': png(svg, 32),
+    // The tray (Windows and Linux) takes the simpler head of the site's tab icon: it reads at 16 px.
+    'build/resources/tray.png': png(favicon, 16),
+    'build/resources/tray@2x.png': png(favicon, 32),
     'build/resources/badge.png': png(BADGE_SVG, 32),
     // Linux shows this one in the window list; macOS and Windows take the app's own icon.
     'build/resources/window.png': png(svg, 512),
-    'site/public/og.png': png(ogCard(svg), 1200),
     'site/public/apple-touch-icon.png': png(touchIcon(favicon), 180),
     'site/public/favicon-48.png': png(favicon, 48),
   };

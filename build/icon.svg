@@ -1,14 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
-  <!-- Alex: an "A" whose crossbar is a check mark. Brand blue from tokens.css (primary). -->
-  <defs>
-    <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#3a50c8"/>
-      <stop offset="1" stop-color="#1f2f8c"/>
-    </linearGradient>
-  </defs>
-  <rect x="100" y="100" width="824" height="824" rx="186" fill="url(#tile)"/>
-  <g fill="none" stroke="#ffffff" stroke-linecap="round" stroke-linejoin="round" stroke-width="88">
-    <path d="M300 770 L512 262 L724 770"/>
-    <path d="M372 590 L468 680 L668 470" stroke="#ffd166"/>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" fill="none">
+  <rect x="100" y="100" width="824" height="824" rx="186" fill="#3346A8"/>
+  <path d="M496 346 L502 272 L522 272 L528 346 Z" fill="#FFFFFF" stroke="#1F1D4F" stroke-width="26" stroke-linejoin="round"/>
+  <path d="M452 374 C452 342 478 330 512 330 C546 330 572 342 572 374 Z" fill="#FFFFFF" stroke="#1F1D4F" stroke-width="26" stroke-linejoin="round"/>
+  <circle cx="512" cy="236" r="44" fill="#2FBDE6" stroke="#1F1D4F" stroke-width="26"/>
+  <rect x="172" y="514" width="82" height="196" rx="41" fill="#4E65D6" stroke="#1F1D4F" stroke-width="26"/>
+  <rect x="770" y="514" width="82" height="196" rx="41" fill="#4E65D6" stroke="#1F1D4F" stroke-width="26"/>
+  <rect x="228" y="370" width="568" height="486" rx="220" fill="#FFFFFF" stroke="#1F1D4F" stroke-width="26"/>
+  <rect x="296" y="446" width="432" height="334" rx="142" fill="#1F1D4F"/>
+  <path d="M366 592 C366 550 444 550 444 592" stroke="#5FD6F2" stroke-width="32" stroke-linecap="round"/>
+  <path d="M580 592 C580 550 658 550 658 592" stroke="#5FD6F2" stroke-width="32" stroke-linecap="round"/>
+  <path d="M460 672 C484 704 540 704 564 672" stroke="#5FD6F2" stroke-width="30" stroke-linecap="round"/>
 </svg>

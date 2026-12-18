@@ -213,10 +213,10 @@ The site (`site/`) has its own palette, "Robot C: royal blue + lavender", in `si
 - `--accent` (with `--accent-foreground`) for small brand marks: highlighted words in headings, the numbered step circles, the current page's underline, note borders. `--primary` for buttons and links.
 - `--warning`, not `--destructive`, for "Missing" items in the fit-check example, always with its icon and the visible "Missing:" label.
 - High contrast keeps its own palettes (7:1 for text): light sets `--primary` and `--ring` to `#1f2a7a`, dark sets `--primary` to `#c9d0ff`; the rest is unchanged.
-- No hard-coded colors in components; where a token can't be used (favicon, the `og.png` card drawn by `pnpm icons`, the theme-color meta tag: `#f3f2f8` light, `#14132a` dark), use these values.
-- Logo and pictures: the header logo is Alex's head (`site/src/assets/brand/alex-logo.svg`, inlined by `Brand.astro`); the tab icon is a simpler head (`site/public/favicon.svg`), from which `pnpm icons` draws `apple-touch-icon.png` and `favicon-48.png`. Page pictures are in `site/src/assets/marketing/` (the home page's two, and one above the title of Download, FAQ, Privacy by design, Blog and Support); they are decorative (`alt=""`). The link preview card (`og.png`) still shows the app's "A".
+- No hard-coded colors in components; where a token can't be used (favicon, the theme-color meta tag: `#f3f2f8` light, `#14132a` dark), use these values.
+- Logo and pictures: the header logo is Alex's head (`site/src/assets/brand/alex-logo.svg`, inlined by `Brand.astro`); the tab icon is a simpler head (`site/public/favicon.svg`), from which `pnpm icons` draws `apple-touch-icon.png` and `favicon-48.png`. Page pictures are in `site/src/assets/marketing/` (the home page's two, and one above the title of Download, FAQ, Privacy by design, Blog and Support); they are decorative (`alt=""`). The link preview card (`site/public/og.png`, 1200 × 630) is a picture of Alex drawn by hand, not by `pnpm icons`.
 - Hyphens only for German and Russian (`:lang(de)`, `:lang(ru)`); every other language wraps between words.
-- The desktop app's colors are separate and unchanged (`src/renderer/src/styles/tokens.css`, `tests/unit/tokens.test.ts`), and so is the app icon (`build/icon.svg`).
+- The desktop app's colors are separate and unchanged (`src/renderer/src/styles/tokens.css`, `tests/unit/tokens.test.ts`). The app icon (`build/icon.svg`) is Alex's head on a royal blue tile; the tray (Windows and Linux) uses the tab icon's simpler head.
 
 ## Writing blog posts
 Blog posts for GetHiredWithAlex.com are usually written by Claude on request ("write a blog post about…"). Follow these steps every time.

@@ -2,6 +2,7 @@ import { COUNTRY_PACKS, type CountryCode, type CountryPack } from '@shared/count
 import type { LanguageCode } from '@shared/languages';
 import {
   asksCardAddress,
+  asksEmergencyDetail,
   FAMILY_WORDS,
   FIELD_LABELS,
   fieldKey,
@@ -302,6 +303,8 @@ const EMERGENCY_WORDS: readonly string[] = [
   'контакт для экстренной связи',
   'جهة اتصال الطوارئ',
   'جهة الاتصال في حالات الطوارئ',
+  'رقم الطوارئ',
+  'رقم للطوارئ',
   'आपातकालीन संपर्क',
   'আপৎকালীন যোগাযোগ',
   'জরুরি যোগাযোগ',
@@ -316,9 +319,11 @@ let emergencyWords: string[] | null = null;
 export function namesEmergencyContact(label: string): boolean {
   emergencyWords ??= wordsWithoutAccents(EMERGENCY_WORDS);
   const words = emergencyWords;
-  return [label, withoutNotes(label)]
-    .flatMap((one) => [...readSymbols(one).map(normalizeLabel), ...foldLabel(one)])
-    .some((text) => words.some((word) => holds(text, word)));
+  return (
+    [label, withoutNotes(label)]
+      .flatMap((one) => [...readSymbols(one).map(normalizeLabel), ...foldLabel(one)])
+      .some((text) => words.some((word) => holds(text, word))) || asksEmergencyDetail(label)
+  );
 }
 
 /** Scripts written without spaces, where a label counts anywhere in a longer one. */

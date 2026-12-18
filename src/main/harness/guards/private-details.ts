@@ -244,8 +244,17 @@ const TAIL_WORDS = 4;
 
 /** Whether a label is one Alex never sends on: the labels above, the packs', a family member's name. */
 function forbiddenLabel(label: string): boolean {
-  return namesPackLabel(label, undefined, FORBIDDEN) || namesFamilyMember(label);
+  const known = seen?.get(label);
+  if (known !== undefined) return known;
+  const forbidden = namesPackLabel(label, undefined, FORBIDDEN) || namesFamilyMember(label);
+  seen?.set(label, forbidden);
+  return forbidden;
 }
+/**
+ * Labels already read in this `removeForbidden` call, and whether each is never sent on. A label
+ * is read the same way every time, so a long text reads each one once.
+ */
+let seen: Map<string, boolean> | null = null;
 /**
  * The most characters read as a label before a colon, besides the segment's start and the colon
  * before (whose label is read only up to its first bracket when longer).
@@ -342,6 +351,15 @@ function forbiddenIn(segment: string, reading: string, tried: Set<string>): stri
 
 /** Takes out facts that Alex never keeps, such as a date of birth. */
 export function removeForbidden(text: string): string {
+  seen = new Map();
+  try {
+    return removeForbiddenLines(text);
+  } finally {
+    seen = null;
+  }
+}
+
+function removeForbiddenLines(text: string): string {
   /** Labels whose values haven't come yet. In a table, all labels can come before all values. */
   let waiting = 0;
   return text

@@ -563,7 +563,6 @@ const CITIES: Record<CountryCode, string[]> = {
     'Buona Vista',
     'Kent Ridge',
     'Tuas',
-    'Harbourfront',
     'Bugis',
     'Serangoon',
     'Hougang',
@@ -821,7 +820,7 @@ function regionLookup(): Lookup {
  * the fail-safe is deliberate.
  */
 const NOT_MAINLAND =
-  /hong kong|kowloon|macau|macao|taipei|taiwan|香港|九龙|九龍|新界|澳门|澳門|台北|臺北|台湾|台灣|臺灣/;
+  /\b(?:hong kong|kowloon|macau|macao|taipei|taiwan)\b|香港|九龙|九龍|新界|澳门|澳門|台北|臺北|台湾|台灣|臺灣/;
 
 const MAX_WORDS = 5;
 

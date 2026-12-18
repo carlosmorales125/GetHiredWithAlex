@@ -17,6 +17,9 @@ Alex 1.2.0 adds Pakistan, Bangladesh, China and Singapore, a new look with Alex 
 
 **Fixes**
 - A form field about someone else (an emergency contact, a reference, a supervisor, a family member or a company) never gets your own phone, email, address or name. Before, a US "Emergency Contact Phone" could get your own phone number.
+- Fields for a work or company email or phone ("Company email", "Business phone", 公司邮箱) are now asked instead of filled, because they can mean an employer's contact.
+- "Contact No." and "Contact number" are now filled with your phone; Singapore and Indian forms use them most.
+- A job in Harbourfront, Toronto is no longer read as a job in Singapore.
 - Some Chinese mobile numbers were mistaken for an ID number and refused, even in a phone field.
 - Current-pay questions in more wordings are asked, never filled with the pay you want.
 - On US and other forms that don't ask for an ID-card address, "Permanent Address" gets your home address again.

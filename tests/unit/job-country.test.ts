@@ -385,6 +385,14 @@ describe('jobCountryOf for China and Singapore', () => {
   for (const [location, country] of cases) {
     it(`${location} is ${country}`, () => expect(of(location)).toBe(country));
   }
+  it('never reads a Toronto Harbourfront job as Singapore', () => {
+    expect(of('Harbourfront, Toronto, ON')).not.toBe('SG');
+    expect(of('HarbourFront, Singapore')).toBe('SG');
+  });
+  it('matches Macau only as a whole word', () => {
+    expect(of('Macaubas, Bahia, Brazil')).toBe('BR');
+    expect(of('Macau')).toBeNull();
+  });
   it('uses the .cn and .sg sites', () => {
     expect(of('Remote', 'https://jobs.example.com.cn/x')).toBe('CN');
     expect(of('Remote', 'https://jobs.example.com.sg/x')).toBe('SG');

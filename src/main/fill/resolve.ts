@@ -432,7 +432,29 @@ const NOW_OR_BEFORE: Record<LanguageCode, readonly string[]> = {
   bn: ['বর্তমান', 'আগের', 'সর্বশেষ'],
   te: ['ప్రస్తుత', 'మునుపటి', 'గత'],
   ja: ['現在', '現行', '前職'],
-  'zh-Hans': ['当前', '目前', '现在', '上一份'],
+  // 现 (now), 离职前 (before leaving), 以前 (before), 上家 (the last employer), 原 (former);
+  // one-character words count only as a whole label, so each is written with what follows it.
+  'zh-Hans': [
+    '当前',
+    '目前',
+    '现在',
+    '上一份',
+    '现年薪',
+    '现月薪',
+    '现薪',
+    '现工资',
+    '现收入',
+    '离职前',
+    '以前',
+    '上家',
+    '上一家',
+    '原年薪',
+    '原月薪',
+    '原薪',
+    '原工资',
+    '原公司',
+    '原单位',
+  ],
 };
 const nowOrBefore = Object.fromEntries(
   Object.entries(NOW_OR_BEFORE).map(([code, words]) => [code, words.map(normalizeLabel)]),

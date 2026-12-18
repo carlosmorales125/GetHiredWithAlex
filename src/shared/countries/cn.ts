@@ -60,7 +60,15 @@ export const CN_PACK: CountryPack = {
       // The Mainland Travel Permit for Hong Kong and Macau (港澳通行证), and Taiwan's (台湾通行证).
       id: 'travel-permit',
       labels: {
-        'zh-Hans': ['港澳通行证号码', '港澳通行证号', '港澳通行证', '台湾通行证号码', '通行证号码'],
+        // Number forms only: "是否持有港澳通行证" is a yes or no question.
+        'zh-Hans': [
+          '港澳通行证号码',
+          '港澳通行证号',
+          '港澳通行证编号',
+          '台湾通行证号码',
+          '通行证号码',
+          '通行证编号',
+        ],
         en: ['Travel Permit Number', 'Exit-Entry Permit Number'],
       },
     },
@@ -199,18 +207,10 @@ export const CN_PACK: CountryPack = {
     {
       // Another person's name and phone: never the person's own.
       id: 'emergency-contact',
-      labels: { 'zh-Hans': ['紧急联系人', '紧急联络人', '紧急联系电话'] },
-      // Whole labels only, and in English only on Chinese forms (`yourself.ts`): elsewhere an
-      // emergency contact's name is asked, as someone else's.
-      exact: {
-        en: [
-          'Emergency Contact',
-          'Emergency Contact Name',
-          'Emergency Contact Phone',
-          'Emergency Contact Number',
-          'Emergency Contact Phone Number',
-          'Emergency Contact Relationship',
-        ],
+      // Left to the person on every form, in every language (`namesEmergencyContact`).
+      labels: {
+        'zh-Hans': ['紧急联系人', '紧急联络人', '紧急联系电话', '紧急联系地址'],
+        en: ['Emergency Contact'],
       },
     },
     {

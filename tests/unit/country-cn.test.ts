@@ -391,3 +391,54 @@ describe("China's citizen ID number by its shape", () => {
 // The first has a wrong check character, the second a 13th month with a right one.
 const ORDER_BAD_CHECK = wrongCheck('31011519900101102');
 const ORDER_BAD_DATE = withCheck('31011519901301107');
+
+describe('China, fix round 1', () => {
+  it('never refuses a Chinese mobile on a phone field, bare or spaced', () => {
+    // Each passes CPF's check digits by chance: 11 digits, as a Chinese mobile has.
+    for (const mobile of ['13177124043', '13361762880', '13347113055'])
+      for (const answer of [
+        mobile,
+        `${mobile.slice(0, 3)} ${mobile.slice(3, 7)} ${mobile.slice(7)}`,
+      ])
+        for (const question of ['手机号码', 'Mobile'])
+          expect(never(answer, question), `${answer} ${question}`).toBe(false);
+    // In free text it may still be a CPF: refused, as a Brazilian mobile there would be.
+    expect(never('13177124043')).toBe(true);
+  });
+
+  it('asks for the pay a person earns now, never fills it with the pay wanted', () => {
+    for (const label of ['现年薪', '现月薪', '离职前月薪', '上家公司月薪', '原年薪', '以前的薪资'])
+      expect(
+        resolveField({ label, type: 'text' }, { ...profile('zh-Hans'), items: withPay }),
+        label,
+      ).toEqual({ kind: 'ask', key: 'salary', reason: 'missing' });
+  });
+
+  it("leaves an emergency contact's details to the person on every form", () => {
+    for (const [label, language] of [
+      ['Emergency Contact', 'en'],
+      ['Emergency Contact Name', 'en'],
+      ['Emergency Contact Phone', 'en'],
+      ['Emergency Contact Relationship', 'en'],
+      ['紧急联系人', 'zh-Hans'],
+      ['紧急联系人电话', 'zh-Hans'],
+      ['紧急联系地址', 'zh-Hans'],
+    ] as const)
+      for (const country of ['US', 'CN', null]) {
+        const result = resolveField({ label, type: 'text' }, profile(language, country));
+        expect(result, `${label} ${country}`).toEqual({ kind: 'yourself', reason: 'sensitive' });
+        expect(mayKeep(label, 'Jane Doe'), label).toBe(false);
+      }
+  });
+
+  it('reads a yes or no question about the travel permit as no ID number', () => {
+    expect(reason('是否持有港澳通行证')).toBeNull();
+    expect(reason('港澳通行证号码')).toBe('id');
+    expect(reason('港澳通行证编号')).toBe('id');
+  });
+});
+
+const withPay = [
+  ...fullProfile.filter(({ kind }) => kind !== 'availability'),
+  item('availability', { salaryAmount: 300000 }),
+];

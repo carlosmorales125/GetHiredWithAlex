@@ -200,24 +200,18 @@ export function isIdLabel(label: string, packs: Packs = COUNTRY_PACKS, id?: stri
 
 /**
  * Exact labels that count on any form when filling: all but the English "Category", which is a
- * reservation category only on that country's forms ("Category" elsewhere is a job's), the
+ * reservation category only on that country's forms ("Category" elsewhere is a job's), and the
  * English "Visa status", Japan's status of residence only on Japanese forms (elsewhere Alex leaves
- * it to the user's answer), and the English "Emergency contact", left to the person only on
- * Chinese forms (elsewhere it is asked, as someone else's name). Whole-label words in other
- * languages, such as Urdu ذات or Marathi जात, always count.
+ * it to the user's answer). Whole-label words in other languages, such as Urdu ذات or Marathi
+ * जात, always count.
  */
 const ANYWHERE: ExactRule = (id, language) =>
-  !(
-    (id === 'category' || id === 'residence-status' || id === 'emergency-contact') &&
-    language === 'en'
-  );
+  !((id === 'category' || id === 'residence-status') && language === 'en');
 /**
- * Exact labels that count on any form when keeping or drafting: all but the English "Category"
- * and "Emergency contact" (whose name is already never drafted, as someone else's). A bare "Visa
- * status" is never kept or sent to a model, whatever the form's country.
+ * Exact labels that count on any form when keeping or drafting: all but the English "Category".
+ * A bare "Visa status" is never kept or sent to a model, whatever the form's country.
  */
-const KEEPING: ExactRule = (id, language) =>
-  !((id === 'category' || id === 'emergency-contact') && language === 'en');
+const KEEPING: ExactRule = (id, language) => !(id === 'category' && language === 'en');
 
 /**
  * Whether a label holds one of the sensitive questions of any country Alex has a pack for, such
@@ -236,6 +230,7 @@ export function isSensitiveLabel(
   const rule = use === 'fill' ? ANYWHERE : KEEPING;
   return (
     namesFamilyMember(label) ||
+    namesEmergencyContact(label) ||
     Object.values(packs).some((pack) => names(label, pack.sensitiveQuestions, rule))
   );
 }
@@ -278,6 +273,49 @@ export function namesFamilyMember(label: string): boolean {
   return named.some(
     (text) => name.some((word) => holds(text, word)) && family.some((word) => holds(text, word)),
   );
+}
+
+/**
+ * Words for an emergency contact, in the languages Alex speaks: someone else's name, phone,
+ * address and relationship, never the person's own, so never filled from Your details, kept or
+ * drafted, on any form.
+ */
+const EMERGENCY_WORDS: readonly string[] = [
+  'emergency contact',
+  'emergency contacts',
+  'in case of emergency',
+  'contacto de emergencia',
+  'contacto en caso de emergencia',
+  "contact d'urgence",
+  "contact en cas d'urgence",
+  'personne à prévenir',
+  'notfallkontakt',
+  'contato de emergência',
+  'contacto de emergência',
+  'kontak darurat',
+  'liên hệ khẩn cấp',
+  'liên lạc khẩn cấp',
+  'экстренный контакт',
+  'контакт для экстренной связи',
+  'جهة اتصال الطوارئ',
+  'جهة الاتصال في حالات الطوارئ',
+  'आपातकालीन संपर्क',
+  'আপৎকালীন যোগাযোগ',
+  'জরুরি যোগাযোগ',
+  'ہنگامی رابطہ',
+  '緊急連絡先',
+  '紧急联系',
+  '紧急联络',
+];
+let emergencyWords: string[] | null = null;
+
+/** Whether a label asks about an emergency contact ("Emergency contact phone", 紧急联系人电话). */
+export function namesEmergencyContact(label: string): boolean {
+  emergencyWords ??= wordsWithoutAccents(EMERGENCY_WORDS);
+  const words = emergencyWords;
+  return [label, withoutNotes(label)]
+    .flatMap((one) => [...readSymbols(one).map(normalizeLabel), ...foldLabel(one)])
+    .some((text) => words.some((word) => holds(text, word)));
 }
 
 /** Scripts written without spaces, where a label counts anywhere in a longer one. */

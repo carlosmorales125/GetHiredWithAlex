@@ -1312,7 +1312,14 @@ const ID_NUMBERS: readonly {
   written?: (digits: string, run: Run, value: string) => boolean;
 }[] = [
   { length: 12, check: aadhaar, grouped: false, phones: PHONE_SHAPES.in, pack: false },
-  { length: 11, check: cpf, grouped: false, phones: PHONE_SHAPES.br, pack: true },
+  // A Chinese mobile has 11 digits too, and about one in a hundred passes CPF's check digits.
+  {
+    length: 11,
+    check: cpf,
+    grouped: false,
+    phones: [...PHONE_SHAPES.br, ...PHONE_SHAPES.cn],
+    pack: true,
+  },
   { length: 12, check: myNumber, grouped: false, phones: PHONE_SHAPES.jp, pack: true },
   { length: 12, check: cccd, grouped: true, phones: PHONE_SHAPES.vn, pack: true },
   { length: 14, check: egyptId, grouped: true, phones: PHONE_SHAPES.eg, pack: true },

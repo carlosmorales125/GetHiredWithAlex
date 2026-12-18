@@ -6,6 +6,7 @@ import { EG_PACK } from './eg';
 import { ID_PACK } from './id';
 import { IN_PACK } from './in';
 import { JP_PACK } from './jp';
+import { PK_PACK } from './pk';
 import { US_PACK } from './us';
 import { VN_PACK } from './vn';
 
@@ -18,6 +19,7 @@ export const COUNTRY_PACKS: Readonly<Record<CountryCode, CountryPack>> = Object.
   ID: countryPackSchema.parse(ID_PACK),
   IN: countryPackSchema.parse(IN_PACK),
   JP: countryPackSchema.parse(JP_PACK),
+  PK: countryPackSchema.parse(PK_PACK),
   US: countryPackSchema.parse(US_PACK),
   VN: countryPackSchema.parse(VN_PACK),
 });

@@ -905,6 +905,9 @@ const PHONE_SHAPES = {
   eg: [/^201[0125]\d{8}$/, /^01[0125]\d{8}$/],
   id: [/^628[1-9]\d{7,10}$/, /^08[1-9]\d{7,10}$/],
   vn: [/^84[35789]\d{8}$/, /^0[35789]\d{8}$/],
+  pk: [/^923\d{9}$/, /^03\d{9}$/],
+  // With 880 a Bangladeshi mobile has 13 digits and starts with 8, as an Azad Kashmir CNIC does.
+  bd: [/^8801[3-9]\d{8}$/, /^01[3-9]\d{8}$/],
   us: [/^1[2-9]\d{9}$/],
 } satisfies Record<string, RegExp[]>;
 const ANY_PHONE = Object.values(PHONE_SHAPES).flat();
@@ -926,7 +929,7 @@ interface Run {
  * The windows of `length` digits of every run in the answer, with the run each is in. An ID number
  * with a check digit is looked for at every start, so a year or another group before or after it
  * ("2024 4827 1905 3615", "4827 1905 3615 0000") hides nothing. One without (CCCD, Egypt's ID,
- * NIK) only in `grouped` windows, which start and end where the run's groups do: inside a longer
+ * NIK, CNIC) only in `grouped` windows, which start and end where the run's groups do: inside a longer
  * run its structure alone matches too often ("3201 0132 0598 0001" holds "010132059800", a
  * CCCD-shaped window). So a longer number of another kind, such as a tracking number, is refused
  * when a window of it passes a check-digit ID (security first), never for a chance structure.
@@ -960,7 +963,7 @@ const CPF_PUNCTUATION = /\d{3}\.\d{3}\.\d{3}-\d{2}/;
 
 /** An ID number's name right before the number ("CPF:", "NIK", "マイナンバー"): never a phone. */
 const ID_LABEL_BEFORE =
-  /(?:(?<![\p{L}\p{N}])(?:cpf|rg|nik|ktp|npwp|cccd|cmnd|aadhaa?r|uidai|pan|my ?number|national id|id(?: card)?|căn cước|định danh)|マイナンバー|個人番号|الرقم القومي|رقم الهوية|आधार)(?:\s*(?:no\.?|n[º°]|number|nomor|số|番号))?\s*[:：#.-]?\s*$/iu;
+  /(?:(?<![\p{L}\p{N}])(?:cpf|rg|nik|ktp|npwp|cccd|cmnd|cnic|nicop|nic|ntn|b-?form|aadhaa?r|uidai|pan|my ?number|national id|id(?: card)?|căn cước|định danh)|マイナンバー|個人番号|الرقم القومي|رقم الهوية|شناختی کارڈ|आधार)(?:\s*(?:no\.?|n[º°]|number|nomor|số|番号))?\s*[:：#.-]?\s*$/iu;
 
 /**
  * Whether a window that passes an ID number's check is a phone number instead, judged on its whole
@@ -1139,6 +1142,18 @@ function nik(digits: string): boolean {
 }
 
 /**
+ * Pakistan's CNIC (and the NICOP and B-Form, which share its number): thirteen digits, written
+ * xxxxx-xxxxxxx-x, with no check digit, so its structure decides. The first digit is the
+ * province: 1 to 7 (Khyber Pakhtunkhwa, FATA, Punjab, Sindh, Balochistan, Islamabad,
+ * Gilgit-Baltistan; Geo News, The Express Tribune and python-stdnum's validator, see `pk.ts`),
+ * and 8 for Azad Kashmir (search results only; kept, security first). The last digit is odd for
+ * men and even for women, so any digit counts.
+ */
+function cnic(digits: string): boolean {
+  return /^[1-8]/.test(digits);
+}
+
+/**
  * Each ID number by its length, the check its digits pass, and its own country's phones. `pack`
  * marks the shapes of this plan's packs, which certification numbers aren't checked against.
  */
@@ -1156,6 +1171,13 @@ const ID_NUMBERS: readonly {
   { length: 12, check: cccd, grouped: true, phones: PHONE_SHAPES.vn, pack: true },
   { length: 14, check: egyptId, grouped: true, phones: PHONE_SHAPES.eg, pack: true },
   { length: 16, check: nik, grouped: true, phones: PHONE_SHAPES.id, pack: true },
+  {
+    length: 13,
+    check: cnic,
+    grouped: true,
+    phones: [...PHONE_SHAPES.pk, ...PHONE_SHAPES.bd],
+    pack: true,
+  },
 ];
 
 /** Whether a question or its answer is something Alex never keeps. */
@@ -1179,7 +1201,7 @@ export function isNeverKept(
     yesNo?: boolean;
     /**
      * The answer is a certification or license number from Your details: the shapes of CPF, My
-     * Number, Egypt's ID, NIK and CCCD are common in such numbers, so only US, Indian and card
+     * Number, Egypt's ID, NIK, CCCD and CNIC are common in such numbers, so only US, Indian and card
      * numbers are checked in it.
      */
     certification?: boolean;

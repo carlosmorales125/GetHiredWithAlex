@@ -50,7 +50,7 @@ type ReadingKey = (typeof READING_KEYS)[number];
 
 /**
  * The parts of an address some countries' forms ask for on their own: the house number and the
- * complement (Brazil, Japan), and the address as registered (Indonesia, Vietnam). English and the
+ * complement (Brazil, Japan), and the address as registered (Indonesia, Vietnam, Pakistan). English and the
  * languages of those countries have labels.
  */
 export const ADDRESS_PART_KEYS = ['streetNumber', 'unit', 'registeredAddress'] as const;
@@ -90,7 +90,14 @@ const en: Labels = {
     'apartment number',
     'apartment, suite, etc.',
   ],
-  registeredAddress: ['registered address', 'address as registered'],
+  // Pakistan's (and India's) "Permanent address" is the one on the ID card; the present or postal
+  // address is where the person lives.
+  registeredAddress: [
+    'registered address',
+    'address as registered',
+    'permanent address',
+    'address as per cnic',
+  ],
   city: ['city', 'town'],
   area: ['neighborhood', 'district', 'suburb', 'locality'],
   region: ['state', 'province', 'region', 'state/province'],
@@ -564,9 +571,11 @@ const ur: Labels = {
   preferredName: ['پسندیدہ نام'],
   email: ['ای میل', 'ای میل ایڈریس'],
   phone: ['فون نمبر', 'فون', 'موبائل نمبر'],
-  street: ['پتہ', 'گلی'],
+  street: ['پتہ', 'گلی', 'موجودہ پتہ', 'رہائشی پتہ', 'ڈاک کا پتہ'],
+  // The permanent address, on the CNIC.
+  registeredAddress: ['مستقل پتہ', 'شناختی کارڈ کے مطابق پتہ'],
   city: ['شہر'],
-  area: ['محلہ', 'علاقہ'],
+  area: ['محلہ', 'علاقہ', 'ضلع', 'تحصیل'],
   region: ['صوبہ', 'ریاست'],
   postalCode: ['پوسٹل کوڈ', 'زپ کوڈ', 'پن کوڈ', 'پنکوڈ'],
   country: ['ملک'],
@@ -1134,9 +1143,10 @@ export function asksWholeAddress(label: string): boolean {
  * whatever words come between: "Alamat lengkap sesuai KTP", "Địa chỉ theo CCCD".
  */
 const REGISTERED_WORDS: Partial<Record<LanguageCode, readonly string[]>> = {
-  en: ['registered', 'id card'],
+  en: ['registered', 'id card', 'permanent', 'cnic'],
   id: ['ktp', 'e-ktp', 'kartu identitas', 'identitas', 'kartu tanda penduduk'],
   vi: ['thường trú', 'căn cước', 'cccd', 'cmnd', 'hộ khẩu'],
+  ur: ['مستقل', 'شناختی کارڈ'],
 };
 const asksRegistered = (text: string, language: LanguageCode) =>
   [language, 'en' as const]

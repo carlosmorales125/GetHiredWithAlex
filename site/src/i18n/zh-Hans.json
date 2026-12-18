@@ -30,7 +30,7 @@
     "accessibility": "无障碍",
     "changelog": "更新日志",
     "contact": "联系方式：{email}",
-    "coffee": "请我喝杯咖啡",
+    "coffee": "支持Alex",
     "copyright": "© {year} Quanhex LLC"
   },
   "home": {
@@ -91,7 +91,7 @@
     },
     "support": {
       "title": "免费，由用户支持",
-      "text": "Alex没有广告、没有订阅，也没有付费功能。如果它对你有帮助，你可以请开发者喝杯咖啡。",
+      "text": "Alex没有广告、没有订阅，也没有付费功能。如果它对你有帮助，你可以打赏支持Alex。",
       "button": "支持Alex"
     }
   },
@@ -264,9 +264,9 @@
   },
   "support": {
     "title": "支持Alex",
-    "lead": "Alex免费，没有广告，也没有付费功能。如果它对你有帮助，你可以请开发者喝杯咖啡。打赏不会解锁任何功能；Alex对每个人都一样。",
-    "coffeeTitle": "请我喝杯咖啡",
-    "amount": "请我喝杯咖啡（{amount}）",
+    "lead": "Alex免费，没有广告，也没有付费功能。如果它对你有帮助，你可以打赏支持Alex。打赏不会解锁任何功能；Alex对每个人都一样。",
+    "coffeeTitle": "打赏",
+    "amount": "打赏{amount}",
     "custom": "自选金额",
     "stripe": "你在Stripe的页面上付款。Alex和本网站从不会看到你的银行卡信息。",
     "notReady": "打赏即将开放。",

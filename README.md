@@ -152,7 +152,7 @@ rate limit); see [worker/README.md](worker/README.md) to create it. No email is 
 
 ### Still to set up
 
-- Stripe Payment Links for "Buy Me a Coffee": `SUPPORT_LINKS` in `src/shared/support.ts`. Until
+- Stripe Payment Links for "Support Alex": `SUPPORT_LINKS` in `src/shared/support.ts`. Until
   then Alex and the site say tips open soon.
 - The Turnstile site key (`SITE_TURNSTILE_SITE_KEY`) and the D1 database id in
   `worker/wrangler.toml`.

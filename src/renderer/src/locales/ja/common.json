@@ -51,8 +51,8 @@
   "support": {
     "link": "開発者を応援する",
     "bannerTitle": "Alex をご利用いただきありがとうございます",
-    "bannerText": "Alex で {count, plural, other {# 件の応募}}を送信しました。Alex は無料です。役に立ったら、開発者にコーヒーをおごっていただけるとうれしいです。",
-    "button": "コーヒーをおごる",
+    "bannerText": "Alex で {count, plural, other {# 件の応募}}を送信しました。Alex は無料です。役に立ったら、投げ銭で Alex を応援していただけるとうれしいです。",
+    "button": "Alex を応援する",
     "later": "今はしない",
     "never": "今後表示しない"
   }

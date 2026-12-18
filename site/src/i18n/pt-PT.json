@@ -30,7 +30,7 @@
     "accessibility": "Acessibilidade",
     "changelog": "Registo de alterações",
     "contact": "Contacto: {email}",
-    "coffee": "Pague-me um café",
+    "coffee": "Apoiar Alex",
     "copyright": "© {year} Quanhex LLC"
   },
   "home": {
@@ -91,7 +91,7 @@
     },
     "support": {
       "title": "Gratuita e apoiada por quem a utiliza",
-      "text": "Alex não tem anúncios, subscrições nem funcionalidades pagas. Se Alex lhe for útil, pode pagar um café ao programador.",
+      "text": "Alex não tem anúncios, subscrições nem funcionalidades pagas. Se Alex lhe for útil, pode apoiar Alex com uma gorjeta.",
       "button": "Apoiar Alex"
     }
   },
@@ -264,12 +264,12 @@
   },
   "support": {
     "title": "Apoiar Alex",
-    "lead": "Alex é uma aplicação gratuita, sem anúncios e sem funcionalidades pagas. Se Alex lhe for útil, pode pagar um café ao programador. Um donativo não desbloqueia nada; Alex é igual para todas as pessoas.",
-    "coffeeTitle": "Pague-me um café",
-    "amount": "Pague-me um café ({amount})",
+    "lead": "Alex é uma aplicação gratuita, sem anúncios e sem funcionalidades pagas. Se Alex lhe for útil, pode apoiar Alex com uma gorjeta. Uma gorjeta não desbloqueia nada; Alex é igual para todas as pessoas.",
+    "coffeeTitle": "Enviar uma gorjeta",
+    "amount": "Gorjeta de {amount}",
     "custom": "Escolher o valor",
     "stripe": "Paga na página da Stripe. Nem Alex nem este site veem os dados do seu cartão.",
-    "notReady": "Os donativos abrem em breve.",
+    "notReady": "As gorjetas abrem em breve.",
     "emailTitle": "Manter o contacto (opcional)",
     "emailLead": "Partilhe o seu email para sabermos quem está a usar Alex.",
     "emailLabel": "Endereço de email",

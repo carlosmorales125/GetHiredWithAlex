@@ -9,9 +9,9 @@
   "legalTitle": "Informations légales",
   "license": "Alex est un logiciel libre, distribué sous la GNU Affero General Public License, version 3.",
   "supportTitle": "Soutenir Alex",
-  "support": "Alex ne coûte rien. Si Alex a facilité votre recherche d’emploi, vous pouvez offrir un café au développeur.",
-  "supportButton": "Offrez-moi un café",
-  "supportAmount": "Offrez-moi un café ({amount})",
+  "support": "Alex ne coûte rien. Si Alex a facilité votre recherche d’emploi, vous pouvez soutenir Alex avec un pourboire.",
+  "supportButton": "Soutenir Alex",
+  "supportAmount": "Pourboire de {amount}",
   "supportCustom": "Choisir votre montant",
   "supportNote": "Ouvre la page de paiement de Stripe dans votre navigateur. Les pourboires sont facultatifs et ne débloquent rien : toutes les fonctionnalités restent gratuites."
 }

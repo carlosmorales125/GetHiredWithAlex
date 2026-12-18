@@ -1,5 +1,5 @@
 {
-  "_reuse": "These site texts must use the exact translation the app already has (src/renderer/src/locales/<code>/...): support.consent = settings.json email.consent; the quoted sentence inside pbd.privateMode.text = common.json providerNotice.private; footer.coffee, support.coffeeTitle = common.json support.button; support.amount = about.json supportAmount (same wording, {amount} kept); footer.privacy = legal.json privacy; footer.terms = legal.json terms; legal.binding = legal.json binding; support.emailTitle = onboarding.json email.title.",
+  "_reuse": "These site texts must use the exact translation the app already has (src/renderer/src/locales/<code>/...): support.consent = settings.json email.consent; the quoted sentence inside pbd.privateMode.text = common.json providerNotice.private; footer.coffee = common.json support.button; support.amount = about.json supportAmount (same wording, {amount} kept); footer.privacy = legal.json privacy; footer.terms = legal.json terms; legal.binding = legal.json binding; support.emailTitle = onboarding.json email.title.",
   "_tags": "Keep every tag exactly: <li>…</li> wraps list items (translate the text inside, keep one <li> per item, same count); named tags such as <policy>, <source>, <releases>, <pbd>, <download>, <github>, <quanhex> become links: keep the tag names untranslated and put them around the words that should be the link. Keep {placeholders} untranslated.",
   "meta.title": "Browser tab title pattern: page name, then the product name. Keep the ' | Alex' order natural for the language.",
   "meta.homeTitle": "Title of the home page in search results (about 60 characters at most).",
@@ -23,7 +23,7 @@
   "download.unsigned.windows": "Use Windows' own wording in that language for 'Windows protected your PC', 'More info' and 'Run anyway' if you know it; otherwise keep the English in quotes.",
   "download.unsigned.mac": "Use macOS's own wording in that language for 'Done', 'System Settings', 'Privacy & Security' and 'Open Anyway' if you know it.",
   "faq.free.a": "OpenRouter's daily limit of free requests.",
-  "support.coffeeTitle": "Heading for tips. Same words as the app's 'Buy Me a Coffee' button in this language.",
+  "support.coffeeTitle": "Heading of the tips section on the Support Alex page.",
   "support.robot": "Turnstile is a check that the visitor is a person, shown under the form.",
   "blog.inEnglish": "Short label on a blog post that isn't translated yet: it's in English.",
   "changelog.release": "Heading of one version: 'Version 1.2.0'.",

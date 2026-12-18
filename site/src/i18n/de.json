@@ -30,7 +30,7 @@
     "accessibility": "Barrierefreiheit",
     "changelog": "Änderungsprotokoll",
     "contact": "Kontakt: {email}",
-    "coffee": "Einen Kaffee spendieren",
+    "coffee": "Alex unterstützen",
     "copyright": "© {year} Quanhex LLC"
   },
   "home": {
@@ -91,7 +91,7 @@
     },
     "support": {
       "title": "Kostenlos und getragen von den Menschen, die Alex nutzen",
-      "text": "Alex hat keine Werbung, keine Abos und keine kostenpflichtigen Funktionen. Wenn Alex Ihnen hilft, können Sie dem Entwickler einen Kaffee spendieren.",
+      "text": "Alex hat keine Werbung, keine Abos und keine kostenpflichtigen Funktionen. Wenn Alex Ihnen hilft, können Sie Alex mit einem Trinkgeld unterstützen.",
       "button": "Alex unterstützen"
     }
   },
@@ -264,9 +264,9 @@
   },
   "support": {
     "title": "Alex unterstützen",
-    "lead": "Alex ist kostenlos, ohne Werbung und ohne kostenpflichtige Funktionen. Wenn Alex Ihnen hilft, können Sie dem Entwickler einen Kaffee spendieren. Ein Trinkgeld schaltet nichts frei; Alex bleibt für alle gleich.",
-    "coffeeTitle": "Einen Kaffee spendieren",
-    "amount": "Einen Kaffee spendieren ({amount})",
+    "lead": "Alex ist kostenlos, ohne Werbung und ohne kostenpflichtige Funktionen. Wenn Alex Ihnen hilft, können Sie Alex mit einem Trinkgeld unterstützen. Ein Trinkgeld schaltet nichts frei; Alex bleibt für alle gleich.",
+    "coffeeTitle": "Trinkgeld senden",
+    "amount": "{amount} Trinkgeld geben",
     "custom": "Betrag selbst wählen",
     "stripe": "Sie bezahlen auf der Seite von Stripe. Alex und diese Website sehen Ihre Kartendaten nie.",
     "notReady": "Trinkgelder sind bald möglich.",

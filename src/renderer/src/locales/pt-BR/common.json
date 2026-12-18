@@ -51,8 +51,8 @@
   "support": {
     "link": "Apoie o desenvolvedor",
     "bannerTitle": "Obrigado por usar o Alex",
-    "bannerText": "Você enviou {count, plural, one {# candidatura} other {# candidaturas}} com o Alex. O Alex é gratuito; se ajudou, você pode pagar um café para o desenvolvedor.",
-    "button": "Me paga um café",
+    "bannerText": "Você enviou {count, plural, one {# candidatura} other {# candidaturas}} com o Alex. O Alex é gratuito; se ajudou, você pode apoiar o Alex com uma contribuição.",
+    "button": "Apoie o Alex",
     "later": "Agora não",
     "never": "Não mostrar de novo"
   }

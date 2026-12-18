@@ -30,7 +30,7 @@
     "accessibility": "Accessibilité",
     "changelog": "Journal des modifications",
     "contact": "Contact : {email}",
-    "coffee": "Offrez-moi un café",
+    "coffee": "Soutenir Alex",
     "copyright": "© {year} Quanhex LLC"
   },
   "home": {
@@ -91,7 +91,7 @@
     },
     "support": {
       "title": "Une app gratuite, soutenue par celles et ceux qui l’utilisent",
-      "text": "Alex n’a ni publicité, ni abonnement, ni fonctions payantes. Si Alex vous aide, vous pouvez offrir un café au développeur.",
+      "text": "Alex n’a ni publicité, ni abonnement, ni fonctions payantes. Si Alex vous aide, vous pouvez soutenir Alex avec un pourboire.",
       "button": "Soutenir Alex"
     }
   },
@@ -264,9 +264,9 @@
   },
   "support": {
     "title": "Soutenir Alex",
-    "lead": "Alex est une app gratuite, sans publicité et sans fonctions payantes. Si Alex vous aide, vous pouvez offrir un café au développeur. Un pourboire ne débloque rien ; Alex reste identique pour tout le monde.",
-    "coffeeTitle": "Offrez-moi un café",
-    "amount": "Offrez-moi un café ({amount})",
+    "lead": "Alex est une app gratuite, sans publicité et sans fonctions payantes. Si Alex vous aide, vous pouvez soutenir Alex avec un pourboire. Un pourboire ne débloque rien ; Alex reste identique pour tout le monde.",
+    "coffeeTitle": "Envoyer un pourboire",
+    "amount": "Pourboire de {amount}",
     "custom": "Choisir le montant",
     "stripe": "Vous payez sur la page de Stripe. Alex et ce site ne voient jamais les informations de votre carte.",
     "notReady": "Pourboires bientôt.",

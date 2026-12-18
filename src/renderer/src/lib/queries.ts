@@ -162,7 +162,7 @@ export function useLegalStatus() {
   });
 }
 
-/** Which "Buy Me a Coffee" links exist. */
+/** Which "Support Alex" tip links exist. */
 export function useSupportInfo() {
   return useQuery({
     queryKey: ['support:info'],

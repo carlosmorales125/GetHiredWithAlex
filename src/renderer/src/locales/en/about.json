@@ -9,9 +9,9 @@
   "legalTitle": "Legal",
   "license": "Alex is free software, shared under the GNU Affero General Public License, version 3.",
   "supportTitle": "Support Alex",
-  "support": "Alex is free. If it helped your job search, you can buy the developer a coffee.",
-  "supportButton": "Buy Me a Coffee",
-  "supportAmount": "Buy Me a Coffee ({amount})",
+  "support": "Alex is free. If it helped your job search, you can support Alex with a tip.",
+  "supportButton": "Support Alex",
+  "supportAmount": "Tip {amount}",
   "supportCustom": "Choose your own amount",
   "supportNote": "Opens Stripe's payment page in your browser. Tips are optional and unlock nothing: every feature stays free."
 }

@@ -1,4 +1,4 @@
-import { Coffee } from 'lucide-react';
+import { HandHeart } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
@@ -62,7 +62,7 @@ export function SupportLink() {
   if (!choice) return null;
   return (
     <Button variant="link" className="gap-2 px-0" onClick={() => open(choice)}>
-      <Coffee aria-hidden className="size-4" />
+      <HandHeart aria-hidden className="size-4" />
       {t('support.link')}
     </Button>
   );
@@ -111,7 +111,7 @@ export function SupportBanner() {
       <p className="mt-1">{t('support.bannerText', { count: sent })}</p>
       <div className="mt-3 flex flex-wrap gap-3">
         <Button onClick={() => open(choice)}>
-          <Coffee aria-hidden className="size-4" />
+          <HandHeart aria-hidden className="size-4" />
           {t('support.button')}
         </Button>
         <Button variant="outline" onClick={() => close(false)}>

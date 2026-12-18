@@ -1,5 +1,5 @@
 /**
- * "Buy Me a Coffee": Stripe Payment Links, one per suggested amount and one where the person
+ * "Support Alex": Stripe Payment Links, one per suggested amount and one where the person
  * types any amount. `null` until Quanhex creates them; Alex hides what has no link.
  *
  * TODO(Carlos): create the links in Stripe (Payment Links → "Customers choose what to pay" for

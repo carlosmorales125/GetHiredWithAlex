@@ -51,8 +51,8 @@
   "support": {
     "link": "Support the developer",
     "bannerTitle": "Thanks for using Alex",
-    "bannerText": "You've sent {count, plural, one {# application} other {# applications}} with Alex. Alex is free; if it helped, you can buy the developer a coffee.",
-    "button": "Buy Me a Coffee",
+    "bannerText": "You've sent {count, plural, one {# application} other {# applications}} with Alex. Alex is free; if it helped, you can support Alex with a tip.",
+    "button": "Support Alex",
     "later": "Not now",
     "never": "Don't show again"
   }

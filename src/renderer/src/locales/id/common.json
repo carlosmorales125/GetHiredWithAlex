@@ -51,8 +51,8 @@
   "support": {
     "link": "Dukung pengembang",
     "bannerTitle": "Terima kasih telah menggunakan Alex",
-    "bannerText": "Anda telah mengirim {count, plural, other {# lamaran}} dengan Alex. Alex gratis; jika bermanfaat, Anda bisa mentraktir pengembangnya secangkir kopi.",
-    "button": "Traktir saya kopi",
+    "bannerText": "Anda telah mengirim {count, plural, other {# lamaran}} dengan Alex. Alex gratis; jika bermanfaat, Anda bisa mendukung Alex dengan memberi tip.",
+    "button": "Dukung Alex",
     "later": "Nanti saja",
     "never": "Jangan tampilkan lagi"
   }

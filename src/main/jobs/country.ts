@@ -78,6 +78,14 @@ const CITIES: Record<CountryCode, string[]> = {
     'Jabalpur',
     'Kozhikode',
     'Thrissur',
+    'Jalandhar',
+    'Patiala',
+    'Bathinda',
+    'Hoshiarpur',
+    'Pathankot',
+    'Moga',
+    'Firozpur',
+    'Kapurthala',
   ],
   JP: [
     'Tokyo',
@@ -350,6 +358,61 @@ const CITIES: Record<CountryCode, string[]> = {
     'Hải Dương',
     'Quy Nhon',
   ],
+  // Hyderabad is left out (India lists it): "Hyderabad, Sindh" is read by Sindh. Punjab: see SHARED_WITH_INDIA.
+  PK: [
+    'Karachi',
+    'Lahore',
+    'Islamabad',
+    'Rawalpindi',
+    'Faisalabad',
+    'Peshawar',
+    'Multan',
+    'Quetta',
+    'Sialkot',
+    'Gujranwala',
+    'Rahim Yar Khan',
+    'Jhang',
+    'Gujrat',
+    'Sahiwal',
+    'Kasur',
+    'Okara',
+    'Bahawalpur',
+    'Sargodha',
+    'Sukkur',
+    'Larkana',
+    'Sheikhupura',
+    'Mardan',
+    'Abbottabad',
+    'Gilgit',
+    'Muzaffarabad',
+    'Sindh',
+    'Khyber Pakhtunkhwa',
+    'Balochistan',
+    'Gilgit-Baltistan',
+  ],
+  BD: [
+    'Dhaka',
+    'Chittagong',
+    'Chattogram',
+    'Khulna',
+    'Rajshahi',
+    'Sylhet',
+    'Barisal',
+    'Barishal',
+    'Rangpur',
+    'Mymensingh',
+    'Gazipur',
+    'Narayanganj',
+    'Comilla',
+    'Cumilla',
+    'Bogra',
+    'Bogura',
+    'Savar',
+    'Jessore',
+    'Jashore',
+    'Dinajpur',
+    "Cox's Bazar",
+  ],
 };
 
 /**
@@ -514,6 +577,9 @@ const PORTUGUESE_LETTERS = /[ãõçáéíóúâêôà]/i;
 /** Words of Indonesian addresses that no US place has. */
 const INDONESIAN_WORDS = /(^| )(kota|kabupaten|kab|kecamatan|kelurahan|jl|jalan)( |$)/;
 
+/** Names India shares with Pakistan: left to the place beside them ("Lahore, Punjab", "Ludhiana, Punjab"). */
+const SHARED_WITH_INDIA = new Set(['punjab']);
+
 /** Short names that mean a city only as the whole location, not inside a phrase ("Remote (Solo)"). */
 const WHOLE_LOCATION_ONLY = new Set(['hcm', 'bsd', 'solo']);
 
@@ -538,6 +604,7 @@ function regionLookup(): Lookup {
   const listed = new Map<string, Set<CountryCode>>();
   const add = (name: string, country: CountryCode, city = false) => {
     const key = normalize(name);
+    if (SHARED_WITH_INDIA.has(key)) return;
     if (key.length < 3 && !UNSPACED.test(key)) return;
     if (key.length < 2) return;
     (found.get(key) ?? found.set(key, new Set()).get(key)!).add(country);

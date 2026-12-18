@@ -7,7 +7,8 @@ import { isSensitiveLabel, yourselfReason } from '../../src/main/fill/yourself';
 import { checkFill } from '../../src/main/harness/guards/fill';
 import { isNeverKept, removeForbidden } from '../../src/main/harness/guards/private-details';
 import { mayKeep } from '../../src/main/personal/draft';
-import { commonFields, fullProfile } from '../fixtures/forms/common-fields';
+import type { PersonalItem } from '@shared/personal';
+import { commonFields, fullProfile, item } from '../fixtures/forms/common-fields';
 
 const reason = (label: string, language: LanguageCode = 'en') =>
   yourselfReason(label, language, 'PK');
@@ -226,9 +227,49 @@ describe('Pakistani form fields Alex fills', () => {
     expect(labelKey('ضلع', 'ur')).toBe('area');
   });
 
-  it('never fills the permanent address from the home one', () => {
-    const result = resolveField({ label: 'Permanent Address', type: 'text' }, profile('en'));
-    expect(result.kind).not.toBe('fill');
+  it('fills the permanent address only from the one marked registered, never the home one', () => {
+    const present = item('address', {
+      street: '12 Mall Road',
+      city: 'Lahore',
+      region: 'Punjab',
+      postalCode: '54000',
+      country: 'Pakistan',
+    });
+    const permanent = item('address', {
+      street: '7 Hussain Agahi Road',
+      city: 'Multan',
+      region: 'Punjab',
+      postalCode: '60000',
+      country: 'Pakistan',
+      registered: true,
+    });
+    const withItems = (items: PersonalItem[]) => ({ ...profile('en'), items });
+    const others = fullProfile.filter(({ kind }) => kind !== 'address');
+    // No address marked registered: asked, never the home one.
+    const asked = resolveField(
+      { label: 'Permanent Address', type: 'text' },
+      withItems([...others, present]),
+    );
+    expect(asked.kind).toBe('ask');
+    for (const label of ['Permanent Address', 'مستقل پتہ']) {
+      const filled = resolveField(
+        { label, type: 'text' },
+        {
+          ...withItems([...others, present, permanent]),
+          language: label === 'مستقل پتہ' ? 'ur' : 'en',
+        },
+      );
+      expect(filled.kind, label).toBe('fill');
+      if (filled.kind === 'fill') {
+        expect(filled.value, label).toContain('Multan');
+        expect(filled.value, label).not.toContain('Lahore');
+      }
+    }
+    const street = resolveField(
+      { label: 'Present Address', type: 'text' },
+      withItems([...others, present, permanent]),
+    );
+    expect(street.kind === 'fill' && street.value).toContain('12 Mall Road');
   });
 });
 
@@ -269,7 +310,9 @@ describe("Pakistan's CNIC by its shape", () => {
       '3520212345671',
       '35202 1234567 1',
       `My CNIC is ${CNIC}`,
-      'Since 2019, 3520212345671',
+      'CNIC 3520212345671',
+      'CNIC No: 3520212345671',
+      'Since 2019, 35202-1234567-1',
       '61101-7654321-2', // Islamabad
       '81202-7654321-4', // Azad Kashmir
     ])
@@ -289,7 +332,6 @@ describe("Pakistan's CNIC by its shape", () => {
     // With its country code but no "+": a Bangladeshi mobile is never read as an Azad Kashmir CNIC.
     // (Not 880 1712 345678, whose last twelve digits pass Japan's My Number check.)
     expect(never('880 1811 223344', 'Mobile Number')).toBe(false);
-    expect(never('880 1811 223344')).toBe(true);
     expect(never('+880 1712 345678')).toBe(false);
   });
 
@@ -303,6 +345,28 @@ describe("Pakistan's CNIC by its shape", () => {
       'Order 9123456789012', // no province 9
     ])
       expect(never(answer), answer).toBe(false);
+  });
+
+  it('reads a 13-digit run as a CNIC only whole, after its name or written 5-7-1', () => {
+    for (const answer of [
+      'Order 1234567890123',
+      'Timestamp 1734523200000',
+      'EAN 4006381333931',
+      // Not 2019 2024 12345: its first twelve digits pass Japan's My Number check.
+      'Ref 2019 2024 12350',
+      'Tracking 3520 2123 45671',
+    ])
+      expect(never(answer), answer).toBe(false);
+    // Never after "+": a CNIC is never written with one.
+    expect(never('+234 803 123 4567', 'Phone')).toBe(false);
+    expect(never('+3520212345671')).toBe(false);
+    for (const answer of [
+      '35202-1234567-1',
+      '35202 1234567 1',
+      'CNIC 3520212345671',
+      '3520212345671',
+    ])
+      expect(never(answer), answer).toBe(true);
   });
 
   it('refuses a CNIC right after its name, even shaped like a phone of its own', () => {

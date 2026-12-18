@@ -71,7 +71,8 @@ describe('pack name, reading and address fields', () => {
       const pack = packFor(code)!;
       expect(pack.familyFirstLanguages).toEqual([]);
       expect(pack.nameReading).toBe(false);
-      expect(pack.address).toEqual({ splitNumber: false, registered: false });
+      // India's forms ask for a permanent address, so an address may be marked as it.
+      expect(pack.address).toEqual({ splitNumber: false, registered: code === 'IN' });
     }
   });
   it('decides family-name-first by language', () => {

@@ -1153,6 +1153,23 @@ function cnic(digits: string): boolean {
   return /^[1-8]/.test(digits);
 }
 
+/** A CNIC written in its own groups, 5-7-1, with dashes or spaces. */
+const CNIC_WRITTEN = /(?<![\d+])\d{5}[ -]\d{7}[ -]\d(?!\d)/g;
+
+/**
+ * Whether a 13-digit window is written as a CNIC is, since thirteen digits with a leading 1 to 8
+ * are common in order numbers, timestamps and barcodes: in its own groups (5-7-1), as the whole
+ * answer without groups, or right after an ID number's name ("CNIC 3520212345671"). Never after
+ * "+", which a CNIC is never written with.
+ */
+function writtenAsCnic(digits: string, run: Run, value: string): boolean {
+  if (value[run.start - 1] === '+') return false;
+  if ([...value.matchAll(CNIC_WRITTEN)].some(([found]) => digitsOf(found) === digits)) return true;
+  if (run.digits !== digits) return false;
+  if (value.trim() === run.text && /^\d+$/.test(run.text)) return true;
+  return ID_LABEL_BEFORE.test(value.slice(0, run.start));
+}
+
 /**
  * Each ID number by its length, the check its digits pass, and its own country's phones. `pack`
  * marks the shapes of this plan's packs, which certification numbers aren't checked against.
@@ -1164,6 +1181,8 @@ const ID_NUMBERS: readonly {
   grouped: boolean;
   phones: readonly RegExp[];
   pack: boolean;
+  /** How a window must be written to count, beyond its digits' check. */
+  written?: (digits: string, run: Run, value: string) => boolean;
 }[] = [
   { length: 12, check: aadhaar, grouped: false, phones: PHONE_SHAPES.in, pack: false },
   { length: 11, check: cpf, grouped: false, phones: PHONE_SHAPES.br, pack: true },
@@ -1177,6 +1196,7 @@ const ID_NUMBERS: readonly {
     grouped: true,
     phones: [...PHONE_SHAPES.pk, ...PHONE_SHAPES.bd],
     pack: true,
+    written: writtenAsCnic,
   },
 ];
 
@@ -1228,10 +1248,13 @@ export function isNeverKept(
   const phones = options.phones ?? [];
   if (
     ID_NUMBERS.some(
-      ({ length, check, grouped, phones: shapes, pack }) =>
+      ({ length, check, grouped, phones: shapes, pack, written }) =>
         !(pack && options.certification) &&
         [...windows(value, length, grouped)].some(
-          ({ digits, run }) => check(digits) && !phoneNotId(run, value, question, phones, shapes),
+          ({ digits, run }) =>
+            check(digits) &&
+            (written?.(digits, run, value) ?? true) &&
+            !phoneNotId(run, value, question, phones, shapes),
         ),
     )
   )

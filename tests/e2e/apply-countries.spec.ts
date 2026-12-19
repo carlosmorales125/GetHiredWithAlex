@@ -399,6 +399,149 @@ const russianJob = JSON.stringify({
   location: 'Moscow',
 });
 
+/** Иван Иванович Иванов, with a patronymic: the name every Russian-language form row uses. */
+const ivanov = {
+  kind: 'person',
+  data: { firstName: 'Иван', lastName: 'Иванов', middleName: 'Иванович' },
+};
+
+/**
+ * Someone living in Gomel whose registration is in Brest, both regions saved under the bundled
+ * data's Belarusian names. The registered address comes first in Your details.
+ */
+const belarusianProfile = [
+  ivanov,
+  { kind: 'email', data: { address: 'ivan.ivanov@example.com', primary: true } },
+  { kind: 'phone', data: { number: '+375 29 123-45-67', primary: true } },
+  {
+    kind: 'address',
+    data: {
+      street: 'ул. Ленина',
+      number: '5',
+      unit: '3',
+      city: 'Брест',
+      region: 'Брэсцкая вобласць',
+      postalCode: '224005',
+      country: 'BY',
+      registered: true,
+    },
+  },
+  {
+    kind: 'address',
+    data: {
+      street: 'ул. Советская',
+      number: '21',
+      unit: '8',
+      city: 'Гомель',
+      region: 'Гомельская вобласць',
+      postalCode: '246050',
+      country: 'BY',
+    },
+  },
+  {
+    kind: 'availability',
+    data: { salaryAmount: 4000, salaryCurrency: 'BYN', salaryPeriod: 'month' },
+  },
+  { kind: 'eeo', data: { gender: 'male', ethnicity: 'white' } },
+];
+
+const belarusianJob = JSON.stringify({
+  ...JSON.parse(acmeJob),
+  company: 'Acme Belarus',
+  location: 'Minsk',
+});
+
+/**
+ * Someone living in Karaganda (region saved under its Kazakh name) whose registration (прописка)
+ * is in Astana, with one of the newer letter-digit postal codes. The registered address comes
+ * first in Your details.
+ */
+const kazakhProfile = [
+  ivanov,
+  { kind: 'email', data: { address: 'ivan.ivanov@example.com', primary: true } },
+  { kind: 'phone', data: { number: '+7 701 234 56 78', primary: true } },
+  {
+    kind: 'address',
+    data: {
+      street: 'пр. Мангилик Ел',
+      number: '55',
+      unit: '12',
+      city: 'Астана',
+      region: 'Астана',
+      postalCode: 'Z05T3E2',
+      country: 'KZ',
+      registered: true,
+    },
+  },
+  {
+    kind: 'address',
+    data: {
+      street: 'ул. Ерубаева',
+      number: '12',
+      unit: '5',
+      city: 'Караганда',
+      region: 'Қарағанды облысы',
+      postalCode: '100000',
+      country: 'KZ',
+    },
+  },
+  {
+    kind: 'availability',
+    data: { salaryAmount: 900000, salaryCurrency: 'KZT', salaryPeriod: 'month' },
+  },
+  { kind: 'eeo', data: { gender: 'male', ethnicity: 'white' } },
+];
+
+const kazakhJob = JSON.stringify({
+  ...JSON.parse(acmeJob),
+  company: 'Acme Kazakhstan',
+  location: 'Almaty',
+});
+
+/**
+ * Someone living in Bishkek whose registration (прописка) is in Osh. The registered address comes
+ * first in Your details.
+ */
+const kyrgyzProfile = [
+  ivanov,
+  { kind: 'email', data: { address: 'ivan.ivanov@example.com', primary: true } },
+  { kind: 'phone', data: { number: '+996 555 123 456', primary: true } },
+  {
+    kind: 'address',
+    data: {
+      street: 'ул. Ленина',
+      number: '205',
+      unit: '4',
+      city: 'Ош',
+      postalCode: '723500',
+      country: 'KG',
+      registered: true,
+    },
+  },
+  {
+    kind: 'address',
+    data: {
+      street: 'ул. Киевская',
+      number: '96',
+      unit: '10',
+      city: 'Бишкек',
+      postalCode: '720040',
+      country: 'KG',
+    },
+  },
+  {
+    kind: 'availability',
+    data: { salaryAmount: 120000, salaryCurrency: 'KGS', salaryPeriod: 'month' },
+  },
+  { kind: 'eeo', data: { gender: 'male', ethnicity: 'white' } },
+];
+
+const kyrgyzJob = JSON.stringify({
+  ...JSON.parse(acmeJob),
+  company: 'Acme Kyrgyzstan',
+  location: 'Bishkek',
+});
+
 /**
  * The stand-in model's answer when Alex asks what fields its code can't place ask for
  * (`classify_fields`): "Handphone" is the person's own phone, anything else unsure.
@@ -457,6 +600,9 @@ const bangladesh = { profile: bangladeshiProfile, job: bangladeshiJob, code: 'bd
 const china = { profile: chineseProfile, job: chineseJob, code: 'cn' };
 const singapore = { profile: singaporeanProfile, job: singaporeanJob, code: 'sg' };
 const russia = { profile: russianProfile, job: russianJob, code: 'ru' };
+const belarus = { profile: belarusianProfile, job: belarusianJob, code: 'by' };
+const kazakhstan = { profile: kazakhProfile, job: kazakhJob, code: 'kz' };
+const kyrgyzstan = { profile: kyrgyzProfile, job: kyrgyzJob, code: 'kg' };
 
 test.describe('Japan', () => {
   test('fills a Japanese form and leaves ID and sensitive fields', async ({ launch }) => {
@@ -1367,5 +1513,186 @@ test.describe('Russia', () => {
     expect(site.state.submitted).toBe(false);
     // Nothing was drafted, so no model saw the form.
     expect(models.chats.length - before).toBe(0);
+  });
+});
+
+/**
+ * A Russian-language form in Belarus, Kazakhstan or Kyrgyzstan, filled: the review's note, what
+ * the review lists, the person's own fields left empty, axe in light, dark and right to left, and
+ * nothing submitted or sent to a model.
+ */
+async function fillRussianForm(
+  page: Page,
+  {
+    country,
+    row,
+    fields,
+    yourself,
+    filled,
+    empty,
+    phone,
+    registration,
+  }: {
+    country: string;
+    row: { profile: unknown[]; job: string; code: string };
+    fields: string[];
+    yourself: string[];
+    filled: Record<string, string>;
+    empty: string[];
+    phone: string;
+    registration: { holds: string[]; not: string };
+  },
+) {
+  // Resumes there often show the date of birth: the review says so, and Alex leaves it out.
+  await documentsApproved(page, row, async () => {
+    await expect(page.getByTestId('country-conventions')).toHaveText(
+      `Written for a job in ${country}. If employers there expect a photo or date of birth, add ` +
+        'them yourself; Alex leaves them out.',
+    );
+  });
+  const before = models.chats.length;
+  const apply = page.getByRole('region', { name: 'Apply' });
+  await apply.getByRole('button', { name: 'Apply for this job' }).click();
+  await apply.getByRole('button', { name: 'Fill it for me' }).click();
+
+  await expect(apply).toContainText('Alex stopped before sending.', { timeout: 120_000 });
+  const table = apply.getByRole('table');
+  for (const value of fields) await expect(table).toContainText(value);
+  const list = apply.getByRole('list', { name: 'Fill these in yourself before you send' });
+  await expect(list.getByRole('listitem')).toHaveText(yourself);
+  for (const theme of ['light', 'dark'] as const) {
+    await showTheme(page, theme);
+    expect(await violationsOn(page), theme).toEqual([]);
+  }
+  await page.evaluate(() => window.api.settings.set({ ui_language: 'ar' }));
+  await expect.poll(() => page.evaluate(() => document.documentElement.dir)).toBe('rtl');
+  await expect(
+    page.getByRole('main').getByRole('listitem').filter({ hasText: yourself[0]! }),
+  ).toBeVisible();
+  for (const theme of ['light', 'dark'] as const) {
+    await showTheme(page, theme);
+    expect(await violationsOn(page), `${theme}, right to left`).toEqual([]);
+  }
+
+  const code = row.code as 'by' | 'kz' | 'kg';
+  await expect.poll(() => site.state.forms[code].registration).toContain(registration.holds[0]!);
+  const form = site.state.forms[code];
+  expect(form).toMatchObject({
+    ...filled,
+    ...Object.fromEntries(empty.map((name) => [name, ''])),
+  });
+  for (const part of registration.holds) expect(form.registration).toContain(part);
+  expect(form.registration).not.toContain(registration.not);
+  expect(form.mobile?.replace(/\D/g, '')).toContain(phone);
+  expect(site.state.submitted).toBe(false);
+  // Nothing was drafted, so no model saw the form.
+  expect(models.chats.length - before).toBe(0);
+}
+
+test.describe('Belarus', () => {
+  test('fills ФИО, the region in Russian and the registration address apart, and leaves the identification number and passport', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillRussianForm(page, {
+      country: 'Belarus',
+      row: belarus,
+      fields: ['Иванов Иван Иванович', 'ivan.ivanov@example.com', 'Гомельская область', '4000'],
+      yourself: [
+        'Идентификационный номер',
+        'Серия и номер паспорта',
+        'Дата рождения',
+        'Гражданство',
+        'Семейное положение',
+      ],
+      filled: {
+        fio: 'Иванов Иван Иванович',
+        otchestvo: 'Иванович',
+        email: 'ivan.ivanov@example.com',
+        index: '246050',
+        // The bundled data's Belarusian name, written in Russian on a Russian form.
+        region: 'Гомельская область',
+        city: 'Гомель',
+        street: 'ул. Советская',
+        house: '21',
+        flat: '8',
+        salary: '4000',
+      },
+      empty: ['idNumber', 'passport', 'dob', 'citizenship', 'marital'],
+      phone: '375291234567',
+      registration: { holds: ['ул. Ленина', 'Брест', '224005'], not: 'Советская' },
+    });
+  });
+});
+
+test.describe('Kazakhstan', () => {
+  test('fills ФИО, the region in Russian, a letter-digit postal code and the прописка apart, and leaves the ИИН and identity card', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillRussianForm(page, {
+      country: 'Kazakhstan',
+      row: kazakhstan,
+      fields: [
+        'Иванов Иван Иванович',
+        'ivan.ivanov@example.com',
+        'Карагандинская область',
+        'Z05T3E2',
+        '900000',
+      ],
+      yourself: [
+        'ИИН',
+        'Номер удостоверения личности',
+        'Дата рождения',
+        'Национальность',
+        'Семейное положение',
+      ],
+      filled: {
+        fio: 'Иванов Иван Иванович',
+        otchestvo: 'Иванович',
+        email: 'ivan.ivanov@example.com',
+        index: '100000',
+        // The bundled data's Kazakh name, written in Russian on a Russian form.
+        region: 'Карагандинская область',
+        city: 'Караганда',
+        street: 'ул. Ерубаева',
+        house: '12',
+        flat: '5',
+        salary: '900000',
+      },
+      empty: ['iin', 'idCard', 'dob', 'nationality', 'marital'],
+      phone: '77012345678',
+      // The newer letter-digit postal code fills as it is.
+      registration: { holds: ['пр. Мангилик Ел', 'Астана', 'Z05T3E2'], not: 'Ерубаева' },
+    });
+  });
+});
+
+test.describe('Kyrgyzstan', () => {
+  test('fills ФИО and the прописка apart, and leaves the ПИН and passport', async ({ launch }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillRussianForm(page, {
+      country: 'Kyrgyzstan',
+      row: kyrgyzstan,
+      fields: ['Иванов Иван Иванович', 'ivan.ivanov@example.com', 'ул. Киевская', '120000'],
+      yourself: ['ПИН', 'Номер паспорта', 'Дата рождения', 'Гражданство', 'Семейное положение'],
+      filled: {
+        fio: 'Иванов Иван Иванович',
+        otchestvo: 'Иванович',
+        email: 'ivan.ivanov@example.com',
+        index: '720040',
+        city: 'Бишкек',
+        street: 'ул. Киевская',
+        house: '96',
+        flat: '10',
+        salary: '120000',
+      },
+      empty: ['pin', 'passport', 'dob', 'citizenship', 'marital'],
+      phone: '996555123456',
+      registration: { holds: ['ул. Ленина', 'Ош', '723500'], not: 'Киевская' },
+    });
   });
 });

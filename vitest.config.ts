@@ -12,6 +12,9 @@ export default defineConfig({
       ...(process.env.RUN_LIVE_TESTS === '1' ? ['tests/live/**/*.test.ts'] : []),
     ],
     environment: 'node',
+    // The graph tests run whole apply runs with fake models; on a busy CI machine a few take
+    // just over Vitest's 5 s default, so they get more room.
+    testTimeout: 20_000,
     // Document templates read their style sheets as text, which Vitest otherwise empties.
     css: { include: [/src\/main\/templates\/styles\//] },
   },

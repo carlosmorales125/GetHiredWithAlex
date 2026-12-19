@@ -923,6 +923,13 @@ const PHONE_SHAPES = {
   // Russia: +7 and ten digits, or 8 and ten digits, the area code starting 3, 4, 8 or 9
   // (mobiles 9). Eleven digits, as a СНИЛС has.
   ru: [/^7[3489]\d{9}$/, /^8[3489]\d{9}$/],
+  // Kazakhstan shares +7; every number of its own starts 7 after it (mobiles 70x and 77x, Almaty
+  // 727), or 8 7 at home. Eleven digits.
+  kz: [/^77\d{9}$/, /^87\d{9}$/],
+  // Belarus: +375 and nine digits (twelve, as an ИИН or ИНН has), or 8 0 and nine digits at home.
+  by: [/^375\d{9}$/, /^80\d{9}$/],
+  // Kyrgyzstan: +996 and nine digits (twelve), or 0 and nine digits at home.
+  kg: [/^996\d{9}$/, /^0\d{9}$/],
   us: [/^1[2-9]\d{9}$/],
 } satisfies Record<string, RegExp[]>;
 const ANY_PHONE = Object.values(PHONE_SHAPES).flat();
@@ -999,7 +1006,7 @@ const TIN_BEFORE = [
 
 /** An ID number's name right before the number ("CPF:", "NIK", "マイナンバー"): never a phone. */
 const ID_LABEL_BEFORE =
-  /(?:(?<![\p{L}\p{N}])(?:cpf|rg|nik|ktp|npwp|cccd|cmnd|cnic|nicop|nic|nid|brn|e-tin|ntn|b-?form|aadhaa?r|uidai|pan|my ?number|national id(?:entification)?|tax(?:payer)? identification|tax id|id(?: card)?|căn cước|định danh|снилс|инн|snils|паспорт)|マイナンバー|個人番号|الرقم القومي|رقم الهوية|شناختی کارڈ|आधार|এনআইডি|জাতীয় পরিচয়পত্র|জন্ম নিবন্ধন|টিআইএন)(?:\s*(?:no\.?|n[º°]|number|nomor|số|номер|№|番号|نمبر|নম্বর|নং))?\s*[:：#.-]?\s*$/iu;
+  /(?:(?<![\p{L}\p{N}])(?:cpf|rg|nik|ktp|npwp|cccd|cmnd|cnic|nicop|nic|nid|brn|e-tin|ntn|b-?form|aadhaa?r|uidai|pan|my ?number|national id(?:entification)?|tax(?:payer)? identification|tax id|id(?: card)?|căn cước|định danh|снилс|инн|snils|паспорт|иин|iin|пин)|マイナンバー|個人番号|الرقم القومي|رقم الهوية|شناختی کارڈ|आधार|এনআইডি|জাতীয় পরিচয়পত্র|জন্ম নিবন্ধন|টিআইএন)(?:\s*(?:no\.?|n[º°]|number|nomor|số|номер|№|番号|نمبر|নম্বর|নং))?\s*[:：#.-]?\s*$/iu;
 
 /**
  * Russia's tax number in Latin letters, "INN", only in capitals: "inn" and "Inn" are ordinary
@@ -1233,7 +1240,7 @@ const OTHER_NUMBER_BEFORE = new RegExp(
  * "identity", "identification", شناخت and পরিচয়পত্র on their own.
  */
 const ID_WORD =
-  /(?<![\p{L}\p{N}])(?:cpf|rg|nik|ktp|npwp|cccd|cmnd|cnic|nicop|nic|nid|brn|e-tin|ntn|b-?form|aadhaa?r|uidai|pan|my ?number|id|identity|identification|căn cước|định danh|снилс|инн|snils|паспорт|passport)(?![\p{L}\p{N}])|マイナンバー|個人番号|الرقم القومي|رقم الهوية|شناخت|आधार|এনআইডি|পরিচয়পত্র|জন্ম নিবন্ধন|টিআইএন/iu;
+  /(?<![\p{L}\p{N}])(?:cpf|rg|nik|ktp|npwp|cccd|cmnd|cnic|nicop|nic|nid|brn|e-tin|ntn|b-?form|aadhaa?r|uidai|pan|my ?number|id|identity|identification|căn cước|định danh|снилс|инн|snils|паспорт|passport|иин|iin|пин)(?![\p{L}\p{N}])|マイナンバー|個人番号|الرقم القومي|رقم الهوية|شناخت|आधार|এনআইডি|পরিচয়পত্র|জন্ম নিবন্ধন|টিআইএন/iu;
 
 /**
  * Whether the text right before a number names another kind of number, and that word is the
@@ -1373,6 +1380,69 @@ function inn(digits: string): boolean {
 const RU_PASSPORT_LABEL = /(?<![\p{L}\p{N}])(?:паспорт\p{L}*|серия|passport)(?![\p{L}\p{N}])/iu;
 
 /**
+ * Kazakhstan's ИИН (индивидуальный идентификационный номер), twelve digits: the birth date YYMMDD
+ * (not bound to it since 2013), the century and sex (0 to 6), four digits of serial and a check
+ * digit. The first eleven are weighed 1 to 11 and the sum taken modulo 11; a 10 is weighed again 3
+ * to 11, 1, 2; a second 10 means the number is never given. The fifth digit, 0 to 3, tells an ИИН
+ * from a company's БИН (4 to 6). ru.wikipedia "Индивидуальный идентификационный номер", citing the
+ * Law of 12 January 2007 and Government Decree No. 406 of 2007 (sources in `kz.ts`); the decree's
+ * own text wasn't read.
+ */
+function iin(digits: string): boolean {
+  if (/^(\d)\1+$/.test(digits) || !/^[0-3]$/.test(digits[4]!) || !/^[0-6]$/.test(digits[6]!))
+    return false;
+  const sum = (weights: readonly number[]) =>
+    weights.reduce((total, weight, at) => total + weight * Number(digits[at]), 0) % 11;
+  let check = sum([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]);
+  if (check === 10) check = sum([3, 4, 5, 6, 7, 8, 9, 10, 11, 1, 2]);
+  return check !== 10 && check === Number(digits[11]);
+}
+
+/**
+ * Kyrgyzstan's ПИН (персональный идентификационный номер), fourteen digits ПЧЧММГГГГРНННК: sex (1
+ * a woman, 2 a man; 3 and 4 for foreigners, 4 alone since Decree No. 598 of 2025), the birth date
+ * DDMMYYYY, the registration mark (0, 1 or 5), three digits of serial and a check digit whose
+ * algorithm isn't public, so the structure decides. The Ministry of Digital Development as quoted
+ * by Kaktus.media (sources in `kg.ts`).
+ */
+function kgPin(digits: string): boolean {
+  if (!/^[1-4]$/.test(digits[0]!) || !/^[015]$/.test(digits[9]!)) return false;
+  const year = Number(digits.slice(5, 9));
+  return year >= 1900 && realDate(year, Number(digits.slice(3, 5)), Number(digits.slice(1, 3)));
+}
+
+/**
+ * Belarus's identification number (идентификационный, личный номер), fourteen characters: seven
+ * digits, a letter (the region before 2012), three digits, two letters (PB for a citizen, BA, BI)
+ * and a check digit, such as 3010190A001PB1. Numbers given since 2012 no longer hold the birth
+ * date, and no algorithm for the check digit is public, so the shape decides; its letters make it
+ * unlike any phone or ordinary number. Written in Latin letters, or in the Cyrillic ones that look
+ * the same, in any case. Myfin.by (sources in `by.ts`).
+ */
+const BY_ID = /(?<![\p{L}\p{N}])\d{7}[A-ZАВЕКМНОРСТХ]\d{3}[A-ZАВЕКМНОРСТХ]{2}\d(?![\p{L}\p{N}])/iu;
+
+/**
+ * The name of a passport or an identity card on the line: Russian, Belarusian, Kazakh and Kyrgyz
+ * forms ("Паспорт", "Удостоверение личности", "ID-карта", "Passport", "ID card").
+ */
+const DOCUMENT_LABEL =
+  /(?<![\p{L}\p{N}])(?:паспорт\p{L}*|passport|удостоверени\p{L}* личности|уд\.\s*личности|id[ -]?card|identity card|id-карт\p{L}*)(?![\p{L}\p{N}])/iu;
+
+/**
+ * A passport or ID card number next to its name: two capital letters and seven digits (Belarus'
+ * passport MP1234567; Kyrgyzstan's ID card ID1234567 and passport AN1234567), N and eight digits
+ * (Kazakhstan's passport) or nine digits (Kazakhstan's ID card). None has a public check, and
+ * nine digits or letters and digits are common in other numbers, so only a named one counts. The
+ * Kazakh and Kyrgyz shapes are unverified (sources in `kz.ts` and `kg.ts`).
+ */
+const DOCUMENT_NUMBER =
+  /(?<![\p{L}\p{N}])(?:[A-ZА-Я]{2}[ -]?\d{7}|N[ -]?\d{8}|\d{9})(?![\p{L}\p{N}])/u;
+
+/** Whether a line of the answer names a passport or ID card and holds such a number. */
+const holdsNamedDocument = (value: string) =>
+  value.split('\n').some((line) => DOCUMENT_LABEL.test(line) && DOCUMENT_NUMBER.test(line));
+
+/**
  * Each ID number by its length, the check its digits pass, and its own country's phones. `pack`
  * marks the shapes of this plan's packs, which certification numbers aren't checked against.
  */
@@ -1441,6 +1511,10 @@ const ID_NUMBERS: readonly {
     pack: true,
     written: loneId(10, (line) => RU_PASSPORT_LABEL.test(line), false),
   },
+  // Kazakhstan's ИИН and Kyrgyzstan's ПИН, whole or along their groups, as the ИНН. Any country's
+  // phone of their length in a phone field is let off.
+  { length: 12, check: iin, grouped: true, phones: ANY_PHONE, pack: true },
+  { length: 14, check: kgPin, grouped: true, phones: ANY_PHONE, pack: true },
 ];
 
 /**
@@ -1535,6 +1609,10 @@ export function isNeverKept(
   if (!options.certification && holdsChineseId(value)) return true;
   // An NRIC or FIN, with its letters, is never a phone or anything else.
   if (!options.certification && holdsNric(value)) return true;
+  // Belarus's identification number, with its letters, is never anything else either.
+  if (!options.certification && BY_ID.test(value)) return true;
+  // A passport or ID card number next to its name.
+  if (!options.certification && holdsNamedDocument(value)) return true;
   if (
     ID_NUMBERS.some(
       ({ length, check, grouped, phones: shapes, pack, written }) =>

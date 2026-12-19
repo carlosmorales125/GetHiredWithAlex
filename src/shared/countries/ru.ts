@@ -1,6 +1,125 @@
 import type { CountryPack } from './schema';
 
 /**
+ * The personal questions Russian-language application forms (анкеты) ask, which Alex leaves to the
+ * person: the same in Russia, Belarus, Kazakhstan and Kyrgyzstan, whose forms are in Russian too
+ * (each pack's sources say why for its country).
+ */
+export const RUSSIAN_FORM_QUESTIONS: CountryPack['sensitiveQuestions'] = [
+  {
+    id: 'date-of-birth',
+    labels: { ru: ['Дата рождения', 'Год рождения'], en: ['Date of Birth', 'Birth Date'] },
+    exact: { en: ['DOB'] },
+  },
+  {
+    id: 'birthplace',
+    labels: { ru: ['Место рождения'], en: ['Place of Birth'] },
+  },
+  {
+    id: 'age',
+    labels: { ru: ['Полных лет'] },
+    exact: { ru: ['Возраст'], en: ['Age'] },
+  },
+  {
+    // The US id, so a US form's "Gender" still fills from the US answers there.
+    id: 'gender',
+    labels: { ru: ['Пол'], en: ['Gender', 'Sex'] },
+  },
+  {
+    // Marital status and children.
+    id: 'marital-status',
+    labels: {
+      ru: ['Семейное положение', 'Наличие детей', 'Количество детей', 'Дети'],
+      en: ['Marital Status', 'Number of Children'],
+    },
+  },
+  {
+    // Family members, as questionnaires ask: "Состав семьи", "Близкие родственники".
+    id: 'family',
+    labels: {
+      ru: ['Состав семьи', 'Близкие родственники', 'Сведения о родственниках'],
+      // Not "Family members": a US form asks whether any work at the company.
+      en: ['Family composition', 'Close relatives'],
+    },
+  },
+  {
+    id: 'citizenship',
+    labels: { ru: ['Гражданство'], en: ['Nationality'] },
+    exact: { en: ['Citizenship'] },
+  },
+  {
+    // Nationality in the Russian sense (национальность): ethnic origin. The US id, as above.
+    id: 'ethnicity',
+    labels: { ru: ['Национальность', 'Этническая принадлежность'], en: ['Ethnicity'] },
+  },
+  {
+    id: 'religion',
+    labels: {
+      ru: ['Вероисповедание', 'Религия', 'Религиозные убеждения'],
+      en: ['Religion'],
+    },
+  },
+  {
+    // Political views, party and union membership (Labour Code art. 86, 152-ФЗ art. 10).
+    id: 'politics',
+    labels: {
+      ru: ['Политические взгляды', 'Партийность', 'Членство в партии', 'Членство в профсоюзе'],
+      en: ['Political views', 'Party membership'],
+    },
+  },
+  {
+    id: 'criminal-record',
+    labels: {
+      ru: [
+        'Судимость',
+        'Наличие судимости',
+        'Сведения о судимости',
+        'Привлекались ли к уголовной ответственности',
+      ],
+      en: ['Criminal record'],
+    },
+  },
+  {
+    // Military service: "Отношение к воинской обязанности", "Воинское звание".
+    id: 'military-service',
+    labels: {
+      ru: [
+        'Отношение к воинской обязанности',
+        'Воинская обязанность',
+        'Воинский учёт',
+        'Воинский учет',
+        'Воинское звание',
+        'Служба в армии',
+      ],
+      en: ['Military service status', 'Military status'],
+    },
+  },
+  {
+    // Health and the body.
+    id: 'health',
+    labels: {
+      ru: ['Состояние здоровья', 'Группа инвалидности', 'Группа крови'],
+      en: ['Health status', 'Medical history'],
+    },
+    exact: { ru: ['Рост', 'Вес'] },
+  },
+  {
+    // A photo upload as well as a question.
+    id: 'photo',
+    labels: { ru: ['Фото', 'Фотография'], en: ['Upload photo'] },
+    exact: { en: ['Photo', 'Photograph'] },
+  },
+  {
+    // Another person's name and phone: never the person's own.
+    id: 'emergency-contact',
+    labels: {
+      ru: ['Контактное лицо для экстренной связи', 'Экстренный контакт'],
+      en: ['Emergency Contact'],
+    },
+  },
+];
+
+/**
  * Russia. Forms are in Russian, sometimes in English. Labels are matched as whole words.
  *
  * The Labour Code lets an employer ask, when signing a contract, for an identity document (the
@@ -104,119 +223,7 @@ export const RU_PACK: CountryPack = {
       },
     },
   ],
-  sensitiveQuestions: [
-    {
-      id: 'date-of-birth',
-      labels: { ru: ['Дата рождения', 'Год рождения'], en: ['Date of Birth', 'Birth Date'] },
-      exact: { en: ['DOB'] },
-    },
-    {
-      id: 'birthplace',
-      labels: { ru: ['Место рождения'], en: ['Place of Birth'] },
-    },
-    {
-      id: 'age',
-      labels: { ru: ['Полных лет'] },
-      exact: { ru: ['Возраст'], en: ['Age'] },
-    },
-    {
-      // The US id, so a US form's "Gender" still fills from the US answers there.
-      id: 'gender',
-      labels: { ru: ['Пол'], en: ['Gender', 'Sex'] },
-    },
-    {
-      // Marital status and children.
-      id: 'marital-status',
-      labels: {
-        ru: ['Семейное положение', 'Наличие детей', 'Количество детей', 'Дети'],
-        en: ['Marital Status', 'Number of Children'],
-      },
-    },
-    {
-      // Family members, as questionnaires ask: "Состав семьи", "Близкие родственники".
-      id: 'family',
-      labels: {
-        ru: ['Состав семьи', 'Близкие родственники', 'Сведения о родственниках'],
-        // Not "Family members": a US form asks whether any work at the company.
-        en: ['Family composition', 'Close relatives'],
-      },
-    },
-    {
-      id: 'citizenship',
-      labels: { ru: ['Гражданство'], en: ['Nationality'] },
-      exact: { en: ['Citizenship'] },
-    },
-    {
-      // Nationality in the Russian sense (национальность): ethnic origin. The US id, as above.
-      id: 'ethnicity',
-      labels: { ru: ['Национальность', 'Этническая принадлежность'], en: ['Ethnicity'] },
-    },
-    {
-      id: 'religion',
-      labels: {
-        ru: ['Вероисповедание', 'Религия', 'Религиозные убеждения'],
-        en: ['Religion'],
-      },
-    },
-    {
-      // Political views, party and union membership (Labour Code art. 86, 152-ФЗ art. 10).
-      id: 'politics',
-      labels: {
-        ru: ['Политические взгляды', 'Партийность', 'Членство в партии', 'Членство в профсоюзе'],
-        en: ['Political views', 'Party membership'],
-      },
-    },
-    {
-      id: 'criminal-record',
-      labels: {
-        ru: [
-          'Судимость',
-          'Наличие судимости',
-          'Сведения о судимости',
-          'Привлекались ли к уголовной ответственности',
-        ],
-        en: ['Criminal record'],
-      },
-    },
-    {
-      // Military service: "Отношение к воинской обязанности", "Воинское звание".
-      id: 'military-service',
-      labels: {
-        ru: [
-          'Отношение к воинской обязанности',
-          'Воинская обязанность',
-          'Воинский учёт',
-          'Воинский учет',
-          'Воинское звание',
-          'Служба в армии',
-        ],
-        en: ['Military service status', 'Military status'],
-      },
-    },
-    {
-      // Health and the body.
-      id: 'health',
-      labels: {
-        ru: ['Состояние здоровья', 'Группа инвалидности', 'Группа крови'],
-        en: ['Health status', 'Medical history'],
-      },
-      exact: { ru: ['Рост', 'Вес'] },
-    },
-    {
-      // A photo upload as well as a question.
-      id: 'photo',
-      labels: { ru: ['Фото', 'Фотография'], en: ['Upload photo'] },
-      exact: { en: ['Photo', 'Photograph'] },
-    },
-    {
-      // Another person's name and phone: never the person's own.
-      id: 'emergency-contact',
-      labels: {
-        ru: ['Контактное лицо для экстренной связи', 'Экстренный контакт'],
-        en: ['Emergency Contact'],
-      },
-    },
-  ],
+  sensitiveQuestions: RUSSIAN_FORM_QUESTIONS,
   familyFirstLanguages: ['ru'],
   nameReading: false,
   // House (дом), building (корпус, строение) and flat (квартира) apart; the registration address

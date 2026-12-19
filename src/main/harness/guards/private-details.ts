@@ -2,6 +2,7 @@ import type { KnownValue } from '@shared/personal';
 import { LANGUAGE_CODES } from '@shared/languages';
 import { asciiDigits, fieldKey } from '../../fill/field-labels';
 import {
+  asksBirth,
   isBirthDateLabel,
   isIdLabel,
   namesFamilyMember,
@@ -247,7 +248,9 @@ const TAIL_WORDS = 4;
  * date, an ID number, gender, religion, a family member's name ("Дата рождения", 生年月日).
  */
 export function namesForbidden(label: string): boolean {
-  return namesPackLabel(label, undefined, FORBIDDEN) || namesFamilyMember(label);
+  return (
+    namesPackLabel(label, undefined, FORBIDDEN) || namesFamilyMember(label) || asksBirth(label)
+  );
 }
 
 /** Whether a label is one Alex never sends on: the labels above, the packs', a family member's name. */

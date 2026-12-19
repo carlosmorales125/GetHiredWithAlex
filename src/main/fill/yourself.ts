@@ -248,6 +248,7 @@ export function isSensitiveLabel(
   return (
     namesFamilyMember(label) ||
     namesEmergencyContact(label) ||
+    asksBirth(label) ||
     Object.values(packs).some((pack) => names(label, pack.sensitiveQuestions, rule))
   );
 }
@@ -546,8 +547,101 @@ export function holdsOtherSensitive(label: string, packs: Packs = COUNTRY_PACKS)
   );
 }
 
+/**
+ * Words that ask when or where the person was born with a verb or another form than a pack's
+ * label ("When were you born?", "Когда вы родились?", "¿Dónde nació?"), in each language Alex has
+ * label lists for. Whole words; accents count (the French "né", not "ne"). Kazakh, Kyrgyz and
+ * Belarusian have their packs' stems.
+ */
+const BORN_WORDS = [
+  // English
+  'born',
+  'birth',
+  'birthplace',
+  'birthdate',
+  // Russian
+  'родились',
+  'родился',
+  'родилась',
+  'рождены',
+  'рождён',
+  'рожден',
+  'рождена',
+  // Spanish
+  'naci',
+  'nací',
+  'nació',
+  'naciste',
+  'nacido',
+  'nacida',
+  'nacimiento',
+  // French
+  'né',
+  'née',
+  'nés',
+  'nées',
+  'naissance',
+  // German
+  'geboren',
+  // Portuguese
+  'nasceu',
+  'nasceste',
+  'nasci',
+  'nascido',
+  'nascida',
+  'nascimento',
+  // Hindi, Marathi, Telugu, Bengali, Urdu
+  'पैदा',
+  'जन्म',
+  'పుట్టారు',
+  'పుట్టింది',
+  'పుట్టిన',
+  'జన్మ',
+  'জন্ম',
+  'জন্মগ্রহণ',
+  'پیدا',
+  'پیدائش',
+  // Arabic, Egyptian Arabic
+  'ولدت',
+  'ولد',
+  'اتولدت',
+  'اتولد',
+  'الميلاد',
+  'ميلاد',
+  'مواليد',
+  'الولادة',
+  // Indonesian
+  'lahir',
+  'kelahiran',
+  // Vietnamese, only beside a word that makes it birth (sinh viên is a student)
+  'ngày sinh',
+  'nơi sinh',
+  'năm sinh',
+  'sinh năm',
+  'sinh ngày',
+  'sinh ra',
+  'sinh tại',
+  // Japanese and Chinese, anywhere
+  '生まれ',
+  '生年月日',
+  '誕生',
+  '出生',
+  '生日',
+].map(normalizeLabel);
+/** Beginnings of words that ask about birth: Geburtsort, Geburtsdatum; рождения. */
+const BORN_STEMS = ['geburt', 'рождени', 'рождён', 'рожден'].map(normalizeLabel);
+
+/** Whether a label asks when or where the person was born, in any language Alex reads. */
+export function asksBirth(label: string): boolean {
+  const text = normalizeLabel(label);
+  return (
+    BORN_WORDS.some((word) => holds(text, word)) || BORN_STEMS.some((stem) => begins(text, stem))
+  );
+}
+
 /** Whether a label asks for a date of birth, in any pack's words. Alex never keeps one. */
 export function isBirthDateLabel(label: string, packs: Packs = COUNTRY_PACKS): boolean {
+  if (asksBirth(label)) return true;
   return Object.values(packs).some((pack) =>
     names(
       label,
@@ -793,6 +887,13 @@ export function yourselfReason(
   if (more.field && asksReservation(more.field)) return 'sensitive';
   const pack = jobCountry !== null && Object.hasOwn(packs, jobCountry) ? packs[jobCountry] : null;
   if (pack && names(label, pack.sensitiveQuestions)) return 'sensitive';
+  // "When were you born?": the date or place of birth, where the country leaves it to the person.
+  if (
+    pack &&
+    asksBirth(label) &&
+    pack.sensitiveQuestions.some(({ id }) => id === 'date-of-birth' || id === 'birthplace')
+  )
+    return 'sensitive';
   if (jobCountry !== 'US') {
     const key = fieldKey(label, language);
     if (key && US_EQUAL_OPPORTUNITY.has(key)) return 'sensitive';

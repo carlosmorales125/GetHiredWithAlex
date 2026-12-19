@@ -15,6 +15,11 @@ export interface SnapshotElement {
   href: string | null;
   /** The name of the group a radio button is in. */
   group: string | null;
+  /**
+   * The part of the form the element is in: the named group (a fieldset) around it, else the
+   * nearest heading above it below the page's title. Null when there is none.
+   */
+  section: string | null;
   /** The choices of a list. */
   options: { label: string; selected: boolean }[];
   /** Not in the page's header, navigation, footer or side bar. */
@@ -48,6 +53,8 @@ export interface PageField {
   required: boolean;
   /** A list's chosen option, which may be a real answer even when it is the first. */
   chosen?: string | null;
+  /** The part of the form it is in, such as "Emergency contact" (`SnapshotElement.section`). */
+  section?: string | null;
 }
 
 export interface PageButton {
@@ -88,6 +95,8 @@ export function readSnapshot(text: string): Snapshot {
   const snapshot: Snapshot = { url, title, elements: [], outline: [] };
   if (!yaml) return snapshot;
 
+  /** The nearest heading so far below the page's title (level 2 and down), in the main part. */
+  let heading: string | null = null;
   /** The elements above the current line, with their indent. */
   const above: { indent: number; role: string; name: string; element: SnapshotElement | null }[] =
     [];
@@ -120,6 +129,14 @@ export function readSnapshot(text: string): Snapshot {
       const words = role === 'heading' ? `# ${name}` : (value ?? name);
       if (words) snapshot.outline.push(words);
     }
+    // The page's title (level 1) often names the job, never a part of the form.
+    if (role === 'heading' && !outside && !attrs.includes('level=1')) heading = name.trim() || null;
+    // A radio's own group is its label; the section is a named group around that.
+    const groups = [...above]
+      .reverse()
+      .filter(({ role: up, name: named }) => GROUPS.has(up) && named);
+    const enclosing = role === 'radio' ? groups[1] : groups[0];
+    const section = enclosing?.name ?? heading;
     const element: SnapshotElement | null =
       ref === null || role === 'generic' || role === 'text'
         ? null
@@ -137,6 +154,7 @@ export function readSnapshot(text: string): Snapshot {
               role === 'radio'
                 ? ([...above].reverse().find(({ role: up }) => GROUPS.has(up))?.name ?? null)
                 : null,
+            section,
             options: [],
             inMain: !outside,
             needsControl: NEEDS_CONTROL.has(role),
@@ -167,7 +185,12 @@ export function pageFields(
   const groups = new Map<string, PageField>();
   for (const element of elements) {
     if (element.disabled) continue;
-    const base = { ref: element.ref, label: element.name, required: element.required };
+    const base = {
+      ref: element.ref,
+      label: element.name,
+      required: element.required,
+      ...(element.section ? { section: element.section } : {}),
+    };
     const control = controls.get(element.ref);
     switch (element.role) {
       case 'textbox': {

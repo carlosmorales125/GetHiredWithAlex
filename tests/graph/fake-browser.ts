@@ -14,6 +14,8 @@ export interface FakeField {
   checked?: boolean;
   /** Typing into it does nothing. */
   stubborn?: boolean;
+  /** The fieldset a text box is in, such as "Emergency contact". */
+  section?: string;
   /** Runs after the user's text is typed in, as a page's own script would. */
   onType?: (page: FakePage) => void;
 }
@@ -69,11 +71,14 @@ export function fakeBrowser(pages: FakePage[], options: { ready?: boolean } = {}
     for (const field of page.fields) {
       const required = field.required ? ' [required]' : '';
       switch (field.role) {
-        case 'textbox':
+        case 'textbox': {
+          const indent = field.section ? '    ' : '  ';
+          if (field.section) lines.push(`  - group ${quote(field.section)} [ref=g${field.ref}]:`);
           lines.push(
-            `  - textbox ${quote(field.name)}${required} [ref=${field.ref}]${field.value ? `: ${field.value}` : ''}`,
+            `${indent}- textbox ${quote(field.name)}${required} [ref=${field.ref}]${field.value ? `: ${field.value}` : ''}`,
           );
           break;
+        }
         case 'combobox':
           lines.push(`  - combobox ${quote(field.name)} [ref=${field.ref}]:`);
           lines.push(`    - option "Select…"${field.value ? '' : ' [selected]'}`);

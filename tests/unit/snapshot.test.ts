@@ -218,3 +218,42 @@ describe('reading a page snapshot', () => {
     });
   });
 });
+
+describe('the section a field is in', () => {
+  const snapshot = [
+    '- Page URL: https://jobs.acme.example/apply',
+    '```yaml',
+    '- main [ref=m1]:',
+    '  - heading "Emergency Response Coordinator" [level=1] [ref=h1]',
+    '  - textbox "First name" [ref=e1]',
+    '  - heading "Contact information" [level=2] [ref=h2]',
+    '  - textbox "Phone" [ref=e2]',
+    '  - group "Emergency contact" [ref=g1]:',
+    '    - textbox "Phone" [ref=e3]',
+    '    - group "Is this person a relative?" [ref=g2]:',
+    '      - radio "Yes" [ref=e4]',
+    '      - radio "No" [ref=e5]',
+    '  - textbox "City" [ref=e6]',
+    '  - heading "References" [level=3] [ref=h3]',
+    '  - textbox "E-mail" [ref=e7]',
+    '```',
+  ].join('\n');
+  const controls = new Map<string, Control>(
+    ['e1', 'e2', 'e3', 'e6', 'e7'].map((ref) => [ref, { tag: 'input', type: 'text' }]),
+  );
+  const fields = pageFields(readSnapshot(snapshot).elements, controls);
+  const sections = Object.fromEntries(fields.map(({ ref, section }) => [ref, section ?? null]));
+
+  it('is the named group the field is in, or the nearest heading above it', () => {
+    expect(sections).toEqual({
+      // The page's title is no section: a job called "Emergency …" names no one.
+      e1: null,
+      e2: 'Contact information',
+      e3: 'Emergency contact',
+      // A radio group's own name is its label; its section is the group around it.
+      e4: 'Emergency contact',
+      e6: 'Contact information',
+      e7: 'References',
+    });
+  });
+});

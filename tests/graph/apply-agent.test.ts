@@ -685,6 +685,30 @@ describe('fields code cannot place (classify_fields)', () => {
     }
   });
 
+  it('never fills a field in a section about someone else, and tells the model the section', async () => {
+    const pages = withHandphone();
+    pages[1]!.fields.push(
+      { ref: 'e80', role: 'textbox', name: 'Phone', section: 'Emergency contact' },
+      { ref: 'e81', role: 'textbox', name: 'E-mail', section: 'References' },
+      { ref: 'e82', role: 'textbox', name: 'Cell', section: 'Emergency contact' },
+    );
+    // The model would say "your phone" for anything.
+    const everything = {
+      fields: ['e70', 'e80', 'e81', 'e82'].map((id) => ({ id, key: 'phone', whose: 'self' })),
+    };
+    const { start, requests, log } = run({ pages, script: [everything] });
+    await start();
+    expect(log.typed.filter(({ ref }) => /^e8\d$/.test(ref))).toEqual([]);
+    expect(log.typed).toContainEqual({ ref: 'e70', text: '+1 404 555 0142' });
+    // Only "Handphone" was the model's to place, and it saw each field's section.
+    expect(requests).toHaveLength(1);
+    expect(requests[0]!.input.ask).toEqual(['e70']);
+    expect(JSON.stringify(requests[0]!.input.page)).toContain('"section":"Emergency contact"');
+    const review = question();
+    if (review.kind !== 'review_before_submit') throw new Error(review.kind);
+    expect(review.yourself).toContain('Emergency contact: Phone');
+  });
+
   // Review Focus 2: no value reaches a model.
   it('never shows the model a value from Your details, even prefilled on the page', async () => {
     const pages = withHandphone();

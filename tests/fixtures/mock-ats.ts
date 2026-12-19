@@ -18,6 +18,8 @@ const radios = (name: string, legend: string, options: string[]) =>
     .join('')}</fieldset>`;
 const text = (name: string, label: string, type = 'text', required = false) =>
   `<label>${label} <input type="${type}" name="${name}"${required ? ' required' : ''}></label>`;
+const fieldset = (legend: string, fields: string[]) =>
+  `<fieldset><legend>${legend}</legend>${fields.join('')}</fieldset>`;
 const area = (name: string, label: string) =>
   `<label>${label} <textarea name="${name}"></textarea></label>`;
 const file = (name: string, label: string) =>
@@ -287,6 +289,9 @@ const SINGAPOREAN_FIELDS = [
     'Others',
   ]),
   text('salary', 'Expected Salary'),
+  // Plain labels in parts about someone else: never the person's own phone or email.
+  fieldset('Emergency contact', [text('ecPhone', 'Phone', 'tel')]),
+  fieldset('Referee details', [text('refEmail', 'E-mail', 'email')]),
 ];
 
 /** The one-page forms of employers in other countries, at `/<code>/apply`. */

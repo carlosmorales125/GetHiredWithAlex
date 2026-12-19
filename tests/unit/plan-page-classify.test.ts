@@ -167,3 +167,56 @@ describe('fields code cannot place', () => {
     }
   });
 });
+
+describe('fields in a section about someone else', () => {
+  const filled = (result: ReturnType<typeof plan>, ref: string) =>
+    result.next === 'act' &&
+    result.plan.some(({ action }) => 'ref' in action && action.ref === ref);
+
+  it('never fills them from Your details, whoever placed them', () => {
+    const cases = [
+      { label: 'Phone', section: 'Emergency contact', language: 'en' },
+      { label: 'E-mail', section: 'References', language: 'en' },
+      { label: 'Email', section: 'Referee details', language: 'en' },
+      { label: 'Телефон', section: 'Контактное лицо', language: 'ru' },
+    ] as const;
+    for (const { label, section, language } of cases) {
+      const fields = [field('e1', label, { section, required: false })];
+      // Even a model that says "your phone" for it.
+      const asked = `${section}: ${label}`;
+      const result = plan(
+        page(fields),
+        { [questionKey(asked)]: { key: 'phone', whose: 'self' } },
+        { language, jobCountry: language === 'ru' ? null : 'US' },
+      );
+      expect(filled(result, 'e1'), `${label} in ${section}`).toBe(false);
+      expect(result.next, `${label} in ${section}`).not.toBe('classify');
+      // Left to the person, with the section in its label so the person knows whose it is:
+      // asked when required, or listed to fill in themselves (an emergency contact's).
+      const required = plan(
+        page([{ ...fields[0]!, required: true }]),
+        {},
+        { language, jobCountry: null },
+      );
+      const left =
+        (required.next === 'ask' && required.field.label === asked) ||
+        required.yourself.includes(asked);
+      expect(left, `${label} in ${section}: ${JSON.stringify(required)}`).toBe(true);
+    }
+  });
+
+  it('still fills the person’s own section', () => {
+    for (const section of ['Your details', 'Contact information', null]) {
+      const result = plan(page([field('e1', 'Phone', { section })]));
+      expect(result, String(section)).toMatchObject({
+        next: 'act',
+        plan: [{ action: { ref: 'e1', value: '+1 404 555 0142' } }],
+      });
+    }
+  });
+
+  it('keeps an ID number in such a section for the person to fill in', () => {
+    const result = plan(page([field('e1', 'Passport number', { section: 'Emergency contact' })]));
+    expect(result.yourself).toHaveLength(1);
+  });
+});

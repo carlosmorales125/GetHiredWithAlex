@@ -1179,6 +1179,8 @@ test.describe('Singapore', () => {
       'Religion',
       'Date of Birth',
       'Residential Status',
+      // A plain "Phone" in the emergency contact's part of the form: someone else's.
+      'Emergency contact: Phone',
     ]);
     for (const theme of ['light', 'dark'] as const) {
       await showTheme(page, theme);
@@ -1209,6 +1211,8 @@ test.describe('Singapore', () => {
       religion: '',
       dob: '',
       residency: '',
+      ecPhone: '',
+      refEmail: '',
     });
     expect(site.state.forms.sg.mobile?.replace(/\D/g, '')).toContain('91234567');
     expect(site.state.forms.sg.handphone?.replace(/\D/g, '')).toContain('91234567');

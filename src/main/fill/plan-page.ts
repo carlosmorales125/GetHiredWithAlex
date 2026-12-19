@@ -4,7 +4,7 @@ import type { Fill } from '../harness/guards/fill';
 import { clickKind, isApplyName, sendsForm } from '../harness/guards/submit';
 import type { PageButton, PageField } from '../mcp/snapshot';
 import { normalizeQuestion } from '../services/answer-bank-service';
-import { foldedPattern, labelKey, normalizeLabel, YES_NO } from './field-labels';
+import { foldedPattern, labelKey, namesOtherParty, normalizeLabel, YES_NO } from './field-labels';
 import { mayPlace, resolveField, type FormField, type Placement } from './resolve';
 import { labelLanguage, yourselfReason } from './yourself';
 
@@ -62,6 +62,20 @@ export interface Kept {
 
 /** The same question, however a form writes it. */
 export const questionKey = (label: string) => normalizeQuestion(label);
+
+/**
+ * A field as Alex asks and plans it. In a part of the form about someone else ("Emergency
+ * contact", "References", "Контактное лицо"), its label holds the section too ("Emergency
+ * contact: Phone"), so the someone-else check reads it as it reads such a label, whoever would
+ * place the field, and the person sees whose detail it asks for. A "Phone" there is never the
+ * "Phone" of the person's own part of the form.
+ */
+export function asAsked(field: PageField): PageField {
+  const section = field.section?.trim();
+  if (!section || !namesOtherParty(normalizeLabel(section))) return field;
+  if (namesOtherParty(normalizeLabel(field.label))) return field;
+  return { ...field, label: `${section}: ${field.label}` };
+}
 
 /**
  * Labels of upload fields, in the languages Alex speaks, folded like the labels they read. The
@@ -179,6 +193,7 @@ export function planPage(input: {
   // then leaves them out.
   const keys = new Set(
     page.fields
+      .map(asAsked)
       .filter(({ kind }) => kind === 'value')
       .map(({ label }) => labelKey(label, labelLanguage(label, setup.language, jobCountry))),
   );
@@ -190,7 +205,7 @@ export function planPage(input: {
     page: { streetNumber: keys.has('streetNumber'), unit: keys.has('unit') },
   };
 
-  for (const field of page.fields) {
+  for (const field of page.fields.map(asAsked)) {
     const key = questionKey(field.label);
     // Before any answer or upload, even one the user gave: the person fills it in, in the
     // browser (a 写真 upload is their own photo). Listed even when the page already filled it,

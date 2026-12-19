@@ -17,7 +17,13 @@ import {
 import type { PersonalItem } from '@shared/personal';
 import { FIELD_KEYS, MODEL_KEYS, type FieldKey } from '../../fill/field-labels';
 import { pageForModel } from '../../fill/page-view';
-import { planPage, questionKey, type PagePlan, type PageState } from '../../fill/plan-page';
+import {
+  asAsked,
+  planPage,
+  questionKey,
+  type PagePlan,
+  type PageState,
+} from '../../fill/plan-page';
 import { pageButtons, pageFields, readSnapshot } from '../../mcp/snapshot';
 import { knownValues } from '../../personal/known';
 import { companyClaims, draftDetails, draftRefusal, mayKeep } from '../../personal/draft';
@@ -271,6 +277,7 @@ function planStep(state: State, minutes: number) {
       return { ...noted, questions: result.questions, next: 'draft' };
     case 'review_drafts': {
       const questions = (state.page as PageState).fields
+        .map(asAsked)
         .filter(
           ({ label }) => state.drafted[questionKey(label)] && !state.given[questionKey(label)],
         )
@@ -414,7 +421,7 @@ export function buildApply({ openJob, browser, modelFor, retry, spent, secrets }
             jobCountry: setup.jobCountry ?? null,
           });
           if (!fill.ok) {
-            const field = page.fields.find(({ label }) => label === planned.label);
+            const field = page.fields.map(asAsked).find(({ label }) => label === planned.label);
             return {
               plan: [],
               fills: logged(state.fills, [

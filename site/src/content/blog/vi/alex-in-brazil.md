@@ -68,7 +68,7 @@ Nếu bạn sống ở Brazil và thấy điều gì không đúng, chẳng hạ
 
 ## Tiếp theo
 
-Brazil là quốc gia thứ tư Alex hỗ trợ, sau Hoa Kỳ, Ấn Độ và Nhật Bản. Mỗi quốc gia mới sẽ đến trong một bản phát hành riêng, được nghiên cứu từ nguồn của chính quốc gia đó và được thông báo tại blog này. Chúng tôi dự định thêm Ai Cập, Indonesia và Việt Nam tiếp theo.
+Brazil là quốc gia thứ tư Alex hỗ trợ, sau Hoa Kỳ, Ấn Độ và Nhật Bản. Mỗi quốc gia mới được nghiên cứu từ nguồn riêng và được thông báo tại blog này. Chúng tôi dự định thêm Ai Cập, Indonesia và Việt Nam tiếp theo.
 
 ## Tóm lại
 

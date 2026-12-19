@@ -72,7 +72,7 @@ Se você mora na China e algo parece errado, como um campo que o Alex não recon
 
 ## O que vem por aí
 
-A China é o décimo país com que o Alex funciona, depois dos Estados Unidos, Índia, Japão, Brasil, Egito, Indonésia, Vietnã, Paquistão e Bangladesh. Cada novo país chega em sua própria versão, pesquisado a partir de suas próprias fontes e anunciado aqui no blog. Outros países virão.
+A China é o décimo país com que o Alex funciona, depois dos Estados Unidos, Índia, Japão, Brasil, Egito, Indonésia, Vietnã, Paquistão e Bangladesh. Cada novo país é pesquisado a partir de suas próprias fontes e anunciado aqui no blog. Outros países virão.
 
 ## Em resumo
 

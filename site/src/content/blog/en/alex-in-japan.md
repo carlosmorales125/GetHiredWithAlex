@@ -60,7 +60,7 @@ If you live in Japan and something looks wrong, such as a field Alex doesn't rec
 
 ## What's next
 
-Japan is the third country Alex supports, after the United States and India. Each new country comes as its own release, researched from its own sources and announced here on the blog. We plan to add Brazil, Egypt, Indonesia and Vietnam next.
+Japan is the third country Alex supports, after the United States and India. Each new country is researched from its own sources and announced here on the blog. We plan to add Brazil, Egypt, Indonesia and Vietnam next.
 
 ## In short
 

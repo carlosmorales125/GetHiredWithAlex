@@ -72,7 +72,7 @@ Jika Anda tinggal di Tiongkok dan ada yang tampak salah, misalnya kolom yang tid
 
 ## Selanjutnya
 
-Tiongkok adalah negara kesepuluh yang didukung Alex, setelah Amerika Serikat, India, Jepang, Brasil, Mesir, Indonesia, Vietnam, Pakistan, dan Bangladesh. Setiap negara baru hadir sebagai rilisnya sendiri, diteliti dari sumbernya sendiri, dan diumumkan di blog ini. Negara lain akan menyusul.
+Tiongkok adalah negara kesepuluh yang didukung Alex, setelah Amerika Serikat, India, Jepang, Brasil, Mesir, Indonesia, Vietnam, Pakistan, dan Bangladesh. Setiap negara baru diteliti dari sumbernya sendiri dan diumumkan di blog ini. Negara lain akan menyusul.
 
 ## Singkatnya
 

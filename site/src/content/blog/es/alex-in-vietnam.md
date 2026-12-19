@@ -69,7 +69,7 @@ Si vives en Vietnam y algo parece estar mal, como un campo que Alex no reconoce,
 
 ## Qué viene ahora
 
-Vietnam es el séptimo país con el que funciona Alex, después de Estados Unidos, India, Japón, Brasil, Egipto e Indonesia. Cada país nuevo llega en su propia versión, investigado con sus propias fuentes y anunciado aquí en el blog. Vendrán más países.
+Vietnam es el séptimo país con el que funciona Alex, después de Estados Unidos, India, Japón, Brasil, Egipto e Indonesia. Cada nuevo país se investiga a partir de sus propias fuentes y se anuncia aquí en el blog. Vendrán más países.
 
 ## En resumen
 

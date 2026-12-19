@@ -64,7 +64,7 @@ Jika Anda tinggal di Jepang dan ada yang terlihat salah, misalnya kolom yang tid
 
 ## Berikutnya
 
-Jepang adalah negara ketiga yang didukung Alex, setelah Amerika Serikat dan India. Setiap negara baru hadir dalam rilisnya sendiri, diteliti dari sumbernya sendiri, dan diumumkan di blog ini. Kami berencana menambahkan Brasil, Mesir, Indonesia, dan Vietnam berikutnya.
+Jepang adalah negara ketiga yang didukung Alex, setelah Amerika Serikat dan India. Setiap negara baru diteliti dari sumbernya sendiri dan diumumkan di blog ini. Kami berencana menambahkan Brasil, Mesir, Indonesia, dan Vietnam berikutnya.
 
 ## Singkatnya
 

@@ -69,7 +69,7 @@ Jika Anda tinggal di Bangladesh dan ada yang terlihat salah, misalnya kolom yang
 
 ## Berikutnya
 
-Bangladesh adalah negara kesembilan yang didukung Alex, setelah Amerika Serikat, India, Jepang, Brasil, Mesir, Indonesia, Vietnam, dan Pakistan. Setiap negara baru hadir sebagai rilis tersendiri, diteliti dari sumbernya sendiri, dan diumumkan di blog ini. Negara lain akan menyusul.
+Bangladesh adalah negara kesembilan yang didukung Alex, setelah Amerika Serikat, India, Jepang, Brasil, Mesir, Indonesia, Vietnam, dan Pakistan. Setiap negara baru diteliti dari sumbernya sendiri dan diumumkan di blog ini. Negara lain akan menyusul.
 
 ## Singkatnya
 

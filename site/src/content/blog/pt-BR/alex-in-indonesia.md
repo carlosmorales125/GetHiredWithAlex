@@ -67,7 +67,7 @@ Se você mora na Indonésia e algo parece errado, como um campo que o Alex não 
 
 ## O que vem por aí
 
-A Indonésia é o sexto país com que o Alex funciona, depois dos Estados Unidos, da Índia, do Japão, do Brasil e do Egito. Cada país novo chega na sua própria versão, pesquisado a partir das suas próprias fontes e anunciado aqui no blog. Planejamos adicionar o Vietnã em seguida.
+A Indonésia é o sexto país com que o Alex funciona, depois dos Estados Unidos, da Índia, do Japão, do Brasil e do Egito. Cada novo país é pesquisado a partir de suas próprias fontes e anunciado aqui no blog. Planejamos adicionar o Vietnã em seguida.
 
 ## Em resumo
 

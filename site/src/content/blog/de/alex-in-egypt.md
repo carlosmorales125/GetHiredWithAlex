@@ -65,7 +65,7 @@ Wenn Sie in Ägypten leben und Ihnen etwas falsch vorkommt, etwa ein Feld, das A
 
 ## Wie es weitergeht
 
-Ägypten ist nach den USA, Indien, Japan und Brasilien das fünfte Land, das Alex unterstützt. Jedes neue Land kommt mit einer eigenen Version, recherchiert aus eigenen Quellen und hier im Blog angekündigt. Als Nächstes planen wir Indonesien und Vietnam.
+Ägypten ist nach den USA, Indien, Japan und Brasilien das fünfte Land, das Alex unterstützt. Jedes neue Land wird aus eigenen Quellen recherchiert und hier im Blog angekündigt. Als Nächstes planen wir Indonesien und Vietnam.
 
 ## Kurz gesagt
 

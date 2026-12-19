@@ -67,7 +67,7 @@ Si vous vivez en Indonésie et que quelque chose vous semble faux, par exemple u
 
 ## La suite
 
-L’Indonésie est le sixième pays pris en charge par Alex, après les États-Unis, l’Inde, le Japon, le Brésil et l’Égypte. Chaque nouveau pays arrive dans sa propre version, étudié à partir de ses propres sources et annoncé ici, sur le blog. Nous prévoyons d’ajouter ensuite le Vietnam.
+L’Indonésie est le sixième pays pris en charge par Alex, après les États-Unis, l’Inde, le Japon, le Brésil et l’Égypte. Chaque nouveau pays est étudié à partir de ses propres sources et annoncé ici, sur le blog. Nous prévoyons d’ajouter ensuite le Vietnam.
 
 ## En bref
 

@@ -72,7 +72,7 @@ Nếu bạn sống ở Trung Quốc và thấy điều gì không đúng, chẳn
 
 ## Sắp tới
 
-Trung Quốc là quốc gia thứ mười Alex hỗ trợ, sau Mỹ, Ấn Độ, Nhật Bản, Brazil, Ai Cập, Indonesia, Việt Nam, Pakistan và Bangladesh. Mỗi quốc gia mới ra mắt trong một bản phát hành riêng, được nghiên cứu từ nguồn riêng của quốc gia đó và được công bố tại blog này. Sẽ còn thêm các quốc gia khác.
+Trung Quốc là quốc gia thứ mười Alex hỗ trợ, sau Mỹ, Ấn Độ, Nhật Bản, Brazil, Ai Cập, Indonesia, Việt Nam, Pakistan và Bangladesh. Mỗi quốc gia mới được nghiên cứu từ nguồn riêng và được thông báo tại blog này. Sẽ còn thêm các quốc gia khác.
 
 ## Tóm lại
 

@@ -67,7 +67,7 @@ Nếu bạn sống ở Indonesia và thấy điều gì không đúng, chẳng h
 
 ## Tiếp theo
 
-Indonesia là quốc gia thứ sáu Alex hỗ trợ, sau Hoa Kỳ, Ấn Độ, Nhật Bản, Brazil và Ai Cập. Mỗi quốc gia mới sẽ đến trong một bản phát hành riêng, được nghiên cứu từ nguồn của chính quốc gia đó và được thông báo tại blog này. Chúng tôi dự định thêm Việt Nam tiếp theo.
+Indonesia là quốc gia thứ sáu Alex hỗ trợ, sau Hoa Kỳ, Ấn Độ, Nhật Bản, Brazil và Ai Cập. Mỗi quốc gia mới được nghiên cứu từ nguồn riêng và được thông báo tại blog này. Chúng tôi dự định thêm Việt Nam tiếp theo.
 
 ## Tóm lại
 

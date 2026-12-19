@@ -64,7 +64,7 @@ Si vous vivez en Inde et que quelque chose vous semble faux, par exemple un cham
 
 ## La suite
 
-L’Inde est le premier pays après les États-Unis. Chaque nouveau pays arrive dans sa propre version, étudié à partir de ses propres sources et annoncé ici, sur le blog. Nous prévoyons d’ajouter ensuite le Japon, le Brésil, l’Égypte, l’Indonésie et le Vietnam, puis le Bangladesh et le Pakistan.
+L’Inde est le premier pays après les États-Unis. Chaque nouveau pays est étudié à partir de ses propres sources et annoncé ici, sur le blog. Nous prévoyons d’ajouter ensuite le Japon, le Brésil, l’Égypte, l’Indonésie et le Vietnam, puis le Bangladesh et le Pakistan.
 
 ## En bref
 

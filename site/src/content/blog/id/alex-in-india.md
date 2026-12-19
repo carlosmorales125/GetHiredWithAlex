@@ -64,7 +64,7 @@ Jika Anda tinggal di India dan ada yang terlihat salah, misalnya kolom yang tida
 
 ## Berikutnya
 
-India adalah negara pertama setelah Amerika Serikat. Setiap negara baru hadir dalam rilisnya sendiri, diteliti dari sumbernya sendiri, dan diumumkan di blog ini. Kami berencana menambahkan Jepang, Brasil, Mesir, Indonesia, dan Vietnam berikutnya, lalu Bangladesh dan Pakistan.
+India adalah negara pertama setelah Amerika Serikat. Setiap negara baru diteliti dari sumbernya sendiri dan diumumkan di blog ini. Kami berencana menambahkan Jepang, Brasil, Mesir, Indonesia, dan Vietnam berikutnya, lalu Bangladesh dan Pakistan.
 
 ## Singkatnya
 

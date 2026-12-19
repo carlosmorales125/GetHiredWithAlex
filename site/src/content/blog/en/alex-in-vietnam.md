@@ -65,7 +65,7 @@ If you live in Vietnam and something looks wrong, such as a field Alex doesn't r
 
 ## What's next
 
-Vietnam is the seventh country Alex supports, after the United States, India, Japan, Brazil, Egypt and Indonesia. Each new country comes as its own release, researched from its own sources and announced here on the blog. More countries will follow.
+Vietnam is the seventh country Alex supports, after the United States, India, Japan, Brazil, Egypt and Indonesia. Each new country is researched from its own sources and announced here on the blog. More countries will follow.
 
 ## In short
 

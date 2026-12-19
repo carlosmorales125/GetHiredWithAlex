@@ -64,7 +64,7 @@ Si vous vivez au Japon et que quelque chose vous semble faux, par exemple un cha
 
 ## La suite
 
-Le Japon est le troisième pays pris en charge par Alex, après les États-Unis et l’Inde. Chaque nouveau pays arrive dans sa propre version, étudié à partir de ses propres sources et annoncé ici, sur le blog. Nous prévoyons d’ajouter ensuite le Brésil, l’Égypte, l’Indonésie et le Vietnam.
+Le Japon est le troisième pays pris en charge par Alex, après les États-Unis et l’Inde. Chaque nouveau pays est étudié à partir de ses propres sources et annoncé ici, sur le blog. Nous prévoyons d’ajouter ensuite le Brésil, l’Égypte, l’Indonésie et le Vietnam.
 
 ## En bref
 

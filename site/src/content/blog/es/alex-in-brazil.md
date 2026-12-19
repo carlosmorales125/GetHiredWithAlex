@@ -68,7 +68,7 @@ Si vives en Brasil y algo parece estar mal, como un campo que Alex no reconoce, 
 
 ## Qué viene ahora
 
-Brasil es el cuarto país con el que funciona Alex, después de Estados Unidos, India y Japón. Cada país nuevo llega en su propia versión, investigado con sus propias fuentes y anunciado aquí en el blog. Tenemos previsto añadir Egipto, Indonesia y Vietnam a continuación.
+Brasil es el cuarto país con el que funciona Alex, después de Estados Unidos, India y Japón. Cada nuevo país se investiga a partir de sus propias fuentes y se anuncia aquí en el blog. Tenemos previsto añadir Egipto, Indonesia y Vietnam a continuación.
 
 ## En resumen
 

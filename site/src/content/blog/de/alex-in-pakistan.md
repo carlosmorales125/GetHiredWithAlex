@@ -69,7 +69,7 @@ Wenn Sie in Pakistan leben und Ihnen etwas falsch vorkommt, etwa ein Feld, das A
 
 ## Wie es weitergeht
 
-Pakistan ist nach den USA, Indien, Japan, Brasilien, Ägypten, Indonesien und Vietnam das achte Land, das Alex unterstützt. Jedes neue Land kommt mit einer eigenen Version, recherchiert aus eigenen Quellen und hier im Blog angekündigt. Weitere Länder folgen.
+Pakistan ist nach den USA, Indien, Japan, Brasilien, Ägypten, Indonesien und Vietnam das achte Land, das Alex unterstützt. Jedes neue Land wird aus eigenen Quellen recherchiert und hier im Blog angekündigt. Weitere Länder folgen.
 
 ## Kurz gesagt
 

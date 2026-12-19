@@ -63,7 +63,7 @@ If you live in Indonesia and something looks wrong, such as a field Alex doesn't
 
 ## What's next
 
-Indonesia is the sixth country Alex supports, after the United States, India, Japan, Brazil and Egypt. Each new country comes as its own release, researched from its own sources and announced here on the blog. We plan to add Vietnam next.
+Indonesia is the sixth country Alex supports, after the United States, India, Japan, Brazil and Egypt. Each new country is researched from its own sources and announced here on the blog. We plan to add Vietnam next.
 
 ## In short
 

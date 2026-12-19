@@ -69,7 +69,7 @@ Si vous vivez au Bangladesh et que quelque chose vous semble faux, comme un cham
 
 ## La suite
 
-Le Bangladesh est le neuvième pays pris en charge par Alex, après les États-Unis, l’Inde, le Japon, le Brésil, l’Égypte, l’Indonésie, le Vietnam et le Pakistan. Chaque nouveau pays arrive dans sa propre version, étudié à partir de ses propres sources et annoncé ici sur le blog. D’autres pays suivront.
+Le Bangladesh est le neuvième pays pris en charge par Alex, après les États-Unis, l’Inde, le Japon, le Brésil, l’Égypte, l’Indonésie, le Vietnam et le Pakistan. Chaque nouveau pays est étudié à partir de ses propres sources et annoncé ici, sur le blog. D’autres pays suivront.
 
 ## En bref
 

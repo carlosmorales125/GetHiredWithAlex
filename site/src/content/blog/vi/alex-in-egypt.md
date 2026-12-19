@@ -65,7 +65,7 @@ Nếu bạn sống ở Ai Cập và thấy điều gì không đúng, chẳng h�
 
 ## Tiếp theo
 
-Ai Cập là quốc gia thứ năm Alex hỗ trợ, sau Hoa Kỳ, Ấn Độ, Nhật Bản và Brazil. Mỗi quốc gia mới sẽ đến trong một bản phát hành riêng, được nghiên cứu từ nguồn của chính quốc gia đó và được thông báo tại blog này. Chúng tôi dự định thêm Indonesia và Việt Nam tiếp theo.
+Ai Cập là quốc gia thứ năm Alex hỗ trợ, sau Hoa Kỳ, Ấn Độ, Nhật Bản và Brazil. Mỗi quốc gia mới được nghiên cứu từ nguồn riêng và được thông báo tại blog này. Chúng tôi dự định thêm Indonesia và Việt Nam tiếp theo.
 
 ## Tóm lại
 

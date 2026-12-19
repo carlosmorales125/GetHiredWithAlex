@@ -69,7 +69,7 @@ Se você mora em Bangladesh e algo parece errado, como um campo que o Alex não 
 
 ## O que vem por aí
 
-Bangladesh é o nono país com que o Alex funciona, depois de Estados Unidos, Índia, Japão, Brasil, Egito, Indonésia, Vietnã e Paquistão. Cada país novo chega em uma versão própria, pesquisado com suas próprias fontes e anunciado aqui no blog. Mais países virão.
+Bangladesh é o nono país com que o Alex funciona, depois de Estados Unidos, Índia, Japão, Brasil, Egito, Indonésia, Vietnã e Paquistão. Cada novo país é pesquisado a partir de suas próprias fontes e anunciado aqui no blog. Mais países virão.
 
 ## Em resumo
 

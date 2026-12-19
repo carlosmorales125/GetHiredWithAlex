@@ -72,7 +72,7 @@ Wenn Sie in China leben und Ihnen etwas falsch vorkommt, etwa ein Feld, das Alex
 
 ## Wie es weitergeht
 
-China ist das zehnte Land, das Alex unterstützt, nach den USA, Indien, Japan, Brasilien, Ägypten, Indonesien, Vietnam, Pakistan und Bangladesch. Jedes neue Land kommt als eigene Version, recherchiert aus eigenen Quellen und hier im Blog angekündigt. Weitere Länder folgen.
+China ist das zehnte Land, das Alex unterstützt, nach den USA, Indien, Japan, Brasilien, Ägypten, Indonesien, Vietnam, Pakistan und Bangladesch. Jedes neue Land wird aus eigenen Quellen recherchiert und hier im Blog angekündigt. Weitere Länder folgen.
 
 ## Kurz gesagt
 

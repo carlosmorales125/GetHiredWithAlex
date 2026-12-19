@@ -64,7 +64,7 @@ Se você mora na Índia e algo parece errado, como um campo que o Alex não reco
 
 ## O que vem por aí
 
-A Índia é o primeiro país depois dos Estados Unidos. Cada país novo chega na sua própria versão, pesquisado a partir das suas próprias fontes e anunciado aqui no blog. Planejamos adicionar em seguida Japão, Brasil, Egito, Indonésia e Vietnã, e depois Bangladesh e Paquistão.
+A Índia é o primeiro país depois dos Estados Unidos. Cada novo país é pesquisado a partir de suas próprias fontes e anunciado aqui no blog. Planejamos adicionar em seguida Japão, Brasil, Egito, Indonésia e Vietnã, e depois Bangladesh e Paquistão.
 
 ## Em resumo
 

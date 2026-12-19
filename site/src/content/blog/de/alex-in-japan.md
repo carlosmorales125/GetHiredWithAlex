@@ -64,7 +64,7 @@ Wenn Sie in Japan leben und Ihnen etwas falsch vorkommt, etwa ein Feld, das Alex
 
 ## Wie es weitergeht
 
-Japan ist nach den USA und Indien das dritte Land, das Alex unterstützt. Jedes neue Land kommt mit einer eigenen Version, recherchiert aus eigenen Quellen und hier im Blog angekündigt. Als Nächstes planen wir Brasilien, Ägypten, Indonesien und Vietnam.
+Japan ist nach den USA und Indien das dritte Land, das Alex unterstützt. Jedes neue Land wird aus eigenen Quellen recherchiert und hier im Blog angekündigt. Als Nächstes planen wir Brasilien, Ägypten, Indonesien und Vietnam.
 
 ## Kurz gesagt
 

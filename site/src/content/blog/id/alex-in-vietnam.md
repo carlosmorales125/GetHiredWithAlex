@@ -69,7 +69,7 @@ Jika Anda tinggal di Vietnam dan ada yang terlihat salah, misalnya kolom yang ti
 
 ## Berikutnya
 
-Vietnam adalah negara ketujuh yang didukung Alex, setelah Amerika Serikat, India, Jepang, Brasil, Mesir, dan Indonesia. Setiap negara baru hadir dalam rilisnya sendiri, diteliti dari sumbernya sendiri, dan diumumkan di blog ini. Negara-negara lain akan menyusul.
+Vietnam adalah negara ketujuh yang didukung Alex, setelah Amerika Serikat, India, Jepang, Brasil, Mesir, dan Indonesia. Setiap negara baru diteliti dari sumbernya sendiri dan diumumkan di blog ini. Negara-negara lain akan menyusul.
 
 ## Singkatnya
 

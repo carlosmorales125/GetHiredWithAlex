@@ -68,7 +68,7 @@ Se você mora no Brasil e algo parece errado, como um campo que o Alex não reco
 
 ## O que vem por aí
 
-O Brasil é o quarto país com que o Alex funciona, depois dos Estados Unidos, da Índia e do Japão. Cada país novo chega na sua própria versão, pesquisado a partir das suas próprias fontes e anunciado aqui no blog. Planejamos adicionar em seguida Egito, Indonésia e Vietnã.
+O Brasil é o quarto país com que o Alex funciona, depois dos Estados Unidos, da Índia e do Japão. Cada novo país é pesquisado a partir de suas próprias fontes e anunciado aqui no blog. Planejamos adicionar em seguida Egito, Indonésia e Vietnã.
 
 ## Em resumo
 

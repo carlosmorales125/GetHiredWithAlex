@@ -65,7 +65,7 @@ If you live in Bangladesh and something looks wrong, such as a field Alex doesn'
 
 ## What's next
 
-Bangladesh is the ninth country Alex supports, after the United States, India, Japan, Brazil, Egypt, Indonesia, Vietnam and Pakistan. Each new country comes as its own release, researched from its own sources and announced here on the blog. More countries will follow.
+Bangladesh is the ninth country Alex supports, after the United States, India, Japan, Brazil, Egypt, Indonesia, Vietnam and Pakistan. Each new country is researched from its own sources and announced here on the blog. More countries will follow.
 
 ## In short
 

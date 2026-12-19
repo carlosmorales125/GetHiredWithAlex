@@ -67,7 +67,7 @@ Se vive na Indonésia e alguma coisa lhe parece errada, como um campo que Alex n
 
 ## O que vem a seguir
 
-A Indonésia é o sexto país com que Alex funciona, depois dos Estados Unidos, da Índia, do Japão, do Brasil e do Egito. Cada novo país chega na sua própria versão, estudado a partir das suas próprias fontes e anunciado aqui no blogue. Planeamos acrescentar a seguir o Vietname.
+A Indonésia é o sexto país com que Alex funciona, depois dos Estados Unidos, da Índia, do Japão, do Brasil e do Egito. Cada novo país é estudado a partir das suas próprias fontes e anunciado aqui no blogue. Planeamos acrescentar a seguir o Vietname.
 
 ## Em resumo
 

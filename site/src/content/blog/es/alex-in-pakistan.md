@@ -69,7 +69,7 @@ Si vives en Pakistán y algo no te parece correcto, como un campo que Alex no re
 
 ## Qué viene ahora
 
-Pakistán es el octavo país con el que funciona Alex, después de Estados Unidos, India, Japón, Brasil, Egipto, Indonesia y Vietnam. Cada país nuevo llega en su propia versión, investigado con sus propias fuentes y anunciado aquí en el blog. Vendrán más países.
+Pakistán es el octavo país con el que funciona Alex, después de Estados Unidos, India, Japón, Brasil, Egipto, Indonesia y Vietnam. Cada nuevo país se investiga a partir de sus propias fuentes y se anuncia aquí en el blog. Vendrán más países.
 
 ## En resumen
 

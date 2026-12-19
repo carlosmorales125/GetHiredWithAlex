@@ -67,7 +67,7 @@ Wenn Sie in Indonesien leben und Ihnen etwas falsch vorkommt, etwa ein Feld, das
 
 ## Wie es weitergeht
 
-Indonesien ist nach den USA, Indien, Japan, Brasilien und Ägypten das sechste Land, das Alex unterstützt. Jedes neue Land kommt mit einer eigenen Version, recherchiert aus eigenen Quellen und hier im Blog angekündigt. Als Nächstes planen wir Vietnam.
+Indonesien ist nach den USA, Indien, Japan, Brasilien und Ägypten das sechste Land, das Alex unterstützt. Jedes neue Land wird aus eigenen Quellen recherchiert und hier im Blog angekündigt. Als Nächstes planen wir Vietnam.
 
 ## Kurz gesagt
 

@@ -61,7 +61,7 @@ If you live in Egypt and something looks wrong, such as a field Alex doesn't rec
 
 ## What's next
 
-Egypt is the fifth country Alex supports, after the United States, India, Japan and Brazil. Each new country comes as its own release, researched from its own sources and announced here on the blog. We plan to add Indonesia and Vietnam next.
+Egypt is the fifth country Alex supports, after the United States, India, Japan and Brazil. Each new country is researched from its own sources and announced here on the blog. We plan to add Indonesia and Vietnam next.
 
 ## In short
 

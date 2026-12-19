@@ -69,7 +69,7 @@ Si vous vivez au Pakistan et que quelque chose vous semble faux, comme un champ 
 
 ## La suite
 
-Le Pakistan est le huitième pays pris en charge par Alex, après les États-Unis, l’Inde, le Japon, le Brésil, l’Égypte, l’Indonésie et le Vietnam. Chaque nouveau pays arrive dans sa propre version, étudié à partir de ses propres sources et annoncé ici, sur le blog. D’autres pays suivront.
+Le Pakistan est le huitième pays pris en charge par Alex, après les États-Unis, l’Inde, le Japon, le Brésil, l’Égypte, l’Indonésie et le Vietnam. Chaque nouveau pays est étudié à partir de ses propres sources et annoncé ici, sur le blog. D’autres pays suivront.
 
 ## En bref
 

@@ -292,7 +292,8 @@
       "caption": "Alex填写了什么，以及每个答案的来源",
       "field": "字段",
       "value": "答案",
-      "from": "来源"
+      "from": "来源",
+      "placedByAi": "由AI判断"
     },
     "source": {
       "personal": "你的信息",

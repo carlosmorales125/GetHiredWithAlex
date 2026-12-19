@@ -205,7 +205,7 @@
     },
     "agent": {
       "q": "Que fait l’agent de navigation, et pourquoi coûte-t-il plus cher ?",
-      "a": "L’agent de navigation est facultatif. Il ouvre le formulaire de candidature de l’offre dans un navigateur sur votre ordinateur et remplit par du code chaque champ possible à partir de vos informations et de vos réponses enregistrées. L’IA ne fait que rédiger des brouillons de réponses aux questions ouvertes, que vous relisez, et décider où aller ensuite quand le code ne peut pas le déterminer. Lire des pages demande beaucoup plus de requêtes d’IA que rédiger un CV, donc cela coûte plus cher avec des modèles payants. Vous pouvez fixer une limite de coût, et l’agent s’arrête toujours avant Envoyer."
+      "a": "L’agent de navigation est facultatif. Il ouvre le formulaire de candidature de l’offre dans un navigateur sur votre ordinateur et remplit par du code chaque champ possible à partir de vos informations et de vos réponses enregistrées. L’IA ne fait que rédiger des brouillons de réponses aux questions ouvertes, que vous relisez. Quand le code ne peut pas le déterminer, elle indique aussi laquelle de vos informations un champ demande, sans jamais voir ces informations elles-mêmes, et décide où aller ensuite. Lire des pages demande beaucoup plus de requêtes d’IA que rédiger un CV, donc cela coûte plus cher avec des modèles payants. Vous pouvez fixer une limite de coût, et l’agent s’arrête toujours avant Envoyer."
     },
     "seeData": {
       "q": "Est-ce qu’Alex ou Quanhex voient mes données ?",

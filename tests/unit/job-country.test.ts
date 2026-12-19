@@ -404,3 +404,130 @@ describe('jobCountryOf for China and Singapore', () => {
     expect(of('', 'https://x.example.com.cn/', 'zh-Hans')).toBe('CN');
   });
 });
+
+describe('jobCountryOf, Russia, Belarus, Kazakhstan and Kyrgyzstan', () => {
+  it('places Russian cities in both scripts', () => {
+    for (const place of ['Moscow', 'Москва', 'Saint Petersburg, Russia', 'Санкт-Петербург']) {
+      expect(of(place), place).toBe('RU');
+    }
+    for (const place of ['Novosibirsk', 'Екатеринбург', 'Kazan', 'Казань', 'Moscow, Russia']) {
+      expect(of(place), place).toBe('RU');
+    }
+    expect(of('St. Petersburg, RU')).toBe('RU');
+    expect(of('Remote, Russia')).toBe('RU');
+    expect(of('Remote - Россия')).toBe('RU');
+    expect(of('Российская Федерация')).toBe('RU');
+  });
+  it('lets a US state code win, as for Shanghai, WV', () => {
+    expect(of('Moscow, ID')).toBe('US');
+    expect(of('St. Petersburg, FL')).toBe('US');
+    expect(of('Odessa, TX')).toBe('US');
+  });
+  it('leaves a bare St. Petersburg unknown', () => {
+    expect(of('St. Petersburg')).toBeNull();
+    expect(of('Saint Petersburg')).toBeNull();
+    expect(of('St Petersburg')).toBeNull();
+  });
+  it('places Belarus, Kazakhstan and Kyrgyzstan', () => {
+    expect(of('Minsk')).toBe('BY');
+    expect(of('Минск')).toBe('BY');
+    expect(of('Belarus')).toBe('BY');
+    expect(of('Беларусь')).toBe('BY');
+    expect(of('Almaty')).toBe('KZ');
+    expect(of('Алматы')).toBe('KZ');
+    expect(of('Astana')).toBe('KZ');
+    expect(of('Астана')).toBe('KZ');
+    expect(of('Kazakhstan')).toBe('KZ');
+    expect(of('Казахстан')).toBe('KZ');
+    expect(of('Bishkek')).toBe('KG');
+    expect(of('Бишкек')).toBe('KG');
+    expect(of('Kyrgyzstan')).toBe('KG');
+    expect(of('Кыргызстан')).toBe('KG');
+  });
+  it('reads the sites', () => {
+    expect(of('Remote', 'https://hh.ru/vacancy/1')).toBe('RU');
+    expect(of('Remote', 'https://jobs.example.ru/x')).toBe('RU');
+    expect(of('Remote', 'https://hh.kz/vacancy/1')).toBe('KZ');
+    expect(of('Remote', 'https://rabota.by/vacancy/1')).toBe('BY');
+    expect(of('Remote', 'https://jobs.example.by/x')).toBe('BY');
+    expect(of('Remote', 'https://jobs.example.kg/x')).toBe('KG');
+    expect(of('Remote', 'https://jobs.example.kz/x')).toBe('KZ');
+  });
+  it('places Ukrainian cities in Ukraine, never Russia', () => {
+    for (const place of [
+      'Kyiv',
+      'Kiev',
+      'Київ',
+      'Киев',
+      'Kharkiv',
+      'Харьков',
+      'Odesa',
+      'Odessa',
+      'Одесса',
+      'Lviv',
+      'Dnipro',
+      'Ukraine',
+      'Україна',
+      'Украина',
+      'Kyiv, Ukraine',
+    ]) {
+      expect(of(place), place).toBe('UA');
+    }
+    expect(of('Kyiv', 'https://jobs.example.ru/x')).toBe('UA');
+    expect(of('Kyiv', 'https://hh.ru/x', 'ru', 'RU')).toBe('UA');
+    expect(of('Odessa, TX')).toBe('US');
+  });
+  it('leaves disputed territories unknown', () => {
+    const places = [
+      'Sevastopol',
+      'Севастополь',
+      'Crimea',
+      'Крым',
+      'Simferopol',
+      'Симферополь',
+      'Donetsk',
+      'Донецк',
+      'Luhansk',
+      'Lugansk',
+      'Луганск',
+      'Donetsk People’s Republic',
+      'Луганская Народная Республика',
+      'Republic of Crimea, Russia',
+      'Crimea, Ukraine',
+      'Moscow or Donetsk',
+      'Kyiv or Donetsk',
+    ];
+    for (const place of places) expect(of(place), place).toBeNull();
+    expect(of('Sevastopol', 'https://hh.ru/x', 'ru', 'RU')).toBeNull();
+  });
+  it('leaves a Ukrainian place beside a Russian one unknown', () => {
+    expect(of('Moscow or Kyiv')).toBeNull();
+    expect(of('Київ, Москва')).toBeNull();
+  });
+  it('keeps a country without a pack working', () => {
+    expect(of('Berlin, Germany')).toBe('DE');
+  });
+});
+
+describe('jobCountryOf, fix round 1 (Russia and neighbours)', () => {
+  it('does not recurse forever on Ukrainian names the strip cannot see', () => {
+    expect(of('ＫＹＩＶ')).toBe('UA');
+    expect(of('Kyiv'.repeat(1) + ' Kyiv'.repeat(20000))).toBe('UA');
+    expect(of('Kyiv-Kyiv/Kyiv (Kyiv)')).toBe('UA');
+    expect(of('Ky.iv')).toBeNull();
+    expect(of('ＫＹＩＶ, Москва')).toBeNull();
+    expect(of('Ｄonetsk')).toBeNull();
+  });
+  it('lets an explicit other country beat the city list', () => {
+    expect(of('Kazan, Turkey')).toBe('TR');
+    expect(of('Samara, Kazakhstan')).toBe('KZ');
+  });
+  it('reads a spelled-out US state beside a Ukrainian or disputed name', () => {
+    expect(of('Odessa, Texas')).toBe('US');
+    expect(of('Donetsk, Texas')).toBe('US');
+  });
+  it('reads the Kyrgyz Republic', () => {
+    expect(of('Kyrgyz Republic')).toBe('KG');
+    expect(of('Bishkek, Kyrgyz Republic')).toBe('KG');
+  });
+});

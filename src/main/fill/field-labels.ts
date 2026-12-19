@@ -1678,6 +1678,8 @@ const OTHER_PARTY_WORDS: readonly string[] = [
   'руководителя',
   'рекомендателя',
   'экстренной',
+  'контактного лица',
+  'контактное лицо',
   // Arabic
   'الشركة',
   'شركة',
@@ -1927,7 +1929,7 @@ const emergencyWords = [
  * Whether a normalized label names someone else, a family member or an organization ("Company
  * name", "Reference email", "Spouse's phone", 公司地址).
  */
-function namesOtherParty(text: string): boolean {
+export function namesOtherParty(text: string): boolean {
   return otherPartyWords.some((word) => holds(text, word));
 }
 
@@ -1955,6 +1957,20 @@ const OWN_KEYS: ReadonlySet<FieldKey> = new Set([
   'github',
   'website',
 ]);
+
+/**
+ * The keys a model may say a field asks for when code can't tell (`classify_fields`): the
+ * person's own names, contact details, address and links. Never a name's reading, which only the
+ * person writes, nor the address as registered, which code tells apart.
+ */
+export const MODEL_KEYS = [...OWN_KEYS].filter(
+  (key) => !(READING_KEYS as readonly FieldKey[]).includes(key) && key !== 'registeredAddress',
+) as readonly FieldKey[];
+
+/** Whether a label asks for a thing's name, such as "Building Name": never the person's. */
+export function namesThing(label: string): boolean {
+  return THING_NAME.test(normalizeLabel(label));
+}
 
 /**
  * What a form field asks for, by its label, so Alex can fill it: in the page's language first,

@@ -292,7 +292,8 @@
       "caption": "What Alex filled in, and where each answer came from",
       "field": "Field",
       "value": "Answer",
-      "from": "From"
+      "from": "From",
+      "placedByAi": "Placed by AI"
     },
     "source": {
       "personal": "Your details",

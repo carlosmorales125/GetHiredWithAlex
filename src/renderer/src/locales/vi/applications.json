@@ -292,7 +292,8 @@
       "caption": "Những gì Alex đã điền, và nguồn của từng câu trả lời",
       "field": "Ô",
       "value": "Câu trả lời",
-      "from": "Nguồn"
+      "from": "Nguồn",
+      "placedByAi": "Do AI xác định"
     },
     "source": {
       "personal": "Thông tin của bạn",

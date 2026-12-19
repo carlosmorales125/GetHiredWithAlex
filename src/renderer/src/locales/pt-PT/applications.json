@@ -292,7 +292,8 @@
       "caption": "O que Alex preencheu e de onde veio cada resposta",
       "field": "Campo",
       "value": "Resposta",
-      "from": "Origem"
+      "from": "Origem",
+      "placedByAi": "Identificado pela IA"
     },
     "source": {
       "personal": "Os seus dados",

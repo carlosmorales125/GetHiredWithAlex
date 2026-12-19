@@ -15,6 +15,12 @@ export interface SnapshotElement {
   href: string | null;
   /** The name of the group a radio button is in. */
   group: string | null;
+  /**
+   * The part of the form the element is in: the named group (a fieldset) around it, else the
+   * nearest heading below the page's title that heads it: in a part of the page that holds the
+   * element, in the same form or region, with no list or long text after it. Null when none.
+   */
+  section: string | null;
   /** The choices of a list. */
   options: { label: string; selected: boolean }[];
   /** Not in the page's header, navigation, footer or side bar. */
@@ -48,6 +54,8 @@ export interface PageField {
   required: boolean;
   /** A list's chosen option, which may be a real answer even when it is the first. */
   chosen?: string | null;
+  /** The part of the form it is in, such as "Emergency contact" (`SnapshotElement.section`). */
+  section?: string | null;
 }
 
 export interface PageButton {
@@ -80,6 +88,29 @@ function absolute(href: string, base: string | null): string | null {
   }
 }
 
+interface Above {
+  indent: number;
+  role: string;
+  name: string;
+  element: SnapshotElement | null;
+}
+interface Heading {
+  name: string;
+  level: number;
+  /** The element the heading is in: it heads only what that element holds. */
+  parent: Above | null;
+  /** The form or region it is in, if any. */
+  scope: Above | null;
+}
+/** Text this long under a heading is a description, not a note in a form. */
+const LONG_TEXT = 80;
+const SCOPES = new Set(['form', 'region']);
+/** Elements that take an answer: the first one starts its form. */
+const FIELD_ROLES = new Set(['textbox', 'combobox', 'checkbox', 'radio', 'spinbutton']);
+/** The form or region the current line is in, if any. */
+const scopeOf = (above: readonly Above[]) =>
+  [...above].reverse().find(({ role }) => SCOPES.has(role)) ?? null;
+
 /** Reads the answer of `browser_snapshot` (or of an action that shows the page after it). */
 export function readSnapshot(text: string): Snapshot {
   const url = /^- Page URL: (.+)$/m.exec(text)?.[1]?.trim() ?? null;
@@ -89,8 +120,14 @@ export function readSnapshot(text: string): Snapshot {
   if (!yaml) return snapshot;
 
   /** The elements above the current line, with their indent. */
-  const above: { indent: number; role: string; name: string; element: SnapshotElement | null }[] =
-    [];
+  const above: Above[] = [];
+  /**
+   * Headings that may still head a part of the form, below the page's title (level 2 and down),
+   * in the main part, in page order. A later heading of the same or a higher level ends them.
+   */
+  let headings: Heading[] = [];
+  /** The forms or regions (null: the page) whose fields have begun. */
+  const fieldsStarted = new Set<Above | null>();
   for (const line of yaml.split('\n')) {
     const property = PROPERTY.exec(line);
     if (property) {
@@ -120,6 +157,37 @@ export function readSnapshot(text: string): Snapshot {
       const words = role === 'heading' ? `# ${name}` : (value ?? name);
       if (words) snapshot.outline.push(words);
     }
+    const scope = scopeOf(above);
+    if (role === 'heading' && !outside) {
+      const level = Number(attrs.find((attr) => attr.startsWith('level='))?.slice(6) ?? 2);
+      headings = headings.filter((heading) => heading.level < level);
+      // The page's title (level 1) often names the job, never a part of the form.
+      if (level > 1 && name.trim())
+        headings.push({ name: name.trim(), level, parent: above.at(-1) ?? null, scope });
+    } else if (
+      !outside &&
+      !fieldsStarted.has(scope) &&
+      (role === 'listitem' || (role === 'paragraph' && (value ?? name).length >= LONG_TEXT))
+    ) {
+      // A list or a long text under a heading before any field of this form or region: a job
+      // description, not a part of the form. Once fields have begun, lists and notes are the
+      // form's own (Lever lays its form out as a list).
+      headings = [];
+    }
+    if (!outside && ref !== null && FIELD_ROLES.has(role)) fieldsStarted.add(scope);
+    // A radio's own group is its label; the section is a named group around that.
+    const groups = [...above]
+      .reverse()
+      .filter(({ role: up, name: named }) => GROUPS.has(up) && named);
+    const enclosing = role === 'radio' ? groups[1] : groups[0];
+    // A heading heads the field only from within a part of the page the field is in, and within
+    // the same form or region.
+    const heading = headings.findLast(
+      (candidate) =>
+        candidate.scope === scope &&
+        (candidate.parent === null || above.includes(candidate.parent)),
+    );
+    const section = enclosing?.name ?? heading?.name ?? null;
     const element: SnapshotElement | null =
       ref === null || role === 'generic' || role === 'text'
         ? null
@@ -137,6 +205,7 @@ export function readSnapshot(text: string): Snapshot {
               role === 'radio'
                 ? ([...above].reverse().find(({ role: up }) => GROUPS.has(up))?.name ?? null)
                 : null,
+            section,
             options: [],
             inMain: !outside,
             needsControl: NEEDS_CONTROL.has(role),
@@ -167,7 +236,12 @@ export function pageFields(
   const groups = new Map<string, PageField>();
   for (const element of elements) {
     if (element.disabled) continue;
-    const base = { ref: element.ref, label: element.name, required: element.required };
+    const base = {
+      ref: element.ref,
+      label: element.name,
+      required: element.required,
+      ...(element.section ? { section: element.section } : {}),
+    };
     const control = controls.get(element.ref);
     switch (element.role) {
       case 'textbox': {

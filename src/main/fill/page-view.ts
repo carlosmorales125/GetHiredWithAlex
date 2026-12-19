@@ -11,6 +11,8 @@ export interface PageView {
     label: string;
     type: PageField['type'] | 'file' | 'password';
     options?: string[];
+    /** The part of the form it is in, such as "Emergency contact". */
+    section?: string;
     required: boolean;
     filled: boolean;
   }[];
@@ -56,6 +58,7 @@ export function pageForModel(input: {
       label: cut(field.label),
       type: field.kind === 'value' ? field.type : field.kind,
       ...(field.options ? { options: field.options.map(cut) } : {}),
+      ...(field.section ? { section: cut(field.section) } : {}),
       required: field.required,
       filled: field.filled,
     })),

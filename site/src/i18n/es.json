@@ -205,7 +205,7 @@
     },
     "agent": {
       "q": "¿Qué hace el agente de navegador y por qué cuesta más?",
-      "a": "El agente de navegador es opcional. Abre el formulario de solicitud del empleo en un navegador de tu computadora y rellena con código cada campo que puede a partir de tus datos y tus respuestas guardadas. La IA solo redacta respuestas a preguntas abiertas, que tú revisas, y decide adónde ir después cuando el código no puede saberlo. Leer páginas requiere muchas más peticiones de IA que escribir un currículum, así que cuesta más con modelos de pago. Puedes fijar un límite de costo, y el agente siempre se detiene antes de Enviar."
+      "a": "El agente de navegador es opcional. Abre el formulario de solicitud del empleo en un navegador de tu computadora y rellena con código cada campo que puede a partir de tus datos y tus respuestas guardadas. La IA solo redacta respuestas a preguntas abiertas, que tú revisas. Cuando el código no puede saberlo, también indica cuál de tus datos pide un campo, sin ver nunca los datos en sí, y decide adónde ir después. Leer páginas requiere muchas más peticiones de IA que escribir un currículum, así que cuesta más con modelos de pago. Puedes fijar un límite de costo, y el agente siempre se detiene antes de Enviar."
     },
     "seeData": {
       "q": "¿Alex o Quanhex ven mis datos?",

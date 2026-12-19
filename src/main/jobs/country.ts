@@ -592,6 +592,77 @@ const CITIES: Record<CountryCode, string[]> = {
     'Dinajpur',
     "Cox's Bazar",
   ],
+  // Bare "St. Petersburg" is left out on purpose: it is also a city in Florida.
+  RU: [
+    'Moscow',
+    'Москва',
+    'Санкт-Петербург',
+    'Novosibirsk',
+    'Новосибирск',
+    'Yekaterinburg',
+    'Ekaterinburg',
+    'Екатеринбург',
+    'Kazan',
+    'Казань',
+    'Nizhny Novgorod',
+    'Нижний Новгород',
+    'Chelyabinsk',
+    'Челябинск',
+    'Samara',
+    'Самара',
+    'Omsk',
+    'Омск',
+    'Rostov-on-Don',
+    'Ростов-на-Дону',
+    'Ufa',
+    'Уфа',
+    'Krasnoyarsk',
+    'Красноярск',
+    'Voronezh',
+    'Воронеж',
+    'Perm',
+    'Пермь',
+    'Volgograd',
+    'Волгоград',
+    'Krasnodar',
+    'Краснодар',
+    'Vladivostok',
+    'Владивосток',
+    'Innopolis',
+    'Иннополис',
+  ],
+  BY: [
+    'Minsk',
+    'Минск',
+    'Gomel',
+    'Гомель',
+    'Brest',
+    'Брест',
+    'Grodno',
+    'Гродно',
+    'Vitebsk',
+    'Витебск',
+    'Mogilev',
+    'Могилёв',
+    'Могилев',
+  ],
+  KZ: [
+    'Almaty',
+    'Алматы',
+    'Astana',
+    'Астана',
+    'Nur-Sultan',
+    'Нур-Султан',
+    'Shymkent',
+    'Шымкент',
+    'Karaganda',
+    'Караганда',
+    'Aktobe',
+    'Актобе',
+    'Atyrau',
+    'Атырау',
+  ],
+  KG: ['Bishkek', 'Бишкек', 'Osh', 'Ош'],
 };
 
 /**
@@ -664,6 +735,60 @@ const US_STATES = new Set(
   'AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY'.split(
     ' ',
   ),
+);
+
+const US_STATE_NAMES = new Set(
+  [
+    'Alabama',
+    'Alaska',
+    'Arizona',
+    'Arkansas',
+    'California',
+    'Colorado',
+    'Connecticut',
+    'Delaware',
+    'Florida',
+    'Hawaii',
+    'Idaho',
+    'Illinois',
+    'Indiana',
+    'Iowa',
+    'Kansas',
+    'Kentucky',
+    'Louisiana',
+    'Maine',
+    'Maryland',
+    'Massachusetts',
+    'Michigan',
+    'Minnesota',
+    'Mississippi',
+    'Missouri',
+    'Montana',
+    'Nebraska',
+    'Nevada',
+    'New Hampshire',
+    'New Jersey',
+    'New Mexico',
+    'New York',
+    'North Carolina',
+    'North Dakota',
+    'Ohio',
+    'Oklahoma',
+    'Oregon',
+    'Pennsylvania',
+    'Rhode Island',
+    'South Carolina',
+    'South Dakota',
+    'Tennessee',
+    'Texas',
+    'Utah',
+    'Vermont',
+    'Virginia',
+    'Washington',
+    'West Virginia',
+    'Wisconsin',
+    'Wyoming',
+  ].map(normalize),
 );
 
 /**
@@ -822,6 +947,38 @@ function regionLookup(): Lookup {
 const NOT_MAINLAND =
   /\b(?:hong kong|kowloon|macau|macao|taipei|taiwan)\b|香港|九龙|九龍|新界|澳门|澳門|台北|臺北|台湾|台灣|臺灣/;
 
+const WORD_START = '(?<![\\p{L}\\p{N}])(?:';
+const WORD_END = ')(?![\\p{L}\\p{N}])';
+
+/**
+ * Territories under dispute (Crimea, Sevastopol, Donetsk, Luhansk): a job there is unknown, never
+ * Russia or Ukraine. Alex takes no side. Matched as whole words in both scripts; a location naming
+ * one of them with another place is null on purpose.
+ */
+const DISPUTED = new RegExp(
+  WORD_START +
+    [
+      'crimea|crimean|sevastopol|simferopol|yalta|kerch|donetsk|luhansk|lugansk',
+      'крым|крыма|крыму|севастополь|симферополь|ялта|керчь|донецк|луганск',
+      'крим|севастополь|сімферополь|донецьк|луганськ',
+    ].join('|') +
+    WORD_END,
+  'u',
+);
+
+/** Places in Ukraine: Ukraine, never Russia. Mixed with a place of another country, unknown. */
+const UKRAINE = new RegExp(
+  WORD_START +
+    [
+      'ukraine|ukrainian',
+      'kyiv|kiev|kharkiv|kharkov|odesa|odessa|lviv|lvov|dnipro|dnepr|dnipropetrovsk|zaporizhzhia|zaporozhye|mykolaiv|nikolaev|chernihiv|poltava|vinnytsia|lutsk|kherson',
+      'україна|україні|київ|харків|одеса|львів|дніпро|запоріжжя|миколаїв|херсон',
+      'украина|украине|киев|харьков|одесса|львов|днепр|запорожье|николаев|херсон|чернигов|полтава',
+    ].join('|') +
+    WORD_END,
+  'iu',
+);
+
 const MAX_WORDS = 5;
 
 /** Every run of up to five words of a text, longest first at each start. */
@@ -858,6 +1015,15 @@ function parts(location: string): { text: string; afterComma: boolean }[] {
 /** A US state code after a comma: "Austin, TX". */
 function fromStateCode(location: string): CountryCode | null {
   return parts(location).some(({ text, afterComma }) => afterComma && US_STATES.has(text))
+    ? 'US'
+    : null;
+}
+
+/** A spelled-out US state after a comma: "Odessa, Texas". Georgia is left out (the country's name too). */
+function fromStateName(location: string): CountryCode | null {
+  return parts(location).some(
+    ({ text, afterComma }) => afterComma && US_STATE_NAMES.has(normalize(text)),
+  )
     ? 'US'
     : null;
 }
@@ -984,13 +1150,35 @@ function fromHost(url: string): CountryCode | null {
  * work-mode words ("Remote", "Hybrid"), goes on to the site's country domain, the language of its
  * form, and last the user's own country.
  */
-export function jobCountryOf(input: {
+export function jobCountryOf(input: JobCountryInput): CountryCode | null {
+  const text = normalize(input.location);
+  if (NOT_MAINLAND.test(text)) return null;
+  // Only a US state after a comma ("Odessa, TX", "Odessa, Texas") overrides: the US town.
+  if (DISPUTED.test(text)) return fromStateCode(input.location) ?? fromStateName(input.location);
+  if (UKRAINE.test(text)) {
+    const state = fromStateCode(input.location) ?? fromStateName(input.location);
+    if (state) return state;
+    // A Ukrainian place beside a place of another country ("Moscow or Kyiv") is unknown. The rest
+    // is read by `placeOf`, which never looks for Ukraine again, so this can't recurse.
+    const rest = input.location.normalize('NFKC').replace(new RegExp(UKRAINE.source, 'giu'), ' ');
+    const other =
+      normalize(rest).replace(WORK_MODE, ' ').trim() === ''
+        ? null
+        : placeOf({ ...input, location: rest, url: '', home: null });
+    return other && other !== 'UA' ? null : 'UA';
+  }
+  return placeOf(input);
+}
+
+interface JobCountryInput {
   location: string;
   url: string;
   formLanguage: LanguageCode;
   home: CountryCode | null;
-}): CountryCode | null {
-  if (NOT_MAINLAND.test(normalize(input.location))) return null;
+}
+
+/** The country of a location with no Ukrainian or disputed place in it. */
+function placeOf(input: JobCountryInput): CountryCode | null {
   const countries = LANGUAGE_COUNTRIES[input.formLanguage] ?? [];
   const brazilHint =
     fromHost(input.url) === 'BR' || (countries.length === 1 && countries[0] === 'BR');

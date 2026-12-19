@@ -313,6 +313,11 @@ export function ReviewBeforeSubmit({
                   </td>
                   <td className="py-2">
                     {entry.source ? t(`agent.source.${entry.source}`) : t('agent.source.none')}
+                    {entry.via === 'ai' && (
+                      <span className="block text-sm text-muted-foreground">
+                        {t('agent.review.placedByAi')}
+                      </span>
+                    )}
                   </td>
                 </tr>
               ))}

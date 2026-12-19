@@ -17,8 +17,13 @@ export async function startModelServer() {
   const requests: string[] = [];
   const chats: ChatRequest[] = [];
   const state = {
-    /** Used in turn for chat requests. The last one repeats. */
-    answers: ['{"sentence":"Nurses like you keep people well."}'],
+    /**
+     * Used in turn for chat requests. The last one repeats. A function answers from the request,
+     * such as a field's ref, which a test can't know beforehand.
+     */
+    answers: ['{"sentence":"Nurses like you keep people well."}'] as (
+      string | ((request: ChatRequest) => string)
+    )[],
     /** Sent instead of an answer. */
     failure: null as { status: number; body: unknown; headers?: Record<string, string> } | null,
     /** Leaves chat requests waiting halfway. */
@@ -57,7 +62,8 @@ export async function startModelServer() {
     const model = request.body.model as string;
     const hang =
       state.hang || (state.hangOn !== null && JSON.stringify(request.body).includes(state.hangOn));
-    const answer = nextAnswer();
+    const next = nextAnswer();
+    const answer = typeof next === 'function' ? next(request) : next;
     const halves = [answer.slice(0, 5), answer.slice(5)];
     response.writeHead(200, {
       'content-type': native ? 'application/x-ndjson' : 'text/event-stream',

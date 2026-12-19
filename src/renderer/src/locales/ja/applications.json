@@ -292,7 +292,8 @@
       "caption": "Alex が入力した内容と、各回答の出どころ",
       "field": "欄",
       "value": "回答",
-      "from": "出どころ"
+      "from": "出どころ",
+      "placedByAi": "AI が判断"
     },
     "source": {
       "personal": "あなたの情報",

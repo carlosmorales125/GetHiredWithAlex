@@ -218,3 +218,173 @@ describe('reading a page snapshot', () => {
     });
   });
 });
+
+describe('the section a field is in', () => {
+  const snapshot = [
+    '- Page URL: https://jobs.acme.example/apply',
+    '```yaml',
+    '- main [ref=m1]:',
+    '  - heading "Emergency Response Coordinator" [level=1] [ref=h1]',
+    '  - textbox "First name" [ref=e1]',
+    '  - heading "Contact information" [level=2] [ref=h2]',
+    '  - textbox "Phone" [ref=e2]',
+    '  - group "Emergency contact" [ref=g1]:',
+    '    - textbox "Phone" [ref=e3]',
+    '    - group "Is this person a relative?" [ref=g2]:',
+    '      - radio "Yes" [ref=e4]',
+    '      - radio "No" [ref=e5]',
+    '  - textbox "City" [ref=e6]',
+    '  - heading "References" [level=3] [ref=h3]',
+    '  - textbox "E-mail" [ref=e7]',
+    '```',
+  ].join('\n');
+  const controls = new Map<string, Control>(
+    ['e1', 'e2', 'e3', 'e6', 'e7'].map((ref) => [ref, { tag: 'input', type: 'text' }]),
+  );
+  const fields = pageFields(readSnapshot(snapshot).elements, controls);
+  const sections = Object.fromEntries(fields.map(({ ref, section }) => [ref, section ?? null]));
+
+  it('is the named group the field is in, or the nearest heading above it', () => {
+    expect(sections).toEqual({
+      // The page's title is no section: a job called "Emergency …" names no one.
+      e1: null,
+      e2: 'Contact information',
+      e3: 'Emergency contact',
+      // A radio group's own name is its label; its section is the group around it.
+      e4: 'Emergency contact',
+      e6: 'Contact information',
+      e7: 'References',
+    });
+  });
+});
+
+describe('headings that are no section of the form', () => {
+  const read = (lines: string[]) => {
+    const snapshot = ['- Page URL: https://jobs.acme.example/apply', '```yaml', ...lines, '```'];
+    const elements = readSnapshot(snapshot.join('\n')).elements;
+    const controls = new Map<string, Control>(
+      elements.map(({ ref }) => [ref, { tag: 'input', type: 'text' }]),
+    );
+    return Object.fromEntries(
+      pageFields(elements, controls).map(({ label, section }) => [label, section ?? null]),
+    );
+  };
+  const description =
+    'Acme builds freight software used by thousands of trucks every day across the country.';
+
+  it('skips a job description’s headings above the form, beside it in the main part', () => {
+    expect(
+      read([
+        '- main [ref=m1]:',
+        '  - heading "Emergency Response Coordinator" [level=2] [ref=h1]',
+        `  - paragraph [ref=p1]: ${description}`,
+        '  - heading "About the company" [level=2] [ref=h2]',
+        '  - list [ref=l1]:',
+        '    - listitem [ref=i1]: Freight',
+        '  - generic [ref=f1]:',
+        '    - textbox "Name" [ref=e1]',
+        '    - textbox "Phone" [ref=e2]',
+        '    - textbox "Email" [ref=e3]',
+      ]),
+    ).toEqual({ Name: null, Phone: null, Email: null });
+  });
+
+  it('skips headings of a part of the page the field is not in', () => {
+    expect(
+      read([
+        '- main [ref=m1]:',
+        '  - generic [ref=d1]:',
+        '    - heading "Emergency Response Coordinator" [level=2] [ref=h1]',
+        '    - paragraph [ref=p1]: Apply below.',
+        '  - generic [ref=f1]:',
+        '    - textbox "Phone" [ref=e2]',
+      ]),
+    ).toEqual({ Phone: null });
+  });
+
+  it('skips headings outside the form the field is in', () => {
+    expect(
+      read([
+        '- main [ref=m1]:',
+        '  - heading "References" [level=2] [ref=h1]',
+        '  - form "Application" [ref=f1]:',
+        '    - textbox "Email" [ref=e3]',
+      ]),
+    ).toEqual({ Email: null });
+  });
+
+  it('keeps a heading inside the form, even with a short note under it', () => {
+    expect(
+      read([
+        '- main [ref=m1]:',
+        '  - heading "About the company" [level=2] [ref=h0]',
+        `  - paragraph [ref=p0]: ${description}`,
+        '  - generic [ref=f1]:',
+        '    - heading "Your details" [level=3] [ref=h1]',
+        '    - textbox "Phone" [ref=e1]',
+        '    - heading "Emergency contact" [level=3] [ref=h2]',
+        '    - paragraph [ref=p1]: Who should we call?',
+        '    - textbox "Mobile" [ref=e2]',
+        '    - heading "Documents" [level=2] [ref=h3]',
+        '    - textbox "Notes" [ref=e3]',
+      ]),
+    ).toEqual({ Phone: 'Your details', Mobile: 'Emergency contact', Notes: 'Documents' });
+  });
+});
+
+describe('sections in forms laid out as lists, or with notes', () => {
+  const read = (lines: string[]) => {
+    const snapshot = ['- Page URL: https://jobs.acme.example/apply', '```yaml', ...lines, '```'];
+    const elements = readSnapshot(snapshot.join('\n')).elements;
+    const controls = new Map<string, Control>(
+      elements.map(({ ref }) => [ref, { tag: 'input', type: 'text' }]),
+    );
+    return pageFields(elements, controls).map(({ ref, section }) => [ref, section ?? null]);
+  };
+
+  it('keeps a heading in a list item for the fields in it, as on Lever', () => {
+    expect(
+      read([
+        '- main [ref=m1]:',
+        '  - heading "Senior Engineer" [level=2] [ref=h0]',
+        '  - paragraph [ref=p0]: Acme builds freight software used by thousands of trucks every day across the land.',
+        '  - generic [ref=f1]:',
+        '    - list [ref=l1]:',
+        '      - listitem [ref=i1]:',
+        '        - heading "Personal information" [level=3] [ref=h1]',
+        '        - textbox "Phone" [ref=e1]',
+        '      - listitem [ref=i2]:',
+        '        - heading "Emergency contact" [level=3] [ref=h2]',
+        '        - textbox "Phone" [ref=e2]',
+        '      - listitem [ref=i3]:',
+        '        - textbox "City" [ref=e3]',
+        '      - listitem [ref=i4]:',
+        '        - heading "References" [level=3] [ref=h4]',
+        '        - list [ref=l2]:',
+        '          - listitem [ref=i5]:',
+        '            - textbox "E-mail" [ref=e4]',
+      ]),
+    ).toEqual([
+      ['e1', 'Personal information'],
+      ['e2', 'Emergency contact'],
+      ['e3', null],
+      ['e4', 'References'],
+    ]);
+  });
+
+  it('keeps a heading in the form with a long note under it', () => {
+    expect(
+      read([
+        '- main [ref=m1]:',
+        '  - generic [ref=f1]:',
+        '    - textbox "Full name" [ref=e1]',
+        '    - heading "Emergency contact" [level=3] [ref=h1]',
+        '    - paragraph [ref=p1]: Please give the name and phone number of someone we can contact in an emergency.',
+        '    - textbox "Phone" [ref=e2]',
+      ]),
+    ).toEqual([
+      ['e1', null],
+      ['e2', 'Emergency contact'],
+    ]);
+  });
+});

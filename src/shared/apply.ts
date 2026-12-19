@@ -49,6 +49,8 @@ export const fillEntrySchema = z.object({
   label: z.string(),
   value: z.string(),
   source: z.enum(FILL_SOURCES).nullable(),
+  /** `ai`: the AI said which of Your details the field asks for, when code couldn't tell. */
+  via: z.literal('ai').optional(),
   /** `blocked`: the guard refused it. `failed`: the page didn't take it. */
   status: z.enum(['filled', 'skipped', 'blocked', 'failed']),
 });

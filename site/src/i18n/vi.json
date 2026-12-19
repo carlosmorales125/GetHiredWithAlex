@@ -205,7 +205,7 @@
     },
     "agent": {
       "q": "Trợ lý trình duyệt làm gì, và vì sao tốn chi phí hơn?",
-      "a": "Trợ lý trình duyệt là tùy chọn, không bắt buộc. Trợ lý mở biểu mẫu ứng tuyển của công việc trong một trình duyệt trên máy tính của bạn và điền mọi ô có thể từ thông tin và câu trả lời đã lưu của bạn, bằng mã chương trình. AI chỉ soạn nháp câu trả lời cho các câu hỏi mở, để bạn xem lại, và quyết định bước tiếp theo khi mã chương trình không xác định được. Đọc trang web cần nhiều yêu cầu AI hơn hẳn việc viết CV, nên tốn chi phí hơn với mô hình trả phí. Bạn có thể đặt giới hạn chi phí, và trợ lý luôn dừng lại trước Submit."
+      "a": "Trợ lý trình duyệt là tùy chọn, không bắt buộc. Trợ lý mở biểu mẫu ứng tuyển của công việc trong một trình duyệt trên máy tính của bạn và điền mọi ô có thể từ thông tin và câu trả lời đã lưu của bạn, bằng mã chương trình. AI chỉ soạn nháp câu trả lời cho các câu hỏi mở, để bạn xem lại. Khi mã chương trình không xác định được, AI còn cho biết một ô cần thông tin nào của bạn, mà không bao giờ thấy chính thông tin đó, và quyết định bước tiếp theo. Đọc trang web cần nhiều yêu cầu AI hơn hẳn việc viết CV, nên tốn chi phí hơn với mô hình trả phí. Bạn có thể đặt giới hạn chi phí, và trợ lý luôn dừng lại trước Submit."
     },
     "seeData": {
       "q": "Alex hay Quanhex có thấy dữ liệu của tôi không?",

@@ -292,7 +292,8 @@
       "caption": "Was Alex ausgefüllt hat und woher jede Antwort stammt",
       "field": "Feld",
       "value": "Antwort",
-      "from": "Quelle"
+      "from": "Quelle",
+      "placedByAi": "Von der KI zugeordnet"
     },
     "source": {
       "personal": "Ihre Angaben",

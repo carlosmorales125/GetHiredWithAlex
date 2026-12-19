@@ -205,7 +205,7 @@
     },
     "agent": {
       "q": "Was macht der Browser-Agent, und warum kostet er mehr?",
-      "a": "Der Browser-Agent ist optional. Er öffnet das Bewerbungsformular der Stelle in einem Browser auf Ihrem Computer und füllt per Code jedes Feld aus, das er aus Ihren Angaben und gespeicherten Antworten füllen kann. Die KI entwirft nur Antworten auf offene Fragen, die Sie prüfen, und entscheidet, wie es weitergeht, wenn der Code das nicht erkennen kann. Seiten zu lesen braucht viel mehr KI-Anfragen, als einen Lebenslauf zu schreiben, deshalb kostet es mit kostenpflichtigen Modellen mehr. Sie können ein Kostenlimit festlegen, und der Agent hält immer vor dem Absenden an."
+      "a": "Der Browser-Agent ist optional. Er öffnet das Bewerbungsformular der Stelle in einem Browser auf Ihrem Computer und füllt per Code jedes Feld aus, das er aus Ihren Angaben und gespeicherten Antworten füllen kann. Die KI entwirft nur Antworten auf offene Fragen, die Sie prüfen. Wenn der Code es nicht erkennen kann, sagt sie außerdem, nach welcher Ihrer Angaben ein Feld fragt, ohne die Angaben selbst je zu sehen, und entscheidet, wie es weitergeht. Seiten zu lesen braucht viel mehr KI-Anfragen, als einen Lebenslauf zu schreiben, deshalb kostet es mit kostenpflichtigen Modellen mehr. Sie können ein Kostenlimit festlegen, und der Agent hält immer vor dem Absenden an."
     },
     "seeData": {
       "q": "Sehen Alex oder Quanhex meine Daten?",

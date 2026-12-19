@@ -205,7 +205,7 @@
     },
     "agent": {
       "q": "O que o agente de navegador faz, e por que ele custa mais?",
-      "a": "O agente de navegador é opcional. Ele abre o formulário de candidatura da vaga em um navegador no seu computador e preenche, por código, todos os campos que pode a partir dos seus dados e das suas respostas salvas. A IA só rascunha respostas para perguntas abertas, que você revisa, e decide para onde ir quando o código não consegue saber. Ler páginas exige muito mais solicitações de IA do que escrever um currículo, por isso custa mais com modelos pagos. Você pode definir um limite de custo, e o agente sempre para antes de Enviar."
+      "a": "O agente de navegador é opcional. Ele abre o formulário de candidatura da vaga em um navegador no seu computador e preenche, por código, todos os campos que pode a partir dos seus dados e das suas respostas salvas. A IA só rascunha respostas para perguntas abertas, que você revisa. Quando o código não consegue saber, ela também indica qual dos seus dados um campo pede, sem nunca ver os dados em si, e decide para onde ir. Ler páginas exige muito mais solicitações de IA do que escrever um currículo, por isso custa mais com modelos pagos. Você pode definir um limite de custo, e o agente sempre para antes de Enviar."
     },
     "seeData": {
       "q": "O Alex ou a Quanhex veem meus dados?",

@@ -1104,7 +1104,7 @@ function ownCountryPhone(
       !(
         country === COUNTRY_PHONES.DE &&
         !DE_MOBILE.test(run.digits) &&
-        wholeIdOfAnotherPack(run.digits)
+        wholeIdOfAnotherPack(run, value)
       ),
   );
 }
@@ -1112,10 +1112,27 @@ function ownCountryPhone(
 /** A German mobile, with its trunk 0 or after 49. */
 const DE_MOBILE = /^(?:49|0)1(?:5\d{9}|[67]\d{8,9})$/;
 
-/** Whether digits are, whole, an ID number of a pack other than Germany's. */
-const wholeIdOfAnotherPack = (digits: string) =>
+/**
+ * A German area code apart from the number, as Germans write it: 030, 040, 069 or 089 (the only
+ * two-digit codes), or 0 and three or four digits ("0221 12345678", "06221 1234567").
+ */
+const GERMAN_AREA_APART = /^(?:030|040|069|089|0[2-9]\d{2,3})[ /-]\d/;
+
+/**
+ * Whether a run is, whole, an ID number of a pack other than Germany's, written as that ID may be
+ * (Bangladesh's ten to thirteen digits only next to their names). A number written with a German
+ * area code apart, the way no other pack's ID is grouped, is the phone: twelve digits are often
+ * shaped like a CCCD (provinces 001 to 096), and one in eleven passes an ИИН's check
+ * ("06221 1234567").
+ */
+const wholeIdOfAnotherPack = (run: Run, value: string) =>
+  !GERMAN_AREA_APART.test(run.text) &&
   ID_NUMBERS.some(
-    ({ length, check }) => check !== steuerId && length === digits.length && check(digits),
+    ({ length, check, written }) =>
+      check !== steuerId &&
+      length === run.digits.length &&
+      check(run.digits) &&
+      (written?.(run.digits, run, value) ?? true),
   );
 
 /**
@@ -1764,14 +1781,32 @@ const NRIC_SEPARATED =
 const holdsNric = (value: string) => NRIC.test(value) || NRIC_SEPARATED.test(value);
 
 /**
- * An IBAN: a country's two letters, two check digits and up to 30 letters or digits, whole or in
- * groups of four ("DE89 3704 0044 0532 0130 00"), in any case.
+ * The start of an IBAN and what may follow: a country's two capital letters, two check digits and
+ * up to 30 capital letters or digits, whole or in groups ("DE89 3704 0044 0532 0130 00"). It may
+ * run on into a following word or number ("… 32 BIC ABNANL2A"), so `holdsIban` cuts it.
  */
-const IBAN = /(?<![\p{L}\p{N}])[A-Za-z]{2}\d{2}(?: ?[A-Za-z0-9]){11,30}(?![\p{L}\p{N}])/gu;
+const IBAN = /(?<![\p{L}\p{N}])[A-Z]{2}\d{2}(?: ?[A-Z0-9]){11,30}/gu;
+
+/**
+ * Each country's IBAN length (ISO 13616, as SWIFT's IBAN registry lists them), from the table in
+ * en.wikipedia "International Bank Account Number", read 2026-12-19. A country not listed is tried
+ * at every length from 15 to 34.
+ */
+const IBAN_LENGTHS: ReadonlyMap<string, number> = new Map(
+  (
+    'AD24 AE23 AL28 AT20 AZ28 BA20 BE16 BG22 BH22 BI27 BR29 BY28 CH21 CR22 CY28 CZ24 DE22 DJ27 ' +
+    'DK18 DO28 EE20 EG29 ES24 FI18 FK18 FO18 FR27 GB22 GE22 GI23 GL18 GR27 GT28 HN28 HR21 HU28 ' +
+    'IE22 IL23 IQ23 IS26 IT27 JO30 KW30 KZ20 LB28 LC32 LI21 LT20 LU20 LV21 LY25 MC27 MD24 ME22 ' +
+    'MK19 MN20 MR27 MT31 MU30 NI28 NL18 NO15 OM23 PK24 PL28 PS29 PT25 QA29 RO24 RS22 RU33 SA24 ' +
+    'SC31 SD18 SE24 SI19 SK24 SM27 SO23 ST25 SV28 TL23 TN24 TR26 UA29 VA22 VG24 XK20 YE30'
+  )
+    .split(' ')
+    .map((entry) => [entry.slice(0, 2), Number(entry.slice(2))]),
+);
 
 /** Whether an IBAN's check digits are right: moved to the end, letters as 10 to 35, modulo 97 is 1. */
 function ibanValid(iban: string): boolean {
-  const compact = iban.replace(/ /g, '').toUpperCase();
+  const compact = iban.replace(/ /g, '');
   const moved = compact.slice(4) + compact.slice(0, 4);
   let rest = 0;
   for (const char of moved) {
@@ -1786,7 +1821,23 @@ function ibanValid(iban: string): boolean {
  * whatever the question (rule 4g). A shape that fails the check is no IBAN; its digits are still
  * read by every other check.
  */
-const holdsIban = (value: string) => [...value.matchAll(IBAN)].some(([found]) => ibanValid(found));
+function holdsIban(value: string): boolean {
+  return [...value.matchAll(IBAN)].some(({ 0: found, index }) => {
+    const known = IBAN_LENGTHS.get(found.slice(0, 2));
+    let length = 0;
+    // Each prefix of the match that ends where a word or group ends and has the country's length
+    // (any from 15 to 34 for a country not listed).
+    for (let end = 1; end <= found.length; end++) {
+      if (found[end - 1] === ' ') continue;
+      length++;
+      const next = value[index + end] ?? '';
+      if (/[\p{L}\p{N}]/u.test(next)) continue;
+      if (known ? length === known : length >= 15 && length <= 34)
+        if (ibanValid(found.slice(0, end))) return true;
+    }
+    return false;
+  });
+}
 
 /** Whether a question or its answer is something Alex never keeps. */
 export function isNeverKept(

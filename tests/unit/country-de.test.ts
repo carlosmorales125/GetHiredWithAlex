@@ -584,6 +584,16 @@ describe('German ID numbers by their shape (Review Focus 2)', () => {
     expect(never('015123456789', 'Mobilnummer', ['DE'])).toBe(false);
   });
 
+  it('lets a German landline of twelve digits off in a German phone field only', () => {
+    // Shaped like a CCCD (provinces 022 and 062), and like Bangladesh's labelled numbers.
+    for (const answer of ['0221 12345678', '06221 1234567']) {
+      for (const question of ['Telefon', 'Phone'])
+        expect(never(answer, question, ['DE']), `${answer} ${question}`).toBe(false);
+      expect(never(answer, 'Anything', ['DE']), answer).toBe(true);
+      expect(never(answer), answer).toBe(true);
+    }
+  });
+
   it('never lets a card off after +, but a German mobile is a phone there', () => {
     for (const answer of ['Card +4111 1111 1111 1111', '+4111111111111111', '+4111 1111 1111 1111'])
       for (const countries of [[], ['DE']])
@@ -626,11 +636,7 @@ describe('German ID numbers by their shape (Review Focus 2)', () => {
 
   it('refuses a valid IBAN in every answer, whatever the question (rule 4g)', () => {
     // The IBAN of the standard's own documentation (ECBS), no person's account.
-    for (const iban of [
-      'DE89 3704 0044 0532 0130 00',
-      'DE89370400440532013000',
-      'de89370400440532013000',
-    ])
+    for (const iban of ['DE89 3704 0044 0532 0130 00', 'DE89370400440532013000'])
       for (const question of ['Bankdaten', 'Bank', 'Konto', 'Anything else?', 'Referenz'])
         expect(never(iban, question), `${iban} ${question}`).toBe(true);
     expect(never('Meine Bankverbindung: DE89 3704 0044 0532 0130 00, danke')).toBe(true);
@@ -646,6 +652,24 @@ describe('German ID numbers by their shape (Review Focus 2)', () => {
     ).toEqual({ ok: false, reason: 'never_kept' });
     for (const label of ['Bankdaten', 'Kontodaten', 'Bankverbindungsdaten', 'Bank', 'Konto'])
       expect(mayKeep(label, 'X'), label).toBe(false);
+  });
+
+  it('refuses a valid IBAN followed by a word or number on the same line', () => {
+    // The examples of the IBAN registry (SWIFT), no person's accounts.
+    const gb = 'GB82 WEST 1234 5698 7654 32';
+    for (const after of [' please', ' bitte', ' ok', ' BIC ABNANL2A', ' 2027'])
+      for (const countries of [[], ['DE']])
+        for (const question of ['Anything', 'Weitere Angaben'])
+          expect(never(gb + after, question, countries), `${gb}${after} ${question}`).toBe(true);
+    for (const answer of [
+      'NL91ABNA0417164300 bitte',
+      'NL91 ABNA 0417 1643 00 BIC ABNANL2A',
+      'Meine IBAN lautet NL91ABNA0417164300 und die BIC ABNANL2A',
+      'Account NL91 ABNA 0417 1643 00 at ABN AMRO',
+      'GB82WEST12345698765432 2027',
+      'IBAN: FR14 2004 1010 0505 0001 3M02 606 merci',
+    ])
+      expect(never(answer), answer).toBe(true);
   });
 
   it('still refuses an ID or card number inside IBAN-like text', () => {

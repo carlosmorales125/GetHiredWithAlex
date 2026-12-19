@@ -1,7 +1,7 @@
 ---
 title: Alex unterstützt jetzt Bewerbungen in Pakistan
 description: Alex füllt pakistanische Formulare auf Englisch oder Urdu aus, mit Ihrer jetzigen und ständigen Adresse. CNIC, Domicile und Religion bleiben bei Ihnen.
-date: 2026-12-18
+date: 2026-12-19
 author: Quanhex
 tags:
   - Datenschutz
@@ -10,7 +10,7 @@ translationKey: alex-in-pakistan
 translatedFrom:
   language: en
   hash: 1848f456e16f8ebc
-draft: true
+draft: false
 ---
 
 Alex konnte Ihren Lebenslauf und Ihr Anschreiben schon auf Urdu schreiben, aber ein pakistanisches Bewerbungsformular auszufüllen war etwas anderes. Pakistanische Formulare können auf Englisch oder auf Urdu sein. Sie fragen oft nach zwei Adressen: Ihrer jetzigen oder Postanschrift und Ihrer ständigen Adresse, der auf Ihrer CNIC. Und viele, besonders für Stellen im öffentlichen Dienst, fragen Dinge, die ein US-Formular nie wissen will: Ihre CNIC-Nummer, den Namen Ihres Vaters oder Ehemanns, Ihr Domicile, Ihre Religion und Glaubensrichtung.

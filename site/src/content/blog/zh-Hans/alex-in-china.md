@@ -1,7 +1,7 @@
 ---
 title: Alex现已支持中国的求职申请
 description: Alex现在能填写中国的求职表格：姓名按姓在前的顺序填写，户籍地址单独填写。你的身份证号码、民族和政治面貌仍由你自己掌握。
-date: 2026-12-18
+date: 2026-12-19
 author: Quanhex
 tags:
   - 隐私
@@ -10,7 +10,7 @@ translationKey: alex-in-china
 translatedFrom:
   language: en
   hash: a16062cccc49b76e
-draft: true
+draft: false
 ---
 
 Alex早就能用中文为你写简历和求职信，但填写中国的申请表格是另一回事。中国大陆的表格通常是中文的，有时是英文的。这些表格经常要求填写两个地址：你现在住的地方，以及你的户籍（户口）所在地址。而且很多表格会问美国表格从不问的问题：你的身份证号码、民族、政治面貌和婚姻状况。

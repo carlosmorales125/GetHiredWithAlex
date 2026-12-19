@@ -1,7 +1,7 @@
 ---
 title: Alex kini bisa dipakai untuk lamaran kerja di Singapura
 description: Alex kini mengisi formulir kerja Singapura, dengan alamat Anda sebagai blok, jalan, unit, dan kode pos. NRIC, ras, dan agama Anda tetap pada Anda.
-date: 2026-12-18
+date: 2026-12-19
 author: Quanhex
 tags:
   - privasi
@@ -10,7 +10,7 @@ translationKey: alex-in-singapore
 translatedFrom:
   language: en
   hash: a7956ed0e0f7582e
-draft: true
+draft: false
 ---
 
 Alex sudah bisa menulis CV dan surat lamaran Anda untuk pekerjaan di Singapura, tetapi mengisi formulir lamaran Singapura adalah urusan lain. Formulirnya biasanya berbahasa Inggris, tetapi tidak sama dengan formulir Amerika Serikat. Alamat ditulis per bagian: nomor blok atau rumah, nama jalan, nomor unit, dan kode pos enam digit. Banyak formulir juga masih menanyakan nomor NRIC, ras, agama, dan tanggal lahir Anda. [Formulir kandidat Kementerian Tenaga Kerja untuk permohonan Employment Pass atau S Pass](https://www.mom.gov.sg/-/media/mom/documents/work-passes-and-permits/ep-and-s-pass-candidate-form.pdf), misalnya, menanyakan FIN, tanggal lahir, jenis kelamin, kewarganegaraan, ras, agama, dan status perkawinan Anda.

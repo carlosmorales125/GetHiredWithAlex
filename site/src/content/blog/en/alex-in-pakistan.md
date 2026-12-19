@@ -1,12 +1,12 @@
 ---
 title: 'Alex now works for job applications in Pakistan'
 description: 'Alex now fills Pakistani job forms in English or Urdu, with your present and permanent addresses. Your CNIC, domicile and religion stay with you.'
-date: 2026-12-18
+date: 2026-12-19
 author: 'Quanhex'
 tags: ['privacy', 'resumes']
 translationKey: 'alex-in-pakistan'
 translatedFrom: null
-draft: true
+draft: false
 ---
 
 Alex could already write your resume and cover letter in Urdu, but filling in a Pakistani application form was another matter. Pakistani forms may be in English or in Urdu. They often ask for two addresses: your present or postal address, and your permanent address, the one on your CNIC. And many, especially for government posts, ask things a US form never does: your CNIC number, your father's or husband's name, your domicile, your religion and sect.

@@ -1,7 +1,7 @@
 ---
 title: O Alex agora funciona para vagas em Singapura
 description: O Alex agora preenche formulários de Singapura, com seu endereço em bloco, rua, unidade e código postal. NRIC, raça e religião ficam com você.
-date: 2026-12-18
+date: 2026-12-19
 author: Quanhex
 tags:
   - privacidade
@@ -10,7 +10,7 @@ translationKey: alex-in-singapore
 translatedFrom:
   language: en
   hash: a7956ed0e0f7582e
-draft: true
+draft: false
 ---
 
 O Alex já conseguia escrever seu currículo e sua carta de apresentação para uma vaga em Singapura, mas preencher um formulário de candidatura de Singapura era outra história. Os formulários costumam ser em inglês, mas não se parecem com os dos Estados Unidos. O endereço vem em partes: número do bloco ou da casa, nome da rua, número da unidade e um código postal de seis dígitos. E muitos formulários ainda pedem o número do seu NRIC, sua raça, sua religião e sua data de nascimento. O [formulário do Ministério do Trabalho para candidatos a um Employment Pass ou S Pass](https://www.mom.gov.sg/-/media/mom/documents/work-passes-and-permits/ep-and-s-pass-candidate-form.pdf), por exemplo, pede seu FIN, data de nascimento, sexo, nacionalidade, raça, religião e estado civil.

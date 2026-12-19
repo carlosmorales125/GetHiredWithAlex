@@ -1,7 +1,7 @@
 ---
 title: O Alex agora funciona para vagas no Paquistão
 description: O Alex agora preenche formulários paquistaneses em inglês ou urdu, com seus endereços atual e permanente. CNIC, domicile e religião ficam com você.
-date: 2026-12-18
+date: 2026-12-19
 author: Quanhex
 tags:
   - privacidade
@@ -10,7 +10,7 @@ translationKey: alex-in-pakistan
 translatedFrom:
   language: en
   hash: 1848f456e16f8ebc
-draft: true
+draft: false
 ---
 
 O Alex já conseguia escrever seu currículo e sua carta de apresentação em urdu, mas preencher um formulário de candidatura paquistanês era outra história. Os formulários paquistaneses podem estar em inglês ou em urdu. Muitas vezes pedem dois endereços: seu endereço atual ou postal e seu endereço permanente, o que consta no seu CNIC. E muitos, principalmente para cargos públicos, perguntam coisas que um formulário dos EUA nunca pergunta: o número do seu CNIC, o nome do seu pai ou marido, seu domicile, sua religião e vertente religiosa.

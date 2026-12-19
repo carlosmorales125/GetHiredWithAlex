@@ -1,7 +1,7 @@
 ---
 title: Alex nay hỗ trợ đơn ứng tuyển việc làm ở Singapore
 description: Alex nay điền biểu mẫu việc làm Singapore, với địa chỉ theo block, đường, căn hộ và mã bưu chính. Số NRIC, chủng tộc và tôn giáo do bạn giữ.
-date: 2026-12-18
+date: 2026-12-19
 author: Quanhex
 tags:
   - quyền riêng tư
@@ -10,7 +10,7 @@ translationKey: alex-in-singapore
 translatedFrom:
   language: en
   hash: a7956ed0e0f7582e
-draft: true
+draft: false
 ---
 
 Alex vốn đã viết được CV và thư xin việc của bạn cho một công việc ở Singapore, nhưng điền một biểu mẫu ứng tuyển ở Singapore lại là chuyện khác. Biểu mẫu thường bằng tiếng Anh, nhưng không giống biểu mẫu ở Mỹ. Địa chỉ được ghi theo từng phần: số block hoặc số nhà, tên đường, số căn hộ và mã bưu chính sáu chữ số. Và nhiều biểu mẫu vẫn hỏi số NRIC, chủng tộc, tôn giáo và ngày sinh của bạn. Chẳng hạn, [mẫu thông tin ứng viên của Bộ Nhân lực cho hồ sơ Employment Pass hoặc S Pass](https://www.mom.gov.sg/-/media/mom/documents/work-passes-and-permits/ep-and-s-pass-candidate-form.pdf) hỏi số FIN, ngày sinh, giới tính, quốc tịch, chủng tộc, tôn giáo và tình trạng hôn nhân của bạn.

@@ -1,7 +1,7 @@
 ---
 title: Alex kini bisa dipakai untuk lamaran kerja di Pakistan
 description: Alex kini mengisi formulir kerja Pakistan berbahasa Inggris atau Urdu, dengan alamat sekarang dan alamat tetap. CNIC, domicile, dan agama tetap pada Anda.
-date: 2026-12-18
+date: 2026-12-19
 author: Quanhex
 tags:
   - privasi
@@ -10,7 +10,7 @@ translationKey: alex-in-pakistan
 translatedFrom:
   language: en
   hash: 1848f456e16f8ebc
-draft: true
+draft: false
 ---
 
 Alex sudah bisa menulis CV dan surat lamaran Anda dalam bahasa Urdu, tetapi mengisi formulir lamaran Pakistan adalah urusan lain. Formulir Pakistan bisa berbahasa Inggris atau Urdu. Formulir itu sering meminta dua alamat: alamat Anda sekarang atau alamat surat-menyurat, dan alamat tetap Anda, yaitu alamat yang tertera di CNIC Anda. Banyak juga, terutama untuk jabatan pemerintah, yang menanyakan hal yang tidak pernah ditanyakan formulir AS: nomor CNIC Anda, nama ayah atau suami Anda, domicile Anda, serta agama dan mazhab Anda.

@@ -1,7 +1,7 @@
 ---
 title: Alex nay hỗ trợ đơn ứng tuyển việc làm ở Trung Quốc
 description: Alex nay điền biểu mẫu việc làm Trung Quốc, viết họ trước tên và tách riêng địa chỉ hộ khẩu. Số căn cước, dân tộc và chính trị do bạn giữ.
-date: 2026-12-18
+date: 2026-12-19
 author: Quanhex
 tags:
   - quyền riêng tư
@@ -10,7 +10,7 @@ translationKey: alex-in-china
 translatedFrom:
   language: en
   hash: a16062cccc49b76e
-draft: true
+draft: false
 ---
 
 Alex vốn đã viết được CV và thư xin việc của bạn bằng tiếng Trung, nhưng điền một biểu mẫu ứng tuyển ở Trung Quốc lại là chuyện khác. Ở Trung Quốc đại lục, biểu mẫu thường bằng tiếng Trung, đôi khi bằng tiếng Anh. Biểu mẫu thường hỏi hai địa chỉ: nơi bạn đang sống, và địa chỉ đăng ký hộ khẩu của bạn (户籍, hukou). Và nhiều biểu mẫu hỏi những điều mà biểu mẫu ở Mỹ không bao giờ hỏi: số căn cước, dân tộc (民族), tình trạng chính trị (政治面貌) và tình trạng hôn nhân của bạn.

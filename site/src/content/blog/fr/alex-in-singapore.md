@@ -1,7 +1,7 @@
 ---
 title: Alex prend en charge les candidatures à Singapour
 description: 'Alex remplit les formulaires de Singapour : adresse en bloc, rue, logement et code postal. Votre NRIC, votre origine et votre religion restent chez vous.'
-date: 2026-12-18
+date: 2026-12-19
 author: Quanhex
 tags:
   - confidentialité
@@ -10,7 +10,7 @@ translationKey: alex-in-singapore
 translatedFrom:
   language: en
   hash: a7956ed0e0f7582e
-draft: true
+draft: false
 ---
 
 Alex savait déjà rédiger votre CV et votre lettre de motivation pour un emploi à Singapour, mais remplir un formulaire de candidature singapourien, c’était autre chose. Les formulaires sont le plus souvent en anglais, mais ils ne ressemblent pas aux formulaires américains. L’adresse se donne en plusieurs parties : numéro de bloc ou de maison, nom de la rue, numéro de logement et code postal à six chiffres. Et beaucoup de formulaires demandent encore votre numéro de NRIC, votre origine ethnique (« race »), votre religion et votre date de naissance. Le [formulaire du ministère du Travail pour les candidats à un Employment Pass ou un S Pass](https://www.mom.gov.sg/-/media/mom/documents/work-passes-and-permits/ep-and-s-pass-candidate-form.pdf), par exemple, demande votre FIN, votre date de naissance, votre sexe, votre nationalité, votre origine ethnique, votre religion et votre situation familiale.

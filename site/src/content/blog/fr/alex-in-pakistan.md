@@ -1,7 +1,7 @@
 ---
 title: Alex prend désormais en charge les candidatures au Pakistan
 description: Alex remplit les formulaires pakistanais en anglais ou en ourdou, avec vos adresses actuelle et permanente. CNIC, domicile et religion restent chez vous.
-date: 2026-12-18
+date: 2026-12-19
 author: Quanhex
 tags:
   - confidentialité
@@ -10,7 +10,7 @@ translationKey: alex-in-pakistan
 translatedFrom:
   language: en
   hash: 1848f456e16f8ebc
-draft: true
+draft: false
 ---
 
 Alex savait déjà rédiger votre CV et votre lettre de motivation en ourdou, mais remplir un formulaire de candidature pakistanais, c’était une autre histoire. Les formulaires pakistanais peuvent être en anglais ou en ourdou. Ils demandent souvent deux adresses : votre adresse actuelle ou postale, et votre adresse permanente, celle qui figure sur votre CNIC. Et beaucoup, surtout pour les postes de la fonction publique, demandent ce qu’un formulaire américain ne demande jamais : votre numéro de CNIC, le nom de votre père ou de votre mari, votre domicile, votre religion et votre courant religieux.

@@ -1,7 +1,7 @@
 ---
 title: Alex kini bisa dipakai untuk lamaran kerja di Bangladesh
 description: Alex kini mengisi formulir kerja Bangladesh berbahasa Inggris atau Bengali, dengan alamat sekarang dan tetap. NID, distrik asal, dan agama tetap pada Anda.
-date: 2026-12-18
+date: 2026-12-19
 author: Quanhex
 tags:
   - privasi
@@ -10,7 +10,7 @@ translationKey: alex-in-bangladesh
 translatedFrom:
   language: en
   hash: 20e28558886c2614
-draft: true
+draft: false
 ---
 
 Alex sudah bisa menulis CV dan surat lamaran Anda dalam bahasa Bengali, tetapi mengisi formulir lamaran Bangladesh adalah urusan lain. Formulir di sana sering meminta dua alamat: tempat Anda tinggal sekarang, dan alamat tetap Anda. Banyak juga, terutama untuk jabatan pemerintah, yang menanyakan hal yang tidak pernah ditanyakan formulir AS: nomor NID Anda, nama ayah dan ibu Anda, distrik asal Anda, dan apakah Anda mengklaim kuota.

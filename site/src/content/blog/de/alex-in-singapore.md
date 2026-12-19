@@ -1,7 +1,7 @@
 ---
 title: Alex unterstützt jetzt Bewerbungen in Singapur
 description: Alex füllt Formulare aus Singapur aus, mit Ihrer Adresse als Block, Straße, Einheit und Postleitzahl. NRIC, Ethnie und Religion bleiben bei Ihnen.
-date: 2026-12-18
+date: 2026-12-19
 author: Quanhex
 tags:
   - Datenschutz
@@ -10,7 +10,7 @@ translationKey: alex-in-singapore
 translatedFrom:
   language: en
   hash: a7956ed0e0f7582e
-draft: true
+draft: false
 ---
 
 Alex konnte Ihren Lebenslauf und Ihr Anschreiben für eine Stelle in Singapur schon schreiben, aber ein Bewerbungsformular aus Singapur auszufüllen war etwas anderes. Die Formulare sind meist auf Englisch, sehen aber nicht aus wie US-Formulare. Die Adresse kommt in Teilen: Block- oder Hausnummer, Straßenname, Nummer der Wohneinheit und eine sechsstellige Postleitzahl. Und viele Formulare fragen noch immer nach Ihrer NRIC-Nummer, Ihrer ethnischen Zugehörigkeit, Ihrer Religion und Ihrem Geburtsdatum. Das [Formular des Arbeitsministeriums für Bewerber um einen Employment Pass oder S Pass](https://www.mom.gov.sg/-/media/mom/documents/work-passes-and-permits/ep-and-s-pass-candidate-form.pdf) zum Beispiel fragt nach Ihrer FIN, Ihrem Geburtsdatum, Geschlecht, Ihrer Staatsangehörigkeit, ethnischen Zugehörigkeit, Religion und Ihrem Familienstand.

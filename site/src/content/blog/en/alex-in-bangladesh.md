@@ -1,12 +1,12 @@
 ---
 title: 'Alex now works for job applications in Bangladesh'
 description: 'Alex now fills Bangladeshi job forms in English or Bengali, with your present and permanent addresses. Your NID, home district and religion stay with you.'
-date: 2026-12-18
+date: 2026-12-19
 author: 'Quanhex'
 tags: ['privacy', 'resumes']
 translationKey: 'alex-in-bangladesh'
 translatedFrom: null
-draft: true
+draft: false
 ---
 
 Alex could already write your resume and cover letter in Bengali, but filling in a Bangladeshi application form was another matter. Forms there often ask for two addresses: where you live now, and your permanent address. And many, especially for government posts, ask things a US form never does: your NID number, your father's and mother's names, your home district, and whether you claim a quota.

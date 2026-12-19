@@ -1,7 +1,7 @@
 ---
 title: Alex prend en charge les candidatures au Bangladesh
 description: Alex remplit les formulaires du Bangladesh en anglais ou en bengali, avec vos adresses actuelle et permanente. NID, district et religion restent chez vous.
-date: 2026-12-18
+date: 2026-12-19
 author: Quanhex
 tags:
   - confidentialité
@@ -10,7 +10,7 @@ translationKey: alex-in-bangladesh
 translatedFrom:
   language: en
   hash: 20e28558886c2614
-draft: true
+draft: false
 ---
 
 Alex savait déjà rédiger votre CV et votre lettre de motivation en bengali, mais remplir un formulaire de candidature du Bangladesh, c’était autre chose. Là-bas, les formulaires demandent souvent deux adresses : l’endroit où vous vivez actuellement et votre adresse permanente. Et beaucoup, surtout pour les postes de la fonction publique, posent des questions qu’un formulaire américain ne pose jamais : votre numéro de NID, les noms de votre père et de votre mère, votre district d’origine, et si vous demandez à bénéficier d’un quota.

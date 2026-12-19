@@ -1,7 +1,7 @@
 ---
 title: O Alex agora funciona para vagas em Bangladesh
 description: O Alex agora preenche formulários de Bangladesh em inglês ou bengali, com seus endereços atual e permanente. NID, distrito e religião ficam com você.
-date: 2026-12-18
+date: 2026-12-19
 author: Quanhex
 tags:
   - privacidade
@@ -10,7 +10,7 @@ translationKey: alex-in-bangladesh
 translatedFrom:
   language: en
   hash: 20e28558886c2614
-draft: true
+draft: false
 ---
 
 O Alex já escrevia seu currículo e sua carta de apresentação em bengali, mas preencher um formulário de candidatura de Bangladesh era outra história. Os formulários de lá costumam pedir dois endereços: onde você mora agora e o seu endereço permanente. E muitos, principalmente para cargos públicos, perguntam coisas que um formulário dos Estados Unidos nunca pergunta: o número do seu NID, os nomes do seu pai e da sua mãe, o seu distrito de origem e se você pede alguma cota.

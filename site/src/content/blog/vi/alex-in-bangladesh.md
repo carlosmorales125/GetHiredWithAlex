@@ -1,7 +1,7 @@
 ---
 title: Alex nay hỗ trợ đơn ứng tuyển việc làm ở Bangladesh
 description: Alex nay điền biểu mẫu việc làm Bangladesh bằng tiếng Anh hoặc tiếng Bengal, với địa chỉ hiện tại và thường trú. NID, huyện quê và tôn giáo do bạn giữ.
-date: 2026-12-18
+date: 2026-12-19
 author: Quanhex
 tags:
   - quyền riêng tư
@@ -10,7 +10,7 @@ translationKey: alex-in-bangladesh
 translatedFrom:
   language: en
   hash: 20e28558886c2614
-draft: true
+draft: false
 ---
 
 Alex vốn đã viết được CV và thư xin việc của bạn bằng tiếng Bengal, nhưng điền một biểu mẫu ứng tuyển ở Bangladesh lại là chuyện khác. Biểu mẫu ở đó thường hỏi hai địa chỉ: nơi bạn đang sống, và địa chỉ thường trú của bạn. Và nhiều biểu mẫu, nhất là cho các vị trí trong cơ quan nhà nước, hỏi những điều mà biểu mẫu ở Mỹ không bao giờ hỏi: số NID, tên cha và tên mẹ, huyện quê (home district) của bạn, và bạn có đăng ký hạn ngạch nào không.

@@ -1,7 +1,7 @@
 ---
 title: Alex unterstützt jetzt Bewerbungen in Bangladesch
 description: Alex füllt Formulare aus Bangladesch auf Englisch oder Bengalisch aus, mit jetziger und ständiger Adresse. NID, Heimatdistrikt, Religion bleiben bei Ihnen.
-date: 2026-12-18
+date: 2026-12-19
 author: Quanhex
 tags:
   - Datenschutz
@@ -10,7 +10,7 @@ translationKey: alex-in-bangladesh
 translatedFrom:
   language: en
   hash: 20e28558886c2614
-draft: true
+draft: false
 ---
 
 Alex konnte Ihren Lebenslauf und Ihr Anschreiben schon auf Bengalisch schreiben, aber ein Bewerbungsformular aus Bangladesch auszufüllen war etwas anderes. Formulare dort fragen oft nach zwei Adressen: wo Sie jetzt wohnen, und Ihrer ständigen Adresse. Und viele, besonders für Stellen im öffentlichen Dienst, fragen Dinge, die ein US-Formular nie wissen will: Ihre NID-Nummer, die Namen Ihres Vaters und Ihrer Mutter, Ihren Heimatdistrikt und ob Sie eine Quote beanspruchen.

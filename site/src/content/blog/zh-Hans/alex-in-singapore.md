@@ -1,7 +1,7 @@
 ---
 title: Alex现已支持新加坡的求职申请
 description: Alex现在能填写新加坡的求职表格，地址按座号、街道、单位和邮政编码分开填写。你的NRIC、种族和宗教仍由你自己掌握。
-date: 2026-12-18
+date: 2026-12-19
 author: Quanhex
 tags:
   - 隐私
@@ -10,7 +10,7 @@ translationKey: alex-in-singapore
 translatedFrom:
   language: en
   hash: a7956ed0e0f7582e
-draft: true
+draft: false
 ---
 
 Alex早就能为新加坡的职位写简历和求职信，但填写新加坡的申请表格是另一回事。这些表格大多是英文的，却和美国的表格不一样。地址要分成几部分填写：座号或门牌号、街道名称、单位号和六位数的邮政编码。而且很多表格仍然会问你的NRIC号码、种族、宗教和出生日期。例如，[人力部为就业准证（Employment Pass）和S准证（S Pass）申请准备的候选人表格](https://www.mom.gov.sg/-/media/mom/documents/work-passes-and-permits/ep-and-s-pass-candidate-form.pdf)就要求填写你的FIN、出生日期、性别、国籍、种族、宗教和婚姻状况。

@@ -1,12 +1,12 @@
 ---
 title: 'Alex now works for job applications in China'
 description: 'Alex now fills Chinese job forms, with your name family name first and your hukou address apart. Your ID number, ethnicity and politics stay with you.'
-date: 2026-12-18
+date: 2026-12-19
 author: 'Quanhex'
 tags: ['privacy', 'resumes']
 translationKey: 'alex-in-china'
 translatedFrom: null
-draft: true
+draft: false
 ---
 
 Alex could already write your resume and cover letter in Chinese, but filling in a Chinese application form was another matter. Forms in mainland China are usually in Chinese, sometimes in English. They often ask for two addresses: where you live now, and the address of your household registration (户籍, hukou). And many ask things a US form never does: your ID number, your ethnicity (民族), your political status (政治面貌) and your marital status.

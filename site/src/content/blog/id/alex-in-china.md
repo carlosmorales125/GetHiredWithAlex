@@ -1,7 +1,7 @@
 ---
 title: Alex kini bisa dipakai untuk lamaran kerja di Tiongkok
 description: Alex kini mengisi formulir kerja Tiongkok dengan nama keluarga di depan dan alamat hukou terpisah. Nomor identitas, suku, dan politik tetap pada Anda.
-date: 2026-12-18
+date: 2026-12-19
 author: Quanhex
 tags:
   - privasi
@@ -10,7 +10,7 @@ translationKey: alex-in-china
 translatedFrom:
   language: en
   hash: a16062cccc49b76e
-draft: true
+draft: false
 ---
 
 Alex sudah bisa menulis CV dan surat lamaran Anda dalam bahasa Mandarin, tetapi mengisi formulir lamaran Tiongkok adalah urusan lain. Di Tiongkok daratan, formulir biasanya berbahasa Mandarin, kadang berbahasa Inggris. Formulir sering meminta dua alamat: tempat Anda tinggal sekarang, dan alamat pendaftaran rumah tangga Anda (户籍, hukou). Banyak juga yang menanyakan hal yang tidak pernah ditanyakan formulir Amerika Serikat: nomor identitas Anda, suku bangsa Anda (民族), afiliasi politik Anda (政治面貌), dan status perkawinan Anda.

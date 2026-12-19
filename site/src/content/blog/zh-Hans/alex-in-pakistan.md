@@ -1,7 +1,7 @@
 ---
 title: Alex现已支持巴基斯坦的求职申请
 description: Alex现在能用英语或乌尔都语填写巴基斯坦的求职表格，现住地址和永久地址都能填。你的CNIC、domicile和宗教仍由你自己掌握。
-date: 2026-12-18
+date: 2026-12-19
 author: Quanhex
 tags:
   - 隐私
@@ -10,7 +10,7 @@ translationKey: alex-in-pakistan
 translatedFrom:
   language: en
   hash: 1848f456e16f8ebc
-draft: true
+draft: false
 ---
 
 Alex早就能用乌尔都语为你写简历和求职信，但填写巴基斯坦的申请表格是另一回事。巴基斯坦的表格可能是英语，也可能是乌尔都语。表格经常要求填写两个地址：你现在的地址或通信地址，以及你的永久地址，也就是你CNIC上的地址。而且很多表格，尤其是政府职位的表格，会问美国表格从不问的问题：你的CNIC号码、你父亲或丈夫的名字、你的domicile、你的宗教和教派。

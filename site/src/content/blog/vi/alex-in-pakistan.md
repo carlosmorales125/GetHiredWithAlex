@@ -1,7 +1,7 @@
 ---
 title: Alex nay hỗ trợ đơn ứng tuyển việc làm ở Pakistan
 description: Alex nay điền biểu mẫu việc làm Pakistan bằng tiếng Anh hoặc tiếng Urdu, với địa chỉ hiện tại và địa chỉ thường trú. CNIC, domicile và tôn giáo do bạn giữ.
-date: 2026-12-18
+date: 2026-12-19
 author: Quanhex
 tags:
   - quyền riêng tư
@@ -10,7 +10,7 @@ translationKey: alex-in-pakistan
 translatedFrom:
   language: en
   hash: 1848f456e16f8ebc
-draft: true
+draft: false
 ---
 
 Alex vốn đã viết được CV và thư xin việc của bạn bằng tiếng Urdu, nhưng điền một biểu mẫu ứng tuyển ở Pakistan lại là chuyện khác. Biểu mẫu ở Pakistan có thể bằng tiếng Anh hoặc tiếng Urdu. Chúng thường hỏi hai địa chỉ: địa chỉ hiện tại hay địa chỉ nhận thư của bạn, và địa chỉ thường trú, tức địa chỉ ghi trên CNIC của bạn. Và nhiều biểu mẫu, nhất là cho các vị trí trong cơ quan nhà nước, hỏi những điều mà biểu mẫu ở Mỹ không bao giờ hỏi: số CNIC, tên cha hoặc tên chồng, domicile, tôn giáo và giáo phái của bạn.

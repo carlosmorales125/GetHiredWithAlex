@@ -1,7 +1,7 @@
 ---
 title: Alex unterstützt jetzt Bewerbungen in China
 description: Alex füllt chinesische Formulare aus, mit dem Familiennamen zuerst und der Hukou-Adresse getrennt. Ausweisnummer, Ethnie und Politik bleiben bei Ihnen.
-date: 2026-12-18
+date: 2026-12-19
 author: Quanhex
 tags:
   - Datenschutz
@@ -10,7 +10,7 @@ translationKey: alex-in-china
 translatedFrom:
   language: en
   hash: a16062cccc49b76e
-draft: true
+draft: false
 ---
 
 Alex konnte Ihren Lebenslauf und Ihr Anschreiben schon auf Chinesisch schreiben, aber ein chinesisches Bewerbungsformular auszufüllen war etwas anderes. Formulare in Festlandchina sind meist auf Chinesisch, manchmal auf Englisch. Oft fragen sie nach zwei Adressen: wo Sie jetzt wohnen, und die Adresse Ihrer Haushaltsregistrierung (户籍, Hukou). Und viele fragen Dinge, die ein US-Formular nie fragt: Ihre Ausweisnummer, Ihre ethnische Zugehörigkeit (民族), Ihre politische Zugehörigkeit (政治面貌) und Ihren Familienstand.

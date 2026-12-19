@@ -1,7 +1,7 @@
 ---
 title: Alex já funciona para candidaturas na China
 description: Alex já preenche formulários da China com o apelido primeiro e a morada do hukou à parte. O número de identificação, a etnia e a política ficam consigo.
-date: 2026-12-18
+date: 2026-12-19
 author: Quanhex
 tags:
   - privacidade
@@ -10,7 +10,7 @@ translationKey: alex-in-china
 translatedFrom:
   language: en
   hash: a16062cccc49b76e
-draft: true
+draft: false
 ---
 
 Alex já conseguia escrever o seu currículo e a sua carta de apresentação em chinês, mas preencher um formulário de candidatura chinês era outra história. Na China continental, os formulários estão geralmente em chinês e, por vezes, em inglês. Pedem muitas vezes duas moradas: onde vive agora e a morada do seu registo de agregado familiar (户籍, hukou). E muitos perguntam coisas que um formulário dos EUA nunca pergunta: o número do seu documento de identificação, a sua etnia (民族), a sua filiação política (政治面貌) e o seu estado civil.

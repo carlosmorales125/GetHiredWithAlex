@@ -1,7 +1,7 @@
 ---
 title: Alex ya funciona con solicitudes de empleo en Pakistán
 description: Alex rellena formularios pakistaníes en inglés o urdu, con tu dirección actual y la permanente. Tu CNIC, tu domicile y tu religión quedan contigo.
-date: 2026-12-18
+date: 2026-12-19
 author: Quanhex
 tags:
   - privacidad
@@ -10,7 +10,7 @@ translationKey: alex-in-pakistan
 translatedFrom:
   language: en
   hash: 1848f456e16f8ebc
-draft: true
+draft: false
 ---
 
 Alex ya podía escribir tu currículum y tu carta de presentación en urdu, pero rellenar un formulario de solicitud pakistaní era otra historia. Los formularios pakistaníes pueden estar en inglés o en urdu. A menudo piden dos direcciones: tu dirección actual o postal, y tu dirección permanente, la que figura en tu CNIC. Y muchos, sobre todo para puestos en la administración pública, preguntan cosas que un formulario de Estados Unidos nunca pregunta: tu número de CNIC, el nombre de tu padre o de tu marido, tu domicile, tu religión y tu rama religiosa.

@@ -1,7 +1,7 @@
 ---
 title: Alex ya funciona con solicitudes de empleo en Bangladés
 description: Alex rellena formularios de Bangladés en inglés o bengalí, con tus direcciones actual y permanente. Tu NID, distrito de origen y religión quedan contigo.
-date: 2026-12-18
+date: 2026-12-19
 author: Quanhex
 tags:
   - privacidad
@@ -10,7 +10,7 @@ translationKey: alex-in-bangladesh
 translatedFrom:
   language: en
   hash: 20e28558886c2614
-draft: true
+draft: false
 ---
 
 Alex ya podía escribir tu currículum y tu carta de presentación en bengalí, pero rellenar un formulario de solicitud de Bangladés era otra historia. Allí los formularios suelen pedir dos direcciones: donde vives ahora y tu dirección permanente. Y muchos, sobre todo para puestos en la administración pública, preguntan cosas que un formulario de Estados Unidos nunca pregunta: tu número de NID, los nombres de tu padre y de tu madre, tu distrito de origen y si solicitas alguna cuota.

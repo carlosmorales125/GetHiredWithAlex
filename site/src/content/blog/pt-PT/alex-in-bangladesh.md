@@ -1,7 +1,7 @@
 ---
 title: Alex já funciona para candidaturas no Bangladesh
 description: Alex já preenche formulários do Bangladesh em inglês ou bengali, com as suas moradas atual e permanente. O NID, o distrito e a religião ficam consigo.
-date: 2026-12-18
+date: 2026-12-19
 author: Quanhex
 tags:
   - privacidade
@@ -10,7 +10,7 @@ translationKey: alex-in-bangladesh
 translatedFrom:
   language: en
   hash: 20e28558886c2614
-draft: true
+draft: false
 ---
 
 Alex já conseguia escrever o seu currículo e a sua carta de apresentação em bengali, mas preencher um formulário de candidatura do Bangladesh era outra história. Lá, os formulários pedem muitas vezes duas moradas: onde vive agora e a sua morada permanente. E muitos, sobretudo para cargos públicos, perguntam coisas que um formulário dos EUA nunca pergunta: o número do seu NID, os nomes do seu pai e da sua mãe, o seu distrito de origem e se reivindica alguma quota.

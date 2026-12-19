@@ -1,7 +1,7 @@
 ---
 title: Alex现已支持孟加拉国的求职申请
 description: Alex现在能用英语或孟加拉语填写孟加拉国的求职表格，现住地址和永久地址都能填。你的NID、原籍县和宗教仍由你自己掌握。
-date: 2026-12-18
+date: 2026-12-19
 author: Quanhex
 tags:
   - 隐私
@@ -10,7 +10,7 @@ translationKey: alex-in-bangladesh
 translatedFrom:
   language: en
   hash: 20e28558886c2614
-draft: true
+draft: false
 ---
 
 Alex早就能用孟加拉语为你写简历和求职信，但填写孟加拉国的申请表格是另一回事。那里的表格经常要求填写两个地址：你现在住的地方，以及你的永久地址。而且很多表格，尤其是政府职位的表格，会问美国表格从不问的问题：你的NID号码、你父亲和母亲的名字、你的原籍县（home district），以及你是否申请配额。

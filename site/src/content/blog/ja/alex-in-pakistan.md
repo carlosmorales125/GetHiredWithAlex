@@ -1,7 +1,7 @@
 ---
 title: Alex がパキスタンの求人応募に対応しました
 description: Alex がパキスタンの応募フォームに英語やウルドゥー語で入力できるように。現住所と恒久的な住所にも対応。CNIC、domicile、宗教はあなたの手元に残ります。
-date: 2026-12-18
+date: 2026-12-19
 author: Quanhex
 tags:
   - プライバシー
@@ -10,7 +10,7 @@ translationKey: alex-in-pakistan
 translatedFrom:
   language: en
   hash: 1848f456e16f8ebc
-draft: true
+draft: false
 ---
 
 Alex はこれまでも履歴書やカバーレターをウルドゥー語で書けましたが、パキスタンの応募フォームへの入力は別の話でした。パキスタンのフォームは英語の場合もウルドゥー語の場合もあります。住所を2つ尋ねることがよくあります。現住所または郵送先の住所と、CNIC に記載された恒久的な住所です。さらに多くのフォーム、特に公務員のポストでは、米国のフォームでは決して聞かれないことを尋ねます。CNIC 番号、父親または夫の名前、domicile、宗教と宗派です。

@@ -1,7 +1,7 @@
 ---
 title: Alex já funciona para candidaturas no Paquistão
 description: Alex já preenche formulários paquistaneses em inglês ou urdu, com as suas moradas atual e permanente. O CNIC, o domicile e a religião ficam consigo.
-date: 2026-12-18
+date: 2026-12-19
 author: Quanhex
 tags:
   - privacidade
@@ -10,7 +10,7 @@ translationKey: alex-in-pakistan
 translatedFrom:
   language: en
   hash: 1848f456e16f8ebc
-draft: true
+draft: false
 ---
 
 Alex já conseguia escrever o seu currículo e a sua carta de apresentação em urdu, mas preencher um formulário de candidatura paquistanês era outra história. Os formulários paquistaneses podem estar em inglês ou em urdu. Pedem muitas vezes duas moradas: a sua morada atual ou postal, e a sua morada permanente, a que consta do seu CNIC. E muitos, sobretudo para cargos públicos, perguntam coisas que um formulário dos EUA nunca pergunta: o número do seu CNIC, o nome do seu pai ou marido, o seu domicile, a sua religião e corrente religiosa.

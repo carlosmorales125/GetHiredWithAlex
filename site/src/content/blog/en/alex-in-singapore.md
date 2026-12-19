@@ -1,12 +1,12 @@
 ---
 title: 'Alex now works for job applications in Singapore'
 description: 'Alex now fills Singapore job forms, with your address as block, street, unit and postal code. Your NRIC, race and religion stay with you.'
-date: 2026-12-18
+date: 2026-12-19
 author: 'Quanhex'
 tags: ['privacy', 'resumes']
 translationKey: 'alex-in-singapore'
 translatedFrom: null
-draft: true
+draft: false
 ---
 
 Alex could already write your resume and cover letter for a job in Singapore, but filling in a Singapore application form was another matter. The forms are mostly in English, yet they don't look like US ones. The address comes in parts: block or house number, street name, unit number and a six-digit postal code. And many forms still ask for your NRIC number, your race, your religion and your date of birth. The [Ministry of Manpower's own candidate form for Employment Pass and S Pass applications](https://www.mom.gov.sg/-/media/mom/documents/work-passes-and-permits/ep-and-s-pass-candidate-form.pdf), for example, asks for your FIN, date of birth, sex, nationality, race, religion and marital status.

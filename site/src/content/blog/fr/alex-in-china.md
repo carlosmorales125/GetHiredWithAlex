@@ -1,7 +1,7 @@
 ---
 title: Alex prend en charge les candidatures en Chine
 description: Alex remplit les formulaires chinois, nom de famille d’abord, adresse du hukou à part. Numéro d’identité, ethnie et politique restent chez vous.
-date: 2026-12-18
+date: 2026-12-19
 author: Quanhex
 tags:
   - confidentialité
@@ -10,7 +10,7 @@ translationKey: alex-in-china
 translatedFrom:
   language: en
   hash: a16062cccc49b76e
-draft: true
+draft: false
 ---
 
 Alex savait déjà rédiger votre CV et votre lettre de motivation en chinois, mais remplir un formulaire de candidature chinois, c’était autre chose. En Chine continentale, les formulaires sont le plus souvent en chinois, parfois en anglais. Ils demandent souvent deux adresses : là où vous vivez aujourd’hui, et l’adresse de votre enregistrement de ménage (户籍, hukou). Et beaucoup posent des questions qu’un formulaire américain ne pose jamais : votre numéro d’identité, votre ethnie (民族), votre appartenance politique (政治面貌) et votre situation familiale.

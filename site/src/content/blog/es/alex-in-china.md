@@ -1,7 +1,7 @@
 ---
 title: Alex ya funciona con solicitudes de empleo en China
 description: Alex rellena formularios de China con tu apellido primero y tu dirección del hukou aparte. Tu número de identidad, etnia y política quedan contigo.
-date: 2026-12-18
+date: 2026-12-19
 author: Quanhex
 tags:
   - privacidad
@@ -10,7 +10,7 @@ translationKey: alex-in-china
 translatedFrom:
   language: en
   hash: a16062cccc49b76e
-draft: true
+draft: false
 ---
 
 Alex ya podía escribir tu currículum y tu carta de presentación en chino, pero rellenar un formulario de solicitud chino era otra cosa. En China continental los formularios suelen estar en chino y, a veces, en inglés. A menudo piden dos direcciones: donde vives ahora y la dirección de tu registro de hogar (户籍, hukou). Y muchos preguntan cosas que un formulario de Estados Unidos nunca pregunta: tu número de identidad, tu etnia (民族), tu situación política (政治面貌) y tu estado civil.

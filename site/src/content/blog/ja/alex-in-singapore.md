@@ -1,7 +1,7 @@
 ---
 title: Alex がシンガポールの求人応募に対応しました
 description: Alex がシンガポールの応募フォームに入力できるように。住所はブロック、通り、ユニット、郵便番号に分けて入力します。NRIC、人種、宗教はあなたの手元に残ります。
-date: 2026-12-18
+date: 2026-12-19
 author: Quanhex
 tags:
   - プライバシー
@@ -10,7 +10,7 @@ translationKey: alex-in-singapore
 translatedFrom:
   language: en
   hash: a7956ed0e0f7582e
-draft: true
+draft: false
 ---
 
 Alex はこれまでもシンガポールの求人向けに履歴書やカバーレターを書けましたが、シンガポールの応募フォームへの入力は別の話でした。フォームはたいてい英語ですが、米国のフォームとは違います。住所は、ブロック番号または番地、通りの名前、ユニット番号、6桁の郵便番号に分けて書きます。さらに多くのフォームは、今もNRICの番号、人種、宗教、生年月日を尋ねます。たとえば[人材開発省（MOM）による Employment Pass と S Pass の申請用の候補者フォーム](https://www.mom.gov.sg/-/media/mom/documents/work-passes-and-permits/ep-and-s-pass-candidate-form.pdf)は、FIN、生年月日、性別、国籍、人種、宗教、婚姻状況を尋ねます。

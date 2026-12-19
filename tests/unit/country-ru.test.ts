@@ -347,6 +347,62 @@ describe('names on Russian forms (Review Focus 5)', () => {
       ).toEqual({ ok: true });
   });
 
+  it('reads a label listing the patronymic with other parts as the whole name, in its order', () => {
+    const ru = withItems([...others, ivan, home]);
+    const ruExpected: [string, string][] = [
+      ['Имя и отчество', 'Иван Иванович'],
+      ['Имя, отчество', 'Иван Иванович'],
+      ['Имя Отчество', 'Иван Иванович'],
+      ['Фамилия Имя Отчество', 'Иванов Иван Иванович'],
+    ];
+    for (const [label, value] of ruExpected) {
+      expect(labelKey(label, 'ru'), label).toBe('fullName');
+      expect(fill({ label, type: 'text' }, ru), label).toBe(value);
+    }
+    const en = withItems([...others, ivan, home], 'en', 'RU');
+    const enExpected: [string, string][] = [
+      ['Surname, Name, Patronymic', 'Иванов Иван Иванович'],
+      ['Last name, first name, middle name', 'Иванов Иван Иванович'],
+      ['First, middle and last name', 'Иван Иванович Иванов'],
+      ['First and middle name', 'Иван Иванович'],
+      ['First name / Middle name', 'Иван Иванович'],
+    ];
+    for (const [label, value] of enExpected) {
+      expect(labelKey(label, 'en'), label).toBe('fullName');
+      expect(fill({ label, type: 'text' }, en), label).toBe(value);
+    }
+    // Without a middle name, the parts there are, never asked as a missing middle name.
+    expect(
+      fill(
+        { label: 'Surname, Name, Patronymic', type: 'text' },
+        withItems([...others, noMiddle], 'en'),
+      ),
+    ).toBe('Иванов Иван');
+    // The middle name alone stays the middle name.
+    expect(labelKey('Middle name', 'en')).toBe('middleName');
+    expect(labelKey('Отчество', 'ru')).toBe('middleName');
+    expect(fill({ label: 'Отчество', type: 'text' }, ru)).toBe('Иванович');
+    // A US form: the whole name with the middle name, and the guard finds it again.
+    const jane = item('person', { firstName: 'Jane', middleName: 'Marie', lastName: 'Doe' });
+    const us = withItems([...others, jane], 'en', 'US');
+    expect(fill({ label: 'First, middle and last name', type: 'text' }, us)).toBe('Jane Marie Doe');
+    expect(fill({ label: 'First name, middle initial, last name', type: 'text' }, us)).toBe(
+      'Jane M Doe',
+    );
+    const field = { label: 'Last name, first name, middle name', type: 'text' } as const;
+    const result = resolveField(field, us);
+    expect(result.kind).toBe('fill');
+    if (result.kind === 'fill') {
+      expect(result.value).toBe('Doe Jane Marie');
+      expect(
+        checkFill(
+          { field, value: result.value, source: result.source },
+          { items: [...others, jane], answers: [], jobCountry: 'US', language: 'en' },
+        ),
+      ).toEqual({ ok: true });
+    }
+  });
+
   it('finds the middle name in every language’s own words', () => {
     expect(labelKey('Отчество', 'ru')).toBe('middleName');
     expect(labelKey('Middle name', 'en')).toBe('middleName');

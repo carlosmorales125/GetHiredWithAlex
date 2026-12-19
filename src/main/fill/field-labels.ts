@@ -1344,35 +1344,78 @@ export function asksLatinName(label: string): boolean {
   return LATIN_NAME_WORDS.some((word) => holds(text, word));
 }
 
-/** Where a whole word first stands in a normalized text, or -1. */
-function wordIndex(text: string, word: string): number {
+/** A part of a person's name, as a label names it. */
+export type NamePart = 'given' | 'family' | 'middle';
+const PART_KEY = { given: 'firstName', family: 'lastName', middle: 'middleName' } as const;
+const NAME_PARTS = Object.keys(PART_KEY) as NamePart[];
+const PART_KEYS: ReadonlySet<FieldKey> = new Set([...Object.values(PART_KEY), 'fullName']);
+/**
+ * English words for a part listed under one "name": "First, middle and last name", "First and
+ * middle name". Only in a label that holds "name" too.
+ */
+const BARE_PART_WORDS: Record<NamePart, readonly string[]> = {
+  given: ['first', 'given'],
+  family: ['last', 'family'],
+  middle: ['middle'],
+};
+
+/** Every whole-word place of a normalized word in a normalized text: [start, end). */
+function spansOf(text: string, word: string): [number, number][] {
   const escaped = word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  return text.search(new RegExp(`(?<![${WORD}])${escaped}(?![${WORD}])`, 'u'));
+  return [...text.matchAll(new RegExp(`(?<![${WORD}])${escaped}(?![${WORD}])`, 'gu'))].map(
+    (match) => [match.index, match.index + match[0].length],
+  );
 }
 
 /**
- * The parts a full-name field names, in its own order: "Имя и фамилия" asks for the given name,
- * then the family name, and no patronymic; "Фамилия, имя, отчество" for all three, family name
- * first. Null when the label doesn't name both the given and the family name ("ФИО", "Full
- * name"), or is in a script without spaces, where those words sit inside others (姓名).
+ * The parts of the name a label names, in its own order, from a normalized text: "Фамилия, имя,
+ * отчество" is family, given, middle; "Surname, Name, Patronymic" too ("Name" among other parts
+ * is the given name); "Имя и отчество" is given, middle. The longest words are read first, so
+ * "Middle name" is one part, not the middle and a bare "name".
  */
-export function nameParts(
-  label: string,
-  language: LanguageCode,
-): { givenFirst: boolean; middle: boolean } | null {
+function namePartsOf(text: string, language: LanguageCode): NamePart[] {
+  const taken: [number, number][] = [];
+  const at: Partial<Record<NamePart, number>> = {};
+  const take = (part: NamePart, words: readonly string[]) => {
+    for (const word of [...words].sort((a, b) => b.length - a.length)) {
+      for (const [start, end] of spansOf(text, word)) {
+        if (taken.some(([from, to]) => start < to && end > from)) continue;
+        taken.push([start, end]);
+        if (at[part] === undefined || start < at[part]) at[part] = start;
+      }
+    }
+  };
+  const words = NAME_PARTS.flatMap((part) =>
+    [...new Set([language, 'en' as const])].flatMap((code) =>
+      (FIELD_LABELS[code][PART_KEY[part]] ?? []).map((word) => ({
+        part,
+        word: normalizeLabel(word),
+      })),
+    ),
+  ).sort((a, b) => b.word.length - a.word.length);
+  for (const { part, word } of words) take(part, [word]);
+  if (holds(text, 'name') || holds(text, 'names')) {
+    for (const part of NAME_PARTS) take(part, BARE_PART_WORDS[part]);
+    // "Surname, Name, Patronymic": a bare "Name" beside other parts is the given name.
+    if (at.given === undefined && (at.family !== undefined || at.middle !== undefined)) {
+      take('given', ['name']);
+    }
+  }
+  return NAME_PARTS.filter((part) => at[part] !== undefined).sort((a, b) => at[a]! - at[b]!);
+}
+
+/**
+ * The parts a name field names, in its own order, when it names at least two: "Имя и фамилия"
+ * asks for the given name, then the family name, and no patronymic; "Фамилия, имя, отчество" for
+ * all three, family name first; "Имя и отчество" for the given name and patronymic. Null when the
+ * label names fewer ("ФИО", "Full name", "Middle name"), or is in a script without spaces, where
+ * those words sit inside others (姓名).
+ */
+export function nameParts(label: string, language: LanguageCode): NamePart[] | null {
   const text = normalizeLabel(label);
   if (UNSPACED.test(text)) return null;
-  const at = (key: 'firstName' | 'lastName' | 'middleName') => {
-    const found = [language, 'en' as const]
-      .flatMap((code) => FIELD_LABELS[code][key])
-      .map((word) => wordIndex(text, normalizeLabel(word)))
-      .filter((index) => index >= 0);
-    return found.length > 0 ? Math.min(...found) : -1;
-  };
-  const given = at('firstName');
-  const family = at('lastName');
-  if (given < 0 || family < 0) return null;
-  return { givenFirst: given < family, middle: at('middleName') >= 0 };
+  const parts = namePartsOf(text, language);
+  return parts.length >= 2 ? parts : null;
 }
 
 /** Labels that ask for the middle name's initial only: "Middle initial", "M.I.", "MI". */
@@ -2184,7 +2227,14 @@ function nameKeyOrOtherOf(text: string, language: LanguageCode): FieldKey | null
     const reading = key ? READING_OF[key] : undefined;
     if (reading) return reading;
   }
-  return addressPart(bestKey(text, language), text, language);
+  const key = bestKey(text, language);
+  // "Surname, Name, Patronymic", "Имя и отчество": a label naming the middle name or patronymic
+  // with another part asks for the whole name in its order, not the middle name alone.
+  if (key && PART_KEYS.has(key) && !UNSPACED.test(text)) {
+    const parts = namePartsOf(text, language);
+    if (parts.length >= 2 && parts.includes('middle')) return 'fullName';
+  }
+  return addressPart(key, text, language);
 }
 
 /**

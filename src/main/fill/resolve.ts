@@ -299,16 +299,36 @@ function lookUp(
     case 'fullName': {
       // The whole name, with the middle name or patronymic: "Иванов Иван Иванович" (ФИО),
       // "Jane Marie Doe". A label that names the parts gets them in its own order, and the
-      // patronymic only when it names it too: "Имя и фамилия" is "Иван Иванов".
+      // patronymic only when it names it too: "Имя и фамилия" is "Иван Иванов", "Имя и отчество"
+      // is "Иван Иванович".
       const parts = nameParts(label, language);
+      const first = person?.data.firstName ?? '';
+      const last = person?.data.lastName ?? '';
+      const middle = person?.data.middleName.trim() ?? '';
+      if (parts?.includes('middle')) {
+        const of = {
+          given: first,
+          family: last,
+          middle: asksInitial(label) ? [...middle].slice(0, 1).join('') : middle,
+        };
+        return text(
+          nameIn(
+            parts
+              .map((part) => of[part].trim())
+              .filter(Boolean)
+              .join(' '),
+          ),
+          person,
+        );
+      }
       return text(
         nameIn(
           orderedName(
-            person?.data.firstName ?? '',
-            person?.data.lastName ?? '',
-            parts ? !parts.givenFirst : namesFamilyFirst(),
+            first,
+            last,
+            parts ? parts.indexOf('family') < parts.indexOf('given') : namesFamilyFirst(),
             language,
-            parts && !parts.middle ? '' : (person?.data.middleName ?? ''),
+            parts ? '' : middle,
           ),
         ),
         person,

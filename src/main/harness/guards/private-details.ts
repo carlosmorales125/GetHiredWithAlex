@@ -920,6 +920,9 @@ const PHONE_SHAPES = {
   // With 880 a Bangladeshi mobile has 13 digits and starts with 8, as an Azad Kashmir CNIC does.
   bd: [/^8801[3-9]\d{8}$/, /^01[3-9]\d{8}$/],
   cn: [/^861[3-9]\d{9}$/, /^1[3-9]\d{9}$/],
+  // Russia: +7 and ten digits, or 8 and ten digits, the area code starting 3, 4, 8 or 9
+  // (mobiles 9). Eleven digits, as a СНИЛС has.
+  ru: [/^7[3489]\d{9}$/, /^8[3489]\d{9}$/],
   us: [/^1[2-9]\d{9}$/],
 } satisfies Record<string, RegExp[]>;
 const ANY_PHONE = Object.values(PHONE_SHAPES).flat();
@@ -996,7 +999,7 @@ const TIN_BEFORE = [
 
 /** An ID number's name right before the number ("CPF:", "NIK", "マイナンバー"): never a phone. */
 const ID_LABEL_BEFORE =
-  /(?:(?<![\p{L}\p{N}])(?:cpf|rg|nik|ktp|npwp|cccd|cmnd|cnic|nicop|nic|nid|brn|e-tin|ntn|b-?form|aadhaa?r|uidai|pan|my ?number|national id(?:entification)?|tax(?:payer)? identification|tax id|id(?: card)?|căn cước|định danh)|マイナンバー|個人番号|الرقم القومي|رقم الهوية|شناختی کارڈ|आधार|এনআইডি|জাতীয় পরিচয়পত্র|জন্ম নিবন্ধন|টিআইএন)(?:\s*(?:no\.?|n[º°]|number|nomor|số|番号|نمبر|নম্বর|নং))?\s*[:：#.-]?\s*$/iu;
+  /(?:(?<![\p{L}\p{N}])(?:cpf|rg|nik|ktp|npwp|cccd|cmnd|cnic|nicop|nic|nid|brn|e-tin|ntn|b-?form|aadhaa?r|uidai|pan|my ?number|national id(?:entification)?|tax(?:payer)? identification|tax id|id(?: card)?|căn cước|định danh|снилс|инн|snils|inn|паспорт)|マイナンバー|個人番号|الرقم القومي|رقم الهوية|شناختی کارڈ|आधार|এনআইডি|জাতীয় পরিচয়পত্র|জন্ম নিবন্ধন|টিআইএন)(?:\s*(?:no\.?|n[º°]|number|nomor|số|номер|№|番号|نمبر|নম্বর|নং))?\s*[:：#.-]?\s*$/iu;
 
 /**
  * Whether a window that passes an ID number's check is a phone number instead, judged on its whole
@@ -1214,7 +1217,7 @@ const OTHER_NUMBER_BEFORE = new RegExp(
  * "identity", "identification", شناخت and পরিচয়পত্র on their own.
  */
 const ID_WORD =
-  /(?<![\p{L}\p{N}])(?:cpf|rg|nik|ktp|npwp|cccd|cmnd|cnic|nicop|nic|nid|brn|e-tin|ntn|b-?form|aadhaa?r|uidai|pan|my ?number|id|identity|identification|căn cước|định danh)(?![\p{L}\p{N}])|マイナンバー|個人番号|الرقم القومي|رقم الهوية|شناخت|आधार|এনআইডি|পরিচয়পত্র|জন্ম নিবন্ধন|টিআইএন/iu;
+  /(?<![\p{L}\p{N}])(?:cpf|rg|nik|ktp|npwp|cccd|cmnd|cnic|nicop|nic|nid|brn|e-tin|ntn|b-?form|aadhaa?r|uidai|pan|my ?number|id|identity|identification|căn cước|định danh|снилс|инн|snils|inn|паспорт|passport)(?![\p{L}\p{N}])|マイナンバー|個人番号|الرقم القومي|رقم الهوية|شناخت|आधार|এনআইডি|পরিচয়পত্র|জন্ম নিবন্ধন|টিআইএন/iu;
 
 /**
  * Whether the text right before a number names another kind of number, and that word is the
@@ -1309,6 +1312,51 @@ const namesBdNumber = (line: string) => BD_LABEL.test(line) || namesTin(line);
 const labelledBd = (length: number) => loneId(length, namesBdNumber, false);
 
 /**
+ * Russia's СНИЛС (страховой номер индивидуального лицевого счёта): nine digits, then a two-digit
+ * check number. The first nine are weighed 9 to 1 from the left; the sum modulo 101 is the check
+ * number, 100 written 00. Numbers up to 001-001-998 have none, so they are never read as one.
+ * The Social Fund publishes no page on the algorithm; it is the one quoted by the PFR's 2011
+ * information message as cited by Wikipedia (sources in `ru.ts`).
+ */
+function snils(digits: string): boolean {
+  if (Number(digits.slice(0, 9)) <= 1001998) return false;
+  let sum = 0;
+  for (let at = 0; at < 9; at++) sum += Number(digits[at]) * (9 - at);
+  const rest = sum % 101;
+  return (rest === 100 ? 0 : rest) === Number(digits.slice(9));
+}
+
+/**
+ * A run written as a phone is ("8 912 345 67 89", "8-912-345-67-89"): its first group a lone
+ * digit. A СНИЛС is written in groups of three ("112-233-445 95"), or whole.
+ */
+const phoneGrouped = (_digits: string, run: Run) => !/^\d[ .-]\d/.test(run.text);
+
+/**
+ * Russia's personal ИНН (идентификационный номер налогоплательщика), twelve digits: the eleventh
+ * checks the first ten (weights 7 2 4 10 3 5 9 4 6 8), the twelfth the first eleven (3 7 2 4 10 3 5
+ * 9 4 6 8), each the weighted sum modulo 11, then modulo 10. The FNS order defining the number
+ * says the check number follows its own algorithm without printing it; the weights are those every
+ * validator uses (sources in `ru.ts`). Never all one digit.
+ */
+function inn(digits: string): boolean {
+  if (/^(\d)\1+$/.test(digits)) return false;
+  const check = (weights: readonly number[]) =>
+    (weights.reduce((sum, weight, at) => sum + weight * Number(digits[at]), 0) % 11) % 10;
+  return (
+    check([7, 2, 4, 10, 3, 5, 9, 4, 6, 8]) === Number(digits[10]) &&
+    check([3, 7, 2, 4, 10, 3, 5, 9, 4, 6, 8]) === Number(digits[11])
+  );
+}
+
+/**
+ * The name of a Russian passport's series and number on the line ("Паспорт", "Серия и номер",
+ * "Passport"). The number, four digits of series and six of number ("45 08 123456"), has no
+ * check digit, and ten bare digits are a Russian phone without its 8, so only a named one counts.
+ */
+const RU_PASSPORT_LABEL = /(?<![\p{L}\p{N}])(?:паспорт\p{L}*|серия|passport)(?![\p{L}\p{N}])/iu;
+
+/**
  * Each ID number by its length, the check its digits pass, and its own country's phones. `pack`
  * marks the shapes of this plan's packs, which certification numbers aren't checked against.
  */
@@ -1362,6 +1410,21 @@ const ID_NUMBERS: readonly {
     pack: true,
     written: labelledBd(length),
   })),
+  // Russia: an eleven-digit СНИЛС, unless written as a phone is; any country's phone of its length
+  // in a phone field is let off.
+  // Both only as a whole run or along its groups: with two more check-digit IDs, a window inside
+  // a longer number (an order or tracking number) would pass one of them far too often.
+  { length: 11, check: snils, grouped: true, phones: ANY_PHONE, pack: true, written: phoneGrouped },
+  { length: 12, check: inn, grouped: true, phones: ANY_PHONE, pack: true },
+  // A passport's series and number, written 4-6 or 2-2-6, only next to its name.
+  {
+    length: 10,
+    check: () => true,
+    grouped: true,
+    phones: PHONE_SHAPES.ru,
+    pack: true,
+    written: loneId(10, (line) => RU_PASSPORT_LABEL.test(line), false),
+  },
 ];
 
 /**

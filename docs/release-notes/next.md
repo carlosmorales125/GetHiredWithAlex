@@ -7,7 +7,10 @@ docs/release-notes/v<version>.md, and start a new next.md.
 
 **New**
 - **Fewer questions on forms:** when Alex's code can't tell what a field asks for, such as "Handphone", the AI now says which of your details it means, and Alex fills it from Your details. The AI sees only the form's labels and headings, never your details themselves. A field about someone else, an ID number or a date of birth is still never filled, whatever the AI says. The review before you send marks these fields "Placed by AI".
+- **Russia:** Alex fills job applications for jobs in Russia. On Russian forms your name is written family name first with your patronymic ("Иванов Иван Иванович"), the registration address (прописка) comes only from the address you mark as the one on your ID, and the house, building (корпус) and flat each fill their own field. Passport, СНИЛС, ИНН and other ID numbers, your date of birth, nationality, military service, criminal record and other personal questions are left for you to fill in yourself, and Alex never keeps a СНИЛС or ИНН you type anywhere. Resumes for jobs in Russia use A4 paper, and the review notes that resumes there often show a photo and date of birth.
+- **Middle name:** Your details has a place for a middle name or patronymic. Alex fills "Middle name", "Middle initial" and "Отчество" from it, and adds it to your full name on forms.
 
 **Fixes**
+- A field labelled "Middle name" is no longer filled with your full name.
 - A Russian field for a contact person's phone ("Телефон контактного лица") is no longer filled with your own phone.
 - A field in an emergency contact or references section of a form, such as a plain "Phone" or "E-mail", no longer gets your own phone or email. Alex leaves it to you and names the section with the field.

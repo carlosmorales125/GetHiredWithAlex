@@ -760,10 +760,7 @@ function bareNameKey(
   const german =
     language === 'de' ||
     (jobCountry !== null && COUNTRY_PACKS[jobCountry]?.formLanguages.includes('de') === true);
-  return key === 'fullName' &&
-    german &&
-    page?.firstName &&
-    normalizeLabel(label) === 'name'
+  return key === 'fullName' && german && page?.firstName && normalizeLabel(label) === 'name'
     ? 'lastName'
     : key;
 }

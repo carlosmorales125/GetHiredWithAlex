@@ -1527,7 +1527,6 @@ test.describe('Germany', () => {
       ort: 'Berlin',
       gehalt: '65000',
       anrede: '',
-      titel: '',
       steuerId: '',
       dob: '',
       staatsangehoerigkeit: '',

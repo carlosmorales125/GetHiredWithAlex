@@ -157,6 +157,7 @@
   "field": {
     "person": {
       "firstName": "名",
+      "middleName": "ミドルネームまたは父称",
       "lastName": "姓",
       "firstNameReading": "名（フリガナ）",
       "lastNameReading": "姓（フリガナ）",
@@ -174,7 +175,9 @@
     },
     "address": {
       "street": "番地・建物名",
+      "streetOnly": "町名・丁目",
       "number": "番地",
+      "building": "棟（korpus または stroenie）",
       "unit": "建物名・部屋番号",
       "area": {
         "neighborhood": "町名・地区",

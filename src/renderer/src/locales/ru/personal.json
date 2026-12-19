@@ -157,6 +157,7 @@
   "field": {
     "person": {
       "firstName": "Имя",
+      "middleName": "Отчество или второе имя",
       "lastName": "Фамилия",
       "firstNameReading": "Имя (произношение)",
       "lastNameReading": "Фамилия (произношение)",
@@ -174,7 +175,9 @@
     },
     "address": {
       "street": "Улица, дом, квартира",
+      "streetOnly": "Улица",
       "number": "Номер дома",
+      "building": "Корпус или строение",
       "unit": "Квартира, офис и т. п.",
       "area": {
         "neighborhood": "Район",

@@ -72,7 +72,7 @@ Si vous vivez à Singapour et que quelque chose semble faux, comme un champ qu�
 
 ## La suite
 
-Singapour est le onzième pays pris en charge par Alex, après les États-Unis, l’Inde, le Japon, le Brésil, l’Égypte, l’Indonésie, le Vietnam, le Pakistan, le Bangladesh et la Chine. Chaque nouveau pays arrive dans sa propre version, étudié à partir de ses propres sources et annoncé ici sur le blog. D’autres pays suivront.
+Singapour est le onzième pays pris en charge par Alex, après les États-Unis, l’Inde, le Japon, le Brésil, l’Égypte, l’Indonésie, le Vietnam, le Pakistan, le Bangladesh et la Chine. Chaque nouveau pays est étudié à partir de ses propres sources et annoncé ici, sur le blog. D’autres pays suivront.
 
 ## En bref
 

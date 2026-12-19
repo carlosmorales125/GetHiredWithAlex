@@ -428,6 +428,13 @@ describe('jobCountryOf, Russia, Belarus, Kazakhstan and Kyrgyzstan', () => {
     expect(of('Saint Petersburg')).toBeNull();
     expect(of('St Petersburg')).toBeNull();
   });
+  it('never reads a bare Brest as Belarus, since Brest is also in France', () => {
+    expect(of('Brest', 'https://x.fr/jobs', 'fr')).not.toBe('BY');
+    expect(of('Brest')).not.toBe('BY');
+    expect(of('Brest, Belarus')).toBe('BY');
+    expect(of('Брест')).toBe('BY');
+    expect(of('Brest, France')).toBe('FR');
+  });
   it('places Belarus, Kazakhstan and Kyrgyzstan', () => {
     expect(of('Minsk')).toBe('BY');
     expect(of('Минск')).toBe('BY');

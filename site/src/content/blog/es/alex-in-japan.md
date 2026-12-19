@@ -64,7 +64,7 @@ Si vives en Japón y algo parece estar mal, como un campo que Alex no reconoce, 
 
 ## Qué viene ahora
 
-Japón es el tercer país con el que funciona Alex, después de Estados Unidos e India. Cada país nuevo llega en su propia versión, investigado con sus propias fuentes y anunciado aquí en el blog. Tenemos previsto añadir Brasil, Egipto, Indonesia y Vietnam a continuación.
+Japón es el tercer país con el que funciona Alex, después de Estados Unidos e India. Cada nuevo país se investiga a partir de sus propias fuentes y se anuncia aquí en el blog. Tenemos previsto añadir Brasil, Egipto, Indonesia y Vietnam a continuación.
 
 ## En resumen
 

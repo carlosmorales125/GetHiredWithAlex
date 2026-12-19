@@ -157,6 +157,7 @@
   "field": {
     "person": {
       "firstName": "Nama depan",
+      "middleName": "Nama tengah atau patronimik",
       "lastName": "Nama belakang",
       "firstNameReading": "Nama depan (pelafalan)",
       "lastNameReading": "Nama belakang (pelafalan)",
@@ -174,7 +175,9 @@
     },
     "address": {
       "street": "Alamat jalan",
+      "streetOnly": "Nama jalan",
       "number": "Nomor rumah",
+      "building": "Gedung (korpus atau stroenie)",
       "unit": "Apartemen, unit, lantai, dll.",
       "area": {
         "neighborhood": "Lingkungan",

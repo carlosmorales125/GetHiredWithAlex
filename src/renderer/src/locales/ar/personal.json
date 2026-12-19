@@ -157,6 +157,7 @@
   "field": {
     "person": {
       "firstName": "الاسم الأول",
+      "middleName": "الاسم الأوسط",
       "lastName": "اسم العائلة",
       "firstNameReading": "الاسم الأول (طريقة النطق)",
       "lastNameReading": "اسم العائلة (طريقة النطق)",
@@ -174,7 +175,9 @@
     },
     "address": {
       "street": "عنوان الشارع",
+      "streetOnly": "الشارع",
       "number": "رقم المبنى",
+      "building": "المبنى (korpus أو stroenie)",
       "unit": "الشقة، الطابق، إلخ",
       "area": {
         "neighborhood": "الحي",

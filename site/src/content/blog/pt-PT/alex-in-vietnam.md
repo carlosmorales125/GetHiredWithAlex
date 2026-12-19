@@ -69,7 +69,7 @@ Se vive no Vietname e alguma coisa lhe parece errada, como um campo que Alex nã
 
 ## O que vem a seguir
 
-O Vietname é o sétimo país com que Alex funciona, depois dos Estados Unidos, da Índia, do Japão, do Brasil, do Egito e da Indonésia. Cada novo país chega na sua própria versão, estudado a partir das suas próprias fontes e anunciado aqui no blogue. Seguir-se-ão outros países.
+O Vietname é o sétimo país com que Alex funciona, depois dos Estados Unidos, da Índia, do Japão, do Brasil, do Egito e da Indonésia. Cada novo país é estudado a partir das suas próprias fontes e anunciado aqui no blogue. Seguir-se-ão outros países.
 
 ## Em resumo
 

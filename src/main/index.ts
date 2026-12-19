@@ -267,13 +267,17 @@ async function start(environment: Environment): Promise<void> {
   // Without the saved data, changes are kept in memory until Alex closes.
   const personalDatabase =
     database ?? openDatabase({ file: ':memory:', migrationsFolder: environment.migrationsFolder });
+  // The home country, whose phones a phone saved as an answer may be.
+  const homeCountry = () => homeCountryFor(settings.get().home_country, app.getLocaleCountryCode());
   const personal: PersonalDataService = new PersonalDataService({
     database: personalDatabase,
     onChange: () => send('personal:changed', personal.list()),
+    homeCountry,
   });
   const answers: AnswerBankService = new AnswerBankService({
     database: personalDatabase,
     onChange: () => send('answers:changed', answers.list()),
+    homeCountry,
   });
   const next = () => queue?.next();
   // The queue is made of jobs, applications and runs: it changes with each of them.

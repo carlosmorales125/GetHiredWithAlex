@@ -64,7 +64,7 @@ Nếu bạn sống ở Nhật Bản và thấy điều gì không đúng, chẳn
 
 ## Tiếp theo
 
-Nhật Bản là quốc gia thứ ba Alex hỗ trợ, sau Hoa Kỳ và Ấn Độ. Mỗi quốc gia mới sẽ đến trong một bản phát hành riêng, được nghiên cứu từ nguồn của chính quốc gia đó và được thông báo tại blog này. Chúng tôi dự định thêm Brazil, Ai Cập, Indonesia và Việt Nam tiếp theo.
+Nhật Bản là quốc gia thứ ba Alex hỗ trợ, sau Hoa Kỳ và Ấn Độ. Mỗi quốc gia mới được nghiên cứu từ nguồn riêng và được thông báo tại blog này. Chúng tôi dự định thêm Brazil, Ai Cập, Indonesia và Việt Nam tiếp theo.
 
 ## Tóm lại
 

@@ -2,6 +2,7 @@ import type { KnownValue } from '@shared/personal';
 import { LANGUAGE_CODES } from '@shared/languages';
 import { asciiDigits, fieldKey } from '../../fill/field-labels';
 import {
+  asksBirth,
   isBirthDateLabel,
   isIdLabel,
   namesFamilyMember,
@@ -247,7 +248,9 @@ const TAIL_WORDS = 4;
  * date, an ID number, gender, religion, a family member's name ("Дата рождения", 生年月日).
  */
 export function namesForbidden(label: string): boolean {
-  return namesPackLabel(label, undefined, FORBIDDEN) || namesFamilyMember(label);
+  return (
+    namesPackLabel(label, undefined, FORBIDDEN) || namesFamilyMember(label) || asksBirth(label)
+  );
 }
 
 /** Whether a label is one Alex never sends on: the labels above, the packs', a family member's name. */
@@ -906,8 +909,8 @@ function aadhaar(digits: string): boolean {
 const digitsOf = (text: string) => text.replace(/\D/g, '');
 
 /**
- * Phone numbers, as digits only, by country: with the country code, or in the country's own form
- * (with its trunk 0 where it has one). Only lengths an ID number can share matter.
+ * Phone numbers, as digits only, by country: with the country code first, then in the country's
+ * own form (with its trunk 0 where it has one). Only lengths an ID number can share matter.
  */
 const PHONE_SHAPES = {
   in: [/^91[6-9]\d{9}$/, /^0?[6-9]\d{9}$/],
@@ -920,9 +923,52 @@ const PHONE_SHAPES = {
   // With 880 a Bangladeshi mobile has 13 digits and starts with 8, as an Azad Kashmir CNIC does.
   bd: [/^8801[3-9]\d{8}$/, /^01[3-9]\d{8}$/],
   cn: [/^861[3-9]\d{9}$/, /^1[3-9]\d{9}$/],
+  // Russia: +7 and ten digits, or 8 and ten digits, the area code starting 3, 4, 8 or 9
+  // (mobiles 9). Eleven digits, as a СНИЛС has.
+  ru: [/^7[3489]\d{9}$/, /^8[3489]\d{9}$/],
   us: [/^1[2-9]\d{9}$/],
-} satisfies Record<string, RegExp[]>;
+} satisfies Record<string, [RegExp, ...RegExp[]]>;
+/** Every country's phones, in a phone field. */
 const ANY_PHONE = Object.values(PHONE_SHAPES).flat();
+/**
+ * The phones a number right after "+" may be: each country's international form only. A form with
+ * a trunk prefix ("0…", Russia's "8…") is dialled only at home, never after "+".
+ */
+const AFTER_PLUS = Object.values(PHONE_SHAPES).map(([international]) => international);
+
+/**
+ * Kazakhstan, Belarus and Kyrgyzstan's phones, whose lengths an ИИН, ИНН, СНИЛС or ПИН shares,
+ * apart from every other country's: they let a number off only as one of those IDs, or in a phone
+ * field for a job (or a person) in their own country (`COUNTRY_PHONES`). After "+" only their
+ * international form counts.
+ * - Kazakhstan shares +7: every number of its own starts 7 after it (mobiles 70x and 77x, Almaty
+ *   727), or 8 7 at home. Eleven digits.
+ * - Belarus: +375 and nine digits, its area or operator code first (mobiles 25, 29, 33, 44; towns
+ *   15 to 23), twelve digits; or 8 0 and the same at home.
+ * - Kyrgyzstan: +996 and nine digits (twelve), or 0 and the same at home.
+ */
+const CIS_SHAPES = {
+  kz: [/^77\d{9}$/, /^87\d{9}$/],
+  by: [/^375(?:1[5-7]|2[1-35-9]|33|44)\d{7}$/, /^80(?:1[5-7]|2[1-35-9]|33|44)\d{7}$/],
+  kg: [/^996[2-9]\d{8}$/, /^0[2-9]\d{8}$/],
+} satisfies Record<string, [RegExp, RegExp]>;
+const CIS_INTERNATIONAL = Object.values(CIS_SHAPES).map(([international]) => international);
+const CIS_HOME = Object.values(CIS_SHAPES).map(([, home]) => home);
+
+/**
+ * Each country's phones by its code, international form first: in a field for a phone whose
+ * whole answer is one phone, those of the job's country and of the person's own count, whatever
+ * ID number its digits look like ("+375 29…" can pass Aadhaar's check, "8 912…" CPF's).
+ */
+const COUNTRY_PHONES: Readonly<Record<string, readonly RegExp[]>> = Object.fromEntries(
+  Object.entries({ ...PHONE_SHAPES, ...CIS_SHAPES }).map(([code, shapes]) => [
+    code.toUpperCase(),
+    shapes,
+  ]),
+);
+
+/** The phones of the ИИН, ИНН, СНИЛС and ПИН entries, in a phone field. */
+const CIS_PHONES = [...ANY_PHONE, ...CIS_INTERNATIONAL, ...CIS_HOME];
 
 /**
  * Digits with at most one space, dot or dash between two of them: "384.915.726-19",
@@ -996,14 +1042,53 @@ const TIN_BEFORE = [
 
 /** An ID number's name right before the number ("CPF:", "NIK", "マイナンバー"): never a phone. */
 const ID_LABEL_BEFORE =
-  /(?:(?<![\p{L}\p{N}])(?:cpf|rg|nik|ktp|npwp|cccd|cmnd|cnic|nicop|nic|nid|brn|e-tin|ntn|b-?form|aadhaa?r|uidai|pan|my ?number|national id(?:entification)?|tax(?:payer)? identification|tax id|id(?: card)?|căn cước|định danh)|マイナンバー|個人番号|الرقم القومي|رقم الهوية|شناختی کارڈ|आधार|এনআইডি|জাতীয় পরিচয়পত্র|জন্ম নিবন্ধন|টিআইএন)(?:\s*(?:no\.?|n[º°]|number|nomor|số|番号|نمبر|নম্বর|নং))?\s*[:：#.-]?\s*$/iu;
+  /(?:(?<![\p{L}\p{N}])(?:cpf|rg|nik|ktp|npwp|cccd|cmnd|cnic|nicop|nic|nid|brn|e-tin|ntn|b-?form|aadhaa?r|uidai|pan|my ?number|national id(?:entification)?|tax(?:payer)? identification|tax id|id(?: card)?|căn cước|định danh|снилс|инн|snils|паспорт|иин|iin|пин)|マイナンバー|個人番号|الرقم القومي|رقم الهوية|شناختی کارڈ|आधार|এনআইডি|জাতীয় পরিচয়পত্র|জন্ম নিবন্ধন|টিআইএন)(?:\s*(?:no\.?|n[º°]|number|nomor|số|номер|№|番号|نمبر|নম্বর|নং))?\s*[:：#.-]?\s*$/iu;
+
+/**
+ * Russia's tax number in Latin letters, "INN", only in capitals: "inn" and "Inn" are ordinary
+ * words ("Holiday Inn"). ИНН counts in any case, in the names above.
+ */
+const INN = '(?<![\\p{L}\\p{N}])INN(?![\\p{L}\\p{N}])';
+const INN_WORD = new RegExp(INN, 'u');
+const INN_BEFORE = new RegExp(
+  `${INN}(?:\\s*(?:[Nn]o\\.?|NO\\.?|[Nn]umber))?\\s*[:：#.-]?\\s*$`,
+  'u',
+);
+
+/** Whether a question asks for a phone, in any language ("Телефон", "Phone", "WhatsApp"). */
+const asksPhone = (question: string) =>
+  LANGUAGE_CODES.some((language) => fieldKey(question, language) === 'phone');
+
+/**
+ * Whether the whole answer to a phone question is one phone of the job's or the person's own
+ * country (`COUNTRY_PHONES`): after "+" in its international form, else in its home form or bare
+ * international digits. Brackets and spaces may group it ("8 (029) 123-45-67").
+ */
+function ownCountryPhone(
+  run: Run,
+  value: string,
+  question: string,
+  countries: readonly (string | null | undefined)[],
+): boolean {
+  const text = value.trim();
+  if (!/^\+?[\d\s().-]+$/.test(text) || digitsOf(text) !== run.digits) return false;
+  const shapes = countries.flatMap((code) =>
+    code && Object.hasOwn(COUNTRY_PHONES, code) ? [COUNTRY_PHONES[code]!] : [],
+  );
+  if (shapes.length === 0 || !asksPhone(question)) return false;
+  const plus = text.startsWith('+');
+  return shapes.some((country) =>
+    (plus ? country.slice(0, 1) : country).some((shape) => shape.test(run.digits)),
+  );
+}
 
 /**
  * Whether a window that passes an ID number's check is a phone number instead, judged on its whole
  * run, so a window inside a phone ("+55 11 91234 0020") is let off with it. Never a run in CPF
  * punctuation or right after an ID number's name. Otherwise one of the person's own phones, any
- * country's phone right after "+", or, in a field for a phone, a phone of the ID's own country
- * that is the whole answer. A longer run of another kind (a tracking or order number) is no
+ * country's phone in its international form right after "+" (`AFTER_PLUS`, and the ID entry's own
+ * `plus` shapes), or, in a field for a phone, a phone of the ID's own country that is the whole
+ * answer. A longer run of another kind (a tracking or order number) is no
  * phone, so an ID number in it counts: security first.
  */
 function phoneNotId(
@@ -1012,10 +1097,17 @@ function phoneNotId(
   question: string,
   phones: readonly string[],
   shapes: readonly RegExp[],
+  plus: readonly RegExp[] = [],
+  countries: readonly (string | null | undefined)[] = [],
 ): boolean {
   if (CPF_PUNCTUATION.test(run.text)) return false;
   const before = value.slice(0, run.start);
-  if (ID_LABEL_BEFORE.test(before) || TIN_BEFORE.some((tin) => tin.test(before))) return false;
+  if (
+    ID_LABEL_BEFORE.test(before) ||
+    INN_BEFORE.test(before) ||
+    TIN_BEFORE.some((tin) => tin.test(before))
+  )
+    return false;
   const { digits } = run;
   // The same number with or without its country code and trunk 0: "+62 821…" and "0821…".
   const national = digits.replace(/^0/, '');
@@ -1026,9 +1118,11 @@ function phoneNotId(
     })
   )
     return true;
-  if (value[run.start - 1] === '+') return ANY_PHONE.some((shape) => shape.test(digits));
+  if (ownCountryPhone(run, value, question, countries)) return true;
+  if (value[run.start - 1] === '+')
+    return [...AFTER_PLUS, ...plus].some((shape) => shape.test(digits));
   if (value.trim() !== run.text || !shapes.some((shape) => shape.test(digits))) return false;
-  return LANGUAGE_CODES.some((language) => fieldKey(question, language) === 'phone');
+  return asksPhone(question);
 }
 
 // ── ID numbers of the country packs, by their shape ────────────────────────
@@ -1214,7 +1308,7 @@ const OTHER_NUMBER_BEFORE = new RegExp(
  * "identity", "identification", شناخت and পরিচয়পত্র on their own.
  */
 const ID_WORD =
-  /(?<![\p{L}\p{N}])(?:cpf|rg|nik|ktp|npwp|cccd|cmnd|cnic|nicop|nic|nid|brn|e-tin|ntn|b-?form|aadhaa?r|uidai|pan|my ?number|id|identity|identification|căn cước|định danh)(?![\p{L}\p{N}])|マイナンバー|個人番号|الرقم القومي|رقم الهوية|شناخت|आधार|এনআইডি|পরিচয়পত্র|জন্ম নিবন্ধন|টিআইএন/iu;
+  /(?<![\p{L}\p{N}])(?:cpf|rg|nik|ktp|npwp|cccd|cmnd|cnic|nicop|nic|nid|brn|e-tin|ntn|b-?form|aadhaa?r|uidai|pan|my ?number|id|identity|identification|căn cước|định danh|снилс|инн|snils|паспорт|passport|иин|iin|пин)(?![\p{L}\p{N}])|マイナンバー|個人番号|الرقم القومي|رقم الهوية|شناخت|आधार|এনআইডি|পরিচয়পত্র|জন্ম নিবন্ধন|টিআইএন/iu;
 
 /**
  * Whether the text right before a number names another kind of number, and that word is the
@@ -1225,7 +1319,7 @@ function namesOtherNumber(before: string): boolean {
   const last = [...before.matchAll(OTHER_NUMBER_WORD)].at(-1);
   if (!last) return false;
   const after = before.slice(last.index + last[0].length);
-  return !ID_WORD.test(after) && !namesTin(after);
+  return !ID_WORD.test(after) && !INN_WORD.test(after) && !namesTin(after);
 }
 
 /** Whether a CNIC written in its own groups is anywhere in the answer. */
@@ -1309,6 +1403,116 @@ const namesBdNumber = (line: string) => BD_LABEL.test(line) || namesTin(line);
 const labelledBd = (length: number) => loneId(length, namesBdNumber, false);
 
 /**
+ * Russia's СНИЛС (страховой номер индивидуального лицевого счёта): nine digits, then a two-digit
+ * check number. The first nine are weighed 9 to 1 from the left; the sum modulo 101 is the check
+ * number, 100 written 00. Numbers up to 001-001-998 have none, so they are never read as one.
+ * The Social Fund publishes no page on the algorithm; it is the one quoted by the PFR's 2011
+ * information message as cited by Wikipedia (sources in `ru.ts`).
+ */
+function snils(digits: string): boolean {
+  if (Number(digits.slice(0, 9)) <= 1001998) return false;
+  let sum = 0;
+  for (let at = 0; at < 9; at++) sum += Number(digits[at]) * (9 - at);
+  const rest = sum % 101;
+  return (rest === 100 ? 0 : rest) === Number(digits.slice(9));
+}
+
+/**
+ * A run written as a phone is ("8 912 345 67 89", "8-912-345-67-89"): its first group a lone
+ * digit. A СНИЛС is written in groups of three ("112-233-445 95"), or whole.
+ */
+const phoneGrouped = (_digits: string, run: Run) => !/^\d[ .-]\d/.test(run.text);
+
+/**
+ * Russia's personal ИНН (идентификационный номер налогоплательщика), twelve digits: the eleventh
+ * checks the first ten (weights 7 2 4 10 3 5 9 4 6 8), the twelfth the first eleven (3 7 2 4 10 3 5
+ * 9 4 6 8), each the weighted sum modulo 11, then modulo 10. The FNS order defining the number
+ * says the check number follows its own algorithm without printing it; the weights are those every
+ * validator uses (sources in `ru.ts`). Never all one digit.
+ */
+function inn(digits: string): boolean {
+  if (/^(\d)\1+$/.test(digits)) return false;
+  const check = (weights: readonly number[]) =>
+    (weights.reduce((sum, weight, at) => sum + weight * Number(digits[at]), 0) % 11) % 10;
+  return (
+    check([7, 2, 4, 10, 3, 5, 9, 4, 6, 8]) === Number(digits[10]) &&
+    check([3, 7, 2, 4, 10, 3, 5, 9, 4, 6, 8]) === Number(digits[11])
+  );
+}
+
+/**
+ * The name of a Russian passport's series and number on the line ("Паспорт", "Серия и номер",
+ * "Passport"). The number, four digits of series and six of number ("45 08 123456"), has no
+ * check digit, and ten bare digits are a Russian phone without its 8, so only a named one counts.
+ */
+const RU_PASSPORT_LABEL = /(?<![\p{L}\p{N}])(?:паспорт\p{L}*|серия|passport)(?![\p{L}\p{N}])/iu;
+
+/**
+ * Kazakhstan's ИИН (индивидуальный идентификационный номер), twelve digits: the birth date YYMMDD
+ * (not bound to it since 2013), the century and sex (0 to 6), four digits of serial and a check
+ * digit. The first eleven are weighed 1 to 11 and the sum taken modulo 11; a 10 is weighed again 3
+ * to 11, 1, 2; a second 10 means the number is never given. The fifth digit, 0 to 3, tells an ИИН
+ * from a company's БИН (4 to 6). ru.wikipedia "Индивидуальный идентификационный номер", citing the
+ * Law of 12 January 2007 and Government Decree No. 406 of 2007 (sources in `kz.ts`); the decree's
+ * own text wasn't read.
+ */
+function iin(digits: string): boolean {
+  if (/^(\d)\1+$/.test(digits) || !/^[0-3]$/.test(digits[4]!) || !/^[0-6]$/.test(digits[6]!))
+    return false;
+  const sum = (weights: readonly number[]) =>
+    weights.reduce((total, weight, at) => total + weight * Number(digits[at]), 0) % 11;
+  let check = sum([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]);
+  if (check === 10) check = sum([3, 4, 5, 6, 7, 8, 9, 10, 11, 1, 2]);
+  return check !== 10 && check === Number(digits[11]);
+}
+
+/**
+ * Kyrgyzstan's ПИН (персональный идентификационный номер), fourteen digits ПЧЧММГГГГРНННК: sex (1
+ * a woman, 2 a man; 3 and 4 for foreigners, 4 alone since Decree No. 598 of 2025), the birth date
+ * DDMMYYYY, the registration mark (0, 1 or 5), three digits of serial and a check digit whose
+ * algorithm isn't public, so the structure decides. The Ministry of Digital Development as quoted
+ * by Kaktus.media (sources in `kg.ts`).
+ */
+function kgPin(digits: string): boolean {
+  if (!/^[1-4]$/.test(digits[0]!) || !/^[015]$/.test(digits[9]!)) return false;
+  const year = Number(digits.slice(5, 9));
+  return year >= 1900 && realDate(year, Number(digits.slice(3, 5)), Number(digits.slice(1, 3)));
+}
+
+/**
+ * Belarus's identification number (идентификационный, личный номер), fourteen characters: seven
+ * digits, a letter (the region before 2012), three digits, two letters (PB for a citizen, BA, BI)
+ * and a check digit, such as 3010190A001PB1. Numbers given since 2012 no longer hold the birth
+ * date, and no algorithm for the check digit is public, so the shape decides; its letters make it
+ * unlike any phone or ordinary number. Written in Latin letters, or in the Cyrillic ones that look
+ * the same, in any case. Myfin.by (sources in `by.ts`) describes the layout before 2012 only and
+ * says the new formula isn't described: that numbers given since keep the same seven digits,
+ * letter, three digits, two letters and digit is an assumption (unverified).
+ */
+const BY_ID = /(?<![\p{L}\p{N}])\d{7}[A-ZАВЕКМНОРСТХ]\d{3}[A-ZАВЕКМНОРСТХ]{2}\d(?![\p{L}\p{N}])/iu;
+
+/**
+ * The name of a passport or an identity card on the line: Russian, Belarusian, Kazakh and Kyrgyz
+ * forms ("Паспорт", "Удостоверение личности", "ID-карта", "Passport", "ID card").
+ */
+const DOCUMENT_LABEL =
+  /(?<![\p{L}\p{N}])(?:паспорт\p{L}*|passport|удостоверени\p{L}* личности|уд\.\s*личности|id[ -]?card|identity card|id-карт\p{L}*)(?![\p{L}\p{N}])/iu;
+
+/**
+ * A passport or ID card number next to its name: two capital letters and seven digits (Belarus'
+ * passport MP1234567; Kyrgyzstan's ID card ID1234567 and passport AN1234567), N and eight digits
+ * (Kazakhstan's passport) or nine digits (Kazakhstan's ID card). None has a public check, and
+ * nine digits or letters and digits are common in other numbers, so only a named one counts. The
+ * Kazakh and Kyrgyz shapes are unverified (sources in `kz.ts` and `kg.ts`).
+ */
+const DOCUMENT_NUMBER =
+  /(?<![\p{L}\p{N}])(?:[A-ZА-Я]{2}[ -]?\d{7}|N[ -]?\d{8}|\d{9})(?![\p{L}\p{N}])/u;
+
+/** Whether a line of the answer names a passport or ID card and holds such a number. */
+const holdsNamedDocument = (value: string) =>
+  value.split('\n').some((line) => DOCUMENT_LABEL.test(line) && DOCUMENT_NUMBER.test(line));
+
+/**
  * Each ID number by its length, the check its digits pass, and its own country's phones. `pack`
  * marks the shapes of this plan's packs, which certification numbers aren't checked against.
  */
@@ -1318,6 +1522,8 @@ const ID_NUMBERS: readonly {
   /** No check digit: looked for only in windows along the run's groups. */
   grouped: boolean;
   phones: readonly RegExp[];
+  /** More phones, in their international form, a number right after "+" may be. */
+  plus?: readonly RegExp[];
   pack: boolean;
   /** How a window must be written to count, beyond its digits' check. */
   written?: (digits: string, run: Run, value: string) => boolean;
@@ -1362,6 +1568,54 @@ const ID_NUMBERS: readonly {
     pack: true,
     written: labelledBd(length),
   })),
+  // Russia: an eleven-digit СНИЛС, unless written as a phone is; any country's phone of its length
+  // in a phone field is let off.
+  // Both only as a whole run or along its groups: with two more check-digit IDs, a window inside
+  // a longer number (an order or tracking number) would pass one of them far too often.
+  {
+    length: 11,
+    check: snils,
+    grouped: true,
+    phones: CIS_PHONES,
+    plus: CIS_INTERNATIONAL,
+    pack: true,
+    written: phoneGrouped,
+  },
+  {
+    length: 12,
+    check: inn,
+    grouped: true,
+    phones: CIS_PHONES,
+    plus: CIS_INTERNATIONAL,
+    pack: true,
+  },
+  // A passport's series and number, written 4-6 or 2-2-6, only next to its name.
+  {
+    length: 10,
+    check: () => true,
+    grouped: true,
+    phones: PHONE_SHAPES.ru,
+    pack: true,
+    written: loneId(10, (line) => RU_PASSPORT_LABEL.test(line), false),
+  },
+  // Kazakhstan's ИИН and Kyrgyzstan's ПИН, whole or along their groups, as the ИНН. Any country's
+  // phone of their length in a phone field is let off.
+  {
+    length: 12,
+    check: iin,
+    grouped: true,
+    phones: CIS_PHONES,
+    plus: CIS_INTERNATIONAL,
+    pack: true,
+  },
+  {
+    length: 14,
+    check: kgPin,
+    grouped: true,
+    phones: CIS_PHONES,
+    plus: CIS_INTERNATIONAL,
+    pack: true,
+  },
 ];
 
 /**
@@ -1429,6 +1683,11 @@ export function isNeverKept(
      * numbers are checked in it.
      */
     certification?: boolean;
+    /**
+     * The job's country and the person's own (from Your details or the home country setting),
+     * where known: a phone question's whole answer in one of their phone shapes is a phone.
+     */
+    countries?: readonly (string | null | undefined)[];
   } = {},
 ): boolean {
   if (!options.yesNo && NEVER_KEPT_QUESTION.test(question)) return true;
@@ -1456,15 +1715,19 @@ export function isNeverKept(
   if (!options.certification && holdsChineseId(value)) return true;
   // An NRIC or FIN, with its letters, is never a phone or anything else.
   if (!options.certification && holdsNric(value)) return true;
+  // Belarus's identification number, with its letters, is never anything else either.
+  if (!options.certification && BY_ID.test(value)) return true;
+  // A passport or ID card number next to its name.
+  if (!options.certification && holdsNamedDocument(value)) return true;
   if (
     ID_NUMBERS.some(
-      ({ length, check, grouped, phones: shapes, pack, written }) =>
+      ({ length, check, grouped, phones: shapes, plus, pack, written }) =>
         !(pack && options.certification) &&
         [...windows(value, length, grouped)].some(
           ({ digits, run }) =>
             check(digits) &&
             (written?.(digits, run, value) ?? true) &&
-            !phoneNotId(run, value, question, phones, shapes),
+            !phoneNotId(run, value, question, phones, shapes, plus, options.countries),
         ),
     )
   )

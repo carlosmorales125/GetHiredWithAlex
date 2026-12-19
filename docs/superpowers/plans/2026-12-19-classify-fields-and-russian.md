@@ -164,3 +164,43 @@ After the final review, Claude:
 - updates the home page and FAQ country lists in 18 languages, checked blind;
 - runs `site:check`;
 - merges, pushes, tags `v1.3.0`, publishes the release with the notes, and checks the live Changelog and posts.
+
+### Russia
+(Added by Task 4.)
+- At 1.3.0 (Russia's post says it is the twelfth country, after the US, India, Japan, Brazil, Egypt, Indonesia, Vietnam, Pakistan, Bangladesh, China and Singapore, and that Belarus, Kazakhstan and Kyrgyzstan come next): set `draft: false` in the 18 `alex-in-russia.md` files. If Belarus, Kazakhstan or Kyrgyzstan doesn't ship in 1.3.0, change the post's "What's next" first.
+- Change the FAQ answer about countries (`site/src/i18n/<code>.json`) to name Russia too, in 18 languages.
+- Confirm the blog tags `privacy` and `resumes`.
+- Confirm the review note for Russia: its pack says `photo: 'common'`, `dateOfBirth: 'common'` from hh.ru's own articles (a place for a photo on its resume form, though optional; age is given in a resume), not from hh.ru's resume form itself, which needs an account. If a reputable source says otherwise, change the pack and the post with it.
+- Decide on the bundled address data: Your details' region picker for a Russian address offers Крым and Севастополь (Google's RU region list), which conflicts with "Alex takes no side" (Task 3 report).
+- Before setting `verified: true` in `ru.ts`: someone who lives in Russia checks the Russian and English labels (ФИО, Отчество, Серия и номер паспорта, Кем выдан, Код подразделения, СНИЛС, ИНН, Полис ОМС, Военный билет, Гражданство, Национальность, Семейное положение, Состав семьи, Судимость, Отношение к воинской обязанности, Адрес регистрации, Адрес по прописке, Фактический адрес, Дом, Корпус, Строение, Квартира, Индекс, Желаемая зарплата, Зарплата на последнем месте работы) on real forms, such as hh.ru's and SuperJob's resume forms and an employer's own questionnaire (анкета), and reads the PFR's 2011 information message on the СНИЛС check number.
+- By hand: "Fill it for me" on a real Russian application form, with a home address and a different registration address (with корпус) saved in Your details and a patronymic, and an exported resume for a Moscow job on A4 whose header reads ФИО in Russian.
+
+### Belarus
+(Added by Task 6.)
+- At 1.3.0 (Belarus's post says it is the thirteenth country, after the US, India, Japan, Brazil, Egypt, Indonesia, Vietnam, Pakistan, Bangladesh, China, Singapore and Russia; that Kazakhstan and Kyrgyzstan arrive at the same time; that with them the countries planned for forms in Russian are done; and that the German-speaking countries, Germany, Austria, Switzerland, Liechtenstein, Luxembourg and Belgium, come next): set `draft: false` in the 18 `alex-in-belarus.md` files. If Russia, Kazakhstan or Kyrgyzstan doesn't ship in 1.3.0, change the post's country count and "What's next" first, in all three new posts.
+- Change the FAQ answer about countries (`site/src/i18n/<code>.json`) to name Belarus too, in 18 languages.
+- Confirm the blog tags `privacy` and `resumes`.
+- Confirm the review note for Belarus: its pack says `photo: 'avoid'`, `dateOfBirth: 'common'` from HeadHunter's article (a photo is optional) and one rabota.by resume search (every resume showed the age). If a reputable source says otherwise, change the pack and the post with it.
+- Unverified, said in the post: the identification number's layout for numbers issued since 2012 (the published structure is the old one; Alex assumes the same shape); the Labour Code was read in a consolidated copy (pravo.by didn't open); no Belarusian employer's own questionnaire was read.
+- Before setting `verified: true` in `by.ts`: someone who lives in Belarus checks the Russian and English labels (ФИО, Отчество, Идентификационный номер, Личный номер, Серия и номер паспорта, Гражданство, Национальность, Семейное положение, Адрес регистрации, Фактический адрес, Область, Дом, Квартира, Индекс, Желаемая зарплата) on real forms, such as rabota.by's resume form and an employer's own questionnaire, checks the Belarusian ID and sensitive labels in `BELARUSIAN_IDS` and `BELARUSIAN_QUESTIONS` (by.ts; none verified), and says whether Belarusian-language forms are common enough to need all their labels.
+- By hand: "Fill it for me" on a real Belarusian application form, with a home address and a different registration address saved in Your details and a patronymic, and an exported resume for a Minsk job on A4.
+
+### Kazakhstan
+(Added by Task 6.)
+- At 1.3.0 (Kazakhstan's post says it is the fourteenth country, after the twelve above and Belarus; that Kyrgyzstan arrives at the same time; and the same "What's next"): set `draft: false` in the 18 `alex-in-kazakhstan.md` files. If Belarus or Kyrgyzstan doesn't ship in 1.3.0, change the count and "What's next" first.
+- Change the FAQ answer about countries to name Kazakhstan too, in 18 languages.
+- Confirm the blog tags `privacy` and `resumes`.
+- Confirm the review note for Kazakhstan: its pack says `photo: 'avoid'`, `dateOfBirth: 'common'` from hh.kz's article and one hh.kz resume search. If a reputable source says otherwise, change the pack and the post with it.
+- Unverified, said in the post: the ИИН check digit comes from Wikipedia, not the government resolution (not found); the ID card's nine digits and the passport's N and eight digits have no official description, so they count only next to their names; no Kazakh employer's own questionnaire was read.
+- Before setting `verified: true` in `kz.ts`: someone who lives in Kazakhstan checks the Russian and English labels (ФИО, Отчество, ИИН, Номер удостоверения личности, Номер паспорта, Национальность, Гражданство, Семейное положение, Адрес прописки, Адрес регистрации, Фактический адрес, Область, Почтовый индекс, Дом, Квартира, Желаемая зарплата) on real forms, such as hh.kz's resume form and an employer's own questionnaire, checks the Kazakh ID and sensitive labels in `KAZAKH_IDS` and `KAZAKH_QUESTIONS` (kz.ts; only those of the gov.kz questionnaire and ЖСН are verified), and says whether Kazakh-language forms are common enough to need all their labels.
+- By hand: "Fill it for me" on a real Kazakh application form, with a registration address whose postal code is a new one (such as Z05T3E2) and a home address in Karaganda, and an exported resume for an Almaty job on A4.
+
+### Kyrgyzstan
+(Added by Task 6.)
+- At 1.3.0 (Kyrgyzstan's post says it is the fifteenth country, after the twelve above, Belarus and Kazakhstan, and the same "What's next"): set `draft: false` in the 18 `alex-in-kyrgyzstan.md` files. If Belarus or Kazakhstan doesn't ship in 1.3.0, change the count and "What's next" first.
+- Change the FAQ answer about countries to name Kyrgyzstan too, in 18 languages.
+- Confirm the blog tags `privacy` and `resumes`.
+- Confirm the review note for Kyrgyzstan: its pack says `photo: 'common'`, `dateOfBirth: 'common'` from one headhunter.kg resume search (17 of 20 showed the age) and HeadHunter Central Asia's HR manager in kaktus.media. If a reputable source says otherwise, change the pack and the post with it.
+- Unverified, said in the post: the new Labour Code (signed January 2025) and the Digital Code (from February 2026) couldn't be read in their official text; the ПИН check digit's algorithm isn't published, so only the shape is checked; the ID card's and passport's shapes have no official description; no Kyrgyz employer's own questionnaire was read.
+- Before setting `verified: true` in `kg.ts`: someone who lives in Kyrgyzstan checks the Russian and English labels (ФИО, Отчество, ПИН, Номер ID-карты, Номер паспорта, Гражданство, Национальность, Семейное положение, Адрес по прописке, Фактический адрес, Дом, Квартира, Индекс, Желаемая зарплата) on real forms, such as headhunter.kg's resume form and an employer's own questionnaire, reads the new Labour Code's articles on documents for hiring, checks the Kyrgyz ID and sensitive labels in `KYRGYZ_IDS` and `KYRGYZ_QUESTIONS` (kg.ts; only Улуту has a source), and says whether Kyrgyz-language forms are common enough to need all their labels.
+- By hand: "Fill it for me" on a real Kyrgyz application form, with a home address in Bishkek and a different registration address in Osh, and an exported resume for a Bishkek job on A4.

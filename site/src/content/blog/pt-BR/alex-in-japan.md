@@ -64,7 +64,7 @@ Se você mora no Japão e algo parece errado, como um campo que o Alex não reco
 
 ## O que vem por aí
 
-O Japão é o terceiro país com que o Alex funciona, depois dos Estados Unidos e da Índia. Cada país novo chega na sua própria versão, pesquisado a partir das suas próprias fontes e anunciado aqui no blog. Planejamos adicionar em seguida Brasil, Egito, Indonésia e Vietnã.
+O Japão é o terceiro país com que o Alex funciona, depois dos Estados Unidos e da Índia. Cada novo país é pesquisado a partir de suas próprias fontes e anunciado aqui no blog. Planejamos adicionar em seguida Brasil, Egito, Indonésia e Vietnã.
 
 ## Em resumo
 

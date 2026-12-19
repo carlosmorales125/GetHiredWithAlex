@@ -55,6 +55,11 @@ export const personalKinds = {
   person: z.strictObject({
     firstName: text(200),
     lastName: text(200),
+    /**
+     * A middle name or patronymic (отчество): "Иванович" in ФИО on Russian forms, "Marie" in
+     * "Jane Marie Doe". Optional; never made up from another name.
+     */
+    middleName: text(200),
     /** How the name is read, where the script doesn't show it (furigana in Japan). */
     firstNameReading: text(200),
     lastNameReading: text(200),
@@ -71,6 +76,8 @@ export const personalKinds = {
     street: text(300),
     /** The house number, where the country's forms ask for it apart from the street (Brazil). */
     number: text(30),
+    /** The building within the house number, where forms ask for it apart (корпус, строение). */
+    building: text(30),
     /** The apartment, suite, floor or building: Complemento, 建物名・部屋番号. */
     unit: text(200),
     area: text(200),

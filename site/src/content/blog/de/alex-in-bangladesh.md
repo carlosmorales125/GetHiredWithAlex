@@ -69,7 +69,7 @@ Wenn Sie in Bangladesch leben und Ihnen etwas falsch vorkommt, etwa ein Feld, da
 
 ## Wie es weitergeht
 
-Bangladesch ist nach den USA, Indien, Japan, Brasilien, Ägypten, Indonesien, Vietnam und Pakistan das neunte Land, das Alex unterstützt. Jedes neue Land kommt mit einer eigenen Version, recherchiert aus eigenen Quellen und hier im Blog angekündigt. Weitere Länder folgen.
+Bangladesch ist nach den USA, Indien, Japan, Brasilien, Ägypten, Indonesien, Vietnam und Pakistan das neunte Land, das Alex unterstützt. Jedes neue Land wird aus eigenen Quellen recherchiert und hier im Blog angekündigt. Weitere Länder folgen.
 
 ## Kurz gesagt
 

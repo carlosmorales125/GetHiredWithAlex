@@ -69,7 +69,7 @@ Nếu bạn sống ở Bangladesh và thấy điều gì đó không đúng, ch�
 
 ## Tiếp theo
 
-Bangladesh là quốc gia thứ chín Alex hỗ trợ, sau Hoa Kỳ, Ấn Độ, Nhật Bản, Brazil, Ai Cập, Indonesia, Việt Nam và Pakistan. Mỗi quốc gia mới đến trong một bản phát hành riêng, được tìm hiểu từ nguồn riêng của quốc gia đó và được thông báo tại blog này. Sẽ còn thêm nhiều quốc gia nữa.
+Bangladesh là quốc gia thứ chín Alex hỗ trợ, sau Hoa Kỳ, Ấn Độ, Nhật Bản, Brazil, Ai Cập, Indonesia, Việt Nam và Pakistan. Mỗi quốc gia mới được nghiên cứu từ nguồn riêng và được thông báo tại blog này. Sẽ còn thêm nhiều quốc gia nữa.
 
 ## Tóm lại
 

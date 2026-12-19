@@ -157,6 +157,7 @@
   "field": {
     "person": {
       "firstName": "Prénom",
+      "middleName": "Deuxième prénom ou patronyme",
       "lastName": "Nom",
       "firstNameReading": "Prénom (prononciation)",
       "lastNameReading": "Nom (prononciation)",
@@ -174,7 +175,9 @@
     },
     "address": {
       "street": "Adresse",
+      "streetOnly": "Rue",
       "number": "Numéro",
+      "building": "Bâtiment (korpus ou stroenie)",
       "unit": "Appartement, étage, etc.",
       "area": {
         "neighborhood": "Quartier",

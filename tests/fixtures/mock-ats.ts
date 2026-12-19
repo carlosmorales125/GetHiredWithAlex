@@ -294,6 +294,116 @@ const SINGAPOREAN_FIELDS = [
   fieldset('Referee details', [text('refEmail', 'E-mail', 'email')]),
 ];
 
+/**
+ * A Russian employer's one-page form, in Russian: ФИО and the patronymic, the registration
+ * address (прописка) apart from where the person lives, which comes in parts with the house,
+ * building (корпус) and flat, the ID numbers and the questions Russian questionnaires ask, and the
+ * pay wanted.
+ */
+const RUSSIAN_FIELDS = [
+  text('fio', 'ФИО', 'text', true),
+  text('otchestvo', 'Отчество'),
+  text('email', 'Электронная почта', 'email', true),
+  text('mobile', 'Сотовый телефон', 'tel'),
+  text('registration', 'Адрес регистрации'),
+  fieldset('Фактический адрес', [
+    text('index', 'Индекс'),
+    text('city', 'Город'),
+    text('street', 'Улица'),
+    text('house', 'Дом'),
+    text('building', 'Корпус'),
+    text('flat', 'Квартира'),
+  ]),
+  text('snils', 'СНИЛС'),
+  text('inn', 'ИНН'),
+  text('passport', 'Серия и номер паспорта'),
+  text('dob', 'Дата рождения', 'date'),
+  select('citizenship', 'Гражданство', ['Российская Федерация', 'Другое']),
+  select('marital', 'Семейное положение', ['Холост / не замужем', 'Женат / замужем', 'Другое']),
+  select('record', 'Наличие судимости', ['Нет', 'Да']),
+  text('salary', 'Желаемая зарплата'),
+];
+
+/**
+ * A Belarusian employer's one-page form, in Russian: ФИО and the patronymic, the registration
+ * address apart from where the person lives, which comes in parts with the region, the
+ * identification number and passport, and the questions Russian-language questionnaires ask.
+ */
+const BELARUSIAN_FIELDS = [
+  text('fio', 'ФИО', 'text', true),
+  text('otchestvo', 'Отчество'),
+  text('email', 'Электронная почта', 'email', true),
+  text('mobile', 'Мобильный телефон', 'tel'),
+  text('registration', 'Адрес регистрации'),
+  fieldset('Фактический адрес', [
+    text('index', 'Индекс'),
+    text('region', 'Область'),
+    text('city', 'Город'),
+    text('street', 'Улица'),
+    text('house', 'Дом'),
+    text('flat', 'Квартира'),
+  ]),
+  text('idNumber', 'Идентификационный номер'),
+  text('passport', 'Серия и номер паспорта'),
+  text('dob', 'Дата рождения', 'date'),
+  select('citizenship', 'Гражданство', ['Республика Беларусь', 'Другое']),
+  select('marital', 'Семейное положение', ['Холост / не замужем', 'Женат / замужем', 'Другое']),
+  text('salary', 'Желаемая зарплата'),
+];
+
+/**
+ * A Kazakh employer's one-page form, in Russian: ФИО and the patronymic, the address by
+ * registration (прописка) apart from where the person lives, which comes in parts with the
+ * region, the ИИН and identity card, and the questions Russian-language questionnaires ask.
+ */
+const KAZAKH_FIELDS = [
+  text('fio', 'ФИО', 'text', true),
+  text('otchestvo', 'Отчество'),
+  text('email', 'Электронная почта', 'email', true),
+  text('mobile', 'Мобильный телефон', 'tel'),
+  text('registration', 'Адрес прописки'),
+  fieldset('Фактический адрес', [
+    text('index', 'Почтовый индекс'),
+    text('region', 'Область'),
+    text('city', 'Город'),
+    text('street', 'Улица'),
+    text('house', 'Дом'),
+    text('flat', 'Квартира'),
+  ]),
+  text('iin', 'ИИН'),
+  text('idCard', 'Номер удостоверения личности'),
+  text('dob', 'Дата рождения', 'date'),
+  select('nationality', 'Национальность', ['Казах', 'Русский', 'Другое']),
+  select('marital', 'Семейное положение', ['Холост / не замужем', 'Женат / замужем', 'Другое']),
+  text('salary', 'Желаемая зарплата'),
+];
+
+/**
+ * A Kyrgyz employer's one-page form, in Russian: ФИО and the patronymic, the address by
+ * registration apart from where the person lives, which comes in parts, the ПИН and passport,
+ * and the questions Russian-language questionnaires ask.
+ */
+const KYRGYZ_FIELDS = [
+  text('fio', 'ФИО', 'text', true),
+  text('otchestvo', 'Отчество'),
+  text('email', 'Электронная почта', 'email', true),
+  text('mobile', 'Мобильный телефон', 'tel'),
+  text('registration', 'Адрес по прописке'),
+  fieldset('Фактический адрес', [
+    text('index', 'Индекс'),
+    text('city', 'Город'),
+    text('street', 'Улица'),
+    text('house', 'Дом'),
+    text('flat', 'Квартира'),
+  ]),
+  text('pin', 'ПИН'),
+  text('passport', 'Номер паспорта'),
+  text('dob', 'Дата рождения', 'date'),
+  select('citizenship', 'Гражданство', ['Кыргызская Республика', 'Другое']),
+  select('marital', 'Семейное положение', ['Холост / не замужем', 'Женат / замужем', 'Другое']),
+  text('salary', 'Желаемая зарплата'),
+];
+
 /** The one-page forms of employers in other countries, at `/<code>/apply`. */
 const COUNTRY_FORMS = {
   in: {
@@ -367,6 +477,34 @@ const COUNTRY_FORMS = {
     fields: SINGAPOREAN_FIELDS,
     submit: 'Submit',
   },
+  ru: {
+    lang: 'ru',
+    title: 'Отклик – Acme Russia',
+    heading: 'Старший инженер',
+    fields: RUSSIAN_FIELDS,
+    submit: 'Отправить',
+  },
+  by: {
+    lang: 'ru',
+    title: 'Отклик – Acme Belarus',
+    heading: 'Старший инженер',
+    fields: BELARUSIAN_FIELDS,
+    submit: 'Отправить',
+  },
+  kz: {
+    lang: 'ru',
+    title: 'Отклик – Acme Kazakhstan',
+    heading: 'Старший инженер',
+    fields: KAZAKH_FIELDS,
+    submit: 'Отправить',
+  },
+  kg: {
+    lang: 'ru',
+    title: 'Отклик – Acme Kyrgyzstan',
+    heading: 'Старший инженер',
+    fields: KYRGYZ_FIELDS,
+    submit: 'Отправить',
+  },
 };
 
 /** A form's writing direction: right to left only where the form says so. */
@@ -406,7 +544,7 @@ export async function startMockAts() {
     submitted: false,
     /** Every path asked for. */
     hits: [] as string[],
-    /** Each country's form (`in`, `jp`, `br`, `eg`, `id`, `vn`, `pk`, `bd`, `cn`, `sg`) as it is in the browser now, sent by the page as it changes. */
+    /** Each country's form (`in`, `jp`, `br`, `eg`, `id`, `vn`, `pk`, `bd`, `cn`, `sg`, `ru`, `by`, `kz`, `kg`) as it is in the browser now, sent by the page as it changes. */
     forms: {
       in: {},
       jp: {},
@@ -418,6 +556,10 @@ export async function startMockAts() {
       bd: {},
       cn: {},
       sg: {},
+      ru: {},
+      by: {},
+      kz: {},
+      kg: {},
     } as Record<keyof typeof COUNTRY_FORMS, Record<string, string>>,
   };
   const send = (response: ServerResponse, html: string, status = 200) => {
@@ -589,7 +731,40 @@ export async function startMockAts() {
           ),
         );
       }
-      const form = /^\/(in|jp|br|eg|id|vn|pk|bd|cn|sg)\/(apply|state)$/.exec(path);
+      if (path === '/ru/jobs/1') {
+        return send(
+          response,
+          page(
+            'Senior Engineer – Acme Russia',
+            '<h1>Senior Engineer</h1><p>Acme Russia, Moscow. As a Senior Engineer, you build our freight platform.</p>' +
+              '<h2>What you bring</h2><ul><li>Five or more years of backend development in Python or Go.</li>' +
+              '<li>Experience with Kubernetes, PostgreSQL and message queues.</li></ul>' +
+              '<a href="/ru/apply">Apply for this job</a>',
+          ),
+        );
+      }
+      // Belarus, Kazakhstan and Kyrgyzstan: the same posting, in each country's capital.
+      const posting = /^\/(by|kz|kg)\/jobs\/1$/.exec(path);
+      if (posting) {
+        const [country, city] = (
+          {
+            by: ['Belarus', 'Minsk'],
+            kz: ['Kazakhstan', 'Almaty'],
+            kg: ['Kyrgyzstan', 'Bishkek'],
+          } as const
+        )[posting[1] as 'by' | 'kz' | 'kg'];
+        return send(
+          response,
+          page(
+            `Senior Engineer – Acme ${country}`,
+            `<h1>Senior Engineer</h1><p>Acme ${country}, ${city}. As a Senior Engineer, you build our freight platform.</p>` +
+              '<h2>What you bring</h2><ul><li>Five or more years of backend development in Python or Go.</li>' +
+              '<li>Experience with Kubernetes, PostgreSQL and message queues.</li></ul>' +
+              `<a href="/${posting[1]}/apply">Apply for this job</a>`,
+          ),
+        );
+      }
+      const form = /^\/(in|jp|br|eg|id|vn|pk|bd|cn|sg|ru|by|kz|kg)\/(apply|state)$/.exec(path);
       if (form) {
         const country = COUNTRY_FORMS[form[1] as keyof typeof COUNTRY_FORMS];
         if (form[2] === 'state') {

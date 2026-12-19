@@ -24,17 +24,24 @@ type Source = z.infer<typeof personalSourceSchema>;
 interface Options {
   database: AlexDatabase;
   onChange: () => void;
+  /** The person's home country, whose phones a saved phone answer may be. */
+  homeCountry?: () => string | null;
 }
 
 /**
  * Whether an item holds something Alex never keeps, such as an ID number in a custom field, or
  * answers any country's sensitive question, such as religion or a parent's name.
  */
-function forbidden(kind: PersonalKind, data: PersonalData): boolean {
+function forbidden(
+  kind: PersonalKind,
+  data: PersonalData,
+  homeCountry: string | null = null,
+): boolean {
   if (kind === 'custom' || kind === 'answer') {
     const { question, answer } = data as PersonalData<'custom'>;
     return (
-      isNeverKept(question, answer) ||
+      // A phone saved as an answer ("WhatsApp") in the home country's shape is a phone.
+      isNeverKept(question, answer, { countries: [homeCountry] }) ||
       isSensitiveLabel(question) ||
       namesReservation(question, answer)
     );
@@ -98,7 +105,8 @@ export class PersonalDataService {
     source: Source = 'typed',
   ): PersonalResult {
     const data = personalKinds[input.kind].parse(input.data);
-    if (forbidden(input.kind, data)) return { ok: false, problem: 'forbidden' };
+    if (forbidden(input.kind, data, this.options.homeCountry?.() ?? null))
+      return { ok: false, problem: 'forbidden' };
     const existing = this.list(input.kind);
     const same = sameSingle(input.kind, data, existing);
     if (same) return this.update(same.id, data);
@@ -130,7 +138,8 @@ export class PersonalDataService {
     if (!row) return { ok: false, problem: 'not_found' };
     const kind = row.kind as PersonalKind;
     const data = personalKinds[kind].parse(given);
-    if (forbidden(kind, data)) return { ok: false, problem: 'forbidden' };
+    if (forbidden(kind, data, this.options.homeCountry?.() ?? null))
+      return { ok: false, problem: 'forbidden' };
     // One address per mark, as `add` keeps them.
     const other = sameSingle(kind, data, this.list(kind));
     if (kind === 'address' && other && other.id !== id) return { ok: false, problem: 'invalid' };

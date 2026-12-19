@@ -636,7 +636,6 @@ const CITIES: Record<CountryCode, string[]> = {
     'Минск',
     'Gomel',
     'Гомель',
-    'Brest',
     'Брест',
     'Grodno',
     'Гродно',

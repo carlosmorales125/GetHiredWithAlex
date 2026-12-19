@@ -11,8 +11,18 @@ export function homeCountryFor(setting: CountryCode | null, system: string): Cou
   return /^[A-Z]{2}$/.test(code) ? code : null;
 }
 
+/**
+ * Names `Intl` gives that aren't the country's official one: Kyrgyzstan is "Кыргызстан" in
+ * Russian (its constitution's Russian text), where `Intl` says "Киргизия".
+ */
+const OFFICIAL_NAMES: Partial<Record<UiLanguage, Readonly<Record<CountryCode, string>>>> = {
+  ru: { KG: 'Кыргызстан' },
+};
+
 /** A country's name in the interface language. */
 export function countryName(code: CountryCode, uiLanguage: UiLanguage): string {
+  const official = OFFICIAL_NAMES[uiLanguage]?.[code];
+  if (official) return official;
   try {
     return new Intl.DisplayNames(intlLocale(uiLanguage), { type: 'region' }).of(code) ?? code;
   } catch {

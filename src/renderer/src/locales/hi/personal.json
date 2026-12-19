@@ -157,6 +157,7 @@
   "field": {
     "person": {
       "firstName": "पहला नाम",
+      "middleName": "मध्य नाम या पितृनाम",
       "lastName": "अंतिम नाम",
       "firstNameReading": "पहला नाम (उच्चारण)",
       "lastNameReading": "अंतिम नाम (उच्चारण)",
@@ -174,7 +175,9 @@
     },
     "address": {
       "street": "सड़क का पता",
+      "streetOnly": "सड़क",
       "number": "मकान नंबर",
+      "building": "भवन (korpus या stroenie)",
       "unit": "फ़्लैट, मंज़िल आदि",
       "area": {
         "neighborhood": "मोहल्ला",

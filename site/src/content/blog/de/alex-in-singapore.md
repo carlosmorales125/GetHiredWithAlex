@@ -72,7 +72,7 @@ Wenn Sie in Singapur leben und Ihnen etwas falsch vorkommt, etwa ein Feld, das A
 
 ## Wie es weitergeht
 
-Singapur ist das elfte Land, das Alex unterstützt, nach den USA, Indien, Japan, Brasilien, Ägypten, Indonesien, Vietnam, Pakistan, Bangladesch und China. Jedes neue Land kommt als eigene Version, recherchiert aus eigenen Quellen und hier im Blog angekündigt. Weitere Länder folgen.
+Singapur ist das elfte Land, das Alex unterstützt, nach den USA, Indien, Japan, Brasilien, Ägypten, Indonesien, Vietnam, Pakistan, Bangladesch und China. Jedes neue Land wird aus eigenen Quellen recherchiert und hier im Blog angekündigt. Weitere Länder folgen.
 
 ## Kurz gesagt
 

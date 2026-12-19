@@ -65,7 +65,7 @@ Si vous vivez en Égypte et que quelque chose vous semble faux, par exemple un c
 
 ## La suite
 
-L’Égypte est le cinquième pays pris en charge par Alex, après les États-Unis, l’Inde, le Japon et le Brésil. Chaque nouveau pays arrive dans sa propre version, étudié à partir de ses propres sources et annoncé ici, sur le blog. Nous prévoyons d’ajouter ensuite l’Indonésie et le Vietnam.
+L’Égypte est le cinquième pays pris en charge par Alex, après les États-Unis, l’Inde, le Japon et le Brésil. Chaque nouveau pays est étudié à partir de ses propres sources et annoncé ici, sur le blog. Nous prévoyons d’ajouter ensuite l’Indonésie et le Vietnam.
 
 ## En bref
 

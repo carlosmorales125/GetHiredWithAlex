@@ -69,7 +69,7 @@ Se você mora no Vietnã e algo parece errado, como um campo que o Alex não rec
 
 ## O que vem por aí
 
-O Vietnã é o sétimo país com que o Alex funciona, depois dos Estados Unidos, da Índia, do Japão, do Brasil, do Egito e da Indonésia. Cada país novo chega na sua própria versão, pesquisado a partir das suas próprias fontes e anunciado aqui no blog. Outros países virão.
+O Vietnã é o sétimo país com que o Alex funciona, depois dos Estados Unidos, da Índia, do Japão, do Brasil, do Egito e da Indonésia. Cada novo país é pesquisado a partir de suas próprias fontes e anunciado aqui no blog. Outros países virão.
 
 ## Em resumo
 

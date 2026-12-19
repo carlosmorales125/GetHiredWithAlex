@@ -354,3 +354,96 @@ test('a home address marked as on the ID card needs no second form', async ({ la
       }),
     ]);
 });
+
+test('the middle name and a Russian address’s building have fields of their own', async ({
+  launch,
+}) => {
+  const { page } = await launch();
+  // The middle name is for everyone; the building follows the address's own country.
+  await page.evaluate(() => window.api.settings.set({ home_country: 'US' }));
+  await page.evaluate(() =>
+    window.api.personal.add({
+      kind: 'person',
+      data: { firstName: 'Иван', lastName: 'Иванов' },
+    } as never),
+  );
+  await page
+    .getByRole('navigation', { name: 'Main' })
+    .getByRole('button', { name: 'Your details' })
+    .click();
+  const middle = page.getByRole('textbox', { name: 'Middle name or patronymic' });
+  await expect(middle).toHaveValue('');
+  await middle.fill('Иванович');
+  await expect
+    .poll(() => page.evaluate(() => window.api.personal.list()))
+    .toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          kind: 'person',
+          data: expect.objectContaining({ middleName: 'Иванович' }),
+        }),
+      ]),
+    );
+
+  // Russian forms ask for the house, the building (корпус, строение) and the flat apart.
+  const country = page.getByRole('combobox', { name: 'Country', exact: true });
+  const building = page.getByRole('textbox', { name: 'Building (korpus or stroenie)' });
+  await country.selectOption('US');
+  await expect(building).toHaveCount(0);
+  await country.selectOption('RU');
+  await expect(page.getByRole('textbox', { name: 'House number' })).toBeVisible();
+  // With the house number apart, the street field holds the street alone.
+  await expect(page.getByRole('textbox', { name: 'Street', exact: true })).toBeVisible();
+  await building.fill('корп. 2');
+  await expect
+    .poll(() => page.evaluate(() => window.api.personal.list()))
+    .toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          kind: 'address',
+          data: expect.objectContaining({ country: 'RU', building: 'корп. 2' }),
+        }),
+      ]),
+    );
+  // Saved before, the building shows whatever the country.
+  await page.reload();
+  await page
+    .getByRole('navigation', { name: 'Main' })
+    .getByRole('button', { name: 'Your details' })
+    .click();
+  await country.selectOption('US');
+  await expect(building).toHaveValue('корп. 2');
+  for (const theme of ['light', 'dark'] as const) {
+    await showTheme(page, theme);
+    expect(await violationsOn(page), `${theme}`).toEqual([]);
+  }
+});
+
+test('the middle name and the building pass axe right to left', async ({ launch }) => {
+  const { page } = await launch({ ALEX_PSEUDO_RTL: '1' });
+  await expect.poll(() => page.evaluate(() => document.documentElement.dir)).toBe('rtl');
+  await page.evaluate(() => window.api.settings.set({ home_country: 'RU' }));
+  await page.evaluate(() =>
+    window.api.personal.add({
+      kind: 'person',
+      data: { firstName: 'Иван', middleName: 'Иванович', lastName: 'Иванов' },
+    } as never),
+  );
+  await page.evaluate(() =>
+    window.api.personal.add({
+      kind: 'address',
+      data: { street: 'ул. Ленина', number: '12', building: 'корп. 3', country: 'RU' },
+    } as never),
+  );
+  await page
+    .getByRole('navigation', { name: 'Main' })
+    .getByRole('button', { name: 'Your details' })
+    .click();
+  await expect(page.getByRole('textbox', { name: 'Middle name or patronymic' })).toHaveValue(
+    'Иванович',
+  );
+  await expect(
+    page.getByRole('textbox', { name: 'Building (korpus or stroenie)' }).first(),
+  ).toHaveValue('корп. 3');
+  expect(await violationsOn(page)).toEqual([]);
+});

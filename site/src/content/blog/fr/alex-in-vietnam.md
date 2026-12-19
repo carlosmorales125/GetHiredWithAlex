@@ -69,7 +69,7 @@ Si vous vivez au Vietnam et que quelque chose vous semble faux, par exemple un c
 
 ## La suite
 
-Le Vietnam est le septième pays pris en charge par Alex, après les États-Unis, l’Inde, le Japon, le Brésil, l’Égypte et l’Indonésie. Chaque nouveau pays arrive dans sa propre version, étudié à partir de ses propres sources et annoncé ici, sur le blog. D’autres pays suivront.
+Le Vietnam est le septième pays pris en charge par Alex, après les États-Unis, l’Inde, le Japon, le Brésil, l’Égypte et l’Indonésie. Chaque nouveau pays est étudié à partir de ses propres sources et annoncé ici, sur le blog. D’autres pays suivront.
 
 ## En bref
 

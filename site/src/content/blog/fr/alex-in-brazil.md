@@ -68,7 +68,7 @@ Si vous vivez au Brésil et que quelque chose vous semble faux, par exemple un c
 
 ## La suite
 
-Le Brésil est le quatrième pays pris en charge par Alex, après les États-Unis, l’Inde et le Japon. Chaque nouveau pays arrive dans sa propre version, étudié à partir de ses propres sources et annoncé ici, sur le blog. Nous prévoyons d’ajouter ensuite l’Égypte, l’Indonésie et le Vietnam.
+Le Brésil est le quatrième pays pris en charge par Alex, après les États-Unis, l’Inde et le Japon. Chaque nouveau pays est étudié à partir de ses propres sources et annoncé ici, sur le blog. Nous prévoyons d’ajouter ensuite l’Égypte, l’Indonésie et le Vietnam.
 
 ## En bref
 

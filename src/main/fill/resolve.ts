@@ -1,14 +1,15 @@
 import type { LanguageCode } from '@shared/languages';
 import { COUNTRY_PACKS, type CountryCode, type CountryPack } from '@shared/countries';
 import { familyFirst, orderedName, toHiragana, toKatakana } from '@shared/countries/person-name';
-import { ADDRESS_COUNTRIES, addressLayout } from '@shared/countries/address';
-import { addressLine, streetAndNumber } from '@shared/countries/address-line';
+import { ADDRESS_COUNTRIES, addressLayout, regionIn } from '@shared/countries/address';
+import { addressLine, houseNumber, streetAndNumber } from '@shared/countries/address-line';
 import { countryName } from '@shared/countries/home';
 import { countryCodeOf } from '@shared/countries/names';
 import type { PersonalData, PersonalItem, PersonalKind, SavedAnswer } from '@shared/personal';
 import { normalizeQuestion } from '../services/answer-bank-service';
 import { yearsFromJobs, YEARS_RULE } from '../personal/years';
 import {
+  asksInitial,
   asksLatinName,
   asksNumberToo,
   asksRegisteredAddress,
@@ -18,6 +19,7 @@ import {
   labelKey,
   MODEL_KEYS,
   namesDistrict,
+  nameParts,
   namesHouseNumber,
   namesOtherParty,
   namesThing,
@@ -101,16 +103,17 @@ export interface Profile {
 /** The parts of an address a page asks for in fields of their own. */
 export interface PageParts {
   streetNumber: boolean;
+  /** The building (корпус, строение); a page without the field reads it as false. */
+  building?: boolean;
   unit: boolean;
 }
 
 /** Every way a page may ask for the parts of an address, for checking a value without the page. */
-export const ALL_PAGE_PARTS: readonly PageParts[] = [
-  { streetNumber: false, unit: false },
-  { streetNumber: true, unit: false },
-  { streetNumber: false, unit: true },
-  { streetNumber: true, unit: true },
-];
+export const ALL_PAGE_PARTS: readonly PageParts[] = [false, true].flatMap((streetNumber) =>
+  [false, true].flatMap((building) =>
+    [false, true].map((unit) => ({ streetNumber, building, unit })),
+  ),
+);
 
 type Of<K extends PersonalKind> = PersonalItem & { data: PersonalData<K> };
 type YesNo = 'yes' | 'no';
@@ -221,10 +224,12 @@ function streetLine(
   language: LanguageCode,
   page: PageParts | undefined,
 ): string {
-  if (namesHouseNumber(label, language)) return streetAndNumber(address);
+  if (namesHouseNumber(label, language)) return streetAndNumber(address, language);
   const whole = asksWholeAddress(label) || asksNumberToo(label, language);
   if (!whole || !address.number.trim()) return address.street;
-  const line = page?.streetNumber ? address.street.trim() : streetAndNumber(address);
+  const line = page?.streetNumber
+    ? address.street.trim()
+    : streetAndNumber(page?.building ? { ...address, building: '' } : address, language);
   const unit = page?.unit ? '' : address.unit.trim();
   const joiner = countryCodeOf(address.country) === 'JP' ? ' ' : ', ';
   return [line, unit].filter(Boolean).join(joiner);
@@ -234,6 +239,7 @@ function streetLine(
 const ADDRESS_PART_FIELDS: ReadonlySet<FieldKey> = new Set([
   'street',
   'streetNumber',
+  'building',
   'unit',
   'area',
   'city',
@@ -285,18 +291,49 @@ function lookUp(
       return text(nameIn(person?.data.firstName), person);
     case 'lastName':
       return text(nameIn(person?.data.lastName), person);
-    case 'fullName':
+    case 'middleName': {
+      // "Middle initial", "M.I.": its first letter only.
+      const middle = person?.data.middleName.trim() ?? '';
+      return text(nameIn(asksInitial(label) ? [...middle].slice(0, 1).join('') : middle), person);
+    }
+    case 'fullName': {
+      // The whole name, with the middle name or patronymic: "Иванов Иван Иванович" (ФИО),
+      // "Jane Marie Doe". A label that names the parts gets them in its own order, and the
+      // patronymic only when it names it too: "Имя и фамилия" is "Иван Иванов", "Имя и отчество"
+      // is "Иван Иванович".
+      const parts = nameParts(label, language);
+      const first = person?.data.firstName ?? '';
+      const last = person?.data.lastName ?? '';
+      const middle = person?.data.middleName.trim() ?? '';
+      if (parts?.includes('middle')) {
+        const of = {
+          given: first,
+          family: last,
+          middle: asksInitial(label) ? [...middle].slice(0, 1).join('') : middle,
+        };
+        return text(
+          nameIn(
+            parts
+              .map((part) => of[part].trim())
+              .filter(Boolean)
+              .join(' '),
+          ),
+          person,
+        );
+      }
       return text(
         nameIn(
           orderedName(
-            person?.data.firstName ?? '',
-            person?.data.lastName ?? '',
-            namesFamilyFirst(),
+            first,
+            last,
+            parts ? parts.indexOf('family') < parts.indexOf('given') : namesFamilyFirst(),
             language,
+            parts ? '' : middle,
           ),
         ),
         person,
       );
+    }
     case 'firstNameReading':
       return text(readingFor(person?.data.firstNameReading ?? '', label), person);
     case 'lastNameReading':
@@ -330,20 +367,33 @@ function lookUp(
         : null;
     // Only from their own fields: a number is never taken out of the street.
     case 'streetNumber':
-      return text(address?.data.number, address);
+      // With the building, unless the page asks for it in a field of its own: "12, корп. 3".
+      return text(
+        profile.page?.building
+          ? address?.data.number
+          : address && houseNumber(address.data, language),
+        address,
+      );
+    case 'building':
+      return text(address?.data.building, address);
     case 'unit':
       return text(address?.data.unit, address);
     case 'registeredAddress': {
       // Only an address the person marked as the one on their ID card; never another one.
       const registered = ofKind(items, 'address').find(({ data }) => data.registered);
-      return registered ? text(addressLine(registered.data), registered) : null;
+      return registered ? text(addressLine(registered.data, language), registered) : null;
     }
     case 'area':
       return text(address?.data.area, address);
     case 'city':
       return text(address?.data.city, address);
     case 'region':
-      return text(address?.data.region, address);
+      // On a Russian form in Belarus or Kazakhstan, the region's Russian name.
+      return text(
+        address &&
+          regionIn(countryCodeOf(address.data.country) ?? '', address.data.region, language),
+        address,
+      );
     case 'postalCode':
       return text(address?.data.postalCode, address);
     case 'country':
@@ -431,7 +481,17 @@ const NOW_OR_BEFORE: Record<LanguageCode, readonly string[]> = {
   'pt-PT': ['atual', 'actual', 'anterior', 'último'],
   id: ['saat ini', 'sekarang', 'terakhir'],
   vi: ['hiện tại', 'hiện nay', 'trước đây'],
-  ru: ['текущая', 'текущий', 'текущей', 'нынешняя', 'предыдущая', 'последняя'],
+  ru: [
+    'текущая',
+    'текущий',
+    'текущей',
+    'нынешняя',
+    'предыдущая',
+    'последняя',
+    'последнем',
+    'предыдущем',
+    'прежняя',
+  ],
   ar: ['الحالي', 'الحالية', 'السابق', 'السابقة', 'الأخير'],
   arz: ['الحالي', 'الحالية', 'السابق', 'السابقة', 'الأخير'],
   ur: ['موجودہ', 'حالیہ', 'سابقہ', 'پچھلی'],
@@ -595,13 +655,34 @@ function fit(
 const EEO_KEYS: ReadonlySet<FieldKey> = new Set(['gender', 'ethnicity', 'disability', 'veteran']);
 
 /**
+ * The countries whose phones a phone field's answer may be: the job's, and the person's own as
+ * Your details gives it (the name's and the addresses' countries, as ISO codes).
+ */
+export function phoneCountries(
+  items: readonly PersonalItem[],
+  jobCountry: CountryCode | null | undefined,
+): CountryCode[] {
+  const own = items.flatMap((entry) => {
+    if (entry.kind !== 'person' && entry.kind !== 'address') return [];
+    const { country } = entry.data as { country?: unknown };
+    return typeof country === 'string' ? [countryCodeOf(country)] : [];
+  });
+  return [...new Set([jobCountry ?? null, ...own])].filter((code) => code !== null);
+}
+
+/**
  * Whether a saved question and answer is one Alex would refuse to keep now: a sensitive question,
  * an ID number or a reservation category. Rows saved before these rules are never used to fill.
+ * `countries` are the job's and the person's own, so their phones saved as answers stay usable.
  */
-export function unusableAnswer(question: string, answer: string): boolean {
+export function unusableAnswer(
+  question: string,
+  answer: string,
+  countries: readonly (CountryCode | null | undefined)[] = [],
+): boolean {
   return (
     isSensitiveLabel(question) ||
-    isNeverKept(question, answer) ||
+    isNeverKept(question, answer, { countries }) ||
     namesReservation(question, answer)
   );
 }
@@ -720,7 +801,8 @@ export function resolveField(field: FormField, profile: Profile, placed?: Placem
   }
 
   const found = profile.bank(field.label);
-  const saved = found && !unusableAnswer(found.question, found.answer) ? found : null;
+  const countries = phoneCountries(items, profile.jobCountry);
+  const saved = found && !unusableAnswer(found.question, found.answer, countries) ? found : null;
   if (saved) {
     const answer: Found = {
       kind: 'text',
@@ -736,7 +818,7 @@ export function resolveField(field: FormField, profile: Profile, placed?: Placem
     ({ data }) =>
       data.answer.trim() &&
       normalizeQuestion(data.question) === question &&
-      !unusableAnswer(data.question, data.answer),
+      !unusableAnswer(data.question, data.answer, countries),
   );
   if (own)
     return fit(

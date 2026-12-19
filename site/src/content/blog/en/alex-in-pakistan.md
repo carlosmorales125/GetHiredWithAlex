@@ -65,7 +65,7 @@ If you live in Pakistan and something looks wrong, such as a field Alex doesn't 
 
 ## What's next
 
-Pakistan is the eighth country Alex supports, after the United States, India, Japan, Brazil, Egypt, Indonesia and Vietnam. Each new country comes as its own release, researched from its own sources and announced here on the blog. More countries will follow.
+Pakistan is the eighth country Alex supports, after the United States, India, Japan, Brazil, Egypt, Indonesia and Vietnam. Each new country is researched from its own sources and announced here on the blog. More countries will follow.
 
 ## In short
 

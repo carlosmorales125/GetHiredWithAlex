@@ -69,7 +69,7 @@ Si vives en Bangladés y algo no te parece correcto, como un campo que Alex no r
 
 ## Qué viene ahora
 
-Bangladés es el noveno país con el que funciona Alex, después de Estados Unidos, India, Japón, Brasil, Egipto, Indonesia, Vietnam y Pakistán. Cada país nuevo llega en su propia versión, investigado con sus propias fuentes y anunciado aquí en el blog. Vendrán más países.
+Bangladés es el noveno país con el que funciona Alex, después de Estados Unidos, India, Japón, Brasil, Egipto, Indonesia, Vietnam y Pakistán. Cada nuevo país se investiga a partir de sus propias fuentes y se anuncia aquí en el blog. Vendrán más países.
 
 ## En resumen
 

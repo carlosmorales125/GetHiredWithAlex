@@ -33,7 +33,14 @@ const toAnswer = (row: Row): SavedAnswer => ({
 
 /** Answers to questions from earlier applications, for the next form that asks the same. */
 export class AnswerBankService {
-  constructor(private readonly options: { database: AlexDatabase; onChange: () => void }) {}
+  constructor(
+    private readonly options: {
+      database: AlexDatabase;
+      onChange: () => void;
+      /** The person's home country, whose phones a saved phone answer may be. */
+      homeCountry?: () => string | null;
+    },
+  ) {}
 
   list(): SavedAnswer[] {
     return this.options.database.db
@@ -48,7 +55,9 @@ export class AnswerBankService {
   save(given: unknown, source: SavedAnswer['source'] = 'user'): string {
     const input = answerInputSchema.parse(given);
     if (
-      isNeverKept(input.question, input.answer) ||
+      isNeverKept(input.question, input.answer, {
+        countries: [this.options.homeCountry?.() ?? null],
+      }) ||
       isSensitiveLabel(input.question) ||
       namesReservation(input.question, input.answer)
     )

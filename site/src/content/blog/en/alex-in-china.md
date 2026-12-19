@@ -68,7 +68,7 @@ If you live in China and something looks wrong, such as a field Alex doesn't rec
 
 ## What's next
 
-China is the tenth country Alex supports, after the United States, India, Japan, Brazil, Egypt, Indonesia, Vietnam, Pakistan and Bangladesh. Each new country comes as its own release, researched from its own sources and announced here on the blog. More countries will follow.
+China is the tenth country Alex supports, after the United States, India, Japan, Brazil, Egypt, Indonesia, Vietnam, Pakistan and Bangladesh. Each new country is researched from its own sources and announced here on the blog. More countries will follow.
 
 ## In short
 

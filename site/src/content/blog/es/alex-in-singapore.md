@@ -72,10 +72,10 @@ Si vives en Singapur y algo no parece correcto, como un campo que Alex no recono
 
 ## Lo que viene
 
-Singapur es el undécimo país con el que funciona Alex, después de Estados Unidos, India, Japón, Brasil, Egipto, Indonesia, Vietnam, Pakistán, Bangladés y China. Cada nuevo país llega en su propia versión, investigado a partir de sus propias fuentes y anunciado aquí en el blog. Vendrán más países.
+Singapur es el undécimo país con el que funciona Alex, después de Estados Unidos, India, Japón, Brasil, Egipto, Indonesia, Vietnam, Pakistán, Bangladés y China. Cada nuevo país se investiga a partir de sus propias fuentes y se anuncia aquí en el blog. Vendrán más países.
 
 ## En resumen
 
 Alex ahora rellena los formularios de solicitud de empleo de Singapur con tu nombre, tu correo electrónico, tu número de móvil, tu dirección como número de bloque o de casa, calle, unidad y código postal, y el salario que quieres, en inglés o en chino. Deja en tus manos tu NRIC, tu FIN y otros números de identificación, tu raza, tu religión, tu situación de residencia o de permiso de trabajo, el servicio nacional, tu familia, tu salud, tu foto, tus contactos de emergencia y tu fecha de nacimiento, y nunca guarda tus números de identificación ni tu fecha de nacimiento. Sigue sin hacer clic nunca en el botón de envío.
 
-[Descarga Alex](/download) para probarlo en tu próxima solicitud en Singapur, y lee cómo Alex guarda tus datos en tu computadora en la [página de privacidad por diseño](/privacy-by-design).
+[Descarga Alex](/download) para tu próxima solicitud en Singapur, y lee cómo Alex guarda tus datos en tu computadora en la [página de privacidad por diseño](/privacy-by-design).

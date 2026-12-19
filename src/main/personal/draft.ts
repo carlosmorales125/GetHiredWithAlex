@@ -121,6 +121,109 @@ const KEPT_ELSEWHERE: ReadonlySet<FieldKey> = new Set([
   'sponsorship',
 ]);
 
+/** A date written with numbers: 01.01.1990, 1990-01-01, 15/03/1988. */
+const DATE = /(?<!\d)(?:\d{1,2}[./-]\d{1,2}[./-]\d{2,4}|\d{4}[./-]\d{1,2}[./-]\d{1,2})(?!\d)/;
+/** Seven digits or more in a row, or letters and six digits or more in one code (AB1234567). */
+const ID_LIKE = /\d{7,}|(?<![\p{L}\p{N}])\p{L}{1,3}\d{6,}(?![\p{L}\p{N}])/u;
+/** A year and nothing else but a word for "year": 1990, 1990 г., 1990 года, 1990 жылы. */
+const BARE_YEAR =
+  /^\s*(?:19|20)\d{2}\s*(?:г\.?|год[ау]?|гг\.?|ж\.?|жыл\p{L}*|гад[ауы]?|годзе)?\s*$/iu;
+/**
+ * Beginnings of month names, in Russian, Kazakh, Kyrgyz (also the old names) and Belarusian:
+ * with a number beside them they are a date (15 января 1990, 1990 жылғы 15 қаңтар).
+ */
+const MONTHS = [
+  'январ',
+  'феврал',
+  'март',
+  'апрел',
+  'мая',
+  'май',
+  'июн',
+  'июл',
+  'август',
+  'сентябр',
+  'октябр',
+  'ноябр',
+  'декабр',
+  'қаңтар',
+  'ақпан',
+  'наурыз',
+  'сәуір',
+  'мамыр',
+  'маусым',
+  'шілде',
+  'тамыз',
+  'қыркүйек',
+  'қазан',
+  'қараша',
+  'желтоқсан',
+  'үчтүн айы',
+  'бирдин айы',
+  'жалган куран',
+  'чын куран',
+  'бугу',
+  'кулжа',
+  'теке',
+  'баш оона',
+  'аяк оона',
+  'тогуздун айы',
+  'жетинин айы',
+  'бештин айы',
+  'студзен',
+  'люты',
+  'лютага',
+  'сакавік',
+  'красавік',
+  'травен',
+  'траўн',
+  'чэрвен',
+
+  'ліпен',
+  'ліпн',
+  'жнівен',
+  'жніўн',
+  'верасен',
+  'верасн',
+  'кастрычнік',
+  'лістапад',
+  'снежан',
+  'снежн',
+];
+const MONTH = new RegExp(`(?<![\\p{L}])(?:${MONTHS.join('|')})`, 'iu');
+
+/**
+ * A safety net for forms in a language Alex reads as another, such as Kazakh, Kyrgyz or
+ * Belarusian read as Russian: under a Cyrillic label Alex doesn't know, an answer that looks like a
+ * date (also a bare year, or a number beside a month's name) or an ID number is never kept, since
+ * it may be a date of birth or a document's number in words Alex has no list for. Only Cyrillic
+ * labels: a start date under "When can you start?" is still kept. The cost: such an answer to a
+ * Russian question ("Когда готовы приступить?" = 01.02.2027) is asked again the next time.
+ */
+function unknownCyrillicDateOrId(label: string, answer: string): boolean {
+  if (!/\p{Script=Cyrillic}/u.test(label)) return false;
+  const value = answer.replace(/[\s-](?=\d)/g, '');
+  return (
+    DATE.test(answer) ||
+    ID_LIKE.test(value) ||
+    BARE_YEAR.test(answer) ||
+    (/\d/.test(answer) && MONTH.test(answer))
+  );
+}
+
+/** Letters Kazakh, Kyrgyz or Belarusian use and Russian doesn't. */
+const NOT_RUSSIAN = /[әғқңөұүһў]/iu;
+/**
+ * Whether a label is written in Kazakh, Kyrgyz or Belarusian, by their letters: one Russian
+ * doesn't use, or the і that Belarusian and Kazakh use, without what marks Ukrainian (и, ї, є,
+ * ґ beside it). Alex has lists only for their ID and sensitive questions, and their words take
+ * endings no list can hold, so an answer to a label Alex doesn't know in them is never kept:
+ * Alex still asks, and the answer isn't saved for later.
+ */
+function inUnlistedCyrillic(label: string): boolean {
+  return NOT_RUSSIAN.test(label) || (/і/iu.test(label) && !/[иїєґ]/iu.test(label));
+}
+
 /**
  * Whether the answer to a form field may be kept as one of the user's own questions. Demographic
  * answers, pay and work permits (citizenship, residency and work pass status too) are kept only in
@@ -132,6 +235,8 @@ export function mayKeep(label: string, answer?: string): boolean {
   const key = knownField(label);
   return (
     !(key && KEPT_ELSEWHERE.has(key)) &&
+    !(key === null && inUnlistedCyrillic(label)) &&
+    !(answer !== undefined && key === null && unknownCyrillicDateOrId(label, answer)) &&
     !asksPermitStatus(label) &&
     !isNeverKept(label, label) &&
     !isSensitiveLabel(label) &&

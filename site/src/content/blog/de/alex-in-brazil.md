@@ -68,7 +68,7 @@ Wenn Sie in Brasilien leben und Ihnen etwas falsch vorkommt, etwa ein Feld, das 
 
 ## Wie es weitergeht
 
-Brasilien ist nach den USA, Indien und Japan das vierte Land, das Alex unterstützt. Jedes neue Land kommt mit einer eigenen Version, recherchiert aus eigenen Quellen und hier im Blog angekündigt. Als Nächstes planen wir Ägypten, Indonesien und Vietnam.
+Brasilien ist nach den USA, Indien und Japan das vierte Land, das Alex unterstützt. Jedes neue Land wird aus eigenen Quellen recherchiert und hier im Blog angekündigt. Als Nächstes planen wir Ägypten, Indonesien und Vietnam.
 
 ## Kurz gesagt
 

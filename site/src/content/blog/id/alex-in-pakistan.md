@@ -69,7 +69,7 @@ Jika Anda tinggal di Pakistan dan ada yang terlihat salah, misalnya kolom yang t
 
 ## Berikutnya
 
-Pakistan adalah negara kedelapan yang didukung Alex, setelah Amerika Serikat, India, Jepang, Brasil, Mesir, Indonesia, dan Vietnam. Setiap negara baru hadir sebagai rilis tersendiri, diteliti dari sumbernya sendiri, dan diumumkan di blog ini. Negara lain akan menyusul.
+Pakistan adalah negara kedelapan yang didukung Alex, setelah Amerika Serikat, India, Jepang, Brasil, Mesir, Indonesia, dan Vietnam. Setiap negara baru diteliti dari sumbernya sendiri dan diumumkan di blog ini. Negara lain akan menyusul.
 
 ## Singkatnya
 

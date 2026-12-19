@@ -157,6 +157,7 @@
   "field": {
     "person": {
       "firstName": "নামের প্রথম অংশ",
+      "middleName": "মধ্য নাম বা পিতৃনাম",
       "lastName": "নামের শেষ অংশ",
       "firstNameReading": "নামের প্রথম অংশ (উচ্চারণ)",
       "lastNameReading": "নামের শেষ অংশ (উচ্চারণ)",
@@ -174,7 +175,9 @@
     },
     "address": {
       "street": "রাস্তার ঠিকানা",
+      "streetOnly": "রাস্তা",
       "number": "বাড়ির নম্বর",
+      "building": "ভবন (korpus বা stroenie)",
       "unit": "ফ্ল্যাট, তলা ইত্যাদি",
       "area": {
         "neighborhood": "এলাকা",

@@ -60,7 +60,7 @@ If you live in India and something looks wrong, such as a field Alex doesn't rec
 
 ## What's next
 
-India is the first country after the United States. Each new country comes as its own release, researched from its own sources and announced here on the blog. We plan to add Japan, Brazil, Egypt, Indonesia and Vietnam next, then Bangladesh and Pakistan.
+India is the first country after the United States. Each new country is researched from its own sources and announced here on the blog. We plan to add Japan, Brazil, Egypt, Indonesia and Vietnam next, then Bangladesh and Pakistan.
 
 ## In short
 

@@ -68,7 +68,7 @@ If you live in Singapore and something looks wrong, such as a field Alex doesn't
 
 ## What's next
 
-Singapore is the eleventh country Alex supports, after the United States, India, Japan, Brazil, Egypt, Indonesia, Vietnam, Pakistan, Bangladesh and China. Each new country comes as its own release, researched from its own sources and announced here on the blog. More countries will follow.
+Singapore is the eleventh country Alex supports, after the United States, India, Japan, Brazil, Egypt, Indonesia, Vietnam, Pakistan, Bangladesh and China. Each new country is researched from its own sources and announced here on the blog. More countries will follow.
 
 ## In short
 

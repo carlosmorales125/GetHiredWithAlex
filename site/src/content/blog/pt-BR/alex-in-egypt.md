@@ -65,7 +65,7 @@ Se você mora no Egito e algo parece errado, como um campo que o Alex não recon
 
 ## O que vem por aí
 
-O Egito é o quinto país com que o Alex funciona, depois dos Estados Unidos, da Índia, do Japão e do Brasil. Cada país novo chega na sua própria versão, pesquisado a partir das suas próprias fontes e anunciado aqui no blog. Planejamos adicionar em seguida Indonésia e Vietnã.
+O Egito é o quinto país com que o Alex funciona, depois dos Estados Unidos, da Índia, do Japão e do Brasil. Cada novo país é pesquisado a partir de suas próprias fontes e anunciado aqui no blog. Planejamos adicionar em seguida Indonésia e Vietnã.
 
 ## Em resumo
 

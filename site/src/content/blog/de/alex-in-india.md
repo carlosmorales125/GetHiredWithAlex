@@ -64,7 +64,7 @@ Wenn Sie in Indien leben und Ihnen etwas falsch vorkommt, etwa ein Feld, das Ale
 
 ## Wie es weitergeht
 
-Indien ist das erste Land nach den USA. Jedes neue Land kommt mit einer eigenen Version, recherchiert aus eigenen Quellen und hier im Blog angekündigt. Als Nächstes planen wir Japan, Brasilien, Ägypten, Indonesien und Vietnam, danach Bangladesch und Pakistan.
+Indien ist das erste Land nach den USA. Jedes neue Land wird aus eigenen Quellen recherchiert und hier im Blog angekündigt. Als Nächstes planen wir Japan, Brasilien, Ägypten, Indonesien und Vietnam, danach Bangladesch und Pakistan.
 
 ## Kurz gesagt
 

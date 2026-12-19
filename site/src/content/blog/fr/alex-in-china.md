@@ -72,7 +72,7 @@ Si vous vivez en Chine et que quelque chose semble faux, comme un champ qu’Ale
 
 ## La suite
 
-La Chine est le dixième pays pris en charge par Alex, après les États-Unis, l’Inde, le Japon, le Brésil, l’Égypte, l’Indonésie, le Vietnam, le Pakistan et le Bangladesh. Chaque nouveau pays arrive dans sa propre version, étudié à partir de ses propres sources et annoncé ici sur le blog. D’autres pays suivront.
+La Chine est le dixième pays pris en charge par Alex, après les États-Unis, l’Inde, le Japon, le Brésil, l’Égypte, l’Indonésie, le Vietnam, le Pakistan et le Bangladesh. Chaque nouveau pays est étudié à partir de ses propres sources et annoncé ici, sur le blog. D’autres pays suivront.
 
 ## En bref
 

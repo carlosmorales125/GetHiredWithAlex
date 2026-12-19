@@ -65,7 +65,7 @@ Jika Anda tinggal di Mesir dan ada yang terlihat salah, misalnya kolom yang tida
 
 ## Berikutnya
 
-Mesir adalah negara kelima yang didukung Alex, setelah Amerika Serikat, India, Jepang, dan Brasil. Setiap negara baru hadir dalam rilisnya sendiri, diteliti dari sumbernya sendiri, dan diumumkan di blog ini. Kami berencana menambahkan Indonesia dan Vietnam berikutnya.
+Mesir adalah negara kelima yang didukung Alex, setelah Amerika Serikat, India, Jepang, dan Brasil. Setiap negara baru diteliti dari sumbernya sendiri dan diumumkan di blog ini. Kami berencana menambahkan Indonesia dan Vietnam berikutnya.
 
 ## Singkatnya
 

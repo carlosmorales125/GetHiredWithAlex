@@ -69,7 +69,7 @@ Se você mora no Paquistão e algo parece errado, como um campo que o Alex não 
 
 ## O que vem por aí
 
-O Paquistão é o oitavo país com que o Alex funciona, depois dos Estados Unidos, Índia, Japão, Brasil, Egito, Indonésia e Vietnã. Cada país novo chega em sua própria versão, pesquisado a partir de suas próprias fontes e anunciado aqui no blog. Outros países virão.
+O Paquistão é o oitavo país com que o Alex funciona, depois dos Estados Unidos, Índia, Japão, Brasil, Egito, Indonésia e Vietnã. Cada novo país é pesquisado a partir de suas próprias fontes e anunciado aqui no blog. Outros países virão.
 
 ## Em resumo
 

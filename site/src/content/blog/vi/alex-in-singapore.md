@@ -72,7 +72,7 @@ Nếu bạn sống ở Singapore và thấy điều gì không đúng, chẳng h
 
 ## Sắp tới
 
-Singapore là quốc gia thứ mười một Alex hỗ trợ, sau Mỹ, Ấn Độ, Nhật Bản, Brazil, Ai Cập, Indonesia, Việt Nam, Pakistan, Bangladesh và Trung Quốc. Mỗi quốc gia mới ra mắt trong một bản phát hành riêng, được nghiên cứu từ nguồn riêng của quốc gia đó và được công bố tại blog này. Sẽ còn thêm các quốc gia khác.
+Singapore là quốc gia thứ mười một Alex hỗ trợ, sau Mỹ, Ấn Độ, Nhật Bản, Brazil, Ai Cập, Indonesia, Việt Nam, Pakistan, Bangladesh và Trung Quốc. Mỗi quốc gia mới được nghiên cứu từ nguồn riêng và được thông báo tại blog này. Sẽ còn thêm các quốc gia khác.
 
 ## Tóm lại
 

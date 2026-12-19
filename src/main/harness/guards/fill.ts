@@ -6,6 +6,7 @@ import {
   ALL_PAGE_PARTS,
   eeoOption,
   matchingOption,
+  phoneCountries,
   resolveField,
   unusableAnswer,
   type FillSource,
@@ -95,7 +96,9 @@ export function checkFill(fill: Fill, context: FillContext): FillCheck {
   // A yes or no choice asks no number, as `yourselfReason` reads it, so the planner and the
   // guard agree ("Do you have a valid passport?").
   const yesNo = onlyYesNo(field, language);
-  if (isNeverKept(field.label, value, { packIds: false, phones, own, yesNo }))
+  // The job's and the person's own countries, whose phones a phone field's answer may be.
+  const countries = phoneCountries(context.items, jobCountry);
+  if (isNeverKept(field.label, value, { packIds: false, phones, own, yesNo, countries }))
     return block('never_kept');
   // The country packs' ID numbers (not a yes or no choice), and sensitive questions the person
   // answers on this form, whoever the value came from.
@@ -147,7 +150,8 @@ export function checkFill(fill: Fill, context: FillContext): FillCheck {
             context.company !== undefined &&
             normalizeQuestion(saved.company) === normalizeQuestion(context.company)));
       // Never a row saved before Alex refused to keep such answers.
-      if (!forThis || unusableAnswer(saved.question, saved.answer)) return block('not_in_source');
+      if (!forThis || unusableAnswer(saved.question, saved.answer, countries))
+        return block('not_in_source');
       const fits = CHOICES.has(field.type)
         ? matchingOption(saved.answer, field.options ?? []) === value
         : same(saved.answer, value);

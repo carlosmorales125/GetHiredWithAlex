@@ -69,7 +69,7 @@ Wenn Sie in Vietnam leben und Ihnen etwas falsch vorkommt, etwa ein Feld, das Al
 
 ## Wie es weitergeht
 
-Vietnam ist nach den USA, Indien, Japan, Brasilien, Ägypten und Indonesien das siebte Land, das Alex unterstützt. Jedes neue Land kommt mit einer eigenen Version, recherchiert aus eigenen Quellen und hier im Blog angekündigt. Weitere Länder folgen.
+Vietnam ist nach den USA, Indien, Japan, Brasilien, Ägypten und Indonesien das siebte Land, das Alex unterstützt. Jedes neue Land wird aus eigenen Quellen recherchiert und hier im Blog angekündigt. Weitere Länder folgen.
 
 ## Kurz gesagt
 

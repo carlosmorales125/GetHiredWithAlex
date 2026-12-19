@@ -67,4 +67,4 @@ Eine Sache, auf die Sie bei Ollama achten sollten: Ollama bietet auch Cloud-Mode
 
 ## Probieren Sie es aus
 
-Ein Gaming-PC, der zwischen zwei Matches ungenutzt herumsteht, kann kostenlos Ihr nächstes Anschreiben schreiben. [Laden Sie Alex herunter](/download), installieren Sie Ollama oder LM Studio und probieren Sie es aus. Was Alex wohin sendet, lesen Sie genau auf der Seite [Datenschutz von Grund auf](/privacy-by-design).
+Ein Gaming-PC, der zwischen zwei Matches ungenutzt herumsteht, kann kostenlos Ihr nächstes Anschreiben schreiben. [Laden Sie Alex herunter](/download), installieren Sie Ollama oder LM Studio und probieren Sie Alex aus. Was Alex wohin sendet, lesen Sie genau auf der Seite [Datenschutz von Grund auf](/privacy-by-design).

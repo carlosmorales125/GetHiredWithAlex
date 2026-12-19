@@ -64,7 +64,7 @@ If you live in Brazil and something looks wrong, such as a field Alex doesn't re
 
 ## What's next
 
-Brazil is the fourth country Alex supports, after the United States, India and Japan. Each new country comes as its own release, researched from its own sources and announced here on the blog. We plan to add Egypt, Indonesia and Vietnam next.
+Brazil is the fourth country Alex supports, after the United States, India and Japan. Each new country is researched from its own sources and announced here on the blog. We plan to add Egypt, Indonesia and Vietnam next.
 
 ## In short
 

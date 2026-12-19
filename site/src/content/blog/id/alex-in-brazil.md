@@ -68,7 +68,7 @@ Jika Anda tinggal di Brasil dan ada yang terlihat salah, misalnya kolom yang tid
 
 ## Berikutnya
 
-Brasil adalah negara keempat yang didukung Alex, setelah Amerika Serikat, India, dan Jepang. Setiap negara baru hadir dalam rilisnya sendiri, diteliti dari sumbernya sendiri, dan diumumkan di blog ini. Kami berencana menambahkan Mesir, Indonesia, dan Vietnam berikutnya.
+Brasil adalah negara keempat yang didukung Alex, setelah Amerika Serikat, India, dan Jepang. Setiap negara baru diteliti dari sumbernya sendiri dan diumumkan di blog ini. Kami berencana menambahkan Mesir, Indonesia, dan Vietnam berikutnya.
 
 ## Singkatnya
 

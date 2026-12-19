@@ -157,6 +157,7 @@
   "field": {
     "person": {
       "firstName": "మొదటి పేరు",
+      "middleName": "మధ్య పేరు లేదా పితృనామం",
       "lastName": "ఇంటి పేరు",
       "firstNameReading": "మొదటి పేరు (ఉచ్చారణ)",
       "lastNameReading": "ఇంటి పేరు (ఉచ్చారణ)",
@@ -174,7 +175,9 @@
     },
     "address": {
       "street": "వీధి చిరునామా",
+      "streetOnly": "వీధి",
       "number": "ఇంటి నంబర్",
+      "building": "భవనం (korpus లేదా stroenie)",
       "unit": "ఫ్లాట్, అంతస్తు మొదలైనవి",
       "area": {
         "neighborhood": "కాలనీ",

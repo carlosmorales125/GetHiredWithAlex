@@ -1,5 +1,5 @@
 import type { CountryCode, CountryPack } from '@shared/countries';
-import { familyFirst, orderedName } from '@shared/countries/person-name';
+import { familyFirst, orderedName, PATRONYMIC_LANGUAGES } from '@shared/countries/person-name';
 import type { LanguageCode } from '@shared/languages';
 import type { PersonalData, PersonalItem, PersonalKind } from '@shared/personal';
 import type { Resume } from '@shared/resume';
@@ -15,7 +15,8 @@ const filled = (text: string | undefined) => text?.trim() ?? '';
 /**
  * The contact details at the top of the documents: from Your details, and for anything not
  * there, from the base resume. Only used on this computer. `used` lists the items it took. The
- * name is in the order the job's country writes it in the documents' language.
+ * name is in the order the job's country writes it in the documents' language, with the patronymic
+ * in Russian documents (ФИО).
  */
 export function contactFor(
   items: readonly PersonalItem[],
@@ -40,6 +41,9 @@ export function contactFor(
       filled(person?.data.lastName),
       familyFirst(job.jobCountry, language as LanguageCode, job.packs),
       language as LanguageCode,
+      PATRONYMIC_LANGUAGES.includes(language as LanguageCode)
+        ? filled(person?.data.middleName)
+        : '',
     ),
   );
   const primary = <T extends Of<'email'> | Of<'phone'>>(list: T[]) =>

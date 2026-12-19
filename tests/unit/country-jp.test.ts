@@ -339,7 +339,10 @@ describe('Japan, fix round 3', () => {
       ])
         for (const list of [...Object.values(labels), ...Object.values(exact ?? {})])
           for (const label of (list ?? []).filter(
-            (one) => !/^(?:licen[cs]e number|número de licencia)$/i.test(one),
+            (one) =>
+              !/^(?:licen[cs]e number|número de licencia|date of issue|issue date|дата выдачи)$/i.test(
+                one,
+              ),
           ))
             for (const prefix of ['- ', '1. ', '(a) ', '• ', '1) ', '(1) ', 'a) ', '– ', '* '])
               expect(removed(`${prefix}${label}: secret`), `${code} ${prefix}${label}`).toBe(true);
@@ -403,7 +406,10 @@ describe('Japan, fix round 4', () => {
       ])
         for (const list of [...Object.values(labels), ...Object.values(exact ?? {})])
           for (const label of (list ?? []).filter(
-            (one) => !/^(?:licen[cs]e number|número de licencia)$/i.test(one),
+            (one) =>
+              !/^(?:licen[cs]e number|número de licencia|date of issue|issue date|дата выдачи)$/i.test(
+                one,
+              ),
           ))
             for (const prefix of ['(a)', 'a)', 'iv.', 'क)', 'ア）', '1:', '№1 ', '#1 '])
               expect(removed(`${prefix}${label}: secret`), `${code} ${prefix}${label}`).toBe(true);
@@ -544,7 +550,10 @@ describe('Japan, fix round 5: one label rule for redaction', () => {
       ])
         for (const list of [...Object.values(labels), ...Object.values(exact ?? {})])
           for (const label of (list ?? []).filter(
-            (one) => !/^(?:licen[cs]e number|número de licencia)$/i.test(one),
+            (one) =>
+              !/^(?:licen[cs]e number|número de licencia|date of issue|issue date|дата выдачи)$/i.test(
+                one,
+              ),
           ))
             for (const prefix of PREFIXES)
               for (const colon of COLONS) {

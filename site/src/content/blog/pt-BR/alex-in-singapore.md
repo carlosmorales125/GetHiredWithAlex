@@ -72,7 +72,7 @@ Se você mora em Singapura e algo parece errado, como um campo que o Alex não r
 
 ## O que vem por aí
 
-Singapura é o décimo primeiro país com que o Alex funciona, depois dos Estados Unidos, Índia, Japão, Brasil, Egito, Indonésia, Vietnã, Paquistão, Bangladesh e China. Cada novo país chega em sua própria versão, pesquisado a partir de suas próprias fontes e anunciado aqui no blog. Outros países virão.
+Singapura é o décimo primeiro país com que o Alex funciona, depois dos Estados Unidos, Índia, Japão, Brasil, Egito, Indonésia, Vietnã, Paquistão, Bangladesh e China. Cada novo país é pesquisado a partir de suas próprias fontes e anunciado aqui no blog. Outros países virão.
 
 ## Em resumo
 

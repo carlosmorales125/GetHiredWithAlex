@@ -69,7 +69,7 @@ Nếu bạn sống ở Việt Nam và thấy điều gì không đúng, chẳng 
 
 ## Tiếp theo
 
-Việt Nam là quốc gia thứ bảy Alex hỗ trợ, sau Hoa Kỳ, Ấn Độ, Nhật Bản, Brazil, Ai Cập và Indonesia. Mỗi quốc gia mới sẽ đến trong một bản phát hành riêng, được nghiên cứu từ nguồn của chính quốc gia đó và được thông báo tại blog này. Sẽ còn nhiều quốc gia nữa.
+Việt Nam là quốc gia thứ bảy Alex hỗ trợ, sau Hoa Kỳ, Ấn Độ, Nhật Bản, Brazil, Ai Cập và Indonesia. Mỗi quốc gia mới được nghiên cứu từ nguồn riêng và được thông báo tại blog này. Sẽ còn nhiều quốc gia nữa.
 
 ## Tóm lại
 

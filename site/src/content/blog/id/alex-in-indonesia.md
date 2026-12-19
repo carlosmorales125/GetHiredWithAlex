@@ -67,7 +67,7 @@ Jika Anda tinggal di Indonesia dan ada yang terlihat salah, misalnya kolom yang 
 
 ## Berikutnya
 
-Indonesia adalah negara keenam yang didukung Alex, setelah Amerika Serikat, India, Jepang, Brasil, dan Mesir. Setiap negara baru hadir dalam rilisnya sendiri, diteliti dari sumbernya sendiri, dan diumumkan di blog ini. Kami berencana menambahkan Vietnam berikutnya.
+Indonesia adalah negara keenam yang didukung Alex, setelah Amerika Serikat, India, Jepang, Brasil, dan Mesir. Setiap negara baru diteliti dari sumbernya sendiri dan diumumkan di blog ini. Kami berencana menambahkan Vietnam berikutnya.
 
 ## Singkatnya
 

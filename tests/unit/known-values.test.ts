@@ -210,3 +210,17 @@ describe('the name at the top of the documents', () => {
     expect(draftDetails(taro).join('\n')).not.toMatch(/タロウ|ヤマダ/);
   });
 });
+
+describe('a Russian address’s building', () => {
+  it('is hidden as a Russian form writes it too', () => {
+    const known = knownValues([
+      item('address', { street: 'ул. Ленина', number: '12', building: '3', country: 'RU' }),
+    ]);
+    expect(known).toEqual(
+      expect.arrayContaining([
+        { key: 'address.line', value: 'ул. Ленина, 12, 3' },
+        { key: 'address.line.named', value: 'ул. Ленина, 12, корп. 3' },
+      ]),
+    );
+  });
+});

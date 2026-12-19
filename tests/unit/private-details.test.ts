@@ -598,3 +598,38 @@ describe('removeForbidden, labels joined by hyphens', () => {
       expect(removeForbidden(`Jane\n${line}\nNurse`), line).toBe(`Jane\n${line}\nNurse`);
   });
 });
+
+describe('isNeverKept: a number after "+" is a phone only in its international form', () => {
+  // Made up to pass the ИИН's check digit (weights 1 to 11); its digits start 77, as Kazakh
+  // phones after +7 do.
+  const IIN_77 = '770101300127';
+
+  it('still refuses an ИИН written after "+"', () => {
+    expect(isNeverKept('Anything', `+${IIN_77}`)).toBe(true);
+    expect(isNeverKept('Anything', `+${IIN_77.slice(0, 6)} ${IIN_77.slice(6)}`)).toBe(true);
+  });
+
+  it('never lets a trunk form after "+" off as a phone', () => {
+    // 8 0 and nine digits is a Belarusian phone at home, never after "+": a СНИЛС-length run
+    // that passes the СНИЛС check is refused there.
+    const snils = (nine: string) => {
+      const rest =
+        [...nine].reduce((total, digit, at) => total + Number(digit) * (9 - at), 0) % 101;
+      return nine + String(rest === 100 ? 0 : rest).padStart(2, '0');
+    };
+    for (const nine of ['802912345', '871234567', '891234000']) {
+      const number = snils(nine);
+      expect(isNeverKept('Anything', `+${number}`), number).toBe(true);
+    }
+  });
+
+  it('lets Kazakh, Belarusian and Kyrgyz phones off', () => {
+    expect(isNeverKept('Phone', '+7 701 234 56 78')).toBe(false);
+    expect(isNeverKept('Телефон', '+7 701 234 56 78')).toBe(false);
+    for (const phone of ['+375 29 123-45-67', '+996 555 123 456', '+7 701 234 56 78'])
+      for (const question of ['Anything', 'Phone'])
+        expect(isNeverKept(question, phone), `${phone} ${question}`).toBe(false);
+    for (const phone of ['8 029 123-45-67', '80291234567', '0555 123 456', '0555123456'])
+      expect(isNeverKept('Телефон', phone), phone).toBe(false);
+  });
+});

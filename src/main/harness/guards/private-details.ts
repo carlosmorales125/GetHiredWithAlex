@@ -909,6 +909,10 @@ const digitsOf = (text: string) => text.replace(/\D/g, '');
  * Phone numbers, as digits only, by country: with the country code, or in the country's own form
  * (with its trunk 0 where it has one). Only lengths an ID number can share matter.
  */
+/** A Russian phone, with its country code or its trunk 8. */
+const RU_PHONE = /^7[3489]\d{9}$/;
+const RU_HOME_PHONE = /^8[3489]\d{9}$/;
+
 const PHONE_SHAPES = {
   in: [/^91[6-9]\d{9}$/, /^0?[6-9]\d{9}$/],
   jp: [/^81[1-9]\d{8,9}$/, /^0[1-9]\d{8,9}$/],
@@ -922,17 +926,31 @@ const PHONE_SHAPES = {
   cn: [/^861[3-9]\d{9}$/, /^1[3-9]\d{9}$/],
   // Russia: +7 and ten digits, or 8 and ten digits, the area code starting 3, 4, 8 or 9
   // (mobiles 9). Eleven digits, as a СНИЛС has.
-  ru: [/^7[3489]\d{9}$/, /^8[3489]\d{9}$/],
-  // Kazakhstan shares +7; every number of its own starts 7 after it (mobiles 70x and 77x, Almaty
-  // 727), or 8 7 at home. Eleven digits.
-  kz: [/^77\d{9}$/, /^87\d{9}$/],
-  // Belarus: +375 and nine digits (twelve, as an ИИН or ИНН has), or 8 0 and nine digits at home.
-  by: [/^375\d{9}$/, /^80\d{9}$/],
-  // Kyrgyzstan: +996 and nine digits (twelve), or 0 and nine digits at home.
-  kg: [/^996\d{9}$/, /^0\d{9}$/],
+  ru: [RU_PHONE, RU_HOME_PHONE],
   us: [/^1[2-9]\d{9}$/],
 } satisfies Record<string, RegExp[]>;
+/** Every country's phones, in a phone field. */
 const ANY_PHONE = Object.values(PHONE_SHAPES).flat();
+/**
+ * The phones a number right after "+" may be: never a form with a trunk prefix, which is only
+ * dialled at home ("+8 912…" is no phone).
+ */
+const AFTER_PLUS = ANY_PHONE.filter((shape) => shape !== RU_HOME_PHONE);
+
+/**
+ * Kazakhstan, Belarus and Kyrgyzstan's phones, whose lengths an ИИН, ИНН, СНИЛС or ПИН shares,
+ * apart from every other country's: they let a number off only as one of those IDs, never as a
+ * CPF, Aadhaar or another number. After "+" only their international form counts.
+ * - Kazakhstan shares +7: every number of its own starts 7 after it (mobiles 70x and 77x, Almaty
+ *   727), or 8 7 at home. Eleven digits.
+ * - Belarus: +375 and nine digits, its area or operator code first (mobiles 25, 29, 33, 44; towns
+ *   15 to 23), twelve digits; or 8 0 and the same at home.
+ * - Kyrgyzstan: +996 and nine digits (twelve), or 0 and the same at home.
+ */
+const CIS_INTERNATIONAL = [/^77\d{9}$/, /^375(?:1[5-7]|2[1-35-9]|33|44)\d{7}$/, /^996[2-9]\d{8}$/];
+const CIS_HOME = [/^87\d{9}$/, /^80(?:1[5-7]|2[1-35-9]|33|44)\d{7}$/, /^0[2-9]\d{8}$/];
+/** The phones of the ИИН, ИНН, СНИЛС and ПИН entries, in a phone field. */
+const CIS_PHONES = [...ANY_PHONE, ...CIS_INTERNATIONAL, ...CIS_HOME];
 
 /**
  * Digits with at most one space, dot or dash between two of them: "384.915.726-19",
@@ -1023,8 +1041,9 @@ const INN_BEFORE = new RegExp(
  * Whether a window that passes an ID number's check is a phone number instead, judged on its whole
  * run, so a window inside a phone ("+55 11 91234 0020") is let off with it. Never a run in CPF
  * punctuation or right after an ID number's name. Otherwise one of the person's own phones, any
- * country's phone right after "+", or, in a field for a phone, a phone of the ID's own country
- * that is the whole answer. A longer run of another kind (a tracking or order number) is no
+ * country's phone in its international form right after "+" (`AFTER_PLUS`, and the ID entry's own
+ * `plus` shapes), or, in a field for a phone, a phone of the ID's own country that is the whole
+ * answer. A longer run of another kind (a tracking or order number) is no
  * phone, so an ID number in it counts: security first.
  */
 function phoneNotId(
@@ -1033,6 +1052,7 @@ function phoneNotId(
   question: string,
   phones: readonly string[],
   shapes: readonly RegExp[],
+  plus: readonly RegExp[] = [],
 ): boolean {
   if (CPF_PUNCTUATION.test(run.text)) return false;
   const before = value.slice(0, run.start);
@@ -1052,7 +1072,8 @@ function phoneNotId(
     })
   )
     return true;
-  if (value[run.start - 1] === '+') return ANY_PHONE.some((shape) => shape.test(digits));
+  if (value[run.start - 1] === '+')
+    return [...AFTER_PLUS, ...plus].some((shape) => shape.test(digits));
   if (value.trim() !== run.text || !shapes.some((shape) => shape.test(digits))) return false;
   return LANGUAGE_CODES.some((language) => fieldKey(question, language) === 'phone');
 }
@@ -1452,6 +1473,8 @@ const ID_NUMBERS: readonly {
   /** No check digit: looked for only in windows along the run's groups. */
   grouped: boolean;
   phones: readonly RegExp[];
+  /** More phones, in their international form, a number right after "+" may be. */
+  plus?: readonly RegExp[];
   pack: boolean;
   /** How a window must be written to count, beyond its digits' check. */
   written?: (digits: string, run: Run, value: string) => boolean;
@@ -1500,8 +1523,23 @@ const ID_NUMBERS: readonly {
   // in a phone field is let off.
   // Both only as a whole run or along its groups: with two more check-digit IDs, a window inside
   // a longer number (an order or tracking number) would pass one of them far too often.
-  { length: 11, check: snils, grouped: true, phones: ANY_PHONE, pack: true, written: phoneGrouped },
-  { length: 12, check: inn, grouped: true, phones: ANY_PHONE, pack: true },
+  {
+    length: 11,
+    check: snils,
+    grouped: true,
+    phones: CIS_PHONES,
+    plus: CIS_INTERNATIONAL,
+    pack: true,
+    written: phoneGrouped,
+  },
+  {
+    length: 12,
+    check: inn,
+    grouped: true,
+    phones: CIS_PHONES,
+    plus: CIS_INTERNATIONAL,
+    pack: true,
+  },
   // A passport's series and number, written 4-6 or 2-2-6, only next to its name.
   {
     length: 10,
@@ -1513,8 +1551,22 @@ const ID_NUMBERS: readonly {
   },
   // Kazakhstan's ИИН and Kyrgyzstan's ПИН, whole or along their groups, as the ИНН. Any country's
   // phone of their length in a phone field is let off.
-  { length: 12, check: iin, grouped: true, phones: ANY_PHONE, pack: true },
-  { length: 14, check: kgPin, grouped: true, phones: ANY_PHONE, pack: true },
+  {
+    length: 12,
+    check: iin,
+    grouped: true,
+    phones: CIS_PHONES,
+    plus: CIS_INTERNATIONAL,
+    pack: true,
+  },
+  {
+    length: 14,
+    check: kgPin,
+    grouped: true,
+    phones: CIS_PHONES,
+    plus: CIS_INTERNATIONAL,
+    pack: true,
+  },
 ];
 
 /**
@@ -1615,13 +1667,13 @@ export function isNeverKept(
   if (!options.certification && holdsNamedDocument(value)) return true;
   if (
     ID_NUMBERS.some(
-      ({ length, check, grouped, phones: shapes, pack, written }) =>
+      ({ length, check, grouped, phones: shapes, plus, pack, written }) =>
         !(pack && options.certification) &&
         [...windows(value, length, grouped)].some(
           ({ digits, run }) =>
             check(digits) &&
             (written?.(digits, run, value) ?? true) &&
-            !phoneNotId(run, value, question, phones, shapes),
+            !phoneNotId(run, value, question, phones, shapes, plus),
         ),
     )
   )

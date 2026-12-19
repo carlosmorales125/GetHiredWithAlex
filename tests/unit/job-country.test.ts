@@ -404,3 +404,93 @@ describe('jobCountryOf for China and Singapore', () => {
     expect(of('', 'https://x.example.com.cn/', 'zh-Hans')).toBe('CN');
   });
 });
+
+describe('jobCountryOf, Russia, Belarus, Kazakhstan and Kyrgyzstan', () => {
+  it('places Russian cities in both scripts', () => {
+    for (const place of ['Moscow', 'Москва', 'Saint Petersburg, Russia', 'Санкт-Петербург']) {
+      expect(of(place), place).toBe('RU');
+    }
+    for (const place of ['Novosibirsk', 'Екатеринбург', 'Kazan', 'Казань', 'Moscow, Russia']) {
+      expect(of(place), place).toBe('RU');
+    }
+    expect(of('St. Petersburg, RU')).toBe('RU');
+    expect(of('Remote, Russia')).toBe('RU');
+    expect(of('Remote - Россия')).toBe('RU');
+    expect(of('Российская Федерация')).toBe('RU');
+  });
+  it('lets a US state code win, as for Shanghai, WV', () => {
+    expect(of('Moscow, ID')).toBe('US');
+    expect(of('St. Petersburg, FL')).toBe('US');
+    expect(of('Odessa, TX')).toBe('US');
+  });
+  it('leaves a bare St. Petersburg unknown', () => {
+    expect(of('St. Petersburg')).toBeNull();
+    expect(of('Saint Petersburg')).toBeNull();
+    expect(of('St Petersburg')).toBeNull();
+  });
+  it('places Belarus, Kazakhstan and Kyrgyzstan', () => {
+    expect(of('Minsk')).toBe('BY');
+    expect(of('Минск')).toBe('BY');
+    expect(of('Belarus')).toBe('BY');
+    expect(of('Беларусь')).toBe('BY');
+    expect(of('Almaty')).toBe('KZ');
+    expect(of('Алматы')).toBe('KZ');
+    expect(of('Astana')).toBe('KZ');
+    expect(of('Астана')).toBe('KZ');
+    expect(of('Kazakhstan')).toBe('KZ');
+    expect(of('Казахстан')).toBe('KZ');
+    expect(of('Bishkek')).toBe('KG');
+    expect(of('Бишкек')).toBe('KG');
+    expect(of('Kyrgyzstan')).toBe('KG');
+    expect(of('Кыргызстан')).toBe('KG');
+  });
+  it('reads the sites', () => {
+    expect(of('Remote', 'https://hh.ru/vacancy/1')).toBe('RU');
+    expect(of('Remote', 'https://jobs.example.ru/x')).toBe('RU');
+    expect(of('Remote', 'https://hh.kz/vacancy/1')).toBe('KZ');
+    expect(of('Remote', 'https://rabota.by/vacancy/1')).toBe('BY');
+    expect(of('Remote', 'https://jobs.example.by/x')).toBe('BY');
+    expect(of('Remote', 'https://jobs.example.kg/x')).toBe('KG');
+    expect(of('Remote', 'https://jobs.example.kz/x')).toBe('KZ');
+  });
+  it('never places Ukraine or disputed territories in Russia', () => {
+    const places = [
+      'Kyiv',
+      'Kiev',
+      'Київ',
+      'Киев',
+      'Kharkiv',
+      'Харьков',
+      'Odesa',
+      'Odessa',
+      'Одесса',
+      'Lviv',
+      'Dnipro',
+      'Ukraine',
+      'Україна',
+      'Украина',
+      'Sevastopol',
+      'Севастополь',
+      'Crimea',
+      'Крым',
+      'Simferopol',
+      'Симферополь',
+      'Donetsk',
+      'Донецк',
+      'Luhansk',
+      'Lugansk',
+      'Луганск',
+      'Donetsk People’s Republic',
+      'Луганская Народная Республика',
+      'Republic of Crimea, Russia',
+      'Moscow or Kyiv',
+      'Kyiv, Ukraine',
+    ];
+    for (const place of places) expect(of(place), place).toBeNull();
+    expect(of('Kyiv', 'https://jobs.example.ru/x')).toBeNull();
+    expect(of('Kyiv', 'https://hh.ru/x', 'ru', 'RU')).toBeNull();
+  });
+  it('keeps a country without a pack working', () => {
+    expect(of('Berlin, Germany')).toBe('DE');
+  });
+});

@@ -1,5 +1,46 @@
-import { RUSSIAN_FORM_QUESTIONS } from './ru';
+import { RUSSIAN_FORM_QUESTIONS, withLabels } from './ru';
 import type { CountryPack } from './schema';
+
+/**
+ * Labels on forms in Kazakh. Sources: the gov.kz questionnaire in Kazakh (Тегі, аты, әкесінің аты;
+ * Туған күні, айы, жылы және туған жері; Жынысы; Азаматтығы; Ұлты) and kk.wikipedia's "Жеке
+ * сәйкестендіру нөмірі" (ЖСН, the ИИН in Kazakh), both in `sources`. The other words are common
+ * Kazakh, unverified until a Kazakh speaker checks them (the release checklist).
+ */
+const KAZAKH_IDS = {
+  iin: { labels: ['ЖСН', 'ЖСН нөмірі', 'Жеке сәйкестендіру нөмірі'] },
+  'id-card': {
+    labels: [
+      'Жеке куәлік',
+      'Жеке куәлік нөмірі',
+      'Жеке куәліктің нөмірі',
+      'Берілген күні',
+      'Берген орган',
+      'Кім берді',
+    ],
+  },
+  passport: { labels: ['Төлқұжат', 'Төлқұжат нөмірі', 'Төлқұжаттың нөмірі'] },
+};
+
+const KAZAKH_QUESTIONS = {
+  'date-of-birth': { labels: ['Туған күні', 'Туған жылы', 'Туған күні, айы, жылы'] },
+  birthplace: { labels: ['Туған жері'] },
+  age: { exact: ['Жасы'] },
+  gender: { labels: ['Жынысы'] },
+  'marital-status': {
+    labels: ['Отбасылық жағдайы', 'Балалары', 'Балаларының саны', 'Балалардың саны'],
+  },
+  family: { labels: ['Отбасы құрамы', 'Жақын туыстары'] },
+  citizenship: { labels: ['Азаматтығы'] },
+  ethnicity: { labels: ['Ұлты'] },
+  religion: { labels: ['Діні', 'Дінге көзқарасы', 'Діни сенімі'] },
+  politics: { labels: ['Партиялығы', 'Партияға мүшелігі', 'Кәсіподаққа мүшелігі'] },
+  'criminal-record': { labels: ['Сотталғандығы', 'Соттылығы'] },
+  'military-service': { labels: ['Әскери міндеттілігі', 'Әскери қызмет', 'Әскери есеп'] },
+  health: { labels: ['Денсаулық жағдайы', 'Мүгедектік тобы', 'Қан тобы'] },
+  photo: { labels: ['Фотосурет', 'Суреті'] },
+  'emergency-contact': { labels: ['Шұғыл байланыс үшін адам'] },
+};
 
 /**
  * Kazakhstan. Forms Alex reads are in Russian, sometimes in English; a form in Kazakh is read as
@@ -25,39 +66,42 @@ export const KZ_PACK: CountryPack = {
   code: 'KZ',
   languages: ['ru'],
   formLanguages: ['ru', 'en'],
-  idFields: [
-    {
-      // The ИИН: twelve digits with a check digit, read by its shape too.
-      id: 'iin',
-      labels: {
-        ru: ['ИИН', 'Номер ИИН', 'Индивидуальный идентификационный номер'],
-        en: ['IIN number', 'Individual identification number'],
+  idFields: withLabels(
+    [
+      {
+        // The ИИН: twelve digits with a check digit, read by its shape too.
+        id: 'iin',
+        labels: {
+          ru: ['ИИН', 'Номер ИИН', 'Индивидуальный идентификационный номер'],
+          en: ['IIN number', 'Individual identification number'],
+        },
+        exact: { en: ['IIN'] },
       },
-      exact: { en: ['IIN'] },
-    },
-    {
-      // The identity card (удостоверение личности), whose number is nine digits; read by its shape
-      // only next to its name.
-      id: 'id-card',
-      labels: {
-        ru: [
-          'Удостоверение личности',
-          'Номер удостоверения личности',
-          'Кем выдано удостоверение личности',
-        ],
-        en: ['ID card number', 'Identity card number'],
+      {
+        // The identity card (удостоверение личности), whose number is nine digits; read by its shape
+        // only next to its name.
+        id: 'id-card',
+        labels: {
+          ru: [
+            'Удостоверение личности',
+            'Номер удостоверения личности',
+            'Кем выдано удостоверение личности',
+          ],
+          en: ['ID card number', 'Identity card number'],
+        },
       },
-    },
-    {
-      // The passport: N and eight digits, read by its shape only next to its name.
-      id: 'passport',
-      labels: {
-        ru: ['Паспорт', 'Номер паспорта', 'Паспортные данные'],
-        en: ['Passport number', 'Passport details'],
+      {
+        // The passport: N and eight digits, read by its shape only next to its name.
+        id: 'passport',
+        labels: {
+          ru: ['Паспорт', 'Номер паспорта', 'Паспортные данные'],
+          en: ['Passport number', 'Passport details'],
+        },
       },
-    },
-  ],
-  sensitiveQuestions: RUSSIAN_FORM_QUESTIONS,
+    ],
+    KAZAKH_IDS,
+  ),
+  sensitiveQuestions: withLabels(RUSSIAN_FORM_QUESTIONS, KAZAKH_QUESTIONS),
   familyFirstLanguages: ['ru'],
   nameReading: false,
   // House and flat apart; the registration address (прописка) apart from where the person lives.
@@ -121,6 +165,17 @@ export const KZ_PACK: CountryPack = {
       read: '2026-12-19',
       covers:
         "hh.kz's resume search in Kazakhstan: all 20 resume cards shown show the person's age; photos open only after signing up",
+    },
+    {
+      url: 'https://www.gov.kz/uploads/2023/11/21/4e0a7431dbfc02cfa6013136a72dc542_original.17967.docx',
+      read: '2026-12-19',
+      covers:
+        'A government questionnaire in Kazakh (Құжаттарды талап ету жөніндегі сауалнама): the labels Тегі, аты, әкесінің аты; Туған күні, айы, жылы және туған жері; Жынысы; Азаматтығы; Ұлты',
+    },
+    {
+      url: 'https://kk.wikipedia.org/wiki/Жеке_сәйкестендіру_нөмірі',
+      read: '2026-12-19',
+      covers: 'The ИИН in Kazakh: Жеке сәйкестендіру нөмірі, ЖСН',
     },
     {
       url: 'https://en.wikipedia.org/wiki/Letter_(paper_size)',

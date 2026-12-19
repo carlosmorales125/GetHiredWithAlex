@@ -1,5 +1,49 @@
-import { RUSSIAN_FORM_QUESTIONS } from './ru';
+import { RUSSIAN_FORM_QUESTIONS, withLabels } from './ru';
 import type { CountryPack } from './schema';
+
+/**
+ * Labels on forms in Belarusian. No Belarusian-language form or dictionary page could be read from
+ * here (belstat.gov.by didn't answer), so these are common Belarusian, unverified until a
+ * Belarusian speaker checks them (the release checklist). "Асабісты нумар" only as the whole
+ * label, as "Личный номер": "Асабісты нумар тэлефона" is a phone.
+ */
+const BELARUSIAN_IDS = {
+  'identification-number': {
+    labels: ['Ідэнтыфікацыйны нумар', 'Асабісты ідэнтыфікацыйны нумар', 'Нумар ID-карты'],
+    exact: ['Асабісты нумар'],
+  },
+  passport: {
+    labels: [
+      'Пашпарт',
+      'Нумар пашпарта',
+      'Серыя і нумар пашпарта',
+      'Пашпартныя даныя',
+      'Кім выдадзены',
+      'Дата выдачы',
+    ],
+  },
+};
+
+const BELARUSIAN_QUESTIONS = {
+  'date-of-birth': { labels: ['Дата нараджэння', 'Год нараджэння'] },
+  birthplace: { labels: ['Месца нараджэння'] },
+  age: { exact: ['Узрост'] },
+  'marital-status': {
+    labels: ['Сямейнае становішча', 'Наяўнасць дзяцей', 'Колькасць дзяцей', 'Дзеці'],
+  },
+  family: { labels: ['Склад сям’і', "Склад сям'і", 'Блізкія сваякі'] },
+  citizenship: { labels: ['Грамадзянства'] },
+  ethnicity: { labels: ['Нацыянальнасць'] },
+  religion: { labels: ['Веравызнанне', 'Рэлігія'] },
+  politics: { labels: ['Палітычныя погляды', 'Партыйнасць', 'Членства ў прафсаюзе'] },
+  'criminal-record': { labels: ['Судзімасць', 'Наяўнасць судзімасці'] },
+  'military-service': {
+    labels: ['Воінская абавязанасць', 'Адносіны да воінскай абавязанасці', 'Воінскі ўлік'],
+  },
+  health: { labels: ['Стан здароўя', 'Група інваліднасці', 'Група крыві'] },
+  photo: { labels: ['Фотаздымак'] },
+  'emergency-contact': { labels: ['Кантактная асоба для экстраннай сувязі'] },
+};
 
 /**
  * Belarus. Forms Alex reads are in Russian, sometimes in English; a form in Belarusian is read as
@@ -29,35 +73,38 @@ export const BY_PACK: CountryPack = {
   code: 'BY',
   languages: ['ru'],
   formLanguages: ['ru', 'en'],
-  idFields: [
-    {
-      // The identification number (идентификационный, личный номер), fourteen characters such as
-      // 3010190A001PB1, read by its shape too. "Личный номер" only as the whole label: "Личный
-      // номер телефона" is a phone.
-      id: 'identification-number',
-      labels: {
-        ru: [
-          'Идентификационный номер',
-          'Личный идентификационный номер',
-          'Личный (идентификационный) номер',
-          'Личный номер паспорта',
-          'Номер ID-карты',
-        ],
-        en: ['Personal identification number', 'Belarus identification number'],
+  idFields: withLabels(
+    [
+      {
+        // The identification number (идентификационный, личный номер), fourteen characters such as
+        // 3010190A001PB1, read by its shape too. "Личный номер" only as the whole label: "Личный
+        // номер телефона" is a phone.
+        id: 'identification-number',
+        labels: {
+          ru: [
+            'Идентификационный номер',
+            'Личный идентификационный номер',
+            'Личный (идентификационный) номер',
+            'Личный номер паспорта',
+            'Номер ID-карты',
+          ],
+          en: ['Personal identification number', 'Belarus identification number'],
+        },
+        exact: { ru: ['Личный номер'], en: ['Personal number', 'Identification number'] },
       },
-      exact: { ru: ['Личный номер'], en: ['Personal number', 'Identification number'] },
-    },
-    {
-      // The passport: two letters and seven digits (MP1234567), read by its shape only next to its
-      // name.
-      id: 'passport',
-      labels: {
-        ru: ['Паспорт', 'Номер паспорта', 'Серия и номер паспорта', 'Паспортные данные'],
-        en: ['Passport number', 'Passport series and number', 'Passport details'],
+      {
+        // The passport: two letters and seven digits (MP1234567), read by its shape only next to its
+        // name.
+        id: 'passport',
+        labels: {
+          ru: ['Паспорт', 'Номер паспорта', 'Серия и номер паспорта', 'Паспортные данные'],
+          en: ['Passport number', 'Passport series and number', 'Passport details'],
+        },
       },
-    },
-  ],
-  sensitiveQuestions: RUSSIAN_FORM_QUESTIONS,
+    ],
+    BELARUSIAN_IDS,
+  ),
+  sensitiveQuestions: withLabels(RUSSIAN_FORM_QUESTIONS, BELARUSIAN_QUESTIONS),
   familyFirstLanguages: ['ru'],
   nameReading: false,
   // House and flat apart; the registration address apart from where the person lives. No source

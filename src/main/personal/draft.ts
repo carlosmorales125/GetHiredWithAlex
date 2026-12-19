@@ -121,6 +121,24 @@ const KEPT_ELSEWHERE: ReadonlySet<FieldKey> = new Set([
   'sponsorship',
 ]);
 
+/** A date written with numbers: 01.01.1990, 1990-01-01, 15/03/1988. */
+const DATE = /(?<!\d)(?:\d{1,2}[./-]\d{1,2}[./-]\d{2,4}|\d{4}[./-]\d{1,2}[./-]\d{1,2})(?!\d)/;
+/** Seven digits or more in a row, or letters and six digits or more in one code (AB1234567). */
+const ID_LIKE = /\d{7,}|(?<![\p{L}\p{N}])\p{L}{1,3}\d{6,}(?![\p{L}\p{N}])/u;
+
+/**
+ * A safety net for forms in a language Alex reads as another, such as Kazakh, Kyrgyz or
+ * Belarusian read as Russian: under a Cyrillic label Alex doesn't know, an answer that looks like a
+ * date or an ID number is never kept, since it may be a date of birth or a document's number in
+ * words Alex has no list for. Only Cyrillic labels: a start date under "When can you start?" is
+ * still kept.
+ */
+function unknownCyrillicDateOrId(label: string, answer: string): boolean {
+  if (!/\p{Script=Cyrillic}/u.test(label)) return false;
+  const value = answer.replace(/[\s-](?=\d)/g, '');
+  return DATE.test(answer) || ID_LIKE.test(value);
+}
+
 /**
  * Whether the answer to a form field may be kept as one of the user's own questions. Demographic
  * answers, pay and work permits (citizenship, residency and work pass status too) are kept only in
@@ -132,6 +150,7 @@ export function mayKeep(label: string, answer?: string): boolean {
   const key = knownField(label);
   return (
     !(key && KEPT_ELSEWHERE.has(key)) &&
+    !(answer !== undefined && key === null && unknownCyrillicDateOrId(label, answer)) &&
     !asksPermitStatus(label) &&
     !isNeverKept(label, label) &&
     !isSensitiveLabel(label) &&

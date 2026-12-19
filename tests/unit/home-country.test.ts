@@ -21,4 +21,11 @@ describe('countryName', () => {
     expect(countryName('IN', 'hi')).toBe('भारत');
     expect(countryName('JP', 'en')).toBe('Japan');
   });
+
+  it("uses Kyrgyzstan's official Russian name, not Intl's Киргизия", () => {
+    expect(countryName('KG', 'ru')).toBe('Кыргызстан');
+    expect(countryName('BY', 'ru')).toBe('Беларусь');
+    expect(countryName('KZ', 'ru')).toBe('Казахстан');
+    expect(countryName('KG', 'en')).toBe('Kyrgyzstan');
+  });
 });

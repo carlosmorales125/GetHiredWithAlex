@@ -1,5 +1,36 @@
-import { RUSSIAN_FORM_QUESTIONS } from './ru';
+import { RUSSIAN_FORM_QUESTIONS, withLabels } from './ru';
 import type { CountryPack } from './schema';
+
+/**
+ * Labels on forms in Kyrgyz. en.wiktionary's "улут" (nation, nationality) is in `sources`; the
+ * other words are common Kyrgyz, unverified until a Kyrgyz speaker checks them (the release
+ * checklist).
+ */
+const KYRGYZ_IDS = {
+  pin: { labels: ['Жеке идентификациялык номер', 'Жеке идентификациялык номери'] },
+  'id-card': {
+    labels: ['ID-картанын номери', 'Берилген күнү', 'Ким тарабынан берилген', 'Берген мекеме'],
+  },
+  passport: { labels: ['Паспорттун номери', 'Паспорттук маалыматтар'] },
+};
+
+const KYRGYZ_QUESTIONS = {
+  'date-of-birth': { labels: ['Туулган күнү', 'Туулган жылы'] },
+  birthplace: { labels: ['Туулган жери'] },
+  age: { exact: ['Жашы'] },
+  gender: { labels: ['Жынысы'] },
+  'marital-status': { labels: ['Үй-бүлөлүк абалы', 'Балдары', 'Балдарынын саны'] },
+  family: { labels: ['Үй-бүлө курамы', 'Жакын туугандары'] },
+  citizenship: { labels: ['Жарандыгы'] },
+  ethnicity: { labels: ['Улуту'] },
+  religion: { labels: ['Дини', 'Динге болгон мамилеси', 'Диний ишеними'] },
+  politics: { labels: ['Партиялуулугу', 'Партияга мүчөлүгү', 'Кесиптик союзга мүчөлүгү'] },
+  'criminal-record': { labels: ['Соттуулугу', 'Соттолгондугу'] },
+  'military-service': { labels: ['Аскердик милдеттүүлүгү', 'Аскердик кызмат', 'Аскердик каттоо'] },
+  health: { labels: ['Ден соолугу', 'Ден соолугунун абалы', 'Майыптык тобу', 'Кан тобу'] },
+  photo: { labels: ['Сүрөт', 'Сүрөтү'] },
+  'emergency-contact': { labels: ['Шашылыш байланыш үчүн адам'] },
+};
 
 /**
  * Kyrgyzstan. Forms Alex reads are in Russian, sometimes in English; a form in Kyrgyz is read as
@@ -26,34 +57,37 @@ export const KG_PACK: CountryPack = {
   code: 'KG',
   languages: ['ru'],
   formLanguages: ['ru', 'en'],
-  idFields: [
-    {
-      // The ПИН: fourteen digits, a sex digit, the birth date and a serial, read by its shape too.
-      // It is also the person's ИНН. Not the English "PIN": India's postal code is a "PIN code".
-      id: 'pin',
-      labels: {
-        ru: ['ПИН', 'Номер ПИН', 'Персональный идентификационный номер'],
-        en: ['Personal identification number'],
+  idFields: withLabels(
+    [
+      {
+        // The ПИН: fourteen digits, a sex digit, the birth date and a serial, read by its shape too.
+        // It is also the person's ИНН. Not the English "PIN": India's postal code is a "PIN code".
+        id: 'pin',
+        labels: {
+          ru: ['ПИН', 'Номер ПИН', 'Персональный идентификационный номер'],
+          en: ['Personal identification number'],
+        },
       },
-    },
-    {
-      // The ID card (ID-карта; ID and seven digits) and the passport for travel abroad (AN or AC
-      // and seven digits), read by their shape only next to their name.
-      id: 'id-card',
-      labels: {
-        ru: ['ID-карта', 'Номер ID-карты', 'ID-паспорт', 'Номер ID-паспорта'],
-        en: ['ID card number', 'Identity card number'],
+      {
+        // The ID card (ID-карта; ID and seven digits) and the passport for travel abroad (AN or AC
+        // and seven digits), read by their shape only next to their name.
+        id: 'id-card',
+        labels: {
+          ru: ['ID-карта', 'Номер ID-карты', 'ID-паспорт', 'Номер ID-паспорта'],
+          en: ['ID card number', 'Identity card number'],
+        },
       },
-    },
-    {
-      id: 'passport',
-      labels: {
-        ru: ['Паспорт', 'Номер паспорта', 'Серия и номер паспорта', 'Паспортные данные'],
-        en: ['Passport number', 'Passport details'],
+      {
+        id: 'passport',
+        labels: {
+          ru: ['Паспорт', 'Номер паспорта', 'Серия и номер паспорта', 'Паспортные данные'],
+          en: ['Passport number', 'Passport details'],
+        },
       },
-    },
-  ],
-  sensitiveQuestions: RUSSIAN_FORM_QUESTIONS,
+    ],
+    KYRGYZ_IDS,
+  ),
+  sensitiveQuestions: withLabels(RUSSIAN_FORM_QUESTIONS, KYRGYZ_QUESTIONS),
   familyFirstLanguages: ['ru'],
   nameReading: false,
   // House and flat apart; the address by registration (прописка) apart from where the person
@@ -111,6 +145,11 @@ export const KG_PACK: CountryPack = {
       read: '2026-12-19',
       covers:
         "Kaktus.media (20 May 2025), HeadHunter Central Asia's HR manager: a resume with a photo gets more replies, especially in jobs with communication; a neutral, professional photo",
+    },
+    {
+      url: 'https://en.wiktionary.org/wiki/%D1%83%D0%BB%D1%83%D1%82',
+      read: '2026-12-19',
+      covers: 'Kyrgyz улут, nation or nationality (the label Улуту)',
     },
     {
       url: 'https://en.wikipedia.org/wiki/Letter_(paper_size)',

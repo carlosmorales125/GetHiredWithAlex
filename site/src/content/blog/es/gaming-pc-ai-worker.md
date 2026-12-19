@@ -67,4 +67,4 @@ Algo a vigilar con Ollama: también ofrece modelos en la nube, que se ejecutan e
 
 ## Pruébalo
 
-Una PC gamer que está parada entre partida y partida puede escribir gratis tu próxima carta de presentación. [Descarga Alex](/download), instala Ollama o LM Studio y pruébalo. Para ver exactamente qué envía Alex y adónde, lee la [página de privacidad por diseño](/privacy-by-design).
+Una PC gamer que está parada entre partida y partida puede escribir gratis tu próxima carta de presentación. [Descarga Alex](/download), instala Ollama o LM Studio y prueba Alex. Para ver exactamente qué envía Alex y adónde, lee la [página de privacidad por diseño](/privacy-by-design).

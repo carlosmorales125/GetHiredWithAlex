@@ -78,4 +78,4 @@ China es el décimo país con el que funciona Alex, después de Estados Unidos, 
 
 Alex ahora rellena los formularios de solicitud de empleo chinos con tu nombre (apellido primero), tu correo electrónico, tu número de móvil, el salario que quieres, tu dirección actual con su ciudad, provincia y código postal, y tu dirección del hukou a partir de la dirección que marcaste, en chino o en inglés. Deja en tus manos tus números de identificación, tu etnia, tu situación política, tu lugar de origen, el tipo de hukou, tu estado civil, tu familia, tus contactos de emergencia, tu religión, tu salud, tu foto y tu fecha de nacimiento, y nunca guarda tus números de identificación ni tu fecha de nacimiento. Sigue sin hacer clic nunca en el botón de envío.
 
-[Descarga Alex](/download) para probarlo en tu próxima solicitud en China, y lee cómo Alex guarda tus datos en tu computadora en la [página de privacidad por diseño](/privacy-by-design).
+[Descarga Alex](/download) para tu próxima solicitud en China, y lee cómo Alex guarda tus datos en tu computadora en la [página de privacidad por diseño](/privacy-by-design).

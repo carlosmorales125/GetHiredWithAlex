@@ -63,4 +63,4 @@ La compatibilidad con Japón en Alex aún no la ha revisado alguien que viva en 
 
 Para un empleo en Japón, Alex ahora guarda un rirekisho con el formato del formulario de ejemplo del Ministerio de Salud, Trabajo y Bienestar, en PDF y Word, junto a tu currículum y tu carta de presentación. Rellena tu nombre y su lectura, tus datos de contacto, tus estudios y experiencia laboral por orden de fecha, tus licencias y tu motivo para solicitar el puesto a partir de la carta que aprobaste. Las casillas de la foto, la fecha de nacimiento y el género quedan vacías y con su etiqueta, para ti.
 
-[Descarga Alex](/download) para probarlo en tu próxima solicitud en Japón.
+[Descarga Alex](/download) para tu próxima solicitud en Japón.

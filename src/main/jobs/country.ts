@@ -1258,7 +1258,7 @@ const codeOf = (text: string): CountryCode | null =>
 
 /** The text's parts and the separator before each: a comma, or something else (dash, bracket). */
 function parts(location: string): { text: string; afterComma: boolean }[] {
-  const pieces = location.split(/([,;/|()]|\s[-–—]\s)/);
+  const pieces = location.split(/([,;:/|()]|\s[-–—]\s)/);
   const out: { text: string; afterComma: boolean }[] = [];
   let comma = false;
   for (const [index, piece] of pieces.entries()) {
@@ -1375,7 +1375,7 @@ function fromCountryName(location: string): CountryCode | null {
   return null;
 }
 
-/** Words after (or, in French and Dutch, before) a city's name that make it a street's name. */
+/** Words after (or, in French, before it and a link word) a city's name that make it a street's name. */
 const STREET_AFTER = new Set(
   'road rd street st avenue ave lane ln way drive dr boulevard blvd place pl court ct straße strasse str laan straat'.split(
     ' ',
@@ -1387,9 +1387,9 @@ const STREET_LINKS = new Set(['de', 'du', 'des', 'la', 'le', 'van', 'der', 'den'
 /** Whether the words at `start` for `length` words are only the name of a street ("Essen Road"). */
 function isStreetName(words: string[], start: number, length: number): boolean {
   if (STREET_AFTER.has(words[start + length] ?? '')) return true;
-  let before = start - 1;
-  if (STREET_LINKS.has(words[before] ?? '')) before--;
-  return STREET_BEFORE.has(words[before] ?? '');
+  // "Rue de Namur" is a street, but "Place Berlin" is a label and a city.
+  if (!STREET_LINKS.has(words[start - 1] ?? '')) return false;
+  return STREET_BEFORE.has(words[start - 2] ?? '');
 }
 
 /** A region or well-known city, trying the parts last to first: "Kochi, Kerala" is Kerala's. */

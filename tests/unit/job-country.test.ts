@@ -730,4 +730,14 @@ describe('jobCountryOf, Germany, Austria, Switzerland, Liechtenstein, Luxembourg
     expect(of('Bern')).toBe('CH');
     expect(of('Bern, Switzerland')).toBe('CH');
   });
+  it('reads a label before a place, and a French street word only with its link word', () => {
+    expect(of('Place: Berlin')).toBe('DE');
+    expect(of('Place Berlin')).toBe('DE');
+    expect(of('Location: Wien')).toBe('AT');
+    expect(of('Ort: Zürich')).toBe('CH');
+    expect(of('Avenue Bruxelles')).toBe('BE');
+    expect(of('Place de la Gare, Genève')).toBe('CH');
+    expect(of('Rue de Namur')).toBeNull();
+    expect(of('Avenue de Bruxelles')).toBeNull();
+  });
 });

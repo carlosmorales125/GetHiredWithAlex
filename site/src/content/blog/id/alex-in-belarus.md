@@ -50,7 +50,7 @@ Jika formulir menanyakan salah satunya, Alex mengosongkan kolom itu dan mencantu
 
 Mengapa tidak menyimpannya sekali lalu mengisinya setiap kali? Karena justru data inilah yang paling tidak Anda inginkan bocor:
 
-- **Nomor identitas dan tanggal lahir tidak pernah disimpan.** Alex mengenali nomor identifikasi Belarus dari [bentuknya](https://myfin.by/article/economy/11001-o-belorusskom-pasporte-i-ego-lichnom-kode) (tujuh angka, satu huruf, tiga angka, dua huruf, dan satu angka) di mana pun Anda mengetiknya, serta nomor paspor di samping namanya, dan tidak pernah menyimpan keduanya.
+- **Nomor identitas dan tanggal lahir tidak pernah disimpan.** Alex mengenali nomor identifikasi Belarus dari [bentuknya](https://myfin.by/article/economy/11001-o-belorusskom-pasporte-i-ego-lichnom-kode) (tujuh angka, satu huruf, tiga angka, dua huruf, dan satu angka) dalam jawaban apa pun yang Anda berikan, serta nomor paspor di samping namanya, dan tidak pernah menyimpan keduanya.
 - **Jawaban atas pertanyaan sensitif juga tidak pernah disimpan.** Saat Alex mengenali pertanyaan tentang национальность, dinas militer, atau catatan kriminal Anda, Alex tidak pernah menyimpan jawaban Anda dan tidak pernah meminta model AI menyusun jawabannya.
 - **Jawaban kesetaraan kesempatan AS tetap di formulir AS.** Pertanyaan tentang gender atau национальность di formulir Belarus selalu Anda jawab sendiri.
 

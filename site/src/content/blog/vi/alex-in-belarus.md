@@ -50,7 +50,7 @@ Khi biểu mẫu hỏi bất kỳ điều nào trong số này, Alex để trố
 
 Sao không lưu một lần rồi điền mỗi lần? Vì đó chính là những thông tin bạn ít muốn bị lộ nhất:
 
-- **Số giấy tờ và ngày sinh không bao giờ được lưu.** Alex nhận ra số định danh Belarus qua [dạng của nó](https://myfin.by/article/economy/11001-o-belorusskom-pasporte-i-ego-lichnom-kode) (bảy chữ số, một chữ cái, ba chữ số, hai chữ cái và một chữ số) ở bất kỳ đâu bạn gõ nó, và số hộ chiếu nằm cạnh tên gọi của nó, và không bao giờ lưu cả hai.
+- **Số giấy tờ và ngày sinh không bao giờ được lưu.** Alex nhận ra số định danh Belarus qua [dạng của nó](https://myfin.by/article/economy/11001-o-belorusskom-pasporte-i-ego-lichnom-kode) (bảy chữ số, một chữ cái, ba chữ số, hai chữ cái và một chữ số) trong bất kỳ câu trả lời nào của bạn, và số hộ chiếu nằm cạnh tên gọi của nó, và không bao giờ lưu cả hai.
 - **Câu trả lời cho các câu hỏi nhạy cảm cũng không bao giờ được lưu.** Khi Alex nhận ra một câu hỏi về национальность, nghĩa vụ quân sự hay tiền án của bạn, Alex không bao giờ lưu câu trả lời của bạn và không bao giờ nhờ mô hình AI soạn câu trả lời.
 - **Câu trả lời về cơ hội bình đẳng của Mỹ chỉ dùng cho biểu mẫu Mỹ.** Câu hỏi về giới tính hay национальность trên biểu mẫu Belarus luôn do bạn tự trả lời.
 

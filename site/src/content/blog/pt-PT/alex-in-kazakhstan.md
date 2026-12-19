@@ -50,7 +50,7 @@ Quando um formulário pergunta alguma destas coisas, Alex deixa o campo vazio e 
 
 Porque não guardá-las uma vez e preenchê-las sempre? Porque são exatamente os dados que menos gostaria de ver divulgados:
 
-- **Os números de identificação e as datas de nascimento nunca são guardados.** O seu ИИН é [um número único de doze algarismos](https://www.gov.kz/article/648?lang=ru) impresso no seu cartão de identificação e no seu passaporte. Alex reconhece-o pelo [seu algarismo de controlo](https://ru.wikipedia.org/wiki/Индивидуальный_идентификационный_номер) onde quer que o escreva, e um número de cartão de identificação ou de passaporte ao lado do respetivo nome, e nunca guarda nenhum dos dois.
+- **Os números de identificação e as datas de nascimento nunca são guardados.** O seu ИИН é [um número único de doze algarismos](https://www.gov.kz/article/648?lang=ru) impresso no seu cartão de identificação e no seu passaporte. Alex reconhece-o pelo [seu algarismo de controlo](https://ru.wikipedia.org/wiki/Индивидуальный_идентификационный_номер) em qualquer resposta que der, e um número de cartão de identificação ou de passaporte ao lado do respetivo nome, e nunca guarda nenhum dos dois.
 - **As respostas a perguntas sensíveis também nunca são guardadas.** Quando Alex reconhece uma pergunta sobre a sua национальность, o seu serviço militar ou o seu registo criminal, Alex nunca guarda a sua resposta nem pede a um modelo de IA que redija uma.
 - **As respostas de igualdade de oportunidades dos EUA ficam nos formulários dos EUA.** A pergunta de um formulário cazaque sobre o seu género ou a sua национальность é sempre respondida por si.
 

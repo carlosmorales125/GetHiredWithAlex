@@ -50,7 +50,7 @@ Wenn ein Formular nach einer dieser Angaben fragt, lässt Alex das Feld leer und
 
 Warum sie nicht einmal speichern und jedes Mal ausfüllen? Weil genau das die Angaben sind, von denen Sie am wenigsten möchten, dass sie nach außen gelangen:
 
-- **Ausweisnummern und Geburtsdaten werden nie gespeichert.** Ihre ПИН hat vierzehn Ziffern: [eine Ziffer für das Geschlecht, Ihr Geburtsdatum, ein Registrierungskennzeichen, eine laufende Nummer und eine Prüfziffer](https://kaktus.media/doc/506104_mcr_predlagaet_ytverdit_novyy_poriadok_prisvoeniia_i_izmeneniia_pin.html). Alex erkennt sie an dieser Form, wo immer Sie sie eintippen, und eine Ausweis- oder Passnummer neben ihrer Bezeichnung, und speichert keine von beiden.
+- **Ausweisnummern und Geburtsdaten werden nie gespeichert.** Ihre ПИН hat vierzehn Ziffern: [eine Ziffer für das Geschlecht, Ihr Geburtsdatum, ein Registrierungskennzeichen, eine laufende Nummer und eine Prüfziffer](https://kaktus.media/doc/506104_mcr_predlagaet_ytverdit_novyy_poriadok_prisvoeniia_i_izmeneniia_pin.html). Alex erkennt sie an dieser Form, in jeder Antwort, die Sie geben, und eine Ausweis- oder Passnummer neben ihrer Bezeichnung, und speichert keine von beiden.
 - **Antworten auf sensible Fragen werden ebenfalls nie gespeichert.** Wenn Alex eine Frage nach Ihrer национальность, Ihrem Wehrdienst oder Ihren Vorstrafen erkennt, speichert Alex Ihre Antwort nie und lässt nie ein KI-Modell eine entwerfen.
 - **US-Antworten zur Chancengleichheit bleiben auf US-Formularen.** Die Frage nach Ihrem Geschlecht oder Ihrer национальность auf einem kirgisischen Formular beantworten immer Sie.
 

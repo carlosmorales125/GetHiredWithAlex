@@ -50,7 +50,7 @@ Quand un formulaire pose l’une de ces questions, Alex laisse le champ vide et 
 
 Pourquoi ne pas les enregistrer une fois pour toutes et les remplir à chaque fois ? Parce que ce sont précisément les informations dont vous voudriez le moins qu’elles fuient :
 
-- **Les numéros d’identité et les dates de naissance ne sont jamais conservés.** Alex reconnaît un numéro d’identification biélorusse à [sa forme](https://myfin.by/article/economy/11001-o-belorusskom-pasporte-i-ego-lichnom-kode) (sept chiffres, une lettre, trois chiffres, deux lettres et un chiffre) où que vous le saisissiez, et un numéro de passeport à côté de son nom, et ne conserve jamais ni l’un ni l’autre.
+- **Les numéros d’identité et les dates de naissance ne sont jamais conservés.** Alex reconnaît un numéro d’identification biélorusse à [sa forme](https://myfin.by/article/economy/11001-o-belorusskom-pasporte-i-ego-lichnom-kode) (sept chiffres, une lettre, trois chiffres, deux lettres et un chiffre) dans toute réponse que vous donnez, et un numéro de passeport à côté de son nom, et ne conserve jamais ni l’un ni l’autre.
 - **Les réponses aux questions sensibles ne sont jamais conservées non plus.** Quand Alex reconnaît une question sur votre национальность, votre service militaire ou votre casier judiciaire, Alex ne conserve jamais votre réponse et ne demande jamais à un modèle d’IA d’en rédiger une.
 - **Les réponses américaines sur l’égalité des chances restent sur les formulaires américains.** La question d’un formulaire biélorusse sur votre genre ou votre национальность reste toujours à vous.
 

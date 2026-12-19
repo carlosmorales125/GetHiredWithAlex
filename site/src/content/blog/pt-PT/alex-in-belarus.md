@@ -50,7 +50,7 @@ Quando um formulário pergunta alguma destas coisas, Alex deixa o campo vazio e 
 
 Porque não guardá-las uma vez e preenchê-las sempre? Porque são exatamente os dados que menos gostaria de ver divulgados:
 
-- **Os números de identificação e as datas de nascimento nunca são guardados.** Alex reconhece um número de identificação bielorrusso pelo [seu formato](https://myfin.by/article/economy/11001-o-belorusskom-pasporte-i-ego-lichnom-kode) (sete algarismos, uma letra, três algarismos, duas letras e um algarismo) onde quer que o escreva, e um número de passaporte ao lado do respetivo nome, e nunca guarda nenhum dos dois.
+- **Os números de identificação e as datas de nascimento nunca são guardados.** Alex reconhece um número de identificação bielorrusso pelo [seu formato](https://myfin.by/article/economy/11001-o-belorusskom-pasporte-i-ego-lichnom-kode) (sete algarismos, uma letra, três algarismos, duas letras e um algarismo) em qualquer resposta que der, e um número de passaporte ao lado do respetivo nome, e nunca guarda nenhum dos dois.
 - **As respostas a perguntas sensíveis também nunca são guardadas.** Quando Alex reconhece uma pergunta sobre a sua национальность, o seu serviço militar ou o seu registo criminal, Alex nunca guarda a sua resposta nem pede a um modelo de IA que redija uma.
 - **As respostas de igualdade de oportunidades dos EUA ficam nos formulários dos EUA.** A pergunta de um formulário bielorrusso sobre o seu género ou a sua национальность é sempre respondida por si.
 

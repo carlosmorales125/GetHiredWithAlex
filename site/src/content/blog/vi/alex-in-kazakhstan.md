@@ -50,7 +50,7 @@ Khi biểu mẫu hỏi bất kỳ điều nào trong số này, Alex để trố
 
 Sao không lưu một lần rồi điền mỗi lần? Vì đó chính là những thông tin bạn ít muốn bị lộ nhất:
 
-- **Số giấy tờ và ngày sinh không bao giờ được lưu.** ИИН của bạn là [một số duy nhất gồm mười hai chữ số](https://www.gov.kz/article/648?lang=ru) in trên thẻ căn cước và hộ chiếu. Alex nhận ra nó qua [chữ số kiểm tra](https://ru.wikipedia.org/wiki/Индивидуальный_идентификационный_номер) ở bất kỳ đâu bạn gõ nó, và số thẻ căn cước hay hộ chiếu nằm cạnh tên gọi của nó, và không bao giờ lưu cả hai.
+- **Số giấy tờ và ngày sinh không bao giờ được lưu.** ИИН của bạn là [một số duy nhất gồm mười hai chữ số](https://www.gov.kz/article/648?lang=ru) in trên thẻ căn cước và hộ chiếu. Alex nhận ra nó qua [chữ số kiểm tra](https://ru.wikipedia.org/wiki/Индивидуальный_идентификационный_номер) trong bất kỳ câu trả lời nào của bạn, và số thẻ căn cước hay hộ chiếu nằm cạnh tên gọi của nó, và không bao giờ lưu cả hai.
 - **Câu trả lời cho các câu hỏi nhạy cảm cũng không bao giờ được lưu.** Khi Alex nhận ra một câu hỏi về национальность, nghĩa vụ quân sự hay tiền án của bạn, Alex không bao giờ lưu câu trả lời của bạn và không bao giờ nhờ mô hình AI soạn câu trả lời.
 - **Câu trả lời về cơ hội bình đẳng của Mỹ chỉ dùng cho biểu mẫu Mỹ.** Câu hỏi về giới tính hay национальность trên biểu mẫu Kazakhstan luôn do bạn tự trả lời.
 

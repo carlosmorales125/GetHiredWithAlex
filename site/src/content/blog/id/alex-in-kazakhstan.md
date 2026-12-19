@@ -50,7 +50,7 @@ Jika formulir menanyakan salah satunya, Alex mengosongkan kolom itu dan mencantu
 
 Mengapa tidak menyimpannya sekali lalu mengisinya setiap kali? Karena justru data inilah yang paling tidak Anda inginkan bocor:
 
-- **Nomor identitas dan tanggal lahir tidak pernah disimpan.** ИИН Anda adalah [nomor unik dua belas angka](https://www.gov.kz/article/648?lang=ru) yang tercetak di kartu identitas dan paspor Anda. Alex mengenalinya dari [angka pemeriksanya](https://ru.wikipedia.org/wiki/Индивидуальный_идентификационный_номер) di mana pun Anda mengetiknya, serta nomor kartu identitas atau paspor di samping namanya, dan tidak pernah menyimpan keduanya.
+- **Nomor identitas dan tanggal lahir tidak pernah disimpan.** ИИН Anda adalah [nomor unik dua belas angka](https://www.gov.kz/article/648?lang=ru) yang tercetak di kartu identitas dan paspor Anda. Alex mengenalinya dari [angka pemeriksanya](https://ru.wikipedia.org/wiki/Индивидуальный_идентификационный_номер) dalam jawaban apa pun yang Anda berikan, serta nomor kartu identitas atau paspor di samping namanya, dan tidak pernah menyimpan keduanya.
 - **Jawaban atas pertanyaan sensitif juga tidak pernah disimpan.** Saat Alex mengenali pertanyaan tentang национальность, dinas militer, atau catatan kriminal Anda, Alex tidak pernah menyimpan jawaban Anda dan tidak pernah meminta model AI menyusun jawabannya.
 - **Jawaban kesetaraan kesempatan AS tetap di formulir AS.** Pertanyaan tentang gender atau национальность di formulir Kazakhstan selalu Anda jawab sendiri.
 

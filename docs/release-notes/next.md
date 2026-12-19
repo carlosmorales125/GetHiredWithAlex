@@ -23,5 +23,5 @@ docs/release-notes/v<version>.md, and start a new next.md.
 - Under a heading such as "Company questions", "Employer questions" or "Referral", Alex fills your own details again instead of asking you for them. Fields under a heading about someone else, such as an emergency contact, a reference or a relative, are still left to you.
 - When the AI says which of your details a field asks for, that holds only for the field's own section: a "Номер" in a phone section no longer fills a "Номер" in a passport section with your phone.
 - A job in Brest, France is no longer taken for a job in Belarus.
-- In Urdu, the middle name field in Your details no longer reads as your father's name (ولدیت).
+- In Urdu and Arabic, the middle name field in Your details no longer reads as your father’s name (ولدیت, اسم الأب).
 - In Your details, where your country's addresses have the house number in a field of its own, the street field is now labelled "Street" instead of "Street address".

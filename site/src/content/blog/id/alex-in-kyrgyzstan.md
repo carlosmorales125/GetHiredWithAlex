@@ -50,7 +50,7 @@ Jika formulir menanyakan salah satunya, Alex mengosongkan kolom itu dan mencantu
 
 Mengapa tidak menyimpannya sekali lalu mengisinya setiap kali? Karena justru data inilah yang paling tidak Anda inginkan bocor:
 
-- **Nomor identitas dan tanggal lahir tidak pernah disimpan.** ПИН Anda terdiri dari empat belas angka: [satu angka untuk jenis kelamin, tanggal lahir Anda, tanda registrasi, nomor urut, dan angka pemeriksa](https://kaktus.media/doc/506104_mcr_predlagaet_ytverdit_novyy_poriadok_prisvoeniia_i_izmeneniia_pin.html). Alex mengenalinya dari bentuk itu di mana pun Anda mengetiknya, serta nomor kartu identitas atau paspor di samping namanya, dan tidak pernah menyimpan keduanya.
+- **Nomor identitas dan tanggal lahir tidak pernah disimpan.** ПИН Anda terdiri dari empat belas angka: [satu angka untuk jenis kelamin, tanggal lahir Anda, tanda registrasi, nomor urut, dan angka pemeriksa](https://kaktus.media/doc/506104_mcr_predlagaet_ytverdit_novyy_poriadok_prisvoeniia_i_izmeneniia_pin.html). Alex mengenalinya dari bentuk itu dalam jawaban apa pun yang Anda berikan, serta nomor kartu identitas atau paspor di samping namanya, dan tidak pernah menyimpan keduanya.
 - **Jawaban atas pertanyaan sensitif juga tidak pernah disimpan.** Saat Alex mengenali pertanyaan tentang национальность, dinas militer, atau catatan kriminal Anda, Alex tidak pernah menyimpan jawaban Anda dan tidak pernah meminta model AI menyusun jawabannya.
 - **Jawaban kesetaraan kesempatan AS tetap di formulir AS.** Pertanyaan tentang gender atau национальность di formulir Kirgizstan selalu Anda jawab sendiri.
 

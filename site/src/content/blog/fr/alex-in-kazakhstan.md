@@ -50,7 +50,7 @@ Quand un formulaire pose l’une de ces questions, Alex laisse le champ vide et 
 
 Pourquoi ne pas les enregistrer une fois pour toutes et les remplir à chaque fois ? Parce que ce sont précisément les informations dont vous voudriez le moins qu’elles fuient :
 
-- **Les numéros d’identité et les dates de naissance ne sont jamais conservés.** Votre ИИН est [un numéro unique à douze chiffres](https://www.gov.kz/article/648?lang=ru) imprimé sur votre carte d’identité et votre passeport. Alex le reconnaît à [son chiffre de contrôle](https://ru.wikipedia.org/wiki/Индивидуальный_идентификационный_номер) où que vous le saisissiez, et un numéro de carte d’identité ou de passeport à côté de son nom, et ne conserve jamais ni l’un ni l’autre.
+- **Les numéros d’identité et les dates de naissance ne sont jamais conservés.** Votre ИИН est [un numéro unique à douze chiffres](https://www.gov.kz/article/648?lang=ru) imprimé sur votre carte d’identité et votre passeport. Alex le reconnaît à [son chiffre de contrôle](https://ru.wikipedia.org/wiki/Индивидуальный_идентификационный_номер) dans toute réponse que vous donnez, et un numéro de carte d’identité ou de passeport à côté de son nom, et ne conserve jamais ni l’un ni l’autre.
 - **Les réponses aux questions sensibles ne sont jamais conservées non plus.** Quand Alex reconnaît une question sur votre национальность, votre service militaire ou votre casier judiciaire, Alex ne conserve jamais votre réponse et ne demande jamais à un modèle d’IA d’en rédiger une.
 - **Les réponses américaines sur l’égalité des chances restent sur les formulaires américains.** La question d’un formulaire kazakh sur votre genre ou votre национальность reste toujours à vous.
 

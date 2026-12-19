@@ -46,7 +46,7 @@ When a form asks any of these, Alex leaves the field empty and lists it under **
 
 Why not save them once and fill them every time? Because they are exactly the details you would least want leaked:
 
-- **ID numbers and dates of birth are never stored.** Your ПИН has fourteen digits: [a digit for your sex, your date of birth, a registration mark, a serial number and a check digit](https://kaktus.media/doc/506104_mcr_predlagaet_ytverdit_novyy_poriadok_prisvoeniia_i_izmeneniia_pin.html). Alex recognizes it by that shape wherever you type it, and an ID card or passport number next to its name, and never keeps either.
+- **ID numbers and dates of birth are never stored.** Your ПИН has fourteen digits: [a digit for your sex, your date of birth, a registration mark, a serial number and a check digit](https://kaktus.media/doc/506104_mcr_predlagaet_ytverdit_novyy_poriadok_prisvoeniia_i_izmeneniia_pin.html). Alex recognizes it by that shape in any answer you give, and an ID card or passport number next to its name, and never keeps either.
 - **Answers to sensitive questions are never stored either.** When Alex recognizes a question about your национальность, your military service or your criminal record, it never saves your answer and never asks an AI model to draft one.
 - **US equal-opportunity answers stay on US forms.** A Kyrgyz form's question about your gender or национальность is always yours to answer.
 

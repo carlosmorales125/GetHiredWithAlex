@@ -50,7 +50,7 @@ Jika formulir menanyakan salah satunya, Alex mengosongkan kolom itu dan mencantu
 
 Mengapa tidak disimpan sekali lalu diisi setiap kali? Karena justru data inilah yang paling tidak Anda inginkan bocor, dan yang paling mudah salah tanpa Anda sadari:
 
-- **Nomor identitas dan tanggal lahir tidak pernah disimpan.** Alex tidak pernah menyimpan nomor identitas resmi atau tanggal lahir, dan itu tidak berubah untuk Rusia. Alex mengenali СНИЛС dan ИНН pribadi dari digit pemeriksanya, serta nomor paspor yang ada di samping namanya, dan tidak pernah menyimpannya. Apa yang tidak pernah Alex simpan tidak bisa bocor dari data Alex, dan Alex tidak pernah mengisikannya untuk Anda.
+- **Nomor identitas dan tanggal lahir tidak pernah disimpan.** Alex tidak pernah menyimpan nomor identitas resmi atau tanggal lahir, dan itu tidak berubah untuk Rusia. Alex mengenali СНИЛС dan ИНН pribadi dari digit pemeriksanya dalam jawaban apa pun yang Anda berikan, serta nomor paspor yang ada di samping namanya, dan tidak pernah menyimpannya. Apa yang tidak pernah Alex simpan tidak bisa bocor dari data Alex, dan Alex tidak pernah mengisikannya untuk Anda.
 - **Jawaban atas pertanyaan sensitif juga tidak pernah disimpan.** Saat Alex mengenali sebuah pertanyaan sebagai pertanyaan tentang национальность, dinas militer, catatan kriminal Anda, atau hal lain semacam itu, Alex tidak pernah menyimpan jawaban Anda dan tidak pernah meminta model AI menyusun jawabannya.
 - **Jawaban kesetaraan kesempatan AS tetap di formulir AS.** Jika Anda menyimpan jawaban atas pertanyaan identifikasi diri sukarela AS, Alex hanya memakainya pada formulir untuk pekerjaan yang Alex tempatkan di Amerika Serikat. Pertanyaan tentang gender atau национальность di formulir Rusia selalu Anda jawab sendiri.
 

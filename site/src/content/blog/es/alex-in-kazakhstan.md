@@ -50,7 +50,7 @@ Cuando un formulario pregunta algo de esto, Alex deja el campo vacío y lo inclu
 
 ¿Por qué no guardarlas una vez y rellenarlas siempre? Porque son justo los datos que menos querrías que se filtraran:
 
-- **Los números de identificación y las fechas de nacimiento nunca se guardan.** Tu ИИН es [un número único de doce dígitos](https://www.gov.kz/article/648?lang=ru) impreso en tu documento de identidad y en tu pasaporte. Alex lo reconoce por [su dígito de control](https://ru.wikipedia.org/wiki/Индивидуальный_идентификационный_номер) dondequiera que lo escribas, y un número de documento de identidad o de pasaporte junto a su nombre, y nunca guarda ninguno de los dos.
+- **Los números de identificación y las fechas de nacimiento nunca se guardan.** Tu ИИН es [un número único de doce dígitos](https://www.gov.kz/article/648?lang=ru) impreso en tu documento de identidad y en tu pasaporte. Alex lo reconoce por [su dígito de control](https://ru.wikipedia.org/wiki/Индивидуальный_идентификационный_номер) en cualquier respuesta que des, y un número de documento de identidad o de pasaporte junto a su nombre, y nunca guarda ninguno de los dos.
 - **Las respuestas a preguntas sensibles tampoco se guardan.** Cuando Alex reconoce una pregunta sobre tu национальность, tu servicio militar o tus antecedentes penales, nunca guarda tu respuesta ni pide a un modelo de IA que redacte una.
 - **Las respuestas de igualdad de oportunidades de EE. UU. se quedan en los formularios de EE. UU.** La pregunta de un formulario kazajo sobre tu género o tu национальность siempre la respondes tú.
 

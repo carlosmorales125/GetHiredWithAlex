@@ -50,7 +50,7 @@ Quando um formulário pergunta algo disso, o Alex deixa o campo vazio e o coloca
 
 Por que não salvar uma vez e preencher sempre? Porque são exatamente os dados que você menos gostaria de ver vazados, e os mais fáceis de errar sem perceber:
 
-- **Números de documentos e datas de nascimento nunca são guardados.** O Alex nunca guardou números de documentos oficiais nem datas de nascimento, e isso não mudou para a Rússia. O Alex reconhece um СНИЛС e um ИНН pessoal pelos dígitos verificadores, e um número de passaporte ao lado do nome dele, e nunca os guarda. O que o Alex nunca guarda não pode vazar dos dados do Alex, e o Alex nunca os preenche por você.
+- **Números de documentos e datas de nascimento nunca são guardados.** O Alex nunca guardou números de documentos oficiais nem datas de nascimento, e isso não mudou para a Rússia. O Alex reconhece um СНИЛС e um ИНН pessoal pelos dígitos verificadores em qualquer resposta que você der, e um número de passaporte ao lado do nome dele, e nunca os guarda. O que o Alex nunca guarda não pode vazar dos dados do Alex, e o Alex nunca os preenche por você.
 - **Respostas a perguntas sensíveis também nunca são guardadas.** Quando o Alex reconhece que uma pergunta pede sua национальность, seu serviço militar, seus antecedentes criminais ou outro desses dados, o Alex nunca guarda sua resposta nem pede a um modelo de IA que escreva uma.
 - **As respostas de igualdade de oportunidades dos EUA ficam nos formulários dos EUA.** Se você salvou respostas às perguntas voluntárias de autoidentificação dos EUA, o Alex só as usa em formulários de vagas que localiza nos Estados Unidos. A pergunta de um formulário russo sobre seu gênero ou sua национальность é sempre você quem responde.
 

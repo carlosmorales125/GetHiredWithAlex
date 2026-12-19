@@ -2,8 +2,9 @@ import { RUSSIAN_FORM_QUESTIONS } from './ru';
 import type { CountryPack } from './schema';
 
 /**
- * Kazakhstan. Forms Alex reads are in Russian, sometimes in English; a form in Kazakh makes Alex
- * stop, as for any language it doesn't know. Labels are matched as whole words.
+ * Kazakhstan. Forms Alex reads are in Russian, sometimes in English; a form in Kazakh is read as
+ * Russian (its Cyrillic labels), so the labels Alex doesn't know are asked or placed by a model.
+ * Labels are matched as whole words.
  *
  * The Labour Code lets an employer ask, for a labour contract, for the identity card or passport,
  * a residence permit for foreigners, education documents where the job needs them, a document

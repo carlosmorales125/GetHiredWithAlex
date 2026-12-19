@@ -2,8 +2,9 @@ import { RUSSIAN_FORM_QUESTIONS } from './ru';
 import type { CountryPack } from './schema';
 
 /**
- * Kyrgyzstan. Forms Alex reads are in Russian, sometimes in English; a form in Kyrgyz makes Alex
- * stop, as for any language it doesn't know. Labels are matched as whole words.
+ * Kyrgyzstan. Forms Alex reads are in Russian, sometimes in English; a form in Kyrgyz is read as
+ * Russian (its Cyrillic labels), so the labels Alex doesn't know are asked or placed by a model.
+ * Labels are matched as whole words.
  *
  * The Labour Code of 2004 let an employer ask for the identity document, the work record, the
  * social protection card, military registration documents and education documents where the job

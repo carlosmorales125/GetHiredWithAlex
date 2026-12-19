@@ -2,8 +2,9 @@ import { RUSSIAN_FORM_QUESTIONS } from './ru';
 import type { CountryPack } from './schema';
 
 /**
- * Belarus. Forms Alex reads are in Russian, sometimes in English; a form in Belarusian makes Alex
- * stop, as for any language it doesn't know. Labels are matched as whole words.
+ * Belarus. Forms Alex reads are in Russian, sometimes in English; a form in Belarusian is read as
+ * Russian (its Cyrillic labels), so the labels Alex doesn't know are asked or placed by a model.
+ * Labels are matched as whole words.
  *
  * The Labour Code lets an employer ask, for a labour contract, for the identity document,
  * military registration documents for those liable to service, the work record, education

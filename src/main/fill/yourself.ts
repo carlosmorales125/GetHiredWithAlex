@@ -677,17 +677,27 @@ const BORN_PATTERN = new RegExp(
 const BIRTH_YEAR_JA = /(?<![学先])生年/u;
 /**
  * A name at birth ("Nom de naissance", "Birth name"): a name field Alex fills from Your details,
- * not a date or place, unless the label asks for one too ("Name and date of birth").
+ * not a date or place, unless the rest of the label asks about the birth too ("Name and date of
+ * birth", "Birth name and DOB"). Global, so every one is taken out.
  */
 const NAME_AT_BIRTH =
-  /birth name|name at birth|(?:nom|nombre|apellidos?|nome|sobrenome) de (?:naissance|nacimiento|nascimento)|фамилия при рождении/u;
+  /birth name|name at birth|(?:nom|nombre|apellidos?|nome|sobrenome) de (?:naissance|nacimiento|nascimento)|фамилия при рождении/gu;
 const DATE_OR_PLACE =
   /(?<![\p{L}])(?:date|fecha|datum|data|дата|lieu|place|lugar|local|ort|место|year|año|année|jahr|ano|год)(?![\p{L}])/u;
 
 /** Whether a label asks when or where the person was born, in any language Alex reads. */
 export function asksBirth(label: string): boolean {
   const text = normalizeLabel(label);
-  if (NAME_AT_BIRTH.test(text) && !DATE_OR_PLACE.test(text)) return false;
+  // Without its name at birth, the label must ask nothing else about the birth ("Birth name and
+  // DOB", "Nom de naissance / né le" still count).
+  const rest = text.replace(NAME_AT_BIRTH, ' ');
+  if (
+    rest !== text &&
+    !DATE_OR_PLACE.test(rest) &&
+    !BIRTH_YEAR_JA.test(rest) &&
+    !BORN_PATTERN.test(rest)
+  )
+    return false;
   return BIRTH_YEAR_JA.test(text) || BORN_PATTERN.test(text);
 }
 

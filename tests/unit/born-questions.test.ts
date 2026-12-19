@@ -154,6 +154,20 @@ describe('names at birth', () => {
     }
   });
 
+  it('still catch a date of birth asked beside the name at birth', () => {
+    for (const label of [
+      'Birth name and DOB',
+      'Nom de naissance / né le',
+      'Name at birth, Geb.-Datum',
+      'Birth name (born 19..)',
+    ]) {
+      expect(asksBirth(label), label).toBe(true);
+      expect(isBirthDateLabel(label), label).toBe(true);
+      expect(mayKeep(label, '15/01/1990'), label).toBe(false);
+      expect(isNeverKept(label, '15/01/1990'), label).toBe(true);
+    }
+  });
+
   it('while "Date of birth" is still caught', () => {
     expect(isBirthDateLabel('Date of birth')).toBe(true);
     expect(mayKeep('Date of birth', '01/15/1990')).toBe(false);

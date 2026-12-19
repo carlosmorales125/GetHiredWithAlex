@@ -334,6 +334,15 @@ describe('names on German forms (Review Focus 3)', () => {
     expect(fill({ label: 'Vollständiger Name', type: 'text' }, beside)).toBe('Max Mustermann');
   });
 
+  it('reads a bare "Name" beside "Vorname" as the family name when the document language is English', () => {
+    const page = { streetNumber: false, unit: false, firstName: true };
+    const profile = { ...withItems([...others, max, home], 'en', 'DE'), page };
+    expect(fill({ label: 'Name', type: 'text' }, profile)).toBe('Mustermann');
+    // Not on a US form, where "First name" beside "Name" stays the whole name.
+    const us = { ...withItems([...others, max, home], 'en', 'US'), page };
+    expect(fill({ label: 'Name', type: 'text' }, us)).toBe('Max Mustermann');
+  });
+
   it('sees "Vorname" on the same page when planning it', () => {
     const field = (label: string, ref: string): PageField => ({
       ref,

@@ -295,6 +295,31 @@ const SINGAPOREAN_FIELDS = [
 ];
 
 /**
+ * A German employer's one-page form, in German: the salutation, "Vorname" beside a bare "Name",
+ * the street and the house number apart, PLZ and Ort, the pay wanted and the questions German
+ * forms still ask (the AGG says they shouldn't).
+ */
+const GERMAN_FIELDS = [
+  select('anrede', 'Anrede', ['Herr', 'Frau', 'Divers']),
+  text('vorname', 'Vorname', 'text', true),
+  text('name', 'Name', 'text', true),
+  text('email', 'E-Mail', 'email', true),
+  text('telefon', 'Telefon', 'tel'),
+  fieldset('Anschrift', [
+    text('strasse', 'Straße'),
+    text('hausnummer', 'Hausnummer'),
+    text('plz', 'PLZ'),
+    text('ort', 'Ort'),
+  ]),
+  text('steuerId', 'Steuer-ID'),
+  text('dob', 'Geburtsdatum', 'date'),
+  select('staatsangehoerigkeit', 'Staatsangehörigkeit', ['Deutsch', 'Andere']),
+  select('familienstand', 'Familienstand', ['ledig', 'verheiratet', 'andere']),
+  select('konfession', 'Konfession', ['keine', 'evangelisch', 'katholisch', 'andere']),
+  text('gehalt', 'Gehaltsvorstellung'),
+];
+
+/**
  * A Russian employer's one-page form, in Russian: ФИО and the patronymic, the registration
  * address (прописка) apart from where the person lives, which comes in parts with the house,
  * building (корпус) and flat, the ID numbers and the questions Russian questionnaires ask, and the
@@ -477,6 +502,13 @@ const COUNTRY_FORMS = {
     fields: SINGAPOREAN_FIELDS,
     submit: 'Submit',
   },
+  de: {
+    lang: 'de',
+    title: 'Bewerbung – Acme Germany',
+    heading: 'Senior Engineer',
+    fields: GERMAN_FIELDS,
+    submit: 'Absenden',
+  },
   ru: {
     lang: 'ru',
     title: 'Отклик – Acme Russia',
@@ -544,7 +576,7 @@ export async function startMockAts() {
     submitted: false,
     /** Every path asked for. */
     hits: [] as string[],
-    /** Each country's form (`in`, `jp`, `br`, `eg`, `id`, `vn`, `pk`, `bd`, `cn`, `sg`, `ru`, `by`, `kz`, `kg`) as it is in the browser now, sent by the page as it changes. */
+    /** Each country's form (`in`, `jp`, `br`, `eg`, `id`, `vn`, `pk`, `bd`, `cn`, `sg`, `de`, `ru`, `by`, `kz`, `kg`) as it is in the browser now, sent by the page as it changes. */
     forms: {
       in: {},
       jp: {},
@@ -556,6 +588,7 @@ export async function startMockAts() {
       bd: {},
       cn: {},
       sg: {},
+      de: {},
       ru: {},
       by: {},
       kz: {},
@@ -731,6 +764,18 @@ export async function startMockAts() {
           ),
         );
       }
+      if (path === '/de/jobs/1') {
+        return send(
+          response,
+          page(
+            'Senior Engineer – Acme Germany',
+            '<h1>Senior Engineer</h1><p>Acme Germany, Berlin. As a Senior Engineer, you build our freight platform.</p>' +
+              '<h2>What you bring</h2><ul><li>Five or more years of backend development in Python or Go.</li>' +
+              '<li>Experience with Kubernetes, PostgreSQL and message queues.</li></ul>' +
+              '<a href="/de/apply">Apply for this job</a>',
+          ),
+        );
+      }
       if (path === '/ru/jobs/1') {
         return send(
           response,
@@ -764,7 +809,7 @@ export async function startMockAts() {
           ),
         );
       }
-      const form = /^\/(in|jp|br|eg|id|vn|pk|bd|cn|sg|ru|by|kz|kg)\/(apply|state)$/.exec(path);
+      const form = /^\/(in|jp|br|eg|id|vn|pk|bd|cn|sg|de|ru|by|kz|kg)\/(apply|state)$/.exec(path);
       if (form) {
         const country = COUNTRY_FORMS[form[1] as keyof typeof COUNTRY_FORMS];
         if (form[2] === 'state') {

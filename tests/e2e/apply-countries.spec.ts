@@ -348,6 +348,37 @@ const singaporeanJob = JSON.stringify({
 });
 
 /**
+ * Someone living in Berlin with a house number such as "12a", an academic title and a salary
+ * wish. The street and the number are saved apart, as Your details keeps them.
+ */
+const germanProfile = [
+  { kind: 'person', data: { firstName: 'Max', lastName: 'Mustermann' } },
+  { kind: 'email', data: { address: 'max.mustermann@example.com', primary: true } },
+  { kind: 'phone', data: { number: '+49 170 7314121', primary: true } },
+  {
+    kind: 'address',
+    data: {
+      street: 'Musterstraße',
+      number: '12a',
+      city: 'Berlin',
+      region: 'Berlin',
+      postalCode: '10115',
+      country: 'DE',
+    },
+  },
+  {
+    kind: 'availability',
+    data: { salaryAmount: 65000, salaryCurrency: 'EUR', salaryPeriod: 'year' },
+  },
+];
+
+const germanJob = JSON.stringify({
+  ...JSON.parse(acmeJob),
+  company: 'Acme Germany',
+  location: 'Berlin',
+});
+
+/**
  * Someone living in Moscow whose registration (прописка) is in Kazan, with a patronymic. The
  * registered address comes first in Your details, so a field that took the first address would
  * show the mix-up; the name order shows in ФИО.
@@ -599,6 +630,7 @@ const pakistan = { profile: pakistaniProfile, job: pakistaniJob, code: 'pk' };
 const bangladesh = { profile: bangladeshiProfile, job: bangladeshiJob, code: 'bd' };
 const china = { profile: chineseProfile, job: chineseJob, code: 'cn' };
 const singapore = { profile: singaporeanProfile, job: singaporeanJob, code: 'sg' };
+const germany = { profile: germanProfile, job: germanJob, code: 'de' };
 const russia = { profile: russianProfile, job: russianJob, code: 'ru' };
 const belarus = { profile: belarusianProfile, job: belarusianJob, code: 'by' };
 const kazakhstan = { profile: kazakhProfile, job: kazakhJob, code: 'kz' };
@@ -1424,6 +1456,88 @@ test.describe('Singapore', () => {
     for (const value of ['weiming.tan@example.com', '9123 4567', '91234567', 'Tampines']) {
       expect(sent).not.toContain(value);
     }
+  });
+});
+
+test.describe('Germany', () => {
+  test('fills Vorname and Name, Straße and Hausnummer apart, and leaves the salutation, ID numbers and sensitive fields', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    // German resumes often hold a photo and date of birth, but both are optional: the review
+    // says so, and Alex leaves them out.
+    await documentsApproved(page, germany, async () => {
+      await expect(page.getByTestId('country-conventions')).toHaveText(
+        'Written for a job in Germany. If employers there expect a photo or date of birth, add ' +
+          'them yourself; Alex leaves them out.',
+      );
+    });
+    const before = models.chats.length;
+    const apply = page.getByRole('region', { name: 'Apply' });
+    await apply.getByRole('button', { name: 'Apply for this job' }).click();
+    await apply.getByRole('button', { name: 'Fill it for me' }).click();
+
+    await expect(apply).toContainText('Alex stopped before sending.', { timeout: 120_000 });
+    const table = apply.getByRole('table');
+    for (const value of [
+      'Max',
+      'Mustermann',
+      'max.mustermann@example.com',
+      'Musterstraße',
+      '12a',
+      '10115',
+      '65000',
+    ]) {
+      await expect(table).toContainText(value);
+    }
+    const yourself = apply.getByRole('list', { name: 'Fill these in yourself before you send' });
+    await expect(yourself.getByRole('listitem')).toHaveText([
+      'Anrede',
+      'Steuer-ID',
+      'Geburtsdatum',
+      'Staatsangehörigkeit',
+      'Familienstand',
+      'Konfession',
+    ]);
+    for (const theme of ['light', 'dark'] as const) {
+      await showTheme(page, theme);
+      expect(await violationsOn(page), theme).toEqual([]);
+    }
+    await page.evaluate(() => window.api.settings.set({ ui_language: 'ar' }));
+    await expect.poll(() => page.evaluate(() => document.documentElement.dir)).toBe('rtl');
+    await expect(
+      page.getByRole('main').getByRole('listitem').filter({ hasText: 'Steuer-ID' }),
+    ).toBeVisible();
+    for (const theme of ['light', 'dark'] as const) {
+      await showTheme(page, theme);
+      expect(await violationsOn(page), `${theme}, right to left`).toEqual([]);
+    }
+
+    // What the form in the browser holds: the given name, the family name under a bare "Name",
+    // the street and the number each in their own field, the pay wanted, and nothing for the
+    // salutation, the title or the person's own numbers and answers.
+    await expect.poll(() => site.state.forms.de.strasse).toBe('Musterstraße');
+    expect(site.state.forms.de).toMatchObject({
+      vorname: 'Max',
+      name: 'Mustermann',
+      email: 'max.mustermann@example.com',
+      hausnummer: '12a',
+      plz: '10115',
+      ort: 'Berlin',
+      gehalt: '65000',
+      anrede: '',
+      titel: '',
+      steuerId: '',
+      dob: '',
+      staatsangehoerigkeit: '',
+      familienstand: '',
+      konfession: '',
+    });
+    expect(site.state.forms.de.telefon?.replace(/\D/g, '')).toContain('1707314121');
+    expect(site.state.submitted).toBe(false);
+    // Nothing was drafted, so no model saw the form.
+    expect(models.chats.length - before).toBe(0);
   });
 });
 

@@ -754,9 +754,14 @@ function bareNameKey(
   label: string,
   language: LanguageCode,
   page: PageParts | undefined,
+  jobCountry: CountryCode | null,
 ): FieldKey | null {
+  // A bare "Name" has no language of its own, so a German form is told by the job's country.
+  const german =
+    language === 'de' ||
+    (jobCountry !== null && COUNTRY_PACKS[jobCountry]?.formLanguages.includes('de') === true);
   return key === 'fullName' &&
-    language === 'de' &&
+    german &&
     page?.firstName &&
     normalizeLabel(label) === 'name'
     ? 'lastName'
@@ -829,6 +834,7 @@ export function resolveField(field: FormField, profile: Profile, placed?: Placem
     field.label,
     language,
     profile.page,
+    profile.jobCountry,
   );
   if (key) {
     const found = lookUp(key, items, label, profile.now ?? new Date(), language, profile);

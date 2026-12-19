@@ -27,7 +27,10 @@ const BELARUSIAN_IDS = {
 };
 
 const BELARUSIAN_QUESTIONS = {
-  'date-of-birth': { labels: ['Дата нараджэння', 'Год нараджэння'], stems: ['нараджэн'] },
+  'date-of-birth': {
+    labels: ['Дата нараджэння', 'Год нараджэння'],
+    stems: ['нараджэн', 'нарадзіл'],
+  },
   birthplace: { labels: ['Месца нараджэння'], stems: ['месца нараджэн'] },
   age: { exact: ['Узрост'], stems: ['узрост'] },
   'marital-status': {

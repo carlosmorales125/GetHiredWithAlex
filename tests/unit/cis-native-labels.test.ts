@@ -246,6 +246,30 @@ describe('endings and other forms of these words', () => {
   });
 });
 
+describe('age asked as a question, and Belarusian born questions', () => {
+  it('counts as age where the pack leaves it to the person', () => {
+    for (const [country, label] of [
+      ['KZ', 'Неше жастасыз?'],
+      ['KG', 'Канча жаштасыз?'],
+      ['RU', 'Сколько вам лет?'],
+      ['RU', 'Ваш возраст'],
+      ['RU', 'How old are you?'],
+      ['KZ', 'Сколько Вам лет?'],
+    ] as const) {
+      expect(yourselfReason(label, 'ru', country), label).toBe('sensitive');
+      expect(mayKeep(label, '34'), label).toBe(false);
+    }
+  });
+
+  it('lists Belarusian born questions under "Fill these in yourself"', () => {
+    for (const label of ['Калі вы нарадзіліся?', 'Дзе вы нарадзіліся?']) {
+      expect(yourselfReason(label, 'ru', 'BY'), label).toBe('sensitive');
+      expect(mayKeep(label, '1990'), label).toBe(false);
+      expect(isNeverKept(label, '1990'), label).toBe(true);
+    }
+  });
+});
+
 /**
  * Common labels on Russian forms. The stems above must never reach them: on every Russian-language
  * country's forms they are asked as before, and their answers kept as before.

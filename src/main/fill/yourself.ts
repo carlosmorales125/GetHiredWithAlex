@@ -160,10 +160,26 @@ function withoutNotes(label: string): string {
   return label.replace(/[([（【][^)\]）】]*[)\]）】]/gu, ' ');
 }
 
+/** The pattern of a normalized stem: a word that starts with it (`stems`). */
+function stemPattern(stem: string): RegExp {
+  const escaped = stem.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return new RegExp(`(?<![\\p{L}\\p{M}\\p{N}])${escaped}`, 'u');
+}
+
 /** Whether a normalized label has a word that starts with a normalized stem (`stems`). */
 function begins(text: string, stem: string): boolean {
-  const escaped = stem.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  return new RegExp(`(?<![\\p{L}\\p{M}\\p{N}])${escaped}`, 'u').test(text);
+  return stemPattern(stem).test(text);
+}
+
+const stemCache = new Map<string, RegExp[]>();
+/** A pack's stem in each of its readings, as patterns, made once: labels are read on every field. */
+function stemPatterns(stem: string): RegExp[] {
+  let patterns = stemCache.get(stem);
+  if (!patterns) {
+    patterns = foldLabel(stem).filter(Boolean).map(stemPattern);
+    stemCache.set(stem, patterns);
+  }
+  return patterns;
 }
 
 /**
@@ -183,7 +199,7 @@ function names(label: string, fields: Labelled, exact: ExactRule = true): boolea
       Object.values(labels).some((list) => (list ?? []).some(holdsAny)) ||
       Object.values(stems ?? {}).some((list) =>
         (list ?? []).some((stem) =>
-          foldLabel(stem).some((one) => one !== '' && texts.some((text) => begins(text, one))),
+          stemPatterns(stem).some((pattern) => texts.some((text) => pattern.test(text))),
         ),
       ) ||
       Object.entries(whole ?? {}).some(
@@ -621,6 +637,15 @@ const BORN_WORDS = [
   'sinh ngày',
   'sinh ra',
   'sinh tại',
+  // Short forms: Fecha de nac., Date de naiss., Data de nasc., Geb.-Datum, D.O.B., Дата рожд., Д/р
+  'nac',
+  'naiss',
+  'nasc',
+  'geb',
+  'dob',
+  'd o b',
+  'рожд',
+  'д/р',
   // Japanese and Chinese, anywhere
   '生まれ',
   '生年月日',
@@ -628,15 +653,42 @@ const BORN_WORDS = [
   '出生',
   '生日',
 ].map(normalizeLabel);
+/** Scripts written without spaces between words, as `holds` reads them. */
+const UNSPACED_WORD = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u;
 /** Beginnings of words that ask about birth: Geburtsort, Geburtsdatum; рождения. */
 const BORN_STEMS = ['geburt', 'рождени', 'рождён', 'рожден'].map(normalizeLabel);
+
+const escape = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+/**
+ * BORN_WORDS as whole words (as `holds` reads them; words in scripts without spaces anywhere) and
+ * BORN_STEMS at the start of a word, in one pattern: it is read for every field of every form.
+ */
+const BORN_PATTERN = new RegExp(
+  [
+    ...BORN_WORDS.filter((word) => UNSPACED_WORD.test(word)).map(escape),
+    ...BORN_WORDS.filter((word) => !UNSPACED_WORD.test(word)).map(
+      (word) => `(?<![\\p{L}\\p{M}\\p{N}])${escape(word)}(?![\\p{L}\\p{M}\\p{N}])`,
+    ),
+    ...BORN_STEMS.map((stem) => `(?<![\\p{L}\\p{M}\\p{N}])${escape(stem)}`),
+  ].join('|'),
+  'u',
+);
+/** 生年 (year of birth), but not in 学生年数 or 先生年齢. */
+const BIRTH_YEAR_JA = /(?<![学先])生年/u;
+/**
+ * A name at birth ("Nom de naissance", "Birth name"): a name field Alex fills from Your details,
+ * not a date or place, unless the label asks for one too ("Name and date of birth").
+ */
+const NAME_AT_BIRTH =
+  /birth name|name at birth|(?:nom|nombre|apellidos?|nome|sobrenome) de (?:naissance|nacimiento|nascimento)|фамилия при рождении/u;
+const DATE_OR_PLACE =
+  /(?<![\p{L}])(?:date|fecha|datum|data|дата|lieu|place|lugar|local|ort|место|year|año|année|jahr|ano|год)(?![\p{L}])/u;
 
 /** Whether a label asks when or where the person was born, in any language Alex reads. */
 export function asksBirth(label: string): boolean {
   const text = normalizeLabel(label);
-  return (
-    BORN_WORDS.some((word) => holds(text, word)) || BORN_STEMS.some((stem) => begins(text, stem))
-  );
+  if (NAME_AT_BIRTH.test(text) && !DATE_OR_PLACE.test(text)) return false;
+  return BIRTH_YEAR_JA.test(text) || BORN_PATTERN.test(text);
 }
 
 /** Whether a label asks for a date of birth, in any pack's words. Alex never keeps one. */

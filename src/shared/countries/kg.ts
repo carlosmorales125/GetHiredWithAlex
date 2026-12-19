@@ -27,7 +27,7 @@ const KYRGYZ_QUESTIONS = {
     stems: ['туулган'],
   },
   birthplace: { labels: ['Туулган жери'], stems: ['туулган жер', 'туулган ор'] },
-  age: { exact: ['Жашы'], stems: ['жашыңыз'] },
+  age: { exact: ['Жашы'], stems: ['жашыңыз', 'жаштасыз'] },
   gender: { labels: ['Жынысы'], stems: ['жыныс'] },
   'marital-status': {
     labels: ['Үй-бүлөлүк абалы', 'Балдары', 'Балдарынын саны'],

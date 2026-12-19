@@ -1,7 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import type { CountryCode } from '@shared/countries';
 import type { LanguageCode } from '@shared/languages';
-import { isBirthDateLabel, isSensitiveLabel, yourselfReason } from '../../src/main/fill/yourself';
+import { fieldKey } from '../../src/main/fill/field-labels';
+import {
+  asksBirth,
+  isBirthDateLabel,
+  isSensitiveLabel,
+  yourselfReason,
+} from '../../src/main/fill/yourself';
 import { isNeverKept, namesForbidden } from '../../src/main/harness/guards/private-details';
 import { mayKeep } from '../../src/main/personal/draft';
 
@@ -97,5 +103,59 @@ describe('ordinary questions that mention no birth', () => {
       expect(isSensitiveLabel(label), label).toBe(false);
       expect(mayKeep(label, 'Yes'), label).toBe(true);
     }
+  });
+});
+
+/** Short forms of "date of birth" forms use: "Fecha de nac.", "Geb.-Datum", "生年". */
+const SHORT: [LanguageCode, CountryCode, string, string][] = [
+  ['es', 'RU', 'Fecha de nac.', '15/01/1990'],
+  ['es', 'RU', 'F. nac.', '15/01/1990'],
+  ['fr', 'RU', 'Date de naiss.', '15/01/1990'],
+  ['de', 'RU', 'Geb.-Datum', '15.01.1990'],
+  ['de', 'RU', 'Geb. am', '15. Januar 1990'],
+  ['pt-BR', 'BR', 'Data de nasc.', '15/01/1990'],
+  ['pt-PT', 'RU', 'Data nasc.', '15/01/1990'],
+  ['ja', 'JP', '生年', '1990'],
+  ['en', 'RU', 'DOB', '01/15/1990'],
+  ['en', 'RU', 'D.O.B.', '01/15/1990'],
+  ['ru', 'RU', 'Дата рожд.', '15.01.1990'],
+  ['ru', 'RU', 'Д/р', '15.01.1990'],
+];
+
+describe('short forms of "date of birth"', () => {
+  for (const [language, country, label, answer] of SHORT)
+    it(`never keeps "${label}" and leaves it to the person (${language})`, () => {
+      expect(mayKeep(label, answer), label).toBe(false);
+      expect(isNeverKept(label, answer), label).toBe(true);
+      expect(yourselfReason(label, language, country), label).toBe('sensitive');
+    });
+
+  it('leaves ordinary Japanese words with 生 and 年 alone', () => {
+    for (const label of ['学生年数', '卒業年', '入社年月'])
+      expect(asksBirth(label), label).toBe(false);
+  });
+});
+
+describe('names at birth', () => {
+  const NAMES: [LanguageCode, string][] = [
+    ['fr', 'Nom de naissance'],
+    ['es', 'Apellido de nacimiento'],
+    ['en', 'Birth name'],
+    ['en', 'Name at birth'],
+    ['pt-BR', 'Nome de nascimento'],
+  ];
+  it('are name fields Alex fills, as before', () => {
+    for (const [language, label] of NAMES) {
+      expect(fieldKey(label, language), label).not.toBeNull();
+      expect(asksBirth(label), label).toBe(false);
+      expect(isBirthDateLabel(label), label).toBe(false);
+      expect(isSensitiveLabel(label, undefined, 'fill'), label).toBe(false);
+      expect(yourselfReason(label, language, 'RU'), label).toBeNull();
+    }
+  });
+
+  it('while "Date of birth" is still caught', () => {
+    expect(isBirthDateLabel('Date of birth')).toBe(true);
+    expect(mayKeep('Date of birth', '01/15/1990')).toBe(false);
   });
 });

@@ -53,7 +53,7 @@ export const RUSSIAN_FORM_QUESTIONS: CountryPack['sensitiveQuestions'] = [
   },
   {
     id: 'age',
-    labels: { ru: ['Полных лет'] },
+    labels: { ru: ['Полных лет', 'Ваш возраст', 'Сколько вам лет'], en: ['How old are you'] },
     exact: { ru: ['Возраст'], en: ['Age'] },
   },
   {

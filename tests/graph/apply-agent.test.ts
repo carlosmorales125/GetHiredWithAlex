@@ -564,6 +564,22 @@ describe('fields code cannot place (classify_fields)', () => {
     expect(review.fills.find(({ label }) => label === 'Email *')?.via).toBeUndefined();
   });
 
+  it('places at most 40 fields in one request, and the rest in the next', async () => {
+    const pages = mockSite();
+    pages[1]!.fields.push(
+      ...Array.from({ length: 45 }, (_, index) => ({
+        ref: `x${index}`,
+        role: 'textbox' as const,
+        name: `Mystery ${index}`,
+      })),
+    );
+    const unsure = { fields: [] };
+    const { start, requests } = run({ pages, script: [unsure, unsure] });
+    await start();
+    expect(requests.map(({ input }) => (input.ask as string[]).length)).toEqual([40, 5]);
+    expect(question()).toMatchObject({ kind: 'review_before_submit' });
+  });
+
   it('counts what the model cost toward the cost limit', async () => {
     let spent = 0;
     const { start, requests } = run({

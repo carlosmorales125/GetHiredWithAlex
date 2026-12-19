@@ -599,7 +599,11 @@ export function buildApply({ openJob, browser, modelFor, retry, spent, secrets }
           const setup = state.fill!;
           const page = state.page as PageState;
           const labels = state.classifying.slice(0, MAX_CLASSIFY);
-          const asked = page.fields.filter(({ label }) => labels.includes(label));
+          // One field per label: the answer for it places every field with the same question.
+          const asked = labels.flatMap((label) => {
+            const field = page.fields.find((candidate) => candidate.label === label);
+            return field ? [field] : [];
+          });
           const before = spentSoFar();
           let answers: z.infer<typeof classifiedSchema> = [];
           try {
@@ -632,8 +636,8 @@ export function buildApply({ openJob, browser, modelFor, retry, spent, secrets }
           }
           const classified = { ...state.classified };
           for (const label of labels) {
-            const refs = asked.filter((field) => field.label === label).map(({ ref }) => ref);
-            const answer = answers.find(({ id }) => refs.includes(id));
+            const ref = asked.find((field) => field.label === label)?.ref;
+            const answer = answers.find(({ id }) => id === ref);
             classified[questionKey(label)] = answer
               ? { key: answer.key, whose: answer.whose }
               : { key: null, whose: 'unsure' };

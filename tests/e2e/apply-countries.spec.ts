@@ -3,7 +3,7 @@ import { basename, join } from 'node:path';
 import type { Page } from '@playwright/test';
 import JSZip from 'jszip';
 import { findBrowser } from '../../src/main/mcp/browsers';
-import { startModelServer, type ModelServer } from '../fixtures/local-server';
+import { startModelServer, type ChatRequest, type ModelServer } from '../fixtures/local-server';
 import { startMockAts } from '../fixtures/mock-ats';
 import { readPdfRuns } from '../fixtures/pdf-text';
 import { expect, root, test } from './app';
@@ -346,6 +346,24 @@ const singaporeanJob = JSON.stringify({
   company: 'Acme Singapore',
   location: 'Singapore',
 });
+
+/**
+ * The stand-in model's answer when Alex asks what fields its code can't place ask for
+ * (`classify_fields`): "Handphone" is the person's own phone, anything else unsure.
+ */
+function placeHandphone(request: ChatRequest): string {
+  const messages = request.body.messages as { role: string; content: string }[];
+  const input = JSON.parse(messages.find(({ role }) => role === 'user')!.content) as {
+    page: { fields: { ref: string; label: string }[] };
+    ask: string[];
+  };
+  const ref = input.page.fields.find(({ label }) => label === 'Handphone')?.ref;
+  return JSON.stringify({
+    fields: input.ask.map((id) =>
+      id === ref ? { id, key: 'phone', whose: 'self' } : { id, key: null, whose: 'unsure' },
+    ),
+  });
+}
 
 /** Your details, a resume, a job in another country, and its documents approved. */
 async function documentsApproved(
@@ -1131,6 +1149,7 @@ test.describe('Singapore', () => {
       await expect(page.getByTestId('country-conventions')).toHaveCount(0);
     });
     const before = models.chats.length;
+    models.state.answers = [placeHandphone];
     const apply = page.getByRole('region', { name: 'Apply' });
     await apply.getByRole('button', { name: 'Apply for this job' }).click();
     await apply.getByRole('button', { name: 'Fill it for me' }).click();
@@ -1147,6 +1166,12 @@ test.describe('Singapore', () => {
     ]) {
       await expect(table).toContainText(value);
     }
+    // "Handphone", which no word list knows, was placed by the AI and filled from Your details.
+    const placed = table.getByRole('row').filter({ hasText: 'Handphone' }).getByRole('cell').last();
+    await expect(placed).toContainText('Your details');
+    await expect(placed).toContainText('Placed by AI');
+    // Only that field says so.
+    await expect(table.getByText('Placed by AI')).toHaveCount(1);
     const yourself = apply.getByRole('list', { name: 'Fill these in yourself before you send' });
     await expect(yourself.getByRole('listitem')).toHaveText([
       'NRIC/FIN',
@@ -1186,8 +1211,15 @@ test.describe('Singapore', () => {
       residency: '',
     });
     expect(site.state.forms.sg.mobile?.replace(/\D/g, '')).toContain('91234567');
+    expect(site.state.forms.sg.handphone?.replace(/\D/g, '')).toContain('91234567');
     expect(site.state.submitted).toBe(false);
-    // Nothing was drafted, so no model saw the form.
-    expect(models.chats.length - before).toBe(0);
+    // One request placed "Handphone", and it held the labels, never the person's details.
+    const asked = models.chats.slice(before);
+    expect(asked).toHaveLength(1);
+    const sent = JSON.stringify(asked[0]!.body);
+    expect(sent).toContain('Handphone');
+    for (const value of ['weiming.tan@example.com', '9123 4567', '91234567', 'Tampines']) {
+      expect(sent).not.toContain(value);
+    }
   });
 });

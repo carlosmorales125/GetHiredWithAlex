@@ -263,6 +263,8 @@ const SINGAPOREAN_FIELDS = [
   text('name', 'Full Name', 'text', true),
   text('email', 'Email', 'email', true),
   text('mobile', 'Mobile Number', 'tel'),
+  // A word no list of Alex's knows: the AI says it is the person's phone (classify_fields).
+  text('handphone', 'Handphone', 'tel'),
   text('block', 'Blk/House No.'),
   text('street', 'Street Name'),
   text('unit', 'Unit No.'),

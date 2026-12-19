@@ -72,7 +72,7 @@ Si vives en Singapur y algo no parece correcto, como un campo que Alex no recono
 
 ## Lo que viene
 
-Singapur es el undécimo país con el que funciona Alex, después de Estados Unidos, India, Japón, Brasil, Egipto, Indonesia, Vietnam, Pakistán, Bangladés y China. Cada nuevo país llega en su propia versión, investigado a partir de sus propias fuentes y anunciado aquí en el blog. Vendrán más países.
+Singapur es el undécimo país con el que funciona Alex, después de Estados Unidos, India, Japón, Brasil, Egipto, Indonesia, Vietnam, Pakistán, Bangladés y China. Cada nuevo país se investiga a partir de sus propias fuentes y se anuncia aquí en el blog. Vendrán más países.
 
 ## En resumen
 

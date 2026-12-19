@@ -72,7 +72,7 @@ Jika Anda tinggal di Rusia dan ada yang tampak salah, beri tahu kami. Email satu
 
 ## Selanjutnya
 
-Rusia adalah negara kedua belas yang didukung Alex, setelah Amerika Serikat, India, Jepang, Brasil, Mesir, Indonesia, Vietnam, Pakistan, Bangladesh, Tiongkok, dan Singapura. Berikutnya Belarus, Kazakstan, dan Kirgizstan. Setiap negara baru hadir sebagai rilisnya sendiri, diteliti dari sumbernya sendiri, dan diumumkan di blog ini.
+Rusia adalah negara kedua belas yang didukung Alex, setelah Amerika Serikat, India, Jepang, Brasil, Mesir, Indonesia, Vietnam, Pakistan, Bangladesh, Tiongkok, dan Singapura. Belarus, Kazakstan, dan Kirgizstan hadir bersamaan. Dengan ketiganya, negara-negara yang kami rencanakan untuk formulir berbahasa Rusia sudah selesai. Berikutnya adalah negara-negara berbahasa Jerman: Jerman, Austria, Swiss, Liechtenstein, Luksemburg, dan Belgia. Setiap negara baru diteliti dari sumbernya sendiri dan diumumkan di blog ini.
 
 ## Singkatnya
 

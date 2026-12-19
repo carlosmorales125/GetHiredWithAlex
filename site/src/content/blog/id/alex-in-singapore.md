@@ -72,7 +72,7 @@ Jika Anda tinggal di Singapura dan ada yang tampak salah, misalnya kolom yang ti
 
 ## Selanjutnya
 
-Singapura adalah negara kesebelas yang didukung Alex, setelah Amerika Serikat, India, Jepang, Brasil, Mesir, Indonesia, Vietnam, Pakistan, Bangladesh, dan Tiongkok. Setiap negara baru hadir sebagai rilisnya sendiri, diteliti dari sumbernya sendiri, dan diumumkan di blog ini. Negara lain akan menyusul.
+Singapura adalah negara kesebelas yang didukung Alex, setelah Amerika Serikat, India, Jepang, Brasil, Mesir, Indonesia, Vietnam, Pakistan, Bangladesh, dan Tiongkok. Setiap negara baru diteliti dari sumbernya sendiri dan diumumkan di blog ini. Negara lain akan menyusul.
 
 ## Singkatnya
 

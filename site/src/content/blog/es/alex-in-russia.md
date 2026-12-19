@@ -72,7 +72,7 @@ Si vives en Rusia y algo parece incorrecto, cuéntanoslo, por favor. Un correo d
 
 ## Qué viene después
 
-Rusia es el duodécimo país con el que funciona Alex, después de Estados Unidos, India, Japón, Brasil, Egipto, Indonesia, Vietnam, Pakistán, Bangladés, China y Singapur. Después vienen Bielorrusia, Kazajistán y Kirguistán. Cada nuevo país llega en su propia versión, investigado a partir de sus propias fuentes y anunciado aquí en el blog.
+Rusia es el duodécimo país con el que funciona Alex, después de Estados Unidos, India, Japón, Brasil, Egipto, Indonesia, Vietnam, Pakistán, Bangladés, China y Singapur. Bielorrusia, Kazajistán y Kirguistán llegan al mismo tiempo. Con ellos, los países que planeamos para formularios en ruso están listos. Después vienen los países donde se habla alemán: Alemania, Austria, Suiza, Liechtenstein, Luxemburgo y Bélgica. Cada nuevo país se investiga a partir de sus propias fuentes y se anuncia aquí en el blog.
 
 ## En resumen
 

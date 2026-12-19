@@ -72,7 +72,7 @@ Si vous vivez en Russie et que quelque chose semble faux, dites-le-nous. Un e-ma
 
 ## La suite
 
-La Russie est le douzième pays pris en charge par Alex, après les États-Unis, l’Inde, le Japon, le Brésil, l’Égypte, l’Indonésie, le Vietnam, le Pakistan, le Bangladesh, la Chine et Singapour. Viennent ensuite la Biélorussie, le Kazakhstan et le Kirghizistan. Chaque nouveau pays arrive dans sa propre version, étudié à partir de ses propres sources et annoncé ici sur le blog.
+La Russie est le douzième pays pris en charge par Alex, après les États-Unis, l’Inde, le Japon, le Brésil, l’Égypte, l’Indonésie, le Vietnam, le Pakistan, le Bangladesh, la Chine et Singapour. La Biélorussie, le Kazakhstan et le Kirghizistan arrivent en même temps. Avec eux, les pays que nous avions prévus pour les formulaires en russe sont prêts. Viennent ensuite les pays où l’on parle allemand : l’Allemagne, l’Autriche, la Suisse, le Liechtenstein, le Luxembourg et la Belgique. Chaque nouveau pays est étudié à partir de ses propres sources et annoncé ici, sur le blog.
 
 ## En bref
 

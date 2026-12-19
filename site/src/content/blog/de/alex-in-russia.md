@@ -72,7 +72,7 @@ Wenn Sie in Russland leben und etwas falsch aussieht, sagen Sie es uns bitte. Ei
 
 ## Wie es weitergeht
 
-Russland ist das zwölfte Land, das Alex unterstützt, nach den USA, Indien, Japan, Brasilien, Ägypten, Indonesien, Vietnam, Pakistan, Bangladesch, China und Singapur. Als Nächstes kommen Belarus, Kasachstan und Kirgisistan. Jedes neue Land kommt als eigene Version, recherchiert aus eigenen Quellen und hier im Blog angekündigt.
+Russland ist das zwölfte Land, das Alex unterstützt, nach den USA, Indien, Japan, Brasilien, Ägypten, Indonesien, Vietnam, Pakistan, Bangladesch, China und Singapur. Belarus, Kasachstan und Kirgisistan kommen zur selben Zeit. Mit ihnen sind die Länder fertig, die wir für Formulare auf Russisch geplant haben. Danach kommen die Länder, in denen Deutsch gesprochen wird: Deutschland, Österreich, die Schweiz, Liechtenstein, Luxemburg und Belgien. Jedes neue Land wird aus eigenen Quellen recherchiert und hier im Blog angekündigt.
 
 ## Kurz gesagt
 

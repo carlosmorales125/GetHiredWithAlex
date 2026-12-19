@@ -72,7 +72,7 @@ Se você mora na Rússia e algo parece errado, conte para nós. Um e-mail de uma
 
 ## O que vem a seguir
 
-A Rússia é o décimo segundo país com que o Alex funciona, depois dos Estados Unidos, Índia, Japão, Brasil, Egito, Indonésia, Vietnã, Paquistão, Bangladesh, China e Singapura. Em seguida vêm Belarus, Cazaquistão e Quirguistão. Cada novo país chega em sua própria versão, pesquisado a partir de suas próprias fontes e anunciado aqui no blog.
+A Rússia é o décimo segundo país com que o Alex funciona, depois dos Estados Unidos, Índia, Japão, Brasil, Egito, Indonésia, Vietnã, Paquistão, Bangladesh, China e Singapura. Belarus, Cazaquistão e Quirguistão chegam ao mesmo tempo. Com eles, os países que planejamos para formulários em russo ficam prontos. Depois vêm os países onde se fala alemão: Alemanha, Áustria, Suíça, Liechtenstein, Luxemburgo e Bélgica. Cada novo país é pesquisado a partir de suas próprias fontes e anunciado aqui no blog.
 
 ## Em resumo
 

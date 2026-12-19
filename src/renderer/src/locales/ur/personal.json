@@ -157,7 +157,7 @@
   "field": {
     "person": {
       "firstName": "پہلا نام",
-      "middleName": "درمیانی نام یا ولدیت",
+      "middleName": "درمیانی نام",
       "lastName": "آخری نام",
       "firstNameReading": "پہلا نام (تلفظ)",
       "lastNameReading": "آخری نام (تلفظ)",

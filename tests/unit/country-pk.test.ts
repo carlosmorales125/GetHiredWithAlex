@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { COUNTRY_PACKS, packFor } from '@shared/countries';
 import type { LanguageCode } from '@shared/languages';
 import { asksRegisteredAddress, labelKey } from '../../src/main/fill/field-labels';
@@ -534,5 +536,16 @@ describe("the parents' names on Pakistani forms", () => {
       expect(reason(label), label).toBe('sensitive');
     for (const label of ['والدہ کا نام', 'ماں کا نام'])
       expect(reason(label, 'ur'), label).toBe('sensitive');
+  });
+});
+
+describe('Your details’ middle name field in Urdu', () => {
+  it('never invites the father’s name (ولدیت, S/O), which would go into every full name', () => {
+    const labels = JSON.parse(
+      readFileSync(join(__dirname, '../../src/renderer/src/locales/ur/personal.json'), 'utf8'),
+    ) as { field: { person: { middleName: string } } };
+    const label = labels.field.person.middleName;
+    expect(label).toContain('درمیانی نام');
+    for (const word of ['ولدیت', 'والد', 'باپ']) expect(label, word).not.toContain(word);
   });
 });

@@ -234,11 +234,14 @@ const fr: Labels = {
   preferredName: ["nom d'usage", 'prénom usuel'],
   email: ['e-mail', 'courriel', 'adresse e-mail', 'adresse électronique', 'email'],
   phone: ['téléphone', 'numéro de téléphone', 'portable', 'mobile'],
-  street: ['adresse', 'rue', 'adresse postale'],
-  city: ['ville'],
+  street: ['adresse', 'rue', 'adresse postale', 'rue et numéro', 'rue et n°', 'rue et no'],
+  // The house number apart from the street, as Swiss forms ask it ("Rue", "N°").
+  streetNumber: ['numéro de rue', 'numéro de maison'],
+  // Swiss French: "Localité" is the town, "NPA" the postal code, "Canton" the region.
+  city: ['ville', 'localité'],
   area: ['quartier', 'lieu-dit', 'arrondissement'],
-  region: ['région', 'province', 'état', 'département'],
-  postalCode: ['code postal'],
+  region: ['région', 'province', 'état', 'département', 'canton'],
+  postalCode: ['code postal', 'npa', 'npa localité'],
   country: ['pays'],
   linkedin: ['linkedin', 'profil linkedin'],
   github: ['github'],
@@ -271,7 +274,18 @@ const de: Labels = {
   preferredName: ['rufname', 'bevorzugter name'],
   email: ['e-mail', 'e-mail-adresse', 'email'],
   phone: ['telefon', 'telefonnummer', 'handynummer', 'mobilnummer'],
-  street: ['straße', 'adresse', 'anschrift', 'straße und hausnummer'],
+  // Swiss German writes "ss" for "ß" ("Strasse").
+  street: [
+    'straße',
+    'strasse',
+    'adresse',
+    'anschrift',
+    'straße und hausnummer',
+    'strasse und hausnummer',
+    'straße und nr',
+    'strasse und nr',
+    'strasse nr',
+  ],
   // The house number apart from the street ("Musterstraße", "12a"), as German forms ask it.
   streetNumber: ['hausnummer', 'hausnr', 'haus-nr'],
   // "Adresszusatz" holds the rest of the street line (floor, rear building); a c/o line names
@@ -305,7 +319,18 @@ const de: Labels = {
     'verfügbar ab',
   ],
   noticePeriod: ['kündigungsfrist'],
-  salary: ['gehaltsvorstellung', 'gehaltsvorstellungen', 'gehalt', 'wunschgehalt', 'gehaltswunsch'],
+  // "Lohn" is the Swiss and Austrian word for pay as well.
+  salary: [
+    'gehaltsvorstellung',
+    'gehaltsvorstellungen',
+    'gehalt',
+    'wunschgehalt',
+    'gehaltswunsch',
+    'lohnvorstellung',
+    'lohnvorstellungen',
+    'lohnwunsch',
+    'lohn',
+  ],
   heardAbout: ['wie haben sie von uns erfahren', 'wie sind sie auf uns aufmerksam geworden'],
   gender: ['geschlecht'],
   ethnicity: ['ethnische herkunft', 'ethnische zugehörigkeit'],
@@ -1090,6 +1115,8 @@ const WHOLE_LABELS: Partial<Record<LanguageCode, Partial<Record<FieldKey, readon
   'pt-BR': { streetNumber: ['número', 'numero'] },
   // "Nr." alone beside "Straße" is the house number; "Telefonnr." asks something else.
   de: { streetNumber: ['nr'] },
+  // "N°", "No" or "Numéro" alone beside "Rue" is the house number.
+  fr: { streetNumber: ['n°', 'no', 'nº', 'numéro', 'numero'] },
   // "Nama perusahaan", "Nama atasan" and "Nama sekolah" are the names of something else.
   id: { fullName: ['nama'] },
   // "M.I." and "MI": the middle initial, only as the whole label.
@@ -1172,7 +1199,8 @@ function withoutMarker(text: string, marker: RegExp, language: LanguageCode) {
 const NUMBER_WORDS: Partial<Record<LanguageCode, readonly string[]>> = {
   en: ['number', 'house number'],
   es: ['número', 'numero'],
-  fr: ['numéro', 'numero'],
+  // "N°" reads as "n" once its sign is gone.
+  fr: ['numéro', 'numero', 'no', 'n'],
   de: ['hausnummer', 'nummer', 'nr'],
   'pt-BR': ['número', 'numero'],
   'pt-PT': ['número', 'numero', 'número da porta'],

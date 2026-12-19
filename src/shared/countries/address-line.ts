@@ -48,8 +48,11 @@ const NUMBER_FIRST: ReadonlySet<CountryCode> = new Set([
 ]);
 /** Countries that write an address without commas, largest part first (Japan). */
 const NO_COMMAS: ReadonlySet<CountryCode> = new Set(['JP']);
-/** Countries that write the house number right after the street, with no comma ("Musterstraße 12a"). */
-const NUMBER_AFTER_SPACE: ReadonlySet<CountryCode> = new Set(['DE']);
+/**
+ * Countries that write the house number right after the street, with no comma ("Musterstraße 12a",
+ * "Bahnhofstrasse 21", "Rue du Rhône 42").
+ */
+const NUMBER_AFTER_SPACE: ReadonlySet<CountryCode> = new Set(['DE', 'AT', 'CH', 'LI']);
 
 /**
  * The street with its house number, in the order the address's country writes them: "18 Magnolia

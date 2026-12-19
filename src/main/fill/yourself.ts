@@ -370,10 +370,18 @@ const UNSPACED =
 const BREAKDOWN = /^[層別]+([^\s/-]?)/u;
 /**
  * Pack labels that are no ID on a resume: a nurse's "License number: RN-12345" is a
- * professional license, not a driver's license. Forms still hand them over (`isIdLabel`).
+ * professional license, not a driver's license, and an "Issue date" a certification's. Forms still hand them over (`isIdLabel`).
  */
 const NOT_ON_A_RESUME = new Set(
-  ['License number', 'Licence number', 'Número de licencia'].flatMap(foldLabel),
+  [
+    'License number',
+    'Licence number',
+    'Número de licencia',
+    // A certification's "Issue date: 2020"; on forms, the passport's (ru.ts and others).
+    'Date of issue',
+    'Issue date',
+    'Дата выдачи',
+  ].flatMap(foldLabel),
 );
 
 /** A bracketed part of a label, read apart from it: "Religion (if any)", "本籍（フリガナ）". */

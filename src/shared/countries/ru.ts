@@ -195,12 +195,23 @@ export const RU_PACK: CountryPack = {
           'Номер паспорта',
           'Серия и номер',
           'Кем выдан',
+          // Its date of issue, part of the passport's details.
+          'Дата выдачи паспорта',
           'Код подразделения',
           'Загранпаспорт',
           'Номер загранпаспорта',
         ],
-        en: ['Passport number', 'Passport series and number', 'Passport details'],
+        en: [
+          'Passport number',
+          'Passport series and number',
+          'Passport details',
+          'Passport issue date',
+          'Passport date of issue',
+        ],
       },
+      // The date of issue, as the whole label only: a certification's "Issue date" is no
+      // passport's.
+      exact: { ru: ['Дата выдачи', 'Когда выдан'], en: ['Date of issue', 'Issue date'] },
     },
     {
       // СНИЛС: eleven digits with a check number, read by its shape too.

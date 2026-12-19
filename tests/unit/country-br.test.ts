@@ -376,7 +376,10 @@ describe('Brazil, fix round 3: symbols that NFKC turns into letters never hide a
       for (const { labels, exact } of [...pack.idFields, ...pack.sensitiveQuestions])
         for (const list of [...Object.values(labels), ...Object.values(exact ?? {})])
           for (const label of (list ?? []).filter(
-            (one) => !/^(?:licen[cs]e number|número de licencia)$/i.test(one),
+            (one) =>
+              !/^(?:licen[cs]e number|número de licencia|date of issue|issue date|дата выдачи)$/i.test(
+                one,
+              ),
           ))
             for (const symbol of symbols)
               for (const line of [`${label}${symbol}: X`, `${symbol}${label}: X`])
@@ -441,7 +444,10 @@ describe('Brazil, fix round 4: labels in both readings, without a sentinel, thro
       for (const { labels, exact } of [...pack.idFields, ...pack.sensitiveQuestions])
         for (const list of [...Object.values(labels), ...Object.values(exact ?? {})])
           for (const label of (list ?? []).filter(
-            (one) => !/^(?:licen[cs]e number|número de licencia)$/i.test(one),
+            (one) =>
+              !/^(?:licen[cs]e number|número de licencia|date of issue|issue date|дата выдачи)$/i.test(
+                one,
+              ),
           ))
             for (const symbol of symbols) {
               const chars = [...label];
@@ -539,7 +545,10 @@ describe('Brazil, fix round 5: every reading of a label, invisible gaps, colon l
       for (const { labels, exact } of [...pack.idFields, ...pack.sensitiveQuestions])
         for (const list of [...Object.values(labels), ...Object.values(exact ?? {})])
           for (const label of (list ?? []).filter(
-            (one) => !/^(?:licen[cs]e number|número de licencia)$/i.test(one),
+            (one) =>
+              !/^(?:licen[cs]e number|número de licencia|date of issue|issue date|дата выдачи)$/i.test(
+                one,
+              ),
           )) {
             const lines: string[] = [];
             if (label.includes(' ')) lines.push(`${label.replaceAll(' ', '\u200B')}: X`);

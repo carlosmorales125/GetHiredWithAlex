@@ -110,9 +110,24 @@ export const KG_PACK: CountryPack = {
       {
         id: 'passport',
         labels: {
-          ru: ['Паспорт', 'Номер паспорта', 'Серия и номер паспорта', 'Паспортные данные'],
-          en: ['Passport number', 'Passport details'],
+          // With the passport's date of issue, part of its details.
+          ru: [
+            'Паспорт',
+            'Номер паспорта',
+            'Серия и номер паспорта',
+            'Паспортные данные',
+            'Дата выдачи паспорта',
+          ],
+          en: [
+            'Passport number',
+            'Passport details',
+            'Passport issue date',
+            'Passport date of issue',
+          ],
         },
+        // The date of issue, as the whole label only: a certification's "Issue date" is no
+        // passport's.
+        exact: { ru: ['Дата выдачи', 'Когда выдан'], en: ['Date of issue', 'Issue date'] },
       },
     ],
     KYRGYZ_IDS,

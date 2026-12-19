@@ -97,6 +97,28 @@ describe('the Russia pack', () => {
     expect(yourselfReason('СНИЛС', 'ru', 'US')).toBe('id');
   });
 
+  it('hands over the passport’s date of issue with the passport, in the four packs that leave it to the person', () => {
+    const labels: [string, LanguageCode][] = [
+      ['Дата выдачи', 'ru'],
+      ['Когда выдан', 'ru'],
+      ['Дата выдачи паспорта', 'ru'],
+      ['Date of issue', 'en'],
+      ['Issue date', 'en'],
+      ['Passport issue date', 'en'],
+    ];
+    for (const country of ['RU', 'BY', 'KZ', 'KG'])
+      for (const [label, language] of labels) {
+        expect(yourselfReason(label, language, country), `${label} (${country})`).toBe('id');
+        expect(mayKeep(label, '01.02.2015'), label).toBe(false);
+        expect(isNeverKept(label, ''), label).toBe(true);
+      }
+    // Only as the whole label: a certification's issue date is no passport's.
+    expect(reason('Certification issue date', 'en')).toBeNull();
+    expect(reason('Дата выдачи диплома')).toBeNull();
+    // A resume's "Issue date" line, under a certification, stays for the model to read.
+    expect(removed('Issue date: 2020')).toBe(false);
+  });
+
   it('hands over the sensitive questions of Russian forms', () => {
     for (const label of [
       'Дата рождения',

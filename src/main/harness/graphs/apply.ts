@@ -15,11 +15,13 @@ import {
   type FillSetup,
 } from '@shared/apply';
 import type { PersonalItem } from '@shared/personal';
+import { FIELD_KEYS, MODEL_KEYS, type FieldKey } from '../../fill/field-labels';
 import { pageForModel } from '../../fill/page-view';
 import { planPage, questionKey, type PagePlan, type PageState } from '../../fill/plan-page';
 import { pageButtons, pageFields, readSnapshot } from '../../mcp/snapshot';
 import { knownValues } from '../../personal/known';
 import { companyClaims, draftDetails, draftRefusal, mayKeep } from '../../personal/draft';
+import { isPassing } from '../errors';
 import { budgetState, checkAction, isAllowedAddress, type McpCall } from '../guards/browse';
 import { checkClaims } from '../guards/claims';
 import { checkFill, type Fill } from '../guards/fill';
@@ -29,6 +31,9 @@ import { textsIn } from '../guards/truth';
 import { prompts } from '../prompts';
 import type { AgentBrowser, GraphContext } from './context';
 
+/** The most fields one `classify_fields` request places; the rest go in the next one. */
+const MAX_CLASSIFY = 40;
+
 /** A note for the user in a draft, such as "[Add a time when …]". */
 const NOTE = /\[[^\]\n]{1,300}\]/g;
 
@@ -37,6 +42,7 @@ const plannedSchema = z.object({
   label: z.string(),
   shown: z.string(),
   source: fillEntrySchema.shape.source,
+  via: fillEntrySchema.shape.via,
   check: z.any().nullable(),
 });
 const pageSchema = z.object({
@@ -46,6 +52,18 @@ const pageSchema = z.object({
   fields: z.array(z.any()),
   buttons: z.array(z.any()),
 });
+const WHOSE = ['self', 'other', 'unsure'] as const;
+/** What a model says fields code can't place ask for: one of the person's own details, or none. */
+export const classifiedSchema = z.array(
+  z.object({
+    /** The field's `ref`, as the request gives it. */
+    id: z.string(),
+    key: z.enum(MODEL_KEYS as [FieldKey, ...FieldKey[]]).nullable(),
+    whose: z.enum(WHOSE),
+  }),
+);
+const classifyAnswerSchema = z.object({ fields: classifiedSchema.max(MAX_CLASSIFY) });
+
 const askingSchema = z.object({
   label: z.string(),
   type: z.string(),
@@ -67,6 +85,15 @@ const State = new StateSchema({
   plan: z.array(plannedSchema).default([]),
   /** The open questions on this page still to draft or review. */
   questions: z.array(z.string()).default([]),
+  /** Labels of the fields on this page code can't place, for `classify_fields`. */
+  classifying: z.array(z.string()).default([]),
+  /**
+   * What a model said each field code couldn't place asks for, by question, so it is asked once
+   * per run, also after a crash.
+   */
+  classified: z
+    .record(z.string(), z.object({ key: z.enum(FIELD_KEYS).nullable(), whose: z.enum(WHOSE) }))
+    .default({}),
   drafted: z
     .record(z.string(), z.object({ text: z.string(), problems: z.array(z.string()) }))
     .default({}),
@@ -209,6 +236,7 @@ function planStep(state: State, minutes: number) {
     tries: state.tries,
     uploaded: state.uploaded,
     filledBefore: filledSoFar(state.fills),
+    classified: state.classified,
   });
   const fills = logged(state.fills, [
     ...result.skipped.map((label) => ({
@@ -218,10 +246,11 @@ function planStep(state: State, minutes: number) {
       status: 'skipped' as const,
     })),
     // Already as they should be: done, with nothing to do.
-    ...result.kept.map(({ label, value, source }) => ({
+    ...result.kept.map(({ label, value, source, via }) => ({
       label,
       value,
       source,
+      ...(via ? { via } : {}),
       status: 'filled' as const,
     })),
   ]);
@@ -236,6 +265,8 @@ function planStep(state: State, minutes: number) {
   switch (result.next) {
     case 'act':
       return { ...noted, plan: result.plan, next: 'act' };
+    case 'classify':
+      return { ...noted, classifying: result.labels, next: 'classify' };
     case 'draft':
       return { ...noted, questions: result.questions, next: 'draft' };
     case 'review_drafts': {
@@ -273,6 +304,7 @@ const filledSoFar = (fills: readonly { status: string }[]) =>
 /** The plan's route, for the edges. */
 const ROUTES = {
   act: 'guard_action',
+  classify: 'classify_fields',
   draft: 'draft_answer',
   review_drafts: 'review_drafts',
   ask: 'ask_person',
@@ -295,6 +327,7 @@ const answerSchema = z.object({ answer: z.string().trim().min(1).max(5_000) });
  * With the browser agent:
  *   check_browser ─► (⏸ ask_download ─► download_browser) ─► open_page ─► snapshot_page ─► plan_step
  *   plan_step ─► guard_action ─► execute_action ─► verify_step ─► guard_action | snapshot_page
+ *            ─► classify_fields ─► plan_step
  *            ─► draft_answer ─► plan_step        ─► ⏸ review_drafts ─► plan_step
  *            ─► ⏸ ask_person ─► plan_step        ─► choose_next ─► guard_action
  *            ─► ⏸ takeover ─► snapshot_page      ─► ⏸ budget ─► plan_step
@@ -495,6 +528,7 @@ export function buildApply({ openJob, browser, modelFor, retry, spent, secrets }
                     label: planned!.label,
                     value: planned!.shown,
                     source: planned!.source,
+                    ...(planned!.via ? { via: planned!.via } : {}),
                     status: 'filled',
                   },
                 ]),
@@ -554,6 +588,59 @@ export function buildApply({ openJob, browser, modelFor, retry, spent, secrets }
           return {
             drafted: { ...state.drafted, [questionKey(question)]: { text: answer, problems } },
             questions: state.questions.slice(1),
+            cost: state.cost + (spentSoFar() - before),
+          };
+        },
+        { retryPolicy: retry },
+      )
+      .addNode(
+        'classify_fields',
+        async (state: State, { signal }) => {
+          const setup = state.fill!;
+          const page = state.page as PageState;
+          const labels = state.classifying.slice(0, MAX_CLASSIFY);
+          const asked = page.fields.filter(({ label }) => labels.includes(label));
+          const before = spentSoFar();
+          let answers: z.infer<typeof classifiedSchema> = [];
+          try {
+            // Labels, types, options and the page's headings only: never a value (rule 4g).
+            const { value: view } = pageForModel({
+              page: { url: page.url, title: page.title, outline: page.outline, elements: [] },
+              fields: page.fields,
+              buttons: [],
+              known: knownValues(setup.items as PersonalItem[]),
+            });
+            const answer = await modelFor('apply').ask({
+              prompt: prompts.classifyFields,
+              input: {
+                page: view,
+                ask: asked.map(({ ref }) => ref),
+                language: setup.language,
+                jobCountry: setup.jobCountry ?? null,
+              },
+              schema: classifyAnswerSchema,
+              signal,
+              temperature: 0,
+              answerTokens: 100 + 40 * asked.length,
+            });
+            answers = answer.fields;
+          } catch (error) {
+            // Stopped, or worth another try by itself: as any model node. Anything else, such
+            // as no model or an answer that stayed invalid after its retry, leaves every field
+            // to the person, as before.
+            if (signal.aborted || isPassing(error)) throw error;
+          }
+          const classified = { ...state.classified };
+          for (const label of labels) {
+            const refs = asked.filter((field) => field.label === label).map(({ ref }) => ref);
+            const answer = answers.find(({ id }) => refs.includes(id));
+            classified[questionKey(label)] = answer
+              ? { key: answer.key, whose: answer.whose }
+              : { key: null, whose: 'unsure' };
+          }
+          return {
+            classified,
+            classifying: [],
             cost: state.cost + (spentSoFar() - before),
           };
         },
@@ -763,6 +850,7 @@ export function buildApply({ openJob, browser, modelFor, retry, spent, secrets }
         ({ next }: State) => (next === 'guard' ? 'guard_action' : 'snapshot_page'),
         ['guard_action', 'snapshot_page'],
       )
+      .addEdge('classify_fields', 'plan_step')
       .addConditionalEdges(
         'draft_answer',
         ({ questions }: State) => (questions.length > 0 ? 'draft_answer' : 'plan_step'),

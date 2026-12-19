@@ -10,6 +10,7 @@ import { Runner } from '../../src/main/harness/runner';
 import { fullProfile, item } from '../fixtures/forms/common-fields';
 import { fakeBrowser, mockSite, type FakePage } from './fake-browser';
 import { fakeModel } from './fake-model';
+import { HarnessError } from '../../src/main/harness/errors';
 
 let folder: string;
 let checkpoints: Checkpoints;
@@ -527,5 +528,167 @@ describe('the browser agent', () => {
     expect(question()).toMatchObject({ kind: 'review_before_submit' });
     expect(new Set(log.typed.map(({ ref }) => ref)).size).toBe(log.typed.length);
     expect(log.submitted).toBe(false);
+  });
+});
+
+describe('fields code cannot place (classify_fields)', () => {
+  /** The mock site with a required "Handphone" on the first form page. */
+  const withHandphone = () => {
+    const pages = mockSite();
+    pages[1]!.fields.splice(4, 0, {
+      ref: 'e70',
+      role: 'textbox',
+      name: 'Handphone',
+      required: true,
+    });
+    return pages;
+  };
+  const placed = { fields: [{ id: 'e70', key: 'phone', whose: 'self' }] };
+
+  it('fills a field the model placed from Your details, and asks the model once per label', async () => {
+    const { start, requests, log } = run({ pages: withHandphone(), script: [placed] });
+    await start();
+    expect(requests).toHaveLength(1);
+    expect(requests[0]!.prompt.version).toBe('classify-fields.v1');
+    expect(log.typed).toContainEqual({ ref: 'e70', text: '+1 404 555 0142' });
+    const review = question();
+    if (review.kind !== 'review_before_submit') throw new Error(review.kind);
+    expect(review.fills.find(({ label }) => label === 'Handphone')).toEqual({
+      label: 'Handphone',
+      value: '+1 404 555 0142',
+      source: 'personal',
+      via: 'ai',
+      status: 'filled',
+    });
+    // Fields code placed itself say nothing of the sort.
+    expect(review.fills.find(({ label }) => label === 'Email *')?.via).toBeUndefined();
+  });
+
+  it('counts what the model cost toward the cost limit', async () => {
+    let spent = 0;
+    const { start, requests } = run({
+      pages: withHandphone(),
+      spent: () => spent,
+      script: [placed],
+    });
+    // Placing the field costs 0.45 of the 0.50 limit.
+    const push = requests.push.bind(requests);
+    requests.push = (...items) => {
+      spent = 0.45;
+      return push(...items);
+    };
+    await start();
+    expect(question()).toEqual({ kind: 'budget', spent: 0.45, limit: 0.5 });
+  });
+
+  it('never asks the model again after a crash and a resume', async () => {
+    const { start, resume, requests, log } = run({ pages: withHandphone(), script: [placed] });
+    // The first typing, after the model placed the field, fails.
+    log.failOnce = 'browser_type';
+    await start();
+    expect(last().type).toBe('harness:error');
+    expect(requests).toHaveLength(1);
+    await resume();
+    expect(question()).toMatchObject({ kind: 'review_before_submit' });
+    expect(requests).toHaveLength(1);
+    expect(log.typed).toContainEqual({ ref: 'e70', text: '+1 404 555 0142' });
+  });
+
+  it.each([
+    ['an answer that is not valid', [{ fields: 'phone' }]],
+    ['a key outside the fixed set', [{ fields: [{ id: 'e70', key: 'ssn', whose: 'self' }] }]],
+    ['no answer after the retry', [new HarnessError('bad_answer')]],
+    ['a model that times out', [new HarnessError('timeout')]],
+  ])('asks the person after %s, without a crash', async (_, script) => {
+    const { start, requests, log } = run({ pages: withHandphone(), script });
+    await start();
+    expect(requests).toHaveLength(1);
+    expect(question()).toMatchObject({
+      kind: 'ask_person',
+      field: { label: 'Handphone' },
+      reason: 'unknown',
+    });
+    expect(log.typed.some(({ ref }) => ref === 'e70')).toBe(false);
+  });
+
+  it('asks the person when no model is set up', async () => {
+    const site = fakeBrowser(withHandphone());
+    const runner = new Runner({
+      checkpoints,
+      modelFor: () => {
+        throw new HarnessError('no_model');
+      },
+      readPage: () => Promise.reject(new Error('No page should be read')),
+      browser: site.browser,
+      spent: () => 0,
+      emit: (event) => events.push(event),
+      retryDelayMs: 1,
+    });
+    await runner.start({
+      runId,
+      graph: 'apply',
+      input: { url: JOB, mode: 'agent', fill: setup() },
+    });
+    expect(question()).toMatchObject({ kind: 'ask_person', field: { label: 'Handphone' } });
+  });
+
+  it('never fills a field about someone else, an ID or a birth date, whatever the model says', async () => {
+    const pages = mockSite();
+    const labels = [
+      'Emergency contact phone',
+      "Reference's email",
+      'Телефон контактного лица',
+      'Company phone',
+      'Passport number',
+      'Дата рождения',
+    ];
+    pages[1]!.fields.push(
+      ...labels.map((name, index) => ({
+        ref: `e7${index}`,
+        role: 'textbox' as const,
+        name,
+      })),
+    );
+    // Any request at all would be answered "your phone" for every field.
+    const everyField = {
+      fields: labels.map((_, index) => ({ id: `e7${index}`, key: 'phone', whose: 'self' })),
+    };
+    for (const language of ['en', 'ru'] as const) {
+      events = [];
+      runId = randomUUID();
+      const { start, requests, log } = run({
+        pages: structuredClone(pages),
+        script: [everyField, everyField],
+      });
+      await start(setup({ language, jobCountry: language === 'ru' ? null : 'US' }));
+      expect(requests, language).toHaveLength(0);
+      expect(
+        log.typed.filter(({ ref }) => /^e7\d$/.test(ref)),
+        language,
+      ).toEqual([]);
+    }
+  });
+
+  // Review Focus 2: no value reaches a model.
+  it('never shows the model a value from Your details, even prefilled on the page', async () => {
+    const pages = withHandphone();
+    const form = pages[1]!;
+    form.text.push('Signed in as ivan@example.com, +7 912 345-67-89');
+    form.fields.find(({ ref }) => ref === 'e3')!.value = 'ivan@example.com';
+    form.fields.find(({ ref }) => ref === 'e4')!.value = '+7 912 345-67-89';
+    const items = [
+      ...fullProfile.filter(({ kind }) => kind !== 'phone' && kind !== 'email'),
+      item('phone', { number: '+7 912 345-67-89', primary: true }),
+      item('email', { address: 'ivan@example.com', primary: true }),
+    ];
+    const { start, requests } = run({ pages, script: [placed] });
+    await start(setup({ items }));
+    const classify = requests.filter(({ prompt }) => prompt.version === 'classify-fields.v1');
+    expect(classify).toHaveLength(1);
+    const sent = JSON.stringify(classify[0]!.input);
+    expect(sent).toContain('Handphone');
+    expect(sent).not.toContain('ivan@example.com');
+    expect(sent).not.toContain('+7 912 345-67-89');
+    expect(sent).not.toContain('912 345');
   });
 });

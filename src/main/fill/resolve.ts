@@ -16,13 +16,16 @@ import {
   fieldKey,
   holds,
   labelKey,
+  MODEL_KEYS,
   namesDistrict,
   namesHouseNumber,
+  namesOtherParty,
+  namesThing,
   normalizeLabel,
   YES_NO,
   type FieldKey,
 } from './field-labels';
-import { isNeverKept } from '../harness/guards/private-details';
+import { isNeverKept, namesForbidden } from '../harness/guards/private-details';
 import {
   holdsOtherSensitive,
   isSensitiveLabel,
@@ -52,7 +55,12 @@ export interface FormField {
 
 /** Where a value came from. Alex fills nothing without one. */
 export type FillSource =
-  | { kind: 'personal'; itemIds: string[] }
+  | {
+      kind: 'personal';
+      itemIds: string[];
+      /** The key a model said the field asks for, when code couldn't tell (`classify_fields`). */
+      placed?: FieldKey;
+    }
   | { kind: 'answer_bank'; answerId: string }
   | { kind: 'calculation'; rule: string; itemIds: string[] };
 
@@ -645,12 +653,49 @@ function districtKey(
   return fields.includes('region') || fields.includes('area') ? 'area' : 'region';
 }
 
+/** What a model said a field asks for, and whose detail it is. */
+export interface Placement {
+  key: FieldKey | null;
+  whose: 'self' | 'other' | 'unsure';
+}
+
+/**
+ * Whether a model may say which of the person's details a field asks for: code can't tell what
+ * the field is, and refuses nothing in it. Code's refusals always win: a field about someone else
+ * or an organization ("Emergency contact phone", "Company phone"), a thing's name ("Building
+ * Name"), and anything Alex never keeps or leaves to the person (an ID number, a birth date, a
+ * sensitive question) never reach a model, whatever it would say.
+ */
+export function mayPlace(label: string, language: LanguageCode): boolean {
+  return (
+    fieldKey(label, language) === null &&
+    !namesOtherParty(normalizeLabel(label)) &&
+    !namesThing(label) &&
+    !isNeverKept(label, label) &&
+    !namesForbidden(label) &&
+    !isSensitiveLabel(label)
+  );
+}
+
+/** The key of a placement code accepts: the person's own, one of `MODEL_KEYS`, on a field it may place. */
+function placedKey(
+  label: string,
+  language: LanguageCode,
+  placed: Placement | undefined,
+): FieldKey | null {
+  if (!placed || placed.whose !== 'self' || !placed.key) return null;
+  if (!MODEL_KEYS.includes(placed.key)) return null;
+  return mayPlace(label, language) ? placed.key : null;
+}
+
 /**
  * The answer to one form field, and where it came from: Your details, then saved answers, then
  * the user's own open-ended answers. Long open questions get a draft; anything else is asked.
- * ID numbers and sensitive questions are left to the person. Nothing is ever guessed.
+ * ID numbers and sensitive questions are left to the person. Nothing is ever guessed. `placed`:
+ * what a model said the field asks for, used only when code can't tell and refuses nothing
+ * (`mayPlace`).
  */
-export function resolveField(field: FormField, profile: Profile): Resolution {
+export function resolveField(field: FormField, profile: Profile, placed?: Placement): Resolution {
   const { items } = profile;
   const language = labelLanguage(field.label, profile.language, profile.jobCountry, profile.packs);
   // Before any lookup: what the person fills in themselves is never looked up at all.
@@ -708,6 +753,15 @@ export function resolveField(field: FormField, profile: Profile): Resolution {
     if (isNeverKept(field.label, field.label)) return { kind: 'yourself', reason: 'id' };
     if (isSensitiveLabel(field.label)) return { kind: 'yourself', reason: 'sensitive' };
     return { kind: 'draft', question: field.label };
+  }
+  const model = placedKey(field.label, language, placed);
+  if (model) {
+    const found = lookUp(model, items, label, profile.now ?? new Date(), language, profile);
+    if (!found) return { kind: 'ask', key: model, reason: 'missing' };
+    const result = fit(field, model, found, language);
+    return result.kind === 'fill' && result.source.kind === 'personal'
+      ? { ...result, source: { ...result.source, placed: model } }
+      : result;
   }
   return { kind: 'ask', key: null, reason: 'unknown' };
 }

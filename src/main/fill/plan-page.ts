@@ -5,7 +5,7 @@ import { clickKind, isApplyName, sendsForm } from '../harness/guards/submit';
 import type { PageButton, PageField } from '../mcp/snapshot';
 import { normalizeQuestion } from '../services/answer-bank-service';
 import { foldedPattern, labelKey, normalizeLabel, YES_NO } from './field-labels';
-import { resolveField, type FormField } from './resolve';
+import { mayPlace, resolveField, type FormField, type Placement } from './resolve';
 import { labelLanguage, yourselfReason } from './yourself';
 
 /** The page the agent is on, as Alex's code read it. */
@@ -24,6 +24,8 @@ export interface Planned {
   /** The value as the review shows it. Empty for clicks. */
   shown: string;
   source: FillEntry['source'];
+  /** `ai`: a model said which of Your details the field asks for (`classify_fields`). */
+  via?: 'ai';
   /** For the fill guard. Null for clicks and uploads. */
   check: Fill | null;
 }
@@ -42,6 +44,8 @@ export type PagePlan = { skipped: string[]; kept: Kept[]; yourself: string[] } &
   | { next: 'act'; plan: Planned[] }
   | { next: 'draft'; questions: string[] }
   | { next: 'review_drafts' }
+  /** Fields code can't place, for a model to say which of the person's details they ask for. */
+  | { next: 'classify'; labels: string[] }
   | { next: 'ask'; field: PageField; reason: 'missing' | 'unknown' | 'no_option' | 'did_not_stick' }
   | { next: 'choose' }
   | { next: 'review' }
@@ -53,6 +57,7 @@ export interface Kept {
   label: string;
   value: string;
   source: Planned['source'];
+  via?: 'ai';
 }
 
 /** The same question, however a form writes it. */
@@ -147,8 +152,11 @@ export function planPage(input: {
   uploaded: readonly string[];
   /** Whether this run filled anything yet, on any page: then an apply word means sending. */
   filledBefore?: boolean;
+  /** What a model said fields code couldn't place ask for, by question key. */
+  classified?: Readonly<Record<string, Placement>>;
 }): PagePlan {
   const { page, setup, given, drafted, tries, uploaded } = input;
+  const classified = input.classified ?? {};
   const filledBefore = input.filledBefore ?? false;
   const skipped: string[] = [];
   const kept: Kept[] = [];
@@ -164,6 +172,7 @@ export function planPage(input: {
   const plan: Planned[] = [];
   const toDraft: string[] = [];
   const toReview: string[] = [];
+  const toClassify: string[] = [];
   let ask: Extract<PagePlan, { next: 'ask' }> | null = null;
   const jobCountry = setup.jobCountry ?? null;
   // The parts of an address this page asks for in fields of their own: a one-line address field
@@ -240,14 +249,20 @@ export function planPage(input: {
       continue;
     }
 
-    const resolution = resolveField(formFieldOf(field), profile);
+    const placed = classified[key];
+    const resolution = resolveField(formFieldOf(field), profile, placed);
     switch (resolution.kind) {
-      case 'fill':
+      case 'fill': {
+        const via =
+          resolution.source.kind === 'personal' && resolution.source.placed
+            ? { via: 'ai' as const }
+            : {};
         if (already(field, resolution.value)) {
           kept.push({
             label: field.label,
             value: resolution.value,
             source: resolution.source.kind,
+            ...via,
           });
           break;
         }
@@ -256,14 +271,26 @@ export function planPage(input: {
           label: field.label,
           shown: resolution.value,
           source: resolution.source.kind,
+          ...via,
           check: { field: formFieldOf(field), value: resolution.value, source: resolution.source },
         });
         break;
+      }
       case 'draft':
         if (drafted[key]) toReview.push(field.label);
         else toDraft.push(field.label);
         break;
       case 'ask':
+        // A field code can't place, not placed yet in this run: a model says what it asks for
+        // first. Each question once, however often the page holds it.
+        if (
+          resolution.reason === 'unknown' &&
+          placed === undefined &&
+          mayPlace(field.label, language)
+        ) {
+          if (!toClassify.some((label) => questionKey(label) === key)) toClassify.push(field.label);
+          break;
+        }
         if (field.required) ask ??= { next: 'ask', field, reason: resolution.reason, ...notes };
         else skipped.push(field.label);
         break;
@@ -273,6 +300,7 @@ export function planPage(input: {
     }
   }
 
+  if (toClassify.length > 0) return { next: 'classify', labels: toClassify, ...notes };
   if (plan.length > 0) return { next: 'act', plan, ...notes };
   if (toDraft.length > 0) return { next: 'draft', questions: toDraft, ...notes };
   if (toReview.length > 0) return { next: 'review_drafts', ...notes };

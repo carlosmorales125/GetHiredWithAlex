@@ -176,15 +176,22 @@ export function checkFill(fill: Fill, context: FillContext): FillCheck {
       // borrowed from an item that answers something else, such as a demographic answer.
       // However the page asks for the parts of an address: a one-line address holds the house
       // number and complement only when the page has no fields of their own for them.
+      // A field a model placed is read as placed, and `resolveField` checks again that code
+      // would let a model place it at all.
+      const placed = source.placed ? { key: source.placed, whose: 'self' as const } : undefined;
       const found = ALL_PAGE_PARTS.some((page) => {
-        const again = resolveField(field, {
-          items,
-          bank: () => null,
-          language,
-          jobCountry,
-          page,
-          ...(context.now ? { now: context.now } : {}),
-        });
+        const again = resolveField(
+          field,
+          {
+            items,
+            bank: () => null,
+            language,
+            jobCountry,
+            page,
+            ...(context.now ? { now: context.now } : {}),
+          },
+          placed,
+        );
         return again.kind === 'fill' && same(again.value, value);
       });
       return found ? { ok: true } : block('not_in_source');

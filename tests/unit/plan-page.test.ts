@@ -225,15 +225,26 @@ describe('planning a page in code', () => {
   });
 
   it('asks only for required fields it has no answer for, and skips the rest', () => {
-    const result = plan(
-      page([field('e1', 'Favourite colour'), field('e2', 'Badge number', { required: true })]),
-    );
+    const fields = [
+      field('e1', 'Favourite colour'),
+      field('e2', 'Badge number', { required: true }),
+    ];
+    // A model says first what fields code can't place ask for.
+    expect(plan(page(fields))).toMatchObject({
+      next: 'classify',
+      labels: ['Favourite colour', 'Badge number'],
+    });
+    const unsure = { key: null, whose: 'unsure' } as const;
+    const result = plan(page(fields), {
+      classified: { 'favourite colour': unsure, 'badge number': unsure },
+    });
     expect(result).toMatchObject({ next: 'ask', field: { ref: 'e2' }, reason: 'unknown' });
     expect(result.skipped).toEqual(['Favourite colour']);
     // Skipped by the user: not asked again.
     expect(
       plan(page([field('e2', 'Badge number', { required: true })]), {
         given: { 'badge number': { value: null, source: 'user' } },
+        classified: { 'badge number': unsure },
       }).next,
     ).toBe('act');
   });

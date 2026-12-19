@@ -242,11 +242,19 @@ const DASH_LABEL = /^\s*([^-–—:]{1,60}?)\s+[-–—]\s+\S/u;
 /** The most words read as a label before a colon after other text on a segment. */
 const TAIL_WORDS = 4;
 
+/**
+ * Whether a label names what Alex never keeps or sends on, in any of its 18 languages: a birth
+ * date, an ID number, gender, religion, a family member's name ("Дата рождения", 生年月日).
+ */
+export function namesForbidden(label: string): boolean {
+  return namesPackLabel(label, undefined, FORBIDDEN) || namesFamilyMember(label);
+}
+
 /** Whether a label is one Alex never sends on: the labels above, the packs', a family member's name. */
 function forbiddenLabel(label: string): boolean {
   const known = seen?.get(label);
   if (known !== undefined) return known;
-  const forbidden = namesPackLabel(label, undefined, FORBIDDEN) || namesFamilyMember(label);
+  const forbidden = namesForbidden(label);
   seen?.set(label, forbidden);
   return forbidden;
 }

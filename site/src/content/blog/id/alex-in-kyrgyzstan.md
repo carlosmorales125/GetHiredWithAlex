@@ -10,7 +10,7 @@ translationKey: alex-in-kyrgyzstan
 translatedFrom:
   language: en
   hash: ec51215d8a533d33
-draft: true
+draft: false
 ---
 
 Banyak formulir lamaran kerja di Kirgizstan berbahasa Rusia, dan menanyakan hal-hal yang tidak pernah ditanyakan formulir AS. Nama lengkap Anda ditulis sebagai ФИО: nama keluarga, nama depan, dan patronimik. Alamat tempat Anda terdaftar (адрес по прописке) bisa ditanyakan terpisah dari alamat tempat Anda benar-benar tinggal. Dan formulir bisa menanyakan ПИН, paspor, tanggal lahir, dan kewarganegaraan Anda.

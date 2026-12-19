@@ -6,7 +6,7 @@ author: 'Quanhex'
 tags: ['privacy', 'resumes']
 translationKey: 'alex-in-kazakhstan'
 translatedFrom: null
-draft: true
+draft: false
 ---
 
 Many application forms in Kazakhstan are in Russian, and they ask for things a US form never does. Your full name comes as ФИО: family name, given name and patronymic. You give the address you are registered at (still often called прописка) apart from where you actually live. And the form may ask for your ИИН, your identity card, your date of birth and your nationality.

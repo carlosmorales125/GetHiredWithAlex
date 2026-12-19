@@ -10,7 +10,7 @@ translationKey: alex-in-russia
 translatedFrom:
   language: en
   hash: 7df44c51e69fc52d
-draft: true
+draft: false
 ---
 
 Alex vốn đã viết được CV và thư xin việc bằng tiếng Nga, nhưng điền một biểu mẫu ứng tuyển của Nga lại là chuyện khác. Biểu mẫu ở Nga hỏi họ tên đầy đủ dưới dạng ФИО: họ, tên và tên đệm theo cha. Chúng thường hỏi hai địa chỉ: địa chỉ đăng ký (адрес регистрации, tức прописка trong hộ chiếu) và địa chỉ bạn thực sự sống (фактический адрес), chia thành số nhà, tòa và căn hộ. Nhiều biểu mẫu còn hỏi những điều mà biểu mẫu Mỹ không bao giờ hỏi: hộ chiếu, СНИЛС và ИНН, tình trạng hôn nhân, nghĩa vụ quân sự và bạn có tiền án hay không.

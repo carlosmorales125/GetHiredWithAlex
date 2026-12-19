@@ -10,7 +10,7 @@ translationKey: alex-in-kyrgyzstan
 translatedFrom:
   language: en
   hash: ec51215d8a533d33
-draft: true
+draft: false
 ---
 
 Viele Bewerbungsformulare in Kirgisistan sind auf Russisch, und sie fragen nach Dingen, die ein US-Formular nie wissen will. Ihr vollständiger Name steht als ФИО: Familienname, Vorname und Vatersname. Nach der Adresse, an der Sie gemeldet sind (адрес по прописке), kann getrennt von der Adresse gefragt werden, an der Sie tatsächlich wohnen. Und das Formular kann nach Ihrer ПИН, Ihrem Pass, Ihrem Geburtsdatum und Ihrer Staatsangehörigkeit fragen.

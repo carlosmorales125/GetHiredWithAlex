@@ -6,7 +6,7 @@ author: 'Quanhex'
 tags: ['privacy', 'resumes']
 translationKey: 'alex-in-kyrgyzstan'
 translatedFrom: null
-draft: true
+draft: false
 ---
 
 Many application forms in Kyrgyzstan are in Russian, and they ask for things a US form never does. Your full name comes as ФИО: family name, given name and patronymic. You may be asked for the address you are registered at (адрес по прописке) apart from where you actually live. And the form may ask for your ПИН, your passport, your date of birth and your citizenship.

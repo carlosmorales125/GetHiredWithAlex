@@ -10,7 +10,7 @@ translationKey: alex-in-kazakhstan
 translatedFrom:
   language: en
   hash: 9c853e5b11a92b1d
-draft: true
+draft: false
 ---
 
 哈萨克斯坦的许多求职表格是俄语的，而且会问一些美国表格从来不问的事。你的全名要写成ФИО：姓、名和父名。你登记的地址（至今仍常被称为прописка）要和实际居住的地址分开填写。表格还可能询问你的ИИН、身份证、出生日期和национальность。

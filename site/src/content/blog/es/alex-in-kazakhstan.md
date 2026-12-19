@@ -10,7 +10,7 @@ translationKey: alex-in-kazakhstan
 translatedFrom:
   language: en
   hash: 9c853e5b11a92b1d
-draft: true
+draft: false
 ---
 
 Muchos formularios de empleo en Kazajistán están en ruso, y preguntan cosas que un formulario de EE. UU. nunca pregunta. Tu nombre completo va como ФИО: apellido, nombre y patronímico. Das la dirección en la que estás empadronado (que muchos aún llaman прописка) aparte de la dirección donde vives en realidad. Y el formulario puede pedir tu ИИН, tu documento de identidad, tu fecha de nacimiento y tu национальность.

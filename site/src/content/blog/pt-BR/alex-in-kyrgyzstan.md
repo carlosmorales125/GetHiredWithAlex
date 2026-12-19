@@ -10,7 +10,7 @@ translationKey: alex-in-kyrgyzstan
 translatedFrom:
   language: en
   hash: ec51215d8a533d33
-draft: true
+draft: false
 ---
 
 Muitos formulários de candidatura no Quirguistão são em russo e pedem coisas que um formulário dos EUA nunca pede. Seu nome completo vai como ФИО: sobrenome, nome e patronímico. Podem pedir o endereço em que você está registrado (адрес по прописке) separado do endereço onde realmente mora. E o formulário pode pedir seu ПИН, seu passaporte, sua data de nascimento e sua cidadania.

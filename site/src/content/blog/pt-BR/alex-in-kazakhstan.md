@@ -10,7 +10,7 @@ translationKey: alex-in-kazakhstan
 translatedFrom:
   language: en
   hash: 9c853e5b11a92b1d
-draft: true
+draft: false
 ---
 
 Muitos formulários de candidatura no Cazaquistão são em russo e pedem coisas que um formulário dos EUA nunca pede. Seu nome completo vai como ФИО: sobrenome, nome e patronímico. Você informa o endereço em que está registrado (que muitos ainda chamam de прописка) separado do endereço onde realmente mora. E o formulário pode pedir seu ИИН, sua carteira de identidade, sua data de nascimento e sua национальность.

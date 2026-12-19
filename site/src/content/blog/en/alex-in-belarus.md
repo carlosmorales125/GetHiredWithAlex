@@ -6,7 +6,7 @@ author: 'Quanhex'
 tags: ['privacy', 'resumes']
 translationKey: 'alex-in-belarus'
 translatedFrom: null
-draft: true
+draft: false
 ---
 
 Application forms in Belarus are mostly in Russian, and they ask for things a US form never does. Your full name comes as ФИО: family name, given name and patronymic. You give your registration address (адрес регистрации) apart from where you actually live. And the form may ask for your identification number, your passport, your date of birth and your citizenship.

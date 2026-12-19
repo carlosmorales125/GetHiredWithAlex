@@ -10,7 +10,7 @@ translationKey: alex-in-kazakhstan
 translatedFrom:
   language: en
   hash: 9c853e5b11a92b1d
-draft: true
+draft: false
 ---
 
 Banyak formulir lamaran kerja di Kazakhstan berbahasa Rusia, dan menanyakan hal-hal yang tidak pernah ditanyakan formulir AS. Nama lengkap Anda ditulis sebagai ФИО: nama keluarga, nama depan, dan patronimik. Anda memberikan alamat tempat Anda terdaftar (yang masih sering disebut прописка) terpisah dari alamat tempat Anda benar-benar tinggal. Dan formulir bisa menanyakan ИИН, kartu identitas, tanggal lahir, dan национальность Anda.

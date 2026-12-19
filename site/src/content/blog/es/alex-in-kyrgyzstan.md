@@ -10,7 +10,7 @@ translationKey: alex-in-kyrgyzstan
 translatedFrom:
   language: en
   hash: ec51215d8a533d33
-draft: true
+draft: false
 ---
 
 Muchos formularios de empleo en Kirguistán están en ruso, y preguntan cosas que un formulario de EE. UU. nunca pregunta. Tu nombre completo va como ФИО: apellido, nombre y patronímico. Pueden pedirte la dirección en la que estás empadronado (адрес по прописке) aparte de la dirección donde vives en realidad. Y el formulario puede pedir tu ПИН, tu pasaporte, tu fecha de nacimiento y tu ciudadanía.

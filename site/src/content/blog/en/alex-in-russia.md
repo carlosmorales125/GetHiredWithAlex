@@ -6,7 +6,7 @@ author: 'Quanhex'
 tags: ['privacy', 'resumes']
 translationKey: 'alex-in-russia'
 translatedFrom: null
-draft: true
+draft: false
 ---
 
 Alex could already write your resume and cover letter in Russian, but filling in a Russian application form was another matter. Forms in Russia ask for your full name as ФИО: family name, given name and patronymic. They often ask for two addresses: your registration address (адрес регистрации, the прописка in your passport) and where you actually live (фактический адрес), split into house, building and flat. And many ask things a US form never does: your passport, СНИЛС and ИНН, your marital status, your military service and whether you have a criminal record.

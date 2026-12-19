@@ -10,7 +10,7 @@ translationKey: alex-in-kyrgyzstan
 translatedFrom:
   language: en
   hash: ec51215d8a533d33
-draft: true
+draft: false
 ---
 
 Au Kirghizstan, beaucoup de formulaires de candidature sont en russe, et ils demandent des choses qu’un formulaire américain ne demande jamais. Votre nom complet s’écrit sous la forme ФИО : nom de famille, prénom et patronyme. On peut vous demander l’adresse de votre enregistrement (адрес по прописке) à part de l’adresse où vous vivez vraiment. Et le formulaire peut demander votre ПИН, votre passeport, votre date de naissance et votre citoyenneté.

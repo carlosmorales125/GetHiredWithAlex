@@ -10,7 +10,7 @@ translationKey: alex-in-belarus
 translatedFrom:
   language: en
   hash: e647f01f7a5533bb
-draft: true
+draft: false
 ---
 
 Bewerbungsformulare in Belarus sind meist auf Russisch, und sie fragen nach Dingen, die ein US-Formular nie wissen will. Ihr vollständiger Name steht als ФИО: Familienname, Vorname und Vatersname. Ihre Meldeadresse (адрес регистрации) geben Sie getrennt von der Adresse an, an der Sie tatsächlich wohnen. Und das Formular kann nach Ihrer Identifikationsnummer, Ihrem Pass, Ihrem Geburtsdatum und Ihrer Staatsangehörigkeit fragen.

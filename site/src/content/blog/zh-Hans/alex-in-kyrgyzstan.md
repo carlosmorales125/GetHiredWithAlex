@@ -10,7 +10,7 @@ translationKey: alex-in-kyrgyzstan
 translatedFrom:
   language: en
   hash: ec51215d8a533d33
-draft: true
+draft: false
 ---
 
 吉尔吉斯斯坦的许多求职表格是俄语的，而且会问一些美国表格从来不问的事。你的全名要写成ФИО：姓、名和父名。表格可能会把你登记的地址（адрес по прописке）和实际居住的地址分开询问。表格还可能询问你的ПИН、护照、出生日期和国籍。

@@ -10,7 +10,7 @@ translationKey: alex-in-russia
 translatedFrom:
   language: en
   hash: 7df44c51e69fc52d
-draft: true
+draft: false
 ---
 
 Alex já escrevia o seu currículo e a sua carta de apresentação em russo, mas preencher um formulário de candidatura russo era outra coisa. Os formulários russos pedem o seu nome completo como ФИО: apelido, nome próprio e patronímico. Muitas vezes pedem duas moradas: a sua morada de registo (адрес регистрации, a прописка do seu passaporte) e a morada onde vive de facto (фактический адрес), divididas em casa, bloco e apartamento. E muitos perguntam coisas que um formulário dos EUA nunca pergunta: o seu passaporte, o seu СНИЛС e o seu ИНН, o seu estado civil, o seu serviço militar e se tem registo criminal.

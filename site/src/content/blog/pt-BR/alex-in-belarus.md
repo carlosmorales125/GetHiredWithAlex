@@ -10,7 +10,7 @@ translationKey: alex-in-belarus
 translatedFrom:
   language: en
   hash: e647f01f7a5533bb
-draft: true
+draft: false
 ---
 
 Os formulários de candidatura em Belarus costumam ser em russo e pedem coisas que um formulário dos EUA nunca pede. Seu nome completo vai como ФИО: sobrenome, nome e patronímico. Você informa seu endereço de registro (адрес регистрации) separado do endereço onde realmente mora. E o formulário pode pedir seu número de identificação, seu passaporte, sua data de nascimento e sua cidadania.

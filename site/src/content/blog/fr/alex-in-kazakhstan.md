@@ -10,7 +10,7 @@ translationKey: alex-in-kazakhstan
 translatedFrom:
   language: en
   hash: 9c853e5b11a92b1d
-draft: true
+draft: false
 ---
 
 Au Kazakhstan, beaucoup de formulaires de candidature sont en russe, et ils demandent des choses qu’un formulaire américain ne demande jamais. Votre nom complet s’écrit sous la forme ФИО : nom de famille, prénom et patronyme. Vous indiquez l’adresse de votre enregistrement (que l’on appelle encore souvent прописка) à part de l’adresse où vous vivez vraiment. Et le formulaire peut demander votre ИИН, votre carte d’identité, votre date de naissance et votre национальность.

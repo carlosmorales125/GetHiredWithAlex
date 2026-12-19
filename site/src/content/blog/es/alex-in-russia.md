@@ -10,7 +10,7 @@ translationKey: alex-in-russia
 translatedFrom:
   language: en
   hash: 7df44c51e69fc52d
-draft: true
+draft: false
 ---
 
 Alex ya podía escribir tu currículum y tu carta de presentación en ruso, pero rellenar un formulario de empleo ruso era otra cosa. Los formularios rusos piden tu nombre completo como ФИО: apellido, nombre y patronímico. A menudo piden dos direcciones: tu dirección de empadronamiento (адрес регистрации, la прописка de tu pasaporte) y la dirección donde vives en realidad (фактический адрес), divididas en casa, edificio y piso. Y muchos preguntan cosas que un formulario de EE. UU. nunca pregunta: tu pasaporte, tu СНИЛС y tu ИНН, tu estado civil, tu servicio militar y si tienes antecedentes penales.

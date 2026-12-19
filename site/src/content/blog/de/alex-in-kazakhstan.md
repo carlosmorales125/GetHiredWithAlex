@@ -10,7 +10,7 @@ translationKey: alex-in-kazakhstan
 translatedFrom:
   language: en
   hash: 9c853e5b11a92b1d
-draft: true
+draft: false
 ---
 
 Viele Bewerbungsformulare in Kasachstan sind auf Russisch, und sie fragen nach Dingen, die ein US-Formular nie wissen will. Ihr vollständiger Name steht als ФИО: Familienname, Vorname und Vatersname. Die Adresse, an der Sie gemeldet sind (oft noch прописка genannt), geben Sie getrennt von der Adresse an, an der Sie tatsächlich wohnen. Und das Formular kann nach Ihrer ИИН, Ihrem Personalausweis, Ihrem Geburtsdatum und Ihrer национальность fragen.

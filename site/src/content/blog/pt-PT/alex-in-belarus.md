@@ -10,7 +10,7 @@ translationKey: alex-in-belarus
 translatedFrom:
   language: en
   hash: e647f01f7a5533bb
-draft: true
+draft: false
 ---
 
 Os formulários de candidatura na Bielorrússia estão quase sempre em russo e pedem coisas que um formulário dos EUA nunca pede. O seu nome completo vai como ФИО: apelido, nome próprio e patronímico. Indica a sua morada de registo (адрес регистрации) à parte da morada onde vive realmente. E o formulário pode pedir o seu número de identificação, o seu passaporte, a sua data de nascimento e a sua cidadania.

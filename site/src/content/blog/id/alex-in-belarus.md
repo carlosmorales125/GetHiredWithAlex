@@ -10,7 +10,7 @@ translationKey: alex-in-belarus
 translatedFrom:
   language: en
   hash: e647f01f7a5533bb
-draft: true
+draft: false
 ---
 
 Formulir lamaran kerja di Belarus umumnya berbahasa Rusia, dan menanyakan hal-hal yang tidak pernah ditanyakan formulir AS. Nama lengkap Anda ditulis sebagai ФИО: nama keluarga, nama depan, dan patronimik. Anda memberikan alamat registrasi (адрес регистрации) terpisah dari alamat tempat Anda benar-benar tinggal. Dan formulir bisa menanyakan nomor identifikasi, paspor, tanggal lahir, dan kewarganegaraan Anda.

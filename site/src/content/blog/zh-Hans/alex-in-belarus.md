@@ -10,7 +10,7 @@ translationKey: alex-in-belarus
 translatedFrom:
   language: en
   hash: e647f01f7a5533bb
-draft: true
+draft: false
 ---
 
 白俄罗斯的求职表格大多是俄语的，而且会问一些美国表格从来不问的事。你的全名要写成ФИО：姓、名和父名。你的登记地址（адрес регистрации）要和实际居住的地址分开填写。表格还可能询问你的身份识别号、护照、出生日期和国籍。

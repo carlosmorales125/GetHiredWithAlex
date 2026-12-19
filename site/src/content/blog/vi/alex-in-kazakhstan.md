@@ -10,7 +10,7 @@ translationKey: alex-in-kazakhstan
 translatedFrom:
   language: en
   hash: 9c853e5b11a92b1d
-draft: true
+draft: false
 ---
 
 Nhiều biểu mẫu ứng tuyển ở Kazakhstan bằng tiếng Nga, và hỏi những điều mà biểu mẫu của Mỹ không bao giờ hỏi. Họ tên đầy đủ của bạn được viết dưới dạng ФИО: họ, tên và tên đệm theo cha. Bạn ghi địa chỉ nơi bạn đăng ký (vẫn thường được gọi là прописка) tách riêng với địa chỉ nơi bạn thực sự sống. Và biểu mẫu có thể hỏi ИИН, thẻ căn cước, ngày sinh và национальность của bạn.

@@ -10,7 +10,7 @@ translationKey: alex-in-russia
 translatedFrom:
   language: en
   hash: 7df44c51e69fc52d
-draft: true
+draft: false
 ---
 
 Alex konnte Ihren Lebenslauf und Ihr Anschreiben schon auf Russisch schreiben, aber ein russisches Bewerbungsformular auszufüllen war eine andere Sache. Russische Formulare fragen nach Ihrem vollständigen Namen als ФИО: Familienname, Vorname und Vatersname. Oft fragen sie nach zwei Adressen: Ihrer Meldeadresse (адрес регистрации, die прописка in Ihrem Pass) und der Adresse, an der Sie tatsächlich wohnen (фактический адрес), aufgeteilt in Haus, Gebäude und Wohnung. Und viele fragen nach Dingen, die ein US-Formular nie wissen will: Ihren Pass, СНИЛС und ИНН, Ihren Familienstand, Ihren Wehrdienst und ob Sie vorbestraft sind.

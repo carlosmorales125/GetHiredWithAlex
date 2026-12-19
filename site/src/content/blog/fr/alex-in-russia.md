@@ -10,7 +10,7 @@ translationKey: alex-in-russia
 translatedFrom:
   language: en
   hash: 7df44c51e69fc52d
-draft: true
+draft: false
 ---
 
 Alex savait déjà rédiger votre CV et votre lettre de motivation en russe, mais remplir un formulaire de candidature russe, c’était autre chose. Les formulaires russes demandent votre nom complet sous forme de ФИО : nom de famille, prénom et patronyme. Ils demandent souvent deux adresses : votre adresse d’enregistrement (адрес регистрации, la прописка de votre passeport) et l’adresse où vous vivez réellement (фактический адрес), découpées en maison, bâtiment et appartement. Et beaucoup posent des questions qu’un formulaire américain ne pose jamais : votre passeport, votre СНИЛС et votre ИНН, votre situation familiale, votre service militaire et votre casier judiciaire.

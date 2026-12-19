@@ -10,7 +10,7 @@ translationKey: alex-in-russia
 translatedFrom:
   language: en
   hash: 7df44c51e69fc52d
-draft: true
+draft: false
 ---
 
 Alex sudah bisa menulis CV dan surat lamaran Anda dalam bahasa Rusia, tetapi mengisi formulir lamaran Rusia adalah perkara lain. Formulir di Rusia meminta nama lengkap Anda sebagai ФИО: nama keluarga, nama depan, dan patronimik (nama dari ayah). Formulir sering meminta dua alamat: alamat registrasi Anda (адрес регистрации, yaitu прописка di paspor Anda) dan alamat tempat Anda benar-benar tinggal (фактический адрес), dibagi menjadi rumah, gedung, dan unit. Banyak juga yang menanyakan hal yang tidak pernah ditanyakan formulir AS: paspor, СНИЛС dan ИНН, status perkawinan, dinas militer, dan apakah Anda punya catatan kriminal.

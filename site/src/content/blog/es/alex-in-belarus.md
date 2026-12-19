@@ -10,7 +10,7 @@ translationKey: alex-in-belarus
 translatedFrom:
   language: en
   hash: e647f01f7a5533bb
-draft: true
+draft: false
 ---
 
 Los formularios de empleo en Bielorrusia suelen estar en ruso, y preguntan cosas que un formulario de EE. UU. nunca pregunta. Tu nombre completo va como ФИО: apellido, nombre y patronímico. Das tu dirección de empadronamiento (адрес регистрации) aparte de la dirección donde vives en realidad. Y el formulario puede pedir tu número de identificación, tu pasaporte, tu fecha de nacimiento y tu ciudadanía.

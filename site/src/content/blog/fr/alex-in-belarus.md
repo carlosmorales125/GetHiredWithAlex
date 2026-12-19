@@ -10,7 +10,7 @@ translationKey: alex-in-belarus
 translatedFrom:
   language: en
   hash: e647f01f7a5533bb
-draft: true
+draft: false
 ---
 
 En Biélorussie, les formulaires de candidature sont le plus souvent en russe, et ils demandent des choses qu’un formulaire américain ne demande jamais. Votre nom complet s’écrit sous la forme ФИО : nom de famille, prénom et patronyme. Vous indiquez votre adresse d’enregistrement (адрес регистрации) à part de l’adresse où vous vivez vraiment. Et le formulaire peut demander votre numéro d’identification, votre passeport, votre date de naissance et votre citoyenneté.

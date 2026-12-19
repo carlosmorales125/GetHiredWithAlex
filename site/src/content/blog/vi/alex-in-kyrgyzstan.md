@@ -10,7 +10,7 @@ translationKey: alex-in-kyrgyzstan
 translatedFrom:
   language: en
   hash: ec51215d8a533d33
-draft: true
+draft: false
 ---
 
 Nhiều biểu mẫu ứng tuyển ở Kyrgyzstan bằng tiếng Nga, và hỏi những điều mà biểu mẫu của Mỹ không bao giờ hỏi. Họ tên đầy đủ của bạn được viết dưới dạng ФИО: họ, tên và tên đệm theo cha. Biểu mẫu có thể hỏi địa chỉ nơi bạn đăng ký (адрес по прописке) tách riêng với địa chỉ nơi bạn thực sự sống. Và biểu mẫu có thể hỏi ПИН, hộ chiếu, ngày sinh và quốc tịch của bạn.

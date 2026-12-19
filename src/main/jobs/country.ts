@@ -1290,7 +1290,7 @@ function fromStateName(location: string): CountryCode | null {
 /** Whether a text is a place of a country: its region, well-known city, or a listed place. */
 function isPlaceOf(text: string, country: CountryCode): boolean {
   if (fromRegion(text, true) === country) return true;
-  const places = PLACES[country]?.map(normalize);
+  const places = Object.hasOwn(PLACES, country) ? PLACES[country]?.map(normalize) : undefined;
   return places !== undefined && phrases(text).some((phrase) => places.includes(phrase));
 }
 
@@ -1375,18 +1375,39 @@ function fromCountryName(location: string): CountryCode | null {
   return null;
 }
 
+/** Words after (or, in French and Dutch, before) a city's name that make it a street's name. */
+const STREET_AFTER = new Set(
+  'road rd street st avenue ave lane ln way drive dr boulevard blvd place pl court ct straße strasse str laan straat'.split(
+    ' ',
+  ),
+);
+const STREET_BEFORE = new Set('rue avenue boulevard chaussee chaussée place'.split(' '));
+const STREET_LINKS = new Set(['de', 'du', 'des', 'la', 'le', 'van', 'der', 'den']);
+
+/** Whether the words at `start` for `length` words are only the name of a street ("Essen Road"). */
+function isStreetName(words: string[], start: number, length: number): boolean {
+  if (STREET_AFTER.has(words[start + length] ?? '')) return true;
+  let before = start - 1;
+  if (STREET_LINKS.has(words[before] ?? '')) before--;
+  return STREET_BEFORE.has(words[before] ?? '');
+}
+
 /** A region or well-known city, trying the parts last to first: "Kochi, Kerala" is Kerala's. */
 function fromRegion(location: string, anywhere = false): CountryCode | null {
   const { spaced, unspaced } = regionLookup();
   const all = parts(location);
   const lone = all.length === 1;
   for (const { text: part } of all.toReversed()) {
+    const words = normalize(part).split(' ');
     for (const phrase of phrases(part)) {
       if (phrase === 'georgia' && lone) continue;
       if (!anywhere && WHOLE_LOCATION_ONLY.has(phrase) && !(lone && phrase === normalize(part)))
         continue;
       const code = spaced.get(phrase);
-      if (code) return code;
+      if (!code) continue;
+      const length = phrase.split(' ').length;
+      const start = words.findIndex((_, i) => words.slice(i, i + length).join(' ') === phrase);
+      if (!isStreetName(words, start, length)) return code;
     }
     const text = normalize(part);
     for (const [name, code] of unspaced) if (text.includes(name)) return code;
@@ -1445,8 +1466,8 @@ function placeOf(input: JobCountryInput): CountryCode | null {
     fromHost(input.url) === 'ID' || (countries.length === 1 && countries[0] === 'ID');
   const own = normalize(input.location).replace(WORK_MODE, ' ').trim();
   const host = fromHost(input.url);
-  const shared = SHARED_NAMES[own];
-  if (shared && host && shared.includes(host)) return host;
+  const shared = Object.hasOwn(SHARED_NAMES, own) ? SHARED_NAMES[own] : undefined;
+  if (Array.isArray(shared) && host && shared.includes(host)) return host;
   if (LUXEMBOURG_PROVINCE.test(own)) return 'BE';
   // "Arlon, Luxembourg": a Belgian place with the province's name after it.
   const named = parts(input.location);

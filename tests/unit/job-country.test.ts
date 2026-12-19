@@ -699,4 +699,35 @@ describe('jobCountryOf, Germany, Austria, Switzerland, Liechtenstein, Luxembourg
     expect(of('Remote in the cloud')).toBeNull();
     expect(of('Hong Kong')).toBeNull();
   });
+  it('never reads an Object property name as a place, with or without a site', () => {
+    for (const place of ['constructor', '__proto__', 'toString', 'hasOwnProperty', 'valueOf']) {
+      expect(() => of(place), place).not.toThrow();
+      expect(of(place), place).toBeNull();
+      expect(of(place, 'https://www.vdab.be/x'), place).toBeNull();
+      expect(of(place, ''), place).toBeNull();
+      expect(countryCodeOf(place), place).toBeNull();
+    }
+  });
+  it('reads a city word followed or preceded by a street word as a street', () => {
+    for (const place of [
+      'Essen Road, Dublin',
+      'Bern Street, Sydney',
+      'Basel Street London',
+      'Linz Ave',
+      'Graz Lane',
+      'Salzburg Way',
+      'Namur Street',
+      'Wien Strasse',
+      'Mons Blvd',
+      'Gent Rd',
+      'Rue de Namur',
+      'Avenue de Bruxelles',
+      'Antwerp Laan',
+    ]) {
+      expect(['DE', 'CH', 'AT', 'BE']).not.toContain(of(place));
+      expect(of(place), place).toBeNull();
+    }
+    expect(of('Bern')).toBe('CH');
+    expect(of('Bern, Switzerland')).toBe('CH');
+  });
 });

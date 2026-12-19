@@ -86,5 +86,7 @@ export function countryCodeOf(text: string): CountryCode | null {
   if (key === '') return null;
   const upper = key.toUpperCase();
   if (/^[A-Z]{2}$/.test(upper) && ADDRESS_COUNTRIES.includes(upper)) return upper;
-  return SHORT_FORMS[key] ?? allNames().get(key) ?? null;
+  // Page text can be "constructor" or "__proto__": only the table's own keys count.
+  if (Object.hasOwn(SHORT_FORMS, key)) return SHORT_FORMS[key]!;
+  return allNames().get(key) ?? null;
 }

@@ -55,7 +55,7 @@ Por que não salvar uma vez e preencher sempre? Porque são exatamente os dados 
 
 Os dados que o Alex guarda ficam no seu computador, em um banco de dados criptografado quando o seu sistema permite. Os modelos de IA veem marcadores como `{{phone.primary}}` em vez dos seus dados de contato e endereços, e o Alex coloca os valores reais no seu computador. A [página de privacidade desde a concepção](/privacy-by-design) explica como isso funciona.
 
-## O Alex continua sem enviar sua candidatura
+## O Alex ainda nunca envia sua candidatura
 
 Nada nesta versão muda a regra mais importante: **o Alex nunca envia uma candidatura.** O Alex para antes do botão final (como «Absenden»), mostra o que preencheu e de onde veio cada resposta, e lista o que você ainda precisa preencher por conta própria. Você confere tudo na janela do navegador e clica no botão quando estiver pronto.
 

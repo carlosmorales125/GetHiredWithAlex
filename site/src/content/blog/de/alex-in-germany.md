@@ -1,6 +1,6 @@
 ---
 title: 'Alex unterstützt jetzt Bewerbungen in Deutschland'
-description: 'Alex füllt deutsche Bewerbungsformulare aus: Vorname, Name, Straße und Hausnummer getrennt. Steuer-ID, IBAN und Anrede bleiben bei Ihnen.'
+description: 'Alex füllt jetzt deutsche Formulare auf Deutsch oder Englisch aus: Vorname, Name, Straße, Hausnummer getrennt. Steuer-ID, IBAN, Anrede bleiben bei Ihnen.'
 date: 2026-12-20
 author: Quanhex
 tags:

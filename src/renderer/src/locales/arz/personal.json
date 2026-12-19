@@ -157,7 +157,7 @@
   "field": {
     "person": {
       "firstName": "الاسم الأول",
-      "middleName": "الاسم الأوسط أو اسم الأب",
+      "middleName": "الاسم الأوسط",
       "lastName": "اسم العيلة",
       "firstNameReading": "الاسم الأول (طريقة النطق)",
       "lastNameReading": "اسم العيلة (طريقة النطق)",

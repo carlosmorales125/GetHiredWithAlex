@@ -539,13 +539,29 @@ describe("the parents' names on Pakistani forms", () => {
   });
 });
 
-describe('Your details’ middle name field in Urdu', () => {
+describe('Your details’ middle name field in Urdu and Arabic', () => {
+  const middleName = (language: string) =>
+    (
+      JSON.parse(
+        readFileSync(
+          join(__dirname, `../../src/renderer/src/locales/${language}/personal.json`),
+          'utf8',
+        ),
+      ) as { field: { person: { middleName: string } } }
+    ).field.person.middleName;
+
   it('never invites the father’s name (ولدیت, S/O), which would go into every full name', () => {
-    const labels = JSON.parse(
-      readFileSync(join(__dirname, '../../src/renderer/src/locales/ur/personal.json'), 'utf8'),
-    ) as { field: { person: { middleName: string } } };
-    const label = labels.field.person.middleName;
+    const label = middleName('ur');
     expect(label).toContain('درمیانی نام');
     for (const word of ['ولدیت', 'والد', 'باپ']) expect(label, word).not.toContain(word);
+  });
+
+  it('never invites the father’s name (اسم الأب) in Arabic, where Egypt leaves it to the person', () => {
+    for (const language of ['ar', 'arz']) {
+      const label = middleName(language);
+      expect(label, language).toContain('الاسم الأوسط');
+      for (const word of ['الأب', 'أبيك', 'الوالد'])
+        expect(label, `${language} ${word}`).not.toContain(word);
+    }
   });
 });

@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-kyrgyzstan
 translatedFrom:
   language: en
-  hash: 3f2f1287c36392a0
+  hash: ec51215d8a533d33
 draft: true
 ---
 
@@ -25,13 +25,13 @@ Giờ Alex có thể điền những biểu mẫu này cho các công việc ở
 
 **Alex biết khi nào một công việc ở Kyrgyzstan.** Khi bạn thêm một công việc, Alex xác định quốc gia từ địa điểm trong tin tuyển dụng, như “Bishkek” hay “Ош”, và từ trang web, như một địa chỉ kết thúc bằng `.kg`.
 
-**Nhãn biểu mẫu bằng tiếng Nga và tiếng Anh.** Alex nhận ra các ô của biểu mẫu Kyrgyzstan bằng tiếng Nga và tiếng Anh. Alex chưa biết các nhãn bằng tiếng Kyrgyz, nên trên biểu mẫu bằng tiếng Kyrgyz, Alex điền ít hơn và để lại cho bạn nhiều hơn.
+**Nhãn biểu mẫu bằng tiếng Nga và tiếng Anh.** Alex nhận ra các ô của biểu mẫu Kyrgyzstan bằng tiếng Nga và tiếng Anh. Alex chưa biết các nhãn bằng tiếng Kyrgyz, nên trên biểu mẫu bằng tiếng Kyrgyz, Alex điền ít hơn và hỏi bạn nhiều hơn.
 
 **Tên bạn, dưới dạng ФИО.** Trên biểu mẫu tiếng Nga, ô họ tên đầy đủ (ФИО) nhận họ, tên và tên đệm theo cha của bạn, theo đúng thứ tự đó: “Иванов Иван Иванович”. Ô chỉ dành cho tên đệm theo cha (Отчество) nhận tên bạn đã lưu; nếu bạn chưa lưu, Alex sẽ hỏi bạn. Trên biểu mẫu tiếng Anh, Alex viết tên bạn theo thứ tự bạn đã lưu trong Thông tin của bạn.
 
 **Những gì Alex điền.** Khi bạn chọn “Điền giúp tôi”, Alex điền các ô mà Thông tin của bạn có câu trả lời rõ ràng: tên, email, số di động, mức lương bạn mong muốn và địa chỉ nơi bạn sống, mỗi phần vào ô riêng. Ô hỏi địa chỉ đăng ký nhận địa chỉ bạn đã đánh dấu là địa chỉ trên căn cước, không bao giờ là địa chỉ nơi bạn sống. Nếu bạn chưa lưu, Alex sẽ hỏi bạn. Bên cạnh mỗi câu trả lời, phần xem lại cho biết nó lấy từ đâu.
 
-**CV của bạn, cho một công việc ở Kyrgyzstan.** CV xuất ra cho một công việc ở Kyrgyzstan dùng [khổ giấy A4, như ở hầu hết các nước ngoài Bắc Mỹ](<https://en.wikipedia.org/wiki/Letter_(paper_size)>), trừ khi bạn đã chọn khổ giấy trong Cài đặt. Trong một [lần tìm CV trên headhunter.kg](https://headhunter.kg/search/resume?text=%D0%B1%D1%83%D1%85%D0%B3%D0%B0%D0%BB%D1%82%D0%B5%D1%80&area=48), 17 trong 20 CV chúng tôi thấy ghi tuổi của người đó, và bộ phận nhân sự của HeadHunter Central Asia cho biết [CV có ảnh nhận được nhiều phản hồi hơn](https://kaktus.media/doc/524082_chto_napisat_v_rezume_chtoby_vas_zahotelos_vziat_na_raboty._rekomendacii_hr_menedjera.html). Vì vậy phần xem lại thêm một ghi chú cho Kyrgyzstan: “Nếu nhà tuyển dụng ở đó muốn có ảnh hoặc ngày sinh, bạn hãy tự thêm vào; Alex không đưa những thông tin này vào.” Alex không bao giờ lưu ngày sinh của bạn.
+**CV của bạn, cho một công việc ở Kyrgyzstan.** CV xuất ra cho một công việc ở Kyrgyzstan dùng [khổ giấy A4, như ở hầu hết các nước ngoài Bắc Mỹ](<https://en.wikipedia.org/wiki/Letter_(paper_size)>), trừ khi bạn đã chọn khổ giấy trong Cài đặt. Trong một [lần tìm CV trên headhunter.kg](https://headhunter.kg/search/resume?text=%D0%B1%D1%83%D1%85%D0%B3%D0%B0%D0%BB%D1%82%D0%B5%D1%80&area=48), 17 trong 20 CV chúng tôi thấy ghi tuổi của người đó, và một quản lý nhân sự của HeadHunter Central Asia cho biết [CV có ảnh nhận được nhiều phản hồi hơn](https://kaktus.media/doc/524082_chto_napisat_v_rezume_chtoby_vas_zahotelos_vziat_na_raboty._rekomendacii_hr_menedjera.html). Vì vậy phần xem lại thêm một ghi chú cho Kyrgyzstan: “Nếu nhà tuyển dụng ở đó muốn có ảnh hoặc ngày sinh, bạn hãy tự thêm vào; Alex không đưa những thông tin này vào.” Alex không bao giờ lưu ngày sinh của bạn.
 
 ## Những gì Alex để lại cho bạn, và lý do
 

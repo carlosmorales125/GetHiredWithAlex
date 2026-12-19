@@ -152,6 +152,11 @@ export const BY_PACK: CountryPack = {
         "rabota.by's resume search in Minsk: all 20 resume cards shown show the person's age; photos open only after signing up",
     },
     {
+      url: 'https://habr.com/ru/post/556692',
+      read: '2026-12-19',
+      covers: "hh.ru's company blog (12 May 2021): rabota.by is part of HeadHunter Group",
+    },
+    {
       url: 'https://hh.kz/article/23994',
       read: '2026-12-19',
       covers:

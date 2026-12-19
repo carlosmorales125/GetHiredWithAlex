@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-kyrgyzstan
 translatedFrom:
   language: en
-  hash: 3f2f1287c36392a0
+  hash: ec51215d8a533d33
 draft: true
 ---
 
@@ -25,13 +25,13 @@ O Alex agora pode preencher esses formulários para vagas no Quirguistão. Veja 
 
 **O Alex sabe quando uma vaga é no Quirguistão.** Quando você adiciona uma vaga, o Alex descobre o país dela pelo local do anúncio, como "Bishkek" ou "Ош", e pelo site, como um endereço que termina em `.kg`.
 
-**Rótulos de formulário em russo e inglês.** O Alex reconhece os campos de um formulário quirguiz em russo e em inglês. O Alex ainda não conhece rótulos em quirguiz, então, em um formulário em quirguiz, preenche menos e deixa mais com você.
+**Rótulos de formulário em russo e inglês.** O Alex reconhece os campos de um formulário quirguiz em russo e em inglês. O Alex ainda não conhece rótulos em quirguiz, então, em um formulário em quirguiz, preenche menos e pergunta mais a você.
 
 **Seu nome, como ФИО.** Em um formulário russo, um campo para o seu nome completo (ФИО) recebe seu sobrenome, nome e patronímico, nessa ordem: "Иванов Иван Иванович". Um campo só para o patronímico (Отчество) recebe o que você salvou; se você não salvou, o Alex pergunta. Em um formulário em inglês, o Alex escreve seu nome na ordem em que você o salvou em Seus dados.
 
 **O que o Alex preenche.** Quando você escolhe "Preencha para mim", o Alex preenche os campos para os quais Seus dados têm uma resposta clara: seu nome, e-mail, número de celular, o salário que você quer e o endereço onde você mora, cada parte no seu próprio campo. Um campo que pede seu endereço de registro recebe o endereço que você marcou como o do seu documento de identidade, nunca o endereço onde você mora. Se você não salvou nenhum, o Alex pergunta. Ao lado de cada resposta, a revisão mostra de onde ela veio.
 
-**Seu currículo, para uma vaga no Quirguistão.** Currículos exportados para uma vaga no Quirguistão usam [papel A4, como na maioria dos países fora da América do Norte](<https://en.wikipedia.org/wiki/Letter_(paper_size)>), a menos que você tenha escolhido um tamanho de papel nas Configurações. Em uma [busca de currículos no headhunter.kg](https://headhunter.kg/search/resume?text=%D0%B1%D1%83%D1%85%D0%B3%D0%B0%D0%BB%D1%82%D0%B5%D1%80&area=48), 17 dos 20 currículos que vimos mostravam a idade da pessoa, e a área de RH da HeadHunter Central Asia diz que [um currículo com foto recebe mais respostas](https://kaktus.media/doc/524082_chto_napisat_v_rezume_chtoby_vas_zahotelos_vziat_na_raboty._rekomendacii_hr_menedjera.html). Por isso a revisão adiciona um aviso para o Quirguistão: "Se os empregadores de lá esperam foto ou data de nascimento, adicione por conta própria; o Alex não as inclui." O Alex nunca guarda sua data de nascimento.
+**Seu currículo, para uma vaga no Quirguistão.** Currículos exportados para uma vaga no Quirguistão usam [papel A4, como na maioria dos países fora da América do Norte](<https://en.wikipedia.org/wiki/Letter_(paper_size)>), a menos que você tenha escolhido um tamanho de papel nas Configurações. Em uma [busca de currículos no headhunter.kg](https://headhunter.kg/search/resume?text=%D0%B1%D1%83%D1%85%D0%B3%D0%B0%D0%BB%D1%82%D0%B5%D1%80&area=48), 17 dos 20 currículos que vimos mostravam a idade da pessoa, e um gerente de RH da HeadHunter Central Asia diz que [um currículo com foto recebe mais respostas](https://kaktus.media/doc/524082_chto_napisat_v_rezume_chtoby_vas_zahotelos_vziat_na_raboty._rekomendacii_hr_menedjera.html). Por isso a revisão adiciona um aviso para o Quirguistão: "Se os empregadores de lá esperam foto ou data de nascimento, adicione por conta própria; o Alex não as inclui." O Alex nunca guarda sua data de nascimento.
 
 ## O que o Alex deixa com você, e por quê
 

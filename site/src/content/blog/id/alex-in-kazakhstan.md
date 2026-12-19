@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-kazakhstan
 translatedFrom:
   language: en
-  hash: c19301df7ded8d15
+  hash: 9c853e5b11a92b1d
 draft: true
 ---
 
@@ -25,7 +25,7 @@ Alex kini bisa mengisi formulir ini untuk pekerjaan di Kazakhstan. Berikut apa y
 
 **Alex tahu kapan sebuah pekerjaan ada di Kazakhstan.** Saat Anda menambahkan pekerjaan, Alex menentukan negaranya dari lokasi di lowongan, seperti “Almaty”, “Астана”, atau “Shymkent”, dan dari situsnya, seperti alamat yang berakhiran `.kz`.
 
-**Label formulir dalam bahasa Rusia dan Inggris.** Alex mengenali kolom formulir Kazakhstan dalam bahasa Rusia dan Inggris. Alex belum mengenal label dalam bahasa Kazakh, jadi pada formulir berbahasa Kazakh, Alex mengisi lebih sedikit dan menyerahkan lebih banyak kepada Anda.
+**Label formulir dalam bahasa Rusia dan Inggris.** Alex mengenali kolom formulir Kazakhstan dalam bahasa Rusia dan Inggris. Alex belum mengenal label dalam bahasa Kazakh, jadi pada formulir berbahasa Kazakh, Alex mengisi lebih sedikit dan lebih banyak bertanya kepada Anda.
 
 **Nama Anda, sebagai ФИО.** Pada formulir berbahasa Rusia, kolom untuk nama lengkap Anda (ФИО) diisi nama keluarga, nama depan, dan patronimik Anda, dengan urutan itu: “Иванов Иван Иванович”. Kolom khusus patronimik (Отчество) diisi patronimik yang Anda simpan; jika Anda belum menyimpannya, Alex bertanya kepada Anda. Pada formulir berbahasa Inggris, Alex menulis nama Anda sesuai urutan yang Anda simpan di Data Anda.
 

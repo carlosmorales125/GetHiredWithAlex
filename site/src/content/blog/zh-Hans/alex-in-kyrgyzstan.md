@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-kyrgyzstan
 translatedFrom:
   language: en
-  hash: 3f2f1287c36392a0
+  hash: ec51215d8a533d33
 draft: true
 ---
 
@@ -25,13 +25,13 @@ draft: true
 
 **Alex知道职位何时位于吉尔吉斯斯坦。** 当你添加职位时，Alex会根据招聘信息中的地点（例如“Bishkek”或“Ош”）和网站（例如以`.kg`结尾的网址）判断它所在的国家。
 
-**俄语和英语的表格标签。** Alex能识别吉尔吉斯斯坦表格上俄语和英语的字段。Alex还不认识吉尔吉斯语的标签，所以在吉尔吉斯语的表格上，Alex会填得少一些，把更多内容留给你。
+**俄语和英语的表格标签。** Alex能识别吉尔吉斯斯坦表格上俄语和英语的字段。Alex还不认识吉尔吉斯语的标签，所以在吉尔吉斯语的表格上，Alex会填得少一些，向你询问的会多一些。
 
 **以ФИО形式填写姓名。** 在俄语表格上，全名字段（ФИО）按姓、名、父名的顺序填写：“Иванов Иван Иванович”。只要求父名的字段（Отчество）会填入你保存的父名；如果你没有保存，Alex会问你。在英语表格上，Alex按你在“你的信息”中保存的顺序填写姓名。
 
 **Alex会填写什么。** 当你选择“帮我填写”时，Alex会填写“你的信息”中有明确答案的字段：你的姓名、电子邮箱、手机号码、期望薪资，以及你实际居住的地址，每一部分填在各自的字段中。要求登记地址的字段会填入你标记为身份证件上的地址，绝不会填入你实际居住的地址。如果你没有保存，Alex会问你。在核对页面上，每个答案旁边都会显示它的来源。
 
-**为吉尔吉斯斯坦职位准备的简历。** 为吉尔吉斯斯坦职位导出的简历使用[A4纸，与北美以外的大多数国家相同](<https://en.wikipedia.org/wiki/Letter_(paper_size)>)，除非你在设置中选了纸张大小。在[headhunter.kg上的一次简历搜索](https://headhunter.kg/search/resume?text=%D0%B1%D1%83%D1%85%D0%B3%D0%B0%D0%BB%D1%82%D0%B5%D1%80&area=48)中，我们看到的20份简历里有17份写有本人的年龄；HeadHunter Central Asia的人力资源负责人也表示，[带照片的简历会得到更多回复](https://kaktus.media/doc/524082_chto_napisat_v_rezume_chtoby_vas_zahotelos_vziat_na_raboty._rekomendacii_hr_menedjera.html)。因此，核对页面会为吉尔吉斯斯坦加上一条提示：“如果当地雇主希望看到照片或出生日期，请自己添加；Alex不会加入这些内容。”Alex从不保存你的出生日期。
+**为吉尔吉斯斯坦职位准备的简历。** 为吉尔吉斯斯坦职位导出的简历使用[A4纸，与北美以外的大多数国家相同](<https://en.wikipedia.org/wiki/Letter_(paper_size)>)，除非你在设置中选了纸张大小。在[headhunter.kg上的一次简历搜索](https://headhunter.kg/search/resume?text=%D0%B1%D1%83%D1%85%D0%B3%D0%B0%D0%BB%D1%82%D0%B5%D1%80&area=48)中，我们看到的20份简历里有17份写有本人的年龄；HeadHunter Central Asia的一位人力资源经理也表示，[带照片的简历会得到更多回复](https://kaktus.media/doc/524082_chto_napisat_v_rezume_chtoby_vas_zahotelos_vziat_na_raboty._rekomendacii_hr_menedjera.html)。因此，核对页面会为吉尔吉斯斯坦加上一条提示：“如果当地雇主希望看到照片或出生日期，请自己添加；Alex不会加入这些内容。”Alex从不保存你的出生日期。
 
 ## Alex留给你的内容，以及原因
 

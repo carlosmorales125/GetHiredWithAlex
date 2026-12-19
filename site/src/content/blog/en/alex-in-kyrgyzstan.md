@@ -21,7 +21,7 @@ Alex can now fill these forms for jobs in Kyrgyzstan. Here is what Alex fills in
 
 **Alex knows when a job is in Kyrgyzstan.** When you add a job, Alex works out its country from the posting's location, such as "Bishkek" or "Ош", and from the site, such as an address ending in `.kg`.
 
-**Form labels in Russian and English.** Alex recognizes the fields of a Kyrgyz form in Russian and in English. Alex doesn't know labels in Kyrgyz yet, so on a form in Kyrgyz it fills less and leaves more to you.
+**Form labels in Russian and English.** Alex recognizes the fields of a Kyrgyz form in Russian and in English. Alex doesn't know labels in Kyrgyz yet, so on a form in Kyrgyz it fills less and asks you more.
 
 **Your name, as ФИО.** On a Russian form, a field for your full name (ФИО) gets your family name, given name and patronymic, in that order: "Иванов Иван Иванович". A field for the patronymic alone (Отчество) gets the one you saved; if you haven't saved one, Alex asks you. On an English form, Alex writes your name in the order you saved it in Your details.
 

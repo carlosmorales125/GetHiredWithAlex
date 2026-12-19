@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-kazakhstan
 translatedFrom:
   language: en
-  hash: c19301df7ded8d15
+  hash: 9c853e5b11a92b1d
 draft: true
 ---
 
@@ -25,7 +25,7 @@ Giờ Alex có thể điền những biểu mẫu này cho các công việc ở
 
 **Alex biết khi nào một công việc ở Kazakhstan.** Khi bạn thêm một công việc, Alex xác định quốc gia từ địa điểm trong tin tuyển dụng, như “Almaty”, “Астана” hay “Shymkent”, và từ trang web, như một địa chỉ kết thúc bằng `.kz`.
 
-**Nhãn biểu mẫu bằng tiếng Nga và tiếng Anh.** Alex nhận ra các ô của biểu mẫu Kazakhstan bằng tiếng Nga và tiếng Anh. Alex chưa biết các nhãn bằng tiếng Kazakh, nên trên biểu mẫu bằng tiếng Kazakh, Alex điền ít hơn và để lại cho bạn nhiều hơn.
+**Nhãn biểu mẫu bằng tiếng Nga và tiếng Anh.** Alex nhận ra các ô của biểu mẫu Kazakhstan bằng tiếng Nga và tiếng Anh. Alex chưa biết các nhãn bằng tiếng Kazakh, nên trên biểu mẫu bằng tiếng Kazakh, Alex điền ít hơn và hỏi bạn nhiều hơn.
 
 **Tên bạn, dưới dạng ФИО.** Trên biểu mẫu tiếng Nga, ô họ tên đầy đủ (ФИО) nhận họ, tên và tên đệm theo cha của bạn, theo đúng thứ tự đó: “Иванов Иван Иванович”. Ô chỉ dành cho tên đệm theo cha (Отчество) nhận tên bạn đã lưu; nếu bạn chưa lưu, Alex sẽ hỏi bạn. Trên biểu mẫu tiếng Anh, Alex viết tên bạn theo thứ tự bạn đã lưu trong Thông tin của bạn.
 

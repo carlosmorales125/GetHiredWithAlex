@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-belarus
 translatedFrom:
   language: en
-  hash: 8d22327ac6163ef3
+  hash: e647f01f7a5533bb
 draft: true
 ---
 
@@ -25,13 +25,13 @@ Giờ Alex có thể điền những biểu mẫu này cho các công việc ở
 
 **Alex biết khi nào một công việc ở Belarus.** Khi bạn thêm một công việc, Alex xác định quốc gia từ địa điểm trong tin tuyển dụng, như “Minsk”, “Гомель” hay “Brest”, và từ trang web, như một địa chỉ kết thúc bằng `.by`.
 
-**Nhãn biểu mẫu bằng tiếng Nga và tiếng Anh.** Alex nhận ra các ô của biểu mẫu Belarus bằng tiếng Nga và tiếng Anh. Alex chưa biết các nhãn bằng tiếng Belarus, nên trên biểu mẫu bằng tiếng Belarus, Alex điền ít hơn và để lại cho bạn nhiều hơn.
+**Nhãn biểu mẫu bằng tiếng Nga và tiếng Anh.** Alex nhận ra các ô của biểu mẫu Belarus bằng tiếng Nga và tiếng Anh. Alex chưa biết các nhãn bằng tiếng Belarus, nên trên biểu mẫu bằng tiếng Belarus, Alex điền ít hơn và hỏi bạn nhiều hơn.
 
 **Tên bạn, dưới dạng ФИО.** Trên biểu mẫu tiếng Nga, ô họ tên đầy đủ (ФИО) nhận họ, tên và tên đệm theo cha của bạn, theo đúng thứ tự đó: “Иванов Иван Иванович”. Ô chỉ dành cho tên đệm theo cha (Отчество) nhận tên bạn đã lưu; nếu bạn chưa lưu, Alex sẽ hỏi bạn. Trên biểu mẫu tiếng Anh, Alex viết tên bạn theo thứ tự bạn đã lưu trong Thông tin của bạn.
 
 **Những gì Alex điền.** Khi bạn chọn “Điền giúp tôi”, Alex điền các ô mà Thông tin của bạn có câu trả lời rõ ràng: tên, email, số di động, mức lương bạn mong muốn và địa chỉ nơi bạn sống, mỗi phần vào ô riêng. Trên biểu mẫu tiếng Nga, vùng được viết bằng tiếng Nga, như “Гомельская область”, kể cả khi bạn chọn nó từ danh sách bằng tiếng Belarus. Ô hỏi địa chỉ đăng ký nhận địa chỉ bạn đã đánh dấu là địa chỉ trên căn cước, không bao giờ là địa chỉ nơi bạn sống. Nếu bạn chưa lưu, Alex sẽ hỏi bạn. Bên cạnh mỗi câu trả lời, phần xem lại cho biết nó lấy từ đâu.
 
-**CV của bạn, cho một công việc ở Belarus.** CV xuất ra cho một công việc ở Belarus dùng [khổ giấy A4, như ở hầu hết các nước ngoài Bắc Mỹ](<https://en.wikipedia.org/wiki/Letter_(paper_size)>), trừ khi bạn đã chọn khổ giấy trong Cài đặt. HeadHunter, đơn vị vận hành rabota.by ở Belarus, cho biết biểu mẫu CV của họ [có chỗ cho ảnh, dù thêm ảnh là không bắt buộc](https://hh.kz/article/23994). Trong một [lần tìm CV trên rabota.by](https://rabota.by/search/resume?text=%D0%B1%D1%83%D1%85%D0%B3%D0%B0%D0%BB%D1%82%D0%B5%D1%80&area=16), mọi CV chúng tôi thấy đều ghi tuổi của người đó. Vì vậy phần xem lại thêm một ghi chú cho Belarus: “Nếu nhà tuyển dụng ở đó muốn có ảnh hoặc ngày sinh, bạn hãy tự thêm vào; Alex không đưa những thông tin này vào.” Alex không bao giờ lưu ngày sinh của bạn.
+**CV của bạn, cho một công việc ở Belarus.** CV xuất ra cho một công việc ở Belarus dùng [khổ giấy A4, như ở hầu hết các nước ngoài Bắc Mỹ](<https://en.wikipedia.org/wiki/Letter_(paper_size)>), trừ khi bạn đã chọn khổ giấy trong Cài đặt. [HeadHunter, đơn vị vận hành rabota.by](https://habr.com/ru/post/556692) ở Belarus, cho biết biểu mẫu CV của họ [có chỗ cho ảnh, dù thêm ảnh là không bắt buộc](https://hh.kz/article/23994). Trong một [lần tìm CV trên rabota.by](https://rabota.by/search/resume?text=%D0%B1%D1%83%D1%85%D0%B3%D0%B0%D0%BB%D1%82%D0%B5%D1%80&area=16), mọi CV chúng tôi thấy đều ghi tuổi của người đó. Vì vậy phần xem lại thêm một ghi chú cho Belarus: “Nếu nhà tuyển dụng ở đó muốn có ảnh hoặc ngày sinh, bạn hãy tự thêm vào; Alex không đưa những thông tin này vào.” Alex không bao giờ lưu ngày sinh của bạn.
 
 ## Những gì Alex để lại cho bạn, và lý do
 
@@ -44,7 +44,7 @@ Một số câu hỏi trên biểu mẫu Belarus là về con người bạn, kh
 - **Sức khỏe và ngày sinh:** sức khỏe, ngày sinh, tuổi, nơi sinh của bạn và ảnh mà một số biểu mẫu yêu cầu.
 - **Người khác:** liên hệ khẩn cấp của bạn. Đó là thông tin của người khác, nên Alex không bao giờ điền thông tin của bạn vào đó.
 
-Bộ luật Lao động Belarus cấm phân biệt đối xử vì giới tính, chủng tộc, nguồn gốc dân tộc và xã hội, ngôn ngữ, niềm tin tôn giáo hay chính trị, việc là thành viên công đoàn, tuổi tác, nơi cư trú và khuyết tật không cản trở công việc ([điều 14](https://faolex.fao.org/docs/pdf/blr245118.pdf)). Các giấy tờ mà nhà tuyển dụng được yêu cầu khi ký hợp đồng, như giấy tờ tùy thân của bạn, được liệt kê ở điều 26 của cùng bộ luật. Và luật dữ liệu cá nhân năm 2021 [cấm xử lý dữ liệu cá nhân đặc biệt](https://neg.by/novosti/otkrytj/personalnye-dannye-pravila-obrabotki-i-ispolzovaniya), như nguồn gốc dân tộc, quan điểm chính trị, tôn giáo, sức khỏe hay tiền án của bạn, khi không có sự đồng ý của bạn.
+Bộ luật Lao động Belarus cấm phân biệt đối xử vì giới tính, chủng tộc, nguồn gốc dân tộc và xã hội, ngôn ngữ, niềm tin tôn giáo hay chính trị, việc là thành viên công đoàn, tuổi tác, nơi cư trú và khuyết tật không cản trở công việc ([điều 14](https://faolex.fao.org/docs/pdf/blr245118.pdf)). Các giấy tờ mà nhà tuyển dụng được yêu cầu khi ký hợp đồng, như giấy tờ tùy thân của bạn, được liệt kê ở [điều 26](https://faolex.fao.org/docs/pdf/blr245118.pdf) của cùng bộ luật. Và luật dữ liệu cá nhân năm 2021 [cấm xử lý dữ liệu cá nhân đặc biệt](https://neg.by/novosti/otkrytj/personalnye-dannye-pravila-obrabotki-i-ispolzovaniya), như nguồn gốc dân tộc, quan điểm chính trị, tôn giáo, sức khỏe hay tiền án của bạn, khi không có sự đồng ý của bạn.
 
 Khi biểu mẫu hỏi bất kỳ điều nào trong số này, Alex để trống ô đó và liệt kê nó dưới **“Hãy tự điền các mục này trước khi gửi”**, kèm nhãn của chính ô đó trên biểu mẫu, như Идентификационный номер hay Семейное положение. Bạn tự gõ những câu trả lời đó trong cửa sổ trình duyệt, trước khi nhấn nút gửi.
 

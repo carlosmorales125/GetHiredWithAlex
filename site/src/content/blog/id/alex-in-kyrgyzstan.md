@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-kyrgyzstan
 translatedFrom:
   language: en
-  hash: 3f2f1287c36392a0
+  hash: ec51215d8a533d33
 draft: true
 ---
 
@@ -25,13 +25,13 @@ Alex kini bisa mengisi formulir ini untuk pekerjaan di Kirgizstan. Berikut apa y
 
 **Alex tahu kapan sebuah pekerjaan ada di Kirgizstan.** Saat Anda menambahkan pekerjaan, Alex menentukan negaranya dari lokasi di lowongan, seperti “Bishkek” atau “Ош”, dan dari situsnya, seperti alamat yang berakhiran `.kg`.
 
-**Label formulir dalam bahasa Rusia dan Inggris.** Alex mengenali kolom formulir Kirgizstan dalam bahasa Rusia dan Inggris. Alex belum mengenal label dalam bahasa Kirgiz, jadi pada formulir berbahasa Kirgiz, Alex mengisi lebih sedikit dan menyerahkan lebih banyak kepada Anda.
+**Label formulir dalam bahasa Rusia dan Inggris.** Alex mengenali kolom formulir Kirgizstan dalam bahasa Rusia dan Inggris. Alex belum mengenal label dalam bahasa Kirgiz, jadi pada formulir berbahasa Kirgiz, Alex mengisi lebih sedikit dan lebih banyak bertanya kepada Anda.
 
 **Nama Anda, sebagai ФИО.** Pada formulir berbahasa Rusia, kolom untuk nama lengkap Anda (ФИО) diisi nama keluarga, nama depan, dan patronimik Anda, dengan urutan itu: “Иванов Иван Иванович”. Kolom khusus patronimik (Отчество) diisi patronimik yang Anda simpan; jika Anda belum menyimpannya, Alex bertanya kepada Anda. Pada formulir berbahasa Inggris, Alex menulis nama Anda sesuai urutan yang Anda simpan di Data Anda.
 
 **Apa yang Alex isi.** Saat Anda memilih “Isikan untuk saya”, Alex mengisi kolom yang jawabannya jelas ada di Data Anda: nama, email, nomor ponsel, gaji yang Anda inginkan, dan alamat tempat Anda tinggal, setiap bagian di kolomnya sendiri. Kolom yang meminta alamat registrasi Anda diisi alamat yang Anda tandai sebagai alamat di KTP, tidak pernah alamat tempat Anda tinggal. Jika Anda belum menyimpannya, Alex bertanya kepada Anda. Di samping setiap jawaban, tinjauan menunjukkan dari mana asalnya.
 
-**CV Anda, untuk pekerjaan di Kirgizstan.** CV yang diekspor untuk pekerjaan di Kirgizstan memakai [kertas A4, seperti di kebanyakan negara di luar Amerika Utara](<https://en.wikipedia.org/wiki/Letter_(paper_size)>), kecuali Anda memilih ukuran kertas di Pengaturan. Dalam [pencarian CV di headhunter.kg](https://headhunter.kg/search/resume?text=%D0%B1%D1%83%D1%85%D0%B3%D0%B0%D0%BB%D1%82%D0%B5%D1%80&area=48), 17 dari 20 CV yang kami lihat mencantumkan usia orangnya, dan bagian SDM HeadHunter Central Asia mengatakan [CV dengan foto mendapat lebih banyak tanggapan](https://kaktus.media/doc/524082_chto_napisat_v_rezume_chtoby_vas_zahotelos_vziat_na_raboty._rekomendacii_hr_menedjera.html). Karena itu tinjauan menambahkan catatan untuk Kirgizstan: “Jika pemberi kerja di sana mengharapkan foto atau tanggal lahir, tambahkan sendiri; Alex tidak menyertakannya.” Alex tidak pernah menyimpan tanggal lahir Anda.
+**CV Anda, untuk pekerjaan di Kirgizstan.** CV yang diekspor untuk pekerjaan di Kirgizstan memakai [kertas A4, seperti di kebanyakan negara di luar Amerika Utara](<https://en.wikipedia.org/wiki/Letter_(paper_size)>), kecuali Anda memilih ukuran kertas di Pengaturan. Dalam [pencarian CV di headhunter.kg](https://headhunter.kg/search/resume?text=%D0%B1%D1%83%D1%85%D0%B3%D0%B0%D0%BB%D1%82%D0%B5%D1%80&area=48), 17 dari 20 CV yang kami lihat mencantumkan usia orangnya, dan seorang manajer SDM HeadHunter Central Asia mengatakan [CV dengan foto mendapat lebih banyak tanggapan](https://kaktus.media/doc/524082_chto_napisat_v_rezume_chtoby_vas_zahotelos_vziat_na_raboty._rekomendacii_hr_menedjera.html). Karena itu tinjauan menambahkan catatan untuk Kirgizstan: “Jika pemberi kerja di sana mengharapkan foto atau tanggal lahir, tambahkan sendiri; Alex tidak menyertakannya.” Alex tidak pernah menyimpan tanggal lahir Anda.
 
 ## Apa yang Alex serahkan kepada Anda, dan alasannya
 

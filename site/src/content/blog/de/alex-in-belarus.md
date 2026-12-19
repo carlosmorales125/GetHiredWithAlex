@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-belarus
 translatedFrom:
   language: en
-  hash: 8d22327ac6163ef3
+  hash: e647f01f7a5533bb
 draft: true
 ---
 
@@ -25,13 +25,13 @@ Alex kann diese Formulare jetzt für Stellen in Belarus ausfüllen. Hier steht, 
 
 **Alex erkennt, wann eine Stelle in Belarus ist.** Wenn Sie eine Stelle hinzufügen, ermittelt Alex ihr Land aus dem Ort in der Anzeige, etwa „Minsk“, „Гомель“ oder „Brest“, und aus der Website, etwa einer Adresse, die auf `.by` endet.
 
-**Formularbezeichnungen auf Russisch und Englisch.** Alex erkennt die Felder eines belarussischen Formulars auf Russisch und auf Englisch. Bezeichnungen auf Belarussisch kennt Alex noch nicht: Auf einem belarussischen Formular füllt Alex deshalb weniger aus und überlässt Ihnen mehr.
+**Formularbezeichnungen auf Russisch und Englisch.** Alex erkennt die Felder eines belarussischen Formulars auf Russisch und auf Englisch. Bezeichnungen auf Belarussisch kennt Alex noch nicht: Auf einem belarussischen Formular füllt Alex deshalb weniger aus und fragt Sie mehr.
 
 **Ihr Name als ФИО.** Auf einem russischen Formular erhält ein Feld für Ihren vollständigen Namen (ФИО) Ihren Familiennamen, Vornamen und Vatersnamen in dieser Reihenfolge: „Иванов Иван Иванович“. Ein Feld nur für den Vatersnamen (Отчество) erhält den, den Sie gespeichert haben; haben Sie keinen gespeichert, fragt Alex Sie. Auf einem englischen Formular schreibt Alex Ihren Namen in der Reihenfolge, in der Sie ihn in Ihren Angaben gespeichert haben.
 
 **Was Alex ausfüllt.** Wenn Sie „Für mich ausfüllen“ wählen, füllt Alex die Felder aus, für die es in Ihren Angaben eine eindeutige Antwort gibt: Ihren Namen, Ihre E-Mail-Adresse, Ihre Mobilnummer, das gewünschte Gehalt und die Adresse, an der Sie wohnen, jeden Teil in seinem eigenen Feld. Auf einem russischen Formular steht die Region auf Russisch, etwa „Гомельская область“, auch wenn Sie sie aus der Liste auf Belarussisch gewählt haben. Ein Feld, das nach Ihrer Meldeadresse fragt, erhält die Adresse, die Sie als die auf Ihrem Ausweis markiert haben, nie die, an der Sie wohnen. Haben Sie keine gespeichert, fragt Alex Sie. Neben jeder Antwort zeigt die Prüfung, woher sie stammt.
 
-**Ihr Lebenslauf für eine Stelle in Belarus.** Exportierte Lebensläufe für eine Stelle in Belarus verwenden [A4-Papier, wie in den meisten Ländern außerhalb Nordamerikas](<https://en.wikipedia.org/wiki/Letter_(paper_size)>), sofern Sie in den Einstellungen kein Papierformat gewählt haben. HeadHunter, das in Belarus rabota.by betreibt, schreibt, dass sein Lebenslaufformular [einen Platz für ein Foto hat, das Hochladen aber freiwillig ist](https://hh.kz/article/23994). Bei einer [Lebenslaufsuche auf rabota.by](https://rabota.by/search/resume?text=%D0%B1%D1%83%D1%85%D0%B3%D0%B0%D0%BB%D1%82%D0%B5%D1%80&area=16) zeigte jeder Lebenslauf, den wir sahen, das Alter der Person. Deshalb fügt die Prüfung für Belarus einen Hinweis hinzu: „Wenn Arbeitgeber dort ein Foto oder das Geburtsdatum erwarten, fügen Sie es selbst hinzu; Alex lässt beides weg.“ Alex speichert Ihr Geburtsdatum nie.
+**Ihr Lebenslauf für eine Stelle in Belarus.** Exportierte Lebensläufe für eine Stelle in Belarus verwenden [A4-Papier, wie in den meisten Ländern außerhalb Nordamerikas](<https://en.wikipedia.org/wiki/Letter_(paper_size)>), sofern Sie in den Einstellungen kein Papierformat gewählt haben. [HeadHunter, das in Belarus rabota.by betreibt](https://habr.com/ru/post/556692), schreibt, dass sein Lebenslaufformular [einen Platz für ein Foto hat, das Hochladen aber freiwillig ist](https://hh.kz/article/23994). Bei einer [Lebenslaufsuche auf rabota.by](https://rabota.by/search/resume?text=%D0%B1%D1%83%D1%85%D0%B3%D0%B0%D0%BB%D1%82%D0%B5%D1%80&area=16) zeigte jeder Lebenslauf, den wir sahen, das Alter der Person. Deshalb fügt die Prüfung für Belarus einen Hinweis hinzu: „Wenn Arbeitgeber dort ein Foto oder das Geburtsdatum erwarten, fügen Sie es selbst hinzu; Alex lässt beides weg.“ Alex speichert Ihr Geburtsdatum nie.
 
 ## Was Alex Ihnen überlässt, und warum
 
@@ -44,7 +44,7 @@ Manche Fragen auf belarussischen Formularen betreffen, wer Sie sind, nicht, was 
 - **Gesundheit und Geburt:** Ihre Gesundheit, Ihr Geburtsdatum, Ihr Alter, Ihr Geburtsort und das Foto, das manche Formulare verlangen.
 - **Andere Menschen:** Ihre Notfallkontakte. Das sind die Angaben einer anderen Person, deshalb füllt Alex sie nie mit Ihren aus.
 
-Das belarussische Arbeitsgesetzbuch verbietet Diskriminierung wegen Geschlecht, Rasse, nationaler und sozialer Herkunft, Sprache, religiöser oder politischer Überzeugungen, Gewerkschaftsmitgliedschaft, Alter, Wohnort und einer Behinderung, die die Arbeit nicht behindert ([Artikel 14](https://faolex.fao.org/docs/pdf/blr245118.pdf)). Welche Unterlagen ein Arbeitgeber beim Abschluss eines Vertrags verlangen darf, etwa Ihren Ausweis, steht in Artikel 26 desselben Gesetzbuchs. Und das Datenschutzgesetz von 2021 [verbietet es, besondere personenbezogene Daten zu verarbeiten](https://neg.by/novosti/otkrytj/personalnye-dannye-pravila-obrabotki-i-ispolzovaniya), etwa Ihre nationale Herkunft, politische Ansichten, Religion, Gesundheit oder Vorstrafen, ohne Ihre Einwilligung.
+Das belarussische Arbeitsgesetzbuch verbietet Diskriminierung wegen Geschlecht, Rasse, nationaler und sozialer Herkunft, Sprache, religiöser oder politischer Überzeugungen, Gewerkschaftsmitgliedschaft, Alter, Wohnort und einer Behinderung, die die Arbeit nicht behindert ([Artikel 14](https://faolex.fao.org/docs/pdf/blr245118.pdf)). Welche Unterlagen ein Arbeitgeber beim Abschluss eines Vertrags verlangen darf, etwa Ihren Ausweis, steht in [Artikel 26](https://faolex.fao.org/docs/pdf/blr245118.pdf) desselben Gesetzbuchs. Und das Datenschutzgesetz von 2021 [verbietet es, besondere personenbezogene Daten zu verarbeiten](https://neg.by/novosti/otkrytj/personalnye-dannye-pravila-obrabotki-i-ispolzovaniya), etwa Ihre nationale Herkunft, politische Ansichten, Religion, Gesundheit oder Vorstrafen, ohne Ihre Einwilligung.
 
 Wenn ein Formular nach einer dieser Angaben fragt, lässt Alex das Feld leer und führt es unter **„Füllen Sie diese Felder vor dem Absenden selbst aus“** auf, mit der Bezeichnung des Felds aus dem Formular, etwa Идентификационный номер oder Семейное положение. Diese Antworten tippen Sie selbst im Browserfenster ein, bevor Sie auf die Schaltfläche zum Absenden klicken.
 

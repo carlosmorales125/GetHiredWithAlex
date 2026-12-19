@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-belarus
 translatedFrom:
   language: en
-  hash: 8d22327ac6163ef3
+  hash: e647f01f7a5533bb
 draft: true
 ---
 
@@ -25,13 +25,13 @@ Alex peut désormais remplir ces formulaires pour des emplois en Biélorussie. V
 
 **Alex sait quand un emploi est en Biélorussie.** Quand vous ajoutez un emploi, Alex déduit son pays du lieu indiqué dans l’offre, comme « Minsk », « Гомель » ou « Brest », et du site, comme une adresse qui se termine par `.by`.
 
-**Des libellés de formulaire en russe et en anglais.** Alex reconnaît les champs d’un formulaire biélorusse en russe et en anglais. Alex ne connaît pas encore les libellés en biélorusse : sur un formulaire en biélorusse, Alex remplit donc moins de champs et vous en laisse davantage.
+**Des libellés de formulaire en russe et en anglais.** Alex reconnaît les champs d’un formulaire biélorusse en russe et en anglais. Alex ne connaît pas encore les libellés en biélorusse : sur un formulaire en biélorusse, Alex remplit donc moins de champs et vous pose davantage de questions.
 
 **Votre nom, sous la forme ФИО.** Sur un formulaire russe, un champ pour votre nom complet (ФИО) reçoit votre nom de famille, votre prénom et votre patronyme, dans cet ordre : « Иванов Иван Иванович ». Un champ pour le seul patronyme (Отчество) reçoit celui que vous avez enregistré ; si vous n’en avez pas enregistré, Alex vous le demande. Sur un formulaire en anglais, Alex écrit votre nom dans l’ordre où vous l’avez enregistré dans Vos informations.
 
 **Ce qu’Alex remplit.** Quand vous choisissez « Remplir pour moi », Alex remplit les champs pour lesquels Vos informations donnent une réponse claire : votre nom, votre e-mail, votre numéro de portable, le salaire souhaité et l’adresse où vous vivez, chaque partie dans son propre champ. Sur un formulaire russe, la région s’écrit en russe, comme « Гомельская область », même si vous l’avez choisie dans la liste en biélorusse. Un champ qui demande votre adresse d’enregistrement reçoit l’adresse que vous avez marquée comme celle de votre pièce d’identité, jamais celle où vous vivez. Si vous n’en avez pas enregistré, Alex vous la demande. À côté de chaque réponse, la vérification indique d’où elle vient.
 
-**Votre CV, pour un emploi en Biélorussie.** Les CV exportés pour un emploi en Biélorussie utilisent [le format A4, comme dans la plupart des pays hors d’Amérique du Nord](<https://en.wikipedia.org/wiki/Letter_(paper_size)>), sauf si vous avez choisi un format de papier dans les Paramètres. HeadHunter, qui gère rabota.by en Biélorussie, indique que son formulaire de CV [prévoit une place pour une photo, même si l’ajouter est facultatif](https://hh.kz/article/23994). Dans une [recherche de CV sur rabota.by](https://rabota.by/search/resume?text=%D0%B1%D1%83%D1%85%D0%B3%D0%B0%D0%BB%D1%82%D0%B5%D1%80&area=16), tous les CV que nous avons vus indiquaient l’âge de la personne. La vérification ajoute donc une remarque pour la Biélorussie : « Si les employeurs y attendent une photo ou la date de naissance, ajoutez-les vous-même ; Alex ne les ajoute pas. » Alex ne conserve jamais votre date de naissance.
+**Votre CV, pour un emploi en Biélorussie.** Les CV exportés pour un emploi en Biélorussie utilisent [le format A4, comme dans la plupart des pays hors d’Amérique du Nord](<https://en.wikipedia.org/wiki/Letter_(paper_size)>), sauf si vous avez choisi un format de papier dans les Paramètres. [HeadHunter, qui gère rabota.by](https://habr.com/ru/post/556692) en Biélorussie, indique que son formulaire de CV [prévoit une place pour une photo, même si l’ajouter est facultatif](https://hh.kz/article/23994). Dans une [recherche de CV sur rabota.by](https://rabota.by/search/resume?text=%D0%B1%D1%83%D1%85%D0%B3%D0%B0%D0%BB%D1%82%D0%B5%D1%80&area=16), tous les CV que nous avons vus indiquaient l’âge de la personne. La vérification ajoute donc une remarque pour la Biélorussie : « Si les employeurs y attendent une photo ou la date de naissance, ajoutez-les vous-même ; Alex ne les ajoute pas. » Alex ne conserve jamais votre date de naissance.
 
 ## Ce qu’Alex vous laisse, et pourquoi
 
@@ -44,7 +44,7 @@ Certaines questions des formulaires biélorusses portent sur qui vous êtes, pas
 - **Santé et naissance :** votre santé, votre date de naissance, votre âge, votre lieu de naissance et la photo que demandent certains formulaires.
 - **D’autres personnes :** vos contacts d’urgence. Ce sont les informations de quelqu’un d’autre, donc Alex ne les remplit jamais avec les vôtres.
 
-Le Code du travail biélorusse interdit la discrimination fondée sur le sexe, la race, l’origine nationale et sociale, la langue, les convictions religieuses ou politiques, l’appartenance syndicale, l’âge, le lieu de résidence et un handicap qui n’empêche pas de faire le travail ([article 14](https://faolex.fao.org/docs/pdf/blr245118.pdf)). Les documents qu’un employeur peut demander à la signature d’un contrat, comme votre pièce d’identité, sont énumérés à l’article 26 du même code. Et la loi de 2021 sur les données personnelles [interdit de traiter les données personnelles particulières](https://neg.by/novosti/otkrytj/personalnye-dannye-pravila-obrabotki-i-ispolzovaniya), comme votre origine nationale, vos opinions politiques, votre religion, votre santé ou votre casier judiciaire, sans votre consentement.
+Le Code du travail biélorusse interdit la discrimination fondée sur le sexe, la race, l’origine nationale et sociale, la langue, les convictions religieuses ou politiques, l’appartenance syndicale, l’âge, le lieu de résidence et un handicap qui n’empêche pas de faire le travail ([article 14](https://faolex.fao.org/docs/pdf/blr245118.pdf)). Les documents qu’un employeur peut demander à la signature d’un contrat, comme votre pièce d’identité, sont énumérés à l’[article 26](https://faolex.fao.org/docs/pdf/blr245118.pdf) du même code. Et la loi de 2021 sur les données personnelles [interdit de traiter les données personnelles particulières](https://neg.by/novosti/otkrytj/personalnye-dannye-pravila-obrabotki-i-ispolzovaniya), comme votre origine nationale, vos opinions politiques, votre religion, votre santé ou votre casier judiciaire, sans votre consentement.
 
 Quand un formulaire pose l’une de ces questions, Alex laisse le champ vide et l’inscrit sous **« Remplissez ces champs vous-même avant d’envoyer »**, avec le libellé du formulaire lui-même, comme Идентификационный номер ou Семейное положение. Vous saisissez ces réponses vous-même, dans la fenêtre du navigateur, avant de cliquer sur le bouton d’envoi.
 

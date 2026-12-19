@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-kazakhstan
 translatedFrom:
   language: en
-  hash: c19301df7ded8d15
+  hash: 9c853e5b11a92b1d
 draft: true
 ---
 
@@ -25,7 +25,7 @@ Alex ya puede rellenar estos formularios para empleos en Kazajistán. Aquí te c
 
 **Alex sabe cuándo un empleo está en Kazajistán.** Cuando añades un empleo, Alex deduce su país a partir de la ubicación de la oferta, como «Almaty», «Астана» o «Shymkent», y del sitio, como una dirección que termina en `.kz`.
 
-**Etiquetas de formulario en ruso e inglés.** Alex reconoce los campos de un formulario kazajo en ruso y en inglés. Alex todavía no conoce las etiquetas en kazajo, así que en un formulario en kazajo rellena menos y deja más en tus manos.
+**Etiquetas de formulario en ruso e inglés.** Alex reconoce los campos de un formulario kazajo en ruso y en inglés. Alex todavía no conoce las etiquetas en kazajo, así que en un formulario en kazajo rellena menos y te pregunta más.
 
 **Tu nombre, como ФИО.** En un formulario ruso, un campo para tu nombre completo (ФИО) recibe tu apellido, tu nombre y tu patronímico, en ese orden: «Иванов Иван Иванович». Un campo solo para el patronímico (Отчество) recibe el que guardaste; si no guardaste ninguno, Alex te pregunta. En un formulario en inglés, Alex escribe tu nombre en el orden en que lo guardaste en Tus datos.
 

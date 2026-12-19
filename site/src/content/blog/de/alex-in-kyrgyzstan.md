@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-kyrgyzstan
 translatedFrom:
   language: en
-  hash: 3f2f1287c36392a0
+  hash: ec51215d8a533d33
 draft: true
 ---
 
@@ -25,13 +25,13 @@ Alex kann diese Formulare jetzt für Stellen in Kirgisistan ausfüllen. Hier ste
 
 **Alex erkennt, wann eine Stelle in Kirgisistan ist.** Wenn Sie eine Stelle hinzufügen, ermittelt Alex ihr Land aus dem Ort in der Anzeige, etwa „Bishkek“ oder „Ош“, und aus der Website, etwa einer Adresse, die auf `.kg` endet.
 
-**Formularbezeichnungen auf Russisch und Englisch.** Alex erkennt die Felder eines kirgisischen Formulars auf Russisch und auf Englisch. Bezeichnungen auf Kirgisisch kennt Alex noch nicht: Auf einem Formular auf Kirgisisch füllt Alex deshalb weniger aus und überlässt Ihnen mehr.
+**Formularbezeichnungen auf Russisch und Englisch.** Alex erkennt die Felder eines kirgisischen Formulars auf Russisch und auf Englisch. Bezeichnungen auf Kirgisisch kennt Alex noch nicht: Auf einem Formular auf Kirgisisch füllt Alex deshalb weniger aus und fragt Sie mehr.
 
 **Ihr Name als ФИО.** Auf einem russischen Formular erhält ein Feld für Ihren vollständigen Namen (ФИО) Ihren Familiennamen, Vornamen und Vatersnamen in dieser Reihenfolge: „Иванов Иван Иванович“. Ein Feld nur für den Vatersnamen (Отчество) erhält den, den Sie gespeichert haben; haben Sie keinen gespeichert, fragt Alex Sie. Auf einem englischen Formular schreibt Alex Ihren Namen in der Reihenfolge, in der Sie ihn in Ihren Angaben gespeichert haben.
 
 **Was Alex ausfüllt.** Wenn Sie „Für mich ausfüllen“ wählen, füllt Alex die Felder aus, für die es in Ihren Angaben eine eindeutige Antwort gibt: Ihren Namen, Ihre E-Mail-Adresse, Ihre Mobilnummer, das gewünschte Gehalt und die Adresse, an der Sie wohnen, jeden Teil in seinem eigenen Feld. Ein Feld, das nach Ihrer Meldeadresse fragt, erhält die Adresse, die Sie als die auf Ihrem Ausweis markiert haben, nie die, an der Sie wohnen. Haben Sie keine gespeichert, fragt Alex Sie. Neben jeder Antwort zeigt die Prüfung, woher sie stammt.
 
-**Ihr Lebenslauf für eine Stelle in Kirgisistan.** Exportierte Lebensläufe für eine Stelle in Kirgisistan verwenden [A4-Papier, wie in den meisten Ländern außerhalb Nordamerikas](<https://en.wikipedia.org/wiki/Letter_(paper_size)>), sofern Sie in den Einstellungen kein Papierformat gewählt haben. Bei einer [Lebenslaufsuche auf headhunter.kg](https://headhunter.kg/search/resume?text=%D0%B1%D1%83%D1%85%D0%B3%D0%B0%D0%BB%D1%82%D0%B5%D1%80&area=48) zeigten 17 der 20 Lebensläufe, die wir sahen, das Alter der Person, und die Personalabteilung von HeadHunter Central Asia sagt, dass [ein Lebenslauf mit Foto mehr Antworten bekommt](https://kaktus.media/doc/524082_chto_napisat_v_rezume_chtoby_vas_zahotelos_vziat_na_raboty._rekomendacii_hr_menedjera.html). Deshalb fügt die Prüfung für Kirgisistan einen Hinweis hinzu: „Wenn Arbeitgeber dort ein Foto oder das Geburtsdatum erwarten, fügen Sie es selbst hinzu; Alex lässt beides weg.“ Alex speichert Ihr Geburtsdatum nie.
+**Ihr Lebenslauf für eine Stelle in Kirgisistan.** Exportierte Lebensläufe für eine Stelle in Kirgisistan verwenden [A4-Papier, wie in den meisten Ländern außerhalb Nordamerikas](<https://en.wikipedia.org/wiki/Letter_(paper_size)>), sofern Sie in den Einstellungen kein Papierformat gewählt haben. Bei einer [Lebenslaufsuche auf headhunter.kg](https://headhunter.kg/search/resume?text=%D0%B1%D1%83%D1%85%D0%B3%D0%B0%D0%BB%D1%82%D0%B5%D1%80&area=48) zeigten 17 der 20 Lebensläufe, die wir sahen, das Alter der Person, und ein HR-Manager von HeadHunter Central Asia sagt, dass [ein Lebenslauf mit Foto mehr Antworten bekommt](https://kaktus.media/doc/524082_chto_napisat_v_rezume_chtoby_vas_zahotelos_vziat_na_raboty._rekomendacii_hr_menedjera.html). Deshalb fügt die Prüfung für Kirgisistan einen Hinweis hinzu: „Wenn Arbeitgeber dort ein Foto oder das Geburtsdatum erwarten, fügen Sie es selbst hinzu; Alex lässt beides weg.“ Alex speichert Ihr Geburtsdatum nie.
 
 ## Was Alex Ihnen überlässt, und warum
 

@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-belarus
 translatedFrom:
   language: en
-  hash: 8d22327ac6163ef3
+  hash: e647f01f7a5533bb
 draft: true
 ---
 
@@ -25,13 +25,13 @@ Alex ya puede rellenar estos formularios para empleos en Bielorrusia. Aquí te c
 
 **Alex sabe cuándo un empleo está en Bielorrusia.** Cuando añades un empleo, Alex deduce su país a partir de la ubicación de la oferta, como «Minsk», «Гомель» o «Brest», y del sitio, como una dirección que termina en `.by`.
 
-**Etiquetas de formulario en ruso e inglés.** Alex reconoce los campos de un formulario bielorruso en ruso y en inglés. Alex todavía no conoce las etiquetas en bielorruso, así que en un formulario en bielorruso rellena menos y deja más en tus manos.
+**Etiquetas de formulario en ruso e inglés.** Alex reconoce los campos de un formulario bielorruso en ruso y en inglés. Alex todavía no conoce las etiquetas en bielorruso, así que en un formulario en bielorruso rellena menos y te pregunta más.
 
 **Tu nombre, como ФИО.** En un formulario ruso, un campo para tu nombre completo (ФИО) recibe tu apellido, tu nombre y tu patronímico, en ese orden: «Иванов Иван Иванович». Un campo solo para el patronímico (Отчество) recibe el que guardaste; si no guardaste ninguno, Alex te pregunta. En un formulario en inglés, Alex escribe tu nombre en el orden en que lo guardaste en Tus datos.
 
 **Qué rellena Alex.** Cuando eliges «Rellénalo por mí», Alex rellena los campos para los que tiene una respuesta clara en Tus datos: tu nombre, tu correo electrónico, tu número de móvil, el salario que quieres y la dirección donde vives, cada parte en su propio campo. En un formulario ruso, la región se escribe en ruso, como «Гомельская область», aunque la hayas elegido de la lista en bielorruso. Un campo que pide tu dirección de empadronamiento recibe la dirección que marcaste como la de tu documento de identidad, nunca la de donde vives. Si no guardaste ninguna, Alex te pregunta. Junto a cada respuesta, la revisión muestra de dónde salió.
 
-**Tu currículum, para un empleo en Bielorrusia.** Los currículums exportados para un empleo en Bielorrusia usan [papel A4, como en la mayoría de los países fuera de Norteamérica](<https://en.wikipedia.org/wiki/Letter_(paper_size)>), salvo que hayas elegido un tamaño de papel en Configuración. HeadHunter, que gestiona rabota.by en Bielorrusia, dice que su formulario de currículum [tiene un espacio para una foto, aunque añadirla es opcional](https://hh.kz/article/23994). En una [búsqueda de currículums en rabota.by](https://rabota.by/search/resume?text=%D0%B1%D1%83%D1%85%D0%B3%D0%B0%D0%BB%D1%82%D0%B5%D1%80&area=16), todos los currículums que vimos mostraban la edad de la persona. Por eso la revisión añade una nota para Bielorrusia: «Si allí los empleadores esperan una foto o la fecha de nacimiento, añádelas tú; Alex no las incluye». Alex nunca guarda tu fecha de nacimiento.
+**Tu currículum, para un empleo en Bielorrusia.** Los currículums exportados para un empleo en Bielorrusia usan [papel A4, como en la mayoría de los países fuera de Norteamérica](<https://en.wikipedia.org/wiki/Letter_(paper_size)>), salvo que hayas elegido un tamaño de papel en Configuración. [HeadHunter, que gestiona rabota.by](https://habr.com/ru/post/556692) en Bielorrusia, dice que su formulario de currículum [tiene un espacio para una foto, aunque añadirla es opcional](https://hh.kz/article/23994). En una [búsqueda de currículums en rabota.by](https://rabota.by/search/resume?text=%D0%B1%D1%83%D1%85%D0%B3%D0%B0%D0%BB%D1%82%D0%B5%D1%80&area=16), todos los currículums que vimos mostraban la edad de la persona. Por eso la revisión añade una nota para Bielorrusia: «Si allí los empleadores esperan una foto o la fecha de nacimiento, añádelas tú; Alex no las incluye». Alex nunca guarda tu fecha de nacimiento.
 
 ## Qué deja Alex en tus manos, y por qué
 
@@ -44,7 +44,7 @@ Algunas preguntas de los formularios bielorrusos tratan de quién eres, no de lo
 - **Tu salud y tu nacimiento:** tu salud, tu fecha de nacimiento, tu edad, tu lugar de nacimiento y la foto que piden algunos formularios.
 - **Otras personas:** tus contactos de emergencia. Son datos de otra persona, así que Alex nunca los rellena con los tuyos.
 
-El Código del Trabajo de Bielorrusia prohíbe la discriminación por sexo, raza, origen nacional y social, idioma, creencias religiosas o políticas, afiliación sindical, edad, lugar de residencia y una discapacidad que no te impida hacer el trabajo ([artículo 14](https://faolex.fao.org/docs/pdf/blr245118.pdf)). Los documentos que un empleador puede pedir al firmar un contrato, como tu documento de identidad, están en el artículo 26 del mismo código. Y la ley de datos personales de 2021 [prohíbe tratar datos personales especiales](https://neg.by/novosti/otkrytj/personalnye-dannye-pravila-obrabotki-i-ispolzovaniya), como tu origen nacional, tus ideas políticas, tu religión, tu salud o tus antecedentes penales, sin tu consentimiento.
+El Código del Trabajo de Bielorrusia prohíbe la discriminación por sexo, raza, origen nacional y social, idioma, creencias religiosas o políticas, afiliación sindical, edad, lugar de residencia y una discapacidad que no te impida hacer el trabajo ([artículo 14](https://faolex.fao.org/docs/pdf/blr245118.pdf)). Los documentos que un empleador puede pedir al firmar un contrato, como tu documento de identidad, están en el [artículo 26](https://faolex.fao.org/docs/pdf/blr245118.pdf) del mismo código. Y la ley de datos personales de 2021 [prohíbe tratar datos personales especiales](https://neg.by/novosti/otkrytj/personalnye-dannye-pravila-obrabotki-i-ispolzovaniya), como tu origen nacional, tus ideas políticas, tu religión, tu salud o tus antecedentes penales, sin tu consentimiento.
 
 Cuando un formulario pregunta algo de esto, Alex deja el campo vacío y lo incluye en **«Rellena estos campos tú antes de enviar»**, con la etiqueta del propio formulario, como Идентификационный номер o Семейное положение. Esas respuestas las escribes tú, en la ventana del navegador, antes de hacer clic en el botón de enviar.
 

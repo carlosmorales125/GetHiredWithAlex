@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-kazakhstan
 translatedFrom:
   language: en
-  hash: c19301df7ded8d15
+  hash: 9c853e5b11a92b1d
 draft: true
 ---
 
@@ -25,7 +25,7 @@ Alex kann diese Formulare jetzt für Stellen in Kasachstan ausfüllen. Hier steh
 
 **Alex erkennt, wann eine Stelle in Kasachstan ist.** Wenn Sie eine Stelle hinzufügen, ermittelt Alex ihr Land aus dem Ort in der Anzeige, etwa „Almaty“, „Астана“ oder „Shymkent“, und aus der Website, etwa einer Adresse, die auf `.kz` endet.
 
-**Formularbezeichnungen auf Russisch und Englisch.** Alex erkennt die Felder eines kasachischen Formulars auf Russisch und auf Englisch. Bezeichnungen auf Kasachisch kennt Alex noch nicht: Auf einem Formular auf Kasachisch füllt Alex deshalb weniger aus und überlässt Ihnen mehr.
+**Formularbezeichnungen auf Russisch und Englisch.** Alex erkennt die Felder eines kasachischen Formulars auf Russisch und auf Englisch. Bezeichnungen auf Kasachisch kennt Alex noch nicht: Auf einem Formular auf Kasachisch füllt Alex deshalb weniger aus und fragt Sie mehr.
 
 **Ihr Name als ФИО.** Auf einem russischen Formular erhält ein Feld für Ihren vollständigen Namen (ФИО) Ihren Familiennamen, Vornamen und Vatersnamen in dieser Reihenfolge: „Иванов Иван Иванович“. Ein Feld nur für den Vatersnamen (Отчество) erhält den, den Sie gespeichert haben; haben Sie keinen gespeichert, fragt Alex Sie. Auf einem englischen Formular schreibt Alex Ihren Namen in der Reihenfolge, in der Sie ihn in Ihren Angaben gespeichert haben.
 

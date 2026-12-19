@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-kyrgyzstan
 translatedFrom:
   language: en
-  hash: 3f2f1287c36392a0
+  hash: ec51215d8a533d33
 draft: true
 ---
 
@@ -25,13 +25,13 @@ Alex ya puede rellenar estos formularios para empleos en Kirguistán. Aquí te c
 
 **Alex sabe cuándo un empleo está en Kirguistán.** Cuando añades un empleo, Alex deduce su país a partir de la ubicación de la oferta, como «Bishkek» u «Ош», y del sitio, como una dirección que termina en `.kg`.
 
-**Etiquetas de formulario en ruso e inglés.** Alex reconoce los campos de un formulario kirguís en ruso y en inglés. Alex todavía no conoce las etiquetas en kirguís, así que en un formulario en kirguís rellena menos y deja más en tus manos.
+**Etiquetas de formulario en ruso e inglés.** Alex reconoce los campos de un formulario kirguís en ruso y en inglés. Alex todavía no conoce las etiquetas en kirguís, así que en un formulario en kirguís rellena menos y te pregunta más.
 
 **Tu nombre, como ФИО.** En un formulario ruso, un campo para tu nombre completo (ФИО) recibe tu apellido, tu nombre y tu patronímico, en ese orden: «Иванов Иван Иванович». Un campo solo para el patronímico (Отчество) recibe el que guardaste; si no guardaste ninguno, Alex te pregunta. En un formulario en inglés, Alex escribe tu nombre en el orden en que lo guardaste en Tus datos.
 
 **Qué rellena Alex.** Cuando eliges «Rellénalo por mí», Alex rellena los campos para los que tiene una respuesta clara en Tus datos: tu nombre, tu correo electrónico, tu número de móvil, el salario que quieres y la dirección donde vives, cada parte en su propio campo. Un campo que pide tu dirección de empadronamiento recibe la dirección que marcaste como la de tu documento de identidad, nunca la de donde vives. Si no guardaste ninguna, Alex te pregunta. Junto a cada respuesta, la revisión muestra de dónde salió.
 
-**Tu currículum, para un empleo en Kirguistán.** Los currículums exportados para un empleo en Kirguistán usan [papel A4, como en la mayoría de los países fuera de Norteamérica](<https://en.wikipedia.org/wiki/Letter_(paper_size)>), salvo que hayas elegido un tamaño de papel en Configuración. En una [búsqueda de currículums en headhunter.kg](https://headhunter.kg/search/resume?text=%D0%B1%D1%83%D1%85%D0%B3%D0%B0%D0%BB%D1%82%D0%B5%D1%80&area=48), 17 de los 20 currículums que vimos mostraban la edad de la persona, y, según su responsable de RR. HH., HeadHunter Central Asia dice que [un currículum con foto recibe más respuestas](https://kaktus.media/doc/524082_chto_napisat_v_rezume_chtoby_vas_zahotelos_vziat_na_raboty._rekomendacii_hr_menedjera.html). Por eso la revisión añade una nota para Kirguistán: «Si allí los empleadores esperan una foto o la fecha de nacimiento, añádelas tú; Alex no las incluye». Alex nunca guarda tu fecha de nacimiento.
+**Tu currículum, para un empleo en Kirguistán.** Los currículums exportados para un empleo en Kirguistán usan [papel A4, como en la mayoría de los países fuera de Norteamérica](<https://en.wikipedia.org/wiki/Letter_(paper_size)>), salvo que hayas elegido un tamaño de papel en Configuración. En una [búsqueda de currículums en headhunter.kg](https://headhunter.kg/search/resume?text=%D0%B1%D1%83%D1%85%D0%B3%D0%B0%D0%BB%D1%82%D0%B5%D1%80&area=48), 17 de los 20 currículums que vimos mostraban la edad de la persona, y un responsable de RR. HH. de HeadHunter Central Asia dice que [un currículum con foto recibe más respuestas](https://kaktus.media/doc/524082_chto_napisat_v_rezume_chtoby_vas_zahotelos_vziat_na_raboty._rekomendacii_hr_menedjera.html). Por eso la revisión añade una nota para Kirguistán: «Si allí los empleadores esperan una foto o la fecha de nacimiento, añádelas tú; Alex no las incluye». Alex nunca guarda tu fecha de nacimiento.
 
 ## Qué deja Alex en tus manos, y por qué
 

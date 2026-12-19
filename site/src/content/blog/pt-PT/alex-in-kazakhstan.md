@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-kazakhstan
 translatedFrom:
   language: en
-  hash: c19301df7ded8d15
+  hash: 9c853e5b11a92b1d
 draft: true
 ---
 
@@ -25,7 +25,7 @@ Alex já pode preencher estes formulários para empregos no Cazaquistão. Eis o 
 
 **Alex sabe quando um emprego é no Cazaquistão.** Quando adiciona um emprego, Alex deduz o país a partir do local do anúncio, como «Almaty», «Астана» ou «Shymkent», e do site, como um endereço que termina em `.kz`.
 
-**Etiquetas de formulário em russo e inglês.** Alex reconhece os campos de um formulário cazaque em russo e em inglês. Alex ainda não conhece etiquetas em cazaque, por isso, num formulário em cazaque, preenche menos e deixa mais consigo.
+**Etiquetas de formulário em russo e inglês.** Alex reconhece os campos de um formulário cazaque em russo e em inglês. Alex ainda não conhece etiquetas em cazaque, por isso, num formulário em cazaque, preenche menos e pergunta-lhe mais.
 
 **O seu nome, como ФИО.** Num formulário russo, um campo para o seu nome completo (ФИО) recebe o seu apelido, nome próprio e patronímico, por esta ordem: «Иванов Иван Иванович». Um campo só para o patronímico (Отчество) recebe o que guardou; se não guardou nenhum, Alex pergunta-lhe. Num formulário em inglês, Alex escreve o seu nome pela ordem em que o guardou em Os seus dados.
 

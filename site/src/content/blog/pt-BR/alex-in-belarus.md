@@ -1,6 +1,6 @@
 ---
 title: O Alex agora funciona com candidaturas em Belarus
-description: 'O Alex preenche formulários de Belarus em russo ou inglês: o ФИО com seu patronímico e o endereço de registro à parte. Seus documentos ficam com você.'
+description: 'O Alex preenche formulários de Belarus em russo ou inglês: ФИО com patronímico e o endereço de registro à parte. Seus números de documento ficam com você.'
 date: 2026-12-19
 author: Quanhex
 tags:
@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-belarus
 translatedFrom:
   language: en
-  hash: 8d22327ac6163ef3
+  hash: e647f01f7a5533bb
 draft: true
 ---
 
@@ -25,13 +25,13 @@ O Alex agora pode preencher esses formulários para vagas em Belarus. Veja o que
 
 **O Alex sabe quando uma vaga é em Belarus.** Quando você adiciona uma vaga, o Alex descobre o país dela pelo local do anúncio, como "Minsk", "Гомель" ou "Brest", e pelo site, como um endereço que termina em `.by`.
 
-**Rótulos de formulário em russo e inglês.** O Alex reconhece os campos de um formulário bielorrusso em russo e em inglês. O Alex ainda não conhece rótulos em bielorrusso, então, em um formulário em bielorrusso, preenche menos e deixa mais com você.
+**Rótulos de formulário em russo e inglês.** O Alex reconhece os campos de um formulário bielorrusso em russo e em inglês. O Alex ainda não conhece rótulos em bielorrusso, então, em um formulário em bielorrusso, preenche menos e pergunta mais a você.
 
 **Seu nome, como ФИО.** Em um formulário russo, um campo para o seu nome completo (ФИО) recebe seu sobrenome, nome e patronímico, nessa ordem: "Иванов Иван Иванович". Um campo só para o patronímico (Отчество) recebe o que você salvou; se você não salvou, o Alex pergunta. Em um formulário em inglês, o Alex escreve seu nome na ordem em que você o salvou em Seus dados.
 
 **O que o Alex preenche.** Quando você escolhe "Preencha para mim", o Alex preenche os campos para os quais Seus dados têm uma resposta clara: seu nome, e-mail, número de celular, o salário que você quer e o endereço onde você mora, cada parte no seu próprio campo. Em um formulário russo, a região é escrita em russo, como "Гомельская область", mesmo que você a tenha escolhido na lista em bielorrusso. Um campo que pede seu endereço de registro recebe o endereço que você marcou como o do seu documento de identidade, nunca o endereço onde você mora. Se você não salvou nenhum, o Alex pergunta. Ao lado de cada resposta, a revisão mostra de onde ela veio.
 
-**Seu currículo, para uma vaga em Belarus.** Currículos exportados para uma vaga em Belarus usam [papel A4, como na maioria dos países fora da América do Norte](<https://en.wikipedia.org/wiki/Letter_(paper_size)>), a menos que você tenha escolhido um tamanho de papel nas Configurações. A HeadHunter, que mantém o rabota.by em Belarus, diz que seu formulário de currículo [tem um lugar para foto, mas adicioná-la é opcional](https://hh.kz/article/23994). Em uma [busca de currículos no rabota.by](https://rabota.by/search/resume?text=%D0%B1%D1%83%D1%85%D0%B3%D0%B0%D0%BB%D1%82%D0%B5%D1%80&area=16), todos os currículos que vimos mostravam a idade da pessoa. Por isso a revisão adiciona um aviso para Belarus: "Se os empregadores de lá esperam foto ou data de nascimento, adicione por conta própria; o Alex não as inclui." O Alex nunca guarda sua data de nascimento.
+**Seu currículo, para uma vaga em Belarus.** Currículos exportados para uma vaga em Belarus usam [papel A4, como na maioria dos países fora da América do Norte](<https://en.wikipedia.org/wiki/Letter_(paper_size)>), a menos que você tenha escolhido um tamanho de papel nas Configurações. A [HeadHunter, que mantém o rabota.by](https://habr.com/ru/post/556692) em Belarus, diz que seu formulário de currículo [tem um lugar para foto, mas adicioná-la é opcional](https://hh.kz/article/23994). Em uma [busca de currículos no rabota.by](https://rabota.by/search/resume?text=%D0%B1%D1%83%D1%85%D0%B3%D0%B0%D0%BB%D1%82%D0%B5%D1%80&area=16), todos os currículos que vimos mostravam a idade da pessoa. Por isso a revisão adiciona um aviso para Belarus: "Se os empregadores de lá esperam foto ou data de nascimento, adicione por conta própria; o Alex não as inclui." O Alex nunca guarda sua data de nascimento.
 
 ## O que o Alex deixa com você, e por quê
 
@@ -44,7 +44,7 @@ Algumas perguntas dos formulários bielorrussos tratam de quem você é, não do
 - **Saúde e nascimento:** sua saúde, sua data de nascimento, sua idade, seu local de nascimento e a foto que alguns formulários pedem.
 - **Outras pessoas:** seus contatos de emergência. São dados de outra pessoa, então o Alex nunca os preenche com os seus.
 
-O Código do Trabalho de Belarus proíbe discriminação por sexo, raça, origem nacional e social, idioma, crenças religiosas ou políticas, filiação sindical, idade, local de residência e uma deficiência que não impeça o trabalho ([artigo 14](https://faolex.fao.org/docs/pdf/blr245118.pdf)). Os documentos que um empregador pode pedir ao assinar um contrato, como seu documento de identidade, estão no artigo 26 do mesmo código. E a lei de dados pessoais de 2021 [proíbe tratar dados pessoais especiais](https://neg.by/novosti/otkrytj/personalnye-dannye-pravila-obrabotki-i-ispolzovaniya), como sua origem nacional, opiniões políticas, religião, saúde ou antecedentes criminais, sem o seu consentimento.
+O Código do Trabalho de Belarus proíbe discriminação por sexo, raça, origem nacional e social, idioma, crenças religiosas ou políticas, filiação sindical, idade, local de residência e uma deficiência que não impeça o trabalho ([artigo 14](https://faolex.fao.org/docs/pdf/blr245118.pdf)). Os documentos que um empregador pode pedir ao assinar um contrato, como seu documento de identidade, estão no [artigo 26](https://faolex.fao.org/docs/pdf/blr245118.pdf) do mesmo código. E a lei de dados pessoais de 2021 [proíbe tratar dados pessoais especiais](https://neg.by/novosti/otkrytj/personalnye-dannye-pravila-obrabotki-i-ispolzovaniya), como sua origem nacional, opiniões políticas, religião, saúde ou antecedentes criminais, sem o seu consentimento.
 
 Quando um formulário pergunta algo disso, o Alex deixa o campo vazio e o inclui em **"Preencha estes campos por conta própria antes de enviar"**, com o rótulo do próprio formulário, como Идентификационный номер ou Семейное положение. Você digita essas respostas na janela do navegador antes de clicar no botão de enviar.
 

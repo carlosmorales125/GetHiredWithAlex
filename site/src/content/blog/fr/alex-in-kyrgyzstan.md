@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-kyrgyzstan
 translatedFrom:
   language: en
-  hash: 3f2f1287c36392a0
+  hash: ec51215d8a533d33
 draft: true
 ---
 
@@ -25,13 +25,13 @@ Alex peut désormais remplir ces formulaires pour des emplois au Kirghizstan. Vo
 
 **Alex sait quand un emploi est au Kirghizstan.** Quand vous ajoutez un emploi, Alex déduit son pays du lieu indiqué dans l’offre, comme « Bishkek » ou « Ош », et du site, comme une adresse qui se termine par `.kg`.
 
-**Des libellés de formulaire en russe et en anglais.** Alex reconnaît les champs d’un formulaire kirghiz en russe et en anglais. Alex ne connaît pas encore les libellés en kirghiz : sur un formulaire en kirghiz, Alex remplit donc moins de champs et vous en laisse davantage.
+**Des libellés de formulaire en russe et en anglais.** Alex reconnaît les champs d’un formulaire kirghiz en russe et en anglais. Alex ne connaît pas encore les libellés en kirghiz : sur un formulaire en kirghiz, Alex remplit donc moins de champs et vous pose davantage de questions.
 
 **Votre nom, sous la forme ФИО.** Sur un formulaire russe, un champ pour votre nom complet (ФИО) reçoit votre nom de famille, votre prénom et votre patronyme, dans cet ordre : « Иванов Иван Иванович ». Un champ pour le seul patronyme (Отчество) reçoit celui que vous avez enregistré ; si vous n’en avez pas enregistré, Alex vous le demande. Sur un formulaire en anglais, Alex écrit votre nom dans l’ordre où vous l’avez enregistré dans Vos informations.
 
 **Ce qu’Alex remplit.** Quand vous choisissez « Remplir pour moi », Alex remplit les champs pour lesquels Vos informations donnent une réponse claire : votre nom, votre e-mail, votre numéro de portable, le salaire souhaité et l’adresse où vous vivez, chaque partie dans son propre champ. Un champ qui demande votre adresse d’enregistrement reçoit l’adresse que vous avez marquée comme celle de votre pièce d’identité, jamais celle où vous vivez. Si vous n’en avez pas enregistré, Alex vous la demande. À côté de chaque réponse, la vérification indique d’où elle vient.
 
-**Votre CV, pour un emploi au Kirghizstan.** Les CV exportés pour un emploi au Kirghizstan utilisent [le format A4, comme dans la plupart des pays hors d’Amérique du Nord](<https://en.wikipedia.org/wiki/Letter_(paper_size)>), sauf si vous avez choisi un format de papier dans les Paramètres. Dans une [recherche de CV sur headhunter.kg](https://headhunter.kg/search/resume?text=%D0%B1%D1%83%D1%85%D0%B3%D0%B0%D0%BB%D1%82%D0%B5%D1%80&area=48), 17 des 20 CV que nous avons vus indiquaient l’âge de la personne, et le service RH de HeadHunter Central Asia affirme qu’[un CV avec photo reçoit plus de réponses](https://kaktus.media/doc/524082_chto_napisat_v_rezume_chtoby_vas_zahotelos_vziat_na_raboty._rekomendacii_hr_menedjera.html). La vérification ajoute donc une remarque pour le Kirghizstan : « Si les employeurs y attendent une photo ou la date de naissance, ajoutez-les vous-même ; Alex ne les ajoute pas. » Alex ne conserve jamais votre date de naissance.
+**Votre CV, pour un emploi au Kirghizstan.** Les CV exportés pour un emploi au Kirghizstan utilisent [le format A4, comme dans la plupart des pays hors d’Amérique du Nord](<https://en.wikipedia.org/wiki/Letter_(paper_size)>), sauf si vous avez choisi un format de papier dans les Paramètres. Dans une [recherche de CV sur headhunter.kg](https://headhunter.kg/search/resume?text=%D0%B1%D1%83%D1%85%D0%B3%D0%B0%D0%BB%D1%82%D0%B5%D1%80&area=48), 17 des 20 CV que nous avons vus indiquaient l’âge de la personne, et un responsable RH de HeadHunter Central Asia affirme qu’[un CV avec photo reçoit plus de réponses](https://kaktus.media/doc/524082_chto_napisat_v_rezume_chtoby_vas_zahotelos_vziat_na_raboty._rekomendacii_hr_menedjera.html). La vérification ajoute donc une remarque pour le Kirghizstan : « Si les employeurs y attendent une photo ou la date de naissance, ajoutez-les vous-même ; Alex ne les ajoute pas. » Alex ne conserve jamais votre date de naissance.
 
 ## Ce qu’Alex vous laisse, et pourquoi
 

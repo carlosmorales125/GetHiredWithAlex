@@ -662,6 +662,252 @@ const CITIES: Record<CountryCode, string[]> = {
     'Атырау',
   ],
   KG: ['Bishkek', 'Бишкек', 'Osh', 'Ош'],
+  // Bare "Hanover" is left out on purpose (Hanover, NH and PA). "Freiburg" is Germany's: a Swiss
+  // site's own use of it for Fribourg is in SHARED_NAMES. Bare "Luxembourg" is the country.
+  DE: [
+    'Berlin',
+    'Hamburg',
+    'Bremen',
+    'München',
+    'Muenchen',
+    'Munchen',
+    'Munich',
+    'Köln',
+    'Koeln',
+    'Cologne',
+    'Frankfurt',
+    'Stuttgart',
+    'Düsseldorf',
+    'Duesseldorf',
+    'Dusseldorf',
+    'Dortmund',
+    'Essen',
+    'Leipzig',
+    'Dresden',
+    'Hannover',
+    'Nürnberg',
+    'Nuernberg',
+    'Nuremberg',
+    'Duisburg',
+    'Bochum',
+    'Wuppertal',
+    'Bielefeld',
+    'Bonn',
+    'Münster',
+    'Karlsruhe',
+    'Mannheim',
+    'Augsburg',
+    'Wiesbaden',
+    'Gelsenkirchen',
+    'Mönchengladbach',
+    'Braunschweig',
+    'Chemnitz',
+    'Kiel',
+    'Aachen',
+    'Halle',
+    'Magdeburg',
+    'Freiburg',
+    'Krefeld',
+    'Lübeck',
+    'Mainz',
+    'Erfurt',
+    'Rostock',
+    'Kassel',
+    'Saarbrücken',
+    'Potsdam',
+    'Heidelberg',
+    'Darmstadt',
+    'Walldorf',
+    'Ingolstadt',
+    'Wolfsburg',
+    'Regensburg',
+    'Würzburg',
+    'Ulm',
+    'Jena',
+    'Erlangen',
+    'Göttingen',
+    'Trier',
+    'Bayern',
+    'Bavaria',
+    'Baden-Württemberg',
+    'Nordrhein-Westfalen',
+    'Hessen',
+    'Niedersachsen',
+    'Sachsen',
+    'Thüringen',
+    'Brandenburg',
+    'Schleswig-Holstein',
+    'Rheinland-Pfalz',
+    'Saarland',
+    'Mecklenburg-Vorpommern',
+    'Sachsen-Anhalt',
+  ],
+  AT: [
+    'Wien',
+    'Vienna',
+    'Graz',
+    'Linz',
+    'Salzburg',
+    'Innsbruck',
+    'Klagenfurt',
+    'Villach',
+    'Wels',
+    'St. Pölten',
+    'Sankt Pölten',
+    'Dornbirn',
+    'Bregenz',
+    'Eisenstadt',
+    'Steyr',
+    'Niederösterreich',
+    'Oberösterreich',
+    'Steiermark',
+    'Kärnten',
+    'Vorarlberg',
+    'Burgenland',
+  ],
+  CH: [
+    'Zürich',
+    'Zurich',
+    'Zuerich',
+    'Genève',
+    'Geneve',
+    'Geneva',
+    'Genf',
+    'Basel',
+    'Bâle',
+    'Bern',
+    'Berne',
+    'Lausanne',
+    'Winterthur',
+    'Luzern',
+    'Lucerne',
+    'St. Gallen',
+    'Sankt Gallen',
+    'Lugano',
+    'Biel',
+    'Bienne',
+    'Thun',
+    'Fribourg',
+    'Schaffhausen',
+    'Chur',
+    'Neuchâtel',
+    'Neuchatel',
+    'Sion',
+    'Zug',
+    'Baar',
+    'Aarau',
+    'Baden',
+    'Bellinzona',
+  ],
+  LI: ['Vaduz', 'Schaan', 'Triesen', 'Balzers', 'Eschen', 'Mauren', 'Triesenberg'],
+  LU: [
+    'Luxembourg City',
+    'Luxembourg-Ville',
+    'Luxemburg-Stadt',
+    'Esch-sur-Alzette',
+    'Esch-Alzette',
+    'Differdange',
+    'Dudelange',
+    'Belval',
+
+    'Bertrange',
+    'Strassen',
+    'Leudelange',
+    'Howald',
+    'Capellen',
+    'Grevenmacher',
+    'Mersch',
+    'Echternach',
+    'Wiltz',
+  ],
+  BE: [
+    'Bruxelles',
+    'Brussel',
+    'Brussels',
+    'Brüssel',
+    'Antwerpen',
+    'Antwerp',
+    'Anvers',
+    'Gent',
+    'Ghent',
+    'Gand',
+    'Charleroi',
+    'Liège',
+    'Liege',
+    'Luik',
+    'Lüttich',
+    'Brugge',
+    'Bruges',
+    'Namur',
+    'Namen',
+    'Leuven',
+    'Louvain',
+    'Mons',
+
+    'Mechelen',
+    'Malines',
+    'Aalst',
+    'Hasselt',
+    'Kortrijk',
+    'Courtrai',
+    'Oostende',
+    'Ostend',
+    'Sint-Niklaas',
+    'Genk',
+    'Roeselare',
+    'Tournai',
+    'Verviers',
+    'Wavre',
+
+    'Zaventem',
+    'Diegem',
+    'Machelen',
+    'Arlon',
+    'Aarlen',
+    'Vlaanderen',
+    'Flanders',
+    'Wallonie',
+    'Wallonia',
+    'Vlaams-Brabant',
+    'Brabant wallon',
+    'Oost-Vlaanderen',
+    'West-Vlaanderen',
+    'Hainaut',
+    'Henegouwen',
+  ],
+  // The Netherlands has no pack: a known country, so a form is read as one, not as another's.
+  NL: [
+    'Amsterdam',
+    'Rotterdam',
+    'Utrecht',
+    'Eindhoven',
+    'The Hague',
+    'Den Haag',
+    "'s-Gravenhage",
+    'Groningen',
+    'Tilburg',
+    'Almere',
+    'Breda',
+    'Nijmegen',
+    'Delft',
+    'Leiden',
+    'Haarlem',
+    'Maastricht',
+    'Arnhem',
+    'Enschede',
+    'Amersfoort',
+    'Zwolle',
+    'Apeldoorn',
+    'Noord-Holland',
+    'Zuid-Holland',
+    'Noord-Brabant',
+    'Gelderland',
+    'Overijssel',
+    'Friesland',
+    'Drenthe',
+    'Zeeland',
+    'Flevoland',
+  ],
 };
 
 /**
@@ -882,6 +1128,20 @@ const INDONESIAN_WORDS = /(^| )(kota|kabupaten|kab|kecamatan|kelurahan|jl|jalan)
 
 /** Names India shares with Pakistan: left to the place beside them ("Lahore, Punjab", "Ludhiana, Punjab"). */
 const SHARED_WITH_INDIA = new Set(['punjab']);
+
+/**
+ * Names that two countries both use, whole as the location. The country is the first unless the
+ * job's site is the other's ("Freiburg" on jobs.ch is Fribourg; "Luxembourg" on vdab.be is Belgium).
+ */
+const SHARED_NAMES: Record<string, CountryCode[]> = {
+  luxembourg: ['LU', 'BE'],
+  luxemburg: ['LU', 'BE'],
+  freiburg: ['DE', 'CH'],
+};
+
+/** Belgium's province of Luxembourg, which is not the country: "province de Luxembourg", "Luxemburg (provincie)". */
+const LUXEMBOURG_PROVINCE =
+  /(?:\b(?:province|provincie)\b.*\bluxemb(?:ourg|urg)\b|\bluxemb(?:ourg|urg)\b.*\b(?:province|provincie)\b)/;
 
 /** Short names that mean a city only as the whole location, not inside a phrase ("Remote (Solo)"). */
 const WHOLE_LOCATION_ONLY = new Set(['hcm', 'bsd', 'solo']);
@@ -1183,6 +1443,19 @@ function placeOf(input: JobCountryInput): CountryCode | null {
     fromHost(input.url) === 'BR' || (countries.length === 1 && countries[0] === 'BR');
   const indonesiaHint =
     fromHost(input.url) === 'ID' || (countries.length === 1 && countries[0] === 'ID');
+  const own = normalize(input.location).replace(WORK_MODE, ' ').trim();
+  const host = fromHost(input.url);
+  const shared = SHARED_NAMES[own];
+  if (shared && host && shared.includes(host)) return host;
+  if (LUXEMBOURG_PROVINCE.test(own)) return 'BE';
+  // "Arlon, Luxembourg": a Belgian place with the province's name after it.
+  const named = parts(input.location);
+  if (
+    named.length > 1 &&
+    /^luxemb(?:ourg|urg)$/.test(normalize(named.at(-1)!.text)) &&
+    named.slice(0, -1).some(({ text }) => isPlaceOf(text, 'BE'))
+  )
+    return 'BE';
   const last = fromLastPart(input.location, brazilHint, indonesiaHint);
   // "<place>, IN" or ", PR" that is neither a place of that code's country nor a known Indiana
   // town: unknown, never the US.
@@ -1191,6 +1464,7 @@ function placeOf(input: JobCountryInput): CountryCode | null {
     return null;
   const placed =
     last ??
+    fromStateName(input.location) ??
     fromRegion(input.location) ??
     fromStateCode(input.location) ??
     fromCountryName(input.location);

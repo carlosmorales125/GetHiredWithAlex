@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { jobCountryOf } from '../../src/main/jobs/country';
+import { COUNTRY_PACKS } from '../../src/shared/countries';
+import { countryCodeOf } from '../../src/shared/countries/names';
 
 const of = (
   location: string,
@@ -65,7 +67,7 @@ describe('jobCountryOf, fix round 1', () => {
   });
   it('gives null for a place Alex cannot place, without falling back', () => {
     expect(of('Hybrid - London', 'https://jobs.example.co.in/x', 'ja', 'US')).toBeNull();
-    expect(of('Berlin', 'https://jobs.example.co.in/x', 'ja', 'US')).toBeNull();
+    expect(of('Smalltown', 'https://jobs.example.co.in/x', 'ja', 'US')).toBeNull();
     expect(of('Remote (EMEA)', 'https://jobs.example.co.in/x', 'ja', 'US')).toBeNull();
     expect(of('Remote - North America', 'https://jobs.example.co.in/x', 'ja', 'US')).toBeNull();
   });
@@ -536,5 +538,165 @@ describe('jobCountryOf, fix round 1 (Russia and neighbours)', () => {
   it('reads the Kyrgyz Republic', () => {
     expect(of('Kyrgyz Republic')).toBe('KG');
     expect(of('Bishkek, Kyrgyz Republic')).toBe('KG');
+  });
+});
+
+describe('jobCountryOf, Germany, Austria, Switzerland, Liechtenstein, Luxembourg, Belgium, Netherlands', () => {
+  it('reads the main cities in their local and English forms', () => {
+    const cases: [string, string][] = [
+      ['Berlin', 'DE'],
+      ['München', 'DE'],
+      ['Munich', 'DE'],
+      ['Muenchen', 'DE'],
+      ['Munich, Germany', 'DE'],
+      ['Köln', 'DE'],
+      ['Frankfurt am Main', 'DE'],
+      ['Hamburg', 'DE'],
+      ['Bayern', 'DE'],
+      ['Wien', 'AT'],
+      ['Vienna', 'AT'],
+      ['Graz', 'AT'],
+      ['Salzburg', 'AT'],
+      ['Zürich', 'CH'],
+      ['Zurich', 'CH'],
+      ['Genève', 'CH'],
+      ['Geneva', 'CH'],
+      ['Basel', 'CH'],
+      ['Lausanne', 'CH'],
+      ['Vaduz', 'LI'],
+      ['Luxembourg, Luxembourg', 'LU'],
+      ['Luxembourg', 'LU'],
+      ['Luxembourg City', 'LU'],
+      ['Esch-sur-Alzette', 'LU'],
+      ['Bruxelles', 'BE'],
+      ['Brussel', 'BE'],
+      ['Brussels', 'BE'],
+      ['Antwerpen', 'BE'],
+      ['Gent', 'BE'],
+      ['Liège', 'BE'],
+      ['Amsterdam', 'NL'],
+      ['Den Haag', 'NL'],
+      ['Rotterdam, Netherlands', 'NL'],
+    ];
+    for (const [place, country] of cases) expect(of(place), place).toBe(country);
+  });
+  it('reads a city with its country code or a Swiss or Belgian region', () => {
+    expect(of('Wien, AT')).toBe('AT');
+    expect(of('Zürich, CH')).toBe('CH');
+    expect(of('Munich, DE')).toBe('DE');
+    expect(of('Newark, DE')).toBe('US');
+    expect(of('Remote - Germany')).toBe('DE');
+    expect(of('Zürich oder Remote')).toBe('CH');
+  });
+  it('lets a US state win over a city of the same name', () => {
+    for (const place of [
+      'Berlin, NH',
+      'Vienna, VA',
+      'Geneva, IL',
+      'Zurich, IL',
+      'Hanover, NH',
+      'Hamburg, NY',
+      'Frankfurt, KY',
+      'Berlin, New Hampshire',
+      'Vienna, Virginia',
+      'Geneva, Illinois',
+      'Hamburg, New York',
+      'Brussels, Wisconsin',
+    ]) {
+      expect(of(place), place).toBe('US');
+    }
+  });
+  it('lets an explicit country beat a city of the same name', () => {
+    expect(of('Vienna, Austria')).toBe('AT');
+    expect(of('Geneva, Switzerland')).toBe('CH');
+    expect(of('Berlin, Germany')).toBe('DE');
+    expect(of('Brussels, Belgium')).toBe('BE');
+    expect(of('Hanover, Germany')).toBe('DE');
+  });
+  it('tells Luxembourg the country from Luxembourg the Belgian province', () => {
+    expect(of('Luxembourg')).toBe('LU');
+    expect(of('Luxembourg province')).toBe('BE');
+    expect(of('Province de Luxembourg')).toBe('BE');
+    expect(of('Luxemburg (provincie)')).toBe('BE');
+    expect(of('Provincie Luxemburg, België')).toBe('BE');
+    expect(of('Arlon')).toBe('BE');
+    expect(of('Arlon, Luxembourg')).toBe('BE');
+    expect(of('Luxembourg', 'https://jobs.vdab.be/x')).toBe('BE');
+    expect(of('Luxembourg', 'https://jobs.lu/x')).toBe('LU');
+  });
+  it('tells Freiburg in Germany from Fribourg in Switzerland', () => {
+    expect(of('Freiburg')).toBe('DE');
+    expect(of('Freiburg im Breisgau')).toBe('DE');
+    expect(of('Fribourg')).toBe('CH');
+    expect(of('Fribourg, Switzerland')).toBe('CH');
+    expect(of('Freiburg', 'https://jobs.ch/x')).toBe('CH');
+    expect(of('Freiburg', 'https://stepstone.de/x')).toBe('DE');
+  });
+  it('reads Frankfurt (Oder) as Germany', () => {
+    expect(of('Frankfurt (Oder)')).toBe('DE');
+    expect(of('Frankfurt/Oder')).toBe('DE');
+    expect(of('Frankfurt an der Oder, Brandenburg')).toBe('DE');
+  });
+  it('reads the Netherlands as a known country with no pack', () => {
+    expect(of('Netherlands')).toBe('NL');
+    expect(of('Nederland')).toBe('NL');
+    expect(of('Utrecht')).toBe('NL');
+    expect(of('Remote', 'https://werkenbij.example.nl/x')).toBe('NL');
+    expect(COUNTRY_PACKS.NL).toBeUndefined();
+  });
+  it('reads the countries by name in de, fr, nl and en', () => {
+    const names: [string, string][] = [
+      ['Deutschland', 'DE'],
+      ['Allemagne', 'DE'],
+      ['Duitsland', 'DE'],
+      ['Österreich', 'AT'],
+      ['Autriche', 'AT'],
+      ['Oostenrijk', 'AT'],
+      ['Schweiz', 'CH'],
+      ['Suisse', 'CH'],
+      ['Svizzera', 'CH'],
+      ['Zwitserland', 'CH'],
+      ['Liechtenstein', 'LI'],
+      ['Luxemburg', 'LU'],
+      ['Lëtzebuerg', 'LU'],
+      ['Belgien', 'BE'],
+      ['Belgique', 'BE'],
+      ['België', 'BE'],
+      ['Belgium', 'BE'],
+      ['Niederlande', 'NL'],
+      ['Pays-Bas', 'NL'],
+      ['Nederland', 'NL'],
+      ['The Netherlands', 'NL'],
+    ];
+    for (const [name, country] of names) expect(of(name), name).toBe(country);
+    for (const [name, country] of names) expect(countryCodeOf(name), name).toBe(country);
+  });
+  it('reads the countries from their sites', () => {
+    const sites: [string, string][] = [
+      ['https://www.stepstone.de/jobs/x', 'DE'],
+      ['https://www.karriere.at/jobs/x', 'AT'],
+      ['https://www.jobs.ch/de/x', 'CH'],
+      ['https://www.example.li/x', 'LI'],
+      ['https://www.jobs.lu/x', 'LU'],
+      ['https://www.vdab.be/x', 'BE'],
+      ['https://www.example.de/x', 'DE'],
+    ];
+    for (const [url, country] of sites) expect(of('Remote', url), url).toBe(country);
+  });
+  it('lets a city of another known country beat the site', () => {
+    expect(of('Wien', 'https://www.stepstone.de/x')).toBe('AT');
+    expect(of('Berlin', 'https://www.jobs.ch/x')).toBe('DE');
+  });
+  it('leaves old results alone', () => {
+    expect(of('Brest', 'https://x.fr/jobs', 'fr')).not.toBe('BY');
+    expect(of('Brest')).not.toBe('BY');
+    expect(of('Brest, Belarus')).toBe('BY');
+    expect(of('Remote (EMEA)')).toBeNull();
+    expect(of('Paris, TX')).toBe('US');
+    expect(of('Moscow or Kyiv')).toBeNull();
+  });
+  it('does not read other places as these countries', () => {
+    expect(of('Remote in the cloud')).toBeNull();
+    expect(of('Hong Kong')).toBeNull();
   });
 });

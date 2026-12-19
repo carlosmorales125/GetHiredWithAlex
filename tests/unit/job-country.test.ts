@@ -453,8 +453,8 @@ describe('jobCountryOf, Russia, Belarus, Kazakhstan and Kyrgyzstan', () => {
     expect(of('Remote', 'https://jobs.example.kg/x')).toBe('KG');
     expect(of('Remote', 'https://jobs.example.kz/x')).toBe('KZ');
   });
-  it('never places Ukraine or disputed territories in Russia', () => {
-    const places = [
+  it('places Ukrainian cities in Ukraine, never Russia', () => {
+    for (const place of [
       'Kyiv',
       'Kiev',
       'Київ',
@@ -469,6 +469,16 @@ describe('jobCountryOf, Russia, Belarus, Kazakhstan and Kyrgyzstan', () => {
       'Ukraine',
       'Україна',
       'Украина',
+      'Kyiv, Ukraine',
+    ]) {
+      expect(of(place), place).toBe('UA');
+    }
+    expect(of('Kyiv', 'https://jobs.example.ru/x')).toBe('UA');
+    expect(of('Kyiv', 'https://hh.ru/x', 'ru', 'RU')).toBe('UA');
+    expect(of('Odessa, TX')).toBe('US');
+  });
+  it('leaves disputed territories unknown', () => {
+    const places = [
       'Sevastopol',
       'Севастополь',
       'Crimea',
@@ -483,12 +493,16 @@ describe('jobCountryOf, Russia, Belarus, Kazakhstan and Kyrgyzstan', () => {
       'Donetsk People’s Republic',
       'Луганская Народная Республика',
       'Republic of Crimea, Russia',
-      'Moscow or Kyiv',
-      'Kyiv, Ukraine',
+      'Crimea, Ukraine',
+      'Moscow or Donetsk',
+      'Kyiv or Donetsk',
     ];
     for (const place of places) expect(of(place), place).toBeNull();
-    expect(of('Kyiv', 'https://jobs.example.ru/x')).toBeNull();
-    expect(of('Kyiv', 'https://hh.ru/x', 'ru', 'RU')).toBeNull();
+    expect(of('Sevastopol', 'https://hh.ru/x', 'ru', 'RU')).toBeNull();
+  });
+  it('leaves a Ukrainian place beside a Russian one unknown', () => {
+    expect(of('Moscow or Kyiv')).toBeNull();
+    expect(of('Київ, Москва')).toBeNull();
   });
   it('keeps a country without a pack working', () => {
     expect(of('Berlin, Germany')).toBe('DE');

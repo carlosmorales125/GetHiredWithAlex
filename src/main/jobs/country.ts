@@ -893,23 +893,36 @@ function regionLookup(): Lookup {
 const NOT_MAINLAND =
   /\b(?:hong kong|kowloon|macau|macao|taipei|taiwan)\b|香港|九龙|九龍|新界|澳门|澳門|台北|臺北|台湾|台灣|臺灣/;
 
+const WORD_START = '(?<![\\p{L}\\p{N}])(?:';
+const WORD_END = ')(?![\\p{L}\\p{N}])';
+
 /**
- * Places in Ukraine and territories under dispute (Crimea, Sevastopol, Donetsk, Luhansk): a job
- * there is unknown, never Russia. Alex takes no side, so it places none of them. Matched as whole
- * words in both scripts; a location naming one of them with a Russian place is null on purpose.
+ * Territories under dispute (Crimea, Sevastopol, Donetsk, Luhansk): a job there is unknown, never
+ * Russia or Ukraine. Alex takes no side. Matched as whole words in both scripts; a location naming
+ * one of them with another place is null on purpose.
  */
-const NOT_PLACED = new RegExp(
-  '(?<![\\p{L}\\p{N}])(?:' +
+const DISPUTED = new RegExp(
+  WORD_START +
+    [
+      'crimea|crimean|sevastopol|simferopol|yalta|kerch|donetsk|luhansk|lugansk',
+      'крым|крыма|крыму|севастополь|симферополь|ялта|керчь|донецк|луганск',
+      'крим|севастополь|сімферополь|донецьк|луганськ',
+    ].join('|') +
+    WORD_END,
+  'u',
+);
+
+/** Places in Ukraine: Ukraine, never Russia. Mixed with a place of another country, unknown. */
+const UKRAINE = new RegExp(
+  WORD_START +
     [
       'ukraine|ukrainian',
       'kyiv|kiev|kharkiv|kharkov|odesa|odessa|lviv|lvov|dnipro|dnepr|dnipropetrovsk|zaporizhzhia|zaporozhye|mykolaiv|nikolaev|chernihiv|poltava|vinnytsia|lutsk|kherson',
-      'crimea|crimean|sevastopol|simferopol|yalta|kerch|donetsk|luhansk|lugansk',
       'україна|україні|київ|харків|одеса|львів|дніпро|запоріжжя|миколаїв|херсон',
       'украина|украине|киев|харьков|одесса|львов|днепр|запорожье|николаев|херсон|чернигов|полтава',
-      'крым|крыма|крыму|севастополь|симферополь|ялта|керчь|донецк|луганск',
     ].join('|') +
-    ')(?![\\p{L}\\p{N}])',
-  'u',
+    WORD_END,
+  'iu',
 );
 
 const MAX_WORDS = 5;
@@ -1082,7 +1095,18 @@ export function jobCountryOf(input: {
 }): CountryCode | null {
   if (NOT_MAINLAND.test(normalize(input.location))) return null;
   // Only a US state code after a comma ("Odessa, TX") overrides: it is the US town, not the city.
-  if (NOT_PLACED.test(normalize(input.location))) return fromStateCode(input.location);
+  if (DISPUTED.test(normalize(input.location))) return fromStateCode(input.location);
+  if (UKRAINE.test(normalize(input.location))) {
+    const state = fromStateCode(input.location);
+    if (state) return state;
+    // A Ukrainian place beside a place of another country ("Moscow or Kyiv") is unknown.
+    const rest = input.location.replace(new RegExp(UKRAINE.source, 'giu'), ' ');
+    const other =
+      normalize(rest).replace(WORK_MODE, ' ').trim() === ''
+        ? null
+        : jobCountryOf({ ...input, location: rest, url: '', home: null });
+    return other && other !== 'UA' ? null : 'UA';
+  }
   const countries = LANGUAGE_COUNTRIES[input.formLanguage] ?? [];
   const brazilHint =
     fromHost(input.url) === 'BR' || (countries.length === 1 && countries[0] === 'BR');

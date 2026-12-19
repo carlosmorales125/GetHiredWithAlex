@@ -1,7 +1,7 @@
 import type { LanguageCode } from '@shared/languages';
 import { COUNTRY_PACKS, type CountryCode, type CountryPack } from '@shared/countries';
 import { familyFirst, orderedName, toHiragana, toKatakana } from '@shared/countries/person-name';
-import { ADDRESS_COUNTRIES, addressLayout } from '@shared/countries/address';
+import { ADDRESS_COUNTRIES, addressLayout, regionIn } from '@shared/countries/address';
 import { addressLine, houseNumber, streetAndNumber } from '@shared/countries/address-line';
 import { countryName } from '@shared/countries/home';
 import { countryCodeOf } from '@shared/countries/names';
@@ -368,7 +368,12 @@ function lookUp(
     case 'city':
       return text(address?.data.city, address);
     case 'region':
-      return text(address?.data.region, address);
+      // On a Russian form in Belarus or Kazakhstan, the region's Russian name.
+      return text(
+        address &&
+          regionIn(countryCodeOf(address.data.country) ?? '', address.data.region, language),
+        address,
+      );
     case 'postalCode':
       return text(address?.data.postalCode, address);
     case 'country':

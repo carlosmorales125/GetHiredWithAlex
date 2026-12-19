@@ -142,6 +142,57 @@ function build(entry: Entry): AddressLayout {
   };
 }
 
+/**
+ * Russian names of the regions Google's data gives only in the country's other language
+ * (Belarusian, Kazakh), keyed by the data's own name: forms in Russian there use these. Belarus:
+ * ru.wikipedia "Административное деление Белоруссии"; Kazakhstan: ru.wikipedia
+ * "Административно-территориальное деление Казахстана" (both read 2026-12-19). Almaty keeps
+ * "Алматы", its name in Kazakhstan's official Russian (Wikipedia writes Алма-Ата).
+ */
+const RUSSIAN_REGIONS: Readonly<Record<string, Readonly<Record<string, string>>>> = {
+  BY: {
+    'Брэсцкая вобласць': 'Брестская область',
+    'Віцебская вобласць': 'Витебская область',
+    'Гомельская вобласць': 'Гомельская область',
+    'горад Мінск': 'город Минск',
+    'Гродзенская вобласць': 'Гродненская область',
+    'Магілёўская вобласць': 'Могилёвская область',
+    'Мінская вобласць': 'Минская область',
+  },
+  KZ: {
+    'Абай облысы': 'Абайская область',
+    'Ақмола облысы': 'Акмолинская область',
+    'Ақтөбе облысы': 'Актюбинская область',
+    Алматы: 'Алматы',
+    'Алматы облысы': 'Алматинская область',
+    Астана: 'Астана',
+    'Атырау облысы': 'Атырауская область',
+    'Батыс Қазақстан облысы': 'Западно-Казахстанская область',
+    'Жамбыл облысы': 'Жамбылская область',
+    'Жетісу облысы': 'Жетысуская область',
+    'Қарағанды облысы': 'Карагандинская область',
+    'Қостанай облысы': 'Костанайская область',
+    'Қызылорда облысы': 'Кызылординская область',
+    'Маңғыстау облысы': 'Мангистауская область',
+    'Павлодар облысы': 'Павлодарская область',
+    'Солтүстік Қазақстан облысы': 'Северо-Казахстанская область',
+    'Түркістан облысы': 'Туркестанская область',
+    'Ұлытау облысы': 'Улытауская область',
+    'Шығыс Қазақстан облысы': 'Восточно-Казахстанская область',
+    Шымкент: 'Шымкент',
+  },
+};
+
+/**
+ * A saved region as a form in `language` writes it: its Russian name on a Russian form where the
+ * bundled data holds it in another language (Belarus, Kazakhstan); otherwise as saved.
+ */
+export function regionIn(country: string, region: string, language: string): string {
+  if (language !== 'ru') return region;
+  const names = Object.hasOwn(RUSSIAN_REGIONS, country) ? RUSSIAN_REGIONS[country]! : {};
+  return Object.hasOwn(names, region.trim()) ? names[region.trim()]! : region;
+}
+
 const cache = new Map<string, AddressLayout>();
 
 /** How a country writes an address; an unknown country gets the generic layout. */
@@ -151,6 +202,13 @@ export function addressLayout(country: CountryCode): AddressLayout {
   let layout = cache.get(country);
   if (!layout) {
     layout = build({ ...DATA[country]!, ...FORM_OVERRIDES[country] });
+    // The Russian names too, so a region typed or picked in Russian is found.
+    const russian = Object.hasOwn(RUSSIAN_REGIONS, country) ? RUSSIAN_REGIONS[country]! : {};
+    layout.regions = layout.regions.map((region) =>
+      Object.hasOwn(russian, region.key) && !region.names.includes(russian[region.key]!)
+        ? { ...region, names: [...region.names, russian[region.key]!] }
+        : region,
+    );
     cache.set(country, layout);
   }
   return layout;

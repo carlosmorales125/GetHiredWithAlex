@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { COUNTRY_PACKS, packFor } from '@shared/countries';
 import type { LanguageCode } from '@shared/languages';
 import type { PersonalItem } from '@shared/personal';
+import { addressLayout } from '@shared/countries/address';
 import { labelKey } from '../../src/main/fill/field-labels';
 import { resolveField, type FormField, type Profile } from '../../src/main/fill/resolve';
 import { yourselfReason } from '../../src/main/fill/yourself';
@@ -29,7 +30,7 @@ describe('the Belarus pack', () => {
     expect(pack.nameReading).toBe(false);
     expect(pack.address).toEqual({ splitNumber: true, registered: true });
     expect(pack.usEqualOpportunity).toBe(false);
-    expect(pack.resume).toEqual({ photo: 'common', dateOfBirth: 'common', pageSize: 'A4' });
+    expect(pack.resume).toEqual({ photo: 'avoid', dateOfBirth: 'common', pageSize: 'A4' });
     expect(pack.verified).toBe(false);
     expect(pack.sources.length).toBeGreaterThanOrEqual(6);
   });
@@ -253,5 +254,58 @@ describe('Belarusian ID numbers by their shape (Review Focus 4)', () => {
     for (const answer of ['220043', '246050', 'Индекс 220043'])
       for (const question of ['Индекс', 'Почтовый индекс', 'Anything'])
         expect(never(answer, question), `${answer} ${question}`).toBe(false);
+  });
+});
+
+describe('the region on Belarusian forms', () => {
+  const minsk = item('address', {
+    street: 'ул. Советская',
+    number: '21',
+    city: 'Гомель',
+    region: 'Гомельская вобласць',
+    postalCode: '246050',
+    country: 'BY',
+  });
+  const profile = withItems([...others, olga, minsk]);
+
+  it('fills the region with its Russian name on a Russian form', () => {
+    for (const label of ['Область', 'Регион'])
+      expect(fill({ label, type: 'text' }, profile), label).toBe('Гомельская область');
+    expect(
+      fill(
+        { label: 'Область', type: 'select', options: ['Брестская область', 'Гомельская область'] },
+        profile,
+      ),
+    ).toBe('Гомельская область');
+    expect(
+      fill(
+        { label: 'Область', type: 'text' },
+        withItems([...others, olga, item('address', { ...minsk.data, region: 'горад Мінск' })]),
+      ),
+    ).toBe('город Минск');
+  });
+
+  it('passes the fill guard with the Russian name', () => {
+    const field = { label: 'Область', type: 'text' } as const;
+    const result = resolveField(field, profile);
+    expect(result.kind).toBe('fill');
+    if (result.kind === 'fill')
+      expect(
+        checkFill(
+          { field, value: result.value, source: result.source },
+          { items: [...others, olga, minsk], answers: [], jobCountry: 'BY', language: 'ru' },
+        ),
+      ).toEqual({ ok: true });
+  });
+
+  it('keeps the region as saved on an English form', () => {
+    expect(fill({ label: 'Region', type: 'text' }, withItems([...others, olga, minsk], 'en'))).toBe(
+      'Гомельская вобласць',
+    );
+  });
+
+  it('offers the Russian name in Your details’ region list too', () => {
+    const gomel = addressLayout('BY').regions.find(({ key }) => key === 'Гомельская вобласць');
+    expect(gomel?.names).toContain('Гомельская область');
   });
 });

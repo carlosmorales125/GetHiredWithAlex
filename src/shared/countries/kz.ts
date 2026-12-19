@@ -63,8 +63,9 @@ export const KZ_PACK: CountryPack = {
   // No source was found that Kazakh forms ask for a building (корпус) apart.
   address: { splitNumber: true, registered: true },
   usEqualOpportunity: false,
-  // hh.kz's resume form has an optional place for a photo; its resumes in Kazakhstan show the age.
-  resume: { photo: 'common', dateOfBirth: 'common', pageSize: 'A4' },
+  // hh.kz's resumes in Kazakhstan show the age. Its form's place for a photo is optional (good form
+  // only for some roles), and no source says employers expect one: 'avoid', as in Brazil.
+  resume: { photo: 'avoid', dateOfBirth: 'common', pageSize: 'A4' },
   sources: [
     {
       url: 'https://tkrk.kz/chast-2/razdel-2/glava-4/statya-32',

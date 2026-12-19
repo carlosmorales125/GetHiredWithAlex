@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { COUNTRY_PACKS, packFor } from '@shared/countries';
 import type { LanguageCode } from '@shared/languages';
 import type { PersonalItem } from '@shared/personal';
+import { addressLayout } from '@shared/countries/address';
 import { labelKey } from '../../src/main/fill/field-labels';
 import { resolveField, type FormField, type Profile } from '../../src/main/fill/resolve';
 import { labelLanguage, yourselfReason } from '../../src/main/fill/yourself';
@@ -58,7 +59,7 @@ describe('the Kazakhstan pack', () => {
     expect(pack.nameReading).toBe(false);
     expect(pack.address).toEqual({ splitNumber: true, registered: true });
     expect(pack.usEqualOpportunity).toBe(false);
-    expect(pack.resume).toEqual({ photo: 'common', dateOfBirth: 'common', pageSize: 'A4' });
+    expect(pack.resume).toEqual({ photo: 'avoid', dateOfBirth: 'common', pageSize: 'A4' });
     expect(pack.verified).toBe(false);
     expect(pack.sources.length).toBeGreaterThanOrEqual(6);
   });
@@ -303,5 +304,51 @@ describe('Kazakh ID numbers by their shape (Review Focus 4)', () => {
 
   it('refuses a 12-digit Russian ИНН too, which is fine', () => {
     expect(never('500100732259')).toBe(true);
+  });
+});
+
+describe('the region on Kazakh forms', () => {
+  const karaganda = item('address', {
+    street: 'ул. Ерубаева',
+    number: '12',
+    city: 'Караганда',
+    region: 'Қарағанды облысы',
+    postalCode: '100000',
+    country: 'KZ',
+  });
+
+  it('fills the region with its Russian name on a Russian form', () => {
+    const profile = withItems([...others, aigerim, karaganda]);
+    expect(fill({ label: 'Область', type: 'text' }, profile)).toBe('Карагандинская область');
+    expect(
+      fill(
+        {
+          label: 'Область',
+          type: 'select',
+          options: ['Акмолинская область', 'Карагандинская область'],
+        },
+        profile,
+      ),
+    ).toBe('Карагандинская область');
+    for (const [region, russian] of [
+      ['Солтүстік Қазақстан облысы', 'Северо-Казахстанская область'],
+      ['Алматы', 'Алматы'],
+      ['Шымкент', 'Шымкент'],
+    ])
+      expect(
+        fill(
+          { label: 'Регион', type: 'text' },
+          withItems([...others, aigerim, item('address', { ...karaganda.data, region })]),
+        ),
+        region,
+      ).toBe(russian);
+  });
+
+  it('has a Russian name for every region in the bundled data', () => {
+    for (const { names } of addressLayout('KZ').regions)
+      expect(
+        names.some((name) => /область$|^(?:Алматы|Астана|Шымкент)$/.test(name)),
+        names[0],
+      ).toBe(true);
   });
 });

@@ -1482,7 +1482,9 @@ function kgPin(digits: string): boolean {
  * and a check digit, such as 3010190A001PB1. Numbers given since 2012 no longer hold the birth
  * date, and no algorithm for the check digit is public, so the shape decides; its letters make it
  * unlike any phone or ordinary number. Written in Latin letters, or in the Cyrillic ones that look
- * the same, in any case. Myfin.by (sources in `by.ts`).
+ * the same, in any case. Myfin.by (sources in `by.ts`) describes the layout before 2012 only and
+ * says the new formula isn't described: that numbers given since keep the same seven digits,
+ * letter, three digits, two letters and digit is an assumption (unverified).
  */
 const BY_ID = /(?<![\p{L}\p{N}])\d{7}[A-ZАВЕКМНОРСТХ]\d{3}[A-ZАВЕКМНОРСТХ]{2}\d(?![\p{L}\p{N}])/iu;
 

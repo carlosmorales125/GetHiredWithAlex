@@ -63,9 +63,9 @@ export const BY_PACK: CountryPack = {
   // was found that Belarusian forms ask for a building (корпус) apart.
   address: { splitNumber: true, registered: true },
   usEqualOpportunity: false,
-  // rabota.by's resumes in Belarus show the age, and their photos open after signing up, as on
-  // hh.ru, whose form has an optional place for one.
-  resume: { photo: 'common', dateOfBirth: 'common', pageSize: 'A4' },
+  // rabota.by's resumes in Belarus show the age. HeadHunter calls a photo optional (good form only
+  // for some roles), and no source says employers expect one: 'avoid', as in Brazil.
+  resume: { photo: 'avoid', dateOfBirth: 'common', pageSize: 'A4' },
   sources: [
     {
       url: 'https://faolex.fao.org/docs/pdf/blr245118.pdf',

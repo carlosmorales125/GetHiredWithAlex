@@ -1,6 +1,6 @@
 ---
 title: Alex nay hỗ trợ đơn ứng tuyển việc làm ở Nga
-description: "Alex nay điền biểu mẫu việc làm Nga: ФИО kèm tên đệm theo cha, địa chỉ đăng ký tách riêng. Hộ chiếu, СНИЛС và ИНН do bạn giữ."
+description: 'Alex nay điền biểu mẫu việc làm Nga: ФИО kèm tên đệm theo cha, địa chỉ đăng ký tách riêng. Hộ chiếu, СНИЛС và ИНН do bạn giữ.'
 date: 2026-12-19
 author: Quanhex
 tags:

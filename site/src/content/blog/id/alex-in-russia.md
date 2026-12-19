@@ -1,6 +1,6 @@
 ---
 title: Alex kini bisa dipakai untuk lamaran kerja di Rusia
-description: "Alex kini mengisi formulir kerja Rusia: ФИО dengan patronimik Anda, dan alamat registrasi terpisah. Paspor, СНИЛС, dan ИНН tetap pada Anda."
+description: 'Alex kini mengisi formulir kerja Rusia: ФИО dengan patronimik Anda, dan alamat registrasi terpisah. Paspor, СНИЛС, dan ИНН tetap pada Anda.'
 date: 2026-12-19
 author: Quanhex
 tags:

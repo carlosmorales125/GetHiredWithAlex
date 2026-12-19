@@ -1,6 +1,6 @@
 ---
 title: Alex ya funciona con solicitudes de empleo en Rusia
-description: "Alex rellena formularios de Rusia: el ФИО con tu patronímico y tu dirección de empadronamiento aparte. Pasaporte, СНИЛС e ИНН quedan contigo."
+description: 'Alex rellena formularios de Rusia: el ФИО con tu patronímico y tu dirección de empadronamiento aparte. Pasaporte, СНИЛС e ИНН quedan contigo.'
 date: 2026-12-19
 author: Quanhex
 tags:

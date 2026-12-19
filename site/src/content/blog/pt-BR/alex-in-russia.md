@@ -1,6 +1,6 @@
 ---
 title: O Alex agora funciona para vagas na Rússia
-description: "O Alex agora preenche formulários da Rússia: o ФИО com seu patronímico e o endereço de registro à parte. Passaporte, СНИЛС e ИНН ficam com você."
+description: 'O Alex agora preenche formulários da Rússia: o ФИО com seu patronímico e o endereço de registro à parte. Passaporte, СНИЛС e ИНН ficam com você.'
 date: 2026-12-19
 author: Quanhex
 tags:

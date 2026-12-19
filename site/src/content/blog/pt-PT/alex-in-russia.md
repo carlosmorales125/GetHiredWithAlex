@@ -1,6 +1,6 @@
 ---
 title: Alex já funciona para candidaturas na Rússia
-description: "Alex já preenche formulários da Rússia: o ФИО com o seu patronímico e a morada de registo à parte. Passaporte, СНИЛС e ИНН ficam consigo."
+description: 'Alex já preenche formulários da Rússia: o ФИО com o seu patronímico e a morada de registo à parte. Passaporte, СНИЛС e ИНН ficam consigo.'
 date: 2026-12-19
 author: Quanhex
 tags:

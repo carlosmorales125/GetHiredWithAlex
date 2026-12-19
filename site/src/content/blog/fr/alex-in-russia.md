@@ -1,6 +1,6 @@
 ---
 title: Alex prend en charge les candidatures en Russie
-description: "Alex remplit les formulaires russes : le ФИО avec votre patronyme, l’adresse d’enregistrement à part. Passeport, СНИЛС et ИНН restent chez vous."
+description: 'Alex remplit les formulaires russes : le ФИО avec votre patronyme, l’adresse d’enregistrement à part. Passeport, СНИЛС et ИНН restent chez vous.'
 date: 2026-12-19
 author: Quanhex
 tags:

@@ -1,6 +1,6 @@
 ---
 title: Alex unterstützt jetzt Bewerbungen in Russland
-description: "Alex füllt russische Formulare aus: ФИО mit Vatersnamen, die Meldeadresse getrennt. Pass, СНИЛС und ИНН bleiben bei Ihnen."
+description: 'Alex füllt russische Formulare aus: ФИО mit Vatersnamen, die Meldeadresse getrennt. Pass, СНИЛС und ИНН bleiben bei Ihnen.'
 date: 2026-12-19
 author: Quanhex
 tags:

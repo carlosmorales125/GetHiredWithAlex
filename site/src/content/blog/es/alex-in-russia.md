@@ -78,4 +78,4 @@ Rusia es el duodécimo país con el que funciona Alex, después de Estados Unido
 
 Alex ahora rellena los formularios de empleo rusos con tu nombre como ФИО, tu correo electrónico, tu número de móvil, el salario que quieres, la dirección donde vives por partes y tu dirección de empadronamiento a partir de la dirección que marcaste, en ruso o en inglés. Deja en tus manos tus números de identificación, ciudadanía, национальность, religión, familia, antecedentes penales, servicio militar, salud, foto, contactos de emergencia y fecha de nacimiento, y nunca guarda tus números de identificación ni tu fecha de nacimiento. Alex sigue sin hacer clic nunca en el botón de enviar.
 
-[Descarga Alex](/download) para probarlo en tu próxima solicitud en Rusia, y lee cómo Alex guarda tus datos en tu computadora en la [página de privacidad por diseño](/privacy-by-design).
+[Descarga Alex](/download) para probar Alex en tu próxima solicitud en Rusia, y lee cómo Alex guarda tus datos en tu computadora en la [página de privacidad por diseño](/privacy-by-design).

@@ -4,7 +4,14 @@ import type { Fill } from '../harness/guards/fill';
 import { clickKind, isApplyName, sendsForm } from '../harness/guards/submit';
 import type { PageButton, PageField } from '../mcp/snapshot';
 import { normalizeQuestion } from '../services/answer-bank-service';
-import { foldedPattern, labelKey, namesOtherParty, normalizeLabel, YES_NO } from './field-labels';
+import {
+  foldedPattern,
+  labelKey,
+  namesOtherParty,
+  normalizeLabel,
+  sectionNamesSomeoneElse,
+  YES_NO,
+} from './field-labels';
 import { mayPlace, resolveField, type FormField, type Placement } from './resolve';
 import { labelLanguage, yourselfReason } from './yourself';
 
@@ -81,7 +88,7 @@ export const placementKey = (field: Pick<PageField, 'label' | 'section'>) =>
  */
 export function asAsked(field: PageField): PageField {
   const section = field.section?.trim();
-  if (!section || !namesOtherParty(normalizeLabel(section))) return field;
+  if (!section || !sectionNamesSomeoneElse(normalizeLabel(section))) return field;
   if (namesOtherParty(normalizeLabel(field.label))) return field;
   return { ...field, label: `${section}: ${field.label}` };
 }

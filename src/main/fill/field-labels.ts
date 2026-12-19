@@ -2103,6 +2103,49 @@ const otherPartyWords = [
   ),
 ].filter(Boolean);
 
+/**
+ * Words for another person a part of a form may be about: an emergency contact, a reference or
+ * referee, a relative or family member, a supervisor or manager (`asAsked`). Not organizations:
+ * the person's own fields stand under "Company questions", "Вопросы от работодателя", "Current
+ * company" or "Referral" too.
+ */
+const sectionPartyWords = [
+  ...new Set(
+    [
+      ...Object.values(SOMEONE_ELSE_WORDS).flatMap(
+        ({ emergency, reference, supervisor, relative }) => [
+          ...emergency,
+          ...reference,
+          ...supervisor,
+          ...relative,
+        ],
+      ),
+      ...FAMILY_WORDS,
+      'contact person',
+      'recommender',
+      'контактного лица',
+      'контактное лицо',
+      '緊急連絡先',
+      '推薦者',
+      '紧急联系人',
+      '推荐人',
+      '证明人',
+    ].map(normalizeLabel),
+  ),
+].filter(Boolean);
+/** "Hiring manager questions" are the company's questions, not about a manager. */
+const FROM_THE_COMPANY = /(?<![\p{L}\p{M}\p{N}])hiring managers?(?![\p{L}\p{M}\p{N}])/gu;
+
+/**
+ * Whether a normalized section heading is about someone else ("Emergency contact", "References",
+ * "Relatives", "Supervisor contact details"), so the fields under it are that person's, never the
+ * person's own. An organization's heading is not.
+ */
+export function sectionNamesSomeoneElse(text: string): boolean {
+  const rest = text.replace(FROM_THE_COMPANY, ' ');
+  return sectionPartyWords.some((word) => holds(rest, word));
+}
+
 /** Every language's words for an emergency, normalized. */
 const emergencyWords = [
   ...new Set(Object.values(SOMEONE_ELSE_WORDS).flatMap(({ emergency }) => emergency)),

@@ -233,6 +233,52 @@ describe('fields in a section about someone else', () => {
     }
   });
 
+  it('fills the person’s own fields under a heading that names the company, not someone else', () => {
+    const headings = [
+      ['Company questions', 'en'],
+      ['Questions from the company', 'en'],
+      ['Employer questions', 'en'],
+      ['Вопросы от работодателя', 'ru'],
+      ['Current company', 'en'],
+      ['Referral', 'en'],
+      ['Hiring manager questions', 'en'],
+    ] as const;
+    for (const [section, language] of headings) {
+      const result = plan(
+        page([field('e1', 'LinkedIn Profile', { section }), field('e2', 'Email', { section })]),
+        {},
+        { language, jobCountry: language === 'ru' ? null : 'US' },
+      );
+      expect(result, section).toMatchObject({
+        next: 'act',
+        plan: [
+          { action: { ref: 'e1', value: 'https://www.linkedin.com/in/mayaokafor' } },
+          { action: { ref: 'e2', value: 'maya.okafor@example.com' } },
+        ],
+      });
+    }
+    // Organization words still refuse in the field's own label.
+    for (const label of ['Company email', 'Employer phone', 'Referrer email']) {
+      const result = plan(page([field('e1', label)]));
+      expect(filled(result, 'e1'), label).toBe(false);
+    }
+    // Sections about other people still keep their fields from the person's own details.
+    for (const section of [
+      'Emergency contact',
+      'Referee',
+      'Supervisor contact details',
+      'Relatives',
+    ]) {
+      const result = plan(page([field('e1', 'Email', { section, required: true })]));
+      expect(filled(result, 'e1'), section).toBe(false);
+      // Asked, or listed to fill in themselves, with whose detail it is.
+      const asked = `${section}: Email`;
+      const left =
+        (result.next === 'ask' && result.field.label === asked) || result.yourself.includes(asked);
+      expect(left, `${section}: ${JSON.stringify(result)}`).toBe(true);
+    }
+  });
+
   it('keeps an ID number in such a section for the person to fill in', () => {
     const result = plan(page([field('e1', 'Passport number', { section: 'Emergency contact' })]));
     expect(result.yourself).toHaveLength(1);

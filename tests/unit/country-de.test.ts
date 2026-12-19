@@ -704,6 +704,32 @@ describe('German ID numbers by their shape (Review Focus 2)', () => {
         expect(never(answer, 'Anything', countries), answer).toBe(true);
   });
 
+  it('refuses a valid IBAN after an earlier token shaped like the start of one', () => {
+    for (const answer of [
+      'ab12 NL91ABNA0417164300',
+      'AB12 3456 NL91 ABNA 0417 1643 00',
+      'Ref de12 GB82 WEST 1234 5698 7654 32',
+      'x1 99 DE89370400440532013000',
+    ])
+      for (const countries of [[], ['DE']])
+        expect(never(answer, 'Anything', countries), answer).toBe(true);
+  });
+
+  it('reads a long mixed answer quickly', () => {
+    const answer = Array.from(
+      { length: 400 },
+      (_, at) => ['ab12', 'CD34 EFGH', 'x1', '99', 'Wort'][at % 5],
+    )
+      .join(' ')
+      .slice(0, 5000)
+      .padEnd(5000, ' a');
+    // Once to build the label tables every first call builds, then timed.
+    never(answer);
+    const start = performance.now();
+    for (let round = 0; round < 5; round++) never(answer);
+    expect((performance.now() - start) / 5).toBeLessThan(50);
+  });
+
   it('never refuses lower-case codes and words shaped like an IBAN that fail its check', () => {
     for (const answer of [
       'de12abcdefghijk',

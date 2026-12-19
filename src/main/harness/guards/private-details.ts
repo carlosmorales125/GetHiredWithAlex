@@ -1792,7 +1792,13 @@ const holdsNric = (value: string) => NRIC.test(value) || NRIC_SEPARATED.test(val
  * on into a following word or number ("… 32 BIC ABNANL2A", "…4300bitte"), so `holdsIban` cuts
  * it.
  */
-const IBAN = /(?<![\p{L}\p{N}])[A-Za-z]{2}\d{2}(?: ?[A-Za-z0-9]){11,30}/gu;
+const IBAN = /[A-Za-z]{2}\d{2}(?: ?[A-Za-z0-9]){11,30}/uy;
+
+/**
+ * Where an IBAN may start: two letters and two digits at the start of a word. Each is read on its
+ * own, so an earlier token shaped like one ("ab12 NL91…") never hides the IBAN after it.
+ */
+const IBAN_START = /(?<![\p{L}\p{N}])(?=[A-Za-z]{2}\d{2})/gu;
 
 /**
  * Each country's IBAN length (ISO 13616, as SWIFT's IBAN registry lists them), from the table in
@@ -1829,7 +1835,10 @@ function ibanValid(iban: string): boolean {
  * read by every other check.
  */
 function holdsIban(value: string): boolean {
-  return [...value.matchAll(IBAN)].some(({ 0: match, index }) => {
+  return [...value.matchAll(IBAN_START)].some(({ index }) => {
+    IBAN.lastIndex = index;
+    const match = IBAN.exec(value)?.[0];
+    if (!match) return false;
     const found = match.toUpperCase();
     const known = IBAN_LENGTHS.get(found.slice(0, 2));
     // In lower case only a listed country's IBAN counts, at its exact length.

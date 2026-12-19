@@ -630,13 +630,34 @@ function fit(
 const EEO_KEYS: ReadonlySet<FieldKey> = new Set(['gender', 'ethnicity', 'disability', 'veteran']);
 
 /**
+ * The countries whose phones a phone field's answer may be: the job's, and the person's own as
+ * Your details gives it (the name's and the addresses' countries, as ISO codes).
+ */
+export function phoneCountries(
+  items: readonly PersonalItem[],
+  jobCountry: CountryCode | null | undefined,
+): CountryCode[] {
+  const own = items.flatMap((entry) => {
+    if (entry.kind !== 'person' && entry.kind !== 'address') return [];
+    const { country } = entry.data as { country?: unknown };
+    return typeof country === 'string' ? [countryCodeOf(country)] : [];
+  });
+  return [...new Set([jobCountry ?? null, ...own])].filter((code) => code !== null);
+}
+
+/**
  * Whether a saved question and answer is one Alex would refuse to keep now: a sensitive question,
  * an ID number or a reservation category. Rows saved before these rules are never used to fill.
+ * `countries` are the job's and the person's own, so their phones saved as answers stay usable.
  */
-export function unusableAnswer(question: string, answer: string): boolean {
+export function unusableAnswer(
+  question: string,
+  answer: string,
+  countries: readonly (CountryCode | null | undefined)[] = [],
+): boolean {
   return (
     isSensitiveLabel(question) ||
-    isNeverKept(question, answer) ||
+    isNeverKept(question, answer, { countries }) ||
     namesReservation(question, answer)
   );
 }
@@ -755,7 +776,8 @@ export function resolveField(field: FormField, profile: Profile, placed?: Placem
   }
 
   const found = profile.bank(field.label);
-  const saved = found && !unusableAnswer(found.question, found.answer) ? found : null;
+  const countries = phoneCountries(items, profile.jobCountry);
+  const saved = found && !unusableAnswer(found.question, found.answer, countries) ? found : null;
   if (saved) {
     const answer: Found = {
       kind: 'text',
@@ -771,7 +793,7 @@ export function resolveField(field: FormField, profile: Profile, placed?: Placem
     ({ data }) =>
       data.answer.trim() &&
       normalizeQuestion(data.question) === question &&
-      !unusableAnswer(data.question, data.answer),
+      !unusableAnswer(data.question, data.answer, countries),
   );
   if (own)
     return fit(

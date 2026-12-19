@@ -906,13 +906,9 @@ function aadhaar(digits: string): boolean {
 const digitsOf = (text: string) => text.replace(/\D/g, '');
 
 /**
- * Phone numbers, as digits only, by country: with the country code, or in the country's own form
- * (with its trunk 0 where it has one). Only lengths an ID number can share matter.
+ * Phone numbers, as digits only, by country: with the country code first, then in the country's
+ * own form (with its trunk 0 where it has one). Only lengths an ID number can share matter.
  */
-/** A Russian phone, with its country code or its trunk 8. */
-const RU_PHONE = /^7[3489]\d{9}$/;
-const RU_HOME_PHONE = /^8[3489]\d{9}$/;
-
 const PHONE_SHAPES = {
   in: [/^91[6-9]\d{9}$/, /^0?[6-9]\d{9}$/],
   jp: [/^81[1-9]\d{8,9}$/, /^0[1-9]\d{8,9}$/],
@@ -926,29 +922,48 @@ const PHONE_SHAPES = {
   cn: [/^861[3-9]\d{9}$/, /^1[3-9]\d{9}$/],
   // Russia: +7 and ten digits, or 8 and ten digits, the area code starting 3, 4, 8 or 9
   // (mobiles 9). Eleven digits, as a СНИЛС has.
-  ru: [RU_PHONE, RU_HOME_PHONE],
+  ru: [/^7[3489]\d{9}$/, /^8[3489]\d{9}$/],
   us: [/^1[2-9]\d{9}$/],
-} satisfies Record<string, RegExp[]>;
+} satisfies Record<string, [RegExp, ...RegExp[]]>;
 /** Every country's phones, in a phone field. */
 const ANY_PHONE = Object.values(PHONE_SHAPES).flat();
 /**
- * The phones a number right after "+" may be: never a form with a trunk prefix, which is only
- * dialled at home ("+8 912…" is no phone).
+ * The phones a number right after "+" may be: each country's international form only. A form with
+ * a trunk prefix ("0…", Russia's "8…") is dialled only at home, never after "+".
  */
-const AFTER_PLUS = ANY_PHONE.filter((shape) => shape !== RU_HOME_PHONE);
+const AFTER_PLUS = Object.values(PHONE_SHAPES).map(([international]) => international);
 
 /**
  * Kazakhstan, Belarus and Kyrgyzstan's phones, whose lengths an ИИН, ИНН, СНИЛС or ПИН shares,
- * apart from every other country's: they let a number off only as one of those IDs, never as a
- * CPF, Aadhaar or another number. After "+" only their international form counts.
+ * apart from every other country's: they let a number off only as one of those IDs, or in a phone
+ * field for a job (or a person) in their own country (`COUNTRY_PHONES`). After "+" only their
+ * international form counts.
  * - Kazakhstan shares +7: every number of its own starts 7 after it (mobiles 70x and 77x, Almaty
  *   727), or 8 7 at home. Eleven digits.
  * - Belarus: +375 and nine digits, its area or operator code first (mobiles 25, 29, 33, 44; towns
  *   15 to 23), twelve digits; or 8 0 and the same at home.
  * - Kyrgyzstan: +996 and nine digits (twelve), or 0 and the same at home.
  */
-const CIS_INTERNATIONAL = [/^77\d{9}$/, /^375(?:1[5-7]|2[1-35-9]|33|44)\d{7}$/, /^996[2-9]\d{8}$/];
-const CIS_HOME = [/^87\d{9}$/, /^80(?:1[5-7]|2[1-35-9]|33|44)\d{7}$/, /^0[2-9]\d{8}$/];
+const CIS_SHAPES = {
+  kz: [/^77\d{9}$/, /^87\d{9}$/],
+  by: [/^375(?:1[5-7]|2[1-35-9]|33|44)\d{7}$/, /^80(?:1[5-7]|2[1-35-9]|33|44)\d{7}$/],
+  kg: [/^996[2-9]\d{8}$/, /^0[2-9]\d{8}$/],
+} satisfies Record<string, [RegExp, RegExp]>;
+const CIS_INTERNATIONAL = Object.values(CIS_SHAPES).map(([international]) => international);
+const CIS_HOME = Object.values(CIS_SHAPES).map(([, home]) => home);
+
+/**
+ * Each country's phones by its code, international form first: in a field for a phone whose
+ * whole answer is one phone, those of the job's country and of the person's own count, whatever
+ * ID number its digits look like ("+375 29…" can pass Aadhaar's check, "8 912…" CPF's).
+ */
+const COUNTRY_PHONES: Readonly<Record<string, readonly RegExp[]>> = Object.fromEntries(
+  Object.entries({ ...PHONE_SHAPES, ...CIS_SHAPES }).map(([code, shapes]) => [
+    code.toUpperCase(),
+    shapes,
+  ]),
+);
+
 /** The phones of the ИИН, ИНН, СНИЛС and ПИН entries, in a phone field. */
 const CIS_PHONES = [...ANY_PHONE, ...CIS_INTERNATIONAL, ...CIS_HOME];
 
@@ -1037,6 +1052,33 @@ const INN_BEFORE = new RegExp(
   'u',
 );
 
+/** Whether a question asks for a phone, in any language ("Телефон", "Phone", "WhatsApp"). */
+const asksPhone = (question: string) =>
+  LANGUAGE_CODES.some((language) => fieldKey(question, language) === 'phone');
+
+/**
+ * Whether the whole answer to a phone question is one phone of the job's or the person's own
+ * country (`COUNTRY_PHONES`): after "+" in its international form, else in its home form or bare
+ * international digits. Brackets and spaces may group it ("8 (029) 123-45-67").
+ */
+function ownCountryPhone(
+  run: Run,
+  value: string,
+  question: string,
+  countries: readonly (string | null | undefined)[],
+): boolean {
+  const text = value.trim();
+  if (!/^\+?[\d\s().-]+$/.test(text) || digitsOf(text) !== run.digits) return false;
+  const shapes = countries.flatMap((code) =>
+    code && Object.hasOwn(COUNTRY_PHONES, code) ? [COUNTRY_PHONES[code]!] : [],
+  );
+  if (shapes.length === 0 || !asksPhone(question)) return false;
+  const plus = text.startsWith('+');
+  return shapes.some((country) =>
+    (plus ? country.slice(0, 1) : country).some((shape) => shape.test(run.digits)),
+  );
+}
+
 /**
  * Whether a window that passes an ID number's check is a phone number instead, judged on its whole
  * run, so a window inside a phone ("+55 11 91234 0020") is let off with it. Never a run in CPF
@@ -1053,6 +1095,7 @@ function phoneNotId(
   phones: readonly string[],
   shapes: readonly RegExp[],
   plus: readonly RegExp[] = [],
+  countries: readonly (string | null | undefined)[] = [],
 ): boolean {
   if (CPF_PUNCTUATION.test(run.text)) return false;
   const before = value.slice(0, run.start);
@@ -1072,10 +1115,11 @@ function phoneNotId(
     })
   )
     return true;
+  if (ownCountryPhone(run, value, question, countries)) return true;
   if (value[run.start - 1] === '+')
     return [...AFTER_PLUS, ...plus].some((shape) => shape.test(digits));
   if (value.trim() !== run.text || !shapes.some((shape) => shape.test(digits))) return false;
-  return LANGUAGE_CODES.some((language) => fieldKey(question, language) === 'phone');
+  return asksPhone(question);
 }
 
 // ── ID numbers of the country packs, by their shape ────────────────────────
@@ -1634,6 +1678,11 @@ export function isNeverKept(
      * numbers are checked in it.
      */
     certification?: boolean;
+    /**
+     * The job's country and the person's own (from Your details or the home country setting),
+     * where known: a phone question's whole answer in one of their phone shapes is a phone.
+     */
+    countries?: readonly (string | null | undefined)[];
   } = {},
 ): boolean {
   if (!options.yesNo && NEVER_KEPT_QUESTION.test(question)) return true;
@@ -1673,7 +1722,7 @@ export function isNeverKept(
           ({ digits, run }) =>
             check(digits) &&
             (written?.(digits, run, value) ?? true) &&
-            !phoneNotId(run, value, question, phones, shapes, plus),
+            !phoneNotId(run, value, question, phones, shapes, plus, options.countries),
         ),
     )
   )

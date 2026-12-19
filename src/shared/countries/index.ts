@@ -3,6 +3,7 @@ import { countryPackSchema, type CountryCode, type CountryPack } from './schema'
 import { LANGUAGE_COUNTRIES } from './targets';
 import { BD_PACK } from './bd';
 import { BR_PACK } from './br';
+import { BY_PACK } from './by';
 import { CN_PACK } from './cn';
 import { EG_PACK } from './eg';
 import { ID_PACK } from './id';
@@ -21,6 +22,7 @@ export { LANGUAGE_COUNTRIES } from './targets';
 export const COUNTRY_PACKS: Readonly<Record<CountryCode, CountryPack>> = Object.freeze({
   BD: countryPackSchema.parse(BD_PACK),
   BR: countryPackSchema.parse(BR_PACK),
+  BY: countryPackSchema.parse(BY_PACK),
   CN: countryPackSchema.parse(CN_PACK),
   EG: countryPackSchema.parse(EG_PACK),
   ID: countryPackSchema.parse(ID_PACK),

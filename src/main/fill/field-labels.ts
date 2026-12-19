@@ -2169,6 +2169,14 @@ const sectionPartyWords = [
 const FROM_THE_COMPANY = /(?<![\p{L}\p{M}\p{N}])hiring managers?(?![\p{L}\p{M}\p{N}])/gu;
 
 /**
+ * Russian headings about other people, by stem, with any case ending: Рекомендации,
+ * Рекомендатели, Сведения о родственниках, Члены семьи, Контактное лицо на случай…
+ * Headings only: a field labelled "Рекомендации" still asks for its own answer.
+ */
+const RUSSIAN_PARTY_STEMS =
+  /(?<![\p{L}\p{M}])(?:рекомендац|рекомендател|родствен|член\p{L}*\s+семь|контактн\p{L}*\s+лиц)/u;
+
+/**
  * Words for questions, in the languages Alex speaks: a heading with one ("Company questions",
  * "Вопросы от работодателя", "Hiring manager questions") holds the company's questions to the
  * person, not someone else's details.
@@ -2203,7 +2211,8 @@ const QUESTIONS_WORDS = [
  */
 export function sectionNamesSomeoneElse(text: string): boolean {
   const rest = text.replace(FROM_THE_COMPANY, ' ');
-  if (sectionPartyWords.some((word) => holds(rest, word))) return true;
+  if (sectionPartyWords.some((word) => holds(rest, word)) || RUSSIAN_PARTY_STEMS.test(rest))
+    return true;
   return namesOtherParty(text) && !QUESTIONS_WORDS.some((word) => holds(text, word));
 }
 

@@ -303,6 +303,42 @@ describe('fields in a section about someone else', () => {
     }
   });
 
+  it('reads Russian headings about other people with any case ending', () => {
+    const headings = [
+      'Рекомендации',
+      'Рекомендатели',
+      'Сведения о родственниках',
+      'Близкие родственники',
+      'Контактное лицо на случай экстренной ситуации',
+      'Контактные лица',
+      'Члены семьи',
+      'Состав семьи: члены семьи',
+    ];
+    for (const section of headings)
+      for (const label of ['Телефон', 'Email', 'ФИО']) {
+        const result = plan(
+          page([field('e1', label, { section, required: true })]),
+          {},
+          { language: 'ru', jobCountry: 'RU' },
+        );
+        const asked = `${section}: ${label}`;
+        expect(filled(result, 'e1'), asked).toBe(false);
+        const left =
+          (result.next === 'ask' && result.field.label === asked) ||
+          result.yourself.includes(asked);
+        expect(left, `${asked}: ${JSON.stringify(result)}`).toBe(true);
+      }
+    // The person's own sections stay theirs.
+    for (const section of ['Личные данные', 'Контактная информация', 'Семейное положение']) {
+      const result = plan(
+        page([field('e1', 'Телефон', { section })]),
+        {},
+        { language: 'ru', jobCountry: 'RU' },
+      );
+      expect(filled(result, 'e1'), section).toBe(true);
+    }
+  });
+
   it('keeps an ID number in such a section for the person to fill in', () => {
     const result = plan(page([field('e1', 'Passport number', { section: 'Emergency contact' })]));
     expect(result.yourself).toHaveLength(1);

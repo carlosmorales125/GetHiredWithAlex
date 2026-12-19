@@ -164,3 +164,13 @@ After the final review, Claude:
 - updates the home page and FAQ country lists in 18 languages, checked blind;
 - runs `site:check`;
 - merges, pushes, tags `v1.3.0`, publishes the release with the notes, and checks the live Changelog and posts.
+
+### Russia
+(Added by Task 4.)
+- At 1.3.0 (Russia's post says it is the twelfth country, after the US, India, Japan, Brazil, Egypt, Indonesia, Vietnam, Pakistan, Bangladesh, China and Singapore, and that Belarus, Kazakhstan and Kyrgyzstan come next): set `draft: false` in the 18 `alex-in-russia.md` files. If Belarus, Kazakhstan or Kyrgyzstan doesn't ship in 1.3.0, change the post's "What's next" first.
+- Change the FAQ answer about countries (`site/src/i18n/<code>.json`) to name Russia too, in 18 languages.
+- Confirm the blog tags `privacy` and `resumes`.
+- Confirm the review note for Russia: its pack says `photo: 'common'`, `dateOfBirth: 'common'` from hh.ru's own articles (a place for a photo on its resume form, though optional; age is given in a resume), not from hh.ru's resume form itself, which needs an account. If a reputable source says otherwise, change the pack and the post with it.
+- Decide on the bundled address data: Your details' region picker for a Russian address offers Крым and Севастополь (Google's RU region list), which conflicts with "Alex takes no side" (Task 3 report).
+- Before setting `verified: true` in `ru.ts`: someone who lives in Russia checks the Russian and English labels (ФИО, Отчество, Серия и номер паспорта, Кем выдан, Код подразделения, СНИЛС, ИНН, Полис ОМС, Военный билет, Гражданство, Национальность, Семейное положение, Состав семьи, Судимость, Отношение к воинской обязанности, Адрес регистрации, Адрес по прописке, Фактический адрес, Дом, Корпус, Строение, Квартира, Индекс, Желаемая зарплата, Зарплата на последнем месте работы) on real forms, such as hh.ru's and SuperJob's resume forms and an employer's own questionnaire (анкета), and reads the PFR's 2011 information message on the СНИЛС check number.
+- By hand: "Fill it for me" on a real Russian application form, with a home address and a different registration address (with корпус) saved in Your details and a patronymic, and an exported resume for a Moscow job on A4 whose header reads ФИО in Russian.

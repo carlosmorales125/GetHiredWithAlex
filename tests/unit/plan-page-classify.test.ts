@@ -239,8 +239,6 @@ describe('fields in a section about someone else', () => {
       ['Questions from the company', 'en'],
       ['Employer questions', 'en'],
       ['Вопросы от работодателя', 'ru'],
-      ['Current company', 'en'],
-      ['Referral', 'en'],
       ['Hiring manager questions', 'en'],
     ] as const;
     for (const [section, language] of headings) {
@@ -276,6 +274,32 @@ describe('fields in a section about someone else', () => {
       const left =
         (result.next === 'ask' && result.field.label === asked) || result.yourself.includes(asked);
       expect(left, `${section}: ${JSON.stringify(result)}`).toBe(true);
+    }
+  });
+
+  it('keeps the person’s own details out of an employer’s or referrer’s part of the form', () => {
+    const headings = [
+      ['Previous employer', 'en'],
+      ['Employer 1', 'en'],
+      ['Current company', 'en'],
+      ['现任公司', 'zh-Hans'],
+      ['Referral', 'en'],
+      ['Referred by', 'en'],
+      ['Who referred you?', 'en'],
+    ] as const;
+    for (const [section, language] of headings) {
+      for (const label of ['Name', 'Email', 'Phone']) {
+        const result = plan(
+          page([field('e1', label, { section, required: true })]),
+          {},
+          { language, jobCountry: language === 'en' ? 'US' : null },
+        );
+        expect(filled(result, 'e1'), `${label} in ${section}`).toBe(false);
+        expect(result, `${label} in ${section}`).toMatchObject({
+          next: 'ask',
+          field: { label: `${section}: ${label}` },
+        });
+      }
     }
   });
 

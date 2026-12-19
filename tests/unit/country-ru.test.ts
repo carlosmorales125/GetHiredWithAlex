@@ -425,6 +425,47 @@ describe('names on Russian forms (Review Focus 5)', () => {
     }
   });
 
+  it('reads a whole-name label that mentions the middle name as the whole name, in the usual order', () => {
+    const jane = item('person', { firstName: 'Jane', middleName: 'Marie', lastName: 'Doe' });
+    const janeOnly = item('person', { firstName: 'Jane', lastName: 'Doe' });
+    const cases: [string, LanguageCode][] = [
+      ['Full name (including middle name)', 'en'],
+      ['Full legal name (including middle name)', 'en'],
+      ['Full name with middle name', 'en'],
+      ['Nombre completo (incluido segundo nombre)', 'es'],
+      ['Nome completo (com nome do meio)', 'pt-BR'],
+    ];
+    for (const [label, language] of cases) {
+      expect(labelKey(label, language), label).toBe('fullName');
+      expect(
+        fill({ label, type: 'text' }, withItems([...others, jane], language, 'US')),
+        label,
+      ).toBe('Jane Marie Doe');
+    }
+    expect(
+      fill(
+        { label: 'Full name (including middle name)', type: 'text' },
+        withItems([...others, janeOnly], 'en', 'US'),
+      ),
+    ).toBe('Jane Doe');
+    expect(
+      fill({ label: 'Полное имя, включая отчество', type: 'text' }, withItems([...others, ivan])),
+    ).toBe('Иванов Иван Иванович');
+    // Labels that list the parts keep their order, and the middle name alone stays itself.
+    const ru = withItems([...others, ivan]);
+    expect(fill({ label: 'Фамилия Имя Отчество', type: 'text' }, ru)).toBe('Иванов Иван Иванович');
+    expect(fill({ label: 'Имя и отчество', type: 'text' }, ru)).toBe('Иван Иванович');
+    expect(
+      fill(
+        { label: 'Surname, Name, Patronymic', type: 'text' },
+        withItems([...others, ivan], 'en'),
+      ),
+    ).toBe('Иванов Иван Иванович');
+    expect(
+      fill({ label: 'Middle name', type: 'text' }, withItems([...others, jane], 'en', 'US')),
+    ).toBe('Marie');
+  });
+
   it('finds the middle name in every language’s own words', () => {
     expect(labelKey('Отчество', 'ru')).toBe('middleName');
     expect(labelKey('Middle name', 'en')).toBe('middleName');

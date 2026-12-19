@@ -1371,6 +1371,38 @@ const BARE_PART_WORDS: Record<NamePart, readonly string[]> = {
   middle: ['middle'],
 };
 
+/**
+ * Words for the whole name, in every language Alex speaks ("Full name", "Nombre completo",
+ * "Полное имя", ФИО): a label with one asks for the whole name in the usual order, even when it
+ * mentions the middle name ("Full name (including middle name)"). Only a label that lists the
+ * parts themselves ("Surname, Name, Patronymic") is written in its own order.
+ */
+const WHOLE_NAME_WORDS = [
+  'full name',
+  'full legal name',
+  'legal name',
+  'complete name',
+  'nombre completo',
+  'nom complet',
+  'vollständiger name',
+  'nome completo',
+  'nama lengkap',
+  'tên đầy đủ',
+  'họ và tên đầy đủ',
+  'полное имя',
+  'фио',
+  'ф и о',
+  'الاسم الكامل',
+  'پورا نام',
+  'पूरा नाम',
+  'पूर्ण नाव',
+  'संपूर्ण नाव',
+  'পুরো নাম',
+  'সম্পূর্ণ নাম',
+  'పూర్తి పేరు',
+].map(normalizeLabel);
+const namesWholeName = (text: string) => WHOLE_NAME_WORDS.some((word) => holds(text, word));
+
 /** Every whole-word place of a normalized word in a normalized text: [start, end). */
 function spansOf(text: string, word: string): [number, number][] {
   const escaped = word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -1425,7 +1457,7 @@ function namePartsOf(text: string, language: LanguageCode): NamePart[] {
  */
 export function nameParts(label: string, language: LanguageCode): NamePart[] | null {
   const text = normalizeLabel(label);
-  if (UNSPACED.test(text)) return null;
+  if (UNSPACED.test(text) || namesWholeName(text)) return null;
   const parts = namePartsOf(text, language);
   return parts.length >= 2 ? parts : null;
 }
@@ -2137,13 +2169,42 @@ const sectionPartyWords = [
 const FROM_THE_COMPANY = /(?<![\p{L}\p{M}\p{N}])hiring managers?(?![\p{L}\p{M}\p{N}])/gu;
 
 /**
- * Whether a normalized section heading is about someone else ("Emergency contact", "References",
- * "Relatives", "Supervisor contact details"), so the fields under it are that person's, never the
- * person's own. An organization's heading is not.
+ * Words for questions, in the languages Alex speaks: a heading with one ("Company questions",
+ * "Вопросы от работодателя", "Hiring manager questions") holds the company's questions to the
+ * person, not someone else's details.
+ */
+const QUESTIONS_WORDS = [
+  'question',
+  'questions',
+  'preguntas',
+  'fragen',
+  'perguntas',
+  'pertanyaan',
+  'câu hỏi',
+  'вопросы',
+  'вопросов',
+  'أسئلة',
+  'الأسئلة',
+  'سوالات',
+  'प्रश्न',
+  'প্রশ্ন',
+  'ప్రశ్నలు',
+  '質問',
+  '问题',
+].map(normalizeLabel);
+
+/**
+ * Whether a normalized section heading is about someone else, so the fields under it are that
+ * party's, never the person's own: another person ("Emergency contact", "References",
+ * "Relatives", "Supervisor contact details"), an employer or a referral ("Previous employer",
+ * "Current company", "Who referred you?"). A heading of the company's questions to the person
+ * ("Company questions", "Вопросы от работодателя", "Hiring manager questions") is not, unless it
+ * names another person.
  */
 export function sectionNamesSomeoneElse(text: string): boolean {
   const rest = text.replace(FROM_THE_COMPANY, ' ');
-  return sectionPartyWords.some((word) => holds(rest, word));
+  if (sectionPartyWords.some((word) => holds(rest, word))) return true;
+  return namesOtherParty(text) && !QUESTIONS_WORDS.some((word) => holds(text, word));
 }
 
 /** Every language's words for an emergency, normalized. */
@@ -2286,6 +2347,8 @@ function nameKeyOrOtherOf(text: string, language: LanguageCode): FieldKey | null
   // "Surname, Name, Patronymic", "Имя и отчество": a label naming the middle name or patronymic
   // with another part asks for the whole name in its order, not the middle name alone.
   if (key && PART_KEYS.has(key) && !UNSPACED.test(text)) {
+    // "Full name (including middle name)", "Полное имя, включая отчество": the whole name.
+    if (namesWholeName(text)) return 'fullName';
     const parts = namePartsOf(text, language);
     if (parts.length >= 2 && parts.includes('middle')) return 'fullName';
   }

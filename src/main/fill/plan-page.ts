@@ -93,6 +93,12 @@ export function asAsked(field: PageField): PageField {
   return { ...field, label: `${section}: ${field.label}` };
 }
 
+/** Whether `asAsked` put the field in a part of the form about someone else. */
+function aboutSomeoneElse(field: PageField): boolean {
+  const section = field.section?.trim();
+  return !!section && field.label.startsWith(`${section}: `);
+}
+
 /**
  * Labels of upload fields, in the languages Alex speaks, folded like the labels they read. The
  * cover letter is checked first.
@@ -286,7 +292,13 @@ export function planPage(input: {
 
     const placement = placementKey(field);
     const placed = classified[placement];
-    const resolution = resolveField(formFieldOf(field), profile, placed);
+    const resolved = resolveField(formFieldOf(field), profile, placed);
+    // A field in a part of the form about someone else ("Current company: Email") never takes
+    // the person's own details, even one its section names ("current company").
+    const resolution: typeof resolved =
+      resolved.kind === 'fill' && resolved.source.kind === 'personal' && aboutSomeoneElse(field)
+        ? { kind: 'ask', key: null, reason: 'unknown' }
+        : resolved;
     switch (resolution.kind) {
       case 'fill': {
         const via =

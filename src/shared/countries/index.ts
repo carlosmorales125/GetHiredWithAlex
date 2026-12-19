@@ -9,6 +9,7 @@ import { EG_PACK } from './eg';
 import { ID_PACK } from './id';
 import { IN_PACK } from './in';
 import { JP_PACK } from './jp';
+import { KG_PACK } from './kg';
 import { KZ_PACK } from './kz';
 import { PK_PACK } from './pk';
 import { RU_PACK } from './ru';
@@ -28,6 +29,7 @@ export const COUNTRY_PACKS: Readonly<Record<CountryCode, CountryPack>> = Object.
   ID: countryPackSchema.parse(ID_PACK),
   IN: countryPackSchema.parse(IN_PACK),
   JP: countryPackSchema.parse(JP_PACK),
+  KG: countryPackSchema.parse(KG_PACK),
   KZ: countryPackSchema.parse(KZ_PACK),
   PK: countryPackSchema.parse(PK_PACK),
   RU: countryPackSchema.parse(RU_PACK),

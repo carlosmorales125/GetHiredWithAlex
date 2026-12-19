@@ -508,3 +508,26 @@ describe('jobCountryOf, Russia, Belarus, Kazakhstan and Kyrgyzstan', () => {
     expect(of('Berlin, Germany')).toBe('DE');
   });
 });
+
+describe('jobCountryOf, fix round 1 (Russia and neighbours)', () => {
+  it('does not recurse forever on Ukrainian names the strip cannot see', () => {
+    expect(of('ＫＹＩＶ')).toBe('UA');
+    expect(of('Kyiv'.repeat(1) + ' Kyiv'.repeat(20000))).toBe('UA');
+    expect(of('Kyiv-Kyiv/Kyiv (Kyiv)')).toBe('UA');
+    expect(of('Ky.iv')).toBeNull();
+    expect(of('ＫＹＩＶ, Москва')).toBeNull();
+    expect(of('Ｄonetsk')).toBeNull();
+  });
+  it('lets an explicit other country beat the city list', () => {
+    expect(of('Kazan, Turkey')).toBe('TR');
+    expect(of('Samara, Kazakhstan')).toBe('KZ');
+  });
+  it('reads a spelled-out US state beside a Ukrainian or disputed name', () => {
+    expect(of('Odessa, Texas')).toBe('US');
+    expect(of('Donetsk, Texas')).toBe('US');
+  });
+  it('reads the Kyrgyz Republic', () => {
+    expect(of('Kyrgyz Republic')).toBe('KG');
+    expect(of('Bishkek, Kyrgyz Republic')).toBe('KG');
+  });
+});

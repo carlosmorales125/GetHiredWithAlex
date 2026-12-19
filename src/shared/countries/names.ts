@@ -28,6 +28,8 @@ const SHORT_FORMS: Record<string, CountryCode> = {
   kazakhstan: 'KZ',
   казахстан: 'KZ',
   kyrgyzstan: 'KG',
+  'kyrgyz republic': 'KG',
+  turkey: 'TR',
   кыргызстан: 'KG',
   киргизия: 'KG',
   vietnam: 'VN',

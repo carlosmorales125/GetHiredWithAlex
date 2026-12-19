@@ -737,6 +737,60 @@ const US_STATES = new Set(
   ),
 );
 
+const US_STATE_NAMES = new Set(
+  [
+    'Alabama',
+    'Alaska',
+    'Arizona',
+    'Arkansas',
+    'California',
+    'Colorado',
+    'Connecticut',
+    'Delaware',
+    'Florida',
+    'Hawaii',
+    'Idaho',
+    'Illinois',
+    'Indiana',
+    'Iowa',
+    'Kansas',
+    'Kentucky',
+    'Louisiana',
+    'Maine',
+    'Maryland',
+    'Massachusetts',
+    'Michigan',
+    'Minnesota',
+    'Mississippi',
+    'Missouri',
+    'Montana',
+    'Nebraska',
+    'Nevada',
+    'New Hampshire',
+    'New Jersey',
+    'New Mexico',
+    'New York',
+    'North Carolina',
+    'North Dakota',
+    'Ohio',
+    'Oklahoma',
+    'Oregon',
+    'Pennsylvania',
+    'Rhode Island',
+    'South Carolina',
+    'South Dakota',
+    'Tennessee',
+    'Texas',
+    'Utah',
+    'Vermont',
+    'Virginia',
+    'Washington',
+    'West Virginia',
+    'Wisconsin',
+    'Wyoming',
+  ].map(normalize),
+);
+
 /**
  * State abbreviations of countries that also write a place with a comma and a short code, such as
  * "Mumbai, MH". Used only after an earlier part of the location is a place of that country.
@@ -965,6 +1019,15 @@ function fromStateCode(location: string): CountryCode | null {
     : null;
 }
 
+/** A spelled-out US state after a comma: "Odessa, Texas". Georgia is left out (the country's name too). */
+function fromStateName(location: string): CountryCode | null {
+  return parts(location).some(
+    ({ text, afterComma }) => afterComma && US_STATE_NAMES.has(normalize(text)),
+  )
+    ? 'US'
+    : null;
+}
+
 /** Whether a text is a place of a country: its region, well-known city, or a listed place. */
 function isPlaceOf(text: string, country: CountryCode): boolean {
   if (fromRegion(text, true) === country) return true;
@@ -1087,26 +1150,35 @@ function fromHost(url: string): CountryCode | null {
  * work-mode words ("Remote", "Hybrid"), goes on to the site's country domain, the language of its
  * form, and last the user's own country.
  */
-export function jobCountryOf(input: {
+export function jobCountryOf(input: JobCountryInput): CountryCode | null {
+  const text = normalize(input.location);
+  if (NOT_MAINLAND.test(text)) return null;
+  // Only a US state after a comma ("Odessa, TX", "Odessa, Texas") overrides: the US town.
+  if (DISPUTED.test(text)) return fromStateCode(input.location) ?? fromStateName(input.location);
+  if (UKRAINE.test(text)) {
+    const state = fromStateCode(input.location) ?? fromStateName(input.location);
+    if (state) return state;
+    // A Ukrainian place beside a place of another country ("Moscow or Kyiv") is unknown. The rest
+    // is read by `placeOf`, which never looks for Ukraine again, so this can't recurse.
+    const rest = input.location.normalize('NFKC').replace(new RegExp(UKRAINE.source, 'giu'), ' ');
+    const other =
+      normalize(rest).replace(WORK_MODE, ' ').trim() === ''
+        ? null
+        : placeOf({ ...input, location: rest, url: '', home: null });
+    return other && other !== 'UA' ? null : 'UA';
+  }
+  return placeOf(input);
+}
+
+interface JobCountryInput {
   location: string;
   url: string;
   formLanguage: LanguageCode;
   home: CountryCode | null;
-}): CountryCode | null {
-  if (NOT_MAINLAND.test(normalize(input.location))) return null;
-  // Only a US state code after a comma ("Odessa, TX") overrides: it is the US town, not the city.
-  if (DISPUTED.test(normalize(input.location))) return fromStateCode(input.location);
-  if (UKRAINE.test(normalize(input.location))) {
-    const state = fromStateCode(input.location);
-    if (state) return state;
-    // A Ukrainian place beside a place of another country ("Moscow or Kyiv") is unknown.
-    const rest = input.location.replace(new RegExp(UKRAINE.source, 'giu'), ' ');
-    const other =
-      normalize(rest).replace(WORK_MODE, ' ').trim() === ''
-        ? null
-        : jobCountryOf({ ...input, location: rest, url: '', home: null });
-    return other && other !== 'UA' ? null : 'UA';
-  }
+}
+
+/** The country of a location with no Ukrainian or disputed place in it. */
+function placeOf(input: JobCountryInput): CountryCode | null {
   const countries = LANGUAGE_COUNTRIES[input.formLanguage] ?? [];
   const brazilHint =
     fromHost(input.url) === 'BR' || (countries.length === 1 && countries[0] === 'BR');

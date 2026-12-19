@@ -348,6 +348,58 @@ const singaporeanJob = JSON.stringify({
 });
 
 /**
+ * Someone living in Moscow whose registration (прописка) is in Kazan, with a patronymic. The
+ * registered address comes first in Your details, so a field that took the first address would
+ * show the mix-up; the name order shows in ФИО.
+ */
+const russianProfile = [
+  {
+    kind: 'person',
+    data: { firstName: 'Иван', lastName: 'Иванов', middleName: 'Иванович' },
+  },
+  { kind: 'email', data: { address: 'ivan.ivanov@example.com', primary: true } },
+  { kind: 'phone', data: { number: '+7 912 345-67-89', primary: true } },
+  {
+    kind: 'address',
+    data: {
+      street: 'ул. Ленина',
+      number: '12',
+      building: 'корп. 3',
+      unit: '45',
+      city: 'Казань',
+      region: 'Республика Татарстан',
+      postalCode: '420111',
+      country: 'RU',
+      registered: true,
+    },
+  },
+  {
+    kind: 'address',
+    data: {
+      street: 'ул. Тверская',
+      number: '7',
+      building: 'стр. 2',
+      unit: '15',
+      city: 'Москва',
+      region: 'Москва',
+      postalCode: '125009',
+      country: 'RU',
+    },
+  },
+  {
+    kind: 'availability',
+    data: { salaryAmount: 250000, salaryCurrency: 'RUB', salaryPeriod: 'month' },
+  },
+  { kind: 'eeo', data: { gender: 'male', ethnicity: 'white' } },
+];
+
+const russianJob = JSON.stringify({
+  ...JSON.parse(acmeJob),
+  company: 'Acme Russia',
+  location: 'Moscow',
+});
+
+/**
  * The stand-in model's answer when Alex asks what fields its code can't place ask for
  * (`classify_fields`): "Handphone" is the person's own phone, anything else unsure.
  */
@@ -404,6 +456,7 @@ const pakistan = { profile: pakistaniProfile, job: pakistaniJob, code: 'pk' };
 const bangladesh = { profile: bangladeshiProfile, job: bangladeshiJob, code: 'bd' };
 const china = { profile: chineseProfile, job: chineseJob, code: 'cn' };
 const singapore = { profile: singaporeanProfile, job: singaporeanJob, code: 'sg' };
+const russia = { profile: russianProfile, job: russianJob, code: 'ru' };
 
 test.describe('Japan', () => {
   test('fills a Japanese form and leaves ID and sensitive fields', async ({ launch }) => {
@@ -1225,5 +1278,94 @@ test.describe('Singapore', () => {
     for (const value of ['weiming.tan@example.com', '9123 4567', '91234567', 'Tampines']) {
       expect(sent).not.toContain(value);
     }
+  });
+});
+
+test.describe('Russia', () => {
+  test('fills ФИО with the patronymic, the registration and actual addresses apart, and leaves ID and sensitive fields', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    // Russian resumes often hold a photo and date of birth: the review says so, and Alex leaves
+    // them out.
+    await documentsApproved(page, russia, async () => {
+      await expect(page.getByTestId('country-conventions')).toHaveText(
+        'Written for a job in Russia. If employers there expect a photo or date of birth, add ' +
+          'them yourself; Alex leaves them out.',
+      );
+    });
+    const before = models.chats.length;
+    const apply = page.getByRole('region', { name: 'Apply' });
+    await apply.getByRole('button', { name: 'Apply for this job' }).click();
+    await apply.getByRole('button', { name: 'Fill it for me' }).click();
+
+    await expect(apply).toContainText('Alex stopped before sending.', { timeout: 120_000 });
+    const table = apply.getByRole('table');
+    for (const value of [
+      'Иванов Иван Иванович',
+      'ivan.ivanov@example.com',
+      'ул. Тверская',
+      '125009',
+      'стр. 2',
+      'ул. Ленина',
+      '250000',
+    ]) {
+      await expect(table).toContainText(value);
+    }
+    const yourself = apply.getByRole('list', { name: 'Fill these in yourself before you send' });
+    await expect(yourself.getByRole('listitem')).toHaveText([
+      'СНИЛС',
+      'ИНН',
+      'Серия и номер паспорта',
+      'Дата рождения',
+      'Гражданство',
+      'Семейное положение',
+      'Наличие судимости',
+    ]);
+    for (const theme of ['light', 'dark'] as const) {
+      await showTheme(page, theme);
+      expect(await violationsOn(page), theme).toEqual([]);
+    }
+    await page.evaluate(() => window.api.settings.set({ ui_language: 'ar' }));
+    await expect.poll(() => page.evaluate(() => document.documentElement.dir)).toBe('rtl');
+    await expect(
+      page.getByRole('main').getByRole('listitem').filter({ hasText: 'СНИЛС' }),
+    ).toBeVisible();
+    for (const theme of ['light', 'dark'] as const) {
+      await showTheme(page, theme);
+      expect(await violationsOn(page), `${theme}, right to left`).toEqual([]);
+    }
+
+    // What the form in the browser holds: ФИО family name first with the patronymic, the
+    // patronymic on its own, where the person lives in its parts, the registration address only
+    // from the address marked registered, the pay wanted, and nothing for the person's own.
+    await expect.poll(() => site.state.forms.ru.registration).toContain('ул. Ленина');
+    expect(site.state.forms.ru).toMatchObject({
+      fio: 'Иванов Иван Иванович',
+      otchestvo: 'Иванович',
+      email: 'ivan.ivanov@example.com',
+      index: '125009',
+      city: 'Москва',
+      street: 'ул. Тверская',
+      house: '7',
+      building: 'стр. 2',
+      flat: '15',
+      salary: '250000',
+      snils: '',
+      inn: '',
+      passport: '',
+      dob: '',
+      citizenship: '',
+      marital: '',
+      record: '',
+    });
+    expect(site.state.forms.ru.registration).toContain('Казань');
+    expect(site.state.forms.ru.registration).toContain('420111');
+    expect(site.state.forms.ru.registration).not.toContain('Тверская');
+    expect(site.state.forms.ru.mobile?.replace(/\D/g, '')).toContain('9123456789');
+    expect(site.state.submitted).toBe(false);
+    // Nothing was drafted, so no model saw the form.
+    expect(models.chats.length - before).toBe(0);
   });
 });

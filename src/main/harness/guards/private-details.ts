@@ -1100,14 +1100,20 @@ function ownCountryPhone(
       // Germany's area codes and numbers are so many lengths that another country's whole ID
       // number can look like one ("050312 500008", an ИИН; "079203 012345", a CCCD): those stay
       // IDs. A German mobile (015x, 016x, 017x) is the phone the field asks for, though every
-      // one of twelve digits is also shaped like a CCCD (province 015 to 017).
+      // one of twelve digits is also shaped like a CCCD (province 015 to 017). Never when the
+      // question names an ID too ("Telefon oder Ausweisnummer").
       !(
         country === COUNTRY_PHONES.DE &&
-        !DE_MOBILE.test(run.digits) &&
-        wholeIdOfAnotherPack(run, value)
+        (namesAnId(question) || (!DE_MOBILE.test(run.digits) && wholeIdOfAnotherPack(run, value)))
       ),
   );
 }
+
+/** Whether a text names an ID number of any pack ("ИИН", "CCCD", "Ausweis", "Steuer-ID"). */
+const GERMAN_ID_WORD =
+  /(?<![\p{L}\p{N}])(?:steuer\p{L}*|\p{L}*identifikationsnummer|\p{L}*versicherungsnummer|sv-nr|idnr)(?![\p{L}\p{N}])/iu;
+const namesAnId = (text: string) =>
+  ID_WORD.test(text) || DOCUMENT_LABEL.test(text) || GERMAN_ID_WORD.test(text);
 
 /** A German mobile, with its trunk 0 or after 49. */
 const DE_MOBILE = /^(?:49|0)1(?:5\d{9}|[67]\d{8,9})$/;
@@ -1781,11 +1787,12 @@ const NRIC_SEPARATED =
 const holdsNric = (value: string) => NRIC.test(value) || NRIC_SEPARATED.test(value);
 
 /**
- * The start of an IBAN and what may follow: a country's two capital letters, two check digits and
- * up to 30 capital letters or digits, whole or in groups ("DE89 3704 0044 0532 0130 00"). It may
- * run on into a following word or number ("… 32 BIC ABNANL2A"), so `holdsIban` cuts it.
+ * The start of an IBAN and what may follow: a country's two letters, two check digits and up to 30
+ * letters or digits, whole or in groups ("DE89 3704 0044 0532 0130 00"), in any case. It may run
+ * on into a following word or number ("… 32 BIC ABNANL2A", "…4300bitte"), so `holdsIban` cuts
+ * it.
  */
-const IBAN = /(?<![\p{L}\p{N}])[A-Z]{2}\d{2}(?: ?[A-Z0-9]){11,30}/gu;
+const IBAN = /(?<![\p{L}\p{N}])[A-Za-z]{2}\d{2}(?: ?[A-Za-z0-9]){11,30}/gu;
 
 /**
  * Each country's IBAN length (ISO 13616, as SWIFT's IBAN registry lists them), from the table in
@@ -1822,18 +1829,24 @@ function ibanValid(iban: string): boolean {
  * read by every other check.
  */
 function holdsIban(value: string): boolean {
-  return [...value.matchAll(IBAN)].some(({ 0: found, index }) => {
+  return [...value.matchAll(IBAN)].some(({ 0: match, index }) => {
+    const found = match.toUpperCase();
     const known = IBAN_LENGTHS.get(found.slice(0, 2));
+    // In lower case only a listed country's IBAN counts, at its exact length.
+    if (!known && /[a-z]/.test(match)) return false;
     let length = 0;
-    // Each prefix of the match that ends where a word or group ends and has the country's length
-    // (any from 15 to 34 for a country not listed).
+    // Each prefix of the match with the country's length, even with a word glued on after it
+    // ("…4300bitte"); for a country not listed, each from 15 to 34 that ends where a word or
+    // group ends.
     for (let end = 1; end <= found.length; end++) {
       if (found[end - 1] === ' ') continue;
       length++;
-      const next = value[index + end] ?? '';
-      if (/[\p{L}\p{N}]/u.test(next)) continue;
-      if (known ? length === known : length >= 15 && length <= 34)
-        if (ibanValid(found.slice(0, end))) return true;
+      if (known) {
+        if (length === known) return ibanValid(found.slice(0, end));
+        continue;
+      }
+      if (/[\p{L}\p{N}]/u.test(value[index + end] ?? '')) continue;
+      if (length >= 15 && length <= 34 && ibanValid(found.slice(0, end))) return true;
     }
     return false;
   });

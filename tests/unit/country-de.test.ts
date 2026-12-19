@@ -592,6 +592,16 @@ describe('German ID numbers by their shape (Review Focus 2)', () => {
       expect(never(answer, 'Anything', ['DE']), answer).toBe(true);
       expect(never(answer), answer).toBe(true);
     }
+    // Never when an ID's name comes before the number, or the question names one.
+    for (const answer of ['ИИН 0503 12500008', 'ИИН: 0221 12345678', 'CCCD 0221 12345678'])
+      expect(never(answer, 'Telefon', ['DE']), answer).toBe(true);
+    for (const question of [
+      'Telefon oder Ausweisnummer',
+      'Phone or ID number',
+      'Telefon / Steuer-ID',
+      'Phone (ИИН)',
+    ])
+      expect(never('0221 12345678', question, ['DE']), question).toBe(true);
   });
 
   it('never lets a card off after +, but a German mobile is a phone there', () => {
@@ -670,6 +680,30 @@ describe('German ID numbers by their shape (Review Focus 2)', () => {
       'IBAN: FR14 2004 1010 0505 0001 3M02 606 merci',
     ])
       expect(never(answer), answer).toBe(true);
+  });
+
+  it('refuses a valid IBAN in lower case, or with a word glued on after it', () => {
+    for (const answer of [
+      'nl91abna0417164300',
+      'gb82 west 1234 5698 7654 32 please',
+      'de89 3704 0044 0532 0130 00',
+      'de89370400440532013000',
+      'NL91ABNA0417164300bitte',
+      'iban: nl91abna0417164300bitte',
+    ])
+      for (const countries of [[], ['DE']])
+        expect(never(answer, 'Anything', countries), answer).toBe(true);
+  });
+
+  it('never refuses lower-case codes and words shaped like an IBAN that fail its check', () => {
+    for (const answer of [
+      'de12abcdefghijk',
+      'de12 abcd efgh ijkl mnop qr',
+      'ab12cdefghijklmnop',
+      'my order is xy12abcdefghijklmn thanks',
+      'nl92abna0417164300',
+    ])
+      expect(never(answer), answer).toBe(false);
   });
 
   it('still refuses an ID or card number inside IBAN-like text', () => {

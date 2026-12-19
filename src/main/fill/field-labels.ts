@@ -1284,6 +1284,16 @@ const PERMANENT_WORDS: Partial<Record<LanguageCode, readonly string[]>> = {
   ur: ['مستقل'],
   bn: ['স্থায়ী'],
 };
+/**
+ * Other words for the registration address, only where the job country's forms ask for one
+ * (`address.registered`): "City of registration", "Street (registration)", "Address as per
+ * passport", "Адрес (как в паспорте)", since a Russian passport holds the registration stamp.
+ * Elsewhere a "registration" or a passport may be anything.
+ */
+const REGISTRATION_WORDS: Partial<Record<LanguageCode, readonly string[]>> = {
+  en: ['registration', 'as per passport', 'as in passport', 'as in the passport'],
+  ru: ['как в паспорте', 'по паспорту'],
+};
 const holdsAnyOf = (
   text: string,
   language: LanguageCode,
@@ -1294,7 +1304,9 @@ const holdsAnyOf = (
     .some((word) => holds(text, normalizeLabel(word)));
 const asksRegistered = (text: string, language: LanguageCode, permanentToo = true) =>
   holdsAnyOf(text, language, REGISTERED_WORDS) ||
-  (permanentToo && holdsAnyOf(text, language, PERMANENT_WORDS));
+  (permanentToo &&
+    (holdsAnyOf(text, language, PERMANENT_WORDS) ||
+      holdsAnyOf(text, language, REGISTRATION_WORDS)));
 
 /**
  * Whether a field asks about the address on the ID card or residence record ("Kota sesuai KTP",

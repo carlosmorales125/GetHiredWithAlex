@@ -506,6 +506,31 @@ describe('addresses on Russian forms', () => {
     expect(fill({ label: 'Город регистрации', type: 'text' }, both)).toBe('Казань');
   });
 
+  it('reads other wordings of the registration address, in English and Russian', () => {
+    const en = withItems([...others, ivan, home, registered], 'en', 'RU');
+    expect(fill({ label: 'City of registration', type: 'text' }, en)).toBe('Казань');
+    expect(fill({ label: 'Street (registration)', type: 'text' }, en)).toEqual(
+      expect.stringContaining('Ленина'),
+    );
+    for (const [label, profile] of [
+      ['Address as per passport', en],
+      ['Registration address', en],
+      ['Адрес (как в паспорте)', both],
+      ['Адрес по паспорту', both],
+    ] as const) {
+      const value = fill({ label, type: 'text' }, profile);
+      expect(value, label).toEqual(expect.stringContaining('Ленина'));
+      expect(value, label).not.toEqual(expect.stringContaining('Тверская'));
+    }
+    // US forms are unchanged: these are the home address there.
+    const us = withItems([...others, ivan, home, registered], 'en', 'US');
+    expect(fill({ label: 'City of registration', type: 'text' }, us)).toBe('Москва');
+    expect(fill({ label: 'Address as per passport', type: 'text' }, us)).toEqual(
+      expect.stringContaining('Тверская'),
+    );
+    expect(asksRegisteredAddress('Street (registration)', 'en', false)).toBe(false);
+  });
+
   it('writes the house number, building and flat into a one-line address', () => {
     const value = fill({ label: 'Адрес проживания', type: 'text' }, withItems([...others, home]));
     expect(value).toEqual(expect.stringContaining('7'));

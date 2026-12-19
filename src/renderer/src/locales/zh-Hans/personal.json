@@ -157,6 +157,7 @@
   "field": {
     "person": {
       "firstName": "名",
+      "middleName": "中间名或父称",
       "lastName": "姓",
       "firstNameReading": "名（发音）",
       "lastNameReading": "姓（发音）",
@@ -175,6 +176,7 @@
     "address": {
       "street": "街道地址",
       "number": "门牌号",
+      "building": "楼栋（korpus 或 stroenie）",
       "unit": "公寓、楼层等",
       "area": {
         "neighborhood": "街区",

@@ -2,13 +2,14 @@ import type { LanguageCode } from '@shared/languages';
 import { COUNTRY_PACKS, type CountryCode, type CountryPack } from '@shared/countries';
 import { familyFirst, orderedName, toHiragana, toKatakana } from '@shared/countries/person-name';
 import { ADDRESS_COUNTRIES, addressLayout } from '@shared/countries/address';
-import { addressLine, streetAndNumber } from '@shared/countries/address-line';
+import { addressLine, houseNumber, streetAndNumber } from '@shared/countries/address-line';
 import { countryName } from '@shared/countries/home';
 import { countryCodeOf } from '@shared/countries/names';
 import type { PersonalData, PersonalItem, PersonalKind, SavedAnswer } from '@shared/personal';
 import { normalizeQuestion } from '../services/answer-bank-service';
 import { yearsFromJobs, YEARS_RULE } from '../personal/years';
 import {
+  asksInitial,
   asksLatinName,
   asksNumberToo,
   asksRegisteredAddress,
@@ -101,16 +102,17 @@ export interface Profile {
 /** The parts of an address a page asks for in fields of their own. */
 export interface PageParts {
   streetNumber: boolean;
+  /** The building (корпус, строение); a page without the field reads it as false. */
+  building?: boolean;
   unit: boolean;
 }
 
 /** Every way a page may ask for the parts of an address, for checking a value without the page. */
-export const ALL_PAGE_PARTS: readonly PageParts[] = [
-  { streetNumber: false, unit: false },
-  { streetNumber: true, unit: false },
-  { streetNumber: false, unit: true },
-  { streetNumber: true, unit: true },
-];
+export const ALL_PAGE_PARTS: readonly PageParts[] = [false, true].flatMap((streetNumber) =>
+  [false, true].flatMap((building) =>
+    [false, true].map((unit) => ({ streetNumber, building, unit })),
+  ),
+);
 
 type Of<K extends PersonalKind> = PersonalItem & { data: PersonalData<K> };
 type YesNo = 'yes' | 'no';
@@ -224,7 +226,9 @@ function streetLine(
   if (namesHouseNumber(label, language)) return streetAndNumber(address);
   const whole = asksWholeAddress(label) || asksNumberToo(label, language);
   if (!whole || !address.number.trim()) return address.street;
-  const line = page?.streetNumber ? address.street.trim() : streetAndNumber(address);
+  const line = page?.streetNumber
+    ? address.street.trim()
+    : streetAndNumber(page?.building ? { ...address, building: '' } : address);
   const unit = page?.unit ? '' : address.unit.trim();
   const joiner = countryCodeOf(address.country) === 'JP' ? ' ' : ', ';
   return [line, unit].filter(Boolean).join(joiner);
@@ -234,6 +238,7 @@ function streetLine(
 const ADDRESS_PART_FIELDS: ReadonlySet<FieldKey> = new Set([
   'street',
   'streetNumber',
+  'building',
   'unit',
   'area',
   'city',
@@ -285,7 +290,14 @@ function lookUp(
       return text(nameIn(person?.data.firstName), person);
     case 'lastName':
       return text(nameIn(person?.data.lastName), person);
+    case 'middleName': {
+      // "Middle initial", "M.I.": its first letter only.
+      const middle = person?.data.middleName.trim() ?? '';
+      return text(nameIn(asksInitial(label) ? [...middle].slice(0, 1).join('') : middle), person);
+    }
     case 'fullName':
+      // The whole name, with the middle name or patronymic: "Иванов Иван Иванович" (ФИО),
+      // "Jane Marie Doe".
       return text(
         nameIn(
           orderedName(
@@ -293,6 +305,7 @@ function lookUp(
             person?.data.lastName ?? '',
             namesFamilyFirst(),
             language,
+            person?.data.middleName ?? '',
           ),
         ),
         person,
@@ -330,7 +343,13 @@ function lookUp(
         : null;
     // Only from their own fields: a number is never taken out of the street.
     case 'streetNumber':
-      return text(address?.data.number, address);
+      // With the building, unless the page asks for it in a field of its own: "12, корп. 3".
+      return text(
+        profile.page?.building ? address?.data.number : address && houseNumber(address.data),
+        address,
+      );
+    case 'building':
+      return text(address?.data.building, address);
     case 'unit':
       return text(address?.data.unit, address);
     case 'registeredAddress': {
@@ -431,7 +450,17 @@ const NOW_OR_BEFORE: Record<LanguageCode, readonly string[]> = {
   'pt-PT': ['atual', 'actual', 'anterior', 'último'],
   id: ['saat ini', 'sekarang', 'terakhir'],
   vi: ['hiện tại', 'hiện nay', 'trước đây'],
-  ru: ['текущая', 'текущий', 'текущей', 'нынешняя', 'предыдущая', 'последняя'],
+  ru: [
+    'текущая',
+    'текущий',
+    'текущей',
+    'нынешняя',
+    'предыдущая',
+    'последняя',
+    'последнем',
+    'предыдущем',
+    'прежняя',
+  ],
   ar: ['الحالي', 'الحالية', 'السابق', 'السابقة', 'الأخير'],
   arz: ['الحالي', 'الحالية', 'السابق', 'السابقة', 'الأخير'],
   ur: ['موجودہ', 'حالیہ', 'سابقہ', 'پچھلی'],

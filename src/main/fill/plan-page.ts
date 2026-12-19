@@ -202,7 +202,11 @@ export function planPage(input: {
     bank: bankFor(setup.answers, setup.company),
     language: setup.language,
     jobCountry,
-    page: { streetNumber: keys.has('streetNumber'), unit: keys.has('unit') },
+    page: {
+      streetNumber: keys.has('streetNumber'),
+      building: keys.has('building'),
+      unit: keys.has('unit'),
+    },
   };
 
   for (const field of page.fields.map(asAsked)) {

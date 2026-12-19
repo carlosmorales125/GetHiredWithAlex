@@ -29,6 +29,8 @@ const choice = (key: string, values: readonly string[], options = key): FieldSpe
 export const FIELD_SPECS: Record<PersonalKind, FieldSpec[]> = {
   person: [
     { key: 'firstName', type: 'text' },
+    // Optional, for everyone: a middle name, or a patronymic (отчество) in ФИО.
+    { key: 'middleName', type: 'text' },
     { key: 'lastName', type: 'text' },
     // Shown only where names are read aloud from their own letters (`NAME_READINGS`).
     { key: 'firstNameReading', type: 'text' },
@@ -49,6 +51,7 @@ export const FIELD_SPECS: Record<PersonalKind, FieldSpec[]> = {
   address: [
     { key: 'street', type: 'text' },
     { key: 'number', type: 'text' },
+    { key: 'building', type: 'text' },
     { key: 'unit', type: 'text' },
     { key: 'area', type: 'text' },
     { key: 'city', type: 'text' },

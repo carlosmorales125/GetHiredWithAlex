@@ -66,7 +66,8 @@ const filledText = (value: unknown) => typeof value === 'string' && value.trim()
 /**
  * An address as its country writes it: the fields and their order come from the country's own
  * layout. A field the layout leaves out keeps what was saved in it. The house number and the
- * complement show where the address's country asks for them apart from the street (Brazil), and
+ * complement show where the address's country asks for them apart from the street (Brazil), the
+ * building (корпус, строение) where it asks for that too (Russia), and
  * "the address on my ID card" where the home country's forms ask for it; each also shows when it
  * held something as the editor opened, so emptying it while typing doesn't take it away.
  */
@@ -79,12 +80,14 @@ function AddressFields(props: {
   const { homeCountry } = useAppearance();
   const [filledBefore] = useState(() => ({
     parts: ADDRESS_PARTS.some((key) => filledText(props.data[key])),
+    building: filledText(props.data.building),
     registered: props.data.registered === true,
   }));
   const country = typeof props.data.country === 'string' ? props.data.country : '';
   const code = countryCodeOf(country) ?? homeCountry ?? '';
   const layout = addressLayout(code);
   const parts = filledBefore.parts || packFor(code)?.address.splitNumber === true;
+  const building = filledBefore.building || packFor(code)?.address.building === true;
   const registered =
     props.registeredMark &&
     (filledBefore.registered ||
@@ -99,7 +102,9 @@ function AddressFields(props: {
   };
   // The street's row gets the house number, and the complement comes right after it.
   const rows = layout.rows.flatMap((row): string[][] =>
-    parts && row.includes('street') ? [[...row, 'number'], ['unit']] : [row],
+    parts && row.includes('street')
+      ? [[...row, 'number', ...(building ? ['building'] : [])], ['unit']]
+      : [row],
   );
   return (
     <div className="mt-3 grid gap-4">

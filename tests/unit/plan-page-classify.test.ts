@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { DEFAULT_AGENT_LIMITS, type FillSetup } from '@shared/apply';
 import { MODEL_KEYS } from '../../src/main/fill/field-labels';
+import { prompts } from '../../src/main/harness/prompts';
 import { planPage, questionKey, type PageState } from '../../src/main/fill/plan-page';
 import { checkFill, type Fill } from '../../src/main/harness/guards/fill';
 import type { Control } from '../../src/main/harness/guards/submit';
@@ -68,6 +69,13 @@ describe('fields code cannot place', () => {
     expect(MODEL_KEYS).not.toContain('registeredAddress');
     expect(MODEL_KEYS).not.toContain('gender');
     expect(MODEL_KEYS).not.toContain('salary');
+    // The middle name or patronymic and the building (корпус) are the person's own too.
+    expect(MODEL_KEYS).toContain('middleName');
+    expect(MODEL_KEYS).toContain('building');
+  });
+
+  it('names every key a model may answer in the classify prompt', () => {
+    for (const key of MODEL_KEYS) expect(prompts.classifyFields.text, key).toContain(`"${key}"`);
   });
 
   it('asks the model to place an unknown "Handphone", once', () => {

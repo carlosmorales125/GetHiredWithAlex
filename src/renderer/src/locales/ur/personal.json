@@ -157,6 +157,7 @@
   "field": {
     "person": {
       "firstName": "پہلا نام",
+      "middleName": "درمیانی نام یا ولدیت",
       "lastName": "آخری نام",
       "firstNameReading": "پہلا نام (تلفظ)",
       "lastNameReading": "آخری نام (تلفظ)",
@@ -175,6 +176,7 @@
     "address": {
       "street": "گلی کا پتہ",
       "number": "مکان نمبر",
+      "building": "عمارت (korpus یا stroenie)",
       "unit": "اپارٹمنٹ، منزل وغیرہ",
       "area": {
         "neighborhood": "محلہ",

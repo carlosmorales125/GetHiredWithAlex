@@ -7,6 +7,8 @@ export interface AddressParts {
   street: string;
   /** The house number, where the country writes it apart from the street (Brazil). */
   number: string;
+  /** The building within the house number (корпус, строение), where forms ask for it apart. */
+  building?: string;
   /** The apartment, suite or building (Complemento, 建物名・部屋番号). */
   unit: string;
   area: string;
@@ -51,13 +53,23 @@ const NO_COMMAS: ReadonlySet<CountryCode> = new Set(['JP']);
  * The street with its house number, in the order the address's country writes them: "18 Magnolia
  * Lane", "Rua das Flores, 123". The street alone when no number is kept apart from it.
  */
-export function streetAndNumber(address: Pick<AddressParts, 'street' | 'number' | 'country'>) {
+export function streetAndNumber(
+  address: Pick<AddressParts, 'street' | 'number' | 'building' | 'country'>,
+) {
   const country = countryCodeOf(address.country) ?? '';
   const street = address.street.trim();
-  const number = address.number.trim();
+  const number = houseNumber(address);
   return NUMBER_FIRST.has(country)
     ? [number, street].filter(Boolean).join(' ')
     : [street, number].filter(Boolean).join(NO_COMMAS.has(country) ? ' ' : ', ');
+}
+
+/**
+ * The house number with its building, as written after it ("12, корп. 3"); the number alone when
+ * no building is kept apart.
+ */
+export function houseNumber(address: Pick<AddressParts, 'number' | 'building'>): string {
+  return [address.number.trim(), (address.building ?? '').trim()].filter(Boolean).join(', ');
 }
 
 /** One line of the format: the text before each field, and the field. */

@@ -40,6 +40,8 @@ export const countryPackSchema = z.object({
     splitNumber: z.boolean(),
     /** Forms ask for the address as registered (a residence record), not where the person lives. */
     registered: z.boolean(),
+    /** Forms ask for the building (корпус, строение) apart from the house number. */
+    building: z.boolean().optional(),
   }),
   resume: z.object({
     photo: z.enum(['expected', 'common', 'avoid']),

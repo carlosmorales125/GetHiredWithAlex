@@ -4,6 +4,7 @@ import type { LanguageCode } from '@shared/languages';
 export const FIELD_KEYS = [
   'firstName',
   'lastName',
+  'middleName',
   'fullName',
   'firstNameReading',
   'lastNameReading',
@@ -13,6 +14,7 @@ export const FIELD_KEYS = [
   'phone',
   'street',
   'streetNumber',
+  'building',
   'unit',
   'registeredAddress',
   'city',
@@ -50,10 +52,11 @@ type ReadingKey = (typeof READING_KEYS)[number];
 
 /**
  * The parts of an address some countries' forms ask for on their own: the house number and the
- * complement (Brazil, Japan), and the address as registered (Indonesia, Vietnam, Pakistan). English and the
- * languages of those countries have labels.
+ * complement (Brazil, Japan), the building (Russia's корпус and строение), and the address as
+ * registered (Indonesia, Vietnam, Pakistan). English and the languages of those countries have
+ * labels.
  */
-export const ADDRESS_PART_KEYS = ['streetNumber', 'unit', 'registeredAddress'] as const;
+export const ADDRESS_PART_KEYS = ['streetNumber', 'building', 'unit', 'registeredAddress'] as const;
 type AddressPartKey = (typeof ADDRESS_PART_KEYS)[number];
 type OptionalKey = ReadingKey | AddressPartKey;
 
@@ -68,6 +71,8 @@ type Labels = Record<Exclude<FieldKey, OptionalKey>, readonly string[]> &
 const en: Labels = {
   firstName: ['first name', 'given name', 'forename', 'legal first name'],
   lastName: ['last name', 'family name', 'surname', 'legal last name'],
+  // A middle name, its initial (`asksInitial`) or a patronymic.
+  middleName: ['middle name', 'middle names', 'middle initial', 'patronymic', 'patronymic name'],
   fullName: ['full name', 'name', 'your name', 'legal name'],
   firstNameReading: ['first name furigana', 'first name reading', 'first name katakana'],
   lastNameReading: [
@@ -103,6 +108,8 @@ const en: Labels = {
     'block number',
     'house no',
   ],
+  // Russia's корпус or строение, a building within the house number.
+  building: ['korpus', 'stroenie', 'korpus/stroenie'],
   // Singapore's unit: "#05-123".
   unit: [
     'address line 2',
@@ -125,6 +132,9 @@ const en: Labels = {
     'registered residence address',
     'household registration address',
     'hukou address',
+    'registration address',
+    'address of registration',
+    'propiska address',
   ],
   city: ['city', 'town'],
   area: ['neighborhood', 'suburb', 'locality'],
@@ -182,6 +192,7 @@ const en: Labels = {
 const es: Labels = {
   firstName: ['nombre', 'nombres', 'primer nombre'],
   lastName: ['apellido', 'apellidos'],
+  middleName: ['segundo nombre'],
   fullName: ['nombre completo'],
   preferredName: ['nombre preferido'],
   email: ['correo electrónico', 'correo', 'email', 'e-mail'],
@@ -218,6 +229,7 @@ const es: Labels = {
 const fr: Labels = {
   firstName: ['prénom'],
   lastName: ['nom de famille', 'nom'],
+  middleName: ['deuxième prénom', 'second prénom'],
   fullName: ['nom complet', 'prénom et nom'],
   preferredName: ["nom d'usage", 'prénom usuel'],
   email: ['e-mail', 'courriel', 'adresse e-mail', 'adresse électronique', 'email'],
@@ -254,6 +266,7 @@ const fr: Labels = {
 const de: Labels = {
   firstName: ['vorname'],
   lastName: ['nachname', 'familienname'],
+  middleName: ['zweiter vorname'],
   fullName: ['vollständiger name', 'name'],
   preferredName: ['rufname', 'bevorzugter name'],
   email: ['e-mail', 'e-mail-adresse', 'email'],
@@ -290,6 +303,7 @@ const de: Labels = {
 const ptBR: Labels = {
   firstName: ['nome', 'primeiro nome'],
   lastName: ['sobrenome', 'último nome'],
+  middleName: ['nome do meio', 'segundo nome'],
   fullName: ['nome completo'],
   // Not "nome social": a social name is a sensitive question (the Brazil pack), never filled.
   preferredName: ['nome preferido', 'como prefere ser chamado'],
@@ -335,6 +349,7 @@ const ptBR: Labels = {
 const ptPT: Labels = {
   firstName: ['nome próprio', 'primeiro nome', 'nome'],
   lastName: ['apelido', 'apelidos'],
+  middleName: ['nome do meio', 'segundo nome'],
   fullName: ['nome completo'],
   preferredName: ['nome preferido'],
   email: ['e-mail', 'correio eletrónico', 'endereço de e-mail'],
@@ -371,6 +386,7 @@ const ptPT: Labels = {
 const id: Labels = {
   firstName: ['nama depan'],
   lastName: ['nama belakang'],
+  middleName: ['nama tengah'],
   fullName: ['nama lengkap', 'nama sesuai ktp', 'nama sesuai identitas'],
   preferredName: ['nama panggilan'],
   email: ['email', 'e-mail', 'surel', 'alamat email', 'alamat surel'],
@@ -433,6 +449,7 @@ const vi: Labels = {
   // middle name, "Tên công ty" for a company's.
   firstName: ['tên riêng'],
   lastName: ['họ'],
+  middleName: ['tên đệm', 'tên lót'],
   fullName: ['họ và tên', 'họ tên', 'họ và tên đầy đủ', 'tên đầy đủ'],
   preferredName: ['tên thường gọi'],
   email: ['email', 'thư điện tử', 'địa chỉ email', 'địa chỉ thư điện tử'],
@@ -507,14 +524,39 @@ const vi: Labels = {
 const ru: Labels = {
   firstName: ['имя'],
   lastName: ['фамилия'],
-  fullName: ['фио', 'полное имя'],
+  middleName: ['отчество'],
+  // ФИО: family name, given name and patronymic, in that order (`orderedName`).
+  fullName: ['фио', 'ф и о', 'полное имя', 'фамилия имя отчество'],
   preferredName: ['предпочитаемое имя'],
-  email: ['электронная почта', 'email', 'e-mail', 'адрес электронной почты'],
-  phone: ['телефон', 'номер телефона', 'мобильный телефон'],
-  street: ['адрес', 'улица'],
-  city: ['город'],
+  email: ['электронная почта', 'email', 'e-mail', 'адрес электронной почты', 'эл почта'],
+  phone: [
+    'телефон',
+    'номер телефона',
+    'мобильный телефон',
+    'контактный телефон',
+    'сотовый телефон',
+  ],
+  // Where the person lives (фактический адрес, адрес проживания); the registration address
+  // (прописка) is `registeredAddress`.
+  street: [
+    'адрес',
+    'улица',
+    'фактический адрес',
+    'адрес проживания',
+    'адрес фактического проживания',
+  ],
+  streetNumber: ['дом', 'номер дома'],
+  building: ['корпус', 'строение', 'корпус/строение', 'корпус строение'],
+  unit: ['квартира', 'номер квартиры'],
+  registeredAddress: [
+    'адрес регистрации',
+    'адрес по прописке',
+    'адрес прописки',
+    'адрес постоянной регистрации',
+  ],
+  city: ['город', 'населённый пункт', 'населенный пункт'],
   area: ['район', 'микрорайон'],
-  region: ['регион', 'область', 'край'],
+  region: ['регион', 'область', 'край', 'регион/область', 'субъект рф'],
   postalCode: ['почтовый индекс', 'индекс'],
   country: ['страна'],
   linkedin: ['linkedin', 'профиль linkedin'],
@@ -532,7 +574,14 @@ const ru: Labels = {
   relocate: ['переезд', 'релокация', 'готовность к переезду'],
   startDate: ['дата начала работы', 'дата выхода', 'когда можете приступить'],
   noticePeriod: ['срок уведомления', 'срок предупреждения'],
-  salary: ['желаемая зарплата', 'зарплата', 'заработная плата', 'ожидаемая зарплата'],
+  salary: [
+    'желаемая зарплата',
+    'зарплата',
+    'заработная плата',
+    'ожидаемая зарплата',
+    'зарплатные ожидания',
+    'желаемый уровень дохода',
+  ],
   heardAbout: ['как вы узнали'],
   gender: ['пол'],
   ethnicity: ['этническая принадлежность', 'раса', 'национальность'],
@@ -543,6 +592,7 @@ const ru: Labels = {
 const ar: Labels = {
   firstName: ['الاسم الأول'],
   lastName: ['اسم العائلة', 'الاسم الأخير', 'الكنية'],
+  middleName: ['الاسم الأوسط'],
   fullName: ['الاسم الكامل', 'الاسم'],
   preferredName: ['الاسم المفضل'],
   email: ['البريد الإلكتروني', 'الإيميل'],
@@ -599,6 +649,7 @@ const arz: Labels = {
 const ur: Labels = {
   firstName: ['پہلا نام'],
   lastName: ['آخری نام', 'خاندانی نام'],
+  middleName: ['درمیانی نام'],
   fullName: ['پورا نام', 'نام'],
   preferredName: ['پسندیدہ نام'],
   email: ['ای میل', 'ای میل ایڈریس'],
@@ -637,6 +688,7 @@ const ur: Labels = {
 const hi: Labels = {
   firstName: ['पहला नाम'],
   lastName: ['अंतिम नाम', 'कुलनाम', 'सरनेम'],
+  middleName: ['मध्य नाम'],
   fullName: ['पूरा नाम', 'नाम'],
   preferredName: ['पसंदीदा नाम'],
   email: ['ईमेल', 'ईमेल पता', 'ई-मेल'],
@@ -673,6 +725,7 @@ const hi: Labels = {
 const mr: Labels = {
   firstName: ['पहिले नाव'],
   lastName: ['आडनाव'],
+  middleName: ['मधले नाव'],
   fullName: ['पूर्ण नाव', 'संपूर्ण नाव', 'नाव'],
   preferredName: ['पसंतीचे नाव'],
   email: ['ईमेल', 'ईमेल पत्ता', 'ई-मेल'],
@@ -709,6 +762,7 @@ const mr: Labels = {
 const bn: Labels = {
   firstName: ['প্রথম নাম'],
   lastName: ['শেষ নাম', 'পদবি'],
+  middleName: ['মধ্য নাম', 'মাঝের নাম'],
   fullName: ['পুরো নাম', 'সম্পূর্ণ নাম', 'নাম'],
   preferredName: ['পছন্দের নাম', 'ডাকনাম'],
   email: ['ইমেল', 'ইমেইল', 'ইমেল ঠিকানা'],
@@ -748,6 +802,7 @@ const bn: Labels = {
 const te: Labels = {
   firstName: ['మొదటి పేరు'],
   lastName: ['ఇంటి పేరు', 'చివరి పేరు'],
+  middleName: ['మధ్య పేరు'],
   fullName: ['పూర్తి పేరు', 'పేరు'],
   preferredName: ['ఇష్టమైన పేరు'],
   email: ['ఇమెయిల్', 'ఈమెయిల్', 'ఇమెయిల్ చిరునామా'],
@@ -784,6 +839,7 @@ const te: Labels = {
 const ja: Labels = {
   firstName: ['名', 'ファーストネーム'],
   lastName: ['姓', '苗字', '名字'],
+  middleName: ['ミドルネーム'],
   fullName: ['氏名', 'フルネーム', '名前', 'お名前'],
   firstNameReading: [
     'メイ',
@@ -840,6 +896,7 @@ const ja: Labels = {
 const zh: Labels = {
   firstName: ['名', '名字'],
   lastName: ['姓', '姓氏'],
+  middleName: ['中间名'],
   // The name in Latin letters (姓名拼音, 英文名) fills only from a name written so in Your details
   // (`asksLatinName`).
   fullName: ['姓名', '全名', '英文名', '英文姓名', '姓名拼音', '拼音姓名'],
@@ -1009,8 +1066,10 @@ const WHOLE_LABELS: Partial<Record<LanguageCode, Partial<Record<FieldKey, readon
   'pt-BR': { streetNumber: ['número', 'numero'] },
   // "Nama perusahaan", "Nama atasan" and "Nama sekolah" are the names of something else.
   id: { fullName: ['nama'] },
-  // "Tên công ty" and "Tên đệm" are something else; "Xã" alone is the commune, while "Mạng xã
-  // hội" is social media and "Bảo hiểm xã hội" social insurance.
+  // "M.I." and "MI": the middle initial, only as the whole label.
+  en: { middleName: ['m i', 'mi'] },
+  // "Tên công ty" is something else, and "Tên đệm" the middle name; "Xã" alone is the commune,
+  // while "Mạng xã hội" is social media and "Bảo hiểm xã hội" social insurance.
   vi: { firstName: ['tên'], area: ['xã'] },
 };
 const whole = Object.fromEntries(
@@ -1093,6 +1152,7 @@ const NUMBER_WORDS: Partial<Record<LanguageCode, readonly string[]>> = {
   'pt-PT': ['número', 'numero', 'número da porta'],
   id: ['nomor', 'nomor rumah'],
   vi: ['số nhà', 'số'],
+  ru: ['дом', 'номер дома'],
 };
 /**
  * Street labels that hold the house number without naming it: a Japanese 住所 line is written
@@ -1183,13 +1243,25 @@ export function asksWholeAddress(label: string): boolean {
  * whatever words come between: "Alamat lengkap sesuai KTP", "Địa chỉ theo CCCD".
  */
 const REGISTERED_WORDS: Partial<Record<LanguageCode, readonly string[]>> = {
-  en: ['registered', 'id card', 'cnic', 'nid', 'hukou', 'household registration'],
+  en: [
+    'registered',
+    'id card',
+    'cnic',
+    'nid',
+    'hukou',
+    'household registration',
+    'registration address',
+    'place of registration',
+    'propiska',
+  ],
   id: ['ktp', 'e-ktp', 'kartu identitas', 'identitas', 'kartu tanda penduduk'],
   vi: ['thường trú', 'căn cước', 'cccd', 'cmnd', 'hộ khẩu'],
   ur: ['شناختی کارڈ'],
   bn: ['এনআইডি', 'জাতীয় পরিচয়পত্র'],
   // China's hukou: 户籍 and 户口 (household registration).
   'zh-Hans': ['户籍', '户口'],
+  // Russia's registration (регистрация, прописка): "Индекс по прописке", "Город регистрации".
+  ru: ['регистрации', 'регистрация', 'по прописке', 'прописки', 'прописка'],
 };
 /**
  * "Permanent": the address on the ID card only where the job country's forms ask for one
@@ -1241,17 +1313,32 @@ export function asksCardAddress(label: string, language: LanguageCode = 'en'): b
 }
 
 /**
- * Words that ask for a name in Latin letters: pinyin (姓名拼音) or an English name (英文名,
- * "English name").
+ * Words that ask for a name in Latin letters: pinyin (姓名拼音), an English name (英文名,
+ * "English name"), or a name in Latin letters on a Russian form ("ФИО латиницей").
  */
-const LATIN_NAME_WORDS = ['拼音', '英文', 'pinyin', 'english name', 'name in english'].map(
-  normalizeLabel,
-);
+const LATIN_NAME_WORDS = [
+  '拼音',
+  '英文',
+  'pinyin',
+  'english name',
+  'name in english',
+  'латиницей',
+  'на латинице',
+  'латинскими буквами',
+].map(normalizeLabel);
 
 /** Whether a name field asks for the name in Latin letters (姓名拼音, 英文名, "English name"). */
 export function asksLatinName(label: string): boolean {
   const text = normalizeLabel(label);
   return LATIN_NAME_WORDS.some((word) => holds(text, word));
+}
+
+/** Labels that ask for the middle name's initial only: "Middle initial", "M.I.", "MI". */
+const INITIAL = /(?:^|\s)initials?(?:\s|$)|^m ?i$/u;
+
+/** Whether a middle name field asks for its initial only ("Middle initial", "M.I."). */
+export function asksInitial(label: string): boolean {
+  return INITIAL.test(normalizeLabel(label));
 }
 
 /**
@@ -1311,6 +1398,7 @@ function addressPart(key: FieldKey | null, text: string, language: LanguageCode)
 const NAME_KEYS: ReadonlySet<FieldKey> = new Set([
   'firstName',
   'lastName',
+  'middleName',
   'fullName',
   'firstNameReading',
   'lastNameReading',
@@ -1946,6 +2034,7 @@ const OWN_KEYS: ReadonlySet<FieldKey> = new Set([
   'phone',
   'street',
   'streetNumber',
+  'building',
   'unit',
   'registeredAddress',
   'area',

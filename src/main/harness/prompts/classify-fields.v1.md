@@ -13,10 +13,10 @@ Answer with "fields": one entry for each "ref" in "ask", with:
 
 - "id": the field's "ref", exactly as in "ask".
 - "key": which of the person's own details the field asks for, or null when it asks for none of them:
-  - "firstName", "lastName", "fullName", "preferredName": the person's given name, family name, whole name, or the name they like to be called;
+  - "firstName", "lastName", "middleName", "fullName", "preferredName": the person's given name, family name, middle name or patronymic, whole name, or the name they like to be called;
   - "email": their email address;
   - "phone": their phone number, mobile or landline ("Handphone", "Contact No.", "Mobile", "Cell");
-  - "street", "streetNumber", "unit": their street address, the house number, and the apartment, flat or suite;
+  - "street", "streetNumber", "building", "unit": their street address, the house number, the building within it (корпус, строение), and the apartment, flat or suite;
   - "area": the neighbourhood or district within a city;
   - "city", "region", "postalCode", "country": their city or town, state or province, postal or ZIP code, and country;
   - "linkedin", "github", "website": their LinkedIn profile, GitHub profile, or own website or portfolio.

@@ -157,6 +157,7 @@
   "field": {
     "person": {
       "firstName": "Tên",
+      "middleName": "Tên đệm hoặc phụ danh",
       "lastName": "Họ",
       "firstNameReading": "Tên (cách phát âm)",
       "lastNameReading": "Họ (cách phát âm)",
@@ -175,6 +176,7 @@
     "address": {
       "street": "Số nhà, tên đường",
       "number": "Số nhà",
+      "building": "Tòa nhà (korpus hoặc stroenie)",
       "unit": "Căn hộ, tầng, v.v.",
       "area": {
         "neighborhood": "Khu phố",

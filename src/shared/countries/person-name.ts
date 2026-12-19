@@ -19,20 +19,33 @@ const HAN_ONLY = /^\p{Script=Han}+$/u;
  * A given and a family name joined with one space, in the country's order, skipping an empty part.
  * On a Chinese form (`zh-Hans`) a name written family name first in Han characters takes no space
  * (王小明); a Latin-letter one keeps it (Wang Xiaoming), and Japanese keeps its space (山田 太郎).
+ * A middle name or patronymic goes after the given name ("Иванов Иван Иванович", "Jane Marie
+ * Doe"), except in Vietnamese, where it comes between the family and the given name ("Nguyễn Văn
+ * An").
  */
 export function orderedName(
   first: string,
   last: string,
   familyFirst: boolean,
   language?: LanguageCode,
+  middle = '',
 ): string {
-  const parts = (familyFirst ? [last, first] : [first, last])
-    .map((part) => part.trim())
-    .filter(Boolean);
+  const order = !familyFirst
+    ? [first, middle, last]
+    : language === 'vi'
+      ? [last, middle, first]
+      : [last, first, middle];
+  const parts = order.map((part) => part.trim()).filter(Boolean);
   const unspaced =
     familyFirst && language === 'zh-Hans' && parts.every((part) => HAN_ONLY.test(part));
   return parts.join(unspaced ? '' : ' ');
 }
+
+/**
+ * Languages whose documents write the name with its patronymic (ФИО): Russian. Documents in other
+ * languages show the given and family name only, as most resumes do.
+ */
+export const PATRONYMIC_LANGUAGES: readonly LanguageCode[] = ['ru'];
 
 /** The distance from a katakana letter (U+30A1–U+30F6) to its hiragana (U+3041–U+3096). */
 const KANA_GAP = 0x60;

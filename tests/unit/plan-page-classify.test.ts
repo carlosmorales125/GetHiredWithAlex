@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { DEFAULT_AGENT_LIMITS, type FillSetup } from '@shared/apply';
 import { MODEL_KEYS } from '../../src/main/fill/field-labels';
 import { prompts } from '../../src/main/harness/prompts';
-import { planPage, questionKey, type PageState } from '../../src/main/fill/plan-page';
+import { placementKey, planPage, type PageState } from '../../src/main/fill/plan-page';
 import { checkFill, type Fill } from '../../src/main/harness/guards/fill';
 import type { Control } from '../../src/main/harness/guards/submit';
 import {
@@ -100,7 +100,7 @@ describe('fields code cannot place', () => {
 
   it('fills a field the model placed from Your details, marked as placed by AI', () => {
     const result = plan(page([field('e1', 'Handphone')]), {
-      handphone: { key: 'phone', whose: 'self' },
+      [placementKey({ label: 'Handphone' })]: { key: 'phone', whose: 'self' },
     });
     expect(result.next).toBe('act');
     if (result.next !== 'act') return;
@@ -126,7 +126,7 @@ describe('fields code cannot place', () => {
   it('asks for a placed field Your details have no value for, as missing', () => {
     const result = plan(
       page([field('e1', 'Handphone')]),
-      { handphone: { key: 'phone', whose: 'self' } },
+      { [placementKey({ label: 'Handphone' })]: { key: 'phone', whose: 'self' } },
       { items: fullProfile.filter(({ kind }) => kind !== 'phone') },
     );
     expect(result).toMatchObject({ next: 'ask', reason: 'missing', field: { ref: 'e1' } });
@@ -138,7 +138,9 @@ describe('fields code cannot place', () => {
       { key: 'phone', whose: 'other' },
       { key: null, whose: 'self' },
     ] as const) {
-      expect(plan(page([field('e1', 'Handphone')]), { handphone: placed })).toMatchObject({
+      expect(
+        plan(page([field('e1', 'Handphone')]), { [placementKey({ label: 'Handphone' })]: placed }),
+      ).toMatchObject({
         next: 'ask',
         reason: 'unknown',
       });
@@ -148,7 +150,9 @@ describe('fields code cannot place', () => {
   it('never takes a key outside MODEL_KEYS, even from a checkpoint', () => {
     for (const key of ['salary', 'gender', 'firstNameReading', 'registeredAddress'] as const) {
       expect(
-        plan(page([field('e1', 'Handphone')]), { handphone: { key, whose: 'self' } }),
+        plan(page([field('e1', 'Handphone')]), {
+          [placementKey({ label: 'Handphone' })]: { key, whose: 'self' },
+        }),
       ).toMatchObject({ next: 'ask', reason: 'unknown' });
     }
   });
@@ -168,7 +172,7 @@ describe('fields code cannot place', () => {
       for (const label of labels) {
         const result = plan(
           page([field('e1', label)]),
-          { [questionKey(label)]: { key: 'phone', whose: 'self' } },
+          { [placementKey({ label })]: { key: 'phone', whose: 'self' } },
           { language, jobCountry: language === 'ru' ? null : 'US' },
         );
         // Never filled, and never sent to the model in the first place.
@@ -200,7 +204,7 @@ describe('fields in a section about someone else', () => {
       const asked = `${section}: ${label}`;
       const result = plan(
         page(fields),
-        { [questionKey(asked)]: { key: 'phone', whose: 'self' } },
+        { [placementKey({ label: asked, section })]: { key: 'phone', whose: 'self' } },
         { language, jobCountry: language === 'ru' ? null : 'US' },
       );
       expect(filled(result, 'e1'), `${label} in ${section}`).toBe(false);

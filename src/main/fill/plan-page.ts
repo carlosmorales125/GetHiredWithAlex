@@ -45,7 +45,7 @@ export type PagePlan = { skipped: string[]; kept: Kept[]; yourself: string[] } &
   | { next: 'draft'; questions: string[] }
   | { next: 'review_drafts' }
   /** Fields code can't place, for a model to say which of the person's details they ask for. */
-  | { next: 'classify'; labels: string[] }
+  | { next: 'classify'; labels: string[]; keys: string[] }
   | { next: 'ask'; field: PageField; reason: 'missing' | 'unknown' | 'no_option' | 'did_not_stick' }
   | { next: 'choose' }
   | { next: 'review' }
@@ -62,6 +62,15 @@ export interface Kept {
 
 /** The same question, however a form writes it. */
 export const questionKey = (label: string) => normalizeQuestion(label);
+
+/**
+ * The key of a field a model placed (`classify_fields`): its section and its question, so a
+ * "Номер" placed as the phone in a "Телефон" section is not also the "Номер" of a "Паспорт"
+ * section. Question keys never hold "|", so keys of older runs, by question only, are never found
+ * again: those fields are placed anew.
+ */
+export const placementKey = (field: Pick<PageField, 'label' | 'section'>) =>
+  `${questionKey(field.section ?? '')}|${questionKey(field.label)}`;
 
 /**
  * A field as Alex asks and plans it. In a part of the form about someone else ("Emergency
@@ -166,7 +175,7 @@ export function planPage(input: {
   uploaded: readonly string[];
   /** Whether this run filled anything yet, on any page: then an apply word means sending. */
   filledBefore?: boolean;
-  /** What a model said fields code couldn't place ask for, by question key. */
+  /** What a model said fields code couldn't place ask for, by `placementKey`. */
   classified?: Readonly<Record<string, Placement>>;
 }): PagePlan {
   const { page, setup, given, drafted, tries, uploaded } = input;
@@ -186,7 +195,7 @@ export function planPage(input: {
   const plan: Planned[] = [];
   const toDraft: string[] = [];
   const toReview: string[] = [];
-  const toClassify: string[] = [];
+  const toClassify: { label: string; key: string }[] = [];
   let ask: Extract<PagePlan, { next: 'ask' }> | null = null;
   const jobCountry = setup.jobCountry ?? null;
   // The parts of an address this page asks for in fields of their own: a one-line address field
@@ -268,7 +277,8 @@ export function planPage(input: {
       continue;
     }
 
-    const placed = classified[key];
+    const placement = placementKey(field);
+    const placed = classified[placement];
     const resolution = resolveField(formFieldOf(field), profile, placed);
     switch (resolution.kind) {
       case 'fill': {
@@ -307,7 +317,8 @@ export function planPage(input: {
           placed === undefined &&
           mayPlace(field.label, language)
         ) {
-          if (!toClassify.some((label) => questionKey(label) === key)) toClassify.push(field.label);
+          if (!toClassify.some(({ key }) => key === placement))
+            toClassify.push({ label: field.label, key: placement });
           break;
         }
         if (field.required) ask ??= { next: 'ask', field, reason: resolution.reason, ...notes };
@@ -319,7 +330,13 @@ export function planPage(input: {
     }
   }
 
-  if (toClassify.length > 0) return { next: 'classify', labels: toClassify, ...notes };
+  if (toClassify.length > 0)
+    return {
+      next: 'classify',
+      labels: toClassify.map(({ label }) => label),
+      keys: toClassify.map(({ key }) => key),
+      ...notes,
+    };
   if (plan.length > 0) return { next: 'act', plan, ...notes };
   if (toDraft.length > 0) return { next: 'draft', questions: toDraft, ...notes };
   if (toReview.length > 0) return { next: 'review_drafts', ...notes };

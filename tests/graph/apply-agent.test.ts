@@ -67,7 +67,7 @@ function run(
     runner.start({ runId, graph: 'apply', input: { url: JOB, mode: 'agent', fill } });
   const answer = (value: unknown) => runner.answer({ runId, graph: 'apply', answer: value });
   const resume = () => runner.resume({ runId, graph: 'apply' });
-  return { ...site, requests, start, answer, resume };
+  return { ...site, requests, start, answer, resume, runner };
 }
 
 const last = () => events.at(-1)!;
@@ -562,6 +562,68 @@ describe('fields code cannot place (classify_fields)', () => {
     });
     // Fields code placed itself say nothing of the sort.
     expect(review.fills.find(({ label }) => label === 'Email *')?.via).toBeUndefined();
+  });
+
+  it('places a field by its section too: the same label in another section is placed apart', async () => {
+    const pages = mockSite();
+    pages[1]!.fields.push(
+      { ref: 'e90', role: 'textbox', name: 'Номер', section: 'Телефон' },
+      { ref: 'e91', role: 'textbox', name: 'Номер', section: 'Членство в клубе' },
+    );
+    // The model says the phone's "Номер" is the phone, and isn't sure of the other one.
+    const answer = {
+      fields: [
+        { id: 'e90', key: 'phone', whose: 'self' },
+        { id: 'e91', key: null, whose: 'unsure' },
+      ],
+    };
+    const { start, requests, log } = run({ pages, script: [answer] });
+    await start();
+    const classify = requests.filter(({ prompt }) => prompt.version === 'classify-fields.v1');
+    expect(classify).toHaveLength(1);
+    expect(classify[0]!.input.ask).toEqual(['e90', 'e91']);
+    expect(log.typed).toContainEqual({ ref: 'e90', text: '+1 404 555 0142' });
+    expect(log.typed.some(({ ref }) => ref === 'e91')).toBe(false);
+  });
+
+  /** Stops a run while the model places "Handphone", then saves state as an older run did. */
+  async function olderRun(values: unknown, asNode?: string) {
+    const site = run({ pages: withHandphone(), script: ['wait', placed] });
+    const started = site.start();
+    await vi.waitFor(() => expect(site.requests).toHaveLength(1));
+    site.runner.cancel(runId);
+    await started;
+    expect(last().type).toBe('harness:cancelled');
+    const graph = (
+      site.runner as unknown as {
+        compile(name: 'apply'): {
+          updateState(config: unknown, values: unknown, asNode?: string): Promise<unknown>;
+        };
+      }
+    ).compile('apply');
+    await graph.updateState({ configurable: { thread_id: runId } }, values, asNode);
+    return site;
+  }
+
+  it.each([
+    [
+      'fields to place by label',
+      { classifying: ['Handphone'], classified: { handphone: { key: 'email', whose: 'self' } } },
+      undefined,
+    ],
+    [
+      'a placement by label',
+      { classifying: [], classified: { handphone: { key: 'email', whose: 'self' } } },
+      'classify_fields',
+    ],
+  ])('loads a run that kept %s only, and places the field anew', async (_, values, asNode) => {
+    const { resume, requests, log } = await olderRun(values, asNode);
+    await resume();
+    // The old placement (email) is never used: the field is placed again, by section and label.
+    expect(requests).toHaveLength(2);
+    expect(requests[1]!.input.ask).toEqual(['e70']);
+    expect(log.typed).toContainEqual({ ref: 'e70', text: '+1 404 555 0142' });
+    expect(question()).toMatchObject({ kind: 'review_before_submit' });
   });
 
   it('places at most 40 fields in one request, and the rest in the next', async () => {

@@ -19,6 +19,7 @@ import { FIELD_KEYS, MODEL_KEYS, type FieldKey } from '../../fill/field-labels';
 import { pageForModel } from '../../fill/page-view';
 import {
   asAsked,
+  placementKey,
   planPage,
   questionKey,
   type PagePlan,
@@ -91,11 +92,15 @@ const State = new StateSchema({
   plan: z.array(plannedSchema).default([]),
   /** The open questions on this page still to draft or review. */
   questions: z.array(z.string()).default([]),
-  /** Labels of the fields on this page code can't place, for `classify_fields`. */
+  /**
+   * The fields on this page code can't place, for `classify_fields`, by `placementKey`. A key of
+   * an older run, a label alone, finds no field and is placed anew.
+   */
   classifying: z.array(z.string()).default([]),
   /**
-   * What a model said each field code couldn't place asks for, by question, so it is asked once
-   * per run, also after a crash.
+   * What a model said each field code couldn't place asks for, by section and question
+   * (`placementKey`), so it is asked once per run, also after a crash. Keys of older runs, by
+   * question only, are never looked up: those fields count as not placed yet.
    */
   classified: z
     .record(z.string(), z.object({ key: z.enum(FIELD_KEYS).nullable(), whose: z.enum(WHOSE) }))
@@ -272,7 +277,7 @@ function planStep(state: State, minutes: number) {
     case 'act':
       return { ...noted, plan: result.plan, next: 'act' };
     case 'classify':
-      return { ...noted, classifying: result.labels, next: 'classify' };
+      return { ...noted, classifying: result.keys, next: 'classify' };
     case 'draft':
       return { ...noted, questions: result.questions, next: 'draft' };
     case 'review_drafts': {
@@ -605,47 +610,52 @@ export function buildApply({ openJob, browser, modelFor, retry, spent, secrets }
         async (state: State, { signal }) => {
           const setup = state.fill!;
           const page = state.page as PageState;
-          const labels = state.classifying.slice(0, MAX_CLASSIFY);
-          // One field per label: the answer for it places every field with the same question.
-          const asked = labels.flatMap((label) => {
-            const field = page.fields.find((candidate) => candidate.label === label);
-            return field ? [field] : [];
+          const keys = state.classifying.slice(0, MAX_CLASSIFY);
+          // One field per key, its section and question: the answer for it places every field
+          // with the same question in the same section.
+          const fields = page.fields.map(asAsked);
+          const asked = keys.flatMap((key) => {
+            const field = fields.find((candidate) => placementKey(candidate) === key);
+            return field ? [{ key, field }] : [];
           });
           const before = spentSoFar();
           let answers: z.infer<typeof classifiedSchema> = [];
-          try {
-            // Labels, types, options and the page's headings only: never a value (rule 4g).
-            const { value: view } = pageForModel({
-              page: { url: page.url, title: page.title, outline: page.outline, elements: [] },
-              fields: page.fields,
-              buttons: [],
-              known: knownValues(setup.items as PersonalItem[]),
-            });
-            const answer = await modelFor('apply').ask({
-              prompt: prompts.classifyFields,
-              input: {
-                page: view,
-                ask: asked.map(({ ref }) => ref),
-                language: setup.language,
-                jobCountry: setup.jobCountry ?? null,
-              },
-              schema: classifyAnswerSchema,
-              signal,
-              temperature: 0,
-              answerTokens: 100 + 40 * asked.length,
-            });
-            answers = answer.fields;
-          } catch (error) {
-            // Stopped, or worth another try by itself: as any model node. Anything else, such
-            // as no model or an answer that stayed invalid after its retry, leaves every field
-            // to the person, as before.
-            if (signal.aborted || isPassing(error)) throw error;
+          // A key of an older run (a label alone) finds no field: nothing to ask, so no request.
+          if (asked.length > 0) {
+            try {
+              // Labels, types, options and the page's headings only: never a value (rule 4g).
+              const { value: view } = pageForModel({
+                page: { url: page.url, title: page.title, outline: page.outline, elements: [] },
+                fields: page.fields,
+                buttons: [],
+                known: knownValues(setup.items as PersonalItem[]),
+              });
+              const answer = await modelFor('apply').ask({
+                prompt: prompts.classifyFields,
+                input: {
+                  page: view,
+                  ask: asked.map(({ field }) => field.ref),
+                  language: setup.language,
+                  jobCountry: setup.jobCountry ?? null,
+                },
+                schema: classifyAnswerSchema,
+                signal,
+                temperature: 0,
+                answerTokens: 100 + 40 * asked.length,
+              });
+              answers = answer.fields;
+            } catch (error) {
+              // Stopped, or worth another try by itself: as any model node. Anything else, such
+              // as no model or an answer that stayed invalid after its retry, leaves every field
+              // to the person, as before.
+              if (signal.aborted || isPassing(error)) throw error;
+            }
           }
           const classified = { ...state.classified };
-          for (const label of labels) {
-            const ref = asked.find((field) => field.label === label)?.ref;
+          for (const key of keys) {
+            const ref = asked.find((one) => one.key === key)?.field.ref;
             const answer = answers.find(({ id }) => id === ref);
-            classified[questionKey(label)] = answer
+            classified[key] = answer
               ? { key: answer.key, whose: answer.whose }
               : { key: null, whose: 'unsure' };
           }

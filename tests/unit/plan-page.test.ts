@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { DEFAULT_AGENT_LIMITS, type FillSetup } from '@shared/apply';
-import { planPage, questionKey, type PageState } from '../../src/main/fill/plan-page';
+import { placementKey, planPage, questionKey, type PageState } from '../../src/main/fill/plan-page';
 import type { PageButton, PageField } from '../../src/main/mcp/snapshot';
 import { fullProfile, item } from '../fixtures/forms/common-fields';
 
@@ -236,7 +236,10 @@ describe('planning a page in code', () => {
     });
     const unsure = { key: null, whose: 'unsure' } as const;
     const result = plan(page(fields), {
-      classified: { 'favourite colour': unsure, 'badge number': unsure },
+      classified: {
+        [placementKey({ label: 'Favourite colour' })]: unsure,
+        [placementKey({ label: 'Badge number' })]: unsure,
+      },
     });
     expect(result).toMatchObject({ next: 'ask', field: { ref: 'e2' }, reason: 'unknown' });
     expect(result.skipped).toEqual(['Favourite colour']);
@@ -244,7 +247,7 @@ describe('planning a page in code', () => {
     expect(
       plan(page([field('e2', 'Badge number', { required: true })]), {
         given: { 'badge number': { value: null, source: 'user' } },
-        classified: { 'badge number': unsure },
+        classified: { [placementKey({ label: 'Badge number' })]: unsure },
       }).next,
     ).toBe('act');
   });

@@ -17,7 +17,8 @@ export interface SnapshotElement {
   group: string | null;
   /**
    * The part of the form the element is in: the named group (a fieldset) around it, else the
-   * nearest heading above it below the page's title. Null when there is none.
+   * nearest heading below the page's title that heads it: in a part of the page that holds the
+   * element, in the same form or region, with no list or long text after it. Null when none.
    */
   section: string | null;
   /** The choices of a list. */
@@ -87,6 +88,27 @@ function absolute(href: string, base: string | null): string | null {
   }
 }
 
+interface Above {
+  indent: number;
+  role: string;
+  name: string;
+  element: SnapshotElement | null;
+}
+interface Heading {
+  name: string;
+  level: number;
+  /** The element the heading is in: it heads only what that element holds. */
+  parent: Above | null;
+  /** The form or region it is in, if any. */
+  scope: Above | null;
+}
+/** Text this long under a heading is a description, not a note in a form. */
+const LONG_TEXT = 80;
+const SCOPES = new Set(['form', 'region']);
+/** The form or region the current line is in, if any. */
+const scopeOf = (above: readonly Above[]) =>
+  [...above].reverse().find(({ role }) => SCOPES.has(role)) ?? null;
+
 /** Reads the answer of `browser_snapshot` (or of an action that shows the page after it). */
 export function readSnapshot(text: string): Snapshot {
   const url = /^- Page URL: (.+)$/m.exec(text)?.[1]?.trim() ?? null;
@@ -95,11 +117,13 @@ export function readSnapshot(text: string): Snapshot {
   const snapshot: Snapshot = { url, title, elements: [], outline: [] };
   if (!yaml) return snapshot;
 
-  /** The nearest heading so far below the page's title (level 2 and down), in the main part. */
-  let heading: string | null = null;
   /** The elements above the current line, with their indent. */
-  const above: { indent: number; role: string; name: string; element: SnapshotElement | null }[] =
-    [];
+  const above: Above[] = [];
+  /**
+   * Headings that may still head a part of the form, below the page's title (level 2 and down),
+   * in the main part, in page order. A later heading of the same or a higher level ends them.
+   */
+  let headings: Heading[] = [];
   for (const line of yaml.split('\n')) {
     const property = PROPERTY.exec(line);
     if (property) {
@@ -129,14 +153,33 @@ export function readSnapshot(text: string): Snapshot {
       const words = role === 'heading' ? `# ${name}` : (value ?? name);
       if (words) snapshot.outline.push(words);
     }
-    // The page's title (level 1) often names the job, never a part of the form.
-    if (role === 'heading' && !outside && !attrs.includes('level=1')) heading = name.trim() || null;
+    const scope = scopeOf(above);
+    if (role === 'heading' && !outside) {
+      const level = Number(attrs.find((attr) => attr.startsWith('level='))?.slice(6) ?? 2);
+      headings = headings.filter((heading) => heading.level < level);
+      // The page's title (level 1) often names the job, never a part of the form.
+      if (level > 1 && name.trim())
+        headings.push({ name: name.trim(), level, parent: above.at(-1) ?? null, scope });
+    } else if (
+      !outside &&
+      (role === 'listitem' || (role === 'paragraph' && (value ?? name).length >= LONG_TEXT))
+    ) {
+      // A list or a long text under a heading: a job description, not a part of the form.
+      headings = [];
+    }
     // A radio's own group is its label; the section is a named group around that.
     const groups = [...above]
       .reverse()
       .filter(({ role: up, name: named }) => GROUPS.has(up) && named);
     const enclosing = role === 'radio' ? groups[1] : groups[0];
-    const section = enclosing?.name ?? heading;
+    // A heading heads the field only from within a part of the page the field is in, and within
+    // the same form or region.
+    const heading = headings.findLast(
+      (candidate) =>
+        candidate.scope === scope &&
+        (candidate.parent === null || above.includes(candidate.parent)),
+    );
+    const section = enclosing?.name ?? heading?.name ?? null;
     const element: SnapshotElement | null =
       ref === null || role === 'generic' || role === 'text'
         ? null

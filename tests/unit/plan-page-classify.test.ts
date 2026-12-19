@@ -3,7 +3,13 @@ import { DEFAULT_AGENT_LIMITS, type FillSetup } from '@shared/apply';
 import { MODEL_KEYS } from '../../src/main/fill/field-labels';
 import { planPage, questionKey, type PageState } from '../../src/main/fill/plan-page';
 import { checkFill, type Fill } from '../../src/main/harness/guards/fill';
-import type { PageButton, PageField } from '../../src/main/mcp/snapshot';
+import type { Control } from '../../src/main/harness/guards/submit';
+import {
+  pageFields,
+  readSnapshot,
+  type PageButton,
+  type PageField,
+} from '../../src/main/mcp/snapshot';
 import { fullProfile } from '../fixtures/forms/common-fields';
 
 const setup: FillSetup = {
@@ -218,5 +224,59 @@ describe('fields in a section about someone else', () => {
   it('keeps an ID number in such a section for the person to fill in', () => {
     const result = plan(page([field('e1', 'Passport number', { section: 'Emergency contact' })]));
     expect(result.yourself).toHaveLength(1);
+  });
+});
+
+describe('sections read from a real page snapshot', () => {
+  const pageOf = (lines: string[]): PageState => {
+    const text = ['- Page URL: https://jobs.acme.example/apply', '```yaml', ...lines, '```'];
+    const { elements } = readSnapshot(text.join('\n'));
+    const controls = new Map<string, Control>(
+      elements.map(({ ref }) => [ref, { tag: 'input', type: 'text' }]),
+    );
+    return { ...page(pageFields(elements, controls)), buttons: [next] };
+  };
+  const typed = (result: ReturnType<typeof plan>) =>
+    result.next === 'act'
+      ? Object.fromEntries(
+          result.plan.flatMap(({ action }) =>
+            action.kind === 'fill' ? [[action.ref, action.value]] : [],
+          ),
+        )
+      : {};
+
+  it('fills the person’s own details below a job description’s headings', () => {
+    const result = plan(
+      pageOf([
+        '- main [ref=m1]:',
+        '  - heading "Emergency Response Coordinator" [level=2] [ref=h1]',
+        '  - paragraph [ref=p1]: Acme builds freight software used by thousands of trucks every day.',
+        '  - heading "About the company" [level=2] [ref=h2]',
+        '  - list [ref=l1]:',
+        '    - listitem [ref=i1]: Freight',
+        '  - generic [ref=f1]:',
+        '    - textbox "Full name" [ref=e1]',
+        '    - textbox "Phone" [ref=e2]',
+        '    - textbox "Email" [ref=e3]',
+      ]),
+    );
+    expect(typed(result)).toEqual({
+      e1: 'Maya Okafor',
+      e2: '+1 404 555 0142',
+      e3: 'maya.okafor@example.com',
+    });
+  });
+
+  it('never fills a "Phone" under an emergency contact heading inside the form', () => {
+    const result = plan(
+      pageOf([
+        '- main [ref=m1]:',
+        '  - generic [ref=f1]:',
+        '    - textbox "Phone" [ref=e1]',
+        '    - heading "Emergency contact" [level=3] [ref=h1]',
+        '    - textbox "Phone" [ref=e2]',
+      ]),
+    );
+    expect(typed(result)).toEqual({ e1: '+1 404 555 0142' });
   });
 });

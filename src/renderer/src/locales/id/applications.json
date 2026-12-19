@@ -292,7 +292,8 @@
       "caption": "Yang diisi Alex, dan asal setiap jawaban",
       "field": "Kolom",
       "value": "Jawaban",
-      "from": "Asal"
+      "from": "Asal",
+      "placedByAi": "Ditentukan oleh AI"
     },
     "source": {
       "personal": "Data Anda",

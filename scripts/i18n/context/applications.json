@@ -1289,6 +1289,11 @@
    "src/renderer/src/components/applications/apply-agent.tsx: {t('agent.review.from')}"
   ]
  },
+ "agent.review.placedByAi": {
+  "uses": [
+   "src/renderer/src/components/applications/apply-agent.tsx: {t('agent.review.placedByAi')}"
+  ]
+ },
  "agent.source.personal": {
   "uses": [
    "src/renderer/src/components/applications/apply-agent.tsx: {entry.source ? t(`agent.source.${entry.source}`) : t('agent.source.none')}",

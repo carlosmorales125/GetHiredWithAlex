@@ -205,7 +205,7 @@
     },
     "agent": {
       "q": "Apa yang dilakukan agen browser, dan mengapa biayanya lebih mahal?",
-      "a": "Agen browser bersifat opsional. Agen ini membuka formulir lamaran pekerjaan di browser di komputer Anda dan, dengan kode, mengisi setiap kolom yang bisa diisi dari data dan jawaban tersimpan Anda. AI hanya membuat draf jawaban untuk pertanyaan terbuka, yang Anda tinjau, dan menentukan langkah berikutnya saat kode tidak dapat memastikannya. Membaca halaman membutuhkan jauh lebih banyak permintaan AI daripada menulis CV, sehingga biayanya lebih mahal dengan model berbayar. Anda dapat menetapkan batas biaya, dan agen selalu berhenti sebelum Kirim."
+      "a": "Agen browser bersifat opsional. Agen ini membuka formulir lamaran pekerjaan di browser di komputer Anda dan, dengan kode, mengisi setiap kolom yang bisa diisi dari data dan jawaban tersimpan Anda. AI hanya membuat draf jawaban untuk pertanyaan terbuka, yang Anda tinjau. Saat kode tidak dapat memastikannya, AI juga menyebutkan data Anda yang mana yang diminta sebuah kolom, tanpa pernah melihat datanya, dan menentukan langkah berikutnya. Membaca halaman membutuhkan jauh lebih banyak permintaan AI daripada menulis CV, sehingga biayanya lebih mahal dengan model berbayar. Anda dapat menetapkan batas biaya, dan agen selalu berhenti sebelum Kirim."
     },
     "seeData": {
       "q": "Apakah Alex atau Quanhex melihat data saya?",

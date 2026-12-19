@@ -292,7 +292,8 @@
       "caption": "Ce qu’Alex a rempli, et d’où vient chaque réponse",
       "field": "Champ",
       "value": "Réponse",
-      "from": "Source"
+      "from": "Source",
+      "placedByAi": "Identifié par l’IA"
     },
     "source": {
       "personal": "Vos informations",

@@ -205,7 +205,7 @@
     },
     "agent": {
       "q": "What does the browser agent do, and why does it cost more?",
-      "a": "The browser agent is optional. It opens the job's application form in a browser on your computer and fills in every field it can from your details and saved answers, in code. The AI only drafts answers to open-ended questions, which you review, and decides where to go next when code can't tell. Reading pages takes many more AI requests than writing a resume, so it costs more with paid models. You can set a cost limit, and the agent always stops before Submit."
+      "a": "The browser agent is optional. It opens the job's application form in a browser on your computer and fills in every field it can from your details and saved answers, in code. The AI only drafts answers to open-ended questions, which you review. When code can't tell, it also says which of your details a field asks for, without ever seeing the details themselves, and decides where to go next. Reading pages takes many more AI requests than writing a resume, so it costs more with paid models. You can set a cost limit, and the agent always stops before Submit."
     },
     "seeData": {
       "q": "Does Alex or Quanhex see my data?",

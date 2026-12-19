@@ -98,9 +98,20 @@ export const DE_PACK: CountryPack = {
       // Payment details (rule 4g): forms ask them for travel costs or payroll.
       id: 'bank-account',
       labels: {
-        de: ['IBAN', 'BIC', 'Bankverbindung', 'Kontonummer', 'Bankleitzahl', 'Kontoverbindung'],
+        de: [
+          'IBAN',
+          'BIC',
+          'Bankverbindung',
+          'Bankverbindungsdaten',
+          'Bankdaten',
+          'Kontodaten',
+          'Kontonummer',
+          'Bankleitzahl',
+          'Kontoverbindung',
+        ],
         en: ['IBAN', 'BIC', 'Bank account', 'Bank details', 'Account number'],
       },
+      exact: { de: ['Konto', 'Bank'] },
     },
   ],
   sensitiveQuestions: [

@@ -264,6 +264,20 @@ describe('the salutation and the academic title (Review Focus 3)', () => {
       expect(mayKeep(label, 'Herr'), label).toBe(false);
     }
     expect(reason('Salutation', 'en')).toBe('sensitive');
+    for (const [label, language] of [
+      ['Herr / Frau', 'de'],
+      ['Herr/Frau/Divers', 'de'],
+      ['Frau/Herr', 'de'],
+      ['Frau / Herr / Divers', 'de'],
+      ['Anrede (Herr/Frau)', 'de'],
+      ['Salutation (Mr/Ms)', 'en'],
+      ['Mr/Ms', 'en'],
+    ] as const) {
+      expect(yourselfReason(label, language, 'DE'), label).toBe('sensitive');
+      expect(yourselfReason(label, language, 'US'), label).toBe('sensitive');
+      expect(mayKeep(label, 'Herr'), label).toBe(false);
+      expect(mayPlace(label, language), label).toBe(false);
+    }
     // Not even a list of Herr and Frau is chosen from the US answers.
     const field: FormField = {
       label: 'Anrede',
@@ -495,6 +509,26 @@ describe('German ID numbers by their shape (Review Focus 2)', () => {
       expect(never(answer), answer).toBe(true);
   });
 
+  it('refuses a social insurance number with dashes, dots, slashes or the date spaced', () => {
+    const [area, date, letter, serial, check] = [
+      SV_NUMBER.slice(0, 2),
+      SV_NUMBER.slice(2, 8),
+      SV_NUMBER[8]!,
+      SV_NUMBER.slice(9, 11),
+      SV_NUMBER[11]!,
+    ];
+    const spacedDate = `${date.slice(0, 2)} ${date.slice(2, 4)} ${date.slice(4)}`;
+    for (const answer of [
+      [area, date, letter, serial, check].join('-'),
+      [area, date, letter, serial + check].join('-'),
+      [area, spacedDate, letter, serial, check].join(' '),
+      [area, spacedDate, letter, serial + check].join(' '),
+      [area, date, letter, serial, check].join('.'),
+      [area, date, letter, serial, check].join('/'),
+    ])
+      expect(never(answer), answer).toBe(true);
+  });
+
   it('never refuses numbers whose check digits are wrong', () => {
     const badSteuer = STEUER_ID.slice(0, 10) + String((Number(STEUER_ID[10]) + 1) % 10);
     const badSv = SV_NUMBER.slice(0, 11) + String((Number(SV_NUMBER[11]) + 1) % 10);
@@ -519,9 +553,42 @@ describe('German ID numbers by their shape (Review Focus 2)', () => {
   });
 
   it('never refuses German phones written in their usual ways', () => {
+    // In a phone field on a German job (or for a person in Germany), in any usual form.
     for (const answer of ['+49 151 23456789', '0151 23456789', '030 1234567', '+49 30 1234567'])
-      for (const question of ['Anything', 'Telefon', 'Mobilnummer', 'Handynummer', 'Phone'])
+      for (const question of ['Telefon', 'Mobilnummer', 'Handynummer', 'Phone'])
         expect(never(answer, question, ['DE']), `${answer} ${question}`).toBe(false);
+    // After +49 a mobile is a phone in any field.
+    for (const answer of ['+49 151 23456789', '+49 170 73141211'])
+      expect(never(answer), answer).toBe(false);
+  });
+
+  it('never lets another country’s ID off as a German phone (rule 4g)', () => {
+    // A Kazakh ИИН split after its birth date, and a Vietnamese CCCD split after its first
+    // groups: both look like 0, a code and a number.
+    const ids = ['050312 500008', '050312-500008', '079203 012345', '079 203012345'];
+    for (const id of ids) {
+      expect(never(id.replace(/\D/g, '')), `${id} bare`).toBe(true);
+      for (const countries of [[], ['DE']])
+        for (const question of ['Anything', 'Telefon', 'Phone'])
+          expect(never(id, question, countries), `${id} ${question} ${countries.join()}`).toBe(
+            true,
+          );
+    }
+    expect(never('Số CCCD của tôi là 079203 012345')).toBe(true);
+    expect(never('Số CCCD của tôi là 079203 012345', 'Anything', ['DE'])).toBe(true);
+  });
+
+  it('refuses a bare twelve-digit mobile outside a phone field, where it is shaped like a CCCD', () => {
+    // Security first: without the field or the job's country it may be a Vietnamese ID.
+    expect(never('015123456789')).toBe(true);
+    expect(never('015123456789', 'Mobilnummer', ['DE'])).toBe(false);
+  });
+
+  it('never lets a card off after +, but a German mobile is a phone there', () => {
+    for (const answer of ['Card +4111 1111 1111 1111', '+4111111111111111', '+4111 1111 1111 1111'])
+      for (const countries of [[], ['DE']])
+        expect(never(answer, 'Anything', countries), answer).toBe(true);
+    expect(never('+49 170 73141211')).toBe(false);
   });
 
   it('never refuses random German mobiles in a phone field, nor after +49 anywhere', () => {
@@ -535,7 +602,8 @@ describe('German ID numbers by their shape (Review Focus 2)', () => {
     const refused: string[] = [];
     for (let round = 0; round < 300; round++) {
       const prefix = ['151', '152', '157', '160', '162', '170', '171', '176', '177'][round % 9]!;
-      const rest = digits(round % 2 === 0 ? 7 : 8);
+      // 015x numbers have eight digits after the code; 016x and 017x seven or eight.
+      const rest = digits(prefix.startsWith('15') || round % 2 === 1 ? 8 : 7);
       const home = `0${prefix} ${rest}`;
       const international = `+49 ${prefix} ${rest}`;
       for (const [answer, question] of [
@@ -550,11 +618,43 @@ describe('German ID numbers by their shape (Review Focus 2)', () => {
     expect(refused).toEqual([]);
   }, 120_000);
 
-  it('never refuses postal codes, or an IBAN-shaped number outside a payment field', () => {
+  it('never refuses postal codes', () => {
     for (const answer of ['10115', '80331', 'PLZ 10115', 'D-10115 Berlin'])
       for (const question of ['PLZ', 'Postleitzahl', 'Anything'])
         expect(never(answer, question), `${answer} ${question}`).toBe(false);
-    for (const answer of ['DE89 3704 0044 0532 0130 00', 'DE89370400440532013000'])
-      expect(never(answer, 'Referenz'), answer).toBe(false);
+  });
+
+  it('refuses a valid IBAN in every answer, whatever the question (rule 4g)', () => {
+    // The IBAN of the standard's own documentation (ECBS), no person's account.
+    for (const iban of [
+      'DE89 3704 0044 0532 0130 00',
+      'DE89370400440532013000',
+      'de89370400440532013000',
+    ])
+      for (const question of ['Bankdaten', 'Bank', 'Konto', 'Anything else?', 'Referenz'])
+        expect(never(iban, question), `${iban} ${question}`).toBe(true);
+    expect(never('Meine Bankverbindung: DE89 3704 0044 0532 0130 00, danke')).toBe(true);
+    expect(
+      checkFill(
+        {
+          field: { label: 'Weitere Angaben', type: 'textarea' },
+          value: 'DE89 3704 0044 0532 0130 00',
+          source: { kind: 'user' },
+        },
+        { items: fullProfile, answers: [], jobCountry: 'DE', language: 'de' },
+      ),
+    ).toEqual({ ok: false, reason: 'never_kept' });
+    for (const label of ['Bankdaten', 'Kontodaten', 'Bankverbindungsdaten', 'Bank', 'Konto'])
+      expect(mayKeep(label, 'X'), label).toBe(false);
+  });
+
+  it('still refuses an ID or card number inside IBAN-like text', () => {
+    expect(never('XX00 4111 1111 1111 1111')).toBe(true);
+    expect(never(`DE00 ${STEUER_ID}`)).toBe(true);
+  });
+
+  it('never refuses an IBAN-shaped order code whose check digits are wrong', () => {
+    const code = 'AB12 CDEF GHIJ KLMN OP';
+    expect(never(code)).toBe(false);
   });
 });

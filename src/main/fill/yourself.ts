@@ -265,6 +265,7 @@ export function isSensitiveLabel(
     namesFamilyMember(label) ||
     namesEmergencyContact(label) ||
     asksBirth(label) ||
+    listsFormsOfAddress(label) ||
     Object.values(packs).some((pack) => names(label, pack.sensitiveQuestions, rule))
   );
 }
@@ -934,13 +935,34 @@ export function onlyYesNo(
   return options.length > 0 && options.every((option) => words.has(normalizeLabel(option)));
 }
 
-/** Whether a label asks for a salutation of any pack ("Anrede", "Titel/Anrede", "Salutation"). */
+/** The forms of address a salutation field offers, as its whole label ("Herr / Frau / Divers"). */
+const FORMS_OF_ADDRESS = new Set(['herr', 'frau', 'divers', 'mr', 'mrs', 'ms', 'miss', 'mx']);
+
+/**
+ * Whether a label is only forms of address, two or more ("Herr/Frau", "Frau / Herr / Divers",
+ * "Mr/Ms"), maybe after the field's name ("Anrede (Herr/Frau)", "Salutation (Mr/Ms)").
+ */
+function listsFormsOfAddress(label: string): boolean {
+  const words = label
+    .toLowerCase()
+    .split(/[^\p{L}]+/u)
+    .filter((word) => word && word !== 'anrede' && word !== 'salutation');
+  return new Set(words).size >= 2 && words.every((word) => FORMS_OF_ADDRESS.has(word));
+}
+
+/**
+ * Whether a label asks for a salutation of any pack ("Anrede", "Titel/Anrede", "Salutation"), or
+ * lists forms of address ("Herr / Frau").
+ */
 export function namesSalutation(label: string, packs: Packs = COUNTRY_PACKS): boolean {
-  return Object.values(packs).some((pack) =>
-    names(
-      label,
-      pack.sensitiveQuestions.filter(({ id }) => id === 'salutation'),
-    ),
+  return (
+    listsFormsOfAddress(label) ||
+    Object.values(packs).some((pack) =>
+      names(
+        label,
+        pack.sensitiveQuestions.filter(({ id }) => id === 'salutation'),
+      ),
+    )
   );
 }
 

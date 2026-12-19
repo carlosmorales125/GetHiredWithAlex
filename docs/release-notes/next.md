@@ -25,3 +25,4 @@ docs/release-notes/v<version>.md, and start a new next.md.
 - A job in Brest, France is no longer taken for a job in Belarus.
 - In Urdu and Arabic, the middle name field in Your details no longer reads as your father’s name (ولدیت, اسم الأب).
 - In Your details, where your country's addresses have the house number in a field of its own, the street field is now labelled "Street" instead of "Street address".
+- On Russian forms, fields under headings such as "Рекомендации", "Сведения о родственниках" or "Члены семьи" are left to you, in any case ending, instead of getting your own phone or email.

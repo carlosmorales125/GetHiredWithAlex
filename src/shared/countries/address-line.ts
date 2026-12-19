@@ -48,10 +48,12 @@ const NUMBER_FIRST: ReadonlySet<CountryCode> = new Set([
 ]);
 /** Countries that write an address without commas, largest part first (Japan). */
 const NO_COMMAS: ReadonlySet<CountryCode> = new Set(['JP']);
+/** Countries that write the house number right after the street, with no comma ("Musterstraße 12a"). */
+const NUMBER_AFTER_SPACE: ReadonlySet<CountryCode> = new Set(['DE']);
 
 /**
  * The street with its house number, in the order the address's country writes them: "18 Magnolia
- * Lane", "Rua das Flores, 123". The street alone when no number is kept apart from it.
+ * Lane", "Rua das Flores, 123", "Musterstraße 12a". The street alone when no number is kept apart from it.
  */
 export function streetAndNumber(
   address: Pick<AddressParts, 'street' | 'number' | 'building' | 'country'>,
@@ -62,7 +64,9 @@ export function streetAndNumber(
   const number = houseNumber(address, language);
   return NUMBER_FIRST.has(country)
     ? [number, street].filter(Boolean).join(' ')
-    : [street, number].filter(Boolean).join(NO_COMMAS.has(country) ? ' ' : ', ');
+    : [street, number]
+        .filter(Boolean)
+        .join(NO_COMMAS.has(country) || NUMBER_AFTER_SPACE.has(country) ? ' ' : ', ');
 }
 
 /** The word for a building in Russian addresses, before a bare number ("корп. 3"). */

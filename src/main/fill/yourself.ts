@@ -934,9 +934,20 @@ export function onlyYesNo(
   return options.length > 0 && options.every((option) => words.has(normalizeLabel(option)));
 }
 
+/** Whether a label asks for a salutation of any pack ("Anrede", "Titel/Anrede", "Salutation"). */
+export function namesSalutation(label: string, packs: Packs = COUNTRY_PACKS): boolean {
+  return Object.values(packs).some((pack) =>
+    names(
+      label,
+      pack.sensitiveQuestions.filter(({ id }) => id === 'salutation'),
+    ),
+  );
+}
+
 /**
  * Whether the person fills this field in themselves, and why. Alex never fills, plans or asks
- * for it: ID numbers of every country (unless the field's only choices are yes and no), the job country's sensitive questions, and the US
+ * for it: ID numbers of every country (unless the field's only choices are yes and no), the
+ * salutation on every form, the job country's sensitive questions, and the US
  * equal-opportunity questions on any form that is not for a US job. An unknown country
  * (`null`) is not the US.
  */
@@ -955,6 +966,9 @@ export function yourselfReason(
   // The address on the card ("Address as per NID") is an address, not the card's number.
   if (!yesNo && isIdLabel(label, packs) && !asksCardAddress(label, language)) return 'id';
   if (more.field && asksReservation(more.field)) return 'sensitive';
+  // The salutation ("Anrede", "Herr/Frau") is the gender by another name: left to the person on
+  // every form, never answered from the US answers either.
+  if (namesSalutation(label, packs)) return 'sensitive';
   const pack = jobCountry !== null && Object.hasOwn(packs, jobCountry) ? packs[jobCountry] : null;
   if (pack && names(label, pack.sensitiveQuestions)) return 'sensitive';
   // "When were you born?": the date or place of birth, where the country leaves it to the person.

@@ -272,6 +272,11 @@ const de: Labels = {
   email: ['e-mail', 'e-mail-adresse', 'email'],
   phone: ['telefon', 'telefonnummer', 'handynummer', 'mobilnummer'],
   street: ['straße', 'adresse', 'anschrift', 'straße und hausnummer'],
+  // The house number apart from the street ("Musterstraße", "12a"), as German forms ask it.
+  streetNumber: ['hausnummer', 'hausnr', 'haus-nr'],
+  // "Adresszusatz" holds the rest of the street line (floor, rear building); a c/o line names
+  // someone else and is asked (`OTHER_PARTY_WORDS`).
+  unit: ['adresszusatz'],
   city: ['stadt', 'ort', 'wohnort'],
   area: ['stadtteil', 'ortsteil', 'bezirk', 'viertel'],
   region: ['bundesland', 'region', 'kanton'],
@@ -290,9 +295,17 @@ const de: Labels = {
   sponsorship: ['visumsponsoring', 'sponsoring'],
   atLeast18: ['18 jahre', 'volljährig'],
   relocate: ['umzug', 'umziehen', 'umzugsbereitschaft'],
-  startDate: ['eintrittsdatum', 'frühester eintrittstermin', 'startdatum', 'verfügbar ab'],
+  startDate: [
+    'eintrittsdatum',
+    'eintrittstermin',
+    'frühester eintrittstermin',
+    'frühestmöglicher eintrittstermin',
+    'frühestmögliches eintrittsdatum',
+    'startdatum',
+    'verfügbar ab',
+  ],
   noticePeriod: ['kündigungsfrist'],
-  salary: ['gehaltsvorstellung', 'gehalt', 'wunschgehalt'],
+  salary: ['gehaltsvorstellung', 'gehaltsvorstellungen', 'gehalt', 'wunschgehalt', 'gehaltswunsch'],
   heardAbout: ['wie haben sie von uns erfahren', 'wie sind sie auf uns aufmerksam geworden'],
   gender: ['geschlecht'],
   ethnicity: ['ethnische herkunft', 'ethnische zugehörigkeit'],
@@ -1075,6 +1088,8 @@ const normalized = Object.fromEntries(
  */
 const WHOLE_LABELS: Partial<Record<LanguageCode, Partial<Record<FieldKey, readonly string[]>>>> = {
   'pt-BR': { streetNumber: ['número', 'numero'] },
+  // "Nr." alone beside "Straße" is the house number; "Telefonnr." asks something else.
+  de: { streetNumber: ['nr'] },
   // "Nama perusahaan", "Nama atasan" and "Nama sekolah" are the names of something else.
   id: { fullName: ['nama'] },
   // "M.I." and "MI": the middle initial, only as the whole label.
@@ -1503,6 +1518,25 @@ export function asksPermitStatus(label: string): boolean {
   return PERMIT_STATUS_WORDS.some((word) => holds(text, word));
 }
 
+/**
+ * Words for an academic title or a name's prefix ("Akademischer Titel", "Titel", "Dr.", "Prof."):
+ * Your details keep none, so the field is asked, never placed by a model and never taken from the
+ * salutation ("Titel/Anrede" is the salutation, which the person fills in, `yourselfReason`).
+ */
+const ACADEMIC_TITLE_WORDS = [
+  'titel',
+  'akademischer titel',
+  'akademischer grad',
+  'namenszusatz',
+  'academic title',
+].map(normalizeLabel);
+
+/** Whether a field asks for an academic title ("Akademischer Titel", "Titel"). */
+export function asksAcademicTitle(label: string): boolean {
+  const text = normalizeLabel(label);
+  return ACADEMIC_TITLE_WORDS.some((word) => holds(text, word));
+}
+
 /** Words for a district, which `labelKey` reads as the region. */
 const DISTRICT_WORDS = ['district', 'জেলা'].map(normalizeLabel);
 
@@ -1855,6 +1889,11 @@ const OTHER_PARTY_WORDS: readonly string[] = [
   'vorgesetzter',
   'vorgesetzten',
   'ansprechpartner',
+  // A c/o line ("c/o", "zu Händen"): the person at whose address mail arrives, never the
+  // applicant's own name.
+  'c/o',
+  'zu händen',
+  'z hd',
   // Portuguese
   'empresa',
   'companhia',

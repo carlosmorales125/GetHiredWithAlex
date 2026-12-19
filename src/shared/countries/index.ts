@@ -5,6 +5,7 @@ import { BD_PACK } from './bd';
 import { BR_PACK } from './br';
 import { BY_PACK } from './by';
 import { CN_PACK } from './cn';
+import { DE_PACK } from './de';
 import { EG_PACK } from './eg';
 import { ID_PACK } from './id';
 import { IN_PACK } from './in';
@@ -25,6 +26,7 @@ export const COUNTRY_PACKS: Readonly<Record<CountryCode, CountryPack>> = Object.
   BR: countryPackSchema.parse(BR_PACK),
   BY: countryPackSchema.parse(BY_PACK),
   CN: countryPackSchema.parse(CN_PACK),
+  DE: countryPackSchema.parse(DE_PACK),
   EG: countryPackSchema.parse(EG_PACK),
   ID: countryPackSchema.parse(ID_PACK),
   IN: countryPackSchema.parse(IN_PACK),

@@ -212,7 +212,7 @@ export function planPage(input: {
   let ask: Extract<PagePlan, { next: 'ask' }> | null = null;
   const jobCountry = setup.jobCountry ?? null;
   // The parts of an address this page asks for in fields of their own: a one-line address field
-  // then leaves them out.
+  // then leaves them out. A given name of its own makes a German "Name" the family name.
   const keys = new Set(
     page.fields
       .map(asAsked)
@@ -228,6 +228,7 @@ export function planPage(input: {
       streetNumber: keys.has('streetNumber'),
       building: keys.has('building'),
       unit: keys.has('unit'),
+      firstName: keys.has('firstName'),
     },
   };
 

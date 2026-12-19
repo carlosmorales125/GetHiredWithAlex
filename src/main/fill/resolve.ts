@@ -9,6 +9,7 @@ import type { PersonalData, PersonalItem, PersonalKind, SavedAnswer } from '@sha
 import { normalizeQuestion } from '../services/answer-bank-service';
 import { yearsFromJobs, YEARS_RULE } from '../personal/years';
 import {
+  asksAcademicTitle,
   asksInitial,
   asksLatinName,
   asksNumberToo,
@@ -106,12 +107,22 @@ export interface PageParts {
   /** The building (корпус, строение); a page without the field reads it as false. */
   building?: boolean;
   unit: boolean;
+  /**
+   * The given name in a field of its own ("Vorname"): a bare "Name" beside it on a German form
+   * is the family name. A page without the field reads it as false.
+   */
+  firstName?: boolean;
 }
 
-/** Every way a page may ask for the parts of an address, for checking a value without the page. */
+/**
+ * Every way a page may ask for the parts of an address and the name, for checking a value without
+ * the page.
+ */
 export const ALL_PAGE_PARTS: readonly PageParts[] = [false, true].flatMap((streetNumber) =>
   [false, true].flatMap((building) =>
-    [false, true].map((unit) => ({ streetNumber, building, unit })),
+    [false, true].flatMap((unit) =>
+      [false, true].map((firstName) => ({ streetNumber, building, unit, firstName })),
+    ),
   ),
 );
 
@@ -734,6 +745,24 @@ function districtKey(
   return fields.includes('region') || fields.includes('area') ? 'area' : 'region';
 }
 
+/**
+ * "Name" alone on a German form is the family name when the same page asks the given name
+ * ("Vorname") in a field of its own, and the whole name otherwise.
+ */
+function bareNameKey(
+  key: FieldKey | null,
+  label: string,
+  language: LanguageCode,
+  page: PageParts | undefined,
+): FieldKey | null {
+  return key === 'fullName' &&
+    language === 'de' &&
+    page?.firstName &&
+    normalizeLabel(label) === 'name'
+    ? 'lastName'
+    : key;
+}
+
 /** What a model said a field asks for, and whose detail it is. */
 export interface Placement {
   key: FieldKey | null;
@@ -744,7 +773,7 @@ export interface Placement {
  * Whether a model may say which of the person's details a field asks for: code can't tell what
  * the field is, and refuses nothing in it. Code's refusals always win: a field about someone else
  * or an organization ("Emergency contact phone", "Company phone"), a thing's name ("Building
- * Name"), and anything Alex never keeps or leaves to the person (an ID number, a birth date, a
+ * Name"), an academic title ("Titel"), and anything Alex never keeps or leaves to the person (an ID number, a birth date, a
  * sensitive question) never reach a model, whatever it would say.
  */
 export function mayPlace(label: string, language: LanguageCode): boolean {
@@ -752,6 +781,7 @@ export function mayPlace(label: string, language: LanguageCode): boolean {
     fieldKey(label, language) === null &&
     !namesOtherParty(normalizeLabel(label)) &&
     !namesThing(label) &&
+    !asksAcademicTitle(label) &&
     !isNeverKept(label, label) &&
     !namesForbidden(label) &&
     !isSensitiveLabel(label)
@@ -790,10 +820,15 @@ export function resolveField(field: FormField, profile: Profile, placed?: Placem
   if (sensitive && !(eeoKey && EEO_KEYS.has(eeoKey) && !holdsOtherSensitive(field.label)))
     return { kind: 'yourself', reason: 'sensitive' };
   const label = normalizeLabel(field.label);
-  const key = districtKey(
-    registeredKey(labelKey(field.label, language), field.label, language, profile),
+  const key = bareNameKey(
+    districtKey(
+      registeredKey(labelKey(field.label, language), field.label, language, profile),
+      field.label,
+      profile.jobCountry,
+    ),
     field.label,
-    profile.jobCountry,
+    language,
+    profile.page,
   );
   if (key) {
     const found = lookUp(key, items, label, profile.now ?? new Date(), language, profile);

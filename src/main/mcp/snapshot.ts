@@ -105,6 +105,8 @@ interface Heading {
 /** Text this long under a heading is a description, not a note in a form. */
 const LONG_TEXT = 80;
 const SCOPES = new Set(['form', 'region']);
+/** Elements that take an answer: the first one starts its form. */
+const FIELD_ROLES = new Set(['textbox', 'combobox', 'checkbox', 'radio', 'spinbutton']);
 /** The form or region the current line is in, if any. */
 const scopeOf = (above: readonly Above[]) =>
   [...above].reverse().find(({ role }) => SCOPES.has(role)) ?? null;
@@ -124,6 +126,8 @@ export function readSnapshot(text: string): Snapshot {
    * in the main part, in page order. A later heading of the same or a higher level ends them.
    */
   let headings: Heading[] = [];
+  /** The forms or regions (null: the page) whose fields have begun. */
+  const fieldsStarted = new Set<Above | null>();
   for (const line of yaml.split('\n')) {
     const property = PROPERTY.exec(line);
     if (property) {
@@ -162,11 +166,15 @@ export function readSnapshot(text: string): Snapshot {
         headings.push({ name: name.trim(), level, parent: above.at(-1) ?? null, scope });
     } else if (
       !outside &&
+      !fieldsStarted.has(scope) &&
       (role === 'listitem' || (role === 'paragraph' && (value ?? name).length >= LONG_TEXT))
     ) {
-      // A list or a long text under a heading: a job description, not a part of the form.
+      // A list or a long text under a heading before any field of this form or region: a job
+      // description, not a part of the form. Once fields have begun, lists and notes are the
+      // form's own (Lever lays its form out as a list).
       headings = [];
     }
+    if (!outside && ref !== null && FIELD_ROLES.has(role)) fieldsStarted.add(scope);
     // A radio's own group is its label; the section is a named group around that.
     const groups = [...above]
       .reverse()

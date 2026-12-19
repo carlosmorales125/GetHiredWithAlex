@@ -331,3 +331,60 @@ describe('headings that are no section of the form', () => {
     ).toEqual({ Phone: 'Your details', Mobile: 'Emergency contact', Notes: 'Documents' });
   });
 });
+
+describe('sections in forms laid out as lists, or with notes', () => {
+  const read = (lines: string[]) => {
+    const snapshot = ['- Page URL: https://jobs.acme.example/apply', '```yaml', ...lines, '```'];
+    const elements = readSnapshot(snapshot.join('\n')).elements;
+    const controls = new Map<string, Control>(
+      elements.map(({ ref }) => [ref, { tag: 'input', type: 'text' }]),
+    );
+    return pageFields(elements, controls).map(({ ref, section }) => [ref, section ?? null]);
+  };
+
+  it('keeps a heading in a list item for the fields in it, as on Lever', () => {
+    expect(
+      read([
+        '- main [ref=m1]:',
+        '  - heading "Senior Engineer" [level=2] [ref=h0]',
+        '  - paragraph [ref=p0]: Acme builds freight software used by thousands of trucks every day across the land.',
+        '  - generic [ref=f1]:',
+        '    - list [ref=l1]:',
+        '      - listitem [ref=i1]:',
+        '        - heading "Personal information" [level=3] [ref=h1]',
+        '        - textbox "Phone" [ref=e1]',
+        '      - listitem [ref=i2]:',
+        '        - heading "Emergency contact" [level=3] [ref=h2]',
+        '        - textbox "Phone" [ref=e2]',
+        '      - listitem [ref=i3]:',
+        '        - textbox "City" [ref=e3]',
+        '      - listitem [ref=i4]:',
+        '        - heading "References" [level=3] [ref=h4]',
+        '        - list [ref=l2]:',
+        '          - listitem [ref=i5]:',
+        '            - textbox "E-mail" [ref=e4]',
+      ]),
+    ).toEqual([
+      ['e1', 'Personal information'],
+      ['e2', 'Emergency contact'],
+      ['e3', null],
+      ['e4', 'References'],
+    ]);
+  });
+
+  it('keeps a heading in the form with a long note under it', () => {
+    expect(
+      read([
+        '- main [ref=m1]:',
+        '  - generic [ref=f1]:',
+        '    - textbox "Full name" [ref=e1]',
+        '    - heading "Emergency contact" [level=3] [ref=h1]',
+        '    - paragraph [ref=p1]: Please give the name and phone number of someone we can contact in an emergency.',
+        '    - textbox "Phone" [ref=e2]',
+      ]),
+    ).toEqual([
+      ['e1', null],
+      ['e2', 'Emergency contact'],
+    ]);
+  });
+});

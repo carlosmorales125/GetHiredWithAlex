@@ -280,3 +280,34 @@ describe('sections read from a real page snapshot', () => {
     expect(typed(result)).toEqual({ e1: '+1 404 555 0142' });
   });
 });
+
+describe('sections in list-shaped forms', () => {
+  it('never fills the emergency contact’s "Phone" in a Lever-style list, and fills the person’s own', () => {
+    const text = [
+      '- Page URL: https://jobs.acme.example/apply',
+      '```yaml',
+      '- main [ref=m1]:',
+      '  - generic [ref=f1]:',
+      '    - list [ref=l1]:',
+      '      - listitem [ref=i1]:',
+      '        - heading "Personal information" [level=3] [ref=h1]',
+      '        - textbox "Phone" [ref=e1]',
+      '      - listitem [ref=i2]:',
+      '        - heading "Emergency contact" [level=3] [ref=h2]',
+      '        - paragraph [ref=p2]: Please give the name and phone number of someone we can contact in an emergency.',
+      '        - textbox "Phone" [ref=e2]',
+      '```',
+    ].join('\n');
+    const { elements } = readSnapshot(text);
+    const controls = new Map<string, Control>(
+      elements.map(({ ref }) => [ref, { tag: 'input', type: 'text' }]),
+    );
+    const result = plan({ ...page(pageFields(elements, controls)), buttons: [next] });
+    expect(result.next).toBe('act');
+    if (result.next !== 'act') return;
+    const fills = result.plan.flatMap(({ action }) =>
+      action.kind === 'fill' ? [[action.ref, action.value]] : [],
+    );
+    expect(fills).toEqual([['e1', '+1 404 555 0142']]);
+  });
+});

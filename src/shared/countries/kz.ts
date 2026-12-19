@@ -8,7 +8,10 @@ import type { CountryPack } from './schema';
  * Kazakh, unverified until a Kazakh speaker checks them (the release checklist).
  */
 const KAZAKH_IDS = {
-  iin: { labels: ['ЖСН', 'ЖСН нөмірі', 'Жеке сәйкестендіру нөмірі'] },
+  iin: {
+    labels: ['ЖСН', 'ЖСН нөмірі', 'Жеке сәйкестендіру нөмірі'],
+    stems: ['жсн', 'сәйкестендір'],
+  },
   'id-card': {
     labels: [
       'Жеке куәлік',
@@ -18,34 +21,53 @@ const KAZAKH_IDS = {
       'Берген орган',
       'Кім берді',
     ],
+    stems: ['жеке куәл', 'берілген күн', 'берген орган'],
   },
-  passport: { labels: ['Төлқұжат', 'Төлқұжат нөмірі', 'Төлқұжаттың нөмірі'] },
+  passport: { labels: ['Төлқұжат', 'Төлқұжат нөмірі', 'Төлқұжаттың нөмірі'], stems: ['төлқұжат'] },
 };
 
 const KAZAKH_QUESTIONS = {
-  'date-of-birth': { labels: ['Туған күні', 'Туған жылы', 'Туған күні, айы, жылы'] },
-  birthplace: { labels: ['Туған жері'] },
-  age: { exact: ['Жасы'] },
-  gender: { labels: ['Жынысы'] },
+  'date-of-birth': {
+    labels: ['Туған күні', 'Туған жылы', 'Туған күні, айы, жылы'],
+    stems: ['туған күн', 'туған жыл', 'туған дата', 'туылған', 'туылдыңыз'],
+  },
+  birthplace: {
+    labels: ['Туған жері'],
+    stems: ['туған жер', 'туған орн', 'туылған жер', 'туылған орн'],
+  },
+  age: { exact: ['Жасы'], stems: ['жасыңыз'] },
+  gender: { labels: ['Жынысы'], stems: ['жыныс'] },
   'marital-status': {
     labels: ['Отбасылық жағдайы', 'Балалары', 'Балаларының саны', 'Балалардың саны'],
+    stems: ['отбасылық', 'балалар', 'неке'],
   },
-  family: { labels: ['Отбасы құрамы', 'Жақын туыстары'] },
-  citizenship: { labels: ['Азаматтығы'] },
-  ethnicity: { labels: ['Ұлты'] },
-  religion: { labels: ['Діні', 'Дінге көзқарасы', 'Діни сенімі'] },
-  politics: { labels: ['Партиялығы', 'Партияға мүшелігі', 'Кәсіподаққа мүшелігі'] },
-  'criminal-record': { labels: ['Сотталғандығы', 'Соттылығы'] },
-  'military-service': { labels: ['Әскери міндеттілігі', 'Әскери қызмет', 'Әскери есеп'] },
-  health: { labels: ['Денсаулық жағдайы', 'Мүгедектік тобы', 'Қан тобы'] },
-  photo: { labels: ['Фотосурет', 'Суреті'] },
-  'emergency-contact': { labels: ['Шұғыл байланыс үшін адам'] },
+  family: { labels: ['Отбасы құрамы', 'Жақын туыстары'], stems: ['отбасы', 'туыстар'] },
+  citizenship: { labels: ['Азаматтығы'], stems: ['азамат'] },
+  ethnicity: { labels: ['Ұлты'], stems: ['ұлт'] },
+  religion: { labels: ['Діні', 'Дінге көзқарасы', 'Діни сенімі'], stems: ['дін'] },
+  politics: {
+    labels: ['Партиялығы', 'Партияға мүшелігі', 'Кәсіподаққа мүшелігі'],
+    stems: ['партиял', 'партияға', 'кәсіподақ'],
+  },
+  'criminal-record': { labels: ['Сотталғандығы', 'Соттылығы'], stems: ['сотт'] },
+  'military-service': {
+    labels: ['Әскери міндеттілігі', 'Әскери қызмет', 'Әскери есеп'],
+    stems: ['әскер'],
+  },
+  health: {
+    labels: ['Денсаулық жағдайы', 'Мүгедектік тобы', 'Қан тобы'],
+    stems: ['денсаул', 'мүгедек', 'қан тоб'],
+  },
+  photo: { labels: ['Фотосурет', 'Суреті'], stems: ['фотосурет', 'сурет'] },
+  'emergency-contact': { labels: ['Шұғыл байланыс үшін адам'], stems: ['шұғыл байланыс'] },
 };
 
 /**
  * Kazakhstan. Forms Alex reads are in Russian, sometimes in English; a form in Kazakh is read as
  * Russian (its Cyrillic labels), so the labels Alex doesn't know are asked or placed by a model.
- * Labels are matched as whole words.
+ * Labels are matched as whole words, and the Kazakh, Kyrgyz and Belarusian ones also by the
+ * beginnings of their words (`stems`), since they take endings no list can hold. An answer to a
+ * label in their letters that Alex doesn't know is never kept (`mayKeep`).
  *
  * The Labour Code lets an employer ask, for a labour contract, for the identity card or passport,
  * a residence permit for foreigners, education documents where the job needs them, a document

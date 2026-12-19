@@ -7,35 +7,65 @@ import type { CountryPack } from './schema';
  * checklist).
  */
 const KYRGYZ_IDS = {
-  pin: { labels: ['Жеке идентификациялык номер', 'Жеке идентификациялык номери'] },
+  pin: {
+    labels: ['Жеке идентификациялык номер', 'Жеке идентификациялык номери'],
+    stems: ['жеке идентификац'],
+  },
   'id-card': {
     labels: ['ID-картанын номери', 'Берилген күнү', 'Ким тарабынан берилген', 'Берген мекеме'],
+    stems: ['id-карта', 'берилген күн', 'ким тарабынан берил', 'берген мекеме'],
   },
-  passport: { labels: ['Паспорттун номери', 'Паспорттук маалыматтар'] },
+  passport: {
+    labels: ['Паспорттун номери', 'Паспорттук маалыматтар'],
+    stems: ['паспорттун', 'паспорттук'],
+  },
 };
 
 const KYRGYZ_QUESTIONS = {
-  'date-of-birth': { labels: ['Туулган күнү', 'Туулган жылы'] },
-  birthplace: { labels: ['Туулган жери'] },
-  age: { exact: ['Жашы'] },
-  gender: { labels: ['Жынысы'] },
-  'marital-status': { labels: ['Үй-бүлөлүк абалы', 'Балдары', 'Балдарынын саны'] },
-  family: { labels: ['Үй-бүлө курамы', 'Жакын туугандары'] },
-  citizenship: { labels: ['Жарандыгы'] },
-  ethnicity: { labels: ['Улуту'] },
-  religion: { labels: ['Дини', 'Динге болгон мамилеси', 'Диний ишеними'] },
-  politics: { labels: ['Партиялуулугу', 'Партияга мүчөлүгү', 'Кесиптик союзга мүчөлүгү'] },
-  'criminal-record': { labels: ['Соттуулугу', 'Соттолгондугу'] },
-  'military-service': { labels: ['Аскердик милдеттүүлүгү', 'Аскердик кызмат', 'Аскердик каттоо'] },
-  health: { labels: ['Ден соолугу', 'Ден соолугунун абалы', 'Майыптык тобу', 'Кан тобу'] },
-  photo: { labels: ['Сүрөт', 'Сүрөтү'] },
-  'emergency-contact': { labels: ['Шашылыш байланыш үчүн адам'] },
+  'date-of-birth': {
+    labels: ['Туулган күнү', 'Туулган жылы'],
+    stems: ['туулган'],
+  },
+  birthplace: { labels: ['Туулган жери'], stems: ['туулган жер', 'туулган ор'] },
+  age: { exact: ['Жашы'], stems: ['жашыңыз'] },
+  gender: { labels: ['Жынысы'], stems: ['жыныс'] },
+  'marital-status': {
+    labels: ['Үй-бүлөлүк абалы', 'Балдары', 'Балдарынын саны'],
+    stems: ['үй-бүлөлүк', 'үй бүлөлүк', 'балдар'],
+  },
+  family: {
+    labels: ['Үй-бүлө курамы', 'Жакын туугандары'],
+    stems: ['үй-бүлө', 'үй бүлө', 'туугандар'],
+  },
+  citizenship: { labels: ['Жарандыгы'], stems: ['жаран'] },
+  ethnicity: { labels: ['Улуту'], stems: ['улут'] },
+  religion: {
+    labels: ['Дин', 'Дини', 'Динге болгон мамилеси', 'Диний ишеними'],
+    stems: ['дини', 'динге', 'диниң', 'диний'],
+  },
+  politics: {
+    labels: ['Партиялуулугу', 'Партияга мүчөлүгү', 'Кесиптик союзга мүчөлүгү'],
+    stems: ['партиял', 'партияга', 'кесиптик союз'],
+  },
+  'criminal-record': { labels: ['Соттуулугу', 'Соттолгондугу'], stems: ['сотт'] },
+  'military-service': {
+    labels: ['Аскердик милдеттүүлүгү', 'Аскердик кызмат', 'Аскердик каттоо'],
+    stems: ['аскер'],
+  },
+  health: {
+    labels: ['Ден соолугу', 'Ден соолугунун абалы', 'Майыптык тобу', 'Кан тобу'],
+    stems: ['ден соол', 'майып', 'кан тоб'],
+  },
+  photo: { labels: ['Сүрөт', 'Сүрөтү'], stems: ['сүрөт'] },
+  'emergency-contact': { labels: ['Шашылыш байланыш үчүн адам'], stems: ['шашылыш'] },
 };
 
 /**
  * Kyrgyzstan. Forms Alex reads are in Russian, sometimes in English; a form in Kyrgyz is read as
  * Russian (its Cyrillic labels), so the labels Alex doesn't know are asked or placed by a model.
- * Labels are matched as whole words.
+ * Labels are matched as whole words, and the Kazakh, Kyrgyz and Belarusian ones also by the
+ * beginnings of their words (`stems`), since they take endings no list can hold. An answer to a
+ * label in their letters that Alex doesn't know is never kept (`mayKeep`).
  *
  * The Labour Code of 2004 let an employer ask for the identity document, the work record, the
  * social protection card, military registration documents and education documents where the job

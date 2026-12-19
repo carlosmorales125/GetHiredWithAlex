@@ -6,11 +6,17 @@ type Labelled = CountryPack['sensitiveQuestions'];
  * A pack's label lists with labels in a language of its forms Alex has no code for, added to the
  * Russian labels of the same ids: Kazakh, Kyrgyz and Belarusian are written in Cyrillic, which Alex
  * reads as Russian (`labelLanguage`), so on a form in one of them its ID and sensitive questions
- * are still left to the person and never kept. An id the lists don't have is a mistake.
+ * are still left to the person and never kept. Their words take endings no list can hold, so
+ * `stems` gives beginnings of words. An id the lists don't have is a mistake.
  */
 export function withLabels(
   fields: Labelled,
-  more: Readonly<Record<string, { labels?: readonly string[]; exact?: readonly string[] }>>,
+  more: Readonly<
+    Record<
+      string,
+      { labels?: readonly string[]; exact?: readonly string[]; stems?: readonly string[] }
+    >
+  >,
 ): Labelled {
   for (const id of Object.keys(more))
     if (!fields.some((field) => field.id === id)) throw new Error(`No label list ${id}`);
@@ -22,6 +28,9 @@ export function withLabels(
       labels: { ...field.labels, ru: [...(field.labels.ru ?? []), ...(add.labels ?? [])] },
       ...(add.exact
         ? { exact: { ...field.exact, ru: [...(field.exact?.ru ?? []), ...add.exact] } }
+        : {}),
+      ...(add.stems
+        ? { stems: { ...field.stems, ru: [...(field.stems?.ru ?? []), ...add.stems] } }
         : {}),
     };
   });

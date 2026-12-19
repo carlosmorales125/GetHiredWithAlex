@@ -11,6 +11,7 @@ const BELARUSIAN_IDS = {
   'identification-number': {
     labels: ['Ідэнтыфікацыйны нумар', 'Асабісты ідэнтыфікацыйны нумар', 'Нумар ID-карты'],
     exact: ['Асабісты нумар'],
+    stems: ['ідэнтыфікацый'],
   },
   passport: {
     labels: [
@@ -21,34 +22,51 @@ const BELARUSIAN_IDS = {
       'Кім выдадзены',
       'Дата выдачы',
     ],
+    stems: ['пашпарт', 'кім выдадзен'],
   },
 };
 
 const BELARUSIAN_QUESTIONS = {
-  'date-of-birth': { labels: ['Дата нараджэння', 'Год нараджэння'] },
-  birthplace: { labels: ['Месца нараджэння'] },
-  age: { exact: ['Узрост'] },
+  'date-of-birth': { labels: ['Дата нараджэння', 'Год нараджэння'], stems: ['нараджэн'] },
+  birthplace: { labels: ['Месца нараджэння'], stems: ['месца нараджэн'] },
+  age: { exact: ['Узрост'], stems: ['узрост'] },
   'marital-status': {
     labels: ['Сямейнае становішча', 'Наяўнасць дзяцей', 'Колькасць дзяцей', 'Дзеці'],
+    stems: ['сямейн', 'дзяц', 'дзец', 'шлюб'],
   },
-  family: { labels: ['Склад сям’і', "Склад сям'і", 'Блізкія сваякі'] },
-  citizenship: { labels: ['Грамадзянства'] },
-  ethnicity: { labels: ['Нацыянальнасць'] },
-  religion: { labels: ['Веравызнанне', 'Рэлігія'] },
-  politics: { labels: ['Палітычныя погляды', 'Партыйнасць', 'Членства ў прафсаюзе'] },
-  'criminal-record': { labels: ['Судзімасць', 'Наяўнасць судзімасці'] },
+  family: {
+    labels: ['Склад сям’і', "Склад сям'і", 'Блізкія сваякі'],
+    stems: ['склад сям', 'сваяк'],
+  },
+  citizenship: { labels: ['Грамадзянства'], stems: ['грамадзянств'] },
+  ethnicity: { labels: ['Нацыянальнасць'], stems: ['нацыянальн'] },
+  religion: { labels: ['Веравызнанне', 'Рэлігія'], stems: ['веравызнан', 'рэлігі'] },
+  politics: {
+    labels: ['Палітычныя погляды', 'Партыйнасць', 'Членства ў прафсаюзе'],
+    stems: ['палітычн', 'партыйн', 'прафсаюз'],
+  },
+  'criminal-record': { labels: ['Судзімасць', 'Наяўнасць судзімасці'], stems: ['судзім'] },
   'military-service': {
     labels: ['Воінская абавязанасць', 'Адносіны да воінскай абавязанасці', 'Воінскі ўлік'],
+    stems: ['воінск', 'вайсков'],
   },
-  health: { labels: ['Стан здароўя', 'Група інваліднасці', 'Група крыві'] },
-  photo: { labels: ['Фотаздымак'] },
-  'emergency-contact': { labels: ['Кантактная асоба для экстраннай сувязі'] },
+  health: {
+    labels: ['Стан здароўя', 'Група інваліднасці', 'Група крыві'],
+    stems: ['здароў', 'інваліднасц', 'група крыв'],
+  },
+  photo: { labels: ['Фотаздымак'], stems: ['фотаздым'] },
+  'emergency-contact': {
+    labels: ['Кантактная асоба для экстраннай сувязі'],
+    stems: ['экстранн'],
+  },
 };
 
 /**
  * Belarus. Forms Alex reads are in Russian, sometimes in English; a form in Belarusian is read as
  * Russian (its Cyrillic labels), so the labels Alex doesn't know are asked or placed by a model.
- * Labels are matched as whole words.
+ * Labels are matched as whole words, and the Kazakh, Kyrgyz and Belarusian ones also by the
+ * beginnings of their words (`stems`), since they take endings no list can hold. An answer to a
+ * label in their letters that Alex doesn't know is never kept (`mayKeep`).
  *
  * The Labour Code lets an employer ask, for a labour contract, for the identity document,
  * military registration documents for those liable to service, the work record, education

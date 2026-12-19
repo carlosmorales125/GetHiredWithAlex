@@ -160,9 +160,16 @@ function withoutNotes(label: string): string {
   return label.replace(/[([（【][^)\]）】]*[)\]）】]/gu, ' ');
 }
 
+/** Whether a normalized label has a word that starts with a normalized stem (`stems`). */
+function begins(text: string, stem: string): boolean {
+  const escaped = stem.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return new RegExp(`(?<![\\p{L}\\p{M}\\p{N}])${escaped}`, 'u').test(text);
+}
+
 /**
  * Whether a label holds one of these labels, in any of their languages: whole words, or anywhere
- * in scripts without spaces. Exact labels must be the whole label, and count only as `exact` says.
+ * in scripts without spaces, or a word starting with one of their stems. Exact labels must be
+ * the whole label, and count only as `exact` says.
  */
 function names(label: string, fields: Labelled, exact: ExactRule = true): boolean {
   const texts = [...new Set([...foldLabel(label), ...foldLabel(withoutNotes(label))])].filter(
@@ -172,8 +179,13 @@ function names(label: string, fields: Labelled, exact: ExactRule = true): boolea
   const holdsAny = (one: string) =>
     foldLabel(one).some((synonym) => synonym !== '' && texts.some((text) => holds(text, synonym)));
   return fields.some(
-    ({ id, labels, exact: whole, words }) =>
+    ({ id, labels, exact: whole, words, stems }) =>
       Object.values(labels).some((list) => (list ?? []).some(holdsAny)) ||
+      Object.values(stems ?? {}).some((list) =>
+        (list ?? []).some((stem) =>
+          foldLabel(stem).some((one) => one !== '' && texts.some((text) => begins(text, one))),
+        ),
+      ) ||
       Object.entries(whole ?? {}).some(
         ([language, list]) =>
           (typeof exact === 'function' ? exact(id, language) : exact) &&
@@ -459,6 +471,8 @@ interface LabelIndex {
    * each of its readings.
    */
   words: string[][][];
+  /** Beginnings of words (`stems`). */
+  stems: string[];
 }
 
 const indexes = new WeakMap<Packs, Map<readonly string[], LabelIndex>>();
@@ -468,7 +482,7 @@ function labelIndex(packs: Packs, more: readonly string[]): LabelIndex {
   if (!byMore) indexes.set(packs, (byMore = new Map<readonly string[], LabelIndex>()));
   const known = byMore.get(more);
   if (known) return known;
-  const index: LabelIndex = { whole: new Set(), unspaced: [], words: [] };
+  const index: LabelIndex = { whole: new Set(), unspaced: [], words: [], stems: [] };
   const add = (label: string, anywhere: boolean) => {
     for (const one of foldLabel(label)) {
       if (!one || NOT_ON_A_RESUME.has(one)) continue;
@@ -477,7 +491,9 @@ function labelIndex(packs: Packs, more: readonly string[]): LabelIndex {
     }
   };
   for (const pack of Object.values(packs))
-    for (const { labels, exact, words } of [...pack.idFields, ...pack.sensitiveQuestions]) {
+    for (const { labels, exact, words, stems } of [...pack.idFields, ...pack.sensitiveQuestions]) {
+      for (const list of Object.values(stems ?? {}))
+        for (const one of list ?? []) index.stems.push(...foldLabel(one).filter(Boolean));
       for (const list of Object.values(labels)) for (const one of list ?? []) add(one, true);
       for (const list of Object.values(exact ?? {})) for (const one of list ?? []) add(one, false);
       for (const sets of Object.values(words ?? {}))
@@ -492,8 +508,8 @@ function labelIndex(packs: Packs, more: readonly string[]): LabelIndex {
  * Whether the label of a "label: value" line in a text names an ID number or a sensitive
  * question of any pack, or one of `more` labels: one of the label's readings (`labelReadings`)
  * is such a label or a whole part of one, a label in a script without spaces is anywhere in it
- * (本籍 in 本籍地都道府県 or 現在の在留資格, but never as a breakdown: 年齢層別売上), or it holds
- * a pack's set of words ("father" and "name"). Used to take such lines out of text before a model
+ * (本籍 in 本籍地都道府県 or 現在の在留資格, but never as a breakdown: 年齢層別売上), it holds
+ * a pack's set of words ("father" and "name"), or a word starting with a pack's stem. Used to take such lines out of text before a model
  * reads it, so when in doubt it counts.
  */
 export function namesPackLabel(
@@ -506,6 +522,7 @@ export function namesPackLabel(
   for (const part of parts) if (index.whole.has(part)) return true;
   for (const text of texts) {
     if (index.unspaced.some((label) => holdsUnspaced(text, label))) return true;
+    if (index.stems.some((stem) => begins(text, stem))) return true;
     if (index.words.some((set) => set.every((word) => word.some((one) => holds(text, one)))))
       return true;
   }

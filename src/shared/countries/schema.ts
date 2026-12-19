@@ -21,6 +21,13 @@ const labelsSchema = z.object({
    * words between ("father" and "name": "What is your father's full name as per records?").
    */
   words: z.partialRecord(languageSchema, z.array(z.array(z.string().min(1)).min(2))).optional(),
+  /**
+   * Beginnings of words, for languages whose words take endings no list can hold, such as Kazakh
+   * (Ұлты, Ұлтыңыз, Ұлт): one counts where a word of the label starts with it. A stem of several
+   * words counts where they follow each other, the last one a beginning ("туған күн": Туған
+   * күніңіз).
+   */
+  stems: z.partialRecord(languageSchema, z.array(z.string().min(2))).optional(),
 });
 
 export const countryPackSchema = z.object({

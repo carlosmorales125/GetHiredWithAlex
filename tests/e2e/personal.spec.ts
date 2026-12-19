@@ -392,6 +392,8 @@ test('the middle name and a Russian address’s building have fields of their ow
   await expect(building).toHaveCount(0);
   await country.selectOption('RU');
   await expect(page.getByRole('textbox', { name: 'House number' })).toBeVisible();
+  // With the house number apart, the street field holds the street alone.
+  await expect(page.getByRole('textbox', { name: 'Street', exact: true })).toBeVisible();
   await building.fill('корп. 2');
   await expect
     .poll(() => page.evaluate(() => window.api.personal.list()))
@@ -403,6 +405,14 @@ test('the middle name and a Russian address’s building have fields of their ow
         }),
       ]),
     );
+  // Saved before, the building shows whatever the country.
+  await page.reload();
+  await page
+    .getByRole('navigation', { name: 'Main' })
+    .getByRole('button', { name: 'Your details' })
+    .click();
+  await country.selectOption('US');
+  await expect(building).toHaveValue('корп. 2');
   for (const theme of ['light', 'dark'] as const) {
     await showTheme(page, theme);
     expect(await violationsOn(page), `${theme}`).toEqual([]);

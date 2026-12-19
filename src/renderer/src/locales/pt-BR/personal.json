@@ -175,6 +175,7 @@
     },
     "address": {
       "street": "Endereço",
+      "streetOnly": "Logradouro",
       "number": "Número",
       "building": "Edifício (korpus ou stroenie)",
       "unit": "Complemento",

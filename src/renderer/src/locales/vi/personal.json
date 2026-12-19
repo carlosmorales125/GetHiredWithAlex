@@ -175,6 +175,7 @@
     },
     "address": {
       "street": "Số nhà, tên đường",
+      "streetOnly": "Tên đường",
       "number": "Số nhà",
       "building": "Tòa nhà (korpus hoặc stroenie)",
       "unit": "Căn hộ, tầng, v.v.",

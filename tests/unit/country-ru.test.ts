@@ -239,6 +239,32 @@ const fill = (field: FormField, profile: Profile) => {
 };
 
 describe('names on Russian forms (Review Focus 5)', () => {
+  it('writes a name-and-surname field in the label’s own order, without the patronymic', () => {
+    const profile = withItems([...others, ivan, home]);
+    const expected: [string, string][] = [
+      ['Имя и фамилия', 'Иван Иванов'],
+      ['Имя Фамилия', 'Иван Иванов'],
+      ['Фамилия и имя', 'Иванов Иван'],
+      ['Фамилия, имя', 'Иванов Иван'],
+      ['Фамилия, имя, отчество', 'Иванов Иван Иванович'],
+      ['Имя, отчество, фамилия', 'Иван Иванович Иванов'],
+    ];
+    for (const [label, value] of expected) {
+      expect(labelKey(label, 'ru'), label).toBe('fullName');
+      expect(fill({ label, type: 'text' }, profile), label).toBe(value);
+    }
+    // The fill guard finds the same value again.
+    const field = { label: 'Имя и фамилия', type: 'text' } as const;
+    const result = resolveField(field, profile);
+    if (result.kind === 'fill')
+      expect(
+        checkFill(
+          { field, value: result.value, source: result.source },
+          { items: [...others, ivan, home], answers: [], jobCountry: 'RU', language: 'ru' },
+        ),
+      ).toEqual({ ok: true });
+  });
+
   it('writes ФИО family name, given name and patronymic', () => {
     const profile = withItems([...others, ivan, home]);
     for (const label of ['ФИО', 'Ф.И.О.', 'Фамилия, имя, отчество', 'Фамилия Имя Отчество'])
@@ -406,6 +432,17 @@ describe('addresses on Russian forms', () => {
   it('writes the building with the house number on a page without a field for it', () => {
     const page = { streetNumber: true, building: false, unit: true };
     expect(fill({ label: 'Дом', type: 'text' }, { ...both, page })).toBe('7, стр. 2');
+    // A bare building number is named, so "12, 3" is never ambiguous.
+    const bare = item('address', { ...registered.data, building: '3', registered: false });
+    const bareProfile = { ...withItems([...others, ivan, bare]), page };
+    expect(fill({ label: 'Дом', type: 'text' }, bareProfile)).toBe('12, корп. 3');
+    expect(fill({ label: 'Адрес проживания', type: 'text' }, withItems([...others, bare]))).toEqual(
+      expect.stringContaining('12, корп. 3'),
+    );
+    // On an English form it is written as typed.
+    expect(
+      fill({ label: 'Address', type: 'text' }, withItems([...others, bare], 'en', 'RU')),
+    ).toEqual(expect.stringContaining('12, 3'));
   });
 
   it('fills the parts of the registration address from the one marked registered', () => {
@@ -504,6 +541,16 @@ describe('Russian ID numbers by their shape (Review Focus 4)', () => {
     for (const answer of ['+7 912 345-67-89', '8 912 345 67 89', '89123456789', '+79123456789'])
       for (const question of ['Anything', 'Телефон', 'Мобильный телефон', 'Phone'])
         expect(never(answer, question), `${answer} ${question}`).toBe(false);
+  });
+
+  it('reads only ИНН, or INN in capitals, as the name of an ID before a number', () => {
+    // The person's own phone right after a hotel's name: no ID's name, so still their phone.
+    const mine = [PHONE_LIKE_SNILS];
+    expect(never(`Holiday Inn ${PHONE_LIKE_SNILS}`, 'Anything', mine)).toBe(false);
+    expect(never(`holiday inn ${PHONE_LIKE_SNILS}`, 'Anything', mine)).toBe(false);
+    // Right after the ИНН's name it is never let off as a phone.
+    for (const label of ['ИНН', 'Инн', 'INN', 'ИНН:', 'INN no.'])
+      expect(never(`${label} ${PHONE_LIKE_SNILS}`, 'Anything', mine), label).toBe(true);
   });
 
   it('never refuses a mobile that passes the СНИЛС check where it is a phone', () => {

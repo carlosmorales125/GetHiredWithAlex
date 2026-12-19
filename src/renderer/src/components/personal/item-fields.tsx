@@ -93,6 +93,8 @@ function AddressFields(props: {
     (filledBefore.registered ||
       (homeCountry !== null && packFor(homeCountry)?.address.registered === true));
   const label = (field: string) => {
+    // With the house number in a field of its own, the street field holds the street alone.
+    if (field === 'street' && parts) return t('field.address.streetOnly');
     const types = layout.labels as Record<string, string>;
     return t(
       (field in types
@@ -100,11 +102,15 @@ function AddressFields(props: {
         : `field.address.${field}`) as never,
     );
   };
-  // The street's row gets the house number, and the complement comes right after it.
+  // The street's row gets the house number and the building, and the complement comes right
+  // after it. A building saved before shows whatever the country.
+  const extra = building ? ['building'] : [];
   const rows = layout.rows.flatMap((row): string[][] =>
-    parts && row.includes('street')
-      ? [[...row, 'number', ...(building ? ['building'] : [])], ['unit']]
-      : [row],
+    !row.includes('street')
+      ? [row]
+      : parts
+        ? [[...row, 'number', ...extra], ['unit']]
+        : [[...row, ...extra]],
   );
   return (
     <div className="mt-3 grid gap-4">

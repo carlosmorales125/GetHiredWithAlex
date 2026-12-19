@@ -175,6 +175,7 @@
     },
     "address": {
       "street": "Straße und Hausnummer",
+      "streetOnly": "Straße",
       "number": "Hausnummer",
       "building": "Gebäude (korpus oder stroenie)",
       "unit": "Wohnung, Etage usw.",

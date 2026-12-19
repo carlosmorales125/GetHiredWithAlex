@@ -175,6 +175,7 @@
     },
     "address": {
       "street": "گلی کا پتہ",
+      "streetOnly": "سڑک",
       "number": "مکان نمبر",
       "building": "عمارت (korpus یا stroenie)",
       "unit": "اپارٹمنٹ، منزل وغیرہ",

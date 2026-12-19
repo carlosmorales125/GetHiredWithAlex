@@ -175,6 +175,7 @@
     },
     "address": {
       "street": "番地・建物名",
+      "streetOnly": "町名・丁目",
       "number": "番地",
       "building": "棟（korpus または stroenie）",
       "unit": "建物名・部屋番号",

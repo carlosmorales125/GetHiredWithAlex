@@ -19,6 +19,7 @@ import {
   labelKey,
   MODEL_KEYS,
   namesDistrict,
+  nameParts,
   namesHouseNumber,
   namesOtherParty,
   namesThing,
@@ -223,12 +224,12 @@ function streetLine(
   language: LanguageCode,
   page: PageParts | undefined,
 ): string {
-  if (namesHouseNumber(label, language)) return streetAndNumber(address);
+  if (namesHouseNumber(label, language)) return streetAndNumber(address, language);
   const whole = asksWholeAddress(label) || asksNumberToo(label, language);
   if (!whole || !address.number.trim()) return address.street;
   const line = page?.streetNumber
     ? address.street.trim()
-    : streetAndNumber(page?.building ? { ...address, building: '' } : address);
+    : streetAndNumber(page?.building ? { ...address, building: '' } : address, language);
   const unit = page?.unit ? '' : address.unit.trim();
   const joiner = countryCodeOf(address.country) === 'JP' ? ' ' : ', ';
   return [line, unit].filter(Boolean).join(joiner);
@@ -295,21 +296,24 @@ function lookUp(
       const middle = person?.data.middleName.trim() ?? '';
       return text(nameIn(asksInitial(label) ? [...middle].slice(0, 1).join('') : middle), person);
     }
-    case 'fullName':
+    case 'fullName': {
       // The whole name, with the middle name or patronymic: "Иванов Иван Иванович" (ФИО),
-      // "Jane Marie Doe".
+      // "Jane Marie Doe". A label that names the parts gets them in its own order, and the
+      // patronymic only when it names it too: "Имя и фамилия" is "Иван Иванов".
+      const parts = nameParts(label, language);
       return text(
         nameIn(
           orderedName(
             person?.data.firstName ?? '',
             person?.data.lastName ?? '',
-            namesFamilyFirst(),
+            parts ? !parts.givenFirst : namesFamilyFirst(),
             language,
-            person?.data.middleName ?? '',
+            parts && !parts.middle ? '' : (person?.data.middleName ?? ''),
           ),
         ),
         person,
       );
+    }
     case 'firstNameReading':
       return text(readingFor(person?.data.firstNameReading ?? '', label), person);
     case 'lastNameReading':
@@ -345,7 +349,9 @@ function lookUp(
     case 'streetNumber':
       // With the building, unless the page asks for it in a field of its own: "12, корп. 3".
       return text(
-        profile.page?.building ? address?.data.number : address && houseNumber(address.data),
+        profile.page?.building
+          ? address?.data.number
+          : address && houseNumber(address.data, language),
         address,
       );
     case 'building':
@@ -355,7 +361,7 @@ function lookUp(
     case 'registeredAddress': {
       // Only an address the person marked as the one on their ID card; never another one.
       const registered = ofKind(items, 'address').find(({ data }) => data.registered);
-      return registered ? text(addressLine(registered.data), registered) : null;
+      return registered ? text(addressLine(registered.data, language), registered) : null;
     }
     case 'area':
       return text(address?.data.area, address);

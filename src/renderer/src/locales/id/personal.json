@@ -175,6 +175,7 @@
     },
     "address": {
       "street": "Alamat jalan",
+      "streetOnly": "Nama jalan",
       "number": "Nomor rumah",
       "building": "Gedung (korpus atau stroenie)",
       "unit": "Apartemen, unit, lantai, dll.",

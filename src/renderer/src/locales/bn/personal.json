@@ -175,6 +175,7 @@
     },
     "address": {
       "street": "রাস্তার ঠিকানা",
+      "streetOnly": "রাস্তা",
       "number": "বাড়ির নম্বর",
       "building": "ভবন (korpus বা stroenie)",
       "unit": "ফ্ল্যাট, তলা ইত্যাদি",

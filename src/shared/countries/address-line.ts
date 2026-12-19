@@ -55,21 +55,33 @@ const NO_COMMAS: ReadonlySet<CountryCode> = new Set(['JP']);
  */
 export function streetAndNumber(
   address: Pick<AddressParts, 'street' | 'number' | 'building' | 'country'>,
+  language?: string,
 ) {
   const country = countryCodeOf(address.country) ?? '';
   const street = address.street.trim();
-  const number = houseNumber(address);
+  const number = houseNumber(address, language);
   return NUMBER_FIRST.has(country)
     ? [number, street].filter(Boolean).join(' ')
     : [street, number].filter(Boolean).join(NO_COMMAS.has(country) ? ' ' : ', ');
 }
 
+/** The word for a building in Russian addresses, before a bare number ("корп. 3"). */
+const BUILDING_WORD: Readonly<Record<string, string>> = { ru: 'корп.' };
+
 /**
  * The house number with its building, as written after it ("12, корп. 3"); the number alone when
- * no building is kept apart.
+ * no building is kept apart. In a language with a word for the building, a building written as a
+ * bare number ("3", "3А") gets the word, so "12, 3" is never ambiguous; one the person wrote with
+ * a word ("стр. 2", "к3") stays as typed.
  */
-export function houseNumber(address: Pick<AddressParts, 'number' | 'building'>): string {
-  return [address.number.trim(), (address.building ?? '').trim()].filter(Boolean).join(', ');
+export function houseNumber(
+  address: Pick<AddressParts, 'number' | 'building'>,
+  language?: string,
+): string {
+  const building = (address.building ?? '').trim();
+  const word = language === undefined ? undefined : BUILDING_WORD[language];
+  const named = word && /^\d/.test(building) ? `${word} ${building}` : building;
+  return [address.number.trim(), named].filter(Boolean).join(', ');
 }
 
 /** One line of the format: the text before each field, and the field. */
@@ -91,13 +103,15 @@ function tokens(line: string): { before: string; part: Part | null }[] {
  * a part the country's format has no place for comes right after the street (the city after the
  * region where the street holds it, as in Japan), so nothing saved is lost.
  */
-export function addressLine(address: AddressParts): string {
+export function addressLine(address: AddressParts, language?: string): string {
   const country = countryCodeOf(address.country) ?? '';
   const entry = Object.hasOwn(FORMATS, country) ? FORMATS[country]! : undefined;
   const format = entry?.f ?? entry?.l ?? GENERIC;
   const joiner = NO_COMMAS.has(country) ? ' ' : ', ';
   const clean = (text: string) => text.trim();
-  const streetLine = [streetAndNumber(address), clean(address.unit)].filter(Boolean).join(joiner);
+  const streetLine = [streetAndNumber(address, language), clean(address.unit)]
+    .filter(Boolean)
+    .join(joiner);
   const value = (part: Part) => (part === 'street' ? streetLine : clean(address[part]));
 
   const lines = format.split('%n').map(tokens);

@@ -38,7 +38,13 @@ export function knownValues(items: readonly PersonalItem[]): KnownValue[] {
     known.push({ key: 'address.street', value: address.street });
     // The street with its number, as a combined field holds it, so the number never shows
     // beside the street. Hidden first, as the longer value.
-    if (address.number.trim()) known.push({ key: 'address.line', value: streetAndNumber(address) });
+    if (address.number.trim()) {
+      known.push({ key: 'address.line', value: streetAndNumber(address) });
+      // As a Russian form gets it, with the word for a bare building ("12, корп. 3").
+      const named = streetAndNumber(address, 'ru');
+      if (named !== streetAndNumber(address))
+        known.push({ key: 'address.line.named', value: named });
+    }
     // The apartment or building names the place as the street does. The house number alone is
     // left out: hiding every "123" would hide numbers in the resume too.
     known.push({ key: 'address.unit', value: address.unit });

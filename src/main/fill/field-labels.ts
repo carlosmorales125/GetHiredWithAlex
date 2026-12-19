@@ -525,8 +525,19 @@ const ru: Labels = {
   firstName: ['имя'],
   lastName: ['фамилия'],
   middleName: ['отчество'],
-  // ФИО: family name, given name and patronymic, in that order (`orderedName`).
-  fullName: ['фио', 'ф и о', 'полное имя', 'фамилия имя отчество'],
+  // ФИО: family name, given name and patronymic, in that order (`orderedName`). A label naming
+  // the parts is written in its own order (`nameParts`): "Имя и фамилия" is "Иван Иванов".
+  fullName: [
+    'фио',
+    'ф и о',
+    'полное имя',
+    'фамилия имя отчество',
+    'имя отчество фамилия',
+    'имя и фамилия',
+    'фамилия и имя',
+    'имя фамилия',
+    'фамилия имя',
+  ],
   preferredName: ['предпочитаемое имя'],
   email: ['электронная почта', 'email', 'e-mail', 'адрес электронной почты', 'эл почта'],
   phone: [
@@ -1331,6 +1342,37 @@ const LATIN_NAME_WORDS = [
 export function asksLatinName(label: string): boolean {
   const text = normalizeLabel(label);
   return LATIN_NAME_WORDS.some((word) => holds(text, word));
+}
+
+/** Where a whole word first stands in a normalized text, or -1. */
+function wordIndex(text: string, word: string): number {
+  const escaped = word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return text.search(new RegExp(`(?<![${WORD}])${escaped}(?![${WORD}])`, 'u'));
+}
+
+/**
+ * The parts a full-name field names, in its own order: "Имя и фамилия" asks for the given name,
+ * then the family name, and no patronymic; "Фамилия, имя, отчество" for all three, family name
+ * first. Null when the label doesn't name both the given and the family name ("ФИО", "Full
+ * name"), or is in a script without spaces, where those words sit inside others (姓名).
+ */
+export function nameParts(
+  label: string,
+  language: LanguageCode,
+): { givenFirst: boolean; middle: boolean } | null {
+  const text = normalizeLabel(label);
+  if (UNSPACED.test(text)) return null;
+  const at = (key: 'firstName' | 'lastName' | 'middleName') => {
+    const found = [language, 'en' as const]
+      .flatMap((code) => FIELD_LABELS[code][key])
+      .map((word) => wordIndex(text, normalizeLabel(word)))
+      .filter((index) => index >= 0);
+    return found.length > 0 ? Math.min(...found) : -1;
+  };
+  const given = at('firstName');
+  const family = at('lastName');
+  if (given < 0 || family < 0) return null;
+  return { givenFirst: given < family, middle: at('middleName') >= 0 };
 }
 
 /** Labels that ask for the middle name's initial only: "Middle initial", "M.I.", "MI". */

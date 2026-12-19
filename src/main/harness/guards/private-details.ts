@@ -999,7 +999,18 @@ const TIN_BEFORE = [
 
 /** An ID number's name right before the number ("CPF:", "NIK", "マイナンバー"): never a phone. */
 const ID_LABEL_BEFORE =
-  /(?:(?<![\p{L}\p{N}])(?:cpf|rg|nik|ktp|npwp|cccd|cmnd|cnic|nicop|nic|nid|brn|e-tin|ntn|b-?form|aadhaa?r|uidai|pan|my ?number|national id(?:entification)?|tax(?:payer)? identification|tax id|id(?: card)?|căn cước|định danh|снилс|инн|snils|inn|паспорт)|マイナンバー|個人番号|الرقم القومي|رقم الهوية|شناختی کارڈ|आधार|এনআইডি|জাতীয় পরিচয়পত্র|জন্ম নিবন্ধন|টিআইএন)(?:\s*(?:no\.?|n[º°]|number|nomor|số|номер|№|番号|نمبر|নম্বর|নং))?\s*[:：#.-]?\s*$/iu;
+  /(?:(?<![\p{L}\p{N}])(?:cpf|rg|nik|ktp|npwp|cccd|cmnd|cnic|nicop|nic|nid|brn|e-tin|ntn|b-?form|aadhaa?r|uidai|pan|my ?number|national id(?:entification)?|tax(?:payer)? identification|tax id|id(?: card)?|căn cước|định danh|снилс|инн|snils|паспорт)|マイナンバー|個人番号|الرقم القومي|رقم الهوية|شناختی کارڈ|आधार|এনআইডি|জাতীয় পরিচয়পত্র|জন্ম নিবন্ধন|টিআইএন)(?:\s*(?:no\.?|n[º°]|number|nomor|số|номер|№|番号|نمبر|নম্বর|নং))?\s*[:：#.-]?\s*$/iu;
+
+/**
+ * Russia's tax number in Latin letters, "INN", only in capitals: "inn" and "Inn" are ordinary
+ * words ("Holiday Inn"). ИНН counts in any case, in the names above.
+ */
+const INN = '(?<![\\p{L}\\p{N}])INN(?![\\p{L}\\p{N}])';
+const INN_WORD = new RegExp(INN, 'u');
+const INN_BEFORE = new RegExp(
+  `${INN}(?:\\s*(?:[Nn]o\\.?|NO\\.?|[Nn]umber))?\\s*[:：#.-]?\\s*$`,
+  'u',
+);
 
 /**
  * Whether a window that passes an ID number's check is a phone number instead, judged on its whole
@@ -1018,7 +1029,12 @@ function phoneNotId(
 ): boolean {
   if (CPF_PUNCTUATION.test(run.text)) return false;
   const before = value.slice(0, run.start);
-  if (ID_LABEL_BEFORE.test(before) || TIN_BEFORE.some((tin) => tin.test(before))) return false;
+  if (
+    ID_LABEL_BEFORE.test(before) ||
+    INN_BEFORE.test(before) ||
+    TIN_BEFORE.some((tin) => tin.test(before))
+  )
+    return false;
   const { digits } = run;
   // The same number with or without its country code and trunk 0: "+62 821…" and "0821…".
   const national = digits.replace(/^0/, '');
@@ -1217,7 +1233,7 @@ const OTHER_NUMBER_BEFORE = new RegExp(
  * "identity", "identification", شناخت and পরিচয়পত্র on their own.
  */
 const ID_WORD =
-  /(?<![\p{L}\p{N}])(?:cpf|rg|nik|ktp|npwp|cccd|cmnd|cnic|nicop|nic|nid|brn|e-tin|ntn|b-?form|aadhaa?r|uidai|pan|my ?number|id|identity|identification|căn cước|định danh|снилс|инн|snils|inn|паспорт|passport)(?![\p{L}\p{N}])|マイナンバー|個人番号|الرقم القومي|رقم الهوية|شناخت|आधार|এনআইডি|পরিচয়পত্র|জন্ম নিবন্ধন|টিআইএন/iu;
+  /(?<![\p{L}\p{N}])(?:cpf|rg|nik|ktp|npwp|cccd|cmnd|cnic|nicop|nic|nid|brn|e-tin|ntn|b-?form|aadhaa?r|uidai|pan|my ?number|id|identity|identification|căn cước|định danh|снилс|инн|snils|паспорт|passport)(?![\p{L}\p{N}])|マイナンバー|個人番号|الرقم القومي|رقم الهوية|شناخت|आधार|এনআইডি|পরিচয়পত্র|জন্ম নিবন্ধন|টিআইএন/iu;
 
 /**
  * Whether the text right before a number names another kind of number, and that word is the
@@ -1228,7 +1244,7 @@ function namesOtherNumber(before: string): boolean {
   const last = [...before.matchAll(OTHER_NUMBER_WORD)].at(-1);
   if (!last) return false;
   const after = before.slice(last.index + last[0].length);
-  return !ID_WORD.test(after) && !namesTin(after);
+  return !ID_WORD.test(after) && !INN_WORD.test(after) && !namesTin(after);
 }
 
 /** Whether a CNIC written in its own groups is anywhere in the answer. */

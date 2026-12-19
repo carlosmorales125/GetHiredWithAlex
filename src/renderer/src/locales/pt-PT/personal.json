@@ -175,6 +175,7 @@
     },
     "address": {
       "street": "Morada",
+      "streetOnly": "Rua",
       "number": "Número da porta",
       "building": "Edifício (korpus ou stroenie)",
       "unit": "Andar, fração, etc.",

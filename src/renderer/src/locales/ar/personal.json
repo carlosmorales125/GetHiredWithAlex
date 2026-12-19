@@ -175,6 +175,7 @@
     },
     "address": {
       "street": "عنوان الشارع",
+      "streetOnly": "الشارع",
       "number": "رقم المبنى",
       "building": "المبنى (korpus أو stroenie)",
       "unit": "الشقة، الطابق، إلخ",

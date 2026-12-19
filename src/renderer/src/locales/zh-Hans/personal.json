@@ -175,6 +175,7 @@
     },
     "address": {
       "street": "街道地址",
+      "streetOnly": "街道",
       "number": "门牌号",
       "building": "楼栋（korpus 或 stroenie）",
       "unit": "公寓、楼层等",

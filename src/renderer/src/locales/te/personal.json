@@ -175,6 +175,7 @@
     },
     "address": {
       "street": "వీధి చిరునామా",
+      "streetOnly": "వీధి",
       "number": "ఇంటి నంబర్",
       "building": "భవనం (korpus లేదా stroenie)",
       "unit": "ఫ్లాట్, అంతస్తు మొదలైనవి",

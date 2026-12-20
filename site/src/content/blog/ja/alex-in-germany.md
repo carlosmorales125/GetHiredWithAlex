@@ -1,15 +1,15 @@
 ---
-title: 'Alex がドイツの求人応募に対応しました'
-description: 'Alex がドイツの応募フォームに入力できるように。ドイツ語・英語に対応し、Vorname・Name、通り名と番地は別に入力。Steuer-ID、IBAN、Anrede はあなたの手元に。'
+title: Alex がドイツの求人応募に対応しました
+description: Alex がドイツの応募フォームに入力できるように。ドイツ語・英語に対応し、Vorname・Name、通り名と番地は別に入力。Steuer-ID、IBAN、Anrede はあなたの手元に。
 date: 2026-12-20
 author: Quanhex
 tags:
-  - 'プライバシー'
-  - '履歴書'
+  - プライバシー
+  - 履歴書
 translationKey: alex-in-germany
 translatedFrom:
   language: en
-  hash: 8cd78714778c8f75
+  hash: f4147a156c33b197
 draft: true
 ---
 
@@ -71,7 +71,7 @@ Alex が保存する情報は、お使いのシステムが対応していれば
 
 ## 今後の予定
 
-ドイツは、Alex が対応する16番目の国です。米国、インド、日本、ブラジル、エジプト、インドネシア、ベトナム、パキスタン、バングラデシュ、中国、シンガポール、ロシア、ベラルーシ、カザフスタン、キルギスに続きます。次は、ドイツ語が話されている他の国々、オーストリア、スイス、リヒテンシュタイン、ルクセンブルク、ベルギーです。ドイツと同じリリースでの対応を予定しており、各国はこのブログでお知らせします。
+同じリリースで、[オーストリア](/blog/alex-in-austria)、[スイス](/blog/alex-in-switzerland)、[リヒテンシュタイン](/blog/alex-in-liechtenstein)、[ルクセンブルク](/blog/alex-in-luxembourg)、[ベルギー](/blog/alex-in-belgium)にも対応しました。各国に専用の記事があり、Alex は6か国すべての応募に対応しています。次は、フランスをはじめとする他のフランス語圏の国々での応募に向けて準備を進めています。
 
 ## まとめ
 

@@ -1,15 +1,15 @@
 ---
-title: 'Alex fonctionne désormais pour les candidatures en Allemagne'
+title: Alex fonctionne désormais pour les candidatures en Allemagne
 description: 'Alex remplit les formulaires allemands en allemand ou en anglais : Vorname, Name, rue et numéro à part. Steuer-ID, IBAN et Anrede restent à vous.'
 date: 2026-12-20
 author: Quanhex
 tags:
-  - 'confidentialité'
-  - 'CV'
+  - confidentialité
+  - CV
 translationKey: alex-in-germany
 translatedFrom:
   language: en
-  hash: 8cd78714778c8f75
+  hash: f4147a156c33b197
 draft: true
 ---
 
@@ -71,7 +71,7 @@ Si vous vivez en Allemagne et que quelque chose semble faux, dites-le-nous. Un e
 
 ## La suite
 
-L’Allemagne est le seizième pays pris en charge par Alex, après les États-Unis, l’Inde, le Japon, le Brésil, l’Égypte, l’Indonésie, le Vietnam, le Pakistan, le Bangladesh, la Chine, Singapour, la Russie, la Biélorussie, le Kazakhstan et le Kirghizistan. Viennent ensuite les autres pays où l’on parle allemand : l’Autriche, la Suisse, le Liechtenstein, le Luxembourg et la Belgique. Ils sont prévus pour la même version que l’Allemagne, et chacun sera présenté ici, sur le blog.
+Dans la même version arrivent [l’Autriche](/blog/alex-in-austria), [la Suisse](/blog/alex-in-switzerland), [le Liechtenstein](/blog/alex-in-liechtenstein), [le Luxembourg](/blog/alex-in-luxembourg) et [la Belgique](/blog/alex-in-belgium), chacun avec son propre article, si bien qu’Alex fonctionne désormais pour les candidatures dans ces six pays. Ensuite, les candidatures dans les autres pays francophones, dont la France, sont en route.
 
 ## En bref
 

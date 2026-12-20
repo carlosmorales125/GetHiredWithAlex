@@ -1,15 +1,15 @@
 ---
-title: 'O Alex agora funciona com candidaturas na Alemanha'
+title: O Alex agora funciona com candidaturas na Alemanha
 description: 'O Alex preenche formulários alemães em alemão ou inglês: Vorname, Name, rua e número separados. Steuer-ID, IBAN e Anrede ficam com você.'
 date: 2026-12-20
 author: Quanhex
 tags:
-  - 'privacidade'
-  - 'currículos'
+  - privacidade
+  - currículos
 translationKey: alex-in-germany
 translatedFrom:
   language: en
-  hash: 8cd78714778c8f75
+  hash: f4147a156c33b197
 draft: true
 ---
 
@@ -71,7 +71,7 @@ Se você mora na Alemanha e algo parecer errado, conte para nós. Um e-mail de u
 
 ## O que vem a seguir
 
-A Alemanha é o 16º país com que o Alex funciona, depois de Estados Unidos, Índia, Japão, Brasil, Egito, Indonésia, Vietnã, Paquistão, Bangladesh, China, Singapura, Rússia, Belarus, Cazaquistão e Quirguistão. Os próximos são os outros países onde se fala alemão: Áustria, Suíça, Liechtenstein, Luxemburgo e Bélgica. Eles estão previstos para a mesma versão da Alemanha, e cada um será apresentado aqui no blog.
+Na mesma versão chegam [Áustria](/blog/alex-in-austria), [Suíça](/blog/alex-in-switzerland), [Liechtenstein](/blog/alex-in-liechtenstein), [Luxemburgo](/blog/alex-in-luxembourg) e [Bélgica](/blog/alex-in-belgium), cada um com seu próprio post, então o Alex agora funciona para candidaturas nos seis países. Em seguida, as candidaturas nos outros países de língua francesa, entre eles a França, estão a caminho.
 
 ## Em resumo
 

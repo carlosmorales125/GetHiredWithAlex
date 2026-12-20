@@ -1,15 +1,15 @@
 ---
-title: 'Alex 现已支持德国的求职申请'
-description: 'Alex 现在能用德语或英语填写德国求职表格：Vorname、Name、街道和门牌号分开填。Steuer-ID、IBAN 和 Anrede 由你自己填写。'
+title: Alex 现已支持德国的求职申请
+description: Alex 现在能用德语或英语填写德国求职表格：Vorname、Name、街道和门牌号分开填。Steuer-ID、IBAN 和 Anrede 由你自己填写。
 date: 2026-12-20
 author: Quanhex
 tags:
-  - '隐私'
-  - '简历'
+  - 隐私
+  - 简历
 translationKey: alex-in-germany
 translatedFrom:
   language: en
-  hash: 8cd78714778c8f75
+  hash: f4147a156c33b197
 draft: true
 ---
 
@@ -71,7 +71,7 @@ Alex 保存的信息留在你的电脑上，在系统支持时存放于加密的
 
 ## 接下来
 
-德国是 Alex 支持的第十六个国家，此前是美国、印度、日本、巴西、埃及、印度尼西亚、越南、巴基斯坦、孟加拉国、中国、新加坡、俄罗斯、白俄罗斯、哈萨克斯坦和吉尔吉斯斯坦。接下来是其他说德语的国家：奥地利、瑞士、列支敦士登、卢森堡和比利时。它们计划与德国同一个版本发布，每个国家都会在本博客上公布。
+同一个版本里还有[奥地利](/blog/alex-in-austria)、[瑞士](/blog/alex-in-switzerland)、[列支敦士登](/blog/alex-in-liechtenstein)、[卢森堡](/blog/alex-in-luxembourg)和[比利时](/blog/alex-in-belgium)，每个国家各有一篇文章，所以 Alex 现在支持这六个国家的求职申请。接下来，包括法国在内的其他法语国家的求职申请正在准备中。
 
 ## 简而言之
 

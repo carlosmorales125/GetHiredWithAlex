@@ -1,15 +1,15 @@
 ---
-title: 'Alex kini bisa untuk lamaran kerja di Jerman'
+title: Alex kini bisa untuk lamaran kerja di Jerman
 description: 'Alex mengisi formulir Jerman dalam bahasa Jerman atau Inggris: Vorname, Name, jalan dan nomor rumah terpisah. Steuer-ID, IBAN, dan Anrede tetap Anda isi.'
 date: 2026-12-20
 author: Quanhex
 tags:
-  - 'privasi'
-  - 'CV'
+  - privasi
+  - CV
 translationKey: alex-in-germany
 translatedFrom:
   language: en
-  hash: 8cd78714778c8f75
+  hash: f4147a156c33b197
 draft: true
 ---
 
@@ -71,7 +71,7 @@ Bila Anda tinggal di Jerman dan ada yang tampak keliru, beri tahu kami. Email sa
 
 ## Selanjutnya
 
-Jerman adalah negara keenam belas yang didukung Alex, setelah Amerika Serikat, India, Jepang, Brasil, Mesir, Indonesia, Vietnam, Pakistan, Bangladesh, Tiongkok, Singapura, Rusia, Belarus, Kazakhstan, dan Kirgizstan. Berikutnya negara-negara lain tempat bahasa Jerman dipakai: Austria, Swiss, Liechtenstein, Luksemburg, dan Belgia. Semuanya direncanakan untuk rilis yang sama dengan Jerman, dan masing-masing akan diumumkan di blog ini.
+Dalam rilis yang sama hadir [Austria](/blog/alex-in-austria), [Swiss](/blog/alex-in-switzerland), [Liechtenstein](/blog/alex-in-liechtenstein), [Luksemburg](/blog/alex-in-luxembourg), dan [Belgia](/blog/alex-in-belgium), masing-masing dengan tulisannya sendiri, sehingga Alex kini berfungsi untuk lamaran di keenam negara itu. Berikutnya, lamaran di negara berbahasa Prancis lainnya, termasuk Prancis, sedang dalam perjalanan.
 
 ## Singkatnya
 

@@ -67,7 +67,7 @@ If you live in Germany and something looks wrong, please tell us. A one-line ema
 
 ## What's next
 
-Germany is the sixteenth country Alex supports, after the United States, India, Japan, Brazil, Egypt, Indonesia, Vietnam, Pakistan, Bangladesh, China, Singapore, Russia, Belarus, Kazakhstan and Kyrgyzstan. The other countries where German is spoken are next: Austria, Switzerland, Liechtenstein, Luxembourg and Belgium. They are planned for the same release as Germany, and each is announced here on the blog.
+Germany is not alone. It comes in the same release as [Austria](/blog/alex-in-austria), [Switzerland](/blog/alex-in-switzerland), [Liechtenstein](/blog/alex-in-liechtenstein), [Luxembourg](/blog/alex-in-luxembourg) and [Belgium](/blog/alex-in-belgium), each with its own post, so Alex now works for job applications in all six. Next, job applications in the other French-speaking countries, France and others, are on the way.
 
 ## In short
 

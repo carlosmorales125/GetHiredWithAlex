@@ -1,15 +1,15 @@
 ---
-title: 'Alex unterstützt jetzt Bewerbungen in Deutschland'
+title: Alex unterstützt jetzt Bewerbungen in Deutschland
 description: 'Alex füllt jetzt deutsche Formulare auf Deutsch oder Englisch aus: Vorname, Name, Straße, Hausnummer getrennt. Steuer-ID, IBAN, Anrede bleiben bei Ihnen.'
 date: 2026-12-20
 author: Quanhex
 tags:
-  - 'Datenschutz'
-  - 'Lebensläufe'
+  - Datenschutz
+  - Lebensläufe
 translationKey: alex-in-germany
 translatedFrom:
   language: en
-  hash: 8cd78714778c8f75
+  hash: f4147a156c33b197
 draft: true
 ---
 
@@ -71,7 +71,7 @@ Wenn Sie in Deutschland leben und etwas nicht stimmt, sagen Sie es uns bitte. Ei
 
 ## Wie es weitergeht
 
-Deutschland ist das sechzehnte Land, das Alex unterstützt, nach den USA, Indien, Japan, Brasilien, Ägypten, Indonesien, Vietnam, Pakistan, Bangladesch, China, Singapur, Russland, Belarus, Kasachstan und Kirgisistan. Als Nächstes folgen die übrigen Länder, in denen Deutsch gesprochen wird: Österreich, die Schweiz, Liechtenstein, Luxemburg und Belgien. Sie sind für dieselbe Version wie Deutschland geplant, und jedes wird hier im Blog vorgestellt.
+In derselben Version erscheinen [Österreich](/blog/alex-in-austria), [die Schweiz](/blog/alex-in-switzerland), [Liechtenstein](/blog/alex-in-liechtenstein), [Luxemburg](/blog/alex-in-luxembourg) und [Belgien](/blog/alex-in-belgium), jeweils mit eigenem Beitrag, sodass Alex jetzt bei Bewerbungen in allen sechs Ländern funktioniert. Als Nächstes sind Bewerbungen in den weiteren französischsprachigen Ländern auf dem Weg, darunter Frankreich.
 
 ## Kurz gesagt
 

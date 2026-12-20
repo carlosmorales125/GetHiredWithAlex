@@ -1,15 +1,15 @@
 ---
-title: 'Alex nay đã hỗ trợ hồ sơ xin việc tại Đức'
+title: Alex nay đã hỗ trợ hồ sơ xin việc tại Đức
 description: 'Alex điền biểu mẫu xin việc của Đức bằng tiếng Đức hoặc Anh: Vorname, Name, tên đường và số nhà tách riêng. Steuer-ID, IBAN và Anrede do bạn tự điền.'
 date: 2026-12-20
 author: Quanhex
 tags:
-  - 'quyền riêng tư'
-  - 'CV'
+  - quyền riêng tư
+  - CV
 translationKey: alex-in-germany
 translatedFrom:
   language: en
-  hash: 8cd78714778c8f75
+  hash: f4147a156c33b197
 draft: true
 ---
 
@@ -71,7 +71,7 @@ Nếu bạn sống ở Đức và thấy điều gì sai, xin hãy cho chúng t�
 
 ## Tiếp theo
 
-Đức là quốc gia thứ mười sáu mà Alex hỗ trợ, sau Hoa Kỳ, Ấn Độ, Nhật Bản, Brazil, Ai Cập, Indonesia, Việt Nam, Pakistan, Bangladesh, Trung Quốc, Singapore, Nga, Belarus, Kazakhstan và Kyrgyzstan. Tiếp theo là các nước khác nói tiếng Đức: Áo, Thụy Sĩ, Liechtenstein, Luxembourg và Bỉ. Các nước này được lên kế hoạch cùng bản phát hành với Đức, và mỗi nước sẽ được công bố trên blog này.
+Cùng bản này có thêm [Áo](/blog/alex-in-austria), [Thụy Sĩ](/blog/alex-in-switzerland), [Liechtenstein](/blog/alex-in-liechtenstein), [Luxembourg](/blog/alex-in-luxembourg) và [Bỉ](/blog/alex-in-belgium), mỗi nước một bài riêng, nên Alex nay hoạt động với hồ sơ xin việc ở cả sáu nước. Tiếp theo, hồ sơ xin việc ở các nước nói tiếng Pháp khác, trong đó có Pháp, đang được chuẩn bị.
 
 ## Tóm lại
 

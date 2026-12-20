@@ -452,6 +452,34 @@ describe('fixes from the Task 5 review', () => {
         expect(never(answer, 'Anything', countries), `${answer} ${countries.join()}`).toBe(true);
   });
 
+  it('refuses the French passport and the English voter card next to their names (fix round 1)', () => {
+    for (const answer of [
+      'Passeport : 12AB34567',
+      'Passeport n° 12AB34567',
+      'Passeport N° 12AB34567',
+      'Passeport no 12AB34567',
+      'Passeport numéro 12AB34567',
+      'Voter ID: 1234567',
+      'Voter card 1234567',
+      'Electoral card: 1234567',
+      'Electoral card number 1234567',
+    ])
+      for (const countries of [[], ['GQ'], ['TL'], ['US']])
+        expect(never(answer, 'Anything', countries), `${answer} ${countries.join()}`).toBe(true);
+  });
+
+  it('reads "es" and "est" before the number, only after an ID\'s name (fix round 1)', () => {
+    for (const answer of ['Mi DIP es 1234567', 'Mon DIP est 1234567', 'Mi NIF es 1234567'])
+      for (const countries of [[], ['GQ'], ['TL'], ['US']])
+        expect(never(answer, 'Anything', countries), `${answer} ${countries.join()}`).toBe(true);
+    for (const answer of [
+      'El total es 1234567',
+      "C'est 1234567 euros",
+      'Voter turnout est 1234567',
+    ])
+      expect(never(answer), answer).toBe(false);
+  });
+
   it('reads "n.º" before a number as the ID\'s, after any ID name (`ID_LABEL_BEFORE`)', () => {
     // Even when the digits are one of the person's own phones: right after an ID's name they
     // are the ID.

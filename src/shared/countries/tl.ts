@@ -8,15 +8,19 @@ import type { CountryPack } from './schema';
  * person clicks it).
  *
  * The Labour Law (Lei n.º 4/2012) gives every worker, man or woman, equal opportunity and treatment
- * in access to employment (art. 6, from FAOLEX's summary; the Ministry of Justice's text wasn't
- * reachable here). No data protection law was found. By Alex's own rule for every country all ID
+ * in access to employment (FAOLEX's summary; the Ministry of Justice's text wasn't reachable here,
+ * so the article wasn't checked). No data protection law was found. By Alex's own rule for every country all ID
  * numbers and bank details, and the questions in `PORTUGUESE_FORM_QUESTIONS`, are left to the
  * person.
  *
  * ID numbers: the BI (Decreto-Lei 2/2004: a sequential number and control digits, whose algorithm
- * isn't published), the voter card (cartão eleitoral, Lei 6/2016) and the passport. No source
+ * isn't published), the voter card (cartão eleitoral, Lei 6/2016) and the passport. Both laws are
+ * cited from the plan's research (2026-12-19), not checked here. No source
  * giving their shapes was found, so each is refused only next to its name
  * (guards/private-details.ts).
+ *
+ * Phones (guards/private-details.ts): mobiles 72 to 78 and six digits. The cited source gives 73 to
+ * 78; 72 is unverified.
  *
  * The address: no bundled layout (street, town, region and postal code, as for any country).
  * "Município", "Posto administrativo" and "Suco" are asked.
@@ -57,12 +61,6 @@ export const TL_PACK: CountryPack = {
       read: '2026-12-20',
       covers:
         'Lei do Trabalho n.º 4/2012 (FAOLEX summary, from search results): all workers, men and women, are entitled to equal opportunities and treatment in access to employment, vocational training, working conditions and pay',
-    },
-    {
-      url: 'https://www.mj.gov.tl/jornal/public/docs/2012/traducao/Lei_do_Trabalho.pdf',
-      read: '2026-12-20',
-      covers:
-        "The Ministry of Justice's Portuguese text of Lei n.º 4/2012 (art. 6, equal opportunity): the address didn't resolve here, so the text wasn't read",
     },
     {
       url: 'https://en.wikipedia.org/wiki/Telephone_numbers_in_East_Timor',

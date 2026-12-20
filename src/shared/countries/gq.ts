@@ -82,6 +82,10 @@ const FRENCH_FORM_QUESTIONS: CountryPack['sensitiveQuestions'] = [
  * their shapes or checks was found (searched 2026-12-20), so each is refused only next to its name
  * (guards/private-details.ts).
  *
+ * Phones (guards/private-details.ts): 222, 551 and 555 (mobiles), 333 and 335 (landlines), and six
+ * digits. The cited source gives GETESA 222 and 333 and HiTs 551 and 35x; 555 and 335 are
+ * unverified.
+ *
  * The address: no bundled layout (street, town, region and postal code, as for any country). The
  * province fills "Provincia"; the barrio is asked.
  */

@@ -1243,8 +1243,8 @@ function ownCountryPhone(
       // NIF").
       !(country === COUNTRY_PHONES.PT && (namesAnId(question) || ptNotPhone(run, value))) &&
       // Those of Angola, Mozambique, Cape Verde, Guinea-Bissau, São Tomé and Príncipe,
-      // Timor-Leste and Equatorial Guinea as Portugal's: never their country code without "+" or "00" (`countryCodeNotPhone`), nor
-      // when the question names an ID too.
+      // Timor-Leste and Equatorial Guinea as Portugal's: never their country code without "+"
+      // or "00" (`countryCodeNotPhone`), nor when the question names an ID too.
       !(
         LUSOPHONE_CODES.has(country) &&
         (namesAnId(question) || countryCodeNotPhone(run, value, LUSOPHONE_CODES.get(country)!))
@@ -1962,20 +1962,24 @@ const holdsNamedResidence = (value: string) =>
 /**
  * An ID number whose shape no source gives, right after its name (ruling): Cape Verde's CNI, the
  * BI and NIF of Cape Verde, Guinea-Bissau, São Tomé and Príncipe and Timor-Leste, Timor-Leste's
- * voter card, Equatorial Guinea's DIP, and their passports. The name ("CNI", "BI" and "DIP" in
- * capitals only, "NIF", "Bilhete de Identidade", "Cartão Nacional de Identificação",
- * "Passaporte", "Pasaporte", "Documento de Identidad Personal", "Cartão eleitoral", "Cartão de
- * eleitor", "N.º de eleitor"), then maybe "n.º" or "nº" (read as "n.o" and "no", `plainValue`) or
- * "número", then maybe ":", "#", "-", "." or "é", then a code of six to fifteen capital letters and digits, six
- * of them digits at least ("BI n.º 123456", "O meu BI é 1234567", "NIF 123456789", "CNI-1234567",
- * "BI.1234567", "Passaporte #J123456"). Only right after the name: "BI dashboards for 250000
- * users" is no ID. A colon, "#", "-" or "." between them counts, so some ordinary lines are
- * refused too ("BI - 2000000 euros", "Migrated BI #4500000"): refusing too much is the safe
- * direction (security fix).
+ * voter card, Equatorial Guinea's DIP, and their passports.
+ * - The name: "CNI", "BI" and "DIP" in capitals only; "NIF", "Bilhete de Identidade", "Cartão
+ *   Nacional de Identificação", "Passaporte", "Pasaporte", "Passeport", "Documento de Identidad
+ *   Personal", "Cartão eleitoral", "Cartão de eleitor", "N.º de eleitor", "Voter ID", "Voter
+ *   card", "Electoral card".
+ * - Then maybe a number word: "n.º", "nº", "n°" (read as "n.o" and "no", `plainValue`),
+ *   "número", "numéro", "number".
+ * - Then maybe ":", "#", "-" or ".", and maybe "é", "es" or "est" (is).
+ * - Then a code of six to fifteen capital letters and digits, six of them digits at least ("BI
+ *   n.º 123456", "O meu BI é 1234567", "Mon DIP est 1234567", "CNI-1234567", "Passeport n°
+ *   12AB34567").
+ * Only right after the name: "BI dashboards for 250000 users" is no ID. A separator between them
+ * counts, so some ordinary lines are refused too ("BI - 2000000 euros", "Migrated BI #4500000"):
+ * refusing too much is the safe direction (security fix).
  */
-const NUMBER_WORD = '(?:[Nn]\\.?\\s?[º°o]\\.?|[Nn][úu]mero)';
+const NUMBER_WORD = '(?:[Nn]\\.?\\s?[º°o]\\.?|[Nn][úu]mero|[Nn]um[ée]ro|[Nn]umber)';
 const NAMED_LUSOPHONE_ID = new RegExp(
-  `(?:(?<![\\p{L}\\p{N}])(?:CNI|BI|DIP)|(?<![\\p{L}\\p{N}])(?:[Nn][Ii][Ff]|[Bb]ilhete de [Ii]dentidade|[Cc]art[ãa]o [Nn]acional de [Ii]dentifica[çc][ãa]o|[Pp]assaporte|[Pp]asaporte|[Dd]ocumento de [Ii]dentidad [Pp]ersonal|[Cc]art[ãa]o (?:de )?[Ee]leitor(?:al)?|${NUMBER_WORD} de [Ee]leitor))(?![\\p{L}\\p{N}])\\s*(?:${NUMBER_WORD}\\s*)?[:：#.-]?\\s*(?:é\\s+)?${RESIDENCE_NUMBER.source}`,
+  `(?:(?<![\\p{L}\\p{N}])(?:CNI|BI|DIP)|(?<![\\p{L}\\p{N}])(?:[Nn][Ii][Ff]|[Bb]ilhete de [Ii]dentidade|[Cc]art[ãa]o [Nn]acional de [Ii]dentifica[çc][ãa]o|[Pp]assaporte|[Pp]asaporte|[Pp]asseport|[Vv]oter (?:ID|[Cc]ard)|[Ee]lectoral [Cc]ard|[Dd]ocumento de [Ii]dentidad [Pp]ersonal|[Cc]art[ãa]o (?:de )?[Ee]leitor(?:al)?|${NUMBER_WORD} de [Ee]leitor))(?![\\p{L}\\p{N}])\\s*(?:${NUMBER_WORD}\\s*)?[:：#.-]?\\s*(?:(?:é|es|est)\\s+)?${RESIDENCE_NUMBER.source}`,
   'u',
 );
 

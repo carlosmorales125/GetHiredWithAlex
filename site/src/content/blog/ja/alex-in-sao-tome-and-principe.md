@@ -10,7 +10,7 @@ translationKey: alex-in-sao-tome-and-principe
 translatedFrom:
   language: en
   hash: eb951250a48c3f0d
-draft: true
+draft: false
 ---
 
 Alex は前から求人に合わせた履歴書とカバーレターを書けましたが、サントメ・プリンシペの仕事の応募フォームは、あなたが自分で入力するしかありませんでした。現地のフォームはポルトガル語、ときに英語で、名前と住所のほかに、県（distrito）、BI、NIF、生年月日、両親の名前を尋ねることがよくあります。

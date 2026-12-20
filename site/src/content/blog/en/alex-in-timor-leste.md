@@ -6,7 +6,7 @@ author: 'Quanhex'
 tags: ['privacy', 'resumes']
 translationKey: 'alex-in-timor-leste'
 translatedFrom: null
-draft: true
+draft: false
 ---
 
 Alex could already write your tailored resume and cover letter, but filling in an application form for a job in Timor-Leste was still up to you. Forms there may be in Portuguese, English or Tetum. Besides your name and address, they often ask for your município, posto administrativo and suco, your BI, your voter card number and your estado civil.

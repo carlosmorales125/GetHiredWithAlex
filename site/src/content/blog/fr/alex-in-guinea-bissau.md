@@ -10,7 +10,7 @@ translationKey: alex-in-guinea-bissau
 translatedFrom:
   language: en
   hash: 9a2fcc134ffcf847
-draft: true
+draft: false
 ---
 
 Votre CV et votre lettre de motivation adaptés, Alex savait déjà les rédiger ; le formulaire de candidature pour un poste en Guinée-Bissau, en revanche, restait à votre charge. Là-bas, les formulaires sont en portugais, parfois en anglais, et en plus de votre nom et de votre adresse, ils demandent souvent votre BI, votre NIF, votre date de naissance, votre nationalité et votre religion.

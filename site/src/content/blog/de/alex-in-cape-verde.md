@@ -10,7 +10,7 @@ translationKey: alex-in-cape-verde
 translatedFrom:
   language: en
   hash: d2551fbb97bfd1dd
-draft: true
+draft: false
 ---
 
 Alex konnte Ihnen schon einen angepassten Lebenslauf und ein Anschreiben schreiben, aber das Bewerbungsformular für eine Stelle in Cabo Verde lag bisher bei Ihnen. Die Formulare dort sind auf Portugiesisch, manchmal auf Englisch. Zur Adresse gehören Ihre Insel („Ilha“) und Ihr Concelho (Kreis), und oft wird nach Ihrer CNI, Ihrer NIF, Ihrem Geburtsdatum und Ihrem Familienstand (estado civil) gefragt.

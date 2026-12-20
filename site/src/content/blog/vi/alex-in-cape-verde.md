@@ -10,7 +10,7 @@ translationKey: alex-in-cape-verde
 translatedFrom:
   language: en
   hash: d2551fbb97bfd1dd
-draft: true
+draft: false
 ---
 
 Alex vốn đã viết được CV và thư xin việc phù hợp với từng công việc cho bạn, nhưng biểu mẫu ứng tuyển cho một công việc ở Cabo Verde thì trước đây bạn vẫn phải tự điền. Biểu mẫu ở Cabo Verde viết bằng tiếng Bồ Đào Nha, đôi khi bằng tiếng Anh. Trong phần địa chỉ, chúng hỏi bạn sống trên đảo nào («Ilha») và thuộc concelho nào, và thường hỏi thêm CNI, NIF, ngày sinh cùng tình trạng hôn nhân (estado civil) của bạn.

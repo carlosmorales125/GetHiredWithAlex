@@ -10,7 +10,7 @@ translationKey: alex-in-sao-tome-and-principe
 translatedFrom:
   language: en
   hash: eb951250a48c3f0d
-draft: true
+draft: false
 ---
 
 Alex sudah bisa menulis CV dan surat lamaran yang disesuaikan untuk Anda, tetapi formulir lamaran untuk pekerjaan di Sao Tome dan Principe masih harus Anda isi sendiri. Formulir di sana berbahasa Portugis, kadang berbahasa Inggris, dan selain nama dan alamat sering menanyakan distrito (distrik), BI (kartu identitas), NIF (nomor pajak), tanggal lahir, dan nama orang tua Anda.

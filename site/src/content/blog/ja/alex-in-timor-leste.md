@@ -10,7 +10,7 @@ translationKey: alex-in-timor-leste
 translatedFrom:
   language: en
   hash: 04498c796bf88ae3
-draft: true
+draft: false
 ---
 
 求人に合わせた履歴書とカバーレターは以前から Alex で作れましたが、東ティモールの仕事の応募フォームは、ご自分で入力するしかありませんでした。東ティモールのフォームは、ポルトガル語、英語、テトゥン語のいずれかで書かれています。名前と住所のほかに、ムニシピオ（município）、行政ポスト（posto administrativo）、スコ（suco）、BI、選挙人カードの番号、婚姻状況（estado civil）をよく尋ねます。

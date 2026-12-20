@@ -10,7 +10,7 @@ translationKey: alex-in-cape-verde
 translatedFrom:
   language: en
   hash: d2551fbb97bfd1dd
-draft: true
+draft: false
 ---
 
 Alex memang sudah bisa menyiapkan CV dan surat lamaran yang sesuai dengan lowongan, tetapi formulir lamaran untuk pekerjaan di Tanjung Verde masih menjadi tugas Anda. Formulir di Tanjung Verde berbahasa Portugis, sesekali berbahasa Inggris. Sebagai bagian dari alamat, formulir itu menanyakan pulau (“Ilha”) dan concelho (kotamadya) Anda, dan sering juga CNI (kartu identitas), NIF (nomor pajak), tanggal lahir, dan estado civil (status perkawinan) Anda.

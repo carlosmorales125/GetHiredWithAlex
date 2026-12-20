@@ -10,7 +10,7 @@ translationKey: alex-in-timor-leste
 translatedFrom:
   language: en
   hash: 04498c796bf88ae3
-draft: true
+draft: false
 ---
 
 Einen auf die Stelle zugeschnittenen Lebenslauf und ein Anschreiben konnte Alex schon für Sie schreiben, aber das Bewerbungsformular für eine Stelle in Timor-Leste blieb Ihnen überlassen. Die Formulare dort können auf Portugiesisch, Englisch oder Tetum sein. Neben Name und Adresse fragen sie oft nach Município, Posto administrativo und Suco, nach Ihrem BI, der Nummer Ihres Wählerausweises und Ihrem Familienstand (estado civil).

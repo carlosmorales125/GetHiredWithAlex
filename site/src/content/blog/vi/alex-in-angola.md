@@ -10,7 +10,7 @@ translationKey: alex-in-angola
 translatedFrom:
   language: en
   hash: 9e6b75eec826ba8d
-draft: true
+draft: false
 ---
 
 Alex vốn đã viết được CV và thư xin việc phù hợp với từng công việc cho bạn, nhưng biểu mẫu ứng tuyển cho một công việc ở Angola thì bạn vẫn phải tự điền. Biểu mẫu ở Angola viết bằng tiếng Bồ Đào Nha, thường theo lối chính tả trước năm 1990 («Correio electrónico»), đôi khi bằng tiếng Anh. Phần địa chỉ không có mã bưu chính, và nhiều biểu mẫu hỏi những điều mà biểu mẫu của Mỹ không bao giờ hỏi: cách xưng hô (Tratamento), tên cha mẹ (filiação), tình trạng hôn nhân (estado civil) và số BI của bạn.

@@ -6,7 +6,7 @@ author: 'Quanhex'
 tags: ['privacy', 'resumes']
 translationKey: 'alex-in-equatorial-guinea'
 translatedFrom: null
-draft: true
+draft: false
 ---
 
 Equatorial Guinea has three official languages, Spanish, French and Portuguese, and its job forms are mostly in Spanish, sometimes in French, Portuguese or English. Alex could already write your tailored resume and cover letter, but filling in the application form was still up to you. Besides your name and address, these forms often ask for your Tratamiento, your DIP, your NIF, your date of birth, your nationality and your estado civil.

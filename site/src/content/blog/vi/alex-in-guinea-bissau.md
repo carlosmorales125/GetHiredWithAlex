@@ -10,7 +10,7 @@ translationKey: alex-in-guinea-bissau
 translatedFrom:
   language: en
   hash: 9a2fcc134ffcf847
-draft: true
+draft: false
 ---
 
 Alex vốn đã viết được CV và thư xin việc phù hợp với từng công việc cho bạn, nhưng biểu mẫu ứng tuyển cho một công việc ở Guinea-Bissau thì bạn vẫn phải tự điền. Biểu mẫu ở đó viết bằng tiếng Bồ Đào Nha, đôi khi bằng tiếng Anh, và ngoài tên và địa chỉ, chúng thường hỏi BI, NIF, ngày sinh, quốc tịch và tôn giáo của bạn.

@@ -10,7 +10,7 @@ translationKey: alex-in-angola
 translatedFrom:
   language: en
   hash: 9e6b75eec826ba8d
-draft: true
+draft: false
 ---
 
 Ihren angepassten Lebenslauf und Ihr Anschreiben konnte Alex schon schreiben, das Bewerbungsformular für eine Stelle in Angola blieb aber Ihre Sache. Angolanische Formulare sind auf Portugiesisch, oft noch in der Rechtschreibung von vor 1990 („Correio electrónico“), manchmal auch auf Englisch. Zur Adresse gehört keine Postleitzahl, und viele Formulare wollen Dinge wissen, nach denen ein US-Formular nie fragt: Ihre Anrede (Tratamento), die Namen Ihrer Eltern (filiação), Ihren Familienstand (estado civil) und Ihre BI-Nummer.

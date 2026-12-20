@@ -10,7 +10,7 @@ translationKey: alex-in-equatorial-guinea
 translatedFrom:
   language: en
   hash: 17f5275e87581ff9
-draft: true
+draft: false
 ---
 
 Guinea Ecuatorial tiene tres lenguas oficiales, el español, el francés y el portugués, y sus formularios de empleo están sobre todo en español, a veces en francés, en portugués o en inglés. Alex ya podía escribir tu currículum y tu carta de presentación adaptados al puesto, pero el formulario de solicitud seguía siendo cosa tuya. Además del nombre y la dirección, estos formularios suelen pedir tu tratamiento, tu DIP, tu NIF, tu fecha de nacimiento, tu nacionalidad y tu estado civil.

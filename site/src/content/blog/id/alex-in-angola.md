@@ -10,7 +10,7 @@ translationKey: alex-in-angola
 translatedFrom:
   language: en
   hash: 9e6b75eec826ba8d
-draft: true
+draft: false
 ---
 
 Alex sudah bisa menulis CV dan surat lamaran yang disesuaikan dengan lowongan, tetapi formulir lamaran untuk pekerjaan di Angola masih harus Anda isi sendiri. Formulir di Angola berbahasa Portugis, sering kali dengan ejaan dari sebelum tahun 1990 (“Correio electrónico”), dan kadang berbahasa Inggris. Formulir itu meminta alamat tanpa kode pos, dan banyak yang menanyakan hal yang tidak pernah ditanyakan formulir Amerika: Tratamento (sapaan) Anda, filiação (nama orang tua), estado civil (status perkawinan), dan nomor BI Anda.

@@ -10,7 +10,7 @@ translationKey: alex-in-guinea-bissau
 translatedFrom:
   language: en
   hash: 9a2fcc134ffcf847
-draft: true
+draft: false
 ---
 
 Alex já escrevia seu currículo e sua carta de apresentação sob medida, mas preencher o formulário de uma vaga na Guiné-Bissau continuava sendo trabalho seu. Lá os formulários são em português, às vezes em inglês, e além do nome e do endereço costumam pedir o BI, o NIF, a data de nascimento, a nacionalidade e a religião.

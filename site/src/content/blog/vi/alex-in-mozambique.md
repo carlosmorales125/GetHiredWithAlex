@@ -10,7 +10,7 @@ translationKey: alex-in-mozambique
 translatedFrom:
   language: en
   hash: 78873377796cd534
-draft: true
+draft: false
 ---
 
 Viết CV và thư xin việc phù hợp với từng công việc thì Alex đã làm được từ trước, nhưng điền biểu mẫu ứng tuyển cho một công việc ở Mozambique vẫn là việc của bạn. Biểu mẫu ở Mozambique viết bằng tiếng Bồ Đào Nha, đôi khi bằng tiếng Anh, và nhiều biểu mẫu hỏi NUIT, BI, ngày sinh, nơi sinh và tình trạng hôn nhân (estado civil) của bạn.

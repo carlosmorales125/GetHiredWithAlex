@@ -10,7 +10,7 @@ translationKey: alex-in-timor-leste
 translatedFrom:
   language: en
   hash: 04498c796bf88ae3
-draft: true
+draft: false
 ---
 
 Alex ya escribía tu currículum y tu carta de presentación adaptados al puesto, pero el formulario de solicitud de un empleo en Timor-Leste lo rellenabas tú. Allí los formularios pueden estar en portugués, en inglés o en tetun. Además del nombre y la dirección, suelen pedir tu município, tu posto administrativo y tu suco, tu BI, el número de tu tarjeta de elector y tu estado civil.

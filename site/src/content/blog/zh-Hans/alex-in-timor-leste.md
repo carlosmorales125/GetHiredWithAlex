@@ -10,7 +10,7 @@ translationKey: alex-in-timor-leste
 translatedFrom:
   language: en
   hash: 04498c796bf88ae3
-draft: true
+draft: false
 ---
 
 Alex 早就能为你写针对职位调整的简历和求职信，但东帝汶职位的申请表，以前一直得你自己填。那里的表格可能是葡萄牙语、英语或德顿语的。除了姓名和地址，它们常常还会问你所在的市（município）、行政站（posto administrativo）和村（suco），以及你的 BI、选民证号码和婚姻状况（estado civil）。

@@ -6,7 +6,7 @@ author: 'Quanhex'
 tags: ['privacy', 'resumes']
 translationKey: 'alex-in-portugal'
 translatedFrom: null
-draft: true
+draft: false
 ---
 
 Alex could already write your currículo and carta de apresentação in Portuguese, but filling in a Portuguese application form was still up to you. Forms in Portugal split your name into "Nome" and "Apelidos" and ask for your street (Morada), door number (N.º de porta) and floor (Andar) apart. Many also ask things a US form never does: your Tratamento (Sr. or Sra.), your date of birth, your estado civil and your NIF.

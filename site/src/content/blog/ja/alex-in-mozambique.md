@@ -10,7 +10,7 @@ translationKey: alex-in-mozambique
 translatedFrom:
   language: en
   hash: 78873377796cd534
-draft: true
+draft: false
 ---
 
 Alex では以前から求人に合わせた履歴書とカバーレターを作れましたが、モザンビークの仕事に応募するときのフォーム入力は、あなたの手作業でした。モザンビークのフォームはポルトガル語、ときには英語で書かれていて、多くが NUIT（納税者番号）、BI、生年月日と出生地、婚姻状況（estado civil）を尋ねます。

@@ -10,7 +10,7 @@ translationKey: alex-in-sao-tome-and-principe
 translatedFrom:
   language: en
   hash: eb951250a48c3f0d
-draft: true
+draft: false
 ---
 
 Alex 早就能为你写针对职位调整的简历和求职信，但圣多美和普林西比职位的申请表，以前一直要你自己填。那里的表格用葡萄牙语，有时用英语；除了姓名和地址，常常还会问你所在的区（distrito）、BI、NIF、出生日期和父母的姓名。

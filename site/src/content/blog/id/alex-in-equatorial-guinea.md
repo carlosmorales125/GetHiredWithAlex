@@ -10,7 +10,7 @@ translationKey: alex-in-equatorial-guinea
 translatedFrom:
   language: en
   hash: 17f5275e87581ff9
-draft: true
+draft: false
 ---
 
 Guinea Ekuatorial punya tiga bahasa resmi, yaitu Spanyol, Prancis, dan Portugis, dan formulir lamaran kerjanya kebanyakan berbahasa Spanyol, kadang berbahasa Prancis, Portugis, atau Inggris. Alex sudah bisa menulis CV dan surat lamaran yang disesuaikan dengan lowongan, tetapi formulir lamarannya masih harus Anda isi sendiri. Selain nama dan alamat, formulir ini sering menanyakan Tratamiento (sapaan), DIP (kartu identitas), NIF (nomor pajak), tanggal lahir, kewarganegaraan, dan estado civil (status perkawinan) Anda.

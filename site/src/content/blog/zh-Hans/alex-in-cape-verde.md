@@ -10,7 +10,7 @@ translationKey: alex-in-cape-verde
 translatedFrom:
   language: en
   hash: d2551fbb97bfd1dd
-draft: true
+draft: false
 ---
 
 Alex 早就能为你写针对职位调整的简历和求职信，但佛得角职位的申请表以前只能自己填。佛得角的表格用葡萄牙语，有时用英语。地址部分会问你住在哪个岛（“Ilha”）、哪个市镇（concelho），而且常常还要你的 CNI、NIF、出生日期和婚姻状况（estado civil）。

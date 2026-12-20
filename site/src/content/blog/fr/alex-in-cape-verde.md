@@ -10,7 +10,7 @@ translationKey: alex-in-cape-verde
 translatedFrom:
   language: en
   hash: d2551fbb97bfd1dd
-draft: true
+draft: false
 ---
 
 Alex savait déjà rédiger votre CV et votre lettre de motivation adaptés, mais remplir le formulaire de candidature pour un poste au Cap-Vert vous revenait encore. Les formulaires cap-verdiens sont en portugais, parfois en anglais. L’adresse y comprend votre île (« Ilha ») et votre concelho (la commune), et l’on vous demande souvent votre CNI, votre NIF, votre date de naissance et votre situation familiale (estado civil).

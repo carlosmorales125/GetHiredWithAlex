@@ -10,7 +10,7 @@ translationKey: alex-in-cape-verde
 translatedFrom:
   language: en
   hash: d2551fbb97bfd1dd
-draft: true
+draft: false
 ---
 
 Alex já escrevia o seu currículo e a sua carta de apresentação adaptados a cada vaga, mas o formulário de candidatura para um emprego em Cabo Verde continuava por sua conta. Os formulários cabo-verdianos estão em português, por vezes em inglês. Pedem a ilha («Ilha») e o concelho como parte da morada e, muitas vezes, o CNI, o NIF, a data de nascimento e o estado civil.

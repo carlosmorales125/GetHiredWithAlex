@@ -10,7 +10,7 @@ translationKey: alex-in-guinea-bissau
 translatedFrom:
   language: en
   hash: 9a2fcc134ffcf847
-draft: true
+draft: false
 ---
 
 Ihren angepassten Lebenslauf und Ihr Anschreiben hat Alex schon geschrieben, das Bewerbungsformular für eine Stelle in Guinea-Bissau aber blieb Ihre Aufgabe. Die Formulare dort sind auf Portugiesisch, manchmal auf Englisch, und neben Name und Adresse fragen sie oft nach Ihrem BI, Ihrer NIF, Ihrem Geburtsdatum, Ihrer Staatsangehörigkeit und Ihrer Religion.

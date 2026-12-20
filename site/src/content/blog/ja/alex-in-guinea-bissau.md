@@ -10,7 +10,7 @@ translationKey: alex-in-guinea-bissau
 translatedFrom:
   language: en
   hash: 9a2fcc134ffcf847
-draft: true
+draft: false
 ---
 
 求人に合わせた履歴書とカバーレターは以前から Alex で用意できましたが、ギニアビサウの仕事の応募フォームは、ご自分で入力するほかありませんでした。現地のフォームはポルトガル語、ときに英語で書かれていて、名前と住所のほかに、BI、NIF、生年月日、国籍、宗教を尋ねることがよくあります。

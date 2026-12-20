@@ -10,7 +10,7 @@ translationKey: alex-in-portugal
 translatedFrom:
   language: en
   hash: baeac47bf7304333
-draft: true
+draft: false
 ---
 
 Sejak dulu Alex sudah bisa membantu menulis CV dan surat lamaran Anda dalam bahasa Portugis, tetapi formulir lamarannya tetap harus Anda isi sendiri. Formulir di Portugal memecah nama menjadi “Nome” (nama depan) dan “Apelidos” (nama keluarga), serta meminta nama jalan (Morada), nomor rumah (N.º de porta), dan lantai (Andar) di kolom terpisah. Banyak formulir juga menanyakan hal yang tidak pernah ditanyakan formulir Amerika: sapaan (Sr. atau Sra.), tanggal lahir, status perkawinan, dan NIF.

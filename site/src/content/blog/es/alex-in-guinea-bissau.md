@@ -10,7 +10,7 @@ translationKey: alex-in-guinea-bissau
 translatedFrom:
   language: en
   hash: 9a2fcc134ffcf847
-draft: true
+draft: false
 ---
 
 Alex ya sabía escribir tu currículum y tu carta de presentación adaptados al puesto, pero si el empleo estaba en Guinea-Bisáu, el formulario de solicitud seguía siendo tarea tuya. Allí los formularios están en portugués, a veces en inglés, y además del nombre y la dirección suelen pedir tu BI, tu NIF, tu fecha de nacimiento, tu nacionalidad y tu religión.

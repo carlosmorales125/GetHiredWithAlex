@@ -10,7 +10,7 @@ translationKey: alex-in-timor-leste
 translatedFrom:
   language: en
   hash: 04498c796bf88ae3
-draft: true
+draft: false
 ---
 
 Alex savait déjà rédiger votre CV et votre lettre de motivation adaptés, mais le formulaire de candidature pour un poste au Timor oriental (Timor-Leste) restait à votre charge. Là-bas, un formulaire peut être en portugais, en anglais ou en tétoum. En plus de votre nom et de votre adresse, il demande souvent votre município, votre posto administrativo et votre suco, votre BI, votre numéro de carte d’électeur et votre situation familiale (estado civil).

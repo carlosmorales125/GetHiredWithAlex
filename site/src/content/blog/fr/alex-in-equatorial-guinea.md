@@ -10,7 +10,7 @@ translationKey: alex-in-equatorial-guinea
 translatedFrom:
   language: en
   hash: 17f5275e87581ff9
-draft: true
+draft: false
 ---
 
 La Guinée équatoriale a trois langues officielles, l’espagnol, le français et le portugais, et ses formulaires de candidature sont surtout en espagnol, parfois en français, en portugais ou en anglais. Alex savait déjà rédiger votre CV et votre lettre de motivation adaptés, mais le formulaire lui-même restait à votre charge. En plus de votre nom et de votre adresse, ces formulaires demandent souvent votre civilité (Tratamiento), votre DIP, votre NIF, votre date de naissance, votre nationalité et votre situation familiale (estado civil).

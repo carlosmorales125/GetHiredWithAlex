@@ -10,7 +10,7 @@ translationKey: alex-in-portugal
 translatedFrom:
   language: en
   hash: baeac47bf7304333
-draft: true
+draft: false
 ---
 
 Alex savait déjà rédiger votre CV et votre lettre de motivation en portugais, mais le formulaire de candidature restait à votre charge. Au Portugal, les formulaires séparent le prénom (« Nome ») du nom de famille (« Apelidos ») et demandent la rue (Morada), le numéro (N.º de porta) et l’étage (Andar) dans des champs distincts. Beaucoup posent aussi des questions qu’un formulaire américain ne pose jamais : la civilité (Sr. ou Sra.), la date de naissance, la situation familiale et le NIF.

@@ -10,7 +10,7 @@ translationKey: alex-in-portugal
 translatedFrom:
   language: en
   hash: baeac47bf7304333
-draft: true
+draft: false
 ---
 
 Trước đây bạn đã có thể nhờ Alex viết CV và thư xin việc bằng tiếng Bồ Đào Nha, nhưng biểu mẫu ứng tuyển thì vẫn phải tự điền. Biểu mẫu ở Bồ Đào Nha tách tên thành «Nome» (tên) và «Apelidos» (họ), và hỏi tên đường (Morada), số nhà (N.º de porta) cùng tầng (Andar) ở các ô riêng. Nhiều biểu mẫu còn hỏi những điều mà biểu mẫu của Mỹ không bao giờ hỏi: cách xưng hô (Sr. hay Sra.), ngày sinh, tình trạng hôn nhân và NIF.

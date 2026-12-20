@@ -6,7 +6,7 @@ author: 'Quanhex'
 tags: ['privacy', 'resumes']
 translationKey: 'alex-in-angola'
 translatedFrom: null
-draft: true
+draft: false
 ---
 
 Alex could already write your tailored resume and cover letter, but filling in an application form for a job in Angola was still up to you. Angolan forms are in Portuguese, often with the spellings from before 1990 ("Correio electrónico"), sometimes in English. They ask for an address without a postal code, and many ask things a US form never does: your Tratamento, your filiação, your estado civil and your BI number.

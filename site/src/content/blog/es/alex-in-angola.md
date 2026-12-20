@@ -10,7 +10,7 @@ translationKey: alex-in-angola
 translatedFrom:
   language: en
   hash: 9e6b75eec826ba8d
-draft: true
+draft: false
 ---
 
 Alex ya podía escribir tu currículum y tu carta de presentación adaptados al puesto, pero el formulario de solicitud de un empleo en Angola seguía siendo cosa tuya. Los formularios angoleños están en portugués, a menudo con la ortografía anterior a 1990 («Correio electrónico»), y a veces en inglés. Piden una dirección sin código postal, y muchos preguntan cosas que un formulario de EE. UU. nunca pregunta: tu Tratamento, tu filiação, tu estado civil y el número de tu BI.

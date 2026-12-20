@@ -10,7 +10,7 @@ translationKey: alex-in-equatorial-guinea
 translatedFrom:
   language: en
   hash: 17f5275e87581ff9
-draft: true
+draft: false
 ---
 
 Äquatorialguinea hat drei Amtssprachen, Spanisch, Französisch und Portugiesisch, und seine Bewerbungsformulare sind meist auf Spanisch, manchmal auf Französisch, Portugiesisch oder Englisch. Einen angepassten Lebenslauf und ein Anschreiben konnte Alex schon schreiben, das Formular selbst blieb aber Ihre Sache. Außer Name und Adresse fragen diese Formulare oft nach Ihrer Anrede (Tratamiento), Ihrem DIP, Ihrer NIF, Ihrem Geburtsdatum, Ihrer Staatsangehörigkeit und Ihrem Familienstand (estado civil).

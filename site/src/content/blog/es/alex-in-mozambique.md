@@ -10,7 +10,7 @@ translationKey: alex-in-mozambique
 translatedFrom:
   language: en
   hash: 78873377796cd534
-draft: true
+draft: false
 ---
 
 Alex ya podía escribir tu currículum y tu carta de presentación adaptados al puesto, pero rellenar el formulario de solicitud de un empleo en Mozambique te tocaba a ti. Los formularios mozambiqueños están en portugués, a veces en inglés, y muchos piden tu NUIT, tu BI, tu fecha y lugar de nacimiento y tu estado civil.

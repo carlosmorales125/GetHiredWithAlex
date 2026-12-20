@@ -6,7 +6,7 @@ author: 'Quanhex'
 tags: ['privacy', 'resumes']
 translationKey: 'alex-in-cape-verde'
 translatedFrom: null
-draft: true
+draft: false
 ---
 
 Alex could already write your tailored resume and cover letter, but filling in an application form for a job in Cape Verde was still up to you. Cape Verdean forms are in Portuguese, sometimes in English. They ask for your island ("Ilha") and your concelho as part of your address, and often for your CNI, your NIF, your date of birth and your estado civil.

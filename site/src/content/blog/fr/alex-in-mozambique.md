@@ -10,7 +10,7 @@ translationKey: alex-in-mozambique
 translatedFrom:
   language: en
   hash: 78873377796cd534
-draft: true
+draft: false
 ---
 
 Alex pouvait déjà rédiger votre CV et votre lettre de motivation adaptés, mais pour un poste au Mozambique, le formulaire de candidature, c’était à vous de le remplir. Les formulaires mozambicains sont en portugais, parfois en anglais, et beaucoup demandent votre NUIT, votre BI, vos date et lieu de naissance et votre situation familiale (estado civil).

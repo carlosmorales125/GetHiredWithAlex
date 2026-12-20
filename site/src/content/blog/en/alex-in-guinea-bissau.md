@@ -6,7 +6,7 @@ author: 'Quanhex'
 tags: ['privacy', 'resumes']
 translationKey: 'alex-in-guinea-bissau'
 translatedFrom: null
-draft: true
+draft: false
 ---
 
 Alex could already write your tailored resume and cover letter, but filling in an application form for a job in Guinea-Bissau was still up to you. Forms there are in Portuguese, sometimes in English, and besides your name and address they often ask for your BI, your NIF, your date of birth, your nationality and your religion.

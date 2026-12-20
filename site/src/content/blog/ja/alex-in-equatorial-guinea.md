@@ -10,7 +10,7 @@ translationKey: alex-in-equatorial-guinea
 translatedFrom:
   language: en
   hash: 17f5275e87581ff9
-draft: true
+draft: false
 ---
 
 赤道ギニアにはスペイン語、フランス語、ポルトガル語という三つの公用語があり、求人の応募フォームはたいていスペイン語で、フランス語、ポルトガル語、英語のこともあります。求人に合わせた履歴書とカバーレターは以前から Alex で作れましたが、応募フォームの入力はご自分でするしかありませんでした。こうしたフォームは、名前と住所のほかに、敬称（Tratamiento）、DIP、NIF、生年月日、国籍、婚姻状況（estado civil）をよく尋ねます。

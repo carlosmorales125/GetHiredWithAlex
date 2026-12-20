@@ -10,7 +10,7 @@ translationKey: alex-in-mozambique
 translatedFrom:
   language: en
   hash: 78873377796cd534
-draft: true
+draft: false
 ---
 
 Alex já escrevia o seu currículo e a sua carta de apresentação adaptados a cada vaga, mas o formulário de candidatura para um emprego em Moçambique continuava por sua conta. Os formulários moçambicanos estão em português, por vezes em inglês, e muitos pedem o NUIT, o BI, a data e o local de nascimento e o estado civil.

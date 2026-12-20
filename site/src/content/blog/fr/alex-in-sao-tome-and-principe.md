@@ -10,7 +10,7 @@ translationKey: alex-in-sao-tome-and-principe
 translatedFrom:
   language: en
   hash: eb951250a48c3f0d
-draft: true
+draft: false
 ---
 
 Alex rédigeait déjà votre CV et votre lettre de motivation sur mesure, mais remplir le formulaire de candidature pour un poste à Sao Tomé-et-Principe restait votre affaire. Les formulaires y sont en portugais, parfois en anglais, et outre votre nom et votre adresse, ils demandent souvent votre district (distrito), votre BI, votre NIF, votre date de naissance et le nom de vos parents.

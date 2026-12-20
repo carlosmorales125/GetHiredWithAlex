@@ -10,7 +10,7 @@ translationKey: alex-in-angola
 translatedFrom:
   language: en
   hash: 9e6b75eec826ba8d
-draft: true
+draft: false
 ---
 
 Alex savait déjà rédiger votre CV et votre lettre de motivation adaptés à l’offre, mais le formulaire de candidature pour un poste en Angola restait à votre charge. Les formulaires angolais sont rédigés en portugais, souvent avec l’orthographe d’avant 1990 (« Correio electrónico »), parfois en anglais. L’adresse n’y comporte pas de code postal, et beaucoup posent des questions qu’un formulaire américain ne pose jamais : votre civilité (Tratamento), le nom de vos parents (filiação), votre situation familiale (estado civil) et votre numéro de BI.

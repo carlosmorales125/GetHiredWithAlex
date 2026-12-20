@@ -10,7 +10,7 @@ translationKey: alex-in-portugal
 translatedFrom:
   language: en
   hash: baeac47bf7304333
-draft: true
+draft: false
 ---
 
 Ihren Lebenslauf und Ihr Anschreiben auf Portugiesisch konnte Alex schon verfassen, das Bewerbungsformular blieb aber Ihre Sache. Portugiesische Formulare teilen den Namen in „Nome“ (Vorname) und „Apelidos“ (Nachnamen) und fragen Straße (Morada), Hausnummer (N.º de porta) und Stockwerk (Andar) in getrennten Feldern ab. Viele wollen außerdem Dinge wissen, nach denen ein US-Formular nie fragt: die Anrede (Sr. oder Sra.), das Geburtsdatum, den Familienstand und die NIF.

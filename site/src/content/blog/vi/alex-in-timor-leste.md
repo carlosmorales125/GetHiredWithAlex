@@ -10,7 +10,7 @@ translationKey: alex-in-timor-leste
 translatedFrom:
   language: en
   hash: 04498c796bf88ae3
-draft: true
+draft: false
 ---
 
 Alex vốn đã viết được CV và thư xin việc phù hợp với từng công việc cho bạn, nhưng biểu mẫu ứng tuyển cho một công việc ở Timor-Leste thì bạn vẫn phải tự điền. Biểu mẫu ở đó có thể bằng tiếng Bồ Đào Nha, tiếng Anh hoặc tiếng Tetum. Ngoài tên và địa chỉ, chúng thường hỏi município, posto administrativo và suco nơi bạn sống, số BI, số thẻ cử tri và tình trạng hôn nhân (estado civil) của bạn.

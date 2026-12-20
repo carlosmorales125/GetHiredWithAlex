@@ -10,7 +10,7 @@ translationKey: alex-in-cape-verde
 translatedFrom:
   language: en
   hash: d2551fbb97bfd1dd
-draft: true
+draft: false
 ---
 
 求人に合わせた履歴書とカバーレターは前から Alex に任せられましたが、カーボベルデの求人の応募フォームは、あなたが自分で埋めるしかありませんでした。カーボベルデのフォームはポルトガル語、ときには英語で、住所の一部として島（「Ilha」）とコンセーリョ（concelho、市町村にあたる区分）を尋ねます。CNI、NIF、生年月日、婚姻状況（estado civil）を聞かれることもよくあります。

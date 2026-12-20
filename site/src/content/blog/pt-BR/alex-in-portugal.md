@@ -10,7 +10,7 @@ translationKey: alex-in-portugal
 translatedFrom:
   language: en
   hash: baeac47bf7304333
-draft: true
+draft: false
 ---
 
 Alex já escrevia seu currículo e sua carta de apresentação em português, mas preencher o formulário de uma vaga em Portugal ainda era tarefa sua. Os formulários portugueses dividem o nome em "Nome" e "Apelidos" (o sobrenome) e pedem a rua (Morada), o número (N.º de porta) e o andar em campos separados. Muitos também perguntam coisas que um formulário americano nunca pergunta: o tratamento (Sr. ou Sra.), a data de nascimento, o estado civil e o NIF.

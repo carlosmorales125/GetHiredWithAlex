@@ -6,7 +6,7 @@ author: 'Quanhex'
 tags: ['privacy', 'resumes']
 translationKey: 'alex-in-mozambique'
 translatedFrom: null
-draft: true
+draft: false
 ---
 
 Alex could already write your tailored resume and cover letter, but filling in an application form for a job in Mozambique was still up to you. Mozambican forms are in Portuguese, sometimes in English, and many ask for your NUIT, your BI, your date and place of birth and your estado civil.

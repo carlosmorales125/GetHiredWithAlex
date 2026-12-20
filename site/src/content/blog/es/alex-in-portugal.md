@@ -10,7 +10,7 @@ translationKey: alex-in-portugal
 translatedFrom:
   language: en
   hash: baeac47bf7304333
-draft: true
+draft: false
 ---
 
 Con Alex ya podías tener tu currículum y tu carta de presentación en portugués; el formulario de solicitud, en cambio, lo rellenabas tú. En Portugal, los formularios separan el nombre en «Nome» y «Apelidos», y piden la calle (Morada), el número del portal (N.º de porta) y el piso (Andar) en campos distintos. Muchos preguntan además cosas que un formulario de EE. UU. nunca pregunta: el tratamiento (Sr. o Sra.), la fecha de nacimiento, el estado civil y el NIF.

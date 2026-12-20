@@ -10,7 +10,7 @@ translationKey: alex-in-portugal
 translatedFrom:
   language: en
   hash: baeac47bf7304333
-draft: true
+draft: false
 ---
 
 以前你就能用 Alex 写葡萄牙语的简历和求职信，但申请表还得自己填。葡萄牙的表格把姓名拆成“Nome”（名）和“Apelidos”（姓），并把街道（Morada）、门牌号（N.º de porta）和楼层（Andar）放在不同的栏里。很多表格还会问美国表格从来不问的问题：称谓（Sr. 或 Sra.）、出生日期、婚姻状况，以及税号 NIF。

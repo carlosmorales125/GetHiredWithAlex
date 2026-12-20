@@ -10,7 +10,7 @@ translationKey: alex-in-angola
 translatedFrom:
   language: en
   hash: 9e6b75eec826ba8d
-draft: true
+draft: false
 ---
 
 Alex já escrevia seu currículo e sua carta de apresentação sob medida, mas preencher o formulário de uma vaga em Angola ainda era tarefa sua. Os formulários angolanos são em português, muitas vezes com a grafia de antes de 1990 ("Correio electrónico"), e às vezes em inglês. Pedem um endereço sem código postal, e muitos perguntam coisas que um formulário americano nunca pergunta: o tratamento, a filiação, o estado civil e o número do BI.

@@ -10,7 +10,7 @@ translationKey: alex-in-mozambique
 translatedFrom:
   language: en
   hash: 78873377796cd534
-draft: true
+draft: false
 ---
 
 Sebelumnya Alex sudah bisa menulis CV dan surat lamaran yang disesuaikan untuk Anda, tetapi formulir lamaran untuk pekerjaan di Mozambik tetap Anda isi sendiri. Formulir di Mozambik berbahasa Portugis, kadang berbahasa Inggris, dan banyak yang meminta NUIT (nomor pajak), BI (kartu identitas), tanggal dan tempat lahir, serta estado civil (status perkawinan) Anda.

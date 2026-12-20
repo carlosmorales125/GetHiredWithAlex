@@ -10,7 +10,7 @@ translationKey: alex-in-mozambique
 translatedFrom:
   language: en
   hash: 78873377796cd534
-draft: true
+draft: false
 ---
 
 Einen angepassten Lebenslauf und ein Anschreiben konnte Alex Ihnen schon schreiben, doch das Bewerbungsformular für eine Stelle in Mosambik mussten Sie selbst ausfüllen. Mosambikanische Formulare sind auf Portugiesisch, manchmal auf Englisch, und viele fragen nach Ihrer NUIT, Ihrem BI, Ihrem Geburtsdatum und Geburtsort und Ihrem Familienstand (estado civil).

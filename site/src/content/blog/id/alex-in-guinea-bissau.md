@@ -10,7 +10,7 @@ translationKey: alex-in-guinea-bissau
 translatedFrom:
   language: en
   hash: 9a2fcc134ffcf847
-draft: true
+draft: false
 ---
 
 Alex sudah lama bisa menulis CV dan surat lamaran yang disesuaikan dengan lowongan, tetapi kalau pekerjaannya di Guinea-Bissau, formulir lamarannya tetap harus Anda isi sendiri. Formulir di sana berbahasa Portugis, kadang berbahasa Inggris, dan selain nama dan alamat sering meminta BI (kartu identitas), NIF (nomor pajak), tanggal lahir, kewarganegaraan, dan agama Anda.

@@ -10,7 +10,7 @@ translationKey: alex-in-sao-tome-and-principe
 translatedFrom:
   language: en
   hash: eb951250a48c3f0d
-draft: true
+draft: false
 ---
 
 Alex já escrevia seu currículo e sua carta de apresentação sob medida, mas preencher o formulário de uma vaga em São Tomé e Príncipe ainda ficava por sua conta. Os formulários de lá são em português, às vezes em inglês, e além do nome e do endereço costumam pedir o distrito, o BI, o NIF, a data de nascimento e o nome dos seus pais.

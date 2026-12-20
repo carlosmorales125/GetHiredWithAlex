@@ -10,7 +10,7 @@ translationKey: alex-in-angola
 translatedFrom:
   language: en
   hash: 9e6b75eec826ba8d
-draft: true
+draft: false
 ---
 
 以前 Alex 就能为你写好针对职位调整的简历和求职信，但安哥拉职位的申请表还得你自己填。安哥拉的表格用葡萄牙语，常常沿用 1990 年以前的拼写（例如“Correio electrónico”），有时也用英语。表格上的地址没有邮政编码，很多表格还会问美国表格从来不问的事：你的称谓（Tratamento）、父母的姓名（filiação）、婚姻状况（estado civil）和 BI 号码。

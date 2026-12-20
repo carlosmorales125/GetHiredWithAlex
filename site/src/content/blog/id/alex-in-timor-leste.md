@@ -10,7 +10,7 @@ translationKey: alex-in-timor-leste
 translatedFrom:
   language: en
   hash: 04498c796bf88ae3
-draft: true
+draft: false
 ---
 
 Alex sudah bisa menulis CV dan surat lamaran yang disesuaikan dengan lowongan, tetapi formulir lamaran untuk pekerjaan di Timor Leste masih Anda isi sendiri. Formulir di sana bisa berbahasa Portugis, Inggris, atau Tetun. Selain nama dan alamat, formulir itu sering menanyakan município, posto administrativo, dan suco Anda (tingkat-tingkat wilayah administratif), BI (kartu identitas), nomor kartu pemilih, dan estado civil (status perkawinan) Anda.

@@ -6,7 +6,7 @@ author: 'Quanhex'
 tags: ['privacy', 'resumes']
 translationKey: 'alex-in-sao-tome-and-principe'
 translatedFrom: null
-draft: true
+draft: false
 ---
 
 Alex could already write your tailored resume and cover letter, but filling in an application form for a job in São Tomé and Príncipe was still up to you. Forms there are in Portuguese, sometimes in English, and besides your name and address they often ask for your distrito, your BI, your NIF, your date of birth and your parents' names.

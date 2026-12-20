@@ -10,7 +10,7 @@ translationKey: alex-in-mozambique
 translatedFrom:
   language: en
   hash: 78873377796cd534
-draft: true
+draft: false
 ---
 
 针对职位调整的简历和求职信，Alex 早就能帮你写，可莫桑比克职位的申请表一直要你自己动手。莫桑比克的表格用葡萄牙语，有时用英语，很多表格会问你的 NUIT、BI、出生日期和出生地，以及婚姻状况（estado civil）。

@@ -10,7 +10,7 @@ translationKey: alex-in-equatorial-guinea
 translatedFrom:
   language: en
   hash: 17f5275e87581ff9
-draft: true
+draft: false
 ---
 
 赤道几内亚有三种官方语言：西班牙语、法语和葡萄牙语。那里的求职表格大多用西班牙语，有时也用法语、葡萄牙语或英语。Alex 早就能为你写针对职位调整的简历和求职信，但申请表以前还得你自己填。除了姓名和地址，这些表格常常还会问你的称谓（Tratamiento）、DIP、NIF、出生日期、国籍和婚姻状况（estado civil）。

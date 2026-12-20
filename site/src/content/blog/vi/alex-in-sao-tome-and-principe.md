@@ -10,7 +10,7 @@ translationKey: alex-in-sao-tome-and-principe
 translatedFrom:
   language: en
   hash: eb951250a48c3f0d
-draft: true
+draft: false
 ---
 
 Alex vốn đã viết được CV và thư xin việc phù hợp với từng công việc cho bạn, nhưng biểu mẫu ứng tuyển cho một công việc ở São Tomé và Príncipe thì bạn vẫn phải tự điền. Biểu mẫu ở đó viết bằng tiếng Bồ Đào Nha, đôi khi bằng tiếng Anh, và ngoài tên và địa chỉ, chúng thường hỏi huyện (distrito) nơi bạn sống, BI, NIF, ngày sinh và tên cha mẹ của bạn.

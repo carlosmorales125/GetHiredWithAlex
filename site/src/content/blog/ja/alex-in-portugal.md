@@ -10,7 +10,7 @@ translationKey: alex-in-portugal
 translatedFrom:
   language: en
   hash: baeac47bf7304333
-draft: true
+draft: false
 ---
 
 これまでも Alex でポルトガル語の履歴書とカバーレターは作れましたが、応募フォームの入力はご自分でするしかありませんでした。ポルトガルのフォームは、名前を「Nome」（名）と「Apelidos」（姓）に分け、通り（Morada）、番地（N.º de porta）、階（Andar）を別々の欄で尋ねます。さらに多くのフォームが、米国のフォームでは決して聞かれない項目も尋ねます。敬称（Sr. または Sra.）、生年月日、婚姻状況、そして NIF（納税者番号）です。

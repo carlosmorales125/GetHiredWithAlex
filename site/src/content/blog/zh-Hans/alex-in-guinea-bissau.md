@@ -10,7 +10,7 @@ translationKey: alex-in-guinea-bissau
 translatedFrom:
   language: en
   hash: 9a2fcc134ffcf847
-draft: true
+draft: false
 ---
 
 Alex 早就能为你写针对职位调整的简历和求职信，但几内亚比绍职位的申请表，以前还是得你自己填。那里的表格用葡萄牙语，有时用英语；除了姓名和地址，常常还会问你的 BI、NIF、出生日期、国籍和宗教。

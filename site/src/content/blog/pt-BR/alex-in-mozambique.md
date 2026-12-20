@@ -10,7 +10,7 @@ translationKey: alex-in-mozambique
 translatedFrom:
   language: en
   hash: 78873377796cd534
-draft: true
+draft: false
 ---
 
 Alex já escrevia seu currículo e sua carta de apresentação sob medida, mas preencher o formulário de uma vaga em Moçambique ainda era com você. Os formulários moçambicanos são em português, às vezes em inglês, e muitos pedem o NUIT, o BI, a data e o local de nascimento e o estado civil.

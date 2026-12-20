@@ -10,7 +10,7 @@ translationKey: alex-in-angola
 translatedFrom:
   language: en
   hash: 9e6b75eec826ba8d
-draft: true
+draft: false
 ---
 
 求人に合わせた履歴書とカバーレターは以前から Alex で作れましたが、アンゴラの求人の応募フォームは、ご自分で入力するしかありませんでした。アンゴラのフォームはポルトガル語で書かれ、1990 年より前のつづり（「Correio electrónico」など）が使われていることも多く、英語のものもあります。住所は郵便番号なしで尋ねられ、さらに多くのフォームが、米国のフォームでは聞かれない項目を尋ねます。敬称（Tratamento）、両親の名前（filiação）、婚姻状況（estado civil）、そして BI の番号です。

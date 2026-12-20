@@ -10,7 +10,7 @@ translationKey: alex-in-sao-tome-and-principe
 translatedFrom:
   language: en
   hash: eb951250a48c3f0d
-draft: true
+draft: false
 ---
 
 Alex ya podía escribir tu currículum y tu carta de presentación adaptados a cada puesto, pero el formulario de solicitud de un empleo en Santo Tomé y Príncipe tenías que rellenarlo tú. Allí los formularios están en portugués, a veces en inglés, y además de tu nombre y tu dirección suelen pedir tu distrito, tu BI, tu NIF, tu fecha de nacimiento y los nombres de tus padres.

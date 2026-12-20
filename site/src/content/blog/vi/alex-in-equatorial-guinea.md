@@ -10,7 +10,7 @@ translationKey: alex-in-equatorial-guinea
 translatedFrom:
   language: en
   hash: 17f5275e87581ff9
-draft: true
+draft: false
 ---
 
 Guinea Xích Đạo có ba ngôn ngữ chính thức là tiếng Tây Ban Nha, tiếng Pháp và tiếng Bồ Đào Nha, và biểu mẫu xin việc ở đây phần lớn viết bằng tiếng Tây Ban Nha, đôi khi bằng tiếng Pháp, tiếng Bồ Đào Nha hoặc tiếng Anh. Alex vốn đã viết được CV và thư xin việc phù hợp với từng công việc cho bạn, nhưng biểu mẫu ứng tuyển thì bạn vẫn phải tự điền. Ngoài tên và địa chỉ, những biểu mẫu này thường hỏi cách xưng hô (Tratamiento), DIP, NIF, ngày sinh, quốc tịch và tình trạng hôn nhân (estado civil) của bạn.

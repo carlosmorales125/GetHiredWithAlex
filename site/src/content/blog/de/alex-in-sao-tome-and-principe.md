@@ -10,7 +10,7 @@ translationKey: alex-in-sao-tome-and-principe
 translatedFrom:
   language: en
   hash: eb951250a48c3f0d
-draft: true
+draft: false
 ---
 
 Lebenslauf und Anschreiben, auf die Stelle zugeschnitten, konnte Alex Ihnen schon liefern; das Bewerbungsformular für eine Stelle in São Tomé und Príncipe mussten Sie aber selbst ausfüllen. Die Formulare dort sind auf Portugiesisch, manchmal auf Englisch, und außer Name und Adresse wollen sie oft Ihren Distrikt (distrito), Ihr BI, Ihre NIF, Ihr Geburtsdatum und die Namen Ihrer Eltern wissen.

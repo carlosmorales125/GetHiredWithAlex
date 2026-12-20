@@ -961,7 +961,9 @@ describe('India, final review fixes', () => {
       expect(isNeverKept(question, '123456789', { packIds: false, yesNo: true }), question).toBe(
         true,
       );
-    expect(isNeverKept('Employee number', '123456789')).toBe(false);
+    // Nine digits that aren't a Portuguese NIF (123456789 is one, and refused as one).
+    expect(isNeverKept('Employee number', '123456780')).toBe(false);
+    expect(isNeverKept('Employee number', '987654321')).toBe(false);
   });
 
   it('M5: a bare "SC" is exempt only as the whole answer to a state question', () => {

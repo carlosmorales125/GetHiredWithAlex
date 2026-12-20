@@ -959,7 +959,9 @@ export function onlyYesNo(
 
 /**
  * The forms of address a salutation field offers, as its whole label ("Herr / Frau / Divers",
- * "Monsieur / Madame", "M. / Mme", "Dhr. / Mevr.", "De heer / Mevrouw").
+ * "Monsieur / Madame", "M. / Mme", "Dhr. / Mevr.", "De heer / Mevrouw", "Sr. / Sra. / Dr. /
+ * Dra.", "Exmo. / Exma."). Portuguese forms of address include "Dr." and "Dra." for anyone with a
+ * degree; "Dr." alone is still an academic title (`isFormOfAddress`).
  */
 const FORMS_OF_ADDRESS = new Set([
   'herr',
@@ -982,7 +984,18 @@ const FORMS_OF_ADDRESS = new Set([
   'mevr',
   'heer',
   'juffrouw',
+  'sr',
+  'sra',
+  'senhor',
+  'senhora',
+  'exmo',
+  'exma',
+  'dr',
+  'dra',
 ]);
+
+/** "Dr." alone: an academic title, a form of address only beside the others. */
+const TITLE_TOO = new Set(['dr']);
 
 /**
  * Whether a label is only forms of address, two or more ("Herr/Frau", "Frau / Herr / Divers",
@@ -995,12 +1008,22 @@ function listsFormsOfAddress(label: string): boolean {
     .split(/[^\p{L}]+/u)
     .filter(
       (word) =>
-        word && !['anrede', 'salutation', 'civilité', 'aanspreking', 'aanhef', 'de'].includes(word),
+        word &&
+        !['anrede', 'salutation', 'civilité', 'aanspreking', 'aanhef', 'tratamento', 'de'].includes(
+          word,
+        ),
     );
-  return new Set(words).size >= 2 && words.every((word) => FORMS_OF_ADDRESS.has(word));
+  return (
+    new Set(words).size >= 2 &&
+    words.every((word) => FORMS_OF_ADDRESS.has(word)) &&
+    words.some((word) => !TITLE_TOO.has(word))
+  );
 }
 
-/** Whether a text is one form of address ("Mr.", "Frau", "Mevr."), never a bare "M". */
+/**
+ * Whether a text is one form of address ("Mr.", "Frau", "Mevr.", "Sra."), never a bare "M" or
+ * "Dr." (an academic title too).
+ */
 export function isFormOfAddress(text: string): boolean {
   const words = text
     .toLowerCase()
@@ -1009,6 +1032,7 @@ export function isFormOfAddress(text: string): boolean {
   return (
     words.length > 0 &&
     words.join(' ') !== 'm' &&
+    !words.every((word) => TITLE_TOO.has(word)) &&
     words.length <= 2 &&
     words.every((word) => FORMS_OF_ADDRESS.has(word))
   );
@@ -1025,12 +1049,24 @@ export function offersOnlyFormsOfAddress(field: Pick<FormField, 'type' | 'option
       /[\p{L}]/u.test(option) &&
       !(
         at === 0 &&
-        /^\W*(?:please |bitte |veuillez )?(?:select|choose|wählen|auswählen|choisir|sélectionner|kies|selecteer)\b/iu.test(
+        /^\W*(?:please |bitte |veuillez )?(?:select|choose|wählen|auswählen|choisir|sélectionner|kies|selecteer|selecione|seleccione|escolha|seleccionar|selecciona)(?![\p{L}\p{N}])/iu.test(
           option,
         )
       ),
   );
-  return choices.length >= 2 && choices.every(isFormOfAddress);
+  // "Dr." counts beside a form of address that is no title too ("Sr. / Sra. / Dr. / Dra.").
+  const titleToo = (option: string) => {
+    const words = option
+      .toLowerCase()
+      .split(/[^\p{L}]+/u)
+      .filter(Boolean);
+    return words.length > 0 && words.every((word) => TITLE_TOO.has(word));
+  };
+  return (
+    choices.length >= 2 &&
+    choices.every((option) => isFormOfAddress(option) || titleToo(option)) &&
+    choices.some(isFormOfAddress)
+  );
 }
 
 /**

@@ -386,28 +386,65 @@ const ptBR: Labels = {
   veteran: ['veterano'],
 };
 
+/**
+ * European Portuguese, with the spellings from before the 1990 spelling agreement ("actual",
+ * "electrónico") that Angolan and Mozambican forms still use.
+ */
 const ptPT: Labels = {
   firstName: ['nome próprio', 'primeiro nome', 'nome'],
   lastName: ['apelido', 'apelidos'],
   middleName: ['nome do meio', 'segundo nome'],
   fullName: ['nome completo'],
   preferredName: ['nome preferido'],
-  email: ['e-mail', 'correio eletrónico', 'endereço de e-mail'],
-  phone: ['telefone', 'telemóvel', 'número de telefone'],
+  email: [
+    'e-mail',
+    'correio eletrónico',
+    'correio electrónico',
+    'endereço de e-mail',
+    'endereço de correio eletrónico',
+    'endereço de correio electrónico',
+  ],
+  // "Celular" is the Angolan and Mozambican word for the mobile.
+  phone: ['telefone', 'telemóvel', 'número de telefone', 'número de telemóvel', 'celular'],
   street: ['morada', 'rua', 'endereço'],
+  // The door number apart from the street ("Rua das Flores", "14"); "Nº" alone is a whole label.
+  streetNumber: [
+    'número de porta',
+    'número da porta',
+    'n.º de porta',
+    'n.º da porta',
+    'nº de porta',
+    'nº da porta',
+    'n.º de polícia',
+  ],
+  // The floor and side ("3.º Esq."), or the unit of a building (fração).
+  unit: ['andar', 'andar/lado', 'andar e lado', 'fração', 'fracção'],
   city: ['cidade', 'localidade'],
   area: ['bairro', 'freguesia'],
-  region: ['distrito', 'região'],
+  // "Distrito" is the region on a Portuguese form, read through the job's country
+  // (`districtKey`); the islands of Cape Verde and the provinces of Angola and Mozambique too.
+  region: ['distrito', 'região', 'província', 'ilha', 'região autónoma'],
   postalCode: ['código postal'],
   country: ['país'],
   linkedin: ['linkedin', 'perfil do linkedin'],
   github: ['github'],
   website: ['sítio web', 'website', 'portefólio'],
-  currentCompany: ['empresa atual', 'entidade empregadora atual'],
-  currentTitle: ['cargo atual', 'função atual'],
+  currentCompany: [
+    'empresa atual',
+    'empresa actual',
+    'entidade empregadora atual',
+    'entidade empregadora actual',
+  ],
+  currentTitle: ['cargo atual', 'cargo actual', 'função atual', 'função actual'],
   yearsExperience: ['anos de experiência'],
   school: ['instituição de ensino', 'universidade', 'faculdade', 'escola'],
-  degree: ['grau académico', 'diploma'],
+  degree: [
+    'grau académico',
+    'diploma',
+    'habilitações literárias',
+    'habilitações académicas',
+    'habilitações',
+  ],
   fieldOfStudy: ['curso', 'área de estudo'],
   authorized: ['autorizado a trabalhar', 'autorização de trabalho'],
   sponsorship: ['patrocínio', 'patrocínio de visto'],
@@ -415,7 +452,17 @@ const ptPT: Labels = {
   relocate: ['mudar de residência', 'relocalização', 'mudança'],
   startDate: ['data de início', 'disponibilidade'],
   noticePeriod: ['aviso prévio', 'pré-aviso'],
-  salary: ['expectativa salarial', 'salário', 'remuneração'],
+  salary: [
+    'expectativa salarial',
+    'pretensão salarial',
+    'pretensões salariais',
+    'remuneração pretendida',
+    'salário pretendido',
+    'vencimento pretendido',
+    'salário',
+    'remuneração',
+    'vencimento',
+  ],
   heardAbout: ['como soube', 'como teve conhecimento'],
   gender: ['género', 'sexo'],
   ethnicity: ['etnia', 'origem étnica'],
@@ -1218,6 +1265,8 @@ const normalized = Object.fromEntries(
  */
 const WHOLE_LABELS: Partial<Record<FormLanguage, Partial<Record<FieldKey, readonly string[]>>>> = {
   'pt-BR': { streetNumber: ['número', 'numero'] },
+  // "Nº" or "N.º" alone beside "Morada" is the door number; "no" is also a word ("in the").
+  'pt-PT': { streetNumber: ['nº', 'n.º', 'n°', 'número', 'numero'] },
   // "Nr." alone beside "Straße" is the house number; "Telefonnr." asks something else.
   de: { streetNumber: ['nr'] },
   // "N°", "No" or "Numéro" alone beside "Rue" is the house number; "Boîte" (bte) alone is a

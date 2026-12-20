@@ -18,6 +18,7 @@ import { KZ_PACK } from './kz';
 import { LI_PACK } from './li';
 import { LU_PACK } from './lu';
 import { PK_PACK } from './pk';
+import { PT_PACK } from './pt';
 import { RU_PACK } from './ru';
 import { SG_PACK } from './sg';
 import { US_PACK } from './us';
@@ -44,6 +45,7 @@ export const COUNTRY_PACKS: Readonly<Record<CountryCode, CountryPack>> = Object.
   LI: countryPackSchema.parse(LI_PACK),
   LU: countryPackSchema.parse(LU_PACK),
   PK: countryPackSchema.parse(PK_PACK),
+  PT: countryPackSchema.parse(PT_PACK),
   RU: countryPackSchema.parse(RU_PACK),
   SG: countryPackSchema.parse(SG_PACK),
   US: countryPackSchema.parse(US_PACK),

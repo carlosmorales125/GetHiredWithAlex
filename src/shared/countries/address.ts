@@ -51,6 +51,9 @@ const FORM_OVERRIDES: Record<string, Partial<Entry>> = {
   LU: { z: '(?:L-?)?\\d{4}' },
   BD: { f: '%N%n%O%n%A%n%C - %Z%n%S', s: 'district' },
   PK: { f: '%N%n%O%n%A%n%D%n%C-%Z%n%S', s: 'province' },
+  // Portuguese forms ask for the district (distrito), which the postal address leaves out: free
+  // text, since no district list is bundled.
+  PT: { f: '%N%n%O%n%A%n%Z %C%n%S', s: 'district' },
 };
 
 export const ADDRESS_COUNTRIES: CountryCode[] = Object.keys(DATA).sort();

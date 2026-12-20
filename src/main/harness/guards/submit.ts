@@ -298,6 +298,12 @@ export const SUBMIT_WORDS: Record<FormLanguage, Words> = {
       'concluir',
       'finalizar',
       'confirmar',
+      // "Candidatar-me" (apply, me) is the form's own button, never a link to it.
+      'candidatar-me',
+      'enviar a candidatura',
+      'finalizar candidatura',
+      'concorrer',
+      'enviar cv',
     ],
     apply: ['candidatar-se', 'candidatar', 'candidate-se', 'inscrever-se'],
     goOn: [
@@ -315,6 +321,10 @@ export const SUBMIT_WORDS: Record<FormLanguage, Words> = {
       'enviar ficheiro',
       'escolher ficheiro',
       'selecionar ficheiro',
+      // Spellings from before the 1990 agreement, which Angolan and Mozambican forms still use.
+      'seleccionar ficheiro',
+      'anexar cv',
+      'gravar',
       'remover',
       'eliminar',
       'editar',

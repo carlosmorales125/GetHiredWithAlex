@@ -452,6 +452,82 @@ describe('Dutch forms fill (Review Focus 5)', () => {
       expect(yourselfReason(label, 'nl', 'US'), label).toBe('id');
   });
 
+  // Review fix round 1: Dutch wordings of the sensitive questions, as forms ask them. Each goes to
+  // "Fill these in yourself" on a Belgian form, and is never filled, kept or placed on any form.
+  const dutchQuestions: [string, string[]][] = [
+    [
+      'birth',
+      [
+        'Datum van geboorte',
+        'Plaats van geboorte',
+        'Stad van geboorte',
+        'Land van geboorte',
+        'Plaats en datum van geboorte',
+        'Geboren op',
+        'Geboren te',
+        'Waar bent u geboren?',
+        'Wanneer bent u geboren?',
+        'Waar ben je geboren?',
+        'Geboortestad',
+      ],
+    ],
+    ['origin', ['Land van herkomst', 'Herkomst', 'Herkomstland', 'Afkomst', 'Etnische herkomst']],
+    ['gender', ['Wat is uw geslacht?', 'Geslacht (m/v/x)']],
+    ['marital status', ['Wat is uw burgerlijke staat?', 'Bent u gehuwd?', 'Burgerlijke stand']],
+    [
+      'religion',
+      [
+        'Wat is uw godsdienst?',
+        'Welk geloof heeft u?',
+        'Religieuze overtuiging',
+        'Bent u religieus?',
+      ],
+    ],
+    ['disability', ['Heeft u een handicap?', 'Heeft u een functiebeperking?', 'Arbeidsbeperking']],
+    ['health', ['Hoe is uw gezondheid?', 'Gezondheidsproblemen', 'Heeft u een chronische ziekte?']],
+    ['nationality', ['Wat is uw nationaliteit?', 'Welke nationaliteit heeft u?']],
+    [
+      'work permit',
+      [
+        'Heeft u een geldige werkvergunning?',
+        'Bent u in het bezit van een werkvergunning?',
+        'Type verblijfsvergunning',
+      ],
+    ],
+  ];
+
+  for (const [what, labels] of dutchQuestions)
+    it(`leaves the ${what} questions as Dutch forms word them to the person`, () => {
+      for (const label of labels) {
+        for (const language of ['fr', 'de', 'en'] as const)
+          expect(
+            yourselfReason(label, labelLanguage(label, language, 'BE'), 'BE'),
+            `${label} ${language}`,
+          ).toBe('sensitive');
+        expect(mayKeep(label, '30/07/1985'), label).toBe(false);
+        expect(mayKeep(label, 'België'), label).toBe(false);
+        expect(isSensitiveLabel(label), label).toBe(true);
+        expect(mayPlace(label, 'nl'), label).toBe(false);
+        // Never filled, on a Belgian, Luxembourg or German form, nor with no country. (On US forms
+        // gender, ethnicity and disability fill from the person's own US answers, by design.)
+        for (const country of ['BE', 'LU', 'DE', null] as const)
+          for (const type of ['text', 'textarea'] as const) {
+            const kind = resolveField({ label, type }, withItems(belgian, 'fr', country)).kind;
+            expect(kind, `${label} ${country} ${type}`).toBe('yourself');
+          }
+      }
+    });
+
+  it('never takes a name at birth, or ordinary questions that hold such words, for them', () => {
+    for (const label of ['Geboortenaam', 'Naam bij geboorte'])
+      expect(isSensitiveLabel(label, undefined, 'fill'), label).toBe(false);
+    for (const label of [
+      'Waarom geloof je dat jij de juiste kandidaat bent?',
+      'Wat is de herkomst van je interesse in deze functie?',
+    ])
+      expect(isSensitiveLabel(label), label).toBe(false);
+  });
+
   it('never takes an ordinary Dutch field for one of them', () => {
     for (const label of [
       'Voornaam',

@@ -116,7 +116,13 @@ export const BE_PACK: CountryPack = {
     {
       id: 'date-of-birth',
       labels: {
-        nl: ['Geboortedatum', 'Geboortejaar', 'Geboren op'],
+        nl: [
+          'Geboortedatum',
+          'Geboortejaar',
+          'Datum van geboorte',
+          'Geboren op',
+          'Wanneer bent u geboren',
+        ],
         fr: ['Date de naissance', 'Année de naissance'],
         de: ['Geburtsdatum', 'Geburtsjahr'],
         en: ['Date of Birth', 'Birth Date'],
@@ -126,7 +132,15 @@ export const BE_PACK: CountryPack = {
     {
       id: 'birthplace',
       labels: {
-        nl: ['Geboorteplaats', 'Geboorteland'],
+        nl: [
+          'Geboorteplaats',
+          'Geboorteland',
+          'Geboortestad',
+          'Plaats van geboorte',
+          'Land van geboorte',
+          'Geboren te',
+          'Waar bent u geboren',
+        ],
         fr: ['Lieu de naissance', 'Pays de naissance'],
         de: ['Geburtsort', 'Geburtsland'],
         en: ['Place of Birth'],
@@ -174,7 +188,16 @@ export const BE_PACK: CountryPack = {
     {
       id: 'marital-status',
       labels: {
-        nl: ['Burgerlijke staat', 'Gezinstoestand', 'Gezinssituatie', 'Aantal kinderen'],
+        nl: [
+          'Burgerlijke staat',
+          'Burgerlijke stand',
+          'Gezinstoestand',
+          'Gezinssituatie',
+          'Aantal kinderen',
+          'Gehuwd',
+          'Getrouwd',
+          'Samenwonend',
+        ],
         fr: ['État civil', 'Situation familiale', "Nombre d'enfants"],
         de: ['Familienstand', 'Zivilstand', 'Anzahl der Kinder', 'Anzahl Kinder'],
         en: ['Marital Status', 'Civil status', 'Number of Children'],
@@ -232,16 +255,37 @@ export const BE_PACK: CountryPack = {
       // The US id, as above.
       id: 'ethnicity',
       labels: {
-        nl: ['Etnische afkomst', 'Etnische origine', 'Afkomst'],
+        nl: [
+          'Etnische afkomst',
+          'Etnische origine',
+          'Etnische herkomst',
+          'Afkomst',
+          'Land van herkomst',
+          'Herkomstland',
+          'Nationale herkomst',
+        ],
         fr: ['Origine ethnique'],
         de: ['Ethnische Herkunft'],
         en: ['Ethnicity'],
       },
+      // "Herkomst" alone is the origin; inside a sentence it may be a source ("de herkomst van je
+      // interesse").
+      exact: { nl: ['Herkomst'] },
     },
     {
       id: 'religion',
       labels: {
-        nl: ['Godsdienst', 'Religie', 'Levensbeschouwing', 'Geloofsovertuiging'],
+        nl: [
+          'Godsdienst',
+          'Religie',
+          'Levensbeschouwing',
+          'Geloofsovertuiging',
+          'Religieuze overtuiging',
+          'Religieus',
+          'Welk geloof',
+          'Uw geloof',
+          'Je geloof',
+        ],
         fr: ['Religion', 'Conviction religieuse', 'Conviction philosophique'],
         de: ['Religion', 'Konfession', 'Religionszugehörigkeit'],
         en: ['Religion', 'Denomination'],
@@ -260,7 +304,14 @@ export const BE_PACK: CountryPack = {
       // The US id, as above.
       id: 'disability',
       labels: {
-        nl: ['Handicap', 'Arbeidshandicap', 'Beperking'],
+        nl: [
+          'Handicap',
+          'Arbeidshandicap',
+          'Beperking',
+          'Functiebeperking',
+          'Arbeidsbeperking',
+          'Lichamelijke beperking',
+        ],
         fr: ['Handicap'],
         de: ['Behinderung'],
         en: ['Degree of disability'],
@@ -269,7 +320,15 @@ export const BE_PACK: CountryPack = {
     {
       id: 'health',
       labels: {
-        nl: ['Gezondheidstoestand', 'Medische voorgeschiedenis', 'Zwangerschap'],
+        nl: [
+          'Gezondheidstoestand',
+          'Gezondheid',
+          'Gezondheidsproblemen',
+          'Medische voorgeschiedenis',
+          'Medische aandoening',
+          'Chronische ziekte',
+          'Zwangerschap',
+        ],
         fr: ['État de santé', 'Grossesse'],
         de: ['Gesundheitszustand', 'Schwangerschaft'],
         en: ['Health status', 'Medical history', 'Pregnancy'],

@@ -624,7 +624,7 @@ const BORN_WORDS = [
   'nés',
   'nées',
   'naissance',
-  // German
+  // German, and Dutch ("Waar bent u geboren?", "Geboren te")
   'geboren',
   // Portuguese
   'nasceu',
@@ -682,8 +682,11 @@ const BORN_WORDS = [
 ].map(normalizeLabel);
 /** Scripts written without spaces between words, as `holds` reads them. */
 const UNSPACED_WORD = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u;
-/** Beginnings of words that ask about birth: Geburtsort, Geburtsdatum; рождения. */
-const BORN_STEMS = ['geburt', 'рождени', 'рождён', 'рожден'].map(normalizeLabel);
+/**
+ * Beginnings of words that ask about birth: Geburtsort, Geburtsdatum; Dutch geboortedatum,
+ * geboorteplaats and "Plaats van geboorte"; рождения.
+ */
+const BORN_STEMS = ['geburt', 'geboorte', 'рождени', 'рождён', 'рожден'].map(normalizeLabel);
 
 const escape = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 /**
@@ -708,9 +711,9 @@ const BIRTH_YEAR_JA = /(?<![学先])生年/u;
  * birth", "Birth name and DOB"). Global, so every one is taken out.
  */
 const NAME_AT_BIRTH =
-  /birth name|name at birth|(?:nom|nombre|apellidos?|nome|sobrenome) de (?:naissance|nacimiento|nascimento)|фамилия при рождении/gu;
+  /birth name|name at birth|(?:nom|nombre|apellidos?|nome|sobrenome) de (?:naissance|nacimiento|nascimento)|фамилия при рождении|geboortenaam|naam bij (?:de )?geboorte/gu;
 const DATE_OR_PLACE =
-  /(?<![\p{L}])(?:date|fecha|datum|data|дата|lieu|place|lugar|local|ort|место|year|año|année|jahr|ano|год)(?![\p{L}])/u;
+  /(?<![\p{L}])(?:date|fecha|datum|data|дата|lieu|place|lugar|local|ort|место|year|año|année|jahr|ano|год|plaats|jaar|land|stad)(?![\p{L}])/u;
 
 /** Whether a label asks when or where the person was born, in any language Alex reads. */
 export function asksBirth(label: string): boolean {

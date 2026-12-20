@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-portugal
 translatedFrom:
   language: en
-  hash: 7eb16180dfdd954e
+  hash: baeac47bf7304333
 draft: true
 ---
 
@@ -49,7 +49,7 @@ draft: true
 
 为什么不保存一次、每次自动填写呢？因为这些恰恰是你最不希望泄露的信息：
 
-- **证件号码、银行信息和出生日期从不保存。** Alex 从未保存过政府证件号码、支付信息或出生日期，对葡萄牙也是如此。Alex 通过[校验位](https://info.portaldasfinancas.gov.pt/pt/destaques/Paginas/Atribuicao_Nova_Gama_de_NIF_a_Pessoas_Singulares.aspx)识别 NIF，通过 Cartão de Cidadão 号码自己的校验规则识别该号码，通过旁边写着的名称识别 NISS 或 utente 号码，而且一个都不保存。在葡萄牙职位的电话栏中，按电话格式书写的号码（例如“+351 213 456 702”）会被当作电话号码；而与某个 NIF 吻合的连续九位数字则不会。Alex 从不保存的内容，就不可能从 Alex 的数据中泄露，Alex 也从不替你填写这些栏位。
+- **证件号码、银行信息和出生日期从不保存。** Alex 从未保存过政府证件号码、支付信息或出生日期，对葡萄牙也是如此。Alex 通过[校验位](https://info.portaldasfinancas.gov.pt/pt/destaques/Paginas/Atribuicao_Nova_Gama_de_NIF_a_Pessoas_Singulares.aspx)识别 NIF，通过 Cartão de Cidadão 号码自己的校验规则识别该号码（前提是号码的版本部分含有字母；否则凭旁边写着的名称识别），通过旁边写着的名称识别 NISS 或 utente 号码，而且一个都不保存。在葡萄牙职位的电话栏中，按电话格式书写的号码（例如“+351 213 456 702”）会被当作电话号码；而与某个 NIF 吻合的连续九位数字则不会。Alex 从不保存的内容，就不可能从 Alex 的数据中泄露，Alex 也从不替你填写这些栏位。
 - **敏感问题的答案同样从不保存。** 当 Alex 识别出某个问题是在问你的国籍、婚姻状况、宗教或其他此类信息时，绝不会保存你的答案，也不会请任何 AI 模型起草答案。
 - **美国的平等机会答案只用于美国的表格。** 如果你保存过美国自愿身份申报问题的答案，Alex 只会在判定位于美国的职位表格中使用它们。葡萄牙表格中关于你的性别或族裔的问题，始终由你自己回答。
 
@@ -71,7 +71,7 @@ Alex 保存的信息都留在你的电脑上，在系统支持时存放在加密
 
 ## 接下来
 
-葡萄牙不是唯一的国家。安哥拉、莫桑比克、佛得角、几内亚比绍、圣多美和普林西比、东帝汶和赤道几内亚也将在同一版本中推出，每个国家都有自己的文章。
+葡萄牙并不是唯一的国家。Alex 1.5.0 在同一版本中还带来了[安哥拉](/blog/alex-in-angola)、[莫桑比克](/blog/alex-in-mozambique)、[佛得角](/blog/alex-in-cape-verde)、[几内亚比绍](/blog/alex-in-guinea-bissau)、[圣多美和普林西比](/blog/alex-in-sao-tome-and-principe)、[东帝汶](/blog/alex-in-timor-leste)和[赤道几内亚](/blog/alex-in-equatorial-guinea)，每个国家都有自己的文章。加上[巴西](/blog/alex-in-brazil)，所有以葡萄牙语为官方语言的九个国家，Alex 现在都支持其求职申请。接下来，法语国家和西班牙语国家也在路上。
 
 ## 简而言之
 

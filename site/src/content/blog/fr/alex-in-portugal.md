@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-portugal
 translatedFrom:
   language: en
-  hash: 7eb16180dfdd954e
+  hash: baeac47bf7304333
 draft: true
 ---
 
@@ -49,7 +49,7 @@ Quand un formulaire pose l’une de ces questions, Alex laisse le champ vide et 
 
 Pourquoi ne pas les enregistrer une fois pour toutes ? Parce que ce sont justement les informations dont vous redouteriez le plus une fuite :
 
-- **Les numéros d’identité, les coordonnées bancaires et les dates de naissance ne sont jamais enregistrés.** Alex n’a jamais conservé de numéros de pièces officielles, de données de paiement ni de dates de naissance, et le Portugal n’y change rien. Alex reconnaît un NIF à sa [clé de contrôle](https://info.portaldasfinancas.gov.pt/pt/destaques/Paginas/Atribuicao_Nova_Gama_de_NIF_a_Pessoas_Singulares.aspx), un numéro de Cartão de Cidadão à sa propre vérification, et un NISS ou un numéro d’usager à son nom écrit juste à côté, et ne les conserve jamais. Dans un champ de téléphone pour une offre au Portugal, un numéro écrit comme un téléphone, par exemple « +351 213 456 702 », est pris pour un téléphone ; neuf chiffres collés qui correspondent à un NIF, non. Ce qu’Alex ne conserve jamais ne peut pas fuiter des données d’Alex, et Alex ne remplit jamais ces champs à votre place.
+- **Les numéros d’identité, les coordonnées bancaires et les dates de naissance ne sont jamais enregistrés.** Alex n’a jamais conservé de numéros de pièces officielles, de données de paiement ni de dates de naissance, et le Portugal n’y change rien. Alex reconnaît un NIF à sa [clé de contrôle](https://info.portaldasfinancas.gov.pt/pt/destaques/Paginas/Atribuicao_Nova_Gama_de_NIF_a_Pessoas_Singulares.aspx), un numéro de Cartão de Cidadão à sa propre vérification (quand sa version contient une lettre ; sinon, à son nom écrit juste à côté), et un NISS ou un numéro d’usager à son nom écrit juste à côté, et ne les conserve jamais. Dans un champ de téléphone pour une offre au Portugal, un numéro écrit comme un téléphone, par exemple « +351 213 456 702 », est pris pour un téléphone ; neuf chiffres collés qui correspondent à un NIF, non. Ce qu’Alex ne conserve jamais ne peut pas fuiter des données d’Alex, et Alex ne remplit jamais ces champs à votre place.
 - **Les réponses aux questions sensibles ne sont jamais enregistrées non plus.** Quand Alex reconnaît une question sur votre nationalité, votre situation familiale, votre religion ou un autre de ces sujets, votre réponse n’est jamais enregistrée et aucun modèle d’IA n’est sollicité pour en rédiger une.
 - **Les réponses américaines sur l’égalité des chances restent sur les formulaires américains.** Si vous avez enregistré des réponses aux questions d’auto-identification volontaire des États-Unis, Alex ne les utilise que sur les formulaires d’offres situées aux États-Unis. Sur un formulaire portugais, la question sur votre genre ou votre origine ethnique vous revient toujours.
 
@@ -71,7 +71,7 @@ Si vous vivez au Portugal et que quelque chose vous semble faux, écrivez-nous. 
 
 ## La suite
 
-Le Portugal n’arrive pas seul. L’Angola, le Mozambique, le Cap-Vert, la Guinée-Bissau, Sao Tomé-et-Principe, le Timor oriental et la Guinée équatoriale arrivent dans la même version, chacun avec son propre article.
+Le Portugal n’arrive pas seul. Alex 1.5.0 apporte aussi [l’Angola](/blog/alex-in-angola), [le Mozambique](/blog/alex-in-mozambique), [le Cap-Vert](/blog/alex-in-cape-verde), [la Guinée-Bissau](/blog/alex-in-guinea-bissau), [Sao Tomé-et-Principe](/blog/alex-in-sao-tome-and-principe), [le Timor oriental](/blog/alex-in-timor-leste) et [la Guinée équatoriale](/blog/alex-in-equatorial-guinea), chacun avec son propre article. Avec [le Brésil](/blog/alex-in-brazil), Alex fonctionne désormais pour les candidatures dans les neuf pays où le portugais est langue officielle. Prochaine étape : les pays francophones et hispanophones.
 
 ## En bref
 

@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-portugal
 translatedFrom:
   language: en
-  hash: 7eb16180dfdd954e
+  hash: baeac47bf7304333
 draft: true
 ---
 
@@ -49,7 +49,7 @@ Cuando un formulario pregunta algo de esto, Alex deja el campo vacío y lo añad
 
 ¿Y por qué no guardarlas una vez y rellenarlas siempre? Porque son justo los datos que menos querrías ver filtrados:
 
-- **Los números de identificación, los datos bancarios y las fechas de nacimiento nunca se guardan.** Alex nunca ha guardado números de documentos oficiales, datos de pago ni fechas de nacimiento, y con Portugal eso no cambia. Alex reconoce un NIF por su [dígito de control](https://info.portaldasfinancas.gov.pt/pt/destaques/Paginas/Atribuicao_Nova_Gama_de_NIF_a_Pessoas_Singulares.aspx), un número del Cartão de Cidadão por su propia verificación y un NISS o un número de utente cuando aparece junto a su nombre, y no guarda ninguno. En un campo de teléfono de un empleo en Portugal, un número escrito como teléfono, por ejemplo «+351 213 456 702», se toma como teléfono; nueve cifras seguidas que coinciden con un NIF, no. Lo que Alex nunca guarda no puede filtrarse desde los datos de Alex, y Alex tampoco rellena nunca esos campos por ti.
+- **Los números de identificación, los datos bancarios y las fechas de nacimiento nunca se guardan.** Alex nunca ha guardado números de documentos oficiales, datos de pago ni fechas de nacimiento, y con Portugal eso no cambia. Alex reconoce un NIF por su [dígito de control](https://info.portaldasfinancas.gov.pt/pt/destaques/Paginas/Atribuicao_Nova_Gama_de_NIF_a_Pessoas_Singulares.aspx), un número del Cartão de Cidadão por su propia verificación (si su versión lleva una letra; si no, por el nombre que lo acompaña), y un NISS o un número de utente por el nombre que aparece a su lado, y no guarda ninguno. En un campo de teléfono de un empleo en Portugal, un número escrito como teléfono, por ejemplo «+351 213 456 702», se toma como teléfono; nueve cifras seguidas que coinciden con un NIF, no. Lo que Alex nunca guarda no puede filtrarse desde los datos de Alex, y Alex tampoco rellena nunca esos campos por ti.
 - **Las respuestas a preguntas sensibles tampoco se guardan nunca.** Cuando Alex reconoce que una pregunta pide tu nacionalidad, tu estado civil, tu religión u otro de estos datos, no guarda tu respuesta ni pide a ningún modelo de IA que redacte una.
 - **Las respuestas de igualdad de oportunidades de EE. UU. se quedan en los formularios de EE. UU.** Si guardaste respuestas a las preguntas voluntarias de autoidentificación de EE. UU., Alex solo las usa en formularios de empleos que sitúa en Estados Unidos. En un formulario portugués, la pregunta sobre tu género o tu origen étnico siempre la respondes tú.
 
@@ -71,7 +71,7 @@ Si vives en Portugal y algo no te cuadra, avísanos. Basta un correo de una lín
 
 ## Lo que viene
 
-Portugal no llega solo. Angola, Mozambique, Cabo Verde, Guinea-Bisáu, Santo Tomé y Príncipe, Timor-Leste y Guinea Ecuatorial llegan en la misma versión, cada uno con su propio artículo.
+Portugal no llega solo. Alex 1.5.0 trae en la misma versión [Angola](/blog/alex-in-angola), [Mozambique](/blog/alex-in-mozambique), [Cabo Verde](/blog/alex-in-cape-verde), [Guinea-Bisáu](/blog/alex-in-guinea-bissau), [Santo Tomé y Príncipe](/blog/alex-in-sao-tome-and-principe), [Timor-Leste](/blog/alex-in-timor-leste) y [Guinea Ecuatorial](/blog/alex-in-equatorial-guinea), cada uno con su propio artículo. Con [Brasil](/blog/alex-in-brazil), Alex ya funciona con solicitudes de empleo en los nueve países donde el portugués es lengua oficial. Ya están en camino los países de habla francesa y los de habla española.
 
 ## En resumen
 

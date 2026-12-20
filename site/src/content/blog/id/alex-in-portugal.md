@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-portugal
 translatedFrom:
   language: en
-  hash: 7eb16180dfdd954e
+  hash: baeac47bf7304333
 draft: true
 ---
 
@@ -49,7 +49,7 @@ Jika formulir menanyakan salah satu hal ini, Alex membiarkan kolomnya kosong dan
 
 Mengapa tidak disimpan sekali lalu diisi otomatis setiap kali? Karena justru data inilah yang paling tidak Anda inginkan bocor:
 
-- **Nomor identitas, data bank, dan tanggal lahir tidak pernah disimpan.** Alex tidak pernah menyimpan nomor dokumen resmi, data pembayaran, atau tanggal lahir, dan hal itu tidak berubah untuk Portugal. Alex mengenali NIF dari [digit pemeriksanya](https://info.portaldasfinancas.gov.pt/pt/destaques/Paginas/Atribuicao_Nova_Gama_de_NIF_a_Pessoas_Singulares.aspx), nomor Cartão de Cidadão dari cara pemeriksaannya sendiri, serta nomor NISS atau utente dari nama yang tertulis di sebelahnya, dan tidak menyimpan satu pun. Di kolom telepon untuk lowongan di Portugal, nomor yang ditulis seperti nomor telepon, misalnya “+351 213 456 702”, dianggap nomor telepon; sembilan angka berderet yang cocok dengan sebuah NIF tidak. Apa yang tidak pernah disimpan Alex tidak mungkin bocor dari data Alex, dan Alex juga tidak pernah mengisi kolom seperti itu atas nama Anda.
+- **Nomor identitas, data bank, dan tanggal lahir tidak pernah disimpan.** Alex tidak pernah menyimpan nomor dokumen resmi, data pembayaran, atau tanggal lahir, dan hal itu tidak berubah untuk Portugal. Alex mengenali NIF dari [digit pemeriksanya](https://info.portaldasfinancas.gov.pt/pt/destaques/Paginas/Atribuicao_Nova_Gama_de_NIF_a_Pessoas_Singulares.aspx), nomor Cartão de Cidadão dari cara pemeriksaannya sendiri (jika versinya memuat huruf; jika tidak, dari nama yang tertulis di sebelahnya), serta nomor NISS atau utente dari nama yang tertulis di sebelahnya, dan tidak menyimpan satu pun. Di kolom telepon untuk lowongan di Portugal, nomor yang ditulis seperti nomor telepon, misalnya “+351 213 456 702”, dianggap nomor telepon; sembilan angka berderet yang cocok dengan sebuah NIF tidak. Apa yang tidak pernah disimpan Alex tidak mungkin bocor dari data Alex, dan Alex juga tidak pernah mengisi kolom seperti itu atas nama Anda.
 - **Jawaban atas pertanyaan sensitif juga tidak pernah disimpan.** Saat Alex mengenali bahwa sebuah pertanyaan menanyakan kewarganegaraan, status perkawinan, agama, atau hal serupa, jawaban Anda tidak pernah disimpan, dan tidak ada model AI yang diminta membuat draf jawabannya.
 - **Jawaban kesetaraan kesempatan AS tetap di formulir AS.** Jika Anda pernah menyimpan jawaban untuk pertanyaan identifikasi diri sukarela AS, Alex hanya memakainya di formulir lowongan yang Alex tentukan berada di Amerika Serikat. Pertanyaan formulir Portugal tentang gender atau asal etnis Anda selalu Anda jawab sendiri.
 
@@ -71,7 +71,7 @@ Jika Anda tinggal di Portugal dan ada yang tampak keliru, beri tahu kami. Email 
 
 ## Selanjutnya
 
-Portugal tidak sendirian. Angola, Mozambik, Tanjung Verde, Guinea-Bissau, Sao Tome dan Principe, Timor Leste, dan Guinea Ekuatorial hadir dalam rilis yang sama, masing-masing dengan artikelnya sendiri.
+Portugal tidak sendirian. Alex 1.5.0 menghadirkan [Angola](/blog/alex-in-angola), [Mozambik](/blog/alex-in-mozambique), [Tanjung Verde](/blog/alex-in-cape-verde), [Guinea-Bissau](/blog/alex-in-guinea-bissau), [Sao Tome dan Principe](/blog/alex-in-sao-tome-and-principe), [Timor Leste](/blog/alex-in-timor-leste), dan [Guinea Ekuatorial](/blog/alex-in-equatorial-guinea) dalam rilis yang sama, masing-masing dengan artikelnya sendiri. Bersama [Brasil](/blog/alex-in-brazil), Alex kini bisa dipakai untuk lamaran kerja di kesembilan negara yang menjadikan bahasa Portugis sebagai bahasa resmi. Berikutnya, negara-negara berbahasa Prancis dan Spanyol sedang disiapkan.
 
 ## Singkatnya
 

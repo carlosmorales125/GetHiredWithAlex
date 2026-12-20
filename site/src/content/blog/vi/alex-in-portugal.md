@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-portugal
 translatedFrom:
   language: en
-  hash: 7eb16180dfdd954e
+  hash: baeac47bf7304333
 draft: true
 ---
 
@@ -49,7 +49,7 @@ Khi biểu mẫu hỏi bất kỳ điều nào trong số này, Alex để trố
 
 Sao không lưu một lần rồi lần nào cũng tự điền? Vì đây chính là những thông tin bạn ít muốn bị lộ nhất:
 
-- **Số giấy tờ tùy thân, thông tin ngân hàng và ngày sinh không bao giờ được lưu.** Alex chưa bao giờ lưu số giấy tờ do nhà nước cấp, thông tin thanh toán hay ngày sinh, và điều đó không thay đổi với Bồ Đào Nha. Alex nhận ra NIF nhờ [chữ số kiểm tra](https://info.portaldasfinancas.gov.pt/pt/destaques/Paginas/Atribuicao_Nova_Gama_de_NIF_a_Pessoas_Singulares.aspx), số Cartão de Cidadão nhờ cách kiểm tra riêng của số đó, và số NISS hay utente nhờ tên ghi ngay bên cạnh, và không lưu số nào cả. Trong ô điện thoại của công việc ở Bồ Đào Nha, một số được viết theo kiểu số điện thoại, ví dụ «+351 213 456 702», được coi là số điện thoại; còn chín chữ số viết liền khớp với một NIF thì không. Những gì Alex không bao giờ lưu thì không thể bị lộ từ dữ liệu của Alex, và Alex cũng không bao giờ điền thay bạn những ô như vậy.
+- **Số giấy tờ tùy thân, thông tin ngân hàng và ngày sinh không bao giờ được lưu.** Alex chưa bao giờ lưu số giấy tờ do nhà nước cấp, thông tin thanh toán hay ngày sinh, và điều đó không thay đổi với Bồ Đào Nha. Alex nhận ra NIF nhờ [chữ số kiểm tra](https://info.portaldasfinancas.gov.pt/pt/destaques/Paginas/Atribuicao_Nova_Gama_de_NIF_a_Pessoas_Singulares.aspx), số Cartão de Cidadão nhờ cách kiểm tra riêng của số đó (khi phần phiên bản của số có chứa chữ cái; nếu không thì nhờ tên ghi ngay bên cạnh), và số NISS hay utente nhờ tên ghi ngay bên cạnh, và không lưu số nào cả. Trong ô điện thoại của công việc ở Bồ Đào Nha, một số được viết theo kiểu số điện thoại, ví dụ «+351 213 456 702», được coi là số điện thoại; còn chín chữ số viết liền khớp với một NIF thì không. Những gì Alex không bao giờ lưu thì không thể bị lộ từ dữ liệu của Alex, và Alex cũng không bao giờ điền thay bạn những ô như vậy.
 - **Câu trả lời cho các câu hỏi nhạy cảm cũng không bao giờ được lưu.** Khi Alex nhận ra một câu hỏi về quốc tịch, tình trạng hôn nhân, tôn giáo hoặc điều tương tự, câu trả lời của bạn không bao giờ được lưu, và không mô hình AI nào được nhờ soạn câu trả lời.
 - **Câu trả lời về cơ hội bình đẳng của Mỹ chỉ dùng cho biểu mẫu Mỹ.** Nếu bạn đã lưu câu trả lời cho các câu hỏi tự khai tự nguyện của Mỹ, Alex chỉ dùng chúng trên biểu mẫu của những công việc mà Alex xác định là ở Hoa Kỳ. Câu hỏi về giới tính hay nguồn gốc dân tộc trên biểu mẫu Bồ Đào Nha luôn do bạn tự trả lời.
 
@@ -71,7 +71,7 @@ Nếu bạn sống ở Bồ Đào Nha và thấy điều gì chưa đúng, hãy 
 
 ## Tiếp theo
 
-Bồ Đào Nha không phải là nước duy nhất. Angola, Mozambique, Cabo Verde, Guinea-Bissau, São Tomé và Príncipe, Đông Timor và Guinea Xích Đạo cũng sẽ có trong cùng bản phát hành, mỗi nước có bài viết riêng.
+Bồ Đào Nha không phải là nước duy nhất. Alex 1.5.0 mang đến cùng lúc [Angola](/blog/alex-in-angola), [Mozambique](/blog/alex-in-mozambique), [Cabo Verde](/blog/alex-in-cape-verde), [Guinea-Bissau](/blog/alex-in-guinea-bissau), [São Tomé và Príncipe](/blog/alex-in-sao-tome-and-principe), [Timor-Leste](/blog/alex-in-timor-leste) và [Guinea Xích Đạo](/blog/alex-in-equatorial-guinea), mỗi nước có bài viết riêng. Cùng với [Brazil](/blog/alex-in-brazil), giờ đây Alex hỗ trợ hồ sơ xin việc ở cả chín quốc gia có tiếng Bồ Đào Nha là ngôn ngữ chính thức. Tiếp theo sẽ là các nước nói tiếng Pháp và tiếng Tây Ban Nha.
 
 ## Tóm lại
 

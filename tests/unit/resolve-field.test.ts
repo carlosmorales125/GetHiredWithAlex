@@ -464,3 +464,24 @@ describe('the parts of the address on the ID card', () => {
     );
   });
 });
+
+describe('Portuguese false friends on a form', () => {
+  const field = (label: string) => ({ label, type: 'text' as const });
+  const asked = (label: string, language: 'pt-BR' | 'pt-PT', jobCountry: string | null) =>
+    resolveField(field(label), { ...profile, language, jobCountry });
+
+  it('fills "Apelido" with the family name on a Portuguese form, never on a Brazilian one', () => {
+    expect(fill(asked('Apelido', 'pt-PT', 'PT')).value).toBe('Okafor');
+    const brazil = asked('Apelido', 'pt-BR', 'BR');
+    expect(brazil.kind === 'fill' && brazil.value).not.toBe('Okafor');
+  });
+
+  it('asks "Apelido" and "Distrito" when the job country is unknown', () => {
+    for (const language of ['pt-BR', 'pt-PT'] as const) {
+      expect(asked('Apelido', language, null).kind, language).not.toBe('fill');
+      expect(asked('Distrito', language, null).kind, language).not.toBe('fill');
+      expect(asked('Apelidos', language, null).kind, language).not.toBe('fill');
+      expect(asked('Distritos', language, null).kind, language).not.toBe('fill');
+    }
+  });
+});

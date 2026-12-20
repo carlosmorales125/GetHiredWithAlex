@@ -7,9 +7,11 @@ import {
   asksNumberToo,
   fieldKey,
   labelKey,
+  PORTUGUESE_FALSE_FRIENDS,
   READING_KEYS,
   YES_NO,
 } from '../../src/main/fill/field-labels';
+import { labelLanguage } from '../../src/main/fill/yourself';
 
 describe.each(LANGUAGE_CODES)('form labels in %s', (language) => {
   const labels = FIELD_LABELS[language];
@@ -236,5 +238,34 @@ describe('a field about someone else never takes the person own key', () => {
   ];
   it.each(own)('%s: %s is still %s', (language, label, key) => {
     expect(labelKey(label, language)).toBe(key);
+  });
+});
+
+describe('Portuguese false friends', () => {
+  it('lists the labels that mean another thing in Brazil', () => {
+    expect(PORTUGUESE_FALSE_FRIENDS).toEqual(['apelido', 'apelidos', 'distrito', 'distritos']);
+  });
+
+  it('reads "Apelido" as the family name only in European Portuguese', () => {
+    expect(labelKey('Apelido', 'pt-PT')).toBe('lastName');
+    expect(labelKey('Apelido', 'pt-BR')).toBeNull();
+  });
+
+  it('asks a false friend when the job country is unknown', () => {
+    for (const label of ['Apelido', 'Apelido(s) *', 'Distrito', 'Apelidos', 'Distritos']) {
+      for (const language of ['pt-BR', 'pt-PT'] as const) {
+        expect(labelKey(label, labelLanguage(label, language, null)), label).toBeNull();
+      }
+    }
+  });
+
+  it('reads a false friend in the job country Portuguese when the country is known', () => {
+    expect(labelLanguage('Apelido', 'pt-PT', 'PT')).toBe('pt-PT');
+    expect(labelLanguage('Apelido', 'pt-BR', 'BR')).toBe('pt-BR');
+    expect(labelKey('Apelido', labelLanguage('Apelido', 'pt-PT', 'PT'))).toBe('lastName');
+    expect(labelKey('Apelido', labelLanguage('Apelido', 'pt-BR', 'BR'))).toBeNull();
+    // Other labels read as before with the country unknown.
+    expect(labelLanguage('Nome', 'pt-PT', null)).toBe('pt-PT');
+    expect(labelLanguage('Apelido', 'en', null)).toBe('en');
   });
 });

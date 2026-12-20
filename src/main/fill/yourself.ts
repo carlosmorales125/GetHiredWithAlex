@@ -10,6 +10,7 @@ import {
   holds,
   NAME_WORDS,
   normalizeLabel,
+  PORTUGUESE_FALSE_FRIENDS,
   YES_NO,
 } from './field-labels';
 import type { FormField } from './resolve';
@@ -958,7 +959,9 @@ export function onlyYesNo(
 
 /**
  * The forms of address a salutation field offers, as its whole label ("Herr / Frau / Divers",
- * "Monsieur / Madame", "M. / Mme", "Dhr. / Mevr.", "De heer / Mevrouw").
+ * "Monsieur / Madame", "M. / Mme", "Dhr. / Mevr.", "De heer / Mevrouw", "Sr. / Sra. / Dr. /
+ * Dra.", "Exmo. / Exma."). Portuguese forms of address include "Dr." and "Dra." for anyone with a
+ * degree; "Dr." alone is still an academic title (`isFormOfAddress`).
  */
 const FORMS_OF_ADDRESS = new Set([
   'herr',
@@ -981,7 +984,18 @@ const FORMS_OF_ADDRESS = new Set([
   'mevr',
   'heer',
   'juffrouw',
+  'sr',
+  'sra',
+  'senhor',
+  'senhora',
+  'exmo',
+  'exma',
+  'dr',
+  'dra',
 ]);
+
+/** "Dr." alone: an academic title, a form of address only beside the others. */
+const TITLE_TOO = new Set(['dr']);
 
 /**
  * Whether a label is only forms of address, two or more ("Herr/Frau", "Frau / Herr / Divers",
@@ -994,12 +1008,22 @@ function listsFormsOfAddress(label: string): boolean {
     .split(/[^\p{L}]+/u)
     .filter(
       (word) =>
-        word && !['anrede', 'salutation', 'civilité', 'aanspreking', 'aanhef', 'de'].includes(word),
+        word &&
+        !['anrede', 'salutation', 'civilité', 'aanspreking', 'aanhef', 'tratamento', 'de'].includes(
+          word,
+        ),
     );
-  return new Set(words).size >= 2 && words.every((word) => FORMS_OF_ADDRESS.has(word));
+  return (
+    new Set(words).size >= 2 &&
+    words.every((word) => FORMS_OF_ADDRESS.has(word)) &&
+    words.some((word) => !TITLE_TOO.has(word))
+  );
 }
 
-/** Whether a text is one form of address ("Mr.", "Frau", "Mevr."), never a bare "M". */
+/**
+ * Whether a text is one form of address ("Mr.", "Frau", "Mevr.", "Sra."), never a bare "M" or
+ * "Dr." (an academic title too).
+ */
 export function isFormOfAddress(text: string): boolean {
   const words = text
     .toLowerCase()
@@ -1008,6 +1032,7 @@ export function isFormOfAddress(text: string): boolean {
   return (
     words.length > 0 &&
     words.join(' ') !== 'm' &&
+    !words.every((word) => TITLE_TOO.has(word)) &&
     words.length <= 2 &&
     words.every((word) => FORMS_OF_ADDRESS.has(word))
   );
@@ -1024,12 +1049,24 @@ export function offersOnlyFormsOfAddress(field: Pick<FormField, 'type' | 'option
       /[\p{L}]/u.test(option) &&
       !(
         at === 0 &&
-        /^\W*(?:please |bitte |veuillez )?(?:select|choose|wählen|auswählen|choisir|sélectionner|kies|selecteer)\b/iu.test(
+        /^\W*(?:please |bitte |veuillez )?(?:select|choose|wählen|auswählen|choisir|sélectionner|kies|selecteer|selecione|seleccione|escolha|seleccionar|selecciona)(?![\p{L}\p{N}])/iu.test(
           option,
         )
       ),
   );
-  return choices.length >= 2 && choices.every(isFormOfAddress);
+  // "Dr." counts beside a form of address that is no title too ("Sr. / Sra. / Dr. / Dra.").
+  const titleToo = (option: string) => {
+    const words = option
+      .toLowerCase()
+      .split(/[^\p{L}]+/u)
+      .filter(Boolean);
+    return words.length > 0 && words.every((word) => TITLE_TOO.has(word));
+  };
+  return (
+    choices.length >= 2 &&
+    choices.every((option) => isFormOfAddress(option) || titleToo(option)) &&
+    choices.some(isFormOfAddress)
+  );
 }
 
 /**
@@ -1098,6 +1135,8 @@ export function yourselfReason(
  * an English form ("Full name") for a job posted in Japanese, so the name is given name first.
  * Between two languages in Latin letters, a label only the other one knows is read in it.
  * By script only: a posting in Chinese for a Japanese job would read kanji labels as Chinese.
+ * A Portuguese false friend (`PORTUGUESE_FALSE_FRIENDS`) with the country unknown is read in
+ * English, which knows no meaning for it, so it is asked.
  */
 export function labelLanguage(
   label: string,
@@ -1105,6 +1144,13 @@ export function labelLanguage(
   jobCountry: CountryCode | null,
   packs: Packs = COUNTRY_PACKS,
 ): FormLanguage {
+  // "Apelido", "Distrito": a family name or region in Portugal, a nickname or district in Brazil.
+  // With the country unknown, neither reading is safe: read in English, which knows neither, so the
+  // field is asked.
+  if (jobCountry === null && (language === 'pt-BR' || language === 'pt-PT')) {
+    const text = normalizeLabel(label);
+    if (PORTUGUESE_FALSE_FRIENDS.some((word) => holds(text, word))) return 'en';
+  }
   const inScript = (code: FormLanguage) => scriptOf(code)?.test(label) ?? false;
   if (inScript(language)) return language;
   const pack = jobCountry !== null && Object.hasOwn(packs, jobCountry) ? packs[jobCountry] : null;

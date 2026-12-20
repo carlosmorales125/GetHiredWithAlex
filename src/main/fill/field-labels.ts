@@ -386,28 +386,69 @@ const ptBR: Labels = {
   veteran: ['veterano'],
 };
 
+/**
+ * European Portuguese, with the spellings from before the 1990 spelling agreement ("actual",
+ * "electrónico") that Angolan and Mozambican forms still use.
+ */
 const ptPT: Labels = {
   firstName: ['nome próprio', 'primeiro nome', 'nome'],
   lastName: ['apelido', 'apelidos'],
   middleName: ['nome do meio', 'segundo nome'],
   fullName: ['nome completo'],
   preferredName: ['nome preferido'],
-  email: ['e-mail', 'correio eletrónico', 'endereço de e-mail'],
-  phone: ['telefone', 'telemóvel', 'número de telefone'],
+  email: [
+    'e-mail',
+    'correio eletrónico',
+    'correio electrónico',
+    'endereço de e-mail',
+    'endereço de correio eletrónico',
+    'endereço de correio electrónico',
+  ],
+  // "Celular" is the Angolan and Mozambican word for the mobile.
+  phone: ['telefone', 'telemóvel', 'número de telefone', 'número de telemóvel', 'celular'],
   street: ['morada', 'rua', 'endereço'],
+  // The door number apart from the street ("Rua das Flores", "14"); "Nº" alone is a whole label.
+  streetNumber: [
+    'número de porta',
+    'número da porta',
+    'n.º de porta',
+    'n.º da porta',
+    'nº de porta',
+    'nº da porta',
+    'n.º de polícia',
+  ],
+  // The floor and side ("3.º Esq."), or the unit of a building (fração).
+  unit: ['andar', 'andar/lado', 'andar e lado', 'fração', 'fracção'],
   city: ['cidade', 'localidade'],
-  area: ['bairro', 'freguesia'],
-  region: ['distrito', 'região'],
+  // Not "freguesia" (the parish) nor "concelho" or "município" (the municipality): Your details
+  // keep neither, so they are asked (`asksPortugueseDivision`), but Angola's município is the city.
+  area: ['bairro'],
+  // "Distrito" is the region on a Portuguese form, where Your details asks the district as the
+  // region (`FORM_OVERRIDES.PT`); for a job elsewhere, as in Mozambique, it is asked
+  // (`districtKey` in `resolve.ts`). The islands of Cape Verde and the provinces of Angola and
+  // Mozambique are the region too.
+  region: ['distrito', 'região', 'província', 'ilha', 'região autónoma'],
   postalCode: ['código postal'],
   country: ['país'],
   linkedin: ['linkedin', 'perfil do linkedin'],
   github: ['github'],
   website: ['sítio web', 'website', 'portefólio'],
-  currentCompany: ['empresa atual', 'entidade empregadora atual'],
-  currentTitle: ['cargo atual', 'função atual'],
+  currentCompany: [
+    'empresa atual',
+    'empresa actual',
+    'entidade empregadora atual',
+    'entidade empregadora actual',
+  ],
+  currentTitle: ['cargo atual', 'cargo actual', 'função atual', 'função actual'],
   yearsExperience: ['anos de experiência'],
   school: ['instituição de ensino', 'universidade', 'faculdade', 'escola'],
-  degree: ['grau académico', 'diploma'],
+  degree: [
+    'grau académico',
+    'diploma',
+    'habilitações literárias',
+    'habilitações académicas',
+    'habilitações',
+  ],
   fieldOfStudy: ['curso', 'área de estudo'],
   authorized: ['autorizado a trabalhar', 'autorização de trabalho'],
   sponsorship: ['patrocínio', 'patrocínio de visto'],
@@ -415,7 +456,17 @@ const ptPT: Labels = {
   relocate: ['mudar de residência', 'relocalização', 'mudança'],
   startDate: ['data de início', 'disponibilidade'],
   noticePeriod: ['aviso prévio', 'pré-aviso'],
-  salary: ['expectativa salarial', 'salário', 'remuneração'],
+  salary: [
+    'expectativa salarial',
+    'pretensão salarial',
+    'pretensões salariais',
+    'remuneração pretendida',
+    'salário pretendido',
+    'vencimento pretendido',
+    'salário',
+    'remuneração',
+    'vencimento',
+  ],
   heardAbout: ['como soube', 'como teve conhecimento'],
   gender: ['género', 'sexo'],
   ethnicity: ['etnia', 'origem étnica'],
@@ -1063,6 +1114,13 @@ const nl: Labels = {
   veteran: ['veteraan', 'veteranenstatus'],
 };
 
+/**
+ * Words the two Portuguese read differently: "apelido" is the family name in Portugal and a
+ * nickname in Brazil; "distrito" is Portugal's region and a Brazilian district. With the job's
+ * country unknown, a label holding one is asked (`labelLanguage`), never filled.
+ */
+export const PORTUGUESE_FALSE_FRIENDS = ['apelido', 'apelidos', 'distrito', 'distritos'] as const;
+
 export const FIELD_LABELS: Record<FormLanguage, Labels> = {
   en,
   es,
@@ -1211,6 +1269,8 @@ const normalized = Object.fromEntries(
  */
 const WHOLE_LABELS: Partial<Record<FormLanguage, Partial<Record<FieldKey, readonly string[]>>>> = {
   'pt-BR': { streetNumber: ['número', 'numero'] },
+  // "Nº" or "N.º" alone beside "Morada" is the door number; "no" is also a word ("in the").
+  'pt-PT': { streetNumber: ['nº', 'n.º', 'n°', 'número', 'numero'] },
   // "Nr." alone beside "Straße" is the house number; "Telefonnr." asks something else.
   de: { streetNumber: ['nr'] },
   // "N°", "No" or "Numéro" alone beside "Rue" is the house number; "Boîte" (bte) alone is a
@@ -1666,6 +1726,41 @@ const ACADEMIC_TITLE_WORDS = [
 export function asksAcademicTitle(label: string): boolean {
   const text = normalizeLabel(label);
   return ACADEMIC_TITLE_WORDS.some((word) => holds(text, word));
+}
+
+/**
+ * Portugal's municipality (concelho, município) and parish (freguesia), Angola's comuna and
+ * Timor-Leste's posto administrativo and suco, which Your details keep no field for: asked, never
+ * filled from another part of the address and never placed by a model. Angola's município is the
+ * exception: Your details asks it as the city (`FORM_OVERRIDES.AO`, `municipalityKey` in
+ * `resolve.ts`).
+ */
+const PORTUGUESE_DIVISION_WORDS = [
+  'concelho',
+  'freguesia',
+  'município',
+  'municipio',
+  'comuna',
+  'posto administrativo',
+  'suco',
+].map(normalizeLabel);
+
+/** Whether a field asks for a division Your details doesn't keep ("Concelho", "Freguesia", "Suco"). */
+export function asksPortugueseDivision(label: string): boolean {
+  const text = normalizeLabel(label);
+  return PORTUGUESE_DIVISION_WORDS.some((word) => holds(text, word));
+}
+
+/** Whether a field asks for the municipality on a Portuguese form ("Município"). */
+export function asksMunicipality(label: string): boolean {
+  const text = normalizeLabel(label);
+  return ['município', 'municipio'].map(normalizeLabel).some((word) => holds(text, word));
+}
+
+/** Whether a field asks for a district on a Portuguese form ("Distrito", "Distritos"). */
+export function asksPortugueseDistrict(label: string): boolean {
+  const text = normalizeLabel(label);
+  return ['distrito', 'distritos'].some((word) => holds(text, word));
 }
 
 /** Words for a district, which `labelKey` reads as the region. */

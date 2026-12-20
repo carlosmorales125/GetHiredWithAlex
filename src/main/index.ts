@@ -5,7 +5,7 @@ import type { BrowserWindow } from 'electron';
 import { app, dialog, ipcMain, Menu, nativeImage, nativeTheme, net, shell, Tray } from 'electron';
 import electronUpdater from 'electron-updater';
 import type { Appearance, IpcEvent, IpcEventPayload } from '@shared/ipc-contract';
-import { LANGUAGE_CODES, resolveUiLanguage, type LanguageCode } from '@shared/languages';
+import { formLanguageOf, resolveUiLanguage } from '@shared/languages';
 import { DEFAULT_ADDRESSES } from '@shared/local-server';
 import { registerAppScheme, serveApp } from './app-protocol';
 import { openDatabase, type AlexDatabase } from './db';
@@ -319,11 +319,9 @@ async function start(environment: Environment): Promise<void> {
       sendQueue();
     },
   });
-  const jobCountryFor = (
-    job: { location: string },
-    url: string | null,
-    formLanguage: LanguageCode,
-  ) =>
+  // `formLanguage`: the posting's language tag as given ("pt", "pt-AO"), which names a single
+  // country only when it is one of Alex's codes that only one country speaks.
+  const jobCountryFor = (job: { location: string }, url: string | null, formLanguage: string) =>
     jobCountryOf({
       location: job.location,
       url: url ?? '',
@@ -340,13 +338,19 @@ async function start(environment: Environment): Promise<void> {
     toFront: (jobId) => jobs.toFront(jobId, 'documents'),
     dequeue: (jobId) => jobs.dequeue(jobId),
     known: () => knownValues(personal.list()),
-    // The interface's language when the posting's isn't known.
-    languageFor: (job) =>
-      settings.get().document_language ?? (job.language || appearance().language),
+    // Settings → Documents wins. Else the posting's language, with the job's country choosing the
+    // Portuguese (a job in Angola is written in pt-PT whatever the tag), and the interface's
+    // language when the posting's isn't known.
+    languageFor: (job, jobId) => {
+      const chosen = settings.get().document_language;
+      if (chosen) return chosen;
+      const country = jobCountryFor(job, jobs.get(jobId)?.url ?? null, job.language);
+      return formLanguageOf(job.language, country) ?? (job.language || appearance().language);
+    },
     countryOf: (jobId, language) => {
       const details = jobs.get(jobId);
       return details?.job
-        ? jobCountryFor(details.job, details.url ?? null, language as LanguageCode)
+        ? jobCountryFor(details.job, details.url ?? null, details.job.language || language)
         : null;
     },
     exportDocuments: ({ id, jobId, resumeId, language, letterStyleId }, { resume, letter }) => {
@@ -357,7 +361,7 @@ async function start(environment: Environment): Promise<void> {
       const basics = (resumeId ? resumes.get(resumeId)?.resume?.basics : null) ?? null;
       const current = settings.get();
       const jobCountry = job
-        ? jobCountryFor(job, details?.url ?? null, language as LanguageCode)
+        ? jobCountryFor(job, details?.url ?? null, job.language || language)
         : null;
       const items = personal.list();
       const { contact, used } = contactFor(items, basics, language, { jobCountry });
@@ -412,14 +416,19 @@ async function start(environment: Environment): Promise<void> {
       const job = details?.job;
       if (!application || !job) return null;
       const current = settings.get();
-      // The form's language: the posting's, else the documents'.
-      const language = [job.language, application.language].find((code): code is LanguageCode =>
-        (LANGUAGE_CODES as readonly string[]).includes(code ?? ''),
-      );
+      // The job's country first, from the posting's tag as given (else the documents' language).
+      // Then the form's language: the posting's, with the country choosing the Portuguese (a form
+      // for a job in Luanda is pt-PT, one in São Paulo pt-BR), else the documents', else English.
+      const tag = job.language || application.language;
+      const jobCountry = jobCountryFor(job, details.url, tag);
+      const language =
+        formLanguageOf(job.language, jobCountry) ??
+        formLanguageOf(application.language, jobCountry) ??
+        'en';
       return {
         company: job.company || null,
-        language: language ?? 'en',
-        jobCountry: jobCountryFor(job, details.url, language ?? 'en'),
+        language,
+        jobCountry,
         files: {
           resume: applications.fileOf(id, 'resume', 'pdf'),
           cover_letter: applications.fileOf(id, 'letter', 'pdf'),

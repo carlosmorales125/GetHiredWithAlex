@@ -80,7 +80,7 @@
     },
     "languages": {
       "title": "En 18 idiomas",
-      "text": "Alex y este sitio hablan 18 idiomas, entre ellos el árabe y el urdu, que se escriben de derecha a izquierda. Alex puede escribir tus documentos en cualquiera de ellos. El llenado de formularios funciona, por ahora, en Estados Unidos, India, Japón, Brasil, Egipto, Indonesia, Vietnam, Pakistán, Bangladés, China, Singapur, Rusia, Bielorrusia, Kazajistán, Kirguistán, Alemania, Austria, Suiza, Liechtenstein, Luxemburgo y Bélgica, y llegarán más países."
+      "text": "Alex y este sitio hablan 18 idiomas, entre ellos el árabe y el urdu, que se escriben de derecha a izquierda. Alex puede escribir tus documentos en cualquiera de ellos. El llenado de formularios funciona, por ahora, en Estados Unidos, India, Japón, Brasil, Egipto, Indonesia, Vietnam, Pakistán, Bangladés, China, Singapur, Rusia, Bielorrusia, Kazajistán, Kirguistán, Alemania, Austria, Suiza, Liechtenstein, Luxemburgo, Bélgica, Portugal, Angola, Mozambique, Cabo Verde, Guinea-Bisáu, Santo Tomé y Príncipe, Timor-Leste y Guinea Ecuatorial, y llegarán más países."
     },
     "support": {
       "title": "Gratis, y con el apoyo de quienes usan Alex",
@@ -233,7 +233,7 @@
     },
     "countries": {
       "q": "¿Alex sirve para solicitudes de empleo fuera de Estados Unidos?",
-      "a": "Los documentos de Alex sirven en cualquier lugar, en 18 idiomas. Tus datos y el llenado de formularios funcionan para solicitudes de empleo en Estados Unidos, India, Japón, Brasil, Egipto, Indonesia, Vietnam, Pakistán, Bangladés, China, Singapur, Rusia, Bielorrusia, Kazajistán, Kirguistán, Alemania, Austria, Suiza, Liechtenstein, Luxemburgo y Bélgica. Hay más países en camino, y cada uno tendrá una entrada en el blog."
+      "a": "Los documentos de Alex sirven en cualquier lugar, en 18 idiomas. Tus datos y el llenado de formularios funcionan para solicitudes de empleo en Estados Unidos, India, Japón, Brasil, Egipto, Indonesia, Vietnam, Pakistán, Bangladés, China, Singapur, Rusia, Bielorrusia, Kazajistán, Kirguistán, Alemania, Austria, Suiza, Liechtenstein, Luxemburgo, Bélgica, Portugal, Angola, Mozambique, Cabo Verde, Guinea-Bisáu, Santo Tomé y Príncipe, Timor-Leste y Guinea Ecuatorial. Hay más países en camino, y cada uno tendrá una entrada en el blog."
     },
     "source": {
       "q": "¿Alex es de código abierto?",

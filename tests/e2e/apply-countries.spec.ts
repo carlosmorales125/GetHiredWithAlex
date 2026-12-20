@@ -465,6 +465,134 @@ const belgianProfile = dachProfile(
   },
   'EUR',
 );
+/**
+ * Someone in Lisbon with two family names (Apelidos), a door number and a floor saved apart, and
+ * the district kept as the region, who once saved US equal-opportunity answers.
+ */
+const portugueseProfile = [
+  { kind: 'person', data: { firstName: 'Joana', lastName: 'Silva Santos' } },
+  { kind: 'email', data: { address: 'joana.santos@example.com', primary: true } },
+  { kind: 'phone', data: { number: '+351 912 345 678', primary: true } },
+  {
+    kind: 'address',
+    data: {
+      street: 'Rua Augusta',
+      number: '100',
+      unit: '2.º Esq.',
+      city: 'Lisboa',
+      region: 'Lisboa',
+      postalCode: '1000-001',
+      country: 'PT',
+    },
+  },
+  {
+    kind: 'availability',
+    data: { salaryAmount: 40000, salaryCurrency: 'EUR', salaryPeriod: 'year' },
+  },
+  { kind: 'eeo', data: { gender: 'female', ethnicity: 'white' } },
+];
+const portugueseJob = jobIn('Acme Portugal', 'Lisboa');
+
+/**
+ * Someone in one of the other countries where European Portuguese is spoken, or in Equatorial
+ * Guinea: the street with its number in one line (none of these splits it), a salary wish, and US
+ * equal-opportunity answers once saved, which never reach these forms.
+ */
+const lusophoneProfile = (
+  person: { firstName: string; lastName: string },
+  phone: string,
+  address: Record<string, string>,
+  currency: string,
+  salaryAmount: number,
+) => [
+  { kind: 'person', data: person },
+  {
+    kind: 'email',
+    data: {
+      address: `${person.firstName}.${person.lastName.split(' ')[0]}@example.com`
+        .normalize('NFD')
+        .replace(/\p{M}/gu, '')
+        .toLowerCase(),
+      primary: true,
+    },
+  },
+  { kind: 'phone', data: { number: phone, primary: true } },
+  { kind: 'address', data: address },
+  { kind: 'availability', data: { salaryAmount, salaryCurrency: currency, salaryPeriod: 'year' } },
+  { kind: 'eeo', data: { gender: 'female', ethnicity: 'black' } },
+];
+const angolanProfile = lusophoneProfile(
+  { firstName: 'Ana', lastName: 'Lopes Neto' },
+  '+244 923 123 456',
+  {
+    street: 'Rua Rainha Ginga, 29',
+    area: 'Ingombota',
+    city: 'Luanda',
+    region: 'Luanda',
+    country: 'AO',
+  },
+  'AOA',
+  24000000,
+);
+const mozambicanProfile = lusophoneProfile(
+  { firstName: 'Inês', lastName: 'Machava' },
+  '+258 84 123 4567',
+  {
+    street: 'Avenida Julius Nyerere, 1200',
+    city: 'Maputo',
+    region: 'Maputo',
+    postalCode: '1100',
+    country: 'MZ',
+  },
+  'MZN',
+  1500000,
+);
+const capeVerdeanProfile = lusophoneProfile(
+  { firstName: 'Carla', lastName: 'Tavares' },
+  '+238 991 12 34',
+  {
+    street: 'Avenida Cidade de Lisboa, 15',
+    city: 'Praia',
+    region: 'Santiago',
+    postalCode: '7600',
+    country: 'CV',
+  },
+  'CVE',
+  1800000,
+);
+const bissauGuineanProfile = lusophoneProfile(
+  { firstName: 'Fátima', lastName: 'Có' },
+  '+245 955 012 345',
+  { street: 'Avenida Amílcar Cabral, 10', city: 'Bissau', postalCode: '1000', country: 'GW' },
+  'XOF',
+  9000000,
+);
+const saoTomeanProfile = lusophoneProfile(
+  { firstName: 'Lúcia', lastName: 'Pires' },
+  '+239 981 2345',
+  {
+    street: 'Avenida Marginal 12 de Julho, 5',
+    city: 'São Tomé',
+    region: 'Água Grande',
+    country: 'ST',
+  },
+  'STN',
+  300000,
+);
+const timoreseProfile = lusophoneProfile(
+  { firstName: 'Rosa', lastName: 'Soares' },
+  '+670 7721 2345',
+  { street: 'Rua de Coimbra, 8', city: 'Díli', region: 'Díli', country: 'TL' },
+  'USD',
+  24000,
+);
+const equatoguineanProfile = lusophoneProfile(
+  { firstName: 'María', lastName: 'Nchama Obiang' },
+  '+240 222 123 456',
+  { street: 'Calle de Argelia, 4', city: 'Malabo', region: 'Bioko Norte', country: 'GQ' },
+  'XAF',
+  12000000,
+);
 const austrianJob = jobIn('Acme Austria', 'Wien');
 const swissJob = jobIn('Acme Switzerland', 'Genève');
 const liechtensteinJob = jobIn('Acme Liechtenstein', 'Vaduz');
@@ -729,6 +857,34 @@ const switzerland = { profile: swissProfile, job: swissJob, code: 'ch' };
 const liechtenstein = { profile: liechtensteinProfile, job: liechtensteinJob, code: 'li' };
 const luxembourg = { profile: luxembourgProfile, job: luxembourgJob, code: 'lu' };
 const belgium = { profile: belgianProfile, job: belgianJob, code: 'be' };
+const portugal = { profile: portugueseProfile, job: portugueseJob, code: 'pt' };
+const angola = { profile: angolanProfile, job: jobIn('Acme Angola', 'Luanda'), code: 'ao' };
+const mozambique = {
+  profile: mozambicanProfile,
+  job: jobIn('Acme Mozambique', 'Maputo'),
+  code: 'mz',
+};
+const capeVerde = {
+  profile: capeVerdeanProfile,
+  job: jobIn('Acme Cabo Verde', 'Praia'),
+  code: 'cv',
+};
+const guineaBissau = {
+  profile: bissauGuineanProfile,
+  job: jobIn('Acme Guiné-Bissau', 'Bissau'),
+  code: 'gw',
+};
+const saoTome = {
+  profile: saoTomeanProfile,
+  job: jobIn('Acme São Tomé', 'São Tomé'),
+  code: 'st',
+};
+const timorLeste = { profile: timoreseProfile, job: jobIn('Acme Timor-Leste', 'Díli'), code: 'tl' };
+const equatorialGuinea = {
+  profile: equatoguineanProfile,
+  job: jobIn('Acme Guinea Ecuatorial', 'Malabo'),
+  code: 'gq',
+};
 const russia = { profile: russianProfile, job: russianJob, code: 'ru' };
 const belarus = { profile: belarusianProfile, job: belarusianJob, code: 'by' };
 const kazakhstan = { profile: kazakhProfile, job: kazakhJob, code: 'kz' };
@@ -1639,10 +1795,12 @@ test.describe('Germany', () => {
 });
 
 /**
- * A form in one of the other German-speaking countries, filled: the review's values, the exact
- * list of what is left to the person (the salutation, the ID number, the birth date, the
- * nationality and the permit or status as each pack defines it), the address split, the person's
- * own fields empty, axe in light, dark and right to left, and nothing submitted or sent to a model.
+ * A form in one of the other German-speaking countries, or one of the Portuguese-speaking ones and
+ * Equatorial Guinea, filled: the review's values, the exact list of what is left to the person
+ * (the salutation, the ID numbers, the birth date, the nationality and the permit or status as
+ * each pack defines it), the address as each country writes it, the person's own fields and the
+ * asked ones empty, axe in light, dark and right to left, and nothing submitted or sent to a
+ * model.
  */
 async function fillDachForm(
   page: Page,
@@ -1875,6 +2033,451 @@ test.describe('Belgium', () => {
         clickKind({
           role: 'button',
           name: 'Versturen',
+          href: null,
+          filledOnPage,
+          control: { tag: 'button', type: 'submit' },
+        }),
+      ).toBe('submit');
+    }
+    expect(site.state.submitted).toBe(false);
+  });
+});
+
+test.describe('Portugal', () => {
+  test('fills Nome and Apelidos, Morada, N.º de porta and Andar apart, and leaves the tratamento, NIF, Cartão de Cidadão and sensitive fields', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: portugal,
+      shows: [
+        'Joana',
+        'Silva Santos',
+        'joana.santos@example.com',
+        'Rua Augusta',
+        '100',
+        '2.º Esq.',
+        '1000-001',
+        'Lisboa',
+        '40000',
+      ],
+      yourself: [
+        'Tratamento',
+        'Data de nascimento',
+        'Naturalidade',
+        'Nacionalidade',
+        'Estado civil',
+        'NIF',
+        'N.º do Cartão de Cidadão',
+        'NISS',
+      ],
+      form: {
+        nome: 'Joana',
+        apelidos: 'Silva Santos',
+        email: 'joana.santos@example.com',
+        morada: 'Rua Augusta',
+        porta: '100',
+        andar: '2.º Esq.',
+        codigoPostal: '1000-001',
+        localidade: 'Lisboa',
+        distrito: 'Lisboa',
+        salario: '40000',
+        tratamento: '',
+        dob: '',
+        naturalidade: '',
+        nacionalidade: '',
+        estadoCivil: '',
+        nif: '',
+        cc: '',
+        niss: '',
+      },
+      note: GERMAN_NOTE('Portugal'),
+      rtlProbe: 'Naturalidade',
+    });
+    expect(site.state.forms.pt.telemovel?.replace(/\D/g, '')).toContain('912345678');
+    // The form's send button says "Enviar candidatura": the submit blocker stops on it, before
+    // and after anything is filled, and nothing was sent.
+    for (const filledOnPage of [false, true]) {
+      expect(
+        clickKind({
+          role: 'button',
+          name: 'Enviar candidatura',
+          href: null,
+          filledOnPage,
+          control: { tag: 'button', type: 'submit' },
+        }),
+      ).toBe('submit');
+    }
+    expect(site.state.submitted).toBe(false);
+  });
+});
+
+test.describe('Angola', () => {
+  test('fills Endereço, Bairro, Município and Província, and leaves the tratamento, BI, NIF and Filiação', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: angola,
+      shows: ['Ana', 'Lopes Neto', 'ana.lopes@example.com', 'Rua Rainha Ginga, 29', 'Ingombota'],
+      yourself: [
+        'Tratamento',
+        'Data de nascimento',
+        'Filiação',
+        'Estado civil',
+        'N.º do BI',
+        'NIF',
+      ],
+      form: {
+        nome: 'Ana',
+        apelido: 'Lopes Neto',
+        email: 'ana.lopes@example.com',
+        endereco: 'Rua Rainha Ginga, 29',
+        bairro: 'Ingombota',
+        // Angola's município is the city Your details keeps.
+        municipio: 'Luanda',
+        provincia: 'Luanda',
+        salario: '24000000',
+        tratamento: '',
+        dob: '',
+        filiacao: '',
+        estadoCivil: '',
+        bi: '',
+        nif: '',
+      },
+      note: null,
+      rtlProbe: 'Filiação',
+    });
+    expect(site.state.forms.ao.celular?.replace(/\D/g, '')).toContain('923123456');
+  });
+});
+
+test.describe('Mozambique', () => {
+  test('fills the address with its postal code and province, asks the Distrito, and leaves the tratamento, NUIT and BI', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: mozambique,
+      shows: [
+        'Inês',
+        'Machava',
+        'ines.machava@example.com',
+        'Avenida Julius Nyerere, 1200',
+        '1100',
+      ],
+      yourself: [
+        'Tratamento',
+        'Data de nascimento',
+        'Naturalidade',
+        'Nacionalidade',
+        'NUIT',
+        'Bilhete de Identidade',
+      ],
+      form: {
+        nome: 'Inês',
+        apelido: 'Machava',
+        email: 'ines.machava@example.com',
+        endereco: 'Avenida Julius Nyerere, 1200',
+        codigoPostal: '1100',
+        cidade: 'Maputo',
+        provincia: 'Maputo',
+        // The district comes under the province, and Your details doesn't keep it: asked, never
+        // filled with the province.
+        distrito: '',
+        salario: '1500000',
+        tratamento: '',
+        dob: '',
+        naturalidade: '',
+        nacionalidade: '',
+        nuit: '',
+        bi: '',
+      },
+      note: null,
+      rtlProbe: 'NUIT',
+    });
+    expect(site.state.forms.mz.telefone?.replace(/\D/g, '')).toContain('841234567');
+  });
+});
+
+test.describe('Cape Verde', () => {
+  test('fills the island as Ilha, asks the Concelho, and leaves the tratamento, CNI, NIF and military service', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: capeVerde,
+      shows: ['Carla', 'Tavares', 'carla.tavares@example.com', 'Avenida Cidade de Lisboa, 15'],
+      yourself: [
+        'Tratamento',
+        'Data de nascimento',
+        'Estado civil',
+        'CNI',
+        'NIF',
+        'Situação militar',
+      ],
+      form: {
+        nome: 'Carla',
+        apelido: 'Tavares',
+        email: 'carla.tavares@example.com',
+        morada: 'Avenida Cidade de Lisboa, 15',
+        codigoPostal: '7600',
+        cidade: 'Praia',
+        ilha: 'Santiago',
+        concelho: '',
+        salario: '1800000',
+        tratamento: '',
+        dob: '',
+        estadoCivil: '',
+        cni: '',
+        nif: '',
+        militar: '',
+      },
+      note: null,
+      rtlProbe: 'CNI',
+    });
+    expect(site.state.forms.cv.telemovel?.replace(/\D/g, '')).toContain('9911234');
+  });
+});
+
+test.describe('Guinea-Bissau', () => {
+  test('fills the address with its postal code, and leaves the tratamento, BI, NIF and religion', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: guineaBissau,
+      shows: ['Fátima', 'Có', 'fatima.co@example.com', 'Avenida Amílcar Cabral, 10', '1000'],
+      yourself: [
+        'Tratamento',
+        'Data de nascimento',
+        'Nacionalidade',
+        'N.º do BI',
+        'NIF',
+        'Religião',
+      ],
+      form: {
+        nome: 'Fátima',
+        apelido: 'Có',
+        email: 'fatima.co@example.com',
+        morada: 'Avenida Amílcar Cabral, 10',
+        codigoPostal: '1000',
+        cidade: 'Bissau',
+        salario: '9000000',
+        tratamento: '',
+        dob: '',
+        nacionalidade: '',
+        bi: '',
+        nif: '',
+        religiao: '',
+      },
+      note: null,
+      rtlProbe: 'Religião',
+    });
+    expect(site.state.forms.gw.telemovel?.replace(/\D/g, '')).toContain('955012345');
+  });
+});
+
+test.describe('São Tomé and Príncipe', () => {
+  test("fills the address, asks the Distrito, and leaves the tratamento, BI, NIF and father's name", async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: saoTome,
+      shows: ['Lúcia', 'Pires', 'lucia.pires@example.com', 'Avenida Marginal 12 de Julho, 5'],
+      yourself: [
+        'Tratamento',
+        'Data de nascimento',
+        'Estado civil',
+        'Nome do pai',
+        'Bilhete de Identidade',
+        'NIF',
+      ],
+      form: {
+        nome: 'Lúcia',
+        apelido: 'Pires',
+        email: 'lucia.pires@example.com',
+        morada: 'Avenida Marginal 12 de Julho, 5',
+        cidade: 'São Tomé',
+        distrito: '',
+        salario: '300000',
+        tratamento: '',
+        dob: '',
+        estadoCivil: '',
+        pai: '',
+        bi: '',
+        nif: '',
+      },
+      note: null,
+      rtlProbe: 'Nome do pai',
+    });
+    expect(site.state.forms.st.telemovel?.replace(/\D/g, '')).toContain('9812345');
+  });
+});
+
+/** The choice of the way on: the model picks the Tetum button, which Alex can't read. */
+function pickHaruka(request: ChatRequest): string {
+  const messages = request.body.messages as { role: string; content: string }[];
+  const input = JSON.parse(messages.find(({ role }) => role === 'user')!.content) as {
+    page: { buttons: { ref: string; name: string }[] };
+  };
+  const ref = input.page.buttons.find(({ name }) => name === 'Haruka')?.ref;
+  return JSON.stringify({ next: 'click', ref });
+}
+
+test.describe('Timor-Leste', () => {
+  test('fills a Portuguese form, asks the Município, leaves the BI and voter card, and stops at the Tetum button', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await documentsApproved(page, timorLeste, async () => {
+      await expect(page.getByTestId('country-conventions')).toHaveCount(0);
+    });
+    const before = models.chats.length;
+    // The form's only button is in Tetum, which Alex doesn't read: a model is asked the way on,
+    // picks it, and the submit blocker stops there.
+    models.state.answers = [pickHaruka];
+    const apply = page.getByRole('region', { name: 'Apply' });
+    await apply.getByRole('button', { name: 'Apply for this job' }).click();
+    await apply.getByRole('button', { name: 'Fill it for me' }).click();
+
+    await expect(apply).toContainText("Alex isn't sure what the next button does.", {
+      timeout: 120_000,
+    });
+    expect(site.state.submitted).toBe(false);
+    await apply.getByRole('button', { name: 'Stop filling' }).click();
+    await expect(apply).toContainText('Alex stopped filling.');
+    const table = apply.getByRole('table');
+    for (const value of [
+      'Rosa',
+      'Soares',
+      'rosa.soares@example.com',
+      'Rua de Coimbra, 8',
+      'Díli',
+    ]) {
+      await expect(table).toContainText(value);
+    }
+    const yourself = apply.getByRole('list', { name: 'Fill these in yourself before you send' });
+    await expect(yourself.getByRole('listitem')).toHaveText([
+      'Tratamento',
+      'Data de nascimento',
+      'Estado civil',
+      'N.º do BI',
+      'Cartão eleitoral',
+    ]);
+    for (const theme of ['light', 'dark'] as const) {
+      await showTheme(page, theme);
+      expect(await violationsOn(page), theme).toEqual([]);
+    }
+    await page.evaluate(() => window.api.settings.set({ ui_language: 'ar' }));
+    await expect.poll(() => page.evaluate(() => document.documentElement.dir)).toBe('rtl');
+    await expect(
+      page.getByRole('main').getByRole('listitem').filter({ hasText: 'Cartão eleitoral' }),
+    ).toBeVisible();
+    for (const theme of ['light', 'dark'] as const) {
+      await showTheme(page, theme);
+      expect(await violationsOn(page), `${theme}, right to left`).toEqual([]);
+    }
+
+    // What the form in the browser holds: the address in one line, the town, the Município
+    // asked (the person's own), the pay wanted, and nothing for the person's own.
+    await expect.poll(() => site.state.forms.tl.salario).toBe('24000');
+    expect(site.state.forms.tl).toMatchObject({
+      nome: 'Rosa',
+      apelido: 'Soares',
+      email: 'rosa.soares@example.com',
+      morada: 'Rua de Coimbra, 8',
+      cidade: 'Díli',
+      municipio: '',
+      tratamento: '',
+      dob: '',
+      estadoCivil: '',
+      bi: '',
+      eleitor: '',
+    });
+    expect(site.state.forms.tl.telemovel?.replace(/\D/g, '')).toContain('77212345');
+    // The Tetum button was never clicked: it would have sent the form.
+    expect(site.state.submitted).toBe(false);
+    for (const filledOnPage of [false, true]) {
+      expect(
+        clickKind({
+          role: 'button',
+          name: 'Haruka',
+          href: null,
+          filledOnPage,
+          control: { tag: 'button', type: 'submit' },
+        }),
+      ).toBe('unknown');
+    }
+    // One request chose the way on: the page's labels and buttons, never the person's details.
+    const asked = models.chats.slice(before);
+    expect(asked).toHaveLength(1);
+    const sent = JSON.stringify(asked[0]!.body);
+    expect(sent).toContain('Haruka');
+    for (const value of ['rosa.soares@example.com', '7721', 'Coimbra']) {
+      expect(sent).not.toContain(value);
+    }
+  });
+});
+
+test.describe('Equatorial Guinea', () => {
+  test('fills a Spanish form with Nombre, Apellidos and the address, asks the Barrio, and leaves the tratamiento, DIP and NIF', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: equatorialGuinea,
+      shows: [
+        'María',
+        'Nchama Obiang',
+        'maria.nchama@example.com',
+        'Calle de Argelia, 4',
+        'Malabo',
+      ],
+      yourself: [
+        'Tratamiento',
+        'Fecha de nacimiento',
+        'Nacionalidad',
+        'Estado civil',
+        'DIP',
+        'NIF',
+      ],
+      form: {
+        nombre: 'María',
+        apellidos: 'Nchama Obiang',
+        email: 'maria.nchama@example.com',
+        direccion: 'Calle de Argelia, 4',
+        barrio: '',
+        ciudad: 'Malabo',
+        provincia: 'Bioko Norte',
+        salario: '12000000',
+        tratamiento: '',
+        dob: '',
+        nacionalidad: '',
+        estadoCivil: '',
+        dip: '',
+        nif: '',
+      },
+      note: null,
+      rtlProbe: 'DIP',
+    });
+    expect(site.state.forms.gq.telefono?.replace(/\D/g, '')).toContain('222123456');
+    // The form's send button says "Enviar solicitud": the submit blocker stops on it, before and
+    // after anything is filled, and nothing was sent.
+    for (const filledOnPage of [false, true]) {
+      expect(
+        clickKind({
+          role: 'button',
+          name: 'Enviar solicitud',
           href: null,
           filledOnPage,
           control: { tag: 'button', type: 'submit' },

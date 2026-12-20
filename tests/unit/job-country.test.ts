@@ -2,13 +2,14 @@ import { describe, expect, it } from 'vitest';
 import { jobCountryOf } from '../../src/main/jobs/country';
 import { COUNTRY_PACKS } from '../../src/shared/countries';
 import { countryCodeOf } from '../../src/shared/countries/names';
+import { formLanguageOf } from '../../src/shared/languages';
 
 const of = (
   location: string,
   url = 'https://boards.greenhouse.io/x',
   formLanguage = 'en',
   home = null as string | null,
-) => jobCountryOf({ location, url, formLanguage: formLanguage as 'en', home });
+) => jobCountryOf({ location, url, formLanguage, home });
 
 describe('jobCountryOf', () => {
   it('reads a US state code after a comma', () => {
@@ -739,5 +740,127 @@ describe('jobCountryOf, Germany, Austria, Switzerland, Liechtenstein, Luxembourg
     expect(of('Place de la Gare, Genève')).toBe('CH');
     expect(of('Rue de Namur')).toBeNull();
     expect(of('Avenue de Bruxelles')).toBeNull();
+  });
+});
+
+describe('jobCountryOf, Portugal and the Portuguese-speaking countries', () => {
+  it('reads their cities, islands and regions', () => {
+    const cases: [string, string][] = [
+      ['Lisboa', 'PT'],
+      ['Lisbon', 'PT'],
+      ['Porto', 'PT'],
+      ['Braga', 'PT'],
+      ['Coimbra', 'PT'],
+      ['Faro', 'PT'],
+      ['Funchal', 'PT'],
+      ['Ponta Delgada', 'PT'],
+      ['Madeira', 'PT'],
+      ['Açores', 'PT'],
+      ['Azores', 'PT'],
+      ['Beira Interior', 'PT'],
+      ['Beira Alta', 'PT'],
+      ['Beira Litoral, Portugal', 'PT'],
+      ['Luanda', 'AO'],
+      ['Benguela', 'AO'],
+      ['Maputo', 'MZ'],
+      ['Beira', 'MZ'],
+      ['Beira, Moçambique', 'MZ'],
+      ['Beira, Sofala', 'MZ'],
+      ['Praia', 'CV'],
+      ['Mindelo', 'CV'],
+      ['Bissau', 'GW'],
+      ['São Tomé', 'ST'],
+      ['Sao Tome', 'ST'],
+      ['Dili', 'TL'],
+      ['Díli', 'TL'],
+      ['East Timor', 'TL'],
+      ['Timor Leste', 'TL'],
+      ['Timor-Leste', 'TL'],
+      ['Malabo', 'GQ'],
+      ['Bata, Guinea Ecuatorial', 'GQ'],
+      ['Santiago, Cabo Verde', 'CV'],
+      ['Santiago, Chile', 'CL'],
+      ['Gaza, Moçambique', 'MZ'],
+    ];
+    for (const [place, country] of cases) expect(of(place), place).toBe(country);
+  });
+  it('lets a US state, or a Brazilian city of a longer name, win', () => {
+    for (const place of ['Lisbon, OH', 'Lisbon, ME', 'Lisbon, NH', 'Lisbon, Iowa', 'Lisbon, Ohio'])
+      expect(of(place), place).toBe('US');
+    for (const place of ['Porto Alegre', 'Porto Velho', 'Praia Grande'])
+      expect(of(place), place).toBe('BR');
+  });
+  it('never places a name several countries share on its own', () => {
+    for (const place of [
+      'Santiago',
+      'Gaza',
+      'Gaza Strip',
+      'Sal',
+      'Maio',
+      'Fogo',
+      'Brava',
+      'Bata',
+      'Timor',
+      'São Vicente',
+      'Sao Vicente',
+      'Remote (Sal)',
+      'Fogo Island',
+    ]) {
+      expect(['CV', 'MZ', 'GQ', 'TL'], place).not.toContain(of(place));
+    }
+    expect(of('Santiago de Compostela')).not.toBe('CV');
+    expect(of('Remote (Beira)')).not.toBe('MZ');
+  });
+  it('reads a city beside the site of another country as the city', () => {
+    expect(of('Lisboa', 'https://jobs.example.com.br/x')).toBe('PT');
+    expect(of('Luanda', 'https://jobs.example.pt/x')).toBe('AO');
+  });
+  it('takes no country from vanity domains of Equatorial Guinea and São Tomé', () => {
+    expect(of('Remote', 'https://jobs.example.gq/x')).toBeNull();
+    expect(of('Remote', 'https://jobs.example.st/x')).toBeNull();
+    expect(of('Remote', 'https://jobs.example.pt/x')).toBe('PT');
+  });
+  it('reads the posting tag as given: a bare "pt" names no single country', () => {
+    expect(of('Remote', 'https://example.com/x', 'pt')).toBeNull();
+    expect(of('Remote', 'https://example.com/x', 'pt-AO')).toBeNull();
+    expect(of('Remote', 'https://example.com/x', 'pt-BR')).toBe('BR');
+    expect(of('Remote', 'https://example.com/x', 'constructor')).toBeNull();
+    expect(of('Remote', 'https://example.com/x', 'pt', 'PT')).toBe('PT');
+  });
+  it('reads a regional tag of a single-country language as its country', () => {
+    expect(of('Remote', 'https://example.com/x', 'ja-JP')).toBe('JP');
+    expect(of('Remote', 'https://example.com/x', 'id-ID')).toBe('ID');
+    expect(of('Remote', 'https://example.com/x', 'vi-VN')).toBe('VN');
+    expect(of('Remote', 'https://example.com/x', 'JA')).toBe('JP');
+    // Still no single country from a Portuguese tag that isn't pt-BR.
+    expect(of('Remote', 'https://example.com/x', 'pt-PT')).toBeNull();
+    expect(of('Remote', 'https://example.com/x', 'pt-MZ')).toBeNull();
+  });
+});
+
+describe('which Portuguese a form is read in, as the apply setup finds it', () => {
+  // As `fillSetup` does: the country from the tag as given, then the variety from the country.
+  const formOf = (location: string, tag: string) =>
+    formLanguageOf(
+      tag,
+      jobCountryOf({
+        location,
+        url: 'https://boards.greenhouse.io/x',
+        formLanguage: tag,
+        home: null,
+      }),
+    );
+  it('reads a job in Lisboa, Luanda or Maputo as pt-PT, whatever the tag', () => {
+    for (const location of ['Lisboa', 'Luanda', 'Maputo'])
+      for (const tag of ['pt', 'pt-BR', 'pt-AO']) expect(formOf(location, tag)).toBe('pt-PT');
+  });
+  it('reads a job in São Paulo as pt-BR, even when tagged pt-PT', () => {
+    expect(formOf('São Paulo', 'pt-PT')).toBe('pt-BR');
+    expect(formOf('São Paulo, SP', 'pt')).toBe('pt-BR');
+  });
+  it('reads a remote job by the tag alone', () => {
+    expect(formOf('Remote', 'pt-BR')).toBe('pt-BR');
+    expect(formOf('Remote', 'pt')).toBe('pt-BR');
+    expect(formOf('Remote', 'pt-PT')).toBe('pt-PT');
   });
 });

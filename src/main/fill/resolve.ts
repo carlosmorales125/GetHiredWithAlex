@@ -1,5 +1,10 @@
 import type { FormLanguage } from '@shared/languages';
-import { COUNTRY_PACKS, type CountryCode, type CountryPack } from '@shared/countries';
+import {
+  COUNTRY_PACKS,
+  LANGUAGE_COUNTRIES,
+  type CountryCode,
+  type CountryPack,
+} from '@shared/countries';
 import { familyFirst, orderedName, toHiragana, toKatakana } from '@shared/countries/person-name';
 import { ADDRESS_COUNTRIES, addressLayout, regionIn } from '@shared/countries/address';
 import { addressLine, houseNumber, streetAndNumber } from '@shared/countries/address-line';
@@ -10,6 +15,9 @@ import { normalizeQuestion } from '../services/answer-bank-service';
 import { yearsFromJobs, YEARS_RULE } from '../personal/years';
 import {
   asksAcademicTitle,
+  asksMunicipality,
+  asksPortugueseDistrict,
+  asksPortugueseDivision,
   asksInitial,
   asksLatinName,
   asksNumberToo,
@@ -743,12 +751,43 @@ function districtKey(
   key: FieldKey | null,
   label: string,
   jobCountry: CountryCode | null,
+  language: FormLanguage,
 ): FieldKey | null {
+  // "Distrito" on a form for a job where European Portuguese is spoken is the region only where
+  // Your details asks the region as the district (Portugal, `FORM_OVERRIDES.PT`). Elsewhere, as in
+  // Mozambique, whose districts come under its provinces, it is asked, never filled with the
+  // province.
+  if (
+    key === 'region' &&
+    language === 'pt-PT' &&
+    jobCountry !== null &&
+    LANGUAGE_COUNTRIES['pt-PT'].includes(jobCountry) &&
+    asksPortugueseDistrict(label)
+  )
+    return addressLayout(jobCountry).labels.region === 'district' ? key : null;
   if (key !== 'region' || !namesDistrict(label)) return key;
   const layout = addressLayout(jobCountry ?? '');
   const fields = layout.rows.flat();
   if (fields.includes('region') && layout.labels.region === 'district') return 'region';
   return fields.includes('region') || fields.includes('area') ? 'area' : 'region';
+}
+
+/** Where Your details asks the município as the city (`FORM_OVERRIDES.AO`). */
+const MUNICIPALITY_IS_CITY: ReadonlySet<CountryCode> = new Set(['AO']);
+
+/**
+ * "Município" is the city for a job in Angola, whose municipalities Your details asks as the city;
+ * elsewhere (Portugal's concelho, Mozambique) it is asked. Whatever language the label is read in:
+ * no word list holds "Município", so on a Portuguese form for a posting in English it is read in
+ * English.
+ */
+function municipalityKey(
+  key: FieldKey | null,
+  label: string,
+  jobCountry: CountryCode | null,
+): FieldKey | null {
+  if (key !== null || !asksMunicipality(label)) return key;
+  return jobCountry !== null && MUNICIPALITY_IS_CITY.has(jobCountry) ? 'city' : key;
 }
 
 /**
@@ -790,6 +829,7 @@ export function mayPlace(label: string, language: FormLanguage): boolean {
     !namesOtherParty(normalizeLabel(label)) &&
     !namesThing(label) &&
     !asksAcademicTitle(label) &&
+    !asksPortugueseDivision(label) &&
     !isNeverKept(label, label) &&
     !namesForbidden(label) &&
     !isSensitiveLabel(label)
@@ -829,8 +869,13 @@ export function resolveField(field: FormField, profile: Profile, placed?: Placem
     return { kind: 'yourself', reason: 'sensitive' };
   const label = normalizeLabel(field.label);
   const key = bareNameKey(
-    districtKey(
-      registeredKey(labelKey(field.label, language), field.label, language, profile),
+    municipalityKey(
+      districtKey(
+        registeredKey(labelKey(field.label, language), field.label, language, profile),
+        field.label,
+        profile.jobCountry,
+        language,
+      ),
       field.label,
       profile.jobCountry,
     ),

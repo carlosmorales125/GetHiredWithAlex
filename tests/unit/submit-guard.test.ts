@@ -51,9 +51,28 @@ const cases: Record<FormLanguage, { submit: string[]; apply: string; goOn: strin
     goOn: ['Próximo', 'Continuar', 'Salvar e continuar', 'Enviar arquivo', 'Voltar'],
   },
   'pt-PT': {
-    submit: ['Enviar', 'Submeter candidatura', 'Concluir'],
+    submit: [
+      'Enviar',
+      'Submeter candidatura',
+      'Concluir',
+      'Candidatar-me',
+      'Enviar a candidatura',
+      'Finalizar candidatura',
+      'Concorrer',
+      'Enviar CV',
+    ],
     apply: 'Candidatar',
-    goOn: ['Seguinte', 'Continuar', 'Guardar e continuar', 'Enviar ficheiro', 'Voltar'],
+    goOn: [
+      'Seguinte',
+      'Continuar',
+      'Guardar e continuar',
+      'Enviar ficheiro',
+      'Voltar',
+      'Guardar',
+      'Seleccionar ficheiro',
+      'Anexar CV',
+      'Gravar',
+    ],
   },
   id: {
     submit: ['Kirim', 'Kirim lamaran', 'Ajukan', 'Selesai'],
@@ -369,5 +388,39 @@ describe('the submit blocker on a Dutch form (Review Focus 5)', () => {
         control: { tag: 'button', type: 'submit', text: 'Gegevens doorgeven' },
       }),
     ).toBe('unknown');
+  });
+});
+
+describe('the submit blocker on a Portuguese form (Review Focus 6)', () => {
+  it('blocks every way a Portuguese page says send, before and after anything is filled', () => {
+    for (const name of [
+      'Candidatar-me',
+      'Enviar a candidatura',
+      'Submeter candidatura',
+      'Concorrer',
+      'Enviar CV',
+      'Finalizar candidatura',
+    ]) {
+      expect(button(name), name).toBe('submit');
+      expect(button(name, false), name).toBe('submit');
+      expect(link(name), name).toBe('submit');
+    }
+  });
+
+  it('goes on through a Portuguese form', () => {
+    for (const name of ['Seguinte', 'Guardar', 'Seleccionar ficheiro', 'Anexar CV', 'Gravar'])
+      expect(button(name), name).toBe('go_on');
+  });
+
+  it("leaves a Tetum button it can't read to the person", () => {
+    for (const name of ['Haruka', 'Submete']) expect(button(name), name).toBe('unknown');
+  });
+
+  it("never lets a Portuguese word that goes on hide another language's send or apply word", () => {
+    const words = Object.values(SUBMIT_WORDS);
+    const sending = [...words.flatMap((list) => list.send), ...words.flatMap((list) => list.apply)];
+    for (const cover of ['seleccionar ficheiro', 'anexar cv', 'gravar'])
+      for (const phrase of sending)
+        expect(` ${cover} `.includes(` ${phrase} `), `"${cover}" hides "${phrase}"`).toBe(false);
   });
 });

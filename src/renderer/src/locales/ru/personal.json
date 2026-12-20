@@ -194,6 +194,7 @@
         "county": "Графство",
         "emirate": "Эмират",
         "district": "Округ",
+        "island": "Остров",
         "region": "Регион"
       },
       "postalCode": {

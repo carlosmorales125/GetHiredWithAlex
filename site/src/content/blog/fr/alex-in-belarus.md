@@ -72,7 +72,7 @@ C’est pourquoi Vos informations affiche une remarque quand la Biélorussie est
 
 ## Et ensuite
 
-La Biélorussie est le treizième pays pris en charge par Alex, après les États-Unis, l’Inde, le Japon, le Brésil, l’Égypte, l’Indonésie, le Vietnam, le Pakistan, le Bangladesh, la Chine, Singapour et la Russie. Le Kazakhstan et le Kirghizstan arrivent en même temps. Avec eux, les pays que nous avions prévus pour les formulaires en russe sont prêts. Viennent ensuite les pays où l’on parle allemand : l’Allemagne, l’Autriche, la Suisse, le Liechtenstein, le Luxembourg et la Belgique. Chaque nouveau pays est étudié à partir de ses propres sources et annoncé ici, sur le blog.
+La Biélorussie est le treizième pays pris en charge par Alex, après les États-Unis, l’Inde, le Japon, le Brésil, l’Égypte, l’Indonésie, le Vietnam, le Pakistan, le Bangladesh, la Chine, Singapour et la Russie. Le Kazakhstan et le Kirghizstan arrivent en même temps. Avec eux, les pays que nous avions prévus pour les formulaires en russe sont prêts. Alex fonctionne désormais aussi pour les candidatures en [Allemagne](/blog/alex-in-germany), en Autriche, en Suisse, au Liechtenstein, au Luxembourg et en Belgique. Les candidatures dans les pays francophones, dont la France, sont en route.
 
 ## En bref
 

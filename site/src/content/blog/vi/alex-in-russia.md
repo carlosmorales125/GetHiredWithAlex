@@ -72,7 +72,7 @@ Nếu bạn sống ở Nga và thấy có gì đó không đúng, hãy cho chún
 
 ## Tiếp theo là gì
 
-Nga là quốc gia thứ mười hai Alex hỗ trợ, sau Mỹ, Ấn Độ, Nhật Bản, Brazil, Ai Cập, Indonesia, Việt Nam, Pakistan, Bangladesh, Trung Quốc và Singapore. Belarus, Kazakhstan và Kyrgyzstan ra mắt cùng lúc. Với ba nước này, các quốc gia chúng tôi lên kế hoạch cho biểu mẫu tiếng Nga đã hoàn tất. Tiếp theo là các quốc gia nói tiếng Đức: Đức, Áo, Thụy Sĩ, Liechtenstein, Luxembourg và Bỉ. Mỗi quốc gia mới được nghiên cứu từ nguồn riêng và được thông báo tại blog này.
+Nga là quốc gia thứ mười hai Alex hỗ trợ, sau Mỹ, Ấn Độ, Nhật Bản, Brazil, Ai Cập, Indonesia, Việt Nam, Pakistan, Bangladesh, Trung Quốc và Singapore. Belarus, Kazakhstan và Kyrgyzstan ra mắt cùng lúc. Với ba nước này, các quốc gia chúng tôi lên kế hoạch cho biểu mẫu tiếng Nga đã hoàn tất. Alex giờ đây cũng hoạt động cho các đơn xin việc tại [Đức](/blog/alex-in-germany), Áo, Thụy Sĩ, Liechtenstein, Luxembourg và Bỉ. Đơn xin việc tại các nước nói tiếng Pháp, trong đó có Pháp, đang trên đường tới.
 
 ## Tóm lại
 

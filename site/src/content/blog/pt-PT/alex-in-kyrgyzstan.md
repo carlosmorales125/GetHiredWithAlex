@@ -73,7 +73,7 @@ Construímos o suporte para o Quirguistão a partir de fontes públicas: o Códi
 
 ## O que vem a seguir
 
-O Quirguistão é o décimo quinto país com que Alex funciona, depois dos Estados Unidos, da Índia, do Japão, do Brasil, do Egito, da Indonésia, do Vietname, do Paquistão, do Bangladesh, da China, de Singapura, da Rússia, da Bielorrússia e do Cazaquistão. Com ele, ficam prontos os países que planeámos para formulários em russo. Seguem-se os países onde se fala alemão: Alemanha, Áustria, Suíça, Listenstaine, Luxemburgo e Bélgica. Cada novo país é estudado a partir das suas próprias fontes e anunciado aqui no blogue.
+O Quirguistão é o décimo quinto país com que Alex funciona, depois dos Estados Unidos, da Índia, do Japão, do Brasil, do Egito, da Indonésia, do Vietname, do Paquistão, do Bangladesh, da China, de Singapura, da Rússia, da Bielorrússia e do Cazaquistão. Com ele, ficam prontos os países que planeámos para formulários em russo. O Alex passa agora também a funcionar para candidaturas na [Alemanha](/blog/alex-in-germany), na Áustria, na Suíça, no Listenstaine, no Luxemburgo e na Bélgica. As candidaturas nos países francófonos, como a França, estão a caminho.
 
 ## Em resumo
 

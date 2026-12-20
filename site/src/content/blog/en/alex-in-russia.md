@@ -68,7 +68,7 @@ If you live in Russia and something looks wrong, please tell us. A one-line emai
 
 ## What's next
 
-Russia is the twelfth country Alex supports, after the United States, India, Japan, Brazil, Egypt, Indonesia, Vietnam, Pakistan, Bangladesh, China and Singapore. Belarus, Kazakhstan and Kyrgyzstan arrive at the same time. With them, the countries we planned for forms in Russian are done. Next come the countries where German is spoken: Germany, Austria, Switzerland, Liechtenstein, Luxembourg and Belgium. Each new country is researched from its own sources and announced here on the blog.
+Russia is the twelfth country Alex supports, after the United States, India, Japan, Brazil, Egypt, Indonesia, Vietnam, Pakistan, Bangladesh, China and Singapore. Belarus, Kazakhstan and Kyrgyzstan arrive at the same time. With them, the countries we planned for forms in Russian are done. Alex now also works for job applications in [Germany](/blog/alex-in-germany), Austria, Switzerland, Liechtenstein, Luxembourg and Belgium. Job applications in the French-speaking countries, France and others, are on the way.
 
 ## In short
 

@@ -69,7 +69,7 @@ That is why Your details shows a note when Kyrgyzstan is your home country: "The
 
 ## What's next
 
-Kyrgyzstan is the fifteenth country Alex supports, after the United States, India, Japan, Brazil, Egypt, Indonesia, Vietnam, Pakistan, Bangladesh, China, Singapore, Russia, Belarus and Kazakhstan. With it, the countries we planned for forms in Russian are done. Next come the countries where German is spoken: Germany, Austria, Switzerland, Liechtenstein, Luxembourg and Belgium. Each new country is researched from its own sources and announced here on the blog.
+Kyrgyzstan is the fifteenth country Alex supports, after the United States, India, Japan, Brazil, Egypt, Indonesia, Vietnam, Pakistan, Bangladesh, China, Singapore, Russia, Belarus and Kazakhstan. With it, the countries we planned for forms in Russian are done. Alex now also works for job applications in [Germany](/blog/alex-in-germany), Austria, Switzerland, Liechtenstein, Luxembourg and Belgium. Job applications in the French-speaking countries, France and others, are on the way.
 
 ## In short
 

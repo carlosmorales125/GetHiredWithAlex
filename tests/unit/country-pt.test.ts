@@ -86,6 +86,38 @@ function iin(eleven: string): string | null {
   return check === 10 ? null : eleven + String(check);
 }
 
+/** An Aadhaar's Verhoeff check digit after eleven digits (sources in `in.ts`). */
+const VERHOEFF_D = [
+  [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+  [1, 2, 3, 4, 0, 6, 7, 8, 9, 5],
+  [2, 3, 4, 0, 1, 7, 8, 9, 5, 6],
+  [3, 4, 0, 1, 2, 8, 9, 5, 6, 7],
+  [4, 0, 1, 2, 3, 9, 5, 6, 7, 8],
+  [5, 9, 8, 7, 6, 0, 4, 3, 2, 1],
+  [6, 5, 9, 8, 7, 1, 0, 4, 3, 2],
+  [7, 6, 5, 9, 8, 2, 1, 0, 4, 3],
+  [8, 7, 6, 5, 9, 3, 2, 1, 0, 4],
+  [9, 8, 7, 6, 5, 4, 3, 2, 1, 0],
+];
+const VERHOEFF_P = [
+  [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+  [1, 5, 7, 6, 2, 8, 3, 0, 9, 4],
+  [5, 8, 0, 3, 7, 9, 6, 1, 4, 2],
+  [8, 9, 1, 6, 0, 4, 3, 5, 2, 7],
+  [9, 4, 5, 3, 1, 2, 6, 8, 7, 0],
+  [4, 2, 8, 6, 5, 7, 3, 9, 0, 1],
+  [2, 7, 9, 3, 8, 0, 6, 4, 1, 5],
+  [7, 0, 4, 6, 9, 1, 3, 2, 5, 8],
+];
+const VERHOEFF_INV = [0, 4, 3, 2, 1, 5, 6, 7, 8, 9];
+function aadhaar(eleven: string): string {
+  let check = 0;
+  [...eleven].reverse().forEach((digit, at) => {
+    check = VERHOEFF_D[check]![VERHOEFF_P[(at + 1) % 8]![Number(digit)]!]!;
+  });
+  return eleven + String(VERHOEFF_INV[check]);
+}
+
 describe('the check digits the tests use', () => {
   it('match the worked examples', () => {
     expect(nif('12345678')).toBe('123456789');
@@ -93,6 +125,8 @@ describe('the check digits the tests use', () => {
     expect(ccValid('00000000 0 ZZ3')).toBe(false);
     expect(cpf('529982247')).toBe('52998224725');
     expect(steuerId('3657426180')).toBe('36574261809');
+    // The Indian tests' Aadhaar, 2345 6789 0124.
+    expect(aadhaar('23456789012')).toBe('234567890124');
   });
 });
 
@@ -386,9 +420,26 @@ describe('the address on Portuguese forms (Review Focus 5)', () => {
     guarded({ label: 'Distrito', type: 'text' });
   });
 
-  it('asks the municipality and the parish', () => {
+  it('asks the municipality and the parish, whatever is saved', () => {
+    const withArea = withItems([
+      ...others,
+      joana,
+      item('address', {
+        street: 'Rua das Flores',
+        number: '14',
+        city: 'Lisboa',
+        area: 'Santa Maria Maior',
+        region: 'Lisboa',
+        postalCode: '1100-001',
+        country: 'PT',
+      }),
+    ]);
+    for (const on of [profile, withArea])
+      for (const label of ['Concelho', 'Freguesia', 'Freguesia de residência'])
+        expect(resolveField({ label, type: 'text' }, on).kind, label).toBe('ask');
+    // Never placed by a model either.
     for (const label of ['Concelho', 'Freguesia'])
-      expect(resolveField({ label, type: 'text' }, profile).kind, label).not.toBe('fill');
+      expect(mayPlace(label, 'pt-PT'), label).toBe(false);
   });
 
   it('reads "Distrito", "Província", "Ilha" and "Região Autónoma" as the region', () => {
@@ -535,6 +586,11 @@ describe('Portuguese ID numbers against ordinary numbers (Review Focus 3)', () =
     expect(never('912345678', 'Telemóvel', ['PT'])).toBe(false);
   });
 
+  it('refuses a bare valid NIF with punctuation around it in a Portuguese phone field (fix round 1)', () => {
+    for (const answer of ['(213456702)', '213456702.', '213456702-', ' 213456702 '])
+      expect(never(answer, 'Telefone', ['PT']), answer).toBe(true);
+  });
+
   it('never refuses random Portuguese phones in a Portuguese phone field, nor after +351 anywhere', () => {
     let seed = 20261219;
     const random = () => {
@@ -634,6 +690,26 @@ describe("Portugal's phone let-offs never weaken another country's ID (rulings)"
     // A Vietnamese CCCD and an Aadhaar in 3-3-3-3 groups.
     for (const answer of ['079 203 012 345', '234 567 890 124'])
       expect(never(answer, 'Telemóvel', ['PT']), answer).toBe(true);
+  });
+
+  it('keeps refusing a twelve-digit ID that starts 3519, like a mobile after 351, without + or 00 (fix round 1)', () => {
+    const india = aadhaar('35192788123');
+    let found: string | null = null;
+    for (let serial = 0; !found && serial < 10000; serial++)
+      found = iin(`3519205${String(serial).padStart(4, '0')}`);
+    const kz = found!;
+    for (const id of [india, kz]) {
+      for (const answer of [
+        id,
+        `${id.slice(0, 4)} ${id.slice(4, 8)} ${id.slice(8)}`,
+        `${id.slice(0, 3)} ${id.slice(3, 6)} ${id.slice(6, 9)} ${id.slice(9)}`,
+      ])
+        for (const question of ['Telemóvel', 'Telefone'])
+          expect(never(answer, question, ['PT']), `${answer} ${question}`).toBe(true);
+    }
+    // With + or 00 before 351, a Portuguese mobile.
+    for (const answer of ['+351 927 881 230', '00351 927 881 230', '+351927881230'])
+      expect(never(answer, 'Telemóvel', ['PT']), answer).toBe(false);
   });
 
   it('keeps refusing them in phone fields of other countries', () => {

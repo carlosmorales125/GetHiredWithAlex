@@ -420,9 +420,12 @@ const ptPT: Labels = {
   // The floor and side ("3.º Esq."), or the unit of a building (fração).
   unit: ['andar', 'andar/lado', 'andar e lado', 'fração', 'fracção'],
   city: ['cidade', 'localidade'],
-  area: ['bairro', 'freguesia'],
-  // "Distrito" is the region on a Portuguese form, read through the job's country
-  // (`districtKey`); the islands of Cape Verde and the provinces of Angola and Mozambique too.
+  // Not "freguesia" (the parish) nor "concelho" (the municipality): Your details keep neither, so
+  // they are asked (`asksPortugueseDivision`).
+  area: ['bairro'],
+  // "Distrito" is the region on a Portuguese form, where Your details asks the district as the
+  // region (`FORM_OVERRIDES.PT`); the islands of Cape Verde and the provinces of Angola and
+  // Mozambique too.
   region: ['distrito', 'região', 'província', 'ilha', 'região autónoma'],
   postalCode: ['código postal'],
   country: ['país'],
@@ -1722,6 +1725,18 @@ const ACADEMIC_TITLE_WORDS = [
 export function asksAcademicTitle(label: string): boolean {
   const text = normalizeLabel(label);
   return ACADEMIC_TITLE_WORDS.some((word) => holds(text, word));
+}
+
+/**
+ * Portugal's municipality (concelho) and parish (freguesia), which Your details keep no field for:
+ * asked, never filled from another part of the address and never placed by a model.
+ */
+const PORTUGUESE_DIVISION_WORDS = ['concelho', 'freguesia'].map(normalizeLabel);
+
+/** Whether a field asks for Portugal's municipality or parish ("Concelho", "Freguesia"). */
+export function asksPortugueseDivision(label: string): boolean {
+  const text = normalizeLabel(label);
+  return PORTUGUESE_DIVISION_WORDS.some((word) => holds(text, word));
 }
 
 /** Words for a district, which `labelKey` reads as the region. */

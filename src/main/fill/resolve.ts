@@ -10,6 +10,7 @@ import { normalizeQuestion } from '../services/answer-bank-service';
 import { yearsFromJobs, YEARS_RULE } from '../personal/years';
 import {
   asksAcademicTitle,
+  asksPortugueseDivision,
   asksInitial,
   asksLatinName,
   asksNumberToo,
@@ -790,6 +791,7 @@ export function mayPlace(label: string, language: FormLanguage): boolean {
     !namesOtherParty(normalizeLabel(label)) &&
     !namesThing(label) &&
     !asksAcademicTitle(label) &&
+    !asksPortugueseDivision(label) &&
     !isNeverKept(label, label) &&
     !namesForbidden(label) &&
     !isSensitiveLabel(label)

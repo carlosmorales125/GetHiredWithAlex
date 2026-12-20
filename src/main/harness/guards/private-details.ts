@@ -968,11 +968,20 @@ const PT_SHAPES = {
   pt: [/^351(?:9[1236]\d{7}|2\d{8})$/, /^(?:00351)?(?:9[1236]\d{7}|2\d{8})$/],
 } satisfies Record<string, [RegExp, RegExp]>;
 /**
- * Whether a phone field's answer is nine bare digits that pass the NIF check: a person's NIF as
- * likely as a landline, so never let off as a phone. Written like a phone (after +351 or 00351,
- * or in groups: "213 456 702", "21 345 6702"), it is the phone. Mobiles are never NIFs.
+ * Whether a run in a Portuguese phone field is no Portuguese phone, whatever its shape:
+ * - 351 and nine digits with neither "+" nor "00" before it: twelve digits that may be another
+ *   country's ID (an Aadhaar or ИИН starting 3519), so the prefix must show it is a phone;
+ * - a run that is whole another pack's ID, written its way (an ИИН, a CCCD);
+ * - nine digits run together that pass the NIF check, as likely a person's NIF as a landline.
+ *   Written like a phone (in groups, "213 456 702", "21 345 6702", or after +351 or 00351) it
+ *   is the phone. Mobiles are never NIFs.
  */
-const bareNif = (run: Run, text: string) => /^\d{9}$/.test(text) && nif(run.digits);
+function ptNotPhone(run: Run, value: string): boolean {
+  if (value[run.start - 1] === '+') return false;
+  if (run.digits.startsWith('351')) return true;
+  if (wholeIdOfAnotherPack(run, value)) return true;
+  return /^\d{9}$/.test(run.text) && !PT_MOBILE.test(run.digits) && nif(run.digits);
+}
 
 /** A Portuguese mobile, with or without 351. */
 const PT_MOBILE = /^(?:00351|351)?9[1236]\d{7}$/;
@@ -1165,15 +1174,10 @@ function ownCountryPhone(
       // Germany's: the phone the field asks for, though some are shaped like a CCCD or a Belgian
       // national number, but never when the question names an ID too.
       !(NEIGHBOUR_PHONES.has(country) && namesAnId(question)) &&
-      // Portugal's as Germany's: a mobile, or a landline (a NIF's length, which may pass its
-      // check), is the phone the field asks for; a twelve-digit landline with its 351 that is
-      // whole another pack's ID (an ИИН, an Aadhaar) stays one. Never when the question names an
-      // ID too ("Telefone ou NIF").
-      !(
-        country === COUNTRY_PHONES.PT &&
-        (namesAnId(question) ||
-          (!PT_MOBILE.test(run.digits) && (wholeIdOfAnotherPack(run, value) || bareNif(run, text))))
-      ),
+      // Portugal's as Germany's: a mobile, or a landline written like a phone, is the phone the
+      // field asks for (`ptNotPhone`). Never when the question names an ID too ("Telefone ou
+      // NIF").
+      !(country === COUNTRY_PHONES.PT && (namesAnId(question) || ptNotPhone(run, value))),
   );
 }
 

@@ -1738,8 +1738,8 @@ const DOCUMENT_NUMBER =
 const DOCUMENT_NUMBERS = new RegExp(DOCUMENT_NUMBER.source, 'gu');
 
 /**
- * Eight digits that are a date, YYYYMMDD or DDMMYYYY ("valid until 20271231"): no document's
- * number, though it stands next to one's name.
+ * Eight digits that are a date, YYYYMMDD or DDMMYYYY: after date wording ("valid until 20271231",
+ * `DATE_WORDING_BEFORE`) no document's number, though it stands next to one's name.
  */
 function eightDigitDate(found: string): boolean {
   if (!/^\d{8}$/.test(found)) return false;
@@ -1760,16 +1760,42 @@ function eightDigitDate(found: string): boolean {
 }
 
 /**
+ * The German word for a passport, "Pass", capitalised as a noun, with a colon right after it
+ * ("Pass: C01X00T47", "Mein Pass: …"): then it names the document. In small letters, or without
+ * the colon in a sentence ("Ski Pass A1234567", "boarding pass 12345678", "Pass rate …"), it is an
+ * ordinary word.
+ */
+const PASS_COLON = /(?<![\p{L}\p{N}])Pass\s*[:：]/u;
+/**
+ * "Pass" starting the line or after punctuation, with a passport-shaped number right after it: a
+ * capital letter and seven or eight letters or digits, one a digit ("Pass X1234567"), as the German
+ * passport's serial is C and eight characters.
+ */
+const PASS_NUMBER = /(?:^|[\p{P}]\s*)Pass\s+[A-Z](?=[A-Z0-9]{0,7}\d)[A-Z0-9]{7,8}(?![\p{L}\p{N}])/u;
+
+/**
+ * Date wording right before a number ("valid until", "gültig bis", "ausgestellt am", "valable
+ * jusqu'au", "délivré le", "Datum:"): then eight digits that are a date are that date, not the
+ * document's number. Anywhere else on a document's line they are refused.
+ */
+const DATE_WORDING_BEFORE =
+  /(?<![\p{L}\p{N}])(?:valid until|valid till|expires(?: on)?|expiry(?: date)?|expiration(?: date)?|gültig bis|ablauf(?:datum)?|ausgestellt(?: am)?|issued(?: on)?|date|datum|valable jusqu['’]au|délivré le)\s*[:：.-]?\s*$/iu;
+
+/**
  * Whether a line of the answer names a passport or ID card and holds such a number, other than a
- * date.
+ * date after date wording.
  */
 const holdsNamedDocument = (value: string) =>
   value
     .split('\n')
     .some(
       (line) =>
-        DOCUMENT_LABEL.test(line) &&
-        [...line.matchAll(DOCUMENT_NUMBERS)].some(([found]) => !eightDigitDate(found)),
+        PASS_NUMBER.test(line) ||
+        ((DOCUMENT_LABEL.test(line) || PASS_COLON.test(line)) &&
+          [...line.matchAll(DOCUMENT_NUMBERS)].some(
+            ({ 0: found, index }) =>
+              !(eightDigitDate(found) && DATE_WORDING_BEFORE.test(line.slice(0, index))),
+          )),
     );
 
 /**

@@ -943,3 +943,50 @@ describe('fix round 1', () => {
     }
   });
 });
+
+describe('fix round 2: the German "Pass"', () => {
+  it('refuses a number after a capitalised "Pass" with a colon, or starting the line', () => {
+    for (const answer of [
+      'Pass: X1234567',
+      'Pass: C01X00T47',
+      'Mein Pass: C01X00T47',
+      'Pass X1234567',
+      'Pass C01X00T47',
+      'Angaben. Pass X1234567',
+    ])
+      for (const countries of [[], ['DE'], ['CH']])
+        expect(never(answer, 'Anything', countries), answer).toBe(true);
+  });
+
+  it('never reads an ordinary "pass" as a passport', () => {
+    for (const answer of [
+      'boarding pass 12345678',
+      'Pass rate 12345678',
+      'season pass 87654321',
+      'Ski pass A1234567',
+      'Ski Pass A1234567',
+      'pass: A1234567',
+    ])
+      for (const countries of [[], ['AT'], ['CH'], ['US']])
+        expect(never(answer, 'Anything', countries), answer).toBe(false);
+  });
+});
+
+describe('fix round 2: a date beside a document only after date wording', () => {
+  it('refuses eight digits on a document line unless date wording comes just before them', () => {
+    for (const answer of ['Passnummer 19851203', 'Passport 20271231', 'Reisepass: 31122027'])
+      expect(never(answer), answer).toBe(true);
+    for (const answer of [
+      'Reisepass gültig bis 20271231',
+      'Passport valid until 20271231',
+      'Passport expires 20271231',
+      'Passport, expiry date: 20271231',
+      'Reisepass ausgestellt am 20170105',
+      'Passport issued on 20170105',
+      "Passeport valable jusqu'au 31122027",
+      'Passeport délivré le 05012017',
+      'Ausweis, Datum: 20170105',
+    ])
+      expect(never(answer), answer).toBe(false);
+  });
+});

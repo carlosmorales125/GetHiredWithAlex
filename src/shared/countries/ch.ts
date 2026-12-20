@@ -169,13 +169,14 @@ export const CH_PACK: CountryPack = {
       },
     },
     {
-      // The residence permit and its kind (Ausweis B, C, L, G, Ci, F, N, S). "Arbeitsbewilligung"
-      // and "Permis de travail" stay the work permission question, answered from Your details'
-      // work permit part; "Permis de conduire" is the driving licence.
+      // The residence permit and its kind (Ausweis B, C, L, G, Ci, F, N, S), and the work permit
+      // ("Arbeitsbewilligung", "Autorisation de travail"), which in Switzerland is the same
+      // permit; "Permis de conduire" is the driving licence.
       id: 'residence-permit',
       labels: {
         de: [
           'Aufenthaltsbewilligung',
+          'Arbeitsbewilligung',
           'Aufenthaltsstatus',
           'Aufenthaltstitel',
           'Niederlassungsbewilligung',
@@ -196,6 +197,8 @@ export const CH_PACK: CountryPack = {
         ],
         fr: [
           'Permis de séjour',
+          'Autorisation de travail',
+          'Permis de travail',
           "Permis d'établissement",
           'Permis frontalier',
           'Type de permis',
@@ -231,6 +234,8 @@ export const CH_PACK: CountryPack = {
       // Military or civilian service, as in Austria (Alex's own call; no Swiss source was read on
       // it): a question that tells the gender.
       id: 'military-service',
+      // A resume's "Zivildienst: Rotes Kreuz, 2015–2016" is work experience: never taken out.
+      formOnly: true,
       labels: {
         de: ['Militärdienst', 'Militärdienstpflicht', 'Zivildienst'],
         fr: ['Service militaire', 'Service civil'],

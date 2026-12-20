@@ -127,12 +127,13 @@ export const LI_PACK: CountryPack = {
       labels: { de: ['Heimatort', 'Bürgerort', 'Heimatgemeinde'], en: ['Place of origin'] },
     },
     {
-      // The residence permit and its kind. "Arbeitsbewilligung" stays the work permission
-      // question, answered from Your details' work permit part.
+      // The residence permit and its kind, and the work permit ("Arbeitsbewilligung"), which
+      // tells the same, as in Switzerland.
       id: 'residence-permit',
       labels: {
         de: [
           'Aufenthaltsbewilligung',
+          'Arbeitsbewilligung',
           'Aufenthaltsstatus',
           'Aufenthaltstitel',
           'Niederlassungsbewilligung',

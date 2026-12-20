@@ -1719,7 +1719,7 @@ const BY_ID = /(?<![\p{L}\p{N}])\d{7}[A-ZАВЕКМНОРСТХ]\d{3}[A-ZАВЕ�
  * French ("Pass", "Identitätskarte", "Passeport", "Carte d'identité").
  */
 const DOCUMENT_LABEL =
-  /(?<![\p{L}\p{N}])(?:паспорт\p{L}*|passport|удостоверени\p{L}* личности|уд\.\s*личности|id[ -]?card|identity card|id-карт\p{L}*|personalausweis\p{L}*|ausweis\p{L}*|reisepass\p{L}*|passnummer|pass-nr|pass|identitätskarte\p{L}*|passeport|carte d['’]identité)(?![\p{L}\p{N}])/iu;
+  /(?<![\p{L}\p{N}])(?:паспорт\p{L}*|passport|удостоверени\p{L}* личности|уд\.\s*личности|id[ -]?card|identity card|id-карт\p{L}*|personalausweis\p{L}*|ausweis\p{L}*|reisepass\p{L}*|passnummer|pass-nr|pass nr|identitätskarte\p{L}*|passeport|carte d['’]identité)(?![\p{L}\p{N}])/iu;
 
 /**
  * A passport or ID card number next to its name: two capital letters and seven digits (Belarus'
@@ -1735,10 +1735,42 @@ const DOCUMENT_LABEL =
  */
 const DOCUMENT_NUMBER =
   /(?<![\p{L}\p{N}])(?:[A-ZА-Я]{2}[ -]?\d{7}|N[ -]?\d{8}|\d{8,9}|[A-Z](?=[A-Z0-9]{0,7}\d)[A-Z0-9]{8}\d?|[A-Z](?=[A-Z0-9]{0,6}\d)[A-Z0-9]{7})(?![\p{L}\p{N}])/u;
+const DOCUMENT_NUMBERS = new RegExp(DOCUMENT_NUMBER.source, 'gu');
 
-/** Whether a line of the answer names a passport or ID card and holds such a number. */
+/**
+ * Eight digits that are a date, YYYYMMDD or DDMMYYYY ("valid until 20271231"): no document's
+ * number, though it stands next to one's name.
+ */
+function eightDigitDate(found: string): boolean {
+  if (!/^\d{8}$/.test(found)) return false;
+  // A day of the calendar, past or to come (a passport's expiry is to come).
+  const read = (year: string, month: string, day: string) => {
+    const date = new Date(Date.UTC(Number(year), Number(month) - 1, Number(day)));
+    return (
+      Number(year) >= 1900 &&
+      Number(year) <= 2100 &&
+      date.getUTCMonth() === Number(month) - 1 &&
+      date.getUTCDate() === Number(day)
+    );
+  };
+  return (
+    read(found.slice(0, 4), found.slice(4, 6), found.slice(6)) ||
+    read(found.slice(4), found.slice(2, 4), found.slice(0, 2))
+  );
+}
+
+/**
+ * Whether a line of the answer names a passport or ID card and holds such a number, other than a
+ * date.
+ */
 const holdsNamedDocument = (value: string) =>
-  value.split('\n').some((line) => DOCUMENT_LABEL.test(line) && DOCUMENT_NUMBER.test(line));
+  value
+    .split('\n')
+    .some(
+      (line) =>
+        DOCUMENT_LABEL.test(line) &&
+        [...line.matchAll(DOCUMENT_NUMBERS)].some(([found]) => !eightDigitDate(found)),
+    );
 
 /**
  * Each ID number by its length, the check its digits pass, and its own country's phones. `pack`

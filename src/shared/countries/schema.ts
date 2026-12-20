@@ -28,6 +28,12 @@ const labelsSchema = z.object({
    * күніңіз).
    */
   stems: z.partialRecord(languageSchema, z.array(z.string().min(2))).optional(),
+  /**
+   * A question only on forms: its labels are ordinary resume and letter entries too
+   * ("Zivildienst: Rotes Kreuz Wien, 2015–2016"), so they never take a line out of a text
+   * (`namesPackLabel`). On forms the person still fills it in.
+   */
+  formOnly: z.boolean().optional(),
 });
 
 export const countryPackSchema = z.object({

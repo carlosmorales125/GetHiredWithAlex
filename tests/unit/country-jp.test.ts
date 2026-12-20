@@ -544,10 +544,11 @@ describe('Japan, fix round 5: one label rule for redaction', () => {
 
   it('takes out every pack label after any list mark, with any colon', () => {
     for (const code of Object.keys(COUNTRY_PACKS))
+      // A form-only question's words are ordinary resume entries, never taken out (`formOnly`).
       for (const { labels, exact } of [
         ...COUNTRY_PACKS[code]!.idFields,
         ...COUNTRY_PACKS[code]!.sensitiveQuestions,
-      ])
+      ].filter(({ formOnly }) => !formOnly))
         for (const list of [...Object.values(labels), ...Object.values(exact ?? {})])
           for (const label of (list ?? []).filter(
             (one) =>

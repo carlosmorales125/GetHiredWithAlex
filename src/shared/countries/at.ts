@@ -137,8 +137,9 @@ export const AT_PACK: CountryPack = {
       exact: { en: ['Citizenship'] },
     },
     {
-      // The residence permit and its kind. "Arbeitserlaubnis" and "Beschäftigungsbewilligung"
-      // stay the work permission question, answered from Your details' work permit part.
+      // The residence permit and its kind, and the work permit ("Arbeitsbewilligung",
+      // "Beschäftigungsbewilligung"), which tells the same. "Arbeitserlaubnis" stays the work
+      // permission question, as in Germany, answered from Your details' work permit part.
       id: 'residence-permit',
       labels: {
         de: [
@@ -146,6 +147,8 @@ export const AT_PACK: CountryPack = {
           'Aufenthaltsbewilligung',
           'Aufenthaltsstatus',
           'Rot-Weiß-Rot-Karte',
+          'Arbeitsbewilligung',
+          'Beschäftigungsbewilligung',
         ],
         en: ['Residence permit', 'Residence title'],
       },
@@ -165,6 +168,8 @@ export const AT_PACK: CountryPack = {
     {
       // Military or civilian service, which only men owe.
       id: 'military-service',
+      // A resume's "Zivildienst: Rotes Kreuz, 2015–2016" is work experience: never taken out.
+      formOnly: true,
       labels: {
         de: [
           'Präsenzdienst',

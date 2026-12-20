@@ -517,7 +517,12 @@ function labelIndex(packs: Packs, more: readonly string[]): LabelIndex {
     }
   };
   for (const pack of Object.values(packs))
-    for (const { labels, exact, words, stems } of [...pack.idFields, ...pack.sensitiveQuestions]) {
+    for (const { labels, exact, words, stems, formOnly } of [
+      ...pack.idFields,
+      ...pack.sensitiveQuestions,
+    ]) {
+      // A form-only question's words are ordinary resume entries (`formOnly`).
+      if (formOnly) continue;
       for (const list of Object.values(stems ?? {}))
         for (const one of list ?? []) index.stems.push(...foldLabel(one).filter(Boolean));
       for (const list of Object.values(labels)) for (const one of list ?? []) add(one, true);

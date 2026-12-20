@@ -9,7 +9,12 @@ import { planPage } from '../../src/main/fill/plan-page';
 import { mayPlace, resolveField, type FormField, type Profile } from '../../src/main/fill/resolve';
 import { isSensitiveLabel, yourselfReason } from '../../src/main/fill/yourself';
 import { checkFill } from '../../src/main/harness/guards/fill';
-import { isNeverKept, removeForbidden } from '../../src/main/harness/guards/private-details';
+import {
+  hideDetails,
+  hideForModel,
+  isNeverKept,
+  removeForbidden,
+} from '../../src/main/harness/guards/private-details';
 import { mayKeep } from '../../src/main/personal/draft';
 import type { PageField } from '../../src/main/mcp/snapshot';
 import { commonFields, fullProfile, item } from '../fixtures/forms/common-fields';
@@ -318,7 +323,6 @@ describe('sensitive questions (Global Constraints)', () => {
         'Kündigungsfrist',
         'Eintrittsdatum',
         'Führerschein',
-        'Arbeitsbewilligung',
         'Titel',
       ])
         expect(yourselfReason(label, 'de', country), `${label} ${country}`).toBeNull();
@@ -652,7 +656,6 @@ describe('labels in text before a model reads it', () => {
       'Religionsbekenntnis: röm.-kath.',
       'Aufenthaltsbewilligung: B',
       'Permis de séjour: C',
-      'Präsenzdienst: abgeleistet',
     ])
       expect(removed(line), line).toBe(true);
   });
@@ -728,7 +731,7 @@ describe('ID numbers by their shape (Review Focus 2)', () => {
 
   it('refuses a passport or ID card number next to its name only', () => {
     for (const answer of [
-      'Pass: X1234567',
+      'Pass-Nr.: X1234567',
       'Reisepass P1234567',
       'Passnummer: S0A12B34',
       'Identitätskarte: C1234567',
@@ -862,5 +865,81 @@ describe('ID numbers by their shape (Review Focus 2)', () => {
     ])
       for (const question of ['PLZ', 'NPA', 'Postleitzahl', 'Anything'])
         expect(never(answer, question), `${answer} ${question}`).toBe(false);
+  });
+});
+
+describe('fix round 1', () => {
+  const SERVICE_LINES = [
+    'Zivildienst: Rotes Kreuz Wien, 2015–2016',
+    'Zivildienst – Rotes Kreuz Wien (2015–2016)',
+    'Wehrdienst: Bundeswehr, 2008–2009',
+    'Präsenzdienst: Österreichisches Bundesheer, 2010–2011',
+    'Militärdienst: Oberleutnant, Schweizer Armee',
+    'Service civil : Croix-Rouge, Genève, 2018',
+    'Service militaire: Armée suisse, 2012',
+  ];
+
+  it('keeps military and civilian service lines in resumes and letters, for every country', () => {
+    for (const line of SERVICE_LINES) {
+      const text = `Berufserfahrung\n${line}\nSprachen: Deutsch`;
+      // Resume import, and the text of past letters (`removeForbidden`, then `hideDetails`).
+      expect(removeForbidden(text), line).toBe(text);
+      // `hideDetails` hides a bracketed year range as it would a phone ("(2015–2016)", as before
+      // this work) and puts it back after the model.
+      const hidden = hideDetails(removeForbidden(text));
+      expect(hidden.restore(hidden.text), line).toContain(line);
+      // Tailoring input: what a model reads.
+      const forModel = hideForModel({ resume: text }, []);
+      expect(forModel.value.resume, line).toContain(
+        line.includes('(') ? line.split('(')[0]! : line,
+      );
+      expect(forModel.restore(forModel.value).resume, line).toContain(line);
+    }
+  });
+
+  it('still leaves a service question on a form to the person', () => {
+    for (const label of ['Präsenzdienst / Zivildienst', 'Präsenzdienst', 'Zivildienst'])
+      expect(yourselfReason(label, 'de', 'AT'), label).toBe('sensitive');
+    for (const label of ['Militärdienst / Zivildienst', 'Militärdienst', 'Zivildienst'])
+      expect(yourselfReason(label, 'de', 'CH'), label).toBe('sensitive');
+    expect(yourselfReason('Service militaire', 'fr', 'CH')).toBe('sensitive');
+    for (const label of ['Präsenzdienst / Zivildienst', 'Militärdienst'])
+      expect(mayKeep(label, 'abgeleistet'), label).toBe(false);
+  });
+
+  it('never reads "pass" alone as a document', () => {
+    for (const answer of [
+      'boarding pass 12345678',
+      'season pass 87654321',
+      'Pass rate 12345678',
+      'Ski pass A1234567',
+      'pass-through 12345678',
+    ])
+      for (const countries of [[], ['AT'], ['CH'], ['US']])
+        expect(never(answer, 'Anything', countries), answer).toBe(false);
+    for (const answer of ['Passnummer C01X00T47', 'Reisepass 12345678', 'Pass-Nr. X1234567'])
+      expect(never(answer), answer).toBe(true);
+  });
+
+  it('lets a German mobile off when the question only says "pass"', () => {
+    expect(never('0151 23456789', 'Phone (we pass it on to the recruiter)', ['DE'])).toBe(false);
+  });
+
+  it('reads a passport line by its number, never by a date', () => {
+    expect(never('Passport valid until 20271231')).toBe(false);
+    expect(never('Passport valid until 31.12.2027')).toBe(false);
+    expect(never('Passport X1234567, valid until 20271231')).toBe(true);
+  });
+
+  it('leaves the work permit to the person in Austria and Switzerland, never keeps it', () => {
+    for (const [label, language, country] of [
+      ['Arbeitsbewilligung', 'de', 'CH'],
+      ['Arbeitsbewilligung', 'de', 'AT'],
+      ['Autorisation de travail', 'fr', 'CH'],
+      ['Aufenthaltsbewilligung', 'de', 'CH'],
+    ] as const) {
+      expect(yourselfReason(label, language, country), `${label} ${country}`).toBe('sensitive');
+      expect(mayKeep(label, 'B'), label).toBe(false);
+    }
   });
 });

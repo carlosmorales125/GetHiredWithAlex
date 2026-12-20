@@ -373,7 +373,10 @@ describe('Brazil, fix round 3: symbols that NFKC turns into letters never hide a
   it('takes out every pack label with any such symbol before or after it', () => {
     const symbols = ['º', 'ª', '¹', '²', '™', '℃', '°'];
     for (const pack of Object.values(COUNTRY_PACKS))
-      for (const { labels, exact } of [...pack.idFields, ...pack.sensitiveQuestions])
+      // A form-only question's words are ordinary resume entries, never taken out (`formOnly`).
+      for (const { labels, exact } of [...pack.idFields, ...pack.sensitiveQuestions].filter(
+        ({ formOnly }) => !formOnly,
+      ))
         for (const list of [...Object.values(labels), ...Object.values(exact ?? {})])
           for (const label of (list ?? []).filter(
             (one) =>
@@ -441,7 +444,10 @@ describe('Brazil, fix round 4: labels in both readings, without a sentinel, thro
     const symbols = ['º', 'ª', '¹', '™', '°', '\u00AD', '\u200B'];
     const invisible = new Set(['\u00AD', '\u200B']);
     for (const pack of Object.values(COUNTRY_PACKS))
-      for (const { labels, exact } of [...pack.idFields, ...pack.sensitiveQuestions])
+      // A form-only question's words are ordinary resume entries, never taken out (`formOnly`).
+      for (const { labels, exact } of [...pack.idFields, ...pack.sensitiveQuestions].filter(
+        ({ formOnly }) => !formOnly,
+      ))
         for (const list of [...Object.values(labels), ...Object.values(exact ?? {})])
           for (const label of (list ?? []).filter(
             (one) =>
@@ -542,7 +548,10 @@ describe('Brazil, fix round 5: every reading of a label, invisible gaps, colon l
 
   it('takes out every pack label with invisible gaps or a circled first letter and a glued ™', () => {
     for (const pack of Object.values(COUNTRY_PACKS))
-      for (const { labels, exact } of [...pack.idFields, ...pack.sensitiveQuestions])
+      // A form-only question's words are ordinary resume entries, never taken out (`formOnly`).
+      for (const { labels, exact } of [...pack.idFields, ...pack.sensitiveQuestions].filter(
+        ({ formOnly }) => !formOnly,
+      ))
         for (const list of [...Object.values(labels), ...Object.values(exact ?? {})])
           for (const label of (list ?? []).filter(
             (one) =>

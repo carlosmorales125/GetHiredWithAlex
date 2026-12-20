@@ -1,15 +1,15 @@
-import type { LanguageCode } from '../languages';
+import type { FormLanguage, LanguageCode } from '../languages';
 import { COUNTRY_PACKS } from './index';
 import type { CountryCode, CountryPack } from './schema';
 
 /** Whether a name in this language is written family name first in this country. */
 export function familyFirst(
   code: CountryCode | null,
-  language: LanguageCode,
+  language: FormLanguage,
   packs: Readonly<Record<CountryCode, CountryPack>> = COUNTRY_PACKS,
 ): boolean {
   const pack = code !== null && Object.hasOwn(packs, code) ? packs[code]! : null;
-  return pack !== null && pack.familyFirstLanguages.includes(language);
+  return pack !== null && (pack.familyFirstLanguages as readonly string[]).includes(language);
 }
 
 /** A name written only in Han characters (王, 小明), with no space or other letter. */
@@ -27,7 +27,7 @@ export function orderedName(
   first: string,
   last: string,
   familyFirst: boolean,
-  language?: LanguageCode,
+  language?: FormLanguage,
   middle = '',
 ): string {
   const order = !familyFirst

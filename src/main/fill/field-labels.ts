@@ -1,4 +1,4 @@
-import type { LanguageCode } from '@shared/languages';
+import type { FormLanguage } from '@shared/languages';
 
 /** The facts a form field can ask for that Your details answer directly. */
 export const FIELD_KEYS = [
@@ -234,11 +234,16 @@ const fr: Labels = {
   preferredName: ["nom d'usage", 'prénom usuel'],
   email: ['e-mail', 'courriel', 'adresse e-mail', 'adresse électronique', 'email'],
   phone: ['téléphone', 'numéro de téléphone', 'portable', 'mobile'],
-  street: ['adresse', 'rue', 'adresse postale'],
-  city: ['ville'],
+  street: ['adresse', 'rue', 'adresse postale', 'rue et numéro', 'rue et n°', 'rue et no'],
+  // The house number apart from the street, as Swiss forms ask it ("Rue", "N°").
+  streetNumber: ['numéro de rue', 'numéro de maison'],
+  // A Belgian box number ("Rue de la Loi 16 bte 2", bpost), as its own field.
+  unit: ['numéro de boîte'],
+  // Swiss French: "Localité" is the town, "NPA" the postal code, "Canton" the region.
+  city: ['ville', 'localité', 'commune'],
   area: ['quartier', 'lieu-dit', 'arrondissement'],
-  region: ['région', 'province', 'état', 'département'],
-  postalCode: ['code postal'],
+  region: ['région', 'province', 'état', 'département', 'canton'],
+  postalCode: ['code postal', 'npa', 'npa localité'],
   country: ['pays'],
   linkedin: ['linkedin', 'profil linkedin'],
   github: ['github'],
@@ -271,7 +276,23 @@ const de: Labels = {
   preferredName: ['rufname', 'bevorzugter name'],
   email: ['e-mail', 'e-mail-adresse', 'email'],
   phone: ['telefon', 'telefonnummer', 'handynummer', 'mobilnummer'],
-  street: ['straße', 'adresse', 'anschrift', 'straße und hausnummer'],
+  // Swiss German writes "ss" for "ß" ("Strasse").
+  street: [
+    'straße',
+    'strasse',
+    'adresse',
+    'anschrift',
+    'straße und hausnummer',
+    'strasse und hausnummer',
+    'straße und nr',
+    'strasse und nr',
+    'strasse nr',
+  ],
+  // The house number apart from the street ("Musterstraße", "12a"), as German forms ask it.
+  streetNumber: ['hausnummer', 'hausnr', 'haus-nr'],
+  // "Adresszusatz" holds the rest of the street line (floor, rear building); a c/o line names
+  // someone else and is asked (`OTHER_PARTY_WORDS`).
+  unit: ['adresszusatz'],
   city: ['stadt', 'ort', 'wohnort'],
   area: ['stadtteil', 'ortsteil', 'bezirk', 'viertel'],
   region: ['bundesland', 'region', 'kanton'],
@@ -290,9 +311,28 @@ const de: Labels = {
   sponsorship: ['visumsponsoring', 'sponsoring'],
   atLeast18: ['18 jahre', 'volljährig'],
   relocate: ['umzug', 'umziehen', 'umzugsbereitschaft'],
-  startDate: ['eintrittsdatum', 'frühester eintrittstermin', 'startdatum', 'verfügbar ab'],
+  startDate: [
+    'eintrittsdatum',
+    'eintrittstermin',
+    'frühester eintrittstermin',
+    'frühestmöglicher eintrittstermin',
+    'frühestmögliches eintrittsdatum',
+    'startdatum',
+    'verfügbar ab',
+  ],
   noticePeriod: ['kündigungsfrist'],
-  salary: ['gehaltsvorstellung', 'gehalt', 'wunschgehalt'],
+  // "Lohn" is the Swiss and Austrian word for pay as well.
+  salary: [
+    'gehaltsvorstellung',
+    'gehaltsvorstellungen',
+    'gehalt',
+    'wunschgehalt',
+    'gehaltswunsch',
+    'lohnvorstellung',
+    'lohnvorstellungen',
+    'lohnwunsch',
+    'lohn',
+  ],
   heardAbout: ['wie haben sie von uns erfahren', 'wie sind sie auf uns aufmerksam geworden'],
   gender: ['geschlecht'],
   ethnicity: ['ethnische herkunft', 'ethnische zugehörigkeit'],
@@ -946,7 +986,84 @@ const zh: Labels = {
   veteran: ['退伍军人'],
 };
 
-export const FIELD_LABELS: Record<LanguageCode, Labels> = {
+/**
+ * Dutch, read on Belgian forms (Flanders and Brussels) only: the app isn't translated into it.
+ * "Naam" alone beside "Voornaam" is the family name (`bareNameKey`); "Bus" is the box number
+ * after the house number (bpost: "Volklorenlaan 81 bus 15"), read only as the whole label.
+ */
+const nl: Labels = {
+  firstName: ['voornaam', 'voornamen'],
+  lastName: ['achternaam', 'familienaam'],
+  middleName: ['tweede voornaam', 'tussenvoegsel'],
+  fullName: ['volledige naam', 'naam', 'voor- en achternaam', 'voornaam en naam'],
+  preferredName: ['roepnaam'],
+  email: ['e-mail', 'e-mailadres', 'emailadres', 'email', 'e-mail adres'],
+  phone: [
+    'telefoon',
+    'telefoonnummer',
+    'gsm',
+    'gsm-nummer',
+    'gsm nummer',
+    'mobiel',
+    'mobiel nummer',
+    'mobiele telefoon',
+    'mobiel telefoonnummer',
+  ],
+  street: [
+    'straat',
+    'straatnaam',
+    'adres',
+    'straat en huisnummer',
+    'straat en nummer',
+    'straat + nr',
+    'straat + huisnummer',
+    'straat en nr',
+  ],
+  streetNumber: ['huisnummer', 'huisnr'],
+  unit: ['busnummer', 'bus nr', 'bus nummer'],
+  city: ['woonplaats', 'plaats', 'gemeente', 'stad'],
+  area: ['deelgemeente', 'wijk'],
+  region: ['provincie', 'regio'],
+  postalCode: ['postcode'],
+  country: ['land'],
+  linkedin: ['linkedin', 'linkedin-profiel', 'linkedin profiel'],
+  github: ['github'],
+  website: ['website', 'webpagina', 'portfolio'],
+  currentCompany: ['huidige werkgever', 'huidig bedrijf'],
+  currentTitle: ['huidige functie', 'huidige functietitel'],
+  yearsExperience: ['jaren ervaring', 'jaren werkervaring', 'aantal jaren ervaring'],
+  school: ['onderwijsinstelling', 'school', 'universiteit', 'hogeschool'],
+  degree: ['diploma', 'behaalde diploma'],
+  fieldOfStudy: ['studierichting', 'studiegebied'],
+  authorized: ['gerechtigd om te werken', 'toestemming om te werken', 'mag je werken'],
+  sponsorship: ['visumsponsoring', 'sponsoring'],
+  atLeast18: ['18 jaar', 'meerderjarig'],
+  relocate: ['verhuizen', 'verhuisbereidheid', 'bereid om te verhuizen'],
+  startDate: ['startdatum', 'begindatum', 'beschikbaar vanaf', 'beschikbaarheid'],
+  noticePeriod: ['opzegtermijn', 'opzeggingstermijn', 'opzegperiode'],
+  salary: [
+    'salarisverwachting',
+    'salarisverwachtingen',
+    'salaris',
+    'gewenst salaris',
+    'loonverwachting',
+    'loonverwachtingen',
+    'gewenst loon',
+    'loon',
+  ],
+  heardAbout: [
+    'hoe heb je ons gevonden',
+    'hoe heeft u ons gevonden',
+    'hoe ben je bij ons terechtgekomen',
+    'hoe heb je over deze vacature gehoord',
+  ],
+  gender: ['geslacht'],
+  ethnicity: ['etnische afkomst', 'etniciteit'],
+  disability: ['handicap', 'arbeidshandicap', 'beperking'],
+  veteran: ['veteraan', 'veteranenstatus'],
+};
+
+export const FIELD_LABELS: Record<FormLanguage, Labels> = {
   en,
   es,
   fr,
@@ -965,10 +1082,11 @@ export const FIELD_LABELS: Record<LanguageCode, Labels> = {
   te,
   ja,
   'zh-Hans': zh,
+  nl,
 };
 
 /** The words for yes and no on option lists, the first of each the most common. */
-export const YES_NO: Record<LanguageCode, { yes: readonly string[]; no: readonly string[] }> = {
+export const YES_NO: Record<FormLanguage, { yes: readonly string[]; no: readonly string[] }> = {
   en: { yes: ['yes'], no: ['no'] },
   es: { yes: ['sí', 'si'], no: ['no'] },
   fr: { yes: ['oui'], no: ['non'] },
@@ -987,6 +1105,7 @@ export const YES_NO: Record<LanguageCode, { yes: readonly string[]; no: readonly
   te: { yes: ['అవును'], no: ['కాదు', 'లేదు'] },
   ja: { yes: ['はい'], no: ['いいえ'] },
   'zh-Hans': { yes: ['是'], no: ['否'] },
+  nl: { yes: ['ja'], no: ['nee'] },
 };
 
 /** Digits written in other scripts, as the digits 0 to 9. */
@@ -1049,13 +1168,30 @@ export function normalizeLabel(label: string): string {
 const UNSPACED = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u;
 const WORD = '\\p{L}\\p{M}\\p{N}';
 
+/**
+ * A synonym as a whole-word pattern, made once: labels are compared on every field. Page texts
+ * (choices, values) come here too, so the cache is emptied when it reaches `WHOLE_WORDS_CAP`.
+ */
+const wholeWords = new Map<string, RegExp>();
+export const WHOLE_WORDS_CAP = 2_000;
+
+/** How many patterns are cached, for tests. */
+export const wholeWordsCached = () => wholeWords.size;
+
 /** Whether a normalized label holds a normalized synonym. One-letter synonyms must be all of it. */
 export function holds(label: string, synonym: string): boolean {
   if (label === synonym) return true;
   if ([...synonym].length < 2) return false;
   if (UNSPACED.test(synonym)) return label.includes(synonym);
-  const escaped = synonym.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  return new RegExp(`(?<![${WORD}])${escaped}(?![${WORD}])`, 'u').test(label);
+  if (!label.includes(synonym)) return false;
+  let pattern = wholeWords.get(synonym);
+  if (!pattern) {
+    const escaped = synonym.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    pattern = new RegExp(`(?<![${WORD}])${escaped}(?![${WORD}])`, 'u');
+    if (wholeWords.size >= WHOLE_WORDS_CAP) wholeWords.clear();
+    wholeWords.set(synonym, pattern);
+  }
+  return pattern.test(label);
 }
 
 const normalized = Object.fromEntries(
@@ -1066,15 +1202,22 @@ const normalized = Object.fromEntries(
       synonyms: synonyms.map(normalizeLabel),
     })),
   ]),
-) as Record<LanguageCode, { key: FieldKey; synonyms: string[] }[]>;
+) as Record<FormLanguage, { key: FieldKey; synonyms: string[] }[]>;
 
 /**
  * Labels that ask for a field only when they are the whole label: Brazilian forms ask for the
  * house number as just "Número", while "Número de telefone" or "Número do documento" ask for
  * something else; Indonesian forms ask for the name as just "Nama".
  */
-const WHOLE_LABELS: Partial<Record<LanguageCode, Partial<Record<FieldKey, readonly string[]>>>> = {
+const WHOLE_LABELS: Partial<Record<FormLanguage, Partial<Record<FieldKey, readonly string[]>>>> = {
   'pt-BR': { streetNumber: ['número', 'numero'] },
+  // "Nr." alone beside "Straße" is the house number; "Telefonnr." asks something else.
+  de: { streetNumber: ['nr'] },
+  // "N°", "No" or "Numéro" alone beside "Rue" is the house number; "Boîte" (bte) alone is a
+  // Belgian box number (bpost), while "Boîte postale" is a PO box.
+  fr: { streetNumber: ['n°', 'no', 'nº', 'numéro', 'numero'], unit: ['boîte', 'bte'] },
+  // "Nr." or "Nummer" alone beside "Straat" is the house number; "Bus" alone is the box number.
+  nl: { streetNumber: ['nr', 'nummer', 'huisnr'], unit: ['bus'] },
   // "Nama perusahaan", "Nama atasan" and "Nama sekolah" are the names of something else.
   id: { fullName: ['nama'] },
   // "M.I." and "MI": the middle initial, only as the whole label.
@@ -1092,10 +1235,10 @@ const whole = Object.fromEntries(
       ),
     ),
   ]),
-) as Partial<Record<LanguageCode, Map<string, FieldKey>>>;
+) as Partial<Record<FormLanguage, Map<string, FieldKey>>>;
 
 /** The best field for a normalized label, in the page's language first, then in English. */
-function bestKey(text: string, language: LanguageCode): FieldKey | null {
+function bestKey(text: string, language: FormLanguage): FieldKey | null {
   for (const code of language === 'en' ? (['en'] as const) : [language, 'en' as const]) {
     const exact = whole[code]?.get(text);
     if (exact) return exact;
@@ -1145,7 +1288,7 @@ const READING_OF: Partial<Record<FieldKey, FieldKey>> = {
 const holdsMarker = (text: string, marker: RegExp) => new RegExp(marker.source, 'u').test(text);
 
 /** The label without its markers, and the field the rest asks for (null when nothing is left). */
-function withoutMarker(text: string, marker: RegExp, language: LanguageCode) {
+function withoutMarker(text: string, marker: RegExp, language: FormLanguage) {
   const rest = text.replace(marker, ' ').replace(/\s+/g, ' ').trim();
   return { rest, key: rest ? bestKey(rest, language) : null };
 }
@@ -1154,23 +1297,25 @@ function withoutMarker(text: string, marker: RegExp, language: LanguageCode) {
  * Words for the house number, in the street labels that ask for the street and number together
  * ("Calle y número", "Straße und Hausnummer"). Each language's `streetNumber` labels count too.
  */
-const NUMBER_WORDS: Partial<Record<LanguageCode, readonly string[]>> = {
+const NUMBER_WORDS: Partial<Record<FormLanguage, readonly string[]>> = {
   en: ['number', 'house number'],
   es: ['número', 'numero'],
-  fr: ['numéro', 'numero'],
+  // "N°" reads as "n" once its sign is gone.
+  fr: ['numéro', 'numero', 'no', 'n'],
   de: ['hausnummer', 'nummer', 'nr'],
   'pt-BR': ['número', 'numero'],
   'pt-PT': ['número', 'numero', 'número da porta'],
   id: ['nomor', 'nomor rumah'],
   vi: ['số nhà', 'số'],
   ru: ['дом', 'номер дома'],
+  nl: ['huisnummer', 'nummer', 'nr'],
 };
 /**
  * Street labels that hold the house number without naming it: a Japanese 住所 line is written
  * with its 番地 (千代田1-1).
  */
-const STREET_HOLDS_NUMBER: Partial<Record<LanguageCode, readonly string[]>> = { ja: ['住所'] };
-const numberWords = (language: LanguageCode) =>
+const STREET_HOLDS_NUMBER: Partial<Record<FormLanguage, readonly string[]>> = { ja: ['住所'] };
+const numberWords = (language: FormLanguage) =>
   [
     ...new Set(
       [language, 'en' as const].flatMap((code) => [
@@ -1184,7 +1329,7 @@ const numberWords = (language: LanguageCode) =>
     .sort((a, b) => [...b].length - [...a].length);
 
 /** The label without its words for the house number. */
-function withoutNumber(text: string, language: LanguageCode): string {
+function withoutNumber(text: string, language: FormLanguage): string {
   let rest = text;
   for (const word of numberWords(language)) {
     const escaped = word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -1197,7 +1342,7 @@ function withoutNumber(text: string, language: LanguageCode): string {
  * Whether a street field asks for the house number with it ("Logradouro e número", "Số nhà, tên
  * đường"), so the street is filled with its number, in the country's order.
  */
-export function asksNumberToo(label: string, language: LanguageCode = 'en'): boolean {
+export function asksNumberToo(label: string, language: FormLanguage = 'en'): boolean {
   const text = normalizeLabel(label);
   return (
     labelKey(label, language) === 'street' &&
@@ -1210,7 +1355,7 @@ export function asksNumberToo(label: string, language: LanguageCode = 'en'): boo
  * Whether a street field names the house number itself ("Logradouro e número", "Straße und
  * Hausnummer"), not only by holding it, as a Japanese 住所 does.
  */
-export function namesHouseNumber(label: string, language: LanguageCode = 'en'): boolean {
+export function namesHouseNumber(label: string, language: FormLanguage = 'en'): boolean {
   const text = normalizeLabel(label);
   return labelKey(label, language) === 'street' && withoutNumber(text, language) !== text;
 }
@@ -1225,6 +1370,7 @@ const ADDRESS_WORDS = [
   'dirección',
   'domicilio',
   'adresse',
+  'adres',
   'anschrift',
   'endereço',
   'endereco',
@@ -1253,7 +1399,7 @@ export function asksWholeAddress(label: string): boolean {
  * Words that make an address field ask for the address on the ID card or the residence record,
  * whatever words come between: "Alamat lengkap sesuai KTP", "Địa chỉ theo CCCD".
  */
-const REGISTERED_WORDS: Partial<Record<LanguageCode, readonly string[]>> = {
+const REGISTERED_WORDS: Partial<Record<FormLanguage, readonly string[]>> = {
   en: [
     'registered',
     'id card',
@@ -1279,7 +1425,7 @@ const REGISTERED_WORDS: Partial<Record<LanguageCode, readonly string[]>> = {
  * (`address.registered`: India, Pakistan, Bangladesh). Elsewhere, as on US campus forms, the
  * permanent address is the home one.
  */
-const PERMANENT_WORDS: Partial<Record<LanguageCode, readonly string[]>> = {
+const PERMANENT_WORDS: Partial<Record<FormLanguage, readonly string[]>> = {
   en: ['permanent'],
   ur: ['مستقل'],
   bn: ['স্থায়ী'],
@@ -1290,19 +1436,19 @@ const PERMANENT_WORDS: Partial<Record<LanguageCode, readonly string[]>> = {
  * passport", "Адрес (как в паспорте)", since a Russian passport holds the registration stamp.
  * Elsewhere a "registration" or a passport may be anything.
  */
-const REGISTRATION_WORDS: Partial<Record<LanguageCode, readonly string[]>> = {
+const REGISTRATION_WORDS: Partial<Record<FormLanguage, readonly string[]>> = {
   en: ['registration', 'as per passport', 'as in passport', 'as in the passport'],
   ru: ['как в паспорте', 'по паспорту'],
 };
 const holdsAnyOf = (
   text: string,
-  language: LanguageCode,
-  table: Partial<Record<LanguageCode, readonly string[]>>,
+  language: FormLanguage,
+  table: Partial<Record<FormLanguage, readonly string[]>>,
 ) =>
   [language, 'en' as const]
     .flatMap((code) => table[code] ?? [])
     .some((word) => holds(text, normalizeLabel(word)));
-const asksRegistered = (text: string, language: LanguageCode, permanentToo = true) =>
+const asksRegistered = (text: string, language: FormLanguage, permanentToo = true) =>
   holdsAnyOf(text, language, REGISTERED_WORDS) ||
   (permanentToo &&
     (holdsAnyOf(text, language, PERMANENT_WORDS) ||
@@ -1316,7 +1462,7 @@ const asksRegistered = (text: string, language: LanguageCode, permanentToo = tru
  */
 export function asksRegisteredAddress(
   label: string,
-  language: LanguageCode = 'en',
+  language: FormLanguage = 'en',
   registers = true,
 ): boolean {
   return asksRegistered(normalizeLabel(label), language, registers);
@@ -1329,7 +1475,7 @@ const ID_NUMBER = /(?<![\p{L}\p{N}])(?:number|no|nr|num)(?![\p{L}\p{N}])|#|ন�
  * Whether a label asks for the address on an ID card ("Address as per NID", "এনআইডি অনুযায়ী
  * ঠিকানা") and no number: the ID check lets it through, though it names the card.
  */
-export function asksCardAddress(label: string, language: LanguageCode = 'en'): boolean {
+export function asksCardAddress(label: string, language: FormLanguage = 'en'): boolean {
   return (
     labelKey(label, language) === 'registeredAddress' && !ID_NUMBER.test(normalizeLabel(label))
   );
@@ -1417,7 +1563,7 @@ function spansOf(text: string, word: string): [number, number][] {
  * is the given name); "Имя и отчество" is given, middle. The longest words are read first, so
  * "Middle name" is one part, not the middle and a bare "name".
  */
-function namePartsOf(text: string, language: LanguageCode): NamePart[] {
+function namePartsOf(text: string, language: FormLanguage): NamePart[] {
   const taken: [number, number][] = [];
   const at: Partial<Record<NamePart, number>> = {};
   const take = (part: NamePart, words: readonly string[]) => {
@@ -1455,7 +1601,7 @@ function namePartsOf(text: string, language: LanguageCode): NamePart[] {
  * label names fewer ("ФИО", "Full name", "Middle name"), or is in a script without spaces, where
  * those words sit inside others (姓名).
  */
-export function nameParts(label: string, language: LanguageCode): NamePart[] | null {
+export function nameParts(label: string, language: FormLanguage): NamePart[] | null {
   const text = normalizeLabel(label);
   if (UNSPACED.test(text) || namesWholeName(text)) return null;
   const parts = namePartsOf(text, language);
@@ -1503,6 +1649,25 @@ export function asksPermitStatus(label: string): boolean {
   return PERMIT_STATUS_WORDS.some((word) => holds(text, word));
 }
 
+/**
+ * Words for an academic title or a name's prefix ("Akademischer Titel", "Titel", "Dr.", "Prof."):
+ * Your details keep none, so the field is asked, never placed by a model and never taken from the
+ * salutation ("Titel/Anrede" is the salutation, which the person fills in, `yourselfReason`).
+ */
+const ACADEMIC_TITLE_WORDS = [
+  'titel',
+  'akademischer titel',
+  'akademischer grad',
+  'namenszusatz',
+  'academic title',
+].map(normalizeLabel);
+
+/** Whether a field asks for an academic title ("Akademischer Titel", "Titel"). */
+export function asksAcademicTitle(label: string): boolean {
+  const text = normalizeLabel(label);
+  return ACADEMIC_TITLE_WORDS.some((word) => holds(text, word));
+}
+
 /** Words for a district, which `labelKey` reads as the region. */
 const DISTRICT_WORDS = ['district', 'জেলা'].map(normalizeLabel);
 
@@ -1513,7 +1678,7 @@ export function namesDistrict(label: string): boolean {
 }
 
 /** Street-level fields: a street and number together, or a registered address, read rightly. */
-function addressPart(key: FieldKey | null, text: string, language: LanguageCode) {
+function addressPart(key: FieldKey | null, text: string, language: FormLanguage) {
   if (key === 'streetNumber') {
     // "House number and street" asks for both: the street, with its number.
     const rest = withoutNumber(text, language);
@@ -1549,6 +1714,10 @@ export const NAME_WORDS: readonly string[] = [
   'prénom',
   'vorname',
   'nachname',
+  'naam',
+  'voornaam',
+  'achternaam',
+  'familienaam',
   'nome',
   'nomes',
   'nama',
@@ -1788,6 +1957,15 @@ export const FAMILY_WORDS: readonly string[] = [
   '监护人',
   '家属',
   '家庭成员',
+  // Dutch
+  'vader',
+  'moeder',
+  'ouder',
+  'ouders',
+  'echtgenoot',
+  'echtgenote',
+  'voogd',
+  'kinderen',
 ];
 
 /**
@@ -1855,6 +2033,11 @@ const OTHER_PARTY_WORDS: readonly string[] = [
   'vorgesetzter',
   'vorgesetzten',
   'ansprechpartner',
+  // A c/o line ("c/o", "zu Händen"): the person at whose address mail arrives, never the
+  // applicant's own name.
+  'c/o',
+  'zu händen',
+  'z hd',
   // Portuguese
   'empresa',
   'companhia',
@@ -1950,7 +2133,7 @@ export type Party = 'emergency' | 'reference' | 'supervisor' | 'relative' | 'org
  * Words that are also ordinary words of a personal label are left out ("keluarga", in "Nama
  * keluarga", family name; the Indonesian "saudara", also "you").
  */
-export const SOMEONE_ELSE_WORDS: Record<LanguageCode, Record<Party, readonly string[]>> = {
+export const SOMEONE_ELSE_WORDS: Record<FormLanguage, Record<Party, readonly string[]>> = {
   en: {
     emergency: ['emergency', 'emergencies'],
     reference: ['reference', 'references', "reference's", 'referee', 'referees', "referee's"],
@@ -2122,6 +2305,14 @@ export const SOMEONE_ELSE_WORDS: Record<LanguageCode, Record<Party, readonly str
     relative: ['亲属', '亲戚'],
     organization: ['公司', '单位', '雇主', '企业'],
   },
+  // Not "familie" alone: "Familienaam" is the person's own family name.
+  nl: {
+    emergency: ['noodgeval', 'noodgevallen', 'nood', 'noodcontact'],
+    reference: ['referentie', 'referenties', 'referentiepersoon'],
+    supervisor: ['leidinggevende', 'leidinggevenden', 'manager', 'chef', 'baas', 'overste'],
+    relative: ['familielid', 'familieleden', 'verwant', 'verwanten'],
+    organization: ['bedrijf', 'onderneming', 'werkgever', 'organisatie'],
+  },
 };
 
 /** The other-party words and the words for a family member (`FAMILY_WORDS`), normalized. */
@@ -2278,7 +2469,7 @@ export function namesThing(label: string): boolean {
  * itself; a kana field for anything else, such as an address, is not filled (null). The guards use
  * `fieldKey`, which still sees the field under the marker.
  */
-export function labelKey(label: string, language: LanguageCode = 'en'): FieldKey | null {
+export function labelKey(label: string, language: FormLanguage = 'en'): FieldKey | null {
   const key = nameKeyOrOther(label, language);
   // "Company name", "Reference email", "Spouse's phone": never the person's own.
   return key && OWN_KEYS.has(key) && namesOtherParty(normalizeLabel(label)) ? null : key;
@@ -2293,7 +2484,7 @@ export function labelKey(label: string, language: LanguageCode = 'en'): FieldKey
 export function asksEmergencyDetail(label: string): boolean {
   const text = normalizeLabel(label);
   if (!emergencyWords.some((word) => holds(text, word))) return false;
-  return (Object.keys(FIELD_LABELS) as LanguageCode[]).some((language) => {
+  return (Object.keys(FIELD_LABELS) as FormLanguage[]).some((language) => {
     const key = nameKeyOrOther(label, language);
     return key !== null && OWN_KEYS.has(key);
   });
@@ -2333,7 +2524,7 @@ const THING_NAME = new RegExp(
   'u',
 );
 
-function nameKeyOrOther(label: string, language: LanguageCode): FieldKey | null {
+function nameKeyOrOther(label: string, language: FormLanguage): FieldKey | null {
   const text = normalizeLabel(label);
   if (!text) return null;
   const key = nameKeyOrOtherOf(text, language);
@@ -2341,7 +2532,7 @@ function nameKeyOrOther(label: string, language: LanguageCode): FieldKey | null 
   return key && NAME_KEYS.has(key) && THING_NAME.test(text) ? null : key;
 }
 
-function nameKeyOrOtherOf(text: string, language: LanguageCode): FieldKey | null {
+function nameKeyOrOtherOf(text: string, language: FormLanguage): FieldKey | null {
   if (holdsMarker(text, KANA_MARKERS)) {
     const { rest, key } = withoutMarker(text, KANA_MARKERS, language);
     if (!rest) return 'fullNameReading';
@@ -2369,7 +2560,7 @@ function nameKeyOrOtherOf(text: string, language: LanguageCode): FieldKey | null
  * the field under the marker (住所（フリガナ） is the street, 性別（カナ） the gender), so what is
  * sensitive or kept from models stays so in any script.
  */
-export function fieldKey(label: string, language: LanguageCode = 'en'): FieldKey | null {
+export function fieldKey(label: string, language: FormLanguage = 'en'): FieldKey | null {
   // Someone else's name ("Emergency contact name") is still about a name here: never for a model.
   const key = nameKeyOrOther(label, language);
   if (key) return key;

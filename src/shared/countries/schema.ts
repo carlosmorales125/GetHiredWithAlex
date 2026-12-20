@@ -1,39 +1,49 @@
 import { z } from 'zod';
-import { LANGUAGE_CODES } from '../languages';
+import { FORM_LANGUAGE_CODES, LANGUAGE_CODES } from '../languages';
 
 /** An ISO 3166-1 alpha-2 country code, such as `US`. */
 export const countryCodeSchema = z.string().regex(/^[A-Z]{2}$/);
 export type CountryCode = string;
 
 const languageSchema = z.enum(LANGUAGE_CODES);
+/** A language forms are read in: the app's, or one read on forms only (Dutch). */
+const formLanguageSchema = z.enum(FORM_LANGUAGE_CODES);
 
 /** Field labels a form may use, per language. */
 const labelsSchema = z.object({
   id: z.string().min(1),
-  labels: z.partialRecord(languageSchema, z.array(z.string().min(1))),
+  labels: z.partialRecord(formLanguageSchema, z.array(z.string().min(1))),
   /**
    * Labels that count only as the whole label, such as "PAN" or "Category": inside a longer
    * label they mean something else ("PAN India", "Job category").
    */
-  exact: z.partialRecord(languageSchema, z.array(z.string().min(1))).optional(),
+  exact: z.partialRecord(formLanguageSchema, z.array(z.string().min(1))).optional(),
   /**
    * Sets of words that count when the label holds every one of them, in any order and with other
    * words between ("father" and "name": "What is your father's full name as per records?").
    */
-  words: z.partialRecord(languageSchema, z.array(z.array(z.string().min(1)).min(2))).optional(),
+  words: z.partialRecord(formLanguageSchema, z.array(z.array(z.string().min(1)).min(2))).optional(),
   /**
    * Beginnings of words, for languages whose words take endings no list can hold, such as Kazakh
    * (Ұлты, Ұлтыңыз, Ұлт): one counts where a word of the label starts with it. A stem of several
    * words counts where they follow each other, the last one a beginning ("туған күн": Туған
    * күніңіз).
    */
-  stems: z.partialRecord(languageSchema, z.array(z.string().min(2))).optional(),
+  stems: z.partialRecord(formLanguageSchema, z.array(z.string().min(2))).optional(),
+  /**
+   * A question only on forms: its labels are ordinary resume and letter entries too
+   * ("Zivildienst: Rotes Kreuz Wien, 2015–2016"), so they never take a line out of a text
+   * (`namesPackLabel`). On forms the person still fills it in.
+   */
+  formOnly: z.boolean().optional(),
 });
 
 export const countryPackSchema = z.object({
   code: countryCodeSchema,
+  /** The app's languages spoken in the country, for coverage. */
   languages: z.array(languageSchema),
-  formLanguages: z.array(languageSchema),
+  /** The languages its forms are written in, which may include a form-only one (Dutch). */
+  formLanguages: z.array(formLanguageSchema),
   /** ID numbers the country's forms ask for. Alex recognizes them and never keeps them. */
   idFields: z.array(labelsSchema),
   sensitiveQuestions: z.array(labelsSchema),

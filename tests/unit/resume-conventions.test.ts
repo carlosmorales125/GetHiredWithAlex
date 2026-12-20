@@ -16,7 +16,7 @@ describe('resumeConventions', () => {
   });
 
   it('says nothing for a country without a pack, or an unknown one', () => {
-    expect(resumeConventions('DE')).toEqual({ note: false, spots: [] });
+    expect(resumeConventions('FR')).toEqual({ note: false, spots: [] });
     expect(resumeConventions(null)).toEqual({ note: false, spots: [] });
   });
 

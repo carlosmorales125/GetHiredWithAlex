@@ -50,7 +50,7 @@ Quand un formulaire pose l’une de ces questions, Alex laisse le champ vide et 
 
 Pourquoi ne pas les enregistrer une fois pour toutes et les remplir à chaque fois ? Parce que ce sont précisément les informations dont vous voudriez le moins qu’elles fuient, et celles qu’il est le plus facile de mal remplir sans s’en rendre compte :
 
-- **Les numéros d’identité et les dates de naissance ne sont jamais conservés.** Alex n’a jamais conservé de numéros d’identité officiels ni de dates de naissance, et cela ne change pas pour la Russie. Alex reconnaît un СНИЛС et un ИНН personnel à leurs chiffres de contrôle dans toute réponse que vous donnez, et un numéro de passeport à côté de son nom, et ne les conserve jamais. Ce qu’Alex ne conserve jamais ne peut pas fuiter des données d’Alex, et Alex ne les remplit jamais à votre place.
+- **Les numéros d’identité et les dates de naissance ne sont jamais conservés.** Alex n’a jamais conservé de numéros d’identité officiels ni de dates de naissance, et cela ne change pas pour la Russie. Alex reconnaît un СНИЛС et un ИНН personnel à leurs chiffres de contrôle dans toute réponse que vous donnez, et un numéro de passeport à côté de son nom, et ne les conserve jamais. Ce qu’Alex ne conserve jamais ne peut pas fuiter des données d’Alex, et Alex ne le remplit jamais à votre place.
 - **Les réponses aux questions sensibles ne sont jamais conservées non plus.** Quand Alex reconnaît qu’une question porte sur votre национальность, votre service militaire, votre casier judiciaire ou un autre de ces sujets, Alex ne conserve jamais votre réponse et ne demande jamais à un modèle d’IA d’en rédiger une.
 - **Les réponses américaines sur l’égalité des chances restent sur les formulaires américains.** Si vous avez enregistré des réponses aux questions américaines d’auto-identification volontaire, Alex ne les utilise que sur les formulaires d’emplois qu’Alex situe aux États-Unis. La question d’un formulaire russe sur votre genre ou votre национальность reste toujours à vous.
 
@@ -72,7 +72,7 @@ Si vous vivez en Russie et que quelque chose semble faux, dites-le-nous. Un e-ma
 
 ## La suite
 
-La Russie est le douzième pays pris en charge par Alex, après les États-Unis, l’Inde, le Japon, le Brésil, l’Égypte, l’Indonésie, le Vietnam, le Pakistan, le Bangladesh, la Chine et Singapour. La Biélorussie, le Kazakhstan et le Kirghizistan arrivent en même temps. Avec eux, les pays que nous avions prévus pour les formulaires en russe sont prêts. Viennent ensuite les pays où l’on parle allemand : l’Allemagne, l’Autriche, la Suisse, le Liechtenstein, le Luxembourg et la Belgique. Chaque nouveau pays est étudié à partir de ses propres sources et annoncé ici, sur le blog.
+La Russie est le douzième pays pris en charge par Alex, après les États-Unis, l’Inde, le Japon, le Brésil, l’Égypte, l’Indonésie, le Vietnam, le Pakistan, le Bangladesh, la Chine et Singapour. La Biélorussie, le Kazakhstan et le Kirghizistan arrivent en même temps. Avec eux, les pays que nous avions prévus pour les formulaires en russe sont prêts. Alex fonctionne désormais aussi pour les candidatures en [Allemagne](/blog/alex-in-germany), en Autriche, en Suisse, au Liechtenstein, au Luxembourg et en Belgique. Les candidatures dans les pays francophones, dont la France, sont en route.
 
 ## En bref
 

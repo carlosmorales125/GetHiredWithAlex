@@ -73,7 +73,7 @@ Vì vậy, Thông tin của bạn hiển thị một ghi chú khi Kyrgyzstan là
 
 ## Tiếp theo là gì
 
-Kyrgyzstan là quốc gia thứ mười lăm mà Alex hỗ trợ, sau Mỹ, Ấn Độ, Nhật Bản, Brazil, Ai Cập, Indonesia, Việt Nam, Pakistan, Bangladesh, Trung Quốc, Singapore, Nga, Belarus và Kazakhstan. Với nước này, các quốc gia chúng tôi lên kế hoạch cho biểu mẫu tiếng Nga đã hoàn tất. Tiếp theo là các quốc gia nói tiếng Đức: Đức, Áo, Thụy Sĩ, Liechtenstein, Luxembourg và Bỉ. Mỗi quốc gia mới được nghiên cứu từ nguồn riêng và được thông báo tại blog này.
+Kyrgyzstan là quốc gia thứ mười lăm mà Alex hỗ trợ, sau Mỹ, Ấn Độ, Nhật Bản, Brazil, Ai Cập, Indonesia, Việt Nam, Pakistan, Bangladesh, Trung Quốc, Singapore, Nga, Belarus và Kazakhstan. Với nước này, các quốc gia chúng tôi lên kế hoạch cho biểu mẫu tiếng Nga đã hoàn tất. Alex giờ đây cũng hoạt động cho các đơn xin việc tại [Đức](/blog/alex-in-germany), Áo, Thụy Sĩ, Liechtenstein, Luxembourg và Bỉ. Đơn xin việc tại các nước nói tiếng Pháp, trong đó có Pháp, đang trên đường tới.
 
 ## Tóm lại
 

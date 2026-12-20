@@ -72,7 +72,7 @@ Karena itu Data Anda menampilkan catatan saat Belarus menjadi negara tempat ting
 
 ## Selanjutnya
 
-Belarus adalah negara ketiga belas yang didukung Alex, setelah Amerika Serikat, India, Jepang, Brasil, Mesir, Indonesia, Vietnam, Pakistan, Bangladesh, Tiongkok, Singapura, dan Rusia. Kazakhstan dan Kirgizstan hadir bersamaan. Dengan keduanya, negara-negara yang kami rencanakan untuk formulir berbahasa Rusia sudah selesai. Berikutnya adalah negara-negara berbahasa Jerman: Jerman, Austria, Swiss, Liechtenstein, Luksemburg, dan Belgia. Setiap negara baru diteliti dari sumbernya sendiri dan diumumkan di blog ini.
+Belarus adalah negara ketiga belas yang didukung Alex, setelah Amerika Serikat, India, Jepang, Brasil, Mesir, Indonesia, Vietnam, Pakistan, Bangladesh, Tiongkok, Singapura, dan Rusia. Kazakhstan dan Kirgizstan hadir bersamaan. Dengan keduanya, negara-negara yang kami rencanakan untuk formulir berbahasa Rusia sudah selesai. Alex kini juga berfungsi untuk lamaran kerja di [Jerman](/blog/alex-in-germany), Austria, Swiss, Liechtenstein, Luksemburg, dan Belgia. Lamaran kerja di negara-negara berbahasa Prancis, termasuk Prancis, sedang dalam perjalanan.
 
 ## Ringkasnya
 

@@ -6,7 +6,7 @@ import {
   coverage,
   packFor,
 } from '../../src/shared/countries';
-import { LANGUAGE_CODES } from '../../src/shared/languages';
+import { FORM_LANGUAGE_CODES, LANGUAGE_CODES } from '../../src/shared/languages';
 import { familyFirst } from '../../src/shared/countries/person-name';
 import type { CountryPack } from '../../src/shared/countries';
 
@@ -28,7 +28,9 @@ describe('country packs', () => {
   });
   it('uses known languages', () => {
     for (const pack of Object.values(COUNTRY_PACKS)) {
-      for (const l of pack.formLanguages) expect(LANGUAGE_CODES).toContain(l);
+      // Forms may be in a form-only language (Dutch); the country's own are the app's.
+      for (const l of pack.formLanguages) expect(FORM_LANGUAGE_CODES).toContain(l);
+      for (const l of pack.languages) expect(LANGUAGE_CODES).toContain(l);
     }
   });
   it('lists the countries per language', () => {

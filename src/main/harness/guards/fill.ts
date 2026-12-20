@@ -1,5 +1,5 @@
 import type { CountryCode } from '@shared/countries';
-import type { LanguageCode } from '@shared/languages';
+import type { FormLanguage } from '@shared/languages';
 import type { PersonalData, PersonalItem, SavedAnswer } from '@shared/personal';
 import { fieldKey } from '../../fill/field-labels';
 import {
@@ -40,7 +40,7 @@ export interface FillContext {
   answers: readonly SavedAnswer[];
   /** The company the form is for, so an answer saved for another company isn't used. */
   company?: string | null;
-  language?: LanguageCode;
+  language?: FormLanguage;
   /** The country the job is in. Null or missing: unknown, which is not the US. */
   jobCountry?: CountryCode | null;
   now?: Date;

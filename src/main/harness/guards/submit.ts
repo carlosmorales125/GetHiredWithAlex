@@ -1,4 +1,4 @@
-import type { LanguageCode } from '@shared/languages';
+import type { FormLanguage } from '@shared/languages';
 import { normalizeLabel } from '../../fill/field-labels';
 
 interface Words {
@@ -8,14 +8,20 @@ interface Words {
   apply: readonly string[];
   /** Buttons that only move through the form. A send word inside one of these doesn't count. */
   goOn: readonly string[];
+  /**
+   * Buttons and links Alex never clicks, though they send nothing by their words alone: a form's
+   * last button may read only this ("Akkoord"). Left to the user, unless a "go on" phrase holds
+   * them; a field with such a label (a consent checkbox) is still a field.
+   */
+  ask?: readonly string[];
 }
 
 /**
- * Written by hand, for each language Alex speaks. Rule 4: Alex never submits an application. This
- * is the check in code; prompts only repeat it. A button that is in none of these lists is left to
- * the user, so a missing word makes Alex ask, never click.
+ * Written by hand, for each language Alex speaks or reads forms in (Dutch). Rule 4: Alex never
+ * submits an application. This is the check in code; prompts only repeat it. A button that is in
+ * none of these lists is left to the user, so a missing word makes Alex ask, never click.
  */
-export const SUBMIT_WORDS: Record<LanguageCode, Words> = {
+export const SUBMIT_WORDS: Record<FormLanguage, Words> = {
   en: {
     send: [
       'submit',
@@ -581,6 +587,70 @@ export const SUBMIT_WORDS: Record<LanguageCode, Words> = {
       'అంగీకరించండి',
     ],
   },
+  // Dutch, read on Belgian forms only. "Solliciteer" (apply) sends on the form, so it is a send
+  // word, as "Easy apply" is: a link "Solliciteer nu" to the form is left to the person too.
+  // "Reageer" (respond) opens the form from a job page. "Opslaan" saves without sending.
+  nl: {
+    send: [
+      'versturen',
+      'verzenden',
+      'verstuur',
+      'verzend',
+      'indienen',
+      'dien in',
+      'solliciteren',
+      'solliciteer',
+      'sollicitatie versturen',
+      'sollicitatie verzenden',
+      'sollicitatie indienen',
+      'aanvraag indienen',
+      'bevestigen',
+      'bevestig',
+      'afronden',
+      'rond af',
+      'voltooien',
+      'klaar',
+    ],
+    apply: ['reageer', 'reageer nu', 'reageren', 'nu reageren', 'reageer op deze vacature'],
+    goOn: [
+      'volgende',
+      'volgende stap',
+      'verder',
+      'ga verder',
+      'doorgaan',
+      'vorige',
+      'terug',
+      'opslaan',
+      'opslaan en doorgaan',
+      'opslaan en verder',
+      'opslaan als concept',
+      'toevoegen',
+      'nog een toevoegen',
+      'uploaden',
+      'cv uploaden',
+      'bestand uploaden',
+      'bijvoegen',
+      'bestand kiezen',
+      'bestand selecteren',
+      'bladeren',
+      'verwijderen',
+      'wijzigen',
+      'bewerken',
+      'annuleren',
+      'sluiten',
+      'ja',
+      'nee',
+      'accepteren',
+      'alles accepteren',
+      'alles weigeren',
+      'starten',
+      'beginnen',
+      'meer tonen',
+      'overslaan',
+    ],
+    // Dutch forms may end on a bare "Akkoord" (agreed).
+    ask: ['akkoord'],
+  },
 };
 
 /** Roles of fields. A field that names nothing to send is used freely. */
@@ -661,8 +731,10 @@ function spans(text: string, phrase: string): [number, number][] {
 
 const lists = (() => {
   const all = Object.values(SUBMIT_WORDS);
-  const of = (kind: keyof Words) => [...new Set(all.flatMap((words) => words[kind].map(compare)))];
-  return { send: of('send'), apply: of('apply'), goOn: of('goOn') };
+  const of = (kind: keyof Words) => [
+    ...new Set(all.flatMap((words) => (words[kind] ?? []).map(compare))),
+  ];
+  return { send: of('send'), apply: of('apply'), goOn: of('goOn'), ask: of('ask') };
 })();
 
 /** Whether a phrase of this list stands in the text outside every "go on" phrase. */
@@ -714,6 +786,7 @@ export function clickKind(element: {
     return 'unknown';
   }
   if (FIELD_ROLES.has(element.role) && !isApply) return 'go_on';
+  if (standsAlone(text, lists.ask, cover)) return 'unknown';
   if (isApply) {
     // A link that opens the form, before anything is filled. A button may apply in one click.
     if (navigates && !element.filledOnPage) return 'go_on';

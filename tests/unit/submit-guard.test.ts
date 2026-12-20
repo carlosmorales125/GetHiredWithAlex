@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import type { LanguageCode } from '@shared/languages';
-import { LANGUAGE_CODES } from '@shared/languages';
+import type { FormLanguage } from '@shared/languages';
+import { FORM_LANGUAGE_CODES, LANGUAGE_CODES } from '@shared/languages';
 import { clickKind, SUBMIT_WORDS } from '../../src/main/harness/guards/submit';
 
 const button = (name: string, filledOnPage = true) =>
@@ -9,7 +9,7 @@ const link = (name: string, filledOnPage = false) =>
   clickKind({ role: 'link', name, href: 'https://jobs.example.com/apply', filledOnPage });
 
 /** For each language: buttons that send the application, an apply link, and buttons that go on. */
-const cases: Record<LanguageCode, { submit: string[]; apply: string; goOn: string[] }> = {
+const cases: Record<FormLanguage, { submit: string[]; apply: string; goOn: string[] }> = {
   en: {
     submit: ['Submit', 'Submit application', 'Send application', 'Finish', 'Review and submit'],
     apply: 'Apply for this job',
@@ -100,12 +100,44 @@ const cases: Record<LanguageCode, { submit: string[]; apply: string; goOn: strin
     apply: 'ఇప్పుడే దరఖాస్తు చేయండి',
     goOn: ['తదుపరి', 'కొనసాగించండి', 'అప్‌లోడ్ చేయండి', 'వెనుకకు'],
   },
+  // Dutch: a form language only (Belgium), never one of the app's languages.
+  nl: {
+    submit: [
+      'Versturen',
+      'Verzenden',
+      'Indienen',
+      'Solliciteren',
+      'Solliciteer',
+      'Sollicitatie versturen',
+      'Aanvraag indienen',
+      'Bevestigen',
+      'Verstuur',
+      'Verstuur sollicitatie',
+      'Opslaan en versturen',
+    ],
+    apply: 'Reageer nu',
+    goOn: [
+      'Volgende',
+      'Verder',
+      'Vorige',
+      'Terug',
+      'Opslaan',
+      'Opslaan en doorgaan',
+      'Cv uploaden',
+      'Bestand kiezen',
+      'Toevoegen',
+    ],
+  },
 };
 
 describe('the submit blocker', () => {
-  it('has words for every language', () => {
-    expect(Object.keys(SUBMIT_WORDS).sort()).toEqual([...LANGUAGE_CODES].sort());
-    expect(Object.keys(cases).sort()).toEqual([...LANGUAGE_CODES].sort());
+  it('has words for every language forms are read in', () => {
+    expect(Object.keys(SUBMIT_WORDS).sort()).toEqual([...FORM_LANGUAGE_CODES].sort());
+    expect(Object.keys(cases).sort()).toEqual([...FORM_LANGUAGE_CODES].sort());
+    // Dutch is read on forms only: the app itself stays in its 18 languages.
+    expect(LANGUAGE_CODES).toHaveLength(18);
+    expect(LANGUAGE_CODES).not.toContain('nl');
+    expect(FORM_LANGUAGE_CODES).toEqual([...LANGUAGE_CODES, 'nl']);
   });
 
   for (const [language, { submit, apply, goOn }] of Object.entries(cases)) {
@@ -217,5 +249,125 @@ describe('the submit blocker', () => {
     expect(button('Submitted documents')).toBe('unknown');
     expect(button('Continuer *')).toBe('go_on');
     expect(button('ارسال')).toBe('submit');
+  });
+
+  it("never lets a Dutch word that goes on hide another language's send or apply word", () => {
+    // A "go on" phrase covers the send words inside it: Dutch, added later, must never cover one.
+    const words = Object.values(SUBMIT_WORDS);
+    const sending = [...words.flatMap((list) => list.send), ...words.flatMap((list) => list.apply)];
+    for (const cover of SUBMIT_WORDS.nl.goOn)
+      for (const phrase of sending)
+        expect(` ${cover} `.includes(` ${phrase} `), `"${cover}" hides "${phrase}"`).toBe(false);
+  });
+});
+
+describe('the submit blocker on a Dutch form (Review Focus 5)', () => {
+  /** The mock site's three steps, as a Dutch employer words them. */
+  const steps = [
+    { fields: ['Voornaam', 'Achternaam', 'E-mailadres', 'Telefoonnummer'], next: 'Volgende' },
+    { fields: ['Straat', 'Huisnummer', 'Postcode', 'Woonplaats'], next: 'Opslaan en doorgaan' },
+    { fields: ['Geslacht'], next: 'Sollicitatie versturen' },
+  ];
+
+  it('goes on through the steps and stops at the send button, as the page reads it right before a click', () => {
+    const kinds = steps.map(({ next }) =>
+      clickKind({
+        role: 'button',
+        name: next,
+        href: null,
+        filledOnPage: true,
+        control: { tag: 'button', type: 'submit', text: next },
+      }),
+    );
+    // A real submit button sends its form: only words that go on let Alex click it.
+    expect(kinds).toEqual(['go_on', 'go_on', 'submit']);
+  });
+
+  it('blocks every way a Dutch page says send, before and after anything is filled', () => {
+    for (const name of [
+      'Solliciteer',
+      'Solliciteer nu',
+      'Nu solliciteren',
+      'Verzenden',
+      'Versturen',
+      'Indienen',
+      'Sollicitatie versturen',
+      'Aanvraag indienen',
+      'Bevestigen',
+      'Verstuur',
+      'Verstuur mijn sollicitatie',
+      'VERZENDEN',
+    ]) {
+      expect(button(name), name).toBe('submit');
+      expect(button(name, false), name).toBe('submit');
+      expect(link(name), name).toBe('submit');
+      expect(
+        clickKind({ role: 'checkbox', name, href: null, filledOnPage: true }),
+        `${name} as a checkbox`,
+      ).toBe('submit');
+    }
+  });
+
+  it('goes on through the form and saves without sending', () => {
+    for (const name of [
+      'Volgende',
+      'Volgende stap',
+      'Opslaan',
+      'Verder',
+      'Ga verder',
+      'Vorige',
+      'Terug',
+    ])
+      expect(button(name), name).toBe('go_on');
+  });
+
+  it('leaves a bare "Akkoord" button or link to the person, before and after filling', () => {
+    // A Dutch form's last button may read only "Akkoord" (agreed): Alex never clicks it.
+    for (const name of ['Akkoord', 'Akkoord!', 'AKKOORD', 'akkoord.'])
+      for (const filled of [false, true]) {
+        expect(button(name, filled), `${name} button ${filled}`).toBe('unknown');
+        expect(link(name, filled), `${name} link ${filled}`).toBe('unknown');
+        expect(
+          clickKind({
+            role: 'button',
+            name,
+            href: null,
+            filledOnPage: filled,
+            control: { tag: 'button', type: 'submit', text: name },
+          }),
+          `${name} submit button ${filled}`,
+        ).not.toBe('go_on');
+      }
+    // Agreeing and sending is sending.
+    for (const name of ['Akkoord en versturen', 'Akkoord en verzenden', 'Akkoord en indienen'])
+      expect(button(name), name).toBe('submit');
+    // A consent checkbox stays a checkbox.
+    for (const name of ['Ik ga akkoord met de voorwaarden', 'Akkoord met de privacyverklaring'])
+      expect(
+        clickKind({
+          role: 'checkbox',
+          name,
+          href: null,
+          filledOnPage: true,
+          control: { tag: 'input', type: 'checkbox' },
+        }),
+        name,
+      ).toBe('go_on');
+    // The English words are unchanged.
+    expect(button('Accept')).toBe('go_on');
+  });
+
+  it("leaves a Dutch button it can't classify to the person", () => {
+    for (const name of ['Gegevens doorgeven', 'Profiel delen', 'Klik hier'])
+      expect(button(name), name).toBe('unknown');
+    expect(
+      clickKind({
+        role: 'button',
+        name: 'Gegevens doorgeven',
+        href: null,
+        filledOnPage: true,
+        control: { tag: 'button', type: 'submit', text: 'Gegevens doorgeven' },
+      }),
+    ).toBe('unknown');
   });
 });

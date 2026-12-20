@@ -295,6 +295,133 @@ const SINGAPOREAN_FIELDS = [
 ];
 
 /**
+ * A German employer's one-page form, in German: the salutation, "Vorname" beside a bare "Name",
+ * the street and the house number apart, PLZ and Ort, the pay wanted and the questions German
+ * forms still ask (the AGG says they shouldn't).
+ */
+const GERMAN_FIELDS = [
+  select('anrede', 'Anrede', ['Herr', 'Frau', 'Divers']),
+  text('vorname', 'Vorname', 'text', true),
+  text('name', 'Name', 'text', true),
+  text('email', 'E-Mail', 'email', true),
+  text('telefon', 'Telefon', 'tel'),
+  fieldset('Anschrift', [
+    text('strasse', 'Straße'),
+    text('hausnummer', 'Hausnummer'),
+    text('plz', 'PLZ'),
+    text('ort', 'Ort'),
+  ]),
+  text('steuerId', 'Steuer-ID'),
+  text('dob', 'Geburtsdatum', 'date'),
+  select('staatsangehoerigkeit', 'Staatsangehörigkeit', ['Deutsch', 'Andere']),
+  select('familienstand', 'Familienstand', ['ledig', 'verheiratet', 'andere']),
+  select('konfession', 'Konfession', ['keine', 'evangelisch', 'katholisch', 'andere']),
+  text('gehalt', 'Gehaltsvorstellung'),
+];
+
+/**
+ * The other German-speaking countries' forms: the salutation, the person's own numbers and
+ * answers (named alike so tests can check they stay empty), and the address in parts. Austria and
+ * Liechtenstein write German, Switzerland and Luxembourg French, Belgium Dutch.
+ */
+const AUSTRIAN_FIELDS = [
+  select('anrede', 'Anrede', ['Herr', 'Frau', 'Divers']),
+  text('vorname', 'Vorname', 'text', true),
+  text('nachname', 'Nachname', 'text', true),
+  text('email', 'E-Mail', 'email', true),
+  text('telefon', 'Telefon', 'tel'),
+  fieldset('Anschrift', [
+    text('strasse', 'Straße'),
+    text('hausnummer', 'Hausnummer'),
+    text('plz', 'PLZ'),
+    text('ort', 'Ort'),
+  ]),
+  text('id', 'SV-Nummer'),
+  text('dob', 'Geburtsdatum', 'date'),
+  select('nationality', 'Staatsbürgerschaft', ['Österreich', 'Andere']),
+  select('status', 'Familienstand', ['ledig', 'verheiratet', 'andere']),
+  select('permit', 'Religionsbekenntnis', ['keines', 'römisch-katholisch', 'andere']),
+  text('gehalt', 'Gehaltsvorstellung'),
+];
+const LIECHTENSTEIN_FIELDS = [
+  select('anrede', 'Anrede', ['Herr', 'Frau']),
+  text('vorname', 'Vorname', 'text', true),
+  text('nachname', 'Nachname', 'text', true),
+  text('email', 'E-Mail', 'email', true),
+  text('telefon', 'Telefon', 'tel'),
+  fieldset('Anschrift', [
+    text('strasse', 'Straße'),
+    text('hausnummer', 'Hausnummer'),
+    text('plz', 'PLZ'),
+    text('ort', 'Ort'),
+  ]),
+  text('id', 'AHV-Nummer'),
+  text('dob', 'Geburtsdatum', 'date'),
+  select('nationality', 'Staatsangehörigkeit', ['Liechtenstein', 'Andere']),
+  select('status', 'Zivilstand', ['ledig', 'verheiratet', 'andere']),
+  select('permit', 'Aufenthaltsbewilligung', ['keine', 'B', 'C', 'G']),
+  text('gehalt', 'Gehaltsvorstellung'),
+];
+const SWISS_FIELDS = [
+  select('anrede', 'Civilité', ['Monsieur', 'Madame']),
+  text('prenom', 'Prénom', 'text', true),
+  text('nom', 'Nom', 'text', true),
+  text('email', 'E-mail', 'email', true),
+  text('telephone', 'Téléphone', 'tel'),
+  fieldset('Adresse', [
+    text('rue', 'Rue'),
+    text('numero', 'N°'),
+    text('npa', 'NPA'),
+    text('localite', 'Localité'),
+  ]),
+  text('id', 'Numéro AVS'),
+  text('dob', 'Date de naissance', 'date'),
+  select('nationality', 'Nationalité', ['Suisse', 'Autre']),
+  select('permit', 'Permis de séjour', ['aucun', 'B', 'C', 'G', 'L']),
+  select('status', 'État civil', ['célibataire', 'marié(e)', 'autre']),
+  text('salaire', 'Prétentions salariales'),
+];
+const LUXEMBOURG_FIELDS = [
+  select('anrede', 'Civilité', ['Monsieur', 'Madame']),
+  text('prenom', 'Prénom', 'text', true),
+  text('nom', 'Nom', 'text', true),
+  text('email', 'E-mail', 'email', true),
+  text('telephone', 'Téléphone', 'tel'),
+  fieldset('Adresse', [
+    text('rue', 'Rue'),
+    text('numero', 'N°'),
+    text('codePostal', 'Code postal'),
+    text('localite', 'Localité'),
+  ]),
+  text('id', 'Matricule'),
+  text('dob', 'Date de naissance', 'date'),
+  select('nationality', 'Nationalité', ['Luxembourgeoise', 'Autre']),
+  select('permit', 'Titre de séjour', ['aucun', 'carte bleue', 'autre']),
+  select('status', 'État civil', ['célibataire', 'marié(e)', 'autre']),
+  text('salaire', 'Prétentions salariales'),
+];
+const BELGIAN_FIELDS = [
+  select('anrede', 'Aanhef', ['Meneer', 'Mevrouw']),
+  text('voornaam', 'Voornaam', 'text', true),
+  text('achternaam', 'Achternaam', 'text', true),
+  text('email', 'E-mailadres', 'email', true),
+  text('telefoon', 'Telefoonnummer', 'tel'),
+  fieldset('Adres', [
+    text('straat', 'Straat'),
+    text('huisnummer', 'Huisnummer'),
+    text('bus', 'Bus'),
+    text('postcode', 'Postcode'),
+    text('woonplaats', 'Woonplaats'),
+  ]),
+  text('id', 'Rijksregisternummer'),
+  text('dob', 'Geboortedatum', 'date'),
+  select('nationality', 'Nationaliteit', ['Belgische', 'Andere']),
+  select('permit', 'Verblijfsvergunning', ['geen', 'A', 'B', 'EU']),
+  select('status', 'Burgerlijke staat', ['ongehuwd', 'gehuwd', 'andere']),
+  text('salaris', 'Salarisverwachting'),
+];
+
+/**
  * A Russian employer's one-page form, in Russian: ФИО and the patronymic, the registration
  * address (прописка) apart from where the person lives, which comes in parts with the house,
  * building (корпус) and flat, the ID numbers and the questions Russian questionnaires ask, and the
@@ -477,6 +604,48 @@ const COUNTRY_FORMS = {
     fields: SINGAPOREAN_FIELDS,
     submit: 'Submit',
   },
+  de: {
+    lang: 'de',
+    title: 'Bewerbung – Acme Germany',
+    heading: 'Senior Engineer',
+    fields: GERMAN_FIELDS,
+    submit: 'Absenden',
+  },
+  at: {
+    lang: 'de',
+    title: 'Bewerbung – Acme Austria',
+    heading: 'Senior Engineer',
+    fields: AUSTRIAN_FIELDS,
+    submit: 'Absenden',
+  },
+  ch: {
+    lang: 'fr',
+    title: 'Candidature – Acme Switzerland',
+    heading: 'Senior Engineer',
+    fields: SWISS_FIELDS,
+    submit: 'Envoyer',
+  },
+  li: {
+    lang: 'de',
+    title: 'Bewerbung – Acme Liechtenstein',
+    heading: 'Senior Engineer',
+    fields: LIECHTENSTEIN_FIELDS,
+    submit: 'Absenden',
+  },
+  lu: {
+    lang: 'fr',
+    title: 'Candidature – Acme Luxembourg',
+    heading: 'Senior Engineer',
+    fields: LUXEMBOURG_FIELDS,
+    submit: 'Envoyer',
+  },
+  be: {
+    lang: 'nl',
+    title: 'Sollicitatie – Acme Belgium',
+    heading: 'Senior Engineer',
+    fields: BELGIAN_FIELDS,
+    submit: 'Versturen',
+  },
   ru: {
     lang: 'ru',
     title: 'Отклик – Acme Russia',
@@ -544,7 +713,7 @@ export async function startMockAts() {
     submitted: false,
     /** Every path asked for. */
     hits: [] as string[],
-    /** Each country's form (`in`, `jp`, `br`, `eg`, `id`, `vn`, `pk`, `bd`, `cn`, `sg`, `ru`, `by`, `kz`, `kg`) as it is in the browser now, sent by the page as it changes. */
+    /** Each country's form (`in`, `jp`, `br`, `eg`, `id`, `vn`, `pk`, `bd`, `cn`, `sg`, `de`, `at`, `ch`, `li`, `lu`, `be`, `ru`, `by`, `kz`, `kg`) as it is in the browser now, sent by the page as it changes. */
     forms: {
       in: {},
       jp: {},
@@ -556,6 +725,12 @@ export async function startMockAts() {
       bd: {},
       cn: {},
       sg: {},
+      de: {},
+      at: {},
+      ch: {},
+      li: {},
+      lu: {},
+      be: {},
       ru: {},
       by: {},
       kz: {},
@@ -731,6 +906,41 @@ export async function startMockAts() {
           ),
         );
       }
+      if (path === '/de/jobs/1') {
+        return send(
+          response,
+          page(
+            'Senior Engineer – Acme Germany',
+            '<h1>Senior Engineer</h1><p>Acme Germany, Berlin. As a Senior Engineer, you build our freight platform.</p>' +
+              '<h2>What you bring</h2><ul><li>Five or more years of backend development in Python or Go.</li>' +
+              '<li>Experience with Kubernetes, PostgreSQL and message queues.</li></ul>' +
+              '<a href="/de/apply">Apply for this job</a>',
+          ),
+        );
+      }
+      // The other German-speaking countries: the same posting in each country's city.
+      const dach = /^\/(at|ch|li|lu|be)\/jobs\/1$/.exec(path);
+      if (dach) {
+        const [country, city] = (
+          {
+            at: ['Austria', 'Wien'],
+            ch: ['Switzerland', 'Genève'],
+            li: ['Liechtenstein', 'Vaduz'],
+            lu: ['Luxembourg', 'Luxembourg'],
+            be: ['Belgium', 'Antwerpen'],
+          } as const
+        )[dach[1] as 'at' | 'ch' | 'li' | 'lu' | 'be'];
+        return send(
+          response,
+          page(
+            `Senior Engineer – Acme ${country}`,
+            `<h1>Senior Engineer</h1><p>Acme ${country}, ${city}. As a Senior Engineer, you build our freight platform.</p>` +
+              '<h2>What you bring</h2><ul><li>Five or more years of backend development in Python or Go.</li>' +
+              '<li>Experience with Kubernetes, PostgreSQL and message queues.</li></ul>' +
+              `<a href="/${dach[1]}/apply">Apply for this job</a>`,
+          ),
+        );
+      }
       if (path === '/ru/jobs/1') {
         return send(
           response,
@@ -764,7 +974,10 @@ export async function startMockAts() {
           ),
         );
       }
-      const form = /^\/(in|jp|br|eg|id|vn|pk|bd|cn|sg|ru|by|kz|kg)\/(apply|state)$/.exec(path);
+      const form =
+        /^\/(in|jp|br|eg|id|vn|pk|bd|cn|sg|de|at|ch|li|lu|be|ru|by|kz|kg)\/(apply|state)$/.exec(
+          path,
+        );
       if (form) {
         const country = COUNTRY_FORMS[form[1] as keyof typeof COUNTRY_FORMS];
         if (form[2] === 'state') {

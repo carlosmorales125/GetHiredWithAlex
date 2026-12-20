@@ -47,6 +47,8 @@ const DATA = snapshot as Record<string, Entry>;
  * Written addresses (`address-line.ts`) keep the bundled format.
  */
 const FORM_OVERRIDES: Record<string, Partial<Entry>> = {
+  // Luxembourg's postcode is written with its L- ("L-1234"), and kept either way.
+  LU: { z: '(?:L-?)?\\d{4}' },
   BD: { f: '%N%n%O%n%A%n%C - %Z%n%S', s: 'district' },
   PK: { f: '%N%n%O%n%A%n%D%n%C-%Z%n%S', s: 'province' },
 };

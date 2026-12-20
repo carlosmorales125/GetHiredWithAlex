@@ -32,6 +32,21 @@ const SHORT_FORMS: Record<string, CountryCode> = {
   turkey: 'TR',
   кыргызстан: 'KG',
   киргизия: 'KG',
+  // Dutch (Alex has no Dutch interface, so the display names don't hold these) and a few local ones.
+  nederland: 'NL',
+  'the netherlands': 'NL',
+  'pays-bas': 'NL',
+  duitsland: 'DE',
+  oostenrijk: 'AT',
+  zwitserland: 'CH',
+  svizzera: 'CH',
+  belgië: 'BE',
+  belgie: 'BE',
+  lëtzebuerg: 'LU',
+  letzebuerg: 'LU',
+  luxembourg: 'LU',
+  oesterreich: 'AT',
+  osterreich: 'AT',
   vietnam: 'VN',
   'viet nam': 'VN',
 };
@@ -71,5 +86,7 @@ export function countryCodeOf(text: string): CountryCode | null {
   if (key === '') return null;
   const upper = key.toUpperCase();
   if (/^[A-Z]{2}$/.test(upper) && ADDRESS_COUNTRIES.includes(upper)) return upper;
-  return SHORT_FORMS[key] ?? allNames().get(key) ?? null;
+  // Page text can be "constructor" or "__proto__": only the table's own keys count.
+  if (Object.hasOwn(SHORT_FORMS, key)) return SHORT_FORMS[key]!;
+  return allNames().get(key) ?? null;
 }

@@ -30,7 +30,7 @@ const CODES: Record<string, Part> = {
 const FORMATS = snapshot as Record<string, { f?: string; l?: string }>;
 const GENERIC = '%A%n%C, %S %Z';
 
-/** Countries that write the house number before the street ("18 Magnolia Lane"). */
+/** Countries that write the house number before the street ("18 Magnolia Lane", "71 route de Berlin"). */
 const NUMBER_FIRST: ReadonlySet<CountryCode> = new Set([
   'US',
   'CA',
@@ -45,13 +45,19 @@ const NUMBER_FIRST: ReadonlySet<CountryCode> = new Set([
   'SG',
   'MY',
   'ZA',
+  'LU',
 ]);
 /** Countries that write an address without commas, largest part first (Japan). */
 const NO_COMMAS: ReadonlySet<CountryCode> = new Set(['JP']);
+/**
+ * Countries that write the house number right after the street, with no comma ("Musterstraße 12a",
+ * "Bahnhofstrasse 21", "Rue du Rhône 42", "Wetstraat 16").
+ */
+const NUMBER_AFTER_SPACE: ReadonlySet<CountryCode> = new Set(['DE', 'AT', 'CH', 'LI', 'BE']);
 
 /**
  * The street with its house number, in the order the address's country writes them: "18 Magnolia
- * Lane", "Rua das Flores, 123". The street alone when no number is kept apart from it.
+ * Lane", "Rua das Flores, 123", "Musterstraße 12a". The street alone when no number is kept apart from it.
  */
 export function streetAndNumber(
   address: Pick<AddressParts, 'street' | 'number' | 'building' | 'country'>,
@@ -62,7 +68,9 @@ export function streetAndNumber(
   const number = houseNumber(address, language);
   return NUMBER_FIRST.has(country)
     ? [number, street].filter(Boolean).join(' ')
-    : [street, number].filter(Boolean).join(NO_COMMAS.has(country) ? ' ' : ', ');
+    : [street, number]
+        .filter(Boolean)
+        .join(NO_COMMAS.has(country) || NUMBER_AFTER_SPACE.has(country) ? ' ' : ', ');
 }
 
 /** The word for a building in Russian addresses, before a bare number ("корп. 3"). */
@@ -112,7 +120,14 @@ export function addressLine(address: AddressParts, language?: string): string {
   const streetLine = [streetAndNumber(address, language), clean(address.unit)]
     .filter(Boolean)
     .join(joiner);
-  const value = (part: Part) => (part === 'street' ? streetLine : clean(address[part]));
+  const value = (part: Part) =>
+    part === 'street'
+      ? streetLine
+      : // Luxembourg's format writes the postcode's L- itself ("L-%Z"): a postcode kept with it
+        // isn't written "L-L-1234".
+        part === 'postalCode' && country === 'LU'
+        ? clean(address[part]).replace(/^L-?(?=\d)/i, '')
+        : clean(address[part]);
 
   const lines = format.split('%n').map(tokens);
   const placed = new Set(lines.flat().map(({ part }) => part));

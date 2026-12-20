@@ -72,7 +72,7 @@ Por eso Tus datos muestra una nota cuando Kazajistán es tu país de residencia:
 
 ## Qué viene después
 
-Kazajistán es el decimocuarto país con el que funciona Alex, después de Estados Unidos, India, Japón, Brasil, Egipto, Indonesia, Vietnam, Pakistán, Bangladés, China, Singapur, Rusia y Bielorrusia. Kirguistán llega al mismo tiempo. Con él, los países que planeamos para formularios en ruso están listos. Después vienen los países donde se habla alemán: Alemania, Austria, Suiza, Liechtenstein, Luxemburgo y Bélgica. Cada nuevo país se investiga a partir de sus propias fuentes y se anuncia aquí en el blog.
+Kazajistán es el decimocuarto país con el que funciona Alex, después de Estados Unidos, India, Japón, Brasil, Egipto, Indonesia, Vietnam, Pakistán, Bangladés, China, Singapur, Rusia y Bielorrusia. Kirguistán llega al mismo tiempo. Con él, los países que planeamos para formularios en ruso están listos. Alex ahora también funciona para solicitudes de empleo en [Alemania](/blog/alex-in-germany), Austria, Suiza, Liechtenstein, Luxemburgo y Bélgica. Las solicitudes en los países francófonos, entre ellos Francia, están en camino.
 
 ## En resumen
 

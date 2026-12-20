@@ -1,5 +1,5 @@
 import type { KnownValue } from '@shared/personal';
-import { LANGUAGE_CODES } from '@shared/languages';
+import { FORM_LANGUAGE_CODES } from '@shared/languages';
 import { asciiDigits, fieldKey } from '../../fill/field-labels';
 import {
   asksBirth,
@@ -931,10 +931,56 @@ const PHONE_SHAPES = {
 /** Every country's phones, in a phone field. */
 const ANY_PHONE = Object.values(PHONE_SHAPES).flat();
 /**
+ * Austria's, Switzerland's, Liechtenstein's, Belgium's and Luxembourg's mobiles, apart from every
+ * other country's, like
+ * Germany's (`DE_SHAPES`): they let a number off only in a phone field for a job (or a person) in
+ * their own country, and never when the question names an ID too (`COUNTRY_PHONES`), and after "+"
+ * in their international form (`AFTER_PLUS`). Their landlines aren't read: a number Alex reads as
+ * an ID stays one there.
+ * - Austria: +43 or the trunk 0, a mobile code (650, 660, 664, 665, 667, 670, 676, 677, 680, 681,
+ *   688, 690, 699) and six to ten more digits, since subscriber numbers have no standard length.
+ * - Switzerland: +41 or 0, then 75 to 79 and seven digits.
+ * - Liechtenstein: +423, then 7 and six digits (seven digits in all, no trunk prefix).
+ * - Belgium: +32 or 0, then 4, 5 to 9 and eight more digits (04xx xx xx xx).
+ * - Luxembourg: +352, then 621, 651, 661, 671 or 691 and six digits (no trunk prefix).
+ * Sources in `at.ts`, `ch.ts`, `li.ts`, `be.ts` and `lu.ts`.
+ */
+const NEIGHBOUR_SHAPES = {
+  at: [
+    /^43(?:650|66[0457]|67[067]|68[018]|69[09])\d{6,10}$/,
+    /^0(?:650|66[0457]|67[067]|68[018]|69[09])\d{6,10}$/,
+  ],
+  ch: [/^417[5-9]\d{7}$/, /^07[5-9]\d{7}$/],
+  li: [/^4237\d{6}$/, /^7\d{6}$/],
+  be: [/^324[5-9]\d{7}$/, /^04[5-9]\d{7}$/],
+  lu: [/^3526[25679]1\d{6}$/, /^6[25679]1\d{6}$/],
+} satisfies Record<string, [RegExp, RegExp]>;
+
+/**
  * The phones a number right after "+" may be: each country's international form only. A form with
  * a trunk prefix ("0…", Russia's "8…") is dialled only at home, never after "+".
  */
-const AFTER_PLUS = Object.values(PHONE_SHAPES).map(([international]) => international);
+const AFTER_PLUS = [
+  ...Object.values(PHONE_SHAPES).map(([international]) => international),
+  // Germany's mobiles only: 49, then 15x and eight more digits, or 16x or 17x and seven or eight
+  // more. Twelve or thirteen digits, never a card's sixteen.
+  /^491(?:5\d{9}|[67]\d{8,9})$/,
+  // Austria's, Switzerland's, Liechtenstein's, Belgium's and Luxembourg's mobiles
+  // (`NEIGHBOUR_SHAPES`), the only phones of theirs Alex reads.
+  ...Object.values(NEIGHBOUR_SHAPES).map(([international]) => international),
+];
+
+/**
+ * Germany's phones, apart from every other country's: they let a number off only in a phone field
+ * for a job (or a person) in Germany (`COUNTRY_PHONES`), and after "+" only as a mobile
+ * (`AFTER_PLUS`). +49 or the trunk 0, then a mobile (15x and eight digits, 16x or 17x and seven or
+ * eight; Bundesnetzagentur's plan for 015, 016 and 017) or an area code and number
+ * (six to eleven digits in all). With its 0 a mobile has eleven or twelve digits, as a Steuer-ID
+ * has eleven, and a CCCD or ИИН twelve.
+ */
+const DE_SHAPES = {
+  de: [/^49(?:15\d{9}|1[67]\d{8,9}|[2-9]\d{5,10})$/, /^0(?:15\d{9}|1[67]\d{8,9}|[2-9]\d{5,10})$/],
+} satisfies Record<string, [RegExp, RegExp]>;
 
 /**
  * Kazakhstan, Belarus and Kyrgyzstan's phones, whose lengths an ИИН, ИНН, СНИЛС or ПИН shares,
@@ -961,10 +1007,9 @@ const CIS_HOME = Object.values(CIS_SHAPES).map(([, home]) => home);
  * ID number its digits look like ("+375 29…" can pass Aadhaar's check, "8 912…" CPF's).
  */
 const COUNTRY_PHONES: Readonly<Record<string, readonly RegExp[]>> = Object.fromEntries(
-  Object.entries({ ...PHONE_SHAPES, ...CIS_SHAPES }).map(([code, shapes]) => [
-    code.toUpperCase(),
-    shapes,
-  ]),
+  Object.entries({ ...PHONE_SHAPES, ...CIS_SHAPES, ...DE_SHAPES, ...NEIGHBOUR_SHAPES }).map(
+    ([code, shapes]) => [code.toUpperCase(), shapes],
+  ),
 );
 
 /** The phones of the ИИН, ИНН, СНИЛС and ПИН entries, in a phone field. */
@@ -1042,7 +1087,7 @@ const TIN_BEFORE = [
 
 /** An ID number's name right before the number ("CPF:", "NIK", "マイナンバー"): never a phone. */
 const ID_LABEL_BEFORE =
-  /(?:(?<![\p{L}\p{N}])(?:cpf|rg|nik|ktp|npwp|cccd|cmnd|cnic|nicop|nic|nid|brn|e-tin|ntn|b-?form|aadhaa?r|uidai|pan|my ?number|national id(?:entification)?|tax(?:payer)? identification|tax id|id(?: card)?|căn cước|định danh|снилс|инн|snils|паспорт|иин|iin|пин)|マイナンバー|個人番号|الرقم القومي|رقم الهوية|شناختی کارڈ|आधार|এনআইডি|জাতীয় পরিচয়পত্র|জন্ম নিবন্ধন|টিআইএন)(?:\s*(?:no\.?|n[º°]|number|nomor|số|номер|№|番号|نمبر|নম্বর|নং))?\s*[:：#.-]?\s*$/iu;
+  /(?:(?<![\p{L}\p{N}])(?:cpf|rg|nik|ktp|npwp|cccd|cmnd|cnic|nicop|nic|nid|brn|e-tin|ntn|b-?form|aadhaa?r|uidai|pan|my ?number|national id(?:entification)?|tax(?:payer)? identification|tax id|id(?: card)?|căn cước|định danh|снилс|инн|snils|паспорт|иин|iin|пин|rijksregister\p{L}*|insz|niss|matricule)|マイナンバー|個人番号|الرقم القومي|رقم الهوية|شناختی کارڈ|आधार|এনআইডি|জাতীয় পরিচয়পত্র|জন্ম নিবন্ধন|টিআইএন)(?:\s*(?:no\.?|n[º°]|number|nomor|số|номер|№|番号|نمبر|নম্বর|নং))?\s*[:：#.-]?\s*$/iu;
 
 /**
  * Russia's tax number in Latin letters, "INN", only in capitals: "inn" and "Inn" are ordinary
@@ -1057,7 +1102,7 @@ const INN_BEFORE = new RegExp(
 
 /** Whether a question asks for a phone, in any language ("Телефон", "Phone", "WhatsApp"). */
 const asksPhone = (question: string) =>
-  LANGUAGE_CODES.some((language) => fieldKey(question, language) === 'phone');
+  FORM_LANGUAGE_CODES.some((language) => fieldKey(question, language) === 'phone');
 
 /**
  * Whether the whole answer to a phone question is one phone of the job's or the person's own
@@ -1077,10 +1122,64 @@ function ownCountryPhone(
   );
   if (shapes.length === 0 || !asksPhone(question)) return false;
   const plus = text.startsWith('+');
-  return shapes.some((country) =>
-    (plus ? country.slice(0, 1) : country).some((shape) => shape.test(run.digits)),
+  return shapes.some(
+    (country) =>
+      (plus ? country.slice(0, 1) : country).some((shape) => shape.test(run.digits)) &&
+      // Germany's area codes and numbers are so many lengths that another country's whole ID
+      // number can look like one ("050312 500008", an ИИН; "079203 012345", a CCCD): those stay
+      // IDs. A German mobile (015x, 016x, 017x) is the phone the field asks for, though every
+      // one of twelve digits is also shaped like a CCCD (province 015 to 017). Never when the
+      // question names an ID too ("Telefon oder Ausweisnummer").
+      !(
+        country === COUNTRY_PHONES.DE &&
+        (namesAnId(question) || (!DE_MOBILE.test(run.digits) && wholeIdOfAnotherPack(run, value)))
+      ) &&
+      // Austria's, Switzerland's, Liechtenstein's, Belgium's and Luxembourg's mobiles as
+      // Germany's: the phone the field asks for, though some are shaped like a CCCD or a Belgian
+      // national number, but never when the question names an ID too.
+      !(NEIGHBOUR_PHONES.has(country) && namesAnId(question)),
   );
 }
+
+/** The phone shapes of `NEIGHBOUR_SHAPES` (Austria to Luxembourg), in `COUNTRY_PHONES`. */
+const NEIGHBOUR_PHONES: ReadonlySet<readonly RegExp[]> = new Set(
+  Object.keys(NEIGHBOUR_SHAPES).map((code) => COUNTRY_PHONES[code.toUpperCase()]!),
+);
+
+/**
+ * Whether a text names an ID number of any pack ("ИИН", "CCCD", "Ausweis", "Steuer-ID",
+ * "Rijksregisternummer", "NISS", "Matricule").
+ */
+const GERMAN_ID_WORD =
+  /(?<![\p{L}\p{N}])(?:steuer\p{L}*|\p{L}*identifikationsnummer|\p{L}*versicherungsnummer|sv-nr|idnr|ahv\p{L}*|avs|peid|\p{L}*versichertennummer|rijksregister\p{L}*|insz(?:-nummer)?|niss|matricule|registre national|nationalregister\p{L}*|identiteitskaart\p{L}*|kaartnummer|paspoort\p{L}*)(?![\p{L}\p{N}])/iu;
+const namesAnId = (text: string) =>
+  ID_WORD.test(text) || DOCUMENT_LABEL.test(text) || GERMAN_ID_WORD.test(text);
+
+/** A German mobile, with its trunk 0 or after 49. */
+const DE_MOBILE = /^(?:49|0)1(?:5\d{9}|[67]\d{8,9})$/;
+
+/**
+ * A German area code apart from the number, as Germans write it: 030, 040, 069 or 089 (the only
+ * two-digit codes), or 0 and three or four digits ("0221 12345678", "06221 1234567").
+ */
+const GERMAN_AREA_APART = /^(?:030|040|069|089|0[2-9]\d{2,3})[ /-]\d/;
+
+/**
+ * Whether a run is, whole, an ID number of a pack other than Germany's, written as that ID may be
+ * (Bangladesh's ten to thirteen digits only next to their names). A number written with a German
+ * area code apart, the way no other pack's ID is grouped, is the phone: twelve digits are often
+ * shaped like a CCCD (provinces 001 to 096), and one in eleven passes an ИИН's check
+ * ("06221 1234567").
+ */
+const wholeIdOfAnotherPack = (run: Run, value: string) =>
+  !GERMAN_AREA_APART.test(run.text) &&
+  ID_NUMBERS.some(
+    ({ length, check, written }) =>
+      check !== steuerId &&
+      length === run.digits.length &&
+      check(run.digits) &&
+      (written?.(run.digits, run, value) ?? true),
+  );
 
 /**
  * Whether a window that passes an ID number's check is a phone number instead, judged on its whole
@@ -1441,6 +1540,137 @@ function inn(digits: string): boolean {
 }
 
 /**
+ * Germany's tax ID (Steuer-ID, steuerliche Identifikationsnummer), eleven digits: the first never
+ * 0; among the first ten one digit appears twice or (since 2016) three times, never all three side
+ * by side, and every other digit at most once; the eleventh checks the first ten by ISO/IEC 7064
+ * MOD 11,10. Wikipedia "Steuerliche Identifikationsnummer", citing AO § 139b and StIdV § 4, and
+ * python-stdnum's validator (sources in `de.ts`).
+ */
+function steuerId(digits: string): boolean {
+  if (digits[0] === '0') return false;
+  const ten = digits.slice(0, 10);
+  const counts = new Map<string, number>();
+  for (const digit of ten) counts.set(digit, (counts.get(digit) ?? 0) + 1);
+  const repeated = [...counts.entries()].filter(([, count]) => count > 1);
+  if (repeated.length !== 1) return false;
+  const [digit, count] = repeated[0]!;
+  if (count > 3 || (count === 3 && ten.includes(digit.repeat(3)))) return false;
+  let product = 10;
+  for (const one of ten) {
+    let sum = (Number(one) + product) % 10;
+    if (sum === 0) sum = 10;
+    product = (sum * 2) % 11;
+  }
+  const check = 11 - product;
+  return (check === 10 ? 0 : check) === Number(digits[10]);
+}
+
+/**
+ * Germany's social insurance number (Versicherungsnummer, the pension insurance number): the area
+ * number (two digits), the birth date DDMMYY, the first letter of the birth name, a two-digit
+ * serial and a check digit, written whole or with a space, dot, slash or dash between the parts
+ * and inside the date ("65 120585 M 52 3", "65-120585-M-52-3", "65 12 05 85 M 523"). A day
+ * past 31 is an offset given when a day's serials run out, so only the month is read. The check digit: the letter
+ * as its place in the alphabet (two digits), the twelve digits weighed 2 1 2 5 7 1 2 1 2 1 2 1, the
+ * digit sums of the products added, modulo 10 (§ 2 VKVV; sources in `de.ts`). Its letter makes it
+ * unlike any phone.
+ */
+const SV_NUMBER =
+  /(?<![\p{L}\p{N}])(\d{2})[ ./-]?(\d{2})[ ./-]?(\d{2})[ ./-]?(\d{2})[ ./-]?([A-Za-z])[ ./-]?(\d{2})[ ./-]?(\d)(?![\p{L}\p{N}])/gu;
+const SV_WEIGHTS = [2, 1, 2, 5, 7, 1, 2, 1, 2, 1, 2, 1];
+
+/** Whether a German social insurance number, with a right check digit, is in a text. */
+function holdsSvNumber(value: string): boolean {
+  return [...value.matchAll(SV_NUMBER)].some(
+    ([, area, day, month, year, letter, serial, check]) => {
+      if (Number(day) === 0 || Number(month) < 1 || Number(month) > 12) return false;
+      const place = String(letter!.toUpperCase().charCodeAt(0) - 64).padStart(2, '0');
+      const digits = `${area}${day}${month}${year}${place}${serial}`;
+      const sum = [...digits].reduce((total, one, at) => {
+        const product = Number(one) * SV_WEIGHTS[at]!;
+        return total + Math.floor(product / 10) + (product % 10);
+      }, 0);
+      return sum % 10 === Number(check);
+    },
+  );
+}
+
+/**
+ * Austria's social insurance number (Sozialversicherungsnummer, VSNR): a three-digit serial from
+ * 100, a check digit and the birth date DDMMYY. The check digit is the sum of the serial's digits
+ * weighed 3 7 9 and the date's 5 8 4 2 1 6, modulo 11; a serial giving 10 is never issued
+ * (de.wikipedia "Sozialversicherungsnummer", sources in `at.ts`).
+ */
+function atSvNumber(digits: string): boolean {
+  if (digits[0] === '0') return false;
+  const weights = [3, 7, 9, 0, 5, 8, 4, 2, 1, 6];
+  const sum = [...digits].reduce((total, digit, at) => total + Number(digit) * weights[at]!, 0);
+  return sum % 11 === Number(digits[3]);
+}
+
+/** The name of Austria's social insurance number on the line. */
+const AT_SV_LABEL =
+  /(?<![\p{L}\p{N}])(?:sozialversicherungs\p{L}*|versicherungsnummer|sv-?n(?:umme)?r\.?|sv-?nummer|svnr|vsnr)(?![\p{L}\p{N}])/iu;
+
+/**
+ * Whether a run of ten digits is written as an Austrian SV-Nummer is: whole, or the serial and
+ * check digit apart from the date ("1237 010180", "1237 01 01 80"), never right after "+" or inside
+ * a longer run. Bare, it counts only when its date is one of the calendar's; a day past 31 or a
+ * month past 12, given when a day's numbers run out, only next to the number's name. Ten digits
+ * grouped as a phone is ("512 555 0177", "079 123 45 67") never count.
+ */
+function atSvWritten(_digits: string, run: Run, value: string): boolean {
+  if (value[run.start - 1] === '+' || run.digits.length !== 10) return false;
+  if (!/^\d{10}$|^\d{4}[ ./-]\d{6}$|^\d{4}[ ./-]\d{2}[ ./-]?\d{2}[ ./-]?\d{2}$/.test(run.text))
+    return false;
+  const day = Number(run.digits.slice(4, 6));
+  const month = Number(run.digits.slice(6, 8));
+  if (day >= 1 && day <= 31 && month >= 1 && month <= 12) return true;
+  return AT_SV_LABEL.test(lineOf(run, value).line);
+}
+
+/**
+ * The Swiss AHV number (AVS, AHVN13): 756, then nine random digits and a check digit by EAN-13
+ * (weights 1 and 3 from the left), whole or in its groups ("756.1234.5678.97"). Sources in
+ * `ch.ts`. Its 756 and check digit make it unlike any phone.
+ */
+const AHV_NUMBER = /(?<![\p{L}\p{N}])756[ .-]?(\d{4})[ .-]?(\d{4})[ .-]?(\d{2})(?![\p{L}\p{N}])/gu;
+
+/** Whether a Swiss AHV number, with a right check digit, is in a text. */
+function holdsAhv(value: string): boolean {
+  return [...value.matchAll(AHV_NUMBER)].some(([, a, b, c]) => {
+    const digits = `756${a}${b}${c}`;
+    const sum = [...digits.slice(0, 12)].reduce(
+      (total, digit, at) => total + Number(digit) * (at % 2 ? 3 : 1),
+      0,
+    );
+    return (10 - (sum % 10)) % 10 === Number(digits[12]);
+  });
+}
+
+/**
+ * The name of an AHV number or Liechtenstein's PEID on the line ("AHV-Nr.", "Numéro AVS",
+ * "Versicherten-Nummer", "PEID").
+ */
+const AHV_LABEL = /(?<![\p{L}\p{N}])(?:ahv|avs|ahvn13|peid|versicherten-?nummer)(?![\p{L}\p{N}])/iu;
+
+/**
+ * Whether a line names an AHV number or a PEID and holds a run of five to thirteen digits:
+ * Liechtenstein's insured person's number (the PEID, at most twelve digits) has no published
+ * check, so only a named one counts (sources in `li.ts`).
+ */
+function holdsNamedAhv(value: string): boolean {
+  return value.split('\n').some(
+    (line) =>
+      AHV_LABEL.test(line) &&
+      [...line.matchAll(DIGIT_RUN)].some(({ 0: run, index }) => {
+        const length = digitsOf(run).length;
+        return line[index - 1] !== '+' && length >= 5 && length <= 13;
+      }),
+  );
+}
+
+/**
  * The name of a Russian passport's series and number on the line ("Паспорт", "Серия и номер",
  * "Passport"). The number, four digits of series and six of number ("45 08 123456"), has no
  * check digit, and ten bare digits are a Russian phone without its 8, so only a named one counts.
@@ -1493,24 +1723,211 @@ const BY_ID = /(?<![\p{L}\p{N}])\d{7}[A-ZАВЕКМНОРСТХ]\d{3}[A-ZАВЕ�
 
 /**
  * The name of a passport or an identity card on the line: Russian, Belarusian, Kazakh and Kyrgyz
- * forms ("Паспорт", "Удостоверение личности", "ID-карта", "Passport", "ID card").
+ * forms ("Паспорт", "Удостоверение личности", "ID-карта", "Passport", "ID card"), German ones
+ * ("Personalausweis", "Ausweisnummer", "Reisepass", "Passnummer"), Swiss ones in German and
+ * French ("Pass", "Identitätskarte", "Passeport", "Carte d'identité"), and Belgian ones in Dutch
+ * ("Identiteitskaart", "Kaartnummer", "Paspoort") and French ("Carte eID").
  */
 const DOCUMENT_LABEL =
-  /(?<![\p{L}\p{N}])(?:паспорт\p{L}*|passport|удостоверени\p{L}* личности|уд\.\s*личности|id[ -]?card|identity card|id-карт\p{L}*)(?![\p{L}\p{N}])/iu;
+  /(?<![\p{L}\p{N}])(?:паспорт\p{L}*|passport|удостоверени\p{L}* личности|уд\.\s*личности|id[ -]?card|identity card|id-карт\p{L}*|personalausweis\p{L}*|ausweis\p{L}*|reisepass\p{L}*|passnummer|pass-nr|pass nr|identitätskarte\p{L}*|passeport|carte d['’]identité|carte eid|identiteitskaart\p{L}*|kaartnummer|paspoort\p{L}*|eid-nummer)(?![\p{L}\p{N}])/iu;
 
 /**
  * A passport or ID card number next to its name: two capital letters and seven digits (Belarus'
  * passport MP1234567; Kyrgyzstan's ID card ID1234567 and passport AN1234567), N and eight digits
  * (Kazakhstan's passport) or nine digits (Kazakhstan's ID card). None has a public check, and
  * nine digits or letters and digits are common in other numbers, so only a named one counts. The
- * Kazakh and Kyrgyz shapes are unverified (sources in `kz.ts` and `kg.ts`).
+ * Kazakh and Kyrgyz shapes are unverified (sources in `kz.ts` and `kg.ts`). Germany's ID card
+ * number is nine letters and digits, with a check digit after it in the machine-readable zone
+ * (sources in `de.ts`); the letters it uses and the passport's shape weren't found in a reputable
+ * source, so any capital letter and eight letters or digits, one a digit, count. Nor were the
+ * Austrian, Swiss and Liechtenstein passport and ID card numbers, so eight digits, or a capital
+ * letter and seven letters or digits, one a digit ("X1234567", "S0A12B34"), count too. Belgium's
+ * eID card number is twelve digits, xxx-xxxxxxx-yy (sources in `be.ts`).
  */
 const DOCUMENT_NUMBER =
-  /(?<![\p{L}\p{N}])(?:[A-ZА-Я]{2}[ -]?\d{7}|N[ -]?\d{8}|\d{9})(?![\p{L}\p{N}])/u;
+  /(?<![\p{L}\p{N}])(?:\d{3}[ -]?\d{7}[ -]?\d{2}|[A-ZА-Я]{2}[ -]?\d{7}|N[ -]?\d{8}|\d{8,9}|[A-Z](?=[A-Z0-9]{0,7}\d)[A-Z0-9]{8}\d?|[A-Z](?=[A-Z0-9]{0,6}\d)[A-Z0-9]{7})(?![\p{L}\p{N}])/u;
+const DOCUMENT_NUMBERS = new RegExp(DOCUMENT_NUMBER.source, 'gu');
 
-/** Whether a line of the answer names a passport or ID card and holds such a number. */
+/**
+ * Eight digits that are a date, YYYYMMDD or DDMMYYYY: after date wording ("valid until 20271231",
+ * `DATE_WORDING_BEFORE`) no document's number, though it stands next to one's name.
+ */
+function eightDigitDate(found: string): boolean {
+  if (!/^\d{8}$/.test(found)) return false;
+  // A day of the calendar, past or to come (a passport's expiry is to come).
+  const read = (year: string, month: string, day: string) => {
+    const date = new Date(Date.UTC(Number(year), Number(month) - 1, Number(day)));
+    return (
+      Number(year) >= 1900 &&
+      Number(year) <= 2100 &&
+      date.getUTCMonth() === Number(month) - 1 &&
+      date.getUTCDate() === Number(day)
+    );
+  };
+  return (
+    read(found.slice(0, 4), found.slice(4, 6), found.slice(6)) ||
+    read(found.slice(4), found.slice(2, 4), found.slice(0, 2))
+  );
+}
+
+/**
+ * The German word for a passport, "Pass", capitalised as a noun, with a colon right after it
+ * ("Pass: C01X00T47", "Mein Pass: …"): then it names the document. In small letters, or without
+ * the colon in a sentence ("Ski Pass A1234567", "boarding pass 12345678", "Pass rate …"), it is an
+ * ordinary word.
+ */
+const PASS_COLON = /(?<![\p{L}\p{N}])Pass\s*[:：]/u;
+/**
+ * "Pass" starting the line or after punctuation, with a passport-shaped number right after it: a
+ * capital letter and seven or eight letters or digits, one a digit ("Pass X1234567"), as the German
+ * passport's serial is C and eight characters.
+ */
+const PASS_NUMBER = /(?:^|[\p{P}]\s*)Pass\s+[A-Z](?=[A-Z0-9]{0,7}\d)[A-Z0-9]{7,8}(?![\p{L}\p{N}])/u;
+
+/**
+ * Date wording right before a number ("valid until", "gültig bis", "ausgestellt am", "valable
+ * jusqu'au", "délivré le", "Datum:"): then eight digits that are a date are that date, not the
+ * document's number. Anywhere else on a document's line they are refused.
+ */
+const DATE_WORDING_BEFORE =
+  /(?<![\p{L}\p{N}])(?:valid until|valid till|expires(?: on)?|expiry(?: date)?|expiration(?: date)?|gültig bis|ablauf(?:datum)?|ausgestellt(?: am)?|issued(?: on)?|date|datum|valable jusqu['’]au|délivré le)\s*[:：.-]?\s*$/iu;
+
+/**
+ * Whether a line of the answer names a passport or ID card and holds such a number, other than a
+ * date after date wording.
+ */
 const holdsNamedDocument = (value: string) =>
-  value.split('\n').some((line) => DOCUMENT_LABEL.test(line) && DOCUMENT_NUMBER.test(line));
+  value
+    .split('\n')
+    .some(
+      (line) =>
+        PASS_NUMBER.test(line) ||
+        ((DOCUMENT_LABEL.test(line) || PASS_COLON.test(line)) &&
+          [...line.matchAll(DOCUMENT_NUMBERS)].some(
+            ({ 0: found, index }) =>
+              !(eightDigitDate(found) && DATE_WORDING_BEFORE.test(line.slice(0, index))),
+          )),
+    );
+
+/**
+ * Belgium's national register number (rijksregisternummer, numéro de registre national, INSZ or
+ * NISS): the birth date YYMMDD, a three-digit order number (001 to 998) and two check digits, 97
+ * less the nine digits modulo 97; for a birth from 2000 on, a 2 goes before the nine. A month or
+ * day not known is 00, and a bis number (Crossroads Bank) adds 20 or 40 to the month. Registre
+ * national TI 000 and python-stdnum (sources in `be.ts`).
+ */
+function beNationalNumber(digits: string): boolean {
+  const month = Number(digits.slice(2, 4));
+  const day = Number(digits.slice(4, 6));
+  const order = Number(digits.slice(6, 9));
+  if (month >= 60 || month % 20 > 12 || day > 31 || order === 0 || order === 999) return false;
+  const nine = Number(digits.slice(0, 9));
+  const check = Number(digits.slice(9));
+  return 97 - (nine % 97) === check || 97 - ((2_000_000_000 + nine) % 97) === check;
+}
+
+/** A Belgian national number as it is written, whole or in its parts. */
+const BE_NUMBER_SHAPE = /\d{2}[ .]?\d{2}[ .]?\d{2}[ .-]?\d{3}[ .-]?\d{2}/y;
+
+/**
+ * Whether eleven digits of a run are written as a Belgian national number is: whole, or in its
+ * parts with a space, dot or dash ("85.07.30-033.28", "85 07 30 033 28", "850730-033-28"), where a
+ * group of the run starts, and ending where a group does, so more groups before or after it hide
+ * nothing ("01.12.31-123.51 12", "12 85.07.30-033.28"); or as the run's first eleven digits, with
+ * more glued on ("011231123512024"). Never right after "+" (a phone: "+32 470 12 34 56" is grouped
+ * otherwise too).
+ */
+function beNumberWritten(digits: string, run: Run, value: string): boolean {
+  if (value[run.start - 1] === '+') return false;
+  const at = (from: number, whole: boolean) => {
+    BE_NUMBER_SHAPE.lastIndex = from;
+    const found = BE_NUMBER_SHAPE.exec(run.text);
+    return (
+      found !== null &&
+      digitsOf(found[0]) === digits &&
+      (!whole || !/\d/.test(run.text[from + found[0].length] ?? ''))
+    );
+  };
+  if (run.digits.startsWith(digits) && at(0, false)) return true;
+  return [...run.text].some(
+    (char, from) => /\d/.test(char) && !/\d/.test(run.text[from - 1] ?? '') && at(from, true),
+  );
+}
+
+/** The name of a Belgian national number on the line. */
+const BE_NUMBER_LABEL =
+  /(?<![\p{L}\p{N}])(?:rijksregister\p{L}*|insz(?:-nummer)?|niss|num[ée]ro (?:du |de )?registre national|registre national|num[ée]ro national|nationalregister\p{L}*|nationalnummer|nationaal (?:register)?nummer|national regist(?:er|ry) number)(?![\p{L}\p{N}])/iu;
+
+/**
+ * Belgium's eID card number: twelve digits, xxx-xxxxxxx-yy, the last two the first ten modulo 97
+ * (97 for 0). python-stdnum be.eid (sources in `be.ts`).
+ */
+function beCardNumber(digits: string): boolean {
+  let rest = 0;
+  for (const digit of digits.slice(0, 10)) rest = (rest * 10 + Number(digit)) % 97;
+  return (rest === 0 ? 97 : rest) === Number(digits.slice(10));
+}
+
+/** Whether a run of twelve digits is written whole or as xxx-xxxxxxx-yy, never after "+". */
+function beCardWritten(_digits: string, run: Run, value: string): boolean {
+  return value[run.start - 1] !== '+' && /^\d{12}$|^\d{3}[ .-]\d{7}[ .-]\d{2}$/.test(run.text);
+}
+
+/** Whether a Verhoeff check digit closes the digits (the last one checks the others). */
+function verhoeff(digits: string): boolean {
+  let check = 0;
+  [...digits].reverse().forEach((digit, at) => {
+    check = VERHOEFF_D[check]![VERHOEFF_P[at % 8]![Number(digit)]!]!;
+  });
+  return check === 0;
+}
+
+/**
+ * Luxembourg's national identification number (matricule), thirteen digits: the birth date
+ * YYYYMMDD (a month or day not known is 00), three digits unique per birth date, a Luhn check digit
+ * over the first eleven and a Verhoeff check digit over the same eleven. ACD and OECD's TIN sheet
+ * (sources in `lu.ts`).
+ */
+function luMatricule(digits: string): boolean {
+  const year = Number(digits.slice(0, 4));
+  const month = Number(digits.slice(4, 6));
+  const day = Number(digits.slice(6, 8));
+  if (year < 1850 || year > new Date().getUTCFullYear() || month > 12 || day > 31) return false;
+  const eleven = digits.slice(0, 11);
+  return luhn(eleven + digits[11]) && verhoeff(eleven + digits[12]);
+}
+
+/**
+ * Whether a run of thirteen digits is written as a matricule is: whole, the date apart from the
+ * rest ("19830812 46795"), or in its parts ("1983 08 12 467 95"), never right after "+".
+ */
+function luMatriculeWritten(_digits: string, run: Run, value: string): boolean {
+  return (
+    value[run.start - 1] !== '+' &&
+    /^\d{4}[ .-]?\d{2}[ .-]?\d{2}[ .-]?\d{3}[ .-]?\d{2}$|^\d{8}[ .-]\d{5}$|^\d{13}$/.test(run.text)
+  );
+}
+
+/** The name of Luxembourg's matricule on the line, in French, German or English. */
+const LU_NUMBER_LABEL =
+  /(?<![\p{L}\p{N}])(?:matricule|num[ée]ro d['’]identification(?: national\p{L}*)?|\p{L}*identifikationsnummer|sozialversicherungsnummer|num[ée]ro de s[ée]curit[ée] sociale|ccss|national identification number)(?![\p{L}\p{N}])/iu;
+
+/**
+ * Whether a line names a Belgian national number (with eleven digits on it) or a Luxembourg
+ * matricule (thirteen, or the eleven of the old one before 2014), whatever its check digits: a
+ * number next to its name is that number, though mistyped.
+ */
+function holdsNamedBeLuNumber(value: string): boolean {
+  return value.split('\n').some((line) => {
+    const lengths = [...line.matchAll(DIGIT_RUN)]
+      .filter(({ index }) => line[index - 1] !== '+')
+      .map(({ 0: run }) => digitsOf(run).length);
+    return (
+      (BE_NUMBER_LABEL.test(line) && lengths.includes(11)) ||
+      (LU_NUMBER_LABEL.test(line) && (lengths.includes(13) || lengths.includes(11)))
+    );
+  });
+}
 
 /**
  * Each ID number by its length, the check its digits pass, and its own country's phones. `pack`
@@ -1598,6 +2015,56 @@ const ID_NUMBERS: readonly {
     pack: true,
     written: loneId(10, (line) => RU_PASSPORT_LABEL.test(line), false),
   },
+  // Germany's Steuer-ID, whole or along its groups ("12 345 678 901"), as the СНИЛС; any
+  // country's phone of its length in a phone field is let off.
+  {
+    length: 11,
+    check: steuerId,
+    grouped: true,
+    phones: ANY_PHONE,
+    pack: true,
+  },
+  // Austria's social insurance number, whole or with its date apart (`atSvWritten`). In a phone
+  // field, a whole answer that is any country's phone, or a North American number without its 1,
+  // is let off.
+  {
+    length: 10,
+    check: atSvNumber,
+    grouped: true,
+    phones: [...ANY_PHONE, /^[2-9]\d{2}[2-9]\d{6}$/],
+    pack: true,
+    written: atSvWritten,
+  },
+  // Belgium's national register number, whole or in its parts (`beNumberWritten`). No phone is
+  // let off by its shape alone: only the person's own and, in a Belgian or Luxembourg phone field,
+  // their mobiles (`COUNTRY_PHONES`).
+  {
+    length: 11,
+    check: beNationalNumber,
+    // Every window, so one at the start of a longer run counts; `beNumberWritten` decides.
+    grouped: false,
+    phones: [],
+    pack: true,
+    written: beNumberWritten,
+  },
+  // Belgium's eID card number, whole or as xxx-xxxxxxx-yy, as the national number.
+  {
+    length: 12,
+    check: beCardNumber,
+    grouped: true,
+    phones: [],
+    pack: true,
+    written: beCardWritten,
+  },
+  // Luxembourg's matricule, as the national number.
+  {
+    length: 13,
+    check: luMatricule,
+    grouped: true,
+    phones: [],
+    pack: true,
+    written: luMatriculeWritten,
+  },
   // Kazakhstan's ИИН and Kyrgyzstan's ПИН, whole or along their groups, as the ИНН. Any country's
   // phone of their length in a phone field is let off.
   {
@@ -1657,6 +2124,81 @@ const NRIC_SEPARATED =
 
 /** Whether an NRIC or FIN is in a text. */
 const holdsNric = (value: string) => NRIC.test(value) || NRIC_SEPARATED.test(value);
+
+/**
+ * The start of an IBAN and what may follow: a country's two letters, two check digits and up to 30
+ * letters or digits, whole or in groups ("DE89 3704 0044 0532 0130 00"), in any case. It may run
+ * on into a following word or number ("… 32 BIC ABNANL2A", "…4300bitte"), so `holdsIban` cuts
+ * it.
+ */
+const IBAN = /[A-Za-z]{2}\d{2}(?: ?[A-Za-z0-9]){11,30}/uy;
+
+/**
+ * Where an IBAN may start: two letters and two digits at the start of a word. Each is read on its
+ * own, so an earlier token shaped like one ("ab12 NL91…") never hides the IBAN after it.
+ */
+const IBAN_START = /(?<![\p{L}\p{N}])(?=[A-Za-z]{2}\d{2})/gu;
+
+/**
+ * Each country's IBAN length (ISO 13616, as SWIFT's IBAN registry lists them), from the table in
+ * en.wikipedia "International Bank Account Number", read 2026-12-19. A country not listed is tried
+ * at every length from 15 to 34.
+ */
+const IBAN_LENGTHS: ReadonlyMap<string, number> = new Map(
+  (
+    'AD24 AE23 AL28 AT20 AZ28 BA20 BE16 BG22 BH22 BI27 BR29 BY28 CH21 CR22 CY28 CZ24 DE22 DJ27 ' +
+    'DK18 DO28 EE20 EG29 ES24 FI18 FK18 FO18 FR27 GB22 GE22 GI23 GL18 GR27 GT28 HN28 HR21 HU28 ' +
+    'IE22 IL23 IQ23 IS26 IT27 JO30 KW30 KZ20 LB28 LC32 LI21 LT20 LU20 LV21 LY25 MC27 MD24 ME22 ' +
+    'MK19 MN20 MR27 MT31 MU30 NI28 NL18 NO15 OM23 PK24 PL28 PS29 PT25 QA29 RO24 RS22 RU33 SA24 ' +
+    'SC31 SD18 SE24 SI19 SK24 SM27 SO23 ST25 SV28 TL23 TN24 TR26 UA29 VA22 VG24 XK20 YE30'
+  )
+    .split(' ')
+    .map((entry) => [entry.slice(0, 2), Number(entry.slice(2))]),
+);
+
+/** Whether an IBAN's check digits are right: moved to the end, letters as 10 to 35, modulo 97 is 1. */
+function ibanValid(iban: string): boolean {
+  const compact = iban.replace(/ /g, '');
+  const moved = compact.slice(4) + compact.slice(0, 4);
+  let rest = 0;
+  for (const char of moved) {
+    const part = /\d/.test(char) ? char : String(char.charCodeAt(0) - 55);
+    for (const digit of part) rest = (rest * 10 + Number(digit)) % 97;
+  }
+  return rest === 1;
+}
+
+/**
+ * Whether a text holds an IBAN that passes ISO 13616's check (mod 97): payment details, never kept,
+ * whatever the question (rule 4g). A shape that fails the check is no IBAN; its digits are still
+ * read by every other check.
+ */
+function holdsIban(value: string): boolean {
+  return [...value.matchAll(IBAN_START)].some(({ index }) => {
+    IBAN.lastIndex = index;
+    const match = IBAN.exec(value)?.[0];
+    if (!match) return false;
+    const found = match.toUpperCase();
+    const known = IBAN_LENGTHS.get(found.slice(0, 2));
+    // In lower case only a listed country's IBAN counts, at its exact length.
+    if (!known && /[a-z]/.test(match)) return false;
+    let length = 0;
+    // Each prefix of the match with the country's length, even with a word glued on after it
+    // ("…4300bitte"); for a country not listed, each from 15 to 34 that ends where a word or
+    // group ends.
+    for (let end = 1; end <= found.length; end++) {
+      if (found[end - 1] === ' ') continue;
+      length++;
+      if (known) {
+        if (length === known) return ibanValid(found.slice(0, end));
+        continue;
+      }
+      if (/[\p{L}\p{N}]/u.test(value[index + end] ?? '')) continue;
+      if (length >= 15 && length <= 34 && ibanValid(found.slice(0, end))) return true;
+    }
+    return false;
+  });
+}
 
 /** Whether a question or its answer is something Alex never keeps. */
 export function isNeverKept(
@@ -1719,6 +2261,14 @@ export function isNeverKept(
   if (!options.certification && BY_ID.test(value)) return true;
   // A passport or ID card number next to its name.
   if (!options.certification && holdsNamedDocument(value)) return true;
+  // A German social insurance number, with its letter and check digit.
+  if (!options.certification && holdsSvNumber(value)) return true;
+  // A Swiss AHV number, with its 756 and check digit, and an AHV number or PEID next to its name.
+  if (!options.certification && (holdsAhv(value) || holdsNamedAhv(value))) return true;
+  // A Belgian national number or a Luxembourg matricule next to its name.
+  if (!options.certification && holdsNamedBeLuNumber(value)) return true;
+  // An IBAN is payment details, in any answer.
+  if (holdsIban(value)) return true;
   if (
     ID_NUMBERS.some(
       ({ length, check, grouped, phones: shapes, plus, pack, written }) =>
@@ -1732,5 +2282,11 @@ export function isNeverKept(
     )
   )
     return true;
-  return [...value.matchAll(CARD)].some(([found]) => luhn(found.replace(/\D/g, '')));
+  // A card number is never written after "+": there a run that is a phone in its international
+  // form ("+49 170 73141211") is the phone, whatever its digits pass.
+  return [...value.matchAll(CARD)].some(({ 0: found, index }) => {
+    const digits = found.replace(/\D/g, '');
+    if (value[index - 1] === '+' && AFTER_PLUS.some((shape) => shape.test(digits))) return false;
+    return luhn(digits);
+  });
 }

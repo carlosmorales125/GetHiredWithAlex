@@ -99,7 +99,10 @@ export const LI_PACK: CountryPack = {
     },
     {
       id: 'salutation',
-      labels: { de: ['Anrede', 'Briefanrede'], en: ['Salutation'] },
+      labels: {
+        de: ['Anrede', 'Briefanrede', 'Anredeform', 'Ansprache'],
+        en: ['Salutation', 'Form of address'],
+      },
       exact: { de: ['Herr/Frau'] },
     },
     {

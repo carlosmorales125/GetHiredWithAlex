@@ -751,3 +751,71 @@ describe('German ID numbers by their shape (Review Focus 2)', () => {
     expect(never(code)).toBe(false);
   });
 });
+
+describe('the salutation by any name, and other things never kept (final review)', () => {
+  const COUNTRIES = ['DE', 'AT', 'CH', 'LU', 'BE'] as const;
+  const kind = (field: FormField, country: string, language: LanguageCode = 'en') =>
+    resolveField(field, withItems(fullProfile, language, country)).kind;
+
+  it('leaves "Form of address" and its German names to the person, as text or a list', () => {
+    for (const country of COUNTRIES) {
+      expect(kind({ label: 'Form of address', type: 'text' }, country), country).toBe('yourself');
+      expect(
+        kind({ label: 'Form of address', type: 'select', options: ['Mr', 'Ms'] }, country),
+        country,
+      ).toBe('yourself');
+    }
+    for (const [label, language] of [
+      ['Form of address', 'en'],
+      ['Anredeform', 'de'],
+      ['Ansprache', 'de'],
+    ] as const) {
+      expect(yourselfReason(label, language, 'DE'), label).toBe('sensitive');
+      expect(mayKeep(label, 'Mr'), label).toBe(false);
+      expect(mayPlace(label, language), label).toBe(false);
+    }
+  });
+
+  it('leaves a list of only forms of address to the person, whatever its label', () => {
+    for (const country of COUNTRIES)
+      for (const field of [
+        { label: 'Title', type: 'select', options: ['Mr', 'Ms', 'Mrs'] },
+        { label: 'Prefix', type: 'select', options: ['', 'Mr.', 'Mrs.'] },
+        { label: 'Title', type: 'radio', options: ['Herr', 'Frau'] },
+      ] satisfies FormField[])
+        expect(kind(field, country), `${field.label} ${country}`).toBe('yourself');
+    // Never kept as an answer either.
+    for (const answer of ['Mr', 'Mrs.', 'Herr', 'Frau'])
+      expect(mayKeep('Title', answer), answer).toBe(false);
+  });
+
+  it('still asks an academic title', () => {
+    for (const country of COUNTRIES) {
+      expect(kind({ label: 'Title', type: 'text' }, country), country).toBe('ask');
+      expect(
+        kind({ label: 'Title', type: 'select', options: ['Dr.', 'Prof.', 'Prof. Dr.'] }, country),
+        country,
+      ).toBe('ask');
+    }
+    expect(mayKeep('Title', 'Dr.')).toBe(true);
+  });
+
+  it('leaves US forms as they were', () => {
+    expect(yourselfReason('Form of address', 'en', 'US')).toBe('sensitive');
+    expect(yourselfReason('Title', 'en', 'US')).toBeNull();
+    expect(yourselfReason('Gender', 'en', 'US')).toBeNull();
+  });
+
+  it('never keeps a c/o line, which names someone else', () => {
+    for (const label of ['c/o', 'C/O', 'c/o (optional)', 'Care of', 'zu Händen'])
+      expect(mayKeep(label, 'Erika Muster'), label).toBe(false);
+  });
+
+  it('leaves the tax class and pregnancy to the person on German, Austrian and Swiss forms', () => {
+    for (const country of ['DE', 'AT', 'CH'] as const)
+      for (const label of ['Steuerklasse', 'Schwanger', 'Schwangerschaft']) {
+        expect(yourselfReason(label, 'de', country), `${label} ${country}`).toBe('sensitive');
+        expect(mayKeep(label, 'III'), label).toBe(false);
+      }
+  });
+});

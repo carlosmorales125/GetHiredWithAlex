@@ -999,6 +999,39 @@ function listsFormsOfAddress(label: string): boolean {
   return new Set(words).size >= 2 && words.every((word) => FORMS_OF_ADDRESS.has(word));
 }
 
+/** Whether a text is one form of address ("Mr.", "Frau", "Mevr."), never a bare "M". */
+export function isFormOfAddress(text: string): boolean {
+  const words = text
+    .toLowerCase()
+    .split(/[^\p{L}]+/u)
+    .filter((word) => word && word !== 'de');
+  return (
+    words.length > 0 &&
+    words.join(' ') !== 'm' &&
+    words.length <= 2 &&
+    words.every((word) => FORMS_OF_ADDRESS.has(word))
+  );
+}
+
+/**
+ * A list or radio buttons whose choices are all forms of address, two or more, maybe with an empty
+ * or "please choose" first choice: the salutation, whatever its label ("Title", "Prefix").
+ */
+export function offersOnlyFormsOfAddress(field: Pick<FormField, 'type' | 'options'>): boolean {
+  if (field.type !== 'select' && field.type !== 'radio') return false;
+  const choices = (field.options ?? []).filter(
+    (option, at) =>
+      /[\p{L}]/u.test(option) &&
+      !(
+        at === 0 &&
+        /^\W*(?:please |bitte |veuillez )?(?:select|choose|wählen|auswählen|choisir|sélectionner|kies|selecteer)\b/iu.test(
+          option,
+        )
+      ),
+  );
+  return choices.length >= 2 && choices.every(isFormOfAddress);
+}
+
 /**
  * Whether a label asks for a salutation of any pack ("Anrede", "Titel/Anrede", "Salutation"), or
  * lists forms of address ("Herr / Frau").
@@ -1040,6 +1073,7 @@ export function yourselfReason(
   // The salutation ("Anrede", "Herr/Frau") is the gender by another name: left to the person on
   // every form, never answered from the US answers either.
   if (namesSalutation(label, packs)) return 'sensitive';
+  if (more.field && offersOnlyFormsOfAddress(more.field)) return 'sensitive';
   const pack = jobCountry !== null && Object.hasOwn(packs, jobCountry) ? packs[jobCountry] : null;
   if (pack && names(label, pack.sensitiveQuestions)) return 'sensitive';
   // "When were you born?": the date or place of birth, where the country leaves it to the person.

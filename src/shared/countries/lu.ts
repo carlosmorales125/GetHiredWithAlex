@@ -128,8 +128,8 @@ export const LU_PACK: CountryPack = {
       id: 'salutation',
       labels: {
         fr: ['Civilité', 'Titre de civilité'],
-        de: ['Anrede', 'Briefanrede'],
-        en: ['Salutation'],
+        de: ['Anrede', 'Briefanrede', 'Anredeform', 'Ansprache'],
+        en: ['Salutation', 'Form of address'],
       },
       exact: { fr: ['Monsieur/Madame', 'Madame/Monsieur'], de: ['Herr/Frau'] },
     },

@@ -3,7 +3,7 @@ import type { ResumeForRun } from '@shared/application';
 import type { PersonalData, PersonalItem, PersonalKind } from '@shared/personal';
 import { FORM_LANGUAGE_CODES } from '@shared/languages';
 import { asksPermitStatus, fieldKey, type FieldKey } from '../fill/field-labels';
-import { isSensitiveLabel, namesReservation } from '../fill/yourself';
+import { isFormOfAddress, isSensitiveLabel, namesReservation } from '../fill/yourself';
 import { isNeverKept } from '../harness/guards/private-details';
 import { knownValues } from './known';
 
@@ -231,9 +231,15 @@ function inUnlistedCyrillic(label: string): boolean {
  * sensitive questions (religion, caste, a parent's name) and reservation categories given as an
  * answer are never kept.
  */
+/** A line for someone else's name on the address ("c/o", "Care of", "zu Händen", "z. Hd."). */
+const CARE_OF = /(?<![\p{L}])(?:c\s*\/\s*o|care of|zu händen|z\.\s*hd\.?)(?![\p{L}])/iu;
+
 export function mayKeep(label: string, answer?: string): boolean {
   const key = knownField(label);
   return (
+    !CARE_OF.test(label) &&
+    // A form of address is the gender by another name ("Title": "Mrs.").
+    !(answer !== undefined && isFormOfAddress(answer)) &&
     !(key && KEPT_ELSEWHERE.has(key)) &&
     !(key === null && inUnlistedCyrillic(label)) &&
     !(answer !== undefined && key === null && unknownCyrillicDateOrId(label, answer)) &&

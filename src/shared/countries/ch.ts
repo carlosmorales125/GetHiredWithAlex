@@ -127,16 +127,16 @@ export const CH_PACK: CountryPack = {
       // "Anrede", "Civilité" (Herr, Frau; Monsieur, Madame): the gender by another name.
       id: 'salutation',
       labels: {
-        de: ['Anrede', 'Briefanrede'],
+        de: ['Anrede', 'Briefanrede', 'Anredeform', 'Ansprache'],
         fr: ['Civilité', 'Titre de civilité'],
-        en: ['Salutation'],
+        en: ['Salutation', 'Form of address'],
       },
       exact: { de: ['Herr/Frau'], fr: ['Monsieur/Madame', 'Madame/Monsieur'] },
     },
     {
       id: 'marital-status',
       labels: {
-        de: ['Zivilstand', 'Familienstand', 'Anzahl der Kinder', 'Anzahl Kinder'],
+        de: ['Zivilstand', 'Familienstand', 'Anzahl der Kinder', 'Anzahl Kinder', 'Steuerklasse'],
         fr: ['État civil', 'Situation familiale', "Nombre d'enfants"],
         en: ['Marital Status', 'Civil status', 'Number of Children'],
       },
@@ -258,6 +258,7 @@ export const CH_PACK: CountryPack = {
         fr: ['État de santé', 'Grossesse'],
         en: ['Health status', 'Medical history', 'Pregnancy'],
       },
+      exact: { de: ['Schwanger'] },
     },
     {
       id: 'sexual-orientation',

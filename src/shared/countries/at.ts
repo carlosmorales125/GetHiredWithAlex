@@ -113,13 +113,16 @@ export const AT_PACK: CountryPack = {
     {
       // "Anrede" (Herr, Frau, divers): the gender by another name (`yourselfReason`).
       id: 'salutation',
-      labels: { de: ['Anrede', 'Briefanrede'], en: ['Salutation'] },
+      labels: {
+        de: ['Anrede', 'Briefanrede', 'Anredeform', 'Ansprache'],
+        en: ['Salutation', 'Form of address'],
+      },
       exact: { de: ['Herr/Frau'] },
     },
     {
       id: 'marital-status',
       labels: {
-        de: ['Familienstand', 'Anzahl der Kinder', 'Anzahl Kinder'],
+        de: ['Familienstand', 'Anzahl der Kinder', 'Anzahl Kinder', 'Steuerklasse'],
         en: ['Marital Status', 'Number of Children'],
       },
       exact: { de: ['Kinder'] },
@@ -204,6 +207,7 @@ export const AT_PACK: CountryPack = {
         de: ['Gesundheitszustand', 'Chronische Erkrankungen', 'Schwangerschaft'],
         en: ['Health status', 'Medical history', 'Pregnancy'],
       },
+      exact: { de: ['Schwanger'] },
     },
     {
       id: 'sexual-orientation',

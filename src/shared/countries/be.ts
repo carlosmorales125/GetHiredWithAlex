@@ -169,8 +169,8 @@ export const BE_PACK: CountryPack = {
       labels: {
         nl: ['Aanspreking', 'Aanhef', 'Aanspreektitel', 'Aanspreekvorm'],
         fr: ['Civilité', 'Titre de civilité'],
-        de: ['Anrede', 'Briefanrede'],
-        en: ['Salutation'],
+        de: ['Anrede', 'Briefanrede', 'Anredeform', 'Ansprache'],
+        en: ['Salutation', 'Form of address'],
       },
       exact: {
         nl: [

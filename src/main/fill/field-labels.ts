@@ -1168,8 +1168,15 @@ export function normalizeLabel(label: string): string {
 const UNSPACED = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u;
 const WORD = '\\p{L}\\p{M}\\p{N}';
 
-/** A synonym as a whole-word pattern, made once: labels are compared on every field. */
+/**
+ * A synonym as a whole-word pattern, made once: labels are compared on every field. Page texts
+ * (choices, values) come here too, so the cache is emptied when it reaches `WHOLE_WORDS_CAP`.
+ */
 const wholeWords = new Map<string, RegExp>();
+export const WHOLE_WORDS_CAP = 2_000;
+
+/** How many patterns are cached, for tests. */
+export const wholeWordsCached = () => wholeWords.size;
 
 /** Whether a normalized label holds a normalized synonym. One-letter synonyms must be all of it. */
 export function holds(label: string, synonym: string): boolean {
@@ -1181,6 +1188,7 @@ export function holds(label: string, synonym: string): boolean {
   if (!pattern) {
     const escaped = synonym.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     pattern = new RegExp(`(?<![${WORD}])${escaped}(?![${WORD}])`, 'u');
+    if (wholeWords.size >= WHOLE_WORDS_CAP) wholeWords.clear();
     wholeWords.set(synonym, pattern);
   }
   return pattern.test(label);

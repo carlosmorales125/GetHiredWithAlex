@@ -536,3 +536,31 @@ describe('the Mozambican address (Review Focus 5)', () => {
     expect(labelKey('Distrito', 'pt-PT')).toBe('region');
   });
 });
+
+describe('Angolan and Mozambican ID numbers in an imported resume (final review I1)', () => {
+  const removed = (line: string) => removeForbidden(`Manter\n${line}\nE isto`) === 'Manter\nE isto';
+
+  it('takes out the BI by its shape, and the BI, NUIT and DIRE right after their names', () => {
+    for (const line of [
+      AO_BI,
+      `BI ${AO_BI}`,
+      'Bilhete de Identidade: 004512345 LA 042',
+      'B.I. n.º 123456789012A',
+      'NUIT 400339910',
+      'NUIT: 400 339 910',
+      'DIRE n.º 12AB34567C',
+      'Passaporte n.º N1234567',
+    ])
+      expect(removed(line), line).toBe(true);
+  });
+
+  it('keeps ordinary lines', () => {
+    for (const line of [
+      'Município: Luanda',
+      'Experiência: 2015–2020',
+      'Celular: 923 123 456',
+      'BI: Power BI, Tableau',
+    ])
+      expect(removeForbidden(line), line).toBe(line);
+  });
+});

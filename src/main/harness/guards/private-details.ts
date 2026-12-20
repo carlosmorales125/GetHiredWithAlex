@@ -337,6 +337,14 @@ function beforeForbiddenTail(segment: string): string | null {
   return null;
 }
 
+/**
+ * The short names of an ID that are also ordinary words or abbreviations ("CC" a copy, "BI"
+ * business intelligence, "DIP", "CNI"): as a label, a value of two words or more and no digit
+ * stays ("CC: Maria Silva"); any other value is taken out, as for every ID label.
+ */
+const SHORT_ID_NAME = /^\s*(?:CC|BI|CC\s*\/\s*BI|BI\s*\/\s*CC|DIP|CNI)\s*$/iu;
+const WORDS_ONLY = /^(?!.*\p{Nd})\p{L}[^\n]*?\p{L}[\s,;&/]+\p{L}/u;
+
 /** `forbiddenValue` in one reading of a segment, counting tries in `tried`. */
 function forbiddenIn(segment: string, reading: string, tried: Set<string>): string | null {
   const folded = reading
@@ -354,7 +362,11 @@ function forbiddenIn(segment: string, reading: string, tried: Set<string>): stri
       if (tried.has(label) || !/\p{L}/u.test(label)) continue;
       if (tried.size >= MOST_TRIES) return segment;
       tried.add(label);
-      if (forbiddenLabel(label)) return folded.slice(colon + 1).trim();
+      if (!forbiddenLabel(label)) continue;
+      const value = folded.slice(colon + 1).trim();
+      // "CC: Maria Silva" (a copy) or "BI: Power BI, Tableau" is no ID number: words, no digit.
+      if (SHORT_ID_NAME.test(label) && WORDS_ONLY.test(value)) continue;
+      return value;
     }
   }
   return null;
@@ -404,9 +416,18 @@ function removeForbiddenLines(text: string): string {
         const visible = segment.replace(/\p{Default_Ignorable_Code_Point}/gu, '');
         const dash = DASH_LABEL.exec(segment);
         if (dash && forbiddenLabel(dash[1]!)) return [];
-        // An NRIC, a FIN or a Chinese ID number, by its strong shape, with or without a label.
+        // An NRIC, a FIN, a Chinese ID number, an Angolan BI or a Portuguese Cartão de Cidadão,
+        // by its strong shape, with or without a label; or a number right after the name of a
+        // Portuguese-speaking country's ID or a passport or driving licence ("B.I. n.º 12345678").
         const plain = plainValue(segment);
-        if (holdsNric(plain) || holdsChineseId(plain)) return [];
+        if (
+          holdsNric(plain) ||
+          holdsChineseId(plain) ||
+          AO_BI.test(plain) ||
+          holdsCitizenCard(plain) ||
+          NAMED_LUSOPHONE_ID.test(plain)
+        )
+          return [];
         return [visible, ...readSymbols(segment)].some(
           (reading) => BORN.test(reading) || BIRTH_DATE.test(reading.trim()),
         )
@@ -1876,9 +1897,16 @@ const DOCUMENT_LABEL =
  * Portugal's "CC" (Cartão de Cidadão) and "BI" (Bilhete de Identidade), also the BI of Angola,
  * Mozambique, Guinea-Bissau, and São Tomé and Príncipe, Cape Verde's "CNI" (Cartão Nacional de
  * Identificação) and Mozambique's "DIRE" (a foreigner's residence document), in capitals only:
- * "cc" and "bi" are parts of ordinary text (a copy, "bi-weekly"), "dire" an English word.
+ * "cc" and "bi" are parts of ordinary text (a copy, "bi-weekly"), "dire" an English word. The
+ * abbreviations may be written with dots, as they usually are in Portugal and its former colonies
+ * ("B.I.", "C.C.", "C.N.I."), but not inside a longer dotted one ("M.B.I.").
  */
-const PT_DOCUMENT_CAPS = /(?<![\p{L}\p{N}])(?:CC|BI|CNI|DIRE)(?![\p{L}\p{N}])/u;
+const CAPS_NAME = (letters: string) => `${[...letters].join('(?:\\.\\s?)?')}\\.?`;
+const NOT_AFTER_LETTER = '(?<![\\p{L}\\p{N}])(?<![\\p{L}\\p{N}]\\.)';
+const PT_DOCUMENT_CAPS = new RegExp(
+  `${NOT_AFTER_LETTER}(?:${['CC', 'BI', 'CNI'].map(CAPS_NAME).join('|')}|DIRE)(?![\\p{L}\\p{N}])`,
+  'u',
+);
 
 /**
  * A passport or ID card number next to its name: two capital letters and seven digits (Belarus'
@@ -1963,13 +1991,18 @@ const holdsNamedResidence = (value: string) =>
  * An ID number whose shape no source gives, right after its name (ruling): Cape Verde's CNI, the
  * BI and NIF of Cape Verde, Guinea-Bissau, São Tomé and Príncipe and Timor-Leste, Timor-Leste's
  * voter card, Equatorial Guinea's DIP, and their passports.
- * - The name: "CNI", "BI" and "DIP" in capitals only; "NIF", "Bilhete de Identidade", "Cartão
- *   Nacional de Identificação", "Passaporte", "Pasaporte", "Passeport", "Documento de Identidad
- *   Personal", "Cartão eleitoral", "Cartão de eleitor", "N.º de eleitor", "Voter ID", "Voter
- *   card", "Electoral card".
+ * - The name: "CNI", "BI", "CC", "DIP", "NUIT" and "DIRE" in capitals only, with or without
+ *   dots ("B.I.", "C.C.", "C.N.I.", "D.I.P."); "NIF", "Contribuinte", "NISS", "Utente",
+ *   "Bilhete de Identidade", "Cartão de Cidadão", "Cartão Nacional de Identificação",
+ *   "Passaporte", "Pasaporte", "Passeport", "Passport", "Documento de Identidad Personal",
+ *   "Cartão eleitoral", "Cartão de eleitor", "N.º de eleitor", "Voter ID", "Voter card",
+ *   "Electoral card", and a driving licence ("Carta de condução", "Licença de condução",
+ *   "Licencia", "Permiso" or "Carné de conducir", "Permis de conduire", "Driving licence",
+ *   "Driver's license").
  * - Then maybe a number word: "n.º", "nº", "n°" (read as "n.o" and "no", `plainValue`),
  *   "número", "numéro", "number".
- * - Then maybe ":", "#", "-" or ".", and maybe "é", "es" or "est" (is).
+ * - Then maybe ":", "#", "-" or ".", and maybe "é", "es" or "est" (is), with "o", "a", "el" or
+ *   "le" ("O meu B.I. é o 12345678").
  * - Then a code of six to fifteen capital letters and digits, six of them digits at least ("BI
  *   n.º 123456", "O meu BI é 1234567", "Mon DIP est 1234567", "CNI-1234567", "Passeport n°
  *   12AB34567").
@@ -1978,8 +2011,10 @@ const holdsNamedResidence = (value: string) =>
  * refusing too much is the safe direction (security fix).
  */
 const NUMBER_WORD = '(?:[Nn]\\.?\\s?[º°o]\\.?|[Nn][úu]mero|[Nn]um[ée]ro|[Nn]umber)';
+const DRIVING_LICENCE =
+  "[Cc]arta de condu[çc][ãa]o|[Ll]icen[çc]a de condu[çc][ãa]o|[Ll]icencia de conducir|[Pp]ermiso de conducir|[Cc]arn[eé] de conducir|[Pp]ermis de conduire|[Dd]riving [Ll]icen[cs]e|[Dd]river(?:['’]?s)? [Ll]icen[cs]e";
 const NAMED_LUSOPHONE_ID = new RegExp(
-  `(?:(?<![\\p{L}\\p{N}])(?:CNI|BI|DIP)|(?<![\\p{L}\\p{N}])(?:[Nn][Ii][Ff]|[Bb]ilhete de [Ii]dentidade|[Cc]art[ãa]o [Nn]acional de [Ii]dentifica[çc][ãa]o|[Pp]assaporte|[Pp]asaporte|[Pp]asseport|[Vv]oter (?:ID|[Cc]ard)|[Ee]lectoral [Cc]ard|[Dd]ocumento de [Ii]dentidad [Pp]ersonal|[Cc]art[ãa]o (?:de )?[Ee]leitor(?:al)?|${NUMBER_WORD} de [Ee]leitor))(?![\\p{L}\\p{N}])\\s*(?:${NUMBER_WORD}\\s*)?[:：#.-]?\\s*(?:(?:é|es|est)\\s+)?${RESIDENCE_NUMBER.source}`,
+  `(?:${NOT_AFTER_LETTER}(?:${['CNI', 'BI', 'CC', 'DIP'].map(CAPS_NAME).join('|')}|NUIT|DIRE)|(?<![\\p{L}\\p{N}])(?:[Nn][Ii][Ff]|[Cc]ontribuinte|[Nn][Ii][Ss][Ss]|[Uu]tente|[Bb]ilhete de [Ii]dentidade|[Cc]art[ãa]o de [Cc]idad[ãa]o|[Cc]art[ãa]o [Nn]acional de [Ii]dentifica[çc][ãa]o|[Pp]assaporte|[Pp]asaporte|[Pp]asseport|[Pp]assport|[Vv]oter (?:ID|[Cc]ard)|[Ee]lectoral [Cc]ard|[Dd]ocumento de [Ii]dentidad [Pp]ersonal|[Cc]art[ãa]o (?:de )?[Ee]leitor(?:al)?|${NUMBER_WORD} de [Ee]leitor|${DRIVING_LICENCE}))(?![\\p{L}\\p{N}])\\s*(?:${NUMBER_WORD}\\s*)?[:：#.-]?\\s*(?:(?:é|es|est)\\s+(?:(?:o|a|el|le)\\s+)?)?${RESIDENCE_NUMBER.source}`,
   'u',
 );
 

@@ -6,10 +6,20 @@ import { resumeConventions } from '@shared/countries/resume';
 import type { LanguageCode } from '@shared/languages';
 import type { PersonalItem } from '@shared/personal';
 import { labelKey } from '../../src/main/fill/field-labels';
-import { mayPlace, resolveField, type FormField, type Profile } from '../../src/main/fill/resolve';
+import {
+  mayPlace,
+  resolveField,
+  unusableAnswer,
+  type FormField,
+  type Profile,
+} from '../../src/main/fill/resolve';
 import { isSensitiveLabel, yourselfReason } from '../../src/main/fill/yourself';
 import { checkFill } from '../../src/main/harness/guards/fill';
-import { isNeverKept, removeForbidden } from '../../src/main/harness/guards/private-details';
+import {
+  hideDetails,
+  isNeverKept,
+  removeForbidden,
+} from '../../src/main/harness/guards/private-details';
 import { mayKeep } from '../../src/main/personal/draft';
 import { commonFields, fullProfile, item } from '../fixtures/forms/common-fields';
 
@@ -716,5 +726,176 @@ describe("Portugal's phone let-offs never weaken another country's ID (rulings)"
     for (const id of Object.values(ids))
       for (const countries of [[], ['US'], ['DE']])
         expect(never(id, 'Telefone', countries), `${id} ${countries.join()}`).toBe(true);
+  });
+});
+
+// ── Final review: I1, I2 and I3 ─────────────────────────────────────────────────────────────
+
+describe('ID numbers in an imported resume (final review I1)', () => {
+  it('takes out a line holding a Portuguese-speaking ID number, by its shape or right after its name', () => {
+    for (const line of [
+      'B.I. n.º 12345678',
+      'BI 12345678',
+      'BI: 12345678',
+      `NIF ${NIFS[0]}`,
+      'NIF n.º 123456780',
+      'Contribuinte n.º 123456780',
+      'Contribuinte 123456780',
+      'CC 12345678',
+      'C.C. n.º 12345678',
+      `CC: ${CC}`,
+      CC,
+      `Cartão de Cidadão n.º ${CC}`,
+      'CNI-1234567',
+      'C.N.I. 1234567',
+      'DIP 1234567',
+      'D.I.P. 1234567',
+      'NUIT 400339910',
+      'NISS 12345678901',
+      'Utente 123456789',
+      'N.º de utente: 123456789',
+      'DIRE 12AB34567C',
+      'Passaporte n.º J123456',
+      'Pasaporte P1234567',
+      'Passeport n° 12AB34567',
+      'Passport C1234567',
+      'Passport no. C123456',
+      'BI 004512345LA042',
+      'Bilhete de Identidade n.º 004512345LA042',
+      '004512345LA042',
+      'Nacionalidade: angolana, 004512345 LA 042',
+    ])
+      expect(removed(line), line).toBe(true);
+  });
+
+  it('takes out the ID lines of a "Dados pessoais" block, and keeps the rest', () => {
+    const cv = [
+      'Maria Silva',
+      'Analista de dados',
+      'Dados pessoais',
+      'B.I. n.º 12345678',
+      `NIF ${NIFS[0]}`,
+      'Contribuinte n.º 123456780',
+      'Localidade: Lisboa',
+      'Experiência: 2015–2020',
+    ].join('\n');
+    expect(removeForbidden(cv)).toBe(
+      [
+        'Maria Silva',
+        'Analista de dados',
+        'Dados pessoais',
+        'Localidade: Lisboa',
+        'Experiência: 2015–2020',
+      ].join('\n'),
+    );
+  });
+
+  it("never takes such a number as the resume's phone", () => {
+    const without = [
+      'Maria Silva',
+      'Dados pessoais',
+      'B.I. n.º 12345678',
+      'NIF 123456789',
+      'BI 004512345LA042',
+    ];
+    for (const lines of [without, [...without.slice(0, 2), 'NUIT 400339910', 'CC 12345678']]) {
+      const { text, details } = hideDetails(removeForbidden(lines.join('\n')));
+      expect(details.phone, lines.join()).toBe('');
+      for (const id of ['12345678', '123456789', '004512345LA042', '400339910'])
+        expect(text, id).not.toContain(id);
+    }
+    const { details } = hideDetails(
+      removeForbidden(['Maria Silva', 'B.I. n.º 12345678', 'Telemóvel: 912 345 678'].join('\n')),
+    );
+    expect(details.phone).toBe('912 345 678');
+  });
+
+  it('keeps ordinary lines, also with these names but no number right after them', () => {
+    for (const line of [
+      'CC: Maria Silva',
+      'Gestão de NIF de clientes',
+      'Experiência: 2015–2020',
+      'Built BI dashboards for 250000 users',
+      'Passport photo attached',
+      'Carta de condução: categoria B',
+      'Telemóvel: 912 345 678',
+      'Utente satisfeito em 98% dos casos',
+    ])
+      expect(removeForbidden(line), line).toBe(line);
+  });
+});
+
+describe('the dotted names B.I., C.C., C.N.I. and D.I.P. (final review I2)', () => {
+  const probes = [
+    'B.I. n.º 12345678',
+    'B.I.: 12345678',
+    'portador do B.I. n.º 12345678, emitido em Lisboa',
+    'O meu B.I. é o 12345678',
+    'C.C. n.º 12345678',
+    'C.N.I. 1234567',
+    'D.I.P. 1234567',
+  ];
+
+  it('never keeps the number after them', () => {
+    for (const answer of probes)
+      for (const countries of [[], ['PT'], ['AO'], ['CV'], ['GQ']])
+        expect(never(answer, 'Observações', countries), `${answer} ${countries.join()}`).toBe(true);
+  });
+
+  it('never saves them with "Use and save"', () => {
+    for (const answer of probes) {
+      expect(unusableAnswer('Observações', answer), answer).toBe(true);
+      expect(mayKeep(answer), answer).toBe(false);
+    }
+  });
+
+  it('keeps dotted letters inside other abbreviations, and the names without a number', () => {
+    for (const answer of ['M.B.I. 2019', 'B.I. e análise de dados', 'C.C. Maria Silva'])
+      expect(never(answer), answer).toBe(false);
+  });
+});
+
+describe('passport and driving licence numbers in English and other languages (final review I3)', () => {
+  it('never keeps a passport number right after "Passport"', () => {
+    for (const answer of [
+      'Passport: 1234567',
+      'Passport number 1234567',
+      'Passport number: C123456',
+      'Passport no. C123456',
+      'Passport n.º C123456',
+    ])
+      for (const countries of [[], ['GQ'], ['TL'], ['US']])
+        expect(never(answer, 'Anything', countries), `${answer} ${countries.join()}`).toBe(true);
+  });
+
+  it('never keeps a driving licence number right after its name', () => {
+    for (const answer of [
+      'Carta de condução n.º 1234567',
+      'Carta de conducao: 1234567',
+      'Licença de condução n.º 1234567',
+      'Licencia de conducir: 1234567',
+      'Permiso de conducir n.º 1234567',
+      'Carné de conducir 12345678',
+      'Permis de conduire n° 123456789012',
+      'Driving licence: DL1234567',
+      'Driving license number 1234567',
+      "Driver's license: D1234567",
+      'Driver’s license no. 1234567',
+    ])
+      expect(never(answer), answer).toBe(true);
+    expect(removed('Carta de condução n.º 1234567')).toBe(true);
+    expect(removed("Driver's license: D1234567")).toBe(true);
+  });
+
+  it('keeps them without a number right after the name', () => {
+    for (const answer of [
+      'Passport photo attached',
+      'Passport valid, renewed in 2024',
+      'Carta de condução: categoria B, desde 2010',
+      "Driver's license: Class C",
+      'Driving licence, own car; 1234567 km driven',
+      'Permis de conduire B',
+    ])
+      expect(never(answer), answer).toBe(false);
   });
 });

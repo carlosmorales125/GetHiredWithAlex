@@ -54,7 +54,7 @@ interface Options {
   /** The base resumes that are ready, the default one first, without contact details. */
   resumes: () => ResumeForRun[];
   /** The language to write the documents for this job in. */
-  languageFor: (job: Job) => string;
+  languageFor: (job: Job, jobId: string) => string;
   /** The job's country, from the job and the documents' language. Null when Alex can't tell. */
   countryOf?: (jobId: string, language: string) => CountryCode | null;
   /** The user's letter styles, the default, and how to choose one. */
@@ -245,7 +245,7 @@ export class ApplicationService {
       status: 'waiting' satisfies ApplicationStatus,
       resumeId: null,
       fitsJson: '[]',
-      language: this.options.languageFor(job),
+      language: this.options.languageFor(job, jobId),
       answerJson: null,
     };
     const id = existing?.id ?? randomUUID();

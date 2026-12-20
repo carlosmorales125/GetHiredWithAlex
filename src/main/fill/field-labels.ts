@@ -1063,6 +1063,13 @@ const nl: Labels = {
   veteran: ['veteraan', 'veteranenstatus'],
 };
 
+/**
+ * Words the two Portuguese read differently: "apelido" is the family name in Portugal and a
+ * nickname in Brazil; "distrito" is Portugal's region and a Brazilian district. With the job's
+ * country unknown, a label holding one is asked (`labelLanguage`), never filled.
+ */
+export const PORTUGUESE_FALSE_FRIENDS = ['apelido', 'distrito'] as const;
+
 export const FIELD_LABELS: Record<FormLanguage, Labels> = {
   en,
   es,

@@ -4,9 +4,11 @@ import {
   PSEUDO_RTL,
   directionOf,
   fallbackChain,
+  formLanguageOf,
   intlLocale,
   languageForModel,
   matchLanguage,
+  portugueseFor,
   resolveUiLanguage,
   type LanguageCode,
 } from '@shared/languages';
@@ -91,5 +93,50 @@ describe('languageForModel', () => {
     ['xx', 'xx'],
   ])('names %s', (code, named) => {
     expect(languageForModel(code)).toBe(named);
+  });
+});
+
+describe('which Portuguese a job is in', () => {
+  it.each([
+    ['pt', 'PT', 'pt-PT'],
+    ['pt-BR', 'PT', 'pt-PT'],
+    ['pt-AO', 'AO', 'pt-PT'],
+    ['pt-BR', 'MZ', 'pt-PT'],
+    ['pt', 'GQ', 'pt-PT'],
+    ['pt-PT', 'BR', 'pt-BR'],
+    ['pt', 'BR', 'pt-BR'],
+    ['pt', null, 'pt-BR'],
+    ['pt-BR', null, 'pt-BR'],
+    ['pt-MZ', null, 'pt-PT'],
+    ['pt-PT', null, 'pt-PT'],
+    ['pt', 'US', 'pt-BR'],
+    ['es', 'PT', null],
+    ['', 'PT', null],
+    ['pt_BR', null, null],
+  ] as const)('reads %s for a job in %s as %s', (tag, country, variety) => {
+    expect(portugueseFor(tag, country)).toBe(variety);
+  });
+});
+
+describe('the language of a form', () => {
+  it.each([
+    ['pt', 'AO', 'pt-PT'],
+    ['pt-BR', 'PT', 'pt-PT'],
+    ['pt-PT', 'BR', 'pt-BR'],
+    ['pt', null, 'pt-BR'],
+    ['pt-MZ', null, 'pt-PT'],
+    ['es-GQ', 'GQ', 'es'],
+    ['xx', null, null],
+    ['', null, null],
+    ['en', 'US', 'en'],
+    ['de-AT', 'AT', 'de'],
+    ['zh-Hans', 'CN', 'zh-Hans'],
+    ['zh-CN', 'CN', 'zh-Hans'],
+    ['zh-TW', null, null],
+    ['arz', 'EG', 'arz'],
+    // Documents and forms in Egypt are in Modern Standard Arabic: a regional tag is no dialect.
+    ['ar-EG', 'EG', 'ar'],
+  ] as const)('reads %s for a job in %s as %s', (tag, country, language) => {
+    expect(formLanguageOf(tag, country)).toBe(language);
   });
 });

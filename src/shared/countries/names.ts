@@ -49,6 +49,8 @@ const SHORT_FORMS: Record<string, CountryCode> = {
   osterreich: 'AT',
   vietnam: 'VN',
   'viet nam': 'VN',
+  'east timor': 'TL',
+  'timor leste': 'TL',
 };
 
 const simplify = (text: string) =>

@@ -1,3 +1,6 @@
+import type { CountryCode } from './countries/schema';
+import { LANGUAGE_COUNTRIES } from './countries/targets';
+
 interface Language {
   readonly code: string;
   /** The language's own name, shown in pickers. Never translated. */
@@ -90,6 +93,47 @@ function matchOne(tag: string): LanguageCode | undefined {
     default:
       return LANGUAGE_CODES.find((code) => code === language);
   }
+}
+
+/**
+ * Which Portuguese a job's form and documents are in. The job's country decides: Brazil's is
+ * Brazilian Portuguese, and the other countries where Portuguese is official (Portugal, Angola,
+ * Mozambique...) write European Portuguese, whatever the posting's tag says. Elsewhere, or with the
+ * country unknown, the tag's region decides: a bare `pt` is Brazilian, `pt-MZ` European. Null when
+ * the tag isn't Portuguese.
+ */
+export function portugueseFor(tag: string, country: CountryCode | null): 'pt-BR' | 'pt-PT' | null {
+  let locale: Intl.Locale;
+  try {
+    locale = new Intl.Locale(tag);
+  } catch {
+    return null;
+  }
+  if (locale.language !== 'pt') return null;
+  if (country === 'BR') return 'pt-BR';
+  if (country !== null && LANGUAGE_COUNTRIES['pt-PT'].includes(country)) return 'pt-PT';
+  return locale.region === undefined || locale.region === 'BR' ? 'pt-BR' : 'pt-PT';
+}
+
+/**
+ * The language a job's form and documents are in, as one of Alex's 18: from the posting's tag
+ * (`es-GQ` is `es`), with the job's country choosing the Portuguese. A regional tag is never a
+ * dialect: `ar-EG` is Modern Standard Arabic (`ar`), only `arz` itself is `arz`. Null when the tag
+ * isn't a language Alex has, such as `zh-TW`.
+ */
+export function formLanguageOf(tag: string, country: CountryCode | null): LanguageCode | null {
+  const portuguese = portugueseFor(tag, country);
+  if (portuguese) return portuguese;
+  const exact = LANGUAGE_CODES.find((code) => code.toLowerCase() === tag.toLowerCase());
+  if (exact) return exact;
+  let locale: Intl.Locale;
+  try {
+    locale = new Intl.Locale(tag);
+  } catch {
+    return null;
+  }
+  if (locale.language === 'zh') return locale.maximize().script === 'Hans' ? 'zh-Hans' : null;
+  return LANGUAGE_CODES.find((code) => code === locale.language) ?? null;
 }
 
 /** Picks the interface language from the languages set in the operating system. */

@@ -908,6 +908,54 @@ const CITIES: Record<CountryCode, string[]> = {
     'Zeeland',
     'Flevoland',
   ],
+  // The countries where Portuguese is official, and Equatorial Guinea. "Beira" is Mozambique's
+  // city only as the whole location (WHOLE_LOCATION_ONLY) or beside Sofala or the country's name;
+  // Portugal's old provinces ("Beira Interior") are longer names, read first. Names shared with
+  // other places ("Santiago", "Gaza", the islands "Sal" and "Fogo", "Bata") are AMBIGUOUS_PLACES.
+  PT: [
+    'Lisboa',
+    'Lisbon',
+    'Porto',
+    'Oporto',
+    'Braga',
+    'Coimbra',
+    'Faro',
+    'Aveiro',
+    'Setúbal',
+    'Setubal',
+    'Évora',
+    'Evora',
+    'Leiria',
+    'Guimarães',
+    'Guimaraes',
+    'Vila Nova de Gaia',
+    'Matosinhos',
+    'Amadora',
+    'Sintra',
+    'Cascais',
+    'Oeiras',
+    'Almada',
+    'Funchal',
+    'Madeira',
+    'Ponta Delgada',
+    'Angra do Heroísmo',
+    'Angra do Heroismo',
+    'Açores',
+    'Acores',
+    'Azores',
+    'Algarve',
+    'Beira Alta',
+    'Beira Baixa',
+    'Beira Interior',
+    'Beira Litoral',
+  ],
+  AO: ['Luanda', 'Huambo', 'Benguela', 'Lobito', 'Lubango', 'Cabinda', 'Malanje', 'Soyo'],
+  MZ: ['Maputo', 'Matola', 'Beira', 'Nampula', 'Quelimane', 'Chimoio', 'Nacala', 'Lichinga'],
+  CV: ['Praia', 'Mindelo', 'Espargos', 'Assomada'],
+  GW: ['Bissau', 'Bafatá', 'Bafata', 'Gabú', 'Gabu'],
+  ST: ['São Tomé', 'Sao Tome'],
+  TL: ['Dili', 'Díli', 'Baucau', 'Maliana'],
+  GQ: ['Malabo', 'Ebebiyín', 'Ebebiyin', 'Mongomo'],
 };
 
 /**
@@ -973,6 +1021,9 @@ const WORLD_TLDS = new Set([
   'sh',
   'gg',
   'to',
+  // Equatorial Guinea's and São Tomé's, sold as vanity domains.
+  'gq',
+  'st',
 ]);
 
 /** The 50 US states and DC. Territories and freely associated states (MH, PW, FM...) are left out. */
@@ -1144,7 +1195,27 @@ const LUXEMBOURG_PROVINCE =
   /(?:\b(?:province|provincie)\b.*\bluxemb(?:ourg|urg)\b|\bluxemb(?:ourg|urg)\b.*\b(?:province|provincie)\b)/;
 
 /** Short names that mean a city only as the whole location, not inside a phrase ("Remote (Solo)"). */
-const WHOLE_LOCATION_ONLY = new Set(['hcm', 'bsd', 'solo']);
+const WHOLE_LOCATION_ONLY = new Set(['hcm', 'bsd', 'solo', 'beira']);
+
+/**
+ * Names several places share, which give no country on their own: they count only through their
+ * country or another place beside them ("Santiago, Cabo Verde", "Gaza, Maputo"). Cape Verde's
+ * islands ("Sal", "Fogo") and Mozambique's province of Gaza come from the bundled region names.
+ */
+const AMBIGUOUS_PLACES = new Set(
+  [
+    'santiago',
+    'gaza',
+    'são vicente',
+    'sao vicente',
+    'timor',
+    'sal',
+    'maio',
+    'fogo',
+    'brava',
+    'bata',
+  ].map((name) => normalize(name)),
+);
 
 /** Words that say how a job is worked, not where. */
 const WORK_MODE = /\b(remote|hybrid|on site|onsite|anywhere|worldwide|work from home|wfh)\b/g;
@@ -1167,7 +1238,7 @@ function regionLookup(): Lookup {
   const listed = new Map<string, Set<CountryCode>>();
   const add = (name: string, country: CountryCode, city = false) => {
     const key = normalize(name);
-    if (SHARED_WITH_INDIA.has(key)) return;
+    if (SHARED_WITH_INDIA.has(key) || AMBIGUOUS_PLACES.has(key)) return;
     if (key.length < 3 && !UNSPACED.test(key)) return;
     if (key.length < 2) return;
     (found.get(key) ?? found.set(key, new Set()).get(key)!).add(country);
@@ -1453,13 +1524,17 @@ export function jobCountryOf(input: JobCountryInput): CountryCode | null {
 interface JobCountryInput {
   location: string;
   url: string;
-  formLanguage: LanguageCode;
+  /** The posting's language tag as given, such as "pt" or "pt-BR". */
+  formLanguage: string;
   home: CountryCode | null;
 }
 
 /** The country of a location with no Ukrainian or disputed place in it. */
 function placeOf(input: JobCountryInput): CountryCode | null {
-  const countries = LANGUAGE_COUNTRIES[input.formLanguage] ?? [];
+  // A tag as given: a bare "pt" or "pt-AO" is no key of the table, so it names no single country.
+  const countries = Object.hasOwn(LANGUAGE_COUNTRIES, input.formLanguage)
+    ? LANGUAGE_COUNTRIES[input.formLanguage as LanguageCode]
+    : [];
   const brazilHint =
     fromHost(input.url) === 'BR' || (countries.length === 1 && countries[0] === 'BR');
   const indonesiaHint =

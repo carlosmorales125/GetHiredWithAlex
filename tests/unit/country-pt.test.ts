@@ -511,6 +511,30 @@ describe('Portuguese ID numbers against ordinary numbers (Review Focus 3)', () =
     expect(never('NIF 213 456 702', 'Telefone', ['PT'])).toBe(true);
   });
 
+  it('refuses a bare valid NIF in a Portuguese phone field, and lets a landline written like a phone off (ruling)', () => {
+    // 213456702 passes the NIF check: bare, it may be the person's NIF.
+    for (const answer of ['213456702', 'NIF 213456702'])
+      for (const question of ['Telefone', 'Telemóvel'])
+        expect(never(answer, question, ['PT']), `${answer} ${question}`).toBe(true);
+    for (const answer of [
+      '213 456 702',
+      '21 345 6702',
+      '+351 213 456 702',
+      '+351213456702',
+      '00351 213 456 702',
+    ])
+      expect(never(answer, 'Telefone', ['PT']), answer).toBe(false);
+    // The person's own saved phone is theirs, however it is written.
+    expect(isNeverKept('Telefone', '213456702', { countries: ['PT'], phones: ['213456702'] })).toBe(
+      false,
+    );
+    expect(
+      isNeverKept('Telefone', '213456702', { countries: ['PT'], phones: ['+351 213 456 702'] }),
+    ).toBe(false);
+    // A mobile is never a NIF: bare is fine.
+    expect(never('912345678', 'Telemóvel', ['PT'])).toBe(false);
+  });
+
   it('never refuses random Portuguese phones in a Portuguese phone field, nor after +351 anywhere', () => {
     let seed = 20261219;
     const random = () => {
@@ -526,7 +550,9 @@ describe('Portuguese ID numbers against ordinary numbers (Review Focus 3)', () =
       const grouped = `${nine.slice(0, 3)} ${nine.slice(3, 6)} ${nine.slice(6)}`;
       for (const [answer, question] of [
         [grouped, 'Telefone'],
-        [nine, 'Telemóvel'],
+        // Bare, only a mobile: a bare landline may be a NIF (the ruling's test above).
+        [start.startsWith('9') ? nine : grouped, 'Telemóvel'],
+        [`${nine.slice(0, 2)} ${nine.slice(2, 5)} ${nine.slice(5)}`, 'Telefone'],
         [`+351 ${grouped}`, 'Telefone'],
         [`+351 ${grouped}`, 'Anything'],
         [`+351${nine}`, 'Anything'],

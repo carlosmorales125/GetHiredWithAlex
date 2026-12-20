@@ -964,10 +964,18 @@ const NEIGHBOUR_SHAPES = {
  * eleven passes its check (sources in `pt.ts`).
  */
 const PT_SHAPES = {
-  pt: [/^351(?:9[1236]\d{7}|2\d{8})$/, /^(?:9[1236]\d{7}|2\d{8})$/],
+  // At home also dialled with 00351, the international prefix.
+  pt: [/^351(?:9[1236]\d{7}|2\d{8})$/, /^(?:00351)?(?:9[1236]\d{7}|2\d{8})$/],
 } satisfies Record<string, [RegExp, RegExp]>;
+/**
+ * Whether a phone field's answer is nine bare digits that pass the NIF check: a person's NIF as
+ * likely as a landline, so never let off as a phone. Written like a phone (after +351 or 00351,
+ * or in groups: "213 456 702", "21 345 6702"), it is the phone. Mobiles are never NIFs.
+ */
+const bareNif = (run: Run, text: string) => /^\d{9}$/.test(text) && nif(run.digits);
+
 /** A Portuguese mobile, with or without 351. */
-const PT_MOBILE = /^(?:351)?9[1236]\d{7}$/;
+const PT_MOBILE = /^(?:00351|351)?9[1236]\d{7}$/;
 
 /**
  * The phones a number right after "+" may be: each country's international form only. A form with
@@ -1163,7 +1171,8 @@ function ownCountryPhone(
       // ID too ("Telefone ou NIF").
       !(
         country === COUNTRY_PHONES.PT &&
-        (namesAnId(question) || (!PT_MOBILE.test(run.digits) && wholeIdOfAnotherPack(run, value)))
+        (namesAnId(question) ||
+          (!PT_MOBILE.test(run.digits) && (wholeIdOfAnotherPack(run, value) || bareNif(run, text))))
       ),
   );
 }

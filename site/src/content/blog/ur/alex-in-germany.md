@@ -1,7 +1,7 @@
 ---
 title: Alex اب جرمنی میں نوکری کی درخواستوں کے لیے کام کرتی ہے
 description: 'Alex اب جرمن فارم جرمن یا انگریزی میں بھرتی ہے: Vorname، Name، گلی اور مکان نمبر الگ الگ۔ Steuer-ID، IBAN اور Anrede آپ ہی کے پاس رہتے ہیں۔'
-date: 2026-12-20
+date: 2026-12-19
 author: Quanhex
 tags:
   - رازداری
@@ -10,7 +10,7 @@ translationKey: alex-in-germany
 translatedFrom:
   language: en
   hash: f4147a156c33b197
-draft: true
+draft: false
 ---
 
 Alex پہلے ہی آپ کا سی وی (Lebenslauf) اور کور لیٹر (Anschreiben) جرمن میں لکھ سکتی تھی، لیکن جرمن درخواست فارم بھرنا ایک الگ بات تھی۔ جرمن فارم آپ کا نام "Vorname" اور صرف "Name" میں بانٹ دیتے ہیں، جس کا مطلب خاندانی نام ہے۔ وہ اکثر گلی اور مکان نمبر دو خانوں میں مانگتے ہیں، یا ایک ہی خانے میں۔ اور بہت سے فارم ایسی باتیں پوچھتے ہیں جو امریکی فارم کبھی نہیں پوچھتا: آپ کا Anrede (Herr یا Frau)، تاریخِ پیدائش، قومیت، Familienstand، Konfession اور Steuer-ID۔

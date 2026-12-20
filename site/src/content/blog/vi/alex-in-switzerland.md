@@ -1,7 +1,7 @@
 ---
 title: 'Alex nay hỗ trợ hồ sơ xin việc tại Thụy Sĩ'
 description: 'Alex nay điền biểu mẫu xin việc tại Thụy Sĩ. Tên và địa chỉ vào đúng ô; “Civilité” và “Numéro AVS” vẫn do bạn tự điền.'
-date: 2026-12-20
+date: 2026-12-19
 author: Quanhex
 tags:
   - quyền riêng tư
@@ -10,7 +10,7 @@ translationKey: alex-in-switzerland
 translatedFrom:
   language: en
   hash: 83c217ab971cb483
-draft: true
+draft: false
 ---
 
 Biểu mẫu ở Thụy Sĩ có bằng tiếng Đức, tiếng Pháp và đôi khi tiếng Anh, mỗi thứ tiếng có những từ riêng: Vorname, Name, PLZ và Ort trong tiếng Đức; Prénom, Nom, NPA và Localité trong tiếng Pháp. Chúng còn hỏi những điều mà biểu mẫu ở Mỹ không bao giờ hỏi: Anrede hoặc Civilité, Zivilstand hoặc état civil, quốc tịch, loại giấy phép cư trú và số AHV hoặc AVS của bạn.

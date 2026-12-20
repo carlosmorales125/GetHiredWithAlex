@@ -1,7 +1,7 @@
 ---
 title: Alex अब बेल्जियम में नौकरी आवेदनों के लिए काम करता है
 description: Alex अब बेल्जियम में नौकरी के फ़ॉर्म भरता है। आपका नाम और पता सही फ़ील्ड में जाते हैं; “Aanhef” और “Rijksregisternummer” आपके पास ही रहते हैं।
-date: 2026-12-20
+date: 2026-12-19
 author: Quanhex
 tags:
   - निजता
@@ -10,7 +10,7 @@ translationKey: alex-in-belgium
 translatedFrom:
   language: en
   hash: a2fd1b2c71f6e664
-draft: true
+draft: false
 ---
 
 बेल्जियम के फ़ॉर्म फ़्लैंडर्स में ज़्यादातर डच में, वालोनिया में फ़्रेंच में और ब्रसेल्स में इन दोनों में से किसी एक में होते हैं, कभी-कभी जर्मन या अंग्रेज़ी में भी, और हर भाषा के अपने शब्द हैं: Voornaam, Achternaam, Postcode और Woonplaats, या Prénom, Nom और Code postal। ये फ़ॉर्म aanhef या civilité, burgerlijke staat, आपकी राष्ट्रीयता, verblijfsvergunning और rijksregisternummer भी पूछते हैं।

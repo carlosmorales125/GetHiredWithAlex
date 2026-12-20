@@ -1,7 +1,7 @@
 ---
 title: 'يعمل Alex الآن مع طلبات التوظيف في سويسرا'
 description: 'يملأ Alex الآن نماذج التوظيف في سويسرا. يذهب اسمك وعنوانك إلى الحقول الصحيحة، ويبقى «Civilité» و«Numéro AVS» معك.'
-date: 2026-12-20
+date: 2026-12-19
 author: Quanhex
 tags:
   - الخصوصية
@@ -10,7 +10,7 @@ translationKey: alex-in-switzerland
 translatedFrom:
   language: en
   hash: 83c217ab971cb483
-draft: true
+draft: false
 ---
 
 تأتي النماذج السويسرية بالألمانية والفرنسية، وأحيانًا بالإنجليزية، ولكل لغة مفرداتها: Vorname وName وPLZ وOrt بالألمانية، وPrénom وNom وNPA وLocalité بالفرنسية. وتسأل أيضًا عمّا لا يسأل عنه نموذج أمريكي أبدًا: Anrede أو Civilité، وZivilstand أو état civil، وجنسيتك، وتصريح إقامتك، ورقم AHV أو AVS الخاص بك.

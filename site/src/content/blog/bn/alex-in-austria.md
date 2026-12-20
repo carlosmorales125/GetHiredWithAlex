@@ -1,7 +1,7 @@
 ---
 title: 'Alex এখন অস্ট্রিয়ার চাকরির আবেদনে কাজ করে'
 description: 'Alex এখন অস্ট্রিয়ার চাকরির ফর্ম পূরণ করে। নাম ও ঠিকানা ঠিক ঘরে বসে; আপনার “Anrede” আর “SV-Nummer” থাকে আপনার হাতেই।'
-date: 2026-12-20
+date: 2026-12-19
 author: Quanhex
 tags:
   - গোপনীয়তা
@@ -10,7 +10,7 @@ translationKey: alex-in-austria
 translatedFrom:
   language: en
   hash: 786853a5f9ffe6d5
-draft: true
+draft: false
 ---
 
 অস্ট্রিয়ার আবেদন ফর্ম জার্মান ভাষায়, আর সেগুলোর নিজস্ব শব্দ আছে: Vorname ও Nachname, PLZ ও Ort, সঙ্গে এমন সব প্রশ্ন যা মার্কিন ফর্মে কখনো থাকে না, যেমন আপনার Anrede, Staatsbürgerschaft, Religionsbekenntnis বা SV-Nummer।

@@ -1,7 +1,7 @@
 ---
 title: Alex теперь работает с откликами на вакансии в Германии
 description: 'Alex заполняет немецкие формы на немецком или английском: Vorname, Name, улицу и номер дома отдельно. Steuer-ID, IBAN и Anrede остаются вам.'
-date: 2026-12-20
+date: 2026-12-19
 author: Quanhex
 tags:
   - конфиденциальность
@@ -10,7 +10,7 @@ translationKey: alex-in-germany
 translatedFrom:
   language: en
   hash: f4147a156c33b197
-draft: true
+draft: false
 ---
 
 Alex уже умел писать ваше резюме (Lebenslauf) и сопроводительное письмо (Anschreiben) по-немецки, но заполнить немецкую форму отклика было другим делом. Немецкие формы делят ваше имя на «Vorname» и просто «Name», что означает фамилию. Улицу и номер дома они часто просят в двух полях или в одном. А многие спрашивают то, чего американская форма никогда не спросит: ваше Anrede (Herr или Frau), дату рождения, гражданство, Familienstand, Konfession и Steuer-ID.

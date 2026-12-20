@@ -1,7 +1,7 @@
 ---
 title: Alex がルクセンブルクの求人応募に対応しました
 description: Alex がルクセンブルクの応募フォームに入力できるようになりました。氏名と住所は正しい欄へ。「Civilité」、「Matricule」はご自身で入力します。
-date: 2026-12-20
+date: 2026-12-19
 author: Quanhex
 tags:
   - プライバシー
@@ -10,7 +10,7 @@ translationKey: alex-in-luxembourg
 translatedFrom:
   language: en
   hash: 4a013b2dd4e1a5b6
-draft: true
+draft: false
 ---
 
 ルクセンブルクのフォームはフランス語かドイツ語で、英語も多く、米国のフォームにはまずない質問をします。civilité や Anrede、état civil、国籍、titre de séjour、matricule などです。

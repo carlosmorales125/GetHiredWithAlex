@@ -1,7 +1,7 @@
 ---
 title: Alex kini berfungsi untuk lamaran di Austria
 description: Alex kini mengisi formulir lamaran di Austria. Nama dan alamat masuk ke kolom yang tepat; “Anrede” dan “SV-Nummer” tetap Anda isi sendiri.
-date: 2026-12-20
+date: 2026-12-19
 author: Quanhex
 tags:
   - privasi
@@ -10,7 +10,7 @@ translationKey: alex-in-austria
 translatedFrom:
   language: en
   hash: 786853a5f9ffe6d5
-draft: true
+draft: false
 ---
 
 Formulir lamaran Austria berbahasa Jerman dan punya istilahnya sendiri: Vorname dan Nachname, PLZ dan Ort, serta pertanyaan yang tidak pernah ada di formulir AS, seperti Anrede, Staatsbürgerschaft, Religionsbekenntnis, atau SV-Nummer Anda.

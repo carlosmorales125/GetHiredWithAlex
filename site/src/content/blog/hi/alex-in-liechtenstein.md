@@ -1,7 +1,7 @@
 ---
 title: Alex अब लिख्टेंस्टाइन में नौकरी आवेदनों के लिए काम करता है
 description: Alex अब लिख्टेंस्टाइन में नौकरी के फ़ॉर्म भरता है। आपका नाम और पता सही फ़ील्ड में जाते हैं; “Anrede” और “AHV-Nummer” आपके पास ही रहते हैं।
-date: 2026-12-20
+date: 2026-12-19
 author: Quanhex
 tags:
   - निजता
@@ -10,7 +10,7 @@ translationKey: alex-in-liechtenstein
 translatedFrom:
   language: en
   hash: 73e59bdd6545449e
-draft: true
+draft: false
 ---
 
 लिख्टेंस्टाइन के फ़ॉर्म जर्मन में, कभी-कभी अंग्रेज़ी में होते हैं, और वही पूछते हैं जो जर्मन भाषा के दूसरे फ़ॉर्म पूछते हैं: Anrede, Staatsangehörigkeit, Zivilstand, Aufenthaltsbewilligung और AHV-Nummer।

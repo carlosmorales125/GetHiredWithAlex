@@ -1,12 +1,12 @@
 ---
 title: 'Alex now works for job applications in Liechtenstein'
 description: 'Alex now fills job forms in Liechtenstein. Your name and address go in the right fields; your “Anrede” and “AHV-Nummer” stay with you.'
-date: 2026-12-20
+date: 2026-12-19
 author: 'Quanhex'
 tags: ['privacy', 'resumes']
 translationKey: 'alex-in-liechtenstein'
 translatedFrom: null
-draft: true
+draft: false
 ---
 
 Liechtenstein's forms are in German, sometimes in English, and ask what other German-language forms ask: your Anrede, your Staatsangehörigkeit, your Zivilstand, your Aufenthaltsbewilligung and your AHV-Nummer.

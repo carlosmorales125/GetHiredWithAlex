@@ -1,7 +1,7 @@
 ---
 title: 'Alex بقى شغال مع طلبات الشغل في ليختنشتاين'
 description: 'Alex بقى بيملا نماذج الشغل في ليختنشتاين. اسمك وعنوانك بيروحوا للخانات الصح، و«Anrede» و«AHV-Nummer» بيفضلوا معاك.'
-date: 2026-12-20
+date: 2026-12-19
 author: Quanhex
 tags:
   - الخصوصية
@@ -10,7 +10,7 @@ translationKey: alex-in-liechtenstein
 translatedFrom:
   language: en
   hash: 73e59bdd6545449e
-draft: true
+draft: false
 ---
 
 نماذج ليختنشتاين بالألماني، وساعات بالإنجليزي، وبتسأل نفس اللي بتسأله النماذج الألماني التانية: Anrede وStaatsangehörigkeit وZivilstand وAufenthaltsbewilligung وAHV-Nummer.

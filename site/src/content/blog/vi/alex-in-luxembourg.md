@@ -1,7 +1,7 @@
 ---
 title: 'Alex nay hỗ trợ hồ sơ xin việc tại Luxembourg'
 description: 'Alex nay điền biểu mẫu xin việc tại Luxembourg. Tên và địa chỉ vào đúng ô; “Civilité” và “Matricule” vẫn do bạn tự điền.'
-date: 2026-12-20
+date: 2026-12-19
 author: Quanhex
 tags:
   - quyền riêng tư
@@ -10,7 +10,7 @@ translationKey: alex-in-luxembourg
 translatedFrom:
   language: en
   hash: 4a013b2dd4e1a5b6
-draft: true
+draft: false
 ---
 
 Biểu mẫu ở Luxembourg viết bằng tiếng Pháp hoặc tiếng Đức, thường có cả tiếng Anh, và hỏi những điều mà biểu mẫu ở Mỹ không bao giờ hỏi: civilité hoặc Anrede, état civil, quốc tịch, titre de séjour và matricule của bạn.

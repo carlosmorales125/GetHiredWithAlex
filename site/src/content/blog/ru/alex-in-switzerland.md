@@ -1,7 +1,7 @@
 ---
 title: 'Alex теперь помогает с откликами в Швейцарии'
 description: 'Alex заполняет формы откликов в Швейцарии. Имя и адрес попадают в нужные поля, а «Civilité» и «Numéro AVS» остаются за вами.'
-date: 2026-12-20
+date: 2026-12-19
 author: Quanhex
 tags:
   - конфиденциальность
@@ -10,7 +10,7 @@ translationKey: alex-in-switzerland
 translatedFrom:
   language: en
   hash: 83c217ab971cb483
-draft: true
+draft: false
 ---
 
 Швейцарские формы бывают на немецком, французском, а иногда и на английском, и в каждом языке свои слова: Vorname, Name, PLZ и Ort по-немецки; Prénom, Nom, NPA и Localité по-французски. Кроме того, в них спрашивают то, чего никогда не спрашивают американские формы: Anrede или Civilité, Zivilstand или état civil, гражданство, вид разрешения на пребывание и номер AHV или AVS.

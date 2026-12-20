@@ -1,7 +1,7 @@
 ---
 title: 'يعمل Alex الآن مع طلبات التوظيف في بلجيكا'
 description: 'يملأ Alex الآن نماذج التوظيف في بلجيكا. يذهب اسمك وعنوانك إلى الحقول الصحيحة، ويبقى «Aanhef» و«Rijksregisternummer» معك.'
-date: 2026-12-20
+date: 2026-12-19
 author: Quanhex
 tags:
   - الخصوصية
@@ -10,7 +10,7 @@ translationKey: alex-in-belgium
 translatedFrom:
   language: en
   hash: a2fd1b2c71f6e664
-draft: true
+draft: false
 ---
 
 النماذج البلجيكية في الغالب بالهولندية في الفلاندر، وبالفرنسية في والونيا، وبأيٍّ منهما في بروكسل، وأحيانًا بالألمانية أو الإنجليزية، ولكلٍّ منها مفرداتها: Voornaam وAchternaam وPostcode وWoonplaats، أو Prénom وNom وCode postal. وتسأل أيضًا عن aanhef أو civilité، وburgerlijke staat، وجنسيتك، وverblijfsvergunning، وrijksregisternummer.

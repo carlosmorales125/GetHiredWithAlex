@@ -1,7 +1,7 @@
 ---
 title: Alex ఇప్పుడు బెల్జియంలో దరఖాస్తులకు పనిచేస్తుంది
 description: Alex ఇప్పుడు బెల్జియంలో ఉద్యోగ ఫారాలను నింపుతుంది. మీ పేరు, చిరునామా సరైన ఫీల్డ్‌లలోకి వెళ్తాయి; “Aanhef”, “Rijksregisternummer” మీ దగ్గరే ఉంటాయి.
-date: 2026-12-20
+date: 2026-12-19
 author: Quanhex
 tags:
   - గోప్యత
@@ -10,7 +10,7 @@ translationKey: alex-in-belgium
 translatedFrom:
   language: en
   hash: a2fd1b2c71f6e664
-draft: true
+draft: false
 ---
 
 బెల్జియం ఫారాలు ఫ్లాండర్స్‌లో ఎక్కువగా డచ్‌లో, వాలోనియాలో ఫ్రెంచ్‌లో, బ్రస్సెల్స్‌లో ఈ రెండింటిలో దేనిలోనైనా ఉంటాయి, కొన్నిసార్లు జర్మన్ లేదా ఇంగ్లిష్‌లో కూడా; ఒక్కో భాషకు సొంత పదాలు ఉంటాయి: Voornaam, Achternaam, Postcode, Woonplaats, లేదా Prénom, Nom, Code postal. ఇవి aanhef లేదా civilité, burgerlijke staat, మీ జాతీయత, verblijfsvergunning, rijksregisternummer కూడా అడుగుతాయి.

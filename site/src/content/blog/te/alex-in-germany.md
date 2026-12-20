@@ -1,7 +1,7 @@
 ---
 title: Alex ఇప్పుడు జర్మనీలో ఉద్యోగ దరఖాస్తులకు పనిచేస్తుంది
 description: 'Alex ఇప్పుడు జర్మన్ ఫారమ్‌లను జర్మన్ లేదా ఇంగ్లీషులో నింపుతుంది: Vorname, Name, వీధి, ఇంటి నంబర్ వేరువేరుగా. Steuer-ID, IBAN, Anrede మీ దగ్గరే ఉంటాయి.'
-date: 2026-12-20
+date: 2026-12-19
 author: Quanhex
 tags:
   - గోప్యత
@@ -10,7 +10,7 @@ translationKey: alex-in-germany
 translatedFrom:
   language: en
   hash: f4147a156c33b197
-draft: true
+draft: false
 ---
 
 Alex ఇప్పటికే మీ రెజ్యూమ్ (Lebenslauf), కవర్ లెటర్ (Anschreiben) జర్మన్‌లో రాయగలదు, కానీ జర్మన్ దరఖాస్తు ఫారమ్ నింపడం వేరే విషయం. జర్మన్ ఫారమ్‌లు మీ పేరును "Vorname", కేవలం "Name" అని విభజిస్తాయి; దాని అర్థం ఇంటి పేరు. వీధి, ఇంటి నంబర్‌ను అవి తరచుగా రెండు గడుల్లో, లేదా ఒకే గడిలో అడుగుతాయి. అనేక ఫారమ్‌లు అమెరికన్ ఫారమ్ ఎప్పుడూ అడగని విషయాలు అడుగుతాయి: మీ Anrede (Herr లేదా Frau), పుట్టిన తేదీ, జాతీయత, Familienstand, Konfession, Steuer-ID.

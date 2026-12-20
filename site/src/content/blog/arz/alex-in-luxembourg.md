@@ -1,7 +1,7 @@
 ---
 title: 'Alex بقى شغال مع طلبات الشغل في لوكسمبورج'
 description: 'Alex بقى بيملا نماذج الشغل في لوكسمبورج. اسمك وعنوانك بيروحوا للخانات الصح، و«Civilité» و«Matricule» بيفضلوا معاك.'
-date: 2026-12-20
+date: 2026-12-19
 author: Quanhex
 tags:
   - الخصوصية
@@ -10,7 +10,7 @@ translationKey: alex-in-luxembourg
 translatedFrom:
   language: en
   hash: 4a013b2dd4e1a5b6
-draft: true
+draft: false
 ---
 
 نماذج لوكسمبورج بالفرنساوي أو الألماني، وكتير بالإنجليزي، وبتسأل حاجات النموذج الأمريكي عمره ما بيسألها: civilité أو Anrede، وétat civil، وجنسيتك، وtitre de séjour، وmatricule.

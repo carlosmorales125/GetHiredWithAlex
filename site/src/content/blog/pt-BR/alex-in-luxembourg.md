@@ -1,7 +1,7 @@
 ---
 title: 'Alex agora funciona para candidaturas em Luxemburgo'
 description: 'Alex agora preenche formulários de vagas em Luxemburgo. Nome e endereço vão para os campos certos; sua “Civilité” e seu “Matricule” ficam com você.'
-date: 2026-12-20
+date: 2026-12-19
 author: Quanhex
 tags:
   - privacidade
@@ -10,7 +10,7 @@ translationKey: alex-in-luxembourg
 translatedFrom:
   language: en
   hash: 4a013b2dd4e1a5b6
-draft: true
+draft: false
 ---
 
 Os formulários de Luxemburgo são em francês ou em alemão, muitas vezes em inglês, e perguntam o que um formulário americano nunca pergunta: sua civilité ou Anrede, seu état civil, sua nacionalidade, seu titre de séjour e seu matricule.

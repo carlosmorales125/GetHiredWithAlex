@@ -1,7 +1,7 @@
 ---
 title: 'Alex vous aide désormais à postuler en Autriche'
 description: 'Alex remplit les formulaires de candidature en Autriche. Nom et adresse vont dans les bons champs ; « Anrede » et « SV-Nummer » restent à vous.'
-date: 2026-12-20
+date: 2026-12-19
 author: Quanhex
 tags:
   - confidentialité
@@ -10,7 +10,7 @@ translationKey: alex-in-austria
 translatedFrom:
   language: en
   hash: 786853a5f9ffe6d5
-draft: true
+draft: false
 ---
 
 Les formulaires de candidature autrichiens sont en allemand et ont leur propre vocabulaire : Vorname et Nachname, PLZ et Ort, ainsi que des questions qu’un formulaire américain ne pose jamais, comme votre Anrede, votre Staatsbürgerschaft, votre Religionsbekenntnis ou votre SV-Nummer.

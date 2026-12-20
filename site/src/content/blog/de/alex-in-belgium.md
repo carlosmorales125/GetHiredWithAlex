@@ -1,7 +1,7 @@
 ---
 title: Alex funktioniert jetzt bei Bewerbungen in Belgien
 description: Alex füllt jetzt Bewerbungsformulare in Belgien aus. Name und Adresse kommen ins richtige Feld; „Aanhef“ und „Rijksregisternummer“ bleiben bei Ihnen.
-date: 2026-12-20
+date: 2026-12-19
 author: Quanhex
 tags:
   - Datenschutz
@@ -10,7 +10,7 @@ translationKey: alex-in-belgium
 translatedFrom:
   language: en
   hash: a2fd1b2c71f6e664
-draft: true
+draft: false
 ---
 
 Belgische Formulare sind in Flandern meist auf Niederländisch, in der Wallonie auf Französisch und in Brüssel auf beidem, manchmal auf Deutsch oder Englisch, jeweils mit eigenen Wörtern: Voornaam, Achternaam, Postcode und Woonplaats oder Prénom, Nom und Code postal. Sie fragen auch nach Ihrer Aanhef oder Civilité, Ihrer Burgerlijke staat, Ihrer Staatsangehörigkeit, Ihrer Verblijfsvergunning und Ihrer Rijksregisternummer.

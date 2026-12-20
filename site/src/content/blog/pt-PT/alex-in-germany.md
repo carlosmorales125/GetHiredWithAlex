@@ -1,7 +1,7 @@
 ---
 title: O Alex funciona agora com candidaturas na Alemanha
 description: 'O Alex preenche formulários alemães em alemão ou inglês: Vorname, Name, rua e número em separado. Steuer-ID, IBAN e Anrede ficam consigo.'
-date: 2026-12-20
+date: 2026-12-19
 author: Quanhex
 tags:
   - privacidade
@@ -10,7 +10,7 @@ translationKey: alex-in-germany
 translatedFrom:
   language: en
   hash: f4147a156c33b197
-draft: true
+draft: false
 ---
 
 O Alex já escrevia o seu currículo (Lebenslauf) e a sua carta de apresentação (Anschreiben) em alemão, mas preencher um formulário de candidatura alemão era outra coisa. Os formulários alemães dividem o seu nome em «Vorname» e um simples «Name», que quer dizer o apelido. Costumam pedir a rua e o número da porta em dois campos, ou num só. E muitos perguntam coisas que um formulário dos EUA nunca pergunta: o seu Anrede (Herr ou Frau), a sua data de nascimento, a sua nacionalidade, o seu Familienstand, a sua Konfession e o seu Steuer-ID.

@@ -1,7 +1,7 @@
 ---
 title: Alex がリヒテンシュタインの求人応募に対応しました
 description: Alex がリヒテンシュタインの応募フォームに入力できるようになりました。氏名と住所は正しい欄へ。「Anrede」、「AHV-Nummer」はご自身で入力します。
-date: 2026-12-20
+date: 2026-12-19
 author: Quanhex
 tags:
   - プライバシー
@@ -10,7 +10,7 @@ translationKey: alex-in-liechtenstein
 translatedFrom:
   language: en
   hash: 73e59bdd6545449e
-draft: true
+draft: false
 ---
 
 リヒテンシュタインのフォームはドイツ語で、ときに英語です。ほかのドイツ語圏のフォームと同じ質問をします。Anrede、Staatsangehörigkeit、Zivilstand、Aufenthaltsbewilligung、AHV-Nummer などです。

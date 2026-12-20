@@ -1,7 +1,7 @@
 ---
 title: 'Alex nay hỗ trợ hồ sơ xin việc tại Bỉ'
 description: 'Alex nay điền biểu mẫu xin việc tại Bỉ. Tên và địa chỉ vào đúng ô; “Aanhef” và “Rijksregisternummer” vẫn do bạn tự điền.'
-date: 2026-12-20
+date: 2026-12-19
 author: Quanhex
 tags:
   - quyền riêng tư
@@ -10,7 +10,7 @@ translationKey: alex-in-belgium
 translatedFrom:
   language: en
   hash: a2fd1b2c71f6e664
-draft: true
+draft: false
 ---
 
 Biểu mẫu ở Bỉ phần lớn bằng tiếng Hà Lan ở Flanders, bằng tiếng Pháp ở Wallonia và bằng một trong hai thứ tiếng ở Brussels, đôi khi bằng tiếng Đức hoặc tiếng Anh, mỗi thứ tiếng có những từ riêng: Voornaam, Achternaam, Postcode và Woonplaats, hoặc Prénom, Nom và Code postal. Chúng còn hỏi aanhef hoặc civilité, burgerlijke staat, quốc tịch, verblijfsvergunning và rijksregisternummer của bạn.

@@ -1,7 +1,7 @@
 ---
 title: 'Alex теперь помогает с откликами в Лихтенштейне'
 description: 'Alex заполняет формы откликов в Лихтенштейне. Имя и адрес попадают в нужные поля, а «Anrede» и «AHV-Nummer» остаются за вами.'
-date: 2026-12-20
+date: 2026-12-19
 author: Quanhex
 tags:
   - конфиденциальность
@@ -10,7 +10,7 @@ translationKey: alex-in-liechtenstein
 translatedFrom:
   language: en
   hash: 73e59bdd6545449e
-draft: true
+draft: false
 ---
 
 Формы в Лихтенштейне составлены на немецком, иногда на английском, и спрашивают то же, что и другие немецкоязычные формы: Anrede, Staatsangehörigkeit, Zivilstand, Aufenthaltsbewilligung и AHV-Nummer.

@@ -1,7 +1,7 @@
 ---
 title: Alex 现已支持列支敦士登的求职申请
 description: Alex 现在可以填写列支敦士登的求职表格。姓名和地址会填入正确的栏位；“Anrede”和“AHV-Nummer”由你自己填写。
-date: 2026-12-20
+date: 2026-12-19
 author: Quanhex
 tags:
   - 隐私
@@ -10,7 +10,7 @@ translationKey: alex-in-liechtenstein
 translatedFrom:
   language: en
   hash: 73e59bdd6545449e
-draft: true
+draft: false
 ---
 
 列支敦士登的表格使用德语，有时使用英语，问的与其他德语表格相同：你的 Anrede、Staatsangehörigkeit、Zivilstand、Aufenthaltsbewilligung 和 AHV-Nummer。

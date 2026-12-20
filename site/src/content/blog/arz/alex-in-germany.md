@@ -1,7 +1,7 @@
 ---
 title: Alex دلوقتي بيشتغل مع طلبات الشغل في ألمانيا
 description: 'Alex بيملا استمارات الشغل الألمانية بالألماني أو الإنجليزي: Vorname وName، والشارع ورقم البيت لوحدهم. أما Steuer-ID وIBAN وAnrede فبيفضلوا معاك.'
-date: 2026-12-20
+date: 2026-12-19
 author: Quanhex
 tags:
   - الخصوصية
@@ -10,7 +10,7 @@ translationKey: alex-in-germany
 translatedFrom:
   language: en
   hash: f4147a156c33b197
-draft: true
+draft: false
 ---
 
 Alex كان بيعرف يكتب السي ڤي (Lebenslauf) وجواب التقديم (Anschreiben) بتوعك بالألماني من زمان، بس تملا استمارة تقديم ألمانية كان موضوع تاني. الاستمارات الألمانية بتقسم اسمك لـ«Vorname» وخانة «Name» لوحدها، ومعناها اسم العيلة. وكتير منها بيطلب الشارع ورقم البيت في خانتين، أو في خانة واحدة. وكتير بيسأل عن حاجات استمارة أمريكية عمرها ما بتسأل عنها: Anrede بتاعك (Herr ولا Frau)، وتاريخ ميلادك، وجنسيتك، وFamilienstand، وKonfession، وSteuer-ID.

@@ -1,7 +1,7 @@
 ---
 title: Alex unterstützt jetzt Bewerbungen in Deutschland
 description: 'Alex füllt jetzt deutsche Formulare auf Deutsch oder Englisch aus: Vorname, Name, Straße, Hausnummer getrennt. Steuer-ID, IBAN, Anrede bleiben bei Ihnen.'
-date: 2026-12-20
+date: 2026-12-19
 author: Quanhex
 tags:
   - Datenschutz
@@ -10,7 +10,7 @@ translationKey: alex-in-germany
 translatedFrom:
   language: en
   hash: f4147a156c33b197
-draft: true
+draft: false
 ---
 
 Alex konnte Ihren Lebenslauf und Ihr Anschreiben schon auf Deutsch schreiben, aber ein deutsches Bewerbungsformular auszufüllen war eine andere Sache. Deutsche Formulare teilen Ihren Namen in „Vorname“ und ein schlichtes „Name“ auf, das den Familiennamen meint. Sie fragen oft nach Straße und Hausnummer in zwei Feldern oder in einem. Und viele fragen nach Dingen, die ein US-Formular nie wissen will: Ihrer Anrede (Herr oder Frau), Ihrem Geburtsdatum, Ihrer Staatsangehörigkeit, Ihrem Familienstand, Ihrer Konfession und Ihrer Steuer-ID.

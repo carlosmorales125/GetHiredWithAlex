@@ -1,7 +1,7 @@
 ---
 title: Alex ఇప్పుడు ఆస్ట్రియాలో దరఖాస్తులకు పనిచేస్తుంది
 description: Alex ఇప్పుడు ఆస్ట్రియాలో ఉద్యోగ ఫారాలను నింపుతుంది. మీ పేరు, చిరునామా సరైన ఫీల్డ్‌లలోకి వెళ్తాయి; “Anrede”, “SV-Nummer” మీ దగ్గరే ఉంటాయి.
-date: 2026-12-20
+date: 2026-12-19
 author: Quanhex
 tags:
   - గోప్యత
@@ -10,7 +10,7 @@ translationKey: alex-in-austria
 translatedFrom:
   language: en
   hash: 786853a5f9ffe6d5
-draft: true
+draft: false
 ---
 
 ఆస్ట్రియా దరఖాస్తు ఫారాలు జర్మన్‌లో ఉంటాయి, వాటికి సొంత పదాలు ఉంటాయి: Vorname, Nachname, PLZ, Ort, ఇంకా అమెరికా ఫారం ఎప్పుడూ అడగని ప్రశ్నలు, ఉదాహరణకు Anrede, Staatsbürgerschaft, Religionsbekenntnis లేదా SV-Nummer.

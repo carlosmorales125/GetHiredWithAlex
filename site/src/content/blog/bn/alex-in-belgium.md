@@ -1,7 +1,7 @@
 ---
 title: 'Alex এখন বেলজিয়ামের চাকরির আবেদনে কাজ করে'
 description: 'Alex এখন বেলজিয়ামের চাকরির ফর্ম পূরণ করে। নাম ও ঠিকানা ঠিক ঘরে বসে; আপনার “Aanhef” আর “Rijksregisternummer” থাকে আপনার হাতেই।'
-date: 2026-12-20
+date: 2026-12-19
 author: Quanhex
 tags:
   - গোপনীয়তা
@@ -10,7 +10,7 @@ translationKey: alex-in-belgium
 translatedFrom:
   language: en
   hash: a2fd1b2c71f6e664
-draft: true
+draft: false
 ---
 
 বেলজিয়ামের ফর্ম ফ্ল্যান্ডার্সে বেশির ভাগ ডাচ ভাষায়, ওয়ালোনিয়ায় ফরাসিতে, ব্রাসেলসে এর যেকোনোটিতে, আর কখনো কখনো জার্মান বা ইংরেজিতে, প্রতিটির নিজস্ব শব্দ নিয়ে: Voornaam, Achternaam, Postcode আর Woonplaats, অথবা Prénom, Nom আর Code postal। এগুলো আপনার aanhef বা civilité, burgerlijke staat, জাতীয়তা, verblijfsvergunning আর আপনার rijksregisternummer-ও জানতে চায়।

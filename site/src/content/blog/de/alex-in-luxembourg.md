@@ -1,7 +1,7 @@
 ---
 title: Alex funktioniert jetzt bei Bewerbungen in Luxemburg
 description: Alex füllt jetzt Bewerbungsformulare in Luxemburg aus. Name und Adresse kommen ins richtige Feld; „Civilité“ und „Matricule“ bleiben bei Ihnen.
-date: 2026-12-20
+date: 2026-12-19
 author: Quanhex
 tags:
   - Datenschutz
@@ -10,7 +10,7 @@ translationKey: alex-in-luxembourg
 translatedFrom:
   language: en
   hash: 4a013b2dd4e1a5b6
-draft: true
+draft: false
 ---
 
 Formulare in Luxemburg sind auf Französisch oder Deutsch, oft auf Englisch, und fragen, was ein US-Formular nie fragt: Ihre Civilité oder Anrede, Ihren état civil, Ihre Staatsangehörigkeit, Ihren titre de séjour und Ihre Matricule.

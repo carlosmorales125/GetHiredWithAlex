@@ -1,12 +1,12 @@
 ---
 title: 'Alex now works for job applications in Belgium'
 description: 'Alex now fills job forms in Belgium. Your name and address go in the right fields; your “Aanhef” and “Rijksregisternummer” stay with you.'
-date: 2026-12-20
+date: 2026-12-19
 author: 'Quanhex'
 tags: ['privacy', 'resumes']
 translationKey: 'alex-in-belgium'
 translatedFrom: null
-draft: true
+draft: false
 ---
 
 Belgian forms are mostly in Dutch in Flanders, in French in Wallonia and in either in Brussels, sometimes in German or English, each with its own words: Voornaam, Achternaam, Postcode and Woonplaats, or Prénom, Nom and Code postal. They also ask your aanhef or civilité, your burgerlijke staat, your nationality, your verblijfsvergunning and your rijksregisternummer.

@@ -1,7 +1,7 @@
 ---
 title: Alex 现已支持奥地利的求职申请
 description: Alex 现在可以填写奥地利的求职表格。姓名和地址会填入正确的栏位；“Anrede”和“SV-Nummer”由你自己填写。
-date: 2026-12-20
+date: 2026-12-19
 author: Quanhex
 tags:
   - 隐私
@@ -10,7 +10,7 @@ translationKey: alex-in-austria
 translatedFrom:
   language: en
   hash: 786853a5f9ffe6d5
-draft: true
+draft: false
 ---
 
 奥地利的求职申请表格使用德语，有自己的用词：Vorname 和 Nachname、PLZ 和 Ort，还有美国表格从不会问的问题，例如你的 Anrede、Staatsbürgerschaft、Religionsbekenntnis 或 SV-Nummer。

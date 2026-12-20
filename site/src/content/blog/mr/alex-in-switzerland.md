@@ -1,7 +1,7 @@
 ---
 title: Alex आता स्वित्झर्लंडमधील नोकरी अर्जांसाठी काम करते
 description: Alex आता स्वित्झर्लंडमध्ये नोकरीचे फॉर्म भरते. तुमचे नाव आणि पत्ता योग्य फील्डमध्ये जातात; “Civilité” आणि “Numéro AVS” तुमच्याकडेच राहतात.
-date: 2026-12-20
+date: 2026-12-19
 author: Quanhex
 tags:
   - गोपनीयता
@@ -10,7 +10,7 @@ translationKey: alex-in-switzerland
 translatedFrom:
   language: en
   hash: 83c217ab971cb483
-draft: true
+draft: false
 ---
 
 स्वित्झर्लंडमधील फॉर्म जर्मन, फ्रेंच आणि कधी कधी इंग्रजीत असतात, आणि प्रत्येक भाषेचे स्वतःचे शब्द असतात: जर्मनमध्ये Vorname, Name, PLZ आणि Ort; फ्रेंचमध्ये Prénom, Nom, NPA आणि Localité. अमेरिकी फॉर्म कधीच विचारत नाही तेही हे फॉर्म विचारतात: Anrede किंवा Civilité, Zivilstand किंवा état civil, तुमचे राष्ट्रीयत्व, तुमचा परवाना आणि तुमचा AHV किंवा AVS क्रमांक.

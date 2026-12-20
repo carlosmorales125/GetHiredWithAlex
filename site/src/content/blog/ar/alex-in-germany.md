@@ -1,7 +1,7 @@
 ---
 title: يعمل Alex الآن مع طلبات التوظيف في ألمانيا
 description: 'يملأ Alex نماذج التوظيف الألمانية بالألمانية أو الإنجليزية: Vorname وName، والشارع ورقم المنزل منفصلين. أما Steuer-ID وIBAN وAnrede فتبقى معك.'
-date: 2026-12-20
+date: 2026-12-19
 author: Quanhex
 tags:
   - الخصوصية
@@ -10,7 +10,7 @@ translationKey: alex-in-germany
 translatedFrom:
   language: en
   hash: f4147a156c33b197
-draft: true
+draft: false
 ---
 
 كان Alex قادرًا من قبل على كتابة سيرتك الذاتية (Lebenslauf) وخطاب التقديم (Anschreiben) بالألمانية، لكن ملء نموذج توظيف ألماني كان أمرًا آخر. تقسم النماذج الألمانية اسمك إلى «Vorname» وحقل «Name» وحده، ويعني اسم العائلة. وكثيرًا ما تطلب الشارع ورقم المنزل في حقلين، أو في حقل واحد. وتسأل كثير منها عن أمور لا يسأل عنها نموذج أمريكي أبدًا: Anrede الخاص بك (Herr أو Frau)، وتاريخ ميلادك، وجنسيتك، وFamilienstand، وKonfession، وSteuer-ID.

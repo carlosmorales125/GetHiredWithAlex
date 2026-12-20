@@ -1,7 +1,7 @@
 ---
 title: Alex がベルギーの求人応募に対応しました
 description: Alex がベルギーの応募フォームに入力できるようになりました。氏名と住所は正しい欄へ。「Aanhef」、「Rijksregisternummer」はご自身で入力します。
-date: 2026-12-20
+date: 2026-12-19
 author: Quanhex
 tags:
   - プライバシー
@@ -10,7 +10,7 @@ translationKey: alex-in-belgium
 translatedFrom:
   language: en
   hash: a2fd1b2c71f6e664
-draft: true
+draft: false
 ---
 
 ベルギーのフォームは、フランデレンでは主にオランダ語、ワロンではフランス語、ブリュッセルではどちらか、ときにドイツ語や英語で、それぞれ独自の言葉があります。Voornaam、Achternaam、Postcode、Woonplaats、あるいは Prénom、Nom、Code postal です。aanhef や civilité、burgerlijke staat、国籍、verblijfsvergunning、rijksregisternummer も尋ねられます。

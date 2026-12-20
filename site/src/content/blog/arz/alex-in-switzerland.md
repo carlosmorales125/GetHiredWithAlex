@@ -1,7 +1,7 @@
 ---
 title: 'Alex بقى شغال مع طلبات الشغل في سويسرا'
 description: 'Alex بقى بيملا نماذج الشغل في سويسرا. اسمك وعنوانك بيروحوا للخانات الصح، و«Civilité» و«Numéro AVS» بيفضلوا معاك.'
-date: 2026-12-20
+date: 2026-12-19
 author: Quanhex
 tags:
   - الخصوصية
@@ -10,7 +10,7 @@ translationKey: alex-in-switzerland
 translatedFrom:
   language: en
   hash: 83c217ab971cb483
-draft: true
+draft: false
 ---
 
 النماذج السويسرية بتيجي بالألماني والفرنساوي، وساعات بالإنجليزي، وكل لغة ليها كلماتها: Vorname وName وPLZ وOrt بالألماني؛ وPrénom وNom وNPA وLocalité بالفرنساوي. وكمان بتسأل حاجات النموذج الأمريكي عمره ما بيسألها: Anrede أو Civilité، وZivilstand أو état civil، وجنسيتك، وتصريح الإقامة، ورقم AHV أو AVS بتاعك.

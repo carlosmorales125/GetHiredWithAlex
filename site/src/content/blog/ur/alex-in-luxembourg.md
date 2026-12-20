@@ -1,7 +1,7 @@
 ---
 title: 'Alex اب لکسمبرگ میں ملازمت کی درخواستوں کے لیے کام کرتی ہے'
 description: 'Alex اب لکسمبرگ میں ملازمت کے فارم بھرتی ہے۔ آپ کا نام اور پتہ درست خانوں میں جاتے ہیں؛ «Civilité» اور «Matricule» آپ کے پاس رہتے ہیں۔'
-date: 2026-12-20
+date: 2026-12-19
 author: Quanhex
 tags:
   - رازداری
@@ -10,7 +10,7 @@ translationKey: alex-in-luxembourg
 translatedFrom:
   language: en
   hash: 4a013b2dd4e1a5b6
-draft: true
+draft: false
 ---
 
 لکسمبرگ کے فارم فرانسیسی یا جرمن میں، اور اکثر انگریزی میں ہوتے ہیں، اور وہ پوچھتے ہیں جو امریکی فارم کبھی نہیں پوچھتا: آپ کا civilité یا Anrede، état civil، قومیت، titre de séjour اور matricule۔

@@ -1,7 +1,7 @@
 ---
 title: Alex आता बेल्जियममधील नोकरी अर्जांसाठी काम करते
 description: Alex आता बेल्जियममध्ये नोकरीचे फॉर्म भरते. तुमचे नाव आणि पत्ता योग्य फील्डमध्ये जातात; “Aanhef” आणि “Rijksregisternummer” तुमच्याकडेच राहतात.
-date: 2026-12-20
+date: 2026-12-19
 author: Quanhex
 tags:
   - गोपनीयता
@@ -10,7 +10,7 @@ translationKey: alex-in-belgium
 translatedFrom:
   language: en
   hash: a2fd1b2c71f6e664
-draft: true
+draft: false
 ---
 
 बेल्जियममधील फॉर्म फ्लँडर्समध्ये बहुतेक डचमध्ये, वालोनियामध्ये फ्रेंचमध्ये आणि ब्रसेल्समध्ये या दोन्हींपैकी कोणत्याही एका भाषेत असतात, कधी कधी जर्मन किंवा इंग्रजीतही, आणि प्रत्येक भाषेचे स्वतःचे शब्द असतात: Voornaam, Achternaam, Postcode आणि Woonplaats, किंवा Prénom, Nom आणि Code postal. हे फॉर्म aanhef किंवा civilité, burgerlijke staat, तुमचे राष्ट्रीयत्व, verblijfsvergunning आणि rijksregisternummer हेही विचारतात.

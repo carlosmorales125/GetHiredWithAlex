@@ -1,7 +1,7 @@
 ---
 title: Alex 现已支持比利时的求职申请
 description: Alex 现在可以填写比利时的求职表格。姓名和地址会填入正确的栏位；“Aanhef”和“Rijksregisternummer”由你自己填写。
-date: 2026-12-20
+date: 2026-12-19
 author: Quanhex
 tags:
   - 隐私
@@ -10,7 +10,7 @@ translationKey: alex-in-belgium
 translatedFrom:
   language: en
   hash: a2fd1b2c71f6e664
-draft: true
+draft: false
 ---
 
 比利时的表格在佛兰德大多是荷兰语，在瓦隆是法语，在布鲁塞尔两者皆有，有时是德语或英语，各有自己的用词：Voornaam、Achternaam、Postcode 和 Woonplaats，或 Prénom、Nom 和 Code postal。它们还会问你的 aanhef 或 civilité、burgerlijke staat、国籍、verblijfsvergunning 和 rijksregisternummer。

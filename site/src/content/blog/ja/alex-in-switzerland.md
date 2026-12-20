@@ -1,7 +1,7 @@
 ---
 title: Alex がスイスの求人応募に対応しました
 description: Alex がスイスの応募フォームに入力できるようになりました。氏名と住所は正しい欄へ。「Civilité」、「Numéro AVS」はご自身で入力します。
-date: 2026-12-20
+date: 2026-12-19
 author: Quanhex
 tags:
   - プライバシー
@@ -10,7 +10,7 @@ translationKey: alex-in-switzerland
 translatedFrom:
   language: en
   hash: 83c217ab971cb483
-draft: true
+draft: false
 ---
 
 スイスのフォームはドイツ語、フランス語、ときに英語で、それぞれ独自の言葉があります。ドイツ語では Vorname、Name、PLZ、Ort、フランス語では Prénom、Nom、NPA、Localité です。米国のフォームにはまずない質問もあります。Anrede や civilité、Zivilstand や état civil、国籍、滞在許可、AHV 番号（AVS 番号）などです。

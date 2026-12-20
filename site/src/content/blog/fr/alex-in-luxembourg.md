@@ -1,7 +1,7 @@
 ---
 title: 'Alex vous aide désormais à postuler au Luxembourg'
 description: 'Alex remplit les formulaires de candidature au Luxembourg. Nom et adresse vont dans les bons champs ; « Civilité » et « Matricule » restent à vous.'
-date: 2026-12-20
+date: 2026-12-19
 author: Quanhex
 tags:
   - confidentialité
@@ -10,7 +10,7 @@ translationKey: alex-in-luxembourg
 translatedFrom:
   language: en
   hash: 4a013b2dd4e1a5b6
-draft: true
+draft: false
 ---
 
 Les formulaires luxembourgeois sont en français ou en allemand, souvent en anglais, et demandent ce qu’un formulaire américain ne demande jamais : votre civilité ou Anrede, votre état civil, votre nationalité, votre titre de séjour et votre matricule.

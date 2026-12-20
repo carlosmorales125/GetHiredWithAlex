@@ -1,12 +1,12 @@
 ---
 title: 'Alex now works for job applications in Austria'
 description: 'Alex now fills job forms in Austria. Your name and address go in the right fields; your “Anrede” and “SV-Nummer” stay with you.'
-date: 2026-12-20
+date: 2026-12-19
 author: 'Quanhex'
 tags: ['privacy', 'resumes']
 translationKey: 'alex-in-austria'
 translatedFrom: null
-draft: true
+draft: false
 ---
 
 Austrian application forms speak German, and they have their own words: Vorname and Nachname, PLZ and Ort, and questions a US form never asks, such as your Anrede, your Staatsbürgerschaft, your Religionsbekenntnis or your SV-Nummer.

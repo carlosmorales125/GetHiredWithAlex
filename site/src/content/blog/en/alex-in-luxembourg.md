@@ -1,12 +1,12 @@
 ---
 title: 'Alex now works for job applications in Luxembourg'
 description: 'Alex now fills job forms in Luxembourg. Your name and address go in the right fields; your “Civilité” and “Matricule” stay with you.'
-date: 2026-12-20
+date: 2026-12-19
 author: 'Quanhex'
 tags: ['privacy', 'resumes']
 translationKey: 'alex-in-luxembourg'
 translatedFrom: null
-draft: true
+draft: false
 ---
 
 Luxembourg's forms are in French or German, often in English, and ask what a US form never asks: your civilité or Anrede, your état civil, your nationality, your titre de séjour and your matricule.

@@ -1,7 +1,7 @@
 ---
 title: 'Alex এখন লুক্সেমবার্গের চাকরির আবেদনে কাজ করে'
 description: 'Alex এখন লুক্সেমবার্গের চাকরির ফর্ম পূরণ করে। নাম ও ঠিকানা ঠিক ঘরে বসে; আপনার “Civilité” আর “Matricule” থাকে আপনার হাতেই।'
-date: 2026-12-20
+date: 2026-12-19
 author: Quanhex
 tags:
   - গোপনীয়তা
@@ -10,7 +10,7 @@ translationKey: alex-in-luxembourg
 translatedFrom:
   language: en
   hash: 4a013b2dd4e1a5b6
-draft: true
+draft: false
 ---
 
 লুক্সেমবার্গের ফর্ম ফরাসি বা জার্মান ভাষায়, প্রায়ই ইংরেজিতেও, আর এগুলো এমন প্রশ্ন করে যা মার্কিন ফর্মে কখনো থাকে না: আপনার civilité বা Anrede, état civil, জাতীয়তা, titre de séjour আর আপনার matricule।

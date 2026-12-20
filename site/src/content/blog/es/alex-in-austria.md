@@ -1,7 +1,7 @@
 ---
 title: Alex ya funciona para solicitudes en Austria
 description: Alex ya rellena formularios de empleo en Austria. Tu nombre y dirección van a sus campos; «Anrede» y «SV-Nummer» quedan en tus manos.
-date: 2026-12-20
+date: 2026-12-19
 author: Quanhex
 tags:
   - privacidad
@@ -10,7 +10,7 @@ translationKey: alex-in-austria
 translatedFrom:
   language: en
   hash: 786853a5f9ffe6d5
-draft: true
+draft: false
 ---
 
 Los formularios de solicitud austriacos están en alemán y tienen sus propias palabras: Vorname y Nachname, PLZ y Ort, y preguntas que un formulario de EE. UU. nunca hace, como tu Anrede, tu Staatsbürgerschaft, tu Religionsbekenntnis o tu SV-Nummer.

@@ -1,7 +1,7 @@
 ---
 title: 'Alex já funciona para candidaturas no Listenstaine'
 description: 'Alex já preenche formulários de emprego no Listenstaine. Nome e morada vão para os campos certos; o seu “Anrede” e o seu “AHV-Nummer” ficam consigo.'
-date: 2026-12-20
+date: 2026-12-19
 author: Quanhex
 tags:
   - privacidade
@@ -10,7 +10,7 @@ translationKey: alex-in-liechtenstein
 translatedFrom:
   language: en
   hash: 73e59bdd6545449e
-draft: true
+draft: false
 ---
 
 Os formulários do Listenstaine são em alemão, por vezes em inglês, e perguntam o que outros formulários em alemão perguntam: a sua Anrede, a sua Staatsangehörigkeit, o seu Zivilstand, a sua Aufenthaltsbewilligung e o seu AHV-Nummer.

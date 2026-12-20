@@ -1,7 +1,7 @@
 ---
 title: Alex आता लक्झेंबर्गमधील नोकरी अर्जांसाठी काम करते
 description: Alex आता लक्झेंबर्गमध्ये नोकरीचे फॉर्म भरते. तुमचे नाव आणि पत्ता योग्य फील्डमध्ये जातात; “Civilité” आणि “Matricule” तुमच्याकडेच राहतात.
-date: 2026-12-20
+date: 2026-12-19
 author: Quanhex
 tags:
   - गोपनीयता
@@ -10,7 +10,7 @@ translationKey: alex-in-luxembourg
 translatedFrom:
   language: en
   hash: 4a013b2dd4e1a5b6
-draft: true
+draft: false
 ---
 
 लक्झेंबर्गमधील फॉर्म फ्रेंच किंवा जर्मनमध्ये, आणि अनेकदा इंग्रजीत असतात, आणि अमेरिकी फॉर्म कधीच विचारत नाही ते विचारतात: civilité किंवा Anrede, état civil, तुमचे राष्ट्रीयत्व, titre de séjour आणि matricule.

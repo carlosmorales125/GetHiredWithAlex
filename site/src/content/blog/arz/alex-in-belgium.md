@@ -1,7 +1,7 @@
 ---
 title: 'Alex بقى شغال مع طلبات الشغل في بلجيكا'
 description: 'Alex بقى بيملا نماذج الشغل في بلجيكا. اسمك وعنوانك بيروحوا للخانات الصح، و«Aanhef» و«Rijksregisternummer» بيفضلوا معاك.'
-date: 2026-12-20
+date: 2026-12-19
 author: Quanhex
 tags:
   - الخصوصية
@@ -10,7 +10,7 @@ translationKey: alex-in-belgium
 translatedFrom:
   language: en
   hash: a2fd1b2c71f6e664
-draft: true
+draft: false
 ---
 
 النماذج البلجيكية أغلبها بالهولندي في فلاندرز، وبالفرنساوي في والونيا، وبأي واحدة فيهم في بروكسل، وساعات بالألماني أو الإنجليزي، وكل لغة ليها كلماتها: Voornaam وAchternaam وPostcode وWoonplaats، أو Prénom وNom وCode postal. وكمان بتسأل عن aanhef أو civilité، وburgerlijke staat، وجنسيتك، وverblijfsvergunning، وrijksregisternummer.

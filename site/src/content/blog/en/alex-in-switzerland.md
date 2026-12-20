@@ -1,12 +1,12 @@
 ---
 title: 'Alex now works for job applications in Switzerland'
 description: 'Alex now fills job forms in Switzerland. Your name and address go in the right fields; your “Civilité” and “Numéro AVS” stay with you.'
-date: 2026-12-20
+date: 2026-12-19
 author: 'Quanhex'
 tags: ['privacy', 'resumes']
 translationKey: 'alex-in-switzerland'
 translatedFrom: null
-draft: true
+draft: false
 ---
 
 Swiss forms come in German, French and sometimes English, each with its own words: Vorname, Name, PLZ and Ort in German; Prénom, Nom, NPA and Localité in French. They also ask what a US form never asks: your Anrede or Civilité, your Zivilstand or état civil, your nationality, your permit and your AHV or AVS number.

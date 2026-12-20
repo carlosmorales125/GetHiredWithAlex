@@ -1,7 +1,7 @@
 ---
 title: Alex ya funciona para solicitudes en Luxemburgo
 description: Alex ya rellena formularios de empleo en Luxemburgo. Tu nombre y dirección van a sus campos; «Civilité» y «Matricule» quedan en tus manos.
-date: 2026-12-20
+date: 2026-12-19
 author: Quanhex
 tags:
   - privacidad
@@ -10,7 +10,7 @@ translationKey: alex-in-luxembourg
 translatedFrom:
   language: en
   hash: 4a013b2dd4e1a5b6
-draft: true
+draft: false
 ---
 
 Los formularios de Luxemburgo están en francés o alemán, a menudo en inglés, y preguntan lo que un formulario de EE. UU. nunca pregunta: tu civilité o Anrede, tu état civil, tu nacionalidad, tu titre de séjour y tu matricule.

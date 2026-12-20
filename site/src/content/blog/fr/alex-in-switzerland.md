@@ -1,7 +1,7 @@
 ---
 title: 'Alex vous aide désormais à postuler en Suisse'
 description: 'Alex remplit les formulaires de candidature en Suisse. Nom et adresse vont dans les bons champs ; « Civilité » et « Numéro AVS » restent à vous.'
-date: 2026-12-20
+date: 2026-12-19
 author: Quanhex
 tags:
   - confidentialité
@@ -10,7 +10,7 @@ translationKey: alex-in-switzerland
 translatedFrom:
   language: en
   hash: 83c217ab971cb483
-draft: true
+draft: false
 ---
 
 Les formulaires suisses existent en allemand, en français et parfois en anglais, chacun avec son propre vocabulaire : Vorname, Name, PLZ et Ort en allemand ; Prénom, Nom, NPA et Localité en français. Ils demandent aussi ce qu’un formulaire américain ne demande jamais : votre Anrede ou civilité, votre Zivilstand ou état civil, votre nationalité, votre permis de séjour et votre numéro AHV ou AVS.

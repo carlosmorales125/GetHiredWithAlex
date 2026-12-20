@@ -1,7 +1,7 @@
 ---
 title: 'Alex теперь помогает с откликами в Люксембурге'
 description: 'Alex заполняет формы откликов в Люксембурге. Имя и адрес попадают в нужные поля, а «Civilité» и «Matricule» остаются за вами.'
-date: 2026-12-20
+date: 2026-12-19
 author: Quanhex
 tags:
   - конфиденциальность
@@ -10,7 +10,7 @@ translationKey: alex-in-luxembourg
 translatedFrom:
   language: en
   hash: 4a013b2dd4e1a5b6
-draft: true
+draft: false
 ---
 
 Формы в Люксембурге составлены на французском или немецком, часто и на английском, и спрашивают то, чего никогда не спрашивают американские формы: civilité или Anrede, état civil, гражданство, titre de séjour и matricule.

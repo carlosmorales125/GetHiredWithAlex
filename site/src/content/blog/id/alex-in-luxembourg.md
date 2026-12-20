@@ -1,7 +1,7 @@
 ---
 title: Alex kini berfungsi untuk lamaran di Luksemburg
 description: Alex kini mengisi formulir lamaran di Luksemburg. Nama dan alamat masuk ke kolom yang tepat; “Civilité” dan “Matricule” tetap Anda isi sendiri.
-date: 2026-12-20
+date: 2026-12-19
 author: Quanhex
 tags:
   - privasi
@@ -10,7 +10,7 @@ translationKey: alex-in-luxembourg
 translatedFrom:
   language: en
   hash: 4a013b2dd4e1a5b6
-draft: true
+draft: false
 ---
 
 Formulir Luksemburg berbahasa Prancis atau Jerman, sering Inggris, dan menanyakan hal yang tidak pernah ditanyakan formulir AS: civilité atau Anrede, état civil, kewarganegaraan, titre de séjour, dan matricule Anda.

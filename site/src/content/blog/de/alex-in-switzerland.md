@@ -1,7 +1,7 @@
 ---
 title: Alex funktioniert jetzt bei Bewerbungen in der Schweiz
 description: Alex füllt jetzt Bewerbungsformulare in der Schweiz aus. Name und Adresse kommen ins richtige Feld; „Civilité“ und „Numéro AVS“ bleiben bei Ihnen.
-date: 2026-12-20
+date: 2026-12-19
 author: Quanhex
 tags:
   - Datenschutz
@@ -10,7 +10,7 @@ translationKey: alex-in-switzerland
 translatedFrom:
   language: en
   hash: 83c217ab971cb483
-draft: true
+draft: false
 ---
 
 Schweizer Formulare gibt es auf Deutsch, Französisch und manchmal Englisch, jeweils mit eigenen Wörtern: Vorname, Name, PLZ und Ort auf Deutsch; Prénom, Nom, NPA und Localité auf Französisch. Sie fragen auch, was ein US-Formular nie fragt: Ihre Anrede oder Civilité, Ihren Zivilstand oder état civil, Ihre Staatsangehörigkeit, Ihre Bewilligung und Ihre AHV- oder AVS-Nummer.

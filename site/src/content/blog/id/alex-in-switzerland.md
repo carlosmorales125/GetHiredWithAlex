@@ -1,7 +1,7 @@
 ---
 title: Alex kini berfungsi untuk lamaran di Swiss
 description: Alex kini mengisi formulir lamaran di Swiss. Nama dan alamat masuk ke kolom yang tepat; “Civilité” dan “Numéro AVS” tetap Anda isi sendiri.
-date: 2026-12-20
+date: 2026-12-19
 author: Quanhex
 tags:
   - privasi
@@ -10,7 +10,7 @@ translationKey: alex-in-switzerland
 translatedFrom:
   language: en
   hash: 83c217ab971cb483
-draft: true
+draft: false
 ---
 
 Formulir Swiss tersedia dalam bahasa Jerman, Prancis, dan kadang Inggris, masing-masing dengan istilahnya sendiri: Vorname, Name, PLZ, dan Ort dalam bahasa Jerman; Prénom, Nom, NPA, dan Localité dalam bahasa Prancis. Formulir itu juga menanyakan hal yang tidak pernah ditanyakan formulir AS: Anrede atau civilité, Zivilstand atau état civil, kewarganegaraan, izin tinggal, dan nomor AHV atau AVS Anda.

@@ -1,7 +1,7 @@
 ---
 title: 'Alex এখন লিখটেনস্টাইনের চাকরির আবেদনে কাজ করে'
 description: 'Alex এখন লিখটেনস্টাইনের চাকরির ফর্ম পূরণ করে। নাম ও ঠিকানা ঠিক ঘরে বসে; আপনার “Anrede” আর “AHV-Nummer” থাকে আপনার হাতেই।'
-date: 2026-12-20
+date: 2026-12-19
 author: Quanhex
 tags:
   - গোপনীয়তা
@@ -10,7 +10,7 @@ translationKey: alex-in-liechtenstein
 translatedFrom:
   language: en
   hash: 73e59bdd6545449e
-draft: true
+draft: false
 ---
 
 লিখটেনস্টাইনের ফর্ম জার্মান ভাষায়, কখনো কখনো ইংরেজিতে, আর জার্মানভাষী অন্য ফর্মগুলো যা জানতে চায়, এগুলোও তা-ই চায়: আপনার Anrede, Staatsangehörigkeit, Zivilstand, Aufenthaltsbewilligung আর আপনার AHV-Nummer।

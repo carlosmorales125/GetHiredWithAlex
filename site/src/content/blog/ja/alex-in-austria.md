@@ -1,7 +1,7 @@
 ---
 title: Alex がオーストリアの求人応募に対応しました
 description: Alex がオーストリアの応募フォームに入力できるようになりました。氏名と住所は正しい欄へ。「Anrede」、「SV-Nummer」はご自身で入力します。
-date: 2026-12-20
+date: 2026-12-19
 author: Quanhex
 tags:
   - プライバシー
@@ -10,7 +10,7 @@ translationKey: alex-in-austria
 translatedFrom:
   language: en
   hash: 786853a5f9ffe6d5
-draft: true
+draft: false
 ---
 
 オーストリアの応募フォームはドイツ語で、独特の言葉があります。Vorname と Nachname、PLZ と Ort、そして米国のフォームにはまずない質問、たとえば Anrede、Staatsbürgerschaft、Religionsbekenntnis、SV-Nummer などです。

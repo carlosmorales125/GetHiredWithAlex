@@ -1,12 +1,12 @@
 ---
 title: 'Alex now works for job applications in Germany'
 description: 'Alex now fills German job forms in German or English: Vorname, Name, Straße and Hausnummer apart. Your Steuer-ID, IBAN and Anrede stay with you.'
-date: 2026-12-20
+date: 2026-12-19
 author: 'Quanhex'
 tags: ['privacy', 'resumes']
 translationKey: 'alex-in-germany'
 translatedFrom: null
-draft: true
+draft: false
 ---
 
 Alex could already write your Lebenslauf and Anschreiben in German, but filling in a German application form was another matter. German forms split your name into "Vorname" and a bare "Name" that means your family name. They often ask for your street and house number in two fields, or in one. And many ask things a US form never does: your Anrede (Herr or Frau), your date of birth, your nationality, your Familienstand, your Konfession and your Steuer-ID.

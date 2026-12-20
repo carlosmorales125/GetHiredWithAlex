@@ -1,7 +1,7 @@
 ---
 title: 'يعمل Alex الآن مع طلبات التوظيف في ليختنشتاين'
 description: 'يملأ Alex الآن نماذج التوظيف في ليختنشتاين. يذهب اسمك وعنوانك إلى الحقول الصحيحة، ويبقى «Anrede» و«AHV-Nummer» معك.'
-date: 2026-12-20
+date: 2026-12-19
 author: Quanhex
 tags:
   - الخصوصية
@@ -10,7 +10,7 @@ translationKey: alex-in-liechtenstein
 translatedFrom:
   language: en
   hash: 73e59bdd6545449e
-draft: true
+draft: false
 ---
 
 نماذج ليختنشتاين بالألمانية، وأحيانًا بالإنجليزية، وتسأل عمّا تسأل عنه النماذج الألمانية الأخرى: Anrede وStaatsangehörigkeit وZivilstand وAufenthaltsbewilligung وAHV-Nummer.

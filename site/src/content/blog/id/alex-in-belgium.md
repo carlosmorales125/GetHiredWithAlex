@@ -1,7 +1,7 @@
 ---
 title: Alex kini berfungsi untuk lamaran di Belgia
 description: Alex kini mengisi formulir lamaran di Belgia. Nama dan alamat masuk ke kolom yang tepat; “Aanhef” dan “Rijksregisternummer” tetap Anda isi sendiri.
-date: 2026-12-20
+date: 2026-12-19
 author: Quanhex
 tags:
   - privasi
@@ -10,7 +10,7 @@ translationKey: alex-in-belgium
 translatedFrom:
   language: en
   hash: a2fd1b2c71f6e664
-draft: true
+draft: false
 ---
 
 Formulir Belgia sebagian besar berbahasa Belanda di Flanders, Prancis di Wallonia, dan salah satunya di Brussel, kadang Jerman atau Inggris, masing-masing dengan istilahnya sendiri: Voornaam, Achternaam, Postcode, dan Woonplaats, atau Prénom, Nom, dan Code postal. Formulir itu juga menanyakan aanhef atau civilité, burgerlijke staat, kewarganegaraan, verblijfsvergunning, dan rijksregisternummer Anda.

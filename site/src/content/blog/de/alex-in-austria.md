@@ -1,7 +1,7 @@
 ---
 title: Alex funktioniert jetzt bei Bewerbungen in Österreich
 description: Alex füllt jetzt Bewerbungsformulare in Österreich aus. Name und Adresse kommen ins richtige Feld; „Anrede“ und „SV-Nummer“ bleiben bei Ihnen.
-date: 2026-12-20
+date: 2026-12-19
 author: Quanhex
 tags:
   - Datenschutz
@@ -10,7 +10,7 @@ translationKey: alex-in-austria
 translatedFrom:
   language: en
   hash: 786853a5f9ffe6d5
-draft: true
+draft: false
 ---
 
 Österreichische Bewerbungsformulare sind auf Deutsch und haben ihre eigenen Wörter: Vorname und Nachname, PLZ und Ort sowie Fragen, die ein US-Formular nie stellt, etwa nach Ihrer Anrede, Ihrer Staatsbürgerschaft, Ihrem Religionsbekenntnis oder Ihrer SV-Nummer.

@@ -1,7 +1,7 @@
 ---
 title: 'Alex теперь помогает с откликами в Бельгии'
 description: 'Alex заполняет формы откликов в Бельгии. Имя и адрес попадают в нужные поля, а «Aanhef» и «Rijksregisternummer» остаются за вами.'
-date: 2026-12-20
+date: 2026-12-19
 author: Quanhex
 tags:
   - конфиденциальность
@@ -10,7 +10,7 @@ translationKey: alex-in-belgium
 translatedFrom:
   language: en
   hash: a2fd1b2c71f6e664
-draft: true
+draft: false
 ---
 
 Бельгийские формы во Фландрии чаще всего на нидерландском, в Валлонии — на французском, в Брюсселе — на любом из них, иногда на немецком или английском, и в каждом языке свои слова: Voornaam, Achternaam, Postcode и Woonplaats или Prénom, Nom и Code postal. Кроме того, в них спрашивают aanhef или civilité, burgerlijke staat, гражданство, verblijfsvergunning и rijksregisternummer.

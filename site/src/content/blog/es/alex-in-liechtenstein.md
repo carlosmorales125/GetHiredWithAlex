@@ -1,7 +1,7 @@
 ---
 title: Alex ya funciona para solicitudes en Liechtenstein
 description: Alex ya rellena formularios de empleo en Liechtenstein. Tu nombre y dirección van a sus campos; «Anrede» y «AHV-Nummer» quedan en tus manos.
-date: 2026-12-20
+date: 2026-12-19
 author: Quanhex
 tags:
   - privacidad
@@ -10,7 +10,7 @@ translationKey: alex-in-liechtenstein
 translatedFrom:
   language: en
   hash: 73e59bdd6545449e
-draft: true
+draft: false
 ---
 
 Los formularios de Liechtenstein están en alemán, a veces en inglés, y preguntan lo que preguntan otros formularios en alemán: tu Anrede, tu Staatsangehörigkeit, tu Zivilstand, tu Aufenthaltsbewilligung y tu AHV-Nummer.

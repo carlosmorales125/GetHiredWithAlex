@@ -1,7 +1,7 @@
 ---
 title: 'Alex nay hỗ trợ hồ sơ xin việc tại Áo'
 description: 'Alex nay điền biểu mẫu xin việc tại Áo. Tên và địa chỉ vào đúng ô; “Anrede” và “SV-Nummer” vẫn do bạn tự điền.'
-date: 2026-12-20
+date: 2026-12-19
 author: Quanhex
 tags:
   - quyền riêng tư
@@ -10,7 +10,7 @@ translationKey: alex-in-austria
 translatedFrom:
   language: en
   hash: 786853a5f9ffe6d5
-draft: true
+draft: false
 ---
 
 Biểu mẫu xin việc ở Áo viết bằng tiếng Đức và có những từ riêng: Vorname và Nachname, PLZ và Ort, cùng những câu hỏi mà biểu mẫu ở Mỹ không bao giờ hỏi, chẳng hạn Anrede, Staatsbürgerschaft, Religionsbekenntnis hay SV-Nummer của bạn.

@@ -1,7 +1,7 @@
 ---
 title: Alex अब स्विट्ज़रलैंड में नौकरी आवेदनों के लिए काम करता है
 description: Alex अब स्विट्ज़रलैंड में नौकरी के फ़ॉर्म भरता है। आपका नाम और पता सही फ़ील्ड में जाते हैं; “Civilité” और “Numéro AVS” आपके पास ही रहते हैं।
-date: 2026-12-20
+date: 2026-12-19
 author: Quanhex
 tags:
   - निजता
@@ -10,7 +10,7 @@ translationKey: alex-in-switzerland
 translatedFrom:
   language: en
   hash: 83c217ab971cb483
-draft: true
+draft: false
 ---
 
 स्विट्ज़रलैंड के फ़ॉर्म जर्मन, फ़्रेंच और कभी-कभी अंग्रेज़ी में होते हैं, और हर भाषा के अपने शब्द हैं: जर्मन में Vorname, Name, PLZ और Ort; फ़्रेंच में Prénom, Nom, NPA और Localité। ये फ़ॉर्म वह भी पूछते हैं जो अमेरिकी फ़ॉर्म कभी नहीं पूछता: Anrede या Civilité, Zivilstand या état civil, आपकी राष्ट्रीयता, आपका परमिट और आपका AHV या AVS नंबर।

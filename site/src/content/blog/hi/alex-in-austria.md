@@ -1,7 +1,7 @@
 ---
 title: Alex अब ऑस्ट्रिया में नौकरी आवेदनों के लिए काम करता है
 description: Alex अब ऑस्ट्रिया में नौकरी के फ़ॉर्म भरता है। आपका नाम और पता सही फ़ील्ड में जाते हैं; “Anrede” और “SV-Nummer” आपके पास ही रहते हैं।
-date: 2026-12-20
+date: 2026-12-19
 author: Quanhex
 tags:
   - निजता
@@ -10,7 +10,7 @@ translationKey: alex-in-austria
 translatedFrom:
   language: en
   hash: 786853a5f9ffe6d5
-draft: true
+draft: false
 ---
 
 ऑस्ट्रिया के आवेदन फ़ॉर्म जर्मन में होते हैं, और उनके अपने शब्द हैं: Vorname और Nachname, PLZ और Ort, और ऐसे सवाल जो अमेरिकी फ़ॉर्म कभी नहीं पूछता, जैसे Anrede, Staatsbürgerschaft, Religionsbekenntnis या SV-Nummer।

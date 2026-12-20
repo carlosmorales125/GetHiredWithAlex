@@ -1,7 +1,7 @@
 ---
 title: 'Alex vous aide désormais à postuler en Belgique'
 description: 'Alex remplit les formulaires de candidature en Belgique. Nom et adresse vont dans les bons champs ; « Aanhef » et « Rijksregisternummer » restent à vous.'
-date: 2026-12-20
+date: 2026-12-19
 author: Quanhex
 tags:
   - confidentialité
@@ -10,7 +10,7 @@ translationKey: alex-in-belgium
 translatedFrom:
   language: en
   hash: a2fd1b2c71f6e664
-draft: true
+draft: false
 ---
 
 Les formulaires belges sont surtout en néerlandais en Flandre, en français en Wallonie et dans l’une ou l’autre langue à Bruxelles, parfois en allemand ou en anglais, chacun avec son propre vocabulaire : Voornaam, Achternaam, Postcode et Woonplaats, ou Prénom, Nom et Code postal. Ils demandent aussi votre aanhef ou civilité, votre burgerlijke staat, votre nationalité, votre verblijfsvergunning et votre rijksregisternummer.

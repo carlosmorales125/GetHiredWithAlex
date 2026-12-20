@@ -1,7 +1,7 @@
 ---
 title: Alex がドイツの求人応募に対応しました
 description: Alex がドイツの応募フォームに入力できるように。ドイツ語・英語に対応し、Vorname・Name、通り名と番地は別に入力。Steuer-ID、IBAN、Anrede はあなたの手元に。
-date: 2026-12-20
+date: 2026-12-19
 author: Quanhex
 tags:
   - プライバシー
@@ -10,7 +10,7 @@ translationKey: alex-in-germany
 translatedFrom:
   language: en
   hash: f4147a156c33b197
-draft: true
+draft: false
 ---
 
 Alex は以前から、ドイツ語であなたの履歴書（Lebenslauf）と送付状（Anschreiben）を書くことができましたが、ドイツの応募フォームへの入力は別の話でした。ドイツのフォームは、名前を「Vorname」と、姓を意味する「Name」だけの欄に分けています。通り名と番地を2つの欄で、または1つの欄で尋ねることも多くあります。さらに、アメリカのフォームでは決して尋ねないことを多くのフォームが尋ねます。Anrede（Herr か Frau か）、生年月日、国籍、Familienstand、Konfession、Steuer-ID などです。

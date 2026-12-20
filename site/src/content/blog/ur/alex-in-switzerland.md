@@ -1,7 +1,7 @@
 ---
 title: 'Alex اب سوئٹزرلینڈ میں درخواستوں کے لیے کام کرتی ہے'
 description: 'Alex اب سوئٹزرلینڈ میں ملازمت کے فارم بھرتی ہے۔ آپ کا نام اور پتہ درست خانوں میں جاتے ہیں؛ «Civilité» اور «Numéro AVS» آپ کے پاس رہتے ہیں۔'
-date: 2026-12-20
+date: 2026-12-19
 author: Quanhex
 tags:
   - رازداری
@@ -10,7 +10,7 @@ translationKey: alex-in-switzerland
 translatedFrom:
   language: en
   hash: 83c217ab971cb483
-draft: true
+draft: false
 ---
 
 سوئٹزرلینڈ کے فارم جرمن، فرانسیسی اور کبھی کبھی انگریزی میں ہوتے ہیں، اور ہر زبان کے اپنے الفاظ ہیں: جرمن میں Vorname، Name، PLZ اور Ort؛ فرانسیسی میں Prénom، Nom، NPA اور Localité۔ یہ وہ بھی پوچھتے ہیں جو امریکی فارم کبھی نہیں پوچھتا: آپ کا Anrede یا Civilité، Zivilstand یا état civil، قومیت، اجازت نامہ، اور AHV یا AVS نمبر۔

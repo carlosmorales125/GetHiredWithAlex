@@ -1,7 +1,7 @@
 ---
 title: 'Alex بقى شغال مع طلبات الشغل في النمسا'
 description: 'Alex بقى بيملا نماذج الشغل في النمسا. اسمك وعنوانك بيروحوا للخانات الصح، و«Anrede» و«SV-Nummer» بيفضلوا معاك.'
-date: 2026-12-20
+date: 2026-12-19
 author: Quanhex
 tags:
   - الخصوصية
@@ -10,7 +10,7 @@ translationKey: alex-in-austria
 translatedFrom:
   language: en
   hash: 786853a5f9ffe6d5
-draft: true
+draft: false
 ---
 
 نماذج التقديم في النمسا بالألماني، وليها كلماتها الخاصة: Vorname وNachname، وPLZ وOrt، وأسئلة النموذج الأمريكي عمره ما بيسألها، زي Anrede أو Staatsbürgerschaft أو Religionsbekenntnis أو SV-Nummer.

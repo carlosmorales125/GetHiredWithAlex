@@ -1,7 +1,7 @@
 ---
 title: 'Alex теперь помогает с откликами в Австрии'
 description: 'Alex заполняет формы откликов в Австрии. Имя и адрес попадают в нужные поля, а «Anrede» и «SV-Nummer» остаются за вами.'
-date: 2026-12-20
+date: 2026-12-19
 author: Quanhex
 tags:
   - конфиденциальность
@@ -10,7 +10,7 @@ translationKey: alex-in-austria
 translatedFrom:
   language: en
   hash: 786853a5f9ffe6d5
-draft: true
+draft: false
 ---
 
 Австрийские формы откликов составлены на немецком, и в них свои слова: Vorname и Nachname, PLZ и Ort, а ещё вопросы, которых никогда не бывает в американских формах, например об Anrede, Staatsbürgerschaft, Religionsbekenntnis или SV-Nummer.

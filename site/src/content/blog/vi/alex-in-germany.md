@@ -1,7 +1,7 @@
 ---
 title: Alex nay đã hỗ trợ hồ sơ xin việc tại Đức
 description: 'Alex điền biểu mẫu xin việc của Đức bằng tiếng Đức hoặc Anh: Vorname, Name, tên đường và số nhà tách riêng. Steuer-ID, IBAN và Anrede do bạn tự điền.'
-date: 2026-12-20
+date: 2026-12-19
 author: Quanhex
 tags:
   - quyền riêng tư
@@ -10,7 +10,7 @@ translationKey: alex-in-germany
 translatedFrom:
   language: en
   hash: f4147a156c33b197
-draft: true
+draft: false
 ---
 
 Alex vốn đã viết được CV (Lebenslauf) và thư xin việc (Anschreiben) của bạn bằng tiếng Đức, nhưng điền một biểu mẫu xin việc của Đức lại là chuyện khác. Biểu mẫu của Đức tách tên bạn thành "Vorname" và một ô chỉ ghi "Name", nghĩa là họ. Chúng thường hỏi tên đường và số nhà ở hai ô, hoặc gộp trong một ô. Và nhiều biểu mẫu hỏi những điều mà biểu mẫu Mỹ không bao giờ hỏi: Anrede của bạn (Herr hoặc Frau), ngày sinh, quốc tịch, Familienstand, Konfession và Steuer-ID.

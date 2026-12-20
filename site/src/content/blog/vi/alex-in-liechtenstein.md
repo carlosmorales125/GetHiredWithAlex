@@ -1,7 +1,7 @@
 ---
 title: 'Alex nay hỗ trợ hồ sơ xin việc tại Liechtenstein'
 description: 'Alex nay điền biểu mẫu xin việc tại Liechtenstein. Tên và địa chỉ vào đúng ô; “Anrede” và “AHV-Nummer” vẫn do bạn tự điền.'
-date: 2026-12-20
+date: 2026-12-19
 author: Quanhex
 tags:
   - quyền riêng tư
@@ -10,7 +10,7 @@ translationKey: alex-in-liechtenstein
 translatedFrom:
   language: en
   hash: 73e59bdd6545449e
-draft: true
+draft: false
 ---
 
 Biểu mẫu ở Liechtenstein viết bằng tiếng Đức, đôi khi bằng tiếng Anh, và hỏi những điều mà các biểu mẫu tiếng Đức khác cũng hỏi: Anrede, Staatsangehörigkeit, Zivilstand, Aufenthaltsbewilligung và AHV-Nummer của bạn.

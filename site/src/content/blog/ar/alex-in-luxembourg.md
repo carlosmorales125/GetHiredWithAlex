@@ -1,7 +1,7 @@
 ---
 title: 'يعمل Alex الآن مع طلبات التوظيف في لوكسمبورغ'
 description: 'يملأ Alex الآن نماذج التوظيف في لوكسمبورغ. يذهب اسمك وعنوانك إلى الحقول الصحيحة، ويبقى «Civilité» و«Matricule» معك.'
-date: 2026-12-20
+date: 2026-12-19
 author: Quanhex
 tags:
   - الخصوصية
@@ -10,7 +10,7 @@ translationKey: alex-in-luxembourg
 translatedFrom:
   language: en
   hash: 4a013b2dd4e1a5b6
-draft: true
+draft: false
 ---
 
 نماذج لوكسمبورغ بالفرنسية أو الألمانية، وكثيرًا ما تكون بالإنجليزية، وتسأل عمّا لا يسأل عنه نموذج أمريكي أبدًا: civilité أو Anrede، وétat civil، وجنسيتك، وtitre de séjour، وmatricule.

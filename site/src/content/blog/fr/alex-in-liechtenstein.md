@@ -1,7 +1,7 @@
 ---
 title: 'Alex vous aide désormais à postuler au Liechtenstein'
 description: 'Alex remplit les formulaires de candidature au Liechtenstein. Nom et adresse vont dans les bons champs ; « Anrede » et « AHV-Nummer » restent à vous.'
-date: 2026-12-20
+date: 2026-12-19
 author: Quanhex
 tags:
   - confidentialité
@@ -10,7 +10,7 @@ translationKey: alex-in-liechtenstein
 translatedFrom:
   language: en
   hash: 73e59bdd6545449e
-draft: true
+draft: false
 ---
 
 Les formulaires du Liechtenstein sont en allemand, parfois en anglais, et posent les mêmes questions que les autres formulaires germanophones : votre Anrede, votre Staatsangehörigkeit, votre Zivilstand, votre Aufenthaltsbewilligung et votre AHV-Nummer.

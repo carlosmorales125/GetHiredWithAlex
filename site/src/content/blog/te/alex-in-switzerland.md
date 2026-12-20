@@ -1,7 +1,7 @@
 ---
 title: Alex ఇప్పుడు స్విట్జర్లాండ్‌లో దరఖాస్తులకు పనిచేస్తుంది
 description: Alex ఇప్పుడు స్విట్జర్లాండ్‌లో ఉద్యోగ ఫారాలను నింపుతుంది. మీ పేరు, చిరునామా సరైన ఫీల్డ్‌లలోకి వెళ్తాయి; “Civilité”, “Numéro AVS” మీ దగ్గరే ఉంటాయి.
-date: 2026-12-20
+date: 2026-12-19
 author: Quanhex
 tags:
   - గోప్యత
@@ -10,7 +10,7 @@ translationKey: alex-in-switzerland
 translatedFrom:
   language: en
   hash: 83c217ab971cb483
-draft: true
+draft: false
 ---
 
 స్విట్జర్లాండ్ ఫారాలు జర్మన్‌లో, ఫ్రెంచ్‌లో, కొన్నిసార్లు ఇంగ్లిష్‌లో ఉంటాయి, ఒక్కో భాషకు సొంత పదాలు ఉంటాయి: జర్మన్‌లో Vorname, Name, PLZ, Ort; ఫ్రెంచ్‌లో Prénom, Nom, NPA, Localité. అమెరికా ఫారం ఎప్పుడూ అడగనివి కూడా ఇవి అడుగుతాయి: Anrede లేదా Civilité, Zivilstand లేదా état civil, మీ జాతీయత, మీ పర్మిట్, మీ AHV లేదా AVS నంబర్.

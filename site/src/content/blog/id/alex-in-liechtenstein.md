@@ -1,7 +1,7 @@
 ---
 title: Alex kini berfungsi untuk lamaran di Liechtenstein
 description: Alex kini mengisi formulir lamaran di Liechtenstein. Nama dan alamat masuk ke kolom yang tepat; “Anrede” dan “AHV-Nummer” tetap Anda isi sendiri.
-date: 2026-12-20
+date: 2026-12-19
 author: Quanhex
 tags:
   - privasi
@@ -10,7 +10,7 @@ translationKey: alex-in-liechtenstein
 translatedFrom:
   language: en
   hash: 73e59bdd6545449e
-draft: true
+draft: false
 ---
 
 Formulir Liechtenstein berbahasa Jerman, kadang Inggris, dan menanyakan hal yang sama dengan formulir berbahasa Jerman lainnya: Anrede, Staatsangehörigkeit, Zivilstand, Aufenthaltsbewilligung, dan AHV-Nummer Anda.

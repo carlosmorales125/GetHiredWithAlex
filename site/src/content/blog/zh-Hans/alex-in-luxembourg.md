@@ -1,7 +1,7 @@
 ---
 title: Alex 现已支持卢森堡的求职申请
 description: Alex 现在可以填写卢森堡的求职表格。姓名和地址会填入正确的栏位；“Civilité”和“Matricule”由你自己填写。
-date: 2026-12-20
+date: 2026-12-19
 author: Quanhex
 tags:
   - 隐私
@@ -10,7 +10,7 @@ translationKey: alex-in-luxembourg
 translatedFrom:
   language: en
   hash: 4a013b2dd4e1a5b6
-draft: true
+draft: false
 ---
 
 卢森堡的表格使用法语或德语，常常也有英语，问的是美国表格从不会问的问题：你的 civilité 或 Anrede、état civil、国籍、titre de séjour 和 matricule。

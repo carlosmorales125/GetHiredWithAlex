@@ -1,7 +1,7 @@
 ---
 title: 'Alex اب آسٹریا میں ملازمت کی درخواستوں کے لیے کام کرتی ہے'
 description: 'Alex اب آسٹریا میں ملازمت کے فارم بھرتی ہے۔ آپ کا نام اور پتہ درست خانوں میں جاتے ہیں؛ «Anrede» اور «SV-Nummer» آپ کے پاس رہتے ہیں۔'
-date: 2026-12-20
+date: 2026-12-19
 author: Quanhex
 tags:
   - رازداری
@@ -10,7 +10,7 @@ translationKey: alex-in-austria
 translatedFrom:
   language: en
   hash: 786853a5f9ffe6d5
-draft: true
+draft: false
 ---
 
 آسٹریا کے درخواست فارم جرمن میں ہوتے ہیں اور ان کے اپنے الفاظ ہیں: Vorname اور Nachname، PLZ اور Ort، اور ایسے سوال جو امریکی فارم کبھی نہیں پوچھتا، جیسے آپ کا Anrede، Staatsbürgerschaft، Religionsbekenntnis یا SV-Nummer۔

@@ -1,7 +1,7 @@
 ---
 title: Alex अब जर्मनी में नौकरी के आवेदनों के लिए काम करता है
 description: 'Alex अब जर्मन फ़ॉर्म जर्मन या अंग्रेज़ी में भरता है: Vorname, Name, सड़क और मकान नंबर अलग-अलग। Steuer-ID, IBAN और Anrede आपके पास रहते हैं।'
-date: 2026-12-20
+date: 2026-12-19
 author: Quanhex
 tags:
   - निजता
@@ -10,7 +10,7 @@ translationKey: alex-in-germany
 translatedFrom:
   language: en
   hash: f4147a156c33b197
-draft: true
+draft: false
 ---
 
 Alex पहले से ही आपका रिज़्यूमे (Lebenslauf) और कवर लेटर (Anschreiben) जर्मन में लिख सकता था, लेकिन जर्मन आवेदन फ़ॉर्म भरना एक अलग बात थी। जर्मन फ़ॉर्म आपके नाम को "Vorname" और सिर्फ़ "Name" में बाँट देते हैं, जिसका मतलब उपनाम है। वे अक्सर सड़क और मकान नंबर दो खानों में, या एक ही खाने में माँगते हैं। और बहुत से फ़ॉर्म ऐसी बातें पूछते हैं जो अमेरिकी फ़ॉर्म कभी नहीं पूछता: आपका Anrede (Herr या Frau), जन्म की तारीख़, राष्ट्रीयता, Familienstand, Konfession और Steuer-ID।

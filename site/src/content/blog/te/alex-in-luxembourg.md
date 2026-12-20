@@ -1,7 +1,7 @@
 ---
 title: Alex ఇప్పుడు లక్సెంబర్గ్‌లో దరఖాస్తులకు పనిచేస్తుంది
 description: Alex ఇప్పుడు లక్సెంబర్గ్‌లో ఉద్యోగ ఫారాలను నింపుతుంది. మీ పేరు, చిరునామా సరైన ఫీల్డ్‌లలోకి వెళ్తాయి; “Civilité”, “Matricule” మీ దగ్గరే ఉంటాయి.
-date: 2026-12-20
+date: 2026-12-19
 author: Quanhex
 tags:
   - గోప్యత
@@ -10,7 +10,7 @@ translationKey: alex-in-luxembourg
 translatedFrom:
   language: en
   hash: 4a013b2dd4e1a5b6
-draft: true
+draft: false
 ---
 
 లక్సెంబర్గ్ ఫారాలు ఫ్రెంచ్‌లో లేదా జర్మన్‌లో, తరచుగా ఇంగ్లిష్‌లో ఉంటాయి, అమెరికా ఫారం ఎప్పుడూ అడగనివి అడుగుతాయి: civilité లేదా Anrede, état civil, మీ జాతీయత, titre de séjour, matricule.

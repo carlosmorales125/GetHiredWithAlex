@@ -1,7 +1,7 @@
 ---
 title: Alex ఇప్పుడు లిక్టెన్‌స్టైన్‌లో దరఖాస్తులకు పనిచేస్తుంది
 description: Alex ఇప్పుడు లిక్టెన్‌స్టైన్‌లో ఉద్యోగ ఫారాలను నింపుతుంది. మీ పేరు, చిరునామా సరైన ఫీల్డ్‌లలోకి వెళ్తాయి; “Anrede”, “AHV-Nummer” మీ దగ్గరే ఉంటాయి.
-date: 2026-12-20
+date: 2026-12-19
 author: Quanhex
 tags:
   - గోప్యత
@@ -10,7 +10,7 @@ translationKey: alex-in-liechtenstein
 translatedFrom:
   language: en
   hash: 73e59bdd6545449e
-draft: true
+draft: false
 ---
 
 లిక్టెన్‌స్టైన్ ఫారాలు జర్మన్‌లో, కొన్నిసార్లు ఇంగ్లిష్‌లో ఉంటాయి, జర్మన్ భాషలోని ఇతర ఫారాలు అడిగేవే అడుగుతాయి: Anrede, Staatsangehörigkeit, Zivilstand, Aufenthaltsbewilligung, AHV-Nummer.

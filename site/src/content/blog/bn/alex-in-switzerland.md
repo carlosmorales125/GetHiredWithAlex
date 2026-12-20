@@ -1,7 +1,7 @@
 ---
 title: 'Alex এখন সুইজারল্যান্ডের চাকরির আবেদনে কাজ করে'
 description: 'Alex এখন সুইজারল্যান্ডের চাকরির ফর্ম পূরণ করে। নাম ও ঠিকানা ঠিক ঘরে বসে; আপনার “Civilité” আর “Numéro AVS” থাকে আপনার হাতেই।'
-date: 2026-12-20
+date: 2026-12-19
 author: Quanhex
 tags:
   - গোপনীয়তা
@@ -10,7 +10,7 @@ translationKey: alex-in-switzerland
 translatedFrom:
   language: en
   hash: 83c217ab971cb483
-draft: true
+draft: false
 ---
 
 সুইজারল্যান্ডের ফর্ম আসে জার্মান, ফরাসি আর কখনো কখনো ইংরেজিতে, প্রতিটির নিজস্ব শব্দ নিয়ে: জার্মানে Vorname, Name, PLZ আর Ort; ফরাসিতে Prénom, Nom, NPA আর Localité। মার্কিন ফর্মে কখনো থাকে না এমন প্রশ্নও এগুলোতে থাকে: আপনার Anrede বা Civilité, Zivilstand বা état civil, জাতীয়তা, অনুমতিপত্র, আর আপনার AHV বা AVS নম্বর।

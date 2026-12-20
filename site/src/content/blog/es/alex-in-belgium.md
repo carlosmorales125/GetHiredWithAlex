@@ -1,7 +1,7 @@
 ---
 title: Alex ya funciona para solicitudes en Bélgica
 description: Alex ya rellena formularios de empleo en Bélgica. Tu nombre y dirección van a sus campos; «Aanhef» y «Rijksregisternummer» quedan en tus manos.
-date: 2026-12-20
+date: 2026-12-19
 author: Quanhex
 tags:
   - privacidad
@@ -10,7 +10,7 @@ translationKey: alex-in-belgium
 translatedFrom:
   language: en
   hash: a2fd1b2c71f6e664
-draft: true
+draft: false
 ---
 
 Los formularios belgas están sobre todo en neerlandés en Flandes, en francés en Valonia y en uno u otro en Bruselas, a veces en alemán o inglés, cada uno con sus palabras: Voornaam, Achternaam, Postcode y Woonplaats, o Prénom, Nom y Code postal. También preguntan tu aanhef o civilité, tu burgerlijke staat, tu nacionalidad, tu verblijfsvergunning y tu rijksregisternummer.

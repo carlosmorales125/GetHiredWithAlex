@@ -1,7 +1,7 @@
 ---
 title: 'يعمل Alex الآن مع طلبات التوظيف في النمسا'
 description: 'يملأ Alex الآن نماذج التوظيف في النمسا. يذهب اسمك وعنوانك إلى الحقول الصحيحة، ويبقى «Anrede» و«SV-Nummer» معك.'
-date: 2026-12-20
+date: 2026-12-19
 author: Quanhex
 tags:
   - الخصوصية
@@ -10,7 +10,7 @@ translationKey: alex-in-austria
 translatedFrom:
   language: en
   hash: 786853a5f9ffe6d5
-draft: true
+draft: false
 ---
 
 نماذج التقديم في النمسا بالألمانية، ولها مفرداتها الخاصة: Vorname وNachname، وPLZ وOrt، وأسئلة لا يطرحها نموذج أمريكي أبدًا، مثل Anrede أو Staatsbürgerschaft أو Religionsbekenntnis أو SV-Nummer.

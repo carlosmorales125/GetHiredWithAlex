@@ -1,7 +1,7 @@
 ---
 title: 'Alex já funciona para candidaturas na Áustria'
 description: 'Alex já preenche formulários de emprego na Áustria. Nome e morada vão para os campos certos; o seu “Anrede” e o seu “SV-Nummer” ficam consigo.'
-date: 2026-12-20
+date: 2026-12-19
 author: Quanhex
 tags:
   - privacidade
@@ -10,7 +10,7 @@ translationKey: alex-in-austria
 translatedFrom:
   language: en
   hash: 786853a5f9ffe6d5
-draft: true
+draft: false
 ---
 
 Os formulários de candidatura da Áustria são em alemão e têm palavras próprias: Vorname e Nachname, PLZ e Ort, e perguntas que um formulário norte-americano nunca faz, como a sua Anrede, a sua Staatsbürgerschaft, o seu Religionsbekenntnis ou o seu SV-Nummer.

@@ -1,7 +1,7 @@
 ---
 title: Alex 现已支持德国的求职申请
 description: Alex 现在能用德语或英语填写德国求职表格：Vorname、Name、街道和门牌号分开填。Steuer-ID、IBAN 和 Anrede 由你自己填写。
-date: 2026-12-20
+date: 2026-12-19
 author: Quanhex
 tags:
   - 隐私
@@ -10,7 +10,7 @@ translationKey: alex-in-germany
 translatedFrom:
   language: en
   hash: f4147a156c33b197
-draft: true
+draft: false
 ---
 
 Alex 早就能用德语写你的简历（Lebenslauf）和求职信（Anschreiben），但填写德国的求职申请表是另一回事。德国的表格把你的姓名分成“Vorname”和只写着“Name”的一栏，后者指姓。街道和门牌号常常分成两栏来问，有时合成一栏。而且很多表格会问美国表格从不会问的事：你的 Anrede（Herr 还是 Frau）、出生日期、国籍、Familienstand、Konfession 和 Steuer-ID。

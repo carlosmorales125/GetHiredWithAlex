@@ -1,7 +1,7 @@
 ---
 title: Alex funktioniert jetzt bei Bewerbungen in Liechtenstein
 description: Alex füllt jetzt Bewerbungsformulare in Liechtenstein aus. Name und Adresse kommen ins richtige Feld; „Anrede“ und „AHV-Nummer“ bleiben bei Ihnen.
-date: 2026-12-20
+date: 2026-12-19
 author: Quanhex
 tags:
   - Datenschutz
@@ -10,7 +10,7 @@ translationKey: alex-in-liechtenstein
 translatedFrom:
   language: en
   hash: 73e59bdd6545449e
-draft: true
+draft: false
 ---
 
 Formulare in Liechtenstein sind auf Deutsch, manchmal auf Englisch, und fragen, was andere deutschsprachige Formulare auch fragen: Ihre Anrede, Ihre Staatsangehörigkeit, Ihren Zivilstand, Ihre Aufenthaltsbewilligung und Ihre AHV-Nummer.

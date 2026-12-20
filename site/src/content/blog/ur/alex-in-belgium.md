@@ -1,7 +1,7 @@
 ---
 title: 'Alex اب بیلجیم میں ملازمت کی درخواستوں کے لیے کام کرتی ہے'
 description: 'Alex اب بیلجیم میں ملازمت کے فارم بھرتی ہے۔ آپ کا نام اور پتہ درست خانوں میں جاتے ہیں؛ «Aanhef» اور «Rijksregisternummer» آپ کے پاس رہتے ہیں۔'
-date: 2026-12-20
+date: 2026-12-19
 author: Quanhex
 tags:
   - رازداری
@@ -10,7 +10,7 @@ translationKey: alex-in-belgium
 translatedFrom:
   language: en
   hash: a2fd1b2c71f6e664
-draft: true
+draft: false
 ---
 
 بیلجیم کے فارم فلینڈرز میں زیادہ تر ڈچ میں، والونیا میں فرانسیسی میں، اور برسلز میں ان دونوں میں سے کسی ایک میں ہوتے ہیں، کبھی کبھی جرمن یا انگریزی میں بھی، اور ہر زبان کے اپنے الفاظ ہیں: Voornaam، Achternaam، Postcode اور Woonplaats، یا Prénom، Nom اور Code postal۔ یہ آپ کا aanhef یا civilité، burgerlijke staat، قومیت، verblijfsvergunning اور rijksregisternummer بھی پوچھتے ہیں۔

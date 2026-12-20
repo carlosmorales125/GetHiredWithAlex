@@ -1,7 +1,7 @@
 ---
 title: Alex এখন জার্মানির চাকরির আবেদনে কাজ করে
 description: 'Alex এখন জার্মান ফর্ম জার্মান বা ইংরেজিতে পূরণ করে: Vorname, Name, রাস্তা ও বাড়ির নম্বর আলাদা। Steuer-ID, IBAN ও Anrede থাকে আপনার হাতে।'
-date: 2026-12-20
+date: 2026-12-19
 author: Quanhex
 tags:
   - গোপনীয়তা
@@ -10,7 +10,7 @@ translationKey: alex-in-germany
 translatedFrom:
   language: en
   hash: f4147a156c33b197
-draft: true
+draft: false
 ---
 
 Alex আগেই আপনার জীবনবৃত্তান্ত (Lebenslauf) ও কভার লেটার (Anschreiben) জার্মান ভাষায় লিখতে পারত, কিন্তু জার্মান আবেদন ফর্ম পূরণ করা ছিল আলাদা ব্যাপার। জার্মান ফর্ম আপনার নামকে ভাগ করে "Vorname" আর শুধু "Name"-এ, যার মানে পদবি। রাস্তা ও বাড়ির নম্বর তারা প্রায়ই দুই ঘরে চায়, নয়তো এক ঘরে। আর অনেক ফর্ম এমন কিছু জিজ্ঞেস করে যা মার্কিন ফর্ম কখনো করে না: আপনার Anrede (Herr বা Frau), জন্মতারিখ, জাতীয়তা, Familienstand, Konfession আর Steuer-ID।

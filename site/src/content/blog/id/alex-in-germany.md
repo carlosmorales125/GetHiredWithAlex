@@ -1,7 +1,7 @@
 ---
 title: Alex kini bisa untuk lamaran kerja di Jerman
 description: 'Alex mengisi formulir Jerman dalam bahasa Jerman atau Inggris: Vorname, Name, jalan dan nomor rumah terpisah. Steuer-ID, IBAN, dan Anrede tetap Anda isi.'
-date: 2026-12-20
+date: 2026-12-19
 author: Quanhex
 tags:
   - privasi
@@ -10,7 +10,7 @@ translationKey: alex-in-germany
 translatedFrom:
   language: en
   hash: f4147a156c33b197
-draft: true
+draft: false
 ---
 
 Alex sudah bisa menulis CV (Lebenslauf) dan surat lamaran (Anschreiben) Anda dalam bahasa Jerman, tetapi mengisi formulir lamaran Jerman adalah hal lain. Formulir Jerman memisahkan nama Anda menjadi "Vorname" dan "Name" saja, yang berarti nama keluarga. Formulir itu sering meminta nama jalan dan nomor rumah di dua kolom, atau di satu kolom. Dan banyak yang menanyakan hal yang tidak pernah ditanyakan formulir AS: Anrede Anda (Herr atau Frau), tanggal lahir, kewarganegaraan, Familienstand, Konfession, dan Steuer-ID.

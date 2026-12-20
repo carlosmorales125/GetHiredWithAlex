@@ -1,7 +1,7 @@
 ---
 title: Alex आता लिश्टनस्टाइनमधील नोकरी अर्जांसाठी काम करते
 description: Alex आता लिश्टनस्टाइनमध्ये नोकरीचे फॉर्म भरते. तुमचे नाव आणि पत्ता योग्य फील्डमध्ये जातात; “Anrede” आणि “AHV-Nummer” तुमच्याकडेच राहतात.
-date: 2026-12-20
+date: 2026-12-19
 author: Quanhex
 tags:
   - गोपनीयता
@@ -10,7 +10,7 @@ translationKey: alex-in-liechtenstein
 translatedFrom:
   language: en
   hash: 73e59bdd6545449e
-draft: true
+draft: false
 ---
 
 लिश्टनस्टाइनमधील फॉर्म जर्मनमध्ये, कधी कधी इंग्रजीत असतात, आणि जर्मन भाषेतील इतर फॉर्म जे विचारतात तेच विचारतात: Anrede, Staatsangehörigkeit, Zivilstand, Aufenthaltsbewilligung आणि AHV-Nummer.

@@ -1,7 +1,7 @@
 ---
 title: Alex 现已支持瑞士的求职申请
 description: Alex 现在可以填写瑞士的求职表格。姓名和地址会填入正确的栏位；“Civilité”和“Numéro AVS”由你自己填写。
-date: 2026-12-20
+date: 2026-12-19
 author: Quanhex
 tags:
   - 隐私
@@ -10,7 +10,7 @@ translationKey: alex-in-switzerland
 translatedFrom:
   language: en
   hash: 83c217ab971cb483
-draft: true
+draft: false
 ---
 
 瑞士的表格有德语、法语，有时还有英语，各有自己的用词：德语是 Vorname、Name、PLZ 和 Ort，法语是 Prénom、Nom、NPA 和 Localité。它们还会问美国表格从不会问的问题：你的 Anrede 或 civilité、Zivilstand 或 état civil、国籍、居留许可，以及 AHV 或 AVS 号码。

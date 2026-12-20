@@ -1,7 +1,7 @@
 ---
 title: Alex ya funciona con solicitudes de empleo en Alemania
 description: 'Alex rellena formularios alemanes en alemán o inglés: Vorname, Name, calle y número por separado. Steuer-ID, IBAN y Anrede quedan contigo.'
-date: 2026-12-20
+date: 2026-12-19
 author: Quanhex
 tags:
   - privacidad
@@ -10,7 +10,7 @@ translationKey: alex-in-germany
 translatedFrom:
   language: en
   hash: f4147a156c33b197
-draft: true
+draft: false
 ---
 
 Alex ya podía escribir tu currículum (Lebenslauf) y tu carta de presentación (Anschreiben) en alemán, pero rellenar un formulario de solicitud alemán era otra cosa. Los formularios alemanes dividen tu nombre en «Vorname» y un simple «Name» que significa el apellido. A menudo piden la calle y el número de la casa en dos campos, o en uno solo. Y muchos preguntan cosas que un formulario de EE. UU. nunca pregunta: tu Anrede (Herr o Frau), tu fecha de nacimiento, tu nacionalidad, tu Familienstand, tu Konfession y tu Steuer-ID.

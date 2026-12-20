@@ -1,7 +1,7 @@
 ---
 title: 'Alex já funciona para candidaturas na Suíça'
 description: 'Alex já preenche formulários de emprego na Suíça. Nome e morada vão para os campos certos; a sua “Civilité” e o seu “Numéro AVS” ficam consigo.'
-date: 2026-12-20
+date: 2026-12-19
 author: Quanhex
 tags:
   - privacidade
@@ -10,7 +10,7 @@ translationKey: alex-in-switzerland
 translatedFrom:
   language: en
   hash: 83c217ab971cb483
-draft: true
+draft: false
 ---
 
 Os formulários suíços chegam em alemão, em francês e por vezes em inglês, cada um com as suas palavras: Vorname, Name, PLZ e Ort em alemão; Prénom, Nom, NPA e Localité em francês. Também perguntam o que um formulário norte-americano nunca pergunta: a sua Anrede ou Civilité, o seu Zivilstand ou état civil, a sua nacionalidade, a sua autorização de residência e o seu número AHV ou AVS.

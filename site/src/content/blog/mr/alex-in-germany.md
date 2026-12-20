@@ -1,7 +1,7 @@
 ---
 title: Alex आता जर्मनीतील नोकरीच्या अर्जांसाठी काम करते
 description: 'Alex आता जर्मन फॉर्म जर्मन किंवा इंग्रजीत भरते: Vorname, Name, रस्ता आणि घर क्रमांक वेगवेगळे. Steuer-ID, IBAN आणि Anrede तुमच्याकडेच राहतात.'
-date: 2026-12-20
+date: 2026-12-19
 author: Quanhex
 tags:
   - गोपनीयता
@@ -10,7 +10,7 @@ translationKey: alex-in-germany
 translatedFrom:
   language: en
   hash: f4147a156c33b197
-draft: true
+draft: false
 ---
 
 Alex आधीपासूनच तुमचा रेझ्युमे (Lebenslauf) आणि कव्हर लेटर (Anschreiben) जर्मनमध्ये लिहू शकत होते, पण जर्मन अर्जाचा फॉर्म भरणे ही वेगळी गोष्ट होती. जर्मन फॉर्म तुमचे नाव "Vorname" आणि फक्त "Name" अशा दोन भागांत विभागतात, ज्याचा अर्थ आडनाव आहे. रस्ता आणि घर क्रमांक ते अनेकदा दोन रकान्यांत, किंवा एकाच रकान्यात मागतात. आणि अनेक फॉर्म अमेरिकी फॉर्म कधीच न विचारणाऱ्या गोष्टी विचारतात: तुमचा Anrede (Herr किंवा Frau), जन्मतारीख, राष्ट्रीयत्व, Familienstand, Konfession आणि Steuer-ID.

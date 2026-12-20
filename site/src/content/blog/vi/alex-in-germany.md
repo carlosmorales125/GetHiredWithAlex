@@ -71,7 +71,7 @@ Nếu bạn sống ở Đức và thấy điều gì sai, xin hãy cho chúng t�
 
 ## Tiếp theo
 
-Cùng bản này có thêm [Áo](/blog/alex-in-austria), [Thụy Sĩ](/blog/alex-in-switzerland), [Liechtenstein](/blog/alex-in-liechtenstein), [Luxembourg](/blog/alex-in-luxembourg) và [Bỉ](/blog/alex-in-belgium), mỗi nước một bài riêng, nên Alex nay hoạt động với hồ sơ xin việc ở cả sáu nước. Tiếp theo, hồ sơ xin việc ở các nước nói tiếng Pháp khác, trong đó có Pháp, đang được chuẩn bị.
+Đức không phải nước duy nhất. Đức ra mắt trong cùng bản phát hành với [Áo](/blog/alex-in-austria), [Thụy Sĩ](/blog/alex-in-switzerland), [Liechtenstein](/blog/alex-in-liechtenstein), [Luxembourg](/blog/alex-in-luxembourg) và [Bỉ](/blog/alex-in-belgium), mỗi nước có bài viết riêng, nên giờ đây Alex hỗ trợ hồ sơ xin việc ở cả sáu nước. Tiếp theo, hỗ trợ hồ sơ xin việc ở các nước nói tiếng Pháp khác, trong đó có Pháp, đang được chuẩn bị.
 
 ## Tóm lại
 

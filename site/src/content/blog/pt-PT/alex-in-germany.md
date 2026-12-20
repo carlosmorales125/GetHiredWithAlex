@@ -71,7 +71,7 @@ Se vive na Alemanha e algo lhe parecer errado, diga-nos. Um e-mail de uma linha 
 
 ## O que se segue
 
-Na mesma versão chegam [Áustria](/blog/alex-in-austria), [Suíça](/blog/alex-in-switzerland), [Listenstaine](/blog/alex-in-liechtenstein), [Luxemburgo](/blog/alex-in-luxembourg) e [Bélgica](/blog/alex-in-belgium), cada um com a sua própria publicação, pelo que o Alex já funciona para candidaturas nos seis países. A seguir, as candidaturas nos outros países de língua francesa, entre eles a França, estão a caminho.
+A Alemanha não chega sozinha. Chega na mesma versão que a [Áustria](/blog/alex-in-austria), a [Suíça](/blog/alex-in-switzerland), o [Listenstaine](/blog/alex-in-liechtenstein), o [Luxemburgo](/blog/alex-in-luxembourg) e a [Bélgica](/blog/alex-in-belgium), cada um com a sua própria publicação, pelo que Alex já funciona para candidaturas nos seis países. A seguir, estão a caminho as candidaturas nos restantes países de língua francesa, a França e outros.
 
 ## Em resumo
 

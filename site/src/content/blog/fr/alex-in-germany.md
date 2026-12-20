@@ -71,7 +71,7 @@ Si vous vivez en Allemagne et que quelque chose semble faux, dites-le-nous. Un e
 
 ## La suite
 
-Dans la même version arrivent [l’Autriche](/blog/alex-in-austria), [la Suisse](/blog/alex-in-switzerland), [le Liechtenstein](/blog/alex-in-liechtenstein), [le Luxembourg](/blog/alex-in-luxembourg) et [la Belgique](/blog/alex-in-belgium), chacun avec son propre article, si bien qu’Alex fonctionne désormais pour les candidatures dans ces six pays. Ensuite, les candidatures dans les autres pays francophones, dont la France, sont en route.
+L’Allemagne n’est pas seule. Elle arrive dans la même version que [l’Autriche](/blog/alex-in-austria), [la Suisse](/blog/alex-in-switzerland), [le Liechtenstein](/blog/alex-in-liechtenstein), [le Luxembourg](/blog/alex-in-luxembourg) et [la Belgique](/blog/alex-in-belgium), chacun avec son propre article : Alex fonctionne donc désormais pour les candidatures dans ces six pays. Prochaine étape : les candidatures dans les autres pays francophones, dont la France.
 
 ## En bref
 

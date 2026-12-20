@@ -1187,7 +1187,7 @@ const TIN_BEFORE = [
 
 /** An ID number's name right before the number ("CPF:", "NIK", "マイナンバー"): never a phone. */
 const ID_LABEL_BEFORE =
-  /(?:(?<![\p{L}\p{N}])(?:cpf|rg|nik|ktp|npwp|cccd|cmnd|cnic|nicop|nic|nid|brn|e-tin|ntn|b-?form|aadhaa?r|uidai|pan|my ?number|national id(?:entification)?|tax(?:payer)? identification|tax id|id(?: card)?|căn cước|định danh|снилс|инн|snils|паспорт|иин|iin|пин|rijksregister\p{L}*|insz|niss|matricule|nif|contribuinte|utente)|マイナンバー|個人番号|الرقم القومي|رقم الهوية|شناختی کارڈ|आधार|এনআইডি|জাতীয় পরিচয়পত্র|জন্ম নিবন্ধন|টিআইএন)(?:\s*(?:no\.?|n[º°]|number|nomor|số|номер|№|番号|نمبر|নম্বর|নং))?\s*[:：#.-]?\s*$/iu;
+  /(?:(?<![\p{L}\p{N}])(?:cpf|rg|nik|ktp|npwp|cccd|cmnd|cnic|nicop|nic|nid|brn|e-tin|ntn|b-?form|aadhaa?r|uidai|pan|my ?number|national id(?:entification)?|tax(?:payer)? identification|tax id|id(?: card)?|căn cước|định danh|снилс|инн|snils|паспорт|иин|iin|пин|rijksregister\p{L}*|insz|niss|matricule|nif|contribuinte|utente)|マイナンバー|個人番号|الرقم القومي|رقم الهوية|شناختی کارڈ|आधार|এনআইডি|জাতীয় পরিচয়পত্র|জন্ম নিবন্ধন|টিআইএন)(?:\s*(?:no\.?|n\.?\s?[º°o]|number|nomor|số|номер|№|番号|نمبر|নম্বর|নং))?\s*[:：#.-]?\s*$/iu;
 
 /**
  * Russia's tax number in Latin letters, "INN", only in capitals: "inn" and "Inn" are ordinary
@@ -1966,14 +1966,16 @@ const holdsNamedResidence = (value: string) =>
  * capitals only, "NIF", "Bilhete de Identidade", "Cartão Nacional de Identificação",
  * "Passaporte", "Pasaporte", "Documento de Identidad Personal", "Cartão eleitoral", "Cartão de
  * eleitor", "N.º de eleitor"), then maybe "n.º" or "nº" (read as "n.o" and "no", `plainValue`) or
- * "número", then maybe ":" or "é", then a code of six to fifteen capital letters and digits, six
- * of them digits at least ("BI n.º 123456", "O meu BI é 1234567", "NIF 123456789"). Only right
- * after the name, and only after a colon or a space: "BI dashboards for 250000 users", "BI -
- * 2000000 euros", "Equipa de BI. 1200000 clientes" and "Migrated BI #4500000" are no IDs.
+ * "número", then maybe ":", "#", "-", "." or "é", then a code of six to fifteen capital letters and digits, six
+ * of them digits at least ("BI n.º 123456", "O meu BI é 1234567", "NIF 123456789", "CNI-1234567",
+ * "BI.1234567", "Passaporte #J123456"). Only right after the name: "BI dashboards for 250000
+ * users" is no ID. A colon, "#", "-" or "." between them counts, so some ordinary lines are
+ * refused too ("BI - 2000000 euros", "Migrated BI #4500000"): refusing too much is the safe
+ * direction (security fix).
  */
 const NUMBER_WORD = '(?:[Nn]\\.?\\s?[º°o]\\.?|[Nn][úu]mero)';
 const NAMED_LUSOPHONE_ID = new RegExp(
-  `(?:(?<![\\p{L}\\p{N}])(?:CNI|BI|DIP)|(?<![\\p{L}\\p{N}])(?:[Nn][Ii][Ff]|[Bb]ilhete de [Ii]dentidade|[Cc]art[ãa]o [Nn]acional de [Ii]dentifica[çc][ãa]o|[Pp]assaporte|[Pp]asaporte|[Dd]ocumento de [Ii]dentidad [Pp]ersonal|[Cc]art[ãa]o (?:de )?[Ee]leitor(?:al)?|${NUMBER_WORD} de [Ee]leitor))(?![\\p{L}\\p{N}])\\s*(?:${NUMBER_WORD}\\s*)?[:：]?\\s*(?:é\\s+)?${RESIDENCE_NUMBER.source}`,
+  `(?:(?<![\\p{L}\\p{N}])(?:CNI|BI|DIP)|(?<![\\p{L}\\p{N}])(?:[Nn][Ii][Ff]|[Bb]ilhete de [Ii]dentidade|[Cc]art[ãa]o [Nn]acional de [Ii]dentifica[çc][ãa]o|[Pp]assaporte|[Pp]asaporte|[Dd]ocumento de [Ii]dentidad [Pp]ersonal|[Cc]art[ãa]o (?:de )?[Ee]leitor(?:al)?|${NUMBER_WORD} de [Ee]leitor))(?![\\p{L}\\p{N}])\\s*(?:${NUMBER_WORD}\\s*)?[:：#.-]?\\s*(?:é\\s+)?${RESIDENCE_NUMBER.source}`,
   'u',
 );
 

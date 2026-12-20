@@ -427,15 +427,37 @@ describe('the ID numbers next to their names (ruling 2)', () => {
 });
 
 describe('fixes from the Task 5 review', () => {
-  it('reads only ":", "n.º", "nº" or a space between the name and the number', () => {
+  it('reads ":", "#", "-", "." (with or without spaces), "n.º" or a space between the name and the number (security fix)', () => {
+    // Refusing too much is the safe direction: these ordinary lines are refused too, an
+    // accepted cost.
     for (const answer of [
       'Migrated BI #4500000 tickets',
       'BI - 2000000 euros em vendas',
       'Equipa de BI. 1200000 clientes atendidos',
     ])
-      expect(never(answer), answer).toBe(false);
-    for (const answer of ['CNI: 1234567', 'NIF 123456789', 'BI nº 1234567', 'BI n.º 1234567'])
       expect(never(answer), answer).toBe(true);
+    for (const answer of [
+      'CNI: 1234567',
+      'NIF 123456789',
+      'BI nº 1234567',
+      'BI n.º 1234567',
+      'Passport #A1234567',
+      'CNI-1234567',
+      'BI.1234567',
+      'NIF-123456789',
+      'BI - 1234567',
+      'Passport No. A1234567',
+    ])
+      for (const countries of [[], ['GQ'], ['CV'], ['US']])
+        expect(never(answer, 'Anything', countries), `${answer} ${countries.join()}`).toBe(true);
+  });
+
+  it('reads "n.º" before a number as the ID\'s, after any ID name (`ID_LABEL_BEFORE`)', () => {
+    // Even when the digits are one of the person's own phones: right after an ID's name they
+    // are the ID.
+    const phones = ['212 345 678'];
+    for (const answer of ['Utente: 212345678', 'Utente n.º 212345678', 'Utente nº 212345678'])
+      expect(isNeverKept('Anything', answer, { phones }), answer).toBe(true);
   });
 
   it('reads "NUIT n.º" before a number as the NUIT, also in a phone field', () => {

@@ -321,6 +321,42 @@ describe('the submit blocker on a Dutch form (Review Focus 5)', () => {
       expect(button(name), name).toBe('go_on');
   });
 
+  it('leaves a bare "Akkoord" button or link to the person, before and after filling', () => {
+    // A Dutch form's last button may read only "Akkoord" (agreed): Alex never clicks it.
+    for (const name of ['Akkoord', 'Akkoord!', 'AKKOORD', 'akkoord.'])
+      for (const filled of [false, true]) {
+        expect(button(name, filled), `${name} button ${filled}`).toBe('unknown');
+        expect(link(name, filled), `${name} link ${filled}`).toBe('unknown');
+        expect(
+          clickKind({
+            role: 'button',
+            name,
+            href: null,
+            filledOnPage: filled,
+            control: { tag: 'button', type: 'submit', text: name },
+          }),
+          `${name} submit button ${filled}`,
+        ).not.toBe('go_on');
+      }
+    // Agreeing and sending is sending.
+    for (const name of ['Akkoord en versturen', 'Akkoord en verzenden', 'Akkoord en indienen'])
+      expect(button(name), name).toBe('submit');
+    // A consent checkbox stays a checkbox.
+    for (const name of ['Ik ga akkoord met de voorwaarden', 'Akkoord met de privacyverklaring'])
+      expect(
+        clickKind({
+          role: 'checkbox',
+          name,
+          href: null,
+          filledOnPage: true,
+          control: { tag: 'input', type: 'checkbox' },
+        }),
+        name,
+      ).toBe('go_on');
+    // The English words are unchanged.
+    expect(button('Accept')).toBe('go_on');
+  });
+
   it("leaves a Dutch button it can't classify to the person", () => {
     for (const name of ['Gegevens doorgeven', 'Profiel delen', 'Klik hier'])
       expect(button(name), name).toBe('unknown');

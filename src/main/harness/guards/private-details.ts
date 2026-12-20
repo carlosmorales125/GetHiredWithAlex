@@ -1826,15 +1826,31 @@ function beNationalNumber(digits: string): boolean {
   return 97 - (nine % 97) === check || 97 - ((2_000_000_000 + nine) % 97) === check;
 }
 
+/** A Belgian national number as it is written, whole or in its parts. */
+const BE_NUMBER_SHAPE = /\d{2}[ .]?\d{2}[ .]?\d{2}[ .-]?\d{3}[ .-]?\d{2}/y;
+
 /**
- * Whether a run of eleven digits is written as a Belgian national number is: whole, or in its
- * parts with a space, dot or dash ("85.07.30-033.28", "85 07 30 033 28", "850730-033-28"), never
- * right after "+" (a phone: "+32 470 12 34 56" is grouped otherwise too).
+ * Whether eleven digits of a run are written as a Belgian national number is: whole, or in its
+ * parts with a space, dot or dash ("85.07.30-033.28", "85 07 30 033 28", "850730-033-28"), where a
+ * group of the run starts, and ending where a group does, so more groups before or after it hide
+ * nothing ("01.12.31-123.51 12", "12 85.07.30-033.28"); or as the run's first eleven digits, with
+ * more glued on ("011231123512024"). Never right after "+" (a phone: "+32 470 12 34 56" is grouped
+ * otherwise too).
  */
-function beNumberWritten(_digits: string, run: Run, value: string): boolean {
-  return (
-    value[run.start - 1] !== '+' &&
-    /^\d{2}[ .]?\d{2}[ .]?\d{2}[ .-]?\d{3}[ .-]?\d{2}$/.test(run.text)
+function beNumberWritten(digits: string, run: Run, value: string): boolean {
+  if (value[run.start - 1] === '+') return false;
+  const at = (from: number, whole: boolean) => {
+    BE_NUMBER_SHAPE.lastIndex = from;
+    const found = BE_NUMBER_SHAPE.exec(run.text);
+    return (
+      found !== null &&
+      digitsOf(found[0]) === digits &&
+      (!whole || !/\d/.test(run.text[from + found[0].length] ?? ''))
+    );
+  };
+  if (run.digits.startsWith(digits) && at(0, false)) return true;
+  return [...run.text].some(
+    (char, from) => /\d/.test(char) && !/\d/.test(run.text[from - 1] ?? '') && at(from, true),
   );
 }
 
@@ -2025,7 +2041,8 @@ const ID_NUMBERS: readonly {
   {
     length: 11,
     check: beNationalNumber,
-    grouped: true,
+    // Every window, so one at the start of a longer run counts; `beNumberWritten` decides.
+    grouped: false,
     phones: [],
     pack: true,
     written: beNumberWritten,

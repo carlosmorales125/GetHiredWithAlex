@@ -30,6 +30,8 @@ function beNumber(nine: string, from2000 = false): string {
   const rest = Number(BigInt(`${from2000 ? '2' : ''}${nine}`) % 97n);
   return nine + String(97 - rest).padStart(2, '0');
 }
+/** A post-2000 national number whose check digits are wrong. */
+const born2001Wrong = () => '01123112352';
 const beWritten = (number: string) =>
   `${number.slice(0, 2)}.${number.slice(2, 4)}.${number.slice(4, 6)}-${number.slice(6, 9)}.${number.slice(9)}`;
 
@@ -821,6 +823,27 @@ describe('ID numbers by their shape (Review Focus 2)', () => {
         { items: fullProfile, answers: [], jobCountry: 'BE', language: 'fr' },
       ),
     ).toEqual({ ok: false, reason: 'never_kept' });
+  });
+
+  it('refuses a national number followed by more digits', () => {
+    // Born 2001: no other shape catches it, so its own check must, on its first eleven digits.
+    const born2001 = beNumber('011231123', true);
+    expect(born2001).toBe('01123112351');
+    for (const value of [
+      `${beWritten(born2001)} 12`,
+      `${born2001} 2024`,
+      `${born2001}2024`,
+      `Nummer ${beWritten(born2001)} 2024`,
+      `12 ${beWritten(born2001)}`,
+    ])
+      for (const countries of [[], ['BE']])
+        expect(never(value, 'Anything', countries), `${value} ${countries.join()}`).toBe(true);
+  });
+
+  it('never refuses a longer number for holding eleven digits that fail the check', () => {
+    // A 13-digit order number whose first eleven fail mod 97 is no national number.
+    const bad = `${born2001Wrong()}99`;
+    expect(never(`Order ${bad}`)).toBe(false);
   });
 
   it('reads the century from the check digits', () => {

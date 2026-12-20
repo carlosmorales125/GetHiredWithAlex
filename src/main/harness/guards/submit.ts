@@ -8,6 +8,12 @@ interface Words {
   apply: readonly string[];
   /** Buttons that only move through the form. A send word inside one of these doesn't count. */
   goOn: readonly string[];
+  /**
+   * Buttons and links Alex never clicks, though they send nothing by their words alone: a form's
+   * last button may read only this ("Akkoord"). Left to the user, unless a "go on" phrase holds
+   * them; a field with such a label (a consent checkbox) is still a field.
+   */
+  ask?: readonly string[];
 }
 
 /**
@@ -637,12 +643,13 @@ export const SUBMIT_WORDS: Record<FormLanguage, Words> = {
       'accepteren',
       'alles accepteren',
       'alles weigeren',
-      'akkoord',
       'starten',
       'beginnen',
       'meer tonen',
       'overslaan',
     ],
+    // Dutch forms may end on a bare "Akkoord" (agreed).
+    ask: ['akkoord'],
   },
 };
 
@@ -724,8 +731,10 @@ function spans(text: string, phrase: string): [number, number][] {
 
 const lists = (() => {
   const all = Object.values(SUBMIT_WORDS);
-  const of = (kind: keyof Words) => [...new Set(all.flatMap((words) => words[kind].map(compare)))];
-  return { send: of('send'), apply: of('apply'), goOn: of('goOn') };
+  const of = (kind: keyof Words) => [
+    ...new Set(all.flatMap((words) => (words[kind] ?? []).map(compare))),
+  ];
+  return { send: of('send'), apply: of('apply'), goOn: of('goOn'), ask: of('ask') };
 })();
 
 /** Whether a phrase of this list stands in the text outside every "go on" phrase. */
@@ -777,6 +786,7 @@ export function clickKind(element: {
     return 'unknown';
   }
   if (FIELD_ROLES.has(element.role) && !isApply) return 'go_on';
+  if (standsAlone(text, lists.ask, cover)) return 'unknown';
   if (isApply) {
     // A link that opens the form, before anything is filled. A button may apply in one click.
     if (navigates && !element.filledOnPage) return 'go_on';

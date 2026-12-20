@@ -15,7 +15,8 @@ export interface AddressLayout {
   rows: AddressField[][];
   required: AddressField[];
   labels: {
-    region: 'state' | 'province' | 'prefecture' | 'county' | 'emirate' | 'district' | 'region';
+    region:
+      'state' | 'province' | 'prefecture' | 'county' | 'emirate' | 'district' | 'island' | 'region';
     area: 'neighborhood' | 'district' | 'suburb' | 'village_township' | 'locality';
     postalCode: 'zip' | 'postal' | 'pin' | 'eircode';
   };
@@ -76,6 +77,8 @@ const REGION_LABELS: Record<string, AddressLayout['labels']['region']> = {
   county: 'county',
   emirate: 'emirate',
   district: 'district',
+  // Cape Verde's islands, and those of the Bahamas, Kiribati and other island countries.
+  island: 'island',
 };
 
 const AREA_LABELS: Record<string, AddressLayout['labels']['area']> = {

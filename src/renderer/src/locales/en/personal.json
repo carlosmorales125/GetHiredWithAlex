@@ -194,6 +194,7 @@
         "county": "County",
         "emirate": "Emirate",
         "district": "District",
+        "island": "Island",
         "region": "Region"
       },
       "postalCode": {

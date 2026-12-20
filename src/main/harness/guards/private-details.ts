@@ -987,35 +987,44 @@ function ptNotPhone(run: Run, value: string): boolean {
 const PT_MOBILE = /^(?:00351|351)?9[1236]\d{7}$/;
 
 /**
- * Angola's and Mozambique's mobiles, apart from every other country's, like Portugal's: they let a
- * number off only in a phone field for a job (or a person) in their own country
- * (`COUNTRY_PHONES`), and after "+" in their international form (`AFTER_PLUS`). Nine digits and no
- * trunk prefix; at home also dialled with 00 and the country code.
+ * The mobiles of Angola, Mozambique, Cape Verde, Guinea-Bissau, and São Tomé and Príncipe, apart
+ * from every other country's, like Portugal's: they let a number off only in a phone field for a
+ * job (or a person) in their own country (`COUNTRY_PHONES`), and after "+" in their international
+ * form (`AFTER_PLUS`). No trunk prefix; at home also dialled with 00 and the country code.
  * - Angola: +244, then 9 and eight digits.
  * - Mozambique: +258, then 82 to 87 and seven digits.
- * Their landlines aren't read: a number Alex reads as an ID stays one there (sources in `ao.ts`
- * and `mz.ts`).
+ * - Cape Verde: +238, then 5 or 9 and six digits.
+ * - Guinea-Bissau: +245, then 95 or 96 and seven digits.
+ * - São Tomé and Príncipe: +239, then 9 and six digits.
+ * Their landlines aren't read: a number Alex reads as an ID stays one there (sources in `ao.ts`,
+ * `mz.ts`, `cv.ts`, `gw.ts` and `st.ts`).
  */
 const AFRICAN_PT_SHAPES = {
   ao: [/^2449\d{8}$/, /^(?:00244)?9\d{8}$/],
   mz: [/^2588[2-7]\d{7}$/, /^(?:00258)?8[2-7]\d{7}$/],
+  cv: [/^238[59]\d{6}$/, /^(?:00238)?[59]\d{6}$/],
+  gw: [/^2459[56]\d{7}$/, /^(?:00245)?9[56]\d{7}$/],
+  st: [/^2399\d{6}$/, /^(?:00239)?9\d{6}$/],
 } satisfies Record<string, [RegExp, RegExp]>;
 /** Each of those countries' codes, by its shapes in `COUNTRY_PHONES`. */
 const AFRICAN_PT_CODES: ReadonlyMap<readonly RegExp[], string> = new Map(
-  Object.entries({ ao: '244', mz: '258' }).map(([code, prefix]) => [
-    AFRICAN_PT_SHAPES[code as keyof typeof AFRICAN_PT_SHAPES],
-    prefix,
-  ]),
+  Object.entries({ ao: '244', mz: '258', cv: '238', gw: '245', st: '239' }).map(
+    ([code, prefix]) => [AFRICAN_PT_SHAPES[code as keyof typeof AFRICAN_PT_SHAPES], prefix],
+  ),
 );
 
 /**
- * Whether a run in an Angolan or Mozambican phone field is no phone of theirs, whatever its shape
- * (ruling): the country code with neither "+" nor "00" before it, twelve digits that may be
- * another country's ID (an Aadhaar or ИИН starting 2449 or 2588); or a run that is whole another
- * pack's ID, written its way.
+ * Whether a run in a phone field of one of those countries is no phone of theirs, whatever its
+ * shape (ruling):
+ * - the country code with neither "+" nor "00" before it: digits that may be another country's ID
+ *   (an Aadhaar or ИИН starting 2449, 2588 or 2459);
+ * - a run that is whole another pack's ID, written its way. "00" and the country code with a space,
+ *   dot or dash after them ("00238 991 12 34") is written as a phone, though its twelve digits
+ *   may pass a My Number's check; run together ("002389911234") it isn't.
  */
 function countryCodeNotPhone(run: Run, value: string, prefix: string): boolean {
   if (value[run.start - 1] === '+') return false;
+  if (new RegExp(`^00${prefix}[ .-]`).test(run.text)) return false;
   if (run.digits.startsWith(prefix)) return true;
   return wholeIdOfAnotherPack(run, value);
 }
@@ -1034,7 +1043,8 @@ const AFTER_PLUS = [
   ...Object.values(NEIGHBOUR_SHAPES).map(([international]) => international),
   // Portugal's mobiles and landlines (`PT_SHAPES`).
   PT_SHAPES.pt[0],
-  // Angola's and Mozambique's mobiles (`AFRICAN_PT_SHAPES`).
+  // The mobiles of Angola, Mozambique, Cape Verde, Guinea-Bissau, and São Tomé and Príncipe
+  // (`AFRICAN_PT_SHAPES`).
   ...Object.values(AFRICAN_PT_SHAPES).map(([international]) => international),
 ];
 
@@ -1215,8 +1225,9 @@ function ownCountryPhone(
       // field asks for (`ptNotPhone`). Never when the question names an ID too ("Telefone ou
       // NIF").
       !(country === COUNTRY_PHONES.PT && (namesAnId(question) || ptNotPhone(run, value))) &&
-      // Angola's and Mozambique's as Portugal's: never their country code without "+" or "00"
-      // (`countryCodeNotPhone`), nor when the question names an ID too.
+      // Those of Angola, Mozambique, Cape Verde, Guinea-Bissau, and São Tomé and Príncipe as
+      // Portugal's: never their country code without "+" or "00" (`countryCodeNotPhone`), nor
+      // when the question names an ID too.
       !(
         AFRICAN_PT_CODES.has(country) &&
         (namesAnId(question) || countryCodeNotPhone(run, value, AFRICAN_PT_CODES.get(country)!))
@@ -1832,11 +1843,12 @@ const BY_ID = /(?<![\p{L}\p{N}])\d{7}[A-ZАВЕКМНОРСТХ]\d{3}[A-ZАВЕ�
 const DOCUMENT_LABEL =
   /(?<![\p{L}\p{N}])(?:паспорт\p{L}*|passport|удостоверени\p{L}* личности|уд\.\s*личности|id[ -]?card|identity card|id-карт\p{L}*|personalausweis\p{L}*|ausweis\p{L}*|reisepass\p{L}*|passnummer|pass-nr|pass nr|identitätskarte\p{L}*|passeport|carte d['’]identité|carte eid|identiteitskaart\p{L}*|kaartnummer|paspoort\p{L}*|eid-nummer|cart[ãa]o de cidad[ãa]o|bilhete de identidade|passaporte|documento de identifica[çc][ãa]o|cart[ãa]o de resid[êe]n(?:te|cia))(?![\p{L}\p{N}])/iu;
 /**
- * Portugal's "CC" (Cartão de Cidadão) and "BI" (Bilhete de Identidade), also Angola's and
- * Mozambique's BI, and Mozambique's "DIRE" (a foreigner's residence document), in capitals only:
+ * Portugal's "CC" (Cartão de Cidadão) and "BI" (Bilhete de Identidade), also the BI of Angola,
+ * Mozambique, Guinea-Bissau, and São Tomé and Príncipe, Cape Verde's "CNI" (Cartão Nacional de
+ * Identificação) and Mozambique's "DIRE" (a foreigner's residence document), in capitals only:
  * "cc" and "bi" are parts of ordinary text (a copy, "bi-weekly"), "dire" an English word.
  */
-const PT_DOCUMENT_CAPS = /(?<![\p{L}\p{N}])(?:CC|BI|DIRE)(?![\p{L}\p{N}])/u;
+const PT_DOCUMENT_CAPS = /(?<![\p{L}\p{N}])(?:CC|BI|CNI|DIRE)(?![\p{L}\p{N}])/u;
 
 /**
  * A passport or ID card number next to its name: two capital letters and seven digits (Belarus'
@@ -1916,6 +1928,20 @@ const holdsNamedResidence = (value: string) =>
       (line) =>
         (RESIDENCE_CAPS.test(line) || RESIDENCE_NAME.test(line)) && RESIDENCE_NUMBER.test(line),
     );
+
+/**
+ * An ID number whose shape no source gives, right after its name (ruling): Cape Verde's CNI, the
+ * BI and NIF of Cape Verde, Guinea-Bissau, and São Tomé and Príncipe, and their passports. The
+ * name ("CNI" and "BI" in capitals only, "NIF", "Bilhete de Identidade", "Cartão Nacional de
+ * Identificação", "Passaporte"), then maybe "n.º" (read as "n.o", `plainValue`), "número", ":" or
+ * "é", then a code of six to fifteen capital letters and digits, six of them digits at least ("BI
+ * n.º 123456", "O meu BI é 1234567"). Only right after the name: "BI dashboards for 250000 users"
+ * is no ID.
+ */
+const NAMED_LUSOPHONE_ID = new RegExp(
+  `(?:(?<![\\p{L}\\p{N}])(?:CNI|BI)|(?<![\\p{L}\\p{N}])(?:[Nn][Ii][Ff]|[Bb]ilhete de [Ii]dentidade|[Cc]art[ãa]o [Nn]acional de [Ii]dentifica[çc][ãa]o|[Pp]assaporte))(?![\\p{L}\\p{N}])\\s*(?:(?:[Nn]\\.?\\s?[º°o]\\.?|[Nn][úu]mero)\\s*)?[:：#.-]?\\s*(?:é\\s+)?${RESIDENCE_NUMBER.source}`,
+  'u',
+);
 
 /**
  * Angola's BI number (Bilhete de Identidade, also a national's NIF): fourteen characters, the
@@ -2488,6 +2514,8 @@ export function isNeverKept(
   if (!options.certification && AO_BI.test(value)) return true;
   // A Mozambican DIRE or an Angolan residence card next to its name.
   if (!options.certification && holdsNamedResidence(value)) return true;
+  // A CNI, BI, NIF or passport number of no known shape right after its name.
+  if (!options.certification && NAMED_LUSOPHONE_ID.test(value)) return true;
   // A passport or ID card number next to its name.
   if (!options.certification && holdsNamedDocument(value)) return true;
   // A German social insurance number, with its letter and check digit.

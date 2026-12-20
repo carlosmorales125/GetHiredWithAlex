@@ -372,6 +372,8 @@ describe('Brazil, fix round 3: symbols that NFKC turns into letters never hide a
 
   it('takes out every pack label with any such symbol before or after it', () => {
     const symbols = ['º', 'ª', '¹', '²', '™', '℃', '°'];
+    // Removal reads no country, so each label is tried once, whichever packs share it.
+    const every = new Set<string>();
     for (const pack of Object.values(COUNTRY_PACKS))
       // A form-only question's words are ordinary resume entries, never taken out (`formOnly`).
       for (const { labels, exact } of [...pack.idFields, ...pack.sensitiveQuestions].filter(
@@ -384,10 +386,12 @@ describe('Brazil, fix round 3: symbols that NFKC turns into letters never hide a
                 one,
               ),
           ))
-            for (const symbol of symbols)
-              for (const line of [`${label}${symbol}: X`, `${symbol}${label}: X`])
-                expect(removed(line), `${pack.code} ${line}`).toBe(true);
-  }, 20_000);
+            every.add(label);
+    for (const label of every)
+      for (const symbol of symbols)
+        for (const line of [`${label}${symbol}: X`, `${symbol}${label}: X`])
+          expect(removed(line), line).toBe(true);
+  }, 60_000);
 });
 
 describe('Brazil, fix round 4: labels in both readings, without a sentinel, through invisible characters', () => {

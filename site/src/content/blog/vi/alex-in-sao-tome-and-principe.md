@@ -1,6 +1,6 @@
 ---
 title: Alex nay điền hồ sơ xin việc tại São Tomé và Príncipe
-description: 'Alex nay điền biểu mẫu xin việc ở São Tomé và Príncipe bằng tiếng Bồ Đào Nha hoặc tiếng Anh: tên, thông tin liên hệ và địa chỉ. BI và NIF vẫn ở lại với bạn.'
+description: 'Alex nay điền biểu mẫu ở São Tomé và Príncipe bằng tiếng Bồ Đào Nha hoặc tiếng Anh: tên, thông tin liên hệ và địa chỉ. BI và NIF vẫn ở lại với bạn.'
 date: 2026-12-20
 author: Quanhex
 tags:

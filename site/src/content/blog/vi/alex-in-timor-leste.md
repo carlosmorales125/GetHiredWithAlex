@@ -1,6 +1,6 @@
 ---
 title: Alex nay đã hỗ trợ hồ sơ xin việc tại Timor-Leste
-description: 'Alex nay điền biểu mẫu xin việc ở Timor-Leste bằng tiếng Bồ Đào Nha hoặc tiếng Anh. Trên biểu mẫu tiếng Tetum, ô và nút Alex chưa đọc được sẽ để lại cho bạn.'
+description: 'Alex nay điền biểu mẫu ở Timor-Leste bằng tiếng Bồ Đào Nha hoặc tiếng Anh. Trên biểu mẫu tiếng Tetum, ô và nút Alex chưa đọc được sẽ để lại cho bạn.'
 date: 2026-12-20
 author: Quanhex
 tags:

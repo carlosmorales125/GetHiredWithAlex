@@ -1,6 +1,6 @@
 ---
 title: Alex prend en charge les candidatures au Timor oriental
-description: 'Alex remplit les formulaires au Timor oriental en portugais ou en anglais. Sur un formulaire en tétoum, champs et boutons illisibles pour Alex vous reviennent.'
+description: 'Alex remplit les formulaires au Timor oriental en portugais ou en anglais. Sur un formulaire en tétoum, Alex vous laisse les champs et boutons illisibles.'
 date: 2026-12-20
 author: Quanhex
 tags:

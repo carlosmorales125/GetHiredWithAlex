@@ -465,6 +465,33 @@ const belgianProfile = dachProfile(
   },
   'EUR',
 );
+/**
+ * Someone in Lisbon with two family names (Apelidos), a door number and a floor saved apart, and
+ * the district kept as the region, who once saved US equal-opportunity answers.
+ */
+const portugueseProfile = [
+  { kind: 'person', data: { firstName: 'Joana', lastName: 'Silva Santos' } },
+  { kind: 'email', data: { address: 'joana.santos@example.com', primary: true } },
+  { kind: 'phone', data: { number: '+351 912 345 678', primary: true } },
+  {
+    kind: 'address',
+    data: {
+      street: 'Rua Augusta',
+      number: '100',
+      unit: '2.º Esq.',
+      city: 'Lisboa',
+      region: 'Lisboa',
+      postalCode: '1000-001',
+      country: 'PT',
+    },
+  },
+  {
+    kind: 'availability',
+    data: { salaryAmount: 40000, salaryCurrency: 'EUR', salaryPeriod: 'year' },
+  },
+  { kind: 'eeo', data: { gender: 'female', ethnicity: 'white' } },
+];
+const portugueseJob = jobIn('Acme Portugal', 'Lisboa');
 const austrianJob = jobIn('Acme Austria', 'Wien');
 const swissJob = jobIn('Acme Switzerland', 'Genève');
 const liechtensteinJob = jobIn('Acme Liechtenstein', 'Vaduz');
@@ -729,6 +756,7 @@ const switzerland = { profile: swissProfile, job: swissJob, code: 'ch' };
 const liechtenstein = { profile: liechtensteinProfile, job: liechtensteinJob, code: 'li' };
 const luxembourg = { profile: luxembourgProfile, job: luxembourgJob, code: 'lu' };
 const belgium = { profile: belgianProfile, job: belgianJob, code: 'be' };
+const portugal = { profile: portugueseProfile, job: portugueseJob, code: 'pt' };
 const russia = { profile: russianProfile, job: russianJob, code: 'ru' };
 const belarus = { profile: belarusianProfile, job: belarusianJob, code: 'by' };
 const kazakhstan = { profile: kazakhProfile, job: kazakhJob, code: 'kz' };
@@ -1639,10 +1667,11 @@ test.describe('Germany', () => {
 });
 
 /**
- * A form in one of the other German-speaking countries, filled: the review's values, the exact
- * list of what is left to the person (the salutation, the ID number, the birth date, the
- * nationality and the permit or status as each pack defines it), the address split, the person's
- * own fields empty, axe in light, dark and right to left, and nothing submitted or sent to a model.
+ * A form in one of the other German-speaking countries or Portugal, filled: the review's values,
+ * the exact list of what is left to the person (the salutation, the ID numbers, the birth date,
+ * the nationality and the permit or status as each pack defines it), the address split, the
+ * person's own fields empty, axe in light, dark and right to left, and nothing submitted or sent
+ * to a model.
  */
 async function fillDachForm(
   page: Page,
@@ -1875,6 +1904,76 @@ test.describe('Belgium', () => {
         clickKind({
           role: 'button',
           name: 'Versturen',
+          href: null,
+          filledOnPage,
+          control: { tag: 'button', type: 'submit' },
+        }),
+      ).toBe('submit');
+    }
+    expect(site.state.submitted).toBe(false);
+  });
+});
+
+test.describe('Portugal', () => {
+  test('fills Nome and Apelidos, Morada, N.º de porta and Andar apart, and leaves the tratamento, NIF, Cartão de Cidadão and sensitive fields', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: portugal,
+      shows: [
+        'Joana',
+        'Silva Santos',
+        'joana.santos@example.com',
+        'Rua Augusta',
+        '100',
+        '2.º Esq.',
+        '1000-001',
+        'Lisboa',
+        '40000',
+      ],
+      yourself: [
+        'Tratamento',
+        'Data de nascimento',
+        'Naturalidade',
+        'Nacionalidade',
+        'Estado civil',
+        'NIF',
+        'N.º do Cartão de Cidadão',
+        'NISS',
+      ],
+      form: {
+        nome: 'Joana',
+        apelidos: 'Silva Santos',
+        email: 'joana.santos@example.com',
+        morada: 'Rua Augusta',
+        porta: '100',
+        andar: '2.º Esq.',
+        codigoPostal: '1000-001',
+        localidade: 'Lisboa',
+        distrito: 'Lisboa',
+        salario: '40000',
+        tratamento: '',
+        dob: '',
+        naturalidade: '',
+        nacionalidade: '',
+        estadoCivil: '',
+        nif: '',
+        cc: '',
+        niss: '',
+      },
+      note: GERMAN_NOTE('Portugal'),
+      rtlProbe: 'Naturalidade',
+    });
+    expect(site.state.forms.pt.telemovel?.replace(/\D/g, '')).toContain('912345678');
+    // The form's send button says "Enviar candidatura": the submit blocker stops on it, before
+    // and after anything is filled, and nothing was sent.
+    for (const filledOnPage of [false, true]) {
+      expect(
+        clickKind({
+          role: 'button',
+          name: 'Enviar candidatura',
           href: null,
           filledOnPage,
           control: { tag: 'button', type: 'submit' },

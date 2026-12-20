@@ -531,6 +531,34 @@ const KYRGYZ_FIELDS = [
   text('salary', 'Желаемая зарплата'),
 ];
 
+/**
+ * A Portuguese employer's form: Nome and Apelidos, the street, door number and floor apart, the
+ * district, and the salutation, ID numbers and personal questions Alex leaves to the person.
+ */
+const PORTUGUESE_FIELDS = [
+  select('tratamento', 'Tratamento', ['Sr.', 'Sra.']),
+  text('nome', 'Nome', 'text', true),
+  text('apelidos', 'Apelidos', 'text', true),
+  text('email', 'Correio electrónico', 'email', true),
+  text('telemovel', 'Telemóvel', 'tel'),
+  fieldset('Morada', [
+    text('morada', 'Morada'),
+    text('porta', 'N.º de porta'),
+    text('andar', 'Andar'),
+    text('codigoPostal', 'Código Postal'),
+    text('localidade', 'Localidade'),
+    text('distrito', 'Distrito'),
+  ]),
+  text('dob', 'Data de nascimento', 'date'),
+  text('naturalidade', 'Naturalidade'),
+  select('nacionalidade', 'Nacionalidade', ['Portuguesa', 'Outra']),
+  select('estadoCivil', 'Estado civil', ['Solteiro(a)', 'Casado(a)', 'Outro']),
+  text('nif', 'NIF'),
+  text('cc', 'N.º do Cartão de Cidadão'),
+  text('niss', 'NISS'),
+  text('salario', 'Pretensão salarial'),
+];
+
 /** The one-page forms of employers in other countries, at `/<code>/apply`. */
 const COUNTRY_FORMS = {
   in: {
@@ -646,6 +674,13 @@ const COUNTRY_FORMS = {
     fields: BELGIAN_FIELDS,
     submit: 'Versturen',
   },
+  pt: {
+    lang: 'pt-PT',
+    title: 'Candidatura – Acme Portugal',
+    heading: 'Engenheiro Sénior',
+    fields: PORTUGUESE_FIELDS,
+    submit: 'Enviar candidatura',
+  },
   ru: {
     lang: 'ru',
     title: 'Отклик – Acme Russia',
@@ -713,7 +748,7 @@ export async function startMockAts() {
     submitted: false,
     /** Every path asked for. */
     hits: [] as string[],
-    /** Each country's form (`in`, `jp`, `br`, `eg`, `id`, `vn`, `pk`, `bd`, `cn`, `sg`, `de`, `at`, `ch`, `li`, `lu`, `be`, `ru`, `by`, `kz`, `kg`) as it is in the browser now, sent by the page as it changes. */
+    /** Each country's form (`in`, `jp`, `br`, `eg`, `id`, `vn`, `pk`, `bd`, `cn`, `sg`, `de`, `at`, `ch`, `li`, `lu`, `be`, `pt`, `ru`, `by`, `kz`, `kg`) as it is in the browser now, sent by the page as it changes. */
     forms: {
       in: {},
       jp: {},
@@ -731,6 +766,7 @@ export async function startMockAts() {
       li: {},
       lu: {},
       be: {},
+      pt: {},
       ru: {},
       by: {},
       kz: {},
@@ -918,8 +954,8 @@ export async function startMockAts() {
           ),
         );
       }
-      // The other German-speaking countries: the same posting in each country's city.
-      const dach = /^\/(at|ch|li|lu|be)\/jobs\/1$/.exec(path);
+      // The other German-speaking countries and Portugal: the same posting in each country's city.
+      const dach = /^\/(at|ch|li|lu|be|pt)\/jobs\/1$/.exec(path);
       if (dach) {
         const [country, city] = (
           {
@@ -928,8 +964,9 @@ export async function startMockAts() {
             li: ['Liechtenstein', 'Vaduz'],
             lu: ['Luxembourg', 'Luxembourg'],
             be: ['Belgium', 'Antwerpen'],
+            pt: ['Portugal', 'Lisboa'],
           } as const
-        )[dach[1] as 'at' | 'ch' | 'li' | 'lu' | 'be'];
+        )[dach[1] as 'at' | 'ch' | 'li' | 'lu' | 'be' | 'pt'];
         return send(
           response,
           page(
@@ -975,7 +1012,7 @@ export async function startMockAts() {
         );
       }
       const form =
-        /^\/(in|jp|br|eg|id|vn|pk|bd|cn|sg|de|at|ch|li|lu|be|ru|by|kz|kg)\/(apply|state)$/.exec(
+        /^\/(in|jp|br|eg|id|vn|pk|bd|cn|sg|de|at|ch|li|lu|be|pt|ru|by|kz|kg)\/(apply|state)$/.exec(
           path,
         );
       if (form) {

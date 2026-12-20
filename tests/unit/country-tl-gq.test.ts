@@ -5,7 +5,7 @@ import { PORTUGUESE_FORM_QUESTIONS } from '@shared/countries/pt';
 import { resumeConventions } from '@shared/countries/resume';
 import type { PersonalItem } from '@shared/personal';
 import { FIELD_LABELS, fieldKey } from '../../src/main/fill/field-labels';
-import { resolveField, type FormField, type Profile } from '../../src/main/fill/resolve';
+import { mayPlace, resolveField, type FormField, type Profile } from '../../src/main/fill/resolve';
 import { isIdLabel, isSensitiveLabel, yourselfReason } from '../../src/main/fill/yourself';
 import { jobCountryOf } from '../../src/main/jobs/country';
 import { isNeverKept } from '../../src/main/harness/guards/private-details';
@@ -188,6 +188,15 @@ describe('the Timor-Leste pack', () => {
     const profile = withItems(fullProfile, 'TL', 'pt-PT');
     for (const label of ['Naran kompletu', 'Naran', 'Hela-fatin'])
       expect(resolveField({ label, type: 'text' }, profile).kind, label).toBe('ask');
+  });
+
+  it('asks the Município, Posto administrativo, Suco and Angolan Comuna, never placed by a model', () => {
+    const profile = withItems(fullProfile, 'TL', 'pt-PT');
+    for (const label of ['Município', 'Posto administrativo', 'Suco', 'Comuna']) {
+      expect(resolveField({ label, type: 'text' }, profile).kind, label).toBe('ask');
+      for (const language of ['pt-PT', 'en'] as const)
+        expect(mayPlace(label, language), `${label} ${language}`).toBe(false);
+    }
   });
 
   it('places Dili', () => {

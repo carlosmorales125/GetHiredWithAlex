@@ -1729,16 +1729,23 @@ export function asksAcademicTitle(label: string): boolean {
 }
 
 /**
- * Portugal's municipality (concelho, município) and parish (freguesia), which Your details keep no
- * field for: asked, never filled from another part of the address and never placed by a model.
- * Angola's município is the exception: Your details asks it as the city (`FORM_OVERRIDES.AO`,
- * `municipalityKey` in `resolve.ts`).
+ * Portugal's municipality (concelho, município) and parish (freguesia), Angola's comuna and
+ * Timor-Leste's posto administrativo and suco, which Your details keep no field for: asked, never
+ * filled from another part of the address and never placed by a model. Angola's município is the
+ * exception: Your details asks it as the city (`FORM_OVERRIDES.AO`, `municipalityKey` in
+ * `resolve.ts`).
  */
-const PORTUGUESE_DIVISION_WORDS = ['concelho', 'freguesia', 'município', 'municipio'].map(
-  normalizeLabel,
-);
+const PORTUGUESE_DIVISION_WORDS = [
+  'concelho',
+  'freguesia',
+  'município',
+  'municipio',
+  'comuna',
+  'posto administrativo',
+  'suco',
+].map(normalizeLabel);
 
-/** Whether a field asks for a municipality or parish ("Concelho", "Município", "Freguesia"). */
+/** Whether a field asks for a division Your details doesn't keep ("Concelho", "Freguesia", "Suco"). */
 export function asksPortugueseDivision(label: string): boolean {
   const text = normalizeLabel(label);
   return PORTUGUESE_DIVISION_WORDS.some((word) => holds(text, word));

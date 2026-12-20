@@ -470,6 +470,16 @@ describe('the Angolan address (Review Focus 5)', () => {
     guarded({ label: 'Município', type: 'text' }, profile);
   });
 
+  it('fills Município also when the posting was in English (the form language read from it)', () => {
+    // A posting in English sets the form language to English; "Município" is no English label.
+    const english = { ...profile, language: 'en' as const };
+    expect(fill({ label: 'Município', type: 'text' }, english)).toBe('Luanda');
+    guarded({ label: 'Município', type: 'text' }, english);
+    // Elsewhere it is still asked, whatever the language.
+    const mozambique = { ...english, jobCountry: 'MZ' };
+    expect(resolveField({ label: 'Município', type: 'text' }, mozambique).kind).toBe('ask');
+  });
+
   it('asks the Distrito and the Comuna', () => {
     for (const label of ['Distrito', 'Comuna'])
       expect(resolveField({ label, type: 'text' }, profile).kind, label).toBe('ask');

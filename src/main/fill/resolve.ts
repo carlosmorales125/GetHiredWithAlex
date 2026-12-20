@@ -776,16 +776,17 @@ function districtKey(
 const MUNICIPALITY_IS_CITY: ReadonlySet<CountryCode> = new Set(['AO']);
 
 /**
- * "Município" on a Portuguese form is the city for a job in Angola, whose municipalities Your
- * details asks as the city; elsewhere (Portugal's concelho, Mozambique) it is asked.
+ * "Município" is the city for a job in Angola, whose municipalities Your details asks as the city;
+ * elsewhere (Portugal's concelho, Mozambique) it is asked. Whatever language the label is read in:
+ * no word list holds "Município", so on a Portuguese form for a posting in English it is read in
+ * English.
  */
 function municipalityKey(
   key: FieldKey | null,
   label: string,
-  language: FormLanguage,
   jobCountry: CountryCode | null,
 ): FieldKey | null {
-  if (key !== null || language !== 'pt-PT' || !asksMunicipality(label)) return key;
+  if (key !== null || !asksMunicipality(label)) return key;
   return jobCountry !== null && MUNICIPALITY_IS_CITY.has(jobCountry) ? 'city' : key;
 }
 
@@ -876,7 +877,6 @@ export function resolveField(field: FormField, profile: Profile, placed?: Placem
         language,
       ),
       field.label,
-      language,
       profile.jobCountry,
     ),
     field.label,

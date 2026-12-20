@@ -987,6 +987,40 @@ function ptNotPhone(run: Run, value: string): boolean {
 const PT_MOBILE = /^(?:00351|351)?9[1236]\d{7}$/;
 
 /**
+ * Angola's and Mozambique's mobiles, apart from every other country's, like Portugal's: they let a
+ * number off only in a phone field for a job (or a person) in their own country
+ * (`COUNTRY_PHONES`), and after "+" in their international form (`AFTER_PLUS`). Nine digits and no
+ * trunk prefix; at home also dialled with 00 and the country code.
+ * - Angola: +244, then 9 and eight digits.
+ * - Mozambique: +258, then 82 to 87 and seven digits.
+ * Their landlines aren't read: a number Alex reads as an ID stays one there (sources in `ao.ts`
+ * and `mz.ts`).
+ */
+const AFRICAN_PT_SHAPES = {
+  ao: [/^2449\d{8}$/, /^(?:00244)?9\d{8}$/],
+  mz: [/^2588[2-7]\d{7}$/, /^(?:00258)?8[2-7]\d{7}$/],
+} satisfies Record<string, [RegExp, RegExp]>;
+/** Each of those countries' codes, by its shapes in `COUNTRY_PHONES`. */
+const AFRICAN_PT_CODES: ReadonlyMap<readonly RegExp[], string> = new Map(
+  Object.entries({ ao: '244', mz: '258' }).map(([code, prefix]) => [
+    AFRICAN_PT_SHAPES[code as keyof typeof AFRICAN_PT_SHAPES],
+    prefix,
+  ]),
+);
+
+/**
+ * Whether a run in an Angolan or Mozambican phone field is no phone of theirs, whatever its shape
+ * (ruling): the country code with neither "+" nor "00" before it, twelve digits that may be
+ * another country's ID (an Aadhaar or ИИН starting 2449 or 2588); or a run that is whole another
+ * pack's ID, written its way.
+ */
+function countryCodeNotPhone(run: Run, value: string, prefix: string): boolean {
+  if (value[run.start - 1] === '+') return false;
+  if (run.digits.startsWith(prefix)) return true;
+  return wholeIdOfAnotherPack(run, value);
+}
+
+/**
  * The phones a number right after "+" may be: each country's international form only. A form with
  * a trunk prefix ("0…", Russia's "8…") is dialled only at home, never after "+".
  */
@@ -1000,6 +1034,8 @@ const AFTER_PLUS = [
   ...Object.values(NEIGHBOUR_SHAPES).map(([international]) => international),
   // Portugal's mobiles and landlines (`PT_SHAPES`).
   PT_SHAPES.pt[0],
+  // Angola's and Mozambique's mobiles (`AFRICAN_PT_SHAPES`).
+  ...Object.values(AFRICAN_PT_SHAPES).map(([international]) => international),
 ];
 
 /**
@@ -1045,6 +1081,7 @@ const COUNTRY_PHONES: Readonly<Record<string, readonly RegExp[]>> = Object.fromE
     ...DE_SHAPES,
     ...NEIGHBOUR_SHAPES,
     ...PT_SHAPES,
+    ...AFRICAN_PT_SHAPES,
   }).map(([code, shapes]) => [code.toUpperCase(), shapes]),
 );
 
@@ -1177,7 +1214,13 @@ function ownCountryPhone(
       // Portugal's as Germany's: a mobile, or a landline written like a phone, is the phone the
       // field asks for (`ptNotPhone`). Never when the question names an ID too ("Telefone ou
       // NIF").
-      !(country === COUNTRY_PHONES.PT && (namesAnId(question) || ptNotPhone(run, value))),
+      !(country === COUNTRY_PHONES.PT && (namesAnId(question) || ptNotPhone(run, value))) &&
+      // Angola's and Mozambique's as Portugal's: never their country code without "+" or "00"
+      // (`countryCodeNotPhone`), nor when the question names an ID too.
+      !(
+        AFRICAN_PT_CODES.has(country) &&
+        (namesAnId(question) || countryCodeNotPhone(run, value, AFRICAN_PT_CODES.get(country)!))
+      ),
   );
 }
 
@@ -1195,7 +1238,17 @@ const GERMAN_ID_WORD =
 /** Portugal's ID numbers by name ("NIF", "Contribuinte", "NISS", "Utente", "Cartão de Cidadão"). */
 const PORTUGUESE_ID_WORD =
   /(?<![\p{L}\p{N}])(?:nif|niss|contribuinte|utente|identifica[çc][ãa]o fiscal|seguran[çc]a social)(?![\p{L}\p{N}])/iu;
+/**
+ * Mozambique's tax number (NUIT) and a foreigner's residence document (DIRE), in capitals only:
+ * "nuit" is the French night and "dire" an English word.
+ */
+const MZ_ID_CAPS = /(?<![\p{L}\p{N}])(?:NUIT|DIRE)(?![\p{L}\p{N}])/u;
+/** Their names right before the number ("NUIT:", "DIRE n.º"): never a phone. */
+const MZ_ID_BEFORE =
+  /(?<![\p{L}\p{N}])(?:NUIT|DIRE)(?:\s*(?:[Nn]\.?\s?[º°]|[Nn]o\.?|[Nn]úmero|[Nn]umber))?\s*[:：#.-]?\s*$/u;
 const namesAnId = (text: string) =>
+  MZ_ID_CAPS.test(text) ||
+  PT_DOCUMENT_CAPS.test(text) ||
   ID_WORD.test(text) ||
   DOCUMENT_LABEL.test(text) ||
   GERMAN_ID_WORD.test(text) ||
@@ -1250,6 +1303,7 @@ function phoneNotId(
   const before = value.slice(0, run.start);
   if (
     ID_LABEL_BEFORE.test(before) ||
+    MZ_ID_BEFORE.test(before) ||
     INN_BEFORE.test(before) ||
     TIN_BEFORE.some((tin) => tin.test(before))
   )
@@ -1776,12 +1830,13 @@ const BY_ID = /(?<![\p{L}\p{N}])\d{7}[A-ZАВЕКМНОРСТХ]\d{3}[A-ZАВЕ�
  * ("Identiteitskaart", "Kaartnummer", "Paspoort") and French ("Carte eID").
  */
 const DOCUMENT_LABEL =
-  /(?<![\p{L}\p{N}])(?:паспорт\p{L}*|passport|удостоверени\p{L}* личности|уд\.\s*личности|id[ -]?card|identity card|id-карт\p{L}*|personalausweis\p{L}*|ausweis\p{L}*|reisepass\p{L}*|passnummer|pass-nr|pass nr|identitätskarte\p{L}*|passeport|carte d['’]identité|carte eid|identiteitskaart\p{L}*|kaartnummer|paspoort\p{L}*|eid-nummer|cart[ãa]o de cidad[ãa]o|bilhete de identidade|passaporte|documento de identifica[çc][ãa]o)(?![\p{L}\p{N}])/iu;
+  /(?<![\p{L}\p{N}])(?:паспорт\p{L}*|passport|удостоверени\p{L}* личности|уд\.\s*личности|id[ -]?card|identity card|id-карт\p{L}*|personalausweis\p{L}*|ausweis\p{L}*|reisepass\p{L}*|passnummer|pass-nr|pass nr|identitätskarte\p{L}*|passeport|carte d['’]identité|carte eid|identiteitskaart\p{L}*|kaartnummer|paspoort\p{L}*|eid-nummer|cart[ãa]o de cidad[ãa]o|bilhete de identidade|passaporte|documento de identifica[çc][ãa]o|cart[ãa]o de resid[êe]n(?:te|cia))(?![\p{L}\p{N}])/iu;
 /**
- * Portugal's "CC" (Cartão de Cidadão) and "BI" (Bilhete de Identidade), in capitals only: "cc"
- * and "bi" are parts of ordinary text (a copy, "bi-weekly").
+ * Portugal's "CC" (Cartão de Cidadão) and "BI" (Bilhete de Identidade), also Angola's and
+ * Mozambique's BI, and Mozambique's "DIRE" (a foreigner's residence document), in capitals only:
+ * "cc" and "bi" are parts of ordinary text (a copy, "bi-weekly"), "dire" an English word.
  */
-const PT_DOCUMENT_CAPS = /(?<![\p{L}\p{N}])(?:CC|BI)(?![\p{L}\p{N}])/u;
+const PT_DOCUMENT_CAPS = /(?<![\p{L}\p{N}])(?:CC|BI|DIRE)(?![\p{L}\p{N}])/u;
 
 /**
  * A passport or ID card number next to its name: two capital letters and seven digits (Belarus'
@@ -1794,10 +1849,11 @@ const PT_DOCUMENT_CAPS = /(?<![\p{L}\p{N}])(?:CC|BI)(?![\p{L}\p{N}])/u;
  * source, so any capital letter and eight letters or digits, one a digit, count. Nor were the
  * Austrian, Swiss and Liechtenstein passport and ID card numbers, so eight digits, or a capital
  * letter and seven letters or digits, one a digit ("X1234567", "S0A12B34"), count too. Belgium's
- * eID card number is twelve digits, xxx-xxxxxxx-yy (sources in `be.ts`).
+ * eID card number is twelve digits, xxx-xxxxxxx-yy (sources in `be.ts`). Mozambique's BI is
+ * taken as twelve digits and a capital letter (no official source was found: unverified, `mz.ts`).
  */
 const DOCUMENT_NUMBER =
-  /(?<![\p{L}\p{N}])(?:\d{8}[ -]?\d[ -]?[A-Z0-9]{2}\d|\d{3}[ -]?\d{7}[ -]?\d{2}|[A-ZА-Я]{2}[ -]?\d{7}|N[ -]?\d{8}|\d{8,9}|[A-Z](?=[A-Z0-9]{0,7}\d)[A-Z0-9]{8}\d?|[A-Z](?=[A-Z0-9]{0,6}\d)[A-Z0-9]{7})(?![\p{L}\p{N}])/u;
+  /(?<![\p{L}\p{N}])(?:\d{8}[ -]?\d[ -]?[A-Z0-9]{2}\d|\d{3}[ -]?\d{7}[ -]?\d{2}|[A-ZА-Я]{2}[ -]?\d{7}|N[ -]?\d{8}|\d{8,9}|\d{12}[A-Z]|[A-Z](?=[A-Z0-9]{0,7}\d)[A-Z0-9]{8}\d?|[A-Z](?=[A-Z0-9]{0,6}\d)[A-Z0-9]{7})(?![\p{L}\p{N}])/u;
 const DOCUMENT_NUMBERS = new RegExp(DOCUMENT_NUMBER.source, 'gu');
 
 /**
@@ -1843,6 +1899,32 @@ const PASS_NUMBER = /(?:^|[\p{P}]\s*)Pass\s+[A-Z](?=[A-Z0-9]{0,7}\d)[A-Z0-9]{7,8
  */
 const DATE_WORDING_BEFORE =
   /(?<![\p{L}\p{N}])(?:valid until|valid till|expires(?: on)?|expiry(?: date)?|expiration(?: date)?|gültig bis|ablauf(?:datum)?|ausgestellt(?: am)?|issued(?: on)?|date|datum|valable jusqu['’]au|délivré le)\s*[:：.-]?\s*$/iu;
+
+/**
+ * A foreigner's residence document next to its name: Mozambique's DIRE and Angola's cartão de
+ * residente, whose numbers' shapes no source gives. On a line naming one, any code of six to
+ * fifteen capital letters and digits, six of them digits at least, counts.
+ */
+const RESIDENCE_NAME =
+  /(?<![\p{L}\p{N}])(?:cart[ãa]o de resid[êe]n(?:te|cia)|documento de identifica[çc][ãa]o e resid[êe]ncia)(?![\p{L}\p{N}])/iu;
+const RESIDENCE_CAPS = /(?<![\p{L}\p{N}])DIRE(?![\p{L}\p{N}])/u;
+const RESIDENCE_NUMBER = /(?<![\p{L}\p{N}])(?=(?:[A-Z]*\d){6})[A-Z0-9]{6,15}(?![\p{L}\p{N}])/u;
+const holdsNamedResidence = (value: string) =>
+  value
+    .split('\n')
+    .some(
+      (line) =>
+        (RESIDENCE_CAPS.test(line) || RESIDENCE_NAME.test(line)) && RESIDENCE_NUMBER.test(line),
+    );
+
+/**
+ * Angola's BI number (Bilhete de Identidade, also a national's NIF): fourteen characters, the
+ * sequential number, two alphanumerics, two for the card's version and a check digit (Lei n.º
+ * 3/21, art. 9), written as nine digits, two capital letters and three digits ("004512345LA042"),
+ * whole or with a space or dash between the parts. The law publishes no check, so the shape
+ * decides; its letters make it unlike any phone. Sources in `ao.ts`.
+ */
+const AO_BI = /(?<![\p{L}\p{N}])\d{9}[ -]?[A-Z]{2}[ -]?\d{3}(?![\p{L}\p{N}])/u;
 
 /**
  * Whether a line of the answer names a passport or ID card and holds such a number, other than a
@@ -2008,6 +2090,13 @@ function nifWritten(_digits: string, run: Run, value: string): boolean {
 /** The names of Portugal's NIF and Utente number (nine digits) on the line. */
 const PT_NINE_LABEL =
   /(?<![\p{L}\p{N}])(?:nif|contribuinte|identifica[çc][ãa]o fiscal|utente)(?![\p{L}\p{N}])/iu;
+/**
+ * The name of Mozambique's tax number (NUIT, nine digits) on the line: "NUIT" in capitals only
+ * ("nuit" is the French night), or written out.
+ */
+const NUIT_LABEL = (line: string) =>
+  /(?<![\p{L}\p{N}])NUIT(?![\p{L}\p{N}])/u.test(line) ||
+  /n[úu]mero [úu]nico de identifica[çc][ãa]o tribut[áa]ria/iu.test(line);
 /** The name of Portugal's social security number (NISS, eleven digits) on the line. */
 const NISS_LABEL = /(?<![\p{L}\p{N}])(?:niss|seguran[çc]a social)(?![\p{L}\p{N}])/iu;
 
@@ -2202,6 +2291,15 @@ const ID_NUMBERS: readonly {
     pack: true,
     written: loneId(9, (line) => PT_NINE_LABEL.test(line), false),
   },
+  // Mozambique's NUIT next to its name, whatever its digits: no official check was read.
+  {
+    length: 9,
+    check: () => true,
+    grouped: true,
+    phones: [],
+    pack: true,
+    written: loneId(9, NUIT_LABEL, false),
+  },
   {
     length: 11,
     check: () => true,
@@ -2386,6 +2484,10 @@ export function isNeverKept(
   if (!options.certification && holdsNric(value)) return true;
   // Belarus's identification number, with its letters, is never anything else either.
   if (!options.certification && BY_ID.test(value)) return true;
+  // Nor Angola's BI, with its two letters.
+  if (!options.certification && AO_BI.test(value)) return true;
+  // A Mozambican DIRE or an Angolan residence card next to its name.
+  if (!options.certification && holdsNamedResidence(value)) return true;
   // A passport or ID card number next to its name.
   if (!options.certification && holdsNamedDocument(value)) return true;
   // A German social insurance number, with its letter and check digit.
@@ -2413,9 +2515,22 @@ export function isNeverKept(
     return true;
   // A card number is never written after "+": there a run that is a phone in its international
   // form ("+49 170 73141211") is the phone, whatever its digits pass.
+  // Nor is one the whole answer to a phone question in the job's or the person's own country's
+  // form ("00244 923 123 456", fourteen digits, one in ten of which passes Luhn's check); no card
+  // number starts with 0.
   return [...value.matchAll(CARD)].some(({ 0: found, index }) => {
     const digits = found.replace(/\D/g, '');
     if (value[index - 1] === '+' && AFTER_PLUS.some((shape) => shape.test(digits))) return false;
+    if (
+      digits.startsWith('0') &&
+      ownCountryPhone(
+        { text: found, digits, start: index },
+        value,
+        question,
+        options.countries ?? [],
+      )
+    )
+      return false;
     return luhn(digits);
   });
 }

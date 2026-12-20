@@ -28,6 +28,9 @@ export const PORTUGUESE_FORM_QUESTIONS: CountryPack['sensitiveQuestions'] = [
         'Local de nascimento',
         'Concelho de naturalidade',
         'Freguesia de naturalidade',
+        // Angolan and Mozambican forms name the province or municipality of birth.
+        'Província de nascimento',
+        'Município de nascimento',
         'País de nascimento',
       ],
       en: ['Place of Birth', 'Birthplace', 'Country of birth'],

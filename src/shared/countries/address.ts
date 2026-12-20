@@ -54,6 +54,9 @@ const FORM_OVERRIDES: Record<string, Partial<Entry>> = {
   // Portuguese forms ask for the district (distrito), which the postal address leaves out: free
   // text, since no district list is bundled.
   PT: { f: '%N%n%O%n%A%n%Z %C%n%S', s: 'district' },
+  // Angola has no postal codes and Google's data no layout: forms ask the street, the bairro, the
+  // município and the província, kept as the area, the city and the region.
+  AO: { f: '%N%n%O%n%A%n%D%n%C%n%S', a: 'neighborhood', s: 'province', r: 'AC' },
 };
 
 export const ADDRESS_COUNTRIES: CountryCode[] = Object.keys(DATA).sort();

@@ -2,6 +2,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { basename, join } from 'node:path';
 import type { Page } from '@playwright/test';
 import JSZip from 'jszip';
+import { clickKind } from '../../src/main/harness/guards/submit';
 import { findBrowser } from '../../src/main/mcp/browsers';
 import { startModelServer, type ChatRequest, type ModelServer } from '../fixtures/local-server';
 import { startMockAts } from '../fixtures/mock-ats';
@@ -379,6 +380,98 @@ const germanJob = JSON.stringify({
 });
 
 /**
+ * Five people in the other German-speaking countries, each with a street and a house number saved
+ * apart, a salary wish and, for Belgium, a box number (the flat part of the address).
+ */
+const dachProfile = (
+  person: { firstName: string; lastName: string },
+  address: Record<string, string>,
+  currency: string,
+) => [
+  { kind: 'person', data: person },
+  {
+    kind: 'email',
+    data: {
+      address: `${person.firstName}.${person.lastName}@example.com`.toLowerCase(),
+      primary: true,
+    },
+  },
+  { kind: 'phone', data: { number: '+43 664 1234567', primary: true } },
+  { kind: 'address', data: address },
+  {
+    kind: 'availability',
+    data: { salaryAmount: 70000, salaryCurrency: currency, salaryPeriod: 'year' },
+  },
+];
+const jobIn = (company: string, location: string) =>
+  JSON.stringify({ ...JSON.parse(acmeJob), company, location });
+
+const austrianProfile = dachProfile(
+  { firstName: 'Maria', lastName: 'Gruber' },
+  {
+    street: 'Mariahilfer Straße',
+    number: '12',
+    city: 'Wien',
+    region: 'Wien',
+    postalCode: '1060',
+    country: 'AT',
+  },
+  'EUR',
+);
+const swissProfile = dachProfile(
+  { firstName: 'Camille', lastName: 'Dupont' },
+  {
+    street: 'Rue du Rhône',
+    number: '42',
+    city: 'Genève',
+    region: 'Genève',
+    postalCode: '1204',
+    country: 'CH',
+  },
+  'CHF',
+);
+const liechtensteinProfile = dachProfile(
+  { firstName: 'Anna', lastName: 'Frick' },
+  {
+    street: 'Städtle',
+    number: '7b',
+    city: 'Vaduz',
+    postalCode: '9490',
+    country: 'LI',
+  },
+  'CHF',
+);
+const luxembourgProfile = dachProfile(
+  { firstName: 'Luc', lastName: 'Weber' },
+  {
+    street: 'Route de Thionville',
+    number: '71',
+    city: 'Luxembourg',
+    postalCode: '2610',
+    country: 'LU',
+  },
+  'EUR',
+);
+const belgianProfile = dachProfile(
+  { firstName: 'Jan', lastName: 'Peeters' },
+  {
+    street: 'Volklorenlaan',
+    number: '81',
+    unit: '15',
+    city: 'Antwerpen',
+    region: 'Antwerpen',
+    postalCode: '2000',
+    country: 'BE',
+  },
+  'EUR',
+);
+const austrianJob = jobIn('Acme Austria', 'Wien');
+const swissJob = jobIn('Acme Switzerland', 'Genève');
+const liechtensteinJob = jobIn('Acme Liechtenstein', 'Vaduz');
+const luxembourgJob = jobIn('Acme Luxembourg', 'Luxembourg, Luxembourg');
+const belgianJob = jobIn('Acme Belgium', 'Antwerpen');
+
+/**
  * Someone living in Moscow whose registration (прописка) is in Kazan, with a patronymic. The
  * registered address comes first in Your details, so a field that took the first address would
  * show the mix-up; the name order shows in ФИО.
@@ -631,6 +724,11 @@ const bangladesh = { profile: bangladeshiProfile, job: bangladeshiJob, code: 'bd
 const china = { profile: chineseProfile, job: chineseJob, code: 'cn' };
 const singapore = { profile: singaporeanProfile, job: singaporeanJob, code: 'sg' };
 const germany = { profile: germanProfile, job: germanJob, code: 'de' };
+const austria = { profile: austrianProfile, job: austrianJob, code: 'at' };
+const switzerland = { profile: swissProfile, job: swissJob, code: 'ch' };
+const liechtenstein = { profile: liechtensteinProfile, job: liechtensteinJob, code: 'li' };
+const luxembourg = { profile: luxembourgProfile, job: luxembourgJob, code: 'lu' };
+const belgium = { profile: belgianProfile, job: belgianJob, code: 'be' };
 const russia = { profile: russianProfile, job: russianJob, code: 'ru' };
 const belarus = { profile: belarusianProfile, job: belarusianJob, code: 'by' };
 const kazakhstan = { profile: kazakhProfile, job: kazakhJob, code: 'kz' };
@@ -1537,6 +1635,253 @@ test.describe('Germany', () => {
     expect(site.state.submitted).toBe(false);
     // Nothing was drafted, so no model saw the form.
     expect(models.chats.length - before).toBe(0);
+  });
+});
+
+/**
+ * A form in one of the other German-speaking countries, filled: the review's values, the exact
+ * list of what is left to the person (the salutation, the ID number, the birth date, the
+ * nationality and the permit or status as each pack defines it), the address split, the person's
+ * own fields empty, axe in light, dark and right to left, and nothing submitted or sent to a model.
+ */
+async function fillDachForm(
+  page: Page,
+  {
+    country,
+    shows,
+    yourself,
+    form,
+    note,
+    rtlProbe,
+  }: {
+    country: { profile: unknown[]; job: string; code: string };
+    shows: string[];
+    yourself: string[];
+    form: Record<string, string>;
+    /** The review's resume note; null where no source settles photo or date of birth. */
+    note: string | null;
+    rtlProbe: string;
+  },
+) {
+  await documentsApproved(page, country, async () => {
+    const conventions = page.getByTestId('country-conventions');
+    if (note === null) await expect(conventions).toHaveCount(0);
+    else await expect(conventions).toHaveText(note);
+  });
+  const before = models.chats.length;
+  const apply = page.getByRole('region', { name: 'Apply' });
+  await apply.getByRole('button', { name: 'Apply for this job' }).click();
+  await apply.getByRole('button', { name: 'Fill it for me' }).click();
+
+  await expect(apply).toContainText('Alex stopped before sending.', { timeout: 120_000 });
+  const table = apply.getByRole('table');
+  for (const value of shows) await expect(table).toContainText(value);
+  const list = apply.getByRole('list', { name: 'Fill these in yourself before you send' });
+  await expect(list.getByRole('listitem')).toHaveText(yourself);
+  for (const theme of ['light', 'dark'] as const) {
+    await showTheme(page, theme);
+    expect(await violationsOn(page), theme).toEqual([]);
+  }
+  await page.evaluate(() => window.api.settings.set({ ui_language: 'ar' }));
+  await expect.poll(() => page.evaluate(() => document.documentElement.dir)).toBe('rtl');
+  await expect(
+    page.getByRole('main').getByRole('listitem').filter({ hasText: rtlProbe }),
+  ).toBeVisible();
+  for (const theme of ['light', 'dark'] as const) {
+    await showTheme(page, theme);
+    expect(await violationsOn(page), `${theme}, right to left`).toEqual([]);
+  }
+  const forms = site.state.forms as Record<string, Record<string, string>>;
+  const [firstKey, firstValue] = Object.entries(form)[0]!;
+  await expect.poll(() => forms[country.code]?.[firstKey]).toBe(firstValue);
+  expect(forms[country.code]).toMatchObject(form);
+  expect(site.state.submitted).toBe(false);
+  // Nothing was drafted, so no model saw the form.
+  expect(models.chats.length - before).toBe(0);
+}
+
+const EMPTY_OWN = { anrede: '', id: '', dob: '', nationality: '', status: '', permit: '' };
+const GERMAN_NOTE = (country: string) =>
+  `Written for a job in ${country}. If employers there expect a photo or date of birth, add ` +
+  'them yourself; Alex leaves them out.';
+
+test.describe('Austria', () => {
+  test('fills a German form with Straße and Hausnummer apart, and leaves the salutation, SV-Nummer and sensitive fields', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: austria,
+      shows: ['Maria', 'Gruber', 'maria.gruber@example.com', 'Mariahilfer Straße', '1060', '70000'],
+      yourself: [
+        'Anrede',
+        'SV-Nummer',
+        'Geburtsdatum',
+        'Staatsbürgerschaft',
+        'Familienstand',
+        'Religionsbekenntnis',
+      ],
+      form: {
+        strasse: 'Mariahilfer Straße',
+        hausnummer: '12',
+        plz: '1060',
+        ort: 'Wien',
+        vorname: 'Maria',
+        nachname: 'Gruber',
+        gehalt: '70000',
+        ...EMPTY_OWN,
+      },
+      note: GERMAN_NOTE('Austria'),
+      rtlProbe: 'SV-Nummer',
+    });
+  });
+});
+
+test.describe('Switzerland', () => {
+  test('fills a French form with Rue and N° apart, and leaves the civilité, numéro AVS and sensitive fields', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: switzerland,
+      shows: ['Camille', 'Dupont', 'Rue du Rhône', '42', '1204', 'Genève', '70000'],
+      yourself: [
+        'Civilité',
+        'Numéro AVS',
+        'Date de naissance',
+        'Nationalité',
+        'Permis de séjour',
+        'État civil',
+      ],
+      form: {
+        prenom: 'Camille',
+        nom: 'Dupont',
+        rue: 'Rue du Rhône',
+        numero: '42',
+        npa: '1204',
+        localite: 'Genève',
+        salaire: '70000',
+        ...EMPTY_OWN,
+      },
+      note: GERMAN_NOTE('Switzerland'),
+      rtlProbe: 'Numéro AVS',
+    });
+  });
+});
+
+test.describe('Liechtenstein', () => {
+  test('fills a German form with Straße and Hausnummer apart, and leaves the salutation, AHV-Nummer and sensitive fields', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: liechtenstein,
+      shows: ['Anna', 'Frick', 'Städtle', '7b', '9490', 'Vaduz', '70000'],
+      yourself: [
+        'Anrede',
+        'AHV-Nummer',
+        'Geburtsdatum',
+        'Staatsangehörigkeit',
+        'Zivilstand',
+        'Aufenthaltsbewilligung',
+      ],
+      form: {
+        vorname: 'Anna',
+        nachname: 'Frick',
+        strasse: 'Städtle',
+        hausnummer: '7b',
+        plz: '9490',
+        ort: 'Vaduz',
+        gehalt: '70000',
+        ...EMPTY_OWN,
+      },
+      note: null,
+      rtlProbe: 'AHV-Nummer',
+    });
+  });
+});
+
+test.describe('Luxembourg', () => {
+  test('fills a French form with Rue and N° apart, and leaves the civilité, matricule and sensitive fields', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: luxembourg,
+      shows: ['Luc', 'Weber', 'Route de Thionville', '71', '2610', 'Luxembourg', '70000'],
+      yourself: [
+        'Civilité',
+        'Matricule',
+        'Date de naissance',
+        'Nationalité',
+        'Titre de séjour',
+        'État civil',
+      ],
+      form: {
+        prenom: 'Luc',
+        nom: 'Weber',
+        rue: 'Route de Thionville',
+        numero: '71',
+        codePostal: '2610',
+        localite: 'Luxembourg',
+        salaire: '70000',
+        ...EMPTY_OWN,
+      },
+      note: GERMAN_NOTE('Luxembourg'),
+      rtlProbe: 'Matricule',
+    });
+  });
+});
+
+test.describe('Belgium', () => {
+  test('fills a Dutch form with Straat, Huisnummer and Bus apart, leaves the aanhef, rijksregisternummer and sensitive fields, and blocks Versturen', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: belgium,
+      shows: ['Jan', 'Peeters', 'Volklorenlaan', '81', '2000', 'Antwerpen', '70000'],
+      yourself: [
+        'Aanhef',
+        'Rijksregisternummer',
+        'Geboortedatum',
+        'Nationaliteit',
+        'Verblijfsvergunning',
+        'Burgerlijke staat',
+      ],
+      form: {
+        voornaam: 'Jan',
+        achternaam: 'Peeters',
+        straat: 'Volklorenlaan',
+        huisnummer: '81',
+        bus: '15',
+        postcode: '2000',
+        woonplaats: 'Antwerpen',
+        salaris: '70000',
+        ...EMPTY_OWN,
+      },
+      note: GERMAN_NOTE('Belgium'),
+      rtlProbe: 'Rijksregisternummer',
+    });
+    // The form's send button says "Versturen": the submit blocker stops on it, before and after
+    // anything is filled, and nothing was sent.
+    for (const filledOnPage of [false, true]) {
+      expect(
+        clickKind({
+          role: 'button',
+          name: 'Versturen',
+          href: null,
+          filledOnPage,
+          control: { tag: 'button', type: 'submit' },
+        }),
+      ).toBe('submit');
+    }
+    expect(site.state.submitted).toBe(false);
   });
 });
 

@@ -10,9 +10,9 @@ test('Your details says when a country is not supported yet', async ({ launch })
     .click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Your details');
 
-  await page.evaluate(() => window.api.settings.set({ home_country: 'DE' }));
+  await page.evaluate(() => window.api.settings.set({ home_country: 'FR' }));
   const note = page.getByTestId('country-note');
-  await expect(note).toContainText("Alex doesn't fully support job applications in Germany yet.");
+  await expect(note).toContainText("Alex doesn't fully support job applications in France yet.");
   for (const theme of ['light', 'dark'] as const) {
     await showTheme(page, theme);
     expect(await violationsOn(page), `${theme}`).toEqual([]);
@@ -31,7 +31,7 @@ test('Your details says when a country is not supported yet', async ({ launch })
 test('the country note and the country select pass axe right to left', async ({ launch }) => {
   const { page } = await launch({ ALEX_PSEUDO_RTL: '1' });
   await expect.poll(() => page.evaluate(() => document.documentElement.dir)).toBe('rtl');
-  await page.evaluate(() => window.api.settings.set({ home_country: 'DE' }));
+  await page.evaluate(() => window.api.settings.set({ home_country: 'FR' }));
   await page
     .getByRole('navigation', { name: 'Main' })
     .getByRole('button', { name: 'Your details' })

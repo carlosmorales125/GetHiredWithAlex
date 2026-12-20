@@ -36,6 +36,21 @@ export type UiLanguage = LanguageCode | typeof PSEUDO_RTL;
 
 export const LANGUAGE_CODES = LANGUAGES.map((l) => l.code) as [LanguageCode, ...LanguageCode[]];
 
+/**
+ * Languages Alex reads on application forms but isn't translated into: Dutch, for Belgium's
+ * forms. Each comes with its own submit-blocker words and tests (rule 4) and form labels; the app
+ * itself stays in its 18 languages, with no translation files for these.
+ */
+export const FORM_ONLY_LANGUAGES = ['nl'] as const;
+
+/** A language a form can be written in, as Alex reads it: one of the app's, or a form-only one. */
+export type FormLanguage = LanguageCode | (typeof FORM_ONLY_LANGUAGES)[number];
+
+export const FORM_LANGUAGE_CODES = [...LANGUAGE_CODES, ...FORM_ONLY_LANGUAGES] as [
+  FormLanguage,
+  ...FormLanguage[],
+];
+
 export function directionOf(code: UiLanguage): 'ltr' | 'rtl' {
   if (code === PSEUDO_RTL) return 'rtl';
   return LANGUAGES.find((l) => l.code === code)?.dir ?? 'ltr';

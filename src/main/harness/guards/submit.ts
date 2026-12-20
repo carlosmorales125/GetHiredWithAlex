@@ -1,4 +1,4 @@
-import type { LanguageCode } from '@shared/languages';
+import type { FormLanguage } from '@shared/languages';
 import { normalizeLabel } from '../../fill/field-labels';
 
 interface Words {
@@ -11,11 +11,11 @@ interface Words {
 }
 
 /**
- * Written by hand, for each language Alex speaks. Rule 4: Alex never submits an application. This
+ * Written by hand, for each language Alex speaks or reads forms in (Dutch). Rule 4: Alex never submits an application. This
  * is the check in code; prompts only repeat it. A button that is in none of these lists is left to
  * the user, so a missing word makes Alex ask, never click.
  */
-export const SUBMIT_WORDS: Record<LanguageCode, Words> = {
+export const SUBMIT_WORDS: Record<FormLanguage, Words> = {
   en: {
     send: [
       'submit',
@@ -579,6 +579,69 @@ export const SUBMIT_WORDS: Record<LanguageCode, Words> = {
       'అవును',
       'కాదు',
       'అంగీకరించండి',
+    ],
+  },
+  // Dutch, read on Belgian forms only. "Solliciteer" (apply) sends on the form, so it is a send
+  // word, as "Easy apply" is: a link "Solliciteer nu" to the form is left to the person too.
+  // "Reageer" (respond) opens the form from a job page. "Opslaan" saves without sending.
+  nl: {
+    send: [
+      'versturen',
+      'verzenden',
+      'verstuur',
+      'verzend',
+      'indienen',
+      'dien in',
+      'solliciteren',
+      'solliciteer',
+      'sollicitatie versturen',
+      'sollicitatie verzenden',
+      'sollicitatie indienen',
+      'aanvraag indienen',
+      'bevestigen',
+      'bevestig',
+      'afronden',
+      'rond af',
+      'voltooien',
+      'klaar',
+    ],
+    apply: ['reageer', 'reageer nu', 'reageren', 'nu reageren', 'reageer op deze vacature'],
+    goOn: [
+      'volgende',
+      'volgende stap',
+      'verder',
+      'ga verder',
+      'doorgaan',
+      'vorige',
+      'terug',
+      'opslaan',
+      'opslaan en doorgaan',
+      'opslaan en verder',
+      'opslaan als concept',
+      'toevoegen',
+      'nog een toevoegen',
+      'uploaden',
+      'cv uploaden',
+      'bestand uploaden',
+      'bijvoegen',
+      'bestand kiezen',
+      'bestand selecteren',
+      'bladeren',
+      'verwijderen',
+      'wijzigen',
+      'bewerken',
+      'annuleren',
+      'sluiten',
+      'ja',
+      'nee',
+      'accepteren',
+      'alles accepteren',
+      'alles weigeren',
+      'akkoord',
+      'starten',
+      'beginnen',
+      'meer tonen',
+      'overslaan',
     ],
   },
 };

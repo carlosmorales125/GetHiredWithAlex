@@ -1979,6 +1979,9 @@ const RESIDENCE_NAME =
   /(?<![\p{L}\p{N}])(?:cart[ãa]o de resid[êe]n(?:te|cia)|documento de identifica[çc][ãa]o e resid[êe]ncia)(?![\p{L}\p{N}])/iu;
 const RESIDENCE_CAPS = /(?<![\p{L}\p{N}])DIRE(?![\p{L}\p{N}])/u;
 const RESIDENCE_NUMBER = /(?<![\p{L}\p{N}])(?=(?:[A-Z]*\d){6})[A-Z0-9]{6,15}(?![\p{L}\p{N}])/u;
+/** A number right after an ID's name: as RESIDENCE_NUMBER, but parts may be joined by hyphens ("L-1234567"). */
+const NAMED_ID_NUMBER =
+  /(?<![\p{L}\p{N}])(?=(?:[A-Z-]*\d){6})[A-Z0-9]+(?:-[A-Z0-9]+)*(?![\p{L}\p{N}-])/u;
 const holdsNamedResidence = (value: string) =>
   value
     .split('\n')
@@ -2014,7 +2017,7 @@ const NUMBER_WORD = '(?:[Nn]\\.?\\s?[º°o]\\.?|[Nn][úu]mero|[Nn]um[ée]ro|[Nn]
 const DRIVING_LICENCE =
   "[Cc]arta de condu[çc][ãa]o|[Ll]icen[çc]a de condu[çc][ãa]o|[Ll]icencia de conducir|[Pp]ermiso de conducir|[Cc]arn[eé] de conducir|[Pp]ermis de conduire|[Dd]riving [Ll]icen[cs]e|[Dd]river(?:['’]?s)? [Ll]icen[cs]e";
 const NAMED_LUSOPHONE_ID = new RegExp(
-  `(?:${NOT_AFTER_LETTER}(?:${['CNI', 'BI', 'CC', 'DIP'].map(CAPS_NAME).join('|')}|NUIT|DIRE)|(?<![\\p{L}\\p{N}])(?:[Nn][Ii][Ff]|[Cc]ontribuinte|[Nn][Ii][Ss][Ss]|[Uu]tente|[Bb]ilhete de [Ii]dentidade|[Cc]art[ãa]o de [Cc]idad[ãa]o|[Cc]art[ãa]o [Nn]acional de [Ii]dentifica[çc][ãa]o|[Pp]assaporte|[Pp]asaporte|[Pp]asseport|[Pp]assport|[Vv]oter (?:ID|[Cc]ard)|[Ee]lectoral [Cc]ard|[Dd]ocumento de [Ii]dentidad [Pp]ersonal|[Cc]art[ãa]o (?:de )?[Ee]leitor(?:al)?|${NUMBER_WORD} de [Ee]leitor|${DRIVING_LICENCE}))(?![\\p{L}\\p{N}])\\s*(?:${NUMBER_WORD}\\s*)?[:：#.-]?\\s*(?:(?:é|es|est)\\s+(?:(?:o|a|el|le)\\s+)?)?${RESIDENCE_NUMBER.source}`,
+  `(?:${NOT_AFTER_LETTER}(?:${['CNI', 'BI', 'CC', 'DIP'].map(CAPS_NAME).join('|')}|NUIT|DIRE)|(?<![\\p{L}\\p{N}])(?:[Nn][Ii][Ff]|[Cc]ontribuinte|[Nn][Ii][Ss][Ss]|[Uu]tente|[Bb]ilhete de [Ii]dentidade|[Cc]art[ãa]o de [Cc]idad[ãa]o|[Cc]art[ãa]o [Nn]acional de [Ii]dentifica[çc][ãa]o|[Pp]assaporte|[Pp]asaporte|[Pp]asseport|[Pp]assport|[Vv]oter (?:ID|[Cc]ard)|[Ee]lectoral [Cc]ard|[Dd]ocumento de [Ii]dentidad [Pp]ersonal|[Cc]art[ãa]o (?:de )?[Ee]leitor(?:al)?|${NUMBER_WORD} de [Ee]leitor|${DRIVING_LICENCE}))(?![\\p{L}\\p{N}])\\s*(?:${NUMBER_WORD}\\s*)?[:：#.-]?\\s*(?:(?:é|es|est)\\s+(?:(?:o|a|el|le)\\s+)?)?${NAMED_ID_NUMBER.source}`,
   'u',
 );
 

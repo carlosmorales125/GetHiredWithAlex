@@ -881,9 +881,13 @@ describe('passport and driving licence numbers in English and other languages (f
       'Driving license number 1234567',
       "Driver's license: D1234567",
       'Driver’s license no. 1234567',
+      'Carta de condução: L-1234567',
+      'Carta de condução n.º AV-123456 7',
+      'Passaporte: CA-123456',
     ])
       expect(never(answer), answer).toBe(true);
     expect(removed('Carta de condução n.º 1234567')).toBe(true);
+    expect(removed('Carta de condução: L-1234567')).toBe(true);
     expect(removed("Driver's license: D1234567")).toBe(true);
   });
 

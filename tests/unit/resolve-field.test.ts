@@ -480,6 +480,8 @@ describe('Portuguese false friends on a form', () => {
     for (const language of ['pt-BR', 'pt-PT'] as const) {
       expect(asked('Apelido', language, null).kind, language).not.toBe('fill');
       expect(asked('Distrito', language, null).kind, language).not.toBe('fill');
+      expect(asked('Apelidos', language, null).kind, language).not.toBe('fill');
+      expect(asked('Distritos', language, null).kind, language).not.toBe('fill');
     }
   });
 });

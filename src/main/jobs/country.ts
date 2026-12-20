@@ -1,4 +1,4 @@
-import type { LanguageCode } from '@shared/languages';
+import { formLanguageOf, LANGUAGE_CODES, type LanguageCode } from '@shared/languages';
 import { ADDRESS_COUNTRIES, addressLayout } from '@shared/countries/address';
 import { COUNTRY_PACKS } from '@shared/countries';
 import { countryCodeOf } from '@shared/countries/names';
@@ -1529,12 +1529,21 @@ interface JobCountryInput {
   home: CountryCode | null;
 }
 
+/**
+ * The posting's tag as one of Alex's codes, to find a single country from it: a regional tag is
+ * its language (`ja-JP` is `ja`, so a remote job in Japanese is still in Japan). A Portuguese tag
+ * counts only as written: a bare `pt` or `pt-AO` names no single country, only `pt-BR` does.
+ */
+function singleCountryTag(tag: string): LanguageCode | null {
+  if (/^pt(?:[-_]|$)/i.test(tag))
+    return LANGUAGE_CODES.find((code) => code.toLowerCase() === tag.toLowerCase()) ?? null;
+  return formLanguageOf(tag, null);
+}
+
 /** The country of a location with no Ukrainian or disputed place in it. */
 function placeOf(input: JobCountryInput): CountryCode | null {
-  // A tag as given: a bare "pt" or "pt-AO" is no key of the table, so it names no single country.
-  const countries = Object.hasOwn(LANGUAGE_COUNTRIES, input.formLanguage)
-    ? LANGUAGE_COUNTRIES[input.formLanguage as LanguageCode]
-    : [];
+  const language = singleCountryTag(input.formLanguage);
+  const countries = language ? LANGUAGE_COUNTRIES[language] : [];
   const brazilHint =
     fromHost(input.url) === 'BR' || (countries.length === 1 && countries[0] === 'BR');
   const indonesiaHint =

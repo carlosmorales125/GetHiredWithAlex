@@ -1068,7 +1068,7 @@ const nl: Labels = {
  * nickname in Brazil; "distrito" is Portugal's region and a Brazilian district. With the job's
  * country unknown, a label holding one is asked (`labelLanguage`), never filled.
  */
-export const PORTUGUESE_FALSE_FRIENDS = ['apelido', 'distrito'] as const;
+export const PORTUGUESE_FALSE_FRIENDS = ['apelido', 'apelidos', 'distrito', 'distritos'] as const;
 
 export const FIELD_LABELS: Record<FormLanguage, Labels> = {
   en,

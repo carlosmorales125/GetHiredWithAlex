@@ -243,7 +243,7 @@ describe('a field about someone else never takes the person own key', () => {
 
 describe('Portuguese false friends', () => {
   it('lists the labels that mean another thing in Brazil', () => {
-    expect(PORTUGUESE_FALSE_FRIENDS).toEqual(['apelido', 'distrito']);
+    expect(PORTUGUESE_FALSE_FRIENDS).toEqual(['apelido', 'apelidos', 'distrito', 'distritos']);
   });
 
   it('reads "Apelido" as the family name only in European Portuguese', () => {
@@ -252,7 +252,7 @@ describe('Portuguese false friends', () => {
   });
 
   it('asks a false friend when the job country is unknown', () => {
-    for (const label of ['Apelido', 'Apelido(s) *', 'Distrito']) {
+    for (const label of ['Apelido', 'Apelido(s) *', 'Distrito', 'Apelidos', 'Distritos']) {
       for (const language of ['pt-BR', 'pt-PT'] as const) {
         expect(labelKey(label, labelLanguage(label, language, null)), label).toBeNull();
       }

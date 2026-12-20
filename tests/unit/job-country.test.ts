@@ -827,6 +827,15 @@ describe('jobCountryOf, Portugal and the Portuguese-speaking countries', () => {
     expect(of('Remote', 'https://example.com/x', 'constructor')).toBeNull();
     expect(of('Remote', 'https://example.com/x', 'pt', 'PT')).toBe('PT');
   });
+  it('reads a regional tag of a single-country language as its country', () => {
+    expect(of('Remote', 'https://example.com/x', 'ja-JP')).toBe('JP');
+    expect(of('Remote', 'https://example.com/x', 'id-ID')).toBe('ID');
+    expect(of('Remote', 'https://example.com/x', 'vi-VN')).toBe('VN');
+    expect(of('Remote', 'https://example.com/x', 'JA')).toBe('JP');
+    // Still no single country from a Portuguese tag that isn't pt-BR.
+    expect(of('Remote', 'https://example.com/x', 'pt-PT')).toBeNull();
+    expect(of('Remote', 'https://example.com/x', 'pt-MZ')).toBeNull();
+  });
 });
 
 describe('which Portuguese a form is read in, as the apply setup finds it', () => {

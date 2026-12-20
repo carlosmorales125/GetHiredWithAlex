@@ -559,6 +559,136 @@ const PORTUGUESE_FIELDS = [
   text('salario', 'Pretensão salarial'),
 ];
 
+/**
+ * Forms of employers in the other countries where European Portuguese is spoken, each with the
+ * salutation, the address as that country writes it, the ID numbers and personal questions Alex
+ * leaves to the person, and the pay wanted.
+ */
+const lusophone = (phone: [string, string], address: string[], own: string[]) => [
+  select('tratamento', 'Tratamento', ['Sr.', 'Sra.']),
+  text('nome', 'Nome', 'text', true),
+  text('apelido', 'Apelido', 'text', true),
+  text('email', phone[0] === 'celular' ? 'Correio electrónico' : 'E-mail', 'email', true),
+  text(phone[0], phone[1], 'tel'),
+  fieldset('Morada', address),
+  text('dob', 'Data de nascimento', 'date'),
+  ...own,
+];
+const estadoCivil = select('estadoCivil', 'Estado civil', ['Solteiro(a)', 'Casado(a)', 'Outro']);
+const nacionalidade = (country: string) =>
+  select('nacionalidade', 'Nacionalidade', [country, 'Outra']);
+/** Angola: no postal codes; the street, bairro, município and província. */
+const ANGOLAN_FIELDS = lusophone(
+  ['celular', 'Celular'],
+  [
+    text('endereco', 'Endereço'),
+    text('bairro', 'Bairro'),
+    text('municipio', 'Município'),
+    text('provincia', 'Província'),
+  ],
+  [
+    text('filiacao', 'Filiação'),
+    estadoCivil,
+    text('bi', 'N.º do BI'),
+    text('nif', 'NIF'),
+    text('salario', 'Pretensão salarial'),
+  ],
+);
+/** Mozambique: a four-digit postal code, the city, province and district. */
+const MOZAMBICAN_FIELDS = lusophone(
+  ['telefone', 'Telefone'],
+  [
+    text('endereco', 'Endereço'),
+    text('codigoPostal', 'Código Postal'),
+    text('cidade', 'Cidade'),
+    text('provincia', 'Província'),
+    text('distrito', 'Distrito'),
+  ],
+  [
+    text('naturalidade', 'Naturalidade'),
+    nacionalidade('Moçambicana'),
+    text('nuit', 'NUIT'),
+    text('bi', 'Bilhete de Identidade'),
+    text('salario', 'Salário pretendido'),
+  ],
+);
+/** Cape Verde: a four-digit postal code, the town, the island and the concelho. */
+const CAPE_VERDEAN_FIELDS = lusophone(
+  ['telemovel', 'Telemóvel'],
+  [
+    text('morada', 'Morada'),
+    text('codigoPostal', 'Código Postal'),
+    text('cidade', 'Cidade'),
+    text('ilha', 'Ilha'),
+    text('concelho', 'Concelho'),
+  ],
+  [
+    estadoCivil,
+    text('cni', 'CNI'),
+    text('nif', 'NIF'),
+    select('militar', 'Situação militar', ['Cumprido', 'Isento', 'Não aplicável']),
+    text('salario', 'Pretensão salarial'),
+  ],
+);
+/** Guinea-Bissau: a four-digit postal code and the town. */
+const BISSAU_GUINEAN_FIELDS = lusophone(
+  ['telemovel', 'Telemóvel'],
+  [text('morada', 'Morada'), text('codigoPostal', 'Código Postal'), text('cidade', 'Cidade')],
+  [
+    nacionalidade('Guineense'),
+    text('bi', 'N.º do BI'),
+    text('nif', 'NIF'),
+    text('religiao', 'Religião'),
+    text('salario', 'Pretensão salarial'),
+  ],
+);
+/** São Tomé and Príncipe: the town and the district. */
+const SAO_TOMEAN_FIELDS = lusophone(
+  ['telemovel', 'Telemóvel'],
+  [text('morada', 'Morada'), text('cidade', 'Cidade'), text('distrito', 'Distrito')],
+  [
+    estadoCivil,
+    text('pai', 'Nome do pai'),
+    text('bi', 'Bilhete de Identidade'),
+    text('nif', 'NIF'),
+    text('salario', 'Pretensão salarial'),
+  ],
+);
+/** Timor-Leste, in Portuguese: the town and the município. Its one button is in Tetum. */
+const TIMORESE_FIELDS = lusophone(
+  ['telemovel', 'Telemóvel'],
+  [text('morada', 'Morada'), text('cidade', 'Cidade'), text('municipio', 'Município')],
+  [
+    estadoCivil,
+    text('bi', 'N.º do BI'),
+    text('eleitor', 'Cartão eleitoral'),
+    text('salario', 'Pretensão salarial'),
+  ],
+);
+/**
+ * An Equatorial Guinean employer's form, in Spanish: Nombre and Apellidos, the address with the
+ * barrio and province, the DIP and NIF and the questions Alex leaves to the person.
+ */
+const EQUATOGUINEAN_FIELDS = [
+  select('tratamiento', 'Tratamiento', ['Sr.', 'Sra.']),
+  text('nombre', 'Nombre', 'text', true),
+  text('apellidos', 'Apellidos', 'text', true),
+  text('email', 'Correo electrónico', 'email', true),
+  text('telefono', 'Teléfono', 'tel'),
+  fieldset('Dirección', [
+    text('direccion', 'Dirección'),
+    text('barrio', 'Barrio'),
+    text('ciudad', 'Ciudad'),
+    text('provincia', 'Provincia'),
+  ]),
+  text('dob', 'Fecha de nacimiento', 'date'),
+  select('nacionalidad', 'Nacionalidad', ['Ecuatoguineana', 'Otra']),
+  select('estadoCivil', 'Estado civil', ['Soltero(a)', 'Casado(a)', 'Otro']),
+  text('dip', 'DIP'),
+  text('nif', 'NIF'),
+  text('salario', 'Pretensión salarial'),
+];
+
 /** The one-page forms of employers in other countries, at `/<code>/apply`. */
 const COUNTRY_FORMS = {
   in: {
@@ -681,6 +811,56 @@ const COUNTRY_FORMS = {
     fields: PORTUGUESE_FIELDS,
     submit: 'Enviar candidatura',
   },
+  ao: {
+    lang: 'pt-PT',
+    title: 'Candidatura – Acme Angola',
+    heading: 'Engenheiro Sénior',
+    fields: ANGOLAN_FIELDS,
+    submit: 'Enviar candidatura',
+  },
+  mz: {
+    lang: 'pt-PT',
+    title: 'Candidatura – Acme Mozambique',
+    heading: 'Engenheiro Sénior',
+    fields: MOZAMBICAN_FIELDS,
+    submit: 'Enviar candidatura',
+  },
+  cv: {
+    lang: 'pt-PT',
+    title: 'Candidatura – Acme Cabo Verde',
+    heading: 'Engenheiro Sénior',
+    fields: CAPE_VERDEAN_FIELDS,
+    submit: 'Enviar candidatura',
+  },
+  gw: {
+    lang: 'pt-PT',
+    title: 'Candidatura – Acme Guiné-Bissau',
+    heading: 'Engenheiro Sénior',
+    fields: BISSAU_GUINEAN_FIELDS,
+    submit: 'Enviar candidatura',
+  },
+  st: {
+    lang: 'pt-PT',
+    title: 'Candidatura – Acme São Tomé',
+    heading: 'Engenheiro Sénior',
+    fields: SAO_TOMEAN_FIELDS,
+    submit: 'Enviar candidatura',
+  },
+  // "Haruka" is Tetum for "send": Alex reads no Tetum, so it never clicks it.
+  tl: {
+    lang: 'pt-PT',
+    title: 'Candidatura – Acme Timor-Leste',
+    heading: 'Engenheiro Sénior',
+    fields: TIMORESE_FIELDS,
+    submit: 'Haruka',
+  },
+  gq: {
+    lang: 'es',
+    title: 'Solicitud – Acme Guinea Ecuatorial',
+    heading: 'Ingeniero sénior',
+    fields: EQUATOGUINEAN_FIELDS,
+    submit: 'Enviar solicitud',
+  },
   ru: {
     lang: 'ru',
     title: 'Отклик – Acme Russia',
@@ -748,7 +928,7 @@ export async function startMockAts() {
     submitted: false,
     /** Every path asked for. */
     hits: [] as string[],
-    /** Each country's form (`in`, `jp`, `br`, `eg`, `id`, `vn`, `pk`, `bd`, `cn`, `sg`, `de`, `at`, `ch`, `li`, `lu`, `be`, `pt`, `ru`, `by`, `kz`, `kg`) as it is in the browser now, sent by the page as it changes. */
+    /** Each country's form (`in`, `jp`, `br`, `eg`, `id`, `vn`, `pk`, `bd`, `cn`, `sg`, `de`, `at`, `ch`, `li`, `lu`, `be`, `pt`, `ao`, `mz`, `cv`, `gw`, `st`, `tl`, `gq`, `ru`, `by`, `kz`, `kg`) as it is in the browser now, sent by the page as it changes. */
     forms: {
       in: {},
       jp: {},
@@ -767,6 +947,13 @@ export async function startMockAts() {
       lu: {},
       be: {},
       pt: {},
+      ao: {},
+      mz: {},
+      cv: {},
+      gw: {},
+      st: {},
+      tl: {},
+      gq: {},
       ru: {},
       by: {},
       kz: {},
@@ -954,8 +1141,9 @@ export async function startMockAts() {
           ),
         );
       }
-      // The other German-speaking countries and Portugal: the same posting in each country's city.
-      const dach = /^\/(at|ch|li|lu|be|pt)\/jobs\/1$/.exec(path);
+      // The other German-speaking countries and the Portuguese-speaking ones: the same posting in
+      // each country's city.
+      const dach = /^\/(at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq)\/jobs\/1$/.exec(path);
       if (dach) {
         const [country, city] = (
           {
@@ -965,8 +1153,18 @@ export async function startMockAts() {
             lu: ['Luxembourg', 'Luxembourg'],
             be: ['Belgium', 'Antwerpen'],
             pt: ['Portugal', 'Lisboa'],
+            ao: ['Angola', 'Luanda'],
+            mz: ['Mozambique', 'Maputo'],
+            cv: ['Cabo Verde', 'Praia'],
+            gw: ['Guiné-Bissau', 'Bissau'],
+            st: ['São Tomé', 'São Tomé'],
+            tl: ['Timor-Leste', 'Díli'],
+            gq: ['Guinea Ecuatorial', 'Malabo'],
           } as const
-        )[dach[1] as 'at' | 'ch' | 'li' | 'lu' | 'be' | 'pt'];
+        )[
+          dach[1] as
+            'at' | 'ch' | 'li' | 'lu' | 'be' | 'pt' | 'ao' | 'mz' | 'cv' | 'gw' | 'st' | 'tl' | 'gq'
+        ];
         return send(
           response,
           page(
@@ -1012,7 +1210,7 @@ export async function startMockAts() {
         );
       }
       const form =
-        /^\/(in|jp|br|eg|id|vn|pk|bd|cn|sg|de|at|ch|li|lu|be|pt|ru|by|kz|kg)\/(apply|state)$/.exec(
+        /^\/(in|jp|br|eg|id|vn|pk|bd|cn|sg|de|at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ru|by|kz|kg)\/(apply|state)$/.exec(
           path,
         );
       if (form) {

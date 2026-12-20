@@ -45,7 +45,7 @@ When a form asks any of these, Alex leaves the field empty and lists it under **
 
 Why not save them once and fill them every time? Because they are the details you would least want leaked:
 
-- **ID numbers, bank details and dates of birth are never stored.** Alex has never kept government ID numbers, payment details or dates of birth, and that hasn't changed for Portugal. Alex recognizes a NIF by [its check digit](https://info.portaldasfinancas.gov.pt/pt/destaques/Paginas/Atribuicao_Nova_Gama_de_NIF_a_Pessoas_Singulares.aspx), a Cartão de Cidadão number by its own check, and a NISS or utente number next to its name, and never keeps them. In a phone field for a job in Portugal, a number written like a phone, such as "+351 213 456 702", is taken as a phone; nine digits run together that match a NIF are not. What Alex never keeps can't leak from Alex's data, and Alex never fills them in for you.
+- **ID numbers, bank details and dates of birth are never stored.** Alex has never kept government ID numbers, payment details or dates of birth, and that hasn't changed for Portugal. Alex recognizes a NIF by [its check digit](https://info.portaldasfinancas.gov.pt/pt/destaques/Paginas/Atribuicao_Nova_Gama_de_NIF_a_Pessoas_Singulares.aspx), a Cartão de Cidadão number by its own check (when its version holds a letter; otherwise next to its name), and a NISS or utente number next to its name, and never keeps them. In a phone field for a job in Portugal, a number written like a phone, such as "+351 213 456 702", is taken as a phone; nine digits run together that match a NIF are not. What Alex never keeps can't leak from Alex's data, and Alex never fills them in for you.
 - **Answers to sensitive questions are never stored either.** When Alex recognizes a question as asking for your nationality, your estado civil, your religion or another of these, it never saves your answer and never asks an AI model to draft one.
 - **US equal-opportunity answers stay on US forms.** If you saved answers to US voluntary self-identification questions, Alex uses them only on forms for jobs it places in the United States. A Portuguese form's question about your gender or ethnic origin is always yours to answer.
 
@@ -67,7 +67,7 @@ If you live in Portugal and something looks wrong, please tell us. A one-line em
 
 ## What's next
 
-Portugal is not alone. Angola, Mozambique, Cape Verde, Guinea-Bissau, São Tomé and Príncipe, Timor-Leste and Equatorial Guinea are coming in the same release, each with its own post.
+Portugal is not alone. Alex 1.5.0 brings [Angola](/blog/alex-in-angola), [Mozambique](/blog/alex-in-mozambique), [Cape Verde](/blog/alex-in-cape-verde), [Guinea-Bissau](/blog/alex-in-guinea-bissau), [São Tomé and Príncipe](/blog/alex-in-sao-tome-and-principe), [Timor-Leste](/blog/alex-in-timor-leste) and [Equatorial Guinea](/blog/alex-in-equatorial-guinea) in the same release, each with its own post. With [Brazil](/blog/alex-in-brazil), Alex now works for job applications in all nine countries where Portuguese is an official language. Next, French-speaking and Spanish-speaking countries are on the way.
 
 ## In short
 

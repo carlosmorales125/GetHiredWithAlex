@@ -65,7 +65,7 @@ export function fallbackChain(code: UiLanguage): LanguageCode[] {
 }
 
 /** The tag to give `Intl`, which doesn't know every code we use. */
-export function intlLocale(code: UiLanguage): string {
+export function intlLocale(code: UiLanguage | FormLanguage): string {
   if (code === 'arz') return 'ar-EG';
   if (code === PSEUDO_RTL) return 'en';
   return code;

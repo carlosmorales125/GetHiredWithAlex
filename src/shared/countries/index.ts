@@ -3,6 +3,7 @@ import { countryPackSchema, type CountryCode, type CountryPack } from './schema'
 import { LANGUAGE_COUNTRIES } from './targets';
 import { AT_PACK } from './at';
 import { BD_PACK } from './bd';
+import { BE_PACK } from './be';
 import { BR_PACK } from './br';
 import { BY_PACK } from './by';
 import { CH_PACK } from './ch';
@@ -15,6 +16,7 @@ import { JP_PACK } from './jp';
 import { KG_PACK } from './kg';
 import { KZ_PACK } from './kz';
 import { LI_PACK } from './li';
+import { LU_PACK } from './lu';
 import { PK_PACK } from './pk';
 import { RU_PACK } from './ru';
 import { SG_PACK } from './sg';
@@ -27,6 +29,7 @@ export { LANGUAGE_COUNTRIES } from './targets';
 export const COUNTRY_PACKS: Readonly<Record<CountryCode, CountryPack>> = Object.freeze({
   AT: countryPackSchema.parse(AT_PACK),
   BD: countryPackSchema.parse(BD_PACK),
+  BE: countryPackSchema.parse(BE_PACK),
   BR: countryPackSchema.parse(BR_PACK),
   BY: countryPackSchema.parse(BY_PACK),
   CH: countryPackSchema.parse(CH_PACK),
@@ -39,6 +42,7 @@ export const COUNTRY_PACKS: Readonly<Record<CountryCode, CountryPack>> = Object.
   KG: countryPackSchema.parse(KG_PACK),
   KZ: countryPackSchema.parse(KZ_PACK),
   LI: countryPackSchema.parse(LI_PACK),
+  LU: countryPackSchema.parse(LU_PACK),
   PK: countryPackSchema.parse(PK_PACK),
   RU: countryPackSchema.parse(RU_PACK),
   SG: countryPackSchema.parse(SG_PACK),

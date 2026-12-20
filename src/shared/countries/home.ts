@@ -1,4 +1,4 @@
-import { intlLocale, type UiLanguage } from '../languages';
+import { intlLocale, type FormLanguage, type UiLanguage } from '../languages';
 import type { CountryCode } from './schema';
 
 /**
@@ -15,12 +15,14 @@ export function homeCountryFor(setting: CountryCode | null, system: string): Cou
  * Names `Intl` gives that aren't the country's official one: Kyrgyzstan is "Кыргызстан" in
  * Russian (its constitution's Russian text), where `Intl` says "Киргизия".
  */
-const OFFICIAL_NAMES: Partial<Record<UiLanguage, Readonly<Record<CountryCode, string>>>> = {
+const OFFICIAL_NAMES: Partial<
+  Record<UiLanguage | FormLanguage, Readonly<Record<CountryCode, string>>>
+> = {
   ru: { KG: 'Кыргызстан' },
 };
 
-/** A country's name in the interface language. */
-export function countryName(code: CountryCode, uiLanguage: UiLanguage): string {
+/** A country's name in the interface language, or in a form's language. */
+export function countryName(code: CountryCode, uiLanguage: UiLanguage | FormLanguage): string {
   const official = OFFICIAL_NAMES[uiLanguage]?.[code];
   if (official) return official;
   try {

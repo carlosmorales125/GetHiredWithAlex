@@ -1,7 +1,7 @@
 export { companyClaims } from './company-claims';
 import type { ResumeForRun } from '@shared/application';
 import type { PersonalData, PersonalItem, PersonalKind } from '@shared/personal';
-import { LANGUAGE_CODES } from '@shared/languages';
+import { FORM_LANGUAGE_CODES } from '@shared/languages';
 import { asksPermitStatus, fieldKey, type FieldKey } from '../fill/field-labels';
 import { isSensitiveLabel, namesReservation } from '../fill/yourself';
 import { isNeverKept } from '../harness/guards/private-details';
@@ -103,7 +103,7 @@ export function draftInput(
 
 /** The field a form label asks for, in any language Alex speaks, or null. */
 function knownField(label: string): FieldKey | null {
-  for (const language of LANGUAGE_CODES) {
+  for (const language of FORM_LANGUAGE_CODES) {
     const key = fieldKey(label, language);
     if (key) return key;
   }

@@ -11,9 +11,9 @@ interface Words {
 }
 
 /**
- * Written by hand, for each language Alex speaks or reads forms in (Dutch). Rule 4: Alex never submits an application. This
- * is the check in code; prompts only repeat it. A button that is in none of these lists is left to
- * the user, so a missing word makes Alex ask, never click.
+ * Written by hand, for each language Alex speaks or reads forms in (Dutch). Rule 4: Alex never
+ * submits an application. This is the check in code; prompts only repeat it. A button that is in
+ * none of these lists is left to the user, so a missing word makes Alex ask, never click.
  */
 export const SUBMIT_WORDS: Record<FormLanguage, Words> = {
   en: {

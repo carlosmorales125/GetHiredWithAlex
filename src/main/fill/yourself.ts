@@ -1,5 +1,5 @@
 import { COUNTRY_PACKS, type CountryCode, type CountryPack } from '@shared/countries';
-import type { LanguageCode } from '@shared/languages';
+import type { FormLanguage } from '@shared/languages';
 import {
   asksCardAddress,
   asksEmergencyDetail,
@@ -149,6 +149,17 @@ function foldLabel(label: string): string[] {
   return [...new Set(readSymbols(label).map((one) => withoutLatinAccents(normalizeLabel(one))))];
 }
 
+const foldCache = new Map<string, string[]>();
+/** A pack's label in each of its readings (`foldLabel`), made once: labels are read on every field. */
+function foldedLabel(label: string): string[] {
+  let folded = foldCache.get(label);
+  if (!folded) {
+    folded = foldLabel(label);
+    foldCache.set(label, folded);
+  }
+  return folded;
+}
+
 /** Which exact labels count: all of them, or those an entry's id and language pass. */
 type ExactRule = boolean | ((id: string, language: string) => boolean);
 
@@ -193,7 +204,9 @@ function names(label: string, fields: Labelled, exact: ExactRule = true): boolea
   );
   if (texts.length === 0) return false;
   const holdsAny = (one: string) =>
-    foldLabel(one).some((synonym) => synonym !== '' && texts.some((text) => holds(text, synonym)));
+    foldedLabel(one).some(
+      (synonym) => synonym !== '' && texts.some((text) => holds(text, synonym)),
+    );
   return fields.some(
     ({ id, labels, exact: whole, words, stems }) =>
       Object.values(labels).some((list) => (list ?? []).some(holdsAny)) ||
@@ -205,12 +218,12 @@ function names(label: string, fields: Labelled, exact: ExactRule = true): boolea
       Object.entries(whole ?? {}).some(
         ([language, list]) =>
           (typeof exact === 'function' ? exact(id, language) : exact) &&
-          (list ?? []).some((one) => foldLabel(one).some((synonym) => texts.includes(synonym))),
+          (list ?? []).some((one) => foldedLabel(one).some((synonym) => texts.includes(synonym))),
       ) ||
       Object.values(words ?? {}).some((sets) =>
         (sets ?? []).some((set) =>
           texts.some((text) =>
-            set.every((word) => foldLabel(word).some((one) => holds(text, one))),
+            set.every((word) => foldedLabel(word).some((one) => holds(text, one))),
           ),
         ),
       ),
@@ -930,7 +943,7 @@ function asksReservation(field: Pick<FormField, 'type' | 'options'>): boolean {
 /** A list or radio buttons whose only choices are yes and no, in the form's language or English. */
 export function onlyYesNo(
   field: Pick<FormField, 'type' | 'options'>,
-  language: LanguageCode,
+  language: FormLanguage,
 ): boolean {
   if (field.type !== 'select' && field.type !== 'radio') return false;
   const options = field.options ?? [];
@@ -942,7 +955,7 @@ export function onlyYesNo(
 
 /**
  * The forms of address a salutation field offers, as its whole label ("Herr / Frau / Divers",
- * "Monsieur / Madame", "M. / Mme").
+ * "Monsieur / Madame", "M. / Mme", "Dhr. / Mevr.", "De heer / Mevrouw").
  */
 const FORMS_OF_ADDRESS = new Set([
   'herr',
@@ -959,18 +972,27 @@ const FORMS_OF_ADDRESS = new Set([
   'm',
   'mme',
   'mlle',
+  'meneer',
+  'mevrouw',
+  'dhr',
+  'mevr',
+  'heer',
+  'juffrouw',
 ]);
 
 /**
  * Whether a label is only forms of address, two or more ("Herr/Frau", "Frau / Herr / Divers",
  * "Mr/Ms", "M. / Mme"), maybe after the field's name ("Anrede (Herr/Frau)", "Salutation (Mr/Ms)",
- * "Civilité (Monsieur/Madame)").
+ * "Civilité (Monsieur/Madame)", "Aanspreking (Dhr./Mevr.)"). "De heer" is read word by word.
  */
 function listsFormsOfAddress(label: string): boolean {
   const words = label
     .toLowerCase()
     .split(/[^\p{L}]+/u)
-    .filter((word) => word && !['anrede', 'salutation', 'civilité'].includes(word));
+    .filter(
+      (word) =>
+        word && !['anrede', 'salutation', 'civilité', 'aanspreking', 'aanhef', 'de'].includes(word),
+    );
   return new Set(words).size >= 2 && words.every((word) => FORMS_OF_ADDRESS.has(word));
 }
 
@@ -999,7 +1021,7 @@ export function namesSalutation(label: string, packs: Packs = COUNTRY_PACKS): bo
  */
 export function yourselfReason(
   label: string,
-  language: LanguageCode,
+  language: FormLanguage,
   jobCountry: CountryCode | null,
   more: {
     /** The field's kind and choices: a yes or no choice asks no ID number. */
@@ -1042,11 +1064,11 @@ export function yourselfReason(
  */
 export function labelLanguage(
   label: string,
-  language: LanguageCode,
+  language: FormLanguage,
   jobCountry: CountryCode | null,
   packs: Packs = COUNTRY_PACKS,
-): LanguageCode {
-  const inScript = (code: LanguageCode) => scriptOf(code)?.test(label) ?? false;
+): FormLanguage {
+  const inScript = (code: FormLanguage) => scriptOf(code)?.test(label) ?? false;
   if (inScript(language)) return language;
   const pack = jobCountry !== null && Object.hasOwn(packs, jobCountry) ? packs[jobCountry] : null;
   const scripted = pack?.formLanguages.find((code) => code !== language && inScript(code));

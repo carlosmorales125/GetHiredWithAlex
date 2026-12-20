@@ -1,4 +1,4 @@
-import type { LanguageCode } from '@shared/languages';
+import type { FormLanguage } from '@shared/languages';
 import { COUNTRY_PACKS, type CountryCode, type CountryPack } from '@shared/countries';
 import { familyFirst, orderedName, toHiragana, toKatakana } from '@shared/countries/person-name';
 import { ADDRESS_COUNTRIES, addressLayout, regionIn } from '@shared/countries/address';
@@ -88,7 +88,7 @@ export interface Profile {
   /** The saved answer to this question, if there is one. */
   bank: (question: string) => SavedAnswer | null;
   /** The language of the form. */
-  language: LanguageCode;
+  language: FormLanguage;
   /** The country the job is in. Null: unknown, which is not the US. */
   jobCountry: CountryCode | null;
   now?: Date;
@@ -205,7 +205,7 @@ function years(items: readonly PersonalItem[], label: string, now: Date): Found 
 }
 
 /** A stored country code as the country's name in the form's language; free text as typed. */
-function countryText(value: string | undefined, language: LanguageCode): string | undefined {
+function countryText(value: string | undefined, language: FormLanguage): string | undefined {
   const trimmed = value?.trim();
   return trimmed && /^[A-Z]{2}$/.test(trimmed) && ADDRESS_COUNTRIES.includes(trimmed)
     ? countryName(trimmed, language)
@@ -232,7 +232,7 @@ function readingFor(reading: string, label: string): string {
 function streetLine(
   address: PersonalData<'address'>,
   label: string,
-  language: LanguageCode,
+  language: FormLanguage,
   page: PageParts | undefined,
 ): string {
   if (namesHouseNumber(label, language)) return streetAndNumber(address, language);
@@ -267,7 +267,7 @@ function lookUp(
   items: readonly PersonalItem[],
   label: string,
   now: Date,
-  language: LanguageCode,
+  language: FormLanguage,
   profile: Pick<Profile, 'jobCountry' | 'packs' | 'page'>,
 ): Found | null {
   const person = ofKind(items, 'person')[0];
@@ -474,7 +474,7 @@ function lookUp(
  * Words that make a pay field ask what the person earns now or earned last ("Current CTC", "Last
  * drawn salary"), which Your details don't hold: they hold the pay the person wants.
  */
-const NOW_OR_BEFORE: Record<LanguageCode, readonly string[]> = {
+const NOW_OR_BEFORE: Record<FormLanguage, readonly string[]> = {
   en: ['current', 'present', 'existing', 'last drawn', 'drawn', 'previous', 'last'],
   es: ['actual', 'anterior', 'último'],
   fr: ['actuel', 'actuelle', 'précédent', 'dernier'],
@@ -539,13 +539,14 @@ const NOW_OR_BEFORE: Record<LanguageCode, readonly string[]> = {
     '原公司',
     '原单位',
   ],
+  nl: ['huidig', 'huidige', 'vorig', 'vorige', 'laatste', 'laatst verdiende'],
 };
 const nowOrBefore = Object.fromEntries(
   Object.entries(NOW_OR_BEFORE).map(([code, words]) => [code, words.map(normalizeLabel)]),
-) as Record<LanguageCode, string[]>;
+) as Record<FormLanguage, string[]>;
 
 /** Whether a pay field asks for the pay the person earns now, in the form's language or English. */
-function asksPayNow(label: string, language: LanguageCode): boolean {
+function asksPayNow(label: string, language: FormLanguage): boolean {
   return [...nowOrBefore[language], ...nowOrBefore.en].some((word) => holds(label, word));
 }
 
@@ -610,7 +611,7 @@ export function eeoOption(
 }
 
 /** "Yes" or "No" among the options, in the form's language or in English. */
-function yesNoOption(wanted: YesNo, options: readonly string[], language: LanguageCode) {
+function yesNoOption(wanted: YesNo, options: readonly string[], language: FormLanguage) {
   const words = [...YES_NO[language][wanted], ...YES_NO.en[wanted]].map(normalizeLabel);
   const found = options.filter((option) => {
     const text = normalizeLabel(option);
@@ -642,7 +643,7 @@ function fit(
   field: FormField,
   key: FieldKey | null,
   found: Found,
-  language: LanguageCode,
+  language: FormLanguage,
 ): Resolution {
   const fill = (value: string): Resolution => ({ kind: 'fill', key, value, source: found.source });
   const noOption: Resolution = { kind: 'ask', key, reason: 'no_option' };
@@ -723,7 +724,7 @@ function registersAddress(
 function registeredKey(
   key: FieldKey | null,
   label: string,
-  language: LanguageCode,
+  language: FormLanguage,
   profile: Pick<Profile, 'jobCountry' | 'packs'>,
 ): FieldKey | null {
   if (key !== 'registeredAddress' || registersAddress(profile.jobCountry, profile.packs))
@@ -751,23 +752,23 @@ function districtKey(
 }
 
 /**
- * "Name" alone on a German form is the family name when the same page asks the given name
- * ("Vorname") in a field of its own, and the whole name otherwise.
+ * "Name" alone on a German form, or "Naam" on a Dutch one, is the family name when the same page
+ * asks the given name ("Vorname", "Voornaam") in a field of its own, and the whole name otherwise.
  */
 function bareNameKey(
   key: FieldKey | null,
   label: string,
-  language: LanguageCode,
+  language: FormLanguage,
   page: PageParts | undefined,
   jobCountry: CountryCode | null,
 ): FieldKey | null {
+  if (key !== 'fullName' || !page?.firstName) return key;
   // A bare "Name" has no language of its own, so a German form is told by the job's country.
-  const german =
-    language === 'de' ||
-    (jobCountry !== null && COUNTRY_PACKS[jobCountry]?.formLanguages.includes('de') === true);
-  return key === 'fullName' && german && page?.firstName && normalizeLabel(label) === 'name'
-    ? 'lastName'
-    : key;
+  const formIn = (code: FormLanguage) =>
+    language === code ||
+    (jobCountry !== null && COUNTRY_PACKS[jobCountry]?.formLanguages.includes(code) === true);
+  const bare = normalizeLabel(label);
+  return (bare === 'name' && formIn('de')) || (bare === 'naam' && formIn('nl')) ? 'lastName' : key;
 }
 
 /** What a model said a field asks for, and whose detail it is. */
@@ -783,7 +784,7 @@ export interface Placement {
  * Name"), an academic title ("Titel"), and anything Alex never keeps or leaves to the person (an ID number, a birth date, a
  * sensitive question) never reach a model, whatever it would say.
  */
-export function mayPlace(label: string, language: LanguageCode): boolean {
+export function mayPlace(label: string, language: FormLanguage): boolean {
   return (
     fieldKey(label, language) === null &&
     !namesOtherParty(normalizeLabel(label)) &&
@@ -798,7 +799,7 @@ export function mayPlace(label: string, language: LanguageCode): boolean {
 /** The key of a placement code accepts: the person's own, one of `MODEL_KEYS`, on a field it may place. */
 function placedKey(
   label: string,
-  language: LanguageCode,
+  language: FormLanguage,
   placed: Placement | undefined,
 ): FieldKey | null {
   if (!placed || placed.whose !== 'self' || !placed.key) return null;

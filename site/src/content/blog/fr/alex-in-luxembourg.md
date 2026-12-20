@@ -65,7 +65,7 @@ L’agent de navigation est par ailleurs facultatif : si vous préférez remplir
 
 Nous avons construit la prise en charge du Luxembourg à partir de sources publiques : Elvinger Hoss, ADEM, ACD, UPU et RGPD. Chaque source figure dans le code d’Alex avec la date à laquelle nous l’avons consultée. Les intitulés en français, en allemand et en anglais n’ont pas encore été vérifiés par une personne qui vit au Luxembourg et remplit ces formulaires.
 
-*Ces informations n’ont pas encore été vérifiées par une personne qui vit dans ce pays : Luxembourg.* Voilà pourquoi « Vos informations » affiche cette note quand le Luxembourg est votre pays de résidence. À côté se trouve un lien **Signaler un problème**. Il ouvre votre propre application de messagerie avec un message à notre intention ; Alex n’envoie rien.
+_Ces informations n’ont pas encore été vérifiées par une personne qui vit dans ce pays : Luxembourg._ Voilà pourquoi « Vos informations » affiche cette note quand le Luxembourg est votre pays de résidence. À côté se trouve un lien **Signaler un problème**. Il ouvre votre propre application de messagerie avec un message à notre intention ; Alex n’envoie rien.
 
 Si vous vivez au Luxembourg et que quelque chose vous semble faux, dites-le-nous. Un e-mail d’une ligne avec l’intitulé du champ nous aide déjà.
 

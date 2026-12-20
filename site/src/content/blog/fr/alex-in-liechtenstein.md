@@ -65,7 +65,7 @@ L’agent de navigation est par ailleurs facultatif : si vous préférez remplir
 
 Nous avons construit la prise en charge du Liechtenstein à partir de sources publiques : AHV-IV-FAK, Linklaters et RGPD. Chaque source figure dans le code d’Alex avec la date à laquelle nous l’avons consultée. Les intitulés en allemand et en anglais n’ont pas encore été vérifiés par une personne qui vit au Liechtenstein et remplit ces formulaires.
 
-*Ces informations n’ont pas encore été vérifiées par une personne qui vit dans ce pays : Liechtenstein.* Voilà pourquoi « Vos informations » affiche cette note quand le Liechtenstein est votre pays de résidence. À côté se trouve un lien **Signaler un problème**. Il ouvre votre propre application de messagerie avec un message à notre intention ; Alex n’envoie rien.
+_Ces informations n’ont pas encore été vérifiées par une personne qui vit dans ce pays : Liechtenstein._ Voilà pourquoi « Vos informations » affiche cette note quand le Liechtenstein est votre pays de résidence. À côté se trouve un lien **Signaler un problème**. Il ouvre votre propre application de messagerie avec un message à notre intention ; Alex n’envoie rien.
 
 Si vous vivez au Liechtenstein et que quelque chose vous semble faux, dites-le-nous. Un e-mail d’une ligne avec l’intitulé du champ nous aide déjà.
 

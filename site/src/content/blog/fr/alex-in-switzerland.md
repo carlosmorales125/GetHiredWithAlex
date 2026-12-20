@@ -65,7 +65,7 @@ L’agent de navigation est par ailleurs facultatif : si vous préférez remplir
 
 Nous avons construit la prise en charge de la Suisse à partir de sources publiques : PFPDT (EDÖB), jobs.ch, ch.ch, OFAS (BSV) et RGPD. Chaque source figure dans le code d’Alex avec la date à laquelle nous l’avons consultée. Les intitulés en allemand, en français et en anglais n’ont pas encore été vérifiés par une personne qui vit en Suisse et remplit ces formulaires.
 
-*Ces informations n’ont pas encore été vérifiées par une personne qui vit dans ce pays : Suisse.* Voilà pourquoi « Vos informations » affiche cette note quand la Suisse est votre pays de résidence. À côté se trouve un lien **Signaler un problème**. Il ouvre votre propre application de messagerie avec un message à notre intention ; Alex n’envoie rien.
+_Ces informations n’ont pas encore été vérifiées par une personne qui vit dans ce pays : Suisse._ Voilà pourquoi « Vos informations » affiche cette note quand la Suisse est votre pays de résidence. À côté se trouve un lien **Signaler un problème**. Il ouvre votre propre application de messagerie avec un message à notre intention ; Alex n’envoie rien.
 
 Si vous vivez en Suisse et que quelque chose vous semble faux, dites-le-nous. Un e-mail d’une ligne avec l’intitulé du champ nous aide déjà.
 

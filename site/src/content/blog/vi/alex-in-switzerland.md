@@ -65,7 +65,7 @@ Tác tử trình duyệt cũng không bắt buộc: nếu bạn muốn tự đi�
 
 Chúng tôi xây dựng phần hỗ trợ cho Thụy Sĩ từ các nguồn công khai: EDÖB, jobs.ch, ch.ch, BSV và GDPR. Mỗi nguồn đều được ghi trong mã nguồn của Alex cùng ngày chúng tôi tra cứu. Các nhãn tiếng Đức, tiếng Pháp và tiếng Anh chưa được kiểm tra bởi một người sống ở Thụy Sĩ và thường điền những biểu mẫu này.
 
-*Những thông tin này cho Thụy Sĩ chưa được người sống ở đó kiểm tra.* Đó là lý do “Thông tin của bạn” hiện ghi chú này khi Thụy Sĩ là quốc gia bạn đang sống. Bên cạnh có liên kết **Báo lỗi**. Liên kết này mở ứng dụng email của chính bạn với một thư gửi cho chúng tôi; bản thân Alex không gửi gì cả.
+_Những thông tin này cho Thụy Sĩ chưa được người sống ở đó kiểm tra._ Đó là lý do “Thông tin của bạn” hiện ghi chú này khi Thụy Sĩ là quốc gia bạn đang sống. Bên cạnh có liên kết **Báo lỗi**. Liên kết này mở ứng dụng email của chính bạn với một thư gửi cho chúng tôi; bản thân Alex không gửi gì cả.
 
 Nếu bạn sống ở Thụy Sĩ và thấy điều gì không đúng, hãy cho chúng tôi biết. Chỉ một email một dòng kèm nhãn của ô cũng đã giúp ích.
 

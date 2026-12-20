@@ -65,7 +65,7 @@ Tác tử trình duyệt cũng không bắt buộc: nếu bạn muốn tự đi�
 
 Chúng tôi xây dựng phần hỗ trợ cho Áo từ các nguồn công khai: GlBG, AMS, karriere.at, oesterreich.gv.at và GDPR. Mỗi nguồn đều được ghi trong mã nguồn của Alex cùng ngày chúng tôi tra cứu. Các nhãn tiếng Đức và tiếng Anh chưa được kiểm tra bởi một người sống ở Áo và thường điền những biểu mẫu này.
 
-*Những thông tin này cho Áo chưa được người sống ở đó kiểm tra.* Đó là lý do “Thông tin của bạn” hiện ghi chú này khi Áo là quốc gia bạn đang sống. Bên cạnh có liên kết **Báo lỗi**. Liên kết này mở ứng dụng email của chính bạn với một thư gửi cho chúng tôi; bản thân Alex không gửi gì cả.
+_Những thông tin này cho Áo chưa được người sống ở đó kiểm tra._ Đó là lý do “Thông tin của bạn” hiện ghi chú này khi Áo là quốc gia bạn đang sống. Bên cạnh có liên kết **Báo lỗi**. Liên kết này mở ứng dụng email của chính bạn với một thư gửi cho chúng tôi; bản thân Alex không gửi gì cả.
 
 Nếu bạn sống ở Áo và thấy điều gì không đúng, hãy cho chúng tôi biết. Chỉ một email một dòng kèm nhãn của ô cũng đã giúp ích.
 

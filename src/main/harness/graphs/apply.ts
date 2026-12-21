@@ -48,7 +48,7 @@ import {
   type GuardedCall,
 } from '../guards/browse';
 import { checkClaims } from '../guards/claims';
-import { checkFill, type Fill } from '../guards/fill';
+import { checkFill, neverKeptAnyField, type Fill } from '../guards/fill';
 import { hideForModel } from '../guards/private-details';
 import { clickKind, sendsForm, type Control } from '../guards/submit';
 import { textsIn } from '../guards/truth';
@@ -511,7 +511,7 @@ function applyDirectives(state: State, taken: readonly Directive[]): Partial<Sta
 /**
  * Whether a value the user gave for a field is something Alex never keeps, or a field the person
  * fills in themselves, as the fill guard reads it: for the field on this page, or, for one not on
- * it yet, its label as a text field.
+ * it yet, the value by itself (`neverKeptAnyField`) and its label as a text field.
  */
 function neverKept(
   setup: FillSetup,
@@ -519,6 +519,16 @@ function neverKept(
   value: string,
   field: PageState['fields'][number] | undefined,
 ): boolean {
+  const context = {
+    items: setup.items as PersonalItem[],
+    answers: setup.answers,
+    company: setup.company,
+    language: setup.language,
+    jobCountry: setup.jobCountry ?? null,
+  };
+  // A value held for a later page is checked strictly first, by itself: the field it lands in
+  // isn't known, so no label may let an ID-shaped number off as a phone.
+  if (!field && neverKeptAnyField(value, context)) return true;
   const check = checkFill(
     {
       field: {
@@ -529,13 +539,7 @@ function neverKept(
       value,
       source: { kind: 'user' },
     },
-    {
-      items: setup.items as PersonalItem[],
-      answers: setup.answers,
-      company: setup.company,
-      language: setup.language,
-      jobCountry: setup.jobCountry ?? null,
-    },
+    context,
   );
   return !check.ok && (check.reason === 'never_kept' || check.reason === 'left_to_person');
 }
@@ -571,7 +575,7 @@ const answerSchema = z.object({ answer: z.string().trim().min(1).max(5_000) });
  * With the browser agent:
  *   check_browser ─► (⏸ ask_download ─► download_browser) ─► open_page ─► snapshot_page
  *   snapshot_page ─► take_directives ─► plan_step
- *                                    ─► ⏸ paused ─► plan_step | review_before_submit
+ *                                    ─► ⏸ paused ─► snapshot_page | review_before_submit
  *   plan_step ─► guard_action ─► execute_action ─► verify_step ─► guard_action | snapshot_page
  *            ─► classify_fields ─► plan_step
  *            ─► draft_answer ─► plan_step        ─► ⏸ review_drafts ─► plan_step
@@ -674,7 +678,8 @@ export function buildApply({
         // Stop ends as Stop does at a takeover: at the review, where the user decides.
         if (answer.action === 'stop')
           return { pauseAsked: false, review: 'stopped' as const, next: 'review' };
-        return { pauseAsked: false, next: 'plan', activeSince: Date.now() };
+        // The page is read again first: the user may have filled fields or said more meanwhile.
+        return { pauseAsked: false, next: 'snapshot', activeSince: Date.now() };
       })
       .addNode('plan_step', (state: State) => {
         // The time worked so far is saved with every plan, whichever way it goes.
@@ -1137,9 +1142,9 @@ export function buildApply({
         'paused',
         ({ pauseAsked, next }: State) => {
           if (pauseAsked) return 'paused';
-          return next === 'review' ? 'review_before_submit' : 'plan_step';
+          return next === 'review' ? 'review_before_submit' : 'snapshot_page';
         },
-        ['paused', 'review_before_submit', 'plan_step'],
+        ['paused', 'review_before_submit', 'snapshot_page'],
       )
       .addConditionalEdges('plan_step', ({ next }: State) => ROUTES[next as keyof typeof ROUTES], [
         ...new Set(Object.values(ROUTES)),

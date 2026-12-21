@@ -73,15 +73,19 @@ const block = (reason: Extract<FillCheck, { ok: false }>['reason']): FillCheck =
 });
 
 /**
- * Plain code, before anything goes into a form: the value has a real source that holds it, is
- * one of the field's options, is no demographic answer the user didn't choose, no written text
- * in a field for facts, and nothing Alex never keeps.
+ * Whether a value alone is something Alex never keeps, whatever field it is for: the detectors
+ * `checkFill` runs on every field, read with no question, so no field's label lets a number off
+ * (a phone question lets a phone-shaped run off as a phone). Only the person's own phones, email
+ * addresses and links, and a number written after "+", are let off. For a value whose field isn't
+ * known yet, such as a directive for a later page.
  */
-export function checkFill(fill: Fill, context: FillContext): FillCheck {
-  const { field, value, source } = fill;
-  const jobCountry = context.jobCountry ?? null;
-  // As `resolveField` reads the label, so the planner and the guard agree.
-  const language = labelLanguage(field.label, context.language ?? 'en', jobCountry);
+export function neverKeptAnyField(value: string, context: FillContext): boolean {
+  const { phones, own } = ownDetails(context);
+  return isNeverKept('', value, { packIds: false, phones, own });
+}
+
+/** The person's own phones, and their email addresses and links, from Your details. */
+function ownDetails(context: FillContext) {
   const phones = context.items.flatMap((item) =>
     item.kind === 'phone' ? [(item.data as PersonalData<'phone'>).number] : [],
   );
@@ -93,6 +97,20 @@ export function checkFill(fill: Fill, context: FillContext): FillCheck {
         ? [(item.data as PersonalData<'link'>).url]
         : [],
   );
+  return { phones, own };
+}
+
+/**
+ * Plain code, before anything goes into a form: the value has a real source that holds it, is
+ * one of the field's options, is no demographic answer the user didn't choose, no written text
+ * in a field for facts, and nothing Alex never keeps.
+ */
+export function checkFill(fill: Fill, context: FillContext): FillCheck {
+  const { field, value, source } = fill;
+  const jobCountry = context.jobCountry ?? null;
+  // As `resolveField` reads the label, so the planner and the guard agree.
+  const language = labelLanguage(field.label, context.language ?? 'en', jobCountry);
+  const { phones, own } = ownDetails(context);
   // A yes or no choice asks no number, as `yourselfReason` reads it, so the planner and the
   // guard agree ("Do you have a valid passport?").
   const yesNo = onlyYesNo(field, language);

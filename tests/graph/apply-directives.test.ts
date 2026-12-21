@@ -239,6 +239,37 @@ describe('directives in the browser agent', () => {
     expect(log.submitted).toBe(false);
   });
 
+  it('reads the page again on Continue: keeps what the user filled and takes what was said', async () => {
+    const box = mailbox();
+    let page: () => FakePage | null = () => null;
+    let pausedOnce = false;
+    // Said as the form's second step opens, before Alex fills anything on it.
+    const take = (id: string) => {
+      const taken = box.take(id);
+      if (pausedOnce || !page()?.url.endsWith('/apply/1')) return taken;
+      pausedOnce = true;
+      return [...taken, pause()];
+    };
+    const site = run({ take });
+    page = site.page;
+    const { start, answer, log } = site;
+    await start();
+    expect(question()).toEqual({ kind: 'paused' });
+    expect(log.typed.some(({ ref }) => ref === 'e20' || ref === 'e21')).toBe(false);
+    // During the pause the user types the current company in the browser and says a school.
+    page()!.fields.find(({ ref }) => ref === 'e20')!.value = 'Contoso';
+    box.send(value('School', 'Georgia Tech'));
+    await answer({ action: 'continue' });
+    expect(question()).toMatchObject({ kind: 'review_before_submit', reason: 'final' });
+    // Alex never typed over what the user filled.
+    expect(log.typed.some(({ ref }) => ref === 'e20')).toBe(false);
+    // The school said during the pause is the one typed, and only it.
+    expect(log.typed.filter(({ ref }) => ref === 'e21')).toEqual([
+      { ref: 'e21', text: 'Georgia Tech' },
+    ]);
+    expect(log.submitted).toBe(false);
+  });
+
   it('stops for the review on Stop, and never sends', async () => {
     const { start, answer, box, log } = run();
     box.send(pause());
@@ -333,6 +364,18 @@ describe('directives in the browser agent', () => {
     expect(Object.keys(held[0]!).sort()).toEqual(['id', 'kind', 'label', 'value']);
     expect(held[0]).toMatchObject({ kind: 'value', label: 'Hobby', value: 'Chess' });
     expect(log.typed.some(({ text }) => /123|1990|X12/.test(text))).toBe(false);
+  });
+
+  it('never holds an ID-shaped value for a field not on the page yet', async () => {
+    const { start, box, state } = run();
+    // 91 and ten digits that pass the Verhoeff check: an Aadhaar number, even said for a phone.
+    box.send(value('Mobile number', '919876543216'));
+    box.send(value('Hobby', 'Chess'));
+    await start();
+    expect(question()).toMatchObject({ kind: 'review_before_submit' });
+    const saved = JSON.stringify(await state());
+    expect(saved).not.toContain('919876543216');
+    expect((await state()).directives).toMatchObject([{ label: 'Hobby', value: 'Chess' }]);
   });
 
   it('never clicks, types into a button or sends because of a directive', async () => {

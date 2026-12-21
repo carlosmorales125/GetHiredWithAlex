@@ -22,10 +22,21 @@ const DICTATED = new RegExp(
     String.raw`${START}${D}{4}[/.-]${D}{1,2}[/.-]${D}{1,2}${END}`,
     String.raw`${START}${MONTH}\.? ${D}{1,2}(?:st|nd|rd|th)?(?:,? ${D}{4})?${END}`,
     String.raw`${START}${D}{1,2}(?:st|nd|rd|th)? ${MONTH}\.?(?:,? ${D}{4})?${END}`,
-    String.raw`\+?\(?${D}[${D}\s().-]*${D}|${D}`,
+    // An amount in thousands with a k ("85k", "92,5 K").
+    String.raw`${START}${D}+(?:[.,]${D}+)?\s?k${END}`,
+    // A run of digits: a phone, or an amount with its thousands separators ("85,000", "1'000",
+    // "١٬٠٠٠", "85 000" with a narrow space). A separator counts only between digits.
+    String.raw`\+?\(?${D}(?:[${D}\s().-]|[,'\u2019\u066C](?=${D}))*${D}|${D}`,
   ].join('|'),
   'giu',
 );
+
+/**
+ * An IBAN, held whole so its country letters don't stay behind: two letters, two check digits and
+ * groups of letters and digits. Only with eight digits or more, so words such as "on12" stay.
+ */
+const IBAN =
+  /(?<![\p{L}\p{N}_])[a-z]{2}\p{Nd}{2}(?:[ \u00a0-]?[a-z0-9]{4}){2,8}(?:[ \u00a0-]?[a-z0-9]{1,3})?(?![\p{L}\p{N}_])/giu;
 
 /**
  * What a model may read of a request: the values in Your details become their own placeholders
@@ -55,11 +66,14 @@ export function redactInput(
     }
     return placeholder;
   };
-  const first = hidden.replace(DICTATED, (found) => {
+  const digits = (value: string) => (value.match(/\p{Nd}/gu) ?? []).length;
+  // IBANs first, so the number pass below doesn't split them.
+  const ibans = hidden.replace(IBAN, (found) => (digits(found) >= 8 ? hold(found) : found));
+  const first = ibans.replace(DICTATED, (found) => {
     if (found.startsWith('{{')) return found;
     const trimmed = found.trimEnd().replace(/[.,:;!?]+$/, '');
-    // A short run of digits ("step 2") is no number to hide.
-    if (/^[+(\p{Nd}]/u.test(trimmed) && (trimmed.match(/\p{Nd}/gu) ?? []).length < 4) return found;
+    // A short run of digits ("step 2") is no number to hide; an amount with a k always is.
+    if (/^[+(\p{Nd}]/u.test(trimmed) && !/k$/i.test(trimmed) && digits(trimmed) < 4) return found;
     return hold(trimmed) + found.slice(trimmed.length);
   });
   // A second pass for any contact detail the first one missed.

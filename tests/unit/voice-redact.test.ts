@@ -76,4 +76,49 @@ describe('redactInput', () => {
     expect(r.text).toBe('use {{dictated.1}} and {{dictated.2}}');
     expect(r.held).toEqual({ '{{dictated.2}}': '555 0101' });
   });
+  it('holds amounts written with thousands separators', () => {
+    const cases: [string, string, string][] = [
+      ['I want $85,000 a year', 'I want ${{dictated.1}} a year', '85,000'],
+      ['at least 120,000 euros', 'at least {{dictated.1}} euros', '120,000'],
+      ["CHF 1'000 more", 'CHF {{dictated.1}} more', "1'000"],
+      ['CHF 1\u2019000 more', 'CHF {{dictated.1}} more', '1\u2019000'],
+      ['راتب ١٬٠٠٠ شهريا', 'راتب {{dictated.1}} شهريا', '١٬٠٠٠'],
+      ['85\u202f000 €', '{{dictated.1}} €', '85\u202f000'],
+      ['85\u00a0000 €', '{{dictated.1}} €', '85\u00a0000'],
+    ];
+    for (const [given, text, value] of cases) {
+      const r = redactInput(given, []);
+      expect(r.text).toBe(text);
+      expect(r.held['{{dictated.1}}']).toBe(value);
+    }
+  });
+
+  it('holds amounts in thousands written with a k', () => {
+    for (const [given, value] of [
+      ['make it 85k please', '85k'],
+      ['make it 85 K please', '85 K'],
+      ['make it 85.5k please', '85.5k'],
+      ['make it 92,5k please', '92,5k'],
+    ]) {
+      const r = redactInput(given!, []);
+      expect(r.text).toBe('make it {{dictated.1}} please');
+      expect(r.held['{{dictated.1}}']).toBe(value);
+    }
+    // Lists of small numbers and words starting with k stay as they are.
+    expect(redactInput('move item 3, 4 to 2', []).text).toBe('move item 3, 4 to 2');
+    expect(redactInput('use 3 keys', []).text).toBe('use 3 keys');
+  });
+
+  it('holds an IBAN whole, its country letters too', () => {
+    for (const iban of [
+      'DE89 3704 0044 0532 0130 00',
+      'DE89370400440532013000',
+      'GB82 WEST 1234 5698 7654 32',
+    ]) {
+      const r = redactInput(`my IBAN is ${iban}, thanks`, []);
+      expect(r.text).toBe('my IBAN is {{dictated.1}}, thanks');
+      expect(r.held['{{dictated.1}}']).toBe(iban);
+    }
+    expect(redactInput('on12 this that', []).text).toBe('on12 this that');
+  });
 });

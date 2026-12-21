@@ -22,6 +22,7 @@ import type { Job } from '@shared/job';
 import type { AlexDatabase } from '../db';
 import { documents } from '../db/schema';
 import { checkLetter } from '../harness/guards/letter';
+import { isNeverKept, removeForbidden } from '../harness/guards/private-details';
 import { checkTailored } from '../harness/guards/tailored';
 import type { ApplicationService } from './application-service';
 import type { RunService } from './run-service';
@@ -61,6 +62,19 @@ const sameProblem = (one: ClaimProblem, other: ClaimProblem) =>
   one.kind === other.kind && one.text === other.text;
 
 /**
+ * What the user said, as it is stored with a version: without what Alex never keeps (rule 4g,
+ * V-3). Labelled facts such as a birth date go with `removeForbidden`; a line that still holds an
+ * ID number, card or bank details by its shape goes whole.
+ */
+function keptCause(cause: string): string {
+  return removeForbidden(cause)
+    .split('\n')
+    .filter((line) => !isNeverKept('', line))
+    .join('\n')
+    .slice(0, CAUSE_MAX);
+}
+
+/**
  * Edits to the documents that the user asks for in words or by voice: checked against the same
  * sources as Alex's own writing, kept as versions, and taken back with Undo.
  */
@@ -94,7 +108,7 @@ export class DocumentEditService {
     );
     if (fresh.length > 0 && unstated) return { ok: false, reason: 'untrue', problems: fresh };
 
-    const version = this.insert(id, kind, applied.doc, after, cause.slice(0, CAUSE_MAX));
+    const version = this.insert(id, kind, applied.doc, after, keptCause(cause));
     this.changed(id);
     return { ok: true, version, changes, stated: applied.stated };
   }

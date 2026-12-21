@@ -143,6 +143,16 @@ describe('editing', () => {
     expect(rows('resume').at(-1)!.cause).toHaveLength(500);
   });
 
+  it('never stores an ID number or a birth date the user said with the edit (rule 4g)', () => {
+    const cause = 'Make it shorter\nMy SSN is 123-45-6789\nDate of birth: 1988-03-14';
+    const result = service.edit(id, 'resume', [say('Nurse who works nights.')], cause);
+    expect(result).toMatchObject({ ok: true });
+    const saved = rows('resume').at(-1)!.cause!;
+    expect(saved).toContain('Make it shorter');
+    expect(saved).not.toContain('123-45-6789');
+    expect(saved).not.toContain('1988');
+  });
+
   it('refuses an edit the checks can not confirm, and saves nothing', () => {
     const result = service.edit(
       id,

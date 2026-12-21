@@ -9,6 +9,18 @@ export interface McpCall {
   args: Record<string, unknown>;
 }
 
+/** Only this module can name it, so only this module makes a `GuardedCall`. Type only. */
+declare const guarded: unique symbol;
+
+/**
+ * A browser call the guard made: the only kind `AgentBrowser.call` takes, so no code path reaches
+ * the browser without the guard (rule 4). Made and used inside one node; never kept in state,
+ * where it would lose its brand.
+ */
+export type GuardedCall = McpCall & { readonly [guarded]: true };
+
+const guard = (call: McpCall) => call as GuardedCall;
+
 export interface BrowseContext {
   /** The job's page: its site is allowed. */
   jobUrl: string;
@@ -22,21 +34,23 @@ export interface BrowseContext {
   secrets: readonly string[];
 }
 
-export type BrowseCheck =
-  | { ok: true; calls: McpCall[] }
-  | {
-      ok: false;
-      reason:
-        | 'no_element'
-        | 'wrong_field'
-        | 'not_an_option'
-        | 'password'
-        | 'secret'
-        | 'no_file'
-        | 'submit'
-        | 'unknown_button'
-        | 'domain';
-    };
+type Refusal = {
+  ok: false;
+  reason:
+    | 'no_element'
+    | 'wrong_field'
+    | 'not_an_option'
+    | 'password'
+    | 'secret'
+    | 'no_file'
+    | 'submit'
+    | 'unknown_button'
+    | 'domain';
+};
+
+export type BrowseCheck = { ok: true; calls: GuardedCall[] } | Refusal;
+/** What `planCalls` gives: calls not yet branded. */
+type Planned = { ok: true; calls: McpCall[] } | Refusal;
 
 /** Sites where applications are filled in, besides the job's own site. */
 const APPLICATION_SITES = [
@@ -117,7 +131,7 @@ function clickBlocked(
   name: string,
   control: Control | undefined,
   context: BrowseContext,
-): BrowseCheck | null {
+): Refusal | null {
   const kind = clickKind({
     role,
     name,
@@ -129,7 +143,7 @@ function clickBlocked(
   return refused(kind === 'submit' ? 'submit' : 'unknown_button');
 }
 
-const refused = (reason: Extract<BrowseCheck, { ok: false }>['reason']): BrowseCheck => ({
+const refused = (reason: Refusal['reason']): Refusal => ({
   ok: false,
   reason,
 });
@@ -139,6 +153,24 @@ const refused = (reason: Extract<BrowseCheck, { ok: false }>['reason']): BrowseC
  * do it. Rule 4: nothing here can send the application.
  */
 export function checkAction(action: AgentAction, context: BrowseContext): BrowseCheck {
+  const planned = planCalls(action, context);
+  return planned.ok ? { ok: true, calls: planned.calls.map(guard) } : planned;
+}
+
+/** The page read: a snapshot. It changes nothing on the page. */
+export function readCall(tool: 'browser_snapshot', args: Record<string, never>): GuardedCall {
+  return guard({ tool, args });
+}
+
+/**
+ * Opening an address, such as the job's page or the page Alex was on: only where the agent may
+ * go (`isAllowedAddress`). Null otherwise.
+ */
+export function openCall(url: string, jobUrl: string): GuardedCall | null {
+  return isAllowedAddress(url, jobUrl) ? guard({ tool: 'browser_navigate', args: { url } }) : null;
+}
+
+function planCalls(action: AgentAction, context: BrowseContext): Planned {
   const field = 'ref' in action ? context.fields.find(({ ref }) => ref === action.ref) : undefined;
   switch (action.kind) {
     case 'fill': {

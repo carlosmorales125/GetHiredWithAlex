@@ -3,6 +3,7 @@ import type { ModelTarget } from '@shared/harness';
 import type { Directive } from '@shared/directives';
 import type { Task } from '@shared/models';
 import type { PageResult } from '../../jobs/page-content';
+import type { GuardedCall } from '../guards/browse';
 import type { Control } from '../guards/submit';
 import type { Model } from '../models';
 
@@ -36,8 +37,11 @@ export interface AgentBrowser {
   ready(): Promise<boolean>;
   /** Downloads Chromium, after the user agreed. */
   download(signal: AbortSignal): Promise<void>;
-  /** One of the browser tools Alex uses. Throws when the tool fails. */
-  call(tool: string, args: Record<string, unknown>, signal: AbortSignal): Promise<string>;
+  /**
+   * One of the browser tools Alex uses, as the guard made it (`checkAction`, `readCall`,
+   * `openCall` in `guards/browse.ts`): nothing else reaches the browser. Throws when the tool fails.
+   */
+  call(call: GuardedCall, signal: AbortSignal): Promise<string>;
   /** What an element really is, read by Alex's own code. Null when it can't be read. */
   describe(ref: string, signal: AbortSignal): Promise<Control | null>;
   /**

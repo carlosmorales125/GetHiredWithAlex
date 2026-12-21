@@ -39,7 +39,14 @@ import { pageButtons, pageFields, readSnapshot } from '../../mcp/snapshot';
 import { knownValues } from '../../personal/known';
 import { companyClaims, draftDetails, draftRefusal, mayKeep } from '../../personal/draft';
 import { isPassing } from '../errors';
-import { budgetState, checkAction, isAllowedAddress, type McpCall } from '../guards/browse';
+import {
+  budgetState,
+  checkAction,
+  isAllowedAddress,
+  openCall,
+  readCall,
+  type GuardedCall,
+} from '../guards/browse';
 import { checkClaims } from '../guards/claims';
 import { checkFill, type Fill } from '../guards/fill';
 import { hideForModel } from '../guards/private-details';
@@ -197,7 +204,7 @@ function logged(fills: readonly FillEntry[], entries: readonly FillEntry[]): Fil
 
 /** What the page really is: the snapshot, and what each disguisable element really is. */
 async function readPage(browser: AgentBrowser, signal: AbortSignal, fallbackUrl: string) {
-  const snapshot = readSnapshot(await browser.call('browser_snapshot', {}, signal));
+  const snapshot = readSnapshot(await browser.call(readCall('browser_snapshot', {}), signal));
   const controls = new Map<string, Control>();
   for (const element of snapshot.elements) {
     if (!element.needsControl) continue;
@@ -623,7 +630,12 @@ export function buildApply({
       .addNode('open_page', async ({ pageUrl, url, uploaded }: State, { signal }) => {
         const open = needBrowser(browser);
         const address = pageUrl ?? url!;
-        await open.call('browser_navigate', { url: address }, signal);
+        const call = openCall(address, url!);
+        // A page Alex may not go to is left to the user, as one the agent was led to. It is
+        // forgotten, so opening again after the takeover goes to the job's page.
+        if (!call)
+          return { plan: [], pageUrl: null, takeoverReason: 'domain' as const, next: 'takeover' };
+        await open.call(call, signal);
         return {
           // Time while Alex was closed or the browser was down isn't counted.
           activeSince: Date.now(),
@@ -786,12 +798,12 @@ export function buildApply({
           secrets: secrets?.() ?? [],
         });
         if (!check.ok) return {};
-        const calls: McpCall[] = check.calls;
-        for (const { tool, args } of calls) {
-          if (tool === 'browser_click') {
+        const calls: GuardedCall[] = check.calls;
+        for (const call of calls) {
+          if (call.tool === 'browser_click') {
             const stopped = await recheckClick(
               needBrowser(browser),
-              args.target as string,
+              call.args.target as string,
               planned!,
               page,
               filledSoFar(state.fills),
@@ -799,7 +811,7 @@ export function buildApply({
             );
             if (stopped) return { plan: [], ...stopped };
           }
-          await needBrowser(browser).call(tool, args, signal);
+          await needBrowser(browser).call(call, signal);
         }
         const key = questionKey(planned!.label);
         const { action } = planned!;
@@ -1105,7 +1117,11 @@ export function buildApply({
         ['open_job_in_browser', 'download_browser', 'ask_download'],
       )
       .addEdge('download_browser', 'open_page')
-      .addEdge('open_page', 'snapshot_page')
+      .addConditionalEdges(
+        'open_page',
+        ({ next }: State) => (next === 'takeover' ? 'takeover' : 'snapshot_page'),
+        ['takeover', 'snapshot_page'],
+      )
       .addConditionalEdges(
         'snapshot_page',
         ({ next }: State) =>

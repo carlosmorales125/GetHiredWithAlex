@@ -362,6 +362,17 @@ describe('the browser agent', () => {
     expect(question()).toMatchObject({ kind: 'review_before_submit', reason: 'stopped' });
   });
 
+  it('never opens an address the agent may not go to, and hands it over to the user', async () => {
+    const { runner, answer, log } = run();
+    const url = 'ftp://jobs.acme.example/jobs/1';
+    await runner.start({ runId, graph: 'apply', input: { url, mode: 'agent', fill: setup() } });
+    expect(question()).toEqual({ kind: 'takeover', reason: 'domain', url: null });
+    expect(log.calls.filter(({ tool }) => tool === 'browser_navigate')).toEqual([]);
+    await answer({ action: 'stop' });
+    expect(question()).toMatchObject({ kind: 'review_before_submit', reason: 'stopped' });
+    expect(log.calls).toEqual([]);
+  });
+
   it('asks the model only when it is not clear how to go on, and never shows it personal values', async () => {
     const pages = mockSite();
     pages[1]!.buttons.push({

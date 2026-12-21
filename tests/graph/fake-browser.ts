@@ -160,7 +160,7 @@ export function fakeBrowser(pages: FakePage[], options: { ready?: boolean } = {}
       });
     },
     session: () => String(session),
-    call: (tool, args) => {
+    call: ({ tool, args }) => {
       log.calls.push({ tool, args });
       // A new browser knows none of the old one's elements.
       if (!current && tool !== 'browser_navigate') {

@@ -61,7 +61,7 @@ export function createAgentBrowser(options: {
         onProgress: (fraction) => options.onDownload?.(fraction),
         signal,
       }),
-    call: async (tool, args, signal) => (await started()).call(tool, args, signal),
+    call: async ({ tool, args }, signal) => (await started()).call(tool, args, signal),
     describe: async (ref, signal) => (await started()).describe(ref, signal),
     session: () => client?.session ?? null,
     close: async () => {

@@ -1,5 +1,5 @@
 import type { KnownValue } from '@shared/personal';
-import { hideContacts, redactKnown } from '../guards/private-details';
+import { hideContacts, ibanEnd, ibanStarts, redactKnown } from '../guards/private-details';
 
 const MONTH =
   '(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sept?(?:ember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)';
@@ -32,12 +32,37 @@ const DICTATED = new RegExp(
 );
 
 /**
- * An IBAN, held whole so its country letters don't stay behind: two letters, two check digits and
- * groups of letters and digits; after the first group, each holds a digit, so the words after an
- * IBAN stay. Only with eight digits or more, so words such as "on12" stay.
+ * The shape of an IBAN that fails the check or that `ibanEnd` can't read (another separator): two
+ * letters, two digits and groups; after the first group each holds a digit, so the words after it
+ * stay. Held only with eight digits or more, so words such as "on12" stay.
  */
-const IBAN =
-  /(?<![\p{L}\p{N}_])[a-z]{2}\p{Nd}{2}[ \u00a0-]?[a-z0-9]{4}(?:[ \u00a0-]?(?=[a-z0-9]{0,3}\p{Nd})[a-z0-9]{4}){1,7}(?:[ \u00a0-]?(?=[a-z0-9]{0,2}\p{Nd})[a-z0-9]{1,3})?(?![\p{L}\p{N}_])/giu;
+const IBAN_SHAPE =
+  /[a-z]{2}\p{Nd}{2}[ \u00a0-]?[a-z0-9]{4}(?:[ \u00a0-]?(?=[a-z0-9]{0,3}\p{Nd})[a-z0-9]{4}){1,7}(?:[ \u00a0-]?(?=[a-z0-9]{0,2}\p{Nd})[a-z0-9]{1,3})?(?![\p{L}\p{N}_])/iuy;
+
+/**
+ * Holds each IBAN whole, its country letters too. One that passes the mod-97 check is held as far
+ * as the check reads it, so a group of letters inside it ("MT84 MALT … MTLC AST0 01S") stays in,
+ * and digits glued on after it go with it; otherwise the shape above.
+ */
+function holdIbans(text: string, hold: (value: string) => string): string {
+  let out = '';
+  let at = 0;
+  for (const start of ibanStarts(text)) {
+    if (start < at) continue;
+    let end = ibanEnd(text, start);
+    if (end !== null) {
+      while (/\p{Nd}/u.test(text[end] ?? '')) end++;
+    } else {
+      IBAN_SHAPE.lastIndex = start;
+      const shape = IBAN_SHAPE.exec(text)?.[0];
+      if (!shape || (shape.match(/\p{Nd}/gu) ?? []).length < 8) continue;
+      end = start + shape.length;
+    }
+    out += text.slice(at, start) + hold(text.slice(start, end));
+    at = end;
+  }
+  return out + text.slice(at);
+}
 
 /**
  * What a model may read of a request: the values in Your details become their own placeholders
@@ -69,7 +94,7 @@ export function redactInput(
   };
   const digits = (value: string) => (value.match(/\p{Nd}/gu) ?? []).length;
   // IBANs first, so the number pass below doesn't split them.
-  const ibans = hidden.replace(IBAN, (found) => (digits(found) >= 8 ? hold(found) : found));
+  const ibans = holdIbans(hidden, hold);
   const first = ibans.replace(DICTATED, (found) => {
     if (found.startsWith('{{')) return found;
     const trimmed = found.trimEnd().replace(/[.,:;!?]+$/, '');

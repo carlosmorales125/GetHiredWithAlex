@@ -120,6 +120,15 @@ describe('redactInput', () => {
       expect(r.held['{{dictated.1}}']).toBe(iban);
     }
     expect(redactInput('on12 this that', []).text).toBe('on12 this that');
+    // A real IBAN may hold a group of letters only: it is held whole by its check digits.
+    for (const iban of ['MT84 MALT 0110 0001 2345 MTLC AST0 01S', 'GB29 NWBK 6016 1331 9268 19']) {
+      const r = redactInput(`IBAN ${iban} please`, []);
+      expect(r.text).toBe('IBAN {{dictated.1}} please');
+      expect(r.held['{{dictated.1}}']).toBe(iban);
+    }
+    const valid = redactInput('DE89 3704 0044 0532 0130 00 then open jobs please', []);
+    expect(valid.text).toBe('{{dictated.1}} then open jobs please');
+    expect(valid.held['{{dictated.1}}']).toBe('DE89 3704 0044 0532 0130 00');
     // Words after an IBAN are no part of it.
     const after = redactInput('DE89 3704 0044 0532 0130 0012 then open jobs please', []);
     expect(after.text).toBe('{{dictated.1}} then open jobs please');

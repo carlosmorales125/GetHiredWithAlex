@@ -2498,35 +2498,45 @@ function ibanValid(iban: string): boolean {
 }
 
 /**
+ * Where the IBAN starting at `index` ends, or null when none that passes ISO 13616's check (mod 97)
+ * starts there. A listed country's IBAN is read at its exact length, even with a word glued on
+ * after it ("…4300bitte"); for a country not listed, the longest prefix from 15 to 34 characters
+ * that ends where a word or group ends and passes the check. In lower case only a listed country's
+ * IBAN counts.
+ */
+export function ibanEnd(value: string, index: number): number | null {
+  IBAN.lastIndex = index;
+  const match = IBAN.exec(value)?.[0];
+  if (!match) return null;
+  const found = match.toUpperCase();
+  const known = IBAN_LENGTHS.get(found.slice(0, 2));
+  if (!known && /[a-z]/.test(match)) return null;
+  let length = 0;
+  let longest: number | null = null;
+  for (let end = 1; end <= found.length; end++) {
+    if (found[end - 1] === ' ') continue;
+    length++;
+    if (known) {
+      if (length === known) return ibanValid(found.slice(0, end)) ? index + end : null;
+      continue;
+    }
+    if (/[\p{L}\p{N}]/u.test(value[index + end] ?? '')) continue;
+    if (length >= 15 && length <= 34 && ibanValid(found.slice(0, end))) longest = index + end;
+  }
+  return longest;
+}
+
+/** Where an IBAN may start in a text, for `ibanEnd`. */
+export const ibanStarts = (value: string): number[] =>
+  [...value.matchAll(IBAN_START)].map(({ index }) => index);
+
+/**
  * Whether a text holds an IBAN that passes ISO 13616's check (mod 97): payment details, never kept,
  * whatever the question (rule 4g). A shape that fails the check is no IBAN; its digits are still
  * read by every other check.
  */
 function holdsIban(value: string): boolean {
-  return [...value.matchAll(IBAN_START)].some(({ index }) => {
-    IBAN.lastIndex = index;
-    const match = IBAN.exec(value)?.[0];
-    if (!match) return false;
-    const found = match.toUpperCase();
-    const known = IBAN_LENGTHS.get(found.slice(0, 2));
-    // In lower case only a listed country's IBAN counts, at its exact length.
-    if (!known && /[a-z]/.test(match)) return false;
-    let length = 0;
-    // Each prefix of the match with the country's length, even with a word glued on after it
-    // ("…4300bitte"); for a country not listed, each from 15 to 34 that ends where a word or
-    // group ends.
-    for (let end = 1; end <= found.length; end++) {
-      if (found[end - 1] === ' ') continue;
-      length++;
-      if (known) {
-        if (length === known) return ibanValid(found.slice(0, end));
-        continue;
-      }
-      if (/[\p{L}\p{N}]/u.test(value[index + end] ?? '')) continue;
-      if (length >= 15 && length <= 34 && ibanValid(found.slice(0, end))) return true;
-    }
-    return false;
-  });
+  return ibanStarts(value).some((index) => ibanEnd(value, index) !== null);
 }
 
 /** Whether a question or its answer is something Alex never keeps. */

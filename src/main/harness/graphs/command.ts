@@ -64,10 +64,30 @@ const State = new StateSchema({
 });
 type State = typeof State.State;
 
+/** Words of a request to send an application, in a command the catalog doesn't have. */
+const SUBMIT_LIKE = /submit|summit|send|apply|applic|finish/i;
+const REFUSE_SUBMIT: Command = { name: 'refuse', args: { reason: 'submit' } };
+
+/**
+ * A command that fails the catalog but names a submit (`{ name: 'submit' }`) is a request to send
+ * the application: refused as one, not asked for again (V-1).
+ */
+const interpretedCommandSchema = z.preprocess(
+  (value) =>
+    !commandSchema.safeParse(value).success && SUBMIT_LIKE.test(JSON.stringify(value) ?? '')
+      ? REFUSE_SUBMIT
+      : value,
+  commandSchema,
+);
+
 const interpretSchema = z.object({
-  command: commandSchema,
+  command: interpretedCommandSchema,
   confidence: z.number().min(0).max(1),
 });
+
+/** The dictated placeholders a command uses. */
+const dictatedIn = (command: Command) =>
+  JSON.stringify(command.args).match(/\{\{dictated\.\d+\}\}/g) ?? [];
 
 /** The guard and the fast path read only the pending question's kind and options. */
 const asContext = (context: SavedContext) => context as unknown as CommandContext;
@@ -79,7 +99,7 @@ const runIdOf = (config: LangGraphRunnableConfig): string => {
 };
 
 /** Delimiters the request could otherwise close or open itself. */
-const withoutTags = (text: string) => text.replace(/<\/?\s*(?:request|screen)\s*>/gi, ' ');
+const withoutTags = (text: string) => text.replace(/<\/?\s*(?:request|screen)\b[^>]*>/gi, ' ');
 
 /** What the model may know of the screen: ids and names, never a document or a form value. */
 function screenFor(context: SavedContext): string {
@@ -145,6 +165,15 @@ export function commandMemory() {
     drop: (runId: string) => {
       requests.delete(runId);
       held.delete(runId);
+    },
+    /** Drops every run but these. */
+    prune: (keep: readonly string[]) => {
+      for (const runId of [...requests.keys(), ...held.keys()]) {
+        if (!keep.includes(runId)) {
+          requests.delete(runId);
+          held.delete(runId);
+        }
+      }
     },
   };
 }
@@ -254,11 +283,12 @@ export function buildCommand({
         if (state.executed) return {};
         if (!executeCommand) return { result: 'failed' as const };
         const runId = runIdOf(config);
-        const done = await executeCommand(
-          runId,
-          state.command as Command,
-          heldValues?.(runId) ?? {},
-        );
+        const held = heldValues?.(runId) ?? {};
+        // A value held back before a worker restart or a cancel is gone: never send its placeholder.
+        if (dictatedIn(state.command as Command).some((placeholder) => !(placeholder in held))) {
+          return { reply: reply('reply.again'), result: 'failed' as const };
+        }
+        const done = await executeCommand(runId, state.command as Command, held);
         return {
           executed: true,
           result: done.result,

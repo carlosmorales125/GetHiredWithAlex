@@ -108,7 +108,8 @@ describe('the command lane', () => {
     applicationId: null,
     context: context(pending),
   });
-  function harnessWithCommands() {
+  function harnessWithCommands(failFirst = false) {
+    let fail = failFirst;
     const executed: { runId: string; command: unknown; held: Record<string, string> }[] = [];
     const harness = createHarness({
       readPage: () => Promise.reject(new Error('No page is needed here')),
@@ -117,6 +118,10 @@ describe('the command lane', () => {
       fetch: (url, init) => fetch(url, init),
       executeCommand: (runId, command, held) => {
         executed.push({ runId, command, held });
+        if (fail) {
+          fail = false;
+          return Promise.reject(new Error('lost'));
+        }
         return Promise.resolve({ result: 'done' });
       },
       emit: (event) => events.push(event),
@@ -220,6 +225,104 @@ describe('the command lane', () => {
     await harness.handlers['harness:cancel']({ runId });
     expect(harness.heldValues(runId)).toEqual({});
     expect(executed).toEqual([]);
+    harness.close();
+  });
+  it('keeps held values after an error, so a resume can use them', async () => {
+    const { harness, executed } = harnessWithCommands(true);
+    stub.state.answers = [
+      '{"command":{"name":"provide_value","args":{"value":"{{dictated.1}}"}},"confidence":0.9}',
+    ];
+    const runId = randomUUID();
+    await harness.handlers['harness:start']({
+      runId,
+      graph: 'command',
+      input: commandInput('my number is 555 123 4567'),
+      targets: { voice: target() },
+    });
+    await vi.waitFor(() => expect(endOf(runId)?.type).toBe('harness:error'));
+    expect(harness.heldValues(runId)).toEqual({ '{{dictated.1}}': '555 123 4567' });
+
+    events = [];
+    await harness.handlers['harness:resume']({ runId, graph: 'command', targets: {} });
+    await vi.waitFor(() => expect(endOf(runId)?.type).toBe('harness:done'));
+    expect(executed.map((call) => call.held)).toEqual([
+      { '{{dictated.1}}': '555 123 4567' },
+      { '{{dictated.1}}': '555 123 4567' },
+    ]);
+    expect(harness.heldValues(runId)).toEqual({});
+    harness.close();
+  });
+
+  it('answering a command cancelled at its question runs nothing with lost values', async () => {
+    const { harness, executed } = harnessWithCommands();
+    stub.state.answers = [
+      '{"command":{"name":"answer_pending","args":{"optionId":"agent","value":"{{dictated.1}}"}},"confidence":0.9}',
+    ];
+    const pending = {
+      applicationId: APPLICATION,
+      graph: 'apply',
+      kind: 'choose_apply_mode',
+      key: 'k',
+      options: [
+        { id: 'myself', label: 'interrupts.choose_apply_mode.myself' },
+        { id: 'agent', label: 'interrupts.choose_apply_mode.agent' },
+      ],
+      question: { kind: 'choose_apply_mode', agent: true },
+    };
+    const runId = randomUUID();
+    await harness.handlers['harness:start']({
+      runId,
+      graph: 'command',
+      input: commandInput('let Alex fill it, call 555 123 4567', pending),
+      targets: { voice: target() },
+    });
+    await vi.waitFor(() => expect(endOf(runId)?.type).toBe('harness:interrupt'));
+    await harness.handlers['harness:cancel']({ runId });
+
+    events = [];
+    await harness.handlers['harness:answer']({
+      runId,
+      graph: 'command',
+      answer: { confirm: true },
+      targets: {},
+    });
+    await vi.waitFor(() => expect(endOf(runId)?.type).toBe('harness:done'));
+    expect(executed).toEqual([]);
+    const done = events.find((event) => event.type === 'harness:done')!;
+    expect(done.payload).toMatchObject({
+      result: { result: 'failed', reply: { key: 'reply.again' } },
+    });
+    harness.close();
+  });
+
+  it('drops held values of runs that prune does not keep', async () => {
+    const { harness } = harnessWithCommands();
+    stub.state.answers = [
+      '{"command":{"name":"answer_pending","args":{"optionId":"agent"}},"confidence":0.9}',
+    ];
+    const pending = {
+      applicationId: APPLICATION,
+      graph: 'apply',
+      kind: 'choose_apply_mode',
+      key: 'k',
+      options: [
+        { id: 'myself', label: 'interrupts.choose_apply_mode.myself' },
+        { id: 'agent', label: 'interrupts.choose_apply_mode.agent' },
+      ],
+      question: { kind: 'choose_apply_mode', agent: true },
+    };
+    const runId = randomUUID();
+    await harness.handlers['harness:start']({
+      runId,
+      graph: 'command',
+      input: commandInput('let Alex fill it, call 555 123 4567', pending),
+      targets: { voice: target() },
+    });
+    await vi.waitFor(() => expect(endOf(runId)?.type).toBe('harness:interrupt'));
+    await harness.handlers['harness:prune']({ keep: [runId] });
+    expect(harness.heldValues(runId)).not.toEqual({});
+    await harness.handlers['harness:prune']({ keep: [] });
+    expect(harness.heldValues(runId)).toEqual({});
     harness.close();
   });
 });

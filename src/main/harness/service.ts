@@ -55,12 +55,10 @@ export function createHarness(options: {
    */
   const commands = commandMemory();
   const emit = (event: HarnessEvent) => {
-    // A question keeps a command's held values for the answer; every other end drops them.
-    const ended =
-      event.type === 'harness:done' ||
-      event.type === 'harness:error' ||
-      event.type === 'harness:cancelled';
-    if (ended) commands.drop(event.payload.runId);
+    // A question or an error keeps a command's held values for the answer or the resume.
+    if (event.type === 'harness:done' || event.type === 'harness:cancelled') {
+      commands.drop(event.payload.runId);
+    }
     options.emit(event);
   };
 
@@ -167,6 +165,7 @@ export function createHarness(options: {
         for (const runId of mailbox.keys()) if (!keep.includes(runId)) mailbox.delete(runId);
         // A command that runs now is kept, whatever main listed.
         const running = command.runner.activeRunId;
+        commands.prune(running ? [...keep, running] : keep);
         return main.runner.prune(running ? [...keep, running] : keep);
       },
       'harness:direct': ({ runId, directive }) => {

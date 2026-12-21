@@ -16,6 +16,7 @@ import {
   applyResultSchema,
 } from './apply';
 import { jobSchema, pageProblemSchema, pageSchema } from './job';
+import { LANGUAGE_CODES, PSEUDO_RTL } from './languages';
 import { letterStyleSchema, MAX_LETTERS } from './letters';
 import { commandContextSchema } from './command-context';
 import { commandResultSchema, commandSchema } from './commands';
@@ -211,7 +212,7 @@ export const graphContracts = {
       /** Spoken requests come in V2. */
       inputKind: z.literal('typed'),
       /** The app's language, for the phrases Alex knows without a model. */
-      language: z.string().min(2).max(20),
+      language: z.enum([...LANGUAGE_CODES, PSEUDO_RTL]),
       applicationId: z.uuid().nullable(),
       context: commandContextSchema,
       /** Values from Your details that no model may see. */

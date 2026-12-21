@@ -1,6 +1,5 @@
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useEffect } from 'react';
-import { useQueryClient } from '@tanstack/react-query';
 import type { VoiceModeState } from '@shared/voice-ipc';
 
 const VOICE_MODE = ['voice:get'];

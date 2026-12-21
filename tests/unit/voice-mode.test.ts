@@ -25,6 +25,7 @@ describe('VoiceModeService', () => {
     const voice = new VoiceModeService();
     // @ts-expect-error nothing but 'user' may turn voice mode on
     voice.set(true, 'idle');
+    expect(voice.get().on).toBe(false);
     expect(Object.getOwnPropertyNames(VoiceModeService.prototype)).not.toContain('turnOn');
   });
 

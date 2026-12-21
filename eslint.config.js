@@ -32,7 +32,9 @@ export default defineConfig(
   },
   {
     // Only the browse guard makes a `GuardedCall` (voice rule V-1): a type assertion to it
-    // anywhere else would let an unchecked call reach the browser.
+    // anywhere else would let an unchecked call reach the browser. Caught: `as GuardedCall`,
+    // `<GuardedCall>x`, qualified (`as browse.GuardedCall`), `import('..').GuardedCall`, and
+    // GuardedCall inside a larger asserted type (`as GuardedCall[]`). A type alias of it is not.
     files: ['**/*.{ts,tsx}'],
     ignores: ['src/main/harness/guards/browse.ts', 'src/renderer/**'],
     rules: {
@@ -40,9 +42,37 @@ export default defineConfig(
         'error',
         {
           selector:
-            ':matches(TSAsExpression, TSTypeAssertion) > .typeAnnotation TSTypeReference[typeName.name="GuardedCall"], :matches(TSAsExpression, TSTypeAssertion) > TSTypeReference.typeAnnotation[typeName.name="GuardedCall"]',
+            ':matches(TSAsExpression, TSTypeAssertion) :matches(TSTypeReference[typeName.name="GuardedCall"], TSTypeReference[typeName.right.name="GuardedCall"], TSImportType[qualifier.name="GuardedCall"], TSImportType[qualifier.right.name="GuardedCall"])',
           message:
             'Only guards/browse.ts makes a GuardedCall: use checkAction, readCall or openCall.',
+        },
+      ],
+    },
+  },
+  {
+    // Where the browser is driven (the MCP client, the guards and the graphs that hold the browser), a blanket assertion could hide an unchecked call from the
+    // type that `AgentBrowser.call` takes (V-1): no `as any`, `as never` or `as unknown as`.
+    files: [
+      'src/main/mcp/**/*.ts',
+      'src/main/harness/guards/**/*.ts',
+      'src/main/harness/graphs/apply.ts',
+      'src/main/harness/graphs/context.ts',
+    ],
+    ignores: ['src/main/harness/guards/browse.ts'],
+    rules: {
+      'no-restricted-syntax': [
+        'error',
+        {
+          selector:
+            ':matches(TSAsExpression, TSTypeAssertion) :matches(TSTypeReference[typeName.name="GuardedCall"], TSTypeReference[typeName.right.name="GuardedCall"], TSImportType[qualifier.name="GuardedCall"], TSImportType[qualifier.right.name="GuardedCall"])',
+          message:
+            'Only guards/browse.ts makes a GuardedCall: use checkAction, readCall or openCall.',
+        },
+        {
+          selector:
+            'TSAsExpression[typeAnnotation.type=/^TS(Any|Never)Keyword$/], TSTypeAssertion[typeAnnotation.type=/^TS(Any|Never)Keyword$/], TSAsExpression[expression.type="TSAsExpression"][expression.typeAnnotation.type="TSUnknownKeyword"]',
+          message:
+            'No `as any`, `as never` or `as unknown as` where the browser is driven: it could hide an unchecked call (V-1).',
         },
       ],
     },

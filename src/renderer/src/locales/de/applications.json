@@ -147,7 +147,8 @@
       "alex": "{kind}, Version {number}, von Alex geschrieben, {time}",
       "you": "{kind}, Version {number}, von Ihnen geändert, {time}",
       "use": "Diese Version verwenden",
-      "used": "{kind}, Version {number}, ist wieder im Formular."
+      "used": "{kind}, Version {number}, ist wieder im Formular.",
+      "cause": "Ihr Wunsch: {cause}"
     },
     "switch": {
       "title": "Mit einem anderen Lebenslauf oder in einer anderen Sprache neu beginnen",
@@ -167,6 +168,24 @@
     "country": {
       "note": "Geschrieben für eine Stelle in folgendem Land: {country}. Wenn Arbeitgeber dort ein Foto oder das Geburtsdatum erwarten, fügen Sie es selbst hinzu; Alex lässt beides weg.",
       "spots": "{spots, select, photo {Geschrieben für eine Stelle in folgendem Land: {country}. Arbeitgeber dort erwarten im Lebenslauf ein Foto. Ihr Lebenslauf hat dafür einen beschrifteten leeren Platz; fügen Sie es selbst in der Word-Datei ein.} dateOfBirth {Geschrieben für eine Stelle in folgendem Land: {country}. Arbeitgeber dort erwarten im Lebenslauf das Geburtsdatum. Ihr Lebenslauf hat dafür einen beschrifteten leeren Platz; fügen Sie es selbst in der Word-Datei ein.} other {Geschrieben für eine Stelle in folgendem Land: {country}. Arbeitgeber dort erwarten im Lebenslauf ein Foto und das Geburtsdatum. Ihr Lebenslauf hat für jedes davon einen eigenen beschrifteten leeren Platz; fügen Sie beides selbst in der Word-Datei ein.}}"
+    },
+    "edits": {
+      "heading": "Alex hat geändert: {parts}",
+      "where": "{section}: {entry}",
+      "lines": "{count, plural, one {# Aufzählungspunkt} other {# Aufzählungspunkte}} unter {entry}",
+      "keywords": "{count, plural, one {# Fähigkeit} other {# Fähigkeiten}} unter {entry}",
+      "paragraphs": "{count, plural, one {# Absatz} other {# Absätze}}",
+      "before": "Vorher:",
+      "after": "Jetzt:",
+      "removed": "Entfernt:",
+      "added": "Hinzugefügt:",
+      "moved": "Verschoben:",
+      "undo": "Rückgängig",
+      "redo": "Wiederholen",
+      "undone": "Rückgängig gemacht. Der frühere Text ist wieder da.",
+      "undoNothing": "Es gibt nichts rückgängig zu machen.",
+      "redoNothing": "Es gibt nichts zu wiederholen.",
+      "busy": "Alex kann die Dokumente gerade nicht ändern. Versuchen Sie es gleich noch einmal."
     }
   },
   "files": {

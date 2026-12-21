@@ -147,7 +147,8 @@
       "alex": "{kind}、バージョン {number}、Alex が作成、{time}",
       "you": "{kind}、バージョン {number}、あなたが変更、{time}",
       "use": "このバージョンを使う",
-      "used": "{kind}のバージョン {number} をフォームに戻しました。"
+      "used": "{kind}のバージョン {number} をフォームに戻しました。",
+      "cause": "ご依頼: {cause}"
     },
     "switch": {
       "title": "別の履歴書または別の言語でやり直す",
@@ -167,6 +168,24 @@
     "country": {
       "note": "{country}の求人向けに作成しました。現地の雇用主が写真や生年月日を求める場合は、ご自分で追加してください。Alex はこれらを入れません。",
       "spots": "{spots, select, photo {{country}の求人向けに作成しました。現地の雇用主は履歴書に写真を求めています。履歴書には写真用にラベル付きの空欄があるので、Word ファイルでご自分で追加してください。} dateOfBirth {{country}の求人向けに作成しました。現地の雇用主は履歴書に生年月日を求めています。履歴書には生年月日用にラベル付きの空欄があるので、Word ファイルでご自分で追加してください。} other {{country}の求人向けに作成しました。現地の雇用主は履歴書に写真と生年月日を求めています。履歴書にはそれぞれにラベル付きの空欄があるので、Word ファイルでご自分で追加してください。}}"
+    },
+    "edits": {
+      "heading": "Alex が変更した箇所: {parts}",
+      "where": "{section}: {entry}",
+      "lines": "{entry} の箇条書き {count, plural, other {# 件}}",
+      "keywords": "{entry} のスキル {count, plural, other {# 件}}",
+      "paragraphs": "{count, plural, other {# 段落}}",
+      "before": "変更前:",
+      "after": "変更後:",
+      "removed": "削除:",
+      "added": "追加:",
+      "moved": "移動:",
+      "undo": "元に戻す",
+      "redo": "やり直す",
+      "undone": "元に戻しました。前のテキストが戻っています。",
+      "undoNothing": "元に戻せる変更はありません。",
+      "redoNothing": "やり直せる変更はありません。",
+      "busy": "Alex は今ドキュメントを変更できません。少し待ってからもう一度お試しください。"
     }
   },
   "files": {

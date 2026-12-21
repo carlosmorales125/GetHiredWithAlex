@@ -147,7 +147,8 @@
       "alex": "{kind}，第{number}版，由Alex撰写，{time}",
       "you": "{kind}，第{number}版，由你修改，{time}",
       "use": "使用此版本",
-      "used": "{kind}第{number}版已恢复到表单中。"
+      "used": "{kind}第{number}版已恢复到表单中。",
+      "cause": "你的要求：{cause}"
     },
     "switch": {
       "title": "从另一份简历或用另一种语言重新开始",
@@ -167,6 +168,24 @@
     "country": {
       "note": "这是为{country}的职位撰写的。如果当地雇主希望看到照片或出生日期，请自己添加；Alex不会加入这些内容。",
       "spots": "{spots, select, photo {这是为{country}的职位撰写的，当地雇主希望简历附有照片。你的简历为此留有带标签的空白处；请在Word文件中自己添加。} dateOfBirth {这是为{country}的职位撰写的，当地雇主希望简历写有出生日期。你的简历为此留有带标签的空白处；请在Word文件中自己添加。} other {这是为{country}的职位撰写的，当地雇主希望简历附有照片和出生日期。你的简历为每一项都留有带标签的空白处；请在Word文件中自己添加。}}"
+    },
+    "edits": {
+      "heading": "Alex 更改了：{parts}",
+      "where": "{section}：{entry}",
+      "lines": "{entry} 下的 {count, plural, other {# 条要点}}",
+      "keywords": "{entry} 下的 {count, plural, other {# 项技能}}",
+      "paragraphs": "{count, plural, other {# 个段落}}",
+      "before": "之前：",
+      "after": "现在：",
+      "removed": "已移除：",
+      "added": "已添加：",
+      "moved": "已移动：",
+      "undo": "撤销",
+      "redo": "重做",
+      "undone": "已撤销。之前的文字已恢复。",
+      "undoNothing": "没有可撤销的内容。",
+      "redoNothing": "没有可重做的内容。",
+      "busy": "Alex 现在无法更改文档。请稍后再试。"
     }
   },
   "files": {

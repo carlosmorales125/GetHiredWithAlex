@@ -147,7 +147,8 @@
       "alex": "{kind}, version {number}, written by Alex, {time}",
       "you": "{kind}, version {number}, changed by you, {time}",
       "use": "Use this version",
-      "used": "{kind}, version {number}, is back in the form."
+      "used": "{kind}, version {number}, is back in the form.",
+      "cause": "You asked: {cause}"
     },
     "switch": {
       "title": "Start again from another resume or in another language",
@@ -167,6 +168,24 @@
     "country": {
       "note": "Written for a job in {country}. If employers there expect a photo or date of birth, add them yourself; Alex leaves them out.",
       "spots": "{spots, select, photo {Written for a job in {country}, where employers expect a photo on a resume. Your resume has a labeled empty space for it; add it yourself in the Word file.} dateOfBirth {Written for a job in {country}, where employers expect a date of birth on a resume. Your resume has a labeled empty space for it; add it yourself in the Word file.} other {Written for a job in {country}, where employers expect a photo and date of birth on a resume. Your resume has a labeled empty space for each; add them yourself in the Word file.}}"
+    },
+    "edits": {
+      "heading": "Alex changed: {parts}",
+      "where": "{section}: {entry}",
+      "lines": "{count, plural, one {# bullet} other {# bullets}} under {entry}",
+      "keywords": "{count, plural, one {# skill} other {# skills}} under {entry}",
+      "paragraphs": "{count, plural, one {# paragraph} other {# paragraphs}}",
+      "before": "Before:",
+      "after": "Now:",
+      "removed": "Removed:",
+      "added": "Added:",
+      "moved": "Moved:",
+      "undo": "Undo",
+      "redo": "Redo",
+      "undone": "Undone. The earlier text is back.",
+      "undoNothing": "There is nothing to undo.",
+      "redoNothing": "There is nothing to redo.",
+      "busy": "Alex can't change the documents right now. Try again in a moment."
     }
   },
   "files": {

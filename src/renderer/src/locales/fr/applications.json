@@ -147,7 +147,8 @@
       "alex": "{kind}, version {number}, rédigée par Alex, {time}",
       "you": "{kind}, version {number}, modifiée par vous, {time}",
       "use": "Utiliser cette version",
-      "used": "{kind}, version {number}, est de retour dans le formulaire."
+      "used": "{kind}, version {number}, est de retour dans le formulaire.",
+      "cause": "Votre demande : {cause}"
     },
     "switch": {
       "title": "Recommencer à partir d’un autre CV ou dans une autre langue",
@@ -167,6 +168,24 @@
     "country": {
       "note": "Rédigé pour un poste dans ce pays : {country}. Si les employeurs y attendent une photo ou la date de naissance, ajoutez-les vous-même ; Alex ne les ajoute pas.",
       "spots": "{spots, select, photo {Rédigé pour un poste dans ce pays : {country}. Les employeurs y attendent une photo sur le CV. Votre CV comporte un emplacement vide et légendé pour elle ; ajoutez-la vous-même dans le fichier Word.} dateOfBirth {Rédigé pour un poste dans ce pays : {country}. Les employeurs y attendent la date de naissance sur le CV. Votre CV comporte un emplacement vide et légendé pour elle ; ajoutez-la vous-même dans le fichier Word.} other {Rédigé pour un poste dans ce pays : {country}. Les employeurs y attendent une photo et la date de naissance sur le CV. Votre CV comporte un emplacement vide et légendé pour chacune ; ajoutez-les vous-même dans le fichier Word.}}"
+    },
+    "edits": {
+      "heading": "Alex a modifié : {parts}",
+      "where": "{section} : {entry}",
+      "lines": "{count, plural, one {# puce} other {# puces}} sous {entry}",
+      "keywords": "{count, plural, one {# compétence} other {# compétences}} sous {entry}",
+      "paragraphs": "{count, plural, one {# paragraphe} other {# paragraphes}}",
+      "before": "Avant :",
+      "after": "Maintenant :",
+      "removed": "Retiré :",
+      "added": "Ajouté :",
+      "moved": "Déplacé :",
+      "undo": "Annuler",
+      "redo": "Rétablir",
+      "undone": "Annulé. Le texte précédent est de retour.",
+      "undoNothing": "Il n'y a rien à annuler.",
+      "redoNothing": "Il n'y a rien à rétablir.",
+      "busy": "Alex ne peut pas modifier les documents pour le moment. Réessayez dans un instant."
     }
   },
   "files": {

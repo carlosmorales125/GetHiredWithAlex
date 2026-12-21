@@ -147,7 +147,8 @@
       "alex": "{kind}, versão {number}, escrita por Alex, {time}",
       "you": "{kind}, versão {number}, alterada por si, {time}",
       "use": "Usar esta versão",
-      "used": "{kind}, versão {number}, está de volta no formulário."
+      "used": "{kind}, versão {number}, está de volta no formulário.",
+      "cause": "Pediu: {cause}"
     },
     "switch": {
       "title": "Recomeçar a partir de outro currículo ou noutro idioma",
@@ -167,6 +168,24 @@
     "country": {
       "note": "Escrito para uma vaga neste país: {country}. Se os empregadores de lá esperam fotografia ou data de nascimento, acrescente-as manualmente; Alex não as inclui.",
       "spots": "{spots, select, photo {Escrito para uma vaga neste país: {country}. Lá, os empregadores esperam uma fotografia no currículo. O seu currículo tem um espaço vazio identificado para ela; acrescente-a manualmente no ficheiro Word.} dateOfBirth {Escrito para uma vaga neste país: {country}. Lá, os empregadores esperam a data de nascimento no currículo. O seu currículo tem um espaço vazio identificado para ela; acrescente-a manualmente no ficheiro Word.} other {Escrito para uma vaga neste país: {country}. Lá, os empregadores esperam fotografia e data de nascimento no currículo. O seu currículo tem um espaço vazio identificado para cada uma; acrescente-as manualmente no ficheiro Word.}}"
+    },
+    "edits": {
+      "heading": "Alex alterou: {parts}",
+      "where": "{section}: {entry}",
+      "lines": "{count, plural, one {# tópico} other {# tópicos}} em {entry}",
+      "keywords": "{count, plural, one {# competência} other {# competências}} em {entry}",
+      "paragraphs": "{count, plural, one {# parágrafo} other {# parágrafos}}",
+      "before": "Antes:",
+      "after": "Agora:",
+      "removed": "Removido:",
+      "added": "Adicionado:",
+      "moved": "Movido:",
+      "undo": "Anular",
+      "redo": "Refazer",
+      "undone": "Anulado. O texto anterior voltou.",
+      "undoNothing": "Não há nada para anular.",
+      "redoNothing": "Não há nada para refazer.",
+      "busy": "Alex não pode alterar os documentos agora. Tente novamente daqui a pouco."
     }
   },
   "files": {

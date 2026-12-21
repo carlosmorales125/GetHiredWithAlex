@@ -147,7 +147,8 @@
       "alex": "{kind}, phiên bản {number}, do Alex viết, {time}",
       "you": "{kind}, phiên bản {number}, do bạn sửa, {time}",
       "use": "Dùng phiên bản này",
-      "used": "{kind}, phiên bản {number}, đã được đưa trở lại biểu mẫu."
+      "used": "{kind}, phiên bản {number}, đã được đưa trở lại biểu mẫu.",
+      "cause": "Bạn đã yêu cầu: {cause}"
     },
     "switch": {
       "title": "Bắt đầu lại từ một CV khác hoặc bằng ngôn ngữ khác",
@@ -167,6 +168,24 @@
     "country": {
       "note": "Được viết cho một công việc tại {country}. Nếu nhà tuyển dụng ở đó muốn có ảnh hoặc ngày sinh, bạn hãy tự thêm vào; Alex không đưa những thông tin này vào.",
       "spots": "{spots, select, photo {Được viết cho một công việc tại {country}, nơi nhà tuyển dụng muốn CV có ảnh. CV của bạn có một chỗ trống có ghi nhãn cho ảnh; bạn hãy tự thêm vào trong tệp Word.} dateOfBirth {Được viết cho một công việc tại {country}, nơi nhà tuyển dụng muốn CV có ngày sinh. CV của bạn có một chỗ trống có ghi nhãn cho ngày sinh; bạn hãy tự thêm vào trong tệp Word.} other {Được viết cho một công việc tại {country}, nơi nhà tuyển dụng muốn CV có ảnh và ngày sinh. CV của bạn có một chỗ trống có ghi nhãn cho từng mục; bạn hãy tự thêm vào trong tệp Word.}}"
+    },
+    "edits": {
+      "heading": "Alex đã thay đổi: {parts}",
+      "where": "{section}: {entry}",
+      "lines": "{count, plural, other {# gạch đầu dòng}} trong {entry}",
+      "keywords": "{count, plural, other {# kỹ năng}} trong {entry}",
+      "paragraphs": "{count, plural, other {# đoạn văn}}",
+      "before": "Trước:",
+      "after": "Bây giờ:",
+      "removed": "Đã bỏ:",
+      "added": "Đã thêm:",
+      "moved": "Đã di chuyển:",
+      "undo": "Hoàn tác",
+      "redo": "Làm lại",
+      "undone": "Đã hoàn tác. Văn bản trước đó đã trở lại.",
+      "undoNothing": "Không có gì để hoàn tác.",
+      "redoNothing": "Không có gì để làm lại.",
+      "busy": "Alex chưa thể thay đổi tài liệu lúc này. Hãy thử lại sau giây lát."
     }
   },
   "files": {

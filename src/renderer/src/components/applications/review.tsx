@@ -1,6 +1,6 @@
 import { useMutation } from '@tanstack/react-query';
 import { useReportContext } from '@/features/voice/screen-context';
-import { useId, useState } from 'react';
+import { useEffect, useEffectEvent, useId, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   REWRITTEN_SECTIONS,
@@ -16,7 +16,9 @@ import { resumeConventions } from '@shared/countries/resume';
 import type { CountryCode } from '@shared/countries/schema';
 import { createFormatters } from '@shared/format';
 import { LANGUAGE_CODES, LANGUAGES, type LanguageCode } from '@shared/languages';
+import { diffDocuments, type DocumentKind } from '@shared/document-edits';
 import { SECTIONS, type Resume } from '@shared/resume';
+import { Changes, useChangesHeading } from '@/components/applications/changes';
 import { useResumeNames } from '@/components/applications/fit';
 import { EditingForm, Field, Points } from '@/components/editing';
 import { useStyleName } from '@/components/letters/style-text';
@@ -249,6 +251,12 @@ function Versions({
           return (
             <li key={version.id} className="flex flex-wrap items-center gap-x-4 gap-y-1">
               <span id={`version-${version.id}`}>{name}</span>
+              {version.cause !== null && (
+                // Why the edit service made it, in the user's own words.
+                <span className="order-last w-full text-muted-foreground">
+                  {t('review.versions.cause', { cause: isolate(version.cause) })}
+                </span>
+              )}
               <Button
                 variant="outline"
                 id={`use-${version.id}`}
@@ -346,6 +354,189 @@ function Switch({
   );
 }
 
+const KINDS: readonly DocumentKind[] = ['resume', 'letter'];
+type Seen = Record<DocumentKind, { id: string; version: number } | null>;
+
+const newestOf = (versions: DocumentVersion[] | undefined, kind: DocumentKind) =>
+  versions?.findLast((version) => version.kind === kind);
+
+/**
+ * Edits the edit service makes, as a voice command will: the form takes each new one in, so
+ * approving never writes older text back, and Undo and Redo take them back and bring them again.
+ */
+function useEdits(
+  id: string,
+  round: number,
+  documents: Documents,
+  setDocuments: (documents: Documents) => void,
+) {
+  const { t } = useTranslation('applications');
+  const announce = useAnnounce();
+  const heading = useChangesHeading();
+  const { data: versions, refetch } = useDocuments(id, round);
+  // The newest version of each kind the form knows of.
+  const seen = useRef(seenIn(versions));
+  const adopted = useRef<Documents | null>(null);
+  const lastKind = useRef<DocumentKind | null>(null);
+  const redoing = useRef<DocumentKind | null>(null);
+  const [redoable, setRedoable] = useState<Record<DocumentKind, boolean>>({
+    resume: false,
+    letter: false,
+  });
+
+  const take = useEffectEvent((fresh: DocumentVersion[]) => {
+    let next = documents;
+    for (const kind of KINDS) {
+      const newest = newestOf(fresh, kind);
+      const was = seen.current[kind];
+      if (!newest || newest.id === was?.id) continue;
+      seen.current[kind] = { id: newest.id, version: newest.version };
+      const undone = was !== null && newest.version < was.version;
+      // The user's own saves are already in the form.
+      if (newest.cause === null && !undone) continue;
+      lastKind.current = kind;
+      next = { ...next, [kind]: newest.content };
+      if (undone) {
+        setRedoable((now) => ({ ...now, [kind]: true }));
+        announce(t('review.edits.undone'));
+      } else {
+        // A new edit leaves nothing to bring back; a Redo may leave more.
+        if (redoing.current !== kind) setRedoable((now) => ({ ...now, [kind]: false }));
+        redoing.current = null;
+        const below = fresh.filter((version) => version.kind === kind).at(-2);
+        const changes = below ? diffDocuments(kind, below.content, newest.content) : [];
+        if (changes.length > 0) announce(heading(changes, newest.content));
+      }
+    }
+    if (next !== documents) {
+      adopted.current = next;
+      setDocuments(next);
+    }
+  });
+
+  useEffect(
+    () =>
+      window.api.documents.onChanged(({ id: changed }) => {
+        if (changed !== id) return;
+        void refetch().then(({ data }) => {
+          if (data) take(data);
+        });
+      }),
+    [id, refetch],
+  );
+
+  const shown = KINDS.flatMap((kind) => {
+    const newest = newestOf(versions, kind);
+    const edited = newest !== undefined && newest.cause !== null;
+    if (!edited && !redoable[kind]) return [];
+    const below = versions?.filter((version) => version.kind === kind).at(-2);
+    const changes = edited && below ? diffDocuments(kind, below.content, newest.content) : [];
+    return [{ kind, edited, redoable: redoable[kind], changes, doc: newest?.content }];
+  });
+
+  const failed = (reason: 'busy' | 'nothing', action: 'undo' | 'redo') =>
+    announce(t(reason === 'busy' ? 'review.edits.busy' : `review.edits.${action}Nothing`));
+  // A call main refused (the app closing, say) reads as busy: nothing changed.
+  const call = (action: 'undo' | 'redo', kind: DocumentKind) =>
+    window.api.documents[action]({ id, kind }).catch(
+      () => ({ ok: false, reason: 'busy' }) as const,
+    );
+  const undo = async (kind: DocumentKind) => {
+    const result = await call('undo', kind);
+    if (!result.ok) failed(result.reason, 'undo');
+  };
+  const redo = async (kind: DocumentKind) => {
+    redoing.current = kind;
+    const result = await call('redo', kind);
+    if (!result.ok) {
+      redoing.current = null;
+      setRedoable((now) => ({ ...now, [kind]: false }));
+      failed(result.reason, 'redo');
+    }
+  };
+  // The kind changed last, or the only one there is to undo or redo.
+  const pick = (can: (entry: (typeof shown)[number]) => boolean) =>
+    shown.find((entry) => entry.kind === lastKind.current && can(entry))?.kind ??
+    shown.find(can)?.kind;
+
+  return {
+    shown,
+    undo,
+    redo,
+    undoLast: () => {
+      const kind = pick((entry) => entry.edited);
+      if (kind) void undo(kind);
+    },
+    redoLast: () => {
+      const kind = pick((entry) => entry.redoable);
+      if (kind) void redo(kind);
+    },
+    isAdopted: (value: Documents) => value === adopted.current,
+  };
+}
+
+const seenIn = (versions: DocumentVersion[] | undefined): Seen => {
+  const of = (kind: DocumentKind) => {
+    const newest = newestOf(versions, kind);
+    return newest ? { id: newest.id, version: newest.version } : null;
+  };
+  return { resume: of('resume'), letter: of('letter') };
+};
+
+const isTextField = (target: EventTarget | null) =>
+  target instanceof HTMLElement &&
+  (target.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName));
+
+/** What Alex changed last in each document, with Undo and Redo, also on Cmd/Ctrl+Z. */
+function EditChanges({ edits }: { edits: ReturnType<typeof useEdits> }) {
+  const { t } = useTranslation('applications');
+  const id = useId();
+  const keys = useEffectEvent((event: KeyboardEvent) => {
+    if (event.defaultPrevented || event.altKey || !(event.metaKey || event.ctrlKey)) return;
+    if (event.key.toLowerCase() !== 'z' || isTextField(event.target)) return;
+    // Outside a text field, Undo means the documents; inside one, the field's own text.
+    event.preventDefault();
+    if (event.shiftKey) edits.redoLast();
+    else edits.undoLast();
+  });
+  useEffect(() => {
+    window.addEventListener('keydown', keys);
+    return () => window.removeEventListener('keydown', keys);
+  }, []);
+  if (edits.shown.length === 0) return null;
+  return (
+    <div className="mt-6 space-y-4">
+      {edits.shown.map(({ kind, edited, redoable, changes, doc }) => (
+        <div key={kind}>
+          {changes.length > 0 && (
+            <Changes changes={changes} doc={doc} headingId={`${id}-${kind}`} />
+          )}
+          <div className="mt-3 flex flex-wrap gap-3">
+            {/* Both stay, so the focus stays on the one just used. */}
+            <Button
+              variant="outline"
+              aria-describedby={changes.length > 0 ? `${id}-${kind}` : undefined}
+              aria-disabled={!edited}
+              className="aria-disabled:cursor-default aria-disabled:opacity-60"
+              onClick={() => edited && void edits.undo(kind)}
+            >
+              {t('review.edits.undo')}
+            </Button>
+            <Button
+              variant="outline"
+              aria-disabled={!redoable}
+              className="aria-disabled:cursor-default aria-disabled:opacity-60"
+              onClick={() => redoable && void edits.redo(kind)}
+            >
+              {t('review.edits.redo')}
+            </Button>
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 function Editor({
   id,
   review,
@@ -365,6 +556,7 @@ function Editor({
   const nameOf = useResumeNames();
   const [documents, setDocuments] = useState(start);
   const { resume, letter } = documents;
+  const edits = useEdits(id, review.round, documents, setDocuments);
   // Which part of the documents has focus, for voice commands: names only, never the text.
   const [focus, setFocus] = useState<{ document: 'resume' | 'letter'; section: string } | null>(
     null,
@@ -414,6 +606,7 @@ function Editor({
         <p className="mt-2">{t('review.lead', { resume: isolate(nameOf(review.resumeId)) })}</p>
         <Conventions jobCountry={jobCountry} />
         <Problems review={review} />
+        <EditChanges edits={edits} />
         <div className="mt-6 grid gap-6 @3xl:grid-cols-2">
           <StyleUsed review={review} />
           <Notes title={t('review.changes')} items={review.changes} />
@@ -422,7 +615,14 @@ function Editor({
         <EditingForm
           value={documents}
           onSave={(value) =>
-            window.api.applications.saveDocuments({ id, round: review.round, ...cleaned(value) })
+            // Taken from a saved version: saving it again would be a version of its own.
+            edits.isAdopted(value)
+              ? Promise.resolve()
+              : window.api.applications.saveDocuments({
+                  id,
+                  round: review.round,
+                  ...cleaned(value),
+                })
           }
         >
           <section aria-labelledby="tailored-title" className="mt-10">

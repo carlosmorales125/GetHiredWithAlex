@@ -147,7 +147,8 @@
       "alex": "{kind}, versi {number}, ditulis oleh Alex, {time}",
       "you": "{kind}, versi {number}, diubah oleh Anda, {time}",
       "use": "Gunakan versi ini",
-      "used": "{kind}, versi {number}, kembali ke formulir."
+      "used": "{kind}, versi {number}, kembali ke formulir.",
+      "cause": "Permintaan Anda: {cause}"
     },
     "switch": {
       "title": "Mulai lagi dari CV lain atau dalam bahasa lain",
@@ -167,6 +168,24 @@
     "country": {
       "note": "Ditulis untuk pekerjaan di {country}. Jika pemberi kerja di sana mengharapkan foto atau tanggal lahir, tambahkan sendiri; Alex tidak menyertakannya.",
       "spots": "{spots, select, photo {Ditulis untuk pekerjaan di {country}, tempat pemberi kerja mengharapkan foto di CV. CV Anda memiliki ruang kosong berlabel untuk foto; tambahkan sendiri di berkas Word.} dateOfBirth {Ditulis untuk pekerjaan di {country}, tempat pemberi kerja mengharapkan tanggal lahir di CV. CV Anda memiliki ruang kosong berlabel untuk tanggal lahir; tambahkan sendiri di berkas Word.} other {Ditulis untuk pekerjaan di {country}, tempat pemberi kerja mengharapkan foto dan tanggal lahir di CV. CV Anda memiliki ruang kosong berlabel untuk masing-masing; tambahkan sendiri di berkas Word.}}"
+    },
+    "edits": {
+      "heading": "Yang diubah Alex: {parts}",
+      "where": "{section}: {entry}",
+      "lines": "{count, plural, other {# poin}} di {entry}",
+      "keywords": "{count, plural, other {# keahlian}} di {entry}",
+      "paragraphs": "{count, plural, other {# paragraf}}",
+      "before": "Sebelum:",
+      "after": "Sekarang:",
+      "removed": "Dihapus:",
+      "added": "Ditambahkan:",
+      "moved": "Dipindahkan:",
+      "undo": "Urungkan",
+      "redo": "Ulangi",
+      "undone": "Diurungkan. Teks sebelumnya sudah kembali.",
+      "undoNothing": "Tidak ada yang bisa diurungkan.",
+      "redoNothing": "Tidak ada yang bisa diulangi.",
+      "busy": "Alex tidak bisa mengubah dokumen sekarang. Coba lagi sebentar lagi."
     }
   },
   "files": {

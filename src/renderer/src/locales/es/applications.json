@@ -147,7 +147,8 @@
       "alex": "{kind}, versión {number}, escrita por Alex, {time}",
       "you": "{kind}, versión {number}, cambiada por ti, {time}",
       "use": "Usar esta versión",
-      "used": "{kind}, versión {number}, vuelve a estar en el formulario."
+      "used": "{kind}, versión {number}, vuelve a estar en el formulario.",
+      "cause": "Pediste: {cause}"
     },
     "switch": {
       "title": "Empezar de nuevo a partir de otro currículum o en otro idioma",
@@ -167,6 +168,24 @@
     "country": {
       "note": "Escrito para un empleo en {country}. Si allí los empleadores esperan una foto o la fecha de nacimiento, añádelas tú; Alex no las incluye.",
       "spots": "{spots, select, photo {Escrito para un empleo en {country}, donde los empleadores esperan una foto en el currículum. Tu currículum tiene un espacio vacío con su etiqueta para ella; añádela tú en el archivo de Word.} dateOfBirth {Escrito para un empleo en {country}, donde los empleadores esperan la fecha de nacimiento en el currículum. Tu currículum tiene un espacio vacío con su etiqueta para ella; añádela tú en el archivo de Word.} other {Escrito para un empleo en {country}, donde los empleadores esperan una foto y la fecha de nacimiento en el currículum. Tu currículum tiene un espacio vacío con su etiqueta para cada una; añádelas tú en el archivo de Word.}}"
+    },
+    "edits": {
+      "heading": "Alex cambió: {parts}",
+      "where": "{section}: {entry}",
+      "lines": "{count, plural, one {# viñeta} other {# viñetas}} en {entry}",
+      "keywords": "{count, plural, one {# habilidad} other {# habilidades}} en {entry}",
+      "paragraphs": "{count, plural, one {# párrafo} other {# párrafos}}",
+      "before": "Antes:",
+      "after": "Ahora:",
+      "removed": "Quitado:",
+      "added": "Añadido:",
+      "moved": "Movido:",
+      "undo": "Deshacer",
+      "redo": "Rehacer",
+      "undone": "Deshecho. El texto anterior está de vuelta.",
+      "undoNothing": "No hay nada que deshacer.",
+      "redoNothing": "No hay nada que rehacer.",
+      "busy": "Alex no puede cambiar los documentos ahora. Inténtalo de nuevo en un momento."
     }
   },
   "files": {

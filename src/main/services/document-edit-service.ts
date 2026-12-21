@@ -135,12 +135,18 @@ export class DocumentEditService {
   private editable(id: string): boolean {
     const application = this.options.applications.get(id);
     if (!application) return false;
-    if (application.status === 'documents_ready') return true;
+    return application.status === 'documents_ready' || this.review(id) !== null;
+  }
+
+  /** The review the run waits at, if it does. */
+  private review(id: string) {
     const view = this.options.runs.list().find((run) => run.id === id);
     const question = applicationQuestionSchema.safeParse(view?.question);
-    return (
-      view?.status === 'question' && question.success && question.data.kind === 'review_documents'
-    );
+    return view?.status === 'question' &&
+      question.success &&
+      question.data.kind === 'review_documents'
+      ? question.data
+      : null;
   }
 
   private latest(id: string, kind: DocumentKind): DocumentVersion | undefined {
@@ -154,10 +160,14 @@ export class DocumentEditService {
   private context(id: string) {
     const application = this.options.applications.get(id);
     if (!application) return null;
+    // At a review the documents are written from its resume, in its language; the application
+    // has them only once the user approves.
+    const review = this.review(id);
+    const resumeId = review?.resumeId ?? application.resumeId;
     const job = this.options.job(application.jobId);
-    const base = this.options.resumes().find(({ id: other }) => other === application.resumeId);
+    const base = this.options.resumes().find(({ id: other }) => other === resumeId);
     if (!job || !base) return null;
-    return { job, base: base.resume, language: application.language };
+    return { job, base: base.resume, language: review?.language ?? application.language };
   }
 
   private problemsOf(

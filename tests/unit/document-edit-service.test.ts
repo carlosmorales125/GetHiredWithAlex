@@ -230,6 +230,34 @@ describe('editing', () => {
     expect(exports).toEqual([]);
   });
 
+  it('checks against the resume of the review, before the application has one', () => {
+    // At the first review the application's resume is set only once the user approves.
+    database.client
+      .prepare("update applications set status = 'working', resume_id = null where id = ?")
+      .run(id);
+    runViews = [
+      {
+        id,
+        status: 'question',
+        question: {
+          kind: 'review_documents',
+          round: 0,
+          resumeId: BASE_ID,
+          language: 'en',
+          resume: base.resume,
+          letter,
+          changes: [],
+          gaps: [],
+          resumeProblems: [],
+          letterProblems: [],
+        },
+      },
+    ];
+    expect(service.edit(id, 'resume', [say('Nurse who works nights.')], 'c')).toMatchObject({
+      ok: true,
+    });
+  });
+
   it('says no change, and saves and exports nothing, when the text stays the same', async () => {
     const result = service.edit(id, 'resume', [say(base.resume.summary)], 'c');
     expect(result).toEqual({ ok: false, reason: 'no_change' });

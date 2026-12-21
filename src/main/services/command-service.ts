@@ -15,7 +15,8 @@ import type { ExecResult, Reply } from '@shared/replies';
 import { RpcError } from '@shared/rpc';
 import type { ScreenContext } from '@shared/screen-context';
 import { MAX_COMMAND_HISTORY, type CommandEntry, type voiceIpc } from '@shared/voice-ipc';
-import type { z } from 'zod';
+import { z } from 'zod';
+import { hostMethods } from '@shared/worker-protocol';
 import { foldRequest } from '../harness/voice/fast-path';
 import { CANCEL, NO, YES } from '../harness/voice/phrases/en';
 import { redactInput } from '../harness/voice/redact';
@@ -131,6 +132,8 @@ export class CommandService {
   async confirm(runId: string, confirm: boolean): Promise<void> {
     const run = this.runs.get(runId);
     if (run?.entry.status !== 'confirm') return;
+    // Kept before the update, which replaces the run's entry.
+    const { readBack } = run.entry;
     this.update(runId, { status: 'running', readBack: null });
     try {
       const targets = await this.options.targets();
@@ -142,7 +145,7 @@ export class CommandService {
       });
     } catch {
       // The command lane is busy or the worker is gone: it still waits for the answer.
-      this.update(runId, { status: 'confirm', readBack: run.entry.readBack });
+      this.update(runId, { status: 'confirm', readBack });
     }
   }
 
@@ -316,6 +319,32 @@ export function commandHandlers(
       check(event);
       await service.confirm(runId, confirm);
     },
-    list: () => service.history(),
+    list: async (_input: void, event: IpcMainInvokeEvent) => {
+      check(event);
+      return Promise.resolve(service.history());
+    },
+  };
+}
+
+/** What the worker may hand main to carry out: a catalog command and dictated values only. */
+const executeInputSchema = hostMethods['command:execute'].input.extend({
+  held: z.record(z.string().regex(/^\{\{dictated\.\d{1,6}\}\}$/), z.string().max(2_000)),
+});
+
+/**
+ * The host's `command:execute` handler. The worker's request is checked again here, so nothing
+ * but a catalog command (strict, no extra fields) ever reaches the executor; anything else runs
+ * nothing and fails.
+ */
+export function commandExecuteHandler(service: () => Pick<CommandService, 'execute'> | undefined) {
+  return (input: unknown): Promise<ExecResult> => {
+    const checked = executeInputSchema.safeParse(input);
+    const target = service();
+    if (!checked.success || !target) {
+      return Promise.resolve({ result: 'failed', reply: reply('reply.failed') });
+    }
+    const { runId, command, held } = checked.data;
+    // Parsed by the catalog's schema: the type is only wider.
+    return target.execute(runId, command as Command, held);
   };
 }

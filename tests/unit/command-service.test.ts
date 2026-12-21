@@ -8,6 +8,7 @@ import type { ExecResult } from '@shared/replies';
 import { commandEntrySchema } from '@shared/voice-ipc';
 import type { CommandExecutor } from '../../src/main/services/command-executor';
 import {
+  commandExecuteHandler,
   commandHandlers,
   CommandService,
   type CommandServiceOptions,
@@ -249,6 +250,18 @@ describe('the command service', () => {
     expect(service.keep()).toEqual([second]);
   });
 
+  it('keeps the read-back when the worker refuses the answer', async () => {
+    const { runId } = await service.send('approve');
+    const readBack = { key: 'readBack.approve', params: {} };
+    hear('harness:interrupt', { runId, question: { kind: 'confirm_command', readBack } });
+    fail.add('harness:answer');
+    await service.confirm(runId, true);
+    expect(service.history()[0]).toMatchObject({ status: 'confirm', readBack });
+    // The typed yes too.
+    await service.send('yes');
+    expect(service.history()[0]).toMatchObject({ status: 'confirm', readBack });
+  });
+
   it('answers nothing for a run that waits for no yes', async () => {
     const { runId } = await service.send('pause');
     await service.confirm(runId, true);
@@ -377,6 +390,7 @@ describe('the command handlers', () => {
     await expect(handlers.confirm({ runId: APP, confirm: true }, event)).rejects.toEqual(
       new RpcError('forbidden'),
     );
+    await expect(handlers.list(undefined, event)).rejects.toEqual(new RpcError('forbidden'));
     expect(calls).toEqual([]);
   });
 
@@ -384,6 +398,44 @@ describe('the command handlers', () => {
     const handlers = commandHandlers(service, () => true);
     const { runId } = await handlers.send({ text: 'pause' }, event);
     expect(starts()).toHaveLength(1);
-    expect(handlers.list()[0]?.runId).toBe(runId);
+    expect((await handlers.list(undefined, event))[0]?.runId).toBe(runId);
+  });
+});
+
+describe('the command:execute host handler', () => {
+  const RUN = '11111111-1111-4111-8111-111111111111';
+  const valid = {
+    runId: RUN,
+    command: { name: 'provide_value', args: { value: '{{dictated.1}}' } },
+    held: { '{{dictated.1}}': PHONE },
+  };
+
+  it('hands a checked command to the service', async () => {
+    const execute = vi.fn(() => Promise.resolve<ExecResult>({ result: 'done' }));
+    expect(await commandExecuteHandler(() => ({ execute }))(valid)).toEqual({ result: 'done' });
+    expect(execute).toHaveBeenCalledWith(RUN, valid.command, valid.held);
+  });
+
+  it.each([
+    ['a command not in the catalog', { ...valid, command: { name: 'submit', args: {} } }],
+    ['an extra field', { ...valid, command: { name: 'pause_queue', args: {}, submit: true } }],
+    ['bad arguments', { ...valid, command: { name: 'open_screen', args: { screen: 'x' } } }],
+    [
+      'a held key that is no dictated placeholder',
+      { ...valid, held: { '{{email.primary}}': 'x' } },
+    ],
+    ['a held value that is no text', { ...valid, held: { '{{dictated.1}}': 5 } }],
+    ['no run id', { ...valid, runId: 'nope' }],
+  ])('runs nothing for %s', async (_, input) => {
+    const execute = vi.fn(() => Promise.resolve<ExecResult>({ result: 'done' }));
+    expect(await commandExecuteHandler(() => ({ execute }))(input)).toEqual({
+      result: 'failed',
+      reply: { key: 'reply.failed', params: {} },
+    });
+    expect(execute).not.toHaveBeenCalled();
+  });
+
+  it('runs nothing before the service exists', async () => {
+    expect((await commandExecuteHandler(() => undefined)(valid)).result).toBe('failed');
   });
 });

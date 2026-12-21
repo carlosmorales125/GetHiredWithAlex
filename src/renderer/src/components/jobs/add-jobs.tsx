@@ -3,7 +3,7 @@ import { Tabs } from 'radix-ui';
 import { useId, useRef, useState, type ReactNode, type RefObject } from 'react';
 import { useTranslation } from 'react-i18next';
 import { MAX_JOB_TEXT, MAX_LINKS, type LinksResult } from '@shared/job';
-import type { QueueBatch } from '@shared/queue';
+import { batchFor, type QueueBatch } from '@shared/queue';
 import { Choice, fieldClass, ProblemText } from '@/components/settings/fields';
 import { Button } from '@/components/ui/button';
 import { WhoReads } from '@/components/who-reads';
@@ -213,7 +213,7 @@ function BatchChoice() {
     ...(agent ? [['fill', t('batch.fill')] as const] : []),
   ];
   // With the agent turned off, filling isn't offered: documents are as far as Alex goes.
-  const value = !agent && settings.queue_batch === 'fill' ? 'documents' : settings.queue_batch;
+  const value = batchFor(settings);
   return (
     <Choice
       legend={t('batch.legend')}
@@ -227,10 +227,7 @@ function BatchChoice() {
 export function AddJobs() {
   const { t } = useTranslation('jobs');
   const { settings } = useAppearance();
-  const batch =
-    settings.browser_agent === 'off' && settings.queue_batch === 'fill'
-      ? 'documents'
-      : settings.queue_batch;
+  const batch = batchFor(settings);
   return (
     <Tabs.Root defaultValue="links" className="mt-6">
       <Tabs.List aria-label={t('tabs.label')} className="flex flex-wrap border-b border-border">

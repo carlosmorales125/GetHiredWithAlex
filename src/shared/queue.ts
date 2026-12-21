@@ -5,6 +5,19 @@ export const QUEUE_BATCHES = ['read', 'documents', 'fill'] as const;
 export const queueBatchSchema = z.enum(QUEUE_BATCHES);
 export type QueueBatch = z.infer<typeof queueBatchSchema>;
 
+/**
+ * How far new jobs go: the chosen batch, except that with the browser agent turned off,
+ * documents are as far as Alex goes.
+ */
+export function batchFor(settings: {
+  queue_batch: QueueBatch;
+  browser_agent: 'ask' | 'always' | 'off';
+}): QueueBatch {
+  return settings.browser_agent === 'off' && settings.queue_batch === 'fill'
+    ? 'documents'
+    : settings.queue_batch;
+}
+
 /** The most jobs the queue holds at a time, whatever the setting. */
 export const QUEUE_MAX = 50;
 

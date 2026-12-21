@@ -49,7 +49,7 @@ import { DocumentEditService } from './services/document-edit-service';
 import { ApplicationService } from './services/application-service';
 import { ResumeService } from './services/resume-service';
 import type { Settings } from '@shared/settings';
-import type { Command } from '@shared/commands';
+import { batchFor } from '@shared/queue';
 import { AttentionService } from './services/attention-service';
 import { InterruptService } from './services/interrupt-service';
 import { keepsRunningInTray, trayMenuTemplate } from './tray';
@@ -59,7 +59,7 @@ import { ScreenContextStore } from './voice/screen-context-store';
 import { RunService } from './services/run-service';
 import { CommandExecutor } from './services/command-executor';
 import { CommandLogService } from './services/command-log-service';
-import { CommandService } from './services/command-service';
+import { commandExecuteHandler, CommandService } from './services/command-service';
 import { AnswerBankService } from './services/answer-bank-service';
 import { contactFor } from './personal/contact';
 import { rirekishoPersonFor } from './personal/rirekisho';
@@ -183,18 +183,7 @@ async function start(environment: Environment): Promise<void> {
     'power:keepAwake': ({ active }: { active: boolean }) => system.keepAwake(active),
     'external:open': ({ url }: { url: string }) => system.openExternal(url),
     // Held values are used only there, at the moment of use, and never kept or logged.
-    'command:execute': ({
-      runId,
-      command,
-      held,
-    }: {
-      runId: string;
-      command: unknown;
-      held: Record<string, string>;
-    }) =>
-      // Checked against the catalog by the host's contract: the type is only wider.
-      commands?.execute(runId, command as Command, held) ??
-      Promise.resolve({ result: 'failed' as const }),
+    'command:execute': commandExecuteHandler(() => commands),
   };
   const worker = new WorkerHost({
     spawn: () =>
@@ -564,13 +553,7 @@ async function start(environment: Environment): Promise<void> {
     interrupts,
     clipboard: () => clipboard.readText(),
     addLink: (url) => {
-      const current = settings.get();
-      // With the browser agent off, documents are as far as Alex goes (as on the Jobs screen).
-      const batch =
-        current.browser_agent === 'off' && current.queue_batch === 'fill'
-          ? 'documents'
-          : current.queue_batch;
-      return jobs.addLinks([url], false, batch);
+      return jobs.addLinks([url], false, batchFor(settings.get()));
     },
     saveSettings: (patch) => settings.update(patch),
     voice,

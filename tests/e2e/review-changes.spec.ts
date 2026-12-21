@@ -1,4 +1,6 @@
+import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import JSZip from 'jszip';
 import type { Page } from '@playwright/test';
 import { startModelServer, type ModelServer } from '../fixtures/local-server';
 import { startMockAts } from '../fixtures/mock-ats';
@@ -135,4 +137,45 @@ test('the review shows what Alex changed, with Undo and Redo', async ({ launch }
   const versions = await page.evaluate((one) => window.api.applications.documents(one), id);
   const resume = versions.findLast((version) => version.kind === 'resume');
   expect(resume?.kind === 'resume' && resume.content.summary).toBe(PLAIN);
+});
+
+test('undoing an edit and approving at once approves the undone text', async ({ launch }, info) => {
+  const { app, page } = await launch({ ALEX_OLLAMA_URL: models.url, ALEX_PRIVATE_PAGES: '1' });
+  await reachReview(page);
+  const summary = page.getByLabel('Summary', { exact: true });
+  const id = await page.evaluate(async () => (await window.api.applications.list())[0]!.id);
+  const result = await page.evaluate(
+    ({ one, text }) =>
+      window.api.documents.edit({
+        id: one,
+        kind: 'resume',
+        edits: [{ op: 'replace_text', path: { section: 'summary' }, text }],
+        cause: 'Shorten the summary',
+      }),
+    { one: id, text: SHORT },
+  );
+  expect(result.ok ? 'ok' : result.reason).toBe('ok');
+  await expect(summary).toHaveValue(SHORT);
+
+  // Undo and Approve with nothing in between.
+  await page.getByRole('button', { name: 'Undo in resume', exact: true }).click();
+  await page.getByRole('button', { name: 'Approve documents' }).click();
+  await expect(page.getByText('Your resume and cover letter are ready.')).toBeVisible();
+
+  const versions = await page.evaluate((one) => window.api.applications.documents(one), id);
+  const resume = versions.findLast((version) => version.kind === 'resume');
+  expect(resume?.kind === 'resume' && resume.content.summary).toBe(LONG);
+
+  // The file written from it says the same.
+  const copy = info.outputPath('copy of resume.docx');
+  await app.evaluate(({ dialog }, path) => {
+    dialog.showSaveDialog = () => Promise.resolve({ canceled: false, filePath: path });
+  }, copy);
+  const files = page.getByRole('region', { name: 'Your documents' });
+  await files.getByRole('button', { name: 'Save a copy Resume, Word' }).click();
+  await expect(page.getByRole('status')).toHaveText('The copy is saved.');
+  const docx = await JSZip.loadAsync(readFileSync(copy));
+  const xml = await docx.file('word/document.xml')!.async('string');
+  expect(xml).toContain(LONG);
+  expect(xml).not.toContain(SHORT);
 });

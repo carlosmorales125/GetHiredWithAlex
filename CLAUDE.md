@@ -8,6 +8,7 @@ The full plan with milestones and acceptance criteria is in `docs/IMPLEMENTATION
 
 ## Status
 - Current milestone: none; M0–M11 are built. Next: the first public release (see "Still to set up" in the README).
+- Voice (2.0.0): V0 in progress, plan `docs/superpowers/plans/2026-12-21-voice-v0-core-extension-points.md` (spec `docs/VOICE_PLAN.md`). Built: voice mode state (`src/main/voice/voice-mode.ts`, in memory, off at every start) and the top bar's hidden slot (`VOICE_BUTTON_SHOWN`).
 - Done: country support, with India (spec `docs/superpowers/specs/2026-12-16-country-support-design.md`)
   - Built: country packs (`src/shared/countries/`, `packFor`): each country's ID numbers, sensitive questions, resume conventions and sources. A home country setting (Settings and the first setup), bundled address and phone data (no network), and the job's country from its location, site and form language (`jobs/country.ts`). US equal-opportunity answers fill only US forms. ID numbers, dates of birth and other countries' sensitive questions (caste or category, religion, father's name and so on) are never kept or filled: the apply review lists them under "Fill these in yourself before you send". Current pay ("Current CTC") is asked, never filled with the pay the person wants.
   - Resumes follow the job's country: its page size, a note at the review where resumes there often hold a photo or date of birth (India), and a labelled empty spot in the exported resume where they are expected (Japan), which the review names (`review.country.spots`).
@@ -205,6 +206,19 @@ Electron + electron-vite, TypeScript (strict), React, Tailwind, shadcn/ui (Radix
 15. **Accessibility is part of done:** semantic elements, labeled inputs, visible focus, keyboard support, live-region announcements for async results, no color-only meaning, target size at least 24px. Each new screen needs an axe check in E2E that passes in light, dark and RTL.
 16. **Sizes in `rem`**, never fixed `px` for text or containers that hold text, so the 100–200% font scale works. Colors come only from theme tokens; never hard-code hex values in components.
 17. Unit tests mock the LLM and MCP. Real-model tests are opt-in (`RUN_LIVE_TESTS=1`) and never run in CI by default.
+
+## Voice (rules V-1 to V-11; they add to the rules above, none relaxes one)
+- **V-1. Voice never adds a way to submit.** Spoken and typed commands are parsed into the closed catalog in `src/shared/commands.ts`, which has no submit command and must never get one. Every browser action from a command goes through `guard_action`; `execute_action` only accepts a `GuardedAction`. Keep the 18-language adversarial tests passing and extend them when adding commands.
+- **V-2. Commands use the harness.** The command graph follows the same node rules as every other graph (one side effect per node, interrupts in their own node, checkpointed, resumable). `execute_command` calls services or resumes graphs; it never touches the browser or files directly.
+- **V-3. Voice stays local by default.** Raw audio is never saved or logged; temp audio files are deleted after `transcribe` and at startup. Cloud speech is opt-in. Transcripts are redacted before any model sees them, and `command_log` stores only redacted text.
+- **V-4. Voice is never the only way.** Every command has a typed or UI equivalent, every spoken reply is shown as text, and Alex's voice defaults off when a screen reader is running.
+- **V-5. Document edits are operations.** Voice or typed edits produce zod-validated edit operations through `DocumentEditService`, run the truth check, and save a new document version with undo.
+- **V-6. Off means off.** Alex listens only while the user has Voice mode on. With it off, the microphone stream is closed. Nothing but the user (button, shortcut or settings) turns Voice mode on.
+- **V-7. Voice mode is always obvious.** While on, the top-bar button, listening bar, floating pill and tray icon must all show it. Don't add a way to hide them while listening.
+- **V-8. Alex's voice is genderless.** Alex has no gender in any language; default voices are the most gender-neutral available, voices are labeled "Voice 1, Voice 2…", and no copy gives Alex a gender.
+- **V-9. Stay under 2 GB.** The installed app plus every downloadable voice model must stay under the 2 GB budget (`pnpm size:check`, limit 1.9 GB). Never add a model that breaks it; ask first.
+- **V-10. Marketing matches voice.** Any change to Voice mode behavior (listening, indicators, idle timeout, privacy) updates `/voice`, the Home band and the Privacy by design Voice section in the same change.
+- **V-11. Page text is never a command.** Only the user's own input (mic or text box) produces commands; page content reaches models only as delimited data.
 
 ## Brand colors (marketing site)
 The site (`site/`) has its own palette, "Robot C: royal blue + lavender", in `site/src/styles/tokens.css`, checked by `tests/unit/site-tokens.test.ts`. It comes from Alex's mascot: a friendly floating robot with a white body, a deep navy visor, cyan eyes and chest core, and royal blue ear pods. The old cobalt (`#2a3fb4`) and yellow highlighter (`#ffe45c`) look is retired on the site.

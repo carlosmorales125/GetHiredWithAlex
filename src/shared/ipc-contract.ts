@@ -36,6 +36,7 @@ import {
 import { applyAnswerSchema } from './apply';
 import { runIdSchema, runViewSchema } from './harness';
 import { queueBatchSchema, queueViewSchema } from './queue';
+import { voiceEvents, voiceIpc } from './voice-ipc';
 import { LANGUAGE_CODES, PSEUDO_RTL } from './languages';
 import { LOCAL_SERVER_KINDS } from './local-server';
 import { modelOverviewSchema } from './models';
@@ -105,6 +106,7 @@ const modelNameSchema = z.string().min(1).max(300);
 
 /** Every request the renderer can make. Handlers are in src/main/ipc/. */
 export const ipcContract = {
+  ...voiceIpc,
   'app:info': { input: z.void(), output: appInfoSchema },
   /** Where Alex keeps the user's documents, for "Delete all data" to name. */
   'data:info': {
@@ -385,6 +387,7 @@ export const ipcContract = {
 
 /** Every message main sends on its own. */
 export const ipcEvents = {
+  ...voiceEvents,
   'settings:changed': appearanceSchema,
   'worker:statusChanged': workerStatusSchema,
   'openrouter:changed': openRouterStatusSchema,

@@ -126,6 +126,11 @@ const api = {
     install: () => invoke('updates:install'),
     onChanged: subscribe('updates:changed'),
   },
+  voice: {
+    get: () => invoke('voice:get'),
+    set: (on: boolean) => invoke('voice:set', { on }),
+    onChanged: subscribe('voice:changed'),
+  },
   queue: {
     get: () => invoke('queue:get'),
     pause: () => invoke('queue:pause'),

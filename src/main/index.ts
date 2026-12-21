@@ -40,6 +40,7 @@ import type { Settings } from '@shared/settings';
 import { AttentionService } from './services/attention-service';
 import { keepsRunningInTray, trayMenuTemplate } from './tray';
 import { QueueService } from './services/queue-service';
+import { VoiceModeService } from './voice/voice-mode';
 import { RunService } from './services/run-service';
 import { AnswerBankService } from './services/answer-bank-service';
 import { contactFor } from './personal/contact';
@@ -580,6 +581,8 @@ async function start(environment: Environment): Promise<void> {
     app.quit();
   };
 
+  const voice = new VoiceModeService();
+  voice.onChange((state) => send('voice:changed', state));
   registerHandlers(handle, {
     database: database ? 'ok' : databaseKey.state === 'locked' ? 'locked' : 'error',
     encrypted: database !== null && databaseKey.state === 'key',
@@ -599,6 +602,7 @@ async function start(environment: Environment): Promise<void> {
     applications,
     apply,
     queue,
+    voice,
     updates,
     legal,
     email,

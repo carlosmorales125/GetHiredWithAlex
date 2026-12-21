@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { ApplicationNews } from '@/components/applications/news';
 import { JobNews } from '@/components/jobs/news';
 import { ResumeNews } from '@/components/resumes/news';
+import { VoiceModeButton } from '@/features/voice/voice-mode-button';
 import { OfflineNote } from '@/components/offline-note';
 import { RestartNotice } from '@/components/restart-notice';
 import { ScreenBoundary } from '@/components/screen-boundary';
@@ -139,6 +140,7 @@ export function App() {
               </ul>
             </nav>
           )}
+          <VoiceModeButton />
         </header>
         <main id="content" tabIndex={-1} className="flex flex-col gap-4 pb-10 outline-none">
           <OfflineNote />

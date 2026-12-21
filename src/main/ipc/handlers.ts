@@ -13,6 +13,7 @@ import type { ApplicationService } from '../services/application-service';
 import type { ApplyService } from '../services/apply-service';
 import type { JobService } from '../services/job-service';
 import type { QueueService } from '../services/queue-service';
+import type { VoiceModeService } from '../voice/voice-mode';
 import type { LetterService } from '../services/letter-service';
 import type { ResumeService } from '../services/resume-service';
 import type { RunService } from '../services/run-service';
@@ -48,6 +49,7 @@ export function registerHandlers(
     applications: ApplicationService;
     apply: ApplyService;
     queue: QueueService;
+    voice: VoiceModeService;
     updates: UpdateService;
     legal: LegalService;
     email: EmailService;
@@ -156,6 +158,8 @@ export function registerHandlers(
   handle('updates:status', () => services.updates.status());
   handle('updates:check', () => services.updates.check());
   handle('updates:install', () => services.updates.install());
+  handle('voice:get', () => services.voice.get());
+  handle('voice:set', ({ on }) => services.voice.set(on, 'user'));
   handle('queue:get', () => queue.view());
   handle('queue:pause', () => queue.pause());
   handle('data:info', () => services.data.info());

@@ -111,9 +111,11 @@ function screenFor(context: SavedContext): string {
     pending: context.pending
       ? {
           kind: context.pending.kind,
-          options: context.pending.options.map(({ id, needsValue }) => ({
+          // Resumes and styles by number and name only: the guard finds the id.
+          options: context.pending.options.map(({ id, needsValue, choices }) => ({
             id,
             ...(needsValue ? { needsValue } : {}),
+            ...(choices ? { choices: choices.map(({ name }, at) => ({ n: at + 1, name })) } : {}),
           })),
         }
       : null,
@@ -155,6 +157,7 @@ export function commandMemory() {
           kind: pending.kind,
           key: pending.key,
           options: pending.options,
+          ...(pending.sensitive ? { sensitive: true } : {}),
         },
       };
       return { ...rest, context: saved };
@@ -262,8 +265,8 @@ export function buildCommand({
         },
         { retryPolicy: retry },
       )
-      .addNode('guard_command', ({ command, context, confidence }: State) => {
-        const checked = guardCommand(command as Command, asContext(context), confidence);
+      .addNode('guard_command', ({ command, context, confidence, text }: State) => {
+        const checked = guardCommand(command as Command, asContext(context), confidence, text);
         if (checked.kind === 'reply') return { reply: checked.reply, result: checked.result };
         if (checked.kind === 'confirm') {
           return { command: checked.command, readBack: checked.readBack };

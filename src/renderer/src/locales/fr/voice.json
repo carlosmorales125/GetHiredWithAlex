@@ -79,7 +79,8 @@
   },
   "readBack": {
     "approve": "Approuver votre CV et votre lettre de motivation ? Alex les enregistre ensuite en fichiers.",
-    "option": "{kind} : {option}. Je continue ?"
+    "option": "{kind} : {option}. Je continue ?",
+    "value": "Répondre à la question du formulaire avec : {value}. Je continue ?"
   },
   "reply": {
     "refuse": {
@@ -92,6 +93,7 @@
       "unsure": "Je n’ai pas bien compris. Pouvez-vous le dire autrement ?",
       "nothingPending": "Aucune question n’attend de réponse pour le moment.",
       "options": "Laquelle : {options} ?",
+      "choice": "Laquelle : {options} ? Donnez son nom ou son numéro.",
       "value": "Quelle doit être la réponse ? Indiquez-la, s’il vous plaît.",
       "application": "Quelle candidature ? Donnez le nom de l’entreprise.",
       "whichApplication": "Quelle offre : {options} ?",
@@ -147,5 +149,9 @@
     "stopListening": "Le mode vocal est désactivé.",
     "ignored": "D’accord, je laisse ça de côté.",
     "busy": "Je traite encore votre dernière demande. Redemandez dans un instant."
+  },
+  "placeholder": {
+    "dictated": "(ce que vous avez saisi)",
+    "known": "(tiré de Vos informations)"
   }
 }

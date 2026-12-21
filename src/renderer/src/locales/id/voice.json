@@ -79,7 +79,8 @@
   },
   "readBack": {
     "approve": "Setujui CV dan surat lamaran Anda? Setelah itu Alex menyimpannya sebagai file.",
-    "option": "{kind}: {option}. Lanjutkan?"
+    "option": "{kind}: {option}. Lanjutkan?",
+    "value": "Jawab pertanyaan di formulir dengan: {value}. Lanjutkan?"
   },
   "reply": {
     "refuse": {
@@ -92,6 +93,7 @@
       "unsure": "Saya kurang paham maksud Anda. Bisa dikatakan dengan cara lain?",
       "nothingPending": "Saat ini tidak ada pertanyaan yang menunggu jawaban.",
       "options": "Yang mana: {options}?",
+      "choice": "Yang mana: {options}? Sebutkan nama atau nomornya.",
       "value": "Apa jawabannya? Tolong sertakan.",
       "application": "Lamaran yang mana? Sebutkan nama perusahaannya.",
       "whichApplication": "Pekerjaan yang mana: {options}?",
@@ -147,5 +149,9 @@
     "stopListening": "Mode suara mati.",
     "ignored": "Baik, saya abaikan.",
     "busy": "Saya masih mengerjakan permintaan terakhir Anda. Tanya lagi sebentar lagi."
+  },
+  "placeholder": {
+    "dictated": "(yang Anda ketik)",
+    "known": "(dari Data Anda)"
   }
 }

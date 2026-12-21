@@ -246,7 +246,8 @@ describe('guardCommand', () => {
         ['choose_apply_mode', 'agent'],
         ['download_browser', 'download'],
         ['review_documents', 'rewrite_resume'],
-        ['fit_check', 'continue'],
+        ['fit_check', 'reassess'],
+        ['fit_check', 'decline'],
         ['budget', 'brand_new_option'],
       ]) {
         expect(on(kind!, id!)).toMatchObject({
@@ -269,10 +270,185 @@ describe('guardCommand', () => {
         ['await_manual_outcome', 'not_now'],
         ['choose_apply_mode', 'myself'],
         ['download_browser', 'myself'],
-        ['fit_check', 'decline'],
       ]) {
         expect(on(kind!, id!).kind).toBe('run');
       }
+    });
+  });
+  describe('final fix', () => {
+    const asked = (sensitive = false): CommandContext['pending'] =>
+      ({
+        applicationId: APP,
+        graph: 'apply',
+        kind: 'ask_person',
+        key: 'k',
+        options: [
+          { id: 'answer', label: 'interrupts.ask_person.answer', needsValue: 'text' },
+          { id: 'skip', label: 'interrupts.ask_person.skip' },
+        ],
+        ...(sensitive ? { sensitive: true } : {}),
+        question: {
+          kind: 'ask_person',
+          field: { label: 'Gender', type: 'select' },
+          reason: 'missing',
+          canSave: !sensitive,
+        },
+      }) as unknown as CommandContext['pending'];
+    const give = (value: string): Command => ({ name: 'provide_value', args: { value } });
+
+    it('refuses to answer a demographic question, by value or by option', () => {
+      const c = ctx({ applicationId: APP, pending: asked(true) });
+      for (const command of [give('{{dictated.1}}'), answer('answer', 'female')]) {
+        expect(guardCommand(command, c, 1, 'my answer is female {{dictated.1}}')).toEqual({
+          kind: 'reply',
+          reply: { key: 'reply.refuse.not_allowed', params: {} },
+          result: 'refused',
+        });
+      }
+      // Skipping it stays a click away, and harmless.
+      expect(guardCommand(answer('skip'), c).kind).toBe('run');
+    });
+
+    it('reads a value back before it fills a field, placeholders kept', () => {
+      const c = ctx({ applicationId: APP, pending: asked() });
+      const request = 'my notice period is two weeks, phone {{dictated.1}}';
+      for (const [command, value] of [
+        [give('two weeks'), 'two weeks'],
+        [give('{{dictated.1}}'), '{{dictated.1}}'],
+        [answer('answer', 'two weeks'), 'two weeks'],
+      ] as const) {
+        expect(guardCommand(command, c, 1, request)).toEqual({
+          kind: 'confirm',
+          command,
+          readBack: { key: 'readBack.value', params: { value } },
+        });
+      }
+      expect(REPLY_KEYS).toContain('readBack.value');
+    });
+
+    it("fills only the person's own words, never a value the model wrote", () => {
+      const c = ctx({ applicationId: APP, pending: asked() });
+      const request = 'my notice period is two weeks';
+      for (const command of [give('2 weeks'), answer('answer', 'one month')]) {
+        expect(guardCommand(command, c, 1, request)).toMatchObject({
+          kind: 'reply',
+          result: 'clarified',
+          reply: { key: 'reply.clarify.value' },
+        });
+      }
+      // Case and spacing may differ.
+      expect(guardCommand(give('Two  Weeks'), c, 1, request).kind).toBe('confirm');
+    });
+
+    it('takes a value only for a field Alex asks about', () => {
+      expect(guardCommand(give('x'), ctx(), 1, 'x')).toMatchObject({
+        result: 'clarified',
+        reply: { key: 'reply.clarify.nothingPending' },
+      });
+      const other = ctx({ pending: pending([{ id: 'stop' }], 'paused') });
+      expect(guardCommand(give('x'), other, 1, 'x')).toMatchObject({
+        result: 'clarified',
+        reply: { key: 'reply.clarify.nothingPending' },
+      });
+    });
+
+    describe('choices by name', () => {
+      const R1 = 'resume-1';
+      const R2 = 'resume-2';
+      const fit = (choices: { id: string; name: string | null }[]): CommandContext['pending'] =>
+        ({
+          applicationId: APP,
+          graph: 'application',
+          kind: 'fit_check',
+          key: 'k',
+          options: [
+            { id: 'continue', label: 'l', needsValue: 'resume', choices },
+            { id: 'reassess', label: 'l' },
+            { id: 'decline', label: 'l' },
+          ],
+          question: { kind: 'fit_check', fits: [] },
+        }) as unknown as CommandContext['pending'];
+      const styles = (choices: { id: string; name: string | null }[]): CommandContext['pending'] =>
+        ({
+          applicationId: APP,
+          graph: 'application',
+          kind: 'choose_letter_style',
+          key: 'k',
+          options: [{ id: 'style', label: 'l', needsValue: 'style', choices }],
+          question: { kind: 'choose_letter_style', styles: [], suggested: null },
+        }) as unknown as CommandContext['pending'];
+      const two = [
+        { id: R1, name: 'Developer' },
+        { id: R2, name: 'Designer' },
+      ];
+
+      it('turns a name, a number or the id into the id', () => {
+        const c = ctx({ pending: fit(two) });
+        for (const value of ['designer', ' Designer ', '2', '#2', R2]) {
+          expect(guardCommand(answer('continue', value), c)).toMatchObject({
+            kind: 'confirm',
+            command: { name: 'answer_pending', args: { optionId: 'continue', value: R2 } },
+          });
+        }
+        const s = ctx({
+          pending: styles([
+            { id: 'st-1', name: 'Warm' },
+            { id: 'st-2', name: null },
+          ]),
+        });
+        expect(guardCommand(answer('style', 'warm'), s)).toMatchObject({
+          kind: 'confirm',
+          command: { args: { optionId: 'style', value: 'st-1' } },
+        });
+        expect(guardCommand(answer('style', '2'), s)).toMatchObject({
+          command: { args: { value: 'st-2' } },
+        });
+      });
+
+      it('picks the only resume there is', () => {
+        const c = ctx({ pending: fit([{ id: R1, name: 'Developer' }]) });
+        expect(guardCommand(answer('continue'), c)).toMatchObject({
+          kind: 'confirm',
+          command: { args: { optionId: 'continue', value: R1 } },
+        });
+      });
+
+      it('asks which one when none or several match, by name only', () => {
+        const c = ctx({ pending: fit(two) });
+        for (const value of [undefined, 'Nurse', '3']) {
+          expect(guardCommand(answer('continue', value), c)).toEqual({
+            kind: 'reply',
+            result: 'clarified',
+            reply: {
+              key: 'reply.clarify.choice',
+              params: { options: '["Developer","Designer"]', count: 2 },
+            },
+          });
+        }
+        const same = ctx({
+          pending: fit([
+            { id: R1, name: 'Developer' },
+            { id: R2, name: 'developer' },
+          ]),
+        });
+        expect(guardCommand(answer('continue', 'developer'), same)).toMatchObject({
+          reply: {
+            key: 'reply.clarify.choice',
+            params: { options: '["Developer","developer"]', count: 2 },
+          },
+        });
+        // An unnamed choice is named by its number.
+        const unnamed = ctx({
+          pending: styles([
+            { id: 'a', name: 'Warm' },
+            { id: 'b', name: null },
+          ]),
+        });
+        expect(guardCommand(answer('style', 'cold'), unnamed)).toMatchObject({
+          reply: { params: { options: '["Warm","2"]' } },
+        });
+        expect(REPLY_KEYS).toContain('reply.clarify.choice');
+      });
     });
   });
 });

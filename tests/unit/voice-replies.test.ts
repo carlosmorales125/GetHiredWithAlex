@@ -48,6 +48,20 @@ describe('replyText', () => {
       'en',
     ).replace(/[\u2068\u2069]/g, '');
 
+  it('reads a value back with its placeholders in words, never braces', () => {
+    const text = say('readBack.value', { value: 'call {{dictated.1}} or {{phone.primary}}' });
+    expect(text).toBe(
+      'Answer the question on the form with: call (what you typed) or (from Your details). Go ahead?',
+    );
+    expect(text).not.toContain('{{');
+  });
+
+  it('lists resumes or styles by name', () => {
+    expect(say('reply.clarify.choice', { options: '["Developer","Designer"]', count: 2 })).toBe(
+      'Which one: Developer or Designer? Name it or give its number.',
+    );
+  });
+
   it('names the Submit button in the refusal', () => {
     expect(say('reply.refuse.submit')).toContain('Submit button');
   });

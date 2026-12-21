@@ -82,7 +82,7 @@ const EXPECTED: Record<string, string[]> = {
   review_before_submit: [],
 };
 
-function setup(kind: string, override?: unknown) {
+function setup(kind: string, override?: unknown, resumeName?: (id: string) => string | null) {
   const entry = questions[kind]!;
   let view: RunView | null = {
     id: ID,
@@ -108,6 +108,7 @@ function setup(kind: string, override?: unknown) {
     runs: { list: () => (view ? [view] : []) },
     applications: applications as never,
     apply,
+    ...(resumeName ? { resumeName } : {}),
   });
   return {
     service,
@@ -315,5 +316,60 @@ describe('InterruptService', () => {
     const s = setup('budget');
     s.apply.answer.mockResolvedValueOnce(false);
     expect(await s.service.answer(ID, s.service.pending(ID)!.key, 'stop')).toBe('gone');
+  });
+  it('names the resumes and styles an answer may pick', () => {
+    const OTHER = '33333333-3333-4333-8333-333333333333';
+    const fit = (resumeId: string) => ({
+      resumeId,
+      fit: 'weak',
+      score: 10,
+      requirements: [],
+      transferable: [],
+    });
+    const fits = setup(
+      'fit_check',
+      { kind: 'fit_check', fits: [fit(RESUME_ID), fit(OTHER)] },
+      (id) => (id === RESUME_ID ? 'Developer' : null),
+    ).service.pending(ID)!;
+    expect(fits.options.find((o) => o.id === 'continue')!.choices).toEqual([
+      { id: RESUME_ID, name: 'Developer' },
+      { id: OTHER, name: null },
+    ]);
+    expect(fits.options.find((o) => o.id === 'decline')!.choices).toBeUndefined();
+    const style = {
+      tone: 'warm',
+      opening: 'story',
+      body: 'story',
+      paragraphs: 3,
+      words: 200,
+      sentenceWords: 15,
+      greeting: '',
+      signOff: '',
+      phrases: [],
+    };
+    const styles = setup('choose_letter_style', {
+      kind: 'choose_letter_style',
+      styles: [
+        { id: 's1', name: 'Warm', style },
+        { id: 's2', name: null, style },
+      ],
+      suggested: null,
+    }).service.pending(ID)!;
+    expect(styles.options[0]!.choices).toEqual([
+      { id: 's1', name: 'Warm' },
+      { id: 's2', name: null },
+    ]);
+  });
+
+  it('marks a question about demographics, pay or work permits as sensitive', () => {
+    const question = (canSave: boolean) => ({
+      kind: 'ask_person',
+      field: { label: 'Gender', type: 'select', options: [] },
+      reason: 'missing',
+      canSave,
+    });
+    expect(setup('ask_person', question(false)).service.pending(ID)!.sensitive).toBe(true);
+    expect(setup('ask_person', question(true)).service.pending(ID)!.sensitive).toBeFalsy();
+    expect(setup('fit_check').service.pending(ID)!.sensitive).toBeFalsy();
   });
 });

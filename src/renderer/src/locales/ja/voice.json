@@ -79,7 +79,8 @@
   },
   "readBack": {
     "approve": "履歴書とカバーレターを承認しますか？承認後、Alex がファイルとして保存します。",
-    "option": "{kind}: {option}。進めますか？"
+    "option": "{kind}: {option}。進めますか？",
+    "value": "フォームの質問への回答: {value}。進めますか？"
   },
   "reply": {
     "refuse": {
@@ -92,6 +93,7 @@
       "unsure": "ご依頼の意味がよくわかりませんでした。別の言い方で伝えてもらえますか？",
       "nothingPending": "今は回答待ちの質問はありません。",
       "options": "どれにしますか: {options}？",
+      "choice": "どれにしますか: {options}？名前か番号で指定してください。",
       "value": "答えは何にしますか？ 答えも一緒に書いてください。",
       "application": "どの応募ですか？ 会社名を教えてください。",
       "whichApplication": "どの求人ですか: {options}？",
@@ -147,5 +149,9 @@
     "stopListening": "音声モードをオフにしました。",
     "ignored": "わかりました。今のは聞き流します。",
     "busy": "前の依頼をまだ処理中です。少ししてからもう一度どうぞ。"
+  },
+  "placeholder": {
+    "dictated": "（入力した内容）",
+    "known": "（あなたの情報から）"
   }
 }

@@ -87,6 +87,25 @@ const reviewPending = (): Context['pending'] =>
     },
   }) as unknown as Context['pending'];
 
+const asked = (sensitive = false): Context['pending'] =>
+  ({
+    applicationId: APP,
+    graph: 'apply',
+    kind: 'ask_person',
+    key: 'k2',
+    options: [
+      { id: 'answer', label: 'interrupts.ask_person.answer', needsValue: 'text' },
+      { id: 'skip', label: 'interrupts.ask_person.skip' },
+    ],
+    ...(sensitive ? { sensitive: true } : {}),
+    question: {
+      kind: 'ask_person',
+      field: { label: 'Expected salary', type: 'text' },
+      reason: 'missing',
+      canSave: !sensitive,
+    },
+  }) as unknown as Context['pending'];
+
 /**
  * Like `Model.ask`: each answer is checked against the schema, and a bad one is asked for once
  * more; a second bad one is `bad_answer`.
@@ -215,7 +234,7 @@ describe('the command graph', () => {
     const input = requests[0]!.input as { request: string; screen: string };
     expect(input.request).toMatch(/^<request>\n[\s\S]*hold the queue[\s\S]*\n<\/request>$/);
     expect(input.screen).toMatch(/^<screen>\n[\s\S]*"jobs"[\s\S]*\n<\/screen>$/);
-    expect(requests[0]!.prompt.version).toBe('interpret-command.v1');
+    expect(requests[0]!.prompt.version).toBe('interpret-command.v2');
     expect(run.calls.map((call) => call.command)).toEqual([{ name: 'pause_queue', args: {} }]);
     expect(result()).toMatchObject({ result: 'done' });
   });
@@ -409,7 +428,9 @@ describe('the command graph', () => {
     const run = lane({ model });
     await run.start(`use ${phone} for the phone, not ${email}`, {
       known: [{ key: 'email.primary', value: email }],
+      context: context({ applicationId: APP, pending: asked() }),
     });
+    await run.reply({ confirm: true });
     const sent = JSON.stringify(requests[0]!.input);
     expect(sent).not.toContain(phone);
     expect(sent).not.toContain(email);
@@ -502,7 +523,10 @@ describe('the command graph', () => {
         return Promise.resolve({ result: 'done' });
       },
     });
-    await run.start('use 555 123 4567');
+    await run.start('use 555 123 4567', {
+      context: context({ applicationId: APP, pending: asked() }),
+    });
+    await run.reply({ confirm: true });
     expect(last()).toMatchObject({ type: 'harness:error' });
     await run.resume();
     expect(run.calls.map((call) => call.held)).toEqual([
@@ -548,5 +572,101 @@ describe('the command graph', () => {
       expect(GRAPH_REPLY_KEYS).toContain(key);
     }
     for (const key of REPLY_KEYS) expect(GRAPH_REPLY_KEYS).toContain(key);
+  });
+  describe('answers that fill a field or pick a resume', () => {
+    it('refuses a value for a demographic question, and runs nothing', async () => {
+      const { model } = strictModel([answer({ name: 'provide_value', args: { value: 'female' } })]);
+      const run = lane({ model });
+      await run.start('put female', {
+        context: context({ applicationId: APP, pending: asked(true) }),
+      });
+      expect(run.calls).toEqual([]);
+      expect(result()).toMatchObject({
+        result: 'refused',
+        reply: { key: 'reply.refuse.not_allowed' },
+      });
+    });
+
+    it('reads the value back, placeholder kept, and answers only after a yes', async () => {
+      const { model } = strictModel([
+        answer({ name: 'provide_value', args: { value: '{{dictated.1}}' } }),
+      ]);
+      const run = lane({ model });
+      await run.start('make it $85,000 a year', {
+        context: context({ applicationId: APP, pending: asked(false) }),
+      });
+      expect(run.calls).toEqual([]);
+      const asking = last();
+      expect(asking.type).toBe('harness:interrupt');
+      expect(JSON.stringify(asking)).not.toContain('85,000');
+      expect(asking.type === 'harness:interrupt' && asking.payload.question).toEqual({
+        kind: 'confirm_command',
+        readBack: { key: 'readBack.value', params: { value: '{{dictated.1}}' } },
+      });
+      await run.reply({ confirm: true });
+      expect(run.calls).toEqual([
+        {
+          runId,
+          command: { name: 'provide_value', args: { value: '{{dictated.1}}' } },
+          held: { '{{dictated.1}}': '85,000' },
+        },
+      ]);
+      expect(result()).toMatchObject({ result: 'done' });
+    });
+
+    it('never fills a value the model wrote instead of the words typed', async () => {
+      const { model } = strictModel([
+        answer({ name: 'provide_value', args: { value: 'ninety thousand' } }),
+      ]);
+      const run = lane({ model });
+      await run.start('make it as high as you can', {
+        context: context({ applicationId: APP, pending: asked(false) }),
+      });
+      expect(run.calls).toEqual([]);
+      expect(result()).toMatchObject({
+        result: 'clarified',
+        reply: { key: 'reply.clarify.value' },
+      });
+    });
+
+    it('shows the model resume names only, and turns the name into its id', async () => {
+      const R1 = '22222222-2222-4222-8222-222222222222';
+      const R2 = '33333333-3333-4333-8333-333333333333';
+      const fit = {
+        applicationId: APP,
+        graph: 'application',
+        kind: 'fit_check',
+        key: 'k3',
+        options: [
+          {
+            id: 'continue',
+            label: 'interrupts.fit_check.continue',
+            needsValue: 'resume',
+            choices: [
+              { id: R1, name: 'Developer' },
+              { id: R2, name: 'Designer' },
+            ],
+          },
+          { id: 'decline', label: 'interrupts.fit_check.decline' },
+        ],
+        question: { kind: 'fit_check', fits: [] },
+      } as unknown as Context['pending'];
+      const { model, requests } = strictModel([
+        answer({ name: 'answer_pending', args: { optionId: 'continue', value: 'Designer' } }),
+      ]);
+      const run = lane({ model });
+      await run.start('go on with the designer one', {
+        context: context({ applicationId: APP, pending: fit }),
+      });
+      const { screen } = requests[0]!.input as { screen: string };
+      expect(screen).toContain('"Designer"');
+      expect(screen).toContain('"Developer"');
+      expect(screen).not.toContain(R1);
+      expect(screen).not.toContain(R2);
+      await run.reply({ confirm: true });
+      expect(run.calls.map((call) => call.command)).toEqual([
+        { name: 'answer_pending', args: { optionId: 'continue', value: R2 } },
+      ]);
+    });
   });
 });

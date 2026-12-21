@@ -140,7 +140,8 @@ test('answers the question Alex waits on, after a yes', async ({ launch }) => {
   const [resume] = await page.evaluate(() => window.api.resumes.list());
   commandAnswers.push(
     JSON.stringify({
-      command: { name: 'answer_pending', args: { optionId: 'continue', value: resume!.id } },
+      // The model sees resume names only; the guard turns the name into its id.
+      command: { name: 'answer_pending', args: { optionId: 'continue', value: resume!.name } },
       confidence: 0.9,
     }),
     JSON.stringify({

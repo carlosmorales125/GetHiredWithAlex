@@ -8,6 +8,10 @@ const optionSchema = z.strictObject({
   id: z.string().max(100),
   label: z.string().max(200),
   needsValue: z.enum(['text', 'resume', 'style']).optional(),
+  choices: z
+    .array(z.strictObject({ id: z.string().max(100), name: z.string().max(200).nullable() }))
+    .max(50)
+    .optional(),
 });
 
 const pendingSchema = z.strictObject({
@@ -16,6 +20,7 @@ const pendingSchema = z.strictObject({
   kind: z.string().max(100),
   key: z.string().max(100),
   options: z.array(optionSchema).max(20),
+  sensitive: z.boolean().optional(),
   question: z.union([applicationQuestionSchema, applyQuestionSchema]),
 });
 

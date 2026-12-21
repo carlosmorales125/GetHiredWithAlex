@@ -86,6 +86,13 @@ export function replyText(
           : typeof value === 'number'
             ? new Intl.NumberFormat(language).format(value)
             : isolate(String(value ?? ''));
+  } else if ('value' in given) {
+    // A value read back keeps its placeholders: what they hold never reaches the interface.
+    values.value = isolate(
+      text('value').replace(/\{\{([^{}]+)\}\}/g, (_, name: string) =>
+        t(/^dictated\.\d+$/.test(name) ? 'voice:placeholder.dictated' : 'voice:placeholder.known'),
+      ),
+    );
   }
   return t(key, values);
 }

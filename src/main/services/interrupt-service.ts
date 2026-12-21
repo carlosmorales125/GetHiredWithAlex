@@ -19,6 +19,8 @@ type Options = {
   runs: { list(): RunView[] };
   applications: Pick<ApplicationService, 'answer' | 'documents'>;
   apply: Pick<ApplyService, 'answer'>;
+  /** A resume's name, so a request may pick one by it. */
+  resumeName?: (id: string) => string | null;
 };
 
 const option = (kind: string, id: string, needsValue?: InterruptNeeds): InterruptOption => ({
@@ -31,15 +33,25 @@ const option = (kind: string, id: string, needsValue?: InterruptNeeds): Interrup
  * Never `submitted`, for any kind (voice rule V-1): only the on-screen buttons send an
  * application. `review_drafts` and `review_before_submit` are reviewed on screen.
  */
-function optionsFor(question: PendingInterrupt['question']): InterruptOption[] {
+function optionsFor(
+  question: PendingInterrupt['question'],
+  resumeName: (id: string) => string | null,
+): InterruptOption[] {
   const o = (id: string, needs?: InterruptNeeds) => option(question.kind, id, needs);
   switch (question.kind) {
-    case 'fit_check':
-      return [o('continue', 'resume'), o('reassess'), o('decline')];
+    case 'fit_check': {
+      const choices = question.fits.map(({ resumeId }) => ({
+        id: resumeId,
+        name: resumeName(resumeId),
+      }));
+      return [{ ...o('continue', 'resume'), choices }, o('reassess'), o('decline')];
+    }
     case 'review_documents':
       return [o('approve'), o('rewrite_resume', 'text'), o('rewrite_letter', 'text')];
     case 'choose_letter_style':
-      return [o('style', 'style')];
+      return [
+        { ...o('style', 'style'), choices: question.styles.map(({ id, name }) => ({ id, name })) },
+      ];
     case 'choose_apply_mode':
       return question.agent ? [o('myself'), o('agent')] : [o('myself')];
     case 'download_browser':
@@ -190,7 +202,8 @@ export class InterruptService {
       graph,
       kind: question.kind,
       key: keyOf(question),
-      options: optionsFor(question),
+      options: optionsFor(question, this.options.resumeName ?? (() => null)),
+      ...(question.kind === 'ask_person' && !question.canSave ? { sensitive: true } : {}),
       question,
     };
   }

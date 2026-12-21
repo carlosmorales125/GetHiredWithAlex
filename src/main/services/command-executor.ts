@@ -288,6 +288,14 @@ export class CommandExecutor {
     if (/submit/i.test(optionId)) return ended('refused', 'reply.refuse.submit');
     const { pending } = context;
     if (!pending) return ended('clarified', 'reply.clarify.nothingPending');
+    // Demographic answers, pay and work permits are never filled from a request (rule 4f).
+    if (
+      optionId === 'answer' &&
+      (pending.sensitive ||
+        (pending.question.kind === 'ask_person' && pending.question.canSave === false))
+    ) {
+      return ended('refused', 'reply.refuse.not_allowed');
+    }
     let value: string | undefined;
     if (given !== undefined) {
       const filled = this.fill(given, held);

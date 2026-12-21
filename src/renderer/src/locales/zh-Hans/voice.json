@@ -79,7 +79,8 @@
   },
   "readBack": {
     "approve": "批准你的简历和求职信吗？之后 Alex 会把它们保存为文件。",
-    "option": "{kind}：{option}。要继续吗？"
+    "option": "{kind}：{option}。要继续吗？",
+    "value": "用以下内容回答表单中的问题：{value}。要继续吗？"
   },
   "reply": {
     "refuse": {
@@ -92,6 +93,7 @@
       "unsure": "我不太明白你的意思。能换个说法吗？",
       "nothingPending": "现在没有等待回答的问题。",
       "options": "选哪一个：{options}？",
+      "choice": "选哪一个：{options}？请说出名称或编号。",
       "value": "答案应该是什么？请一并写上。",
       "application": "哪一份申请？请说出公司名称。",
       "whichApplication": "哪个职位：{options}？",
@@ -147,5 +149,9 @@
     "stopListening": "语音模式已关闭。",
     "ignored": "好的，这句我略过。",
     "busy": "我还在处理你的上一个请求。请稍后再问。"
+  },
+  "placeholder": {
+    "dictated": "（你输入的内容）",
+    "known": "（来自你的信息）"
   }
 }

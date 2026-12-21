@@ -101,6 +101,23 @@ describe('the command lane', () => {
     queuePaused: false,
     applications: [],
   });
+  /** A form field Alex asks the person about: a value for it waits for a yes. */
+  const askPerson = {
+    applicationId: APPLICATION,
+    graph: 'apply',
+    kind: 'ask_person',
+    key: 'k',
+    options: [
+      { id: 'answer', label: 'interrupts.ask_person.answer', needsValue: 'text' },
+      { id: 'skip', label: 'interrupts.ask_person.skip' },
+    ],
+    question: {
+      kind: 'ask_person',
+      field: { label: 'Phone', type: 'text' },
+      reason: 'missing',
+      canSave: true,
+    },
+  };
   const commandInput = (text: string, pending: unknown = null) => ({
     text,
     inputKind: 'typed',
@@ -183,8 +200,16 @@ describe('the command lane', () => {
     await harness.handlers['harness:start']({
       runId,
       graph: 'command',
-      input: commandInput('my number is 555 123 4567'),
+      input: commandInput('my number is 555 123 4567', askPerson),
       targets: { voice: target() },
+    });
+    await vi.waitFor(() => expect(endOf(runId)?.type).toBe('harness:interrupt'));
+    events = [];
+    await harness.handlers['harness:answer']({
+      runId,
+      graph: 'command',
+      targets: {},
+      answer: { confirm: true },
     });
     await vi.waitFor(() => expect(endOf(runId)?.type).toBe('harness:done'));
     expect(executed[0]!.held).toEqual({ '{{dictated.1}}': '555 123 4567' });
@@ -236,8 +261,16 @@ describe('the command lane', () => {
     await harness.handlers['harness:start']({
       runId,
       graph: 'command',
-      input: commandInput('my number is 555 123 4567'),
+      input: commandInput('my number is 555 123 4567', askPerson),
       targets: { voice: target() },
+    });
+    await vi.waitFor(() => expect(endOf(runId)?.type).toBe('harness:interrupt'));
+    events = [];
+    await harness.handlers['harness:answer']({
+      runId,
+      graph: 'command',
+      targets: {},
+      answer: { confirm: true },
     });
     await vi.waitFor(() => expect(endOf(runId)?.type).toBe('harness:error'));
     expect(harness.heldValues(runId)).toEqual({ '{{dictated.1}}': '555 123 4567' });

@@ -1,5 +1,6 @@
 import type { CommandContext } from '@shared/command-context';
 import { AVAILABLE_IN_V1, type Command } from '@shared/commands';
+import type { InterruptChoice, InterruptOption } from '@shared/interrupts';
 import type { GuardResult, Reply } from '@shared/replies';
 
 /** Below this the model's own confidence isn't enough to act on. */
@@ -14,6 +15,7 @@ export const REPLY_KEYS = [
   'reply.clarify.unsure',
   'reply.clarify.nothingPending',
   'reply.clarify.options',
+  'reply.clarify.choice',
   'reply.clarify.value',
   'reply.clarify.application',
   'reply.clarify.whichApplication',
@@ -25,6 +27,7 @@ export const REPLY_KEYS = [
   'reply.already.running',
   'readBack.approve',
   'readBack.option',
+  'readBack.value',
 ] as const;
 
 /** A list in a reply's params is a JSON array of strings, since names may hold any character. */
@@ -41,7 +44,6 @@ const clarified = (r: Reply): GuardResult => ({ kind: 'reply', reply: r, result:
  * agent, download, or rewrite documents.
  */
 const HARMLESS: ReadonlySet<string> = new Set([
-  'fit_check:decline',
   'choose_apply_mode:myself',
   'download_browser:myself',
   'ask_person:skip',
@@ -55,9 +57,62 @@ const HARMLESS: ReadonlySet<string> = new Set([
   'takeover:continue',
 ]);
 
+/** Folded for comparing what the person said: case, accents' forms and spacing aside. */
+const fold = (text: string) =>
+  text.normalize('NFKC').toLocaleLowerCase().replace(/\s+/g, ' ').trim();
+
+/**
+ * A value that fills a field (`provide_value`, or the `answer` to `ask_person`). Never for a
+ * demographic question, pay or work permits (rule 4f): those stay clicks. Otherwise only the
+ * person's own words, as the request has them (placeholders and all), and only after a yes with
+ * the value read back.
+ */
+function guardFieldValue(
+  command: Command,
+  value: string,
+  context: CommandContext,
+  request: string | undefined,
+): GuardResult {
+  const { pending } = context;
+  if (pending?.kind !== 'ask_person') return clarified(reply('reply.clarify.nothingPending'));
+  if (pending.sensitive) {
+    return { kind: 'reply', reply: reply('reply.refuse.not_allowed'), result: 'refused' };
+  }
+  const own = fold(value.replace(/[.!?]+$/, ''));
+  if (request !== undefined && (!own || !fold(request).includes(own))) {
+    return clarified(reply('reply.clarify.value'));
+  }
+  return { kind: 'confirm', command, readBack: reply('readBack.value', { value }) };
+}
+
+/** The names of an option's choices; one without a name goes by its number. */
+const choiceNames = (choices: InterruptChoice[]) =>
+  choices.map((choice, at) => choice.name ?? String(at + 1));
+
+/**
+ * The resume or style an answer names, as its id: the id itself, its name (one match only) or its
+ * number in the list. With one resume to pick and none named, that one. Null when none or several.
+ */
+function choose(option: InterruptOption, value: string | undefined): string | null {
+  const choices = option.choices ?? [];
+  if (value === undefined) {
+    const [only] = choices;
+    return option.needsValue === 'resume' && choices.length === 1 && only ? only.id : null;
+  }
+  const exact = choices.find((choice) => choice.id === value);
+  if (exact) return exact.id;
+  const wanted = fold(value);
+  const named = choices.filter((choice) => choice.name !== null && fold(choice.name) === wanted);
+  if (named.length > 0) return named.length === 1 ? named[0]!.id : null;
+  const number = /^#?(\d{1,2})$/.exec(wanted);
+  const at = number ? Number(number[1]) - 1 : -1;
+  return choices[at]?.id ?? null;
+}
+
 function guardAnswer(
   command: Extract<Command, { name: 'answer_pending' }>,
   context: CommandContext,
+  request: string | undefined,
 ): GuardResult {
   // No question offers to send an application. An answer naming one is a request to send it.
   if (/submit/i.test(command.args.optionId)) {
@@ -69,7 +124,23 @@ function guardAnswer(
   if (!option) {
     return clarified(optionsReply(pending.options));
   }
+  if (option.choices) {
+    const id = choose(option, command.args.value);
+    if (id === null) {
+      const names = choiceNames(option.choices);
+      const wanted = command.args.value === undefined ? '' : fold(command.args.value);
+      const same = option.choices.filter((c) => c.name !== null && fold(c.name) === wanted);
+      const listed = same.length > 1 ? choiceNames(same) : names;
+      return clarified(
+        reply('reply.clarify.choice', { options: JSON.stringify(listed), count: listed.length }),
+      );
+    }
+    command = { name: 'answer_pending', args: { optionId: option.id, value: id } };
+  }
   if (option.needsValue && !command.args.value) return clarified(reply('reply.clarify.value'));
+  if (pending.kind === 'ask_person' && option.id === 'answer' && command.args.value) {
+    return guardFieldValue(command, command.args.value, context, request);
+  }
   if (!HARMLESS.has(`${pending.kind}:${option.id}`)) {
     const readBack =
       option.id === 'approve'
@@ -129,12 +200,15 @@ const CLARIFY_KEYS = {
 
 /**
  * The code check every parsed command passes before it runs. Order: refuse (never runs), not yet,
- * confidence, then each command's own rules. Pure: it only reads the command and the context.
+ * confidence, then each command's own rules. Pure: it only reads the command, the context and the
+ * request as a model read it (redacted), which a value that fills a field must come from.
+ * Main runs it again before it acts.
  */
 export function guardCommand(
   command: Command,
   context: CommandContext,
   confidence = 1,
+  request?: string,
 ): GuardResult {
   if (command.name === 'refuse') {
     return {
@@ -150,7 +224,10 @@ export function guardCommand(
   if (notYet) return { kind: 'reply', reply: reply('reply.notYet'), result: 'not_yet' };
   if (confidence < MIN_CONFIDENCE) return clarified(reply('reply.clarify.unsure'));
 
-  if (command.name === 'answer_pending') return guardAnswer(command, context);
+  if (command.name === 'answer_pending') return guardAnswer(command, context, request);
+  if (command.name === 'provide_value') {
+    return guardFieldValue(command, command.args.value, context, request);
+  }
   if (command.name === 'open_application') return guardOpen(command, context);
   if (command.name === 'pause_queue') {
     return context.queuePaused

@@ -512,7 +512,12 @@ async function start(environment: Environment): Promise<void> {
     },
   });
   // The one interrupt API; the command graph (voice V1) is its first user, so no IPC yet.
-  const interrupts = new InterruptService({ runs, applications, apply });
+  const interrupts = new InterruptService({
+    runs,
+    applications,
+    apply,
+    resumeName: (id) => resumes.list().find((resume) => resume.id === id)?.name ?? null,
+  });
   queue = new QueueService({
     runs,
     jobs,

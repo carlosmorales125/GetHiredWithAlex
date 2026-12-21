@@ -396,6 +396,30 @@ describe('the command executor', () => {
       expect(done.reply?.key).toBe('reply.clarify.nothingPending');
     });
 
+    it('never answers a demographic question, pay or a work permit', async () => {
+      const sensitive: PendingInterrupt = {
+        ...ask,
+        question: {
+          kind: 'ask_person',
+          field: { label: 'Gender', type: 'select' },
+          reason: 'missing',
+          canSave: false,
+        },
+      };
+      for (const command of [
+        { name: 'provide_value' as const, args: { value: 'female' } },
+        { name: 'answer_pending' as const, args: { optionId: 'answer', value: 'female' } },
+      ]) {
+        const { run, fakes } = setup();
+        const done = await run(command, contextOf({ pending: sensitive }));
+        expect(fakes.answer).not.toHaveBeenCalled();
+        expect(done).toEqual({
+          result: 'refused',
+          reply: { key: 'reply.refuse.not_allowed', params: {} },
+        });
+      }
+    });
+
     it('says the question moved on when it changed', async () => {
       const { run, fakes } = setup();
       fakes.answer.mockResolvedValueOnce('changed');

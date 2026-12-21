@@ -79,7 +79,8 @@
   },
   "readBack": {
     "approve": "¿Apruebas tu currículum y tu carta de presentación? Después, Alex los guarda como archivos.",
-    "option": "{kind}: {option}. ¿Sigo?"
+    "option": "{kind}: {option}. ¿Sigo?",
+    "value": "Responder la pregunta del formulario con: {value}. ¿Sigo?"
   },
   "reply": {
     "refuse": {
@@ -92,6 +93,7 @@
       "unsure": "No entendí bien. ¿Puedes decirlo de otra forma?",
       "nothingPending": "Ahora mismo no hay nada esperando respuesta.",
       "options": "¿Cuál: {options}?",
+      "choice": "¿Cuál: {options}? Di su nombre o su número.",
       "value": "¿Cuál debe ser la respuesta? Inclúyela, por favor.",
       "application": "¿Qué solicitud? Di el nombre de la empresa.",
       "whichApplication": "¿Qué empleo: {options}?",
@@ -147,5 +149,9 @@
     "stopListening": "El modo de voz está desactivado.",
     "ignored": "De acuerdo, lo dejo pasar.",
     "busy": "Sigo con tu última petición. Vuelve a preguntar en un momento."
+  },
+  "placeholder": {
+    "dictated": "(lo que escribiste)",
+    "known": "(de Tus datos)"
   }
 }

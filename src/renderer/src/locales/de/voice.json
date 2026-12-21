@@ -79,7 +79,8 @@
   },
   "readBack": {
     "approve": "Lebenslauf und Anschreiben freigeben? Alex speichert sie dann als Dateien.",
-    "option": "{kind}: {option}. Soll es weitergehen?"
+    "option": "{kind}: {option}. Soll es weitergehen?",
+    "value": "Die Frage im Formular beantworten mit: {value}. Soll es weitergehen?"
   },
   "reply": {
     "refuse": {
@@ -92,6 +93,7 @@
       "unsure": "Das habe ich nicht ganz verstanden. Können Sie es anders sagen?",
       "nothingPending": "Gerade wartet keine Frage auf eine Antwort.",
       "options": "Welche: {options}?",
+      "choice": "Welche: {options}? Nennen Sie den Namen oder die Nummer.",
       "value": "Wie soll die Antwort lauten? Bitte nennen Sie sie mit.",
       "application": "Welche Bewerbung? Nennen Sie das Unternehmen.",
       "whichApplication": "Welcher Job: {options}?",
@@ -147,5 +149,9 @@
     "stopListening": "Der Sprachmodus ist aus.",
     "ignored": "Okay, das lasse ich.",
     "busy": "Ich arbeite noch an Ihrer letzten Anfrage. Fragen Sie gleich noch einmal."
+  },
+  "placeholder": {
+    "dictated": "(was Sie eingegeben haben)",
+    "known": "(aus Ihren Angaben)"
   }
 }

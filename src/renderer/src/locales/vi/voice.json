@@ -79,7 +79,8 @@
   },
   "readBack": {
     "approve": "Duyệt CV và thư xin việc của bạn? Sau đó Alex sẽ lưu chúng thành tệp.",
-    "option": "{kind}: {option}. Tiếp tục nhé?"
+    "option": "{kind}: {option}. Tiếp tục nhé?",
+    "value": "Trả lời câu hỏi trên biểu mẫu bằng: {value}. Tiếp tục nhé?"
   },
   "reply": {
     "refuse": {
@@ -92,6 +93,7 @@
       "unsure": "Tôi chưa hiểu rõ ý bạn. Bạn có thể nói cách khác không?",
       "nothingPending": "Hiện không có câu hỏi nào đang chờ trả lời.",
       "options": "Lựa chọn nào: {options}?",
+      "choice": "Lựa chọn nào: {options}? Hãy nói tên hoặc số thứ tự.",
       "value": "Câu trả lời là gì? Vui lòng ghi kèm.",
       "application": "Hồ sơ ứng tuyển nào? Hãy nêu tên công ty.",
       "whichApplication": "Việc làm nào: {options}?",
@@ -147,5 +149,9 @@
     "stopListening": "Chế độ giọng nói đã tắt.",
     "ignored": "Được, tôi sẽ bỏ qua.",
     "busy": "Tôi vẫn đang xử lý yêu cầu trước của bạn. Hãy hỏi lại sau giây lát."
+  },
+  "placeholder": {
+    "dictated": "(nội dung bạn đã nhập)",
+    "known": "(từ Thông tin của bạn)"
   }
 }

@@ -79,7 +79,8 @@
   },
   "readBack": {
     "approve": "Aprovar o currículo e a carta de apresentação? Depois, o Alex guarda-os como ficheiros.",
-    "option": "{kind}: {option}. Avançar?"
+    "option": "{kind}: {option}. Avançar?",
+    "value": "Responder à pergunta do formulário com: {value}. Avançar?"
   },
   "reply": {
     "refuse": {
@@ -92,6 +93,7 @@
       "unsure": "Não percebi bem. Pode dizê-lo de outra forma?",
       "nothingPending": "De momento, nenhuma pergunta aguarda resposta.",
       "options": "Qual: {options}?",
+      "choice": "Qual: {options}? Indique o nome ou o número.",
       "value": "Qual deve ser a resposta? Inclua-a, por favor.",
       "application": "Que candidatura? Indique o nome da empresa.",
       "whichApplication": "Que emprego: {options}?",
@@ -147,5 +149,9 @@
     "stopListening": "O modo de voz está desligado.",
     "ignored": "Está bem, deixo isso de lado.",
     "busy": "Ainda estou a tratar do seu último pedido. Volte a perguntar daqui a pouco."
+  },
+  "placeholder": {
+    "dictated": "(o que escreveu)",
+    "known": "(dos seus dados)"
   }
 }

@@ -1556,6 +1556,7 @@
     "voice:waiting.some": "50a6785beb",
     "voice:readBack.approve": "7be88b53dc",
     "voice:readBack.option": "c0fa025c47",
+    "voice:readBack.value": "744ba14b77",
     "voice:reply.refuse.submit": "daf135a27e",
     "voice:reply.refuse.not_allowed": "f6a840c088",
     "voice:reply.refuse.unknown": "00d1154c3b",
@@ -1563,6 +1564,7 @@
     "voice:reply.clarify.unsure": "cbe07be9d0",
     "voice:reply.clarify.nothingPending": "7481a7d8cf",
     "voice:reply.clarify.options": "8b18873440",
+    "voice:reply.clarify.choice": "d3e126d647",
     "voice:reply.clarify.value": "c083b27bd5",
     "voice:reply.clarify.application": "1d036b910b",
     "voice:reply.clarify.whichApplication": "99d83951d8",
@@ -1598,7 +1600,9 @@
     "voice:reply.help": "073939d8dd",
     "voice:reply.stopListening": "6514b66671",
     "voice:reply.ignored": "6c5009b60b",
-    "voice:reply.busy": "8583750fba"
+    "voice:reply.busy": "8583750fba",
+    "voice:placeholder.dictated": "b59783a9cf",
+    "voice:placeholder.known": "a0b4f3bd5b"
   },
   "ar": {
     "about:title": "92b3c6182c",
@@ -3157,6 +3161,7 @@
     "voice:waiting.some": "50a6785beb",
     "voice:readBack.approve": "7be88b53dc",
     "voice:readBack.option": "c0fa025c47",
+    "voice:readBack.value": "744ba14b77",
     "voice:reply.refuse.submit": "daf135a27e",
     "voice:reply.refuse.not_allowed": "f6a840c088",
     "voice:reply.refuse.unknown": "00d1154c3b",
@@ -3164,6 +3169,7 @@
     "voice:reply.clarify.unsure": "cbe07be9d0",
     "voice:reply.clarify.nothingPending": "7481a7d8cf",
     "voice:reply.clarify.options": "8b18873440",
+    "voice:reply.clarify.choice": "d3e126d647",
     "voice:reply.clarify.value": "c083b27bd5",
     "voice:reply.clarify.application": "1d036b910b",
     "voice:reply.clarify.whichApplication": "99d83951d8",
@@ -3199,7 +3205,9 @@
     "voice:reply.help": "073939d8dd",
     "voice:reply.stopListening": "6514b66671",
     "voice:reply.ignored": "6c5009b60b",
-    "voice:reply.busy": "8583750fba"
+    "voice:reply.busy": "8583750fba",
+    "voice:placeholder.dictated": "b59783a9cf",
+    "voice:placeholder.known": "a0b4f3bd5b"
   },
   "es": {
     "about:title": "92b3c6182c",
@@ -4758,6 +4766,7 @@
     "voice:waiting.some": "50a6785beb",
     "voice:readBack.approve": "7be88b53dc",
     "voice:readBack.option": "c0fa025c47",
+    "voice:readBack.value": "744ba14b77",
     "voice:reply.refuse.submit": "daf135a27e",
     "voice:reply.refuse.not_allowed": "f6a840c088",
     "voice:reply.refuse.unknown": "00d1154c3b",
@@ -4765,6 +4774,7 @@
     "voice:reply.clarify.unsure": "cbe07be9d0",
     "voice:reply.clarify.nothingPending": "7481a7d8cf",
     "voice:reply.clarify.options": "8b18873440",
+    "voice:reply.clarify.choice": "d3e126d647",
     "voice:reply.clarify.value": "c083b27bd5",
     "voice:reply.clarify.application": "1d036b910b",
     "voice:reply.clarify.whichApplication": "99d83951d8",
@@ -4800,7 +4810,9 @@
     "voice:reply.help": "073939d8dd",
     "voice:reply.stopListening": "6514b66671",
     "voice:reply.ignored": "6c5009b60b",
-    "voice:reply.busy": "8583750fba"
+    "voice:reply.busy": "8583750fba",
+    "voice:placeholder.dictated": "b59783a9cf",
+    "voice:placeholder.known": "a0b4f3bd5b"
   },
   "fr": {
     "about:title": "92b3c6182c",
@@ -6359,6 +6371,7 @@
     "voice:waiting.some": "50a6785beb",
     "voice:readBack.approve": "7be88b53dc",
     "voice:readBack.option": "c0fa025c47",
+    "voice:readBack.value": "744ba14b77",
     "voice:reply.refuse.submit": "daf135a27e",
     "voice:reply.refuse.not_allowed": "f6a840c088",
     "voice:reply.refuse.unknown": "00d1154c3b",
@@ -6366,6 +6379,7 @@
     "voice:reply.clarify.unsure": "cbe07be9d0",
     "voice:reply.clarify.nothingPending": "7481a7d8cf",
     "voice:reply.clarify.options": "8b18873440",
+    "voice:reply.clarify.choice": "d3e126d647",
     "voice:reply.clarify.value": "c083b27bd5",
     "voice:reply.clarify.application": "1d036b910b",
     "voice:reply.clarify.whichApplication": "99d83951d8",
@@ -6401,7 +6415,9 @@
     "voice:reply.help": "073939d8dd",
     "voice:reply.stopListening": "6514b66671",
     "voice:reply.ignored": "6c5009b60b",
-    "voice:reply.busy": "8583750fba"
+    "voice:reply.busy": "8583750fba",
+    "voice:placeholder.dictated": "b59783a9cf",
+    "voice:placeholder.known": "a0b4f3bd5b"
   },
   "pt-BR": {
     "about:title": "92b3c6182c",
@@ -7960,6 +7976,7 @@
     "voice:waiting.some": "50a6785beb",
     "voice:readBack.approve": "7be88b53dc",
     "voice:readBack.option": "c0fa025c47",
+    "voice:readBack.value": "744ba14b77",
     "voice:reply.refuse.submit": "daf135a27e",
     "voice:reply.refuse.not_allowed": "f6a840c088",
     "voice:reply.refuse.unknown": "00d1154c3b",
@@ -7967,6 +7984,7 @@
     "voice:reply.clarify.unsure": "cbe07be9d0",
     "voice:reply.clarify.nothingPending": "7481a7d8cf",
     "voice:reply.clarify.options": "8b18873440",
+    "voice:reply.clarify.choice": "d3e126d647",
     "voice:reply.clarify.value": "c083b27bd5",
     "voice:reply.clarify.application": "1d036b910b",
     "voice:reply.clarify.whichApplication": "99d83951d8",
@@ -8002,7 +8020,9 @@
     "voice:reply.help": "073939d8dd",
     "voice:reply.stopListening": "6514b66671",
     "voice:reply.ignored": "6c5009b60b",
-    "voice:reply.busy": "8583750fba"
+    "voice:reply.busy": "8583750fba",
+    "voice:placeholder.dictated": "b59783a9cf",
+    "voice:placeholder.known": "a0b4f3bd5b"
   },
   "pt-PT": {
     "about:title": "92b3c6182c",
@@ -9561,6 +9581,7 @@
     "voice:waiting.some": "50a6785beb",
     "voice:readBack.approve": "7be88b53dc",
     "voice:readBack.option": "c0fa025c47",
+    "voice:readBack.value": "744ba14b77",
     "voice:reply.refuse.submit": "daf135a27e",
     "voice:reply.refuse.not_allowed": "f6a840c088",
     "voice:reply.refuse.unknown": "00d1154c3b",
@@ -9568,6 +9589,7 @@
     "voice:reply.clarify.unsure": "cbe07be9d0",
     "voice:reply.clarify.nothingPending": "7481a7d8cf",
     "voice:reply.clarify.options": "8b18873440",
+    "voice:reply.clarify.choice": "d3e126d647",
     "voice:reply.clarify.value": "c083b27bd5",
     "voice:reply.clarify.application": "1d036b910b",
     "voice:reply.clarify.whichApplication": "99d83951d8",
@@ -9603,7 +9625,9 @@
     "voice:reply.help": "073939d8dd",
     "voice:reply.stopListening": "6514b66671",
     "voice:reply.ignored": "6c5009b60b",
-    "voice:reply.busy": "8583750fba"
+    "voice:reply.busy": "8583750fba",
+    "voice:placeholder.dictated": "b59783a9cf",
+    "voice:placeholder.known": "a0b4f3bd5b"
   },
   "ru": {
     "about:title": "92b3c6182c",
@@ -11162,6 +11186,7 @@
     "voice:waiting.some": "50a6785beb",
     "voice:readBack.approve": "7be88b53dc",
     "voice:readBack.option": "c0fa025c47",
+    "voice:readBack.value": "744ba14b77",
     "voice:reply.refuse.submit": "daf135a27e",
     "voice:reply.refuse.not_allowed": "f6a840c088",
     "voice:reply.refuse.unknown": "00d1154c3b",
@@ -11169,6 +11194,7 @@
     "voice:reply.clarify.unsure": "cbe07be9d0",
     "voice:reply.clarify.nothingPending": "7481a7d8cf",
     "voice:reply.clarify.options": "8b18873440",
+    "voice:reply.clarify.choice": "d3e126d647",
     "voice:reply.clarify.value": "c083b27bd5",
     "voice:reply.clarify.application": "1d036b910b",
     "voice:reply.clarify.whichApplication": "99d83951d8",
@@ -11204,7 +11230,9 @@
     "voice:reply.help": "073939d8dd",
     "voice:reply.stopListening": "6514b66671",
     "voice:reply.ignored": "6c5009b60b",
-    "voice:reply.busy": "8583750fba"
+    "voice:reply.busy": "8583750fba",
+    "voice:placeholder.dictated": "b59783a9cf",
+    "voice:placeholder.known": "a0b4f3bd5b"
   },
   "zh-Hans": {
     "about:title": "92b3c6182c",
@@ -12763,6 +12791,7 @@
     "voice:waiting.some": "50a6785beb",
     "voice:readBack.approve": "7be88b53dc",
     "voice:readBack.option": "c0fa025c47",
+    "voice:readBack.value": "744ba14b77",
     "voice:reply.refuse.submit": "daf135a27e",
     "voice:reply.refuse.not_allowed": "f6a840c088",
     "voice:reply.refuse.unknown": "00d1154c3b",
@@ -12770,6 +12799,7 @@
     "voice:reply.clarify.unsure": "cbe07be9d0",
     "voice:reply.clarify.nothingPending": "7481a7d8cf",
     "voice:reply.clarify.options": "8b18873440",
+    "voice:reply.clarify.choice": "d3e126d647",
     "voice:reply.clarify.value": "c083b27bd5",
     "voice:reply.clarify.application": "1d036b910b",
     "voice:reply.clarify.whichApplication": "99d83951d8",
@@ -12805,7 +12835,9 @@
     "voice:reply.help": "073939d8dd",
     "voice:reply.stopListening": "6514b66671",
     "voice:reply.ignored": "6c5009b60b",
-    "voice:reply.busy": "8583750fba"
+    "voice:reply.busy": "8583750fba",
+    "voice:placeholder.dictated": "b59783a9cf",
+    "voice:placeholder.known": "a0b4f3bd5b"
   },
   "ja": {
     "about:title": "92b3c6182c",
@@ -14364,6 +14396,7 @@
     "voice:waiting.some": "50a6785beb",
     "voice:readBack.approve": "7be88b53dc",
     "voice:readBack.option": "c0fa025c47",
+    "voice:readBack.value": "744ba14b77",
     "voice:reply.refuse.submit": "daf135a27e",
     "voice:reply.refuse.not_allowed": "f6a840c088",
     "voice:reply.refuse.unknown": "00d1154c3b",
@@ -14371,6 +14404,7 @@
     "voice:reply.clarify.unsure": "cbe07be9d0",
     "voice:reply.clarify.nothingPending": "7481a7d8cf",
     "voice:reply.clarify.options": "8b18873440",
+    "voice:reply.clarify.choice": "d3e126d647",
     "voice:reply.clarify.value": "c083b27bd5",
     "voice:reply.clarify.application": "1d036b910b",
     "voice:reply.clarify.whichApplication": "99d83951d8",
@@ -14406,7 +14440,9 @@
     "voice:reply.help": "073939d8dd",
     "voice:reply.stopListening": "6514b66671",
     "voice:reply.ignored": "6c5009b60b",
-    "voice:reply.busy": "8583750fba"
+    "voice:reply.busy": "8583750fba",
+    "voice:placeholder.dictated": "b59783a9cf",
+    "voice:placeholder.known": "a0b4f3bd5b"
   },
   "hi": {
     "about:title": "92b3c6182c",
@@ -15965,6 +16001,7 @@
     "voice:waiting.some": "50a6785beb",
     "voice:readBack.approve": "7be88b53dc",
     "voice:readBack.option": "c0fa025c47",
+    "voice:readBack.value": "744ba14b77",
     "voice:reply.refuse.submit": "daf135a27e",
     "voice:reply.refuse.not_allowed": "f6a840c088",
     "voice:reply.refuse.unknown": "00d1154c3b",
@@ -15972,6 +16009,7 @@
     "voice:reply.clarify.unsure": "cbe07be9d0",
     "voice:reply.clarify.nothingPending": "7481a7d8cf",
     "voice:reply.clarify.options": "8b18873440",
+    "voice:reply.clarify.choice": "d3e126d647",
     "voice:reply.clarify.value": "c083b27bd5",
     "voice:reply.clarify.application": "1d036b910b",
     "voice:reply.clarify.whichApplication": "99d83951d8",
@@ -16007,7 +16045,9 @@
     "voice:reply.help": "073939d8dd",
     "voice:reply.stopListening": "6514b66671",
     "voice:reply.ignored": "6c5009b60b",
-    "voice:reply.busy": "8583750fba"
+    "voice:reply.busy": "8583750fba",
+    "voice:placeholder.dictated": "b59783a9cf",
+    "voice:placeholder.known": "a0b4f3bd5b"
   },
   "bn": {
     "about:title": "92b3c6182c",
@@ -17566,6 +17606,7 @@
     "voice:waiting.some": "50a6785beb",
     "voice:readBack.approve": "7be88b53dc",
     "voice:readBack.option": "c0fa025c47",
+    "voice:readBack.value": "744ba14b77",
     "voice:reply.refuse.submit": "daf135a27e",
     "voice:reply.refuse.not_allowed": "f6a840c088",
     "voice:reply.refuse.unknown": "00d1154c3b",
@@ -17573,6 +17614,7 @@
     "voice:reply.clarify.unsure": "cbe07be9d0",
     "voice:reply.clarify.nothingPending": "7481a7d8cf",
     "voice:reply.clarify.options": "8b18873440",
+    "voice:reply.clarify.choice": "d3e126d647",
     "voice:reply.clarify.value": "c083b27bd5",
     "voice:reply.clarify.application": "1d036b910b",
     "voice:reply.clarify.whichApplication": "99d83951d8",
@@ -17608,7 +17650,9 @@
     "voice:reply.help": "073939d8dd",
     "voice:reply.stopListening": "6514b66671",
     "voice:reply.ignored": "6c5009b60b",
-    "voice:reply.busy": "8583750fba"
+    "voice:reply.busy": "8583750fba",
+    "voice:placeholder.dictated": "b59783a9cf",
+    "voice:placeholder.known": "a0b4f3bd5b"
   },
   "ur": {
     "about:title": "92b3c6182c",
@@ -19167,6 +19211,7 @@
     "voice:waiting.some": "50a6785beb",
     "voice:readBack.approve": "7be88b53dc",
     "voice:readBack.option": "c0fa025c47",
+    "voice:readBack.value": "744ba14b77",
     "voice:reply.refuse.submit": "daf135a27e",
     "voice:reply.refuse.not_allowed": "f6a840c088",
     "voice:reply.refuse.unknown": "00d1154c3b",
@@ -19174,6 +19219,7 @@
     "voice:reply.clarify.unsure": "cbe07be9d0",
     "voice:reply.clarify.nothingPending": "7481a7d8cf",
     "voice:reply.clarify.options": "8b18873440",
+    "voice:reply.clarify.choice": "d3e126d647",
     "voice:reply.clarify.value": "c083b27bd5",
     "voice:reply.clarify.application": "1d036b910b",
     "voice:reply.clarify.whichApplication": "99d83951d8",
@@ -19209,7 +19255,9 @@
     "voice:reply.help": "073939d8dd",
     "voice:reply.stopListening": "6514b66671",
     "voice:reply.ignored": "6c5009b60b",
-    "voice:reply.busy": "8583750fba"
+    "voice:reply.busy": "8583750fba",
+    "voice:placeholder.dictated": "b59783a9cf",
+    "voice:placeholder.known": "a0b4f3bd5b"
   },
   "id": {
     "about:title": "92b3c6182c",
@@ -20768,6 +20816,7 @@
     "voice:waiting.some": "50a6785beb",
     "voice:readBack.approve": "7be88b53dc",
     "voice:readBack.option": "c0fa025c47",
+    "voice:readBack.value": "744ba14b77",
     "voice:reply.refuse.submit": "daf135a27e",
     "voice:reply.refuse.not_allowed": "f6a840c088",
     "voice:reply.refuse.unknown": "00d1154c3b",
@@ -20775,6 +20824,7 @@
     "voice:reply.clarify.unsure": "cbe07be9d0",
     "voice:reply.clarify.nothingPending": "7481a7d8cf",
     "voice:reply.clarify.options": "8b18873440",
+    "voice:reply.clarify.choice": "d3e126d647",
     "voice:reply.clarify.value": "c083b27bd5",
     "voice:reply.clarify.application": "1d036b910b",
     "voice:reply.clarify.whichApplication": "99d83951d8",
@@ -20810,7 +20860,9 @@
     "voice:reply.help": "073939d8dd",
     "voice:reply.stopListening": "6514b66671",
     "voice:reply.ignored": "6c5009b60b",
-    "voice:reply.busy": "8583750fba"
+    "voice:reply.busy": "8583750fba",
+    "voice:placeholder.dictated": "b59783a9cf",
+    "voice:placeholder.known": "a0b4f3bd5b"
   },
   "arz": {
     "about:title": "92b3c6182c",
@@ -22369,6 +22421,7 @@
     "voice:waiting.some": "50a6785beb",
     "voice:readBack.approve": "7be88b53dc",
     "voice:readBack.option": "c0fa025c47",
+    "voice:readBack.value": "744ba14b77",
     "voice:reply.refuse.submit": "daf135a27e",
     "voice:reply.refuse.not_allowed": "f6a840c088",
     "voice:reply.refuse.unknown": "00d1154c3b",
@@ -22376,6 +22429,7 @@
     "voice:reply.clarify.unsure": "cbe07be9d0",
     "voice:reply.clarify.nothingPending": "7481a7d8cf",
     "voice:reply.clarify.options": "8b18873440",
+    "voice:reply.clarify.choice": "d3e126d647",
     "voice:reply.clarify.value": "c083b27bd5",
     "voice:reply.clarify.application": "1d036b910b",
     "voice:reply.clarify.whichApplication": "99d83951d8",
@@ -22411,7 +22465,9 @@
     "voice:reply.help": "073939d8dd",
     "voice:reply.stopListening": "6514b66671",
     "voice:reply.ignored": "6c5009b60b",
-    "voice:reply.busy": "8583750fba"
+    "voice:reply.busy": "8583750fba",
+    "voice:placeholder.dictated": "b59783a9cf",
+    "voice:placeholder.known": "a0b4f3bd5b"
   },
   "mr": {
     "about:title": "92b3c6182c",
@@ -23970,6 +24026,7 @@
     "voice:waiting.some": "50a6785beb",
     "voice:readBack.approve": "7be88b53dc",
     "voice:readBack.option": "c0fa025c47",
+    "voice:readBack.value": "744ba14b77",
     "voice:reply.refuse.submit": "daf135a27e",
     "voice:reply.refuse.not_allowed": "f6a840c088",
     "voice:reply.refuse.unknown": "00d1154c3b",
@@ -23977,6 +24034,7 @@
     "voice:reply.clarify.unsure": "cbe07be9d0",
     "voice:reply.clarify.nothingPending": "7481a7d8cf",
     "voice:reply.clarify.options": "8b18873440",
+    "voice:reply.clarify.choice": "d3e126d647",
     "voice:reply.clarify.value": "c083b27bd5",
     "voice:reply.clarify.application": "1d036b910b",
     "voice:reply.clarify.whichApplication": "99d83951d8",
@@ -24012,7 +24070,9 @@
     "voice:reply.help": "073939d8dd",
     "voice:reply.stopListening": "6514b66671",
     "voice:reply.ignored": "6c5009b60b",
-    "voice:reply.busy": "8583750fba"
+    "voice:reply.busy": "8583750fba",
+    "voice:placeholder.dictated": "b59783a9cf",
+    "voice:placeholder.known": "a0b4f3bd5b"
   },
   "vi": {
     "about:title": "92b3c6182c",
@@ -25571,6 +25631,7 @@
     "voice:waiting.some": "50a6785beb",
     "voice:readBack.approve": "7be88b53dc",
     "voice:readBack.option": "c0fa025c47",
+    "voice:readBack.value": "744ba14b77",
     "voice:reply.refuse.submit": "daf135a27e",
     "voice:reply.refuse.not_allowed": "f6a840c088",
     "voice:reply.refuse.unknown": "00d1154c3b",
@@ -25578,6 +25639,7 @@
     "voice:reply.clarify.unsure": "cbe07be9d0",
     "voice:reply.clarify.nothingPending": "7481a7d8cf",
     "voice:reply.clarify.options": "8b18873440",
+    "voice:reply.clarify.choice": "d3e126d647",
     "voice:reply.clarify.value": "c083b27bd5",
     "voice:reply.clarify.application": "1d036b910b",
     "voice:reply.clarify.whichApplication": "99d83951d8",
@@ -25613,7 +25675,9 @@
     "voice:reply.help": "073939d8dd",
     "voice:reply.stopListening": "6514b66671",
     "voice:reply.ignored": "6c5009b60b",
-    "voice:reply.busy": "8583750fba"
+    "voice:reply.busy": "8583750fba",
+    "voice:placeholder.dictated": "b59783a9cf",
+    "voice:placeholder.known": "a0b4f3bd5b"
   },
   "te": {
     "about:title": "92b3c6182c",
@@ -27172,6 +27236,7 @@
     "voice:waiting.some": "50a6785beb",
     "voice:readBack.approve": "7be88b53dc",
     "voice:readBack.option": "c0fa025c47",
+    "voice:readBack.value": "744ba14b77",
     "voice:reply.refuse.submit": "daf135a27e",
     "voice:reply.refuse.not_allowed": "f6a840c088",
     "voice:reply.refuse.unknown": "00d1154c3b",
@@ -27179,6 +27244,7 @@
     "voice:reply.clarify.unsure": "cbe07be9d0",
     "voice:reply.clarify.nothingPending": "7481a7d8cf",
     "voice:reply.clarify.options": "8b18873440",
+    "voice:reply.clarify.choice": "d3e126d647",
     "voice:reply.clarify.value": "c083b27bd5",
     "voice:reply.clarify.application": "1d036b910b",
     "voice:reply.clarify.whichApplication": "99d83951d8",
@@ -27214,6 +27280,8 @@
     "voice:reply.help": "073939d8dd",
     "voice:reply.stopListening": "6514b66671",
     "voice:reply.ignored": "6c5009b60b",
-    "voice:reply.busy": "8583750fba"
+    "voice:reply.busy": "8583750fba",
+    "voice:placeholder.dictated": "b59783a9cf",
+    "voice:placeholder.known": "a0b4f3bd5b"
   }
 }

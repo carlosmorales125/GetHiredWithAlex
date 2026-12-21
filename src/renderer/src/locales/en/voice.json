@@ -79,7 +79,8 @@
   },
   "readBack": {
     "approve": "Approve your resume and cover letter? Alex then saves them as files.",
-    "option": "{kind}: {option}. Go ahead?"
+    "option": "{kind}: {option}. Go ahead?",
+    "value": "Answer the question on the form with: {value}. Go ahead?"
   },
   "reply": {
     "refuse": {
@@ -92,6 +93,7 @@
       "unsure": "I'm not sure what you meant. Could you put it another way?",
       "nothingPending": "Nothing is waiting for an answer right now.",
       "options": "Which one: {options}?",
+      "choice": "Which one: {options}? Name it or give its number.",
       "value": "What should the answer be? Please include it.",
       "application": "Which application? Name the company.",
       "whichApplication": "Which job: {options}?",
@@ -147,5 +149,9 @@
     "stopListening": "Voice mode is off.",
     "ignored": "OK, I'll leave that.",
     "busy": "I'm still working on your last request. Ask again in a moment."
+  },
+  "placeholder": {
+    "dictated": "(what you typed)",
+    "known": "(from Your details)"
   }
 }

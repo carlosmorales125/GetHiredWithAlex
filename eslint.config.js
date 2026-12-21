@@ -30,6 +30,23 @@ export default defineConfig(
       '@typescript-eslint/switch-exhaustiveness-check': 'error',
     },
   },
+  {
+    // Only the browse guard makes a `GuardedCall` (voice rule V-1): a type assertion to it
+    // anywhere else would let an unchecked call reach the browser.
+    files: ['**/*.{ts,tsx}'],
+    ignores: ['src/main/harness/guards/browse.ts', 'src/renderer/**'],
+    rules: {
+      'no-restricted-syntax': [
+        'error',
+        {
+          selector:
+            ':matches(TSAsExpression, TSTypeAssertion) > .typeAnnotation TSTypeReference[typeName.name="GuardedCall"], :matches(TSAsExpression, TSTypeAssertion) > TSTypeReference.typeAnnotation[typeName.name="GuardedCall"]',
+          message:
+            'Only guards/browse.ts makes a GuardedCall: use checkAction, readCall or openCall.',
+        },
+      ],
+    },
+  },
   { files: ['**/*.js', '**/*.mjs'], languageOptions: { globals: globals.node } },
   {
     files: ['src/main/jobs/in-page.js'],

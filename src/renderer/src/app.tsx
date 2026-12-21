@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { ScreenContextProvider } from '@/features/voice/screen-context';
 import { useTranslation } from 'react-i18next';
 import { ApplicationNews } from '@/components/applications/news';
 import { JobNews } from '@/components/jobs/news';
@@ -172,13 +173,15 @@ export function App() {
               <Onboarding step={onboarding} onDone={() => navigate({ screen: 'resumes' })} />
             ) : (
               <NavigateContext value={navigate}>
-                <Current
-                  page={place.page}
-                  takeFocus={place.navigated}
-                  resume={place.resume}
-                  job={place.job}
-                  application={place.application}
-                />
+                <ScreenContextProvider screen={place.screen}>
+                  <Current
+                    page={place.page}
+                    takeFocus={place.navigated}
+                    resume={place.resume}
+                    job={place.job}
+                    application={place.application}
+                  />
+                </ScreenContextProvider>
               </NavigateContext>
             )}
           </ScreenBoundary>

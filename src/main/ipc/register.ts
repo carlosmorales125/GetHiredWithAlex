@@ -15,7 +15,10 @@ export function createIpcRegistrar(
 ) {
   return function handle<C extends IpcChannel>(
     channel: C,
-    handler: (input: IpcInput<C>) => IpcOutput<C> | Promise<IpcOutput<C>>,
+    handler: (
+      input: IpcInput<C>,
+      event: IpcMainInvokeEvent,
+    ) => IpcOutput<C> | Promise<IpcOutput<C>>,
   ): void {
     const contract = ipcContract[channel];
     ipcMain.handle(channel, async (event, rawInput: unknown): Promise<IpcReply> => {
@@ -23,7 +26,7 @@ export function createIpcRegistrar(
       const input = contract.input.safeParse(rawInput);
       if (!input.success) return { ok: false, code: 'invalid' };
       try {
-        const output = contract.output.safeParse(await handler(input.data as IpcInput<C>));
+        const output = contract.output.safeParse(await handler(input.data as IpcInput<C>, event));
         return output.success ? { ok: true, data: output.data } : { ok: false, code: 'invalid' };
       } catch (error) {
         return { ok: false, code: error instanceof RpcError ? error.code : 'failed' };

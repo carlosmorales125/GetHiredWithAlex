@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { screenContextSchema } from './screen-context';
 
 export const voiceOffReasonSchema = z.enum(['user', 'idle', 'sleep', 'lock', 'mic_lost', 'quit']);
 export type VoiceOffReason = z.infer<typeof voiceOffReasonSchema>;
@@ -17,6 +18,8 @@ export type VoiceModeState = z.infer<typeof voiceModeStateSchema>;
 export const voiceIpc = {
   'voice:get': { input: z.void(), output: voiceModeStateSchema },
   /** Only the user's own click, shortcut or setting calls this. */
+  /** What the main window shows; reports from other windows are ignored. */
+  'context:report': { input: screenContextSchema, output: z.void() },
   'voice:set': { input: z.strictObject({ on: z.boolean() }), output: voiceModeStateSchema },
 };
 

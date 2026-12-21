@@ -136,6 +136,7 @@ const api = {
     get: () => invoke('voice:get'),
     set: (on: boolean) => invoke('voice:set', { on }),
     onChanged: subscribe('voice:changed'),
+    reportContext: (input: IpcInput<'context:report'>) => invoke('context:report', input),
   },
   queue: {
     get: () => invoke('queue:get'),

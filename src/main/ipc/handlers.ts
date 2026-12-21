@@ -15,6 +15,8 @@ import type { ApplyService } from '../services/apply-service';
 import type { JobService } from '../services/job-service';
 import type { QueueService } from '../services/queue-service';
 import type { VoiceModeService } from '../voice/voice-mode';
+import { contextReportHandler, type ScreenContextStore } from '../voice/screen-context-store';
+import type { IpcMainInvokeEvent } from 'electron';
 import type { LetterService } from '../services/letter-service';
 import type { ResumeService } from '../services/resume-service';
 import type { RunService } from '../services/run-service';
@@ -52,6 +54,9 @@ export function registerHandlers(
     apply: ApplyService;
     queue: QueueService;
     voice: VoiceModeService;
+    screenContext: ScreenContextStore;
+    /** Whether a request comes from the main window. */
+    isMainWindow: (event: IpcMainInvokeEvent) => boolean;
     updates: UpdateService;
     legal: LegalService;
     email: EmailService;
@@ -161,6 +166,7 @@ export function registerHandlers(
   handle('updates:check', () => services.updates.check());
   handle('updates:install', () => services.updates.install());
   handle('voice:get', () => services.voice.get());
+  handle('context:report', contextReportHandler(services.screenContext, services.isMainWindow));
   handle('voice:set', ({ on }) => services.voice.set(on, 'user'));
   handle('queue:get', () => queue.view());
   handle('queue:pause', () => queue.pause());

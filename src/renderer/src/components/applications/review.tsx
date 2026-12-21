@@ -1,4 +1,5 @@
 import { useMutation } from '@tanstack/react-query';
+import { useReportContext } from '@/features/voice/screen-context';
 import { useId, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
@@ -364,6 +365,15 @@ function Editor({
   const nameOf = useResumeNames();
   const [documents, setDocuments] = useState(start);
   const { resume, letter } = documents;
+  // Which part of the documents has focus, for voice commands: names only, never the text.
+  const [focus, setFocus] = useState<{ document: 'resume' | 'letter'; section: string } | null>(
+    null,
+  );
+  useReportContext({ document: focus?.document ?? null, section: focus?.section ?? null });
+  const focused = (document: 'resume' | 'letter', section: string) => () =>
+    setFocus((now) =>
+      now?.document === document && now.section === section ? now : { document, section },
+    );
   const changeResume = (patch: Partial<TailoredResume>) =>
     setDocuments({ letter, resume: { ...resume, ...patch } });
   const changeLetter = (patch: Partial<Letter>) =>
@@ -415,7 +425,11 @@ function Editor({
           <BaseResume id={review.resumeId} />
           <div className="mt-4">
             <div>
-              <div className="grid gap-3">
+              <div
+                className="grid gap-3"
+                role="presentation"
+                onFocus={focused('resume', 'summary')}
+              >
                 <Field
                   label={t('review.label')}
                   value={resume.label}
@@ -429,13 +443,14 @@ function Editor({
                 />
               </div>
               {SECTIONS.map((section) => (
-                <SectionForm
-                  key={section}
-                  heading="h3"
-                  section={section}
-                  entries={resume[section] as Entry[]}
-                  onChange={(entries) => changeResume({ [section]: entries })}
-                />
+                <div key={section} role="presentation" onFocus={focused('resume', section)}>
+                  <SectionForm
+                    heading="h3"
+                    section={section}
+                    entries={resume[section] as Entry[]}
+                    onChange={(entries) => changeResume({ [section]: entries })}
+                  />
+                </div>
               ))}
             </div>
           </div>
@@ -445,14 +460,22 @@ function Editor({
           <h2 id="letter-title" className="text-2xl font-bold">
             {t('review.letter')}
           </h2>
-          <div className="mt-4 grid max-w-prose gap-3">
+          <div
+            className="mt-4 grid max-w-prose gap-3"
+            role="presentation"
+            onFocus={focused('letter', 'greeting')}
+          >
             <Field
               label={t('review.greeting')}
               value={letter.greeting}
               onChange={(greeting) => changeLetter({ greeting })}
             />
           </div>
-          <div className="max-w-prose">
+          <div
+            className="max-w-prose"
+            role="presentation"
+            onFocus={focused('letter', 'paragraphs')}
+          >
             <Points
               list="letter-paragraphs"
               label={t('review.paragraphs')}
@@ -463,7 +486,11 @@ function Editor({
               onChange={(paragraphs) => changeLetter({ paragraphs })}
             />
           </div>
-          <div className="mt-4 grid max-w-prose gap-3">
+          <div
+            className="mt-4 grid max-w-prose gap-3"
+            role="presentation"
+            onFocus={focused('letter', 'closing')}
+          >
             <Field
               label={t('review.closing')}
               value={letter.closing}

@@ -1,4 +1,5 @@
 import { useMutation } from '@tanstack/react-query';
+import { useReportContext } from '@/features/voice/screen-context';
 import { ChevronLeft } from 'lucide-react';
 import { useId } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -133,6 +134,7 @@ function Body({ application, run }: { application: ApplicationSummary; run: RunV
     asked && question.data.kind === 'choose_letter_style' ? question.data : null;
   const asking = fitQuestion !== null;
   const { fits, resumeId } = application;
+  useReportContext({ applicationId: application.id });
   return (
     <>
       <Progress application={application} run={run} />

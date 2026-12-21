@@ -43,6 +43,7 @@ import { InterruptService } from './services/interrupt-service';
 import { keepsRunningInTray, trayMenuTemplate } from './tray';
 import { QueueService } from './services/queue-service';
 import { VoiceModeService } from './voice/voice-mode';
+import { ScreenContextStore } from './voice/screen-context-store';
 import { RunService } from './services/run-service';
 import { AnswerBankService } from './services/answer-bank-service';
 import { contactFor } from './personal/contact';
@@ -618,6 +619,8 @@ async function start(environment: Environment): Promise<void> {
     apply,
     queue,
     voice,
+    screenContext: new ScreenContextStore(),
+    isMainWindow: (event) => mainWindow !== null && event.sender === mainWindow.webContents,
     updates,
     legal,
     email,

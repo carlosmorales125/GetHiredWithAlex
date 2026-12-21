@@ -5,14 +5,17 @@ import { COMMAND_NAMES, type Command } from '../../src/shared/commands';
 
 const APP = '11111111-1111-4111-8111-111111111111';
 const OTHER = '22222222-2222-4222-8222-222222222222';
-const pending = (options: { id: string; needsValue?: 'text' }[]): CommandContext['pending'] =>
+const pending = (
+  options: { id: string; needsValue?: 'text' }[],
+  kind = 'x',
+): CommandContext['pending'] =>
   ({
     applicationId: APP,
     graph: 'application',
-    kind: 'x',
+    kind,
     key: 'k',
     options: options.map((o) => ({ ...o, label: `interrupts.x.${o.id}` })),
-    question: { kind: 'x' },
+    question: { kind },
   }) as unknown as CommandContext['pending'];
 const ctx = (over: Partial<CommandContext> = {}): CommandContext => ({
   screen: 'home',
@@ -71,10 +74,12 @@ describe('guardCommand', () => {
   });
 
   it('runs an offered option, and asks for a value when it needs one', () => {
-    const c = ctx({ pending: pending([{ id: 'continue' }, { id: 'give', needsValue: 'text' }]) });
-    expect(guardCommand(answer('continue'), c).kind).toBe('run');
+    const c = ctx({
+      pending: pending([{ id: 'stop' }, { id: 'give', needsValue: 'text' }], 'paused'),
+    });
+    expect(guardCommand(answer('stop'), c).kind).toBe('run');
     expect(guardCommand(answer('give'), c)).toMatchObject({ kind: 'reply', result: 'clarified' });
-    expect(guardCommand(answer('give', 'x'), c).kind).toBe('run');
+    expect(guardCommand(answer('give', 'x'), c).kind).toBe('confirm');
   });
 
   it('confirms approve first', () => {
@@ -138,5 +143,120 @@ describe('guardCommand', () => {
         if (s.name === 'refuse') expect(r.kind).toBe('reply');
       }
     expect(COMMAND_NAMES).toContain('refuse');
+  });
+
+  describe('fix round 1', () => {
+    const apps = [
+      { id: OTHER, company: 'Acme', title: 'Dev' },
+      { id: APP, company: 'Zed', title: 'Ops' },
+      { id: '44444444-4444-4444-8444-444444444444', company: 'Zed', title: 'QA' },
+    ];
+    it('resolves a company to its one application id', () => {
+      const r = guardCommand(
+        { name: 'open_application', args: { company: '  acme ' } },
+        ctx({ applications: apps }),
+      );
+      expect(r).toEqual({
+        kind: 'run',
+        command: { name: 'open_application', args: { applicationId: OTHER } },
+      });
+    });
+    it('asks which one when two share a company', () => {
+      const r = guardCommand(
+        { name: 'open_application', args: { company: 'zed' } },
+        ctx({ applications: apps }),
+      );
+      expect(r).toMatchObject({
+        kind: 'reply',
+        result: 'clarified',
+        reply: { key: 'reply.clarify.whichApplication', params: { options: 'Ops|QA', count: 2 } },
+      });
+      expect(REPLY_KEYS).toContain('reply.clarify.whichApplication');
+    });
+    it('clarifies a company with no match, and the id wins over the company', () => {
+      const c = ctx({ applications: apps });
+      expect(guardCommand({ name: 'open_application', args: { company: 'Nope' } }, c).kind).toBe(
+        'reply',
+      );
+      const r = guardCommand(
+        { name: 'open_application', args: { applicationId: OTHER, company: 'Zed' } },
+        c,
+      );
+      expect(r).toMatchObject({ kind: 'run', command: { args: { applicationId: OTHER } } });
+    });
+    it('fills options for clarify option, or uses a separate key', () => {
+      const c = ctx({ pending: pending([{ id: 'a' }, { id: 'b' }]) });
+      expect(guardCommand({ name: 'clarify', args: { missing: 'option' } }, c)).toMatchObject({
+        reply: { key: 'reply.clarify.options', params: { options: 'a|b', count: 2 } },
+      });
+      expect(guardCommand({ name: 'clarify', args: { missing: 'option' } }, ctx())).toMatchObject({
+        reply: { key: 'reply.clarify.nothingPending' },
+      });
+    });
+    it('maps every clarify missing value', () => {
+      const keys = {
+        document: 'reply.clarify.document',
+        section: 'reply.clarify.section',
+        field: 'reply.clarify.field',
+        value: 'reply.clarify.value',
+        other: 'reply.clarify.other',
+      } as const;
+      for (const [missing, key] of Object.entries(keys)) {
+        const r = guardCommand({ name: 'clarify', args: { missing } as never }, ctx());
+        expect(r).toMatchObject({ result: 'clarified', reply: { key } });
+      }
+    });
+    it('answers not yet for voice settings and unlisted commands at full confidence', () => {
+      for (const c of [
+        { name: 'set_setting', args: { setting: 'voice_speed', value: 1 } },
+        { name: 'set_setting', args: { setting: 'voice_replies', value: true } },
+        { name: 'edit_document', args: { instruction: 'x' } },
+      ] as Command[]) {
+        expect(guardCommand(c, ctx(), 1)).toMatchObject({ result: 'not_yet' });
+      }
+      expect(
+        guardCommand({ name: 'set_setting', args: { setting: 'theme', value: 'dark' } }, ctx())
+          .kind,
+      ).toBe('run');
+    });
+  });
+
+  describe('deny by default', () => {
+    const on = (kind: string, id: string) =>
+      guardCommand(answer(id), ctx({ pending: pending([{ id }], kind) }));
+    it('confirms answers that spend, start the agent, download or rewrite', () => {
+      for (const [kind, id] of [
+        ['budget', 'continue'],
+        ['choose_apply_mode', 'agent'],
+        ['download_browser', 'download'],
+        ['review_documents', 'rewrite_resume'],
+        ['fit_check', 'continue'],
+        ['budget', 'brand_new_option'],
+      ]) {
+        expect(on(kind!, id!)).toMatchObject({
+          kind: 'confirm',
+          readBack: { key: 'readBack.option', params: { kind, option: id } },
+        });
+      }
+      expect(REPLY_KEYS).toContain('readBack.option');
+    });
+    it('runs the harmless ones', () => {
+      for (const [kind, id] of [
+        ['paused', 'continue'],
+        ['await_directive', 'continue'],
+        ['takeover', 'continue'],
+        ['budget', 'stop'],
+        ['paused', 'stop'],
+        ['takeover', 'stop'],
+        ['await_directive', 'stop'],
+        ['ask_person', 'skip'],
+        ['await_manual_outcome', 'not_now'],
+        ['choose_apply_mode', 'myself'],
+        ['download_browser', 'myself'],
+        ['fit_check', 'decline'],
+      ]) {
+        expect(on(kind!, id!).kind).toBe('run');
+      }
+    });
   });
 });

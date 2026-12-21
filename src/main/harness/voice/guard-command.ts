@@ -16,6 +16,7 @@ export const REPLY_KEYS = [
   'reply.clarify.options',
   'reply.clarify.value',
   'reply.clarify.application',
+  'reply.clarify.whichApplication',
   'reply.clarify.document',
   'reply.clarify.section',
   'reply.clarify.field',
@@ -23,6 +24,7 @@ export const REPLY_KEYS = [
   'reply.already.paused',
   'reply.already.running',
   'readBack.approve',
+  'readBack.option',
 ] as const;
 
 const reply = (key: (typeof REPLY_KEYS)[number], params: Reply['params'] = {}): Reply => ({
@@ -31,8 +33,26 @@ const reply = (key: (typeof REPLY_KEYS)[number], params: Reply['params'] = {}): 
 });
 const clarified = (r: Reply): GuardResult => ({ kind: 'reply', reply: r, result: 'clarified' });
 
-/** Answers that change what is sent or saved wait for a yes first. */
-const CONFIRM_FIRST: ReadonlySet<string> = new Set(['approve']);
+/**
+ * Deny by default: an answer runs without a read-back only when its (question kind, option id) is
+ * listed here as harmless. Everything else, including any option added later and any unknown
+ * option on a known kind, waits for a yes first, since answers can spend money, start the browser
+ * agent, download, or rewrite documents.
+ */
+const HARMLESS: ReadonlySet<string> = new Set([
+  'fit_check:decline',
+  'choose_apply_mode:myself',
+  'download_browser:myself',
+  'ask_person:skip',
+  'takeover:stop',
+  'budget:stop',
+  'paused:stop',
+  'await_directive:stop',
+  'await_manual_outcome:not_now',
+  'paused:continue',
+  'await_directive:continue',
+  'takeover:continue',
+]);
 
 function guardAnswer(
   command: Extract<Command, { name: 'answer_pending' }>,
@@ -42,16 +62,15 @@ function guardAnswer(
   if (!pending) return clarified(reply('reply.clarify.nothingPending'));
   const option = pending.options.find((o) => o.id === command.args.optionId);
   if (!option) {
-    return clarified(
-      reply('reply.clarify.options', {
-        options: pending.options.map((o) => o.id).join('|'),
-        count: pending.options.length,
-      }),
-    );
+    return clarified(optionsReply(pending.options));
   }
   if (option.needsValue && !command.args.value) return clarified(reply('reply.clarify.value'));
-  if (CONFIRM_FIRST.has(option.id)) {
-    return { kind: 'confirm', command, readBack: reply('readBack.approve') };
+  if (!HARMLESS.has(`${pending.kind}:${option.id}`)) {
+    const readBack =
+      option.id === 'approve'
+        ? reply('readBack.approve')
+        : reply('readBack.option', { kind: pending.kind, option: option.id });
+    return { kind: 'confirm', command, readBack };
   }
   return { kind: 'run', command };
 }
@@ -68,10 +87,31 @@ function guardOpen(
   }
   if (company) {
     const wanted = company.trim().toLowerCase();
-    const match = known.some((a) => a.company.trim().toLowerCase() === wanted);
-    return match ? { kind: 'run', command } : clarified(reply('reply.clarify.application'));
+    const matches = known.filter((a) => a.company.trim().toLowerCase() === wanted);
+    const [only] = matches;
+    if (matches.length === 1 && only) {
+      return {
+        kind: 'run',
+        command: { name: 'open_application', args: { applicationId: only.id } },
+      };
+    }
+    if (matches.length > 1) {
+      return clarified(
+        reply('reply.clarify.whichApplication', {
+          options: matches.map((a) => a.title).join('|'),
+          count: matches.length,
+        }),
+      );
+    }
   }
   return clarified(reply('reply.clarify.application'));
+}
+
+function optionsReply(options: { id: string }[]): Reply {
+  return reply('reply.clarify.options', {
+    options: options.map((o) => o.id).join('|'),
+    count: options.length,
+  });
 }
 
 const CLARIFY_KEYS = {
@@ -79,7 +119,6 @@ const CLARIFY_KEYS = {
   section: 'reply.clarify.section',
   field: 'reply.clarify.field',
   value: 'reply.clarify.value',
-  option: 'reply.clarify.options',
   other: 'reply.clarify.other',
 } as const;
 
@@ -118,6 +157,13 @@ export function guardCommand(
       ? { kind: 'run', command }
       : clarified(reply('reply.already.running'));
   }
-  if (command.name === 'clarify') return clarified(reply(CLARIFY_KEYS[command.args.missing]));
+  if (command.name === 'clarify') {
+    if (command.args.missing === 'option') {
+      return context.pending
+        ? clarified(optionsReply(context.pending.options))
+        : clarified(reply('reply.clarify.nothingPending'));
+    }
+    return clarified(reply(CLARIFY_KEYS[command.args.missing]));
+  }
   return { kind: 'run', command };
 }

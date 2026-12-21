@@ -94,6 +94,7 @@
       "nothingPending": "Gerade wartet keine Frage auf eine Antwort.",
       "options": "Welche: {options}?",
       "choice": "Welche: {options}? Nennen Sie den Namen oder die Nummer.",
+      "noChoices": "Hier gibt es nichts zur Auswahl. Verwenden Sie stattdessen die Schaltflächen auf dem Bildschirm.",
       "value": "Wie soll die Antwort lauten? Bitte nennen Sie sie mit.",
       "application": "Welche Bewerbung? Nennen Sie das Unternehmen.",
       "whichApplication": "Welcher Job: {options}?",

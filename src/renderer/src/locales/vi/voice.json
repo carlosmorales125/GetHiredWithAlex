@@ -94,6 +94,7 @@
       "nothingPending": "Hiện không có câu hỏi nào đang chờ trả lời.",
       "options": "Lựa chọn nào: {options}?",
       "choice": "Lựa chọn nào: {options}? Hãy nói tên hoặc số thứ tự.",
+      "noChoices": "Ở đây không có gì để chọn. Hãy dùng các nút trên màn hình.",
       "value": "Câu trả lời là gì? Vui lòng ghi kèm.",
       "application": "Hồ sơ ứng tuyển nào? Hãy nêu tên công ty.",
       "whichApplication": "Việc làm nào: {options}?",

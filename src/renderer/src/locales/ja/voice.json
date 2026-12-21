@@ -94,6 +94,7 @@
       "nothingPending": "今は回答待ちの質問はありません。",
       "options": "どれにしますか: {options}？",
       "choice": "どれにしますか: {options}？名前か番号で指定してください。",
+      "noChoices": "ここには選べるものがありません。代わりに画面のボタンを使ってください。",
       "value": "答えは何にしますか？ 答えも一緒に書いてください。",
       "application": "どの応募ですか？ 会社名を教えてください。",
       "whichApplication": "どの求人ですか: {options}？",

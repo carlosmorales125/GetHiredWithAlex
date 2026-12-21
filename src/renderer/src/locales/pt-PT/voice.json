@@ -94,6 +94,7 @@
       "nothingPending": "De momento, nenhuma pergunta aguarda resposta.",
       "options": "Qual: {options}?",
       "choice": "Qual: {options}? Indique o nome ou o número.",
+      "noChoices": "Não há nada para escolher aqui. Utilize os botões do ecrã.",
       "value": "Qual deve ser a resposta? Inclua-a, por favor.",
       "application": "Que candidatura? Indique o nome da empresa.",
       "whichApplication": "Que emprego: {options}?",

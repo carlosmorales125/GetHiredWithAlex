@@ -94,6 +94,7 @@
       "nothingPending": "Aucune question n’attend de réponse pour le moment.",
       "options": "Laquelle : {options} ?",
       "choice": "Laquelle : {options} ? Donnez son nom ou son numéro.",
+      "noChoices": "Il n'y a rien à choisir ici. Utilisez plutôt les boutons à l'écran.",
       "value": "Quelle doit être la réponse ? Indiquez-la, s’il vous plaît.",
       "application": "Quelle candidature ? Donnez le nom de l’entreprise.",
       "whichApplication": "Quelle offre : {options} ?",

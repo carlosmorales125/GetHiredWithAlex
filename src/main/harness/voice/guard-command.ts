@@ -16,6 +16,7 @@ export const REPLY_KEYS = [
   'reply.clarify.nothingPending',
   'reply.clarify.options',
   'reply.clarify.choice',
+  'reply.clarify.noChoices',
   'reply.clarify.value',
   'reply.clarify.application',
   'reply.clarify.whichApplication',
@@ -104,7 +105,8 @@ function choose(option: InterruptOption, value: string | undefined): string | nu
   const wanted = fold(value);
   const named = choices.filter((choice) => choice.name !== null && fold(choice.name) === wanted);
   if (named.length > 0) return named.length === 1 ? named[0]!.id : null;
-  const number = /^#?(\d{1,2})$/.exec(wanted);
+  // "2", "#2", or a word and the number, as a choice whose name was held back is shown ("Resume 2").
+  const number = /^(?:\p{L}+\s?)?#?(\d{1,2})$/u.exec(wanted);
   const at = number ? Number(number[1]) - 1 : -1;
   return choices[at]?.id ?? null;
 }
@@ -127,10 +129,15 @@ function guardAnswer(
   if (option.choices) {
     const id = choose(option, command.args.value);
     if (id === null) {
+      if (option.choices.length === 0) return clarified(reply('reply.clarify.noChoices'));
       const names = choiceNames(option.choices);
       const wanted = command.args.value === undefined ? '' : fold(command.args.value);
-      const same = option.choices.filter((c) => c.name !== null && fold(c.name) === wanted);
-      const listed = same.length > 1 ? choiceNames(same) : names;
+      // Names that repeat go with their numbers, which tell them apart.
+      const listed = names.flatMap((name, at) => {
+        const choice = option.choices![at]!;
+        return choice.name !== null && fold(choice.name) === wanted ? [`${at + 1}. ${name}`] : [];
+      });
+      if (listed.length < 2) listed.splice(0, listed.length, ...names);
       return clarified(
         reply('reply.clarify.choice', { options: JSON.stringify(listed), count: listed.length }),
       );

@@ -94,6 +94,7 @@
       "nothingPending": "现在没有等待回答的问题。",
       "options": "选哪一个：{options}？",
       "choice": "选哪一个：{options}？请说出名称或编号。",
+      "noChoices": "这里没有可选的项。请改用屏幕上的按钮。",
       "value": "答案应该是什么？请一并写上。",
       "application": "哪一份申请？请说出公司名称。",
       "whichApplication": "哪个职位：{options}？",

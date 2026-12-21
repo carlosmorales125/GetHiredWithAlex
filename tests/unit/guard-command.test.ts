@@ -434,7 +434,7 @@ describe('guardCommand', () => {
         expect(guardCommand(answer('continue', 'developer'), same)).toMatchObject({
           reply: {
             key: 'reply.clarify.choice',
-            params: { options: '["Developer","developer"]', count: 2 },
+            params: { options: '["1. Developer","2. developer"]', count: 2 },
           },
         });
         // An unnamed choice is named by its number.
@@ -448,6 +448,40 @@ describe('guardCommand', () => {
           reply: { params: { options: '["Warm","2"]' } },
         });
         expect(REPLY_KEYS).toContain('reply.clarify.choice');
+      });
+
+      it('says there is nothing to pick from when there are no choices', () => {
+        const c = ctx({ pending: fit([]) });
+        for (const value of [undefined, 'Developer', '1']) {
+          expect(guardCommand(answer('continue', value), c)).toEqual({
+            kind: 'reply',
+            result: 'clarified',
+            reply: { key: 'reply.clarify.noChoices', params: {} },
+          });
+        }
+        expect(REPLY_KEYS).toContain('reply.clarify.noChoices');
+      });
+
+      it('numbers names that repeat, so each can be told apart', () => {
+        const c = ctx({
+          pending: fit([
+            { id: 'a', name: 'Nurse' },
+            { id: R1, name: 'Developer' },
+            { id: R2, name: 'developer' },
+          ]),
+        });
+        expect(guardCommand(answer('continue', 'Developer'), c)).toMatchObject({
+          reply: {
+            key: 'reply.clarify.choice',
+            params: { options: '["2. Developer","3. developer"]', count: 2 },
+          },
+        });
+        // "2" or "Resume 2" then picks one.
+        for (const value of ['2', 'Resume 2']) {
+          expect(guardCommand(answer('continue', value), c)).toMatchObject({
+            command: { args: { value: R1 } },
+          });
+        }
       });
     });
   });

@@ -94,6 +94,7 @@
       "nothingPending": "Saat ini tidak ada pertanyaan yang menunggu jawaban.",
       "options": "Yang mana: {options}?",
       "choice": "Yang mana: {options}? Sebutkan nama atau nomornya.",
+      "noChoices": "Tidak ada yang bisa dipilih di sini. Gunakan tombol di layar.",
       "value": "Apa jawabannya? Tolong sertakan.",
       "application": "Lamaran yang mana? Sebutkan nama perusahaannya.",
       "whichApplication": "Pekerjaan yang mana: {options}?",

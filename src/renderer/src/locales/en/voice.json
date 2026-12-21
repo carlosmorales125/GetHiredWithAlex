@@ -94,6 +94,7 @@
       "nothingPending": "Nothing is waiting for an answer right now.",
       "options": "Which one: {options}?",
       "choice": "Which one: {options}? Name it or give its number.",
+      "noChoices": "There's nothing to pick from here. Use the buttons on the screen instead.",
       "value": "What should the answer be? Please include it.",
       "application": "Which application? Name the company.",
       "whichApplication": "Which job: {options}?",

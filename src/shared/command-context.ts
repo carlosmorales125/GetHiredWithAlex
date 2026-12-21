@@ -1,0 +1,36 @@
+import { z } from 'zod';
+import { applicationQuestionSchema } from './application';
+import { applyQuestionSchema } from './apply';
+import type { PendingInterrupt } from './interrupts';
+import { screenNameSchema } from './screen-context';
+
+const optionSchema = z.strictObject({
+  id: z.string().max(100),
+  label: z.string().max(200),
+  needsValue: z.enum(['text', 'resume', 'style']).optional(),
+});
+
+const pendingSchema = z.strictObject({
+  applicationId: z.uuid(),
+  graph: z.enum(['application', 'apply']),
+  kind: z.string().max(100),
+  key: z.string().max(100),
+  options: z.array(optionSchema).max(20),
+  question: z.union([applicationQuestionSchema, applyQuestionSchema]),
+});
+
+/**
+ * What a request may refer to, built in main from the screen context, the interrupt API and the
+ * queue, and read by the command graph in the worker. Ids and names only.
+ */
+export const commandContextSchema = z.strictObject({
+  screen: screenNameSchema,
+  applicationId: z.uuid().nullable(),
+  pending: pendingSchema.nullable(),
+  document: z.enum(['resume', 'letter']).nullable(),
+  section: z.string().max(60).nullable(),
+  queuePaused: z.boolean(),
+});
+export type CommandContext = Omit<z.infer<typeof commandContextSchema>, 'pending'> & {
+  pending: PendingInterrupt | null;
+};

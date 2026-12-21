@@ -17,9 +17,9 @@ export type VoiceModeState = z.infer<typeof voiceModeStateSchema>;
 /** Voice requests. Spread into `ipcContract`. */
 export const voiceIpc = {
   'voice:get': { input: z.void(), output: voiceModeStateSchema },
-  /** Only the user's own click, shortcut or setting calls this. */
   /** What the main window shows; reports from other windows are ignored. */
   'context:report': { input: screenContextSchema, output: z.void() },
+  /** Only the user's own click, shortcut or setting calls this. */
   'voice:set': { input: z.strictObject({ on: z.boolean() }), output: voiceModeStateSchema },
 };
 

@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { createIpcRegistrar } from '../../src/main/ipc/register';
 import {
   ScreenContextStore,
@@ -67,5 +67,46 @@ describe('screen context', () => {
     expect(store.latest()).toEqual(EMPTY_SCREEN_CONTEXT);
     await listeners.get('context:report')!(main, report);
     expect(store.latest()).toEqual(report);
+  });
+});
+
+describe('the reporter', () => {
+  it('sends one merged report for quick changes, and drops an unmounted part', async () => {
+    vi.useFakeTimers();
+    const reportContext = vi.fn().mockResolvedValue(undefined);
+    vi.stubGlobal('window', { api: { voice: { reportContext } } });
+    try {
+      const { createReporter, REPORT_DELAY_MS } =
+        await import('../../src/renderer/src/features/voice/reporter');
+      const reporter = createReporter();
+      reporter.setScreen('jobs');
+      reporter.contribute('a', { applicationId: id });
+      vi.advanceTimersByTime(REPORT_DELAY_MS - 50);
+      reporter.contribute('b', { document: 'letter', section: 'closing' });
+      vi.advanceTimersByTime(REPORT_DELAY_MS - 50);
+      expect(reportContext).not.toHaveBeenCalled();
+      vi.advanceTimersByTime(50);
+      expect(reportContext).toHaveBeenCalledTimes(1);
+      expect(reportContext).toHaveBeenLastCalledWith({
+        screen: 'jobs',
+        applicationId: id,
+        document: 'letter',
+        section: 'closing',
+        selected: [],
+      });
+      reporter.contribute('b', null);
+      vi.advanceTimersByTime(REPORT_DELAY_MS);
+      expect(reportContext).toHaveBeenCalledTimes(2);
+      expect(reportContext).toHaveBeenLastCalledWith({
+        screen: 'jobs',
+        applicationId: id,
+        document: null,
+        section: null,
+        selected: [],
+      });
+    } finally {
+      vi.useRealTimers();
+      vi.unstubAllGlobals();
+    }
   });
 });

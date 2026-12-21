@@ -401,136 +401,144 @@ function Editor({
 
   return (
     <section aria-labelledby="review-title" className="mt-8 border-t border-border pt-6">
-      <h2 id="review-title" className="text-2xl font-bold">
-        {t('review.title')}
-      </h2>
-      <p className="mt-2">{t('review.lead', { resume: isolate(nameOf(review.resumeId)) })}</p>
-      <Conventions jobCountry={jobCountry} />
-      <Problems review={review} />
-      <div className="mt-6 grid gap-6 @3xl:grid-cols-2">
-        <StyleUsed review={review} />
-        <Notes title={t('review.changes')} items={review.changes} />
-        <Notes title={t('review.gaps')} hint={t('review.gapsHint')} items={review.gaps} />
-      </div>
-      <EditingForm
-        value={documents}
-        onSave={(value) =>
-          window.api.applications.saveDocuments({ id, round: review.round, ...cleaned(value) })
-        }
+      <div
+        role="presentation"
+        onBlur={(event) => {
+          // Focus left the review: nothing in the documents is focused any more.
+          if (!event.currentTarget.contains(event.relatedTarget)) setFocus(null);
+        }}
       >
-        <section aria-labelledby="tailored-title" className="mt-10">
-          <h2 id="tailored-title" className="text-2xl font-bold">
-            {t('review.resume')}
-          </h2>
-          <BaseResume id={review.resumeId} />
-          <div className="mt-4">
-            <div>
-              <div
-                className="grid gap-3"
-                role="presentation"
-                onFocus={focused('resume', 'summary')}
-              >
-                <Field
-                  label={t('review.label')}
-                  value={resume.label}
-                  onChange={(label) => changeResume({ label })}
-                />
-                <Field
-                  label={t('review.summary')}
-                  multiline
-                  value={resume.summary}
-                  onChange={(summary) => changeResume({ summary })}
-                />
-              </div>
-              {SECTIONS.map((section) => (
-                <div key={section} role="presentation" onFocus={focused('resume', section)}>
-                  <SectionForm
-                    heading="h3"
-                    section={section}
-                    entries={resume[section] as Entry[]}
-                    onChange={(entries) => changeResume({ [section]: entries })}
+        <h2 id="review-title" className="text-2xl font-bold">
+          {t('review.title')}
+        </h2>
+        <p className="mt-2">{t('review.lead', { resume: isolate(nameOf(review.resumeId)) })}</p>
+        <Conventions jobCountry={jobCountry} />
+        <Problems review={review} />
+        <div className="mt-6 grid gap-6 @3xl:grid-cols-2">
+          <StyleUsed review={review} />
+          <Notes title={t('review.changes')} items={review.changes} />
+          <Notes title={t('review.gaps')} hint={t('review.gapsHint')} items={review.gaps} />
+        </div>
+        <EditingForm
+          value={documents}
+          onSave={(value) =>
+            window.api.applications.saveDocuments({ id, round: review.round, ...cleaned(value) })
+          }
+        >
+          <section aria-labelledby="tailored-title" className="mt-10">
+            <h2 id="tailored-title" className="text-2xl font-bold">
+              {t('review.resume')}
+            </h2>
+            <BaseResume id={review.resumeId} />
+            <div className="mt-4">
+              <div>
+                <div
+                  className="grid gap-3"
+                  role="presentation"
+                  onFocus={focused('resume', 'summary')}
+                >
+                  <Field
+                    label={t('review.label')}
+                    value={resume.label}
+                    onChange={(label) => changeResume({ label })}
+                  />
+                  <Field
+                    label={t('review.summary')}
+                    multiline
+                    value={resume.summary}
+                    onChange={(summary) => changeResume({ summary })}
                   />
                 </div>
-              ))}
+                {SECTIONS.map((section) => (
+                  <div key={section} role="presentation" onFocus={focused('resume', section)}>
+                    <SectionForm
+                      heading="h3"
+                      section={section}
+                      entries={resume[section] as Entry[]}
+                      onChange={(entries) => changeResume({ [section]: entries })}
+                    />
+                  </div>
+                ))}
+              </div>
             </div>
-          </div>
-          <Rewrite part="resume" onSend={send} busy={answer.isPending} />
-        </section>
-        <section aria-labelledby="letter-title" className="mt-10 border-t border-border pt-6">
-          <h2 id="letter-title" className="text-2xl font-bold">
-            {t('review.letter')}
-          </h2>
-          <div
-            className="mt-4 grid max-w-prose gap-3"
-            role="presentation"
-            onFocus={focused('letter', 'greeting')}
+            <Rewrite part="resume" onSend={send} busy={answer.isPending} />
+          </section>
+          <section aria-labelledby="letter-title" className="mt-10 border-t border-border pt-6">
+            <h2 id="letter-title" className="text-2xl font-bold">
+              {t('review.letter')}
+            </h2>
+            <div
+              className="mt-4 grid max-w-prose gap-3"
+              role="presentation"
+              onFocus={focused('letter', 'greeting')}
+            >
+              <Field
+                label={t('review.greeting')}
+                value={letter.greeting}
+                onChange={(greeting) => changeLetter({ greeting })}
+              />
+            </div>
+            <div
+              className="max-w-prose"
+              role="presentation"
+              onFocus={focused('letter', 'paragraphs')}
+            >
+              <Points
+                list="letter-paragraphs"
+                label={t('review.paragraphs')}
+                itemLabel={(number) => t('review.paragraph', { number })}
+                addLabel={t('review.addParagraph')}
+                max={8}
+                items={letter.paragraphs}
+                onChange={(paragraphs) => changeLetter({ paragraphs })}
+              />
+            </div>
+            <div
+              className="mt-4 grid max-w-prose gap-3"
+              role="presentation"
+              onFocus={focused('letter', 'closing')}
+            >
+              <Field
+                label={t('review.closing')}
+                value={letter.closing}
+                onChange={(closing) => changeLetter({ closing })}
+              />
+            </div>
+            <Rewrite part="letter" onSend={send} busy={answer.isPending} />
+          </section>
+        </EditingForm>
+        <Versions
+          id={id}
+          round={review.round}
+          onUse={(version) =>
+            setDocuments(
+              version.kind === 'resume'
+                ? { letter, resume: version.content }
+                : { resume, letter: version.content },
+            )
+          }
+        />
+        <StyleSwitch review={review} onSend={send} busy={answer.isPending} />
+        <Switch
+          review={review}
+          resumeIds={resumeIds}
+          language={language}
+          onSend={send}
+          busy={answer.isPending}
+        />
+        <div className="mt-8 border-t border-border pt-6">
+          <Button
+            disabled={answer.isPending}
+            onClick={() => send({ action: 'approve', ...documents })}
           >
-            <Field
-              label={t('review.greeting')}
-              value={letter.greeting}
-              onChange={(greeting) => changeLetter({ greeting })}
-            />
-          </div>
-          <div
-            className="max-w-prose"
-            role="presentation"
-            onFocus={focused('letter', 'paragraphs')}
-          >
-            <Points
-              list="letter-paragraphs"
-              label={t('review.paragraphs')}
-              itemLabel={(number) => t('review.paragraph', { number })}
-              addLabel={t('review.addParagraph')}
-              max={8}
-              items={letter.paragraphs}
-              onChange={(paragraphs) => changeLetter({ paragraphs })}
-            />
-          </div>
-          <div
-            className="mt-4 grid max-w-prose gap-3"
-            role="presentation"
-            onFocus={focused('letter', 'closing')}
-          >
-            <Field
-              label={t('review.closing')}
-              value={letter.closing}
-              onChange={(closing) => changeLetter({ closing })}
-            />
-          </div>
-          <Rewrite part="letter" onSend={send} busy={answer.isPending} />
-        </section>
-      </EditingForm>
-      <Versions
-        id={id}
-        round={review.round}
-        onUse={(version) =>
-          setDocuments(
-            version.kind === 'resume'
-              ? { letter, resume: version.content }
-              : { resume, letter: version.content },
-          )
-        }
-      />
-      <StyleSwitch review={review} onSend={send} busy={answer.isPending} />
-      <Switch
-        review={review}
-        resumeIds={resumeIds}
-        language={language}
-        onSend={send}
-        busy={answer.isPending}
-      />
-      <div className="mt-8 border-t border-border pt-6">
-        <Button
-          disabled={answer.isPending}
-          onClick={() => send({ action: 'approve', ...documents })}
-        >
-          {t('review.approve')}
-        </Button>
-        {answer.isError && (
-          <div className="mt-3" role="alert">
-            <ProblemText>{t('error')}</ProblemText>
-          </div>
-        )}
+            {t('review.approve')}
+          </Button>
+          {answer.isError && (
+            <div className="mt-3" role="alert">
+              <ProblemText>{t('error')}</ProblemText>
+            </div>
+          )}
+        </div>
       </div>
     </section>
   );

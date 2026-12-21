@@ -120,5 +120,12 @@ describe('redactInput', () => {
       expect(r.held['{{dictated.1}}']).toBe(iban);
     }
     expect(redactInput('on12 this that', []).text).toBe('on12 this that');
+    // Words after an IBAN are no part of it.
+    const after = redactInput('DE89 3704 0044 0532 0130 0012 then open jobs please', []);
+    expect(after.text).toBe('{{dictated.1}} then open jobs please');
+    expect(after.held['{{dictated.1}}']).toBe('DE89 3704 0044 0532 0130 0012');
+    const short = redactInput('US12 1234 5678 over the year', []);
+    expect(short.text).toBe('{{dictated.1}} over the year');
+    expect(short.held['{{dictated.1}}']).toBe('US12 1234 5678');
   });
 });

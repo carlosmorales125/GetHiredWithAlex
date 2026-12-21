@@ -33,10 +33,11 @@ const DICTATED = new RegExp(
 
 /**
  * An IBAN, held whole so its country letters don't stay behind: two letters, two check digits and
- * groups of letters and digits. Only with eight digits or more, so words such as "on12" stay.
+ * groups of letters and digits; after the first group, each holds a digit, so the words after an
+ * IBAN stay. Only with eight digits or more, so words such as "on12" stay.
  */
 const IBAN =
-  /(?<![\p{L}\p{N}_])[a-z]{2}\p{Nd}{2}(?:[ \u00a0-]?[a-z0-9]{4}){2,8}(?:[ \u00a0-]?[a-z0-9]{1,3})?(?![\p{L}\p{N}_])/giu;
+  /(?<![\p{L}\p{N}_])[a-z]{2}\p{Nd}{2}[ \u00a0-]?[a-z0-9]{4}(?:[ \u00a0-]?(?=[a-z0-9]{0,3}\p{Nd})[a-z0-9]{4}){1,7}(?:[ \u00a0-]?(?=[a-z0-9]{0,2}\p{Nd})[a-z0-9]{1,3})?(?![\p{L}\p{N}_])/giu;
 
 /**
  * What a model may read of a request: the values in Your details become their own placeholders

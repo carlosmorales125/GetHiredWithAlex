@@ -14,7 +14,12 @@ import {
   type FillEntry,
   type FillSetup,
 } from '@shared/apply';
-import { directiveSchema, MAX_DIRECTIVES, type Directive } from '@shared/directives';
+import {
+  heldDirectiveSchema,
+  MAX_DIRECTIVES,
+  type Directive,
+  type HeldDirective,
+} from '@shared/directives';
 import type { PersonalItem } from '@shared/personal';
 import { FIELD_KEYS, MODEL_KEYS, type FieldKey } from '../../fill/field-labels';
 import { pageForModel } from '../../fill/page-view';
@@ -137,9 +142,10 @@ const State = new StateSchema({
   budgetAsked: z.boolean().default(false),
   /**
    * What the user told Alex during the run (`take_directives`) that no page has used yet, such as
-   * a value for a field on a later page. Dropped when the run ends.
+   * a value for a field on a later page. Never what the user said, and never a value Alex never
+   * keeps. Dropped when the run ends.
    */
-  directives: z.array(directiveSchema).default([]),
+  directives: z.array(heldDirectiveSchema).default([]),
   /** The user said to skip optional questions, for the rest of the run. */
   skipOptional: z.boolean().default(false),
   /**
@@ -331,17 +337,19 @@ function planStep(state: State, minutes: number) {
  * still planned by `planPage` and checked by `guard_action`.
  */
 function applyDirectives(state: State, taken: readonly Directive[]): Partial<State> {
-  const all = [...state.directives, ...taken];
-  if (all.length === 0) return {};
-  const onPage = new Set(
-    ((state.page?.fields ?? []) as PageState['fields']).map((field) =>
-      questionKey(asAsked(field).label),
-    ),
-  );
-  let { given, tries, skipOptional } = state;
+  if (state.directives.length === 0 && taken.length === 0) return {};
+  const fields = ((state.page?.fields ?? []) as PageState['fields']).map(asAsked);
+  const fieldFor = (label: string) => {
+    const key = questionKey(label);
+    return key === '' ? undefined : fields.find((field) => questionKey(field.label) === key);
+  };
+  // What the user said is never saved with the run, and neither is a value Alex never keeps,
+  // such as an ID number or a birth date, or one for a field the person fills in themselves:
+  // dropped here, before anything reaches the state (rule 4g).
+  const all: HeldDirective[] = [...state.directives];
+  let skipOptional = state.skipOptional;
   let pauseAsked = false;
-  const waiting: Directive[] = [];
-  for (const directive of all) {
+  for (const directive of taken) {
     switch (directive.kind) {
       case 'pause':
         pauseAsked = true;
@@ -349,20 +357,33 @@ function applyDirectives(state: State, taken: readonly Directive[]): Partial<Sta
       case 'skip_optional':
         skipOptional = true;
         break;
-      case 'value':
-      case 'skip': {
-        const key = questionKey(directive.label);
-        if (key === '' || !onPage.has(key)) {
-          waiting.push(directive);
-          break;
-        }
-        const value = directive.kind === 'value' ? directive.value.trim() || null : null;
-        given = { ...given, [key]: { value, source: 'user' as const } };
-        // A new answer gets its own tries, as an answer at `ask_person` does.
-        tries = { ...tries, [key]: 0 };
+      case 'skip':
+        all.push({ id: directive.id, kind: 'skip', label: directive.label });
         break;
-      }
+      case 'value':
+        if (neverKept(state.fill!, directive.label, directive.value, fieldFor(directive.label)))
+          break;
+        all.push({
+          id: directive.id,
+          kind: 'value',
+          label: directive.label,
+          value: directive.value,
+        });
+        break;
     }
+  }
+  let { given, tries } = state;
+  const waiting: HeldDirective[] = [];
+  for (const directive of all) {
+    if (!fieldFor(directive.label)) {
+      waiting.push(directive);
+      continue;
+    }
+    const key = questionKey(directive.label);
+    const value = directive.kind === 'value' ? directive.value.trim() || null : null;
+    given = { ...given, [key]: { value, source: 'user' as const } };
+    // A new answer gets its own tries, as an answer at `ask_person` does.
+    tries = { ...tries, [key]: 0 };
   }
   const now = Date.now();
   return {
@@ -381,6 +402,38 @@ function applyDirectives(state: State, taken: readonly Directive[]): Partial<Sta
         }
       : {}),
   };
+}
+
+/**
+ * Whether a value the user gave for a field is something Alex never keeps, or a field the person
+ * fills in themselves, as the fill guard reads it: for the field on this page, or, for one not on
+ * it yet, its label as a text field.
+ */
+function neverKept(
+  setup: FillSetup,
+  label: string,
+  value: string,
+  field: PageState['fields'][number] | undefined,
+): boolean {
+  const check = checkFill(
+    {
+      field: {
+        label: field?.label ?? label,
+        type: field?.type ?? 'text',
+        ...(field?.options ? { options: field.options } : {}),
+      },
+      value,
+      source: { kind: 'user' },
+    },
+    {
+      items: setup.items as PersonalItem[],
+      answers: setup.answers,
+      company: setup.company,
+      language: setup.language,
+      jobCountry: setup.jobCountry ?? null,
+    },
+  );
+  return !check.ok && (check.reason === 'never_kept' || check.reason === 'left_to_person');
 }
 
 /** Whether the run filled anything yet, on any page. */

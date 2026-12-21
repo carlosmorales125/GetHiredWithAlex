@@ -311,6 +311,30 @@ describe('directives in the browser agent', () => {
     expect(log.typed.some(({ text }) => text === '+1 404 555 0199')).toBe(false);
   });
 
+  it('never keeps an ID number, a birth date or what the user said in the run (rule 4g)', async () => {
+    const pages = mockSite();
+    pages[1]!.fields.push({ ref: 'e13', role: 'textbox', name: 'Date of birth' });
+    const { start, box, log, state } = run({ pages });
+    // For fields on the page and for fields not on it (yet).
+    box.send(value('Phone', '123-45-6789'));
+    box.send(value('Date of birth', '1990-01-02'));
+    box.send(value('Social Security Number', '123456789'));
+    box.send(value('Favorite color', '123-45-6789'));
+    box.send(value('Passport number', 'X1234567'));
+    box.send(value('Hobby', 'Chess'));
+    await start();
+    expect(question()).toMatchObject({ kind: 'review_before_submit' });
+    const saved = JSON.stringify(await state());
+    for (const kept of ['123-45-6789', '1990-01-02', '123456789', 'X1234567', 'use '])
+      expect(saved).not.toContain(kept);
+    // A value Alex may keep still waits, without what the user said.
+    const held = (await state()).directives as { label: string }[];
+    expect(held).toHaveLength(1);
+    expect(Object.keys(held[0]!).sort()).toEqual(['id', 'kind', 'label', 'value']);
+    expect(held[0]).toMatchObject({ kind: 'value', label: 'Hobby', value: 'Chess' });
+    expect(log.typed.some(({ text }) => /123|1990|X12/.test(text))).toBe(false);
+  });
+
   it('never clicks, types into a button or sends because of a directive', async () => {
     const baseline = run();
     await baseline.start();

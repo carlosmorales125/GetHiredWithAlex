@@ -25,5 +25,21 @@ export const directiveSchema = z.discriminatedUnion('kind', [
 ]);
 export type Directive = z.infer<typeof directiveSchema>;
 
+/**
+ * A directive for a field on a later page, as a run keeps it until then: without what the user
+ * said, which is never saved with the run, and only after the run checked its value is nothing
+ * Alex never keeps (rule 4g).
+ */
+export const heldDirectiveSchema = z.discriminatedUnion('kind', [
+  z.strictObject({
+    id: base.id,
+    kind: z.literal('value'),
+    label: z.string().min(1).max(500),
+    value: z.string().max(10_000),
+  }),
+  z.strictObject({ id: base.id, kind: z.literal('skip'), label: z.string().min(1).max(500) }),
+]);
+export type HeldDirective = z.infer<typeof heldDirectiveSchema>;
+
 /** The most directives one run holds at a time; more wait for the user to repeat them. */
 export const MAX_DIRECTIVES = 50;

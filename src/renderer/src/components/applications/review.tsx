@@ -16,7 +16,7 @@ import { resumeConventions } from '@shared/countries/resume';
 import type { CountryCode } from '@shared/countries/schema';
 import { createFormatters } from '@shared/format';
 import { LANGUAGE_CODES, LANGUAGES, type LanguageCode } from '@shared/languages';
-import { diffDocuments, type DocumentKind } from '@shared/document-edits';
+import { diffDocuments, type DocumentChange, type DocumentKind } from '@shared/document-edits';
 import { SECTIONS, type Resume } from '@shared/resume';
 import { Changes, useChangesHeading } from '@/components/applications/changes';
 import { useResumeNames } from '@/components/applications/fit';
@@ -368,7 +368,7 @@ function useEdits(
   id: string,
   round: number,
   documents: Documents,
-  setDocuments: (documents: Documents) => void,
+  setDocuments: (update: (now: Documents) => Documents) => void,
 ) {
   const { t } = useTranslation('applications');
   const announce = useAnnounce();
@@ -384,9 +384,25 @@ function useEdits(
     resume: false,
     letter: false,
   });
+  // Undo, Redo and edits not yet taken into the form: approving or sending now would write the
+  // text from before them back.
+  const [pending, setPending] = useState(0);
+  const track = async (work: () => Promise<void>) => {
+    setPending((now) => now + 1);
+    try {
+      await work();
+    } finally {
+      setPending((now) => now - 1);
+    }
+  };
+  const adopt = async () => {
+    const { data } = await refetch();
+    if (data) take(data);
+  };
 
-  const take = useEffectEvent((fresh: DocumentVersion[]) => {
-    let next = documents;
+  // Plain state math on the form's newest documents, so it can run after an awaited call.
+  const take = (fresh: DocumentVersion[]) => {
+    let taken: Partial<Documents> = {};
     for (const kind of KINDS) {
       const newest = newestOf(fresh, kind);
       const was = seen.current[kind];
@@ -396,7 +412,7 @@ function useEdits(
       // The user's own saves are already in the form.
       if (newest.cause === null && !undone) continue;
       lastKind.current = kind;
-      next = { ...next, [kind]: newest.content };
+      taken = { ...taken, [kind]: newest.content };
       saved.current = { ...saved.current, [kind]: newest.content };
       if (undone) {
         setRedoable((now) => ({ ...now, [kind]: true }));
@@ -410,20 +426,16 @@ function useEdits(
         if (changes.length > 0) announce(heading(changes, newest.content));
       }
     }
-    if (next !== documents) {
-      setDocuments(next);
-    }
-  });
+    if (Object.keys(taken).length > 0) setDocuments((now) => ({ ...now, ...taken }));
+  };
 
+  const changed = useEffectEvent(() => void track(adopt));
   useEffect(
     () =>
-      window.api.documents.onChanged(({ id: changed }) => {
-        if (changed !== id) return;
-        void refetch().then(({ data }) => {
-          if (data) take(data);
-        });
+      window.api.documents.onChanged(({ id: which }) => {
+        if (which === id) changed();
       }),
-    [id, refetch],
+    [id],
   );
 
   const shown = KINDS.flatMap((kind) => {
@@ -442,19 +454,23 @@ function useEdits(
     window.api.documents[action]({ id, kind }).catch(
       () => ({ ok: false, reason: 'busy' }) as const,
     );
-  const undo = async (kind: DocumentKind) => {
-    const result = await call('undo', kind);
-    if (!result.ok) failed(result.reason, 'undo');
-  };
-  const redo = async (kind: DocumentKind) => {
-    redoing.current = kind;
-    const result = await call('redo', kind);
-    if (!result.ok) {
-      redoing.current = null;
-      setRedoable((now) => ({ ...now, [kind]: false }));
-      failed(result.reason, 'redo');
-    }
-  };
+  // Each takes the version it leaves into the form before anything can be sent.
+  const undo = (kind: DocumentKind) =>
+    track(async () => {
+      const result = await call('undo', kind);
+      if (!result.ok) failed(result.reason, 'undo');
+      else await adopt();
+    });
+  const redo = (kind: DocumentKind) =>
+    track(async () => {
+      redoing.current = kind;
+      const result = await call('redo', kind);
+      if (!result.ok) {
+        redoing.current = null;
+        setRedoable((now) => ({ ...now, [kind]: false }));
+        failed(result.reason, 'redo');
+      } else await adopt();
+    });
   // The kind changed last, or the only one there is to undo or redo.
   const pick = (can: (entry: (typeof shown)[number]) => boolean) =>
     shown.find((entry) => entry.kind === lastKind.current && can(entry))?.kind ??
@@ -462,15 +478,21 @@ function useEdits(
 
   return {
     shown,
+    /** True until an Undo, a Redo or an edit is in the form. */
+    busy: pending > 0,
     undo,
     redo,
+    /** False when there is nothing to undo. */
     undoLast: () => {
       const kind = pick((entry) => entry.edited);
       if (kind) void undo(kind);
+      return kind !== undefined;
     },
+    /** False when there is nothing to redo. */
     redoLast: () => {
       const kind = pick((entry) => entry.redoable);
       if (kind) void redo(kind);
+      return kind !== undefined;
     },
     /** True when both documents are as saved versions hold them: nothing of the user's is new. */
     isSaved: (value: Documents) =>
@@ -490,17 +512,31 @@ const isTextField = (target: EventTarget | null) =>
   target instanceof HTMLElement &&
   (target.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName));
 
+/** What `EditChanges` needs of `useEdits`. */
+export interface EditsView {
+  shown: {
+    kind: DocumentKind;
+    edited: boolean;
+    redoable: boolean;
+    changes: DocumentChange[];
+    doc: TailoredResume | Letter | undefined;
+  }[];
+  undo: (kind: DocumentKind) => Promise<void>;
+  redo: (kind: DocumentKind) => Promise<void>;
+  undoLast: () => boolean;
+  redoLast: () => boolean;
+}
+
 /** What Alex changed last in each document, with Undo and Redo, also on Cmd/Ctrl+Z. */
-function EditChanges({ edits }: { edits: ReturnType<typeof useEdits> }) {
+export function EditChanges({ edits }: { edits: EditsView }) {
   const { t } = useTranslation('applications');
   const id = useId();
   const keys = useEffectEvent((event: KeyboardEvent) => {
     if (event.defaultPrevented || event.altKey || !(event.metaKey || event.ctrlKey)) return;
     if (event.key.toLowerCase() !== 'z' || isTextField(event.target)) return;
-    // Outside a text field, Undo means the documents; inside one, the field's own text.
-    event.preventDefault();
-    if (event.shiftKey) edits.redoLast();
-    else edits.undoLast();
+    // Outside a text field, Undo means the documents; inside one, the field's own text. Taken
+    // only when there is something to undo or redo; otherwise the key is left to the page.
+    if (event.shiftKey ? edits.redoLast() : edits.undoLast()) event.preventDefault();
   });
   useEffect(() => {
     window.addEventListener('keydown', keys);
@@ -521,6 +557,9 @@ function EditChanges({ edits }: { edits: ReturnType<typeof useEdits> }) {
               aria-describedby={changes.length > 0 ? `${id}-${kind}` : undefined}
               aria-disabled={!edited}
               className="aria-disabled:cursor-default aria-disabled:opacity-60"
+              aria-label={t(
+                kind === 'resume' ? 'review.edits.undoResume' : 'review.edits.undoLetter',
+              )}
               onClick={() => edited && void edits.undo(kind)}
             >
               {t('review.edits.undo')}
@@ -529,6 +568,9 @@ function EditChanges({ edits }: { edits: ReturnType<typeof useEdits> }) {
               variant="outline"
               aria-disabled={!redoable}
               className="aria-disabled:cursor-default aria-disabled:opacity-60"
+              aria-label={t(
+                kind === 'resume' ? 'review.edits.redoResume' : 'review.edits.redoLetter',
+              )}
               onClick={() => redoable && void edits.redo(kind)}
             >
               {t('review.edits.redo')}
@@ -664,7 +706,7 @@ function Editor({
                 ))}
               </div>
             </div>
-            <Rewrite part="resume" onSend={send} busy={answer.isPending} />
+            <Rewrite part="resume" onSend={send} busy={answer.isPending || edits.busy} />
           </section>
           <section aria-labelledby="letter-title" className="mt-10 border-t border-border pt-6">
             <h2 id="letter-title" className="text-2xl font-bold">
@@ -707,7 +749,7 @@ function Editor({
                 onChange={(closing) => changeLetter({ closing })}
               />
             </div>
-            <Rewrite part="letter" onSend={send} busy={answer.isPending} />
+            <Rewrite part="letter" onSend={send} busy={answer.isPending || edits.busy} />
           </section>
         </EditingForm>
         <Versions
@@ -721,17 +763,17 @@ function Editor({
             )
           }
         />
-        <StyleSwitch review={review} onSend={send} busy={answer.isPending} />
+        <StyleSwitch review={review} onSend={send} busy={answer.isPending || edits.busy} />
         <Switch
           review={review}
           resumeIds={resumeIds}
           language={language}
           onSend={send}
-          busy={answer.isPending}
+          busy={answer.isPending || edits.busy}
         />
         <div className="mt-8 border-t border-border pt-6">
           <Button
-            disabled={answer.isPending}
+            disabled={answer.isPending || edits.busy}
             onClick={() => send({ action: 'approve', ...documents })}
           >
             {t('review.approve')}

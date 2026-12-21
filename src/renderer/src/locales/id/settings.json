@@ -122,7 +122,11 @@
     "task": {
       "resume": "Menulis CV",
       "cover_letter": "Menulis surat lamaran",
-      "apply": "Mengisi lamaran"
+      "apply": "Mengisi lamaran",
+      "voice": "Memahami permintaan"
+    },
+    "taskHint": {
+      "voice": "Memahami apa yang Anda ketik untuk Alex. Jika tidak dipilih, model penulisan CV yang dipakai."
     },
     "automatic": "Dipilih oleh Alex",
     "none": "Belum ada model. Hubungkan OpenRouter atau gunakan model di komputer Anda.",

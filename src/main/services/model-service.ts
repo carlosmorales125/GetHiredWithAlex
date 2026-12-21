@@ -54,6 +54,10 @@ export class ModelService {
 
     const choose = (task: Task): ModelOverview['tasks'][Task] => {
       const picked = settings[`model_${task}`];
+      // Understanding requests is short work: it follows the resume model unless told otherwise.
+      if (task === 'voice' && !(picked && usable[picked.provider])) {
+        return choose('resume');
+      }
       if (picked && usable[picked.provider]) return { ref: picked, automatic: false };
       // Writing needs less of a model than applying, so it can stay on the user's computer.
       const order = task === 'apply' ? [cloud.models, local.models] : [local.models, cloud.models];
@@ -68,6 +72,7 @@ export class ModelService {
       resume: choose('resume'),
       cover_letter: choose('cover_letter'),
       apply: choose('apply'),
+      voice: choose('voice'),
     };
 
     const staysHere = ({ ref }: ModelOverview['tasks'][Task]) =>
@@ -134,7 +139,10 @@ export class ModelService {
       return { provider: 'openrouter', baseUrl: `${this.options.openRouterUrl}/api/v1`, ...common };
     }
     if (server.kind === 'ollama') {
-      const contextLength = Math.min(contexts[task], common.contextLength ?? Infinity);
+      const contextLength = Math.min(
+        contexts[task === 'voice' ? 'resume' : task],
+        common.contextLength ?? Infinity,
+      );
       return { provider: 'ollama', baseUrl: server.address, ...common, contextLength };
     }
     const baseUrl =

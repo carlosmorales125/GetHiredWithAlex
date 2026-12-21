@@ -66,6 +66,8 @@ export const settingsSchema = z.strictObject({
   model_resume: modelRefSchema.nullable(),
   model_cover_letter: modelRefSchema.nullable(),
   model_apply: modelRefSchema.nullable(),
+  /** For understanding typed and spoken requests. `null` uses `model_resume`'s model. */
+  model_voice: modelRefSchema.nullable(),
   browser_agent: z.enum(['ask', 'always', 'off']),
   /** Limits of one run of the browser agent. Cost in US dollars; 0 for none. */
   agent_max_cost: z.number().min(0).max(100),
@@ -149,6 +151,7 @@ export const DEFAULT_SETTINGS: Settings = {
   model_resume: null,
   model_cover_letter: null,
   model_apply: null,
+  model_voice: null,
   browser_agent: 'ask',
   agent_max_cost: 0.5,
   agent_max_steps: 80,

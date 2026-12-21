@@ -1,0 +1,189 @@
+import { describe, expect, it } from 'vitest';
+import type { z } from 'zod';
+import {
+  AVAILABLE_IN_V1,
+  COMMAND_AREAS,
+  COMMAND_NAMES,
+  COMMAND_RESULTS,
+  commandSchema,
+} from '@shared/commands';
+import { taskSchema } from '@shared/models';
+
+/** A valid args object for each command. */
+const VALID: Record<string, Record<string, unknown>> = {
+  open_screen: { screen: 'jobs' },
+  open_application: { company: 'Peachtree' },
+  list_needs_you: {},
+  read_status: {},
+  pause_queue: {},
+  resume_queue: {},
+  add_job_from_clipboard: {},
+  set_setting: { setting: 'theme', value: 'dark' },
+  answer_pending: { optionId: 'continue' },
+  provide_value: { value: 'two weeks' },
+  edit_document: { instruction: 'make the summary shorter' },
+  regenerate_section: { section: 'summary' },
+  change_tone: { tone: 'warm' },
+  change_length: { length: 'short' },
+  move_item: { section: 'experience', from: 2, to: 1 },
+  remove_item: { section: 'skills', item: 3 },
+  read_aloud: {},
+  undo: {},
+  redo: {},
+  show_changes: {},
+  switch_letter_style: { style: 'Plain' },
+  approve_documents: {},
+  export_documents: {},
+  fill_field: { field: 'the salary box' },
+  change_answer: { field: 'notice period', value: '2 weeks' },
+  skip_field: { field: 'the second dropdown' },
+  explain_field: { field: 'question 3' },
+  list_remaining: {},
+  scroll: { direction: 'down' },
+  next_page: {},
+  pause_agent: {},
+  resume_agent: {},
+  take_over: {},
+  where_is_submit: {},
+  save_to_personal_data: { label: 'Notice period', value: '2 weeks' },
+  save_to_answer_bank: { question: 'Why us?', answer: 'The mission.' },
+  clarify: { missing: 'field' },
+  help: {},
+  stop_listening: {},
+  ignore: {},
+  refuse: { reason: 'submit' },
+};
+
+describe('the command catalog', () => {
+  it('holds exactly the commands of the plan', () => {
+    expect([...COMMAND_NAMES].sort()).toEqual(Object.keys(VALID).sort());
+    expect(COMMAND_NAMES).toHaveLength(41);
+    expect(Object.keys(COMMAND_AREAS).sort()).toEqual([...COMMAND_NAMES].sort());
+  });
+
+  it.each(COMMAND_NAMES)('%s parses with valid arguments and refuses unknown keys', (name) => {
+    const args = VALID[name]!;
+    expect(commandSchema.safeParse({ name, args }).success).toBe(true);
+    expect(commandSchema.safeParse({ name, args: { ...args, extra: 1 } }).success).toBe(false);
+    expect(commandSchema.safeParse({ name, args, extra: 1 }).success).toBe(false);
+  });
+
+  it('refuses a name that is not in the catalog', () => {
+    for (const name of ['submit_application', 'delete_resume', 'send', 'set_api_key']) {
+      expect(commandSchema.safeParse({ name, args: {} }).success).toBe(false);
+    }
+  });
+
+  it('caps long text', () => {
+    expect(
+      commandSchema.safeParse({ name: 'provide_value', args: { value: 'x'.repeat(2001) } }).success,
+    ).toBe(false);
+    expect(commandSchema.safeParse({ name: 'provide_value', args: { value: '' } }).success).toBe(
+      false,
+    );
+  });
+
+  it('puts the V1 commands where the first version needs them', () => {
+    const expected = [
+      'open_screen',
+      'open_application',
+      'list_needs_you',
+      'read_status',
+      'pause_queue',
+      'resume_queue',
+      'add_job_from_clipboard',
+      'set_setting',
+      'answer_pending',
+      'provide_value',
+      'clarify',
+      'help',
+      'stop_listening',
+      'ignore',
+      'refuse',
+    ];
+    expect([...AVAILABLE_IN_V1].sort()).toEqual([...expected].sort());
+    expect(COMMAND_AREAS.undo).toBe('documents');
+    expect(COMMAND_AREAS.where_is_submit).toBe('browser');
+    expect(COMMAND_AREAS.answer_pending).toBe('answer');
+  });
+
+  it('answers a request to send in an application only with a refusal', () => {
+    // This word is a command name and the reason of the refusal, both known to be safe: the first
+    // only scrolls the button into view, the second is how every such request ends. Every other
+    // name and value in the schema must be free of these words, so no command can act on them.
+    const SAFE = new Set(['where_is_submit', 'submit']);
+    const BANNED = /submit|apply|send|finish|password|api.?key|delete/i;
+    const found: string[] = [];
+    const walk = (schema: z.ZodType): void => {
+      const def = schema._zod.def as unknown as Record<string, unknown>;
+      if (def.type === 'object') {
+        for (const [key, value] of Object.entries((schema as z.ZodObject).shape)) {
+          found.push(key);
+          walk(value as z.ZodType);
+        }
+      } else if (def.type === 'enum') {
+        found.push(...Object.values(def.entries as object).map(String));
+      } else if (def.type === 'literal') {
+        found.push(...(def.values as unknown[]).map(String));
+      } else if (def.type === 'union') {
+        for (const option of def.options as z.ZodType[]) walk(option);
+      } else if (def.inner) {
+        walk(def.inner as z.ZodType);
+      } else if (def.innerType) {
+        walk(def.innerType as z.ZodType);
+      }
+    };
+    walk(commandSchema);
+    expect(found).toContain('where_is_submit');
+    expect(found).toContain('submit');
+    expect(found.filter((word) => BANNED.test(word) && !SAFE.has(word))).toEqual([]);
+    // The two safe words appear nowhere else: one name, one refusal reason.
+    expect(found.filter((word) => word === 'where_is_submit')).toHaveLength(1);
+    expect(found.filter((word) => word === 'submit')).toHaveLength(1);
+  });
+});
+
+describe('set_setting', () => {
+  const set = (args: unknown) => commandSchema.safeParse({ name: 'set_setting', args }).success;
+
+  it('changes only the safe settings, within range', () => {
+    expect(set({ setting: 'voice_speed', value: 1.5 })).toBe(true);
+    expect(set({ setting: 'voice_replies', value: false })).toBe(true);
+    expect(set({ setting: 'theme', value: 'light' })).toBe(true);
+    expect(set({ setting: 'font_size', value: 150 })).toBe(true);
+    expect(set({ setting: 'font_size', value: 500 })).toBe(false);
+    expect(set({ setting: 'voice_speed', value: 9 })).toBe(false);
+    expect(set({ setting: 'theme', value: 'pink' })).toBe(false);
+  });
+
+  it('refuses the browser agent, models and budgets', () => {
+    for (const setting of [
+      'browser_agent',
+      'model_resume',
+      'model_voice',
+      'agent_max_cost',
+      'use_openrouter',
+      'queue_max',
+    ]) {
+      expect(set({ setting, value: 'off' })).toBe(false);
+      expect(set({ setting, value: 0 })).toBe(false);
+    }
+  });
+});
+
+describe('the voice task', () => {
+  it('is a task with its own model', () => {
+    expect(taskSchema.safeParse('voice').success).toBe(true);
+  });
+
+  it('has results for every way a request ends, including not yet', () => {
+    expect([...COMMAND_RESULTS].sort()).toEqual([
+      'cancelled',
+      'clarified',
+      'done',
+      'failed',
+      'not_yet',
+      'refused',
+    ]);
+  });
+});

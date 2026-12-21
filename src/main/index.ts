@@ -540,6 +540,7 @@ async function start(environment: Environment): Promise<void> {
       current.model_resume,
       current.model_cover_letter,
       current.model_apply,
+      current.model_voice,
       current.provider_notice,
     ]);
   let lastModelChoice = modelChoice(settings.get());

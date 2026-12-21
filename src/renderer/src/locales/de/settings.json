@@ -122,7 +122,11 @@
     "task": {
       "resume": "Lebensläufe schreiben",
       "cover_letter": "Anschreiben schreiben",
-      "apply": "Bewerbungen ausfüllen"
+      "apply": "Bewerbungen ausfüllen",
+      "voice": "Anfragen verstehen"
+    },
+    "taskHint": {
+      "voice": "Versteht, was Sie Alex schreiben. Ohne Auswahl hier wird das Modell für Lebensläufe verwendet."
     },
     "automatic": "Von Alex gewählt",
     "none": "Noch kein Modell. Verbinden Sie OpenRouter oder nutzen Sie ein Modell auf Ihrem Computer.",

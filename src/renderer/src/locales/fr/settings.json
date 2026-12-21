@@ -122,7 +122,11 @@
     "task": {
       "resume": "Rédaction des CV",
       "cover_letter": "Rédaction des lettres de motivation",
-      "apply": "Remplissage des candidatures"
+      "apply": "Remplissage des candidatures",
+      "voice": "Compréhension des demandes"
+    },
+    "taskHint": {
+      "voice": "Comprend ce que vous écrivez à Alex. Sans choix ici, le modèle de rédaction des CV est utilisé."
     },
     "automatic": "Choisi par Alex",
     "none": "Aucun modèle pour l’instant. Connectez OpenRouter ou utilisez un modèle sur votre ordinateur.",

@@ -199,3 +199,31 @@ export const answerBank = sqliteTable('answer_bank', {
   createdAt: integer('created_at').notNull(),
   updatedAt: integer('updated_at').notNull(),
 });
+
+/**
+ * What was typed or said to Alex and what came of it. Only the redacted text: values the person
+ * dictated, and details Alex holds, are placeholders here, never the real ones.
+ */
+export const commandLog = sqliteTable('command_log', {
+  id: text('id').primaryKey(),
+  applicationId: text('application_id').references(() => applications.id, {
+    onDelete: 'cascade',
+  }),
+  threadId: text('thread_id').notNull(),
+  /** `voice` or `typed`. */
+  inputKind: text('input_kind').notNull(),
+  transcriptRedacted: text('transcript_redacted').notNull(),
+  /** The command the request became, as JSON, after redaction too. */
+  commandJson: text('command_json').notNull(),
+  /** See `COMMAND_RESULTS`. */
+  result: text('result').notNull(),
+  /** The document version a command wrote, if it did. */
+  documentVersionId: text('document_version_id').references(() => documents.id, {
+    onDelete: 'set null',
+  }),
+  /** Which speech engine heard it. Null for typed requests. */
+  sttEngine: text('stt_engine'),
+  /** US dollars. Null when nothing was billed or the provider didn't say. */
+  costUsd: real('cost_usd'),
+  createdAt: integer('created_at').notNull(),
+});

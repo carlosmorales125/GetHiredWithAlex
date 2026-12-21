@@ -84,13 +84,30 @@ const chosen = async () => {
 };
 
 describe('the model for each task', () => {
+  it('lets voice follow the resume model until it has its own', async () => {
+    settings.model_resume = { provider: 'openrouter', model: 'a/paid' };
+    expect((await service.overview()).tasks.voice).toEqual({
+      ref: settings.model_resume,
+      automatic: false,
+    });
+    expect((await service.targets()).voice).toMatchObject({ model: 'a/paid' });
+    settings.model_voice = { provider: 'openrouter', model: free };
+    expect((await service.overview()).tasks.voice).toEqual({
+      ref: settings.model_voice,
+      automatic: false,
+    });
+    expect((await service.targets()).voice).toMatchObject({ model: free });
+    // A voice model on a provider that is off isn't used.
+    settings.model_voice = { provider: 'local', model: 'gone' };
+    expect((await service.overview()).tasks.voice.ref).toEqual(settings.model_resume);
+  });
   it('is a free OpenRouter model at first', async () => {
     const ref = `openrouter ${free}`;
-    expect(await chosen()).toEqual({ resume: ref, cover_letter: ref, apply: ref });
+    expect(await chosen()).toEqual({ resume: ref, cover_letter: ref, apply: ref, voice: ref });
   });
   it('is nothing before any provider is set up', async () => {
     connected = false;
-    expect(await chosen()).toEqual({ resume: null, cover_letter: null, apply: null });
+    expect(await chosen()).toEqual({ resume: null, cover_letter: null, apply: null, voice: null });
     expect(await service.targets()).toEqual({});
     // Someone who uses local models only never contacts OpenRouter.
     expect(listed).toBe(0);
@@ -99,7 +116,7 @@ describe('the model for each task', () => {
     connected = false;
     settings.use_local = true;
     const ref = 'local llama3.2:latest';
-    expect(await chosen()).toEqual({ resume: ref, cover_letter: ref, apply: ref });
+    expect(await chosen()).toEqual({ resume: ref, cover_letter: ref, apply: ref, voice: ref });
     expect((await service.overview()).allLocal).toBe(true);
   });
   it('is local for writing and OpenRouter for applying with both', async () => {
@@ -108,6 +125,7 @@ describe('the model for each task', () => {
       resume: 'local llama3.2:latest',
       cover_letter: 'local llama3.2:latest',
       apply: `openrouter ${free}`,
+      voice: 'local llama3.2:latest',
     });
     expect((await service.overview()).allLocal).toBe(false);
     // Applying doesn't count when the user turned the browser agent off.

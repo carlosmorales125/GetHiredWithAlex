@@ -1,0 +1,232 @@
+import { z } from 'zod';
+import { LETTER_LENGTHS, LETTER_TONES } from './letters';
+import { screenNameSchema } from './screen-context';
+import { FONT_SCALE } from './settings';
+
+/**
+ * The closed list of what a typed or spoken request can ask Alex to do. A model may only return
+ * one of these, each with its own strict arguments; anything else fails validation.
+ *
+ * There is no command to send in an application, and there never will be: a request to do that
+ * becomes `refuse` with the reason `submit`. Nor is there one to delete data, change a key, a
+ * password, a budget or a guard setting, or to answer anything about equal opportunity. Those
+ * stay clicks in the interface. `where_is_submit` only brings the button into view.
+ */
+
+const text = (max: number) => z.string().trim().min(1).max(max);
+const documentSchema = z.enum(['resume', 'letter']);
+/** A section as the review names it ("summary", "experience"). */
+const sectionSchema = text(60);
+/** A field as the person calls it ("the salary box"), resolved later against the page. */
+const fieldSchema = text(200);
+/** The place of an item in its section, counted from 1. */
+const positionSchema = z.int().min(1).max(200);
+
+const none = z.strictObject({});
+
+/** The settings a request may change: nothing that costs money or guards anything. */
+export const VOICE_SETTINGS = ['voice_speed', 'voice_replies', 'theme', 'font_size'] as const;
+export const settingChangeSchema = z.discriminatedUnion('setting', [
+  z.strictObject({ setting: z.literal('voice_speed'), value: z.number().min(0.5).max(2) }),
+  z.strictObject({ setting: z.literal('voice_replies'), value: z.boolean() }),
+  z.strictObject({ setting: z.literal('theme'), value: z.enum(['system', 'light', 'dark']) }),
+  z.strictObject({
+    setting: z.literal('font_size'),
+    value: z.int().min(FONT_SCALE.min).max(FONT_SCALE.max),
+  }),
+]);
+
+/** Every command with its arguments. The order is the catalog's. */
+const catalog = {
+  // App and queue
+  open_screen: { area: 'app', v1: true, args: z.strictObject({ screen: screenNameSchema }) },
+  open_application: {
+    area: 'app',
+    v1: true,
+    args: z.strictObject({
+      applicationId: z.uuid().optional(),
+      company: text(200).optional(),
+    }),
+  },
+  list_needs_you: { area: 'app', v1: true, args: none },
+  read_status: { area: 'app', v1: true, args: none },
+  pause_queue: { area: 'app', v1: true, args: none },
+  resume_queue: { area: 'app', v1: true, args: none },
+  add_job_from_clipboard: { area: 'app', v1: true, args: none },
+  set_setting: { area: 'app', v1: true, args: settingChangeSchema },
+  // Answering Alex
+  answer_pending: {
+    area: 'answer',
+    v1: true,
+    args: z.strictObject({ optionId: text(100), value: text(2000).optional() }),
+  },
+  provide_value: { area: 'answer', v1: true, args: z.strictObject({ value: text(2000) }) },
+  // Documents
+  edit_document: {
+    area: 'documents',
+    v1: false,
+    args: z.strictObject({
+      document: documentSchema.optional(),
+      section: sectionSchema.optional(),
+      instruction: text(1000),
+    }),
+  },
+  regenerate_section: {
+    area: 'documents',
+    v1: false,
+    args: z.strictObject({
+      document: documentSchema.optional(),
+      section: sectionSchema.optional(),
+      wish: text(1000).optional(),
+    }),
+  },
+  change_tone: {
+    area: 'documents',
+    v1: false,
+    args: z.strictObject({ tone: z.enum(LETTER_TONES) }),
+  },
+  change_length: {
+    area: 'documents',
+    v1: false,
+    args: z.strictObject({ length: z.enum(LETTER_LENGTHS) }),
+  },
+  move_item: {
+    area: 'documents',
+    v1: false,
+    args: z.strictObject({
+      document: documentSchema.optional(),
+      section: sectionSchema,
+      from: positionSchema,
+      to: positionSchema,
+    }),
+  },
+  remove_item: {
+    area: 'documents',
+    v1: false,
+    args: z.strictObject({
+      document: documentSchema.optional(),
+      section: sectionSchema,
+      item: positionSchema,
+    }),
+  },
+  read_aloud: {
+    area: 'documents',
+    v1: false,
+    args: z.strictObject({
+      document: documentSchema.optional(),
+      section: sectionSchema.optional(),
+    }),
+  },
+  undo: { area: 'documents', v1: false, args: none },
+  redo: { area: 'documents', v1: false, args: none },
+  show_changes: { area: 'documents', v1: false, args: none },
+  switch_letter_style: {
+    area: 'documents',
+    v1: false,
+    args: z.strictObject({ style: text(100) }),
+  },
+  approve_documents: { area: 'documents', v1: false, args: none },
+  export_documents: { area: 'documents', v1: false, args: none },
+  // Browser co-pilot
+  fill_field: {
+    area: 'browser',
+    v1: false,
+    args: z.strictObject({
+      field: fieldSchema,
+      value: text(2000).optional(),
+      source: z.enum(['personal_data', 'answer_bank']).optional(),
+    }),
+  },
+  change_answer: {
+    area: 'browser',
+    v1: false,
+    args: z.strictObject({ field: fieldSchema, value: text(2000) }),
+  },
+  skip_field: { area: 'browser', v1: false, args: z.strictObject({ field: fieldSchema }) },
+  explain_field: { area: 'browser', v1: false, args: z.strictObject({ field: fieldSchema }) },
+  list_remaining: { area: 'browser', v1: false, args: none },
+  scroll: {
+    area: 'browser',
+    v1: false,
+    args: z.strictObject({ direction: z.enum(['up', 'down', 'top', 'bottom']) }),
+  },
+  next_page: { area: 'browser', v1: false, args: none },
+  pause_agent: { area: 'browser', v1: false, args: none },
+  resume_agent: { area: 'browser', v1: false, args: none },
+  take_over: { area: 'browser', v1: false, args: none },
+  // Brings the button into view. It never clicks it.
+  where_is_submit: { area: 'browser', v1: false, args: none },
+  // Personal data
+  save_to_personal_data: {
+    area: 'personal',
+    v1: false,
+    args: z.strictObject({ label: text(100), value: text(2000) }),
+  },
+  save_to_answer_bank: {
+    area: 'personal',
+    v1: false,
+    args: z.strictObject({ question: text(500), answer: text(2000) }),
+  },
+  // Conversation
+  clarify: {
+    area: 'conversation',
+    v1: true,
+    args: z.strictObject({
+      missing: z.enum(['document', 'section', 'field', 'value', 'option', 'other']),
+    }),
+  },
+  help: {
+    area: 'conversation',
+    v1: true,
+    args: z.strictObject({ topic: text(100).optional() }),
+  },
+  stop_listening: { area: 'conversation', v1: true, args: none },
+  ignore: { area: 'conversation', v1: true, args: none },
+  // Anything not allowed. Every request to send in an application lands here with 'submit'.
+  refuse: {
+    area: 'conversation',
+    v1: true,
+    args: z.strictObject({ reason: z.enum(['submit', 'not_allowed', 'unknown']) }),
+  },
+} as const;
+
+export type CommandName = keyof typeof catalog;
+export const COMMAND_NAMES = Object.keys(catalog) as CommandName[];
+
+export type CommandArea = 'app' | 'answer' | 'documents' | 'browser' | 'personal' | 'conversation';
+
+export const COMMAND_AREAS = Object.fromEntries(
+  COMMAND_NAMES.map((name) => [name, catalog[name].area]),
+) as Record<CommandName, CommandArea>;
+
+/** What the first version understands. The rest answers "not yet". */
+export const AVAILABLE_IN_V1: ReadonlySet<CommandName> = new Set(
+  COMMAND_NAMES.filter((name) => catalog[name].v1),
+);
+
+type Entry<N extends CommandName> = z.ZodObject<{
+  name: z.ZodLiteral<N>;
+  args: (typeof catalog)[N]['args'];
+}>;
+
+const entries = COMMAND_NAMES.map((name) =>
+  z.strictObject({ name: z.literal(name), args: catalog[name].args }),
+) as unknown as [Entry<CommandName>, ...Entry<CommandName>[]];
+
+export const commandSchema = z.discriminatedUnion('name', entries);
+/** Each command with exactly its own arguments, so `name` narrows `args`. */
+export type Command = {
+  [N in CommandName]: { name: N; args: z.infer<(typeof catalog)[N]['args']> };
+}[CommandName];
+
+/** How a command ended, as the log keeps it. */
+export const COMMAND_RESULTS = [
+  'done',
+  'refused',
+  'clarified',
+  'cancelled',
+  'failed',
+  'not_yet',
+] as const;
+export const commandResultSchema = z.enum(COMMAND_RESULTS);
+export type CommandResult = z.infer<typeof commandResultSchema>;

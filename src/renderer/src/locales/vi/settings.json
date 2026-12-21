@@ -122,7 +122,11 @@
     "task": {
       "resume": "Viết CV",
       "cover_letter": "Viết thư xin việc",
-      "apply": "Điền đơn ứng tuyển"
+      "apply": "Điền đơn ứng tuyển",
+      "voice": "Hiểu yêu cầu"
+    },
+    "taskHint": {
+      "voice": "Đọc hiểu những gì bạn nhập cho Alex. Nếu không chọn ở đây, dùng mô hình viết CV."
     },
     "automatic": "Do Alex chọn",
     "none": "Chưa có mô hình nào. Hãy kết nối OpenRouter hoặc dùng một mô hình trên máy tính của bạn.",

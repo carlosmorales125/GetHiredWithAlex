@@ -1,7 +1,7 @@
 import { z } from 'zod';
 
 /** What the user picks a model for. Each has its own setting. */
-export const TASKS = ['resume', 'cover_letter', 'apply'] as const;
+export const TASKS = ['resume', 'cover_letter', 'apply', 'voice'] as const;
 export const taskSchema = z.enum(TASKS);
 export type Task = z.infer<typeof taskSchema>;
 
@@ -53,6 +53,8 @@ export const TASK_NEEDS: Record<
   resume: { context: 16_000, tools: false, input: 12_000, output: 4_000 },
   cover_letter: { context: 16_000, tools: false, input: 6_000, output: 1_200 },
   apply: { context: 32_000, tools: true, input: 400_000, output: 10_000 },
+  // A spoken or typed request is short; the model must still answer in a fixed format.
+  voice: { context: 8_000, tools: false, input: 1_500, output: 300 },
 };
 
 export type ModelProblem =
@@ -141,6 +143,7 @@ export const modelOverviewSchema = z.object({
     resume: taskChoiceSchema,
     cover_letter: taskChoiceSchema,
     apply: taskChoiceSchema,
+    voice: taskChoiceSchema,
   }),
   /** True when no task in use sends anything off this computer. */
   allLocal: z.boolean(),

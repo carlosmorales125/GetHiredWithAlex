@@ -48,6 +48,7 @@ function TaskModel({ task, overview }: { task: Task; overview: ModelOverview }) 
   return (
     <div className="border-t border-border py-4">
       <h3 className="font-semibold">{t(`models.task.${task}`)}</h3>
+      {task === 'voice' && <p className="text-muted-foreground">{t('models.taskHint.voice')}</p>}
       <div className="mt-1 flex flex-wrap items-start justify-between gap-x-6 gap-y-3">
         <div className="min-w-0 flex-1 basis-60">
           {ref ? (
@@ -125,7 +126,12 @@ export function ModelSettings() {
               className="mt-4"
               onClick={() =>
                 save.mutate(
-                  { model_resume: null, model_cover_letter: null, model_apply: null },
+                  {
+                    model_resume: null,
+                    model_cover_letter: null,
+                    model_apply: null,
+                    model_voice: null,
+                  },
                   { onSuccess: () => announce(t('models.resetDone')) },
                 )
               }

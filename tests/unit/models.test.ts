@@ -17,7 +17,7 @@ const model = (changes: Partial<ModelInfo> = {}): ModelInfo => ({
 
 describe('problemsFor', () => {
   it('finds nothing wrong with a capable model', () => {
-    for (const task of ['resume', 'cover_letter', 'apply'] as const) {
+    for (const task of ['resume', 'cover_letter', 'apply', 'voice'] as const) {
       expect(problemsFor(model(), task)).toEqual([]);
     }
   });

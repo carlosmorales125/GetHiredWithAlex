@@ -122,7 +122,11 @@
     "task": {
       "resume": "Escrever currículos",
       "cover_letter": "Escrever cartas de apresentação",
-      "apply": "Preencher candidaturas"
+      "apply": "Preencher candidaturas",
+      "voice": "Compreender pedidos"
+    },
+    "taskHint": {
+      "voice": "Interpreta os pedidos dirigidos a Alex. Sem escolha, é usado o modelo que escreve currículos."
     },
     "automatic": "Escolhido por Alex",
     "none": "Ainda sem modelo. Ligue o OpenRouter ou use um modelo no seu computador.",

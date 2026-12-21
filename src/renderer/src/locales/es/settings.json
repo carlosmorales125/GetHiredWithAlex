@@ -122,7 +122,11 @@
     "task": {
       "resume": "Escribir currículums",
       "cover_letter": "Escribir cartas de presentación",
-      "apply": "Rellenar solicitudes"
+      "apply": "Rellenar solicitudes",
+      "voice": "Entender solicitudes"
+    },
+    "taskHint": {
+      "voice": "Interpreta lo que le escribes a Alex. Si no eliges ninguno, se usa el modelo para redactar el currículum."
     },
     "automatic": "Elegido por Alex",
     "none": "Aún no hay ningún modelo. Conecta OpenRouter o usa un modelo en tu computadora.",

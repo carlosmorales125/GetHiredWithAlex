@@ -301,7 +301,7 @@ function ContextSizes() {
         {t('local.context')}
       </summary>
       <p className="mt-2 text-muted-foreground">{t('local.contextHint')}</p>
-      {TASKS.map((task) => (
+      {TASKS.filter((task) => task !== 'voice').map((task) => (
         <Select
           key={task}
           label={t(`models.task.${task}`)}

@@ -50,6 +50,9 @@ function optionsFor(question: PendingInterrupt['question']): InterruptOption[] {
     case 'budget':
     case 'paused':
       return [o('continue'), o('stop')];
+    // Directives themselves come from commands, never from this list.
+    case 'await_directive':
+      return [o('continue'), o('stop')];
     case 'await_manual_outcome':
       return [o('not_now')];
     case 'review_drafts':

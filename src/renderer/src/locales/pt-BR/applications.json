@@ -282,6 +282,13 @@
       "title": "O Alex está pausado",
       "text": "O Alex pausou o preenchimento do formulário, como você pediu. Continue para seguir desta página ou pare para conferir o que já foi preenchido."
     },
+    "together": {
+      "title": "Preencher juntos",
+      "text": "O Alex preenche só o que você pedir. Diga ao Alex o que preencher agora, ou deixe o Alex preencher o resto.",
+      "remaining": "Ainda vazios nesta página",
+      "none": "Não falta nada para preencher nesta página.",
+      "fillRest": "Preencher o resto para mim"
+    },
     "budget": {
       "text": "O Alex gastou {spent} do limite de {limit} para esta candidatura.",
       "goOn": "Continuar",

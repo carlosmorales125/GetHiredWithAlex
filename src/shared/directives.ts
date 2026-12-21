@@ -22,6 +22,12 @@ export const directiveSchema = z.discriminatedUnion('kind', [
   z.strictObject({ ...base, kind: z.literal('skip_optional') }),
   /** Stop at the next step and wait for Continue or Stop. */
   z.strictObject({ ...base, kind: z.literal('pause') }),
+  /**
+   * Go on to the form's next step, as the automatic pace would, and still through the guards: a
+   * button that sends the application leads to the review, never a click. For this page only:
+   * never held for a later one.
+   */
+  z.strictObject({ ...base, kind: z.literal('next_page') }),
 ]);
 export type Directive = z.infer<typeof directiveSchema>;
 

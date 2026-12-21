@@ -282,6 +282,13 @@
       "title": "Alex pausiert",
       "text": "Alex hat das Ausfüllen des Formulars wie gewünscht angehalten. Fahren Sie fort, um auf dieser Seite weiterzumachen, oder stoppen Sie, um zu prüfen, was bisher ausgefüllt ist."
     },
+    "together": {
+      "title": "Gemeinsam ausfüllen",
+      "text": "Alex füllt nur aus, worum Sie bitten. Sagen Sie Alex, was als Nächstes auszufüllen ist, oder lassen Sie Alex den Rest ausfüllen.",
+      "remaining": "Auf dieser Seite noch leer",
+      "none": "Auf dieser Seite ist nichts mehr auszufüllen.",
+      "fillRest": "Rest für mich ausfüllen"
+    },
     "budget": {
       "text": "Alex hat für diese Bewerbung {spent} von {limit} Limit ausgegeben.",
       "goOn": "Weitermachen",

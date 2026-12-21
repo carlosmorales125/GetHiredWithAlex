@@ -282,6 +282,13 @@
       "title": "Alex已暂停",
       "text": "Alex已按你的要求暂停填写表单。选择继续即可从此页接着填写，或停止以查看目前已填写的内容。"
     },
+    "together": {
+      "title": "一起填写",
+      "text": "Alex 只填写你要求的内容。告诉 Alex 接下来填写什么，或让 Alex 填写其余部分。",
+      "remaining": "此页面上仍为空的字段",
+      "none": "此页面上已没有需要填写的内容。",
+      "fillRest": "帮我填写其余部分"
+    },
     "budget": {
       "text": "Alex在此申请上已花费 {spent}，上限为 {limit}。",
       "goOn": "继续",

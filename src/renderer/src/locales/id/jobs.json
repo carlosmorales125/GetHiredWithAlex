@@ -150,6 +150,7 @@
       "takeover": "Ambil alih di browser: masuk atau buktikan bahwa Anda manusia.",
       "budget": "Putuskan apakah Alex melanjutkan: sebagian besar batas biaya sudah terpakai.",
       "paused": "Alex menjeda pengisian formulir. Lanjutkan atau hentikan.",
+      "await_directive": "Beri tahu Alex apa yang diisi berikutnya.",
       "review_before_submit": "Periksa formulir yang sudah diisi, lalu kirim sendiri.",
       "await_manual_outcome": "Beri tahu apakah Anda sudah mengirim lamaran.",
       "read_problem": "Alex tidak dapat membaca lowongan.",

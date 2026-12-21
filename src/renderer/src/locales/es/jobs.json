@@ -150,6 +150,7 @@
       "takeover": "Toma el control en el navegador: inicia sesión o demuestra que eres una persona.",
       "budget": "Decide si Alex continúa: se alcanzó la mayor parte del límite de costo.",
       "paused": "Alex pausó el relleno del formulario. Continúa o detente.",
+      "await_directive": "Dile a Alex qué rellenar ahora.",
       "review_before_submit": "Revisa el formulario rellenado y luego envíalo tú.",
       "await_manual_outcome": "Indica si enviaste la solicitud.",
       "read_problem": "Alex no pudo leer la oferta.",

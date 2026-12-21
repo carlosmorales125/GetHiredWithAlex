@@ -56,6 +56,10 @@ const questions: Record<string, { graph: 'application' | 'apply'; question: unkn
   takeover: { graph: 'apply', question: { kind: 'takeover', reason: 'sign_in', url: null } },
   budget: { graph: 'apply', question: { kind: 'budget', spent: 1, limit: 2 } },
   paused: { graph: 'apply', question: { kind: 'paused' } },
+  await_directive: {
+    graph: 'apply',
+    question: { kind: 'await_directive', remaining: ['Phone', 'City'] },
+  },
   review_before_submit: {
     graph: 'apply',
     question: { kind: 'review_before_submit', reason: 'final', fills: [], yourself: [] },
@@ -74,6 +78,7 @@ const EXPECTED: Record<string, string[]> = {
   takeover: ['continue', 'stop'],
   budget: ['continue', 'stop'],
   paused: ['continue', 'stop'],
+  await_directive: ['continue', 'stop'],
   review_before_submit: [],
 };
 
@@ -207,6 +212,21 @@ describe('InterruptService', () => {
       const s = setup('paused');
       expect(await s.service.answer(ID, s.service.pending(ID)!.key, id)).toBe('ok');
       expect(s.apply.answer).toHaveBeenCalledWith(ID, { action: id });
+    }
+  });
+
+  it('answers filling together with continue or stop, never with a directive or submitted', async () => {
+    for (const id of ['continue', 'stop']) {
+      const s = setup('await_directive');
+      expect(await s.service.answer(ID, s.service.pending(ID)!.key, id)).toBe('ok');
+      expect(s.apply.answer).toHaveBeenCalledWith(ID, { action: id });
+    }
+    for (const id of ['direct', 'submitted']) {
+      const s = setup('await_directive');
+      expect(await s.service.answer(ID, s.service.pending(ID)!.key, id, 'Phone')).toBe(
+        'not_offered',
+      );
+      expect(s.apply.answer).not.toHaveBeenCalled();
     }
   });
 

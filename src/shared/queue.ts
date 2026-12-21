@@ -23,6 +23,8 @@ export const WAITING_FOR = [
   'budget',
   /** The user asked Alex to pause filling. */
   'paused',
+  /** Filling together: Alex waits for the user to say what to fill next. */
+  'await_directive',
   'review_before_submit',
   'await_manual_outcome',
   /** Its page couldn't be read. */

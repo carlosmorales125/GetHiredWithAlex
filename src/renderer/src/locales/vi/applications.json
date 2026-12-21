@@ -282,6 +282,13 @@
       "title": "Alex đang tạm dừng",
       "text": "Alex đã tạm dừng điền biểu mẫu theo yêu cầu của bạn. Tiếp tục để làm tiếp từ trang này, hoặc dừng để kiểm tra những gì đã điền."
     },
+    "together": {
+      "title": "Cùng điền",
+      "text": "Alex chỉ điền những gì bạn yêu cầu. Hãy cho Alex biết cần điền gì tiếp theo, hoặc để Alex điền phần còn lại.",
+      "remaining": "Vẫn còn trống trên trang này",
+      "none": "Trang này không còn gì cần điền.",
+      "fillRest": "Điền phần còn lại giúp tôi"
+    },
     "budget": {
       "text": "Alex đã chi {spent} trên giới hạn {limit} cho hồ sơ ứng tuyển này.",
       "goOn": "Tiếp tục",

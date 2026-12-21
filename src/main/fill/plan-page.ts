@@ -119,6 +119,14 @@ export function fileFor(label: string): 'resume' | 'cover_letter' | null {
 }
 
 const CAPTCHA = /captcha|i'?m not a robot|verify (?:that )?you(?:'re| are) (?:a )?human/iu;
+
+/** Whether only the user can go on here: a CAPTCHA, or a sign-in. */
+export function takeoverOn(page: PageState): 'captcha' | 'sign_in' | null {
+  const words = [page.title ?? '', ...page.outline, ...page.buttons.map(({ name }) => name)];
+  if (words.some((text) => CAPTCHA.test(text))) return 'captcha';
+  if (page.fields.some(({ kind, filled }) => kind === 'password' && !filled)) return 'sign_in';
+  return null;
+}
 const CHECKED = /^(?:yes|true|checked|on)$/i;
 /** Whether an answer checks a box, in any language Alex speaks. */
 const checks = (value: string) => {
@@ -204,12 +212,8 @@ export function planPage(input: {
   const kept: Kept[] = [];
   const yourself: string[] = [];
   const notes = { skipped, kept, yourself };
-  const words = [page.title ?? '', ...page.outline, ...page.buttons.map(({ name }) => name)];
-  if (words.some((text) => CAPTCHA.test(text)))
-    return { next: 'takeover', reason: 'captcha', ...notes };
-  if (page.fields.some(({ kind, filled }) => kind === 'password' && !filled)) {
-    return { next: 'takeover', reason: 'sign_in', ...notes };
-  }
+  const blocked = takeoverOn(page);
+  if (blocked) return { next: 'takeover', reason: blocked, ...notes };
 
   const plan: Planned[] = [];
   const toDraft: string[] = [];
@@ -378,10 +382,38 @@ export function planPage(input: {
 const BACK =
   /^(?:<\s*)?(?:back|go back|previous|previous step|prev|zurück|zurueck|vorherige|anterior|volver|atrás|voltar|retroceder|précédent|precedent|retour|kembali|sebelumnya|назад|предыдущий|戻る|前へ|上一步|返回|पीछे|पिछला|मागे|मागील|السابق|رجوع|عودة|پیچھے|واپس|পিছনে|পূর্ববর্তী|trở lại|quay lại|trước|వెనుకకు|మునుపటి)(?:\s*>)?$/i;
 
-type LeavePlan = { next: 'act'; plan: Planned[] } | { next: 'review' } | { next: 'choose' };
+export type LeavePlan = { next: 'act'; plan: Planned[] } | { next: 'review' } | { next: 'choose' };
 
-/** How to leave a page whose fields are all done. */
-function goOn(page: PageState, filledBefore: boolean): LeavePlan {
+/**
+ * The fields of a page still to fill, by their labels as Alex asks them: empty, or an upload not
+ * done yet, and not one the person fills in themselves. Labels only, never a value.
+ */
+export function fieldsLeft(
+  page: PageState,
+  setup: FillSetup,
+  uploaded: readonly string[],
+): string[] {
+  const jobCountry = setup.jobCountry ?? null;
+  const left: string[] = [];
+  for (const field of page.fields.map(asAsked)) {
+    if (field.kind === 'password') continue;
+    const language = labelLanguage(field.label, setup.language, jobCountry);
+    if (yourselfReason(field.label, language, jobCountry, { field: formFieldOf(field) })) continue;
+    const empty =
+      field.kind === 'file'
+        ? !uploaded.includes(`${page.url}|${questionKey(field.label)}`)
+        : !field.filled;
+    if (empty && !left.includes(field.label)) left.push(field.label);
+  }
+  return left;
+}
+
+/**
+ * How to leave a page whose fields are all done, or which the user said to leave: the one button
+ * that sends this step, the review when only a button that sends the application is left, or a
+ * model's choice.
+ */
+export function goOn(page: PageState, filledBefore: boolean): LeavePlan {
   // Back never leads on: going back and forth would only use up the steps.
   const shown = page.buttons.filter(({ inMain, name }) => inMain && !BACK.test(name.trim()));
   const filledOnPage = filledBefore || page.fields.some(({ filled }) => filled);

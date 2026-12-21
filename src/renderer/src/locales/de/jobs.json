@@ -150,6 +150,7 @@
       "takeover": "Übernehmen Sie im Browser: Melden Sie sich an oder zeigen Sie, dass Sie ein Mensch sind.",
       "budget": "Entscheiden Sie, ob Alex weitermacht: Der Großteil des Kostenlimits ist erreicht.",
       "paused": "Alex hat das Ausfüllen des Formulars angehalten. Fortfahren oder stoppen.",
+      "await_directive": "Sagen Sie Alex, was als Nächstes auszufüllen ist.",
       "review_before_submit": "Prüfen Sie das ausgefüllte Formular und senden Sie es dann selbst ab.",
       "await_manual_outcome": "Geben Sie an, ob Sie die Bewerbung gesendet haben.",
       "read_problem": "Alex konnte die Anzeige nicht lesen.",

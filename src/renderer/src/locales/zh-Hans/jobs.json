@@ -150,6 +150,7 @@
       "takeover": "在浏览器中接手：登录或证明你是真人。",
       "budget": "决定Alex是否继续：已接近费用上限。",
       "paused": "Alex已暂停填写表单。请继续或停止。",
+      "await_directive": "告诉 Alex 接下来填写什么。",
       "review_before_submit": "检查已填好的表单，然后自己提交。",
       "await_manual_outcome": "告诉Alex你是否已发送申请。",
       "read_problem": "Alex无法读取这则招聘信息。",

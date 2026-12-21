@@ -282,6 +282,13 @@
       "title": "Alex está en pausa",
       "text": "Alex dejó de rellenar el formulario, como pediste. Continúa para seguir desde esta página, o detente para revisar lo que se rellenó hasta ahora."
     },
+    "together": {
+      "title": "Rellenar juntos",
+      "text": "Alex rellena solo lo que pides. Dile a Alex qué rellenar ahora, o deja que Alex rellene el resto.",
+      "remaining": "Aún vacíos en esta página",
+      "none": "No queda nada por rellenar en esta página.",
+      "fillRest": "Rellena el resto por mí"
+    },
     "budget": {
       "text": "Alex gastó {spent} del límite de {limit} para esta solicitud.",
       "goOn": "Continuar",

@@ -282,6 +282,13 @@
       "title": "Alex paused",
       "text": "Alex stopped filling the form, as you asked. Continue to go on from this page, or stop to check what's filled in so far."
     },
+    "together": {
+      "title": "Filling in together",
+      "text": "Alex fills in only what you ask. Tell Alex what to fill in next, or let Alex fill in the rest.",
+      "remaining": "Still empty on this page",
+      "none": "Nothing is left to fill in on this page.",
+      "fillRest": "Fill the rest for me"
+    },
     "budget": {
       "text": "Alex has spent {spent} of the {limit} limit for this application.",
       "goOn": "Go on",

@@ -282,6 +282,13 @@
       "title": "Alex dijeda",
       "text": "Alex menjeda pengisian formulir, sesuai permintaan Anda. Lanjutkan untuk meneruskan dari halaman ini, atau hentikan untuk memeriksa apa yang sudah terisi."
     },
+    "together": {
+      "title": "Mengisi bersama",
+      "text": "Alex hanya mengisi yang Anda minta. Beri tahu Alex apa yang diisi berikutnya, atau biarkan Alex mengisi sisanya.",
+      "remaining": "Masih kosong di halaman ini",
+      "none": "Tidak ada lagi yang perlu diisi di halaman ini.",
+      "fillRest": "Isi sisanya untuk saya"
+    },
     "budget": {
       "text": "Alex sudah memakai {spent} dari batas {limit} untuk lamaran ini.",
       "goOn": "Lanjutkan",

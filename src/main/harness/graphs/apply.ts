@@ -5,6 +5,7 @@ import {
   APPLY_MODES,
   APPLY_OUTCOMES,
   applyAnswerSchema,
+  FILL_PACES,
   fillEntrySchema,
   fillSetupSchema,
   REVIEW_REASONS,
@@ -25,9 +26,12 @@ import { FIELD_KEYS, MODEL_KEYS, type FieldKey } from '../../fill/field-labels';
 import { pageForModel } from '../../fill/page-view';
 import {
   asAsked,
+  fieldsLeft,
+  goOn,
   placementKey,
   planPage,
   questionKey,
+  takeoverOn,
   type PagePlan,
   type PageState,
 } from '../../fill/plan-page';
@@ -153,6 +157,15 @@ const State = new StateSchema({
    * node has that name.
    */
   pauseAsked: z.boolean().default(false),
+  /**
+   * How Alex fills, from the setup when the run starts (`check_browser`). Continue at
+   * `await_directive` makes it `auto` for the rest of the run; the setup itself never changes.
+   */
+  pace: z.enum(FILL_PACES).default('auto'),
+  /** The user said to go on to the form's next step: used, and cleared, by the next plan. */
+  goOnAsked: z.boolean().default(false),
+  /** Filling together: labels of the fields on this page still to fill, for `await_directive`. */
+  remaining: z.array(z.string()).default([]),
 });
 type State = typeof State.State;
 
@@ -257,6 +270,7 @@ function planStep(state: State, minutes: number) {
   const budget = budgetState({ steps: state.steps, minutes, cost: state.cost }, setup.limits);
   if (budget === 'over') return { review: 'budget' as const, next: 'review' };
   if (budget === 'warn' && !state.budgetAsked) return { next: 'budget' };
+  if (state.pace === 'together') return togetherStep(state);
 
   const result: PagePlan = planPage({
     page: state.page as PageState,
@@ -292,7 +306,7 @@ function planStep(state: State, minutes: number) {
       (label, at, all) => !state.yourself.includes(label) && all.indexOf(label) === at,
     ),
   ];
-  const noted = { fills, yourself };
+  const noted = { fills, yourself, goOnAsked: false };
   switch (result.next) {
     case 'act':
       return { ...noted, plan: result.plan, next: 'act' };
@@ -329,6 +343,105 @@ function planStep(state: State, minutes: number) {
   }
 }
 
+/** Adds labels to the fields the person fills in themselves, once each. */
+const withYourself = (known: readonly string[], more: readonly string[]) => [
+  ...known,
+  ...more.filter((label, at, all) => !known.includes(label) && all.indexOf(label) === at),
+];
+
+/**
+ * Filling together: Alex does only what the user asked. A value the user gave for a field still
+ * to fill on this page is planned (and only those fields, as the automatic pace plans them); a
+ * "next page" plans the way on exactly as the automatic pace leaves a page, with the same guards
+ * after it. Anything else waits at `await_directive`. Nothing here asks a model.
+ */
+function togetherStep(state: State) {
+  const setup = state.fill!;
+  const page = state.page as PageState;
+  const input = {
+    setup,
+    given: state.given,
+    drafted: state.drafted,
+    tries: state.tries,
+    uploaded: state.uploaded,
+    filledBefore: filledSoFar(state.fills),
+    classified: state.classified,
+    skipOptional: state.skipOptional,
+  };
+  // Only to list the fields the person fills in themselves: pure code, nothing is done with it.
+  const yourself = withYourself(state.yourself, planPage({ ...input, page }).yourself);
+  const blocked = takeoverOn(page);
+  if (blocked) return { yourself, takeoverReason: blocked, next: 'takeover' };
+
+  const left = fieldsLeft(page, setup, state.uploaded);
+  const asked = page.fields.filter((field) => {
+    const { label } = asAsked(field);
+    return left.includes(label) && (state.given[questionKey(label)]?.value ?? null) !== null;
+  });
+  // What the user gave first; "next page" waits for it, and is used only once nothing is left
+  // to fill: then it is cleared, whichever way the page is left.
+  const leave = () => {
+    const way = goOn(page, input.filledBefore);
+    const used = { yourself, goOnAsked: false };
+    switch (way.next) {
+      case 'act':
+        return { ...used, plan: way.plan, next: 'act' };
+      case 'review':
+        return { ...used, review: 'final' as const, next: 'review' };
+      case 'choose':
+        return { ...used, next: 'choose' };
+    }
+  };
+  const waiting = () =>
+    state.goOnAsked ? leave() : { yourself, remaining: left, next: 'await' as const };
+  if (asked.length === 0) return waiting();
+  const result = planPage({ ...input, page: { ...page, fields: asked } });
+  const fills = logged(state.fills, [
+    ...result.skipped.map((label) => ({
+      label,
+      value: '',
+      source: null,
+      status: 'skipped' as const,
+    })),
+    ...result.kept.map(({ label, value, source, via }) => ({
+      label,
+      value,
+      source,
+      ...(via ? { via } : {}),
+      status: 'filled' as const,
+    })),
+  ]);
+  switch (result.next) {
+    case 'act': {
+      // Never the way on: that waits for the user to say "next page".
+      const plan = result.plan.filter(({ action }) => action.kind !== 'click');
+      return plan.length > 0 ? { yourself, fills, plan, next: 'act' } : { ...waiting(), fills };
+    }
+    case 'ask':
+      return {
+        yourself,
+        fills,
+        asking: {
+          label: result.field.label,
+          type: result.field.type,
+          ...(result.field.options ? { options: result.field.options } : {}),
+          reason: result.reason,
+        },
+        next: 'ask',
+      };
+    case 'takeover':
+      return { yourself, fills, takeoverReason: result.reason, next: 'takeover' };
+    // Only fields the user gave a value for were planned: nothing for a model, and the way on
+    // waits for the user.
+    case 'classify':
+    case 'draft':
+    case 'review_drafts':
+    case 'choose':
+    case 'review':
+      return { ...waiting(), fills };
+  }
+}
+
 /**
  * Puts what the user said into the state the plan reads: a value or a skip for a field on this
  * page goes into `given`, as an answer the user gave (source `user`), matched by its question
@@ -349,6 +462,7 @@ function applyDirectives(state: State, taken: readonly Directive[]): Partial<Sta
   const all: HeldDirective[] = [...state.directives];
   let skipOptional = state.skipOptional;
   let pauseAsked = false;
+  let goOnAsked = state.goOnAsked;
   for (const directive of taken) {
     switch (directive.kind) {
       case 'pause':
@@ -356,6 +470,10 @@ function applyDirectives(state: State, taken: readonly Directive[]): Partial<Sta
         break;
       case 'skip_optional':
         skipOptional = true;
+        break;
+      // For this page only: the next plan uses it, and it is never held for a later page.
+      case 'next_page':
+        goOnAsked = true;
         break;
       case 'skip':
         all.push({ id: directive.id, kind: 'skip', label: directive.label });
@@ -392,6 +510,7 @@ function applyDirectives(state: State, taken: readonly Directive[]): Partial<Sta
     tries,
     skipOptional,
     pauseAsked,
+    goOnAsked,
     // Waiting at the pause isn't counted toward the minutes limit.
     ...(pauseAsked
       ? {
@@ -451,6 +570,7 @@ const ROUTES = {
   review: 'review_before_submit',
   takeover: 'takeover',
   budget: 'budget',
+  await: 'await_directive',
 } as const;
 
 const chooseSchema = z.object({
@@ -472,6 +592,7 @@ const answerSchema = z.object({ answer: z.string().trim().min(1).max(5_000) });
  *            ─► draft_answer ─► plan_step        ─► ⏸ review_drafts ─► plan_step
  *            ─► ⏸ ask_person ─► plan_step        ─► choose_next ─► guard_action
  *            ─► ⏸ takeover ─► snapshot_page      ─► ⏸ budget ─► plan_step
+ *            ─► ⏸ await_directive ─► snapshot_page | ⏸ paused | review_before_submit
  *            ─► ⏸ review_before_submit ─► record_outcome ─► close_browser ─► END
  *
  * Alex never clicks Submit (rule 4): the guard refuses it, and only the user says it was sent.
@@ -508,8 +629,9 @@ export function buildApply({
       })
 
       // The browser agent.
-      .addNode('check_browser', async () => ({
+      .addNode('check_browser', async ({ fill }: State) => ({
         browserReady: await needBrowser(browser).ready(),
+        pace: fill?.pace ?? 'auto',
       }))
       .addNode('ask_download', () => {
         const answer = answerTo({ kind: 'download_browser' }, ['download', 'myself'] as const);
@@ -540,7 +662,13 @@ export function buildApply({
         const page = await readPage(needBrowser(browser), signal, pageUrl ?? url!);
         if (!isAllowedAddress(page.url, url!))
           return { page, takeoverReason: 'domain' as const, next: 'takeover' };
-        return { page, pageUrl: page.url, plan: [] };
+        return {
+          page,
+          pageUrl: page.url,
+          plan: [],
+          // "Next page" was said for the page it was said on, never a later one.
+          ...(pageUrl !== null && page.url !== pageUrl ? { goOnAsked: false } : {}),
+        };
       })
       .addNode('take_directives', (state: State, config) => {
         // The mailbox is read once, and what it held is saved with this step: a run that goes
@@ -563,7 +691,27 @@ export function buildApply({
         const now = Date.now();
         const workedMs =
           state.workedMs + (state.activeSince === null ? 0 : Math.max(0, now - state.activeSince));
-        return { ...planStep(state, workedMs / 60_000), workedMs, activeSince: now };
+        const step = planStep(state, workedMs / 60_000);
+        // Waiting for the user to say what to fill isn't counted toward the minutes limit.
+        return { ...step, workedMs, activeSince: step.next === 'await' ? null : now };
+      })
+      .addNode('await_directive', (state: State) => {
+        const answer = answerTo({ kind: 'await_directive', remaining: state.remaining }, [
+          'direct',
+          'continue',
+          'stop',
+        ] as const);
+        if (!answer) return {};
+        // Stop ends as Stop does at a pause: at the review, where the user decides.
+        if (answer.action === 'stop') return { review: 'stopped' as const, next: 'review' };
+        const now = Date.now();
+        // The automatic pace fills the rest, for the rest of the run.
+        if (answer.action === 'continue')
+          return { pace: 'auto' as const, next: 'plan', activeSince: now };
+        // As directives from the mailbox are: never a value Alex never keeps, and never what
+        // the user said (rule 4g). The page is read again first, since the user may have
+        // changed it meanwhile.
+        return { next: 'plan', activeSince: now, ...applyDirectives(state, answer.directives) };
       })
       .addNode('guard_action', (state: State) => {
         const [planned, ...rest] = state.plan;
@@ -1001,6 +1149,15 @@ export function buildApply({
       .addConditionalEdges('plan_step', ({ next }: State) => ROUTES[next as keyof typeof ROUTES], [
         ...new Set(Object.values(ROUTES)),
       ])
+      .addConditionalEdges(
+        'await_directive',
+        ({ next, pauseAsked }: State) => {
+          if (next === 'await') return 'await_directive';
+          if (next === 'review') return 'review_before_submit';
+          return pauseAsked ? 'paused' : 'snapshot_page';
+        },
+        ['await_directive', 'review_before_submit', 'paused', 'snapshot_page'],
+      )
       .addConditionalEdges(
         'guard_action',
         ({ next }: State) =>

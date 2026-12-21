@@ -282,6 +282,13 @@
       "title": "Alex est en pause",
       "text": "Alex a mis en pause le remplissage du formulaire, comme demandé. Continuez pour reprendre sur cette page, ou arrêtez pour vérifier ce qui est déjà rempli."
     },
+    "together": {
+      "title": "Remplir ensemble",
+      "text": "Alex ne remplit que ce que vous demandez. Dites à Alex quoi remplir ensuite, ou laissez Alex remplir le reste.",
+      "remaining": "Encore vides sur cette page",
+      "none": "Il ne reste rien à remplir sur cette page.",
+      "fillRest": "Remplir le reste pour moi"
+    },
     "budget": {
       "text": "Alex a dépensé {spent} sur une limite de {limit} pour cette candidature.",
       "goOn": "Continuer",

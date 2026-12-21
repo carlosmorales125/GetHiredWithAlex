@@ -251,6 +251,51 @@ export function Paused({ reply }: { reply: Reply }) {
   );
 }
 
+/**
+ * Filling together: Alex waits for the user to say what to fill next. The fields still empty on
+ * this page, by their labels only; "Fill the rest for me" lets Alex fill the rest by itself.
+ */
+export function AwaitDirective({
+  question,
+  reply,
+}: {
+  question: Of<'await_directive'>;
+  reply: Reply;
+}) {
+  const { t } = useTranslation('applications');
+  const left = useId();
+  return (
+    <div className="mt-4">
+      <p className="font-semibold">{t('agent.together.title')}</p>
+      <p className="mt-1">{t('agent.together.text')}</p>
+      {question.remaining.length > 0 ? (
+        <section aria-labelledby={left} className="mt-3 max-w-3xl">
+          <h3 id={left} className="font-semibold">
+            {t('agent.together.remaining')}
+          </h3>
+          <ul aria-labelledby={left} className="mt-1 list-disc ps-6">
+            {question.remaining.map((label) => (
+              <li key={label} dir="auto">
+                {label}
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : (
+        <p className="mt-3">{t('agent.together.none')}</p>
+      )}
+      <div className="mt-3 flex flex-wrap gap-3">
+        <Button onClick={() => reply({ action: 'continue' })}>
+          {t('agent.together.fillRest')}
+        </Button>
+        <Button variant="outline" onClick={() => reply({ action: 'stop' })}>
+          {t('agent.stop')}
+        </Button>
+      </div>
+    </div>
+  );
+}
+
 export function Budget({ question, reply }: { question: Of<'budget'>; reply: Reply }) {
   const { t } = useTranslation('applications');
   const { language } = useAppearance();

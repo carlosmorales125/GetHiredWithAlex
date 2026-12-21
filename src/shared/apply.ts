@@ -2,11 +2,16 @@ import { z } from 'zod';
 import { resumeForRunSchema } from './application';
 import { FILL_SOURCES } from './fill-sources';
 import { LANGUAGE_CODES } from './languages';
+import { directiveSchema, MAX_DIRECTIVES } from './directives';
 import { countryCodeSchema } from './countries/schema';
 import { personalItemSchema, savedAnswerSchema } from './personal';
 
 /** How the user wants to apply: Alex asks, Alex fills the form, or the user does it. */
 export const APPLY_MODES = ['ask', 'agent', 'myself'] as const;
+
+/** How the browser agent fills: by itself, or one asked step at a time with the user. */
+export const FILL_PACES = ['auto', 'together'] as const;
+export type FillPace = (typeof FILL_PACES)[number];
 
 /** The limits of one run of the browser agent. */
 export const agentLimitsSchema = z.strictObject({
@@ -31,8 +36,15 @@ export const fillSetupSchema = z.strictObject({
   /** For drafts of open questions. */
   resume: resumeForRunSchema.nullable(),
   limits: agentLimitsSchema,
+  /**
+   * `auto`: Alex fills the whole form by itself. `together`: Alex fills only what the user asks,
+   * one step at a time, and goes to the next step only when told. Missing in runs saved before:
+   * read as `auto`.
+   */
+  pace: z.enum(FILL_PACES).default('auto'),
 });
-export type FillSetup = z.infer<typeof fillSetupSchema>;
+/** What callers give: `pace` may be left out. */
+export type FillSetup = z.input<typeof fillSetupSchema>;
 
 export const applyInputSchema = z.strictObject({
   /** The job's page. Null for a job pasted as text. */
@@ -104,6 +116,11 @@ export const applyQuestionSchema = z.discriminatedUnion('kind', [
   }),
   /** The user asked Alex to pause. Continue goes on from the same page; Stop ends at the review. */
   z.object({ kind: z.literal('paused') }),
+  /**
+   * Filling together: Alex waits for the user to say what to fill next. `remaining`: labels of the
+   * fields on this page still empty, not those the person fills in themselves. Never a value.
+   */
+  z.object({ kind: z.literal('await_directive'), remaining: z.array(z.string()) }),
   /** 80% of the cost limit is spent. */
   z.object({ kind: z.literal('budget'), spent: z.number(), limit: z.number() }),
   /** Alex stopped before sending. The user checks everything and submits in the browser. */
@@ -131,6 +148,11 @@ export const applyAnswerSchema = z.discriminatedUnion('action', [
     value: z.string().max(10_000),
     /** Where main keeps it for next time, if anywhere. The graph uses it for this application. */
     save: z.enum(['details', 'answers']).nullable(),
+  }),
+  /** Filling together: what the user said to do next. */
+  z.strictObject({
+    action: z.literal('direct'),
+    directives: z.array(directiveSchema).min(1).max(MAX_DIRECTIVES),
   }),
   z.strictObject({
     action: z.literal('drafts'),

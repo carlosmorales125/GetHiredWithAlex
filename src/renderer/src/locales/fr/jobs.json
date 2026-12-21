@@ -150,6 +150,7 @@
       "takeover": "Prenez la main dans le navigateur : connectez-vous ou prouvez que vous êtes humain.",
       "budget": "Décidez si Alex continue : la plus grande partie de la limite de coût est atteinte.",
       "paused": "Alex a mis en pause le remplissage du formulaire. Continuez ou arrêtez.",
+      "await_directive": "Dites à Alex quoi remplir ensuite.",
       "review_before_submit": "Vérifiez le formulaire rempli, puis envoyez-le vous-même.",
       "await_manual_outcome": "Indiquez si vous avez envoyé la candidature.",
       "read_problem": "Alex n’a pas pu lire l’annonce.",

@@ -15,6 +15,7 @@ import type { CommandEntry } from '@shared/voice-ipc';
 import { fieldClass } from '@/components/settings/fields';
 import { Button } from '@/components/ui/button';
 import { useAnnounce } from '@/lib/announcer';
+import { closesPanel, createSender } from './panel-input';
 import { replyText, type Translate } from './replies';
 import { useFlushScreenContext, useScreenContext } from './screen-context';
 
@@ -82,6 +83,10 @@ export function AlexPanel({ onClose }: { onClose: () => void }) {
   const announce = useAnnounce();
   const context = useScreenContext();
   const flush = useFlushScreenContext();
+  const flushRef = useRef(flush);
+  useEffect(() => {
+    flushRef.current = flush;
+  }, [flush]);
   const loaded = useCommandHistory();
   const history = loaded ?? [];
   const shown = history.filter((entry) => entry.applicationId === context.applicationId);
@@ -106,7 +111,7 @@ export function AlexPanel({ onClose }: { onClose: () => void }) {
   useEffect(() => {
     const element = panel.current;
     const onEscape = (event: globalThis.KeyboardEvent) => {
-      if (event.key !== 'Escape') return;
+      if (!closesPanel(event)) return;
       event.preventDefault();
       onClose();
     };
@@ -130,17 +135,22 @@ export function AlexPanel({ onClose }: { onClose: () => void }) {
     }
   }, [loaded, announce, say]);
 
+  // One sender for the panel's life: it knows whether a request is on its way.
+  const sender = useRef<ReturnType<typeof createSender>>(null);
   const send = async (event?: FormEvent) => {
     event?.preventDefault();
-    const request = text.trim();
-    if (!request) return;
     setProblem(false);
-    try {
+    sender.current ??= createSender(async (request) => {
       // Main builds the request's context from the last report: it must be the current one.
-      await flush();
+      await flushRef.current();
       await window.api.commands.send(request.slice(0, MAX_REQUEST));
-      setText('');
-    } catch {
+    });
+    const result = await sender.current(text, {
+      clear: () => setText(''),
+      // What was typed since stays; an empty box gets the request back.
+      restore: (request) => setText((current) => current || request),
+    });
+    if (result === 'failed') {
       setProblem(true);
       announce(t('panel.sendError'));
     }
@@ -162,18 +172,18 @@ export function AlexPanel({ onClose }: { onClose: () => void }) {
   };
 
   const sayings = [
-    t('examples.anywhere.needsYou'),
-    t('examples.anywhere.pause'),
-    t('examples.anywhere.start'),
-    t(`examples.screen.${context.screen}`),
+    'examples.anywhere.needsYou',
+    'examples.anywhere.pause',
+    'examples.anywhere.start',
+    `examples.screen.${context.screen}`,
     ...(context.applicationId
       ? [
-          t('examples.application.status'),
-          t('examples.application.continue'),
-          t('examples.application.approve'),
+          'examples.application.status',
+          'examples.application.continue',
+          'examples.application.approve',
         ]
       : []),
-  ];
+  ] as const;
 
   return (
     <aside
@@ -277,7 +287,7 @@ export function AlexPanel({ onClose }: { onClose: () => void }) {
         </Button>
         <ul id={examplesId} hidden={!examplesOpen} className="list-disc ps-6">
           {sayings.map((saying) => (
-            <li key={saying}>{saying}</li>
+            <li key={saying}>{translate(`voice:${saying}`)}</li>
           ))}
         </ul>
       </div>

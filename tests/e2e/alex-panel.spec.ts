@@ -102,6 +102,14 @@ test('typed requests pause the queue and never send an application', async ({ la
   await page.evaluate(() => window.api.settings.set({ ui_language: 'en' }));
   await expect.poll(() => page.evaluate(() => document.documentElement.dir)).toBe('ltr');
 
+  // Escape while an input method composes cancels the candidate, not the panel.
+  const typing = panel.getByRole('textbox', { name: 'Ask Alex' });
+  await typing.fill('いま');
+  await typing.dispatchEvent('keydown', { key: 'Escape', isComposing: true, bubbles: true });
+  await expect(panelOf(page)).toBeVisible();
+  await expect(typing).toHaveValue('いま');
+  await typing.fill('');
+
   // Escape closes the panel and gives focus back to its button.
   await panel.getByRole('textbox', { name: 'Ask Alex' }).focus();
   await page.keyboard.press('Escape');

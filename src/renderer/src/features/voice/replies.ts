@@ -43,7 +43,8 @@ export function replyText(
   const kindOf = (kind: string) => label(t, `voice:kind.${kind}`, exists, kind);
   const optionOf = (option: string) => label(t, `voice:option.${option}`, exists, option);
 
-  if ('screen' in given) values.screen = label(t, `common:nav.${text('screen')}`, exists, '');
+  if ('screen' in given)
+    values.screen = label(t, `common:nav.${text('screen')}`, exists, text('screen'));
   if ('company' in given) values.company = isolate(text('company'));
   if ('title' in given) values.title = isolate(text('title'));
   if ('status' in given) {

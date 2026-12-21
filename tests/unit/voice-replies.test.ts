@@ -83,6 +83,10 @@ describe('replyText', () => {
     );
   });
 
+  it('names a screen it has no label for as it came, never with a gap', () => {
+    expect(say('reply.opened.screen', { screen: 'nowhere' })).toBe('Opened nowhere.');
+  });
+
   it('says something went wrong for a key it does not know', () => {
     expect(say('reply.nothing')).toBe(say('reply.failed'));
   });

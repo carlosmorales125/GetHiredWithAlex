@@ -278,6 +278,10 @@
       "stuck": "Alex can't tell how to go on. Go to the next step yourself in the browser window, then continue.",
       "browser_failed": "The browser stopped. Continue to open it again."
     },
+    "paused": {
+      "title": "Alex paused",
+      "text": "Alex stopped filling the form, as you asked. Continue to go on from this page, or stop to check what's filled in so far."
+    },
     "budget": {
       "text": "Alex has spent {spent} of the {limit} limit for this application.",
       "goOn": "Go on",

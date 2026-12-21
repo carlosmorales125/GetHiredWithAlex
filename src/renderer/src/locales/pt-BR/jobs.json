@@ -149,6 +149,7 @@
       "review_drafts": "Revise as respostas que o Alex rascunhou.",
       "takeover": "Assuma o navegador: faça login ou mostre que você é uma pessoa.",
       "budget": "Decida se o Alex continua: a maior parte do limite de custo já foi usada.",
+      "paused": "O Alex pausou o preenchimento do formulário. Continue ou pare.",
       "review_before_submit": "Confira o formulário preenchido e depois envie por conta própria.",
       "await_manual_outcome": "Diga se você enviou a candidatura.",
       "read_problem": "O Alex não conseguiu ler o anúncio.",

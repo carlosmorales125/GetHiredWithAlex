@@ -149,6 +149,7 @@
       "review_drafts": "Review the answers Alex drafted.",
       "takeover": "Take over in the browser: sign in or show you are human.",
       "budget": "Decide whether Alex goes on: it reached most of the cost limit.",
+      "paused": "Alex paused filling the form. Continue or stop.",
       "review_before_submit": "Check the filled form, then submit it yourself.",
       "await_manual_outcome": "Say whether you sent the application.",
       "read_problem": "Alex couldn't read the posting.",

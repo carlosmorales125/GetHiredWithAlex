@@ -278,6 +278,10 @@
       "stuck": "Alex não sabe como continuar. Avance para o passo seguinte na janela do navegador e depois continue.",
       "browser_failed": "O navegador parou. Continue para o abrir novamente."
     },
+    "paused": {
+      "title": "Alex está em pausa",
+      "text": "Alex pôs o preenchimento do formulário em pausa, como pediu. Continue para seguir a partir desta página, ou pare para verificar o que já foi preenchido."
+    },
     "budget": {
       "text": "Alex gastou {spent} do limite de {limit} para esta candidatura.",
       "goOn": "Continuar",

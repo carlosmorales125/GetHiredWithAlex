@@ -1,5 +1,6 @@
 import type { RetryPolicy } from '@langchain/langgraph';
 import type { ModelTarget } from '@shared/harness';
+import type { Directive } from '@shared/directives';
 import type { Task } from '@shared/models';
 import type { PageResult } from '../../jobs/page-content';
 import type { Control } from '../guards/submit';
@@ -19,6 +20,12 @@ export interface GraphContext {
   spent?: () => number;
   /** Keys Alex holds, which the browser agent never types. */
   secrets?: () => string[];
+  /**
+   * Takes what the user told Alex for this run since the last call, such as "skip optional
+   * questions": the mailbox is emptied. In memory only, so a directive sent before a crash is
+   * lost, and the user says it again.
+   */
+  takeDirectives?: (runId: string) => Directive[];
   /** For nodes that call a model. */
   retry: RetryPolicy;
 }

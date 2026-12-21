@@ -278,6 +278,10 @@
       "stuck": "Alex tidak tahu cara melanjutkan. Lanjutkan sendiri ke langkah berikutnya di jendela browser, lalu lanjutkan.",
       "browser_failed": "Browser berhenti. Lanjutkan untuk membukanya lagi."
     },
+    "paused": {
+      "title": "Alex dijeda",
+      "text": "Alex menjeda pengisian formulir, sesuai permintaan Anda. Lanjutkan untuk meneruskan dari halaman ini, atau hentikan untuk memeriksa apa yang sudah terisi."
+    },
     "budget": {
       "text": "Alex sudah memakai {spent} dari batas {limit} untuk lamaran ini.",
       "goOn": "Lanjutkan",

@@ -234,6 +234,23 @@ export function Takeover({ question, reply }: { question: Of<'takeover'>; reply:
   );
 }
 
+/** The user asked Alex to pause. Continue goes on from the same page; Stop ends at the review. */
+export function Paused({ reply }: { reply: Reply }) {
+  const { t } = useTranslation('applications');
+  return (
+    <div className="mt-4">
+      <p className="font-semibold">{t('agent.paused.title')}</p>
+      <p className="mt-1">{t('agent.paused.text')}</p>
+      <div className="mt-3 flex flex-wrap gap-3">
+        <Button onClick={() => reply({ action: 'continue' })}>{t('agent.continue')}</Button>
+        <Button variant="outline" onClick={() => reply({ action: 'stop' })}>
+          {t('agent.stop')}
+        </Button>
+      </div>
+    </div>
+  );
+}
+
 export function Budget({ question, reply }: { question: Of<'budget'>; reply: Reply }) {
   const { t } = useTranslation('applications');
   const { language } = useAppearance();

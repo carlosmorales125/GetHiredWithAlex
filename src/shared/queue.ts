@@ -21,6 +21,8 @@ export const WAITING_FOR = [
   'review_drafts',
   'takeover',
   'budget',
+  /** The user asked Alex to pause filling. */
+  'paused',
   'review_before_submit',
   'await_manual_outcome',
   /** Its page couldn't be read. */

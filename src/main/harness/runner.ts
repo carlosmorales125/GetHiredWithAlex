@@ -25,6 +25,7 @@ interface Options {
   browser?: GraphContext['browser'];
   spent?: GraphContext['spent'];
   secrets?: GraphContext['secrets'];
+  takeDirectives?: GraphContext['takeDirectives'];
   emit: (event: HarnessEvent) => void;
   retryDelayMs?: number;
 }
@@ -160,6 +161,7 @@ export class Runner {
       ...(this.options.browser ? { browser: this.options.browser } : {}),
       ...(this.options.spent ? { spent: this.options.spent } : {}),
       ...(this.options.secrets ? { secrets: this.options.secrets } : {}),
+      ...(this.options.takeDirectives ? { takeDirectives: this.options.takeDirectives } : {}),
       retry: {
         maxAttempts: 3,
         initialInterval: this.options.retryDelayMs ?? 4_000,

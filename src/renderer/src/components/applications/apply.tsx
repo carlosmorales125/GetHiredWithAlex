@@ -18,6 +18,7 @@ import {
   AgentProgress,
   AskPerson,
   Budget,
+  Paused,
   DownloadQuestion,
   ReviewBeforeSubmit,
   ReviewDrafts,
@@ -159,6 +160,7 @@ export function Apply({
       )}
       {question?.kind === 'takeover' && <Takeover question={question} reply={reply} />}
       {question?.kind === 'budget' && <Budget question={question} reply={reply} />}
+      {question?.kind === 'paused' && <Paused reply={reply} />}
       {question?.kind === 'review_before_submit' && (
         <ReviewBeforeSubmit question={question} reply={reply} />
       )}

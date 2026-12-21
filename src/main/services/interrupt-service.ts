@@ -48,6 +48,7 @@ function optionsFor(question: PendingInterrupt['question']): InterruptOption[] {
       return [o('answer', 'text'), o('skip')];
     case 'takeover':
     case 'budget':
+    case 'paused':
       return [o('continue'), o('stop')];
     case 'await_manual_outcome':
       return [o('not_now')];

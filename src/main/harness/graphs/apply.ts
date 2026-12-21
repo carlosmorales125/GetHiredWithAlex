@@ -14,6 +14,7 @@ import {
   type FillEntry,
   type FillSetup,
 } from '@shared/apply';
+import { directiveSchema, MAX_DIRECTIVES, type Directive } from '@shared/directives';
 import type { PersonalItem } from '@shared/personal';
 import { FIELD_KEYS, MODEL_KEYS, type FieldKey } from '../../fill/field-labels';
 import { pageForModel } from '../../fill/page-view';
@@ -134,6 +135,18 @@ const State = new StateSchema({
   /** When Alex last started working, or null while it waits. */
   activeSince: z.number().nullable().default(null),
   budgetAsked: z.boolean().default(false),
+  /**
+   * What the user told Alex during the run (`take_directives`) that no page has used yet, such as
+   * a value for a field on a later page. Dropped when the run ends.
+   */
+  directives: z.array(directiveSchema).default([]),
+  /** The user said to skip optional questions, for the rest of the run. */
+  skipOptional: z.boolean().default(false),
+  /**
+   * The user asked Alex to pause: the run waits at the `paused` node. Not named `paused`, since a
+   * node has that name.
+   */
+  pauseAsked: z.boolean().default(false),
 });
 type State = typeof State.State;
 
@@ -248,6 +261,7 @@ function planStep(state: State, minutes: number) {
     uploaded: state.uploaded,
     filledBefore: filledSoFar(state.fills),
     classified: state.classified,
+    skipOptional: state.skipOptional,
   });
   const fills = logged(state.fills, [
     ...result.skipped.map((label) => ({
@@ -309,6 +323,66 @@ function planStep(state: State, minutes: number) {
   }
 }
 
+/**
+ * Puts what the user said into the state the plan reads: a value or a skip for a field on this
+ * page goes into `given`, as an answer the user gave (source `user`), matched by its question
+ * exactly, never by a label that only looks like it; one for a field not on this page waits for a
+ * later page. Plain state math: nothing here touches the browser, and every action it leads to is
+ * still planned by `planPage` and checked by `guard_action`.
+ */
+function applyDirectives(state: State, taken: readonly Directive[]): Partial<State> {
+  const all = [...state.directives, ...taken];
+  if (all.length === 0) return {};
+  const onPage = new Set(
+    ((state.page?.fields ?? []) as PageState['fields']).map((field) =>
+      questionKey(asAsked(field).label),
+    ),
+  );
+  let { given, tries, skipOptional } = state;
+  let pauseAsked = false;
+  const waiting: Directive[] = [];
+  for (const directive of all) {
+    switch (directive.kind) {
+      case 'pause':
+        pauseAsked = true;
+        break;
+      case 'skip_optional':
+        skipOptional = true;
+        break;
+      case 'value':
+      case 'skip': {
+        const key = questionKey(directive.label);
+        if (key === '' || !onPage.has(key)) {
+          waiting.push(directive);
+          break;
+        }
+        const value = directive.kind === 'value' ? directive.value.trim() || null : null;
+        given = { ...given, [key]: { value, source: 'user' as const } };
+        // A new answer gets its own tries, as an answer at `ask_person` does.
+        tries = { ...tries, [key]: 0 };
+        break;
+      }
+    }
+  }
+  const now = Date.now();
+  return {
+    directives: waiting.slice(-MAX_DIRECTIVES),
+    given,
+    tries,
+    skipOptional,
+    pauseAsked,
+    // Waiting at the pause isn't counted toward the minutes limit.
+    ...(pauseAsked
+      ? {
+          workedMs:
+            state.workedMs +
+            (state.activeSince === null ? 0 : Math.max(0, now - state.activeSince)),
+          activeSince: null,
+        }
+      : {}),
+  };
+}
+
 /** Whether the run filled anything yet, on any page. */
 const filledSoFar = (fills: readonly { status: string }[]) =>
   fills.some(({ status }) => status === 'filled');
@@ -337,7 +411,9 @@ const answerSchema = z.object({ answer: z.string().trim().min(1).max(5_000) });
  *   START ─► ⏸ choose_apply_mode ─► open_job_in_browser ─► ⏸ await_manual_outcome ─► record_outcome
  *
  * With the browser agent:
- *   check_browser ─► (⏸ ask_download ─► download_browser) ─► open_page ─► snapshot_page ─► plan_step
+ *   check_browser ─► (⏸ ask_download ─► download_browser) ─► open_page ─► snapshot_page
+ *   snapshot_page ─► take_directives ─► plan_step
+ *                                    ─► ⏸ paused ─► plan_step | review_before_submit
  *   plan_step ─► guard_action ─► execute_action ─► verify_step ─► guard_action | snapshot_page
  *            ─► classify_fields ─► plan_step
  *            ─► draft_answer ─► plan_step        ─► ⏸ review_drafts ─► plan_step
@@ -347,7 +423,15 @@ const answerSchema = z.object({ answer: z.string().trim().min(1).max(5_000) });
  *
  * Alex never clicks Submit (rule 4): the guard refuses it, and only the user says it was sent.
  */
-export function buildApply({ openJob, browser, modelFor, retry, spent, secrets }: GraphContext) {
+export function buildApply({
+  openJob,
+  browser,
+  modelFor,
+  retry,
+  spent,
+  secrets,
+  takeDirectives,
+}: GraphContext) {
   const spentSoFar = () => spent?.() ?? 0;
 
   return (
@@ -404,6 +488,22 @@ export function buildApply({ openJob, browser, modelFor, retry, spent, secrets }
         if (!isAllowedAddress(page.url, url!))
           return { page, takeoverReason: 'domain' as const, next: 'takeover' };
         return { page, pageUrl: page.url, plan: [] };
+      })
+      .addNode('take_directives', (state: State, config) => {
+        // The mailbox is read once, and what it held is saved with this step: a run that goes
+        // on after a crash reads it from the state, never from the mailbox again. A directive
+        // taken by a step that crashed before it was saved is lost; the user says it again.
+        const runId = config.configurable?.thread_id as string | undefined;
+        const taken = takeDirectives && runId ? takeDirectives(runId) : [];
+        return applyDirectives(state, taken);
+      })
+      .addNode('paused', () => {
+        const answer = answerTo({ kind: 'paused' }, ['continue', 'stop'] as const);
+        if (!answer) return {};
+        // Stop ends as Stop does at a takeover: at the review, where the user decides.
+        if (answer.action === 'stop')
+          return { pauseAsked: false, review: 'stopped' as const, next: 'review' };
+        return { pauseAsked: false, next: 'plan', activeSince: Date.now() };
       })
       .addNode('plan_step', (state: State) => {
         // The time worked so far is saved with every plan, whichever way it goes.
@@ -779,7 +879,8 @@ export function buildApply({ openJob, browser, modelFor, retry, spent, secrets }
         );
         return answer ? { outcome: answer.action } : {};
       })
-      .addNode('record_outcome', () => ({}))
+      // What no page used is dropped with the run.
+      .addNode('record_outcome', () => ({ directives: [] }))
       .addNode('close_browser', async ({ mode }: State) => {
         if (mode === 'agent' && browser) await browser.close();
         return {};
@@ -828,8 +929,21 @@ export function buildApply({ openJob, browser, modelFor, retry, spent, secrets }
       .addConditionalEdges(
         'snapshot_page',
         ({ next }: State) =>
-          next === 'takeover' ? 'takeover' : next === 'reopen' ? 'open_page' : 'plan_step',
-        ['takeover', 'open_page', 'plan_step'],
+          next === 'takeover' ? 'takeover' : next === 'reopen' ? 'open_page' : 'take_directives',
+        ['takeover', 'open_page', 'take_directives'],
+      )
+      .addConditionalEdges(
+        'take_directives',
+        ({ pauseAsked }: State) => (pauseAsked ? 'paused' : 'plan_step'),
+        ['paused', 'plan_step'],
+      )
+      .addConditionalEdges(
+        'paused',
+        ({ pauseAsked, next }: State) => {
+          if (pauseAsked) return 'paused';
+          return next === 'review' ? 'review_before_submit' : 'plan_step';
+        },
+        ['paused', 'review_before_submit', 'plan_step'],
       )
       .addConditionalEdges('plan_step', ({ next }: State) => ROUTES[next as keyof typeof ROUTES], [
         ...new Set(Object.values(ROUTES)),

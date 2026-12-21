@@ -278,6 +278,10 @@
       "stuck": "Alex không biết cách tiếp tục. Hãy tự chuyển sang bước tiếp theo trong cửa sổ trình duyệt, rồi tiếp tục.",
       "browser_failed": "Trình duyệt đã dừng. Hãy tiếp tục để mở lại."
     },
+    "paused": {
+      "title": "Alex đang tạm dừng",
+      "text": "Alex đã tạm dừng điền biểu mẫu theo yêu cầu của bạn. Tiếp tục để làm tiếp từ trang này, hoặc dừng để kiểm tra những gì đã điền."
+    },
     "budget": {
       "text": "Alex đã chi {spent} trên giới hạn {limit} cho hồ sơ ứng tuyển này.",
       "goOn": "Tiếp tục",

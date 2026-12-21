@@ -278,6 +278,10 @@
       "stuck": "Alex weiß nicht, wie es weitergeht. Gehen Sie im Browserfenster selbst zum nächsten Schritt und fahren Sie dann fort.",
       "browser_failed": "Der Browser wurde beendet. Fahren Sie fort, um ihn erneut zu öffnen."
     },
+    "paused": {
+      "title": "Alex pausiert",
+      "text": "Alex hat das Ausfüllen des Formulars wie gewünscht angehalten. Fahren Sie fort, um auf dieser Seite weiterzumachen, oder stoppen Sie, um zu prüfen, was bisher ausgefüllt ist."
+    },
     "budget": {
       "text": "Alex hat für diese Bewerbung {spent} von {limit} Limit ausgegeben.",
       "goOn": "Weitermachen",

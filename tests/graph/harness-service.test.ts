@@ -61,3 +61,23 @@ it('never sends one provider the key of the other', async () => {
   expect(await sentKey('openrouter', `${stub.url}/v1`)).toBe('Bearer cloud-secret');
   expect(await sentKey('openai_compatible', 'http://localhost:1/v1')).not.toContain('cloud');
 });
+
+it('keeps directives per run in memory, and hands each over once', async () => {
+  const harness = createHarness({
+    readPage: () => Promise.reject(new Error('No page is needed here')),
+    checkpointsFile: join(folder, `${randomUUID()}.db`),
+    secrets: () => null,
+    fetch: (url, init) => fetch(url, init),
+    emit: () => {},
+  });
+  const directive = { id: 'd1', said: 'wait', kind: 'pause' } as const;
+  await harness.handlers['harness:direct']({ runId: 'one', directive });
+  await harness.handlers['harness:direct']({ runId: 'two', directive });
+  expect(harness.takeDirectives('one')).toEqual([directive]);
+  expect(harness.takeDirectives('one')).toEqual([]);
+  // Removing a run drops what waited for it.
+  // (No run saved progress in this new file yet, so forgetting it fails; the mailbox goes first.)
+  await Promise.resolve(harness.handlers['harness:remove']({ runId: 'two' })).catch(() => {});
+  expect(harness.takeDirectives('two')).toEqual([]);
+  harness.close();
+});

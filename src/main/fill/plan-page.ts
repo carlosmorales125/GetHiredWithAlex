@@ -190,6 +190,12 @@ export function planPage(input: {
   filledBefore?: boolean;
   /** What a model said fields code couldn't place ask for, by `placementKey`. */
   classified?: Readonly<Record<string, Placement>>;
+  /**
+   * The user said to skip optional questions: a field the page doesn't mark required is left out,
+   * unless the user gave it a value. A required field is never skipped this way. Uploads aren't
+   * questions, and still go up.
+   */
+  skipOptional?: boolean;
 }): PagePlan {
   const { page, setup, given, drafted, tries, uploaded } = input;
   const classified = input.classified ?? {};
@@ -288,6 +294,10 @@ export function planPage(input: {
         source: answer.source,
         check: { field: formFieldOf(field), value: answer.value, source },
       });
+      continue;
+    }
+    if (input.skipOptional && !field.required) {
+      skipped.push(field.label);
       continue;
     }
 

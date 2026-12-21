@@ -7,6 +7,7 @@ import {
   type RunView,
   type Targets,
 } from '@shared/harness';
+import type { Directive } from '@shared/directives';
 import type { Page } from '@shared/job';
 import type { AlexDatabase } from '../db';
 import { agentRuns, llmUsage } from '../db/schema';
@@ -82,6 +83,11 @@ export class RunService {
 
   async answer(id: string, answer: unknown): Promise<void> {
     await this.continue(id, async (run) => this.options.call('harness:answer', { ...run, answer }));
+  }
+
+  /** Hands a directive to the worker for a run. The run takes it at its next step. */
+  async direct(id: string, directive: Directive): Promise<void> {
+    await this.options.call('harness:direct', { runId: id, directive });
   }
 
   async resume(id: string): Promise<void> {

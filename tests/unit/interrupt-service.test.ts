@@ -55,6 +55,7 @@ const questions: Record<string, { graph: 'application' | 'apply'; question: unkn
   review_drafts: { graph: 'apply', question: { kind: 'review_drafts', drafts: [] } },
   takeover: { graph: 'apply', question: { kind: 'takeover', reason: 'sign_in', url: null } },
   budget: { graph: 'apply', question: { kind: 'budget', spent: 1, limit: 2 } },
+  paused: { graph: 'apply', question: { kind: 'paused' } },
   review_before_submit: {
     graph: 'apply',
     question: { kind: 'review_before_submit', reason: 'final', fills: [], yourself: [] },
@@ -72,6 +73,7 @@ const EXPECTED: Record<string, string[]> = {
   review_drafts: [],
   takeover: ['continue', 'stop'],
   budget: ['continue', 'stop'],
+  paused: ['continue', 'stop'],
   review_before_submit: [],
 };
 
@@ -198,6 +200,14 @@ describe('InterruptService', () => {
     const key = s.service.pending(ID)!.key;
     expect(await s.service.answer(ID, key, 'stop')).toBe('ok');
     expect(s.apply.answer).toHaveBeenCalledWith(ID, { action: 'stop' });
+  });
+
+  it('answers a pause with continue or stop', async () => {
+    for (const id of ['continue', 'stop']) {
+      const s = setup('paused');
+      expect(await s.service.answer(ID, s.service.pending(ID)!.key, id)).toBe('ok');
+      expect(s.apply.answer).toHaveBeenCalledWith(ID, { action: id });
+    }
   });
 
   it('answer maps to value with save null', async () => {

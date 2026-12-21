@@ -102,6 +102,8 @@ export const applyQuestionSchema = z.discriminatedUnion('kind', [
     reason: z.enum(TAKEOVER_REASONS),
     url: z.string().nullable(),
   }),
+  /** The user asked Alex to pause. Continue goes on from the same page; Stop ends at the review. */
+  z.object({ kind: z.literal('paused') }),
   /** 80% of the cost limit is spent. */
   z.object({ kind: z.literal('budget'), spent: z.number(), limit: z.number() }),
   /** Alex stopped before sending. The user checks everything and submits in the browser. */

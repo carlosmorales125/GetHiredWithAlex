@@ -459,3 +459,42 @@ describe('name order on a Japanese job, by the language of each label', () => {
     }
   });
 });
+
+describe('"skip optional questions" (skipOptional)', () => {
+  const fields = [
+    field('e1', 'First Name *', { required: true }),
+    field('e2', 'Phone', { type: 'tel' }),
+    field('e3', 'City'),
+    field('e4', 'Resume/CV', { kind: 'file' }),
+  ];
+  const labels = (result: ReturnType<typeof plan>) =>
+    result.next === 'act' ? result.plan.map(({ label }) => label) : [];
+
+  it('leaves out the fields the page does not mark required, and lists them as skipped', () => {
+    const result = plan(page(fields), { skipOptional: true });
+    expect(labels(result)).toEqual(['First Name *', 'Resume/CV']);
+    expect(result.skipped).toEqual(['Phone', 'City']);
+  });
+
+  it('fills them as before without it', () => {
+    expect(labels(plan(page(fields)))).toEqual(['First Name *', 'Phone', 'City', 'Resume/CV']);
+  });
+
+  it('never skips a required field', () => {
+    const required = fields.map((one) => ({ ...one, required: true }));
+    expect(labels(plan(page(required), { skipOptional: true }))).toEqual([
+      'First Name *',
+      'Phone',
+      'City',
+      'Resume/CV',
+    ]);
+  });
+
+  it('still fills an optional field the user gave a value for', () => {
+    const result = plan(page(fields), {
+      skipOptional: true,
+      given: { [questionKey('City')]: { value: 'Decatur', source: 'user' } },
+    });
+    expect(labels(result)).toEqual(['First Name *', 'City', 'Resume/CV']);
+  });
+});

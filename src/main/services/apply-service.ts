@@ -7,6 +7,7 @@ import {
   type FillEntry,
   type FillSetup,
 } from '@shared/apply';
+import { directiveSchema, type Directive } from '@shared/directives';
 import { graphContracts } from '@shared/harness';
 import type { Settings } from '@shared/settings';
 import type { AlexDatabase } from '../db';
@@ -119,6 +120,21 @@ export class ApplyService {
       return true;
     }
     await runs.answer(id, given);
+    return true;
+  }
+
+  /**
+   * Passes on something the user told Alex while it fills the form, such as "skip optional
+   * questions". False unless the application's run is working or waits at a question. A directive
+   * only changes what the fill plan knows: it never clicks or sends anything by itself.
+   */
+  direct(id: string, directive: Directive): boolean {
+    const parsed = directiveSchema.safeParse(directive);
+    if (!parsed.success) return false;
+    const view = this.options.runs.list().find((run) => run.id === id && run.graph === GRAPH);
+    if (view?.status !== 'running' && view?.status !== 'question') return false;
+    // Lost if the worker can't take it, as after a crash: the user says it again.
+    void this.options.runs.direct(id, parsed.data).catch(() => {});
     return true;
   }
 

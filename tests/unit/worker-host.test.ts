@@ -55,6 +55,7 @@ class FakeProcess implements WorkerProcess {
           'harness:question': () => ({ question: null }),
           'harness:remove': () => {},
           'harness:prune': () => {},
+          'harness:direct': () => {},
           'documents:read': () => ({ ok: true as const, text: '' }),
           'agent:closeBrowser': () => {},
         },

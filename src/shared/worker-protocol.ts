@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { directiveSchema } from './directives';
 import { letterLayoutSchema } from './letters';
 import { pageProblemSchema, pageSchema } from './job';
 import { documentProblemSchema } from './resume';
@@ -34,6 +35,14 @@ export const harnessMethods = {
   /** What a paused run is asking, or null. */
   'harness:question': { input: run, output: z.object({ question: z.unknown() }) },
   'harness:remove': { input: run.pick({ runId: true }), output: z.void() },
+  /**
+   * Something the user told Alex for a run that fills a form, such as "skip optional questions".
+   * It waits in the worker's memory until the run takes it at its next step.
+   */
+  'harness:direct': {
+    input: run.pick({ runId: true }).extend({ directive: directiveSchema }),
+    output: z.void(),
+  },
   /** Deletes the progress of every run that isn't listed. */
   'harness:prune': { input: z.object({ keep: z.array(runIdSchema) }), output: z.void() },
 };

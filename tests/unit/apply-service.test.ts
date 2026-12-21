@@ -117,6 +117,32 @@ afterEach(() => {
 });
 
 describe('ApplyService', () => {
+  const directive = { id: 'd1', said: 'skip optional questions', kind: 'skip_optional' } as const;
+  const directed = () =>
+    calls.filter(([name]) => name === 'harness:direct').map(([, input]) => input);
+
+  it('passes a directive to a run that is applying, or waits at a question', async () => {
+    const id = addApplication();
+    await service.start(id);
+    await vi.waitFor(() => expect(started()).toHaveLength(1));
+    expect(service.direct(id, directive)).toBe(true);
+    says({ type: 'harness:interrupt', payload: { runId: id, question: { kind: 'paused' } } });
+    expect(service.direct(id, { ...directive, id: 'd2' })).toBe(true);
+    await vi.waitFor(() => expect(directed()).toHaveLength(2));
+    expect(directed()[0]).toEqual({ runId: id, directive });
+  });
+
+  it('refuses a directive without a run that can take it, or one that is not a directive', async () => {
+    const id = addApplication();
+    expect(service.direct(id, directive)).toBe(false);
+    await service.start(id);
+    await vi.waitFor(() => expect(started()).toHaveLength(1));
+    expect(service.direct(id, { ...directive, kind: 'submit' } as never)).toBe(false);
+    says({ type: 'harness:cancelled', payload: { runId: id } });
+    expect(service.direct(id, directive)).toBe(false);
+    expect(directed()).toEqual([]);
+  });
+
   it('starts applying for an application whose documents are ready', async () => {
     const id = addApplication();
     expect(await service.start(id)).toBe(true);

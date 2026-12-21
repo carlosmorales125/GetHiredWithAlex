@@ -1,3 +1,4 @@
+import { MAX_DIRECTIVES, type Directive } from '@shared/directives';
 import type { HarnessEvent, Targets } from '@shared/harness';
 import type { Handlers } from '@shared/rpc';
 import { keyFor, type harnessMethods, type Secrets } from '@shared/worker-protocol';
@@ -18,8 +19,23 @@ export function createHarness(options: {
   openJob?: GraphContext['openJob'];
   browser?: GraphContext['browser'];
   emit: (event: HarnessEvent) => void;
-}): { handlers: Handlers<typeof harnessMethods>; close: () => void } {
+}): {
+  handlers: Handlers<typeof harnessMethods>;
+  close: () => void;
+  takeDirectives: (runId: string) => Directive[];
+} {
   let current: { runId: string; targets: Targets } | null = null;
+  /**
+   * What the user told each run, until the run takes it. In memory only: a directive sent before a
+   * crash, or taken by a step that crashed before it was saved, is lost, and the user says it
+   * again. Nothing about it is ever written down here.
+   */
+  const mailbox = new Map<string, Directive[]>();
+  const takeDirectives = (runId: string): Directive[] => {
+    const directives = mailbox.get(runId) ?? [];
+    mailbox.delete(runId);
+    return directives;
+  };
   /** What each run spent on models since the worker started, in US dollars. */
   const spentBy = new Map<string, number>();
   const checkpoints = openCheckpoints(options.checkpointsFile, options.checkpointsKey ?? null);
@@ -30,6 +46,7 @@ export function createHarness(options: {
     ...(options.openJob ? { openJob: options.openJob } : {}),
     ...(options.browser ? { browser: options.browser } : {}),
     spent: () => (current ? (spentBy.get(current.runId) ?? 0) : 0),
+    takeDirectives,
     secrets: () => {
       const secrets = options.secrets();
       return [secrets?.openRouterKey, secrets?.localServerKey?.key].filter(
@@ -75,9 +92,20 @@ export function createHarness(options: {
       'harness:resume': (run) => launch(run, () => runner.resume(run)),
       'harness:cancel': ({ runId }) => runner.cancel(runId),
       'harness:question': async (run) => ({ question: await runner.question(run) }),
-      'harness:remove': ({ runId }) => runner.remove(runId),
-      'harness:prune': ({ keep }) => runner.prune(keep),
+      'harness:remove': ({ runId }) => {
+        mailbox.delete(runId);
+        return runner.remove(runId);
+      },
+      'harness:prune': ({ keep }) => {
+        for (const runId of mailbox.keys()) if (!keep.includes(runId)) mailbox.delete(runId);
+        return runner.prune(keep);
+      },
+      'harness:direct': ({ runId, directive }) => {
+        // The newest are kept: what the user said last counts most.
+        mailbox.set(runId, [...(mailbox.get(runId) ?? []), directive].slice(-MAX_DIRECTIVES));
+      },
     },
     close: () => checkpoints.close(),
+    takeDirectives,
   };
 }

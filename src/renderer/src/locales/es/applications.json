@@ -278,6 +278,10 @@
       "stuck": "Alex no sabe cómo continuar. Ve tú al siguiente paso en la ventana del navegador y luego continúa.",
       "browser_failed": "El navegador se detuvo. Continúa para volver a abrirlo."
     },
+    "paused": {
+      "title": "Alex está en pausa",
+      "text": "Alex dejó de rellenar el formulario, como pediste. Continúa para seguir desde esta página, o detente para revisar lo que se rellenó hasta ahora."
+    },
     "budget": {
       "text": "Alex gastó {spent} del límite de {limit} para esta solicitud.",
       "goOn": "Continuar",

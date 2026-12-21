@@ -1,3 +1,4 @@
+import { useVoiceUiShown } from '@/features/voice/voice-mode-button';
 import { ShieldCheck } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { createFormatters } from '@shared/format';
@@ -100,7 +101,12 @@ export function ModelSettings() {
   const { data: overview, isError } = useModels();
   const free = useOpenRouterStatus().data?.account?.freeRequests;
   const format = createFormatters(language);
-  const tasks = TASKS.filter((task) => task !== 'apply' || settings.browser_agent !== 'off');
+  // The voice model is part of voice, which nobody sees yet.
+  const voiceUi = useVoiceUiShown();
+  const tasks = TASKS.filter(
+    (task) =>
+      (task !== 'apply' || settings.browser_agent !== 'off') && (task !== 'voice' || voiceUi),
+  );
   const picked = tasks.some((task) => settings[`model_${task}`] !== null);
 
   return (

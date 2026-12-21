@@ -18,6 +18,7 @@ import { MAX_COMMAND_HISTORY, type CommandEntry, type voiceIpc } from '@shared/v
 import { z } from 'zod';
 import { hostMethods } from '@shared/worker-protocol';
 import { foldRequest } from '../harness/voice/fast-path';
+import { guardCommand } from '../harness/voice/guard-command';
 import { CANCEL, NO, YES } from '../harness/voice/phrases/en';
 import { redactInput } from '../harness/voice/redact';
 import type { CommandExecutor, ExecutorReplyKey } from './command-executor';
@@ -56,6 +57,8 @@ export interface CommandServiceOptions {
 interface Run {
   entry: CommandEntry;
   context: CommandContext;
+  /** Set only by a yes through `confirm`: what main lets a read-back command do. */
+  confirmed: boolean;
 }
 
 /**
@@ -109,7 +112,7 @@ export class CommandService {
       return { runId };
     }
     const context = this.contextFor(screen);
-    this.runs.set(runId, { entry, context });
+    this.runs.set(runId, { entry, context, confirmed: false });
     this.show(entry);
     try {
       const targets = await this.options.targets();
@@ -134,6 +137,7 @@ export class CommandService {
     if (run?.entry.status !== 'confirm') return;
     // Kept before the update, which replaces the run's entry.
     const { readBack } = run.entry;
+    run.confirmed = confirm;
     this.update(runId, { status: 'running', readBack: null });
     try {
       const targets = await this.options.targets();
@@ -145,15 +149,27 @@ export class CommandService {
       });
     } catch {
       // The command lane is busy or the worker is gone: it still waits for the answer.
+      run.confirmed = false;
       this.update(runId, { status: 'confirm', readBack });
     }
   }
 
-  /** Carries out a run's command with the context its request was made in. */
+  /**
+   * Carries out a run's command with the context its request was made in. The worker's guard is
+   * checked again here, with main's own context and the request as main redacted it: what it
+   * refuses runs nothing, and what waits for a yes runs only after one came through `confirm`.
+   */
   execute(runId: string, command: Command, held: Record<string, string>): Promise<ExecResult> {
     const run = this.runs.get(runId);
     if (!run) return Promise.resolve({ result: 'failed', reply: reply('reply.failed') });
-    return this.options.executor.execute(runId, command, { context: run.context, held });
+    const checked = guardCommand(command, run.context, 1, run.entry.text);
+    if (checked.kind === 'reply') {
+      return Promise.resolve({ result: checked.result, reply: checked.reply });
+    }
+    if (checked.kind === 'confirm' && !run.confirmed) {
+      return Promise.resolve({ result: 'refused', reply: reply('reply.refuse.not_allowed') });
+    }
+    return this.options.executor.execute(runId, checked.command, { context: run.context, held });
   }
 
   hear(event: HarnessEvent): void {
@@ -302,21 +318,29 @@ export class CommandService {
 
 type In<C extends keyof typeof voiceIpc> = z.infer<(typeof voiceIpc)[C]['input']>;
 
-/** The IPC handlers: only the main window may send a request or answer a read-back. */
+/**
+ * The IPC handlers: only the main window may send a request or answer a read-back, and only while
+ * the voice interface is shown (`voice:uiShown`): with it off, nothing of commands can be reached.
+ */
 export function commandHandlers(
   service: Pick<CommandService, 'send' | 'confirm' | 'history'>,
   isMainWindow: (event: IpcMainInvokeEvent) => boolean,
+  shown: () => boolean,
 ) {
   const check = (event: IpcMainInvokeEvent) => {
     if (!isMainWindow(event)) throw new RpcError('forbidden');
   };
+  const checkShown = (event: IpcMainInvokeEvent) => {
+    check(event);
+    if (!shown()) throw new RpcError('forbidden');
+  };
   return {
     send: async ({ text }: In<'commands:send'>, event: IpcMainInvokeEvent) => {
-      check(event);
+      checkShown(event);
       return service.send(text);
     },
     confirm: async ({ runId, confirm }: In<'commands:confirm'>, event: IpcMainInvokeEvent) => {
-      check(event);
+      checkShown(event);
       await service.confirm(runId, confirm);
     },
     list: async (_input: void, event: IpcMainInvokeEvent) => {

@@ -186,8 +186,16 @@ describe('the command service', () => {
   });
 
   it('hands main the context the request was made in, and the held values', async () => {
-    const { runId } = await service.send('no');
+    const { runId } = await service.send('decline');
     const command = { name: 'answer_pending' as const, args: { optionId: 'decline' } };
+    hear('harness:interrupt', {
+      runId,
+      question: {
+        kind: 'confirm_command',
+        readBack: { key: 'readBack.option', params: { kind: 'fit_check', option: 'decline' } },
+      },
+    });
+    await service.confirm(runId, true);
     await service.execute(runId, command, {});
     expect(execute).toHaveBeenCalledTimes(1);
     const [calledRun, calledCommand, given] = execute.mock.calls[0]!;
@@ -260,6 +268,110 @@ describe('the command service', () => {
     // The typed yes too.
     await service.send('yes');
     expect(service.history()[0]).toMatchObject({ status: 'confirm', readBack });
+  });
+
+  it('checks the command again before main acts, and refuses what the guard refuses', async () => {
+    const { runId } = await service.send('submit it');
+    for (const command of [
+      { name: 'answer_pending' as const, args: { optionId: 'submitted' } },
+      { name: 'answer_pending' as const, args: { optionId: 'nope' } },
+      { name: 'provide_value' as const, args: { value: 'x' } },
+      { name: 'refuse' as const, args: { reason: 'submit' as const } },
+    ]) {
+      const done = await service.execute(runId, command, {});
+      expect(done.result).not.toBe('done');
+      expect(done.reply).toBeDefined();
+    }
+    expect(execute).not.toHaveBeenCalled();
+  });
+
+  it('refuses a command that waits for a yes when none was given', async () => {
+    const { runId } = await service.send('decline');
+    const decline = { name: 'answer_pending' as const, args: { optionId: 'decline' } };
+    expect(await service.execute(runId, decline, {})).toEqual({
+      result: 'refused',
+      reply: { key: 'reply.refuse.not_allowed', params: {} },
+    });
+    // A no is no yes either.
+    hear('harness:interrupt', {
+      runId,
+      question: { kind: 'confirm_command', readBack: { key: 'readBack.option', params: {} } },
+    });
+    await service.confirm(runId, false);
+    expect((await service.execute(runId, decline, {})).result).toBe('refused');
+    expect(execute).not.toHaveBeenCalled();
+  });
+
+  it('runs the command the guard resolved: a resume picked by name gets its id', async () => {
+    const R1 = '22222222-2222-4222-8222-222222222222';
+    const own = create({
+      pending: () => ({
+        ...pending,
+        options: [
+          {
+            id: 'continue',
+            label: 'interrupts.fit_check.continue',
+            needsValue: 'resume',
+            choices: [{ id: R1, name: 'Developer' }],
+          },
+        ],
+      }),
+    });
+    const { runId } = await own.send('go on with developer');
+    own.hear({
+      type: 'harness:interrupt',
+      payload: {
+        runId,
+        question: { kind: 'confirm_command', readBack: { key: 'readBack.option', params: {} } },
+      },
+    });
+    await own.confirm(runId, true);
+    await own.execute(
+      runId,
+      { name: 'answer_pending', args: { optionId: 'continue', value: R1 } },
+      {},
+    );
+    expect(execute.mock.calls[0]![1]).toEqual({
+      name: 'answer_pending',
+      args: { optionId: 'continue', value: R1 },
+    });
+  });
+
+  it('refuses a value for a demographic question in main too', async () => {
+    const own = create({
+      pending: () => ({
+        applicationId: APP,
+        graph: 'apply',
+        kind: 'ask_person',
+        key: 'k',
+        options: [
+          { id: 'answer', label: 'interrupts.ask_person.answer', needsValue: 'text' },
+          { id: 'skip', label: 'interrupts.ask_person.skip' },
+        ],
+        sensitive: true,
+        question: {
+          kind: 'ask_person',
+          field: { label: 'Gender', type: 'select' },
+          reason: 'missing',
+          canSave: false,
+        },
+      }),
+    });
+    const { runId } = await own.send('female');
+    own.hear({
+      type: 'harness:interrupt',
+      payload: {
+        runId,
+        question: { kind: 'confirm_command', readBack: { key: 'readBack.value', params: {} } },
+      },
+    });
+    await own.confirm(runId, true);
+    const done = await own.execute(runId, { name: 'provide_value', args: { value: 'female' } }, {});
+    expect(done).toEqual({
+      result: 'refused',
+      reply: { key: 'reply.refuse.not_allowed', params: {} },
+    });
+    expect(execute).not.toHaveBeenCalled();
   });
 
   it('answers nothing for a run that waits for no yes', async () => {
@@ -383,7 +495,11 @@ describe('the command handlers', () => {
   const event = {} as IpcMainInvokeEvent;
 
   it('take requests from the main window only', async () => {
-    const handlers = commandHandlers(service, () => false);
+    const handlers = commandHandlers(
+      service,
+      () => false,
+      () => true,
+    );
     await expect(handlers.send({ text: 'pause' }, event)).rejects.toEqual(
       new RpcError('forbidden'),
     );
@@ -394,8 +510,27 @@ describe('the command handlers', () => {
     expect(calls).toEqual([]);
   });
 
+  it('refuse requests and answers while the voice switch is off', async () => {
+    const handlers = commandHandlers(
+      service,
+      () => true,
+      () => false,
+    );
+    await expect(handlers.send({ text: 'pause' }, event)).rejects.toEqual(
+      new RpcError('forbidden'),
+    );
+    await expect(handlers.confirm({ runId: APP, confirm: true }, event)).rejects.toEqual(
+      new RpcError('forbidden'),
+    );
+    expect(calls).toEqual([]);
+  });
+
   it('start a run for the main window and list the history', async () => {
-    const handlers = commandHandlers(service, () => true);
+    const handlers = commandHandlers(
+      service,
+      () => true,
+      () => true,
+    );
     const { runId } = await handlers.send({ text: 'pause' }, event);
     expect(starts()).toHaveLength(1);
     expect((await handlers.list(undefined, event))[0]?.runId).toBe(runId);

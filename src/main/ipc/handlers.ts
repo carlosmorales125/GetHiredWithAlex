@@ -173,7 +173,11 @@ export function registerHandlers(
   handle('voice:uiShown', () => services.voiceUiShown);
   handle('context:report', contextReportHandler(services.screenContext, services.isMainWindow));
   handle('voice:set', ({ on }) => services.voice.set(on, 'user'));
-  const commands = commandHandlers(services.commands, services.isMainWindow);
+  const commands = commandHandlers(
+    services.commands,
+    services.isMainWindow,
+    () => services.voiceUiShown,
+  );
   handle('commands:send', commands.send);
   handle('commands:confirm', commands.confirm);
   handle('commands:list', commands.list);

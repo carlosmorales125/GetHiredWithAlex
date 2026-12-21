@@ -1,7 +1,9 @@
 import { z } from 'zod';
+import { commandSchema } from './commands';
 import { directiveSchema } from './directives';
 import { letterLayoutSchema } from './letters';
 import { pageProblemSchema, pageSchema } from './job';
+import { execResultSchema } from './replies';
 import { documentProblemSchema } from './resume';
 import { graphNameSchema, harnessEvents, runIdSchema, targetsSchema } from './harness';
 
@@ -96,6 +98,19 @@ export const hostMethods = {
   /** Keeps the computer awake while a job is being worked on. */
   'power:keepAwake': { input: z.object({ active: z.boolean() }), output: z.void() },
   'external:open': { input: z.object({ url: z.url() }), output: z.void() },
+  /**
+   * Carries out a command the command graph checked. `held` maps `{{dictated.N}}` back to what the
+   * person typed; it travels only here, never into a saved run. Main keeps the result per run id,
+   * so the same run asking again (after a crash) gets the first result, not a second action.
+   */
+  'command:execute': {
+    input: z.object({
+      runId: runIdSchema,
+      command: commandSchema,
+      held: z.record(z.string().max(40), z.string().max(2_000)),
+    }),
+    output: execResultSchema,
+  },
 };
 
 export const workerEvents = {

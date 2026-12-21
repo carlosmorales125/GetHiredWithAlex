@@ -58,6 +58,19 @@ describe('guardCommand', () => {
     expect(guardCommand({ name: 'list_needs_you', args: {} }, ctx()).kind).toBe('run');
   });
 
+  it('refuses an answer naming a submit option, even if one were offered', () => {
+    for (const id of ['submitted', 'submit', 'Submit_application']) {
+      for (const p of [null, pending([{ id }, { id: 'stop' }])]) {
+        const r = guardCommand(answer(id), ctx({ pending: p }), 1);
+        expect(r).toEqual({
+          kind: 'reply',
+          reply: { key: 'reply.refuse.submit', params: {} },
+          result: 'refused',
+        });
+      }
+    }
+  });
+
   it('clarifies an answer with nothing pending', () => {
     const r = guardCommand(answer('continue'), ctx());
     expect(r).toMatchObject({ kind: 'reply', result: 'clarified' });

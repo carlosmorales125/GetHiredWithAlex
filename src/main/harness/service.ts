@@ -1,9 +1,12 @@
 import { MAX_DIRECTIVES, type Directive } from '@shared/directives';
-import type { HarnessEvent, Targets } from '@shared/harness';
+import type { Command } from '@shared/commands';
+import type { GraphName, HarnessEvent, Targets } from '@shared/harness';
+import type { ExecResult } from '@shared/replies';
 import type { Handlers } from '@shared/rpc';
 import { keyFor, type harnessMethods, type Secrets } from '@shared/worker-protocol';
 import { openCheckpoints } from './checkpointer';
 import { HarnessError } from './errors';
+import { commandMemory } from './graphs/command';
 import type { GraphContext } from './graphs/context';
 import { createModel, type Fetch } from './models';
 import { Runner } from './runner';
@@ -18,13 +21,20 @@ export function createHarness(options: {
   readPage: GraphContext['readPage'];
   openJob?: GraphContext['openJob'];
   browser?: GraphContext['browser'];
+  /** Asks main to carry out a checked command (`command:execute`). */
+  executeCommand?: (
+    runId: string,
+    command: Command,
+    held: Record<string, string>,
+  ) => Promise<ExecResult>;
   emit: (event: HarnessEvent) => void;
 }): {
   handlers: Handlers<typeof harnessMethods>;
   close: () => void;
   takeDirectives: (runId: string) => Directive[];
+  /** What the command lane holds back for a run, for tests. */
+  heldValues: (runId: string) => Record<string, string>;
 } {
-  let current: { runId: string; targets: Targets } | null = null;
   /**
    * What the user told each run, until the run takes it. In memory only: a directive sent before a
    * crash, or taken by a step that crashed before it was saved, is lost, and the user says it
@@ -39,66 +49,125 @@ export function createHarness(options: {
   /** What each run spent on models since the worker started, in US dollars. */
   const spentBy = new Map<string, number>();
   const checkpoints = openCheckpoints(options.checkpointsFile, options.checkpointsKey ?? null);
-  const runner = new Runner({
-    checkpoints,
-    emit: options.emit,
-    readPage: options.readPage,
+  /**
+   * Values a command run holds in memory: the request and what was dictated. Dropped when the
+   * run ends, is cancelled or removed, never written down.
+   */
+  const commands = commandMemory();
+  const emit = (event: HarnessEvent) => {
+    // A question keeps a command's held values for the answer; every other end drops them.
+    const ended =
+      event.type === 'harness:done' ||
+      event.type === 'harness:error' ||
+      event.type === 'harness:cancelled';
+    if (ended) commands.drop(event.payload.runId);
+    options.emit(event);
+  };
+
+  /** A runner with its own current run: one run at a time in each lane. */
+  const lane = (more: Partial<ConstructorParameters<typeof Runner>[0]>) => {
+    let current: { runId: string; targets: Targets } | null = null;
+    const runner = new Runner({
+      checkpoints,
+      emit,
+      readPage: options.readPage,
+      spent: () => (current ? (spentBy.get(current.runId) ?? 0) : 0),
+      secrets: () => {
+        const secrets = options.secrets();
+        return [secrets?.openRouterKey, secrets?.localServerKey?.key].filter(
+          (secret): secret is string => typeof secret === 'string' && secret.length > 0,
+        );
+      },
+      modelFor: (task, structured) => {
+        const target = current?.targets[task];
+        if (!current || !target) throw new HarnessError('no_model');
+        const { runId } = current;
+        const secrets = options.secrets();
+        const key =
+          target.provider === 'openrouter'
+            ? secrets?.openRouterKey
+            : // The user may have switched servers since this run began.
+              keyFor(target.baseUrl, secrets?.localServerKey);
+        return createModel({
+          task,
+          target: structured ? { ...target, structured } : target,
+          key: key ?? null,
+          fetch: options.fetch,
+          onUsage: (usage) => {
+            spentBy.set(runId, (spentBy.get(runId) ?? 0) + (usage.cost ?? 0));
+            emit({ type: 'harness:usage', payload: { runId, ...usage } });
+          },
+        });
+      },
+      ...more,
+    });
+    /** Replies once the run is accepted. How it goes is told with events. */
+    const launch = (run: { runId: string; targets: Targets }, work: () => Promise<void>) => {
+      if (runner.busy) throw new Error('Another run is active');
+      current = { runId: run.runId, targets: run.targets };
+      work().catch(() => {
+        emit({ type: 'harness:error', payload: { runId: run.runId, error: 'unknown' } });
+      });
+    };
+    return { runner, launch };
+  };
+
+  // Applications and every other graph: one at a time (rule 4k).
+  const main = lane({
     ...(options.openJob ? { openJob: options.openJob } : {}),
     ...(options.browser ? { browser: options.browser } : {}),
-    spent: () => (current ? (spentBy.get(current.runId) ?? 0) : 0),
     takeDirectives,
-    secrets: () => {
-      const secrets = options.secrets();
-      return [secrets?.openRouterKey, secrets?.localServerKey?.key].filter(
-        (secret): secret is string => typeof secret === 'string' && secret.length > 0,
-      );
-    },
-    modelFor: (task, structured) => {
-      const target = current?.targets[task];
-      if (!current || !target) throw new HarnessError('no_model');
-      const { runId } = current;
-      const secrets = options.secrets();
-      const key =
-        target.provider === 'openrouter'
-          ? secrets?.openRouterKey
-          : // The user may have switched servers since this run began.
-            keyFor(target.baseUrl, secrets?.localServerKey);
-      return createModel({
-        task,
-        target: structured ? { ...target, structured } : target,
-        key: key ?? null,
-        fetch: options.fetch,
-        onUsage: (usage) => {
-          spentBy.set(runId, (spentBy.get(runId) ?? 0) + (usage.cost ?? 0));
-          options.emit({ type: 'harness:usage', payload: { runId, ...usage } });
-        },
-      });
-    },
   });
-
-  /** Replies once the run is accepted. How it goes is told with events. */
-  const launch = (run: { runId: string; targets: Targets }, work: () => Promise<void>) => {
-    if (runner.busy) throw new Error('Another run is active');
-    current = { runId: run.runId, targets: run.targets };
-    work().catch(() => {
-      options.emit({ type: 'harness:error', payload: { runId: run.runId, error: 'unknown' } });
-    });
-  };
+  // Commands: one at a time, beside the application lane. A command makes no browser fill or
+  // document model call of its own; it asks main, which steers the other runs.
+  const command = lane({
+    request: commands.request,
+    hold: commands.hold,
+    heldValues: commands.heldValues,
+    keepOut: commands.keepOut,
+    executeCommand: (runId, cmd, held) =>
+      options.executeCommand
+        ? options.executeCommand(runId, cmd, held)
+        : Promise.resolve({ result: 'not_yet' }),
+  });
+  const laneFor = (graph: GraphName) => (graph === 'command' ? command : main);
 
   return {
     handlers: {
-      'harness:start': (run) => launch(run, () => runner.start(run)),
-      'harness:answer': (run) => launch(run, () => runner.answer(run)),
-      'harness:resume': (run) => launch(run, () => runner.resume(run)),
-      'harness:cancel': ({ runId }) => runner.cancel(runId),
-      'harness:question': async (run) => ({ question: await runner.question(run) }),
-      'harness:remove': ({ runId }) => {
+      'harness:start': (run) => {
+        const { launch, runner } = laneFor(run.graph);
+        launch(run, () => runner.start(run));
+      },
+      'harness:answer': (run) => {
+        const { launch, runner } = laneFor(run.graph);
+        launch(run, () => runner.answer(run));
+      },
+      'harness:resume': (run) => {
+        const { launch, runner } = laneFor(run.graph);
+        launch(run, () => runner.resume(run));
+      },
+      'harness:cancel': ({ runId }) => {
+        // Only the lane running it has it; the other does nothing.
+        main.runner.cancel(runId);
+        command.runner.cancel(runId);
+        // A command waiting for a yes is not running, and its held values go now.
+        commands.drop(runId);
+      },
+      'harness:question': async (run) => ({
+        question: await laneFor(run.graph).runner.question(run),
+      }),
+      'harness:remove': async ({ runId }) => {
         mailbox.delete(runId);
-        return runner.remove(runId);
+        commands.drop(runId);
+        // The lane running it stops it first; both lanes share the saved runs.
+        const owner = command.runner.activeRunId === runId ? command : main;
+        await owner.runner.remove(runId);
       },
       'harness:prune': ({ keep }) => {
         for (const runId of mailbox.keys()) if (!keep.includes(runId)) mailbox.delete(runId);
-        return runner.prune(keep);
+        // A command that runs now is kept, whatever main listed.
+        const running = command.runner.activeRunId;
+        return main.runner.prune(running ? [...keep, running] : keep);
       },
       'harness:direct': ({ runId, directive }) => {
         // The newest are kept: what the user said last counts most.
@@ -107,5 +176,6 @@ export function createHarness(options: {
     },
     close: () => checkpoints.close(),
     takeDirectives,
+    heldValues: commands.heldValues,
   };
 }

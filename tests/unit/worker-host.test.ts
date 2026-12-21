@@ -100,6 +100,7 @@ beforeEach(async () => {
       notify: () => {},
       'power:keepAwake': () => {},
       'external:open': () => {},
+      'command:execute': () => ({ result: 'not_yet' }),
     },
     secrets: () => ({ openRouterKey: 'k', localServerKey: null, databaseKey: null }),
     backoffMs: [100, 1000],

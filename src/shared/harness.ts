@@ -17,9 +17,15 @@ import {
 } from './apply';
 import { jobSchema, pageProblemSchema, pageSchema } from './job';
 import { letterStyleSchema, MAX_LETTERS } from './letters';
+import { commandContextSchema } from './command-context';
+import { commandResultSchema, commandSchema } from './commands';
 import { taskSchema } from './models';
 import { knownValueSchema } from './personal';
+import { replySchema } from './replies';
 import { MAX_TEXT_LENGTH, resumeSchema } from './resume';
+
+/** The longest request the command graph reads. The rest is cut off. */
+export const MAX_REQUEST_LENGTH = 1_000;
 
 /** Why a run stopped. The interface has a text for each. */
 export const runErrorSchema = z.enum([
@@ -190,6 +196,36 @@ export const graphContracts = {
       ),
     }),
   },
+  /**
+   * One typed request, turned into one command from the closed catalog. Runs in its own lane, so
+   * it can run while an application does. `text` and `known` stay in the worker's memory and are
+   * never saved with the run; the graph keeps only the redacted text.
+   */
+  command: {
+    input: z.strictObject({
+      text: z
+        .string()
+        .max(20_000)
+        .transform((text) => text.trim().slice(0, MAX_REQUEST_LENGTH).trim())
+        .pipe(z.string().min(1)),
+      /** Spoken requests come in V2. */
+      inputKind: z.literal('typed'),
+      /** The app's language, for the phrases Alex knows without a model. */
+      language: z.string().min(2).max(20),
+      applicationId: z.uuid().nullable(),
+      context: commandContextSchema,
+      /** Values from Your details that no model may see. */
+      known: z.array(knownValueSchema).max(500).default([]),
+    }),
+    question: z.strictObject({ kind: z.literal('confirm_command'), readBack: replySchema }),
+    answer: z.strictObject({ confirm: z.boolean() }),
+    result: z.object({
+      reply: replySchema,
+      result: commandResultSchema,
+      command: commandSchema.nullable().optional(),
+      documentVersionId: z.string().nullable().optional(),
+    }),
+  },
 };
 export type GraphName = keyof typeof graphContracts;
 export const graphNameSchema = z.enum([
@@ -200,6 +236,7 @@ export const graphNameSchema = z.enum([
   'analyze_letter_styles',
   'draft_answer',
   'apply',
+  'command',
 ]);
 
 export const runIdSchema = z.uuid();

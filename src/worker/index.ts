@@ -61,6 +61,9 @@ function serve(endpoint: Endpoint): void {
         await main.call('external:open', { url });
       },
       browser: agentBrowser,
+      // Held values travel to main only here, never into a saved run.
+      executeCommand: (runId, command, held) =>
+        main.call('command:execute', { runId, command, held }, { timeoutMs: 60_000 }),
       emit: ({ type, payload }) => main.emit(type, payload),
     });
   // Calls wait for the harness rather than fail.

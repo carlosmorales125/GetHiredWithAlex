@@ -5,6 +5,7 @@ import type { Checkpoints } from './checkpointer';
 import { HarnessError, isPassing } from './errors';
 import type { GraphContext } from './graphs/context';
 import { buildApplication } from './graphs/application';
+import { buildCommand } from './graphs/command';
 import { buildHello } from './graphs/hello';
 import { buildImportResume } from './graphs/import-resume';
 import { buildApply } from './graphs/apply';
@@ -26,12 +27,22 @@ interface Options {
   spent?: GraphContext['spent'];
   secrets?: GraphContext['secrets'];
   takeDirectives?: GraphContext['takeDirectives'];
+  request?: GraphContext['request'];
+  hold?: GraphContext['hold'];
+  heldValues?: GraphContext['heldValues'];
+  executeCommand?: GraphContext['executeCommand'];
+  /**
+   * Takes the parts of a new run's input that must stay in memory, never saved, and gives back
+   * what may be. The command lane keeps the request's text and Your details' values this way.
+   */
+  keepOut?: (runId: string, input: unknown) => unknown;
   emit: (event: HarnessEvent) => void;
   retryDelayMs?: number;
 }
 
 /**
- * Runs the agent graphs, one at a time. Every finished step is saved under the run's id, so a run
+ * Runs the agent graphs, one at a time per runner. The harness has two: one for applications and
+ * the other graphs, and one for commands, so a command can run while an application does. Every finished step is saved under the run's id, so a run
  * can go on after a question, a problem, a cancel or a crash.
  */
 export class Runner {
@@ -43,11 +54,17 @@ export class Runner {
     return this.active !== null;
   }
 
+  /** The run working now, or null. */
+  get activeRunId(): string | null {
+    return this.active?.runId ?? null;
+  }
+
   /** Resolves when the run finishes, or stops for any other reason. */
   async start(run: Run & { input: unknown }): Promise<void> {
     const input: unknown = graphContracts[run.graph].input.parse(run.input);
     if (this.active) throw new Error('Another run is active');
-    await this.run(run, null, input);
+    const saved = this.options.keepOut ? this.options.keepOut(run.runId, input) : input;
+    await this.run(run, null, saved);
   }
 
   async answer(run: Run & { answer: unknown }): Promise<void> {
@@ -162,6 +179,10 @@ export class Runner {
       ...(this.options.spent ? { spent: this.options.spent } : {}),
       ...(this.options.secrets ? { secrets: this.options.secrets } : {}),
       ...(this.options.takeDirectives ? { takeDirectives: this.options.takeDirectives } : {}),
+      ...(this.options.request ? { request: this.options.request } : {}),
+      ...(this.options.hold ? { hold: this.options.hold } : {}),
+      ...(this.options.heldValues ? { heldValues: this.options.heldValues } : {}),
+      ...(this.options.executeCommand ? { executeCommand: this.options.executeCommand } : {}),
       retry: {
         maxAttempts: 3,
         initialInterval: this.options.retryDelayMs ?? 4_000,
@@ -185,6 +206,8 @@ export class Runner {
         return buildDraftAnswer(context).compile({ checkpointer });
       case 'apply':
         return buildApply(context).compile({ checkpointer });
+      case 'command':
+        return buildCommand(context).compile({ checkpointer });
     }
   }
 }

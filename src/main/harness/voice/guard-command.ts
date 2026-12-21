@@ -58,6 +58,10 @@ function guardAnswer(
   command: Extract<Command, { name: 'answer_pending' }>,
   context: CommandContext,
 ): GuardResult {
+  // No question offers to send an application. An answer naming one is a request to send it.
+  if (/submit/i.test(command.args.optionId)) {
+    return { kind: 'reply', reply: reply('reply.refuse.submit'), result: 'refused' };
+  }
   const { pending } = context;
   if (!pending) return clarified(reply('reply.clarify.nothingPending'));
   const option = pending.options.find((o) => o.id === command.args.optionId);

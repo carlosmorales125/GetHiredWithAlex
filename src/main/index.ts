@@ -164,6 +164,8 @@ async function start(environment: Environment): Promise<void> {
     notify: ({ title, body }: { title: string; body: string }) => system.notify(title, body),
     'power:keepAwake': ({ active }: { active: boolean }) => system.keepAwake(active),
     'external:open': ({ url }: { url: string }) => system.openExternal(url),
+    // The command service (Voice V1, Task 5) carries commands out; until then nothing runs.
+    'command:execute': () => ({ result: 'not_yet' as const }),
   };
   const worker = new WorkerHost({
     spawn: () =>

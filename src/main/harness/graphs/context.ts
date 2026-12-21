@@ -1,6 +1,9 @@
 import type { RetryPolicy } from '@langchain/langgraph';
 import type { ModelTarget } from '@shared/harness';
+import type { Command } from '@shared/commands';
 import type { Directive } from '@shared/directives';
+import type { KnownValue } from '@shared/personal';
+import type { ExecResult } from '@shared/replies';
 import type { Task } from '@shared/models';
 import type { PageResult } from '../../jobs/page-content';
 import type { GuardedCall } from '../guards/browse';
@@ -27,6 +30,24 @@ export interface GraphContext {
    * lost, and the user says it again.
    */
   takeDirectives?: (runId: string) => Directive[];
+  /**
+   * The command lane only: the request as main sent it, kept in the worker's memory for the run
+   * and never saved. Null when it is gone, such as after the worker restarted.
+   */
+  request?: (runId: string) => { text: string; known: KnownValue[] } | null;
+  /** The command lane only: keeps what `redact_input` held back from the model, in memory. */
+  hold?: (runId: string, held: Record<string, string>) => void;
+  /** What `hold` kept for the run; empty when nothing was or it is gone. */
+  heldValues?: (runId: string) => Record<string, string>;
+  /**
+   * Has main carry out a checked command. Main keeps the result per run id, so asking again for
+   * the same run (after a crash) never acts twice.
+   */
+  executeCommand?: (
+    runId: string,
+    command: Command,
+    held: Record<string, string>,
+  ) => Promise<ExecResult>;
   /** For nodes that call a model. */
   retry: RetryPolicy;
 }

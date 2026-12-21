@@ -2,7 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { afterEach, beforeEach, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { HarnessEvent, ModelTarget } from '@shared/harness';
 import { createHarness } from '../../src/main/harness/service';
 import { startModelServer, type ModelServer } from '../fixtures/local-server';
@@ -80,4 +80,146 @@ it('keeps directives per run in memory, and hands each over once', async () => {
   await Promise.resolve(harness.handlers['harness:remove']({ runId: 'two' })).catch(() => {});
   expect(harness.takeDirectives('two')).toEqual([]);
   harness.close();
+});
+
+describe('the command lane', () => {
+  const APPLICATION = '11111111-1111-4111-8111-111111111111';
+  const target = (): ModelTarget => ({
+    provider: 'openai_compatible',
+    baseUrl: `${stub.url}/v1`,
+    model: 'm',
+    structured: 'schema',
+    contextLength: null,
+    free: true,
+  });
+  const context = (pending: unknown = null) => ({
+    screen: 'jobs',
+    applicationId: null,
+    pending,
+    document: null,
+    section: null,
+    queuePaused: false,
+    applications: [],
+  });
+  const commandInput = (text: string, pending: unknown = null) => ({
+    text,
+    inputKind: 'typed',
+    language: 'en',
+    applicationId: null,
+    context: context(pending),
+  });
+  function harnessWithCommands() {
+    const executed: { runId: string; command: unknown; held: Record<string, string> }[] = [];
+    const harness = createHarness({
+      readPage: () => Promise.reject(new Error('No page is needed here')),
+      checkpointsFile: join(folder, `${randomUUID()}.db`),
+      secrets: () => null,
+      fetch: (url, init) => fetch(url, init),
+      executeCommand: (runId, command, held) => {
+        executed.push({ runId, command, held });
+        return Promise.resolve({ result: 'done' });
+      },
+      emit: (event) => events.push(event),
+    });
+    return { harness, executed };
+  }
+  const endOf = (runId: string) =>
+    events.find(
+      (event) =>
+        event.payload.runId === runId &&
+        ['harness:done', 'harness:error', 'harness:cancelled', 'harness:interrupt'].includes(
+          event.type,
+        ),
+    );
+
+  it('runs a command while an application run is active', async () => {
+    const { harness, executed } = harnessWithCommands();
+    stub.state.hangOn = 'nurse';
+    const application = randomUUID();
+    await harness.handlers['harness:start']({
+      runId: application,
+      graph: 'hello',
+      input: { job: 'nurse', language: 'en' },
+      targets: { resume: target() },
+    });
+    await vi.waitFor(() => expect(stub.chats).toHaveLength(1));
+
+    const command = randomUUID();
+    await harness.handlers['harness:start']({
+      runId: command,
+      graph: 'command',
+      input: commandInput('pause'),
+      targets: {},
+    });
+    await vi.waitFor(() => expect(endOf(command)?.type).toBe('harness:done'));
+    expect(executed.map((call) => call.command)).toEqual([{ name: 'pause_queue', args: {} }]);
+    // The application is still working, and its lane still takes one run at a time.
+    expect(endOf(application)).toBeUndefined();
+    expect(() =>
+      harness.handlers['harness:start']({
+        runId: randomUUID(),
+        graph: 'hello',
+        input: { job: 'nurse', language: 'en' },
+        targets: { resume: target() },
+      }),
+    ).toThrow('Another run is active');
+
+    await harness.handlers['harness:cancel']({ runId: application });
+    await vi.waitFor(() => expect(endOf(application)?.type).toBe('harness:cancelled'));
+    harness.close();
+  });
+
+  it('holds dictated values in memory for the run, and drops them when it ends', async () => {
+    const { harness, executed } = harnessWithCommands();
+    stub.state.answers = [
+      '{"command":{"name":"provide_value","args":{"value":"{{dictated.1}}"}},"confidence":0.9}',
+    ];
+    const runId = randomUUID();
+    await harness.handlers['harness:start']({
+      runId,
+      graph: 'command',
+      input: commandInput('my number is 555 123 4567'),
+      targets: { voice: target() },
+    });
+    await vi.waitFor(() => expect(endOf(runId)?.type).toBe('harness:done'));
+    expect(executed[0]!.held).toEqual({ '{{dictated.1}}': '555 123 4567' });
+    expect(JSON.stringify(stub.chats.at(-1)!.body)).not.toContain('555 123 4567');
+    expect(harness.heldValues(runId)).toEqual({});
+    harness.close();
+  });
+
+  it('keeps them while a command waits for a yes, and drops them on cancel', async () => {
+    const { harness, executed } = harnessWithCommands();
+    stub.state.answers = [
+      '{"command":{"name":"answer_pending","args":{"optionId":"agent"}},"confidence":0.9}',
+    ];
+    const pending = {
+      applicationId: APPLICATION,
+      graph: 'apply',
+      kind: 'choose_apply_mode',
+      key: 'k',
+      options: [
+        { id: 'myself', label: 'interrupts.choose_apply_mode.myself' },
+        { id: 'agent', label: 'interrupts.choose_apply_mode.agent' },
+      ],
+      question: { kind: 'choose_apply_mode', agent: true },
+    };
+    const runId = randomUUID();
+    await harness.handlers['harness:start']({
+      runId,
+      graph: 'command',
+      input: commandInput('let Alex fill it, call 555 123 4567 if needed', pending),
+      targets: { voice: target() },
+    });
+    await vi.waitFor(() => expect(endOf(runId)?.type).toBe('harness:interrupt'));
+    expect(harness.heldValues(runId)).toEqual({ '{{dictated.1}}': '555 123 4567' });
+    expect(
+      (await harness.handlers['harness:question']({ runId, graph: 'command' })).question,
+    ).toMatchObject({ kind: 'confirm_command' });
+
+    await harness.handlers['harness:cancel']({ runId });
+    expect(harness.heldValues(runId)).toEqual({});
+    expect(executed).toEqual([]);
+    harness.close();
+  });
 });

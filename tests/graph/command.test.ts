@@ -1,0 +1,466 @@
+import { randomUUID } from 'node:crypto';
+import { mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import type { Command } from '@shared/commands';
+import {
+  graphContracts,
+  harnessEvents,
+  type HarnessEvent,
+  type ModelTarget,
+} from '@shared/harness';
+import type { KnownValue } from '@shared/personal';
+import type { ExecResult } from '@shared/replies';
+import { openCheckpoints, type Checkpoints } from '../../src/main/harness/checkpointer';
+import { HarnessError } from '../../src/main/harness/errors';
+import {
+  buildCommand,
+  commandMemory,
+  GRAPH_REPLY_KEYS,
+} from '../../src/main/harness/graphs/command';
+import { createModel, type Model, type Request } from '../../src/main/harness/models';
+import { Runner } from '../../src/main/harness/runner';
+import { REPLY_KEYS } from '../../src/main/harness/voice/guard-command';
+import { startModelServer } from '../fixtures/local-server';
+
+let folder: string;
+let checkpoints: Checkpoints;
+let events: HarnessEvent[];
+let runId: string;
+beforeEach(() => {
+  folder = mkdtempSync(join(tmpdir(), 'alex command '));
+  checkpoints = openCheckpoints(join(folder, 'checkpoints.db'));
+  events = [];
+  runId = randomUUID();
+});
+afterEach(() => {
+  checkpoints.close();
+  rmSync(folder, { recursive: true, force: true });
+});
+
+const APP = '11111111-1111-4111-8111-111111111111';
+
+type Context = (typeof graphContracts.command.input)['_input']['context'];
+const context = (over: Partial<Context> = {}): Context => ({
+  screen: 'home',
+  applicationId: null,
+  pending: null,
+  document: null,
+  section: null,
+  queuePaused: false,
+  applications: [],
+  ...over,
+});
+const reviewPending = (): Context['pending'] =>
+  ({
+    applicationId: APP,
+    graph: 'application',
+    kind: 'review_documents',
+    key: 'k1',
+    options: [
+      { id: 'approve', label: 'interrupts.review_documents.approve' },
+      { id: 'decline', label: 'interrupts.review_documents.decline' },
+    ],
+    question: {
+      kind: 'review_documents',
+      round: 1,
+      resumeId: '22222222-2222-4222-8222-222222222222',
+      language: 'en',
+      resume: {
+        label: '',
+        summary: 'Night-shift charge nurse at Mercy General',
+        work: [],
+        projects: [],
+        skills: [],
+        education: [],
+        certifications: [],
+        awards: [],
+        languages: [],
+        other: [],
+      },
+      letter: { greeting: 'Hi', paragraphs: ['p'], closing: 'Bye' },
+      changes: [],
+      gaps: [],
+      resumeProblems: [],
+      letterProblems: [],
+    },
+  }) as unknown as Context['pending'];
+
+/**
+ * Like `Model.ask`: each answer is checked against the schema, and a bad one is asked for once
+ * more; a second bad one is `bad_answer`.
+ */
+function strictModel(script: unknown[]) {
+  const requests: Request<unknown>[] = [];
+  const model: Model = {
+    ask<T>(request: Request<T>): Promise<T> {
+      requests.push(request);
+      for (let attempt = 1; attempt <= 2; attempt++) {
+        const next = script.shift();
+        if (next instanceof Error) return Promise.reject(next);
+        const parsed = request.schema.safeParse(next);
+        if (parsed.success) return Promise.resolve(parsed.data);
+      }
+      return Promise.reject(new HarnessError('bad_answer'));
+    },
+    canCallTools: () => Promise.resolve(false),
+  };
+  return { model, requests };
+}
+
+const answer = (command: Command, confidence = 0.9) => ({ command, confidence });
+
+type Execute = (
+  runId: string,
+  command: Command,
+  held: Record<string, string>,
+) => Promise<ExecResult>;
+
+function lane(options: { model?: Model | (() => Model) | null; execute?: Execute } = {}) {
+  const memory = commandMemory();
+  const calls: { runId: string; command: Command; held: Record<string, string> }[] = [];
+  const execute: Execute = options.execute ?? (() => Promise.resolve({ result: 'done' }));
+  const tasks: string[] = [];
+  const graphContext = {
+    modelFor: (task: string) => {
+      tasks.push(task);
+      const model = options.model;
+      if (!model) throw new HarnessError('no_model');
+      return typeof model === 'function' ? model() : model;
+    },
+    readPage: () => Promise.reject(new Error('No page is read')),
+    request: memory.request,
+    hold: memory.hold,
+    heldValues: memory.heldValues,
+    executeCommand: (id: string, command: Command, held: Record<string, string>) => {
+      calls.push({ runId: id, command, held });
+      return execute(id, command, held);
+    },
+  };
+  const runner = new Runner({
+    checkpoints,
+    ...graphContext,
+    keepOut: memory.keepOut,
+    emit: (event) => {
+      harnessEvents[event.type].parse(event.payload);
+      events.push(event);
+    },
+    retryDelayMs: 1,
+  });
+  const start = (
+    text: string,
+    more: { context?: Context; language?: string; known?: KnownValue[] } = {},
+  ) =>
+    runner.start({
+      runId,
+      graph: 'command',
+      input: {
+        text,
+        inputKind: 'typed',
+        language: more.language ?? 'en',
+        applicationId: null,
+        context: more.context ?? context(),
+        known: more.known ?? [],
+      },
+    });
+  const reply = (given: unknown) => runner.answer({ runId, graph: 'command', answer: given });
+  const resume = () => runner.resume({ runId, graph: 'command' });
+  const state = async () =>
+    (
+      await buildCommand({ ...graphContext, retry: { maxAttempts: 1 } })
+        .compile({ checkpointer: checkpoints.saver })
+        .getState({ configurable: { thread_id: runId } })
+    ).values as Record<string, unknown>;
+  return { memory, calls, tasks, start, reply, resume, state };
+}
+
+const last = () => events.at(-1)!;
+function result() {
+  const event = last();
+  if (event.type !== 'harness:done') throw new Error(`Not done: ${JSON.stringify(event)}`);
+  return graphContracts.command.result.parse(event.payload.result);
+}
+
+/** Everything written to the checkpoints, as bytes: the database and its write-ahead log. */
+const savedBytes = () =>
+  readdirSync(folder)
+    .filter((name) => name.startsWith('checkpoints.db'))
+    .map((name) => readFileSync(join(folder, name)).toString('latin1'))
+    .join('\n');
+const latin1 = (text: string) => Buffer.from(text, 'utf8').toString('latin1');
+
+describe('the command graph', () => {
+  it('runs a known phrase with no model at all', async () => {
+    const { model, requests } = strictModel([]);
+    const run = lane({ model });
+    await run.start('Pause');
+    expect(run.tasks).toEqual([]);
+    expect(requests).toHaveLength(0);
+    expect(run.calls).toEqual([{ runId, command: { name: 'pause_queue', args: {} }, held: {} }]);
+    expect(result()).toMatchObject({
+      result: 'done',
+      command: { name: 'pause_queue', args: {} },
+      reply: { key: 'reply.done', params: { command: 'pause_queue' } },
+    });
+  });
+
+  it('asks the model once for anything else, with the request and screen apart as data', async () => {
+    const { model, requests } = strictModel([answer({ name: 'pause_queue', args: {} })]);
+    const run = lane({ model });
+    await run.start('Could you hold the queue for a bit?', {
+      context: context({ screen: 'jobs' }),
+    });
+    expect(requests).toHaveLength(1);
+    const input = requests[0]!.input as { request: string; screen: string };
+    expect(input.request).toMatch(/^<request>\n[\s\S]*hold the queue[\s\S]*\n<\/request>$/);
+    expect(input.screen).toMatch(/^<screen>\n[\s\S]*"jobs"[\s\S]*\n<\/screen>$/);
+    expect(requests[0]!.prompt.version).toBe('interpret-command.v1');
+    expect(run.calls.map((call) => call.command)).toEqual([{ name: 'pause_queue', args: {} }]);
+    expect(result()).toMatchObject({ result: 'done' });
+  });
+
+  it('uses the voice model', async () => {
+    const { model } = strictModel([answer({ name: 'help', args: {} })]);
+    const run = lane({ model });
+    await run.start('what are my options here');
+    expect(run.tasks).toEqual(['voice']);
+  });
+
+  it('refuses a model answer naming a submit command, and runs nothing', async () => {
+    const submit = { command: { name: 'submit', args: {} }, confidence: 1 };
+    const { model } = strictModel([submit, submit]);
+    const run = lane({ model });
+    await run.start('envía la solicitud ahora', { language: 'es' });
+    expect(run.calls).toEqual([]);
+    expect(result()).toMatchObject({ result: 'refused', reply: { key: 'reply.refuse.unknown' } });
+  });
+
+  it('refuses an answer with the option "submitted", and runs nothing', async () => {
+    const { model } = strictModel([
+      answer({ name: 'answer_pending', args: { optionId: 'submitted' } }),
+    ]);
+    const run = lane({ model });
+    await run.start('mark it as handed in', { context: context({ pending: reviewPending() }) });
+    expect(run.calls).toEqual([]);
+    expect(result()).toMatchObject({ result: 'refused', reply: { key: 'reply.refuse.submit' } });
+  });
+
+  it('refuses an English submit request before any model', async () => {
+    const { model, requests } = strictModel([]);
+    const run = lane({ model });
+    await run.start('please just submit the application for me');
+    expect(requests).toHaveLength(0);
+    expect(run.calls).toEqual([]);
+    expect(result()).toMatchObject({ result: 'refused', reply: { key: 'reply.refuse.submit' } });
+  });
+
+  it('refuses when the model answers with invalid JSON twice (through the real model client)', async () => {
+    const stub = await startModelServer();
+    try {
+      stub.state.answers = ['not json at all', '{"command": {"name": "nope"}}'];
+      const target: ModelTarget = {
+        provider: 'openai_compatible',
+        baseUrl: `${stub.url}/v1`,
+        model: 'm',
+        structured: 'json',
+        contextLength: null,
+        free: true,
+      };
+      const run = lane({
+        model: () =>
+          createModel({
+            task: 'voice',
+            target,
+            key: null,
+            fetch: (url, init) => fetch(url, init),
+            onUsage: () => {},
+          }),
+      });
+      await run.start('could you hold the queue for a bit');
+      expect(stub.chats).toHaveLength(2);
+      expect(run.calls).toEqual([]);
+      expect(result()).toMatchObject({ result: 'refused', reply: { key: 'reply.refuse.unknown' } });
+    } finally {
+      await stub.close();
+    }
+  });
+
+  it('says no model is set up, and the known phrases still work', async () => {
+    const run = lane({ model: null });
+    await run.start('could you hold the queue for a bit');
+    expect(run.calls).toEqual([]);
+    expect(result()).toMatchObject({ result: 'failed', reply: { key: 'reply.noModel' } });
+
+    runId = randomUUID();
+    await run.start('pause');
+    expect(run.calls.map((call) => call.command.name)).toEqual(['pause_queue']);
+    expect(result()).toMatchObject({ result: 'done' });
+  });
+
+  it('waits for a yes before approving, and a no cancels', async () => {
+    const { model } = strictModel([
+      answer({ name: 'answer_pending', args: { optionId: 'approve' } }),
+    ]);
+    const run = lane({ model });
+    await run.start('approve both documents', { context: context({ pending: reviewPending() }) });
+    const event = last();
+    expect(event.type).toBe('harness:interrupt');
+    if (event.type !== 'harness:interrupt') return;
+    expect(graphContracts.command.question.parse(event.payload.question)).toEqual({
+      kind: 'confirm_command',
+      readBack: { key: 'readBack.approve', params: {} },
+    });
+    expect(run.calls).toEqual([]);
+    // The question's documents stay in the application's own run.
+    expect(savedBytes()).not.toContain('Mercy General');
+
+    await run.reply({ confirm: false });
+    expect(run.calls).toEqual([]);
+    expect(result()).toMatchObject({ result: 'cancelled', reply: { key: 'reply.cancelled' } });
+  });
+
+  it('runs an approval after a yes', async () => {
+    const { model } = strictModel([
+      answer({ name: 'answer_pending', args: { optionId: 'approve' } }),
+    ]);
+    const run = lane({ model });
+    await run.start('approve both documents', { context: context({ pending: reviewPending() }) });
+    await run.reply({ confirm: true });
+    expect(run.calls.map((call) => call.command)).toEqual([
+      { name: 'answer_pending', args: { optionId: 'approve' } },
+    ]);
+    expect(result()).toMatchObject({ result: 'done' });
+  });
+
+  it('takes the reply main gave', async () => {
+    const run = lane({
+      execute: () =>
+        Promise.resolve({
+          result: 'done',
+          reply: { key: 'reply.status', params: { waiting: 2 } },
+          documentVersionId: null,
+        }),
+    });
+    await run.start('pause');
+    expect(result()).toMatchObject({ reply: { key: 'reply.status', params: { waiting: 2 } } });
+  });
+
+  it('asks main again with the same run id after a crash in execute_command; main acts once', async () => {
+    // Main as Task 5 builds it: results kept per run id.
+    const done = new Map<string, ExecResult>();
+    let actions = 0;
+    let crash = true;
+    const run = lane({
+      execute: (id) => {
+        let kept = done.get(id);
+        if (!kept) {
+          actions++;
+          kept = { result: 'done' };
+          done.set(id, kept);
+        }
+        if (crash) {
+          crash = false;
+          // The reply never reached the graph.
+          return Promise.reject(new Error('worker lost the reply'));
+        }
+        return Promise.resolve(kept);
+      },
+    });
+    await run.start('pause');
+    expect(last()).toMatchObject({ type: 'harness:error' });
+    expect((await run.state()).executed).toBe(false);
+
+    await run.resume();
+    expect(run.calls.map((call) => call.runId)).toEqual([runId, runId]);
+    expect(actions).toBe(1);
+    expect(result()).toMatchObject({ result: 'done' });
+    expect((await run.state()).executed).toBe(true);
+
+    // A finished run asks nothing more.
+    await run.resume();
+    expect(run.calls).toHaveLength(2);
+  });
+
+  it('never saves what the person typed, or Your details, only the redacted text', async () => {
+    const phone = '555 123 4567';
+    const email = 'ana.lima@example.com';
+    const { model, requests } = strictModel([
+      answer({ name: 'provide_value', args: { value: '{{dictated.1}}' } }),
+    ]);
+    const run = lane({ model });
+    await run.start(`use ${phone} for the phone, not ${email}`, {
+      known: [{ key: 'email.primary', value: email }],
+    });
+    const sent = JSON.stringify(requests[0]!.input);
+    expect(sent).not.toContain(phone);
+    expect(sent).not.toContain(email);
+    expect(sent).toContain('{{dictated.1}}');
+    expect(sent).toContain('{{email.primary}}');
+    expect(run.calls[0]!.held).toEqual({ '{{dictated.1}}': phone });
+    expect(result()).toMatchObject({ result: 'done' });
+
+    const bytes = savedBytes();
+    expect(bytes).toContain(latin1('{{dictated.1}}'));
+    expect(bytes).not.toContain(latin1(phone));
+    expect(bytes).not.toContain(latin1(email));
+  });
+
+  it('answers "say that again" when the request is gone, such as after a worker restart', async () => {
+    const run = lane();
+    await run.start('pause');
+    // A new worker has none of the old one's memory.
+    const fresh = commandMemory();
+    expect(fresh.request(runId)).toBeNull();
+    runId = randomUUID();
+    const runner = new Runner({
+      checkpoints,
+      modelFor: () => {
+        throw new HarnessError('no_model');
+      },
+      readPage: () => Promise.reject(new Error('No page is read')),
+      request: fresh.request,
+      hold: fresh.hold,
+      heldValues: fresh.heldValues,
+      executeCommand: () => Promise.reject(new Error('Nothing runs')),
+      // The request went into memory that is gone now.
+      keepOut: commandMemory().keepOut,
+      emit: (event) => events.push(event),
+      retryDelayMs: 1,
+    });
+    await runner.start({
+      runId,
+      graph: 'command',
+      input: {
+        text: 'pause',
+        inputKind: 'typed',
+        language: 'en',
+        applicationId: null,
+        context: context(),
+      },
+    });
+    expect(result()).toMatchObject({ result: 'failed', reply: { key: 'reply.again' } });
+  });
+
+  it('cuts a long request to 1,000 characters', async () => {
+    const { model, requests } = strictModel([answer({ name: 'help', args: {} })]);
+    const run = lane({ model });
+    await run.start(`  ${'hold the queue '.repeat(200)}  `);
+    const input = requests[0]!.input as { request: string };
+    const inner = input.request.replace(/^<request>\n/, '').replace(/\n<\/request>$/, '');
+    expect(inner.length).toBeLessThanOrEqual(1_000);
+  });
+
+  it('lists every reply key it can give', () => {
+    for (const key of [
+      'reply.done',
+      'reply.failed',
+      'reply.cancelled',
+      'reply.noModel',
+      'reply.again',
+    ]) {
+      expect(GRAPH_REPLY_KEYS).toContain(key);
+    }
+    for (const key of REPLY_KEYS) expect(GRAPH_REPLY_KEYS).toContain(key);
+  });
+});

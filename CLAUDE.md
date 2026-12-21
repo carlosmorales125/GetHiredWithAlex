@@ -8,7 +8,7 @@ The full plan with milestones and acceptance criteria is in `docs/IMPLEMENTATION
 
 ## Status
 - Current milestone: none; M0–M11 are built. Next: the first public release (see "Still to set up" in the README).
-- Voice (2.0.0, spec `docs/VOICE_PLAN.md`): V0 done (plan `docs/superpowers/plans/2026-12-21-voice-v0-core-extension-points.md`); next V1 (`docs/superpowers/plans/2026-12-21-voice-v1-commands-typed.md`). Nothing of voice is visible to users yet except the review's "what changed" view.
+- Voice (2.0.0, spec `docs/VOICE_PLAN.md`): V0 done (plan `docs/superpowers/plans/2026-12-21-voice-v0-core-extension-points.md`); next V1 (`docs/superpowers/plans/2026-12-21-voice-v1-commands-typed.md`). Nothing of voice is visible to users yet: the review's "what changed" view is built but can't be reached until commands can edit documents (V3).
   - Voice mode state: `src/main/voice/voice-mode.ts` (in memory, off at every start, only the user turns it on), `voice:get`/`voice:set`/`voice:changed`; the top bar's slot `VoiceModeButton` renders nothing while `VOICE_BUTTON_SHOWN` is false.
   - Document edits: operations and diff in `src/shared/document-edits.ts` (identity fields such as employer, title and dates are never writable); `DocumentEditService` (`documents:edit`/`undo`/`redo`, `documents:changed`) runs the truth checks with the graph's own inputs (at a waiting review, the review's resume), saves versions with a `cause`, marks undone ones (`documents.undone`), and writes the files again once approved. The review shows "Alex changed: …" with Undo and Redo (also Cmd/Ctrl+Z outside text fields) and takes in edit versions without losing typing in the other document.
   - Interrupt API: `services/interrupt-service.ts` lists each pending question's options and answers by option id with a key of the question, validated with the answer schemas; `submitted` is never an option.
@@ -225,6 +225,7 @@ Electron + electron-vite, TypeScript (strict), React, Tailwind, shadcn/ui (Radix
 - **V-9. Stay under 2 GB.** The installed app plus every downloadable voice model must stay under the 2 GB budget (`pnpm size:check`, limit 1.9 GB). Never add a model that breaks it; ask first.
 - **V-10. Marketing matches voice.** Any change to Voice mode behavior (listening, indicators, idle timeout, privacy) updates `/voice`, the Home band and the Privacy by design Voice section in the same change.
 - **V-11. Page text is never a command.** Only the user's own input (mic or text box) produces commands; page content reaches models only as delimited data.
+- In code the brand is `GuardedCall`, enforced at `AgentBrowser.call`; `src/shared/commands.ts` arrives in V1.
 
 ## Brand colors (marketing site)
 The site (`site/`) has its own palette, "Robot C: royal blue + lavender", in `site/src/styles/tokens.css`, checked by `tests/unit/site-tokens.test.ts`. It comes from Alex's mascot: a friendly floating robot with a white body, a deep navy visor, cyan eyes and chest core, and royal blue ear pods. The old cobalt (`#2a3fb4`) and yellow highlighter (`#ffe45c`) look is retired on the site.

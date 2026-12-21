@@ -5,7 +5,18 @@ import type { RunView } from '../../src/shared/harness';
 const ID = '11111111-1111-4111-8111-111111111111';
 const RESUME_ID = '22222222-2222-4222-8222-222222222222';
 
-const resume = { label: '', summary: 's', work: [], projects: [], skills: [] } as never;
+const resume = {
+  label: '',
+  summary: 's',
+  work: [],
+  projects: [],
+  skills: [],
+  education: [],
+  certifications: [],
+  awards: [],
+  languages: [],
+  other: [],
+};
 const letter = { greeting: 'Hi', paragraphs: ['p'], closing: 'Bye' };
 
 const questions: Record<string, { graph: 'application' | 'apply'; question: unknown }> = {
@@ -79,10 +90,10 @@ function setup(kind: string, override?: unknown) {
   const applications = {
     answer: vi.fn(() => Promise.resolve(true)),
     documents: vi.fn(() => [
-      { kind: 'resume', content: { summary: 'old' } },
-      { kind: 'resume', content: { summary: 'new' } },
-      { kind: 'letter', content: { greeting: 'old' } },
-      { kind: 'letter', content: { greeting: 'new' } },
+      { kind: 'resume', content: { ...resume, summary: 'old' } },
+      { kind: 'resume', content: { ...resume, summary: 'new' } },
+      { kind: 'letter', content: { ...letter, greeting: 'old' } },
+      { kind: 'letter', content: { ...letter, greeting: 'new' } },
     ]),
   };
   const apply = { answer: vi.fn(() => Promise.resolve(true)) };
@@ -201,8 +212,28 @@ describe('InterruptService', () => {
     });
   });
 
+  it('refuses a wish that is too long and a resume the question does not list', async () => {
+    const r = setup('review_documents');
+    const rk = r.service.pending(ID)!.key;
+    expect(await r.service.answer(ID, rk, 'rewrite_resume', 'x'.repeat(1_001))).toBe('not_offered');
+    expect(r.applications.answer).not.toHaveBeenCalled();
+    const f = setup('fit_check', {
+      kind: 'fit_check',
+      fits: [{ resumeId: RESUME_ID, fit: 'weak', score: null, requirements: [], transferable: [] }],
+    });
+    const fk = f.service.pending(ID)!.key;
+    expect(await f.service.answer(ID, fk, 'continue', '33333333-3333-4333-8333-333333333333')).toBe(
+      'not_offered',
+    );
+    expect(f.applications.answer).not.toHaveBeenCalled();
+    expect(await f.service.answer(ID, fk, 'continue', RESUME_ID)).toBe('ok');
+  });
+
   it('continue at fit_check needs a resume', async () => {
-    const s = setup('fit_check');
+    const s = setup('fit_check', {
+      kind: 'fit_check',
+      fits: [{ resumeId: RESUME_ID, fit: 'weak', score: null, requirements: [], transferable: [] }],
+    });
     const key = s.service.pending(ID)!.key;
     expect(await s.service.answer(ID, key, 'continue')).toBe('not_offered');
     expect(s.applications.answer).not.toHaveBeenCalled();
@@ -230,8 +261,8 @@ describe('InterruptService', () => {
     expect(await s.service.answer(ID, key, 'approve')).toBe('ok');
     expect(s.applications.answer).toHaveBeenCalledWith(ID, {
       action: 'approve',
-      resume: { summary: 'new' },
-      letter: { greeting: 'new' },
+      resume: { ...resume, summary: 'new' },
+      letter: { ...letter, greeting: 'new' },
     });
   });
 

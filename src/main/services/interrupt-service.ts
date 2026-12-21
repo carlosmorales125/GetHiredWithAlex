@@ -1,6 +1,10 @@
 import { createHash } from 'node:crypto';
-import { applicationQuestionSchema, type ApplicationAnswer } from '../../shared/application';
-import { applyQuestionSchema, type ApplyAnswer } from '../../shared/apply';
+import {
+  applicationAnswerSchema,
+  applicationQuestionSchema,
+  type ApplicationAnswer,
+} from '../../shared/application';
+import { applyAnswerSchema, applyQuestionSchema, type ApplyAnswer } from '../../shared/apply';
 import type { RunView } from '../../shared/harness';
 import type {
   InterruptAnswerResult,
@@ -96,12 +100,25 @@ export class InterruptService {
       if (!value) return 'not_offered';
     }
     if (chosen.needsValue === 'style' && value === undefined) return 'not_offered';
+    if (
+      pending.question.kind === 'fit_check' &&
+      optionId === 'continue' &&
+      !pending.question.fits.some(({ resumeId }) => resumeId === value)
+    ) {
+      return 'not_offered';
+    }
     const answer = this.map(pending, optionId, value);
     if (!answer) return 'not_offered';
+    // Checked here, so a bad value (a wish that is too long) never reaches a service.
+    const checked =
+      pending.graph === 'application'
+        ? applicationAnswerSchema.safeParse(answer)
+        : applyAnswerSchema.safeParse(answer);
+    if (!checked.success) return 'not_offered';
     const taken =
       pending.graph === 'application'
-        ? await this.options.applications.answer(applicationId, answer as ApplicationAnswer)
-        : await this.options.apply.answer(applicationId, answer as ApplyAnswer);
+        ? await this.options.applications.answer(applicationId, checked.data as ApplicationAnswer)
+        : await this.options.apply.answer(applicationId, checked.data as ApplyAnswer);
     return taken ? 'ok' : 'gone';
   }
 

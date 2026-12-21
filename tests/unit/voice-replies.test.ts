@@ -1,0 +1,89 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { createInstance } from 'i18next';
+import ICU from 'i18next-icu';
+import { describe, expect, it } from 'vitest';
+import { replyText } from '@/features/voice/replies';
+import { REPLY_KEYS } from '../../src/main/harness/voice/guard-command';
+import { GRAPH_REPLY_KEYS } from '../../src/main/harness/graphs/command';
+import { EXECUTOR_REPLY_KEYS } from '../../src/main/services/command-executor';
+
+const locales = join(import.meta.dirname, '../../src/renderer/src/locales/en');
+const read = (namespace: string) =>
+  JSON.parse(readFileSync(join(locales, `${namespace}.json`), 'utf8')) as Record<string, unknown>;
+
+function lookup(tree: Record<string, unknown>, key: string): unknown {
+  return key
+    .split('.')
+    .reduce<unknown>((node, part) => (node as Record<string, unknown> | undefined)?.[part], tree);
+}
+
+describe('reply keys', () => {
+  const voice = read('voice');
+  it.each([...new Set([...REPLY_KEYS, ...GRAPH_REPLY_KEYS, ...EXECUTOR_REPLY_KEYS])])(
+    '%s has an English text',
+    (key) => expect(typeof lookup(voice, key)).toBe('string'),
+  );
+});
+
+describe('replyText', () => {
+  const i18n = createInstance();
+  void i18n.use(new ICU()).init({
+    lng: 'en',
+    initAsync: false,
+    resources: {
+      en: {
+        voice: read('voice'),
+        common: read('common'),
+        history: read('history'),
+        settings: read('settings'),
+      },
+    },
+  });
+  const say = (key: string, params: Record<string, string | number> = {}) =>
+    replyText(
+      { key, params },
+      (k, values) => (i18n.t as unknown as (key: string, options?: object) => string)(k, values),
+      (k) => i18n.exists(k),
+      'en',
+    ).replace(/[\u2068\u2069]/g, '');
+
+  it('names the Submit button in the refusal', () => {
+    expect(say('reply.refuse.submit')).toContain('Submit button');
+  });
+
+  it('lists answers by their labels, as one choice among them', () => {
+    expect(say('reply.clarify.options', { options: '["continue","stop"]', count: 2 })).toBe(
+      'Which one: Go on or Stop?',
+    );
+  });
+
+  it('keeps company names whole, whatever they hold', () => {
+    expect(say('reply.needsYou.some', { count: 2, companies: '["A|B Corp","Beta"]' })).toBe(
+      '2 applications wait for you: A|B Corp and Beta.',
+    );
+  });
+
+  it('names screens, statuses, questions and settings', () => {
+    expect(say('reply.opened.screen', { screen: 'details' })).toBe('Opened Your details.');
+    expect(
+      say('reply.status.application', {
+        company: 'Acme',
+        title: 'Nurse',
+        status: 'working',
+        waiting: 'fit_check',
+      }),
+    ).toBe('Nurse at Acme: Alex is working on it. Alex is waiting for you: How your resumes fit.');
+    expect(say('readBack.option', { kind: 'fit_check', option: 'continue' })).toBe(
+      'How your resumes fit: Go on. Go ahead?',
+    );
+    expect(say('reply.setting.changed', { setting: 'theme', value: 'dark' })).toBe('Colors: Dark.');
+    expect(say('reply.setting.changed', { setting: 'font_size', value: 150 })).toBe(
+      'Text size: 150%.',
+    );
+  });
+
+  it('says something went wrong for a key it does not know', () => {
+    expect(say('reply.nothing')).toBe(say('reply.failed'));
+  });
+});

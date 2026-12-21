@@ -1,0 +1,151 @@
+{
+  "panel": {
+    "open": "问 Alex",
+    "title": "问 Alex",
+    "close": "关闭",
+    "input": "问 Alex",
+    "hint": "按 Enter 发送，按 Shift+Enter 换行。",
+    "ask": "提问",
+    "heard": "Alex 听到的是：",
+    "history": "你的请求",
+    "empty": "你可以让 Alex 暂停队列、打开某个页面，或回答正在等待的问题。",
+    "you": "你",
+    "alex": "Alex",
+    "working": "正在处理…",
+    "yes": "是",
+    "no": "否",
+    "examples": "我可以说什么？",
+    "sendError": "Alex 没能收到这个请求。请再试一次。"
+  },
+  "examples": {
+    "anywhere": {
+      "needsYou": "有什么在等我？",
+      "pause": "暂停队列",
+      "start": "继续队列"
+    },
+    "screen": {
+      "home": "打开职位",
+      "jobs": "添加我复制的职位",
+      "history": "打开 Acme 的申请",
+      "resumes": "打开你的信息",
+      "details": "打开简历",
+      "settings": "换成深色",
+      "about": "打开设置"
+    },
+    "application": {
+      "status": "进展如何？",
+      "continue": "仍然继续",
+      "approve": "批准"
+    }
+  },
+  "kind": {
+    "fit_check": "你的简历匹配程度",
+    "review_documents": "检查你的文件",
+    "choose_letter_style": "求职信风格",
+    "choose_apply_mode": "申请方式",
+    "download_browser": "下载浏览器",
+    "ask_person": "表单中的问题",
+    "takeover": "轮到你在浏览器中操作",
+    "budget": "费用上限",
+    "paused": "已暂停的申请",
+    "await_directive": "表单的下一步",
+    "await_manual_outcome": "你是否已发送",
+    "review_drafts": "起草的回答",
+    "review_before_submit": "发送前的最后检查"
+  },
+  "option": {
+    "continue": "继续",
+    "reassess": "用我的简历重新比较",
+    "decline": "不匹配",
+    "approve": "批准",
+    "rewrite_resume": "重写简历",
+    "rewrite_letter": "重写求职信",
+    "style": "使用这种风格",
+    "myself": "我自己申请",
+    "agent": "帮我填写",
+    "download": "下载浏览器",
+    "answer": "回答",
+    "skip": "跳过",
+    "stop": "停止",
+    "not_now": "以后再说"
+  },
+  "setting": {
+    "voice_speed": "语速",
+    "voice_replies": "语音回复"
+  },
+  "waiting": {
+    "none": "那里没有等你处理的事。",
+    "some": "Alex 在等你：{kind}。"
+  },
+  "readBack": {
+    "approve": "批准你的简历和求职信吗？之后 Alex 会把它们保存为文件。",
+    "option": "{kind}：{option}。要继续吗？"
+  },
+  "reply": {
+    "refuse": {
+      "submit": "我不能发送申请。“提交”按钮由你来点，准备好后请自己点击。",
+      "not_allowed": "这里做不了这件事。请使用屏幕上的按钮。",
+      "unknown": "抱歉，这件事我做不了。打开“我可以说什么？”看看我能做什么。"
+    },
+    "notYet": "这件事我暂时还做不了。目前请使用屏幕上的按钮。",
+    "clarify": {
+      "unsure": "我不太明白你的意思。能换个说法吗？",
+      "nothingPending": "现在没有等待回答的问题。",
+      "options": "选哪一个：{options}？",
+      "value": "答案应该是什么？请一并写上。",
+      "application": "哪一份申请？请说出公司名称。",
+      "whichApplication": "哪个职位：{options}？",
+      "document": "哪份文件：简历还是求职信？",
+      "section": "文件的哪一部分？",
+      "field": "表单的哪个字段？",
+      "other": "我还需要多一点信息。能再说详细些吗？"
+    },
+    "already": {
+      "paused": "队列已经暂停了。",
+      "running": "队列已经在运行了。"
+    },
+    "done": "完成了。",
+    "failed": "出了点问题，所以什么都没做。请再试一次。",
+    "cancelled": "已取消。没有任何更改。",
+    "noModel": "请先在设置中选择一个模型，这样我才能理解这类请求。",
+    "again": "请再问一次。",
+    "opened": {
+      "screen": "已打开{screen}。",
+      "application": "已打开 {company} 的 {title}。"
+    },
+    "needsYou": {
+      "none": "没有等你处理的事。",
+      "some": "{count, plural, other {有 # 份申请在等你}}：{companies}。"
+    },
+    "status": {
+      "application": "{company} 的 {title}：{status}。{waiting}",
+      "noApplication": "请先打开一份申请，然后再问。"
+    },
+    "queue": {
+      "paused": "队列已暂停。",
+      "resumed": "队列已继续运行。"
+    },
+    "clipboard": {
+      "added": "已添加你复制的职位。",
+      "known": "这个职位已经在你的列表中。",
+      "full": "队列已满。请先完成或移出一个职位。",
+      "notLink": "你复制的内容不是职位招聘的链接。"
+    },
+    "setting": {
+      "changed": "{setting}：{value}。",
+      "invalid": "这个设置不能使用这个值。"
+    },
+    "answer": {
+      "done": "已回答：{option}。",
+      "movedOn": "这个问题已变化或已不存在，所以没有回答。",
+      "notOffered": "这个回答不在可选项中。"
+    },
+    "value": {
+      "given": "明白了。你的回答已送达。"
+    },
+    "help": "这是你在此页面可以提出的请求。",
+    "stopListening": "语音模式已关闭。",
+    "ignored": "好的，这句我略过。",
+    "busy": "我还在处理你的上一个请求。请稍后再问。"
+  }
+}

@@ -82,7 +82,7 @@ describe('guardCommand', () => {
     expect(r).toMatchObject({ kind: 'reply', result: 'clarified' });
     if (r.kind === 'reply') {
       expect(r.reply.key).toBe('reply.clarify.options');
-      expect(r.reply.params).toEqual({ options: 'continue|stop', count: 2 });
+      expect(r.reply.params).toEqual({ options: '["continue","stop"]', count: 2 });
     }
   });
 
@@ -182,7 +182,10 @@ describe('guardCommand', () => {
       expect(r).toMatchObject({
         kind: 'reply',
         result: 'clarified',
-        reply: { key: 'reply.clarify.whichApplication', params: { options: 'Ops|QA', count: 2 } },
+        reply: {
+          key: 'reply.clarify.whichApplication',
+          params: { options: '["Ops","QA"]', count: 2 },
+        },
       });
       expect(REPLY_KEYS).toContain('reply.clarify.whichApplication');
     });
@@ -200,7 +203,7 @@ describe('guardCommand', () => {
     it('fills options for clarify option, or uses a separate key', () => {
       const c = ctx({ pending: pending([{ id: 'a' }, { id: 'b' }]) });
       expect(guardCommand({ name: 'clarify', args: { missing: 'option' } }, c)).toMatchObject({
-        reply: { key: 'reply.clarify.options', params: { options: 'a|b', count: 2 } },
+        reply: { key: 'reply.clarify.options', params: { options: '["a","b"]', count: 2 } },
       });
       expect(guardCommand({ name: 'clarify', args: { missing: 'option' } }, ctx())).toMatchObject({
         reply: { key: 'reply.clarify.nothingPending' },

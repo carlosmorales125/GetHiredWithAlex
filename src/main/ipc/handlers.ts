@@ -55,6 +55,8 @@ export function registerHandlers(
     apply: ApplyService;
     queue: QueueService;
     voice: VoiceModeService;
+    /** Whether anything of voice shows; see `voice:uiShown`. */
+    voiceUiShown: boolean;
     screenContext: ScreenContextStore;
     commands: CommandService;
     /** Whether a request comes from the main window. */
@@ -168,6 +170,7 @@ export function registerHandlers(
   handle('updates:check', () => services.updates.check());
   handle('updates:install', () => services.updates.install());
   handle('voice:get', () => services.voice.get());
+  handle('voice:uiShown', () => services.voiceUiShown);
   handle('context:report', contextReportHandler(services.screenContext, services.isMainWindow));
   handle('voice:set', ({ on }) => services.voice.set(on, 'user'));
   const commands = commandHandlers(services.commands, services.isMainWindow);

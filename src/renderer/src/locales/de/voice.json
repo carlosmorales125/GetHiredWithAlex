@@ -1,0 +1,151 @@
+{
+  "panel": {
+    "open": "Alex fragen",
+    "title": "Alex fragen",
+    "close": "Schließen",
+    "input": "Alex fragen",
+    "hint": "Eingabe sendet. Umschalt+Eingabe beginnt eine neue Zeile.",
+    "ask": "Fragen",
+    "heard": "Alex hat verstanden:",
+    "history": "Ihre Anfragen",
+    "empty": "Bitten Sie Alex, die Warteschlange zu pausieren, einen Bereich zu öffnen oder eine offene Frage zu beantworten.",
+    "you": "Sie",
+    "alex": "Alex",
+    "working": "Wird bearbeitet …",
+    "yes": "Ja",
+    "no": "Nein",
+    "examples": "Was kann ich sagen?",
+    "sendError": "Alex konnte diese Anfrage nicht annehmen. Versuchen Sie es erneut."
+  },
+  "examples": {
+    "anywhere": {
+      "needsYou": "Was wartet auf mich?",
+      "pause": "Pausiere die Warteschlange",
+      "start": "Setze die Warteschlange fort"
+    },
+    "screen": {
+      "home": "Öffne Jobs",
+      "jobs": "Füge den kopierten Job hinzu",
+      "history": "Öffne die Bewerbung bei Acme",
+      "resumes": "Öffne Ihre Angaben",
+      "details": "Öffne Lebensläufe",
+      "settings": "Nimm dunkle Farben",
+      "about": "Öffne Einstellungen"
+    },
+    "application": {
+      "status": "Wie ist der Stand?",
+      "continue": "Trotzdem weitermachen",
+      "approve": "Freigeben"
+    }
+  },
+  "kind": {
+    "fit_check": "Wie gut Ihre Lebensläufe passen",
+    "review_documents": "Ihre Dokumente prüfen",
+    "choose_letter_style": "Stil des Anschreibens",
+    "choose_apply_mode": "Wie Sie sich bewerben",
+    "download_browser": "Browser herunterladen",
+    "ask_person": "Eine Frage im Formular",
+    "takeover": "Sie sind im Browser dran",
+    "budget": "Kostengrenze",
+    "paused": "Pausierte Bewerbung",
+    "await_directive": "Nächster Schritt im Formular",
+    "await_manual_outcome": "Ob Sie sie gesendet haben",
+    "review_drafts": "Entworfene Antworten",
+    "review_before_submit": "Letzte Prüfung vor dem Senden"
+  },
+  "option": {
+    "continue": "Weitermachen",
+    "reassess": "Mit meinen Lebensläufen neu prüfen",
+    "decline": "Passt nicht",
+    "approve": "Freigeben",
+    "rewrite_resume": "Lebenslauf neu schreiben",
+    "rewrite_letter": "Anschreiben neu schreiben",
+    "style": "Diesen Stil verwenden",
+    "myself": "Selbst bewerben",
+    "agent": "Für mich ausfüllen",
+    "download": "Browser herunterladen",
+    "answer": "Beantworten",
+    "skip": "Überspringen",
+    "stop": "Stoppen",
+    "not_now": "Jetzt nicht"
+  },
+  "setting": {
+    "voice_speed": "Sprechtempo",
+    "voice_replies": "Gesprochene Antworten"
+  },
+  "waiting": {
+    "none": "Dort wartet nichts auf Sie.",
+    "some": "Alex wartet auf Sie: {kind}."
+  },
+  "readBack": {
+    "approve": "Lebenslauf und Anschreiben freigeben? Alex speichert sie dann als Dateien.",
+    "option": "{kind}: {option}. Soll es weitergehen?"
+  },
+  "reply": {
+    "refuse": {
+      "submit": "Ich kann keine Bewerbungen senden. Den Senden-Button klicken Sie selbst, wenn Sie so weit sind.",
+      "not_allowed": "Das kann ich von hier aus nicht. Nutzen Sie bitte die Buttons auf dem Bildschirm.",
+      "unknown": "Das kann ich leider nicht. Öffnen Sie „Was kann ich sagen?“, um zu sehen, was geht."
+    },
+    "notYet": "Das kann ich noch nicht. Nutzen Sie vorerst die Buttons auf dem Bildschirm.",
+    "clarify": {
+      "unsure": "Das habe ich nicht ganz verstanden. Können Sie es anders sagen?",
+      "nothingPending": "Gerade wartet keine Frage auf eine Antwort.",
+      "options": "Welche: {options}?",
+      "value": "Wie soll die Antwort lauten? Bitte nennen Sie sie mit.",
+      "application": "Welche Bewerbung? Nennen Sie das Unternehmen.",
+      "whichApplication": "Welcher Job: {options}?",
+      "document": "Welches Dokument: der Lebenslauf oder das Anschreiben?",
+      "section": "Welcher Teil des Dokuments?",
+      "field": "Welches Feld im Formular?",
+      "other": "Dafür brauche ich etwas mehr. Können Sie mehr sagen?"
+    },
+    "already": {
+      "paused": "Die Warteschlange ist schon pausiert.",
+      "running": "Die Warteschlange läuft schon."
+    },
+    "done": "Erledigt.",
+    "failed": "Etwas ist schiefgegangen, daher wurde nichts getan. Bitte versuchen Sie es erneut.",
+    "cancelled": "Abgebrochen. Nichts wurde geändert.",
+    "noModel": "Wählen Sie zuerst in den Einstellungen ein Modell, damit ich solche Anfragen verstehe.",
+    "again": "Bitte fragen Sie noch einmal.",
+    "opened": {
+      "screen": "{screen} ist geöffnet.",
+      "application": "{title} bei {company} ist geöffnet."
+    },
+    "needsYou": {
+      "none": "Nichts wartet auf Sie.",
+      "some": "{count, plural, one {Eine Bewerbung wartet} other {# Bewerbungen warten}} auf Sie: {companies}."
+    },
+    "status": {
+      "application": "{title} bei {company}: {status}. {waiting}",
+      "noApplication": "Öffnen Sie zuerst eine Bewerbung und fragen Sie dann noch einmal."
+    },
+    "queue": {
+      "paused": "Die Warteschlange ist pausiert.",
+      "resumed": "Die Warteschlange läuft wieder."
+    },
+    "clipboard": {
+      "added": "Der kopierte Job ist hinzugefügt.",
+      "known": "Dieser Job ist schon in Ihrer Liste.",
+      "full": "Die Warteschlange ist voll. Schließen Sie zuerst einen Job ab oder nehmen Sie einen heraus.",
+      "notLink": "Was Sie kopiert haben, ist kein Link zu einer Stellenanzeige."
+    },
+    "setting": {
+      "changed": "{setting}: {value}.",
+      "invalid": "Diese Einstellung kann diesen Wert nicht annehmen."
+    },
+    "answer": {
+      "done": "Beantwortet: {option}.",
+      "movedOn": "Die Frage hat sich geändert oder ist weg, daher wurde nichts beantwortet.",
+      "notOffered": "Diese Antwort gehört nicht zu den Auswahlmöglichkeiten."
+    },
+    "value": {
+      "given": "Alles klar. Ihre Antwort ist angekommen."
+    },
+    "help": "Das können Sie in diesem Bereich fragen.",
+    "stopListening": "Der Sprachmodus ist aus.",
+    "ignored": "Okay, das lasse ich.",
+    "busy": "Ich arbeite noch an Ihrer letzten Anfrage. Fragen Sie gleich noch einmal."
+  }
+}

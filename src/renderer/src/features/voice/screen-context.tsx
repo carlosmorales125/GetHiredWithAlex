@@ -1,5 +1,13 @@
-import { createContext, use, useEffect, useId, useState, type ReactNode } from 'react';
-import type { ScreenName } from '@shared/screen-context';
+import {
+  createContext,
+  use,
+  useEffect,
+  useId,
+  useState,
+  useSyncExternalStore,
+  type ReactNode,
+} from 'react';
+import { EMPTY_SCREEN_CONTEXT, type ScreenContext, type ScreenName } from '@shared/screen-context';
 import { createReporter, type Part, type Reporter } from './reporter';
 
 const ReporterContext = createContext<Reporter | null>(null);
@@ -32,4 +40,19 @@ export function useReportContext(part: Part): void {
     reporter?.contribute(key, JSON.parse(text) as Part);
     return () => reporter?.contribute(key, null);
   }, [reporter, key, text]);
+}
+
+const none = () => () => {};
+const empty = () => EMPTY_SCREEN_CONTEXT;
+
+/** What the screen reported last, as main has it: the Alex panel's current application and screen. */
+export function useScreenContext(): ScreenContext {
+  const reporter = use(ReporterContext);
+  return useSyncExternalStore(reporter?.subscribe ?? none, reporter?.current ?? empty);
+}
+
+/** Sends what the screen shows now, before a request that depends on it. */
+export function useFlushScreenContext(): () => Promise<void> {
+  const reporter = use(ReporterContext);
+  return reporter?.flush ?? (() => Promise.resolve());
 }

@@ -14,6 +14,7 @@ import type resumes from '../renderer/src/locales/en/resumes.json';
 import type menu from '../renderer/src/locales/en/menu.json';
 import type notifications from '../renderer/src/locales/en/notifications.json';
 import type settings from '../renderer/src/locales/en/settings.json';
+import type voice from '../renderer/src/locales/en/voice.json';
 
 // Makes t() accept only keys that exist in English.
 declare module 'i18next' {
@@ -36,6 +37,7 @@ declare module 'i18next' {
       menu: typeof menu;
       notifications: typeof notifications;
       settings: typeof settings;
+      voice: typeof voice;
     };
   }
 }

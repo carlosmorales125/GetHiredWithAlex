@@ -1,0 +1,151 @@
+{
+  "panel": {
+    "open": "Demander à Alex",
+    "title": "Demander à Alex",
+    "close": "Fermer",
+    "input": "Demander à Alex",
+    "hint": "Entrée envoie. Maj+Entrée commence une nouvelle ligne.",
+    "ask": "Demander",
+    "heard": "Alex a compris :",
+    "history": "Vos demandes",
+    "empty": "Demandez à Alex de mettre la file d’attente en pause, d’ouvrir un écran ou de répondre à une question en attente.",
+    "you": "Vous",
+    "alex": "Alex",
+    "working": "En cours…",
+    "yes": "Oui",
+    "no": "Non",
+    "examples": "Que puis-je dire ?",
+    "sendError": "Alex n’a pas pu recevoir cette demande. Réessayez."
+  },
+  "examples": {
+    "anywhere": {
+      "needsYou": "Qu’est-ce qui m’attend ?",
+      "pause": "Mets la file d’attente en pause",
+      "start": "Relance la file d’attente"
+    },
+    "screen": {
+      "home": "Ouvre Offres",
+      "jobs": "Ajoute l’offre que j’ai copiée",
+      "history": "Ouvre la candidature chez Acme",
+      "resumes": "Ouvre Vos informations",
+      "details": "Ouvre CV",
+      "settings": "Passe aux couleurs sombres",
+      "about": "Ouvre Paramètres"
+    },
+    "application": {
+      "status": "Où en est-on ?",
+      "continue": "Continue quand même",
+      "approve": "Approuver"
+    }
+  },
+  "kind": {
+    "fit_check": "Adéquation de vos CV",
+    "review_documents": "Vérifiez vos documents",
+    "choose_letter_style": "Style de la lettre de motivation",
+    "choose_apply_mode": "Façon de postuler",
+    "download_browser": "Téléchargement du navigateur",
+    "ask_person": "Une question du formulaire",
+    "takeover": "À vous dans le navigateur",
+    "budget": "Limite de coût",
+    "paused": "Candidature en pause",
+    "await_directive": "Étape suivante du formulaire",
+    "await_manual_outcome": "Si vous l’avez envoyée",
+    "review_drafts": "Réponses rédigées",
+    "review_before_submit": "Dernière vérification avant l’envoi"
+  },
+  "option": {
+    "continue": "Continuer",
+    "reassess": "Réexaminer avec mes CV",
+    "decline": "Ne correspondent pas",
+    "approve": "Approuver",
+    "rewrite_resume": "Réécrire le CV",
+    "rewrite_letter": "Réécrire la lettre de motivation",
+    "style": "Utiliser ce style",
+    "myself": "Postuler moi-même",
+    "agent": "Remplir pour moi",
+    "download": "Télécharger le navigateur",
+    "answer": "Répondre",
+    "skip": "Passer",
+    "stop": "Arrêter",
+    "not_now": "Pas maintenant"
+  },
+  "setting": {
+    "voice_speed": "Vitesse de la voix",
+    "voice_replies": "Réponses à voix haute"
+  },
+  "waiting": {
+    "none": "Rien ne vous y attend.",
+    "some": "Alex attend votre réponse : {kind}."
+  },
+  "readBack": {
+    "approve": "Approuver votre CV et votre lettre de motivation ? Alex les enregistre ensuite en fichiers.",
+    "option": "{kind} : {option}. Je continue ?"
+  },
+  "reply": {
+    "refuse": {
+      "submit": "Je ne peux pas envoyer de candidatures. Le bouton Envoyer est à vous : cliquez dessus quand vous le souhaitez.",
+      "not_allowed": "Je ne peux pas faire cela d’ici. Utilisez plutôt les boutons à l’écran.",
+      "unknown": "Je ne peux malheureusement pas faire cela. Ouvrez « Que puis-je dire ? » pour voir ce que je peux faire."
+    },
+    "notYet": "Je ne peux pas encore faire cela. Pour l’instant, utilisez les boutons à l’écran.",
+    "clarify": {
+      "unsure": "Je n’ai pas bien compris. Pouvez-vous le dire autrement ?",
+      "nothingPending": "Aucune question n’attend de réponse pour le moment.",
+      "options": "Laquelle : {options} ?",
+      "value": "Quelle doit être la réponse ? Indiquez-la, s’il vous plaît.",
+      "application": "Quelle candidature ? Donnez le nom de l’entreprise.",
+      "whichApplication": "Quelle offre : {options} ?",
+      "document": "Quel document : le CV ou la lettre de motivation ?",
+      "section": "Quelle partie du document ?",
+      "field": "Quel champ du formulaire ?",
+      "other": "Il me faut un peu plus de précisions. Pouvez-vous en dire plus ?"
+    },
+    "already": {
+      "paused": "La file d’attente est déjà en pause.",
+      "running": "La file d’attente tourne déjà."
+    },
+    "done": "C’est fait.",
+    "failed": "Un problème est survenu, rien n’a été fait. Réessayez.",
+    "cancelled": "Annulé. Rien n’a changé.",
+    "noModel": "Choisissez d’abord un modèle dans Paramètres, pour que je comprenne ce genre de demande.",
+    "again": "Reformulez votre demande, s’il vous plaît.",
+    "opened": {
+      "screen": "J’ai ouvert {screen}.",
+      "application": "J’ai ouvert {title} chez {company}."
+    },
+    "needsYou": {
+      "none": "Rien ne vous attend.",
+      "some": "{count, plural, one {Une candidature vous attend} other {# candidatures vous attendent}} : {companies}."
+    },
+    "status": {
+      "application": "{title} chez {company} : {status}. {waiting}",
+      "noApplication": "Ouvrez d’abord une candidature, puis redemandez."
+    },
+    "queue": {
+      "paused": "La file d’attente est en pause.",
+      "resumed": "La file d’attente repart."
+    },
+    "clipboard": {
+      "added": "L’offre copiée a été ajoutée.",
+      "known": "Cette offre est déjà dans votre liste.",
+      "full": "La file d’attente est pleine. Terminez ou retirez d’abord une offre.",
+      "notLink": "Ce que vous avez copié n’est pas un lien vers une offre d’emploi."
+    },
+    "setting": {
+      "changed": "{setting} : {value}.",
+      "invalid": "Ce réglage n’accepte pas cette valeur."
+    },
+    "answer": {
+      "done": "Réponse donnée : {option}.",
+      "movedOn": "Cette question a changé ou n’est plus là, donc rien n’a été répondu.",
+      "notOffered": "Cette réponse ne fait pas partie des choix proposés."
+    },
+    "value": {
+      "given": "C’est noté. Votre réponse est transmise."
+    },
+    "help": "Voici ce que vous pouvez demander sur cet écran.",
+    "stopListening": "Le mode vocal est désactivé.",
+    "ignored": "D’accord, je laisse ça de côté.",
+    "busy": "Je traite encore votre dernière demande. Redemandez dans un instant."
+  }
+}

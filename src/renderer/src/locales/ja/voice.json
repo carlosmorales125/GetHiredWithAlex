@@ -1,0 +1,151 @@
+{
+  "panel": {
+    "open": "Alex に頼む",
+    "title": "Alex に頼む",
+    "close": "閉じる",
+    "input": "Alex に頼む",
+    "hint": "Enter で送信、Shift+Enter で改行します。",
+    "ask": "頼む",
+    "heard": "Alex が受け取った内容:",
+    "history": "あなたの依頼",
+    "empty": "キューの一時停止、画面の切り替え、回答待ちの質問への返答などを Alex に頼めます。",
+    "you": "あなた",
+    "alex": "Alex",
+    "working": "処理中…",
+    "yes": "はい",
+    "no": "いいえ",
+    "examples": "何と言えばいい？",
+    "sendError": "Alex がこの依頼を受け取れませんでした。もう一度お試しください。"
+  },
+  "examples": {
+    "anywhere": {
+      "needsYou": "私の対応待ちは？",
+      "pause": "キューを一時停止して",
+      "start": "キューを再開して"
+    },
+    "screen": {
+      "home": "求人を開いて",
+      "jobs": "コピーした求人を追加して",
+      "history": "Acme の応募を開いて",
+      "resumes": "あなたの情報を開いて",
+      "details": "履歴書を開いて",
+      "settings": "ダークカラーにして",
+      "about": "設定を開いて"
+    },
+    "application": {
+      "status": "状況は？",
+      "continue": "このまま続けて",
+      "approve": "承認"
+    }
+  },
+  "kind": {
+    "fit_check": "履歴書と求人の適合度",
+    "review_documents": "書類を確認",
+    "choose_letter_style": "カバーレターのスタイル",
+    "choose_apply_mode": "応募の方法",
+    "download_browser": "ブラウザーのダウンロード",
+    "ask_person": "フォームの質問",
+    "takeover": "ブラウザーでのあなたの操作",
+    "budget": "費用の上限",
+    "paused": "一時停止中の応募",
+    "await_directive": "フォームの次の手順",
+    "await_manual_outcome": "送信したかどうか",
+    "review_drafts": "下書きした回答",
+    "review_before_submit": "送信前の最終確認"
+  },
+  "option": {
+    "continue": "続ける",
+    "reassess": "自分の履歴書でもう一度確認",
+    "decline": "条件に合わない",
+    "approve": "承認",
+    "rewrite_resume": "履歴書を書き直す",
+    "rewrite_letter": "カバーレターを書き直す",
+    "style": "このスタイルを使う",
+    "myself": "自分で応募する",
+    "agent": "入力を任せる",
+    "download": "ブラウザーをダウンロード",
+    "answer": "答える",
+    "skip": "スキップ",
+    "stop": "中止",
+    "not_now": "今はしない"
+  },
+  "setting": {
+    "voice_speed": "音声の速さ",
+    "voice_replies": "音声での返答"
+  },
+  "waiting": {
+    "none": "そこにあなたの対応待ちはありません。",
+    "some": "Alex があなたを待っています: {kind}。"
+  },
+  "readBack": {
+    "approve": "履歴書とカバーレターを承認しますか？承認後、Alex がファイルとして保存します。",
+    "option": "{kind}: {option}。進めますか？"
+  },
+  "reply": {
+    "refuse": {
+      "submit": "応募の送信はできません。送信ボタンはあなたが押すものです。準備ができたらご自身でクリックしてください。",
+      "not_allowed": "ここからはそれを行えません。画面のボタンをお使いください。",
+      "unknown": "申し訳ありませんが、それはできません。「何と言えばいい？」を開くと、できることを確認できます。"
+    },
+    "notYet": "それはまだできません。今は画面のボタンをお使いください。",
+    "clarify": {
+      "unsure": "ご依頼の意味がよくわかりませんでした。別の言い方で伝えてもらえますか？",
+      "nothingPending": "今は回答待ちの質問はありません。",
+      "options": "どれにしますか: {options}？",
+      "value": "答えは何にしますか？ 答えも一緒に書いてください。",
+      "application": "どの応募ですか？ 会社名を教えてください。",
+      "whichApplication": "どの求人ですか: {options}？",
+      "document": "どの書類ですか: 履歴書とカバーレターのどちらですか？",
+      "section": "書類のどの部分ですか？",
+      "field": "フォームのどの項目ですか？",
+      "other": "もう少し詳しく教えてもらえますか？"
+    },
+    "already": {
+      "paused": "キューはすでに一時停止しています。",
+      "running": "キューはすでに動いています。"
+    },
+    "done": "完了しました。",
+    "failed": "問題が起きたため、何も行いませんでした。もう一度お試しください。",
+    "cancelled": "キャンセルしました。何も変わっていません。",
+    "noModel": "こうした依頼を理解できるよう、まず設定でモデルを選んでください。",
+    "again": "もう一度お願いします。",
+    "opened": {
+      "screen": "{screen}を開きました。",
+      "application": "{company} の {title} を開きました。"
+    },
+    "needsYou": {
+      "none": "あなたの対応待ちはありません。",
+      "some": "{count, plural, other {# 件の応募があなたの対応を待っています}}: {companies}。"
+    },
+    "status": {
+      "application": "{company} の {title}: {status}。{waiting}",
+      "noApplication": "まず応募を開いてから、もう一度聞いてください。"
+    },
+    "queue": {
+      "paused": "キューを一時停止しました。",
+      "resumed": "キューを再開しました。"
+    },
+    "clipboard": {
+      "added": "コピーした求人を追加しました。",
+      "known": "その求人はすでにリストにあります。",
+      "full": "キューがいっぱいです。先に求人を完了するか外してください。",
+      "notLink": "コピーした内容は求人へのリンクではありません。"
+    },
+    "setting": {
+      "changed": "{setting}: {value}。",
+      "invalid": "その設定にはその値を使えません。"
+    },
+    "answer": {
+      "done": "回答しました: {option}。",
+      "movedOn": "質問が変わったかなくなったため、何も回答していません。",
+      "notOffered": "その答えは選択肢にありません。"
+    },
+    "value": {
+      "given": "わかりました。回答を伝えました。"
+    },
+    "help": "この画面で頼めることはこちらです。",
+    "stopListening": "音声モードをオフにしました。",
+    "ignored": "わかりました。今のは聞き流します。",
+    "busy": "前の依頼をまだ処理中です。少ししてからもう一度どうぞ。"
+  }
+}

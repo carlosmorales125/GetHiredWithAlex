@@ -1,0 +1,90 @@
+import type { Reply } from '@shared/replies';
+
+/** Looks up a key with values, in any namespace (`ns:key`). */
+export type Translate = (key: string, values?: Record<string, string | number>) => string;
+
+/** Sets a name apart from the sentence around it, so it reads right in either direction. */
+const isolate = (text: string) => `\u2068${text}\u2069`;
+
+/** A list param is a JSON array of strings (see the executor); anything else is no list. */
+function listOf(value: string | number | undefined): string[] {
+  if (typeof value !== 'string') return [];
+  try {
+    const parsed: unknown = JSON.parse(value);
+    return Array.isArray(parsed) ? parsed.filter((item) => typeof item === 'string') : [];
+  } catch {
+    return [];
+  }
+}
+
+/** A label for a value code sent, or the value itself where there is none. */
+const label = (t: Translate, key: string, exists: (key: string) => boolean, fallback: string) =>
+  exists(key) ? t(key) : isolate(fallback);
+
+/**
+ * What Alex says, in the interface's language. Replies come from code as a key and values; the
+ * values that are codes (a screen, a question's kind, an answer) become their labels here, lists
+ * become lists in the language's own words, and names stay as they are.
+ */
+export function replyText(
+  reply: Reply,
+  t: Translate,
+  exists: (key: string) => boolean,
+  language: string,
+): string {
+  const key = `voice:${reply.key}`;
+  if (!exists(key)) return t('voice:reply.failed');
+  const given = reply.params;
+  const values: Record<string, string | number> = {};
+  const text = (name: string) => (typeof given[name] === 'string' ? given[name] : '');
+  for (const [name, value] of Object.entries(given)) {
+    if (typeof value === 'number') values[name] = value;
+  }
+  const kindOf = (kind: string) => label(t, `voice:kind.${kind}`, exists, kind);
+  const optionOf = (option: string) => label(t, `voice:option.${option}`, exists, option);
+
+  if ('screen' in given) values.screen = label(t, `common:nav.${text('screen')}`, exists, '');
+  if ('company' in given) values.company = isolate(text('company'));
+  if ('title' in given) values.title = isolate(text('title'));
+  if ('status' in given) {
+    values.status = label(t, `history:status.${text('status')}`, exists, text('status'));
+  }
+  if ('waiting' in given) {
+    values.waiting =
+      text('waiting') === 'none'
+        ? t('voice:waiting.none')
+        : t('voice:waiting.some', { kind: kindOf(text('waiting')) });
+  }
+  if ('kind' in given) values.kind = kindOf(text('kind'));
+  if ('option' in given) values.option = optionOf(text('option'));
+  if ('options' in given) {
+    const options = listOf(given.options);
+    const named =
+      reply.key === 'reply.clarify.options' ? options.map(optionOf) : options.map(isolate);
+    values.options = new Intl.ListFormat(language, { type: 'disjunction' }).format(named);
+  }
+  if ('companies' in given) {
+    values.companies = new Intl.ListFormat(language, { type: 'conjunction' }).format(
+      listOf(given.companies).map(isolate),
+    );
+  }
+  if ('setting' in given) {
+    const setting = text('setting');
+    const value = given.value;
+    values.setting =
+      setting === 'theme'
+        ? t('settings:appearance.theme')
+        : setting === 'font_size'
+          ? t('settings:appearance.fontScale')
+          : label(t, `voice:setting.${setting}`, exists, setting);
+    values.value =
+      setting === 'theme'
+        ? label(t, `settings:appearance.themeOption.${String(value)}`, exists, String(value))
+        : setting === 'font_size' && typeof value === 'number'
+          ? new Intl.NumberFormat(language, { style: 'percent' }).format(value / 100)
+          : typeof value === 'number'
+            ? new Intl.NumberFormat(language).format(value)
+            : isolate(String(value ?? ''));
+  }
+  return t(key, values);
+}

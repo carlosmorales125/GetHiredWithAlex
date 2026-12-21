@@ -27,6 +27,7 @@ export const REPLY_KEYS = [
   'readBack.option',
 ] as const;
 
+/** A list in a reply's params is a JSON array of strings, since names may hold any character. */
 const reply = (key: (typeof REPLY_KEYS)[number], params: Reply['params'] = {}): Reply => ({
   key,
   params,
@@ -102,7 +103,7 @@ function guardOpen(
     if (matches.length > 1) {
       return clarified(
         reply('reply.clarify.whichApplication', {
-          options: matches.map((a) => a.title).join('|'),
+          options: JSON.stringify(matches.map((a) => a.title)),
           count: matches.length,
         }),
       );
@@ -113,7 +114,7 @@ function guardOpen(
 
 function optionsReply(options: { id: string }[]): Reply {
   return reply('reply.clarify.options', {
-    options: options.map((o) => o.id).join('|'),
+    options: JSON.stringify(options.map((o) => o.id)),
     count: options.length,
   });
 }

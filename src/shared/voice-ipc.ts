@@ -41,6 +41,11 @@ const commandHistorySchema = z.array(commandEntrySchema).max(MAX_COMMAND_HISTORY
 /** Voice requests. Spread into `ipcContract`. */
 export const voiceIpc = {
   'voice:get': { input: z.void(), output: voiceModeStateSchema },
+  /**
+   * Whether anything of voice shows (the Ask Alex button and panel). False until V5, except in
+   * test builds started with ALEX_VOICE_UI=1.
+   */
+  'voice:uiShown': { input: z.void(), output: z.boolean() },
   /** What the main window shows; reports from other windows are ignored. */
   'context:report': { input: screenContextSchema, output: z.void() },
   /** Only the user's own click, shortcut or setting calls this. */

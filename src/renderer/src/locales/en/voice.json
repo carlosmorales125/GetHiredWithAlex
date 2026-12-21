@@ -1,0 +1,151 @@
+{
+  "panel": {
+    "open": "Ask Alex",
+    "title": "Ask Alex",
+    "close": "Close",
+    "input": "Ask Alex",
+    "hint": "Enter sends. Shift+Enter starts a new line.",
+    "ask": "Ask",
+    "heard": "Alex heard:",
+    "history": "Your requests",
+    "empty": "Ask Alex to pause the queue, open a screen, or answer a question Alex is waiting on.",
+    "you": "You",
+    "alex": "Alex",
+    "working": "Working on it…",
+    "yes": "Yes",
+    "no": "No",
+    "examples": "What can I say?",
+    "sendError": "Alex couldn't take that request. Try again."
+  },
+  "examples": {
+    "anywhere": {
+      "needsYou": "What needs me?",
+      "pause": "Pause the queue",
+      "start": "Start the queue again"
+    },
+    "screen": {
+      "home": "Open Jobs",
+      "jobs": "Add the job I copied",
+      "history": "Open the application at Acme",
+      "resumes": "Open Your details",
+      "details": "Open Resumes",
+      "settings": "Use dark colors",
+      "about": "Open Settings"
+    },
+    "application": {
+      "status": "What's the status?",
+      "continue": "Continue anyway",
+      "approve": "Approve"
+    }
+  },
+  "kind": {
+    "fit_check": "How your resumes fit",
+    "review_documents": "Check your documents",
+    "choose_letter_style": "Cover letter style",
+    "choose_apply_mode": "How to apply",
+    "download_browser": "Browser download",
+    "ask_person": "A question on the form",
+    "takeover": "Your turn in the browser",
+    "budget": "Cost limit",
+    "paused": "Paused application",
+    "await_directive": "Next step on the form",
+    "await_manual_outcome": "Whether you sent it",
+    "review_drafts": "Drafted answers",
+    "review_before_submit": "Last check before you send"
+  },
+  "option": {
+    "continue": "Go on",
+    "reassess": "Look again with my resumes",
+    "decline": "Not a match",
+    "approve": "Approve",
+    "rewrite_resume": "Rewrite the resume",
+    "rewrite_letter": "Rewrite the cover letter",
+    "style": "Use this style",
+    "myself": "Apply on my own",
+    "agent": "Fill it for me",
+    "download": "Download the browser",
+    "answer": "Answer it",
+    "skip": "Skip it",
+    "stop": "Stop",
+    "not_now": "Not now"
+  },
+  "setting": {
+    "voice_speed": "Voice speed",
+    "voice_replies": "Spoken replies"
+  },
+  "waiting": {
+    "none": "Nothing there waits for you.",
+    "some": "Alex is waiting for you: {kind}."
+  },
+  "readBack": {
+    "approve": "Approve your resume and cover letter? Alex then saves them as files.",
+    "option": "{kind}: {option}. Go ahead?"
+  },
+  "reply": {
+    "refuse": {
+      "submit": "I can't send applications. The Submit button is yours to click when you're ready.",
+      "not_allowed": "I can't do that from here. Use the buttons on the screen instead.",
+      "unknown": "Sorry, I can't do that. Open “What can I say?” to see what I can do."
+    },
+    "notYet": "I can't do that yet. Use the buttons on the screen for now.",
+    "clarify": {
+      "unsure": "I'm not sure what you meant. Could you put it another way?",
+      "nothingPending": "Nothing is waiting for an answer right now.",
+      "options": "Which one: {options}?",
+      "value": "What should the answer be? Please include it.",
+      "application": "Which application? Name the company.",
+      "whichApplication": "Which job: {options}?",
+      "document": "Which document: the resume or the cover letter?",
+      "section": "Which part of the document?",
+      "field": "Which field on the form?",
+      "other": "I need a little more to go on. Could you say more?"
+    },
+    "already": {
+      "paused": "The queue is already paused.",
+      "running": "The queue is already going."
+    },
+    "done": "Done.",
+    "failed": "Something went wrong, so nothing was done. Please try again.",
+    "cancelled": "Cancelled. Nothing changed.",
+    "noModel": "Choose a model in Settings first, so I can understand requests like this one.",
+    "again": "Please ask again.",
+    "opened": {
+      "screen": "Opened {screen}.",
+      "application": "Opened {title} at {company}."
+    },
+    "needsYou": {
+      "none": "Nothing is waiting for you.",
+      "some": "{count, plural, one {One application waits} other {# applications wait}} for you: {companies}."
+    },
+    "status": {
+      "application": "{title} at {company}: {status}. {waiting}",
+      "noApplication": "Open an application first, then ask again."
+    },
+    "queue": {
+      "paused": "The queue is paused.",
+      "resumed": "The queue is going again."
+    },
+    "clipboard": {
+      "added": "Added the job you copied.",
+      "known": "That job is already in your list.",
+      "full": "The queue is full. Finish or take out a job first.",
+      "notLink": "What you copied isn't a link to a job posting."
+    },
+    "setting": {
+      "changed": "{setting}: {value}.",
+      "invalid": "That setting can't take that value."
+    },
+    "answer": {
+      "done": "Answered: {option}.",
+      "movedOn": "That question changed or is gone, so nothing was answered.",
+      "notOffered": "That answer isn't one of the choices here."
+    },
+    "value": {
+      "given": "Got it. Your answer is in."
+    },
+    "help": "Here's what you can ask on this screen.",
+    "stopListening": "Voice mode is off.",
+    "ignored": "OK, I'll leave that.",
+    "busy": "I'm still working on your last request. Ask again in a moment."
+  }
+}

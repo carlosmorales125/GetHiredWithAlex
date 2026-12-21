@@ -1,0 +1,151 @@
+{
+  "panel": {
+    "open": "Tanya Alex",
+    "title": "Tanya Alex",
+    "close": "Tutup",
+    "input": "Tanya Alex",
+    "hint": "Enter mengirim. Shift+Enter membuat baris baru.",
+    "ask": "Tanya",
+    "heard": "Yang didengar Alex:",
+    "history": "Permintaan Anda",
+    "empty": "Minta Alex menjeda antrean, membuka layar, atau menjawab pertanyaan yang sedang menunggu.",
+    "you": "Anda",
+    "alex": "Alex",
+    "working": "Sedang dikerjakan…",
+    "yes": "Ya",
+    "no": "Tidak",
+    "examples": "Apa yang bisa saya katakan?",
+    "sendError": "Alex tidak dapat menerima permintaan itu. Coba lagi."
+  },
+  "examples": {
+    "anywhere": {
+      "needsYou": "Apa yang menunggu saya?",
+      "pause": "Jeda antrean",
+      "start": "Lanjutkan antrean"
+    },
+    "screen": {
+      "home": "Buka Pekerjaan",
+      "jobs": "Tambahkan pekerjaan yang saya salin",
+      "history": "Buka lamaran di Acme",
+      "resumes": "Buka Data Anda",
+      "details": "Buka CV",
+      "settings": "Pakai warna gelap",
+      "about": "Buka Pengaturan"
+    },
+    "application": {
+      "status": "Bagaimana statusnya?",
+      "continue": "Tetap lanjutkan",
+      "approve": "Setujui"
+    }
+  },
+  "kind": {
+    "fit_check": "Seberapa cocok CV Anda",
+    "review_documents": "Periksa dokumen Anda",
+    "choose_letter_style": "Gaya surat lamaran",
+    "choose_apply_mode": "Cara melamar",
+    "download_browser": "Unduhan browser",
+    "ask_person": "Pertanyaan di formulir",
+    "takeover": "Giliran Anda di browser",
+    "budget": "Batas biaya",
+    "paused": "Lamaran yang dijeda",
+    "await_directive": "Langkah berikutnya di formulir",
+    "await_manual_outcome": "Apakah Anda sudah mengirimnya",
+    "review_drafts": "Draf jawaban",
+    "review_before_submit": "Pemeriksaan terakhir sebelum dikirim"
+  },
+  "option": {
+    "continue": "Lanjutkan",
+    "reassess": "Periksa lagi dengan CV saya",
+    "decline": "Tidak cocok",
+    "approve": "Setujui",
+    "rewrite_resume": "Tulis ulang CV",
+    "rewrite_letter": "Tulis ulang surat lamaran",
+    "style": "Pakai gaya ini",
+    "myself": "Melamar sendiri",
+    "agent": "Isikan untuk saya",
+    "download": "Unduh browser",
+    "answer": "Jawab",
+    "skip": "Lewati",
+    "stop": "Hentikan",
+    "not_now": "Nanti saja"
+  },
+  "setting": {
+    "voice_speed": "Kecepatan suara",
+    "voice_replies": "Balasan lisan"
+  },
+  "waiting": {
+    "none": "Tidak ada yang menunggu Anda di sana.",
+    "some": "Alex menunggu Anda: {kind}."
+  },
+  "readBack": {
+    "approve": "Setujui CV dan surat lamaran Anda? Setelah itu Alex menyimpannya sebagai file.",
+    "option": "{kind}: {option}. Lanjutkan?"
+  },
+  "reply": {
+    "refuse": {
+      "submit": "Saya tidak bisa mengirim lamaran. Tombol Kirim adalah milik Anda: klik sendiri saat Anda siap.",
+      "not_allowed": "Saya tidak bisa melakukannya dari sini. Gunakan tombol di layar.",
+      "unknown": "Maaf, saya tidak bisa melakukannya. Buka \"Apa yang bisa saya katakan?\" untuk melihat yang bisa saya lakukan."
+    },
+    "notYet": "Saya belum bisa melakukannya. Untuk sekarang, gunakan tombol di layar.",
+    "clarify": {
+      "unsure": "Saya kurang paham maksud Anda. Bisa dikatakan dengan cara lain?",
+      "nothingPending": "Saat ini tidak ada pertanyaan yang menunggu jawaban.",
+      "options": "Yang mana: {options}?",
+      "value": "Apa jawabannya? Tolong sertakan.",
+      "application": "Lamaran yang mana? Sebutkan nama perusahaannya.",
+      "whichApplication": "Pekerjaan yang mana: {options}?",
+      "document": "Dokumen yang mana: CV atau surat lamaran?",
+      "section": "Bagian dokumen yang mana?",
+      "field": "Kolom formulir yang mana?",
+      "other": "Saya perlu sedikit info lagi. Bisa jelaskan lebih lanjut?"
+    },
+    "already": {
+      "paused": "Antrean sudah dijeda.",
+      "running": "Antrean sudah berjalan."
+    },
+    "done": "Selesai.",
+    "failed": "Terjadi masalah, jadi tidak ada yang dilakukan. Coba lagi.",
+    "cancelled": "Dibatalkan. Tidak ada yang berubah.",
+    "noModel": "Pilih model di Pengaturan dulu, agar saya bisa memahami permintaan seperti ini.",
+    "again": "Silakan tanya lagi.",
+    "opened": {
+      "screen": "{screen} sudah dibuka.",
+      "application": "{title} di {company} sudah dibuka."
+    },
+    "needsYou": {
+      "none": "Tidak ada yang menunggu Anda.",
+      "some": "{count, plural, other {# lamaran menunggu Anda}}: {companies}."
+    },
+    "status": {
+      "application": "{title} di {company}: {status}. {waiting}",
+      "noApplication": "Buka lamaran dulu, lalu tanya lagi."
+    },
+    "queue": {
+      "paused": "Antrean dijeda.",
+      "resumed": "Antrean berjalan lagi."
+    },
+    "clipboard": {
+      "added": "Pekerjaan yang Anda salin sudah ditambahkan.",
+      "known": "Pekerjaan itu sudah ada di daftar Anda.",
+      "full": "Antrean penuh. Selesaikan atau keluarkan satu pekerjaan dulu.",
+      "notLink": "Yang Anda salin bukan tautan ke lowongan kerja."
+    },
+    "setting": {
+      "changed": "{setting}: {value}.",
+      "invalid": "Pengaturan itu tidak bisa memakai nilai tersebut."
+    },
+    "answer": {
+      "done": "Sudah dijawab: {option}.",
+      "movedOn": "Pertanyaan itu sudah berubah atau hilang, jadi tidak ada yang dijawab.",
+      "notOffered": "Jawaban itu tidak termasuk pilihan yang ada."
+    },
+    "value": {
+      "given": "Baik. Jawaban Anda sudah masuk."
+    },
+    "help": "Ini yang bisa Anda minta di layar ini.",
+    "stopListening": "Mode suara mati.",
+    "ignored": "Baik, saya abaikan.",
+    "busy": "Saya masih mengerjakan permintaan terakhir Anda. Tanya lagi sebentar lagi."
+  }
+}

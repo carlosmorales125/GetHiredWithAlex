@@ -1,0 +1,151 @@
+{
+  "panel": {
+    "open": "Pergunte ao Alex",
+    "title": "Pergunte ao Alex",
+    "close": "Fechar",
+    "input": "Pergunte ao Alex",
+    "hint": "Enter envia. Shift+Enter começa uma nova linha.",
+    "ask": "Perguntar",
+    "heard": "O Alex entendeu:",
+    "history": "Seus pedidos",
+    "empty": "Peça ao Alex para pausar a fila, abrir uma tela ou responder a uma pergunta que está esperando.",
+    "you": "Você",
+    "alex": "Alex",
+    "working": "Trabalhando nisso…",
+    "yes": "Sim",
+    "no": "Não",
+    "examples": "O que posso dizer?",
+    "sendError": "O Alex não conseguiu receber esse pedido. Tente de novo."
+  },
+  "examples": {
+    "anywhere": {
+      "needsYou": "O que precisa de mim?",
+      "pause": "Pause a fila",
+      "start": "Retome a fila"
+    },
+    "screen": {
+      "home": "Abra Vagas",
+      "jobs": "Adicione a vaga que copiei",
+      "history": "Abra a candidatura da Acme",
+      "resumes": "Abra Seus dados",
+      "details": "Abra Currículos",
+      "settings": "Use cores escuras",
+      "about": "Abra Configurações"
+    },
+    "application": {
+      "status": "Como está?",
+      "continue": "Continue mesmo assim",
+      "approve": "Aprovar"
+    }
+  },
+  "kind": {
+    "fit_check": "Como seus currículos se encaixam",
+    "review_documents": "Confira seus documentos",
+    "choose_letter_style": "Estilo da carta de apresentação",
+    "choose_apply_mode": "Como se candidatar",
+    "download_browser": "Download do navegador",
+    "ask_person": "Uma pergunta do formulário",
+    "takeover": "Sua vez no navegador",
+    "budget": "Limite de custo",
+    "paused": "Candidatura pausada",
+    "await_directive": "Próximo passo no formulário",
+    "await_manual_outcome": "Se você enviou",
+    "review_drafts": "Respostas em rascunho",
+    "review_before_submit": "Última conferência antes de enviar"
+  },
+  "option": {
+    "continue": "Continuar",
+    "reassess": "Analisar de novo com meus currículos",
+    "decline": "Sem compatibilidade",
+    "approve": "Aprovar",
+    "rewrite_resume": "Reescrever o currículo",
+    "rewrite_letter": "Reescrever a carta de apresentação",
+    "style": "Usar este estilo",
+    "myself": "Me candidatar por conta própria",
+    "agent": "Preencha para mim",
+    "download": "Baixar o navegador",
+    "answer": "Responder",
+    "skip": "Pular",
+    "stop": "Parar",
+    "not_now": "Agora não"
+  },
+  "setting": {
+    "voice_speed": "Velocidade da voz",
+    "voice_replies": "Respostas faladas"
+  },
+  "waiting": {
+    "none": "Nada lá está esperando por você.",
+    "some": "O Alex está esperando por você: {kind}."
+  },
+  "readBack": {
+    "approve": "Aprovar seu currículo e sua carta de apresentação? Depois, o Alex salva os dois como arquivos.",
+    "option": "{kind}: {option}. Posso seguir?"
+  },
+  "reply": {
+    "refuse": {
+      "submit": "Não posso enviar candidaturas. O botão Enviar é seu: clique nele quando quiser.",
+      "not_allowed": "Não posso fazer isso por aqui. Use os botões da tela.",
+      "unknown": "Desculpe, não posso fazer isso. Abra \"O que posso dizer?\" para ver o que posso fazer."
+    },
+    "notYet": "Ainda não posso fazer isso. Por enquanto, use os botões da tela.",
+    "clarify": {
+      "unsure": "Não entendi bem. Pode dizer de outro jeito?",
+      "nothingPending": "Nenhuma pergunta está esperando resposta agora.",
+      "options": "Qual: {options}?",
+      "value": "Qual deve ser a resposta? Inclua, por favor.",
+      "application": "Qual candidatura? Diga o nome da empresa.",
+      "whichApplication": "Qual vaga: {options}?",
+      "document": "Qual documento: o currículo ou a carta de apresentação?",
+      "section": "Qual parte do documento?",
+      "field": "Qual campo do formulário?",
+      "other": "Preciso de um pouco mais de informação. Pode explicar melhor?"
+    },
+    "already": {
+      "paused": "A fila já está pausada.",
+      "running": "A fila já está rodando."
+    },
+    "done": "Feito.",
+    "failed": "Algo deu errado, então nada foi feito. Tente de novo.",
+    "cancelled": "Cancelado. Nada mudou.",
+    "noModel": "Primeiro escolha um modelo em Configurações, para eu entender pedidos como este.",
+    "again": "Pergunte de novo, por favor.",
+    "opened": {
+      "screen": "Abri {screen}.",
+      "application": "Abri {title} em {company}."
+    },
+    "needsYou": {
+      "none": "Nada está esperando por você.",
+      "some": "{count, plural, one {Uma candidatura espera} other {# candidaturas esperam}} por você: {companies}."
+    },
+    "status": {
+      "application": "{title} em {company}: {status}. {waiting}",
+      "noApplication": "Abra uma candidatura primeiro e pergunte de novo."
+    },
+    "queue": {
+      "paused": "A fila está pausada.",
+      "resumed": "A fila voltou a andar."
+    },
+    "clipboard": {
+      "added": "A vaga que você copiou foi adicionada.",
+      "known": "Essa vaga já está na sua lista.",
+      "full": "A fila está cheia. Termine ou tire uma vaga primeiro.",
+      "notLink": "O que você copiou não é um link para uma vaga."
+    },
+    "setting": {
+      "changed": "{setting}: {value}.",
+      "invalid": "Essa configuração não aceita esse valor."
+    },
+    "answer": {
+      "done": "Respondido: {option}.",
+      "movedOn": "Essa pergunta mudou ou não existe mais, então nada foi respondido.",
+      "notOffered": "Essa resposta não está entre as opções."
+    },
+    "value": {
+      "given": "Entendido. Sua resposta foi registrada."
+    },
+    "help": "Veja o que você pode pedir nesta tela.",
+    "stopListening": "O modo de voz está desligado.",
+    "ignored": "Tudo bem, vou deixar isso de lado.",
+    "busy": "Ainda estou no seu último pedido. Pergunte de novo daqui a pouco."
+  }
+}

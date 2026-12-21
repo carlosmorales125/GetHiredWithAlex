@@ -145,7 +145,7 @@ describe('the command executor', () => {
     const done = await run({ name: 'list_needs_you', args: {} });
     expect(done).toEqual({
       result: 'done',
-      reply: { key: 'reply.needsYou.some', params: { count: 2, companies: 'Acme|Corp' } },
+      reply: { key: 'reply.needsYou.some', params: { count: 2, companies: '["Acme","Corp"]' } },
     });
   });
 

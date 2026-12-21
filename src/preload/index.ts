@@ -134,6 +134,7 @@ const api = {
   },
   voice: {
     get: () => invoke('voice:get'),
+    uiShown: () => invoke('voice:uiShown'),
     set: (on: boolean) => invoke('voice:set', { on }),
     onChanged: subscribe('voice:changed'),
     reportContext: (input: IpcInput<'context:report'>) => invoke('context:report', input),

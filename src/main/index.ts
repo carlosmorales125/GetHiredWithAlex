@@ -692,6 +692,7 @@ async function start(environment: Environment): Promise<void> {
     apply,
     queue,
     voice,
+    voiceUiShown: environment.voiceUi,
     screenContext,
     commands: commandService,
     isMainWindow: (event) => mainWindow !== null && event.sender === mainWindow.webContents,

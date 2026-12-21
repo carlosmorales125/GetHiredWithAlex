@@ -35,6 +35,8 @@ export function readEnvironment() {
     /** Set while `pnpm dev` runs. */
     devServerUrl: app.isPackaged ? undefined : process.env.ELECTRON_RENDERER_URL,
     forcedLanguage,
+    /** Voice stays hidden until V5; tests show the Ask Alex button and panel. */
+    voiceUi: testSwitch('ALEX_VOICE_UI'),
     /** Most tests are about what comes after the first setup (and the User Agreement). */
     skipOnboarding: testSwitch('ALEX_SKIP_ONBOARDING'),
     /** Test builds stand in a newer User Agreement or Privacy Policy, to see Alex ask again. */

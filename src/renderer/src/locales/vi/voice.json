@@ -1,0 +1,151 @@
+{
+  "panel": {
+    "open": "Hỏi Alex",
+    "title": "Hỏi Alex",
+    "close": "Đóng",
+    "input": "Hỏi Alex",
+    "hint": "Enter để gửi. Shift+Enter để xuống dòng.",
+    "ask": "Hỏi",
+    "heard": "Alex đã nghe:",
+    "history": "Yêu cầu của bạn",
+    "empty": "Hãy nhờ Alex tạm dừng hàng đợi, mở một màn hình hoặc trả lời câu hỏi đang chờ.",
+    "you": "Bạn",
+    "alex": "Alex",
+    "working": "Đang xử lý…",
+    "yes": "Có",
+    "no": "Không",
+    "examples": "Tôi có thể nói gì?",
+    "sendError": "Alex không nhận được yêu cầu đó. Hãy thử lại."
+  },
+  "examples": {
+    "anywhere": {
+      "needsYou": "Có gì đang chờ tôi?",
+      "pause": "Tạm dừng hàng đợi",
+      "start": "Tiếp tục hàng đợi"
+    },
+    "screen": {
+      "home": "Mở Việc làm",
+      "jobs": "Thêm việc làm tôi vừa sao chép",
+      "history": "Mở hồ sơ ứng tuyển ở Acme",
+      "resumes": "Mở Thông tin của bạn",
+      "details": "Mở CV",
+      "settings": "Dùng màu tối",
+      "about": "Mở Cài đặt"
+    },
+    "application": {
+      "status": "Tình hình thế nào?",
+      "continue": "Cứ tiếp tục",
+      "approve": "Duyệt"
+    }
+  },
+  "kind": {
+    "fit_check": "Mức độ phù hợp của CV",
+    "review_documents": "Kiểm tra tài liệu của bạn",
+    "choose_letter_style": "Phong cách thư xin việc",
+    "choose_apply_mode": "Cách ứng tuyển",
+    "download_browser": "Tải trình duyệt",
+    "ask_person": "Một câu hỏi trong biểu mẫu",
+    "takeover": "Đến lượt bạn trong trình duyệt",
+    "budget": "Giới hạn chi phí",
+    "paused": "Hồ sơ đang tạm dừng",
+    "await_directive": "Bước tiếp theo trong biểu mẫu",
+    "await_manual_outcome": "Bạn đã gửi chưa",
+    "review_drafts": "Câu trả lời nháp",
+    "review_before_submit": "Kiểm tra lần cuối trước khi gửi"
+  },
+  "option": {
+    "continue": "Tiếp tục",
+    "reassess": "Xem lại với các CV của tôi",
+    "decline": "Không phù hợp",
+    "approve": "Duyệt",
+    "rewrite_resume": "Viết lại CV",
+    "rewrite_letter": "Viết lại thư xin việc",
+    "style": "Dùng phong cách này",
+    "myself": "Tự ứng tuyển",
+    "agent": "Điền giúp tôi",
+    "download": "Tải trình duyệt",
+    "answer": "Trả lời",
+    "skip": "Bỏ qua",
+    "stop": "Dừng",
+    "not_now": "Để sau"
+  },
+  "setting": {
+    "voice_speed": "Tốc độ giọng nói",
+    "voice_replies": "Trả lời bằng giọng nói"
+  },
+  "waiting": {
+    "none": "Ở đó không có gì chờ bạn.",
+    "some": "Alex đang chờ bạn: {kind}."
+  },
+  "readBack": {
+    "approve": "Duyệt CV và thư xin việc của bạn? Sau đó Alex sẽ lưu chúng thành tệp.",
+    "option": "{kind}: {option}. Tiếp tục nhé?"
+  },
+  "reply": {
+    "refuse": {
+      "submit": "Tôi không thể gửi hồ sơ ứng tuyển. Nút Gửi là của bạn: hãy tự bấm khi bạn sẵn sàng.",
+      "not_allowed": "Tôi không thể làm việc đó từ đây. Hãy dùng các nút trên màn hình.",
+      "unknown": "Xin lỗi, tôi không làm được việc đó. Mở \"Tôi có thể nói gì?\" để xem tôi làm được gì."
+    },
+    "notYet": "Tôi chưa làm được việc đó. Tạm thời hãy dùng các nút trên màn hình.",
+    "clarify": {
+      "unsure": "Tôi chưa hiểu rõ ý bạn. Bạn có thể nói cách khác không?",
+      "nothingPending": "Hiện không có câu hỏi nào đang chờ trả lời.",
+      "options": "Lựa chọn nào: {options}?",
+      "value": "Câu trả lời là gì? Vui lòng ghi kèm.",
+      "application": "Hồ sơ ứng tuyển nào? Hãy nêu tên công ty.",
+      "whichApplication": "Việc làm nào: {options}?",
+      "document": "Tài liệu nào: CV hay thư xin việc?",
+      "section": "Phần nào của tài liệu?",
+      "field": "Trường nào trong biểu mẫu?",
+      "other": "Tôi cần thêm một chút thông tin. Bạn nói rõ hơn được không?"
+    },
+    "already": {
+      "paused": "Hàng đợi đã tạm dừng rồi.",
+      "running": "Hàng đợi đang chạy rồi."
+    },
+    "done": "Xong.",
+    "failed": "Đã xảy ra lỗi nên chưa làm gì cả. Hãy thử lại.",
+    "cancelled": "Đã hủy. Không có gì thay đổi.",
+    "noModel": "Hãy chọn một mô hình trong Cài đặt trước để tôi hiểu được những yêu cầu như thế này.",
+    "again": "Vui lòng hỏi lại.",
+    "opened": {
+      "screen": "Đã mở {screen}.",
+      "application": "Đã mở {title} ở {company}."
+    },
+    "needsYou": {
+      "none": "Không có gì đang chờ bạn.",
+      "some": "{count, plural, other {# hồ sơ ứng tuyển đang chờ bạn}}: {companies}."
+    },
+    "status": {
+      "application": "{title} ở {company}: {status}. {waiting}",
+      "noApplication": "Hãy mở một hồ sơ ứng tuyển trước rồi hỏi lại."
+    },
+    "queue": {
+      "paused": "Hàng đợi đã tạm dừng.",
+      "resumed": "Hàng đợi chạy lại rồi."
+    },
+    "clipboard": {
+      "added": "Đã thêm việc làm bạn sao chép.",
+      "known": "Việc làm đó đã có trong danh sách của bạn.",
+      "full": "Hàng đợi đã đầy. Hãy hoàn tất hoặc bỏ bớt một việc làm trước.",
+      "notLink": "Nội dung bạn sao chép không phải là liên kết đến tin tuyển dụng."
+    },
+    "setting": {
+      "changed": "{setting}: {value}.",
+      "invalid": "Cài đặt đó không nhận giá trị này."
+    },
+    "answer": {
+      "done": "Đã trả lời: {option}.",
+      "movedOn": "Câu hỏi đó đã thay đổi hoặc không còn nữa nên chưa trả lời gì.",
+      "notOffered": "Câu trả lời đó không nằm trong các lựa chọn."
+    },
+    "value": {
+      "given": "Đã rõ. Câu trả lời của bạn đã được ghi nhận."
+    },
+    "help": "Đây là những gì bạn có thể hỏi trên màn hình này.",
+    "stopListening": "Chế độ giọng nói đã tắt.",
+    "ignored": "Được, tôi sẽ bỏ qua.",
+    "busy": "Tôi vẫn đang xử lý yêu cầu trước của bạn. Hãy hỏi lại sau giây lát."
+  }
+}

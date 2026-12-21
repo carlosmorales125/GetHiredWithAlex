@@ -224,7 +224,8 @@ export class CommandExecutor {
     ];
     return ended('done', 'reply.needsYou.some', {
       count: waiting.length,
-      companies: companies.join('|'),
+      // A JSON array: a company's name may hold any character.
+      companies: JSON.stringify(companies),
     });
   }
 

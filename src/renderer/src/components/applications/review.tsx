@@ -376,7 +376,8 @@ function useEdits(
   const { data: versions, refetch } = useDocuments(id, round);
   // The newest version of each kind the form knows of.
   const seen = useRef(seenIn(versions));
-  const adopted = useRef<Documents | null>(null);
+  // Each document as last taken from a saved version, to tell it from the user's own typing.
+  const saved = useRef<Documents>(documents);
   const lastKind = useRef<DocumentKind | null>(null);
   const redoing = useRef<DocumentKind | null>(null);
   const [redoable, setRedoable] = useState<Record<DocumentKind, boolean>>({
@@ -396,6 +397,7 @@ function useEdits(
       if (newest.cause === null && !undone) continue;
       lastKind.current = kind;
       next = { ...next, [kind]: newest.content };
+      saved.current = { ...saved.current, [kind]: newest.content };
       if (undone) {
         setRedoable((now) => ({ ...now, [kind]: true }));
         announce(t('review.edits.undone'));
@@ -409,7 +411,6 @@ function useEdits(
       }
     }
     if (next !== documents) {
-      adopted.current = next;
       setDocuments(next);
     }
   });
@@ -471,7 +472,9 @@ function useEdits(
       const kind = pick((entry) => entry.redoable);
       if (kind) void redo(kind);
     },
-    isAdopted: (value: Documents) => value === adopted.current,
+    /** True when both documents are as saved versions hold them: nothing of the user's is new. */
+    isSaved: (value: Documents) =>
+      value.resume === saved.current.resume && value.letter === saved.current.letter,
   };
 }
 
@@ -615,8 +618,8 @@ function Editor({
         <EditingForm
           value={documents}
           onSave={(value) =>
-            // Taken from a saved version: saving it again would be a version of its own.
-            edits.isAdopted(value)
+            // Taken from saved versions: saving them again would make versions of their own.
+            edits.isSaved(value)
               ? Promise.resolve()
               : window.api.applications.saveDocuments({
                   id,

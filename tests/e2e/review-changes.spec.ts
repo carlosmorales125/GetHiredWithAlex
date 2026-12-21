@@ -37,6 +37,7 @@ async function reachReview(page: Page) {
 
 const SHORT = 'Developer.';
 const LONG = 'Backend developer.';
+const PLAIN = 'Developer who builds backends.';
 
 test('the review shows what Alex changed, with Undo and Redo', async ({ launch }) => {
   const { page } = await launch({ ALEX_OLLAMA_URL: models.url, ALEX_PRIVATE_PAGES: '1' });
@@ -94,6 +95,30 @@ test('the review shows what Alex changed, with Undo and Redo', async ({ launch }
   await expect(summary).toHaveValue(SHORT);
   await expect(changed).toBeVisible();
 
+  // Typing in the letter, not saved yet, when an edit to the resume arrives: both are kept.
+  const typed = 'I would like to bring my backend experience to Acme.';
+  await page.getByRole('textbox', { name: 'Paragraph 1', exact: true }).fill(typed);
+  const again = await page.evaluate(
+    ({ one, text }) =>
+      window.api.documents.edit({
+        id: one,
+        kind: 'resume',
+        edits: [{ op: 'replace_text', path: { section: 'summary' }, text }],
+        cause: 'Say it plainly',
+      }),
+    { one: id, text: PLAIN },
+  );
+  expect(again.ok ? 'ok' : again.reason).toBe('ok');
+  await expect(summary).toHaveValue(PLAIN);
+  await expect(page.getByRole('textbox', { name: 'Paragraph 1', exact: true })).toHaveValue(typed);
+  await expect
+    .poll(async () => {
+      const saved = await page.evaluate((one) => window.api.applications.documents(one), id);
+      const newest = saved.findLast((version) => version.kind === 'letter');
+      return newest?.kind === 'letter' ? `${newest.author}: ${newest.content.paragraphs[0]}` : '';
+    })
+    .toBe(`you: ${typed}`);
+
   // Right to left.
   await page.evaluate(() => window.api.settings.set({ ui_language: 'ar' }));
   await expect.poll(() => page.evaluate(() => document.documentElement.dir)).toBe('rtl');
@@ -109,5 +134,5 @@ test('the review shows what Alex changed, with Undo and Redo', async ({ launch }
   await expect(page.getByText('Your resume and cover letter are ready.')).toBeVisible();
   const versions = await page.evaluate((one) => window.api.applications.documents(one), id);
   const resume = versions.findLast((version) => version.kind === 'resume');
-  expect(resume?.kind === 'resume' && resume.content.summary).toBe(SHORT);
+  expect(resume?.kind === 'resume' && resume.content.summary).toBe(PLAIN);
 });

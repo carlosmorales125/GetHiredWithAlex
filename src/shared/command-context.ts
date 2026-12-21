@@ -30,7 +30,14 @@ export const commandContextSchema = z.strictObject({
   document: z.enum(['resume', 'letter']).nullable(),
   section: z.string().max(60).nullable(),
   queuePaused: z.boolean(),
+  /** The applications a request may open: ids and job names only. */
+  applications: z
+    .array(
+      z.strictObject({ id: z.uuid(), company: z.string().max(200), title: z.string().max(200) }),
+    )
+    .max(25)
+    .default([]),
 });
-export type CommandContext = Omit<z.infer<typeof commandContextSchema>, 'pending'> & {
+export type CommandContext = Omit<z.output<typeof commandContextSchema>, 'pending'> & {
   pending: PendingInterrupt | null;
 };

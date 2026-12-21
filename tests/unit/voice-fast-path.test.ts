@@ -20,6 +20,7 @@ const ctx = (over: Partial<CommandContext> = {}): CommandContext => ({
   document: null,
   section: null,
   queuePaused: false,
+  applications: [],
   ...over,
 });
 const budget = ctx({ pending: pending(['continue', 'stop']) });

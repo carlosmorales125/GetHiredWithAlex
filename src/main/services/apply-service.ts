@@ -47,6 +47,44 @@ const logOf = (fills: FillEntry[]) =>
 const GRAPH = 'apply';
 
 /**
+ * Steps of the browser agent's fill, after which `take_directives` still runs: a running run whose
+ * last step is one of these is filling. Before the mode is chosen it may still be by hand.
+ */
+const FILL_STEPS = new Set([
+  'check_browser',
+  'download_browser',
+  'open_page',
+  'snapshot_page',
+  'take_directives',
+  'paused',
+  'plan_step',
+  'await_directive',
+  'guard_action',
+  'execute_action',
+  'verify_step',
+  'classify_fields',
+  'draft_answer',
+  'choose_next',
+  'review_drafts',
+  'ask_person',
+  'takeover',
+  'budget',
+]);
+/** The fill's questions, after which the run reads the page and its directives again. */
+const FILL_QUESTIONS = new Set([
+  'ask_person',
+  'review_drafts',
+  'takeover',
+  'budget',
+  'paused',
+  'await_directive',
+]);
+const kindOf = (question: unknown) =>
+  typeof question === 'object' && question !== null && 'kind' in question
+    ? String(question.kind)
+    : '';
+
+/**
  * Applying for jobs whose documents are ready. Each application applies in its own run, with the
  * application's id. Alex never sends an application: it only counts as sent when the user says so.
  */
@@ -125,17 +163,27 @@ export class ApplyService {
 
   /**
    * Passes on something the user told Alex while it fills the form, such as "skip optional
-   * questions". False unless the application's run is working or waits at a question. A directive
-   * only changes what the fill plan knows: it never clicks or sends anything by itself.
+   * questions". True only once the worker has it, and only where the fill reads it again: while
+   * the browser agent fills (`FILL_STEPS`) or at one of its questions (`FILL_QUESTIONS`), never
+   * before the mode is chosen, applying by hand or at the review. A directive only changes what
+   * the fill plan knows: it never clicks or sends anything by itself.
    */
-  direct(id: string, directive: Directive): boolean {
+  async direct(id: string, directive: Directive): Promise<boolean> {
     const parsed = directiveSchema.safeParse(directive);
     if (!parsed.success) return false;
     const view = this.options.runs.list().find((run) => run.id === id && run.graph === GRAPH);
-    if (view?.status !== 'running' && view?.status !== 'question') return false;
-    // Lost if the worker can't take it, as after a crash: the user says it again.
-    void this.options.runs.direct(id, parsed.data).catch(() => {});
-    return true;
+    const filling =
+      view?.status === 'running'
+        ? view.step !== null && FILL_STEPS.has(view.step)
+        : view?.status === 'question' && FILL_QUESTIONS.has(kindOf(view.question));
+    if (!filling) return false;
+    try {
+      await this.options.runs.direct(id, parsed.data);
+      return true;
+    } catch {
+      // Lost when the worker can't take it, as after a crash: the user says it again.
+      return false;
+    }
   }
 
   /**

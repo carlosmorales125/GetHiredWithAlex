@@ -121,25 +121,75 @@ describe('ApplyService', () => {
   const directed = () =>
     calls.filter(([name]) => name === 'harness:direct').map(([, input]) => input);
 
-  it('passes a directive to a run that is applying, or waits at a question', async () => {
+  it('passes a directive to a run that fills the form, or waits at a fill question', async () => {
     const id = addApplication();
     await service.start(id);
     await vi.waitFor(() => expect(started()).toHaveLength(1));
-    expect(service.direct(id, directive)).toBe(true);
+    says({ type: 'harness:progress', payload: { runId: id, finishedNode: 'plan_step' } });
+    expect(await service.direct(id, directive)).toBe(true);
     says({ type: 'harness:interrupt', payload: { runId: id, question: { kind: 'paused' } } });
-    expect(service.direct(id, { ...directive, id: 'd2' })).toBe(true);
-    await vi.waitFor(() => expect(directed()).toHaveLength(2));
+    expect(await service.direct(id, { ...directive, id: 'd2' })).toBe(true);
+    expect(directed()).toHaveLength(2);
     expect(directed()[0]).toEqual({ runId: id, directive });
+  });
+
+  it('takes a directive at every question of the fill, where Alex reads the page again', async () => {
+    const id = addApplication();
+    await service.start(id);
+    await vi.waitFor(() => expect(started()).toHaveLength(1));
+    for (const question of [
+      { kind: 'ask_person' },
+      { kind: 'review_drafts' },
+      { kind: 'takeover' },
+      { kind: 'budget' },
+      { kind: 'paused' },
+      { kind: 'await_directive' },
+    ]) {
+      says({ type: 'harness:interrupt', payload: { runId: id, question } });
+      expect(await service.direct(id, directive), question.kind).toBe(true);
+    }
+  });
+
+  it('refuses a directive where the fill never reads it', async () => {
+    const id = addApplication();
+    await service.start(id);
+    await vi.waitFor(() => expect(started()).toHaveLength(1));
+    // Running, but not filling yet: the mode may still be "by hand".
+    expect(await service.direct(id, directive)).toBe(false);
+    for (const step of ['choose_apply_mode', 'open_job_in_browser', 'review_before_submit']) {
+      says({ type: 'harness:progress', payload: { runId: id, finishedNode: step } });
+      expect(await service.direct(id, directive), step).toBe(false);
+    }
+    for (const question of [
+      { kind: 'choose_apply_mode', agent: true },
+      { kind: 'await_manual_outcome', url: null },
+      { kind: 'review_before_submit' },
+      { kind: 'download_browser' },
+    ]) {
+      says({ type: 'harness:interrupt', payload: { runId: id, question } });
+      expect(await service.direct(id, directive), question.kind).toBe(false);
+    }
+    expect(directed()).toEqual([]);
+  });
+
+  it('says false when the worker could not take the directive', async () => {
+    const id = addApplication();
+    await service.start(id);
+    await vi.waitFor(() => expect(started()).toHaveLength(1));
+    says({ type: 'harness:interrupt', payload: { runId: id, question: { kind: 'paused' } } });
+    vi.spyOn(runs, 'direct').mockRejectedValueOnce(new Error('The worker went away'));
+    expect(await service.direct(id, directive)).toBe(false);
   });
 
   it('refuses a directive without a run that can take it, or one that is not a directive', async () => {
     const id = addApplication();
-    expect(service.direct(id, directive)).toBe(false);
+    expect(await service.direct(id, directive)).toBe(false);
     await service.start(id);
     await vi.waitFor(() => expect(started()).toHaveLength(1));
-    expect(service.direct(id, { ...directive, kind: 'submit' } as never)).toBe(false);
+    says({ type: 'harness:progress', payload: { runId: id, finishedNode: 'plan_step' } });
+    expect(await service.direct(id, { ...directive, kind: 'submit' } as never)).toBe(false);
     says({ type: 'harness:cancelled', payload: { runId: id } });
-    expect(service.direct(id, directive)).toBe(false);
+    expect(await service.direct(id, directive)).toBe(false);
     expect(directed()).toEqual([]);
   });
 

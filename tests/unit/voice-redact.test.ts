@@ -39,4 +39,41 @@ describe('redactInput', () => {
   it('leaves short numbers alone', () => {
     expect(redactInput('move item 3 to 1', []).text).toBe('move item 3 to 1');
   });
+
+  it('holds links written without a scheme', () => {
+    const r = redactInput(
+      'my site is janedoe.dev and linkedin.com/in/jane, also github.com/user.',
+      [],
+    );
+    expect(r.text).toBe('my site is {{dictated.1}} and {{dictated.2}}, also {{dictated.3}}.');
+    expect(r.held['{{dictated.2}}']).toBe('linkedin.com/in/jane');
+    expect(r.held['{{dictated.3}}']).toBe('github.com/user');
+  });
+
+  it('leaves ordinary sentences alone', () => {
+    for (const t of [
+      'e.g. the summary, Mr. Smith said',
+      'use version 1.2.3 please',
+      'end.Start now',
+      'open a.b',
+    ]) {
+      expect(redactInput(t, []).text).toBe(t);
+    }
+  });
+
+  it('holds digits written in other scripts, with the original text', () => {
+    const arabic = redactInput('رقمي ٠١٢٣٤٥٦٧٨٩٠', []);
+    expect(arabic.text).toBe('رقمي {{dictated.1}}');
+    expect(arabic.held['{{dictated.1}}']).toBe('٠١٢٣٤٥٦٧٨٩٠');
+    const full = redactInput('call ０１２３４５６７８９ now', []);
+    expect(full.text).toBe('call {{dictated.1}} now');
+    expect(full.held['{{dictated.1}}']).toBe('０１２３４５６７８９');
+    expect(redactInput('जन्म १२/०५/१९९०', []).text).toBe('जन्म {{dictated.1}}');
+  });
+
+  it('does not let typed braces collide with a held value', () => {
+    const r = redactInput('use {{dictated.1}} and 555 0101', []);
+    expect(r.text).toBe('use {{dictated.1}} and {{dictated.2}}');
+    expect(r.held).toEqual({ '{{dictated.2}}': '555 0101' });
+  });
 });

@@ -94,6 +94,10 @@ describe('fastPath', () => {
     expect(fastPath('pause', 'fr', ctx())).toBeNull();
   });
 
+  it('does not read "go back" as undo', () => {
+    expect(fastPath('go back', 'en', ctx())).toBeNull();
+  });
+
   it('only returns valid commands', () => {
     for (const t of ['pause', 'read it', 'yes', 'help', 'submit']) {
       const c = fastPath(t, 'en', budget);

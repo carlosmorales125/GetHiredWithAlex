@@ -39,6 +39,7 @@ import { ApplicationService } from './services/application-service';
 import { ResumeService } from './services/resume-service';
 import type { Settings } from '@shared/settings';
 import { AttentionService } from './services/attention-service';
+import { InterruptService } from './services/interrupt-service';
 import { keepsRunningInTray, trayMenuTemplate } from './tray';
 import { QueueService } from './services/queue-service';
 import { VoiceModeService } from './voice/voice-mode';
@@ -483,6 +484,9 @@ async function start(environment: Environment): Promise<void> {
       sendQueue();
     },
   });
+  // The one interrupt API; the command graph (voice V1) is its first user, so no IPC yet.
+  const interrupts = new InterruptService({ runs, applications, apply });
+  void interrupts;
   queue = new QueueService({
     runs,
     jobs,

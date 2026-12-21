@@ -230,6 +230,34 @@ describe('editing', () => {
     expect(exports).toEqual([]);
   });
 
+  it('says no change, and saves and exports nothing, when the text stays the same', async () => {
+    const result = service.edit(id, 'resume', [say(base.resume.summary)], 'c');
+    expect(result).toEqual({ ok: false, reason: 'no_change' });
+    expect(rows('resume')).toHaveLength(1);
+    expect(changed).toEqual([]);
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    expect(exports).toEqual([]);
+  });
+
+  it('is busy while the run works, not at a question', () => {
+    setStatus('working');
+    runViews = [{ id, status: 'running', question: null }];
+    expect(service.edit(id, 'resume', [say('Nurse who works nights.')], 'c')).toEqual({
+      ok: false,
+      reason: 'busy',
+    });
+  });
+
+  it('refuses a document the schema does not allow', () => {
+    const long = {
+      ...say('x'),
+      path: { section: 'letter' as const, item: -1 },
+      text: 'H'.repeat(400),
+    };
+    expect(service.edit(id, 'letter', [long], 'c')).toEqual({ ok: false, reason: 'bad_edit' });
+    expect(rows('letter')).toHaveLength(1);
+  });
+
   it('has nothing to edit before documents exist', () => {
     database.client.prepare('delete from documents').run();
     expect(service.edit(id, 'resume', [say('Nurse.')], 'c')).toEqual({
@@ -254,6 +282,22 @@ describe('undo and redo', () => {
     expect(service.redo(id, 'resume')).toMatchObject({ ok: true, version: 2 });
     expect(summaryOf()).toBe('Nurse who works nights.');
     expect(changed).toHaveLength(3);
+  });
+
+  it('keeps the cause and the problems through Undo and Redo', () => {
+    service.edit(
+      id,
+      'resume',
+      [{ ...say('Nurse. Director of nursing at Zorblax Industries.'), userStated: true }],
+      'user said so',
+    );
+    const saved = rows('resume').at(-1)!;
+    expect(saved.problems.length).toBeGreaterThan(0);
+    service.undo(id, 'resume');
+    service.redo(id, 'resume');
+    const back = rows('resume').at(-1)!;
+    expect(back.cause).toBe('user said so');
+    expect(back.problems).toStrictEqual(saved.problems);
   });
 
   it('never returns undone rows, and exports the version left', async () => {

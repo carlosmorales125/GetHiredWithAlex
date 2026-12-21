@@ -407,7 +407,7 @@ export const ipcContract = {
       }),
       z.object({
         ok: z.literal(false),
-        reason: z.enum(['busy', 'no_document', 'bad_edit', 'untrue']),
+        reason: z.enum(['busy', 'no_document', 'bad_edit', 'untrue', 'no_change']),
         problems: z.array(claimSchema).optional(),
       }),
     ]),

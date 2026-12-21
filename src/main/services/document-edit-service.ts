@@ -32,7 +32,7 @@ export type EditResult =
   | { ok: true; version: number; changes: DocumentChange[]; stated: DocumentPath[] }
   | {
       ok: false;
-      reason: 'busy' | 'no_document' | 'bad_edit' | 'untrue';
+      reason: 'busy' | 'no_document' | 'bad_edit' | 'untrue' | 'no_change';
       problems?: ClaimProblem[];
     };
 
@@ -83,6 +83,7 @@ export class DocumentEditService {
     const before = check(latest.content);
     const after = check(applied.doc);
     const changes = diffDocuments(kind, latest.content, applied.doc);
+    if (changes.length === 0) return { ok: false, reason: 'no_change' };
     // A bullet or a paragraph with nothing in it is a removal, which has its own op.
     if (changes.some(({ after: text }) => text !== null && text.trim() === '')) {
       return { ok: false, reason: 'bad_edit' };

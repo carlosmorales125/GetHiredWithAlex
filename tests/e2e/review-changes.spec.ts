@@ -76,10 +76,10 @@ test('the review shows what Alex changed, with Undo and Redo', async ({ launch }
   }
 
   // The button.
-  await page.getByRole('button', { name: 'Undo', exact: true }).click();
+  await page.getByRole('button', { name: 'Undo in resume', exact: true }).click();
   await expect(summary).toHaveValue(LONG);
   await expect(changed).toBeHidden();
-  await page.getByRole('button', { name: 'Redo', exact: true }).click();
+  await page.getByRole('button', { name: 'Redo in resume', exact: true }).click();
   await expect(summary).toHaveValue(SHORT);
   await expect(changed).toBeVisible();
 

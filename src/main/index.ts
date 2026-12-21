@@ -2,7 +2,18 @@ import { rm } from 'node:fs/promises';
 import { basename, dirname, join } from 'node:path';
 import { totalmem } from 'node:os';
 import type { BrowserWindow } from 'electron';
-import { app, dialog, ipcMain, Menu, nativeImage, nativeTheme, net, shell, Tray } from 'electron';
+import {
+  app,
+  clipboard,
+  dialog,
+  ipcMain,
+  Menu,
+  nativeImage,
+  nativeTheme,
+  net,
+  shell,
+  Tray,
+} from 'electron';
 import electronUpdater from 'electron-updater';
 import type { Appearance, IpcEvent, IpcEventPayload } from '@shared/ipc-contract';
 import { formLanguageOf, resolveUiLanguage } from '@shared/languages';
@@ -38,6 +49,7 @@ import { DocumentEditService } from './services/document-edit-service';
 import { ApplicationService } from './services/application-service';
 import { ResumeService } from './services/resume-service';
 import type { Settings } from '@shared/settings';
+import type { Command } from '@shared/commands';
 import { AttentionService } from './services/attention-service';
 import { InterruptService } from './services/interrupt-service';
 import { keepsRunningInTray, trayMenuTemplate } from './tray';
@@ -45,6 +57,9 @@ import { QueueService } from './services/queue-service';
 import { VoiceModeService } from './voice/voice-mode';
 import { ScreenContextStore } from './voice/screen-context-store';
 import { RunService } from './services/run-service';
+import { CommandExecutor } from './services/command-executor';
+import { CommandLogService } from './services/command-log-service';
+import { CommandService } from './services/command-service';
 import { AnswerBankService } from './services/answer-bank-service';
 import { contactFor } from './personal/contact';
 import { rirekishoPersonFor } from './personal/rirekisho';
@@ -156,6 +171,9 @@ async function start(environment: Environment): Promise<void> {
     fetch: (url, init) => net.fetch(url, init),
     allowPrivate: environment.allowPrivatePages,
   });
+  // Made once the services it steers are there.
+  // eslint-disable-next-line prefer-const -- set below, once the services it steers exist.
+  let commands: CommandService | undefined;
   const hostServices = {
     'page:read': ({ url }: { url: string }) => pageReader.read(url),
     'page:cancel': () => pageReader.cancel(),
@@ -164,8 +182,19 @@ async function start(environment: Environment): Promise<void> {
     notify: ({ title, body }: { title: string; body: string }) => system.notify(title, body),
     'power:keepAwake': ({ active }: { active: boolean }) => system.keepAwake(active),
     'external:open': ({ url }: { url: string }) => system.openExternal(url),
-    // The command service (Voice V1, Task 5) carries commands out; until then nothing runs.
-    'command:execute': () => ({ result: 'not_yet' as const }),
+    // Held values are used only there, at the moment of use, and never kept or logged.
+    'command:execute': ({
+      runId,
+      command,
+      held,
+    }: {
+      runId: string;
+      command: unknown;
+      held: Record<string, string>;
+    }) =>
+      // Checked against the catalog by the host's contract: the type is only wider.
+      commands?.execute(runId, command as Command, held) ??
+      Promise.resolve({ result: 'failed' as const }),
   };
   const worker = new WorkerHost({
     spawn: () =>
@@ -194,8 +223,12 @@ async function start(environment: Environment): Promise<void> {
   worker.onStatus((status) => {
     // A crashed worker can't release this itself.
     if (status.state !== 'running') attention.stop();
-    if (status.state === 'running') void runs.workerStarted().then(() => queue?.next());
-    else runs.workerStopped();
+    if (status.state === 'running') {
+      void runs
+        .workerStarted()
+        .then(() => commands?.workerStarted())
+        .then(() => queue?.next());
+    } else runs.workerStopped();
     send('worker:statusChanged', status);
   });
 
@@ -244,6 +277,8 @@ async function start(environment: Environment): Promise<void> {
       sendQueue();
     },
     onPage: (runId, page) => jobs.pageRead(runId, page),
+    // Commands run in their own lane, and one waiting for a yes keeps its progress.
+    keep: () => commands?.keep() ?? [],
   });
   const resumes: ResumeService = new ResumeService({
     database,
@@ -489,7 +524,6 @@ async function start(environment: Environment): Promise<void> {
   });
   // The one interrupt API; the command graph (voice V1) is its first user, so no IPC yet.
   const interrupts = new InterruptService({ runs, applications, apply });
-  void interrupts;
   queue = new QueueService({
     runs,
     jobs,
@@ -511,7 +545,62 @@ async function start(environment: Environment): Promise<void> {
     },
     onChange: () => sendQueue(),
   });
-  worker.onHarnessEvent((event) => runs.hear(event));
+  const voice = new VoiceModeService();
+  voice.onChange((state) => send('voice:changed', state));
+  const screenContext = new ScreenContextStore();
+  const steered = queue;
+  /** An application's job, for a request: its status and job name only. */
+  const applicationFor = (id: string) => {
+    const application = applications.get(id);
+    if (!application) return null;
+    const job = jobs.get(application.jobId);
+    return { status: application.status, company: job?.company ?? '', title: job?.title ?? '' };
+  };
+  const executor = new CommandExecutor({
+    open: (place) => send('app:open', place),
+    queue: steered,
+    companyOf: (jobId) => jobs.get(jobId)?.company || null,
+    application: applicationFor,
+    interrupts,
+    clipboard: () => clipboard.readText(),
+    addLink: (url) => {
+      const current = settings.get();
+      // With the browser agent off, documents are as far as Alex goes (as on the Jobs screen).
+      const batch =
+        current.browser_agent === 'off' && current.queue_batch === 'fill'
+          ? 'documents'
+          : current.queue_batch;
+      return jobs.addLinks([url], false, batch);
+    },
+    saveSettings: (patch) => settings.update(patch),
+    voice,
+    known: () => knownValues(personal.list()),
+  });
+  commands = new CommandService({
+    call: (method, input, options) => worker.call(method, input, options),
+    targets: () => models.targets(),
+    screen: () => screenContext.latest(),
+    pending: (id) => interrupts.pending(id),
+    queuePaused: () => steered.view().paused,
+    applications: () => {
+      const names = new Map(jobs.list().map(({ id, company, title }) => [id, { company, title }]));
+      return applications
+        .list()
+        .toReversed()
+        .map(({ id, jobId }) => ({ id, ...(names.get(jobId) ?? { company: '', title: '' }) }));
+    },
+    known: () => knownValues(personal.list()),
+    language: () => appearance().language,
+    executor,
+    log: database ? new CommandLogService({ database }) : null,
+    costOf: (runId) => runs.costOf(runId),
+    onChange: (history) => send('commands:changed', history),
+  });
+  const commandService = commands;
+  worker.onHarnessEvent((event) => {
+    runs.hear(event);
+    commandService.hear(event);
+  });
   const applyAppearance = async () => {
     const { settings: current, language } = appearance();
     nativeTheme.themeSource = current.theme;
@@ -599,8 +688,6 @@ async function start(environment: Environment): Promise<void> {
     app.quit();
   };
 
-  const voice = new VoiceModeService();
-  voice.onChange((state) => send('voice:changed', state));
   registerHandlers(handle, {
     database: database ? 'ok' : databaseKey.state === 'locked' ? 'locked' : 'error',
     encrypted: database !== null && databaseKey.state === 'key',
@@ -622,7 +709,8 @@ async function start(environment: Environment): Promise<void> {
     apply,
     queue,
     voice,
-    screenContext: new ScreenContextStore(),
+    screenContext,
+    commands: commandService,
     isMainWindow: (event) => mainWindow !== null && event.sender === mainWindow.webContents,
     updates,
     legal,

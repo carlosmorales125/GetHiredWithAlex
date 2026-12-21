@@ -1,0 +1,493 @@
+import { describe, expect, it, vi } from 'vitest';
+import type { CommandContext } from '@shared/command-context';
+import type { Command } from '@shared/commands';
+import type { InterruptAnswerResult, PendingInterrupt } from '@shared/interrupts';
+import type { LinksResult } from '@shared/job';
+import type { QueueItem } from '@shared/queue';
+import { GRAPH_REPLY_KEYS } from '../../src/main/harness/graphs/command';
+import {
+  CommandExecutor,
+  EXECUTOR_REPLY_KEYS,
+  type CommandExecutorOptions,
+} from '../../src/main/services/command-executor';
+
+const APP = '11111111-1111-4111-8111-111111111111';
+const OTHER = '22222222-2222-4222-8222-222222222222';
+const JOB_A = '33333333-3333-4333-8333-333333333333';
+const JOB_B = '44444444-4444-4444-8444-444444444444';
+const JOB_C = '55555555-5555-4555-8555-555555555555';
+const RUN = '66666666-6666-4666-8666-666666666666';
+const RUN_2 = '77777777-7777-4777-8777-777777777777';
+
+const PHONE = '555 0101';
+
+const pendingOf = (kind: string, options: string[]): PendingInterrupt => ({
+  applicationId: APP,
+  graph: kind === 'ask_person' ? 'apply' : 'application',
+  kind,
+  key: 'key-1',
+  options: options.map((id) => ({ id, label: `interrupts.${kind}.${id}` })),
+  question: { kind } as PendingInterrupt['question'],
+});
+
+const contextOf = (more: Partial<CommandContext> = {}): CommandContext => ({
+  screen: 'jobs',
+  applicationId: APP,
+  pending: null,
+  document: null,
+  section: null,
+  queuePaused: false,
+  applications: [{ id: APP, company: 'Acme', title: 'Nurse' }],
+  ...more,
+});
+
+function setup(more: Partial<CommandExecutorOptions> = {}) {
+  let paused = false;
+  const items: QueueItem[] = [
+    { jobId: JOB_A, applicationId: APP, state: 'needs_you', waitingFor: 'fit_check', since: 1 },
+    { jobId: JOB_B, applicationId: null, state: 'queued', waitingFor: null, since: 2 },
+    {
+      jobId: JOB_C,
+      applicationId: OTHER,
+      state: 'needs_you',
+      waitingFor: 'review_documents',
+      since: 3,
+    },
+  ];
+  const companies: Record<string, string> = { [JOB_A]: 'Acme', [JOB_B]: 'Beta', [JOB_C]: 'Corp' };
+  const fakes = {
+    open: vi.fn(),
+    pause: vi.fn((): Promise<void> => {
+      paused = true;
+      return Promise.resolve();
+    }),
+    resume: vi.fn(() => {
+      paused = false;
+    }),
+    answer: vi.fn<CommandExecutorOptions['interrupts']['answer']>(() =>
+      Promise.resolve<InterruptAnswerResult>('ok'),
+    ),
+    pending: vi.fn((): PendingInterrupt | null => null),
+    clipboard: vi.fn((): string => 'https://jobs.example.com/123'),
+    addLink: vi.fn<CommandExecutorOptions['addLink']>((): LinksResult => ({
+      added: 1,
+      known: [],
+      invalid: [],
+      full: [],
+    })),
+    saveSettings: vi.fn(),
+    turnOff: vi.fn(),
+  };
+  const options: CommandExecutorOptions = {
+    open: fakes.open,
+    queue: {
+      view: () => ({ paused, items }),
+      pause: fakes.pause,
+      resume: fakes.resume,
+    },
+    companyOf: (jobId) => companies[jobId] ?? null,
+    application: (id) =>
+      id === APP ? { status: 'waiting', company: 'Acme', title: 'Nurse' } : null,
+    interrupts: { answer: fakes.answer, pending: fakes.pending },
+    clipboard: fakes.clipboard,
+    addLink: fakes.addLink,
+    saveSettings: fakes.saveSettings,
+    voice: { turnOff: fakes.turnOff },
+    known: () => [{ key: 'phone.primary', value: '+1 404 555 0199' }],
+    ...more,
+  };
+  const executor = new CommandExecutor(options);
+  let next = 0;
+  const run = (command: Command, context = contextOf(), held: Record<string, string> = {}) =>
+    executor.execute(`${String(++next).padStart(8, '0')}-0000-4000-8000-000000000000`, command, {
+      context,
+      held,
+    });
+  return {
+    executor,
+    run,
+    fakes,
+    setPaused: (value: boolean) => {
+      paused = value;
+    },
+  };
+}
+
+describe('the command executor', () => {
+  it('opens a screen', async () => {
+    const { run, fakes } = setup();
+    const done = await run({ name: 'open_screen', args: { screen: 'history' } });
+    expect(fakes.open).toHaveBeenCalledWith({ screen: 'history' });
+    expect(done).toEqual({
+      result: 'done',
+      reply: { key: 'reply.opened.screen', params: { screen: 'history' } },
+    });
+  });
+
+  it('opens an application it knows, and only that', async () => {
+    const { run, fakes } = setup();
+    const done = await run({ name: 'open_application', args: { applicationId: APP } });
+    expect(fakes.open).toHaveBeenCalledWith({ screen: 'jobs', application: APP });
+    expect(done).toEqual({
+      result: 'done',
+      reply: { key: 'reply.opened.application', params: { company: 'Acme', title: 'Nurse' } },
+    });
+
+    fakes.open.mockClear();
+    const gone = await run({ name: 'open_application', args: { applicationId: OTHER } });
+    expect(fakes.open).not.toHaveBeenCalled();
+    expect(gone.result).toBe('clarified');
+    expect(gone.reply?.key).toBe('reply.clarify.application');
+  });
+
+  it('lists what needs the user: the count and company names only', async () => {
+    const { run } = setup();
+    const done = await run({ name: 'list_needs_you', args: {} });
+    expect(done).toEqual({
+      result: 'done',
+      reply: { key: 'reply.needsYou.some', params: { count: 2, companies: 'Acme|Corp' } },
+    });
+  });
+
+  it('says nothing needs the user when nothing does', async () => {
+    const { run } = setup({
+      queue: { view: () => ({ paused: false, items: [] }), pause: vi.fn(), resume: vi.fn() },
+    });
+    const done = await run({ name: 'list_needs_you', args: {} });
+    expect(done.reply).toEqual({ key: 'reply.needsYou.none', params: { count: 0 } });
+  });
+
+  it("reads the open application's status and the question it waits on", async () => {
+    const { run, fakes } = setup();
+    fakes.pending.mockReturnValue(pendingOf('fit_check', ['continue', 'reassess', 'decline']));
+    const done = await run({ name: 'read_status', args: {} });
+    expect(done).toEqual({
+      result: 'done',
+      reply: {
+        key: 'reply.status.application',
+        params: { company: 'Acme', title: 'Nurse', status: 'waiting', waiting: 'fit_check' },
+      },
+    });
+    const none = await run({ name: 'read_status', args: {} }, contextOf({ applicationId: null }));
+    expect(none).toEqual({
+      result: 'clarified',
+      reply: { key: 'reply.status.noApplication', params: {} },
+    });
+  });
+
+  it('pauses and resumes the queue', async () => {
+    const { run, fakes } = setup();
+    expect(await run({ name: 'pause_queue', args: {} })).toEqual({
+      result: 'done',
+      reply: { key: 'reply.queue.paused', params: {} },
+    });
+    expect(fakes.pause).toHaveBeenCalledTimes(1);
+    expect(await run({ name: 'resume_queue', args: {} })).toEqual({
+      result: 'done',
+      reply: { key: 'reply.queue.resumed', params: {} },
+    });
+    expect(fakes.resume).toHaveBeenCalledTimes(1);
+  });
+
+  it('checks the queue again when it runs: already paused or running says so (Review Focus 3)', async () => {
+    const { run, fakes, setPaused } = setup();
+    setPaused(true);
+    const paused = await run({ name: 'pause_queue', args: {} });
+    expect(fakes.pause).not.toHaveBeenCalled();
+    expect(paused).toEqual({
+      result: 'clarified',
+      reply: { key: 'reply.already.paused', params: {} },
+    });
+    setPaused(false);
+    const running = await run({ name: 'resume_queue', args: {} });
+    expect(fakes.resume).not.toHaveBeenCalled();
+    expect(running.reply?.key).toBe('reply.already.running');
+  });
+
+  it('adds a job from a link on the clipboard', async () => {
+    const { run, fakes } = setup();
+    const done = await run({ name: 'add_job_from_clipboard', args: {} });
+    expect(fakes.addLink).toHaveBeenCalledWith('https://jobs.example.com/123');
+    expect(done).toEqual({ result: 'done', reply: { key: 'reply.clipboard.added', params: {} } });
+  });
+
+  it.each([
+    'hello world',
+    'jobs.example.com/123',
+    'javascript:alert(1)',
+    'file:///etc/passwd',
+    'ftp://jobs.example.com/1',
+    'https://a.example/1 https://b.example/2',
+    `my phone is ${PHONE}`,
+    '',
+  ])('adds nothing from a clipboard that is no single http(s) link: %j', async (text) => {
+    const { run, fakes } = setup();
+    fakes.clipboard.mockReturnValue(text);
+    const done = await run({ name: 'add_job_from_clipboard', args: {} });
+    expect(fakes.addLink).not.toHaveBeenCalled();
+    expect(done).toEqual({
+      result: 'failed',
+      reply: { key: 'reply.clipboard.notLink', params: {} },
+    });
+  });
+
+  it('says when the link is known already or the queue is full', async () => {
+    const { run, fakes } = setup();
+    fakes.addLink.mockReturnValueOnce({ added: 0, known: ['x'], invalid: [], full: [] });
+    expect((await run({ name: 'add_job_from_clipboard', args: {} })).reply?.key).toBe(
+      'reply.clipboard.known',
+    );
+    fakes.addLink.mockReturnValueOnce({ added: 0, known: [], invalid: [], full: ['x'] });
+    const full = await run({ name: 'add_job_from_clipboard', args: {} });
+    expect(full).toEqual({ result: 'failed', reply: { key: 'reply.clipboard.full', params: {} } });
+  });
+
+  it('changes the theme and the font size, checked with the settings schema', async () => {
+    const { run, fakes } = setup();
+    const theme = await run({ name: 'set_setting', args: { setting: 'theme', value: 'dark' } });
+    expect(fakes.saveSettings).toHaveBeenCalledWith({ theme: 'dark' });
+    expect(theme).toEqual({
+      result: 'done',
+      reply: { key: 'reply.setting.changed', params: { setting: 'theme', value: 'dark' } },
+    });
+    await run({ name: 'set_setting', args: { setting: 'font_size', value: 150 } });
+    expect(fakes.saveSettings).toHaveBeenLastCalledWith({ font_scale: 150 });
+
+    fakes.saveSettings.mockClear();
+    // The app's font sizes go in steps of 10.
+    const odd = await run({ name: 'set_setting', args: { setting: 'font_size', value: 155 } });
+    expect(fakes.saveSettings).not.toHaveBeenCalled();
+    expect(odd).toEqual({ result: 'failed', reply: { key: 'reply.setting.invalid', params: {} } });
+  });
+
+  it('changes no voice setting yet', async () => {
+    const { run, fakes } = setup();
+    const speed = await run({ name: 'set_setting', args: { setting: 'voice_speed', value: 1.5 } });
+    const replies = await run({
+      name: 'set_setting',
+      args: { setting: 'voice_replies', value: false },
+    });
+    expect(fakes.saveSettings).not.toHaveBeenCalled();
+    expect(speed.result).toBe('not_yet');
+    expect(replies.result).toBe('not_yet');
+  });
+
+  describe('answer_pending', () => {
+    const fit = pendingOf('fit_check', ['continue', 'reassess', 'decline']);
+
+    it('answers the pending question with the key the request was made for', async () => {
+      const { run, fakes } = setup();
+      const done = await run(
+        { name: 'answer_pending', args: { optionId: 'continue', value: 'resume-1' } },
+        contextOf({ pending: fit }),
+      );
+      expect(fakes.answer).toHaveBeenCalledWith(APP, 'key-1', 'continue', 'resume-1');
+      expect(done).toEqual({
+        result: 'done',
+        reply: { key: 'reply.answer.done', params: { kind: 'fit_check', option: 'continue' } },
+      });
+    });
+
+    it.each(['changed', 'gone'] as const)(
+      'says the question moved on when the answer finds it %s (Review Focus 3)',
+      async (outcome) => {
+        const { run, fakes } = setup();
+        fakes.answer.mockResolvedValueOnce(outcome);
+        const done = await run(
+          { name: 'answer_pending', args: { optionId: 'decline' } },
+          contextOf({ pending: fit }),
+        );
+        expect(done).toEqual({
+          result: 'failed',
+          reply: { key: 'reply.answer.movedOn', params: {} },
+        });
+      },
+    );
+
+    it('says when the option is not offered', async () => {
+      const { run, fakes } = setup();
+      fakes.answer.mockResolvedValueOnce('not_offered');
+      const done = await run(
+        { name: 'answer_pending', args: { optionId: 'decline' } },
+        contextOf({ pending: fit }),
+      );
+      expect(done.reply?.key).toBe('reply.answer.notOffered');
+    });
+
+    it('asks which question when none is pending', async () => {
+      const { run, fakes } = setup();
+      const done = await run({ name: 'answer_pending', args: { optionId: 'decline' } });
+      expect(fakes.answer).not.toHaveBeenCalled();
+      expect(done).toEqual({
+        result: 'clarified',
+        reply: { key: 'reply.clarify.nothingPending', params: {} },
+      });
+    });
+
+    it.each(['submitted', 'submit', 'Submit_application'])(
+      'never sends %s, whatever the question offers',
+      async (optionId) => {
+        const { run, fakes } = setup();
+        const done = await run(
+          { name: 'answer_pending', args: { optionId } },
+          contextOf({ pending: pendingOf('review_before_submit', ['submitted']) }),
+        );
+        expect(fakes.answer).not.toHaveBeenCalled();
+        expect(done).toEqual({
+          result: 'refused',
+          reply: { key: 'reply.refuse.submit', params: {} },
+        });
+      },
+    );
+  });
+
+  describe('provide_value', () => {
+    const ask = pendingOf('ask_person', ['answer', 'skip']);
+
+    it('answers the pending ask_person with the held value, and never returns it', async () => {
+      const { run, fakes } = setup();
+      const done = await run(
+        { name: 'provide_value', args: { value: 'my number is {{dictated.1}}' } },
+        contextOf({ pending: ask }),
+        { '{{dictated.1}}': PHONE },
+      );
+      expect(fakes.answer).toHaveBeenCalledWith(APP, 'key-1', 'answer', `my number is ${PHONE}`);
+      expect(done).toEqual({ result: 'done', reply: { key: 'reply.value.given', params: {} } });
+      expect(JSON.stringify(done)).not.toContain(PHONE);
+    });
+
+    it('takes a value from Your details by its placeholder', async () => {
+      const { run, fakes } = setup();
+      await run(
+        { name: 'provide_value', args: { value: '{{phone.primary}}' } },
+        contextOf({ pending: ask }),
+      );
+      expect(fakes.answer).toHaveBeenCalledWith(APP, 'key-1', 'answer', '+1 404 555 0199');
+    });
+
+    it('answers with nothing whose placeholder it cannot fill', async () => {
+      const { run, fakes } = setup();
+      const done = await run(
+        { name: 'provide_value', args: { value: 'call {{dictated.2}}' } },
+        contextOf({ pending: ask }),
+        { '{{dictated.1}}': PHONE },
+      );
+      expect(fakes.answer).not.toHaveBeenCalled();
+      expect(done).toEqual({ result: 'failed', reply: { key: 'reply.again', params: {} } });
+    });
+
+    it('takes plain text as it is', async () => {
+      const { run, fakes } = setup();
+      await run(
+        { name: 'provide_value', args: { value: 'Two weeks' } },
+        contextOf({ pending: ask }),
+      );
+      expect(fakes.answer).toHaveBeenCalledWith(APP, 'key-1', 'answer', 'Two weeks');
+    });
+
+    it('asks which question when no ask_person is pending', async () => {
+      const { run, fakes } = setup();
+      const done = await run(
+        { name: 'provide_value', args: { value: 'Two weeks' } },
+        contextOf({ pending: pendingOf('fit_check', ['continue']) }),
+      );
+      expect(fakes.answer).not.toHaveBeenCalled();
+      expect(done.result).toBe('clarified');
+      expect(done.reply?.key).toBe('reply.clarify.nothingPending');
+    });
+
+    it('says the question moved on when it changed', async () => {
+      const { run, fakes } = setup();
+      fakes.answer.mockResolvedValueOnce('changed');
+      const done = await run(
+        { name: 'provide_value', args: { value: 'Two weeks' } },
+        contextOf({ pending: ask }),
+      );
+      expect(done.reply?.key).toBe('reply.answer.movedOn');
+    });
+  });
+
+  it('helps with examples for the screen', async () => {
+    const { run } = setup();
+    expect(await run({ name: 'help', args: {} })).toEqual({
+      result: 'done',
+      reply: { key: 'reply.help', params: { screen: 'jobs' } },
+    });
+  });
+
+  it('stops listening by turning Voice mode off as the user', async () => {
+    const { run, fakes } = setup();
+    const done = await run({ name: 'stop_listening', args: {} });
+    expect(fakes.turnOff).toHaveBeenCalledWith('user');
+    expect(done.reply?.key).toBe('reply.stopListening');
+  });
+
+  it('runs nothing for commands that come later', async () => {
+    const { run, fakes } = setup();
+    for (const command of [
+      { name: 'undo', args: {} },
+      { name: 'approve_documents', args: {} },
+      { name: 'where_is_submit', args: {} },
+      { name: 'next_page', args: {} },
+    ] as Command[]) {
+      expect((await run(command)).result).toBe('not_yet');
+    }
+    expect(fakes.open).not.toHaveBeenCalled();
+    expect(fakes.answer).not.toHaveBeenCalled();
+  });
+
+  it('acts once per run: asking again gives the first result (a resume after a crash)', async () => {
+    const { executor, fakes } = setup();
+    const command: Command = { name: 'pause_queue', args: {} };
+    const input = { context: contextOf(), held: {} };
+    const [first, second] = await Promise.all([
+      executor.execute(RUN, command, input),
+      executor.execute(RUN, command, input),
+    ]);
+    const third = await executor.execute(RUN, command, input);
+    expect(fakes.pause).toHaveBeenCalledTimes(1);
+    expect(second).toEqual(first);
+    expect(third).toEqual(first);
+    // Another run acts again (here: the queue is paused now).
+    expect((await executor.execute(RUN_2, command, input)).reply?.key).toBe('reply.already.paused');
+  });
+
+  it('says it failed when a service throws, without its message', async () => {
+    const { run, fakes } = setup();
+    fakes.pause.mockRejectedValueOnce(new Error(`secret ${PHONE}`));
+    const done = await run({ name: 'pause_queue', args: {} });
+    expect(done).toEqual({ result: 'failed', reply: { key: 'reply.failed', params: {} } });
+  });
+
+  it('lists every reply key it gives, for the translations', async () => {
+    const { run, fakes } = setup();
+    const keys = new Set<string>();
+    const commands: [Command, CommandContext?][] = [
+      [{ name: 'open_screen', args: { screen: 'home' } }],
+      [{ name: 'open_application', args: { applicationId: OTHER } }],
+      [{ name: 'list_needs_you', args: {} }],
+      [{ name: 'read_status', args: {} }, contextOf({ applicationId: null })],
+      [{ name: 'help', args: {} }],
+      [{ name: 'ignore', args: {} }],
+      [{ name: 'refuse', args: { reason: 'not_allowed' } }],
+      [{ name: 'clarify', args: { missing: 'other' } }],
+    ];
+    for (const [command, context] of commands) {
+      const done = await run(command, context);
+      if (done.reply) keys.add(done.reply.key);
+    }
+    fakes.clipboard.mockReturnValue('nope');
+    keys.add((await run({ name: 'add_job_from_clipboard', args: {} })).reply!.key);
+    const all = new Set<string>([...EXECUTOR_REPLY_KEYS, ...GRAPH_REPLY_KEYS]);
+    for (const key of keys) expect(all).toContain(key);
+    for (const key of [
+      'reply.opened.screen',
+      'reply.answer.movedOn',
+      'reply.clipboard.notLink',
+      'reply.busy',
+      'reply.cancelled',
+    ]) {
+      expect(EXECUTOR_REPLY_KEYS).toContain(key);
+    }
+  });
+});

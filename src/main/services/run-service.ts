@@ -20,6 +20,8 @@ interface Options {
   onChange: () => void;
   /** A run has read a job posting. */
   onPage?: (runId: string, page: Page) => void;
+  /** More runs whose progress must stay, such as commands that wait for a yes (their own lane). */
+  keep?: () => string[];
 }
 
 /** Finished runs shown until the app closes. */
@@ -186,7 +188,13 @@ export class RunService {
     // Progress can be left behind when a delete didn't reach the worker, and it holds personal text.
     // Without the database it isn't known which runs still matter.
     if (this.options.database) {
-      const keep = [...this.views.keys(), ...this.waiting.keys()];
+      const keep = [
+        ...new Set([
+          ...this.views.keys(),
+          ...this.waiting.keys(),
+          ...(this.options.keep?.() ?? []),
+        ]),
+      ];
       await this.options.call('harness:prune', { keep }).catch(() => {});
     }
     for (const view of this.list().filter(({ status }) => status === 'stopped')) {
@@ -261,6 +269,11 @@ export class RunService {
 
   private async forgetProgress(runId: string): Promise<void> {
     await this.options.call('harness:remove', { runId }).catch(() => {});
+  }
+
+  /** What a run cost, null when a request's price isn't known. Also for runs of other lanes. */
+  costOf(id: string): number | null {
+    return this.spentOn(id).cost;
   }
 
   /** What a run has cost so far, from the requests recorded for it. */

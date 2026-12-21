@@ -69,8 +69,14 @@ export function App() {
   useApplicationUpdates();
 
   const navigate = useCallback((next: Place) => setPlace({ ...next, navigated: true }), []);
-  // A click on a notification.
-  useEffect(() => window.api.queue.onOpen(({ screen }) => navigate({ screen })), [navigate]);
+  // A click on a notification, or a request to Alex.
+  useEffect(
+    () =>
+      window.api.queue.onOpen(({ screen, application }) =>
+        navigate(application ? { screen, application } : { screen }),
+      ),
+    [navigate],
+  );
 
   const {
     onboarding,

@@ -252,6 +252,29 @@ describe('RunService', () => {
     ]);
   });
 
+  it('keeps the runs others list too, such as commands waiting for a yes', async () => {
+    const id = await ask();
+    const command = '99999999-9999-4999-8999-999999999999';
+    const withCommands = new RunService({
+      database,
+      targets: () => targets,
+      call: (method, value) => {
+        calls.push([method, value as Record<string, unknown>]);
+        return Promise.resolve(
+          method === 'harness:question' ? { question: null } : undefined,
+        ) as never;
+      },
+      onChange: () => {},
+      keep: () => [command],
+    });
+    calls = [];
+    await withCommands.workerStarted();
+    expect(calls.find(([method]) => method === 'harness:prune')).toEqual([
+      'harness:prune',
+      { keep: [id, command] },
+    ]);
+  });
+
   it('cleans up nothing when the list of runs could not be read', async () => {
     const blind = new RunService({
       database: null,

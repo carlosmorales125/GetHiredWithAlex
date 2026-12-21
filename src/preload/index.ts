@@ -138,6 +138,12 @@ const api = {
     onChanged: subscribe('voice:changed'),
     reportContext: (input: IpcInput<'context:report'>) => invoke('context:report', input),
   },
+  commands: {
+    send: (text: string) => invoke('commands:send', { text }),
+    confirm: (input: IpcInput<'commands:confirm'>) => invoke('commands:confirm', input),
+    list: () => invoke('commands:list'),
+    onChanged: subscribe('commands:changed'),
+  },
   queue: {
     get: () => invoke('queue:get'),
     pause: () => invoke('queue:pause'),

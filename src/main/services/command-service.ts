@@ -1,0 +1,321 @@
+import { randomUUID } from 'node:crypto';
+import type { IpcMainInvokeEvent } from 'electron';
+import type { CommandContext } from '@shared/command-context';
+import type { Command } from '@shared/commands';
+import {
+  graphContracts,
+  MAX_REQUEST_LENGTH,
+  type HarnessEvent,
+  type Targets,
+} from '@shared/harness';
+import type { PendingInterrupt } from '@shared/interrupts';
+import type { UiLanguage } from '@shared/languages';
+import type { KnownValue } from '@shared/personal';
+import type { ExecResult, Reply } from '@shared/replies';
+import { RpcError } from '@shared/rpc';
+import type { ScreenContext } from '@shared/screen-context';
+import { MAX_COMMAND_HISTORY, type CommandEntry, type voiceIpc } from '@shared/voice-ipc';
+import type { z } from 'zod';
+import { foldRequest } from '../harness/voice/fast-path';
+import { CANCEL, NO, YES } from '../harness/voice/phrases/en';
+import { redactInput } from '../harness/voice/redact';
+import type { CommandExecutor, ExecutorReplyKey } from './command-executor';
+import type { CommandLogService } from './command-log-service';
+import type { WorkerHost } from './worker-host';
+
+/** The most applications a request may name, newest first. */
+const MAX_APPLICATIONS = 25;
+
+const YES_WORDS = new Set(YES);
+const NO_WORDS = new Set([...NO, ...CANCEL]);
+
+const reply = (key: ExecutorReplyKey): Reply => ({ key, params: {} });
+
+export interface CommandServiceOptions {
+  call: WorkerHost['call'];
+  targets: () => Promise<Targets>;
+  /** What the main window shows (V0's screen context store). */
+  screen: () => ScreenContext;
+  pending: (applicationId: string) => PendingInterrupt | null;
+  queuePaused: () => boolean;
+  /** Recent applications, newest first: ids and job names only. */
+  applications: () => CommandContext['applications'];
+  /** Values from Your details that no model may see. */
+  known: () => KnownValue[];
+  language: () => UiLanguage;
+  executor: Pick<CommandExecutor, 'execute' | 'forget'>;
+  /** Null without the saved data: the history then lives only until Alex closes. */
+  log: Pick<CommandLogService, 'add'> | null;
+  costOf: (runId: string) => number | null;
+  onChange: (history: CommandEntry[]) => void;
+  now?: () => number;
+}
+
+/** What main keeps of a run while it lasts. In memory only, never what was typed. */
+interface Run {
+  entry: CommandEntry;
+  context: CommandContext;
+}
+
+/**
+ * Starts a command run for each typed request, in the command lane beside the queue's, and hands
+ * the executor what main knows of it. Logs each finished request redacted and keeps the panel's
+ * history. What was typed goes to the worker once, with the run's start, and is never kept here.
+ */
+export class CommandService {
+  private readonly runs = new Map<string, Run>();
+  private entries: CommandEntry[] = [];
+
+  constructor(private readonly options: CommandServiceOptions) {}
+
+  history(): CommandEntry[] {
+    return this.entries.map((entry) => ({ ...entry }));
+  }
+
+  /** The runs whose progress must outlive a prune: those not over yet. */
+  keep(): string[] {
+    return [...this.runs.keys()];
+  }
+
+  async send(typed: string): Promise<{ runId: string }> {
+    const text = typed.trim().slice(0, MAX_REQUEST_LENGTH).trim();
+    // A bare yes or no answers the command Alex read back, if one waits.
+    const waiting = this.waiting();
+    if (waiting) {
+      const folded = foldRequest(text);
+      const confirm = YES_WORDS.has(folded) ? true : NO_WORDS.has(folded) ? false : null;
+      if (confirm !== null) {
+        await this.confirm(waiting.entry.runId, confirm);
+        return { runId: waiting.entry.runId };
+      }
+    }
+    const known = this.options.known();
+    const runId = randomUUID();
+    const screen = this.options.screen();
+    const entry: CommandEntry = {
+      runId,
+      applicationId: screen.applicationId,
+      text: redactInput(text, known).text.slice(0, 4_000),
+      status: 'running',
+      readBack: null,
+      reply: null,
+      result: null,
+      at: (this.options.now ?? Date.now)(),
+    };
+    // One request at a time: the command lane runs one.
+    if (this.running()) {
+      this.show({ ...entry, status: 'done', result: 'failed', reply: reply('reply.busy') });
+      return { runId };
+    }
+    const context = this.contextFor(screen);
+    this.runs.set(runId, { entry, context });
+    this.show(entry);
+    try {
+      const targets = await this.options.targets();
+      const input: z.input<typeof graphContracts.command.input> = {
+        text,
+        inputKind: 'typed',
+        language: this.options.language(),
+        applicationId: screen.applicationId,
+        context,
+        known,
+      };
+      await this.options.call('harness:start', { runId, graph: 'command', input, targets });
+    } catch {
+      this.end(runId, { result: 'failed', reply: reply('reply.failed') }, null);
+    }
+    return { runId };
+  }
+
+  /** The yes or no to a command Alex read back. Anything else is ignored. */
+  async confirm(runId: string, confirm: boolean): Promise<void> {
+    const run = this.runs.get(runId);
+    if (run?.entry.status !== 'confirm') return;
+    this.update(runId, { status: 'running', readBack: null });
+    try {
+      const targets = await this.options.targets();
+      await this.options.call('harness:answer', {
+        runId,
+        graph: 'command',
+        targets,
+        answer: { confirm },
+      });
+    } catch {
+      // The command lane is busy or the worker is gone: it still waits for the answer.
+      this.update(runId, { status: 'confirm', readBack: run.entry.readBack });
+    }
+  }
+
+  /** Carries out a run's command with the context its request was made in. */
+  execute(runId: string, command: Command, held: Record<string, string>): Promise<ExecResult> {
+    const run = this.runs.get(runId);
+    if (!run) return Promise.resolve({ result: 'failed', reply: reply('reply.failed') });
+    return this.options.executor.execute(runId, command, { context: run.context, held });
+  }
+
+  hear(event: HarnessEvent): void {
+    if (event.type === 'harness:usage' || event.type === 'harness:progress') return;
+    const { runId } = event.payload;
+    if (!this.runs.has(runId)) return;
+    switch (event.type) {
+      case 'harness:interrupt': {
+        const question = graphContracts.command.question.safeParse(event.payload.question);
+        if (!question.success) {
+          this.cancel(runId);
+          return;
+        }
+        // One read-back waits at a time, so a typed yes can't mean two things.
+        for (const other of this.runs.values()) {
+          if (other.entry.runId !== runId && other.entry.status === 'confirm') {
+            this.cancel(other.entry.runId);
+          }
+        }
+        this.update(runId, { status: 'confirm', readBack: question.data.readBack });
+        return;
+      }
+      case 'harness:done': {
+        const done = graphContracts.command.result.safeParse(event.payload.result);
+        if (!done.success) {
+          this.end(runId, { result: 'failed', reply: reply('reply.failed') }, null);
+          return;
+        }
+        const { reply: said, result, command, documentVersionId } = done.data;
+        // Checked by the catalog's schema: the type is only wider.
+        const ran = (command ?? null) as Command | null;
+        this.end(runId, { result, reply: said }, ran, documentVersionId ?? null);
+        return;
+      }
+      case 'harness:error':
+        this.end(runId, { result: 'failed', reply: reply('reply.failed') }, null);
+        return;
+      case 'harness:cancelled':
+        this.end(runId, { result: 'cancelled', reply: reply('reply.cancelled') }, null);
+        return;
+    }
+  }
+
+  /** A restarted worker lost the run it was on: it goes on from its checkpoint. */
+  async workerStarted(): Promise<void> {
+    for (const { entry } of [...this.runs.values()]) {
+      if (entry.status !== 'running') continue;
+      try {
+        const targets = await this.options.targets();
+        await this.options.call('harness:resume', {
+          runId: entry.runId,
+          graph: 'command',
+          targets,
+        });
+      } catch {
+        this.end(entry.runId, { result: 'failed', reply: reply('reply.failed') }, null);
+      }
+    }
+  }
+
+  private cancel(runId: string): void {
+    this.options.call('harness:cancel', { runId }).catch(() => {});
+    this.end(runId, { result: 'cancelled', reply: reply('reply.cancelled') }, null);
+  }
+
+  private waiting(): Run | null {
+    return [...this.runs.values()].find(({ entry }) => entry.status === 'confirm') ?? null;
+  }
+
+  private running(): boolean {
+    return [...this.runs.values()].some(({ entry }) => entry.status === 'running');
+  }
+
+  private contextFor(screen: ScreenContext): CommandContext {
+    const { applicationId } = screen;
+    return {
+      screen: screen.screen,
+      applicationId,
+      pending: applicationId ? this.options.pending(applicationId) : null,
+      document: screen.document,
+      section: screen.section,
+      queuePaused: this.options.queuePaused(),
+      applications: this.options
+        .applications()
+        .slice(0, MAX_APPLICATIONS)
+        .map(({ id, company, title }) => ({
+          id,
+          company: company.slice(0, 200),
+          title: title.slice(0, 200),
+        })),
+    };
+  }
+
+  /** The run is over: logged (redacted), shown, and its progress and held values deleted. */
+  private end(
+    runId: string,
+    { result, reply: said }: { result: CommandEntry['result']; reply: Reply },
+    command: Command | null,
+    documentVersionId: string | null = null,
+  ): void {
+    const run = this.runs.get(runId);
+    if (!run) return;
+    this.runs.delete(runId);
+    this.options.executor.forget(runId);
+    this.options.call('harness:remove', { runId }).catch(() => {});
+    const { entry } = run;
+    // A request no command came of has nothing to log; the panel still shows the reply.
+    if (command && result && this.options.log) {
+      try {
+        this.options.log.add({
+          applicationId: entry.applicationId,
+          threadId: runId,
+          inputKind: 'typed',
+          transcriptRedacted: entry.text,
+          command,
+          result,
+          documentVersionId,
+          costUsd: this.options.costOf(runId),
+        });
+      } catch {
+        // The application may be gone. The panel still shows what happened.
+      }
+    }
+    this.update(runId, { status: 'done', readBack: null, reply: said, result });
+  }
+
+  private update(runId: string, patch: Partial<CommandEntry>): void {
+    const at = this.entries.findIndex((entry) => entry.runId === runId);
+    const current = at === -1 ? this.runs.get(runId)?.entry : this.entries[at];
+    if (!current) return;
+    const next = { ...current, ...patch };
+    const run = this.runs.get(runId);
+    if (run) run.entry = next;
+    if (at === -1) this.show(next);
+    else {
+      this.entries[at] = next;
+      this.options.onChange(this.history());
+    }
+  }
+
+  private show(entry: CommandEntry): void {
+    this.entries = [...this.entries, entry].slice(-MAX_COMMAND_HISTORY);
+    this.options.onChange(this.history());
+  }
+}
+
+type In<C extends keyof typeof voiceIpc> = z.infer<(typeof voiceIpc)[C]['input']>;
+
+/** The IPC handlers: only the main window may send a request or answer a read-back. */
+export function commandHandlers(
+  service: Pick<CommandService, 'send' | 'confirm' | 'history'>,
+  isMainWindow: (event: IpcMainInvokeEvent) => boolean,
+) {
+  const check = (event: IpcMainInvokeEvent) => {
+    if (!isMainWindow(event)) throw new RpcError('forbidden');
+  };
+  return {
+    send: async ({ text }: In<'commands:send'>, event: IpcMainInvokeEvent) => {
+      check(event);
+      return service.send(text);
+    },
+    confirm: async ({ runId, confirm }: In<'commands:confirm'>, event: IpcMainInvokeEvent) => {
+      check(event);
+      await service.confirm(runId, confirm);
+    },
+    list: () => service.history(),
+  };
+}

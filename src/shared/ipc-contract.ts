@@ -38,6 +38,7 @@ import { applyAnswerSchema } from './apply';
 import { documentEditSchema, documentPathSchema } from './document-edits';
 import { runIdSchema, runViewSchema } from './harness';
 import { queueBatchSchema, queueViewSchema } from './queue';
+import { screenNameSchema } from './screen-context';
 import { voiceEvents, voiceIpc } from './voice-ipc';
 import { LANGUAGE_CODES, PSEUDO_RTL } from './languages';
 import { LOCAL_SERVER_KINDS } from './local-server';
@@ -448,8 +449,11 @@ export const ipcEvents = {
   'documents:changed': z.strictObject({ id: applicationIdSchema }),
   'queue:changed': queueViewSchema,
   'updates:changed': updateStatusSchema,
-  /** Main asks the interface to show a screen, as when the user clicks a notification. */
-  'app:open': z.object({ screen: z.enum(['jobs']) }),
+  /**
+   * Main asks the interface to show a screen, as when the user clicks a notification or asks Alex
+   * to open one. `application`: the application to open on the Jobs screen.
+   */
+  'app:open': z.object({ screen: screenNameSchema, application: z.uuid().optional() }),
   /** `fraction` is null while the size isn't known. */
   'models:downloadProgress': z.object({ model: z.string(), fraction: z.number().nullable() }),
 };

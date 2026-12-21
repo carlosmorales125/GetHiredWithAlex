@@ -1,0 +1,389 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import type { IpcMainInvokeEvent } from 'electron';
+import type { HarnessEvent } from '@shared/harness';
+import type { PendingInterrupt } from '@shared/interrupts';
+import { RpcError } from '@shared/rpc';
+import type { ScreenContext } from '@shared/screen-context';
+import type { ExecResult } from '@shared/replies';
+import { commandEntrySchema } from '@shared/voice-ipc';
+import type { CommandExecutor } from '../../src/main/services/command-executor';
+import {
+  commandHandlers,
+  CommandService,
+  type CommandServiceOptions,
+} from '../../src/main/services/command-service';
+
+const APP = '11111111-1111-4111-8111-111111111111';
+const PHONE = '555 0101';
+const EMAIL = 'ana@example.com';
+
+const pending: PendingInterrupt = {
+  applicationId: APP,
+  graph: 'application',
+  kind: 'fit_check',
+  key: 'key-1',
+  options: [{ id: 'decline', label: 'interrupts.fit_check.decline' }],
+  question: { kind: 'fit_check', fits: [] },
+};
+
+let calls: [string, Record<string, unknown>][];
+let changes: unknown[];
+let logged: unknown[];
+let service: CommandService;
+let screen: ScreenContext;
+let execute: ReturnType<typeof vi.fn<CommandExecutor['execute']>>;
+let forget: ReturnType<typeof vi.fn<CommandExecutor['forget']>>;
+let fail: Set<string>;
+
+function create(more: Partial<CommandServiceOptions> = {}) {
+  return new CommandService({
+    call: ((method: string, input: Record<string, unknown>) => {
+      calls.push([method, input]);
+      if (fail.has(method)) return Promise.reject(new Error('busy'));
+      return Promise.resolve(undefined);
+    }) as CommandServiceOptions['call'],
+    targets: () => Promise.resolve({}),
+    screen: () => screen,
+    pending: (id) => (id === APP ? pending : null),
+    queuePaused: () => true,
+    applications: () =>
+      Array.from({ length: 30 }, (_, i) => ({
+        id: `${String(i).padStart(8, '0')}-0000-4000-8000-000000000000`,
+        company: `Company ${i}`,
+        title: 'Nurse',
+      })),
+    known: () => [{ key: 'email.primary', value: EMAIL }],
+    language: () => 'en',
+    executor: { execute, forget },
+    log: {
+      add: (entry) => {
+        logged.push(entry);
+        return 'log-1';
+      },
+    },
+    costOf: () => 0.002,
+    onChange: (history) => changes.push(history),
+    now: () => 1000,
+    ...more,
+  });
+}
+
+beforeEach(() => {
+  calls = [];
+  changes = [];
+  logged = [];
+  fail = new Set();
+  screen = {
+    screen: 'jobs',
+    applicationId: APP,
+    document: 'resume',
+    section: 'summary',
+    selected: ['x'],
+  };
+  execute = vi.fn<CommandExecutor['execute']>(() =>
+    Promise.resolve<ExecResult>({ result: 'done' }),
+  );
+  forget = vi.fn<CommandExecutor['forget']>();
+  service = create();
+});
+
+afterEach(() => vi.restoreAllMocks());
+
+const hear = (type: HarnessEvent['type'], payload: object) =>
+  service.hear({ type, payload } as HarnessEvent);
+const starts = () => calls.filter(([method]) => method === 'harness:start');
+
+describe('the command service', () => {
+  it('starts a command run with the context main knows', async () => {
+    const { runId } = await service.send('  pause the queue  ');
+    const [start] = starts();
+    expect(start).toBeDefined();
+    const sent = start![1] as {
+      runId: string;
+      graph: string;
+      input: { context: Record<string, unknown>; [key: string]: unknown };
+    };
+    expect(sent.runId).toBe(runId);
+    expect(sent.graph).toBe('command');
+    expect(sent.input).toMatchObject({
+      text: 'pause the queue',
+      inputKind: 'typed',
+      language: 'en',
+      applicationId: APP,
+      known: [{ key: 'email.primary', value: EMAIL }],
+    });
+    expect(sent.input.context).toMatchObject({
+      screen: 'jobs',
+      applicationId: APP,
+      document: 'resume',
+      section: 'summary',
+      queuePaused: true,
+      pending,
+    });
+    // Ids and job names only, at most 25.
+    expect(sent.input.context.applications).toHaveLength(25);
+    expect(sent.input.context).not.toHaveProperty('selected');
+  });
+
+  it('shows the request redacted, never what was typed', async () => {
+    await service.send(`my phone is ${PHONE} and mail ${EMAIL}`);
+    const [entry] = service.history();
+    expect(entry).toMatchObject({
+      text: 'my phone is {{dictated.1}} and mail {{email.primary}}',
+      status: 'running',
+      applicationId: APP,
+      at: 1000,
+    });
+    expect(JSON.stringify(changes)).not.toContain(PHONE);
+    expect(JSON.stringify(changes)).not.toContain(EMAIL);
+    for (const history of changes) commandEntrySchema.array().parse(history);
+  });
+
+  it('logs a finished command redacted, with its cost, and never a dictated value', async () => {
+    const spies = (['log', 'warn', 'error', 'info', 'debug'] as const).map((level) =>
+      vi.spyOn(console, level).mockImplementation(() => {}),
+    );
+    const { runId } = await service.send(`use ${PHONE} as my phone`);
+    // Main carries it out with the held value; the result holds none.
+    await service.execute(
+      runId,
+      { name: 'provide_value', args: { value: '{{dictated.1}}' } },
+      { '{{dictated.1}}': PHONE },
+    );
+    hear('harness:done', {
+      runId,
+      result: {
+        reply: { key: 'reply.value.given', params: {} },
+        result: 'done',
+        command: { name: 'provide_value', args: { value: '{{dictated.1}}' } },
+        documentVersionId: null,
+      },
+    });
+    expect(logged).toEqual([
+      {
+        applicationId: APP,
+        threadId: runId,
+        inputKind: 'typed',
+        transcriptRedacted: 'use {{dictated.1}} as my phone',
+        command: { name: 'provide_value', args: { value: '{{dictated.1}}' } },
+        result: 'done',
+        documentVersionId: null,
+        costUsd: 0.002,
+      },
+    ]);
+    expect(service.history()[0]).toMatchObject({
+      status: 'done',
+      result: 'done',
+      reply: { key: 'reply.value.given', params: {} },
+    });
+    expect(JSON.stringify(logged)).not.toContain(PHONE);
+    expect(JSON.stringify(changes)).not.toContain(PHONE);
+    for (const spy of spies) expect(JSON.stringify(spy.mock.calls)).not.toContain(PHONE);
+    // Its progress and held values go, and main forgets the result.
+    expect(calls).toContainEqual(['harness:remove', { runId }]);
+    expect(forget).toHaveBeenCalledWith(runId);
+  });
+
+  it('hands main the context the request was made in, and the held values', async () => {
+    const { runId } = await service.send('no');
+    const command = { name: 'answer_pending' as const, args: { optionId: 'decline' } };
+    await service.execute(runId, command, {});
+    expect(execute).toHaveBeenCalledTimes(1);
+    const [calledRun, calledCommand, given] = execute.mock.calls[0]!;
+    expect([calledRun, calledCommand]).toEqual([runId, command]);
+    expect(given.held).toEqual({});
+    expect(given.context).toMatchObject({ pending, applicationId: APP });
+  });
+
+  it('carries out nothing for a run it did not start', async () => {
+    const done = await service.execute(
+      '99999999-9999-4999-8999-999999999999',
+      { name: 'pause_queue', args: {} },
+      {},
+    );
+    expect(execute).not.toHaveBeenCalled();
+    expect(done.result).toBe('failed');
+  });
+
+  it('waits for a yes, then answers the run', async () => {
+    const { runId } = await service.send('approve');
+    const readBack = { key: 'readBack.approve', params: {} };
+    hear('harness:interrupt', { runId, question: { kind: 'confirm_command', readBack } });
+    expect(service.history()[0]).toMatchObject({ status: 'confirm', readBack });
+
+    await service.confirm(runId, true);
+    expect(calls).toContainEqual([
+      'harness:answer',
+      { runId, graph: 'command', targets: {}, answer: { confirm: true } },
+    ]);
+    expect(service.history()[0]?.status).toBe('running');
+  });
+
+  it('takes a typed yes or no as the answer to the waiting read-back', async () => {
+    const { runId } = await service.send('approve');
+    hear('harness:interrupt', {
+      runId,
+      question: { kind: 'confirm_command', readBack: { key: 'readBack.approve', params: {} } },
+    });
+    const again = await service.send('No.');
+    expect(again.runId).toBe(runId);
+    expect(starts()).toHaveLength(1);
+    expect(calls).toContainEqual([
+      'harness:answer',
+      { runId, graph: 'command', targets: {}, answer: { confirm: false } },
+    ]);
+  });
+
+  it('keeps one read-back waiting: a newer one cancels the older', async () => {
+    const readBack = { key: 'readBack.approve', params: {} };
+    const first = (await service.send('approve')).runId;
+    hear('harness:interrupt', { runId: first, question: { kind: 'confirm_command', readBack } });
+    const second = (await service.send('approve it')).runId;
+    hear('harness:interrupt', { runId: second, question: { kind: 'confirm_command', readBack } });
+    expect(calls).toContainEqual(['harness:cancel', { runId: first }]);
+    expect(service.history().find((e) => e.runId === first)).toMatchObject({
+      status: 'done',
+      result: 'cancelled',
+      reply: { key: 'reply.cancelled', params: {} },
+    });
+    expect(service.keep()).toEqual([second]);
+  });
+
+  it('answers nothing for a run that waits for no yes', async () => {
+    const { runId } = await service.send('pause');
+    await service.confirm(runId, true);
+    expect(calls.filter(([method]) => method === 'harness:answer')).toEqual([]);
+  });
+
+  it('takes one request at a time', async () => {
+    await service.send('pause');
+    const busy = await service.send('resume');
+    expect(starts()).toHaveLength(1);
+    expect(service.history().find((e) => e.runId === busy.runId)).toMatchObject({
+      status: 'done',
+      result: 'failed',
+      reply: { key: 'reply.busy', params: {} },
+    });
+  });
+
+  it('says it failed when the worker refuses the run', async () => {
+    fail.add('harness:start');
+    const { runId } = await service.send('pause');
+    expect(service.history().find((e) => e.runId === runId)).toMatchObject({
+      status: 'done',
+      result: 'failed',
+      reply: { key: 'reply.failed', params: {} },
+    });
+    // The next request can run.
+    fail.clear();
+    await service.send('resume');
+    expect(starts()).toHaveLength(2);
+  });
+
+  it('ends a run that failed in the worker with a reply, and cleans it up', async () => {
+    const { runId } = await service.send('pause');
+    hear('harness:error', { runId, error: 'unknown' });
+    expect(service.history()[0]).toMatchObject({
+      status: 'done',
+      result: 'failed',
+      reply: { key: 'reply.failed', params: {} },
+    });
+    expect(calls).toContainEqual(['harness:remove', { runId }]);
+    expect(service.keep()).toEqual([]);
+  });
+
+  it('keeps the runs that are not over from a prune', async () => {
+    const waiting = (await service.send('approve')).runId;
+    hear('harness:interrupt', {
+      runId: waiting,
+      question: { kind: 'confirm_command', readBack: { key: 'readBack.approve', params: {} } },
+    });
+    const running = (await service.send('pause')).runId;
+    expect(service.keep().sort()).toEqual([waiting, running].sort());
+    hear('harness:done', {
+      runId: running,
+      result: { reply: { key: 'reply.done', params: {} }, result: 'done', command: null },
+    });
+    expect(service.keep()).toEqual([waiting]);
+  });
+
+  it('resumes a run the worker lost in a restart', async () => {
+    const { runId } = await service.send('pause');
+    await service.workerStarted();
+    expect(calls).toContainEqual(['harness:resume', { runId, graph: 'command', targets: {} }]);
+  });
+
+  it('ignores events of runs it does not know', () => {
+    hear('harness:done', {
+      runId: '99999999-9999-4999-8999-999999999999',
+      result: { reply: { key: 'reply.done', params: {} }, result: 'done' },
+    });
+    expect(changes).toEqual([]);
+    expect(logged).toEqual([]);
+  });
+
+  it('logs nothing when no command was understood, and still shows the reply', async () => {
+    const { runId } = await service.send('blah');
+    hear('harness:done', {
+      runId,
+      result: { reply: { key: 'reply.noModel', params: {} }, result: 'failed', command: null },
+    });
+    expect(logged).toEqual([]);
+    expect(service.history()[0]?.reply?.key).toBe('reply.noModel');
+  });
+
+  it('keeps a short history, newest last', async () => {
+    for (let i = 0; i < 60; i++) {
+      const { runId } = await service.send(`pause ${i}`);
+      hear('harness:done', {
+        runId,
+        result: { reply: { key: 'reply.done', params: {} }, result: 'done', command: null },
+      });
+    }
+    const history = service.history();
+    expect(history).toHaveLength(50);
+    expect(history.at(-1)?.text).toBe('pause 59');
+  });
+
+  it('keeps going when the log cannot be written', async () => {
+    service = create({
+      log: {
+        add: () => {
+          throw new Error('foreign key');
+        },
+      },
+    });
+    const { runId } = await service.send('pause');
+    hear('harness:done', {
+      runId,
+      result: {
+        reply: { key: 'reply.queue.paused', params: {} },
+        result: 'done',
+        command: { name: 'pause_queue', args: {} },
+      },
+    });
+    expect(service.history()[0]?.status).toBe('done');
+  });
+});
+
+describe('the command handlers', () => {
+  const event = {} as IpcMainInvokeEvent;
+
+  it('take requests from the main window only', async () => {
+    const handlers = commandHandlers(service, () => false);
+    await expect(handlers.send({ text: 'pause' }, event)).rejects.toEqual(
+      new RpcError('forbidden'),
+    );
+    await expect(handlers.confirm({ runId: APP, confirm: true }, event)).rejects.toEqual(
+      new RpcError('forbidden'),
+    );
+    expect(calls).toEqual([]);
+  });
+
+  it('start a run for the main window and list the history', async () => {
+    const handlers = commandHandlers(service, () => true);
+    const { runId } = await handlers.send({ text: 'pause' }, event);
+    expect(starts()).toHaveLength(1);
+    expect(handlers.list()[0]?.runId).toBe(runId);
+  });
+});

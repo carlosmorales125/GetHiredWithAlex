@@ -10,6 +10,7 @@ import type { LocalModels } from '../services/local-models';
 import type { ModelService } from '../services/model-service';
 import type { OpenRouterService } from '../services/openrouter-service';
 import type { ApplicationService } from '../services/application-service';
+import type { DocumentEditService } from '../services/document-edit-service';
 import type { ApplyService } from '../services/apply-service';
 import type { JobService } from '../services/job-service';
 import type { QueueService } from '../services/queue-service';
@@ -47,6 +48,7 @@ export function registerHandlers(
     answers: AnswerBankService;
     jobs: JobService;
     applications: ApplicationService;
+    documentEdits: DocumentEditService;
     apply: ApplyService;
     queue: QueueService;
     voice: VoiceModeService;
@@ -233,6 +235,11 @@ export function registerHandlers(
   handle('applications:saveDocuments', ({ id, ...documents }) =>
     applications.saveDocuments(id, documents),
   );
+  handle('documents:edit', ({ id, kind, edits, cause }) =>
+    services.documentEdits.edit(id, kind, edits, cause),
+  );
+  handle('documents:undo', ({ id, kind }) => services.documentEdits.undo(id, kind));
+  handle('documents:redo', ({ id, kind }) => services.documentEdits.redo(id, kind));
   handle('resumes:list', () => resumes.list());
   handle('resumes:get', (id) => resumes.get(id));
   handle('resumes:import', (file) => resumes.import(file));

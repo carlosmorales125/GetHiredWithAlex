@@ -1,0 +1,292 @@
+import { mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import type { Letter, ResumeForRun, TailoredResume } from '@shared/application';
+import { emptyJob, type Job } from '@shared/job';
+import { emptyResume } from '@shared/resume';
+import { openDatabase, type AlexDatabase } from '../../src/main/db';
+import { documents, jobs } from '../../src/main/db/schema';
+import { ApplicationService } from '../../src/main/services/application-service';
+import { DocumentEditService } from '../../src/main/services/document-edit-service';
+import type { RunService } from '../../src/main/services/run-service';
+
+const job: Job = { ...emptyJob(), title: 'Night Nurse', company: 'Peachtree', language: 'en' };
+const BASE_ID = '11111111-1111-4111-8111-111111111111';
+const baseResume = (): TailoredResume => {
+  const { basics, ...sections } = emptyResume();
+  return { ...sections, label: basics.label, summary: 'Nurse with ten years on night shifts.' };
+};
+const base: ResumeForRun = { id: BASE_ID, name: 'Nurse', resume: baseResume() };
+const letter: Letter = {
+  greeting: 'Dear hiring team,',
+  paragraphs: ['I care for patients at night.', 'I would like to join Peachtree.'],
+  closing: 'Sincerely,',
+};
+
+let folder: string;
+let database: AlexDatabase;
+let applications: ApplicationService;
+let service: DocumentEditService;
+let runViews: unknown[];
+let exports: string[];
+let changed: string[];
+let id: string;
+
+const say = (text: string) => ({
+  op: 'replace_text' as const,
+  path: { section: 'summary' as const },
+  text,
+});
+
+function insert(
+  kind: 'resume' | 'letter',
+  version: number,
+  author: 'alex' | 'you',
+  content: unknown,
+) {
+  database.db
+    .insert(documents)
+    .values({
+      id: crypto.randomUUID(),
+      applicationId: id,
+      kind,
+      version,
+      author,
+      round: null,
+      contentJson: JSON.stringify(content),
+      problemsJson: '[]',
+      createdAt: Date.now(),
+    })
+    .run();
+}
+const setStatus = (status: string) =>
+  database.client.prepare('update applications set status = ? where id = ?').run(status, id);
+const rows = (kind: 'resume' | 'letter') =>
+  applications.documents(id).filter((version) => version.kind === kind);
+const summaryOf = () => (rows('resume').at(-1)!.content as TailoredResume).summary;
+
+beforeEach(() => {
+  folder = mkdtempSync(join(tmpdir(), 'alex edits '));
+  database = openDatabase({
+    file: join(folder, 'alex.db'),
+    migrationsFolder: 'src/main/db/migrations',
+  });
+  runViews = [];
+  exports = [];
+  changed = [];
+  const runs = { list: () => runViews, busy: false } as unknown as RunService;
+  const jobId = crypto.randomUUID();
+  database.db
+    .insert(jobs)
+    .values({
+      id: jobId,
+      url: null,
+      pageJson: null,
+      structuredJson: JSON.stringify(job),
+      problem: null,
+      runId: null,
+      createdAt: 1,
+      updatedAt: 1,
+    })
+    .run();
+  applications = new ApplicationService({
+    database,
+    runs,
+    job: () => job,
+    resumes: () => [base],
+    languageFor: () => 'en',
+    exportDocuments: (application) => {
+      exports.push(application.id);
+      return Promise.resolve({ folder: '/docs', files: [] });
+    },
+    onChange: () => {},
+  });
+  const result = applications.create(jobId);
+  if (!result.ok) throw new Error(result.problem);
+  id = result.id;
+  database.client
+    .prepare("update applications set status = 'documents_ready', resume_id = ? where id = ?")
+    .run(BASE_ID, id);
+  insert('resume', 1, 'alex', base.resume);
+  insert('letter', 1, 'alex', letter);
+  service = new DocumentEditService({
+    database,
+    applications,
+    runs,
+    job: () => job,
+    resumes: () => [base],
+    letterSamples: () => [],
+    onChange: (changedId) => changed.push(changedId),
+  });
+});
+afterEach(() => {
+  database.close();
+  rmSync(folder, { recursive: true, force: true });
+});
+
+describe('editing', () => {
+  it('saves a new version with its cause and reports the change', () => {
+    const result = service.edit(id, 'resume', [say('Nurse who works nights.')], 'user asked');
+    expect(result).toMatchObject({ ok: true, version: 2 });
+    if (!result.ok) return;
+    expect(result.changes).toHaveLength(1);
+    expect(result.changes[0]).toMatchObject({ change: 'changed', path: { section: 'summary' } });
+    const saved = rows('resume').at(-1)!;
+    expect(saved).toMatchObject({ version: 2, author: 'alex', cause: 'user asked' });
+    expect(summaryOf()).toBe('Nurse who works nights.');
+    expect(changed).toEqual([id]);
+  });
+
+  it('keeps at most 500 characters of the cause', () => {
+    service.edit(id, 'resume', [say('Nurse who works nights.')], 'x'.repeat(900));
+    expect(rows('resume').at(-1)!.cause).toHaveLength(500);
+  });
+
+  it('refuses an edit the checks can not confirm, and saves nothing', () => {
+    const result = service.edit(
+      id,
+      'resume',
+      [say('Nurse. Director of nursing at Zorblax Industries for 12 years.')],
+      'c',
+    );
+    expect(result).toMatchObject({ ok: false, reason: 'untrue' });
+    expect(result.ok ? [] : result.problems).not.toHaveLength(0);
+    expect(rows('resume')).toHaveLength(1);
+    expect(changed).toEqual([]);
+  });
+
+  it('keeps what the user said, with its problems', () => {
+    const result = service.edit(
+      id,
+      'resume',
+      [{ ...say('Nurse. Director of nursing at Zorblax Industries.'), userStated: true }],
+      'c',
+    );
+    expect(result).toMatchObject({ ok: true, version: 2 });
+    expect(rows('resume').at(-1)!.problems.length).toBeGreaterThan(0);
+  });
+
+  it('does not let a stated edit carry another change that is not true', () => {
+    const result = service.edit(
+      id,
+      'letter',
+      [
+        {
+          ...say('x'),
+          path: { section: 'letter', item: 0 },
+          text: 'I worked at Zorblax Industries.',
+        },
+      ],
+      'c',
+    );
+    expect(result).toMatchObject({ ok: false, reason: 'untrue' });
+  });
+
+  it('refuses edits that name nothing, or leave a bullet empty', () => {
+    expect(service.edit(id, 'resume', [say('')], 'c')).toMatchObject({
+      ok: false,
+      reason: 'bad_edit',
+    });
+    expect(
+      service.edit(
+        id,
+        'resume',
+        [{ ...say('x'), path: { section: 'work', item: 9, line: 0 } }],
+        'c',
+      ),
+    ).toMatchObject({ ok: false, reason: 'bad_edit' });
+    expect(rows('resume')).toHaveLength(1);
+  });
+
+  it('is busy while Alex works, and open while the run waits at the review', () => {
+    setStatus('working');
+    expect(service.edit(id, 'resume', [say('Nurse who works nights.')], 'c')).toEqual({
+      ok: false,
+      reason: 'busy',
+    });
+    expect(service.undo(id, 'resume')).toEqual({ ok: false, reason: 'busy' });
+    runViews = [
+      {
+        id,
+        status: 'question',
+        question: {
+          kind: 'review_documents',
+          round: 0,
+          resumeId: BASE_ID,
+          language: 'en',
+          resume: base.resume,
+          letter,
+          changes: [],
+          gaps: [],
+          resumeProblems: [],
+          letterProblems: [],
+        },
+      },
+    ];
+    expect(service.edit(id, 'resume', [say('Nurse who works nights.')], 'c')).toMatchObject({
+      ok: true,
+    });
+    expect(exports).toEqual([]);
+  });
+
+  it('has nothing to edit before documents exist', () => {
+    database.client.prepare('delete from documents').run();
+    expect(service.edit(id, 'resume', [say('Nurse.')], 'c')).toEqual({
+      ok: false,
+      reason: 'no_document',
+    });
+  });
+
+  it('writes the files again once, for approved documents', async () => {
+    service.edit(id, 'resume', [say('Nurse who works nights.')], 'c');
+    await vi.waitFor(() => expect(exports).toEqual([id]));
+  });
+});
+
+describe('undo and redo', () => {
+  it('takes an edit back and brings it again', () => {
+    const before = rows('resume').at(-1)!.content;
+    service.edit(id, 'resume', [say('Nurse who works nights.')], 'c');
+    const undone = service.undo(id, 'resume');
+    expect(undone).toMatchObject({ ok: true, version: 1 });
+    expect(rows('resume').at(-1)!.content).toStrictEqual(before);
+    expect(service.redo(id, 'resume')).toMatchObject({ ok: true, version: 2 });
+    expect(summaryOf()).toBe('Nurse who works nights.');
+    expect(changed).toHaveLength(3);
+  });
+
+  it('never returns undone rows, and exports the version left', async () => {
+    service.edit(id, 'resume', [say('Nurse who works nights.')], 'c');
+    service.undo(id, 'resume');
+    expect(rows('resume')).toHaveLength(1);
+    await vi.waitFor(() => expect(exports).toHaveLength(2));
+  });
+
+  it('does not undo the typed versions or Alex review versions', () => {
+    service.edit(id, 'resume', [say('Nurse who works nights.')], 'c');
+    insert('resume', 3, 'you', { ...base.resume, summary: 'My own words.' });
+    expect(service.undo(id, 'resume')).toEqual({ ok: false, reason: 'nothing' });
+    expect(summaryOf()).toBe('My own words.');
+    database.client.prepare('delete from documents where cause is not null').run();
+    database.client.prepare('delete from documents where author = ?').run('you');
+    expect(service.undo(id, 'resume')).toEqual({ ok: false, reason: 'nothing' });
+    expect(rows('resume')).toHaveLength(1);
+  });
+
+  it('has no redo after a new edit', () => {
+    service.edit(id, 'resume', [say('Nurse who works nights.')], 'c');
+    service.undo(id, 'resume');
+    service.edit(id, 'resume', [say('Nurse on the night shift.')], 'c');
+    expect(service.redo(id, 'resume')).toEqual({ ok: false, reason: 'nothing' });
+    expect(rows('resume').map(({ version }) => version)).toEqual([1, 2]);
+    expect(
+      database.client.prepare('select count(*) as n from documents where undone = 1').get(),
+    ).toEqual({ n: 0 });
+  });
+
+  it('keeps the two documents apart', () => {
+    service.edit(id, 'resume', [say('Nurse who works nights.')], 'c');
+    expect(service.undo(id, 'letter')).toEqual({ ok: false, reason: 'nothing' });
+  });
+});

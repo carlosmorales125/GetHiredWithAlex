@@ -34,6 +34,7 @@ import { ModelService } from './services/model-service';
 import { OpenRouterService } from './services/openrouter-service';
 import { PageReader } from './jobs/page-reader';
 import { ApplyService } from './services/apply-service';
+import { DocumentEditService } from './services/document-edit-service';
 import { ApplicationService } from './services/application-service';
 import { ResumeService } from './services/resume-service';
 import type { Settings } from '@shared/settings';
@@ -399,6 +400,15 @@ async function start(environment: Environment): Promise<void> {
       sendQueue();
     },
   });
+  const documentEdits = new DocumentEditService({
+    database,
+    applications,
+    runs,
+    job: (id) => jobs.get(id)?.job ?? null,
+    resumes: () => resumes.forRun(),
+    letterSamples: () => letters.forApplication().letterSamples,
+    onChange: (id) => send('documents:changed', { id }),
+  });
   const apply: ApplyService = new ApplyService({
     database,
     runs,
@@ -600,6 +610,7 @@ async function start(environment: Environment): Promise<void> {
     answers,
     jobs,
     applications,
+    documentEdits,
     apply,
     queue,
     voice,

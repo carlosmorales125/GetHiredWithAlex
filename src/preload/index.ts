@@ -96,6 +96,12 @@ const api = {
       invoke('applications:saveDocuments', input),
     onChanged: subscribe('applications:changed'),
   },
+  documents: {
+    edit: (input: IpcInput<'documents:edit'>) => invoke('documents:edit', input),
+    undo: (input: IpcInput<'documents:undo'>) => invoke('documents:undo', input),
+    redo: (input: IpcInput<'documents:redo'>) => invoke('documents:redo', input),
+    onChanged: subscribe('documents:changed'),
+  },
   apply: {
     start: (id: string) => invoke('apply:start', id),
     answer: (input: IpcInput<'apply:answer'>) => invoke('apply:answer', input),

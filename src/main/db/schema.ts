@@ -137,6 +137,10 @@ export const documents = sqliteTable('documents', {
   contentJson: text('content_json').notNull(),
   /** What the checks couldn't confirm in it. */
   problemsJson: text('problems_json').notNull().default('[]'),
+  /** For versions the edit service wrote: why, as the caller said it. Null for every other. */
+  cause: text('cause'),
+  /** Taken back with Undo; it stays until a new version replaces it, so Redo can bring it back. */
+  undone: integer('undone').notNull().default(0),
   createdAt: integer('created_at').notNull(),
 });
 

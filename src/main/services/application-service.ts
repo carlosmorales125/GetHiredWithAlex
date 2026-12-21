@@ -371,7 +371,7 @@ export class ApplicationService {
       this.options.database?.db
         .select()
         .from(documents)
-        .where(eq(documents.applicationId, id))
+        .where(and(eq(documents.applicationId, id), eq(documents.undone, 0)))
         .orderBy(sql`rowid`)
         .all() ?? [];
     return rows.flatMap((row) => {
@@ -382,6 +382,7 @@ export class ApplicationService {
         author: row.author,
         content: parseOr(z.unknown(), row.contentJson, null),
         problems: parseOr(z.array(claimSchema), row.problemsJson, []),
+        cause: row.cause,
         createdAt: row.createdAt,
       });
       return parsed.success ? [parsed.data] : [];
@@ -510,6 +511,13 @@ export class ApplicationService {
       .where(and(eq(documents.applicationId, id), eq(documents.kind, kind)))
       .all();
     if (round !== null && seen.some((row) => row.round === round)) return;
+    // No Redo after a new version.
+    database.db
+      .delete(documents)
+      .where(
+        and(eq(documents.applicationId, id), eq(documents.kind, kind), eq(documents.undone, 1)),
+      )
+      .run();
     database.db
       .insert(documents)
       .values({

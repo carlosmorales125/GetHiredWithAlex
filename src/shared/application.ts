@@ -352,6 +352,8 @@ export const documentVersionSchema = z
       version: z.number(),
       author: z.enum(['alex', 'you']),
       problems: z.array(claimSchema),
+      /** Why the edit service made it; null for versions of the user and of Alex's review. */
+      cause: z.string().nullable(),
       createdAt: z.number(),
     }),
   );

@@ -25,6 +25,7 @@ import {
   applicationAnswerSchema,
   applicationIdSchema,
   applicationSummarySchema,
+  claimSchema,
   FILE_KINDS,
   NOTES_MAX,
   userStatusSchema,
@@ -34,6 +35,7 @@ import {
   tailoredResumeSchema,
 } from './application';
 import { applyAnswerSchema } from './apply';
+import { documentEditSchema, documentPathSchema } from './document-edits';
 import { runIdSchema, runViewSchema } from './harness';
 import { queueBatchSchema, queueViewSchema } from './queue';
 import { voiceEvents, voiceIpc } from './voice-ipc';
@@ -105,6 +107,20 @@ export type ExternalLink = z.infer<typeof externalLinkSchema>;
 const modelNameSchema = z.string().min(1).max(300);
 
 /** Every request the renderer can make. Handlers are in src/main/ipc/. */
+const documentKindSchema = z.enum(['resume', 'letter']);
+const documentChangesSchema = z.array(
+  z.object({
+    path: documentPathSchema,
+    change: z.enum(['changed', 'added', 'removed', 'moved']),
+    before: z.string().nullable(),
+    after: z.string().nullable(),
+  }),
+);
+const documentUndoSchema = z.discriminatedUnion('ok', [
+  z.object({ ok: z.literal(true), version: z.number(), changes: documentChangesSchema }),
+  z.object({ ok: z.literal(false), reason: z.enum(['busy', 'nothing']) }),
+]);
+
 export const ipcContract = {
   ...voiceIpc,
   'app:info': { input: z.void(), output: appInfoSchema },
@@ -374,6 +390,36 @@ export const ipcContract = {
     }),
     output: z.void(),
   },
+  /** An edit to one document, checked against its sources and kept as a new version. */
+  'documents:edit': {
+    input: z.strictObject({
+      id: applicationIdSchema,
+      kind: documentKindSchema,
+      edits: z.array(documentEditSchema).min(1).max(50),
+      cause: z.string().max(5_000),
+    }),
+    output: z.discriminatedUnion('ok', [
+      z.object({
+        ok: z.literal(true),
+        version: z.number(),
+        changes: documentChangesSchema,
+        stated: z.array(documentPathSchema),
+      }),
+      z.object({
+        ok: z.literal(false),
+        reason: z.enum(['busy', 'no_document', 'bad_edit', 'untrue']),
+        problems: z.array(claimSchema).optional(),
+      }),
+    ]),
+  },
+  'documents:undo': {
+    input: z.strictObject({ id: applicationIdSchema, kind: documentKindSchema }),
+    output: documentUndoSchema,
+  },
+  'documents:redo': {
+    input: z.strictObject({ id: applicationIdSchema, kind: documentKindSchema }),
+    output: documentUndoSchema,
+  },
   'updates:status': { input: z.void(), output: updateStatusSchema },
   /** Looks for a new version now, whatever the automatic check is set to. */
   'updates:check': { input: z.void(), output: z.void() },
@@ -398,6 +444,8 @@ export const ipcEvents = {
   'answers:changed': z.array(savedAnswerSchema),
   'jobs:changed': z.array(jobSummarySchema),
   'applications:changed': z.array(applicationSummarySchema),
+  /** An application's documents got a version or lost one, by an edit, Undo or Redo. */
+  'documents:changed': z.strictObject({ id: applicationIdSchema }),
   'queue:changed': queueViewSchema,
   'updates:changed': updateStatusSchema,
   /** Main asks the interface to show a screen, as when the user clicks a notification. */

@@ -3,6 +3,7 @@ import {
   cpSync,
   existsSync,
   mkdtempSync,
+  readdirSync,
   readFileSync,
   rmSync,
   writeFileSync,
@@ -202,7 +203,10 @@ describe('the queue migration', () => {
     // A database from before the queue: every migration up to it.
     const before = join(dir, 'migrations before the queue');
     cpSync(migrationsFolder, before, { recursive: true });
-    rmSync(join(before, '0011_queue.sql'));
+    // Nor any later one.
+    for (const later of readdirSync(before).filter((name) => name >= '0011')) {
+      if (later.endsWith('.sql')) rmSync(join(before, later));
+    }
     const journal = join(before, 'meta/_journal.json');
     const entries = (JSON.parse(readFileSync(journal, 'utf8')) as { entries: { tag: string }[] })
       .entries;
@@ -211,7 +215,7 @@ describe('the queue migration', () => {
       JSON.stringify({
         version: '7',
         dialect: 'sqlite',
-        entries: entries.filter(({ tag }) => tag !== '0011_queue'),
+        entries: entries.filter(({ tag }) => tag < '0011'),
       }),
     );
     const file = join(dir, 'old.db');

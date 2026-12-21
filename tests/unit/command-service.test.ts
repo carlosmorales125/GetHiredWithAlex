@@ -18,6 +18,8 @@ const APP = '11111111-1111-4111-8111-111111111111';
 const PHONE = '555 0101';
 const EMAIL = 'ana@example.com';
 
+const APPROVE = { name: 'answer_pending', args: { optionId: 'approve' } } as const;
+
 const pending: PendingInterrupt = {
   applicationId: APP,
   graph: 'application',
@@ -192,6 +194,7 @@ describe('the command service', () => {
       runId,
       question: {
         kind: 'confirm_command',
+        command,
         readBack: { key: 'readBack.option', params: { kind: 'fit_check', option: 'decline' } },
       },
     });
@@ -217,7 +220,10 @@ describe('the command service', () => {
   it('waits for a yes, then answers the run', async () => {
     const { runId } = await service.send('approve');
     const readBack = { key: 'readBack.approve', params: {} };
-    hear('harness:interrupt', { runId, question: { kind: 'confirm_command', readBack } });
+    hear('harness:interrupt', {
+      runId,
+      question: { kind: 'confirm_command', command: APPROVE, readBack },
+    });
     expect(service.history()[0]).toMatchObject({ status: 'confirm', readBack });
 
     await service.confirm(runId, true);
@@ -232,7 +238,11 @@ describe('the command service', () => {
     const { runId } = await service.send('approve');
     hear('harness:interrupt', {
       runId,
-      question: { kind: 'confirm_command', readBack: { key: 'readBack.approve', params: {} } },
+      question: {
+        kind: 'confirm_command',
+        command: APPROVE,
+        readBack: { key: 'readBack.approve', params: {} },
+      },
     });
     const again = await service.send('No.');
     expect(again.runId).toBe(runId);
@@ -246,9 +256,15 @@ describe('the command service', () => {
   it('keeps one read-back waiting: a newer one cancels the older', async () => {
     const readBack = { key: 'readBack.approve', params: {} };
     const first = (await service.send('approve')).runId;
-    hear('harness:interrupt', { runId: first, question: { kind: 'confirm_command', readBack } });
+    hear('harness:interrupt', {
+      runId: first,
+      question: { kind: 'confirm_command', command: APPROVE, readBack },
+    });
     const second = (await service.send('approve it')).runId;
-    hear('harness:interrupt', { runId: second, question: { kind: 'confirm_command', readBack } });
+    hear('harness:interrupt', {
+      runId: second,
+      question: { kind: 'confirm_command', command: APPROVE, readBack },
+    });
     expect(calls).toContainEqual(['harness:cancel', { runId: first }]);
     expect(service.history().find((e) => e.runId === first)).toMatchObject({
       status: 'done',
@@ -261,7 +277,10 @@ describe('the command service', () => {
   it('keeps the read-back when the worker refuses the answer', async () => {
     const { runId } = await service.send('approve');
     const readBack = { key: 'readBack.approve', params: {} };
-    hear('harness:interrupt', { runId, question: { kind: 'confirm_command', readBack } });
+    hear('harness:interrupt', {
+      runId,
+      question: { kind: 'confirm_command', command: APPROVE, readBack },
+    });
     fail.add('harness:answer');
     await service.confirm(runId, true);
     expect(service.history()[0]).toMatchObject({ status: 'confirm', readBack });
@@ -295,11 +314,63 @@ describe('the command service', () => {
     // A no is no yes either.
     hear('harness:interrupt', {
       runId,
-      question: { kind: 'confirm_command', readBack: { key: 'readBack.option', params: {} } },
+      question: {
+        kind: 'confirm_command',
+        command: decline,
+        readBack: { key: 'readBack.option', params: {} },
+      },
     });
     await service.confirm(runId, false);
     expect((await service.execute(runId, decline, {})).result).toBe('refused');
     expect(execute).not.toHaveBeenCalled();
+  });
+
+  it('binds the yes to the command read back: another command after it runs nothing', async () => {
+    const { runId } = await service.send('decline');
+    const decline = { name: 'answer_pending' as const, args: { optionId: 'decline' } };
+    hear('harness:interrupt', {
+      runId,
+      question: {
+        kind: 'confirm_command',
+        command: decline,
+        readBack: { key: 'readBack.option', params: {} },
+      },
+    });
+    await service.confirm(runId, true);
+    const other = {
+      name: 'answer_pending' as const,
+      args: { optionId: 'decline', value: 'x' },
+    };
+    expect(await service.execute(runId, other, {})).toEqual({
+      result: 'refused',
+      reply: { key: 'reply.refuse.not_allowed', params: {} },
+    });
+    expect(execute).not.toHaveBeenCalled();
+  });
+
+  it('uses a yes once: the same run asking again gets the first result, nothing more', async () => {
+    const { runId } = await service.send('decline');
+    const decline = { name: 'answer_pending' as const, args: { optionId: 'decline' } };
+    hear('harness:interrupt', {
+      runId,
+      question: {
+        kind: 'confirm_command',
+        command: decline,
+        readBack: { key: 'readBack.option', params: {} },
+      },
+    });
+    await service.confirm(runId, true);
+    const first = await service.execute(runId, decline, {});
+    expect(first).toEqual({ result: 'done' });
+    // A resume after a crash asks again: the stored result, not a second action.
+    expect(await service.execute(runId, decline, {})).toEqual(first);
+    // The yes is used up: no other command runs on it.
+    const other = {
+      name: 'answer_pending' as const,
+      args: { optionId: 'decline', value: 'x' },
+    };
+    expect((await service.execute(runId, other, {})).result).toBe('refused');
+    expect(execute).toHaveBeenCalledTimes(1);
   });
 
   it('runs the command the guard resolved: a resume picked by name gets its id', async () => {
@@ -322,7 +393,11 @@ describe('the command service', () => {
       type: 'harness:interrupt',
       payload: {
         runId,
-        question: { kind: 'confirm_command', readBack: { key: 'readBack.option', params: {} } },
+        question: {
+          kind: 'confirm_command',
+          command: { name: 'answer_pending', args: { optionId: 'continue', value: R1 } },
+          readBack: { key: 'readBack.option', params: {} },
+        },
       },
     });
     await own.confirm(runId, true);
@@ -362,7 +437,11 @@ describe('the command service', () => {
       type: 'harness:interrupt',
       payload: {
         runId,
-        question: { kind: 'confirm_command', readBack: { key: 'readBack.value', params: {} } },
+        question: {
+          kind: 'confirm_command',
+          command: { name: 'provide_value', args: { value: 'female' } },
+          readBack: { key: 'readBack.value', params: {} },
+        },
       },
     });
     await own.confirm(runId, true);
@@ -421,7 +500,11 @@ describe('the command service', () => {
     const waiting = (await service.send('approve')).runId;
     hear('harness:interrupt', {
       runId: waiting,
-      question: { kind: 'confirm_command', readBack: { key: 'readBack.approve', params: {} } },
+      question: {
+        kind: 'confirm_command',
+        command: APPROVE,
+        readBack: { key: 'readBack.approve', params: {} },
+      },
     });
     const running = (await service.send('pause')).runId;
     expect(service.keep().sort()).toEqual([waiting, running].sort());

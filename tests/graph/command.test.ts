@@ -346,6 +346,7 @@ describe('the command graph', () => {
     if (event.type !== 'harness:interrupt') return;
     expect(graphContracts.command.question.parse(event.payload.question)).toEqual({
       kind: 'confirm_command',
+      command: { name: 'answer_pending', args: { optionId: 'approve' } },
       readBack: { key: 'readBack.approve', params: {} },
     });
     expect(run.calls).toEqual([]);
@@ -601,6 +602,7 @@ describe('the command graph', () => {
       expect(JSON.stringify(asking)).not.toContain('85,000');
       expect(asking.type === 'harness:interrupt' && asking.payload.question).toEqual({
         kind: 'confirm_command',
+        command: { name: 'provide_value', args: { value: '{{dictated.1}}' } },
         readBack: { key: 'readBack.value', params: { value: '{{dictated.1}}' } },
       });
       await run.reply({ confirm: true });
@@ -663,6 +665,48 @@ describe('the command graph', () => {
       expect(screen).toContain('"Developer"');
       expect(screen).not.toContain(R1);
       expect(screen).not.toContain(R2);
+      await run.reply({ confirm: true });
+      expect(run.calls.map((call) => call.command)).toEqual([
+        { name: 'answer_pending', args: { optionId: 'continue', value: R2 } },
+      ]);
+    });
+    it('shows a resume name holding personal details only as "Resume N"', async () => {
+      const R1 = '22222222-2222-4222-8222-222222222222';
+      const R2 = '33333333-3333-4333-8333-333333333333';
+      const R3 = '44444444-4444-4444-8444-444444444444';
+      const fit = {
+        applicationId: APP,
+        graph: 'application',
+        kind: 'fit_check',
+        key: 'k4',
+        options: [
+          {
+            id: 'continue',
+            label: 'interrupts.fit_check.continue',
+            needsValue: 'resume',
+            choices: [
+              { id: R1, name: 'ana.lima@example.com resume' },
+              { id: R2, name: 'cv_555-123-4567.pdf' },
+              { id: R3, name: 'Designer' },
+            ],
+          },
+        ],
+        question: { kind: 'fit_check', fits: [] },
+      } as unknown as Context['pending'];
+      const { model, requests } = strictModel([
+        answer({ name: 'answer_pending', args: { optionId: 'continue', value: 'Resume 2' } }),
+      ]);
+      const run = lane({ model });
+      await run.start('go on with the second one', {
+        context: context({ applicationId: APP, pending: fit }),
+        known: [{ key: 'email.primary', value: 'ana.lima@example.com' }],
+      });
+      const { screen } = requests[0]!.input as { screen: string };
+      expect(screen).not.toContain('ana.lima');
+      expect(screen).not.toContain('555-123-4567');
+      expect(screen).toContain('"Resume 1"');
+      expect(screen).toContain('"Resume 2"');
+      expect(screen).toContain('"Designer"');
       await run.reply({ confirm: true });
       expect(run.calls.map((call) => call.command)).toEqual([
         { name: 'answer_pending', args: { optionId: 'continue', value: R2 } },

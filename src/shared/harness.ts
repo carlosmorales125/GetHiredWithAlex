@@ -218,7 +218,12 @@ export const graphContracts = {
       /** Values from Your details that no model may see. */
       known: z.array(knownValueSchema).max(500).default([]),
     }),
-    question: z.strictObject({ kind: z.literal('confirm_command'), readBack: replySchema }),
+    /** The command read back, so main binds the yes to it (placeholders only, never a value). */
+    question: z.strictObject({
+      kind: z.literal('confirm_command'),
+      command: commandSchema,
+      readBack: replySchema,
+    }),
     answer: z.strictObject({ confirm: z.boolean() }),
     result: z.object({
       reply: replySchema,

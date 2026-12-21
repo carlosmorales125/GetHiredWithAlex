@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto';
+import { isDeepStrictEqual } from 'node:util';
 import type { IpcMainInvokeEvent } from 'electron';
 import type { CommandContext } from '@shared/command-context';
 import type { Command } from '@shared/commands';
@@ -57,8 +58,12 @@ export interface CommandServiceOptions {
 interface Run {
   entry: CommandEntry;
   context: CommandContext;
-  /** Set only by a yes through `confirm`: what main lets a read-back command do. */
-  confirmed: boolean;
+  /** The command the worker read back, as its question named it. */
+  readBackCommand: Command | null;
+  /** Set only by a yes through `confirm`: the one command that yes lets run, once. */
+  confirmed: Command | null;
+  /** What main did for the run: a run asking again (a resume) gets it, never a second action. */
+  done: { command: Command; result: Promise<ExecResult> } | null;
 }
 
 /**
@@ -112,7 +117,7 @@ export class CommandService {
       return { runId };
     }
     const context = this.contextFor(screen);
-    this.runs.set(runId, { entry, context, confirmed: false });
+    this.runs.set(runId, { entry, context, readBackCommand: null, confirmed: null, done: null });
     this.show(entry);
     try {
       const targets = await this.options.targets();
@@ -137,7 +142,7 @@ export class CommandService {
     if (run?.entry.status !== 'confirm') return;
     // Kept before the update, which replaces the run's entry.
     const { readBack } = run.entry;
-    run.confirmed = confirm;
+    run.confirmed = confirm ? run.readBackCommand : null;
     this.update(runId, { status: 'running', readBack: null });
     try {
       const targets = await this.options.targets();
@@ -149,7 +154,7 @@ export class CommandService {
       });
     } catch {
       // The command lane is busy or the worker is gone: it still waits for the answer.
-      run.confirmed = false;
+      run.confirmed = null;
       this.update(runId, { status: 'confirm', readBack });
     }
   }
@@ -162,14 +167,25 @@ export class CommandService {
   execute(runId: string, command: Command, held: Record<string, string>): Promise<ExecResult> {
     const run = this.runs.get(runId);
     if (!run) return Promise.resolve({ result: 'failed', reply: reply('reply.failed') });
+    const refused = (): Promise<ExecResult> =>
+      Promise.resolve({ result: 'refused', reply: reply('reply.refuse.not_allowed') });
+    // One command per run: asking again gets what the first did; another command nothing.
+    if (run.done) return isDeepStrictEqual(run.done.command, command) ? run.done.result : refused();
     const checked = guardCommand(command, run.context, 1, run.entry.text);
     if (checked.kind === 'reply') {
       return Promise.resolve({ result: checked.result, reply: checked.reply });
     }
-    if (checked.kind === 'confirm' && !run.confirmed) {
-      return Promise.resolve({ result: 'refused', reply: reply('reply.refuse.not_allowed') });
+    if (checked.kind === 'confirm') {
+      // The yes is for the command read back, and for nothing else.
+      if (!run.confirmed || !isDeepStrictEqual(run.confirmed, checked.command)) return refused();
+      run.confirmed = null;
     }
-    return this.options.executor.execute(runId, checked.command, { context: run.context, held });
+    const result = this.options.executor.execute(runId, checked.command, {
+      context: run.context,
+      held,
+    });
+    run.done = { command, result };
+    return result;
   }
 
   hear(event: HarnessEvent): void {
@@ -189,6 +205,9 @@ export class CommandService {
             this.cancel(other.entry.runId);
           }
         }
+        const run = this.runs.get(runId);
+        // Checked by the catalog's schema: the type is only wider.
+        if (run) run.readBackCommand = question.data.command as Command;
         this.update(runId, { status: 'confirm', readBack: question.data.readBack });
         return;
       }

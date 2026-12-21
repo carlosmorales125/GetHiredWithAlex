@@ -102,7 +102,24 @@ const runIdOf = (config: LangGraphRunnableConfig): string => {
 const withoutTags = (text: string) => text.replace(/<\/?\s*(?:request|screen)\b[^>]*>/gi, ' ');
 
 /** What the model may know of the screen: ids and names, never a document or a form value. */
-function screenFor(context: SavedContext): string {
+/**
+ * A resume's or style's name as the model may read it. Names are often file names that hold an
+ * email or a phone: a name the request's redaction would change goes as "Resume 2" or "Style 2",
+ * which the guard reads by its number.
+ */
+function choiceName(
+  name: string | null,
+  at: number,
+  needs: string | undefined,
+  known: readonly KnownValue[],
+): string | null {
+  if (name === null) return null;
+  return redactInput(name, known).text === name
+    ? name
+    : `${needs === 'style' ? 'Style' : 'Resume'} ${at + 1}`;
+}
+
+function screenFor(context: SavedContext, known: readonly KnownValue[]): string {
   const screen = {
     screen: context.screen,
     document: context.document,
@@ -115,7 +132,14 @@ function screenFor(context: SavedContext): string {
           options: context.pending.options.map(({ id, needsValue, choices }) => ({
             id,
             ...(needsValue ? { needsValue } : {}),
-            ...(choices ? { choices: choices.map(({ name }, at) => ({ n: at + 1, name })) } : {}),
+            ...(choices
+              ? {
+                  choices: choices.map(({ name }, at) => ({
+                    n: at + 1,
+                    name: choiceName(name, at, needsValue, known),
+                  })),
+                }
+              : {}),
           })),
         }
       : null,
@@ -231,7 +255,9 @@ export function buildCommand({
       })
       .addNode(
         'interpret_command',
-        async ({ text, language, context }: State, { signal }: LangGraphRunnableConfig) => {
+        async ({ text, language, context }: State, config: LangGraphRunnableConfig) => {
+          const { signal } = config;
+          const known = request?.(runIdOf(config))?.known ?? [];
           let model;
           try {
             model = modelFor('voice');
@@ -246,7 +272,7 @@ export function buildCommand({
               prompt: prompts.interpretCommand,
               input: {
                 request: `<request>\n${withoutTags(text)}\n</request>`,
-                screen: `<screen>\n${screenFor(context)}\n</screen>`,
+                screen: `<screen>\n${screenFor(context, known)}\n</screen>`,
                 language,
               },
               schema: interpretSchema,
@@ -274,9 +300,10 @@ export function buildCommand({
         return { command: checked.command };
       })
       // Nothing before the question: the node runs again from the start when answered.
-      .addNode('confirm_command', ({ readBack }: State) => {
+      .addNode('confirm_command', ({ readBack, command }: State) => {
         const { confirm } = interrupt<unknown, { confirm: boolean }>({
           kind: 'confirm_command',
+          command,
           readBack,
         });
         return confirm ? {} : { reply: reply('reply.cancelled'), result: 'cancelled' as const };

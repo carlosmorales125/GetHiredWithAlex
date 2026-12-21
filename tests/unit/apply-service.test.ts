@@ -143,6 +143,54 @@ describe('ApplyService', () => {
     expect(directed()).toEqual([]);
   });
 
+  it('filling together: puts directives in the mailbox, then goes on with a bare answer', async () => {
+    const id = addApplication();
+    await service.start(id);
+    says({
+      type: 'harness:interrupt',
+      payload: { runId: id, question: { kind: 'await_directive', remaining: ['Phone'] } },
+    });
+    const phone = {
+      id: 'd3',
+      said: 'my social is 123-45-6789',
+      kind: 'value',
+      label: 'Phone',
+      value: '123-45-6789',
+    } as const;
+    const next = { id: 'd4', said: 'next page', kind: 'next_page' } as const;
+    expect(await service.together(id, [phone, next])).toBe(true);
+    const after = calls.slice(calls.findIndex(([name]) => name === 'harness:direct'));
+    expect(after.map(([name]) => name)).toEqual([
+      'harness:direct',
+      'harness:direct',
+      'harness:answer',
+    ]);
+    expect(directed()).toEqual([
+      { runId: id, directive: phone },
+      { runId: id, directive: next },
+    ]);
+    // The answer, which is saved with the run, holds nothing the user said.
+    expect(after.at(-1)![1]).toMatchObject({ answer: { action: 'direct' } });
+    expect(JSON.stringify(after.at(-1))).not.toMatch(/123-45-6789|social/);
+  });
+
+  it('filling together: only at that question, and only with directives', async () => {
+    const id = addApplication();
+    const next = { id: 'd5', said: 'next', kind: 'next_page' } as const;
+    expect(await service.together(id, [next])).toBe(false);
+    await service.start(id);
+    says({ type: 'harness:interrupt', payload: { runId: id, question: { kind: 'paused' } } });
+    expect(await service.together(id, [next])).toBe(false);
+    says({
+      type: 'harness:interrupt',
+      payload: { runId: id, question: { kind: 'await_directive', remaining: [] } },
+    });
+    expect(await service.together(id, [])).toBe(false);
+    expect(await service.together(id, [{ ...next, kind: 'submit' } as never])).toBe(false);
+    expect(directed()).toEqual([]);
+    expect(calls.some(([name]) => name === 'harness:answer')).toBe(false);
+  });
+
   it('starts applying for an application whose documents are ready', async () => {
     const id = addApplication();
     expect(await service.start(id)).toBe(true);

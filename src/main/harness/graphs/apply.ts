@@ -283,30 +283,11 @@ function planStep(state: State, minutes: number) {
     classified: state.classified,
     skipOptional: state.skipOptional,
   });
-  const fills = logged(state.fills, [
-    ...result.skipped.map((label) => ({
-      label,
-      value: '',
-      source: null,
-      status: 'skipped' as const,
-    })),
-    // Already as they should be: done, with nothing to do.
-    ...result.kept.map(({ label, value, source, via }) => ({
-      label,
-      value,
-      source,
-      ...(via ? { via } : {}),
-      status: 'filled' as const,
-    })),
-  ]);
-  // The fields the person fills in themselves, from every page, once each.
-  const yourself = [
-    ...state.yourself,
-    ...result.yourself.filter(
-      (label, at, all) => !state.yourself.includes(label) && all.indexOf(label) === at,
-    ),
-  ];
-  const noted = { fills, yourself, goOnAsked: false };
+  const noted = {
+    fills: noteFills(state.fills, result),
+    yourself: withYourself(state.yourself, result.yourself),
+    goOnAsked: false,
+  };
   switch (result.next) {
     case 'act':
       return { ...noted, plan: result.plan, next: 'act' };
@@ -324,16 +305,7 @@ function planStep(state: State, minutes: number) {
       return { ...noted, questions, next: 'review_drafts' };
     }
     case 'ask':
-      return {
-        ...noted,
-        asking: {
-          label: result.field.label,
-          type: result.field.type,
-          ...(result.field.options ? { options: result.field.options } : {}),
-          reason: result.reason,
-        },
-        next: 'ask',
-      };
+      return { ...noted, asking: askingOf(result), next: 'ask' };
     case 'choose':
       return { ...noted, next: 'choose' };
     case 'review':
@@ -343,7 +315,37 @@ function planStep(state: State, minutes: number) {
   }
 }
 
-/** Adds labels to the fields the person fills in themselves, once each. */
+/**
+ * The log with what a plan found already done: optional fields left out (`skipped`), and fields
+ * already as they should be, with nothing to do (`kept`).
+ */
+function noteFills(fills: readonly FillEntry[], result: PagePlan): FillEntry[] {
+  return logged(fills, [
+    ...result.skipped.map((label) => ({
+      label,
+      value: '',
+      source: null,
+      status: 'skipped' as const,
+    })),
+    ...result.kept.map(({ label, value, source, via }) => ({
+      label,
+      value,
+      source,
+      ...(via ? { via } : {}),
+      status: 'filled' as const,
+    })),
+  ]);
+}
+
+/** The question `ask_person` asks for a plan's field. */
+const askingOf = (result: Extract<PagePlan, { next: 'ask' }>) => ({
+  label: result.field.label,
+  type: result.field.type,
+  ...(result.field.options ? { options: result.field.options } : {}),
+  reason: result.reason,
+});
+
+/** Adds labels to the fields the person fills in themselves, from every page, once each. */
 const withYourself = (known: readonly string[], more: readonly string[]) => [
   ...known,
   ...more.filter((label, at, all) => !known.includes(label) && all.indexOf(label) === at),
@@ -396,21 +398,7 @@ function togetherStep(state: State) {
     state.goOnAsked ? leave() : { yourself, remaining: left, next: 'await' as const };
   if (asked.length === 0) return waiting();
   const result = planPage({ ...input, page: { ...page, fields: asked } });
-  const fills = logged(state.fills, [
-    ...result.skipped.map((label) => ({
-      label,
-      value: '',
-      source: null,
-      status: 'skipped' as const,
-    })),
-    ...result.kept.map(({ label, value, source, via }) => ({
-      label,
-      value,
-      source,
-      ...(via ? { via } : {}),
-      status: 'filled' as const,
-    })),
-  ]);
+  const fills = noteFills(state.fills, result);
   switch (result.next) {
     case 'act': {
       // Never the way on: that waits for the user to say "next page".
@@ -418,17 +406,7 @@ function togetherStep(state: State) {
       return plan.length > 0 ? { yourself, fills, plan, next: 'act' } : { ...waiting(), fills };
     }
     case 'ask':
-      return {
-        yourself,
-        fills,
-        asking: {
-          label: result.field.label,
-          type: result.field.type,
-          ...(result.field.options ? { options: result.field.options } : {}),
-          reason: result.reason,
-        },
-        next: 'ask',
-      };
+      return { yourself, fills, asking: askingOf(result), next: 'ask' };
     case 'takeover':
       return { yourself, fills, takeoverReason: result.reason, next: 'takeover' };
     // Only fields the user gave a value for were planned: nothing for a model, and the way on
@@ -592,7 +570,7 @@ const answerSchema = z.object({ answer: z.string().trim().min(1).max(5_000) });
  *            ─► draft_answer ─► plan_step        ─► ⏸ review_drafts ─► plan_step
  *            ─► ⏸ ask_person ─► plan_step        ─► choose_next ─► guard_action
  *            ─► ⏸ takeover ─► snapshot_page      ─► ⏸ budget ─► plan_step
- *            ─► ⏸ await_directive ─► snapshot_page | ⏸ paused | review_before_submit
+ *            ─► ⏸ await_directive ─► snapshot_page | review_before_submit
  *            ─► ⏸ review_before_submit ─► record_outcome ─► close_browser ─► END
  *
  * Alex never clicks Submit (rule 4): the guard refuses it, and only the user says it was sent.
@@ -695,8 +673,8 @@ export function buildApply({
         // Waiting for the user to say what to fill isn't counted toward the minutes limit.
         return { ...step, workedMs, activeSince: step.next === 'await' ? null : now };
       })
-      .addNode('await_directive', (state: State) => {
-        const answer = answerTo({ kind: 'await_directive', remaining: state.remaining }, [
+      .addNode('await_directive', ({ remaining }: State) => {
+        const answer = answerTo({ kind: 'await_directive', remaining }, [
           'direct',
           'continue',
           'stop',
@@ -708,10 +686,11 @@ export function buildApply({
         // The automatic pace fills the rest, for the rest of the run.
         if (answer.action === 'continue')
           return { pace: 'auto' as const, next: 'plan', activeSince: now };
-        // As directives from the mailbox are: never a value Alex never keeps, and never what
-        // the user said (rule 4g). The page is read again first, since the user may have
-        // changed it meanwhile.
-        return { next: 'plan', activeSince: now, ...applyDirectives(state, answer.directives) };
+        // `direct`: main put what the user said in the mailbox before this answer, so it never
+        // passes through the interrupt, whose answers are saved with the run (rule 4g).
+        // `take_directives` takes it after the page is read again, since the user may have
+        // changed the page meanwhile.
+        return { next: 'plan', activeSince: now };
       })
       .addNode('guard_action', (state: State) => {
         const [planned, ...rest] = state.plan;
@@ -1151,12 +1130,11 @@ export function buildApply({
       ])
       .addConditionalEdges(
         'await_directive',
-        ({ next, pauseAsked }: State) => {
+        ({ next }: State) => {
           if (next === 'await') return 'await_directive';
-          if (next === 'review') return 'review_before_submit';
-          return pauseAsked ? 'paused' : 'snapshot_page';
+          return next === 'review' ? 'review_before_submit' : 'snapshot_page';
         },
-        ['await_directive', 'review_before_submit', 'paused', 'snapshot_page'],
+        ['await_directive', 'review_before_submit', 'snapshot_page'],
       )
       .addConditionalEdges(
         'guard_action',

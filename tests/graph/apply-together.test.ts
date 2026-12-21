@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto';
-import { mkdtempSync, rmSync } from 'node:fs';
+import { mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
@@ -93,7 +93,11 @@ function run(options: { pages?: FakePage[] } = {}) {
   const start = (fill: FillSetup = setup()) =>
     runner.start({ runId, graph: 'apply', input: { url: JOB, mode: 'agent', fill } });
   const answer = (given: unknown) => runner.answer({ runId, graph: 'apply', answer: given });
-  const direct = (...directives: Directive[]) => answer({ action: 'direct', directives });
+  /** As `ApplyService.together` does: the mailbox first, then a bare answer. */
+  const direct = (...directives: Directive[]) => {
+    for (const directive of directives) box.send(directive);
+    return answer({ action: 'direct' });
+  };
   const resume = () => runner.resume({ runId, graph: 'apply' });
   const state = async () =>
     (
@@ -105,6 +109,14 @@ function run(options: { pages?: FakePage[] } = {}) {
     site.log.calls.filter(({ tool }) => tool === 'browser_click').map(({ args }) => args.target);
   return { ...site, box, start, answer, direct, resume, state, clicks };
 }
+
+/** Everything written to the checkpoints, as bytes: the database and its write-ahead log. */
+const savedBytes = () =>
+  readdirSync(folder)
+    .filter((name) => name.startsWith('checkpoints.db'))
+    .map((name) => readFileSync(join(folder, name)).toString('latin1'))
+    .join('\n');
+const latin1 = (text: string) => Buffer.from(text, 'utf8').toString('latin1');
 
 const last = () => events.at(-1)!;
 function question(): ApplyQuestion {
@@ -250,6 +262,25 @@ describe('the together pace', () => {
     expect(r.log.typed).toEqual([]);
   });
 
+  it('takes a pause the user said with the answer', async () => {
+    const r = run();
+    await onFirstStep(r);
+    await r.direct({ id: 'p1', said: 'wait', kind: 'pause' });
+    expect(question()).toEqual({ kind: 'paused' });
+    await r.answer({ action: 'continue' });
+    expect(question().kind).toBe('await_directive');
+    expect(r.log.typed).toEqual([]);
+  });
+
+  it('refuses directives carried in the answer itself', async () => {
+    const r = run();
+    await onFirstStep(r);
+    await expect(
+      r.answer({ action: 'direct', directives: [value('Phone', '+1 404 555 0199')] }),
+    ).rejects.toThrow();
+    expect(r.log.typed).toEqual([]);
+  });
+
   it('asks again for an answer that does not fit, and never takes "submitted"', async () => {
     const r = run();
     await onFirstStep(r);
@@ -273,7 +304,15 @@ describe('the together pace', () => {
     for (const kept of ['123-45-6789', '1990-01-02', 'X1234567', 'use ']) {
       expect(saved).not.toContain(kept);
     }
-    expect(r.log.typed).toEqual([]);
+    // Nor anywhere in the checkpoints database, such as the answers it keeps for a resume.
+    await r.direct(value('Phone', '+1 404 555 0199'));
+    const raw = savedBytes();
+    // The search finds what is saved: the phone the user gave, as filled.
+    expect(raw).toContain(latin1('+1 404 555 0199'));
+    for (const kept of ['123-45-6789', '1990-01-02', 'X1234567', 'use '].map(latin1)) {
+      expect(raw).not.toContain(kept);
+    }
+    expect(r.log.typed).toEqual([{ ref: 'e4', text: '+1 404 555 0199' }]);
   });
 
   it('types a field once after a crash and a resume', async () => {

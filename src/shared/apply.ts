@@ -2,7 +2,6 @@ import { z } from 'zod';
 import { resumeForRunSchema } from './application';
 import { FILL_SOURCES } from './fill-sources';
 import { LANGUAGE_CODES } from './languages';
-import { directiveSchema, MAX_DIRECTIVES } from './directives';
 import { countryCodeSchema } from './countries/schema';
 import { personalItemSchema, savedAnswerSchema } from './personal';
 
@@ -149,11 +148,12 @@ export const applyAnswerSchema = z.discriminatedUnion('action', [
     /** Where main keeps it for next time, if anywhere. The graph uses it for this application. */
     save: z.enum(['details', 'answers']).nullable(),
   }),
-  /** Filling together: what the user said to do next. */
-  z.strictObject({
-    action: z.literal('direct'),
-    directives: z.array(directiveSchema).min(1).max(MAX_DIRECTIVES),
-  }),
+  /**
+   * Filling together: go on with what the user said to do next. The directives themselves go to
+   * the run's mailbox first (`ApplyService.together`), never in an answer, which is saved with
+   * the run (rule 4g).
+   */
+  z.strictObject({ action: z.literal('direct') }),
   z.strictObject({
     action: z.literal('drafts'),
     answers: z.array(

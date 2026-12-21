@@ -7,7 +7,7 @@ import {
   type FillEntry,
   type FillSetup,
 } from '@shared/apply';
-import { directiveSchema, type Directive } from '@shared/directives';
+import { directiveSchema, MAX_DIRECTIVES, type Directive } from '@shared/directives';
 import { graphContracts } from '@shared/harness';
 import type { Settings } from '@shared/settings';
 import type { AlexDatabase } from '../db';
@@ -136,6 +136,25 @@ export class ApplyService {
     // Lost if the worker can't take it, as after a crash: the user says it again.
     void this.options.runs.direct(id, parsed.data).catch(() => {});
     return true;
+  }
+
+  /**
+   * Filling together: what the user said Alex does next, at the `await_directive` question. The
+   * directives go to the run's mailbox first, and only then does the run go on with a bare
+   * `direct` answer: answers are saved with the run, and what the user said, or an ID number in
+   * it, never is (rule 4g). The run takes them after it reads the page again. False when the run
+   * isn't waiting there, or a directive isn't one.
+   */
+  async together(id: string, directives: readonly Directive[]): Promise<boolean> {
+    const parsed = directiveSchema.array().min(1).max(MAX_DIRECTIVES).safeParse(directives);
+    if (!parsed.success) return false;
+    const view = this.options.runs.list().find((run) => run.id === id && run.graph === GRAPH);
+    if (view?.status !== 'question' || this.row(id)?.answerJson) return false;
+    const question = applyQuestionSchema.safeParse(view.question);
+    if (question.data?.kind !== 'await_directive') return false;
+    // In the mailbox before the answer that lets the run take them.
+    for (const directive of parsed.data) await this.options.runs.direct(id, directive);
+    return this.answer(id, { action: 'direct' });
   }
 
   /** Stops applying. The documents stay ready. */

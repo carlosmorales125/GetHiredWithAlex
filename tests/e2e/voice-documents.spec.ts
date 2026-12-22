@@ -1,5 +1,7 @@
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Locator, Page } from '@playwright/test';
+import JSZip from 'jszip';
 import type { TailoredResume } from '@shared/application';
 import { startModelServer, type ChatRequest, type ModelServer } from '../fixtures/local-server';
 import { startMockAts } from '../fixtures/mock-ats';
@@ -409,4 +411,131 @@ test('two edits that land before the review reloads are both kept, with or witho
       return [now.summary, now.work[0]!.highlights, now.projects[0]!.highlights[0]];
     })
     .toEqual(['Backend developer.', before.work[0]!.highlights.slice(2), typed]);
+});
+
+/** The clip "Undo that." as 16 kHz mono samples, then a second of silence. */
+function undoThat(): number[] {
+  const wav = readFileSync(join(root, 'tests/fixtures/voice/undo-that.wav'));
+  let offset = 12;
+  while (wav.toString('ascii', offset, offset + 4) !== 'data') {
+    offset += 8 + wav.readUInt32LE(offset + 4);
+  }
+  const length = wav.readUInt32LE(offset + 4) / 2;
+  const speech = Array.from(
+    { length },
+    (_, index) => wav.readInt16LE(offset + 8 + index * 2) / 32_768,
+  );
+  // Voice activity ends the segment only after a pause.
+  return [...speech, ...new Array<number>(16_000).fill(0)];
+}
+
+test('acceptance: edit, undo, approve, edit the approved files, and undo by voice', async ({
+  launch,
+}) => {
+  const { app, page, consoleErrors } = await launch({
+    ALEX_OLLAMA_URL: models.url,
+    ALEX_PRIVATE_PAGES: '1',
+    ALEX_VOICE_UI: '1',
+  });
+  const id = await reachReview(page);
+  const before = await savedResume(page, id);
+  const versions = async () =>
+    (await page.evaluate((one) => window.api.applications.documents(one), id)).filter(
+      (version) => version.kind === 'resume',
+    ).length;
+  const panel = await openPanel(page);
+  /** The stand-in model reads the request as an edit, then shortens the summary to `text`. */
+  const shorten = (text: string) => {
+    commandAnswers.push(
+      JSON.stringify({
+        command: {
+          name: 'edit_document',
+          args: { section: 'summary', instruction: 'make the summary shorter' },
+        },
+        confidence: 0.9,
+      }),
+    );
+    otherAnswers = [
+      JSON.stringify({
+        edits: [{ op: 'replace_text', path: { section: 'summary' }, text }],
+      }),
+    ];
+  };
+
+  // At the review: only the summary changes, the truth check passes, and a new version is saved.
+  const count = await versions();
+  shorten('Developer.');
+  await ask(panel, 'make the summary shorter');
+  await expect(panel.getByText(/^Done\. Alex changed: /)).toBeVisible();
+  expect(await savedResume(page, id)).toEqual({ ...before, summary: 'Developer.' });
+  expect(await versions()).toBe(count + 1);
+  const problems = (
+    await page.evaluate((one) => window.api.applications.documents(one), id)
+  ).findLast((version) => version.kind === 'resume')!.problems;
+  expect(problems).toEqual([]);
+
+  // "undo" brings the summary back exactly.
+  await ask(panel, 'undo');
+  await expect(panel.getByText('Undone. The earlier text is back.')).toBeVisible();
+  expect(await savedResume(page, id)).toEqual(before);
+
+  // Approve, with a yes: the PDF and Word files are written.
+  await ask(panel, 'approve them');
+  await expect(panel.getByText(/Approve your resume and cover letter/)).toBeVisible();
+  await ask(panel, 'yes');
+  await expect(
+    panel.getByText('Approved. Alex is saving your resume and cover letter as files.'),
+  ).toBeVisible();
+  const userData = await app.evaluate(({ app: electron }) => electron.getPath('userData'));
+  const files = join(userData, 'files');
+  const listed = () => {
+    const folder = existsSync(files) ? readdirSync(files)[0] : undefined;
+    return folder ? readdirSync(join(files, folder)).map((file) => join(files, folder, file)) : [];
+  };
+  await expect.poll(() => listed().filter((file) => /\.(pdf|docx)$/.test(file))).toHaveLength(4);
+  const resumeFile = (extension: string) =>
+    listed().find((file) => !/Cover_letter/i.test(file) && file.endsWith(`.${extension}`))!;
+  const docx = resumeFile('docx');
+  const pdf = resumeFile('pdf');
+  expect(docx, listed().join(', ')).toBeDefined();
+  expect(pdf, listed().join(', ')).toBeDefined();
+  const written = statSync(docx).mtimeMs;
+  const resumeXml = async () =>
+    (await JSZip.loadAsync(readFileSync(docx))).file('word/document.xml')!.async('string');
+  expect(await resumeXml()).not.toContain('Backend developer who ships.');
+
+  // After approval, the same request writes the files again with the new summary.
+  const shorter = 'Backend developer who ships.';
+  shorten(shorter);
+  await ask(panel, 'make the summary shorter');
+  await expect(panel.getByText(/^Done\. Alex changed: /)).toHaveCount(2);
+  expect((await savedResume(page, id)).summary).toBe(shorter);
+  await expect.poll(() => statSync(docx).mtimeMs).toBeGreaterThan(written);
+  await expect.poll(resumeXml).toContain(shorter);
+  expect(statSync(pdf).mtimeMs).toBeGreaterThan(written);
+
+  // By voice: "Undo that." undoes it.
+  await page.evaluate(() => window.api.voice.set(true));
+  await expect
+    .poll(() => page.evaluate(() => window.api.voice.status().then((status) => status.phase)), {
+      timeout: 30_000,
+    })
+    .toBe('listening');
+  await page.evaluate(
+    (values) =>
+      (window as unknown as { __alexFeedAudio: (s: number[]) => Promise<number> }).__alexFeedAudio(
+        values,
+      ),
+    undoThat(),
+  );
+  await expect
+    .poll(async () => (await savedResume(page, id)).summary, { timeout: 30_000 })
+    .toBe(before.summary);
+  const history = await page.evaluate(() => window.api.commands.list());
+  const spoken = history.find((entry) => entry.inputKind === 'voice');
+  expect(spoken).toMatchObject({ status: 'done' });
+  expect(spoken!.text.toLowerCase()).toContain('undo that');
+  await expect.poll(resumeXml).not.toContain(shorter);
+  await page.evaluate(() => window.api.voice.set(false));
+  expect(consoleErrors).toEqual([]);
 });

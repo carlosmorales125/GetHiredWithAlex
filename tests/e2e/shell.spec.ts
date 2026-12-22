@@ -34,6 +34,7 @@ test('keeps the page away from Node and the outside', async ({ launch }) => {
       'personal',
       'queue',
       'resumes',
+      'review',
       'settings',
       'support',
       'testHooks',

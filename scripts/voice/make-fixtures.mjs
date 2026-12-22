@@ -1,6 +1,7 @@
 // `node scripts/voice/make-fixtures.mjs`: writes the spoken test clips in tests/fixtures/voice/
 // with the bundled Piper English voice (run `pnpm voice:fetch` first), as 16 kHz mono WAV files,
-// the format the microphone sends. The clips are committed; run this only to change them.
+// the format the microphone sends. The clips are committed; run this only to change them. Name
+// clips (`node scripts/voice/make-fixtures.mjs undo-that.wav`) to write only those.
 //
 // Each clip has a little silence before and after the words, so voice activity detection sees
 // where the speech starts and ends.
@@ -21,7 +22,11 @@ const RATE = 16_000;
  * What each clip says. Moonshine tiny hears Piper's bare "Pause the queue." as "Force the Q.",
  * but the whole of "Please pause the queue." at any speed.
  */
-const CLIPS = { 'pause-the-queue.wav': 'Please pause the queue.' };
+const CLIPS = {
+  'pause-the-queue.wav': 'Please pause the queue.',
+  'undo-that.wav': 'Undo that.',
+};
+const only = process.argv.slice(2);
 
 const tts = new sherpa.OfflineTts({
   model: {
@@ -39,6 +44,7 @@ const tts = new sherpa.OfflineTts({
 
 mkdirSync(OUT, { recursive: true });
 for (const [name, text] of Object.entries(CLIPS)) {
+  if (only.length > 0 && !only.includes(name)) continue;
   const audio = tts.generate({ text, sid: 0, speed: 1, enableExternalBuffer: false });
   const resampler = new sherpa.LinearResampler(audio.sampleRate, RATE);
   const speech = resampler.flush(audio.samples);

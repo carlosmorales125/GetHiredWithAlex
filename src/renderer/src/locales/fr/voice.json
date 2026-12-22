@@ -168,6 +168,7 @@
     "stopListening": "Le mode vocal est désactivé.",
     "ignored": "D’accord, je laisse ça de côté.",
     "busy": "Je traite encore votre dernière demande. Redemandez dans un instant.",
+    "noticeFirst": "Avant qu’Alex envoie vos demandes à un fournisseur d’IA hors de votre ordinateur, lisez « Vos données et les fournisseurs d’IA » et cochez « J’ai compris ». Les demandes courtes comme « défaire » fonctionnent sans cela.",
     "edited": "C’est fait. Alex a modifié : {changes}",
     "edit": {
       "busy": "Alex ne peut pas modifier les documents pour le moment. Réessayez dans un instant.",

@@ -104,7 +104,7 @@ import { PillWindow } from './voice/pill-window';
 import { createNetworkLog } from './network-log';
 import { createShortcutRecording, createVoiceShortcuts, toggleVoiceMode } from './voice/shortcuts';
 import { mayKeep } from './personal/draft';
-import { providerNoticeOf } from '@shared/provider-notice';
+import { noticeReadFor, providerNoticeOf } from '@shared/provider-notice';
 import { ModelDownloads } from './voice/model-downloads';
 import { LastEdited } from './voice/last-edited';
 import { ReviewFlush } from './voice/review-flush';
@@ -796,6 +796,8 @@ async function start(environment: Environment): Promise<void> {
     costOf: (runId) => runs.costOf(runId),
     onChange: (history) => send('commands:changed', history),
     cancelEdit: (commandRunId) => editRuns?.cancelRequest(commandRunId) ?? false,
+    // A request to a model off this computer waits for the notice, as Apply and Prepare do.
+    noticeRead: async () => noticeReadFor(await models.overview(), settings.get(), ['voice']),
   });
   const commandService = commands;
   worker.onHarnessEvent((event) => {

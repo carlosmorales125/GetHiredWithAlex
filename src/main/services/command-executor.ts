@@ -148,6 +148,7 @@ export const EXECUTOR_REPLY_KEYS = [
   'reply.directive.resumed',
   'reply.directive.notPaused',
   'reply.directive.fillRestHint',
+  'reply.noticeFirst',
   'reply.directive.scroll',
   // Scrolling waits for the answer to Alex's question on the screen.
   'reply.directive.notNow',

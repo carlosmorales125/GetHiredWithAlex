@@ -1,4 +1,4 @@
-import type { ModelOverview, Task } from './models';
+import { TASKS, type ModelOverview, type Task } from './models';
 import { PROVIDER_NOTICE_VERSION, type Settings } from './settings';
 
 export type ProviderNoticeState =
@@ -37,4 +37,20 @@ export function providerNoticeOf(
     providers,
     acknowledged: read?.version === PROVIDER_NOTICE_VERSION && read.providers === providers,
   };
+}
+
+/**
+ * Whether the user read the notice for what these tasks send: nothing leaves this computer, or
+ * the notice was read for these tasks or for every task (as Settings and the first setup show it,
+ * which names every provider in use).
+ */
+export function noticeReadFor(
+  overview: ModelOverview,
+  settings: Settings,
+  tasks: readonly Task[],
+): boolean {
+  const own = providerNoticeOf(overview, settings, tasks);
+  if (own.kind !== 'notice' || own.acknowledged) return true;
+  const every = providerNoticeOf(overview, settings, TASKS);
+  return every.kind === 'notice' && every.acknowledged;
 }

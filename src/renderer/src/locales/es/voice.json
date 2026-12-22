@@ -168,6 +168,7 @@
     "stopListening": "El modo de voz está desactivado.",
     "ignored": "De acuerdo, lo dejo pasar.",
     "busy": "Sigo con tu última petición. Vuelve a preguntar en un momento.",
+    "noticeFirst": "Antes de que Alex envíe tus peticiones a un proveedor de IA fuera de tu ordenador, lee «Tus datos y los proveedores de IA» y marca «Entendido». Las peticiones cortas, como «deshacer», funcionan sin ello.",
     "edited": "Hecho. Alex cambió: {changes}",
     "edit": {
       "busy": "Alex no puede cambiar los documentos ahora. Inténtalo de nuevo en un momento.",

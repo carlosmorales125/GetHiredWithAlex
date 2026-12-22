@@ -168,6 +168,7 @@
     "stopListening": "Chế độ giọng nói đã tắt.",
     "ignored": "Được, tôi sẽ bỏ qua.",
     "busy": "Tôi vẫn đang xử lý yêu cầu trước của bạn. Hãy hỏi lại sau giây lát.",
+    "noticeFirst": "Trước khi Alex gửi yêu cầu của bạn đến một nhà cung cấp AI bên ngoài máy tính, hãy đọc “Dữ liệu của bạn và nhà cung cấp AI” rồi đánh dấu “Tôi hiểu”. Các yêu cầu ngắn như “hoàn tác” vẫn dùng được mà không cần điều này.",
     "edited": "Xong. Alex đã thay đổi: {changes}",
     "edit": {
       "busy": "Alex chưa thể thay đổi tài liệu lúc này. Hãy thử lại sau giây lát.",

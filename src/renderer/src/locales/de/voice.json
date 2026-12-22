@@ -168,6 +168,7 @@
     "stopListening": "Der Sprachmodus ist aus.",
     "ignored": "Okay, das lasse ich.",
     "busy": "Ich arbeite noch an Ihrer letzten Anfrage. Fragen Sie gleich noch einmal.",
+    "noticeFirst": "Bevor Alex Ihre Anfragen an einen KI-Anbieter außerhalb Ihres Computers sendet, lesen Sie „Ihre Daten und KI-Anbieter“ und setzen Sie das Häkchen bei „Verstanden“. Kurze Anfragen wie „Rückgängig“ funktionieren auch ohne.",
     "edited": "Erledigt. Alex hat geändert: {changes}",
     "edit": {
       "busy": "Alex kann die Dokumente gerade nicht ändern. Versuchen Sie es gleich noch einmal.",

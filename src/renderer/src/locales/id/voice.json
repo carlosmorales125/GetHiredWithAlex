@@ -168,6 +168,7 @@
     "stopListening": "Mode suara mati.",
     "ignored": "Baik, saya abaikan.",
     "busy": "Saya masih mengerjakan permintaan terakhir Anda. Tanya lagi sebentar lagi.",
+    "noticeFirst": "Sebelum Alex mengirim permintaan Anda ke penyedia AI di luar komputer Anda, baca “Data Anda dan penyedia AI” lalu centang “Saya mengerti”. Permintaan singkat seperti “urungkan” tetap berfungsi tanpanya.",
     "edited": "Selesai. Yang diubah Alex: {changes}",
     "edit": {
       "busy": "Alex tidak bisa mengubah dokumen sekarang. Coba lagi sebentar lagi.",

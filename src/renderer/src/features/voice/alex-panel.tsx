@@ -13,9 +13,11 @@ import { useTranslation } from 'react-i18next';
 import { freeVoiceRequests } from '@shared/models';
 import type { Reply } from '@shared/replies';
 import type { CommandEntry } from '@shared/voice-ipc';
+import { ProviderNotice } from '@/components/provider-notice';
 import { fieldClass } from '@/components/settings/fields';
 import { Button } from '@/components/ui/button';
 import { useAnnounce } from '@/lib/announcer';
+import { useProviderNotice } from '@/lib/provider-notice';
 import { useModels, useOpenRouterStatus } from '@/lib/queries';
 import { closesPanel, createSender } from './panel-input';
 import { replyText, type Translate } from './replies';
@@ -277,6 +279,9 @@ export function AlexPanel({ onClose }: { onClose: () => void }) {
         </p>
       )}
 
+      {/* Requests to a model off this computer wait for this notice, as main checks too. */}
+      <RequestsNotice />
+
       <form onSubmit={(event) => void send(event)} className="flex flex-col gap-2">
         <label htmlFor={boxId} className="font-semibold">
           {t('panel.input')}
@@ -325,4 +330,16 @@ export function AlexPanel({ onClose }: { onClose: () => void }) {
       </div>
     </aside>
   );
+}
+
+/**
+ * The notice about AI providers, while the model for "Understanding requests" sends requests off
+ * this computer and neither its notice nor the one for every task was read.
+ */
+function RequestsNotice() {
+  const own = useProviderNotice(['voice']);
+  const every = useProviderNotice();
+  const read = (notice: typeof own) => notice?.kind === 'notice' && notice.acknowledged;
+  if (own?.kind !== 'notice' || read(own) || read(every)) return null;
+  return <ProviderNotice level={3} showPrivate={false} />;
 }

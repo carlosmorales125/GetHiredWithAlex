@@ -98,6 +98,29 @@ const hear = (type: HarnessEvent['type'], payload: object) =>
 const starts = () => calls.filter(([method]) => method === 'harness:start');
 
 describe('the command service', () => {
+  it('waits for the provider notice before a request goes to a model off this computer', async () => {
+    const noticeRead = vi.fn(() => Promise.resolve(false));
+    service = create({ noticeRead });
+    const spoken: unknown[] = [];
+    service.onVoiceReply((said) => spoken.push(said));
+    await service.sendVoice('make the summary shorter', 'local', null);
+    expect(starts()).toEqual([]);
+    expect(service.history().at(-1)).toMatchObject({
+      status: 'done',
+      result: 'clarified',
+      reply: { key: 'reply.noticeFirst', params: {} },
+    });
+    expect(spoken).toEqual([{ key: 'reply.noticeFirst', params: {} }]);
+    // A request Alex knows by itself goes to no model, so it runs.
+    const undo = await service.send('undo');
+    expect(starts()).toHaveLength(1);
+    hear('harness:cancelled', { runId: undo.runId });
+    // Once the notice is read (or nothing leaves this computer), requests go on.
+    noticeRead.mockResolvedValue(true);
+    await service.send('make the summary shorter');
+    expect(starts()).toHaveLength(2);
+  });
+
   it('starts a command run with the context main knows', async () => {
     const { runId } = await service.send('  pause the queue  ');
     const [start] = starts();

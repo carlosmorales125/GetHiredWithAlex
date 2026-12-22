@@ -168,6 +168,7 @@
     "stopListening": "O modo de voz está desligado.",
     "ignored": "Está bem, deixo isso de lado.",
     "busy": "Ainda estou a tratar do seu último pedido. Volte a perguntar daqui a pouco.",
+    "noticeFirst": "Antes de o Alex enviar os seus pedidos a um fornecedor de IA fora do seu computador, leia «Os seus dados e os fornecedores de IA» e assinale «Compreendo». Pedidos curtos, como «anular», funcionam sem isso.",
     "edited": "Feito. Alex alterou: {changes}",
     "edit": {
       "busy": "Alex não pode alterar os documentos agora. Tente novamente daqui a pouco.",

@@ -168,6 +168,7 @@
     "stopListening": "Voice mode is off.",
     "ignored": "OK, I'll leave that.",
     "busy": "I'm still working on your last request. Ask again in a moment.",
+    "noticeFirst": "Before Alex sends your requests to an AI provider outside your computer, read “Your data and AI providers” and check “I understand”. Short requests such as “undo” work without it.",
     "edited": "Done. Alex changed: {changes}",
     "edit": {
       "busy": "Alex can't change the documents right now. Try again in a moment.",

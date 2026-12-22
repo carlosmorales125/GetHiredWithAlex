@@ -18,6 +18,7 @@ import type { ScreenContext } from '@shared/screen-context';
 import { MAX_COMMAND_HISTORY, type CommandEntry, type voiceIpc } from '@shared/voice-ipc';
 import { z } from 'zod';
 import { hostMethods } from '@shared/worker-protocol';
+import { fastPath } from '../harness/voice/fast-path';
 import { guardCommand } from '../harness/voice/guard-command';
 import { foldFor, phrasesFor } from '../harness/voice/phrases';
 import { redactInput } from '../harness/voice/redact';
@@ -78,6 +79,12 @@ export interface CommandServiceOptions {
   onChange: (history: CommandEntry[]) => void;
   /** Stops the edit run a command started, waiting or running (as `cancel_edit` does). */
   cancelEdit?: (commandRunId: string) => boolean;
+  /**
+   * False while the model for "Understanding requests" sends requests off this computer and the
+   * notice about it wasn't read: then only requests Alex knows by itself (the fast path) run, as
+   * Prepare documents and Apply wait for the notice.
+   */
+  noticeRead?: () => Promise<boolean>;
   now?: () => number;
 }
 
@@ -208,6 +215,12 @@ export class CommandService {
       return { runId, heard };
     }
     const context = this.contextFor(screen);
+    if (!(await this.mayRun(heard, context))) {
+      const first = reply('reply.noticeFirst');
+      this.show({ ...entry, status: 'done', result: 'clarified', reply: first });
+      if (spoken) this.speak(first);
+      return { runId, heard };
+    }
     this.runs.set(runId, {
       entry,
       spoken,
@@ -381,6 +394,26 @@ export class CommandService {
   private cancel(runId: string): void {
     this.options.call('harness:cancel', { runId }).catch(() => {});
     this.end(runId, { result: 'cancelled', reply: reply('reply.cancelled') }, null);
+  }
+
+  /**
+   * Whether a request may start: always when Alex knows it by itself, with no model; otherwise
+   * only once the notice about where requests go was read (or nothing leaves this computer).
+   */
+  private async mayRun(heard: string, context: CommandContext): Promise<boolean> {
+    const { noticeRead } = this.options;
+    if (!noticeRead) return true;
+    const language = this.options.language();
+    const spoken = this.options.spokenLanguage?.() ?? null;
+    const known =
+      fastPath(heard, spoken ?? language, context) ??
+      (spoken && spoken !== language ? fastPath(heard, language, context) : null);
+    if (known) return true;
+    try {
+      return await noticeRead();
+    } catch {
+      return false;
+    }
   }
 
   private waiting(): Run | null {

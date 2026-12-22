@@ -67,6 +67,10 @@ Do the whole list once in English and once in Arabic (Settings → Language), so
 - [ ] When Alex changes a field while you type in it, "Alex changed … while you were typing there; your text is in Undo." is read once, and your typing in other fields stays.
 - [ ] "You said this" is read as text beside the change it marks (not only shown by color); "Add to …" opens a dialog that reads the sentence before its buttons, focus returns to the button after it closes, and "Added to …" is announced.
 - [ ] "Read me …" is shown and read as text in the panel, also with Voice mode off.
+- [ ] The apply choice: "Fill it for me" and "Let's fill it together" are buttons in the "How do you want to apply?" group, each read with its description (the hint for "together", and the cost estimate as text); choosing "together" opens the "Ask Alex" panel.
+- [ ] Filling in together: the "Ask Alex" panel beside the browser window can be reached by keyboard (Alex's window and the browser are separate windows: VoiceOver window chooser, NVDA and Orca Alt+Tab), and the "Filling in together" question in Alex reads "Still empty on this page" and its "Fill the rest for me" button.
+- [ ] A form request's reply ("Filled …", "Which one: …", "Choose this one yourself on the page.", "No form is being filled right now.") is read once in the panel without moving focus, also when it arrives after the page changes.
+- [ ] "Where is the Submit button" scrolls it into view in the browser and says so as text; it is never pressed, and focus stays in Alex's panel.
 - [ ] Settings → Voice: every choice has a label; recording a new shortcut says what to press and announces the new keys; downloads announce progress, done and problems; the voices are read as "Voice 1, Voice 2…", and "Preview" plays a sample.
 
 ## Dialogs

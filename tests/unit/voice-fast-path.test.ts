@@ -59,6 +59,8 @@ describe('fastPath', () => {
     expect(name('pause')).toBe('pause_queue');
     expect(name('Resume')).toBe('resume_queue');
     expect(name('undo')).toBe('undo');
+    expect(name('Stop the change.')).toBe('cancel_edit');
+    expect(name('cancel that edit')).toBe('cancel_edit');
     expect(name('redo')).toBe('redo');
     expect(name('next')).toBe('next_page');
     expect(name('what can I say?')).toBe('help');

@@ -162,7 +162,10 @@
       "bad_edit": "Cette partie n’existe pas, donc rien n’a changé. Vérifiez le numéro et réessayez.",
       "untrue": "Cette modification dirait quelque chose que votre CV ne confirme pas, donc Alex ne l’a pas faite.",
       "no_change": "Cela laisserait le document tel quel, donc rien n’a changé.",
-      "notDone": "Alex n’a pas pu faire cette modification, donc rien n’a changé. Essayez de le dire autrement."
+      "notDone": "Alex n’a pas pu faire cette modification, donc rien n’a changé. Essayez de le dire autrement.",
+      "stopping": "Arrêt de cette modification.",
+      "nothingToStop": "Aucune modification des documents n’est en cours.",
+      "cancelled": "Arrêté. Les documents n’ont pas changé."
     },
     "undone": "Annulé. Le texte précédent est de retour.",
     "redone": "Rétabli. La modification est de retour.",

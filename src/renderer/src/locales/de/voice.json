@@ -162,7 +162,10 @@
       "bad_edit": "Diesen Teil gibt es nicht, daher hat sich nichts geändert. Prüfen Sie die Nummer und versuchen Sie es erneut.",
       "untrue": "Diese Änderung würde etwas sagen, das Ihr Lebenslauf nicht belegt, daher hat Alex sie nicht vorgenommen.",
       "no_change": "Damit bliebe das Dokument, wie es ist, daher hat sich nichts geändert.",
-      "notDone": "Alex konnte diese Änderung nicht umsetzen, daher hat sich nichts geändert. Versuchen Sie, es anders zu formulieren."
+      "notDone": "Alex konnte diese Änderung nicht umsetzen, daher hat sich nichts geändert. Versuchen Sie, es anders zu formulieren.",
+      "stopping": "Die Änderung wird gestoppt.",
+      "nothingToStop": "Gerade wird keine Änderung an den Dokumenten vorgenommen.",
+      "cancelled": "Gestoppt. Die Dokumente wurden nicht geändert."
     },
     "undone": "Rückgängig gemacht. Der frühere Text ist wieder da.",
     "redone": "Wiederhergestellt. Die Änderung ist wieder da.",

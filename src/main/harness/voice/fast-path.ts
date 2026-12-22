@@ -51,6 +51,7 @@ export function fastPath(text: string, language: string, context: CommandContext
   if (is(en.YES)) return confirmPair(context) ? answer(CONFIRM_YES) : null;
   if (is(en.NO)) return confirmPair(context) ? answer(CONFIRM_NO) : null;
   if (is(en.CANCEL)) return offers(context, 'stop') ? answer('stop') : null;
+  if (is(en.CANCEL_EDIT)) return { name: 'cancel_edit', args: {} };
   if (is(en.UNDO)) return { name: 'undo', args: {} };
   if (is(en.REDO)) return { name: 'redo', args: {} };
   if (is(en.SHOW_CHANGES)) return { name: 'show_changes', args: {} };

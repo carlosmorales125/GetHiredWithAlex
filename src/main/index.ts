@@ -319,6 +319,8 @@ async function start(environment: Environment): Promise<void> {
       sendQueue();
     },
     onPage: (runId, page) => jobs.pageRead(runId, page),
+    // An edit run's requests count toward its application's documents, as History shows them.
+    chargeTo: (runId) => editRuns?.applicationOf(runId) ?? null,
     // Commands run in their own lane, and one waiting for a yes keeps its progress.
     keep: () => commands?.keep() ?? [],
   });
@@ -695,6 +697,8 @@ async function start(environment: Environment): Promise<void> {
       showChanges: (id) => send('review:showChanges', { applicationId: id }),
       exportFiles: (id) => applications.exportFiles(id),
       startEdit: (edit) => editRuns?.request(edit) ?? false,
+      editing: (id) => editRuns?.editing(id) ?? false,
+      cancelEdit: (id) => editRuns?.cancel(id) ?? false,
     },
     words: (key) => i18n.getFixedT(voiceLanguage(), 'voice')(key as never),
     reading: {
@@ -926,8 +930,8 @@ async function start(environment: Environment): Promise<void> {
   onSend('voice:played', ({ id }, event) => {
     if (isMainContents(event.sender)) session.played(id);
   });
-  onSend('review:flushed', ({ id }, event) => {
-    if (isMainContents(event.sender)) reviewFlush.flushed(id);
+  onSend('review:flushed', ({ id, ok }, event) => {
+    if (isMainContents(event.sender)) reviewFlush.flushed(id, ok);
   });
   // Test builds hear a file through Chromium's stand-in device; there is no system prompt.
   const fakeMic = !app.isPackaged && app.commandLine.hasSwitch('use-fake-device-for-media-stream');

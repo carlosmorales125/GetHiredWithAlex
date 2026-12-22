@@ -1,4 +1,5 @@
 import {
+  APPROVED_STATUSES,
   REWRITTEN_SECTIONS,
   type ApplicationStatus,
   type DocumentVersion,
@@ -80,6 +81,10 @@ export const EXECUTOR_REPLY_KEYS = [
   'reply.edit.untrue',
   'reply.edit.no_change',
   'reply.edit.notDone',
+  // Stopping a change Alex is still making: the stop, nothing to stop, and the change's own reply.
+  'reply.edit.stopping',
+  'reply.edit.nothingToStop',
+  'reply.edit.cancelled',
   'reply.notReady.documents',
   'reply.undone',
   'reply.redone',
@@ -142,15 +147,6 @@ const documentNamed = (section: string): DocumentKind | null =>
       .trim()
       .replace(/^(?:the|my) /, '')
   ] ?? null;
-
-/** Statuses whose documents were approved, so their files can be written again. */
-const APPROVED: ReadonlySet<ApplicationStatus> = new Set([
-  'documents_ready',
-  'submitted',
-  'interviewing',
-  'offer',
-  'rejected',
-]);
 
 /**
  * A wish without placeholders (`{{…}}`) and the spaces they leave. Empty when no word is left.
@@ -230,6 +226,13 @@ export interface CommandExecutorOptions {
      * False while that application already has one.
      */
     startEdit: (edit: EditRequest) => boolean;
+    /** Whether an application has an edit run waiting or running. */
+    editing: (applicationId: string) => boolean;
+    /**
+     * Stops an application's edit run (every application's when null); its own reply follows.
+     * False when there was none.
+     */
+    cancelEdit: (applicationId: string | null) => boolean;
   };
   /** A text in the `voice` namespace, in the app's language: the wishes Alex writes with. */
   words: (key: string) => string;
@@ -354,6 +357,11 @@ export class CommandExecutor {
         return this.exportDocuments(context);
       case 'edit_document':
         return this.afterFlush(context, () => this.startEdit(runId, command, context, request));
+      case 'cancel_edit':
+        // The open application's change, or any when none is open.
+        return options.documents.cancelEdit(context.applicationId)
+          ? ended('done', 'reply.edit.stopping')
+          : ended('done', 'reply.edit.nothingToStop');
       case 'approve_documents':
       case 'regenerate_section':
       case 'change_tone':
@@ -621,7 +629,7 @@ export class CommandExecutor {
     if (!applicationId || !application) return ended('clarified', 'reply.clarify.application');
     // While applying, the browser agent may be uploading the files.
     if (application.status === 'applying') return ended('failed', 'reply.edit.busy');
-    if (!APPROVED.has(application.status)) return ended('failed', 'reply.notYetApproved');
+    if (!APPROVED_STATUSES.has(application.status)) return ended('failed', 'reply.notYetApproved');
     return (await this.options.documents.exportFiles(applicationId))
       ? ended('done', 'reply.exported')
       : ended('failed', 'reply.exportFailed');
@@ -652,6 +660,9 @@ export class CommandExecutor {
       return ended('failed', 'reply.onlyAtReview');
     }
     const { documents, words } = this.options;
+    // A change Alex is still making would be lost under the answer, while its reply said it was
+    // made: the person waits for it (or stops it) first.
+    if (documents.editing(applicationId)) return ended('failed', 'reply.edit.busy');
     let optionId: string;
     let value: string | undefined;
     let details: AnswerDetails = {};

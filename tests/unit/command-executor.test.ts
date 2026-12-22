@@ -171,6 +171,8 @@ function setup(more: Partial<CommandExecutorOptions> = {}) {
       Promise.resolve(true),
     ),
     startEdit: vi.fn<CommandExecutorOptions['documents']['startEdit']>(() => true),
+    editing: vi.fn<CommandExecutorOptions['documents']['editing']>(() => false),
+    cancelEdit: vi.fn<CommandExecutorOptions['documents']['cancelEdit']>(() => false),
     readPersonalDetails: vi.fn(() => false),
     cloudVoice: vi.fn(() => false),
   };
@@ -204,6 +206,8 @@ function setup(more: Partial<CommandExecutorOptions> = {}) {
       showChanges: fakes.showChanges,
       exportFiles: fakes.exportFiles,
       startEdit: fakes.startEdit,
+      editing: fakes.editing,
+      cancelEdit: fakes.cancelEdit,
     },
     words: (key) => (key === 'speech.savedDetail' ? 'a saved detail' : `[${key}]`),
     reading: {
@@ -970,6 +974,35 @@ describe('document commands', () => {
     expect(fakes.edit).not.toHaveBeenCalled();
     expect(fakes.undo).not.toHaveBeenCalled();
     expect(fakes.answer).not.toHaveBeenCalled();
+  });
+
+  it('approves and writes nothing again while a change Alex is making waits or runs', async () => {
+    const { run, fakes } = setup();
+    fakes.editing.mockImplementation((id) => id === APP);
+    for (const command of [
+      { name: 'approve_documents', args: {} },
+      { name: 'change_tone', args: { tone: 'warm' } },
+      { name: 'regenerate_section', args: { section: 'summary' } },
+    ] as Command[]) {
+      const done = await run(command, atReview());
+      expect(done).toEqual({ result: 'failed', reply: { key: 'reply.edit.busy', params: {} } });
+    }
+    expect(fakes.answer).not.toHaveBeenCalled();
+    expect(fakes.flush).not.toHaveBeenCalled();
+  });
+
+  it("stops a change Alex is making: the open application's, or any", async () => {
+    const { run, fakes } = setup();
+    expect(await run({ name: 'cancel_edit', args: {} }, contextOf())).toEqual({
+      result: 'done',
+      reply: { key: 'reply.edit.nothingToStop', params: {} },
+    });
+    expect(fakes.cancelEdit).toHaveBeenLastCalledWith(APP);
+    fakes.cancelEdit.mockReturnValue(true);
+    expect(
+      await run({ name: 'cancel_edit', args: {} }, contextOf({ applicationId: null })),
+    ).toEqual({ result: 'done', reply: { key: 'reply.edit.stopping', params: {} } });
+    expect(fakes.cancelEdit).toHaveBeenLastCalledWith(null);
   });
 
   it('never writes what a placeholder hides into a wish', async () => {

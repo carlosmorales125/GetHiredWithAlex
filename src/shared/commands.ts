@@ -128,6 +128,8 @@ const catalog = {
     args: z.strictObject({ style: text(100) }),
   },
   approve_documents: { area: 'documents', ready: true, args: none },
+  // Stops a change Alex is still making ("make the summary shorter", then "stop").
+  cancel_edit: { area: 'documents', ready: true, args: none },
   export_documents: { area: 'documents', ready: true, args: none },
   // Browser co-pilot
   fill_field: {

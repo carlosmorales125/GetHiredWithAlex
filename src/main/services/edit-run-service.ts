@@ -24,8 +24,8 @@ export interface EditRequest {
 }
 
 interface Options {
-  runs: Pick<RunService, 'start' | 'resume' | 'discard' | 'list' | 'busy'>;
-  documents: Pick<DocumentEditService, 'forModel' | 'applyRequested'>;
+  runs: Pick<RunService, 'start' | 'resume' | 'cancel' | 'discard' | 'list' | 'busy'>;
+  documents: Pick<DocumentEditService, 'forModel' | 'applyRequested' | 'appliedFor'>;
   /** Every version of an application's documents, oldest first (undone ones left out). */
   versions: (applicationId: string) => DocumentVersion[];
   lastEdited: {
@@ -47,8 +47,10 @@ const reply = (key: string, params: Reply['params'] = {}): Reply => ({ key, para
 /**
  * Runs the `edit_document` graph for requests such as "make the summary shorter", one at a time
  * in the applications' lane (rule 4k): a request waits while Alex works on a job, then goes next.
- * Main's document calls are served only for the request a run was started for. In memory: a
- * request still waiting when Alex closes is dropped, and its leftovers are cleared on start.
+ * Main's document calls are served only for the request a run was started for. A request can be
+ * stopped, waiting or running (rule 11), and what its model requests cost counts toward its
+ * application's documents (`chargeTo`), so History shows it. In memory: a request still waiting
+ * when Alex closes is dropped, and its leftovers are cleared on start.
  */
 export class EditRunService {
   private readonly waiting: EditRequest[] = [];
@@ -58,6 +60,8 @@ export class EditRunService {
   private readonly starting = new Set<string>();
   /** How often each run went on after the worker lost it. */
   private readonly resumes = new Map<string, number>();
+  /** Runs the person stopped, until the worker says they stopped. */
+  private readonly stopping = new Set<string>();
 
   constructor(private readonly options: Options) {
     // A run from before a restart has no command to answer any more.
@@ -75,6 +79,44 @@ export class EditRunService {
     return true;
   }
 
+  /** Whether an application has a request waiting or running. */
+  editing(applicationId: string): boolean {
+    return [...this.waiting, ...this.active.values()].some(
+      (edit) => edit.applicationId === applicationId,
+    );
+  }
+
+  /** The application an edit run works for: its model requests are charged to it. */
+  applicationOf(runId: string): string | null {
+    return this.active.get(runId)?.applicationId ?? null;
+  }
+
+  /**
+   * Stops the requests of an application (of every application when null): one still waiting at
+   * once, a running one once the worker stopped it. Its command's follow-up says it was stopped,
+   * or what it did when the change was saved before the stop came. False when none was there.
+   */
+  cancel(applicationId: string | null): boolean {
+    const mine = (edit: EditRequest) =>
+      applicationId === null || edit.applicationId === applicationId;
+    let found = false;
+    for (const edit of this.waiting.filter(mine)) {
+      this.waiting.splice(this.waiting.indexOf(edit), 1);
+      this.options.onEnded(edit.commandRunId, reply('reply.edit.cancelled'), null);
+      found = true;
+    }
+    for (const [id, edit] of [...this.active]) {
+      if (!mine(edit)) continue;
+      found = true;
+      if (this.stopping.has(id)) continue;
+      this.stopping.add(id);
+      // Lost by the worker, it would only go on: it ends here.
+      if (this.viewOf(id)?.status === 'stopped') this.stopped(id, edit);
+      else void this.options.runs.cancel(id);
+    }
+    return found;
+  }
+
   /** The queue's turn for work the user waits for: goes on with a run, or starts the next. */
   startNext(): void {
     const { runs } = this.options;
@@ -82,7 +124,7 @@ export class EditRunService {
     // A run the worker lost (it restarted) goes on from its checkpoint, twice at most: a run
     // that stops the worker each time must not hold up the applications' lane.
     for (const [id, edit] of this.active) {
-      if (this.viewOf(id)?.status !== 'stopped') continue;
+      if (this.stopping.has(id) || this.viewOf(id)?.status !== 'stopped') continue;
       const resumed = this.resumes.get(id) ?? 0;
       if (resumed >= MAX_RESUMES) {
         this.finish(id, edit, reply('reply.edit.notDone'), null);
@@ -120,6 +162,10 @@ export class EditRunService {
         this.finish(id, edit, reply('reply.failed'), null);
         continue;
       }
+      if (view.status === 'stopped' && this.stopping.has(id)) {
+        this.stopped(id, edit);
+        continue;
+      }
       if (view.status !== 'done' && view.status !== 'failed') continue;
       const { reply: said, versionId } =
         view.status === 'done' ? this.ended(edit, view.result) : failed(view.error);
@@ -127,9 +173,19 @@ export class EditRunService {
     }
   }
 
+  /** A run the person stopped: what it saved before the stop, or that it was stopped. */
+  private stopped(id: string, edit: EditRequest): void {
+    const saved = this.options.documents.appliedFor(edit.commandRunId, edit.kind);
+    const { reply: said, versionId } = saved
+      ? this.ended(edit, { result: saved })
+      : { reply: reply('reply.edit.cancelled'), versionId: null };
+    this.finish(id, edit, said, versionId);
+  }
+
   private finish(id: string, edit: EditRequest, said: Reply, versionId: string | null): void {
     this.active.delete(id);
     this.resumes.delete(id);
+    this.stopping.delete(id);
     void this.options.runs.discard(id);
     this.options.onEnded(edit.commandRunId, said, versionId);
   }
@@ -191,13 +247,23 @@ export class EditRunService {
     const now = versions[at];
     const before = at > 0 ? versions[at - 1] : undefined;
     const changes = now && before ? diffDocuments(edit.kind, before.content, now.content) : [];
+    // Typing the review kept under the edit puts the edit again on top (same cause, same base):
+    // that copy is the version on screen.
+    const shown =
+      now &&
+      versions
+        .slice(at + 1)
+        .findLast(
+          (later) =>
+            later.author === 'alex' && later.cause === now.cause && later.basedOn === now.basedOn,
+        );
     return {
       // What the person said in their own words may go to the base resume too, from the review.
       reply: reply(result.stated.length > 0 ? 'reply.statedOffer' : 'reply.edited', {
         // A JSON array: entries' names may hold any character.
         changes: JSON.stringify(changeParts(changes, now?.content)),
       }),
-      versionId: now?.id ?? null,
+      versionId: (shown || now)?.id ?? null,
     };
   }
 }

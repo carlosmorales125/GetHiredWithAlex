@@ -256,6 +256,8 @@ export function guardCommand(
     return guardFieldValue(command, command.args.value, context, request);
   }
   if (command.name === 'open_application') return guardOpen(command, context);
+  // Stopping a change needs no open application: with none, any change Alex is making stops.
+  if (command.name === 'cancel_edit') return { kind: 'run', command };
   if (COMMAND_AREAS[command.name] === 'documents') return guardDocuments(command, context);
   if (command.name === 'pause_queue') {
     return context.queuePaused

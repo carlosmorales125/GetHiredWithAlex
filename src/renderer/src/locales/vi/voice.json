@@ -162,7 +162,10 @@
       "bad_edit": "Không có phần đó nên chưa có gì thay đổi. Hãy kiểm tra số thứ tự rồi thử lại.",
       "untrue": "Thay đổi đó sẽ nêu điều mà CV của bạn không chứng minh được, nên Alex không thực hiện.",
       "no_change": "Như vậy tài liệu vẫn giữ nguyên, nên chưa có gì thay đổi.",
-      "notDone": "Alex không thực hiện được thay đổi đó nên chưa có gì thay đổi. Hãy thử nói theo cách khác."
+      "notDone": "Alex không thực hiện được thay đổi đó nên chưa có gì thay đổi. Hãy thử nói theo cách khác.",
+      "stopping": "Đang dừng thay đổi đó.",
+      "nothingToStop": "Hiện không có thay đổi nào đang diễn ra trên tài liệu.",
+      "cancelled": "Đã dừng. Tài liệu không thay đổi."
     },
     "undone": "Đã hoàn tác. Văn bản trước đó đã trở lại.",
     "redone": "Đã làm lại. Thay đổi đã trở lại.",

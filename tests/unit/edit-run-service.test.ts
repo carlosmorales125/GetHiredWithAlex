@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import type { DocumentVersion, TailoredResume } from '@shared/application';
 import type { RunView } from '@shared/harness';
+import type { EditOutcome } from '@shared/document-edits';
 import type { Reply } from '@shared/replies';
 import { emptyResume } from '@shared/resume';
 import { EditRunService, type EditRequest } from '../../src/main/services/edit-run-service';
@@ -22,7 +23,12 @@ const request = (more: Partial<EditRequest> = {}): EditRequest => ({
   ...more,
 });
 
-function setup(views: RunView[] = []) {
+const VERSIONS = [
+  { id: 'version-1', kind: 'resume', version: 1, content: { ...resume, summary: 'Long.' } },
+  { id: 'version-2', kind: 'resume', version: 2, content: resume },
+] as DocumentVersion[];
+
+function setup(views: RunView[] = [], versions: DocumentVersion[] = VERSIONS) {
   let busy = false;
   const started: { graph: string; input: unknown; id: string }[] = [];
   const ended: { runId: string; reply: Reply; versionId: string | null }[] = [];
@@ -38,6 +44,12 @@ function setup(views: RunView[] = []) {
       return Promise.resolve(view);
     }),
     resume: vi.fn(() => Promise.resolve()),
+    cancel: vi.fn((id: string) => {
+      // The worker says it stopped.
+      const view = views.find((one) => one.id === id);
+      if (view) view.status = 'stopped';
+      return Promise.resolve();
+    }),
     discard: vi.fn((id: string) => {
       const at = views.findIndex((view) => view.id === id);
       if (at !== -1) views.splice(at, 1);
@@ -52,17 +64,14 @@ function setup(views: RunView[] = []) {
       document: resume,
     })),
     applyRequested: vi.fn(() => ({ ok: false as const, reason: 'busy' as const })),
+    appliedFor: vi.fn((): EditOutcome | null => null),
   };
   const lastEdited = new LastEdited();
   const next = vi.fn();
   const service = new EditRunService({
     runs: runs,
     documents: documents,
-    versions: () =>
-      [
-        { id: 'version-1', kind: 'resume', version: 1, content: { ...resume, summary: 'Long.' } },
-        { id: 'version-2', kind: 'resume', version: 2, content: resume },
-      ] as DocumentVersion[],
+    versions: () => versions,
     lastEdited,
     language: () => 'en',
     next,
@@ -242,6 +251,71 @@ describe('the edit runs', () => {
     service.runsChanged();
     expect(ended[0]!.reply.key).toBe('reply.failed');
     expect(service.request(request())).toBe(true);
+  });
+
+  it('stops a request still waiting, at once, and says so', () => {
+    const { service, setBusy, started, ended, next } = setup();
+    setBusy(true);
+    service.request(request());
+    expect(service.editing(APP)).toBe(true);
+    expect(service.cancel('33333333-3333-4333-8333-333333333333')).toBe(false);
+    expect(service.cancel(APP)).toBe(true);
+    expect(ended).toEqual([
+      { runId: COMMAND, reply: { key: 'reply.edit.cancelled', params: {} }, versionId: null },
+    ]);
+    expect(service.editing(APP)).toBe(false);
+    setBusy(false);
+    service.startNext();
+    expect(started).toEqual([]);
+    expect(next).toHaveBeenCalledTimes(1);
+    expect(service.cancel(null)).toBe(false);
+  });
+
+  it('stops a running request (rule 11), and never goes on with it', () => {
+    const { service, runs, started, ended } = setup();
+    service.request(request());
+    service.startNext();
+    const id = started[0]!.id;
+    expect(service.applicationOf(id)).toBe(APP);
+    expect(service.cancel(null)).toBe(true);
+    expect(runs.cancel).toHaveBeenCalledWith(id);
+    // The worker said it stopped: it isn't resumed, and the command hears it was stopped.
+    service.startNext();
+    expect(runs.resume).not.toHaveBeenCalled();
+    service.runsChanged();
+    expect(ended).toEqual([
+      { runId: COMMAND, reply: { key: 'reply.edit.cancelled', params: {} }, versionId: null },
+    ]);
+    expect(runs.discard).toHaveBeenCalledWith(id);
+    expect(service.applicationOf(id)).toBeNull();
+    expect(service.editing(APP)).toBe(false);
+  });
+
+  it('says what a stopped run saved when the change was made before the stop came', () => {
+    const { service, documents, ended } = setup();
+    service.request(request());
+    service.startNext();
+    documents.appliedFor.mockReturnValue({ ok: true, version: 2, stated: [] });
+    service.cancel(APP);
+    service.runsChanged();
+    expect(documents.appliedFor).toHaveBeenCalledWith(COMMAND, 'resume');
+    expect(ended[0]).toMatchObject({ reply: { key: 'reply.edited' }, versionId: 'version-2' });
+  });
+
+  it('names the version on screen when typing was kept under the edit', () => {
+    // Versions as keepTyping leaves them: Alex's edit, the typing, then the edit again on top.
+    const edited = { cause: 'shorter', basedOn: 1, author: 'alex' };
+    const versions = [
+      { id: 'version-1', kind: 'resume', version: 1, author: 'alex', cause: null, basedOn: null },
+      { id: 'version-2', kind: 'resume', version: 2, ...edited },
+      { id: 'version-3', kind: 'resume', version: 3, author: 'you', cause: null, basedOn: null },
+      { id: 'version-4', kind: 'resume', version: 4, ...edited },
+    ].map((one) => ({ ...one, content: resume })) as DocumentVersion[];
+    const { service, finish, ended } = setup([], versions);
+    service.request(request());
+    service.startNext();
+    finish('done', { result: { result: { ok: true, version: 2, stated: [] } } });
+    expect(ended[0]!.versionId).toBe('version-4');
   });
 
   it('clears edit runs left from before Alex restarted', () => {

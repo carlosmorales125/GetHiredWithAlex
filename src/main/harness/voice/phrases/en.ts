@@ -43,6 +43,17 @@ export const YES = [
 ];
 export const NO = ['no', 'nope', 'nah', 'not now'];
 export const CANCEL = ['cancel', 'stop', 'never mind', 'nevermind'];
+/** Stops a change Alex is still making to the documents. */
+export const CANCEL_EDIT = [
+  'stop the change',
+  'stop that change',
+  'cancel the change',
+  'cancel that change',
+  'stop the edit',
+  'cancel the edit',
+  'cancel that edit',
+  'stop editing',
+];
 export const UNDO = ['undo', 'undo that', 'undo it'];
 export const REDO = ['redo', 'redo that', 'redo it'];
 export const PAUSE = ['pause', 'pause the queue'];

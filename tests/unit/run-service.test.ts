@@ -16,8 +16,9 @@ let questions: Record<string, unknown>;
 let targets: Promise<Targets>;
 
 const connect = () => openDatabase({ file: join(folder, 'alex.db'), migrationsFolder });
-const create = (onChange = () => {}) =>
+const create = (onChange = () => {}, chargeTo?: (runId: string) => string | null) =>
   new RunService({
+    ...(chargeTo ? { chargeTo } : {}),
     database,
     targets: () => targets,
     call: (method, value) => {
@@ -182,6 +183,31 @@ describe('RunService', () => {
     // A provider that doesn't say what a request cost makes the total unknown.
     says('harness:usage', { ...usage, ...counts, provider: 'openrouter', cost: null });
     expect(service.list()).toMatchObject([{ spent: { requests: 3, cost: null } }]);
+  });
+
+  it("records a run's requests under the id it is charged to, such as an edit's application", async () => {
+    const APP = '99999999-9999-4999-8999-999999999999';
+    service = create(undefined, (runId) => (runId === 'edit-run' ? APP : null));
+    await service.start('edit_document', input, 'edit-run');
+    const usage = {
+      task: 'resume',
+      provider: 'openrouter',
+      model: 'a/b',
+      promptVersion: 'edit-document.v1',
+      inputTokens: 1,
+      outputTokens: 1,
+      cost: 0.5,
+    };
+    says('harness:usage', { ...usage, runId: 'edit-run' });
+    says('harness:usage', { ...usage, runId: 'other-run' });
+    expect(database.client.prepare('select run_id, cost from llm_usage order by id').all()).toEqual(
+      [
+        { run_id: APP, cost: 0.5 },
+        { run_id: 'other-run', cost: 0.5 },
+      ],
+    );
+    // The run still shows what it cost while it lasts.
+    expect(service.list()).toMatchObject([{ id: 'edit-run', spent: { requests: 1, cost: 0.5 } }]);
   });
 
   it('remembers the spending of a run across a restart', async () => {

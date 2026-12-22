@@ -625,6 +625,16 @@ describe('the command service', () => {
       expect(spoken).toEqual([]);
     });
 
+    it('shows an edit the person stopped as cancelled', async () => {
+      const { runId } = await service.send('make the summary shorter');
+      working(runId);
+      service.followUp(runId, { key: 'reply.edit.cancelled', params: {} });
+      expect(service.history()[0]).toMatchObject({
+        result: 'cancelled',
+        reply: { key: 'reply.edit.cancelled' },
+      });
+    });
+
     it('ends the command with the follow-up when the edit ended first', async () => {
       const { runId } = await service.send('make the summary shorter');
       service.followUp(runId, edited, 'version-2');

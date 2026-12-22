@@ -162,7 +162,10 @@
       "bad_edit": "Essa parte não existe, então nada mudou. Confira o número e tente de novo.",
       "untrue": "Essa mudança diria algo que seu currículo não comprova, então o Alex não a fez.",
       "no_change": "Isso deixaria o documento como está, então nada mudou.",
-      "notDone": "O Alex não conseguiu fazer essa mudança, então nada mudou. Tente dizer de outro jeito."
+      "notDone": "O Alex não conseguiu fazer essa mudança, então nada mudou. Tente dizer de outro jeito.",
+      "stopping": "Parando essa alteração.",
+      "nothingToStop": "Nenhuma alteração nos documentos está em andamento agora.",
+      "cancelled": "Parado. Os documentos não mudaram."
     },
     "undone": "Desfeito. O texto anterior voltou.",
     "redone": "Refeito. A mudança voltou.",

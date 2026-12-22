@@ -34,6 +34,7 @@ const VALID: Record<string, Record<string, unknown>> = {
   switch_letter_style: { style: 'Plain' },
   approve_documents: {},
   export_documents: {},
+  cancel_edit: {},
   fill_field: { field: 'the salary box' },
   change_answer: { field: 'notice period', value: '2 weeks' },
   skip_field: { field: 'the second dropdown' },
@@ -57,7 +58,7 @@ const VALID: Record<string, Record<string, unknown>> = {
 describe('the command catalog', () => {
   it('holds exactly the commands of the plan', () => {
     expect([...COMMAND_NAMES].sort()).toEqual(Object.keys(VALID).sort());
-    expect(COMMAND_NAMES).toHaveLength(41);
+    expect(COMMAND_NAMES).toHaveLength(42);
     expect(Object.keys(COMMAND_AREAS).sort()).toEqual([...COMMAND_NAMES].sort());
   });
 
@@ -113,6 +114,7 @@ describe('the command catalog', () => {
       'switch_letter_style',
       'approve_documents',
       'export_documents',
+      'cancel_edit',
     ];
     expect([...AVAILABLE_COMMANDS].sort()).toEqual([...expected].sort());
     expect(COMMAND_AREAS.undo).toBe('documents');

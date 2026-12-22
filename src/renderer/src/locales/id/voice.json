@@ -162,7 +162,10 @@
       "bad_edit": "Bagian itu tidak ada, jadi tidak ada yang berubah. Periksa nomornya lalu coba lagi.",
       "untrue": "Perubahan itu akan menyatakan sesuatu yang tidak didukung CV Anda, jadi Alex tidak membuatnya.",
       "no_change": "Itu akan membuat dokumen tetap sama, jadi tidak ada yang berubah.",
-      "notDone": "Alex tidak bisa membuat perubahan itu, jadi tidak ada yang berubah. Coba katakan dengan cara lain."
+      "notDone": "Alex tidak bisa membuat perubahan itu, jadi tidak ada yang berubah. Coba katakan dengan cara lain.",
+      "stopping": "Menghentikan perubahan itu.",
+      "nothingToStop": "Saat ini tidak ada perubahan dokumen yang sedang berjalan.",
+      "cancelled": "Dihentikan. Dokumen tidak berubah."
     },
     "undone": "Diurungkan. Teks sebelumnya sudah kembali.",
     "redone": "Diulangi. Perubahannya kembali.",

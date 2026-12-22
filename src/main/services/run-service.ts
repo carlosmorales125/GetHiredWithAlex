@@ -22,6 +22,11 @@ interface Options {
   onPage?: (runId: string, page: Page) => void;
   /** More runs whose progress must stay, such as commands that wait for a yes (their own lane). */
   keep?: () => string[];
+  /**
+   * Whose cost a run's model requests are: another id (an edit run's application) or null for
+   * the run's own. History adds up the cost by that id.
+   */
+  chargeTo?: (runId: string) => string | null;
 }
 
 /** Finished runs shown until the app closes. */
@@ -140,7 +145,11 @@ export class RunService {
       try {
         this.options.database?.db
           .insert(llmUsage)
-          .values({ ...event.payload, createdAt: Date.now() })
+          .values({
+            ...event.payload,
+            runId: this.options.chargeTo?.(runId) ?? runId,
+            createdAt: Date.now(),
+          })
           .run();
       } catch {
         // The total for this session is still right. Only the history misses a request.

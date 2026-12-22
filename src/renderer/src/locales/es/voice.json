@@ -162,7 +162,10 @@
       "bad_edit": "Esa parte no está, así que no cambió nada. Revisa el número e inténtalo de nuevo.",
       "untrue": "Ese cambio diría algo que tu currículum no respalda, así que Alex no lo hizo.",
       "no_change": "Eso dejaría el documento igual, así que no cambió nada.",
-      "notDone": "Alex no pudo hacer ese cambio, así que no cambió nada. Prueba a decirlo de otra forma."
+      "notDone": "Alex no pudo hacer ese cambio, así que no cambió nada. Prueba a decirlo de otra forma.",
+      "stopping": "Deteniendo ese cambio.",
+      "nothingToStop": "Ahora no hay ningún cambio en curso en los documentos.",
+      "cancelled": "Detenido. Los documentos no cambiaron."
     },
     "undone": "Deshecho. El texto anterior está de vuelta.",
     "redone": "Rehecho. El cambio está de vuelta.",

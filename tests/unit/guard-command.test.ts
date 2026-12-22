@@ -202,6 +202,15 @@ describe('guardCommand', () => {
         expect(REPLY_KEYS).toContain(key);
       }
     });
+
+    it('stops a change at once, with or without an open application', () => {
+      const stop: Command = { name: 'cancel_edit', args: {} };
+      expect(guardCommand(stop, ctx())).toEqual({ kind: 'run', command: stop });
+      expect(guardCommand(stop, ctx({ applicationId: APP }))).toEqual({
+        kind: 'run',
+        command: stop,
+      });
+    });
   });
 
   describe('fix round 1', () => {

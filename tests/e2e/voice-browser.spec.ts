@@ -21,7 +21,7 @@ const isCommand = (request: ChatRequest) => JSON.stringify(request.body).include
 
 test.beforeEach(async () => {
   models = await startModelServer();
-  site = await startMockAts();
+  site = await startMockAts({ tallLastStep: true });
   commandAnswers = [];
   otherAnswers = [developer, acmeJob];
   models.state.answers = [
@@ -143,6 +143,20 @@ test('tells Alex what to fill while it fills: a value, the optional questions, a
   expect(first).toMatchObject({ phone: '555 0100', email: 'maya@example.net', first: 'Maya' });
   expect(second).toMatchObject({ company: '', school: '', heard: '', why: '', project: '' });
   expect(site.state.submitted).toBe(false);
+
+  // "Where is the submit button?" at the review: Alex brings it into view, and never presses it.
+  await expect.poll(() => site.state.submitInView, { timeout: 30_000 }).toBe(false);
+  await ask(
+    panel,
+    'where is the submit button',
+    "The Submit button is at the bottom of the page. Click it yourself when you're ready.",
+  );
+  await expect.poll(() => site.state.submitInView, { timeout: 30_000 }).toBe(true);
+  // Back at the review, the application still the person's to send.
+  await expect(apply).toContainText('Alex stopped before sending.');
+  await page.waitForTimeout(1_000);
+  expect(site.state.submitted).toBe(false);
+  expect(site.state.steps).toHaveLength(2);
 
   // The fill log keeps what was said, redacted, and what Alex did: never the number.
   await apply.getByRole('button', { name: 'Not now' }).click();

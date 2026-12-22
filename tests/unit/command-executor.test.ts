@@ -586,13 +586,16 @@ describe('the command executor', () => {
     expect(done.reply?.key).toBe('reply.stopListening');
   });
 
-  it('runs nothing for commands that come later', async () => {
+  it('scrolls nothing without a form being filled', async () => {
     const { run, fakes } = setup();
     for (const command of [
       { name: 'where_is_submit', args: {} },
       { name: 'scroll', args: { direction: 'down' } },
     ] as Command[]) {
-      expect((await run(command)).result).toBe('not_yet');
+      expect(await run(command)).toMatchObject({
+        result: 'clarified',
+        reply: { key: 'reply.notReady.form' },
+      });
     }
     expect(fakes.open).not.toHaveBeenCalled();
     expect(fakes.answer).not.toHaveBeenCalled();
@@ -1230,8 +1233,12 @@ describe('the form the browser agent fills', () => {
   const onForm = (more: Partial<CommandContext> = {}) => contextOf({ form: FORM, ...more });
 
   function fill(more: Partial<NonNullable<CommandExecutorOptions['apply']>> = {}) {
-    const sent: { how: 'direct' | 'together'; directive: Directive; did: string; run: string }[] =
-      [];
+    const sent: {
+      how: 'direct' | 'together' | 'scroll';
+      directive: Directive;
+      did: string;
+      run: string;
+    }[] = [];
     const notes: unknown[] = [];
     const apply: NonNullable<CommandExecutorOptions['apply']> = {
       direct: vi.fn((_id: string, directive: Directive, note: DirectiveNote) => {
@@ -1242,6 +1249,10 @@ describe('the form the browser agent fills', () => {
         for (const directive of directives) {
           sent.push({ how: 'together', directive, did: note.did, run: note.commandRunId });
         }
+        return Promise.resolve(true);
+      }),
+      scroll: vi.fn((id: string, directive: Directive) => {
+        sent.push({ how: 'scroll', directive, did: '', run: id });
         return Promise.resolve(true);
       }),
       lookup: vi.fn(() => null),
@@ -1260,6 +1271,57 @@ describe('the form the browser agent fills', () => {
       });
     return { ...done, run, apply, sent, notes };
   }
+
+  it('scrolls the page, or brings Submit into view, and never sends anything else', async () => {
+    const { run, sent } = fill();
+    const down = await run({ name: 'scroll', args: { direction: 'down' } });
+    expect(down).toEqual({
+      result: 'done',
+      reply: { key: 'reply.directive.scroll', params: { direction: 'down' } },
+    });
+    const where = await run({ name: 'where_is_submit', args: {} });
+    expect(where).toEqual({ result: 'done', reply: { key: 'reply.submitHere', params: {} } });
+    expect(sent.map(({ directive }) => directive)).toEqual([
+      expect.objectContaining({ kind: 'scroll', to: 'down' }),
+      expect.objectContaining({ kind: 'scroll', to: 'submit' }),
+    ]);
+    // Only as scrolls, for the application whose form it is: never a directive that fills.
+    expect(sent.map(({ how, run }) => [how, run])).toEqual([
+      ['scroll', APP],
+      ['scroll', APP],
+    ]);
+  });
+
+  it('at the review, only scrolls: nothing is filled any more', async () => {
+    const { run, sent } = fill();
+    const review = onForm({ form: { ...FORM, atReview: true } });
+    expect((await run({ name: 'where_is_submit', args: {} }, review)).reply?.key).toBe(
+      'reply.submitHere',
+    );
+    for (const command of [
+      { name: 'fill_field', args: { field: { label: 'phone' }, value: '{{dictated.0}}' } },
+      { name: 'skip_optional', args: {} },
+      { name: 'next_page', args: {} },
+    ] as Command[]) {
+      expect(await run(command, review, { '{{dictated.0}}': '555 0100' }), command.name).toEqual({
+        result: 'clarified',
+        reply: { key: 'reply.notReady.form', params: {} },
+      });
+    }
+    expect(sent).toHaveLength(1);
+  });
+
+  it('says a scroll waits for the answer to the question on the screen', async () => {
+    const { run, fakes } = fill({ scroll: vi.fn(() => Promise.resolve(false)) });
+    fakes.pending.mockReturnValue({ kind: 'ask_person' } as PendingInterrupt);
+    expect((await run({ name: 'where_is_submit', args: {} })).reply?.key).toBe(
+      'reply.directive.notNow',
+    );
+    fakes.pending.mockReturnValue(null);
+    expect((await run({ name: 'scroll', args: { direction: 'up' } })).reply?.key).toBe(
+      'reply.notReady.form',
+    );
+  });
 
   it('turns each command into its directive for the application whose form it is', async () => {
     const { run, sent } = fill();

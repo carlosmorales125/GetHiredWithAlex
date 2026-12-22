@@ -79,6 +79,11 @@ export const formContextSchema = z.strictObject({
   /** The form's language, as the fill reads its labels. */
   language: z.enum(FORM_LANGUAGE_CODES),
   fields: z.array(contextFieldSchema).max(MAX_CONTEXT_FIELDS),
+  /**
+   * The run waits at the review before sending: the page is still open, to scroll and find
+   * Submit on, and nothing is filled any more.
+   */
+  atReview: z.literal(true).optional(),
 });
 export type FormContext = z.infer<typeof formContextSchema>;
 

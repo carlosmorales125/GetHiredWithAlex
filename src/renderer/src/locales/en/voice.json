@@ -204,8 +204,11 @@
       "takeOver": "Go ahead. I won't touch the page until you say “continue”.",
       "resumed": "Okay. Going on with the form.",
       "notPaused": "Filling isn't paused right now.",
+      "scroll": "{direction, select, up {Okay. Scrolling up.} down {Okay. Scrolling down.} top {Okay. Going to the top of the page.} other {Okay. Going to the bottom of the page.}}",
+      "notNow": "Answer the question on the screen first, then ask me again.",
       "dropped": "Filling ended before I could use what you said."
     },
+    "submitHere": "The Submit button is at the bottom of the page. Click it yourself when you're ready.",
     "remaining": {
       "none": "Nothing on this page is still empty.",
       "required": "Still empty and required: {required}.",

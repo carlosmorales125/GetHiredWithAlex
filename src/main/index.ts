@@ -721,6 +721,7 @@ async function start(environment: Environment): Promise<void> {
     apply: {
       direct: (id, directive, note) => apply.direct(id, directive, note),
       together: (id, directives, note) => apply.together(id, directives, note),
+      scroll: (id, directive) => apply.scroll(id, directive),
       lookup: (id, field, source) => apply.lookup(id, field, source),
       uploadedFile: (id, kind) => apply.uploadedFile(id, kind),
       noteVoice: (id, entry) => apply.noteVoice(id, entry),

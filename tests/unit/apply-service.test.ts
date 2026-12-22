@@ -427,14 +427,14 @@ describe('ApplyService', () => {
     // With no application open, the one being filled; never for another open application.
     expect(service.form(null)).toEqual({ applicationId: id, language: 'en', fields });
     expect(service.form(other)).toBeNull();
-    // At a question of the fill too, but not at the review.
+    // At a question of the fill too; at the review marked so, only to scroll and find Submit.
     says({ type: 'harness:interrupt', payload: { runId: id, question: { kind: 'paused' } } });
     expect(service.form(id)).not.toBeNull();
     says({
       type: 'harness:interrupt',
       payload: { runId: id, question: { kind: 'review_before_submit' } },
     });
-    expect(service.form(id)).toBeNull();
+    expect(service.form(id)).toEqual({ applicationId: id, language: 'en', fields, atReview: true });
     await service.stop(id);
     expect(service.form(null)).toBeNull();
   });
@@ -503,6 +503,38 @@ describe('ApplyService', () => {
     // The answer, which is saved with the run, holds nothing the user said.
     expect(after.at(-1)![1]).toMatchObject({ answer: { action: 'direct' } });
     expect(JSON.stringify(after.at(-1))).not.toMatch(/123-45-6789|social/);
+  });
+
+  it('scrolls now: while filling, filling together, paused or at the review', async () => {
+    const id = addApplication();
+    const scroll = (n: number) =>
+      ({ id: `s${n}`, said: 'where is submit', kind: 'scroll', to: 'submit' }) as const;
+    expect(await service.scroll(id, scroll(0))).toBe(false);
+    await service.start(id);
+    says({ type: 'harness:progress', payload: { runId: id, finishedNode: 'plan_step' } });
+    // While it fills: to the mailbox, taken at the next page read.
+    expect(await service.scroll(id, scroll(1))).toBe(true);
+    expect(calls.at(-1)![0]).toBe('harness:direct');
+    // Paused, filling together and at the review: the mailbox, then a bare `direct` answer.
+    for (const [n, question] of [
+      [2, { kind: 'paused' }],
+      [3, { kind: 'await_directive', remaining: [] }],
+      [4, { kind: 'review_before_submit', reason: 'final', fills: [], yourself: [] }],
+    ] as const) {
+      says({ type: 'harness:interrupt', payload: { runId: id, question } });
+      expect(await service.scroll(id, scroll(n)), question.kind).toBe(true);
+      expect(calls.slice(-2).map(([name, input]) => [name, input])).toEqual([
+        ['harness:direct', { runId: id, directive: scroll(n) }],
+        ['harness:answer', expect.objectContaining({ answer: { action: 'direct' } })],
+      ]);
+    }
+    // At any other question it would wait for the answer: refused. Only scrolls, never more.
+    says({ type: 'harness:interrupt', payload: { runId: id, question: { kind: 'takeover' } } });
+    const before = calls.length;
+    expect(await service.scroll(id, scroll(5))).toBe(false);
+    says({ type: 'harness:interrupt', payload: { runId: id, question: { kind: 'paused' } } });
+    expect(await service.scroll(id, directive as never)).toBe(false);
+    expect(calls.length).toBe(before);
   });
 
   it('filling together: only at that question, and only with directives', async () => {

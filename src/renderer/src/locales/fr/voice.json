@@ -204,8 +204,11 @@
       "takeOver": "Allez-y. Je ne toucherai pas à la page tant que vous n’aurez pas dit « continuer ».",
       "resumed": "D’accord. Je reprends le formulaire.",
       "notPaused": "Le remplissage n’est pas en pause pour le moment.",
+      "scroll": "{direction, select, up {D’accord. Je fais défiler vers le haut.} down {D’accord. Je fais défiler vers le bas.} top {D’accord. Je vais en haut de la page.} other {D’accord. Je vais en bas de la page.}}",
+      "notNow": "Répondez d’abord à la question affichée à l’écran, puis redemandez-moi.",
       "dropped": "Le remplissage s’est terminé avant que je puisse utiliser ce que vous avez dit."
     },
+    "submitHere": "Le bouton Envoyer est en bas de la page. Cliquez dessus vous-même quand vous le souhaitez.",
     "remaining": {
       "none": "Plus rien n’est vide sur cette page.",
       "required": "Encore vides et obligatoires : {required}.",

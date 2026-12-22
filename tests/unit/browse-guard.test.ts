@@ -1,10 +1,17 @@
+import ts from 'typescript';
 import { describe, expect, it } from 'vitest';
 import {
   budgetState,
   checkAction,
   isAllowedAddress,
+  scrollCall,
+  submitControl,
   type BrowseContext,
 } from '../../src/main/harness/guards/browse';
+import { SUBMIT_WORDS } from '../../src/main/harness/guards/submit';
+import { allowedEvaluate, McpClient } from '../../src/main/mcp/client';
+import { SCROLL_PAGE, SCROLL_SCRIPTS, SCROLL_TO_ELEMENT } from '../../src/main/mcp/scroll-script';
+import type { FormLanguage } from '../../src/shared/languages';
 import type { PageButton, PageField } from '../../src/main/mcp/snapshot';
 
 const fields: PageField[] = [
@@ -348,5 +355,155 @@ describe('budgets', () => {
     expect(budgetState({ steps: 1, minutes: 20, cost: 0 }, limits)).toBe('over');
     // Local models cost nothing: no cost limit to reach.
     expect(budgetState({ steps: 1, minutes: 1, cost: 0 }, { ...limits, maxCost: 0 })).toBe('ok');
+  });
+});
+
+/** Every call a script makes, by the name it calls, and every name it reads or writes. */
+function parsed(script: string) {
+  const file = ts.createSourceFile('scroll.ts', `const run = ${script};`, ts.ScriptTarget.Latest);
+  const calls: string[] = [];
+  const names: string[] = [];
+  const assigned: string[] = [];
+  const kinds = new Set<string>();
+  const visit = (node: ts.Node) => {
+    kinds.add(ts.SyntaxKind[node.kind]);
+    if (ts.isIdentifier(node)) names.push(node.text);
+    if (ts.isCallExpression(node)) {
+      const callee = node.expression;
+      calls.push(ts.isPropertyAccessExpression(callee) ? callee.name.text : callee.getText(file));
+    }
+    if (
+      ts.isBinaryExpression(node) &&
+      node.operatorToken.kind >= ts.SyntaxKind.FirstAssignment &&
+      node.operatorToken.kind <= ts.SyntaxKind.LastAssignment
+    ) {
+      assigned.push(node.left.getText(file));
+    }
+    ts.forEachChild(node, visit);
+  };
+  visit(file);
+  return {
+    calls,
+    names,
+    assigned,
+    kinds,
+    errors: (file as { parseDiagnostics?: unknown[] }).parseDiagnostics ?? [],
+  };
+}
+
+describe('the scroll scripts', () => {
+  const scripts = [...SCROLL_SCRIPTS];
+  const FORBIDDEN = [
+    'click',
+    'submit',
+    'requestSubmit',
+    'focus',
+    'dispatchEvent',
+    'press',
+    'keydown',
+    'keyup',
+    'keypress',
+    'Event',
+    'fetch',
+    'eval',
+    'Function',
+    'location',
+    'href',
+    'form',
+  ];
+
+  it('are each a function that only scrolls', () => {
+    expect(scripts.length).toBe(5);
+    for (const script of scripts) {
+      const { calls, names, assigned, kinds, errors } = parsed(script);
+      expect(errors, script).toEqual([]);
+      // `scrollIntoView` and `scrollBy`, and nothing else is called.
+      expect(calls.length, script).toBe(1);
+      for (const call of calls) expect(['scrollIntoView', 'scrollBy'], script).toContain(call);
+      // Nothing is set, made or thrown in the page.
+      expect(assigned, script).toEqual([]);
+      for (const kind of ['NewExpression', 'TaggedTemplateExpression', 'ImportKeyword'])
+        expect(kinds.has(kind), `${kind} in ${script}`).toBe(false);
+      for (const word of FORBIDDEN) {
+        expect(names, script).not.toContain(word);
+        expect(script.toLowerCase(), script).not.toContain(word.toLowerCase());
+      }
+    }
+  });
+
+  it('scroll one element into view, or the page a way', () => {
+    expect(parsed(SCROLL_TO_ELEMENT).calls).toEqual(['scrollIntoView']);
+    for (const script of Object.values(SCROLL_PAGE))
+      expect(parsed(script).calls).toEqual(['scrollBy']);
+  });
+
+  it('are the only page script the client sends', async () => {
+    for (const script of scripts) expect(allowedEvaluate({ function: script })).toBe(true);
+    expect(allowedEvaluate({ element: 'Submit', target: 'e40', function: SCROLL_TO_ELEMENT })).toBe(
+      true,
+    );
+    // Another script, the same one changed by a space, or with more arguments: refused.
+    expect(allowedEvaluate({ function: '() => document.forms[0].submit()' })).toBe(false);
+    expect(allowedEvaluate({ function: `${SCROLL_TO_ELEMENT} ` })).toBe(false);
+    expect(allowedEvaluate({ function: SCROLL_TO_ELEMENT, filename: 'out.txt' })).toBe(false);
+    expect(allowedEvaluate({})).toBe(false);
+    const client = new McpClient({ command: 'node', cliPath: '/nowhere/cli.js', args: [] });
+    await expect(
+      client.call('browser_evaluate', { target: 'e40', function: '(element) => element.click()' }),
+    ).rejects.toThrow(/is not allowed/);
+  });
+});
+
+describe('scrolling', () => {
+  it('makes a call only with a fixed scroll script', () => {
+    expect(scrollCall('down')).toEqual({
+      tool: 'browser_evaluate',
+      args: { function: SCROLL_PAGE.down },
+    });
+    expect(scrollCall({ ref: 'e34', name: 'Submit application' })).toEqual({
+      tool: 'browser_evaluate',
+      args: { element: 'Submit application', target: 'e34', function: SCROLL_TO_ELEMENT },
+    });
+    expect(scrollCall({ ref: 'f2e34', name: 'Send' })).not.toBeNull();
+    // Only a snapshot's element reference: never a selector a page could have written.
+    expect(scrollCall({ ref: 'button[type=submit]', name: 'Send' })).toBeNull();
+    expect(scrollCall('sideways' as never)).toBeNull();
+  });
+
+  it('finds the Submit control by the submit blocker’s own words, never to click it', () => {
+    expect(submitControl(buttons, true)?.ref).toBe('e34');
+    // Only buttons in the page's main part.
+    expect(
+      submitControl(
+        buttons.filter(({ ref }) => ref !== 'e34'),
+        true,
+      ),
+    ).toBeNull();
+  });
+
+  const languages = Object.keys(SUBMIT_WORDS) as FormLanguage[];
+  it.each(languages)('finds the send button in %s', (language) => {
+    const name = SUBMIT_WORDS[language].send[0]!;
+    const page = [
+      { ...buttons[0]!, ref: 'e1', name: 'Back', control: { tag: 'button', type: 'button' } },
+      { ...buttons[1]!, ref: 'e2', name },
+    ];
+    expect(submitControl(page, true)?.ref, name).toBe('e2');
+  });
+
+  it('takes the one button that sends the form when its words aren’t known (final step)', () => {
+    const unknown = {
+      ref: 'e9',
+      role: 'button',
+      name: 'Haruka',
+      href: null,
+      inMain: true,
+      control: { tag: 'button', type: 'submit' },
+    };
+    expect(submitControl([unknown], true)?.ref).toBe('e9');
+    // "Next" goes on: no Submit on this page.
+    expect(submitControl([buttons[0]!], true)).toBeNull();
+    // Two that may send: Alex can't tell which.
+    expect(submitControl([unknown, { ...unknown, ref: 'e10', name: 'Weiter?' }], true)).toBeNull();
   });
 });

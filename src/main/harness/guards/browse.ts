@@ -1,7 +1,8 @@
 import { isIP } from 'node:net';
 import type { AgentAction } from '@shared/apply';
+import { SCROLL_PAGE, SCROLL_TO_ELEMENT, type ScrollDirection } from '../../mcp/scroll-script';
 import type { PageButton, PageField } from '../../mcp/snapshot';
-import { clickKind, type Control } from './submit';
+import { clickKind, sendsForm, type Control } from './submit';
 
 /** A call to Playwright MCP, with arguments written by Alex's code. */
 export interface McpCall {
@@ -168,6 +169,57 @@ export function readCall(tool: 'browser_snapshot', args: Record<string, never>):
  */
 export function openCall(url: string, jobUrl: string): GuardedCall | null {
   return isAllowedAddress(url, jobUrl) ? guard({ tool: 'browser_navigate', args: { url } }) : null;
+}
+
+/** A snapshot's element reference, as Playwright MCP writes it (`e12`, or `f1e12` in a frame). */
+const ELEMENT_REF = /^(?:f\d+)?e\d+$/;
+
+/**
+ * Scrolling the page a way, or one element into view: only with Alex's fixed scroll scripts
+ * (`scroll-script.ts`), which never click, focus, press or send. Null for anything that isn't an
+ * element reference. The only `browser_evaluate` a run makes.
+ */
+export function scrollCall(
+  to: ScrollDirection | { ref: string; name: string },
+): GuardedCall | null {
+  if (typeof to === 'string') {
+    const script = SCROLL_PAGE[to];
+    return script ? guard({ tool: 'browser_evaluate', args: { function: script } }) : null;
+  }
+  if (!ELEMENT_REF.test(to.ref)) return null;
+  return guard({
+    tool: 'browser_evaluate',
+    args: { element: to.name.slice(0, 200), target: to.ref, function: SCROLL_TO_ELEMENT },
+  });
+}
+
+/**
+ * The control that sends the form on this page, as the submit blocker sees it: a button whose
+ * words send (in any form language), or, on a page whose only way on sends the form and whose
+ * words Alex can't read, that button (the final-step rule). Found only to scroll it into view:
+ * nothing ever clicks it. Null when the page has none.
+ */
+export function submitControl(
+  buttons: readonly PageButton[],
+  filledOnPage: boolean,
+): PageButton | null {
+  const kinds = buttons
+    .filter(({ inMain }) => inMain)
+    .map((button) => ({
+      button,
+      kind: clickKind({
+        role: button.role,
+        name: button.name,
+        href: button.href,
+        filledOnPage,
+        ...(button.control ? { control: button.control } : {}),
+      }),
+    }));
+  const sends = kinds.find(({ kind }) => kind === 'submit');
+  if (sends) return sends.button;
+  const steps = kinds.filter(({ button }) => button.control && sendsForm(button.control));
+  const [only] = steps;
+  return steps.length === 1 && only && only.kind === 'unknown' ? only.button : null;
 }
 
 function planCalls(action: AgentAction, context: BrowseContext): Planned {

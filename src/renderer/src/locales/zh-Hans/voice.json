@@ -204,8 +204,11 @@
       "takeOver": "请吧。在你说“继续”之前，我不会碰这个页面。",
       "resumed": "好的。继续填写表单。",
       "notPaused": "现在填写没有暂停。",
+      "scroll": "{direction, select, up {好的。向上滚动。} down {好的。向下滚动。} top {好的。转到页面顶部。} other {好的。转到页面底部。}}",
+      "notNow": "请先回答屏幕上的问题，然后再说一次。",
       "dropped": "在我用上你说的话之前，填写已经结束了。"
     },
+    "submitHere": "“提交”按钮在页面底部。准备好后请自己点击。",
     "remaining": {
       "none": "这一页没有空着的内容了。",
       "required": "仍然空着的必填项：{required}。",

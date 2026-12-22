@@ -18,6 +18,7 @@ import {
 import {
   heldDirectiveSchema,
   MAX_DIRECTIVES,
+  SCROLL_TARGETS,
   type Directive,
   type HeldDirective,
 } from '@shared/directives';
@@ -45,6 +46,8 @@ import {
   isAllowedAddress,
   openCall,
   readCall,
+  scrollCall,
+  submitControl,
   type GuardedCall,
 } from '../guards/browse';
 import { checkClaims } from '../guards/claims';
@@ -178,6 +181,16 @@ const State = new StateSchema({
    * the page shows them filled ("change the phone to …"), once, by the next plan that has them.
    */
   retype: z.array(z.string()).default([]),
+  /**
+   * The user asked Alex to scroll the page, or to show the Submit control (`submit`): done, and
+   * cleared, by `scroll_page` right after `take_directives`.
+   */
+  scrollAsked: z.enum(SCROLL_TARGETS).nullable().default(null),
+  /**
+   * The question the run goes back to once it took what the user said there (`direct` at the
+   * pause or the review), rather than planning the page again.
+   */
+  back: z.enum(['paused', 'review']).nullable().default(null),
   /** The form's pages that asked something, in the order Alex read them first. */
   pages: z.array(z.string()).default([]),
   /**
@@ -485,6 +498,7 @@ function applyDirectives(state: State, taken: readonly Directive[]): Partial<Sta
   let skipOptional = state.skipOptional;
   let pauseAsked = false;
   let goOnAsked = state.goOnAsked;
+  let scrollAsked = state.scrollAsked;
   let { uploaded } = state;
   const pageUrl = state.page?.url ?? null;
   for (const directive of taken) {
@@ -507,6 +521,10 @@ function applyDirectives(state: State, taken: readonly Directive[]): Partial<Sta
       // For this page only: the next plan uses it, and it is never held for a later page.
       case 'next_page':
         goOnAsked = true;
+        break;
+      // Done right after this step, by `scroll_page`; the last one said wins.
+      case 'scroll':
+        scrollAsked = directive.to;
         break;
       case 'skip':
         all.push({ id: directive.id, kind: 'skip', label: directive.label });
@@ -549,6 +567,7 @@ function applyDirectives(state: State, taken: readonly Directive[]): Partial<Sta
     skipOptional,
     pauseAsked,
     goOnAsked,
+    scrollAsked,
     // Waiting at the pause isn't counted toward the minutes limit.
     ...(pauseAsked
       ? {
@@ -601,6 +620,15 @@ function neverKept(
 const filledSoFar = (fills: readonly { status: string }[]) =>
   fills.some(({ status }) => status === 'filled');
 
+/**
+ * Where the run goes once it took what the user said (and scrolled): back to the review or the
+ * pause it was asked at, to the pause the user asked for, or on with the page.
+ */
+const afterDirectives = ({ back, pauseAsked }: State) => {
+  if (back === 'review') return 'review_before_submit';
+  return pauseAsked ? 'paused' : 'plan_step';
+};
+
 /** The plan's route, for the edges. */
 const ROUTES = {
   act: 'guard_action',
@@ -627,8 +655,9 @@ const answerSchema = z.object({ answer: z.string().trim().min(1).max(5_000) });
  *
  * With the browser agent:
  *   check_browser ─► (⏸ ask_download ─► download_browser) ─► open_page ─► snapshot_page
- *   snapshot_page ─► take_directives ─► plan_step
+ *   snapshot_page ─► take_directives ─► (scroll_page) ─► plan_step
  *                                    ─► ⏸ paused ─► snapshot_page | review_before_submit
+ *   ⏸ paused, ⏸ review_before_submit ─► take_directives ─► (scroll_page) ─► back to the question
  *   plan_step ─► guard_action ─► execute_action ─► verify_step ─► guard_action | snapshot_page
  *            ─► classify_fields ─► plan_step
  *            ─► draft_answer ─► plan_step        ─► ⏸ review_drafts ─► plan_step
@@ -727,16 +756,52 @@ export function buildApply({
         // taken by a step that crashed before it was saved is lost; the user says it again.
         const runId = config.configurable?.thread_id as string | undefined;
         const taken = takeDirectives && runId ? takeDirectives(runId) : [];
-        return applyDirectives(state, taken);
+        const applied = applyDirectives(state, taken);
+        // Taken at the review: the run goes back there, and nothing it took moves it on.
+        if (state.back === 'review') return { ...applied, pauseAsked: false, goOnAsked: false };
+        // Taken at the pause: still paused.
+        if (state.back === 'paused') return { ...applied, pauseAsked: true };
+        return applied;
+      })
+      .addNode('scroll_page', async (state: State, { signal }) => {
+        const to = state.scrollAsked;
+        const done = { scrollAsked: null };
+        const open = needBrowser(browser);
+        // A new browser since the page was read knows none of its elements: nothing to scroll.
+        if (!to || !state.page || open.session() !== state.session) return done;
+        const { page } = state;
+        // The Submit control, found by the submit blocker's own words: brought into view, never
+        // clicked, focused or pressed. With none found, the bottom of the page, where it usually is.
+        const filledOnPage = filledSoFar(state.fills) || page.fields.some(({ filled }) => filled);
+        const control = to === 'submit' ? submitControl(page.buttons, filledOnPage) : null;
+        const call =
+          to === 'submit'
+            ? control
+              ? scrollCall({ ref: control.ref, name: control.name })
+              : scrollCall('bottom')
+            : scrollCall(to);
+        if (!call) return done;
+        try {
+          await open.call(call, signal);
+        } catch (error) {
+          // A scroll is never worth stopping the fill for, such as when the page changed since
+          // it was read. Stopping the run still stops it.
+          if (signal.aborted) throw error;
+          console.warn('Alex could not scroll the page.');
+        }
+        return done;
       })
       .addNode('paused', () => {
-        const answer = answerTo({ kind: 'paused' }, ['continue', 'stop'] as const);
+        const answer = answerTo({ kind: 'paused' }, ['continue', 'stop', 'direct'] as const);
         if (!answer) return {};
+        // `direct`: main put what the user said in the mailbox (such as "where is Submit?"); the
+        // run takes it and comes back here, still paused.
+        if (answer.action === 'direct') return { back: 'paused' as const, next: 'directives' };
         // Stop ends as Stop does at a takeover: at the review, where the user decides.
         if (answer.action === 'stop')
-          return { pauseAsked: false, review: 'stopped' as const, next: 'review' };
+          return { pauseAsked: false, back: null, review: 'stopped' as const, next: 'review' };
         // The page is read again first: the user may have filled fields or said more meanwhile.
-        return { pauseAsked: false, next: 'snapshot', activeSince: Date.now() };
+        return { pauseAsked: false, back: null, next: 'snapshot', activeSince: Date.now() };
       })
       .addNode('plan_step', (state: State) => {
         // The time worked so far is saved with every plan, whichever way it goes.
@@ -1137,9 +1202,13 @@ export function buildApply({
       .addNode('review_before_submit', ({ review, fills, yourself }: State) => {
         const answer = answerTo(
           { kind: 'review_before_submit', reason: review ?? 'final', fills, yourself },
-          APPLY_OUTCOMES,
+          [...APPLY_OUTCOMES, 'direct'] as const,
         );
-        return answer ? { outcome: answer.action } : {};
+        if (!answer) return {};
+        // `direct`: main put a scroll in the mailbox ("where is Submit?"). The run takes it and
+        // comes back to this review; nothing else goes on, and only the user sends.
+        if (answer.action === 'direct') return { back: 'review' as const, next: 'directives' };
+        return { outcome: answer.action };
       })
       // What no page used is dropped with the run.
       .addNode('record_outcome', () => ({ directives: [] }))
@@ -1200,16 +1269,22 @@ export function buildApply({
       )
       .addConditionalEdges(
         'take_directives',
-        ({ pauseAsked }: State) => (pauseAsked ? 'paused' : 'plan_step'),
-        ['paused', 'plan_step'],
+        (state: State) => (state.scrollAsked ? 'scroll_page' : afterDirectives(state)),
+        ['scroll_page', 'review_before_submit', 'paused', 'plan_step'],
       )
+      .addConditionalEdges('scroll_page', afterDirectives, [
+        'review_before_submit',
+        'paused',
+        'plan_step',
+      ])
       .addConditionalEdges(
         'paused',
         ({ pauseAsked, next }: State) => {
+          if (next === 'directives') return 'take_directives';
           if (pauseAsked) return 'paused';
           return next === 'review' ? 'review_before_submit' : 'snapshot_page';
         },
-        ['paused', 'review_before_submit', 'snapshot_page'],
+        ['take_directives', 'paused', 'review_before_submit', 'snapshot_page'],
       )
       .addConditionalEdges('plan_step', ({ next }: State) => ROUTES[next as keyof typeof ROUTES], [
         ...new Set(Object.values(ROUTES)),
@@ -1299,8 +1374,11 @@ export function buildApply({
       )
       .addConditionalEdges(
         'review_before_submit',
-        ({ outcome }: State) => (outcome ? 'record_outcome' : 'review_before_submit'),
-        ['review_before_submit', 'record_outcome'],
+        ({ outcome, next }: State) => {
+          if (outcome) return 'record_outcome';
+          return next === 'directives' ? 'take_directives' : 'review_before_submit';
+        },
+        ['review_before_submit', 'record_outcome', 'take_directives'],
       )
       .addEdge('record_outcome', 'close_browser')
       .addEdge('close_browser', END)

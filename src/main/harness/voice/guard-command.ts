@@ -289,6 +289,10 @@ function guardBrowser(command: Command, context: CommandContext, request: string
   if (!form || (context.applicationId !== null && context.applicationId !== form.applicationId)) {
     return clarified(reply('reply.notReady.form'));
   }
+  // At the review nothing is filled any more: the page can still be scrolled, and Submit shown.
+  if (form.atReview && command.name !== 'scroll' && command.name !== 'where_is_submit') {
+    return clarified(reply('reply.notReady.form'));
+  }
   if (command.name === 'next_page') {
     return { kind: 'confirm', command, readBack: reply('readBack.nextPage') } as const;
   }

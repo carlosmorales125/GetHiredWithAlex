@@ -204,8 +204,11 @@
       "takeOver": "Bạn cứ làm. Tôi sẽ không chạm vào trang cho đến khi bạn nói \"tiếp tục\".",
       "resumed": "Được. Tiếp tục điền biểu mẫu.",
       "notPaused": "Việc điền hiện không tạm dừng.",
+      "scroll": "{direction, select, up {Được. Đang cuộn lên.} down {Được. Đang cuộn xuống.} top {Được. Đang đến đầu trang.} other {Được. Đang đến cuối trang.}}",
+      "notNow": "Hãy trả lời câu hỏi trên màn hình trước, rồi yêu cầu lại.",
       "dropped": "Việc điền đã kết thúc trước khi tôi kịp dùng điều bạn nói."
     },
+    "submitHere": "Nút Gửi ở cuối trang. Hãy tự bấm khi bạn sẵn sàng.",
     "remaining": {
       "none": "Trang này không còn gì để trống.",
       "required": "Vẫn trống và bắt buộc: {required}.",

@@ -1,5 +1,9 @@
 import { z } from 'zod';
 
+/** Where a `scroll` directive scrolls: a way, or to the form's Submit control. */
+export const SCROLL_TARGETS = ['up', 'down', 'top', 'bottom', 'submit'] as const;
+export type ScrollTarget = (typeof SCROLL_TARGETS)[number];
+
 /** What every directive carries: its own id, and what the user said, redacted, for the fill log. */
 const base = { id: z.string().min(1).max(100), said: z.string().max(2_000) };
 
@@ -34,6 +38,11 @@ export const directiveSchema = z.discriminatedUnion('kind', [
    * never held for a later one.
    */
   z.strictObject({ ...base, kind: z.literal('next_page') }),
+  /**
+   * Scroll the page a way, or bring the form's Submit control into view (`submit`). Only Alex's
+   * fixed scroll scripts run: nothing is clicked, focused or pressed. For this page only.
+   */
+  z.strictObject({ ...base, kind: z.literal('scroll'), to: z.enum(SCROLL_TARGETS) }),
 ]);
 export type Directive = z.infer<typeof directiveSchema>;
 

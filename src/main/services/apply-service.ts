@@ -87,6 +87,7 @@ const FILL_STEPS = new Set([
   'open_page',
   'snapshot_page',
   'take_directives',
+  'scroll_page',
   'paused',
   'plan_step',
   'await_directive',
@@ -279,6 +280,35 @@ export class ApplyService {
     return this.answer(id, { action: 'direct' });
   }
 
+  /**
+   * Scrolls the form's page, or shows its Submit control: only where the run does it soon. While
+   * it fills, at its next page read; filling together, as the answer at `await_directive`; at the
+   * pause or the review, the scroll goes to the mailbox and a bare `direct` answer lets the run
+   * take it and come back to the same question. False at any other question (the scroll would
+   * wait until it is answered) and when the run isn't filling a form.
+   */
+  async scroll(id: string, directive: Directive): Promise<boolean> {
+    const parsed = directiveSchema.safeParse(directive);
+    if (!parsed.success || parsed.data.kind !== 'scroll') return false;
+    const view = this.options.runs.list().find((run) => run.id === id && run.graph === GRAPH);
+    if (view?.status === 'running') return this.direct(id, parsed.data);
+    if (view?.status !== 'question' || this.row(id)?.answerJson) return false;
+    switch (kindOf(view.question)) {
+      case 'await_directive':
+        return this.together(id, [parsed.data]);
+      case 'paused':
+      case 'review_before_submit':
+        try {
+          await this.options.runs.direct(id, parsed.data);
+        } catch {
+          return false;
+        }
+        return this.answer(id, { action: 'direct' });
+      default:
+        return false;
+    }
+  }
+
   /** The run took these directives from its mailbox: what they asked goes in its fill log. */
   taken(id: string, ids: readonly string[]): void {
     const sent = this.sent.get(id);
@@ -363,16 +393,26 @@ export class ApplyService {
 
   /**
    * The form the browser agent is filling now, as its last page read showed it: the open
-   * application's, or with none open, the one being filled (one at a time, rule 4k). Null while no
-   * form is being filled: before the mode is chosen, applying by hand or at the review.
+   * application's, or with none open, the one being filled (one at a time, rule 4k). At the review
+   * before sending it is marked `atReview`: the page is still open, to scroll and find Submit on,
+   * and nothing is filled any more. Null while no form is being filled: before the mode is chosen
+   * or applying by hand.
    */
   form(openId: string | null): FormContext | null {
     const ids = openId === null ? [...this.forms.keys()] : [openId];
     for (const id of ids) {
       const form = this.forms.get(id);
-      if (form && this.filling(id)) return { applicationId: id, ...form };
+      if (!form) continue;
+      if (this.filling(id)) return { applicationId: id, ...form };
+      if (this.reviewing(id)) return { applicationId: id, ...form, atReview: true };
     }
     return null;
+  }
+
+  /** Whether the browser agent waits at the review before sending, its page still open. */
+  private reviewing(id: string): boolean {
+    const view = this.options.runs.list().find((run) => run.id === id && run.graph === GRAPH);
+    return view?.status === 'question' && kindOf(view.question) === 'review_before_submit';
   }
 
   /**

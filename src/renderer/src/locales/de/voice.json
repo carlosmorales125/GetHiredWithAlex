@@ -204,8 +204,11 @@
       "takeOver": "Nur zu. Ich berühre die Seite nicht, bis Sie „weiter“ sagen.",
       "resumed": "Gut. Es geht mit dem Formular weiter.",
       "notPaused": "Das Ausfüllen ist gerade nicht pausiert.",
+      "scroll": "{direction, select, up {Gut. Ich scrolle nach oben.} down {Gut. Ich scrolle nach unten.} top {Gut. Ich gehe zum Anfang der Seite.} other {Gut. Ich gehe zum Ende der Seite.}}",
+      "notNow": "Beantworten Sie zuerst die Frage auf dem Bildschirm und fragen Sie dann noch einmal.",
       "dropped": "Das Ausfüllen war zu Ende, bevor ich das Gesagte nutzen konnte."
     },
+    "submitHere": "Der Senden-Button ist unten auf der Seite. Klicken Sie ihn selbst, wenn Sie so weit sind.",
     "remaining": {
       "none": "Auf dieser Seite ist nichts mehr leer.",
       "required": "Noch leer und Pflicht: {required}.",

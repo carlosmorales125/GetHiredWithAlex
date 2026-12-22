@@ -204,8 +204,11 @@
       "takeOver": "Silakan. Saya tidak akan menyentuh halaman sampai Anda bilang \"lanjutkan\".",
       "resumed": "Baik. Lanjut mengisi formulir.",
       "notPaused": "Pengisian sedang tidak dijeda.",
+      "scroll": "{direction, select, up {Baik. Menggulir ke atas.} down {Baik. Menggulir ke bawah.} top {Baik. Menuju bagian atas halaman.} other {Baik. Menuju bagian bawah halaman.}}",
+      "notNow": "Jawab dulu pertanyaan di layar, lalu minta lagi.",
       "dropped": "Pengisian selesai sebelum saya sempat memakai yang Anda katakan."
     },
+    "submitHere": "Tombol Kirim ada di bagian bawah halaman. Klik sendiri saat Anda siap.",
     "remaining": {
       "none": "Tidak ada yang masih kosong di halaman ini.",
       "required": "Masih kosong dan wajib: {required}.",

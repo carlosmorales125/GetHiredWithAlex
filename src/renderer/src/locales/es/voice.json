@@ -204,8 +204,11 @@
       "takeOver": "Adelante. No tocaré la página hasta que digas «continuar».",
       "resumed": "De acuerdo. Sigo con el formulario.",
       "notPaused": "El rellenado no está en pausa ahora mismo.",
+      "scroll": "{direction, select, up {De acuerdo. Me desplazo hacia arriba.} down {De acuerdo. Me desplazo hacia abajo.} top {De acuerdo. Voy al principio de la página.} other {De acuerdo. Voy al final de la página.}}",
+      "notNow": "Primero responde la pregunta que aparece en la pantalla y luego vuelve a pedírmelo.",
       "dropped": "El rellenado terminó antes de que pudiera usar lo que dijiste."
     },
+    "submitHere": "El botón Enviar está al final de la página. Haz clic en él por tu cuenta cuando quieras.",
     "remaining": {
       "none": "No queda nada vacío en esta página.",
       "required": "Aún vacíos y obligatorios: {required}.",

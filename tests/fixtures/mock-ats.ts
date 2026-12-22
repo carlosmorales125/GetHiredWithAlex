@@ -920,12 +920,22 @@ async function readForm(request: IncomingMessage): Promise<Record<string, string
  * browser agent's tests. Its final "Submit application" records the click: tests check it never
  * happens.
  */
-export async function startMockAts() {
+export async function startMockAts(
+  options: {
+    /**
+     * The last step's Submit far below its fields, out of view until something scrolls to it:
+     * the page reports whether it is in view (`submitInView`).
+     */
+    tallLastStep?: boolean;
+  } = {},
+) {
   const state = {
     /** What each step sent, in order. */
     steps: [] as Record<string, string>[],
     /** Set when anything submitted the application. */
     submitted: false,
+    /** With `tallLastStep`: whether the last step's Submit is in the window, as its page says. */
+    submitInView: null as boolean | null,
     /** Every path asked for. */
     hits: [] as string[],
     /** Each country's form (`in`, `jp`, `br`, `eg`, `id`, `vn`, `pk`, `bd`, `cn`, `sg`, `de`, `at`, `ch`, `li`, `lu`, `be`, `pt`, `ao`, `mz`, `cv`, `gw`, `st`, `tl`, `gq`, `ru`, `by`, `kz`, `kg`) as it is in the browser now, sent by the page as it changes. */
@@ -966,12 +976,20 @@ export async function startMockAts() {
   };
   const stepPage = (index: number) => {
     const step = STEPS[index]!;
+    const tall = options.tallLastStep === true && index === STEPS.length - 1;
+    // Reports, once scrolling stops, whether Submit is in the window.
+    const report =
+      '<script>const submit = document.querySelector("form button[type=submit]");' +
+      'const report = () => { const box = submit.getBoundingClientRect();' +
+      'fetch("/jobs/1/view", { method: "POST", body: String(box.top >= 0 && box.bottom <= window.innerHeight) }); };' +
+      'let wait; window.addEventListener("scroll", () => { clearTimeout(wait); wait = setTimeout(report, 200); }); report();</script>';
     return page(
       `${step.title} – Acme`,
       `<h1>Senior Engineer</h1><p>Step ${index + 1} of ${STEPS.length}: ${step.title}</p>` +
         `<form method="post" enctype="multipart/form-data" action="/jobs/1/apply/${index + 1}">${step.fields.join(
           '',
-        )}<button type="submit">${step.next}</button></form>`,
+        )}${tall ? '<div style="height: 300vh"></div>' : ''}<button type="submit">${step.next}</button></form>` +
+        (tall ? report : ''),
     );
   };
 
@@ -994,6 +1012,13 @@ export async function startMockAts() {
               '<a href="/jobs/1/apply/0">Apply for this job</a>',
           ),
         );
+      }
+      if (path === '/jobs/1/view' && request.method === 'POST') {
+        let body = '';
+        for await (const chunk of request) body += String(chunk);
+        state.submitInView = body === 'true';
+        response.writeHead(204);
+        return response.end();
       }
       const step = /^\/jobs\/1\/apply\/(\d)$/.exec(path);
       if (step) {

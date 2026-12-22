@@ -131,6 +131,10 @@ export const EXECUTOR_REPLY_KEYS = [
   'reply.directive.takeOver',
   'reply.directive.resumed',
   'reply.directive.notPaused',
+  'reply.directive.scroll',
+  // Scrolling waits for the answer to Alex's question on the screen.
+  'reply.directive.notNow',
+  'reply.submitHere',
   // A follow-up: the run ended before it used what the person said.
   'reply.directive.dropped',
   'reply.remaining.none',
@@ -276,6 +280,11 @@ export interface CommandExecutorOptions {
     direct(id: string, directive: Directive, note: DirectiveNote): Promise<boolean>;
     /** Filling together: the answer at `await_directive`. */
     together(id: string, directives: readonly Directive[], note: DirectiveNote): Promise<boolean>;
+    /**
+     * A scroll for the run to do now: while it fills, filling together, paused or at the review.
+     * False at any other question, or when the application isn't filling.
+     */
+    scroll(id: string, directive: Directive): Promise<boolean>;
     /** What Your details or saved answers hold for a field, found by code; null when nothing. */
     lookup(
       id: string,
@@ -436,10 +445,10 @@ export class CommandExecutor {
       case 'pause_agent':
       case 'resume_agent':
       case 'take_over':
-        return this.onForm(runId, command, context, held, request);
-      // Scrolling and saving what was said come later.
       case 'scroll':
       case 'where_is_submit':
+        return this.onForm(runId, command, context, held, request);
+      // Saving what was said comes later.
       case 'save_to_personal_data':
       case 'save_to_answer_bank':
         return ended('not_yet', 'reply.notYet');
@@ -819,7 +828,9 @@ export class CommandExecutor {
           | 'next_page'
           | 'pause_agent'
           | 'resume_agent'
-          | 'take_over';
+          | 'take_over'
+          | 'scroll'
+          | 'where_is_submit';
       }
     >,
     context: CommandContext,
@@ -830,6 +841,10 @@ export class CommandExecutor {
     const { apply } = this.options;
     if (!form || !apply) return ended('clarified', 'reply.notReady.form');
     const id = form.applicationId;
+    // At the review nothing is filled any more: only scrolling, and showing Submit.
+    if (form.atReview && command.name !== 'scroll' && command.name !== 'where_is_submit') {
+      return ended('clarified', 'reply.notReady.form');
+    }
     const send = async (
       directive: Directive,
       did: VoiceFillAction,
@@ -869,6 +884,19 @@ export class CommandExecutor {
         );
       case 'resume_agent':
         return this.resumeFill(id, request);
+      // Only Alex's fixed scroll scripts run: nothing is clicked, focused or pressed (V-1).
+      case 'scroll':
+        return this.scroll(
+          id,
+          { ...base, kind: 'scroll', to: command.args.direction },
+          ended('done', 'reply.directive.scroll', { direction: command.args.direction }),
+        );
+      case 'where_is_submit':
+        return this.scroll(
+          id,
+          { ...base, kind: 'scroll', to: 'submit' },
+          ended('done', 'reply.submitHere'),
+        );
       case 'explain_field':
       case 'skip_field':
       case 'fill_field':
@@ -915,6 +943,18 @@ export class CommandExecutor {
       'value',
       ended('done', 'reply.directive.value', { field: field.label }),
     );
+  }
+
+  /**
+   * Hands the run a scroll to do now. At one of Alex's questions other than the pause, filling
+   * together or the review, it waits for that answer first: the person is told so.
+   */
+  private async scroll(id: string, directive: Directive, done: ExecResult): Promise<ExecResult> {
+    if (await this.options.apply!.scroll(id, directive)) return done;
+    const pending = this.options.interrupts.pending(id);
+    return pending
+      ? ended('clarified', 'reply.directive.notNow')
+      : ended('failed', 'reply.notReady.form');
   }
 
   /** "Continue": the answer Continue to the pause (or to filling together's question). */

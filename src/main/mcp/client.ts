@@ -4,6 +4,7 @@ import { dirname, join, sep } from 'node:path';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js';
 import type { Control } from '../harness/guards/submit';
+import { SCROLL_SCRIPTS } from './scroll-script';
 
 /** Where Playwright MCP's command is: outside the app's archive, so Electron can run it as Node. */
 export function mcpCliPath(): string {
@@ -54,6 +55,19 @@ export const MCP_TOOLS = new Set([
   'browser_tabs',
   'browser_close',
 ]);
+
+/**
+ * Running code in the page: only one of Alex's fixed scroll scripts, word for word, with at most
+ * the element to scroll to. Any other `browser_evaluate` is refused like a tool not on the list.
+ */
+export function allowedEvaluate(args: Record<string, unknown>): boolean {
+  const keys = Object.keys(args);
+  return (
+    typeof args.function === 'string' &&
+    SCROLL_SCRIPTS.has(args.function) &&
+    keys.every((key) => key === 'function' || key === 'element' || key === 'target')
+  );
+}
 
 /** What Playwright MCP and its browser need from the environment, and nothing else. */
 const PASSED_ON = [
@@ -138,7 +152,8 @@ export class McpClient {
 
   /** Calls one tool and gives back the text it answered. Throws when the tool reports an error. */
   async call(tool: string, args: Record<string, unknown>, signal?: AbortSignal): Promise<string> {
-    if (!MCP_TOOLS.has(tool)) throw new Error(`The tool ${tool} is not allowed`);
+    const scroll = tool === 'browser_evaluate' && allowedEvaluate(args);
+    if (!MCP_TOOLS.has(tool) && !scroll) throw new Error(`The tool ${tool} is not allowed`);
     const { client } = await this.connect();
     const result = await client.callTool({ name: tool, arguments: args }, undefined, {
       ...(signal ? { signal } : {}),

@@ -625,6 +625,16 @@ describe('browser commands', () => {
     }
   });
 
+  it('at the review, only scrolls and shows Submit: nothing is filled any more', () => {
+    const review = { ...filling, form: { ...filling.form!, atReview: true as const } };
+    for (const command of BROWSER) {
+      const shows = command.name === 'scroll' || command.name === 'where_is_submit';
+      expect(run(command, review, 'use 555 0100'), command.name).toMatchObject(
+        shows ? { kind: 'run' } : { kind: 'reply', reply: { key: 'reply.notReady.form' } },
+      );
+    }
+  });
+
   it('asks before going on to the next page', () => {
     expect(REPLY_KEYS).toContain('readBack.nextPage');
     expect(run({ name: 'next_page', args: {} })).toEqual({

@@ -1,5 +1,6 @@
 import type { AgentBrowser } from '../../src/main/harness/graphs/context';
 import type { Control } from '../../src/main/harness/guards/submit';
+import { SCROLL_SCRIPTS } from '../../src/main/mcp/scroll-script';
 
 export interface FakeField {
   ref: string;
@@ -47,6 +48,8 @@ export function fakeBrowser(pages: FakePage[], options: { ready?: boolean } = {}
     typed: [] as { ref: string; text: string }[],
     uploads: [] as { ref: string; paths: string[] }[],
     submitted: false,
+    /** Each scroll: the element brought into view, or the script that scrolled the page. */
+    scrolls: [] as { target: string | null; script: string }[],
     downloads: 0,
     closed: 0,
     /** Throws once when this tool is called next. */
@@ -212,6 +215,18 @@ export function fakeBrowser(pages: FakePage[], options: { ready?: boolean } = {}
           return Promise.resolve('');
         case 'browser_wait_for':
           return Promise.resolve('');
+        // Only Alex's fixed scroll scripts, as the real client allows.
+        case 'browser_evaluate': {
+          const script = args.function as string;
+          if (!SCROLL_SCRIPTS.has(script)) {
+            return Promise.reject(new Error('The tool browser_evaluate is not allowed'));
+          }
+          if (target && !fieldOf(target) && !current!.buttons.some(({ ref }) => ref === target)) {
+            return Promise.reject(new Error(`No element ${target}`));
+          }
+          log.scrolls.push({ target: target ?? null, script });
+          return Promise.resolve('### Result\ntrue');
+        }
         default:
           return Promise.reject(new Error(`The tool ${tool} is not allowed`));
       }

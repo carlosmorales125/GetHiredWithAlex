@@ -509,11 +509,11 @@ describe('ApplyService', () => {
     const id = addApplication();
     const scroll = (n: number) =>
       ({ id: `s${n}`, said: 'where is submit', kind: 'scroll', to: 'submit' }) as const;
-    expect(await service.scroll(id, scroll(0))).toBe(false);
+    expect(await service.scroll(id, scroll(0))).toBe('no');
     await service.start(id);
     says({ type: 'harness:progress', payload: { runId: id, finishedNode: 'plan_step' } });
     // While it fills: to the mailbox, taken at the next page read.
-    expect(await service.scroll(id, scroll(1))).toBe(true);
+    expect(await service.scroll(id, scroll(1))).toBe('ok');
     expect(calls.at(-1)![0]).toBe('harness:direct');
     // Paused, filling together and at the review: the mailbox, then a bare `direct` answer.
     for (const [n, question] of [
@@ -522,7 +522,7 @@ describe('ApplyService', () => {
       [4, { kind: 'review_before_submit', reason: 'final', fills: [], yourself: [] }],
     ] as const) {
       says({ type: 'harness:interrupt', payload: { runId: id, question } });
-      expect(await service.scroll(id, scroll(n)), question.kind).toBe(true);
+      expect(await service.scroll(id, scroll(n)), question.kind).toBe('ok');
       expect(calls.slice(-2).map(([name, input]) => [name, input])).toEqual([
         ['harness:direct', { runId: id, directive: scroll(n) }],
         ['harness:answer', expect.objectContaining({ answer: { action: 'direct' } })],
@@ -531,10 +531,67 @@ describe('ApplyService', () => {
     // At any other question it would wait for the answer: refused. Only scrolls, never more.
     says({ type: 'harness:interrupt', payload: { runId: id, question: { kind: 'takeover' } } });
     const before = calls.length;
-    expect(await service.scroll(id, scroll(5))).toBe(false);
+    expect(await service.scroll(id, scroll(5))).toBe('no');
     says({ type: 'harness:interrupt', payload: { runId: id, question: { kind: 'paused' } } });
-    expect(await service.scroll(id, directive as never)).toBe(false);
+    expect(await service.scroll(id, directive as never)).toBe('no');
     expect(calls.length).toBe(before);
+  });
+
+  it('never keeps a scroll for later while Alex works on another application', async () => {
+    const id = addApplication();
+    const busy = addApplication();
+    await service.start(id);
+    const review = { kind: 'review_before_submit', reason: 'final', fills: [], yourself: [] };
+    says({ type: 'harness:interrupt', payload: { runId: id, question: review } });
+    // The queue goes on with another job while this one waits at its review (rule 4k).
+    await service.start(busy);
+    expect(runs.busy).toBe(true);
+    const before = calls.length;
+    for (const question of [review, { kind: 'paused' }]) {
+      says({ type: 'harness:interrupt', payload: { runId: id, question } });
+      expect(
+        await service.scroll(id, {
+          id: 'b1',
+          said: 'where is submit',
+          kind: 'scroll',
+          to: 'submit',
+        }),
+      ).toBe('busy');
+    }
+    // Nothing went to the mailbox, no answer is kept: the person's own answer still goes.
+    expect(calls.slice(before).map(([name]) => name)).toEqual([]);
+    expect(statusOf(id).answerJson).toBeNull();
+    says({ type: 'harness:interrupt', payload: { runId: id, question: review } });
+    expect(await service.answer(id, { action: 'not_now' })).toBe(true);
+    expect(JSON.parse(statusOf(id).answerJson!)).toEqual({ action: 'not_now' });
+  });
+
+  it('stays the review while the run passes through to scroll, and tells a missed scroll', async () => {
+    const missed: string[] = [];
+    const id = addApplication();
+    await service.start(id);
+    says({
+      type: 'harness:progress',
+      payload: { runId: id, finishedNode: 'snapshot_page', form: { language: 'en', fields: [] } },
+    });
+    const review = { kind: 'review_before_submit', reason: 'final', fills: [], yourself: [] };
+    says({ type: 'harness:interrupt', payload: { runId: id, question: review } });
+    (
+      service as unknown as { options: { onScrollMissed: (run: string) => void } }
+    ).options.onScrollMissed = (run) => missed.push(run);
+    const where = { id: 'r1', said: 'where is submit', kind: 'scroll', to: 'submit' } as const;
+    expect(await service.scroll(id, where, 'command-1')).toBe('ok');
+    // Passing through take_directives and scroll_page: still the review, nothing to fill.
+    says({ type: 'harness:progress', payload: { runId: id, finishedNode: 'take_directives' } });
+    expect(service.form(id)).toMatchObject({ atReview: true });
+    expect(await service.direct(id, directive)).toBe(false);
+    expect(await service.scroll(id, { ...where, id: 'r2' })).toBe('no');
+    service.scrolled(id, false);
+    expect(missed).toEqual(['command-1']);
+    // Back at the review: as before.
+    says({ type: 'harness:interrupt', payload: { runId: id, question: { ...review } } });
+    expect(service.form(id)).toMatchObject({ atReview: true });
+    expect(await service.scroll(id, { ...where, id: 'r3' })).toBe('ok');
   });
 
   it('filling together: only at that question, and only with directives', async () => {

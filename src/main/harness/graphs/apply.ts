@@ -191,6 +191,8 @@ const State = new StateSchema({
    * pause or the review), rather than planning the page again.
    */
   back: z.enum(['paused', 'review']).nullable().default(null),
+  /** Whether the last `scroll_page` showed what was asked; false when the page had changed. */
+  scrolled: z.boolean().nullable().default(null),
   /** The form's pages that asked something, in the order Alex read them first. */
   pages: z.array(z.string()).default([]),
   /**
@@ -758,17 +760,19 @@ export function buildApply({
         const taken = takeDirectives && runId ? takeDirectives(runId) : [];
         const applied = applyDirectives(state, taken);
         // Taken at the review: the run goes back there, and nothing it took moves it on.
-        if (state.back === 'review') return { ...applied, pauseAsked: false, goOnAsked: false };
+        // `next` is cleared, so a later answer the question doesn't take comes straight back.
+        if (state.back === 'review')
+          return { ...applied, pauseAsked: false, goOnAsked: false, next: '' };
         // Taken at the pause: still paused.
-        if (state.back === 'paused') return { ...applied, pauseAsked: true };
+        if (state.back === 'paused') return { ...applied, pauseAsked: true, next: '' };
         return applied;
       })
       .addNode('scroll_page', async (state: State, { signal }) => {
         const to = state.scrollAsked;
-        const done = { scrollAsked: null };
         const open = needBrowser(browser);
+        const done = (shown: boolean) => ({ scrollAsked: null, scrolled: shown });
         // A new browser since the page was read knows none of its elements: nothing to scroll.
-        if (!to || !state.page || open.session() !== state.session) return done;
+        if (!to || !state.page || open.session() !== state.session) return done(false);
         const { page } = state;
         // The Submit control, found by the submit blocker's own words: brought into view, never
         // clicked, focused or pressed. With none found, the bottom of the page, where it usually is.
@@ -780,16 +784,22 @@ export function buildApply({
               ? scrollCall({ ref: control.ref, name: control.name })
               : scrollCall('bottom')
             : scrollCall(to);
-        if (!call) return done;
+        if (!call) return done(false);
         try {
+          // An element of the page as read: only while that page is still the one open (the
+          // person may have gone on by hand since, at the review). Reading changes nothing.
+          if (control) {
+            const now = readSnapshot(await open.call(readCall('browser_snapshot', {}), signal));
+            if (now.url !== null && now.url !== page.url) return done(false);
+          }
           await open.call(call, signal);
+          return done(true);
         } catch (error) {
-          // A scroll is never worth stopping the fill for, such as when the page changed since
-          // it was read. Stopping the run still stops it.
+          // A scroll is never worth stopping the fill for. Stopping the run still stops it.
           if (signal.aborted) throw error;
           console.warn('Alex could not scroll the page.');
+          return done(false);
         }
-        return done;
       })
       .addNode('paused', () => {
         const answer = answerTo({ kind: 'paused' }, ['continue', 'stop', 'direct'] as const);

@@ -307,6 +307,11 @@ export const harnessEvents = {
      * what the user said reached the run. Ids only, never what was said.
      */
     taken: z.array(z.string().max(100)).max(500).optional(),
+    /**
+     * After a `scroll_page` step: whether it showed what the person asked; false when the page
+     * changed since Alex read it, or the browser is a new one.
+     */
+    scrolled: z.boolean().optional(),
     /** With a form: each of the application's files Alex uploaded in this run, and where. */
     uploads: z.array(formUploadSchema).max(20).optional(),
   }),

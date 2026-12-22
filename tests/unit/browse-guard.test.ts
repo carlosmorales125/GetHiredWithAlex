@@ -447,6 +447,10 @@ describe('the scroll scripts', () => {
     expect(allowedEvaluate({ function: `${SCROLL_TO_ELEMENT} ` })).toBe(false);
     expect(allowedEvaluate({ function: SCROLL_TO_ELEMENT, filename: 'out.txt' })).toBe(false);
     expect(allowedEvaluate({})).toBe(false);
+    // The element only by a snapshot's reference, never a selector.
+    expect(allowedEvaluate({ target: 'f1e40', function: SCROLL_TO_ELEMENT })).toBe(true);
+    expect(allowedEvaluate({ target: 'form button', function: SCROLL_TO_ELEMENT })).toBe(false);
+    expect(allowedEvaluate({ target: 40, function: SCROLL_TO_ELEMENT })).toBe(false);
     const client = new McpClient({ command: 'node', cliPath: '/nowhere/cli.js', args: [] });
     await expect(
       client.call('browser_evaluate', { target: 'e40', function: '(element) => element.click()' }),

@@ -53,6 +53,8 @@ interface Options {
    * The run ended before it took what a command told it: the command's follow-up reply says so.
    */
   onDropped?: (commandRunId: string) => void;
+  /** A scroll found the page changed since Alex read it, and showed nothing. */
+  onScrollMissed?: (commandRunId: string) => void;
   onChange: () => void;
 }
 
@@ -120,6 +122,10 @@ export class ApplyService {
   private readonly answering = new Set<string>();
   /** The application's files each run uploaded, and to which page. In memory only. */
   private readonly uploads = new Map<string, FormUpload[]>();
+  /** Runs passing through `take_directives` and `scroll_page` on their way back to the review. */
+  private readonly backToReview = new Map<string, unknown>();
+  /** The command whose scroll each run does next. In memory only. */
+  private readonly scrolls = new Map<string, string>();
   /** Directives each run was handed and hasn't taken yet, by their id. In memory only. */
   private readonly sent = new Map<string, Map<string, Sent>>();
   /** What the user told each run while it filled, for its fill log. In memory only. */
@@ -173,7 +179,12 @@ export class ApplyService {
   }
 
   /** False when there is no such question. While Alex is busy, the answer waits its turn. */
-  async answer(id: string, answer: ApplyAnswer): Promise<boolean> {
+  answer(id: string, answer: ApplyAnswer): Promise<boolean> {
+    return this.answerAs(id, answer, true);
+  }
+
+  /** `later`: while Alex is busy with another run, keep the answer for its turn, or refuse it. */
+  private async answerAs(id: string, answer: ApplyAnswer, later: boolean): Promise<boolean> {
     const { runs } = this.options;
     const pending = () => {
       const view = runs.list().find((run) => run.id === id && run.graph === GRAPH);
@@ -205,6 +216,7 @@ export class ApplyService {
       this.options.keep(given.save, question.data.field.label, given.value);
     }
     if (runs.busy) {
+      if (!later) return false;
       this.change(id, { answerJson: JSON.stringify(given) });
       return true;
     }
@@ -241,7 +253,7 @@ export class ApplyService {
   async direct(id: string, directive: Directive, note?: DirectiveNote): Promise<boolean> {
     const parsed = directiveSchema.safeParse(directive);
     if (!parsed.success) return false;
-    if (!this.filling(id)) return false;
+    if (!this.filling(id) || this.backToReview.has(id)) return false;
     // Noted before it is sent: the run may take it before the worker's reply arrives.
     if (note) this.track(id, parsed.data, note);
     try {
@@ -281,32 +293,57 @@ export class ApplyService {
   }
 
   /**
-   * Scrolls the form's page, or shows its Submit control: only where the run does it soon. While
-   * it fills, at its next page read; filling together, as the answer at `await_directive`; at the
-   * pause or the review, the scroll goes to the mailbox and a bare `direct` answer lets the run
-   * take it and come back to the same question. False at any other question (the scroll would
-   * wait until it is answered) and when the run isn't filling a form.
+   * Scrolls the form's page, or shows its Submit control, now or not at all. While the run fills,
+   * at its next page read. At the pause, filling together or the review, the scroll goes to the
+   * mailbox and a bare `direct` answer lets the run take it and come back to the same question;
+   * never while Alex works on another application (`busy`): that answer is never kept for later,
+   * where it would block the person's own answer and move the page unannounced. `no` at any other
+   * question (the scroll would wait until it is answered) and when the run isn't filling a form.
+   * `commandRunId`: told when the page changed and nothing was shown (`onScrollMissed`).
    */
-  async scroll(id: string, directive: Directive): Promise<boolean> {
+  async scroll(
+    id: string,
+    directive: Directive,
+    commandRunId?: string,
+  ): Promise<'ok' | 'busy' | 'no'> {
     const parsed = directiveSchema.safeParse(directive);
-    if (!parsed.success || parsed.data.kind !== 'scroll') return false;
-    const view = this.options.runs.list().find((run) => run.id === id && run.graph === GRAPH);
-    if (view?.status === 'running') return this.direct(id, parsed.data);
-    if (view?.status !== 'question' || this.row(id)?.answerJson) return false;
-    switch (kindOf(view.question)) {
-      case 'await_directive':
-        return this.together(id, [parsed.data]);
-      case 'paused':
-      case 'review_before_submit':
-        try {
-          await this.options.runs.direct(id, parsed.data);
-        } catch {
-          return false;
-        }
-        return this.answer(id, { action: 'direct' });
-      default:
-        return false;
+    if (!parsed.success || parsed.data.kind !== 'scroll') return 'no';
+    const { runs } = this.options;
+    const view = runs.list().find((run) => run.id === id && run.graph === GRAPH);
+    const asking = (sent: boolean) => {
+      if (sent && commandRunId) this.scrolls.set(id, commandRunId);
+      return sent ? ('ok' as const) : ('no' as const);
+    };
+    if (view?.status === 'running') {
+      // Passing through from the review: nothing but the review again.
+      return asking(!this.backToReview.has(id) && (await this.direct(id, parsed.data)));
     }
+    if (view?.status !== 'question' || this.row(id)?.answerJson) return 'no';
+    const kind = kindOf(view.question);
+    if (kind !== 'paused' && kind !== 'await_directive' && kind !== 'review_before_submit') {
+      return 'no';
+    }
+    if (runs.busy) return 'busy';
+    try {
+      await runs.direct(id, parsed.data);
+    } catch {
+      return 'no';
+    }
+    // Kept until the run asks again: the review it left is this question, by identity.
+    if (kind === 'review_before_submit') this.backToReview.set(id, view.question);
+    const sent = await this.answerAs(id, { action: 'direct' }, false);
+    if (!sent) this.backToReview.delete(id);
+    return asking(sent);
+  }
+
+  /**
+   * The run's `scroll_page` step: whether it showed what was asked. When the page changed since
+   * Alex read it, the command that asked is told so (its reply said where Submit is).
+   */
+  scrolled(id: string, shown: boolean): void {
+    const commandRunId = this.scrolls.get(id);
+    this.scrolls.delete(id);
+    if (!shown && commandRunId) this.options.onScrollMissed?.(commandRunId);
   }
 
   /** The run took these directives from its mailbox: what they asked goes in its fill log. */
@@ -403,8 +440,11 @@ export class ApplyService {
     for (const id of ids) {
       const form = this.forms.get(id);
       if (!form) continue;
+      // Still the review while the run passes through to scroll and comes back.
+      if (this.reviewing(id) || (this.backToReview.has(id) && this.filling(id))) {
+        return { applicationId: id, ...form, atReview: true };
+      }
       if (this.filling(id)) return { applicationId: id, ...form };
-      if (this.reviewing(id)) return { applicationId: id, ...form, atReview: true };
     }
     return null;
   }
@@ -435,6 +475,8 @@ export class ApplyService {
     }
     this.forms.delete(id);
     this.uploads.delete(id);
+    this.backToReview.delete(id);
+    this.scrolls.delete(id);
     this.dropSent(id);
     this.voiceLog.delete(id);
     const row = this.row(id);
@@ -484,8 +526,15 @@ export class ApplyService {
     for (const id of this.uploads.keys()) if (!listed.has(id)) this.uploads.delete(id);
     for (const id of this.sent.keys()) if (!listed.has(id)) this.dropSent(id);
     for (const id of this.voiceLog.keys()) if (!listed.has(id)) this.voiceLog.delete(id);
+    for (const id of this.backToReview.keys()) if (!listed.has(id)) this.backToReview.delete(id);
+    for (const id of this.scrolls.keys()) if (!listed.has(id)) this.scrolls.delete(id);
     for (const view of this.options.runs.list()) {
       if (view.graph !== GRAPH) continue;
+      // Back at a question (or stopped): no longer passing through from the review.
+      const left = this.backToReview.get(view.id);
+      if (view.status !== 'running' && (view.status !== 'question' || view.question !== left)) {
+        this.backToReview.delete(view.id);
+      }
       // Stopped, failed or over: its page is no longer the one on screen. A run that goes on
       // reads it again first.
       if (view.status !== 'running' && view.status !== 'question') this.forms.delete(view.id);

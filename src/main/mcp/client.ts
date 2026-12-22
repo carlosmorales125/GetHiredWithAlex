@@ -65,6 +65,9 @@ export function allowedEvaluate(args: Record<string, unknown>): boolean {
   return (
     typeof args.function === 'string' &&
     SCROLL_SCRIPTS.has(args.function) &&
+    // A snapshot's element reference only, never a selector.
+    (args.target === undefined ||
+      (typeof args.target === 'string' && /^(?:f\d+)?e\d+$/.test(args.target))) &&
     keys.every((key) => key === 'function' || key === 'element' || key === 'target')
   );
 }

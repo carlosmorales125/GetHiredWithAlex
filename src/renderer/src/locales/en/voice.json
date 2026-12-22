@@ -206,6 +206,8 @@
       "notPaused": "Filling isn't paused right now.",
       "scroll": "{direction, select, up {Okay. Scrolling up.} down {Okay. Scrolling down.} top {Okay. Going to the top of the page.} other {Okay. Going to the bottom of the page.}}",
       "notNow": "Answer the question on the screen first, then ask me again.",
+      "busy": "Alex is working on another application. Scroll the page yourself, or ask again in a moment.",
+      "pageChanged": "The page changed since it was last read, so nothing was brought into view. Look for Submit near the end of the form.",
       "dropped": "Filling ended before I could use what you said."
     },
     "submitHere": "The Submit button is at the bottom of the page. Click it yourself when you're ready.",

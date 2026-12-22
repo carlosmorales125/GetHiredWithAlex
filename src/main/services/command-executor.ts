@@ -134,6 +134,10 @@ export const EXECUTOR_REPLY_KEYS = [
   'reply.directive.scroll',
   // Scrolling waits for the answer to Alex's question on the screen.
   'reply.directive.notNow',
+  // Alex works on another application: the pause or the review can't take a scroll now.
+  'reply.directive.busy',
+  // A follow-up: the page changed since Alex read it, so Submit wasn't shown.
+  'reply.directive.pageChanged',
   'reply.submitHere',
   // A follow-up: the run ended before it used what the person said.
   'reply.directive.dropped',
@@ -282,9 +286,10 @@ export interface CommandExecutorOptions {
     together(id: string, directives: readonly Directive[], note: DirectiveNote): Promise<boolean>;
     /**
      * A scroll for the run to do now: while it fills, filling together, paused or at the review.
-     * False at any other question, or when the application isn't filling.
+     * `busy` while Alex works on another application; `no` at any other question, or when the
+     * application isn't filling. `commandRunId` is told when the page changed and nothing showed.
      */
-    scroll(id: string, directive: Directive): Promise<boolean>;
+    scroll(id: string, directive: Directive, commandRunId: string): Promise<'ok' | 'busy' | 'no'>;
     /** What Your details or saved answers hold for a field, found by code; null when nothing. */
     lookup(
       id: string,
@@ -887,12 +892,14 @@ export class CommandExecutor {
       // Only Alex's fixed scroll scripts run: nothing is clicked, focused or pressed (V-1).
       case 'scroll':
         return this.scroll(
+          runId,
           id,
           { ...base, kind: 'scroll', to: command.args.direction },
           ended('done', 'reply.directive.scroll', { direction: command.args.direction }),
         );
       case 'where_is_submit':
         return this.scroll(
+          runId,
           id,
           { ...base, kind: 'scroll', to: 'submit' },
           ended('done', 'reply.submitHere'),
@@ -949,8 +956,15 @@ export class CommandExecutor {
    * Hands the run a scroll to do now. At one of Alex's questions other than the pause, filling
    * together or the review, it waits for that answer first: the person is told so.
    */
-  private async scroll(id: string, directive: Directive, done: ExecResult): Promise<ExecResult> {
-    if (await this.options.apply!.scroll(id, directive)) return done;
+  private async scroll(
+    runId: string,
+    id: string,
+    directive: Directive,
+    done: ExecResult,
+  ): Promise<ExecResult> {
+    const sent = await this.options.apply!.scroll(id, directive, runId);
+    if (sent === 'ok') return done;
+    if (sent === 'busy') return ended('clarified', 'reply.directive.busy');
     const pending = this.options.interrupts.pending(id);
     return pending
       ? ended('clarified', 'reply.directive.notNow')

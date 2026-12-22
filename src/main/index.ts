@@ -327,6 +327,7 @@ async function start(environment: Environment): Promise<void> {
     // An apply run's id is its application's.
     onForm: (runId, form, uploads) => apply.formRead(runId, form, uploads),
     onTaken: (runId, ids) => apply.taken(runId, ids),
+    onScrolled: (runId, shown) => apply.scrolled(runId, shown),
     // An edit run's requests count toward its application's documents, as History shows them.
     chargeTo: (runId) => editRuns?.applicationOf(runId) ?? null,
     // Commands run in their own lane, and one waiting for a yes keeps its progress.
@@ -593,6 +594,9 @@ async function start(environment: Environment): Promise<void> {
     // What a command told the run, which ended before it used it: the command's follow-up.
     onDropped: (commandRunId) =>
       commands?.followUp(commandRunId, { key: 'reply.directive.dropped', params: {} }),
+    // The page changed since Alex read it: Submit wasn't shown, whatever the reply said.
+    onScrollMissed: (commandRunId) =>
+      commands?.followUp(commandRunId, { key: 'reply.directive.pageChanged', params: {} }),
     onChange: () => {
       send('applications:changed', applications.list());
       sendQueue();
@@ -721,7 +725,7 @@ async function start(environment: Environment): Promise<void> {
     apply: {
       direct: (id, directive, note) => apply.direct(id, directive, note),
       together: (id, directives, note) => apply.together(id, directives, note),
-      scroll: (id, directive) => apply.scroll(id, directive),
+      scroll: (id, directive, commandRunId) => apply.scroll(id, directive, commandRunId),
       lookup: (id, field, source) => apply.lookup(id, field, source),
       uploadedFile: (id, kind) => apply.uploadedFile(id, kind),
       noteVoice: (id, entry) => apply.noteVoice(id, entry),

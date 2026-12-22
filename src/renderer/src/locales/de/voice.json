@@ -206,9 +206,11 @@
       "notPaused": "Das Ausfüllen ist gerade nicht pausiert.",
       "scroll": "{direction, select, up {Gut. Ich scrolle nach oben.} down {Gut. Ich scrolle nach unten.} top {Gut. Ich gehe zum Anfang der Seite.} other {Gut. Ich gehe zum Ende der Seite.}}",
       "notNow": "Beantworten Sie zuerst die Frage auf dem Bildschirm und fragen Sie dann noch einmal.",
+      "busy": "Alex arbeitet gerade an einer anderen Bewerbung. Scrollen Sie die Seite selbst oder fragen Sie gleich noch einmal.",
+      "pageChanged": "Die Seite hat sich seit dem letzten Lesen geändert, daher wurde nichts angezeigt. Suchen Sie den Senden-Button am Ende des Formulars.",
       "dropped": "Das Ausfüllen war zu Ende, bevor ich das Gesagte nutzen konnte."
     },
-    "submitHere": "Der Senden-Button ist unten auf der Seite. Klicken Sie ihn selbst, wenn Sie so weit sind.",
+    "submitHere": "Der Senden-Button ist unten auf der Seite. Klicken Sie selbst darauf, wenn Sie so weit sind.",
     "remaining": {
       "none": "Auf dieser Seite ist nichts mehr leer.",
       "required": "Noch leer und Pflicht: {required}.",

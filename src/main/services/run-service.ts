@@ -29,6 +29,8 @@ interface Options {
   onForm?: (runId: string, form: FormRead, uploads?: FormUpload[]) => void;
   /** A run took these directives from its mailbox (their ids only). */
   onTaken?: (runId: string, ids: string[]) => void;
+  /** A `scroll_page` step ended: whether it showed what was asked. */
+  onScrolled?: (runId: string, shown: boolean) => void;
   /** More runs whose progress must stay, such as commands that wait for a yes (their own lane). */
   keep?: () => string[];
   /**
@@ -178,6 +180,9 @@ export class RunService {
         this.options.onForm?.(runId, event.payload.form, event.payload.uploads);
       }
       if (event.payload.taken) this.options.onTaken?.(runId, event.payload.taken);
+      if (event.payload.scrolled !== undefined) {
+        this.options.onScrolled?.(runId, event.payload.scrolled);
+      }
       const view = this.views.get(runId);
       if (view) this.show({ ...view, step: event.payload.finishedNode });
       return;

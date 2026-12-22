@@ -1253,7 +1253,7 @@ describe('the form the browser agent fills', () => {
       }),
       scroll: vi.fn((id: string, directive: Directive) => {
         sent.push({ how: 'scroll', directive, did: '', run: id });
-        return Promise.resolve(true);
+        return Promise.resolve('ok' as const);
       }),
       lookup: vi.fn(() => null),
       uploadedFile: vi.fn(() => null),
@@ -1312,7 +1312,7 @@ describe('the form the browser agent fills', () => {
   });
 
   it('says a scroll waits for the answer to the question on the screen', async () => {
-    const { run, fakes } = fill({ scroll: vi.fn(() => Promise.resolve(false)) });
+    const { run, fakes } = fill({ scroll: vi.fn(() => Promise.resolve('no' as const)) });
     fakes.pending.mockReturnValue({ kind: 'ask_person' } as PendingInterrupt);
     expect((await run({ name: 'where_is_submit', args: {} })).reply?.key).toBe(
       'reply.directive.notNow',
@@ -1321,6 +1321,18 @@ describe('the form the browser agent fills', () => {
     expect((await run({ name: 'scroll', args: { direction: 'up' } })).reply?.key).toBe(
       'reply.notReady.form',
     );
+  });
+
+  it('says so while Alex works on another application, and tells the run who asked', async () => {
+    const scroll = vi.fn<NonNullable<CommandExecutorOptions['apply']>['scroll']>(() =>
+      Promise.resolve('busy' as const),
+    );
+    const { run } = fill({ scroll });
+    expect(await run({ name: 'where_is_submit', args: {} })).toEqual({
+      result: 'clarified',
+      reply: { key: 'reply.directive.busy', params: {} },
+    });
+    expect(scroll.mock.calls[0]![2]).toEqual(expect.any(String));
   });
 
   it('turns each command into its directive for the application whose form it is', async () => {

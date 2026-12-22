@@ -206,6 +206,8 @@
       "notPaused": "O preenchimento não está pausado agora.",
       "scroll": "{direction, select, up {Certo. Rolando para cima.} down {Certo. Rolando para baixo.} top {Certo. Indo para o topo da página.} other {Certo. Indo para o final da página.}}",
       "notNow": "Responda primeiro à pergunta na tela e depois peça de novo.",
+      "busy": "O Alex está trabalhando em outra candidatura. Role a página por conta própria ou peça de novo daqui a pouco.",
+      "pageChanged": "A página mudou desde a última leitura, então nada foi mostrado. Procure o botão Enviar perto do final do formulário.",
       "dropped": "O preenchimento terminou antes que eu pudesse usar o que você disse."
     },
     "submitHere": "O botão Enviar fica no final da página. Clique nele por conta própria quando quiser.",

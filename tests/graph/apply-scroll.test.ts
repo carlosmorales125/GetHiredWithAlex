@@ -117,6 +117,12 @@ function question(): ApplyQuestion {
   if (event.type !== 'harness:interrupt') throw new Error(`No question: ${JSON.stringify(event)}`);
   return graphContracts.apply.question.parse(event.payload.question);
 }
+const scrolledEvents = () =>
+  events.flatMap((event) =>
+    event.type === 'harness:progress' && event.payload.scrolled !== undefined
+      ? [event.payload.scrolled]
+      : [],
+  );
 const nodes = () =>
   events.flatMap((event) =>
     event.type === 'harness:progress' ? [event.payload.finishedNode] : [],
@@ -136,7 +142,23 @@ describe('scrolling the form', () => {
     expect(log.calls.filter(({ tool }) => tool === 'browser_click')).toHaveLength(clicks);
     expect(log.submitted).toBe(false);
     expect(nodes().slice(-2)).toEqual(['take_directives', 'scroll_page']);
-    expect((await state()).scrollAsked).toBeNull();
+    // Main hears that it showed what was asked.
+    expect(scrolledEvents()).toEqual([true]);
+    const saved = await state();
+    expect(saved.scrollAsked).toBeNull();
+    // Used: an answer the review doesn't take comes straight back to it.
+    expect(saved.next).toBe('');
+    const at = events.length;
+    await answer({ action: 'continue' });
+    expect(question()).toMatchObject({ kind: 'review_before_submit' });
+    expect(
+      events
+        .slice(at)
+        .some(
+          (event) =>
+            event.type === 'harness:progress' && event.payload.finishedNode === 'take_directives',
+        ),
+    ).toBe(false);
     // Still the person's to send.
     await answer({ action: 'not_now' });
     expect(last().type).toBe('harness:done');
@@ -194,6 +216,23 @@ describe('scrolling the form', () => {
     await resume();
     expect(question()).toMatchObject({ kind: 'review_before_submit', reason: 'final' });
     expect(log.scrolls).toEqual([{ target: 'e93', script: SCROLL_TO_ELEMENT }]);
+    expect(log.submitted).toBe(false);
+  });
+
+  it('scrolls nothing when the person went to another page since Alex read it', async () => {
+    const { start, answer, send, log, browser } = run();
+    await start();
+    expect(question()).toMatchObject({ kind: 'review_before_submit' });
+    // The person goes back to the posting by hand.
+    await browser.call(
+      { tool: 'browser_navigate', args: { url: JOB } } as never,
+      new AbortController().signal,
+    );
+    send(scroll('submit'));
+    await answer({ action: 'direct' });
+    expect(question()).toMatchObject({ kind: 'review_before_submit' });
+    expect(log.scrolls).toEqual([]);
+    expect(scrolledEvents()).toEqual([false]);
     expect(log.submitted).toBe(false);
   });
 

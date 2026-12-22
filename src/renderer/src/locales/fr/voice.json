@@ -206,6 +206,8 @@
       "notPaused": "Le remplissage n’est pas en pause pour le moment.",
       "scroll": "{direction, select, up {D’accord. Je fais défiler vers le haut.} down {D’accord. Je fais défiler vers le bas.} top {D’accord. Je vais en haut de la page.} other {D’accord. Je vais en bas de la page.}}",
       "notNow": "Répondez d’abord à la question affichée à l’écran, puis redemandez-moi.",
+      "busy": "Alex travaille sur une autre candidature. Faites défiler la page vous-même ou redemandez dans un instant.",
+      "pageChanged": "La page a changé depuis la dernière lecture, donc rien n’a été affiché. Cherchez le bouton Envoyer vers la fin du formulaire.",
       "dropped": "Le remplissage s’est terminé avant que je puisse utiliser ce que vous avez dit."
     },
     "submitHere": "Le bouton Envoyer est en bas de la page. Cliquez dessus vous-même quand vous le souhaitez.",

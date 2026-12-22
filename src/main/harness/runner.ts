@@ -177,6 +177,10 @@ export class Runner {
         // Told once the step is saved: a step that crashed before took nothing for good.
         const taken = finishedNode === 'take_directives' ? this.taken.get(runId) : undefined;
         if (taken) this.taken.delete(runId);
+        const scrolled =
+          name === 'apply' && finishedNode === 'scroll_page'
+            ? (update as { scrolled?: unknown } | null)?.scrolled
+            : undefined;
         this.options.emit({
           type: 'harness:progress',
           payload: {
@@ -186,6 +190,7 @@ export class Runner {
             ...(form !== undefined ? { form } : {}),
             ...(uploads ? { uploads } : {}),
             ...(taken && taken.length > 0 ? { taken } : {}),
+            ...(typeof scrolled === 'boolean' ? { scrolled } : {}),
           },
         });
       }

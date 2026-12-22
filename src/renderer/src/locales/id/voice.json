@@ -206,6 +206,8 @@
       "notPaused": "Pengisian sedang tidak dijeda.",
       "scroll": "{direction, select, up {Baik. Menggulir ke atas.} down {Baik. Menggulir ke bawah.} top {Baik. Menuju bagian atas halaman.} other {Baik. Menuju bagian bawah halaman.}}",
       "notNow": "Jawab dulu pertanyaan di layar, lalu minta lagi.",
+      "busy": "Alex sedang mengerjakan lamaran lain. Gulir halaman sendiri, atau minta lagi sebentar lagi.",
+      "pageChanged": "Halaman sudah berubah sejak terakhir dibaca, jadi tidak ada yang ditampilkan. Cari tombol Kirim di dekat akhir formulir.",
       "dropped": "Pengisian selesai sebelum saya sempat memakai yang Anda katakan."
     },
     "submitHere": "Tombol Kirim ada di bagian bawah halaman. Klik sendiri saat Anda siap.",

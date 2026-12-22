@@ -187,10 +187,18 @@ for (const [direction, language, extra] of [
     const server = await startModelServer();
     // A release stand-in that sends the start of each file and then holds on: a model stays
     // downloading, so Settings shows its progress bar.
-    const voiceModels = await startVoiceModelsServer({ stallAfter: 1_000_000 });
-    test.skip(!voiceModels.has('tts-piper-es'), 'Needs `pnpm voice:fetch --all`.');
-    const env = { ALEX_OLLAMA_URL: server.url, ALEX_TEST_VOICE_MODELS_URL: voiceModels.url };
+    let voiceModels: Awaited<ReturnType<typeof startVoiceModelsServer>> | null = null;
     try {
+      voiceModels = await startVoiceModelsServer({ stallAfter: 1_000_000 });
+      // Only the download row needs the Spanish voice's files (`pnpm voice:fetch --all`).
+      const downloading = voiceModels.has('tts-piper-es');
+      if (!downloading) {
+        test.info().annotations.push({
+          type: 'skipped step',
+          description: 'The download row: no `pnpm voice:fetch --all` models to serve.',
+        });
+      }
+      const env = { ALEX_OLLAMA_URL: server.url, ALEX_TEST_VOICE_MODELS_URL: voiceModels.url };
       const setup = await launch(env);
       await withSampleData(setup, server, userData);
       let { app, page } = setup;
@@ -241,15 +249,17 @@ for (const [direction, language, extra] of [
       await everyLook(pill, 'pill', page);
 
       // Settings, with Voice mode on, hold to talk and a model downloading.
-      await page.evaluate(() => window.api.voiceModels.download(['tts-piper-es']));
+      if (downloading) {
+        await page.evaluate(() => window.api.voiceModels.download(['tts-piper-es']));
+      }
       const [, openSettings] = SCREENS.find(([name]) => name === 'settings')!;
       await openSettings(page);
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
       const progress = page.locator('progress');
-      await expect(progress.first()).toBeVisible({ timeout: 30_000 });
-      await everyLook(page, 'settings with Voice mode on and a download', page, () =>
-        expect(progress.first()).toBeVisible(),
-      );
+      if (downloading) await expect(progress.first()).toBeVisible({ timeout: 30_000 });
+      await everyLook(page, 'settings with Voice mode on', page, async () => {
+        if (downloading) await expect(progress.first()).toBeVisible();
+      });
 
       // The apply choice, with "Let's fill it together" (it needs Chrome or Edge).
       if (findBrowser() === null) {
@@ -277,7 +287,7 @@ for (const [direction, language, extra] of [
       }
     } finally {
       await server.close();
-      await voiceModels.close();
+      await voiceModels?.close();
     }
   });
 }

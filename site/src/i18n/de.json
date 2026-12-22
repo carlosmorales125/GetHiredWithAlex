@@ -13,7 +13,8 @@
     "download": "Herunterladen",
     "faq": "Häufige Fragen",
     "blog": "Blog",
-    "support": "Alex unterstützen"
+    "support": "Alex unterstützen",
+    "voice": "Stimme"
   },
   "language": {
     "label": "Sprache",
@@ -37,7 +38,7 @@
     "title": "Kostenlose KI-Hilfe für jede Bewerbung.",
     "lead": "Alex passt Ihren Lebenslauf und Ihr Anschreiben an jede Stelle an – nur mit dem, was über Sie wahr ist – und kann das Bewerbungsformular für Sie ausfüllen, damit Sie es prüfen. Die App ist kostenlos und Open Source, und mit KI-Modellen auf Ihrem eigenen Computer kostet auch die KI nichts.",
     "download": "Alex herunterladen",
-    "privacyLink": "So schützt Alex Ihre Privatsphäre",
+    "howLink": "So funktioniert es",
     "platforms": "Kostenlos und Open Source, für Windows, macOS und Linux.",
     "example": {
       "caption": "Ein Beispiel für die Eignungsprüfung von Alex, bevor etwas geschrieben wird.",
@@ -50,6 +51,16 @@
       "missing3": "Nicht in Ihrem Lebenslauf. Fügen Sie sie hinzu oder wählen Sie einen anderen Lebenslauf.",
       "foundLabel": "Gefunden",
       "missingLabel": "Fehlt"
+    },
+    "free": {
+      "title": "Kostenlos nutzbar – und auch die KI kann kostenlos sein",
+      "appTitle": "Die App ist kostenlos",
+      "appText": "Kein Preis, kein Abo, keine Werbung und keine kostenpflichtigen Funktionen. Alex ist Open Source, also kann jeder den Code lesen.",
+      "aiTitle": "Die KI kann nichts kosten",
+      "aiText": "Nutzen Sie kostenlose KI-Modelle auf Ihrem eigenen Computer mit Ollama oder LM Studio – ohne Kosten pro Nutzung und ohne Tageslimit. Dafür braucht es einen leistungsfähigen Computer; ein Gaming-PC eignet sich gut. Oder nutzen Sie die kostenlosen Modelle bei OpenRouter, die ein Tageslimit haben. Kostenpflichtige Modelle sind optional: Sie bezahlen den Anbieter direkt, und Alex schlägt nichts auf.",
+      "gamingLink": "Ihren Gaming-PC für Alex nutzen",
+      "privateTitle": "Privat mit KI auf Ihrem Computer",
+      "privateText": "Wenn die KI-Modelle auf Ihrem eigenen Computer laufen, verlässt nichts, was Sie schreiben, Ihren Computer. Ihr Lebenslauf und Ihre Anschreiben gehen erst hinaus, wenn Sie sich bewerben."
     },
     "steps": {
       "title": "Von der Stellenanzeige zur Bewerbung",
@@ -64,15 +75,6 @@
       "five": "Bewerben",
       "fiveText": "Senden Sie die Bewerbung selbst ab, oder lassen Sie den optionalen Browser-Agenten das Formular ausfüllen. So oder so klicken Sie auf „Absenden“."
     },
-    "private": {
-      "title": "Ihre Daten bleiben Ihre Daten",
-      "dataTitle": "Auf Ihrem Computer gespeichert",
-      "dataText": "Ihre Lebensläufe, Angaben und Bewerbungen werden auf Ihrem Computer gespeichert, in einer verschlüsselten Datenbank (unter Linux, wenn ein Schlüsselbund eingerichtet ist). Quanhex erhält sie nie.",
-      "placeholdersTitle": "Online-KI sieht Platzhalter",
-      "placeholdersText": "Mit einem KI-Dienst im Internet gehen Ihr Lebenslauf und die Stelle an diesen Dienst. Telefon, E-Mail, Adresse und Ihre Antworten zur Chancengleichheit aus „Ihre Angaben“ nie: Alex setzt sie auf Ihrem Computer ein. Außerdem entfernt Alex die Kontaktdaten, die Alex in Ihrem Lebenslauf findet; die Regeln dafür können manche übersehen.",
-      "accountTitle": "Kein Konto, kein Tracking",
-      "accountText": "Keine Registrierung, keine Analysen und keine Telemetrie – weder in der App noch auf dieser Website."
-    },
     "honest": {
       "title": "Alex erfindet nichts",
       "text": "Alex darf umformulieren, umstellen und hervorheben, erfindet aber nie Arbeitgeber, Positionen, Zeitangaben, Abschlüsse, Fähigkeiten oder Zahlen. Code prüft jedes Dokument anhand Ihres Lebenslaufs und schickt Namen und Zahlen zurück, die dort nicht zu finden sind. Alex rät nie eine Antwort in einem Formular und sendet nie eine Bewerbung für Sie ab.",
@@ -82,21 +84,28 @@
       "title": "In 18 Sprachen",
       "text": "Alex und diese Website sprechen 18 Sprachen, darunter Arabisch und Urdu, die von rechts nach links geschrieben werden. Alex kann Ihre Dokumente in jeder dieser Sprachen schreiben. Das Ausfüllen von Formularen funktioniert bisher in den Vereinigten Staaten, Indien, Japan, Brasilien, Ägypten, Indonesien, Vietnam, Pakistan, Bangladesch, China, Singapur, Russland, Belarus, Kasachstan, Kirgisistan, Deutschland, Österreich, der Schweiz, Liechtenstein, Luxemburg, Belgien, Portugal, Angola, Mosambik, Cabo Verde, Guinea-Bissau, São Tomé und Príncipe, Timor-Leste und Äquatorialguinea, weitere Länder folgen."
     },
+    "private": {
+      "title": "Ihre Daten bleiben Ihre Daten",
+      "dataTitle": "Auf Ihrem Computer gespeichert",
+      "dataText": "Ihre Lebensläufe, Angaben und Bewerbungen werden auf Ihrem Computer gespeichert, in einer verschlüsselten Datenbank (unter Linux, wenn ein Schlüsselbund eingerichtet ist). Quanhex erhält sie nie.",
+      "placeholdersTitle": "Online-KI sieht Platzhalter",
+      "placeholdersText": "Mit einem KI-Dienst im Internet gehen Ihr Lebenslauf und die Stelle an diesen Dienst. Telefon, E-Mail, Adresse und Ihre Antworten zur Chancengleichheit aus „Ihre Angaben“ nie: Alex setzt sie auf Ihrem Computer ein. Außerdem entfernt Alex die Kontaktdaten, die Alex in Ihrem Lebenslauf findet; die Regeln dafür können manche übersehen.",
+      "accountTitle": "Kein Konto, kein Tracking",
+      "accountText": "Keine Registrierung, keine Analysen und keine Telemetrie – weder in der App noch auf dieser Website.",
+      "voiceTitle": "Sie bestimmen, wann Alex zuhört",
+      "voiceText": "Alex hört nur zu, solange der Sprachmodus eingeschaltet ist, zeigt das überall deutlich an und speichert Ihre Audiodaten nie."
+    },
+    "privacyLink": "So schützt Alex Ihre Privatsphäre",
     "support": {
       "title": "Kostenlos und getragen von den Menschen, die Alex nutzen",
       "text": "In Alex gibt es nichts zu kaufen. Wenn Alex Ihnen hilft, können Sie Alex mit einem Trinkgeld unterstützen.",
       "button": "Alex unterstützen"
     },
-    "howLink": "So funktioniert es",
-    "free": {
-      "title": "Kostenlos nutzbar – und auch die KI kann kostenlos sein",
-      "appTitle": "Die App ist kostenlos",
-      "appText": "Kein Preis, kein Abo, keine Werbung und keine kostenpflichtigen Funktionen. Alex ist Open Source, also kann jeder den Code lesen.",
-      "aiTitle": "Die KI kann nichts kosten",
-      "aiText": "Nutzen Sie kostenlose KI-Modelle auf Ihrem eigenen Computer mit Ollama oder LM Studio – ohne Kosten pro Nutzung und ohne Tageslimit. Dafür braucht es einen leistungsfähigen Computer; ein Gaming-PC eignet sich gut. Oder nutzen Sie die kostenlosen Modelle bei OpenRouter, die ein Tageslimit haben. Kostenpflichtige Modelle sind optional: Sie bezahlen den Anbieter direkt, und Alex schlägt nichts auf.",
-      "gamingLink": "Ihren Gaming-PC für Alex nutzen",
-      "privateTitle": "Privat mit KI auf Ihrem Computer",
-      "privateText": "Wenn die KI-Modelle auf Ihrem eigenen Computer laufen, verlässt nichts, was Sie schreiben, Ihren Computer. Ihr Lebenslauf und Ihre Anschreiben gehen erst hinaus, wenn Sie sich bewerben."
+    "newVoice": "Neu in 2.0: Mit Alex sprechen",
+    "voice": {
+      "title": "Mit Alex sprechen",
+      "text": "Schalten Sie den Sprachmodus ein und sagen Sie, was Sie brauchen: die Zusammenfassung kürzen, eine Bewerbung gemeinsam ausfüllen oder fragen, was auf Sie wartet. Alex hört nur zu, solange der Sprachmodus eingeschaltet ist, versteht Sie standardmäßig auf Ihrem Computer und zeigt jede Antwort als Text.",
+      "link": "Mehr über das Sprechen mit Alex"
     }
   },
   "pbd": {
@@ -134,7 +143,8 @@
       "title": "Was gesendet wird, ganz ehrlich",
       "text": "Wenn Sie OpenRouter nutzen, erhält der Anbieter des gewählten Modells, was die jeweilige Aufgabe braucht:",
       "items": "<li>den Text Ihres Lebenslaufs sowie Ihre Berufserfahrung, Fähigkeiten und Ausbildung;</li><li>die Stellenanzeigen, die Sie hinzufügen;</li><li>Ihre früheren Anschreiben als Stilbeispiele, nachdem Namen und Kontaktdaten entfernt wurden;</li><li>Ihre Antworten auf offene Fragen in Bewerbungsformularen;</li><li>den Inhalt der Stellenseiten, die der Browser-Agent liest.</li>",
-      "notice": "Alex sagt Ihnen Bescheid, bevor diese Art von Informationen zum ersten Mal an einen Anbieter im Internet gesendet wird. Kostenlose Modelle können Anfragen protokollieren oder zum Training nutzen, je nach Anbieter und Ihren OpenRouter-Einstellungen."
+      "notice": "Alex sagt Ihnen Bescheid, bevor diese Art von Informationen zum ersten Mal an einen Anbieter im Internet gesendet wird. Kostenlose Modelle können Anfragen protokollieren oder zum Training nutzen, je nach Anbieter und Ihren OpenRouter-Einstellungen.",
+      "voice": "die Befehle, die Sie tippen oder sagen, mit Platzhaltern statt Ihrer Angaben, und die Namen des Bildschirms, Dokuments und der Bewerbungen, um die es geht."
     },
     "fresh": {
       "title": "Ein Neuanfang für jede Bewerbung",
@@ -147,6 +157,12 @@
     "open": {
       "title": "Open Source, damit alle nachprüfen können",
       "text": "Der Code von Alex ist öffentlich, unter der Lizenz AGPL-3.0. Alle können nachlesen, wie Alex mit Ihren Daten umgeht, und jede Aussage auf dieser Seite lässt sich im <source>Quellcode auf GitHub</source> überprüfen."
+    },
+    "voice": {
+      "title": "Stimme",
+      "lead": "Sie bestimmen, wann der Sprachmodus eingeschaltet ist.",
+      "items": "<li>Alex hört erst zu, wenn Sie den Sprachmodus einschalten. Beim Start von Alex ist er aus, außer Sie schalten „Alex mit eingeschaltetem Sprachmodus starten“ unter Einstellungen → Stimme ein.</li><li>Solange er eingeschaltet ist, ist das immer deutlich zu sehen: an der Sprachmodus-Schaltfläche, in einer Zuhörleiste, in einem kleinen schwebenden Abzeichen, im Symbol in der Taskleiste oder Menüleiste und im Fenstertitel.</li><li>Er schaltet sich nach {minutes} Minuten Stille von selbst aus, wenn Ihr Computer in den Ruhezustand geht oder meldet, dass er gesperrt ist, und wenn Alex beendet wird.</li><li>Sprache wird standardmäßig auf Ihrem Computer verarbeitet, und Ihre Audiodaten werden nie gespeichert.</li><li>Was Sie sagen, wird zu Text, mit Platzhaltern statt Ihrer Angaben, bevor es an das KI-Modell geht, das Sie für Befehle gewählt haben.</li><li>Mit der optionalen Sprache über OpenRouter wird, was Sie bei eingeschaltetem Sprachmodus sagen, an OpenRouter gesendet, und Alex sagt Ihnen das, bevor Sie sie einschalten.</li>",
+      "more": "Alles, was der Sprachmodus tut, steht unter <voice>Mit Alex sprechen</voice>."
     }
   },
   "download": {
@@ -174,7 +190,8 @@
     },
     "requirements": {
       "title": "Systemvoraussetzungen",
-      "items": "<li>Windows 10 oder 11, 64 Bit (x64).</li><li>macOS 13 Ventura oder neuer, mit Apple Chip oder Intel.</li><li>Linux, 64 Bit (x64): eine aktuelle Version von Ubuntu, Debian, Fedora oder einer ähnlichen Distribution.</li><li>Für KI-Modelle auf Ihrem Computer: genug freier Arbeitsspeicher für das gewählte Modell. Kleine Modelle wie qwen3:4b brauchen etwa 4 GB.</li>"
+      "items": "<li>Windows 10 oder 11, 64 Bit (x64).</li><li>macOS 13 Ventura oder neuer, mit Apple Chip oder Intel.</li><li>Linux, 64 Bit (x64): eine aktuelle Version von Ubuntu, Debian, Fedora oder einer ähnlichen Distribution.</li><li>Für KI-Modelle auf Ihrem Computer: genug freier Arbeitsspeicher für das gewählte Modell. Kleine Modelle wie qwen3:4b brauchen etwa 4 GB.</li>",
+      "voice": "Für den Sprachmodus (ab Alex 2.0, optional): ein Mikrofon. Für Englisch ist kein Download nötig; für eine andere Sprache lädt Alex etwa {stt} an Sprachmodellen herunter."
     },
     "unsigned": {
       "title": "Wenn Sie Alex zum ersten Mal öffnen",
@@ -238,6 +255,14 @@
     "source": {
       "q": "Ist Alex Open Source?",
       "a": "Ja, unter der GNU Affero General Public License 3.0. Der Code ist auf <github>GitHub</github>."
+    },
+    "voice": {
+      "q": "Kann ich mit Alex sprechen?",
+      "a": "Ja, ab Alex 2.0. Schalten Sie den Sprachmodus ein und bitten Sie Alex, Ihre Dokumente zu bearbeiten, ein Formular mit Ihnen auszufüllen oder Ihnen zu sagen, was auf Sie wartet. Alles, was Sie sagen können, können Sie auch tippen. Siehe <voice>Mit Alex sprechen</voice>."
+    },
+    "listening": {
+      "q": "Hört Alex immer zu?",
+      "a": "Nein. Alex hört nur zu, solange der Sprachmodus eingeschaltet ist, und nur Sie können ihn einschalten. Nach {minutes} Minuten ohne Sprache schaltet er sich von selbst aus, und Alex speichert Ihre Audiodaten nie. Siehe <voice>Mit Alex sprechen</voice>."
     }
   },
   "legal": {
@@ -307,5 +332,67 @@
     "title": "Seite nicht gefunden",
     "text": "Diese Seite gibt es nicht. Vielleicht wurde sie verschoben.",
     "home": "Zur Startseite"
+  },
+  "voice": {
+    "title": "Mit Alex sprechen",
+    "description": "Sprechen Sie mit Alex, um Lebenslauf und Anschreiben zu bearbeiten und Bewerbungen gemeinsam auszufüllen. Kostenlos, privat, aus, bis Sie es einschalten.",
+    "lead": "Schalten Sie den Sprachmodus ein und sagen Sie, was Sie brauchen. Alex bearbeitet Ihren Lebenslauf und Ihr Anschreiben, geht ein Bewerbungsformular mit Ihnen durch und sagt Ihnen, was auf Sie wartet. Alles, was Sie sagen können, können Sie auch tippen.",
+    "shots": {
+      "caption": "Der Sprachmodus im hellen und dunklen Modus: Die Zuhörleiste zeigt, was Alex gehört hat, und die Antwort, und das Feld „Alex fragen“ behält beides als Text.",
+      "alt": "Der Startbildschirm von Alex auf Englisch, mit eingeschaltetem Sprachmodus. Die Schaltfläche oben zeigt, dass der Sprachmodus an ist. Darunter zeigt eine Zuhörleiste, was Alex gehört hat, die Bitte, die Warteschlange anzuhalten, und die Antwort von Alex, dass die Warteschlange angehalten ist. Das Feld „Alex fragen“ an der Seite zeigt dieselbe Bitte und Antwort als Text.",
+      "light": "Heller Modus",
+      "dark": "Dunkler Modus"
+    },
+    "do": {
+      "title": "Was Sie per Stimme tun können",
+      "items": "<li>Lebenslauf und Anschreiben bearbeiten: „Kürze die Zusammenfassung“, „Schieb den zweiten Punkt nach oben“, „Lies mir den zweiten Absatz meines Anschreibens vor“. Jede Änderung ist eine neue Version, und Rückgängig holt die vorige zurück.</li><li>Eine Bewerbung gemeinsam ausfüllen: „Trag meine E-Mail ein“, „Überspring die optionalen Felder“, „Was fehlt noch?“, „Wo ist die Schaltfläche Submit?“. Alex füllt Werte aus Ihren Angaben aus und hält vor Submit an.</li><li>Den Überblick behalten: „Was wartet auf mich?“, „Halte die Warteschlange an“.</li>"
+    },
+    "control": {
+      "title": "Sie haben die Kontrolle",
+      "text": "Die Sprachmodus-Schaltfläche ist oben auf jedem Bildschirm. Alex hört nur zu, solange der Sprachmodus eingeschaltet ist, und nur Sie können ihn einschalten: mit der Schaltfläche, ihrem Tastenkürzel oder unter Einstellungen → Stimme. Sie können auch wählen, nur zu sprechen, solange Sie eine Taste gedrückt halten.",
+      "shownIntro": "Solange der Sprachmodus eingeschaltet ist, sehen Sie es immer:",
+      "shown": "<li>Die Schaltfläche oben zeigt, dass der Sprachmodus an ist.</li><li>Eine Zuhörleiste zeigt Untertitel von dem, was Alex hört und sagt.</li><li>Ein kleines schwebendes Abzeichen bleibt über Ihren anderen Fenstern.</li><li>Das Symbol in der Taskleiste oder Menüleiste zeigt es an.</li><li>Der Fenstertitel sagt, dass Alex zuhört.</li>",
+      "off": "Beim Start von Alex ist der Sprachmodus aus, außer Sie schalten „Alex mit eingeschaltetem Sprachmodus starten“ unter Einstellungen → Stimme ein. Er schaltet sich nach {minutes} Minuten ohne Sprache von selbst aus (Sie können eine andere Zeit wählen), wenn Ihr Computer in den Ruhezustand geht oder meldet, dass er gesperrt ist, wenn Alex beendet wird und wenn das Mikrofon getrennt oder von einer anderen App belegt wird. Nur Sie können ihn wieder einschalten."
+    },
+    "submit": {
+      "title": "Alex sendet nie etwas ab, auch nicht per Stimme",
+      "text": "Es gibt keinen Sprachbefehl zum Absenden einer Bewerbung, in keiner Sprache. Wenn Sie Alex bitten, abzusenden, lautet die Antwort Nein. Alex füllt das Formular mit Ihnen aus, hält vor dem letzten Schritt an, und Sie klicken selbst auf Submit."
+    },
+    "private": {
+      "title": "Standardmäßig privat",
+      "text": "Alex versteht Ihre Sprache auf Ihrem Computer, und Ihre Audiodaten werden nie gespeichert: Sie werden im Arbeitsspeicher zu Text und nie in eine Datei oder ein Protokoll geschrieben. Einfache Befehle wie „Halte die Warteschlange an“ versteht schon der Code allein. Für alles andere ersetzt Alex Ihre gespeicherten Angaben und die Nummern, E-Mail-Adressen und Daten, die Sie sagen, durch Platzhalter, bevor der Text an das KI-Modell geht, das Sie für Befehle gewählt haben, auf Ihrem Computer oder über OpenRouter.",
+      "cloud": "Sprache über OpenRouter ist optional und unter Einstellungen → Stimme deutlich gekennzeichnet, und Alex sagt Ihnen Bescheid, bevor Sie sie einschalten. Damit wird alles, was das Mikrofon bei eingeschaltetem Sprachmodus aufnimmt, sobald Alex eine Stimme hört, als Audio an OpenRouter gesendet.",
+      "more": "Die Einzelheiten stehen unter <pbd>Datenschutz von Grund auf</pbd> und in der <policy>Datenschutzerklärung</policy>."
+    },
+    "free": {
+      "title": "Kostenlos, in 18 Sprachen",
+      "text": "Der Sprachmodus gehört für alle zu Alex, ohne dass Sie etwas kaufen müssen. Sprache auf Ihrem Computer kostet nichts. Wenn Sie Sprache über OpenRouter oder ein OpenRouter-Modell für Befehle wählen, zahlen Sie den Preis von OpenRouter, und der Verlauf zeigt, was es gekostet hat.",
+      "languages": "Sie können in allen 18 Sprachen von Alex sprechen. Auf Ihrem Computer wird Englisch am besten verstanden; in den anderen Sprachen versteht Alex öfter falsch, in manchen sogar häufig. Unter Einstellungen → Stimme sehen Sie, wie gut Ihre Sprache verstanden wird, mit dem Vorschlag, zu tippen oder Sprache über OpenRouter zu nutzen, wo das hilft.",
+      "type": "Die Stimme ist nie der einzige Weg: Alles, was Sie sagen können, können Sie im Feld „Alex fragen“ tippen, und jede gesprochene Antwort erscheint auch als Text."
+    },
+    "faq": {
+      "title": "Fragen zur Stimme",
+      "listening": {
+        "q": "Hört Alex immer zu?",
+        "a": "Nein. Alex hört nur zu, solange der Sprachmodus eingeschaltet ist, und nur Sie können ihn einschalten. Wenn er aus ist, schließt Alex das Mikrofon. Der Sprachmodus schaltet sich außerdem nach {minutes} Minuten ohne Sprache von selbst aus."
+      },
+      "recorded": {
+        "q": "Wird meine Stimme aufgenommen?",
+        "a": "Nein. Alex speichert Ihre Audiodaten nie in einer Datei oder einem Protokoll. Mit Sprache auf Ihrem Computer verlassen Ihre Audiodaten ihn nie. Wenn Sie Sprache über OpenRouter wählen, gehen Ihre Audiodaten an OpenRouter, um zu Text zu werden, nach der Datenschutzerklärung von OpenRouter."
+      },
+      "cost": {
+        "q": "Kostet die Stimme etwas?",
+        "a": "Der Sprachmodus ist kostenlos, und auf Ihrem Computer kostet er nichts. Die optionale Sprache über OpenRouter kostet ein wenig, bezahlt an OpenRouter aus Ihrem Guthaben, ebenso wie Befehle an ein kostenpflichtiges OpenRouter-Modell."
+      },
+      "screenReader": {
+        "q": "Kann ich das mit einem Screenreader nutzen?",
+        "a": "Ja. Solange ein Screenreader läuft, spricht Alex die Antworten nicht aus, außer Sie schalten das ein, damit nicht beide gleichzeitig reden. Jede Antwort erscheint als Text und wird angesagt, und das Feld „Alex fragen“ funktioniert mit der Tastatur."
+      },
+      "size": {
+        "q": "Wie groß ist der Download?",
+        "a": "Die Stimme auf Englisch ist bei Alex dabei, ohne weiteren Download. Für eine andere Sprache lädt Alex einmal ein Spracherkennungsmodell von etwa {stt} herunter, dazu die eigene Stimme für diese Sprache, etwa {voice}, wo es eine gibt; sonst nutzt Alex die Stimmen Ihres Systems oder zeigt Antworten nur als Text. Die Downloads beginnen im Hintergrund nach der ersten Einrichtung, und Sie können sie unter Einstellungen → Stimme anhalten."
+      }
+    },
+    "postLink": "Mehr über das Sprechen mit Alex im Blog"
   }
 }

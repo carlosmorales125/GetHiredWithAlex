@@ -9,6 +9,8 @@ import { expect, test, type Page } from '@playwright/test';
 import { LANGUAGES } from '../../src/shared/languages';
 import { parseLegal, renderLegal } from '../../src/shared/legal-text';
 import { EMAIL_CONSENT_TEXT, EMAIL_CONSENT_VERSION } from '../../src/shared/email';
+import { DEFAULT_SETTINGS } from '../../src/shared/settings';
+import { intlLocale } from '../../src/shared/languages';
 
 const dist = join(import.meta.dirname, '../../site/dist');
 const slug = (code: string) => code.toLowerCase();
@@ -32,6 +34,7 @@ const ROUTES = [
   '/',
   '/privacy-by-design',
   '/download',
+  '/voice',
   '/faq',
   '/privacy',
   '/terms',
@@ -76,6 +79,7 @@ test.describe('every page in every language', () => {
     const sitemap = read(join(dist, 'sitemap-0.xml'));
     for (const { code } of LANGUAGES) {
       expect(sitemap).toContain(`https://gethiredwithalex.com${prefix(code)}/download/`);
+      expect(sitemap).toContain(`https://gethiredwithalex.com${prefix(code)}/voice/`);
       expect(sitemap).toContain(`hreflang="${code}"`);
     }
   });
@@ -473,4 +477,51 @@ test('FAQ names every country form filling works in', async ({ page }) => {
       ])
         expect(text).toContain(country);
   }
+});
+
+test.describe('Voice mode on the site says what the app does (V-10)', () => {
+  // The translations were written for these defaults: if the app's change, so must the texts.
+  test('the app still starts with Voice mode off and turns it off after 5 minutes', () => {
+    expect(DEFAULT_SETTINGS.voice_start_on).toBe(false);
+    expect(DEFAULT_SETTINGS.voice_idle_timeout_min).toBe(5);
+  });
+
+  test('every language states the app’s idle minutes and that Voice mode starts off', () => {
+    const english = JSON.parse(read(join(import.meta.dirname, '../../site/src/i18n/en.json'))) as {
+      voice: { control: { off: string } };
+      pbd: { voice: { items: string } };
+    };
+    expect(english.voice.control.off).toContain('Voice mode is off when Alex starts');
+    expect(english.voice.control.off).toContain('{minutes} minutes');
+    expect(english.pbd.voice.items).toContain('{minutes} minutes of silence');
+    for (const { code } of LANGUAGES) {
+      const minutes = new Intl.NumberFormat(intlLocale(code)).format(
+        DEFAULT_SETTINGS.voice_idle_timeout_min!,
+      );
+      for (const page of ['voice', 'privacy-by-design']) {
+        const html = read(join(dist, prefix(code), page, 'index.html'));
+        const stated = /<(?:p|ul) data-voice-default="idle"[^>]*>(.*?)<\/(?:p|ul)>/s.exec(
+          html,
+        )?.[1];
+        expect(stated, `${code}/${page}`).toBeDefined();
+        expect(stated, `${code}/${page}`).toContain(minutes);
+      }
+    }
+  });
+
+  test('the Home page, navigation and FAQ link to Talk to Alex', async ({ page }) => {
+    await page.goto('/?lang=en');
+    await expect(page.getByRole('link', { name: 'New in 2.0: Talk to Alex' })).toHaveAttribute(
+      'href',
+      '/voice/',
+    );
+    await expect(
+      page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Voice' }),
+    ).toBeVisible();
+    await page.goto('/faq/');
+    await expect(page.locator('#faq-listening a')).toHaveAttribute('href', '/voice/');
+    await page.goto('/voice/');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Talk to Alex');
+    await expect(page.locator('[data-voice-default="idle"]')).toContainText('after 5 minutes');
+  });
 });

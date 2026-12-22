@@ -18,6 +18,7 @@ const PAGES = [
   '/ja/',
   '/privacy-by-design/',
   '/download/',
+  '/voice/',
   '/faq/',
   '/support/',
   '/privacy/',

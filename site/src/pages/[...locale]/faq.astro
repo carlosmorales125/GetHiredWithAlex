@@ -5,6 +5,7 @@ import Base from '../../layouts/Base.astro';
 import { codeOfSlug, languagePaths, localePath } from '../../i18n/languages';
 import { translator, type Key } from '../../i18n';
 import { REPO_URL } from '../../lib/links';
+import { voiceValues } from '../../lib/voice-facts';
 
 export const getStaticPaths = languagePaths;
 const i18n = translator(codeOfSlug(Astro.params.locale));
@@ -15,6 +16,8 @@ const questions = [
   'local',
   'free',
   'agent',
+  'voice',
+  'listening',
   'seeData',
   'offline',
   'openrouterGets',
@@ -28,7 +31,9 @@ const tags = {
   pbd: localePath(code, '/privacy-by-design'),
   download: localePath(code, '/download'),
   github: REPO_URL,
+  voice: localePath(code, '/voice'),
 };
+const values = voiceValues(i18n.number);
 ---
 
 <Base i18n={i18n} path="/faq" title={t('faq.title')} description={t('faq.lead')}>
@@ -47,7 +52,7 @@ const tags = {
       questions.map((id) => (
         <section class="question" id={`faq-${id}`} aria-labelledby={`q-${id}`}>
           <h2 id={`q-${id}`}>{t(`faq.${id}.q` as Key)}</h2>
-          <p set:html={html(`faq.${id}.a` as Key, {}, tags)} />
+          <p set:html={html(`faq.${id}.a` as Key, values, tags)} />
         </section>
       ))
     }

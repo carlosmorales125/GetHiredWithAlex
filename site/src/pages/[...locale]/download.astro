@@ -6,6 +6,7 @@ import { codeOfSlug, languagePaths } from '../../i18n/languages';
 import { translator, type Key } from '../../i18n';
 import { RELEASES_URL } from '../../lib/links';
 import { releases, type Platform } from '../../lib/releases';
+import { voiceValues } from '../../lib/voice-facts';
 
 export const getStaticPaths = languagePaths;
 const i18n = translator(codeOfSlug(Astro.params.locale));
@@ -79,7 +80,9 @@ const example = (platform: Platform) =>
     </ul>
 
     <h2>{t('download.requirements.title')}</h2>
-    <ul set:html={html('download.requirements.items')} />
+    <ul
+      set:html={`${html('download.requirements.items')}<li>${html('download.requirements.voice', voiceValues(i18n.number))}</li>`}
+    />
 
     <h2>{t('download.checksums.title')}</h2>
     <p>{t('download.checksums.text')}</p>

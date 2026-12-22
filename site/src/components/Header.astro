@@ -15,6 +15,7 @@ const { t, code } = i18n;
 const hasPosts = (await getCollection('blog', ({ data }) => !data.draft)).length > 0;
 const links: [string, Key][] = [
   ['/download', 'nav.download'],
+  ['/voice', 'nav.voice'],
   ['/privacy-by-design', 'nav.privacy'],
   ['/faq', 'nav.faq'],
   ...(hasPosts ? ([['/blog', 'nav.blog']] as [string, Key][]) : []),

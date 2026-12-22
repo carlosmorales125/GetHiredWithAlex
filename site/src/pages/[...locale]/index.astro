@@ -1,7 +1,9 @@
 ---
-import { Image } from 'astro:assets';
+import { getImage, Image } from 'astro:assets';
 import alex from '../../assets/marketing/homepage.png';
 import interview from '../../assets/marketing/homepage-2.png';
+import voiceLight from '../../assets/voice/voice-mode-light.png';
+import voiceDark from '../../assets/voice/voice-mode-dark.png';
 import Base from '../../layouts/Base.astro';
 import { codeOfSlug, languagePaths, localePath } from '../../i18n/languages';
 import { translator, type Key } from '../../i18n';
@@ -29,12 +31,20 @@ const privacy: [Key, Key][] = [
   ['home.private.dataTitle', 'home.private.dataText'],
   ['home.private.placeholdersTitle', 'home.private.placeholdersText'],
   ['home.private.accountTitle', 'home.private.accountText'],
+  ['home.private.voiceTitle', 'home.private.voiceText'],
 ];
+// The picture of Voice mode follows the reader's light or dark mode.
+const voiceShot = {
+  light: await getImage({ src: voiceLight, widths: [480, 960], format: 'webp' }),
+  dark: await getImage({ src: voiceDark, widths: [480, 960], format: 'webp' }),
+};
+const voiceSizes = '(min-width: 60rem) 30rem, 100vw';
 ---
 
 <Base i18n={i18n} path="/">
   <section class="hero wrap" aria-labelledby="hero-title">
     <div class="hero-text">
+      <p class="new-badge"><a href={localePath(code, '/voice')}>{t('home.newVoice')}</a></p>
       <h1 id="hero-title">{t('home.title')}</h1>
       <p class="lead">{t('home.lead')}</p>
       <p class="actions">
@@ -124,6 +134,32 @@ const privacy: [Key, Key][] = [
     />
   </section>
 
+  <section class="wrap band two voice-band" aria-labelledby="voice-title">
+    <div>
+      <h2 id="voice-title">{t('home.voice.title')}</h2>
+      <p>{t('home.voice.text')}</p>
+      <p><a class="button" href={localePath(code, '/voice')}>{t('home.voice.link')}</a></p>
+    </div>
+    <picture class="voice-shot">
+      <source
+        media="(prefers-color-scheme: dark)"
+        srcset={voiceShot.dark.srcSet.attribute}
+        sizes={voiceSizes}
+        type="image/webp"
+      />
+      <img
+        src={voiceShot.light.src}
+        srcset={voiceShot.light.srcSet.attribute}
+        sizes={voiceSizes}
+        alt={t('voice.shots.alt')}
+        width={voiceShot.light.attributes.width}
+        height={voiceShot.light.attributes.height}
+        loading="lazy"
+        decoding="async"
+      />
+    </picture>
+  </section>
+
   <section class="wrap band two" aria-labelledby="honest-title">
     <div>
       <h2 id="honest-title">{t('home.honest.title')}</h2>
@@ -138,7 +174,7 @@ const privacy: [Key, Key][] = [
 
   <section class="wrap band" aria-labelledby="private-title">
     <h2 id="private-title">{t('home.private.title')}</h2>
-    <ul class="points three">
+    <ul class="points">
       {
         privacy.map(([title, text]) => (
           <li>

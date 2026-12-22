@@ -5,10 +5,12 @@ import Base from '../../layouts/Base.astro';
 import { codeOfSlug, languagePaths, localePath } from '../../i18n/languages';
 import { translator } from '../../i18n';
 import { REPO_URL } from '../../lib/links';
+import { voiceValues } from '../../lib/voice-facts';
 
 export const getStaticPaths = languagePaths;
 const i18n = translator(codeOfSlug(Astro.params.locale));
 const { t, html, code } = i18n;
+const voice = voiceValues(i18n.number);
 ---
 
 <Base i18n={i18n} path="/privacy-by-design" title={t('pbd.title')} description={t('pbd.lead')}>
@@ -73,11 +75,16 @@ const { t, html, code } = i18n;
 
     <h2>{t('pbd.sent.title')}</h2>
     <p>{t('pbd.sent.text')}</p>
-    <ul set:html={html('pbd.sent.items')} />
+    <ul set:html={`${html('pbd.sent.items')}<li>${html('pbd.sent.voice')}</li>`} />
     <p>{t('pbd.sent.notice')}</p>
 
     <h2>{t('pbd.fresh.title')}</h2>
     <p>{t('pbd.fresh.text')}</p>
+
+    <h2 id="voice">{t('pbd.voice.title')}</h2>
+    <p><strong>{t('pbd.voice.lead')}</strong></p>
+    <ul data-voice-default="idle" set:html={html('pbd.voice.items', voice)} />
+    <p set:html={html('pbd.voice.more', {}, { voice: localePath(code, '/voice') })} />
 
     <h2>{t('pbd.never.title')}</h2>
     <ul set:html={html('pbd.never.items')} />

@@ -1,0 +1,99 @@
+---
+import { Image } from 'astro:assets';
+import light from '../../assets/voice/voice-mode-light.png';
+import dark from '../../assets/voice/voice-mode-dark.png';
+import Base from '../../layouts/Base.astro';
+import { codeOfSlug, languagePaths, localePath } from '../../i18n/languages';
+import { translator, type Key } from '../../i18n';
+import { postsFor } from '../../lib/blog';
+import { voiceValues } from '../../lib/voice-facts';
+
+export const getStaticPaths = languagePaths;
+const i18n = translator(codeOfSlug(Astro.params.locale));
+const { t, html, code } = i18n;
+const values = voiceValues(i18n.number);
+const tags = {
+  pbd: localePath(code, '/privacy-by-design'),
+  policy: localePath(code, '/privacy'),
+};
+// Linked only while the post is published, so the page never points at a missing page.
+const post = (await postsFor(code)).some((shown) => shown.slug === 'talk-to-alex');
+const shots = [
+  { src: light, label: 'voice.shots.light' },
+  { src: dark, label: 'voice.shots.dark' },
+] as const;
+const questions = ['listening', 'recorded', 'cost', 'screenReader', 'size'] as const;
+---
+
+<Base i18n={i18n} path="/voice" title={t('voice.title')} description={t('voice.description')}>
+  <article class="wrap prose-page voice-page">
+    <h1>{t('voice.title')}</h1>
+    <p class="lead">{t('voice.lead')}</p>
+    <p class="actions">
+      <a class="button primary" href={localePath(code, '/download')}>{t('home.download')}</a>
+    </p>
+
+    <figure class="shots" aria-labelledby="shots-caption">
+      <div class="shots-grid">
+        {
+          shots.map((shot, index) => (
+            <div class="shot">
+              <Image
+                src={shot.src}
+                alt={t('voice.shots.alt')}
+                widths={[480, 960]}
+                sizes="(min-width: 48rem) 21rem, 100vw"
+                loading={index === 0 ? 'eager' : 'lazy'}
+              />
+              <p class="small">{t(shot.label)}</p>
+            </div>
+          ))
+        }
+      </div>
+      <figcaption id="shots-caption" class="small">{t('voice.shots.caption')}</figcaption>
+    </figure>
+
+    <h2>{t('voice.do.title')}</h2>
+    <ul set:html={html('voice.do.items')} />
+
+    <h2>{t('voice.control.title')}</h2>
+    <p>{t('voice.control.text')}</p>
+    <p>{t('voice.control.shownIntro')}</p>
+    <ul set:html={html('voice.control.shown')} />
+    <p data-voice-default="idle" set:html={html('voice.control.off', values)} />
+
+    <h2>{t('voice.submit.title')}</h2>
+    <p>{t('voice.submit.text')}</p>
+
+    <h2>{t('voice.private.title')}</h2>
+    <p>{t('voice.private.text')}</p>
+    <p>{t('voice.private.cloud')}</p>
+    <p set:html={html('voice.private.more', {}, tags)} />
+
+    <h2>{t('voice.free.title')}</h2>
+    <p>{t('voice.free.text')}</p>
+    <p>{t('voice.free.languages')}</p>
+    <p>{t('voice.free.type')}</p>
+
+    <h2>{t('voice.faq.title')}</h2>
+    {
+      questions.map((id) => (
+        <section class="question" id={`voice-${id}`} aria-labelledby={`q-${id}`}>
+          <h3 id={`q-${id}`}>{t(`voice.faq.${id}.q` as Key)}</h3>
+          <p set:html={html(`voice.faq.${id}.a` as Key, values)} />
+        </section>
+      ))
+    }
+
+    <p class="actions">
+      <a class="button primary" href={localePath(code, '/download')}>{t('home.download')}</a>
+      {
+        post && (
+          <a class="button" href={localePath(code, '/blog/talk-to-alex')}>
+            {t('voice.postLink')}
+          </a>
+        )
+      }
+    </p>
+  </article>
+</Base>

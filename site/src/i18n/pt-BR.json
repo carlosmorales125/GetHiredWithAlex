@@ -13,7 +13,8 @@
     "download": "Baixar",
     "faq": "Perguntas frequentes",
     "blog": "Blog",
-    "support": "Apoie o Alex"
+    "support": "Apoie o Alex",
+    "voice": "Voz"
   },
   "language": {
     "label": "Idioma",
@@ -37,7 +38,7 @@
     "title": "Ajuda de IA gratuita para cada vaga que você busca.",
     "lead": "O Alex adapta seu currículo e sua carta de apresentação a cada vaga, usando só o que é verdade sobre você, e pode preencher o formulário de candidatura para você conferir. O app é gratuito e de código aberto, e com modelos de IA no seu próprio computador, a IA também não custa nada.",
     "download": "Baixar o Alex",
-    "privacyLink": "Como o Alex protege sua privacidade",
+    "howLink": "Veja como funciona",
     "platforms": "Gratuito e de código aberto, para Windows, macOS e Linux.",
     "example": {
       "caption": "Um exemplo da verificação de compatibilidade do Alex, antes de escrever qualquer coisa.",
@@ -50,6 +51,16 @@
       "missing3": "Não está no seu currículo. Adicione ou escolha outro currículo.",
       "foundLabel": "Encontrado",
       "missingLabel": "Faltando"
+    },
+    "free": {
+      "title": "Gratuito para usar, e a IA também pode ser",
+      "appTitle": "O app é gratuito",
+      "appText": "Sem preço, sem assinatura, sem anúncios e sem recursos pagos. O Alex é de código aberto, então qualquer pessoa pode ler o código.",
+      "aiTitle": "A IA pode não custar nada",
+      "aiText": "Rode modelos de IA gratuitos no seu próprio computador com o Ollama ou o LM Studio, sem custo por uso e sem limite diário. Eles precisam de um computador potente, e um PC gamer funciona bem. Ou use os modelos gratuitos do OpenRouter, que têm um limite diário. Modelos pagos são opcionais: você paga direto ao provedor, e o Alex não cobra nada a mais.",
+      "gamingLink": "Use seu PC gamer com o Alex",
+      "privateTitle": "Privacidade com IA no seu computador",
+      "privateText": "Quando os modelos de IA rodam no seu próprio computador, nada do que você escreve sai dele. Seu currículo e suas cartas só saem quando você se candidata."
     },
     "steps": {
       "title": "Do anúncio da vaga à candidatura",
@@ -64,15 +75,6 @@
       "five": "Candidate-se",
       "fiveText": "Envie a candidatura por conta própria ou deixe o agente de navegador opcional preencher o formulário. De qualquer forma, é você quem clica em Enviar."
     },
-    "private": {
-      "title": "Seus dados continuam seus",
-      "dataTitle": "Guardados no seu computador",
-      "dataText": "Seus currículos, seus dados e suas candidaturas ficam guardados no seu computador, em um banco de dados criptografado (no Linux, quando há um chaveiro configurado). A Quanhex nunca recebe nada disso.",
-      "placeholdersTitle": "A IA online vê marcadores",
-      "placeholdersText": "Com um serviço de IA na internet, seu currículo e a vaga vão para esse serviço. Seu telefone, e-mail, endereço e respostas sobre igualdade de oportunidades salvos em Seus dados, nunca: o Alex preenche esses dados no seu computador. O Alex também remove os dados de contato que encontra no seu currículo, mas as regras usadas podem deixar passar alguns.",
-      "accountTitle": "Sem conta, sem rastreamento",
-      "accountText": "Sem cadastro, sem análises de uso e sem telemetria, no app ou neste site."
-    },
     "honest": {
       "title": "Sem inventar nada",
       "text": "O Alex pode reformular, reorganizar e destacar, mas nunca inventa empregadores, cargos, datas, diplomas, habilidades ou números. Um código confere cada documento com seu currículo e devolve nomes e números que não encontra nele. O Alex nunca chuta uma resposta em um formulário e nunca envia uma candidatura por você.",
@@ -82,21 +84,28 @@
       "title": "Em 18 idiomas",
       "text": "O Alex e este site falam 18 idiomas, incluindo árabe e urdu, escritos da direita para a esquerda. O Alex pode escrever seus documentos em qualquer um deles. O preenchimento de formulários funciona, por enquanto, nos Estados Unidos, na Índia, no Japão, no Brasil, no Egito, na Indonésia, no Vietnã, no Paquistão, em Bangladesh, na China, em Singapura, na Rússia, em Belarus, no Cazaquistão, no Quirguistão, na Alemanha, na Áustria, na Suíça, em Liechtenstein, em Luxemburgo, na Bélgica, em Portugal, em Angola, em Moçambique, em Cabo Verde, na Guiné-Bissau, em São Tomé e Príncipe, em Timor-Leste e na Guiné Equatorial, e mais países estão a caminho."
     },
+    "private": {
+      "title": "Seus dados continuam seus",
+      "dataTitle": "Guardados no seu computador",
+      "dataText": "Seus currículos, seus dados e suas candidaturas ficam guardados no seu computador, em um banco de dados criptografado (no Linux, quando há um chaveiro configurado). A Quanhex nunca recebe nada disso.",
+      "placeholdersTitle": "A IA online vê marcadores",
+      "placeholdersText": "Com um serviço de IA na internet, seu currículo e a vaga vão para esse serviço. Seu telefone, e-mail, endereço e respostas sobre igualdade de oportunidades salvos em Seus dados, nunca: o Alex preenche esses dados no seu computador. O Alex também remove os dados de contato que encontra no seu currículo, mas as regras usadas podem deixar passar alguns.",
+      "accountTitle": "Sem conta, sem rastreamento",
+      "accountText": "Sem cadastro, sem análises de uso e sem telemetria, no app ou neste site.",
+      "voiceTitle": "Você escolhe quando o Alex escuta",
+      "voiceText": "O Alex só escuta enquanto o modo de voz está ligado, mostra que está ligado onde quer que você olhe e nunca salva seu áudio."
+    },
+    "privacyLink": "Como o Alex protege sua privacidade",
     "support": {
       "title": "Gratuito e apoiado por quem usa",
       "text": "Não há nada para comprar no Alex. Se o Alex ajudar você, você pode apoiar o Alex com uma contribuição.",
       "button": "Apoie o Alex"
     },
-    "howLink": "Veja como funciona",
-    "free": {
-      "title": "Gratuito para usar, e a IA também pode ser",
-      "appTitle": "O app é gratuito",
-      "appText": "Sem preço, sem assinatura, sem anúncios e sem recursos pagos. O Alex é de código aberto, então qualquer pessoa pode ler o código.",
-      "aiTitle": "A IA pode não custar nada",
-      "aiText": "Rode modelos de IA gratuitos no seu próprio computador com o Ollama ou o LM Studio, sem custo por uso e sem limite diário. Eles precisam de um computador potente, e um PC gamer funciona bem. Ou use os modelos gratuitos do OpenRouter, que têm um limite diário. Modelos pagos são opcionais: você paga direto ao provedor, e o Alex não cobra nada a mais.",
-      "gamingLink": "Use seu PC gamer com o Alex",
-      "privateTitle": "Privacidade com IA no seu computador",
-      "privateText": "Quando os modelos de IA rodam no seu próprio computador, nada do que você escreve sai dele. Seu currículo e suas cartas só saem quando você se candidata."
+    "newVoice": "Novo na 2.0: fale com o Alex",
+    "voice": {
+      "title": "Fale com o Alex",
+      "text": "Ligue o modo de voz e diga o que você precisa: encurtar seu resumo, preencher uma candidatura juntos ou perguntar o que precisa de você. O Alex só escuta enquanto o modo de voz está ligado, entende você no seu computador por padrão e mostra cada resposta como texto.",
+      "link": "Mais sobre falar com o Alex"
     }
   },
   "pbd": {
@@ -134,7 +143,8 @@
       "title": "O que é enviado, com toda a franqueza",
       "text": "Se você usa o OpenRouter, o provedor do modelo que você escolheu recebe o que cada tarefa precisa:",
       "items": "<li>o texto do seu currículo e seu histórico profissional, habilidades e formação;</li><li>os anúncios de vagas que você adiciona;</li><li>suas cartas de apresentação anteriores, como exemplos de estilo, sem nomes e dados de contato;</li><li>suas respostas a perguntas abertas em formulários de candidatura;</li><li>o conteúdo das páginas de vagas que o agente de navegador lê.</li>",
-      "notice": "O Alex avisa você antes da primeira vez que envia esse tipo de informação a um provedor na internet. Modelos gratuitos podem registrar as solicitações ou usá-las para treinamento, dependendo do provedor e das suas configurações do OpenRouter."
+      "notice": "O Alex avisa você antes da primeira vez que envia esse tipo de informação a um provedor na internet. Modelos gratuitos podem registrar as solicitações ou usá-las para treinamento, dependendo do provedor e das suas configurações do OpenRouter.",
+      "voice": "os comandos que você digita ou fala, com seus dados trocados por marcadores, e os nomes da tela, do documento e das candidaturas a que se referem."
     },
     "fresh": {
       "title": "Um começo do zero para cada candidatura",
@@ -147,6 +157,12 @@
     "open": {
       "title": "Código aberto, para qualquer pessoa conferir",
       "text": "O código do Alex é público, sob a licença AGPL-3.0. Qualquer pessoa pode ver como o Alex lida com seus dados, e cada afirmação desta página pode ser conferida no <source>código-fonte no GitHub</source>."
+    },
+    "voice": {
+      "title": "Voz",
+      "lead": "Você controla quando o modo de voz está ligado.",
+      "items": "<li>O Alex só escuta depois que você liga o modo de voz. O modo de voz fica desligado quando o Alex abre, a menos que você ative “Abrir o Alex com o modo de voz ligado” em Configurações → Voz.</li><li>Enquanto está ligado, isso sempre fica claro: no botão do modo de voz, numa barra de escuta, num pequeno selo flutuante, no ícone da bandeja ou da barra de menus e no título da janela.</li><li>O modo de voz se desliga sozinho depois de {minutes} minutos de silêncio, quando o computador entra em repouso ou informa que foi bloqueado, e quando o Alex é fechado.</li><li>Por padrão, a fala é processada no seu computador, e seu áudio nunca é salvo.</li><li>O que você diz vira texto, com seus dados trocados por marcadores, antes de ir para o modelo de IA que você escolheu para os comandos.</li><li>Com a voz opcional do OpenRouter, o que você diz enquanto o modo de voz está ligado é enviado ao OpenRouter, e o Alex avisa você antes de ativá-la.</li>",
+      "more": "Tudo o que o modo de voz faz está em <voice>Fale com o Alex</voice>."
     }
   },
   "download": {
@@ -174,7 +190,8 @@
     },
     "requirements": {
       "title": "Requisitos do sistema",
-      "items": "<li>Windows 10 ou 11, 64 bits (x64).</li><li>macOS 13 Ventura ou posterior, com chip da Apple ou Intel.</li><li>Linux, 64 bits (x64): uma versão atual do Ubuntu, Debian, Fedora ou de uma distribuição parecida.</li><li>Para rodar modelos de IA no seu computador: memória livre suficiente para o modelo escolhido. Modelos pequenos como o qwen3:4b precisam de cerca de 4 GB.</li>"
+      "items": "<li>Windows 10 ou 11, 64 bits (x64).</li><li>macOS 13 Ventura ou posterior, com chip da Apple ou Intel.</li><li>Linux, 64 bits (x64): uma versão atual do Ubuntu, Debian, Fedora ou de uma distribuição parecida.</li><li>Para rodar modelos de IA no seu computador: memória livre suficiente para o modelo escolhido. Modelos pequenos como o qwen3:4b precisam de cerca de 4 GB.</li>",
+      "voice": "Para o modo de voz (Alex 2.0 ou posterior, opcional): um microfone. A voz em inglês não precisa de download; para outro idioma, o Alex baixa cerca de {stt} de modelos de fala."
     },
     "unsigned": {
       "title": "Na primeira vez que você abrir o Alex",
@@ -238,6 +255,14 @@
     "source": {
       "q": "O Alex é de código aberto?",
       "a": "Sim, sob a GNU Affero General Public License 3.0. O código está no <github>GitHub</github>."
+    },
+    "voice": {
+      "q": "Posso falar com o Alex?",
+      "a": "Sim, a partir do Alex 2.0. Ligue o modo de voz e peça ao Alex para editar seus documentos, preencher um formulário com você ou dizer o que precisa de você. Tudo o que você pode dizer, também pode digitar. Veja <voice>Fale com o Alex</voice>."
+    },
+    "listening": {
+      "q": "O Alex está sempre escutando?",
+      "a": "Não. O Alex só escuta enquanto o modo de voz está ligado, e só você pode ligá-lo. O modo de voz se desliga sozinho depois de {minutes} minutos sem fala, e o Alex nunca salva seu áudio. Veja <voice>Fale com o Alex</voice>."
     }
   },
   "legal": {
@@ -307,5 +332,67 @@
     "title": "Página não encontrada",
     "text": "Esta página não existe. Ela pode ter mudado de lugar.",
     "home": "Ir para a página inicial"
+  },
+  "voice": {
+    "title": "Fale com o Alex",
+    "description": "Fale com o Alex para editar seu currículo e sua carta de apresentação e preencher candidaturas juntos. Grátis, privado e desligado até você ligar.",
+    "lead": "Ligue o modo de voz e diga o que você precisa. O Alex edita seu currículo e sua carta de apresentação, preenche um formulário de candidatura com você e diz o que precisa de você. Tudo o que você pode dizer, também pode digitar.",
+    "shots": {
+      "caption": "O modo de voz nos modos claro e escuro: a barra de escuta mostra o que o Alex ouviu e a resposta, e o painel Pergunte ao Alex guarda os dois como texto.",
+      "alt": "A tela inicial do Alex em inglês, com o modo de voz ligado. O botão no topo mostra que o modo de voz está ligado. Abaixo, uma barra de escuta mostra o que o Alex ouviu, um pedido para pausar a fila, e a resposta do Alex de que a fila está pausada. O painel Pergunte ao Alex, ao lado, mostra o mesmo pedido e a mesma resposta como texto.",
+      "light": "Modo claro",
+      "dark": "Modo escuro"
+    },
+    "do": {
+      "title": "O que você pode fazer por voz",
+      "items": "<li>Editar seu currículo e sua carta de apresentação: “Deixe o resumo mais curto”, “Suba o segundo tópico”, “Leia o segundo parágrafo da minha carta”. Cada mudança é uma nova versão, e Desfazer traz de volta a anterior.</li><li>Preencher uma candidatura juntos: “Preencha meu e-mail”, “Pule os opcionais”, “O que falta?”, “Onde está o botão Submit?”. O Alex preenche com valores dos seus dados e para antes do Submit.</li><li>Acompanhar suas candidaturas: “O que precisa de mim?”, “Pause a fila”.</li>"
+    },
+    "control": {
+      "title": "Você está no controle",
+      "text": "O botão do modo de voz fica no topo de todas as telas. O Alex só escuta enquanto o modo de voz está ligado, e só você pode ligá-lo: com o botão, o atalho de teclado ou em Configurações → Voz. Você também pode escolher falar só enquanto segura uma tecla.",
+      "shownIntro": "Enquanto o modo de voz está ligado, você sempre sabe:",
+      "shown": "<li>o botão no topo diz que o modo de voz está ligado;</li><li>uma barra de escuta mostra legendas do que o Alex ouve e diz;</li><li>um pequeno selo flutuante fica acima das suas outras janelas;</li><li>o ícone da bandeja ou da barra de menus mostra isso;</li><li>o título da janela diz que o Alex está escutando.</li>",
+      "off": "O modo de voz fica desligado quando o Alex abre, a menos que você ative “Abrir o Alex com o modo de voz ligado” em Configurações → Voz. O modo de voz se desliga sozinho depois de {minutes} minutos sem fala (você pode escolher outro tempo), quando o computador entra em repouso ou informa que foi bloqueado, quando o Alex é fechado e quando o microfone é desconectado ou outro app o usa. Só você pode ligá-lo de novo."
+    },
+    "submit": {
+      "title": "O Alex nunca envia, nem por voz",
+      "text": "Não existe comando de voz para enviar uma candidatura, em nenhum idioma. Se você pedir ao Alex para enviar, a resposta é não. O Alex preenche o formulário com você, para antes da última etapa, e você mesmo clica em Submit."
+    },
+    "private": {
+      "title": "Privado por padrão",
+      "text": "O Alex entende sua fala no seu computador, e seu áudio nunca é salvo: o áudio vira texto na memória e nunca é gravado num arquivo nem num log. Comandos simples, como “Pause a fila”, são entendidos só pelo código. Para o resto, o Alex troca seus dados salvos, e os números, e-mails e datas que você fala, por marcadores antes de o texto ir para o modelo de IA que você escolheu para os comandos, no seu computador ou pelo OpenRouter.",
+      "cloud": "A voz do OpenRouter é opcional e está claramente indicada em Configurações → Voz, e o Alex avisa você antes de ativá-la. Com ela, tudo o que o microfone capta enquanto o modo de voz está ligado, assim que o Alex ouve uma voz, é enviado ao OpenRouter como áudio.",
+      "more": "Os detalhes estão em <pbd>Privacidade desde a concepção</pbd> e na <policy>Política de privacidade</policy>."
+    },
+    "free": {
+      "title": "Grátis, em 18 idiomas",
+      "text": "O modo de voz faz parte do Alex para todos, sem nada para comprar. A fala no seu computador não custa nada. Se você escolher a voz do OpenRouter, ou um modelo do OpenRouter para os comandos, paga o preço do OpenRouter, e o Histórico mostra quanto custou.",
+      "languages": "Você pode falar com o Alex em todos os 18 idiomas do Alex. No seu computador, o inglês é o mais bem entendido; nos outros idiomas o Alex entende errado com mais frequência, e em alguns, muitas vezes. Configurações → Voz diz quão bem seu idioma é entendido e sugere digitar ou usar a voz do OpenRouter quando ajuda.",
+      "type": "A voz nunca é o único caminho: tudo o que você pode dizer, pode digitar no painel Pergunte ao Alex, e cada resposta falada também aparece como texto."
+    },
+    "faq": {
+      "title": "Perguntas sobre voz",
+      "listening": {
+        "q": "O Alex está sempre escutando?",
+        "a": "Não. O Alex só escuta enquanto o modo de voz está ligado, e só você pode ligá-lo. Quando está desligado, o Alex fecha o microfone. O modo de voz também se desliga sozinho depois de {minutes} minutos sem fala."
+      },
+      "recorded": {
+        "q": "Minha voz é gravada?",
+        "a": "Não. O Alex nunca salva seu áudio num arquivo nem num log. Com a fala no seu computador, seu áudio nunca sai dele. Se você escolher a voz do OpenRouter, seu áudio vai para o OpenRouter para virar texto, sob a política de privacidade do OpenRouter."
+      },
+      "cost": {
+        "q": "A voz custa alguma coisa?",
+        "a": "O modo de voz é grátis, e no seu computador não custa nada. A voz opcional do OpenRouter tem um custo pequeno, pago ao OpenRouter com seus créditos, assim como os comandos enviados a um modelo pago do OpenRouter."
+      },
+      "screenReader": {
+        "q": "Posso usar com um leitor de tela?",
+        "a": "Sim. Enquanto um leitor de tela está rodando, o Alex não fala as respostas, a menos que você ative isso, para que os dois não falem ao mesmo tempo. Cada resposta aparece como texto e é anunciada, e o painel Pergunte ao Alex funciona pelo teclado."
+      },
+      "size": {
+        "q": "Qual o tamanho do download?",
+        "a": "A voz em inglês já vem com o Alex, sem nada mais para baixar. Para outro idioma, o Alex baixa uma vez um modelo de fala de cerca de {stt}, mais a voz própria para esse idioma, de cerca de {voice}, quando existe; senão, usa as vozes do seu sistema ou mostra as respostas só como texto. Os downloads começam em segundo plano depois da primeira configuração, e você pode pausá-los em Configurações → Voz."
+      }
+    },
+    "postLink": "Mais sobre falar com o Alex no blog"
   }
 }

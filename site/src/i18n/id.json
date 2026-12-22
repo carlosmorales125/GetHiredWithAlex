@@ -13,7 +13,8 @@
     "download": "Unduh",
     "faq": "Tanya jawab",
     "blog": "Blog",
-    "support": "Dukung Alex"
+    "support": "Dukung Alex",
+    "voice": "Suara"
   },
   "language": {
     "label": "Bahasa",
@@ -37,7 +38,7 @@
     "title": "Asisten AI gratis untuk setiap pekerjaan yang Anda lamar.",
     "lead": "Alex menyesuaikan CV dan surat lamaran Anda untuk setiap pekerjaan, hanya dengan hal yang benar tentang Anda, dan dapat mengisi formulir lamaran untuk Anda periksa. Aplikasinya gratis dan open source, dan dengan model AI di komputer Anda sendiri, AI-nya pun tidak memakan biaya.",
     "download": "Unduh Alex",
-    "privacyLink": "Cara Alex melindungi privasi Anda",
+    "howLink": "Lihat cara kerjanya",
     "platforms": "Gratis dan open source, untuk Windows, macOS, dan Linux.",
     "example": {
       "caption": "Contoh pemeriksaan kecocokan oleh Alex, sebelum menulis apa pun.",
@@ -50,6 +51,16 @@
       "missing3": "Tidak ada di CV Anda. Tambahkan, atau pilih CV lain.",
       "foundLabel": "Ditemukan",
       "missingLabel": "Tidak ada"
+    },
+    "free": {
+      "title": "Gratis dipakai, dan AI-nya pun bisa gratis",
+      "appTitle": "Aplikasinya gratis",
+      "appText": "Tanpa harga, tanpa langganan, tanpa iklan, dan tanpa fitur berbayar. Alex open source, jadi siapa pun dapat membaca kodenya.",
+      "aiTitle": "AI-nya bisa tanpa biaya",
+      "aiText": "Jalankan model AI gratis di komputer Anda sendiri dengan Ollama atau LM Studio, tanpa biaya per pemakaian dan tanpa batas harian. Model ini membutuhkan komputer yang cukup kuat, dan PC gaming sangat cocok. Atau gunakan model gratis di OpenRouter, yang memiliki batas harian. Model berbayar bersifat opsional: Anda membayar penyedia secara langsung, dan Alex tidak menambahkan biaya apa pun.",
+      "gamingLink": "Pakai PC gaming Anda untuk Alex",
+      "privateTitle": "Privat dengan AI di komputer Anda",
+      "privateText": "Saat model AI berjalan di komputer Anda sendiri, tidak ada yang Anda tulis keluar dari komputer itu. CV dan surat lamaran Anda baru dikirim saat Anda melamar."
     },
     "steps": {
       "title": "Dari lowongan kerja ke lamaran",
@@ -64,15 +75,6 @@
       "five": "Lamar",
       "fiveText": "Kirim lamaran sendiri, atau biarkan agen browser opsional mengisi formulirnya. Apa pun caranya, Anda sendiri yang mengklik Kirim."
     },
-    "private": {
-      "title": "Data Anda tetap milik Anda",
-      "dataTitle": "Disimpan di komputer Anda",
-      "dataText": "CV, data, dan lamaran Anda disimpan di komputer Anda, dalam basis data terenkripsi (di Linux, jika keyring sudah disiapkan). Quanhex tidak pernah menerimanya.",
-      "placeholdersTitle": "AI online hanya melihat placeholder",
-      "placeholdersText": "Dengan layanan AI di internet, CV Anda dan lowongannya dikirim ke layanan itu. Nomor telepon, email, alamat, dan jawaban kesetaraan kesempatan Anda dari Data Anda tidak pernah dikirim: Alex mengisinya di komputer Anda. Alex juga menghapus detail kontak yang ditemukan di CV Anda, meski aturan yang dipakai bisa melewatkan sebagian.",
-      "accountTitle": "Tanpa akun, tanpa pelacakan",
-      "accountText": "Tanpa pendaftaran, tanpa analitik, dan tanpa telemetri, di aplikasi maupun di situs ini."
-    },
     "honest": {
       "title": "Alex tidak mengarang",
       "text": "Alex boleh menyusun ulang kalimat, mengubah urutan, dan menonjolkan, tetapi tidak pernah mengarang pemberi kerja, jabatan, tanggal, gelar, keahlian, atau angka. Kode memeriksa setiap dokumen terhadap CV Anda dan mengembalikan nama dan angka yang tidak ditemukan di sana. Alex tidak pernah menebak jawaban di formulir, dan tidak pernah mengirim lamaran atas nama Anda.",
@@ -82,21 +84,28 @@
       "title": "Dalam 18 bahasa",
       "text": "Alex dan situs ini berbicara dalam 18 bahasa, termasuk bahasa Arab dan Urdu yang ditulis dari kanan ke kiri. Alex dapat menulis dokumen Anda dalam bahasa mana pun. Pengisian formulir sejauh ini berfungsi di Amerika Serikat, India, Jepang, Brasil, Mesir, Indonesia, Vietnam, Pakistan, Bangladesh, Tiongkok, Singapura, Rusia, Belarus, Kazakhstan, Kirgizstan, Jerman, Austria, Swiss, Liechtenstein, Luksemburg, Belgia, Portugal, Angola, Mozambik, Tanjung Verde, Guinea-Bissau, Sao Tome dan Principe, Timor Leste, dan Guinea Ekuatorial, dengan lebih banyak negara menyusul."
     },
+    "private": {
+      "title": "Data Anda tetap milik Anda",
+      "dataTitle": "Disimpan di komputer Anda",
+      "dataText": "CV, data, dan lamaran Anda disimpan di komputer Anda, dalam basis data terenkripsi (di Linux, jika keyring sudah disiapkan). Quanhex tidak pernah menerimanya.",
+      "placeholdersTitle": "AI online hanya melihat placeholder",
+      "placeholdersText": "Dengan layanan AI di internet, CV Anda dan lowongannya dikirim ke layanan itu. Nomor telepon, email, alamat, dan jawaban kesetaraan kesempatan Anda dari Data Anda tidak pernah dikirim: Alex mengisinya di komputer Anda. Alex juga menghapus detail kontak yang ditemukan di CV Anda, meski aturan yang dipakai bisa melewatkan sebagian.",
+      "accountTitle": "Tanpa akun, tanpa pelacakan",
+      "accountText": "Tanpa pendaftaran, tanpa analitik, dan tanpa telemetri, di aplikasi maupun di situs ini.",
+      "voiceTitle": "Anda yang memilih kapan Alex mendengarkan",
+      "voiceText": "Alex hanya mendengarkan selama mode suara menyala, menunjukkan bahwa mode itu menyala di mana pun Anda melihat, dan tidak pernah menyimpan audio Anda."
+    },
+    "privacyLink": "Cara Alex melindungi privasi Anda",
     "support": {
       "title": "Gratis, dan didukung oleh para penggunanya",
       "text": "Tidak ada yang perlu dibeli di Alex. Jika Alex membantu Anda, Anda dapat mendukung Alex dengan memberi tip.",
       "button": "Dukung Alex"
     },
-    "howLink": "Lihat cara kerjanya",
-    "free": {
-      "title": "Gratis dipakai, dan AI-nya pun bisa gratis",
-      "appTitle": "Aplikasinya gratis",
-      "appText": "Tanpa harga, tanpa langganan, tanpa iklan, dan tanpa fitur berbayar. Alex open source, jadi siapa pun dapat membaca kodenya.",
-      "aiTitle": "AI-nya bisa tanpa biaya",
-      "aiText": "Jalankan model AI gratis di komputer Anda sendiri dengan Ollama atau LM Studio, tanpa biaya per pemakaian dan tanpa batas harian. Model ini membutuhkan komputer yang cukup kuat, dan PC gaming sangat cocok. Atau gunakan model gratis di OpenRouter, yang memiliki batas harian. Model berbayar bersifat opsional: Anda membayar penyedia secara langsung, dan Alex tidak menambahkan biaya apa pun.",
-      "gamingLink": "Pakai PC gaming Anda untuk Alex",
-      "privateTitle": "Privat dengan AI di komputer Anda",
-      "privateText": "Saat model AI berjalan di komputer Anda sendiri, tidak ada yang Anda tulis keluar dari komputer itu. CV dan surat lamaran Anda baru dikirim saat Anda melamar."
+    "newVoice": "Baru di 2.0: Bicara dengan Alex",
+    "voice": {
+      "title": "Bicara dengan Alex",
+      "text": "Nyalakan mode suara dan ucapkan yang Anda butuhkan: mempersingkat ringkasan, mengisi lamaran bersama, atau menanyakan apa yang perlu Anda tangani. Alex hanya mendengarkan selama mode suara menyala, memahami Anda di komputer Anda secara bawaan, dan menampilkan setiap balasan sebagai teks.",
+      "link": "Selengkapnya tentang berbicara dengan Alex"
     }
   },
   "pbd": {
@@ -134,7 +143,8 @@
       "title": "Apa yang dikirim, secara jujur",
       "text": "Jika Anda menggunakan OpenRouter, penyedia model yang Anda pilih menerima apa yang dibutuhkan setiap tugas:",
       "items": "<li>teks CV Anda serta riwayat kerja, keahlian, dan pendidikan Anda;</li><li>lowongan kerja yang Anda tambahkan;</li><li>surat lamaran Anda sebelumnya, sebagai contoh gaya, setelah nama dan detail kontak dihapus;</li><li>jawaban Anda untuk pertanyaan terbuka di formulir lamaran;</li><li>isi halaman lowongan yang dibaca agen browser.</li>",
-      "notice": "Alex memberi tahu Anda sebelum pertama kali mengirim informasi jenis ini ke penyedia di internet. Model gratis mungkin mencatat permintaan atau menggunakannya untuk pelatihan, tergantung penyedia dan pengaturan OpenRouter Anda."
+      "notice": "Alex memberi tahu Anda sebelum pertama kali mengirim informasi jenis ini ke penyedia di internet. Model gratis mungkin mencatat permintaan atau menggunakannya untuk pelatihan, tergantung penyedia dan pengaturan OpenRouter Anda.",
+      "voice": "perintah yang Anda ketik atau ucapkan, dengan data Anda diganti placeholder, serta nama layar, dokumen, dan lamaran yang dimaksud."
     },
     "fresh": {
       "title": "Awal yang baru untuk setiap lamaran",
@@ -147,6 +157,12 @@
     "open": {
       "title": "Open source, agar siapa pun dapat memeriksa",
       "text": "Kode Alex bersifat publik di bawah lisensi AGPL-3.0. Siapa pun dapat membaca cara Alex menangani data Anda, dan setiap klaim di halaman ini dapat diperiksa di <source>kode sumber di GitHub</source>."
+    },
+    "voice": {
+      "title": "Suara",
+      "lead": "Anda yang mengendalikan kapan mode suara menyala.",
+      "items": "<li>Alex hanya mendengarkan setelah Anda menyalakan mode suara. Mode ini mati saat Alex dibuka, kecuali Anda menyalakan “Buka Alex dengan mode suara menyala” di Pengaturan → Suara.</li><li>Selama menyala, hal itu selalu terlihat jelas: di tombol mode suara, di bilah mendengarkan, di lencana kecil yang melayang, di ikon baki sistem atau bilah menu, dan di judul jendela.</li><li>Mode ini mati sendiri setelah {minutes} menit hening, saat komputer Anda tidur atau melaporkan bahwa layarnya terkunci, dan saat Alex ditutup.</li><li>Secara bawaan, ucapan diproses di komputer Anda, dan audio Anda tidak pernah disimpan.</li><li>Ucapan Anda diubah menjadi teks, dengan data Anda diganti placeholder, sebelum dikirim ke model AI yang Anda pilih untuk perintah.</li><li>Dengan suara OpenRouter yang opsional, ucapan Anda selama mode suara menyala dikirim ke OpenRouter, dan Alex memberi tahu Anda sebelum Anda menyalakannya.</li>",
+      "more": "Semua yang dilakukan mode suara ada di <voice>Bicara dengan Alex</voice>."
     }
   },
   "download": {
@@ -174,7 +190,8 @@
     },
     "requirements": {
       "title": "Persyaratan sistem",
-      "items": "<li>Windows 10 atau 11, 64-bit (x64).</li><li>macOS 13 Ventura atau yang lebih baru, dengan chip Apple atau Intel.</li><li>Linux, 64-bit (x64): versi terbaru Ubuntu, Debian, Fedora, atau distribusi serupa.</li><li>Untuk menjalankan model AI di komputer Anda: memori kosong yang cukup untuk model yang Anda pilih. Model kecil seperti qwen3:4b membutuhkan sekitar 4 GB.</li>"
+      "items": "<li>Windows 10 atau 11, 64-bit (x64).</li><li>macOS 13 Ventura atau yang lebih baru, dengan chip Apple atau Intel.</li><li>Linux, 64-bit (x64): versi terbaru Ubuntu, Debian, Fedora, atau distribusi serupa.</li><li>Untuk menjalankan model AI di komputer Anda: memori kosong yang cukup untuk model yang Anda pilih. Model kecil seperti qwen3:4b membutuhkan sekitar 4 GB.</li>",
+      "voice": "Untuk mode suara (Alex 2.0 dan seterusnya, opsional): mikrofon. Suara dalam bahasa Inggris tidak perlu unduhan; untuk bahasa lain, Alex mengunduh sekitar {stt} model ucapan."
     },
     "unsigned": {
       "title": "Saat pertama kali membuka Alex",
@@ -238,6 +255,14 @@
     "source": {
       "q": "Apakah Alex open source?",
       "a": "Ya, di bawah GNU Affero General Public License 3.0. Kodenya ada di <github>GitHub</github>."
+    },
+    "voice": {
+      "q": "Bisakah saya berbicara dengan Alex?",
+      "a": "Bisa, mulai Alex 2.0. Nyalakan mode suara dan minta Alex mengedit dokumen Anda, mengisi formulir bersama Anda, atau memberi tahu apa yang perlu Anda tangani. Semua yang bisa Anda ucapkan juga bisa Anda ketik. Lihat <voice>Bicara dengan Alex</voice>."
+    },
+    "listening": {
+      "q": "Apakah Alex selalu mendengarkan?",
+      "a": "Tidak. Alex hanya mendengarkan selama mode suara menyala, dan hanya Anda yang bisa menyalakannya. Mode ini mati sendiri setelah {minutes} menit tanpa ucapan, dan Alex tidak pernah menyimpan audio Anda. Lihat <voice>Bicara dengan Alex</voice>."
     }
   },
   "legal": {
@@ -307,5 +332,67 @@
     "title": "Halaman tidak ditemukan",
     "text": "Halaman ini tidak ada. Mungkin sudah dipindahkan.",
     "home": "Ke halaman beranda"
+  },
+  "voice": {
+    "title": "Bicara dengan Alex",
+    "description": "Bicara dengan Alex untuk mengedit CV dan surat lamaran serta mengisi lamaran bersama. Gratis, privat, dan mati sampai Anda menyalakannya.",
+    "lead": "Nyalakan mode suara dan ucapkan yang Anda butuhkan. Alex mengedit CV dan surat lamaran Anda, mengerjakan formulir lamaran bersama Anda, dan memberi tahu apa yang perlu Anda tangani. Semua yang bisa Anda ucapkan juga bisa Anda ketik.",
+    "shots": {
+      "caption": "Mode suara dalam mode terang dan gelap: bilah mendengarkan menampilkan yang didengar Alex beserta balasannya, dan panel Tanya Alex menyimpan keduanya sebagai teks.",
+      "alt": "Layar Beranda Alex dalam bahasa Inggris, dengan mode suara menyala. Tombol di atas menunjukkan bahwa mode suara menyala. Di bawahnya, bilah mendengarkan menampilkan yang didengar Alex, permintaan untuk menjeda antrean, dan balasan Alex bahwa antrean dijeda. Panel Tanya Alex di samping menampilkan permintaan dan balasan yang sama sebagai teks.",
+      "light": "Mode terang",
+      "dark": "Mode gelap"
+    },
+    "do": {
+      "title": "Yang bisa Anda lakukan dengan suara",
+      "items": "<li>Mengedit CV dan surat lamaran: “Persingkat ringkasannya”, “Naikkan poin kedua”, “Bacakan paragraf kedua surat saya”. Setiap perubahan menjadi versi baru, dan Urungkan mengembalikan versi sebelumnya.</li><li>Mengisi lamaran bersama: “Isi email saya”, “Lewati yang opsional”, “Apa yang tersisa?”, “Di mana tombol Submit?”. Alex mengisi nilai dari data Anda dan berhenti sebelum Submit.</li><li>Memantau lamaran Anda: “Apa yang perlu saya tangani?”, “Jeda antrean”.</li>"
+    },
+    "control": {
+      "title": "Anda yang memegang kendali",
+      "text": "Tombol mode suara ada di bagian atas setiap layar. Alex hanya mendengarkan selama mode suara menyala, dan hanya Anda yang bisa menyalakannya: dengan tombol itu, pintasan keyboard-nya, atau Pengaturan → Suara. Anda juga bisa memilih untuk berbicara hanya selama menahan sebuah tombol.",
+      "shownIntro": "Selama mode suara menyala, Anda selalu bisa melihatnya:",
+      "shown": "<li>tombol di atas menunjukkan bahwa mode suara menyala;</li><li>bilah mendengarkan menampilkan teks dari yang didengar dan diucapkan Alex;</li><li>lencana kecil yang melayang tetap berada di atas jendela lain;</li><li>ikon baki sistem atau bilah menu menunjukkannya;</li><li>judul jendela menyebutkan bahwa Alex sedang mendengarkan.</li>",
+      "off": "Mode suara mati saat Alex dibuka, kecuali Anda menyalakan “Buka Alex dengan mode suara menyala” di Pengaturan → Suara. Mode ini mati sendiri setelah {minutes} menit tanpa ucapan (Anda bisa memilih waktu lain), saat komputer Anda tidur atau melaporkan bahwa layarnya terkunci, saat Alex ditutup, dan saat mikrofon dicabut atau dipakai aplikasi lain. Hanya Anda yang bisa menyalakannya lagi."
+    },
+    "submit": {
+      "title": "Alex tidak pernah mengirim lamaran, bahkan lewat suara",
+      "text": "Tidak ada perintah suara untuk mengirim lamaran, dalam bahasa apa pun. Jika Anda meminta Alex mengirimnya, jawabannya tidak. Alex mengisi formulir bersama Anda, berhenti sebelum langkah terakhir, dan Anda sendiri yang mengeklik Submit."
+    },
+    "private": {
+      "title": "Privat secara bawaan",
+      "text": "Alex memahami ucapan Anda di komputer Anda, dan audio Anda tidak pernah disimpan: audio diubah menjadi teks di memori, tidak pernah ditulis ke file atau log. Perintah sederhana seperti “Jeda antrean” dipahami oleh kode saja. Untuk yang lain, Alex mengganti data tersimpan Anda, serta nomor, email, dan tanggal yang Anda ucapkan, dengan placeholder sebelum teks dikirim ke model AI yang Anda pilih untuk perintah, di komputer Anda atau melalui OpenRouter.",
+      "cloud": "Suara OpenRouter bersifat opsional dan diberi label jelas di Pengaturan → Suara, dan Alex memberi tahu Anda sebelum Anda menyalakannya. Dengan suara OpenRouter, semua yang ditangkap mikrofon selama mode suara menyala, begitu Alex mendengar suara, dikirim ke OpenRouter sebagai audio.",
+      "more": "Detailnya ada di <pbd>Privasi sejak rancangan</pbd> dan <policy>Kebijakan Privasi</policy>."
+    },
+    "free": {
+      "title": "Gratis, dalam 18 bahasa",
+      "text": "Mode suara adalah bagian dari Alex untuk semua orang, tanpa ada yang perlu dibeli. Ucapan di komputer Anda tidak memakan biaya. Jika Anda memilih suara OpenRouter, atau model OpenRouter untuk perintah, Anda membayar harga OpenRouter, dan Riwayat menunjukkan biayanya.",
+      "languages": "Anda bisa berbicara dengan Alex dalam ke-18 bahasanya. Di komputer Anda, bahasa Inggris paling baik dipahami; dalam bahasa lain Alex lebih sering salah dengar, dan dalam beberapa bahasa cukup sering. Pengaturan → Suara memberi tahu seberapa baik bahasa Anda dipahami dan menyarankan mengetik atau suara OpenRouter jika membantu.",
+      "type": "Suara tidak pernah menjadi satu-satunya cara: semua yang bisa Anda ucapkan bisa Anda ketik di panel Tanya Alex, dan setiap balasan lisan juga ditampilkan sebagai teks."
+    },
+    "faq": {
+      "title": "Pertanyaan tentang suara",
+      "listening": {
+        "q": "Apakah Alex selalu mendengarkan?",
+        "a": "Tidak. Alex hanya mendengarkan selama mode suara menyala, dan hanya Anda yang bisa menyalakannya. Saat mode suara mati, Alex menutup mikrofon. Mode suara juga mati sendiri setelah {minutes} menit tanpa ucapan."
+      },
+      "recorded": {
+        "q": "Apakah suara saya direkam?",
+        "a": "Tidak. Alex tidak pernah menyimpan audio Anda ke file atau log. Dengan ucapan di komputer Anda, audio Anda tidak pernah meninggalkannya. Jika Anda memilih suara OpenRouter, audio Anda dikirim ke OpenRouter untuk diubah menjadi teks, sesuai kebijakan privasi OpenRouter sendiri."
+      },
+      "cost": {
+        "q": "Apakah suara berbayar?",
+        "a": "Mode suara gratis, dan di komputer Anda tidak memakan biaya. Suara OpenRouter yang opsional memakan biaya kecil, dibayar ke OpenRouter dari kredit Anda, begitu juga perintah yang Anda kirim ke model OpenRouter berbayar."
+      },
+      "screenReader": {
+        "q": "Bisakah dipakai dengan pembaca layar?",
+        "a": "Bisa. Selama pembaca layar berjalan, Alex tidak mengucapkan balasan kecuali Anda menyalakannya, agar keduanya tidak berbicara bersamaan. Setiap balasan ditampilkan sebagai teks dan diumumkan, dan panel Tanya Alex bisa dipakai dengan keyboard."
+      },
+      "size": {
+        "q": "Seberapa besar unduhannya?",
+        "a": "Suara dalam bahasa Inggris sudah ada di Alex, tanpa unduhan lain. Untuk bahasa lain, Alex sekali mengunduh model ucapan sekitar {stt}, ditambah suara Alex sendiri untuk bahasa itu, sekitar {voice}, jika tersedia; jika tidak, Alex memakai suara sistem Anda atau menampilkan balasan sebagai teks saja. Unduhan dimulai di latar belakang setelah penyiapan pertama, dan Anda bisa menjedanya di Pengaturan → Suara."
+      }
+    },
+    "postLink": "Selengkapnya tentang berbicara dengan Alex di blog"
   }
 }

@@ -101,7 +101,8 @@ test('picks an OpenRouter model by price and contacts nobody else', async ({ lau
   expect(server.chats[0]!.headers.authorization).toBe(`Bearer ${GOOD_KEY}`);
 
   await page.getByRole('button', { name: 'Let Alex choose free models' }).click();
-  await expect(page.getByText('Chosen by Alex')).toHaveCount(3);
+  // Resume, cover letter, applying and voice requests.
+  await expect(page.getByText('Chosen by Alex', { exact: true })).toHaveCount(4);
 
   // The proxy saw requests from main (the list) and from the worker (the chat), to one host only.
   expect([...proxy.hosts]).toEqual(['openrouter.invalid']);
@@ -117,7 +118,7 @@ test('tests a model on an unknown server, and checks addresses', async ({ launch
   await page.getByLabel('Address', { exact: true }).fill(`${server.url}/v1`);
   await page.getByRole('button', { name: 'Connect', exact: true }).click();
   await expect(page.getByText('Not tested yet').first()).toBeVisible();
-  await page.getByRole('button', { name: /^Test/ }).click();
+  await page.getByRole('button', { name: /^Test (?!microphone)/ }).click();
   await expect(page.getByText('Not tested yet')).toHaveCount(0);
   // Such a program may pass the text on, so Alex doesn't promise anything.
   await expect(page.getByText('On the server you set up').first()).toBeVisible();
@@ -184,14 +185,14 @@ test('can stop a test, and then use Alex for something else', async ({ launch })
   const { page } = await launch();
   server.state.hang = true;
   await useLocalServer(page, 'Another program', `${server.url}/v1`);
-  await page.getByRole('button', { name: /^Test/ }).click();
+  await page.getByRole('button', { name: /^Test (?!microphone)/ }).click();
   await expect.poll(() => server.chats.length).toBe(1);
   await page.getByRole('button', { name: /^Stop test/ }).click();
-  await expect(page.getByRole('button', { name: /^Test/ })).toBeFocused();
+  await expect(page.getByRole('button', { name: /^Test (?!microphone)/ })).toBeFocused();
   await expect(page.getByText(/couldn't be tested/)).toHaveCount(0);
   server.state.hang = false;
   server.state.answers = ['{"word":"ready"}'];
-  await page.getByRole('button', { name: /^Test/ }).click();
+  await page.getByRole('button', { name: /^Test (?!microphone)/ }).click();
   await expect(page.getByText('Not tested yet')).toHaveCount(0);
 });
 

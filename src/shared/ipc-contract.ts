@@ -39,7 +39,7 @@ import { documentEditSchema, documentPathSchema } from './document-edits';
 import { runIdSchema, runViewSchema } from './harness';
 import { queueBatchSchema, queueViewSchema } from './queue';
 import { screenNameSchema } from './screen-context';
-import { voiceEvents, voiceIpc } from './voice-ipc';
+import { voiceEvents, voiceIpc, voiceSends } from './voice-ipc';
 import { LANGUAGE_CODES, PSEUDO_RTL } from './languages';
 import { LOCAL_SERVER_KINDS } from './local-server';
 import { modelOverviewSchema } from './models';
@@ -458,8 +458,15 @@ export const ipcEvents = {
   'models:downloadProgress': z.object({ model: z.string(), fraction: z.number().nullable() }),
 };
 
+/** Messages from the interface that need no answer, such as microphone audio. */
+export const ipcSends = {
+  ...voiceSends,
+};
+
 export type IpcChannel = keyof typeof ipcContract;
 export type IpcInput<C extends IpcChannel> = z.infer<(typeof ipcContract)[C]['input']>;
 export type IpcOutput<C extends IpcChannel> = z.infer<(typeof ipcContract)[C]['output']>;
 export type IpcEvent = keyof typeof ipcEvents;
 export type IpcEventPayload<E extends IpcEvent> = z.infer<(typeof ipcEvents)[E]>;
+export type IpcSend = keyof typeof ipcSends;
+export type IpcSendPayload<S extends IpcSend> = z.infer<(typeof ipcSends)[S]>;

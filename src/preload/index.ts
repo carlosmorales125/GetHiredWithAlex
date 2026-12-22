@@ -8,6 +8,8 @@ import type {
   IpcEventPayload,
   IpcInput,
   IpcOutput,
+  IpcSend,
+  IpcSendPayload,
 } from '@shared/ipc-contract';
 
 type Reply<T> = { ok: true; data: T } | { ok: false; code: string };
@@ -29,6 +31,11 @@ function subscribe<E extends IpcEvent>(event: E) {
   };
 }
 
+/** Messages that need no answer, such as microphone audio. Main checks and may drop them. */
+function send<S extends IpcSend>(channel: S, payload: IpcSendPayload<S>): void {
+  ipcRenderer.send(channel, payload);
+}
+
 function readInitialAppearance(): Appearance {
   const prefix = '--alex-appearance=';
   const argument = process.argv.find((value) => value.startsWith(prefix)) ?? '';
@@ -38,6 +45,8 @@ function readInitialAppearance(): Appearance {
 /** Everything the interface can do outside its own page. Rejections carry an error code. */
 const api = {
   initialAppearance: readInitialAppearance(),
+  /** Test builds started with ALEX_TEST_HOOKS=1 only. */
+  testHooks: process.argv.includes('--alex-test-hooks'),
   app: {
     info: () => invoke('app:info'),
     ping: () => invoke('app:ping'),
@@ -138,6 +147,11 @@ const api = {
     set: (on: boolean) => invoke('voice:set', { on }),
     onChanged: subscribe('voice:changed'),
     reportContext: (input: IpcInput<'context:report'>) => invoke('context:report', input),
+    micAccess: () => invoke('voice:micAccess'),
+    micStatus: (status: IpcInput<'voice:micStatus'>['status']) =>
+      invoke('voice:micStatus', { status }),
+    sendFrames: (samples: IpcSendPayload<'voice:frames'>['samples']) =>
+      send('voice:frames', { samples }),
   },
   commands: {
     send: (text: string) => invoke('commands:send', { text }),

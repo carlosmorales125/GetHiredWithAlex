@@ -4,11 +4,14 @@ import { createRoot } from 'react-dom/client';
 import { App } from '@/app';
 import { startI18n } from '@/i18n';
 import { AnnouncerProvider } from '@/lib/announcer';
+import { liveAudioTracks } from '@/features/voice/microphone';
 import { AppearanceProvider, applyAppearance } from '@/lib/appearance';
 import './styles/index.css';
 
 const { initialAppearance } = window.api;
 applyAppearance(initialAppearance);
+// End-to-end tests check that the microphone is closed whenever Voice mode is off.
+if (window.api.testHooks) Object.assign(window, { __alexAudioTracks: liveAudioTracks });
 
 const queryClient = new QueryClient({
   defaultOptions: {

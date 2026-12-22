@@ -4,9 +4,13 @@ import { replySchema } from './replies';
 import { screenContextSchema } from './screen-context';
 import { LANGUAGE_CODES } from './languages';
 import { VOICE_MODELS, type VoiceModelId } from './voice-models';
+import { MAX_FRAME_SAMPLES } from './worker-protocol';
 
 export const voiceOffReasonSchema = z.enum(['user', 'idle', 'sleep', 'lock', 'mic_lost', 'quit']);
 export type VoiceOffReason = z.infer<typeof voiceOffReasonSchema>;
+
+export const micStatusSchema = z.enum(['open', 'denied', 'no_device', 'lost']);
+export type MicStatus = z.infer<typeof micStatusSchema>;
 
 /** Voice mode is never saved: it is off at every start. */
 export const voiceModeStateSchema = z.strictObject({
@@ -92,6 +96,32 @@ export const voiceIpc = {
   'voiceModels:resume': { input: z.void(), output: z.void() },
   'voiceModels:remove': { input: z.strictObject({ id: voiceModelIdSchema }), output: z.void() },
   'voiceModels:removeAll': { input: z.void(), output: z.void() },
+  /**
+   * Asks the system for the microphone (macOS asks the person once). Only the main window, and
+   * only while the voice interface shows.
+   */
+  'voice:micAccess': {
+    input: z.void(),
+    output: z.union([
+      z.strictObject({ ok: z.literal(true) }),
+      z.strictObject({ ok: z.literal(false), problem: z.enum(['denied', 'restricted']) }),
+    ]),
+  },
+  /** What became of the microphone. `lost` turns Voice mode off (`mic_lost`). */
+  'voice:micStatus': {
+    input: z.strictObject({ status: micStatusSchema }),
+    output: z.void(),
+  },
+};
+
+/** Voice messages to main that need no answer. Spread into `ipcSends`. */
+export const voiceSends = {
+  /** Microphone audio, 16 kHz mono, about 100 ms at a time. Never saved or logged. */
+  'voice:frames': z.strictObject({
+    samples: z
+      .instanceof(Float32Array)
+      .refine((samples) => samples.length > 0 && samples.length <= MAX_FRAME_SAMPLES),
+  }),
 };
 
 /** Voice messages from main. Spread into `ipcEvents`. */

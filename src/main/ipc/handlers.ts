@@ -4,6 +4,7 @@ import type { SupportService } from '../services/support-service';
 import { totalmem } from 'node:os';
 import { app } from 'electron';
 import type { Appearance } from '@shared/ipc-contract';
+import { RpcError } from '@shared/rpc';
 import { SUGGESTED_DOWNLOADS } from '../harness/model-defaults';
 import type { createCapabilityStore } from '../services/capability-store';
 import type { LocalModels } from '../services/local-models';
@@ -15,10 +16,12 @@ import type { ApplyService } from '../services/apply-service';
 import type { JobService } from '../services/job-service';
 import type { QueueService } from '../services/queue-service';
 import type { VoiceModeService } from '../voice/voice-mode';
+import type { createAudioRelay } from '../voice/audio-relay';
+import type { MicAccess } from '../voice/mic-permission';
 import { contextReportHandler, type ScreenContextStore } from '../voice/screen-context-store';
 import { commandHandlers, type CommandService } from '../services/command-service';
 import { voiceModelHandlers, type ModelDownloads } from '../voice/model-downloads';
-import type { IpcMainInvokeEvent } from 'electron';
+import type { IpcMainInvokeEvent, WebContents } from 'electron';
 import type { LetterService } from '../services/letter-service';
 import type { ResumeService } from '../services/resume-service';
 import type { RunService } from '../services/run-service';
@@ -61,6 +64,10 @@ export function registerHandlers(
     screenContext: ScreenContextStore;
     commands: CommandService;
     voiceModels: ModelDownloads;
+    /** Microphone frames and status from the main window. */
+    audio: ReturnType<typeof createAudioRelay<WebContents>>;
+    /** Asks the system for the microphone (macOS asks the person once). */
+    micAccess: () => Promise<MicAccess>;
     /** Whether a request comes from the main window. */
     isMainWindow: (event: IpcMainInvokeEvent) => boolean;
     updates: UpdateService;
@@ -175,6 +182,11 @@ export function registerHandlers(
   handle('voice:uiShown', () => services.voiceUiShown);
   handle('context:report', contextReportHandler(services.screenContext, services.isMainWindow));
   handle('voice:set', ({ on }) => services.voice.set(on, 'user'));
+  handle('voice:micAccess', (_input, event) => {
+    if (!services.isMainWindow(event) || !services.voiceUiShown) throw new RpcError('forbidden');
+    return services.micAccess();
+  });
+  handle('voice:micStatus', ({ status }, event) => services.audio.micStatus(event.sender, status));
   const commands = commandHandlers(
     services.commands,
     services.isMainWindow,

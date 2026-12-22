@@ -3,6 +3,7 @@ import { app, BrowserWindow, nativeTheme, screen, session, type WebContents } fr
 import type { Appearance } from '@shared/ipc-contract';
 import { WINDOW_BACKGROUND } from '@shared/theme';
 import { CrashReload } from './crash-reload';
+import { installPermissionHandlers } from './voice/mic-permission';
 import type { Environment } from './environment';
 import { APP_URL, isAppUrl, isSafeExternalUrl } from './security';
 import {
@@ -38,10 +39,16 @@ export function lockDownWebContents(devServerUrl: string | undefined): void {
   });
 }
 
-/** The app needs no camera, location or similar, so nothing is ever granted. */
-export function denyPermissions(): void {
-  session.defaultSession.setPermissionRequestHandler((_contents, _permission, done) => done(false));
-  session.defaultSession.setPermissionCheckHandler(() => false);
+/**
+ * The app needs no camera, location or similar, so nothing is granted but the microphone, to the
+ * main window, while the voice interface shows (`mic-permission.ts`).
+ */
+export function guardPermissions(options: {
+  isMainWindow: (contents: WebContents) => boolean;
+  voiceUiShown: () => boolean;
+  devServerUrl?: string | undefined;
+}): void {
+  installPermissionHandlers(session.defaultSession, options);
 }
 
 /** Opens the main window. `loaded` rejects when the interface can't be loaded. */
@@ -68,7 +75,10 @@ export function createWindow(
       nodeIntegration: false,
       devTools: !app.isPackaged,
       // Lets the page start in the right language and size, with no flash.
-      additionalArguments: [`--alex-appearance=${encodeURIComponent(JSON.stringify(appearance))}`],
+      additionalArguments: [
+        `--alex-appearance=${encodeURIComponent(JSON.stringify(appearance))}`,
+        ...(environment.testHooks ? ['--alex-test-hooks'] : []),
+      ],
     },
   });
 

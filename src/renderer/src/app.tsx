@@ -6,6 +6,7 @@ import { JobNews } from '@/components/jobs/news';
 import { ResumeNews } from '@/components/resumes/news';
 import { AlexPanel, AskAlexButton } from '@/features/voice/alex-panel';
 import { useVoiceUiShown, VoiceModeButton } from '@/features/voice/voice-mode-button';
+import { useMicrophone } from '@/features/voice/use-microphone';
 import { OfflineNote } from '@/components/offline-note';
 import { RestartNotice } from '@/components/restart-notice';
 import { ScreenBoundary } from '@/components/screen-boundary';
@@ -68,6 +69,8 @@ export function App() {
   useAnswerUpdates();
   useJobUpdates();
   useApplicationUpdates();
+  // Open exactly while Voice mode is on and the voice interface shows.
+  useMicrophone();
 
   const navigate = useCallback((next: Place) => setPlace({ ...next, navigated: true }), []);
   const voiceUi = useVoiceUiShown();

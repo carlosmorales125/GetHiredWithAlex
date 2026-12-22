@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { RpcPeer, type Endpoint } from '@shared/rpc';
 import {
+  hostEvents,
   hostMethods,
   workerEvents,
   workerMethods,
@@ -38,7 +39,7 @@ class FakeProcess implements WorkerProcess {
         serves: workerMethods,
         calls: hostMethods,
         emits: workerEvents,
-        hears: {},
+        hears: hostEvents,
         handlers: {
           ping: () => ({ pid: 1 }),
           'secrets:set': (secrets) => {
@@ -132,6 +133,18 @@ describe('WorkerHost', () => {
 
   it('never puts secrets in the status it reports', () => {
     expect(JSON.stringify(statuses)).not.toContain('"k"');
+  });
+
+  it('sends events to a running worker, and drops them otherwise', async () => {
+    const heard: number[] = [];
+    latest().peer.on('voice:frames', ({ samples }) => heard.push(samples.length));
+    host.emit('voice:frames', { samples: new Float32Array(1_600) });
+    await vi.advanceTimersByTimeAsync(0);
+    expect(heard).toEqual([1_600]);
+    latest().exit();
+    host.emit('voice:frames', { samples: new Float32Array(1_600) });
+    await vi.advanceTimersByTimeAsync(0);
+    expect(heard).toEqual([1_600]);
   });
 
   it('passes calls through', async () => {

@@ -58,6 +58,18 @@ export async function startJobSite() {
           </script>`,
         ),
       ),
+    // Asks for the microphone, and says what it got.
+    '/mic': (r) =>
+      r.end(
+        html(
+          `${posting}<script>
+            navigator.mediaDevices.getUserMedia({ audio: true }).then(
+              () => document.body.append(' mic:granted'),
+              (error) => document.body.append(' mic:' + error.name),
+            );
+          </script>`,
+        ),
+      ),
     '/file': (r) =>
       r.writeHead(200, { 'content-disposition': 'attachment; filename="job.zip"' }).end('zip'),
     '/slow': (r) => void held.add(r),

@@ -12,7 +12,9 @@ import {
   nativeTheme,
   net,
   shell,
+  systemPreferences,
   Tray,
+  type WebContents,
 } from 'electron';
 import electronUpdater from 'electron-updater';
 import type { Appearance, IpcEvent, IpcEventPayload } from '@shared/ipc-contract';
@@ -24,7 +26,9 @@ import { looksEncrypted } from './db/encryption';
 import { readEnvironment, type Environment } from './environment';
 import { availableLanguages, createMainI18n, documentWords } from './i18n';
 import { registerHandlers } from './ipc/handlers';
-import { createIpcRegistrar } from './ipc/register';
+import { createIpcRegistrar, createSendRegistrar } from './ipc/register';
+import { createAudioRelay } from './voice/audio-relay';
+import { micAccess } from './voice/mic-permission';
 import { buildMenuTemplate } from './menu';
 import { isAppUrl } from './security';
 import { callbackPage } from './services/callback-page';
@@ -79,7 +83,7 @@ import { applyReset, requestReset } from './services/data-reset';
 import { canInstallUpdates, UpdateService, updaterKind } from './services/update-service';
 import { WorkerHost } from './services/worker-host';
 import { runStartup } from './startup';
-import { createWindow, denyPermissions, focusWindow, lockDownWebContents } from './window';
+import { createWindow, focusWindow, guardPermissions, lockDownWebContents } from './window';
 import { mayKeep } from './personal/draft';
 import { providerNoticeOf } from '@shared/provider-notice';
 import { ModelDownloads } from './voice/model-downloads';
@@ -660,6 +664,19 @@ async function start(environment: Environment): Promise<void> {
   const handle = createIpcRegistrar(ipcMain, (event) =>
     isAppUrl(event.senderFrame?.url ?? '', devServerUrl),
   );
+  const onSend = createSendRegistrar(ipcMain, (event) =>
+    isAppUrl(event.senderFrame?.url ?? '', devServerUrl),
+  );
+  const isMainContents = (contents: WebContents | null) =>
+    mainWindow !== null && contents === mainWindow.webContents;
+  const audio = createAudioRelay<WebContents>({
+    isMainWindow: isMainContents,
+    voice,
+    emit: (event, payload) => worker.emit(event, payload),
+  });
+  onSend('voice:frames', ({ samples }, event) => audio.relayFrames(event.sender, samples));
+  // Test builds hear a file through Chromium's stand-in device; there is no system prompt.
+  const fakeMic = !app.isPackaged && app.commandLine.hasSwitch('use-fake-device-for-media-stream');
   // A copy started from the source code never checks, so it never needs the real updater.
   const realUpdater = () =>
     updaterKind({ platform: process.platform, appImage: process.env.APPIMAGE }) === 'appimage'
@@ -725,6 +742,9 @@ async function start(environment: Environment): Promise<void> {
     screenContext,
     commands: commandService,
     voiceModels,
+    audio,
+    micAccess: () =>
+      fakeMic ? Promise.resolve({ ok: true }) : micAccess(systemPreferences, process.platform),
     isMainWindow: (event) => mainWindow !== null && event.sender === mainWindow.webContents,
     updates,
     legal,
@@ -780,7 +800,11 @@ async function start(environment: Environment): Promise<void> {
   });
 
   serveApp(environment.rendererFolder);
-  denyPermissions();
+  guardPermissions({
+    isMainWindow: isMainContents,
+    voiceUiShown: () => environment.voiceUi,
+    devServerUrl,
+  });
   worker.start();
   // Voice models: old voices of other languages go, the interface language's come (only while
   // the voice interface shows).

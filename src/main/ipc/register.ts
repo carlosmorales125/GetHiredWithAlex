@@ -1,5 +1,13 @@
-import type { IpcMain, IpcMainInvokeEvent } from 'electron';
-import { ipcContract, type IpcChannel, type IpcInput, type IpcOutput } from '@shared/ipc-contract';
+import type { IpcMain, IpcMainEvent, IpcMainInvokeEvent } from 'electron';
+import {
+  ipcContract,
+  ipcSends,
+  type IpcChannel,
+  type IpcInput,
+  type IpcOutput,
+  type IpcSend,
+  type IpcSendPayload,
+} from '@shared/ipc-contract';
 import { RpcError, type ErrorCode } from '@shared/rpc';
 
 /** Errors travel as codes, because their messages may hold private data. */
@@ -36,3 +44,31 @@ export function createIpcRegistrar(
 }
 
 export type HandleIpc = ReturnType<typeof createIpcRegistrar>;
+
+/**
+ * Like `createIpcRegistrar`, for messages that need no answer (`ipcRenderer.send`). A message from
+ * anyone else, or that doesn't match its schema, is dropped without a word.
+ */
+export function createSendRegistrar(
+  ipcMain: Pick<IpcMain, 'on'>,
+  isTrustedSender: (event: IpcMainEvent) => boolean,
+) {
+  return function on<S extends IpcSend>(
+    channel: S,
+    listener: (payload: IpcSendPayload<S>, event: IpcMainEvent) => void,
+  ): void {
+    const schema = ipcSends[channel];
+    ipcMain.on(channel, (event, raw: unknown) => {
+      if (!isTrustedSender(event)) return;
+      const payload = schema.safeParse(raw);
+      if (!payload.success) return;
+      try {
+        listener(payload.data, event);
+      } catch {
+        console.warn(`A ${channel} message failed`);
+      }
+    });
+  };
+}
+
+export type OnIpcSend = ReturnType<typeof createSendRegistrar>;

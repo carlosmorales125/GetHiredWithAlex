@@ -1,3 +1,4 @@
+import type { z } from 'zod';
 import { RpcError, RpcPeer, type Endpoint, type Handlers } from '@shared/rpc';
 import { harnessEvents, type HarnessEvent } from '@shared/harness';
 import {
@@ -81,6 +82,15 @@ export class WorkerHost {
     }
     return this.peer.call(method, input, options);
   };
+
+  /** Sends an event to the worker; dropped while it isn't running. */
+  emit<K extends keyof typeof hostEvents>(
+    event: K,
+    payload: z.infer<(typeof hostEvents)[K]>,
+  ): void {
+    if (!this.peer || this.status.state !== 'running') return;
+    this.peer.emit(event, payload);
+  }
 
   /** Call after a secret changes. A worker that isn't running gets them when it starts. */
   refreshSecrets(): void {

@@ -197,7 +197,11 @@ export class DocumentEditService {
     }).unstated;
     if (notSaid.length > 0) return { ok: false, reason: 'untrue', problems: notSaid };
 
-    const version = this.insert(id, kind, applied.doc, after, keptCause(cause), applied.stated);
+    const version = this.insert(id, kind, applied.doc, after, {
+      cause: keptCause(cause),
+      stated: applied.stated,
+      basedOn: latest.version,
+    });
     this.changed(id);
     return { ok: true, version, changes, stated: applied.stated };
   }
@@ -294,16 +298,23 @@ export class DocumentEditService {
    * The person's typing that Alex's edit (`version`, the latest) didn't hold yet: kept as the
    * person's own version, then Alex's edit again on top of it, so Undo brings the typing back
    * whole. Where both changed a place, Alex's text wins there; `overwritten` names those places.
+   * `base` is the version the form was typed on: it must be the one right under the edit, or
+   * another edit came between and the typing would undo it (`moved`; the review merges itself).
+   * Undo stops at the typing: the version under it is the person's, which Undo never takes back.
    */
-  keepTyping(id: string, kind: DocumentKind, version: number, typed: Doc): KeepTypingResult {
-    // Only at a review: the person types nowhere else.
-    if (this.review(id) === null) return { ok: false, reason: 'busy' };
+  keepTyping(
+    id: string,
+    kind: DocumentKind,
+    { version, base, round, typed }: { version: number; base: number; round: number; typed: Doc },
+  ): KeepTypingResult {
+    // Only at the review the person types in, as for the review's own saves.
+    if (this.review(id)?.round !== round) return { ok: false, reason: 'busy' };
     const valid = (kind === 'resume' ? tailoredResumeSchema : letterSchema).safeParse(typed);
     if (!valid.success) return { ok: false, reason: 'busy' };
     const rows = this.rows(id, kind).filter((row) => row.undone === 0);
     const top = rows.at(-1);
     const below = rows.at(-2);
-    if (!top || !below || top.version !== version || top.cause === null) {
+    if (!top || !below || top.version !== version || top.cause === null || below.version !== base) {
       return { ok: false, reason: 'moved' };
     }
     const saved = contentOf(below);
@@ -312,9 +323,15 @@ export class DocumentEditService {
     const merged = mergeIncoming(valid.data, saved, contentOf(top), dirty);
     const context = this.context(id);
     const problems = (doc: Doc) => (context ? this.problemsOf(kind, doc, context) : []);
-    this.insert(id, kind, valid.data, [], null, [], 'you');
-    const stated = parseOr(z.array(documentPathSchema), top.statedJson, []);
-    this.insert(id, kind, merged.doc, problems(merged.doc), top.cause, stated);
+    // The typing as the person's own version, then the edit again as Alex's, on top. The merged
+    // version holds the person's typing elsewhere too, so its checks may name their text.
+    this.insert(id, kind, valid.data, [], { cause: null, author: 'you' });
+    this.insert(id, kind, merged.doc, problems(merged.doc), {
+      cause: top.cause,
+      stated: parseOr(z.array(documentPathSchema), top.statedJson, []),
+      // The stated text is still measured against what the edit was first made on.
+      basedOn: top.basedOn ?? below.version,
+    });
     this.changed(id);
     return { ok: true, overwritten: merged.overwritten };
   }
@@ -328,7 +345,10 @@ export class DocumentEditService {
     const at = versions.findIndex((version) => version.id === versionId);
     const version = versions[at];
     if (!version || !version.stated.some((one) => samePath(one, path))) return null;
-    const below = versions.slice(0, at).findLast((other) => other.kind === version.kind);
+    // What the edit was made on: after typing was kept under it, not the version right below.
+    const below =
+      versions.find((other) => other.kind === version.kind && other.version === version.basedOn) ??
+      versions.slice(0, at).findLast((other) => other.kind === version.kind);
     const application = this.options.applications.get(id);
     const resumeId = this.review(id)?.resumeId ?? application?.resumeId ?? null;
     if (resumeId === null) return null;
@@ -450,9 +470,17 @@ export class DocumentEditService {
     kind: DocumentKind,
     doc: Doc,
     problems: ClaimProblem[],
-    cause: string | null,
-    stated: DocumentPath[] = [],
-    author: 'alex' | 'you' = 'alex',
+    {
+      cause,
+      stated = [],
+      author = 'alex',
+      basedOn = null,
+    }: {
+      cause: string | null;
+      stated?: DocumentPath[];
+      author?: 'alex' | 'you';
+      basedOn?: number | null;
+    },
   ): number {
     const database = this.options.database;
     if (!database) throw new Error('There is no database');
@@ -483,6 +511,7 @@ export class DocumentEditService {
         problemsJson: JSON.stringify(problems),
         cause,
         statedJson: JSON.stringify(stated),
+        basedOn,
         createdAt: Date.now(),
       })
       .run();

@@ -411,7 +411,9 @@ function useEdits(
   const [pending, setPending] = useState(0);
   // While an edit is being taken in (and the typing under it kept), the form saves nothing of its
   // own: a save then would land on top of the edit with the text from before it.
-  const taking = useRef<Promise<void> | null>(null);
+  const taking = useRef(new Set<Promise<void>>());
+  // Counts takes that ended, to save what a merge here left in the form once they all have.
+  const [taken, setTaken] = useState(0);
   const track = async (work: () => Promise<void>) => {
     setPending((now) => now + 1);
     try {
@@ -435,16 +437,29 @@ function useEdits(
     return t('review.edits.typing', { section: createFormatters(language).list(named) });
   };
 
+  /** Puts documents in the form, and in `latest` at once, so the next take reads them. */
+  const show = (taken: Partial<Documents>) => {
+    latest.current = { ...latest.current, ...taken };
+    setDocuments((now) => ({ ...now, ...taken }));
+  };
+  // One take at a time: two at once would each read the form from before the other's.
+  const chain = useRef<Promise<void>>(Promise.resolve());
+  const inTurn = (work: () => Promise<void>): Promise<void> => {
+    const next = chain.current.then(work);
+    chain.current = next.catch(() => undefined);
+    return next;
+  };
+
   const adopt = async (depth = 0): Promise<void> => {
     const { data } = await refetch();
     if (!data) return;
     for (const keep of take(data, depth)) {
-      const { kind, version, typed, saved: under, incoming } = keep;
+      const { kind, version, base, typed, saved: under, incoming } = keep;
       const kept = window.api.documents
         .keepTyping(
           kind === 'resume'
-            ? { id, kind, version, typed: typed as TailoredResume }
-            : { id, kind, version, typed: typed as Letter },
+            ? { id, kind, version, base, round, typed: typed as TailoredResume }
+            : { id, kind, version, base, round, typed: typed as Letter },
         )
         .catch(() => ({ ok: false, reason: 'busy' }) as const);
       const result = await kept;
@@ -459,7 +474,7 @@ function useEdits(
         continue;
       }
       // Main couldn't keep it (the edit moved on): merged here, and saved as the user's typing.
-      setDocuments((now) => ({ ...now, [kind]: mergeHere(kind, under, incoming) }));
+      show({ [kind]: mergeHere(kind, under, incoming) });
     }
   };
 
@@ -481,6 +496,7 @@ function useEdits(
     const keeps: {
       kind: DocumentKind;
       version: number;
+      base: number;
       typed: Doc;
       saved: Doc;
       incoming: Doc;
@@ -494,21 +510,34 @@ function useEdits(
       // The user's own saves are already in the form.
       if (newest.cause === null && !undone) continue;
       lastKind.current = kind;
-      const below = fresh.filter((version) => version.kind === kind).at(-2);
+      const own = fresh.filter((version) => version.kind === kind);
+      const below = own.at(-2);
       if (!undone && below) {
-        // Typing the edit didn't hold: in the form, and not in the version the edit was made on.
-        const typed = cleaned(latest.current)[kind];
-        if (dirtyKeys(below.content, typed).size > 0) {
-          if (depth < 2) {
-            keeps.push({
-              kind,
-              version: newest.version,
-              typed,
-              saved: below.content,
-              incoming: newest.content,
-            });
-          } else taken = { ...taken, [kind]: mergeHere(kind, below.content, newest.content) };
-          continue;
+        const typedOn = typedOnVersion(own, was);
+        if (typedOn?.id === below.id) {
+          // Typing the edit didn't hold: in the form, and not in the version the edit was made on.
+          const typed = cleaned(latest.current)[kind];
+          if (dirtyKeys(below.content, typed).size > 0) {
+            if (depth < 2) {
+              keeps.push({
+                kind,
+                version: newest.version,
+                base: below.version,
+                typed,
+                saved: below.content,
+                incoming: newest.content,
+              });
+            } else taken = { ...taken, [kind]: mergeHere(kind, below.content, newest.content) };
+            continue;
+          }
+        } else {
+          // Other edits came between: every place any of them changed takes Alex's text, and the
+          // form's typing (on the version it held) stays elsewhere.
+          const base = typedOn?.content ?? saved.current[kind];
+          if (dirtyKeys(base, latest.current[kind]).size > 0) {
+            taken = { ...taken, [kind]: mergeHere(kind, base, newest.content) };
+            continue;
+          }
         }
       }
       setOverwritten((now) => (now[kind].length === 0 ? now : { ...now, [kind]: [] }));
@@ -525,17 +554,31 @@ function useEdits(
         if (changes.length > 0) announce(heading(changes, newest.content));
       }
     }
-    if (Object.keys(taken).length > 0) setDocuments((now) => ({ ...now, ...taken }));
+    if (Object.keys(taken).length > 0) show(taken);
     return keeps;
   };
 
   const changed = useEffectEvent(() => {
-    const own = track(() => adopt()).catch(() => undefined);
-    taking.current = own;
+    const own = track(() => inTurn(() => adopt())).catch(() => undefined);
+    taking.current.add(own);
     void own.then(() => {
-      if (taking.current === own) taking.current = null;
+      taking.current.delete(own);
+      setTaken((now) => now + 1);
     });
   });
+  // Once every take ended: what a merge here left in the form is the person's typing, saved now
+  // (the form's own save skipped it while the take ran).
+  const saveMerged = useEffectEvent(() => {
+    if (taking.current.size > 0) return;
+    const now = latest.current;
+    if (now.resume === saved.current.resume && now.letter === saved.current.letter) return;
+    void window.api.applications
+      .saveDocuments({ id, round, ...cleaned(now) })
+      .catch(() => undefined);
+  });
+  useEffect(() => {
+    if (taken > 0) saveMerged();
+  }, [taken]);
   useEffect(
     () =>
       window.api.documents.onChanged(({ id: which }) => {
@@ -559,6 +602,10 @@ function useEdits(
         doc: newest?.content,
         versionId: newest?.id,
         stated: edited ? newest.stated : [],
+        // What the edit was made on (not the typing kept under it), for what the person added.
+        basedOn: edited
+          ? versions?.find((one) => one.kind === kind && one.version === newest.basedOn)?.content
+          : undefined,
         typing:
           newest && overwritten[kind].length > 0
             ? typingNote(overwritten[kind], newest.content)
@@ -579,7 +626,7 @@ function useEdits(
     track(async () => {
       const result = await call('undo', kind);
       if (!result.ok) failed(result.reason, 'undo');
-      else await adopt();
+      else await inTurn(() => adopt());
     });
   const redo = (kind: DocumentKind) =>
     track(async () => {
@@ -589,7 +636,7 @@ function useEdits(
         redoing.current = null;
         setRedoable((now) => ({ ...now, [kind]: false }));
         failed(result.reason, 'redo');
-      } else await adopt();
+      } else await inTurn(() => adopt());
     });
   // The kind changed last, or the only one there is to undo or redo.
   const pick = (can: (entry: (typeof shown)[number]) => boolean) =>
@@ -618,13 +665,31 @@ function useEdits(
     isSaved: (value: Documents) =>
       value.resume === saved.current.resume && value.letter === saved.current.letter,
     /** True while an edit is being taken in: the form's own save waits. */
-    keeping: () => taking.current !== null,
+    keeping: () => taking.current.size > 0,
     /** Waits until edits are taken in (typing under them kept), then gives what the form holds. */
     settled: async (): Promise<Documents> => {
-      while (taking.current) await taking.current;
+      while (taking.current.size > 0) await Promise.all(taking.current);
       return latest.current;
     },
   };
+}
+
+/**
+ * The version the form's typing is on: the one it last took, or the person's own saves right after
+ * it. Undefined when the form took none that is still there.
+ */
+function typedOnVersion(
+  own: DocumentVersion[],
+  was: { id: string } | null,
+): DocumentVersion | undefined {
+  const at = own.findIndex((version) => version.id === was?.id);
+  if (at < 0) return undefined;
+  let base = own[at];
+  for (const version of own.slice(at + 1)) {
+    if (version.author !== 'you' || version.cause !== null) break;
+    base = version;
+  }
+  return base;
 }
 
 const seenIn = (versions: DocumentVersion[] | undefined): Seen => {
@@ -650,6 +715,7 @@ export interface EditsView {
     /** The version shown, and where it holds what the person said in their own words. */
     versionId?: string | undefined;
     stated?: DocumentPath[];
+    basedOn?: TailoredResume | Letter | undefined;
     /** Where Alex's text took the place of the person's typing, in words. */
     typing?: string | null;
   }[];
@@ -700,60 +766,67 @@ export function EditChanges({
   if (edits.shown.length === 0) return null;
   return (
     <div ref={root} className="mt-6 space-y-4">
-      {edits.shown.map(({ kind, edited, redoable, changes, doc, versionId, stated, typing }) => (
-        <div key={kind}>
-          {changes.length > 0 && (
-            <Changes
-              changes={changes}
-              doc={doc}
-              headingId={`${id}-${kind}`}
-              focusable
-              aside={(change) =>
-                applicationId &&
-                resumeId &&
-                versionId &&
-                doc &&
-                stated?.some((path) => samePath(path, change.path)) && (
-                  <StatedFact
-                    applicationId={applicationId}
-                    resumeId={resumeId}
-                    versionId={versionId}
-                    change={change}
-                    doc={doc}
-                  />
-                )
-              }
-            />
-          )}
-          {typing && <p className="mt-2 font-semibold">{typing}</p>}
-          <div className="mt-3 flex flex-wrap gap-3">
-            {/* Both stay, so the focus stays on the one just used. */}
-            <Button
-              variant="outline"
-              aria-describedby={changes.length > 0 ? `${id}-${kind}` : undefined}
-              aria-disabled={!edited}
-              className="aria-disabled:cursor-default aria-disabled:opacity-60"
-              aria-label={t(
-                kind === 'resume' ? 'review.edits.undoResume' : 'review.edits.undoLetter',
-              )}
-              onClick={() => edited && void edits.undo(kind)}
-            >
-              {t('review.edits.undo')}
-            </Button>
-            <Button
-              variant="outline"
-              aria-disabled={!redoable}
-              className="aria-disabled:cursor-default aria-disabled:opacity-60"
-              aria-label={t(
-                kind === 'resume' ? 'review.edits.redoResume' : 'review.edits.redoLetter',
-              )}
-              onClick={() => redoable && void edits.redo(kind)}
-            >
-              {t('review.edits.redo')}
-            </Button>
+      {edits.shown.map(
+        ({ kind, edited, redoable, changes, doc, versionId, stated, typing, basedOn }) => (
+          <div key={kind}>
+            {changes.length > 0 && (
+              <Changes
+                changes={changes}
+                doc={doc}
+                headingId={`${id}-${kind}`}
+                focusable
+                aside={(change) =>
+                  applicationId &&
+                  resumeId &&
+                  versionId &&
+                  doc &&
+                  stated?.some((path) => samePath(path, change.path)) && (
+                    <StatedFact
+                      applicationId={applicationId}
+                      resumeId={resumeId}
+                      versionId={versionId}
+                      change={change}
+                      doc={doc}
+                      before={
+                        basedOn && !('paragraphs' in basedOn) && change.path.section === 'summary'
+                          ? basedOn.summary
+                          : change.before
+                      }
+                    />
+                  )
+                }
+              />
+            )}
+            {typing && <p className="mt-2 font-semibold">{typing}</p>}
+            <div className="mt-3 flex flex-wrap gap-3">
+              {/* Both stay, so the focus stays on the one just used. */}
+              <Button
+                variant="outline"
+                aria-describedby={changes.length > 0 ? `${id}-${kind}` : undefined}
+                aria-disabled={!edited}
+                className="aria-disabled:cursor-default aria-disabled:opacity-60"
+                aria-label={t(
+                  kind === 'resume' ? 'review.edits.undoResume' : 'review.edits.undoLetter',
+                )}
+                onClick={() => edited && void edits.undo(kind)}
+              >
+                {t('review.edits.undo')}
+              </Button>
+              <Button
+                variant="outline"
+                aria-disabled={!redoable}
+                className="aria-disabled:cursor-default aria-disabled:opacity-60"
+                aria-label={t(
+                  kind === 'resume' ? 'review.edits.redoResume' : 'review.edits.redoLetter',
+                )}
+                onClick={() => redoable && void edits.redo(kind)}
+              >
+                {t('review.edits.redo')}
+              </Button>
+            </div>
           </div>
-        </div>
-      ))}
+        ),
+      )}
     </div>
   );
 }

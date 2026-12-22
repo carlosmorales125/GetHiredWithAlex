@@ -357,6 +357,8 @@ export const documentVersionSchema = z
       cause: z.string().nullable(),
       /** Where the edit put what the person said in their own words (a request's facts). */
       stated: z.array(documentPathSchema).default([]),
+      /** For versions the edit service wrote: the version the edit was made on. */
+      basedOn: z.number().nullable().default(null),
       createdAt: z.number(),
     }),
   );

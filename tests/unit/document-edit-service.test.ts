@@ -667,6 +667,12 @@ describe('typing kept under an edit, and stated facts', () => {
       },
     ];
   };
+  const keep = (version: number, base: number, typed: TailoredResume) => ({
+    version,
+    base,
+    round: 0,
+    typed,
+  });
   const statedEdit = () =>
     service.edit(
       id,
@@ -685,7 +691,7 @@ describe('typing kept under an edit, and stated facts', () => {
     atReview();
     expect(service.edit(id, 'resume', [say('Nurse who works nights.')], 'shorter').ok).toBe(true);
     const typed = { ...base.resume, label: 'Night nurse', summary: 'Nurse, typed.' };
-    expect(service.keepTyping(id, 'resume', 2, typed)).toEqual({
+    expect(service.keepTyping(id, 'resume', keep(2, 1, typed))).toEqual({
       ok: true,
       overwritten: ['summary'],
     });
@@ -710,10 +716,59 @@ describe('typing kept under an edit, and stated facts', () => {
   it('keeps no typing when the edit is no longer the latest, or outside a review', () => {
     expect(service.edit(id, 'resume', [say('Nurse who works nights.')], 'shorter').ok).toBe(true);
     const typed = { ...base.resume, summary: 'Typed.' };
-    expect(service.keepTyping(id, 'resume', 2, typed)).toEqual({ ok: false, reason: 'busy' });
+    expect(service.keepTyping(id, 'resume', keep(2, 1, typed))).toEqual({
+      ok: false,
+      reason: 'busy',
+    });
     atReview();
-    expect(service.keepTyping(id, 'resume', 1, typed)).toEqual({ ok: false, reason: 'moved' });
+    // Another round's review, as the review's own saves.
+    expect(service.keepTyping(id, 'resume', { ...keep(2, 1, typed), round: 1 })).toEqual({
+      ok: false,
+      reason: 'busy',
+    });
+    expect(service.keepTyping(id, 'resume', keep(1, 1, typed))).toEqual({
+      ok: false,
+      reason: 'moved',
+    });
     expect(rows('resume')).toHaveLength(2);
+  });
+
+  it('refuses typing made on a version from before another edit: it would undo that edit', () => {
+    atReview();
+    expect(service.edit(id, 'resume', [say('Nurse who works nights.')], 'shorter').ok).toBe(true);
+    expect(service.edit(id, 'resume', [say('Night nurse.')], 'shorter still').ok).toBe(true);
+    // The form held version 1, so its "typing" is version 2's change taken back.
+    const typed = { ...base.resume, label: 'Typed' };
+    expect(service.keepTyping(id, 'resume', keep(3, 1, typed))).toEqual({
+      ok: false,
+      reason: 'moved',
+    });
+    expect(rows('resume')).toHaveLength(3);
+    expect(summaryOf()).toBe('Night nurse.');
+  });
+
+  it('keeps no typing after Undo: the edit is gone', () => {
+    atReview();
+    expect(service.edit(id, 'resume', [say('Nurse who works nights.')], 'shorter').ok).toBe(true);
+    expect(service.undo(id, 'resume').ok).toBe(true);
+    const typed = { ...base.resume, summary: 'Typed.' };
+    expect(service.keepTyping(id, 'resume', keep(2, 1, typed))).toEqual({
+      ok: false,
+      reason: 'moved',
+    });
+    expect(rows('resume')).toHaveLength(1);
+  });
+
+  it('measures a stated fact against the version the edit was made on, after typing was kept', () => {
+    atReview();
+    expect(statedEdit()).toMatchObject({ ok: true });
+    const typed = { ...base.resume, summary: 'Typed over it.' };
+    expect(service.keepTyping(id, 'resume', keep(2, 1, typed))).toMatchObject({ ok: true });
+    const version = rows('resume').at(-1)!;
+    expect(version).toMatchObject({ version: 4, basedOn: 1, stated: [{ section: 'summary' }] });
+    expect(service.statedFact(id, version.id, { section: 'summary' })?.before).toBe(
+      'Nurse with ten years on night shifts.',
+    );
   });
 
   it('gives a stated fact only for a place the version lists as stated', () => {

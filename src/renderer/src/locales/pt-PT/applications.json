@@ -190,7 +190,7 @@
       "undoNothing": "Não há nada para anular.",
       "redoNothing": "Não há nada para refazer.",
       "busy": "Alex não pode alterar os documentos agora. Tente novamente daqui a pouco.",
-      "typing": "Alex alterou {section} enquanto escrevia aí; o seu texto está em Anular."
+      "typing": "Alex alterou {section} enquanto estava a escrever aí; o seu texto está em Anular."
     },
     "stated": {
       "badge": "Palavras suas",

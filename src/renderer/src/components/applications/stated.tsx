@@ -23,12 +23,15 @@ export function StatedFact({
   versionId,
   change,
   doc,
+  before,
 }: {
   applicationId: string;
   resumeId: string;
   versionId: string;
   change: DocumentChange;
   doc: TailoredResume | Letter;
+  /** The text at the change's place in the version the edit was made on. */
+  before: string | null;
 }) {
   const { t } = useTranslation('applications');
   const announce = useAnnounce();
@@ -50,7 +53,7 @@ export function StatedFact({
     onError: () => announce(t('error')),
   });
   const base = data?.resume;
-  const offer = base ? statedAddition(base, doc, change.path, change.before) : null;
+  const offer = base ? statedAddition(base, doc, change.path, before) : null;
   return (
     <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-2">
       <span className="inline-flex items-center gap-1 rounded-full border border-primary px-2 py-0.5 font-semibold">

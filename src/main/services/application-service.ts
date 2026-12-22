@@ -416,6 +416,7 @@ export class ApplicationService {
         problems: parseOr(z.array(claimSchema), row.problemsJson, []),
         cause: row.cause,
         stated: parseOr(z.array(documentPathSchema), row.statedJson, []),
+        basedOn: row.basedOn,
         createdAt: row.createdAt,
       });
       return parsed.success ? [parsed.data] : [];

@@ -324,8 +324,8 @@ export function registerHandlers(
   handle('documents:edit', ({ id, kind, edits, cause }) =>
     services.documentEdits.edit(id, kind, edits, cause),
   );
-  handle('documents:keepTyping', ({ id, kind, version, typed }) =>
-    services.documentEdits.keepTyping(id, kind, version, typed),
+  handle('documents:keepTyping', ({ id, kind, ...typing }) =>
+    services.documentEdits.keepTyping(id, kind, typing),
   );
   handle('documents:addStated', ({ id, versionId, path }) => {
     const fact = services.documentEdits.statedFact(id, versionId, path);

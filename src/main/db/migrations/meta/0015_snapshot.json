@@ -1,7 +1,7 @@
 {
   "version": "6",
   "dialect": "sqlite",
-  "id": "04933538-3e03-45ec-be8b-26e7e569ee13",
+  "id": "fa1bb30e-59f7-4a44-b4ad-708b0e759d8d",
   "prevId": "a3f1e692-6d86-40b9-b8db-6ea5cb768998",
   "tables": {
     "agent_runs": {
@@ -537,6 +537,13 @@
           "notNull": true,
           "autoincrement": false,
           "default": "'[]'"
+        },
+        "based_on": {
+          "name": "based_on",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
         },
         "undone": {
           "name": "undone",

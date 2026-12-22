@@ -120,6 +120,33 @@ describe('mergeIncoming', () => {
     expect(pathOfKey('closing')).toEqual({ section: 'letter', item: -2 });
   });
 
+  it('never writes typing into a line a bullet was inserted before: the list is overwritten', () => {
+    const saved = resume();
+    const local = resume();
+    local.work[0]!.highlights[1] = 'Trained 6 new nurses.';
+    const incoming = resume();
+    incoming.work[0]!.highlights.unshift('Led a team of five.');
+    const { doc, overwritten } = merge(local, saved, incoming);
+    expect(doc.work[0]!.highlights).toEqual(incoming.work[0]!.highlights);
+    expect(overwritten).toEqual(['work.0.1']);
+  });
+
+  it('takes every change of stacked edits when merged on the version the form held', () => {
+    // The form held v4; v5 changed the summary, v6 a bullet; the person typed in another entry.
+    const v4 = resume();
+    const v6 = { ...resume(), summary: 'Night nurse.' };
+    v6.work[0]!.highlights[0] = 'Cared for twenty patients each night.';
+    const local = resume();
+    local.work[1]!.highlights[0] = 'Helped 30 people on the ward.';
+    const { doc, overwritten } = merge(local, v4, v6);
+    expect(doc.summary).toBe('Night nurse.');
+    expect(doc.work[0]!.highlights[0]).toBe('Cared for twenty patients each night.');
+    expect(doc.work[1]!.highlights[0]).toBe('Helped 30 people on the ward.');
+    expect(overwritten).toEqual([]);
+    // With nothing typed, nothing is dirty: the newest is taken as it is.
+    expect(dirtyKeys(v4, resume()).size).toBe(0);
+  });
+
   it('finds nothing dirty when nothing was typed', () => {
     expect(dirtyKeys(resume(), resume()).size).toBe(0);
   });

@@ -352,3 +352,61 @@ test('"add that I led a team of five" marks what the person said, and adds it to
   await expect(changes.getByText(/^Added to /)).toBeVisible();
   expect(await baseSummary()).toContain(sentence);
 });
+
+test('two edits that land before the review reloads are both kept, with or without typing', async ({
+  launch,
+}) => {
+  const { page } = await launch({
+    ALEX_OLLAMA_URL: models.url,
+    ALEX_PRIVATE_PAGES: '1',
+    ALEX_VOICE_UI: '1',
+  });
+  const id = await reachReview(page);
+  const before = await savedResume(page, id);
+  const summary = page.getByLabel('Summary', { exact: true });
+  /** Removes the first bullet of the first job, then changes the summary, in one go. */
+  const twoEdits = (text: string) =>
+    page.evaluate(
+      async ({ one, said }) => {
+        const first = await window.api.documents.edit({
+          id: one,
+          kind: 'resume',
+          edits: [{ op: 'remove', path: { section: 'work', item: 0, line: 0 } }],
+          cause: 'remove the first bullet',
+        });
+        const second = await window.api.documents.edit({
+          id: one,
+          kind: 'resume',
+          edits: [{ op: 'replace_text', path: { section: 'summary' }, text: said }],
+          cause: 'make the summary shorter',
+        });
+        return [first.ok, second.ok];
+      },
+      { one: id, said: text },
+    );
+  const authors = async () =>
+    (await page.evaluate((one) => window.api.applications.documents(one), id))
+      .filter((version) => version.kind === 'resume')
+      .map((version) => version.author);
+
+  // No typing: both edits, and no version of the person's.
+  expect(await twoEdits('Developer.')).toEqual([true, true]);
+  await expect(summary).toHaveValue('Developer.');
+  const once = await savedResume(page, id);
+  expect(once.work[0]!.highlights).toEqual(before.work[0]!.highlights.slice(1));
+  expect(await authors()).not.toContain('you');
+
+  // Typing in a project's bullet: both edits again, and the typing.
+  const point = page.locator('#projects-0-highlights-0');
+  const typed = 'Typed while Alex was editing.';
+  await point.fill(typed);
+  expect(await twoEdits('Backend developer.')).toEqual([true, true]);
+  await expect(summary).toHaveValue('Backend developer.');
+  await expect(point).toHaveValue(typed);
+  await expect
+    .poll(async () => {
+      const now = await savedResume(page, id);
+      return [now.summary, now.work[0]!.highlights, now.projects[0]!.highlights[0]];
+    })
+    .toEqual(['Backend developer.', before.work[0]!.highlights.slice(2), typed]);
+});

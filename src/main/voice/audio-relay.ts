@@ -9,6 +9,8 @@ interface Options<Sender> {
   voiceUiShown: () => boolean;
   /** Sends the frames on to the harness worker. */
   emit: (event: 'voice:frames', payload: { samples: Float32Array<ArrayBuffer> }) => void;
+  /** The listening bar shows a refused or missing microphone. */
+  onMicStatus?: (status: MicStatus) => void;
 }
 
 /**
@@ -21,6 +23,7 @@ export function createAudioRelay<Sender>({
   voice,
   voiceUiShown,
   emit,
+  onMicStatus,
 }: Options<Sender>) {
   return {
     relayFrames(sender: Sender | null, samples: Float32Array<ArrayBuffer>): void {
@@ -31,6 +34,7 @@ export function createAudioRelay<Sender>({
     micStatus(sender: Sender | null, status: MicStatus): void {
       if (!isMainWindow(sender)) return;
       if (status === 'lost') voice.turnOff('mic_lost');
+      else onMicStatus?.(status);
     },
   };
 }

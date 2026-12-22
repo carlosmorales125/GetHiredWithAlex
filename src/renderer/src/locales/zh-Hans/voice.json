@@ -166,5 +166,62 @@
   },
   "speech": {
     "savedDetail": "一项已保存的信息"
+  },
+  "mode": {
+    "button": {
+      "off": "语音模式：关",
+      "on": "语音模式：开",
+      "shortcut": "快捷键：{shortcut}"
+    }
+  },
+  "bar": {
+    "label": "语音模式",
+    "listening": "Alex 正在聆听。说“停止聆听”或点击即可关闭。",
+    "state": {
+      "listening": "聆听中",
+      "hearing": "正在听你说",
+      "thinking": "处理中",
+      "speaking": "正在说话",
+      "preparing": "正在准备语音…",
+      "preparingProgress": "正在准备语音… {percent}"
+    },
+    "cloud": "云端语音",
+    "heard": "Alex 听到的是：{text}",
+    "reply": "Alex：{text}",
+    "turnOff": "关闭",
+    "stopSpeaking": "停止朗读",
+    "dismiss": "关闭提示",
+    "problem": {
+      "denied": {
+        "mac": "请在“系统设置 → 隐私与安全性 → 麦克风”中允许 Alex。",
+        "windows": "请在“设置 → 隐私和安全性 → 麦克风”中允许访问麦克风。",
+        "linux": "请检查麦克风是否已连接，并在声音设置中允许使用。"
+      },
+      "restricted": "这台电脑不允许 Alex 使用麦克风。可能需要电脑管理员允许。",
+      "noDevice": "未找到麦克风。请连接麦克风，然后关闭再重新打开语音模式。",
+      "modelMissing": "缺少一个语音模型。Alex 正在下载。",
+      "modelDamaged": "一个语音模型已损坏。Alex 正在重新下载。",
+      "engineFailed": "语音识别无法启动。请关闭再重新打开语音模式，或在“问 Alex”中输入请求。"
+    }
+  },
+  "announce": {
+    "on": "语音模式已开启。Alex 正在聆听。",
+    "off": "语音模式已关闭。"
+  },
+  "off": {
+    "idle": "静音 {minutes, plural, other {# 分钟}}后，语音模式已关闭。",
+    "sleep": "电脑进入睡眠，语音模式已关闭。",
+    "lock": "电脑已锁定，语音模式已关闭。",
+    "micLost": "麦克风已断开或被其他应用占用，语音模式已关闭。"
+  },
+  "notice": {
+    "title": "开启语音模式之前",
+    "hears": "语音模式开启期间，Alex 会听到麦克风收录的所有声音，但只处理对 Alex 提出的请求。",
+    "notSaved": "Alex 不会保存你的音频。只保留请求的文字，其中找到的个人信息会被隐藏。",
+    "local": "你的语音在这台电脑上转为文字。",
+    "cloud": "语音模式开启期间，麦克风听到的所有内容都会发送到 OpenRouter 转为文字。",
+    "off": "要关闭，请点击“语音模式：开”、按 {shortcut}，或说“停止聆听”。",
+    "turnOn": "开启语音模式",
+    "notNow": "以后再说"
   }
 }

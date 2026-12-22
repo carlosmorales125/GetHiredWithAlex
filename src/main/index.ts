@@ -711,6 +711,7 @@ async function start(environment: Environment): Promise<void> {
     voice,
     voiceUiShown: () => environment.voiceUi,
     emit: (event, payload) => worker.emit(event, payload),
+    onMicStatus: (status) => session.micStatus(status),
   });
   onSend('voice:frames', ({ samples }, event) => audio.relayFrames(event.sender, samples));
   onSend('voice:played', ({ id }, event) => {

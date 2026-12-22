@@ -68,6 +68,16 @@ export const voiceModelStatusSchema = z.strictObject({
 export type VoiceModelStatus = z.infer<typeof voiceModelStatusSchema>;
 const voiceModelListSchema = z.array(voiceModelStatusSchema);
 
+export const voiceProblemSchema = z.enum([
+  'model_missing',
+  'model_damaged',
+  'engine_failed',
+  'mic_denied',
+  'mic_restricted',
+  'no_device',
+]);
+export type VoiceProblem = z.infer<typeof voiceProblemSchema>;
+
 /**
  * Where Voice mode is, for the listening bar. `heard` is the last request as the panel shows it:
  * values from Your details and what was dictated are placeholders. `cloud`: what is said, or
@@ -79,6 +89,11 @@ export const voiceStatusSchema = z.strictObject({
   /** The models still to download before Alex can listen. */
   missing: z.array(voiceModelIdSchema),
   heard: z.string().max(4_000).nullable(),
+  /**
+   * Why Alex can't hear: a speech model was damaged or wouldn't load, or the microphone is refused
+   * or missing. Null while all is well.
+   */
+  problem: voiceProblemSchema.nullable(),
 });
 export type VoiceStatus = z.infer<typeof voiceStatusSchema>;
 

@@ -39,6 +39,7 @@ test('keeps the page away from Node and the outside', async ({ launch }) => {
       'testHooks',
       'updates',
       'voice',
+      'voiceModels',
       'worker',
     ],
     popup: null,

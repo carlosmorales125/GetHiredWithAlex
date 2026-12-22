@@ -162,6 +162,7 @@ describe('VoiceSession', () => {
       cloud: false,
       missing: [],
       heard: null,
+      problem: null,
     });
   });
 
@@ -364,6 +365,48 @@ describe('VoiceSession', () => {
     );
     expect(voice.get()).toMatchObject({ on: false, offReason: 'user' });
     expect(session.current().phase).toBe('off');
+  });
+
+  it('shows an engine problem until Alex listens again, and forgets it when turned off', async () => {
+    const { turnOn, session, voice } = setUp({ start: { ready: false, missing: [] } });
+    await turnOn();
+    session.hear({ type: 'voice:engineError', payload: { problem: 'engine_failed' } });
+    expect(session.current()).toMatchObject({ phase: 'preparing', problem: 'engine_failed' });
+    voice.turnOff('user');
+    expect(session.current()).toMatchObject({ phase: 'off', problem: null });
+  });
+
+  it('clears a damaged model once Alex listens', async () => {
+    const { turnOn, session, settings } = setUp();
+    await turnOn();
+    session.hear({ type: 'voice:engineError', payload: { problem: 'model_damaged' } });
+    expect(session.current().problem).toBe('model_damaged');
+    settings.voice_require_name = true;
+    session.settingsChanged();
+    await flush();
+    expect(session.current()).toMatchObject({ phase: 'listening', problem: null });
+  });
+
+  it('shows a refused or missing microphone, and clears it when the microphone opens', async () => {
+    const { turnOn, session } = setUp();
+    session.micStatus('denied');
+    // Off: nothing to show.
+    expect(session.current().problem).toBeNull();
+    await turnOn();
+    session.micStatus('denied');
+    expect(session.current().problem).toBe('mic_denied');
+    session.micStatus('restricted');
+    expect(session.current().problem).toBe('mic_restricted');
+    session.micStatus('no_device');
+    expect(session.current().problem).toBe('no_device');
+    session.micStatus('open');
+    expect(session.current().problem).toBeNull();
+  });
+
+  it('ignores engine problems while off', () => {
+    const { session } = setUp();
+    session.hear({ type: 'voice:engineError', payload: { problem: 'engine_failed' } });
+    expect(session.current().problem).toBeNull();
   });
 
   it('knows the words that stop Alex', () => {

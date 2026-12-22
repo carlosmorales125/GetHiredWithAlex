@@ -25,7 +25,7 @@ const HISTORY = ['commands:list'];
 const MAX_REQUEST = 20_000;
 
 /** This session's requests, kept current with what main sends; undefined until they load. */
-function useCommandHistory(): CommandEntry[] | undefined {
+export function useCommandHistory(): CommandEntry[] | undefined {
   const client = useQueryClient();
   const { data } = useQuery({ queryKey: HISTORY, queryFn: () => window.api.commands.list() });
   useEffect(
@@ -54,7 +54,6 @@ export function AskAlexButton({
     <Button
       ref={ref}
       variant="outline"
-      className="ms-auto self-center"
       aria-expanded={open}
       aria-controls={open ? ALEX_PANEL_ID : undefined}
       onClick={onToggle}

@@ -166,5 +166,62 @@
   },
   "speech": {
     "savedDetail": "um dado guardado"
+  },
+  "mode": {
+    "button": {
+      "off": "Modo de voz: desligado",
+      "on": "Modo de voz: ligado",
+      "shortcut": "Atalho: {shortcut}"
+    }
+  },
+  "bar": {
+    "label": "Modo de voz",
+    "listening": "O Alex está a ouvir. Diga «Para de ouvir» ou clique para desligar.",
+    "state": {
+      "listening": "A ouvir",
+      "hearing": "A ouvi-lo",
+      "thinking": "A pensar",
+      "speaking": "A falar",
+      "preparing": "A preparar a voz…",
+      "preparingProgress": "A preparar a voz… {percent}"
+    },
+    "cloud": "Voz na nuvem",
+    "heard": "O Alex percebeu: {text}",
+    "reply": "Alex: {text}",
+    "turnOff": "Desligar",
+    "stopSpeaking": "Parar de falar",
+    "dismiss": "Fechar",
+    "problem": {
+      "denied": {
+        "mac": "Permita o Alex em Definições do Sistema → Privacidade e segurança → Microfone.",
+        "windows": "Permita o acesso ao microfone em Definições → Privacidade e segurança → Microfone.",
+        "linux": "Verifique se há um microfone ligado e permitido nas definições de som."
+      },
+      "restricted": "Este computador não deixa o Alex usar o microfone. Quem o gere talvez tenha de o permitir.",
+      "noDevice": "Nenhum microfone encontrado. Ligue um e depois desligue e volte a ligar o modo de voz.",
+      "modelMissing": "Falta um modelo de voz. O Alex está a transferi-lo.",
+      "modelDamaged": "Um modelo de voz estava danificado. O Alex está a transferi-lo de novo.",
+      "engineFailed": "O reconhecimento de voz não conseguiu arrancar. Desligue e volte a ligar o modo de voz, ou escreva o seu pedido em Perguntar ao Alex."
+    }
+  },
+  "announce": {
+    "on": "Modo de voz ligado. O Alex está a ouvir.",
+    "off": "Modo de voz desligado."
+  },
+  "off": {
+    "idle": "O modo de voz foi desligado após {minutes, plural, one {# minuto} other {# minutos}} de silêncio.",
+    "sleep": "O modo de voz foi desligado porque o computador entrou em suspensão.",
+    "lock": "O modo de voz foi desligado porque o computador foi bloqueado.",
+    "micLost": "O modo de voz foi desligado porque o microfone foi desligado ou outra aplicação o está a usar."
+  },
+  "notice": {
+    "title": "Antes de ligar o modo de voz",
+    "hears": "Enquanto o modo de voz estiver ligado, o Alex ouve tudo o que o microfone capta e só age perante pedidos para o Alex.",
+    "notSaved": "O Alex não guarda o seu áudio. Guarda apenas o texto dos seus pedidos, com os dados pessoais que encontra ocultos.",
+    "local": "A sua fala é convertida em texto neste computador.",
+    "cloud": "Tudo o que o microfone ouve enquanto o modo de voz está ligado é enviado para o OpenRouter para ser convertido em texto.",
+    "off": "Para o desligar, clique em «Modo de voz: ligado», prima {shortcut} ou diga «Para de ouvir».",
+    "turnOn": "Ligar o modo de voz",
+    "notNow": "Agora não"
   }
 }

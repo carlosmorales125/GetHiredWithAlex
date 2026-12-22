@@ -6,13 +6,15 @@ function setup(shown = true) {
   const main = { id: 1 };
   const voice = new VoiceModeService();
   const emit = vi.fn();
+  const onMicStatus = vi.fn();
   const relay = createAudioRelay({
     isMainWindow: (sender) => sender === main,
     voice,
     voiceUiShown: () => shown,
     emit,
+    onMicStatus,
   });
-  return { main, voice, emit, relay };
+  return { main, voice, emit, relay, onMicStatus };
 }
 
 const frames = () => new Float32Array(1_600).fill(0.1);
@@ -68,5 +70,13 @@ describe('micStatus', () => {
     voice.set(true, 'user');
     relay.micStatus({ id: 2 }, 'lost');
     expect(voice.get().on).toBe(true);
+  });
+
+  it("passes the main window's other statuses on for the listening bar", () => {
+    const { main, relay, onMicStatus } = setup();
+    relay.micStatus(main, 'denied');
+    relay.micStatus({ id: 2 }, 'no_device');
+    relay.micStatus(main, 'lost');
+    expect(onMicStatus.mock.calls).toEqual([['denied']]);
   });
 });

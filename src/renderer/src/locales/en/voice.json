@@ -166,5 +166,62 @@
   },
   "speech": {
     "savedDetail": "a saved detail"
+  },
+  "mode": {
+    "button": {
+      "off": "Voice mode: Off",
+      "on": "Voice mode: On",
+      "shortcut": "Shortcut: {shortcut}"
+    }
+  },
+  "bar": {
+    "label": "Voice mode",
+    "listening": "Alex is listening. Say \"Stop listening\" or click to turn off.",
+    "state": {
+      "listening": "Listening",
+      "hearing": "Hearing you",
+      "thinking": "Thinking",
+      "speaking": "Speaking",
+      "preparing": "Getting speech ready…",
+      "preparingProgress": "Getting speech ready… {percent}"
+    },
+    "cloud": "Cloud speech",
+    "heard": "Alex heard: {text}",
+    "reply": "Alex: {text}",
+    "turnOff": "Turn off",
+    "stopSpeaking": "Stop speaking",
+    "dismiss": "Dismiss",
+    "problem": {
+      "denied": {
+        "mac": "Allow Alex in System Settings → Privacy & Security → Microphone.",
+        "windows": "Allow microphone access in Settings → Privacy & security → Microphone.",
+        "linux": "Check that a microphone is connected and allowed in your sound settings."
+      },
+      "restricted": "This computer doesn't let Alex use the microphone. Whoever manages it may need to allow it.",
+      "noDevice": "No microphone found. Connect one, then turn Voice mode off and on again.",
+      "modelMissing": "A speech model is missing. Alex is downloading it.",
+      "modelDamaged": "A speech model was damaged. Alex is downloading it again.",
+      "engineFailed": "Speech recognition couldn't start. Turn Voice mode off and on again, or type your request in Ask Alex."
+    }
+  },
+  "announce": {
+    "on": "Voice mode on. Alex is listening.",
+    "off": "Voice mode off."
+  },
+  "off": {
+    "idle": "Voice mode turned off after {minutes, plural, one {# minute} other {# minutes}} of silence.",
+    "sleep": "Voice mode turned off because the computer went to sleep.",
+    "lock": "Voice mode turned off because the computer was locked.",
+    "micLost": "Voice mode turned off because the microphone was disconnected or another app took it."
+  },
+  "notice": {
+    "title": "Before you turn on Voice mode",
+    "hears": "While Voice mode is on, Alex hears everything your microphone picks up, and acts only on requests for Alex.",
+    "notSaved": "Alex doesn't save your audio. It keeps only the text of your requests, with the personal details it finds hidden.",
+    "local": "Your speech is turned into text on this computer.",
+    "cloud": "Everything the microphone hears while Voice mode is on is sent to OpenRouter to be turned into text.",
+    "off": "To turn it off, click \"Voice mode: On\", press {shortcut}, or say \"Stop listening\".",
+    "turnOn": "Turn on Voice mode",
+    "notNow": "Not now"
   }
 }

@@ -166,5 +166,62 @@
   },
   "speech": {
     "savedDetail": "une information enregistrée"
+  },
+  "mode": {
+    "button": {
+      "off": "Mode vocal : désactivé",
+      "on": "Mode vocal : activé",
+      "shortcut": "Raccourci : {shortcut}"
+    }
+  },
+  "bar": {
+    "label": "Mode vocal",
+    "listening": "Alex écoute. Dites « Arrête d'écouter » ou cliquez pour désactiver.",
+    "state": {
+      "listening": "À l'écoute",
+      "hearing": "Vous entend",
+      "thinking": "Réflexion",
+      "speaking": "Parle",
+      "preparing": "Préparation de la voix…",
+      "preparingProgress": "Préparation de la voix… {percent}"
+    },
+    "cloud": "Voix dans le cloud",
+    "heard": "Alex a compris : {text}",
+    "reply": "Alex : {text}",
+    "turnOff": "Désactiver",
+    "stopSpeaking": "Arrêter de parler",
+    "dismiss": "Fermer",
+    "problem": {
+      "denied": {
+        "mac": "Autorisez Alex dans Réglages Système → Confidentialité et sécurité → Micro.",
+        "windows": "Autorisez l'accès au micro dans Paramètres → Confidentialité et sécurité → Microphone.",
+        "linux": "Vérifiez qu'un micro est branché et autorisé dans vos paramètres de son."
+      },
+      "restricted": "Cet ordinateur ne permet pas à Alex d'utiliser le micro. La personne qui le gère devra peut-être l'autoriser.",
+      "noDevice": "Aucun micro trouvé. Branchez-en un, puis désactivez et réactivez le mode vocal.",
+      "modelMissing": "Un modèle vocal manque. Alex le télécharge.",
+      "modelDamaged": "Un modèle vocal était endommagé. Alex le télécharge à nouveau.",
+      "engineFailed": "La reconnaissance vocale n'a pas pu démarrer. Désactivez et réactivez le mode vocal, ou écrivez votre demande dans Demander à Alex."
+    }
+  },
+  "announce": {
+    "on": "Mode vocal activé. Alex écoute.",
+    "off": "Mode vocal désactivé."
+  },
+  "off": {
+    "idle": "Le mode vocal s'est désactivé après {minutes, plural, one {# minute} other {# minutes}} de silence.",
+    "sleep": "Le mode vocal s'est désactivé car l'ordinateur s'est mis en veille.",
+    "lock": "Le mode vocal s'est désactivé car l'ordinateur a été verrouillé.",
+    "micLost": "Le mode vocal s'est désactivé car le micro a été débranché ou une autre app l'utilise."
+  },
+  "notice": {
+    "title": "Avant d'activer le mode vocal",
+    "hears": "Tant que le mode vocal est activé, Alex entend tout ce que capte votre micro et ne réagit qu'aux demandes adressées à Alex.",
+    "notSaved": "Alex n'enregistre pas votre audio. Seul le texte de vos demandes est conservé, avec les données personnelles trouvées masquées.",
+    "local": "Votre voix est transcrite en texte sur cet ordinateur.",
+    "cloud": "Tout ce que le micro entend pendant que le mode vocal est activé est envoyé à OpenRouter pour être transcrit en texte.",
+    "off": "Pour le désactiver, cliquez sur « Mode vocal : activé », appuyez sur {shortcut} ou dites « Arrête d'écouter ».",
+    "turnOn": "Activer le mode vocal",
+    "notNow": "Pas maintenant"
   }
 }

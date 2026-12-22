@@ -166,5 +166,62 @@
   },
   "speech": {
     "savedDetail": "eine gespeicherte Angabe"
+  },
+  "mode": {
+    "button": {
+      "off": "Sprachmodus: Aus",
+      "on": "Sprachmodus: An",
+      "shortcut": "Tastenkürzel: {shortcut}"
+    }
+  },
+  "bar": {
+    "label": "Sprachmodus",
+    "listening": "Alex hört zu. Sagen Sie „Hör auf zuzuhören“ oder klicken Sie zum Ausschalten.",
+    "state": {
+      "listening": "Hört zu",
+      "hearing": "Hört Sie",
+      "thinking": "Denkt nach",
+      "speaking": "Spricht",
+      "preparing": "Sprache wird vorbereitet …",
+      "preparingProgress": "Sprache wird vorbereitet … {percent}"
+    },
+    "cloud": "Sprache in der Cloud",
+    "heard": "Alex hat verstanden: {text}",
+    "reply": "Alex: {text}",
+    "turnOff": "Ausschalten",
+    "stopSpeaking": "Sprechen beenden",
+    "dismiss": "Schließen",
+    "problem": {
+      "denied": {
+        "mac": "Erlauben Sie Alex unter Systemeinstellungen → Datenschutz & Sicherheit → Mikrofon.",
+        "windows": "Erlauben Sie den Mikrofonzugriff unter Einstellungen → Datenschutz und Sicherheit → Mikrofon.",
+        "linux": "Prüfen Sie, ob ein Mikrofon angeschlossen und in den Toneinstellungen erlaubt ist."
+      },
+      "restricted": "Dieser Computer erlaubt Alex nicht, das Mikrofon zu nutzen. Wer ihn verwaltet, muss es eventuell erlauben.",
+      "noDevice": "Kein Mikrofon gefunden. Schließen Sie eines an und schalten Sie den Sprachmodus aus und wieder ein.",
+      "modelMissing": "Ein Sprachmodell fehlt. Alex lädt es herunter.",
+      "modelDamaged": "Ein Sprachmodell war beschädigt. Alex lädt es erneut herunter.",
+      "engineFailed": "Die Spracherkennung konnte nicht starten. Schalten Sie den Sprachmodus aus und wieder ein oder schreiben Sie Ihre Anfrage unter Alex fragen."
+    }
+  },
+  "announce": {
+    "on": "Sprachmodus an. Alex hört zu.",
+    "off": "Sprachmodus aus."
+  },
+  "off": {
+    "idle": "Der Sprachmodus wurde nach {minutes, plural, one {# Minute} other {# Minuten}} Stille ausgeschaltet.",
+    "sleep": "Der Sprachmodus wurde ausgeschaltet, weil der Computer in den Ruhezustand ging.",
+    "lock": "Der Sprachmodus wurde ausgeschaltet, weil der Computer gesperrt wurde.",
+    "micLost": "Der Sprachmodus wurde ausgeschaltet, weil das Mikrofon getrennt wurde oder eine andere App es nutzt."
+  },
+  "notice": {
+    "title": "Bevor Sie den Sprachmodus einschalten",
+    "hears": "Solange der Sprachmodus an ist, hört Alex alles, was Ihr Mikrofon aufnimmt, und reagiert nur auf Anfragen an Alex.",
+    "notSaved": "Alex speichert Ihre Audioaufnahmen nicht. Nur der Text Ihrer Anfragen bleibt, mit verborgenen persönlichen Daten, soweit Alex sie findet.",
+    "local": "Ihre Sprache wird auf diesem Computer in Text umgewandelt.",
+    "cloud": "Alles, was das Mikrofon bei eingeschaltetem Sprachmodus hört, wird an OpenRouter gesendet und dort in Text umgewandelt.",
+    "off": "Zum Ausschalten klicken Sie auf „Sprachmodus: An“, drücken {shortcut} oder sagen „Hör auf zuzuhören“.",
+    "turnOn": "Sprachmodus einschalten",
+    "notNow": "Jetzt nicht"
   }
 }

@@ -10,7 +10,13 @@ import { intlLocale, type LanguageCode } from '@shared/languages';
 import type { Reply } from '@shared/replies';
 import type { Settings } from '@shared/settings';
 import { DEFAULT_VOICE } from '@shared/voice-defaults';
-import type { VoiceModeState, VoiceStatus, voiceEvents as ipcVoiceEvents } from '@shared/voice-ipc';
+import type {
+  MicStatus,
+  VoiceModeState,
+  VoiceProblem,
+  VoiceStatus,
+  voiceEvents as ipcVoiceEvents,
+} from '@shared/voice-ipc';
 import { sttModelFor, type VoiceModelId } from '@shared/voice-models';
 import type {
   TtsPlan,
@@ -92,7 +98,13 @@ interface Speech {
 }
 
 export class VoiceSession {
-  private status: VoiceStatus = { phase: 'off', cloud: false, missing: [], heard: null };
+  private status: VoiceStatus = {
+    phase: 'off',
+    cloud: false,
+    missing: [],
+    heard: null,
+    problem: null,
+  };
   /** Changes with every turn on and off, so work from an earlier session is dropped. */
   private session = 0;
   private ready = false;
@@ -132,6 +144,8 @@ export class VoiceSession {
         return;
       }
       case 'voice:engineError':
+        // Shown in the listening bar until Alex listens again or Voice mode goes off.
+        if (this.on()) this.change({ problem: event.payload.problem });
         return;
     }
   }
@@ -160,6 +174,24 @@ export class VoiceSession {
     void this.listen(this.session);
   }
 
+  /** What the main window says of the microphone. A lost one turns Voice mode off elsewhere. */
+  micStatus(status: MicStatus): void {
+    if (!this.on()) return;
+    const problems: Partial<Record<MicStatus, VoiceProblem>> = {
+      denied: 'mic_denied',
+      restricted: 'mic_restricted',
+      no_device: 'no_device',
+    };
+    const problem = problems[status];
+    if (problem) this.change({ problem });
+    else if (status === 'open' && this.micProblem()) this.change({ problem: null });
+  }
+
+  private micProblem(): boolean {
+    const { problem } = this.status;
+    return problem === 'mic_denied' || problem === 'mic_restricted' || problem === 'no_device';
+  }
+
   /** The bar's Stop button or Escape: Alex stops speaking; Voice mode stays on. */
   stopSpeaking(): void {
     const speech = this.speech;
@@ -181,7 +213,13 @@ export class VoiceSession {
   private voiceChanged(state: VoiceModeState): void {
     if (state.on && this.status.phase === 'off') {
       this.session++;
-      this.change({ phase: 'preparing', missing: [], heard: null, cloud: this.cloud() });
+      this.change({
+        phase: 'preparing',
+        missing: [],
+        heard: null,
+        cloud: this.cloud(),
+        problem: null,
+      });
       void this.listen(this.session);
     } else if (!state.on && this.status.phase !== 'off') {
       // Anything half heard, being transcribed or being said is dropped (V-6).
@@ -189,7 +227,7 @@ export class VoiceSession {
       this.ready = false;
       this.stopSpeaking();
       void this.options.call('voice:stop', undefined).catch(() => {});
-      this.change({ phase: 'off', missing: [], heard: null, cloud: false });
+      this.change({ phase: 'off', missing: [], heard: null, cloud: false, problem: null });
     }
   }
 
@@ -268,6 +306,8 @@ export class VoiceSession {
         phase: this.speech ? 'speaking' : 'listening',
         missing: [],
         cloud: this.cloud(),
+        // A model problem is over; one of the microphone's stays until it opens.
+        ...(this.micProblem() ? {} : { problem: null }),
       });
       return;
     }

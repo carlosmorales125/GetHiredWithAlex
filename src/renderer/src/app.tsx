@@ -6,6 +6,8 @@ import { JobNews } from '@/components/jobs/news';
 import { ResumeNews } from '@/components/resumes/news';
 import { AlexPanel, AskAlexButton } from '@/features/voice/alex-panel';
 import { useVoiceUiShown, VoiceModeButton } from '@/features/voice/voice-mode-button';
+import { ListeningBar } from '@/features/voice/listening-bar';
+import { useVoiceMode } from '@/features/voice/use-voice-mode';
 import { useMicrophone } from '@/features/voice/use-microphone';
 import { useSpokenReplies } from '@/features/voice/use-spoken-replies';
 import { OfflineNote } from '@/components/offline-note';
@@ -77,6 +79,7 @@ export function App() {
 
   const navigate = useCallback((next: Place) => setPlace({ ...next, navigated: true }), []);
   const voiceUi = useVoiceUiShown();
+  const voiceOn = useVoiceMode().on;
   const [asking, setAsking] = useState(false);
   const askButton = useRef<HTMLButtonElement>(null);
   const closePanel = useCallback(() => {
@@ -161,15 +164,22 @@ export function App() {
               </ul>
             </nav>
           )}
-          <VoiceModeButton />
-          {!inSetup && voiceUi && (
-            <AskAlexButton
-              ref={askButton}
-              open={asking}
-              onToggle={() => setAsking((open) => !open)}
-            />
+          {/* At the logical end of the bar. Shown while on, wherever the person is (rule V-7). */}
+          {(!inSetup || voiceOn) && voiceUi && (
+            <div className="ms-auto flex flex-wrap items-center gap-3 self-center">
+              {!inSetup && (
+                <AskAlexButton
+                  ref={askButton}
+                  open={asking}
+                  onToggle={() => setAsking((open) => !open)}
+                />
+              )}
+              <VoiceModeButton />
+            </div>
           )}
         </header>
+        {/* Under the top bar on every screen while Voice mode is on. */}
+        <ListeningBar panelOpen={!inSetup && asking} />
         {/* The screen and the Alex panel read the same screen context. */}
         <ScreenContextProvider screen={place.screen}>
           <div className="flex flex-col gap-6 lg:flex-row lg:items-start">

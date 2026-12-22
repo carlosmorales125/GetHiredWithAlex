@@ -160,6 +160,10 @@ const api = {
     onStopSpeaking: subscribe('voice:stopSpeaking'),
     played: (id: string) => send('voice:played', { id }),
   },
+  voiceModels: {
+    list: () => invoke('voiceModels:list'),
+    onChanged: subscribe('voiceModels:changed'),
+  },
   commands: {
     send: (text: string) => invoke('commands:send', { text }),
     confirm: (input: IpcInput<'commands:confirm'>) => invoke('commands:confirm', input),

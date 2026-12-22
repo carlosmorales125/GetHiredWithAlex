@@ -63,6 +63,8 @@ function environment(extra: Record<string, string> = {}): Record<string, string>
     // Nothing listens here, so a test that forgets its stand-in server can't reach the real one.
     ALEX_OPENROUTER_URL: 'http://127.0.0.1:9',
     ALEX_OLLAMA_URL: 'http://127.0.0.1:9',
+    // Nor Alex's voice model release: a test that downloads models passes its own stand-in.
+    ALEX_TEST_VOICE_MODELS_URL: 'http://127.0.0.1:9/voice-models-1/',
     ...extra,
   };
 }

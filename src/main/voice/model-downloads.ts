@@ -42,6 +42,11 @@ export interface ModelDownloadsOptions {
   fetch: (url: string, init: RequestInit) => Promise<Response>;
   /** The interface's language. */
   language: () => LanguageCode;
+  /**
+   * Whether the first setup is done and the current User Agreement accepted: until then nothing
+   * downloads in the background (what the person asks for still does).
+   */
+  setUp: () => boolean;
   /** The `voice_downloads_paused` setting. */
   paused: () => boolean;
   setPaused: (paused: boolean) => void;
@@ -61,8 +66,8 @@ class Damaged extends Error {}
  * a time, into `.part` files that a later download goes on from (`Range`); each file's SHA-256 is
  * checked as it streams, and a file that doesn't match is deleted and never kept.
  *
- * While the voice interface is hidden (until V5), nothing but `list` and the removals does
- * anything: no request leaves this computer.
+ * Nothing downloads in the background before the first setup is done and the User Agreement
+ * accepted (`setUp`); what the person asks for downloads at once.
  */
 export class ModelDownloads {
   private readonly models: readonly VoiceModel[];
@@ -180,7 +185,7 @@ export class ModelDownloads {
 
   /** The interface language's models, at start and when the language changes. */
   async startBackground(): Promise<void> {
-    if (this.options.paused()) return;
+    if (!this.options.setUp() || this.options.paused()) return;
     const language = this.options.language();
     const ids = [sttModelFor(language), ttsModelFor(language)].filter(
       (id): id is VoiceModelId => id !== null,

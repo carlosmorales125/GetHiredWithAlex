@@ -103,8 +103,15 @@ export class EditRunService {
    * or what it did when the change was saved before the stop came. False when none was there.
    */
   cancel(applicationId: string | null): boolean {
-    const mine = (edit: EditRequest) =>
-      applicationId === null || edit.applicationId === applicationId;
+    return this.stop((edit) => applicationId === null || edit.applicationId === applicationId);
+  }
+
+  /** Stops the one request a command started (the panel's Stop), the same way as `cancel`. */
+  cancelRequest(commandRunId: string): boolean {
+    return this.stop((edit) => edit.commandRunId === commandRunId);
+  }
+
+  private stop(mine: (edit: EditRequest) => boolean): boolean {
     let found = false;
     for (const edit of this.waiting.filter(mine)) {
       this.waiting.splice(this.waiting.indexOf(edit), 1);

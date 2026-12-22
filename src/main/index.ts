@@ -672,6 +672,9 @@ async function start(environment: Environment): Promise<void> {
     const { language } = appearance();
     return language === PSEUDO_RTL ? 'en' : language;
   };
+  /** The first setup is done and the current User Agreement accepted. */
+  const setUp = (current: Settings) =>
+    current.onboarding === 'done' && current.legal_accepted?.version === legal.current().terms;
   const voiceModels = new ModelDownloads({
     database: personalDatabase,
     folder: environment.voiceModelsFolder,
@@ -679,6 +682,7 @@ async function start(environment: Environment): Promise<void> {
     baseUrl: environment.voiceModelsUrl,
     fetch: (url, init) => netFetch(url, init),
     language: voiceLanguage,
+    setUp: () => setUp(settings.get()),
     paused: () => settings.get().voice_downloads_paused,
     setPaused: (paused) => void settings.update({ voice_downloads_paused: paused }),
     onChange: (list) => {
@@ -787,7 +791,7 @@ async function start(environment: Environment): Promise<void> {
     log: database ? new CommandLogService({ database }) : null,
     costOf: (runId) => runs.costOf(runId),
     onChange: (history) => send('commands:changed', history),
-    cancelEdit: (id) => editRuns?.cancel(id) ?? false,
+    cancelEdit: (commandRunId) => editRuns?.cancelRequest(commandRunId) ?? false,
   });
   const commandService = commands;
   worker.onHarnessEvent((event) => {
@@ -859,6 +863,7 @@ async function start(environment: Environment): Promise<void> {
     if (shortcutRecording.active()) return;
     void toggleVoiceMode({
       voice,
+      setUp: () => setUp(settings.get()),
       noticeSeen: () => settings.get().voice_notice_seen,
       openNotice: () => {
         app.focus({ steal: true });
@@ -892,7 +897,7 @@ async function start(environment: Environment): Promise<void> {
           development: devServerUrl !== undefined,
           updateSettings: (patch) => void settings.update(patch),
           openLink: (link) => void system.openLink(link, language),
-          voice: { on: voice.get().on, toggle: toggleVoice },
+          voice: { on: voice.get().on, setUp: setUp(settings.get()), toggle: toggleVoice },
         }),
       ),
     );
@@ -922,16 +927,20 @@ async function start(environment: Environment): Promise<void> {
     ]);
   let lastModelChoice = modelChoice(settings.get());
   let lastVoiceLanguage = voiceLanguage();
+  let wasSetUp = setUp(settings.get());
   settings.onChange((current) => {
     session.settingsChanged();
     autoOff.settingsChanged();
     // Settings changed any other way (a reset, a voice command) register what they now ask for.
     shortcuts.apply();
-    if (voiceLanguage() !== lastVoiceLanguage) {
+    // The interface language's models: once setup is done, and again when the language changes.
+    // Nothing before setup and the User Agreement, nor while downloads are paused.
+    const nowSetUp = setUp(current);
+    if (voiceLanguage() !== lastVoiceLanguage || (nowSetUp && !wasSetUp)) {
       lastVoiceLanguage = voiceLanguage();
-      // Nothing while the voice interface is hidden or downloads are paused.
       void voiceModels.startBackground().catch(() => console.warn('Voice model download failed'));
     }
+    wasSetUp = nowSetUp;
     if (modelChoice(current) !== lastModelChoice) {
       lastModelChoice = modelChoice(current);
       queue?.settingsChanged();
@@ -1111,8 +1120,8 @@ async function start(environment: Environment): Promise<void> {
     devServerUrl,
   });
   worker.start();
-  // Voice models: old voices of other languages go, the interface language's come (only while
-  // the voice interface shows).
+  // Voice models: old voices of other languages go, the interface language's come (only once the
+  // first setup is done and the User Agreement accepted).
   void voiceModels
     .sweep(Date.now())
     .then(() => voiceModels.startBackground())

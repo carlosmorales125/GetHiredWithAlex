@@ -60,8 +60,8 @@ export interface CommandServiceOptions {
   log: Pick<CommandLogService, 'add'> | null;
   costOf: (runId: string) => number | null;
   onChange: (history: CommandEntry[]) => void;
-  /** `cancel_edit` for one application: stops its edit run, waiting or running. */
-  cancelEdit?: (applicationId: string) => boolean;
+  /** Stops the edit run a command started, waiting or running (as `cancel_edit` does). */
+  cancelEdit?: (commandRunId: string) => boolean;
   now?: () => number;
 }
 
@@ -129,8 +129,8 @@ export class CommandService {
    */
   stopEdit(runId: string): boolean {
     const entry = this.entries.find((one) => one.runId === runId);
-    if (!entry?.editing || entry.applicationId === null) return false;
-    return this.options.cancelEdit?.(entry.applicationId) ?? false;
+    if (!entry?.editing) return false;
+    return this.options.cancelEdit?.(runId) ?? false;
   }
 
   async send(typed: string): Promise<{ runId: string }> {

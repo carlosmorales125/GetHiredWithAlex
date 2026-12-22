@@ -328,7 +328,7 @@ function usePriceText() {
   };
 }
 
-/** OpenRouter's speech models, asked for only while the voice interface shows and a cloud engine is chosen. */
+/** OpenRouter's speech models, asked for only while a cloud engine is chosen. */
 function useSpeechModels(enabled: boolean) {
   return useQuery({
     queryKey: ['voice:speechModels'],

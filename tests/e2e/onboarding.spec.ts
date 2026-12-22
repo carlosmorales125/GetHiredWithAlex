@@ -1,6 +1,7 @@
 import { join } from 'node:path';
 import { readFileSync } from 'node:fs';
 import { startModelServer, type ModelServer } from '../fixtures/local-server';
+import { startVoiceModelsServer } from '../fixtures/voice-models-server';
 import { acceptTerms, expect, resize, root, test } from './app';
 import { layoutProblems, showTheme, violationsOn } from './layout';
 
@@ -98,6 +99,26 @@ test('can be skipped, and can go back', async ({ launch }) => {
   await expect(page.getByRole('heading', { name: 'Welcome' })).toBeFocused();
   await page.getByRole('button', { name: 'Skip setup' }).click();
   await expect(page.getByRole('navigation')).toBeVisible();
+});
+
+test('downloads no voice model before the first setup is done', async ({ launch }) => {
+  const models = await startVoiceModelsServer();
+  try {
+    const { page } = await launch({ ...firstRun(), ALEX_TEST_VOICE_MODELS_URL: models.url });
+    // A language whose speech models aren't bundled, picked before and after the agreement.
+    await page.evaluate(() => window.api.settings.set({ ui_language: 'es' }));
+    await page.getByRole('checkbox').check();
+    await page.locator('main button').last().click();
+    await expect(page.locator('[data-step=welcome]')).toBeVisible();
+    await page.evaluate(() => window.api.settings.set({ ui_language: 'fr' }));
+    await page.waitForTimeout(1_500);
+    expect(models.requests).toEqual([]);
+    // Setup done: the interface language's models come in the background.
+    await page.evaluate(() => window.api.settings.set({ onboarding: 'done' }));
+    await expect.poll(() => models.requests.length).toBeGreaterThan(0);
+  } finally {
+    await models.close();
+  }
 });
 
 test('says what is missing when nothing was set up', async ({ launch }) => {

@@ -144,6 +144,7 @@ let folder: string;
 let database: AlexDatabase;
 let language: LanguageCode;
 let paused: boolean;
+let setUp: boolean;
 let events: VoiceModelStatus[][];
 let downloads: ModelDownloads;
 
@@ -156,6 +157,7 @@ function create(now = () => Date.now()) {
     fetch: (url, init) => fetch(url, init),
     language: () => language,
     paused: () => paused,
+    setUp: () => setUp,
     setPaused: (value) => {
       paused = value;
     },
@@ -173,6 +175,7 @@ beforeEach(() => {
   });
   language = 'en';
   paused = false;
+  setUp = true;
   events = [];
   create();
 });
@@ -397,6 +400,19 @@ describe('background downloads', () => {
       'stt-whisper-small__small.onnx',
       'tts-piper-es__es.onnx',
     ]);
+  });
+
+  it('wait until the first setup is done and the User Agreement accepted', async () => {
+    language = 'es';
+    setUp = false;
+    await downloads.startBackground();
+    expect(requests).toHaveLength(0);
+    // What the person asks for still downloads.
+    await downloads.ensure(['tts-piper-fr'], { reason: 'user' });
+    expect(requests.map((request) => request.name)).toEqual(['tts-piper-fr__fr.onnx']);
+    setUp = true;
+    await downloads.startBackground();
+    expect(requests).toHaveLength(3);
   });
 
   it('wait while downloads are paused', async () => {

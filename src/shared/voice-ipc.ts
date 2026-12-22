@@ -126,7 +126,7 @@ export const voiceIpc = {
   'commands:list': { input: z.void(), output: commandHistorySchema },
   /** The panel's Stop for an edit a request started (`cancel_edit`); false when it is over. */
   'commands:stopEdit': { input: z.strictObject({ runId: z.uuid() }), output: z.boolean() },
-  /** Speech models and their state. Downloads happen only while the voice interface shows. */
+  /** Speech models and their state. Background downloads wait for the first setup to finish. */
   'voiceModels:list': { input: z.void(), output: voiceModelListSchema },
   'voiceModels:download': {
     input: z.strictObject({ ids: z.array(voiceModelIdSchema).min(1).max(MODEL_IDS.length) }),
@@ -137,8 +137,7 @@ export const voiceIpc = {
   'voiceModels:remove': { input: z.strictObject({ id: voiceModelIdSchema }), output: z.void() },
   'voiceModels:removeAll': { input: z.void(), output: z.void() },
   /**
-   * Asks the system for the microphone (macOS asks the person once). Only the main window, and
-   * only while the voice interface shows.
+   * Asks the system for the microphone (macOS asks the person once). Only the main window.
    */
   'voice:micAccess': {
     input: z.void(),
@@ -155,12 +154,12 @@ export const voiceIpc = {
   'voice:stopSpeaking': { input: z.void(), output: z.void() },
   /**
    * OpenRouter's models that hear and speak, with live prices, for Settings → Voice. Only the main
-   * window, and only while the voice interface shows (no request otherwise).
+   * window.
    */
   'voice:speechModels': { input: z.void(), output: speechModelListSchema },
   /**
    * Says a fixed sample line with the chosen voice (Settings → Voice's Preview). Only the main
-   * window, while the voice interface shows. Settings asks first when OpenRouter would speak it.
+   * window. Settings asks first when OpenRouter would speak it.
    */
   'voice:preview': { input: z.void(), output: z.void() },
   /** What became of the microphone. `lost` turns Voice mode off (`mic_lost`). */

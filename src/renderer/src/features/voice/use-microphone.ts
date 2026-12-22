@@ -20,7 +20,8 @@ export function onMicLevel(listener: LevelListener): () => void {
 }
 
 /**
- * Keeps the microphone open exactly while Voice mode is on, and closed otherwise (rule V-6). Frames go to main, which drops them unless Voice mode is on.
+ * Keeps the microphone open exactly while Voice mode is on, and closed otherwise (rule V-6).
+ * Frames go to main, which drops them unless Voice mode is on.
  */
 export function useMicrophone(): void {
   const { on } = useVoiceMode();

@@ -321,6 +321,16 @@ describe('the edit runs', () => {
     expect(service.cancel(null)).toBe(false);
   });
 
+  it('stops the request a command started, by its id, never another', () => {
+    const { service, runs, started } = setup();
+    service.request(request());
+    service.startNext();
+    expect(service.cancelRequest('33333333-3333-4333-8333-333333333333')).toBe(false);
+    expect(runs.cancel).not.toHaveBeenCalled();
+    expect(service.cancelRequest(COMMAND)).toBe(true);
+    expect(runs.cancel).toHaveBeenCalledWith(started[0]!.id);
+  });
+
   it('stops a running request (rule 11), and never goes on with it', () => {
     const { service, runs, started, ended } = setup();
     service.request(request());

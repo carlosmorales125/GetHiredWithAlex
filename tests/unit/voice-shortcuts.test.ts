@@ -127,6 +127,21 @@ describe('toggleVoiceMode', () => {
     expect(openNotice).not.toHaveBeenCalled();
   });
 
+  it('during the first setup only turns off: nothing turns it on, no notice opens', async () => {
+    const voice = new VoiceModeService();
+    const openNotice = vi.fn();
+    const openWindow = opens(true);
+    const setUp = () => false;
+    await toggleVoiceMode({ voice, noticeSeen: () => true, openNotice, openWindow, setUp });
+    await toggleVoiceMode({ voice, noticeSeen: () => false, openNotice, openWindow, setUp });
+    expect(voice.get().on).toBe(false);
+    expect(openNotice).not.toHaveBeenCalled();
+    expect(openWindow).not.toHaveBeenCalled();
+    voice.set(true, 'user');
+    await toggleVoiceMode({ voice, noticeSeen: () => true, openNotice, openWindow, setUp });
+    expect(voice.get()).toMatchObject({ on: false, offReason: 'user' });
+  });
+
   it('opens the first-time notice instead of turning on before it was seen', async () => {
     const voice = new VoiceModeService();
     const openNotice = vi.fn();

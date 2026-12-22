@@ -671,7 +671,7 @@ describe('the command service', () => {
       working(runId);
       expect(service.history()[0]?.editing).toBe(true);
       expect(service.stopEdit(runId)).toBe(true);
-      expect(cancelEdit).toHaveBeenCalledWith(APP);
+      expect(cancelEdit).toHaveBeenCalledWith(runId);
       service.followUp(runId, { key: 'reply.edit.cancelled', params: {} });
       expect(service.history()[0]).toMatchObject({ editing: false, result: 'cancelled' });
       // Over: nothing more to stop.

@@ -149,12 +149,18 @@ export async function toggleVoiceMode(options: {
   openNotice: () => void;
   /** Opens Alex's window if it is closed; true once there is one. */
   openWindow: () => Promise<boolean>;
+  /**
+   * The first setup is done: before that, where nothing of voice shows, the shortcut and the menu
+   * item only turn Voice mode off.
+   */
+  setUp?: () => boolean;
 }): Promise<void> {
   const { voice } = options;
   if (voice.get().on) {
     voice.set(false, 'user');
     return;
   }
+  if (options.setUp && !options.setUp()) return;
   if (!options.noticeSeen()) {
     options.openNotice();
     return;

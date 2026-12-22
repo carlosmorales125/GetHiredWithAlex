@@ -44,16 +44,23 @@ describe('application menu', () => {
     }
   });
 
-  it('carries the Voice mode shortcut only while the voice interface shows', async () => {
+  it('carries the Voice mode shortcut, and only turns it off during the first setup', async () => {
     expect(flatten(await build()).find((item) => item.id === 'voice-mode')).toBeUndefined();
     const toggle = vi.fn();
-    const item = flatten(await build({ voice: { on: true, toggle } })).find(
+    const setup = (on: boolean) =>
+      build({ voice: { on, toggle, setUp: false } }).then((menu) =>
+        flatten(menu).find((entry) => entry.id === 'voice-mode')!,
+      );
+    expect(await setup(false)).toMatchObject({ enabled: false });
+    expect(await setup(true)).toMatchObject({ enabled: true });
+    const item = flatten(await build({ voice: { on: true, toggle, setUp: true } })).find(
       (entry) => entry.id === 'voice-mode',
     )!;
     expect(item).toMatchObject({
       label: 'Voice Mode',
       type: 'checkbox',
       checked: true,
+      enabled: true,
       accelerator: 'CommandOrControl+Shift+V',
       registerAccelerator: true,
     });
@@ -62,7 +69,7 @@ describe('application menu', () => {
     // With the global shortcut, the system brings the key; the menu only shows it.
     const global = flatten(
       await build({
-        voice: { on: false, toggle },
+        voice: { on: false, toggle, setUp: true },
         settings: () => ({ ...DEFAULT_SETTINGS, global_shortcut_enabled: true }),
       }),
     ).find((entry) => entry.id === 'voice-mode')!;

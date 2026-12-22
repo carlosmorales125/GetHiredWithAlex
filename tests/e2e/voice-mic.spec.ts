@@ -115,6 +115,70 @@ test('never opens the microphone at start: Voice mode is off until the user turn
   expect(await frames()).toBe(0);
 });
 
+test('outside Voice mode only "Test microphone" opens it; other windows, the camera and the screen never get one', async ({
+  launch,
+}) => {
+  const alex = await launch({}, fakeMic);
+  const { app, page } = alex;
+  // Settings, with Voice mode off: no microphone until the test is asked for.
+  await page
+    .getByRole('navigation')
+    .getByRole('button', { name: /Settings/ })
+    .click();
+  await expect(page.getByRole('heading', { level: 1, name: /Settings/ })).toBeVisible();
+  await page.waitForTimeout(500);
+  expect(await liveTracks(page)).toBe(0);
+  // The main window asking for the camera or the screen is refused.
+  const refused = await page.evaluate(() =>
+    Promise.all(
+      [
+        navigator.mediaDevices.getUserMedia({ video: true }),
+        navigator.mediaDevices.getUserMedia({ audio: true, video: true }),
+        navigator.mediaDevices.getDisplayMedia({ video: true }),
+      ].map((asked) =>
+        asked.then(
+          (stream) => {
+            stream.getTracks().forEach((track) => track.stop());
+            return 'granted';
+          },
+          (error: Error) => error.name,
+        ),
+      ),
+    ),
+  );
+  expect(refused.filter((result) => result === 'granted')).toEqual([]);
+  // Another window, even on Alex's own page, is refused the microphone.
+  const other = await app.evaluate(async ({ BrowserWindow }) => {
+    const main = BrowserWindow.getAllWindows()[0]!;
+    const second = new BrowserWindow({ show: false });
+    try {
+      await second.loadURL(main.webContents.getURL());
+      return (await second.webContents.executeJavaScript(
+        `navigator.mediaDevices.getUserMedia({ audio: true }).then(
+          (stream) => { stream.getTracks().forEach((t) => t.stop()); return 'granted'; },
+          (error) => error.name,
+        )`,
+      )) as string;
+    } finally {
+      second.destroy();
+    }
+  });
+  expect(other).toBe('NotAllowedError');
+  expect(await liveTracks(page)).toBe(0);
+
+  // "Test microphone" in Settings → Voice is the one way, and it closes again.
+  const audio = await tryAudio(page);
+  test.skip(audio === 'timeout', 'No microphone access for this terminal.');
+  await page
+    .getByRole('region', { name: /^\W*Voice\W*$/ })
+    .getByRole('button', { name: 'Test microphone' })
+    .click();
+  await expect.poll(() => liveTracks(page)).toBe(1);
+  await expect(page.getByText('Microphone test finished.')).toBeVisible({ timeout: 10_000 });
+  await expect.poll(() => liveTracks(page)).toBe(0);
+  expect((await page.evaluate(() => window.api.voice.get())).on).toBe(false);
+});
+
 test('a job page never gets the microphone', async ({ launch }) => {
   const site = await startJobSite();
   try {

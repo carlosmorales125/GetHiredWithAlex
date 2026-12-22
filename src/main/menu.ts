@@ -16,10 +16,11 @@ export interface MenuContext {
   openLink: (link: ExternalLink) => void;
   /**
    * Voice mode's menu item, which carries its shortcut (`voice_shortcut`) while Alex is in front.
-   * Absent while the voice interface is hidden.
+   * During the first setup (`setUp` false) it can only turn Voice mode off.
    */
   voice?: {
     on: boolean;
+    setUp: boolean;
     /** The user's own toggle (`toggleVoiceMode`). */
     toggle: () => void;
   };
@@ -133,6 +134,7 @@ export function buildMenuTemplate(context: MenuContext): Item[] {
                 label: t('view.voiceMode'),
                 type: 'checkbox',
                 checked: context.voice.on,
+                enabled: context.voice.setUp || context.voice.on,
                 accelerator: settings().voice_shortcut,
                 // With the global shortcut on, the system already brings the key to Alex.
                 registerAccelerator: !settings().global_shortcut_enabled,

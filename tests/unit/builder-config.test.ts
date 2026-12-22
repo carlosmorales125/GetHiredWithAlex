@@ -2,13 +2,15 @@ import { join } from 'node:path';
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { builderConfig } from '../../electron-builder.config.mjs';
-import { checkPackage } from '../../scripts/lib/package-contents.mjs';
+import { VOICE_MODELS } from '../../src/shared/voice-models';
+import { BUNDLED_VOICE_MODELS, checkPackage } from '../../scripts/lib/package-contents.mjs';
 
 interface Config {
   appId: string;
   files: string[];
   afterPack: unknown;
   extraMetadata: { alexMacSigned: boolean };
+  asarUnpack: string[];
   publish: { provider: string; owner: string; repo: string; releaseType: string }[];
   mac: {
     identity?: string | null;
@@ -17,10 +19,11 @@ interface Config {
     entitlements?: string;
     target: { target: string; arch: string[] }[];
     files: string[];
+    extendInfo?: Record<string, string>;
   };
   win: { azureSignOptions?: Record<string, string>; target: unknown; files: string[] };
   linux: { icon: string; files: string[] };
-  extraResources: { from: string; to: string }[];
+  extraResources: { from: string; to: string; filter?: string[] }[];
 }
 const config = (env: Record<string, string> = {}) => builderConfig(env) as Config;
 
@@ -92,10 +95,48 @@ describe('the installer config', () => {
   it("leaves out other systems' SQLite binaries, and keeps the app's own files", () => {
     const { files, mac, win, linux } = config();
     // A system's own list replaces the shared one: each repeats it whole.
-    expect(mac.files).toEqual([...files, '!**/prebuilds/{win32,linux,linuxmusl}-*.node']);
-    expect(win.files).toEqual([...files, '!**/prebuilds/{darwin,linux,linuxmusl}-*.node']);
-    expect(linux.files).toEqual([...files, '!**/prebuilds/{darwin,win32}-*.node']);
+    expect(mac.files).toEqual([
+      ...files,
+      '!**/prebuilds/{win32,linux,linuxmusl}-*.node',
+      '!**/node_modules/sherpa-onnx-{win,linux}-*{,/**}',
+    ]);
+    expect(win.files).toEqual([
+      ...files,
+      '!**/prebuilds/{darwin,linux,linuxmusl}-*.node',
+      '!**/node_modules/sherpa-onnx-{darwin,linux}-*{,/**}',
+    ]);
+    expect(linux.files).toEqual([
+      ...files,
+      '!**/prebuilds/{darwin,win32}-*.node',
+      '!**/node_modules/sherpa-onnx-{darwin,win}-*{,/**}',
+    ]);
     expect(files.slice(0, 2)).toEqual(['out/**', 'package.json']);
+  });
+
+  it('ships the speech engine outside the archive and the bundled voice models', () => {
+    const { asarUnpack, extraResources } = config();
+    // The engine's addon loads its libraries from beside it, which can't be inside the archive.
+    expect(asarUnpack).toContain('**/node_modules/sherpa-onnx-*/**');
+    expect(extraResources).toContainEqual({
+      from: 'resources/voice',
+      to: 'voice',
+      filter: [...BUNDLED_VOICE_MODELS.map((id) => `${id}/**`), '!**/*.part'],
+    });
+    // Only the bundled ones, even when every model was fetched for testing.
+    expect(BUNDLED_VOICE_MODELS).toEqual(
+      VOICE_MODELS.filter((model) => model.bundled).map((model) => model.id),
+    );
+  });
+
+  it('says why macOS asks for the microphone, and lets a signed build use it', () => {
+    expect(config().mac.extendInfo).toEqual({
+      NSMicrophoneUsageDescription: 'Alex listens only while you turn on Voice mode.',
+    });
+    const plist = readFileSync(
+      join(import.meta.dirname, '../../build/entitlements.mac.plist'),
+      'utf8',
+    );
+    expect(plist).toContain('<key>com.apple.security.device.audio-input</key>');
   });
 
   it('checks what got into the app after packing', () => {

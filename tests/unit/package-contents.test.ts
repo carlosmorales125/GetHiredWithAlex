@@ -10,6 +10,11 @@ const good = [
   '/node_modules/zod/index.js',
   '/node_modules/better-sqlite3/prebuilds/darwin-arm64.node',
   '/node_modules/better-sqlite3/prebuilds/darwin-x64.node',
+  '/node_modules/sherpa-onnx-node',
+  '/node_modules/sherpa-onnx-node/addon.js',
+  '/node_modules/sherpa-onnx-darwin-arm64',
+  '/node_modules/sherpa-onnx-darwin-arm64/sherpa-onnx.node',
+  '/node_modules/sherpa-onnx-darwin-x64/libonnxruntime.dylib',
 ];
 
 describe('packageProblems', () => {
@@ -39,5 +44,33 @@ describe('packageProblems', () => {
         'linux',
       ),
     ).toEqual([]);
+  });
+
+  it("refuses another system's speech engine, and keeps its own", () => {
+    expect(packageProblems(good, 'darwin')).toEqual([]);
+    expect(
+      packageProblems(
+        [
+          ...good,
+          '/node_modules/sherpa-onnx-win-x64',
+          '/node_modules/sherpa-onnx-win-x64/sherpa-onnx.node',
+          '/node_modules/sherpa-onnx-linux-arm64/libonnxruntime.so',
+        ],
+        'darwin',
+      ),
+    ).toEqual([
+      '/node_modules/sherpa-onnx-win-x64',
+      '/node_modules/sherpa-onnx-win-x64/sherpa-onnx.node',
+      '/node_modules/sherpa-onnx-linux-arm64/libonnxruntime.so',
+    ]);
+    expect(
+      packageProblems(
+        ['/node_modules/sherpa-onnx-win-x64/sherpa-onnx.node', '/node_modules/sherpa-onnx-node'],
+        'win32',
+      ),
+    ).toEqual([]);
+    expect(
+      packageProblems(['/node_modules/sherpa-onnx-darwin-x64/sherpa-onnx.node'], 'linux'),
+    ).toEqual(['/node_modules/sherpa-onnx-darwin-x64/sherpa-onnx.node']);
   });
 });

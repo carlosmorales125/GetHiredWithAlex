@@ -6,6 +6,11 @@ onlyBuiltDependencies:
 ignoredBuiltDependencies:
   - better-sqlite3-multiple-ciphers
   - electron-winstaller
+# Packaging from a Mac builds for every system, so each system's speech engine addon
+# (sherpa-onnx-<os>-<arch>) is installed; each installer keeps only its own (electron-builder.config.mjs).
+supportedArchitectures:
+  os: [current, darwin, win32, linux]
+  cpu: [current, x64, arm64]
 # Every package that asks for better-sqlite3 gets the build with encryption support.
 overrides:
   better-sqlite3: npm:better-sqlite3-multiple-ciphers@13.2.0

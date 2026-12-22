@@ -82,6 +82,8 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
+      # The voice models every copy ships with, each checked against its pinned SHA-256.
+      - run: pnpm voice:fetch
       # No key, token or private key may ship in the app.
       - run: node scripts/site-secrets.mjs out
       - name: App Store Connect key for notarizing

@@ -8,7 +8,7 @@
 //   AZURE_SIGNING_ENDPOINT, AZURE_SIGNING_ACCOUNT and AZURE_CERTIFICATE_PROFILE.
 
 import process from 'node:process';
-import { checkPackage } from './scripts/lib/package-contents.mjs';
+import { BUNDLED_VOICE_MODELS, checkPackage } from './scripts/lib/package-contents.mjs';
 
 /** Where installers are published, and where Alex looks for updates (src/shared/updates.ts). */
 const RELEASES = { owner: 'carlosmorales125', repo: 'GetHiredWithAlex' };
@@ -35,10 +35,15 @@ const APP_FILES = [
 ];
 
 /**
- * SQLite ships ready-made binaries for every system; each installer keeps its own. A system's
- * own `files` replaces the shared list rather than adding to it, so it repeats the whole list.
+ * SQLite and the speech engine (sherpa-onnx, one package per system: `sherpa-onnx-win-x64`)
+ * ship ready-made binaries for every system; each installer keeps its own. A system's own
+ * `files` replaces the shared list rather than adding to it, so it repeats the whole list.
  */
-const filesWithout = (systems) => [...APP_FILES, `!**/prebuilds/{${systems}}-*.node`];
+const filesWithout = (systems, speechSystems) => [
+  ...APP_FILES,
+  `!**/prebuilds/{${systems}}-*.node`,
+  `!**/node_modules/sherpa-onnx-{${speechSystems}}-*{,/**}`,
+];
 
 const AZURE = [
   'AZURE_TENANT_ID',
@@ -81,6 +86,12 @@ export function builderConfig(env = process.env) {
       { from: 'src/main/db/migrations', to: 'migrations' },
       // The tray icon, Windows' badge and Linux's window icon (`pnpm icons`).
       { from: 'build/resources', to: 'icons' },
+      // The bundled voice models (`pnpm voice:fetch` puts them in resources/voice).
+      {
+        from: 'resources/voice',
+        to: 'voice',
+        filter: [...BUNDLED_VOICE_MODELS.map((id) => `${id}/**`), '!**/*.part'],
+      },
       ...FONTS.map((name) => ({
         from: `node_modules/@fontsource/${name}`,
         to: `fonts/${name}`,
@@ -102,6 +113,8 @@ export function builderConfig(env = process.env) {
       '**/node_modules/@playwright/mcp/**',
       '**/node_modules/playwright/**',
       '**/node_modules/playwright-core/**',
+      // The speech engine's addon loads its own libraries (onnxruntime) from beside it.
+      '**/node_modules/sherpa-onnx-*/**',
     ],
     electronFuses: {
       // Playwright MCP runs on Electron's own Node, so this one stays on.
@@ -129,7 +142,10 @@ export function builderConfig(env = process.env) {
         entitlementsInherit: 'build/entitlements.mac.plist',
       }),
       notarize,
-      files: filesWithout('win32,linux,linuxmusl'),
+      extendInfo: {
+        NSMicrophoneUsageDescription: 'Alex listens only while you turn on Voice mode.',
+      },
+      files: filesWithout('win32,linux,linuxmusl', 'win,linux'),
     },
     dmg: { writeUpdateInfo: false },
     win: {
@@ -142,7 +158,7 @@ export function builderConfig(env = process.env) {
           certificateProfileName: env.AZURE_CERTIFICATE_PROFILE,
         },
       }),
-      files: filesWithout('darwin,linux,linuxmusl'),
+      files: filesWithout('darwin,linux,linuxmusl', 'darwin,linux'),
     },
     nsis: {
       // Installs for the current user, without asking for an administrator.
@@ -159,7 +175,7 @@ export function builderConfig(env = process.env) {
         { target: 'AppImage', arch: ['x64'] },
         { target: 'deb', arch: ['x64'] },
       ],
-      files: filesWithout('darwin,win32'),
+      files: filesWithout('darwin,win32', 'darwin,win'),
     },
   };
 }

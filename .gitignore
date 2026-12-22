@@ -11,3 +11,6 @@ playwright-report/
 .superpowers/
 .claude/settings.local.json
 .astro/
+
+# Voice models (`pnpm voice:fetch`); pinned in src/shared/voice-models.ts, never committed.
+resources/voice/

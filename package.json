@@ -32,13 +32,16 @@
     "site:dev": "node scripts/site.mjs dev",
     "site:build": "node scripts/site.mjs build",
     "site:check": "node scripts/site-check.mjs",
-    "blog:translate": "tsx scripts/blog-translate.ts"
+    "blog:translate": "tsx scripts/blog-translate.ts",
+    "voice:fetch": "tsx scripts/voice/fetch-models.mjs",
+    "size:check": "tsx scripts/size-check.mjs"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "1.32.2",
     "@playwright/mcp": "0.0.87",
     "better-sqlite3": "npm:better-sqlite3-multiple-ciphers@13.2.0",
-    "electron-updater": "6.8.11"
+    "electron-updater": "6.8.11",
+    "sherpa-onnx-node": "1.13.8"
   },
   "devDependencies": {
     "@astrojs/rss": "^4.0.20",

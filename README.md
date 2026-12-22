@@ -99,12 +99,14 @@ You need Node 22.12 or newer and [pnpm](https://pnpm.io) 10.
 
 ```sh
 pnpm install
+pnpm voice:fetch  # Voice mode's bundled speech models, before dev, E2E tests or packaging
 pnpm dev          # run with hot reload
 pnpm lint && pnpm typecheck && pnpm test && pnpm i18n:check
 pnpm build && pnpm test:e2e
 pnpm build && pnpm package   # installers for this computer's system, in dist/
 pnpm build && pnpm package --mac --win --linux   # all three, from a Mac
 pnpm icons        # after changing build/icon.svg
+pnpm size:check   # after packaging: the app plus every voice model stays under 1.9 GB
 ```
 
 Local builds are unsigned. A Mac build is signed for this computer only.

@@ -100,7 +100,14 @@ test('never opens the microphone while the voice interface is hidden', async ({ 
   const alex = await launch({}, fakeMic);
   const { page } = alex;
   const frames = await countFrames(alex);
-  await page.evaluate(() => window.api.voice.set(true));
+  // Main refuses to turn it on at all.
+  const refused = await page.evaluate(() =>
+    window.api.voice.set(true).then(
+      () => 'on',
+      (error: Error) => error.message,
+    ),
+  );
+  expect(refused).toContain('forbidden');
   await page.waitForTimeout(1_000);
   expect(await liveTracks(page)).toBe(0);
   expect(await frames()).toBe(0);

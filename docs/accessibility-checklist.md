@@ -52,6 +52,19 @@ Do the whole list once in English and once in Arabic (Settings → Language), so
 - [ ] Updates: "Check for updates" keeps focus while Alex looks, and the result is read ("Alex is up to date…").
 - [ ] Your data: "Export all data" announces "Saved." after you pick a file.
 
+## Voice mode (hidden until 2.0.0; start an unpackaged build with `ALEX_VOICE_UI=1`)
+- [ ] The Voice mode button in the top bar is read as a toggle button with its state ("Voice mode, not pressed" or "pressed"), and its shortcut.
+- [ ] The first time, the notice about the microphone is read in full before its buttons, and focus returns to the button after it closes.
+- [ ] Turning Voice mode on announces it once; the listening bar is read (listening, hearing you, thinking, answering) without moving focus, and its Turn off button is reachable by Tab.
+- [ ] What Alex heard and Alex's reply are read as text, and the reply is also shown in the "Ask Alex" panel.
+- [ ] With Alex's voice replies on, a reply is spoken and also read as text by the screen reader; with a screen reader running, Alex's voice starts off, and turning it on in Settings → Voice works.
+- [ ] With voice replies off, replies are only read as text, once each.
+- [ ] Microphone problems (no microphone, access not allowed) are read, with how to allow it.
+- [ ] The floating pill: its Turn off button has a name and works with the keyboard; the screen reader can reach it (VoiceOver: window chooser; NVDA and Orca: Alt+Tab).
+- [ ] The tray or menu bar icon names Voice mode's state, and its menu's "Turn off Voice mode" works.
+- [ ] The window title says "(listening)" while Voice mode is on.
+- [ ] Settings → Voice: every choice has a label; recording a new shortcut says what to press and announces the new keys; downloads announce progress, done and problems; the voices are read as "Voice 1, Voice 2…", and "Preview" plays a sample.
+
 ## Dialogs
 - [ ] Opening a confirmation (Delete, Forget sign-ins, Delete all data, Start over) moves focus into it and reads its question.
 - [ ] In "Delete all data?", the checkbox for the documents folder reads the folder's path.

@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { commandSchema } from './commands';
-import { documentEditSchema, documentKindSchema, editResultSchema } from './document-edits';
+import { documentEditSchema, documentKindSchema, editOutcomeSchema } from './document-edits';
 import { letterSchema, tailoredResumeSchema } from './application';
 import { directiveSchema } from './directives';
 import { letterLayoutSchema } from './letters';
@@ -244,11 +244,19 @@ export const hostMethods = {
   /** The latest version, with Your details' values and contact details as placeholders. */
   'documents:forEdit': {
     input: z.object({ applicationId: z.uuid(), kind: documentKindSchema }),
-    output: z.discriminatedUnion('ok', [
+    // Picked by `kind`: every field of a resume has a default, so a letter would parse as one.
+    output: z.union([
       z.object({
         ok: z.literal(true),
+        kind: z.literal('letter'),
         version: z.number().int(),
-        document: z.union([tailoredResumeSchema, letterSchema]),
+        document: letterSchema,
+      }),
+      z.object({
+        ok: z.literal(true),
+        kind: z.literal('resume'),
+        version: z.number().int(),
+        document: tailoredResumeSchema,
       }),
       z.object({ ok: z.literal(false), reason: z.enum(['busy', 'no_document']) }),
     ]),
@@ -265,8 +273,11 @@ export const hostMethods = {
       edits: z.array(documentEditSchema).max(20),
       instruction: z.string().max(5_000),
       commandRunId: z.uuid(),
+      /** The request's language, for number words in it. */
+      language: z.string().min(2).max(20),
     }),
-    output: editResultSchema,
+    /** Without the changed texts: those hold restored values, which stay out of the run. */
+    output: editOutcomeSchema,
   },
 };
 

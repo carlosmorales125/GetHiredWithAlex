@@ -547,6 +547,21 @@ describe('edits a model planned', () => {
     expect(JSON.stringify(rows('letter'))).not.toContain('I am Maya');
   });
 
+  it('refuses braces the document did not hold there, in any form', () => {
+    for (const text of ['Warmly, {name.full}', 'Warmly, {{ name.full }}', 'Warmly, {{email_1}}']) {
+      expect(service.applyRequested(request([closing(text)]))).toMatchObject({
+        ok: false,
+        reason: 'untrue',
+      });
+    }
+    expect(rows('letter')).toHaveLength(2);
+  });
+
+  it('gives the run no changed text, only the version', () => {
+    const kept = service.applyRequested(request([closing('Warm regards, {{name.full}}')]));
+    expect(kept).toEqual({ ok: true, version: 3, stated: [] });
+  });
+
   it('acts once for the same request and version, as after a crash', () => {
     const edits = [paragraph('I look after patients through the night.')];
     const first = service.applyRequested(request(edits));

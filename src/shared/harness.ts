@@ -20,7 +20,7 @@ import { LANGUAGE_CODES, PSEUDO_RTL } from './languages';
 import { letterStyleSchema, MAX_LETTERS } from './letters';
 import { commandContextSchema } from './command-context';
 import { commandResultSchema, commandSchema } from './commands';
-import { documentKindSchema, documentPartSchema, editResultSchema } from './document-edits';
+import { documentKindSchema, documentPartSchema, editOutcomeSchema } from './document-edits';
 import { taskSchema } from './models';
 import { knownValueSchema } from './personal';
 import { replySchema } from './replies';
@@ -259,7 +259,7 @@ export const graphContracts = {
     }),
     question: z.never(),
     answer: z.never(),
-    result: z.object({ result: editResultSchema.nullable().default(null) }),
+    result: z.object({ result: editOutcomeSchema.nullable().default(null) }),
   },
 };
 export type GraphName = keyof typeof graphContracts;

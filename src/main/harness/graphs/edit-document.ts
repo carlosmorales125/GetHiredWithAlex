@@ -5,7 +5,7 @@ import {
   documentEditSchema,
   documentKindSchema,
   documentPartSchema,
-  editResultSchema,
+  editOutcomeSchema,
 } from '@shared/document-edits';
 import { HarnessError } from '../errors';
 import { prompts } from '../prompts';
@@ -33,7 +33,7 @@ const State = new StateSchema({
   attempts: z.number().default(0),
   /** What the last plan claimed that nobody stated: the next plan leaves it out. */
   problems: z.array(claimSchema).default([]),
-  result: editResultSchema.nullable().default(null),
+  result: editOutcomeSchema.nullable().default(null),
 });
 type State = typeof State.State;
 
@@ -60,6 +60,8 @@ export function buildEditDocument(context: GraphContext) {
     .addNode('load_document', async ({ applicationId, kind }: State) => {
       const loaded = await hostOf(context).forEdit({ applicationId, kind });
       if (!loaded.ok) return { result: { ok: false as const, reason: loaded.reason } };
+      // Only the document asked for: never plan a letter's edits on a resume.
+      if (loaded.kind !== kind) return { result: { ok: false as const, reason: 'busy' as const } };
       return { baseVersion: loaded.version, document: loaded.document };
     })
     .addNode(
@@ -86,7 +88,8 @@ export function buildEditDocument(context: GraphContext) {
       { retryPolicy: retry },
     )
     .addNode('apply_edits', async (state: State) => {
-      const { applicationId, kind, baseVersion, edits, instruction, commandRunId } = state;
+      const { applicationId, kind, baseVersion, edits, instruction, commandRunId, language } =
+        state;
       // Nothing the operations can do: the model said so with an empty list.
       if (edits.length === 0 || baseVersion === null) {
         return { result: { ok: false as const, reason: 'bad_edit' as const } };
@@ -98,6 +101,7 @@ export function buildEditDocument(context: GraphContext) {
         edits,
         instruction,
         commandRunId,
+        language,
       });
       return { result, problems: result.ok ? [] : (result.problems ?? []) };
     })

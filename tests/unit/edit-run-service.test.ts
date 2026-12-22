@@ -45,7 +45,12 @@ function setup(views: RunView[] = []) {
     }),
   };
   const documents = {
-    forModel: vi.fn(() => ({ ok: true as const, version: 1, document: resume })),
+    forModel: vi.fn(() => ({
+      ok: true as const,
+      kind: 'resume' as const,
+      version: 1,
+      document: resume,
+    })),
     applyRequested: vi.fn(() => ({ ok: false as const, reason: 'busy' as const })),
   };
   const lastEdited = new LastEdited();
@@ -53,7 +58,11 @@ function setup(views: RunView[] = []) {
   const service = new EditRunService({
     runs: runs,
     documents: documents,
-    versions: () => [{ id: 'version-2', kind: 'resume', content: resume } as DocumentVersion],
+    versions: () =>
+      [
+        { id: 'version-1', kind: 'resume', version: 1, content: { ...resume, summary: 'Long.' } },
+        { id: 'version-2', kind: 'resume', version: 2, content: resume },
+      ] as DocumentVersion[],
     lastEdited,
     language: () => 'en',
     next,
@@ -138,12 +147,7 @@ describe('the edit runs', () => {
     service.startNext();
     finish('done', {
       result: {
-        result: {
-          ok: true,
-          version: 2,
-          changes: [{ path: { section: 'summary' }, change: 'changed', before: 'a', after: 'b' }],
-          stated: [],
-        },
+        result: { ok: true, version: 2, stated: [] },
       },
     });
     expect(ended).toEqual([
@@ -195,6 +199,36 @@ describe('the edit runs', () => {
     finish('stopped');
     service.startNext();
     expect(runs.resume).toHaveBeenCalledWith(started[0]!.id);
+  });
+
+  it('gives up on a run the worker lost three times', () => {
+    const { service, runs, finish, ended } = setup();
+    service.request(request());
+    service.startNext();
+    for (let time = 0; time < 2; time++) {
+      finish('stopped');
+      service.startNext();
+    }
+    expect(runs.resume).toHaveBeenCalledTimes(2);
+    finish('stopped');
+    service.startNext();
+    expect(runs.resume).toHaveBeenCalledTimes(2);
+    expect(ended).toEqual([
+      { runId: COMMAND, reply: { key: 'reply.edit.notDone', params: {} }, versionId: null },
+    ]);
+    expect(service.request(request())).toBe(true);
+  });
+
+  it('ends a request whose run is gone, so the application can be edited again', async () => {
+    const views: RunView[] = [];
+    const { service, ended } = setup(views);
+    service.request(request());
+    service.startNext();
+    await Promise.resolve();
+    views.length = 0;
+    service.runsChanged();
+    expect(ended[0]!.reply.key).toBe('reply.failed');
+    expect(service.request(request())).toBe(true);
   });
 
   it('clears edit runs left from before Alex restarted', () => {

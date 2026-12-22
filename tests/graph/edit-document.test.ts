@@ -18,6 +18,7 @@ import { Runner } from '../../src/main/harness/runner';
 import { ApplicationService } from '../../src/main/services/application-service';
 import { DocumentEditService } from '../../src/main/services/document-edit-service';
 import type { RunService } from '../../src/main/services/run-service';
+import { hostMethods } from '@shared/worker-protocol';
 import { startModelServer } from '../fixtures/local-server';
 import { fakeModel } from './fake-model';
 
@@ -138,12 +139,18 @@ afterEach(() => {
 const host = (): DocumentHost & { applied: number } => {
   const served = {
     applied: 0,
+    // Through the worker protocol's own schemas, as the worker's RPC reads main's answers.
     forEdit: ({ applicationId, kind }: { applicationId: string; kind: 'resume' | 'letter' }) =>
-      Promise.resolve(edits.forModel(applicationId, kind)),
-    applyEdits: (input: Parameters<DocumentHost['applyEdits']>[0]) => {
+      Promise.resolve(
+        hostMethods['documents:forEdit'].output.parse(edits.forModel(applicationId, kind)),
+      ),
+    applyEdits: (given: Parameters<DocumentHost['applyEdits']>[0]) => {
       served.applied++;
+      const input = hostMethods['documents:applyEdits'].input.parse(given);
       return Promise.resolve(
-        edits.applyRequested({ ...input, edits: input.edits ?? [], key: input.commandRunId }),
+        hostMethods['documents:applyEdits'].output.parse(
+          edits.applyRequested({ ...input, key: input.commandRunId }),
+        ),
       );
     },
   };
@@ -226,10 +233,42 @@ describe('edit_document', () => {
     const { runner, tasks } = setup(model);
     await start(runner, 'make the closing warmer', 'letter');
     expect(tasks).toEqual(['cover_letter']);
+    // The letter itself, never a resume made of it.
+    expect(requests[0]!.input.document).toEqual({
+      greeting: 'Dear hiring team,',
+      paragraphs: ['I care for patients at night.'],
+      closing: 'Sincerely, {{name.full}}',
+    });
     expect(JSON.stringify(requests[0]!.input)).not.toContain('Maya Okafor');
     expect(result()).toMatchObject({ ok: true });
     const latest = applications.documents(id).findLast((one) => one.kind === 'letter')!;
     expect(latest.content.closing).toBe('Warmly, Maya Okafor');
+    // The run keeps no restored value: only the version.
+    expect(JSON.stringify(events)).not.toContain('Maya Okafor');
+  });
+
+  it('plans a letter edit on its real paragraphs', async () => {
+    const { model, requests } = fakeModel([
+      {
+        edits: [
+          {
+            op: 'replace_text',
+            path: { section: 'letter', item: 0 },
+            text: 'I look after patients through the night.',
+          },
+        ],
+      },
+    ]);
+    const { runner } = setup(model);
+    await start(runner, 'make the first paragraph warmer', 'letter');
+    expect((requests[0]!.input.document as Letter).paragraphs).toEqual([
+      'I care for patients at night.',
+    ]);
+    expect(result()).toMatchObject({ ok: true, version: 2 });
+    const latest = applications.documents(id).findLast((one) => one.kind === 'letter')!;
+    expect((latest.content).paragraphs).toEqual([
+      'I look after patients through the night.',
+    ]);
   });
 
   it('refuses a number the model invented and marked as said (Review Focus 3)', async () => {

@@ -13,7 +13,9 @@ import {
 import {
   applyEdits,
   diffDocuments,
+  LIST_FIELD,
   type DocumentChange,
+  type EditOutcome,
   type DocumentEdit,
   type DocumentKind,
   type DocumentPath,
@@ -65,7 +67,9 @@ interface Options {
 
 /** A document as a model may see it: Your details' values and contact details as placeholders. */
 export type ForEdit =
-  { ok: true; version: number; document: Doc } | { ok: false; reason: 'busy' | 'no_document' };
+  | { ok: true; kind: 'resume'; version: number; document: TailoredResume }
+  | { ok: true; kind: 'letter'; version: number; document: Letter }
+  | { ok: false; reason: 'busy' | 'no_document' };
 
 /** Edits a model planned on the version it read (`baseVersion`), for the person's request. */
 export interface RequestedEdits {
@@ -77,11 +81,16 @@ export interface RequestedEdits {
   instruction: string;
   /** The command run that asked: the same edits asked again (after a crash) save no second version. */
   key: string;
+  /** The request's language, for number words in it. */
+  language?: string;
 }
 
-/** Placeholders as a model writes them: `{{email.primary}}`, `{phone_1}`. */
-const PLACEHOLDERS = /\{{1,2}\s*([^{}\s]+)\s*\}{1,2}/g;
-const placeholdersIn = (text: string) => [...text.matchAll(PLACEHOLDERS)].map(([, key]) => key!);
+/**
+ * Anything in braces a model may write, such as `{{email.primary}}` or `{phone_1}`. Only the exact
+ * placeholders the document held at that place may stay; any other would land in it as it is.
+ */
+const BRACES = /\{{1,2}[^{}\n]{0,80}\}{1,2}/g;
+const bracesIn = (text: string) => [...text.matchAll(BRACES)].map(([found]) => found);
 
 /** The text an edit's path names, or null where there is none. */
 function textAt(kind: DocumentKind, doc: Doc, path: DocumentPath): string | null {
@@ -94,10 +103,12 @@ function textAt(kind: DocumentKind, doc: Doc, path: DocumentPath): string | null
   const resume = doc as TailoredResume;
   if (path.section === 'summary') return resume.summary;
   if (path.section === 'letter' || path.item === undefined || path.line === undefined) return null;
-  const entry = (resume[path.section] as unknown[])[path.item];
-  const lines =
-    entry && typeof entry === 'object' ? Object.values(entry).find(Array.isArray) : null;
-  const line: unknown = lines?.[path.line];
+  if (!(path.section in LIST_FIELD)) return null;
+  const field = LIST_FIELD[path.section as keyof typeof LIST_FIELD];
+  const entry = (resume[path.section] as unknown[])[path.item] as
+    Record<string, unknown> | undefined;
+  const lines = entry?.[field];
+  const line: unknown = Array.isArray(lines) ? lines[path.line] : undefined;
   return typeof line === 'string' ? line : null;
 }
 
@@ -125,7 +136,7 @@ function keptCause(cause: string): string {
  */
 export class DocumentEditService {
   /** What each request's edits did, by request and version: a request asking again acts once. */
-  private readonly requested = new Map<string, EditResult>();
+  private readonly requested = new Map<string, EditOutcome>();
 
   constructor(private readonly options: Options) {}
 
@@ -139,6 +150,7 @@ export class DocumentEditService {
     edits: DocumentEdit[],
     cause: string,
     instruction: string = cause,
+    instructionLanguage: string | null = null,
   ): EditResult {
     if (!this.editable(id)) return { ok: false, reason: 'busy' };
     const latest = this.latest(id, kind);
@@ -166,7 +178,10 @@ export class DocumentEditService {
     );
     if (fresh.length > 0 && unstated) return { ok: false, reason: 'untrue', problems: fresh };
     // Marked as the person's own: every new claim must be in their words, whatever a model said.
-    const notSaid = statedFacts(instruction, fresh, [context.language]).unstated;
+    const notSaid = statedFacts(instruction, fresh, {
+      languages: [context.language, ...(instructionLanguage ? [instructionLanguage] : [])],
+      texts: changes.flatMap(({ after: text }) => (text === null ? [] : [text])),
+    }).unstated;
     if (notSaid.length > 0) return { ok: false, reason: 'untrue', problems: notSaid };
 
     const version = this.insert(id, kind, applied.doc, after, keptCause(cause));
@@ -180,7 +195,9 @@ export class DocumentEditService {
     const latest = this.latest(id, kind);
     if (!latest) return { ok: false, reason: 'no_document' };
     const { value } = hideForModel(latest.content, this.options.known?.() ?? []);
-    return { ok: true, version: latest.version, document: value };
+    return latest.kind === 'letter'
+      ? { ok: true, kind: 'letter', version: latest.version, document: value as Letter }
+      : { ok: true, kind: 'resume', version: latest.version, document: value as TailoredResume };
   }
 
   /**
@@ -188,10 +205,11 @@ export class DocumentEditService {
    * only where that version held them, so a value the model saw only as a placeholder never lands
    * in a new place. When the document changed since, the edits go on the latest version if their
    * parts are still there; otherwise Alex is busy. Asked again for the same request and version
-   * (a run going on after a crash), it gives the first result and saves nothing more.
+   * (a run going on after a crash), it gives the first result and saves nothing more. The outcome
+   * holds no changed text, and its problems are as a model may read them (rule 4g).
    */
-  applyRequested(request: RequestedEdits): EditResult {
-    const { applicationId: id, kind, baseVersion, edits, instruction, key } = request;
+  applyRequested(request: RequestedEdits): EditOutcome {
+    const { applicationId: id, kind, baseVersion, edits, instruction, key, language } = request;
     const done = `${key}:${kind}:${baseVersion}`;
     const kept = this.requested.get(done);
     if (kept) return kept;
@@ -206,13 +224,13 @@ export class DocumentEditService {
         restored.push(edit);
         continue;
       }
-      const there = new Set(placeholdersIn(textAt(kind, seen, edit.path) ?? ''));
-      const added = [...edit.text.matchAll(PLACEHOLDERS)].filter(([, name]) => !there.has(name!));
+      const there = new Set(bracesIn(textAt(kind, seen, edit.path) ?? ''));
+      const added = bracesIn(edit.text).filter((found) => !there.has(found));
       if (added.length > 0) {
         return {
           ok: false,
           reason: 'untrue',
-          problems: added.map(([text]) => ({ kind: 'placeholder' as const, text })),
+          problems: added.map((text) => ({ kind: 'placeholder' as const, text })),
         };
       }
       restored.push({ ...edit, text: restore(edit.text) });
@@ -220,16 +238,25 @@ export class DocumentEditService {
     if (latest.version !== baseVersion && !applyEdits(kind, latest.content, restored).ok) {
       return { ok: false, reason: 'busy' };
     }
-    const result = this.edit(id, kind, restored, instruction, instruction);
-    if (result.ok) {
-      this.requested.set(done, result);
+    const result = this.edit(id, kind, restored, instruction, instruction, language ?? null);
+    const outcome: EditOutcome = result.ok
+      ? { ok: true, version: result.version, stated: result.stated }
+      : {
+          ok: false,
+          reason: result.reason,
+          ...(result.problems
+            ? { problems: hideForModel(result.problems, this.options.known?.() ?? []).value }
+            : {}),
+        };
+    if (outcome.ok) {
+      this.requested.set(done, outcome);
       while (this.requested.size > MAX_REQUESTED) {
         const oldest = this.requested.keys().next().value;
         if (oldest === undefined) break;
         this.requested.delete(oldest);
       }
     }
-    return result;
+    return outcome;
   }
 
   undo(id: string, kind: DocumentKind): UndoResult {

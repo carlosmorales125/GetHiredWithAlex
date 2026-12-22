@@ -83,6 +83,20 @@ export const documentChangesSchema = z.array(
   }),
 );
 
+/**
+ * What an edit by request did, as its run keeps it: the version, never the changed texts (they
+ * hold Your details' values again). Problems are as a model may read them (placeholders).
+ */
+export const editOutcomeSchema = z.discriminatedUnion('ok', [
+  z.object({ ok: z.literal(true), version: z.number(), stated: z.array(documentPathSchema) }),
+  z.object({
+    ok: z.literal(false),
+    reason: z.enum(['busy', 'no_document', 'bad_edit', 'untrue', 'no_change']),
+    problems: z.array(claimSchema).optional(),
+  }),
+]);
+export type EditOutcome = z.infer<typeof editOutcomeSchema>;
+
 /** What an edit did: a new version, or why there is none. */
 export const editResultSchema = z.discriminatedUnion('ok', [
   z.object({
@@ -104,7 +118,7 @@ export type EditResult<D> =
   | { ok: false; reason: 'bad_path' | 'not_permutation' | 'empty' };
 
 /** The one list of text lines inside each kind of entry. */
-const LIST_FIELD = {
+export const LIST_FIELD = {
   work: 'highlights',
   education: 'details',
   skills: 'keywords',

@@ -1,11 +1,16 @@
 import { randomUUID } from 'node:crypto';
 import type { DocumentVersion } from '@shared/application';
 import { changeParts } from '@shared/document-changes';
-import type { DocumentKind, DocumentPart } from '@shared/document-edits';
+import {
+  diffDocuments,
+  type DocumentKind,
+  type DocumentPart,
+  type EditOutcome,
+} from '@shared/document-edits';
 import { graphContracts, type RunView } from '@shared/harness';
 import type { Reply } from '@shared/replies';
 import type { z } from 'zod';
-import type { DocumentEditService, EditResult, RequestedEdits } from './document-edit-service';
+import type { DocumentEditService, RequestedEdits } from './document-edit-service';
 import type { RunService } from './run-service';
 
 /** A free-form request to change a document, from a command run. */
@@ -34,6 +39,9 @@ interface Options {
   onEnded: (commandRunId: string, reply: Reply, documentVersionId: string | null) => void;
 }
 
+/** Resumes of one run after the worker lost it, before Alex gives up on it. */
+const MAX_RESUMES = 2;
+
 const reply = (key: string, params: Reply['params'] = {}): Reply => ({ key, params });
 
 /**
@@ -46,6 +54,10 @@ export class EditRunService {
   private readonly waiting: EditRequest[] = [];
   /** By the edit run's id. */
   private readonly active = new Map<string, EditRequest>();
+  /** Runs handed to the run service that it may still refuse. */
+  private readonly starting = new Set<string>();
+  /** How often each run went on after the worker lost it. */
+  private readonly resumes = new Map<string, number>();
 
   constructor(private readonly options: Options) {
     // A run from before a restart has no command to answer any more.
@@ -67,22 +79,30 @@ export class EditRunService {
   startNext(): void {
     const { runs } = this.options;
     if (runs.busy) return;
-    // A run the worker lost (it restarted) goes on from its checkpoint.
-    for (const [id] of this.active) {
-      if (this.viewOf(id)?.status === 'stopped') {
-        void runs.resume(id);
-        return;
+    // A run the worker lost (it restarted) goes on from its checkpoint, twice at most: a run
+    // that stops the worker each time must not hold up the applications' lane.
+    for (const [id, edit] of this.active) {
+      if (this.viewOf(id)?.status !== 'stopped') continue;
+      const resumed = this.resumes.get(id) ?? 0;
+      if (resumed >= MAX_RESUMES) {
+        this.finish(id, edit, reply('reply.edit.notDone'), null);
+        continue;
       }
+      this.resumes.set(id, resumed + 1);
+      void runs.resume(id);
+      return;
     }
     const edit = this.waiting.shift();
     if (!edit) return;
     const id = randomUUID();
     this.active.set(id, edit);
+    this.starting.add(id);
     const input: z.input<typeof graphContracts.edit_document.input> = {
       ...edit,
       language: this.options.language(),
     };
     void runs.start('edit_document', input, id).then((view) => {
+      this.starting.delete(id);
       if (view) return;
       // Alex got busy meanwhile: it waits again, first in line.
       this.active.delete(id);
@@ -94,13 +114,24 @@ export class EditRunService {
   runsChanged(): void {
     for (const [id, edit] of [...this.active]) {
       const view = this.viewOf(id);
-      if (view?.status !== 'done' && view?.status !== 'failed') continue;
-      this.active.delete(id);
-      void this.options.runs.discard(id);
+      // Gone without an end, such as after "Delete all data": nothing more will come of it.
+      if (!view) {
+        if (this.starting.has(id)) continue;
+        this.finish(id, edit, reply('reply.failed'), null);
+        continue;
+      }
+      if (view.status !== 'done' && view.status !== 'failed') continue;
       const { reply: said, versionId } =
         view.status === 'done' ? this.ended(edit, view.result) : failed(view.error);
-      this.options.onEnded(edit.commandRunId, said, versionId);
+      this.finish(id, edit, said, versionId);
     }
+  }
+
+  private finish(id: string, edit: EditRequest, said: Reply, versionId: string | null): void {
+    this.active.delete(id);
+    this.resumes.delete(id);
+    void this.options.runs.discard(id);
+    this.options.onEnded(edit.commandRunId, said, versionId);
   }
 
   /** Main's `documents:forEdit`: only for a document a run was started for. */
@@ -110,7 +141,7 @@ export class EditRunService {
   }
 
   /** Main's `documents:applyEdits`: only for the request a run was started for. */
-  applyEdits(input: Omit<RequestedEdits, 'key'> & { commandRunId: string }): EditResult {
+  applyEdits(input: Omit<RequestedEdits, 'key'> & { commandRunId: string }): EditOutcome {
     if (!this.isAsked(input)) return { ok: false, reason: 'busy' };
     const { commandRunId, ...rest } = input;
     return this.options.documents.applyRequested({ ...rest, key: commandRunId });
@@ -152,13 +183,18 @@ export class EditRunService {
       return { reply: reply(key), versionId: null };
     }
     this.options.lastEdited.set(edit.applicationId, edit.kind, edit.section);
-    const now = this.options
+    // The run keeps no changed text (it holds restored values): the change is read here.
+    const versions = this.options
       .versions(edit.applicationId)
-      .findLast((version) => version.kind === edit.kind);
+      .filter((version) => version.kind === edit.kind);
+    const at = versions.findIndex((version) => version.version === result.version);
+    const now = versions[at];
+    const before = at > 0 ? versions[at - 1] : undefined;
+    const changes = now && before ? diffDocuments(edit.kind, before.content, now.content) : [];
     return {
       reply: reply('reply.edited', {
         // A JSON array: entries' names may hold any character.
-        changes: JSON.stringify(changeParts(result.changes, now?.content)),
+        changes: JSON.stringify(changeParts(changes, now?.content)),
       }),
       versionId: now?.id ?? null,
     };

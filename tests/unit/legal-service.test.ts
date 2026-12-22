@@ -57,7 +57,9 @@ describe('LegalService', () => {
   it('has a newer Privacy Policy than 1.5.0 shipped, so an update shows the notice once', () => {
     // 1.5.0 recorded privacy_seen '2026-12-16'; the notice shows while it differs from current().
     const { service, saved } = setup();
-    expect(service.current().privacy).toBe('2026-12-22');
+    // The front matter's version: a valid date no older than the voice version.
+    expect(service.current().privacy).toBe(LEGAL.privacy.version);
+    expect(service.current().privacy >= '2026-12-22').toBe(true);
     expect(service.current().privacy).not.toBe('2026-12-16');
     service.seenPrivacy();
     expect(saved.privacy_seen).toBe(service.current().privacy);

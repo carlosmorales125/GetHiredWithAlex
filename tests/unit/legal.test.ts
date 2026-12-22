@@ -58,9 +58,21 @@ describe('legal documents', () => {
     expect(privacy).toContain('release-assets.githubusercontent.com');
     expect(privacy).toContain('objects.githubusercontent.com');
     // Cloud listening sends everything heard after voice detection, even with the name required.
-    expect(privacy).toMatch(/even with "Only respond when I say 'Alex' first"/);
+    expect(privacy).toContain('even with “Only respond when I say ‘Alex’ first”');
     // Command requests carry companies, job titles and form labels.
-    expect(privacy).toContain('the companies and job titles of your applications');
+    // Everything the command request's screen holds (`screenFor` in graphs/command.ts).
+    for (const part of [
+      'the companies and job titles of your applications',
+      'whether the job queue is paused',
+      'the names of your resumes or cover letter styles',
+      'the document and part in focus',
+      'the labels of the form Alex is filling, never what is typed into it',
+      '“Understanding requests”',
+      "“Don't read personal details aloud”",
+      'the voices your system says run on your computer',
+    ]) {
+      expect(privacy).toContain(part);
+    }
     expect(privacy).toContain('never saves your audio');
     expect(privacy).toContain('SHA-256');
     // The idle default it states is the app's.

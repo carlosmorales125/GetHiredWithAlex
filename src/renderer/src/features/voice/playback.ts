@@ -94,6 +94,16 @@ export function play(
   };
 }
 
+/**
+ * Only the voices the system says run on this computer (`localService`), so a reply's text never
+ * goes to an online speech service (the Privacy Policy says so).
+ */
+export function onDevice<T extends Pick<SpeechSynthesisVoice, 'localService'>>(
+  voices: readonly T[],
+): T[] {
+  return voices.filter((voice) => voice.localService === true);
+}
+
 export function speakSystem(
   text: string,
   lang: string,
@@ -112,13 +122,19 @@ export function speakSystem(
     queueMicrotask(end);
     return { stop: end };
   }
+  // Only a voice for this language: the one chosen, else the first listed ("Voice 1").
+  const forLanguage = (synth.getVoices?.() ?? []).filter(
+    (each) => primaryLanguage(each.lang) === primaryLanguage(lang),
+  );
+  const voices = onDevice(forLanguage);
+  // The system offers this language only through an online service: shown as text only.
+  if (forLanguage.length > 0 && voices.length === 0) {
+    queueMicrotask(end);
+    return { stop: end };
+  }
   const utterance = deps.utterance(text);
   utterance.lang = lang;
   utterance.rate = rate;
-  // Only a voice for this language: the one chosen, else the first listed ("Voice 1").
-  const voices = (synth.getVoices?.() ?? []).filter(
-    (each) => primaryLanguage(each.lang) === primaryLanguage(lang),
-  );
   const voice = voices.find((each) => each.voiceURI === voiceURI) ?? voices[0];
   if (voice) utterance.voice = voice;
   utterance.onend = end;

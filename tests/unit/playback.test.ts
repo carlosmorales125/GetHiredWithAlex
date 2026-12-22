@@ -4,6 +4,7 @@ import {
   safeSamples,
   speakSystem,
   type PlaybackDeps,
+  onDevice,
 } from '../../src/renderer/src/features/voice/playback';
 
 function fakes() {
@@ -92,9 +93,9 @@ describe('playback', () => {
   it('speaks with the system voice chosen in Settings for the language, else its first voice', () => {
     const { deps, synth, utterances } = fakes();
     const voices = [
-      { voiceURI: 'fr-1', lang: 'fr-FR' },
-      { voiceURI: 'en-1', lang: 'en-US' },
-      { voiceURI: 'en-2', lang: 'en_GB' },
+      { voiceURI: 'fr-1', lang: 'fr-FR', localService: true },
+      { voiceURI: 'en-1', lang: 'en-US', localService: true },
+      { voiceURI: 'en-2', lang: 'en_GB', localService: true },
     ] as SpeechSynthesisVoice[];
     const withVoices = { ...deps, synth: { ...synth, getVoices: () => voices } };
     speakSystem('Done.', 'en-US', 1, vi.fn(), withVoices, 'en-2');
@@ -110,6 +111,26 @@ describe('playback', () => {
     // No voice for the language: the system's default.
     speakSystem('Fertig.', 'de-DE', 1, vi.fn(), withVoices, 'fr-1');
     expect(utterances[4]!.voice).toBeUndefined();
+  });
+
+  it('never speaks with a voice the system runs online', async () => {
+    const { deps, synth, utterances } = fakes();
+    const voices = [
+      { voiceURI: 'en-online', lang: 'en-US', localService: false },
+      { voiceURI: 'en-local', lang: 'en-US', localService: true },
+      { voiceURI: 'de-online', lang: 'de-DE', localService: false },
+    ] as SpeechSynthesisVoice[];
+    const withVoices = { ...deps, synth: { ...synth, getVoices: () => voices } };
+    // Chosen or first: only an on-device voice.
+    speakSystem('Done.', 'en-US', 1, vi.fn(), withVoices, 'en-online');
+    expect(utterances[0]!.voice).toBe(voices[1]);
+    // Only online voices for the language: nothing is spoken (the reply is shown as text).
+    const onEnd = vi.fn();
+    speakSystem('Fertig.', 'de-DE', 1, onEnd, withVoices, null);
+    await Promise.resolve();
+    expect(utterances).toHaveLength(1);
+    expect(onEnd).toHaveBeenCalledTimes(1);
+    expect(onDevice(voices).map(({ voiceURI }) => voiceURI)).toEqual(['en-local']);
   });
 
   it('ends at once without a system voice', async () => {

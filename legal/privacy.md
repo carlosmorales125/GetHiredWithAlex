@@ -77,20 +77,28 @@ Voice mode lets you talk to Alex. Only you can turn it on, with its button, its 
 - **Your microphone.** Alex uses your microphone only while Voice mode is on. Your system may ask you to allow it the first time. When Voice mode goes off, Alex closes the microphone.
 - **When it turns off by itself.** Voice mode goes off after some minutes of silence (5 unless you choose another time in Settings → Voice), when your computer sleeps or locks, when Alex quits, and when the microphone is unplugged or taken by another app. Nothing turns it back on but you. On Linux, Alex may not be told that the screen locked.
 - **Your audio is never saved.** Alex turns speech into text in memory, and never writes your audio to a file or a log.
-- **On your computer by default.** Alex understands speech and speaks its replies with models that run on your computer, or with your system's own voices if you choose them. With these, your audio doesn't leave your computer.
-- **What Alex does with what it hears.** Alex replaces the personal details it finds (such as your saved contact details, and phone numbers, emails, links, dates and numbers you say) with placeholders, then sends the text to the AI model you chose for commands in Settings, on your computer or through OpenRouter. With that text, the request includes what's on Alex's screen at that moment: the screen's name, the document and part in focus, the companies and job titles of your applications, and the labels of the form Alex is filling (never what you typed into it). Alex sends each sentence it hears, even one that turns out not to be meant for it, unless you choose "Only respond when I say 'Alex' first".
+- **On your computer by default.** Alex understands speech and speaks its replies with models that run on your computer, or with your system's voices if you choose them (Alex uses only the voices your system says run on your computer). With these, your audio doesn't leave your computer.
+- **What Alex does with what it hears.** Alex replaces the personal details it finds (such as your saved contact details, and phone numbers, emails, links, dates and numbers you say) with placeholders, then sends the text to the model chosen for “Understanding requests” in Settings → AI models (without a choice there, the model for writing resumes), on your computer or through OpenRouter. Short requests Alex recognizes by itself, such as "undo" or "stop listening", go to no model. With the text, the request includes what's on Alex's screen at that moment:
+  - the screen's name, and the document and part in focus;
+  - whether the job queue is paused;
+  - the companies and job titles of your applications;
+  - the question Alex is waiting on, if any, with its possible answers, including the names of your resumes or cover letter styles when it asks you to pick one (these names can hold your name);
+  - the labels of the form Alex is filling, never what is typed into it.
+
+  Alex sends each sentence it hears, even one that turns out not to be meant for it, unless you choose “Only respond when I say ‘Alex’ first”.
+
 - **OpenRouter speech (optional).** In Settings → Voice you can choose OpenRouter to understand your speech, to speak Alex's replies, or both.
-  - **Understanding speech:** Alex asks you first. While Voice mode is on, everything the microphone picks up after Alex detects a voice is sent to OpenRouter as audio, including other people's voices nearby. **This happens even with "Only respond when I say 'Alex' first"**, because Alex can only check for its name after the speech is turned into text.
+  - **Understanding speech:** Alex asks you first. While Voice mode is on, everything the microphone picks up after Alex detects a voice is sent to OpenRouter as audio, including other people's voices nearby. **This happens even with “Only respond when I say ‘Alex’ first”**, because Alex can only check for its name after the speech is turned into text.
   - **Speaking replies:** the text of Alex's replies, and the parts of your documents you ask Alex to read aloud, are sent to OpenRouter to be spoken. Alex says your saved details as "a saved detail" instead, and never reads your resume's name and contact lines with an OpenRouter voice.
   - OpenRouter and the model's provider handle this under their own privacy policies, as described above.
-- **Reading aloud.** With Alex's own voice or your system's voices, Alex reads your resume's name and contact lines only if you turn on reading personal details in Settings → Voice (off by default).
+- **Reading aloud.** With Alex's own voice or your system's voices, Alex reads your resume's name and contact lines only if you turn off “Don't read personal details aloud” in Settings → Voice (it's on unless you change it).
 - **Cost.** OpenRouter speech and commands sent to an OpenRouter model are paid from your OpenRouter credits. History shows what Voice mode and "Ask Alex" cost, as far as OpenRouter reports it.
 
 ### Voice model downloads
 
 Alex comes with the speech models for English. For other languages, it downloads the models it needs from Quanhex's own GitHub release (github.com), which sends the files from GitHub's download servers (`release-assets.githubusercontent.com` or `objects.githubusercontent.com`).
 
-- **When.** In the background, only after you finish the first setup and accept the User Agreement, and only the models for the language Alex is shown in. Alex downloads a model for another language only when you switch to it or ask for it in Settings → Voice. You can pause downloads there.
+- **When.** In the background, only after you finish the first setup and accept the User Agreement, and only the models for the language Alex is shown in. Alex downloads a model for another language only when you switch Alex to it, choose it as the language you speak, or ask for it in Settings → Voice. You can pause downloads there.
 - **What GitHub sees.** Your IP address, the file you asked for and the version of Alex, as with any download. Alex adds no ID of its own to these requests.
 - **Checked.** Alex checks each file against the fingerprint (SHA-256) it ships with, and deletes a file that doesn't match.
 - **Space.** A voice for a language you stopped using is deleted after 30 days, and downloads again if you need it.

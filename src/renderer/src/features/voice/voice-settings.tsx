@@ -11,7 +11,7 @@ import { Button } from '@/components/ui/button';
 import { useAppearance } from '@/lib/appearance';
 import { useAppInfo } from '@/lib/queries';
 import { MicTest } from './mic-test';
-import { primaryLanguage } from './playback';
+import { onDevice, primaryLanguage } from './playback';
 import { acceleratorFromEvent, currentSystem, formatShortcut } from './shortcut';
 import { useVoiceMode } from './use-voice-mode';
 import { useVoiceShortcut } from './voice-mode-button';
@@ -447,7 +447,7 @@ function useSystemVoices(language: LanguageCode): SpeechSynthesisVoice[] {
   }, []);
   // The same voices, in the same order, as `speakSystem` picks from.
   const primary = primaryLanguage(intlLocale(language));
-  return voices.filter((voice) => primaryLanguage(voice.lang) === primary);
+  return onDevice(voices.filter((voice) => primaryLanguage(voice.lang) === primary));
 }
 
 /** "Voice 1", "Voice 2"…: never a voice's own name, which often names a gender (V-8). */

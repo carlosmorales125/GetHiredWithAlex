@@ -41,6 +41,8 @@ export interface CommandServiceOptions {
   screen: () => ScreenContext;
   pending: (applicationId: string) => PendingInterrupt | null;
   queuePaused: () => boolean;
+  /** Whether an application has tailored documents yet. */
+  hasDocuments: (applicationId: string) => boolean;
   /** Recent applications, newest first: ids and job names only. */
   applications: () => CommandContext['applications'];
   /** Values from Your details that no model may see. */
@@ -330,6 +332,7 @@ export class CommandService {
       document: screen.document,
       section: screen.section,
       queuePaused: this.options.queuePaused(),
+      hasDocuments: applicationId ? this.options.hasDocuments(applicationId) : false,
       applications: this.options
         .applications()
         .slice(0, MAX_APPLICATIONS)

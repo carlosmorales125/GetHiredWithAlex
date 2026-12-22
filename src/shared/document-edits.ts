@@ -5,6 +5,12 @@ import { SECTIONS, type SectionName } from './resume';
 /** The parts of a resume that edits can name: its sections and the summary. */
 export type ResumeSection = SectionName | 'summary';
 
+/** The parts of each document a request may name, as the review reports its focus. */
+export const RESUME_PARTS = ['summary', ...SECTIONS] as const satisfies readonly ResumeSection[];
+export const LETTER_PARTS = ['greeting', 'paragraphs', 'closing'] as const;
+export type LetterPart = (typeof LETTER_PARTS)[number];
+export type DocumentPart = ResumeSection | LetterPart;
+
 /**
  * Where an edit or a change is. For a resume: a section, the entry in it and, for entries with a
  * list (highlights, details, keywords, items), the line in that list. For a letter, `section` is

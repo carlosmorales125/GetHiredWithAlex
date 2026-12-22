@@ -49,6 +49,7 @@ function create(more: Partial<CommandServiceOptions> = {}) {
     screen: () => screen,
     pending: (id) => (id === APP ? pending : null),
     queuePaused: () => true,
+    hasDocuments: (id) => id === APP,
     applications: () =>
       Array.from({ length: 30 }, (_, i) => ({
         id: `${String(i).padStart(8, '0')}-0000-4000-8000-000000000000`,
@@ -121,6 +122,7 @@ describe('the command service', () => {
       document: 'resume',
       section: 'summary',
       queuePaused: true,
+      hasDocuments: true,
       pending,
     });
     // Ids and job names only, at most 25.

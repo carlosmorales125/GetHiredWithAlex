@@ -35,6 +35,8 @@ export const commandContextSchema = z.strictObject({
   document: z.enum(['resume', 'letter']).nullable(),
   section: z.string().max(60).nullable(),
   queuePaused: z.boolean(),
+  /** The open application has a tailored resume and letter (written, under review or approved). */
+  hasDocuments: z.boolean().default(false),
   /** The applications a request may open: ids and job names only. */
   applications: z
     .array(

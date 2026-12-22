@@ -80,6 +80,7 @@
   },
   "readBack": {
     "approve": "Approve your resume and cover letter? Alex then saves them as files.",
+    "switchLetterStyle": "Write the cover letter again in the style {style}? Your resume stays as it is.",
     "option": "{kind}: {option}. Go ahead?",
     "value": "Answer the question on the form with: {value}. Go ahead?"
   },
@@ -107,6 +108,9 @@
     "already": {
       "paused": "The queue is already paused.",
       "running": "The queue is already going."
+    },
+    "notReady": {
+      "documents": "There are no documents for this application yet."
     },
     "done": "Done.",
     "failed": "Something went wrong, so nothing was done. Please try again.",

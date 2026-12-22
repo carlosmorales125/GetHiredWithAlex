@@ -80,6 +80,7 @@
   },
   "readBack": {
     "approve": "批准你的简历和求职信吗？之后 Alex 会把它们保存为文件。",
+    "switchLetterStyle": "用{style}风格重写求职信吗？你的简历保持不变。",
     "option": "{kind}：{option}。要继续吗？",
     "value": "用以下内容回答表单中的问题：{value}。要继续吗？"
   },
@@ -107,6 +108,9 @@
     "already": {
       "paused": "队列已经暂停了。",
       "running": "队列已经在运行了。"
+    },
+    "notReady": {
+      "documents": "此申请还没有文件。"
     },
     "done": "完成了。",
     "failed": "出了点问题，所以什么都没做。请再试一次。",

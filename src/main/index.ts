@@ -104,6 +104,7 @@ import { createShortcutRecording, createVoiceShortcuts, toggleVoiceMode } from '
 import { mayKeep } from './personal/draft';
 import { providerNoticeOf } from '@shared/provider-notice';
 import { ModelDownloads } from './voice/model-downloads';
+import { LastEdited } from './voice/last-edited';
 
 /** Opens the saved data. If that fails, the app still works, but keeps settings in memory only. */
 function openStorage(
@@ -399,8 +400,11 @@ async function start(environment: Environment): Promise<void> {
       formLanguage,
       home: homeCountryFor(settings.get().home_country, app.getLocaleCountryCode()),
     });
+  // The document each application last changed by request, for "make it shorter" next.
+  const lastEdited = new LastEdited();
   const applications: ApplicationService = new ApplicationService({
     database,
+    onRemoved: (id) => lastEdited.forget(id),
     runs,
     job: (id) => jobs.get(id)?.job ?? null,
     resumes: () => resumes.forRun(),
@@ -653,6 +657,7 @@ async function start(environment: Environment): Promise<void> {
     screen: () => screenContext.latest(),
     pending: (id) => interrupts.pending(id),
     queuePaused: () => steered.view().paused,
+    hasDocuments: (id) => applications.hasDocuments(id),
     applications: () => {
       const names = new Map(jobs.list().map(({ id, company, title }) => [id, { company, title }]));
       return applications

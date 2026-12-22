@@ -80,6 +80,7 @@
   },
   "readBack": {
     "approve": "¿Apruebas tu currículum y tu carta de presentación? Después, Alex los guarda como archivos.",
+    "switchLetterStyle": "¿Vuelves a escribir la carta de presentación con el estilo {style}? Tu currículum se queda como está.",
     "option": "{kind}: {option}. ¿Sigo?",
     "value": "Responder la pregunta del formulario con: {value}. ¿Sigo?"
   },
@@ -107,6 +108,9 @@
     "already": {
       "paused": "La cola ya está en pausa.",
       "running": "La cola ya está en marcha."
+    },
+    "notReady": {
+      "documents": "Todavía no hay documentos para esta solicitud."
     },
     "done": "Hecho.",
     "failed": "Algo salió mal y no se hizo nada. Inténtalo de nuevo.",

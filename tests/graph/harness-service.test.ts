@@ -99,6 +99,7 @@ describe('the command lane', () => {
     document: null,
     section: null,
     queuePaused: false,
+    hasDocuments: false,
     applications: [],
   });
   /** A form field Alex asks the person about: a value for it waits for a yes. */

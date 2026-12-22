@@ -32,6 +32,7 @@ const context = {
   document: null,
   section: null,
   queuePaused: false,
+  hasDocuments: false,
   applications: [],
 } as const;
 

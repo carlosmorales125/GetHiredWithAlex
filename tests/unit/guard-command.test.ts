@@ -25,6 +25,7 @@ const ctx = (over: Partial<CommandContext> = {}): CommandContext => ({
   section: null,
   queuePaused: false,
   applications: [],
+  hasDocuments: false,
   ...over,
 });
 const answer = (optionId: string, value?: string): Command => ({
@@ -43,8 +44,8 @@ describe('guardCommand', () => {
     expect(low).toMatchObject({ kind: 'reply', result: 'refused' });
   });
 
-  it('answers not yet for commands outside V1, before confidence', () => {
-    const r = guardCommand({ name: 'undo', args: {} }, ctx(), 0.1);
+  it('answers not yet for commands not ready, before confidence', () => {
+    const r = guardCommand({ name: 'next_page', args: {} }, ctx(), 0.1);
     expect(r).toMatchObject({ kind: 'reply', result: 'not_yet', reply: { key: 'reply.notYet' } });
   });
 
@@ -158,6 +159,51 @@ describe('guardCommand', () => {
     expect(COMMAND_NAMES).toContain('refuse');
   });
 
+  describe('documents', () => {
+    const withDocs = ctx({ screen: 'jobs', applicationId: APP, hasDocuments: true });
+    it('confirms approving the documents and switching the letter style first', () => {
+      expect(guardCommand({ name: 'approve_documents', args: {} }, withDocs)).toMatchObject({
+        kind: 'confirm',
+        readBack: { key: 'readBack.approve' },
+      });
+      expect(
+        guardCommand({ name: 'switch_letter_style', args: { style: 'Plain' } }, withDocs),
+      ).toMatchObject({
+        kind: 'confirm',
+        readBack: { key: 'readBack.switchLetterStyle', params: { style: 'Plain' } },
+      });
+    });
+    it('runs the other document commands without a yes', () => {
+      for (const c of [
+        { name: 'undo', args: {} },
+        { name: 'redo', args: {} },
+        { name: 'show_changes', args: {} },
+        { name: 'read_aloud', args: {} },
+        { name: 'export_documents', args: {} },
+        { name: 'edit_document', args: { instruction: 'shorter' } },
+        { name: 'move_item', args: { section: 'skills', from: 2, to: 1 } },
+        { name: 'change_tone', args: { tone: 'warm' } },
+      ] as Command[]) {
+        expect(guardCommand(c, withDocs)).toEqual({ kind: 'run', command: c });
+      }
+    });
+    it('says there are no documents yet, or asks which application', () => {
+      const edit: Command = { name: 'edit_document', args: { instruction: 'shorter' } };
+      expect(guardCommand(edit, ctx({ applicationId: APP }))).toMatchObject({
+        kind: 'reply',
+        result: 'clarified',
+        reply: { key: 'reply.notReady.documents' },
+      });
+      expect(guardCommand({ name: 'approve_documents', args: {} }, ctx())).toMatchObject({
+        kind: 'reply',
+        reply: { key: 'reply.clarify.application' },
+      });
+      for (const key of ['reply.notReady.documents', 'readBack.switchLetterStyle']) {
+        expect(REPLY_KEYS).toContain(key);
+      }
+    });
+  });
+
   describe('fix round 1', () => {
     const apps = [
       { id: OTHER, company: 'Acme', title: 'Dev' },
@@ -223,9 +269,9 @@ describe('guardCommand', () => {
       }
     });
     it('answers not yet for unlisted commands at full confidence, and runs voice settings', () => {
-      expect(
-        guardCommand({ name: 'edit_document', args: { instruction: 'x' } }, ctx(), 1),
-      ).toMatchObject({ result: 'not_yet' });
+      expect(guardCommand({ name: 'fill_field', args: { field: 'x' } }, ctx(), 1)).toMatchObject({
+        result: 'not_yet',
+      });
       for (const c of [
         { name: 'set_setting', args: { setting: 'voice_speed', value: 1 } },
         { name: 'set_setting', args: { setting: 'voice_replies', value: true } },

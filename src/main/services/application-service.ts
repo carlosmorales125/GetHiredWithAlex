@@ -73,6 +73,8 @@ interface Options {
     documents: { resume: TailoredResume; letter: Letter },
   ) => Promise<{ folder: string; files: ExportedFile[] }>;
   onChange: () => void;
+  /** An application is gone: what main keeps of it in memory goes too. */
+  onRemoved?: (id: string) => void;
 }
 
 const filesSchema = z.union([
@@ -365,6 +367,17 @@ export class ApplicationService {
     if (this.row(id)) this.change(id, { filesJson });
   }
 
+  /** Whether the application has any version of its documents. */
+  hasDocuments(id: string): boolean {
+    const row = this.options.database?.db
+      .select({ id: documents.id })
+      .from(documents)
+      .where(and(eq(documents.applicationId, id), eq(documents.undone, 0)))
+      .limit(1)
+      .get();
+    return row !== undefined;
+  }
+
   /** Every version of the application's documents, oldest first. */
   documents(id: string): DocumentVersion[] {
     const rows =
@@ -477,6 +490,7 @@ export class ApplicationService {
     this.options.database?.db.delete(table).where(eq(table.id, id)).run();
     this.options.database?.forgetDeleted();
     this.options.onChange();
+    this.options.onRemoved?.(id);
     await this.options.runs.discard(id);
   }
 

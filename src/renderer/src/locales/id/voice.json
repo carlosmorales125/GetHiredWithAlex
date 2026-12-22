@@ -80,6 +80,7 @@
   },
   "readBack": {
     "approve": "Setujui CV dan surat lamaran Anda? Setelah itu Alex menyimpannya sebagai file.",
+    "switchLetterStyle": "Tulis ulang surat lamaran dengan gaya {style}? CV Anda tetap seperti apa adanya.",
     "option": "{kind}: {option}. Lanjutkan?",
     "value": "Jawab pertanyaan di formulir dengan: {value}. Lanjutkan?"
   },
@@ -107,6 +108,9 @@
     "already": {
       "paused": "Antrean sudah dijeda.",
       "running": "Antrean sudah berjalan."
+    },
+    "notReady": {
+      "documents": "Belum ada dokumen untuk lamaran ini."
     },
     "done": "Selesai.",
     "failed": "Terjadi masalah, jadi tidak ada yang dilakukan. Coba lagi.",

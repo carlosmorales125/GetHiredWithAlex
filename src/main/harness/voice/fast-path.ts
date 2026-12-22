@@ -53,6 +53,8 @@ export function fastPath(text: string, language: string, context: CommandContext
   if (is(en.CANCEL)) return offers(context, 'stop') ? answer('stop') : null;
   if (is(en.UNDO)) return { name: 'undo', args: {} };
   if (is(en.REDO)) return { name: 'redo', args: {} };
+  if (is(en.SHOW_CHANGES)) return { name: 'show_changes', args: {} };
+  if (is(en.APPROVE_DOCUMENTS)) return { name: 'approve_documents', args: {} };
   if (is(en.PAUSE)) return { name: 'pause_queue', args: {} };
   if (is(en.RESUME)) return { name: 'resume_queue', args: {} };
   if (is(en.NEXT)) return { name: 'next_page', args: {} };

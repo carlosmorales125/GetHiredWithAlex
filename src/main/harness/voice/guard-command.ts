@@ -1,5 +1,5 @@
 import type { CommandContext } from '@shared/command-context';
-import { AVAILABLE_IN_V1, type Command } from '@shared/commands';
+import { AVAILABLE_COMMANDS, COMMAND_AREAS, type Command } from '@shared/commands';
 import type { InterruptChoice, InterruptOption } from '@shared/interrupts';
 import type { GuardResult, Reply } from '@shared/replies';
 
@@ -26,7 +26,9 @@ export const REPLY_KEYS = [
   'reply.clarify.other',
   'reply.already.paused',
   'reply.already.running',
+  'reply.notReady.documents',
   'readBack.approve',
+  'readBack.switchLetterStyle',
   'readBack.option',
   'readBack.value',
 ] as const;
@@ -197,6 +199,27 @@ function optionsReply(options: { id: string }[]): Reply {
   });
 }
 
+/**
+ * Commands on the open application's tailored documents. Edits, reads and undo run at once (each
+ * can be undone); approving and switching the letter's style, which writes the letter again, wait
+ * for a yes first.
+ */
+function guardDocuments(command: Command, context: CommandContext): GuardResult {
+  if (context.applicationId === null) return clarified(reply('reply.clarify.application'));
+  if (!context.hasDocuments) return clarified(reply('reply.notReady.documents'));
+  if (command.name === 'approve_documents') {
+    return { kind: 'confirm', command, readBack: reply('readBack.approve') };
+  }
+  if (command.name === 'switch_letter_style') {
+    return {
+      kind: 'confirm',
+      command,
+      readBack: reply('readBack.switchLetterStyle', { style: command.args.style }),
+    };
+  }
+  return { kind: 'run', command };
+}
+
 const CLARIFY_KEYS = {
   document: 'reply.clarify.document',
   section: 'reply.clarify.section',
@@ -224,7 +247,7 @@ export function guardCommand(
       result: 'refused',
     };
   }
-  const notYet = !AVAILABLE_IN_V1.has(command.name);
+  const notYet = !AVAILABLE_COMMANDS.has(command.name);
   if (notYet) return { kind: 'reply', reply: reply('reply.notYet'), result: 'not_yet' };
   if (confidence < MIN_CONFIDENCE) return clarified(reply('reply.clarify.unsure'));
 
@@ -233,6 +256,7 @@ export function guardCommand(
     return guardFieldValue(command, command.args.value, context, request);
   }
   if (command.name === 'open_application') return guardOpen(command, context);
+  if (COMMAND_AREAS[command.name] === 'documents') return guardDocuments(command, context);
   if (command.name === 'pause_queue') {
     return context.queuePaused
       ? clarified(reply('reply.already.paused'))

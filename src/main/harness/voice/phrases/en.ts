@@ -48,6 +48,21 @@ export const REDO = ['redo', 'redo that', 'redo it'];
 export const PAUSE = ['pause', 'pause the queue'];
 export const RESUME = ['resume', 'resume the queue'];
 export const NEXT = ['next', 'next page', 'go to the next page'];
-export const READ_ALOUD = ['repeat', 'say that again', 'read it', 'read it to me', 'read that'];
+export const READ_ALOUD = [
+  'repeat',
+  'say that again',
+  'read it',
+  'read it again',
+  'read it to me',
+  'read that',
+];
+export const SHOW_CHANGES = ['show changes', 'show me what changed', 'what changed'];
+/** Read back before anything happens: approving writes the files. */
+export const APPROVE_DOCUMENTS = [
+  'approve them',
+  'approve both',
+  'approve the documents',
+  'approve my documents',
+];
 export const HELP = ['help', 'what can i say', 'what can you do', 'what can i ask'];
 export const STOP_LISTENING = ['stop listening', 'turn off voice mode', 'voice mode off'];

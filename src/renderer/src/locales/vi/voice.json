@@ -80,6 +80,7 @@
   },
   "readBack": {
     "approve": "Duyệt CV và thư xin việc của bạn? Sau đó Alex sẽ lưu chúng thành tệp.",
+    "switchLetterStyle": "Viết lại thư xin việc theo phong cách {style}? CV của bạn vẫn giữ nguyên.",
     "option": "{kind}: {option}. Tiếp tục nhé?",
     "value": "Trả lời câu hỏi trên biểu mẫu bằng: {value}. Tiếp tục nhé?"
   },
@@ -107,6 +108,9 @@
     "already": {
       "paused": "Hàng đợi đã tạm dừng rồi.",
       "running": "Hàng đợi đang chạy rồi."
+    },
+    "notReady": {
+      "documents": "Hồ sơ ứng tuyển này chưa có tài liệu nào."
     },
     "done": "Xong.",
     "failed": "Đã xảy ra lỗi nên chưa làm gì cả. Hãy thử lại.",

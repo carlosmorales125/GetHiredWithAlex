@@ -49,6 +49,7 @@ const context = (over: Partial<Context> = {}): Context => ({
   document: null,
   section: null,
   queuePaused: false,
+  hasDocuments: false,
   applications: [],
   ...over,
 });

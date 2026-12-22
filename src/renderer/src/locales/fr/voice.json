@@ -80,6 +80,7 @@
   },
   "readBack": {
     "approve": "Approuver votre CV et votre lettre de motivation ? Alex les enregistre ensuite en fichiers.",
+    "switchLetterStyle": "Réécrire la lettre de motivation dans le style « {style} » ? Votre CV reste tel quel.",
     "option": "{kind} : {option}. Je continue ?",
     "value": "Répondre à la question du formulaire avec : {value}. Je continue ?"
   },
@@ -107,6 +108,9 @@
     "already": {
       "paused": "La file d’attente est déjà en pause.",
       "running": "La file d’attente tourne déjà."
+    },
+    "notReady": {
+      "documents": "Il n’y a pas encore de documents pour cette candidature."
     },
     "done": "C’est fait.",
     "failed": "Un problème est survenu, rien n’a été fait. Réessayez.",

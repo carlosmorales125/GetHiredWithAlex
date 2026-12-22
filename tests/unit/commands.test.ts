@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { z } from 'zod';
 import {
-  AVAILABLE_IN_V1,
+  AVAILABLE_COMMANDS,
   COMMAND_AREAS,
   COMMAND_NAMES,
   COMMAND_RESULTS,
@@ -83,7 +83,7 @@ describe('the command catalog', () => {
     );
   });
 
-  it('puts the V1 commands where the first version needs them', () => {
+  it('makes the app, answer, conversation and document commands available', () => {
     const expected = [
       'open_screen',
       'open_application',
@@ -100,8 +100,21 @@ describe('the command catalog', () => {
       'stop_listening',
       'ignore',
       'refuse',
+      'edit_document',
+      'regenerate_section',
+      'change_tone',
+      'change_length',
+      'move_item',
+      'remove_item',
+      'read_aloud',
+      'undo',
+      'redo',
+      'show_changes',
+      'switch_letter_style',
+      'approve_documents',
+      'export_documents',
     ];
-    expect([...AVAILABLE_IN_V1].sort()).toEqual([...expected].sort());
+    expect([...AVAILABLE_COMMANDS].sort()).toEqual([...expected].sort());
     expect(COMMAND_AREAS.undo).toBe('documents');
     expect(COMMAND_AREAS.where_is_submit).toBe('browser');
     expect(COMMAND_AREAS.answer_pending).toBe('answer');

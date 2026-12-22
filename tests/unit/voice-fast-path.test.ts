@@ -21,6 +21,7 @@ const ctx = (over: Partial<CommandContext> = {}): CommandContext => ({
   section: null,
   queuePaused: false,
   applications: [],
+  hasDocuments: false,
   ...over,
 });
 const budget = ctx({ pending: pending(['continue', 'stop']) });
@@ -95,12 +96,22 @@ describe('fastPath', () => {
     expect(fastPath('pause', 'fr', ctx())).toBeNull();
   });
 
+  it('maps the document phrases', () => {
+    const name = (t: string) => fastPath(t, 'en', ctx())?.name;
+    expect(name('Undo that.')).toBe('undo');
+    expect(name('redo')).toBe('redo');
+    expect(name('show changes')).toBe('show_changes');
+    expect(name('Show me what changed')).toBe('show_changes');
+    expect(name('read it again')).toBe('read_aloud');
+    expect(name('Approve them')).toBe('approve_documents');
+  });
+
   it('does not read "go back" as undo', () => {
     expect(fastPath('go back', 'en', ctx())).toBeNull();
   });
 
   it('only returns valid commands', () => {
-    for (const t of ['pause', 'read it', 'yes', 'help', 'submit']) {
+    for (const t of ['pause', 'read it', 'yes', 'help', 'submit', 'approve them', 'show changes']) {
       const c = fastPath(t, 'en', budget);
       expect(commandSchema.safeParse(c).success).toBe(true);
     }

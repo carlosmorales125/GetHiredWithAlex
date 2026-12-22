@@ -80,6 +80,7 @@
   },
   "readBack": {
     "approve": "Lebenslauf und Anschreiben freigeben? Alex speichert sie dann als Dateien.",
+    "switchLetterStyle": "Das Anschreiben im Stil {style} neu schreiben? Ihr Lebenslauf bleibt, wie er ist.",
     "option": "{kind}: {option}. Soll es weitergehen?",
     "value": "Die Frage im Formular beantworten mit: {value}. Soll es weitergehen?"
   },
@@ -107,6 +108,9 @@
     "already": {
       "paused": "Die Warteschlange ist schon pausiert.",
       "running": "Die Warteschlange läuft schon."
+    },
+    "notReady": {
+      "documents": "Für diese Bewerbung gibt es noch keine Dokumente."
     },
     "done": "Erledigt.",
     "failed": "Etwas ist schiefgegangen, daher wurde nichts getan. Bitte versuchen Sie es erneut.",

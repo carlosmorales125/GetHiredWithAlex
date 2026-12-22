@@ -60,6 +60,7 @@ export function replyText(
     values.screen = label(t, `common:nav.${text('screen')}`, exists, text('screen'));
   if ('company' in given) values.company = isolate(text('company'));
   if ('title' in given) values.title = isolate(text('title'));
+  if ('style' in given) values.style = isolate(text('style'));
   if ('status' in given) {
     values.status = label(t, `history:status.${text('status')}`, exists, text('status'));
   }

@@ -37,6 +37,7 @@ const contextOf = (more: Partial<CommandContext> = {}): CommandContext => ({
   document: null,
   section: null,
   queuePaused: false,
+  hasDocuments: false,
   applications: [{ id: APP, company: 'Acme', title: 'Nurse' }],
   ...more,
 });

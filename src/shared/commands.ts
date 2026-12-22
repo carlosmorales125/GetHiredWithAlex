@@ -39,32 +39,32 @@ export const settingChangeSchema = z.discriminatedUnion('setting', [
 /** Every command with its arguments. The order is the catalog's. */
 const catalog = {
   // App and queue
-  open_screen: { area: 'app', v1: true, args: z.strictObject({ screen: screenNameSchema }) },
+  open_screen: { area: 'app', ready: true, args: z.strictObject({ screen: screenNameSchema }) },
   open_application: {
     area: 'app',
-    v1: true,
+    ready: true,
     args: z.strictObject({
       applicationId: z.uuid().optional(),
       company: text(200).optional(),
     }),
   },
-  list_needs_you: { area: 'app', v1: true, args: none },
-  read_status: { area: 'app', v1: true, args: none },
-  pause_queue: { area: 'app', v1: true, args: none },
-  resume_queue: { area: 'app', v1: true, args: none },
-  add_job_from_clipboard: { area: 'app', v1: true, args: none },
-  set_setting: { area: 'app', v1: true, args: settingChangeSchema },
+  list_needs_you: { area: 'app', ready: true, args: none },
+  read_status: { area: 'app', ready: true, args: none },
+  pause_queue: { area: 'app', ready: true, args: none },
+  resume_queue: { area: 'app', ready: true, args: none },
+  add_job_from_clipboard: { area: 'app', ready: true, args: none },
+  set_setting: { area: 'app', ready: true, args: settingChangeSchema },
   // Answering Alex
   answer_pending: {
     area: 'answer',
-    v1: true,
+    ready: true,
     args: z.strictObject({ optionId: text(100), value: text(2000).optional() }),
   },
-  provide_value: { area: 'answer', v1: true, args: z.strictObject({ value: text(2000) }) },
+  provide_value: { area: 'answer', ready: true, args: z.strictObject({ value: text(2000) }) },
   // Documents
   edit_document: {
     area: 'documents',
-    v1: false,
+    ready: true,
     args: z.strictObject({
       document: documentSchema.optional(),
       section: sectionSchema.optional(),
@@ -73,7 +73,7 @@ const catalog = {
   },
   regenerate_section: {
     area: 'documents',
-    v1: false,
+    ready: true,
     args: z.strictObject({
       document: documentSchema.optional(),
       section: sectionSchema.optional(),
@@ -82,17 +82,17 @@ const catalog = {
   },
   change_tone: {
     area: 'documents',
-    v1: false,
+    ready: true,
     args: z.strictObject({ tone: z.enum(LETTER_TONES) }),
   },
   change_length: {
     area: 'documents',
-    v1: false,
+    ready: true,
     args: z.strictObject({ length: z.enum(LETTER_LENGTHS) }),
   },
   move_item: {
     area: 'documents',
-    v1: false,
+    ready: true,
     args: z.strictObject({
       document: documentSchema.optional(),
       section: sectionSchema,
@@ -102,7 +102,7 @@ const catalog = {
   },
   remove_item: {
     area: 'documents',
-    v1: false,
+    ready: true,
     args: z.strictObject({
       document: documentSchema.optional(),
       section: sectionSchema,
@@ -111,26 +111,26 @@ const catalog = {
   },
   read_aloud: {
     area: 'documents',
-    v1: false,
+    ready: true,
     args: z.strictObject({
       document: documentSchema.optional(),
       section: sectionSchema.optional(),
     }),
   },
-  undo: { area: 'documents', v1: false, args: none },
-  redo: { area: 'documents', v1: false, args: none },
-  show_changes: { area: 'documents', v1: false, args: none },
+  undo: { area: 'documents', ready: true, args: none },
+  redo: { area: 'documents', ready: true, args: none },
+  show_changes: { area: 'documents', ready: true, args: none },
   switch_letter_style: {
     area: 'documents',
-    v1: false,
+    ready: true,
     args: z.strictObject({ style: text(100) }),
   },
-  approve_documents: { area: 'documents', v1: false, args: none },
-  export_documents: { area: 'documents', v1: false, args: none },
+  approve_documents: { area: 'documents', ready: true, args: none },
+  export_documents: { area: 'documents', ready: true, args: none },
   // Browser co-pilot
   fill_field: {
     area: 'browser',
-    v1: false,
+    ready: false,
     args: z.strictObject({
       field: fieldSchema,
       value: text(2000).optional(),
@@ -139,53 +139,53 @@ const catalog = {
   },
   change_answer: {
     area: 'browser',
-    v1: false,
+    ready: false,
     args: z.strictObject({ field: fieldSchema, value: text(2000) }),
   },
-  skip_field: { area: 'browser', v1: false, args: z.strictObject({ field: fieldSchema }) },
-  explain_field: { area: 'browser', v1: false, args: z.strictObject({ field: fieldSchema }) },
-  list_remaining: { area: 'browser', v1: false, args: none },
+  skip_field: { area: 'browser', ready: false, args: z.strictObject({ field: fieldSchema }) },
+  explain_field: { area: 'browser', ready: false, args: z.strictObject({ field: fieldSchema }) },
+  list_remaining: { area: 'browser', ready: false, args: none },
   scroll: {
     area: 'browser',
-    v1: false,
+    ready: false,
     args: z.strictObject({ direction: z.enum(['up', 'down', 'top', 'bottom']) }),
   },
-  next_page: { area: 'browser', v1: false, args: none },
-  pause_agent: { area: 'browser', v1: false, args: none },
-  resume_agent: { area: 'browser', v1: false, args: none },
-  take_over: { area: 'browser', v1: false, args: none },
+  next_page: { area: 'browser', ready: false, args: none },
+  pause_agent: { area: 'browser', ready: false, args: none },
+  resume_agent: { area: 'browser', ready: false, args: none },
+  take_over: { area: 'browser', ready: false, args: none },
   // Brings the button into view. It never clicks it.
-  where_is_submit: { area: 'browser', v1: false, args: none },
+  where_is_submit: { area: 'browser', ready: false, args: none },
   // Personal data
   save_to_personal_data: {
     area: 'personal',
-    v1: false,
+    ready: false,
     args: z.strictObject({ label: text(100), value: text(2000) }),
   },
   save_to_answer_bank: {
     area: 'personal',
-    v1: false,
+    ready: false,
     args: z.strictObject({ question: text(500), answer: text(2000) }),
   },
   // Conversation
   clarify: {
     area: 'conversation',
-    v1: true,
+    ready: true,
     args: z.strictObject({
       missing: z.enum(['document', 'section', 'field', 'value', 'option', 'other']),
     }),
   },
   help: {
     area: 'conversation',
-    v1: true,
+    ready: true,
     args: z.strictObject({ topic: text(100).optional() }),
   },
-  stop_listening: { area: 'conversation', v1: true, args: none },
-  ignore: { area: 'conversation', v1: true, args: none },
+  stop_listening: { area: 'conversation', ready: true, args: none },
+  ignore: { area: 'conversation', ready: true, args: none },
   // Anything not allowed. Every request to send in an application lands here with 'submit'.
   refuse: {
     area: 'conversation',
-    v1: true,
+    ready: true,
     args: z.strictObject({ reason: z.enum(['submit', 'not_allowed', 'unknown']) }),
   },
 } as const;
@@ -199,9 +199,9 @@ export const COMMAND_AREAS = Object.fromEntries(
   COMMAND_NAMES.map((name) => [name, catalog[name].area]),
 ) as Record<CommandName, CommandArea>;
 
-/** What the first version understands. The rest answers "not yet". */
-export const AVAILABLE_IN_V1: ReadonlySet<CommandName> = new Set(
-  COMMAND_NAMES.filter((name) => catalog[name].v1),
+/** What Alex understands so far. The rest answers "not yet". */
+export const AVAILABLE_COMMANDS: ReadonlySet<CommandName> = new Set(
+  COMMAND_NAMES.filter((name) => catalog[name].ready),
 );
 
 type Entry<N extends CommandName> = z.ZodObject<{

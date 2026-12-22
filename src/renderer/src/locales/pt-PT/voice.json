@@ -80,6 +80,7 @@
   },
   "readBack": {
     "approve": "Aprovar o currículo e a carta de apresentação? Depois, o Alex guarda-os como ficheiros.",
+    "switchLetterStyle": "Escrever novamente a carta de apresentação no estilo {style}? O seu currículo fica como está.",
     "option": "{kind}: {option}. Avançar?",
     "value": "Responder à pergunta do formulário com: {value}. Avançar?"
   },
@@ -107,6 +108,9 @@
     "already": {
       "paused": "A fila já está em pausa.",
       "running": "A fila já está a andar."
+    },
+    "notReady": {
+      "documents": "Ainda não há documentos para esta candidatura."
     },
     "done": "Feito.",
     "failed": "Algo correu mal, por isso nada foi feito. Tente novamente.",

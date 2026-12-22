@@ -1,0 +1,123 @@
+import type { CommandContext } from '@shared/command-context';
+import type { Command } from '@shared/commands';
+import {
+  LETTER_PARTS,
+  RESUME_PARTS,
+  type DocumentKind,
+  type DocumentPart,
+} from '@shared/document-edits';
+import type { Reply } from '@shared/replies';
+
+/** The document and part a person last changed by request, for one application. */
+export interface LastEditedDocument {
+  applicationId: string;
+  kind: DocumentKind;
+  section: DocumentPart | null;
+}
+
+export type ResolvedDocument =
+  | { ok: true; applicationId: string; kind: DocumentKind; section: DocumentPart | null }
+  | { ok: false; reply: Reply };
+
+/** Commands that can only mean the cover letter. */
+const LETTER_ONLY: ReadonlySet<Command['name']> = new Set([
+  'change_tone',
+  'change_length',
+  'switch_letter_style',
+]);
+
+/** Other words a person (or a model) may use for a part, folded. */
+const ALIASES: Record<string, DocumentPart> = {
+  profile: 'summary',
+  about: 'summary',
+  'about me': 'summary',
+  'professional summary': 'summary',
+  experience: 'work',
+  'work experience': 'work',
+  'work history': 'work',
+  employment: 'work',
+  jobs: 'work',
+  skill: 'skills',
+  project: 'projects',
+  certification: 'certifications',
+  certificates: 'certifications',
+  certificate: 'certifications',
+  award: 'awards',
+  language: 'languages',
+  salutation: 'greeting',
+  opening: 'greeting',
+  body: 'paragraphs',
+  paragraph: 'paragraphs',
+  'sign off': 'closing',
+  signature: 'closing',
+  'closing line': 'closing',
+};
+
+const fold = (text: string) =>
+  text
+    .normalize('NFKC')
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}]+/gu, ' ')
+    .trim()
+    .replace(/^(?:the|my) /, '')
+    .replace(/ section$/, '')
+    .trim();
+
+/** The part a name means, or null when it names none. */
+function partOf(name: string): DocumentPart | null {
+  const folded = fold(name);
+  const exact = [...RESUME_PARTS, ...LETTER_PARTS].find((part) => part === folded);
+  return exact ?? ALIASES[folded] ?? null;
+}
+
+const kindOf = (part: DocumentPart): DocumentKind =>
+  (LETTER_PARTS as readonly string[]).includes(part) ? 'letter' : 'resume';
+
+/** A part as the review reported it, if it belongs to that document. */
+function focusedPart(kind: DocumentKind, section: string | null): DocumentPart | null {
+  const part = section === null ? null : partOf(section);
+  return part !== null && kindOf(part) === kind ? part : null;
+}
+
+const no = (key: string): ResolvedDocument => ({ ok: false, reply: { key, params: {} } });
+
+/**
+ * Which document and part of the open application a request means. In order: what the command
+ * names, what the review has focused, then the last document changed by request in that same
+ * application. When it could be either document, Alex asks; it never guesses.
+ */
+export function resolveDocument({
+  command,
+  context,
+  lastEdited,
+}: {
+  command: Command;
+  context: CommandContext;
+  lastEdited: LastEditedDocument | null;
+}): ResolvedDocument {
+  const { applicationId } = context;
+  if (applicationId === null) return no('reply.clarify.application');
+  const args = command.args as { document?: DocumentKind; section?: string };
+  const last = lastEdited?.applicationId === applicationId ? lastEdited : null;
+
+  const named = args.section === undefined ? null : partOf(args.section);
+  if (args.section !== undefined && named === null) return no('reply.clarify.section');
+
+  const kind: DocumentKind | null = LETTER_ONLY.has(command.name)
+    ? 'letter'
+    : (args.document ?? (named ? kindOf(named) : null) ?? context.document ?? last?.kind ?? null);
+  if (kind === null) return no('reply.clarify.document');
+  if (LETTER_ONLY.has(command.name)) return { ok: true, applicationId, kind, section: null };
+
+  if (named !== null) {
+    if (kindOf(named) !== kind) return no('reply.clarify.section');
+    return { ok: true, applicationId, kind, section: named };
+  }
+  const section =
+    context.document === kind
+      ? focusedPart(kind, context.section)
+      : last?.kind === kind
+        ? last.section
+        : null;
+  return { ok: true, applicationId, kind, section };
+}

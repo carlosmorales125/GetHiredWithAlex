@@ -756,6 +756,10 @@ function standsAlone(text: string, list: string[], cover: [number, number][]): b
   );
 }
 
+/** Words run together in a name split apart: "send_it", "submitApplication". */
+export const splitWords = (text: string) =>
+  text.replace(/(\p{Ll})(\p{Lu})/gu, '$1 $2').replace(/_/g, ' ');
+
 /**
  * Whether a text that is no button names sending or applying, in any form language: a send or
  * apply phrase anywhere in it, as whole words, whatever phrase it is part of. For a model's answer
@@ -763,7 +767,7 @@ function standsAlone(text: string, list: string[], cover: [number, number][]): b
  * Underscores and camel case split words ("send_it", "submitApplication").
  */
 export function namesSending(text: string): boolean {
-  const folded = compare(text.replace(/(\p{Ll})(\p{Lu})/gu, '$1 $2').replace(/_/g, ' '));
+  const folded = compare(splitWords(text));
   return [...lists.send, ...lists.apply].some((phrase) => spans(folded, phrase).length > 0);
 }
 

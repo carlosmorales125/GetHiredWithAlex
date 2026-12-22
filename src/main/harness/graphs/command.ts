@@ -19,7 +19,7 @@ import type { KnownValue } from '@shared/personal';
 import { replySchema, type Reply } from '@shared/replies';
 import { HarnessError } from '../errors';
 import { prompts } from '../prompts';
-import { namesSending } from '../guards/submit';
+import { namesSending, splitWords } from '../guards/submit';
 import { fastPath } from '../voice/fast-path';
 import { guardCommand, REPLY_KEYS } from '../voice/guard-command';
 import * as en from '../voice/phrases/en';
@@ -93,8 +93,7 @@ const VOICE_SUBMIT = new RegExp(
  */
 export function submitLike(value: unknown): boolean {
   return textsOf(value).some((text) => {
-    const words = text.replace(/(\p{Ll})(\p{Lu})/gu, '$1 $2').replace(/_/g, ' ');
-    return namesSending(words) || VOICE_SUBMIT.test(words);
+    return namesSending(text) || VOICE_SUBMIT.test(splitWords(text));
   });
 }
 

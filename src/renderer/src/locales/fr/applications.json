@@ -247,7 +247,8 @@
     "togetherHint": "Alex ouvre le formulaire et ne remplit que ce que vous demandez, étape par étape. Dites à Alex quoi faire dans le panneau « Demander à Alex ».",
     "estimate": {
       "about": "Environ {cost}",
-      "free": "Gratuit avec ce modèle"
+      "free": "Gratuit avec ce modèle",
+      "under": "Moins de {cost}"
     },
     "myself": "Je postulerai moi-même",
     "cancel": "Annuler",

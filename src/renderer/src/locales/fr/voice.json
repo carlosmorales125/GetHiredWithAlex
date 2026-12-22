@@ -193,7 +193,8 @@
     "statedOffer": "C’est fait. Alex a modifié : {changes}. Vous pouvez ajouter ceci à votre CV de base depuis la vérification.",
     "notKnown": {
       "field": "Vos informations et vos réponses enregistrées n’ont rien pour « {field} ». Que faut-il y mettre ?",
-      "contact": "Vos informations n’ont rien pour les champs de contact encore vides sur cette page."
+      "contact": "Vos informations n’ont rien pour les champs de contact encore vides sur cette page.",
+      "contactRepeated": "Ces champs figurent plusieurs fois sur cette page, remplissez-les vous-même : {skipped}."
     },
     "directive": {
       "value": "D’accord. Je mettrai cela dans « {field} ».",
@@ -210,7 +211,9 @@
       "busy": "Alex travaille sur une autre candidature. Faites défiler la page vous-même ou redemandez dans un instant.",
       "pageChanged": "La page a changé depuis la dernière lecture, donc rien n’a été affiché. Cherchez le bouton Envoyer vers la fin du formulaire.",
       "dropped": "Le remplissage s’est terminé avant que je puisse utiliser ce que vous avez dit.",
-      "contact": "D’accord. Je remplirai {fields} avec vos informations."
+      "contact": "D’accord. Je remplirai {fields} avec vos informations.",
+      "contactSkipped": "D’accord. Je remplirai {fields} avec vos informations. Ces champs figurent plusieurs fois sur cette page, remplissez-les vous-même : {skipped}.",
+      "contactSome": "Je remplirai {fields} avec vos informations, mais le remplissage s’est arrêté avant que je puisse faire le reste : {left}."
     },
     "submitHere": "Le bouton Envoyer est en bas de la page. Cliquez dessus vous-même quand vous le souhaitez.",
     "remaining": {

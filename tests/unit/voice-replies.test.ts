@@ -64,6 +64,17 @@ describe('replyText', () => {
       }),
     ).toBe("Okay. I'll fill in First Name *, Email *, and Phone from Your details.");
     expect(
+      say('reply.directive.contactSome', {
+        fields: JSON.stringify(['Email *']),
+        left: JSON.stringify(['Phone', 'City']),
+      }),
+    ).toBe(
+      "I'll fill in Email * from Your details, but filling ended before I could do the rest: Phone and City.",
+    );
+    expect(
+      say('reply.notKnown.contactRepeated', { skipped: JSON.stringify(['Street', 'City']) }),
+    ).toBe('These are on this page more than once, so fill them in yourself: Street and City.');
+    expect(
       say('reply.explain.options', {
         field: 'Gender',
         need: 'optional',

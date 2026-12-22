@@ -193,7 +193,8 @@
     "statedOffer": "Done. Alex changed: {changes}. You can add this to your base resume from the review.",
     "notKnown": {
       "field": "Your details and saved answers have nothing for “{field}”. What should go there?",
-      "contact": "Your details have nothing for the contact fields still empty on this page."
+      "contact": "Your details have nothing for the contact fields still empty on this page.",
+      "contactRepeated": "These are on this page more than once, so fill them in yourself: {skipped}."
     },
     "directive": {
       "value": "Okay. I'll put that in “{field}”.",
@@ -210,7 +211,9 @@
       "busy": "Alex is working on another application. Scroll the page yourself, or ask again in a moment.",
       "pageChanged": "The page changed since it was last read, so nothing was brought into view. Look for Submit near the end of the form.",
       "dropped": "Filling ended before I could use what you said.",
-      "contact": "Okay. I'll fill in {fields} from Your details."
+      "contact": "Okay. I'll fill in {fields} from Your details.",
+      "contactSkipped": "Okay. I'll fill in {fields} from Your details. These are on this page more than once, so fill them in yourself: {skipped}.",
+      "contactSome": "I'll fill in {fields} from Your details, but filling ended before I could do the rest: {left}."
     },
     "submitHere": "The Submit button is at the bottom of the page. Click it yourself when you're ready.",
     "remaining": {

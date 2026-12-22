@@ -127,9 +127,12 @@ export const EXECUTOR_REPLY_KEYS = [
   'reply.notReady.form',
   'reply.notKnown.field',
   'reply.notKnown.contact',
+  'reply.notKnown.contactRepeated',
   'reply.clarify.value',
   'reply.directive.value',
   'reply.directive.contact',
+  'reply.directive.contactSkipped',
+  'reply.directive.contactSome',
   'reply.directive.skip',
   'reply.directive.upload',
   'reply.directive.skipOptional',
@@ -972,31 +975,54 @@ export class CommandExecutor {
   private async fillContact(runId: string, form: FormContext, said: string): Promise<ExecResult> {
     const apply = this.options.apply!;
     const id = form.applicationId;
-    const directives: Directive[] = [];
-    const labels: string[] = [];
+    // A directive names its field by label: a label the page shows more than once (a home and a
+    // registered street, say) can't say which one is meant, so it is left to the person, by name.
+    const count = new Map<string, number>();
+    for (const { label } of form.fields) count.set(label, (count.get(label) ?? 0) + 1);
+    const directives: (Directive & { kind: 'value' })[] = [];
+    const skipped: string[] = [];
     for (const field of form.fields) {
-      if (field.filled || !isContact(field) || labels.includes(field.label)) continue;
+      if (field.filled || !isContact(field)) continue;
+      if ((count.get(field.label) ?? 0) > 1) {
+        if (!skipped.includes(field.label)) skipped.push(field.label);
+        continue;
+      }
       const value = apply.lookup(id, field, 'personal_data');
       if (value === null || value.trim() === '') continue;
       directives.push({ id: randomUUID(), said, kind: 'value', label: field.label, value });
-      labels.push(field.label);
       if (directives.length === MAX_DIRECTIVES) break;
     }
-    if (directives.length === 0) return ended('clarified', 'reply.notKnown.contact');
+    const list = (labels: readonly string[]) => JSON.stringify(labels.slice(0, MAX_LISTED));
+    if (directives.length === 0) {
+      return skipped.length > 0
+        ? ended('clarified', 'reply.notKnown.contactRepeated', { skipped: list(skipped) })
+        : ended('clarified', 'reply.notKnown.contact');
+    }
     const note = { commandRunId: runId, did: 'value' as const };
-    let sent: boolean;
+    let handed = 0;
     if (this.options.interrupts.pending(id)?.kind === 'await_directive') {
-      sent = await apply.together(id, directives, note);
+      if (await apply.together(id, directives, note)) handed = directives.length;
     } else {
-      sent = true;
+      // One at a time: the first the run refuses (it stopped filling) ends it, and the reply says
+      // which went over and which didn't.
       for (const directive of directives) {
-        if (!(await apply.direct(id, directive, note))) sent = false;
+        if (!(await apply.direct(id, directive, note))) break;
+        handed += 1;
       }
     }
-    if (!sent) return ended('failed', 'reply.notReady.form');
-    return ended('done', 'reply.directive.contact', {
-      fields: JSON.stringify(labels.slice(0, MAX_LISTED)),
-    });
+    if (handed === 0) return ended('failed', 'reply.notReady.form');
+    const labelsOf = (some: typeof directives) => some.map(({ label }) => label);
+    const fields = list(labelsOf(directives.slice(0, handed)));
+    if (handed < directives.length) {
+      return ended('done', 'reply.directive.contactSome', {
+        fields,
+        left: list([...labelsOf(directives.slice(handed)), ...skipped]),
+      });
+    }
+    if (skipped.length > 0) {
+      return ended('done', 'reply.directive.contactSkipped', { fields, skipped: list(skipped) });
+    }
+    return ended('done', 'reply.directive.contact', { fields });
   }
 
   /**
@@ -1177,10 +1203,6 @@ export class CommandExecutor {
 /** The most labels a list of what is left names; the rest are counted. */
 const MAX_LISTED = 15;
 
-/**
- * What is still empty on the page, as the run last read it: the required fields first, then the
- * optional ones. Labels only, never a value; code, no model.
- */
 /** A field "my contact info" fills: the person's name, email, phone or address, and nothing kept from it. */
 const isContact = (field: ContextField) =>
   field.key !== null &&
@@ -1191,6 +1213,10 @@ const isContact = (field: ContextField) =>
   field.kind !== 'file' &&
   field.kind !== 'password';
 
+/**
+ * What is still empty on the page, as the run last read it: the required fields first, then the
+ * optional ones. Labels only, never a value; code, no model.
+ */
 function remaining(form: FormContext): ExecResult {
   const empty = form.fields.filter((field) => !field.filled && field.kind !== 'password');
   const labels = (required: boolean) => [

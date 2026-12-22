@@ -151,6 +151,8 @@ describe('fastPath', () => {
         args: {},
       });
       expect(name('you do the rest', together)).toBe('resume_agent');
+      // With no form being filled, it goes the usual way.
+      expect(fastPath('fill the rest', 'en', ctx())).toBeNull();
       // Anything more is a request to send, or for the model.
       expect(name('fill the rest and submit', together)).toBe('refuse');
       expect(name('fill in my contact info and my salary')).toBeUndefined();

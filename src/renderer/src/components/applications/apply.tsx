@@ -3,7 +3,7 @@ import { useId } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { ApplicationSummary } from '@shared/application';
 import { applyQuestionSchema, type ApplyAnswer, type FillPace } from '@shared/apply';
-import { fillEstimate, modelInfoOf } from '@shared/fill-estimate';
+import { fillEstimate, modelInfoOf, shownCost } from '@shared/fill-estimate';
 import { createFormatters } from '@shared/format';
 import type { RunView } from '@shared/harness';
 import { CheaperModels } from '@/components/applications/cheaper-models';
@@ -234,14 +234,16 @@ function FillChoice({
         pace,
       )
     : null;
+  const shown = shownCost(estimate);
+  const money = (value: number) => createFormatters(language).currency(value, 'USD');
   const cost =
-    estimate === null
+    shown === null
       ? null
-      : estimate.usual === 0
+      : shown.kind === 'free'
         ? t('apply.estimate.free')
-        : t('apply.estimate.about', {
-            cost: createFormatters(language).currency(estimate.usual, 'USD'),
-          });
+        : shown.kind === 'under'
+          ? t('apply.estimate.under', { cost: money(shown.cost) })
+          : t('apply.estimate.about', { cost: money(shown.cost) });
   return (
     <div className="flex max-w-xs flex-col gap-1">
       <FillButton

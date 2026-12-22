@@ -247,7 +247,8 @@
     "togetherHint": "Alex abre el formulario y rellena solo lo que pidas, paso a paso. Dile a Alex qué hacer en el panel «Pregúntale a Alex».",
     "estimate": {
       "about": "Unos {cost}",
-      "free": "Gratis con este modelo"
+      "free": "Gratis con este modelo",
+      "under": "Menos de {cost}"
     },
     "myself": "Me postularé por mi cuenta",
     "cancel": "Cancelar",

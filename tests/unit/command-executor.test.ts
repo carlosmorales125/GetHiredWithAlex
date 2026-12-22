@@ -1487,6 +1487,57 @@ describe('the form the browser agent fills', () => {
       expect(together).toHaveBeenCalledTimes(1);
     });
 
+    it('leaves a label the page shows more than once to the person, and names it', async () => {
+      const twice: FormContext = {
+        ...FORM,
+        fields: [
+          field('c1', 'Email *', { key: 'email', kind: 'email' }),
+          field('c2', 'Street', { key: 'street' }),
+          field('c3', 'Street', { key: 'street' }),
+        ],
+      };
+      const { run, sent } = fill({ lookup: known });
+      expect(await run({ name: 'fill_contact', args: {} }, onForm({ form: twice }))).toEqual({
+        result: 'done',
+        reply: {
+          key: 'reply.directive.contactSkipped',
+          params: { fields: JSON.stringify(['Email *']), skipped: JSON.stringify(['Street']) },
+        },
+      });
+      expect(sent.map(({ directive }) => directive)).toEqual([
+        expect.objectContaining({ label: 'Email *' }),
+      ]);
+      const only: FormContext = { ...twice, fields: twice.fields.slice(1) };
+      expect(await run({ name: 'fill_contact', args: {} }, onForm({ form: only }))).toEqual({
+        result: 'clarified',
+        reply: {
+          key: 'reply.notKnown.contactRepeated',
+          params: { skipped: JSON.stringify(['Street']) },
+        },
+      });
+    });
+
+    it('says which were handed over when the run stops taking them halfway', async () => {
+      let taken = 0;
+      const { run, sent } = fill({
+        lookup: known,
+        direct: vi.fn(() => Promise.resolve(++taken <= 2)),
+      });
+      expect(await run({ name: 'fill_contact', args: {} }, onForm({ form: CONTACT }))).toEqual({
+        result: 'done',
+        reply: {
+          key: 'reply.directive.contactSome',
+          params: {
+            fields: JSON.stringify(['First Name *', 'Email *']),
+            left: JSON.stringify(['Phone', 'City', 'Zip Code']),
+          },
+        },
+      });
+      // Nothing more is offered after the first refusal.
+      expect(taken).toBe(3);
+      expect(sent).toEqual([]);
+    });
+
     it('says when Your details hold none of them, and sends nothing', async () => {
       const { run, sent } = fill();
       expect(await run({ name: 'fill_contact', args: {} }, onForm({ form: CONTACT }))).toEqual({

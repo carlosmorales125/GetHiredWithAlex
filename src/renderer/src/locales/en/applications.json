@@ -247,7 +247,8 @@
     "togetherHint": "Alex opens the form and fills in only what you ask, one step at a time. Tell Alex what to do in the Ask Alex panel.",
     "estimate": {
       "about": "About {cost}",
-      "free": "Free with this model"
+      "free": "Free with this model",
+      "under": "Less than {cost}"
     },
     "myself": "I'll apply myself",
     "cancel": "Cancel",

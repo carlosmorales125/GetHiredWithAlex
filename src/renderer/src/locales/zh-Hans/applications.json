@@ -247,7 +247,8 @@
     "togetherHint": "Alex 会打开表单，只按你的要求一步一步填写。在“问 Alex”面板里告诉 Alex 下一步做什么。",
     "estimate": {
       "about": "约 {cost}",
-      "free": "使用此模型免费"
+      "free": "使用此模型免费",
+      "under": "少于 {cost}"
     },
     "myself": "我自己申请",
     "cancel": "取消",

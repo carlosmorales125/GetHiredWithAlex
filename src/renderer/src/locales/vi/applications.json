@@ -247,7 +247,8 @@
     "togetherHint": "Alex mở biểu mẫu và chỉ điền những gì bạn yêu cầu, từng bước một. Hãy nói với Alex việc cần làm trong bảng \"Hỏi Alex\".",
     "estimate": {
       "about": "Khoảng {cost}",
-      "free": "Miễn phí với mô hình này"
+      "free": "Miễn phí với mô hình này",
+      "under": "Dưới {cost}"
     },
     "myself": "Tôi sẽ tự ứng tuyển",
     "cancel": "Hủy",

@@ -53,7 +53,7 @@ import {
 import { checkClaims } from '../guards/claims';
 import { checkFill, neverKeptAnyField, type Fill } from '../guards/fill';
 import { hideForModel } from '../guards/private-details';
-import { clickKind, sendsForm, type Control } from '../guards/submit';
+import { clickKind, isApplyName, sendsForm, type Control } from '../guards/submit';
 import { textsIn } from '../guards/truth';
 import { prompts } from '../prompts';
 import type { AgentBrowser, GraphContext } from './context';
@@ -175,6 +175,8 @@ const State = new StateSchema({
   pace: z.enum(FILL_PACES).default('auto'),
   /** The user said to go on to the form's next step: used, and cleared, by the next plan. */
   goOnAsked: z.boolean().default(false),
+  /** Filling together: Alex opened the form from the posting's Apply link. Once a run at most. */
+  formOpened: z.boolean().default(false),
   /** Filling together: labels of the fields on this page still to fill, for `await_directive`. */
   remaining: z.array(z.string()).default([]),
   /**
@@ -452,12 +454,19 @@ function togetherStep(state: State) {
         return { ...used, next: 'choose' };
     }
   };
-  // The job's own page, before anything is filled, with one way to the form: Alex opens it, as
-  // the automatic pace does, and then fills nothing until told. Any other way waits for the user.
+  // The posting, before anything is filled: when its one way to the form is a link named as an
+  // Apply link, Alex opens it, once a run, and then fills nothing until told. Any other page or
+  // way on (a "Continue" button, two links, a later page without fields) waits for the user.
   const opening = () => {
-    if (page.fields.length > 0 || input.filledBefore) return null;
+    if (state.formOpened || page.fields.length > 0 || input.filledBefore) return null;
     const way = goOn(page, false);
-    return way.next === 'act' ? { yourself, plan: way.plan, next: 'act' } : null;
+    if (way.next !== 'act') return null;
+    const [step] = way.plan;
+    const button = page.buttons.find(
+      ({ ref }) => step?.action.kind === 'click' && ref === step.action.ref,
+    );
+    if (way.plan.length !== 1 || button?.role !== 'link' || !isApplyName(button.name)) return null;
+    return { yourself, plan: way.plan, formOpened: true, next: 'act' };
   };
   const waiting = () =>
     state.goOnAsked

@@ -247,7 +247,8 @@
     "togetherHint": "Alex membuka formulir dan hanya mengisi yang Anda minta, selangkah demi selangkah. Beri tahu Alex apa yang harus dilakukan di panel \"Tanya Alex\".",
     "estimate": {
       "about": "Sekitar {cost}",
-      "free": "Gratis dengan model ini"
+      "free": "Gratis dengan model ini",
+      "under": "Kurang dari {cost}"
     },
     "myself": "Saya akan melamar sendiri",
     "cancel": "Batal",

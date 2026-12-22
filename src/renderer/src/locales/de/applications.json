@@ -247,7 +247,8 @@
     "togetherHint": "Alex öffnet das Formular und füllt nur aus, worum Sie bitten, Schritt für Schritt. Sagen Sie Alex im Bereich „Alex fragen“, was als Nächstes kommt.",
     "estimate": {
       "about": "Etwa {cost}",
-      "free": "Kostenlos mit diesem Modell"
+      "free": "Kostenlos mit diesem Modell",
+      "under": "Weniger als {cost}"
     },
     "myself": "Ich bewerbe mich selbst",
     "cancel": "Abbrechen",

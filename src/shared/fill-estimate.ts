@@ -19,20 +19,16 @@ export const FILL_REQUESTS = {
 } as const;
 
 type Tokens = { input: number; output: number };
-type Cost = { usual: number; highest: number };
 
-/** Dollars for `times` requests of this size; nothing for a local model. */
-function costOf(model: ModelInfo | null | undefined, tokens: Tokens, times: number): Cost {
+/** Usual dollars for `times` requests of this size; nothing for a local model. */
+function costOf(model: ModelInfo | null | undefined, tokens: Tokens, times: number): number {
   const price = model?.price;
-  if (!price || times <= 0) return { usual: 0, highest: 0 };
-  return {
-    usual: times * (tokens.input * price.input + tokens.output * price.output),
-    highest: times * (tokens.input * price.highestInput + tokens.output * price.highestOutput),
-  };
+  if (!price || times <= 0) return 0;
+  return times * (tokens.input * price.input + tokens.output * price.output);
 }
 
 /**
- * What filling one application's form would usually cost, in dollars, from the models' live
+ * What filling one application's form would usually cost, in US dollars, from the models' live
  * prices. By itself (`auto`) Alex reads, places and chooses the way on for every page. Together,
  * Alex fills from Your details what the person asks for by code: only placing the fields code
  * can't, on each page, and the drafts the person asks for (`drafts`, written by the cover
@@ -43,19 +39,12 @@ export function fillEstimate(
   models: { apply: ModelInfo | null; draft?: ModelInfo | null },
   pace: FillPace,
   { pages = USUAL_FORM_PAGES, drafts = 0 }: { pages?: number; drafts?: number } = {},
-): Cost | null {
+): number | null {
   if (!models.apply) return null;
-  const parts =
-    pace === 'auto'
-      ? [costOf(models.apply, FILL_REQUESTS.page, pages)]
-      : [
-          costOf(models.apply, FILL_REQUESTS.place, pages),
-          costOf(models.draft, FILL_REQUESTS.draft, drafts),
-        ];
-  return parts.reduce((sum, part) => ({
-    usual: sum.usual + part.usual,
-    highest: sum.highest + part.highest,
-  }));
+  return pace === 'auto'
+    ? costOf(models.apply, FILL_REQUESTS.page, pages)
+    : costOf(models.apply, FILL_REQUESTS.place, pages) +
+        costOf(models.draft, FILL_REQUESTS.draft, drafts);
 }
 
 /** The model a task uses, from the list of its own provider. Null when it isn't listed. */
@@ -66,4 +55,20 @@ export function modelInfoOf(
   if (!overview || !ref) return null;
   const list = ref.provider === 'openrouter' ? overview.openRouter.models : overview.local.models;
   return list.find(({ id }) => id === ref.model) ?? null;
+}
+
+/** The least the interface names as a price: anything below it is "less than $0.01". */
+export const LEAST_SHOWN = 0.01;
+
+/**
+ * How an estimate is shown: free only when it is exactly nothing, "less than $0.01" for a few
+ * hundredths of a cent (which would read as "$0.00"), else about its amount.
+ */
+export function shownCost(
+  estimate: number | null,
+): { kind: 'free' } | { kind: 'under' | 'about'; cost: number } | null {
+  if (estimate === null) return null;
+  if (estimate === 0) return { kind: 'free' };
+  if (estimate < LEAST_SHOWN) return { kind: 'under', cost: LEAST_SHOWN };
+  return { kind: 'about', cost: estimate };
 }

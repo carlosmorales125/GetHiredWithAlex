@@ -193,7 +193,8 @@
     "statedOffer": "Selesai. Yang diubah Alex: {changes}. Anda bisa menambahkan ini ke CV dasar Anda dari halaman tinjauan.",
     "notKnown": {
       "field": "Data Anda dan jawaban tersimpan tidak punya apa pun untuk \"{field}\". Apa yang harus diisi di sana?",
-      "contact": "Data Anda tidak punya apa pun untuk kolom kontak yang masih kosong di halaman ini."
+      "contact": "Data Anda tidak punya apa pun untuk kolom kontak yang masih kosong di halaman ini.",
+      "contactRepeated": "Kolom ini muncul lebih dari sekali di halaman ini, jadi isi sendiri: {skipped}."
     },
     "directive": {
       "value": "Baik. Saya akan mengisikan itu ke \"{field}\".",
@@ -210,7 +211,9 @@
       "busy": "Alex sedang mengerjakan lamaran lain. Gulir halaman sendiri, atau minta lagi sebentar lagi.",
       "pageChanged": "Halaman sudah berubah sejak terakhir dibaca, jadi tidak ada yang ditampilkan. Cari tombol Kirim di dekat akhir formulir.",
       "dropped": "Pengisian selesai sebelum saya sempat memakai yang Anda katakan.",
-      "contact": "Baik. Saya akan mengisi {fields} dari Data Anda."
+      "contact": "Baik. Saya akan mengisi {fields} dari Data Anda.",
+      "contactSkipped": "Baik. Saya akan mengisi {fields} dari Data Anda. Kolom ini muncul lebih dari sekali di halaman ini, jadi isi sendiri: {skipped}.",
+      "contactSome": "Saya akan mengisi {fields} dari Data Anda, tetapi pengisian berakhir sebelum sisanya sempat diisi: {left}."
     },
     "submitHere": "Tombol Kirim ada di bagian bawah halaman. Klik sendiri saat Anda siap.",
     "remaining": {

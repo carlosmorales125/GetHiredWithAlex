@@ -117,7 +117,7 @@ export function replyText(
   if ('field' in given) values.field = isolate(text('field'));
   if ('need' in given) values.need = text('need');
   if ('fieldKind' in given) values.fieldKind = text('fieldKind');
-  for (const name of ['required', 'optional', 'fields'] as const) {
+  for (const name of ['required', 'optional', 'fields', 'skipped', 'left'] as const) {
     if (name in given) {
       values[name] = new Intl.ListFormat(language, { type: 'conjunction' }).format(
         listOf(given[name]).map(isolate),

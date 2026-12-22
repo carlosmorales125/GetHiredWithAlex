@@ -193,7 +193,8 @@
     "statedOffer": "完成了。Alex 更改了：{changes}。你可以在审阅页面把这句添加到你的基础简历。",
     "notKnown": {
       "field": "你的资料和已保存的回答里都没有“{field}”的内容。那里该填什么？",
-      "contact": "此页面上仍空着的联系方式字段，你的信息里都没有内容。"
+      "contact": "此页面上仍空着的联系方式字段，你的信息里都没有内容。",
+      "contactRepeated": "以下字段在此页面上出现多次，请自己填写：{skipped}。"
     },
     "directive": {
       "value": "好的。我会把它填到“{field}”。",
@@ -210,7 +211,9 @@
       "busy": "Alex 正在处理另一份申请。请自己滚动页面，或稍后再说一次。",
       "pageChanged": "自上次读取后页面已变化，所以没有显示任何内容。请在表单末尾附近找“提交”按钮。",
       "dropped": "在我用上你说的话之前，填写已经结束了。",
-      "contact": "好的。我会用你的信息填写{fields}。"
+      "contact": "好的。我会用你的信息填写{fields}。",
+      "contactSkipped": "好的。我会用你的信息填写{fields}。以下字段在此页面上出现多次，请自己填写：{skipped}。",
+      "contactSome": "我会用你的信息填写{fields}，但在完成其余部分之前填写已结束：{left}。"
     },
     "submitHere": "“提交”按钮在页面底部。准备好后请自己点击。",
     "remaining": {

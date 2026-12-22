@@ -174,6 +174,53 @@ describe('the together pace', () => {
     expect(finishedNodes()).not.toContain('guard_action');
   });
 
+  it("opens only the posting's Apply link, once: a page after it without fields waits", async () => {
+    const pages = mockSite();
+    const intro = `${JOB}/intro`;
+    pages[0]!.buttons = [{ ref: 'e90', role: 'link', name: 'Apply for this job', href: intro }];
+    pages.splice(1, 0, {
+      url: intro,
+      title: 'Before you start',
+      text: ['Read this first.'],
+      fields: [],
+      buttons: [
+        {
+          ref: 'e80',
+          role: 'button',
+          name: 'Continue',
+          control: { tag: 'button', type: 'submit' },
+          goes: `${JOB}/apply/0`,
+        },
+      ],
+    });
+    const r = run({ pages });
+    await r.start();
+    expect(waiting()).toEqual({ kind: 'await_directive', remaining: [] });
+    expect(r.clicks()).toEqual(['e90']);
+    expect(r.page()!.url).toBe(intro);
+    // Told, it goes on.
+    await r.direct(nextPage());
+    expect(r.clicks()).toEqual(['e90', 'e80']);
+    expect(waiting().remaining.length).toBeGreaterThan(0);
+  });
+
+  it('never opens a posting by its only button, such as "Continue"', async () => {
+    const pages = mockSite();
+    pages[0]!.buttons = [
+      {
+        ref: 'e90',
+        role: 'button',
+        name: 'Continue',
+        control: { tag: 'button', type: 'submit' },
+        goes: `${JOB}/apply/0`,
+      },
+    ];
+    const r = run({ pages });
+    await r.start();
+    expect(waiting()).toEqual({ kind: 'await_directive', remaining: [] });
+    expect(r.clicks()).toEqual([]);
+  });
+
   it('starts at this pace when the user chose to fill together', async () => {
     const r = run();
     await r.runner.start({

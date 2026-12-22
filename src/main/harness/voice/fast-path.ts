@@ -64,9 +64,9 @@ export function fastPath(text: string, language: string, context: CommandContext
   // "Continue" is a plain yes unless a form is being filled. The others mean a form either way:
   // with none, the guard says so.
   if (filling && is(en.RESUME_FILL)) return { name: 'resume_agent', args: {} };
-  // "Fill the rest": filling together, or paused, Alex goes on by itself. With no form, the
-  // guard says so.
-  if (is(en.FILL_REST)) return { name: 'resume_agent', args: {} };
+  // "Fill the rest": filling together, or paused, Alex goes on by itself. With no form being
+  // filled, it goes the usual way (the model), as other words would.
+  if (filling && is(en.FILL_REST)) return { name: 'resume_agent', args: {} };
   if (is(en.FILL_CONTACT)) return { name: 'fill_contact', args: {} };
   if (is(en.LIST_REMAINING)) return { name: 'list_remaining', args: {} };
   if (is(en.TAKE_OVER)) return { name: 'take_over', args: {} };

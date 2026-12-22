@@ -193,7 +193,8 @@
     "statedOffer": "Feito. Alex alterou: {changes}. Pode adicionar isto ao seu currículo base a partir da revisão.",
     "notKnown": {
       "field": "Os seus dados e respostas guardadas não têm nada para «{field}». O que deve ficar aí?",
-      "contact": "Os seus dados não têm nada para os campos de contacto ainda vazios nesta página."
+      "contact": "Os seus dados não têm nada para os campos de contacto ainda vazios nesta página.",
+      "contactRepeated": "Estes aparecem mais de uma vez nesta página, por isso preencha-os: {skipped}."
     },
     "directive": {
       "value": "Muito bem. Vou colocar isso em «{field}».",
@@ -210,7 +211,9 @@
       "busy": "O Alex está a trabalhar noutra candidatura. Desloque a página por sua conta ou volte a pedir daqui a pouco.",
       "pageChanged": "A página mudou desde a última leitura, por isso nada foi mostrado. Procure o botão Enviar perto do fim do formulário.",
       "dropped": "O preenchimento terminou antes de eu poder usar o que disse.",
-      "contact": "Muito bem. Vou preencher {fields} com os seus dados."
+      "contact": "Muito bem. Vou preencher {fields} com os seus dados.",
+      "contactSkipped": "Muito bem. Vou preencher {fields} com os seus dados. Estes aparecem mais de uma vez nesta página, por isso preencha-os: {skipped}.",
+      "contactSome": "Vou preencher {fields} com os seus dados, mas o preenchimento terminou antes de eu conseguir fazer o resto: {left}."
     },
     "submitHere": "O botão Enviar está no fundo da página. Clique nele por sua conta quando quiser.",
     "remaining": {

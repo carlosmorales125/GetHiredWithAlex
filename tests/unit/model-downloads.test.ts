@@ -75,7 +75,7 @@ const MODELS: VoiceModel[] = [
   model('tts-piper-ru', 'tts', ['ru'], [{ path: 'ru.onnx', size: 1_000_000 }]),
 ];
 
-type Mode = 'ok' | 'wrong' | 'cut' | 'slow';
+type Mode = 'ok' | 'wrong' | 'cut' | 'slow' | 'ignoreRange';
 let mode: Mode;
 let requests: { name: string; range: string | undefined }[];
 let server: Server;
@@ -122,7 +122,8 @@ beforeEach(async () => {
     requests.push({ name, range });
     const body = BODIES.get(name);
     if (!body) return void response.writeHead(404).end();
-    const start = range ? Number(/bytes=(\d+)-/.exec(range)?.[1] ?? 0) : 0;
+    const start =
+      range && mode !== 'ignoreRange' ? Number(/bytes=(\d+)-/.exec(range)?.[1] ?? 0) : 0;
     send(response, body, start);
   });
   await new Promise<void>((done) => server.listen(0, '127.0.0.1', done));
@@ -243,6 +244,29 @@ describe('downloads', () => {
     expect(statusOf('stt-whisper-small')).toMatchObject({ state: 'ready' });
     const file = MODELS.find((entry) => entry.id === 'stt-whisper-small')!.files[0]!;
     expect(sha(readFileSync(fileOf('stt-whisper-small', 'small.onnx')))).toBe(file.sha256);
+  });
+
+  it('checks a part that is already whole without asking the server again', async () => {
+    const file = MODELS.find((entry) => entry.id === 'tts-piper-es')!.files[0]!;
+    mkdirSync(join(folder, 'voice-models', 'tts-piper-es'), { recursive: true });
+    writeFileSync(`${fileOf('tts-piper-es', 'es.onnx')}.part`, BODIES.get(file.name)!);
+    await downloads.ensure(['tts-piper-es'], { reason: 'user' });
+    expect(requests).toHaveLength(0);
+    expect(statusOf('tts-piper-es').state).toBe('ready');
+    expect(sha(readFileSync(fileOf('tts-piper-es', 'es.onnx')))).toBe(file.sha256);
+  });
+
+  it('starts the part over when the server answers a Range request with the whole file', async () => {
+    const file = MODELS.find((entry) => entry.id === 'tts-piper-es')!.files[0]!;
+    mkdirSync(join(folder, 'voice-models', 'tts-piper-es'), { recursive: true });
+    // A part that doesn't match the file: kept, it would make the hash fail.
+    writeFileSync(`${fileOf('tts-piper-es', 'es.onnx')}.part`, Buffer.alloc(10_000, 9));
+    mode = 'ignoreRange';
+    await downloads.ensure(['tts-piper-es'], { reason: 'user' });
+    expect(requests).toEqual([{ name: file.name, range: 'bytes=10000-' }]);
+    expect(statusOf('tts-piper-es')).toMatchObject({ state: 'ready' });
+    expect(statusOf('tts-piper-es').problem).toBeUndefined();
+    expect(sha(readFileSync(fileOf('tts-piper-es', 'es.onnx')))).toBe(file.sha256);
   });
 
   it('stops within one chunk of a pause, and keeps what it has', async () => {

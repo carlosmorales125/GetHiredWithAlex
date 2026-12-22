@@ -646,7 +646,7 @@ async function start(environment: Environment): Promise<void> {
     if (voiceLanguage() !== lastVoiceLanguage) {
       lastVoiceLanguage = voiceLanguage();
       // Nothing while the voice interface is hidden or downloads are paused.
-      void voiceModels.startBackground();
+      void voiceModels.startBackground().catch(() => console.warn('Voice model download failed'));
     }
     if (modelChoice(current) !== lastModelChoice) {
       lastModelChoice = modelChoice(current);
@@ -784,7 +784,10 @@ async function start(environment: Environment): Promise<void> {
   worker.start();
   // Voice models: old voices of other languages go, the interface language's come (only while
   // the voice interface shows).
-  void voiceModels.sweep(Date.now()).then(() => voiceModels.startBackground());
+  void voiceModels
+    .sweep(Date.now())
+    .then(() => voiceModels.startBackground())
+    .catch(() => console.warn('Voice model sweep or download failed'));
 
   const openWindow = async () => {
     if (mainWindow) return focusWindow(mainWindow);

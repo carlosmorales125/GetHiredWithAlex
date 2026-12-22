@@ -305,9 +305,9 @@ export class ModelDownloads {
     const abort = new AbortController();
     this.current = { id: model.id, received: this.onDisk(model), abort };
     this.problems.delete(model.id);
-    this.save(model, 'partial');
-    this.changed();
     try {
+      this.save(model, 'partial');
+      this.changed();
       for (const file of model.files) {
         if (this.sizeOf(this.fileOf(model.id, file)) === file.bytes) continue;
         await this.downloadFile(model, file, abort.signal);
@@ -346,6 +346,8 @@ export class ModelDownloads {
     const before = this.current!.received - start;
     let hash = createHash('sha256');
     if (start > 0) await hashInto(hash, part);
+    // A part already whole (stopped between its last write and its check) needs no request.
+    if (start === file.bytes) return this.finish(file, part, target, hash);
 
     const response = await this.options.fetch(modelUrl(file, this.options.baseUrl), {
       headers: start > 0 ? { Range: `bytes=${start}-` } : {},
@@ -413,7 +415,7 @@ export class ModelDownloads {
   }
 
   private progress(): void {
-    const now = Date.now();
+    const now = this.now();
     if (now - this.lastProgress < PROGRESS_EVERY) return;
     this.lastProgress = now;
     this.changed();
@@ -428,6 +430,9 @@ function hashInto(hash: Hash, path: string): Promise<void> {
       .on('error', fail);
   });
 }
+
+/** Logs only that it failed: errors may hold paths with the user's name. */
+const failed = () => console.warn('Voice model download failed');
 
 type In<C extends keyof typeof voiceIpc> = z.infer<(typeof voiceIpc)[C]['input']>;
 
@@ -450,7 +455,7 @@ export function voiceModelHandlers(
     download: async ({ ids }: In<'voiceModels:download'>, event: IpcMainInvokeEvent) => {
       check(event);
       // It may take minutes; progress comes as `voiceModels:changed`.
-      void service.ensure(ids, { reason: 'user' });
+      void service.ensure(ids, { reason: 'user' }).catch(failed);
       return Promise.resolve();
     },
     pause: async (_input: void, event: IpcMainInvokeEvent) => {
@@ -459,7 +464,7 @@ export function voiceModelHandlers(
     },
     resume: async (_input: void, event: IpcMainInvokeEvent) => {
       check(event);
-      void service.resume();
+      void service.resume().catch(failed);
       return Promise.resolve();
     },
     remove: async ({ id }: In<'voiceModels:remove'>, event: IpcMainInvokeEvent) => {

@@ -645,7 +645,6 @@ async function start(environment: Environment): Promise<void> {
   });
   const voice = new VoiceModeService();
   voice.onChange((state) => send('voice:changed', state));
-  const voiceUi = environment.voiceUi;
   /** The floating pill: shown exactly while Voice mode is on (rule V-7). */
   const pill = new PillWindow({
     preloadFile: environment.pillPreloadFile,
@@ -679,7 +678,6 @@ async function start(environment: Environment): Promise<void> {
     bundledDir: environment.bundledVoiceFolder,
     baseUrl: environment.voiceModelsUrl,
     fetch: (url, init) => netFetch(url, init),
-    shown: () => environment.voiceUi,
     language: voiceLanguage,
     paused: () => settings.get().voice_downloads_paused,
     setPaused: (paused) => void settings.update({ voice_downloads_paused: paused }),
@@ -789,6 +787,7 @@ async function start(environment: Environment): Promise<void> {
     log: database ? new CommandLogService({ database }) : null,
     costOf: (runId) => runs.costOf(runId),
     onChange: (history) => send('commands:changed', history),
+    cancelEdit: (id) => editRuns?.cancel(id) ?? false,
   });
   const commandService = commands;
   worker.onHarnessEvent((event) => {
@@ -857,7 +856,7 @@ async function start(environment: Environment): Promise<void> {
     suspend: (suspended) => shortcuts.suspend(suspended),
   });
   const toggleVoice = () => {
-    if (!voiceUi || shortcutRecording.active()) return;
+    if (shortcutRecording.active()) return;
     void toggleVoiceMode({
       voice,
       noticeSeen: () => settings.get().voice_notice_seen,
@@ -878,7 +877,6 @@ async function start(environment: Environment): Promise<void> {
     toggle: toggleVoice,
     settings: () => settings.get(),
     platform: process.platform,
-    shown: () => voiceUi,
   });
   shortcuts.apply();
   app.on('will-quit', () => shortcuts.dispose());
@@ -894,7 +892,7 @@ async function start(environment: Environment): Promise<void> {
           development: devServerUrl !== undefined,
           updateSettings: (patch) => void settings.update(patch),
           openLink: (link) => void system.openLink(link, language),
-          ...(voiceUi && { voice: { on: voice.get().on, toggle: toggleVoice } }),
+          voice: { on: voice.get().on, toggle: toggleVoice },
         }),
       ),
     );
@@ -959,7 +957,6 @@ async function start(environment: Environment): Promise<void> {
   const audio = createAudioRelay<WebContents>({
     isMainWindow: isMainContents,
     voice,
-    voiceUiShown: () => environment.voiceUi,
     holdToTalk: () => settings.get().listen_mode === 'hold_to_talk',
     emit: (event, payload) => worker.emit(event, payload),
     onMicStatus: (status) => session.micStatus(status),
@@ -967,7 +964,7 @@ async function start(environment: Environment): Promise<void> {
   onSend('voice:frames', ({ samples }, event) => audio.relayFrames(event.sender, samples));
   onSend('voice:ptt', ({ held }, event) => audio.ptt(event.sender, held));
   onSend('voice:recordingShortcut', ({ recording }, event) => {
-    if (!isMainContents(event.sender) || !environment.voiceUi) return;
+    if (!isMainContents(event.sender)) return;
     shortcutRecording.set(recording);
   });
   onSend('voice:played', ({ id }, event) => {
@@ -1039,7 +1036,6 @@ async function start(environment: Environment): Promise<void> {
     apply,
     queue,
     voice,
-    voiceUiShown: environment.voiceUi,
     screenContext,
     commands: commandService,
     voiceModels,
@@ -1112,7 +1108,6 @@ async function start(environment: Environment): Promise<void> {
   serveApp(environment.rendererFolder);
   guardPermissions({
     isMainWindow: isMainContents,
-    voiceUiShown: () => environment.voiceUi,
     devServerUrl,
   });
   worker.start();
@@ -1133,7 +1128,7 @@ async function start(environment: Environment): Promise<void> {
     audio.watch(window);
     system.refreshBadge();
     refreshTitle = decorateTitle(window, (title) =>
-      voiceUi && voice.get().on ? i18n.t('menu:window.listening', { title }) : title,
+      voice.get().on ? i18n.t('menu:window.listening', { title }) : title,
     );
     // Windows logs off or shuts down without `before-quit`.
     window.on('session-end', () => voice.turnOff('quit'));
@@ -1166,7 +1161,7 @@ async function start(environment: Environment): Promise<void> {
   let trayView = { shown: false, icon: '', tooltip: '', items: [] as string[] };
   const updateTray = () => {
     // While Voice mode is on, on every system (the menu bar on macOS), so it is never on unseen.
-    const voiceOn = voiceUi && voice.get().on;
+    const voiceOn = voice.get().on;
     if (!showsTray(process.platform, { chosen: settings.get().tray, voiceOn })) {
       tray?.destroy();
       tray = null;
@@ -1198,7 +1193,7 @@ async function start(environment: Environment): Promise<void> {
   updateTray();
   // Every sign that Voice mode is on follows it: the pill, the title, the menu and the tray.
   voice.onChange((state) => {
-    if (voiceUi && state.on) pill.show();
+    if (state.on) pill.show();
     else pill.hide();
     refreshTitle();
     buildMenu();
@@ -1236,7 +1231,7 @@ async function start(environment: Environment): Promise<void> {
   // "Start Alex with Voice mode on" is the user's own setting, so it takes the user's path, as the
   // button does (rule V-6); and only once the user read the first-time notice.
   const { voice_start_on: startOn, voice_notice_seen: noticeSeen } = settings.get();
-  if (voiceUi && startOn && noticeSeen) voice.set(true, 'user');
+  if (startOn && noticeSeen) voice.set(true, 'user');
   void updates.start();
 }
 

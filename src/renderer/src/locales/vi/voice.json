@@ -16,7 +16,9 @@
     "no": "Không",
     "examples": "Tôi có thể nói gì?",
     "sendError": "Alex không nhận được yêu cầu đó. Hãy thử lại.",
-    "youSaid": "Bạn đã nói"
+    "youSaid": "Bạn đã nói",
+    "stopEdit": "Dừng thay đổi này",
+    "freeLeft": "{count, plural, other {Hôm nay bạn còn # yêu cầu miễn phí đến OpenRouter.}}"
   },
   "examples": {
     "anywhere": {
@@ -108,7 +110,9 @@
       "field": "Trường nào trong biểu mẫu?",
       "whichField": "Trường nào: {options}?",
       "other": "Tôi cần thêm một chút thông tin. Bạn nói rõ hơn được không?",
-      "whichForm": "Biểu mẫu nào: {options}? Hãy mở hồ sơ ứng tuyển đó, rồi yêu cầu lại."
+      "whichForm": "Biểu mẫu nào: {options}? Hãy mở hồ sơ ứng tuyển đó, rồi yêu cầu lại.",
+      "openForm": "Alex đang điền nhiều biểu mẫu cho {company}. Hãy mở hồ sơ ứng tuyển bạn muốn, rồi yêu cầu lại.",
+      "openForms": "Alex đang điền nhiều biểu mẫu. Hãy mở hồ sơ ứng tuyển bạn muốn, rồi yêu cầu lại."
     },
     "already": {
       "paused": "Hàng đợi đã tạm dừng rồi.",
@@ -232,7 +236,8 @@
       "options": "\"{field}\" là {need, select, required {bắt buộc} other {không bắt buộc}}. Trường này cần {fieldKind, select, select {một lựa chọn trong danh sách} radio {một trong vài lựa chọn} checkbox {một ô đánh dấu} file {một tệp để tải lên} date {một ngày} number {một con số} email {một địa chỉ email} tel {một số điện thoại} url {một đường liên kết} textarea {một câu trả lời viết dài hơn} other {một câu trả lời viết ngắn}}. Các lựa chọn là {options}."
     },
     "editedUpload": "Xong. Alex đã thay đổi: {changes}. Biểu mẫu vẫn còn tệp cũ ở \"{field}\". Hãy nói \"tải tệp mới lên\" để thay thế.",
-    "editedUploadEarlier": "Xong. Alex đã thay đổi: {changes}. Trang {page, number} của biểu mẫu vẫn còn tệp cũ ở \"{field}\". Alex không thể quay lại trang đó, nên bạn hãy tự thay tệp ở trang đó trước khi gửi."
+    "editedUploadEarlier": "Xong. Alex đã thay đổi: {changes}. Trang {page, number} của biểu mẫu vẫn còn tệp cũ ở \"{field}\". Alex không thể quay lại trang đó, nên bạn hãy tự thay tệp ở trang đó trước khi gửi.",
+    "onForm": "Trên biểu mẫu của {company}: {reply}"
   },
   "placeholder": {
     "dictated": "(nội dung bạn đã nhập)",
@@ -241,6 +246,7 @@
   },
   "settings": {
     "voiceN": "Giọng {n, number}",
+    "voiceDefault": "Giọng {n, number} (do Alex chọn)",
     "title": "Giọng nói",
     "description": "Nói chuyện với Alex và nghe câu trả lời. Alex chỉ nghe khi chế độ giọng nói đang bật.",
     "modeHeading": "Chế độ giọng nói",

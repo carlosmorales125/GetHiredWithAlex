@@ -8,7 +8,8 @@
     "month": "This month",
     "added": "Started",
     "sent": "Sent",
-    "cost": "Cost"
+    "cost": "Cost",
+    "voice": "Voice mode and Ask Alex"
   },
   "filter": "Show",
   "filters": {

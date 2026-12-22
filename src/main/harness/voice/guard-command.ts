@@ -1,4 +1,4 @@
-import type { CommandContext } from '@shared/command-context';
+import { formCompanyOf, type CommandContext } from '@shared/command-context';
 import { AVAILABLE_COMMANDS, COMMAND_AREAS, type Command } from '@shared/commands';
 import type { InterruptChoice, InterruptOption } from '@shared/interrupts';
 import type { GuardResult, Reply } from '@shared/replies';
@@ -33,6 +33,8 @@ export const REPLY_KEYS = [
   'reply.notReady.documents',
   'reply.notReady.form',
   'reply.clarify.whichForm',
+  'reply.clarify.openForm',
+  'reply.clarify.openForms',
   'readBack.approve',
   'readBack.switchLetterStyle',
   'readBack.option',
@@ -280,7 +282,8 @@ const sameWords = (a: string, b: string) => tokens(a).join(' ') === tokens(b).jo
 /**
  * Commands on the form the browser agent is filling: the open application's, or the only one
  * being filled while another is open (main picks it, `form`). With none, nothing happens; with
- * several and none of them open, the person is asked to open the one they mean. Every one runs at once but
+ * several and none of them open, the person is asked to open the one they mean (by company, or
+ * when they are all one company's, just to open it). Every one runs at once but
  * going on to the next page, which waits for a yes. A field is found by code (`resolveField`),
  * never guessed: several that fit are asked about. A value is only ever the person's own words
  * (rule 4f); an equal-opportunity or other sensitive question takes only the exact words of one of
@@ -296,7 +299,9 @@ function guardBrowser(command: Command, context: CommandContext, request: string
     return clarified(
       companies.length > 1
         ? reply('reply.clarify.whichForm', { options: JSON.stringify(companies) })
-        : reply('reply.notReady.form'),
+        : companies.length === 1
+          ? reply('reply.clarify.openForm', { company: companies[0]! })
+          : reply('reply.clarify.openForms'),
     );
   }
   // At the review nothing is filled any more: the page can still be scrolled, and Submit shown.
@@ -304,7 +309,10 @@ function guardBrowser(command: Command, context: CommandContext, request: string
     return clarified(reply('reply.notReady.form'));
   }
   if (command.name === 'next_page') {
-    return { kind: 'confirm', command, readBack: reply('readBack.nextPage') } as const;
+    // Another application's form than the one on screen: the read-back names its company.
+    const company = formCompanyOf(context);
+    const params = company === null ? {} : { formCompany: company };
+    return { kind: 'confirm', command, readBack: reply('readBack.nextPage', params) } as const;
   }
   if (
     command.name !== 'fill_field' &&

@@ -641,6 +641,48 @@ describe('browser commands', () => {
     }
   });
 
+  it('with several forms of one company and none open, asks to open one, never "no form"', () => {
+    const THIRD = '33333333-3333-4333-8333-333333333333';
+    const one = ctx({
+      screen: 'jobs',
+      applicationId: THIRD,
+      openForms: [APP, OTHER],
+      applications: [
+        { id: APP, company: 'Acme', title: 'Nurse' },
+        { id: OTHER, company: 'Acme', title: 'Driver' },
+      ],
+    });
+    for (const command of BROWSER) {
+      expect(run(command, one)).toEqual({
+        kind: 'reply',
+        result: 'clarified',
+        reply: { key: 'reply.clarify.openForm', params: { company: 'Acme' } },
+      });
+    }
+    // Companies Alex can't name: still not "no form".
+    const unnamed = ctx({ ...one, applications: [] });
+    expect(run({ name: 'skip_optional', args: {} }, unnamed)).toMatchObject({
+      reply: { key: 'reply.clarify.openForms', params: {} },
+    });
+    expect(REPLY_KEYS).toContain('reply.clarify.openForm');
+    expect(REPLY_KEYS).toContain('reply.clarify.openForms');
+  });
+
+  it('names the company when the next page asked about is another application’s form', () => {
+    const elsewhere = ctx({
+      ...filling,
+      applicationId: OTHER,
+      applications: [
+        { id: APP, company: 'Acme', title: 'Nurse' },
+        { id: OTHER, company: 'Globex', title: 'Nurse' },
+      ],
+    });
+    expect(run({ name: 'next_page', args: {} }, elsewhere)).toMatchObject({
+      kind: 'confirm',
+      readBack: { key: 'readBack.nextPage', params: { formCompany: 'Acme' } },
+    });
+  });
+
   it('fills a saved phone by its label only in a phone field, and never with words of its own', () => {
     const work = (label: string, value?: string): Command => ({
       name: 'fill_field',

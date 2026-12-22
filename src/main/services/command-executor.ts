@@ -8,6 +8,7 @@ import { randomUUID } from 'node:crypto';
 import type { VoiceFillAction } from '@shared/application';
 import {
   CONTACT_FIELD_KEYS,
+  formCompanyOf,
   type CommandContext,
   type ContextField,
   type FormContext,
@@ -477,7 +478,9 @@ export class CommandExecutor {
       case 'take_over':
       case 'scroll':
       case 'where_is_submit':
-        return this.onForm(runId, command, context, held, request);
+        return this.onForm(runId, command, context, held, request).then((done) =>
+          namingForm(done, context),
+        );
       // Saving what was said comes later.
       case 'save_to_personal_data':
       case 'save_to_answer_bank':
@@ -974,7 +977,7 @@ export class CommandExecutor {
         return ended('clarified', 'reply.notKnown.phone', { phone, field: field.label });
       }
       return send(
-        { ...base, kind: 'value', label: field.label, value: number },
+        { ...base, kind: 'value', label: field.label, value: number, from: 'personal' },
         'value',
         ended('done', 'reply.directive.phone', { phone, field: field.label }),
       );
@@ -1019,7 +1022,14 @@ export class CommandExecutor {
       }
       const value = apply.lookup(id, field, 'personal_data');
       if (value === null || value.trim() === '') continue;
-      directives.push({ id: randomUUID(), said, kind: 'value', label: field.label, value });
+      directives.push({
+        id: randomUUID(),
+        said,
+        kind: 'value',
+        label: field.label,
+        value,
+        from: 'personal',
+      });
       if (directives.length === MAX_DIRECTIVES) break;
     }
     const list = (labels: readonly string[]) => JSON.stringify(labels.slice(0, MAX_LISTED));
@@ -1249,6 +1259,19 @@ const isContact = (field: ContextField) =>
  * What is still empty on the page, as the run last read it: the required fields first, then the
  * optional ones. Labels only, never a value; code, no model.
  */
+/**
+ * A reply about another application's form than the open one (or with none open) names that
+ * form's company, so the person knows where it went (`formCompany`). "No form" names none.
+ */
+function namingForm(done: ExecResult, context: CommandContext): ExecResult {
+  const company = formCompanyOf(context);
+  if (company === null || !done.reply || done.reply.key === 'reply.notReady.form') return done;
+  return {
+    ...done,
+    reply: { ...done.reply, params: { ...done.reply.params, formCompany: company } },
+  };
+}
+
 function remaining(form: FormContext): ExecResult {
   const empty = form.fields.filter((field) => !field.filled && field.kind !== 'password');
   const labels = (required: boolean) => [

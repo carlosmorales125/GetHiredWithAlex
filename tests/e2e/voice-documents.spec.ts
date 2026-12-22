@@ -85,7 +85,6 @@ test('removes a bullet by request, shows what changed, and undoes it exactly', a
   const { page } = await launch({
     ALEX_OLLAMA_URL: models.url,
     ALEX_PRIVATE_PAGES: '1',
-    ALEX_VOICE_UI: '1',
   });
   const id = await reachReview(page);
   const before = await savedResume(page, id);
@@ -131,7 +130,6 @@ test('"approve them" right after typing approves what was typed', async ({ launc
   const { page } = await launch({
     ALEX_OLLAMA_URL: models.url,
     ALEX_PRIVATE_PAGES: '1',
-    ALEX_VOICE_UI: '1',
   });
   const id = await reachReview(page);
   const panel = await openPanel(page);
@@ -164,7 +162,6 @@ test('"make the summary shorter" changes only the summary, through an edit run',
   const { page } = await launch({
     ALEX_OLLAMA_URL: models.url,
     ALEX_PRIVATE_PAGES: '1',
-    ALEX_VOICE_UI: '1',
   });
   const id = await reachReview(page);
   const before = await savedResume(page, id);
@@ -193,13 +190,40 @@ test('"make the summary shorter" changes only the summary, through an edit run',
   expect(JSON.stringify(edit?.body)).toContain('make the summary shorter');
 });
 
+test('Stop in the panel stops an edit run, and nothing changes', async ({ launch }) => {
+  const { page } = await launch({
+    ALEX_OLLAMA_URL: models.url,
+    ALEX_PRIVATE_PAGES: '1',
+  });
+  const id = await reachReview(page);
+  const before = await savedResume(page, id);
+  const panel = await openPanel(page);
+  commandAnswers.push(
+    JSON.stringify({
+      command: {
+        name: 'edit_document',
+        args: { section: 'summary', instruction: 'make the summary shorter' },
+      },
+      confidence: 0.9,
+    }),
+  );
+  // The edit model never answers: the run waits until the person stops it.
+  models.state.hangOn = '<instruction>';
+  await ask(panel, 'make the summary shorter');
+  await expect(panel.getByText(/^Working on it\. /)).toBeVisible();
+  const stop = panel.getByRole('button', { name: 'Stop this change' });
+  await stop.click();
+  await expect(panel.getByText("Stopped. The documents weren't changed.")).toBeVisible();
+  await expect(stop).toHaveCount(0);
+  expect(await savedResume(page, id)).toEqual(before);
+});
+
 test("reads the letter's second paragraph, shown as text with Voice mode off, and again", async ({
   launch,
 }) => {
   const { page } = await launch({
     ALEX_OLLAMA_URL: models.url,
     ALEX_PRIVATE_PAGES: '1',
-    ALEX_VOICE_UI: '1',
   });
   const second = 'At Lantern Freight Systems I moved 14 services to Kubernetes.';
   await reachReview(
@@ -236,7 +260,6 @@ test('an edit that arrives while the person types keeps their typing, or puts it
   const { page } = await launch({
     ALEX_OLLAMA_URL: models.url,
     ALEX_PRIVATE_PAGES: '1',
-    ALEX_VOICE_UI: '1',
   });
   const id = await reachReview(page);
   const summary = page.getByLabel('Summary', { exact: true });
@@ -290,7 +313,6 @@ test('"add that I led a team of five" marks what the person said, and adds it to
   const { page } = await launch({
     ALEX_OLLAMA_URL: models.url,
     ALEX_PRIVATE_PAGES: '1',
-    ALEX_VOICE_UI: '1',
   });
   const id = await reachReview(page);
   const before = await savedResume(page, id);
@@ -361,7 +383,6 @@ test('two edits that land before the review reloads are both kept, with or witho
   const { page } = await launch({
     ALEX_OLLAMA_URL: models.url,
     ALEX_PRIVATE_PAGES: '1',
-    ALEX_VOICE_UI: '1',
   });
   const id = await reachReview(page);
   const before = await savedResume(page, id);
@@ -435,7 +456,6 @@ test('acceptance: edit, undo, approve, edit the approved files, and undo by voic
   const { app, page, consoleErrors } = await launch({
     ALEX_OLLAMA_URL: models.url,
     ALEX_PRIVATE_PAGES: '1',
-    ALEX_VOICE_UI: '1',
   });
   const id = await reachReview(page);
   const before = await savedResume(page, id);

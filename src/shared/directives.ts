@@ -6,6 +6,11 @@ export type ScrollTarget = (typeof SCROLL_TARGETS)[number];
 
 /** What every directive carries: its own id, and what the user said, redacted, for the fill log. */
 const base = { id: z.string().min(1).max(100), said: z.string().max(2_000) };
+/**
+ * Where a value came from when it isn't the person's own words: `personal`, a saved detail code
+ * picked from Your details ("use my work phone", "fill in my contact info"). The fill log says so.
+ */
+const from = z.enum(['personal']).optional();
 
 /**
  * Something the user tells Alex while it fills a form, such as "use 555 0100 for the phone" or
@@ -13,12 +18,13 @@ const base = { id: z.string().min(1).max(100), said: z.string().max(2_000) };
  * types or chooses by itself. Code plans the page from it, and the guards check every action.
  */
 export const directiveSchema = z.discriminatedUnion('kind', [
-  /** A value for the field with this label, as the user gave it (source `user`). */
+  /** A value for the field with this label, as the user gave it (source `user`), or `from`. */
   z.strictObject({
     ...base,
     kind: z.literal('value'),
     label: z.string().min(1).max(500),
     value: z.string().max(10_000),
+    from,
   }),
   /** Leave the field with this label empty. */
   z.strictObject({ ...base, kind: z.literal('skip'), label: z.string().min(1).max(500) }),
@@ -57,6 +63,7 @@ export const heldDirectiveSchema = z.discriminatedUnion('kind', [
     kind: z.literal('value'),
     label: z.string().min(1).max(500),
     value: z.string().max(10_000),
+    from,
   }),
   z.strictObject({ id: base.id, kind: z.literal('skip'), label: z.string().min(1).max(500) }),
 ]);

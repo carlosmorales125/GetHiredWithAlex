@@ -1,14 +1,12 @@
 import { useEffect, useRef } from 'react';
 import { useAppearance } from '@/lib/appearance';
 import { play, speakSystem, type Playing } from './playback';
-import { useVoiceUiShown } from './voice-mode-button';
 
 /**
  * Plays Alex's spoken replies as main sends them, and tells main when each ended so Alex hears
  * requests again. Escape stops Alex speaking (and only that, the first time); Voice mode stays on.
  */
 export function useSpokenReplies(): void {
-  const shown = useVoiceUiShown();
   const { settings } = useAppearance();
   // The system voice chosen in Settings → Voice, read when a reply comes.
   const systemVoice = useRef<string | null>(null);
@@ -18,7 +16,6 @@ export function useSpokenReplies(): void {
   }, [chosen]);
 
   useEffect(() => {
-    if (!shown) return;
     const { voice } = window.api;
     let current: { id: string; playing: Playing } | null = null;
     const start = (id: string, begin: (ended: () => void) => Playing) => {
@@ -55,5 +52,5 @@ export function useSpokenReplies(): void {
       for (const off of unsubscribe) off();
       stop();
     };
-  }, [shown]);
+  }, []);
 }

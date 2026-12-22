@@ -40,8 +40,6 @@ export interface ModelDownloadsOptions {
   baseUrl?: string | undefined;
   /** Electron's `net.fetch` in the app (it follows the system's proxy). */
   fetch: (url: string, init: RequestInit) => Promise<Response>;
-  /** Whether the voice interface shows (`voice:uiShown`). Nothing downloads while it doesn't. */
-  shown: () => boolean;
   /** The interface's language. */
   language: () => LanguageCode;
   /** The `voice_downloads_paused` setting. */
@@ -140,6 +138,10 @@ export class ModelDownloads {
       if (row?.state === 'ready' && this.complete(model)) {
         return { ...base, state: 'ready' as const };
       }
+      // Waiting its turn behind another: on its way, never "missing" (unless downloads pause).
+      if (this.queue.includes(model.id) && !this.options.paused()) {
+        return { ...base, state: 'downloading' as const, received: this.onDisk(model) };
+      }
       if (row?.state === 'partial') {
         return {
           ...base,
@@ -152,9 +154,8 @@ export class ModelDownloads {
     });
   }
 
-  /** A model's folder, or null unless it is ready or bundled (and the voice interface shows). */
+  /** A model's folder, or null unless it is ready or bundled. */
   pathFor(id: VoiceModelId): string | null {
-    if (!this.options.shown()) return null;
     const model = this.model(id);
     if (!model) return null;
     if (model.bundled) return join(this.options.bundledDir, id);
@@ -166,7 +167,6 @@ export class ModelDownloads {
    * The user asking also ends a pause; the background waits for the user to resume.
    */
   async ensure(ids: readonly VoiceModelId[], { reason }: { reason: Reason }): Promise<void> {
-    if (!this.options.shown()) return;
     if (reason === 'background' && this.options.paused()) return;
     if (reason === 'user' && this.options.paused()) this.options.setPaused(false);
     for (const id of ids) {
@@ -180,7 +180,7 @@ export class ModelDownloads {
 
   /** The interface language's models, at start and when the language changes. */
   async startBackground(): Promise<void> {
-    if (!this.options.shown() || this.options.paused()) return;
+    if (this.options.paused()) return;
     const language = this.options.language();
     const ids = [sttModelFor(language), ttsModelFor(language)].filter(
       (id): id is VoiceModelId => id !== null,
@@ -190,7 +190,6 @@ export class ModelDownloads {
 
   /** Stops the download within one chunk; what came stays for `resume`. */
   async pause(): Promise<void> {
-    if (!this.options.shown()) return;
     this.options.setPaused(true);
     await this.stop();
     this.changed();
@@ -198,7 +197,6 @@ export class ModelDownloads {
 
   /** Goes on with what was paused or cut, from where it stopped. */
   async resume(): Promise<void> {
-    if (!this.options.shown()) return;
     this.options.setPaused(false);
     const partial = this.options.database.db
       .select()
@@ -220,7 +218,7 @@ export class ModelDownloads {
     this.problems.delete(id);
     this.changed();
     // A download the removal interrupted goes on with the rest of the queue.
-    if (this.queue.length > 0 && this.options.shown() && !this.options.paused()) {
+    if (this.queue.length > 0 && !this.options.paused()) {
       void this.run();
     }
   }
@@ -235,7 +233,6 @@ export class ModelDownloads {
   }
 
   markUsed(id: VoiceModelId): void {
-    if (!this.options.shown()) return;
     this.options.database.db
       .update(voiceModels)
       .set({ lastUsedAt: this.now() })
@@ -248,7 +245,6 @@ export class ModelDownloads {
    * bundled model, never a speech-to-text model (Whisper serves every language but English).
    */
   async sweep(now: number): Promise<void> {
-    if (!this.options.shown()) return;
     const language = this.options.language();
     for (const row of this.options.database.db.select().from(voiceModels).all()) {
       const model = this.model(row.id as VoiceModelId);
@@ -280,7 +276,7 @@ export class ModelDownloads {
 
   private async drain(): Promise<void> {
     for (;;) {
-      if (this.stopping || this.options.paused() || !this.options.shown()) return;
+      if (this.stopping || this.options.paused()) return;
       const id = this.queue.shift();
       if (!id) return;
       const model = this.model(id);

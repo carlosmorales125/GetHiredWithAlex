@@ -1,9 +1,9 @@
-import { useMutation } from '@tanstack/react-query';
+import { useMutation, useQuery } from '@tanstack/react-query';
 import { useId, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { ApplicationStatus, ApplicationSummary } from '@shared/application';
 import { createFormatters } from '@shared/format';
-import { periodTotals, toCsv, type PeriodTotal } from '@shared/history';
+import { periodStarts, periodTotals, toCsv, type PeriodTotal } from '@shared/history';
 import type { JobSummary } from '@shared/job';
 import { intlLocale } from '@shared/languages';
 import { Screen } from '@/components/screen';
@@ -52,7 +52,13 @@ function Totals({ applications }: { applications: ApplicationSummary[] }) {
   const format = createFormatters(language);
   // The time the screen opened: totals don't need to change while the user looks at them.
   const [now] = useState(() => Date.now());
-  const totals = periodTotals(applications, now, firstDayOf(intlLocale(language)));
+  const firstDay = firstDayOf(intlLocale(language));
+  const totals = periodTotals(applications, now, firstDay);
+  // Voice mode and Ask Alex belong to no application: their own line, once they cost anything.
+  const { data: voice } = useQuery({
+    queryKey: ['history:voiceSpend', now, firstDay],
+    queryFn: () => window.api.history.voiceSpend(periodStarts(now, firstDay)),
+  });
   const show = (key: 'week' | 'month', total: PeriodTotal) => (
     <div key={key} className="rounded-md border border-border p-4">
       <h3 className="font-semibold">{t(`totals.${key}`)}</h3>
@@ -63,6 +69,12 @@ function Totals({ applications }: { applications: ApplicationSummary[] }) {
         <dd className="text-end">{format.number(total.sent)}</dd>
         <dt>{t('totals.cost')}</dt>
         <dd className="text-end">{format.currency(total.cost, 'USD')}</dd>
+        {voice && voice.month > 0 && (
+          <>
+            <dt>{t('totals.voice')}</dt>
+            <dd className="text-end">{format.currency(voice[key], 'USD')}</dd>
+          </>
+        )}
       </dl>
     </div>
   );

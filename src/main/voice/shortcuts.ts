@@ -80,8 +80,6 @@ export interface VoiceShortcutsOptions {
   toggle: () => void;
   settings: () => Settings;
   platform: NodeJS.Platform;
-  /** Until V5, only test builds show voice; with it hidden nothing is registered. */
-  shown: () => boolean;
 }
 
 /**
@@ -90,11 +88,10 @@ export interface VoiceShortcutsOptions {
  * while Chrome is in front. A shortcut that can't be registered is refused before it is saved.
  */
 export function createVoiceShortcuts(options: VoiceShortcutsOptions) {
-  const { globalShortcut, toggle, settings, shown, platform } = options;
+  const { globalShortcut, toggle, settings, platform } = options;
   let registered: string | null = null;
 
-  const wanted = (next: Settings) =>
-    shown() && next.global_shortcut_enabled ? next.voice_shortcut : null;
+  const wanted = (next: Settings) => (next.global_shortcut_enabled ? next.voice_shortcut : null);
 
   /** Registers `accelerator` in place of the current one; false, with the old one kept, if taken. */
   const registerOnly = (accelerator: string | null): boolean => {

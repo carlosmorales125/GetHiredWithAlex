@@ -8,7 +8,8 @@
     "month": "本月",
     "added": "已开始",
     "sent": "已发送",
-    "cost": "费用"
+    "cost": "费用",
+    "voice": "语音模式和“问 Alex”"
   },
   "filter": "显示",
   "filters": {

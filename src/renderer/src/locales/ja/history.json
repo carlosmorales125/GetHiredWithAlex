@@ -8,7 +8,8 @@
     "month": "今月",
     "added": "開始",
     "sent": "送信済み",
-    "cost": "費用"
+    "cost": "費用",
+    "voice": "音声モードと「Alex に頼む」"
   },
   "filter": "表示",
   "filters": {

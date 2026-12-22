@@ -62,8 +62,6 @@ export function registerHandlers(
     apply: ApplyService;
     queue: QueueService;
     voice: VoiceModeService;
-    /** Whether anything of voice shows; see `voice:uiShown`. */
-    voiceUiShown: boolean;
     screenContext: ScreenContextStore;
     commands: CommandService;
     voiceModels: ModelDownloads;
@@ -201,27 +199,23 @@ export function registerHandlers(
   handle('updates:check', () => services.updates.check());
   handle('updates:install', () => services.updates.install());
   handle('voice:get', () => services.voice.get());
-  handle('voice:uiShown', () => services.voiceUiShown);
   handle('context:report', contextReportHandler(services.screenContext, services.isMainWindow));
-  handle(
-    'voice:set',
-    voiceSetHandler(services.voice, services.isMainWindow, services.voiceUiShown),
-  );
+  handle('voice:set', voiceSetHandler(services.voice, services.isMainWindow));
   handle('voice:micAccess', (_input, event) => {
-    if (!services.isMainWindow(event) || !services.voiceUiShown) throw new RpcError('forbidden');
+    if (!services.isMainWindow(event)) throw new RpcError('forbidden');
     return services.micAccess();
   });
   handle('voice:micStatus', ({ status }, event) => services.audio.micStatus(event.sender, status));
   handle('voice:getStatus', (_input, event) => {
-    if (!services.isMainWindow(event) || !services.voiceUiShown) throw new RpcError('forbidden');
+    if (!services.isMainWindow(event)) throw new RpcError('forbidden');
     return services.voiceSession.current();
   });
   handle('voice:speechModels', (_input, event) => {
-    if (!services.isMainWindow(event) || !services.voiceUiShown) throw new RpcError('forbidden');
+    if (!services.isMainWindow(event)) throw new RpcError('forbidden');
     return services.speechModels();
   });
   handle('voice:preview', async (_input, event) => {
-    if (!services.isMainWindow(event) || !services.voiceUiShown) throw new RpcError('forbidden');
+    if (!services.isMainWindow(event)) throw new RpcError('forbidden');
     // The reply waits until the speech is made (so a failure shows), not until it has played.
     if (!(await services.voiceSession.preview(services.previewText()))) {
       throw new RpcError('failed');
@@ -231,13 +225,10 @@ export function registerHandlers(
     if (!services.isMainWindow(event)) throw new RpcError('forbidden');
     services.voiceSession.stopSpeaking();
   });
-  const commands = commandHandlers(
-    services.commands,
-    services.isMainWindow,
-    () => services.voiceUiShown,
-  );
+  const commands = commandHandlers(services.commands, services.isMainWindow);
   handle('commands:send', commands.send);
   handle('commands:confirm', commands.confirm);
+  handle('commands:stopEdit', commands.stopEdit);
   handle('commands:list', commands.list);
   const voiceModels = voiceModelHandlers(services.voiceModels, services.isMainWindow);
   handle('voiceModels:list', voiceModels.list);
@@ -294,6 +285,7 @@ export function registerHandlers(
   handle('history:saveCsv', ({ text }) =>
     services.system.saveText(text, services.saveCsvWords()).catch(() => 'failed' as const),
   );
+  handle('history:voiceSpend', (since) => runs.voiceSpend(since));
   handle('applications:remove', (id) => applications.remove(id));
   handle('applications:documents', (id) => applications.documents(id));
   handle('applications:openFile', async ({ id, kind, format }) => {

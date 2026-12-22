@@ -46,7 +46,7 @@ const setup = (more: Partial<FillSetup> = {}): FillSetup => ({
 });
 
 let made = 0;
-const value = (label: string, text: string): Directive => ({
+const value = (label: string, text: string): Extract<Directive, { kind: 'value' }> => ({
   id: `d${++made}`,
   said: `use ${text} for ${label}`,
   kind: 'value',
@@ -144,6 +144,24 @@ describe('directives in the browser agent', () => {
     });
     expect(box.taken.every((id) => id === runId)).toBe(true);
     expect(finishedNodes()).toContain('take_directives');
+  });
+
+  it('logs a saved detail Alex was told to use (a work phone) as Your details, not the person’s words', async () => {
+    const { start, box, log, state } = run();
+    box.send({ ...value('Phone', '+1 404 555 0100'), from: 'personal' });
+    // One for a later page keeps where it came from too.
+    box.send({ ...value('Current Company', 'Northwind Logistics'), from: 'personal' });
+    await start();
+    expect(log.typed).toContainEqual({ ref: 'e4', text: '+1 404 555 0100' });
+    expect(review().fills.find(({ label }) => label === 'Phone')).toMatchObject({
+      value: '+1 404 555 0100',
+      source: 'personal',
+    });
+    expect(review().fills.find(({ label }) => label === 'Current Company')).toMatchObject({
+      source: 'personal',
+    });
+    // What the person said is still never kept.
+    expect(JSON.stringify(await state())).not.toContain('use +1 404');
   });
 
   it("tells main each page's fields for requests about them: labels, never values", async () => {

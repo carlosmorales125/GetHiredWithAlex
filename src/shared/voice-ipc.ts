@@ -45,6 +45,8 @@ export const commandEntrySchema = z.strictObject({
   readBack: replySchema.nullable(),
   reply: replySchema.nullable(),
   result: commandResultSchema.nullable(),
+  /** The request started an edit run that is waiting or running: the panel offers Stop. */
+  editing: z.boolean().optional(),
   /** When it was asked (ms since the epoch). */
   at: z.number(),
 });
@@ -106,11 +108,6 @@ const speechIdSchema = z.uuid();
 /** Voice requests. Spread into `ipcContract`. */
 export const voiceIpc = {
   'voice:get': { input: z.void(), output: voiceModeStateSchema },
-  /**
-   * Whether anything of voice shows (the Ask Alex button and panel). False until V5, except in
-   * test builds started with ALEX_VOICE_UI=1.
-   */
-  'voice:uiShown': { input: z.void(), output: z.boolean() },
   /** What the main window shows; reports from other windows are ignored. */
   'context:report': { input: screenContextSchema, output: z.void() },
   /** Only the user's own click, shortcut or setting calls this. */
@@ -127,6 +124,8 @@ export const voiceIpc = {
   },
   /** This session's requests, oldest first. */
   'commands:list': { input: z.void(), output: commandHistorySchema },
+  /** The panel's Stop for an edit a request started (`cancel_edit`); false when it is over. */
+  'commands:stopEdit': { input: z.strictObject({ runId: z.uuid() }), output: z.boolean() },
   /** Speech models and their state. Downloads happen only while the voice interface shows. */
   'voiceModels:list': { input: z.void(), output: voiceModelListSchema },
   'voiceModels:download': {

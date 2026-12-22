@@ -73,7 +73,7 @@ function fixtureSamples(): number[] {
 }
 
 test('opens the microphone only while Voice mode is on', async ({ launch }) => {
-  const alex = await launch({ ALEX_VOICE_UI: '1' }, fakeMic);
+  const alex = await launch({}, fakeMic);
   const { page } = alex;
   const audio = await tryAudio(page);
   test.skip(
@@ -103,38 +103,22 @@ test('opens the microphone only while Voice mode is on', async ({ launch }) => {
   expect(alex.consoleErrors).toEqual([]);
 });
 
-test('never opens the microphone while the voice interface is hidden', async ({ launch }) => {
+test('never opens the microphone at start: Voice mode is off until the user turns it on', async ({
+  launch,
+}) => {
   const alex = await launch({}, fakeMic);
   const { page } = alex;
   const frames = await countFrames(alex);
-  // Main refuses to turn it on at all.
-  const refused = await page.evaluate(() =>
-    window.api.voice.set(true).then(
-      () => 'on',
-      (error: Error) => error.message,
-    ),
-  );
-  expect(refused).toContain('forbidden');
   await page.waitForTimeout(1_000);
+  expect((await page.evaluate(() => window.api.voice.get())).on).toBe(false);
   expect(await liveTracks(page)).toBe(0);
   expect(await frames()).toBe(0);
-  // Not even when the page asks itself.
-  const asked = await page.evaluate(() =>
-    navigator.mediaDevices.getUserMedia({ audio: true }).then(
-      (stream) => {
-        stream.getTracks().forEach((track) => track.stop());
-        return 'granted';
-      },
-      (error: Error) => error.name,
-    ),
-  );
-  expect(asked).toBe('NotAllowedError');
 });
 
 test('a job page never gets the microphone', async ({ launch }) => {
   const site = await startJobSite();
   try {
-    const alex = await launch({ ALEX_VOICE_UI: '1', ALEX_PRIVATE_PAGES: '1' }, fakeMic);
+    const alex = await launch({ ALEX_PRIVATE_PAGES: '1' }, fakeMic);
     await alex.page.evaluate(() => window.api.voice.set(true));
     const result = await alex.app.evaluate(
       (_, url) => globalThis.alexTest.hostServices['page:read']({ url }),
@@ -149,7 +133,7 @@ test('a job page never gets the microphone', async ({ launch }) => {
 test('the capture worklet loads under the security policy and sends 100 ms batches', async ({
   launch,
 }) => {
-  const { page, consoleErrors } = await launch({ ALEX_VOICE_UI: '1' });
+  const { page, consoleErrors } = await launch();
   const file = readdirSync(join(root, 'out/renderer/assets')).find((name) =>
     name.startsWith('capture.worklet'),
   );
@@ -173,7 +157,7 @@ test('the capture worklet loads under the security policy and sends 100 ms batch
 });
 
 test("audio fed in test builds takes the microphone's path to the worker", async ({ launch }) => {
-  const alex = await launch({ ALEX_VOICE_UI: '1' });
+  const alex = await launch();
   const frames = await countFrames(alex, { sound: true });
   const samples = fixtureSamples();
   const feed = (input: number[]) =>

@@ -14,7 +14,7 @@ test.afterEach(async () => {
   await openRouter.close();
 });
 
-const voiceUi = () => ({ ALEX_VOICE_UI: '1', ALEX_OPENROUTER_URL: openRouter.url });
+const openRouterEnv = () => ({ ALEX_OPENROUTER_URL: openRouter.url });
 
 const openSettings = async (page: Page) => {
   await page
@@ -38,18 +38,18 @@ const expectSaved = <K extends keyof Settings>(page: Page, key: K, value: Settin
 /** Words that would give a voice (or Alex) a gender (V-8). */
 const GENDERED = /\b(male|female|man|woman|men|women|girl|boy|gentleman|lady)\b/i;
 
-test('Voice settings are hidden without the voice interface', async ({ launch }) => {
-  const { page } = await launch({ ALEX_OPENROUTER_URL: openRouter.url });
-  await openSettings(page);
-  await expect(page.getByRole('heading', { level: 2 }).first()).toBeVisible();
-  await expect(section(page)).toHaveCount(0);
-  await expect(page.getByRole('link', { name: 'Voice', exact: true })).toHaveCount(0);
-  // Nothing asked OpenRouter for speech models.
+test('Voice settings show for everyone', async ({ launch }) => {
+  const { page } = await launch(openRouterEnv());
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  // Nothing asked OpenRouter for speech models before Settings opened.
   expect(openRouter.requests.filter((request) => request.includes('/models'))).toEqual([]);
+  await openSettings(page);
+  await expect(page.getByRole('link', { name: 'Voice', exact: true })).toBeVisible();
+  await expect(section(page)).toBeVisible();
 });
 
 test('each Voice setting saves', async ({ launch }) => {
-  const { page, consoleErrors } = await launch(voiceUi());
+  const { page, consoleErrors } = await launch(openRouterEnv());
   await openSettings(page);
   await page.getByRole('link', { name: 'Voice', exact: true }).click();
   const voice = section(page);
@@ -116,7 +116,7 @@ test('each Voice setting saves', async ({ launch }) => {
   await voice.getByRole('radio', { name: 'This computer', exact: true }).check();
   await expectSaved(page, 'tts_engine', 'local');
   await expect(voice.getByLabel('Voice', { exact: true }).locator('option')).toHaveText([
-    'Voice 1',
+    'Voice 1 (chosen by Alex)',
   ]);
   await voice.getByRole('button', { name: 'Preview' }).click();
   await expect(page.getByRole('dialog')).toHaveCount(0);
@@ -127,7 +127,7 @@ test('each Voice setting saves', async ({ launch }) => {
 test('OpenRouter hears only after a yes, and voices are numbered, never gendered', async ({
   launch,
 }) => {
-  const { page } = await launch(voiceUi());
+  const { page } = await launch(openRouterEnv());
   await openSettings(page);
   const voice = section(page);
   const hearing = voice.getByRole('group', { name: 'Where your speech is turned into text' });
@@ -167,7 +167,7 @@ test('OpenRouter hears only after a yes, and voices are numbered, never gendered
   await expectSaved(page, 'tts_model', 'stepfun/stepaudio-3-tts');
   const picker = voice.getByLabel('Voice', { exact: true });
   const labels = await picker.locator('option').allTextContents();
-  expect(labels).toEqual(['Voice 1', 'Voice 2', 'Voice 3', 'Voice 4']);
+  expect(labels).toEqual(['Voice 1 (chosen by Alex)', 'Voice 2', 'Voice 3', 'Voice 4']);
   expect(labels.filter((label) => GENDERED.test(label))).toEqual([]);
   expect(GENDERED.test(await voice.innerText())).toBe(false);
   await picker.selectOption('Voice 2');
@@ -186,7 +186,7 @@ test('"Remove downloaded voice models" keeps only the bundled ones', async ({ la
   const models = await startVoiceModelsServer();
   test.skip(!models.has('tts-piper-es'), 'Needs `pnpm voice:fetch --all`.');
   try {
-    const { page } = await launch({ ...voiceUi(), ALEX_TEST_VOICE_MODELS_URL: models.url });
+    const { page } = await launch({ ...openRouterEnv(), ALEX_TEST_VOICE_MODELS_URL: models.url });
     await openSettings(page);
     const voice = section(page);
     const spanish = voice.getByTestId('voice-model').filter({ hasText: "Alex's voice: Spanish" });
@@ -218,7 +218,7 @@ test('"Pause downloads" saves, and a model downloads and deletes on its own', as
   const models = await startVoiceModelsServer();
   test.skip(!models.has('tts-piper-es'), 'Needs `pnpm voice:fetch --all`.');
   try {
-    const { page } = await launch({ ...voiceUi(), ALEX_TEST_VOICE_MODELS_URL: models.url });
+    const { page } = await launch({ ...openRouterEnv(), ALEX_TEST_VOICE_MODELS_URL: models.url });
     await openSettings(page);
     const voice = section(page);
     const pause = voice.getByRole('button', { name: 'Pause downloads' });
@@ -260,7 +260,7 @@ test('"Pause downloads" saves, and a model downloads and deletes on its own', as
 test('the microphone test opens the microphone for a moment and sends nothing', async ({
   launch,
 }) => {
-  const { app, page } = await launch(voiceUi(), [
+  const { app, page } = await launch(openRouterEnv(), [
     '--use-fake-device-for-media-stream',
     `--use-file-for-fake-audio-capture=${join(root, 'tests/fixtures/voice/pause-the-queue.wav')}`,
   ]);
@@ -308,7 +308,10 @@ test('Voice settings pass axe in light, dark and right to left, and fit at 200% 
   launch,
 }) => {
   for (const rtl of [false, true]) {
-    const { app, page } = await launch({ ...voiceUi(), ...(rtl && { ALEX_PSEUDO_RTL: '1' }) });
+    const { app, page } = await launch({
+      ...openRouterEnv(),
+      ...(rtl && { ALEX_PSEUDO_RTL: '1' }),
+    });
     // Every part shows: OpenRouter for both, hold to talk.
     await page.evaluate(() =>
       window.api.settings.set({

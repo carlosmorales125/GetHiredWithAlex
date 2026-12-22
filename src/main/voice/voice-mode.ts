@@ -44,17 +44,13 @@ export class VoiceModeService {
   }
 }
 
-/**
- * `voice:set`: only the main window's own button, and only while the voice interface shows, since
- * with it hidden nothing would show that Voice mode is on (rule V-7).
- */
+/** `voice:set`: only the main window's own button. */
 export function voiceSetHandler<Event>(
   voice: Pick<VoiceModeService, 'set'>,
   isMainWindow: (event: Event) => boolean,
-  shown: boolean,
 ) {
   return ({ on }: { on: boolean }, event: Event): VoiceModeState => {
-    if (!isMainWindow(event) || !shown) throw new RpcError('forbidden');
+    if (!isMainWindow(event)) throw new RpcError('forbidden');
     return voice.set(on, 'user');
   };
 }

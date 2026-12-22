@@ -30,7 +30,6 @@ test.afterEach(() => server.close());
 
 const env = (extra: Record<string, string> = {}) => ({
   ALEX_OLLAMA_URL: server.url,
-  ALEX_VOICE_UI: '1',
   ...extra,
 });
 
@@ -51,11 +50,15 @@ async function ask(panel: Locator, text: string): Promise<void> {
   await expect(box).toHaveValue('');
 }
 
-test('without the switch, nothing of the panel is there', async ({ launch }) => {
+test('voice shows for everyone, and Voice mode is off at start', async ({ launch }) => {
   const { page } = await launch({ ALEX_OLLAMA_URL: server.url });
-  expect(await page.evaluate(() => window.api.voice.uiShown())).toBe(false);
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Ask Alex' })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Ask Alex' })).toBeVisible();
+  await expect(page.getByRole('button', { name: /^Voice mode/ })).toHaveAttribute(
+    'aria-pressed',
+    'false',
+  );
+  expect((await page.evaluate(() => window.api.voice.get())).on).toBe(false);
   await expect(page.getByRole('complementary')).toHaveCount(0);
 });
 

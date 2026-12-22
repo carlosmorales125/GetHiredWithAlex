@@ -16,7 +16,9 @@
     "no": "لأ",
     "examples": "أقدر أقول إيه؟",
     "sendError": "Alex ماقدرش يستلم الطلب ده. جرّب تاني.",
-    "youSaid": "اللي قلته"
+    "youSaid": "اللي قلته",
+    "stopEdit": "وقّف التغيير ده",
+    "freeLeft": "{count, plural, zero {مفيش ولا طلب مجاني لـ OpenRouter فاضل النهارده.} one {فاضل طلب مجاني واحد لـ OpenRouter النهارده.} two {فاضل طلبين مجانيين لـ OpenRouter النهارده.} few {فاضل # طلبات مجانية لـ OpenRouter النهارده.} many {فاضل # طلب مجاني لـ OpenRouter النهارده.} other {فاضل # طلب مجاني لـ OpenRouter النهارده.}}"
   },
   "examples": {
     "anywhere": {
@@ -108,7 +110,9 @@
       "field": "أنهي خانة في الفورم؟",
       "whichField": "أنهي خانة: {options}؟",
       "other": "محتاج معلومات أكتر شوية. ممكن توضّح؟",
-      "whichForm": "أنهي نموذج: {options}؟ افتح الطلب ده، وبعدين اطلب تاني."
+      "whichForm": "أنهي نموذج: {options}؟ افتح الطلب ده، وبعدين اطلب تاني.",
+      "openForm": "Alex بيملا أكتر من فورم لـ {company}. افتح الطلب اللي تقصده، وبعدين اطلب تاني.",
+      "openForms": "Alex بيملا أكتر من فورم. افتح الطلب اللي تقصده، وبعدين اطلب تاني."
     },
     "already": {
       "paused": "الطابور واقف مؤقتًا أصلًا.",
@@ -232,7 +236,8 @@
       "options": "«{field}» {need, select, required {إجباري} other {اختياري}}. محتاج {fieldKind, select, select {اختيار من قايمة} radio {اختيار واحد من كذا اختيار} checkbox {مربع علامة} file {ملف ترفعه} date {تاريخ} number {رقم} email {عنوان إيميل} tel {رقم تليفون} url {لينك} textarea {إجابة مكتوبة أطول} other {إجابة مكتوبة قصيرة}}. الاختيارات: {options}."
     },
     "editedUpload": "تمام، خلصت. اللي Alex غيّره: {changes}. الفورم لسه فيه الملف القديم في «{field}». قول «ارفع الملف الجديد» عشان يتبدل.",
-    "editedUploadEarlier": "تمام، خلصت. اللي Alex غيّره: {changes}. الصفحة {page, number} من الفورم لسه فيها الملف القديم في «{field}». مينفعش الرجوع للصفحة دي من هنا، فبدّل الملف فيها بنفسك قبل ما تبعت."
+    "editedUploadEarlier": "تمام، خلصت. اللي Alex غيّره: {changes}. الصفحة {page, number} من الفورم لسه فيها الملف القديم في «{field}». مينفعش الرجوع للصفحة دي من هنا، فبدّل الملف فيها بنفسك قبل ما تبعت.",
+    "onForm": "في فورم {company}: {reply}"
   },
   "placeholder": {
     "dictated": "(اللي اتكتب)",
@@ -241,6 +246,7 @@
   },
   "settings": {
     "voiceN": "الصوت {n, number}",
+    "voiceDefault": "الصوت {n, number} (Alex بيختاره)",
     "title": "الصوت",
     "description": "اتكلم مع Alex واسمع الردود. Alex مش بيسمع غير والوضع الصوتي شغّال.",
     "modeHeading": "الوضع الصوتي",

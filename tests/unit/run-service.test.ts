@@ -1,7 +1,7 @@
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { HarnessEvent, Targets } from '@shared/harness';
 import { openDatabase, type AlexDatabase } from '../../src/main/db';
 import { RunService } from '../../src/main/services/run-service';
@@ -208,6 +208,25 @@ describe('RunService', () => {
     );
     // The run still shows what it cost while it lasts.
     expect(service.list()).toMatchObject([{ id: 'edit-run', spent: { requests: 1, cost: 0.5 } }]);
+  });
+
+  it('adds up what voice requests cost since a time, apart from applications', () => {
+    const usage = {
+      provider: 'openrouter',
+      model: 'a/b',
+      promptVersion: 'interpret-command.v8',
+      inputTokens: 1,
+      outputTokens: 1,
+    };
+    const now = vi.spyOn(Date, 'now');
+    now.mockReturnValue(1_000);
+    says('harness:usage', { ...usage, runId: 'old-command', task: 'voice', cost: 0.25 });
+    now.mockReturnValue(5_000);
+    says('harness:usage', { ...usage, runId: 'command', task: 'voice', cost: 0.5 });
+    says('harness:usage', { ...usage, runId: 'command-2', task: 'voice', cost: null });
+    says('harness:usage', { ...usage, runId: 'application', task: 'resume', cost: 2 });
+    now.mockRestore();
+    expect(service.voiceSpend({ week: 2_000, month: 0 })).toEqual({ week: 0.5, month: 0.75 });
   });
 
   it('remembers the spending of a run across a restart', async () => {

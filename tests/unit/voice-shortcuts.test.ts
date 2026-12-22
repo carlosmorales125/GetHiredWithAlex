@@ -23,7 +23,6 @@ function fakeGlobalShortcut(taken: string[] = []) {
 function setup(
   options: {
     taken?: string[];
-    shown?: boolean;
     settings?: Partial<Settings>;
     platform?: NodeJS.Platform;
   } = {},
@@ -36,7 +35,6 @@ function setup(
     toggle,
     settings: () => settings,
     platform: options.platform ?? 'darwin',
-    shown: () => options.shown ?? true,
   });
   const change = (patch: Partial<Settings>) => {
     const next = { ...settings, ...patch };
@@ -107,15 +105,6 @@ describe('voice shortcuts', () => {
     expect(pc.change({ voice_shortcut: 'Command+C' })).toBe(true);
   });
 
-  it('registers nothing while the voice interface is hidden', () => {
-    const { globalShortcut, shortcuts } = setup({
-      shown: false,
-      settings: { global_shortcut_enabled: true },
-    });
-    shortcuts.apply();
-    expect(globalShortcut.register).not.toHaveBeenCalled();
-  });
-
   it('lets go of the global shortcut on dispose', () => {
     const { globalShortcut, shortcuts } = setup({ settings: { global_shortcut_enabled: true } });
     shortcuts.apply();
@@ -174,15 +163,13 @@ describe('toggleVoiceMode', () => {
 });
 
 describe('voice:set', () => {
-  it('takes only the main window, and only while the voice interface shows', () => {
+  it('takes only the main window', () => {
     const voice = new VoiceModeService();
     const main = { id: 1 };
-    const handler = voiceSetHandler(voice, (event: { id: number }) => event === main, true);
+    const handler = voiceSetHandler(voice, (event: { id: number }) => event === main);
     expect(() => handler({ on: true }, { id: 2 })).toThrow('forbidden');
     expect(voice.get().on).toBe(false);
     expect(handler({ on: true }, main).on).toBe(true);
-    const hidden = voiceSetHandler(voice, (event: { id: number }) => event === main, false);
-    expect(() => hidden({ on: false }, main)).toThrow('forbidden');
   });
 });
 

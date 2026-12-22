@@ -5,8 +5,6 @@ interface Options<Sender> {
   /** The main window's page; nothing else may speak for the person. */
   isMainWindow: (sender: Sender | null) => boolean;
   voice: Pick<VoiceModeService, 'get' | 'turnOff' | 'onChange'>;
-  /** Until V5, only test builds show voice; with it hidden no audio goes anywhere. */
-  voiceUiShown: () => boolean;
   /** `listen_mode: 'hold_to_talk'`: frames go on only while the person holds the key or button. */
   holdToTalk?: () => boolean;
   /** Sends the frames on to the harness worker. */
@@ -35,7 +33,6 @@ const NO_MICROPHONE = new Set<MicStatus>(['denied', 'restricted', 'no_device', '
 export function createAudioRelay<Sender>({
   isMainWindow,
   voice,
-  voiceUiShown,
   holdToTalk = () => false,
   emit,
   onMicStatus,
@@ -57,7 +54,7 @@ export function createAudioRelay<Sender>({
       window.once('closed', release);
     },
     relayFrames(sender: Sender | null, samples: Float32Array<ArrayBuffer>): void {
-      if (!isMainWindow(sender) || !voiceUiShown() || !voice.get().on) return;
+      if (!isMainWindow(sender) || !voice.get().on) return;
       if (holdToTalk() && !held) return;
       emit('voice:frames', { samples });
     },

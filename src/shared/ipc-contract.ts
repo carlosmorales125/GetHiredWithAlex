@@ -371,6 +371,11 @@ export const ipcContract = {
     input: z.object({ text: z.string().max(10_000_000) }),
     output: z.enum(['saved', 'canceled', 'failed']),
   },
+  /** What voice and Ask Alex requests cost since the starts of this week and this month (ms). */
+  'history:voiceSpend': {
+    input: z.strictObject({ week: z.number().int().min(0), month: z.number().int().min(0) }),
+    output: z.strictObject({ week: z.number().min(0), month: z.number().min(0) }),
+  },
   'applications:setNotes': {
     input: z.object({ id: applicationIdSchema, notes: z.string().max(NOTES_MAX) }),
     output: z.void(),

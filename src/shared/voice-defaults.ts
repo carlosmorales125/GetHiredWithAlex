@@ -49,7 +49,16 @@ export const DEFAULT_VOICE: Readonly<Record<LanguageCode, DefaultVoice | null>> 
   te: null,
 };
 
-/** The label of the voice at `index` (from 0): "Voice 1", "Voice 2"… */
-export function voiceLabel(index: number): { key: 'voice:settings.voiceN'; values: { n: number } } {
-  return { key: 'voice:settings.voiceN', values: { n: index + 1 } };
+/**
+ * The label of the voice at `index` (from 0): "Voice 1 (chosen by Alex)", "Voice 2"… The first is
+ * the one Alex speaks with when none was picked, in every engine (`voice-session.ts`, `playback.ts`).
+ */
+export function voiceLabel(index: number): {
+  key: 'voice:settings.voiceDefault' | 'voice:settings.voiceN';
+  values: { n: number };
+} {
+  return {
+    key: index === 0 ? 'voice:settings.voiceDefault' : 'voice:settings.voiceN',
+    values: { n: index + 1 },
+  };
 }

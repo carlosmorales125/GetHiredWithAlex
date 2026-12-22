@@ -59,7 +59,7 @@ async function openPill(app: ElectronApplication, page: Page): Promise<Page> {
 test('Voice mode on shows the pill, the tray icon and "(listening)"; the pill turns it off', async ({
   launch,
 }) => {
-  const { app, page, consoleErrors } = await launch({ ALEX_VOICE_UI: '1' });
+  const { app, page, consoleErrors } = await launch();
   await page.evaluate(() => window.api.settings.set({ voice_notice_seen: true }));
   expect((await tray(app)).icon).not.toBe('tray-listening.png');
   expect(await mainTitle(app)).not.toContain('(listening)');
@@ -107,7 +107,7 @@ test('Voice mode on shows the pill, the tray icon and "(listening)"; the pill tu
 test('the shortcut toggles Voice mode, and asks first before the notice was read', async ({
   launch,
 }) => {
-  const { app, page } = await launch({ ALEX_VOICE_UI: '1' });
+  const { app, page } = await launch();
   // Not read yet: Alex comes to the front with the notice; Voice mode stays off.
   expect(await pressShortcut(app)).toBe('CommandOrControl+Shift+V');
   const notice = page.getByRole('dialog', { name: 'Before you turn on Voice mode' });
@@ -146,7 +146,6 @@ test('the shortcut toggles Voice mode, and asks first before the notice was read
 test('the pill passes axe in light, dark and right to left', async ({ launch }) => {
   for (const rtl of [false, true]) {
     const { app, page } = await launch({
-      ALEX_VOICE_UI: '1',
       ...(rtl && { ALEX_PSEUDO_RTL: '1' }),
     });
     await page.evaluate(() => window.api.settings.set({ voice_notice_seen: true }));
@@ -170,19 +169,23 @@ test('the pill passes axe in light, dark and right to left', async ({ launch }) 
   }
 });
 
-test('without the voice interface nothing shows, even with the shortcut', async ({ launch }) => {
+test('at start Voice mode is off: the menu item unchecked, no pill, no listening icon', async ({
+  launch,
+}) => {
   const { app, page } = await launch();
   await page.evaluate(() => window.api.settings.set({ voice_notice_seen: true }));
   expect(
-    await app.evaluate(({ Menu }) => Menu.getApplicationMenu()!.getMenuItemById('voice-mode')),
-  ).toBeNull();
+    await app.evaluate(
+      ({ Menu }) => Menu.getApplicationMenu()!.getMenuItemById('voice-mode')?.checked,
+    ),
+  ).toBe(false);
   expect((await tray(app)).icon).not.toBe('tray-listening.png');
   expect(app.windows()).toHaveLength(1);
 });
 
 test('the shortcut with the window closed opens it first, then turns on', async ({ launch }) => {
   test.skip(process.platform !== 'darwin', 'Only macOS keeps Alex running with no window');
-  const { app, page } = await launch({ ALEX_VOICE_UI: '1' });
+  const { app, page } = await launch();
   await page.evaluate(() => window.api.settings.set({ voice_notice_seen: true }));
   await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0]!.close());
   await expect

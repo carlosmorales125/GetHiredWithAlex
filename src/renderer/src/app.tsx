@@ -6,7 +6,7 @@ import { JobNews } from '@/components/jobs/news';
 import { ResumeNews } from '@/components/resumes/news';
 import { AlexPanel, AskAlexButton } from '@/features/voice/alex-panel';
 import { onPanelRequest } from '@/features/voice/panel-requests';
-import { useVoiceUiShown, VoiceModeButton } from '@/features/voice/voice-mode-button';
+import { VoiceModeButton } from '@/features/voice/voice-mode-button';
 import { ListeningBar } from '@/features/voice/listening-bar';
 import { listenForReviewRequests } from '@/features/voice/review-requests';
 import { useVoiceMode } from '@/features/voice/use-voice-mode';
@@ -74,13 +74,12 @@ export function App() {
   useAnswerUpdates();
   useJobUpdates();
   useApplicationUpdates();
-  // Open exactly while Voice mode is on and the voice interface shows.
+  // Open exactly while Voice mode is on.
   useMicrophone();
-  // Alex's spoken replies, while the voice interface shows.
+  // Alex's spoken replies.
   useSpokenReplies();
 
   const navigate = useCallback((next: Place) => setPlace({ ...next, navigated: true }), []);
-  const voiceUi = useVoiceUiShown();
   const voiceOn = useVoiceMode().on;
   const [asking, setAsking] = useState(false);
   const askButton = useRef<HTMLButtonElement>(null);
@@ -171,7 +170,7 @@ export function App() {
             </nav>
           )}
           {/* At the logical end of the bar. Shown while on, wherever the person is (rule V-7). */}
-          {(!inSetup || voiceOn) && voiceUi && (
+          {(!inSetup || voiceOn) && (
             <div className="ms-auto flex flex-wrap items-center gap-3 self-center">
               {!inSetup && (
                 <AskAlexButton
@@ -187,7 +186,7 @@ export function App() {
         {/* Under the top bar on every screen while Voice mode is on. */}
         <ListeningBar panelOpen={!inSetup && asking} />
         {/* The screen and the Alex panel read the same screen context. */}
-        <ScreenContextProvider screen={place.screen}>
+        <ScreenContextProvider screen={place.screen} active={!inSetup}>
           <div className="flex flex-col gap-6 lg:flex-row lg:items-start">
             <main
               id="content"
@@ -234,7 +233,7 @@ export function App() {
                 )}
               </ScreenBoundary>
             </main>
-            {!inSetup && voiceUi && asking && <AlexPanel onClose={closePanel} />}
+            {!inSetup && asking && <AlexPanel onClose={closePanel} />}
           </div>
         </ScreenContextProvider>
         {!inSetup && (

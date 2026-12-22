@@ -24,7 +24,7 @@ test('with local engines and bundled models, speaking sends nothing off this com
   launch,
 }) => {
   test.setTimeout(90_000);
-  const { app, page, consoleErrors } = await launch({ ALEX_VOICE_UI: '1' });
+  const { app, page, consoleErrors } = await launch();
   const settings = await page.evaluate(() => window.api.settings.get());
   expect(settings.settings).toMatchObject({ stt_engine: 'local', tts_engine: 'local' });
 

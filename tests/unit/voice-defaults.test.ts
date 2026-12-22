@@ -31,8 +31,9 @@ describe('DEFAULT_VOICE', () => {
 });
 
 describe('voiceLabel', () => {
-  it('numbers voices from 1, never by gender', () => {
-    expect(voiceLabel(0)).toEqual({ key: 'voice:settings.voiceN', values: { n: 1 } });
+  it('numbers voices from 1, never by gender, and names the one Alex speaks with unless asked', () => {
+    // The first is what Alex speaks with when no voice was picked.
+    expect(voiceLabel(0)).toEqual({ key: 'voice:settings.voiceDefault', values: { n: 1 } });
     expect(voiceLabel(4)).toEqual({ key: 'voice:settings.voiceN', values: { n: 5 } });
   });
 });

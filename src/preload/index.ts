@@ -136,6 +136,7 @@ const api = {
   },
   history: {
     saveCsv: (input: IpcInput<'history:saveCsv'>) => invoke('history:saveCsv', input),
+    voiceSpend: (input: IpcInput<'history:voiceSpend'>) => invoke('history:voiceSpend', input),
   },
   updates: {
     status: () => invoke('updates:status'),
@@ -145,7 +146,6 @@ const api = {
   },
   voice: {
     get: () => invoke('voice:get'),
-    uiShown: () => invoke('voice:uiShown'),
     set: (on: boolean) => invoke('voice:set', { on }),
     onChanged: subscribe('voice:changed'),
     reportContext: (input: IpcInput<'context:report'>) => invoke('context:report', input),
@@ -189,6 +189,7 @@ const api = {
   commands: {
     send: (text: string) => invoke('commands:send', { text }),
     confirm: (input: IpcInput<'commands:confirm'>) => invoke('commands:confirm', input),
+    stopEdit: (runId: string) => invoke('commands:stopEdit', { runId }),
     list: () => invoke('commands:list'),
     onChanged: subscribe('commands:changed'),
   },

@@ -9,7 +9,6 @@ import {
   openMicrophone,
   type Microphone,
 } from './microphone';
-import { useVoiceUiShown } from './voice-mode-button';
 import { useVoiceMode } from './use-voice-mode';
 
 /** The microphone's level, for the listening bar (Task 7). */
@@ -21,16 +20,14 @@ export function onMicLevel(listener: LevelListener): () => void {
 }
 
 /**
- * Keeps the microphone open exactly while Voice mode is on and the voice interface shows, and
- * closed otherwise (rule V-6). Frames go to main, which drops them unless Voice mode is on.
+ * Keeps the microphone open exactly while Voice mode is on, and closed otherwise (rule V-6). Frames go to main, which drops them unless Voice mode is on.
  */
 export function useMicrophone(): void {
   const { on } = useVoiceMode();
-  const shown = useVoiceUiShown();
   const deviceId = useAppearance().settings.mic_device_id;
 
   useEffect(() => {
-    if (!on || !shown) return;
+    if (!on) return;
     let stopped = false;
     let mic: Microphone | null = null;
     const report = (status: Parameters<typeof window.api.voice.micStatus>[0]) => {
@@ -77,5 +74,5 @@ export function useMicrophone(): void {
       stopped = true;
       mic?.close();
     };
-  }, [on, shown, deviceId]);
+  }, [on, deviceId]);
 }

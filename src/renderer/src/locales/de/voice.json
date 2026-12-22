@@ -16,7 +16,9 @@
     "no": "Nein",
     "examples": "Was kann ich sagen?",
     "sendError": "Alex konnte diese Anfrage nicht annehmen. Versuchen Sie es erneut.",
-    "youSaid": "Sie sagten"
+    "youSaid": "Sie sagten",
+    "stopEdit": "Diese Änderung stoppen",
+    "freeLeft": "{count, plural, one {Heute noch # kostenlose Anfrage an OpenRouter übrig.} other {Heute noch # kostenlose Anfragen an OpenRouter übrig.}}"
   },
   "examples": {
     "anywhere": {
@@ -108,7 +110,9 @@
       "field": "Welches Feld im Formular?",
       "whichField": "Welches Feld: {options}?",
       "other": "Dafür brauche ich etwas mehr. Können Sie mehr sagen?",
-      "whichForm": "Welches Formular: {options}? Öffnen Sie diese Bewerbung und fragen Sie dann noch einmal."
+      "whichForm": "Welches Formular: {options}? Öffnen Sie diese Bewerbung und fragen Sie dann noch einmal.",
+      "openForm": "Alex füllt mehr als ein Formular für {company} aus. Öffnen Sie die Bewerbung, die Sie meinen, und fragen Sie dann noch einmal.",
+      "openForms": "Alex füllt mehr als ein Formular aus. Öffnen Sie die Bewerbung, die Sie meinen, und fragen Sie dann noch einmal."
     },
     "already": {
       "paused": "Die Warteschlange ist schon pausiert.",
@@ -232,7 +236,8 @@
       "options": "„{field}“ ist {need, select, required {Pflicht} other {freiwillig}}. Erwartet wird {fieldKind, select, select {eine Auswahl aus einer Liste} radio {eine von mehreren Optionen} checkbox {ein Kontrollkästchen} file {eine Datei zum Hochladen} date {ein Datum} number {eine Zahl} email {eine E-Mail-Adresse} tel {eine Telefonnummer} url {ein Link} textarea {eine längere schriftliche Antwort} other {eine kurze schriftliche Antwort}}. Zur Auswahl: {options}."
     },
     "editedUpload": "Erledigt. Alex hat geändert: {changes}. Im Formular steckt noch die alte Datei in „{field}“. Sagen Sie „lade die neue Datei hoch“, um sie zu ersetzen.",
-    "editedUploadEarlier": "Erledigt. Alex hat geändert: {changes}. Auf Seite {page, number} des Formulars steckt noch die alte Datei in „{field}“. Alex kann nicht dorthin zurück; ersetzen Sie die Datei auf dieser Seite selbst, bevor Sie absenden."
+    "editedUploadEarlier": "Erledigt. Alex hat geändert: {changes}. Auf Seite {page, number} des Formulars steckt noch die alte Datei in „{field}“. Alex kann nicht dorthin zurück; ersetzen Sie die Datei auf dieser Seite selbst, bevor Sie absenden.",
+    "onForm": "Im Formular von {company}: {reply}"
   },
   "placeholder": {
     "dictated": "(was Sie eingegeben haben)",
@@ -241,6 +246,7 @@
   },
   "settings": {
     "voiceN": "Stimme {n, number}",
+    "voiceDefault": "Stimme {n, number} (von Alex gewählt)",
     "title": "Stimme",
     "description": "Sprechen Sie mit Alex und hören Sie die Antworten. Alex hört nur zu, solange der Sprachmodus an ist.",
     "modeHeading": "Sprachmodus",

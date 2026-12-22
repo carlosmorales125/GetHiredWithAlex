@@ -12,7 +12,7 @@ import { createServer, type Server, type ServerResponse } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { openDatabase, type AlexDatabase } from '../../src/main/db';
 import { voiceModels } from '../../src/main/db/schema';
 import {
@@ -78,6 +78,8 @@ const MODELS: VoiceModel[] = [
 type Mode = 'ok' | 'wrong' | 'cut' | 'slow' | 'ignoreRange';
 let mode: Mode;
 let requests: { name: string; range: string | undefined }[];
+/** Requests the server is answering right now, and the most at once. */
+let open: { now: number; most: number };
 let server: Server;
 let base: string;
 
@@ -116,7 +118,11 @@ function send(response: ServerResponse, body: Buffer, start: number) {
 beforeEach(async () => {
   mode = 'ok';
   requests = [];
+  open = { now: 0, most: 0 };
   server = createServer((request, response) => {
+    open.now += 1;
+    open.most = Math.max(open.most, open.now);
+    response.on('close', () => (open.now -= 1));
     const name = decodeURIComponent((request.url ?? '').split('/').pop() ?? '');
     const range = request.headers.range;
     requests.push({ name, range });
@@ -136,7 +142,6 @@ afterEach(async () => {
 
 let folder: string;
 let database: AlexDatabase;
-let shown: boolean;
 let language: LanguageCode;
 let paused: boolean;
 let events: VoiceModelStatus[][];
@@ -149,7 +154,6 @@ function create(now = () => Date.now()) {
     bundledDir: join(folder, 'resources voice'),
     baseUrl: base,
     fetch: (url, init) => fetch(url, init),
-    shown: () => shown,
     language: () => language,
     paused: () => paused,
     setPaused: (value) => {
@@ -167,7 +171,6 @@ beforeEach(() => {
     file: join(folder, 'alex.db'),
     migrationsFolder: 'src/main/db/migrations',
   });
-  shown = true;
   language = 'en';
   paused = false;
   events = [];
@@ -304,23 +307,31 @@ describe('downloads', () => {
     expect(progress.length).toBeLessThanOrEqual(Math.ceil(seconds * 4) + 2);
   });
 
-  it('downloads one model at a time', async () => {
+  it('downloads one model at a time, and lists the one waiting its turn as downloading', async () => {
     mode = 'slow';
-    let most = 0;
-    const watch = setInterval(() => {
-      most = Math.max(
-        most,
-        downloads.list().filter((entry) => entry.state === 'downloading').length,
-      );
-    }, 2);
-    await Promise.all([
+    const both = Promise.all([
       downloads.ensure(['tts-piper-es'], { reason: 'user' }),
       downloads.ensure(['tts-piper-fr'], { reason: 'user' }),
     ]);
-    clearInterval(watch);
-    expect(most).toBe(1);
+    // Never "missing" while it waits: it is on its way, with what is on disk so far.
+    await vi.waitFor(() => expect(statusOf('tts-piper-es').state).toBe('downloading'));
+    expect(statusOf('tts-piper-fr')).toMatchObject({ state: 'downloading', received: 0 });
+    await both;
+    expect(open.most).toBe(1);
     expect(statusOf('tts-piper-es').state).toBe('ready');
     expect(statusOf('tts-piper-fr').state).toBe('ready');
+  });
+
+  it('lists a waiting model as it is while downloads are paused', async () => {
+    mode = 'slow';
+    const both = Promise.all([
+      downloads.ensure(['tts-piper-es'], { reason: 'user' }),
+      downloads.ensure(['tts-piper-fr'], { reason: 'user' }),
+    ]);
+    await vi.waitFor(() => expect(statusOf('tts-piper-es').state).toBe('downloading'));
+    await downloads.pause();
+    await both;
+    expect(statusOf('tts-piper-fr').state).toBe('missing');
   });
 });
 
@@ -342,13 +353,6 @@ describe('removing', () => {
     expect(statusOf('vad-silero').state).toBe('bundled');
     expect(statusOf('tts-piper-en').state).toBe('bundled');
     expect(statusOf('tts-piper-fr').state).toBe('missing');
-  });
-
-  it('removes even while the voice interface is hidden', async () => {
-    await downloads.ensure(['tts-piper-es'], { reason: 'user' });
-    shown = false;
-    await downloads.remove('tts-piper-es');
-    expect(rows()).toEqual([]);
   });
 
   it('lists a ready model whose file was deleted by hand as missing', async () => {
@@ -385,24 +389,8 @@ describe('sweep', () => {
   });
 });
 
-describe('while the voice interface is hidden', () => {
-  beforeEach(() => {
-    shown = false;
-  });
-
-  it('downloads nothing: the server hears no request', async () => {
-    await downloads.ensure(['tts-piper-es'], { reason: 'user' });
-    await downloads.ensure(['stt-whisper-small'], { reason: 'background' });
-    await downloads.startBackground();
-    await downloads.resume();
-    expect(requests).toHaveLength(0);
-    expect(existsSync(join(folder, 'voice-models'))).toBe(false);
-    expect(downloads.pathFor('tts-piper-en')).toBe(null);
-  });
-});
-
 describe('background downloads', () => {
-  it('fetch the interface language’s models when shown and not paused', async () => {
+  it('fetch the interface language’s models when not paused', async () => {
     language = 'es';
     await downloads.startBackground();
     expect(requests.map((request) => request.name).toSorted()).toEqual([

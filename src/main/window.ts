@@ -42,11 +42,10 @@ export function lockDownWebContents(devServerUrl: string | undefined): void {
 
 /**
  * The app needs no camera, location or similar, so nothing is granted but the microphone, to the
- * main window, while the voice interface shows (`mic-permission.ts`).
+ * main window (`mic-permission.ts`).
  */
 export function guardPermissions(options: {
   isMainWindow: (contents: WebContents) => boolean;
-  voiceUiShown: () => boolean;
   devServerUrl?: string | undefined;
 }): void {
   installPermissionHandlers(session.defaultSession, options);

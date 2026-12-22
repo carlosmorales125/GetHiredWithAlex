@@ -83,6 +83,23 @@ export const canDo = (model: ModelInfo, task: Task) =>
 export const isFree = (model: ModelInfo) =>
   model.price === null || (model.price.highestInput === 0 && model.price.highestOutput === 0);
 
+/**
+ * Free requests left today for voice and Ask Alex requests, when OpenRouter's daily limit on free
+ * models applies to them (their model is a free OpenRouter one); null otherwise.
+ */
+export function freeVoiceRequests(
+  overview: {
+    openRouter: { models: readonly ModelInfo[] };
+    tasks: { voice: { ref: ModelRef | null } };
+  },
+  freeRequests: { remaining: number } | null | undefined,
+): number | null {
+  const ref = overview.tasks.voice.ref;
+  if (!freeRequests || ref?.provider !== 'openrouter') return null;
+  const chosen = overview.openRouter.models.find(({ id }) => id === ref.model);
+  return chosen && isFree(chosen) ? freeRequests.remaining : null;
+}
+
 /** Dollars for one use. Null for local models. */
 export function estimateCost(
   model: ModelInfo,

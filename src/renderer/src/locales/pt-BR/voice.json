@@ -16,7 +16,9 @@
     "no": "Não",
     "examples": "O que posso dizer?",
     "sendError": "O Alex não conseguiu receber esse pedido. Tente de novo.",
-    "youSaid": "Você disse"
+    "youSaid": "Você disse",
+    "stopEdit": "Parar esta alteração",
+    "freeLeft": "{count, plural, one {Resta # solicitação gratuita ao OpenRouter hoje.} other {Restam # solicitações gratuitas ao OpenRouter hoje.}}"
   },
   "examples": {
     "anywhere": {
@@ -108,7 +110,9 @@
       "field": "Qual campo do formulário?",
       "whichField": "Qual campo: {options}?",
       "other": "Preciso de um pouco mais de informação. Pode explicar melhor?",
-      "whichForm": "Qual formulário: {options}? Abra essa candidatura e peça de novo."
+      "whichForm": "Qual formulário: {options}? Abra essa candidatura e peça de novo.",
+      "openForm": "O Alex está preenchendo mais de um formulário da {company}. Abra a candidatura que você quer e peça de novo.",
+      "openForms": "O Alex está preenchendo mais de um formulário. Abra a candidatura que você quer e peça de novo."
     },
     "already": {
       "paused": "A fila já está pausada.",
@@ -232,7 +236,8 @@
       "options": "\"{field}\" é {need, select, required {obrigatório} other {opcional}}. Pede {fieldKind, select, select {uma opção de uma lista} radio {uma entre várias opções} checkbox {uma caixa de seleção} file {um arquivo para enviar} date {uma data} number {um número} email {um endereço de e-mail} tel {um número de telefone} url {um link} textarea {uma resposta escrita mais longa} other {uma resposta escrita curta}}. As opções são {options}."
     },
     "editedUpload": "Feito. Alex mudou: {changes}. O formulário ainda tem o arquivo antigo em \"{field}\". Diga \"envie o arquivo novo\" para substituí-lo.",
-    "editedUploadEarlier": "Feito. Alex mudou: {changes}. A página {page, number} do formulário ainda tem o arquivo antigo em \"{field}\". Alex não consegue voltar lá, então substitua você o arquivo nessa página antes de enviar."
+    "editedUploadEarlier": "Feito. Alex mudou: {changes}. A página {page, number} do formulário ainda tem o arquivo antigo em \"{field}\". Alex não consegue voltar lá, então substitua você o arquivo nessa página antes de enviar.",
+    "onForm": "No formulário da {company}: {reply}"
   },
   "placeholder": {
     "dictated": "(o que você digitou)",
@@ -241,6 +246,7 @@
   },
   "settings": {
     "voiceN": "Voz {n, number}",
+    "voiceDefault": "Voz {n, number} (escolhida pelo Alex)",
     "title": "Voz",
     "description": "Fale com o Alex e ouça as respostas. O Alex só escuta enquanto o modo de voz está ligado.",
     "modeHeading": "Modo de voz",

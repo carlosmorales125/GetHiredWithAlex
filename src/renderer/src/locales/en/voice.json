@@ -16,7 +16,9 @@
     "no": "No",
     "examples": "What can I say?",
     "sendError": "Alex couldn't take that request. Try again.",
-    "youSaid": "You said"
+    "youSaid": "You said",
+    "stopEdit": "Stop this change",
+    "freeLeft": "{count, plural, one {# free request} other {# free requests}} to OpenRouter left today."
   },
   "examples": {
     "anywhere": {
@@ -108,7 +110,9 @@
       "field": "Which field on the form?",
       "whichField": "Which field: {options}?",
       "other": "I need a little more to go on. Could you say more?",
-      "whichForm": "Which form: {options}? Open that application, then ask again."
+      "whichForm": "Which form: {options}? Open that application, then ask again.",
+      "openForm": "Alex is filling more than one form for {company}. Open the application you mean, then ask again.",
+      "openForms": "Alex is filling more than one form. Open the application you mean, then ask again."
     },
     "already": {
       "paused": "The queue is already paused.",
@@ -232,7 +236,8 @@
       "options": "“{field}” is {need, select, required {required} other {optional}}. It takes {fieldKind, select, select {a choice from a list} radio {one of several choices} checkbox {a check box} file {a file to upload} date {a date} number {a number} email {an email address} tel {a phone number} url {a link} textarea {a longer written answer} other {a short written answer}}. The choices are {options}."
     },
     "editedUpload": "Done. Alex changed: {changes}. The form still has the old file in “{field}”. Say “upload the new file” to replace it.",
-    "editedUploadEarlier": "Done. Alex changed: {changes}. Page {page, number} of the form still has the old file in “{field}”. Alex can't go back there, so replace the file on that page yourself before you send."
+    "editedUploadEarlier": "Done. Alex changed: {changes}. Page {page, number} of the form still has the old file in “{field}”. Alex can't go back there, so replace the file on that page yourself before you send.",
+    "onForm": "On the {company} form: {reply}"
   },
   "placeholder": {
     "dictated": "(what you typed)",
@@ -241,6 +246,7 @@
   },
   "settings": {
     "voiceN": "Voice {n, number}",
+    "voiceDefault": "Voice {n, number} (chosen by Alex)",
     "title": "Voice",
     "description": "Talk to Alex and hear the replies. Alex listens only while Voice mode is on.",
     "modeHeading": "Voice mode",

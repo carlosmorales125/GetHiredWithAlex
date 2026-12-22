@@ -10,11 +10,13 @@ import {
   type Ref,
 } from 'react';
 import { useTranslation } from 'react-i18next';
+import { freeVoiceRequests } from '@shared/models';
 import type { Reply } from '@shared/replies';
 import type { CommandEntry } from '@shared/voice-ipc';
 import { fieldClass } from '@/components/settings/fields';
 import { Button } from '@/components/ui/button';
 import { useAnnounce } from '@/lib/announcer';
+import { useModels, useOpenRouterStatus } from '@/lib/queries';
 import { closesPanel, createSender } from './panel-input';
 import { replyText, type Translate } from './replies';
 import { useFlushScreenContext, useScreenContext } from './screen-context';
@@ -87,6 +89,10 @@ export function AlexPanel({ onClose }: { onClose: () => void }) {
   useEffect(() => {
     flushRef.current = flush;
   }, [flush]);
+  // OpenRouter's daily limit on free models, when what Alex is asked goes to one.
+  const overview = useModels().data;
+  const freeRequests = useOpenRouterStatus().data?.account?.freeRequests;
+  const freeLeft = overview ? freeVoiceRequests(overview, freeRequests) : null;
   const loaded = useCommandHistory();
   const history = loaded ?? [];
   const shown = history.filter((entry) => entry.applicationId === context.applicationId);
@@ -127,7 +133,8 @@ export function AlexPanel({ onClose }: { onClose: () => void }) {
     const seen = (told.current ??= new Set());
     for (const entry of loaded) {
       const said = entry.status === 'confirm' ? entry.readBack : entry.reply;
-      const mark = `${entry.runId} ${entry.status}`;
+      // A follow-up (an edit run's end) is a new reply to the same request: read out too.
+      const mark = `${entry.runId} ${entry.status} ${said?.key ?? ''}`;
       if (!said || entry.status === 'running' || seen.has(mark)) continue;
       seen.add(mark);
       if (first) continue;
@@ -159,6 +166,15 @@ export function AlexPanel({ onClose }: { onClose: () => void }) {
   const confirm = async (runId: string, yes: boolean) => {
     box.current?.focus();
     await window.api.commands.confirm({ runId, confirm: yes }).catch(() => {
+      setProblem(true);
+      announce(t('panel.sendError'));
+    });
+  };
+
+  // Stops the edit a request started, as "stop editing" does; its follow-up says how it ended.
+  const stopEdit = async (runId: string) => {
+    box.current?.focus();
+    await window.api.commands.stopEdit(runId).catch(() => {
       setProblem(true);
       announce(t('panel.sendError'));
     });
@@ -239,6 +255,15 @@ export function AlexPanel({ onClose }: { onClose: () => void }) {
                     <span>{say(entry.reply, entry.inputKind)}</span>
                   </p>
                 )}
+                {entry.status === 'done' && entry.editing && (
+                  <Button
+                    variant="outline"
+                    className="self-start"
+                    onClick={() => void stopEdit(entry.runId)}
+                  >
+                    {t('panel.stopEdit')}
+                  </Button>
+                )}
               </li>
             ))}
           </ol>
@@ -271,6 +296,11 @@ export function AlexPanel({ onClose }: { onClose: () => void }) {
         <p id={hintId} className="text-sm text-muted-foreground">
           {t('panel.hint')}
         </p>
+        {freeLeft !== null && (
+          <p className="text-sm text-muted-foreground">
+            {t('panel.freeLeft', { count: freeLeft })}
+          </p>
+        )}
         {problem && <p className="text-destructive">{t('panel.sendError')}</p>}
         <Button type="submit" className="self-start">
           {t('panel.ask')}

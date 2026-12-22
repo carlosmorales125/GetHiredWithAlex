@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { cheaperForApply, estimateCost, problemsFor, type ModelInfo } from '@shared/models';
+import {
+  cheaperForApply,
+  estimateCost,
+  freeVoiceRequests,
+  problemsFor,
+  type ModelInfo,
+} from '@shared/models';
 
 const model = (changes: Partial<ModelInfo> = {}): ModelInfo => ({
   provider: 'openrouter',
@@ -88,5 +94,30 @@ describe('cheaperForApply', () => {
     expect(cheaperForApply(models, { provider: 'openrouter', model: 'free' })).toEqual([]);
     expect(cheaperForApply(models, { provider: 'local', model: 'qwen3:4b' })).toEqual([]);
     expect(cheaperForApply(models, null)).toEqual([]);
+  });
+});
+
+describe('freeVoiceRequests', () => {
+  const free = model({
+    id: 'a/b:free',
+    price: { input: 0, output: 0, highestInput: 0, highestOutput: 0 },
+  });
+  const overview = (ref: { provider: 'openrouter' | 'local'; model: string } | null) => ({
+    openRouter: { models: [free, model()] },
+    local: { models: [model({ provider: 'local', id: 'qwen3:4b', price: null })] },
+    tasks: { voice: { ref } },
+  });
+  const left = { limit: 50, remaining: 12 };
+
+  it('counts requests left today only for a free OpenRouter model', () => {
+    expect(freeVoiceRequests(overview({ provider: 'openrouter', model: 'a/b:free' }), left)).toBe(
+      12,
+    );
+    expect(freeVoiceRequests(overview({ provider: 'openrouter', model: 'a/b' }), left)).toBe(null);
+    expect(freeVoiceRequests(overview({ provider: 'local', model: 'qwen3:4b' }), left)).toBe(null);
+    expect(freeVoiceRequests(overview(null), left)).toBe(null);
+    expect(freeVoiceRequests(overview({ provider: 'openrouter', model: 'a/b:free' }), null)).toBe(
+      null,
+    );
   });
 });

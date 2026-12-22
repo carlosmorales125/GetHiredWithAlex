@@ -60,6 +60,8 @@ export interface CommandServiceOptions {
   log: Pick<CommandLogService, 'add'> | null;
   costOf: (runId: string) => number | null;
   onChange: (history: CommandEntry[]) => void;
+  /** `cancel_edit` for one application: stops its edit run, waiting or running. */
+  cancelEdit?: (applicationId: string) => boolean;
   now?: () => number;
 }
 
@@ -119,6 +121,16 @@ export class CommandService {
   onVoiceReply(listener: ReplyListener): () => void {
     this.replyListeners.add(listener);
     return () => void this.replyListeners.delete(listener);
+  }
+
+  /**
+   * The panel's Stop for the edit a request started, the same way as "stop editing" (`cancel_edit`).
+   * The edit's follow-up ("Stopped") takes the place of "Working on it".
+   */
+  stopEdit(runId: string): boolean {
+    const entry = this.entries.find((one) => one.runId === runId);
+    if (!entry?.editing || entry.applicationId === null) return false;
+    return this.options.cancelEdit?.(entry.applicationId) ?? false;
   }
 
   async send(typed: string): Promise<{ runId: string }> {
@@ -325,7 +337,7 @@ export class CommandService {
     }
     const entry = this.entries.find((one) => one.runId === runId);
     if (!entry) return;
-    this.update(runId, { reply: said, result: resultOf(said) });
+    this.update(runId, { reply: said, result: resultOf(said), editing: false });
     if (entry.inputKind === 'voice') this.speak(said);
   }
 
@@ -433,7 +445,15 @@ export class CommandService {
         // The application may be gone. The panel still shows what happened.
       }
     }
-    this.update(runId, { status: 'done', readBack: null, reply: said, result });
+    // An edit run the command started goes on after it: until its follow-up, it can be stopped.
+    const editing = command?.name === 'edit_document' && said.key === 'reply.working';
+    this.update(runId, {
+      status: 'done',
+      readBack: null,
+      reply: said,
+      result,
+      ...(editing && { editing }),
+    });
     // A document read aloud is spoken for a typed request too, while Voice mode is on (the voice
     // session says nothing while it is off, or with spoken replies off).
     if (spoken || run.answeredAloud || READINGS.has(said.key)) this.speak(said);
@@ -483,29 +503,27 @@ function addCosts(a: number | null, b: number | null): number | null {
 type In<C extends keyof typeof voiceIpc> = z.infer<(typeof voiceIpc)[C]['input']>;
 
 /**
- * The IPC handlers: only the main window may send a request or answer a read-back, and only while
- * the voice interface is shown (`voice:uiShown`): with it off, nothing of commands can be reached.
+ * The IPC handlers: only the main window may send a request or answer a read-back.
  */
 export function commandHandlers(
-  service: Pick<CommandService, 'send' | 'confirm' | 'history'>,
+  service: Pick<CommandService, 'send' | 'confirm' | 'history' | 'stopEdit'>,
   isMainWindow: (event: IpcMainInvokeEvent) => boolean,
-  shown: () => boolean,
 ) {
   const check = (event: IpcMainInvokeEvent) => {
     if (!isMainWindow(event)) throw new RpcError('forbidden');
   };
-  const checkShown = (event: IpcMainInvokeEvent) => {
-    check(event);
-    if (!shown()) throw new RpcError('forbidden');
-  };
   return {
     send: async ({ text }: In<'commands:send'>, event: IpcMainInvokeEvent) => {
-      checkShown(event);
+      check(event);
       return service.send(text);
     },
     confirm: async ({ runId, confirm }: In<'commands:confirm'>, event: IpcMainInvokeEvent) => {
-      checkShown(event);
+      check(event);
       await service.confirm(runId, confirm);
+    },
+    stopEdit: ({ runId }: In<'commands:stopEdit'>, event: IpcMainInvokeEvent) => {
+      check(event);
+      return service.stopEdit(runId);
     },
     list: async (_input: void, event: IpcMainInvokeEvent) => {
       check(event);

@@ -664,6 +664,39 @@ describe('the command service', () => {
       expect(logged).toEqual([expect.objectContaining({ documentVersionId: 'version-2' })]);
     });
 
+    it('marks a running edit stoppable, and stops it through cancel_edit', async () => {
+      const cancelEdit = vi.fn(() => true);
+      service = create({ cancelEdit });
+      const { runId } = await service.send('make the summary shorter');
+      working(runId);
+      expect(service.history()[0]?.editing).toBe(true);
+      expect(service.stopEdit(runId)).toBe(true);
+      expect(cancelEdit).toHaveBeenCalledWith(APP);
+      service.followUp(runId, { key: 'reply.edit.cancelled', params: {} });
+      expect(service.history()[0]).toMatchObject({ editing: false, result: 'cancelled' });
+      // Over: nothing more to stop.
+      expect(service.stopEdit(runId)).toBe(false);
+      expect(cancelEdit).toHaveBeenCalledTimes(1);
+    });
+
+    it('stops nothing for a request that started no edit', async () => {
+      const cancelEdit = vi.fn(() => true);
+      service = create({ cancelEdit });
+      const { runId } = await service.send('pause');
+      hear('harness:done', {
+        runId,
+        result: {
+          reply: { key: 'reply.working', params: {} },
+          result: 'done',
+          command: { name: 'pause_queue', args: {} },
+        },
+      });
+      expect(service.history()[0]?.editing).toBeFalsy();
+      expect(service.stopEdit(runId)).toBe(false);
+      expect(service.stopEdit('99999999-9999-4999-8999-999999999999')).toBe(false);
+      expect(cancelEdit).not.toHaveBeenCalled();
+    });
+
     it('ignores a follow-up for a request it never had', () => {
       service.followUp('99999999-9999-4999-8999-999999999999', edited);
       expect(service.history()).toEqual([]);
@@ -786,11 +819,7 @@ describe('the command handlers', () => {
   const event = {} as IpcMainInvokeEvent;
 
   it('take requests from the main window only', async () => {
-    const handlers = commandHandlers(
-      service,
-      () => false,
-      () => true,
-    );
+    const handlers = commandHandlers(service, () => false);
     await expect(handlers.send({ text: 'pause' }, event)).rejects.toEqual(
       new RpcError('forbidden'),
     );
@@ -801,27 +830,18 @@ describe('the command handlers', () => {
     expect(calls).toEqual([]);
   });
 
-  it('refuse requests and answers while the voice switch is off', async () => {
-    const handlers = commandHandlers(
-      service,
-      () => true,
-      () => false,
+  it('stop an edit for the main window only', () => {
+    const stopEdit = vi.spyOn(service, 'stopEdit').mockReturnValue(true);
+    expect(() => commandHandlers(service, () => false).stopEdit({ runId: APP }, event)).toThrow(
+      'forbidden',
     );
-    await expect(handlers.send({ text: 'pause' }, event)).rejects.toEqual(
-      new RpcError('forbidden'),
-    );
-    await expect(handlers.confirm({ runId: APP, confirm: true }, event)).rejects.toEqual(
-      new RpcError('forbidden'),
-    );
-    expect(calls).toEqual([]);
+    expect(stopEdit).not.toHaveBeenCalled();
+    expect(commandHandlers(service, () => true).stopEdit({ runId: APP }, event)).toBe(true);
+    expect(stopEdit).toHaveBeenCalledWith(APP);
   });
 
   it('start a run for the main window and list the history', async () => {
-    const handlers = commandHandlers(
-      service,
-      () => true,
-      () => true,
-    );
+    const handlers = commandHandlers(service, () => true);
     const { runId } = await handlers.send({ text: 'pause' }, event);
     expect(starts()).toHaveLength(1);
     expect((await handlers.list(undefined, event))[0]?.runId).toBe(runId);

@@ -289,7 +289,6 @@ test('with the voice interface, offers filling together for less, with what each
     const { page } = await launch({
       ...env(),
       ALEX_OPENROUTER_URL: openRouter.url,
-      ALEX_VOICE_UI: '1',
     });
     await readyToApply(page);
     await page.evaluate(

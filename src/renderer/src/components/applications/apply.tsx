@@ -13,7 +13,6 @@ import { useNoticeText } from '@/components/provider-notice';
 import { ProblemText } from '@/components/settings/fields';
 import { Button } from '@/components/ui/button';
 import { requestPanel } from '@/features/voice/panel-requests';
-import { useVoiceUiShown } from '@/features/voice/voice-mode-button';
 import { useAnnounce } from '@/lib/announcer';
 import { useAppearance } from '@/lib/appearance';
 import { useProviderNotice } from '@/lib/provider-notice';
@@ -67,8 +66,6 @@ export function Apply({
   useEffect(() => {
     if (oldFiles) announce(t('apply.oldFiles'));
   }, [oldFiles, announce, t]);
-  // "Let's fill it together" needs the Ask Alex panel, so it shows only with the voice interface.
-  const together = useVoiceUiShown();
 
   return (
     <section aria-labelledby={heading} className="mt-8 border-t border-border pt-6">
@@ -97,10 +94,7 @@ export function Apply({
         <fieldset className="mt-4">
           <legend className="font-semibold">{t('apply.choose')}</legend>
           <div className="mt-3 flex flex-wrap gap-3">
-            {question.agent && !together && (
-              <FillButton about={heading} onFill={() => reply({ action: 'agent' })} />
-            )}
-            {question.agent && together && (
+            {question.agent && (
               <>
                 <FillChoice about={heading} pace="auto" onFill={() => reply({ action: 'agent' })} />
                 <FillChoice

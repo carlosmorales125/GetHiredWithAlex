@@ -15,6 +15,10 @@ test('lists every application with how it went, and opens each with its files', 
   await addApplications(app, userData);
   await page.getByRole('navigation').getByRole('button', { name: 'History' }).click();
   await expect(page.getByRole('heading', { level: 1, name: 'History' })).toBeVisible();
+  const week = page.getByRole('heading', { name: 'This week' }).locator('..');
+  // Nothing spent on voice: no line for it.
+  await expect(week).toContainText('Sent4');
+  await expect(week).not.toContainText('Voice mode and Ask Alex');
 
   // A header row and one row for each application, newest first.
   await expect(rowsOf(page)).toHaveCount(STATES.length + 1);
@@ -25,10 +29,23 @@ test('lists every application with how it went, and opens each with its files', 
   await expect(rowsOf(page).nth(1)).toContainText('$0.01');
 
   // Totals: all six started this week; four sent.
-  const week = page.getByRole('heading', { name: 'This week' }).locator('..');
   await expect(week).toContainText('Started6');
   await expect(week).toContainText('Sent4');
   await expect(week).toContainText('$0.21');
+
+  // Voice requests, on a line of their own: not in any application's cost.
+  await app.evaluate(
+    (_, at) =>
+      globalThis.alexTest.database!.exec(
+        `insert into llm_usage (run_id, task, provider, model, prompt_version, cost, created_at)
+          values ('command-run', 'voice', 'openrouter', 'm', 'v1', 0.03, ${at});`,
+      ),
+    Date.now(),
+  );
+  await page.getByRole('navigation').getByRole('button', { name: 'Jobs' }).click();
+  await page.getByRole('navigation').getByRole('button', { name: 'History' }).click();
+  await expect(week).toContainText('Voice mode and Ask Alex$0.03');
+  await expect(week).toContainText('Cost$0.21');
 
   // Filter and search.
   await page.getByLabel('Show').selectOption({ label: 'Interviewing' });

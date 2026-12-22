@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto';
-import { eq } from 'drizzle-orm';
+import { and, eq, gte, sql } from 'drizzle-orm';
 import {
   graphNameSchema,
   type FormUpload,
@@ -301,6 +301,20 @@ export class RunService {
   /** What a run cost, null when a request's price isn't known. Also for runs of other lanes. */
   costOf(id: string): number | null {
     return this.spentOn(id).cost;
+  }
+
+  /**
+   * What voice and Ask Alex requests (task `voice`: understanding a request, and OpenRouter speech)
+   * cost since each start, in US dollars. A request whose price isn't known counts as nothing.
+   */
+  voiceSpend(since: { week: number; month: number }): { week: number; month: number } {
+    const total = (from: number) =>
+      this.options.database?.db
+        .select({ cost: sql<number>`coalesce(sum(${llmUsage.cost}), 0)` })
+        .from(llmUsage)
+        .where(and(eq(llmUsage.task, 'voice'), gte(llmUsage.createdAt, from)))
+        .get()?.cost ?? 0;
+    return { week: total(since.week), month: total(since.month) };
   }
 
   /** What a run has cost so far, from the requests recorded for it. */

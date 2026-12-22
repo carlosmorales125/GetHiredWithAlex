@@ -48,7 +48,7 @@ const listening = (page: Page) =>
 test('the Voice mode button asks first, shows it is on everywhere, and turns it off', async ({
   launch,
 }) => {
-  const { page, consoleErrors } = await launch({ ALEX_VOICE_UI: '1' });
+  const { page, consoleErrors } = await launch();
   const button = voiceButton(page);
   await expect(button).toHaveText('Voice mode: Off');
   await expect(button).toHaveAttribute('aria-pressed', 'false');
@@ -109,7 +109,7 @@ test('the Voice mode button asks first, shows it is on everywhere, and turns it 
 });
 
 test('the listening bar passes axe in light and dark', async ({ launch }) => {
-  const { page } = await launch({ ALEX_VOICE_UI: '1' });
+  const { page } = await launch();
   await page.evaluate(() => window.api.settings.set({ voice_notice_seen: true }));
   await voiceButton(page).click();
   await expect(bar(page)).toBeVisible();
@@ -127,7 +127,7 @@ test('the listening bar passes axe in light and dark', async ({ launch }) => {
 });
 
 test('the listening bar works right to left', async ({ launch }) => {
-  const { page } = await launch({ ALEX_VOICE_UI: '1', ALEX_PSEUDO_RTL: '1' });
+  const { page } = await launch({ ALEX_PSEUDO_RTL: '1' });
   await expect.poll(() => page.evaluate(() => document.documentElement.dir)).toBe('rtl');
   await page.evaluate(() => window.api.settings.set({ voice_notice_seen: true }));
   await page.getByRole('button', { name: /Voice mode/ }).click();
@@ -136,9 +136,12 @@ test('the listening bar works right to left', async ({ launch }) => {
   expect(await violationsOn(page)).toEqual([]);
 });
 
-test('without the voice interface there is no button and no bar', async ({ launch }) => {
+test('everyone sees the button, off at start, and no bar', async ({ launch }) => {
   const { page } = await launch();
   await expect(page.getByRole('navigation')).toBeVisible();
-  await expect(page.getByRole('button', { name: /Voice mode/ })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: /Voice mode/ })).toHaveAttribute(
+    'aria-pressed',
+    'false',
+  );
   await expect(page.getByTestId('listening-bar')).toHaveCount(0);
 });

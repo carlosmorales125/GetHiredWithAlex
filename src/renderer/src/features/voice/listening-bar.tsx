@@ -15,7 +15,6 @@ import { playCue } from './sounds';
 import { useHoldToTalk } from './use-hold-to-talk';
 import { useVoiceMode } from './use-voice-mode';
 import { useMissingModelsProgress, useVoiceStatus } from './use-voice-status';
-import { useVoiceUiShown } from './voice-mode-button';
 
 /** Keeps a person's words in their own direction inside a sentence of the interface's. */
 const isolate = (text: string) => `\u2068${text}\u2069`;
@@ -58,8 +57,7 @@ function latestAnswer(history: CommandEntry[] | undefined, since: number | null)
  * There is no way to hide it while Voice mode is on (rule V-7).
  */
 export function ListeningBar({ panelOpen }: { panelOpen: boolean }) {
-  const shown = useVoiceUiShown();
-  return shown ? <VoiceIndicators panelOpen={panelOpen} /> : null;
+  return <VoiceIndicators panelOpen={panelOpen} />;
 }
 
 function VoiceIndicators({ panelOpen }: { panelOpen: boolean }) {

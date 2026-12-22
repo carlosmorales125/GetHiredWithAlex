@@ -132,7 +132,10 @@ const State = new StateSchema({
   given: z
     .record(
       z.string(),
-      z.object({ value: z.string().nullable(), source: z.enum(['user', 'draft']) }),
+      z.object({
+        value: z.string().nullable(),
+        source: z.enum(['user', 'draft', 'personal']),
+      }),
     )
     .default({}),
   tries: z.record(z.string(), z.number()).default({}),
@@ -558,6 +561,7 @@ function applyDirectives(state: State, taken: readonly Directive[]): Partial<Sta
           kind: 'value',
           label: directive.label,
           value: directive.value,
+          ...(directive.from && { from: directive.from }),
         });
         break;
     }
@@ -572,7 +576,10 @@ function applyDirectives(state: State, taken: readonly Directive[]): Partial<Sta
     }
     const key = questionKey(directive.label);
     const value = directive.kind === 'value' ? directive.value.trim() || null : null;
-    given = { ...given, [key]: { value, source: 'user' as const } };
+    // A saved detail the person named ("my work phone") is logged as Your details, not as theirs.
+    const source =
+      directive.kind === 'value' && directive.from === 'personal' ? 'personal' : 'user';
+    given = { ...given, [key]: { value, source } };
     // A new answer gets its own tries, as an answer at `ask_person` does.
     tries = { ...tries, [key]: 0 };
     // Typed even over what the field holds now: the user changed the answer.

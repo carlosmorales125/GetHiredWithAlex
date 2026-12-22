@@ -37,10 +37,13 @@ export interface Planned {
   check: Fill | null;
 }
 
-/** An answer the user gave in this application, or a draft they reviewed. Null: skipped. */
+/**
+ * An answer the user gave in this application, a draft they reviewed, or a saved detail they told
+ * Alex to use (`personal`, such as their work phone). Null: skipped.
+ */
 export interface Given {
   value: string | null;
-  source: 'user' | 'draft';
+  source: 'user' | 'draft' | 'personal';
 }
 
 /**

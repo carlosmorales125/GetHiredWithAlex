@@ -16,7 +16,9 @@
     "no": "Tidak",
     "examples": "Apa yang bisa saya katakan?",
     "sendError": "Alex tidak dapat menerima permintaan itu. Coba lagi.",
-    "youSaid": "Anda bilang"
+    "youSaid": "Anda bilang",
+    "stopEdit": "Hentikan perubahan ini",
+    "freeLeft": "{count, plural, other {Sisa # permintaan gratis ke OpenRouter hari ini.}}"
   },
   "examples": {
     "anywhere": {
@@ -108,7 +110,9 @@
       "field": "Kolom formulir yang mana?",
       "whichField": "Kolom yang mana: {options}?",
       "other": "Saya perlu sedikit info lagi. Bisa jelaskan lebih lanjut?",
-      "whichForm": "Formulir yang mana: {options}? Buka lamaran itu, lalu minta lagi."
+      "whichForm": "Formulir yang mana: {options}? Buka lamaran itu, lalu minta lagi.",
+      "openForm": "Alex sedang mengisi lebih dari satu formulir untuk {company}. Buka lamaran yang Anda maksud, lalu minta lagi.",
+      "openForms": "Alex sedang mengisi lebih dari satu formulir. Buka lamaran yang Anda maksud, lalu minta lagi."
     },
     "already": {
       "paused": "Antrean sudah dijeda.",
@@ -232,7 +236,8 @@
       "options": "\"{field}\" bersifat {need, select, required {wajib} other {opsional}}. Isinya {fieldKind, select, select {pilihan dari daftar} radio {salah satu dari beberapa pilihan} checkbox {kotak centang} file {file untuk diunggah} date {tanggal} number {angka} email {alamat email} tel {nomor telepon} url {tautan} textarea {jawaban tertulis yang lebih panjang} other {jawaban tertulis singkat}}. Pilihannya {options}."
     },
     "editedUpload": "Selesai. Yang diubah Alex: {changes}. Formulir masih memuat file lama di \"{field}\". Katakan \"unggah file baru\" untuk menggantinya.",
-    "editedUploadEarlier": "Selesai. Yang diubah Alex: {changes}. Halaman {page, number} formulir masih memuat file lama di \"{field}\". Alex tidak bisa kembali ke sana, jadi ganti sendiri file di halaman itu sebelum mengirim."
+    "editedUploadEarlier": "Selesai. Yang diubah Alex: {changes}. Halaman {page, number} formulir masih memuat file lama di \"{field}\". Alex tidak bisa kembali ke sana, jadi ganti sendiri file di halaman itu sebelum mengirim.",
+    "onForm": "Di formulir {company}: {reply}"
   },
   "placeholder": {
     "dictated": "(yang Anda ketik)",
@@ -241,6 +246,7 @@
   },
   "settings": {
     "voiceN": "Suara {n, number}",
+    "voiceDefault": "Suara {n, number} (dipilih oleh Alex)",
     "title": "Suara",
     "description": "Bicaralah dengan Alex dan dengarkan balasannya. Alex hanya mendengarkan saat mode suara menyala.",
     "modeHeading": "Mode suara",

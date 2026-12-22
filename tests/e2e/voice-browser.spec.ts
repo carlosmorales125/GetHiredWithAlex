@@ -93,7 +93,6 @@ test('tells Alex what to fill while it fills: a value, the optional questions, a
     ALEX_OLLAMA_URL: models.url,
     ALEX_PRIVATE_PAGES: '1',
     ALEX_AGENT_HEADLESS: '1',
-    ALEX_VOICE_UI: '1',
   });
   await readyToApply(page);
   const apply = page.getByRole('region', { name: 'Apply' });
@@ -187,7 +186,6 @@ test('fills a form together: nothing until asked, the contact details, then the 
     ALEX_OLLAMA_URL: models.url,
     ALEX_PRIVATE_PAGES: '1',
     ALEX_AGENT_HEADLESS: '1',
-    ALEX_VOICE_UI: '1',
   });
   await readyToApply(page, true);
   const apply = page.getByRole('region', { name: 'Apply' });

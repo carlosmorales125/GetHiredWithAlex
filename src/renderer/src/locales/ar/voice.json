@@ -16,7 +16,9 @@
     "no": "لا",
     "examples": "ماذا يمكنني أن أقول؟",
     "sendError": "تعذّر على Alex استلام هذا الطلب. حاول مرة أخرى.",
-    "youSaid": "ما قلته"
+    "youSaid": "ما قلته",
+    "stopEdit": "أوقف هذا التغيير",
+    "freeLeft": "{count, plural, zero {لم يتبقَّ أي طلب مجاني إلى OpenRouter اليوم.} one {تبقّى طلب مجاني واحد إلى OpenRouter اليوم.} two {تبقّى طلبان مجانيان إلى OpenRouter اليوم.} few {تبقّت # طلبات مجانية إلى OpenRouter اليوم.} many {تبقّى # طلبًا مجانيًا إلى OpenRouter اليوم.} other {تبقّى # طلب مجاني إلى OpenRouter اليوم.}}"
   },
   "examples": {
     "anywhere": {
@@ -108,7 +110,9 @@
       "field": "أي حقل في النموذج؟",
       "whichField": "أي حقل: {options}؟",
       "other": "أحتاج إلى معلومات أكثر قليلًا. هل يمكنك التوضيح؟",
-      "whichForm": "أي نموذج: {options}؟ افتح ذلك الطلب، ثم اطلب مرة أخرى."
+      "whichForm": "أي نموذج: {options}؟ افتح ذلك الطلب، ثم اطلب مرة أخرى.",
+      "openForm": "يملأ Alex أكثر من نموذج لدى {company}. افتح الطلب الذي تقصده، ثم اطلب مرة أخرى.",
+      "openForms": "يملأ Alex أكثر من نموذج. افتح الطلب الذي تقصده، ثم اطلب مرة أخرى."
     },
     "already": {
       "paused": "قائمة الانتظار متوقفة مؤقتًا بالفعل.",
@@ -232,7 +236,8 @@
       "options": "«{field}» {need, select, required {إلزامي} other {اختياري}}. يطلب {fieldKind, select, select {اختيارًا من قائمة} radio {خيارًا واحدًا من عدة خيارات} checkbox {مربع اختيار} file {ملفًا للرفع} date {تاريخًا} number {رقمًا} email {عنوان بريد إلكتروني} tel {رقم هاتف} url {رابطًا} textarea {إجابة مكتوبة أطول} other {إجابة مكتوبة قصيرة}}. الخيارات هي {options}."
     },
     "editedUpload": "تم. ما غيّره Alex: {changes}. ما زال النموذج يحتوي على الملف القديم في «{field}». قل «ارفع الملف الجديد» لاستبداله.",
-    "editedUploadEarlier": "تم. ما غيّره Alex: {changes}. ما زالت الصفحة {page, number} من النموذج تحتوي على الملف القديم في «{field}». لا يمكن الرجوع إلى تلك الصفحة من هنا، فاستبدل الملف فيها بنفسك قبل الإرسال."
+    "editedUploadEarlier": "تم. ما غيّره Alex: {changes}. ما زالت الصفحة {page, number} من النموذج تحتوي على الملف القديم في «{field}». لا يمكن الرجوع إلى تلك الصفحة من هنا، فاستبدل الملف فيها بنفسك قبل الإرسال.",
+    "onForm": "في نموذج {company}: {reply}"
   },
   "placeholder": {
     "dictated": "(ما كُتب)",
@@ -241,6 +246,7 @@
   },
   "settings": {
     "voiceN": "الصوت {n, number}",
+    "voiceDefault": "الصوت {n, number} (يختاره Alex)",
     "title": "الصوت",
     "description": "تحدّث إلى Alex واستمع إلى الردود. لا يستمع Alex إلا أثناء تشغيل الوضع الصوتي.",
     "modeHeading": "الوضع الصوتي",

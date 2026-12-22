@@ -1,4 +1,3 @@
-import { useQuery } from '@tanstack/react-query';
 import { MicOff } from 'lucide-react';
 import { useEffect, useId, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -8,20 +7,6 @@ import { LevelMeter } from './level-meter';
 import { currentSystem, formatShortcut } from './shortcut';
 import { useVoiceMode } from './use-voice-mode';
 import { hearsInCloud, VoiceNotice } from './voice-notice';
-
-/**
- * One switch for every voice surface (`VOICE_UI_SHOWN` in the plan): the Ask Alex button and
- * panel, the Voice mode button and the listening bar. Main says yes only in test builds started
- * with ALEX_VOICE_UI=1, until V5 updates the Privacy Policy and shows voice to everyone.
- */
-export function useVoiceUiShown(): boolean {
-  const { data } = useQuery({
-    queryKey: ['voice:uiShown'],
-    queryFn: () => window.api.voice.uiShown(),
-    staleTime: Infinity,
-  });
-  return data === true;
-}
 
 /** The Voice mode shortcut, with this system's key names. */
 export function useVoiceShortcut(): string {
@@ -35,7 +20,6 @@ export function useVoiceShortcut(): string {
  */
 export function VoiceModeButton() {
   const { t } = useTranslation('voice');
-  const shown = useVoiceUiShown();
   const { on } = useVoiceMode();
   const { settings } = useAppearance();
   const shortcut = useVoiceShortcut();
@@ -44,12 +28,17 @@ export function VoiceModeButton() {
   const tipId = useId();
 
   // The shortcut before the notice was read: main brought Alex to the front to show it.
-  useEffect(() => {
-    if (!shown) return;
-    return window.api.voice.onAskNotice(() => setAsking(true));
-  }, [shown]);
+  useEffect(() => window.api.voice.onAskNotice(() => setAsking(true)), []);
 
-  if (!shown) return null;
+  // A tooltip the pointer opened goes away with Escape too, wherever the focus is (WCAG 1.4.13).
+  useEffect(() => {
+    if (!tip) return;
+    const onEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setTip(false);
+    };
+    document.addEventListener('keydown', onEscape);
+    return () => document.removeEventListener('keydown', onEscape);
+  }, [tip]);
 
   const turn = (next: boolean) => void window.api.voice.set(next).catch(() => {});
   const toggle = () => {

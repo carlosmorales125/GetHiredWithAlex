@@ -12,15 +12,10 @@ export interface MediaRequest {
 
 /**
  * The only permission Alex ever grants: the microphone (never the camera or the screen), to its
- * own page in the main window, while the voice interface shows (until V5, only in test builds).
+ * own page in the main window.
  */
-export function allowMedia(
-  request: MediaRequest,
-  voiceUiShown: boolean,
-  devServerUrl?: string,
-): boolean {
+export function allowMedia(request: MediaRequest, devServerUrl?: string): boolean {
   return (
-    voiceUiShown &&
     request.isMainWindow &&
     request.permission === 'media' &&
     request.mediaTypes?.length === 1 &&
@@ -31,7 +26,6 @@ export function allowMedia(
 
 interface Options {
   isMainWindow: (contents: WebContents) => boolean;
-  voiceUiShown: () => boolean;
   devServerUrl?: string | undefined;
 }
 
@@ -41,7 +35,7 @@ interface Options {
  */
 export function installPermissionHandlers(
   session: Pick<Session, 'setPermissionRequestHandler' | 'setPermissionCheckHandler'>,
-  { isMainWindow, voiceUiShown, devServerUrl }: Options,
+  { isMainWindow, devServerUrl }: Options,
 ): void {
   session.setPermissionRequestHandler((contents, permission, done, details) => {
     done(
@@ -52,7 +46,6 @@ export function installPermissionHandlers(
           permission,
           mediaTypes: 'mediaTypes' in details ? details.mediaTypes : undefined,
         },
-        voiceUiShown(),
         devServerUrl,
       ),
     );
@@ -65,7 +58,6 @@ export function installPermissionHandlers(
         permission,
         mediaTypes: details.mediaType ? [details.mediaType] : undefined,
       },
-      voiceUiShown(),
       devServerUrl,
     ),
   );

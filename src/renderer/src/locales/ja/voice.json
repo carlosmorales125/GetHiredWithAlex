@@ -16,7 +16,9 @@
     "no": "いいえ",
     "examples": "何と言えばいい？",
     "sendError": "Alex がこの依頼を受け取れませんでした。もう一度お試しください。",
-    "youSaid": "あなたの発言"
+    "youSaid": "あなたの発言",
+    "stopEdit": "この変更を止める",
+    "freeLeft": "{count, plural, other {今日の OpenRouter への無料リクエストの残りは # 件です。}}"
   },
   "examples": {
     "anywhere": {
@@ -108,7 +110,9 @@
       "field": "フォームのどの項目ですか？",
       "whichField": "どの項目ですか: {options}？",
       "other": "もう少し詳しく教えてもらえますか？",
-      "whichForm": "どのフォームですか: {options}？その応募を開いてから、もう一度お願いしてください。"
+      "whichForm": "どのフォームですか: {options}？その応募を開いてから、もう一度お願いしてください。",
+      "openForm": "Alex は {company} のフォームを複数入力しています。対象の応募を開いてから、もう一度お願いしてください。",
+      "openForms": "Alex は複数のフォームを入力しています。対象の応募を開いてから、もう一度お願いしてください。"
     },
     "already": {
       "paused": "キューはすでに一時停止しています。",
@@ -232,7 +236,8 @@
       "options": "「{field}」は{need, select, required {必須} other {任意}}です。入力するのは{fieldKind, select, select {リストからの選択} radio {いくつかの選択肢から一つ} checkbox {チェックボックス} file {アップロードするファイル} date {日付} number {数値} email {メールアドレス} tel {電話番号} url {リンク} textarea {長めの記述} other {短い記述}}です。選択肢は {options} です。"
     },
     "editedUpload": "完了しました。Alex が変更した箇所: {changes}。フォームの「{field}」はまだ古いファイルのままです。置き換えるには「新しいファイルをアップロードして」と言ってください。",
-    "editedUploadEarlier": "完了しました。Alex が変更した箇所: {changes}。フォームの {page, number} ページ目の「{field}」はまだ古いファイルのままです。Alex はそのページに戻れないため、送信する前にご自身で置き換えてください。"
+    "editedUploadEarlier": "完了しました。Alex が変更した箇所: {changes}。フォームの {page, number} ページ目の「{field}」はまだ古いファイルのままです。Alex はそのページに戻れないため、送信する前にご自身で置き換えてください。",
+    "onForm": "{company} のフォーム: {reply}"
   },
   "placeholder": {
     "dictated": "（入力した内容）",
@@ -241,6 +246,7 @@
   },
   "settings": {
     "voiceN": "音声 {n, number}",
+    "voiceDefault": "音声 {n, number}（Alex が選択）",
     "title": "音声",
     "description": "Alex に話しかけて、返事を聞けます。Alex が聞くのは音声モードがオンのときだけです。",
     "modeHeading": "音声モード",

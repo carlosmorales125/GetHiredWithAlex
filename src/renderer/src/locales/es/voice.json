@@ -16,7 +16,9 @@
     "no": "No",
     "examples": "¿Qué puedo decir?",
     "sendError": "Alex no pudo recibir esa petición. Inténtalo de nuevo.",
-    "youSaid": "Dijiste"
+    "youSaid": "Dijiste",
+    "stopEdit": "Detener este cambio",
+    "freeLeft": "{count, plural, one {Te queda # solicitud gratuita a OpenRouter hoy.} other {Te quedan # solicitudes gratuitas a OpenRouter hoy.}}"
   },
   "examples": {
     "anywhere": {
@@ -108,7 +110,9 @@
       "field": "¿Qué campo del formulario?",
       "whichField": "¿Qué campo: {options}?",
       "other": "Necesito un poco más de información. ¿Puedes darme más detalles?",
-      "whichForm": "¿Qué formulario: {options}? Abre esa solicitud y vuelve a pedirlo."
+      "whichForm": "¿Qué formulario: {options}? Abre esa solicitud y vuelve a pedirlo.",
+      "openForm": "Alex está rellenando más de un formulario de {company}. Abre la solicitud que quieres decir y vuelve a pedirlo.",
+      "openForms": "Alex está rellenando más de un formulario. Abre la solicitud que quieres decir y vuelve a pedirlo."
     },
     "already": {
       "paused": "La cola ya está en pausa.",
@@ -232,7 +236,8 @@
       "options": "«{field}» es {need, select, required {obligatorio} other {opcional}}. Pide {fieldKind, select, select {una opción de una lista} radio {una de varias opciones} checkbox {una casilla} file {un archivo para subir} date {una fecha} number {un número} email {una dirección de correo electrónico} tel {un número de teléfono} url {un enlace} textarea {una respuesta escrita más larga} other {una respuesta escrita corta}}. Las opciones son {options}."
     },
     "editedUpload": "Hecho. Alex cambió: {changes}. El formulario aún tiene el archivo anterior en «{field}». Di «sube el archivo nuevo» para reemplazarlo.",
-    "editedUploadEarlier": "Hecho. Alex cambió: {changes}. La página {page, number} del formulario aún tiene el archivo anterior en «{field}». Alex no puede volver allí, así que reemplaza tú el archivo en esa página antes de enviar."
+    "editedUploadEarlier": "Hecho. Alex cambió: {changes}. La página {page, number} del formulario aún tiene el archivo anterior en «{field}». Alex no puede volver allí, así que reemplaza tú el archivo en esa página antes de enviar.",
+    "onForm": "En el formulario de {company}: {reply}"
   },
   "placeholder": {
     "dictated": "(lo que escribiste)",
@@ -241,6 +246,7 @@
   },
   "settings": {
     "voiceN": "Voz {n, number}",
+    "voiceDefault": "Voz {n, number} (elegida por Alex)",
     "title": "Voz",
     "description": "Habla con Alex y escucha las respuestas. Alex solo escucha mientras el modo de voz está activado.",
     "modeHeading": "Modo de voz",

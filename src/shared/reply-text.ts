@@ -164,7 +164,10 @@ export function replyText(
       ),
     );
   }
-  const said = t(key, values);
+  const own = t(key, values);
+  // About another application's form than the open one: which company's.
+  const company = text('formCompany').trim();
+  const said = company ? t('voice:reply.onForm', { company: isolate(company), reply: own }) : own;
   // Nothing in braces is ever spoken, whichever value held it.
   return placeholders === 'spoken'
     ? said.replace(/\{\{[^{}]*\}\}/g, t('voice:speech.savedDetail'))

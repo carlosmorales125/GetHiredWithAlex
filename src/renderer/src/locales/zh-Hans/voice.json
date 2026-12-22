@@ -16,7 +16,9 @@
     "no": "否",
     "examples": "我可以说什么？",
     "sendError": "Alex 没能收到这个请求。请再试一次。",
-    "youSaid": "你说的是"
+    "youSaid": "你说的是",
+    "stopEdit": "停止这项修改",
+    "freeLeft": "{count, plural, other {你今天还剩 # 个发往OpenRouter的免费请求。}}"
   },
   "examples": {
     "anywhere": {
@@ -108,7 +110,9 @@
       "field": "表单的哪个字段？",
       "whichField": "哪个字段：{options}？",
       "other": "我还需要多一点信息。能再说详细些吗？",
-      "whichForm": "哪个表单：{options}？请打开那份申请，然后再说一次。"
+      "whichForm": "哪个表单：{options}？请打开那份申请，然后再说一次。",
+      "openForm": "Alex正在填写{company}的多份表单。请打开你指的那份申请，然后再说一次。",
+      "openForms": "Alex正在填写多份表单。请打开你指的那份申请，然后再说一次。"
     },
     "already": {
       "paused": "队列已经暂停了。",
@@ -232,7 +236,8 @@
       "options": "“{field}”是{need, select, required {必填} other {选填}}项，需要{fieldKind, select, select {从列表中选一项} radio {从几个选项中选一个} checkbox {一个复选框} file {一个要上传的文件} date {一个日期} number {一个数字} email {一个电子邮件地址} tel {一个电话号码} url {一个链接} textarea {一段较长的文字回答} other {一段简短的文字回答}}。选项有 {options}。"
     },
     "editedUpload": "完成了。Alex 更改了：{changes}。表单中的“{field}”仍是旧文件。说“上传新文件”即可替换。",
-    "editedUploadEarlier": "完成了。Alex 更改了：{changes}。表单第 {page, number} 页的“{field}”仍是旧文件。Alex 无法返回那一页，请在发送前自己在那一页替换文件。"
+    "editedUploadEarlier": "完成了。Alex 更改了：{changes}。表单第 {page, number} 页的“{field}”仍是旧文件。Alex 无法返回那一页，请在发送前自己在那一页替换文件。",
+    "onForm": "在{company}的表单上：{reply}"
   },
   "placeholder": {
     "dictated": "（你输入的内容）",
@@ -241,6 +246,7 @@
   },
   "settings": {
     "voiceN": "语音 {n, number}",
+    "voiceDefault": "语音 {n, number}（由Alex选择）",
     "title": "语音",
     "description": "和 Alex 说话并收听回复。只有在语音模式开启时，Alex 才会聆听。",
     "modeHeading": "语音模式",

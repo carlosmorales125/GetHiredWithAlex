@@ -23,7 +23,6 @@ let changed: (next: VoiceModeState) => void;
 let askNotice: () => void = () => {};
 const api = {
   voice: {
-    uiShown: vi.fn(() => Promise.resolve(true)),
     get: vi.fn(() => Promise.resolve(state)),
     set: vi.fn((on: boolean) => {
       state = { on, since: on ? 1 : null, offReason: on ? null : 'user' };
@@ -86,15 +85,10 @@ const show = async () => {
 };
 
 describe('VoiceModeButton', () => {
-  it('renders nothing while the voice interface is hidden', async () => {
-    api.voice.uiShown.mockResolvedValueOnce(false);
-    render(
-      <QueryClientProvider client={new QueryClient()}>
-        <VoiceModeButton />
-      </QueryClientProvider>,
-    );
-    await act(() => Promise.resolve());
-    expect(screen.queryByRole('button')).toBeNull();
+  it('shows for everyone, off until the user turns it on', async () => {
+    const button = await show();
+    expect(button.getAttribute('aria-pressed')).toBe('false');
+    expect(api.voice.set).not.toHaveBeenCalled();
   });
 
   it('is a toggle that names its shortcut', async () => {
@@ -106,6 +100,18 @@ describe('VoiceModeButton', () => {
     expect(tip?.textContent).toMatch(/^Shortcut: /);
     expect(button.className).toContain('min-h-11');
     expect(button.className).toContain('min-w-11');
+  });
+
+  it('closes its tooltip on Escape when the pointer opened it, focus elsewhere (WCAG 1.4.13)', async () => {
+    const button = await show();
+    const tip = document.getElementById(button.getAttribute('aria-describedby')!)!;
+    expect(tip.hidden).toBe(true);
+    fireEvent.pointerEnter(button.parentElement!);
+    expect(tip.hidden).toBe(false);
+    fireEvent.keyDown(document.body, { key: 'Escape' });
+    expect(tip.hidden).toBe(true);
+    // Escape did nothing else: Voice mode stays as it was.
+    expect(api.voice.set).not.toHaveBeenCalled();
   });
 
   it('asks first; "Not now" leaves it off and the notice unseen', async () => {

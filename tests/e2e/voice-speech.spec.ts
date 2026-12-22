@@ -21,7 +21,7 @@ function spokenRequest(): number[] {
 test('a spoken request runs the command graph and the panel shows it as said', async ({
   launch,
 }) => {
-  const { page, consoleErrors } = await launch({ ALEX_VOICE_UI: '1' });
+  const { page, consoleErrors } = await launch();
   expect((await page.evaluate(() => window.api.queue.get())).paused).toBe(false);
 
   await page.evaluate(() => window.api.voice.set(true));

@@ -375,8 +375,11 @@ export class VoiceSession {
       phase: 'preparing',
       missing: started.missing,
       cloud: this.cloud(),
-      // No OpenRouter key: the bar says to add one or listen on this computer.
-      ...(started.problem === 'cloud_not_ready' && { problem: 'cloud_not_ready' }),
+      // No OpenRouter key: the bar says to add one or listen on this computer. Once that is no
+      // longer so (local listening chosen, still waiting for a model), the note goes.
+      ...(started.problem === 'cloud_not_ready'
+        ? { problem: 'cloud_not_ready' }
+        : this.status.problem === 'cloud_not_ready' && { problem: null }),
     });
     if (started.missing.length > 0) {
       // Waits for a pause in downloads like any background download; the bar offers to download.

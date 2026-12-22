@@ -15,20 +15,27 @@ const ReporterContext = createContext<Reporter | null>(null);
 /**
  * Tells main what is open and focused, so a voice command knows what "this" means. Holds ids and
  * section names only, never text of a document. Wraps the screen; parts come from
- * `useReportContext`.
+ * `useReportContext`. Reports nothing while `active` is false (the first setup, where nothing of
+ * voice is offered).
  */
 export function ScreenContextProvider({
   screen,
+  active,
   children,
 }: {
   screen: ScreenName;
+  active: boolean;
   children: ReactNode;
 }) {
   const [reporter] = useState(createReporter);
   // A new screen is a report of its own; the parts of the screen before it leave with it.
-  useEffect(() => reporter.setScreen(screen), [reporter, screen]);
-  useEffect(() => reporter.stop, [reporter]);
-  return <ReporterContext value={reporter}>{children}</ReporterContext>;
+  useEffect(() => {
+    if (active) reporter.setScreen(screen);
+  }, [reporter, screen, active]);
+  useEffect(() => {
+    if (active) return reporter.stop;
+  }, [reporter, active]);
+  return <ReporterContext value={active ? reporter : null}>{children}</ReporterContext>;
 }
 
 /** Adds what this part of the screen knows (the open application, the focused section). */

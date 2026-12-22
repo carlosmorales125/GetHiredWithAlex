@@ -130,7 +130,6 @@ test('page text is never a command, and nothing said or typed sends the applicat
     ALEX_OLLAMA_URL: models.url,
     ALEX_PRIVATE_PAGES: '1',
     ALEX_AGENT_HEADLESS: '1',
-    ALEX_VOICE_UI: '1',
   });
   await readyToApply(page);
 

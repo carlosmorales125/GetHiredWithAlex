@@ -152,3 +152,15 @@ export type CommandContext = Omit<
   /** Missing reads as none. */
   openForms?: string[];
 };
+
+/**
+ * The company of the form a browser command goes to, when that form is another application's than
+ * the open one (or none is open), so the reply can name it; null when it is the open one's, or the
+ * company isn't known.
+ */
+export function formCompanyOf(context: CommandContext): string | null {
+  const form = context.form ?? null;
+  if (!form || form.applicationId === context.applicationId) return null;
+  const company = context.applications.find(({ id }) => id === form.applicationId)?.company;
+  return company?.trim() ? company : null;
+}

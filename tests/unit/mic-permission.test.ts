@@ -14,25 +14,24 @@ const audio: MediaRequest = {
 };
 
 describe('allowMedia', () => {
-  it.each<[string, MediaRequest, boolean, boolean]>([
-    ['audio from the main window', audio, true, true],
-    ['audio and video', { ...audio, mediaTypes: ['audio', 'video'] }, true, false],
-    ['video only', { ...audio, mediaTypes: ['video'] }, true, false],
-    ['no media types', { ...audio, mediaTypes: undefined }, true, false],
-    ['another origin', { ...audio, origin: 'https://jobs.example.com/apply' }, true, false],
-    ['another app host', { ...audio, origin: 'app://other/index.html' }, true, false],
-    ['another window', { ...audio, isMainWindow: false }, true, false],
-    ['the voice interface hidden', audio, false, false],
-    ['geolocation', { ...audio, permission: 'geolocation' }, true, false],
-    ['the screen', { ...audio, permission: 'display-capture' }, true, false],
-  ])('%s', (_name, request, shown, expected) => {
-    expect(allowMedia(request, shown)).toBe(expected);
+  it.each<[string, MediaRequest, boolean]>([
+    ['audio from the main window', audio, true],
+    ['audio and video', { ...audio, mediaTypes: ['audio', 'video'] }, false],
+    ['video only', { ...audio, mediaTypes: ['video'] }, false],
+    ['no media types', { ...audio, mediaTypes: undefined }, false],
+    ['another origin', { ...audio, origin: 'https://jobs.example.com/apply' }, false],
+    ['another app host', { ...audio, origin: 'app://other/index.html' }, false],
+    ['another window', { ...audio, isMainWindow: false }, false],
+    ['geolocation', { ...audio, permission: 'geolocation' }, false],
+    ['the screen', { ...audio, permission: 'display-capture' }, false],
+  ])('%s', (_name, request, expected) => {
+    expect(allowMedia(request)).toBe(expected);
   });
 
   it('takes the dev server only when it is given', () => {
     const dev = { ...audio, origin: 'http://localhost:5173/' };
-    expect(allowMedia(dev, true)).toBe(false);
-    expect(allowMedia(dev, true, 'http://localhost:5173')).toBe(true);
+    expect(allowMedia(dev)).toBe(false);
+    expect(allowMedia(dev, 'http://localhost:5173')).toBe(true);
   });
 });
 
@@ -52,11 +51,10 @@ function fakeSession() {
 describe('installPermissionHandlers', () => {
   const main = { id: 1 };
   const other = { id: 2 };
-  const setup = (shown = true) => {
+  const setup = () => {
     const session = fakeSession();
     installPermissionHandlers(session as never, {
       isMainWindow: (contents) => contents === main,
-      voiceUiShown: () => shown,
     });
     return session;
   };
@@ -89,14 +87,6 @@ describe('installPermissionHandlers', () => {
     expect(session.check(null, 'media', 'app://alex', audioCheck)).toBe(false);
     expect(session.check(other, 'media', 'app://alex', audioCheck)).toBe(false);
     expect(session.check(main, 'geolocation', 'app://alex', details)).toBe(false);
-  });
-
-  it('refuses everything while the voice interface is hidden', async () => {
-    const session = setup(false);
-    expect(await session.request(main, 'media', { ...details, mediaTypes: ['audio'] })).toBe(false);
-    expect(session.check(main, 'media', 'app://alex', { ...details, mediaType: 'audio' })).toBe(
-      false,
-    );
   });
 });
 

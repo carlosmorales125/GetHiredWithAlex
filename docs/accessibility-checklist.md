@@ -52,7 +52,7 @@ Do the whole list once in English and once in Arabic (Settings → Language), so
 - [ ] Updates: "Check for updates" keeps focus while Alex looks, and the result is read ("Alex is up to date…").
 - [ ] Your data: "Export all data" announces "Saved." after you pick a file.
 
-## Voice mode (hidden until 2.0.0; start an unpackaged build with `ALEX_VOICE_UI=1`)
+## Voice mode
 - [ ] The Voice mode button in the top bar is read as a toggle button with its state ("Voice mode, not pressed" or "pressed"), and its shortcut.
 - [ ] The first time, the notice about the microphone is read in full before its buttons, and focus returns to the button after it closes.
 - [ ] Turning Voice mode on announces it once; the listening bar is read (listening, hearing you, thinking, answering) without moving focus, and its Turn off button is reachable by Tab.

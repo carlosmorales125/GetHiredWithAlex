@@ -1,7 +1,6 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useEffect } from 'react';
 import type { VoiceModelStatus, VoiceStatus } from '@shared/voice-ipc';
-import { useVoiceUiShown } from './voice-mode-button';
 
 const STATUS = ['voice:getStatus'];
 const MODELS = ['voiceModels:list'];
@@ -9,22 +8,20 @@ const OFF: VoiceStatus = { phase: 'off', cloud: false, missing: [], heard: null,
 
 /** Where Voice mode is (listening, hearing, thinking…), kept current with what main sends. */
 export function useVoiceStatus(): VoiceStatus {
-  const shown = useVoiceUiShown();
   const client = useQueryClient();
-  // Main answers only while the voice interface shows.
   const { data } = useQuery({
     queryKey: STATUS,
     queryFn: () => window.api.voice.status(),
-    enabled: shown,
   });
-  useEffect(() => {
-    if (!shown) return;
-    return window.api.voice.onStatus((status) => {
-      void client.cancelQueries({ queryKey: STATUS });
-      client.setQueryData(STATUS, status);
-    });
-  }, [client, shown]);
-  return (shown && data) || OFF;
+  useEffect(
+    () =>
+      window.api.voice.onStatus((status) => {
+        void client.cancelQueries({ queryKey: STATUS });
+        client.setQueryData(STATUS, status);
+      }),
+    [client],
+  );
+  return data ?? OFF;
 }
 
 /** How much of these models is on disk, 0 to 1; null when nothing of them downloads. */

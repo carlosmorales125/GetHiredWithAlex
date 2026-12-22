@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { createAudioRelay } from '../../src/main/voice/audio-relay';
 import { VoiceModeService } from '../../src/main/voice/voice-mode';
 
-function setup(shown = true, mode: 'hands_free' | 'hold_to_talk' = 'hands_free') {
+function setup(mode: 'hands_free' | 'hold_to_talk' = 'hands_free') {
   const main = { id: 1 };
   const voice = new VoiceModeService();
   const emit = vi.fn();
@@ -10,7 +10,6 @@ function setup(shown = true, mode: 'hands_free' | 'hold_to_talk' = 'hands_free')
   const relay = createAudioRelay({
     isMainWindow: (sender) => sender === main,
     voice,
-    voiceUiShown: () => shown,
     holdToTalk: () => mode === 'hold_to_talk',
     emit,
     onMicStatus,
@@ -23,13 +22,6 @@ const frames = () => new Float32Array(1_600).fill(0.1);
 describe('relayFrames', () => {
   it('drops frames while Voice mode is off', () => {
     const { main, emit, relay } = setup();
-    relay.relayFrames(main, frames());
-    expect(emit).not.toHaveBeenCalled();
-  });
-
-  it('drops frames while the voice interface is hidden, even with Voice mode on', () => {
-    const { main, voice, emit, relay } = setup(false);
-    voice.set(true, 'user');
     relay.relayFrames(main, frames());
     expect(emit).not.toHaveBeenCalled();
   });
@@ -56,7 +48,7 @@ describe('relayFrames', () => {
 
 describe('hold to talk', () => {
   it('relays frames only while the key or button is held', () => {
-    const { main, voice, emit, relay } = setup(true, 'hold_to_talk');
+    const { main, voice, emit, relay } = setup('hold_to_talk');
     voice.set(true, 'user');
     relay.relayFrames(main, frames());
     expect(emit).not.toHaveBeenCalled();
@@ -69,7 +61,7 @@ describe('hold to talk', () => {
   });
 
   it('takes the hold only from the main window, and forgets it when Voice mode goes off', () => {
-    const { main, voice, emit, relay } = setup(true, 'hold_to_talk');
+    const { main, voice, emit, relay } = setup('hold_to_talk');
     voice.set(true, 'user');
     relay.ptt({ id: 2 }, true);
     relay.relayFrames(main, frames());
@@ -82,7 +74,7 @@ describe('hold to talk', () => {
   });
 
   it('a hold never relays while Voice mode is off', () => {
-    const { main, emit, relay } = setup(true, 'hold_to_talk');
+    const { main, emit, relay } = setup('hold_to_talk');
     relay.ptt(main, true);
     relay.relayFrames(main, frames());
     expect(emit).not.toHaveBeenCalled();
@@ -150,7 +142,7 @@ describe('a hold and the window', () => {
     ['closes', (w: ReturnType<typeof fakeWindow>) => w.emitWindow('closed')],
   ] as const) {
     it(`ends a hold when the main window's page ${what}`, () => {
-      const { main, voice, emit, relay } = setup(true, 'hold_to_talk');
+      const { main, voice, emit, relay } = setup('hold_to_talk');
       const window = fakeWindow();
       relay.watch(window.target);
       voice.set(true, 'user');

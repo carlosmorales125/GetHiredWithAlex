@@ -1429,7 +1429,12 @@ describe('the form the browser agent fills', () => {
       reply: { key: 'reply.directive.phone', params: { phone: 'work', field: 'Phone' } },
     });
     // The work phone, never the primary one the fill code would pick.
-    expect(sent.at(-1)!.directive).toMatchObject({ kind: 'value', value: '+1 555 0100' });
+    // Marked as from Your details: the fill log names them, not the person's words.
+    expect(sent.at(-1)!.directive).toMatchObject({
+      kind: 'value',
+      value: '+1 555 0100',
+      from: 'personal',
+    });
     expect(lookup).not.toHaveBeenCalled();
     const home = await run({
       name: 'fill_field',
@@ -1488,7 +1493,12 @@ describe('the form the browser agent fills', () => {
       });
       expect(sent.map(({ directive }) => directive)).toEqual(
         filled.map((label): unknown =>
-          expect.objectContaining({ kind: 'value', label, value: `value of ${label}` }),
+          expect.objectContaining({
+            kind: 'value',
+            label,
+            value: `value of ${label}`,
+            from: 'personal',
+          }),
         ),
       );
       expect(sent.every(({ how, did }) => how === 'direct' && did === 'value')).toBe(true);
@@ -1614,6 +1624,28 @@ describe('the form the browser agent fills', () => {
     expect(notes).toEqual([
       { heard: 'use {{dictated.0}} for the phone', label: null, did: 'resume' },
     ]);
+  });
+
+  it('names the company when the form is another application’s than the open one', async () => {
+    const { run } = fill();
+    const elsewhere = onForm({
+      applicationId: OTHER,
+      applications: [
+        { id: APP, company: 'Acme', title: 'Nurse' },
+        { id: OTHER, company: 'Globex', title: 'Nurse' },
+      ],
+    });
+    expect(await run({ name: 'skip_optional', args: {} }, elsewhere)).toEqual({
+      result: 'done',
+      reply: { key: 'reply.directive.skipOptional', params: { formCompany: 'Acme' } },
+    });
+    // With nothing open, too.
+    expect(
+      (await run({ name: 'list_remaining', args: {} }, onForm({ applicationId: null }))).reply
+        ?.params.formCompany,
+    ).toBe('Acme');
+    // The open application's own form needs no name.
+    expect((await run({ name: 'skip_optional', args: {} })).reply?.params).toEqual({});
   });
 
   it('never acts without a form being filled, nor on another application', async () => {

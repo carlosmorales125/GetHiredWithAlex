@@ -755,6 +755,26 @@ describe('VoiceSession', () => {
       expect(t.session.current()).toMatchObject({ phase: 'listening', problem: null });
     });
 
+    it('drops the stale key problem when local listening still waits for a model', async () => {
+      const t = setUp({
+        settings: openrouter,
+        start: (input) =>
+          (input as { stt: { engine: string } }).stt.engine === 'openrouter'
+            ? { ready: false, missing: [], problem: 'cloud_not_ready' }
+            : { ready: false, missing: ['stt-whisper-small'] },
+      });
+      await t.turnOn();
+      expect(t.session.current().problem).toBe('cloud_not_ready');
+      t.settings.stt_engine = 'local';
+      t.session.settingsChanged();
+      await flush();
+      expect(t.session.current()).toMatchObject({
+        phase: 'preparing',
+        missing: ['stt-whisper-small'],
+        problem: null,
+      });
+    });
+
     it('starts nothing for a new key while listening or off', async () => {
       const t = setUp();
       t.session.secretsChanged();

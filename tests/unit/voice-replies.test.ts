@@ -48,6 +48,15 @@ describe('replyText', () => {
       'en',
     ).replace(/[\u2068\u2069]/g, '');
 
+  it('names the company of a form other than the open application’s', () => {
+    expect(say('reply.directive.value', { field: 'Phone', formCompany: 'Acme' })).toBe(
+      "On the Acme form: Okay. I'll put that in “Phone”.",
+    );
+    expect(say('reply.clarify.openForm', { company: 'Acme' })).toBe(
+      'Alex is filling more than one form for Acme. Open the application you mean, then ask again.',
+    );
+  });
+
   it('names a field, lists what is left and explains a field in words', () => {
     expect(say('reply.directive.value', { field: 'Phone' })).toBe(
       "Okay. I'll put that in “Phone”.",

@@ -14,7 +14,7 @@ import { MicTest } from './mic-test';
 import { primaryLanguage } from './playback';
 import { acceleratorFromEvent, currentSystem, formatShortcut } from './shortcut';
 import { useVoiceMode } from './use-voice-mode';
-import { useVoiceShortcut, useVoiceUiShown } from './voice-mode-button';
+import { useVoiceShortcut } from './voice-mode-button';
 import { VoiceModelsList } from './voice-models-list';
 import { hearsInCloud, VoiceNotice } from './voice-notice';
 
@@ -616,11 +616,9 @@ function PrivacySettings() {
   );
 }
 
-/** Settings → Voice (spec section 11). Shown only with the voice interface (`voice:uiShown`). */
+/** Settings → Voice (spec section 11). */
 export function VoiceSettings() {
   const { t } = useTranslation('voice');
-  const shown = useVoiceUiShown();
-  if (!shown) return null;
   return (
     <Section id="voice" title={t('settings.title')}>
       <p className="mt-3">{t('settings.description')}</p>

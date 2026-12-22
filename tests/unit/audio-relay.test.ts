@@ -2,13 +2,14 @@ import { describe, expect, it, vi } from 'vitest';
 import { createAudioRelay } from '../../src/main/voice/audio-relay';
 import { VoiceModeService } from '../../src/main/voice/voice-mode';
 
-function setup() {
+function setup(shown = true) {
   const main = { id: 1 };
   const voice = new VoiceModeService();
   const emit = vi.fn();
   const relay = createAudioRelay({
     isMainWindow: (sender) => sender === main,
     voice,
+    voiceUiShown: () => shown,
     emit,
   });
   return { main, voice, emit, relay };
@@ -19,6 +20,13 @@ const frames = () => new Float32Array(1_600).fill(0.1);
 describe('relayFrames', () => {
   it('drops frames while Voice mode is off', () => {
     const { main, emit, relay } = setup();
+    relay.relayFrames(main, frames());
+    expect(emit).not.toHaveBeenCalled();
+  });
+
+  it('drops frames while the voice interface is hidden, even with Voice mode on', () => {
+    const { main, voice, emit, relay } = setup(false);
+    voice.set(true, 'user');
     relay.relayFrames(main, frames());
     expect(emit).not.toHaveBeenCalled();
   });

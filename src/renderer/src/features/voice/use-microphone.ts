@@ -1,7 +1,13 @@
 import { useEffect } from 'react';
 import { useAppearance } from '@/lib/appearance';
 import workletUrl from './capture.worklet.ts?worker&url';
-import { defaultMicrophoneDeps, micProblem, openMicrophone, type Microphone } from './microphone';
+import {
+  defaultMicrophoneDeps,
+  deviceGone,
+  micProblem,
+  openMicrophone,
+  type Microphone,
+} from './microphone';
 import { useVoiceUiShown } from './voice-mode-button';
 import { useVoiceMode } from './use-voice-mode';
 
@@ -41,14 +47,15 @@ export function useMicrophone(): void {
       );
 
     void (async () => {
+      // Main refused or is restarting: not the person's setting, so nothing to tell them.
       const access = await window.api.voice.micAccess().catch(() => null);
-      if (stopped) return;
-      if (!access?.ok) return report('denied');
+      if (stopped || !access) return;
+      if (!access.ok) return report(access.problem);
       try {
         mic = await open(deviceId);
       } catch (error) {
         // The device from Settings is gone: the system's default, once.
-        if (deviceId === null || micProblem(error) !== 'no_device' || stopped) {
+        if (deviceId === null || !deviceGone(error) || stopped) {
           return report(micProblem(error));
         }
         try {

@@ -1,11 +1,17 @@
-import { describe, expect, it, vi } from 'vitest';
-import {
-  CAPTURE_PROCESSOR,
-  liveAudioTracks,
-  micProblem,
-  openMicrophone,
-  type MicrophoneDeps,
-} from '../../src/renderer/src/features/voice/microphone';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import type * as Microphone from '../../src/renderer/src/features/voice/microphone';
+import type { MicrophoneDeps } from '../../src/renderer/src/features/voice/microphone';
+
+type Module = typeof Microphone;
+/** A fresh copy for every test, so no test sees another's tracks. */
+let module: Module;
+beforeEach(async () => {
+  vi.resetModules();
+  module = await import('../../src/renderer/src/features/voice/microphone');
+});
+const openMicrophone: Module['openMicrophone'] = (...args) => module.openMicrophone(...args);
+const liveAudioTracks = () => module.liveAudioTracks();
+const micProblem: Module['micProblem'] = (error) => module.micProblem(error);
 
 class FakeTrack extends EventTarget {
   readyState: 'live' | 'ended' = 'live';
@@ -174,6 +180,17 @@ describe('micProblem', () => {
   });
 });
 
+describe('deviceGone', () => {
+  const named = (name: string) => Object.assign(new Error(name), { name });
+  it('is true only when the device is missing', () => {
+    expect(module.deviceGone(named('NotFoundError'))).toBe(true);
+    expect(module.deviceGone(named('OverconstrainedError'))).toBe(true);
+    expect(module.deviceGone(named('NotReadableError'))).toBe(false);
+    expect(module.deviceGone(named('NotAllowedError'))).toBe(false);
+    expect(module.deviceGone(new Error('worklet failed'))).toBe(false);
+  });
+});
+
 it('names its processor', () => {
-  expect(CAPTURE_PROCESSOR).toBe('alex-capture');
+  expect(module.CAPTURE_PROCESSOR).toBe('alex-capture');
 });

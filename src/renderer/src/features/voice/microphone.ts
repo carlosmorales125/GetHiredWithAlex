@@ -147,8 +147,17 @@ export async function openMicrophone(
   return { close };
 }
 
+const nameOf = (error: unknown) =>
+  error instanceof Error || error instanceof DOMException ? error.name : '';
+
+/** The chosen device isn't there (any more), so the system's default may still work. */
+export function deviceGone(error: unknown): boolean {
+  const name = nameOf(error);
+  return name === 'NotFoundError' || name === 'OverconstrainedError';
+}
+
 /** What a failed `getUserMedia` means for the person. */
 export function micProblem(error: unknown): Exclude<MicStatus, 'open' | 'lost'> {
-  const name = error instanceof Error || error instanceof DOMException ? error.name : '';
+  const name = nameOf(error);
   return name === 'NotAllowedError' || name === 'SecurityError' ? 'denied' : 'no_device';
 }

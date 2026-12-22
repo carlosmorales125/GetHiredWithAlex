@@ -672,6 +672,7 @@ async function start(environment: Environment): Promise<void> {
   const audio = createAudioRelay<WebContents>({
     isMainWindow: isMainContents,
     voice,
+    voiceUiShown: () => environment.voiceUi,
     emit: (event, payload) => worker.emit(event, payload),
   });
   onSend('voice:frames', ({ samples }, event) => audio.relayFrames(event.sender, samples));

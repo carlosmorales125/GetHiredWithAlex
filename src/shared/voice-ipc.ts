@@ -9,7 +9,11 @@ import { MAX_FRAME_SAMPLES } from './worker-protocol';
 export const voiceOffReasonSchema = z.enum(['user', 'idle', 'sleep', 'lock', 'mic_lost', 'quit']);
 export type VoiceOffReason = z.infer<typeof voiceOffReasonSchema>;
 
-export const micStatusSchema = z.enum(['open', 'denied', 'no_device', 'lost']);
+/**
+ * `denied`: the person's own setting (the browser's or the system's); `restricted`: the system
+ * refuses for another reason, such as a device policy, which the person may not be able to change.
+ */
+export const micStatusSchema = z.enum(['open', 'denied', 'restricted', 'no_device', 'lost']);
 export type MicStatus = z.infer<typeof micStatusSchema>;
 
 /** Voice mode is never saved: it is off at every start. */

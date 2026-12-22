@@ -1,4 +1,4 @@
-import { readdirSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Page } from '@playwright/test';
 import { startJobSite } from '../fixtures/job-site';
@@ -35,31 +35,45 @@ async function countFrames({ app }: Alex): Promise<() => Promise<number>> {
 }
 
 /**
- * Whether this computer gives the test audio at all. On macOS Chromium's audio service still asks
- * the system, which never answers for a terminal without Microphone access (System Settings →
- * Privacy & Security → Microphone).
+ * What the main window gets from `getUserMedia`: `ok`, the error's name, or `timeout` when the
+ * system never answers. On macOS Chromium's audio service still asks the system, which never
+ * answers for a terminal without Microphone access (System Settings → Privacy & Security →
+ * Microphone). Only that is a reason to skip; a refusal is a failure.
  */
-const audioWorks = (page: Page) =>
+const tryAudio = (page: Page) =>
   page.evaluate(() =>
     Promise.race([
       navigator.mediaDevices.getUserMedia({ audio: true }).then(
         (stream) => {
           stream.getTracks().forEach((track) => track.stop());
-          return true;
+          return 'ok';
         },
-        () => false,
+        (error: Error) => error.name,
       ),
-      new Promise<boolean>((done) => setTimeout(() => done(false), 8_000)),
+      new Promise<string>((done) => setTimeout(() => done('timeout'), 8_000)),
     ]),
   );
+
+/** The fixture as 16 kHz mono samples (16-bit PCM WAV). */
+function fixtureSamples(): number[] {
+  const wav = readFileSync(join(root, 'tests/fixtures/voice/pause-the-queue.wav'));
+  let offset = 12;
+  while (wav.toString('ascii', offset, offset + 4) !== 'data') {
+    offset += 8 + wav.readUInt32LE(offset + 4);
+  }
+  const length = wav.readUInt32LE(offset + 4) / 2;
+  return Array.from({ length }, (_, index) => wav.readInt16LE(offset + 8 + index * 2) / 32_768);
+}
 
 test('opens the microphone only while Voice mode is on', async ({ launch }) => {
   const alex = await launch({ ALEX_VOICE_UI: '1' }, fakeMic);
   const { page } = alex;
+  const audio = await tryAudio(page);
   test.skip(
-    !(await audioWorks(page)),
+    audio === 'timeout',
     'No microphone audio here (on macOS, allow Microphone for the terminal running the tests)',
   );
+  expect(audio).toBe('ok');
   const frames = await countFrames(alex);
   expect(await liveTracks(page)).toBe(0);
 
@@ -142,4 +156,36 @@ test('the capture worklet loads under the security policy and sends 100 ms batch
   expect(sizes.length).toBeGreaterThanOrEqual(9);
   expect(new Set(sizes)).toEqual(new Set([1_600]));
   expect(consoleErrors).toEqual([]);
+});
+
+test("audio fed in test builds takes the microphone's path to the worker", async ({ launch }) => {
+  const alex = await launch({ ALEX_VOICE_UI: '1' });
+  const frames = await countFrames(alex);
+  const samples = fixtureSamples();
+  const feed = (input: number[]) =>
+    alex.page.evaluate(
+      (values) =>
+        (
+          window as unknown as { __alexFeedAudio: (s: number[]) => Promise<number> }
+        ).__alexFeedAudio(values),
+      input,
+    );
+  // Off: main drops every batch.
+  await feed(samples.slice(0, 3_200));
+  expect(await frames()).toBe(0);
+
+  await alex.page.evaluate(() => window.api.voice.set(true));
+  const sent = await feed(samples);
+  expect(sent).toBe(Math.ceil(samples.length / 1_600));
+  await expect.poll(frames).toBe(sent);
+});
+
+test('no audio hooks without ALEX_TEST_HOOKS', async ({ launch }) => {
+  const { page } = await launch({ ALEX_TEST_HOOKS: '0' });
+  expect(
+    await page.evaluate(() => [
+      typeof (window as unknown as Record<string, unknown>).__alexFeedAudio,
+      typeof (window as unknown as Record<string, unknown>).__alexAudioTracks,
+    ]),
+  ).toEqual(['undefined', 'undefined']);
 });

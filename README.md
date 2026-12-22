@@ -2,7 +2,8 @@
 
 Alex is a free desktop app for Windows, macOS and Linux that helps you apply for jobs: it tailors
 your resume and cover letter with AI and, if you want, fills in the application. You always review
-and submit it yourself.
+and submit it yourself. From Alex 2.0 you can also talk to Alex: Voice mode, off until you turn it
+on, understands you on your computer by default and never saves your audio.
 
 **Status: released.** Download Alex from [GetHiredWithAlex.com](https://gethiredwithalex.com) or
 this repo's Releases. The [User Agreement](legal/terms.md) and [Privacy Policy](legal/privacy.md)

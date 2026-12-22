@@ -183,7 +183,7 @@ const api = {
   review: {
     /** Save what was typed now; answer with `flushed`. */
     onFlush: subscribe('review:flush'),
-    flushed: (id: string) => send('review:flushed', { id }),
+    flushed: (id: string, ok: boolean) => send('review:flushed', { id, ok }),
     onShowChanges: subscribe('review:showChanges'),
   },
   commands: {

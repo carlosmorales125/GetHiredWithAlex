@@ -1,6 +1,6 @@
 import { useEffect, useEffectEvent, useState } from 'react';
 
-/** Saves what the review holds that isn't saved yet. */
+/** Saves what the review holds that isn't saved yet; rejects when it couldn't. */
 type Flusher = () => Promise<unknown>;
 
 const flushers = new Map<string, Flusher>();
@@ -16,9 +16,11 @@ let showWanted: string | null = null;
 export function listenForReviewRequests(): () => void {
   const offFlush = window.api.review.onFlush(({ id, applicationId }) => {
     const flush = flushers.get(applicationId);
-    void (flush ? flush() : Promise.resolve())
-      .catch(() => undefined)
-      .finally(() => window.api.review.flushed(id));
+    // A save that failed says so: main then approves or writes nothing from older text.
+    void (flush ? flush() : Promise.resolve()).then(
+      () => window.api.review.flushed(id, true),
+      () => window.api.review.flushed(id, false),
+    );
   });
   const offShow = window.api.review.onShowChanges(({ applicationId }) => {
     showWanted = applicationId;

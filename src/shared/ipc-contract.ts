@@ -392,7 +392,8 @@ export const ipcContract = {
       resume: tailoredResumeSchema,
       letter: letterSchema,
     }),
-    output: z.void(),
+    /** False when nothing was saved: the review it was typed in isn't waiting any more. */
+    output: z.boolean(),
   },
   /** An edit to one document, checked against its sources and kept as a new version. */
   'documents:edit': {
@@ -435,18 +436,21 @@ export const ipcContract = {
   /**
    * Adds a fact the person stated (a change at `path` of a version the edit service marked as in
    * their own words) to the base resume the review was written from. Asked only after a confirm.
+   * `text` is what the confirm showed: when the base resume changed since and main would add other
+   * text, it adds nothing (`changed`).
    */
   'documents:addStated': {
     input: z.strictObject({
       id: applicationIdSchema,
       versionId: z.uuid(),
       path: documentPathSchema,
+      text: z.string().min(1).max(20_000),
     }),
     output: z.discriminatedUnion('ok', [
       z.object({ ok: z.literal(true) }),
       z.object({
         ok: z.literal(false),
-        reason: z.enum(['gone', 'no_place', 'already', 'never_kept']),
+        reason: z.enum(['gone', 'no_place', 'already', 'never_kept', 'changed']),
       }),
     ]),
   },

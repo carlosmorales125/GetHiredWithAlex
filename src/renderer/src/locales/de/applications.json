@@ -204,7 +204,8 @@
       "already": "{name} enthält das schon.",
       "no_place": "Alex weiß nicht, wohin das in {name} gehört. Sie können es selbst im Bereich Lebensläufe hinzufügen.",
       "never_kept": "Alex speichert keine Ausweisnummern, Geburtsdaten oder ähnliche Angaben, daher wurde nichts hinzugefügt.",
-      "gone": "Diese Änderung gibt es nicht mehr, daher wurde nichts hinzugefügt."
+      "gone": "Diese Änderung gibt es nicht mehr, daher wurde nichts hinzugefügt.",
+      "changed": "{name} hat sich geändert, seit Sie es angesehen haben, daher wurde nichts hinzugefügt. Prüfen Sie den Text und versuchen Sie es noch einmal."
     }
   },
   "files": {

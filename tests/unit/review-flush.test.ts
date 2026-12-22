@@ -19,12 +19,20 @@ describe('ReviewFlush', () => {
     expect(sent).toHaveLength(1);
     expect(sent[0]!.applicationId).toBe(APP);
     expect(done).toBe(false);
-    flush.flushed('another id');
+    flush.flushed('another id', true);
     await Promise.resolve();
     expect(done).toBe(false);
-    flush.flushed(sent[0]!.id);
+    flush.flushed(sent[0]!.id, true);
     await waiting;
     expect(done).toBe(true);
+  });
+
+  it('answers false when the review says its save failed', async () => {
+    const sent: { id: string; applicationId: string }[] = [];
+    const flush = new ReviewFlush({ send: (request) => sent.push(request) > 0 });
+    const waiting = flush.request(APP);
+    flush.flushed(sent[0]!.id, false);
+    await expect(waiting).resolves.toBe(false);
   });
 
   it('gives up after 2 seconds without an answer, and goes on at once without a window', async () => {

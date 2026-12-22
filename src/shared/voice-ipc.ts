@@ -191,8 +191,11 @@ export const voiceSends = {
    * (menu or global) toggles nothing and the global one is let go, so the keys reach the field.
    */
   'voice:recordingShortcut': z.strictObject({ recording: z.boolean() }),
-  /** The review saved what the person typed, as `review:flush` asked. Only the main window. */
-  'review:flushed': z.strictObject({ id: z.uuid() }),
+  /**
+   * The review saved what the person typed, as `review:flush` asked (`ok`), or couldn't (a save
+   * refused or the review moved on): then nothing goes on from it. Only the main window.
+   */
+  'review:flushed': z.strictObject({ id: z.uuid(), ok: z.boolean() }),
 };
 
 /** Voice messages from main. Spread into `ipcEvents`. */
@@ -226,7 +229,8 @@ export const voiceEvents = {
   'voice:askNotice': z.null(),
   /**
    * A request is about to approve or write the documents again: the review saves what the person
-   * typed at once and answers with `review:flushed`. Main goes on after 2 s without an answer.
+   * typed at once and answers with `review:flushed`. Without an answer within 2 s, or with a
+   * failed save, main refuses the request (Alex is busy): nothing goes on from older text.
    */
   'review:flush': z.strictObject({ id: z.uuid(), applicationId: z.uuid() }),
   /** "Show me what changed": the review brings Alex's changes into view and moves focus there. */

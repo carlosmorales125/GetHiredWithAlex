@@ -355,6 +355,32 @@ describe('adding what the person said', () => {
     ).toEqual({ ok: false, reason: 'already' });
   });
 
+  it('adds nothing when the text it would add is not what the person confirmed', async () => {
+    const id = await ready();
+    const doc = {
+      ...tailoredFrom(baseOf(id)),
+      summary: 'Nurse for ten years. I led a team of five. Night shifts suit me.',
+    };
+    const before = 'Nurse for ten years.';
+    expect(
+      service.addStated(id, {
+        doc,
+        path: { section: 'summary' },
+        before,
+        shown: 'I led a team of five.',
+      }),
+    ).toEqual({ ok: false, reason: 'changed' });
+    expect(baseOf(id).basics.summary).toBe(before);
+    expect(
+      service.addStated(id, {
+        doc,
+        path: { section: 'summary' },
+        before,
+        shown: 'I led a team of five. Night shifts suit me.',
+      }),
+    ).toEqual({ ok: true });
+  });
+
   it('adds a bullet to the same entry of the base resume', async () => {
     const id = await ready();
     const doc = tailoredFrom(baseOf(id));

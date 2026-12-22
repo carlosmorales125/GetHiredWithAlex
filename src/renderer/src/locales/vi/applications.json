@@ -204,7 +204,8 @@
       "already": "{name} đã có nội dung này.",
       "no_place": "Alex không biết nên đặt nội dung này ở đâu trong {name}. Bạn có thể tự thêm ở màn hình CV.",
       "never_kept": "Alex không lưu số giấy tờ tùy thân, ngày sinh hay thông tin tương tự, nên không có gì được thêm.",
-      "gone": "Thay đổi này không còn nữa, nên không có gì được thêm."
+      "gone": "Thay đổi này không còn nữa, nên không có gì được thêm.",
+      "changed": "{name} đã thay đổi kể từ lúc bạn xem, nên không có gì được thêm. Hãy kiểm tra nội dung và thử lại."
     }
   },
   "files": {

@@ -44,7 +44,7 @@ interface Options {
 type Row = typeof table.$inferSelect;
 
 export type AddStatedResult =
-  { ok: true } | { ok: false; reason: 'gone' | 'no_place' | 'already' | 'never_kept' };
+  { ok: true } | { ok: false; reason: 'gone' | 'no_place' | 'already' | 'never_kept' | 'changed' };
 const checksSchema = z.object({ unsupported: z.array(z.string()), missing: z.array(z.string()) });
 const EXTENSIONS = { pdf: '.pdf', docx: '.docx', text: '.txt' } as const;
 
@@ -182,11 +182,17 @@ export class ResumeService {
   /**
    * Adds a fact the person stated in their own words (from an application's review) to this base
    * resume, after they confirmed it: in the place code finds for it, never a guessed one, and never
-   * what Alex doesn't keep (an ID number, a date of birth and the like).
+   * what Alex doesn't keep (an ID number, a date of birth and the like). `shown` is the text the
+   * person confirmed: when the resume changed since and the text added would differ, nothing is.
    */
   addStated(
     id: string,
-    fact: { doc: TailoredResume | Letter; path: DocumentPath; before: string | null },
+    fact: {
+      doc: TailoredResume | Letter;
+      path: DocumentPath;
+      before: string | null;
+      shown?: string;
+    },
   ): AddStatedResult {
     const row = this.row(id);
     if (!row || row.structuredJson === null) return { ok: false, reason: 'gone' };
@@ -194,6 +200,7 @@ export class ResumeService {
     const addition = statedAddition(base, fact.doc, fact.path, fact.before);
     if (!addition.ok) return addition;
     const { text } = addition;
+    if (fact.shown !== undefined && fact.shown !== text) return { ok: false, reason: 'changed' };
     if (removeForbidden(text) !== text || isNeverKept('', text)) {
       return { ok: false, reason: 'never_kept' };
     }

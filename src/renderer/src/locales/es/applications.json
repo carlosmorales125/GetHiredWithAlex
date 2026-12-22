@@ -204,7 +204,8 @@
       "already": "{name} ya dice esto.",
       "no_place": "Alex no sabe dónde va esto en {name}. Puedes añadirlo tú en la pantalla Currículums.",
       "never_kept": "Alex no guarda números de identificación, fechas de nacimiento ni datos parecidos, así que no se añadió nada.",
-      "gone": "Este cambio ya no está, así que no se añadió nada."
+      "gone": "Este cambio ya no está, así que no se añadió nada.",
+      "changed": "{name} cambió desde que lo viste, así que no se añadió nada. Revisa el texto e inténtalo de nuevo."
     }
   },
   "files": {

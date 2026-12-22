@@ -327,10 +327,10 @@ export function registerHandlers(
   handle('documents:keepTyping', ({ id, kind, ...typing }) =>
     services.documentEdits.keepTyping(id, kind, typing),
   );
-  handle('documents:addStated', ({ id, versionId, path }) => {
+  handle('documents:addStated', ({ id, versionId, path, text }) => {
     const fact = services.documentEdits.statedFact(id, versionId, path);
     return fact
-      ? resumes.addStated(fact.resumeId, { ...fact, path })
+      ? resumes.addStated(fact.resumeId, { ...fact, path, shown: text })
       : { ok: false, reason: 'gone' };
   });
   handle('documents:undo', ({ id, kind }) => services.documentEdits.undo(id, kind));

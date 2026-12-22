@@ -204,7 +204,8 @@
       "already": "{name} already says this.",
       "no_place": "Alex can't tell where this goes in {name}. You can add it yourself on the Resumes screen.",
       "never_kept": "Alex doesn't keep ID numbers, birth dates or similar details, so nothing was added.",
-      "gone": "This change isn't there anymore, so nothing was added."
+      "gone": "This change isn't there anymore, so nothing was added.",
+      "changed": "{name} changed since you looked, so nothing was added. Check the text and try again."
     }
   },
   "files": {

@@ -13,10 +13,11 @@ interface Options {
  * Before a request changes, approves or has the documents written again, the review saves what the
  * person typed and hasn't saved yet (its saves wait for a pause in typing). Waits for the review to
  * say it is done, for 2 s at most: a review that isn't open has nothing to save. False when the
- * review didn't answer in time: its typing may not be saved, so nothing should go on from it.
+ * review didn't answer in time, or said its save failed: its typing may not be saved, so nothing
+ * should go on from it.
  */
 export class ReviewFlush {
-  private readonly waiting = new Map<string, () => void>();
+  private readonly waiting = new Map<string, (saved: boolean) => void>();
 
   constructor(private readonly options: Options) {}
 
@@ -29,13 +30,13 @@ export class ReviewFlush {
         resolve(saved);
       };
       const timer = setTimeout(() => done(false), this.options.timeoutMs ?? FLUSH_TIMEOUT_MS);
-      this.waiting.set(id, () => done(true));
+      this.waiting.set(id, done);
       if (!this.options.send({ id, applicationId })) done(true);
     });
   }
 
-  /** The review saved, for the request with this id. Any other id does nothing. */
-  flushed(id: string): void {
-    this.waiting.get(id)?.();
+  /** The review saved (`ok`) or couldn't, for the request with this id. Any other id does nothing. */
+  flushed(id: string, ok: boolean): void {
+    this.waiting.get(id)?.(ok);
   }
 }

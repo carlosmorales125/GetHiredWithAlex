@@ -6,6 +6,7 @@ import { and, eq, sql } from 'drizzle-orm';
 import { z } from 'zod';
 import {
   APPLICATION_STATUSES,
+  APPROVED_STATUSES,
   applicationQuestionSchema,
   FILE_KINDS,
   type FileKind,
@@ -137,18 +138,6 @@ function toSummary(
  * The applications the user has started. Each one is its own run, with the run's id, so that no
  * application can see the work of another.
  */
-/**
- * Statuses whose documents the user approved: they may be written as files. Not while applying: the
- * browser agent may be uploading them.
- */
-const APPROVED = new Set<string>([
-  'documents_ready',
-  'submitted',
-  'interviewing',
-  'offer',
-  'rejected',
-] satisfies ApplicationStatus[]);
-
 export class ApplicationService {
   constructor(private readonly options: Options) {
     const known = new Set(options.runs.list().map(({ id }) => id));
@@ -361,7 +350,7 @@ export class ApplicationService {
   ): Promise<boolean> {
     const row = this.row(id);
     const exporter = this.options.exportDocuments;
-    if (!row || !APPROVED.has(row.status) || !exporter) return false;
+    if (!row || !APPROVED_STATUSES.has(row.status as ApplicationStatus) || !exporter) return false;
     const latest = <K extends 'resume' | 'letter'>(kind: K) =>
       this.documents(id).findLast((version) => version.kind === kind)?.content;
     const resume = given?.resume ?? (latest('resume') as TailoredResume | undefined);
@@ -427,8 +416,8 @@ export class ApplicationService {
   saveDocuments(
     id: string,
     { round, resume, letter }: { round: number; resume: TailoredResume; letter: Letter },
-  ): void {
-    if (!this.row(id)) return;
+  ): boolean {
+    if (!this.row(id)) return false;
     // Only while the user reviews that round. Later, the answer carries the edits, and a save that
     // arrives late must not hide what Alex wrote next.
     const view = this.options.runs.list().find((run) => run.id === id);
@@ -438,9 +427,10 @@ export class ApplicationService {
       question.success &&
       question.data.kind === 'review_documents' &&
       question.data.round === round;
-    if (!reviewing) return;
+    if (!reviewing) return false;
     this.keep(id, 'resume', resume, { author: 'you' });
     this.keep(id, 'letter', letter, { author: 'you' });
+    return true;
   }
 
   /** Call this whenever a run changes. */

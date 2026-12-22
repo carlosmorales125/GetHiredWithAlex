@@ -307,12 +307,17 @@ describe('documents', () => {
     await waitForStart(1);
     review(id, 0, 'First.');
     const mine = { round: 0, resume: { ...NURSE.resume, summary: 'Mine.' }, letter };
-    service.saveDocuments(id, mine);
-    service.saveDocuments(id, mine);
-    // Too late: Alex is already writing the next round, which the user's answer carries.
-    service.saveDocuments(id, { ...mine, round: 1, letter: { ...letter, closing: 'Bye,' } });
+    expect(service.saveDocuments(id, mine)).toBe(true);
+    expect(service.saveDocuments(id, mine)).toBe(true);
+    // Too late: Alex is already writing the next round, which the user's answer carries. It says
+    // nothing was saved, so a request waiting on the save goes on from nothing.
+    expect(
+      service.saveDocuments(id, { ...mine, round: 1, letter: { ...letter, closing: 'Bye,' } }),
+    ).toBe(false);
     review(id, 1, 'Second.');
-    service.saveDocuments(id, { ...mine, round: 0, letter: { ...letter, closing: 'Late,' } });
+    expect(
+      service.saveDocuments(id, { ...mine, round: 0, letter: { ...letter, closing: 'Late,' } }),
+    ).toBe(false);
     expect(
       service.documents(id).map(({ kind, version, author }) => [kind, version, author]),
     ).toEqual([

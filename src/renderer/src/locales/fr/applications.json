@@ -204,7 +204,8 @@
       "already": "{name} le dit déjà.",
       "no_place": "Alex ne sait pas où placer ceci dans {name}. Vous pouvez l’ajouter vous-même dans l’écran CV.",
       "never_kept": "Alex ne conserve pas les numéros d’identité, dates de naissance ou données semblables : rien n’a été ajouté.",
-      "gone": "Cette modification n’existe plus : rien n’a été ajouté."
+      "gone": "Cette modification n’existe plus : rien n’a été ajouté.",
+      "changed": "{name} a changé depuis que vous l’avez consulté : rien n’a été ajouté. Vérifiez le texte et réessayez."
     }
   },
   "files": {

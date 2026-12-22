@@ -869,7 +869,12 @@ function Editor({
     // Typing under an edit is kept first; then what the form holds then is saved.
     const now = await edits.settled();
     if (!edits.isSaved(now)) {
-      await window.api.applications.saveDocuments({ id, round: review.round, ...cleaned(now) });
+      const saved = await window.api.applications.saveDocuments({
+        id,
+        round: review.round,
+        ...cleaned(now),
+      });
+      if (!saved) throw new Error('The review moved on before its typing was saved');
     }
   });
   const answer = useMutation({

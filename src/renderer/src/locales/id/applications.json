@@ -204,7 +204,8 @@
       "already": "{name} sudah memuat ini.",
       "no_place": "Alex tidak tahu di mana ini harus ditaruh di {name}. Anda bisa menambahkannya sendiri di layar CV.",
       "never_kept": "Alex tidak menyimpan nomor identitas, tanggal lahir, atau data serupa, jadi tidak ada yang ditambahkan.",
-      "gone": "Perubahan ini sudah tidak ada, jadi tidak ada yang ditambahkan."
+      "gone": "Perubahan ini sudah tidak ada, jadi tidak ada yang ditambahkan.",
+      "changed": "{name} sudah berubah sejak Anda melihatnya, jadi tidak ada yang ditambahkan. Periksa teksnya dan coba lagi."
     }
   },
   "files": {

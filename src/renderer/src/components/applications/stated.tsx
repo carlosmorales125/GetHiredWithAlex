@@ -39,8 +39,9 @@ export function StatedFact({
   const { data, refetch } = useResume(resumeId);
   const [added, setAdded] = useState(false);
   const add = useMutation({
-    mutationFn: () =>
-      window.api.documents.addStated({ id: applicationId, versionId, path: change.path }),
+    // The text the person confirmed: main adds nothing else.
+    mutationFn: (text: string) =>
+      window.api.documents.addStated({ id: applicationId, versionId, path: change.path, text }),
     onSuccess: (result) => {
       if (result.ok) {
         setAdded(true);
@@ -80,7 +81,7 @@ export function StatedFact({
           }
           confirmLabel={t('review.stated.confirm')}
           cancelLabel={t('review.stated.cancel')}
-          onConfirm={() => add.mutate()}
+          onConfirm={() => add.mutate(offer.text)}
         >
           {t('review.stated.add', { name })}
         </ConfirmButton>

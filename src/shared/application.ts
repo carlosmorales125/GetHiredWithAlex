@@ -269,6 +269,18 @@ export const APPLICATION_STATUSES = [
 ] as const;
 export type ApplicationStatus = (typeof APPLICATION_STATUSES)[number];
 
+/**
+ * Statuses whose documents the user approved: their files may be written again. Not while
+ * applying: the browser agent may be uploading them.
+ */
+export const APPROVED_STATUSES: ReadonlySet<ApplicationStatus> = new Set([
+  'documents_ready',
+  'submitted',
+  'interviewing',
+  'offer',
+  'rejected',
+]);
+
 /** Statuses the user can choose, when Alex isn't working on the application. */
 export const USER_STATUSES = [
   'submitted',

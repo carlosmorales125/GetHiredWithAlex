@@ -93,7 +93,7 @@
       "accountTitle": "No account, no tracking",
       "accountText": "No sign-up, no analytics and no telemetry, in the app or on this site.",
       "voiceTitle": "You choose when Alex listens",
-      "voiceText": "Alex listens only while you have Voice mode on, shows that it's on wherever you look, and never saves your audio."
+      "voiceText": "Alex listens only while you have Voice mode on, shows that it's on in the top bar, a listening bar and a floating badge, and never saves your audio."
     },
     "privacyLink": "How Alex protects your privacy",
     "support": {
@@ -144,7 +144,7 @@
       "text": "If you use OpenRouter, the provider of the model you chose receives what each task needs:",
       "items": "<li>your resume text and work history, skills and education;</li><li>the job postings you add;</li><li>your past cover letters, as style examples, with names and contact details removed first;</li><li>your answers to open-ended questions on job forms;</li><li>the content of the job pages the browser agent reads.</li>",
       "notice": "Alex tells you before the first time it sends this kind of information to a provider on the internet. Free models may log requests or use them for training, depending on the provider and your OpenRouter settings.",
-      "voice": "the commands you type or say, with your details replaced by placeholders, and the names of the screen, document and applications they're about."
+      "voice": "the commands you type or say, with your details replaced by placeholders, and what's on Alex's screen at that moment: the screen, document and part in focus, whether the queue is paused, the companies and job titles of your applications, the answers offered by a question Alex is waiting on (these can include your resumes' names, and so your name), and the labels of the form Alex is filling, never what's typed into it. Short requests Alex recognizes by itself, such as “undo”, go to no model. Unless you choose to have Alex respond only when you say “Alex” first, every sentence Alex hears is sent, even one not meant for Alex."
     },
     "fresh": {
       "title": "A fresh start for every application",
@@ -161,7 +161,7 @@
     "voice": {
       "title": "Voice",
       "lead": "You control when Voice mode is on.",
-      "items": "<li>Alex listens only after you turn on Voice mode. It's off when Alex starts, unless you turn on \"Start Alex with Voice mode on\" in Settings → Voice.</li><li>While it's on, it's always clearly shown: on the Voice mode button, in a listening bar, in a small floating badge, in the tray or menu bar icon and in the window title.</li><li>It turns off on its own after {minutes} minutes of silence, when your computer sleeps or reports that it's locked, and when Alex quits.</li><li>Speech is processed on your computer by default, and your audio is never saved.</li><li>What you say is turned into text, with your details replaced by placeholders, before it goes to the AI model you chose for commands.</li><li>With optional OpenRouter speech, what you say while Voice mode is on is sent to OpenRouter, and Alex tells you before you turn it on.</li>",
+      "items": "<li>Alex listens only after you turn on Voice mode. It's off when Alex starts, unless you turn on \"Start Alex with Voice mode on\" in Settings → Voice.</li><li>While it's on, it's always clearly shown: on the Voice mode button, in a listening bar, in a small floating badge, in the tray or menu bar icon and in the window title.</li><li>It turns off on its own after {minutes} minutes of silence, when your computer sleeps or reports that it's locked, and when Alex quits.</li><li>Speech is processed on your computer by default, and your audio is never saved.</li><li>What you say is turned into text, with your details replaced by placeholders, before it goes to the AI model you chose for commands.</li><li>With optional OpenRouter speech, Alex asks first. For understanding speech, what the microphone picks up while Voice mode is on is sent to OpenRouter, other people's voices nearby too, even if Alex responds only when you say “Alex” first. For Alex's voice, Alex's replies and the passages Alex reads aloud are sent to OpenRouter, never your resume's name and contact lines.</li>",
       "more": "Everything Voice mode does is on <voice>Talk to Alex</voice>."
     }
   },
@@ -191,7 +191,7 @@
     "requirements": {
       "title": "System requirements",
       "items": "<li>Windows 10 or 11, 64-bit (x64).</li><li>macOS 13 Ventura or later, on Apple silicon or Intel.</li><li>Linux, 64-bit (x64): a current version of Ubuntu, Debian, Fedora or a similar distribution.</li><li>To run AI models on your computer: enough free memory for the model you choose. Small models such as qwen3:4b need about 4 GB.</li>",
-      "voice": "For Voice mode (Alex 2.0 and later, optional): a microphone. Voice in English needs no download; for another language, Alex downloads about {stt} of speech models."
+      "voice": "For Voice mode (Alex 2.0 and later, optional): a microphone. English needs no download. For any other language Alex is shown in, Alex downloads about {stt} of speech models in the background after the first setup, and you can pause this in Settings → Voice."
     },
     "unsigned": {
       "title": "The first time you open Alex",
@@ -340,6 +340,7 @@
     "shots": {
       "caption": "Voice mode in light and dark mode: the listening bar shows what Alex heard and its reply, and the Ask Alex panel keeps both as text.",
       "alt": "Alex's Home screen in English, with Voice mode on. The button at the top shows that Voice mode is on. Below it, a listening bar shows what Alex heard, a request to pause the queue, and Alex's reply that the queue is paused. The Ask Alex panel at the side shows the same request and reply as text.",
+      "altDark": "The same screen in dark mode: the Voice mode button, the listening bar with the request to pause the queue and Alex's reply, and the Ask Alex panel.",
       "light": "Light mode",
       "dark": "Dark mode"
     },
@@ -361,7 +362,7 @@
     "private": {
       "title": "Private by default",
       "text": "Alex understands your speech on your computer, and your audio is never saved: it's turned into text in memory, never written to a file or a log. Simple commands such as \"Pause the queue\" are understood by code alone. For the rest, Alex replaces your saved details, and the numbers, emails and dates you say, with placeholders before the text goes to the AI model you chose for commands, on your computer or through OpenRouter.",
-      "cloud": "OpenRouter speech is optional and clearly labeled in Settings → Voice, and Alex tells you before you turn it on. With it, everything the microphone picks up while Voice mode is on, once Alex hears a voice, is sent to OpenRouter as audio.",
+      "cloud": "OpenRouter is optional for both listening and speaking, clearly labeled in Settings → Voice, and Alex asks before you turn on either. With OpenRouter for understanding speech, everything the microphone picks up while Voice mode is on, once Alex hears a voice, is sent to OpenRouter as audio, including other people's voices nearby, even if you choose to have Alex respond only when you say “Alex” first. With OpenRouter for Alex's voice, the text of Alex's replies and the passages you ask Alex to read aloud are sent to OpenRouter; your saved details are said as “a saved detail”, and your resume's name and contact lines are never read that way.",
       "more": "The details are in <pbd>Privacy by design</pbd> and the <policy>Privacy Policy</policy>."
     },
     "free": {
@@ -378,7 +379,7 @@
       },
       "recorded": {
         "q": "Is my voice recorded?",
-        "a": "No. Alex never saves your audio to a file or a log. With speech on your computer, your audio never leaves it. If you choose OpenRouter speech, your audio goes to OpenRouter to be turned into text, under OpenRouter's own privacy policy."
+        "a": "No. Alex never saves your audio to a file or a log. With speech on your computer, your audio never leaves it. If you choose OpenRouter speech, your audio goes to OpenRouter to be turned into text, under OpenRouter's own privacy policy. With OpenRouter for Alex's voice, OpenRouter receives the text of Alex's replies, not your audio."
       },
       "cost": {
         "q": "Does voice cost anything?",

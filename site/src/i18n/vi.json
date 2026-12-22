@@ -93,7 +93,7 @@
       "accountTitle": "Không tài khoản, không theo dõi",
       "accountText": "Không đăng ký, không phân tích và không thu thập dữ liệu sử dụng, trong ứng dụng lẫn trên trang web này.",
       "voiceTitle": "Bạn chọn khi nào Alex lắng nghe",
-      "voiceText": "Alex chỉ lắng nghe khi bạn bật chế độ giọng nói, cho thấy rõ chế độ đang bật ở mọi nơi bạn nhìn, và không bao giờ lưu âm thanh của bạn."
+      "voiceText": "Alex chỉ lắng nghe khi bạn bật chế độ giọng nói, cho thấy điều đó ở thanh trên cùng, thanh lắng nghe và một huy hiệu nổi, và không bao giờ lưu âm thanh của bạn."
     },
     "privacyLink": "Cách Alex bảo vệ quyền riêng tư của bạn",
     "support": {
@@ -144,7 +144,7 @@
       "text": "Nếu bạn dùng OpenRouter, nhà cung cấp của mô hình bạn chọn sẽ nhận những gì mỗi tác vụ cần:",
       "items": "<li>nội dung CV và quá trình làm việc, kỹ năng, học vấn của bạn;</li><li>các tin tuyển dụng bạn thêm;</li><li>các thư xin việc trước đây của bạn, làm mẫu văn phong, sau khi đã xóa tên và thông tin liên hệ;</li><li>câu trả lời của bạn cho các câu hỏi mở trên biểu mẫu ứng tuyển;</li><li>nội dung các trang tuyển dụng mà trợ lý trình duyệt đọc.</li>",
       "notice": "Alex báo cho bạn trước lần đầu gửi loại thông tin này đến một nhà cung cấp trên internet. Các mô hình miễn phí có thể ghi lại yêu cầu hoặc dùng chúng để huấn luyện, tùy nhà cung cấp và cài đặt OpenRouter của bạn.",
-      "voice": "các lệnh bạn gõ hoặc nói, với thông tin của bạn được thay bằng phần giữ chỗ, cùng tên màn hình, tài liệu và đơn ứng tuyển mà lệnh nhắc tới."
+      "voice": "các lệnh bạn gõ hoặc nói, với thông tin của bạn được thay bằng phần giữ chỗ, cùng những gì đang có trên màn hình Alex lúc đó: màn hình, tài liệu và phần đang chọn, hàng đợi có đang tạm dừng không, công ty và chức danh trong các đơn ứng tuyển của bạn, các lựa chọn trả lời của câu hỏi Alex đang chờ (có thể gồm tên các CV của bạn, tức là tên bạn), và nhãn của biểu mẫu Alex đang điền, không bao giờ là nội dung đã nhập. Những yêu cầu ngắn Alex tự nhận ra, như “hoàn tác”, không đi đến mô hình nào. Trừ khi bạn chọn để Alex chỉ phản hồi khi bạn nói “Alex” trước, mọi câu Alex nghe được đều được gửi, kể cả câu không dành cho Alex."
     },
     "fresh": {
       "title": "Khởi đầu mới cho mỗi hồ sơ ứng tuyển",
@@ -161,7 +161,7 @@
     "voice": {
       "title": "Giọng nói",
       "lead": "Bạn quyết định khi nào chế độ giọng nói được bật.",
-      "items": "<li>Alex chỉ lắng nghe sau khi bạn bật chế độ giọng nói. Chế độ này tắt khi Alex khởi động, trừ khi bạn bật “Mở Alex với chế độ giọng nói đang bật” trong Cài đặt → Giọng nói.</li><li>Khi đang bật, điều đó luôn hiện rõ: trên nút chế độ giọng nói, trên thanh lắng nghe, trên một huy hiệu nổi nhỏ, trên biểu tượng ở khay hệ thống hoặc thanh menu và trên tiêu đề cửa sổ.</li><li>Chế độ này tự tắt sau {minutes} phút im lặng, khi máy tính ngủ hoặc báo đã khóa, và khi Alex thoát.</li><li>Theo mặc định, giọng nói được xử lý trên máy tính của bạn, và âm thanh của bạn không bao giờ được lưu.</li><li>Điều bạn nói được chuyển thành văn bản, với thông tin của bạn được thay bằng phần giữ chỗ, trước khi đến mô hình AI bạn chọn cho các lệnh.</li><li>Với giọng nói OpenRouter tùy chọn, điều bạn nói khi chế độ giọng nói đang bật sẽ được gửi đến OpenRouter, và Alex báo cho bạn trước khi bạn bật nó.</li>",
+      "items": "<li>Alex chỉ lắng nghe sau khi bạn bật chế độ giọng nói. Chế độ này tắt khi Alex khởi động, trừ khi bạn bật “Mở Alex với chế độ giọng nói đang bật” trong Cài đặt → Giọng nói.</li><li>Khi đang bật, điều đó luôn hiện rõ: trên nút chế độ giọng nói, trên thanh lắng nghe, trên một huy hiệu nổi nhỏ, trên biểu tượng ở khay hệ thống hoặc thanh menu và trên tiêu đề cửa sổ.</li><li>Chế độ này tự tắt sau {minutes} phút im lặng, khi máy tính ngủ hoặc báo đã khóa, và khi Alex thoát.</li><li>Theo mặc định, giọng nói được xử lý trên máy tính của bạn, và âm thanh của bạn không bao giờ được lưu.</li><li>Điều bạn nói được chuyển thành văn bản, với thông tin của bạn được thay bằng phần giữ chỗ, trước khi đến mô hình AI bạn chọn cho các lệnh.</li><li>Với giọng nói OpenRouter tùy chọn, Alex hỏi trước. Để hiểu giọng nói, những gì micrô thu được khi chế độ giọng nói đang bật được gửi đến OpenRouter, kể cả giọng người khác ở gần, ngay cả khi Alex chỉ phản hồi khi bạn nói “Alex” trước. Cho giọng của Alex, câu trả lời của Alex và những đoạn Alex đọc to được gửi đến OpenRouter, không bao giờ là các dòng tên và liên hệ trong CV của bạn.</li>",
       "more": "Mọi điều chế độ giọng nói làm đều có ở <voice>Nói chuyện với Alex</voice>."
     }
   },
@@ -191,7 +191,7 @@
     "requirements": {
       "title": "Yêu cầu hệ thống",
       "items": "<li>Windows 10 hoặc 11, 64-bit (x64).</li><li>macOS 13 Ventura trở lên, trên chip Apple hoặc Intel.</li><li>Linux, 64-bit (x64): phiên bản hiện hành của Ubuntu, Debian, Fedora hoặc bản phân phối tương tự.</li><li>Để chạy mô hình AI trên máy tính của bạn: đủ bộ nhớ trống cho mô hình bạn chọn. Các mô hình nhỏ như qwen3:4b cần khoảng 4 GB.</li>",
-      "voice": "Cho chế độ giọng nói (Alex 2.0 trở lên, tùy chọn): một micrô. Giọng nói tiếng Anh không cần tải thêm; với ngôn ngữ khác, Alex tải về khoảng {stt} mô hình giọng nói."
+      "voice": "Cho chế độ giọng nói (Alex 2.0 trở lên, tùy chọn): một micrô. Tiếng Anh không cần tải thêm. Với bất kỳ ngôn ngữ nào khác mà Alex hiển thị, Alex tải khoảng {stt} mô hình giọng nói ở chế độ nền sau lần thiết lập đầu tiên, và bạn có thể tạm dừng trong Cài đặt → Giọng nói."
     },
     "unsigned": {
       "title": "Lần đầu bạn mở Alex",
@@ -340,6 +340,7 @@
     "shots": {
       "caption": "Chế độ giọng nói ở giao diện sáng và tối: thanh lắng nghe hiển thị điều Alex nghe được và câu trả lời, còn bảng Hỏi Alex giữ cả hai dưới dạng văn bản.",
       "alt": "Màn hình Trang chủ của Alex bằng tiếng Anh, với chế độ giọng nói đang bật. Nút ở trên cùng cho thấy chế độ giọng nói đang bật. Bên dưới, một thanh lắng nghe hiển thị điều Alex nghe được, yêu cầu tạm dừng hàng đợi, và câu trả lời của Alex rằng hàng đợi đã tạm dừng. Bảng Hỏi Alex ở bên cạnh hiển thị cùng yêu cầu và câu trả lời đó dưới dạng văn bản.",
+      "altDark": "Cùng màn hình đó ở chế độ tối: nút chế độ giọng nói, thanh lắng nghe với yêu cầu tạm dừng hàng đợi và câu trả lời của Alex, cùng bảng Hỏi Alex.",
       "light": "Giao diện sáng",
       "dark": "Giao diện tối"
     },
@@ -361,7 +362,7 @@
     "private": {
       "title": "Riêng tư theo mặc định",
       "text": "Alex hiểu giọng nói của bạn ngay trên máy tính của bạn, và âm thanh của bạn không bao giờ được lưu: âm thanh được chuyển thành văn bản trong bộ nhớ, không bao giờ được ghi vào tệp hay nhật ký. Các lệnh đơn giản như “Tạm dừng hàng đợi” chỉ cần mã là hiểu. Với phần còn lại, Alex thay thông tin đã lưu của bạn, cùng số, email và ngày bạn nói, bằng phần giữ chỗ trước khi văn bản đến mô hình AI bạn chọn cho các lệnh, trên máy tính của bạn hoặc qua OpenRouter.",
-      "cloud": "Giọng nói OpenRouter là tùy chọn và được ghi rõ trong Cài đặt → Giọng nói, và Alex báo cho bạn trước khi bạn bật. Khi dùng, mọi thứ micrô thu được khi chế độ giọng nói đang bật, kể từ lúc Alex nghe thấy giọng người, đều được gửi đến OpenRouter dưới dạng âm thanh.",
+      "cloud": "OpenRouter là tùy chọn cho cả nghe lẫn nói, được ghi rõ trong Cài đặt → Giọng nói, và Alex hỏi trước khi bạn bật một trong hai. Với OpenRouter để hiểu giọng nói, mọi thứ micrô thu được khi chế độ giọng nói đang bật, kể từ lúc Alex nghe thấy giọng người, đều được gửi đến OpenRouter dưới dạng âm thanh, kể cả giọng người khác ở gần, ngay cả khi bạn chọn để Alex chỉ phản hồi khi bạn nói “Alex” trước. Với OpenRouter cho giọng của Alex, văn bản câu trả lời của Alex và những đoạn bạn nhờ đọc to được gửi đến OpenRouter; thông tin đã lưu được đọc là “một thông tin đã lưu”, và các dòng tên và liên hệ trong CV của bạn không bao giờ được đọc theo cách đó.",
       "more": "Chi tiết có trong <pbd>Riêng tư từ thiết kế</pbd> và <policy>Chính sách quyền riêng tư</policy>."
     },
     "free": {
@@ -378,7 +379,7 @@
       },
       "recorded": {
         "q": "Giọng nói của tôi có bị ghi âm không?",
-        "a": "Không. Alex không bao giờ lưu âm thanh của bạn vào tệp hay nhật ký. Với giọng nói xử lý trên máy tính của bạn, âm thanh không bao giờ rời khỏi máy. Nếu bạn chọn giọng nói OpenRouter, âm thanh của bạn được gửi đến OpenRouter để chuyển thành văn bản, theo chính sách quyền riêng tư của OpenRouter."
+        "a": "Không. Alex không bao giờ lưu âm thanh của bạn vào tệp hay nhật ký. Với giọng nói xử lý trên máy tính của bạn, âm thanh không bao giờ rời khỏi máy. Nếu bạn chọn giọng nói OpenRouter, âm thanh của bạn được gửi đến OpenRouter để chuyển thành văn bản, theo chính sách quyền riêng tư của OpenRouter. Với OpenRouter cho giọng của Alex, OpenRouter nhận văn bản câu trả lời của Alex, không phải âm thanh của bạn."
       },
       "cost": {
         "q": "Giọng nói có tốn phí không?",

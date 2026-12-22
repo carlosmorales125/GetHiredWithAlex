@@ -495,6 +495,16 @@ test.describe('Voice mode on the site says what the app does (V-10)', () => {
     expect(english.voice.control.off).toContain('{minutes} minutes');
     expect(english.pbd.voice.items).toContain('{minutes} minutes of silence');
     for (const { code } of LANGUAGES) {
+      // "Starts off" is told by naming the app's own setting that turns it on, word for word.
+      const site = JSON.parse(
+        read(join(import.meta.dirname, `../../site/src/i18n/${code}.json`)),
+      ) as {
+        voice: { control: { off: string } };
+      };
+      const app = JSON.parse(
+        read(join(import.meta.dirname, `../../src/renderer/src/locales/${code}/voice.json`)),
+      ) as { settings: { startOn: string } };
+      expect(site.voice.control.off, code).toContain(app.settings.startOn);
       const minutes = new Intl.NumberFormat(intlLocale(code)).format(
         DEFAULT_SETTINGS.voice_idle_timeout_min!,
       );

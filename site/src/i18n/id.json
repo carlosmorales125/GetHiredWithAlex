@@ -93,7 +93,7 @@
       "accountTitle": "Tanpa akun, tanpa pelacakan",
       "accountText": "Tanpa pendaftaran, tanpa analitik, dan tanpa telemetri, di aplikasi maupun di situs ini.",
       "voiceTitle": "Anda yang memilih kapan Alex mendengarkan",
-      "voiceText": "Alex hanya mendengarkan selama mode suara menyala, menunjukkan bahwa mode itu menyala di mana pun Anda melihat, dan tidak pernah menyimpan audio Anda."
+      "voiceText": "Alex hanya mendengarkan selama mode suara menyala, menunjukkannya di bilah atas, bilah mendengarkan, dan lencana melayang, dan tidak pernah menyimpan audio Anda."
     },
     "privacyLink": "Cara Alex melindungi privasi Anda",
     "support": {
@@ -144,7 +144,7 @@
       "text": "Jika Anda menggunakan OpenRouter, penyedia model yang Anda pilih menerima apa yang dibutuhkan setiap tugas:",
       "items": "<li>teks CV Anda serta riwayat kerja, keahlian, dan pendidikan Anda;</li><li>lowongan kerja yang Anda tambahkan;</li><li>surat lamaran Anda sebelumnya, sebagai contoh gaya, setelah nama dan detail kontak dihapus;</li><li>jawaban Anda untuk pertanyaan terbuka di formulir lamaran;</li><li>isi halaman lowongan yang dibaca agen browser.</li>",
       "notice": "Alex memberi tahu Anda sebelum pertama kali mengirim informasi jenis ini ke penyedia di internet. Model gratis mungkin mencatat permintaan atau menggunakannya untuk pelatihan, tergantung penyedia dan pengaturan OpenRouter Anda.",
-      "voice": "perintah yang Anda ketik atau ucapkan, dengan data Anda diganti placeholder, serta nama layar, dokumen, dan lamaran yang dimaksud."
+      "voice": "perintah yang Anda ketik atau ucapkan, dengan data Anda diganti placeholder, serta apa yang ada di layar Alex saat itu: layar, dokumen, dan bagian yang sedang aktif, apakah antrean dijeda, perusahaan dan jabatan dari lamaran Anda, pilihan jawaban dari pertanyaan yang sedang ditunggu Alex (bisa berisi nama CV Anda, dan karena itu nama Anda), serta label formulir yang sedang diisi Alex, tidak pernah isinya. Permintaan singkat yang dikenali Alex sendiri, seperti “urungkan”, tidak dikirim ke model mana pun. Kecuali Anda memilih agar Alex hanya menanggapi jika Anda mengucapkan “Alex” lebih dulu, setiap kalimat yang didengar Alex dikirim, bahkan yang tidak ditujukan untuk Alex."
     },
     "fresh": {
       "title": "Awal yang baru untuk setiap lamaran",
@@ -161,7 +161,7 @@
     "voice": {
       "title": "Suara",
       "lead": "Anda yang mengendalikan kapan mode suara menyala.",
-      "items": "<li>Alex hanya mendengarkan setelah Anda menyalakan mode suara. Mode ini mati saat Alex dibuka, kecuali Anda menyalakan “Buka Alex dengan mode suara menyala” di Pengaturan → Suara.</li><li>Selama menyala, hal itu selalu terlihat jelas: di tombol mode suara, di bilah mendengarkan, di lencana kecil yang melayang, di ikon baki sistem atau bilah menu, dan di judul jendela.</li><li>Mode ini mati sendiri setelah {minutes} menit hening, saat komputer Anda tidur atau melaporkan bahwa layarnya terkunci, dan saat Alex ditutup.</li><li>Secara bawaan, ucapan diproses di komputer Anda, dan audio Anda tidak pernah disimpan.</li><li>Ucapan Anda diubah menjadi teks, dengan data Anda diganti placeholder, sebelum dikirim ke model AI yang Anda pilih untuk perintah.</li><li>Dengan suara OpenRouter yang opsional, ucapan Anda selama mode suara menyala dikirim ke OpenRouter, dan Alex memberi tahu Anda sebelum Anda menyalakannya.</li>",
+      "items": "<li>Alex hanya mendengarkan setelah Anda menyalakan mode suara. Mode ini mati saat Alex dibuka, kecuali Anda menyalakan “Buka Alex dengan mode suara menyala” di Pengaturan → Suara.</li><li>Selama menyala, hal itu selalu terlihat jelas: di tombol mode suara, di bilah mendengarkan, di lencana kecil yang melayang, di ikon baki sistem atau bilah menu, dan di judul jendela.</li><li>Mode ini mati sendiri setelah {minutes} menit hening, saat komputer Anda tidur atau melaporkan bahwa layarnya terkunci, dan saat Alex ditutup.</li><li>Secara bawaan, ucapan diproses di komputer Anda, dan audio Anda tidak pernah disimpan.</li><li>Ucapan Anda diubah menjadi teks, dengan data Anda diganti placeholder, sebelum dikirim ke model AI yang Anda pilih untuk perintah.</li><li>Dengan suara OpenRouter yang opsional, Alex bertanya lebih dulu. Untuk memahami ucapan, yang ditangkap mikrofon selama mode suara menyala dikirim ke OpenRouter, termasuk suara orang lain di dekat Anda, bahkan jika Alex hanya menanggapi saat Anda mengucapkan “Alex” lebih dulu. Untuk suara Alex, balasan Alex dan bagian yang dibacakan Alex dikirim ke OpenRouter, tidak pernah baris nama dan kontak di CV Anda.</li>",
       "more": "Semua yang dilakukan mode suara ada di <voice>Bicara dengan Alex</voice>."
     }
   },
@@ -191,7 +191,7 @@
     "requirements": {
       "title": "Persyaratan sistem",
       "items": "<li>Windows 10 atau 11, 64-bit (x64).</li><li>macOS 13 Ventura atau yang lebih baru, dengan chip Apple atau Intel.</li><li>Linux, 64-bit (x64): versi terbaru Ubuntu, Debian, Fedora, atau distribusi serupa.</li><li>Untuk menjalankan model AI di komputer Anda: memori kosong yang cukup untuk model yang Anda pilih. Model kecil seperti qwen3:4b membutuhkan sekitar 4 GB.</li>",
-      "voice": "Untuk mode suara (Alex 2.0 dan seterusnya, opsional): mikrofon. Suara dalam bahasa Inggris tidak perlu unduhan; untuk bahasa lain, Alex mengunduh sekitar {stt} model ucapan."
+      "voice": "Untuk mode suara (Alex 2.0 dan seterusnya, opsional): mikrofon. Bahasa Inggris tidak perlu unduhan. Untuk bahasa lain yang dipakai tampilan Alex, Alex mengunduh sekitar {stt} model ucapan di latar belakang setelah penyiapan pertama, dan Anda bisa menjedanya di Pengaturan → Suara."
     },
     "unsigned": {
       "title": "Saat pertama kali membuka Alex",
@@ -340,6 +340,7 @@
     "shots": {
       "caption": "Mode suara dalam mode terang dan gelap: bilah mendengarkan menampilkan yang didengar Alex beserta balasannya, dan panel Tanya Alex menyimpan keduanya sebagai teks.",
       "alt": "Layar Beranda Alex dalam bahasa Inggris, dengan mode suara menyala. Tombol di atas menunjukkan bahwa mode suara menyala. Di bawahnya, bilah mendengarkan menampilkan yang didengar Alex, permintaan untuk menjeda antrean, dan balasan Alex bahwa antrean dijeda. Panel Tanya Alex di samping menampilkan permintaan dan balasan yang sama sebagai teks.",
+      "altDark": "Layar yang sama dalam mode gelap: tombol mode suara, bilah mendengarkan dengan permintaan menjeda antrean dan balasan Alex, serta panel Tanya Alex.",
       "light": "Mode terang",
       "dark": "Mode gelap"
     },
@@ -361,7 +362,7 @@
     "private": {
       "title": "Privat secara bawaan",
       "text": "Alex memahami ucapan Anda di komputer Anda, dan audio Anda tidak pernah disimpan: audio diubah menjadi teks di memori, tidak pernah ditulis ke file atau log. Perintah sederhana seperti “Jeda antrean” dipahami oleh kode saja. Untuk yang lain, Alex mengganti data tersimpan Anda, serta nomor, email, dan tanggal yang Anda ucapkan, dengan placeholder sebelum teks dikirim ke model AI yang Anda pilih untuk perintah, di komputer Anda atau melalui OpenRouter.",
-      "cloud": "Suara OpenRouter bersifat opsional dan diberi label jelas di Pengaturan → Suara, dan Alex memberi tahu Anda sebelum Anda menyalakannya. Dengan suara OpenRouter, semua yang ditangkap mikrofon selama mode suara menyala, begitu Alex mendengar suara, dikirim ke OpenRouter sebagai audio.",
+      "cloud": "OpenRouter bersifat opsional untuk mendengarkan maupun berbicara, diberi label jelas di Pengaturan → Suara, dan Alex bertanya sebelum Anda menyalakan salah satunya. Dengan OpenRouter untuk memahami ucapan, semua yang ditangkap mikrofon selama mode suara menyala, begitu Alex mendengar suara, dikirim ke OpenRouter sebagai audio, termasuk suara orang lain di dekat Anda, bahkan jika Anda memilih agar Alex hanya menanggapi saat Anda mengucapkan “Alex” lebih dulu. Dengan OpenRouter untuk suara Alex, teks balasan Alex dan bagian yang Anda minta dibacakan dikirim ke OpenRouter; data tersimpan Anda diucapkan sebagai “data tersimpan”, dan baris nama serta kontak di CV Anda tidak pernah dibacakan dengan cara itu.",
       "more": "Detailnya ada di <pbd>Privasi sejak rancangan</pbd> dan <policy>Kebijakan Privasi</policy>."
     },
     "free": {
@@ -378,7 +379,7 @@
       },
       "recorded": {
         "q": "Apakah suara saya direkam?",
-        "a": "Tidak. Alex tidak pernah menyimpan audio Anda ke file atau log. Dengan ucapan di komputer Anda, audio Anda tidak pernah meninggalkannya. Jika Anda memilih suara OpenRouter, audio Anda dikirim ke OpenRouter untuk diubah menjadi teks, sesuai kebijakan privasi OpenRouter sendiri."
+        "a": "Tidak. Alex tidak pernah menyimpan audio Anda ke file atau log. Dengan ucapan di komputer Anda, audio Anda tidak pernah meninggalkannya. Jika Anda memilih suara OpenRouter, audio Anda dikirim ke OpenRouter untuk diubah menjadi teks, sesuai kebijakan privasi OpenRouter sendiri. Dengan OpenRouter untuk suara Alex, OpenRouter menerima teks balasan Alex, bukan audio Anda."
       },
       "cost": {
         "q": "Apakah suara berbayar?",

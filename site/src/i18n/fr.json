@@ -93,7 +93,7 @@
       "accountTitle": "Pas de compte, pas de pistage",
       "accountText": "Pas d’inscription, pas de statistiques d’audience et pas de télémétrie, ni dans l’app ni sur ce site.",
       "voiceTitle": "Vous choisissez quand Alex écoute",
-      "voiceText": "Alex n’écoute que lorsque le mode vocal est activé, le montre partout où vous regardez et n’enregistre jamais votre audio."
+      "voiceText": "Alex n’écoute que lorsque le mode vocal est activé, l’indique dans la barre du haut, une barre d’écoute et un badge flottant, et n’enregistre jamais votre audio."
     },
     "privacyLink": "Comment Alex protège votre vie privée",
     "support": {
@@ -144,7 +144,7 @@
       "text": "Si vous utilisez OpenRouter, le fournisseur du modèle que vous avez choisi reçoit ce dont chaque tâche a besoin :",
       "items": "<li>le texte de votre CV et votre parcours professionnel, vos compétences et votre formation ;</li><li>les offres d’emploi que vous ajoutez ;</li><li>vos anciennes lettres de motivation, comme exemples de style, après retrait des noms et des coordonnées ;</li><li>vos réponses aux questions ouvertes des formulaires de candidature ;</li><li>le contenu des pages d’offres que lit l’agent de navigation.</li>",
       "notice": "Alex vous prévient avant d’envoyer ce type d’informations pour la première fois à un fournisseur sur Internet. Les modèles gratuits peuvent enregistrer les requêtes ou s’en servir pour l’entraînement, selon le fournisseur et vos réglages OpenRouter.",
-      "voice": "les commandes que vous tapez ou dites, avec vos informations remplacées par des marqueurs, et les noms de l’écran, du document et des candidatures qu’elles concernent."
+      "voice": "les commandes que vous tapez ou dites, avec vos informations remplacées par des marqueurs, et ce qui est à l’écran d’Alex à ce moment : l’écran, le document et la partie en cours, si la file est en pause, les entreprises et les intitulés de poste de vos candidatures, les réponses proposées par une question en attente d’Alex (elles peuvent contenir les noms de vos CV, donc votre nom) et les libellés du formulaire qu’Alex remplit, jamais ce qui y est saisi. Les demandes courtes qu’Alex reconnaît seul, comme « annuler », ne vont à aucun modèle. Sauf si vous choisissez qu’Alex ne réponde que si vous dites « Alex » d’abord, chaque phrase entendue est envoyée, même si elle ne s’adresse pas à Alex."
     },
     "fresh": {
       "title": "Un nouveau départ pour chaque candidature",
@@ -161,7 +161,7 @@
     "voice": {
       "title": "Voix",
       "lead": "C’est vous qui décidez quand le mode vocal est activé.",
-      "items": "<li>Alex n’écoute qu’après que vous avez activé le mode vocal. Il est désactivé au lancement d’Alex, sauf si vous activez « Ouvrir Alex avec le mode vocal activé » dans Paramètres → Voix.</li><li>Tant qu’il est activé, c’est toujours bien visible : sur le bouton du mode vocal, dans une barre d’écoute, dans un petit badge flottant, dans l’icône de la barre d’état ou de la barre des menus et dans le titre de la fenêtre.</li><li>Il se désactive tout seul après {minutes} minutes de silence, quand votre ordinateur se met en veille ou signale qu’il est verrouillé, et quand Alex se ferme.</li><li>Par défaut, la parole est traitée sur votre ordinateur, et votre audio n’est jamais enregistré.</li><li>Ce que vous dites est transformé en texte, avec vos informations remplacées par des marqueurs, avant d’être envoyé au modèle d’IA choisi pour les commandes.</li><li>Avec la voix OpenRouter, facultative, ce que vous dites pendant que le mode vocal est activé est envoyé à OpenRouter, et Alex vous prévient avant que vous l’activiez.</li>",
+      "items": "<li>Alex n’écoute qu’après que vous avez activé le mode vocal. Il est désactivé au lancement d’Alex, sauf si vous activez « Ouvrir Alex avec le mode vocal activé » dans Paramètres → Voix.</li><li>Tant qu’il est activé, c’est toujours bien visible : sur le bouton du mode vocal, dans une barre d’écoute, dans un petit badge flottant, dans l’icône de la barre d’état ou de la barre des menus et dans le titre de la fenêtre.</li><li>Il se désactive tout seul après {minutes} minutes de silence, quand votre ordinateur se met en veille ou signale qu’il est verrouillé, et quand Alex se ferme.</li><li>Par défaut, la parole est traitée sur votre ordinateur, et votre audio n’est jamais enregistré.</li><li>Ce que vous dites est transformé en texte, avec vos informations remplacées par des marqueurs, avant d’être envoyé au modèle d’IA choisi pour les commandes.</li><li>Avec la voix OpenRouter, facultative, Alex demande d’abord. Pour comprendre la parole, ce que le micro capte pendant que le mode vocal est activé est envoyé à OpenRouter, voix des personnes proches comprises, même si Alex ne répond que lorsque vous dites « Alex » d’abord. Pour la voix d’Alex, les réponses d’Alex et les passages lus à voix haute sont envoyés à OpenRouter, jamais les lignes de nom et de coordonnées de votre CV.</li>",
       "more": "Tout ce que fait le mode vocal est expliqué sur <voice>Parlez à Alex</voice>."
     }
   },
@@ -191,7 +191,7 @@
     "requirements": {
       "title": "Configuration requise",
       "items": "<li>Windows 10 ou 11, 64 bits (x64).</li><li>macOS 13 Ventura ou version ultérieure, sur puce Apple ou Intel.</li><li>Linux, 64 bits (x64) : une version récente d’Ubuntu, Debian, Fedora ou d’une distribution similaire.</li><li>Pour faire tourner des modèles d’IA sur votre ordinateur : assez de mémoire libre pour le modèle choisi. Les petits modèles comme qwen3:4b ont besoin d’environ 4 Go.</li>",
-      "voice": "Pour le mode vocal (Alex 2.0 et suivants, facultatif) : un micro. La voix en anglais ne demande aucun téléchargement ; pour une autre langue, Alex télécharge environ {stt} de modèles vocaux."
+      "voice": "Pour le mode vocal (Alex 2.0 et suivants, facultatif) : un micro. L’anglais ne demande aucun téléchargement. Pour toute autre langue dans laquelle Alex s’affiche, Alex télécharge environ {stt} de modèles vocaux en arrière-plan après la première configuration, et vous pouvez le mettre en pause dans Paramètres → Voix."
     },
     "unsigned": {
       "title": "La première fois que vous ouvrez Alex",
@@ -340,6 +340,7 @@
     "shots": {
       "caption": "Le mode vocal en mode clair et sombre : la barre d’écoute montre ce qu’Alex a entendu et sa réponse, et le panneau Demander à Alex les garde en texte.",
       "alt": "L’écran d’accueil d’Alex en anglais, avec le mode vocal activé. Le bouton du haut indique que le mode vocal est activé. En dessous, une barre d’écoute montre ce qu’Alex a entendu, une demande de mettre la file en pause, et la réponse d’Alex indiquant que la file est en pause. Le panneau Demander à Alex, sur le côté, montre la même demande et la même réponse en texte.",
+      "altDark": "Le même écran en mode sombre : le bouton du mode vocal, la barre d’écoute avec la demande de mettre la file en pause et la réponse d’Alex, et le panneau Demander à Alex.",
       "light": "Mode clair",
       "dark": "Mode sombre"
     },
@@ -361,7 +362,7 @@
     "private": {
       "title": "Privé par défaut",
       "text": "Alex comprend votre parole sur votre ordinateur, et votre audio n’est jamais enregistré : il est transformé en texte en mémoire, jamais écrit dans un fichier ni dans un journal. Les commandes simples, comme « Mets la file en pause », sont comprises par le code seul. Pour le reste, Alex remplace vos informations enregistrées, et les numéros, e-mails et dates que vous dites, par des marqueurs avant que le texte parte vers le modèle d’IA choisi pour les commandes, sur votre ordinateur ou via OpenRouter.",
-      "cloud": "La voix OpenRouter est facultative et clairement signalée dans Paramètres → Voix, et Alex vous prévient avant que vous l’activiez. Avec elle, tout ce que le micro capte pendant que le mode vocal est activé, dès qu’Alex entend une voix, est envoyé à OpenRouter sous forme audio.",
+      "cloud": "OpenRouter est facultatif pour l’écoute comme pour la parole, clairement signalé dans Paramètres → Voix, et Alex vous demande avant que vous activiez l’un ou l’autre. Avec OpenRouter pour comprendre la parole, tout ce que le micro capte pendant que le mode vocal est activé, dès qu’Alex entend une voix, est envoyé à OpenRouter sous forme audio, y compris les voix des personnes proches, même si vous choisissez qu’Alex ne réponde que si vous dites « Alex » d’abord. Avec OpenRouter pour la voix d’Alex, le texte des réponses d’Alex et les passages que vous demandez à Alex de lire à voix haute sont envoyés à OpenRouter ; vos informations enregistrées sont dites « une information enregistrée », et les lignes de nom et de coordonnées de votre CV ne sont jamais lues ainsi.",
       "more": "Les détails sont dans <pbd>Confidentialité dès la conception</pbd> et la <policy>Politique de confidentialité</policy>."
     },
     "free": {
@@ -378,7 +379,7 @@
       },
       "recorded": {
         "q": "Ma voix est-elle enregistrée ?",
-        "a": "Non. Alex n’enregistre jamais votre audio dans un fichier ni dans un journal. Avec la voix sur votre ordinateur, votre audio n’en sort jamais. Si vous choisissez la voix OpenRouter, votre audio part vers OpenRouter pour être transformé en texte, selon la politique de confidentialité d’OpenRouter."
+        "a": "Non. Alex n’enregistre jamais votre audio dans un fichier ni dans un journal. Avec la voix sur votre ordinateur, votre audio n’en sort jamais. Si vous choisissez la voix OpenRouter, votre audio part vers OpenRouter pour être transformé en texte, selon la politique de confidentialité d’OpenRouter. Avec OpenRouter pour la voix d’Alex, OpenRouter reçoit le texte des réponses d’Alex, pas votre audio."
       },
       "cost": {
         "q": "La voix coûte-t-elle quelque chose ?",

@@ -136,7 +136,7 @@ test('each Voice setting saves', async ({ launch }) => {
   expect(consoleErrors).toEqual([]);
 });
 
-test('OpenRouter hears only after a yes, and voices are numbered, never gendered', async ({
+test('OpenRouter hears and speaks only after a yes, and voices are numbered, never gendered', async ({
   launch,
 }) => {
   const { page } = await launch(openRouterEnv());
@@ -167,13 +167,19 @@ test('OpenRouter hears only after a yes, and voices are numbered, never gendered
   await sttModel.selectOption('deepgram/nova-3');
   await expectSaved(page, 'stt_model', 'deepgram/nova-3');
 
-  // Alex's voice from OpenRouter: the model's voices are "Voice 1, Voice 2…".
-  await voice
-    .getByRole('group', { name: "Where Alex's voice comes from" })
-    .getByRole('radio', {
-      name: 'OpenRouter (cloud)',
-    })
-    .check();
+  // Alex's voice from OpenRouter asks first too: replies and read-aloud text would go there.
+  const speaking = voice.getByRole('group', { name: "Where Alex's voice comes from" });
+  await speaking.getByRole('radio', { name: 'OpenRouter (cloud)' }).click();
+  const askVoice = page.getByRole('dialog', { name: "Let OpenRouter speak Alex's replies?" });
+  await expect(askVoice).toContainText('are sent to OpenRouter to be spoken');
+  await askVoice.getByRole('button', { name: 'Keep a voice on this computer' }).click();
+  await expect(askVoice).toBeHidden();
+  expect(await setting(page, 'tts_engine')).not.toBe('openrouter');
+  await expect(speaking.getByRole('radio', { name: 'OpenRouter (cloud)' })).not.toBeChecked();
+
+  // Yes: the model's voices are "Voice 1, Voice 2…".
+  await speaking.getByRole('radio', { name: 'OpenRouter (cloud)' }).click();
+  await askVoice.getByRole('button', { name: 'Use OpenRouter' }).click();
   await expectSaved(page, 'tts_engine', 'openrouter');
   await voice.getByLabel('Voice model', { exact: true }).selectOption('stepfun/stepaudio-3-tts');
   await expectSaved(page, 'tts_model', 'stepfun/stepaudio-3-tts');

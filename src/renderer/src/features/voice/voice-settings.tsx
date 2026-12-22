@@ -546,6 +546,7 @@ function TtsSettings() {
   const language = useVoiceLanguage();
   const format = createFormatters(uiLanguage);
   const screenReader = useAppInfo().data?.screenReader ?? false;
+  const [asking, setAsking] = useState(false);
   const speeds = SPEEDS.includes(settings.tts_rate)
     ? SPEEDS
     : [...SPEEDS, settings.tts_rate].sort((a, b) => a - b);
@@ -565,9 +566,30 @@ function TtsSettings() {
           ['system', t('settings.ttsSystem')],
           ['openrouter', t('settings.cloud')],
         ]}
-        // A voice belongs to its engine.
-        onChange={(tts_engine) => save({ tts_engine, tts_voice: null })}
+        onChange={(tts_engine) => {
+          // Sending Alex's replies and read-aloud text to OpenRouter needs a yes first, as hearing does.
+          if (tts_engine === 'openrouter') return setAsking(true);
+          // A voice belongs to its engine.
+          return save({ tts_engine, tts_voice: null });
+        }}
       />
+      {asking && (
+        <AskDialog
+          title={t('settings.ttsCloudTitle')}
+          lines={[
+            t('settings.ttsCloudSent'),
+            t('settings.ttsCloudCost'),
+            t('settings.ttsCloudBack'),
+          ]}
+          confirmLabel={t('settings.cloudConfirm')}
+          cancelLabel={t('settings.ttsCloudCancel')}
+          onClose={() => setAsking(false)}
+          onConfirm={() => {
+            setAsking(false);
+            void save({ tts_engine: 'openrouter', tts_voice: null }).catch(() => {});
+          }}
+        />
+      )}
       {settings.tts_engine === 'openrouter' && (
         <ModelPicker
           kind="tts"

@@ -93,7 +93,7 @@
       "accountTitle": "Sem conta, sem rastreamento",
       "accountText": "Sem registo, sem estatísticas de utilização e sem telemetria, na aplicação ou neste site.",
       "voiceTitle": "Escolhe quando Alex ouve",
-      "voiceText": "Alex só ouve enquanto o modo de voz está ligado, mostra que está ligado onde quer que olhe e nunca guarda o seu áudio."
+      "voiceText": "Alex só ouve enquanto o modo de voz está ligado, mostra-o na barra superior, numa barra de escuta e num distintivo flutuante, e nunca guarda o seu áudio."
     },
     "privacyLink": "Como Alex protege a sua privacidade",
     "support": {
@@ -144,7 +144,7 @@
       "text": "Se usar o OpenRouter, o fornecedor do modelo que escolheu recebe aquilo de que cada tarefa precisa:",
       "items": "<li>o texto do seu currículo e o seu percurso profissional, competências e formação;</li><li>os anúncios de emprego que adicionar;</li><li>as suas cartas de apresentação anteriores, como exemplos de estilo, depois de retirados os nomes e os dados de contacto;</li><li>as suas respostas a perguntas abertas em formulários de candidatura;</li><li>o conteúdo das páginas de emprego que o agente de navegador lê.</li>",
       "notice": "Alex avisa antes da primeira vez que envia este tipo de informação a um fornecedor na Internet. Os modelos gratuitos podem registar os pedidos ou usá-los para treino, consoante o fornecedor e as suas definições do OpenRouter.",
-      "voice": "os comandos que escreve ou diz, com os seus dados substituídos por marcadores, e os nomes do ecrã, do documento e das candidaturas a que dizem respeito."
+      "voice": "os comandos que escreve ou diz, com os seus dados substituídos por marcadores, e o que está no ecrã de Alex nesse momento: o ecrã, o documento e a parte em foco, se a fila está em pausa, as empresas e os cargos das suas candidaturas, as respostas propostas por uma pergunta pendente de Alex (que podem incluir os nomes dos seus currículos, e portanto o seu nome) e as etiquetas do formulário que Alex está a preencher, nunca o que nele está escrito. Pedidos curtos que Alex reconhece sozinho, como «anular», não vão para nenhum modelo. A menos que escolha que Alex só responda quando disser «Alex» primeiro, cada frase que Alex ouve é enviada, mesmo uma que não era para Alex."
     },
     "fresh": {
       "title": "Um recomeço para cada candidatura",
@@ -161,7 +161,7 @@
     "voice": {
       "title": "Voz",
       "lead": "É o utilizador quem controla quando o modo de voz está ligado.",
-      "items": "<li>Alex só ouve depois de ligar o modo de voz. Está desligado quando Alex abre, a menos que ative «Abrir o Alex com o modo de voz ligado» em Definições → Voz.</li><li>Enquanto está ligado, isso vê-se sempre com clareza: no botão do modo de voz, numa barra de escuta, num pequeno distintivo flutuante, no ícone da área de notificação ou da barra de menus e no título da janela.</li><li>Desliga-se sozinho após {minutes} minutos de silêncio, quando o computador entra em suspensão ou indica que foi bloqueado, e quando Alex é fechado.</li><li>Por predefinição, a fala é processada no seu computador, e o seu áudio nunca é guardado.</li><li>O que diz é transformado em texto, com os seus dados substituídos por marcadores, antes de seguir para o modelo de IA escolhido para os comandos.</li><li>Com a voz opcional do OpenRouter, o que diz enquanto o modo de voz está ligado é enviado ao OpenRouter, e Alex avisa antes de a ativar.</li>",
+      "items": "<li>Alex só ouve depois de ligar o modo de voz. Está desligado quando Alex abre, a menos que ative «Abrir o Alex com o modo de voz ligado» em Definições → Voz.</li><li>Enquanto está ligado, isso vê-se sempre com clareza: no botão do modo de voz, numa barra de escuta, num pequeno distintivo flutuante, no ícone da área de notificação ou da barra de menus e no título da janela.</li><li>Desliga-se sozinho após {minutes} minutos de silêncio, quando o computador entra em suspensão ou indica que foi bloqueado, e quando Alex é fechado.</li><li>Por predefinição, a fala é processada no seu computador, e o seu áudio nunca é guardado.</li><li>O que diz é transformado em texto, com os seus dados substituídos por marcadores, antes de seguir para o modelo de IA escolhido para os comandos.</li><li>Com a voz opcional do OpenRouter, Alex pergunta antes. Para compreender a fala, o que o microfone capta enquanto o modo de voz está ligado é enviado ao OpenRouter, incluindo vozes de outras pessoas por perto, mesmo que Alex só responda quando disser «Alex» primeiro. Para a voz de Alex, as respostas de Alex e os excertos que Alex lê em voz alta são enviados ao OpenRouter, nunca as linhas de nome e contacto do seu currículo.</li>",
       "more": "Tudo o que o modo de voz faz está em <voice>Fale com Alex</voice>."
     }
   },
@@ -191,7 +191,7 @@
     "requirements": {
       "title": "Requisitos do sistema",
       "items": "<li>Windows 10 ou 11, 64 bits (x64).</li><li>macOS 13 Ventura ou posterior, com chip Apple ou Intel.</li><li>Linux, 64 bits (x64): uma versão atual do Ubuntu, Debian, Fedora ou de uma distribuição semelhante.</li><li>Para executar modelos de IA no seu computador: memória livre suficiente para o modelo escolhido. Modelos pequenos como o qwen3:4b precisam de cerca de 4 GB.</li>",
-      "voice": "Para o modo de voz (Alex 2.0 ou posterior, opcional): um microfone. A voz em inglês não precisa de transferências; para outro idioma, Alex transfere cerca de {stt} de modelos de fala."
+      "voice": "Para o modo de voz (Alex 2.0 ou posterior, opcional): um microfone. O inglês não precisa de transferências. Para qualquer outro idioma em que Alex é mostrado, Alex transfere cerca de {stt} de modelos de fala em segundo plano depois da primeira configuração, e pode pausar isso em Definições → Voz."
     },
     "unsigned": {
       "title": "Da primeira vez que abrir Alex",
@@ -340,6 +340,7 @@
     "shots": {
       "caption": "O modo de voz nos modos claro e escuro: a barra de escuta mostra o que Alex ouviu e a resposta, e o painel Perguntar ao Alex guarda ambos como texto.",
       "alt": "O ecrã inicial de Alex em inglês, com o modo de voz ligado. O botão no topo mostra que o modo de voz está ligado. Por baixo, uma barra de escuta mostra o que Alex ouviu, um pedido para pausar a fila, e a resposta de Alex de que a fila está em pausa. O painel Perguntar ao Alex, ao lado, mostra o mesmo pedido e a mesma resposta como texto.",
+      "altDark": "O mesmo ecrã no modo escuro: o botão do modo de voz, a barra de escuta com o pedido para pausar a fila e a resposta de Alex, e o painel Perguntar ao Alex.",
       "light": "Modo claro",
       "dark": "Modo escuro"
     },
@@ -361,7 +362,7 @@
     "private": {
       "title": "Privado por predefinição",
       "text": "Alex compreende a sua fala no seu computador, e o seu áudio nunca é guardado: é transformado em texto em memória, nunca escrito num ficheiro nem num registo. Comandos simples, como «Pausa a fila», são compreendidos apenas pelo código. Para o resto, Alex substitui os seus dados guardados, e os números, e-mails e datas que diz, por marcadores antes de o texto seguir para o modelo de IA escolhido para os comandos, no seu computador ou através do OpenRouter.",
-      "cloud": "A voz do OpenRouter é opcional e está claramente identificada em Definições → Voz, e Alex avisa antes de a ativar. Com ela, tudo o que o microfone capta enquanto o modo de voz está ligado, assim que Alex ouve uma voz, é enviado ao OpenRouter como áudio.",
+      "cloud": "O OpenRouter é opcional tanto para ouvir como para falar, está claramente identificado em Definições → Voz, e Alex pergunta antes de ativar qualquer um dos dois. Com o OpenRouter para compreender a fala, tudo o que o microfone capta enquanto o modo de voz está ligado, assim que Alex ouve uma voz, é enviado ao OpenRouter como áudio, incluindo vozes de outras pessoas por perto, mesmo que escolha que Alex só responda quando disser «Alex» primeiro. Com o OpenRouter para a voz de Alex, o texto das respostas de Alex e os excertos que pede para ler em voz alta são enviados ao OpenRouter; os seus dados guardados são ditos como «um dado guardado», e as linhas de nome e contacto do seu currículo nunca são lidas assim.",
       "more": "Os pormenores estão em <pbd>Privacidade desde a conceção</pbd> e na <policy>Política de privacidade</policy>."
     },
     "free": {
@@ -378,7 +379,7 @@
       },
       "recorded": {
         "q": "A minha voz é gravada?",
-        "a": "Não. Alex nunca guarda o seu áudio num ficheiro nem num registo. Com a fala no seu computador, o seu áudio nunca sai dele. Se escolher a voz do OpenRouter, o seu áudio segue para o OpenRouter para ser transformado em texto, segundo a política de privacidade do OpenRouter."
+        "a": "Não. Alex nunca guarda o seu áudio num ficheiro nem num registo. Com a fala no seu computador, o seu áudio nunca sai dele. Se escolher a voz do OpenRouter, o seu áudio segue para o OpenRouter para ser transformado em texto, segundo a política de privacidade do OpenRouter. Com o OpenRouter para a voz de Alex, o OpenRouter recebe o texto das respostas de Alex, não o seu áudio."
       },
       "cost": {
         "q": "A voz custa alguma coisa?",

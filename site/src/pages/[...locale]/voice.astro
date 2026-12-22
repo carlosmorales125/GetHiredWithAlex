@@ -19,8 +19,8 @@ const tags = {
 // Linked only while the post is published, so the page never points at a missing page.
 const post = (await postsFor(code)).some((shown) => shown.slug === 'talk-to-alex');
 const shots = [
-  { src: light, label: 'voice.shots.light' },
-  { src: dark, label: 'voice.shots.dark' },
+  { src: light, label: 'voice.shots.light', alt: 'voice.shots.alt' },
+  { src: dark, label: 'voice.shots.dark', alt: 'voice.shots.altDark' },
 ] as const;
 const questions = ['listening', 'recorded', 'cost', 'screenReader', 'size'] as const;
 ---
@@ -40,7 +40,7 @@ const questions = ['listening', 'recorded', 'cost', 'screenReader', 'size'] as c
             <div class="shot">
               <Image
                 src={shot.src}
-                alt={t('voice.shots.alt')}
+                alt={t(shot.alt)}
                 widths={[480, 960]}
                 sizes="(min-width: 48rem) 21rem, 100vw"
                 loading={index === 0 ? 'eager' : 'lazy'}

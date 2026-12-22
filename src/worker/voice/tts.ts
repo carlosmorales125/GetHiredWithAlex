@@ -1,12 +1,12 @@
-// Alex's voice. `ttsPlan` (pure, also used by main) decides how a reply is spoken; `Speaker`
+// Alex's voice. `ttsPlan` (src/shared/tts-plan.ts) decides how a reply is spoken; `Speaker`
 // carries the plan out in the worker: a Piper voice on this computer, OpenRouter's speech
 // endpoint, or, when neither can, the system's voice in the renderer or text alone. Audio is
 // only held in memory, never written or logged (V-3).
 
 import { join } from 'node:path';
 import type { z } from 'zod';
-import type { LanguageCode } from '@shared/languages';
 import { DEFAULT_VOICE } from '@shared/voice-defaults';
+import { cutForSpeech } from '@shared/tts-plan';
 import { voiceModel, type VoiceModelId } from '@shared/voice-models';
 import type { TtsPlan, voiceMethods } from '@shared/worker-protocol';
 import type { SpeakInput } from '../../main/harness/voice/openrouter-audio';
@@ -14,62 +14,7 @@ import { locateModel, type Tts, type VoiceEngines } from './engines';
 
 export type { Tts } from './engines';
 
-/** The most characters spoken at once; a longer reply is cut at a sentence end. */
-export const MAX_SPOKEN = 1_000;
-
-export interface TtsPlanInput {
-  /** The person's choice in Settings → Voice. */
-  engine: 'local' | 'system' | 'openrouter';
-  language: LanguageCode;
-  /** Voice models on this computer, checked. */
-  installed: ReadonlySet<VoiceModelId>;
-  openrouterModel: string | null;
-  openrouterVoice?: string | null;
-  /** Whether the system has a voice for the language; assumed so when not known. */
-  systemVoice?: boolean;
-}
-
-/**
- * How to speak: a local voice where the language has one on this computer, else the system's
- * voice (or text, when the system has none). OpenRouter without a model is the local choice.
- */
-export function ttsPlan(input: TtsPlanInput): TtsPlan {
-  const system: TtsPlan = { engine: input.systemVoice === false ? 'text' : 'system' };
-  if (input.engine === 'openrouter' && input.openrouterModel) {
-    return {
-      engine: 'openrouter',
-      model: input.openrouterModel,
-      voice: input.openrouterVoice ?? null,
-    };
-  }
-  if (input.engine === 'system') return system;
-  const voice = DEFAULT_VOICE[input.language];
-  if (!voice || !input.installed.has(voice.model)) return system;
-  return { engine: 'local', model: voice.model, speaker: voice.speaker };
-}
-
-/** Text to speak: whole when short, else cut at the last sentence end within `max`. */
-export function cutForSpeech(text: string, language: LanguageCode, max = MAX_SPOKEN): string {
-  const whole = text.trim();
-  if (whole.length <= max) return whole;
-  const lastEnd = (granularity: 'sentence' | 'word') => {
-    let end = 0;
-    for (const { index, segment } of new Intl.Segmenter(language, { granularity }).segment(whole)) {
-      const next = index + segment.length;
-      if (next > max) break;
-      end = next;
-    }
-    return end;
-  };
-  // One sentence longer than the limit is cut between words; one word, at the limit.
-  let end = lastEnd('sentence') || lastEnd('word');
-  if (end === 0) {
-    end = max;
-    const code = whole.charCodeAt(end - 1);
-    if (code >= 0xd800 && code <= 0xdbff) end -= 1;
-  }
-  return whole.slice(0, end).trim();
-}
+export { cutForSpeech, MAX_SPOKEN, ttsPlan, type TtsPlanInput } from '@shared/tts-plan';
 
 export type TtsEngines = Pick<VoiceEngines, 'checkModel'> & {
   createTts(

@@ -629,7 +629,7 @@ async function start(environment: Environment): Promise<void> {
     settings: () => settings.get(),
     language: voiceLanguage,
     screenReader: () => app.isAccessibilitySupportEnabled(),
-    // The same words as the panel shows, in the interface's language.
+    // The panel's words, in the interface's language; placeholders said as "a saved detail".
     words: (reply) => {
       const language = voiceLanguage();
       const t = i18n.getFixedT(language);
@@ -638,6 +638,7 @@ async function start(environment: Environment): Promise<void> {
         (key, values) => t(key as never, values as never) as unknown as string,
         (key) => i18n.exists(key, { lng: language }),
         language,
+        { placeholders: 'spoken', inputKind: 'voice' },
       );
     },
     savedDetail: () => i18n.getFixedT(voiceLanguage(), 'voice')('speech.savedDetail'),

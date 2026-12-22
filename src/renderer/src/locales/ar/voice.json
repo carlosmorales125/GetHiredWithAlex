@@ -16,7 +16,7 @@
     "no": "لا",
     "examples": "ماذا يمكنني أن أقول؟",
     "sendError": "تعذّر على Alex استلام هذا الطلب. حاول مرة أخرى.",
-    "youSaid": "قلتَ"
+    "youSaid": "ما قلته"
   },
   "examples": {
     "anywhere": {
@@ -154,7 +154,8 @@
   },
   "placeholder": {
     "dictated": "(ما كُتب)",
-    "known": "(من بياناتك)"
+    "known": "(من بياناتك)",
+    "said": "(ما قيل)"
   },
   "settings": {
     "voiceN": "الصوت {n, number}"

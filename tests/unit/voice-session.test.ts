@@ -1,4 +1,9 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { createInstance } from 'i18next';
+import ICU from 'i18next-icu';
 import { describe, expect, it, vi } from 'vitest';
+import { replyText } from '@shared/reply-text';
 import type { Reply } from '@shared/replies';
 import { DEFAULT_SETTINGS, type Settings } from '@shared/settings';
 import type { VoiceModelId } from '@shared/voice-models';
@@ -11,6 +16,29 @@ import {
 import { CommandExecutor } from '../../src/main/services/command-executor';
 
 const flush = () => new Promise((resolve) => setTimeout(resolve, 0));
+
+/** Main's English texts, as `index.ts` gives them to the session. */
+const locales = join(import.meta.dirname, '../../src/renderer/src/locales/en');
+const i18n = createInstance();
+void i18n.use(new ICU()).init({
+  lng: 'en',
+  initAsync: false,
+  resources: {
+    en: Object.fromEntries(
+      ['voice', 'common', 'history', 'settings'].map((ns) => [
+        ns,
+        JSON.parse(readFileSync(join(locales, `${ns}.json`), 'utf8')) as object,
+      ]),
+    ),
+  },
+});
+const t = (key: string, values?: object) =>
+  (i18n.t as unknown as (key: string, options?: object) => string)(key, values);
+const words = (reply: Reply) =>
+  replyText(reply, t, (key) => i18n.exists(key), 'en', {
+    placeholders: 'spoken',
+    inputKind: 'voice',
+  });
 
 function setUp(
   options: {
@@ -36,8 +64,10 @@ function setUp(
     pathFor: vi.fn((id: VoiceModelId) => (installed.has(id) ? `/models/${id}` : null)),
   };
   const timers: (() => void)[] = [];
-  const call = vi.fn((method: string, input: unknown) => {
+  const gates: Partial<Record<string, Promise<void>>> = {};
+  const call = vi.fn(async (method: string, input: unknown) => {
     calls.push([method, input]);
+    await gates[method];
     if (method === 'voice:start') {
       return Promise.resolve(options.start ?? { ready: true, missing: [] });
     }
@@ -64,9 +94,8 @@ function setUp(
     settings: () => settings,
     language: () => 'en',
     screenReader: () => options.screenReader ?? false,
-    words: (reply) =>
-      reply.key === 'reply.phone' ? 'Your phone is {{phone.primary}}.' : `Said ${reply.key}.`,
-    savedDetail: () => 'a saved detail',
+    words: (reply) => (reply.key.startsWith('reply.queue') ? `Said ${reply.key}.` : words(reply)),
+    savedDetail: () => t('voice:speech.savedDetail'),
     send: (event, payload) => sent.push([event, payload]),
     setTimer: (_ms, run) => {
       timers.push(run);
@@ -75,8 +104,8 @@ function setUp(
   };
   const session = new VoiceSession(sessionOptions);
   session.start();
-  const reply = async (key: string | null) => {
-    replyListener(key === null ? null : { key, params: {} });
+  const reply = async (key: string | null, params: Reply['params'] = {}) => {
+    replyListener(key === null ? null : { key, params });
     await flush();
   };
   const transcript = async (text: string, duringSpeech = false) => {
@@ -106,6 +135,7 @@ function setUp(
     reply,
     transcript,
     turnOn,
+    gates,
   };
 }
 
@@ -211,20 +241,49 @@ describe('VoiceSession', () => {
     expect(off.named('voice:speak')).toEqual([]);
   });
 
-  it('says "a saved detail" for a placeholder, never a value or the placeholder', async () => {
+  it('says "a saved detail" for a placeholder, never a value or where it came from', async () => {
     const { turnOn, reply, named } = setUp({ settings: { read_personal_details: false } });
     await turnOn();
-    await reply('reply.phone');
+    await reply('readBack.value', { value: 'call {{phone.primary}} or {{dictated.1}}' });
     const [[, speak]] = named('voice:speak') as [[string, { text: string }]];
-    expect(speak.text).toBe('Your phone is a saved detail.');
+    expect(speak.text).toBe(
+      'Answer the question on the form with: call a saved detail or a saved detail. Go ahead?',
+    );
   });
 
   it('replaces placeholders even with personal details read aloud', async () => {
     const { turnOn, reply, named } = setUp({ settings: { read_personal_details: true } });
     await turnOn();
-    await reply('reply.phone');
+    await reply('readBack.value', { value: '{{phone.primary}}' });
     const [[, speak]] = named('voice:speak') as [[string, { text: string }]];
-    expect(speak.text).not.toContain('{{');
+    expect(speak.text).toContain('a saved detail');
+    expect(speak.text).not.toMatch(/\{\{|Your details/);
+  });
+
+  it('starts no speech when stopped before the worker was asked', async () => {
+    const { turnOn, reply, named, session, gates } = setUp();
+    await turnOn();
+    let open: () => void = () => {};
+    gates['voice:mute'] = new Promise((resolve) => (open = resolve));
+    await reply('reply.queue.paused');
+    session.stopSpeaking();
+    open();
+    await flush();
+    expect(named('voice:speak')).toEqual([]);
+    expect(named('voice:heard')).toEqual([]);
+    expect(session.current().phase).toBe('listening');
+  });
+
+  it('starts no speech when Voice mode went off before the worker was asked', async () => {
+    const { turnOn, reply, named, voice, gates } = setUp();
+    await turnOn();
+    let open: () => void = () => {};
+    gates['voice:heard'] = new Promise((resolve) => (open = resolve));
+    await reply('reply.queue.paused');
+    voice.turnOff('user');
+    open();
+    await flush();
+    expect(named('voice:speak')).toEqual([]);
   });
 
   it("gives the system's voice only the cut text the worker returns", async () => {
@@ -272,13 +331,14 @@ describe('VoiceSession', () => {
     expect(session.current().phase).toBe('off');
   });
 
-  it('goes back to listening when Alex ignored what was said, saying nothing', async () => {
+  it('goes back to listening when Alex ignored what was said, saying and showing nothing', async () => {
     const { turnOn, transcript, reply, named, session } = setUp();
     await turnOn();
     await transcript('and then she said');
+    expect(session.current().heard).toBe('and then she said');
     await reply(null);
     expect(named('voice:speak')).toEqual([]);
-    expect(session.current().phase).toBe('listening');
+    expect(session.current()).toMatchObject({ phase: 'listening', heard: null });
   });
 
   it('listens again after a while if the window never says the reply ended', async () => {

@@ -154,7 +154,8 @@
   },
   "placeholder": {
     "dictated": "(yang Anda ketik)",
-    "known": "(dari Data Anda)"
+    "known": "(dari Data Anda)",
+    "said": "(yang Anda ucapkan)"
   },
   "settings": {
     "voiceN": "Suara {n, number}"

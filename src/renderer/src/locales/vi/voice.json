@@ -154,7 +154,8 @@
   },
   "placeholder": {
     "dictated": "(nội dung bạn đã nhập)",
-    "known": "(từ Thông tin của bạn)"
+    "known": "(từ Thông tin của bạn)",
+    "said": "(nội dung bạn đã nói)"
   },
   "settings": {
     "voiceN": "Giọng {n, number}"

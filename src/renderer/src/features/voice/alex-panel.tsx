@@ -77,7 +77,8 @@ export function AlexPanel({ onClose }: { onClose: () => void }) {
   );
   const exists = useCallback((key: string) => i18n.exists(key), [i18n]);
   const say = useCallback(
-    (reply: Reply) => replyText(reply, translate, exists, i18n.language),
+    (reply: Reply, inputKind: CommandEntry['inputKind']) =>
+      replyText(reply, translate, exists, i18n.language, { inputKind }),
     [translate, exists, i18n.language],
   );
   const announce = useAnnounce();
@@ -131,7 +132,7 @@ export function AlexPanel({ onClose }: { onClose: () => void }) {
       if (!said || entry.status === 'running' || seen.has(mark)) continue;
       seen.add(mark);
       if (first) continue;
-      announce(say(said));
+      announce(say(said, entry.inputKind));
     }
   }, [loaded, announce, say]);
 
@@ -221,7 +222,7 @@ export function AlexPanel({ onClose }: { onClose: () => void }) {
                   <div className="flex flex-col gap-2">
                     <p>
                       <span className="font-semibold">{t('panel.alex')}</span>{' '}
-                      <span>{say(entry.readBack)}</span>
+                      <span>{say(entry.readBack, entry.inputKind)}</span>
                     </p>
                     <div className="flex flex-wrap gap-2">
                       <Button onClick={() => void confirm(entry.runId, true)}>
@@ -236,7 +237,7 @@ export function AlexPanel({ onClose }: { onClose: () => void }) {
                 {entry.status === 'done' && entry.reply && (
                   <p>
                     <span className="font-semibold">{t('panel.alex')}</span>{' '}
-                    <span>{say(entry.reply)}</span>
+                    <span>{say(entry.reply, entry.inputKind)}</span>
                   </p>
                 )}
               </li>

@@ -154,7 +154,8 @@
   },
   "placeholder": {
     "dictated": "（入力した内容）",
-    "known": "（あなたの情報から）"
+    "known": "（あなたの情報から）",
+    "said": "（話した内容）"
   },
   "settings": {
     "voiceN": "音声 {n, number}"

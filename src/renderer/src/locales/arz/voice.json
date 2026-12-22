@@ -16,7 +16,7 @@
     "no": "لأ",
     "examples": "أقدر أقول إيه؟",
     "sendError": "Alex ماقدرش يستلم الطلب ده. جرّب تاني.",
-    "youSaid": "إنت قلت"
+    "youSaid": "اللي قلته"
   },
   "examples": {
     "anywhere": {
@@ -154,7 +154,8 @@
   },
   "placeholder": {
     "dictated": "(اللي اتكتب)",
-    "known": "(من بياناتك)"
+    "known": "(من بياناتك)",
+    "said": "(اللي اتقال)"
   },
   "settings": {
     "voiceN": "الصوت {n, number}"

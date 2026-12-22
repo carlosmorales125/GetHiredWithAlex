@@ -154,7 +154,8 @@
   },
   "placeholder": {
     "dictated": "(جو آپ نے لکھا)",
-    "known": "(آپ کی تفصیلات سے)"
+    "known": "(آپ کی تفصیلات سے)",
+    "said": "(جو آپ نے کہا)"
   },
   "settings": {
     "voiceN": "آواز {n, number}"

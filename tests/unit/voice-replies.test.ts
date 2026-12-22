@@ -56,6 +56,30 @@ describe('replyText', () => {
     expect(text).not.toContain('{{');
   });
 
+  it('says a dictated value was said, for a spoken request', () => {
+    const text = replyText(
+      { key: 'readBack.value', params: { value: 'call {{dictated.1}}' } },
+      (k, values) => (i18n.t as unknown as (key: string, options?: object) => string)(k, values),
+      (k) => i18n.exists(k),
+      'en',
+      { inputKind: 'voice' },
+    ).replace(/[\u2068\u2069]/g, '');
+    expect(text).toBe('Answer the question on the form with: call (what you said). Go ahead?');
+  });
+
+  it('speaks every placeholder as "a saved detail"', () => {
+    const text = replyText(
+      { key: 'readBack.value', params: { value: 'call {{dictated.1}} or {{phone.primary}}' } },
+      (k, values) => (i18n.t as unknown as (key: string, options?: object) => string)(k, values),
+      (k) => i18n.exists(k),
+      'en',
+      { placeholders: 'spoken', inputKind: 'voice' },
+    ).replace(/[\u2068\u2069]/g, '');
+    expect(text).toBe(
+      'Answer the question on the form with: call a saved detail or a saved detail. Go ahead?',
+    );
+  });
+
   it('lists resumes or styles by name', () => {
     expect(say('reply.clarify.choice', { options: '["Developer","Designer"]', count: 2 })).toBe(
       'Which one: Developer or Designer? Name it or give its number.',

@@ -154,7 +154,8 @@
   },
   "placeholder": {
     "dictated": "(o que escreveu)",
-    "known": "(dos seus dados)"
+    "known": "(dos seus dados)",
+    "said": "(o que disse)"
   },
   "settings": {
     "voiceN": "Voz {n, number}"

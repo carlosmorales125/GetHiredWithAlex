@@ -190,7 +190,10 @@ export function registerHandlers(
     return services.micAccess();
   });
   handle('voice:micStatus', ({ status }, event) => services.audio.micStatus(event.sender, status));
-  handle('voice:getStatus', () => services.voiceSession.current());
+  handle('voice:getStatus', (_input, event) => {
+    if (!services.isMainWindow(event) || !services.voiceUiShown) throw new RpcError('forbidden');
+    return services.voiceSession.current();
+  });
   handle('voice:stopSpeaking', (_input, event) => {
     if (!services.isMainWindow(event)) throw new RpcError('forbidden');
     services.voiceSession.stopSpeaking();

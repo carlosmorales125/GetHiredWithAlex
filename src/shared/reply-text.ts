@@ -28,11 +28,22 @@ const label = (t: Translate, key: string, exists: (key: string) => boolean, fall
  * values that are codes (a screen, a question's kind, an answer) become their labels here, lists
  * become lists in the language's own words, and names stay as they are.
  */
+export interface ReplyTextOptions {
+  /**
+   * `shown` (the panel): a placeholder says where its value came from. `spoken`: every placeholder
+   * is "a saved detail", so Alex's voice never says a value, nor where one is kept.
+   */
+  placeholders?: 'shown' | 'spoken';
+  /** How the request was made: a dictated value was said aloud, or typed. */
+  inputKind?: 'typed' | 'voice';
+}
+
 export function replyText(
   reply: Reply,
   t: Translate,
   exists: (key: string) => boolean,
   language: string,
+  { placeholders = 'shown', inputKind = 'typed' }: ReplyTextOptions = {},
 ): string {
   const key = `voice:${reply.key}`;
   if (!exists(key)) return t('voice:reply.failed');
@@ -92,11 +103,19 @@ export function replyText(
               : isolate(String(value ?? ''));
   } else if ('value' in given) {
     // A value read back keeps its placeholders: what they hold never reaches the interface.
+    const dictated =
+      inputKind === 'voice' ? 'voice:placeholder.said' : 'voice:placeholder.dictated';
     values.value = isolate(
       text('value').replace(/\{\{([^{}]+)\}\}/g, (_, name: string) =>
-        t(/^dictated\.\d+$/.test(name) ? 'voice:placeholder.dictated' : 'voice:placeholder.known'),
+        placeholders === 'spoken'
+          ? t('voice:speech.savedDetail')
+          : t(/^dictated\.\d+$/.test(name) ? dictated : 'voice:placeholder.known'),
       ),
     );
   }
-  return t(key, values);
+  const said = t(key, values);
+  // Nothing in braces is ever spoken, whichever value held it.
+  return placeholders === 'spoken'
+    ? said.replace(/\{\{[^{}]*\}\}/g, t('voice:speech.savedDetail'))
+    : said;
 }

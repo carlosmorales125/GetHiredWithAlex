@@ -17,7 +17,7 @@ import type {
   voiceEvents as workerVoiceEvents,
   voiceMethods,
 } from '@shared/worker-protocol';
-import { cutForSpeech, ttsPlan } from '../../worker/voice/tts';
+import { cutForSpeech, ttsPlan } from '@shared/tts-plan';
 import { foldRequest } from '../harness/voice/fast-path';
 import { CANCEL } from '../harness/voice/phrases/en';
 import type { CommandService } from '../services/command-service';
@@ -48,14 +48,17 @@ export interface VoiceSessionOptions {
   language: () => LanguageCode;
   /** Whether a screen reader runs (`app.isAccessibilitySupportEnabled()`). */
   screenReader: () => boolean;
-  /** A reply in words, in the interface's language: the same as the panel shows. */
+  /**
+   * A reply in words, in the interface's language, as `replyText` says it aloud: every placeholder
+   * is the "saved detail" word.
+   */
   words: (reply: Reply) => string;
   /** What Alex says in place of a placeholder ("a saved detail"). */
   savedDetail: () => string;
   /** Events to the main window only. */
   send: Send;
   /** How long a reply may play before Alex listens again regardless. */
-  maxSpeechMs?: (seconds: number | null) => number;
+  maxSpeechMs?: (seconds: number) => number;
   setTimer?: (ms: number, run: () => void) => () => void;
 }
 
@@ -74,9 +77,14 @@ const MARKS = /[\u200e\u200f\u202a-\u202e\u2066-\u2069]/g;
 /** OpenRouter requests may take a while; a voice on this computer is quick. */
 const SPEAK_TIMEOUT_MS = 60_000;
 
-/** Seconds of a reply, plus a margin; without a length (the system's voice), two minutes. */
-const defaultMaxSpeech = (seconds: number | null) =>
-  seconds === null ? 120_000 : Math.ceil(seconds * 1_000) + 5_000;
+/** Seconds of a reply, plus a margin. */
+const defaultMaxSpeech = (seconds: number) => Math.ceil(seconds * 1_000) + 5_000;
+
+/**
+ * How long the system's voice may take for a text: a slow pace of 10 characters a second at the
+ * normal rate, never more than two minutes.
+ */
+const systemSeconds = (text: string, rate: number) => Math.min(115, text.length / (10 * rate));
 
 interface Speech {
   id: string;
@@ -304,6 +312,8 @@ export class VoiceSession {
     if (!this.on()) return;
     if (this.status.phase === 'thinking')
       this.change({ phase: this.ready ? 'listening' : 'preparing' });
+    // Speech Alex ignored isn't shown either, as the history forgets it.
+    if (!reply) this.change({ heard: null });
     if (!reply || !this.speaks()) return;
     const text = this.spoken(reply);
     if (text) await this.say(text);
@@ -341,7 +351,10 @@ export class VoiceSession {
     const rate = this.options.settings().tts_rate;
     try {
       await call('voice:mute', { muted: true });
+      // Stopped, or Voice mode went off, meanwhile: nothing is made (nor paid for).
+      if (this.speech !== speech) return;
       await call('voice:heard', { text: cutForSpeech(text, language).slice(0, 2_000) });
+      if (this.speech !== speech) return;
       const spoken = await call(
         'voice:speak',
         {
@@ -373,7 +386,7 @@ export class VoiceSession {
           lang: intlLocale(language),
           rate,
         });
-        this.limit(speech, maxSpeech(null));
+        this.limit(speech, maxSpeech(systemSeconds(spoken.text, rate)));
       } else {
         this.finish(speech.id);
       }

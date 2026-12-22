@@ -154,7 +154,8 @@
   },
   "placeholder": {
     "dictated": "(जो आपने लिखा)",
-    "known": "(आपकी जानकारी से)"
+    "known": "(आपकी जानकारी से)",
+    "said": "(जो आपने कहा)"
   },
   "settings": {
     "voiceN": "आवाज़ {n, number}"

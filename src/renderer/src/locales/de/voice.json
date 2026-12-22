@@ -154,7 +154,8 @@
   },
   "placeholder": {
     "dictated": "(was Sie eingegeben haben)",
-    "known": "(aus Ihren Angaben)"
+    "known": "(aus Ihren Angaben)",
+    "said": "(was Sie gesagt haben)"
   },
   "settings": {
     "voiceN": "Stimme {n, number}"

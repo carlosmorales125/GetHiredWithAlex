@@ -5,6 +5,7 @@ import {
   speakSystem,
   type PlaybackDeps,
   onDevice,
+  VOICES_WAIT_MS,
 } from '../../src/renderer/src/features/voice/playback';
 
 function fakes() {
@@ -82,7 +83,11 @@ describe('playback', () => {
   it("speaks with the system's voice in the language and at the rate given", () => {
     const { deps, synth, utterances } = fakes();
     const onEnd = vi.fn();
-    const speaking = speakSystem('Done.', 'pt-BR', 1.25, onEnd, deps);
+    const voices = [
+      { voiceURI: 'pt-1', lang: 'pt-BR', localService: true },
+    ] as SpeechSynthesisVoice[];
+    const withVoices = { ...deps, synth: { ...synth, getVoices: () => voices } };
+    const speaking = speakSystem('Done.', 'pt-BR', 1.25, onEnd, withVoices);
     expect(synth.speak).toHaveBeenCalledTimes(1);
     expect(utterances[0]).toMatchObject({ text: 'Done.', lang: 'pt-BR', rate: 1.25 });
     speaking.stop();
@@ -108,9 +113,62 @@ describe('playback', () => {
     // A voice chosen for another language is never used for this one.
     speakSystem('Done.', 'en-US', 1, vi.fn(), withVoices, 'fr-1');
     expect(utterances[3]!.voice).toBe(voices[1]);
-    // No voice for the language: the system's default.
+    // No voice for the language: nothing is spoken, never the system's default voice.
     speakSystem('Fertig.', 'de-DE', 1, vi.fn(), withVoices, 'fr-1');
-    expect(utterances[4]!.voice).toBeUndefined();
+    expect(utterances).toHaveLength(4);
+    expect(synth.speak).toHaveBeenCalledTimes(4);
+  });
+
+  it('waits for the voice list when it is empty, then speaks with an on-device voice', async () => {
+    const { deps, synth, utterances } = fakes();
+    let voices: SpeechSynthesisVoice[] = [];
+    let changed: (() => void) | null = null;
+    const timers: (() => void)[] = [];
+    const withVoices = {
+      ...deps,
+      synth: {
+        ...synth,
+        getVoices: () => voices,
+        addEventListener: (_: string, listener: () => void) => (changed = listener),
+        removeEventListener: vi.fn(),
+      } as unknown as PlaybackDeps['synth'],
+      wait: (_ms: number, run: () => void) => {
+        timers.push(run);
+        return () => timers.splice(timers.indexOf(run), 1);
+      },
+    };
+    const onEnd = vi.fn();
+    speakSystem('Done.', 'en-US', 1, onEnd, withVoices);
+    expect(synth.speak).not.toHaveBeenCalled();
+    voices = [{ voiceURI: 'en-1', lang: 'en-US', localService: true } as SpeechSynthesisVoice];
+    changed!();
+    expect(synth.speak).toHaveBeenCalledTimes(1);
+    expect(utterances[0]!.voice).toBe(voices[0]);
+    // The timer was cancelled: it can't end the reply that is being spoken.
+    expect(timers).toHaveLength(0);
+    await Promise.resolve();
+    expect(onEnd).not.toHaveBeenCalled();
+  });
+
+  it('stays text only when no voice is listed in time', async () => {
+    const { deps, synth } = fakes();
+    const timers: { ms: number; run: () => void }[] = [];
+    const withVoices = {
+      ...deps,
+      synth: { ...synth, getVoices: () => [] as SpeechSynthesisVoice[] },
+      wait: (ms: number, run: () => void) => {
+        timers.push({ ms, run });
+        return () => {};
+      },
+    };
+    const onEnd = vi.fn();
+    speakSystem('Done.', 'en-US', 1, onEnd, withVoices);
+    expect(timers.map(({ ms }) => ms)).toEqual([VOICES_WAIT_MS]);
+    expect(VOICES_WAIT_MS).toBe(1_500);
+    timers[0]!.run();
+    await Promise.resolve();
+    expect(synth.speak).not.toHaveBeenCalled();
+    expect(onEnd).toHaveBeenCalledTimes(1);
   });
 
   it('never speaks with a voice the system runs online', async () => {

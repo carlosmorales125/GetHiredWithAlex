@@ -11,10 +11,16 @@ export interface PlaybackDeps {
     close(): Promise<void>;
   };
   synth:
-    | (Pick<SpeechSynthesis, 'speak' | 'cancel'> & Partial<Pick<SpeechSynthesis, 'getVoices'>>)
+    | (Pick<SpeechSynthesis, 'speak' | 'cancel'> &
+        Partial<Pick<SpeechSynthesis, 'getVoices' | 'addEventListener' | 'removeEventListener'>>)
     | null;
   utterance: (text: string) => SpeechSynthesisUtterance;
+  /** Runs `run` after `ms`; returns a cancel. Defaults to `setTimeout`. */
+  wait?: (ms: number, run: () => void) => () => void;
 }
+
+/** How long the system's voice list may take to arrive before a reply stays text only. */
+export const VOICES_WAIT_MS = 1_500;
 
 export const defaultPlaybackDeps = (): PlaybackDeps => ({
   createContext: () => new AudioContext(),
@@ -104,16 +110,19 @@ export function onDevice<T extends Pick<SpeechSynthesisVoice, 'localService'>>(
   return voices.filter((voice) => voice.localService === true);
 }
 
+/**
+ * Says `text` with a system voice that runs on this computer, and only such a voice: the one
+ * chosen in Settings → Voice, else the language's first on-device voice (Settings' "Voice 1").
+ * It fails closed: with no on-device voice for the language, or none listed within
+ * `VOICES_WAIT_MS`, nothing is spoken and the reply stays text (never the system's default voice,
+ * which may be an online service).
+ */
 export function speakSystem(
   text: string,
   lang: string,
   rate: number,
   onEnd: () => void,
   deps: PlaybackDeps = defaultPlaybackDeps(),
-  /**
-   * The system voice chosen in Settings → Voice; when null, gone or for another language, the
-   * language's first voice (Settings' "Voice 1"), or the system's default without one.
-   */
   voiceURI: string | null = null,
 ): Playing {
   const end = once(onEnd);
@@ -122,29 +131,68 @@ export function speakSystem(
     queueMicrotask(end);
     return { stop: end };
   }
-  // Only a voice for this language: the one chosen, else the first listed ("Voice 1").
-  const forLanguage = (synth.getVoices?.() ?? []).filter(
-    (each) => primaryLanguage(each.lang) === primaryLanguage(lang),
-  );
-  const voices = onDevice(forLanguage);
-  // The system offers this language only through an online service: shown as text only.
-  if (forLanguage.length > 0 && voices.length === 0) {
-    queueMicrotask(end);
-    return { stop: end };
+  let utterance: SpeechSynthesisUtterance | null = null;
+  let stopWaiting = () => {};
+  let finished = false;
+
+  const say = (voice: SpeechSynthesisVoice) => {
+    const spoken = deps.utterance(text);
+    spoken.lang = lang;
+    spoken.rate = rate;
+    spoken.voice = voice;
+    spoken.onend = end;
+    spoken.onerror = end;
+    utterance = spoken;
+    synth.speak(spoken);
+  };
+  /** Speaks if an on-device voice for the language is listed; false when the list is empty. */
+  const decide = (): boolean => {
+    const all = synth.getVoices?.() ?? [];
+    if (all.length === 0) return false;
+    const voices = onDevice(
+      all.filter((each) => primaryLanguage(each.lang) === primaryLanguage(lang)),
+    );
+    const voice = voices.find((each) => each.voiceURI === voiceURI) ?? voices[0];
+    if (voice) say(voice);
+    else queueMicrotask(end);
+    return true;
+  };
+
+  if (!decide()) {
+    // The list often arrives after the page: wait a little for it, then decide once.
+    const settle = () => {
+      if (finished) return;
+      finished = true;
+      stopWaiting();
+      if (!decide()) queueMicrotask(end);
+    };
+    const changed = () => {
+      if ((synth.getVoices?.() ?? []).length > 0) settle();
+    };
+    synth.addEventListener?.('voiceschanged', changed);
+    const wait =
+      deps.wait ??
+      ((ms: number, run: () => void) => {
+        const timer = setTimeout(run, ms);
+        return () => clearTimeout(timer);
+      });
+    const cancelTimer = wait(VOICES_WAIT_MS, settle);
+    stopWaiting = () => {
+      cancelTimer();
+      synth.removeEventListener?.('voiceschanged', changed);
+    };
   }
-  const utterance = deps.utterance(text);
-  utterance.lang = lang;
-  utterance.rate = rate;
-  const voice = voices.find((each) => each.voiceURI === voiceURI) ?? voices[0];
-  if (voice) utterance.voice = voice;
-  utterance.onend = end;
-  utterance.onerror = end;
-  synth.speak(utterance);
+
   return {
     stop: () => {
-      utterance.onend = null;
-      utterance.onerror = null;
-      synth.cancel();
+      finished = true;
+      stopWaiting();
+      const spoken = utterance;
+      if (spoken) {
+        spoken.onend = null;
+        spoken.onerror = null;
+        synth.cancel();
+      }
       end();
     },
   };

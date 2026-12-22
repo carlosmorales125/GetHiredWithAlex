@@ -1,5 +1,5 @@
 ---
-title: "Habla con Alex: edita y solicita empleo con la voz"
+title: 'Habla con Alex: edita y solicita empleo con la voz'
 description: Edita tu currículum y tu carta de presentación y rellena solicitudes hablando con Alex. Gratis, privado y apagado hasta que lo actives.
 date: 2026-12-22
 author: Quanhex

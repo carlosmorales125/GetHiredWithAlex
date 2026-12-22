@@ -1,5 +1,5 @@
 ---
-title: "Nói chuyện với Alex: sửa hồ sơ và ứng tuyển bằng giọng nói"
+title: 'Nói chuyện với Alex: sửa hồ sơ và ứng tuyển bằng giọng nói'
 description: Sửa CV, thư xin việc và điền đơn ứng tuyển bằng cách nói chuyện với Alex. Miễn phí, riêng tư và luôn tắt cho đến khi bạn bật.
 date: 2026-12-22
 author: Quanhex

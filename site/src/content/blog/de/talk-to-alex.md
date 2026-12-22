@@ -1,5 +1,5 @@
 ---
-title: "Mit Alex sprechen: per Stimme bearbeiten und bewerben"
+title: 'Mit Alex sprechen: per Stimme bearbeiten und bewerben'
 description: Bearbeiten Sie Lebenslauf und Anschreiben und füllen Sie Bewerbungen aus, indem Sie mit Alex sprechen. Kostenlos, privat und aus, bis Sie es einschalten.
 date: 2026-12-22
 author: Quanhex

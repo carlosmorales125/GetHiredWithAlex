@@ -1,5 +1,5 @@
 ---
-title: "Bicara dengan Alex: edit dan melamar dengan suara"
+title: 'Bicara dengan Alex: edit dan melamar dengan suara'
 description: Edit CV dan surat lamaran serta isi lamaran kerja dengan berbicara kepada Alex. Gratis, privat, dan mati sampai Anda menyalakannya.
 date: 2026-12-22
 author: Quanhex

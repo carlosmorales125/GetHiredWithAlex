@@ -1,5 +1,5 @@
 ---
-title: "Fale com Alex: edite e candidate-se por voz"
+title: 'Fale com Alex: edite e candidate-se por voz'
 description: Edite o seu currículo e a sua carta de apresentação e preencha candidaturas a falar com Alex. Gratuito, privado e desligado até o ligar.
 date: 2026-12-22
 author: Quanhex

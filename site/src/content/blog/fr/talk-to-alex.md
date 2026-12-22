@@ -1,5 +1,5 @@
 ---
-title: "Parlez à Alex : modifiez et postulez à la voix"
+title: 'Parlez à Alex : modifiez et postulez à la voix'
 description: Modifiez votre CV et votre lettre de motivation et remplissez vos candidatures en parlant à Alex. Gratuit, privé et éteint par défaut.
 date: 2026-12-22
 author: Quanhex

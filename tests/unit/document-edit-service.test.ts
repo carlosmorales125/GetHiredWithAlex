@@ -566,6 +566,46 @@ describe('edits a model planned', () => {
     expect(JSON.stringify(rows('letter'))).not.toContain('Hi, Maya');
   });
 
+  it('reads the place after the earlier edits of the batch, not in the version read', () => {
+    const held: Letter = {
+      ...letter,
+      paragraphs: ['I care for patients at night.', 'I would like to join.', 'I am Maya Okafor.'],
+    };
+    insert('letter', 3, 'you', held);
+    const move = { op: 'move', path: { section: 'letter', item: 2 }, to: 0 };
+    const copied = service.applyRequested(
+      request(
+        [move, { ...paragraph('Reach me: {{name.full}}'), path: { section: 'letter', item: 2 } }],
+        {
+          baseVersion: 3,
+        },
+      ),
+    );
+    expect(copied).toMatchObject({
+      ok: false,
+      reason: 'untrue',
+      problems: [{ kind: 'placeholder', text: '{{name.full}}' }],
+    });
+    expect(rows('letter')).toHaveLength(3);
+
+    const followed = service.applyRequested(
+      request([move, paragraph('I am {{name.full}}, a night nurse.')], {
+        baseVersion: 3,
+        key: 'run-2',
+      }),
+    );
+    expect(followed).toMatchObject({ ok: true, version: 4 });
+    expect(latestLetter().paragraphs[0]).toBe('I am Maya Okafor, a night nurse.');
+  });
+
+  it('is a bad edit when an earlier edit of the batch has no place', () => {
+    const done = service.applyRequested(
+      request([{ op: 'remove', path: { section: 'letter', item: 9 } }, closing('Warmly,')]),
+    );
+    expect(done).toEqual({ ok: false, reason: 'bad_edit' });
+    expect(rows('letter')).toHaveLength(2);
+  });
+
   it('restores a placeholder held at that place, however it is spaced', () => {
     const kept = service.applyRequested(request([closing('Warmly, {{\n name.full }}')]));
     expect(kept).toMatchObject({ ok: true });

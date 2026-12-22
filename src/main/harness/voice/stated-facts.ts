@@ -287,8 +287,8 @@ function countsIn(
     if (token.hashed || ORDINAL.test(token.text)) return;
     const before = lower(tokens[at - 1]?.text ?? '');
     // "bullet 2", "2 bullets", "the 2 sales bullets": a place word right before it or within the
-    // next two words.
-    const next = [1, 2].map((ahead) => lower(tokens[at + ahead]?.text ?? ''));
+    // next three words.
+    const next = [1, 2, 3].map((ahead) => lower(tokens[at + ahead]?.text ?? ''));
     if (PLACES.has(before) || next.some((word) => PLACES.has(word))) return;
     if (lower(token.text) === 'one' && POINTERS.has(before)) return;
     for (const value of valuesOf(token.text, languages)) {

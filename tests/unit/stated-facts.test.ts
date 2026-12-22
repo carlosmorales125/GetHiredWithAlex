@@ -84,6 +84,12 @@ describe('statedFacts', () => {
       'Closed 2 sales deals.',
       p('number', '2'),
     ],
+    [
+      'a place three words on',
+      'make the 2 big sales bullets shorter',
+      'Closed 2 big sales deals.',
+      p('number', '2'),
+    ],
     ['the top 3 highlights', 'top 3 sales highlights', 'Top 3 sales rep.', p('number', '3')],
     ['a number with no text to tie it to', 'Add that I led a team of five', null, p('number', '5')],
   ])('never counts %s as stated', (_name, instruction, text, problem) => {

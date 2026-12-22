@@ -266,9 +266,7 @@ describe('edit_document', () => {
     ]);
     expect(result()).toMatchObject({ ok: true, version: 2 });
     const latest = applications.documents(id).findLast((one) => one.kind === 'letter')!;
-    expect((latest.content).paragraphs).toEqual([
-      'I look after patients through the night.',
-    ]);
+    expect(latest.content.paragraphs).toEqual(['I look after patients through the night.']);
   });
 
   it('refuses a number the model invented and marked as said (Review Focus 3)', async () => {

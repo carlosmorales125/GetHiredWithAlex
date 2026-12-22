@@ -219,14 +219,21 @@ export class DocumentEditService {
     if (!base || !latest) return { ok: false, reason: rows.length === 0 ? 'no_document' : 'busy' };
     const { value: seen, restore } = hideForModel(base.content, this.options.known?.() ?? []);
     const restored: DocumentEdit[] = [];
+    // The document as the model's edits leave it so far, still hidden: edits apply in order, so a
+    // path names what is there after the earlier moves and reorders, not what the base held there.
+    let current = seen;
     for (const edit of edits) {
+      const before = current;
+      const step = applyEdits(kind, current, [edit]);
+      if (!step.ok) return { ok: false, reason: 'bad_edit' };
+      current = step.doc;
       if (edit.op !== 'replace_text' && edit.op !== 'rewrite_bullet') {
         restored.push(edit);
         continue;
       }
       // Only the placeholders the document held at this place come back as values, read with the
       // same grammar the restorers use; any other would put a value somewhere new.
-      const there = new Set(placeholderKeys(textAt(kind, seen, edit.path) ?? ''));
+      const there = new Set(placeholderKeys(textAt(kind, before, edit.path) ?? ''));
       const added = [...edit.text.matchAll(PLACEHOLDER_GRAMMAR)].filter(
         ([, key]) => !there.has(key!),
       );

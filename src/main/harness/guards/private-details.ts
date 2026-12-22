@@ -687,12 +687,34 @@ export function hideDetails(original: string) {
 }
 
 /** Puts the real values back, anywhere in an answer. Made-up placeholders become nothing. */
+/**
+ * Every placeholder a model may write: one or two braces, spaces or line breaks inside allowed,
+ * such as `{{email.primary}}`, `{ phone_1 }` or `{{\nname\n}}`. The restorers and the edit guard
+ * read placeholders only with this, so nothing one of them takes can slip past the other.
+ */
+export const PLACEHOLDER_GRAMMAR = /\{{1,2}\s*([^{}]{0,200}?)\s*\}{1,2}/g;
+
+/** Replaces each placeholder whose key `value` knows; the others stay as they are. */
+export function replacePlaceholders(
+  text: string,
+  value: (key: string) => string | undefined,
+): string {
+  return text.replace(PLACEHOLDER_GRAMMAR, (found, key: string) => value(key) ?? found);
+}
+
+/** The keys of the placeholders in a text, as `replacePlaceholders` reads them. */
+export function placeholderKeys(text: string): string[] {
+  return [...text.matchAll(PLACEHOLDER_GRAMMAR)].map(([, key]) => key!);
+}
+
+const CONTACT_TOKEN = /^(?:name(?:_\d+)?|(?:email|phone|link|address)_\d+)$/;
+const KNOWN_KEY = /^(?:email|phone|address|link|job|name)(?:\.[A-Za-z0-9]+)+$/;
+
 function restorer(values: Map<string, string>) {
   return function restore<T>(value: T): T {
     if (typeof value === 'string') {
-      return value.replace(
-        /\{{1,2}\s*(name(?:_\d+)?|(?:email|phone|link|address)_\d+)\s*\}{1,2}/g,
-        (_, token: string) => values.get(token) ?? '',
+      return replacePlaceholders(value, (token) =>
+        CONTACT_TOKEN.test(token) ? (values.get(token) ?? '') : undefined,
       ) as T;
     }
     if (Array.isArray(value)) return value.map((item: unknown) => restore(item)) as T;
@@ -789,9 +811,8 @@ export function redactKnown<T>(value: T, known: readonly KnownValue[]) {
   };
   const restore = <U>(answer: U): U => {
     if (typeof answer === 'string') {
-      return answer.replace(
-        /\{{1,2}\s*((?:email|phone|address|link|job|name)(?:\.[A-Za-z0-9]+)+)\s*\}{1,2}/g,
-        (_, key: string) => values.get(key) ?? '',
+      return replacePlaceholders(answer, (key) =>
+        KNOWN_KEY.test(key) ? (values.get(key) ?? '') : undefined,
       ) as U;
     }
     if (Array.isArray(answer)) return answer.map((inner: unknown) => restore(inner)) as U;

@@ -227,14 +227,25 @@ interface Token {
   text: string;
   /** Right after a "#": a place ("#2"). */
   hashed: boolean;
+  /** The first word of a sentence or line, whose capital says nothing. */
+  starts: boolean;
 }
 
 function tokensOf(text: string, language: string): Token[] {
   const tokens: Token[] = [];
   let previous = '';
+  /** What came between the last word and this one. */
+  let between = '';
   const segmenter = new Intl.Segmenter(language, { granularity: 'word' });
   for (const { segment, isWordLike } of segmenter.segment(text)) {
-    if (isWordLike) tokens.push({ text: segment, hashed: previous.trimEnd().endsWith('#') });
+    if (isWordLike) {
+      tokens.push({
+        text: segment,
+        hashed: previous.trimEnd().endsWith('#'),
+        starts: tokens.length === 0 || /[.!?:;\n。！？]/u.test(between),
+      });
+      between = '';
+    } else between += segment;
     previous = segment;
   }
   return tokens;
@@ -275,8 +286,10 @@ function countsIn(
   tokens.forEach((token, at) => {
     if (token.hashed || ORDINAL.test(token.text)) return;
     const before = lower(tokens[at - 1]?.text ?? '');
-    const after = lower(tokens[at + 1]?.text ?? '');
-    if (PLACES.has(before) || PLACES.has(after)) return;
+    // "bullet 2", "2 bullets", "the 2 sales bullets": a place word right before it or within the
+    // next two words.
+    const next = [1, 2].map((ahead) => lower(tokens[at + ahead]?.text ?? ''));
+    if (PLACES.has(before) || next.some((word) => PLACES.has(word))) return;
     if (lower(token.text) === 'one' && POINTERS.has(before)) return;
     for (const value of valuesOf(token.text, languages)) {
       counts.push({ value, near: around(tokens, at) });
@@ -294,9 +307,13 @@ function saysWhole(said: string, claim: string, language: string): boolean {
   const keepCase = /\p{Lu}/u.test(claim);
   const form = (text: string) => (keepCase ? unaccent(text) : lower(text));
   const words = tokensOf(claim, language).map(({ text }) => form(text));
-  const heard = tokensOf(said, language).map(({ text }) => form(text));
+  const tokens = tokensOf(said, language);
+  const heard = tokens.map(({ text }) => form(text));
   if (words.length === 0) return false;
+  // A capital at the start of a sentence says nothing: "Swift, please…" isn't the language.
+  const capitalFirst = /^\p{Lu}/u.test(words[0]!);
   for (let at = 0; at + words.length <= heard.length; at++) {
+    if (capitalFirst && tokens[at]!.starts) continue;
     if (words.every((word, i) => heard[at + i] === word)) return true;
   }
   return false;

@@ -20,6 +20,12 @@ describe('statedFacts', () => {
     ],
     ['the same number', 'say I cut costs by 40%', 'Cut costs by 40% in a year.', p('number', '40')],
     [
+      'a count of things that are no place',
+      'I closed 2 sales deals last year',
+      'Closed 2 sales deals in 2023.',
+      p('number', '2'),
+    ],
+    [
       'a decimal number',
       'add that the service ran 1.5 times faster',
       'The service ran 1.5 times faster.',
@@ -42,6 +48,7 @@ describe('statedFacts', () => {
     ['a skill', 'mention that I know Kubernetes', p('skill', 'Kubernetes')],
     ['a part that does not exist', 'add a Volunteering part', p('entry', 'Volunteering')],
     ['a claim in small letters', 'add that I know scrum', p('skill', 'scrum')],
+    ['a capital inside a sentence', 'I also know Swift', p('skill', 'Swift')],
     ['a long enough claim without spaces', '请写上我会用机器学习', p('skill', '机器学习')],
   ])('counts %s as stated', (_name, instruction, problem) => {
     expect(statedFacts(instruction, [problem])).toEqual({ stated: [problem], unstated: [] });
@@ -71,6 +78,13 @@ describe('statedFacts', () => {
     ],
     ['this one', 'make this one shorter', 'Ranked one in the region.', p('number', 'one')],
     ['#2', 'rewrite #2 to say more', 'Ranked 2 in sales.', p('number', '2')],
+    [
+      'a place two words on',
+      'make the 2 sales bullets shorter',
+      'Closed 2 sales deals.',
+      p('number', '2'),
+    ],
+    ['the top 3 highlights', 'top 3 sales highlights', 'Top 3 sales rep.', p('number', '3')],
     ['a number with no text to tie it to', 'Add that I led a team of five', null, p('number', '5')],
   ])('never counts %s as stated', (_name, instruction, text, problem) => {
     expect(statedFacts(instruction, [problem], { texts: text ? [text] : [] })).toEqual({
@@ -90,6 +104,9 @@ describe('statedFacts', () => {
     ['a word inside another word', 'mention my javascript', p('skill', 'Java')],
     ['"go ahead" for Go', 'go ahead and make it punchier', p('skill', 'Go')],
     ['"make it swift" for Swift', 'make it swift', p('skill', 'Swift')],
+    ['"Go ahead" for Go', 'Go ahead and make it punchier', p('skill', 'Go')],
+    ['a capital that starts the request', 'Swift, please make it shorter', p('skill', 'Swift')],
+    ['a capital that starts a sentence', 'Thanks. Swift reply please.', p('skill', 'Swift')],
     ['a short claim without spaces', '请写上我会用机器学习', p('skill', '学习')],
     ['a placeholder', 'add {{email.primary}}', p('placeholder', '{{email.primary}}')],
     ['a copied passage', 'copy my old letter', p('copied', 'copy my old letter')],

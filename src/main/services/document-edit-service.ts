@@ -25,7 +25,14 @@ import type { KnownValue } from '@shared/personal';
 import type { AlexDatabase } from '../db';
 import { documents } from '../db/schema';
 import { checkLetter } from '../harness/guards/letter';
-import { hideForModel, isNeverKept, removeForbidden } from '../harness/guards/private-details';
+import {
+  hideForModel,
+  isNeverKept,
+  placeholderKeys,
+  PLACEHOLDER_GRAMMAR,
+  removeForbidden,
+  replacePlaceholders,
+} from '../harness/guards/private-details';
 import { checkTailored } from '../harness/guards/tailored';
 import { statedFacts } from '../harness/voice/stated-facts';
 import type { ApplicationService } from './application-service';
@@ -84,13 +91,6 @@ export interface RequestedEdits {
   /** The request's language, for number words in it. */
   language?: string;
 }
-
-/**
- * Anything in braces a model may write, such as `{{email.primary}}` or `{phone_1}`. Only the exact
- * placeholders the document held at that place may stay; any other would land in it as it is.
- */
-const BRACES = /\{{1,2}[^{}\n]{0,80}\}{1,2}/g;
-const bracesIn = (text: string) => [...text.matchAll(BRACES)].map(([found]) => found);
 
 /** The text an edit's path names, or null where there is none. */
 function textAt(kind: DocumentKind, doc: Doc, path: DocumentPath): string | null {
@@ -224,16 +224,27 @@ export class DocumentEditService {
         restored.push(edit);
         continue;
       }
-      const there = new Set(bracesIn(textAt(kind, seen, edit.path) ?? ''));
-      const added = bracesIn(edit.text).filter((found) => !there.has(found));
-      if (added.length > 0) {
+      // Only the placeholders the document held at this place come back as values, read with the
+      // same grammar the restorers use; any other would put a value somewhere new.
+      const there = new Set(placeholderKeys(textAt(kind, seen, edit.path) ?? ''));
+      const added = [...edit.text.matchAll(PLACEHOLDER_GRAMMAR)].filter(
+        ([, key]) => !there.has(key!),
+      );
+      const text = restore(edit.text);
+      const expected = replacePlaceholders(edit.text, (key) =>
+        there.has(key) ? restore(`{{${key}}}`) : undefined,
+      );
+      if (added.length > 0 || text !== expected) {
         return {
           ok: false,
           reason: 'untrue',
-          problems: added.map((text) => ({ kind: 'placeholder' as const, text })),
+          problems: (added.length > 0 ? added : [[edit.text.slice(0, 200)]]).map(([found]) => ({
+            kind: 'placeholder' as const,
+            text: found!,
+          })),
         };
       }
-      restored.push({ ...edit, text: restore(edit.text) });
+      restored.push({ ...edit, text });
     }
     if (latest.version !== baseVersion && !applyEdits(kind, latest.content, restored).ok) {
       return { ok: false, reason: 'busy' };

@@ -547,14 +547,29 @@ describe('edits a model planned', () => {
     expect(JSON.stringify(rows('letter'))).not.toContain('I am Maya');
   });
 
-  it('refuses braces the document did not hold there, in any form', () => {
-    for (const text of ['Warmly, {name.full}', 'Warmly, {{ name.full }}', 'Warmly, {{email_1}}']) {
-      expect(service.applyRequested(request([closing(text)]))).toMatchObject({
-        ok: false,
-        reason: 'untrue',
-      });
+  it('refuses placeholders the document did not hold there, however they are written', () => {
+    for (const text of [
+      'Warmly, {{ phone.primary }}',
+      'Warmly, {{\nphone.primary\n}}',
+      'Warmly, {phone.primary}',
+      'Warmly, {{email_1}}',
+      'Warmly, { name_1 }',
+    ]) {
+      const done = service.applyRequested(request([closing(text)]));
+      expect(done, text).toMatchObject({ ok: false, reason: 'untrue' });
     }
+    // Not held in the paragraph, though the closing holds it.
+    expect(
+      service.applyRequested(request([paragraph('Hi, {{\n name.full \n}} here.')])),
+    ).toMatchObject({ ok: false, reason: 'untrue' });
     expect(rows('letter')).toHaveLength(2);
+    expect(JSON.stringify(rows('letter'))).not.toContain('Hi, Maya');
+  });
+
+  it('restores a placeholder held at that place, however it is spaced', () => {
+    const kept = service.applyRequested(request([closing('Warmly, {{\n name.full }}')]));
+    expect(kept).toMatchObject({ ok: true });
+    expect(latestLetter().closing).toBe('Warmly, Maya Okafor');
   });
 
   it('gives the run no changed text, only the version', () => {

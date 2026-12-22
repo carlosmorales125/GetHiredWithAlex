@@ -80,6 +80,8 @@ let mode: Mode;
 let requests: { name: string; range: string | undefined }[];
 /** Requests the server is answering right now, and the most at once. */
 let open: { now: number; most: number };
+/** While set, the server holds every request until it settles. */
+let gate: Promise<void> | null;
 let server: Server;
 let base: string;
 
@@ -119,18 +121,31 @@ beforeEach(async () => {
   mode = 'ok';
   requests = [];
   open = { now: 0, most: 0 };
+  gate = null;
   server = createServer((request, response) => {
     open.now += 1;
     open.most = Math.max(open.most, open.now);
-    response.on('close', () => (open.now -= 1));
+    // Counted done when the last byte is handed over ('finish'), before the client can ask for the
+    // next file; 'close' alone may come after that next request, and count two at once.
+    let counted = true;
+    const done = () => {
+      if (counted) open.now -= 1;
+      counted = false;
+    };
+    response.on('finish', done);
+    response.on('close', done);
     const name = decodeURIComponent((request.url ?? '').split('/').pop() ?? '');
     const range = request.headers.range;
     requests.push({ name, range });
-    const body = BODIES.get(name);
-    if (!body) return void response.writeHead(404).end();
-    const start =
-      range && mode !== 'ignoreRange' ? Number(/bytes=(\d+)-/.exec(range)?.[1] ?? 0) : 0;
-    send(response, body, start);
+    const answer = () => {
+      const body = BODIES.get(name);
+      if (!body) return void response.writeHead(404).end();
+      const start =
+        range && mode !== 'ignoreRange' ? Number(/bytes=(\d+)-/.exec(range)?.[1] ?? 0) : 0;
+      send(response, body, start);
+    };
+    if (gate) void gate.then(answer);
+    else answer();
   });
   await new Promise<void>((done) => server.listen(0, '127.0.0.1', done));
   base = `http://127.0.0.1:${(server.address() as AddressInfo).port}/voice-models-1/`;
@@ -312,13 +327,21 @@ describe('downloads', () => {
 
   it('downloads one model at a time, and lists the one waiting its turn as downloading', async () => {
     mode = 'slow';
+    // The server holds the first file until the test has looked, so nothing finishes first.
+    let release = () => {};
+    gate = new Promise<void>((done) => (release = done));
     const both = Promise.all([
       downloads.ensure(['tts-piper-es'], { reason: 'user' }),
       downloads.ensure(['tts-piper-fr'], { reason: 'user' }),
     ]);
+    await vi.waitFor(() =>
+      expect(requests.map(({ name }) => name)).toEqual(['tts-piper-es__es.onnx']),
+    );
     // Never "missing" while it waits: it is on its way, with what is on disk so far.
-    await vi.waitFor(() => expect(statusOf('tts-piper-es').state).toBe('downloading'));
+    expect(statusOf('tts-piper-es').state).toBe('downloading');
     expect(statusOf('tts-piper-fr')).toMatchObject({ state: 'downloading', received: 0 });
+    gate = null;
+    release();
     await both;
     expect(open.most).toBe(1);
     expect(statusOf('tts-piper-es').state).toBe('ready');
@@ -327,12 +350,18 @@ describe('downloads', () => {
 
   it('lists a waiting model as it is while downloads are paused', async () => {
     mode = 'slow';
+    // The first file is held at the server, so the pause comes before anything is done.
+    let release = () => {};
+    gate = new Promise<void>((done) => (release = done));
     const both = Promise.all([
       downloads.ensure(['tts-piper-es'], { reason: 'user' }),
       downloads.ensure(['tts-piper-fr'], { reason: 'user' }),
     ]);
-    await vi.waitFor(() => expect(statusOf('tts-piper-es').state).toBe('downloading'));
+    await vi.waitFor(() => expect(requests).toHaveLength(1));
+    expect(statusOf('tts-piper-es').state).toBe('downloading');
     await downloads.pause();
+    gate = null;
+    release();
     await both;
     expect(statusOf('tts-piper-fr').state).toBe('missing');
   });

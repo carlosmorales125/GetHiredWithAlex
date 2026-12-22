@@ -107,7 +107,8 @@
       "section": "Phần nào của tài liệu?",
       "field": "Trường nào trong biểu mẫu?",
       "whichField": "Trường nào: {options}?",
-      "other": "Tôi cần thêm một chút thông tin. Bạn nói rõ hơn được không?"
+      "other": "Tôi cần thêm một chút thông tin. Bạn nói rõ hơn được không?",
+      "whichForm": "Biểu mẫu nào: {options}? Hãy mở hồ sơ ứng tuyển đó, rồi yêu cầu lại."
     },
     "already": {
       "paused": "Hàng đợi đã tạm dừng rồi.",
@@ -194,7 +195,8 @@
     "notKnown": {
       "field": "Thông tin của bạn và các câu trả lời đã lưu không có gì cho \"{field}\". Nên điền gì vào đó?",
       "contact": "Thông tin của bạn không có gì cho các trường liên hệ còn trống trên trang này.",
-      "contactRepeated": "Những trường này xuất hiện nhiều lần trên trang, vì vậy hãy tự điền: {skipped}."
+      "contactRepeated": "Những trường này xuất hiện nhiều lần trên trang, vì vậy hãy tự điền: {skipped}.",
+      "phone": "{phone, select, mobile {Thông tin của bạn không có số di động.} home {Thông tin của bạn không có số điện thoại nhà.} work {Thông tin của bạn không có số điện thoại cơ quan.} other {Thông tin của bạn không có số điện thoại khác.}} Nên điền gì vào \"{field}\"?"
     },
     "directive": {
       "value": "Được. Tôi sẽ điền nội dung đó vào \"{field}\".",
@@ -213,7 +215,10 @@
       "dropped": "Việc điền đã kết thúc trước khi tôi kịp dùng điều bạn nói.",
       "contact": "Được. Tôi sẽ điền {fields} từ Thông tin của bạn.",
       "contactSkipped": "Được. Tôi sẽ điền {fields} từ Thông tin của bạn. Những trường này xuất hiện nhiều lần trên trang, vì vậy hãy tự điền: {skipped}.",
-      "contactSome": "Tôi sẽ điền {fields} từ Thông tin của bạn, nhưng việc điền đã kết thúc trước khi tôi kịp làm phần còn lại: {left}."
+      "contactSome": "Tôi sẽ điền {fields} từ Thông tin của bạn, nhưng việc điền đã kết thúc trước khi tôi kịp làm phần còn lại: {left}.",
+      "saving": "Alex đang lưu các tệp mới của bạn. Hãy nói lại sau giây lát.",
+      "notScrolled": "Trang đã thay đổi kể từ lần đọc gần nhất, nên trang không được cuộn. Hãy tự cuộn trang, hoặc yêu cầu lại.",
+      "phone": "{phone, select, mobile {Được. Tôi sẽ điền số di động của bạn vào \"{field}\".} home {Được. Tôi sẽ điền số điện thoại nhà của bạn vào \"{field}\".} work {Được. Tôi sẽ điền số điện thoại cơ quan của bạn vào \"{field}\".} other {Được. Tôi sẽ điền số điện thoại khác của bạn vào \"{field}\".}}"
     },
     "submitHere": "Nút Gửi ở cuối trang. Hãy tự bấm khi bạn sẵn sàng.",
     "remaining": {

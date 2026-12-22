@@ -107,7 +107,8 @@
       "section": "Which part of the document?",
       "field": "Which field on the form?",
       "whichField": "Which field: {options}?",
-      "other": "I need a little more to go on. Could you say more?"
+      "other": "I need a little more to go on. Could you say more?",
+      "whichForm": "Which form: {options}? Open that application, then ask again."
     },
     "already": {
       "paused": "The queue is already paused.",
@@ -194,7 +195,8 @@
     "notKnown": {
       "field": "Your details and saved answers have nothing for “{field}”. What should go there?",
       "contact": "Your details have nothing for the contact fields still empty on this page.",
-      "contactRepeated": "These are on this page more than once, so fill them in yourself: {skipped}."
+      "contactRepeated": "These are on this page more than once, so fill them in yourself: {skipped}.",
+      "phone": "{phone, select, mobile {Your details have no mobile number.} home {Your details have no home phone number.} work {Your details have no work phone number.} other {Your details have no other phone number.}} What should go in “{field}”?"
     },
     "directive": {
       "value": "Okay. I'll put that in “{field}”.",
@@ -213,7 +215,10 @@
       "dropped": "Filling ended before I could use what you said.",
       "contact": "Okay. I'll fill in {fields} from Your details.",
       "contactSkipped": "Okay. I'll fill in {fields} from Your details. These are on this page more than once, so fill them in yourself: {skipped}.",
-      "contactSome": "I'll fill in {fields} from Your details, but filling ended before I could do the rest: {left}."
+      "contactSome": "I'll fill in {fields} from Your details, but filling ended before I could do the rest: {left}.",
+      "saving": "Alex is saving your new files. Say that again in a moment.",
+      "notScrolled": "The page changed since it was last read, so it wasn't scrolled. Scroll it yourself, or ask again.",
+      "phone": "{phone, select, mobile {Okay. I'll put your mobile number in “{field}”.} home {Okay. I'll put your home phone number in “{field}”.} work {Okay. I'll put your work phone number in “{field}”.} other {Okay. I'll put your other phone number in “{field}”.}}"
     },
     "submitHere": "The Submit button is at the bottom of the page. Click it yourself when you're ready.",
     "remaining": {

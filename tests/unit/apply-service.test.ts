@@ -217,7 +217,15 @@ describe('ApplyService', () => {
     release();
     expect(await first).toBe(true);
     expect(await second).toBe(false);
+    // The interface says why.
+    says({ type: 'harness:interrupt', payload: { runId: id, question: { kind: 'paused' } } });
+    writing = new Promise<void>((resolve) => (release = resolve));
+    const third = service.answer(id, { action: 'continue' });
+    expect(await service.answerFor(id, { action: 'stop' })).toBe('saving');
+    release();
+    expect(await third).toBe(true);
     expect(calls.filter(([name]) => name === 'harness:answer')).toEqual([
+      ['harness:answer', expect.objectContaining({ answer: { action: 'continue' } })],
       ['harness:answer', expect.objectContaining({ answer: { action: 'continue' } })],
     ]);
     // Nothing kept for the next question either.
@@ -248,10 +256,70 @@ describe('ApplyService', () => {
     says({ type: 'harness:interrupt', payload: { runId: id, question: { kind: 'paused' } } });
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
     writing = new Promise<void>(() => {});
+    expect(service.oldFiles(id)).toBe(false);
     expect(await service.answer(id, { action: 'continue' })).toBe(true);
     expect(calls.filter(([name]) => name === 'harness:answer')).toHaveLength(1);
     expect(warn).toHaveBeenCalledWith(expect.stringContaining('old files'));
+    // The person is told on the application, until the run ends.
+    expect(service.oldFiles(id)).toBe(true);
+    says({
+      type: 'harness:done',
+      payload: { runId: id, result: { outcome: 'myself', fills: [] } },
+    });
+    expect(service.oldFiles(id)).toBe(false);
     warn.mockRestore();
+  });
+
+  it('filling together while another answer waits for the files: nothing reaches the mailbox', async () => {
+    const id = addApplication();
+    await service.start(id);
+    await vi.waitFor(() => expect(started()).toHaveLength(1));
+    says({
+      type: 'harness:interrupt',
+      payload: { runId: id, question: { kind: 'await_directive', remaining: ['Phone'] } },
+    });
+    let release: () => void = () => {};
+    writing = new Promise<void>((resolve) => (release = resolve));
+    const first = { id: 't1', said: 'skip optional questions', kind: 'skip_optional' } as const;
+    const second = { id: 't2', said: 'next page', kind: 'next_page' } as const;
+    const answering = service.together(id, [first], { commandRunId: 'c1', did: 'skip_optional' });
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    // The second request is told to wait: it never reaches the mailbox, so it is never filled
+    // later while its reply said it wasn't.
+    expect(await service.together(id, [second], { commandRunId: 'c2', did: 'next_page' })).toBe(
+      'saving',
+    );
+    expect(directed()).toEqual([{ runId: id, directive: first }]);
+    release();
+    expect(await answering).toBe('ok');
+    expect(directed()).toEqual([{ runId: id, directive: first }]);
+  });
+
+  it('filling together: an answer refused after the mailbox took it is no longer noted', async () => {
+    const id = addApplication();
+    await service.start(id);
+    await vi.waitFor(() => expect(started()).toHaveLength(1));
+    says({
+      type: 'harness:interrupt',
+      payload: { runId: id, question: { kind: 'await_directive', remaining: [] } },
+    });
+    let release: () => void = () => {};
+    writing = new Promise<void>((resolve) => (release = resolve));
+    const next = { id: 't3', said: 'next page', kind: 'next_page' } as const;
+    const answering = service.together(id, [next], { commandRunId: 'c3', did: 'next_page' });
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    // The question changed while the files were written.
+    says({
+      type: 'harness:interrupt',
+      payload: { runId: id, question: { kind: 'await_directive', remaining: [] } },
+    });
+    release();
+    expect(await answering).toBe('no');
+    expect(calls.filter(([name]) => name === 'harness:answer')).toEqual([]);
+    // Taken later or dropped, it is never told as done or dropped: the reply already said no.
+    service.taken(id, ['t3']);
+    await service.stop(id);
+    expect(dropped).toEqual([]);
   });
 
   it('drops what a stopped run never took, and forgets nothing it took', async () => {
@@ -424,9 +492,9 @@ describe('ApplyService', () => {
       payload: { runId: id, finishedNode: 'snapshot_page', form: { language: 'en', fields } },
     });
     expect(service.form(id)).toEqual({ applicationId: id, language: 'en', fields });
-    // With no application open, the one being filled; never for another open application.
+    // With no application open, or another one open, the one being filled.
     expect(service.form(null)).toEqual({ applicationId: id, language: 'en', fields });
-    expect(service.form(other)).toBeNull();
+    expect(service.form(other)).toEqual({ applicationId: id, language: 'en', fields });
     // At a question of the fill too; at the review marked so, only to scroll and find Submit.
     says({ type: 'harness:interrupt', payload: { runId: id, question: { kind: 'paused' } } });
     expect(service.form(id)).not.toBeNull();
@@ -435,8 +503,21 @@ describe('ApplyService', () => {
       payload: { runId: id, question: { kind: 'review_before_submit' } },
     });
     expect(service.form(id)).toEqual({ applicationId: id, language: 'en', fields, atReview: true });
+    // Two forms, and the open application has neither: none is picked, both are named.
+    const third = addApplication();
+    await service.start(other);
+    says({
+      type: 'harness:progress',
+      payload: { runId: other, finishedNode: 'snapshot_page', form: { language: 'en', fields } },
+    });
+    expect(service.openForms().sort()).toEqual([id, other].sort());
+    expect(service.form(third)).toBeNull();
+    expect(service.form(null)).toBeNull();
+    expect(service.form(other)).toEqual({ applicationId: other, language: 'en', fields });
+    await service.stop(other);
     await service.stop(id);
     expect(service.form(null)).toBeNull();
+    expect(service.openForms()).toEqual([]);
   });
 
   it("forgets a form's fields off the job's site and once the run stops", async () => {
@@ -489,7 +570,7 @@ describe('ApplyService', () => {
       value: '123-45-6789',
     } as const;
     const next = { id: 'd4', said: 'next page', kind: 'next_page' } as const;
-    expect(await service.together(id, [phone, next])).toBe(true);
+    expect(await service.together(id, [phone, next])).toBe('ok');
     const after = calls.slice(calls.findIndex(([name]) => name === 'harness:direct'));
     expect(after.map(([name]) => name)).toEqual([
       'harness:direct',
@@ -567,7 +648,7 @@ describe('ApplyService', () => {
   });
 
   it('stays the review while the run passes through to scroll, and tells a missed scroll', async () => {
-    const missed: string[] = [];
+    const missed: [string, string][] = [];
     const id = addApplication();
     await service.start(id);
     says({
@@ -577,8 +658,8 @@ describe('ApplyService', () => {
     const review = { kind: 'review_before_submit', reason: 'final', fills: [], yourself: [] };
     says({ type: 'harness:interrupt', payload: { runId: id, question: review } });
     (
-      service as unknown as { options: { onScrollMissed: (run: string) => void } }
-    ).options.onScrollMissed = (run) => missed.push(run);
+      service as unknown as { options: { onScrollMissed: (run: string, to: string) => void } }
+    ).options.onScrollMissed = (run, to) => missed.push([run, to]);
     const where = { id: 'r1', said: 'where is submit', kind: 'scroll', to: 'submit' } as const;
     expect(await service.scroll(id, where, 'command-1')).toBe('ok');
     // Passing through take_directives and scroll_page: still the review, nothing to fill.
@@ -587,26 +668,57 @@ describe('ApplyService', () => {
     expect(await service.direct(id, directive)).toBe(false);
     expect(await service.scroll(id, { ...where, id: 'r2' })).toBe('no');
     service.scrolled(id, false);
-    expect(missed).toEqual(['command-1']);
-    // Back at the review: as before.
+    expect(missed).toEqual([['command-1', 'submit']]);
+    // Back at the review: as before. A plain scroll that missed is told as one.
     says({ type: 'harness:interrupt', payload: { runId: id, question: { ...review } } });
     expect(service.form(id)).toMatchObject({ atReview: true });
-    expect(await service.scroll(id, { ...where, id: 'r3' })).toBe('ok');
+    expect(await service.scroll(id, { ...where, id: 'r3', to: 'down' }, 'command-2')).toBe('ok');
+    service.scrolled(id, false);
+    expect(missed).toEqual([
+      ['command-1', 'submit'],
+      ['command-2', 'down'],
+    ]);
+  });
+
+  it('tells a directive taken on the way back to the review as dropped, never as done', async () => {
+    const id = addApplication();
+    await service.start(id);
+    says({ type: 'harness:progress', payload: { runId: id, finishedNode: 'plan_step' } });
+    // Said while the run fills; it reaches the review before taking it.
+    expect(await service.direct(id, directive, { commandRunId: 'c9', did: 'skip_optional' })).toBe(
+      true,
+    );
+    const review = { kind: 'review_before_submit', reason: 'final', fills: [], yourself: [] };
+    says({ type: 'harness:interrupt', payload: { runId: id, question: review } });
+    const where = { id: 'r9', said: 'where is submit', kind: 'scroll', to: 'submit' } as const;
+    expect(await service.scroll(id, where, 'c10')).toBe('ok');
+    says({
+      type: 'harness:progress',
+      payload: { runId: id, finishedNode: 'take_directives', taken: ['d1', 'r9'] },
+    });
+    expect(dropped).toEqual(['c9']);
+    says({ type: 'harness:interrupt', payload: { runId: id, question: { ...review } } });
+    says({
+      type: 'harness:done',
+      payload: { runId: id, result: { outcome: 'myself', fills: [] } },
+    });
+    const log = JSON.parse(statusOf(id).fillLogJson ?? '[]') as { did?: string }[];
+    expect(log).toEqual([expect.objectContaining({ heard: directive.said, did: 'dropped' })]);
   });
 
   it('filling together: only at that question, and only with directives', async () => {
     const id = addApplication();
     const next = { id: 'd5', said: 'next', kind: 'next_page' } as const;
-    expect(await service.together(id, [next])).toBe(false);
+    expect(await service.together(id, [next])).toBe('no');
     await service.start(id);
     says({ type: 'harness:interrupt', payload: { runId: id, question: { kind: 'paused' } } });
-    expect(await service.together(id, [next])).toBe(false);
+    expect(await service.together(id, [next])).toBe('no');
     says({
       type: 'harness:interrupt',
       payload: { runId: id, question: { kind: 'await_directive', remaining: [] } },
     });
-    expect(await service.together(id, [])).toBe(false);
-    expect(await service.together(id, [{ ...next, kind: 'submit' } as never])).toBe(false);
+    expect(await service.together(id, [])).toBe('no');
+    expect(await service.together(id, [{ ...next, kind: 'submit' } as never])).toBe('no');
     expect(directed()).toEqual([]);
     expect(calls.some(([name]) => name === 'harness:answer')).toBe(false);
   });

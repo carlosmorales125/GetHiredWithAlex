@@ -165,6 +165,25 @@ describe('scrolling the form', () => {
     expect(log.submitted).toBe(false);
   });
 
+  it('at the review, uses only the scroll it takes: anything else on the way is dropped', async () => {
+    const { start, answer, send, log, state } = run();
+    await start();
+    expect(question()).toMatchObject({ kind: 'review_before_submit', reason: 'final' });
+    const typed = log.calls.filter(({ tool }) => tool === 'browser_type').length;
+    // Said while the run headed to the review, taken with the scroll there.
+    send({ id: 'v1', said: 'skip the optional ones', kind: 'skip_optional' });
+    send(pause());
+    send(scroll('submit'));
+    await answer({ action: 'direct' });
+    expect(question()).toMatchObject({ kind: 'review_before_submit', reason: 'final' });
+    expect(log.scrolls).toEqual([{ target: 'e93', script: SCROLL_TO_ELEMENT }]);
+    const saved = await state();
+    expect(saved.skipOptional).toBe(false);
+    expect(saved.pauseAsked).toBe(false);
+    expect(log.calls.filter(({ tool }) => tool === 'browser_type')).toHaveLength(typed);
+    expect(log.submitted).toBe(false);
+  });
+
   it('scrolls the page a way while it fills, then goes on filling', async () => {
     const { start, send, log } = run();
     send(scroll('down'));

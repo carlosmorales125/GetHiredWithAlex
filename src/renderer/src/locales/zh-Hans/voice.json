@@ -107,7 +107,8 @@
       "section": "文件的哪一部分？",
       "field": "表单的哪个字段？",
       "whichField": "哪个字段：{options}？",
-      "other": "我还需要多一点信息。能再说详细些吗？"
+      "other": "我还需要多一点信息。能再说详细些吗？",
+      "whichForm": "哪个表单：{options}？请打开那份申请，然后再说一次。"
     },
     "already": {
       "paused": "队列已经暂停了。",
@@ -194,7 +195,8 @@
     "notKnown": {
       "field": "你的资料和已保存的回答里都没有“{field}”的内容。那里该填什么？",
       "contact": "此页面上仍空着的联系方式字段，你的信息里都没有内容。",
-      "contactRepeated": "以下字段在此页面上出现多次，请自己填写：{skipped}。"
+      "contactRepeated": "以下字段在此页面上出现多次，请自己填写：{skipped}。",
+      "phone": "{phone, select, mobile {你的信息里没有手机号码。} home {你的信息里没有家庭电话。} work {你的信息里没有工作电话。} other {你的信息里没有其他电话号码。}}“{field}”里应该填什么？"
     },
     "directive": {
       "value": "好的。我会把它填到“{field}”。",
@@ -213,7 +215,10 @@
       "dropped": "在我用上你说的话之前，填写已经结束了。",
       "contact": "好的。我会用你的信息填写{fields}。",
       "contactSkipped": "好的。我会用你的信息填写{fields}。以下字段在此页面上出现多次，请自己填写：{skipped}。",
-      "contactSome": "我会用你的信息填写{fields}，但在完成其余部分之前填写已结束：{left}。"
+      "contactSome": "我会用你的信息填写{fields}，但在完成其余部分之前填写已结束：{left}。",
+      "saving": "Alex正在保存你的新文件。请稍后再说一次。",
+      "notScrolled": "自上次读取后页面已变化，所以没有滚动。请自己滚动页面，或再说一次。",
+      "phone": "{phone, select, mobile {好的。我会把你的手机号码填到“{field}”。} home {好的。我会把你的家庭电话填到“{field}”。} work {好的。我会把你的工作电话填到“{field}”。} other {好的。我会把你的其他电话号码填到“{field}”。}}"
     },
     "submitHere": "“提交”按钮在页面底部。准备好后请自己点击。",
     "remaining": {

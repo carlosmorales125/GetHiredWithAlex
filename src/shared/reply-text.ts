@@ -116,6 +116,8 @@ export function replyText(
   // A form's field, by its label as the page shows it; what is left on the page, as lists.
   if ('field' in given) values.field = isolate(text('field'));
   if ('need' in given) values.need = text('need');
+  // Which saved phone number (`mobile`, `home`, `work`, `other`): the text selects its own words.
+  if ('phone' in given) values.phone = text('phone');
   if ('fieldKind' in given) values.fieldKind = text('fieldKind');
   for (const name of ['required', 'optional', 'fields', 'skipped', 'left'] as const) {
     if (name in given) {

@@ -74,6 +74,8 @@ interface Options {
     },
     documents: { resume: TailoredResume; letter: Letter },
   ) => Promise<{ folder: string; files: ExportedFile[] }>;
+  /** Whether the browser agent went on with the old files (`ApplyService.oldFiles`). */
+  oldFiles?: (id: string) => boolean;
   onChange: () => void;
   /** An application is gone: what main keeps of it in memory goes too. */
   onRemoved?: (id: string) => void;
@@ -107,6 +109,7 @@ function toSummary(
   row: Row,
   cost: ApplicationCost = NO_COST,
   jobCountry: CountryCode | null = null,
+  oldFiles = false,
 ): ApplicationSummary {
   const status = statusSchema.safeParse(row.status).data ?? 'waiting';
   const files = filesOf(row);
@@ -124,6 +127,7 @@ function toSummary(
         ? files.files.map(({ kind, format, path }) => ({ kind, format, name: basename(path) }))
         : [],
     exportFailed: files !== null && 'failed' in files,
+    oldFiles,
     submittedAt: row.submittedAt,
     notes: row.notes,
     fillLog: fillLogOf(row),
@@ -156,7 +160,9 @@ export class ApplicationService {
 
   list(): ApplicationSummary[] {
     const costs = this.costs();
-    return this.rows().map((row) => toSummary(row, costs(row), this.countryOf(row)));
+    return this.rows().map((row) =>
+      toSummary(row, costs(row), this.countryOf(row), this.options.oldFiles?.(row.id)),
+    );
   }
 
   /** A job's application, without its cost or country: for the queue, which asks often. */
@@ -167,7 +173,9 @@ export class ApplicationService {
 
   get(id: string): ApplicationSummary | null {
     const row = this.row(id);
-    return row ? toSummary(row, this.costs()(row), this.countryOf(row)) : null;
+    return row
+      ? toSummary(row, this.costs()(row), this.countryOf(row), this.options.oldFiles?.(row.id))
+      : null;
   }
 
   private countryOf(row: Row): CountryCode | null {

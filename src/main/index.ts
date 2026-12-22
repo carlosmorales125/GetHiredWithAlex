@@ -212,6 +212,9 @@ async function start(environment: Environment): Promise<void> {
   // Made once the services it steers are there.
   // eslint-disable-next-line prefer-const -- set below, once the services it steers exist.
   let commands: CommandService | undefined;
+  /** Set once ApplyService exists; ApplicationService, made first, reads it. */
+  // eslint-disable-next-line prefer-const -- set below, once the browser agent's service exists.
+  let applyReady: ApplyService | undefined;
   // eslint-disable-next-line prefer-const -- set below, once the command service exists.
   let voiceSession: VoiceSession | undefined;
   /** Set once the browser agent's service exists: a lost worker loses its mailbox too. */
@@ -427,6 +430,8 @@ async function start(environment: Environment): Promise<void> {
   const applications: ApplicationService = new ApplicationService({
     database,
     onRemoved: (id) => lastEdited.forget(id),
+    // ApplyService comes later; until then no run went on with old files.
+    oldFiles: (id) => applyReady?.oldFiles(id) ?? false,
     runs,
     job: (id) => jobs.get(id)?.job ?? null,
     resumes: () => resumes.forRun(),
@@ -594,14 +599,19 @@ async function start(environment: Environment): Promise<void> {
     // What a command told the run, which ended before it used it: the command's follow-up.
     onDropped: (commandRunId) =>
       commands?.followUp(commandRunId, { key: 'reply.directive.dropped', params: {} }),
-    // The page changed since Alex read it: Submit wasn't shown, whatever the reply said.
-    onScrollMissed: (commandRunId) =>
-      commands?.followUp(commandRunId, { key: 'reply.directive.pageChanged', params: {} }),
+    // The page changed since Alex read it: nothing was shown, whatever the reply said. Submit is
+    // named only when it was what the person asked for.
+    onScrollMissed: (commandRunId, to) =>
+      commands?.followUp(commandRunId, {
+        key: to === 'submit' ? 'reply.directive.pageChanged' : 'reply.directive.notScrolled',
+        params: {},
+      }),
     onChange: () => {
       send('applications:changed', applications.list());
       sendQueue();
     },
   });
+  applyReady = apply;
   mailboxLost = () => apply.workerStopped();
   // The one interrupt API; the command graph (voice V1) is its first user, so no IPC yet.
   const interrupts = new InterruptService({
@@ -727,6 +737,7 @@ async function start(environment: Environment): Promise<void> {
       together: (id, directives, note) => apply.together(id, directives, note),
       scroll: (id, directive, commandRunId) => apply.scroll(id, directive, commandRunId),
       lookup: (id, field, source) => apply.lookup(id, field, source),
+      phone: (id, label) => apply.phone(id, label),
       uploadedFile: (id, kind) => apply.uploadedFile(id, kind),
       noteVoice: (id, entry) => apply.noteVoice(id, entry),
     },
@@ -764,6 +775,7 @@ async function start(environment: Environment): Promise<void> {
     queuePaused: () => steered.view().paused,
     hasDocuments: (id) => applications.hasDocuments(id),
     form: (openId) => apply.form(openId),
+    openForms: () => apply.openForms(),
     applications: () => {
       const names = new Map(jobs.list().map(({ id, company, title }) => [id, { company, title }]));
       return applications

@@ -272,7 +272,9 @@
     "yourself": {
       "title": "Rellena estos campos tú antes de enviar",
       "why": "Alex no rellena números de identificación, fechas de nacimiento ni respuestas como estas."
-    }
+    },
+    "saving": "Alex está guardando tus archivos nuevos. Vuelve a intentarlo en un momento.",
+    "oldFiles": "Guardar tus archivos nuevos tardó demasiado, así que este formulario recibió los archivos de antes de tu último cambio. Revisa los archivos subidos antes de enviar."
   },
   "agent": {
     "step": {

@@ -1,5 +1,5 @@
 import { useMutation } from '@tanstack/react-query';
-import { useId } from 'react';
+import { useEffect, useId } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { ApplicationSummary } from '@shared/application';
 import { applyQuestionSchema, type ApplyAnswer, type FillPace } from '@shared/apply';
@@ -49,7 +49,8 @@ export function Apply({
   });
   const answer = useMutation({
     mutationFn: (given: ApplyAnswer) => window.api.apply.answer({ id, answer: given }),
-    onSuccess: (ok) => !ok && announce(t('apply.busy')),
+    onSuccess: (outcome) =>
+      outcome !== 'ok' && announce(t(outcome === 'saving' ? 'apply.saving' : 'apply.busy')),
   });
   const stop = useMutation({ mutationFn: () => window.api.apply.stop(id) });
   const resume = useMutation({ mutationFn: () => window.api.harness.resume(id) });
@@ -58,9 +59,14 @@ export function Apply({
   // An answer given while Alex was busy waits its turn; the question is answered.
   const question =
     run?.status === 'question' && parsed.success && !application.answered ? parsed.data : null;
-  const busy = start.data === false || answer.data === false;
+  const busy = start.data === false || answer.data === 'no';
   const reply = (given: ApplyAnswer, news?: string) =>
-    answer.mutate(given, { onSuccess: (ok) => ok && news && announce(news) });
+    answer.mutate(given, { onSuccess: (outcome) => outcome === 'ok' && news && announce(news) });
+  // The run went on with the files from before a change: said once, and shown until it ends.
+  const oldFiles = application.oldFiles && application.status === 'applying';
+  useEffect(() => {
+    if (oldFiles) announce(t('apply.oldFiles'));
+  }, [oldFiles, announce, t]);
   // "Let's fill it together" needs the Ask Alex panel, so it shows only with the voice interface.
   const together = useVoiceUiShown();
 
@@ -104,7 +110,7 @@ export function Apply({
                     // The panel opens beside the form, to tell Alex what to fill.
                     answer.mutate(
                       { action: 'agent', pace: 'together' },
-                      { onSuccess: (ok) => ok && requestPanel() },
+                      { onSuccess: (outcome) => outcome === 'ok' && requestPanel() },
                     )
                   }
                 />
@@ -196,6 +202,8 @@ export function Apply({
       )}
 
       {busy && <p className="mt-3">{t('apply.busy')}</p>}
+      {answer.data === 'saving' && <p className="mt-3">{t('apply.saving')}</p>}
+      {oldFiles && <p className="mt-3 font-semibold">{t('apply.oldFiles')}</p>}
       {(start.isError || answer.isError || stop.isError || open.isError || resume.isError) && (
         <div className="mt-3" role="alert">
           <ProblemText>{t('error')}</ProblemText>

@@ -272,7 +272,9 @@
     "yourself": {
       "title": "Fill these in yourself before you send",
       "why": "Alex doesn't fill in ID numbers, dates of birth or answers like these."
-    }
+    },
+    "saving": "Alex is saving your new files. Try again in a moment.",
+    "oldFiles": "Writing your new files took too long, so this form got the files from before your last change. Check the uploads before you send."
   },
   "agent": {
     "step": {

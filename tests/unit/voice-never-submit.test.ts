@@ -195,7 +195,8 @@ function mainFor(context: CommandContext, seen: Seen) {
     (how: Seen['directives'][number]['how']) =>
     (_id: string, given: Directive | readonly Directive[]) => {
       for (const directive of [given].flat()) seen.directives.push({ how, directive });
-      return Promise.resolve(true);
+      // `direct` says true; `together`, the answer's outcome.
+      return Promise.resolve(how === 'together' ? 'ok' : true);
     };
   const options = {
     open: vi.fn(),

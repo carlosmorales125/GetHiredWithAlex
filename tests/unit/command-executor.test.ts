@@ -1249,7 +1249,7 @@ describe('the form the browser agent fills', () => {
         for (const directive of directives) {
           sent.push({ how: 'together', directive, did: note.did, run: note.commandRunId });
         }
-        return Promise.resolve(true);
+        return Promise.resolve('ok' as const);
       }),
       scroll: vi.fn((id: string, directive: Directive) => {
         sent.push({ how: 'scroll', directive, did: '', run: id });
@@ -1416,6 +1416,32 @@ describe('the form the browser agent fills', () => {
     expect(sent).toHaveLength(1);
   });
 
+  it('"use my work phone": that saved number by code, named in the reply, or says there is none', async () => {
+    const phone = vi.fn((_id: string, label: string) => (label === 'work' ? '+1 555 0100' : null));
+    const lookup = vi.fn(() => '+1 555 0199');
+    const { run, sent } = fill({ phone, lookup });
+    const work = await run({
+      name: 'fill_field',
+      args: { field: { label: 'phone' }, source: 'personal_data', phone: 'work' },
+    });
+    expect(work).toEqual({
+      result: 'done',
+      reply: { key: 'reply.directive.phone', params: { phone: 'work', field: 'Phone' } },
+    });
+    // The work phone, never the primary one the fill code would pick.
+    expect(sent.at(-1)!.directive).toMatchObject({ kind: 'value', value: '+1 555 0100' });
+    expect(lookup).not.toHaveBeenCalled();
+    const home = await run({
+      name: 'fill_field',
+      args: { field: { label: 'phone' }, source: 'personal_data', phone: 'home' },
+    });
+    expect(home).toEqual({
+      result: 'clarified',
+      reply: { key: 'reply.notKnown.phone', params: { phone: 'home', field: 'Phone' } },
+    });
+    expect(sent).toHaveLength(1);
+  });
+
   it('gives the run waiting for what to do next its directive through the together answer', async () => {
     const { run, sent, fakes } = fill();
     fakes.pending.mockReturnValue({
@@ -1475,7 +1501,7 @@ describe('the form the browser agent fills', () => {
 
     it('filling together, hands them all over in one answer', async () => {
       const together = vi.fn((_id: string, directives: readonly Directive[]) =>
-        Promise.resolve(directives.length === 5),
+        Promise.resolve(directives.length === 5 ? ('ok' as const) : ('no' as const)),
       );
       const { run, fakes } = fill({ lookup: known, together });
       fakes.pending.mockReturnValue({
@@ -1485,6 +1511,22 @@ describe('the form the browser agent fills', () => {
       const done = await run({ name: 'fill_contact', args: {} }, onForm({ form: CONTACT }));
       expect(done.result).toBe('done');
       expect(together).toHaveBeenCalledTimes(1);
+    });
+
+    it('filling together while new files are written: says so, and hands nothing over', async () => {
+      const together = vi.fn(() => Promise.resolve('saving' as const));
+      const { run, fakes } = fill({ lookup: known, together });
+      fakes.pending.mockReturnValue({
+        ...pendingOf('await_directive', ['continue', 'stop']),
+        graph: 'apply',
+      });
+      const contact = await run({ name: 'fill_contact', args: {} }, onForm({ form: CONTACT }));
+      expect(contact).toMatchObject({
+        result: 'clarified',
+        reply: { key: 'reply.directive.saving' },
+      });
+      const next = await run({ name: 'next_page', args: {} }, onForm({ form: CONTACT }));
+      expect(next).toMatchObject({ result: 'clarified', reply: { key: 'reply.directive.saving' } });
     });
 
     it('leaves a label the page shows more than once to the person, and names it', async () => {

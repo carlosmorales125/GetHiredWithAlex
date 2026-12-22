@@ -32,6 +32,7 @@ export const REPLY_KEYS = [
   'reply.already.running',
   'reply.notReady.documents',
   'reply.notReady.form',
+  'reply.clarify.whichForm',
   'readBack.approve',
   'readBack.switchLetterStyle',
   'readBack.option',
@@ -277,8 +278,9 @@ function said(value: string, request: string | undefined): boolean {
 const sameWords = (a: string, b: string) => tokens(a).join(' ') === tokens(b).join(' ');
 
 /**
- * Commands on the form the browser agent is filling. Only for that application's form: with no
- * form being filled, or another application open, nothing happens. Every one runs at once but
+ * Commands on the form the browser agent is filling: the open application's, or the only one
+ * being filled while another is open (main picks it, `form`). With none, nothing happens; with
+ * several and none of them open, the person is asked to open the one they mean. Every one runs at once but
  * going on to the next page, which waits for a yes. A field is found by code (`resolveField`),
  * never guessed: several that fit are asked about. A value is only ever the person's own words
  * (rule 4f); an equal-opportunity or other sensitive question takes only the exact words of one of
@@ -286,8 +288,16 @@ const sameWords = (a: string, b: string) => tokens(a).join(' ') === tokens(b).jo
  */
 function guardBrowser(command: Command, context: CommandContext, request: string | undefined) {
   const form = context.form ?? null;
-  if (!form || (context.applicationId !== null && context.applicationId !== form.applicationId)) {
-    return clarified(reply('reply.notReady.form'));
+  if (!form) {
+    const open = context.openForms ?? [];
+    if (open.length < 2) return clarified(reply('reply.notReady.form'));
+    const names = new Map(context.applications.map(({ id, company }) => [id, company]));
+    const companies = [...new Set(open.flatMap((id) => names.get(id) || []))];
+    return clarified(
+      companies.length > 1
+        ? reply('reply.clarify.whichForm', { options: JSON.stringify(companies) })
+        : reply('reply.notReady.form'),
+    );
   }
   // At the review nothing is filled any more: the page can still be scrolled, and Submit shown.
   if (form.atReview && command.name !== 'scroll' && command.name !== 'where_is_submit') {
@@ -318,6 +328,12 @@ function guardBrowser(command: Command, context: CommandContext, request: string
   // Alex never types an ID number or a password.
   if (field.idNumber || field.kind === 'password') return refused('reply.refuse.not_allowed');
   const { value } = command.args;
+  // A saved phone number by its label: only for a phone field, and never with words of its own.
+  if (command.name === 'fill_field' && command.args.phone !== undefined) {
+    if (value !== undefined) return clarified(reply('reply.clarify.value'));
+    if (field.key !== 'phone' && field.kind !== 'tel')
+      return clarified(reply('reply.clarify.field'));
+  }
   if (value === undefined) {
     // Never from Your details: a sensitive answer is the person's own choice on the page, and
     // Your details hold the pay the person wants, never the pay they earn now.

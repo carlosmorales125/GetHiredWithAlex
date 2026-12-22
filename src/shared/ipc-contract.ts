@@ -340,9 +340,13 @@ export const ipcContract = {
   'applications:list': { input: z.void(), output: z.array(applicationSummarySchema) },
   /** Starts applying, once the documents are ready. False otherwise, or while Alex is busy. */
   'apply:start': { input: applicationIdSchema, output: z.boolean() },
+  /**
+   * `ok`: taken (or kept until Alex is free); `saving`: another answer to the question waits for
+   * the new files to be written, at most a minute; `no`: no such question any more.
+   */
   'apply:answer': {
     input: z.strictObject({ id: applicationIdSchema, answer: applyAnswerSchema }),
-    output: z.boolean(),
+    output: z.enum(['ok', 'saving', 'no']),
   },
   'apply:stop': { input: applicationIdSchema, output: z.void() },
   /** Opens the job's page in the user's browser again. False when it has none. */

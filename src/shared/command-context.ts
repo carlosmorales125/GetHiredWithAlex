@@ -134,11 +134,21 @@ export const commandContextSchema = z.strictObject({
     )
     .max(25)
     .default([]),
-  /** The form being filled now, when the browser agent fills one for the open application. */
+  /**
+   * The form being filled now: the open application's, or, while another is open (or none), the
+   * only one being filled.
+   */
   form: formContextSchema.nullable().default(null),
+  /** With no `form`: the applications whose forms are being filled, when there are several. */
+  openForms: z.array(z.uuid()).max(25).default([]),
 });
-export type CommandContext = Omit<z.output<typeof commandContextSchema>, 'pending' | 'form'> & {
+export type CommandContext = Omit<
+  z.output<typeof commandContextSchema>,
+  'pending' | 'form' | 'openForms'
+> & {
   pending: PendingInterrupt | null;
   /** Missing reads as null: no form is being filled. */
   form?: FormContext | null;
+  /** Missing reads as none. */
+  openForms?: string[];
 };

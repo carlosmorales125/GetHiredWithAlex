@@ -107,7 +107,8 @@
       "section": "Bagian dokumen yang mana?",
       "field": "Kolom formulir yang mana?",
       "whichField": "Kolom yang mana: {options}?",
-      "other": "Saya perlu sedikit info lagi. Bisa jelaskan lebih lanjut?"
+      "other": "Saya perlu sedikit info lagi. Bisa jelaskan lebih lanjut?",
+      "whichForm": "Formulir yang mana: {options}? Buka lamaran itu, lalu minta lagi."
     },
     "already": {
       "paused": "Antrean sudah dijeda.",
@@ -194,7 +195,8 @@
     "notKnown": {
       "field": "Data Anda dan jawaban tersimpan tidak punya apa pun untuk \"{field}\". Apa yang harus diisi di sana?",
       "contact": "Data Anda tidak punya apa pun untuk kolom kontak yang masih kosong di halaman ini.",
-      "contactRepeated": "Kolom ini muncul lebih dari sekali di halaman ini, jadi isi sendiri: {skipped}."
+      "contactRepeated": "Kolom ini muncul lebih dari sekali di halaman ini, jadi isi sendiri: {skipped}.",
+      "phone": "{phone, select, mobile {Data Anda tidak punya nomor ponsel.} home {Data Anda tidak punya nomor telepon rumah.} work {Data Anda tidak punya nomor telepon kantor.} other {Data Anda tidak punya nomor telepon lain.}} Apa yang harus diisi di \"{field}\"?"
     },
     "directive": {
       "value": "Baik. Saya akan mengisikan itu ke \"{field}\".",
@@ -213,7 +215,10 @@
       "dropped": "Pengisian selesai sebelum saya sempat memakai yang Anda katakan.",
       "contact": "Baik. Saya akan mengisi {fields} dari Data Anda.",
       "contactSkipped": "Baik. Saya akan mengisi {fields} dari Data Anda. Kolom ini muncul lebih dari sekali di halaman ini, jadi isi sendiri: {skipped}.",
-      "contactSome": "Saya akan mengisi {fields} dari Data Anda, tetapi pengisian berakhir sebelum sisanya sempat diisi: {left}."
+      "contactSome": "Saya akan mengisi {fields} dari Data Anda, tetapi pengisian berakhir sebelum sisanya sempat diisi: {left}.",
+      "saving": "Alex sedang menyimpan file baru Anda. Ucapkan lagi sebentar lagi.",
+      "notScrolled": "Halaman berubah sejak terakhir dibaca, jadi halaman tidak digulir. Gulir sendiri, atau minta lagi.",
+      "phone": "{phone, select, mobile {Baik. Saya akan mengisikan nomor ponsel Anda ke \"{field}\".} home {Baik. Saya akan mengisikan nomor telepon rumah Anda ke \"{field}\".} work {Baik. Saya akan mengisikan nomor telepon kantor Anda ke \"{field}\".} other {Baik. Saya akan mengisikan nomor telepon lain Anda ke \"{field}\".}}"
     },
     "submitHere": "Tombol Kirim ada di bagian bawah halaman. Klik sendiri saat Anda siap.",
     "remaining": {

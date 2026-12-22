@@ -87,6 +87,18 @@ describe('replyText', () => {
     ).toBe('“Years” is required. It takes a number.');
   });
 
+  it('names which saved phone it used, or that there is none, and which form is meant', () => {
+    expect(say('reply.directive.phone', { phone: 'work', field: 'Phone' })).toBe(
+      "Okay. I'll put your work phone number in “Phone”.",
+    );
+    expect(say('reply.notKnown.phone', { phone: 'home', field: 'Phone' })).toBe(
+      'Your details have no home phone number. What should go in “Phone”?',
+    );
+    expect(say('reply.clarify.whichForm', { options: JSON.stringify(['Acme', 'Globex']) })).toBe(
+      'Which form: Acme or Globex? Open that application, then ask again.',
+    );
+  });
+
   it('reads a value back with its placeholders in words, never braces', () => {
     const text = say('readBack.value', { value: 'call {{dictated.1}} or {{phone.primary}}' });
     expect(text).toBe(

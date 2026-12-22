@@ -107,7 +107,8 @@
       "section": "Welcher Teil des Dokuments?",
       "field": "Welches Feld im Formular?",
       "whichField": "Welches Feld: {options}?",
-      "other": "Dafür brauche ich etwas mehr. Können Sie mehr sagen?"
+      "other": "Dafür brauche ich etwas mehr. Können Sie mehr sagen?",
+      "whichForm": "Welches Formular: {options}? Öffnen Sie diese Bewerbung und fragen Sie dann noch einmal."
     },
     "already": {
       "paused": "Die Warteschlange ist schon pausiert.",
@@ -194,7 +195,8 @@
     "notKnown": {
       "field": "Ihre Angaben und gespeicherten Antworten enthalten nichts für „{field}“. Was soll dort stehen?",
       "contact": "Ihre Angaben enthalten nichts für die Kontaktfelder, die auf dieser Seite noch leer sind.",
-      "contactRepeated": "Diese Felder stehen mehrmals auf der Seite, bitte füllen Sie sie selbst aus: {skipped}."
+      "contactRepeated": "Diese Felder stehen mehrmals auf der Seite, bitte füllen Sie sie selbst aus: {skipped}.",
+      "phone": "{phone, select, mobile {Ihre Angaben enthalten keine Handynummer.} home {Ihre Angaben enthalten keine private Festnetznummer.} work {Ihre Angaben enthalten keine geschäftliche Telefonnummer.} other {Ihre Angaben enthalten keine andere Telefonnummer.}} Was soll in „{field}“ stehen?"
     },
     "directive": {
       "value": "Gut. Ich trage das in „{field}“ ein.",
@@ -213,7 +215,10 @@
       "dropped": "Das Ausfüllen war zu Ende, bevor ich das Gesagte nutzen konnte.",
       "contact": "Gut. Ich trage {fields} aus Ihren Angaben ein.",
       "contactSkipped": "Gut. Ich trage {fields} aus Ihren Angaben ein. Diese Felder stehen mehrmals auf der Seite, bitte füllen Sie sie selbst aus: {skipped}.",
-      "contactSome": "Ich trage {fields} aus Ihren Angaben ein, aber das Ausfüllen endete, bevor ich den Rest übernehmen konnte: {left}."
+      "contactSome": "Ich trage {fields} aus Ihren Angaben ein, aber das Ausfüllen endete, bevor ich den Rest übernehmen konnte: {left}.",
+      "saving": "Alex speichert gerade Ihre neuen Dateien. Sagen Sie es gleich noch einmal.",
+      "notScrolled": "Die Seite hat sich seit dem letzten Lesen geändert, daher wurde nicht gescrollt. Scrollen Sie selbst oder fragen Sie noch einmal.",
+      "phone": "{phone, select, mobile {Gut. Ich trage Ihre Handynummer in „{field}“ ein.} home {Gut. Ich trage Ihre private Festnetznummer in „{field}“ ein.} work {Gut. Ich trage Ihre geschäftliche Telefonnummer in „{field}“ ein.} other {Gut. Ich trage Ihre andere Telefonnummer in „{field}“ ein.}}"
     },
     "submitHere": "Der Senden-Button ist unten auf der Seite. Klicken Sie selbst darauf, wenn Sie so weit sind.",
     "remaining": {

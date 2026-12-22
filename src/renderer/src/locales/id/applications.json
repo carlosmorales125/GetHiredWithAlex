@@ -272,7 +272,9 @@
     "yourself": {
       "title": "Isi sendiri kolom-kolom ini sebelum mengirim",
       "why": "Alex tidak mengisi nomor identitas, tanggal lahir, atau jawaban seperti ini."
-    }
+    },
+    "saving": "Alex sedang menyimpan file baru Anda. Coba lagi sebentar lagi.",
+    "oldFiles": "Menyimpan file baru Anda terlalu lama, jadi formulir ini mendapat file dari sebelum perubahan terakhir Anda. Periksa file yang diunggah sebelum Anda mengirim."
   },
   "agent": {
     "step": {

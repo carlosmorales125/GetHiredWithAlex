@@ -20,6 +20,7 @@ const number = (max: number) => z.number().min(0).max(max).nullable().default(nu
 
 export const LINK_TYPES = ['linkedin', 'github', 'portfolio', 'website', 'custom'] as const;
 export const PHONE_LABELS = ['mobile', 'home', 'work', 'other'] as const;
+export type PhoneLabel = (typeof PHONE_LABELS)[number];
 export const SALARY_PERIODS = ['year', 'month', 'hour'] as const;
 export const ARRANGEMENTS = ['remote', 'hybrid', 'onsite'] as const;
 export const EDUCATION_LEVELS = [

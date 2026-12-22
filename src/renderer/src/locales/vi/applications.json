@@ -272,7 +272,9 @@
     "yourself": {
       "title": "Hãy tự điền các mục này trước khi gửi",
       "why": "Alex không điền số giấy tờ tùy thân, ngày sinh hay những câu trả lời như thế này."
-    }
+    },
+    "saving": "Alex đang lưu các tệp mới của bạn. Hãy thử lại sau giây lát.",
+    "oldFiles": "Việc lưu các tệp mới của bạn mất quá lâu, nên biểu mẫu này đã nhận các tệp từ trước lần thay đổi gần nhất của bạn. Hãy kiểm tra các tệp đã tải lên trước khi gửi."
   },
   "agent": {
     "step": {

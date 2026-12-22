@@ -10,9 +10,15 @@ import {
   type FillSetup,
 } from '@shared/apply';
 import type { ContextField, FormContext } from '@shared/command-context';
-import { directiveSchema, MAX_DIRECTIVES, type Directive } from '@shared/directives';
+import {
+  directiveSchema,
+  MAX_DIRECTIVES,
+  type Directive,
+  type ScrollTarget,
+} from '@shared/directives';
 import type { DocumentKind } from '@shared/document-edits';
 import { graphContracts, type FormUpload } from '@shared/harness';
+import { personalKinds, type PhoneLabel } from '@shared/personal';
 import type { Settings } from '@shared/settings';
 import type { AlexDatabase } from '../db';
 import { applications, jobs } from '../db/schema';
@@ -54,7 +60,7 @@ interface Options {
    */
   onDropped?: (commandRunId: string) => void;
   /** A scroll found the page changed since Alex read it, and showed nothing. */
-  onScrollMissed?: (commandRunId: string) => void;
+  onScrollMissed?: (commandRunId: string, to: ScrollTarget) => void;
   onChange: () => void;
 }
 
@@ -69,6 +75,9 @@ interface Sent extends DirectiveNote {
   heard: string;
   label: string | null;
 }
+
+/** An answer to the run's question: taken, refused while the files are written, or refused. */
+export type AnswerOutcome = 'ok' | 'saving' | 'no';
 
 /** The most entries of what the user said a fill log keeps. */
 const MAX_VOICE_LOG = 100;
@@ -125,11 +134,13 @@ export class ApplyService {
   /** Runs passing through `take_directives` and `scroll_page` on their way back to the review. */
   private readonly backToReview = new Map<string, unknown>();
   /** The command whose scroll each run does next. In memory only. */
-  private readonly scrolls = new Map<string, string>();
+  private readonly scrolls = new Map<string, { commandRunId: string; to: ScrollTarget }>();
   /** Directives each run was handed and hasn't taken yet, by their id. In memory only. */
   private readonly sent = new Map<string, Map<string, Sent>>();
   /** What the user told each run while it filled, for its fill log. In memory only. */
   private readonly voiceLog = new Map<string, VoiceLogEntry[]>();
+  /** Runs that went on with the files from before a change (`oldFiles`). In memory only. */
+  private readonly late = new Set<string>();
 
   constructor(private readonly options: Options) {
     const known = new Set(options.runs.list().map(({ id }) => id));
@@ -179,30 +190,53 @@ export class ApplyService {
   }
 
   /** False when there is no such question. While Alex is busy, the answer waits its turn. */
-  answer(id: string, answer: ApplyAnswer): Promise<boolean> {
+  async answer(id: string, answer: ApplyAnswer): Promise<boolean> {
+    return (await this.answerAs(id, answer, true)) === 'ok';
+  }
+
+  /**
+   * The interface's answer: `saving` while another answer to the same question waits for the
+   * application's files to be written (a scroll's or Alex's own, at most a minute), so the person
+   * is told why, rather than that Alex is busy.
+   */
+  answerFor(id: string, answer: ApplyAnswer): Promise<AnswerOutcome> {
     return this.answerAs(id, answer, true);
   }
 
   /** `later`: while Alex is busy with another run, keep the answer for its turn, or refuse it. */
-  private async answerAs(id: string, answer: ApplyAnswer, later: boolean): Promise<boolean> {
+  private async answerAs(
+    id: string,
+    answer: ApplyAnswer,
+    later: boolean,
+    /** Runs once this answer holds the question, before waiting for the files. */
+    first?: () => Promise<void>,
+  ): Promise<AnswerOutcome> {
     const { runs } = this.options;
     const pending = () => {
       const view = runs.list().find((run) => run.id === id && run.graph === GRAPH);
       return view?.status === 'question' && !this.row(id)?.answerJson ? view.question : undefined;
     };
     const asked = pending();
+    if (asked === undefined) return 'no';
     // One answer per question: a second one while the first waits for the files is refused.
-    if (asked === undefined || this.answering.has(id)) return false;
+    if (this.answering.has(id)) return 'saving';
     const question = applyQuestionSchema.safeParse(asked);
-    if (!question.success) return false;
+    if (!question.success) return 'no';
     const given = applyAnswerSchema.parse(answer);
     this.answering.add(id);
     try {
+      if (first) {
+        try {
+          await first();
+        } catch {
+          return 'no';
+        }
+      }
       // Never on to an upload while its file is being written: at most a minute, then with the
       // old file, which the reply to the change already named.
       await this.waitForFiles(id);
       // The same question still waits, unanswered, or the answer is stale.
-      if (pending() !== asked) return false;
+      if (pending() !== asked) return 'no';
     } finally {
       this.answering.delete(id);
     }
@@ -216,12 +250,12 @@ export class ApplyService {
       this.options.keep(given.save, question.data.field.label, given.value);
     }
     if (runs.busy) {
-      if (!later) return false;
+      if (!later) return 'no';
       this.change(id, { answerJson: JSON.stringify(given) });
-      return true;
+      return 'ok';
     }
     await runs.answer(id, given);
-    return true;
+    return 'ok';
   }
 
   /** Waits for the application's files to be written, at most `exportWaitMs` (a minute). */
@@ -237,6 +271,10 @@ export class ApplyService {
       if (outcome === 'late') {
         // The application's id only: no file name, no document text (rule 10).
         console.warn(`Alex went on with the old files: writing them took too long (${id}).`);
+        // The person is told on the application, until this run ends: an upload may hold the old
+        // file, whatever the reply to the change said.
+        this.late.add(id);
+        this.options.onChange();
       }
     } finally {
       clearTimeout(timer);
@@ -270,26 +308,40 @@ export class ApplyService {
    * Filling together: what the user said Alex does next, at the `await_directive` question. The
    * directives go to the run's mailbox first, and only then does the run go on with a bare
    * `direct` answer: answers are saved with the run, and what the user said, or an ID number in
-   * it, never is (rule 4g). The run takes them after it reads the page again. False when the run
-   * isn't waiting there, or a directive isn't one.
+   * it, never is (rule 4g). The run takes them after it reads the page again. `no` when the run
+   * isn't waiting there, or a directive isn't one; `saving` while another answer to the question
+   * waits for the files: nothing reaches the mailbox then, so nothing is filled later unasked.
    */
   async together(
     id: string,
     directives: readonly Directive[],
     note?: DirectiveNote,
-  ): Promise<boolean> {
+  ): Promise<AnswerOutcome> {
     const parsed = directiveSchema.array().min(1).max(MAX_DIRECTIVES).safeParse(directives);
-    if (!parsed.success) return false;
+    if (!parsed.success) return 'no';
     const view = this.options.runs.list().find((run) => run.id === id && run.graph === GRAPH);
-    if (view?.status !== 'question' || this.row(id)?.answerJson) return false;
+    if (view?.status !== 'question' || this.row(id)?.answerJson) return 'no';
     const question = applyQuestionSchema.safeParse(view.question);
-    if (question.data?.kind !== 'await_directive') return false;
-    // In the mailbox before the answer that lets the run take them.
-    for (const directive of parsed.data) {
-      if (note) this.track(id, directive, note);
-      await this.options.runs.direct(id, directive);
-    }
-    return this.answer(id, { action: 'direct' });
+    if (question.data?.kind !== 'await_directive') return 'no';
+    const handed: string[] = [];
+    // In the mailbox before the answer that lets the run take them, and only once this answer is
+    // the question's one: never while another waits for the files.
+    const outcome = await this.answerAs(id, { action: 'direct' }, true, async () => {
+      for (const directive of parsed.data) {
+        if (note) this.track(id, directive, note);
+        handed.push(directive.id);
+        await this.options.runs.direct(id, directive);
+      }
+    });
+    // The run moved on without this answer (stopped, or the worker restarted) and the mailbox
+    // went with it, or the worker couldn't take them: whatever is still noted isn't the run's.
+    if (outcome !== 'ok') this.untrack(id, handed);
+    return outcome;
+  }
+
+  private untrack(id: string, ids: readonly string[]): void {
+    const sent = this.sent.get(id);
+    for (const one of ids) sent?.delete(one);
   }
 
   /**
@@ -311,7 +363,9 @@ export class ApplyService {
     const { runs } = this.options;
     const view = runs.list().find((run) => run.id === id && run.graph === GRAPH);
     const asking = (sent: boolean) => {
-      if (sent && commandRunId) this.scrolls.set(id, commandRunId);
+      if (sent && commandRunId && parsed.data.kind === 'scroll') {
+        this.scrolls.set(id, { commandRunId, to: parsed.data.to });
+      }
       return sent ? ('ok' as const) : ('no' as const);
     };
     if (view?.status === 'running') {
@@ -331,7 +385,7 @@ export class ApplyService {
     }
     // Kept until the run asks again: the review it left is this question, by identity.
     if (kind === 'review_before_submit') this.backToReview.set(id, view.question);
-    const sent = await this.answerAs(id, { action: 'direct' }, false);
+    const sent = (await this.answerAs(id, { action: 'direct' }, false)) === 'ok';
     if (!sent) this.backToReview.delete(id);
     return asking(sent);
   }
@@ -341,20 +395,33 @@ export class ApplyService {
    * Alex read it, the command that asked is told so (its reply said where Submit is).
    */
   scrolled(id: string, shown: boolean): void {
-    const commandRunId = this.scrolls.get(id);
+    const asked = this.scrolls.get(id);
     this.scrolls.delete(id);
-    if (!shown && commandRunId) this.options.onScrollMissed?.(commandRunId);
+    if (!shown && asked) this.options.onScrollMissed?.(asked.commandRunId, asked.to);
   }
 
-  /** The run took these directives from its mailbox: what they asked goes in its fill log. */
+  /**
+   * The run took these directives from its mailbox: what they asked goes in its fill log. Taken on
+   * the way back to the review, where only a scroll is used, they were dropped (the graph uses
+   * nothing else there), and each command that sent one says so.
+   */
   taken(id: string, ids: readonly string[]): void {
     const sent = this.sent.get(id);
     if (!sent) return;
+    const atReview = this.backToReview.has(id);
+    const told = new Set<string>();
     for (const directiveId of ids) {
       const one = sent.get(directiveId);
       if (!one) continue;
       sent.delete(directiveId);
-      this.noteVoice(id, { heard: one.heard, label: one.label, did: one.did });
+      this.noteVoice(id, {
+        heard: one.heard,
+        label: one.label,
+        did: atReview ? 'dropped' : one.did,
+      });
+      if (!atReview || told.has(one.commandRunId)) continue;
+      told.add(one.commandRunId);
+      this.options.onDropped?.(one.commandRunId);
     }
   }
 
@@ -374,6 +441,21 @@ export class ApplyService {
   }
 
   /**
+   * The person's saved phone number with this label in Your details ("use my work phone"), the
+   * primary one first; null when they have none. Code picks it, never a model.
+   */
+  phone(id: string, label: PhoneLabel): string | null {
+    const setup = this.options.fillSetup(id);
+    const phones = (setup?.items ?? []).flatMap((item) => {
+      if (item.kind !== 'phone') return [];
+      const parsed = personalKinds.phone.safeParse(item.data);
+      return parsed.success && parsed.data.label === label ? [parsed.data] : [];
+    });
+    const found = phones.find(({ primary }) => primary) ?? phones[0];
+    return found?.number ?? null;
+  }
+
+  /**
    * Where the form being filled holds the application's file of this document, uploaded by Alex
    * in this run before the document changed: the field's label, the form's page (from 1) and
    * whether that page is the one open now. The one open now first, else the last uploaded. Null
@@ -385,6 +467,14 @@ export class ApplyService {
     const uploads = (this.uploads.get(id) ?? []).filter((one) => one.file === file);
     const found = uploads.find((one) => one.here) ?? uploads.at(-1);
     return found ? { label: found.label, page: found.page, here: found.here } : null;
+  }
+
+  /**
+   * Whether this run went on with the files from before the last change to the documents, since
+   * writing the new ones took longer than `exportWaitMs`: an upload may hold the old file.
+   */
+  oldFiles(id: string): boolean {
+    return this.late.has(id);
   }
 
   /** Whether the browser agent waits at one of its questions while it fills the form. */
@@ -430,23 +520,35 @@ export class ApplyService {
 
   /**
    * The form the browser agent is filling now, as its last page read showed it: the open
-   * application's, or with none open, the one being filled (one at a time, rule 4k). At the review
-   * before sending it is marked `atReview`: the page is still open, to scroll and find Submit on,
-   * and nothing is filled any more. Null while no form is being filled: before the mode is chosen
-   * or applying by hand.
+   * application's; else, while another application is on screen (or none), the one form being
+   * filled, when there is only one (one at a time, rule 4k; others may wait at a question). At the
+   * review before sending it is marked `atReview`: the page is still open, to scroll and find
+   * Submit on, and nothing is filled any more. Null while no form is being filled (before the mode
+   * is chosen or applying by hand), or when several are and the open one isn't among them
+   * (`openForms` names them).
    */
   form(openId: string | null): FormContext | null {
-    const ids = openId === null ? [...this.forms.keys()] : [openId];
-    for (const id of ids) {
-      const form = this.forms.get(id);
-      if (!form) continue;
-      // Still the review while the run passes through to scroll and comes back.
-      if (this.reviewing(id) || (this.backToReview.has(id) && this.filling(id))) {
-        return { applicationId: id, ...form, atReview: true };
-      }
-      if (this.filling(id)) return { applicationId: id, ...form };
+    if (openId !== null) {
+      const own = this.formOf(openId);
+      if (own) return own;
     }
-    return null;
+    const open = this.openForms();
+    return open.length === 1 ? this.formOf(open[0]!) : null;
+  }
+
+  /** The applications whose form the browser agent is filling, or waits at the review of. */
+  openForms(): string[] {
+    return [...this.forms.keys()].filter((id) => this.formOf(id) !== null);
+  }
+
+  private formOf(id: string): FormContext | null {
+    const form = this.forms.get(id);
+    if (!form) return null;
+    // Still the review while the run passes through to scroll and comes back.
+    if (this.reviewing(id) || (this.backToReview.has(id) && this.filling(id))) {
+      return { applicationId: id, ...form, atReview: true };
+    }
+    return this.filling(id) ? { applicationId: id, ...form } : null;
   }
 
   /** Whether the browser agent waits at the review before sending, its page still open. */
@@ -479,6 +581,7 @@ export class ApplyService {
     this.scrolls.delete(id);
     this.dropSent(id);
     this.voiceLog.delete(id);
+    this.late.delete(id);
     const row = this.row(id);
     if (!row) return;
     const stopped = row.status === 'applying' ? { status: 'documents_ready' } : {};
@@ -528,6 +631,7 @@ export class ApplyService {
     for (const id of this.voiceLog.keys()) if (!listed.has(id)) this.voiceLog.delete(id);
     for (const id of this.backToReview.keys()) if (!listed.has(id)) this.backToReview.delete(id);
     for (const id of this.scrolls.keys()) if (!listed.has(id)) this.scrolls.delete(id);
+    for (const id of this.late) if (!listed.has(id)) this.late.delete(id);
     for (const view of this.options.runs.list()) {
       if (view.graph !== GRAPH) continue;
       // Back at a question (or stopped): no longer passing through from the review.
@@ -542,6 +646,7 @@ export class ApplyService {
       if (view.status === 'done') {
         this.dropSent(view.id);
         this.uploads.delete(view.id);
+        this.late.delete(view.id);
       }
       if (view.status !== 'done' || !this.row(view.id)) continue;
       const result = graphContracts.apply.result.safeParse(view.result);

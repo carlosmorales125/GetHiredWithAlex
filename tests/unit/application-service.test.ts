@@ -363,6 +363,7 @@ describe('files', () => {
     ]);
     expect(service.get(id)).toMatchObject({
       exportFailed: false,
+      oldFiles: false,
       files: [
         { kind: 'resume', format: 'pdf', name: 'Maria_Resume.pdf' },
         { kind: 'letter', format: 'docx', name: 'Maria_Cover_letter.docx' },

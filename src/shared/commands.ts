@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { LETTER_LENGTHS, LETTER_TONES } from './letters';
+import { PHONE_LABELS } from './personal';
 import { screenNameSchema } from './screen-context';
 import { FONT_SCALE } from './settings';
 
@@ -160,6 +161,8 @@ const catalog = {
       field: fieldSchema,
       value: text(2000).optional(),
       source: z.enum(['personal_data', 'answer_bank']).optional(),
+      /** "Use my work phone": which of the person's saved phone numbers, by its label. */
+      phone: z.enum(PHONE_LABELS).optional(),
     }),
   },
   change_answer: {

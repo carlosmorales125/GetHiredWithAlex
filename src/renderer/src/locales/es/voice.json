@@ -107,7 +107,8 @@
       "section": "¿Qué parte del documento?",
       "field": "¿Qué campo del formulario?",
       "whichField": "¿Qué campo: {options}?",
-      "other": "Necesito un poco más de información. ¿Puedes darme más detalles?"
+      "other": "Necesito un poco más de información. ¿Puedes darme más detalles?",
+      "whichForm": "¿Qué formulario: {options}? Abre esa solicitud y vuelve a pedirlo."
     },
     "already": {
       "paused": "La cola ya está en pausa.",
@@ -194,7 +195,8 @@
     "notKnown": {
       "field": "Tus datos y las respuestas guardadas no tienen nada para «{field}». ¿Qué se pone ahí?",
       "contact": "Tus datos no tienen nada para los campos de contacto que siguen vacíos en esta página.",
-      "contactRepeated": "Estos aparecen más de una vez en esta página, así que rellénalos tú: {skipped}."
+      "contactRepeated": "Estos aparecen más de una vez en esta página, así que rellénalos tú: {skipped}.",
+      "phone": "{phone, select, mobile {Tus datos no tienen número de móvil.} home {Tus datos no tienen teléfono de casa.} work {Tus datos no tienen teléfono del trabajo.} other {Tus datos no tienen otro teléfono.}} ¿Qué se pone en «{field}»?"
     },
     "directive": {
       "value": "De acuerdo. Pondré eso en «{field}».",
@@ -213,7 +215,10 @@
       "dropped": "El rellenado terminó antes de que pudiera usar lo que dijiste.",
       "contact": "De acuerdo. Rellenaré {fields} con tus datos.",
       "contactSkipped": "De acuerdo. Rellenaré {fields} con tus datos. Estos aparecen más de una vez en esta página, así que rellénalos tú: {skipped}.",
-      "contactSome": "Rellenaré {fields} con tus datos, pero el rellenado terminó antes de que pudiera hacer el resto: {left}."
+      "contactSome": "Rellenaré {fields} con tus datos, pero el rellenado terminó antes de que pudiera hacer el resto: {left}.",
+      "saving": "Alex está guardando tus archivos nuevos. Vuelve a decirlo en un momento.",
+      "notScrolled": "La página cambió desde la última lectura, así que no se desplazó. Desplázala por tu cuenta o vuelve a pedirlo.",
+      "phone": "{phone, select, mobile {De acuerdo. Pondré tu número de móvil en «{field}».} home {De acuerdo. Pondré tu teléfono de casa en «{field}».} work {De acuerdo. Pondré tu teléfono del trabajo en «{field}».} other {De acuerdo. Pondré tu otro teléfono en «{field}».}}"
     },
     "submitHere": "El botón Enviar está al final de la página. Haz clic en él por tu cuenta cuando quieras.",
     "remaining": {

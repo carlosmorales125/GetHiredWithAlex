@@ -272,7 +272,9 @@
     "yourself": {
       "title": "Remplissez ces champs vous-même avant d’envoyer",
       "why": "Alex ne remplit pas les numéros d’identité, les dates de naissance ni les réponses de ce type."
-    }
+    },
+    "saving": "Alex enregistre vos nouveaux fichiers. Réessayez dans un instant.",
+    "oldFiles": "L’enregistrement de vos nouveaux fichiers a pris trop de temps : ce formulaire a donc reçu les fichiers d’avant votre dernière modification. Vérifiez les fichiers envoyés avant d’envoyer la candidature."
   },
   "agent": {
     "step": {

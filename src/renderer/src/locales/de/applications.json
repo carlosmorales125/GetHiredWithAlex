@@ -272,7 +272,9 @@
     "yourself": {
       "title": "Füllen Sie diese Felder vor dem Absenden selbst aus",
       "why": "Alex füllt keine Ausweisnummern, Geburtsdaten oder Antworten wie diese aus."
-    }
+    },
+    "saving": "Alex speichert gerade Ihre neuen Dateien. Versuchen Sie es gleich noch einmal.",
+    "oldFiles": "Das Speichern Ihrer neuen Dateien hat zu lange gedauert, daher hat dieses Formular die Dateien von vor Ihrer letzten Änderung bekommen. Prüfen Sie die hochgeladenen Dateien, bevor Sie absenden."
   },
   "agent": {
     "step": {

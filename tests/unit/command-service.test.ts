@@ -349,6 +349,27 @@ describe('the command service', () => {
     ]);
   });
 
+  it('takes "continue" as the yes to the waiting read-back, before going on with a fill', async () => {
+    const { runId } = await service.send('next page');
+    hear('harness:interrupt', {
+      runId,
+      question: {
+        kind: 'confirm_command',
+        command: { name: 'next_page', args: {} },
+        readBack: { key: 'readBack.nextPage', params: {} },
+      },
+    });
+    // A paused fill would read "continue" as going on with it (the fast path): the read-back,
+    // asked last, is answered first.
+    const again = await service.send('Continue.');
+    expect(again.runId).toBe(runId);
+    expect(starts()).toHaveLength(1);
+    expect(calls).toContainEqual([
+      'harness:answer',
+      { runId, graph: 'command', targets: {}, answer: { confirm: true } },
+    ]);
+  });
+
   it('keeps one read-back waiting: a newer one cancels the older', async () => {
     const readBack = { key: 'readBack.approve', params: {} };
     const first = (await service.send('approve')).runId;

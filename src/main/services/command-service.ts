@@ -43,8 +43,13 @@ export interface CommandServiceOptions {
   queuePaused: () => boolean;
   /** Whether an application has tailored documents yet. */
   hasDocuments: (applicationId: string) => boolean;
-  /** The form the browser agent is filling now: the open application's, or any with none open. */
+  /**
+   * The form the browser agent is filling now: the open application's, or the only one being
+   * filled while another (or none) is open.
+   */
   form?: (openId: string | null) => CommandContext['form'];
+  /** The applications whose forms are being filled or wait at their review. */
+  openForms?: () => string[];
   /** Recent applications, newest first: ids and job names only. */
   applications: () => CommandContext['applications'];
   /** Values from Your details that no model may see. */
@@ -354,6 +359,13 @@ export class CommandService {
     return [...this.runs.values()].some(({ entry }) => entry.status === 'running');
   }
 
+  /** The form a browser command goes to; with several and none of them open, which ones. */
+  private formsFor(applicationId: string | null): Pick<CommandContext, 'form' | 'openForms'> {
+    const form = this.options.form?.(applicationId) ?? null;
+    const open = form ? [] : (this.options.openForms?.() ?? []);
+    return { form, openForms: open.length > 1 ? open.slice(0, 25) : [] };
+  }
+
   private contextFor(screen: ScreenContext): CommandContext {
     const { applicationId } = screen;
     return {
@@ -364,7 +376,7 @@ export class CommandService {
       section: screen.section,
       queuePaused: this.options.queuePaused(),
       hasDocuments: applicationId ? this.options.hasDocuments(applicationId) : false,
-      form: this.options.form?.(applicationId) ?? null,
+      ...this.formsFor(applicationId),
       applications: this.options
         .applications()
         .slice(0, MAX_APPLICATIONS)

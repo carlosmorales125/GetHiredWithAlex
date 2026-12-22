@@ -24,7 +24,7 @@ import { MAX_DIRECTIVES, type Directive } from '@shared/directives';
 import type { FormUpload } from '@shared/harness';
 import type { InterruptAnswerResult, PendingInterrupt } from '@shared/interrupts';
 import { cleanJobUrl, type LinksResult } from '@shared/job';
-import type { KnownValue } from '@shared/personal';
+import type { KnownValue, PhoneLabel } from '@shared/personal';
 import type { QueueView } from '@shared/queue';
 import type { ExecResult, Reply } from '@shared/replies';
 import type { ScreenName } from '@shared/screen-context';
@@ -126,10 +126,13 @@ export const EXECUTOR_REPLY_KEYS = [
   // The form the browser agent fills: what Alex will do with what the person said.
   'reply.notReady.form',
   'reply.notKnown.field',
+  // "Use my work phone" with no work phone in Your details.
+  'reply.notKnown.phone',
   'reply.notKnown.contact',
   'reply.notKnown.contactRepeated',
   'reply.clarify.value',
   'reply.directive.value',
+  'reply.directive.phone',
   'reply.directive.contact',
   'reply.directive.contactSkipped',
   'reply.directive.contactSome',
@@ -148,6 +151,8 @@ export const EXECUTOR_REPLY_KEYS = [
   'reply.directive.busy',
   // A follow-up: the page changed since Alex read it, so Submit wasn't shown.
   'reply.directive.pageChanged',
+  // Another answer to filling together's question waits for the new files to be written.
+  'reply.directive.saving',
   'reply.submitHere',
   // A follow-up: the run ended before it used what the person said.
   'reply.directive.dropped',
@@ -292,8 +297,15 @@ export interface CommandExecutorOptions {
   apply?: {
     /** The automatic pace: the run's mailbox. False when the application isn't filling. */
     direct(id: string, directive: Directive, note: DirectiveNote): Promise<boolean>;
-    /** Filling together: the answer at `await_directive`. */
-    together(id: string, directives: readonly Directive[], note: DirectiveNote): Promise<boolean>;
+    /**
+     * Filling together: the answer at `await_directive`. `saving` while another answer to it waits
+     * for the new files: nothing was handed over then.
+     */
+    together(
+      id: string,
+      directives: readonly Directive[],
+      note: DirectiveNote,
+    ): Promise<'ok' | 'saving' | 'no'>;
     /**
      * A scroll for the run to do now: while it fills, filling together, paused or at the review.
      * `busy` while Alex works on another application; `no` at any other question, or when the
@@ -306,6 +318,8 @@ export interface CommandExecutorOptions {
       field: ContextField,
       source?: 'personal_data' | 'answer_bank',
     ): string | null;
+    /** The person's saved phone number with this label, found by code; null when none. */
+    phone?(id: string, label: PhoneLabel): string | null;
     /** Where the form being filled holds the document's old file, if it does. */
     uploadedFile(id: string, kind: DocumentKind): Omit<FormUpload, 'file'> | null;
     /** Notes something the person told Alex while it filled, for the fill log. */
@@ -872,8 +886,11 @@ export class CommandExecutor {
       const sent =
         this.options.interrupts.pending(id)?.kind === 'await_directive'
           ? await apply.together(id, [directive], note)
-          : await apply.direct(id, directive, note);
-      return sent ? done : ended('failed', 'reply.notReady.form');
+          : (await apply.direct(id, directive, note))
+            ? 'ok'
+            : 'no';
+      if (sent === 'saving') return ended('clarified', 'reply.directive.saving');
+      return sent === 'ok' ? done : ended('failed', 'reply.notReady.form');
     };
     const base = { id: randomUUID(), said: request.slice(0, 2_000) };
     switch (command.name) {
@@ -949,6 +966,19 @@ export class CommandExecutor {
         ended('done', 'reply.directive.upload', { field: field.label }),
       );
     }
+    // "Use my work phone": that saved number, by its label, or the person is told there is none.
+    if (command.name === 'fill_field' && command.args.phone !== undefined) {
+      const { phone } = command.args;
+      const number = apply.phone?.(id, phone) ?? null;
+      if (number === null || number.trim() === '') {
+        return ended('clarified', 'reply.notKnown.phone', { phone, field: field.label });
+      }
+      return send(
+        { ...base, kind: 'value', label: field.label, value: number },
+        'value',
+        ended('done', 'reply.directive.phone', { phone, field: field.label }),
+      );
+    }
     let value: string | null;
     if (command.args.value !== undefined) {
       value = this.fill(command.args.value, held);
@@ -1001,7 +1031,9 @@ export class CommandExecutor {
     const note = { commandRunId: runId, did: 'value' as const };
     let handed = 0;
     if (this.options.interrupts.pending(id)?.kind === 'await_directive') {
-      if (await apply.together(id, directives, note)) handed = directives.length;
+      const sent = await apply.together(id, directives, note);
+      if (sent === 'saving') return ended('clarified', 'reply.directive.saving');
+      if (sent === 'ok') handed = directives.length;
     } else {
       // One at a time: the first the run refuses (it stopped filling) ends it, and the reply says
       // which went over and which didn't.

@@ -107,7 +107,8 @@
       "section": "Que parte do documento?",
       "field": "Que campo do formulário?",
       "whichField": "Que campo: {options}?",
-      "other": "Preciso de um pouco mais de informação. Pode dizer mais?"
+      "other": "Preciso de um pouco mais de informação. Pode dizer mais?",
+      "whichForm": "Que formulário: {options}? Abra essa candidatura e peça novamente."
     },
     "already": {
       "paused": "A fila já está em pausa.",
@@ -194,7 +195,8 @@
     "notKnown": {
       "field": "Os seus dados e respostas guardadas não têm nada para «{field}». O que deve ficar aí?",
       "contact": "Os seus dados não têm nada para os campos de contacto ainda vazios nesta página.",
-      "contactRepeated": "Estes aparecem mais de uma vez nesta página, por isso preencha-os: {skipped}."
+      "contactRepeated": "Estes aparecem mais de uma vez nesta página, por isso preencha-os: {skipped}.",
+      "phone": "{phone, select, mobile {Os seus dados não têm telemóvel.} home {Os seus dados não têm telefone de casa.} work {Os seus dados não têm telefone do trabalho.} other {Os seus dados não têm outro telefone.}} O que deve ir em «{field}»?"
     },
     "directive": {
       "value": "Muito bem. Vou colocar isso em «{field}».",
@@ -213,7 +215,10 @@
       "dropped": "O preenchimento terminou antes de eu poder usar o que disse.",
       "contact": "Muito bem. Vou preencher {fields} com os seus dados.",
       "contactSkipped": "Muito bem. Vou preencher {fields} com os seus dados. Estes aparecem mais de uma vez nesta página, por isso preencha-os: {skipped}.",
-      "contactSome": "Vou preencher {fields} com os seus dados, mas o preenchimento terminou antes de eu conseguir fazer o resto: {left}."
+      "contactSome": "Vou preencher {fields} com os seus dados, mas o preenchimento terminou antes de eu conseguir fazer o resto: {left}.",
+      "saving": "Alex está a guardar os seus novos ficheiros. Diga-o novamente daqui a pouco.",
+      "notScrolled": "A página mudou desde a última leitura, por isso não foi deslocada. Desloque-a você mesmo ou peça novamente.",
+      "phone": "{phone, select, mobile {Muito bem. Vou colocar o seu telemóvel em «{field}».} home {Muito bem. Vou colocar o seu telefone de casa em «{field}».} work {Muito bem. Vou colocar o seu telefone do trabalho em «{field}».} other {Muito bem. Vou colocar o seu outro telefone em «{field}».}}"
     },
     "submitHere": "O botão Enviar está no fundo da página. Clique nele por sua conta quando quiser.",
     "remaining": {

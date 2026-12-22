@@ -613,11 +613,49 @@ describe('browser commands', () => {
         result: 'clarified',
         reply: { key: 'reply.notReady.form' },
       });
-      // Another application's form is never the one a request on this one means.
-      expect(run(command, { ...filling, applicationId: OTHER })).toMatchObject({
-        reply: { key: 'reply.notReady.form' },
+    }
+  });
+
+  it('with another application open, takes the only form being filled; with several, asks', () => {
+    // Main hands the one form being filled while another application is on screen.
+    expect(
+      run({ name: 'skip_optional', args: {} }, { ...filling, applicationId: OTHER }).kind,
+    ).toBe('run');
+    const THIRD = '33333333-3333-4333-8333-333333333333';
+    const several = ctx({
+      screen: 'jobs',
+      applicationId: THIRD,
+      openForms: [APP, OTHER],
+      applications: [
+        { id: APP, company: 'Acme', title: 'Nurse' },
+        { id: OTHER, company: 'Globex', title: 'Nurse' },
+      ],
+    });
+    expect(REPLY_KEYS).toContain('reply.clarify.whichForm');
+    for (const command of BROWSER) {
+      expect(run(command, several)).toEqual({
+        kind: 'reply',
+        result: 'clarified',
+        reply: { key: 'reply.clarify.whichForm', params: { options: '["Acme","Globex"]' } },
       });
     }
+  });
+
+  it('fills a saved phone by its label only in a phone field, and never with words of its own', () => {
+    const work = (label: string, value?: string): Command => ({
+      name: 'fill_field',
+      args: {
+        field: { label },
+        source: 'personal_data',
+        phone: 'work',
+        ...(value === undefined ? {} : { value }),
+      },
+    });
+    expect(run(work('phone')).kind).toBe('run');
+    expect(run(work('country'))).toMatchObject({ reply: { key: 'reply.clarify.field' } });
+    expect(run(work('phone', '555 0100'), filling, 'use 555 0100')).toMatchObject({
+      reply: { key: 'reply.clarify.value' },
+    });
   });
 
   it('runs the instant ones on a form being filled, even with no application open', () => {

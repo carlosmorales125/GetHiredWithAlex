@@ -283,7 +283,7 @@ export function registerHandlers(
   });
   handle('applications:list', () => applications.list());
   handle('apply:start', (id) => services.apply.start(id));
-  handle('apply:answer', ({ id, answer }) => services.apply.answer(id, answer));
+  handle('apply:answer', ({ id, answer }) => services.apply.answerFor(id, answer));
   handle('apply:stop', (id) => services.apply.stop(id));
   handle('apply:openJob', (id) => services.apply.openJob(id));
   handle('apply:forgetSignIns', () => services.apply.forgetSignIns());

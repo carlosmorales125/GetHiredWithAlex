@@ -272,7 +272,9 @@
     "yourself": {
       "title": "Preencha estes campos por conta própria antes de enviar",
       "why": "O Alex não preenche números de documentos, datas de nascimento nem respostas como estas."
-    }
+    },
+    "saving": "Alex está salvando seus arquivos novos. Tente de novo daqui a pouco.",
+    "oldFiles": "Salvar seus arquivos novos demorou demais, então este formulário recebeu os arquivos de antes da sua última alteração. Confira os arquivos enviados antes de enviar a candidatura."
   },
   "agent": {
     "step": {

@@ -782,7 +782,11 @@ export function buildApply({
         // taken by a step that crashed before it was saved is lost; the user says it again.
         const runId = config.configurable?.thread_id as string | undefined;
         const taken = takeDirectives && runId ? takeDirectives(runId) : [];
-        const applied = applyDirectives(state, taken);
+        // At the review nothing is filled any more: only a scroll is used there. Anything else
+        // that reached the mailbox on the way is dropped, and main tells the person so.
+        const usable =
+          state.back === 'review' ? taken.filter(({ kind }) => kind === 'scroll') : taken;
+        const applied = applyDirectives(state, usable);
         // Taken at the review: the run goes back there, and nothing it took moves it on.
         // `next` is cleared, so a later answer the question doesn't take comes straight back.
         if (state.back === 'review')

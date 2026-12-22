@@ -107,7 +107,8 @@
       "section": "Quelle partie du document ?",
       "field": "Quel champ du formulaire ?",
       "whichField": "Quel champ : {options} ?",
-      "other": "Il me faut un peu plus de précisions. Pouvez-vous en dire plus ?"
+      "other": "Il me faut un peu plus de précisions. Pouvez-vous en dire plus ?",
+      "whichForm": "Quel formulaire : {options} ? Ouvrez cette candidature, puis redemandez."
     },
     "already": {
       "paused": "La file d’attente est déjà en pause.",
@@ -194,7 +195,8 @@
     "notKnown": {
       "field": "Vos informations et vos réponses enregistrées n’ont rien pour « {field} ». Que faut-il y mettre ?",
       "contact": "Vos informations n’ont rien pour les champs de contact encore vides sur cette page.",
-      "contactRepeated": "Ces champs figurent plusieurs fois sur cette page, remplissez-les vous-même : {skipped}."
+      "contactRepeated": "Ces champs figurent plusieurs fois sur cette page, remplissez-les vous-même : {skipped}.",
+      "phone": "{phone, select, mobile {Vos informations n’ont pas de numéro de portable.} home {Vos informations n’ont pas de téléphone fixe personnel.} work {Vos informations n’ont pas de téléphone professionnel.} other {Vos informations n’ont pas d’autre numéro de téléphone.}} Que faut-il mettre dans « {field} » ?"
     },
     "directive": {
       "value": "D’accord. Je mettrai cela dans « {field} ».",
@@ -213,7 +215,10 @@
       "dropped": "Le remplissage s’est terminé avant que je puisse utiliser ce que vous avez dit.",
       "contact": "D’accord. Je remplirai {fields} avec vos informations.",
       "contactSkipped": "D’accord. Je remplirai {fields} avec vos informations. Ces champs figurent plusieurs fois sur cette page, remplissez-les vous-même : {skipped}.",
-      "contactSome": "Je remplirai {fields} avec vos informations, mais le remplissage s’est arrêté avant que je puisse faire le reste : {left}."
+      "contactSome": "Je remplirai {fields} avec vos informations, mais le remplissage s’est arrêté avant que je puisse faire le reste : {left}.",
+      "saving": "Alex enregistre vos nouveaux fichiers. Redites-le dans un instant.",
+      "notScrolled": "La page a changé depuis la dernière lecture, elle n’a donc pas défilé. Faites-la défiler vous-même ou redemandez.",
+      "phone": "{phone, select, mobile {D’accord. Je mettrai votre numéro de portable dans « {field} ».} home {D’accord. Je mettrai votre téléphone fixe personnel dans « {field} ».} work {D’accord. Je mettrai votre téléphone professionnel dans « {field} ».} other {D’accord. Je mettrai votre autre numéro de téléphone dans « {field} ».}}"
     },
     "submitHere": "Le bouton Envoyer est en bas de la page. Cliquez dessus vous-même quand vous le souhaitez.",
     "remaining": {

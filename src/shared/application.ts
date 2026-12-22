@@ -359,6 +359,11 @@ export const applicationSummarySchema = z.object({
   ),
   /** Writing the files failed, and can be tried again. */
   exportFailed: z.boolean(),
+  /**
+   * The browser agent went on with the files from before the last change to the documents:
+   * writing the new ones took longer than a minute. Until this run ends. In memory only.
+   */
+  oldFiles: z.boolean(),
   /** When the user said they sent it. */
   submittedAt: z.number().nullable(),
   notes: z.string(),

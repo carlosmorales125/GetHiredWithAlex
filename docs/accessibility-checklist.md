@@ -53,7 +53,12 @@ Do the whole list once in English and once in Arabic (Settings → Language), so
 - [ ] Your data: "Export all data" announces "Saved." after you pick a file.
 
 ## Voice mode
+Already checked by tests (`a11y.spec.ts`, `keyboard.spec.ts`, `motion.spec.ts`, `languages.spec.ts`): axe on the button, listening bar, Ask Alex panel with a request in its history, review with "You said this", the pill window, Settings with Voice mode on and hold to talk, and the apply choice with "Let's fill it together", in light, dark, high contrast and forced colors, left to right, Arabic and pseudo right to left; Voice mode on, a typed request, a yes to a read-back, Stop and Voice mode off by keyboard alone, with the tooltip closing on Escape; a still microphone instead of the level meter with reduced motion; the panel and bar at 200% text in the smallest window in every language; with a screen reader running (`setAccessibilitySupportEnabled`), nothing spoken and each reply in the live region once, panel open or closed. What follows is what only a person with a screen reader can tell.
+
 - [ ] The Voice mode button in the top bar is read as a toggle button with its state ("Voice mode, not pressed" or "pressed"), and its shortcut.
+- [ ] "Ask Alex" is read as a button that expands; the panel opens with focus in its text box, read as "Ask Alex" with its hint (Enter sends); Escape closes it and focus returns to "Ask Alex".
+- [ ] A read-back ("… Go on?") is read once, and its Yes and No buttons follow it in Tab order; after either, focus is back in the text box.
+- [ ] "Stop this change" comes right after the request it belongs to, and "Stopped. The documents weren't changed." is read once.
 - [ ] The first time, the notice about the microphone is read in full before its buttons, and focus returns to the button after it closes.
 - [ ] Turning Voice mode on announces it once; the listening bar is read (listening, hearing you, thinking, answering) without moving focus, and its Turn off button is reachable by Tab.
 - [ ] What Alex heard and Alex's reply are read as text, and the reply is also shown in the "Ask Alex" panel.

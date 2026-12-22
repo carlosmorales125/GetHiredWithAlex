@@ -4,6 +4,7 @@ import { startModelServer } from '../fixtures/local-server';
 import { expect, resize, root, test } from './app';
 import { layoutProblems } from './layout';
 import { SCREENS, withSampleData } from './sample';
+import { askAlexToggle, listening, voiceToggle } from './voice-helpers';
 
 test('reports a translation problem by email, from About and Settings', async ({ launch }) => {
   const { app, page } = await launch();
@@ -75,6 +76,56 @@ test('every screen fits in every finished language, at 100% and 200% text size',
             });
           }
         }
+      }
+    }
+    expect(problems).toEqual([]);
+  } finally {
+    await server.close();
+  }
+});
+
+test('the Ask Alex panel and the listening bar fit in every finished language, at 200% text', async ({
+  launch,
+}, info) => {
+  test.setTimeout(10 * 60_000);
+  const server = await startModelServer();
+  try {
+    const alex = await launch({ ALEX_OLLAMA_URL: server.url });
+    const { page } = alex;
+    await resize(alex.app, 960, 640);
+    // Hold to talk, so the bar has everything it can show; a request in the panel's history.
+    await page.evaluate(() =>
+      window.api.settings.set({
+        use_local: true,
+        use_openrouter: false,
+        voice_notice_seen: true,
+        listen_mode: 'hold_to_talk',
+      }),
+    );
+    await voiceToggle(page).click();
+    await expect(page.getByTestId('listening-bar')).toBeVisible();
+    await listening(page);
+    await askAlexToggle(page).click();
+    const box = page.locator('#alex-panel textarea');
+    server.state.answers = [
+      JSON.stringify({ command: { name: 'pause_queue', args: {} }, confidence: 0.9 }),
+    ];
+    await box.fill('please hold everything for now');
+    await box.press('Enter');
+    await expect
+      .poll(() => page.evaluate(() => window.api.commands.list().then((all) => all[0]?.status)))
+      .toBe('done');
+    const problems: string[] = [];
+    for (const language of finished) {
+      await page.evaluate(
+        (ui_language) => window.api.settings.set({ ui_language, font_scale: 200 } as never),
+        language,
+      );
+      await expect.poll(() => page.evaluate(() => document.documentElement.lang)).toBe(language);
+      await expect(page.locator('#alex-panel ol > li')).toHaveCount(1);
+      for (const problem of await layoutProblems(page)) problems.push(`${language}: ${problem}`);
+      if (LOOK.has(language)) {
+        await page.screenshot({ path: info.outputPath(`${language}-voice.png`) });
       }
     }
     expect(problems).toEqual([]);

@@ -2,6 +2,7 @@ import type { Page } from '@playwright/test';
 import { startModelServer } from '../fixtures/local-server';
 import { expect, test } from './app';
 import { SCREENS, withSampleData } from './sample';
+import { askAlexToggle, listening, voiceToggle } from './voice-helpers';
 
 /** Elements whose animations or transitions last longer than 0.01 s. */
 const moving = (page: Page) =>
@@ -51,3 +52,29 @@ for (const [how, setUp] of [
     }
   });
 }
+
+test('the level meter is a still microphone when motion is reduced, and moves otherwise', async ({
+  launch,
+}) => {
+  const { page } = await launch();
+  await page.evaluate(() => window.api.settings.set({ voice_notice_seen: true }));
+  await voiceToggle(page).click();
+  await expect(page.getByTestId('listening-bar')).toBeVisible();
+  await listening(page);
+  // With motion allowed, the button and the bar each show the moving meter.
+  await expect(page.getByTestId('level-meter')).toHaveCount(2);
+  for (const setUp of [
+    () => page.emulateMedia({ reducedMotion: 'reduce' }),
+    () => page.evaluate(() => window.api.settings.set({ reduce_motion: true })),
+  ]) {
+    await setUp();
+    await expect(page.getByTestId('level-meter')).toHaveCount(0);
+    await askAlexToggle(page).click();
+    await expect(page.locator('#alex-panel')).toBeVisible();
+    expect(await moving(page)).toEqual([]);
+    await askAlexToggle(page).click();
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await page.evaluate(() => window.api.settings.set({ reduce_motion: false }));
+    await expect(page.getByTestId('level-meter')).toHaveCount(2);
+  }
+});

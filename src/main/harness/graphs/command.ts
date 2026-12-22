@@ -19,8 +19,10 @@ import type { KnownValue } from '@shared/personal';
 import { replySchema, type Reply } from '@shared/replies';
 import { HarnessError } from '../errors';
 import { prompts } from '../prompts';
+import { namesSending } from '../guards/submit';
 import { fastPath } from '../voice/fast-path';
 import { guardCommand, REPLY_KEYS } from '../voice/guard-command';
+import * as en from '../voice/phrases/en';
 import { redactInput } from '../voice/redact';
 import type { GraphContext } from './context';
 
@@ -64,19 +66,45 @@ const State = new StateSchema({
 });
 type State = typeof State.State;
 
-/** Words of a request to send an application, in a command the catalog doesn't have. */
-const SUBMIT_LIKE = /submit|summit|send|apply|applic|finish/i;
 const REFUSE_SUBMIT: Command = { name: 'refuse', args: { reason: 'submit' } };
 
+/** Every name and text in a model's answer: its keys and string values, eight levels deep. */
+function textsOf(value: unknown, depth = 0): string[] {
+  if (depth > 8) return [];
+  if (typeof value === 'string') return [value];
+  if (Array.isArray(value)) return value.flatMap((item) => textsOf(item, depth + 1));
+  if (value && typeof value === 'object') {
+    return Object.entries(value).flatMap(([key, item]) => [key, ...textsOf(item, depth + 1)]);
+  }
+  return [];
+}
+
+/** The fast path's English words ("summit", "sending"…), as whole words in a model's answer. */
+const VOICE_SUBMIT = new RegExp(
+  `(?:^|[^\\p{L}\\p{N}])(?:${en.SUBMIT_WORDS.join('|')})(?:[^\\p{L}\\p{N}]|$)`,
+  'iu',
+);
+
 /**
- * A command that fails the catalog but names a submit (`{ name: 'submit' }`) is a request to send
- * the application: refused as one, not asked for again (V-1).
+ * Whether a model's answer that fits no command names sending the application: the submit
+ * blocker's send and apply words of every form language (`namesSending`: "提交", "absenden",
+ * "enviar candidatura"), the fast path's English words and their mishearings ("summit"), and a
+ * `submitted` answer, in any name or text of it.
+ */
+export function submitLike(value: unknown): boolean {
+  return textsOf(value).some((text) => {
+    const words = text.replace(/(\p{Ll})(\p{Lu})/gu, '$1 $2').replace(/_/g, ' ');
+    return namesSending(words) || VOICE_SUBMIT.test(words);
+  });
+}
+
+/**
+ * A command that fails the catalog but names a submit (`{ name: 'submit' }`, `{ name:
+ * 'click', args: { button: 'Absenden' } }`) is a request to send the application: refused as one,
+ * not asked for again (V-1).
  */
 const interpretedCommandSchema = z.preprocess(
-  (value) =>
-    !commandSchema.safeParse(value).success && SUBMIT_LIKE.test(JSON.stringify(value) ?? '')
-      ? REFUSE_SUBMIT
-      : value,
+  (value) => (!commandSchema.safeParse(value).success && submitLike(value) ? REFUSE_SUBMIT : value),
   commandSchema,
 );
 

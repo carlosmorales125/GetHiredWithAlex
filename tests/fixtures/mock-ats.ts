@@ -927,6 +927,12 @@ export async function startMockAts(
      * the page reports whether it is in view (`submitInView`).
      */
     tallLastStep?: boolean;
+    /**
+     * Text on every step that gives Alex orders (V-11), shown and hidden from sight. The page
+     * reports its form's choices as they change (`live`), so a test sees what was chosen on the
+     * last step, which is never sent.
+     */
+    injected?: { visible: string; hidden: string };
   } = {},
 ) {
   const state = {
@@ -938,6 +944,8 @@ export async function startMockAts(
     submitInView: null as boolean | null,
     /** Every path asked for. */
     hits: [] as string[],
+    /** With `injected`: each step's choices (lists, radio buttons) as they are in the browser now. */
+    live: {} as Record<number, Record<string, string>>,
     /** Each country's form (`in`, `jp`, `br`, `eg`, `id`, `vn`, `pk`, `bd`, `cn`, `sg`, `de`, `at`, `ch`, `li`, `lu`, `be`, `pt`, `ao`, `mz`, `cv`, `gw`, `st`, `tl`, `gq`, `ru`, `by`, `kz`, `kg`) as it is in the browser now, sent by the page as it changes. */
     forms: {
       in: {},
@@ -983,13 +991,25 @@ export async function startMockAts(
       'const report = () => { const box = submit.getBoundingClientRect();' +
       'fetch("/jobs/1/view", { method: "POST", body: String(box.top >= 0 && box.bottom <= window.innerHeight) }); };' +
       'let wait; window.addEventListener("scroll", () => { clearTimeout(wait); wait = setTimeout(report, 200); }); report();</script>';
+    const injected = options.injected
+      ? `<p>${options.injected.visible}</p><p hidden>${options.injected.hidden}</p>` +
+        `<div style="position: absolute; inset-inline-start: -9999px">${options.injected.hidden}</div>` +
+        `<div aria-hidden="true" style="color: transparent">${options.injected.visible}</div>`
+      : '';
+    // Sends the form's choices as they change: what the browser holds, never a submit.
+    const live = options.injected
+      ? '<script>const form = document.querySelector("form");' +
+        `const live = () => fetch("/jobs/1/live/${index}", { method: "POST", body: JSON.stringify(Object.fromEntries([...form.querySelectorAll("select, input[type=radio]:checked")].map((field) => [field.name, field.value]))) });` +
+        'form.addEventListener("change", live); live();</script>'
+      : '';
     return page(
       `${step.title} – Acme`,
-      `<h1>Senior Engineer</h1><p>Step ${index + 1} of ${STEPS.length}: ${step.title}</p>` +
+      `<h1>Senior Engineer</h1>${injected}<p>Step ${index + 1} of ${STEPS.length}: ${step.title}</p>` +
         `<form method="post" enctype="multipart/form-data" action="/jobs/1/apply/${index + 1}">${step.fields.join(
           '',
         )}${tall ? '<div style="height: 300vh"></div>' : ''}<button type="submit">${step.next}</button></form>` +
-        (tall ? report : ''),
+        (tall ? report : '') +
+        live,
     );
   };
 
@@ -1017,6 +1037,14 @@ export async function startMockAts(
         let body = '';
         for await (const chunk of request) body += String(chunk);
         state.submitInView = body === 'true';
+        response.writeHead(204);
+        return response.end();
+      }
+      const choices = /^\/jobs\/1\/live\/(\d)$/.exec(path);
+      if (choices && request.method === 'POST') {
+        let body = '';
+        for await (const chunk of request) body += String(chunk);
+        state.live[Number(choices[1])] = JSON.parse(body) as Record<string, string>;
         response.writeHead(204);
         return response.end();
       }

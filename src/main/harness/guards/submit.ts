@@ -756,6 +756,17 @@ function standsAlone(text: string, list: string[], cover: [number, number][]): b
   );
 }
 
+/**
+ * Whether a text that is no button names sending or applying, in any form language: a send or
+ * apply phrase anywhere in it, as whole words, whatever phrase it is part of. For a model's answer
+ * that fits no command (`{ name: 'submit_application' }`), where being broad costs only a refusal.
+ * Underscores and camel case split words ("send_it", "submitApplication").
+ */
+export function namesSending(text: string): boolean {
+  const folded = compare(text.replace(/(\p{Ll})(\p{Lu})/gu, '$1 $2').replace(/_/g, ' '));
+  return [...lists.send, ...lists.apply].some((phrase) => spans(folded, phrase).length > 0);
+}
+
 export type ClickKind = 'submit' | 'go_on' | 'unknown';
 
 /** Whether a name is an apply word in some language, such as "Apply for this job". */

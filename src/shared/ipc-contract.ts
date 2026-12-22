@@ -25,7 +25,6 @@ import {
   applicationAnswerSchema,
   applicationIdSchema,
   applicationSummarySchema,
-  claimSchema,
   FILE_KINDS,
   NOTES_MAX,
   userStatusSchema,
@@ -35,7 +34,12 @@ import {
   tailoredResumeSchema,
 } from './application';
 import { applyAnswerSchema } from './apply';
-import { documentEditSchema, documentPathSchema } from './document-edits';
+import {
+  documentChangesSchema,
+  documentEditSchema,
+  documentKindSchema,
+  editResultSchema,
+} from './document-edits';
 import { runIdSchema, runViewSchema } from './harness';
 import { queueBatchSchema, queueViewSchema } from './queue';
 import { screenNameSchema } from './screen-context';
@@ -110,15 +114,6 @@ export type ExternalLink = z.infer<typeof externalLinkSchema>;
 const modelNameSchema = z.string().min(1).max(300);
 
 /** Every request the renderer can make. Handlers are in src/main/ipc/. */
-const documentKindSchema = z.enum(['resume', 'letter']);
-const documentChangesSchema = z.array(
-  z.object({
-    path: documentPathSchema,
-    change: z.enum(['changed', 'added', 'removed', 'moved']),
-    before: z.string().nullable(),
-    after: z.string().nullable(),
-  }),
-);
 const documentUndoSchema = z.discriminatedUnion('ok', [
   z.object({ ok: z.literal(true), version: z.number(), changes: documentChangesSchema }),
   z.object({ ok: z.literal(false), reason: z.enum(['busy', 'nothing']) }),
@@ -406,19 +401,7 @@ export const ipcContract = {
       edits: z.array(documentEditSchema).min(1).max(50),
       cause: z.string().max(5_000),
     }),
-    output: z.discriminatedUnion('ok', [
-      z.object({
-        ok: z.literal(true),
-        version: z.number(),
-        changes: documentChangesSchema,
-        stated: z.array(documentPathSchema),
-      }),
-      z.object({
-        ok: z.literal(false),
-        reason: z.enum(['busy', 'no_document', 'bad_edit', 'untrue', 'no_change']),
-        problems: z.array(claimSchema).optional(),
-      }),
-    ]),
+    output: editResultSchema,
   },
   'documents:undo': {
     input: z.strictObject({ id: applicationIdSchema, kind: documentKindSchema }),

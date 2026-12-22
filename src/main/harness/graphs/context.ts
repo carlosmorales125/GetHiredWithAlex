@@ -5,6 +5,8 @@ import type { Directive } from '@shared/directives';
 import type { KnownValue } from '@shared/personal';
 import type { ExecResult } from '@shared/replies';
 import type { Task } from '@shared/models';
+import type { z } from 'zod';
+import type { hostMethods } from '@shared/worker-protocol';
 import type { PageResult } from '../../jobs/page-content';
 import type { GuardedCall } from '../guards/browse';
 import type { Control } from '../guards/submit';
@@ -48,6 +50,8 @@ export interface GraphContext {
     command: Command,
     held: Record<string, string>,
   ) => Promise<ExecResult>;
+  /** The edit run's documents, kept and checked by main. */
+  documents?: DocumentHost;
   /** For nodes that call a model. */
   retry: RetryPolicy;
 }
@@ -72,4 +76,14 @@ export interface AgentBrowser {
   session(): string | null;
   /** Closes the browser. */
   close(): Promise<void>;
+}
+
+type HostCall<M extends keyof typeof hostMethods> = (
+  input: z.input<(typeof hostMethods)[M]['input']>,
+) => Promise<z.infer<(typeof hostMethods)[M]['output']>>;
+
+/** Main's `documents:forEdit` and `documents:applyEdits`. */
+export interface DocumentHost {
+  forEdit: HostCall<'documents:forEdit'>;
+  applyEdits: HostCall<'documents:applyEdits'>;
 }

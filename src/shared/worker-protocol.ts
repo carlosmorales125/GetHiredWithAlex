@@ -1,5 +1,7 @@
 import { z } from 'zod';
 import { commandSchema } from './commands';
+import { documentEditSchema, documentKindSchema, editResultSchema } from './document-edits';
+import { letterSchema, tailoredResumeSchema } from './application';
 import { directiveSchema } from './directives';
 import { letterLayoutSchema } from './letters';
 import { pageProblemSchema, pageSchema } from './job';
@@ -238,6 +240,33 @@ export const hostMethods = {
       held: z.record(z.string().max(40), z.string().max(2_000)),
     }),
     output: execResultSchema,
+  },
+  /** The latest version, with Your details' values and contact details as placeholders. */
+  'documents:forEdit': {
+    input: z.object({ applicationId: z.uuid(), kind: documentKindSchema }),
+    output: z.discriminatedUnion('ok', [
+      z.object({
+        ok: z.literal(true),
+        version: z.number().int(),
+        document: z.union([tailoredResumeSchema, letterSchema]),
+      }),
+      z.object({ ok: z.literal(false), reason: z.enum(['busy', 'no_document']) }),
+    ]),
+  },
+  /**
+   * Checks and keeps the edits a model planned on `baseVersion`. The same command run asking
+   * again for the same version (after a crash) gets the first result, never a second version.
+   */
+  'documents:applyEdits': {
+    input: z.object({
+      applicationId: z.uuid(),
+      kind: documentKindSchema,
+      baseVersion: z.number().int(),
+      edits: z.array(documentEditSchema).max(20),
+      instruction: z.string().max(5_000),
+      commandRunId: z.uuid(),
+    }),
+    output: editResultSchema,
   },
 };
 

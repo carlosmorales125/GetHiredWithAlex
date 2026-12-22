@@ -154,3 +154,38 @@ test('"approve them" right after typing approves what was typed', async ({ launc
   expect((await savedResume(page, id)).summary).toBe(typed);
   expect(models.chats.filter(isCommand)).toHaveLength(0);
 });
+
+test('"make the summary shorter" changes only the summary, through an edit run', async ({
+  launch,
+}) => {
+  const { page } = await launch({
+    ALEX_OLLAMA_URL: models.url,
+    ALEX_PRIVATE_PAGES: '1',
+    ALEX_VOICE_UI: '1',
+  });
+  const id = await reachReview(page);
+  const before = await savedResume(page, id);
+  const panel = await openPanel(page);
+  commandAnswers.push(
+    JSON.stringify({
+      command: {
+        name: 'edit_document',
+        args: { section: 'summary', instruction: 'make the summary shorter' },
+      },
+      confidence: 0.9,
+    }),
+  );
+  otherAnswers = [
+    JSON.stringify({
+      edits: [{ op: 'replace_text', path: { section: 'summary' }, text: 'Developer.' }],
+    }),
+  ];
+  await ask(panel, 'make the summary shorter');
+  await expect(panel.getByText(/^Done\. Alex changed: /)).toBeVisible();
+  await expect(page.getByRole('heading', { name: /^Alex changed: / })).toBeVisible();
+  const after = await savedResume(page, id);
+  expect(after).toEqual({ ...before, summary: 'Developer.' });
+  // The edit model read the request in tags of its own, and no value from Your details.
+  const edit = models.chats.find((chat) => JSON.stringify(chat.body).includes('<instruction>'));
+  expect(JSON.stringify(edit?.body)).toContain('make the summary shorter');
+});

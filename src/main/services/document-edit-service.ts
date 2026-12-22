@@ -19,15 +19,19 @@ import {
   type DocumentPath,
 } from '@shared/document-edits';
 import type { Job } from '@shared/job';
+import type { KnownValue } from '@shared/personal';
 import type { AlexDatabase } from '../db';
 import { documents } from '../db/schema';
 import { checkLetter } from '../harness/guards/letter';
-import { isNeverKept, removeForbidden } from '../harness/guards/private-details';
+import { hideForModel, isNeverKept, removeForbidden } from '../harness/guards/private-details';
 import { checkTailored } from '../harness/guards/tailored';
+import { statedFacts } from '../harness/voice/stated-facts';
 import type { ApplicationService } from './application-service';
 import type { RunService } from './run-service';
 
 export const CAUSE_MAX = 500;
+/** Requests remembered for asking again. Runs end long before this many follow. */
+const MAX_REQUESTED = 100;
 
 export type EditResult =
   | { ok: true; version: number; changes: DocumentChange[]; stated: DocumentPath[] }
@@ -41,6 +45,8 @@ export type UndoResult =
   | { ok: true; version: number; changes: DocumentChange[] }
   | { ok: false; reason: 'busy' | 'nothing' };
 
+type Doc = TailoredResume | Letter;
+
 interface Options {
   database: AlexDatabase | null;
   applications: ApplicationService;
@@ -53,9 +59,48 @@ interface Options {
   letterSamples: () => string[];
   /** Tells the interface that an application's documents changed. */
   onChange: (id: string) => void;
+  /** Values from Your details, which a model sees only as placeholders. */
+  known?: () => readonly KnownValue[];
 }
 
-type Doc = TailoredResume | Letter;
+/** A document as a model may see it: Your details' values and contact details as placeholders. */
+export type ForEdit =
+  { ok: true; version: number; document: Doc } | { ok: false; reason: 'busy' | 'no_document' };
+
+/** Edits a model planned on the version it read (`baseVersion`), for the person's request. */
+export interface RequestedEdits {
+  applicationId: string;
+  kind: DocumentKind;
+  baseVersion: number;
+  edits: DocumentEdit[];
+  /** What the person said, redacted: the version's cause, and what a stated change may claim. */
+  instruction: string;
+  /** The command run that asked: the same edits asked again (after a crash) save no second version. */
+  key: string;
+}
+
+/** Placeholders as a model writes them: `{{email.primary}}`, `{phone_1}`. */
+const PLACEHOLDERS = /\{{1,2}\s*([^{}\s]+)\s*\}{1,2}/g;
+const placeholdersIn = (text: string) => [...text.matchAll(PLACEHOLDERS)].map(([, key]) => key!);
+
+/** The text an edit's path names, or null where there is none. */
+function textAt(kind: DocumentKind, doc: Doc, path: DocumentPath): string | null {
+  if (kind === 'letter') {
+    const letter = doc as Letter;
+    if (path.item === -1) return letter.greeting;
+    if (path.item === -2) return letter.closing;
+    return path.item === undefined ? null : (letter.paragraphs[path.item] ?? null);
+  }
+  const resume = doc as TailoredResume;
+  if (path.section === 'summary') return resume.summary;
+  if (path.section === 'letter' || path.item === undefined || path.line === undefined) return null;
+  const entry = (resume[path.section] as unknown[])[path.item];
+  const lines =
+    entry && typeof entry === 'object' ? Object.values(entry).find(Array.isArray) : null;
+  const line: unknown = lines?.[path.line];
+  return typeof line === 'string' ? line : null;
+}
+
 const samePath = (one: DocumentPath, other: DocumentPath) =>
   one.section === other.section && one.item === other.item && one.line === other.line;
 const sameProblem = (one: ClaimProblem, other: ClaimProblem) =>
@@ -79,9 +124,22 @@ function keptCause(cause: string): string {
  * sources as Alex's own writing, kept as versions, and taken back with Undo.
  */
 export class DocumentEditService {
+  /** What each request's edits did, by request and version: a request asking again acts once. */
+  private readonly requested = new Map<string, EditResult>();
+
   constructor(private readonly options: Options) {}
 
-  edit(id: string, kind: DocumentKind, edits: DocumentEdit[], cause: string): EditResult {
+  /**
+   * `instruction` is what the person said, redacted (the cause, unless given apart): a change
+   * marked `userStated` may claim only what it says.
+   */
+  edit(
+    id: string,
+    kind: DocumentKind,
+    edits: DocumentEdit[],
+    cause: string,
+    instruction: string = cause,
+  ): EditResult {
     if (!this.editable(id)) return { ok: false, reason: 'busy' };
     const latest = this.latest(id, kind);
     if (!latest) return { ok: false, reason: 'no_document' };
@@ -107,10 +165,71 @@ export class DocumentEditService {
       ({ path, after: text }) => text !== null && !applied.stated.some((s) => samePath(s, path)),
     );
     if (fresh.length > 0 && unstated) return { ok: false, reason: 'untrue', problems: fresh };
+    // Marked as the person's own: every new claim must be in their words, whatever a model said.
+    const notSaid = statedFacts(instruction, fresh, [context.language]).unstated;
+    if (notSaid.length > 0) return { ok: false, reason: 'untrue', problems: notSaid };
 
     const version = this.insert(id, kind, applied.doc, after, keptCause(cause));
     this.changed(id);
     return { ok: true, version, changes, stated: applied.stated };
+  }
+
+  /** The latest version of a document, as a model may read it (rule 4g), and its number. */
+  forModel(id: string, kind: DocumentKind): ForEdit {
+    if (!this.editable(id)) return { ok: false, reason: 'busy' };
+    const latest = this.latest(id, kind);
+    if (!latest) return { ok: false, reason: 'no_document' };
+    const { value } = hideForModel(latest.content, this.options.known?.() ?? []);
+    return { ok: true, version: latest.version, document: value };
+  }
+
+  /**
+   * Applies what a model planned on the version it read. Placeholders come back as their values
+   * only where that version held them, so a value the model saw only as a placeholder never lands
+   * in a new place. When the document changed since, the edits go on the latest version if their
+   * parts are still there; otherwise Alex is busy. Asked again for the same request and version
+   * (a run going on after a crash), it gives the first result and saves nothing more.
+   */
+  applyRequested(request: RequestedEdits): EditResult {
+    const { applicationId: id, kind, baseVersion, edits, instruction, key } = request;
+    const done = `${key}:${kind}:${baseVersion}`;
+    const kept = this.requested.get(done);
+    if (kept) return kept;
+    const rows = this.options.applications.documents(id).filter((one) => one.kind === kind);
+    const base = rows.find((one) => one.version === baseVersion);
+    const latest = rows.at(-1);
+    if (!base || !latest) return { ok: false, reason: rows.length === 0 ? 'no_document' : 'busy' };
+    const { value: seen, restore } = hideForModel(base.content, this.options.known?.() ?? []);
+    const restored: DocumentEdit[] = [];
+    for (const edit of edits) {
+      if (edit.op !== 'replace_text' && edit.op !== 'rewrite_bullet') {
+        restored.push(edit);
+        continue;
+      }
+      const there = new Set(placeholdersIn(textAt(kind, seen, edit.path) ?? ''));
+      const added = [...edit.text.matchAll(PLACEHOLDERS)].filter(([, name]) => !there.has(name!));
+      if (added.length > 0) {
+        return {
+          ok: false,
+          reason: 'untrue',
+          problems: added.map(([text]) => ({ kind: 'placeholder' as const, text })),
+        };
+      }
+      restored.push({ ...edit, text: restore(edit.text) });
+    }
+    if (latest.version !== baseVersion && !applyEdits(kind, latest.content, restored).ok) {
+      return { ok: false, reason: 'busy' };
+    }
+    const result = this.edit(id, kind, restored, instruction, instruction);
+    if (result.ok) {
+      this.requested.set(done, result);
+      while (this.requested.size > MAX_REQUESTED) {
+        const oldest = this.requested.keys().next().value;
+        if (oldest === undefined) break;
+        this.requested.delete(oldest);
+      }
+    }
+    return result;
   }
 
   undo(id: string, kind: DocumentKind): UndoResult {

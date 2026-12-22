@@ -161,7 +161,8 @@
       "busy": "Alex não pode mudar os documentos agora. Tente de novo em um instante.",
       "bad_edit": "Essa parte não existe, então nada mudou. Confira o número e tente de novo.",
       "untrue": "Essa mudança diria algo que seu currículo não comprova, então o Alex não a fez.",
-      "no_change": "Isso deixaria o documento como está, então nada mudou."
+      "no_change": "Isso deixaria o documento como está, então nada mudou.",
+      "notDone": "O Alex não conseguiu fazer essa mudança, então nada mudou. Tente dizer de outro jeito."
     },
     "undone": "Desfeito. O texto anterior voltou.",
     "redone": "Refeito. A mudança voltou.",

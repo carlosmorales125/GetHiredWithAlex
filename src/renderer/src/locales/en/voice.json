@@ -161,7 +161,8 @@
       "busy": "Alex can't change the documents right now. Try again in a moment.",
       "bad_edit": "That part isn't there, so nothing changed. Check the number and try again.",
       "untrue": "That change would say something your resume doesn't back up, so Alex didn't make it.",
-      "no_change": "That would leave the document as it is, so nothing changed."
+      "no_change": "That would leave the document as it is, so nothing changed.",
+      "notDone": "Alex couldn't work out that change, so nothing changed. Try saying it another way."
     },
     "undone": "Undone. The earlier text is back.",
     "redone": "Redone. The change is back.",

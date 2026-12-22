@@ -53,7 +53,9 @@ import { ModelService } from './services/model-service';
 import { OpenRouterService } from './services/openrouter-service';
 import { PageReader } from './jobs/page-reader';
 import { ApplyService } from './services/apply-service';
-import { DocumentEditService } from './services/document-edit-service';
+import { DocumentEditService, type RequestedEdits } from './services/document-edit-service';
+import { EditRunService } from './services/edit-run-service';
+import type { DocumentKind } from '@shared/document-edits';
 import { ApplicationService } from './services/application-service';
 import { ResumeService } from './services/resume-service';
 import type { Settings } from '@shared/settings';
@@ -212,6 +214,8 @@ async function start(environment: Environment): Promise<void> {
   let commands: CommandService | undefined;
   // eslint-disable-next-line prefer-const -- set below, once the command service exists.
   let voiceSession: VoiceSession | undefined;
+  // eslint-disable-next-line prefer-const -- set below, once the document services exist.
+  let editRuns: EditRunService | undefined;
   const hostServices = {
     'page:read': ({ url }: { url: string }) => pageReader.read(url),
     'page:cancel': () => pageReader.cancel(),
@@ -222,6 +226,11 @@ async function start(environment: Environment): Promise<void> {
     'external:open': ({ url }: { url: string }) => system.openExternal(url),
     // Held values are used only there, at the moment of use, and never kept or logged.
     'command:execute': commandExecuteHandler(() => commands),
+    // Only for the document an edit run was started for; checked and kept by the edit service.
+    'documents:forEdit': (input: { applicationId: string; kind: DocumentKind }) =>
+      editRuns?.forEdit(input) ?? { ok: false as const, reason: 'busy' as const },
+    'documents:applyEdits': (input: Omit<RequestedEdits, 'key'> & { commandRunId: string }) =>
+      editRuns?.applyEdits(input) ?? { ok: false as const, reason: 'busy' as const },
   };
   const worker = new WorkerHost({
     spawn: () =>
@@ -305,6 +314,7 @@ async function start(environment: Environment): Promise<void> {
       jobs.runsChanged();
       applications.runsChanged();
       apply.runsChanged();
+      editRuns?.runsChanged();
       queue?.runsChanged();
       sendQueue();
     },
@@ -482,7 +492,19 @@ async function start(environment: Environment): Promise<void> {
     resumes: () => resumes.forRun(),
     letterSamples: () => letters.forApplication().letterSamples,
     onChange: (id) => send('documents:changed', { id }),
+    known: () => knownValues(personal.list()),
   });
+  // Requests such as "make the summary shorter": a run each, in the applications' lane.
+  editRuns = new EditRunService({
+    runs,
+    documents: documentEdits,
+    versions: (id) => applications.documents(id),
+    lastEdited,
+    language: () => appearance().language,
+    next,
+    onEnded: (commandRunId, reply, versionId) => commands?.followUp(commandRunId, reply, versionId),
+  });
+
   const apply: ApplyService = new ApplyService({
     database,
     runs,
@@ -570,7 +592,8 @@ async function start(environment: Environment): Promise<void> {
     jobs,
     applications,
     apply,
-    before: [() => resumes.startNext(), () => letters.startNext()],
+    // An edit by request first: the person waits for it at the review.
+    before: [() => editRuns?.startNext(), () => resumes.startNext(), () => letters.startNext()],
     writingNoticeRead: async () => {
       const notice = providerNoticeOf(await models.overview(), settings.get(), [
         'resume',
@@ -671,6 +694,7 @@ async function start(environment: Environment): Promise<void> {
       flush: (id) => reviewFlush.request(id),
       showChanges: (id) => send('review:showChanges', { applicationId: id }),
       exportFiles: (id) => applications.exportFiles(id),
+      startEdit: (edit) => editRuns?.request(edit) ?? false,
     },
     words: (key) => i18n.getFixedT(voiceLanguage(), 'voice')(key as never),
   });

@@ -592,6 +592,53 @@ describe('the command service', () => {
     expect(service.keep()).toEqual([]);
   });
 
+  describe('work that ends after the command (an edit run)', () => {
+    const EDIT = { name: 'edit_document', args: { instruction: 'make the summary shorter' } };
+    const working = (runId: string) =>
+      hear('harness:done', {
+        runId,
+        result: { reply: { key: 'reply.working', params: {} }, result: 'done', command: EDIT },
+      });
+    const edited = { key: 'reply.edited', params: { changes: '[]' } };
+
+    it('puts the follow-up in place of "Working on it", and says it aloud for a spoken request', async () => {
+      const spoken: unknown[] = [];
+      service.onVoiceReply((said) => spoken.push(said));
+      const { runId } = await service.sendVoice('make the summary shorter', 'local', null);
+      working(runId);
+      expect(service.history()[0]).toMatchObject({ reply: { key: 'reply.working' } });
+      service.followUp(runId, edited, 'version-2');
+      expect(service.history()[0]).toMatchObject({ status: 'done', result: 'done', reply: edited });
+      expect(spoken).toEqual([{ key: 'reply.working', params: {} }, edited]);
+    });
+
+    it('shows a failed edit as failed, and speaks nothing for a typed request', async () => {
+      const spoken: unknown[] = [];
+      service.onVoiceReply((said) => spoken.push(said));
+      const { runId } = await service.send('make the summary shorter');
+      working(runId);
+      service.followUp(runId, { key: 'reply.edit.untrue', params: {} });
+      expect(service.history()[0]).toMatchObject({
+        result: 'failed',
+        reply: { key: 'reply.edit.untrue' },
+      });
+      expect(spoken).toEqual([]);
+    });
+
+    it('ends the command with the follow-up when the edit ended first', async () => {
+      const { runId } = await service.send('make the summary shorter');
+      service.followUp(runId, edited, 'version-2');
+      working(runId);
+      expect(service.history()[0]).toMatchObject({ result: 'done', reply: edited });
+      expect(logged).toEqual([expect.objectContaining({ documentVersionId: 'version-2' })]);
+    });
+
+    it('ignores a follow-up for a request it never had', () => {
+      service.followUp('99999999-9999-4999-8999-999999999999', edited);
+      expect(service.history()).toEqual([]);
+    });
+  });
+
   it('keeps the runs that are not over from a prune', async () => {
     const waiting = (await service.send('approve')).runId;
     hear('harness:interrupt', {

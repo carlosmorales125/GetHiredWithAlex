@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import type { Letter, TailoredResume } from './application';
+import { claimSchema, type Letter, type TailoredResume } from './application';
 import { SECTIONS, type SectionName } from './resume';
 
 /** The parts of a resume that edits can name: its sections and the summary. */
@@ -71,6 +71,32 @@ export const documentEditSchema = z.discriminatedUnion('op', [
   }),
 ]);
 export type DocumentEdit = z.infer<typeof documentEditSchema>;
+
+export const documentKindSchema = z.enum(['resume', 'letter']);
+export const documentPartSchema = z.enum([...RESUME_PARTS, ...LETTER_PARTS]);
+export const documentChangesSchema = z.array(
+  z.object({
+    path: documentPathSchema,
+    change: z.enum(['changed', 'added', 'removed', 'moved']),
+    before: z.string().nullable(),
+    after: z.string().nullable(),
+  }),
+);
+
+/** What an edit did: a new version, or why there is none. */
+export const editResultSchema = z.discriminatedUnion('ok', [
+  z.object({
+    ok: z.literal(true),
+    version: z.number(),
+    changes: documentChangesSchema,
+    stated: z.array(documentPathSchema),
+  }),
+  z.object({
+    ok: z.literal(false),
+    reason: z.enum(['busy', 'no_document', 'bad_edit', 'untrue', 'no_change']),
+    problems: z.array(claimSchema).optional(),
+  }),
+]);
 
 export type DocumentKind = 'resume' | 'letter';
 export type EditResult<D> =

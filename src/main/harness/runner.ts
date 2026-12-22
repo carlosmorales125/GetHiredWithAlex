@@ -10,6 +10,7 @@ import { buildHello } from './graphs/hello';
 import { buildImportResume } from './graphs/import-resume';
 import { buildApply } from './graphs/apply';
 import { buildDraftAnswer } from './graphs/draft-answer';
+import { buildEditDocument } from './graphs/edit-document';
 import { buildLetterStyles } from './graphs/letter-styles';
 import { buildProbe } from './graphs/probe';
 
@@ -31,6 +32,7 @@ interface Options {
   hold?: GraphContext['hold'];
   heldValues?: GraphContext['heldValues'];
   executeCommand?: GraphContext['executeCommand'];
+  documents?: GraphContext['documents'];
   /**
    * Takes the parts of a new run's input that must stay in memory, never saved, and gives back
    * what may be. The command lane keeps the request's text and Your details' values this way.
@@ -183,6 +185,7 @@ export class Runner {
       ...(this.options.hold ? { hold: this.options.hold } : {}),
       ...(this.options.heldValues ? { heldValues: this.options.heldValues } : {}),
       ...(this.options.executeCommand ? { executeCommand: this.options.executeCommand } : {}),
+      ...(this.options.documents ? { documents: this.options.documents } : {}),
       retry: {
         maxAttempts: 3,
         initialInterval: this.options.retryDelayMs ?? 4_000,
@@ -208,6 +211,8 @@ export class Runner {
         return buildApply(context).compile({ checkpointer });
       case 'command':
         return buildCommand(context).compile({ checkpointer });
+      case 'edit_document':
+        return buildEditDocument(context).compile({ checkpointer });
     }
   }
 }

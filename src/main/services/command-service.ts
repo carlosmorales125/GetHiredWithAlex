@@ -80,6 +80,8 @@ interface Run {
   confirmed: Command | null;
   /** What main did for the run: a run asking again (a resume) gets it, never a second action. */
   done: { command: Command; result: Promise<ExecResult> } | null;
+  /** The reply of work the command started (an edit run), when it ended before the command did. */
+  followUp: { reply: Reply; documentVersionId: string | null } | null;
 }
 
 /**
@@ -176,6 +178,7 @@ export class CommandService {
       readBackCommand: null,
       confirmed: null,
       done: null,
+      followUp: null,
     });
     this.show(entry);
     try {
@@ -294,6 +297,24 @@ export class CommandService {
     }
   }
 
+  /**
+   * The reply of work a command started and that ended later, such as an edit run ("make the
+   * summary shorter"): it takes the place of "Working on it" in the command's history entry and is
+   * said aloud like any reply to a spoken request.
+   */
+  followUp(runId: string, said: Reply, documentVersionId: string | null = null): void {
+    const run = this.runs.get(runId);
+    if (run) {
+      // The command itself hasn't ended yet: it ends with this reply.
+      run.followUp = { reply: said, documentVersionId };
+      return;
+    }
+    const entry = this.entries.find((one) => one.runId === runId);
+    if (!entry) return;
+    this.update(runId, { reply: said, result: resultOf(said) });
+    if (entry.inputKind === 'voice') this.speak(said);
+  }
+
   /** A restarted worker lost the run it was on: it goes on from its checkpoint. */
   async workerStarted(): Promise<void> {
     for (const { entry } of [...this.runs.values()]) {
@@ -348,14 +369,21 @@ export class CommandService {
   /** The run is over: logged (redacted), shown, and its progress and held values deleted. */
   private end(
     runId: string,
-    { result, reply: said }: { result: CommandEntry['result']; reply: Reply },
+    ended: { result: CommandEntry['result']; reply: Reply },
     command: Command | null,
-    documentVersionId: string | null = null,
+    versionId: string | null = null,
   ): void {
+    let { result, reply: said } = ended;
+    let documentVersionId = versionId;
     const run = this.runs.get(runId);
     if (!run) return;
     this.runs.delete(runId);
     this.options.executor.forget(runId);
+    if (run.followUp && result === 'done') {
+      said = run.followUp.reply;
+      result = resultOf(said);
+      documentVersionId = run.followUp.documentVersionId;
+    }
     this.options.call('harness:remove', { runId }).catch(() => {});
     const { entry, spoken } = run;
     // Speech that wasn't meant for Alex leaves nothing: no log row, no history, no reply.
@@ -410,6 +438,10 @@ export class CommandService {
     this.options.onChange(this.history());
   }
 }
+
+/** How work that ended later went, by its reply. */
+const resultOf = (said: Reply): CommandEntry['result'] =>
+  said.key === 'reply.edited' ? 'done' : 'failed';
 
 /** Null when neither cost anything (or is known). */
 function addCosts(a: number | null, b: number | null): number | null {

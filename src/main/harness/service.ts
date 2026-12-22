@@ -27,6 +27,8 @@ export function createHarness(options: {
     command: Command,
     held: Record<string, string>,
   ) => Promise<ExecResult>;
+  /** Main's documents, for the edit run (`documents:forEdit`, `documents:applyEdits`). */
+  documents?: GraphContext['documents'];
   emit: (event: HarnessEvent) => void;
 }): {
   handlers: Handlers<typeof harnessMethods>;
@@ -114,6 +116,8 @@ export function createHarness(options: {
   const main = lane({
     ...(options.openJob ? { openJob: options.openJob } : {}),
     ...(options.browser ? { browser: options.browser } : {}),
+    // Edits by request call models for an application's documents: this lane only (rule 4k).
+    ...(options.documents ? { documents: options.documents } : {}),
     takeDirectives,
   });
   // Commands: one at a time, beside the application lane. A command makes no browser fill or

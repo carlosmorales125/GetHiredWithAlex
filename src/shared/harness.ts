@@ -20,6 +20,7 @@ import { LANGUAGE_CODES, PSEUDO_RTL } from './languages';
 import { letterStyleSchema, MAX_LETTERS } from './letters';
 import { commandContextSchema } from './command-context';
 import { commandResultSchema, commandSchema } from './commands';
+import { documentKindSchema, documentPartSchema, editResultSchema } from './document-edits';
 import { taskSchema } from './models';
 import { knownValueSchema } from './personal';
 import { replySchema } from './replies';
@@ -234,6 +235,32 @@ export const graphContracts = {
       documentVersionId: z.string().nullable().optional(),
     }),
   },
+  /**
+   * A person's request to change a tailored document in their own words ("make the summary
+   * shorter"): a model plans edits, main checks and keeps them. Runs in the applications' lane
+   * (rule 4k), in a run of its own.
+   */
+  edit_document: {
+    input: z.strictObject({
+      applicationId: z.uuid(),
+      kind: documentKindSchema,
+      /** The part the request names or the review has focused, if any. */
+      section: documentPartSchema.nullable(),
+      /** What the person said, redacted: values from Your details are placeholders. */
+      instruction: z
+        .string()
+        .trim()
+        .min(1)
+        .max(MAX_REQUEST_LENGTH * 4),
+      /** The app's language, the request's. */
+      language: z.string().min(2).max(20),
+      /** The command run that asked. */
+      commandRunId: z.uuid(),
+    }),
+    question: z.never(),
+    answer: z.never(),
+    result: z.object({ result: editResultSchema.nullable().default(null) }),
+  },
 };
 export type GraphName = keyof typeof graphContracts;
 export const graphNameSchema = z.enum([
@@ -245,6 +272,7 @@ export const graphNameSchema = z.enum([
   'draft_answer',
   'apply',
   'command',
+  'edit_document',
 ]);
 
 export const runIdSchema = z.uuid();

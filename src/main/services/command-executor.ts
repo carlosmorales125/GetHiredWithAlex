@@ -27,6 +27,7 @@ import {
   type LastEditedDocument,
 } from '../harness/voice/resolve-document';
 import type { DocumentEditService } from './document-edit-service';
+import type { EditRequest } from './edit-run-service';
 import type { AnswerDetails } from './interrupt-service';
 
 /**
@@ -66,12 +67,14 @@ export const EXECUTOR_REPLY_KEYS = [
   'reply.notYet',
   'reply.again',
   'reply.failed',
+  'reply.noModel',
   // Documents.
   'reply.edited',
   'reply.edit.busy',
   'reply.edit.bad_edit',
   'reply.edit.untrue',
   'reply.edit.no_change',
+  'reply.edit.notDone',
   'reply.notReady.documents',
   'reply.undone',
   'reply.redone',
@@ -181,6 +184,11 @@ export interface CommandExecutorOptions {
     showChanges: (applicationId: string) => void;
     /** Writes the approved documents' files again. True when they were written. */
     exportFiles: (applicationId: string) => Promise<boolean>;
+    /**
+     * Starts an edit run for a request in the person's own words; its reply follows when it ends.
+     * False while that application already has one.
+     */
+    startEdit: (edit: EditRequest) => boolean;
   };
   /** A text in the `voice` namespace, in the app's language: the wishes Alex writes with. */
   words: (key: string) => string;
@@ -209,7 +217,7 @@ export class CommandExecutor {
   execute(runId: string, command: Command, input: ExecutionInput): Promise<ExecResult> {
     const kept = this.results.get(runId);
     if (kept) return kept;
-    const result = this.act(command, input).catch(
+    const result = this.act(runId, command, input).catch(
       // The error's message may hold what the person typed: only the outcome is told.
       () => ended('failed', 'reply.failed'),
     );
@@ -228,6 +236,7 @@ export class CommandExecutor {
   }
 
   private async act(
+    runId: string,
     command: Command,
     { context, held, request }: ExecutionInput,
   ): Promise<ExecResult> {
@@ -291,15 +300,15 @@ export class CommandExecutor {
         return this.showChanges(context);
       case 'export_documents':
         return this.exportDocuments(context);
+      case 'edit_document':
+        return this.afterFlush(context, () => this.startEdit(runId, command, context, request));
       case 'approve_documents':
       case 'regenerate_section':
       case 'change_tone':
       case 'change_length':
       case 'switch_letter_style':
         return this.atReview(command, context);
-      // Free-form edits and reading aloud (V3), the browser (V4) and saving what was said come
-      // later.
-      case 'edit_document':
+      // Reading aloud (V3), the browser (V4) and saving what was said come later.
       case 'read_aloud':
       case 'fill_field':
       case 'change_answer':
@@ -442,6 +451,37 @@ export class CommandExecutor {
     }
     documents.lastEdited.set(applicationId, kind, section);
     return ended('done', undo ? 'reply.undone' : 'reply.redone');
+  }
+
+  /**
+   * A change in the person's own words ("make the summary shorter"): a model plans it in an edit
+   * run of the applications' lane, so the reply now only says Alex is on it; the run's own reply
+   * follows. The request is the person's words, redacted: what a change may state comes from it.
+   */
+  private startEdit(
+    runId: string,
+    command: Extract<Command, { name: 'edit_document' }>,
+    context: CommandContext,
+    request: string,
+  ): ExecResult {
+    const { applicationId } = context;
+    if (applicationId === null) return ended('clarified', 'reply.clarify.application');
+    const resolved = resolveDocument({
+      command,
+      context,
+      lastEdited: this.options.documents.lastEdited.get(applicationId),
+    });
+    if (!resolved.ok) return { result: 'clarified', reply: resolved.reply };
+    if (!this.latest(applicationId, resolved.kind))
+      return ended('failed', 'reply.notReady.documents');
+    const started = this.options.documents.startEdit({
+      applicationId,
+      kind: resolved.kind,
+      section: resolved.section,
+      instruction: request,
+      commandRunId: runId,
+    });
+    return started ? ended('done', 'reply.working') : ended('failed', 'reply.edit.busy');
   }
 
   private showChanges(context: CommandContext): ExecResult {

@@ -161,7 +161,8 @@
       "busy": "Alex chưa thể thay đổi tài liệu lúc này. Hãy thử lại sau giây lát.",
       "bad_edit": "Không có phần đó nên chưa có gì thay đổi. Hãy kiểm tra số thứ tự rồi thử lại.",
       "untrue": "Thay đổi đó sẽ nêu điều mà CV của bạn không chứng minh được, nên Alex không thực hiện.",
-      "no_change": "Như vậy tài liệu vẫn giữ nguyên, nên chưa có gì thay đổi."
+      "no_change": "Như vậy tài liệu vẫn giữ nguyên, nên chưa có gì thay đổi.",
+      "notDone": "Alex không thực hiện được thay đổi đó nên chưa có gì thay đổi. Hãy thử nói theo cách khác."
     },
     "undone": "Đã hoàn tác. Văn bản trước đó đã trở lại.",
     "redone": "Đã làm lại. Thay đổi đã trở lại.",

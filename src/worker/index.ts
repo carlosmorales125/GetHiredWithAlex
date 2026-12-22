@@ -77,6 +77,11 @@ function serve(endpoint: Endpoint): void {
       // Held values travel to main only here, never into a saved run.
       executeCommand: (runId, command, held) =>
         main.call('command:execute', { runId, command, held }, { timeoutMs: 60_000 }),
+      documents: {
+        forEdit: (input) => main.call('documents:forEdit', input, { timeoutMs: 30_000 }),
+        // Checking and saving takes main a moment; the files are written after it answers.
+        applyEdits: (input) => main.call('documents:applyEdits', input, { timeoutMs: 60_000 }),
+      },
       emit: ({ type, payload }) => main.emit(type, payload),
     });
   // Calls wait for the harness rather than fail.

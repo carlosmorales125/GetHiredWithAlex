@@ -122,6 +122,7 @@ beforeEach(() => {
     resumes: () => [base],
     letterSamples: () => [],
     onChange: (changedId) => changed.push(changedId),
+    known: () => [{ key: 'name.full', value: 'Maya Okafor' }],
   });
 });
 afterEach(() => {
@@ -175,10 +176,40 @@ describe('editing', () => {
       id,
       'resume',
       [{ ...say('Nurse. Director of nursing at Zorblax Industries.'), userStated: true }],
-      'c',
+      'Add that I was director of nursing at Zorblax Industries',
     );
     expect(result).toMatchObject({ ok: true, version: 2 });
     expect(rows('resume').at(-1)!.problems.length).toBeGreaterThan(0);
+  });
+
+  it('takes a stated change only when the person said what it claims (Review Focus 3)', () => {
+    const impressive = service.edit(
+      id,
+      'resume',
+      [{ ...say('Nurse who grew patient throughput 40% on night shifts.'), userStated: true }],
+      'make it sound impressive',
+    );
+    expect(impressive).toMatchObject({ ok: false, reason: 'untrue' });
+    expect(rows('resume')).toHaveLength(1);
+
+    const five = service.edit(
+      id,
+      'resume',
+      [{ ...say('Nurse with ten years on night shifts who led a team of 5.'), userStated: true }],
+      'Add that I led a team of five',
+    );
+    expect(five).toMatchObject({ ok: true, stated: [{ section: 'summary' }] });
+  });
+
+  it("reads the person's words from the instruction when it is given apart from the cause", () => {
+    const edit = [{ ...say('Nurse who led a team of 5.'), userStated: true }];
+    expect(service.edit(id, 'resume', edit, 'a cause', 'make it sound good')).toMatchObject({
+      ok: false,
+      reason: 'untrue',
+    });
+    expect(service.edit(id, 'resume', edit, 'a cause', 'say I led a team of five')).toMatchObject({
+      ok: true,
+    });
   });
 
   it('does not let a stated edit carry another change that is not true', () => {
@@ -331,14 +362,14 @@ describe('undo and redo', () => {
       id,
       'resume',
       [{ ...say('Nurse. Director of nursing at Zorblax Industries.'), userStated: true }],
-      'user said so',
+      'user said so: director of nursing at Zorblax Industries',
     );
     const saved = rows('resume').at(-1)!;
     expect(saved.problems.length).toBeGreaterThan(0);
     service.undo(id, 'resume');
     service.redo(id, 'resume');
     const back = rows('resume').at(-1)!;
-    expect(back.cause).toBe('user said so');
+    expect(back.cause).toBe('user said so: director of nursing at Zorblax Industries');
     expect(back.problems).toStrictEqual(saved.problems);
   });
 
@@ -462,5 +493,84 @@ describe('undo and redo', () => {
   it('keeps the two documents apart', () => {
     service.edit(id, 'resume', [say('Nurse who works nights.')], 'c');
     expect(service.undo(id, 'letter')).toEqual({ ok: false, reason: 'nothing' });
+  });
+});
+
+describe('edits a model planned', () => {
+  const signed: Letter = { ...letter, closing: 'Sincerely, Maya Okafor' };
+  const closing = (text: string) => ({
+    op: 'replace_text' as const,
+    path: { section: 'letter' as const, item: -2 },
+    text,
+  });
+  const paragraph = (text: string) => ({
+    op: 'replace_text' as const,
+    path: { section: 'letter' as const, item: 0 },
+    text,
+  });
+  const request = (edits: unknown[], more: Partial<{ baseVersion: number; key: string }> = {}) => ({
+    applicationId: id,
+    kind: 'letter' as const,
+    baseVersion: 2,
+    edits: edits as never,
+    instruction: 'make it warmer',
+    key: 'run-1',
+    ...more,
+  });
+  beforeEach(() => insert('letter', 2, 'you', signed));
+  const latestLetter = () => rows('letter').at(-1)!.content as Letter;
+
+  it('shows the model placeholders, never the values in Your details', () => {
+    const seen = service.forModel(id, 'letter');
+    expect(seen).toMatchObject({ ok: true, version: 2 });
+    expect(JSON.stringify(seen)).not.toContain('Maya Okafor');
+    expect(JSON.stringify(seen)).toContain('{{name.full}}');
+  });
+
+  it('puts values back only where the version the model read had them', () => {
+    const kept = service.applyRequested(request([closing('Warm regards, {{name.full}}')]));
+    expect(kept).toMatchObject({ ok: true, version: 3 });
+    expect(latestLetter().closing).toBe('Warm regards, Maya Okafor');
+    expect(rows('letter').at(-1)!.cause).toBe('make it warmer');
+
+    const moved = service.applyRequested(
+      request([paragraph('I am {{name.full}} and I care for patients.')], {
+        baseVersion: 3,
+        key: 'run-2',
+      }),
+    );
+    expect(moved).toMatchObject({
+      ok: false,
+      reason: 'untrue',
+      problems: [{ kind: 'placeholder', text: '{{name.full}}' }],
+    });
+    expect(JSON.stringify(rows('letter'))).not.toContain('I am Maya');
+  });
+
+  it('acts once for the same request and version, as after a crash', () => {
+    const edits = [paragraph('I look after patients through the night.')];
+    const first = service.applyRequested(request(edits));
+    const again = service.applyRequested(request(edits));
+    expect(again).toEqual(first);
+    expect(rows('letter')).toHaveLength(3);
+  });
+
+  it('goes on the latest version when the parts are still there, else is busy', () => {
+    insert('letter', 3, 'you', { ...signed, paragraphs: ['Typed by the person.'] });
+    const there = service.applyRequested(request([paragraph('I look after patients at night.')]));
+    expect(there).toMatchObject({ ok: true, version: 4 });
+    expect(latestLetter().paragraphs).toEqual(['I look after patients at night.']);
+
+    const gone = service.applyRequested(
+      request([{ op: 'remove', path: { section: 'letter', item: 1 } }], { key: 'run-2' }),
+    );
+    expect(gone).toEqual({ ok: false, reason: 'busy' });
+  });
+
+  it('is busy when the version the model read was taken back', () => {
+    expect(service.applyRequested(request([paragraph('Hi.')], { baseVersion: 7 }))).toEqual({
+      ok: false,
+      reason: 'busy',
+    });
   });
 });

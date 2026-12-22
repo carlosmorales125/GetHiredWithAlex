@@ -26,7 +26,7 @@ const SCRIPT_CHANGE =
   /(\p{Script=Latin}(?=[\p{L}\p{M}](?<!\p{Script=Latin}))|[\p{L}\p{M}](?<!\p{Script=Latin})(?=\p{Script=Latin}))/gu;
 const NOT_LATIN = /[\p{L}\p{M}](?<![\p{Script=Latin}\p{Script=Inherited}])/u;
 const LATIN_WORD = /\p{Script=Latin}[\p{Script=Latin}\p{M}\p{N}'’&+#.-]*/gu;
-const NUMBER = /\p{Nd}+(?:[.,]\p{Nd}+)*/gu;
+export const NUMBER = /\p{Nd}+(?:[.,]\p{Nd}+)*/gu;
 const WORD = /[\p{L}\p{M}][\p{L}\p{M}\p{N}'’&+#.-]*/gu;
 /** Words that join the parts of a name, as in "University of Georgia". */
 const JOINER = /^(?:of|and|&|for|de|del|da|do|du|la|le|der|von|van)$/iu;
@@ -90,7 +90,8 @@ const CAPITAL_NOUNS = /^(?:de|lb)(?:-|$)/i;
 /** Only these lead to an employer often enough: "mit", "für" or "von" come before any noun. */
 const BEFORE_NAMES = new Set(['bei', 'beim']);
 
-const digitsOf = (number: string) =>
+/** A number's digits in Western digits, without separators: "१,२" and "1.2" are both "12". */
+export const digitsOf = (number: string) =>
   number
     .replace(/\p{Nd}/gu, (digit) => {
       const code = digit.codePointAt(0)!;

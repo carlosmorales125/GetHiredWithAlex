@@ -109,6 +109,8 @@ beforeEach(async () => {
       'power:keepAwake': () => {},
       'external:open': () => {},
       'command:execute': () => ({ result: 'not_yet' }),
+      'documents:forEdit': () => ({ ok: false, reason: 'busy' }),
+      'documents:applyEdits': () => ({ ok: false, reason: 'busy' }),
     },
     secrets: () => ({ openRouterKey: 'k', localServerKey: null, databaseKey: null }),
     backoffMs: [100, 1000],

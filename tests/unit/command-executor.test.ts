@@ -168,6 +168,7 @@ function setup(more: Partial<CommandExecutorOptions> = {}) {
     exportFiles: vi.fn<CommandExecutorOptions['documents']['exportFiles']>(() =>
       Promise.resolve(true),
     ),
+    startEdit: vi.fn<CommandExecutorOptions['documents']['startEdit']>(() => true),
   };
   const lastEdited = new LastEdited();
   const versions: DocumentVersion[] = [version('resume', RESUME), version('letter', LETTER)];
@@ -198,6 +199,7 @@ function setup(more: Partial<CommandExecutorOptions> = {}) {
       flush: fakes.flush,
       showChanges: fakes.showChanges,
       exportFiles: fakes.exportFiles,
+      startEdit: fakes.startEdit,
     },
     words: (key) => `[${key}]`,
     ...more,
@@ -565,7 +567,6 @@ describe('the command executor', () => {
   it('runs nothing for commands that come later', async () => {
     const { run, fakes } = setup();
     for (const command of [
-      { name: 'edit_document', args: { instruction: 'shorter' } },
       { name: 'read_aloud', args: {} },
       { name: 'where_is_submit', args: {} },
       { name: 'next_page', args: {} },
@@ -574,6 +575,60 @@ describe('the command executor', () => {
     }
     expect(fakes.open).not.toHaveBeenCalled();
     expect(fakes.answer).not.toHaveBeenCalled();
+  });
+
+  describe("edits in the person's own words", () => {
+    const shorter: Command = {
+      name: 'edit_document',
+      args: { section: 'summary', instruction: 'make the summary shorter' },
+    };
+
+    it('starts an edit run with the request as said, after the review saved its typing', async () => {
+      const { executor, fakes } = setup();
+      const order: string[] = [];
+      fakes.flush.mockImplementation(() => {
+        order.push('flush');
+        return Promise.resolve(true);
+      });
+      fakes.startEdit.mockImplementation(() => {
+        order.push('start');
+        return true;
+      });
+      const done = await executor.execute(RUN, shorter, {
+        context: contextOf({ hasDocuments: true }),
+        held: {},
+        request: 'Alex, make the summary shorter',
+      });
+      expect(done).toEqual({ result: 'done', reply: { key: 'reply.working', params: {} } });
+      expect(order).toEqual(['flush', 'start']);
+      expect(fakes.startEdit).toHaveBeenCalledWith({
+        applicationId: APP,
+        kind: 'resume',
+        section: 'summary',
+        // The person's words, never the model's reading of them.
+        instruction: 'Alex, make the summary shorter',
+        commandRunId: RUN,
+      });
+      expect(fakes.edit).not.toHaveBeenCalled();
+    });
+
+    it('asks which document when it could be either, and starts nothing', async () => {
+      const { run, fakes } = setup();
+      const done = await run({ name: 'edit_document', args: { instruction: 'make it shorter' } });
+      expect(done.reply?.key).toBe('reply.clarify.document');
+      expect(fakes.startEdit).not.toHaveBeenCalled();
+    });
+
+    it('says when the review could not save, or an edit already runs, or there is nothing yet', async () => {
+      const { run, fakes, versions } = setup();
+      fakes.flush.mockResolvedValueOnce(false);
+      expect((await run(shorter)).reply?.key).toBe('reply.edit.busy');
+      expect(fakes.startEdit).not.toHaveBeenCalled();
+      fakes.startEdit.mockReturnValueOnce(false);
+      expect((await run(shorter)).reply?.key).toBe('reply.edit.busy');
+      versions.length = 0;
+      expect((await run(shorter)).reply?.key).toBe('reply.notReady.documents');
+    });
   });
 
   it('acts once per run: asking again gives the first result (a resume after a crash)', async () => {

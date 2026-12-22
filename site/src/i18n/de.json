@@ -161,7 +161,7 @@
     "voice": {
       "title": "Stimme",
       "lead": "Sie bestimmen, wann der Sprachmodus eingeschaltet ist.",
-      "items": "<li>Alex hört erst zu, wenn Sie den Sprachmodus einschalten. Beim Start von Alex ist er aus, außer Sie schalten „Alex mit eingeschaltetem Sprachmodus starten“ unter Einstellungen → Stimme ein.</li><li>Solange er eingeschaltet ist, ist das immer deutlich zu sehen: an der Sprachmodus-Schaltfläche, in einer Zuhörleiste, in einem kleinen schwebenden Abzeichen, im Symbol in der Taskleiste oder Menüleiste und im Fenstertitel.</li><li>Er schaltet sich nach {minutes} Minuten Stille von selbst aus, wenn Ihr Computer in den Ruhezustand geht oder meldet, dass er gesperrt ist, und wenn Alex beendet wird.</li><li>Sprache wird standardmäßig auf Ihrem Computer verarbeitet, und Ihre Audiodaten werden nie gespeichert.</li><li>Was Sie sagen, wird zu Text, mit Platzhaltern statt Ihrer Angaben, bevor es an das KI-Modell geht, das Sie für Befehle gewählt haben.</li><li>Bei der optionalen Sprache über OpenRouter fragt Alex vorher. Für die Spracherkennung wird, was das Mikrofon bei eingeschaltetem Sprachmodus aufnimmt, an OpenRouter gesendet, auch Stimmen anderer Menschen in der Nähe, selbst wenn Alex nur reagiert, wenn Sie zuerst „Alex“ sagen. Für die Stimme von Alex gehen die Antworten und die vorgelesenen Passagen an OpenRouter, nie die Namens- und Kontaktzeilen Ihres Lebenslaufs.</li>",
+      "items": "<li>Alex hört erst zu, wenn Sie den Sprachmodus einschalten. Beim Start von Alex ist er aus, außer Sie schalten „Alex mit eingeschaltetem Sprachmodus starten“ unter Einstellungen → Stimme ein.</li><li>Solange er eingeschaltet ist, ist das immer deutlich zu sehen: an der Sprachmodus-Schaltfläche, in einer Zuhörleiste, in einem kleinen schwebenden Abzeichen, im Symbol in der Taskleiste oder Menüleiste und im Fenstertitel.</li><li>Er schaltet sich nach {minutes} Minuten Stille (standardmäßig) von selbst aus, wenn Ihr Computer in den Ruhezustand geht oder meldet, dass er gesperrt ist, und wenn Alex beendet wird.</li><li>Sprache wird standardmäßig auf Ihrem Computer verarbeitet, und Ihre Audiodaten werden nie gespeichert.</li><li>Was Sie sagen, wird zu Text, mit Platzhaltern statt Ihrer Angaben, bevor es an das KI-Modell geht, das Sie für Befehle gewählt haben.</li><li>Bei der optionalen Sprache über OpenRouter fragt Alex vorher. Für die Spracherkennung wird, was das Mikrofon bei eingeschaltetem Sprachmodus aufnimmt, an OpenRouter gesendet, auch Stimmen anderer Menschen in der Nähe, selbst wenn Alex nur reagiert, wenn Sie zuerst „Alex“ sagen. Für die Stimme von Alex gehen die Antworten und die vorgelesenen Passagen an OpenRouter, nie die Namens- und Kontaktzeilen Ihres Lebenslaufs.</li>",
       "more": "Alles, was der Sprachmodus tut, steht unter <voice>Mit Alex sprechen</voice>."
     }
   },
@@ -262,7 +262,7 @@
     },
     "listening": {
       "q": "Hört Alex immer zu?",
-      "a": "Nein. Alex hört nur zu, solange der Sprachmodus eingeschaltet ist, und nur Sie können ihn einschalten. Nach {minutes} Minuten ohne Sprache schaltet er sich von selbst aus, und Alex speichert Ihre Audiodaten nie. Siehe <voice>Mit Alex sprechen</voice>."
+      "a": "Nein. Alex hört nur zu, solange der Sprachmodus eingeschaltet ist, und nur Sie können ihn einschalten. Nach {minutes} Minuten ohne Sprache (standardmäßig) schaltet er sich von selbst aus, und Alex speichert Ihre Audiodaten nie. Siehe <voice>Mit Alex sprechen</voice>."
     }
   },
   "legal": {
@@ -375,7 +375,7 @@
       "title": "Fragen zur Stimme",
       "listening": {
         "q": "Hört Alex immer zu?",
-        "a": "Nein. Alex hört nur zu, solange der Sprachmodus eingeschaltet ist, und nur Sie können ihn einschalten. Wenn er aus ist, schließt Alex das Mikrofon. Der Sprachmodus schaltet sich außerdem nach {minutes} Minuten ohne Sprache von selbst aus."
+        "a": "Nein. Alex hört nur zu, solange der Sprachmodus eingeschaltet ist, und nur Sie können ihn einschalten. Wenn er aus ist, schließt Alex das Mikrofon. Der Sprachmodus schaltet sich außerdem nach {minutes} Minuten ohne Sprache (standardmäßig) von selbst aus."
       },
       "recorded": {
         "q": "Wird meine Stimme aufgenommen?",

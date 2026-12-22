@@ -161,7 +161,7 @@
     "voice": {
       "title": "Voice",
       "lead": "You control when Voice mode is on.",
-      "items": "<li>Alex listens only after you turn on Voice mode. It's off when Alex starts, unless you turn on \"Start Alex with Voice mode on\" in Settings → Voice.</li><li>While it's on, it's always clearly shown: on the Voice mode button, in a listening bar, in a small floating badge, in the tray or menu bar icon and in the window title.</li><li>It turns off on its own after {minutes} minutes of silence, when your computer sleeps or reports that it's locked, and when Alex quits.</li><li>Speech is processed on your computer by default, and your audio is never saved.</li><li>What you say is turned into text, with your details replaced by placeholders, before it goes to the AI model you chose for commands.</li><li>With optional OpenRouter speech, Alex asks first. For understanding speech, what the microphone picks up while Voice mode is on is sent to OpenRouter, other people's voices nearby too, even if Alex responds only when you say “Alex” first. For Alex's voice, Alex's replies and the passages Alex reads aloud are sent to OpenRouter, never your resume's name and contact lines.</li>",
+      "items": "<li>Alex listens only after you turn on Voice mode. It's off when Alex starts, unless you turn on \"Start Alex with Voice mode on\" in Settings → Voice.</li><li>While it's on, it's always clearly shown: on the Voice mode button, in a listening bar, in a small floating badge, in the tray or menu bar icon and in the window title.</li><li>It turns off on its own after {minutes} minutes of silence (by default), when your computer sleeps or reports that it's locked, and when Alex quits.</li><li>Speech is processed on your computer by default, and your audio is never saved.</li><li>What you say is turned into text, with your details replaced by placeholders, before it goes to the AI model you chose for commands.</li><li>With optional OpenRouter speech, Alex asks first. For understanding speech, what the microphone picks up while Voice mode is on is sent to OpenRouter, other people's voices nearby too, even if Alex responds only when you say “Alex” first. For Alex's voice, Alex's replies and the passages Alex reads aloud are sent to OpenRouter, never your resume's name and contact lines.</li>",
       "more": "Everything Voice mode does is on <voice>Talk to Alex</voice>."
     }
   },
@@ -262,7 +262,7 @@
     },
     "listening": {
       "q": "Is Alex always listening?",
-      "a": "No. Alex listens only while Voice mode is on, and only you can turn it on. It turns itself off after {minutes} minutes without speech, and Alex never saves your audio. See <voice>Talk to Alex</voice>."
+      "a": "No. Alex listens only while Voice mode is on, and only you can turn it on. It turns itself off after {minutes} minutes without speech (by default), and Alex never saves your audio. See <voice>Talk to Alex</voice>."
     }
   },
   "legal": {
@@ -375,7 +375,7 @@
       "title": "Questions about voice",
       "listening": {
         "q": "Is Alex always listening?",
-        "a": "No. Alex listens only while Voice mode is on, and only you can turn it on. When it's off, Alex closes the microphone. Voice mode also turns itself off after {minutes} minutes without speech."
+        "a": "No. Alex listens only while Voice mode is on, and only you can turn it on. When it's off, Alex closes the microphone. Voice mode also turns itself off after {minutes} minutes without speech (by default)."
       },
       "recorded": {
         "q": "Is my voice recorded?",

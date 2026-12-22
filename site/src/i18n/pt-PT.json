@@ -161,7 +161,7 @@
     "voice": {
       "title": "Voz",
       "lead": "É o utilizador quem controla quando o modo de voz está ligado.",
-      "items": "<li>Alex só ouve depois de ligar o modo de voz. Está desligado quando Alex abre, a menos que ative «Abrir o Alex com o modo de voz ligado» em Definições → Voz.</li><li>Enquanto está ligado, isso vê-se sempre com clareza: no botão do modo de voz, numa barra de escuta, num pequeno distintivo flutuante, no ícone da área de notificação ou da barra de menus e no título da janela.</li><li>Desliga-se sozinho após {minutes} minutos de silêncio, quando o computador entra em suspensão ou indica que foi bloqueado, e quando Alex é fechado.</li><li>Por predefinição, a fala é processada no seu computador, e o seu áudio nunca é guardado.</li><li>O que diz é transformado em texto, com os seus dados substituídos por marcadores, antes de seguir para o modelo de IA escolhido para os comandos.</li><li>Com a voz opcional do OpenRouter, Alex pergunta antes. Para compreender a fala, o que o microfone capta enquanto o modo de voz está ligado é enviado ao OpenRouter, incluindo vozes de outras pessoas por perto, mesmo que Alex só responda quando disser «Alex» primeiro. Para a voz de Alex, as respostas de Alex e os excertos que Alex lê em voz alta são enviados ao OpenRouter, nunca as linhas de nome e contacto do seu currículo.</li>",
+      "items": "<li>Alex só ouve depois de ligar o modo de voz. Está desligado quando Alex abre, a menos que ative «Abrir o Alex com o modo de voz ligado» em Definições → Voz.</li><li>Enquanto está ligado, isso vê-se sempre com clareza: no botão do modo de voz, numa barra de escuta, num pequeno distintivo flutuante, no ícone da área de notificação ou da barra de menus e no título da janela.</li><li>Desliga-se sozinho após {minutes} minutos de silêncio (por predefinição), quando o computador entra em suspensão ou indica que foi bloqueado, e quando Alex é fechado.</li><li>Por predefinição, a fala é processada no seu computador, e o seu áudio nunca é guardado.</li><li>O que diz é transformado em texto, com os seus dados substituídos por marcadores, antes de seguir para o modelo de IA escolhido para os comandos.</li><li>Com a voz opcional do OpenRouter, Alex pergunta antes. Para compreender a fala, o que o microfone capta enquanto o modo de voz está ligado é enviado ao OpenRouter, incluindo vozes de outras pessoas por perto, mesmo que Alex só responda quando disser «Alex» primeiro. Para a voz de Alex, as respostas de Alex e os excertos que Alex lê em voz alta são enviados ao OpenRouter, nunca as linhas de nome e contacto do seu currículo.</li>",
       "more": "Tudo o que o modo de voz faz está em <voice>Fale com Alex</voice>."
     }
   },
@@ -262,7 +262,7 @@
     },
     "listening": {
       "q": "Alex está sempre a ouvir?",
-      "a": "Não. Alex só ouve enquanto o modo de voz está ligado, e só o utilizador o pode ligar. O modo de voz desliga-se sozinho após {minutes} minutos sem fala, e Alex nunca guarda o seu áudio. Veja <voice>Fale com Alex</voice>."
+      "a": "Não. Alex só ouve enquanto o modo de voz está ligado, e só o utilizador o pode ligar. O modo de voz desliga-se sozinho após {minutes} minutos sem fala (por predefinição), e Alex nunca guarda o seu áudio. Veja <voice>Fale com Alex</voice>."
     }
   },
   "legal": {
@@ -375,7 +375,7 @@
       "title": "Perguntas sobre a voz",
       "listening": {
         "q": "Alex está sempre a ouvir?",
-        "a": "Não. Alex só ouve enquanto o modo de voz está ligado, e só o utilizador o pode ligar. Quando está desligado, Alex fecha o microfone. O modo de voz também se desliga sozinho após {minutes} minutos sem fala."
+        "a": "Não. Alex só ouve enquanto o modo de voz está ligado, e só o utilizador o pode ligar. Quando está desligado, Alex fecha o microfone. O modo de voz também se desliga sozinho após {minutes} minutos sem fala (por predefinição)."
       },
       "recorded": {
         "q": "A minha voz é gravada?",

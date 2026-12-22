@@ -161,7 +161,7 @@
     "voice": {
       "title": "Giọng nói",
       "lead": "Bạn quyết định khi nào chế độ giọng nói được bật.",
-      "items": "<li>Alex chỉ lắng nghe sau khi bạn bật chế độ giọng nói. Chế độ này tắt khi Alex khởi động, trừ khi bạn bật “Mở Alex với chế độ giọng nói đang bật” trong Cài đặt → Giọng nói.</li><li>Khi đang bật, điều đó luôn hiện rõ: trên nút chế độ giọng nói, trên thanh lắng nghe, trên một huy hiệu nổi nhỏ, trên biểu tượng ở khay hệ thống hoặc thanh menu và trên tiêu đề cửa sổ.</li><li>Chế độ này tự tắt sau {minutes} phút im lặng, khi máy tính ngủ hoặc báo đã khóa, và khi Alex thoát.</li><li>Theo mặc định, giọng nói được xử lý trên máy tính của bạn, và âm thanh của bạn không bao giờ được lưu.</li><li>Điều bạn nói được chuyển thành văn bản, với thông tin của bạn được thay bằng phần giữ chỗ, trước khi đến mô hình AI bạn chọn cho các lệnh.</li><li>Với giọng nói OpenRouter tùy chọn, Alex hỏi trước. Để hiểu giọng nói, những gì micrô thu được khi chế độ giọng nói đang bật được gửi đến OpenRouter, kể cả giọng người khác ở gần, ngay cả khi Alex chỉ phản hồi khi bạn nói “Alex” trước. Cho giọng của Alex, câu trả lời của Alex và những đoạn Alex đọc to được gửi đến OpenRouter, không bao giờ là các dòng tên và liên hệ trong CV của bạn.</li>",
+      "items": "<li>Alex chỉ lắng nghe sau khi bạn bật chế độ giọng nói. Chế độ này tắt khi Alex khởi động, trừ khi bạn bật “Mở Alex với chế độ giọng nói đang bật” trong Cài đặt → Giọng nói.</li><li>Khi đang bật, điều đó luôn hiện rõ: trên nút chế độ giọng nói, trên thanh lắng nghe, trên một huy hiệu nổi nhỏ, trên biểu tượng ở khay hệ thống hoặc thanh menu và trên tiêu đề cửa sổ.</li><li>Chế độ này tự tắt sau {minutes} phút im lặng (theo mặc định), khi máy tính ngủ hoặc báo đã khóa, và khi Alex thoát.</li><li>Theo mặc định, giọng nói được xử lý trên máy tính của bạn, và âm thanh của bạn không bao giờ được lưu.</li><li>Điều bạn nói được chuyển thành văn bản, với thông tin của bạn được thay bằng phần giữ chỗ, trước khi đến mô hình AI bạn chọn cho các lệnh.</li><li>Với giọng nói OpenRouter tùy chọn, Alex hỏi trước. Để hiểu giọng nói, những gì micrô thu được khi chế độ giọng nói đang bật được gửi đến OpenRouter, kể cả giọng người khác ở gần, ngay cả khi Alex chỉ phản hồi khi bạn nói “Alex” trước. Cho giọng của Alex, câu trả lời của Alex và những đoạn Alex đọc to được gửi đến OpenRouter, không bao giờ là các dòng tên và liên hệ trong CV của bạn.</li>",
       "more": "Mọi điều chế độ giọng nói làm đều có ở <voice>Nói chuyện với Alex</voice>."
     }
   },
@@ -262,7 +262,7 @@
     },
     "listening": {
       "q": "Alex có luôn lắng nghe không?",
-      "a": "Không. Alex chỉ lắng nghe khi chế độ giọng nói đang bật, và chỉ bạn mới bật được. Chế độ này tự tắt sau {minutes} phút không có tiếng nói, và Alex không bao giờ lưu âm thanh của bạn. Xem <voice>Nói chuyện với Alex</voice>."
+      "a": "Không. Alex chỉ lắng nghe khi chế độ giọng nói đang bật, và chỉ bạn mới bật được. Chế độ này tự tắt sau {minutes} phút không có tiếng nói (theo mặc định), và Alex không bao giờ lưu âm thanh của bạn. Xem <voice>Nói chuyện với Alex</voice>."
     }
   },
   "legal": {
@@ -375,7 +375,7 @@
       "title": "Câu hỏi về giọng nói",
       "listening": {
         "q": "Alex có luôn lắng nghe không?",
-        "a": "Không. Alex chỉ lắng nghe khi chế độ giọng nói đang bật, và chỉ bạn mới bật được. Khi chế độ này tắt, Alex đóng micrô. Chế độ giọng nói cũng tự tắt sau {minutes} phút không có tiếng nói."
+        "a": "Không. Alex chỉ lắng nghe khi chế độ giọng nói đang bật, và chỉ bạn mới bật được. Khi chế độ này tắt, Alex đóng micrô. Chế độ giọng nói cũng tự tắt sau {minutes} phút không có tiếng nói (theo mặc định)."
       },
       "recorded": {
         "q": "Giọng nói của tôi có bị ghi âm không?",

@@ -161,7 +161,7 @@
     "voice": {
       "title": "Suara",
       "lead": "Anda yang mengendalikan kapan mode suara menyala.",
-      "items": "<li>Alex hanya mendengarkan setelah Anda menyalakan mode suara. Mode ini mati saat Alex dibuka, kecuali Anda menyalakan “Buka Alex dengan mode suara menyala” di Pengaturan → Suara.</li><li>Selama menyala, hal itu selalu terlihat jelas: di tombol mode suara, di bilah mendengarkan, di lencana kecil yang melayang, di ikon baki sistem atau bilah menu, dan di judul jendela.</li><li>Mode ini mati sendiri setelah {minutes} menit hening, saat komputer Anda tidur atau melaporkan bahwa layarnya terkunci, dan saat Alex ditutup.</li><li>Secara bawaan, ucapan diproses di komputer Anda, dan audio Anda tidak pernah disimpan.</li><li>Ucapan Anda diubah menjadi teks, dengan data Anda diganti placeholder, sebelum dikirim ke model AI yang Anda pilih untuk perintah.</li><li>Dengan suara OpenRouter yang opsional, Alex bertanya lebih dulu. Untuk memahami ucapan, yang ditangkap mikrofon selama mode suara menyala dikirim ke OpenRouter, termasuk suara orang lain di dekat Anda, bahkan jika Alex hanya menanggapi saat Anda mengucapkan “Alex” lebih dulu. Untuk suara Alex, balasan Alex dan bagian yang dibacakan Alex dikirim ke OpenRouter, tidak pernah baris nama dan kontak di CV Anda.</li>",
+      "items": "<li>Alex hanya mendengarkan setelah Anda menyalakan mode suara. Mode ini mati saat Alex dibuka, kecuali Anda menyalakan “Buka Alex dengan mode suara menyala” di Pengaturan → Suara.</li><li>Selama menyala, hal itu selalu terlihat jelas: di tombol mode suara, di bilah mendengarkan, di lencana kecil yang melayang, di ikon baki sistem atau bilah menu, dan di judul jendela.</li><li>Mode ini mati sendiri setelah {minutes} menit hening (secara default), saat komputer Anda tidur atau melaporkan bahwa layarnya terkunci, dan saat Alex ditutup.</li><li>Secara bawaan, ucapan diproses di komputer Anda, dan audio Anda tidak pernah disimpan.</li><li>Ucapan Anda diubah menjadi teks, dengan data Anda diganti placeholder, sebelum dikirim ke model AI yang Anda pilih untuk perintah.</li><li>Dengan suara OpenRouter yang opsional, Alex bertanya lebih dulu. Untuk memahami ucapan, yang ditangkap mikrofon selama mode suara menyala dikirim ke OpenRouter, termasuk suara orang lain di dekat Anda, bahkan jika Alex hanya menanggapi saat Anda mengucapkan “Alex” lebih dulu. Untuk suara Alex, balasan Alex dan bagian yang dibacakan Alex dikirim ke OpenRouter, tidak pernah baris nama dan kontak di CV Anda.</li>",
       "more": "Semua yang dilakukan mode suara ada di <voice>Bicara dengan Alex</voice>."
     }
   },
@@ -262,7 +262,7 @@
     },
     "listening": {
       "q": "Apakah Alex selalu mendengarkan?",
-      "a": "Tidak. Alex hanya mendengarkan selama mode suara menyala, dan hanya Anda yang bisa menyalakannya. Mode ini mati sendiri setelah {minutes} menit tanpa ucapan, dan Alex tidak pernah menyimpan audio Anda. Lihat <voice>Bicara dengan Alex</voice>."
+      "a": "Tidak. Alex hanya mendengarkan selama mode suara menyala, dan hanya Anda yang bisa menyalakannya. Mode ini mati sendiri setelah {minutes} menit tanpa ucapan (secara default), dan Alex tidak pernah menyimpan audio Anda. Lihat <voice>Bicara dengan Alex</voice>."
     }
   },
   "legal": {
@@ -375,7 +375,7 @@
       "title": "Pertanyaan tentang suara",
       "listening": {
         "q": "Apakah Alex selalu mendengarkan?",
-        "a": "Tidak. Alex hanya mendengarkan selama mode suara menyala, dan hanya Anda yang bisa menyalakannya. Saat mode suara mati, Alex menutup mikrofon. Mode suara juga mati sendiri setelah {minutes} menit tanpa ucapan."
+        "a": "Tidak. Alex hanya mendengarkan selama mode suara menyala, dan hanya Anda yang bisa menyalakannya. Saat mode suara mati, Alex menutup mikrofon. Mode suara juga mati sendiri setelah {minutes} menit tanpa ucapan (secara default)."
       },
       "recorded": {
         "q": "Apakah suara saya direkam?",

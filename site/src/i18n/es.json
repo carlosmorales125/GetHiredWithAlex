@@ -161,7 +161,7 @@
     "voice": {
       "title": "Voz",
       "lead": "Tú controlas cuándo está activado el modo de voz.",
-      "items": "<li>Alex solo escucha después de que actives el modo de voz. Está desactivado cuando Alex se abre, salvo que actives «Abrir Alex con el modo de voz activado» en Configuración → Voz.</li><li>Mientras está activado, siempre se ve con claridad: en el botón del modo de voz, en una barra de escucha, en una pequeña insignia flotante, en el icono de la bandeja o de la barra de menús y en el título de la ventana.</li><li>Se desactiva solo tras {minutes} minutos de silencio, cuando tu computadora entra en reposo o informa de que se ha bloqueado, y cuando Alex se cierra.</li><li>De forma predeterminada, la voz se procesa en tu computadora, y tu audio nunca se guarda.</li><li>Lo que dices se convierte en texto, con tus datos sustituidos por marcadores, antes de ir al modelo de IA que elegiste para los comandos.</li><li>Con la voz opcional de OpenRouter, Alex pregunta antes. Para entender la voz, lo que capta el micrófono mientras el modo de voz está activado se envía a OpenRouter, también las voces de otras personas cercanas, aunque Alex responda solo cuando digas «Alex» primero. Para la voz de Alex, las respuestas de Alex y los pasajes que Alex lee en voz alta se envían a OpenRouter, nunca las líneas de nombre y contacto de tu currículum.</li>",
+      "items": "<li>Alex solo escucha después de que actives el modo de voz. Está desactivado cuando Alex se abre, salvo que actives «Abrir Alex con el modo de voz activado» en Configuración → Voz.</li><li>Mientras está activado, siempre se ve con claridad: en el botón del modo de voz, en una barra de escucha, en una pequeña insignia flotante, en el icono de la bandeja o de la barra de menús y en el título de la ventana.</li><li>Se desactiva solo tras {minutes} minutos de silencio (de forma predeterminada), cuando tu computadora entra en reposo o informa de que se ha bloqueado, y cuando Alex se cierra.</li><li>De forma predeterminada, la voz se procesa en tu computadora, y tu audio nunca se guarda.</li><li>Lo que dices se convierte en texto, con tus datos sustituidos por marcadores, antes de ir al modelo de IA que elegiste para los comandos.</li><li>Con la voz opcional de OpenRouter, Alex pregunta antes. Para entender la voz, lo que capta el micrófono mientras el modo de voz está activado se envía a OpenRouter, también las voces de otras personas cercanas, aunque Alex responda solo cuando digas «Alex» primero. Para la voz de Alex, las respuestas de Alex y los pasajes que Alex lee en voz alta se envían a OpenRouter, nunca las líneas de nombre y contacto de tu currículum.</li>",
       "more": "Todo lo que hace el modo de voz está en <voice>Habla con Alex</voice>."
     }
   },
@@ -262,7 +262,7 @@
     },
     "listening": {
       "q": "¿Alex escucha todo el tiempo?",
-      "a": "No. Alex solo escucha mientras el modo de voz está activado, y solo tú puedes activarlo. Se desactiva solo tras {minutes} minutos sin voz, y Alex nunca guarda tu audio. Consulta <voice>Habla con Alex</voice>."
+      "a": "No. Alex solo escucha mientras el modo de voz está activado, y solo tú puedes activarlo. Se desactiva solo tras {minutes} minutos sin voz (de forma predeterminada), y Alex nunca guarda tu audio. Consulta <voice>Habla con Alex</voice>."
     }
   },
   "legal": {
@@ -375,7 +375,7 @@
       "title": "Preguntas sobre la voz",
       "listening": {
         "q": "¿Alex escucha todo el tiempo?",
-        "a": "No. Alex solo escucha mientras el modo de voz está activado, y solo tú puedes activarlo. Cuando está desactivado, Alex cierra el micrófono. El modo de voz también se desactiva solo tras {minutes} minutos sin voz."
+        "a": "No. Alex solo escucha mientras el modo de voz está activado, y solo tú puedes activarlo. Cuando está desactivado, Alex cierra el micrófono. El modo de voz también se desactiva solo tras {minutes} minutos sin voz (de forma predeterminada)."
       },
       "recorded": {
         "q": "¿Se graba mi voz?",

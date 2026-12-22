@@ -161,7 +161,7 @@
     "voice": {
       "title": "Voix",
       "lead": "C’est vous qui décidez quand le mode vocal est activé.",
-      "items": "<li>Alex n’écoute qu’après que vous avez activé le mode vocal. Il est désactivé au lancement d’Alex, sauf si vous activez « Ouvrir Alex avec le mode vocal activé » dans Paramètres → Voix.</li><li>Tant qu’il est activé, c’est toujours bien visible : sur le bouton du mode vocal, dans une barre d’écoute, dans un petit badge flottant, dans l’icône de la barre d’état ou de la barre des menus et dans le titre de la fenêtre.</li><li>Il se désactive tout seul après {minutes} minutes de silence, quand votre ordinateur se met en veille ou signale qu’il est verrouillé, et quand Alex se ferme.</li><li>Par défaut, la parole est traitée sur votre ordinateur, et votre audio n’est jamais enregistré.</li><li>Ce que vous dites est transformé en texte, avec vos informations remplacées par des marqueurs, avant d’être envoyé au modèle d’IA choisi pour les commandes.</li><li>Avec la voix OpenRouter, facultative, Alex demande d’abord. Pour comprendre la parole, ce que le micro capte pendant que le mode vocal est activé est envoyé à OpenRouter, voix des personnes proches comprises, même si Alex ne répond que lorsque vous dites « Alex » d’abord. Pour la voix d’Alex, les réponses d’Alex et les passages lus à voix haute sont envoyés à OpenRouter, jamais les lignes de nom et de coordonnées de votre CV.</li>",
+      "items": "<li>Alex n’écoute qu’après que vous avez activé le mode vocal. Il est désactivé au lancement d’Alex, sauf si vous activez « Ouvrir Alex avec le mode vocal activé » dans Paramètres → Voix.</li><li>Tant qu’il est activé, c’est toujours bien visible : sur le bouton du mode vocal, dans une barre d’écoute, dans un petit badge flottant, dans l’icône de la barre d’état ou de la barre des menus et dans le titre de la fenêtre.</li><li>Il se désactive tout seul après {minutes} minutes de silence (par défaut), quand votre ordinateur se met en veille ou signale qu’il est verrouillé, et quand Alex se ferme.</li><li>Par défaut, la parole est traitée sur votre ordinateur, et votre audio n’est jamais enregistré.</li><li>Ce que vous dites est transformé en texte, avec vos informations remplacées par des marqueurs, avant d’être envoyé au modèle d’IA choisi pour les commandes.</li><li>Avec la voix OpenRouter, facultative, Alex demande d’abord. Pour comprendre la parole, ce que le micro capte pendant que le mode vocal est activé est envoyé à OpenRouter, voix des personnes proches comprises, même si Alex ne répond que lorsque vous dites « Alex » d’abord. Pour la voix d’Alex, les réponses d’Alex et les passages lus à voix haute sont envoyés à OpenRouter, jamais les lignes de nom et de coordonnées de votre CV.</li>",
       "more": "Tout ce que fait le mode vocal est expliqué sur <voice>Parlez à Alex</voice>."
     }
   },
@@ -262,7 +262,7 @@
     },
     "listening": {
       "q": "Est-ce qu’Alex écoute en permanence ?",
-      "a": "Non. Alex n’écoute que lorsque le mode vocal est activé, et vous seul pouvez l’activer. Le mode vocal se désactive tout seul après {minutes} minutes sans parole, et Alex n’enregistre jamais votre audio. Voir <voice>Parlez à Alex</voice>."
+      "a": "Non. Alex n’écoute que lorsque le mode vocal est activé, et vous seul pouvez l’activer. Le mode vocal se désactive tout seul après {minutes} minutes sans parole (par défaut), et Alex n’enregistre jamais votre audio. Voir <voice>Parlez à Alex</voice>."
     }
   },
   "legal": {
@@ -375,7 +375,7 @@
       "title": "Questions sur la voix",
       "listening": {
         "q": "Est-ce qu’Alex écoute en permanence ?",
-        "a": "Non. Alex n’écoute que lorsque le mode vocal est activé, et vous seul pouvez l’activer. Quand il est désactivé, Alex ferme le micro. Le mode vocal se désactive aussi tout seul après {minutes} minutes sans parole."
+        "a": "Non. Alex n’écoute que lorsque le mode vocal est activé, et vous seul pouvez l’activer. Quand il est désactivé, Alex ferme le micro. Le mode vocal se désactive aussi tout seul après {minutes} minutes sans parole (par défaut)."
       },
       "recorded": {
         "q": "Ma voix est-elle enregistrée ?",

@@ -8,7 +8,7 @@ interface Emitter {
 
 export interface AutoOffOptions {
   voiceMode: Pick<VoiceModeService, 'get' | 'turnOff' | 'onChange'>;
-  /** Electron's `powerMonitor`: `suspend` and `lock-screen`. */
+  /** Electron's `powerMonitor`: `suspend`, `lock-screen` and `shutdown` (macOS and Linux). */
   powerMonitor: Emitter;
   /** Electron's `app`: `before-quit`. */
   app: Emitter;
@@ -19,7 +19,7 @@ export interface AutoOffOptions {
 }
 
 /**
- * Turns Voice mode off when the computer sleeps or locks, when Alex quits, and after the chosen
+ * Turns Voice mode off when the computer sleeps, locks or shuts down, when Alex quits, and after the chosen
  * minutes without speech. It only ever turns Voice mode off (rule V-6): it has no way to turn it
  * on, and nothing here turns it on again after sleep, unlocking or a restart.
  */
@@ -52,6 +52,7 @@ export function createAutoOff(options: AutoOffOptions) {
   const lock = () => voiceMode.turnOff('lock');
   const quit = () => voiceMode.turnOff('quit');
   powerMonitor.on('suspend', sleep);
+  powerMonitor.on('shutdown', quit);
   powerMonitor.on('lock-screen', lock);
   app.on('before-quit', quit);
   const stopFollowing = voiceMode.onChange((state) => {
@@ -77,6 +78,7 @@ export function createAutoOff(options: AutoOffOptions) {
       stopFollowing();
       powerMonitor.off('suspend', sleep);
       powerMonitor.off('lock-screen', lock);
+      powerMonitor.off('shutdown', quit);
       app.off('before-quit', quit);
     },
   };

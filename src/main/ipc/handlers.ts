@@ -16,7 +16,7 @@ import type { DocumentEditService } from '../services/document-edit-service';
 import type { ApplyService } from '../services/apply-service';
 import type { JobService } from '../services/job-service';
 import type { QueueService } from '../services/queue-service';
-import type { VoiceModeService } from '../voice/voice-mode';
+import { voiceSetHandler, type VoiceModeService } from '../voice/voice-mode';
 import type { VoiceSession } from '../voice/voice-session';
 import type { createAudioRelay } from '../voice/audio-relay';
 import type { MicAccess } from '../voice/mic-permission';
@@ -84,7 +84,7 @@ export function registerHandlers(
      * Checks a settings change before it is saved; throws (`shortcut_taken`) for a Voice mode
      * shortcut Alex can't use.
      */
-    checkSettings?: (patch: Partial<Settings>) => void;
+    checkSettings?: (patch: Partial<Settings>) => (() => void) | void;
     focusApp: () => void;
     /** Words for the save dialog, in the interface's language. */
     saveCopyWords: (format: 'pdf' | 'docx') => { title: string; fileType: string };
@@ -128,8 +128,14 @@ export function registerHandlers(
   handle('app:reportTranslation', (report) => system.reportTranslation(report));
   handle('settings:get', () => appearance());
   handle('settings:set', (patch) => {
-    services.checkSettings?.(patch as Partial<Settings>);
-    settings.update(patch as Parameters<SettingsService['update']>[0]);
+    // A shortcut is registered before it is saved; a failed save puts the old one back.
+    const undo = services.checkSettings?.(patch as Partial<Settings>);
+    try {
+      settings.update(patch as Parameters<SettingsService['update']>[0]);
+    } catch (error) {
+      undo?.();
+      throw error;
+    }
     return appearance();
   });
   handle('worker:status', () => worker.status);
@@ -191,7 +197,10 @@ export function registerHandlers(
   handle('voice:get', () => services.voice.get());
   handle('voice:uiShown', () => services.voiceUiShown);
   handle('context:report', contextReportHandler(services.screenContext, services.isMainWindow));
-  handle('voice:set', ({ on }) => services.voice.set(on, 'user'));
+  handle(
+    'voice:set',
+    voiceSetHandler(services.voice, services.isMainWindow, services.voiceUiShown),
+  );
   handle('voice:micAccess', (_input, event) => {
     if (!services.isMainWindow(event) || !services.voiceUiShown) throw new RpcError('forbidden');
     return services.micAccess();

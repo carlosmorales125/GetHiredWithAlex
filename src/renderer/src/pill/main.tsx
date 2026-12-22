@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 import type { IpcEventPayload } from '@shared/ipc-contract';
 import { Button } from '@/components/ui/button';
 import { setLanguage, startI18n } from '@/i18n';
-import { applyAppearance } from '@/lib/appearance';
+import { directionOf } from '@shared/languages';
 import '../styles/index.css';
 
 type PillStatus = IpcEventPayload<'pill:status'>;
@@ -50,11 +50,23 @@ function Pill({ status }: { status: PillStatus }) {
 let latest: PillStatus | null = null;
 const root = createRoot(document.getElementById('root')!);
 
+const moreContrast = matchMedia('(prefers-contrast: more)');
+
+/** The look main sends (colors follow the theme by themselves, through the system's setting). */
+function applyLook(status: PillStatus): void {
+  const root = document.documentElement;
+  root.lang = status.language;
+  root.dir = directionOf(status.language);
+  root.style.fontSize = `${status.fontScale}%`;
+  root.dataset.contrast = status.highContrast || moreContrast.matches ? 'high' : 'normal';
+}
+moreContrast.addEventListener('change', () => latest && applyLook(latest));
+
 async function show(status: PillStatus) {
   latest = status;
-  await setLanguage(status.appearance.language, () => latest === status);
+  await setLanguage(status.language, () => latest === status);
   if (latest !== status) return;
-  applyAppearance(status.appearance);
+  applyLook(status);
   root.render(
     <StrictMode>
       <Pill status={status} />
@@ -65,6 +77,6 @@ async function show(status: PillStatus) {
 // Nothing shows until main says where Voice mode is, in which language.
 let started: Promise<void> | null = null;
 window.pill.onStatus((status) => {
-  started ??= startI18n(status.appearance.language);
+  started ??= startI18n(status.language);
   void started.then(() => show(status));
 });

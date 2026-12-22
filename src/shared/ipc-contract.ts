@@ -441,12 +441,16 @@ export const ipcContract = {
 export const ipcEvents = {
   ...voiceEvents,
   /**
-   * To the floating pill only: where Voice mode is, and the look and language to show it in. The
+   * To the floating pill only: where Voice mode is, and only the look (theme, contrast, text
+   * size) and language to show it in, not the rest of the settings. The
    * pill shows exactly while Voice mode is on.
    */
   'pill:status': z.strictObject({
     phase: voiceStatusSchema.shape.phase,
-    appearance: appearanceSchema,
+    theme: settingsSchema.shape.theme,
+    highContrast: z.boolean(),
+    fontScale: settingsSchema.shape.font_scale,
+    language: appearanceSchema.shape.language,
   }),
   'settings:changed': appearanceSchema,
   'worker:statusChanged': workerStatusSchema,

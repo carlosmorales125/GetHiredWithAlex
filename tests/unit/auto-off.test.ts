@@ -93,6 +93,9 @@ describe('auto-off', () => {
     voiceMode.set(true, 'user');
     app.emit('before-quit');
     expect(voiceMode.get()).toMatchObject({ on: false, offReason: 'quit' });
+    voiceMode.set(true, 'user');
+    powerMonitor.emit('shutdown');
+    expect(voiceMode.get()).toMatchObject({ on: false, offReason: 'quit' });
   });
 
   it('never turns Voice mode on', () => {

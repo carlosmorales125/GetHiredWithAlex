@@ -572,7 +572,18 @@ async function start(environment: Environment): Promise<void> {
     title: () => i18n.t('voice:pill.title'),
     background,
     fontScale: () => settings.get().font_scale,
-    status: () => ({ phase: voiceSession?.current().phase ?? 'off', appearance: appearance() }),
+    status: () => {
+      const { settings: current, language } = appearance();
+      return {
+        phase: voiceSession?.current().phase ?? 'off',
+        theme: current.theme,
+        highContrast: current.high_contrast,
+        fontScale: current.font_scale,
+        language,
+      };
+    },
+    // Windows ends the session without `before-quit`: Voice mode goes off so the pill can close.
+    onSessionEnd: () => voice.turnOff('quit'),
     voiceOn: () => voice.get().on,
   });
   const screenContext = new ScreenContextStore();
@@ -699,12 +710,18 @@ async function start(environment: Environment): Promise<void> {
    */
   const toggleVoice = () => {
     if (!voiceUi) return;
-    toggleVoiceMode({
+    void toggleVoiceMode({
       voice,
       noticeSeen: () => settings.get().voice_notice_seen,
       openNotice: () => {
         app.focus({ steal: true });
         void runStartup(openWindow, startupFailure).then(() => send('voice:askNotice', null));
+      },
+      // The microphone lives in the window: with it closed, it opens first (not taking the focus
+      // from another app when it is already there).
+      openWindow: async () => {
+        if (!mainWindow) await runStartup(openWindow, startupFailure);
+        return mainWindow !== null;
       },
     });
   };
@@ -712,6 +729,7 @@ async function start(environment: Environment): Promise<void> {
     globalShortcut,
     toggle: toggleVoice,
     settings: () => settings.get(),
+    platform: process.platform,
     shown: () => voiceUi,
   });
   shortcuts.apply();
@@ -761,6 +779,8 @@ async function start(environment: Environment): Promise<void> {
   settings.onChange((current) => {
     session.settingsChanged();
     autoOff.settingsChanged();
+    // Settings changed any other way (a reset, a voice command) register what they now ask for.
+    shortcuts.apply();
     if (voiceLanguage() !== lastVoiceLanguage) {
       lastVoiceLanguage = voiceLanguage();
       // Nothing while the voice interface is hidden or downloads are paused.
@@ -882,6 +902,8 @@ async function start(environment: Environment): Promise<void> {
     checkSettings: (patch) => {
       if (!('voice_shortcut' in patch) && !('global_shortcut_enabled' in patch)) return;
       if (!shortcuts.accept({ ...settings.get(), ...patch })) throw new RpcError('shortcut_taken');
+      // A save that fails puts back what the saved settings ask for.
+      return () => shortcuts.apply();
     },
     focusApp: () => {
       app.focus({ steal: true });
@@ -952,6 +974,8 @@ async function start(environment: Environment): Promise<void> {
     refreshTitle = decorateTitle(window, (title) =>
       voiceUi && voice.get().on ? i18n.t('menu:window.listening', { title }) : title,
     );
+    // Windows logs off or shuts down without `before-quit`.
+    window.on('session-end', () => voice.turnOff('quit'));
     window.once('closed', () => {
       mainWindow = null;
       refreshTitle = () => {};

@@ -1,3 +1,4 @@
+import { RpcError } from '@shared/rpc';
 import type { VoiceModeState, VoiceOffReason } from '@shared/voice-ipc';
 
 type Listener = (state: VoiceModeState) => void;
@@ -41,4 +42,19 @@ export class VoiceModeService {
     this.state = next;
     for (const listener of [...this.listeners]) listener(next);
   }
+}
+
+/**
+ * `voice:set`: only the main window's own button, and only while the voice interface shows, since
+ * with it hidden nothing would show that Voice mode is on (rule V-7).
+ */
+export function voiceSetHandler<Event>(
+  voice: Pick<VoiceModeService, 'set'>,
+  isMainWindow: (event: Event) => boolean,
+  shown: boolean,
+) {
+  return ({ on }: { on: boolean }, event: Event): VoiceModeState => {
+    if (!isMainWindow(event) || !shown) throw new RpcError('forbidden');
+    return voice.set(on, 'user');
+  };
 }

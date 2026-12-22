@@ -22,6 +22,8 @@ export interface PillWindowOptions {
   status: () => IpcEventPayload<'pill:status'>;
   /** Whether Voice mode is on: while it is, the pill can't be closed. */
   voiceOn: () => boolean;
+  /** Windows logs off or shuts down: Voice mode goes off, so the pill doesn't hold it up. */
+  onSessionEnd: () => void;
 }
 
 /**
@@ -91,6 +93,7 @@ export class PillWindow {
     window.on('close', (event) => {
       if (this.options.voiceOn()) event.preventDefault();
     });
+    window.on('session-end', () => this.options.onSessionEnd());
     window.on('moved', () => {
       if (window.isDestroyed()) return;
       const [left = x, top = y] = window.getPosition();

@@ -179,3 +179,19 @@ test('without the voice interface nothing shows, even with the shortcut', async 
   expect((await tray(app)).icon).not.toBe('tray-listening.png');
   expect(app.windows()).toHaveLength(1);
 });
+
+test('the shortcut with the window closed opens it first, then turns on', async ({ launch }) => {
+  test.skip(process.platform !== 'darwin', 'Only macOS keeps Alex running with no window');
+  const { app, page } = await launch({ ALEX_VOICE_UI: '1' });
+  await page.evaluate(() => window.api.settings.set({ voice_notice_seen: true }));
+  await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0]!.close());
+  await expect
+    .poll(() => app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows().length))
+    .toBe(0);
+  const reopened = app.waitForEvent('window');
+  await pressShortcut(app);
+  const main = await reopened;
+  await expect.poll(() => voiceOn(main)).toBe(true);
+  await expect.poll(() => mainTitle(app)).toMatch(/\(listening\)$/);
+  await expect(voiceButton(main)).toHaveText('Voice mode: On');
+});

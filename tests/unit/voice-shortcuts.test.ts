@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { DEFAULT_SETTINGS, type Settings } from '../../src/shared/settings';
 import { createVoiceShortcuts, toggleVoiceMode } from '../../src/main/voice/shortcuts';
-import { VoiceModeService } from '../../src/main/voice/voice-mode';
+import { VoiceModeService, voiceSetHandler } from '../../src/main/voice/voice-mode';
 
 function fakeGlobalShortcut(taken: string[] = []) {
   const registered = new Map<string, () => void>();
@@ -16,7 +16,14 @@ function fakeGlobalShortcut(taken: string[] = []) {
   };
 }
 
-function setup(options: { taken?: string[]; shown?: boolean; settings?: Partial<Settings> } = {}) {
+function setup(
+  options: {
+    taken?: string[];
+    shown?: boolean;
+    settings?: Partial<Settings>;
+    platform?: NodeJS.Platform;
+  } = {},
+) {
   const globalShortcut = fakeGlobalShortcut(options.taken);
   let settings: Settings = { ...DEFAULT_SETTINGS, ...options.settings };
   const toggle = vi.fn();
@@ -24,6 +31,7 @@ function setup(options: { taken?: string[]; shown?: boolean; settings?: Partial<
     globalShortcut,
     toggle,
     settings: () => settings,
+    platform: options.platform ?? 'darwin',
     shown: () => options.shown ?? true,
   });
   const change = (patch: Partial<Settings>) => {
@@ -76,6 +84,14 @@ describe('voice shortcuts', () => {
     expect(change({ voice_shortcut: 'CommandOrControl+C' })).toBe(false);
     expect(change({ voice_shortcut: 'CmdOrCtrl+Plus' })).toBe(false);
     expect(change({ voice_shortcut: 'Shift+CommandOrControl+Z' })).toBe(false);
+    expect(change({ voice_shortcut: 'Command+Q' })).toBe(false);
+    // The same keys spelled for Windows and Linux.
+    const pc = setup({ platform: 'win32' });
+    expect(pc.change({ voice_shortcut: 'Control+C' })).toBe(false);
+    expect(pc.change({ voice_shortcut: 'Ctrl+Shift+Z' })).toBe(false);
+    expect(pc.change({ voice_shortcut: 'Ctrl+Shift+V' })).toBe(true);
+    // Command+C is no menu key on Windows (it is the Windows key).
+    expect(pc.change({ voice_shortcut: 'Command+C' })).toBe(true);
   });
 
   it('registers nothing while the voice interface is hidden', () => {
@@ -96,21 +112,63 @@ describe('voice shortcuts', () => {
 });
 
 describe('toggleVoiceMode', () => {
-  it('turns Voice mode on and off as the user', () => {
+  const opens = (open: boolean) => vi.fn(() => Promise.resolve(open));
+
+  it('turns Voice mode on and off as the user', async () => {
     const voice = new VoiceModeService();
     const openNotice = vi.fn();
-    toggleVoiceMode({ voice, noticeSeen: () => true, openNotice });
+    const openWindow = opens(true);
+    await toggleVoiceMode({ voice, noticeSeen: () => true, openNotice, openWindow });
     expect(voice.get().on).toBe(true);
-    toggleVoiceMode({ voice, noticeSeen: () => true, openNotice });
+    await toggleVoiceMode({ voice, noticeSeen: () => true, openNotice, openWindow });
     expect(voice.get()).toMatchObject({ on: false, offReason: 'user' });
     expect(openNotice).not.toHaveBeenCalled();
   });
 
-  it('opens the first-time notice instead of turning on before it was seen', () => {
+  it('opens the first-time notice instead of turning on before it was seen', async () => {
     const voice = new VoiceModeService();
     const openNotice = vi.fn();
-    toggleVoiceMode({ voice, noticeSeen: () => false, openNotice });
+    const openWindow = opens(true);
+    await toggleVoiceMode({ voice, noticeSeen: () => false, openNotice, openWindow });
     expect(voice.get().on).toBe(false);
     expect(openNotice).toHaveBeenCalledTimes(1);
+    expect(openWindow).not.toHaveBeenCalled();
+  });
+
+  it("opens Alex's window before turning on, and stays off without one", async () => {
+    const voice = new VoiceModeService();
+    const order: string[] = [];
+    voice.onChange(() => order.push('on'));
+    await toggleVoiceMode({
+      voice,
+      noticeSeen: () => true,
+      openNotice: vi.fn(),
+      openWindow: () => {
+        order.push('window');
+        return Promise.resolve(true);
+      },
+    });
+    expect(order).toEqual(['window', 'on']);
+    voice.set(false, 'user');
+    await toggleVoiceMode({
+      voice,
+      noticeSeen: () => true,
+      openNotice: vi.fn(),
+      openWindow: opens(false),
+    });
+    expect(voice.get().on).toBe(false);
+  });
+});
+
+describe('voice:set', () => {
+  it('takes only the main window, and only while the voice interface shows', () => {
+    const voice = new VoiceModeService();
+    const main = { id: 1 };
+    const handler = voiceSetHandler(voice, (event: { id: number }) => event === main, true);
+    expect(() => handler({ on: true }, { id: 2 })).toThrow('forbidden');
+    expect(voice.get().on).toBe(false);
+    expect(handler({ on: true }, main).on).toBe(true);
+    const hidden = voiceSetHandler(voice, (event: { id: number }) => event === main, false);
+    expect(() => hidden({ on: false }, main)).toThrow('forbidden');
   });
 });

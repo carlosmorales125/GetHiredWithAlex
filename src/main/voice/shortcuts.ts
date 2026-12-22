@@ -7,29 +7,38 @@ interface GlobalShortcut {
   unregister(accelerator: string): void;
 }
 
-const MODIFIER_NAMES: Record<string, string> = {
-  commandorcontrol: 'cmdorctrl',
-  cmdorctrl: 'cmdorctrl',
-  command: 'command',
-  cmd: 'command',
-  control: 'control',
-  ctrl: 'control',
-  alt: 'alt',
-  option: 'alt',
-  altgr: 'altgr',
-  shift: 'shift',
-  super: 'super',
-  meta: 'super',
+/** Each modifier's key on this system: `CmdOrCtrl` is Command on a Mac, Control elsewhere. */
+const modifierKey = (name: string, platform: NodeJS.Platform): string => {
+  const mac = platform === 'darwin';
+  switch (name.toLowerCase()) {
+    case 'commandorcontrol':
+    case 'cmdorctrl':
+      return mac ? 'command' : 'control';
+    case 'command':
+    case 'cmd':
+    case 'super':
+    case 'meta':
+      return mac ? 'command' : 'super';
+    case 'control':
+    case 'ctrl':
+      return 'control';
+    case 'alt':
+    case 'option':
+      return 'alt';
+    default:
+      return name.toLowerCase();
+  }
 };
 
-/** One spelling for an accelerator, so "Shift+CmdOrCtrl+Z" and "CommandOrControl+Shift+Z" match. */
-export function normalizeAccelerator(accelerator: string): string {
+/**
+ * The keys an accelerator stands for on this system, so "Shift+CmdOrCtrl+Z", "Control+Shift+Z"
+ * on Windows and "Command+Shift+Z" on a Mac are the same.
+ */
+export function normalizeAccelerator(accelerator: string, platform: NodeJS.Platform): string {
   // Electron names "+" itself "Plus", so "+" only ever separates.
   const parts = accelerator.split('+');
   const key = parts.pop() ?? '';
-  const modifiers = parts
-    .map((part) => MODIFIER_NAMES[part.toLowerCase()] ?? part.toLowerCase())
-    .sort();
+  const modifiers = parts.map((part) => modifierKey(part, platform)).sort();
   return [...modifiers, key.toLowerCase()].join('+');
 }
 
@@ -57,16 +66,20 @@ const MENU_ACCELERATORS = [
   'Alt+CmdOrCtrl+H',
   'Control+Command+F',
   'F11',
-].map(normalizeAccelerator);
+];
 
-export const isMenuAccelerator = (accelerator: string) =>
-  MENU_ACCELERATORS.includes(normalizeAccelerator(accelerator));
+export const isMenuAccelerator = (accelerator: string, platform: NodeJS.Platform) =>
+  MENU_ACCELERATORS.some(
+    (taken) =>
+      normalizeAccelerator(taken, platform) === normalizeAccelerator(accelerator, platform),
+  );
 
 export interface VoiceShortcutsOptions {
   globalShortcut: GlobalShortcut;
   /** The user's toggle (`toggleVoiceMode`). */
   toggle: () => void;
   settings: () => Settings;
+  platform: NodeJS.Platform;
   /** Until V5, only test builds show voice; with it hidden nothing is registered. */
   shown: () => boolean;
 }
@@ -77,7 +90,7 @@ export interface VoiceShortcutsOptions {
  * while Chrome is in front. A shortcut that can't be registered is refused before it is saved.
  */
 export function createVoiceShortcuts(options: VoiceShortcutsOptions) {
-  const { globalShortcut, toggle, settings, shown } = options;
+  const { globalShortcut, toggle, settings, shown, platform } = options;
   let registered: string | null = null;
 
   const wanted = (next: Settings) =>
@@ -111,10 +124,10 @@ export function createVoiceShortcuts(options: VoiceShortcutsOptions) {
      * global shortcut, one the system let Alex register (which it now is).
      */
     accept(next: Settings): boolean {
-      if (isMenuAccelerator(next.voice_shortcut)) return false;
+      if (isMenuAccelerator(next.voice_shortcut, platform)) return false;
       return registerOnly(wanted(next));
     },
-    /** Registers what the saved settings ask for (at start). */
+    /** Registers what the saved settings ask for (at start, after any change, after a failed save). */
     apply(): void {
       registerOnly(wanted(settings()));
     },
@@ -126,15 +139,25 @@ export function createVoiceShortcuts(options: VoiceShortcutsOptions) {
 
 /**
  * The shortcut's toggle: the user's own action, like the button (rule V-6). Before the first-time
- * notice was read, it opens the notice in Alex's window instead of turning Voice mode on.
+ * notice was read, it opens the notice in Alex's window instead of turning Voice mode on. Turning
+ * on needs Alex's window, where the microphone is: it opens first, and with none, nothing turns on.
  */
-export function toggleVoiceMode(options: {
+export async function toggleVoiceMode(options: {
   voice: Pick<VoiceModeService, 'get' | 'set'>;
   noticeSeen: () => boolean;
   openNotice: () => void;
-}): void {
+  /** Opens Alex's window if it is closed; true once there is one. */
+  openWindow: () => Promise<boolean>;
+}): Promise<void> {
   const { voice } = options;
-  if (voice.get().on) voice.set(false, 'user');
-  else if (!options.noticeSeen()) options.openNotice();
-  else voice.set(true, 'user');
+  if (voice.get().on) {
+    voice.set(false, 'user');
+    return;
+  }
+  if (!options.noticeSeen()) {
+    options.openNotice();
+    return;
+  }
+  if (!(await options.openWindow()) || voice.get().on) return;
+  voice.set(true, 'user');
 }

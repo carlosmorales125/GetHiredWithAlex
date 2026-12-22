@@ -139,6 +139,9 @@ function toSummary(
  * application can see the work of another.
  */
 export class ApplicationService {
+  /** Each application's export in progress, the last one asked for. In memory only. */
+  private readonly exporting = new Map<string, Promise<boolean>>();
+
   constructor(private readonly options: Options) {
     const known = new Set(options.runs.list().map(({ id }) => id));
     for (const row of this.rows()) {
@@ -305,6 +308,8 @@ export class ApplicationService {
     const { runs } = this.options;
     const row = this.row(id);
     if (!row?.answerJson || runs.busy) return false;
+    // The files are being written again for the form: the run goes on once they are.
+    if (this.exporting.has(id)) return false;
     const status = runs.list().find((view) => view.id === id)?.status;
     // Stopped, as after a restart until the worker has its question back: the answer waits.
     if (status === 'stopped' || status === 'failed' || status === 'running') return false;
@@ -343,17 +348,58 @@ export class ApplicationService {
   /**
    * Writes the files from the approved documents, or the latest saved versions. Never before the
    * user approved them (also later, once sent, on request). True when the files were written.
+   * Never while the browser agent applies (it may be uploading them), except `whileFillWaits`:
+   * the caller checked that the agent waits for the user at one of its questions, and the run
+   * goes on only once the files are written (`exported`). One export of an application at a
+   * time, in the order asked.
    */
-  async exportFiles(
+  exportFiles(
+    id: string,
+    given?: { resume: TailoredResume; letter: Letter },
+    { whileFillWaits = false }: { whileFillWaits?: boolean } = {},
+  ): Promise<boolean> {
+    const row = this.row(id);
+    const status = row?.status as ApplicationStatus | undefined;
+    const allowed =
+      status !== undefined &&
+      (APPROVED_STATUSES.has(status) || (whileFillWaits && status === 'applying'));
+    if (!allowed) return Promise.resolve(false);
+    const before = this.exporting.get(id);
+    // With none in progress it starts now, reading the documents as they are.
+    const write = before
+      ? before.catch(() => false).then(() => this.writeFiles(id, given))
+      : this.writeFiles(id, given);
+    // Alex may be closing by the time a waiting export starts: it writes nothing then.
+    const done = write
+      .catch(() => false)
+      .finally(() => {
+        if (this.exporting.get(id) !== done) return;
+        this.exporting.delete(id);
+        // An answer that waited for the files may go now.
+        try {
+          if (this.row(id)?.answerJson) this.options.next?.();
+        } catch {
+          // Alex is closing: nothing waits any more.
+        }
+      });
+    this.exporting.set(id, done);
+    return done;
+  }
+
+  /** Resolves once no export of the application is in progress: at once when none is. */
+  async exported(id: string): Promise<void> {
+    for (let pending = this.exporting.get(id); pending; pending = this.exporting.get(id)) {
+      await pending.catch(() => false);
+    }
+  }
+
+  private async writeFiles(
     id: string,
     given?: { resume: TailoredResume; letter: Letter },
   ): Promise<boolean> {
     const row = this.row(id);
     const exporter = this.options.exportDocuments;
-    // While applying too: a change made while the browser agent waits goes to the form's files.
-    const approved =
-      APPROVED_STATUSES.has(row?.status as ApplicationStatus) || row?.status === 'applying';
-    if (!row || !approved || !exporter) return false;
+    if (!row || !exporter) return false;
     const latest = <K extends 'resume' | 'letter'>(kind: K) =>
       this.documents(id).findLast((version) => version.kind === kind)?.content;
     const resume = given?.resume ?? (latest('resume') as TailoredResume | undefined);

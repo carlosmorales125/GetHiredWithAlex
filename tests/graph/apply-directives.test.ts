@@ -287,6 +287,29 @@ describe('directives in the browser agent', () => {
     expect(site.log.submitted).toBe(false);
   });
 
+  it('tells main which page holds each file it uploaded, on every page read after', async () => {
+    const { start } = run();
+    await start();
+    const reads = events.flatMap((event) =>
+      event.type === 'harness:progress' && event.payload.form
+        ? [{ fields: event.payload.form.fields, uploads: event.payload.uploads ?? [] }]
+        : [],
+    );
+    const first = reads.find(({ fields }) => fields.some(({ kind }) => kind === 'file'))!;
+    const later = reads.at(-1)!;
+    expect(later.fields.some(({ kind }) => kind === 'file')).toBe(false);
+    // The files went up on the form's first page; the page open now is a later one.
+    expect(later.uploads).toEqual(
+      expect.arrayContaining([
+        { file: 'resume', label: 'Resume/CV', page: 1, here: false },
+        expect.objectContaining({ file: 'cover_letter', page: 1, here: false }),
+      ]),
+    );
+    expect(first).toBeDefined();
+    // Labels and page numbers only: no path, no address.
+    expect(JSON.stringify(later.uploads)).not.toMatch(/docs|https?:/);
+  });
+
   it('tells main the ids of the directives each read took, once its step is saved', async () => {
     const { start, box } = run();
     const phone = value('Phone', '+1 404 555 0199');

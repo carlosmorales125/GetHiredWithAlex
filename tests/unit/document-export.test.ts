@@ -1,7 +1,7 @@
 import { mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import { writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 import JSZip from 'jszip';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { LANGUAGE_CODES } from '@shared/languages';
@@ -190,6 +190,43 @@ describe('exportDocuments', () => {
       }
     }
   }, 20_000);
+
+  it('replaces each file whole: a reader during the export gets the old file, never part of the new', async () => {
+    const first = await exportDocuments(input, {
+      ...options(),
+      printPdf: (_html: string, path: string) => writeFile(path, 'OLD PDF'),
+    });
+    const resume = first.files.find((file) => file.kind === 'resume' && file.format === 'pdf')!;
+    const seen: string[] = [];
+    await exportDocuments(input, {
+      ...options(),
+      printPdf: async (_html: string, path: string) => {
+        await writeFile(path, 'NEW');
+        // An upload reading the file while the export writes it.
+        seen.push(readFileSync(resume.path, 'utf8'));
+      },
+    });
+    expect(seen[0]).toBe('OLD PDF');
+    expect(readFileSync(resume.path, 'utf8')).toBe('NEW');
+    // No half-written file is left behind.
+    expect(readdirSync(dirname(resume.path)).filter((name) => name.startsWith('.'))).toEqual([]);
+  });
+
+  it('leaves the old file when writing the new one fails', async () => {
+    const first = await exportDocuments(input, options());
+    const resume = first.files.find((file) => file.kind === 'resume' && file.format === 'pdf')!;
+    await expect(
+      exportDocuments(input, {
+        ...options(),
+        printPdf: async (_html: string, path: string) => {
+          await writeFile(path, 'HALF');
+          throw new Error('The printer went away');
+        },
+      }),
+    ).rejects.toThrow();
+    expect(readFileSync(resume.path, 'utf8')).toBe('PDF');
+    expect(readdirSync(dirname(resume.path)).filter((name) => name.startsWith('.'))).toEqual([]);
+  });
 
   it('replaces the files when the documents change', async () => {
     await exportDocuments(input, options());

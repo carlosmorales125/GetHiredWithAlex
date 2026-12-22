@@ -1474,7 +1474,7 @@ describe('the form the browser agent fills', () => {
 
   it('offers to replace the upload after a change to a document the form holds the old file of', async () => {
     const uploadedFile = vi.fn((_id: string, kind: string) =>
-      kind === 'resume' ? 'Resume/CV' : null,
+      kind === 'resume' ? { label: 'Resume/CV', page: 2, here: true } : null,
     );
     const { run } = fill({ uploadedFile });
     const done = await run(
@@ -1484,5 +1484,20 @@ describe('the form the browser agent fills', () => {
     expect(done.reply?.key).toBe('reply.editedUpload');
     expect(done.reply?.params.field).toBe('Resume/CV');
     expect(uploadedFile).toHaveBeenCalledWith(APP, 'resume');
+  });
+
+  it("says which earlier page still holds the old file, since Alex can't go back to it", async () => {
+    const { run } = fill({
+      uploadedFile: (_id: string, kind: string) =>
+        kind === 'resume' ? { label: 'Resume/CV', page: 1, here: false } : null,
+    });
+    const done = await run(
+      { name: 'remove_item', args: { section: 'Acme Health', item: 2 } },
+      onForm({ document: 'resume' }),
+    );
+    expect(done.reply).toEqual({
+      key: 'reply.editedUploadEarlier',
+      params: { changes: expect.any(String) as unknown, field: 'Resume/CV', page: 1 },
+    });
   });
 });

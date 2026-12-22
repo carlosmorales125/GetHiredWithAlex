@@ -559,8 +559,9 @@ export class DocumentEditService {
     // Approved documents get their files again, from the latest versions; so do the documents of
     // a form being filled, which may then upload the new file.
     const status = this.options.applications.get(id)?.status;
-    if (status === 'documents_ready' || status === 'applying') {
-      void this.options.applications.exportFiles(id);
+    if (status === 'documents_ready') void this.options.applications.exportFiles(id);
+    else if (status === 'applying' && (this.options.fillWaiting?.(id) ?? false)) {
+      void this.options.applications.exportFiles(id, undefined, { whileFillWaits: true });
     }
     this.options.onChange(id);
   }

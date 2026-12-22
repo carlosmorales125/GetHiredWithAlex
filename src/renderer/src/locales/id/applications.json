@@ -414,14 +414,14 @@
       "form": "Seluruh formulir",
       "said": "Anda bilang \"{heard}\"",
       "did": {
-        "value": "Mengisi jawaban Anda",
-        "skip": "Membiarkannya kosong",
-        "skip_optional": "Melewati pertanyaan opsional",
-        "upload": "Mengunggah file baru",
-        "pause": "Berhenti sejenak",
+        "value": "Diminta mengisi jawaban Anda",
+        "skip": "Diminta membiarkannya kosong",
+        "skip_optional": "Diminta melewati pertanyaan opsional",
+        "upload": "Diminta mengunggah file baru",
+        "pause": "Diminta berhenti sejenak",
         "take_over": "Menyerahkan halaman kepada Anda",
         "resume": "Melanjutkan",
-        "next_page": "Lanjut ke halaman berikutnya",
+        "next_page": "Diminta lanjut ke halaman berikutnya",
         "dropped": "Tidak dipakai: pengisian selesai lebih dulu"
       }
     }

@@ -2,6 +2,7 @@ import { Command, INTERRUPT, isInterrupted, START } from '@langchain/langgraph';
 import { graphContracts, type GraphName, type HarnessEvent } from '@shared/harness';
 import type { Page } from '@shared/job';
 import type { FillSetup } from '@shared/apply';
+import type { FormUpload } from '@shared/harness';
 import type { PageField } from '../mcp/snapshot';
 import { contextFields } from '../fill/form-context';
 import { questionKey } from '../fill/plan-page';
@@ -51,6 +52,9 @@ interface Options {
  * the other graphs, and one for commands, so a command can run while an application does. Every finished step is saved under the run's id, so a run
  * can go on after a question, a problem, a cancel or a crash.
  */
+/** The most uploads a progress event names. */
+const MAX_UPLOADS = 20;
+
 export class Runner {
   private active: { runId: string; stop: AbortController; ended: Promise<void> } | null = null;
   /** Ids of the directives each run took since its last `take_directives` step was told. */
@@ -164,10 +168,12 @@ export class Runner {
         // such as the form the browser agent fills, which stay in the worker.
         const { page } = (finishedNode === 'ingest_job' ? (update ?? {}) : {}) as { page?: Page };
         // The form only as requests may name it: labels and kinds, never values.
-        const form =
+        const read =
           name === 'apply' && finishedNode === 'snapshot_page'
             ? await this.formOf(graph, runId, update)
             : undefined;
+        const form = read === undefined ? undefined : (read?.form ?? null);
+        const uploads = read?.uploads;
         // Told once the step is saved: a step that crashed before took nothing for good.
         const taken = finishedNode === 'take_directives' ? this.taken.get(runId) : undefined;
         if (taken) this.taken.delete(runId);
@@ -178,6 +184,7 @@ export class Runner {
             finishedNode,
             ...(page ? { page } : {}),
             ...(form !== undefined ? { form } : {}),
+            ...(uploads ? { uploads } : {}),
             ...(taken && taken.length > 0 ? { taken } : {}),
           },
         });
@@ -201,24 +208,44 @@ export class Runner {
     runId: string,
     update: unknown,
   ): Promise<
-    { language: FillSetup['language']; fields: ReturnType<typeof contextFields> } | null | undefined
+    | {
+        form: { language: FillSetup['language']; fields: ReturnType<typeof contextFields> };
+        uploads: FormUpload[];
+      }
+    | null
+    | undefined
   > {
     const read = (update ?? {}) as { page?: { fields?: PageField[] }; pageUrl?: string | null };
     if (!read.page?.fields) return undefined;
     if (typeof read.pageUrl !== 'string') return null;
     const state = await graph.getState(configFor(runId));
-    const values = state.values as { fill?: FillSetup | null; uploaded?: string[] };
+    const values = state.values as {
+      fill?: FillSetup | null;
+      uploaded?: string[];
+      pages?: string[];
+      uploads?: { url: string; label: string; file: FormUpload['file'] }[];
+    };
     const fill = values.fill ?? null;
     if (!fill) return null;
     const pageUrl = read.pageUrl;
     const uploaded = values.uploaded ?? [];
+    const pages = values.pages ?? [];
     return {
-      language: fill.language,
-      fields: contextFields(read.page.fields, {
-        ...fill,
-        // A file field holds a file once Alex uploaded one there: the page doesn't say.
-        uploaded: (label) => uploaded.includes(`${pageUrl}|${questionKey(label)}`),
-      }),
+      form: {
+        language: fill.language,
+        fields: contextFields(read.page.fields, {
+          ...fill,
+          // A file field holds a file once Alex uploaded one there: the page doesn't say.
+          uploaded: (label) => uploaded.includes(`${pageUrl}|${questionKey(label)}`),
+        }),
+      },
+      // Which of the application's files went to which page: labels and page numbers only.
+      uploads: (values.uploads ?? []).slice(-MAX_UPLOADS).map(({ url, label, file }) => ({
+        file,
+        label: label.slice(0, 500),
+        page: pages.indexOf(url) + 1,
+        here: url === pageUrl,
+      })),
     };
   }
 

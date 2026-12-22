@@ -178,6 +178,21 @@ const State = new StateSchema({
    * the page shows them filled ("change the phone to …"), once, by the next plan that has them.
    */
   retype: z.array(z.string()).default([]),
+  /** The form's pages that asked something, in the order Alex read them first. */
+  pages: z.array(z.string()).default([]),
+  /**
+   * Each of the application's files Alex uploaded, with the page and field it went to: main
+   * tells the person which page still holds an old file after a change to the document.
+   */
+  uploads: z
+    .array(
+      z.object({
+        url: z.string(),
+        label: z.string(),
+        file: z.enum(['resume', 'cover_letter']),
+      }),
+    )
+    .default([]),
 });
 type State = typeof State.State;
 
@@ -669,7 +684,7 @@ export function buildApply({
         await needBrowser(browser).download(signal);
         return { browserReady: true };
       })
-      .addNode('open_page', async ({ pageUrl, url, uploaded }: State, { signal }) => {
+      .addNode('open_page', async ({ pageUrl, url, uploaded, uploads }: State, { signal }) => {
         const open = needBrowser(browser);
         const address = pageUrl ?? url!;
         const call = openCall(address, url!);
@@ -685,10 +700,11 @@ export function buildApply({
           session: open.session(),
           // A page opened again has lost its uploads, and gets them again.
           uploaded: uploaded.filter((done) => !done.startsWith(`${address}|`)),
+          uploads: uploads.filter((done) => done.url !== address),
           plan: [],
         };
       })
-      .addNode('snapshot_page', async ({ url, pageUrl, session }: State, { signal }) => {
+      .addNode('snapshot_page', async ({ url, pageUrl, session, pages }: State, { signal }) => {
         // A new browser since the page was opened, after a restart or a crash: open it again.
         if (needBrowser(browser).session() !== session) return { next: 'reopen', plan: [] };
         const page = await readPage(needBrowser(browser), signal, pageUrl ?? url!);
@@ -698,6 +714,9 @@ export function buildApply({
           page,
           pageUrl: page.url,
           plan: [],
+          ...(page.fields.length > 0 && !pages.includes(page.url)
+            ? { pages: [...pages, page.url] }
+            : {}),
           // "Next page" was said for the page it was said on, never a later one.
           ...(pageUrl !== null && page.url !== pageUrl ? { goOnAsked: false } : {}),
         };
@@ -864,7 +883,15 @@ export function buildApply({
           steps: state.steps + 1,
           ...(isValue ? { tries: { ...state.tries, [key]: (state.tries[key] ?? 0) + 1 } } : {}),
           ...(action.kind === 'upload'
-            ? { uploaded: [...state.uploaded, `${page.url}|${key}`] }
+            ? {
+                uploaded: [...state.uploaded, `${page.url}|${key}`],
+                uploads: [
+                  ...state.uploads.filter(
+                    (done) => done.url !== page.url || done.label !== planned!.label,
+                  ),
+                  { url: page.url, label: planned!.label, file: action.file },
+                ],
+              }
             : {}),
           ...(action.kind === 'click' ? { pageUrl: page.url } : {}),
           fills:

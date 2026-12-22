@@ -7,11 +7,12 @@ import {
   type DocumentPart,
   type EditOutcome,
 } from '@shared/document-edits';
-import { graphContracts, type RunView } from '@shared/harness';
+import { graphContracts, type FormUpload, type RunView } from '@shared/harness';
 import type { Reply } from '@shared/replies';
 import type { z } from 'zod';
 import type { DocumentEditService, RequestedEdits } from './document-edit-service';
 import type { RunService } from './run-service';
+import { editedReply } from '../voice/upload-offer';
 
 /** A free-form request to change a document, from a command run. */
 export interface EditRequest {
@@ -41,7 +42,7 @@ interface Options {
    * The label of the file field on the form being filled that holds the document's old file, if
    * any: the reply says so, and offers to upload the new one.
    */
-  uploadedFile?: (applicationId: string, kind: DocumentKind) => string | null;
+  uploadedFile?: (applicationId: string, kind: DocumentKind) => Omit<FormUpload, 'file'> | null;
 }
 
 /** Resumes of one run after the worker lost it, before Alex gives up on it. */
@@ -264,18 +265,15 @@ export class EditRunService {
         );
     // A JSON array: entries' names may hold any character.
     const parts = JSON.stringify(changeParts(changes, now?.content));
-    const field =
-      result.stated.length > 0
-        ? null
-        : (this.options.uploadedFile?.(edit.applicationId, edit.kind) ?? null);
+    // What the person said in their own words may go to the base resume too, from the review;
+    // that offer is made only away from a form being filled.
+    const upload = this.options.uploadedFile?.(edit.applicationId, edit.kind) ?? null;
     return {
-      // What the person said in their own words may go to the base resume too, from the review.
-      reply:
-        field !== null
-          ? reply('reply.editedUpload', { changes: parts, field })
-          : reply(result.stated.length > 0 ? 'reply.statedOffer' : 'reply.edited', {
-              changes: parts,
-            }),
+      reply: editedReply(
+        parts,
+        upload,
+        result.stated.length > 0 ? 'reply.statedOffer' : 'reply.edited',
+      ),
       versionId: (shown || now)?.id ?? null,
     };
   }

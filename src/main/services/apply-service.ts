@@ -12,12 +12,11 @@ import {
 import type { ContextField, FormContext } from '@shared/command-context';
 import { directiveSchema, MAX_DIRECTIVES, type Directive } from '@shared/directives';
 import type { DocumentKind } from '@shared/document-edits';
-import { graphContracts } from '@shared/harness';
+import { graphContracts, type FormUpload } from '@shared/harness';
 import type { Settings } from '@shared/settings';
 import type { AlexDatabase } from '../db';
 import { applications, jobs } from '../db/schema';
 import { knownAnswer } from '../fill/known-answer';
-import { fileFor } from '../fill/plan-page';
 import type { RunService } from './run-service';
 
 interface Options {
@@ -39,6 +38,11 @@ interface Options {
   keep: (where: 'details' | 'answers', question: string, answer: string) => boolean;
   /** Asks the queue to start what comes next. */
   next?: () => void;
+  /**
+   * Resolves once the application's files are no longer being written: a change made while the
+   * agent waited is written again before the run, which may upload them, goes on.
+   */
+  exported?: (id: string) => Promise<void>;
   /** Puts the job first in the queue, for something the user started. */
   toFront?: (jobId: string) => void;
   /** Applying for the job is over, however it ended: the queue doesn't start it again. */
@@ -109,6 +113,8 @@ const kindOf = (question: unknown) =>
 export class ApplyService {
   /** The last form each application's browser agent read: fields, never values. In memory only. */
   private readonly forms = new Map<string, Omit<FormContext, 'applicationId'>>();
+  /** The application's files each run uploaded, and to which page. In memory only. */
+  private readonly uploads = new Map<string, FormUpload[]>();
   /** Directives each run was handed and hasn't taken yet, by their id. In memory only. */
   private readonly sent = new Map<string, Map<string, Sent>>();
   /** What the user told each run while it filled, for its fill log. In memory only. */
@@ -178,6 +184,8 @@ export class ApplyService {
     ) {
       this.options.keep(given.save, question.data.field.label, given.value);
     }
+    // Never on to an upload while its file is half written.
+    await this.options.exported?.(id);
     if (runs.busy) {
       this.change(id, { answerJson: JSON.stringify(given) });
       return true;
@@ -263,16 +271,17 @@ export class ApplyService {
   }
 
   /**
-   * The label of the field on the form being filled that holds the application's file of this
-   * document, uploaded by Alex before the document changed; null when there is none.
+   * Where the form being filled holds the application's file of this document, uploaded by Alex
+   * in this run before the document changed: the field's label, the form's page (from 1) and
+   * whether that page is the one open now. The one open now first, else the last uploaded. Null
+   * when the run uploaded none, or isn't filling.
    */
-  uploadedFile(id: string, kind: DocumentKind): string | null {
-    const form = this.form(id);
+  uploadedFile(id: string, kind: DocumentKind): Omit<FormUpload, 'file'> | null {
+    if (!this.filling(id)) return null;
     const file = kind === 'resume' ? 'resume' : 'cover_letter';
-    const field = form?.fields.find(
-      (one) => one.kind === 'file' && one.filled && fileFor(one.label) === file,
-    );
-    return field?.label ?? null;
+    const uploads = (this.uploads.get(id) ?? []).filter((one) => one.file === file);
+    const found = uploads.find((one) => one.here) ?? uploads.at(-1);
+    return found ? { label: found.label, page: found.page, here: found.here } : null;
   }
 
   /** Whether the browser agent waits at one of its questions while it fills the form. */
@@ -306,9 +315,14 @@ export class ApplyService {
   }
 
   /** The browser agent read a page of the application's form; null: a page off the job's site. */
-  formRead(id: string, form: Omit<FormContext, 'applicationId'> | null): void {
+  formRead(
+    id: string,
+    form: Omit<FormContext, 'applicationId'> | null,
+    uploads?: readonly FormUpload[],
+  ): void {
     if (form) this.forms.set(id, form);
     else this.forms.delete(id);
+    if (uploads) this.uploads.set(id, [...uploads]);
   }
 
   /**
@@ -344,6 +358,7 @@ export class ApplyService {
       await runs.discard(id);
     }
     this.forms.delete(id);
+    this.uploads.delete(id);
     this.dropSent(id);
     this.voiceLog.delete(id);
     const row = this.row(id);
@@ -379,9 +394,18 @@ export class ApplyService {
   }
 
   /** Call this whenever a run changes. */
+  /**
+   * The worker stopped (a crash, or a restart): the mailbox went with it, so what the runs never
+   * took is dropped now, and the person told, rather than when the run ends.
+   */
+  workerStopped(): void {
+    for (const id of [...this.sent.keys()]) this.dropSent(id);
+  }
+
   runsChanged(): void {
     const listed = new Set(this.options.runs.list().map(({ id }) => id));
     for (const id of this.forms.keys()) if (!listed.has(id)) this.forms.delete(id);
+    for (const id of this.uploads.keys()) if (!listed.has(id)) this.uploads.delete(id);
     for (const id of this.sent.keys()) if (!listed.has(id)) this.dropSent(id);
     for (const id of this.voiceLog.keys()) if (!listed.has(id)) this.voiceLog.delete(id);
     for (const view of this.options.runs.list()) {
@@ -390,7 +414,10 @@ export class ApplyService {
       // reads it again first.
       if (view.status !== 'running' && view.status !== 'question') this.forms.delete(view.id);
       // Over: what it never took is dropped. A stopped run that goes on still has its mailbox.
-      if (view.status === 'done') this.dropSent(view.id);
+      if (view.status === 'done') {
+        this.dropSent(view.id);
+        this.uploads.delete(view.id);
+      }
       if (view.status !== 'done' || !this.row(view.id)) continue;
       const result = graphContracts.apply.result.safeParse(view.result);
       const sent = result.success && result.data.outcome === 'submitted';

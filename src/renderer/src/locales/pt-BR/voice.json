@@ -201,7 +201,7 @@
       "skipOptional": "Certo. Vou deixar de fora as perguntas que não são obrigatórias.",
       "nextPage": "Certo. Vou seguir para a próxima página.",
       "pause": "Certo. Vou pausar depois desta etapa. Diga \"continuar\" quando quiser.",
-      "takeOver": "Pode seguir. Alex não vai mexer na página até você dizer \"continuar\".",
+      "takeOver": "Pode seguir. Não vou mexer na página até você dizer \"continuar\".",
       "resumed": "Certo. Seguindo com o formulário.",
       "notPaused": "O preenchimento não está pausado agora.",
       "dropped": "O preenchimento terminou antes que eu pudesse usar o que você disse."
@@ -216,7 +216,8 @@
       "field": "\"{field}\" é {need, select, required {obrigatório} other {opcional}}. Pede {fieldKind, select, select {uma opção de uma lista} radio {uma entre várias opções} checkbox {uma caixa de seleção} file {um arquivo para enviar} date {uma data} number {um número} email {um endereço de e-mail} tel {um número de telefone} url {um link} textarea {uma resposta escrita mais longa} other {uma resposta escrita curta}}.",
       "options": "\"{field}\" é {need, select, required {obrigatório} other {opcional}}. Pede {fieldKind, select, select {uma opção de uma lista} radio {uma entre várias opções} checkbox {uma caixa de seleção} file {um arquivo para enviar} date {uma data} number {um número} email {um endereço de e-mail} tel {um número de telefone} url {um link} textarea {uma resposta escrita mais longa} other {uma resposta escrita curta}}. As opções são {options}."
     },
-    "editedUpload": "Feito. Alex mudou: {changes}. O formulário ainda tem o arquivo antigo em \"{field}\". Diga \"envie o arquivo novo\" para substituí-lo."
+    "editedUpload": "Feito. Alex mudou: {changes}. O formulário ainda tem o arquivo antigo em \"{field}\". Diga \"envie o arquivo novo\" para substituí-lo.",
+    "editedUploadEarlier": "Feito. Alex mudou: {changes}. A página {page, number} do formulário ainda tem o arquivo antigo em \"{field}\". Alex não consegue voltar lá, então substitua você o arquivo nessa página antes de enviar."
   },
   "placeholder": {
     "dictated": "(o que você digitou)",

@@ -414,14 +414,14 @@
       "form": "Todo el formulario",
       "said": "Dijiste «{heard}»",
       "did": {
-        "value": "Puso tu respuesta",
-        "skip": "Lo dejó vacío",
-        "skip_optional": "Dejó fuera las preguntas opcionales",
-        "upload": "Subió el archivo nuevo",
-        "pause": "Hizo una pausa",
+        "value": "Pediste poner tu respuesta",
+        "skip": "Pediste dejarlo vacío",
+        "skip_optional": "Pediste dejar fuera las preguntas opcionales",
+        "upload": "Pediste subir el archivo nuevo",
+        "pause": "Pediste una pausa",
         "take_over": "Te dejó la página",
         "resume": "Siguió",
-        "next_page": "Pasó a la página siguiente",
+        "next_page": "Pediste pasar a la página siguiente",
         "dropped": "No se usó: el rellenado terminó antes"
       }
     }

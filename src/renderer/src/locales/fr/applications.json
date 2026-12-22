@@ -414,14 +414,14 @@
       "form": "Tout le formulaire",
       "said": "Vous avez dit « {heard} »",
       "did": {
-        "value": "A mis votre réponse",
-        "skip": "L’a laissé vide",
-        "skip_optional": "A laissé de côté les questions facultatives",
-        "upload": "A envoyé le nouveau fichier",
-        "pause": "A fait une pause",
+        "value": "Vous avez demandé de mettre votre réponse",
+        "skip": "Vous avez demandé de le laisser vide",
+        "skip_optional": "Vous avez demandé de laisser de côté les questions facultatives",
+        "upload": "Vous avez demandé d’envoyer le nouveau fichier",
+        "pause": "Vous avez demandé une pause",
         "take_over": "Vous a laissé la page",
         "resume": "A continué",
-        "next_page": "Est passé à la page suivante",
+        "next_page": "Vous avez demandé de passer à la page suivante",
         "dropped": "Non utilisé : le remplissage s’est terminé avant"
       }
     }

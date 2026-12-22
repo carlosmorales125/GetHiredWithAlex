@@ -201,7 +201,7 @@
       "skipOptional": "Baik. Saya akan melewati pertanyaan yang tidak wajib.",
       "nextPage": "Baik. Saya akan lanjut ke halaman berikutnya.",
       "pause": "Baik. Saya akan berhenti sejenak setelah langkah ini. Katakan \"lanjutkan\" saat Anda siap.",
-      "takeOver": "Silakan. Alex tidak akan menyentuh halaman sampai Anda bilang \"lanjutkan\".",
+      "takeOver": "Silakan. Saya tidak akan menyentuh halaman sampai Anda bilang \"lanjutkan\".",
       "resumed": "Baik. Lanjut mengisi formulir.",
       "notPaused": "Pengisian sedang tidak dijeda.",
       "dropped": "Pengisian selesai sebelum saya sempat memakai yang Anda katakan."
@@ -216,7 +216,8 @@
       "field": "\"{field}\" bersifat {need, select, required {wajib} other {opsional}}. Isinya {fieldKind, select, select {pilihan dari daftar} radio {salah satu dari beberapa pilihan} checkbox {kotak centang} file {file untuk diunggah} date {tanggal} number {angka} email {alamat email} tel {nomor telepon} url {tautan} textarea {jawaban tertulis yang lebih panjang} other {jawaban tertulis singkat}}.",
       "options": "\"{field}\" bersifat {need, select, required {wajib} other {opsional}}. Isinya {fieldKind, select, select {pilihan dari daftar} radio {salah satu dari beberapa pilihan} checkbox {kotak centang} file {file untuk diunggah} date {tanggal} number {angka} email {alamat email} tel {nomor telepon} url {tautan} textarea {jawaban tertulis yang lebih panjang} other {jawaban tertulis singkat}}. Pilihannya {options}."
     },
-    "editedUpload": "Selesai. Yang diubah Alex: {changes}. Formulir masih memuat file lama di \"{field}\". Katakan \"unggah file baru\" untuk menggantinya."
+    "editedUpload": "Selesai. Yang diubah Alex: {changes}. Formulir masih memuat file lama di \"{field}\". Katakan \"unggah file baru\" untuk menggantinya.",
+    "editedUploadEarlier": "Selesai. Yang diubah Alex: {changes}. Halaman {page, number} formulir masih memuat file lama di \"{field}\". Alex tidak bisa kembali ke sana, jadi ganti sendiri file di halaman itu sebelum mengirim."
   },
   "placeholder": {
     "dictated": "(yang Anda ketik)",

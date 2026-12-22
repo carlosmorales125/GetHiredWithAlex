@@ -201,7 +201,7 @@
       "skipOptional": "わかりました。必須でない質問は飛ばします。",
       "nextPage": "わかりました。次のページに進みます。",
       "pause": "わかりました。この手順のあとで一時停止します。準備ができたら「続けて」と言ってください。",
-      "takeOver": "どうぞ。「続けて」と言われるまで、Alex はこのページに触れません。",
+      "takeOver": "どうぞ。「続けて」と言われるまで、このページには触れません。",
       "resumed": "わかりました。フォームの入力を続けます。",
       "notPaused": "今は入力を一時停止していません。",
       "dropped": "お伝えいただいた内容を使う前に、入力が終わりました。"
@@ -216,7 +216,8 @@
       "field": "「{field}」は{need, select, required {必須} other {任意}}です。入力するのは{fieldKind, select, select {リストからの選択} radio {いくつかの選択肢から一つ} checkbox {チェックボックス} file {アップロードするファイル} date {日付} number {数値} email {メールアドレス} tel {電話番号} url {リンク} textarea {長めの記述} other {短い記述}}です。",
       "options": "「{field}」は{need, select, required {必須} other {任意}}です。入力するのは{fieldKind, select, select {リストからの選択} radio {いくつかの選択肢から一つ} checkbox {チェックボックス} file {アップロードするファイル} date {日付} number {数値} email {メールアドレス} tel {電話番号} url {リンク} textarea {長めの記述} other {短い記述}}です。選択肢は {options} です。"
     },
-    "editedUpload": "完了しました。Alex が変更した箇所: {changes}。フォームの「{field}」はまだ古いファイルのままです。置き換えるには「新しいファイルをアップロードして」と言ってください。"
+    "editedUpload": "完了しました。Alex が変更した箇所: {changes}。フォームの「{field}」はまだ古いファイルのままです。置き換えるには「新しいファイルをアップロードして」と言ってください。",
+    "editedUploadEarlier": "完了しました。Alex が変更した箇所: {changes}。フォームの {page, number} ページ目の「{field}」はまだ古いファイルのままです。Alex はそのページに戻れないため、送信する前にご自身で置き換えてください。"
   },
   "placeholder": {
     "dictated": "（入力した内容）",

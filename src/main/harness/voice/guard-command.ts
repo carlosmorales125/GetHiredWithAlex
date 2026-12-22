@@ -247,12 +247,31 @@ function holdsRun(whole: readonly string[], part: readonly string[]): boolean {
   return false;
 }
 
+/** Folded for a literal comparison: case, accents and spacing aside, punctuation kept. */
+const literal = (text: string) => fold(text).normalize('NFD').replace(/\p{M}/gu, '');
+
+/** A letter or digit: a value's edge must not touch one, or it is part of another word. */
+const WORD_CHARACTER = /[\p{L}\p{N}]/u;
+
 /**
- * Whether the person said the value, as whole words in a row ("female" never holds "male"). With
- * no request to check it against, no.
+ * Whether the person said the value: its characters, punctuation and all, as they come in the
+ * request, and starting and ending at whole words ("female" never holds "male", "1 2 3" never
+ * holds "1.2.3"). With no request to check it against, no.
  */
-const said = (value: string, request: string | undefined): boolean =>
-  request !== undefined && holdsRun(tokens(request), tokens(value));
+function said(value: string, request: string | undefined): boolean {
+  if (request === undefined) return false;
+  const part = literal(value);
+  const whole = literal(request);
+  if (!part) return false;
+  for (let at = whole.indexOf(part); at !== -1; at = whole.indexOf(part, at + 1)) {
+    const before = whole[at - 1] ?? '';
+    const after = whole[at + part.length] ?? '';
+    const startsWord = !WORD_CHARACTER.test(part[0]!) || !WORD_CHARACTER.test(before);
+    const endsWord = !WORD_CHARACTER.test(part.at(-1)!) || !WORD_CHARACTER.test(after);
+    if (startsWord && endsWord) return true;
+  }
+  return false;
+}
 
 /** A choice as compared with a value: the same words in the same order. */
 const sameWords = (a: string, b: string) => tokens(a).join(' ') === tokens(b).join(' ');

@@ -214,6 +214,8 @@ async function start(environment: Environment): Promise<void> {
   let commands: CommandService | undefined;
   // eslint-disable-next-line prefer-const -- set below, once the command service exists.
   let voiceSession: VoiceSession | undefined;
+  /** Set once the browser agent's service exists: a lost worker loses its mailbox too. */
+  let mailboxLost = () => {};
   // eslint-disable-next-line prefer-const -- set below, once the document services exist.
   let editRuns: EditRunService | undefined;
   const hostServices = {
@@ -265,7 +267,10 @@ async function start(environment: Environment): Promise<void> {
         .workerStarted()
         .then(() => commands?.workerStarted())
         .then(() => queue?.next());
-    } else runs.workerStopped();
+    } else {
+      runs.workerStopped();
+      mailboxLost();
+    }
     send('worker:statusChanged', status);
   });
 
@@ -320,7 +325,7 @@ async function start(environment: Environment): Promise<void> {
     },
     onPage: (runId, page) => jobs.pageRead(runId, page),
     // An apply run's id is its application's.
-    onForm: (runId, form) => apply.formRead(runId, form),
+    onForm: (runId, form, uploads) => apply.formRead(runId, form, uploads),
     onTaken: (runId, ids) => apply.taken(runId, ids),
     // An edit run's requests count toward its application's documents, as History shows them.
     chargeTo: (runId) => editRuns?.applicationOf(runId) ?? null,
@@ -583,6 +588,7 @@ async function start(environment: Environment): Promise<void> {
     },
     next,
     toFront: (jobId) => jobs.toFront(jobId),
+    exported: (id) => applications.exported(id),
     applied: (jobId) => jobs.setBatch(jobId, 'documents'),
     // What a command told the run, which ended before it used it: the command's follow-up.
     onDropped: (commandRunId) =>
@@ -592,6 +598,7 @@ async function start(environment: Environment): Promise<void> {
       sendQueue();
     },
   });
+  mailboxLost = () => apply.workerStopped();
   // The one interrupt API; the command graph (voice V1) is its first user, so no IPC yet.
   const interrupts = new InterruptService({
     runs,

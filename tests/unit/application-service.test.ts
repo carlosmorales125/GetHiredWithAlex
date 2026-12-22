@@ -81,13 +81,18 @@ function create() {
       exported.push({ ...application, ...documents });
       if (exportFails) return Promise.reject(new Error('disk full'));
       if (exportHangs) return new Promise<never>(() => {});
-      return Promise.resolve({
+      const files = {
         folder: '/docs/a',
         files: [
-          { kind: 'resume', format: 'pdf', path: '/docs/a/Maria_Resume.pdf' },
-          { kind: 'letter', format: 'docx', path: '/docs/a/Maria_Cover_letter.docx' },
+          { kind: 'resume' as const, format: 'pdf' as const, path: '/docs/a/Maria_Resume.pdf' },
+          {
+            kind: 'letter' as const,
+            format: 'docx' as const,
+            path: '/docs/a/Maria_Cover_letter.docx',
+          },
         ],
-      });
+      };
+      return exportGate ? exportGate.then(() => files) : Promise.resolve(files);
     },
     next,
     onChange: () => {},
@@ -98,6 +103,8 @@ const countries = new Map<string, (language: string) => string | null>();
 let exported: Record<string, unknown>[] = [];
 let exportFails = false;
 let exportHangs = false;
+/** While set, an export waits for it. */
+let exportGate: Promise<void> | null = null;
 
 function addJob(structured: Job | null = job): string {
   const id = crypto.randomUUID();
@@ -467,6 +474,50 @@ describe('files', () => {
     expect(service.get(id)).toMatchObject({ exportFailed: false, files: [{}, {}] });
     // From the latest saved versions.
     expect(exported.at(-1)).toMatchObject({ resume: NURSE.resume, letter });
+  });
+});
+
+describe('files while the browser agent applies', () => {
+  const letter = { greeting: 'Hello,', paragraphs: ['I would like this job.'], closing: 'Thanks,' };
+  afterEach(() => {
+    exportGate = null;
+  });
+  async function applying(): Promise<string> {
+    const id = prepare();
+    await waitForStart(1);
+    finish(id, { fits: [fit(NURSE.id)], resumeId: NURSE.id, tailored: NURSE.resume, letter });
+    await vi.waitFor(() => expect(service.get(id)?.files).toHaveLength(2));
+    database.client.prepare("update applications set status = 'applying' where id = ?").run(id);
+    return id;
+  }
+
+  it('refuses to write them again (the Retry button, start-up), unless the fill waits', async () => {
+    const id = await applying();
+    const before = exported.length;
+    expect(await service.exportFiles(id)).toBe(false);
+    expect(exported).toHaveLength(before);
+    expect(await service.exportFiles(id, undefined, { whileFillWaits: true })).toBe(true);
+    expect(exported).toHaveLength(before + 1);
+  });
+
+  it('tells when no export is in progress, and holds a waiting answer until then', async () => {
+    const id = await applying();
+    let release: () => void = () => {};
+    exportGate = new Promise<void>((resolve) => (release = resolve));
+    const writing = service.exportFiles(id, undefined, { whileFillWaits: true });
+    let done = false;
+    void service.exported(id).then(() => (done = true));
+    // An answer kept while Alex was busy waits for the files.
+    service.keepAnswer(id, { action: 'continue' });
+    database.client.prepare("update agent_runs set status = 'question' where id = ?").run(id);
+    expect(service.sendAnswer(id)).toBe(false);
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    expect(done).toBe(false);
+    release();
+    expect(await writing).toBe(true);
+    await vi.waitFor(() => expect(done).toBe(true));
+    // None in progress: at once.
+    await service.exported(id);
   });
 });
 

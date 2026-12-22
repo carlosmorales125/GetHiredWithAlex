@@ -414,14 +414,14 @@
       "form": "整个表单",
       "said": "你说“{heard}”",
       "did": {
-        "value": "填入了你的回答",
-        "skip": "留空",
-        "skip_optional": "跳过了选填问题",
-        "upload": "上传了新文件",
-        "pause": "暂停",
+        "value": "要求填入你的回答",
+        "skip": "要求留空",
+        "skip_optional": "要求跳过选填问题",
+        "upload": "要求上传新文件",
+        "pause": "要求暂停",
         "take_over": "把页面交给你",
         "resume": "继续",
-        "next_page": "进入下一页",
+        "next_page": "要求进入下一页",
         "dropped": "未使用：填写先结束了"
       }
     }

@@ -414,14 +414,14 @@
       "form": "Toàn bộ biểu mẫu",
       "said": "Bạn đã nói \"{heard}\"",
       "did": {
-        "value": "Đã điền câu trả lời của bạn",
-        "skip": "Đã để trống",
-        "skip_optional": "Đã bỏ qua câu hỏi không bắt buộc",
-        "upload": "Đã tải tệp mới lên",
-        "pause": "Đã tạm dừng",
+        "value": "Đã yêu cầu điền câu trả lời của bạn",
+        "skip": "Đã yêu cầu để trống",
+        "skip_optional": "Đã yêu cầu bỏ qua câu hỏi không bắt buộc",
+        "upload": "Đã yêu cầu tải tệp mới lên",
+        "pause": "Đã yêu cầu tạm dừng",
         "take_over": "Đã để trang cho bạn",
         "resume": "Đã tiếp tục",
-        "next_page": "Đã sang trang tiếp theo",
+        "next_page": "Đã yêu cầu sang trang tiếp theo",
         "dropped": "Không dùng: việc điền đã kết thúc trước"
       }
     }

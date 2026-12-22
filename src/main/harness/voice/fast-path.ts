@@ -52,6 +52,11 @@ export function fastPath(text: string, language: string, context: CommandContext
   const filling = (context.form ?? null) !== null;
 
   if (is(en.STOP_LISTENING)) return { name: 'stop_listening', args: {} };
+  // Paused on a form being filled: "continue" lets Alex go on with it, logged as the person's.
+  const fillPaused =
+    context.pending?.graph === 'apply' &&
+    (context.pending.kind === 'paused' || context.pending.kind === 'await_directive');
+  if (filling && fillPaused && is(en.RESUME_FILL)) return { name: 'resume_agent', args: {} };
   if (confirmPair(context)) {
     if (is(en.YES)) return answer(CONFIRM_YES);
     if (is(en.NO)) return answer(CONFIRM_NO);

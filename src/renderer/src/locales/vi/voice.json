@@ -201,7 +201,7 @@
       "skipOptional": "Được. Tôi sẽ bỏ qua các câu hỏi không bắt buộc.",
       "nextPage": "Được. Tôi sẽ sang trang tiếp theo.",
       "pause": "Được. Tôi sẽ tạm dừng sau bước này. Hãy nói \"tiếp tục\" khi bạn sẵn sàng.",
-      "takeOver": "Bạn cứ làm. Alex sẽ không chạm vào trang cho đến khi bạn nói \"tiếp tục\".",
+      "takeOver": "Bạn cứ làm. Tôi sẽ không chạm vào trang cho đến khi bạn nói \"tiếp tục\".",
       "resumed": "Được. Tiếp tục điền biểu mẫu.",
       "notPaused": "Việc điền hiện không tạm dừng.",
       "dropped": "Việc điền đã kết thúc trước khi tôi kịp dùng điều bạn nói."
@@ -216,7 +216,8 @@
       "field": "\"{field}\" là {need, select, required {bắt buộc} other {không bắt buộc}}. Trường này cần {fieldKind, select, select {một lựa chọn trong danh sách} radio {một trong vài lựa chọn} checkbox {một ô đánh dấu} file {một tệp để tải lên} date {một ngày} number {một con số} email {một địa chỉ email} tel {một số điện thoại} url {một đường liên kết} textarea {một câu trả lời viết dài hơn} other {một câu trả lời viết ngắn}}.",
       "options": "\"{field}\" là {need, select, required {bắt buộc} other {không bắt buộc}}. Trường này cần {fieldKind, select, select {một lựa chọn trong danh sách} radio {một trong vài lựa chọn} checkbox {một ô đánh dấu} file {một tệp để tải lên} date {một ngày} number {một con số} email {một địa chỉ email} tel {một số điện thoại} url {một đường liên kết} textarea {một câu trả lời viết dài hơn} other {một câu trả lời viết ngắn}}. Các lựa chọn là {options}."
     },
-    "editedUpload": "Xong. Alex đã thay đổi: {changes}. Biểu mẫu vẫn còn tệp cũ ở \"{field}\". Hãy nói \"tải tệp mới lên\" để thay thế."
+    "editedUpload": "Xong. Alex đã thay đổi: {changes}. Biểu mẫu vẫn còn tệp cũ ở \"{field}\". Hãy nói \"tải tệp mới lên\" để thay thế.",
+    "editedUploadEarlier": "Xong. Alex đã thay đổi: {changes}. Trang {page, number} của biểu mẫu vẫn còn tệp cũ ở \"{field}\". Alex không thể quay lại trang đó, nên bạn hãy tự thay tệp ở trang đó trước khi gửi."
   },
   "placeholder": {
     "dictated": "(nội dung bạn đã nhập)",

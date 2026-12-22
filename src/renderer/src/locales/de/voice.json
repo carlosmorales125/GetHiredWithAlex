@@ -201,7 +201,7 @@
       "skipOptional": "Gut. Ich lasse die Fragen aus, die keine Pflicht sind.",
       "nextPage": "Gut. Ich gehe zur nächsten Seite.",
       "pause": "Gut. Ich pausiere nach diesem Schritt. Sagen Sie „weiter“, wenn Sie so weit sind.",
-      "takeOver": "Nur zu. Alex berührt die Seite nicht, bis Sie „weiter“ sagen.",
+      "takeOver": "Nur zu. Ich berühre die Seite nicht, bis Sie „weiter“ sagen.",
       "resumed": "Gut. Es geht mit dem Formular weiter.",
       "notPaused": "Das Ausfüllen ist gerade nicht pausiert.",
       "dropped": "Das Ausfüllen war zu Ende, bevor ich das Gesagte nutzen konnte."
@@ -216,7 +216,8 @@
       "field": "„{field}“ ist {need, select, required {Pflicht} other {freiwillig}}. Erwartet wird {fieldKind, select, select {eine Auswahl aus einer Liste} radio {eine von mehreren Optionen} checkbox {ein Kontrollkästchen} file {eine Datei zum Hochladen} date {ein Datum} number {eine Zahl} email {eine E-Mail-Adresse} tel {eine Telefonnummer} url {ein Link} textarea {eine längere schriftliche Antwort} other {eine kurze schriftliche Antwort}}.",
       "options": "„{field}“ ist {need, select, required {Pflicht} other {freiwillig}}. Erwartet wird {fieldKind, select, select {eine Auswahl aus einer Liste} radio {eine von mehreren Optionen} checkbox {ein Kontrollkästchen} file {eine Datei zum Hochladen} date {ein Datum} number {eine Zahl} email {eine E-Mail-Adresse} tel {eine Telefonnummer} url {ein Link} textarea {eine längere schriftliche Antwort} other {eine kurze schriftliche Antwort}}. Zur Auswahl: {options}."
     },
-    "editedUpload": "Erledigt. Alex hat geändert: {changes}. Im Formular steckt noch die alte Datei in „{field}“. Sagen Sie „lade die neue Datei hoch“, um sie zu ersetzen."
+    "editedUpload": "Erledigt. Alex hat geändert: {changes}. Im Formular steckt noch die alte Datei in „{field}“. Sagen Sie „lade die neue Datei hoch“, um sie zu ersetzen.",
+    "editedUploadEarlier": "Erledigt. Alex hat geändert: {changes}. Auf Seite {page, number} des Formulars steckt noch die alte Datei in „{field}“. Alex kann nicht dorthin zurück; ersetzen Sie die Datei auf dieser Seite selbst, bevor Sie absenden."
   },
   "placeholder": {
     "dictated": "(was Sie eingegeben haben)",

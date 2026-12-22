@@ -277,6 +277,18 @@ export const graphNameSchema = z.enum([
 
 export const runIdSchema = z.uuid();
 
+/**
+ * One of the application's files the browser agent uploaded: to the field with this label, on
+ * the form's page with this number (from 1; 0 when unknown), and whether that is the page open now.
+ */
+export const formUploadSchema = z.object({
+  file: z.enum(['resume', 'cover_letter']),
+  label: z.string().max(500),
+  page: z.number().int().min(0),
+  here: z.boolean(),
+});
+export type FormUpload = z.infer<typeof formUploadSchema>;
+
 /** Sent by the worker while it works on a run. */
 export const harnessEvents = {
   'harness:progress': z.object({
@@ -295,6 +307,8 @@ export const harnessEvents = {
      * what the user said reached the run. Ids only, never what was said.
      */
     taken: z.array(z.string().max(100)).max(500).optional(),
+    /** With a form: each of the application's files Alex uploaded in this run, and where. */
+    uploads: z.array(formUploadSchema).max(20).optional(),
   }),
   'harness:interrupt': z.object({ runId: runIdSchema, question: z.unknown() }),
   'harness:done': z.object({ runId: runIdSchema, result: z.unknown() }),

@@ -414,14 +414,14 @@
       "form": "O formulário inteiro",
       "said": "Você disse \"{heard}\"",
       "did": {
-        "value": "Colocou sua resposta",
-        "skip": "Deixou em branco",
-        "skip_optional": "Deixou de fora as perguntas opcionais",
-        "upload": "Enviou o arquivo novo",
-        "pause": "Pausou",
+        "value": "Você pediu para colocar sua resposta",
+        "skip": "Você pediu para deixar em branco",
+        "skip_optional": "Você pediu para deixar de fora as perguntas opcionais",
+        "upload": "Você pediu para enviar o arquivo novo",
+        "pause": "Você pediu uma pausa",
         "take_over": "Deixou a página com você",
         "resume": "Continuou",
-        "next_page": "Seguiu para a próxima página",
+        "next_page": "Você pediu para seguir para a próxima página",
         "dropped": "Não usado: o preenchimento terminou antes"
       }
     }

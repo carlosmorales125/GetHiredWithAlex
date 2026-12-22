@@ -201,7 +201,7 @@
       "skipOptional": "De acuerdo. Dejaré fuera las preguntas que no son obligatorias.",
       "nextPage": "De acuerdo. Pasaré a la página siguiente.",
       "pause": "De acuerdo. Haré una pausa después de este paso. Di «continuar» cuando quieras.",
-      "takeOver": "Adelante. Alex no tocará la página hasta que digas «continuar».",
+      "takeOver": "Adelante. No tocaré la página hasta que digas «continuar».",
       "resumed": "De acuerdo. Sigo con el formulario.",
       "notPaused": "El rellenado no está en pausa ahora mismo.",
       "dropped": "El rellenado terminó antes de que pudiera usar lo que dijiste."
@@ -216,7 +216,8 @@
       "field": "«{field}» es {need, select, required {obligatorio} other {opcional}}. Pide {fieldKind, select, select {una opción de una lista} radio {una de varias opciones} checkbox {una casilla} file {un archivo para subir} date {una fecha} number {un número} email {una dirección de correo electrónico} tel {un número de teléfono} url {un enlace} textarea {una respuesta escrita más larga} other {una respuesta escrita corta}}.",
       "options": "«{field}» es {need, select, required {obligatorio} other {opcional}}. Pide {fieldKind, select, select {una opción de una lista} radio {una de varias opciones} checkbox {una casilla} file {un archivo para subir} date {una fecha} number {un número} email {una dirección de correo electrónico} tel {un número de teléfono} url {un enlace} textarea {una respuesta escrita más larga} other {una respuesta escrita corta}}. Las opciones son {options}."
     },
-    "editedUpload": "Hecho. Alex cambió: {changes}. El formulario aún tiene el archivo anterior en «{field}». Di «sube el archivo nuevo» para reemplazarlo."
+    "editedUpload": "Hecho. Alex cambió: {changes}. El formulario aún tiene el archivo anterior en «{field}». Di «sube el archivo nuevo» para reemplazarlo.",
+    "editedUploadEarlier": "Hecho. Alex cambió: {changes}. La página {page, number} del formulario aún tiene el archivo anterior en «{field}». Alex no puede volver allí, así que reemplaza tú el archivo en esa página antes de enviar."
   },
   "placeholder": {
     "dictated": "(lo que escribiste)",

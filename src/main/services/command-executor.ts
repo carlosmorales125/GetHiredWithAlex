@@ -16,6 +16,7 @@ import type {
   DocumentPath,
 } from '@shared/document-edits';
 import type { Directive } from '@shared/directives';
+import type { FormUpload } from '@shared/harness';
 import type { InterruptAnswerResult, PendingInterrupt } from '@shared/interrupts';
 import { cleanJobUrl, type LinksResult } from '@shared/job';
 import type { KnownValue } from '@shared/personal';
@@ -34,6 +35,7 @@ import {
 import type { Contact } from '../templates/blocks';
 import type { LastReadDocument } from '../voice/last-edited';
 import { readableText } from '../voice/read-aloud';
+import { editedReply } from '../voice/upload-offer';
 import type { DocumentEditService } from './document-edit-service';
 import type { EditRequest } from './edit-run-service';
 import type { DirectiveNote } from './apply-service';
@@ -139,6 +141,8 @@ export const EXECUTOR_REPLY_KEYS = [
   'reply.explain.options',
   // A change to a document whose old file the form being filled holds.
   'reply.editedUpload',
+  // The same, when the old file is on an earlier page of the form, which Alex can't go back to.
+  'reply.editedUploadEarlier',
 ] as const;
 export type ExecutorReplyKey = (typeof EXECUTOR_REPLY_KEYS)[number];
 
@@ -278,8 +282,8 @@ export interface CommandExecutorOptions {
       field: ContextField,
       source?: 'personal_data' | 'answer_bank',
     ): string | null;
-    /** The file field on the form being filled that holds the document's old file, if any. */
-    uploadedFile(id: string, kind: DocumentKind): string | null;
+    /** Where the form being filled holds the document's old file, if it does. */
+    uploadedFile(id: string, kind: DocumentKind): Omit<FormUpload, 'file'> | null;
     /** Notes something the person told Alex while it filled, for the fill log. */
     noteVoice(
       id: string,
@@ -518,13 +522,10 @@ export class CommandExecutor {
     // A JSON array: entries' names may hold any character.
     const changes = JSON.stringify(changeParts(result.changes, now?.content));
     // The form being filled holds the old file: Alex says so, and offers to upload the new one.
-    const field = this.options.apply?.uploadedFile(applicationId, kind) ?? null;
+    const upload = this.options.apply?.uploadedFile(applicationId, kind) ?? null;
     return {
       result: 'done',
-      reply:
-        field === null
-          ? reply('reply.edited', { changes })
-          : reply('reply.editedUpload', { changes, field }),
+      reply: editedReply(changes, upload),
       documentVersionId: now?.id ?? null,
     };
   }

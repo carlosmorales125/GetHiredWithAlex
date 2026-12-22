@@ -201,7 +201,7 @@
       "skipOptional": "好的。我会跳过非必填的问题。",
       "nextPage": "好的。我会进入下一页。",
       "pause": "好的。这一步之后我会暂停。准备好后说“继续”。",
-      "takeOver": "请吧。在你说“继续”之前，Alex 不会碰这个页面。",
+      "takeOver": "请吧。在你说“继续”之前，我不会碰这个页面。",
       "resumed": "好的。继续填写表单。",
       "notPaused": "现在填写没有暂停。",
       "dropped": "在我用上你说的话之前，填写已经结束了。"
@@ -216,7 +216,8 @@
       "field": "“{field}”是{need, select, required {必填} other {选填}}项，需要{fieldKind, select, select {从列表中选一项} radio {从几个选项中选一个} checkbox {一个复选框} file {一个要上传的文件} date {一个日期} number {一个数字} email {一个电子邮件地址} tel {一个电话号码} url {一个链接} textarea {一段较长的文字回答} other {一段简短的文字回答}}。",
       "options": "“{field}”是{need, select, required {必填} other {选填}}项，需要{fieldKind, select, select {从列表中选一项} radio {从几个选项中选一个} checkbox {一个复选框} file {一个要上传的文件} date {一个日期} number {一个数字} email {一个电子邮件地址} tel {一个电话号码} url {一个链接} textarea {一段较长的文字回答} other {一段简短的文字回答}}。选项有 {options}。"
     },
-    "editedUpload": "完成了。Alex 更改了：{changes}。表单中的“{field}”仍是旧文件。说“上传新文件”即可替换。"
+    "editedUpload": "完成了。Alex 更改了：{changes}。表单中的“{field}”仍是旧文件。说“上传新文件”即可替换。",
+    "editedUploadEarlier": "完成了。Alex 更改了：{changes}。表单第 {page, number} 页的“{field}”仍是旧文件。Alex 无法返回那一页，请在发送前自己在那一页替换文件。"
   },
   "placeholder": {
     "dictated": "（你输入的内容）",

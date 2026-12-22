@@ -156,11 +156,23 @@ describe('fastPath', () => {
       }
     });
 
-    it('reads "continue" as going on with the fill, unless a yes or no is asked', () => {
+    it('reads "continue" as going on with the fill, unless another yes or no is asked', () => {
       expect(name('continue')).toBe('resume_agent');
       expect(name('Continue.')).toBe('resume_agent');
-      const paused = { ...form, pending: pending(['continue', 'stop'], 'paused') };
-      expect(fastPath('continue', 'en', paused)).toEqual({
+      // Paused, or waiting for what to fill: going on with the fill, logged as the person's.
+      for (const kind of ['paused', 'await_directive']) {
+        const paused = { ...form, pending: pending(['continue', 'stop'], kind) };
+        expect(fastPath('continue', 'en', paused)).toEqual({ name: 'resume_agent', args: {} });
+        expect(fastPath('go on', 'en', paused)).toEqual({ name: 'resume_agent', args: {} });
+        // A plain yes still answers the question's own yes.
+        expect(fastPath('yes', 'en', paused)).toEqual({
+          name: 'answer_pending',
+          args: { optionId: 'continue' },
+        });
+      }
+      // The cost limit's "continue" is a yes to spending more, never a resume.
+      const spend = { ...form, pending: pending(['continue', 'stop'], 'budget') };
+      expect(fastPath('continue', 'en', spend)).toEqual({
         name: 'answer_pending',
         args: { optionId: 'continue' },
       });

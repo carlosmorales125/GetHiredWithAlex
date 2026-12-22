@@ -673,6 +673,31 @@ describe('browser commands', () => {
     expect(run(fill('phone', '555 0100'), filling, 'use 555 0100 for the phone').kind).toBe('run');
   });
 
+  it('takes a value only as said, punctuation and all, at whole words', () => {
+    const asked = { result: 'clarified', reply: { key: 'reply.clarify.value' } };
+    // Punctuation the person didn't say is not what they said.
+    expect(run(fill('phone', '1.2.3'), filling, 'use 1 2 3 for the phone')).toMatchObject(asked);
+    expect(run(fill('phone', '555-0100'), filling, 'use 555 0100 for the phone')).toMatchObject(
+      asked,
+    );
+    expect(run(fill('phone', '5550100'), filling, 'use 555 0100 for the phone')).toMatchObject(
+      asked,
+    );
+    expect(run(fill('phone', '1.2.3'), filling, 'use 1.2.3 for the phone').kind).toBe('run');
+    // Case, accents and spacing aside.
+    expect(
+      run(fill('phone', 'Rue  Du Rhône'), filling, 'use rue du rhone for the phone').kind,
+    ).toBe('run');
+    // Whole words only, at either end: "1.2.3" is not in "11.2.34".
+    expect(run(fill('phone', '1.2.3'), filling, 'use 11.2.34 for the phone')).toMatchObject(asked);
+    // A sentence's own full stop after the value is fine.
+    expect(run(fill('phone', '555 0100'), filling, 'my phone is 555 0100.').kind).toBe('run');
+    // A placeholder is one whole: {{dictated.1}} is not in {{dictated.10}}.
+    expect(
+      run(fill('phone', '{{dictated.1}}'), filling, 'use {{dictated.10}} for the phone'),
+    ).toMatchObject(asked);
+  });
+
   it('fills an equal-opportunity question only with one of its own choices, as said', () => {
     expect(REPLY_KEYS).toContain('reply.refuse.eeo');
     expect(run(fill('gender', 'female'), filling, 'put female for gender').kind).toBe('run');

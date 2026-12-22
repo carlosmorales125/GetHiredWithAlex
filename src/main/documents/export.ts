@@ -1,6 +1,7 @@
 import type { LetterLayout } from '@shared/letters';
-import { mkdir, writeFile } from 'node:fs/promises';
-import { basename, join } from 'node:path';
+import { randomUUID } from 'node:crypto';
+import { mkdir, rename, rm, writeFile } from 'node:fs/promises';
+import { basename, dirname, join } from 'node:path';
 import type { Letter, TailoredResume } from '@shared/application';
 import type { ResumeSpot } from '@shared/countries/resume';
 import { LANGUAGES } from '@shared/languages';
@@ -59,6 +60,25 @@ export interface ExportOptions {
 }
 
 /**
+ * Writes a file whole or not at all: first under a hidden name in the same folder, then renamed
+ * over the old one, so whoever reads the file (a form's upload) gets the old file or the new one,
+ * never half of either.
+ */
+export async function writeWhole(
+  path: string,
+  write: (temporary: string) => Promise<void>,
+): Promise<void> {
+  const temporary = join(dirname(path), `.alex-${randomUUID()}-${basename(path)}`);
+  try {
+    await write(temporary);
+    await rename(temporary, path);
+  } catch (error) {
+    await rm(temporary, { force: true });
+    throw error;
+  }
+}
+
+/**
  * Writes the approved resume and cover letter as PDF and Word files, in the application's own
  * folder. Files from an earlier export are replaced.
  */
@@ -113,10 +133,13 @@ export async function exportDocuments(
     };
     const pdf = nameFor(kind, naming, 'pdf');
     const fontCss = await options.fontCss(textOf(blocks).join('\n'), input.language);
-    await options.printPdf(documentHtml(blocks, { ...page, fontCss }), pdf);
+    await writeWhole(pdf, (path) =>
+      options.printPdf(documentHtml(blocks, { ...page, fontCss }), path),
+    );
     files.push({ kind, format: 'pdf', path: pdf });
     const docx = nameFor(kind, naming, 'docx');
-    await writeFile(docx, await documentDocx(blocks, page));
+    const word = await documentDocx(blocks, page);
+    await writeWhole(docx, (path) => writeFile(path, word));
     files.push({ kind, format: 'docx', path: docx });
   }
   if (input.rirekisho) {
@@ -134,10 +157,13 @@ export async function exportDocuments(
     const title = [name, document].filter(Boolean).join(' – ');
     const pdf = nameFor('rirekisho', naming, 'pdf');
     const fontCss = await options.fontCss(rirekishoText(form), 'ja');
-    await options.printPdf(rirekishoHtml(form, { fontCss, title }), pdf);
+    await writeWhole(pdf, (path) =>
+      options.printPdf(rirekishoHtml(form, { fontCss, title }), path),
+    );
     files.push({ kind: 'rirekisho', format: 'pdf', path: pdf });
     const docx = nameFor('rirekisho', naming, 'docx');
-    await writeFile(docx, await rirekishoDocx(form, { title }));
+    const word = await rirekishoDocx(form, { title });
+    await writeWhole(docx, (path) => writeFile(path, word));
     files.push({ kind: 'rirekisho', format: 'docx', path: docx });
   }
   return { folder, files };

@@ -414,14 +414,14 @@
       "form": "The whole form",
       "said": "You said “{heard}”",
       "did": {
-        "value": "Put in your answer",
-        "skip": "Left it empty",
-        "skip_optional": "Left out the optional questions",
-        "upload": "Uploaded the new file",
-        "pause": "Paused",
+        "value": "Asked to put in your answer",
+        "skip": "Asked to leave it empty",
+        "skip_optional": "Asked to leave out the optional questions",
+        "upload": "Asked to upload the new file",
+        "pause": "Asked to pause",
         "take_over": "Left the page to you",
         "resume": "Went on",
-        "next_page": "Went on to the next page",
+        "next_page": "Asked to go on to the next page",
         "dropped": "Not used: filling ended first"
       }
     }

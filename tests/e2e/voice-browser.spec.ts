@@ -105,7 +105,7 @@ test('tells Alex what to fill while it fills: a value, the optional questions, a
   await ask(
     panel,
     "Stop, I'll do this part",
-    "Go ahead. Alex won't touch the page until you say continue.",
+    "Go ahead. I won't touch the page until you say “continue”.",
   );
   // The phone the person said: a placeholder for the model, the number only for the run.
   commandAnswers.push(
@@ -133,8 +133,8 @@ test('tells Alex what to fill while it fills: a value, the optional questions, a
   await page.waitForTimeout(1_500);
   expect(site.state.steps).toEqual([]);
 
-  // The pause is the question waiting: "continue" answers it.
-  await ask(panel, 'continue', 'Answered: Go on.');
+  // Paused on the form: "continue" goes on with the fill, logged as the person's.
+  await ask(panel, 'continue', 'Okay. Going on with the form.');
   await expect(apply).toContainText('Alex stopped before sending.', { timeout: 120_000 });
 
   // The phone holds what was said, typed over what Your details gave; the optional questions on
@@ -155,6 +155,7 @@ test('tells Alex what to fill while it fills: a value, the optional questions, a
       expect.objectContaining({ label: 'Phone', did: 'value' }),
       expect.objectContaining({ label: null, did: 'take_over' }),
       expect.objectContaining({ label: null, did: 'skip_optional' }),
+      expect.objectContaining({ label: null, did: 'resume' }),
     ]),
   );
   expect(JSON.stringify(log)).not.toContain('555 0100');

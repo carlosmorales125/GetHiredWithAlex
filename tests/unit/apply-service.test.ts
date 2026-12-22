@@ -22,6 +22,8 @@ let kept: [string, string, string][];
 let forgotten = 0;
 let noticeRead = true;
 let dropped: string[] = [];
+/** While set, the application's files are being written. */
+let writing: Promise<void> | null = null;
 const SETUP: FillSetup = {
   company: 'Acme',
   language: 'en',
@@ -43,7 +45,7 @@ function create() {
       ) as Promise<never>;
     },
     onChange: () => service?.runsChanged(),
-    onForm: (runId, form) => service?.formRead(runId, form),
+    onForm: (runId, form, uploads) => service?.formRead(runId, form, uploads),
     onTaken: (runId, ids) => service?.taken(runId, ids),
   });
   service = new ApplyService({
@@ -65,6 +67,7 @@ function create() {
       return true;
     },
     onDropped: (commandRunId) => dropped.push(commandRunId),
+    exported: () => writing ?? Promise.resolve(),
     onChange: () => {},
   });
 }
@@ -114,6 +117,7 @@ beforeEach(() => {
   forgotten = 0;
   noticeRead = true;
   dropped = [];
+  writing = null;
   create();
 });
 afterEach(() => {
@@ -183,6 +187,22 @@ describe('ApplyService', () => {
     expect(statusOf(id).fillLogJson).not.toContain('555 0100');
   });
 
+  it('goes on from a fill question only once the files written again are whole', async () => {
+    const id = addApplication();
+    await service.start(id);
+    await vi.waitFor(() => expect(started()).toHaveLength(1));
+    says({ type: 'harness:interrupt', payload: { runId: id, question: { kind: 'paused' } } });
+    let release: () => void = () => {};
+    writing = new Promise<void>((resolve) => (release = resolve));
+    const answered = service.answer(id, { action: 'continue' });
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    // The run may upload next: it waits for the export.
+    expect(calls.filter(([name]) => name === 'harness:answer')).toEqual([]);
+    release();
+    expect(await answered).toBe(true);
+    expect(calls.filter(([name]) => name === 'harness:answer')).toHaveLength(1);
+  });
+
   it('drops what a stopped run never took, and forgets nothing it took', async () => {
     const id = addApplication();
     await service.start(id);
@@ -192,6 +212,22 @@ describe('ApplyService', () => {
     // A run paused by the queue still has its mailbox: nothing is dropped.
     says({ type: 'harness:cancelled', payload: { runId: id } });
     expect(dropped).toEqual([]);
+    await service.stop(id);
+    expect(dropped).toEqual(['cmd-1']);
+  });
+
+  it('drops what the run never took as soon as the worker stops, since its mailbox is gone', async () => {
+    const id = addApplication();
+    await service.start(id);
+    await vi.waitFor(() => expect(started()).toHaveLength(1));
+    says({ type: 'harness:interrupt', payload: { runId: id, question: { kind: 'paused' } } });
+    expect(
+      await service.direct(id, directive, { commandRunId: 'cmd-1', did: 'skip_optional' }),
+    ).toBe(true);
+    service.workerStopped();
+    expect(dropped).toEqual(['cmd-1']);
+    // Told once, not again when the run ends.
+    service.workerStopped();
     await service.stop(id);
     expect(dropped).toEqual(['cmd-1']);
   });
@@ -222,11 +258,30 @@ describe('ApplyService', () => {
             { ...field, id: 'e2', label: 'Cover Letter', filled: false },
           ],
         },
+        uploads: [{ file: 'resume', label: 'Resume/CV', page: 1, here: true }],
       },
     });
-    expect(service.uploadedFile(id, 'resume')).toBe('Resume/CV');
+    expect(service.uploadedFile(id, 'resume')).toEqual({ label: 'Resume/CV', page: 1, here: true });
     // Not uploaded yet: nothing to replace.
     expect(service.uploadedFile(id, 'letter')).toBeNull();
+    // On the next page, the resume is still on the first one.
+    says({
+      type: 'harness:progress',
+      payload: {
+        runId: id,
+        finishedNode: 'snapshot_page',
+        form: {
+          language: 'en',
+          fields: [{ ...field, id: 'e9', label: 'Phone', kind: 'text', filled: false }],
+        },
+        uploads: [{ file: 'resume', label: 'Resume/CV', page: 1, here: false }],
+      },
+    });
+    expect(service.uploadedFile(id, 'resume')).toEqual({
+      label: 'Resume/CV',
+      page: 1,
+      here: false,
+    });
     expect(service.fillWaiting(id)).toBe(false);
     says({ type: 'harness:interrupt', payload: { runId: id, question: { kind: 'paused' } } });
     expect(service.fillWaiting(id)).toBe(true);

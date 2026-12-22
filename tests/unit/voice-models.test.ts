@@ -68,15 +68,23 @@ describe('the voice model manifest', () => {
     expect(sttModelFor('arz')).toBe('stt-whisper-small');
   });
 
-  it('speaks with a Piper voice where there is one, and none in Bengali, Japanese, Marathi or Telugu', () => {
-    expect(ttsModelFor('bn')).toBeNull();
-    expect(ttsModelFor('ja')).toBeNull();
-    expect(ttsModelFor('mr')).toBeNull();
-    expect(ttsModelFor('te')).toBeNull();
-    expect(ttsModelFor('ar')).toBe('tts-piper-ar');
-    expect(ttsModelFor('arz')).toBe('tts-piper-ar');
+  it('speaks with a Piper voice only where one may ship', () => {
+    // No Piper voice (bn, ja, mr, te), or none under a licence Alex may ship (ar, arz, hi, id).
+    for (const language of ['bn', 'ja', 'mr', 'te', 'ar', 'arz', 'hi', 'id'] as const)
+      expect(ttsModelFor(language), language).toBeNull();
     expect(ttsModelFor('en')).toBe('tts-piper-en');
     expect(ttsModelFor('pt-PT')).toBe('tts-piper-pt-PT');
+  });
+
+  it('ships only models whose licence allows it, with the credit it asks for', () => {
+    for (const model of VOICE_MODELS) {
+      const { spdx, attribution, source } = model.license;
+      expect(spdx.trim(), model.id).not.toBe('');
+      expect(spdx, model.id).not.toMatch(/NC/);
+      expect(spdx.toLowerCase(), model.id).not.toBe('unknown');
+      expect(source, model.id).toMatch(/^https:\/\//);
+      if (/^(CC-BY|MIT)/.test(spdx)) expect(attribution?.trim(), model.id).toBeTruthy();
+    }
   });
 
   it('resolves every app language to models that exist', () => {

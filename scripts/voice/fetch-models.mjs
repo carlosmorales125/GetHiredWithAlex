@@ -105,7 +105,11 @@ async function fromArchive(url, wanted) {
     await download(url, archive, pin);
     const members = wanted.map(({ file }) => /** @type {string} */ (file.upstream.split('#')[1]));
     // tar reads bzip2 on macOS, Linux and Windows 10 and later (bsdtar); no shell involved.
-    const tar = spawnSync('tar', ['-xjf', archive, '-C', work, ...members], { stdio: 'inherit' });
+    // Run in the work folder with relative names, since some tars misread `C:\…` as a host.
+    const tar = spawnSync('tar', ['-xjf', 'archive.tar.bz2', ...members], {
+      cwd: work,
+      stdio: 'inherit',
+    });
     if (tar.status !== 0) throw new Error(`${url}: tar could not unpack it`);
     for (const [index, { file, target }] of wanted.entries()) {
       await place(

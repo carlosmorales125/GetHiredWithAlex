@@ -9,27 +9,16 @@
 // `<model>__<path>`, which the app downloads when the user asks (rule 9: the same host as
 // updates).
 //
-// Voices (Piper, int8): one per language that has a Piper voice; none for bn, ja, mr or te,
-// which use the system's voice or text only. Licenses are in each voice's MODEL_CARD.
+// Voices (Piper, int8): one per language that has a Piper voice under a licence Alex may ship
+// (`license`; never non-commercial or unknown). None for ar, arz, bn, hi, id, ja, mr or te:
+// those use the system's voice or text only.
 
 import { LANGUAGE_CODES, type LanguageCode } from './languages';
 import { RELEASES_REPO } from './updates';
 import { ESPEAK_NG_DATA_FILES } from './voice-models-espeak';
 
 export type PiperLanguage =
-  | 'en'
-  | 'es'
-  | 'fr'
-  | 'de'
-  | 'pt-BR'
-  | 'pt-PT'
-  | 'ru'
-  | 'ar'
-  | 'hi'
-  | 'ur'
-  | 'id'
-  | 'vi'
-  | 'zh-Hans';
+  'en' | 'es' | 'fr' | 'de' | 'pt-BR' | 'pt-PT' | 'ru' | 'ur' | 'vi' | 'zh-Hans';
 
 export type VoiceModelId =
   | 'vad-silero'
@@ -49,12 +38,23 @@ export interface VoiceModelFile {
   upstream: string;
 }
 
+/** What a model's licence allows and asks for, as its model card or licence file states it. */
+export interface VoiceModelLicense {
+  /** An SPDX identifier, or `public-domain`. Never a non-commercial or unknown licence. */
+  spdx: string;
+  /** The credit the licence asks for (CC BY, MIT): the work's name and author, as its card gives them. */
+  attribution: string | null;
+  /** Where the licence is stated. */
+  source: string;
+}
+
 export interface VoiceModel {
   id: VoiceModelId;
   kind: 'vad' | 'stt' | 'tts' | 'tts-data';
   languages: readonly LanguageCode[];
   /** Ships inside the app; otherwise downloaded on request. */
   bundled: boolean;
+  license: VoiceModelLicense;
   files: readonly VoiceModelFile[];
 }
 
@@ -96,21 +96,9 @@ const ARCHIVES: Readonly<Record<string, { sha256: string; bytes: number }>> = {
     sha256: 'd710e29eb7854c42461d16d65d3cef753cc559639ca75806edc75ba71f23af66',
     bytes: 21_058_905,
   },
-  'vits-piper-ar_JO-kareem-medium-int8.tar.bz2': {
-    sha256: '215910431bbe8236b77242b19d869a4eda6073e9cd424bec45b6d4a59a790d82',
-    bytes: 20_968_771,
-  },
-  'vits-piper-hi_IN-priyamvada-medium-int8.tar.bz2': {
-    sha256: '2997c7bbc211e524af83dfdffe7712942f10bd76c079a526af2e09d1f36a92f2',
-    bytes: 21_097_319,
-  },
   'vits-piper-ur_PK-fasih-medium-int8.tar.bz2': {
     sha256: '5b4481d8fd03b849f9c9b7b484a51b34014ca7308c2aabd7f0f2688ed8721234',
     bytes: 21_167_855,
-  },
-  'vits-piper-id_ID-news_tts-medium-int8.tar.bz2': {
-    sha256: 'd7315f6bf6b61e75cc4397a934b3372fd7a8223bccb96ed817f7283649eebd89',
-    bytes: 21_046_435,
   },
   'vits-piper-vi_VN-vais1000-medium-int8.tar.bz2': {
     sha256: '60e8b82a27cfb9bfa527f5789f0879d02ec73a7397659973b937c823c326d5dd',
@@ -179,22 +167,36 @@ const PIPER_LANGUAGES: readonly LanguageCode[] = [
   'pt-BR',
   'pt-PT',
   'ru',
-  'ar',
-  'arz',
-  'hi',
   'ur',
-  'id',
   'vi',
   'zh-Hans',
 ];
 
 const MODELS: readonly (Omit<VoiceModel, 'files'> & { files: Files })[] = [
-  { id: 'vad-silero', kind: 'vad', languages: LANGUAGE_CODES, bundled: true, files: SILERO },
+  {
+    id: 'vad-silero',
+    kind: 'vad',
+    languages: LANGUAGE_CODES,
+    bundled: true,
+    license: {
+      spdx: 'MIT',
+      attribution:
+        'Silero VAD by the Silero Team (https://github.com/snakers4/silero-vad), MIT License.',
+      source: 'https://github.com/snakers4/silero-vad/blob/master/LICENSE',
+    },
+    files: SILERO,
+  },
   {
     id: 'stt-moonshine-en',
     kind: 'stt',
     languages: ['en'],
     bundled: true,
+    license: {
+      spdx: 'MIT',
+      attribution:
+        'Moonshine (tiny, English) by Useful Sensors, Inc. (dba Moonshine AI) (https://github.com/moonshine-ai/moonshine), MIT License.',
+      source: 'https://github.com/moonshine-ai/moonshine/blob/main/LICENSE',
+    },
     files: hf(
       'csukuangfj2/sherpa-onnx-moonshine-tiny-en-quantized-2026-02-27',
       'd1e6c30921780b8508d04b492dfb3ce8a51605d4',
@@ -219,6 +221,11 @@ const MODELS: readonly (Omit<VoiceModel, 'files'> & { files: Files })[] = [
     kind: 'stt',
     languages: NOT_ENGLISH,
     bundled: false,
+    license: {
+      spdx: 'MIT',
+      attribution: 'Whisper (small) by OpenAI (https://github.com/openai/whisper), MIT License.',
+      source: 'https://github.com/openai/whisper/blob/main/LICENSE',
+    },
     files: hf('csukuangfj/sherpa-onnx-whisper-small', '8f3c18b358db4d1f2fc1eae49d75cd20989e4309', [
       [
         'small-encoder.int8.onnx',
@@ -242,6 +249,12 @@ const MODELS: readonly (Omit<VoiceModel, 'files'> & { files: Files })[] = [
     kind: 'tts-data',
     languages: PIPER_LANGUAGES,
     bundled: true,
+    license: {
+      spdx: 'GPL-3.0-or-later',
+      attribution:
+        'eSpeak NG data by the eSpeak NG contributors (https://github.com/espeak-ng/espeak-ng), GPL-3.0-or-later.',
+      source: 'https://github.com/espeak-ng/espeak-ng/blob/master/COPYING',
+    },
     files: hf(
       'csukuangfj/vits-piper-pt_BR-cadu-medium-int8',
       '90ea5dc199ea454ea65a559be89d734672c479a9',
@@ -257,6 +270,11 @@ const MODELS: readonly (Omit<VoiceModel, 'files'> & { files: Files })[] = [
     kind: 'tts',
     languages: ['en'],
     bundled: true,
+    license: {
+      spdx: 'public-domain',
+      attribution: null,
+      source: 'https://keithito.com/LJ-Speech-Dataset/',
+    },
     files: archive('vits-piper-en_US-ljspeech-medium-int8.tar.bz2', [
       [
         'en_US-ljspeech-medium.onnx',
@@ -272,6 +290,11 @@ const MODELS: readonly (Omit<VoiceModel, 'files'> & { files: Files })[] = [
     kind: 'tts',
     languages: ['es'],
     bundled: false,
+    license: {
+      spdx: 'CC0-1.0',
+      attribution: null,
+      source: 'https://github.com/NabuCasa/voice-datasets',
+    },
     files: archive('vits-piper-es_ES-davefx-medium-int8.tar.bz2', [
       [
         'es_ES-davefx-medium.onnx',
@@ -287,6 +310,12 @@ const MODELS: readonly (Omit<VoiceModel, 'files'> & { files: Files })[] = [
     kind: 'tts',
     languages: ['fr'],
     bundled: false,
+    license: {
+      spdx: 'CC-BY-4.0',
+      attribution:
+        'Piper voice fr_FR siwis (medium), trained on the SIWIS French Speech Synthesis Database (University of Edinburgh DataShare, https://datashare.is.ed.ac.uk/handle/10283/2353), CC BY 4.0.',
+      source: 'https://datashare.is.ed.ac.uk/handle/10283/2353',
+    },
     files: archive('vits-piper-fr_FR-siwis-medium-int8.tar.bz2', [
       [
         'fr_FR-siwis-medium.onnx',
@@ -302,6 +331,11 @@ const MODELS: readonly (Omit<VoiceModel, 'files'> & { files: Files })[] = [
     kind: 'tts',
     languages: ['de'],
     bundled: false,
+    license: {
+      spdx: 'CC0-1.0',
+      attribution: null,
+      source: 'https://github.com/thorstenMueller/Thorsten-Voice',
+    },
     files: archive('vits-piper-de_DE-thorsten-medium-int8.tar.bz2', [
       [
         'de_DE-thorsten-medium.onnx',
@@ -317,6 +351,11 @@ const MODELS: readonly (Omit<VoiceModel, 'files'> & { files: Files })[] = [
     kind: 'tts',
     languages: ['pt-BR'],
     bundled: false,
+    license: {
+      spdx: 'CC0-1.0',
+      attribution: null,
+      source: 'https://github.com/OHF-Voice/voice-datasets',
+    },
     files: hf(
       'csukuangfj/vits-piper-pt_BR-cadu-medium-int8',
       '90ea5dc199ea454ea65a559be89d734672c479a9',
@@ -336,6 +375,11 @@ const MODELS: readonly (Omit<VoiceModel, 'files'> & { files: Files })[] = [
     kind: 'tts',
     languages: ['pt-PT'],
     bundled: false,
+    license: {
+      spdx: 'CC0-1.0',
+      attribution: null,
+      source: 'https://github.com/OHF-Voice/voice-datasets',
+    },
     files: archive('vits-piper-pt_PT-tugao-medium-int8.tar.bz2', [
       [
         'pt_PT-tugao-medium.onnx',
@@ -351,6 +395,11 @@ const MODELS: readonly (Omit<VoiceModel, 'files'> & { files: Files })[] = [
     kind: 'tts',
     languages: ['ru'],
     bundled: false,
+    license: {
+      spdx: 'CC0-1.0',
+      attribution: null,
+      source: 'https://github.com/NabuCasa/voice-datasets',
+    },
     files: archive('vits-piper-ru_RU-denis-medium-int8.tar.bz2', [
       [
         'ru_RU-denis-medium.onnx',
@@ -362,40 +411,16 @@ const MODELS: readonly (Omit<VoiceModel, 'files'> & { files: Files })[] = [
     ]),
   },
   {
-    id: 'tts-piper-ar',
-    kind: 'tts',
-    languages: ['ar', 'arz'],
-    bundled: false,
-    files: archive('vits-piper-ar_JO-kareem-medium-int8.tar.bz2', [
-      [
-        'ar_JO-kareem-medium.onnx',
-        '71ff7b08354a3c9a15859fdb9533499bc51df6b431867773a864f8c9c7c3c9a1',
-        18_579_711,
-      ],
-      ['tokens.txt', '620e1aecf1a68fea3ba5850d137b0138fa2037c9b372dad13b95a2a215d0849a', 954],
-      ['MODEL_CARD', '38e1e4f94c4cb9eda041a639096763a8c5681d0be5a5b3e22f990aed6bb4b86e', 283],
-    ]),
-  },
-  {
-    id: 'tts-piper-hi',
-    kind: 'tts',
-    languages: ['hi'],
-    bundled: false,
-    files: archive('vits-piper-hi_IN-priyamvada-medium-int8.tar.bz2', [
-      [
-        'hi_IN-priyamvada-medium.onnx',
-        '93aef1b4aa0cff46afd1eb39c44248e464f8c85c28b9fc463131fbf2da4bf344',
-        18_575_703,
-      ],
-      ['tokens.txt', 'ef3a7e4a8d1af0c9d4dc45aaae1a6242ebe24a7ed6f3d025a49eb29682784c6d', 940],
-      ['MODEL_CARD', '8ce0324466010a59127fe8cab16416befcca136abf4b57ebd8ad5a2033c2021e', 307],
-    ]),
-  },
-  {
     id: 'tts-piper-ur',
     kind: 'tts',
     languages: ['ur'],
     bundled: false,
+    license: {
+      spdx: 'MIT',
+      attribution:
+        'Urdu Male Voice (fasih) for Piper by Ihor Shevchuk (https://huggingface.co/IhorShevchuk/piper-voice-ur-fasih), MIT License.',
+      source: 'https://huggingface.co/IhorShevchuk/piper-voice-ur-fasih',
+    },
     files: archive('vits-piper-ur_PK-fasih-medium-int8.tar.bz2', [
       [
         'ur_PK-fasih-medium.onnx',
@@ -407,25 +432,16 @@ const MODELS: readonly (Omit<VoiceModel, 'files'> & { files: Files })[] = [
     ]),
   },
   {
-    id: 'tts-piper-id',
-    kind: 'tts',
-    languages: ['id'],
-    bundled: false,
-    files: archive('vits-piper-id_ID-news_tts-medium-int8.tar.bz2', [
-      [
-        'id_ID-news_tts-medium.onnx',
-        '4052a6ce7405654870e7e2ad95a0e40d8d35f3ae91e71807f3129fa9da3152f9',
-        18_301_730,
-      ],
-      ['tokens.txt', 'e8a50ae0c75612d18cfcf3f90800dca79f961e3ed97f9574f3535194469187fd', 968],
-      ['MODEL_CARD', '0115bfc12e2b7d9cc28b43e2ebc746e402b6ed867c619ae61bc80d0427a95c83', 308],
-    ]),
-  },
-  {
     id: 'tts-piper-vi',
     kind: 'tts',
     languages: ['vi'],
     bundled: false,
+    license: {
+      spdx: 'CC-BY-4.0',
+      attribution:
+        'Piper voice vi_VN vais1000 (medium), trained on the VAIS-1000 Vietnamese Speech Synthesis Corpus (https://ieee-dataport.org/documents/vais-1000-vietnamese-speech-synthesis-corpus), CC BY 4.0.',
+      source: 'https://ieee-dataport.org/documents/vais-1000-vietnamese-speech-synthesis-corpus',
+    },
     files: archive('vits-piper-vi_VN-vais1000-medium-int8.tar.bz2', [
       [
         'vi_VN-vais1000-medium.onnx',
@@ -441,6 +457,11 @@ const MODELS: readonly (Omit<VoiceModel, 'files'> & { files: Files })[] = [
     kind: 'tts',
     languages: ['zh-Hans'],
     bundled: false,
+    license: {
+      spdx: 'CC0-1.0',
+      attribution: null,
+      source: 'https://github.com/OHF-Voice/voice-datasets',
+    },
     files: hf(
       'csukuangfj2/vits-piper-zh_CN-chaowen-medium-int8',
       '19375e11252db7afffa04181e114adab3db4219b',
@@ -481,7 +502,7 @@ export function sttModelFor(language: LanguageCode): VoiceModelId {
   return language === 'en' ? 'stt-moonshine-en' : 'stt-whisper-small';
 }
 
-/** Alex's own voice in a language, or null where Piper has none (bn, ja, mr, te). */
+/** Alex's own voice in a language, or null where none may ship (ar, arz, bn, hi, id, ja, mr, te). */
 export function ttsModelFor(language: LanguageCode): VoiceModelId | null {
   return (
     VOICE_MODELS.find((model) => model.kind === 'tts' && model.languages.includes(language))?.id ??

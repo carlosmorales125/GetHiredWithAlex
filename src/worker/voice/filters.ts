@@ -62,7 +62,6 @@ const HALLUCINATIONS = new Set([
   'thank you for watching',
   'please subscribe',
   'subscribe',
-  'bye',
   'you',
   'so',
   'hmm',

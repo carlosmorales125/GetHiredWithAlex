@@ -80,7 +80,7 @@ function serve(endpoint: Endpoint): void {
   // Engines load on the first `voice:start`, never here.
   const voice = new VoiceService({
     engines: sherpaEngines,
-    emit: (type, payload) => main.emit(type, payload as never),
+    emit: (type, payload) => main.emit(type, payload),
   });
   const main = new RpcPeer(endpoint, {
     calls: hostMethods,

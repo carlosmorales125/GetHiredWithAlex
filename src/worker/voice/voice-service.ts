@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import type { z } from 'zod';
 import type { LanguageCode } from '@shared/languages';
 import { sttModelFor, voiceModel, type VoiceModel, type VoiceModelId } from '@shared/voice-models';
-import type { voiceEvents, voiceMethods } from '@shared/worker-protocol';
+import type { voiceEvents, voiceMethods, workerEvents } from '@shared/worker-protocol';
 import {
   MAX_SEGMENT_SECONDS,
   SAMPLE_RATE,
@@ -17,14 +17,26 @@ import {
 } from './engines';
 import { addressedToAlex, isEcho, meaningful, whisperLanguage } from './filters';
 
-type VoiceEvents = { [K in keyof typeof voiceEvents]: z.infer<(typeof voiceEvents)[K]> };
-export type VoiceEmit = <K extends keyof VoiceEvents>(type: K, payload: VoiceEvents[K]) => void;
+/** The worker's own `emit`, limited to voice events. */
+export type VoiceEmit = <K extends keyof typeof voiceEvents>(
+  type: K,
+  payload: z.infer<(typeof workerEvents)[K]>,
+) => void;
 
 type StartInput = z.infer<(typeof voiceMethods)['voice:start']['input']>;
 type StartOutput = z.infer<(typeof voiceMethods)['voice:start']['output']>;
 
 /** Shorter segments are clicks and breaths. */
 const MIN_SEGMENT_SECONDS = 0.3;
+
+/** The longest transcript a `voice:transcript` event carries. */
+const MAX_TRANSCRIPT = 2_000;
+
+/**
+ * Alex's last sentence counts as heard back only in speech that starts this soon after Alex
+ * stopped speaking. Later, the same words are the person's own.
+ */
+const ECHO_WINDOW_MS = 3_000;
 
 /** A segment VAD cut at its limit is part of something too long to be a request. */
 const CUT_SAMPLES = MAX_SEGMENT_SECONDS * SAMPLE_RATE - 512;
@@ -36,22 +48,33 @@ export class VoiceService {
   private muted = false;
   private requireName = false;
   private lastSpoken: string | null = null;
+  /** When Alex stopped speaking: unmuted, or (never muted) when its sentence was reported. */
+  private spokeUntil: number | null = null;
   private wasSpeaking = false;
+  /** When the speech now going on started. */
+  private speechStartedAt = 0;
   /** After a segment that was too long, the rest of it until the speaker stops. */
   private skipUntilQuiet = false;
-  private vad: Promise<VadEngine> | null = null;
+  private vad: VadEngine | null = null;
   private readyVad: VadEngine | null = null;
   private stt: Stt | null = null;
   private readonly stts = new Map<string, Promise<Stt>>();
   private chain: Promise<void> = Promise.resolve();
 
-  constructor(private readonly options: { engines: VoiceEngines; emit: VoiceEmit }) {}
+  private readonly now: () => number;
+
+  constructor(
+    private readonly options: { engines: VoiceEngines; emit: VoiceEmit; now?: () => number },
+  ) {
+    this.now = options.now ?? Date.now;
+  }
 
   async start(input: StartInput): Promise<StartOutput> {
     const session = this.begin();
     this.requireName = input.requireName;
     // OpenRouter's speech to text comes with Task 3.
-    if (input.stt.engine !== 'local') return { ready: false, missing: [] };
+    if (input.stt.engine !== 'local')
+      return { ready: false, missing: [], problem: 'cloud_not_ready' };
 
     const vadModel = voiceModel('vad-silero');
     const sttModel = voiceModel(sttModelFor(input.language));
@@ -72,14 +95,14 @@ export class VoiceService {
     let vad: VadEngine;
     let stt: Stt;
     try {
-      vad = await this.loadVad(dirs.get(vadModel.id)!);
+      vad = this.vad ??= this.options.engines.createVad(vadModel, dirs.get(vadModel.id)!);
       stt = await this.loadStt(sttModel, dirs.get(sttModel.id)!, input.language);
     } catch {
       this.options.emit('voice:engineError', { problem: 'engine_failed' });
-      return { ready: false, missing: [] };
+      return { ready: false, missing: [], problem: 'engine_failed' };
     }
     // Stopped, or started again, while the engines loaded.
-    if (session !== this.session) return { ready: false, missing: [] };
+    if (session !== this.session) return { ready: false, missing: [], problem: 'stopped' };
     vad.reset();
     this.readyVad = vad;
     this.stt = stt;
@@ -89,13 +112,18 @@ export class VoiceService {
 
   stop(): void {
     this.begin();
+    this.lastSpoken = null;
+    this.spokeUntil = null;
   }
 
   heard({ text }: { text: string }): void {
     this.lastSpoken = text;
+    // While muted, Alex is still speaking: the end comes with the unmute.
+    if (!this.muted) this.spokeUntil = this.now();
   }
 
   mute({ muted }: { muted: boolean }): void {
+    if (this.muted && !muted) this.spokeUntil = this.now();
     this.muted = muted;
     // Whatever was half heard may hold Alex's own voice.
     if (muted) this.dropHeard();
@@ -106,7 +134,10 @@ export class VoiceService {
     if (!this.active || this.muted || !vad) return;
     vad.accept(samples);
     const speaking = vad.speaking();
-    if (speaking && !this.wasSpeaking) this.activity(true);
+    if (speaking && !this.wasSpeaking) {
+      this.speechStartedAt = this.now();
+      this.activity(true);
+    }
     for (const segment of vad.segments()) this.take(segment);
     if (!speaking) {
       this.skipUntilQuiet = false;
@@ -152,14 +183,23 @@ export class VoiceService {
     const session = this.session;
     const stt = this.stt;
     if (!stt) return;
-    this.chain = this.chain.then(() => this.transcribe(stt, segment, seconds, session));
+    const echoOf = this.echoCandidate();
+    // One segment that fails never holds up the next.
+    this.chain = this.chain
+      .then(() => this.transcribe(stt, segment, { seconds, session, echoOf }))
+      .catch(() => {});
+  }
+
+  /** Alex's last sentence, if the speech that just ended started soon after Alex stopped. */
+  private echoCandidate(): string | null {
+    if (this.lastSpoken === null || this.spokeUntil === null) return null;
+    return this.speechStartedAt - this.spokeUntil <= ECHO_WINDOW_MS ? this.lastSpoken : null;
   }
 
   private async transcribe(
     stt: Stt,
     segment: Float32Array,
-    seconds: number,
-    session: number,
+    { seconds, session, echoOf }: { seconds: number; session: number; echoOf: string | null },
   ): Promise<void> {
     if (session !== this.session) return;
     let text: string;
@@ -169,14 +209,19 @@ export class VoiceService {
       this.options.emit('voice:engineError', { problem: 'engine_failed' });
       return;
     }
-    if (session !== this.session || !this.active) return;
-    if (!meaningful(text, seconds) || isEcho(text, this.lastSpoken)) return;
+    // Stopped, or Alex started speaking, while it was transcribed.
+    if (session !== this.session || !this.active || this.muted) return;
+    if (!meaningful(text, seconds) || isEcho(text, echoOf)) return;
     if (this.requireName) {
       const rest = addressedToAlex(text);
       if (rest === null || !meaningful(rest)) return;
       text = rest;
     }
-    this.options.emit('voice:transcript', { text, engine: 'local', costUsd: null });
+    this.options.emit('voice:transcript', {
+      text: text.slice(0, MAX_TRANSCRIPT),
+      engine: 'local',
+      costUsd: null,
+    });
   }
 
   /**
@@ -196,14 +241,6 @@ export class VoiceService {
       if (state === 'damaged') worst = state;
     }
     return { state: worst, dir: '' };
-  }
-
-  private async loadVad(dir: string): Promise<VadEngine> {
-    this.vad ??= this.options.engines.createVad(dir).catch((error: unknown) => {
-      this.vad = null;
-      throw error;
-    });
-    return this.vad;
   }
 
   private loadStt(model: VoiceModel, dir: string, language: LanguageCode): Promise<Stt> {

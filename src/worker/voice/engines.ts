@@ -41,7 +41,8 @@ export interface VadEngine {
 /** What VoiceService builds engines with; tests pass stand-ins. */
 export interface VoiceEngines {
   checkModel(model: VoiceModel, dir: string): Promise<ModelState>;
-  createVad(dir: string): Promise<VadEngine>;
+  /** Silero is small and loads at once. */
+  createVad(model: VoiceModel, dir: string): VadEngine;
   createLocalStt(model: VoiceModel, dir: string, language: LanguageCode): Promise<Stt>;
 }
 
@@ -75,16 +76,14 @@ function pathOf(model: VoiceModel, dir: string, name: string): string {
 }
 
 /** Silero VAD from `vad-silero`'s folder. */
-export function createVad(dir: string): Promise<VadEngine> {
-  return new Promise((resolve) => resolve(buildVad(dir)));
-}
-
-function buildVad(dir: string): VadEngine {
+export function createVad(model: VoiceModel, dir: string): VadEngine {
+  const onnx = model.files.find((file) => file.path.endsWith('.onnx'));
+  if (!onnx) throw new Error(`${model.id} has no model file`);
   const { Vad } = load();
   const vad = new Vad(
     {
       sileroVad: {
-        model: join(dir, 'silero_vad.onnx'),
+        model: pathOf(model, dir, onnx.path),
         threshold: 0.5,
         minSilenceDuration: 0.5,
         minSpeechDuration: 0.25,

@@ -36,13 +36,18 @@ function setUp(state: Partial<Record<VoiceModelId, ModelState>> = {}) {
   const stt = { text: 'pause the queue' };
   const transcribe = vi.fn<Stt['transcribe']>(() => Promise.resolve(stt.text));
   const checkModel = vi.fn((model: VoiceModel) => Promise.resolve(state[model.id] ?? 'ok'));
-  const createVad = vi.fn<VoiceEngines['createVad']>(() => Promise.resolve(new FakeVad()));
+  const createVad = vi.fn<VoiceEngines['createVad']>(() => new FakeVad());
   const createLocalStt = vi.fn<VoiceEngines['createLocalStt']>(() =>
     Promise.resolve({ transcribe }),
   );
   const engines: VoiceEngines = { checkModel, createVad, createLocalStt };
   const events: Parameters<VoiceEmit>[] = [];
-  const service = new VoiceService({ engines, emit: (...event) => events.push(event) });
+  const clock = { now: 1_000_000 };
+  const service = new VoiceService({
+    engines,
+    emit: (...event) => events.push(event),
+    now: () => clock.now,
+  });
   const start = (input: Partial<Parameters<VoiceService['start']>[0]> = {}) =>
     service.start({
       language: 'en',
@@ -66,6 +71,7 @@ function setUp(state: Partial<Record<VoiceModelId, ModelState>> = {}) {
     events.filter(([type]) => type === 'voice:transcript').map(([, payload]) => payload);
   return {
     service,
+    clock,
     checkModel,
     createVad,
     createLocalStt,
@@ -162,6 +168,88 @@ describe('VoiceService', () => {
     expect(transcripts()).toEqual([]);
   });
 
+  it('drops a transcript that finished after the mic was muted for Alex to speak', async () => {
+    const { service, start, say, transcribe, transcripts } = setUp();
+    await start();
+    let finish: (text: string) => void = () => {};
+    transcribe.mockImplementationOnce(() => new Promise((resolve) => (finish = resolve)));
+    say();
+    await vi.waitFor(() => expect(transcribe).toHaveBeenCalled());
+    service.mute({ muted: true });
+    finish('pause the queue');
+    await service.idle();
+    expect(transcripts()).toEqual([]);
+  });
+
+  it("takes Alex's words for an echo only within 3 s after Alex stopped speaking", async () => {
+    const { service, clock, start, say, stt, transcripts } = setUp();
+    await start();
+    stt.text = 'pause the queue';
+    service.mute({ muted: true });
+    service.heard({ text: 'Shall I pause the queue?' });
+    clock.now += 4_000;
+    service.mute({ muted: false });
+    clock.now += 2_000;
+    say();
+    await service.idle();
+    expect(transcripts()).toEqual([]);
+    clock.now += 10_000;
+    say();
+    await service.idle();
+    expect(transcripts()).toEqual([{ text: 'pause the queue', engine: 'local', costUsd: null }]);
+  });
+
+  it('times the echo window from the sentence when the mic was never muted', async () => {
+    const { service, clock, start, say, stt, transcripts } = setUp();
+    await start();
+    stt.text = 'pause the queue';
+    service.heard({ text: 'Shall I pause the queue?' });
+    clock.now += 10_000;
+    say();
+    await service.idle();
+    expect(transcripts()).toHaveLength(1);
+  });
+
+  it('forgets what Alex said when Voice mode goes off', async () => {
+    const { service, start, say, stt, transcripts } = setUp();
+    await start();
+    service.heard({ text: 'Shall I pause the queue?' });
+    service.stop();
+    await start();
+    stt.text = 'pause the queue';
+    say();
+    await service.idle();
+    expect(transcripts()).toHaveLength(1);
+  });
+
+  it('goes on after a segment that failed, and cuts a transcript too long to send', async () => {
+    const { service, start, say, stt, transcribe, transcripts, events } = setUp();
+    await start();
+    transcribe.mockRejectedValueOnce(new Error('decode failed'));
+    say();
+    stt.text = 'a'.repeat(2_500);
+    say();
+    await service.idle();
+    expect(events).toContainEqual(['voice:engineError', { problem: 'engine_failed' }]);
+    expect(transcripts()).toEqual([{ text: 'a'.repeat(2_000), engine: 'local', costUsd: null }]);
+  });
+
+  it('says why it is not ready', async () => {
+    const { service, start, createLocalStt } = setUp();
+    expect(await start({ stt: { engine: 'openrouter', model: 'x/y' } })).toEqual({
+      ready: false,
+      missing: [],
+      problem: 'cloud_not_ready',
+    });
+    let load: (stt: Stt) => void = () => {};
+    createLocalStt.mockImplementationOnce(() => new Promise((resolve) => (load = resolve)));
+    const starting = start();
+    await vi.waitFor(() => expect(createLocalStt).toHaveBeenCalled());
+    service.stop();
+    load({ transcribe: () => Promise.resolve('') });
+    expect(await starting).toEqual({ ready: false, missing: [], problem: 'stopped' });
+  });
+
   it('drops a segment whose end arrives after Voice mode went off', async () => {
     const { service, start, speech, silence, transcripts, transcribe } = setUp();
     await start();
@@ -235,7 +323,7 @@ describe('VoiceService', () => {
   it('says so when an engine fails to load', async () => {
     const { start, events, createLocalStt } = setUp();
     createLocalStt.mockRejectedValueOnce(new Error('broken'));
-    expect(await start()).toEqual({ ready: false, missing: [] });
+    expect(await start()).toEqual({ ready: false, missing: [], problem: 'engine_failed' });
     expect(events).toContainEqual(['voice:engineError', { problem: 'engine_failed' }]);
   });
 });

@@ -75,7 +75,15 @@ export const voiceMethods = {
       /** Where the models that ship with Alex are. */
       bundledDir: z.string().min(1),
     }),
-    output: z.object({ ready: z.boolean(), missing: z.array(voiceModelIdSchema) }),
+    output: z.object({
+      ready: z.boolean(),
+      missing: z.array(voiceModelIdSchema),
+      /**
+       * Why it isn't ready when no model is missing: the cloud engine isn't available yet, an
+       * engine failed to load, or Voice mode was stopped (or started again) while engines loaded.
+       */
+      problem: z.enum(['cloud_not_ready', 'engine_failed', 'stopped']).optional(),
+    }),
   },
   /** Drops what was heard and anything still being transcribed; keeps the engines loaded. */
   'voice:stop': { input: z.void(), output: z.void() },

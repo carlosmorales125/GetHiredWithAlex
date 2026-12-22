@@ -5,6 +5,7 @@ import type { z } from 'zod';
 import { RpcError, RpcPeer, type Endpoint } from '@shared/rpc';
 import {
   harnessMethods,
+  hostEvents,
   hostMethods,
   workerEvents,
   workerMethods,
@@ -15,6 +16,8 @@ import { DocumentError, readDocument, readLayout } from '../main/documents/read'
 import { removeForbidden } from '../main/harness/guards/private-details';
 import { createHarness } from '../main/harness/service';
 import { createAgentBrowser } from '../main/mcp/agent-browser';
+import { sherpaEngines } from './voice/engines';
+import { VoiceService } from './voice/voice-service';
 
 /** In memory only. */
 const memory: { secrets: Secrets | null } = { secrets: null };
@@ -74,13 +77,22 @@ function serve(endpoint: Endpoint): void {
         ((await ready).handlers as Record<string, (input: never) => unknown>)[name]!(input),
     ]),
   ) as Handlers<typeof harnessMethods>;
+  // Engines load on the first `voice:start`, never here.
+  const voice = new VoiceService({
+    engines: sherpaEngines,
+    emit: (type, payload) => main.emit(type, payload as never),
+  });
   const main = new RpcPeer(endpoint, {
     calls: hostMethods,
     serves: workerMethods,
     emits: workerEvents,
-    hears: {},
+    hears: hostEvents,
     handlers: {
       ...harnessHandlers,
+      'voice:start': (input) => voice.start(input),
+      'voice:stop': () => voice.stop(),
+      'voice:heard': (input) => voice.heard(input),
+      'voice:mute': (input) => voice.mute(input),
       'documents:read': async ({ path, kind, letter = false }): Promise<ReadReply> => {
         try {
           const data = new Uint8Array(await readFile(path));
@@ -130,6 +142,7 @@ function serve(endpoint: Endpoint): void {
       },
     },
   });
+  main.on('voice:frames', (frames) => voice.frames(frames));
   main.emit('ready', {});
 }
 

@@ -26,6 +26,48 @@ export const ONBOARDING_STEPS = [
 ] as const;
 export type OnboardingStep = (typeof ONBOARDING_STEPS)[number];
 
+/** Electron's modifier names (https://www.electronjs.org/docs/latest/api/accelerator). */
+const MODIFIERS = [
+  'Command',
+  'Cmd',
+  'Control',
+  'Ctrl',
+  'CommandOrControl',
+  'CmdOrCtrl',
+  'Alt',
+  'Option',
+  'AltGr',
+  'Shift',
+  'Super',
+  'Meta',
+] as const;
+
+/** Electron's key codes, without the media keys. */
+const KEY =
+  /^(?:[A-Z0-9]|F(?:[1-9]|1[0-9]|2[0-4])|[)!@#$%^&*(:;+=<,_>.?~{}|"'`\\[\]/-]|Plus|Space|Tab|Capslock|Numlock|Scrolllock|Backspace|Delete|Insert|Return|Enter|Up|Down|Left|Right|Home|End|PageUp|PageDown|Escape|Esc|PrintScreen|num[0-9]|numdec|numadd|numsub|nummult|numdiv)$/;
+
+/** An Electron accelerator: modifiers, each at most once, then one key ("CommandOrControl+Shift+V"). */
+export function isAccelerator(value: string, { modifier }: { modifier: boolean }): boolean {
+  const parts = value.split('+');
+  // "Plus" is the key "+", so a "+" in the string is always a separator.
+  const key = parts.pop() ?? '';
+  const modifiers = new Set<string>(MODIFIERS);
+  if (parts.some((part) => !modifiers.has(part)) || new Set(parts).size !== parts.length) {
+    return false;
+  }
+  if (modifier && parts.length === 0) return false;
+  return KEY.test(key);
+}
+
+const acceleratorSchema = (options: { modifier: boolean }) =>
+  z
+    .string()
+    .max(60)
+    .refine((value) => isAccelerator(value, options));
+
+/** Minutes of quiet before Voice mode turns itself off; `null` never. */
+export const VOICE_IDLE_TIMEOUTS = [5, 15, 30, 60] as const;
+
 /** Every setting, with the rule its value must follow. Later milestones add keys here. */
 export const settingsSchema = z.strictObject({
   /** `null` follows the operating system. */
@@ -111,6 +153,41 @@ export const settingsSchema = z.strictObject({
   email_optin: z
     .strictObject({ status: z.enum(['shared', 'skipped']), at: z.number().int() })
     .nullable(),
+  /** Voice mode is off at every start unless this is on. */
+  voice_start_on: z.boolean(),
+  voice_idle_timeout_min: z
+    .union(VOICE_IDLE_TIMEOUTS.map((minutes) => z.literal(minutes)))
+    .nullable(),
+  /** Hears only what starts with "Alex". */
+  voice_require_name: z.boolean(),
+  /** The short sounds when Voice mode turns on or off and when Alex starts listening. */
+  voice_sounds: z.boolean(),
+  /** Turns Voice mode on and off. Needs a modifier, so it never takes a key away from typing. */
+  voice_shortcut: acceleratorSchema({ modifier: true }),
+  /** The shortcut works while Alex isn't in front, too. */
+  global_shortcut_enabled: z.boolean(),
+  listen_mode: z.enum(['hands_free', 'hold_to_talk']),
+  /** Held down to talk in `hold_to_talk`. */
+  ptt_shortcut: acceleratorSchema({ modifier: false }),
+  /** `openrouter` sends what is said to OpenRouter: opt-in only. */
+  stt_engine: z.enum(['local', 'openrouter']),
+  /** The OpenRouter model that hears; `null` lets Alex choose. */
+  stt_model: z.string().min(1).max(200).nullable(),
+  /** `auto` follows the language of the interface. */
+  stt_language: z.enum(['auto', ...LANGUAGE_CODES]),
+  tts_engine: z.enum(['local', 'system', 'openrouter']),
+  /** "Voice 1", "Voice 2"…; `null` is the language's first voice. */
+  tts_voice: z.string().min(1).max(200).nullable(),
+  /** How fast Alex speaks, 1 being normal. */
+  tts_rate: z.number().min(0.5).max(2),
+  /** Alex speaks its replies. `null` is on, unless a screen reader is running. */
+  voice_replies: z.boolean().nullable(),
+  /** Reads personal details (email, phone, address) aloud. Off: Alex says they are on screen. */
+  read_personal_details: z.boolean(),
+  /** The microphone; `null` is the system's default. */
+  mic_device_id: z.string().max(500).nullable(),
+  /** The user read the first-time notice about Voice mode. */
+  voice_notice_seen: z.boolean(),
 });
 
 export type Settings = z.infer<typeof settingsSchema>;
@@ -168,6 +245,24 @@ export const DEFAULT_SETTINGS: Settings = {
   privacy_seen: null,
   support_prompt: { dismissed: false, last_shown: null },
   email_optin: null,
+  voice_start_on: false,
+  voice_idle_timeout_min: 5,
+  voice_require_name: false,
+  voice_sounds: true,
+  voice_shortcut: 'CommandOrControl+Shift+V',
+  global_shortcut_enabled: false,
+  listen_mode: 'hands_free',
+  ptt_shortcut: 'Space',
+  stt_engine: 'local',
+  stt_model: null,
+  stt_language: 'auto',
+  tts_engine: 'local',
+  tts_voice: null,
+  tts_rate: 1,
+  voice_replies: null,
+  read_personal_details: false,
+  mic_device_id: null,
+  voice_notice_seen: false,
 };
 
 export function stepFontScale(current: number, direction: 1 | -1): number {

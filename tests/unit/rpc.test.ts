@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { z } from 'zod';
 import { RpcError, RpcPeer, type Endpoint } from '@shared/rpc';
+import { hostEvents } from '@shared/worker-protocol';
 
 function connectedEndpoints(): [Endpoint, Endpoint] {
   const listeners: [(m: unknown) => void, (m: unknown) => void] = [() => {}, () => {}];
@@ -109,5 +110,36 @@ describe('RpcPeer', () => {
     b.postMessage('garbage');
     server.emit('tick', { n: 1 });
     await vi.waitFor(() => expect(heard).toHaveBeenCalledExactlyOnceWith({ n: 1 }));
+  });
+
+  it('carries microphone frames from main to the worker, at most a second at a time', async () => {
+    const [a, b] = connectedEndpoints();
+    const host = new RpcPeer(a, {
+      calls: {},
+      serves: {},
+      handlers: {},
+      emits: hostEvents,
+      hears: {},
+    });
+    const worker = new RpcPeer(b, {
+      calls: {},
+      serves: {},
+      handlers: {},
+      emits: {},
+      hears: hostEvents,
+    });
+    const heard = vi.fn();
+    worker.on('voice:frames', heard);
+    a.postMessage({
+      kind: 'event',
+      event: 'voice:frames',
+      payload: { samples: new Float32Array(16_001) },
+    });
+    a.postMessage({ kind: 'event', event: 'voice:frames', payload: { samples: [0.1, 0.2] } });
+    host.emit('voice:frames', { samples: Float32Array.of(0.25, -0.5) });
+    await vi.waitFor(() => expect(heard).toHaveBeenCalledTimes(1));
+    const [{ samples }] = heard.mock.calls[0] as [{ samples: Float32Array }];
+    expect(samples).toBeInstanceOf(Float32Array);
+    expect([...samples]).toEqual([0.25, -0.5]);
   });
 });

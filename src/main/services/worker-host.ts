@@ -1,6 +1,7 @@
 import { RpcError, RpcPeer, type Endpoint, type Handlers } from '@shared/rpc';
 import { harnessEvents, type HarnessEvent } from '@shared/harness';
 import {
+  hostEvents,
   hostMethods,
   workerEvents,
   workerMethods,
@@ -31,7 +32,7 @@ interface Options {
 type Peer = RpcPeer<
   typeof workerMethods,
   typeof hostMethods,
-  Record<never, never>,
+  typeof hostEvents,
   typeof workerEvents
 >;
 type WorkerCall = Peer['call'];
@@ -121,7 +122,7 @@ export class WorkerHost {
       calls: workerMethods,
       serves: hostMethods,
       handlers: this.options.handlers,
-      emits: {},
+      emits: hostEvents,
       hears: workerEvents,
     });
     this.child = child;

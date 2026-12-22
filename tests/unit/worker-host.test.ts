@@ -58,6 +58,10 @@ class FakeProcess implements WorkerProcess {
           'harness:direct': () => {},
           'documents:read': () => ({ ok: true as const, text: '' }),
           'agent:closeBrowser': () => {},
+          'voice:start': () => ({ ready: false, missing: [] }),
+          'voice:stop': () => {},
+          'voice:heard': () => {},
+          'voice:mute': () => {},
         },
       },
     );

@@ -109,6 +109,13 @@ pnpm icons        # after changing build/icon.svg
 
 Local builds are unsigned. A Mac build is signed for this computer only.
 
+Voice mode's speech models aren't in the repository. Run `pnpm voice:fetch` once (and again after
+they change) before `pnpm dev`, the end-to-end tests, the opt-in voice live test
+(`RUN_LIVE_TESTS=1 npx vitest run tests/live/voice-engine.test.ts`) or packaging; it downloads the
+bundled models into `resources/voice/`. `pnpm voice:fetch --all` also fetches the downloadable
+ones (Whisper small for languages other than English, and the other voices).
+`node scripts/voice/make-fixtures.mjs` writes the spoken test clips in `tests/fixtures/voice/`.
+
 ### Release
 
 1. Raise `version` in `package.json` and commit.

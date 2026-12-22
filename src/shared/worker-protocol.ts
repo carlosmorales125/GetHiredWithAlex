@@ -6,6 +6,8 @@ import { pageProblemSchema, pageSchema } from './job';
 import { execResultSchema } from './replies';
 import { documentProblemSchema } from './resume';
 import { graphNameSchema, harnessEvents, runIdSchema, targetsSchema } from './harness';
+import { LANGUAGE_CODES } from './languages';
+import { VOICE_MODELS, type VoiceModelId } from './voice-models';
 
 /** A key for a server the user set up. It must reach only the address it was entered for. */
 export const localServerKeySchema = z.object({ address: z.url(), key: z.string().min(1) });
@@ -49,9 +51,71 @@ export const harnessMethods = {
   'harness:prune': { input: z.object({ keep: z.array(runIdSchema) }), output: z.void() },
 };
 
+const voiceModelIdSchema = z.enum(
+  VOICE_MODELS.map((model) => model.id) as [VoiceModelId, ...VoiceModelId[]],
+);
+
+/** Voice mode in the worker: voice activity and speech recognition (V2). */
+export const voiceMethods = {
+  /**
+   * Starts hearing frames. Engines load on the first start of a language and stay loaded.
+   * `missing` lists the models to download (or damaged ones) when it isn't ready.
+   */
+  'voice:start': {
+    input: z.object({
+      language: z.enum(LANGUAGE_CODES),
+      stt: z.discriminatedUnion('engine', [
+        z.object({ engine: z.literal('local') }),
+        z.object({ engine: z.literal('openrouter'), model: z.string().min(1).max(200) }),
+      ]),
+      /** Hears only what starts with "Alex". */
+      requireName: z.boolean(),
+      /** Where downloaded models are. */
+      modelsDir: z.string().min(1),
+      /** Where the models that ship with Alex are. */
+      bundledDir: z.string().min(1),
+    }),
+    output: z.object({ ready: z.boolean(), missing: z.array(voiceModelIdSchema) }),
+  },
+  /** Drops what was heard and anything still being transcribed; keeps the engines loaded. */
+  'voice:stop': { input: z.void(), output: z.void() },
+  /** Alex's last spoken sentence, so hearing it back isn't taken for a request. */
+  'voice:heard': { input: z.object({ text: z.string().max(2_000) }), output: z.void() },
+  /** Muted while Alex speaks: nothing heard then becomes a request. */
+  'voice:mute': { input: z.object({ muted: z.boolean() }), output: z.void() },
+};
+
+/** The most samples in one batch of frames: one second at 16 kHz. */
+export const MAX_FRAME_SAMPLES = 16_000;
+
+/** Events main sends the worker. */
+export const hostEvents = {
+  /** Microphone audio, 16 kHz mono. Never saved or logged. */
+  'voice:frames': z.object({
+    samples: z
+      .instanceof(Float32Array)
+      .refine((samples) => samples.length > 0 && samples.length <= MAX_FRAME_SAMPLES),
+  }),
+};
+
+export const voiceEvents = {
+  /** What the person said, filtered: never Alex's own voice, noise, or (when asked) without "Alex". */
+  'voice:transcript': z.object({
+    text: z.string().min(1).max(2_000),
+    engine: z.enum(['local', 'openrouter']),
+    costUsd: z.number().min(0).nullable(),
+  }),
+  /** Speech started or ended. */
+  'voice:activity': z.object({ speaking: z.boolean() }),
+  'voice:engineError': z.object({
+    problem: z.enum(['model_missing', 'model_damaged', 'engine_failed']),
+  }),
+};
+
 /** What main can ask the harness worker. */
 export const workerMethods = {
   ...harnessMethods,
+  ...voiceMethods,
   /** Reads the text of a file in Alex's own folder. In the worker, because files can be hostile. */
   'documents:read': {
     input: z.object({
@@ -116,6 +180,7 @@ export const hostMethods = {
 export const workerEvents = {
   ready: z.object({}),
   ...harnessEvents,
+  ...voiceEvents,
 };
 
 export const workerStatusSchema = z.object({

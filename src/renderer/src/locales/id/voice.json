@@ -212,6 +212,7 @@
       "takeOver": "Silakan. Saya tidak akan menyentuh halaman sampai Anda bilang \"lanjutkan\".",
       "resumed": "Baik. Lanjut mengisi formulir.",
       "notPaused": "Pengisian sedang tidak dijeda.",
+      "fillRestHint": "Beri tahu saya apa yang diisi berikutnya, atau ucapkan “isi sisanya untuk saya” agar Alex mengisi sisa formulir.",
       "scroll": "{direction, select, up {Baik. Menggulir ke atas.} down {Baik. Menggulir ke bawah.} top {Baik. Menuju bagian atas halaman.} other {Baik. Menuju bagian bawah halaman.}}",
       "notNow": "Jawab dulu pertanyaan di layar, lalu minta lagi.",
       "busy": "Alex sedang mengerjakan lamaran lain. Gulir halaman sendiri, atau minta lagi sebentar lagi.",
@@ -302,6 +303,7 @@
     "languageAuto": "Sama dengan bahasa Alex",
     "cloudTitle": "Kirim ucapan Anda ke OpenRouter?",
     "cloudSent": "Selama mode suara menyala, semua yang didengar mikrofon Anda dikirim ke OpenRouter untuk diubah menjadi teks, begitu Alex mendeteksi suara.",
+    "cloudOthers": "Ini termasuk suara orang lain di sekitar, dan tetap terjadi meskipun “Hanya tanggapi jika saya mengucapkan ‘Alex’ lebih dulu” dipilih, karena Alex baru bisa memeriksa namanya setelah ucapan menjadi teks.",
     "cloudCost": "OpenRouter dan penyedia model menerima audio itu, dan setiap permintaan dibayar dengan kredit OpenRouter Anda.",
     "cloudBack": "Anda bisa kembali ke “Di komputer ini” kapan saja.",
     "cloudConfirm": "Pakai OpenRouter",
@@ -431,6 +433,7 @@
     "notSaved": "Alex tidak menyimpan audio Anda. Hanya teks permintaan Anda yang disimpan, dengan data pribadi yang ditemukan disembunyikan.",
     "local": "Ucapan Anda diubah menjadi teks di komputer ini.",
     "cloud": "Semua yang didengar mikrofon selama mode suara nyala dikirim ke OpenRouter untuk diubah menjadi teks.",
+    "understand": "Teks permintaan Anda, dengan data tersimpan disembunyikan, dan apa yang ada di layar Alex dikirim ke model yang dipilih untuk “Memahami permintaan” di Pengaturan → Model AI, di komputer ini atau melalui OpenRouter.",
     "off": "Untuk mematikannya, klik \"Mode suara: Nyala\", tekan {shortcut}, atau ucapkan \"Berhenti mendengarkan\".",
     "turnOn": "Nyalakan mode suara",
     "notNow": "Nanti saja"

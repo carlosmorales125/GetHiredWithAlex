@@ -212,6 +212,7 @@
       "takeOver": "Pode seguir. Não vou mexer na página até você dizer \"continuar\".",
       "resumed": "Certo. Seguindo com o formulário.",
       "notPaused": "O preenchimento não está pausado agora.",
+      "fillRestHint": "Diga o que devo preencher agora, ou diga “preencha o resto pra mim” para o Alex preencher o resto do formulário.",
       "scroll": "{direction, select, up {Certo. Rolando para cima.} down {Certo. Rolando para baixo.} top {Certo. Indo para o topo da página.} other {Certo. Indo para o final da página.}}",
       "notNow": "Responda primeiro à pergunta na tela e depois peça de novo.",
       "busy": "O Alex está trabalhando em outra candidatura. Role a página por conta própria ou peça de novo daqui a pouco.",
@@ -302,6 +303,7 @@
     "languageAuto": "O mesmo idioma do Alex",
     "cloudTitle": "Enviar o que você diz ao OpenRouter?",
     "cloudSent": "Enquanto o modo de voz está ligado, tudo o que seu microfone ouve é enviado ao OpenRouter para ser convertido em texto, assim que o Alex detecta uma voz.",
+    "cloudOthers": "Isso inclui a voz de outras pessoas por perto e acontece mesmo com “Só responder quando eu disser ‘Alex’ primeiro”, porque o Alex só consegue verificar o próprio nome depois que a fala vira texto.",
     "cloudCost": "O OpenRouter e o provedor do modelo recebem esse áudio, e cada solicitação é paga com seus créditos do OpenRouter.",
     "cloudBack": "Você pode voltar para “Neste computador” a qualquer momento.",
     "cloudConfirm": "Usar o OpenRouter",
@@ -431,6 +433,7 @@
     "notSaved": "O Alex não salva seu áudio. Guarda só o texto dos seus pedidos, com os dados pessoais que encontra ocultos.",
     "local": "Sua fala é convertida em texto neste computador.",
     "cloud": "Tudo o que o microfone ouve enquanto o modo de voz está ligado é enviado ao OpenRouter para ser convertido em texto.",
+    "understand": "O texto dos seus pedidos, com seus dados salvos ocultos, e o que está na tela do Alex vão para o modelo escolhido para “Entender pedidos” em Configurações → Modelos de IA, neste computador ou pelo OpenRouter.",
     "off": "Para desligar, clique em \"Modo de voz: ligado\", pressione {shortcut} ou diga \"Pare de ouvir\".",
     "turnOn": "Ligar o modo de voz",
     "notNow": "Agora não"

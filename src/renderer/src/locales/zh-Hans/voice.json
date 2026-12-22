@@ -212,6 +212,7 @@
       "takeOver": "请吧。在你说“继续”之前，我不会碰这个页面。",
       "resumed": "好的。继续填写表单。",
       "notPaused": "现在填写没有暂停。",
+      "fillRestHint": "告诉我接下来填什么，或者说“剩下的你来填”，让 Alex 填写表单的其余部分。",
       "scroll": "{direction, select, up {好的。向上滚动。} down {好的。向下滚动。} top {好的。转到页面顶部。} other {好的。转到页面底部。}}",
       "notNow": "请先回答屏幕上的问题，然后再说一次。",
       "busy": "Alex 正在处理另一份申请。请自己滚动页面，或稍后再说一次。",
@@ -302,6 +303,7 @@
     "languageAuto": "与 Alex 的语言相同",
     "cloudTitle": "将你说的话发送到 OpenRouter？",
     "cloudSent": "语音模式开启期间，一旦 Alex 检测到人声，麦克风听到的所有内容都会发送到 OpenRouter 转为文字。",
+    "cloudOthers": "这包括附近其他人的声音，即使选择了“仅在我先说‘Alex’时回应”也是如此，因为只有在语音转成文字后，Alex 才能检查是否叫了它的名字。",
     "cloudCost": "OpenRouter 和模型提供方会收到这些音频，每次请求都用你的 OpenRouter 额度支付。",
     "cloudBack": "你可以随时改回“在这台电脑上”。",
     "cloudConfirm": "使用 OpenRouter",
@@ -431,6 +433,7 @@
     "notSaved": "Alex 不会保存你的音频。只保留请求的文字，其中找到的个人信息会被隐藏。",
     "local": "你的语音在这台电脑上转为文字。",
     "cloud": "语音模式开启期间，麦克风听到的所有内容都会发送到 OpenRouter 转为文字。",
+    "understand": "你的请求文字（已隐藏保存的信息）和 Alex 屏幕上的内容会发送到“设置 → AI模型”中为“理解请求”选择的模型，在这台电脑上或通过 OpenRouter。",
     "off": "要关闭，请点击“语音模式：开”、按 {shortcut}，或说“停止聆听”。",
     "turnOn": "开启语音模式",
     "notNow": "以后再说"

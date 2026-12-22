@@ -212,6 +212,7 @@
       "takeOver": "Go ahead. I won't touch the page until you say “continue”.",
       "resumed": "Okay. Going on with the form.",
       "notPaused": "Filling isn't paused right now.",
+      "fillRestHint": "Tell me what to fill next, or say “fill the rest for me” to let Alex fill the rest of the form.",
       "scroll": "{direction, select, up {Okay. Scrolling up.} down {Okay. Scrolling down.} top {Okay. Going to the top of the page.} other {Okay. Going to the bottom of the page.}}",
       "notNow": "Answer the question on the screen first, then ask me again.",
       "busy": "Alex is working on another application. Scroll the page yourself, or ask again in a moment.",
@@ -302,6 +303,7 @@
     "languageAuto": "Same as Alex's language",
     "cloudTitle": "Send what you say to OpenRouter?",
     "cloudSent": "While Voice mode is on, everything your microphone hears is sent to OpenRouter to be turned into text, once Alex detects a voice.",
+    "cloudOthers": "This includes other people's voices nearby, and it happens even with “Only respond when I say ‘Alex’ first”, since Alex can check for its name only once the speech is text.",
     "cloudCost": "OpenRouter and the model's provider receive that audio, and each request is paid from your OpenRouter credits.",
     "cloudBack": "You can switch back to “On this computer” at any time.",
     "cloudConfirm": "Use OpenRouter",
@@ -431,6 +433,7 @@
     "notSaved": "Alex doesn't save your audio. It keeps only the text of your requests, with the personal details it finds hidden.",
     "local": "Your speech is turned into text on this computer.",
     "cloud": "Everything the microphone hears while Voice mode is on is sent to OpenRouter to be turned into text.",
+    "understand": "The text of your requests, with your saved details hidden, and what's on Alex's screen go to the model chosen for “Understanding requests” in Settings → AI models, on this computer or through OpenRouter.",
     "off": "To turn it off, click \"Voice mode: On\", press {shortcut}, or say \"Stop listening\".",
     "turnOn": "Turn on Voice mode",
     "notNow": "Not now"

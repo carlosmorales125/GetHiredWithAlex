@@ -212,6 +212,7 @@
       "takeOver": "Allez-y. Je ne toucherai pas à la page tant que vous n’aurez pas dit « continuer ».",
       "resumed": "D’accord. Je reprends le formulaire.",
       "notPaused": "Le remplissage n’est pas en pause pour le moment.",
+      "fillRestHint": "Dites-moi quoi remplir ensuite, ou dites « remplis le reste pour moi » pour qu’Alex remplisse le reste du formulaire.",
       "scroll": "{direction, select, up {D’accord. Je fais défiler vers le haut.} down {D’accord. Je fais défiler vers le bas.} top {D’accord. Je vais en haut de la page.} other {D’accord. Je vais en bas de la page.}}",
       "notNow": "Répondez d’abord à la question affichée à l’écran, puis redemandez-moi.",
       "busy": "Alex travaille sur une autre candidature. Faites défiler la page vous-même ou redemandez dans un instant.",
@@ -302,6 +303,7 @@
     "languageAuto": "La même langue qu'Alex",
     "cloudTitle": "Envoyer ce que vous dites à OpenRouter ?",
     "cloudSent": "Tant que le mode vocal est activé, tout ce que votre microphone entend est envoyé à OpenRouter pour être transcrit, dès qu'Alex détecte une voix.",
+    "cloudOthers": "Cela inclut la voix des autres personnes à proximité, et cela se produit même avec « Ne répondre que si je dis “Alex” d'abord », car Alex ne peut vérifier si son nom a été dit qu’une fois la parole transcrite.",
     "cloudCost": "OpenRouter et le fournisseur du modèle reçoivent cet audio, et chaque requête est payée avec vos crédits OpenRouter.",
     "cloudBack": "Vous pouvez revenir à « Sur cet ordinateur » à tout moment.",
     "cloudConfirm": "Utiliser OpenRouter",
@@ -431,6 +433,7 @@
     "notSaved": "Alex n'enregistre pas votre audio. Seul le texte de vos demandes est conservé, avec les données personnelles trouvées masquées.",
     "local": "Votre voix est transcrite en texte sur cet ordinateur.",
     "cloud": "Tout ce que le micro entend pendant que le mode vocal est activé est envoyé à OpenRouter pour être transcrit en texte.",
+    "understand": "Le texte de vos demandes, avec vos données enregistrées masquées, et ce qui est affiché à l’écran d’Alex sont envoyés au modèle choisi pour « Compréhension des demandes » dans Paramètres → Modèles d’IA, sur cet ordinateur ou via OpenRouter.",
     "off": "Pour le désactiver, cliquez sur « Mode vocal : activé », appuyez sur {shortcut} ou dites « Arrête d'écouter ».",
     "turnOn": "Activer le mode vocal",
     "notNow": "Pas maintenant"

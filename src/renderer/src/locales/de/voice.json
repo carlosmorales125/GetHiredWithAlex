@@ -212,6 +212,7 @@
       "takeOver": "Nur zu. Ich berühre die Seite nicht, bis Sie „mach weiter“ sagen.",
       "resumed": "Gut. Es geht mit dem Formular weiter.",
       "notPaused": "Das Ausfüllen ist gerade nicht pausiert.",
+      "fillRestHint": "Sagen Sie mir, was ich als Nächstes ausfüllen soll, oder sagen Sie „Füll den Rest für mich aus“, damit Alex den Rest des Formulars ausfüllt.",
       "scroll": "{direction, select, up {Gut. Ich scrolle nach oben.} down {Gut. Ich scrolle nach unten.} top {Gut. Ich gehe zum Anfang der Seite.} other {Gut. Ich gehe zum Ende der Seite.}}",
       "notNow": "Beantworten Sie zuerst die Frage auf dem Bildschirm und fragen Sie dann noch einmal.",
       "busy": "Alex arbeitet gerade an einer anderen Bewerbung. Scrollen Sie die Seite selbst oder fragen Sie gleich noch einmal.",
@@ -302,6 +303,7 @@
     "languageAuto": "Dieselbe Sprache wie Alex",
     "cloudTitle": "Was Sie sagen an OpenRouter senden?",
     "cloudSent": "Solange der Sprachmodus an ist, wird alles, was Ihr Mikrofon hört, an OpenRouter gesendet und dort in Text umgewandelt, sobald Alex eine Stimme erkennt.",
+    "cloudOthers": "Dazu gehören auch die Stimmen anderer Menschen in der Nähe, und das gilt auch mit „Nur reagieren, wenn ich zuerst ‚Alex‘ sage“, da Alex erst am Text erkennen kann, ob der Name gesagt wurde.",
     "cloudCost": "OpenRouter und der Anbieter des Modells erhalten diese Audiodaten, und jede Anfrage wird mit Ihrem OpenRouter-Guthaben bezahlt.",
     "cloudBack": "Sie können jederzeit zu „Auf diesem Computer“ zurückwechseln.",
     "cloudConfirm": "OpenRouter verwenden",
@@ -431,6 +433,7 @@
     "notSaved": "Alex speichert Ihre Audioaufnahmen nicht. Nur der Text Ihrer Anfragen bleibt, mit verborgenen persönlichen Daten, soweit Alex sie findet.",
     "local": "Ihre Sprache wird auf diesem Computer in Text umgewandelt.",
     "cloud": "Alles, was das Mikrofon bei eingeschaltetem Sprachmodus hört, wird an OpenRouter gesendet und dort in Text umgewandelt.",
+    "understand": "Der Text Ihrer Anfragen, mit verborgenen gespeicherten Daten, und was auf Alex’ Bildschirm zu sehen ist, gehen an das Modell, das unter Einstellungen → KI-Modelle für „Anfragen verstehen“ gewählt ist, auf diesem Computer oder über OpenRouter.",
     "off": "Zum Ausschalten klicken Sie auf „Sprachmodus: An“, drücken {shortcut} oder sagen „Hör auf zuzuhören“.",
     "turnOn": "Sprachmodus einschalten",
     "notNow": "Jetzt nicht"

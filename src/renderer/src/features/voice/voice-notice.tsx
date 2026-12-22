@@ -57,6 +57,7 @@ export function VoiceNotice({
           <li>{t('notice.hears')}</li>
           <li>{t('notice.notSaved')}</li>
           <li>{t(cloud ? 'notice.cloud' : 'notice.local')}</li>
+          <li>{t('notice.understand')}</li>
           <li>{t('notice.off', { shortcut })}</li>
         </ul>
         <VoiceQualityNote className="mt-3" />

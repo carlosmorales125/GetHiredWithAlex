@@ -212,6 +212,7 @@
       "takeOver": "Bạn cứ làm. Tôi sẽ không chạm vào trang cho đến khi bạn nói \"tiếp tục\".",
       "resumed": "Được. Tiếp tục điền biểu mẫu.",
       "notPaused": "Việc điền hiện không tạm dừng.",
+      "fillRestHint": "Hãy nói tôi điền gì tiếp theo, hoặc nói “điền phần còn lại” để Alex điền nốt phần còn lại của biểu mẫu.",
       "scroll": "{direction, select, up {Được. Đang cuộn lên.} down {Được. Đang cuộn xuống.} top {Được. Đang đến đầu trang.} other {Được. Đang đến cuối trang.}}",
       "notNow": "Hãy trả lời câu hỏi trên màn hình trước, rồi yêu cầu lại.",
       "busy": "Alex đang xử lý một hồ sơ ứng tuyển khác. Hãy tự cuộn trang, hoặc yêu cầu lại sau ít phút.",
@@ -302,6 +303,7 @@
     "languageAuto": "Giống ngôn ngữ của Alex",
     "cloudTitle": "Gửi lời bạn nói đến OpenRouter?",
     "cloudSent": "Khi chế độ giọng nói đang bật, mọi thứ micrô nghe được đều được gửi đến OpenRouter để chuyển thành văn bản, ngay khi Alex phát hiện có giọng nói.",
+    "cloudOthers": "Điều này bao gồm cả giọng nói của những người khác ở gần, và vẫn xảy ra ngay cả khi chọn “Chỉ phản hồi khi tôi nói ‘Alex’ trước”, vì Alex chỉ kiểm tra được tên mình sau khi lời nói đã thành văn bản.",
     "cloudCost": "OpenRouter và nhà cung cấp mô hình nhận âm thanh đó, và mỗi yêu cầu được trả bằng tín dụng OpenRouter của bạn.",
     "cloudBack": "Bạn có thể chuyển lại “Trên máy tính này” bất cứ lúc nào.",
     "cloudConfirm": "Dùng OpenRouter",
@@ -431,6 +433,7 @@
     "notSaved": "Alex không lưu âm thanh của bạn. Chỉ giữ lại văn bản yêu cầu của bạn, với các thông tin cá nhân tìm thấy được ẩn đi.",
     "local": "Lời nói của bạn được chuyển thành văn bản trên máy tính này.",
     "cloud": "Mọi thứ micrô nghe được khi chế độ giọng nói bật đều được gửi đến OpenRouter để chuyển thành văn bản.",
+    "understand": "Văn bản yêu cầu của bạn, với thông tin đã lưu được ẩn đi, và những gì trên màn hình Alex được gửi đến mô hình đã chọn cho “Hiểu yêu cầu” trong Cài đặt → Mô hình AI, trên máy tính này hoặc qua OpenRouter.",
     "off": "Để tắt, hãy bấm \"Chế độ giọng nói: Bật\", nhấn {shortcut} hoặc nói \"Ngừng nghe\".",
     "turnOn": "Bật chế độ giọng nói",
     "notNow": "Để sau"

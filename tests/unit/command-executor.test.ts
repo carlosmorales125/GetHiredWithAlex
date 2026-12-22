@@ -1626,6 +1626,33 @@ describe('the form the browser agent fills', () => {
     ]);
   });
 
+  it('filling together, goes on by itself only for "fill the rest", never a bare yes', async () => {
+    const { executor, fakes } = fill();
+    fakes.pending.mockReturnValue({
+      ...pendingOf('await_directive', ['continue', 'stop']),
+      graph: 'apply',
+    });
+    const say = (request: string) =>
+      executor.execute(
+        crypto.randomUUID(),
+        { name: 'resume_agent', args: {} },
+        {
+          context: onForm(),
+          held: {},
+          request,
+        },
+      );
+    for (const request of ['ok', 'Yes.', 'continue', 'vale', 'はい', 'да']) {
+      expect(await say(request)).toEqual({
+        result: 'clarified',
+        reply: { key: 'reply.directive.fillRestHint', params: {} },
+      });
+    }
+    expect(fakes.answer).not.toHaveBeenCalled();
+    expect((await say('fill the rest for me')).reply?.key).toBe('reply.directive.resumed');
+    expect(fakes.answer).toHaveBeenCalledWith(APP, 'key-1', 'continue');
+  });
+
   it('names the company when the form is another application’s than the open one', async () => {
     const { run } = fill();
     const elsewhere = onForm({

@@ -188,3 +188,17 @@ export function foldFor(text: string, language: string): string {
 export const STOP_WORDS: ReadonlySet<string> = new Set(
   LANGUAGE_CODES.flatMap((code) => phrasesFor(code).CANCEL),
 );
+
+/**
+ * A bare yes or "go on" in any language ("ok", "vale", "はい", "continue"), and not a "fill the
+ * rest" of that language. Filling together, such words never hand the form to Alex: only asking
+ * Alex to fill the rest does.
+ */
+export function isBareGoAhead(text: string): boolean {
+  return LANGUAGE_CODES.some((code) => {
+    const table = phrasesFor(code);
+    const said = foldFor(text, code);
+    if (!said || table.FILL_REST.includes(said)) return false;
+    return table.YES.includes(said) || table.RESUME_FILL.includes(said);
+  });
+}

@@ -322,7 +322,6 @@ describe('guardCommand', () => {
     it('runs the harmless ones', () => {
       for (const [kind, id] of [
         ['paused', 'continue'],
-        ['await_directive', 'continue'],
         ['takeover', 'continue'],
         ['budget', 'stop'],
         ['paused', 'stop'],
@@ -335,6 +334,14 @@ describe('guardCommand', () => {
       ]) {
         expect(on(kind!, id!).kind).toBe('run');
       }
+    });
+    it('never hands a form filled together to Alex on a yes: it says how instead', () => {
+      expect(on('await_directive', 'continue')).toEqual({
+        kind: 'reply',
+        reply: { key: 'reply.directive.fillRestHint', params: {} },
+        result: 'clarified',
+      });
+      expect(REPLY_KEYS).toContain('reply.directive.fillRestHint');
     });
   });
   describe('final fix', () => {

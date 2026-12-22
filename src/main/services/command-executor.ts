@@ -32,6 +32,7 @@ import type { ScreenName } from '@shared/screen-context';
 import { settingsPatchSchema, type Settings } from '@shared/settings';
 import { choose } from '../harness/voice/guard-command';
 import { resolveField } from '../harness/voice/resolve-field';
+import { isBareGoAhead } from '../harness/voice/phrases';
 import {
   documentNamed,
   entryNamed,
@@ -146,6 +147,7 @@ export const EXECUTOR_REPLY_KEYS = [
   'reply.directive.takeOver',
   'reply.directive.resumed',
   'reply.directive.notPaused',
+  'reply.directive.fillRestHint',
   'reply.directive.scroll',
   // Scrolling waits for the answer to Alex's question on the screen.
   'reply.directive.notNow',
@@ -1075,6 +1077,10 @@ export class CommandExecutor {
     const pending = this.options.interrupts.pending(id);
     if (pending?.kind !== 'paused' && pending?.kind !== 'await_directive') {
       return ended('clarified', 'reply.directive.notPaused');
+    }
+    // Filling together, a bare yes or "go on" never hands the form to Alex: only "fill the rest".
+    if (pending.kind === 'await_directive' && isBareGoAhead(request)) {
+      return ended('clarified', 'reply.directive.fillRestHint');
     }
     const outcome = await this.options.interrupts.answer(id, pending.key, 'continue');
     switch (outcome) {

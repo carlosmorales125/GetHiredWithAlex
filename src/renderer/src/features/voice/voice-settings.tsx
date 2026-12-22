@@ -401,7 +401,12 @@ function SttSettings() {
       {asking && (
         <AskDialog
           title={t('settings.cloudTitle')}
-          lines={[t('settings.cloudSent'), t('settings.cloudCost'), t('settings.cloudBack')]}
+          lines={[
+            t('settings.cloudSent'),
+            t('settings.cloudOthers'),
+            t('settings.cloudCost'),
+            t('settings.cloudBack'),
+          ]}
           confirmLabel={t('settings.cloudConfirm')}
           cancelLabel={t('settings.cloudCancel')}
           onClose={() => setAsking(false)}

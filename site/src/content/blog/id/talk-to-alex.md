@@ -9,7 +9,7 @@ tags:
 translationKey: talk-to-alex
 translatedFrom:
   language: en
-  hash: 45737d5471036585
+  hash: 527a17232f055470
 draft: true
 ---
 
@@ -67,9 +67,9 @@ Tidak ada perintah suara untuk mengirim lamaran, dalam bahasa apa pun. Jika Anda
 
 Alex memahami ucapan Anda di komputer Anda. Audio Anda tidak pernah disimpan: audio diubah menjadi teks di memori, dan tidak pernah ditulis ke file atau log.
 
-Perintah sederhana seperti “urungkan” atau “jeda antrean” dipahami oleh kode saja. Untuk yang lain, Alex mengirim dua hal ke model AI yang Anda pilih untuk memahami permintaan, di komputer Anda atau melalui OpenRouter: permintaan Anda, dengan data pribadi diganti placeholder (data yang Anda simpan, serta nomor telepon, email, dan tanggal yang Anda ucapkan), dan apa yang ada di layar, seperti lamaran dan label formulir, tetapi tidak pernah isinya.
+Perintah sederhana seperti “urungkan” atau “jeda antrean” dipahami oleh kode saja. Untuk yang lain, Alex mengirim permintaan Anda ke model AI yang Anda pilih untuk memahami permintaan, di komputer Anda atau melalui OpenRouter, dengan data pribadi diganti placeholder (data yang Anda simpan, serta nomor telepon, email, dan tanggal yang Anda ucapkan). Bersamanya ikut sedikit konteks: apa yang ada di layar, perusahaan dan jabatan dari lamaran Anda, pilihan jawaban dari pertanyaan yang sedang ditunggu Alex (yang bisa mencakup nama-nama CV Anda), dan label formulir, tetapi tidak pernah isinya.
 
-Suara OpenRouter bersifat opsional dan diberi label jelas di Pengaturan → Suara, dan Alex bertanya dulu sebelum Anda menyalakannya. Anda bisa memilihnya untuk dua hal. Untuk memahami ucapan Anda: semua yang ditangkap mikrofon selama mode suara menyala, setelah Alex mendengar suara, dikirim ke OpenRouter sebagai audio, termasuk suara orang lain di dekat Anda. Untuk suara Alex: jawaban Alex, dan bagian dokumen yang Anda minta dibacakan, dikirim ke OpenRouter untuk diucapkan, tetapi tidak pernah nama dan kontak di bagian atas CV Anda. Detailnya ada di halaman [Privasi sejak rancangan](/privacy-by-design).
+Suara OpenRouter bersifat opsional dan diberi label jelas di Pengaturan → Suara, dan Alex bertanya dulu sebelum Anda menyalakannya. Anda bisa memilihnya untuk dua hal. Untuk memahami ucapan Anda: semua yang ditangkap mikrofon selama mode suara menyala, setelah Alex mendengar suara, dikirim ke OpenRouter sebagai audio, termasuk suara orang lain di dekat Anda. Ini tetap terjadi meskipun Anda memilih agar Alex hanya menanggapi jika Anda mengucapkan “Alex” lebih dulu, karena Alex baru bisa memeriksa namanya setelah ucapan Anda diubah menjadi teks. Untuk suara Alex: jawaban Alex, dan bagian dokumen yang Anda minta dibacakan, dikirim ke OpenRouter untuk diucapkan, tetapi tidak pernah nama dan kontak di bagian atas CV Anda. Detailnya ada di halaman [Privasi sejak rancangan](/privacy-by-design).
 
 ## Gratis, dalam 18 bahasa
 

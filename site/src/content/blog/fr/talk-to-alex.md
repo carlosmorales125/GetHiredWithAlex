@@ -9,7 +9,7 @@ tags:
 translationKey: talk-to-alex
 translatedFrom:
   language: en
-  hash: 45737d5471036585
+  hash: 527a17232f055470
 draft: true
 ---
 
@@ -67,9 +67,9 @@ Il n’existe aucune commande vocale pour envoyer une candidature, dans aucune l
 
 Alex comprend votre voix sur votre ordinateur. Votre audio n’est jamais enregistré : il est transformé en texte en mémoire, et jamais écrit dans un fichier ni dans un journal.
 
-Les commandes simples comme « annuler » ou « mets la file en pause » sont comprises par le code seul. Pour le reste, Alex envoie deux choses au modèle d’IA que vous avez choisi pour comprendre les demandes, sur votre ordinateur ou via OpenRouter : votre demande, où vos informations personnelles sont remplacées par des espaces réservés (vos informations enregistrées, et les numéros de téléphone, e-mails et dates que vous dites), et ce qui est à l’écran, comme la candidature et les libellés du formulaire, jamais les valeurs qu’il contient.
+Les commandes simples comme « annuler » ou « mets la file en pause » sont comprises par le code seul. Pour le reste, Alex envoie votre demande au modèle d’IA que vous avez choisi pour comprendre les demandes, sur votre ordinateur ou via OpenRouter, en remplaçant vos informations personnelles par des espaces réservés (vos informations enregistrées, et les numéros de téléphone, e-mails et dates que vous dites). Un peu de contexte l’accompagne : ce qui est à l’écran, les entreprises et les postes de vos candidatures, les choix d’une question à laquelle Alex attend votre réponse (qui peuvent inclure les noms de vos CV) et les libellés d’un formulaire, jamais les valeurs qu’il contient.
 
-La voix OpenRouter est facultative et clairement signalée dans Paramètres → Voix, et Alex vous demande votre accord avant que vous l’activiez. Vous pouvez la choisir pour deux choses. Pour comprendre votre voix : tout ce que le micro capte pendant que le mode vocal est activé, dès qu’Alex entend une voix, est envoyé à OpenRouter sous forme audio, y compris d’autres voix autour de vous. Pour la voix d’Alex : les réponses d’Alex, et les parties de vos documents que vous lui demandez de lire à voix haute, sont envoyées à OpenRouter pour être prononcées, mais jamais le nom et les coordonnées en haut de votre CV. Les détails sont sur la page [Confidentialité dès la conception](/privacy-by-design).
+La voix OpenRouter est facultative et clairement signalée dans Paramètres → Voix, et Alex vous demande votre accord avant que vous l’activiez. Vous pouvez la choisir pour deux choses. Pour comprendre votre voix : tout ce que le micro capte pendant que le mode vocal est activé, dès qu’Alex entend une voix, est envoyé à OpenRouter sous forme audio, y compris d’autres voix autour de vous. C’est le cas même si vous choisissez qu’Alex ne réponde que si vous dites « Alex » d’abord, car Alex ne peut repérer son nom qu’une fois votre voix transformée en texte. Pour la voix d’Alex : les réponses d’Alex, et les parties de vos documents que vous lui demandez de lire à voix haute, sont envoyées à OpenRouter pour être prononcées, mais jamais le nom et les coordonnées en haut de votre CV. Les détails sont sur la page [Confidentialité dès la conception](/privacy-by-design).
 
 ## Gratuit, en 18 langues
 

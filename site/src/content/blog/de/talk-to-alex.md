@@ -9,7 +9,7 @@ tags:
 translationKey: talk-to-alex
 translatedFrom:
   language: en
-  hash: 45737d5471036585
+  hash: 527a17232f055470
 draft: true
 ---
 
@@ -67,9 +67,9 @@ Es gibt keinen Sprachbefehl zum Absenden einer Bewerbung, in keiner Sprache. Wen
 
 Alex versteht Ihre Sprache auf Ihrem Computer. Ihre Audioaufnahme wird nie gespeichert: sie wird im Arbeitsspeicher in Text umgewandelt und nie in eine Datei oder ein Protokoll geschrieben.
 
-Einfache Befehle wie „Rückgängig“ oder „Halte die Warteschlange an“ versteht der Code allein. Für alles andere schickt Alex dem KI-Modell, das Sie zum Verstehen von Anfragen gewählt haben, auf Ihrem Computer oder über OpenRouter, zwei Dinge: Ihre Anfrage, in der Ihre persönlichen Angaben durch Platzhalter ersetzt sind (Ihre gespeicherten Angaben und die Telefonnummern, E-Mail-Adressen und Daten, die Sie sagen), und was auf dem Bildschirm ist, etwa die Bewerbung und die Beschriftungen des Formulars, nie die Werte darin.
+Einfache Befehle wie „Rückgängig“ oder „Halte die Warteschlange an“ versteht der Code allein. Für alles andere schickt Alex Ihre Anfrage an das KI-Modell, das Sie zum Verstehen von Anfragen gewählt haben, auf Ihrem Computer oder über OpenRouter, wobei Ihre persönlichen Angaben durch Platzhalter ersetzt sind (Ihre gespeicherten Angaben und die Telefonnummern, E-Mail-Adressen und Daten, die Sie sagen). Dazu kommt etwas Kontext: was auf dem Bildschirm ist, die Unternehmen und Stellentitel Ihrer Bewerbungen, die Auswahl einer Frage, auf deren Antwort Alex wartet (darunter können die Namen Ihrer Lebensläufe sein), und die Beschriftungen eines Formulars, nie die Werte darin.
 
-OpenRouter-Sprache ist optional und unter Einstellungen → Stimme deutlich gekennzeichnet, und Alex fragt Sie, bevor Sie sie einschalten. Sie können sie für zwei Dinge wählen. Zum Verstehen Ihrer Sprache: Alles, was das Mikrofon aufnimmt, solange der Sprachmodus an ist, sobald Alex eine Stimme hört, geht als Audio an OpenRouter, auch andere Stimmen in der Nähe. Für die Stimme von Alex: Die Antworten von Alex und die Teile Ihrer Dokumente, die Alex Ihnen vorlesen soll, gehen an OpenRouter, um gesprochen zu werden, aber nie der Name und die Kontaktdaten oben in Ihrem Lebenslauf. Die Einzelheiten stehen auf der Seite [Datenschutz von Grund auf](/privacy-by-design).
+OpenRouter-Sprache ist optional und unter Einstellungen → Stimme deutlich gekennzeichnet, und Alex fragt Sie, bevor Sie sie einschalten. Sie können sie für zwei Dinge wählen. Zum Verstehen Ihrer Sprache: Alles, was das Mikrofon aufnimmt, solange der Sprachmodus an ist, sobald Alex eine Stimme hört, geht als Audio an OpenRouter, auch andere Stimmen in der Nähe. Das gilt auch, wenn Sie festlegen, dass Alex nur reagiert, wenn Sie zuerst „Alex“ sagen, denn Alex kann den Namen erst erkennen, wenn Ihre Sprache in Text umgewandelt ist. Für die Stimme von Alex: Die Antworten von Alex und die Teile Ihrer Dokumente, die Alex Ihnen vorlesen soll, gehen an OpenRouter, um gesprochen zu werden, aber nie der Name und die Kontaktdaten oben in Ihrem Lebenslauf. Die Einzelheiten stehen auf der Seite [Datenschutz von Grund auf](/privacy-by-design).
 
 ## Kostenlos, in 18 Sprachen
 

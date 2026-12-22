@@ -9,7 +9,7 @@ tags:
 translationKey: talk-to-alex
 translatedFrom:
   language: en
-  hash: 45737d5471036585
+  hash: 527a17232f055470
 draft: true
 ---
 
@@ -67,9 +67,9 @@ Không có lệnh giọng nói nào để gửi đơn ứng tuyển, ở bất k
 
 Alex hiểu giọng nói của bạn ngay trên máy tính của bạn. Âm thanh của bạn không bao giờ được lưu: nó được chuyển thành chữ trong bộ nhớ, và không bao giờ được ghi vào tệp hay nhật ký.
 
-Các lệnh đơn giản như “hoàn tác” hay “tạm dừng hàng đợi” được hiểu chỉ bằng mã. Với những yêu cầu khác, Alex gửi hai thứ đến mô hình AI bạn chọn để hiểu yêu cầu, trên máy tính của bạn hoặc qua OpenRouter: yêu cầu của bạn, với thông tin cá nhân được thay bằng ký hiệu giữ chỗ (thông tin bạn đã lưu, và số điện thoại, email, ngày tháng bạn nói ra), và những gì đang có trên màn hình, như đơn ứng tuyển và nhãn của biểu mẫu, nhưng không bao giờ là giá trị trong đó.
+Các lệnh đơn giản như “hoàn tác” hay “tạm dừng hàng đợi” được hiểu chỉ bằng mã. Với những yêu cầu khác, Alex gửi yêu cầu của bạn đến mô hình AI bạn chọn để hiểu yêu cầu, trên máy tính của bạn hoặc qua OpenRouter, với thông tin cá nhân được thay bằng ký hiệu giữ chỗ (thông tin bạn đã lưu, và số điện thoại, email, ngày tháng bạn nói ra). Kèm theo là một ít ngữ cảnh: những gì đang có trên màn hình, công ty và chức danh trong các đơn ứng tuyển của bạn, các lựa chọn của câu hỏi Alex đang chờ bạn trả lời (có thể gồm tên các CV của bạn), và nhãn của biểu mẫu, nhưng không bao giờ là giá trị trong đó.
 
-Giọng nói OpenRouter là tùy chọn và được ghi rõ trong Cài đặt → Giọng nói, và Alex hỏi bạn trước khi bạn bật. Bạn có thể chọn nó cho hai việc. Để hiểu giọng nói của bạn: mọi thứ micrô thu được khi chế độ giọng nói đang bật, sau khi Alex nghe thấy giọng người, đều được gửi đến OpenRouter dưới dạng âm thanh, kể cả giọng của người khác ở gần. Cho giọng của Alex: các câu trả lời của Alex, và những phần tài liệu bạn nhờ đọc to, được gửi đến OpenRouter để đọc thành tiếng, nhưng không bao giờ gửi tên và thông tin liên hệ ở đầu CV của bạn. Chi tiết có trong trang [Riêng tư từ thiết kế](/privacy-by-design).
+Giọng nói OpenRouter là tùy chọn và được ghi rõ trong Cài đặt → Giọng nói, và Alex hỏi bạn trước khi bạn bật. Bạn có thể chọn nó cho hai việc. Để hiểu giọng nói của bạn: mọi thứ micrô thu được khi chế độ giọng nói đang bật, sau khi Alex nghe thấy giọng người, đều được gửi đến OpenRouter dưới dạng âm thanh, kể cả giọng của người khác ở gần. Điều này vẫn xảy ra ngay cả khi bạn chọn để Alex chỉ phản hồi khi bạn nói “Alex” trước, vì Alex chỉ kiểm tra được tên mình sau khi giọng nói của bạn được chuyển thành chữ. Cho giọng của Alex: các câu trả lời của Alex, và những phần tài liệu bạn nhờ đọc to, được gửi đến OpenRouter để đọc thành tiếng, nhưng không bao giờ gửi tên và thông tin liên hệ ở đầu CV của bạn. Chi tiết có trong trang [Riêng tư từ thiết kế](/privacy-by-design).
 
 ## Miễn phí, bằng 18 ngôn ngữ
 

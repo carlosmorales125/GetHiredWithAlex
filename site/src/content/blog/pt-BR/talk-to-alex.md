@@ -9,7 +9,7 @@ tags:
 translationKey: talk-to-alex
 translatedFrom:
   language: en
-  hash: 45737d5471036585
+  hash: 527a17232f055470
 draft: true
 ---
 
@@ -67,9 +67,9 @@ Não existe comando de voz para enviar uma candidatura, em nenhum idioma. Se voc
 
 O Alex entende a sua fala no seu computador. Seu áudio nunca é salvo: ele vira texto na memória e nunca é gravado em um arquivo ou em um log.
 
-Comandos simples, como “desfazer” ou “pause a fila”, são entendidos só pelo código. Para o resto, o Alex envia duas coisas ao modelo de IA que você escolheu para entender pedidos, no seu computador ou pelo OpenRouter: o seu pedido, com seus dados pessoais trocados por marcadores (seus dados salvos, e os telefones, e-mails e datas que você diz), e o que está na tela, como a candidatura e os rótulos do formulário, nunca os valores dele.
+Comandos simples, como “desfazer” ou “pause a fila”, são entendidos só pelo código. Para o resto, o Alex envia o seu pedido ao modelo de IA que você escolheu para entender pedidos, no seu computador ou pelo OpenRouter, com seus dados pessoais trocados por marcadores (seus dados salvos, e os telefones, e-mails e datas que você diz). Junto vai um pouco de contexto: o que está na tela, as empresas e os cargos das suas candidaturas, as opções de uma pergunta que o Alex está esperando você responder (que podem incluir os nomes dos seus currículos) e os rótulos de um formulário, nunca os valores dele.
 
-A voz do OpenRouter é opcional e está claramente indicada em Configurações → Voz, e o Alex pergunta antes de você ligar. Você pode escolhê-la para duas coisas. Para entender a sua fala: tudo o que o microfone capta enquanto o modo de voz está ligado, depois que o Alex ouve uma voz, vai para o OpenRouter como áudio, incluindo outras vozes por perto. Para a voz do Alex: as respostas do Alex, e as partes dos seus documentos que você pede para ler em voz alta, vão para o OpenRouter para serem faladas, mas nunca o nome e os contatos no topo do seu currículo. Os detalhes estão na página [Privacidade desde a concepção](/privacy-by-design).
+A voz do OpenRouter é opcional e está claramente indicada em Configurações → Voz, e o Alex pergunta antes de você ligar. Você pode escolhê-la para duas coisas. Para entender a sua fala: tudo o que o microfone capta enquanto o modo de voz está ligado, depois que o Alex ouve uma voz, vai para o OpenRouter como áudio, incluindo outras vozes por perto. Isso acontece mesmo se você escolher que o Alex só responda quando você disser “Alex” primeiro, porque o Alex só consegue procurar o próprio nome depois que a sua fala vira texto. Para a voz do Alex: as respostas do Alex, e as partes dos seus documentos que você pede para ler em voz alta, vão para o OpenRouter para serem faladas, mas nunca o nome e os contatos no topo do seu currículo. Os detalhes estão na página [Privacidade desde a concepção](/privacy-by-design).
 
 ## Grátis, em 18 idiomas
 

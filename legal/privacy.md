@@ -89,7 +89,7 @@ Voice mode lets you talk to Alex. Only you can turn it on, with its button, its 
 
 - **OpenRouter speech (optional).** In Settings → Voice you can choose OpenRouter to understand your speech, to speak Alex's replies, or both.
   - **Understanding speech:** Alex asks you first. While Voice mode is on, everything the microphone picks up after Alex detects a voice is sent to OpenRouter as audio, including other people's voices nearby. **This happens even with “Only respond when I say ‘Alex’ first”**, because Alex can only check for its name after the speech is turned into text.
-  - **Speaking replies:** the text of Alex's replies, and the parts of your documents you ask Alex to read aloud, are sent to OpenRouter to be spoken. Alex says your saved details as "a saved detail" instead, and never reads your resume's name and contact lines with an OpenRouter voice.
+  - **Speaking replies:** Alex asks you first. The text of Alex's replies, and the parts of your documents you ask Alex to read aloud, are sent to OpenRouter to be spoken. Alex says your saved details as "a saved detail" instead, and never reads your resume's name and contact lines with an OpenRouter voice.
   - OpenRouter and the model's provider handle this under their own privacy policies, as described above.
 - **Reading aloud.** With Alex's own voice or your system's voices, Alex reads your resume's name and contact lines only if you turn off “Don't read personal details aloud” in Settings → Voice (it's on unless you change it).
 - **Cost.** OpenRouter speech and commands sent to an OpenRouter model are paid from your OpenRouter credits. History shows what Voice mode and "Ask Alex" cost, as far as OpenRouter reports it.

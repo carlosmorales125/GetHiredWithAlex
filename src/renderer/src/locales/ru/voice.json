@@ -154,5 +154,8 @@
   "placeholder": {
     "dictated": "(то, что вы ввели)",
     "known": "(из раздела «Ваши данные»)"
+  },
+  "settings": {
+    "voiceN": "Голос {n, number}"
   }
 }

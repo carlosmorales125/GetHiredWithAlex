@@ -2,7 +2,7 @@ import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import type { VoiceModel, VoiceModelId } from '@shared/voice-models';
 import type { ModelState, Stt, VadEngine, VoiceEngines } from '../../src/worker/voice/engines';
-import { VoiceService, type VoiceEmit } from '../../src/worker/voice/voice-service';
+import { VoiceService, type CloudStt, type VoiceEmit } from '../../src/worker/voice/voice-service';
 
 const RATE = 16_000;
 
@@ -32,7 +32,7 @@ class FakeVad implements VadEngine {
   }
 }
 
-function setUp(state: Partial<Record<VoiceModelId, ModelState>> = {}) {
+function setUp(state: Partial<Record<VoiceModelId, ModelState>> = {}, cloud?: CloudStt) {
   const stt = { text: 'pause the queue' };
   const transcribe = vi.fn<Stt['transcribe']>(() => Promise.resolve(stt.text));
   const checkModel = vi.fn((model: VoiceModel) => Promise.resolve(state[model.id] ?? 'ok'));
@@ -47,6 +47,7 @@ function setUp(state: Partial<Record<VoiceModelId, ModelState>> = {}) {
     engines,
     emit: (...event) => events.push(event),
     now: () => clock.now,
+    ...(cloud ? { cloud } : {}),
   });
   const start = (input: Partial<Parameters<VoiceService['start']>[0]> = {}) =>
     service.start({
@@ -325,5 +326,77 @@ describe('VoiceService', () => {
     createLocalStt.mockRejectedValueOnce(new Error('broken'));
     expect(await start()).toEqual({ ready: false, missing: [], problem: 'engine_failed' });
     expect(events).toContainEqual(['voice:engineError', { problem: 'engine_failed' }]);
+  });
+});
+
+describe('VoiceService with OpenRouter speech to text', () => {
+  const cloudStt = (reply: () => Promise<{ text: string; costUsd: number | null }>) => {
+    const available = vi.fn(() => true);
+    const transcribe = vi.fn<CloudStt['transcribe']>(reply);
+    return { available, transcribe };
+  };
+
+  it('is not ready without a key', async () => {
+    const cloud = cloudStt(() => Promise.resolve({ text: 'pause the queue', costUsd: 0.0004 }));
+    cloud.available.mockReturnValue(false);
+    const { start } = setUp({}, cloud);
+    expect(await start({ stt: { engine: 'openrouter', model: 'openai/whisper-1' } })).toEqual({
+      ready: false,
+      missing: [],
+      problem: 'cloud_not_ready',
+    });
+  });
+
+  it('sends each segment to OpenRouter instead of the local engine', async () => {
+    const cloud = cloudStt(() => Promise.resolve({ text: 'pause the queue', costUsd: 0.0004 }));
+    const { service, start, say, transcripts, createLocalStt, checkModel } = setUp(
+      { 'stt-whisper-small': 'missing' },
+      cloud,
+    );
+    expect(
+      await start({ language: 'fr', stt: { engine: 'openrouter', model: 'openai/whisper-1' } }),
+    ).toEqual({ ready: true, missing: [] });
+    say(2);
+    await service.idle();
+    expect(createLocalStt).not.toHaveBeenCalled();
+    expect(checkModel).not.toHaveBeenCalledWith(
+      expect.objectContaining({ id: 'stt-whisper-small' }),
+      expect.anything(),
+    );
+    expect(cloud.transcribe).toHaveBeenCalledTimes(1);
+    const [input] = cloud.transcribe.mock.calls[0]!;
+    expect(input).toMatchObject({ sampleRate: 16_000, model: 'openai/whisper-1', language: 'fr' });
+    expect(input.samples.length).toBe(2 * 16_000);
+    expect(transcripts()).toEqual([
+      { text: 'pause the queue', engine: 'openrouter', costUsd: 0.0004 },
+    ]);
+  });
+
+  it('reports a failure and never sends the audio again', async () => {
+    const cloud = cloudStt(() => Promise.reject(new Error('503')));
+    const { service, start, say, transcripts, events, createLocalStt } = setUp({}, cloud);
+    await start({ stt: { engine: 'openrouter', model: 'openai/whisper-1' } });
+    say();
+    await service.idle();
+    expect(cloud.transcribe).toHaveBeenCalledTimes(1);
+    expect(createLocalStt).not.toHaveBeenCalled();
+    expect(events).toContainEqual(['voice:engineError', { problem: 'engine_failed' }]);
+    expect(transcripts()).toEqual([]);
+  });
+
+  it('cancels a request still going when Voice mode stops', async () => {
+    let signal: AbortSignal | null = null;
+    const cloud = cloudStt(() => new Promise(() => {}));
+    cloud.transcribe.mockImplementation((input) => {
+      signal = input.signal;
+      return new Promise(() => {});
+    });
+    const { service, start, say } = setUp({}, cloud);
+    await start({ stt: { engine: 'openrouter', model: 'openai/whisper-1' } });
+    say();
+    await vi.waitFor(() => expect(signal).not.toBeNull());
+    expect(signal!.aborted).toBe(false);
+    service.stop();
+    expect(signal!.aborted).toBe(true);
   });
 });

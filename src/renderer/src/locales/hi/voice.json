@@ -154,5 +154,8 @@
   "placeholder": {
     "dictated": "(जो आपने लिखा)",
     "known": "(आपकी जानकारी से)"
+  },
+  "settings": {
+    "voiceN": "आवाज़ {n, number}"
   }
 }

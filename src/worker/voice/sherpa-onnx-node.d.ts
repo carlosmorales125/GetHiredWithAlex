@@ -58,5 +58,36 @@ declare module 'sherpa-onnx-node' {
     decodeAsync(stream: OfflineStream): Promise<{ text: string }>;
   }
 
+  export interface OfflineTtsConfig {
+    model: {
+      vits: {
+        model: string;
+        tokens: string;
+        /** espeak-ng's data folder, for voices that phonemize with it. */
+        dataDir?: string;
+        /** For voices read with a lexicon instead (zh_CN chaowen). */
+        lexicon?: string;
+      };
+      numThreads?: number;
+      provider?: string;
+      debug?: number;
+    };
+    /** Text normalization rules, comma-separated paths. */
+    ruleFsts?: string;
+    maxNumSentences?: number;
+  }
+
+  export class OfflineTts {
+    static createAsync(config: OfflineTtsConfig): Promise<OfflineTts>;
+    readonly numSpeakers: number;
+    readonly sampleRate: number;
+    generateAsync(request: {
+      text: string;
+      sid: number;
+      speed: number;
+      enableExternalBuffer?: boolean;
+    }): Promise<{ samples: Float32Array<ArrayBuffer>; sampleRate: number }>;
+  }
+
   export function readWave(path: string, enableExternalBuffer?: boolean): Wave;
 }

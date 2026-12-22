@@ -154,5 +154,8 @@
   "placeholder": {
     "dictated": "（入力した内容）",
     "known": "（あなたの情報から）"
+  },
+  "settings": {
+    "voiceN": "音声 {n, number}"
   }
 }

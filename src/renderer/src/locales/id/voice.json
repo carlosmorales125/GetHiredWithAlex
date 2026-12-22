@@ -154,5 +154,8 @@
   "placeholder": {
     "dictated": "(yang Anda ketik)",
     "known": "(dari Data Anda)"
+  },
+  "settings": {
+    "voiceN": "Suara {n, number}"
   }
 }

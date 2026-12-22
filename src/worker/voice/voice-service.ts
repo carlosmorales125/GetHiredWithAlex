@@ -1,16 +1,16 @@
 // Voice mode in the worker: microphone frames go through voice activity detection; each finished
-// segment is transcribed and filtered, and only what the person said to Alex goes to main.
+// segment is transcribed (on this computer, or by OpenRouter when the person chose it) and
+// filtered, and only what the person said to Alex goes to main.
 // Audio stays in memory: it is never written to disk or logged (V-3).
 
-import { join } from 'node:path';
 import type { z } from 'zod';
 import type { LanguageCode } from '@shared/languages';
 import { sttModelFor, voiceModel, type VoiceModel, type VoiceModelId } from '@shared/voice-models';
 import type { voiceEvents, voiceMethods, workerEvents } from '@shared/worker-protocol';
 import {
+  locateModel,
   MAX_SEGMENT_SECONDS,
   SAMPLE_RATE,
-  type ModelState,
   type Stt,
   type VadEngine,
   type VoiceEngines,
@@ -24,6 +24,31 @@ export type VoiceEmit = <K extends keyof typeof voiceEvents>(
 ) => void;
 
 type StartInput = z.infer<(typeof voiceMethods)['voice:start']['input']>;
+
+/** OpenRouter's speech to text, as the worker gives it (`openrouter-audio.ts`). */
+export interface CloudStt {
+  /** A key is there. */
+  available(): boolean;
+  transcribe(input: {
+    samples: Float32Array;
+    sampleRate: number;
+    model: string;
+    language: string;
+    signal: AbortSignal;
+  }): Promise<{ text: string; costUsd: number | null }>;
+}
+
+/** What turns one segment into text in this session. */
+interface Listener {
+  engine: 'local' | 'openrouter';
+  transcribe(
+    samples: Float32Array,
+    signal: AbortSignal,
+  ): Promise<{
+    text: string;
+    costUsd: number | null;
+  }>;
+}
 type StartOutput = z.infer<(typeof voiceMethods)['voice:start']['output']>;
 
 /** Shorter segments are clicks and breaths. */
@@ -57,14 +82,21 @@ export class VoiceService {
   private skipUntilQuiet = false;
   private vad: VadEngine | null = null;
   private readyVad: VadEngine | null = null;
-  private stt: Stt | null = null;
+  private listener: Listener | null = null;
+  /** Cancels a request to OpenRouter still going when the session ends. */
+  private abort = new AbortController();
   private readonly stts = new Map<string, Promise<Stt>>();
   private chain: Promise<void> = Promise.resolve();
 
   private readonly now: () => number;
 
   constructor(
-    private readonly options: { engines: VoiceEngines; emit: VoiceEmit; now?: () => number },
+    private readonly options: {
+      engines: VoiceEngines;
+      emit: VoiceEmit;
+      now?: () => number;
+      cloud?: CloudStt;
+    },
   ) {
     this.now = options.now ?? Date.now;
   }
@@ -72,17 +104,20 @@ export class VoiceService {
   async start(input: StartInput): Promise<StartOutput> {
     const session = this.begin();
     this.requireName = input.requireName;
-    // OpenRouter's speech to text comes with Task 3.
-    if (input.stt.engine !== 'local')
+    const { stt: choice } = input;
+    const cloud = this.options.cloud;
+    if (choice.engine === 'openrouter' && !cloud?.available()) {
       return { ready: false, missing: [], problem: 'cloud_not_ready' };
+    }
 
     const vadModel = voiceModel('vad-silero');
-    const sttModel = voiceModel(sttModelFor(input.language));
+    // With OpenRouter, only voice activity runs here.
+    const sttModel = choice.engine === 'local' ? voiceModel(sttModelFor(input.language)) : null;
     const missing: VoiceModelId[] = [];
     const dirs = new Map<VoiceModelId, string>();
     let damaged = false;
-    for (const model of [vadModel, sttModel]) {
-      const found = await this.locate(model, input);
+    for (const model of sttModel ? [vadModel, sttModel] : [vadModel]) {
+      const found = await locateModel(this.options.engines, model, input);
       if (found.state === 'ok') dirs.set(model.id, found.dir);
       else {
         missing.push(model.id);
@@ -93,10 +128,24 @@ export class VoiceService {
     if (missing.length > 0) return { ready: false, missing };
 
     let vad: VadEngine;
-    let stt: Stt;
+    let listener: Listener;
     try {
       vad = this.vad ??= this.options.engines.createVad(vadModel, dirs.get(vadModel.id)!);
-      stt = await this.loadStt(sttModel, dirs.get(sttModel.id)!, input.language);
+      if (sttModel) {
+        const stt = await this.loadStt(sttModel, dirs.get(sttModel.id)!, input.language);
+        listener = {
+          engine: 'local',
+          transcribe: async (samples) => ({ text: await stt.transcribe(samples), costUsd: null }),
+        };
+      } else {
+        const model = choice.engine === 'openrouter' ? choice.model : '';
+        const language = whisperLanguage(input.language);
+        listener = {
+          engine: 'openrouter',
+          transcribe: (samples, signal) =>
+            cloud!.transcribe({ samples, sampleRate: SAMPLE_RATE, model, language, signal }),
+        };
+      }
     } catch {
       this.options.emit('voice:engineError', { problem: 'engine_failed' });
       return { ready: false, missing: [], problem: 'engine_failed' };
@@ -105,7 +154,7 @@ export class VoiceService {
     if (session !== this.session) return { ready: false, missing: [], problem: 'stopped' };
     vad.reset();
     this.readyVad = vad;
-    this.stt = stt;
+    this.listener = listener;
     this.active = true;
     return { ready: true, missing: [] };
   }
@@ -156,6 +205,8 @@ export class VoiceService {
 
   private begin(): number {
     this.session++;
+    this.abort.abort();
+    this.abort = new AbortController();
     this.active = false;
     this.skipUntilQuiet = false;
     this.dropHeard();
@@ -181,12 +232,13 @@ export class VoiceService {
     const seconds = segment.length / SAMPLE_RATE;
     if (seconds < MIN_SEGMENT_SECONDS) return;
     const session = this.session;
-    const stt = this.stt;
-    if (!stt) return;
+    const listener = this.listener;
+    if (!listener) return;
     const echoOf = this.echoCandidate();
+    const { signal } = this.abort;
     // One segment that fails never holds up the next.
     this.chain = this.chain
-      .then(() => this.transcribe(stt, segment, { seconds, session, echoOf }))
+      .then(() => this.transcribe(listener, segment, { seconds, session, echoOf, signal }))
       .catch(() => {});
   }
 
@@ -197,16 +249,26 @@ export class VoiceService {
   }
 
   private async transcribe(
-    stt: Stt,
+    listener: Listener,
     segment: Float32Array,
-    { seconds, session, echoOf }: { seconds: number; session: number; echoOf: string | null },
+    {
+      seconds,
+      session,
+      echoOf,
+      signal,
+    }: { seconds: number; session: number; echoOf: string | null; signal: AbortSignal },
   ): Promise<void> {
     if (session !== this.session) return;
     let text: string;
+    let costUsd: number | null;
     try {
-      text = (await stt.transcribe(segment)).trim();
+      ({ text, costUsd } = await listener.transcribe(segment, signal));
+      text = text.trim();
     } catch {
-      this.options.emit('voice:engineError', { problem: 'engine_failed' });
+      // A failed request is never sent again, nor its audio anywhere else.
+      if (session === this.session) {
+        this.options.emit('voice:engineError', { problem: 'engine_failed' });
+      }
       return;
     }
     // Stopped, or Alex started speaking, while it was transcribed.
@@ -219,28 +281,9 @@ export class VoiceService {
     }
     this.options.emit('voice:transcript', {
       text: text.slice(0, MAX_TRANSCRIPT),
-      engine: 'local',
-      costUsd: null,
+      engine: listener.engine,
+      costUsd,
     });
-  }
-
-  /**
-   * A bundled model is in the app's resources; a downloaded one in the models folder, or, in
-   * development, among the resources when `pnpm voice:fetch --all` put it there.
-   */
-  private async locate(
-    model: VoiceModel,
-    { modelsDir, bundledDir }: StartInput,
-  ): Promise<{ state: ModelState; dir: string }> {
-    const roots = model.bundled ? [bundledDir] : [modelsDir, bundledDir];
-    let worst: ModelState = 'missing';
-    for (const root of roots) {
-      const dir = join(root, model.id);
-      const state = await this.options.engines.checkModel(model, dir);
-      if (state === 'ok') return { state, dir };
-      if (state === 'damaged') worst = state;
-    }
-    return { state: worst, dir: '' };
   }
 
   private loadStt(model: VoiceModel, dir: string, language: LanguageCode): Promise<Stt> {

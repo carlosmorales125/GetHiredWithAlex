@@ -83,7 +83,11 @@ function isWithin(url: string, base: string): boolean {
  * A fetch for one request to one server. Anything for another address is refused, so a library
  * can't contact its own servers. It also drops the headers that describe the user's computer.
  */
-function fetchOnlyFrom(base: string, fetch: Fetch, signal: AbortSignal): typeof globalThis.fetch {
+export function fetchOnlyFrom(
+  base: string,
+  fetch: Fetch,
+  signal: AbortSignal,
+): typeof globalThis.fetch {
   return async (input, init = {}) => {
     const url = input instanceof Request ? input.url : String(input);
     if (!isWithin(url, base)) throw new Error('Refused to contact another server');

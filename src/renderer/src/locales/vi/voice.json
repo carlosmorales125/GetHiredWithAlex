@@ -154,5 +154,8 @@
   "placeholder": {
     "dictated": "(nội dung bạn đã nhập)",
     "known": "(từ Thông tin của bạn)"
+  },
+  "settings": {
+    "voiceN": "Giọng {n, number}"
   }
 }

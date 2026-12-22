@@ -1,6 +1,7 @@
-// sherpa-onnx engines for VoiceService: Silero voice activity detection and local speech to text
-// (Moonshine for English, Whisper small for the other languages). The native addon is loaded on
-// first use, never when the worker starts. Audio is only held in memory, never written or logged.
+// sherpa-onnx engines for Voice mode: Silero voice activity detection, local speech to text
+// (Moonshine for English, Whisper small for the other languages) and Alex's voice (Piper). The
+// native addon is loaded on first use, never when the worker starts. Audio is only held in
+// memory, never written or logged.
 
 import { stat } from 'node:fs/promises';
 import { createRequire } from 'node:module';
@@ -38,6 +39,16 @@ export interface VadEngine {
   reset(): void;
 }
 
+/** Alex's voice: one Piper voice, loaded. */
+export interface Tts {
+  /** `speed` 1 is the voice's own pace. */
+  generate(
+    text: string,
+    speaker: number,
+    speed: number,
+  ): Promise<{ samples: Float32Array<ArrayBuffer>; sampleRate: number }>;
+}
+
 /** What VoiceService builds engines with; tests pass stand-ins. */
 export interface VoiceEngines {
   checkModel(model: VoiceModel, dir: string): Promise<ModelState>;
@@ -67,6 +78,26 @@ export async function checkModel(model: VoiceModel, dir: string): Promise<ModelS
     }
   }
   return damaged ? 'damaged' : 'ok';
+}
+
+/**
+ * Where a model is: a bundled one in the app's resources; a downloaded one in the models folder,
+ * or, in development, among the resources when `pnpm voice:fetch --all` put it there.
+ */
+export async function locateModel(
+  engines: Pick<VoiceEngines, 'checkModel'>,
+  model: VoiceModel,
+  { modelsDir, bundledDir }: { modelsDir: string; bundledDir: string },
+): Promise<{ state: ModelState; dir: string }> {
+  const roots = model.bundled ? [bundledDir] : [modelsDir, bundledDir];
+  let worst: ModelState = 'missing';
+  for (const root of roots) {
+    const dir = join(root, model.id);
+    const state = await engines.checkModel(model, dir);
+    if (state === 'ok') return { state, dir };
+    if (state === 'damaged') worst = state;
+  }
+  return { state: worst, dir: '' };
 }
 
 function pathOf(model: VoiceModel, dir: string, name: string): string {
@@ -172,4 +203,52 @@ export async function createLocalStt(
   };
 }
 
-export const sherpaEngines: VoiceEngines = { checkModel, createVad, createLocalStt };
+/**
+ * A Piper voice from its folder. Most phonemize with espeak-ng's shared data (`dataDir`); a voice
+ * that ships a lexicon (zh_CN chaowen) reads with it and its text rules instead.
+ */
+export async function createTts(
+  model: VoiceModel,
+  dir: string,
+  dataDir: string | null,
+): Promise<Tts> {
+  const onnx = model.files.find((file) => file.path.endsWith('.onnx'));
+  if (!onnx) throw new Error(`${model.id} has no model file`);
+  const lexicon = model.files.some((file) => file.path === 'lexicon.txt');
+  if (!lexicon && dataDir === null) throw new Error(`${model.id} needs espeak-ng data`);
+  // sherpa-onnx takes the rules as one comma-separated list, so a folder with a comma in its
+  // path goes without them: numbers and dates are then read digit by digit.
+  const rules = model.files
+    .filter((file) => file.path.endsWith('.fst'))
+    .map((file) => pathOf(model, dir, file.path));
+  const { OfflineTts } = load();
+  const tts = await OfflineTts.createAsync({
+    model: {
+      vits: {
+        model: pathOf(model, dir, onnx.path),
+        tokens: pathOf(model, dir, 'tokens.txt'),
+        ...(lexicon ? { lexicon: pathOf(model, dir, 'lexicon.txt') } : { dataDir: dataDir! }),
+      },
+      numThreads: 1,
+      provider: 'cpu',
+      debug: 0,
+    },
+    ...(rules.length > 0 && !rules.some((path) => path.includes(','))
+      ? { ruleFsts: rules.join(',') }
+      : {}),
+    maxNumSentences: 1,
+  });
+  return {
+    async generate(text, speaker, speed) {
+      const { samples, sampleRate } = await tts.generateAsync({
+        text,
+        sid: speaker,
+        speed,
+        enableExternalBuffer: false,
+      });
+      return { samples, sampleRate };
+    },
+  };
+}
+
+export const sherpaEngines = { checkModel, createVad, createLocalStt, createTts };

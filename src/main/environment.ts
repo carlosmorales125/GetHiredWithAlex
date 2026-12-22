@@ -27,6 +27,9 @@ export function readEnvironment() {
   const userData = app.getPath('userData');
   const root = app.getAppPath();
   const testHooks = testSwitch('ALEX_TEST_HOOKS');
+  /** Tests use a stand-in on this computer. */
+  const openRouterUrl =
+    (!app.isPackaged && process.env.ALEX_OPENROUTER_URL) || 'https://openrouter.ai';
   const forcedLanguage: UiLanguage | undefined = testSwitch('ALEX_PSEUDO_RTL')
     ? PSEUDO_RTL
     : undefined;
@@ -80,8 +83,7 @@ export function readEnvironment() {
     /** Where exported resumes and cover letters go: the user's Documents, or a test's own folder. */
     documentsFolder: testHooks ? join(userData, 'files') : join(app.getPath('documents'), 'Alex'),
     secretsFile: join(userData, 'secrets.bin'),
-    /** Tests use a stand-in on this computer. */
-    openRouterUrl: (!app.isPackaged && process.env.ALEX_OPENROUTER_URL) || 'https://openrouter.ai',
+    openRouterUrl,
     /** Where to look for Ollama. Tests must not find the developer's own. */
     ollamaUrl: (!app.isPackaged && process.env.ALEX_OLLAMA_URL) || DEFAULT_ADDRESSES.ollama,
     /** Tests serve job pages from this computer, which is refused otherwise. */
@@ -92,6 +94,8 @@ export function readEnvironment() {
       ...TRACING_OFF,
       ALEX_TEST_HOOKS: testHooks ? '1' : '0',
       ALEX_CHECKPOINTS_FILE: join(userData, 'checkpoints.db'),
+      // OpenRouter's speech endpoints (Voice mode), or a test's stand-in.
+      ALEX_OPENROUTER_API: `${openRouterUrl}/api/v1`,
       // The browser agent's own folders. Sign-ins to job sites last in its profile.
       ALEX_BROWSER_DIR: join(userData, 'browsers'),
       ALEX_BROWSER_PROFILE: join(userData, 'browser-profile'),

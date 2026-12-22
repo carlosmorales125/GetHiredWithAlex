@@ -1603,7 +1603,8 @@
     "voice:reply.ignored": "6c5009b60b",
     "voice:reply.busy": "8583750fba",
     "voice:placeholder.dictated": "b59783a9cf",
-    "voice:placeholder.known": "a0b4f3bd5b"
+    "voice:placeholder.known": "a0b4f3bd5b",
+    "voice:settings.voiceN": "40483f2614"
   },
   "ar": {
     "about:title": "92b3c6182c",
@@ -3209,7 +3210,8 @@
     "voice:reply.ignored": "6c5009b60b",
     "voice:reply.busy": "8583750fba",
     "voice:placeholder.dictated": "b59783a9cf",
-    "voice:placeholder.known": "a0b4f3bd5b"
+    "voice:placeholder.known": "a0b4f3bd5b",
+    "voice:settings.voiceN": "40483f2614"
   },
   "es": {
     "about:title": "92b3c6182c",
@@ -4815,7 +4817,8 @@
     "voice:reply.ignored": "6c5009b60b",
     "voice:reply.busy": "8583750fba",
     "voice:placeholder.dictated": "b59783a9cf",
-    "voice:placeholder.known": "a0b4f3bd5b"
+    "voice:placeholder.known": "a0b4f3bd5b",
+    "voice:settings.voiceN": "40483f2614"
   },
   "fr": {
     "about:title": "92b3c6182c",
@@ -6421,7 +6424,8 @@
     "voice:reply.ignored": "6c5009b60b",
     "voice:reply.busy": "8583750fba",
     "voice:placeholder.dictated": "b59783a9cf",
-    "voice:placeholder.known": "a0b4f3bd5b"
+    "voice:placeholder.known": "a0b4f3bd5b",
+    "voice:settings.voiceN": "40483f2614"
   },
   "pt-BR": {
     "about:title": "92b3c6182c",
@@ -8027,7 +8031,8 @@
     "voice:reply.ignored": "6c5009b60b",
     "voice:reply.busy": "8583750fba",
     "voice:placeholder.dictated": "b59783a9cf",
-    "voice:placeholder.known": "a0b4f3bd5b"
+    "voice:placeholder.known": "a0b4f3bd5b",
+    "voice:settings.voiceN": "40483f2614"
   },
   "pt-PT": {
     "about:title": "92b3c6182c",
@@ -9633,7 +9638,8 @@
     "voice:reply.ignored": "6c5009b60b",
     "voice:reply.busy": "8583750fba",
     "voice:placeholder.dictated": "b59783a9cf",
-    "voice:placeholder.known": "a0b4f3bd5b"
+    "voice:placeholder.known": "a0b4f3bd5b",
+    "voice:settings.voiceN": "40483f2614"
   },
   "ru": {
     "about:title": "92b3c6182c",
@@ -11239,7 +11245,8 @@
     "voice:reply.ignored": "6c5009b60b",
     "voice:reply.busy": "8583750fba",
     "voice:placeholder.dictated": "b59783a9cf",
-    "voice:placeholder.known": "a0b4f3bd5b"
+    "voice:placeholder.known": "a0b4f3bd5b",
+    "voice:settings.voiceN": "40483f2614"
   },
   "zh-Hans": {
     "about:title": "92b3c6182c",
@@ -12845,7 +12852,8 @@
     "voice:reply.ignored": "6c5009b60b",
     "voice:reply.busy": "8583750fba",
     "voice:placeholder.dictated": "b59783a9cf",
-    "voice:placeholder.known": "a0b4f3bd5b"
+    "voice:placeholder.known": "a0b4f3bd5b",
+    "voice:settings.voiceN": "40483f2614"
   },
   "ja": {
     "about:title": "92b3c6182c",
@@ -14451,7 +14459,8 @@
     "voice:reply.ignored": "6c5009b60b",
     "voice:reply.busy": "8583750fba",
     "voice:placeholder.dictated": "b59783a9cf",
-    "voice:placeholder.known": "a0b4f3bd5b"
+    "voice:placeholder.known": "a0b4f3bd5b",
+    "voice:settings.voiceN": "40483f2614"
   },
   "hi": {
     "about:title": "92b3c6182c",
@@ -16057,7 +16066,8 @@
     "voice:reply.ignored": "6c5009b60b",
     "voice:reply.busy": "8583750fba",
     "voice:placeholder.dictated": "b59783a9cf",
-    "voice:placeholder.known": "a0b4f3bd5b"
+    "voice:placeholder.known": "a0b4f3bd5b",
+    "voice:settings.voiceN": "40483f2614"
   },
   "bn": {
     "about:title": "92b3c6182c",
@@ -17663,7 +17673,8 @@
     "voice:reply.ignored": "6c5009b60b",
     "voice:reply.busy": "8583750fba",
     "voice:placeholder.dictated": "b59783a9cf",
-    "voice:placeholder.known": "a0b4f3bd5b"
+    "voice:placeholder.known": "a0b4f3bd5b",
+    "voice:settings.voiceN": "40483f2614"
   },
   "ur": {
     "about:title": "92b3c6182c",
@@ -19269,7 +19280,8 @@
     "voice:reply.ignored": "6c5009b60b",
     "voice:reply.busy": "8583750fba",
     "voice:placeholder.dictated": "b59783a9cf",
-    "voice:placeholder.known": "a0b4f3bd5b"
+    "voice:placeholder.known": "a0b4f3bd5b",
+    "voice:settings.voiceN": "40483f2614"
   },
   "id": {
     "about:title": "92b3c6182c",
@@ -20875,7 +20887,8 @@
     "voice:reply.ignored": "6c5009b60b",
     "voice:reply.busy": "8583750fba",
     "voice:placeholder.dictated": "b59783a9cf",
-    "voice:placeholder.known": "a0b4f3bd5b"
+    "voice:placeholder.known": "a0b4f3bd5b",
+    "voice:settings.voiceN": "40483f2614"
   },
   "arz": {
     "about:title": "92b3c6182c",
@@ -22481,7 +22494,8 @@
     "voice:reply.ignored": "6c5009b60b",
     "voice:reply.busy": "8583750fba",
     "voice:placeholder.dictated": "b59783a9cf",
-    "voice:placeholder.known": "a0b4f3bd5b"
+    "voice:placeholder.known": "a0b4f3bd5b",
+    "voice:settings.voiceN": "40483f2614"
   },
   "mr": {
     "about:title": "92b3c6182c",
@@ -24087,7 +24101,8 @@
     "voice:reply.ignored": "6c5009b60b",
     "voice:reply.busy": "8583750fba",
     "voice:placeholder.dictated": "b59783a9cf",
-    "voice:placeholder.known": "a0b4f3bd5b"
+    "voice:placeholder.known": "a0b4f3bd5b",
+    "voice:settings.voiceN": "40483f2614"
   },
   "vi": {
     "about:title": "92b3c6182c",
@@ -25693,7 +25708,8 @@
     "voice:reply.ignored": "6c5009b60b",
     "voice:reply.busy": "8583750fba",
     "voice:placeholder.dictated": "b59783a9cf",
-    "voice:placeholder.known": "a0b4f3bd5b"
+    "voice:placeholder.known": "a0b4f3bd5b",
+    "voice:settings.voiceN": "40483f2614"
   },
   "te": {
     "about:title": "92b3c6182c",
@@ -27299,6 +27315,7 @@
     "voice:reply.ignored": "6c5009b60b",
     "voice:reply.busy": "8583750fba",
     "voice:placeholder.dictated": "b59783a9cf",
-    "voice:placeholder.known": "a0b4f3bd5b"
+    "voice:placeholder.known": "a0b4f3bd5b",
+    "voice:settings.voiceN": "40483f2614"
   }
 }

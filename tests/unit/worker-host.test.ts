@@ -62,6 +62,7 @@ class FakeProcess implements WorkerProcess {
           'voice:stop': () => {},
           'voice:heard': () => {},
           'voice:mute': () => {},
+          'voice:speak': () => ({ engine: 'text' as const }),
         },
       },
     );

@@ -55,7 +55,28 @@ const voiceModelIdSchema = z.enum(
   VOICE_MODELS.map((model) => model.id) as [VoiceModelId, ...VoiceModelId[]],
 );
 
-/** Voice mode in the worker: voice activity and speech recognition (V2). */
+/** How Alex speaks a reply: decided in main by `ttsPlan` (src/worker/voice/tts.ts). */
+export const ttsPlanSchema = z.discriminatedUnion('engine', [
+  /** A Piper voice on this computer. */
+  z.object({
+    engine: z.literal('local'),
+    model: voiceModelIdSchema,
+    speaker: z.int().min(0).max(10_000),
+  }),
+  /** The system's own voice, in the renderer. */
+  z.object({ engine: z.literal('system') }),
+  /** OpenRouter's speech endpoint; with no voice, the model's own default. */
+  z.object({
+    engine: z.literal('openrouter'),
+    model: z.string().min(1).max(200),
+    voice: z.string().min(1).max(200).nullable(),
+  }),
+  /** Shown as text only. */
+  z.object({ engine: z.literal('text') }),
+]);
+export type TtsPlan = z.infer<typeof ttsPlanSchema>;
+
+/** Voice mode in the worker: voice activity, speech recognition and Alex's voice (V2). */
 export const voiceMethods = {
   /**
    * Starts hearing frames. Engines load on the first start of a language and stay loaded.
@@ -79,7 +100,7 @@ export const voiceMethods = {
       ready: z.boolean(),
       missing: z.array(voiceModelIdSchema),
       /**
-       * Why it isn't ready when no model is missing: the cloud engine isn't available yet, an
+       * Why it isn't ready when no model is missing: OpenRouter was asked for without a key, an
        * engine failed to load, or Voice mode was stopped (or started again) while engines loaded.
        */
       problem: z.enum(['cloud_not_ready', 'engine_failed', 'stopped']).optional(),
@@ -91,6 +112,29 @@ export const voiceMethods = {
   'voice:heard': { input: z.object({ text: z.string().max(2_000) }), output: z.void() },
   /** Muted while Alex speaks: nothing heard then becomes a request. */
   'voice:mute': { input: z.object({ muted: z.boolean() }), output: z.void() },
+  /**
+   * Speaks a reply: samples to play, or, when the plan (or a voice that is missing or failed)
+   * leaves it to them, the system's voice or text. Over 1 000 characters is cut at a sentence end.
+   */
+  'voice:speak': {
+    input: z.object({
+      text: z.string().min(1).max(20_000),
+      language: z.enum(LANGUAGE_CODES),
+      plan: ttsPlanSchema,
+      /** 1 is the voice's own pace. */
+      rate: z.number().min(0.5).max(2),
+      modelsDir: z.string().min(1),
+      bundledDir: z.string().min(1),
+    }),
+    output: z.union([
+      z.object({
+        samples: z.instanceof(Float32Array),
+        sampleRate: z.int().positive(),
+        costUsd: z.number().min(0).nullable(),
+      }),
+      z.object({ engine: z.enum(['system', 'text']) }),
+    ]),
+  },
 };
 
 /** The most samples in one batch of frames: one second at 16 kHz. */

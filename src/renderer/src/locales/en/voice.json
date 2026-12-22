@@ -154,5 +154,8 @@
   "placeholder": {
     "dictated": "(what you typed)",
     "known": "(from Your details)"
+  },
+  "settings": {
+    "voiceN": "Voice {n, number}"
   }
 }

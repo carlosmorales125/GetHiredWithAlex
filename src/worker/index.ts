@@ -1,3 +1,4 @@
+import { randomUUID } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { letterLayoutSchema } from '@shared/letters';
 import { net } from 'electron';
@@ -15,8 +16,10 @@ import type { Handlers } from '@shared/rpc';
 import { DocumentError, readDocument, readLayout } from '../main/documents/read';
 import { removeForbidden } from '../main/harness/guards/private-details';
 import { createHarness } from '../main/harness/service';
+import { createOpenRouterAudio, OPENROUTER_API } from '../main/harness/voice/openrouter-audio';
 import { createAgentBrowser } from '../main/mcp/agent-browser';
 import { sherpaEngines } from './voice/engines';
+import { Speaker } from './voice/tts';
 import { VoiceService } from './voice/voice-service';
 
 /** In memory only. */
@@ -77,11 +80,24 @@ function serve(endpoint: Endpoint): void {
         ((await ready).handlers as Record<string, (input: never) => unknown>)[name]!(input),
     ]),
   ) as Handlers<typeof harnessMethods>;
-  // Engines load on the first `voice:start`, never here.
+  // OpenRouter's speech endpoints, only for people who chose them. The key is read per request.
+  const openRouterAudio = createOpenRouterAudio({
+    apiBase: process.env.ALEX_OPENROUTER_API || OPENROUTER_API,
+    fetch: (url, init) => net.fetch(url, init),
+    secrets: () => memory.secrets,
+    // Each request is its own row in `llm_usage`, with task `voice` and no run of its own.
+    onUsage: (usage) => main.emit('harness:usage', { runId: randomUUID(), ...usage }),
+  });
+  // Engines load on the first `voice:start` or `voice:speak`, never here.
   const voice = new VoiceService({
     engines: sherpaEngines,
     emit: (type, payload) => main.emit(type, payload),
+    cloud: {
+      available: () => Boolean(memory.secrets?.openRouterKey),
+      transcribe: (input) => openRouterAudio.transcribe(input),
+    },
   });
+  const speaker = new Speaker({ engines: sherpaEngines, cloud: openRouterAudio });
   const main = new RpcPeer(endpoint, {
     calls: hostMethods,
     serves: workerMethods,
@@ -93,6 +109,7 @@ function serve(endpoint: Endpoint): void {
       'voice:stop': () => voice.stop(),
       'voice:heard': (input) => voice.heard(input),
       'voice:mute': (input) => voice.mute(input),
+      'voice:speak': (input) => speaker.speak(input),
       'documents:read': async ({ path, kind, letter = false }): Promise<ReadReply> => {
         try {
           const data = new Uint8Array(await readFile(path));

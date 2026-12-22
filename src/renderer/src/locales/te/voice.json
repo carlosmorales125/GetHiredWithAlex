@@ -154,5 +154,8 @@
   "placeholder": {
     "dictated": "(మీరు టైప్ చేసింది)",
     "known": "(మీ వివరాలు నుండి)"
+  },
+  "settings": {
+    "voiceN": "స్వరం {n, number}"
   }
 }

@@ -4,6 +4,7 @@ import type * as SherpaModule from 'sherpa-onnx-node';
 import { expect, it } from 'vitest';
 import { voiceModel } from '@shared/voice-models';
 import { sherpaEngines } from '../../src/worker/voice/engines';
+import { Speaker } from '../../src/worker/voice/tts';
 import { VoiceService, type VoiceEmit } from '../../src/worker/voice/voice-service';
 
 /** Needs `pnpm voice:fetch` (the bundled models in resources/voice). */
@@ -56,3 +57,23 @@ it('VoiceService turns microphone frames into one transcript', { timeout: 60_000
   ]);
   service.stop();
 });
+
+it(
+  'Piper says "Voice mode is on." with the bundled English voice',
+  { timeout: 60_000 },
+  async () => {
+    const speaker = new Speaker({ engines: sherpaEngines, cloud: null });
+    const started = performance.now();
+    const spoken = await speaker.speak({
+      text: 'Voice mode is on.',
+      language: 'en',
+      plan: { engine: 'local', model: 'tts-piper-en', speaker: 0 },
+      rate: 1,
+      modelsDir: join(bundledDir, 'not-here'),
+      bundledDir,
+    });
+    console.log(`Piper: ${(performance.now() - started).toFixed(0)} ms`);
+    expect('samples' in spoken && spoken.samples.length).toBeGreaterThan(0);
+    expect('sampleRate' in spoken && spoken.sampleRate).toBe(22_050);
+  },
+);

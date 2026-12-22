@@ -154,5 +154,8 @@
   "placeholder": {
     "dictated": "(ما كُتب)",
     "known": "(من بياناتك)"
+  },
+  "settings": {
+    "voiceN": "الصوت {n, number}"
   }
 }

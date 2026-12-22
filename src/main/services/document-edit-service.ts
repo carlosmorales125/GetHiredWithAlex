@@ -1,5 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { and, desc, eq, sql } from 'drizzle-orm';
+import { z } from 'zod';
 import {
   applicationQuestionSchema,
   letterSchema,
@@ -13,17 +14,21 @@ import {
 import {
   applyEdits,
   diffDocuments,
+  documentPathSchema,
   LIST_FIELD,
   type DocumentChange,
   type EditOutcome,
   type DocumentEdit,
   type DocumentKind,
   type DocumentPath,
+  samePath,
 } from '@shared/document-edits';
+import { dirtyKeys, mergeIncoming } from '@shared/review-merge';
 import type { Job } from '@shared/job';
 import type { KnownValue } from '@shared/personal';
 import type { AlexDatabase } from '../db';
 import { documents } from '../db/schema';
+import { parseOr } from './parse-or';
 import { checkLetter } from '../harness/guards/letter';
 import {
   hideForModel,
@@ -55,6 +60,16 @@ export type UndoResult =
   | { ok: false; reason: 'busy' | 'nothing' };
 
 type Doc = TailoredResume | Letter;
+
+export type KeepTypingResult =
+  { ok: true; overwritten: string[] } | { ok: false; reason: 'busy' | 'moved' };
+
+/** A stated change, and the base resume the review was written from. */
+export interface StatedFact {
+  resumeId: string;
+  doc: Doc;
+  before: string | null;
+}
 
 interface Options {
   database: AlexDatabase | null;
@@ -112,8 +127,6 @@ function textAt(kind: DocumentKind, doc: Doc, path: DocumentPath): string | null
   return typeof line === 'string' ? line : null;
 }
 
-const samePath = (one: DocumentPath, other: DocumentPath) =>
-  one.section === other.section && one.item === other.item && one.line === other.line;
 const sameProblem = (one: ClaimProblem, other: ClaimProblem) =>
   one.kind === other.kind && one.text === other.text;
 
@@ -184,7 +197,7 @@ export class DocumentEditService {
     }).unstated;
     if (notSaid.length > 0) return { ok: false, reason: 'untrue', problems: notSaid };
 
-    const version = this.insert(id, kind, applied.doc, after, keptCause(cause));
+    const version = this.insert(id, kind, applied.doc, after, keptCause(cause), applied.stated);
     this.changed(id);
     return { ok: true, version, changes, stated: applied.stated };
   }
@@ -275,6 +288,55 @@ export class DocumentEditService {
       }
     }
     return outcome;
+  }
+
+  /**
+   * The person's typing that Alex's edit (`version`, the latest) didn't hold yet: kept as the
+   * person's own version, then Alex's edit again on top of it, so Undo brings the typing back
+   * whole. Where both changed a place, Alex's text wins there; `overwritten` names those places.
+   */
+  keepTyping(id: string, kind: DocumentKind, version: number, typed: Doc): KeepTypingResult {
+    // Only at a review: the person types nowhere else.
+    if (this.review(id) === null) return { ok: false, reason: 'busy' };
+    const valid = (kind === 'resume' ? tailoredResumeSchema : letterSchema).safeParse(typed);
+    if (!valid.success) return { ok: false, reason: 'busy' };
+    const rows = this.rows(id, kind).filter((row) => row.undone === 0);
+    const top = rows.at(-1);
+    const below = rows.at(-2);
+    if (!top || !below || top.version !== version || top.cause === null) {
+      return { ok: false, reason: 'moved' };
+    }
+    const saved = contentOf(below);
+    const dirty = dirtyKeys(saved, valid.data);
+    if (dirty.size === 0) return { ok: true, overwritten: [] };
+    const merged = mergeIncoming(valid.data, saved, contentOf(top), dirty);
+    const context = this.context(id);
+    const problems = (doc: Doc) => (context ? this.problemsOf(kind, doc, context) : []);
+    this.insert(id, kind, valid.data, [], null, [], 'you');
+    const stated = parseOr(z.array(documentPathSchema), top.statedJson, []);
+    this.insert(id, kind, merged.doc, problems(merged.doc), top.cause, stated);
+    this.changed(id);
+    return { ok: true, overwritten: merged.overwritten };
+  }
+
+  /**
+   * A change the person stated in their own words, as a version holds it, with the base resume it
+   * may go to. Null unless the version is there (not undone) and lists the place as stated.
+   */
+  statedFact(id: string, versionId: string, path: DocumentPath): StatedFact | null {
+    const versions = this.options.applications.documents(id);
+    const at = versions.findIndex((version) => version.id === versionId);
+    const version = versions[at];
+    if (!version || !version.stated.some((one) => samePath(one, path))) return null;
+    const below = versions.slice(0, at).findLast((other) => other.kind === version.kind);
+    const application = this.options.applications.get(id);
+    const resumeId = this.review(id)?.resumeId ?? application?.resumeId ?? null;
+    if (resumeId === null) return null;
+    return {
+      resumeId,
+      doc: version.content,
+      before: below ? textAt(version.kind, below.content, path) : null,
+    };
   }
 
   undo(id: string, kind: DocumentKind): UndoResult {
@@ -388,7 +450,9 @@ export class DocumentEditService {
     kind: DocumentKind,
     doc: Doc,
     problems: ClaimProblem[],
-    cause: string,
+    cause: string | null,
+    stated: DocumentPath[] = [],
+    author: 'alex' | 'you' = 'alex',
   ): number {
     const database = this.options.database;
     if (!database) throw new Error('There is no database');
@@ -413,11 +477,12 @@ export class DocumentEditService {
         applicationId: id,
         kind,
         version,
-        author: 'alex',
+        author,
         round: null,
         contentJson: JSON.stringify(doc),
         problemsJson: JSON.stringify(problems),
         cause,
+        statedJson: JSON.stringify(stated),
         createdAt: Date.now(),
       })
       .run();

@@ -189,7 +189,22 @@
       "undone": "Annulé. Le texte précédent est de retour.",
       "undoNothing": "Il n'y a rien à annuler.",
       "redoNothing": "Il n'y a rien à rétablir.",
-      "busy": "Alex ne peut pas modifier les documents pour le moment. Réessayez dans un instant."
+      "busy": "Alex ne peut pas modifier les documents pour le moment. Réessayez dans un instant.",
+      "typing": "Alex a modifié {section} pendant que vous y écriviez ; votre texte est dans Annuler."
+    },
+    "stated": {
+      "badge": "Vous l’avez dit",
+      "add": "Ajouter à {name}",
+      "title": "Ajouter ceci à {name} ?",
+      "summary": "Alex ajoutera ceci au profil de {name} : {text}",
+      "entry": "Alex ajoutera ceci sous {entry} dans {name} : {text}",
+      "confirm": "Ajouter",
+      "cancel": "Annuler",
+      "added": "Ajouté à {name}.",
+      "already": "{name} le dit déjà.",
+      "no_place": "Alex ne sait pas où placer ceci dans {name}. Vous pouvez l’ajouter vous-même dans l’écran CV.",
+      "never_kept": "Alex ne conserve pas les numéros d’identité, dates de naissance ou données semblables : rien n’a été ajouté.",
+      "gone": "Cette modification n’existe plus : rien n’a été ajouté."
     }
   },
   "files": {

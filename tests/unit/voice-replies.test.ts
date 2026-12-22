@@ -100,6 +100,10 @@ describe('replyText', () => {
     );
     // Anything else than a list of parts names nothing.
     expect(say('reply.edited', { changes: '[{"part":"secret"}]' })).toBe('Done.');
+    // What the person said may go to the base resume too.
+    expect(say('reply.statedOffer', { changes: '[{"part":"summary"}]' })).toBe(
+      'Done. Alex changed: Summary. You can add this to your base resume from the review.',
+    );
   });
 
   it('shows a document read aloud as it is, and says when only its start was read', () => {

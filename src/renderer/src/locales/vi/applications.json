@@ -189,7 +189,22 @@
       "undone": "Đã hoàn tác. Văn bản trước đó đã trở lại.",
       "undoNothing": "Không có gì để hoàn tác.",
       "redoNothing": "Không có gì để làm lại.",
-      "busy": "Alex chưa thể thay đổi tài liệu lúc này. Hãy thử lại sau giây lát."
+      "busy": "Alex chưa thể thay đổi tài liệu lúc này. Hãy thử lại sau giây lát.",
+      "typing": "Alex đã thay đổi {section} khi bạn đang gõ ở đó; văn bản của bạn có trong Hoàn tác."
+    },
+    "stated": {
+      "badge": "Lời của bạn",
+      "add": "Thêm vào {name}",
+      "title": "Thêm nội dung này vào {name}?",
+      "summary": "Alex sẽ thêm nội dung này vào phần tóm tắt của {name}: {text}",
+      "entry": "Alex sẽ thêm nội dung này dưới {entry} trong {name}: {text}",
+      "confirm": "Thêm",
+      "cancel": "Hủy",
+      "added": "Đã thêm vào {name}.",
+      "already": "{name} đã có nội dung này.",
+      "no_place": "Alex không biết nên đặt nội dung này ở đâu trong {name}. Bạn có thể tự thêm ở màn hình CV.",
+      "never_kept": "Alex không lưu số giấy tờ tùy thân, ngày sinh hay thông tin tương tự, nên không có gì được thêm.",
+      "gone": "Thay đổi này không còn nữa, nên không có gì được thêm."
     }
   },
   "files": {

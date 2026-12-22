@@ -166,6 +166,19 @@ describe('the edit runs', () => {
     expect(service.request(request())).toBe(true);
   });
 
+  it('offers what the person said to the base resume when the edit holds it', () => {
+    const { service, finish, ended } = setup();
+    service.request(request());
+    service.startNext();
+    finish('done', {
+      result: { result: { ok: true, version: 2, stated: [{ section: 'summary' }] } },
+    });
+    expect(ended[0]?.reply).toEqual({
+      key: 'reply.statedOffer',
+      params: { changes: expect.stringContaining('summary') as unknown },
+    });
+  });
+
   it.each([
     [{ result: { ok: false, reason: 'untrue', problems: [] } }, 'reply.edit.untrue'],
     [{ result: { ok: false, reason: 'busy' } }, 'reply.edit.busy'],

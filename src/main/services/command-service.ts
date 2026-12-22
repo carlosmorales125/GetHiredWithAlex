@@ -453,7 +453,9 @@ const READINGS: ReadonlySet<string> = new Set(['reply.reading', 'reply.readingPa
 
 /** How work that ended later went, by its reply. */
 const resultOf = (said: Reply): CommandEntry['result'] =>
-  said.key === 'reply.edited' || READINGS.has(said.key) ? 'done' : 'failed';
+  said.key === 'reply.edited' || said.key === 'reply.statedOffer' || READINGS.has(said.key)
+    ? 'done'
+    : 'failed';
 
 /** Null when neither cost anything (or is known). */
 function addCosts(a: number | null, b: number | null): number | null {

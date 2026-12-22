@@ -324,6 +324,15 @@ export function registerHandlers(
   handle('documents:edit', ({ id, kind, edits, cause }) =>
     services.documentEdits.edit(id, kind, edits, cause),
   );
+  handle('documents:keepTyping', ({ id, kind, version, typed }) =>
+    services.documentEdits.keepTyping(id, kind, version, typed),
+  );
+  handle('documents:addStated', ({ id, versionId, path }) => {
+    const fact = services.documentEdits.statedFact(id, versionId, path);
+    return fact
+      ? resumes.addStated(fact.resumeId, { ...fact, path })
+      : { ok: false, reason: 'gone' };
+  });
   handle('documents:undo', ({ id, kind }) => services.documentEdits.undo(id, kind));
   handle('documents:redo', ({ id, kind }) => services.documentEdits.redo(id, kind));
   handle('resumes:list', () => resumes.list());

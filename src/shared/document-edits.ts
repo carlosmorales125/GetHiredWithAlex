@@ -1,9 +1,20 @@
 import { z } from 'zod';
 import { claimSchema, type Letter, type TailoredResume } from './application';
+import {
+  documentPathSchema,
+  LETTER_CLOSING,
+  LETTER_GREETING,
+  type DocumentPath,
+  type ResumeSection,
+} from './document-path';
 import { SECTIONS, type SectionName } from './resume';
 
-/** The parts of a resume that edits can name: its sections and the summary. */
-export type ResumeSection = SectionName | 'summary';
+export {
+  documentPathSchema,
+  samePath,
+  type DocumentPath,
+  type ResumeSection,
+} from './document-path';
 
 /** The parts of each document a request may name, as the review reports its focus. */
 export const RESUME_PARTS = ['summary', ...SECTIONS] as const satisfies readonly ResumeSection[];
@@ -11,33 +22,12 @@ export const LETTER_PARTS = ['greeting', 'paragraphs', 'closing'] as const;
 export type LetterPart = (typeof LETTER_PARTS)[number];
 export type DocumentPart = ResumeSection | LetterPart;
 
-/**
- * Where an edit or a change is. For a resume: a section, the entry in it and, for entries with a
- * list (highlights, details, keywords, items), the line in that list. For a letter, `section` is
- * 'letter' and `item` is the paragraph, -1 for the greeting and -2 for the closing.
- */
-export type DocumentPath = {
-  section: ResumeSection | 'letter';
-  item?: number | undefined;
-  line?: number | undefined;
-};
-
 export type DocumentChange = {
   path: DocumentPath;
   change: 'changed' | 'added' | 'removed' | 'moved';
   before: string | null;
   after: string | null;
 };
-
-const SECTION_NAMES = ['summary', ...SECTIONS, 'letter'] as const;
-const LETTER_GREETING = -1;
-const LETTER_CLOSING = -2;
-
-export const documentPathSchema = z.strictObject({
-  section: z.enum(SECTION_NAMES),
-  item: z.number().int().min(LETTER_CLOSING).max(1_000).optional(),
-  line: z.number().int().min(0).max(1_000).optional(),
-});
 
 const text = z.string().max(5_000);
 

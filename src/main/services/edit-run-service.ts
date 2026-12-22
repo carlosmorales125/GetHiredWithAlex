@@ -192,7 +192,8 @@ export class EditRunService {
     const before = at > 0 ? versions[at - 1] : undefined;
     const changes = now && before ? diffDocuments(edit.kind, before.content, now.content) : [];
     return {
-      reply: reply('reply.edited', {
+      // What the person said in their own words may go to the base resume too, from the review.
+      reply: reply(result.stated.length > 0 ? 'reply.statedOffer' : 'reply.edited', {
         // A JSON array: entries' names may hold any character.
         changes: JSON.stringify(changeParts(changes, now?.content)),
       }),

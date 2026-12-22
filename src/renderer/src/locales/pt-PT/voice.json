@@ -179,7 +179,8 @@
     "reading": "{text}",
     "readingPart": "{text} Esta é a primeira parte. Peça uma secção ou um parágrafo para ouvir o resto.",
     "nothingToRead": "Não há nada para ler aí.",
-    "readingShownOnly": "O texto está no seu ecrã. O Alex não lê dados pessoais com uma voz da OpenRouter."
+    "readingShownOnly": "O texto está no seu ecrã. O Alex não lê dados pessoais com uma voz da OpenRouter.",
+    "statedOffer": "Feito. Alex alterou: {changes}. Pode adicionar isto ao seu currículo base a partir da revisão."
   },
   "placeholder": {
     "dictated": "(o que escreveu)",

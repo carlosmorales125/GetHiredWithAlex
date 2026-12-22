@@ -179,7 +179,8 @@
     "reading": "{text}",
     "readingPart": "{text} Itu bagian pertama. Minta satu bagian atau paragraf untuk mendengar sisanya.",
     "nothingToRead": "Tidak ada yang bisa dibacakan di sana.",
-    "readingShownOnly": "Teksnya ada di layar Anda. Alex tidak membacakan data pribadi dengan suara OpenRouter."
+    "readingShownOnly": "Teksnya ada di layar Anda. Alex tidak membacakan data pribadi dengan suara OpenRouter.",
+    "statedOffer": "Selesai. Yang diubah Alex: {changes}. Anda bisa menambahkan ini ke CV dasar Anda dari halaman tinjauan."
   },
   "placeholder": {
     "dictated": "(yang Anda ketik)",

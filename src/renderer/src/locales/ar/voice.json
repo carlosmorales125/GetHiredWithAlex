@@ -179,7 +179,8 @@
     "reading": "{text}",
     "readingPart": "{text} هذا هو الجزء الأول. يمكنك طلب قسم أو فقرة واحدة لسماع الباقي.",
     "nothingToRead": "لا يوجد شيء هنا للقراءة.",
-    "readingShownOnly": "النص معروض على شاشتك. لا يقرأ Alex البيانات الشخصية بصوت من OpenRouter."
+    "readingShownOnly": "النص معروض على شاشتك. لا يقرأ Alex البيانات الشخصية بصوت من OpenRouter.",
+    "statedOffer": "تم. ما غيّره Alex: {changes}. يمكنك إضافة هذا إلى سيرتك الذاتية الأساسية من شاشة المراجعة."
   },
   "placeholder": {
     "dictated": "(ما كُتب)",

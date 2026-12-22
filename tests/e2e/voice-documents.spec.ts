@@ -4,6 +4,7 @@ import type { TailoredResume } from '@shared/application';
 import { startModelServer, type ChatRequest, type ModelServer } from '../fixtures/local-server';
 import { startMockAts } from '../fixtures/mock-ats';
 import { expect, root, test } from './app';
+import { showTheme, violationsOn } from './layout';
 import { acmeJob, developer, fits, tailored, acmeLetter as letter } from './sample';
 
 let models: ModelServer;
@@ -225,4 +226,129 @@ test("reads the letter's second paragraph, shown as text with Voice mode off, an
   await ask(panel, 'read it again');
   await expect(panel.getByText(second, { exact: false })).toHaveCount(2);
   expect(models.chats.filter(isCommand)).toHaveLength(1);
+});
+
+test('an edit that arrives while the person types keeps their typing, or puts it in Undo', async ({
+  launch,
+}) => {
+  const { page } = await launch({
+    ALEX_OLLAMA_URL: models.url,
+    ALEX_PRIVATE_PAGES: '1',
+    ALEX_VOICE_UI: '1',
+  });
+  const id = await reachReview(page);
+  const summary = page.getByLabel('Summary', { exact: true });
+  const point = page.getByRole('textbox', { name: 'Point 1', exact: true }).first();
+  const edit = (text: string) =>
+    page.evaluate(
+      ({ one, text: said }) =>
+        window.api.documents.edit({
+          id: one,
+          kind: 'resume',
+          edits: [{ op: 'replace_text', path: { section: 'summary' }, text: said }],
+          cause: 'make the summary shorter',
+        }),
+      { one: id, text },
+    );
+
+  // Typing in a bullet, not saved yet, when Alex changes the summary: both are kept.
+  const bullet = 'Moved 14 services to Kubernetes with no downtime, typed.';
+  await point.fill(bullet);
+  expect((await edit('Developer.')).ok).toBe(true);
+  await expect(summary).toHaveValue('Developer.');
+  await expect(point).toHaveValue(bullet);
+  await expect(page.getByText(/while you were typing there/)).toBeHidden();
+  await expect
+    .poll(async () =>
+      (await savedResume(page, id)).work.some((job) => job.highlights[0] === bullet),
+    )
+    .toBe(true);
+  expect((await savedResume(page, id)).summary).toBe('Developer.');
+
+  // Typing in the summary when Alex changes it too: Alex's text, and the person is told.
+  const typed = 'Backend developer, typed just now.';
+  await summary.fill(typed);
+  expect((await edit('Backend developer.')).ok).toBe(true);
+  await expect(summary).toHaveValue('Backend developer.');
+  await expect(
+    // Shown under the changes (and said in the live region).
+    page.locator('p', {
+      hasText: 'Alex changed Summary while you were typing there; your text is in Undo.',
+    }),
+  ).toBeVisible();
+  // Undo brings the typing back whole.
+  await page.getByRole('button', { name: 'Undo in resume' }).click();
+  await expect(summary).toHaveValue(typed);
+  await expect(point).toHaveValue(bullet);
+});
+
+test('"add that I led a team of five" marks what the person said, and adds it to the base resume', async ({
+  launch,
+}) => {
+  const { page } = await launch({
+    ALEX_OLLAMA_URL: models.url,
+    ALEX_PRIVATE_PAGES: '1',
+    ALEX_VOICE_UI: '1',
+  });
+  const id = await reachReview(page);
+  const before = await savedResume(page, id);
+  const sentence = 'I led a team of five.';
+  const panel = await openPanel(page);
+  commandAnswers.push(
+    JSON.stringify({
+      command: {
+        name: 'edit_document',
+        args: { section: 'summary', instruction: 'Add that I led a team of five' },
+      },
+      confidence: 0.9,
+    }),
+  );
+  otherAnswers = [
+    JSON.stringify({
+      edits: [
+        {
+          op: 'replace_text',
+          path: { section: 'summary' },
+          text: `${before.summary} ${sentence}`,
+          userStated: true,
+        },
+      ],
+    }),
+  ];
+  await ask(panel, 'Add that I led a team of five');
+  await expect(
+    panel.getByText(/You can add this to your base resume from the review\.$/),
+  ).toBeVisible();
+  const changes = page.getByRole('region', { name: /^Alex changed/ });
+  await expect(changes.getByText('You said this')).toBeVisible();
+
+  // The badge passes axe in light, dark and right to left.
+  await page.getByRole('button', { name: 'Ask Alex' }).click();
+  for (const theme of ['light', 'dark'] as const) {
+    await showTheme(page, theme);
+    expect(await violationsOn(page), theme).toEqual([]);
+  }
+  await page.evaluate(() => window.api.settings.set({ ui_language: 'ar' }));
+  await expect.poll(() => page.evaluate(() => document.documentElement.dir)).toBe('rtl');
+  for (const theme of ['light', 'dark'] as const) {
+    await showTheme(page, theme);
+    expect(await violationsOn(page), `${theme}, right to left`).toEqual([]);
+  }
+  await page.evaluate(() => window.api.settings.set({ ui_language: 'en' }));
+  await expect(page.getByRole('heading', { name: 'Check your documents' })).toBeVisible();
+
+  // Confirm first: the base resume changes only after "Add it".
+  const resumeId = await page.evaluate(async () => (await window.api.resumes.list())[0]!.id);
+  const baseSummary = async () =>
+    (await page.evaluate((one) => window.api.resumes.get(one), resumeId))!.resume!.basics.summary;
+  const was = await baseSummary();
+  await changes.getByRole('button', { name: /^Add to / }).click();
+  const dialog = page.getByRole('dialog');
+  await expect(dialog).toContainText(sentence);
+  await dialog.getByRole('button', { name: 'Cancel' }).click();
+  expect(await baseSummary()).toBe(was);
+  await changes.getByRole('button', { name: /^Add to / }).click();
+  await dialog.getByRole('button', { name: 'Add it' }).click();
+  await expect(changes.getByText(/^Added to /)).toBeVisible();
+  expect(await baseSummary()).toContain(sentence);
 });

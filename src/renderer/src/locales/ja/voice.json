@@ -179,7 +179,8 @@
     "reading": "{text}",
     "readingPart": "{text} ここまでが最初の部分です。続きを聞くには、セクションか段落を1つ指定してください。",
     "nothingToRead": "そこには読み上げる内容がありません。",
-    "readingShownOnly": "テキストは画面に表示されています。OpenRouter の音声では、Alex は個人情報を読み上げません。"
+    "readingShownOnly": "テキストは画面に表示されています。OpenRouter の音声では、Alex は個人情報を読み上げません。",
+    "statedOffer": "完了しました。Alex が変更した箇所: {changes}。確認画面から、これを元の履歴書に追加できます。"
   },
   "placeholder": {
     "dictated": "（入力した内容）",

@@ -1,7 +1,7 @@
 import { useMutation } from '@tanstack/react-query';
 import { useReviewRequests } from '@/features/voice/review-requests';
 import { useReportContext } from '@/features/voice/screen-context';
-import { useEffect, useEffectEvent, useId, useRef, useState } from 'react';
+import { useEffect, useEffectEvent, useId, useLayoutEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   REWRITTEN_SECTIONS,
@@ -17,9 +17,17 @@ import { resumeConventions } from '@shared/countries/resume';
 import type { CountryCode } from '@shared/countries/schema';
 import { createFormatters } from '@shared/format';
 import { LANGUAGE_CODES, LANGUAGES, type LanguageCode } from '@shared/languages';
-import { diffDocuments, type DocumentChange, type DocumentKind } from '@shared/document-edits';
+import {
+  diffDocuments,
+  samePath,
+  type DocumentChange,
+  type DocumentKind,
+  type DocumentPath,
+} from '@shared/document-edits';
+import { dirtyKeys, mergeIncoming, pathOfKey } from '@shared/review-merge';
 import { SECTIONS, type Resume } from '@shared/resume';
-import { Changes, useChangesHeading } from '@/components/applications/changes';
+import { Changes, useChangeNames, useChangesHeading } from '@/components/applications/changes';
+import { StatedFact } from '@/components/applications/stated';
 import { useResumeNames } from '@/components/applications/fit';
 import { EditingForm, Field, Points } from '@/components/editing';
 import { useStyleName } from '@/components/letters/style-text';
@@ -33,6 +41,7 @@ import { sectionsToSave, type Entry } from '@/lib/resume-edit';
 import { isolate } from '@/lib/words';
 
 type Review = Extract<ApplicationQuestion, { kind: 'review_documents' }>;
+type Doc = TailoredResume | Letter;
 interface Documents {
   resume: TailoredResume;
   letter: Letter;
@@ -374,20 +383,35 @@ function useEdits(
   const { t } = useTranslation('applications');
   const announce = useAnnounce();
   const heading = useChangesHeading();
+  const { where } = useChangeNames();
+  const { language } = useAppearance();
   const { data: versions, refetch } = useDocuments(id, round);
   // The newest version of each kind the form knows of.
   const seen = useRef(seenIn(versions));
   // Each document as last taken from a saved version, to tell it from the user's own typing.
   const saved = useRef<Documents>(documents);
+  // What the form holds now, for work that goes on after an awaited call.
+  const latest = useRef<Documents>(documents);
+  useLayoutEffect(() => {
+    latest.current = documents;
+  }, [documents]);
   const lastKind = useRef<DocumentKind | null>(null);
   const redoing = useRef<DocumentKind | null>(null);
   const [redoable, setRedoable] = useState<Record<DocumentKind, boolean>>({
     resume: false,
     letter: false,
   });
+  // Where Alex's text took the place of the person's typing, by document, until its next edit.
+  const [overwritten, setOverwritten] = useState<Record<DocumentKind, string[]>>({
+    resume: [],
+    letter: [],
+  });
   // Undo, Redo and edits not yet taken into the form: approving or sending now would write the
   // text from before them back.
   const [pending, setPending] = useState(0);
+  // While an edit is being taken in (and the typing under it kept), the form saves nothing of its
+  // own: a save then would land on top of the edit with the text from before it.
+  const taking = useRef<Promise<void> | null>(null);
   const track = async (work: () => Promise<void>) => {
     setPending((now) => now + 1);
     try {
@@ -396,14 +420,71 @@ function useEdits(
       setPending((now) => now - 1);
     }
   };
-  const adopt = async () => {
-    const { data } = await refetch();
-    if (data) take(data);
+
+  /** "Alex changed Summary while you were typing there; your text is in Undo." */
+  const typingNote = (keys: string[], doc: Doc) => {
+    const named = [
+      ...new Set(
+        keys.flatMap((key) => {
+          const path = pathOfKey(key);
+          return path ? [where({ path, change: 'changed', before: null, after: null }, doc)] : [];
+        }),
+      ),
+    ];
+    if (named.length === 0) return null;
+    return t('review.edits.typing', { section: createFormatters(language).list(named) });
   };
 
-  // Plain state math on the form's newest documents, so it can run after an awaited call.
-  const take = (fresh: DocumentVersion[]) => {
+  const adopt = async (depth = 0): Promise<void> => {
+    const { data } = await refetch();
+    if (!data) return;
+    for (const keep of take(data, depth)) {
+      const { kind, version, typed, saved: under, incoming } = keep;
+      const kept = window.api.documents
+        .keepTyping(
+          kind === 'resume'
+            ? { id, kind, version, typed: typed as TailoredResume }
+            : { id, kind, version, typed: typed as Letter },
+        )
+        .catch(() => ({ ok: false, reason: 'busy' }) as const);
+      const result = await kept;
+      if (result.ok) {
+        // The typing is a version now, with Alex's edit again on top: take that one in.
+        await adopt(depth + 1);
+        if (result.overwritten.length > 0) {
+          setOverwritten((now) => ({ ...now, [kind]: result.overwritten }));
+          const note = typingNote(result.overwritten, incoming);
+          if (note) announce(note);
+        }
+        continue;
+      }
+      // Main couldn't keep it (the edit moved on): merged here, and saved as the user's typing.
+      setDocuments((now) => ({ ...now, [kind]: mergeHere(kind, under, incoming) }));
+    }
+  };
+
+  /** Alex's edit merged into the form's typing here, where main can't keep the typing apart. */
+  const mergeHere = (kind: DocumentKind, under: Doc, incoming: Doc): Doc => {
+    const local = latest.current[kind];
+    const merged = mergeIncoming(local, under, incoming, dirtyKeys(under, local));
+    saved.current = { ...saved.current, [kind]: incoming };
+    setOverwritten((now) => ({ ...now, [kind]: merged.overwritten }));
+    const note = typingNote(merged.overwritten, incoming);
+    if (note) announce(note);
+    return merged.doc;
+  };
+
+  // Plain state math on the form's newest documents, so it can run after an awaited call. Edits
+  // that arrived on top of typing not saved yet come back, to keep that typing first.
+  const take = (fresh: DocumentVersion[], depth: number) => {
     let taken: Partial<Documents> = {};
+    const keeps: {
+      kind: DocumentKind;
+      version: number;
+      typed: Doc;
+      saved: Doc;
+      incoming: Doc;
+    }[] = [];
     for (const kind of KINDS) {
       const newest = newestOf(fresh, kind);
       const was = seen.current[kind];
@@ -413,6 +494,24 @@ function useEdits(
       // The user's own saves are already in the form.
       if (newest.cause === null && !undone) continue;
       lastKind.current = kind;
+      const below = fresh.filter((version) => version.kind === kind).at(-2);
+      if (!undone && below) {
+        // Typing the edit didn't hold: in the form, and not in the version the edit was made on.
+        const typed = cleaned(latest.current)[kind];
+        if (dirtyKeys(below.content, typed).size > 0) {
+          if (depth < 2) {
+            keeps.push({
+              kind,
+              version: newest.version,
+              typed,
+              saved: below.content,
+              incoming: newest.content,
+            });
+          } else taken = { ...taken, [kind]: mergeHere(kind, below.content, newest.content) };
+          continue;
+        }
+      }
+      setOverwritten((now) => (now[kind].length === 0 ? now : { ...now, [kind]: [] }));
       taken = { ...taken, [kind]: newest.content };
       saved.current = { ...saved.current, [kind]: newest.content };
       if (undone) {
@@ -422,15 +521,21 @@ function useEdits(
         // A new edit leaves nothing to bring back; a Redo may leave more.
         if (redoing.current !== kind) setRedoable((now) => ({ ...now, [kind]: false }));
         redoing.current = null;
-        const below = fresh.filter((version) => version.kind === kind).at(-2);
         const changes = below ? diffDocuments(kind, below.content, newest.content) : [];
         if (changes.length > 0) announce(heading(changes, newest.content));
       }
     }
     if (Object.keys(taken).length > 0) setDocuments((now) => ({ ...now, ...taken }));
+    return keeps;
   };
 
-  const changed = useEffectEvent(() => void track(adopt));
+  const changed = useEffectEvent(() => {
+    const own = track(() => adopt()).catch(() => undefined);
+    taking.current = own;
+    void own.then(() => {
+      if (taking.current === own) taking.current = null;
+    });
+  });
   useEffect(
     () =>
       window.api.documents.onChanged(({ id: which }) => {
@@ -445,7 +550,21 @@ function useEdits(
     if (!edited && !redoable[kind]) return [];
     const below = versions?.filter((version) => version.kind === kind).at(-2);
     const changes = edited && below ? diffDocuments(kind, below.content, newest.content) : [];
-    return [{ kind, edited, redoable: redoable[kind], changes, doc: newest?.content }];
+    return [
+      {
+        kind,
+        edited,
+        redoable: redoable[kind],
+        changes,
+        doc: newest?.content,
+        versionId: newest?.id,
+        stated: edited ? newest.stated : [],
+        typing:
+          newest && overwritten[kind].length > 0
+            ? typingNote(overwritten[kind], newest.content)
+            : null,
+      },
+    ];
   });
 
   const failed = (reason: 'busy' | 'nothing', action: 'undo' | 'redo') =>
@@ -498,6 +617,13 @@ function useEdits(
     /** True when both documents are as saved versions hold them: nothing of the user's is new. */
     isSaved: (value: Documents) =>
       value.resume === saved.current.resume && value.letter === saved.current.letter,
+    /** True while an edit is being taken in: the form's own save waits. */
+    keeping: () => taking.current !== null,
+    /** Waits until edits are taken in (typing under them kept), then gives what the form holds. */
+    settled: async (): Promise<Documents> => {
+      while (taking.current) await taking.current;
+      return latest.current;
+    },
   };
 }
 
@@ -521,6 +647,11 @@ export interface EditsView {
     redoable: boolean;
     changes: DocumentChange[];
     doc: TailoredResume | Letter | undefined;
+    /** The version shown, and where it holds what the person said in their own words. */
+    versionId?: string | undefined;
+    stated?: DocumentPath[];
+    /** Where Alex's text took the place of the person's typing, in words. */
+    typing?: string | null;
   }[];
   undo: (kind: DocumentKind) => Promise<void>;
   redo: (kind: DocumentKind) => Promise<void>;
@@ -533,7 +664,18 @@ export interface EditsView {
  * (a request to show the changes) brings them into view with the focus on the first heading, or on
  * the review's title when Alex changed nothing.
  */
-export function EditChanges({ edits, show = 0 }: { edits: EditsView; show?: number }) {
+export function EditChanges({
+  edits,
+  show = 0,
+  applicationId,
+  resumeId,
+}: {
+  edits: EditsView;
+  show?: number;
+  /** With both, what the person said in their own words can go to that base resume. */
+  applicationId?: string;
+  resumeId?: string;
+}) {
   const { t } = useTranslation('applications');
   const id = useId();
   const root = useRef<HTMLDivElement>(null);
@@ -558,11 +700,32 @@ export function EditChanges({ edits, show = 0 }: { edits: EditsView; show?: numb
   if (edits.shown.length === 0) return null;
   return (
     <div ref={root} className="mt-6 space-y-4">
-      {edits.shown.map(({ kind, edited, redoable, changes, doc }) => (
+      {edits.shown.map(({ kind, edited, redoable, changes, doc, versionId, stated, typing }) => (
         <div key={kind}>
           {changes.length > 0 && (
-            <Changes changes={changes} doc={doc} headingId={`${id}-${kind}`} focusable />
+            <Changes
+              changes={changes}
+              doc={doc}
+              headingId={`${id}-${kind}`}
+              focusable
+              aside={(change) =>
+                applicationId &&
+                resumeId &&
+                versionId &&
+                doc &&
+                stated?.some((path) => samePath(path, change.path)) && (
+                  <StatedFact
+                    applicationId={applicationId}
+                    resumeId={resumeId}
+                    versionId={versionId}
+                    change={change}
+                    doc={doc}
+                  />
+                )
+              }
+            />
           )}
+          {typing && <p className="mt-2 font-semibold">{typing}</p>}
           <div className="mt-3 flex flex-wrap gap-3">
             {/* Both stay, so the focus stays on the one just used. */}
             <Button
@@ -629,11 +792,13 @@ function Editor({
   const changeLetter = (patch: Partial<Letter>) =>
     setDocuments({ resume, letter: { ...letter, ...patch } });
   // A request to approve or write again waits for this: the typing not saved yet is saved now.
-  const shown = useReviewRequests(id, () =>
-    edits.isSaved(documents)
-      ? Promise.resolve()
-      : window.api.applications.saveDocuments({ id, round: review.round, ...cleaned(documents) }),
-  );
+  const shown = useReviewRequests(id, async () => {
+    // Typing under an edit is kept first; then what the form holds then is saved.
+    const now = await edits.settled();
+    if (!edits.isSaved(now)) {
+      await window.api.applications.saveDocuments({ id, round: review.round, ...cleaned(now) });
+    }
+  });
   const answer = useMutation({
     mutationFn: async (given: ApplicationAnswer) => {
       // Kept as the user's own version first, while this review is still open.
@@ -670,7 +835,7 @@ function Editor({
         <p className="mt-2">{t('review.lead', { resume: isolate(nameOf(review.resumeId)) })}</p>
         <Conventions jobCountry={jobCountry} />
         <Problems review={review} />
-        <EditChanges edits={edits} show={shown} />
+        <EditChanges edits={edits} show={shown} applicationId={id} resumeId={review.resumeId} />
         <div className="mt-6 grid gap-6 @3xl:grid-cols-2">
           <StyleUsed review={review} />
           <Notes title={t('review.changes')} items={review.changes} />
@@ -679,8 +844,9 @@ function Editor({
         <EditingForm
           value={documents}
           onSave={(value) =>
-            // Taken from saved versions: saving them again would make versions of their own.
-            edits.isSaved(value)
+            // Taken from saved versions: saving them again would make versions of their own. While
+            // typing under an edit is being kept, the form waits: it saves again once it changes.
+            edits.isSaved(value) || edits.keeping()
               ? Promise.resolve()
               : window.api.applications.saveDocuments({
                   id,

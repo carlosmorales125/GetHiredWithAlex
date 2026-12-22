@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { countryCodeSchema } from './countries/schema';
+import { documentPathSchema } from './document-path';
 import { FILL_SOURCES } from './fill-sources';
 import { LANGUAGE_CODES } from './languages';
 import { jobSchema } from './job';
@@ -354,6 +355,8 @@ export const documentVersionSchema = z
       problems: z.array(claimSchema),
       /** Why the edit service made it; null for versions of the user and of Alex's review. */
       cause: z.string().nullable(),
+      /** Where the edit put what the person said in their own words (a request's facts). */
+      stated: z.array(documentPathSchema).default([]),
       createdAt: z.number(),
     }),
   );

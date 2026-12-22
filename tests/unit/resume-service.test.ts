@@ -314,3 +314,84 @@ describe('managing', () => {
     expect(service.get(id)).toMatchObject({ unsupported: [], missing: [] });
   });
 });
+
+describe('adding what the person said', () => {
+  const work = {
+    company: 'Mercy Hospital',
+    position: 'Nurse',
+    location: '',
+    start: '2020',
+    end: '',
+    highlights: ['Cared for patients at night.'],
+  };
+  const tailoredFrom = (resume: Resume) => {
+    const { basics, ...sections } = resume;
+    return { ...sections, label: basics.label, summary: basics.summary };
+  };
+  async function ready(): Promise<string> {
+    const id = await add();
+    service.save(id, {
+      ...structured,
+      basics: { ...structured.basics, summary: 'Nurse for ten years.' },
+      work: [work],
+    });
+    return id;
+  }
+  const baseOf = (id: string) => service.get(id)!.resume!;
+
+  it('adds a new sentence of the summary to the base summary', async () => {
+    const id = await ready();
+    const doc = {
+      ...tailoredFrom(baseOf(id)),
+      summary: 'Nurse for ten years. I led a team of five.',
+    };
+    expect(
+      service.addStated(id, { doc, path: { section: 'summary' }, before: 'Nurse for ten years.' }),
+    ).toEqual({ ok: true });
+    expect(baseOf(id).basics.summary).toBe('Nurse for ten years. I led a team of five.');
+    // Asked again: it is there already.
+    expect(
+      service.addStated(id, { doc, path: { section: 'summary' }, before: 'Nurse for ten years.' }),
+    ).toEqual({ ok: false, reason: 'already' });
+  });
+
+  it('adds a bullet to the same entry of the base resume', async () => {
+    const id = await ready();
+    const doc = tailoredFrom(baseOf(id));
+    doc.work[0]!.highlights = ['Led a team of five nurses.'];
+    const path = { section: 'work' as const, item: 0, line: 0 };
+    expect(service.addStated(id, { doc, path, before: null })).toEqual({ ok: true });
+    expect(baseOf(id).work[0]!.highlights).toEqual([
+      'Cared for patients at night.',
+      'Led a team of five nurses.',
+    ]);
+  });
+
+  it('never guesses a place: an entry the base resume lacks, or a letter', async () => {
+    const id = await ready();
+    const doc = tailoredFrom(baseOf(id));
+    doc.work[0] = { ...doc.work[0]!, company: 'Elsewhere', highlights: ['Led a team.'] };
+    const path = { section: 'work' as const, item: 0, line: 0 };
+    expect(service.addStated(id, { doc, path, before: null })).toEqual({
+      ok: false,
+      reason: 'no_place',
+    });
+    const letter = { greeting: 'Hi,', paragraphs: ['I led a team.'], closing: 'Bye,' };
+    expect(
+      service.addStated(id, { doc: letter, path: { section: 'letter', item: 0 }, before: null }),
+    ).toEqual({ ok: false, reason: 'no_place' });
+  });
+
+  it('never adds what Alex does not keep, such as an ID number or a birth date', async () => {
+    const id = await ready();
+    const before = 'Nurse for ten years.';
+    for (const added of ['My SSN is 123-45-6789.', 'Date of birth: 1988-03-14.']) {
+      const doc = { ...tailoredFrom(baseOf(id)), summary: `${before} ${added}` };
+      expect(service.addStated(id, { doc, path: { section: 'summary' }, before })).toEqual({
+        ok: false,
+        reason: 'never_kept',
+      });
+    }
+    expect(baseOf(id).basics.summary).toBe(before);
+  });
+});

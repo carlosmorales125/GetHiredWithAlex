@@ -1,0 +1,1 @@
+ALTER TABLE `documents` ADD `stated_json` text DEFAULT '[]' NOT NULL;

@@ -14,11 +14,18 @@ import {
   type ResumeDetails,
   type ResumeSummary,
 } from '@shared/resume';
-import { MAX_RESUMES_PER_APPLICATION, type ResumeForRun } from '@shared/application';
+import {
+  MAX_RESUMES_PER_APPLICATION,
+  type Letter,
+  type ResumeForRun,
+  type TailoredResume,
+} from '@shared/application';
+import type { DocumentPath } from '@shared/document-path';
+import { statedAddition, withAddition } from '@shared/stated-offer';
 import type { AlexDatabase } from '../db';
 import { baseResumes as table } from '../db/schema';
 import { kindOf, type DocumentKind } from '../documents/kind';
-import { hideDetails } from '../harness/guards/private-details';
+import { hideDetails, isNeverKept, removeForbidden } from '../harness/guards/private-details';
 import { parseOr } from './parse-or';
 import type { RunService } from './run-service';
 
@@ -35,6 +42,9 @@ interface Options {
 }
 
 type Row = typeof table.$inferSelect;
+
+export type AddStatedResult =
+  { ok: true } | { ok: false; reason: 'gone' | 'no_place' | 'already' | 'never_kept' };
 const checksSchema = z.object({ unsupported: z.array(z.string()), missing: z.array(z.string()) });
 const EXTENSIONS = { pdf: '.pdf', docx: '.docx', text: '.txt' } as const;
 
@@ -167,6 +177,28 @@ export class ResumeService {
 
   save(id: string, resume: Resume): void {
     this.change(id, { structuredJson: JSON.stringify(resumeSchema.parse(resume)) });
+  }
+
+  /**
+   * Adds a fact the person stated in their own words (from an application's review) to this base
+   * resume, after they confirmed it: in the place code finds for it, never a guessed one, and never
+   * what Alex doesn't keep (an ID number, a date of birth and the like).
+   */
+  addStated(
+    id: string,
+    fact: { doc: TailoredResume | Letter; path: DocumentPath; before: string | null },
+  ): AddStatedResult {
+    const row = this.row(id);
+    if (!row || row.structuredJson === null) return { ok: false, reason: 'gone' };
+    const base = parseOr(resumeSchema, row.structuredJson, emptyResume());
+    const addition = statedAddition(base, fact.doc, fact.path, fact.before);
+    if (!addition.ok) return addition;
+    const { text } = addition;
+    if (removeForbidden(text) !== text || isNeverKept('', text)) {
+      return { ok: false, reason: 'never_kept' };
+    }
+    this.save(id, withAddition(base, addition.place, text));
+    return { ok: true };
   }
 
   rename(id: string, name: string): void {

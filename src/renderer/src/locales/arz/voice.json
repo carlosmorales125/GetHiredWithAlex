@@ -179,7 +179,8 @@
     "reading": "{text}",
     "readingPart": "{text} ده الجزء الأول. ممكن تطلب قسم أو فقرة واحدة عشان تسمع الباقي.",
     "nothingToRead": "مفيش حاجة هنا تتقري.",
-    "readingShownOnly": "النص قدامك على الشاشة. Alex مش بيقرا البيانات الشخصية بصوت من OpenRouter."
+    "readingShownOnly": "النص قدامك على الشاشة. Alex مش بيقرا البيانات الشخصية بصوت من OpenRouter.",
+    "statedOffer": "تمام، خلصت. اللي Alex غيّره: {changes}. تقدر تضيف ده للسي ڤي الأساسي بتاعك من شاشة المراجعة."
   },
   "placeholder": {
     "dictated": "(اللي اتكتب)",

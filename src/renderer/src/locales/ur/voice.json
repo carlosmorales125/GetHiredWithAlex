@@ -179,7 +179,8 @@
     "reading": "{text}",
     "readingPart": "{text} یہ پہلا حصہ ہے۔ باقی سننے کے لیے کوئی ایک سیکشن یا پیراگراف مانگیں۔",
     "nothingToRead": "وہاں پڑھنے کے لیے کچھ نہیں ہے۔",
-    "readingShownOnly": "متن آپ کی اسکرین پر ہے۔ OpenRouter کی آواز میں Alex ذاتی تفصیلات نہیں پڑھتی۔"
+    "readingShownOnly": "متن آپ کی اسکرین پر ہے۔ OpenRouter کی آواز میں Alex ذاتی تفصیلات نہیں پڑھتی۔",
+    "statedOffer": "ہو گیا۔ Alex نے یہ بدلا: {changes}۔ آپ جائزے سے اسے اپنی بنیادی سی وی میں شامل کر سکتے ہیں۔"
   },
   "placeholder": {
     "dictated": "(جو آپ نے لکھا)",

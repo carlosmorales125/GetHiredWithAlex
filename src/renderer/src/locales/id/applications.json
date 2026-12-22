@@ -189,7 +189,22 @@
       "undone": "Diurungkan. Teks sebelumnya sudah kembali.",
       "undoNothing": "Tidak ada yang bisa diurungkan.",
       "redoNothing": "Tidak ada yang bisa diulangi.",
-      "busy": "Alex tidak bisa mengubah dokumen sekarang. Coba lagi sebentar lagi."
+      "busy": "Alex tidak bisa mengubah dokumen sekarang. Coba lagi sebentar lagi.",
+      "typing": "Alex mengubah {section} saat Anda sedang mengetik di sana; teks Anda ada di Urungkan."
+    },
+    "stated": {
+      "badge": "Kata-kata Anda",
+      "add": "Tambahkan ke {name}",
+      "title": "Tambahkan ini ke {name}?",
+      "summary": "Alex akan menambahkan ini ke ringkasan {name}: {text}",
+      "entry": "Alex akan menambahkan ini di bawah {entry} di {name}: {text}",
+      "confirm": "Tambahkan",
+      "cancel": "Batal",
+      "added": "Ditambahkan ke {name}.",
+      "already": "{name} sudah memuat ini.",
+      "no_place": "Alex tidak tahu di mana ini harus ditaruh di {name}. Anda bisa menambahkannya sendiri di layar CV.",
+      "never_kept": "Alex tidak menyimpan nomor identitas, tanggal lahir, atau data serupa, jadi tidak ada yang ditambahkan.",
+      "gone": "Perubahan ini sudah tidak ada, jadi tidak ada yang ditambahkan."
     }
   },
   "files": {

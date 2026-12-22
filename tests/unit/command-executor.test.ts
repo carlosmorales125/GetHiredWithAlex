@@ -76,6 +76,7 @@ const version = (kind: 'resume' | 'letter', content: TailoredResume | Letter): D
     content,
     problems: [],
     cause: null,
+    stated: [],
     createdAt: versionNumber,
   }) as DocumentVersion;
 

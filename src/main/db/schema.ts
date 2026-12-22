@@ -139,6 +139,8 @@ export const documents = sqliteTable('documents', {
   problemsJson: text('problems_json').notNull().default('[]'),
   /** For versions the edit service wrote: why, as the caller said it. Null for every other. */
   cause: text('cause'),
+  /** For versions the edit service wrote: where it put facts in the person's own words. */
+  statedJson: text('stated_json').notNull().default('[]'),
   /** Taken back with Undo; it stays until a new version replaces it, so Redo can bring it back. */
   undone: integer('undone').notNull().default(0),
   createdAt: integer('created_at').notNull(),

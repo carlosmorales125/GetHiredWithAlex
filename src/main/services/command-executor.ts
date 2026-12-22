@@ -73,6 +73,8 @@ export const EXECUTOR_REPLY_KEYS = [
   'reply.noModel',
   // Documents.
   'reply.edited',
+  // An edit that holds what the person said: it may go to the base resume, from the review.
+  'reply.statedOffer',
   'reply.edit.busy',
   'reply.edit.bad_edit',
   'reply.edit.untrue',

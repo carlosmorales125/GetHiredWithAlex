@@ -179,7 +179,8 @@
     "reading": "{text}",
     "readingPart": "{text} Das ist der erste Teil. Bitten Sie um einen Abschnitt oder Absatz, um den Rest zu hören.",
     "nothingToRead": "Dort gibt es nichts vorzulesen.",
-    "readingShownOnly": "Der Text steht auf Ihrem Bildschirm. Mit einer Stimme von OpenRouter liest Alex keine persönlichen Angaben vor."
+    "readingShownOnly": "Der Text steht auf Ihrem Bildschirm. Mit einer Stimme von OpenRouter liest Alex keine persönlichen Angaben vor.",
+    "statedOffer": "Erledigt. Alex hat geändert: {changes}. Sie können das in der Prüfung Ihrem Basis-Lebenslauf hinzufügen."
   },
   "placeholder": {
     "dictated": "(was Sie eingegeben haben)",

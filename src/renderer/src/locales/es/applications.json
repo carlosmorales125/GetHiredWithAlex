@@ -189,7 +189,22 @@
       "undone": "Deshecho. El texto anterior está de vuelta.",
       "undoNothing": "No hay nada que deshacer.",
       "redoNothing": "No hay nada que rehacer.",
-      "busy": "Alex no puede cambiar los documentos ahora. Inténtalo de nuevo en un momento."
+      "busy": "Alex no puede cambiar los documentos ahora. Inténtalo de nuevo en un momento.",
+      "typing": "Alex cambió {section} mientras escribías ahí; tu texto está en Deshacer."
+    },
+    "stated": {
+      "badge": "Lo dijiste tú",
+      "add": "Añadir a {name}",
+      "title": "¿Añadir esto a {name}?",
+      "summary": "Alex añadirá esto al resumen de {name}: {text}",
+      "entry": "Alex añadirá esto en {entry} de {name}: {text}",
+      "confirm": "Añadir",
+      "cancel": "Cancelar",
+      "added": "Añadido a {name}.",
+      "already": "{name} ya dice esto.",
+      "no_place": "Alex no sabe dónde va esto en {name}. Puedes añadirlo tú en la pantalla Currículums.",
+      "never_kept": "Alex no guarda números de identificación, fechas de nacimiento ni datos parecidos, así que no se añadió nada.",
+      "gone": "Este cambio ya no está, así que no se añadió nada."
     }
   },
   "files": {

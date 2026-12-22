@@ -108,6 +108,8 @@ const api = {
   documents: {
     edit: (input: IpcInput<'documents:edit'>) => invoke('documents:edit', input),
     undo: (input: IpcInput<'documents:undo'>) => invoke('documents:undo', input),
+    keepTyping: (input: IpcInput<'documents:keepTyping'>) => invoke('documents:keepTyping', input),
+    addStated: (input: IpcInput<'documents:addStated'>) => invoke('documents:addStated', input),
     redo: (input: IpcInput<'documents:redo'>) => invoke('documents:redo', input),
     onChanged: subscribe('documents:changed'),
   },

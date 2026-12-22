@@ -179,7 +179,8 @@
     "reading": "{text}",
     "readingPart": "{text} That's the first part. Ask for one section or paragraph to hear the rest.",
     "nothingToRead": "There's nothing there to read.",
-    "readingShownOnly": "The text is on your screen. Alex doesn't read personal details with an OpenRouter voice."
+    "readingShownOnly": "The text is on your screen. Alex doesn't read personal details with an OpenRouter voice.",
+    "statedOffer": "Done. Alex changed: {changes}. You can add this to your base resume from the review."
   },
   "placeholder": {
     "dictated": "(what you typed)",

@@ -189,7 +189,22 @@
       "undone": "Undone. The earlier text is back.",
       "undoNothing": "There is nothing to undo.",
       "redoNothing": "There is nothing to redo.",
-      "busy": "Alex can't change the documents right now. Try again in a moment."
+      "busy": "Alex can't change the documents right now. Try again in a moment.",
+      "typing": "Alex changed {section} while you were typing there; your text is in Undo."
+    },
+    "stated": {
+      "badge": "You said this",
+      "add": "Add to {name}",
+      "title": "Add this to {name}?",
+      "summary": "Alex will add this to the summary of {name}: {text}",
+      "entry": "Alex will add this under {entry} in {name}: {text}",
+      "confirm": "Add it",
+      "cancel": "Cancel",
+      "added": "Added to {name}.",
+      "already": "{name} already says this.",
+      "no_place": "Alex can't tell where this goes in {name}. You can add it yourself on the Resumes screen.",
+      "never_kept": "Alex doesn't keep ID numbers, birth dates or similar details, so nothing was added.",
+      "gone": "This change isn't there anymore, so nothing was added."
     }
   },
   "files": {

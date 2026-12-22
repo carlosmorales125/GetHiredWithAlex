@@ -179,7 +179,8 @@
     "reading": "{text}",
     "readingPart": "{text} 以上是第一部分。如需听其余内容，请指定一个部分或段落。",
     "nothingToRead": "那里没有可朗读的内容。",
-    "readingShownOnly": "文字已显示在屏幕上。使用 OpenRouter 的语音时，Alex 不会朗读个人信息。"
+    "readingShownOnly": "文字已显示在屏幕上。使用 OpenRouter 的语音时，Alex 不会朗读个人信息。",
+    "statedOffer": "完成了。Alex 更改了：{changes}。你可以在审阅页面把这句添加到你的基础简历。"
   },
   "placeholder": {
     "dictated": "（你输入的内容）",

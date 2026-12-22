@@ -179,7 +179,8 @@
     "reading": "{text}",
     "readingPart": "{text} C’est la première partie. Demandez une section ou un paragraphe pour entendre la suite.",
     "nothingToRead": "Il n’y a rien à lire ici.",
-    "readingShownOnly": "Le texte est à l’écran. Alex ne lit pas les informations personnelles avec une voix OpenRouter."
+    "readingShownOnly": "Le texte est à l’écran. Alex ne lit pas les informations personnelles avec une voix OpenRouter.",
+    "statedOffer": "C’est fait. Alex a modifié : {changes}. Vous pouvez ajouter ceci à votre CV de base depuis la vérification."
   },
   "placeholder": {
     "dictated": "(ce que vous avez saisi)",

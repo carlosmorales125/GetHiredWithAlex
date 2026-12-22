@@ -644,3 +644,88 @@ describe('edits a model planned', () => {
     });
   });
 });
+
+describe('typing kept under an edit, and stated facts', () => {
+  const atReview = () => {
+    runViews = [
+      {
+        id,
+        graph: 'application',
+        status: 'question',
+        question: {
+          kind: 'review_documents',
+          round: 0,
+          resumeId: BASE_ID,
+          language: 'en',
+          resume: base.resume,
+          letter,
+          changes: [],
+          gaps: [],
+          resumeProblems: [],
+          letterProblems: [],
+        },
+      },
+    ];
+  };
+  const statedEdit = () =>
+    service.edit(
+      id,
+      'resume',
+      [{ ...say('Nurse with ten years on night shifts. I led a team of five.'), userStated: true }],
+      'Add that I led a team of five',
+    );
+
+  it('keeps where the stated facts are with the version', () => {
+    expect(statedEdit()).toMatchObject({ ok: true });
+    expect(rows('resume').at(-1)!.stated).toEqual([{ section: 'summary' }]);
+    expect(rows('letter').at(-1)!.stated).toEqual([]);
+  });
+
+  it("keeps the person's typing as a version under Alex's, so Undo brings it back", () => {
+    atReview();
+    expect(service.edit(id, 'resume', [say('Nurse who works nights.')], 'shorter').ok).toBe(true);
+    const typed = { ...base.resume, label: 'Night nurse', summary: 'Nurse, typed.' };
+    expect(service.keepTyping(id, 'resume', 2, typed)).toEqual({
+      ok: true,
+      overwritten: ['summary'],
+    });
+    const versions = rows('resume');
+    expect(versions.map(({ version, author }) => [version, author])).toEqual([
+      [1, 'alex'],
+      [2, 'alex'],
+      [3, 'you'],
+      [4, 'alex'],
+    ]);
+    expect(versions[2]!.content).toEqual(typed);
+    // Alex's change wins where both changed; the typed headline stays.
+    expect(versions[3]!.content).toMatchObject({
+      label: 'Night nurse',
+      summary: 'Nurse who works nights.',
+    });
+    expect(versions[3]!.cause).toBe('shorter');
+    expect(service.undo(id, 'resume')).toMatchObject({ ok: true, version: 3 });
+    expect(summaryOf()).toBe('Nurse, typed.');
+  });
+
+  it('keeps no typing when the edit is no longer the latest, or outside a review', () => {
+    expect(service.edit(id, 'resume', [say('Nurse who works nights.')], 'shorter').ok).toBe(true);
+    const typed = { ...base.resume, summary: 'Typed.' };
+    expect(service.keepTyping(id, 'resume', 2, typed)).toEqual({ ok: false, reason: 'busy' });
+    atReview();
+    expect(service.keepTyping(id, 'resume', 1, typed)).toEqual({ ok: false, reason: 'moved' });
+    expect(rows('resume')).toHaveLength(2);
+  });
+
+  it('gives a stated fact only for a place the version lists as stated', () => {
+    atReview();
+    expect(statedEdit()).toMatchObject({ ok: true });
+    const version = rows('resume').at(-1)!;
+    expect(service.statedFact(id, version.id, { section: 'summary' })).toEqual({
+      resumeId: BASE_ID,
+      doc: version.content,
+      before: 'Nurse with ten years on night shifts.',
+    });
+    expect(service.statedFact(id, version.id, { section: 'work', item: 0, line: 0 })).toBeNull();
+    expect(service.statedFact(id, rows('resume')[0]!.id, { section: 'summary' })).toBeNull();
+  });
+});

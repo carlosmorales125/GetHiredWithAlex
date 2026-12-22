@@ -28,6 +28,7 @@ import {
   type ResumeForRun,
   type RunAnswer,
 } from '@shared/application';
+import { documentPathSchema } from '@shared/document-path';
 import { graphContracts } from '@shared/harness';
 import type { Job } from '@shared/job';
 import type { AlexDatabase } from '../db';
@@ -414,6 +415,7 @@ export class ApplicationService {
         content: parseOr(z.unknown(), row.contentJson, null),
         problems: parseOr(z.array(claimSchema), row.problemsJson, []),
         cause: row.cause,
+        stated: parseOr(z.array(documentPathSchema), row.statedJson, []),
         createdAt: row.createdAt,
       });
       return parsed.success ? [parsed.data] : [];

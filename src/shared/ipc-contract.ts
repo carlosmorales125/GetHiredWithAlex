@@ -38,6 +38,7 @@ import {
   documentChangesSchema,
   documentEditSchema,
   documentKindSchema,
+  documentPathSchema,
   editResultSchema,
 } from './document-edits';
 import { runIdSchema, runViewSchema } from './harness';
@@ -402,6 +403,48 @@ export const ipcContract = {
       cause: z.string().max(5_000),
     }),
     output: editResultSchema,
+  },
+  /**
+   * The person's typing that an edit (`version`, the latest) arrived on top of: kept as their own
+   * version under the edit, so Undo brings it back. Only at a review.
+   */
+  'documents:keepTyping': {
+    input: z.discriminatedUnion('kind', [
+      z.strictObject({
+        id: applicationIdSchema,
+        kind: z.literal('resume'),
+        version: z.number().int().min(1),
+        typed: tailoredResumeSchema,
+      }),
+      z.strictObject({
+        id: applicationIdSchema,
+        kind: z.literal('letter'),
+        version: z.number().int().min(1),
+        typed: letterSchema,
+      }),
+    ]),
+    output: z.discriminatedUnion('ok', [
+      z.object({ ok: z.literal(true), overwritten: z.array(z.string().max(100)).max(1_000) }),
+      z.object({ ok: z.literal(false), reason: z.enum(['busy', 'moved']) }),
+    ]),
+  },
+  /**
+   * Adds a fact the person stated (a change at `path` of a version the edit service marked as in
+   * their own words) to the base resume the review was written from. Asked only after a confirm.
+   */
+  'documents:addStated': {
+    input: z.strictObject({
+      id: applicationIdSchema,
+      versionId: z.uuid(),
+      path: documentPathSchema,
+    }),
+    output: z.discriminatedUnion('ok', [
+      z.object({ ok: z.literal(true) }),
+      z.object({
+        ok: z.literal(false),
+        reason: z.enum(['gone', 'no_place', 'already', 'never_kept']),
+      }),
+    ]),
   },
   'documents:undo': {
     input: z.strictObject({ id: applicationIdSchema, kind: documentKindSchema }),

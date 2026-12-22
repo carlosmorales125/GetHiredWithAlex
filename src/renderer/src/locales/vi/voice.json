@@ -179,7 +179,8 @@
     "reading": "{text}",
     "readingPart": "{text} Đó là phần đầu. Hãy yêu cầu một mục hoặc một đoạn để nghe phần còn lại.",
     "nothingToRead": "Ở đó không có gì để đọc.",
-    "readingShownOnly": "Văn bản đang hiển thị trên màn hình. Alex không đọc thông tin cá nhân bằng giọng của OpenRouter."
+    "readingShownOnly": "Văn bản đang hiển thị trên màn hình. Alex không đọc thông tin cá nhân bằng giọng của OpenRouter.",
+    "statedOffer": "Xong. Alex đã thay đổi: {changes}. Bạn có thể thêm nội dung này vào CV gốc của bạn từ màn hình xem lại."
   },
   "placeholder": {
     "dictated": "(nội dung bạn đã nhập)",

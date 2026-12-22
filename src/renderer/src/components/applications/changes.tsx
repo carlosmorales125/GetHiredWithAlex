@@ -1,4 +1,4 @@
-import { useId } from 'react';
+import { useId, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Letter, TailoredResume } from '@shared/application';
 import {
@@ -73,6 +73,7 @@ export function Changes({
   doc,
   headingId,
   focusable = false,
+  aside,
 }: {
   changes: DocumentChange[];
   /** The document after the changes, to name the entries they are in. */
@@ -80,6 +81,8 @@ export function Changes({
   headingId?: string;
   /** The heading can take the focus, for "show me what changed". */
   focusable?: boolean;
+  /** More about one change, below its text (what the person said, and where it may go). */
+  aside?: (change: DocumentChange) => ReactNode;
 }) {
   const { t } = useTranslation('applications');
   const ownId = useId();
@@ -111,6 +114,7 @@ export function Changes({
             {change.change === 'moved' && (
               <Text label={t('review.edits.moved')} text={change.after ?? ''} />
             )}
+            {aside?.(change)}
           </li>
         ))}
       </ul>

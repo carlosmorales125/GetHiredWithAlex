@@ -189,7 +189,22 @@
       "undone": "Desfeito. O texto anterior voltou.",
       "undoNothing": "Não há nada para desfazer.",
       "redoNothing": "Não há nada para refazer.",
-      "busy": "Alex não pode mudar os documentos agora. Tente de novo em um instante."
+      "busy": "Alex não pode mudar os documentos agora. Tente de novo em um instante.",
+      "typing": "Alex mudou {section} enquanto você digitava ali; seu texto está em Desfazer."
+    },
+    "stated": {
+      "badge": "Palavras suas",
+      "add": "Adicionar a {name}",
+      "title": "Adicionar isto a {name}?",
+      "summary": "Alex vai adicionar isto ao resumo de {name}: {text}",
+      "entry": "Alex vai adicionar isto em {entry} de {name}: {text}",
+      "confirm": "Adicionar",
+      "cancel": "Cancelar",
+      "added": "Adicionado a {name}.",
+      "already": "{name} já diz isso.",
+      "no_place": "Alex não sabe onde isso entra em {name}. Você pode adicionar na tela Currículos.",
+      "never_kept": "Alex não guarda números de documentos, datas de nascimento nem dados parecidos, então nada foi adicionado.",
+      "gone": "Esta alteração não existe mais, então nada foi adicionado."
     }
   },
   "files": {

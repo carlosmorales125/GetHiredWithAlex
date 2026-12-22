@@ -374,6 +374,7 @@ export class CommandExecutor {
       case 'fill_field':
       case 'change_answer':
       case 'skip_field':
+      case 'skip_optional':
       case 'explain_field':
       case 'list_remaining':
       case 'scroll':

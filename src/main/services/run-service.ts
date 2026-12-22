@@ -13,6 +13,8 @@ import type { AlexDatabase } from '../db';
 import { agentRuns, llmUsage } from '../db/schema';
 import type { WorkerHost } from './worker-host';
 
+type FormRead = Extract<HarnessEvent, { type: 'harness:progress' }>['payload']['form'];
+
 interface Options {
   database: AlexDatabase | null;
   targets: () => Promise<Targets>;
@@ -20,6 +22,8 @@ interface Options {
   onChange: () => void;
   /** A run has read a job posting. */
   onPage?: (runId: string, page: Page) => void;
+  /** The browser agent has read a form's page: its fields, never their values. */
+  onForm?: (runId: string, form: NonNullable<FormRead>) => void;
   /** More runs whose progress must stay, such as commands that wait for a yes (their own lane). */
   keep?: () => string[];
   /**
@@ -165,6 +169,7 @@ export class RunService {
     }
     if (event.type === 'harness:progress') {
       if (event.payload.page) this.options.onPage?.(runId, event.payload.page);
+      if (event.payload.form) this.options.onForm?.(runId, event.payload.form);
       const view = this.views.get(runId);
       if (view) this.show({ ...view, step: event.payload.finishedNode });
       return;

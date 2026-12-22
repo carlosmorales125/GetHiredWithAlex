@@ -1,6 +1,9 @@
 import { Command, INTERRUPT, isInterrupted, START } from '@langchain/langgraph';
 import { graphContracts, type GraphName, type HarnessEvent } from '@shared/harness';
 import type { Page } from '@shared/job';
+import type { FillSetup } from '@shared/apply';
+import type { PageField } from '../mcp/snapshot';
+import { contextFields } from '../fill/form-context';
 import type { Checkpoints } from './checkpointer';
 import { HarnessError, isPassing } from './errors';
 import type { GraphContext } from './graphs/context';
@@ -157,9 +160,14 @@ export class Runner {
         // Only the job posting just read is sent along. Other graphs have pages of their own,
         // such as the form the browser agent fills, which stay in the worker.
         const { page } = (finishedNode === 'ingest_job' ? (update ?? {}) : {}) as { page?: Page };
+        // The form only as requests may name it: labels and kinds, never values.
+        const form =
+          name === 'apply' && finishedNode === 'snapshot_page'
+            ? await this.formOf(graph, runId, update)
+            : null;
         this.options.emit({
           type: 'harness:progress',
-          payload: { runId, finishedNode, ...(page ? { page } : {}) },
+          payload: { runId, finishedNode, ...(page ? { page } : {}), ...(form ? { form } : {}) },
         });
       }
     }
@@ -170,6 +178,20 @@ export class Runner {
     const state = await graph.getState(configFor(runId));
     const result: unknown = graphContracts[name].result.parse(state.values);
     return { type: 'harness:done', payload: { runId, result } };
+  }
+
+  /** The form a `snapshot_page` step read, on the job's own site; null for any other page. */
+  private async formOf(
+    graph: { getState: (config: ReturnType<typeof configFor>) => Promise<{ values: unknown }> },
+    runId: string,
+    update: unknown,
+  ): Promise<{ language: FillSetup['language']; fields: ReturnType<typeof contextFields> } | null> {
+    const read = (update ?? {}) as { page?: { fields?: PageField[] }; pageUrl?: string | null };
+    if (!read.page?.fields || typeof read.pageUrl !== 'string') return null;
+    const state = await graph.getState(configFor(runId));
+    const fill = (state.values as { fill?: FillSetup | null }).fill ?? null;
+    if (!fill) return null;
+    return { language: fill.language, fields: contextFields(read.page.fields, fill) };
   }
 
   private compile(name: GraphName) {

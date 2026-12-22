@@ -2,6 +2,7 @@ import { z } from 'zod';
 import { applicationQuestionSchema } from './application';
 import { applyQuestionSchema } from './apply';
 import type { PendingInterrupt } from './interrupts';
+import { FORM_LANGUAGE_CODES } from './languages';
 import { screenNameSchema } from './screen-context';
 
 const optionSchema = z.strictObject({
@@ -24,6 +25,63 @@ const pendingSchema = z.strictObject({
   question: z.union([applicationQuestionSchema, applyQuestionSchema]),
 });
 
+/** How a form field takes its answer, as the page shows it. */
+export const CONTEXT_FIELD_KINDS = [
+  'text',
+  'email',
+  'tel',
+  'url',
+  'number',
+  'date',
+  'textarea',
+  'select',
+  'radio',
+  'checkbox',
+  'file',
+  'password',
+] as const;
+export type ContextFieldKind = (typeof CONTEXT_FIELD_KINDS)[number];
+
+/**
+ * One field of the form the browser agent fills, as the last read of the page showed it: its
+ * label, kind and choices, never its value. What code makes of it comes along, so the guard needs
+ * nothing else.
+ */
+export const contextFieldSchema = z.strictObject({
+  /** The field's place in the page's snapshot (`ref`). */
+  id: z.string().min(1).max(100),
+  label: z.string().max(500),
+  kind: z.enum(CONTEXT_FIELD_KINDS),
+  required: z.boolean(),
+  /** The labels of a list's or radio group's choices. */
+  options: z.array(z.string().max(500)).max(200),
+  filled: z.boolean(),
+  /** What the field asks for, when code knows (a `FieldKey` such as `phone` or `salary`). */
+  key: z.string().max(40).nullable(),
+  /**
+   * An equal-opportunity or other sensitive question: filled by request only with the exact words
+   * of one of its own choices, never from anything else.
+   */
+  sensitive: z.boolean(),
+  /** An ID number, which Alex never fills. */
+  idNumber: z.boolean(),
+  /** Asks the pay the person earns now or earned last, never the pay they want. */
+  payNow: z.boolean(),
+});
+export type ContextField = z.infer<typeof contextFieldSchema>;
+
+/** The most fields a form's context carries. */
+export const MAX_CONTEXT_FIELDS = 300;
+
+/** The form an application's browser agent is filling now, as its last page read showed it. */
+export const formContextSchema = z.strictObject({
+  applicationId: z.uuid(),
+  /** The form's language, as the fill reads its labels. */
+  language: z.enum(FORM_LANGUAGE_CODES),
+  fields: z.array(contextFieldSchema).max(MAX_CONTEXT_FIELDS),
+});
+export type FormContext = z.infer<typeof formContextSchema>;
+
 /**
  * What a request may refer to, built in main from the screen context, the interrupt API and the
  * queue, and read by the command graph in the worker. Ids and names only.
@@ -44,7 +102,11 @@ export const commandContextSchema = z.strictObject({
     )
     .max(25)
     .default([]),
+  /** The form being filled now, when the browser agent fills one for the open application. */
+  form: formContextSchema.nullable().default(null),
 });
-export type CommandContext = Omit<z.output<typeof commandContextSchema>, 'pending'> & {
+export type CommandContext = Omit<z.output<typeof commandContextSchema>, 'pending' | 'form'> & {
   pending: PendingInterrupt | null;
+  /** Missing reads as null: no form is being filled. */
+  form?: FormContext | null;
 };

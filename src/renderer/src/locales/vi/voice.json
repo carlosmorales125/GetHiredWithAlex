@@ -83,13 +83,15 @@
     "approve": "Duyệt CV và thư xin việc của bạn? Sau đó Alex sẽ lưu chúng thành tệp.",
     "switchLetterStyle": "Alex có nên viết lại thư xin việc theo phong cách {style} không? CV của bạn vẫn giữ nguyên.",
     "option": "{kind}: {option}. Tiếp tục nhé?",
-    "value": "Trả lời câu hỏi trên biểu mẫu bằng: {value}. Tiếp tục nhé?"
+    "value": "Trả lời câu hỏi trên biểu mẫu bằng: {value}. Tiếp tục nhé?",
+    "nextPage": "Chuyển sang trang tiếp theo của biểu mẫu nhé?"
   },
   "reply": {
     "refuse": {
       "submit": "Tôi không thể gửi hồ sơ ứng tuyển. Nút Gửi là của bạn: hãy tự bấm khi bạn sẵn sàng.",
       "not_allowed": "Tôi không thể làm việc đó từ đây. Hãy dùng các nút trên màn hình.",
-      "unknown": "Xin lỗi, tôi không làm được việc đó. Mở \"Tôi có thể nói gì?\" để xem tôi làm được gì."
+      "unknown": "Xin lỗi, tôi không làm được việc đó. Mở \"Tôi có thể nói gì?\" để xem tôi làm được gì.",
+      "eeo": "Hãy tự chọn câu trả lời này trên trang."
     },
     "notYet": "Tôi chưa làm được việc đó. Tạm thời hãy dùng các nút trên màn hình.",
     "clarify": {
@@ -104,6 +106,7 @@
       "document": "Tài liệu nào: CV hay thư xin việc?",
       "section": "Phần nào của tài liệu?",
       "field": "Trường nào trong biểu mẫu?",
+      "whichField": "Trường nào: {options}?",
       "other": "Tôi cần thêm một chút thông tin. Bạn nói rõ hơn được không?"
     },
     "already": {
@@ -111,7 +114,11 @@
       "running": "Hàng đợi đang chạy rồi."
     },
     "notReady": {
-      "documents": "Hồ sơ ứng tuyển này chưa có tài liệu nào."
+      "documents": "Hồ sơ ứng tuyển này chưa có tài liệu nào.",
+      "form": "Hiện không có biểu mẫu nào đang được điền."
+    },
+    "notFound": {
+      "field": "Trang này không có trường đó."
     },
     "done": "Xong.",
     "failed": "Đã xảy ra lỗi nên chưa làm gì cả. Hãy thử lại.",

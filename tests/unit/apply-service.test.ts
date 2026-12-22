@@ -42,6 +42,7 @@ function create() {
       ) as Promise<never>;
     },
     onChange: () => service?.runsChanged(),
+    onForm: (runId, form) => service?.formRead(runId, form),
   });
   service = new ApplyService({
     database,
@@ -191,6 +192,45 @@ describe('ApplyService', () => {
     says({ type: 'harness:cancelled', payload: { runId: id } });
     expect(await service.direct(id, directive)).toBe(false);
     expect(directed()).toEqual([]);
+  });
+
+  it('knows the form an application is filling, only while it fills', async () => {
+    const id = addApplication();
+    const other = addApplication();
+    const fields = [
+      {
+        id: 'e1',
+        label: 'Phone',
+        kind: 'tel' as const,
+        required: true,
+        options: [],
+        filled: false,
+        key: 'phone',
+        sensitive: false,
+        idNumber: false,
+        payNow: false,
+      },
+    ];
+    expect(service.form(id)).toBeNull();
+    await service.start(id);
+    says({
+      type: 'harness:progress',
+      payload: { runId: id, finishedNode: 'snapshot_page', form: { language: 'en', fields } },
+    });
+    expect(service.form(id)).toEqual({ applicationId: id, language: 'en', fields });
+    // With no application open, the one being filled; never for another open application.
+    expect(service.form(null)).toEqual({ applicationId: id, language: 'en', fields });
+    expect(service.form(other)).toBeNull();
+    // At a question of the fill too, but not at the review.
+    says({ type: 'harness:interrupt', payload: { runId: id, question: { kind: 'paused' } } });
+    expect(service.form(id)).not.toBeNull();
+    says({
+      type: 'harness:interrupt',
+      payload: { runId: id, question: { kind: 'review_before_submit' } },
+    });
+    expect(service.form(id)).toBeNull();
+    await service.stop(id);
+    expect(service.form(null)).toBeNull();
   });
 
   it('filling together: puts directives in the mailbox, then goes on with a bare answer', async () => {

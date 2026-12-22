@@ -319,6 +319,8 @@ async function start(environment: Environment): Promise<void> {
       sendQueue();
     },
     onPage: (runId, page) => jobs.pageRead(runId, page),
+    // An apply run's id is its application's.
+    onForm: (runId, form) => apply.formRead(runId, form),
     // An edit run's requests count toward its application's documents, as History shows them.
     chargeTo: (runId) => editRuns?.applicationOf(runId) ?? null,
     // Commands run in their own lane, and one waiting for a yes keeps its progress.
@@ -733,6 +735,7 @@ async function start(environment: Environment): Promise<void> {
     pending: (id) => interrupts.pending(id),
     queuePaused: () => steered.view().paused,
     hasDocuments: (id) => applications.hasDocuments(id),
+    form: (openId) => apply.form(openId),
     applications: () => {
       const names = new Map(jobs.list().map(({ id, company, title }) => [id, { company, title }]));
       return applications

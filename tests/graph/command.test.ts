@@ -235,9 +235,61 @@ describe('the command graph', () => {
     const input = requests[0]!.input as { request: string; screen: string };
     expect(input.request).toMatch(/^<request>\n[\s\S]*hold the queue[\s\S]*\n<\/request>$/);
     expect(input.screen).toMatch(/^<screen>\n[\s\S]*"jobs"[\s\S]*\n<\/screen>$/);
-    expect(requests[0]!.prompt.version).toBe('interpret-command.v5');
+    expect(requests[0]!.prompt.version).toBe('interpret-command.v6');
     expect(run.calls.map((call) => call.command)).toEqual([{ name: 'pause_queue', args: {} }]);
     expect(result()).toMatchObject({ result: 'done' });
+  });
+
+  it("shows the model the form's labels and kinds, never a value or a label holding one", async () => {
+    const { model, requests } = strictModel([
+      answer({ name: 'skip_field', args: { field: { ordinal: 2, kind: 'select' } } }),
+    ]);
+    const run = lane({ model });
+    const field = {
+      kind: 'text' as const,
+      required: true,
+      options: [],
+      filled: true,
+      key: null,
+      sensitive: false,
+      idNumber: false,
+      payNow: false,
+    };
+    await run.start('skip the second dropdown', {
+      known: [{ key: 'email.primary', value: 'ana.lima@example.com' }],
+      context: context({
+        screen: 'jobs',
+        applicationId: APP,
+        form: {
+          applicationId: APP,
+          language: 'en',
+          fields: [
+            { ...field, id: 'e1', label: 'Email' },
+            { ...field, id: 'e2', label: 'Confirm ana.lima@example.com' },
+            {
+              ...field,
+              id: 'e3',
+              label: 'Country',
+              kind: 'select',
+              options: ['Brazil'],
+              filled: false,
+              required: false,
+            },
+          ],
+        },
+      }),
+    });
+    const { screen } = requests[0]!.input as { screen: string };
+    const shown = JSON.parse(screen.replace(/^<screen>\n|\n<\/screen>$/g, '')) as {
+      form: unknown;
+    };
+    expect(shown.form).toEqual([
+      { n: 1, label: 'Email', kind: 'text', required: true, filled: true },
+      { n: 2, label: 'Field 2', kind: 'text', required: true, filled: true },
+      { n: 3, label: 'Country', kind: 'select', required: false, filled: false },
+    ]);
+    expect(screen).not.toContain('ana.lima');
+    expect(screen).not.toContain('Brazil');
   });
 
   it('uses the voice model', async () => {

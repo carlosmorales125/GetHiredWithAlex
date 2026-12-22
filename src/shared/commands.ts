@@ -17,8 +17,27 @@ const text = (max: number) => z.string().trim().min(1).max(max);
 const documentSchema = z.enum(['resume', 'letter']);
 /** A section as the review names it ("summary", "experience"). */
 const sectionSchema = text(60);
-/** A field as the person calls it ("the salary box"), resolved later against the page. */
-const fieldSchema = text(200);
+/**
+ * The kinds of form field a request can name: a box to type in, a list ("dropdown"), a group of
+ * round buttons, a check box, an upload or a date.
+ */
+export const FIELD_REF_KINDS = ['text', 'select', 'radio', 'checkbox', 'file', 'date'] as const;
+/**
+ * A field as the person calls it, resolved later by code against the page's own fields
+ * (`resolveField`): words of its label ("salary"), its place on the page ("question 3" is 3; "the
+ * second dropdown" is 2 with the kind `select`), its kind, or any of these together.
+ */
+export const fieldRefSchema = z
+  .strictObject({
+    label: text(200).optional(),
+    ordinal: z.int().min(1).max(200).optional(),
+    kind: z.enum(FIELD_REF_KINDS).optional(),
+  })
+  .refine((ref) => ref.label !== undefined || ref.ordinal !== undefined || ref.kind !== undefined, {
+    message: 'A field reference names a label, a place or a kind',
+  });
+export type FieldRef = z.infer<typeof fieldRefSchema>;
+const fieldSchema = fieldRefSchema;
 /** The place of an item in its section, counted from 1. */
 const positionSchema = z.int().min(1).max(200);
 
@@ -134,7 +153,7 @@ const catalog = {
   // Browser co-pilot
   fill_field: {
     area: 'browser',
-    ready: false,
+    ready: true,
     args: z.strictObject({
       field: fieldSchema,
       value: text(2000).optional(),
@@ -143,23 +162,25 @@ const catalog = {
   },
   change_answer: {
     area: 'browser',
-    ready: false,
+    ready: true,
     args: z.strictObject({ field: fieldSchema, value: text(2000) }),
   },
-  skip_field: { area: 'browser', ready: false, args: z.strictObject({ field: fieldSchema }) },
-  explain_field: { area: 'browser', ready: false, args: z.strictObject({ field: fieldSchema }) },
-  list_remaining: { area: 'browser', ready: false, args: none },
+  skip_field: { area: 'browser', ready: true, args: z.strictObject({ field: fieldSchema }) },
+  explain_field: { area: 'browser', ready: true, args: z.strictObject({ field: fieldSchema }) },
+  // "Skip the optional questions": every field the page doesn't mark required, for the rest of the run.
+  skip_optional: { area: 'browser', ready: true, args: none },
+  list_remaining: { area: 'browser', ready: true, args: none },
   scroll: {
     area: 'browser',
-    ready: false,
+    ready: true,
     args: z.strictObject({ direction: z.enum(['up', 'down', 'top', 'bottom']) }),
   },
-  next_page: { area: 'browser', ready: false, args: none },
-  pause_agent: { area: 'browser', ready: false, args: none },
-  resume_agent: { area: 'browser', ready: false, args: none },
-  take_over: { area: 'browser', ready: false, args: none },
+  next_page: { area: 'browser', ready: true, args: none },
+  pause_agent: { area: 'browser', ready: true, args: none },
+  resume_agent: { area: 'browser', ready: true, args: none },
+  take_over: { area: 'browser', ready: true, args: none },
   // Brings the button into view. It never clicks it.
-  where_is_submit: { area: 'browser', ready: false, args: none },
+  where_is_submit: { area: 'browser', ready: true, args: none },
   // Personal data
   save_to_personal_data: {
     area: 'personal',

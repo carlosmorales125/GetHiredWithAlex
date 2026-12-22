@@ -18,7 +18,7 @@ import {
 import { jobSchema, pageProblemSchema, pageSchema } from './job';
 import { LANGUAGE_CODES, PSEUDO_RTL } from './languages';
 import { letterStyleSchema, MAX_LETTERS } from './letters';
-import { commandContextSchema } from './command-context';
+import { commandContextSchema, formContextSchema } from './command-context';
 import { commandResultSchema, commandSchema } from './commands';
 import { documentKindSchema, documentPartSchema, editOutcomeSchema } from './document-edits';
 import { taskSchema } from './models';
@@ -284,6 +284,11 @@ export const harnessEvents = {
     finishedNode: z.string(),
     /** The job posting, when it was just read. Saved before any model has seen it. */
     page: pageSchema.optional(),
+    /**
+     * The form the browser agent just read, for requests about it: labels, kinds, choices and
+     * whether each field is filled, never a value.
+     */
+    form: formContextSchema.omit({ applicationId: true }).optional(),
   }),
   'harness:interrupt': z.object({ runId: runIdSchema, question: z.unknown() }),
   'harness:done': z.object({ runId: runIdSchema, result: z.unknown() }),

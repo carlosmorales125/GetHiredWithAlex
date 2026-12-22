@@ -118,4 +118,54 @@ describe('fastPath', () => {
       expect(commandSchema.safeParse(c).success).toBe(true);
     }
   });
+
+  describe('on a form being filled', () => {
+    const form = ctx({
+      applicationId: APP,
+      form: { applicationId: APP, language: 'en', fields: [] },
+    });
+    const name = (t: string, c = form) => fastPath(t, 'en', c)?.name;
+
+    it('maps the form phrases', () => {
+      expect(name('Next page')).toBe('next_page');
+      expect(name("What's left?")).toBe('list_remaining');
+      expect(name('what is left')).toBe('list_remaining');
+      expect(name("Stop, I'll do this part.")).toBe('take_over');
+      expect(name('Skip the optional questions')).toBe('skip_optional');
+      expect(name('skip optional questions')).toBe('skip_optional');
+      // With no form being filled too: the guard then says no form is open.
+      expect(name("what's left", ctx())).toBe('list_remaining');
+      expect(name('next page', ctx())).toBe('next_page');
+    });
+
+    it('finds the submit button without refusing, and never anything more', () => {
+      expect(fastPath('Where is the submit button?', 'en', form)).toEqual({
+        name: 'where_is_submit',
+        args: {},
+      });
+      expect(name("where's the submit button")).toBe('where_is_submit');
+      // Anything more than the question is still a request to send.
+      for (const t of ['where is the submit button click it', 'submit button', 'press submit']) {
+        expect(fastPath(t, 'en', form)).toEqual({ name: 'refuse', args: { reason: 'submit' } });
+      }
+    });
+
+    it('reads "continue" as going on with the fill, unless a yes or no is asked', () => {
+      expect(name('continue')).toBe('resume_agent');
+      expect(name('Continue.')).toBe('resume_agent');
+      const paused = { ...form, pending: pending(['continue', 'stop'], 'paused') };
+      expect(fastPath('continue', 'en', paused)).toEqual({
+        name: 'answer_pending',
+        args: { optionId: 'continue' },
+      });
+      // With no form being filled, "continue" is still a plain yes, or nothing.
+      expect(fastPath('continue', 'en', ctx())).toBeNull();
+    });
+
+    it('only returns valid commands', () => {
+      for (const t of ['next page', 'whats left', 'where is the submit button', 'continue']) {
+        expect(commandSchema.safeParse(fastPath(t, 'en', form)).success).toBe(true);
+      }
+    });
+  });
 });

@@ -35,10 +35,11 @@ const VALID: Record<string, Record<string, unknown>> = {
   approve_documents: {},
   export_documents: {},
   cancel_edit: {},
-  fill_field: { field: 'the salary box' },
-  change_answer: { field: 'notice period', value: '2 weeks' },
-  skip_field: { field: 'the second dropdown' },
-  explain_field: { field: 'question 3' },
+  fill_field: { field: { label: 'salary' } },
+  change_answer: { field: { label: 'notice period' }, value: '2 weeks' },
+  skip_field: { field: { ordinal: 2, kind: 'select' } },
+  explain_field: { field: { ordinal: 3 } },
+  skip_optional: {},
   list_remaining: {},
   scroll: { direction: 'down' },
   next_page: {},
@@ -58,7 +59,7 @@ const VALID: Record<string, Record<string, unknown>> = {
 describe('the command catalog', () => {
   it('holds exactly the commands of the plan', () => {
     expect([...COMMAND_NAMES].sort()).toEqual(Object.keys(VALID).sort());
-    expect(COMMAND_NAMES).toHaveLength(42);
+    expect(COMMAND_NAMES).toHaveLength(43);
     expect(Object.keys(COMMAND_AREAS).sort()).toEqual([...COMMAND_NAMES].sort());
   });
 
@@ -84,7 +85,7 @@ describe('the command catalog', () => {
     );
   });
 
-  it('makes the app, answer, conversation and document commands available', () => {
+  it('makes every command but saving to Your details available', () => {
     const expected = [
       'open_screen',
       'open_application',
@@ -115,6 +116,18 @@ describe('the command catalog', () => {
       'approve_documents',
       'export_documents',
       'cancel_edit',
+      'fill_field',
+      'change_answer',
+      'skip_field',
+      'explain_field',
+      'skip_optional',
+      'list_remaining',
+      'scroll',
+      'next_page',
+      'pause_agent',
+      'resume_agent',
+      'take_over',
+      'where_is_submit',
     ];
     expect([...AVAILABLE_COMMANDS].sort()).toEqual([...expected].sort());
     expect(COMMAND_AREAS.undo).toBe('documents');
@@ -155,6 +168,21 @@ describe('the command catalog', () => {
     // The two safe words appear nowhere else: one name, one refusal reason.
     expect(found.filter((word) => word === 'where_is_submit')).toHaveLength(1);
     expect(found.filter((word) => word === 'submit')).toHaveLength(1);
+  });
+});
+
+describe('field references', () => {
+  const skip = (field: unknown) =>
+    commandSchema.safeParse({ name: 'skip_field', args: { field } }).success;
+  it('name a label, a place or a kind, and nothing else', () => {
+    expect(skip({ label: 'salary' })).toBe(true);
+    expect(skip({ ordinal: 2, kind: 'select' })).toBe(true);
+    expect(skip({ kind: 'file' })).toBe(true);
+    expect(skip({})).toBe(false);
+    expect(skip('the salary box')).toBe(false);
+    expect(skip({ ordinal: 0 })).toBe(false);
+    expect(skip({ kind: 'button' })).toBe(false);
+    expect(skip({ label: 'x', id: 'e1' })).toBe(false);
   });
 });
 

@@ -59,6 +59,44 @@ export const REDO = ['redo', 'redo that', 'redo it'];
 export const PAUSE = ['pause', 'pause the queue'];
 export const RESUME = ['resume', 'resume the queue'];
 export const NEXT = ['next', 'next page', 'go to the next page'];
+/** On a form being filled: what is still to fill. */
+export const LIST_REMAINING = [
+  'whats left',
+  'what is left',
+  'what else is left',
+  'whats remaining',
+  'what is remaining',
+  'what do i still need to fill',
+];
+/**
+ * Only shows where the button is, so it is matched before the submit words, and only as these
+ * whole questions: anything more ("… and click it") is a request to send.
+ */
+export const WHERE_IS_SUBMIT = [
+  'where is the submit button',
+  'wheres the submit button',
+  'where is submit',
+  'wheres submit',
+  'show me the submit button',
+];
+/** On a form being filled: Alex leaves the page to the person until they say continue. */
+export const TAKE_OVER = [
+  'stop ill do this part',
+  'ill do this part',
+  'stop ill do this',
+  'let me do this part',
+  'ill take it from here',
+  'stop ill take it from here',
+];
+export const SKIP_OPTIONAL = [
+  'skip the optional questions',
+  'skip optional questions',
+  'skip the optional fields',
+  'skip optional fields',
+  'skip the optional ones',
+];
+/** On a form being filled with no yes or no asked: go on filling. */
+export const RESUME_FILL = ['continue', 'go on', 'keep going', 'carry on'];
 export const READ_ALOUD = [
   'repeat',
   'say that again',

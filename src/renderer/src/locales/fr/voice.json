@@ -83,13 +83,15 @@
     "approve": "Approuver votre CV et votre lettre de motivation ? Alex les enregistre ensuite en fichiers.",
     "switchLetterStyle": "Faut-il qu’Alex réécrive la lettre de motivation dans le style « {style} » ? Votre CV reste tel quel.",
     "option": "{kind} : {option}. Je continue ?",
-    "value": "Répondre à la question du formulaire avec : {value}. Je continue ?"
+    "value": "Répondre à la question du formulaire avec : {value}. Je continue ?",
+    "nextPage": "Passer à la page suivante du formulaire ?"
   },
   "reply": {
     "refuse": {
       "submit": "Je ne peux pas envoyer de candidatures. Le bouton Envoyer est à vous : cliquez dessus quand vous le souhaitez.",
       "not_allowed": "Je ne peux pas faire cela d’ici. Utilisez plutôt les boutons à l’écran.",
-      "unknown": "Je ne peux malheureusement pas faire cela. Ouvrez « Que puis-je dire ? » pour voir ce que je peux faire."
+      "unknown": "Je ne peux malheureusement pas faire cela. Ouvrez « Que puis-je dire ? » pour voir ce que je peux faire.",
+      "eeo": "Choisissez cette réponse vous-même sur la page."
     },
     "notYet": "Je ne peux pas encore faire cela. Pour l’instant, utilisez les boutons à l’écran.",
     "clarify": {
@@ -104,6 +106,7 @@
       "document": "Quel document : le CV ou la lettre de motivation ?",
       "section": "Quelle partie du document ?",
       "field": "Quel champ du formulaire ?",
+      "whichField": "Quel champ : {options} ?",
       "other": "Il me faut un peu plus de précisions. Pouvez-vous en dire plus ?"
     },
     "already": {
@@ -111,7 +114,11 @@
       "running": "La file d’attente tourne déjà."
     },
     "notReady": {
-      "documents": "Il n’y a pas encore de documents pour cette candidature."
+      "documents": "Il n’y a pas encore de documents pour cette candidature.",
+      "form": "Aucun formulaire n’est en cours de remplissage."
+    },
+    "notFound": {
+      "field": "Ce champ n’est pas sur cette page."
     },
     "done": "C’est fait.",
     "failed": "Un problème est survenu, rien n’a été fait. Réessayez.",

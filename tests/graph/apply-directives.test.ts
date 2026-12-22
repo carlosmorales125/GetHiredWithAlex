@@ -146,6 +146,26 @@ describe('directives in the browser agent', () => {
     expect(finishedNodes()).toContain('take_directives');
   });
 
+  it("tells main each page's fields for requests about them: labels, never values", async () => {
+    const { start } = run();
+    await start();
+    const forms = events.flatMap((event) =>
+      event.type === 'harness:progress' && event.payload.form
+        ? [{ node: event.payload.finishedNode, form: event.payload.form }]
+        : [],
+    );
+    expect(forms.length).toBeGreaterThan(0);
+    expect(forms.every(({ node }) => node === 'snapshot_page')).toBe(true);
+    const fields = forms.flatMap(({ form }) => form.fields);
+    expect(forms[0]!.form.language).toBe('en');
+    expect(fields.find(({ label }) => label === 'Phone')).toMatchObject({
+      kind: 'tel',
+      key: 'phone',
+    });
+    // Filled with Your details on the way, yet no value ever goes along.
+    expect(JSON.stringify(forms)).not.toMatch(/404 555|okafor|Magnolia/i);
+  });
+
   it('keeps a directive for a later page, and fills it there', async () => {
     const { start, box, log, state } = run();
     box.send(value('Current Company', 'Northwind Logistics'));

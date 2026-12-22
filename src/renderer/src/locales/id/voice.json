@@ -83,13 +83,15 @@
     "approve": "Setujui CV dan surat lamaran Anda? Setelah itu Alex menyimpannya sebagai file.",
     "switchLetterStyle": "Perlukah Alex menulis ulang surat lamaran dengan gaya {style}? CV Anda tetap seperti apa adanya.",
     "option": "{kind}: {option}. Lanjutkan?",
-    "value": "Jawab pertanyaan di formulir dengan: {value}. Lanjutkan?"
+    "value": "Jawab pertanyaan di formulir dengan: {value}. Lanjutkan?",
+    "nextPage": "Lanjut ke halaman berikutnya di formulir?"
   },
   "reply": {
     "refuse": {
       "submit": "Saya tidak bisa mengirim lamaran. Tombol Kirim adalah milik Anda: klik sendiri saat Anda siap.",
       "not_allowed": "Saya tidak bisa melakukannya dari sini. Gunakan tombol di layar.",
-      "unknown": "Maaf, saya tidak bisa melakukannya. Buka \"Apa yang bisa saya katakan?\" untuk melihat yang bisa saya lakukan."
+      "unknown": "Maaf, saya tidak bisa melakukannya. Buka \"Apa yang bisa saya katakan?\" untuk melihat yang bisa saya lakukan.",
+      "eeo": "Pilih jawaban ini sendiri di halaman."
     },
     "notYet": "Saya belum bisa melakukannya. Untuk sekarang, gunakan tombol di layar.",
     "clarify": {
@@ -104,6 +106,7 @@
       "document": "Dokumen yang mana: CV atau surat lamaran?",
       "section": "Bagian dokumen yang mana?",
       "field": "Kolom formulir yang mana?",
+      "whichField": "Kolom yang mana: {options}?",
       "other": "Saya perlu sedikit info lagi. Bisa jelaskan lebih lanjut?"
     },
     "already": {
@@ -111,7 +114,11 @@
       "running": "Antrean sudah berjalan."
     },
     "notReady": {
-      "documents": "Belum ada dokumen untuk lamaran ini."
+      "documents": "Belum ada dokumen untuk lamaran ini.",
+      "form": "Saat ini tidak ada formulir yang sedang diisi."
+    },
+    "notFound": {
+      "field": "Kolom itu tidak ada di halaman ini."
     },
     "done": "Selesai.",
     "failed": "Terjadi masalah, jadi tidak ada yang dilakukan. Coba lagi.",

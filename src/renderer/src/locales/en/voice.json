@@ -83,13 +83,15 @@
     "approve": "Approve your resume and cover letter? Alex then saves them as files.",
     "switchLetterStyle": "Should Alex write the cover letter again in the style {style}? Your resume stays as it is.",
     "option": "{kind}: {option}. Go ahead?",
-    "value": "Answer the question on the form with: {value}. Go ahead?"
+    "value": "Answer the question on the form with: {value}. Go ahead?",
+    "nextPage": "Go on to the next page of the form?"
   },
   "reply": {
     "refuse": {
       "submit": "I can't send applications. The Submit button is yours to click when you're ready.",
       "not_allowed": "I can't do that from here. Use the buttons on the screen instead.",
-      "unknown": "Sorry, I can't do that. Open “What can I say?” to see what I can do."
+      "unknown": "Sorry, I can't do that. Open “What can I say?” to see what I can do.",
+      "eeo": "Choose this one yourself on the page."
     },
     "notYet": "I can't do that yet. Use the buttons on the screen for now.",
     "clarify": {
@@ -104,6 +106,7 @@
       "document": "Which document: the resume or the cover letter?",
       "section": "Which part of the document?",
       "field": "Which field on the form?",
+      "whichField": "Which field: {options}?",
       "other": "I need a little more to go on. Could you say more?"
     },
     "already": {
@@ -111,7 +114,11 @@
       "running": "The queue is already going."
     },
     "notReady": {
-      "documents": "There are no documents for this application yet."
+      "documents": "There are no documents for this application yet.",
+      "form": "No form is being filled right now."
+    },
+    "notFound": {
+      "field": "That field isn't on this page."
     },
     "done": "Done.",
     "failed": "Something went wrong, so nothing was done. Please try again.",

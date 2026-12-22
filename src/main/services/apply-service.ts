@@ -7,6 +7,7 @@ import {
   type FillEntry,
   type FillSetup,
 } from '@shared/apply';
+import type { FormContext } from '@shared/command-context';
 import { directiveSchema, MAX_DIRECTIVES, type Directive } from '@shared/directives';
 import { graphContracts } from '@shared/harness';
 import type { Settings } from '@shared/settings';
@@ -89,6 +90,9 @@ const kindOf = (question: unknown) =>
  * application's id. Alex never sends an application: it only counts as sent when the user says so.
  */
 export class ApplyService {
+  /** The last form each application's browser agent read: fields, never values. In memory only. */
+  private readonly forms = new Map<string, Omit<FormContext, 'applicationId'>>();
+
   constructor(private readonly options: Options) {
     const known = new Set(options.runs.list().map(({ id }) => id));
     for (const row of this.rows()) {
@@ -171,12 +175,7 @@ export class ApplyService {
   async direct(id: string, directive: Directive): Promise<boolean> {
     const parsed = directiveSchema.safeParse(directive);
     if (!parsed.success) return false;
-    const view = this.options.runs.list().find((run) => run.id === id && run.graph === GRAPH);
-    const filling =
-      view?.status === 'running'
-        ? view.step !== null && FILL_STEPS.has(view.step)
-        : view?.status === 'question' && FILL_QUESTIONS.has(kindOf(view.question));
-    if (!filling) return false;
+    if (!this.filling(id)) return false;
     try {
       await this.options.runs.direct(id, parsed.data);
       return true;
@@ -205,6 +204,36 @@ export class ApplyService {
     return this.answer(id, { action: 'direct' });
   }
 
+  /** The browser agent read a page of the application's form. */
+  formRead(id: string, form: Omit<FormContext, 'applicationId'>): void {
+    this.forms.set(id, form);
+  }
+
+  /**
+   * The form the browser agent is filling now, as its last page read showed it: the open
+   * application's, or with none open, the one being filled (one at a time, rule 4k). Null while no
+   * form is being filled: before the mode is chosen, applying by hand or at the review.
+   */
+  form(openId: string | null): FormContext | null {
+    const ids = openId === null ? [...this.forms.keys()] : [openId];
+    for (const id of ids) {
+      const form = this.forms.get(id);
+      if (form && this.filling(id)) return { applicationId: id, ...form };
+    }
+    return null;
+  }
+
+  /**
+   * Whether the browser agent is filling the application's form: running a fill step
+   * (`FILL_STEPS`) or waiting at one of its questions (`FILL_QUESTIONS`).
+   */
+  private filling(id: string): boolean {
+    const view = this.options.runs.list().find((run) => run.id === id && run.graph === GRAPH);
+    return view?.status === 'running'
+      ? view.step !== null && FILL_STEPS.has(view.step)
+      : view?.status === 'question' && FILL_QUESTIONS.has(kindOf(view.question));
+  }
+
   /** Stops applying. The documents stay ready. */
   async stop(id: string): Promise<void> {
     const { runs } = this.options;
@@ -212,6 +241,7 @@ export class ApplyService {
       await runs.cancel(id);
       await runs.discard(id);
     }
+    this.forms.delete(id);
     const row = this.row(id);
     if (!row) return;
     const stopped = row.status === 'applying' ? { status: 'documents_ready' } : {};
@@ -247,7 +277,9 @@ export class ApplyService {
   /** Call this whenever a run changes. */
   runsChanged(): void {
     for (const view of this.options.runs.list()) {
-      if (view.graph !== GRAPH || view.status !== 'done' || !this.row(view.id)) continue;
+      if (view.graph !== GRAPH || view.status !== 'done') continue;
+      this.forms.delete(view.id);
+      if (!this.row(view.id)) continue;
       const result = graphContracts.apply.result.safeParse(view.result);
       const sent = result.success && result.data.outcome === 'submitted';
       const fills = result.success ? result.data.fills : [];

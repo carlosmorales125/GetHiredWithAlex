@@ -83,13 +83,15 @@
     "approve": "Aprovar o currículo e a carta de apresentação? Depois, o Alex guarda-os como ficheiros.",
     "switchLetterStyle": "O Alex deve escrever novamente a carta de apresentação no estilo {style}? O seu currículo fica como está.",
     "option": "{kind}: {option}. Avançar?",
-    "value": "Responder à pergunta do formulário com: {value}. Avançar?"
+    "value": "Responder à pergunta do formulário com: {value}. Avançar?",
+    "nextPage": "Avançar para a página seguinte do formulário?"
   },
   "reply": {
     "refuse": {
       "submit": "Não posso enviar candidaturas. O botão Enviar é seu: clique nele quando quiser.",
       "not_allowed": "Não posso fazer isso a partir daqui. Use os botões no ecrã.",
-      "unknown": "Lamento, não posso fazer isso. Abra «O que posso dizer?» para ver o que posso fazer."
+      "unknown": "Lamento, não posso fazer isso. Abra «O que posso dizer?» para ver o que posso fazer.",
+      "eeo": "Escolha esta resposta diretamente na página."
     },
     "notYet": "Ainda não posso fazer isso. Por agora, use os botões no ecrã.",
     "clarify": {
@@ -104,6 +106,7 @@
       "document": "Que documento: o currículo ou a carta de apresentação?",
       "section": "Que parte do documento?",
       "field": "Que campo do formulário?",
+      "whichField": "Que campo: {options}?",
       "other": "Preciso de um pouco mais de informação. Pode dizer mais?"
     },
     "already": {
@@ -111,7 +114,11 @@
       "running": "A fila já está a andar."
     },
     "notReady": {
-      "documents": "Ainda não há documentos para esta candidatura."
+      "documents": "Ainda não há documentos para esta candidatura.",
+      "form": "De momento, nenhum formulário está a ser preenchido."
+    },
+    "notFound": {
+      "field": "Esse campo não está nesta página."
     },
     "done": "Feito.",
     "failed": "Algo correu mal, por isso nada foi feito. Tente novamente.",

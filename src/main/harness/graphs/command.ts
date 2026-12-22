@@ -144,6 +144,17 @@ function screenFor(context: SavedContext, known: readonly KnownValue[]): string 
         }
       : null,
     applications: context.applications.map(({ company, title }) => ({ company, title })),
+    // Labels, kinds and whether each is filled: never a value, and never a label that would
+    // show one of Your details (it goes by its place instead).
+    form: context.form
+      ? context.form.fields.map(({ label, kind, required, filled }, at) => ({
+          n: at + 1,
+          label: redactInput(label, known).text === label ? label : `Field ${at + 1}`,
+          kind,
+          required,
+          filled,
+        }))
+      : null,
   };
   // A job title can't close the block either.
   return JSON.stringify(screen).replace(/</g, '\\u003c');

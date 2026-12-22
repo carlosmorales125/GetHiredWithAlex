@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { guardCommand, REPLY_KEYS } from '../../src/main/harness/voice/guard-command';
-import type { CommandContext } from '../../src/shared/command-context';
+import type { CommandContext, ContextField } from '../../src/shared/command-context';
 import { COMMAND_NAMES, type Command } from '../../src/shared/commands';
 
 const APP = '11111111-1111-4111-8111-111111111111';
@@ -45,7 +45,11 @@ describe('guardCommand', () => {
   });
 
   it('answers not yet for commands not ready, before confidence', () => {
-    const r = guardCommand({ name: 'next_page', args: {} }, ctx(), 0.1);
+    const r = guardCommand(
+      { name: 'save_to_answer_bank', args: { question: 'Why us?', answer: 'The mission.' } },
+      ctx(),
+      0.1,
+    );
     expect(r).toMatchObject({ kind: 'reply', result: 'not_yet', reply: { key: 'reply.notYet' } });
   });
 
@@ -278,9 +282,13 @@ describe('guardCommand', () => {
       }
     });
     it('answers not yet for unlisted commands at full confidence, and runs voice settings', () => {
-      expect(guardCommand({ name: 'fill_field', args: { field: 'x' } }, ctx(), 1)).toMatchObject({
-        result: 'not_yet',
-      });
+      expect(
+        guardCommand(
+          { name: 'save_to_personal_data', args: { label: 'Notice', value: '2 weeks' } },
+          ctx(),
+          1,
+        ),
+      ).toMatchObject({ result: 'not_yet' });
       for (const c of [
         { name: 'set_setting', args: { setting: 'voice_speed', value: 1 } },
         { name: 'set_setting', args: { setting: 'voice_replies', value: true } },
@@ -537,6 +545,162 @@ describe('guardCommand', () => {
           });
         }
       });
+    });
+  });
+});
+
+describe('browser commands', () => {
+  let made = 0;
+  const field = (over: Partial<ContextField> & Pick<ContextField, 'label'>): ContextField => ({
+    id: `e${++made}`,
+    kind: 'text',
+    required: false,
+    options: [],
+    filled: false,
+    key: null,
+    sensitive: false,
+    idNumber: false,
+    payNow: false,
+    ...over,
+  });
+  const phone = field({ label: 'Phone', kind: 'tel', key: 'phone' });
+  const desired = field({ label: 'Desired salary', key: 'salary' });
+  const current = field({ label: 'Current salary', key: 'salary', payNow: true });
+  const country = field({ label: 'Country', kind: 'select', options: ['Brazil', 'Peru'] });
+  const notice = field({ label: 'Notice period', kind: 'select', options: ['None', '2 weeks'] });
+  const gender = field({
+    label: 'Gender',
+    kind: 'select',
+    key: 'gender',
+    sensitive: true,
+    options: ['Female', 'Male', 'Decline to self-identify'],
+  });
+  const passport = field({ label: 'Passport number', idNumber: true });
+  const fields = [phone, desired, current, country, notice, gender, passport];
+  const filling = ctx({
+    screen: 'jobs',
+    applicationId: APP,
+    form: { applicationId: APP, language: 'en', fields },
+  });
+  const run = (command: Command, context = filling, request?: string) =>
+    guardCommand(command, context, 1, request);
+  const fill = (label: string, value?: string): Command => ({
+    name: 'fill_field',
+    args: value === undefined ? { field: { label } } : { field: { label }, value },
+  });
+
+  const BROWSER: Command[] = [
+    fill('phone', '555 0100'),
+    { name: 'change_answer', args: { field: { label: 'phone' }, value: '555 0100' } },
+    { name: 'skip_field', args: { field: { label: 'phone' } } },
+    { name: 'explain_field', args: { field: { label: 'phone' } } },
+    { name: 'skip_optional', args: {} },
+    { name: 'list_remaining', args: {} },
+    { name: 'scroll', args: { direction: 'down' } },
+    { name: 'next_page', args: {} },
+    { name: 'pause_agent', args: {} },
+    { name: 'resume_agent', args: {} },
+    { name: 'take_over', args: {} },
+    { name: 'where_is_submit', args: {} },
+  ];
+
+  it('needs an application whose form Alex is filling', () => {
+    expect(REPLY_KEYS).toContain('reply.notReady.form');
+    for (const command of BROWSER) {
+      expect(run(command, ctx())).toMatchObject({
+        kind: 'reply',
+        result: 'clarified',
+        reply: { key: 'reply.notReady.form' },
+      });
+      // Another application's form is never the one a request on this one means.
+      expect(run(command, { ...filling, applicationId: OTHER })).toMatchObject({
+        reply: { key: 'reply.notReady.form' },
+      });
+    }
+  });
+
+  it('runs the instant ones on a form being filled, even with no application open', () => {
+    for (const command of BROWSER.filter(({ name }) => name !== 'next_page')) {
+      expect(run(command, { ...filling, applicationId: null }, 'use 555 0100').kind).toBe('run');
+    }
+  });
+
+  it('asks before going on to the next page', () => {
+    expect(REPLY_KEYS).toContain('readBack.nextPage');
+    expect(run({ name: 'next_page', args: {} })).toEqual({
+      kind: 'confirm',
+      command: { name: 'next_page', args: {} },
+      readBack: { key: 'readBack.nextPage', params: {} },
+    });
+  });
+
+  it('finds the field a request means', () => {
+    expect(run(fill('phone'))).toMatchObject({ kind: 'run' });
+    expect(
+      run({ name: 'skip_field', args: { field: { ordinal: 2, kind: 'select' } } }),
+    ).toMatchObject({ kind: 'run' });
+    expect(run({ name: 'explain_field', args: { field: { label: 'hobbies' } } })).toMatchObject({
+      result: 'clarified',
+      reply: { key: 'reply.notFound.field' },
+    });
+  });
+
+  it('asks which salary, never picks one', () => {
+    expect(run(fill('salary', '90000'), filling, 'put 90000 in the salary box')).toMatchObject({
+      kind: 'reply',
+      result: 'clarified',
+      reply: {
+        key: 'reply.clarify.whichField',
+        params: { options: JSON.stringify(['Desired salary', 'Current salary']) },
+      },
+    });
+  });
+
+  it('never fills the pay earned now from Your details', () => {
+    expect(run(fill('current salary'))).toMatchObject({
+      result: 'clarified',
+      reply: { key: 'reply.clarify.value' },
+    });
+    expect(run(fill('current salary', '80000'), filling, 'current salary 80000').kind).toBe('run');
+    expect(run(fill('desired salary')).kind).toBe('run');
+  });
+
+  it('takes a value only from what the person said', () => {
+    expect(run(fill('phone', '555 0199'), filling, 'use 555 0100 for the phone')).toMatchObject({
+      result: 'clarified',
+      reply: { key: 'reply.clarify.value' },
+    });
+    expect(run(fill('phone', '555 0100'), filling, 'use 555 0100 for the phone').kind).toBe('run');
+  });
+
+  it('fills an equal-opportunity question only with one of its own choices, as said', () => {
+    expect(REPLY_KEYS).toContain('reply.refuse.eeo');
+    expect(run(fill('gender', 'female'), filling, 'put female for gender').kind).toBe('run');
+    expect(
+      run(
+        { name: 'change_answer', args: { field: { label: 'gender' }, value: 'Male' } },
+        filling,
+        'change gender to male',
+      ).kind,
+    ).toBe('run');
+    const refused = {
+      kind: 'reply',
+      result: 'refused',
+      reply: { key: 'reply.refuse.eeo', params: {} },
+    };
+    expect(run(fill('gender', 'woman'), filling, 'put woman for gender')).toEqual(refused);
+    expect(run(fill('gender', 'fem'), filling, 'put fem for gender')).toEqual(refused);
+    // Never from Your details or anything else.
+    expect(run(fill('gender'))).toEqual(refused);
+    // Explaining the question is fine: the executor never offers an answer.
+    expect(run({ name: 'explain_field', args: { field: { label: 'gender' } } }).kind).toBe('run');
+    expect(run({ name: 'skip_field', args: { field: { label: 'gender' } } }).kind).toBe('run');
+  });
+
+  it('never fills an ID number', () => {
+    expect(run(fill('passport', 'X1234567'), filling, 'passport X1234567')).toMatchObject({
+      result: 'refused',
+      reply: { key: 'reply.refuse.not_allowed' },
     });
   });
 });

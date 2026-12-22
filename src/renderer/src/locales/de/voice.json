@@ -83,13 +83,15 @@
     "approve": "Lebenslauf und Anschreiben freigeben? Alex speichert sie dann als Dateien.",
     "switchLetterStyle": "Soll Alex das Anschreiben im Stil {style} neu schreiben? Ihr Lebenslauf bleibt, wie er ist.",
     "option": "{kind}: {option}. Soll es weitergehen?",
-    "value": "Die Frage im Formular beantworten mit: {value}. Soll es weitergehen?"
+    "value": "Die Frage im Formular beantworten mit: {value}. Soll es weitergehen?",
+    "nextPage": "Weiter zur nächsten Seite des Formulars?"
   },
   "reply": {
     "refuse": {
       "submit": "Ich kann keine Bewerbungen senden. Den Senden-Button klicken Sie selbst, wenn Sie so weit sind.",
       "not_allowed": "Das kann ich von hier aus nicht. Nutzen Sie bitte die Buttons auf dem Bildschirm.",
-      "unknown": "Das kann ich leider nicht. Öffnen Sie „Was kann ich sagen?“, um zu sehen, was geht."
+      "unknown": "Das kann ich leider nicht. Öffnen Sie „Was kann ich sagen?“, um zu sehen, was geht.",
+      "eeo": "Wählen Sie diese Antwort bitte selbst auf der Seite."
     },
     "notYet": "Das kann ich noch nicht. Nutzen Sie vorerst die Buttons auf dem Bildschirm.",
     "clarify": {
@@ -104,6 +106,7 @@
       "document": "Welches Dokument: der Lebenslauf oder das Anschreiben?",
       "section": "Welcher Teil des Dokuments?",
       "field": "Welches Feld im Formular?",
+      "whichField": "Welches Feld: {options}?",
       "other": "Dafür brauche ich etwas mehr. Können Sie mehr sagen?"
     },
     "already": {
@@ -111,7 +114,11 @@
       "running": "Die Warteschlange läuft schon."
     },
     "notReady": {
-      "documents": "Für diese Bewerbung gibt es noch keine Dokumente."
+      "documents": "Für diese Bewerbung gibt es noch keine Dokumente.",
+      "form": "Gerade wird kein Formular ausgefüllt."
+    },
+    "notFound": {
+      "field": "Dieses Feld gibt es auf dieser Seite nicht."
     },
     "done": "Erledigt.",
     "failed": "Etwas ist schiefgegangen, daher wurde nichts getan. Bitte versuchen Sie es erneut.",

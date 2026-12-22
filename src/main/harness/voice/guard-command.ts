@@ -2,6 +2,7 @@ import type { CommandContext } from '@shared/command-context';
 import { AVAILABLE_COMMANDS, COMMAND_AREAS, type Command } from '@shared/commands';
 import type { InterruptChoice, InterruptOption } from '@shared/interrupts';
 import type { GuardResult, Reply } from '@shared/replies';
+import { resolveField } from './resolve-field';
 
 /** Below this the model's own confidence isn't enough to act on. */
 export const MIN_CONFIDENCE = 0.6;
@@ -11,6 +12,7 @@ export const REPLY_KEYS = [
   'reply.refuse.submit',
   'reply.refuse.not_allowed',
   'reply.refuse.unknown',
+  'reply.refuse.eeo',
   'reply.notYet',
   'reply.clarify.unsure',
   'reply.clarify.nothingPending',
@@ -23,14 +25,18 @@ export const REPLY_KEYS = [
   'reply.clarify.document',
   'reply.clarify.section',
   'reply.clarify.field',
+  'reply.clarify.whichField',
   'reply.clarify.other',
+  'reply.notFound.field',
   'reply.already.paused',
   'reply.already.running',
   'reply.notReady.documents',
+  'reply.notReady.form',
   'readBack.approve',
   'readBack.switchLetterStyle',
   'readBack.option',
   'readBack.value',
+  'readBack.nextPage',
 ] as const;
 
 /** A list in a reply's params is a JSON array of strings, since names may hold any character. */
@@ -220,6 +226,75 @@ function guardDocuments(command: Command, context: CommandContext): GuardResult 
   return { kind: 'run', command };
 }
 
+/** Whether the person's own words hold the value, as `guardFieldValue` reads them. */
+const said = (value: string, request: string | undefined) => {
+  if (request === undefined) return true;
+  const own = fold(value.replace(/[.!?]+$/, ''));
+  return own !== '' && fold(request).includes(own);
+};
+
+/** A choice as compared with what the person said: case, accents and spacing aside. */
+const foldChoice = (text: string) =>
+  fold(text)
+    .normalize('NFD')
+    .replace(/\p{M}/gu, '')
+    .replace(/[.!?]+$/, '')
+    .trim();
+
+/**
+ * Commands on the form the browser agent is filling. Only for that application's form: with no
+ * form being filled, or another application open, nothing happens. Every one runs at once but
+ * going on to the next page, which waits for a yes. A field is found by code (`resolveField`),
+ * never guessed: several that fit are asked about. A value is only ever the person's own words
+ * (rule 4f); an equal-opportunity or other sensitive question takes only the exact words of one of
+ * its own choices, and never a value from anywhere else; an ID number is never filled.
+ */
+function guardBrowser(command: Command, context: CommandContext, request: string | undefined) {
+  const form = context.form ?? null;
+  if (!form || (context.applicationId !== null && context.applicationId !== form.applicationId)) {
+    return clarified(reply('reply.notReady.form'));
+  }
+  if (command.name === 'next_page') {
+    return { kind: 'confirm', command, readBack: reply('readBack.nextPage') } as const;
+  }
+  if (
+    command.name !== 'fill_field' &&
+    command.name !== 'change_answer' &&
+    command.name !== 'skip_field' &&
+    command.name !== 'explain_field'
+  ) {
+    return { kind: 'run', command } as const;
+  }
+  const found = resolveField(command.args.field, form.fields);
+  if (!found.ok) return clarified(found.reply);
+  if (command.name === 'skip_field' || command.name === 'explain_field') {
+    return { kind: 'run', command } as const;
+  }
+  const { field } = found;
+  const refused = (key: 'reply.refuse.eeo' | 'reply.refuse.not_allowed'): GuardResult => ({
+    kind: 'reply',
+    reply: reply(key),
+    result: 'refused',
+  });
+  if (field.idNumber) return refused('reply.refuse.not_allowed');
+  const { value } = command.args;
+  if (value === undefined) {
+    // Never from Your details: a sensitive answer is the person's own choice on the page, and
+    // Your details hold the pay the person wants, never the pay they earn now.
+    if (field.sensitive) return refused('reply.refuse.eeo');
+    if (field.payNow) return clarified(reply('reply.clarify.value'));
+    return { kind: 'run', command } as const;
+  }
+  if (field.sensitive) {
+    const wanted = foldChoice(value);
+    const exact = field.options.some((option) => foldChoice(option) === wanted);
+    if (!exact || !said(value, request)) return refused('reply.refuse.eeo');
+    return { kind: 'run', command } as const;
+  }
+  if (!said(value, request)) return clarified(reply('reply.clarify.value'));
+  return { kind: 'run', command } as const;
+}
+
 const CLARIFY_KEYS = {
   document: 'reply.clarify.document',
   section: 'reply.clarify.section',
@@ -259,6 +334,7 @@ export function guardCommand(
   // Stopping a change needs no open application: with none, any change Alex is making stops.
   if (command.name === 'cancel_edit') return { kind: 'run', command };
   if (COMMAND_AREAS[command.name] === 'documents') return guardDocuments(command, context);
+  if (COMMAND_AREAS[command.name] === 'browser') return guardBrowser(command, context, request);
   if (command.name === 'pause_queue') {
     return context.queuePaused
       ? clarified(reply('reply.already.paused'))

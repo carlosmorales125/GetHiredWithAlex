@@ -43,6 +43,8 @@ export interface CommandServiceOptions {
   queuePaused: () => boolean;
   /** Whether an application has tailored documents yet. */
   hasDocuments: (applicationId: string) => boolean;
+  /** The form the browser agent is filling now: the open application's, or any with none open. */
+  form?: (openId: string | null) => CommandContext['form'];
   /** Recent applications, newest first: ids and job names only. */
   applications: () => CommandContext['applications'];
   /** Values from Your details that no model may see. */
@@ -362,6 +364,7 @@ export class CommandService {
       section: screen.section,
       queuePaused: this.options.queuePaused(),
       hasDocuments: applicationId ? this.options.hasDocuments(applicationId) : false,
+      form: this.options.form?.(applicationId) ?? null,
       applications: this.options
         .applications()
         .slice(0, MAX_APPLICATIONS)

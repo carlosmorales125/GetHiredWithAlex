@@ -554,7 +554,7 @@ const nowOrBefore = Object.fromEntries(
 ) as Record<FormLanguage, string[]>;
 
 /** Whether a pay field asks for the pay the person earns now, in the form's language or English. */
-function asksPayNow(label: string, language: FormLanguage): boolean {
+export function asksPayNow(label: string, language: FormLanguage): boolean {
   return [...nowOrBefore[language], ...nowOrBefore.en].some((word) => holds(label, word));
 }
 

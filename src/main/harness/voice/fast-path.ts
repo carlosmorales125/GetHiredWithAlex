@@ -41,15 +41,29 @@ function confirmPair(context: CommandContext): boolean {
 export function fastPath(text: string, language: string, context: CommandContext): Command | null {
   const folded = foldRequest(text);
   if (!folded) return null;
-  if (asksToSubmit(folded)) return { name: 'refuse', args: { reason: 'submit' } };
-  if (language.split('-')[0]!.toLowerCase() !== 'en') return null;
-
+  const english = language.split('-')[0]!.toLowerCase() === 'en';
   const is = (phrases: readonly string[]) => phrases.includes(folded);
+  // Only the whole question: it brings the button into view and never clicks it.
+  if (english && is(en.WHERE_IS_SUBMIT)) return { name: 'where_is_submit', args: {} };
+  if (asksToSubmit(folded)) return { name: 'refuse', args: { reason: 'submit' } };
+  if (!english) return null;
+
   const answer = (optionId: string): Command => ({ name: 'answer_pending', args: { optionId } });
+  const filling = (context.form ?? null) !== null;
 
   if (is(en.STOP_LISTENING)) return { name: 'stop_listening', args: {} };
-  if (is(en.YES)) return confirmPair(context) ? answer(CONFIRM_YES) : null;
-  if (is(en.NO)) return confirmPair(context) ? answer(CONFIRM_NO) : null;
+  if (confirmPair(context)) {
+    if (is(en.YES)) return answer(CONFIRM_YES);
+    if (is(en.NO)) return answer(CONFIRM_NO);
+  }
+  // "Continue" is a plain yes unless a form is being filled. The others mean a form either way:
+  // with none, the guard says so.
+  if (filling && is(en.RESUME_FILL)) return { name: 'resume_agent', args: {} };
+  if (is(en.LIST_REMAINING)) return { name: 'list_remaining', args: {} };
+  if (is(en.TAKE_OVER)) return { name: 'take_over', args: {} };
+  if (is(en.SKIP_OPTIONAL)) return { name: 'skip_optional', args: {} };
+  if (is(en.YES)) return null;
+  if (is(en.NO)) return null;
   if (is(en.CANCEL)) return offers(context, 'stop') ? answer('stop') : null;
   if (is(en.CANCEL_EDIT)) return { name: 'cancel_edit', args: {} };
   if (is(en.UNDO)) return { name: 'undo', args: {} };

@@ -63,6 +63,10 @@ Do the whole list once in English and once in Arabic (Settings → Language), so
 - [ ] The floating pill: its Turn off button has a name and works with the keyboard; the screen reader can reach it (VoiceOver: window chooser; NVDA and Orca: Alt+Tab).
 - [ ] The tray or menu bar icon names Voice mode's state, and its menu's "Turn off Voice mode" works.
 - [ ] The window title says "(listening)" while Voice mode is on.
+- [ ] On the review, a change Alex makes ("make the summary shorter", "undo") is announced once ("Alex changed: …"), without moving focus; "Show me what changed" moves focus to the "Alex changed" heading, and Undo and Redo name the document they act on.
+- [ ] When Alex changes a field while you type in it, "Alex changed … while you were typing there; your text is in Undo." is read once, and your typing in other fields stays.
+- [ ] "You said this" is read as text beside the change it marks (not only shown by color); "Add to …" opens a dialog that reads the sentence before its buttons, focus returns to the button after it closes, and "Added to …" is announced.
+- [ ] "Read me …" is shown and read as text in the panel, also with Voice mode off.
 - [ ] Settings → Voice: every choice has a label; recording a new shortcut says what to press and announces the new keys; downloads announce progress, done and problems; the voices are read as "Voice 1, Voice 2…", and "Preview" plays a sample.
 
 ## Dialogs

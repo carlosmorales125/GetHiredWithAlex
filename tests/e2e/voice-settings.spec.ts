@@ -107,6 +107,10 @@ test('each Voice setting saves', async ({ launch }) => {
   await expect(voice.getByTestId('voice-quality-note')).toContainText(
     'often mishears Telugu. Typing in Ask Alex works better',
   );
+  // A screen reader hears the note with the choice it follows.
+  await expect(voice.getByLabel('Language you speak')).toHaveAccessibleDescription(
+    /often mishears Telugu/,
+  );
   await voice.getByLabel('Language you speak').selectOption('de');
   await expectSaved(page, 'stt_language', 'de');
   await expect(voice.getByTestId('voice-quality-note')).toContainText('sometimes mishears German');

@@ -50,6 +50,8 @@ type SavedContext = z.output<typeof savedContextSchema>;
 const State = new StateSchema({
   inputKind: z.enum(['typed', 'voice']),
   language: z.string(),
+  /** "Language you speak", when chosen: its phrases are read first. */
+  spokenLanguage: z.string().nullable().default(null),
   applicationId: z.string().nullable().default(null),
   context: savedContextSchema,
   /** The request as a model may read it: Your details and what was dictated are placeholders. */
@@ -310,8 +312,13 @@ export function buildCommand({
         hold?.(runId, held);
         return { text };
       })
-      .addNode('fast_path', ({ text, language, context }: State) => {
-        const command = fastPath(text, language, asContext(context));
+      .addNode('fast_path', ({ text, language, spokenLanguage, context }: State) => {
+        // The language Alex listens in first, then the app's.
+        const command =
+          fastPath(text, spokenLanguage ?? language, asContext(context)) ??
+          (spokenLanguage && spokenLanguage !== language
+            ? fastPath(text, language, asContext(context))
+            : null);
         return command ? { command, confidence: 1 } : {};
       })
       .addNode(

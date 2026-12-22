@@ -73,6 +73,14 @@ describe('voice quality', () => {
     expect(screen.queryByTestId('voice-quality-note')).toBeNull();
   });
 
+  it('names the spoken language, not its script', () => {
+    appearance.settings = { ...DEFAULT_SETTINGS, stt_language: 'zh-Hans' };
+    render(<VoiceQualityNote />);
+    const text = screen.getByTestId('voice-quality-note').textContent;
+    expect(text).toContain('mishears Chinese');
+    expect(text).not.toContain('Simplified');
+  });
+
   it('says nothing for English on this computer', () => {
     render(<VoiceQualityNote />);
     expect(screen.queryByTestId('voice-quality-note')).toBeNull();

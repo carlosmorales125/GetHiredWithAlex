@@ -170,7 +170,12 @@ function lane(options: { model?: Model | (() => Model) | null; execute?: Execute
   });
   const start = (
     text: string,
-    more: { context?: Context; language?: string; known?: KnownValue[] } = {},
+    more: {
+      context?: Context;
+      language?: string;
+      spokenLanguage?: string | null;
+      known?: KnownValue[];
+    } = {},
   ) =>
     runner.start({
       runId,
@@ -179,6 +184,7 @@ function lane(options: { model?: Model | (() => Model) | null; execute?: Execute
         text,
         inputKind: 'typed',
         language: more.language ?? 'en',
+        spokenLanguage: more.spokenLanguage ?? null,
         applicationId: null,
         context: more.context ?? context(),
         known: more.known ?? [],
@@ -321,6 +327,23 @@ describe('the command graph', () => {
       expect(requests).toHaveLength(1);
       expect(run.calls).toEqual([]);
       expect(result()).toMatchObject({ result: 'refused', reply: { key: 'reply.refuse.submit' } });
+    }
+  });
+
+  it("reads the language spoken first, then the app's, with no model", async () => {
+    for (const [text, spokenLanguage] of [
+      ['Pausa la cola', 'es'],
+      ['pause the queue', 'es'],
+      ['వినడం ఆపు', 'te'],
+    ] as const) {
+      runId = randomUUID();
+      const run = lane({ model: null });
+      await run.start(text, { language: 'en', spokenLanguage });
+      expect(run.tasks, text).toEqual([]);
+      expect(
+        run.calls.map(({ command }) => command.name),
+        text,
+      ).toEqual([text === 'వినడం ఆపు' ? 'stop_listening' : 'pause_queue']);
     }
   });
 

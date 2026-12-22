@@ -99,6 +99,8 @@ export function Select(props: {
   value: string;
   options: readonly { value: string; label: string; lang?: string }[];
   onChange: OnChange<string>;
+  /** The id of a text that says more about the choice. */
+  describedBy?: string | undefined;
 }) {
   const id = useId();
   const [chosen, change] = useAtOnce(props.value, props.onChange);
@@ -110,6 +112,7 @@ export function Select(props: {
       <select
         id={id}
         value={chosen}
+        aria-describedby={props.describedBy}
         onChange={(event) => change(event.target.value)}
         className={`mt-1 ${fieldClass}`}
       >

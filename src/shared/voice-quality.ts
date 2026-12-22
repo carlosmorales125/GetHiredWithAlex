@@ -45,24 +45,25 @@ const measured = (quality: VoiceQuality, wer: number, commands: number): EngineQ
 
 /**
  * Set from the voice eval of 2026-12-22 (macOS arm64; 21 short commands per language, spoken by
- * the language's Piper voice): good when the fast path got at least 75% of the commands right,
+ * the language's Piper voice; the mean of two runs, which differed by up to 14 points, one command
+ * being about 5): good when the fast path got at least 75% of the commands right,
  * fair from 50%, poor below. Short commands are hard for Whisper small (long sentences in the same
  * voices came through nearly whole), so the measured languages are re-measured with recorded
  * speech before these are relaxed.
  */
 export const VOICE_QUALITY: Readonly<Record<LanguageCode, LanguageVoiceQuality>> = {
-  // Moonshine tiny, Alex's English model (Whisper small: 8.9% WER, 85.7%).
-  en: { local: measured('good', 0.133, 0.81), openrouter: cloud('good') },
-  es: { local: measured('fair', 0.234, 0.619), openrouter: cloud('good') },
-  fr: { local: measured('fair', 0.267, 0.667), openrouter: cloud('good') },
-  de: { local: measured('fair', 0.25, 0.667), openrouter: cloud('good') },
-  'pt-BR': { local: measured('fair', 0.26, 0.619), openrouter: cloud('good') },
-  'pt-PT': { local: measured('poor', 0.792, 0.095), openrouter: cloud('good') },
-  ru: { local: measured('poor', 0.476, 0.381), openrouter: cloud('good') },
-  ur: { local: measured('poor', 0.593, 0.286), openrouter: cloud('good') },
-  vi: { local: measured('poor', 0.54, 0.048), openrouter: cloud('good') },
+  // Moonshine tiny, Alex's English model (Whisper small: 10% WER, 83%).
+  en: { local: measured('good', 0.133, 0.786), openrouter: cloud('good') },
+  es: { local: measured('fair', 0.298, 0.548), openrouter: cloud('good') },
+  fr: { local: measured('fair', 0.3, 0.619), openrouter: cloud('good') },
+  de: { local: measured('fair', 0.271, 0.571), openrouter: cloud('good') },
+  'pt-BR': { local: measured('fair', 0.23, 0.643), openrouter: cloud('good') },
+  'pt-PT': { local: measured('poor', 0.834, 0.071), openrouter: cloud('good') },
+  ru: { local: measured('poor', 0.417, 0.429), openrouter: cloud('good') },
+  ur: { local: measured('poor', 0.63, 0.262), openrouter: cloud('good') },
+  vi: { local: measured('poor', 0.516, 0.071), openrouter: cloud('good') },
   // Characters, not words.
-  'zh-Hans': { local: measured('poor', 0.58, 0.048), openrouter: cloud('good') },
+  'zh-Hans': { local: measured('poor', 0.579, 0.095), openrouter: cloud('good') },
   ar: { local: unmeasured, openrouter: cloud('good') },
   hi: { local: unmeasured, openrouter: cloud('good') },
   bn: { local: unmeasured, openrouter: cloud('good') },

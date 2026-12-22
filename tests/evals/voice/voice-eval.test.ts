@@ -21,8 +21,11 @@ import { edits, units } from './wer';
  * every command of its phrase table is spoken by that voice, heard by the speech models on this
  * computer (Whisper small; Moonshine too for English), and read by the fast path: word error rate
  * (characters in Chinese and Japanese) and command accuracy, per language and engine. Languages
- * without a voice are checked as text: each command typed, and as speech recognition writes it
- * (capitals, punctuation), through the fast path. Needs `pnpm voice:fetch --all`.
+ * without a voice get only a phrase-table self-check (each command typed, and as speech recognition
+ * writes it, through the fast path): it measures nothing about listening, and the report says so
+ * and leaves those cells empty. The brief's "fake interpret" pass for them was dropped: without
+ * natural variants written apart from the tables (by a speaker) it would only repeat this check.
+ * Needs `pnpm voice:fetch --all`.
  *   ALEX_EVAL_VOICE_LANGUAGES  only these languages, comma-separated
  *   ALEX_EVAL_OUT              where report.md goes
  * Short commands in a synthesized voice are neither a best nor a worst case: a Piper voice says a
@@ -110,11 +113,13 @@ function report(): string {
     '',
     `Run ${new Date().toISOString()}. Commands spoken by the bundled or downloaded Piper voices, heard on this computer. Short commands in a synthesized voice: not a person's speech, neither a best nor a worst case.`,
     '',
+    'Rows with the engine `text` are languages with no voice to speak the commands: nothing about listening was measured there. Their quality comes from the reason in `voice-quality.ts` (Whisper small only, or little training speech).',
+    '',
     '| Language | Engine | Commands | WER | Command accuracy | Seconds per command | Quality set |',
     '|---|---|---|---|---|---|---|',
     ...results.map(
       (r) =>
-        `| ${r.language} | ${r.engine} | ${r.commands} | ${r.engine === 'text' ? '–' : percent(r.wer)} | ${percent(r.accuracy)} | ${r.engine === 'text' ? '–' : r.secondsPerCommand.toFixed(2)} | ${VOICE_QUALITY[r.language].local.quality} |`,
+        `| ${r.language} | ${r.engine} | ${r.commands} | ${r.engine === 'text' ? '–' : percent(r.wer)} | ${r.engine === 'text' ? `– (phrase-table self-check, not a measurement: ${r.accuracy === 1 ? 'passed' : 'FAILED'})` : percent(r.accuracy)} | ${r.engine === 'text' ? '–' : r.secondsPerCommand.toFixed(2)} | ${VOICE_QUALITY[r.language].local.quality} |`,
     ),
     '',
     '## Misheard',

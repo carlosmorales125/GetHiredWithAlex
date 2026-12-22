@@ -116,7 +116,9 @@ const DOCUMENT_NAMES: Record<DocumentKind, readonly string[]> = {
     // de
     'anschreiben',
     'das anschreiben',
+    'dem anschreiben',
     'mein anschreiben',
+    'meinem anschreiben',
     // ru
     'письмо',
     'сопроводительное письмо',
@@ -171,7 +173,11 @@ const DOCUMENT_NAMES: Record<DocumentKind, readonly string[]> = {
     'mon cv',
     'lebenslauf',
     'der lebenslauf',
+    'den lebenslauf',
+    'dem lebenslauf',
     'mein lebenslauf',
+    'meinen lebenslauf',
+    'meinem lebenslauf',
     // ru
     'резюме',
     'моё резюме',

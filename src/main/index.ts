@@ -787,6 +787,10 @@ async function start(environment: Environment): Promise<void> {
     },
     known: () => knownValues(personal.list()),
     language: () => appearance().language,
+    spokenLanguage: () => {
+      const chosen = settings.get().stt_language;
+      return chosen === 'auto' ? null : chosen;
+    },
     executor,
     log: database ? new CommandLogService({ database }) : null,
     costOf: (runId) => runs.costOf(runId),

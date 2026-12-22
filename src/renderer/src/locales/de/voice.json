@@ -84,9 +84,9 @@
   "readBack": {
     "approve": "Lebenslauf und Anschreiben freigeben? Alex speichert sie dann als Dateien.",
     "switchLetterStyle": "Soll Alex das Anschreiben im Stil {style} neu schreiben? Ihr Lebenslauf bleibt, wie er ist.",
-    "option": "{kind}: {option}. Soll es weitergehen?",
-    "value": "Die Frage im Formular beantworten mit: {value}. Soll es weitergehen?",
-    "nextPage": "Weiter zur nächsten Seite des Formulars?"
+    "option": "{kind}: {option}. Soll Alex das tun?",
+    "value": "Die Frage im Formular beantworten mit: {value}. Soll Alex das tun?",
+    "nextPage": "Zur nächsten Seite des Formulars wechseln?"
   },
   "reply": {
     "refuse": {

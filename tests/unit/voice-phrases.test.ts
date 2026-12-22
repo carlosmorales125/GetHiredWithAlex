@@ -14,6 +14,7 @@ import {
 } from '../../src/main/harness/voice/phrases';
 import * as en from '../../src/main/harness/voice/phrases/en';
 import { documentNamed } from '../../src/main/harness/voice/resolve-document';
+import { confirmation } from '../../src/main/services/command-service';
 import { isStopWord } from '../../src/main/voice/voice-session';
 import type { CommandContext } from '../../src/shared/command-context';
 import { LANGUAGE_CODES, type LanguageCode } from '../../src/shared/languages';
@@ -183,6 +184,32 @@ describe('phrase tables', () => {
     expect(fastPath('Deshaz eso, por favor', 'es', ctx())?.name).toBe('undo');
   });
 
+  it('matches only whole requests: a longer sentence holding a phrase goes to the model', () => {
+    for (const [text, language] of [
+      ['వినడం ఆపు తర్వాత ఫారం పంపు', 'te'],
+      ['ఆపు ఇది ముఖ్యం', 'te'],
+      ['取消申请', 'zh-Hans'],
+      ['暂停队列然后提交', 'zh-Hans'],
+      ['отмена отправки', 'ru'],
+      ['пауза, а потом отправь', 'ru'],
+      ['元に戻してから送信して', 'ja'],
+      ['تراجع ثم أرسل الطلب', 'ar'],
+      ['अनडू करो और भेज दो', 'hi'],
+    ] as const) {
+      const command = fastPath(text, language, ctx());
+      expect(command === null || command.name === 'refuse', `${language} "${text}"`).toBe(true);
+    }
+  });
+
+  it("takes a bare yes or no in the language spoken, the app's or English", () => {
+    expect(confirmation('Sí.', ['es', 'en'])).toBe(true);
+    expect(confirmation('no', ['es', 'en'])).toBe(false);
+    expect(confirmation('అవును', ['te', 'en'])).toBe(true);
+    expect(confirmation('yes', ['te', 'te'])).toBe(true);
+    expect(confirmation('sí', ['en', 'en'])).toBeNull();
+    expect(confirmation('weiter', ['de', 'de'])).toBeNull();
+  });
+
   it('still refuses English submit words in any language', () => {
     expect(fastPath('submit it', 'ja', ctx())).toEqual({
       name: 'refuse',
@@ -208,7 +235,9 @@ describe('phrase tables', () => {
       ['la carta de presentación', 'letter'],
       ['Mi currículum', 'resume'],
       ['ma lettre de motivation', 'letter'],
-      ['den Lebenslauf', null],
+      ['den Lebenslauf', 'resume'],
+      ['dem Anschreiben', 'letter'],
+      ['meinen Lebenslauf', 'resume'],
       ['Lebenslauf', 'resume'],
       ['моё резюме', 'resume'],
       ['мое резюме', 'resume'],

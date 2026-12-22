@@ -10,7 +10,7 @@ import {
   type Targets,
 } from '@shared/harness';
 import type { PendingInterrupt } from '@shared/interrupts';
-import type { UiLanguage } from '@shared/languages';
+import type { LanguageCode, UiLanguage } from '@shared/languages';
 import type { KnownValue } from '@shared/personal';
 import type { ExecResult, Reply } from '@shared/replies';
 import { RpcError } from '@shared/rpc';
@@ -29,14 +29,18 @@ import type { WorkerHost } from './worker-host';
 const MAX_APPLICATIONS = 25;
 
 /**
- * Whether a request is a bare yes (true) or no (false) in the interface's language or English,
- * as an answer to the command Alex read back; null for anything else.
+ * Whether a request is a bare yes (true) or no (false) in the language spoken, the interface's
+ * or English, as an answer to the command Alex read back; null for anything else.
  */
-function confirmation(text: string, language: string): boolean | null {
-  const tables = [phrasesFor(language), phrasesFor('en')];
-  const folded = foldFor(text, language);
-  if (tables.some((table) => table.YES.includes(folded))) return true;
-  if (tables.some((table) => table.NO.includes(folded) || table.CANCEL.includes(folded))) {
+export function confirmation(text: string, languages: readonly string[]): boolean | null {
+  const read = [...languages, 'en'].map((language) => ({
+    table: phrasesFor(language),
+    folded: foldFor(text, language),
+  }));
+  if (read.some(({ table, folded }) => table.YES.includes(folded))) return true;
+  if (
+    read.some(({ table, folded }) => table.NO.includes(folded) || table.CANCEL.includes(folded))
+  ) {
     return false;
   }
   return null;
@@ -65,6 +69,8 @@ export interface CommandServiceOptions {
   /** Values from Your details that no model may see. */
   known: () => KnownValue[];
   language: () => UiLanguage;
+  /** "Language you speak" in Settings → Voice, when chosen (not "Same as Alex's language"). */
+  spokenLanguage?: () => LanguageCode | null;
   executor: Pick<CommandExecutor, 'execute' | 'forget'>;
   /** Null without the saved data: the history then lives only until Alex closes. */
   log: Pick<CommandLogService, 'add'> | null;
@@ -170,7 +176,11 @@ export class CommandService {
     // A bare yes or no answers the command Alex read back, if one waits.
     const waiting = this.waiting();
     if (waiting) {
-      const confirm = confirmation(text, this.options.language());
+      const heardIn = this.options.spokenLanguage?.() ?? null;
+      const confirm = confirmation(text, [
+        heardIn ?? this.options.language(),
+        this.options.language(),
+      ]);
       if (confirm !== null) {
         if (spoken) waiting.answeredAloud = true;
         await this.confirm(waiting.entry.runId, confirm);
@@ -216,6 +226,7 @@ export class CommandService {
         inputKind: spoken ? 'voice' : 'typed',
         sttEngine: spoken?.engine ?? null,
         language: this.options.language(),
+        spokenLanguage: this.options.spokenLanguage?.() ?? null,
         applicationId: screen.applicationId,
         context,
         known,

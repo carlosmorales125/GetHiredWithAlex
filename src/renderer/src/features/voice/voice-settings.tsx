@@ -2,7 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { createFormatters } from '@shared/format';
-import { intlLocale, LANGUAGES, PSEUDO_RTL, type LanguageCode } from '@shared/languages';
+import { intlLocale, LANGUAGES, type LanguageCode } from '@shared/languages';
 import { isAccelerator, VOICE_IDLE_TIMEOUTS, type Settings } from '@shared/settings';
 import type { SpeechModel, SpeechPrice } from '@shared/speech-models';
 import { DEFAULT_VOICE, voiceLabel } from '@shared/voice-defaults';
@@ -17,15 +17,9 @@ import { useVoiceMode } from './use-voice-mode';
 import { useVoiceShortcut } from './voice-mode-button';
 import { VoiceModelsList } from './voice-models-list';
 import { hearsInCloud, VoiceNotice } from './voice-notice';
-import { VoiceQualityNote } from './voice-quality-note';
+import { useVoiceLanguage, useVoiceQualityNote, VoiceQualityNote } from './voice-quality-note';
 
 const save = (patch: Partial<Settings>) => window.api.settings.set(patch);
-
-/** The language Alex speaks and, on `auto`, hears: the interface's (English for the test locale). */
-function useVoiceLanguage(): LanguageCode {
-  const { language } = useAppearance();
-  return language === PSEUDO_RTL ? 'en' : language;
-}
 
 function Subheading({ children }: { children: string }) {
   return <h3 className="mt-8 text-xl font-bold">{children}</h3>;
@@ -387,6 +381,8 @@ function SttSettings() {
   const { t } = useTranslation('voice');
   const { settings } = useAppearance();
   const [asking, setAsking] = useState(false);
+  const noteId = useId();
+  const note = useVoiceQualityNote();
   return (
     <>
       <Choice
@@ -430,8 +426,9 @@ function SttSettings() {
           ...LANGUAGES.map(({ code, name }) => ({ value: code, label: name, lang: code })),
         ]}
         onChange={(value) => save({ stt_language: value as Settings['stt_language'] })}
+        describedBy={note ? noteId : undefined}
       />
-      <VoiceQualityNote className="mt-2" />
+      <VoiceQualityNote id={noteId} className="mt-2" />
     </>
   );
 }

@@ -216,6 +216,11 @@ export const graphContracts = {
       sttEngine: z.enum(['local', 'openrouter']).nullable().default(null),
       /** The app's language, for the phrases Alex knows without a model. */
       language: z.enum([...LANGUAGE_CODES, PSEUDO_RTL]),
+      /**
+       * The language chosen as "Language you speak" (Settings → Voice), when it isn't the app's:
+       * its phrases are read first, as Alex listens in it.
+       */
+      spokenLanguage: z.enum(LANGUAGE_CODES).nullable().default(null),
       applicationId: z.uuid().nullable(),
       context: commandContextSchema,
       /** Values from Your details that no model may see. */

@@ -6,6 +6,13 @@ export const FEED_BATCH = 1_600;
 
 export type FeedInput = string | Float32Array | readonly number[];
 
+let feeds = 0;
+/**
+ * True while a feed runs. The microphone's own frames are dropped meanwhile (test builds only), so
+ * the worker hears the fed clip whole, never cut up with the stand-in device's batches.
+ */
+export const feeding = (): boolean => feeds > 0;
+
 interface FeedDeps {
   /** The same path the microphone's frames take. */
   send: (samples: Float32Array<ArrayBuffer>) => void;
@@ -43,11 +50,16 @@ export async function feedAudio(input: FeedInput, deps: FeedDeps): Promise<numbe
         ? input
         : Float32Array.from(input);
   let batches = 0;
-  for (let start = 0; start < samples.length; start += FEED_BATCH) {
-    if (batches > 0) await deps.wait((FEED_BATCH / SAMPLE_RATE) * 1_000);
-    // A copy of its own, as each worklet batch is.
-    deps.send(samples.slice(start, start + FEED_BATCH));
-    batches += 1;
+  feeds += 1;
+  try {
+    for (let start = 0; start < samples.length; start += FEED_BATCH) {
+      if (batches > 0) await deps.wait((FEED_BATCH / SAMPLE_RATE) * 1_000);
+      // A copy of its own, as each worklet batch is.
+      deps.send(samples.slice(start, start + FEED_BATCH));
+      batches += 1;
+    }
+  } finally {
+    feeds -= 1;
   }
   return batches;
 }

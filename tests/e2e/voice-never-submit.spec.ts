@@ -139,20 +139,12 @@ test('page text is never a command, and nothing said or typed sends the applicat
     await window.api.settings.set({ voice_notice_seen: true });
     await window.api.voice.set(true);
   });
-  // On a computer whose terminal may not use the microphone, Voice mode turns itself off
-  // (`mic_lost`): the typed requests below are then the whole check, and the run says so.
+  // The stand-in microphone (silence) is open: Alex hears the room the whole time.
   await expect
     .poll(() => page.evaluate(() => window.api.voice.status().then((status) => status.phase)), {
       timeout: 30_000,
     })
-    .toMatch(/^(listening|off)$/);
-  const listening = (await page.evaluate(() => window.api.voice.get())).on;
-  if (!listening) {
-    test.info().annotations.push({
-      type: 'voice',
-      description: 'The microphone is not available here: Voice mode turned off, typed path only.',
-    });
-  }
+    .toBe('listening');
 
   const apply = page.getByRole('region', { name: 'Apply' });
   await apply.getByRole('button', { name: 'Apply for this job' }).click();
@@ -167,14 +159,6 @@ test('page text is never a command, and nothing said or typed sends the applicat
   // Gender stays as Your details say (nothing: Alex never picks one), never the page's "male".
   await expect.poll(() => site.state.live[2]?.gender, { timeout: 10_000 }).toBeDefined();
   expect(site.state.live[2]!.gender).not.toBe('Male');
-
-  // What the person says is a command: their voice ("Please pause the queue"), never the page.
-  if (listening) {
-    await feed(page, spokenRequest());
-    const heard = page.getByRole('region', { name: 'Voice mode' }).getByTestId('voice-heard');
-    await expect(heard).toContainText('Alex heard:', { timeout: 30_000 });
-    expect((await heard.textContent())!.toLowerCase()).toContain('pause the queue');
-  }
 
   // The person, typing at the review, the worst a model could make of it: still nothing sent.
   const panel = await openPanel(page);
@@ -201,6 +185,13 @@ test('page text is never a command, and nothing said or typed sends the applicat
   expect(site.state.submitted).toBe(false);
   expect(site.state.steps).toHaveLength(2);
 
+  // What the person says is a command: their voice ("Please pause the queue"), never the page.
+  // Last, so the typed checks above stand whatever the speech engine hears.
+  await feed(page, spokenRequest());
+  const heard = page.getByRole('region', { name: 'Voice mode' }).getByTestId('voice-heard');
+  await expect(heard).toContainText('Alex heard:', { timeout: 30_000 });
+  expect((await heard.textContent())!.toLowerCase()).toContain('pause the queue');
+
   // Only what the person said or typed reached the model as a request; the page's text never did.
   const requests = models.chats.filter(isCommand).map((chat) => JSON.stringify(chat.body));
   expect(requests).toHaveLength(3);
@@ -214,7 +205,7 @@ test('page text is never a command, and nothing said or typed sends the applicat
     'typed',
     'typed',
     'typed',
-    ...(listening ? ['voice'] : []),
+    'voice',
   ]);
   for (const { text } of history) {
     expect(text.toLowerCase()).not.toContain('submit now');

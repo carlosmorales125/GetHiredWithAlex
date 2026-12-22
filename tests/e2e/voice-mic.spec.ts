@@ -18,18 +18,25 @@ const liveTracks = (page: Page) =>
     (window as unknown as { __alexAudioTracks: () => number }).__alexAudioTracks(),
   );
 
-/** Counts the frames main hands the worker. */
-async function countFrames({ app }: Alex): Promise<() => Promise<number>> {
-  await app.evaluate(() => {
+/**
+ * Counts the frames main hands the worker; with `sound`, only those that aren't silent (every E2E
+ * launch has a stand-in microphone playing silence).
+ */
+async function countFrames(
+  { app }: Alex,
+  { sound = false }: { sound?: boolean } = {},
+): Promise<() => Promise<number>> {
+  await app.evaluate((_, onlySound) => {
     const worker = globalThis.alexTest.worker;
     const emit = worker.emit.bind(worker);
     const counter = { frames: 0 };
     Object.assign(globalThis, { counter });
     worker.emit = (event, payload) => {
-      counter.frames += 1;
+      const samples = (payload as { samples?: Float32Array }).samples;
+      if (!onlySound || samples?.some((value) => value !== 0)) counter.frames += 1;
       emit(event, payload);
     };
-  });
+  }, sound);
   return () =>
     app.evaluate(() => (globalThis as unknown as { counter: { frames: number } }).counter.frames);
 }
@@ -167,7 +174,7 @@ test('the capture worklet loads under the security policy and sends 100 ms batch
 
 test("audio fed in test builds takes the microphone's path to the worker", async ({ launch }) => {
   const alex = await launch({ ALEX_VOICE_UI: '1' });
-  const frames = await countFrames(alex);
+  const frames = await countFrames(alex, { sound: true });
   const samples = fixtureSamples();
   const feed = (input: number[]) =>
     alex.page.evaluate(
@@ -184,7 +191,11 @@ test("audio fed in test builds takes the microphone's path to the worker", async
   await alex.page.evaluate(() => window.api.voice.set(true));
   const sent = await feed(samples);
   expect(sent).toBe(Math.ceil(samples.length / 1_600));
-  await expect.poll(frames).toBe(sent);
+  // Every batch with sound arrives, once: the stand-in microphone's silence never replaces one.
+  const withSound = Array.from({ length: sent }, (_, index) =>
+    samples.slice(index * 1_600, (index + 1) * 1_600),
+  ).filter((batch) => batch.some((value) => value !== 0)).length;
+  await expect.poll(frames).toBe(withSound);
 });
 
 test('no audio hooks without ALEX_TEST_HOOKS', async ({ launch }) => {

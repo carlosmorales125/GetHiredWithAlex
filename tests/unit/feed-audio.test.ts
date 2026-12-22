@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { FEED_BATCH, feedAudio } from '../../src/renderer/src/features/voice/feed-audio';
+import { FEED_BATCH, feedAudio, feeding } from '../../src/renderer/src/features/voice/feed-audio';
 
 const deps = () => ({
   send: vi.fn(),
@@ -26,5 +26,20 @@ describe('feedAudio', () => {
     expect(fake.send.mock.calls[0]![0]).toBeInstanceOf(Float32Array);
     expect(await feedAudio('app://alex/test.wav', fake)).toBe(3);
     expect(fake.decode).toHaveBeenCalledWith('app://alex/test.wav');
+  });
+
+  it('says it is feeding only while a feed runs, also after a failed send', async () => {
+    const fake = deps();
+    const seen: boolean[] = [];
+    fake.send.mockImplementation(() => void seen.push(feeding()));
+    expect(feeding()).toBe(false);
+    await feedAudio(new Float32Array(3_200), fake);
+    expect(seen).toEqual([true, true]);
+    expect(feeding()).toBe(false);
+    fake.send.mockImplementation(() => {
+      throw new Error('gone');
+    });
+    await expect(feedAudio([0.1], fake)).rejects.toThrow('gone');
+    expect(feeding()).toBe(false);
   });
 });

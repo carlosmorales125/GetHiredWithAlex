@@ -41,6 +41,12 @@ const launchArguments = (userData: string) => [
   `--user-data-dir=${userData}`,
   // Keeps tests away from the developer's real keychain.
   '--use-mock-keychain',
+  // A stand-in microphone that plays silence, so the room is never heard and every machine (and
+  // CI) runs the real capture path the same way; audio a test means to say goes through
+  // `__alexFeedAudio`. A test may pass its own file, which wins (the later switch counts). Not
+  // `--use-fake-ui-for-media-stream`: Alex's own permission handlers must still decide.
+  '--use-fake-device-for-media-stream',
+  `--use-file-for-fake-audio-capture=${join(root, 'tests/fixtures/voice/silence.wav')}`,
 ];
 
 function environment(extra: Record<string, string> = {}): Record<string, string> {

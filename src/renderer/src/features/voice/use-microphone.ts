@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { useAppearance } from '@/lib/appearance';
 import workletUrl from './capture.worklet.ts?worker&url';
+import { feeding } from './feed-audio';
 import {
   defaultMicrophoneDeps,
   deviceGone,
@@ -39,7 +40,11 @@ export function useMicrophone(): void {
       openMicrophone(
         {
           deviceId: device,
-          onFrames: (samples) => window.api.voice.sendFrames(samples),
+          onFrames: (samples) => {
+            // A test feeding audio stands in for the microphone until it ends.
+            if (window.api.testHooks && feeding()) return;
+            window.api.voice.sendFrames(samples);
+          },
           onLevel: (level) => levelListeners.forEach((listener) => listener(level)),
           onLost: () => report('lost'),
         },

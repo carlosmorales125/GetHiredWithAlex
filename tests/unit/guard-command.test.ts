@@ -697,6 +697,53 @@ describe('browser commands', () => {
     expect(run({ name: 'skip_field', args: { field: { label: 'gender' } } }).kind).toBe('run');
   });
 
+  it('reads what was said as whole words: "female" never holds "male"', () => {
+    const refused = { result: 'refused', reply: { key: 'reply.refuse.eeo' } };
+    const sex = field({
+      label: 'Sex',
+      kind: 'radio',
+      key: 'gender',
+      sensitive: true,
+      options: ['Male', 'Female'],
+    });
+    const form = {
+      ...filling,
+      form: { applicationId: APP, language: 'en' as const, fields: [sex] },
+    };
+    expect(run(fill('sex', 'Female'), form, 'put female for gender').kind).toBe('run');
+    expect(run(fill('sex', 'Male'), form, 'put female for gender')).toMatchObject(refused);
+    // Two choices named: Alex picks neither.
+    for (const value of ['Male', 'Female']) {
+      expect(run(fill('sex', value), form, 'male or female, whichever')).toMatchObject(refused);
+    }
+    // Nothing to check the value against: nothing is filled.
+    expect(run(fill('sex', 'Female'), form)).toMatchObject(refused);
+    expect(run(fill('phone', '555 0100'))).toMatchObject({
+      result: 'refused',
+      reply: { key: 'reply.refuse.not_allowed' },
+    });
+    // A value inside another word is not what was said.
+    expect(run(fill('phone', '555'), filling, 'use 5550100')).toMatchObject({
+      result: 'clarified',
+      reply: { key: 'reply.clarify.value' },
+    });
+    expect(
+      run(fill('phone', '{{dictated.1}}'), filling, 'use {{dictated.1}} for the phone').kind,
+    ).toBe('run');
+  });
+
+  it('never fills a password', () => {
+    const password = field({ label: 'Password', kind: 'password' });
+    const form = {
+      ...filling,
+      form: { applicationId: APP, language: 'en' as const, fields: [password] },
+    };
+    expect(run(fill('password', 'hunter2'), form, 'put hunter2 in the password')).toMatchObject({
+      result: 'refused',
+      reply: { key: 'reply.refuse.not_allowed' },
+    });
+  });
+
   it('never fills an ID number', () => {
     expect(run(fill('passport', 'X1234567'), filling, 'passport X1234567')).toMatchObject({
       result: 'refused',

@@ -9,8 +9,10 @@ import { FONT_SCALE } from './settings';
  *
  * There is no command to send in an application, and there never will be: a request to do that
  * becomes `refuse` with the reason `submit`. Nor is there one to delete data, change a key, a
- * password, a budget or a guard setting, or to answer anything about equal opportunity. Those
- * stay clicks in the interface. `where_is_submit` only brings the button into view.
+ * password, a budget or a guard setting. Those stay clicks in the interface. An equal-opportunity
+ * question on a form is filled only by `fill_field` or `change_answer` with the person's own
+ * words, exactly one of its own choices (the guard checks); Alex never picks or suggests one.
+ * `where_is_submit` only brings the button into view.
  */
 
 const text = (max: number) => z.string().trim().min(1).max(max);

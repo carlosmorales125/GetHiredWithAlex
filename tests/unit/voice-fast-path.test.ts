@@ -145,7 +145,13 @@ describe('fastPath', () => {
       });
       expect(name("where's the submit button")).toBe('where_is_submit');
       // Anything more than the question is still a request to send.
-      for (const t of ['where is the submit button click it', 'submit button', 'press submit']) {
+      for (const t of [
+        'where is the submit button click it',
+        'submit button',
+        'press submit',
+        'skip the optional questions and submit',
+        'skip optional questions then send it',
+      ]) {
         expect(fastPath(t, 'en', form)).toEqual({ name: 'refuse', args: { reason: 'submit' } });
       }
     });

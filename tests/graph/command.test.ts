@@ -290,6 +290,11 @@ describe('the command graph', () => {
     ]);
     expect(screen).not.toContain('ana.lima');
     expect(screen).not.toContain('Brazil');
+    // Saved with the run only as the model saw it: no label holding a detail, no choices.
+    const saved = JSON.stringify((await run.state()).context);
+    expect(saved).not.toContain('ana.lima');
+    expect(saved).not.toContain('Brazil');
+    expect(saved).toContain('Field 2');
   });
 
   it('uses the voice model', async () => {
@@ -305,6 +310,7 @@ describe('the command graph', () => {
       { name: 'send_application', args: {} },
       { name: 'answer_pending', args: { option: 'submit' } },
       { name: 'finish', args: { what: 'application' } },
+      { name: 'skip_optional', args: { then: 'submit' } },
     ];
     for (const command of submitLike) {
       runId = randomUUID();

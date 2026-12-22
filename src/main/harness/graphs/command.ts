@@ -119,6 +119,28 @@ function choiceName(
     : `${needs === 'style' ? 'Style' : 'Resume'} ${at + 1}`;
 }
 
+/**
+ * A form as the command run keeps and shows it: a label that would show one of Your details goes
+ * by its place ("Field 2"), and only a sensitive question keeps its choices (the guard reads them
+ * there), each only when it shows none of Your details either. Page text the person never said
+ * is kept no more than that.
+ */
+function formAsSeen(
+  form: SavedContext['form'],
+  known: readonly KnownValue[],
+): SavedContext['form'] {
+  if (!form) return null;
+  const plain = (text: string) => redactInput(text, known).text === text;
+  return {
+    ...form,
+    fields: form.fields.map((field, at) => ({
+      ...field,
+      label: plain(field.label) ? field.label : `Field ${at + 1}`,
+      options: field.sensitive ? field.options.filter(plain) : [],
+    })),
+  };
+}
+
 function screenFor(context: SavedContext, known: readonly KnownValue[]): string {
   const screen = {
     screen: context.screen,
@@ -144,17 +166,15 @@ function screenFor(context: SavedContext, known: readonly KnownValue[]): string 
         }
       : null,
     applications: context.applications.map(({ company, title }) => ({ company, title })),
-    // Labels, kinds and whether each is filled: never a value, and never a label that would
-    // show one of Your details (it goes by its place instead).
-    form: context.form
-      ? context.form.fields.map(({ label, kind, required, filled }, at) => ({
-          n: at + 1,
-          label: redactInput(label, known).text === label ? label : `Field ${at + 1}`,
-          kind,
-          required,
-          filled,
-        }))
-      : null,
+    // Labels, kinds and whether each is filled: never a value or a choice (`formAsSeen`).
+    form:
+      formAsSeen(context.form, known)?.fields.map(({ label, kind, required, filled }, at) => ({
+        n: at + 1,
+        label,
+        kind,
+        required,
+        filled,
+      })) ?? null,
   };
   // A job title can't close the block either.
   return JSON.stringify(screen).replace(/</g, '\\u003c');
@@ -198,7 +218,7 @@ export function commandMemory() {
           ...(pending.sensitive ? { sensitive: true } : {}),
         },
       };
-      return { ...rest, context: saved };
+      return { ...rest, context: { ...saved, form: formAsSeen(context.form ?? null, known) } };
     },
     request: (runId: string) => requests.get(runId) ?? null,
     hold: (runId: string, values: Record<string, string>) => void held.set(runId, values),

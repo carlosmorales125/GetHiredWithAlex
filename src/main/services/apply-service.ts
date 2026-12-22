@@ -204,9 +204,10 @@ export class ApplyService {
     return this.answer(id, { action: 'direct' });
   }
 
-  /** The browser agent read a page of the application's form. */
-  formRead(id: string, form: Omit<FormContext, 'applicationId'>): void {
-    this.forms.set(id, form);
+  /** The browser agent read a page of the application's form; null: a page off the job's site. */
+  formRead(id: string, form: Omit<FormContext, 'applicationId'> | null): void {
+    if (form) this.forms.set(id, form);
+    else this.forms.delete(id);
   }
 
   /**
@@ -276,10 +277,14 @@ export class ApplyService {
 
   /** Call this whenever a run changes. */
   runsChanged(): void {
+    const listed = new Set(this.options.runs.list().map(({ id }) => id));
+    for (const id of this.forms.keys()) if (!listed.has(id)) this.forms.delete(id);
     for (const view of this.options.runs.list()) {
-      if (view.graph !== GRAPH || view.status !== 'done') continue;
-      this.forms.delete(view.id);
-      if (!this.row(view.id)) continue;
+      if (view.graph !== GRAPH) continue;
+      // Stopped, failed or over: its page is no longer the one on screen. A run that goes on
+      // reads it again first.
+      if (view.status !== 'running' && view.status !== 'question') this.forms.delete(view.id);
+      if (view.status !== 'done' || !this.row(view.id)) continue;
       const result = graphContracts.apply.result.safeParse(view.result);
       const sent = result.success && result.data.outcome === 'submitted';
       const fills = result.success ? result.data.fills : [];

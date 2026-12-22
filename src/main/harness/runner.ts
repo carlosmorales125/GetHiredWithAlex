@@ -164,10 +164,15 @@ export class Runner {
         const form =
           name === 'apply' && finishedNode === 'snapshot_page'
             ? await this.formOf(graph, runId, update)
-            : null;
+            : undefined;
         this.options.emit({
           type: 'harness:progress',
-          payload: { runId, finishedNode, ...(page ? { page } : {}), ...(form ? { form } : {}) },
+          payload: {
+            runId,
+            finishedNode,
+            ...(page ? { page } : {}),
+            ...(form !== undefined ? { form } : {}),
+          },
         });
       }
     }
@@ -180,14 +185,20 @@ export class Runner {
     return { type: 'harness:done', payload: { runId, result } };
   }
 
-  /** The form a `snapshot_page` step read, on the job's own site; null for any other page. */
+  /**
+   * The form a `snapshot_page` step read, on the job's own site; null for any other page (so main
+   * forgets the last one), undefined when the step read no page (it opens the page again).
+   */
   private async formOf(
     graph: { getState: (config: ReturnType<typeof configFor>) => Promise<{ values: unknown }> },
     runId: string,
     update: unknown,
-  ): Promise<{ language: FillSetup['language']; fields: ReturnType<typeof contextFields> } | null> {
+  ): Promise<
+    { language: FillSetup['language']; fields: ReturnType<typeof contextFields> } | null | undefined
+  > {
     const read = (update ?? {}) as { page?: { fields?: PageField[] }; pageUrl?: string | null };
-    if (!read.page?.fields || typeof read.pageUrl !== 'string') return null;
+    if (!read.page?.fields) return undefined;
+    if (typeof read.pageUrl !== 'string') return null;
     const state = await graph.getState(configFor(runId));
     const fill = (state.values as { fill?: FillSetup | null }).fill ?? null;
     if (!fill) return null;

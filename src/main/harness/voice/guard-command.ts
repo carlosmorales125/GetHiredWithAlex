@@ -226,20 +226,36 @@ function guardDocuments(command: Command, context: CommandContext): GuardResult 
   return { kind: 'run', command };
 }
 
-/** Whether the person's own words hold the value, as `guardFieldValue` reads them. */
-const said = (value: string, request: string | undefined) => {
-  if (request === undefined) return true;
-  const own = fold(value.replace(/[.!?]+$/, ''));
-  return own !== '' && fold(request).includes(own);
-};
+/**
+ * Words as compared with what the person said: case, accents and punctuation aside. A
+ * placeholder (`{{dictated.1}}`) stays one word, so its number is never a word of its own.
+ */
+const tokens = (text: string): string[] =>
+  (
+    fold(text)
+      .normalize('NFD')
+      .replace(/\p{M}/gu, '')
+      .match(/\{\{[^{}]+\}\}|[\p{L}\p{N}]+/gu) ?? []
+  ).filter(Boolean);
 
-/** A choice as compared with what the person said: case, accents and spacing aside. */
-const foldChoice = (text: string) =>
-  fold(text)
-    .normalize('NFD')
-    .replace(/\p{M}/gu, '')
-    .replace(/[.!?]+$/, '')
-    .trim();
+/** Whether `part`'s words come one after another, whole, in `whole`'s. */
+function holdsRun(whole: readonly string[], part: readonly string[]): boolean {
+  if (part.length === 0 || part.length > whole.length) return false;
+  for (let at = 0; at + part.length <= whole.length; at++) {
+    if (part.every((word, i) => whole[at + i] === word)) return true;
+  }
+  return false;
+}
+
+/**
+ * Whether the person said the value, as whole words in a row ("female" never holds "male"). With
+ * no request to check it against, no.
+ */
+const said = (value: string, request: string | undefined): boolean =>
+  request !== undefined && holdsRun(tokens(request), tokens(value));
+
+/** A choice as compared with a value: the same words in the same order. */
+const sameWords = (a: string, b: string) => tokens(a).join(' ') === tokens(b).join(' ');
 
 /**
  * Commands on the form the browser agent is filling. Only for that application's form: with no
@@ -276,7 +292,8 @@ function guardBrowser(command: Command, context: CommandContext, request: string
     reply: reply(key),
     result: 'refused',
   });
-  if (field.idNumber) return refused('reply.refuse.not_allowed');
+  // Alex never types an ID number or a password.
+  if (field.idNumber || field.kind === 'password') return refused('reply.refuse.not_allowed');
   const { value } = command.args;
   if (value === undefined) {
     // Never from Your details: a sensitive answer is the person's own choice on the page, and
@@ -286,11 +303,16 @@ function guardBrowser(command: Command, context: CommandContext, request: string
     return { kind: 'run', command } as const;
   }
   if (field.sensitive) {
-    const wanted = foldChoice(value);
-    const exact = field.options.some((option) => foldChoice(option) === wanted);
-    if (!exact || !said(value, request)) return refused('reply.refuse.eeo');
+    // One of its own choices, word for word, and the only one the person named: "male or
+    // female, whichever" names two, so Alex picks neither.
+    const heard = request === undefined ? [] : tokens(request);
+    const named = field.options.filter((option) => holdsRun(heard, tokens(option)));
+    const [only] = named;
+    if (named.length !== 1 || !only || !sameWords(only, value)) return refused('reply.refuse.eeo');
     return { kind: 'run', command } as const;
   }
+  // Without the request to check the value against, nothing is filled.
+  if (request === undefined) return refused('reply.refuse.not_allowed');
   if (!said(value, request)) return clarified(reply('reply.clarify.value'));
   return { kind: 'run', command } as const;
 }

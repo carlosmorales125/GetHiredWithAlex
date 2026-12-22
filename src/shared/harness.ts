@@ -286,9 +286,10 @@ export const harnessEvents = {
     page: pageSchema.optional(),
     /**
      * The form the browser agent just read, for requests about it: labels, kinds, choices and
-     * whether each field is filled, never a value.
+     * whether each field is filled, never a value. Null: the page read isn't the job's form (a
+     * sign-in page on another site), so no fields are known.
      */
-    form: formContextSchema.omit({ applicationId: true }).optional(),
+    form: formContextSchema.omit({ applicationId: true }).nullable().optional(),
   }),
   'harness:interrupt': z.object({ runId: runIdSchema, question: z.unknown() }),
   'harness:done': z.object({ runId: runIdSchema, result: z.unknown() }),

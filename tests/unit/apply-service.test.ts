@@ -233,6 +233,41 @@ describe('ApplyService', () => {
     expect(service.form(null)).toBeNull();
   });
 
+  it("forgets a form's fields off the job's site and once the run stops", async () => {
+    const id = addApplication();
+    const fields = [
+      {
+        id: 'e1',
+        label: 'Phone',
+        kind: 'tel' as const,
+        required: true,
+        options: [],
+        filled: false,
+        key: 'phone',
+        sensitive: false,
+        idNumber: false,
+        payNow: false,
+      },
+    ];
+    const read = (form: { language: 'en'; fields: typeof fields } | null) =>
+      says({
+        type: 'harness:progress',
+        payload: { runId: id, finishedNode: 'snapshot_page', form },
+      });
+    await service.start(id);
+    read({ language: 'en', fields });
+    expect(service.form(id)).not.toBeNull();
+    // A sign-in page on another site: its fields aren't the form's.
+    read(null);
+    says({ type: 'harness:interrupt', payload: { runId: id, question: { kind: 'takeover' } } });
+    expect(service.form(id)).toBeNull();
+    read({ language: 'en', fields });
+    says({ type: 'harness:cancelled', payload: { runId: id } });
+    // Going on, the run reads the page again before anything is known of it.
+    says({ type: 'harness:progress', payload: { runId: id, finishedNode: 'open_page' } });
+    expect(service.form(id)).toBeNull();
+  });
+
   it('filling together: puts directives in the mailbox, then goes on with a bare answer', async () => {
     const id = addApplication();
     await service.start(id);

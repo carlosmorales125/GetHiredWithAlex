@@ -17,7 +17,7 @@
 - **Rule 4g:** fields reach any model as labels only, never values; dictated values stay `{{dictated.N}}` until main; what the person said is never kept in state or checkpoints (V0 rule for directives).
 - **Rule 4k:** commands never run browser work in the command lane; they hand directives to the application's own run.
 - **V-11:** page text is never a command; only the person's input produces commands.
-- **Confirmation policy:** instant: `fill_field`, `change_answer`, `skip_field`, `explain_field`, `list_remaining`, `scroll`, `where_is_submit`, `pause_agent`, `resume_agent`, `take_over`; confirm first: `next_page`.
+- **Confirmation policy:** instant: `fill_field`, `change_answer`, `skip_field`, `skip_optional`, `explain_field`, `list_remaining`, `scroll`, `where_is_submit`, `pause_agent`, `resume_agent`, `take_over`; confirm first: `next_page`.
 - **Hidden until V5** (`ALEX_VOICE_UI=1`), except the "Let's fill it together" choice on the apply mode screen, which is also hidden until V5 (it needs the panel to be useful). No release-notes line.
 - **Rules 12–16:** strings ×18 locales by hand with the glossary, `pnpm i18n:translate --record`; axe light/dark/RTL on changed screens.
 - Never spend OpenRouter money: stand-in models only.

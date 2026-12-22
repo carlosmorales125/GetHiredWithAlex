@@ -80,6 +80,7 @@ export const EXECUTOR_REPLY_KEYS = [
   'reply.changesShown',
   'reply.noChanges',
   'reply.exported',
+  'reply.exportFailed',
   'reply.notYetApproved',
   'reply.approved',
   'reply.working',
@@ -100,6 +101,27 @@ const ended = (
   key: ExecutorReplyKey,
   params: Reply['params'] = {},
 ): ExecResult => ({ result, reply: reply(key, params) });
+
+/** Statuses whose documents were approved, so their files can be written again. */
+const APPROVED: ReadonlySet<ApplicationStatus> = new Set([
+  'documents_ready',
+  'submitted',
+  'interviewing',
+  'offer',
+  'rejected',
+]);
+
+/**
+ * A wish without placeholders (`{{…}}`) and the spaces they leave. Empty when no word is left.
+ */
+function wishWithout(wish: string | undefined): string {
+  const left = (wish ?? '')
+    .replace(/\{\{[^{}]*\}\}/g, ' ')
+    .replace(/\s+([,.;:!?])/g, '$1')
+    .replace(/\s{2,}/g, ' ')
+    .trim();
+  return /[\p{L}\p{N}]/u.test(left) ? left : '';
+}
 
 /** The most results kept for a run asking again. Runs end long before this many follow. */
 const MAX_KEPT = 100;
@@ -150,12 +172,15 @@ export interface CommandExecutorOptions {
       get(applicationId: string): LastEditedDocument | null;
       set(applicationId: string, kind: DocumentKind, section: DocumentPart | null): void;
     };
-    /** Waits (a short while at most) until the review has saved what the person typed. */
-    flush: (applicationId: string) => Promise<void>;
+    /**
+     * Waits (2 s at most) until the review has saved what the person typed. False when it didn't
+     * answer in time: nothing goes on from documents that may lack the typing.
+     */
+    flush: (applicationId: string) => Promise<boolean>;
     /** Asks the review to bring "Alex changed" into view. */
     showChanges: (applicationId: string) => void;
-    /** Writes the approved documents' files again. */
-    exportFiles: (applicationId: string) => Promise<void>;
+    /** Writes the approved documents' files again. True when they were written. */
+    exportFiles: (applicationId: string) => Promise<boolean>;
   };
   /** A text in the `voice` namespace, in the app's language: the wishes Alex writes with. */
   words: (key: string) => string;
@@ -258,10 +283,10 @@ export class CommandExecutor {
         return ended('clarified', 'reply.clarify.other');
       case 'move_item':
       case 'remove_item':
-        return this.moveOrRemove(command, context, request);
+        return this.afterFlush(context, () => this.moveOrRemove(command, context, request));
       case 'undo':
       case 'redo':
-        return this.undoOrRedo(command, context);
+        return this.afterFlush(context, () => this.undoOrRedo(command, context));
       case 'show_changes':
         return this.showChanges(context);
       case 'export_documents':
@@ -291,6 +316,18 @@ export class CommandExecutor {
       case 'save_to_answer_bank':
         return ended('not_yet', 'reply.notYet');
     }
+  }
+
+  /**
+   * Runs once the review has saved what the person typed, so a change by request never lands on
+   * documents that lack it (the review takes the new version in). Not at all if it couldn't save.
+   */
+  private async afterFlush(context: CommandContext, act: () => ExecResult): Promise<ExecResult> {
+    const { applicationId } = context;
+    if (applicationId !== null && !(await this.options.documents.flush(applicationId))) {
+      return ended('failed', 'reply.edit.busy');
+    }
+    return act();
   }
 
   /** The newest version of each document, as last saved. */
@@ -422,9 +459,12 @@ export class CommandExecutor {
     const { applicationId } = context;
     const application = applicationId ? this.options.application(applicationId) : null;
     if (!applicationId || !application) return ended('clarified', 'reply.clarify.application');
-    if (application.status !== 'documents_ready') return ended('failed', 'reply.notYetApproved');
-    await this.options.documents.exportFiles(applicationId);
-    return ended('done', 'reply.exported');
+    // While applying, the browser agent may be uploading the files.
+    if (application.status === 'applying') return ended('failed', 'reply.edit.busy');
+    if (!APPROVED.has(application.status)) return ended('failed', 'reply.notYetApproved');
+    return (await this.options.documents.exportFiles(applicationId))
+      ? ended('done', 'reply.exported')
+      : ended('failed', 'reply.exportFailed');
   }
 
   /**
@@ -496,14 +536,16 @@ export class CommandExecutor {
         if (!resolved.ok) return { result: 'clarified', reply: resolved.reply };
         const section = REWRITTEN_SECTIONS.find((one) => one === resolved.section);
         optionId = resolved.kind === 'resume' ? 'rewrite_resume' : 'rewrite_letter';
-        // The wish as the request had it (redacted), or a plain one.
-        value = command.args.wish ?? words('wish.again');
+        // The wish as the request had it, without what was hidden from the model (its
+        // placeholders would end up in the document as they are), or a plain one.
+        value = wishWithout(command.args.wish) || words('wish.again');
         details = resolved.kind === 'resume' && section ? { section } : {};
         changed = { kind: resolved.kind, section: resolved.section };
         break;
       }
     }
-    await documents.flush(applicationId);
+    // The documents as the person left them, or nothing at all.
+    if (!(await documents.flush(applicationId))) return ended('failed', 'reply.edit.busy');
     const outcome = await this.options.interrupts.answer(
       applicationId,
       pending.key,

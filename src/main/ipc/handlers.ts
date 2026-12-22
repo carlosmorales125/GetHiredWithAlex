@@ -314,7 +314,9 @@ export function registerHandlers(
     services.system.showInFolder(path);
     return true;
   });
-  handle('applications:exportFiles', (id) => applications.exportFiles(id));
+  handle('applications:exportFiles', async (id) => {
+    await applications.exportFiles(id);
+  });
   handle('applications:edit', (id) => applications.edit(id));
   handle('applications:saveDocuments', ({ id, ...documents }) =>
     applications.saveDocuments(id, documents),

@@ -173,7 +173,8 @@
     "notYetApproved": "Aprove primeiro os seus documentos. Depois, o Alex guarda-os como ficheiros.",
     "approved": "Aprovados. O Alex está a guardar o currículo e a carta de apresentação como ficheiros.",
     "working": "A tratar disso. O novo texto aparece na revisão quando estiver pronto.",
-    "onlyAtReview": "O Alex só pode fazer isso enquanto revê os seus documentos."
+    "onlyAtReview": "O Alex só pode fazer isso enquanto revê os seus documentos.",
+    "exportFailed": "Alex não conseguiu guardar os ficheiros. Verifique se o disco não está cheio e tente novamente."
   },
   "placeholder": {
     "dictated": "(o que escreveu)",

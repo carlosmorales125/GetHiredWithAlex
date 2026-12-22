@@ -173,7 +173,8 @@
     "notYetApproved": "Approve your documents first. Alex saves them as files then.",
     "approved": "Approved. Alex is saving your resume and cover letter as files.",
     "working": "Working on it. The new text shows on the review when it's ready.",
-    "onlyAtReview": "Alex can do that only while you check your documents."
+    "onlyAtReview": "Alex can do that only while you check your documents.",
+    "exportFailed": "Alex couldn't save the files. Check that your disk isn't full, then try again."
   },
   "placeholder": {
     "dictated": "(what you typed)",

@@ -173,7 +173,8 @@
     "notYetApproved": "Setujui dokumen Anda dulu. Setelah itu Alex menyimpannya sebagai file.",
     "approved": "Disetujui. Alex sedang menyimpan CV dan surat lamaran Anda sebagai file.",
     "working": "Sedang dikerjakan. Teks baru muncul di halaman tinjauan begitu siap.",
-    "onlyAtReview": "Alex hanya bisa melakukannya saat Anda memeriksa dokumen."
+    "onlyAtReview": "Alex hanya bisa melakukannya saat Anda memeriksa dokumen.",
+    "exportFailed": "Alex tidak dapat menyimpan berkas. Pastikan disk Anda tidak penuh, lalu coba lagi."
   },
   "placeholder": {
     "dictated": "(yang Anda ketik)",

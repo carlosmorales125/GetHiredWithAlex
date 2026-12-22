@@ -173,7 +173,8 @@
     "notYetApproved": "Geben Sie Ihre Dokumente zuerst frei. Alex speichert sie dann als Dateien.",
     "approved": "Freigegeben. Alex speichert Lebenslauf und Anschreiben als Dateien.",
     "working": "Wird erledigt. Der neue Text erscheint in der Prüfung, sobald er fertig ist.",
-    "onlyAtReview": "Das kann Alex nur, während Sie Ihre Dokumente prüfen."
+    "onlyAtReview": "Das kann Alex nur, während Sie Ihre Dokumente prüfen.",
+    "exportFailed": "Alex konnte die Dateien nicht speichern. Prüfen Sie, ob noch genug Speicherplatz frei ist, und versuchen Sie es dann erneut."
   },
   "placeholder": {
     "dictated": "(was Sie eingegeben haben)",

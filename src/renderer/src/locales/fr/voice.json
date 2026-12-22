@@ -81,7 +81,7 @@
   },
   "readBack": {
     "approve": "Approuver votre CV et votre lettre de motivation ? Alex les enregistre ensuite en fichiers.",
-    "switchLetterStyle": "Alex doit-il réécrire la lettre de motivation dans le style « {style} » ? Votre CV reste tel quel.",
+    "switchLetterStyle": "Faut-il qu’Alex réécrive la lettre de motivation dans le style « {style} » ? Votre CV reste tel quel.",
     "option": "{kind} : {option}. Je continue ?",
     "value": "Répondre à la question du formulaire avec : {value}. Je continue ?"
   },
@@ -173,7 +173,8 @@
     "notYetApproved": "Approuvez d’abord vos documents. Alex les enregistre ensuite en fichiers.",
     "approved": "Approuvés. Alex enregistre votre CV et votre lettre de motivation en fichiers.",
     "working": "C’est en cours. Le nouveau texte s’affiche dans la relecture dès qu’il est prêt.",
-    "onlyAtReview": "Alex ne peut faire cela que pendant que vous relisez vos documents."
+    "onlyAtReview": "Alex ne peut faire cela que pendant que vous relisez vos documents.",
+    "exportFailed": "Alex n’a pas pu enregistrer les fichiers. Vérifiez que votre disque n’est pas plein, puis réessayez."
   },
   "placeholder": {
     "dictated": "(ce que vous avez saisi)",

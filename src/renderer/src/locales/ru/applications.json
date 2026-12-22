@@ -172,8 +172,8 @@
     "edits": {
       "heading": "Изменения, внесённые Alex: {parts}",
       "where": "{section}: {entry}",
-      "lines": "{count, plural, one {# пункт} few {# пункта} many {# пунктов} other {# пункта}} в разделе {entry}",
-      "keywords": "{count, plural, one {# навык} few {# навыка} many {# навыков} other {# навыка}} в разделе {entry}",
+      "lines": "{entry}: {count, plural, one {# пункт} few {# пункта} many {# пунктов} other {# пункта}}",
+      "keywords": "{entry}: {count, plural, one {# навык} few {# навыка} many {# навыков} other {# навыка}}",
       "paragraphs": "{count, plural, one {# абзац} few {# абзаца} many {# абзацев} other {# абзаца}}",
       "before": "Было:",
       "after": "Стало:",

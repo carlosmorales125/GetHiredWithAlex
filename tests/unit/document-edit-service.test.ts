@@ -400,6 +400,40 @@ describe('undo and redo', () => {
     expect(service.undo(id, 'resume')).toEqual({ ok: false, reason: 'nothing' });
   });
 
+  it('has nothing to redo once approved, though an edit was undone before', async () => {
+    setStatus('working');
+    const review = {
+      kind: 'review_documents',
+      round: 0,
+      resumeId: BASE_ID,
+      language: 'en',
+      resume: base.resume,
+      letter,
+      changes: [],
+      gaps: [],
+      resumeProblems: [],
+      letterProblems: [],
+    };
+    runViews = [{ id, graph: 'application', status: 'question', question: review }];
+    expect(service.edit(id, 'resume', [say('Nurse who works nights.')], 'c').ok).toBe(true);
+    expect(service.undo(id, 'resume').ok).toBe(true);
+    runViews = [
+      {
+        id,
+        graph: 'application',
+        status: 'done',
+        result: { job: null, problem: null, resumeId: BASE_ID, tailored: base.resume, letter },
+      },
+    ];
+    applications.runsChanged();
+    runViews = [];
+    await vi.waitFor(() => expect(exports).toHaveLength(1));
+    expect(service.canRedo(id, 'resume')).toBe(false);
+    expect(service.redo(id, 'resume')).toEqual({ ok: false, reason: 'nothing' });
+    expect(summaryOf()).toBe(base.resume.summary);
+    expect(exports).toHaveLength(1);
+  });
+
   it('tells whether there is something to undo or redo, changing nothing', () => {
     expect(service.canUndo(id, 'resume')).toBe(false);
     expect(service.canRedo(id, 'resume')).toBe(false);

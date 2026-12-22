@@ -173,7 +173,8 @@
     "notYetApproved": "Aprove seus documentos primeiro. Depois, o Alex salva os dois como arquivos.",
     "approved": "Aprovados. O Alex está salvando seu currículo e sua carta de apresentação como arquivos.",
     "working": "Mãos à obra. O novo texto aparece na revisão quando estiver pronto.",
-    "onlyAtReview": "O Alex só pode fazer isso enquanto você revisa seus documentos."
+    "onlyAtReview": "O Alex só pode fazer isso enquanto você revisa seus documentos.",
+    "exportFailed": "O Alex não conseguiu salvar os arquivos. Verifique se o disco não está cheio e tente de novo."
   },
   "placeholder": {
     "dictated": "(o que você digitou)",

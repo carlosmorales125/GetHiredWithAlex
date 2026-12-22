@@ -173,7 +173,8 @@
     "notYetApproved": "Primero aprueba tus documentos. Después, Alex los guarda como archivos.",
     "approved": "Aprobados. Alex está guardando tu currículum y tu carta de presentación como archivos.",
     "working": "Manos a la obra. El texto nuevo aparece en la revisión cuando esté listo.",
-    "onlyAtReview": "Alex solo puede hacer eso mientras revisas tus documentos."
+    "onlyAtReview": "Alex solo puede hacer eso mientras revisas tus documentos.",
+    "exportFailed": "Alex no pudo guardar los archivos. Comprueba que tu disco no esté lleno y vuelve a intentarlo."
   },
   "placeholder": {
     "dictated": "(lo que escribiste)",

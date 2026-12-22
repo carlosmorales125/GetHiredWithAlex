@@ -12,8 +12,8 @@ describe('ReviewFlush', () => {
     const sent: { id: string; applicationId: string }[] = [];
     const flush = new ReviewFlush({ send: (request) => sent.push(request) > 0 });
     let done = false;
-    const waiting = flush.request(APP).then(() => {
-      done = true;
+    const waiting = flush.request(APP).then((saved) => {
+      done = saved;
     });
     await Promise.resolve();
     expect(sent).toHaveLength(1);
@@ -27,19 +27,19 @@ describe('ReviewFlush', () => {
     expect(done).toBe(true);
   });
 
-  it('goes on after 2 seconds without an answer, and at once without a window', async () => {
+  it('gives up after 2 seconds without an answer, and goes on at once without a window', async () => {
     vi.useFakeTimers();
     const flush = new ReviewFlush({ send: () => true });
-    let done = false;
-    void flush.request(APP).then(() => {
-      done = true;
+    let outcome: boolean | null = null;
+    void flush.request(APP).then((saved) => {
+      outcome = saved;
     });
     await vi.advanceTimersByTimeAsync(1_999);
-    expect(done).toBe(false);
+    expect(outcome).toBeNull();
     await vi.advanceTimersByTimeAsync(1);
-    expect(done).toBe(true);
+    expect(outcome).toBe(false);
 
     const alone = new ReviewFlush({ send: () => false });
-    await expect(alone.request(APP)).resolves.toBeUndefined();
+    await expect(alone.request(APP)).resolves.toBe(true);
   });
 });

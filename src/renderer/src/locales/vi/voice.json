@@ -173,7 +173,8 @@
     "notYetApproved": "Hãy duyệt tài liệu trước. Sau đó Alex sẽ lưu chúng thành tệp.",
     "approved": "Đã duyệt. Alex đang lưu CV và thư xin việc của bạn thành tệp.",
     "working": "Đang thực hiện. Văn bản mới sẽ hiện trong phần xem lại khi sẵn sàng.",
-    "onlyAtReview": "Alex chỉ làm được việc đó khi bạn đang xem lại tài liệu."
+    "onlyAtReview": "Alex chỉ làm được việc đó khi bạn đang xem lại tài liệu.",
+    "exportFailed": "Alex không lưu được các tệp. Hãy kiểm tra ổ đĩa chưa đầy, rồi thử lại."
   },
   "placeholder": {
     "dictated": "(nội dung bạn đã nhập)",

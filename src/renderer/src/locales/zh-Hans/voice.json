@@ -173,7 +173,8 @@
     "notYetApproved": "请先批准你的文档。之后 Alex 会把它们保存为文件。",
     "approved": "已批准。Alex 正在把你的简历和求职信保存为文件。",
     "working": "正在处理。新文字准备好后会显示在审阅页面上。",
-    "onlyAtReview": "只有在你审阅文档时，Alex 才能这样做。"
+    "onlyAtReview": "只有在你审阅文档时，Alex 才能这样做。",
+    "exportFailed": "Alex无法保存这些文件。请检查磁盘是否已满，然后重试。"
   },
   "placeholder": {
     "dictated": "（你输入的内容）",

@@ -163,9 +163,11 @@ function setup(more: Partial<CommandExecutorOptions> = {}) {
     })),
     canUndo: vi.fn<CommandExecutorOptions['documents']['canUndo']>(() => false),
     canRedo: vi.fn<CommandExecutorOptions['documents']['canRedo']>(() => false),
-    flush: vi.fn<CommandExecutorOptions['documents']['flush']>(() => Promise.resolve()),
+    flush: vi.fn<CommandExecutorOptions['documents']['flush']>(() => Promise.resolve(true)),
     showChanges: vi.fn(),
-    exportFiles: vi.fn<CommandExecutorOptions['documents']['exportFiles']>(() => Promise.resolve()),
+    exportFiles: vi.fn<CommandExecutorOptions['documents']['exportFiles']>(() =>
+      Promise.resolve(true),
+    ),
   };
   const lastEdited = new LastEdited();
   const versions: DocumentVersion[] = [version('resume', RESUME), version('letter', LETTER)];
@@ -740,6 +742,7 @@ describe('document commands', () => {
       await new Promise((resolve) => setTimeout(resolve, 5));
       versions.push(version('resume', { ...RESUME, summary: 'Nurse, typed just now.' }));
       order.push('flushed');
+      return true;
     });
     let approvedSummary = '';
     fakes.answer.mockImplementation(() => {
@@ -828,18 +831,100 @@ describe('document commands', () => {
     expect(done.reply?.key).toBe('reply.answer.movedOn');
   });
 
-  it('exports again only once the documents are approved', async () => {
+  it('exports again only once the documents are approved, and says when it failed', async () => {
     const { run, fakes } = setup();
     const before = await run({ name: 'export_documents', args: {} });
     expect(before.reply?.key).toBe('reply.notYetApproved');
     expect(fakes.exportFiles).not.toHaveBeenCalled();
 
-    const approved = setup({
-      application: () => ({ status: 'documents_ready', company: 'Acme', title: 'Nurse' }),
+    for (const status of ['documents_ready', 'submitted', 'offer'] as const) {
+      const approved = setup({
+        application: () => ({ status, company: 'Acme', title: 'Nurse' }),
+      });
+      const done = await approved.run({ name: 'export_documents', args: {} });
+      expect(approved.fakes.exportFiles).toHaveBeenCalledWith(APP);
+      expect(done).toEqual({ result: 'done', reply: { key: 'reply.exported', params: {} } });
+      approved.fakes.exportFiles.mockResolvedValueOnce(false);
+      const failed = await approved.run({ name: 'export_documents', args: {} });
+      expect(failed).toEqual({
+        result: 'failed',
+        reply: { key: 'reply.exportFailed', params: {} },
+      });
+    }
+
+    // While the browser agent may be uploading them, the files stay as they are.
+    const applying = setup({
+      application: () => ({ status: 'applying', company: 'Acme', title: 'Nurse' }),
     });
-    const done = await approved.run({ name: 'export_documents', args: {} });
-    expect(approved.fakes.exportFiles).toHaveBeenCalledWith(APP);
-    expect(done).toEqual({ result: 'done', reply: { key: 'reply.exported', params: {} } });
+    const busy = await applying.run({ name: 'export_documents', args: {} });
+    expect(busy.reply?.key).toBe('reply.edit.busy');
+    expect(applying.fakes.exportFiles).not.toHaveBeenCalled();
+  });
+
+  it('changes a document only after the review saved what was typed', async () => {
+    const { run, fakes } = setup();
+    const order: string[] = [];
+    fakes.flush.mockImplementation(async () => {
+      await new Promise((resolve) => setTimeout(resolve, 5));
+      order.push('flushed');
+      return true;
+    });
+    fakes.edit.mockImplementation(() => {
+      order.push('edited');
+      return { ok: true, version: 2, changes: [], stated: [] };
+    });
+    fakes.canUndo.mockReturnValue(true);
+    fakes.undo.mockImplementation(() => {
+      order.push('undone');
+      return { ok: true, version: 1, changes: [] };
+    });
+    await run({ name: 'remove_item', args: { section: 'skills', item: 1 } });
+    await run({ name: 'undo', args: {} }, contextOf({ document: 'resume' }));
+    expect(order).toEqual(['flushed', 'edited', 'flushed', 'undone']);
+    expect(fakes.flush).toHaveBeenCalledWith(APP);
+  });
+
+  it('changes and answers nothing when the review could not save in time', async () => {
+    const { run, fakes } = setup();
+    fakes.flush.mockResolvedValue(false);
+    fakes.canUndo.mockReturnValue(true);
+    for (const [command, context] of [
+      [{ name: 'remove_item', args: { section: 'skills', item: 1 } }, contextOf()],
+      [{ name: 'undo', args: {} }, contextOf({ document: 'resume' })],
+      [{ name: 'approve_documents', args: {} }, atReview()],
+      [{ name: 'change_tone', args: { tone: 'warm' } }, atReview()],
+    ] as [Command, CommandContext][]) {
+      const done = await run(command, context);
+      expect(done).toEqual({ result: 'failed', reply: { key: 'reply.edit.busy', params: {} } });
+    }
+    expect(fakes.edit).not.toHaveBeenCalled();
+    expect(fakes.undo).not.toHaveBeenCalled();
+    expect(fakes.answer).not.toHaveBeenCalled();
+  });
+
+  it('never writes what a placeholder hides into a wish', async () => {
+    const { run, fakes } = setup();
+    await run(
+      {
+        name: 'regenerate_section',
+        args: { section: 'summary', wish: 'Mention {{dictated.1}} and call {{phone.primary}}.' },
+      },
+      atReview(),
+    );
+    expect(fakes.answer).toHaveBeenLastCalledWith(
+      APP,
+      'key-1',
+      'rewrite_resume',
+      'Mention and call.',
+      { section: 'summary' },
+    );
+    await run(
+      { name: 'regenerate_section', args: { section: 'summary', wish: '{{dictated.1}}' } },
+      atReview(),
+    );
+    expect(fakes.answer).toHaveBeenLastCalledWith(APP, 'key-1', 'rewrite_resume', '[wish.again]', {
+      section: 'summary',
+    });
   });
 
   it('shows what changed on the review', async () => {
@@ -872,6 +957,12 @@ describe('document commands', () => {
     add(await run({ name: 'undo', args: {} }, contextOf({ document: 'resume' })));
     add(await run({ name: 'export_documents', args: {} }));
     add(await run({ name: 'show_changes', args: {} }));
+    const approved = setup({
+      application: () => ({ status: 'documents_ready', company: 'Acme', title: 'Nurse' }),
+    });
+    add(await approved.run({ name: 'export_documents', args: {} }));
+    approved.fakes.exportFiles.mockResolvedValueOnce(false);
+    add(await approved.run({ name: 'export_documents', args: {} }));
     versions.push({ ...version('letter', LETTER), cause: 'warmer' });
     add(await run({ name: 'show_changes', args: {} }));
     add(await run({ name: 'approve_documents', args: {} }, atReview()));
@@ -888,6 +979,8 @@ describe('document commands', () => {
       'reply.nothingToUndo',
       'reply.nothingToRedo',
       'reply.notYetApproved',
+      'reply.exported',
+      'reply.exportFailed',
       'reply.approved',
       'reply.working',
       'reply.onlyAtReview',

@@ -136,6 +136,18 @@ function toSummary(
  * The applications the user has started. Each one is its own run, with the run's id, so that no
  * application can see the work of another.
  */
+/**
+ * Statuses whose documents the user approved: they may be written as files. Not while applying: the
+ * browser agent may be uploading them.
+ */
+const APPROVED = new Set<string>([
+  'documents_ready',
+  'submitted',
+  'interviewing',
+  'offer',
+  'rejected',
+] satisfies ApplicationStatus[]);
+
 export class ApplicationService {
   constructor(private readonly options: Options) {
     const known = new Set(options.runs.list().map(({ id }) => id));
@@ -340,17 +352,20 @@ export class ApplicationService {
 
   /**
    * Writes the files from the approved documents, or the latest saved versions. Never before the
-   * user approved them.
+   * user approved them (also later, once sent, on request). True when the files were written.
    */
-  async exportFiles(id: string, given?: { resume: TailoredResume; letter: Letter }): Promise<void> {
+  async exportFiles(
+    id: string,
+    given?: { resume: TailoredResume; letter: Letter },
+  ): Promise<boolean> {
     const row = this.row(id);
     const exporter = this.options.exportDocuments;
-    if (!row || row.status !== 'documents_ready' || !exporter) return;
+    if (!row || !APPROVED.has(row.status) || !exporter) return false;
     const latest = <K extends 'resume' | 'letter'>(kind: K) =>
       this.documents(id).findLast((version) => version.kind === kind)?.content;
     const resume = given?.resume ?? (latest('resume') as TailoredResume | undefined);
     const letter = given?.letter ?? (latest('letter') as Letter | undefined);
-    if (!resume || !letter) return;
+    if (!resume || !letter) return false;
     const application = {
       id,
       jobId: row.jobId,
@@ -359,12 +374,15 @@ export class ApplicationService {
       letterStyleId: row.letterStyleId ?? null,
     };
     let filesJson: string;
+    let written = true;
     try {
       filesJson = JSON.stringify(await exporter(application, { resume, letter }));
     } catch {
       filesJson = JSON.stringify({ failed: true });
+      written = false;
     }
     if (this.row(id)) this.change(id, { filesJson });
+    return written;
   }
 
   /** Whether the application has any version of its documents. */
@@ -441,6 +459,8 @@ export class ApplicationService {
       const result = graphContracts.application.result.safeParse(view.result);
       if (result.success) {
         const { fits, resumeId, declined, tailored, letter, language, letterStyleId } = result.data;
+        // Approved: nothing undone before can be brought back onto them.
+        if (tailored || letter) this.dropUndone(row.id);
         // The approved documents, if the user changed them.
         if (tailored) this.keep(row.id, 'resume', tailored, { author: 'you', approved: true });
         if (letter) this.keep(row.id, 'letter', letter, { author: 'you', approved: true });
@@ -498,6 +518,14 @@ export class ApplicationService {
     for (const row of this.rows().filter((other) => other.jobId === jobId)) {
       await this.remove(row.id);
     }
+  }
+
+  /** Deletes the versions Undo took back, so Redo has nothing to bring again. */
+  private dropUndone(id: string): void {
+    this.options.database?.db
+      .delete(documents)
+      .where(and(eq(documents.applicationId, id), eq(documents.undone, 1)))
+      .run();
   }
 
   /**

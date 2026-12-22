@@ -68,6 +68,7 @@ function create() {
     },
     onDropped: (commandRunId) => dropped.push(commandRunId),
     exported: () => writing ?? Promise.resolve(),
+    exportWaitMs: 200,
     onChange: () => {},
   });
 }
@@ -201,6 +202,56 @@ describe('ApplyService', () => {
     release();
     expect(await answered).toBe(true);
     expect(calls.filter(([name]) => name === 'harness:answer')).toHaveLength(1);
+  });
+
+  it('takes one answer per question while the files are written: a second is stale', async () => {
+    const id = addApplication();
+    await service.start(id);
+    await vi.waitFor(() => expect(started()).toHaveLength(1));
+    says({ type: 'harness:interrupt', payload: { runId: id, question: { kind: 'paused' } } });
+    let release: () => void = () => {};
+    writing = new Promise<void>((resolve) => (release = resolve));
+    // The button and a spoken yes, both while the export runs.
+    const first = service.answer(id, { action: 'continue' });
+    const second = service.answer(id, { action: 'stop' });
+    release();
+    expect(await first).toBe(true);
+    expect(await second).toBe(false);
+    expect(calls.filter(([name]) => name === 'harness:answer')).toEqual([
+      ['harness:answer', expect.objectContaining({ answer: { action: 'continue' } })],
+    ]);
+    // Nothing kept for the next question either.
+    expect(
+      database.client.prepare('select answer_json as a from applications where id = ?').get(id),
+    ).toEqual({ a: null });
+  });
+
+  it('refuses an answer whose question changed while it waited for the files', async () => {
+    const id = addApplication();
+    await service.start(id);
+    await vi.waitFor(() => expect(started()).toHaveLength(1));
+    says({ type: 'harness:interrupt', payload: { runId: id, question: { kind: 'paused' } } });
+    let release: () => void = () => {};
+    writing = new Promise<void>((resolve) => (release = resolve));
+    const answered = service.answer(id, { action: 'continue' });
+    // Another question by the time the files are whole.
+    says({ type: 'harness:interrupt', payload: { runId: id, question: { kind: 'paused' } } });
+    release();
+    expect(await answered).toBe(false);
+    expect(calls.filter(([name]) => name === 'harness:answer')).toEqual([]);
+  });
+
+  it('goes on with the old files when writing them takes too long', async () => {
+    const id = addApplication();
+    await service.start(id);
+    await vi.waitFor(() => expect(started()).toHaveLength(1));
+    says({ type: 'harness:interrupt', payload: { runId: id, question: { kind: 'paused' } } });
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    writing = new Promise<void>(() => {});
+    expect(await service.answer(id, { action: 'continue' })).toBe(true);
+    expect(calls.filter(([name]) => name === 'harness:answer')).toHaveLength(1);
+    expect(warn).toHaveBeenCalledWith(expect.stringContaining('old files'));
+    warn.mockRestore();
   });
 
   it('drops what a stopped run never took, and forgets nothing it took', async () => {

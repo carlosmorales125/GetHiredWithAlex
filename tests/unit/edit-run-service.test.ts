@@ -188,6 +188,18 @@ describe('the edit runs', () => {
     });
   });
 
+  it('offers nothing when the page of the old file is unknown and not this one', () => {
+    const { service, finish, ended } = setup([], VERSIONS, () => ({
+      label: 'Resume/CV',
+      page: 0,
+      here: false,
+    }));
+    service.request(request());
+    service.startNext();
+    finish('done', { result: { result: { ok: true, version: 2, stated: [] } } });
+    expect(ended[0]!.reply.key).toBe('reply.edited');
+  });
+
   it('replies with what changed, remembers the part, and clears the run', () => {
     const { service, finish, ended, lastEdited, runs } = setup();
     service.request(request());

@@ -43,6 +43,8 @@ interface Options {
    * agent waited is written again before the run, which may upload them, goes on.
    */
   exported?: (id: string) => Promise<void>;
+  /** How long an answer waits for the files at most, then goes on with the old ones. */
+  exportWaitMs?: number;
   /** Puts the job first in the queue, for something the user started. */
   toFront?: (jobId: string) => void;
   /** Applying for the job is over, however it ended: the queue doesn't start it again. */
@@ -113,6 +115,8 @@ const kindOf = (question: unknown) =>
 export class ApplyService {
   /** The last form each application's browser agent read: fields, never values. In memory only. */
   private readonly forms = new Map<string, Omit<FormContext, 'applicationId'>>();
+  /** Applications whose answer waits for the files to be written. In memory only. */
+  private readonly answering = new Set<string>();
   /** The application's files each run uploaded, and to which page. In memory only. */
   private readonly uploads = new Map<string, FormUpload[]>();
   /** Directives each run was handed and hasn't taken yet, by their id. In memory only. */
@@ -170,11 +174,26 @@ export class ApplyService {
   /** False when there is no such question. While Alex is busy, the answer waits its turn. */
   async answer(id: string, answer: ApplyAnswer): Promise<boolean> {
     const { runs } = this.options;
-    const view = runs.list().find((run) => run.id === id && run.graph === GRAPH);
-    if (view?.status !== 'question' || this.row(id)?.answerJson) return false;
-    const question = applyQuestionSchema.safeParse(view.question);
+    const pending = () => {
+      const view = runs.list().find((run) => run.id === id && run.graph === GRAPH);
+      return view?.status === 'question' && !this.row(id)?.answerJson ? view.question : undefined;
+    };
+    const asked = pending();
+    // One answer per question: a second one while the first waits for the files is refused.
+    if (asked === undefined || this.answering.has(id)) return false;
+    const question = applyQuestionSchema.safeParse(asked);
     if (!question.success) return false;
     const given = applyAnswerSchema.parse(answer);
+    this.answering.add(id);
+    try {
+      // Never on to an upload while its file is being written: at most a minute, then with the
+      // old file, which the reply to the change already named.
+      await this.waitForFiles(id);
+      // The same question still waits, unanswered, or the answer is stale.
+      if (pending() !== asked) return false;
+    } finally {
+      this.answering.delete(id);
+    }
     // "Use and save": kept for next time first. The run uses it either way.
     if (
       question.data.kind === 'ask_person' &&
@@ -184,14 +203,31 @@ export class ApplyService {
     ) {
       this.options.keep(given.save, question.data.field.label, given.value);
     }
-    // Never on to an upload while its file is half written.
-    await this.options.exported?.(id);
     if (runs.busy) {
       this.change(id, { answerJson: JSON.stringify(given) });
       return true;
     }
     await runs.answer(id, given);
     return true;
+  }
+
+  /** Waits for the application's files to be written, at most `exportWaitMs` (a minute). */
+  private async waitForFiles(id: string): Promise<void> {
+    const exported = this.options.exported?.(id);
+    if (!exported) return;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const late = new Promise<'late'>((resolve) => {
+      timer = setTimeout(() => resolve('late'), this.options.exportWaitMs ?? 60_000);
+    });
+    try {
+      const outcome = await Promise.race([exported.then(() => 'done' as const), late]);
+      if (outcome === 'late') {
+        // The application's id only: no file name, no document text (rule 10).
+        console.warn(`Alex went on with the old files: writing them took too long (${id}).`);
+      }
+    } finally {
+      clearTimeout(timer);
+    }
   }
 
   /**

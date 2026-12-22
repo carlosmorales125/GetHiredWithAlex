@@ -13,10 +13,11 @@ export function editedReply(
   key: 'reply.edited' | 'reply.statedOffer' = 'reply.edited',
 ): Reply {
   if (upload === null) return { key, params: { changes } };
-  return upload.here || upload.page < 1
-    ? { key: 'reply.editedUpload', params: { changes, field: upload.label } }
-    : {
-        key: 'reply.editedUploadEarlier',
-        params: { changes, field: upload.label, page: upload.page },
-      };
+  if (upload.here) return { key: 'reply.editedUpload', params: { changes, field: upload.label } };
+  // An earlier page Alex can't name: nothing to offer on this one.
+  if (upload.page < 1) return { key, params: { changes } };
+  return {
+    key: 'reply.editedUploadEarlier',
+    params: { changes, field: upload.label, page: upload.page },
+  };
 }

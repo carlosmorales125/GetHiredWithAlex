@@ -24,6 +24,7 @@ const PROBLEM_KEYS: Record<Exclude<VoiceProblem, 'mic_denied'>, string> = {
   model_missing: 'bar.problem.modelMissing',
   model_damaged: 'bar.problem.modelDamaged',
   engine_failed: 'bar.problem.engineFailed',
+  cloud_not_ready: 'bar.problem.cloudNotReady',
   mic_restricted: 'bar.problem.restricted',
   no_device: 'bar.problem.noDevice',
 };

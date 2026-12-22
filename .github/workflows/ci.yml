@@ -28,6 +28,8 @@ jobs:
       - run: pnpm test
       - run: pnpm i18n:check
       - run: pnpm build
+      # The voice models every copy ships with (git-ignored), for the voice end-to-end tests.
+      - run: pnpm voice:fetch
       # No key, token or private key may ship in the app.
       - run: node scripts/site-secrets.mjs out
       # End-to-end tests, with the axe checks on every screen. Linux has no screen of its own.

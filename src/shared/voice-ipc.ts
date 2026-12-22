@@ -73,6 +73,8 @@ export const voiceProblemSchema = z.enum([
   'model_missing',
   'model_damaged',
   'engine_failed',
+  /** OpenRouter is chosen for listening, but Alex has no OpenRouter key. */
+  'cloud_not_ready',
   'mic_denied',
   'mic_restricted',
   'no_device',

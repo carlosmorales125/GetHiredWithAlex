@@ -315,7 +315,8 @@
       "noDevice": "Aucun micro trouvé. Branchez-en un, puis réactivez le mode vocal.",
       "modelMissing": "Un modèle vocal manque. Alex le télécharge.",
       "modelDamaged": "Un modèle vocal était endommagé. Alex le télécharge à nouveau.",
-      "engineFailed": "La reconnaissance vocale n'a pas pu démarrer. Désactivez et réactivez le mode vocal, ou écrivez votre demande dans Demander à Alex."
+      "engineFailed": "La reconnaissance vocale n'a pas pu démarrer. Désactivez et réactivez le mode vocal, ou écrivez votre demande dans Demander à Alex.",
+      "cloudNotReady": "L'écoute avec OpenRouter nécessite une clé OpenRouter. Connectez OpenRouter dans les Paramètres, ou choisissez « Sur cet ordinateur » pour la reconnaissance vocale."
     },
     "holdToTalk": "Maintenir pour parler",
     "holdHint": "Alex ne vous entend que lorsque vous maintenez {key} ou ce bouton enfoncé."

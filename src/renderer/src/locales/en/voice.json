@@ -315,7 +315,8 @@
       "noDevice": "No microphone found. Connect one, then turn Voice mode on again.",
       "modelMissing": "A speech model is missing. Alex is downloading it.",
       "modelDamaged": "A speech model was damaged. Alex is downloading it again.",
-      "engineFailed": "Speech recognition couldn't start. Turn Voice mode off and on again, or type your request in Ask Alex."
+      "engineFailed": "Speech recognition couldn't start. Turn Voice mode off and on again, or type your request in Ask Alex.",
+      "cloudNotReady": "Listening with OpenRouter needs an OpenRouter key. Connect OpenRouter in Settings, or choose “On this computer” for speech recognition."
     },
     "holdToTalk": "Hold to talk",
     "holdHint": "Alex hears you only while you hold {key} or this button."

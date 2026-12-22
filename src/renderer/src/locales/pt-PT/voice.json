@@ -315,7 +315,8 @@
       "noDevice": "Nenhum microfone encontrado. Ligue um e depois volte a ligar o modo de voz.",
       "modelMissing": "Falta um modelo de voz. O Alex está a transferi-lo.",
       "modelDamaged": "Um modelo de voz estava danificado. O Alex está a transferi-lo de novo.",
-      "engineFailed": "O reconhecimento de voz não conseguiu arrancar. Desligue e volte a ligar o modo de voz, ou escreva o seu pedido em Perguntar ao Alex."
+      "engineFailed": "O reconhecimento de voz não conseguiu arrancar. Desligue e volte a ligar o modo de voz, ou escreva o seu pedido em Perguntar ao Alex.",
+      "cloudNotReady": "Para ouvir com o OpenRouter, é necessária uma chave do OpenRouter. Ligue o OpenRouter nas Definições ou escolha “Neste computador” para o reconhecimento de voz."
     },
     "holdToTalk": "Mantenha premido para falar",
     "holdHint": "O Alex só o ouve enquanto mantém premido {key} ou este botão."

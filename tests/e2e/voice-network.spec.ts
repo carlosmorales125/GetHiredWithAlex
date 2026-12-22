@@ -34,6 +34,12 @@ test('with local engines and bundled models, speaking sends nothing off this com
     expect.stringMatching(/^http:\/\/127\.0\.0\.1:9$/),
   );
 
+  // Every phase the bar is told, so the test can tell that Alex spoke before listening again.
+  await page.evaluate(() => {
+    const phases: string[] = [];
+    (window as unknown as { __alexPhases: string[] }).__alexPhases = phases;
+    window.api.voice.onStatus((status) => phases.push(status.phase));
+  });
   await page.evaluate(() => window.api.voice.set(true));
   await expect
     .poll(() => page.evaluate(() => window.api.voice.status().then((status) => status.phase)), {
@@ -52,12 +58,21 @@ test('with local engines and bundled models, speaking sends nothing off this com
       timeout: 30_000,
     })
     .toBe(true);
-  // Alex says the reply with the bundled voice, then listens again.
+  // Alex says the reply with the bundled voice ("speaking"), then listens again.
   await expect
-    .poll(() => page.evaluate(() => window.api.voice.status().then((status) => status.phase)), {
-      timeout: 10_000,
-    })
-    .toBe('listening');
+    .poll(
+      () =>
+        page.evaluate(() => {
+          const phases = (window as unknown as { __alexPhases: string[] }).__alexPhases;
+          const spoke = phases.lastIndexOf('speaking');
+          return spoke >= 0 && phases.slice(spoke + 1).includes('listening');
+        }),
+      { timeout: 20_000 },
+    )
+    .toBe(true);
+  expect(await page.evaluate(() => window.api.voice.status().then((status) => status.phase))).toBe(
+    'listening',
+  );
   await page.evaluate(() => window.api.voice.set(false));
 
   const main = await app.evaluate(() => globalThis.alexTest.network());

@@ -40,12 +40,27 @@ const words = (reply: Reply) =>
     inputKind: 'voice',
   });
 
+interface StartResult {
+  ready: boolean;
+  missing: VoiceModelId[];
+  problem?: 'cloud_not_ready' | 'engine_failed' | 'stopped';
+}
+
+/** A gate the test opens by hand: the worker's `voice:start` still loading. */
+function gate() {
+  let open!: () => void;
+  const promise = new Promise<void>((resolve) => (open = resolve));
+  return { promise, open };
+}
+
 function setUp(
   options: {
     settings?: Partial<Settings>;
     screenReader?: boolean;
-    start?: { ready: boolean; missing: VoiceModelId[] };
+    start?: StartResult | ((input: unknown) => StartResult);
     speak?: unknown;
+    /** Like the worker: a start that a later stop or start overtook comes back `stopped`. */
+    overtaken?: boolean;
     installed?: VoiceModelId[];
     /** The voices OpenRouter's live list gives a speech model; undefined: not read yet. */
     speechVoices?: readonly string[] | undefined;
@@ -70,9 +85,17 @@ function setUp(
   const gates: Partial<Record<string, Promise<void>>> = {};
   const call = vi.fn(async (method: string, input: unknown) => {
     calls.push([method, input]);
+    const index = calls.length - 1;
     await gates[method];
     if (method === 'voice:start') {
-      return Promise.resolve(options.start ?? { ready: true, missing: [] });
+      const later = calls.slice(index + 1).some(([name]) => /^voice:(start|stop)$/.test(name));
+      if (options.overtaken && later) {
+        return { ready: false, missing: [], problem: 'stopped' } satisfies StartResult;
+      }
+      const { start } = options;
+      return Promise.resolve(
+        typeof start === 'function' ? start(input) : (start ?? { ready: true, missing: [] }),
+      );
     }
     if (method === 'voice:speak') {
       return Promise.resolve(
@@ -533,5 +556,182 @@ describe('VoiceSession', () => {
     const [play] = events('voice:play') as [{ id: string }];
     session.played(play.id);
     expect(session.current().phase).toBe('listening');
+  });
+
+  describe('while the first start is still loading', () => {
+    it('turning off and on again starts the new session and listens', async () => {
+      const t = setUp({ overtaken: true });
+      const first = gate();
+      t.gates['voice:start'] = first.promise;
+      t.voice.set(true, 'user');
+      await flush();
+      t.voice.turnOff('user');
+      t.voice.set(true, 'user');
+      await flush();
+      expect(t.session.current().phase).toBe('preparing');
+      t.gates['voice:start'] = undefined;
+      first.open();
+      await flush();
+      await flush();
+      await flush();
+      expect(t.named('voice:start')).toHaveLength(2);
+      expect(t.session.current().phase).toBe('listening');
+    });
+
+    it('a stale start that says ready never makes the new session listen early', async () => {
+      const t = setUp();
+      const first = gate();
+      t.gates['voice:start'] = first.promise;
+      t.voice.set(true, 'user');
+      await flush();
+      t.voice.turnOff('user');
+      t.voice.set(true, 'user');
+      const second = gate();
+      // The first start ends; the second is still loading.
+      t.gates['voice:start'] = second.promise;
+      first.open();
+      await flush();
+      await flush();
+      expect(t.named('voice:start')).toHaveLength(2);
+      expect(t.session.current().phase).toBe('preparing');
+      await t.transcript('pause the queue');
+      expect(t.sendVoice).not.toHaveBeenCalled();
+      second.open();
+      await flush();
+      await flush();
+      expect(t.session.current().phase).toBe('listening');
+    });
+
+    it('applies "Only respond when I say Alex first" turned on mid-start', async () => {
+      const t = setUp();
+      const first = gate();
+      t.gates['voice:start'] = first.promise;
+      t.voice.set(true, 'user');
+      await flush();
+      t.settings.voice_require_name = true;
+      t.session.settingsChanged();
+      await flush();
+      t.gates['voice:start'] = undefined;
+      first.open();
+      await flush();
+      await flush();
+      await flush();
+      const starts = t.named('voice:start');
+      expect(starts).toHaveLength(2);
+      expect(starts.at(-1)?.[1]).toMatchObject({ requireName: true });
+      expect(t.session.current().phase).toBe('listening');
+    });
+
+    it('applies a language changed mid-start, even when the old start comes back stopped', async () => {
+      let calls = 0;
+      const t = setUp({
+        start: () =>
+          ++calls === 1
+            ? { ready: false, missing: [], problem: 'stopped' }
+            : { ready: true, missing: [] },
+      });
+      const first = gate();
+      t.gates['voice:start'] = first.promise;
+      t.voice.set(true, 'user');
+      await flush();
+      t.settings.stt_language = 'es';
+      t.session.settingsChanged();
+      await flush();
+      expect(t.named('voice:stop')).toHaveLength(1);
+      t.gates['voice:start'] = undefined;
+      first.open();
+      await flush();
+      await flush();
+      await flush();
+      const starts = t.named('voice:start');
+      expect(starts).toHaveLength(2);
+      expect(starts.at(-1)?.[1]).toMatchObject({ language: 'es' });
+      expect(t.session.current().phase).toBe('listening');
+    });
+  });
+
+  describe('settingsChanged', () => {
+    it('starts again with the new settings while listening', async () => {
+      const t = setUp();
+      await t.turnOn();
+      t.settings.voice_require_name = true;
+      t.session.settingsChanged();
+      await flush();
+      expect(t.named('voice:stop')).toHaveLength(1);
+      expect(t.named('voice:start').at(-1)?.[1]).toMatchObject({ requireName: true });
+      expect(t.session.current().phase).toBe('listening');
+    });
+
+    it('starts nothing again for a setting that does not change how Alex listens', async () => {
+      const t = setUp();
+      await t.turnOn();
+      t.settings.tts_rate = 1.5;
+      t.session.settingsChanged();
+      await flush();
+      expect(t.named('voice:start')).toHaveLength(1);
+      expect(t.named('voice:stop')).toHaveLength(0);
+    });
+
+    it('does nothing while off', async () => {
+      const t = setUp();
+      t.settings.voice_require_name = true;
+      t.session.settingsChanged();
+      await flush();
+      expect(t.named('voice:start')).toHaveLength(0);
+    });
+  });
+
+  describe('OpenRouter listening without a key', () => {
+    const openrouter: Partial<Settings> = { stt_engine: 'openrouter', stt_model: 'openai/whisper' };
+
+    it('says to add a key or listen on this computer', async () => {
+      const t = setUp({
+        settings: openrouter,
+        start: { ready: false, missing: [], problem: 'cloud_not_ready' },
+      });
+      await t.turnOn();
+      expect(t.session.current()).toMatchObject({ phase: 'preparing', problem: 'cloud_not_ready' });
+    });
+
+    it('starts again once a key is added, and listens', async () => {
+      let ready = false;
+      const t = setUp({
+        settings: openrouter,
+        start: () =>
+          ready
+            ? { ready: true, missing: [] }
+            : { ready: false, missing: [], problem: 'cloud_not_ready' },
+      });
+      await t.turnOn();
+      ready = true;
+      t.session.secretsChanged();
+      await flush();
+      expect(t.named('voice:start')).toHaveLength(2);
+      expect(t.session.current()).toMatchObject({ phase: 'listening', problem: null });
+    });
+
+    it('listens on this computer once chosen in Settings', async () => {
+      const t = setUp({
+        settings: openrouter,
+        start: (input) =>
+          (input as { stt: { engine: string } }).stt.engine === 'openrouter'
+            ? { ready: false, missing: [], problem: 'cloud_not_ready' }
+            : { ready: true, missing: [] },
+      });
+      await t.turnOn();
+      t.settings.stt_engine = 'local';
+      t.session.settingsChanged();
+      await flush();
+      expect(t.session.current()).toMatchObject({ phase: 'listening', problem: null });
+    });
+
+    it('starts nothing for a new key while listening or off', async () => {
+      const t = setUp();
+      t.session.secretsChanged();
+      await t.turnOn();
+      t.session.secretsChanged();
+      await flush();
+      expect(t.named('voice:start')).toHaveLength(1);
+    });
   });
 });

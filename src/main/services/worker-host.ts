@@ -104,9 +104,10 @@ export class WorkerHost {
   }
 
   /** Call after a secret changes. A worker that isn't running gets them when it starts. */
-  refreshSecrets(): void {
+  /** Resolves once the running worker has the new secrets (or was restarted for lack of them). */
+  async refreshSecrets(): Promise<void> {
     if (!this.peer || !this.child || this.status.state !== 'running') return;
-    void this.sendSecrets(this.child, this.peer);
+    await this.sendSecrets(this.child, this.peer);
   }
 
   async stop(): Promise<void> {

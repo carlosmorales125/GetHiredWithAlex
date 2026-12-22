@@ -315,7 +315,8 @@
       "noDevice": "Kein Mikrofon gefunden. Schließen Sie eines an und schalten Sie den Sprachmodus dann wieder ein.",
       "modelMissing": "Ein Sprachmodell fehlt. Alex lädt es herunter.",
       "modelDamaged": "Ein Sprachmodell war beschädigt. Alex lädt es erneut herunter.",
-      "engineFailed": "Die Spracherkennung konnte nicht starten. Schalten Sie den Sprachmodus aus und wieder ein oder schreiben Sie Ihre Anfrage unter Alex fragen."
+      "engineFailed": "Die Spracherkennung konnte nicht starten. Schalten Sie den Sprachmodus aus und wieder ein oder schreiben Sie Ihre Anfrage unter Alex fragen.",
+      "cloudNotReady": "Zum Zuhören mit OpenRouter ist ein OpenRouter-Schlüssel nötig. Verbinden Sie OpenRouter in den Einstellungen oder wählen Sie für die Spracherkennung „Auf diesem Computer“."
     },
     "holdToTalk": "Zum Sprechen gedrückt halten",
     "holdHint": "Alex hört Sie nur, solange Sie {key} oder diese Schaltfläche gedrückt halten."

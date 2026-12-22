@@ -242,13 +242,13 @@ describe('WorkerHost', () => {
   });
 
   it('hands over the secrets again when they change', async () => {
-    host.refreshSecrets();
+    void host.refreshSecrets();
     await vi.advanceTimersByTimeAsync(0);
     expect(latest().secrets).toHaveLength(2);
   });
 
-  it('waits for the next start to hand over secrets that change while it is down', () => {
+  it('waits for the next start to hand over secrets that change while it is down', async () => {
     latest().exit();
-    expect(() => host.refreshSecrets()).not.toThrow();
+    await expect(host.refreshSecrets()).resolves.toBeUndefined();
   });
 });

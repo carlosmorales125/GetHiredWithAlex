@@ -118,6 +118,8 @@ export class VoiceSession {
   private session = 0;
   private ready = false;
   private starting: Promise<void> | null = null;
+  /** Asked to listen again while a start was loading: once it ends, Alex starts again. */
+  private again = false;
   private speech: Speech | null = null;
   private lastStart = '';
   private readonly disposers: (() => void)[] = [];
@@ -164,14 +166,14 @@ export class VoiceSession {
     if (!this.on()) return;
     this.ready = false;
     this.finishSpeech();
-    void this.listen(this.session);
+    void this.listen();
   }
 
   /** The models changed: a download may have brought what was missing. */
   modelsChanged(): void {
     if (!this.on() || this.ready || this.status.missing.length === 0) return;
     if (this.status.missing.every((id) => this.options.models.pathFor(id) !== null)) {
-      void this.listen(this.session);
+      void this.listen();
     }
   }
 
@@ -183,7 +185,16 @@ export class VoiceSession {
     if (this.startKey() === this.lastStart) return;
     this.ready = false;
     void this.options.call('voice:stop', undefined).catch(() => {});
-    void this.listen(this.session);
+    void this.listen();
+  }
+
+  /**
+   * The OpenRouter key was added, changed or removed: listening with OpenRouter that couldn't
+   * start may start now. Nothing starts while off (V-6) or while already listening.
+   */
+  secretsChanged(): void {
+    if (!this.on() || this.ready) return;
+    void this.listen();
   }
 
   /** What the main window says of the microphone. A lost one turns Voice mode off elsewhere. */
@@ -234,7 +245,7 @@ export class VoiceSession {
         cloud: this.cloud(),
         problem: null,
       });
-      void this.listen(this.session);
+      void this.listen();
     } else if (!state.on && this.status.phase !== 'off') {
       // Anything half heard, being transcribed or being said is dropped (V-6).
       this.session++;
@@ -305,11 +316,24 @@ export class VoiceSession {
     );
   }
 
-  /** Starts the worker listening; with models missing, downloads them and tries again. */
-  private listen(session: number): Promise<void> {
-    if (this.starting) return this.starting;
-    this.starting = this.tryListen(session).finally(() => {
+  /**
+   * Starts the worker listening; with models missing, downloads them and tries again. Asked again
+   * while a start is loading (turned off and on, a setting, a key, a restarted worker), the loading
+   * start's result is dropped and Alex starts again with the session and settings as they are then.
+   */
+  private listen(): Promise<void> {
+    if (this.starting) {
+      this.again = true;
+      return this.starting;
+    }
+    this.starting = (async () => {
+      do {
+        this.again = false;
+        await this.tryListen(this.session);
+      } while (this.again && this.on());
+    })().finally(() => {
       this.starting = null;
+      this.again = false;
     });
     return this.starting;
   }
@@ -331,7 +355,8 @@ export class VoiceSession {
     } catch {
       started = { ready: false, missing: [] };
     }
-    if (session !== this.session || !this.on()) return;
+    // Overtaken while loading: another start follows, with what is current then.
+    if (session !== this.session || !this.on() || this.again) return;
     if (started.ready) {
       this.ready = true;
       this.options.models.markUsed('vad-silero');
@@ -346,7 +371,13 @@ export class VoiceSession {
       return;
     }
     this.ready = false;
-    this.change({ phase: 'preparing', missing: started.missing, cloud: this.cloud() });
+    this.change({
+      phase: 'preparing',
+      missing: started.missing,
+      cloud: this.cloud(),
+      // No OpenRouter key: the bar says to add one or listen on this computer.
+      ...(started.problem === 'cloud_not_ready' && { problem: 'cloud_not_ready' }),
+    });
     if (started.missing.length > 0) {
       // Waits for a pause in downloads like any background download; the bar offers to download.
       void this.options.models

@@ -315,7 +315,8 @@
       "noDevice": "未找到麦克风。请连接麦克风，然后重新打开语音模式。",
       "modelMissing": "缺少一个语音模型。Alex 正在下载。",
       "modelDamaged": "一个语音模型已损坏。Alex 正在重新下载。",
-      "engineFailed": "语音识别无法启动。请关闭再重新打开语音模式，或在“问 Alex”中输入请求。"
+      "engineFailed": "语音识别无法启动。请关闭再重新打开语音模式，或在“问 Alex”中输入请求。",
+      "cloudNotReady": "通过 OpenRouter 听写需要 OpenRouter 密钥。请在“设置”中连接 OpenRouter，或为语音识别选择“在这台电脑上”。"
     },
     "holdToTalk": "按住说话",
     "holdHint": "只有在你按住 {key} 或此按钮时，Alex 才会听你说话。"

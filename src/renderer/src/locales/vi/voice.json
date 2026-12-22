@@ -315,7 +315,8 @@
       "noDevice": "Không tìm thấy micrô. Hãy cắm micrô, rồi bật lại chế độ giọng nói.",
       "modelMissing": "Thiếu một mô hình giọng nói. Alex đang tải xuống.",
       "modelDamaged": "Một mô hình giọng nói bị hỏng. Alex đang tải xuống lại.",
-      "engineFailed": "Không khởi động được nhận dạng giọng nói. Hãy tắt và bật lại chế độ giọng nói, hoặc gõ yêu cầu trong Hỏi Alex."
+      "engineFailed": "Không khởi động được nhận dạng giọng nói. Hãy tắt và bật lại chế độ giọng nói, hoặc gõ yêu cầu trong Hỏi Alex.",
+      "cloudNotReady": "Để nghe bằng OpenRouter, cần có khóa OpenRouter. Hãy kết nối OpenRouter trong Cài đặt, hoặc chọn “Trên máy tính này” cho nhận dạng giọng nói."
     },
     "holdToTalk": "Giữ để nói",
     "holdHint": "Alex chỉ nghe bạn khi bạn giữ {key} hoặc nút này."

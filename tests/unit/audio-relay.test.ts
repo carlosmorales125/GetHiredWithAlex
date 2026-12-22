@@ -127,3 +127,39 @@ describe('micStatus', () => {
     }
   });
 });
+
+describe('a hold and the window', () => {
+  function fakeWindow() {
+    const page: Record<string, () => void> = {};
+    const window: Record<string, () => void> = {};
+    return {
+      target: {
+        webContents: {
+          on: (event: string, listener: () => void) => (page[event] = listener),
+        },
+        once: (event: string, listener: () => void) => (window[event] = listener),
+      },
+      emitPage: (event: string) => page[event]?.(),
+      emitWindow: (event: string) => window[event]?.(),
+    };
+  }
+
+  for (const [what, end] of [
+    ['reloads', (w: ReturnType<typeof fakeWindow>) => w.emitPage('did-start-loading')],
+    ['crashes', (w: ReturnType<typeof fakeWindow>) => w.emitPage('render-process-gone')],
+    ['closes', (w: ReturnType<typeof fakeWindow>) => w.emitWindow('closed')],
+  ] as const) {
+    it(`ends a hold when the main window's page ${what}`, () => {
+      const { main, voice, emit, relay } = setup(true, 'hold_to_talk');
+      const window = fakeWindow();
+      relay.watch(window.target);
+      voice.set(true, 'user');
+      relay.ptt(main, true);
+      relay.relayFrames(main, frames());
+      expect(emit).toHaveBeenCalledTimes(1);
+      end(window);
+      relay.relayFrames(main, frames());
+      expect(emit).toHaveBeenCalledTimes(1);
+    });
+  }
+});

@@ -315,7 +315,8 @@
       "noDevice": "Mikrofon tidak ditemukan. Sambungkan mikrofon, lalu nyalakan lagi mode suara.",
       "modelMissing": "Ada model suara yang hilang. Alex sedang mengunduhnya.",
       "modelDamaged": "Ada model suara yang rusak. Alex sedang mengunduhnya lagi.",
-      "engineFailed": "Pengenalan suara tidak bisa dimulai. Matikan dan nyalakan lagi mode suara, atau ketik permintaan Anda di Tanya Alex."
+      "engineFailed": "Pengenalan suara tidak bisa dimulai. Matikan dan nyalakan lagi mode suara, atau ketik permintaan Anda di Tanya Alex.",
+      "cloudNotReady": "Mendengarkan dengan OpenRouter memerlukan kunci OpenRouter. Hubungkan OpenRouter di Pengaturan, atau pilih “Di komputer ini” untuk pengenalan ucapan."
     },
     "holdToTalk": "Tahan untuk bicara",
     "holdHint": "Alex hanya mendengar Anda selama Anda menahan {key} atau tombol ini."

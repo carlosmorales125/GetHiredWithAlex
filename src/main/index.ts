@@ -259,6 +259,8 @@ async function start(environment: Environment): Promise<void> {
   });
 
   const i18n = await createMainI18n(appearance().language);
+  /** Set once the voice session exists: a new key may let OpenRouter listening start. */
+  let voiceSecretsChanged = () => {};
   const openRouter = new OpenRouterService({
     baseUrl: environment.openRouterUrl,
     fetch: (url, init) => netFetch(url, init),
@@ -267,7 +269,7 @@ async function start(environment: Environment): Promise<void> {
     callbackPage: (outcome) =>
       callbackPage(outcome, i18n.getFixedT(null, 'callback'), appearance().language),
     onChange: () => {
-      worker.refreshSecrets();
+      void worker.refreshSecrets().then(() => voiceSecretsChanged());
       send('openrouter:changed', openRouter.status());
     },
   });
@@ -287,7 +289,8 @@ async function start(environment: Environment): Promise<void> {
     catalog,
     local,
     secrets,
-    onSecretsChange: () => worker.refreshSecrets(),
+    // With the key in the worker, OpenRouter listening that had no key may start (Voice mode on).
+    onSecretsChange: () => void worker.refreshSecrets().then(() => voiceSecretsChanged()),
   });
   const runs: RunService = new RunService({
     database,
@@ -701,6 +704,7 @@ async function start(environment: Environment): Promise<void> {
     },
   });
   voiceSession = session;
+  voiceSecretsChanged = () => session.secretsChanged();
   session.start();
   // Voice mode goes off by itself when the computer sleeps or locks, when Alex quits, and after
   // the chosen minutes of silence; nothing turns it on but the user (rule V-6).
@@ -999,6 +1003,8 @@ async function start(environment: Environment): Promise<void> {
     mainWindow = window;
     // A reload or closing ends a shortcut recording the page can no longer stop.
     shortcutRecording.watch(window);
+    // Nor can it end a hold-to-talk hold.
+    audio.watch(window);
     system.refreshBadge();
     refreshTitle = decorateTitle(window, (title) =>
       voiceUi && voice.get().on ? i18n.t('menu:window.listening', { title }) : title,

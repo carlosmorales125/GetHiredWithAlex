@@ -95,7 +95,9 @@ describe('fastPath', () => {
   it('sends longer requests to the model', () => {
     expect(fastPath('pause the queue now please', 'en', ctx())).toBeNull();
     expect(fastPath('', 'en', ctx())).toBeNull();
-    expect(fastPath('pause', 'fr', ctx())).toBeNull();
+    expect(fastPath('mets la file en pause après cette offre', 'fr', ctx())).toBeNull();
+    // Each language reads its own phrases: French "pause" is the queue's.
+    expect(fastPath('pause', 'fr', ctx())).toEqual({ name: 'pause_queue', args: {} });
   });
 
   it('maps the document phrases', () => {
@@ -156,8 +158,12 @@ describe('fastPath', () => {
       // Anything more is a request to send, or for the model.
       expect(name('fill the rest and submit', together)).toBe('refuse');
       expect(name('fill in my contact info and my salary')).toBeUndefined();
-      // English only: other languages go to the model.
+      // A Spanish window reads Spanish phrases; English ones go to the model.
       expect(fastPath('fill in my contact info', 'es', form)).toBeNull();
+      expect(fastPath('Rellena mis datos de contacto', 'es', form)).toEqual({
+        name: 'fill_contact',
+        args: {},
+      });
     });
 
     it('finds the submit button without refusing, and never anything more', () => {

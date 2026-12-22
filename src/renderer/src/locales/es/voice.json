@@ -467,5 +467,12 @@
     "awards": "Premios",
     "languages": "Idiomas",
     "other": "Otras secciones"
+  },
+  "quality": {
+    "fair": "El reconocimiento de voz de este equipo a veces entiende mal el {language}, sobre todo las órdenes cortas. Si Alex no te entiende bien, escribe en Pregúntale a Alex o elige OpenRouter para el reconocimiento de voz en Configuración → Voz.",
+    "poor": "El reconocimiento de voz de este equipo entiende mal el {language} con frecuencia. Escribir en Pregúntale a Alex funciona mejor; también puedes elegir OpenRouter para el reconocimiento de voz en Configuración → Voz."
+  },
+  "system": {
+    "micUsage": "Alex solo escucha mientras el modo de voz está activado."
   }
 }

@@ -1,0 +1,2 @@
+/* Written by scripts/voice/info-plist.mjs from voice:system.micUsage. */
+"NSMicrophoneUsageDescription" = "只有在语音模式开启时，Alex 才会聆听。";

@@ -467,5 +467,12 @@
     "awards": "奖项",
     "languages": "语言",
     "other": "其他部分"
+  },
+  "quality": {
+    "fair": "这台电脑上的语音识别有时会听错{language}，尤其是简短的指令。如果 Alex 听错了，可以在“问 Alex”中输入，或在 设置 → 语音 中选择用 OpenRouter 进行语音识别。",
+    "poor": "这台电脑上的语音识别经常听错{language}。在“问 Alex”中输入效果更好；也可以在 设置 → 语音 中选择用 OpenRouter 进行语音识别。"
+  },
+  "system": {
+    "micUsage": "只有在语音模式开启时，Alex 才会聆听。"
   }
 }

@@ -1,6 +1,6 @@
 /**
- * English phrases for the fast path. Everything is lower case, without punctuation, matched
- * against the whole request. Other languages go to the model.
+ * English phrases for the fast path, matched against the whole request, folded. Every other
+ * language has a table with the same intents (`index.ts`).
  */
 
 /** A request holding one of these words is a request to send in an application. */
@@ -57,7 +57,7 @@ export const CANCEL_EDIT = [
 export const UNDO = ['undo', 'undo that', 'undo it'];
 export const REDO = ['redo', 'redo that', 'redo it'];
 export const PAUSE = ['pause', 'pause the queue'];
-export const RESUME = ['resume', 'resume the queue'];
+export const RESUME = ['resume', 'resume the queue', 'start the queue again'];
 export const NEXT = ['next', 'next page', 'go to the next page'];
 /** On a form being filled: what is still to fill. */
 export const LIST_REMAINING = [

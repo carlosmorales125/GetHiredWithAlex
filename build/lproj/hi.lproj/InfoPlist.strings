@@ -1,0 +1,2 @@
+/* Written by scripts/voice/info-plist.mjs from voice:system.micUsage. */
+"NSMicrophoneUsageDescription" = "Alex सिर्फ़ तब सुनता है जब वॉइस मोड चालू हो।";

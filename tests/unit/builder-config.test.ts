@@ -4,6 +4,8 @@ import { describe, expect, it } from 'vitest';
 import { builderConfig } from '../../electron-builder.config.mjs';
 import { VOICE_MODELS } from '../../src/shared/voice-models';
 import { BUNDLED_VOICE_MODELS, checkPackage } from '../../scripts/lib/package-contents.mjs';
+import { infoPlistStrings, LPROJ, LPROJ_DIR, micUsage } from '../../scripts/voice/info-plist.mjs';
+import { LANGUAGE_CODES } from '../../src/shared/languages';
 
 interface Config {
   appId: string;
@@ -20,6 +22,7 @@ interface Config {
     target: { target: string; arch: string[] }[];
     files: string[];
     extendInfo?: Record<string, string>;
+    extraResources?: { from: string; to: string; filter?: string[] }[];
   };
   win: { azureSignOptions?: Record<string, string>; target: unknown; files: string[] };
   linux: { icon: string; files: string[] };
@@ -130,13 +133,28 @@ describe('the installer config', () => {
 
   it('says why macOS asks for the microphone, and lets a signed build use it', () => {
     expect(config().mac.extendInfo).toEqual({
-      NSMicrophoneUsageDescription: 'Alex listens only while you turn on Voice mode.',
+      NSMicrophoneUsageDescription: 'Alex listens only while Voice mode is on.',
     });
     const plist = readFileSync(
       join(import.meta.dirname, '../../build/entitlements.mac.plist'),
       'utf8',
     );
     expect(plist).toContain('<key>com.apple.security.device.audio-input</key>');
+  });
+
+  it("asks for the microphone in each of Alex's languages macOS has", () => {
+    expect(config().mac.extraResources).toEqual([
+      { from: 'build/lproj', to: '.', filter: ['*.lproj/InfoPlist.strings'] },
+    ]);
+    // Every language but Egyptian Arabic, which macOS reads as Arabic.
+    expect(Object.keys(LPROJ).sort()).toEqual(LANGUAGE_CODES.filter((c) => c !== 'arz').sort());
+    for (const [code, name] of Object.entries(LPROJ)) {
+      const file = join(LPROJ_DIR, `${name}.lproj`, 'InfoPlist.strings');
+      // Stale after a translation changed: run `node scripts/voice/info-plist.mjs`.
+      expect(readFileSync(file, 'utf8'), code).toBe(infoPlistStrings(micUsage(code)));
+      expect(micUsage(code), code).toContain('Alex');
+    }
+    expect(infoPlistStrings('Say "stop"')).toContain('= "Say \\"stop\\"";');
   });
 
   it('checks what got into the app after packing', () => {

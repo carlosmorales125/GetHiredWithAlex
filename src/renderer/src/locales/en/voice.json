@@ -467,5 +467,12 @@
     "awards": "Awards",
     "languages": "Languages",
     "other": "Other sections"
+  },
+  "quality": {
+    "fair": "Speech recognition on this computer sometimes mishears {language}, mostly short commands. If Alex gets you wrong, type in Ask Alex, or choose OpenRouter for speech recognition in Settings → Voice.",
+    "poor": "Speech recognition on this computer often mishears {language}. Typing in Ask Alex works better, or choose OpenRouter for speech recognition in Settings → Voice."
+  },
+  "system": {
+    "micUsage": "Alex listens only while Voice mode is on."
   }
 }

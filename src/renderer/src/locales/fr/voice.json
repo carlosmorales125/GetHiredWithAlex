@@ -467,5 +467,12 @@
     "awards": "Distinctions",
     "languages": "Langues",
     "other": "Autres sections"
+  },
+  "quality": {
+    "fair": "La reconnaissance vocale de cet ordinateur se trompe parfois quand vous parlez {language}, surtout sur les commandes courtes. Si Alex vous comprend mal, écrivez dans Demander à Alex ou choisissez OpenRouter pour la reconnaissance vocale dans Paramètres → Voix.",
+    "poor": "La reconnaissance vocale de cet ordinateur se trompe souvent quand vous parlez {language}. Écrire dans Demander à Alex fonctionne mieux ; vous pouvez aussi choisir OpenRouter pour la reconnaissance vocale dans Paramètres → Voix."
+  },
+  "system": {
+    "micUsage": "Alex n'écoute que lorsque le mode vocal est activé."
   }
 }

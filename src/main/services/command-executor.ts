@@ -33,6 +33,7 @@ import { settingsPatchSchema, type Settings } from '@shared/settings';
 import { choose } from '../harness/voice/guard-command';
 import { resolveField } from '../harness/voice/resolve-field';
 import {
+  documentNamed,
   entryNamed,
   partOf,
   resolveDocument,
@@ -186,23 +187,6 @@ export type Executed = ExecResult & { shown?: Reply };
 
 /** Room for what the reply says around a text cut short, within what one reply may speak. */
 const READ_MAX = 850;
-
-/** A section that names a whole document ("the letter", "my resume"). */
-const WHOLE_DOCUMENT: Record<string, DocumentKind> = {
-  letter: 'letter',
-  'cover letter': 'letter',
-  resume: 'resume',
-  cv: 'resume',
-};
-const documentNamed = (section: string): DocumentKind | null =>
-  WHOLE_DOCUMENT[
-    section
-      .normalize('NFKC')
-      .toLowerCase()
-      .replace(/[^\p{L}\p{N}]+/gu, ' ')
-      .trim()
-      .replace(/^(?:the|my) /, '')
-  ] ?? null;
 
 /**
  * A wish without placeholders (`{{…}}`) and the spaces they leave. Empty when no word is left.

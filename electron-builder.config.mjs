@@ -9,6 +9,7 @@
 
 import process from 'node:process';
 import { BUNDLED_VOICE_MODELS, checkPackage } from './scripts/lib/package-contents.mjs';
+import { micUsage } from './scripts/voice/info-plist.mjs';
 
 /** Where installers are published, and where Alex looks for updates (src/shared/updates.ts). */
 const RELEASES = { owner: 'carlosmorales125', repo: 'GetHiredWithAlex' };
@@ -142,9 +143,10 @@ export function builderConfig(env = process.env) {
         entitlementsInherit: 'build/entitlements.mac.plist',
       }),
       notarize,
-      extendInfo: {
-        NSMicrophoneUsageDescription: 'Alex listens only while you turn on Voice mode.',
-      },
+      // macOS's microphone prompt: English here, every other language in its `.lproj` folder
+      // (`node scripts/voice/info-plist.mjs` writes them from the locales).
+      extendInfo: { NSMicrophoneUsageDescription: micUsage('en') },
+      extraResources: [{ from: 'build/lproj', to: '.', filter: ['*.lproj/InfoPlist.strings'] }],
       files: filesWithout('win32,linux,linuxmusl', 'win,linux'),
     },
     dmg: { writeUpdateInfo: false },

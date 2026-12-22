@@ -1,0 +1,2 @@
+/* Written by scripts/voice/info-plist.mjs from voice:system.micUsage. */
+"NSMicrophoneUsageDescription" = "Alex solo escucha mientras el modo de voz está activado.";

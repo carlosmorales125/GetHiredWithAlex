@@ -1,0 +1,2 @@
+/* Written by scripts/voice/info-plist.mjs from voice:system.micUsage. */
+"NSMicrophoneUsageDescription" = "Alex が聞くのは音声モードがオンのときだけです。";

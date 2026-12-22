@@ -208,8 +208,8 @@
       "upload": "Gut. Ich lade die neue Datei in „{field}“ hoch.",
       "skipOptional": "Gut. Ich lasse die Fragen aus, die keine Pflicht sind.",
       "nextPage": "Gut. Ich gehe zur nächsten Seite.",
-      "pause": "Gut. Ich pausiere nach diesem Schritt. Sagen Sie „weiter“, wenn Sie so weit sind.",
-      "takeOver": "Nur zu. Ich berühre die Seite nicht, bis Sie „weiter“ sagen.",
+      "pause": "Gut. Ich pausiere nach diesem Schritt. Sagen Sie „mach weiter“, wenn Sie so weit sind.",
+      "takeOver": "Nur zu. Ich berühre die Seite nicht, bis Sie „mach weiter“ sagen.",
       "resumed": "Gut. Es geht mit dem Formular weiter.",
       "notPaused": "Das Ausfüllen ist gerade nicht pausiert.",
       "scroll": "{direction, select, up {Gut. Ich scrolle nach oben.} down {Gut. Ich scrolle nach unten.} top {Gut. Ich gehe zum Anfang der Seite.} other {Gut. Ich gehe zum Ende der Seite.}}",
@@ -467,5 +467,12 @@
     "awards": "Auszeichnungen",
     "languages": "Sprachen",
     "other": "Weitere Abschnitte"
+  },
+  "quality": {
+    "fair": "Die Spracherkennung auf diesem Computer versteht {language} manchmal falsch, vor allem kurze Befehle. Wenn Alex Sie falsch versteht, schreiben Sie in „Alex fragen“ oder wählen Sie OpenRouter für die Spracherkennung unter Einstellungen → Stimme.",
+    "poor": "Die Spracherkennung auf diesem Computer versteht {language} oft falsch. Schreiben in „Alex fragen“ funktioniert besser; Sie können auch OpenRouter für die Spracherkennung unter Einstellungen → Stimme wählen."
+  },
+  "system": {
+    "micUsage": "Alex hört nur zu, solange der Sprachmodus an ist."
   }
 }

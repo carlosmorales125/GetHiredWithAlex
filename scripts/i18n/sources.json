@@ -1898,7 +1898,10 @@
     "voice:section.certifications": "1d46a387d5",
     "voice:section.awards": "669a46138d",
     "voice:section.languages": "318655cea4",
-    "voice:section.other": "050e219dd2"
+    "voice:section.other": "050e219dd2",
+    "voice:quality.fair": "15b37e1b58",
+    "voice:quality.poor": "a962c955b5",
+    "voice:system.micUsage": "159fafcbc2"
   },
   "ar": {
     "about:title": "92b3c6182c",
@@ -3799,7 +3802,10 @@
     "voice:section.certifications": "1d46a387d5",
     "voice:section.awards": "669a46138d",
     "voice:section.languages": "318655cea4",
-    "voice:section.other": "050e219dd2"
+    "voice:section.other": "050e219dd2",
+    "voice:quality.fair": "15b37e1b58",
+    "voice:quality.poor": "a962c955b5",
+    "voice:system.micUsage": "159fafcbc2"
   },
   "es": {
     "about:title": "92b3c6182c",
@@ -5700,7 +5706,10 @@
     "voice:section.certifications": "1d46a387d5",
     "voice:section.awards": "669a46138d",
     "voice:section.languages": "318655cea4",
-    "voice:section.other": "050e219dd2"
+    "voice:section.other": "050e219dd2",
+    "voice:quality.fair": "15b37e1b58",
+    "voice:quality.poor": "a962c955b5",
+    "voice:system.micUsage": "159fafcbc2"
   },
   "fr": {
     "about:title": "92b3c6182c",
@@ -7601,7 +7610,10 @@
     "voice:section.certifications": "1d46a387d5",
     "voice:section.awards": "669a46138d",
     "voice:section.languages": "318655cea4",
-    "voice:section.other": "050e219dd2"
+    "voice:section.other": "050e219dd2",
+    "voice:quality.fair": "15b37e1b58",
+    "voice:quality.poor": "a962c955b5",
+    "voice:system.micUsage": "159fafcbc2"
   },
   "pt-BR": {
     "about:title": "92b3c6182c",
@@ -9502,7 +9514,10 @@
     "voice:section.certifications": "1d46a387d5",
     "voice:section.awards": "669a46138d",
     "voice:section.languages": "318655cea4",
-    "voice:section.other": "050e219dd2"
+    "voice:section.other": "050e219dd2",
+    "voice:quality.fair": "15b37e1b58",
+    "voice:quality.poor": "a962c955b5",
+    "voice:system.micUsage": "159fafcbc2"
   },
   "pt-PT": {
     "about:title": "92b3c6182c",
@@ -11403,7 +11418,10 @@
     "voice:section.certifications": "1d46a387d5",
     "voice:section.awards": "669a46138d",
     "voice:section.languages": "318655cea4",
-    "voice:section.other": "050e219dd2"
+    "voice:section.other": "050e219dd2",
+    "voice:quality.fair": "15b37e1b58",
+    "voice:quality.poor": "a962c955b5",
+    "voice:system.micUsage": "159fafcbc2"
   },
   "ru": {
     "about:title": "92b3c6182c",
@@ -13304,7 +13322,10 @@
     "voice:section.certifications": "1d46a387d5",
     "voice:section.awards": "669a46138d",
     "voice:section.languages": "318655cea4",
-    "voice:section.other": "050e219dd2"
+    "voice:section.other": "050e219dd2",
+    "voice:quality.fair": "15b37e1b58",
+    "voice:quality.poor": "a962c955b5",
+    "voice:system.micUsage": "159fafcbc2"
   },
   "zh-Hans": {
     "about:title": "92b3c6182c",
@@ -15205,7 +15226,10 @@
     "voice:section.certifications": "1d46a387d5",
     "voice:section.awards": "669a46138d",
     "voice:section.languages": "318655cea4",
-    "voice:section.other": "050e219dd2"
+    "voice:section.other": "050e219dd2",
+    "voice:quality.fair": "15b37e1b58",
+    "voice:quality.poor": "a962c955b5",
+    "voice:system.micUsage": "159fafcbc2"
   },
   "ja": {
     "about:title": "92b3c6182c",
@@ -17106,7 +17130,10 @@
     "voice:section.certifications": "1d46a387d5",
     "voice:section.awards": "669a46138d",
     "voice:section.languages": "318655cea4",
-    "voice:section.other": "050e219dd2"
+    "voice:section.other": "050e219dd2",
+    "voice:quality.fair": "15b37e1b58",
+    "voice:quality.poor": "a962c955b5",
+    "voice:system.micUsage": "159fafcbc2"
   },
   "hi": {
     "about:title": "92b3c6182c",
@@ -19007,7 +19034,10 @@
     "voice:section.certifications": "1d46a387d5",
     "voice:section.awards": "669a46138d",
     "voice:section.languages": "318655cea4",
-    "voice:section.other": "050e219dd2"
+    "voice:section.other": "050e219dd2",
+    "voice:quality.fair": "15b37e1b58",
+    "voice:quality.poor": "a962c955b5",
+    "voice:system.micUsage": "159fafcbc2"
   },
   "bn": {
     "about:title": "92b3c6182c",
@@ -20908,7 +20938,10 @@
     "voice:section.certifications": "1d46a387d5",
     "voice:section.awards": "669a46138d",
     "voice:section.languages": "318655cea4",
-    "voice:section.other": "050e219dd2"
+    "voice:section.other": "050e219dd2",
+    "voice:quality.fair": "15b37e1b58",
+    "voice:quality.poor": "a962c955b5",
+    "voice:system.micUsage": "159fafcbc2"
   },
   "ur": {
     "about:title": "92b3c6182c",
@@ -22809,7 +22842,10 @@
     "voice:section.certifications": "1d46a387d5",
     "voice:section.awards": "669a46138d",
     "voice:section.languages": "318655cea4",
-    "voice:section.other": "050e219dd2"
+    "voice:section.other": "050e219dd2",
+    "voice:quality.fair": "15b37e1b58",
+    "voice:quality.poor": "a962c955b5",
+    "voice:system.micUsage": "159fafcbc2"
   },
   "id": {
     "about:title": "92b3c6182c",
@@ -24710,7 +24746,10 @@
     "voice:section.certifications": "1d46a387d5",
     "voice:section.awards": "669a46138d",
     "voice:section.languages": "318655cea4",
-    "voice:section.other": "050e219dd2"
+    "voice:section.other": "050e219dd2",
+    "voice:quality.fair": "15b37e1b58",
+    "voice:quality.poor": "a962c955b5",
+    "voice:system.micUsage": "159fafcbc2"
   },
   "arz": {
     "about:title": "92b3c6182c",
@@ -26611,7 +26650,10 @@
     "voice:section.certifications": "1d46a387d5",
     "voice:section.awards": "669a46138d",
     "voice:section.languages": "318655cea4",
-    "voice:section.other": "050e219dd2"
+    "voice:section.other": "050e219dd2",
+    "voice:quality.fair": "15b37e1b58",
+    "voice:quality.poor": "a962c955b5",
+    "voice:system.micUsage": "159fafcbc2"
   },
   "mr": {
     "about:title": "92b3c6182c",
@@ -28512,7 +28554,10 @@
     "voice:section.certifications": "1d46a387d5",
     "voice:section.awards": "669a46138d",
     "voice:section.languages": "318655cea4",
-    "voice:section.other": "050e219dd2"
+    "voice:section.other": "050e219dd2",
+    "voice:quality.fair": "15b37e1b58",
+    "voice:quality.poor": "a962c955b5",
+    "voice:system.micUsage": "159fafcbc2"
   },
   "vi": {
     "about:title": "92b3c6182c",
@@ -30413,7 +30458,10 @@
     "voice:section.certifications": "1d46a387d5",
     "voice:section.awards": "669a46138d",
     "voice:section.languages": "318655cea4",
-    "voice:section.other": "050e219dd2"
+    "voice:section.other": "050e219dd2",
+    "voice:quality.fair": "15b37e1b58",
+    "voice:quality.poor": "a962c955b5",
+    "voice:system.micUsage": "159fafcbc2"
   },
   "te": {
     "about:title": "92b3c6182c",
@@ -32314,6 +32362,9 @@
     "voice:section.certifications": "1d46a387d5",
     "voice:section.awards": "669a46138d",
     "voice:section.languages": "318655cea4",
-    "voice:section.other": "050e219dd2"
+    "voice:section.other": "050e219dd2",
+    "voice:quality.fair": "15b37e1b58",
+    "voice:quality.poor": "a962c955b5",
+    "voice:system.micUsage": "159fafcbc2"
   }
 }

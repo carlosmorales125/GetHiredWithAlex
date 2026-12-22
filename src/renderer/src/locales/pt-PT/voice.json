@@ -467,5 +467,12 @@
     "awards": "Prémios",
     "languages": "Idiomas",
     "other": "Outras secções"
+  },
+  "quality": {
+    "fair": "O reconhecimento de voz deste computador às vezes percebe mal o {language}, sobretudo comandos curtos. Se o Alex não o perceber, escreva em Perguntar ao Alex ou escolha o OpenRouter para o reconhecimento de voz em Definições → Voz.",
+    "poor": "O reconhecimento de voz deste computador percebe muitas vezes mal o {language}. Escrever em Perguntar ao Alex funciona melhor; também pode escolher o OpenRouter para o reconhecimento de voz em Definições → Voz."
+  },
+  "system": {
+    "micUsage": "O Alex só escuta enquanto o modo de voz está ligado."
   }
 }

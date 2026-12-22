@@ -1,0 +1,2 @@
+/* Written by scripts/voice/info-plist.mjs from voice:system.micUsage. */
+"NSMicrophoneUsageDescription" = "व्हॉइस मोड सुरू असतानाच Alex ऐकते.";

@@ -24,8 +24,7 @@ import type {
   voiceMethods,
 } from '@shared/worker-protocol';
 import { cutForSpeech, ttsPlan } from '@shared/tts-plan';
-import { foldRequest } from '../harness/voice/fast-path';
-import { CANCEL } from '../harness/voice/phrases/en';
+import { foldRequest, STOP_WORDS } from '../harness/voice/phrases';
 import type { CommandService } from '../services/command-service';
 import type { VoiceWorkerEvent } from '../services/worker-host';
 import type { ModelDownloads } from './model-downloads';
@@ -75,10 +74,10 @@ export interface VoiceSessionOptions {
   setTimer?: (ms: number, run: () => void) => () => void;
 }
 
-/** Words that stop Alex mid-reply: the fast path's "stop" and "cancel". */
-const STOP_WORDS = new Set(CANCEL);
-
-/** A short word that stops Alex speaking, with or without "Alex" before it. */
+/**
+ * A short word that stops Alex speaking, with or without "Alex" before it: the fast path's "stop"
+ * and "cancel" of any language (`STOP_WORDS`), whatever language Alex heard it in.
+ */
 export function isStopWord(text: string): boolean {
   const folded = foldRequest(text).replace(/^alex /, '');
   return STOP_WORDS.has(folded);

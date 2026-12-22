@@ -17,6 +17,7 @@ import { useVoiceMode } from './use-voice-mode';
 import { useVoiceShortcut } from './voice-mode-button';
 import { VoiceModelsList } from './voice-models-list';
 import { hearsInCloud, VoiceNotice } from './voice-notice';
+import { VoiceQualityNote } from './voice-quality-note';
 
 const save = (patch: Partial<Settings>) => window.api.settings.set(patch);
 
@@ -430,6 +431,7 @@ function SttSettings() {
         ]}
         onChange={(value) => save({ stt_language: value as Settings['stt_language'] })}
       />
+      <VoiceQualityNote className="mt-2" />
     </>
   );
 }

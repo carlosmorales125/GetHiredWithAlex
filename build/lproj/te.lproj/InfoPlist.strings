@@ -1,0 +1,2 @@
+/* Written by scripts/voice/info-plist.mjs from voice:system.micUsage. */
+"NSMicrophoneUsageDescription" = "వాయిస్ మోడ్ ఆన్‌లో ఉన్నప్పుడే Alex వింటుంది.";

@@ -23,6 +23,7 @@
     "test": "vitest run",
     "test:graph": "vitest run tests/graph",
     "eval": "vitest run --config vitest.evals.config.ts",
+    "eval:voice": "vitest run --config vitest.evals-voice.config.ts",
     "test:e2e": "playwright test",
     "i18n:check": "tsx scripts/i18n-check.ts",
     "i18n:context": "tsx scripts/i18n-context.ts",

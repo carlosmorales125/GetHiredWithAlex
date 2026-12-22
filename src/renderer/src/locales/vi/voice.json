@@ -467,5 +467,12 @@
     "awards": "Giải thưởng",
     "languages": "Ngôn ngữ",
     "other": "Mục khác"
+  },
+  "quality": {
+    "fair": "Nhận dạng giọng nói trên máy tính này đôi khi nghe nhầm {language}, nhất là các lệnh ngắn. Nếu Alex hiểu sai, hãy gõ vào Hỏi Alex, hoặc chọn OpenRouter cho nhận dạng giọng nói trong Cài đặt → Giọng nói.",
+    "poor": "Nhận dạng giọng nói trên máy tính này thường nghe nhầm {language}. Gõ vào Hỏi Alex sẽ chính xác hơn, hoặc chọn OpenRouter cho nhận dạng giọng nói trong Cài đặt → Giọng nói."
+  },
+  "system": {
+    "micUsage": "Alex chỉ nghe khi chế độ giọng nói đang bật."
   }
 }

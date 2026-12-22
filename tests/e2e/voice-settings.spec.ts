@@ -100,8 +100,16 @@ test('each Voice setting saves', async ({ launch }) => {
   await page.keyboard.press('F8');
   await expectSaved(page, 'ptt_shortcut', 'F8');
 
+  // English is heard well on this computer; Telugu isn't, and the note says so (voice-quality.ts).
+  await expect(voice.getByTestId('voice-quality-note')).toHaveCount(0);
+  await voice.getByLabel('Language you speak').selectOption('te');
+  await expectSaved(page, 'stt_language', 'te');
+  await expect(voice.getByTestId('voice-quality-note')).toContainText(
+    'often mishears Telugu. Typing in Ask Alex works better',
+  );
   await voice.getByLabel('Language you speak').selectOption('de');
   await expectSaved(page, 'stt_language', 'de');
+  await expect(voice.getByTestId('voice-quality-note')).toContainText('sometimes mishears German');
 
   await voice.getByRole('checkbox', { name: 'Speak replies aloud' }).uncheck();
   await expectSaved(page, 'voice_replies', false);

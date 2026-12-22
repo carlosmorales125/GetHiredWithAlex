@@ -467,5 +467,12 @@
     "awards": "Penghargaan",
     "languages": "Bahasa",
     "other": "Bagian lain"
+  },
+  "quality": {
+    "fair": "Pengenalan ucapan di komputer ini kadang salah menangkap {language}, terutama perintah pendek. Jika Alex salah memahami Anda, ketik di Tanya Alex, atau pilih OpenRouter untuk pengenalan ucapan di Pengaturan → Suara.",
+    "poor": "Pengenalan ucapan di komputer ini sering salah menangkap {language}. Mengetik di Tanya Alex lebih andal, atau pilih OpenRouter untuk pengenalan ucapan di Pengaturan → Suara."
+  },
+  "system": {
+    "micUsage": "Alex hanya mendengarkan saat mode suara menyala."
   }
 }

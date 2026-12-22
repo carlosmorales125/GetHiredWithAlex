@@ -18,9 +18,8 @@ import type { ScreenContext } from '@shared/screen-context';
 import { MAX_COMMAND_HISTORY, type CommandEntry, type voiceIpc } from '@shared/voice-ipc';
 import { z } from 'zod';
 import { hostMethods } from '@shared/worker-protocol';
-import { foldRequest } from '../harness/voice/fast-path';
 import { guardCommand } from '../harness/voice/guard-command';
-import { CANCEL, NO, YES } from '../harness/voice/phrases/en';
+import { foldFor, phrasesFor } from '../harness/voice/phrases';
 import { redactInput } from '../harness/voice/redact';
 import type { CommandExecutor, ExecutorReplyKey } from './command-executor';
 import type { CommandLogService } from './command-log-service';
@@ -29,8 +28,19 @@ import type { WorkerHost } from './worker-host';
 /** The most applications a request may name, newest first. */
 const MAX_APPLICATIONS = 25;
 
-const YES_WORDS = new Set(YES);
-const NO_WORDS = new Set([...NO, ...CANCEL]);
+/**
+ * Whether a request is a bare yes (true) or no (false) in the interface's language or English,
+ * as an answer to the command Alex read back; null for anything else.
+ */
+function confirmation(text: string, language: string): boolean | null {
+  const tables = [phrasesFor(language), phrasesFor('en')];
+  const folded = foldFor(text, language);
+  if (tables.some((table) => table.YES.includes(folded))) return true;
+  if (tables.some((table) => table.NO.includes(folded) || table.CANCEL.includes(folded))) {
+    return false;
+  }
+  return null;
+}
 
 const reply = (key: ExecutorReplyKey): Reply => ({ key, params: {} });
 
@@ -160,8 +170,7 @@ export class CommandService {
     // A bare yes or no answers the command Alex read back, if one waits.
     const waiting = this.waiting();
     if (waiting) {
-      const folded = foldRequest(text);
-      const confirm = YES_WORDS.has(folded) ? true : NO_WORDS.has(folded) ? false : null;
+      const confirm = confirmation(text, this.options.language());
       if (confirm !== null) {
         if (spoken) waiting.answeredAloud = true;
         await this.confirm(waiting.entry.runId, confirm);

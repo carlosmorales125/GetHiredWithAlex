@@ -1,0 +1,2 @@
+/* Written by scripts/voice/info-plist.mjs from voice:system.micUsage. */
+"NSMicrophoneUsageDescription" = "ভয়েস মোড চালু থাকলেই শুধু Alex শোনে।";

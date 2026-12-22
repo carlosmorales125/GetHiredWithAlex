@@ -163,10 +163,18 @@ const api = {
     ptt: (held: boolean) => send('voice:ptt', { held }),
     /** The shortcut was pressed before the first-time notice was read. */
     onAskNotice: subscribe('voice:askNotice'),
+    speechModels: () => invoke('voice:speechModels'),
+    preview: () => invoke('voice:preview'),
   },
   voiceModels: {
     list: () => invoke('voiceModels:list'),
     onChanged: subscribe('voiceModels:changed'),
+    download: (ids: IpcInput<'voiceModels:download'>['ids']) =>
+      invoke('voiceModels:download', { ids }),
+    pause: () => invoke('voiceModels:pause'),
+    resume: () => invoke('voiceModels:resume'),
+    remove: (id: IpcInput<'voiceModels:remove'>['id']) => invoke('voiceModels:remove', { id }),
+    removeAll: () => invoke('voiceModels:removeAll'),
   },
   commands: {
     send: (text: string) => invoke('commands:send', { text }),

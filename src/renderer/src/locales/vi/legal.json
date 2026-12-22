@@ -29,6 +29,8 @@
     "count": "{count, plural, other {# gói}}",
     "loading": "Đang tải các giấy phép…",
     "failed": "Alex không tải được danh sách giấy phép.",
-    "text": "Nội dung giấy phép của {name}"
+    "text": "Nội dung giấy phép của {name}",
+    "speech": "Mô hình giọng nói",
+    "speechLead": "Alex nghe và nói bằng các mô hình này. Mỗi mô hình được chia sẻ theo giấy phép riêng, và một số yêu cầu ghi công như hiển thị kèm theo."
   }
 }

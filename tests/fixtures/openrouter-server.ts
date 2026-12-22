@@ -7,6 +7,10 @@ import { join } from 'node:path';
 const MODELS: unknown = JSON.parse(
   readFileSync(join(import.meta.dirname, 'openrouter-models.json'), 'utf8'),
 );
+/** Models that hear and speak, recorded from `/models?output_modalities=transcription,speech`. */
+const SPEECH_MODELS: unknown = JSON.parse(
+  readFileSync(join(import.meta.dirname, 'openrouter-speech-models.json'), 'utf8'),
+);
 
 export const GOOD_KEY = 'sk-or-v1-good0000000000000000000000000000000000000000000000000000beef';
 
@@ -28,13 +32,16 @@ export async function startOpenRouterStub() {
   };
 
   async function reply(request: IncomingMessage): Promise<[status: number, body: unknown]> {
-    const path = new URL(request.url!, 'http://stub').pathname;
+    const url = new URL(request.url!, 'http://stub');
+    const path = url.pathname;
     requests.push(`${request.method} ${path}`);
     if (state.failWith) return [state.failWith, 'down'];
 
     if (path === '/api/v1/models') {
       await state.listReady;
-      return [200, MODELS];
+      // Without the parameter, OpenRouter lists text models only.
+      const outputs = url.searchParams.get('output_modalities') ?? 'text';
+      return [200, outputs === 'text' ? MODELS : SPEECH_MODELS];
     }
     if (path === '/api/v1/key') {
       const key = request.headers.authorization?.replace('Bearer ', '') ?? '';

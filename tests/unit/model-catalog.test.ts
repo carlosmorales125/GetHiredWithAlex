@@ -1,7 +1,11 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { ModelCatalog, parseModels } from '../../src/main/services/model-catalog';
+import {
+  ModelCatalog,
+  parseModels,
+  parseSpeechModels,
+} from '../../src/main/services/model-catalog';
 
 const recorded = readFileSync(
   join(import.meta.dirname, '../fixtures/openrouter-models.json'),
@@ -78,5 +82,108 @@ describe('ModelCatalog', () => {
     expect(await catalog.list()).toEqual({ state: 'unavailable', models: [] });
     state.fail = false;
     expect((await catalog.list()).state).toBe('current');
+  });
+});
+
+const speechReply = readFileSync(
+  join(import.meta.dirname, '../fixtures/openrouter-speech-models.json'),
+  'utf8',
+);
+
+describe('parseSpeechModels, with a recorded reply', () => {
+  const { stt, tts } = parseSpeechModels(JSON.parse(speechReply));
+  const hear = (id: string) => stt.find((model) => model.id === id);
+  const speak = (id: string) => tts.find((model) => model.id === id);
+
+  it('reads models that hear and models that speak apart', () => {
+    expect(stt.map(({ id }) => id).sort()).toEqual([
+      'deepgram/nova-3',
+      'fish-audio/transcribe-2-pro:free',
+      'qwen/qwen-audio-3.1-asr-flash',
+      'qwen/qwen3-asr-0.6b',
+    ]);
+    expect(tts).toHaveLength(5);
+    expect(tts.every(({ kind }) => kind === 'tts')).toBe(true);
+  });
+  it('prices hearing per minute of audio from the per-second price', () => {
+    expect(hear('deepgram/nova-3')!.price).toEqual({
+      unit: 'minute',
+      usd: expect.closeTo(0.0043, 6) as number,
+    });
+    expect(hear('fish-audio/transcribe-2-pro:free')!.price).toEqual({ unit: 'minute', usd: 0 });
+  });
+  it('keeps per-token prices as they are, per million tokens', () => {
+    expect(hear('qwen/qwen-audio-3.1-asr-flash')!.price).toEqual({
+      unit: 'mtokens',
+      input: expect.closeTo(0.15, 9) as number,
+      output: expect.closeTo(0.47, 9) as number,
+    });
+    expect(speak('google/gemini-2.5-flash-tts')!.price.unit).toBe('mtokens');
+  });
+  it('prices speaking per 1,000 characters, or per minute of audio made', () => {
+    expect(speak('elevenlabs/eleven-v3')!.price).toEqual({
+      unit: 'kchars',
+      usd: expect.closeTo(0.08, 9) as number,
+    });
+    expect(speak('bytedance-seed/seed-audio-1-5')!.price).toEqual({
+      unit: 'minute',
+      usd: expect.closeTo(0.15, 9) as number,
+    });
+  });
+  it('keeps the voices a model lists, and none when it lists none', () => {
+    expect(speak('elevenlabs/eleven-v3')!.voices.length).toBeGreaterThan(0);
+    expect(speak('fish-audio/s3-pro:free')!.voices).toEqual([]);
+  });
+  it('leaves out text models, routers and entries it cannot read', () => {
+    const text = { ...(JSON.parse(recorded) as { data: object[] }).data[0], id: 'text/model' };
+    const router = {
+      id: 'x/router',
+      name: 'Router',
+      architecture: { output_modalities: ['speech'] },
+      pricing: { prompt: '-1', completion: '-1' },
+    };
+    expect(parseSpeechModels({ data: [text, router, null, { id: 'odd' }] })).toEqual({
+      stt: [],
+      tts: [],
+    });
+  });
+});
+
+describe('ModelCatalog.speechModels', () => {
+  const setup = () => {
+    const state = { now: 0, urls: [] as string[], fail: false };
+    const catalog = new ModelCatalog({
+      baseUrl: 'https://openrouter.test',
+      now: () => state.now,
+      fetch: (url) => {
+        state.urls.push(url);
+        return state.fail
+          ? Promise.reject(new Error('offline'))
+          : Promise.resolve(new Response(speechReply));
+      },
+    });
+    return { state, catalog };
+  };
+
+  it('asks for hearing and speaking models in one request, once an hour at most', async () => {
+    const { state, catalog } = setup();
+    const list = await catalog.speechModels();
+    expect(list.state).toBe('current');
+    expect(list.stt.length).toBeGreaterThan(0);
+    expect(state.urls).toEqual([
+      'https://openrouter.test/api/v1/models?output_modalities=transcription%2Cspeech',
+    ]);
+    state.now = 30 * 60_000;
+    await catalog.speechModels();
+    expect(state.urls).toHaveLength(1);
+  });
+  it('keeps the last list when offline, and says when there is none', async () => {
+    const { state, catalog } = setup();
+    state.fail = true;
+    expect(await catalog.speechModels()).toEqual({ state: 'unavailable', stt: [], tts: [] });
+    state.fail = false;
+    await catalog.speechModels();
+    Object.assign(state, { now: 2 * 60 * 60_000, fail: true });
+    expect((await catalog.speechModels()).state).toBe('old');
   });
 });

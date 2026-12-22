@@ -19,4 +19,14 @@ describe('createFormatters', () => {
     expect(f.list(['PDF', 'DOCX', 'TXT'])).toBe('PDF, DOCX, and TXT');
     expect(f.date(new Date(2027, 0, 15))).toBe('Jan 15, 2027');
   });
+
+  it('formats file sizes and minutes of silence in words', () => {
+    const f = createFormatters('en');
+    expect(f.fileSize(27_000_000)).toBe('27 MB');
+    expect(f.fileSize(400)).toBe('1 MB');
+    expect(f.fileSize(1_500_000_000)).toBe('1.5 GB');
+    expect(f.minutes(5)).toBe('5 minutes');
+    expect(f.minutes(60)).toBe('1 hour');
+    expect(createFormatters('de').minutes(15)).toBe('15 Minuten');
+  });
 });

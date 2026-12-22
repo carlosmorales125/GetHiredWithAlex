@@ -265,11 +265,12 @@ async function start(environment: Environment): Promise<void> {
     tested: (server, model) => capabilities.read(server, model),
     defaults: { ollama: environment.ollamaUrl, lmstudio: DEFAULT_ADDRESSES.lmstudio },
   });
+  const catalog = new ModelCatalog({ baseUrl: environment.openRouterUrl, fetch: fetchFromMain });
   const models = new ModelService({
     openRouterUrl: environment.openRouterUrl,
     settings,
     isConnected: () => openRouter.status().connected,
-    catalog: new ModelCatalog({ baseUrl: environment.openRouterUrl, fetch: fetchFromMain }),
+    catalog,
     local,
     secrets,
     onSecretsChange: () => worker.refreshSecrets(),
@@ -889,6 +890,8 @@ async function start(environment: Environment): Promise<void> {
     commands: commandService,
     voiceModels,
     voiceSession: session,
+    speechModels: () => catalog.speechModels(),
+    previewText: () => i18n.getFixedT(voiceLanguage(), 'voice')('settings.sample'),
     audio,
     micAccess: () =>
       fakeMic ? Promise.resolve({ ok: true }) : micAccess(systemPreferences, process.platform),

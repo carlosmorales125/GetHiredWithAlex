@@ -2,6 +2,7 @@ import { z } from 'zod';
 import { commandResultSchema } from './commands';
 import { replySchema } from './replies';
 import { screenContextSchema } from './screen-context';
+import { speechModelListSchema } from './speech-models';
 import { LANGUAGE_CODES } from './languages';
 import { VOICE_MODELS, type VoiceModelId } from './voice-models';
 import { MAX_FRAME_SAMPLES } from './worker-protocol';
@@ -151,6 +152,16 @@ export const voiceIpc = {
    * Stops Alex speaking (the bar's Stop button, Escape). Only the main window. Voice mode stays on.
    */
   'voice:stopSpeaking': { input: z.void(), output: z.void() },
+  /**
+   * OpenRouter's models that hear and speak, with live prices, for Settings → Voice. Only the main
+   * window, and only while the voice interface shows (no request otherwise).
+   */
+  'voice:speechModels': { input: z.void(), output: speechModelListSchema },
+  /**
+   * Says a fixed sample line with the chosen voice (Settings → Voice's Preview). Only the main
+   * window, while the voice interface shows. Settings asks first when OpenRouter would speak it.
+   */
+  'voice:preview': { input: z.void(), output: z.void() },
   /** What became of the microphone. `lost` turns Voice mode off (`mic_lost`). */
   'voice:micStatus': {
     input: z.strictObject({ status: micStatusSchema }),

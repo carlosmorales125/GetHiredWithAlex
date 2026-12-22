@@ -29,6 +29,8 @@
     "count": "{count, plural, one {# paquete} other {# paquetes}}",
     "loading": "Cargando las licencias…",
     "failed": "Alex no pudo cargar la lista de licencias.",
-    "text": "Texto de la licencia de {name}"
+    "text": "Texto de la licencia de {name}",
+    "speech": "Modelos de voz",
+    "speechLead": "Alex oye y habla con estos modelos. Cada uno se comparte con su propia licencia, y algunos piden el reconocimiento que se muestra con ellos."
   }
 }

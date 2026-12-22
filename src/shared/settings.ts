@@ -176,7 +176,12 @@ export const settingsSchema = z.strictObject({
   /** `auto` follows the language of the interface. */
   stt_language: z.enum(['auto', ...LANGUAGE_CODES]),
   tts_engine: z.enum(['local', 'system', 'openrouter']),
-  /** "Voice 1", "Voice 2"…; `null` is the language's first voice. */
+  /** The OpenRouter model that speaks; `null` speaks on this computer instead (rule 8). */
+  tts_model: z.string().min(1).max(200).nullable(),
+  /**
+   * The engine's voice: an OpenRouter voice id or a system voice's URI, shown only as "Voice 1",
+   * "Voice 2"… (V-8); `null` is the first voice. Cleared when the engine changes.
+   */
   tts_voice: z.string().min(1).max(200).nullable(),
   /** How fast Alex speaks, 1 being normal. */
   tts_rate: z.number().min(0.5).max(2),
@@ -259,6 +264,7 @@ export const DEFAULT_SETTINGS: Settings = {
   stt_model: null,
   stt_language: 'auto',
   tts_engine: 'local',
+  tts_model: null,
   tts_voice: null,
   tts_rate: 1,
   voice_replies: null,

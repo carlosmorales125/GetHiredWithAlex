@@ -10,7 +10,9 @@ export interface PlaybackDeps {
   createContext: () => Pick<AudioContext, 'createBuffer' | 'createBufferSource' | 'destination'> & {
     close(): Promise<void>;
   };
-  synth: Pick<SpeechSynthesis, 'speak' | 'cancel'> | null;
+  synth:
+    | (Pick<SpeechSynthesis, 'speak' | 'cancel'> & Partial<Pick<SpeechSynthesis, 'getVoices'>>)
+    | null;
   utterance: (text: string) => SpeechSynthesisUtterance;
 }
 
@@ -98,6 +100,8 @@ export function speakSystem(
   rate: number,
   onEnd: () => void,
   deps: PlaybackDeps = defaultPlaybackDeps(),
+  /** The system voice chosen in Settings → Voice; the language's default when null or gone. */
+  voiceURI: string | null = null,
 ): Playing {
   const end = once(onEnd);
   const { synth } = deps;
@@ -108,6 +112,8 @@ export function speakSystem(
   const utterance = deps.utterance(text);
   utterance.lang = lang;
   utterance.rate = rate;
+  const voice = voiceURI && synth.getVoices?.().find((each) => each.voiceURI === voiceURI);
+  if (voice) utterance.voice = voice;
   utterance.onend = end;
   utterance.onerror = end;
   synth.speak(utterance);

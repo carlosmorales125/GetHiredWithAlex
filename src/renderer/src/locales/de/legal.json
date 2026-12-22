@@ -29,6 +29,8 @@
     "count": "{count, plural, one {# Paket} other {# Pakete}}",
     "loading": "Lizenzen werden geladen …",
     "failed": "Alex konnte die Liste der Lizenzen nicht laden.",
-    "text": "Lizenztext von {name}"
+    "text": "Lizenztext von {name}",
+    "speech": "Sprachmodelle",
+    "speechLead": "Mit diesen Modellen hört und spricht Alex. Jedes steht unter seiner eigenen Lizenz, und manche verlangen die dabei angegebene Namensnennung."
   }
 }

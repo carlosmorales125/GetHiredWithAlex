@@ -105,3 +105,71 @@ export function matchesAccelerator(
     matchesAcceleratorKey(accelerator, event)
   );
 }
+
+/** `KeyboardEvent.code`s Electron names otherwise (https://www.electronjs.org/docs/latest/api/accelerator). */
+const CODE_KEYS: Record<string, string> = {
+  Space: 'Space',
+  Tab: 'Tab',
+  Backspace: 'Backspace',
+  Delete: 'Delete',
+  Insert: 'Insert',
+  Enter: 'Enter',
+  NumpadEnter: 'Enter',
+  ArrowUp: 'Up',
+  ArrowDown: 'Down',
+  ArrowLeft: 'Left',
+  ArrowRight: 'Right',
+  Home: 'Home',
+  End: 'End',
+  PageUp: 'PageUp',
+  PageDown: 'PageDown',
+  Escape: 'Escape',
+  Minus: '-',
+  Equal: '=',
+  BracketLeft: '[',
+  BracketRight: ']',
+  Backslash: '\\',
+  Semicolon: ';',
+  Quote: "'",
+  Backquote: '`',
+  Comma: ',',
+  Period: '.',
+  Slash: '/',
+  NumpadAdd: 'numadd',
+  NumpadSubtract: 'numsub',
+  NumpadMultiply: 'nummult',
+  NumpadDivide: 'numdiv',
+  NumpadDecimal: 'numdec',
+};
+
+/** The key itself, by its place on the keyboard (so Shift or the layout doesn't change it). */
+function keyOf(code: string): string | null {
+  const letter = /^Key([A-Z])$/.exec(code);
+  if (letter) return letter[1]!;
+  const digit = /^Digit([0-9])$/.exec(code);
+  if (digit) return digit[1]!;
+  const numpad = /^Numpad([0-9])$/.exec(code);
+  if (numpad) return `num${numpad[1]!}`;
+  if (/^F([1-9]|1[0-9]|2[0-4])$/.test(code)) return code;
+  return CODE_KEYS[code] ?? null;
+}
+
+/**
+ * A key press as an Electron accelerator, for the shortcut fields in Settings → Voice: the main
+ * modifier (⌘ on a Mac, Ctrl elsewhere) as `CommandOrControl`. Null while only modifiers are
+ * down, or for a key Electron can't name.
+ */
+export function acceleratorFromEvent(event: KeyboardEvent, system: System): string | null {
+  const key = keyOf(event.code);
+  if (!key) return null;
+  const main = system === 'mac' ? event.metaKey : event.ctrlKey;
+  const parts = [
+    main && 'CommandOrControl',
+    system === 'mac' && event.ctrlKey && 'Control',
+    event.altKey && 'Alt',
+    event.shiftKey && 'Shift',
+    system !== 'mac' && event.metaKey && 'Super',
+    key,
+  ];
+  return parts.filter((part): part is string => typeof part === 'string').join('+');
+}

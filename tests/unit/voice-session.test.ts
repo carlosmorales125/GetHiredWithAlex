@@ -431,4 +431,55 @@ describe('VoiceSession', () => {
       expect(isStopWord(word)).toBe(false);
     }
   });
+  it('speaks with the OpenRouter model and voice chosen in Settings, and says so', async () => {
+    const { turnOn, reply, named, session } = setUp({
+      settings: { tts_engine: 'openrouter', tts_model: 'example/speak-1', tts_voice: 'v-2' },
+    });
+    await turnOn();
+    expect(session.current().cloud).toBe(true);
+    await reply('reply.queue.paused');
+    expect(named('voice:speak')).toMatchObject([
+      ['voice:speak', { plan: { engine: 'openrouter', model: 'example/speak-1', voice: 'v-2' } }],
+    ]);
+  });
+
+  it('speaks on this computer while no OpenRouter voice model is chosen', async () => {
+    const { turnOn, reply, named, session } = setUp({ settings: { tts_engine: 'openrouter' } });
+    await turnOn();
+    expect(session.current().cloud).toBe(false);
+    await reply('reply.queue.paused');
+    expect(named('voice:speak')).toMatchObject([
+      ['voice:speak', { plan: { engine: 'local', model: 'tts-piper-en' } }],
+    ]);
+  });
+
+  it('marks cloud speech when the speaking engine changes while on', async () => {
+    const { turnOn, session, settings } = setUp();
+    await turnOn();
+    expect(session.current().cloud).toBe(false);
+    Object.assign(settings, { tts_engine: 'openrouter', tts_model: 'example/speak-1' });
+    session.settingsChanged();
+    expect(session.current().cloud).toBe(true);
+  });
+
+  it('previews the voice while Voice mode is off without listening or changing the bar', async () => {
+    const { session, named, events } = setUp();
+    await session.preview('A sample line.');
+    expect(named('voice:speak')).toMatchObject([['voice:speak', { text: 'A sample line.' }]]);
+    expect(named('voice:mute')).toEqual([]);
+    expect(named('voice:heard')).toEqual([]);
+    expect(events('voice:play')).toHaveLength(1);
+    expect(session.current().phase).toBe('off');
+  });
+
+  it('previews the voice while on like a reply: muted, then listening again', async () => {
+    const { turnOn, session, named, events } = setUp();
+    await turnOn();
+    await session.preview('A sample line.');
+    expect(named('voice:mute')).toEqual([['voice:mute', { muted: true }]]);
+    expect(session.current().phase).toBe('speaking');
+    const [play] = events('voice:play') as [{ id: string }];
+    session.played(play.id);
+    expect(session.current().phase).toBe('listening');
+  });
 });

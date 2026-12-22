@@ -29,6 +29,8 @@
     "count": "{count, plural, one {# package} other {# packages}}",
     "loading": "Loading the licenses…",
     "failed": "Alex couldn't load the list of licenses.",
-    "text": "License text of {name}"
+    "text": "License text of {name}",
+    "speech": "Speech models",
+    "speechLead": "Alex hears and speaks with these models. Each is shared under its own license, and some ask for the credit shown with them."
   }
 }

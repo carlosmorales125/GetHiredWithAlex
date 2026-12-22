@@ -29,6 +29,8 @@
     "count": "{count, plural, other {# 个软件包}}",
     "loading": "正在加载许可…",
     "failed": "Alex无法加载许可列表。",
-    "text": "{name} 的许可文本"
+    "text": "{name} 的许可文本",
+    "speech": "语音模型",
+    "speechLead": "Alex 用这些模型聆听和说话。每个模型都有自己的许可证，部分模型要求注明旁边列出的署名。"
   }
 }

@@ -1,4 +1,5 @@
 import type { Settings } from '@shared/settings';
+import type { SpeechModelList } from '@shared/speech-models';
 import type { EmailService } from '../services/email-service';
 import type { LegalService } from '../services/legal-service';
 import type { SupportService } from '../services/support-service';
@@ -67,7 +68,11 @@ export function registerHandlers(
     commands: CommandService;
     voiceModels: ModelDownloads;
     /** Voice mode's loop: where it is, and stopping Alex mid-reply. */
-    voiceSession: Pick<VoiceSession, 'current' | 'stopSpeaking'>;
+    voiceSession: Pick<VoiceSession, 'current' | 'stopSpeaking' | 'preview'>;
+    /** OpenRouter's speech models with live prices (`ModelCatalog.speechModels`). */
+    speechModels: () => Promise<SpeechModelList>;
+    /** The sample line Preview says, in the interface's language. */
+    previewText: () => string;
     /** Microphone frames and status from the main window. */
     audio: ReturnType<typeof createAudioRelay<WebContents>>;
     /** Asks the system for the microphone (macOS asks the person once). */
@@ -118,6 +123,7 @@ export function registerHandlers(
     database: services.database,
     encrypted: services.encrypted,
     tray: process.platform !== 'darwin',
+    screenReader: app.isAccessibilitySupportEnabled(),
   }));
   handle('app:ping', async () => {
     const start = performance.now();
@@ -209,6 +215,15 @@ export function registerHandlers(
   handle('voice:getStatus', (_input, event) => {
     if (!services.isMainWindow(event) || !services.voiceUiShown) throw new RpcError('forbidden');
     return services.voiceSession.current();
+  });
+  handle('voice:speechModels', (_input, event) => {
+    if (!services.isMainWindow(event) || !services.voiceUiShown) throw new RpcError('forbidden');
+    return services.speechModels();
+  });
+  handle('voice:preview', (_input, event) => {
+    if (!services.isMainWindow(event) || !services.voiceUiShown) throw new RpcError('forbidden');
+    // It plays in the window; the reply doesn't wait for it to end.
+    void services.voiceSession.preview(services.previewText()).catch(() => {});
   });
   handle('voice:stopSpeaking', (_input, event) => {
     if (!services.isMainWindow(event)) throw new RpcError('forbidden');

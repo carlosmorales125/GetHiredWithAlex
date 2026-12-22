@@ -29,6 +29,8 @@
     "count": "{count, plural, other {# paket}}",
     "loading": "Memuat lisensi…",
     "failed": "Alex tidak dapat memuat daftar lisensi.",
-    "text": "Teks lisensi {name}"
+    "text": "Teks lisensi {name}",
+    "speech": "Model suara",
+    "speechLead": "Alex mendengar dan berbicara dengan model-model ini. Masing-masing dibagikan dengan lisensinya sendiri, dan beberapa meminta atribusi yang ditampilkan bersamanya."
   }
 }

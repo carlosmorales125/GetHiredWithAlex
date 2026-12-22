@@ -16,6 +16,8 @@ import { QueueSettings } from '@/components/settings/queue-settings';
 import { DataSettings } from '@/components/settings/data-settings';
 import { UpdateSettings } from '@/components/settings/update-settings';
 import { EmailSettings } from '@/components/settings/email-settings';
+import { useVoiceUiShown } from '@/features/voice/voice-mode-button';
+import { VoiceSettings } from '@/features/voice/voice-settings';
 
 const SECTIONS = [
   'providers',
@@ -25,6 +27,7 @@ const SECTIONS = [
   'letters',
   'queue',
   'agent',
+  'voice',
   'appearance',
   'language',
   'documents',
@@ -35,12 +38,16 @@ const SECTIONS = [
 
 export function Settings({ takeFocus }: { takeFocus: boolean }) {
   const { t } = useTranslation('settings');
+  const { t: tVoice } = useTranslation('voice');
   const navigate = useNavigate();
+  // Voice shows only with the voice interface (`voice:uiShown`), until V5.
+  const voiceShown = useVoiceUiShown();
+  const sections = SECTIONS.filter((id) => id !== 'voice' || voiceShown);
   return (
     <Screen name={t('title')} heading={t('title')} takeFocus={takeFocus}>
       <nav aria-label={t('contents')} className="mt-4">
         <ul className="flex flex-wrap gap-x-5 gap-y-1">
-          {SECTIONS.map((id) => (
+          {sections.map((id) => (
             <li key={id}>
               <a
                 href={`#${id}`}
@@ -52,7 +59,7 @@ export function Settings({ takeFocus }: { takeFocus: boolean }) {
                   heading?.focus({ preventScroll: true });
                 }}
               >
-                {t(`${id}.title`)}
+                {id === 'voice' ? tVoice('settings.title') : t(`${id}.title`)}
               </a>
             </li>
           ))}
@@ -78,6 +85,7 @@ export function Settings({ takeFocus }: { takeFocus: boolean }) {
       <LetterSettings />
       <QueueSettings />
       <AgentSettings />
+      <VoiceSettings />
       <AppearanceSettings />
       <LanguageSettings />
       <DocumentSettings />

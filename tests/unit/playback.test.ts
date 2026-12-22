@@ -89,6 +89,16 @@ describe('playback', () => {
     expect(onEnd).toHaveBeenCalledTimes(1);
   });
 
+  it('speaks with the system voice chosen in Settings, or the default when it is gone', () => {
+    const { deps, synth, utterances } = fakes();
+    const voices = [{ voiceURI: 'uri-1' }, { voiceURI: 'uri-2' }] as SpeechSynthesisVoice[];
+    const withVoices = { ...deps, synth: { ...synth, getVoices: () => voices } };
+    speakSystem('Done.', 'en', 1, vi.fn(), withVoices, 'uri-2');
+    expect(utterances[0]!.voice).toBe(voices[1]);
+    speakSystem('Done.', 'en', 1, vi.fn(), withVoices, 'gone');
+    expect(utterances[1]!.voice).toBeUndefined();
+  });
+
   it('ends at once without a system voice', async () => {
     const { deps } = fakes();
     const onEnd = vi.fn();

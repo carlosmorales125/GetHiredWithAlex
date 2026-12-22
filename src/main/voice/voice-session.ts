@@ -95,6 +95,8 @@ const systemSeconds = (text: string, rate: number) => Math.min(115, text.length 
 interface Speech {
   id: string;
   stopTimer: (() => void) | null;
+  /** Said while Voice mode was on: the worker is muted until it ends. */
+  listening: boolean;
 }
 
 export class VoiceSession {
@@ -168,7 +170,10 @@ export class VoiceSession {
 
   /** A setting that changes how Alex listens (language, engine, name) starts listening again. */
   settingsChanged(): void {
-    if (!this.on() || this.startKey() === this.lastStart) return;
+    if (!this.on()) return;
+    // Choosing an OpenRouter voice, or leaving it, shows in the bar at once.
+    this.change({ cloud: this.cloud() });
+    if (this.startKey() === this.lastStart) return;
     this.ready = false;
     void this.options.call('voice:stop', undefined).catch(() => {});
     void this.listen(this.session);
@@ -212,6 +217,8 @@ export class VoiceSession {
 
   private voiceChanged(state: VoiceModeState): void {
     if (state.on && this.status.phase === 'off') {
+      // A preview said while off isn't muted for: it stops, so Alex doesn't hear it as a request.
+      this.stopSpeaking();
       this.session++;
       this.change({
         phase: 'preparing',
@@ -257,12 +264,16 @@ export class VoiceSession {
     const voice = DEFAULT_VOICE[language];
     const installed = new Set<VoiceModelId>();
     if (voice && this.options.models.pathFor(voice.model) !== null) installed.add(voice.model);
+    const settings = this.options.settings();
+    const openrouter = settings.tts_engine === 'openrouter';
     return ttsPlan({
-      engine: this.options.settings().tts_engine,
+      engine: settings.tts_engine,
       language,
       installed,
-      // No OpenRouter voice model can be chosen yet (Settings → Voice): Alex's own voice speaks.
-      openrouterModel: null,
+      // Without a model chosen in Settings → Voice, Alex's own voice speaks (rule 8).
+      openrouterModel: openrouter ? settings.tts_model : null,
+      // `tts_voice` belongs to the engine chosen with it: a system voice is the window's to pick.
+      openrouterVoice: openrouter ? settings.tts_voice : null,
     });
   }
 
@@ -381,22 +392,33 @@ export class VoiceSession {
       .trim();
   }
 
+  /**
+   * Settings → Voice's Preview: says a fixed line with the chosen voice, whether Voice mode is on
+   * or not. While on, it is spoken like a reply (Alex doesn't hear it as a request); while off,
+   * nothing listens and the bar doesn't change. Settings asks before an OpenRouter voice speaks.
+   */
+  preview(text: string): Promise<void> {
+    return this.say(text);
+  }
+
   private async say(text: string): Promise<void> {
     this.stopSpeaking();
     const language = this.options.language();
     const plan = this.plan(language);
     if (plan.engine === 'text') return;
-    const speech: Speech = { id: randomUUID(), stopTimer: null };
+    const speech: Speech = { id: randomUUID(), stopTimer: null, listening: this.on() };
     this.speech = speech;
-    this.change({ phase: 'speaking' });
     const { call } = this.options;
     const rate = this.options.settings().tts_rate;
     try {
-      await call('voice:mute', { muted: true });
-      // Stopped, or Voice mode went off, meanwhile: nothing is made (nor paid for).
-      if (this.speech !== speech) return;
-      await call('voice:heard', { text: cutForSpeech(text, language).slice(0, 2_000) });
-      if (this.speech !== speech) return;
+      if (speech.listening) {
+        this.change({ phase: 'speaking' });
+        await call('voice:mute', { muted: true });
+        // Stopped, or Voice mode went off, meanwhile: nothing is made (nor paid for).
+        if (this.speech !== speech) return;
+        await call('voice:heard', { text: cutForSpeech(text, language).slice(0, 2_000) });
+        if (this.speech !== speech) return;
+      }
       const spoken = await call(
         'voice:speak',
         {
@@ -458,7 +480,7 @@ export class VoiceSession {
     if (!speech) return;
     speech.stopTimer?.();
     this.speech = null;
-    void this.options.call('voice:mute', { muted: false }).catch(() => {});
+    if (speech.listening) void this.options.call('voice:mute', { muted: false }).catch(() => {});
     if (this.status.phase === 'speaking') {
       this.change({ phase: this.ready ? 'listening' : this.on() ? 'preparing' : 'off' });
     }

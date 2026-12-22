@@ -1,4 +1,5 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
+import { useAppearance } from '@/lib/appearance';
 import { play, speakSystem, type Playing } from './playback';
 import { useVoiceUiShown } from './voice-mode-button';
 
@@ -8,6 +9,13 @@ import { useVoiceUiShown } from './voice-mode-button';
  */
 export function useSpokenReplies(): void {
   const shown = useVoiceUiShown();
+  const { settings } = useAppearance();
+  // The system voice chosen in Settings → Voice, read when a reply comes.
+  const systemVoice = useRef<string | null>(null);
+  const chosen = settings.tts_engine === 'system' ? settings.tts_voice : null;
+  useEffect(() => {
+    systemVoice.current = chosen;
+  }, [chosen]);
 
   useEffect(() => {
     if (!shown) return;
@@ -38,7 +46,7 @@ export function useSpokenReplies(): void {
         start(id, (ended) => play(samples, sampleRate, ended)),
       ),
       voice.onSpeakSystem(({ id, text, lang, rate }) =>
-        start(id, (ended) => speakSystem(text, lang, rate, ended)),
+        start(id, (ended) => speakSystem(text, lang, rate, ended, undefined, systemVoice.current)),
       ),
       voice.onStopSpeaking(({ id }) => stop(id)),
     ];

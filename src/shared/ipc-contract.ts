@@ -87,6 +87,8 @@ export const appInfoSchema = z.object({
   encrypted: z.boolean(),
   /** Whether Alex can keep working in the tray once its window is closed (not on macOS). */
   tray: z.boolean(),
+  /** A screen reader runs (`app.isAccessibilitySupportEnabled()`): spoken replies default off. */
+  screenReader: z.boolean(),
 });
 export type AppInfo = z.infer<typeof appInfoSchema>;
 

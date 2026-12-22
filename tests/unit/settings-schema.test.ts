@@ -75,6 +75,7 @@ describe('settings', () => {
       stt_model: null,
       stt_language: 'auto',
       tts_engine: 'local',
+      tts_model: null,
       tts_voice: null,
       tts_rate: 1,
       voice_replies: null,

@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import { z } from 'zod';
+import { VOICE_MODELS } from '@shared/voice-models';
 
 const licensesSchema = z.array(
   z.object({
@@ -57,6 +58,32 @@ export function Licenses() {
           ))}
         </ul>
       )}
+      <SpeechModelLicenses />
+    </>
+  );
+}
+
+/**
+ * The speech models' licenses, and the credit CC BY and MIT ask for, from the manifest
+ * (`voice-models.ts`). Some ship inside Alex, the rest download on request.
+ */
+function SpeechModelLicenses() {
+  const { t } = useTranslation('legal');
+  return (
+    <>
+      <h2 className="mt-10 text-xl font-bold">{t('licensesPage.speech')}</h2>
+      <p className="mt-2">{t('licensesPage.speechLead')}</p>
+      <ul className="mt-4 flex flex-col gap-3" lang="en" dir="ltr" data-testid="speech-licenses">
+        {VOICE_MODELS.map(({ id, license }) => (
+          <li key={id}>
+            <p>
+              <span className="font-semibold">{id}</span>: {license.spdx}
+            </p>
+            {license.attribution && <p>{license.attribution}</p>}
+            <p className="break-all text-muted-foreground">{license.source}</p>
+          </li>
+        ))}
+      </ul>
     </>
   );
 }

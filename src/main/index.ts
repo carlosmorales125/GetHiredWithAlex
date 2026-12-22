@@ -6,11 +6,13 @@ import {
   app,
   clipboard,
   dialog,
+  globalShortcut,
   ipcMain,
   Menu,
   nativeImage,
   nativeTheme,
   net,
+  powerMonitor,
   shell,
   systemPreferences,
   Tray,
@@ -20,6 +22,7 @@ import electronUpdater from 'electron-updater';
 import type { Appearance, IpcEvent, IpcEventPayload } from '@shared/ipc-contract';
 import { formLanguageOf, PSEUDO_RTL, resolveUiLanguage } from '@shared/languages';
 import { DEFAULT_ADDRESSES } from '@shared/local-server';
+import { RpcError } from '@shared/rpc';
 import { registerAppScheme, serveApp } from './app-protocol';
 import { openDatabase, type AlexDatabase } from './db';
 import { looksEncrypted } from './db/encryption';
@@ -30,7 +33,7 @@ import { createIpcRegistrar, createSendRegistrar } from './ipc/register';
 import { createAudioRelay } from './voice/audio-relay';
 import { micAccess } from './voice/mic-permission';
 import { buildMenuTemplate } from './menu';
-import { isAppUrl } from './security';
+import { APP_URL, isAppUrl } from './security';
 import { callbackPage } from './services/callback-page';
 import { createCapabilityStore } from './services/capability-store';
 import { electronVault } from './services/electron-vault';
@@ -56,7 +59,7 @@ import type { Settings } from '@shared/settings';
 import { batchFor } from '@shared/queue';
 import { AttentionService } from './services/attention-service';
 import { InterruptService } from './services/interrupt-service';
-import { keepsRunningInTray, trayMenuTemplate } from './tray';
+import { keepsRunningInTray, showsTray, trayIconFile, trayMenuTemplate } from './tray';
 import { QueueService } from './services/queue-service';
 import { VoiceModeService } from './voice/voice-mode';
 import { VoiceSession } from './voice/voice-session';
@@ -85,7 +88,17 @@ import { applyReset, requestReset } from './services/data-reset';
 import { canInstallUpdates, UpdateService, updaterKind } from './services/update-service';
 import { WorkerHost } from './services/worker-host';
 import { runStartup } from './startup';
-import { createWindow, focusWindow, guardPermissions, lockDownWebContents } from './window';
+import {
+  background,
+  createWindow,
+  decorateTitle,
+  focusWindow,
+  guardPermissions,
+  lockDownWebContents,
+} from './window';
+import { createAutoOff } from './voice/auto-off';
+import { PillWindow } from './voice/pill-window';
+import { createVoiceShortcuts, toggleVoiceMode } from './voice/shortcuts';
 import { mayKeep } from './personal/draft';
 import { providerNoticeOf } from '@shared/provider-notice';
 import { ModelDownloads } from './voice/model-downloads';
@@ -551,6 +564,17 @@ async function start(environment: Environment): Promise<void> {
   });
   const voice = new VoiceModeService();
   voice.onChange((state) => send('voice:changed', state));
+  const voiceUi = environment.voiceUi;
+  /** The floating pill: shown exactly while Voice mode is on (rule V-7). */
+  const pill = new PillWindow({
+    preloadFile: environment.pillPreloadFile,
+    url: new URL('pill.html', devServerUrl ?? APP_URL).toString(),
+    title: () => i18n.t('voice:pill.title'),
+    background,
+    fontScale: () => settings.get().font_scale,
+    status: () => ({ phase: voiceSession?.current().phase ?? 'off', appearance: appearance() }),
+    voiceOn: () => voice.get().on,
+  });
   const screenContext = new ScreenContextStore();
   /** The interface's language; the test pseudo-locale is English mirrored. */
   const voiceLanguage = () => {
@@ -642,15 +666,58 @@ async function start(environment: Environment): Promise<void> {
       );
     },
     savedDetail: () => i18n.getFixedT(voiceLanguage(), 'voice')('speech.savedDetail'),
-    send,
+    send: (event, payload) => {
+      send(event, payload);
+      // The pill shows the same state as the listening bar.
+      if (event === 'voice:status') pill.update();
+    },
   });
   voiceSession = session;
   session.start();
-  worker.onVoiceEvent((event) => session.hear(event));
-  const applyAppearance = async () => {
-    const { settings: current, language } = appearance();
-    nativeTheme.themeSource = current.theme;
-    await i18n.changeLanguage(language);
+  // Voice mode goes off by itself when the computer sleeps or locks, when Alex quits, and after
+  // the chosen minutes of silence; nothing turns it on but the user (rule V-6).
+  const autoOff = createAutoOff({
+    voiceMode: voice,
+    powerMonitor,
+    app,
+    now: Date.now,
+    setTimer: (ms, run) => {
+      const timer = setTimeout(run, ms);
+      return () => clearTimeout(timer);
+    },
+    idleMinutes: () => settings.get().voice_idle_timeout_min,
+  });
+  worker.onVoiceEvent((event) => {
+    session.hear(event);
+    if (event.type === 'voice:activity') autoOff.activity(event.payload);
+  });
+  /** Set once the window opens: adds " (listening)" to its title while Voice mode is on. */
+  let refreshTitle = () => {};
+  /**
+   * The Voice mode shortcut and menu item: the user's own toggle, like the button. Before the
+   * first-time notice was read it brings Alex to the front and shows the notice instead.
+   */
+  const toggleVoice = () => {
+    if (!voiceUi) return;
+    toggleVoiceMode({
+      voice,
+      noticeSeen: () => settings.get().voice_notice_seen,
+      openNotice: () => {
+        app.focus({ steal: true });
+        void runStartup(openWindow, startupFailure).then(() => send('voice:askNotice', null));
+      },
+    });
+  };
+  const shortcuts = createVoiceShortcuts({
+    globalShortcut,
+    toggle: toggleVoice,
+    settings: () => settings.get(),
+    shown: () => voiceUi,
+  });
+  shortcuts.apply();
+  app.on('will-quit', () => shortcuts.dispose());
+  const buildMenu = () => {
+    const { language } = appearance();
     Menu.setApplicationMenu(
       Menu.buildFromTemplate(
         buildMenuTemplate({
@@ -661,9 +728,18 @@ async function start(environment: Environment): Promise<void> {
           development: devServerUrl !== undefined,
           updateSettings: (patch) => void settings.update(patch),
           openLink: (link) => void system.openLink(link, language),
+          ...(voiceUi && { voice: { on: voice.get().on, toggle: toggleVoice } }),
         }),
       ),
     );
+  };
+  const applyAppearance = async () => {
+    const { settings: current, language } = appearance();
+    nativeTheme.themeSource = current.theme;
+    await i18n.changeLanguage(language);
+    buildMenu();
+    refreshTitle();
+    pill.update();
   };
   /**
    * The settings that pick models and servers, and the notice about them. A change may fix what
@@ -684,6 +760,7 @@ async function start(environment: Environment): Promise<void> {
   let lastVoiceLanguage = voiceLanguage();
   settings.onChange((current) => {
     session.settingsChanged();
+    autoOff.settingsChanged();
     if (voiceLanguage() !== lastVoiceLanguage) {
       lastVoiceLanguage = voiceLanguage();
       // Nothing while the voice interface is hidden or downloads are paused.
@@ -698,22 +775,29 @@ async function start(environment: Environment): Promise<void> {
   });
   await applyAppearance();
 
-  const handle = createIpcRegistrar(ipcMain, (event) =>
-    isAppUrl(event.senderFrame?.url ?? '', devServerUrl),
+  // The pill's page is an app page too, but it may use only its own channel.
+  const handle = createIpcRegistrar(
+    ipcMain,
+    (event) => isAppUrl(event.senderFrame?.url ?? '', devServerUrl) && !pill.isPill(event.sender),
   );
-  const onSend = createSendRegistrar(ipcMain, (event) =>
-    isAppUrl(event.senderFrame?.url ?? '', devServerUrl),
+  const onSend = createSendRegistrar(
+    ipcMain,
+    (event) => isAppUrl(event.senderFrame?.url ?? '', devServerUrl) && !pill.isPill(event.sender),
   );
+  const handlePill = createIpcRegistrar(ipcMain, (event) => pill.isPill(event.sender));
+  handlePill('pill:turnOff', () => void voice.set(false, 'user'));
   const isMainContents = (contents: WebContents | null) =>
     mainWindow !== null && contents === mainWindow.webContents;
   const audio = createAudioRelay<WebContents>({
     isMainWindow: isMainContents,
     voice,
     voiceUiShown: () => environment.voiceUi,
+    holdToTalk: () => settings.get().listen_mode === 'hold_to_talk',
     emit: (event, payload) => worker.emit(event, payload),
     onMicStatus: (status) => session.micStatus(status),
   });
   onSend('voice:frames', ({ samples }, event) => audio.relayFrames(event.sender, samples));
+  onSend('voice:ptt', ({ held }, event) => audio.ptt(event.sender, held));
   onSend('voice:played', ({ id }, event) => {
     if (isMainContents(event.sender)) session.played(id);
   });
@@ -795,6 +879,10 @@ async function start(environment: Environment): Promise<void> {
     support,
     onDownloadProgress: (progress) => send('models:downloadProgress', progress),
     appearance,
+    checkSettings: (patch) => {
+      if (!('voice_shortcut' in patch) && !('global_shortcut_enabled' in patch)) return;
+      if (!shortcuts.accept({ ...settings.get(), ...patch })) throw new RpcError('shortcut_taken');
+    },
     focusApp: () => {
       app.focus({ steal: true });
       if (mainWindow) focusWindow(mainWindow);
@@ -861,8 +949,14 @@ async function start(environment: Environment): Promise<void> {
     const { window, loaded } = createWindow(environment, appearance());
     mainWindow = window;
     system.refreshBadge();
+    refreshTitle = decorateTitle(window, (title) =>
+      voiceUi && voice.get().on ? i18n.t('menu:window.listening', { title }) : title,
+    );
     window.once('closed', () => {
       mainWindow = null;
+      refreshTitle = () => {};
+      // The microphone lived in the window: closing it is the user turning Voice mode off.
+      voice.set(false, 'user');
     });
     await loaded;
   };
@@ -870,35 +964,61 @@ async function start(environment: Environment): Promise<void> {
 
   // Closing the window can leave Alex working in the tray, if the user chose so.
   let tray: Tray | null = null;
-  const trayMenu = () =>
+  const trayMenu = (voiceOn: boolean) =>
     Menu.buildFromTemplate(
       trayMenuTemplate({
         t: (key) => i18n.t(`menu:${key}`),
         paused: queue?.view().paused ?? false,
+        voiceOn,
+        turnOffVoice: () => void voice.set(false, 'user'),
         show: reopenWindow,
         pause: () => void queue?.pause(),
         resume: () => queue?.resume(),
         quit: () => app.quit(),
       }),
     );
+  /** What the tray shows, for end-to-end tests. */
+  let trayView = { shown: false, icon: '', tooltip: '', items: [] as string[] };
   const updateTray = () => {
-    if (!keepsRunningInTray(process.platform, settings.get().tray)) {
+    // While Voice mode is on, on every system (the menu bar on macOS), so it is never on unseen.
+    const voiceOn = voiceUi && voice.get().on;
+    if (!showsTray(process.platform, { chosen: settings.get().tray, voiceOn })) {
       tray?.destroy();
       tray = null;
+      trayView = { shown: false, icon: '', tooltip: '', items: [] };
       return;
     }
+    // Electron picks the @2x image on screens that need it.
+    const icon = trayIconFile(voiceOn);
+    const image = nativeImage.createFromPath(join(environment.iconsFolder, icon));
     if (!tray) {
-      // Electron picks tray@2x.png on screens that need it.
-      tray = new Tray(nativeImage.createFromPath(join(environment.iconsFolder, 'tray.png')));
+      tray = new Tray(image);
       tray.on('click', reopenWindow);
-    }
-    tray.setToolTip(i18n.t('menu:tray.tooltip'));
-    tray.setContextMenu(trayMenu());
+    } else if (trayView.icon !== icon) tray.setImage(image);
+    const name = i18n.t('menu:tray.tooltip');
+    const tooltip = voiceOn ? i18n.t('menu:window.listening', { title: name }) : name;
+    tray.setToolTip(tooltip);
+    const menu = trayMenu(voiceOn);
+    tray.setContextMenu(menu);
+    trayView = {
+      shown: true,
+      icon,
+      tooltip,
+      items: menu.items.filter((item) => item.type !== 'separator').map((item) => item.label),
+    };
   };
-  keepRunning = () => tray !== null;
+  keepRunning = () => keepsRunningInTray(process.platform, settings.get().tray);
   settings.onChange(updateTray);
   queueChanged = updateTray;
   updateTray();
+  // Every sign that Voice mode is on follows it: the pill, the title, the menu and the tray.
+  voice.onChange((state) => {
+    if (voiceUi && state.on) pill.show();
+    else pill.hide();
+    refreshTitle();
+    buildMenu();
+    updateTray();
+  });
   app.on('second-instance', reopenWindow);
   app.on('activate', reopenWindow);
 
@@ -922,10 +1042,15 @@ async function start(environment: Environment): Promise<void> {
         documentFontCss,
         database: database?.client ?? null,
         updater,
+        tray: () => trayView,
       },
     });
   }
   await openWindow();
+  // "Start Alex with Voice mode on" is the user's own setting, so it takes the user's path, as the
+  // button does (rule V-6); and only once the user read the first-time notice.
+  const { voice_start_on: startOn, voice_notice_seen: noticeSeen } = settings.get();
+  if (voiceUi && startOn && noticeSeen) voice.set(true, 'user');
   void updates.start();
 }
 

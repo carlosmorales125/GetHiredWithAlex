@@ -26,11 +26,13 @@ describe('app icons', () => {
       expect(ICON_FILES).toContain(`build/icons/${size}x${size}.png`);
   });
 
-  it('give the tray a 1x and a 2x image, and Windows a badge dot', () => {
+  it('give the tray a 1x and a 2x image, also for Voice mode, and Windows a badge dot', () => {
     expect(ICON_FILES).toEqual(
       expect.arrayContaining([
         'build/resources/tray.png',
         'build/resources/tray@2x.png',
+        'build/resources/tray-listening.png',
+        'build/resources/tray-listening@2x.png',
         'build/resources/badge.png',
         'build/resources/window.png',
       ]),

@@ -403,6 +403,20 @@ describe('VoiceSession', () => {
     expect(session.current().problem).toBeNull();
   });
 
+  it('keeps a microphone problem for the off note when it turned Voice mode off', async () => {
+    const { turnOn, session, voice } = setUp();
+    await turnOn();
+    session.micStatus('denied');
+    voice.turnOff('mic_lost');
+    expect(session.current()).toMatchObject({ phase: 'off', problem: 'mic_denied' });
+    // Turning on again starts fresh.
+    await turnOn();
+    expect(session.current().problem).toBeNull();
+    session.micStatus('no_device');
+    voice.turnOff('user');
+    expect(session.current()).toMatchObject({ phase: 'off', problem: null });
+  });
+
   it('ignores engine problems while off', () => {
     const { session } = setUp();
     session.hear({ type: 'voice:engineError', payload: { problem: 'engine_failed' } });

@@ -10,8 +10,9 @@ import { useAppearance } from '@/lib/appearance';
 import { useCommandHistory } from './alex-panel';
 import { LevelMeter } from './level-meter';
 import { replyText, type Translate } from './replies';
-import { currentSystem } from './shortcut';
+import { currentSystem, formatShortcut } from './shortcut';
 import { playCue } from './sounds';
+import { useHoldToTalk } from './use-hold-to-talk';
 import { useVoiceMode } from './use-voice-mode';
 import { useMissingModelsProgress, useVoiceStatus } from './use-voice-status';
 import { useVoiceUiShown } from './voice-mode-button';
@@ -68,6 +69,7 @@ function VoiceIndicators({ panelOpen }: { panelOpen: boolean }) {
   const announce = useAnnounce();
   const history = useCommandHistory();
   const progress = useMissingModelsProgress(mode.on ? status.missing : []);
+  const hold = useHoldToTalk();
   const [alert, setAlert] = useState({ id: 0, message: '', on: false });
   const [offNote, setOffNote] = useState<string | null>(null);
 
@@ -89,7 +91,14 @@ function VoiceIndicators({ panelOpen }: { panelOpen: boolean }) {
   const idleMinutes = settings.voice_idle_timeout_min ?? 5;
   if (seenOn !== mode.on) {
     setSeenOn(mode.on);
-    const key = !mode.on && mode.offReason ? OFF_KEYS[mode.offReason] : undefined;
+    // A refused or missing microphone: the note says so, and how to allow it, below.
+    const micProblem = mode.offReason === 'mic_lost' && status.problem !== null;
+    const key =
+      !mode.on && mode.offReason
+        ? micProblem
+          ? 'off.micProblem'
+          : OFF_KEYS[mode.offReason]
+        : undefined;
     const message = mode.on
       ? t('announce.on')
       : key
@@ -117,9 +126,17 @@ function VoiceIndicators({ panelOpen }: { panelOpen: boolean }) {
   }, [status.phase, announce, t]);
 
   const problem = mode.on && status.problem ? t(problemKey(status.problem) as never) : null;
+  // After a microphone problem turned Voice mode off, the off note says how to allow it.
+  const offProblem =
+    !mode.on && offNote && mode.offReason === 'mic_lost' && status.problem
+      ? t(problemKey(status.problem) as never)
+      : null;
   useEffect(() => {
     if (problem) announce(problem);
   }, [problem, announce]);
+  useEffect(() => {
+    if (offProblem) announce(offProblem);
+  }, [offProblem, announce]);
 
   // Alex's answer to what was said, read out while the Ask Alex panel (which reads it) is closed.
   const answer = mode.on ? latestAnswer(history, mode.since) : null;
@@ -163,6 +180,33 @@ function VoiceIndicators({ panelOpen }: { panelOpen: boolean }) {
             </p>
           )}
           <div className="ms-auto flex flex-wrap gap-2">
+            {hold.active && (
+              <Button
+                variant="highlight"
+                aria-pressed={hold.held}
+                aria-describedby="voice-hold-hint"
+                onPointerDown={(event) => {
+                  event.currentTarget.setPointerCapture?.(event.pointerId);
+                  hold.press('button', true);
+                }}
+                onPointerUp={() => hold.press('button', false)}
+                onPointerCancel={() => hold.press('button', false)}
+                onLostPointerCapture={() => hold.press('button', false)}
+                onKeyDown={(event) => {
+                  if (event.key !== ' ' && event.key !== 'Enter') return;
+                  event.preventDefault();
+                  if (!event.repeat) hold.press('button', true);
+                }}
+                onKeyUp={(event) => {
+                  if (event.key !== ' ' && event.key !== 'Enter') return;
+                  event.preventDefault();
+                  hold.press('button', false);
+                }}
+                onBlur={() => hold.press('button', false)}
+              >
+                {t('bar.holdToTalk')}
+              </Button>
+            )}
             {status.phase === 'speaking' && (
               <Button
                 variant="highlight"
@@ -178,6 +222,13 @@ function VoiceIndicators({ panelOpen }: { panelOpen: boolean }) {
               {t('bar.turnOff')}
             </Button>
           </div>
+          {hold.active && (
+            <p id="voice-hold-hint" className="basis-full">
+              {t('bar.holdHint', {
+                key: formatShortcut(settings.ptt_shortcut, currentSystem()),
+              })}
+            </p>
+          )}
           {problem && (
             <p className="flex basis-full items-start gap-2 font-semibold">
               <AlertTriangle aria-hidden="true" className="mt-0.5 size-5 shrink-0" />
@@ -199,6 +250,12 @@ function VoiceIndicators({ panelOpen }: { panelOpen: boolean }) {
         offNote && (
           <div className="mb-4 flex flex-wrap items-center gap-x-4 gap-y-2 rounded-lg border border-border bg-card px-4 py-3">
             <p>{offNote}</p>
+            {offProblem && (
+              <p data-testid="voice-off-problem" className="flex basis-full items-start gap-2">
+                <AlertTriangle aria-hidden="true" className="mt-0.5 size-5 shrink-0" />
+                <span>{offProblem}</span>
+              </p>
+            )}
             <Button variant="outline" className="ms-auto" onClick={() => setOffNote(null)}>
               {t('bar.dismiss')}
             </Button>

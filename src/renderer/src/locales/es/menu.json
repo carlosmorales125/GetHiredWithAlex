@@ -33,14 +33,16 @@
     "languageSystem": "Igual que el sistema",
     "fullScreen": "Pantalla completa",
     "reload": "Volver a cargar",
-    "devTools": "Herramientas de desarrollo"
+    "devTools": "Herramientas de desarrollo",
+    "voiceMode": "Modo de voz"
   },
   "window": {
     "title": "Ventana",
     "minimize": "Minimizar",
     "zoom": "Zoom",
     "close": "Cerrar ventana",
-    "front": "Traer todo al frente"
+    "front": "Traer todo al frente",
+    "listening": "{title} (escuchando)"
   },
   "help": {
     "title": "Ayuda",
@@ -62,7 +64,8 @@
     "show": "Mostrar Alex",
     "pause": "Pausar la cola",
     "resume": "Reanudar la cola",
-    "quit": "Salir de Alex"
+    "quit": "Salir de Alex",
+    "voiceOff": "Desactivar el modo de voz"
   },
   "saveCsv": {
     "title": "Guardar la lista de solicitudes",

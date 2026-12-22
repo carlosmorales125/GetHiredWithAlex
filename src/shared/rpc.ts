@@ -26,6 +26,8 @@ export const errorCodeSchema = z.enum([
   'closed',
   'unknown_method',
   'forbidden',
+  /** The Voice mode shortcut is one Alex's menu or another app already uses. */
+  'shortcut_taken',
 ]);
 export type ErrorCode = z.infer<typeof errorCodeSchema>;
 

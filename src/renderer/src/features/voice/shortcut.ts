@@ -55,3 +55,53 @@ export function formatShortcut(accelerator: string, system: System): string {
   }
   return [...modifiers.map((modifier) => PC[system][modifier]), named].join('+');
 }
+
+/** Accelerator key names whose `KeyboardEvent.key` is spelled otherwise. */
+const KEY_NAMES: Record<string, string[]> = {
+  Space: [' '],
+  Return: ['Enter'],
+  Enter: ['Enter'],
+  Esc: ['Escape'],
+  Escape: ['Escape'],
+  Up: ['ArrowUp'],
+  Down: ['ArrowDown'],
+  Left: ['ArrowLeft'],
+  Right: ['ArrowRight'],
+  Plus: ['+'],
+  Backspace: ['Backspace'],
+  Delete: ['Delete'],
+  Tab: ['Tab'],
+};
+
+/** Whether `event`'s key is the accelerator's key, whatever modifiers are down. */
+export function matchesAcceleratorKey(accelerator: string, event: KeyboardEvent): boolean {
+  const key = accelerator.split('+').pop() ?? '';
+  const names = KEY_NAMES[key] ?? [key];
+  if (names.includes(event.key)) return true;
+  // Letters and digits by their place, so Shift or another keyboard layout doesn't matter.
+  if (/^[A-Z]$/i.test(key)) return event.code === `Key${key.toUpperCase()}`;
+  if (/^[0-9]$/.test(key)) return event.code === `Digit${key}`;
+  return event.code === key;
+}
+
+/** Whether a key press is exactly the accelerator: its key, with its modifiers and no others. */
+export function matchesAccelerator(
+  accelerator: string,
+  event: KeyboardEvent,
+  system: System,
+): boolean {
+  const parts = accelerator.split('+');
+  parts.pop();
+  const wanted = new Set(parts.map((part) => MODIFIER[part]?.(system)));
+  const meta = system === 'mac' ? 'command' : 'super';
+  const down: [boolean, Modifier][] = [
+    [event.ctrlKey, 'control'],
+    [event.altKey, 'alt'],
+    [event.shiftKey, 'shift'],
+    [event.metaKey, meta],
+  ];
+  return (
+    down.every(([pressed, modifier]) => pressed === wanted.has(modifier)) &&
+    matchesAcceleratorKey(accelerator, event)
+  );
+}

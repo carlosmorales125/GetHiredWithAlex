@@ -33,14 +33,16 @@
     "languageSystem": "システムと同じ",
     "fullScreen": "フルスクリーン",
     "reload": "再読み込み",
-    "devTools": "開発者ツール"
+    "devTools": "開発者ツール",
+    "voiceMode": "音声モード"
   },
   "window": {
     "title": "ウインドウ",
     "minimize": "しまう",
     "zoom": "拡大/縮小",
     "close": "ウインドウを閉じる",
-    "front": "すべてを手前に移動"
+    "front": "すべてを手前に移動",
+    "listening": "{title}（聞いています）"
   },
   "help": {
     "title": "ヘルプ",
@@ -62,7 +64,8 @@
     "show": "Alex を表示",
     "pause": "キューを一時停止",
     "resume": "キューを再開",
-    "quit": "Alex を終了"
+    "quit": "Alex を終了",
+    "voiceOff": "音声モードをオフにする"
   },
   "saveCsv": {
     "title": "応募の一覧を保存",

@@ -193,16 +193,18 @@
     "dismiss": "Schließen",
     "problem": {
       "denied": {
-        "mac": "Erlauben Sie Alex unter Systemeinstellungen → Datenschutz & Sicherheit → Mikrofon.",
-        "windows": "Erlauben Sie den Mikrofonzugriff unter Einstellungen → Datenschutz und Sicherheit → Mikrofon.",
-        "linux": "Prüfen Sie, ob ein Mikrofon angeschlossen und in den Toneinstellungen erlaubt ist."
+        "mac": "Erlauben Sie Alex unter Systemeinstellungen → Datenschutz & Sicherheit → Mikrofon und schalten Sie den Sprachmodus dann wieder ein.",
+        "windows": "Erlauben Sie den Mikrofonzugriff unter Einstellungen → Datenschutz und Sicherheit → Mikrofon und schalten Sie den Sprachmodus dann wieder ein.",
+        "linux": "Prüfen Sie, ob ein Mikrofon angeschlossen und in den Toneinstellungen erlaubt ist, und schalten Sie den Sprachmodus dann wieder ein."
       },
-      "restricted": "Dieser Computer erlaubt Alex nicht, das Mikrofon zu nutzen. Wer ihn verwaltet, muss es eventuell erlauben.",
-      "noDevice": "Kein Mikrofon gefunden. Schließen Sie eines an und schalten Sie den Sprachmodus aus und wieder ein.",
+      "restricted": "Dieser Computer erlaubt Alex nicht, das Mikrofon zu nutzen. Wer ihn verwaltet, muss es eventuell erlauben; schalten Sie den Sprachmodus dann wieder ein.",
+      "noDevice": "Kein Mikrofon gefunden. Schließen Sie eines an und schalten Sie den Sprachmodus dann wieder ein.",
       "modelMissing": "Ein Sprachmodell fehlt. Alex lädt es herunter.",
       "modelDamaged": "Ein Sprachmodell war beschädigt. Alex lädt es erneut herunter.",
       "engineFailed": "Die Spracherkennung konnte nicht starten. Schalten Sie den Sprachmodus aus und wieder ein oder schreiben Sie Ihre Anfrage unter Alex fragen."
-    }
+    },
+    "holdToTalk": "Zum Sprechen gedrückt halten",
+    "holdHint": "Alex hört Sie nur, solange Sie {key} oder diese Schaltfläche gedrückt halten."
   },
   "announce": {
     "on": "Sprachmodus an. Alex hört zu.",
@@ -212,7 +214,8 @@
     "idle": "Der Sprachmodus wurde nach {minutes, plural, one {# Minute} other {# Minuten}} Stille ausgeschaltet.",
     "sleep": "Der Sprachmodus wurde ausgeschaltet, weil der Computer in den Ruhezustand ging.",
     "lock": "Der Sprachmodus wurde ausgeschaltet, weil der Computer gesperrt wurde.",
-    "micLost": "Der Sprachmodus wurde ausgeschaltet, weil das Mikrofon getrennt wurde oder eine andere App es nutzt."
+    "micLost": "Der Sprachmodus wurde ausgeschaltet, weil das Mikrofon getrennt wurde oder eine andere App es nutzt.",
+    "micProblem": "Der Sprachmodus wurde ausgeschaltet, weil Alex das Mikrofon nicht nutzen kann."
   },
   "notice": {
     "title": "Bevor Sie den Sprachmodus einschalten",
@@ -223,5 +226,9 @@
     "off": "Zum Ausschalten klicken Sie auf „Sprachmodus: An“, drücken {shortcut} oder sagen „Hör auf zuzuhören“.",
     "turnOn": "Sprachmodus einschalten",
     "notNow": "Jetzt nicht"
+  },
+  "pill": {
+    "title": "Alex hört zu",
+    "turnOff": "Sprachmodus ausschalten"
   }
 }

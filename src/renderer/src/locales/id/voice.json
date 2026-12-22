@@ -193,16 +193,18 @@
     "dismiss": "Tutup",
     "problem": {
       "denied": {
-        "mac": "Izinkan Alex di Pengaturan Sistem → Privasi & Keamanan → Mikrofon.",
-        "windows": "Izinkan akses mikrofon di Pengaturan → Privasi & keamanan → Mikrofon.",
-        "linux": "Pastikan mikrofon tersambung dan diizinkan di pengaturan suara Anda."
+        "mac": "Izinkan Alex di Pengaturan Sistem → Privasi & Keamanan → Mikrofon, lalu nyalakan lagi mode suara.",
+        "windows": "Izinkan akses mikrofon di Pengaturan → Privasi & keamanan → Mikrofon, lalu nyalakan lagi mode suara.",
+        "linux": "Pastikan mikrofon tersambung dan diizinkan di pengaturan suara Anda, lalu nyalakan lagi mode suara."
       },
-      "restricted": "Komputer ini tidak mengizinkan Alex memakai mikrofon. Pengelola komputer ini mungkin perlu mengizinkannya.",
-      "noDevice": "Mikrofon tidak ditemukan. Sambungkan mikrofon, lalu matikan dan nyalakan lagi mode suara.",
+      "restricted": "Komputer ini tidak mengizinkan Alex memakai mikrofon. Pengelola komputer ini mungkin perlu mengizinkannya; lalu nyalakan lagi mode suara.",
+      "noDevice": "Mikrofon tidak ditemukan. Sambungkan mikrofon, lalu nyalakan lagi mode suara.",
       "modelMissing": "Ada model suara yang hilang. Alex sedang mengunduhnya.",
       "modelDamaged": "Ada model suara yang rusak. Alex sedang mengunduhnya lagi.",
       "engineFailed": "Pengenalan suara tidak bisa dimulai. Matikan dan nyalakan lagi mode suara, atau ketik permintaan Anda di Tanya Alex."
-    }
+    },
+    "holdToTalk": "Tahan untuk bicara",
+    "holdHint": "Alex hanya mendengar Anda selama Anda menahan {key} atau tombol ini."
   },
   "announce": {
     "on": "Mode suara nyala. Alex sedang mendengarkan.",
@@ -212,7 +214,8 @@
     "idle": "Mode suara dimatikan setelah {minutes, plural, other {# menit}} tanpa suara.",
     "sleep": "Mode suara dimatikan karena komputer masuk mode tidur.",
     "lock": "Mode suara dimatikan karena komputer dikunci.",
-    "micLost": "Mode suara dimatikan karena mikrofon terputus atau dipakai aplikasi lain."
+    "micLost": "Mode suara dimatikan karena mikrofon terputus atau dipakai aplikasi lain.",
+    "micProblem": "Mode suara dimatikan karena Alex tidak bisa memakai mikrofon."
   },
   "notice": {
     "title": "Sebelum Anda menyalakan mode suara",
@@ -223,5 +226,9 @@
     "off": "Untuk mematikannya, klik \"Mode suara: Nyala\", tekan {shortcut}, atau ucapkan \"Berhenti mendengarkan\".",
     "turnOn": "Nyalakan mode suara",
     "notNow": "Nanti saja"
+  },
+  "pill": {
+    "title": "Alex sedang mendengarkan",
+    "turnOff": "Matikan mode suara"
   }
 }

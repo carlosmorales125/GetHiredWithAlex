@@ -33,14 +33,16 @@
     "languageSystem": "सिस्टम के अनुसार",
     "fullScreen": "फ़ुल स्क्रीन",
     "reload": "रीलोड करें",
-    "devTools": "डेवलपर टूल"
+    "devTools": "डेवलपर टूल",
+    "voiceMode": "वॉइस मोड"
   },
   "window": {
     "title": "विंडो",
     "minimize": "छोटा करें",
     "zoom": "ज़ूम करें",
     "close": "विंडो बंद करें",
-    "front": "सभी को सामने लाएँ"
+    "front": "सभी को सामने लाएँ",
+    "listening": "{title} (सुन रहा है)"
   },
   "help": {
     "title": "सहायता",
@@ -62,7 +64,8 @@
     "show": "Alex दिखाएँ",
     "pause": "कतार रोकें",
     "resume": "कतार फिर से शुरू करें",
-    "quit": "Alex बंद करें"
+    "quit": "Alex बंद करें",
+    "voiceOff": "वॉइस मोड बंद करें"
   },
   "saveCsv": {
     "title": "आवेदनों की सूची सहेजें",

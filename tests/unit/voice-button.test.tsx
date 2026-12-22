@@ -12,7 +12,7 @@ vi.mock('@/lib/appearance', () => ({
 }));
 
 const { VoiceModeButton } = await import('../../src/renderer/src/features/voice/voice-mode-button');
-const { formatShortcut, currentSystem } =
+const { formatShortcut, currentSystem, matchesAccelerator } =
   await import('../../src/renderer/src/features/voice/shortcut');
 const { playCue, CUE_GAIN } = await import('../../src/renderer/src/features/voice/sounds');
 const { downloadedShare } = await import('../../src/renderer/src/features/voice/use-voice-status');
@@ -20,6 +20,7 @@ const { ListeningBar } = await import('../../src/renderer/src/features/voice/lis
 
 let state: VoiceModeState;
 let changed: (next: VoiceModeState) => void;
+let askNotice: () => void = () => {};
 const api = {
   voice: {
     uiShown: vi.fn(() => Promise.resolve(true)),
@@ -31,6 +32,11 @@ const api = {
     }),
     onChanged: (listener: typeof changed) => {
       changed = listener;
+      return () => {};
+    },
+    ptt: vi.fn(),
+    onAskNotice: (listener: () => void) => {
+      askNotice = listener;
       return () => {};
     },
   },
@@ -141,6 +147,44 @@ describe('VoiceModeButton', () => {
 });
 
 describe('formatShortcut', () => {
+  it('opens the notice when main asks (the shortcut before the notice was read)', async () => {
+    await show();
+    act(() => askNotice());
+    expect(screen.getByRole('dialog', { name: 'Before you turn on Voice mode' })).toBeTruthy();
+    expect(api.voice.set).not.toHaveBeenCalled();
+  });
+
+  it('matches a held key against an accelerator', () => {
+    const key = (init: KeyboardEventInit) => new KeyboardEvent('keydown', init);
+    expect(matchesAccelerator('Space', key({ key: ' ', code: 'Space' }), 'mac')).toBe(true);
+    expect(
+      matchesAccelerator('Space', key({ key: ' ', code: 'Space', shiftKey: true }), 'mac'),
+    ).toBe(false);
+    expect(matchesAccelerator('F8', key({ key: 'F8', code: 'F8' }), 'linux')).toBe(true);
+    expect(
+      matchesAccelerator(
+        'CommandOrControl+K',
+        key({ key: 'k', code: 'KeyK', metaKey: true }),
+        'mac',
+      ),
+    ).toBe(true);
+    expect(
+      matchesAccelerator(
+        'CommandOrControl+K',
+        key({ key: 'k', code: 'KeyK', ctrlKey: true }),
+        'windows',
+      ),
+    ).toBe(true);
+    expect(
+      matchesAccelerator(
+        'CommandOrControl+K',
+        key({ key: 'k', code: 'KeyK', ctrlKey: true }),
+        'mac',
+      ),
+    ).toBe(false);
+    expect(matchesAccelerator('Space', key({ key: 'a', code: 'KeyA' }), 'mac')).toBe(false);
+  });
+
   it("uses each system's key names", () => {
     expect(formatShortcut('CommandOrControl+Shift+V', 'mac')).toBe('⇧⌘V');
     expect(formatShortcut('CommandOrControl+Shift+V', 'windows')).toBe('Ctrl+Shift+V');
@@ -278,5 +322,67 @@ describe('ListeningBar', () => {
       await new Promise((done) => setTimeout(done, 0));
     });
     expect(screen.getByTestId('voice-alert').textContent).toBe('Voice mode off.');
+  });
+
+  it('says how to allow the microphone when it turned Voice mode off', async () => {
+    render(
+      <QueryClientProvider client={new QueryClient()}>
+        <ListeningBar panelOpen={false} />
+      </QueryClientProvider>,
+    );
+    await screen.findByTestId('voice-alert');
+    await act(async () => {
+      changed({ on: true, since: 1, offReason: null });
+      await new Promise((done) => setTimeout(done, 0));
+    });
+    await act(async () => {
+      changed({ on: false, since: null, offReason: 'mic_lost' });
+      await new Promise((done) => setTimeout(done, 0));
+    });
+    expect(screen.queryByRole('region')).toBeNull();
+    expect(screen.getByTestId('voice-alert').textContent).toBe(
+      "Voice mode turned off because Alex can't use the microphone.",
+    );
+    expect(screen.getByTestId('voice-off-problem').textContent).toMatch(
+      /microphone.*then turn Voice mode on again\.$/i,
+    );
+  });
+
+  it('relays only while the hold-to-talk key or button is held', async () => {
+    appearance.settings = { ...DEFAULT_SETTINGS, listen_mode: 'hold_to_talk' };
+    render(
+      <QueryClientProvider client={new QueryClient()}>
+        <ListeningBar panelOpen={false} />
+      </QueryClientProvider>,
+    );
+    await screen.findByTestId('voice-alert');
+    await act(async () => {
+      changed({ on: true, since: 1, offReason: null });
+      await new Promise((done) => setTimeout(done, 0));
+    });
+    const hold = await screen.findByRole('button', { name: 'Hold to talk' });
+    fireEvent.pointerDown(hold);
+    expect(api.voice.ptt).toHaveBeenLastCalledWith(true);
+    expect(hold.getAttribute('aria-pressed')).toBe('true');
+    fireEvent.pointerUp(hold);
+    expect(api.voice.ptt).toHaveBeenLastCalledWith(false);
+    api.voice.ptt.mockClear();
+
+    // The key (Space by default) anywhere but in a text field; repeats count once.
+    fireEvent.keyDown(document.body, { key: ' ', code: 'Space' });
+    fireEvent.keyDown(document.body, { key: ' ', code: 'Space', repeat: true });
+    fireEvent.keyUp(document.body, { key: ' ', code: 'Space' });
+    expect(api.voice.ptt.mock.calls).toEqual([[true], [false]]);
+    api.voice.ptt.mockClear();
+    const field = document.createElement('input');
+    document.body.append(field);
+    fireEvent.keyDown(field, { key: ' ', code: 'Space' });
+    expect(api.voice.ptt).not.toHaveBeenCalled();
+    field.remove();
+
+    // Space on the button itself works like pressing it.
+    fireEvent.keyDown(hold, { key: ' ', code: 'Space' });
+    fireEvent.keyUp(hold, { key: ' ', code: 'Space' });
+    expect(api.voice.ptt.mock.calls).toEqual([[true], [false]]);
   });
 });

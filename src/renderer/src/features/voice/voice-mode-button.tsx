@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 import { MicOff } from 'lucide-react';
-import { useId, useState } from 'react';
+import { useEffect, useId, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
 import { useAppearance } from '@/lib/appearance';
@@ -42,6 +42,12 @@ export function VoiceModeButton() {
   const [asking, setAsking] = useState(false);
   const [tip, setTip] = useState(false);
   const tipId = useId();
+
+  // The shortcut before the notice was read: main brought Alex to the front to show it.
+  useEffect(() => {
+    if (!shown) return;
+    return window.api.voice.onAskNotice(() => setAsking(true));
+  }, [shown]);
 
   if (!shown) return null;
 

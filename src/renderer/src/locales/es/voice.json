@@ -193,16 +193,18 @@
     "dismiss": "Cerrar",
     "problem": {
       "denied": {
-        "mac": "Permite a Alex en Ajustes del Sistema → Privacidad y seguridad → Micrófono.",
-        "windows": "Permite el acceso al micrófono en Configuración → Privacidad y seguridad → Micrófono.",
-        "linux": "Comprueba que haya un micrófono conectado y permitido en la configuración de sonido."
+        "mac": "Permite a Alex en Ajustes del Sistema → Privacidad y seguridad → Micrófono y luego vuelve a activar el modo de voz.",
+        "windows": "Permite el acceso al micrófono en Configuración → Privacidad y seguridad → Micrófono y luego vuelve a activar el modo de voz.",
+        "linux": "Comprueba que haya un micrófono conectado y permitido en la configuración de sonido y luego vuelve a activar el modo de voz."
       },
-      "restricted": "Este equipo no permite que Alex use el micrófono. Quien lo administre quizá tenga que permitirlo.",
-      "noDevice": "No se encontró ningún micrófono. Conecta uno y luego desactiva y vuelve a activar el modo de voz.",
+      "restricted": "Este equipo no permite que Alex use el micrófono. Quien lo administre quizá tenga que permitirlo; luego vuelve a activar el modo de voz.",
+      "noDevice": "No se encontró ningún micrófono. Conecta uno y luego vuelve a activar el modo de voz.",
       "modelMissing": "Falta un modelo de voz. Alex lo está descargando.",
       "modelDamaged": "Un modelo de voz estaba dañado. Alex lo está descargando de nuevo.",
       "engineFailed": "El reconocimiento de voz no pudo iniciarse. Desactiva y vuelve a activar el modo de voz, o escribe tu petición en Pregúntale a Alex."
-    }
+    },
+    "holdToTalk": "Mantén pulsado para hablar",
+    "holdHint": "Alex solo te oye mientras mantienes pulsado {key} o este botón."
   },
   "announce": {
     "on": "Modo de voz activado. Alex está escuchando.",
@@ -212,7 +214,8 @@
     "idle": "El modo de voz se desactivó tras {minutes, plural, one {# minuto} other {# minutos}} de silencio.",
     "sleep": "El modo de voz se desactivó porque el equipo entró en reposo.",
     "lock": "El modo de voz se desactivó porque el equipo se bloqueó.",
-    "micLost": "El modo de voz se desactivó porque el micrófono se desconectó o lo está usando otra app."
+    "micLost": "El modo de voz se desactivó porque el micrófono se desconectó o lo está usando otra app.",
+    "micProblem": "El modo de voz se desactivó porque Alex no puede usar el micrófono."
   },
   "notice": {
     "title": "Antes de activar el modo de voz",
@@ -223,5 +226,9 @@
     "off": "Para desactivarlo, haz clic en «Modo de voz: activado», pulsa {shortcut} o di «Deja de escuchar».",
     "turnOn": "Activar el modo de voz",
     "notNow": "Ahora no"
+  },
+  "pill": {
+    "title": "Alex está escuchando",
+    "turnOff": "Desactivar el modo de voz"
   }
 }

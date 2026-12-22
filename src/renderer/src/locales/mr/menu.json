@@ -33,14 +33,16 @@
     "languageSystem": "सिस्टमप्रमाणे",
     "fullScreen": "पूर्ण स्क्रीन",
     "reload": "पुन्हा लोड करा",
-    "devTools": "डेव्हलपर टूल्स"
+    "devTools": "डेव्हलपर टूल्स",
+    "voiceMode": "व्हॉइस मोड"
   },
   "window": {
     "title": "विंडो",
     "minimize": "लहान करा",
     "zoom": "झूम",
     "close": "विंडो बंद करा",
-    "front": "सर्व समोर आणा"
+    "front": "सर्व समोर आणा",
+    "listening": "{title} (ऐकत आहे)"
   },
   "help": {
     "title": "मदत",
@@ -62,7 +64,8 @@
     "show": "Alex दाखवा",
     "pause": "रांग थांबवा",
     "resume": "रांग पुन्हा सुरू करा",
-    "quit": "Alex बंद करा"
+    "quit": "Alex बंद करा",
+    "voiceOff": "व्हॉइस मोड बंद करा"
   },
   "saveCsv": {
     "title": "अर्जांची यादी जतन करा",

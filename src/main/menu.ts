@@ -14,6 +14,15 @@ export interface MenuContext {
   development: boolean;
   updateSettings: (patch: Partial<Settings>) => void;
   openLink: (link: ExternalLink) => void;
+  /**
+   * Voice mode's menu item, which carries its shortcut (`voice_shortcut`) while Alex is in front.
+   * Absent while the voice interface is hidden.
+   */
+  voice?: {
+    on: boolean;
+    /** The user's own toggle (`toggleVoiceMode`). */
+    toggle: () => void;
+  };
 }
 
 type Item = MenuItemConstructorOptions;
@@ -116,6 +125,21 @@ export function buildMenuTemplate(context: MenuContext): Item[] {
             ),
           ],
         },
+        ...(context.voice
+          ? ([
+              separator,
+              {
+                id: 'voice-mode',
+                label: t('view.voiceMode'),
+                type: 'checkbox',
+                checked: context.voice.on,
+                accelerator: settings().voice_shortcut,
+                // With the global shortcut on, the system already brings the key to Alex.
+                registerAccelerator: !settings().global_shortcut_enabled,
+                click: context.voice.toggle,
+              },
+            ] satisfies Item[])
+          : []),
         separator,
         { role: 'togglefullscreen', label: t('view.fullScreen') },
         ...(development

@@ -33,14 +33,16 @@
     "languageSystem": "Giống hệ thống",
     "fullScreen": "Toàn màn hình",
     "reload": "Tải lại",
-    "devTools": "Công cụ nhà phát triển"
+    "devTools": "Công cụ nhà phát triển",
+    "voiceMode": "Chế độ giọng nói"
   },
   "window": {
     "title": "Cửa sổ",
     "minimize": "Thu nhỏ",
     "zoom": "Phóng to",
     "close": "Đóng cửa sổ",
-    "front": "Đưa tất cả ra trước"
+    "front": "Đưa tất cả ra trước",
+    "listening": "{title} (đang nghe)"
   },
   "help": {
     "title": "Trợ giúp",
@@ -62,7 +64,8 @@
     "show": "Hiện Alex",
     "pause": "Tạm dừng hàng đợi",
     "resume": "Tiếp tục hàng đợi",
-    "quit": "Thoát Alex"
+    "quit": "Thoát Alex",
+    "voiceOff": "Tắt chế độ giọng nói"
   },
   "saveCsv": {
     "title": "Lưu danh sách hồ sơ ứng tuyển",

@@ -25,7 +25,8 @@ export default defineConfig({
       // Sandboxed preload scripts must be a single CommonJS file.
       externalizeDeps: false,
       rollupOptions: {
-        input: { index: resolve('src/preload/index.ts') },
+        // The floating pill has its own preload, with only its two channels.
+        input: { index: resolve('src/preload/index.ts'), pill: resolve('src/preload/pill.ts') },
         output: { format: 'cjs', entryFileNames: '[name].cjs' },
       },
     },
@@ -38,7 +39,13 @@ export default defineConfig({
     build: {
       // Inlined assets would need `data:` in the CSP.
       assetsInlineLimit: 0,
-      rollupOptions: { input: resolve('src/renderer/index.html') },
+      // The main window, and the floating pill that shows Voice mode is on.
+      rollupOptions: {
+        input: {
+          index: resolve('src/renderer/index.html'),
+          pill: resolve('src/renderer/pill.html'),
+        },
+      },
     },
   },
 });

@@ -33,14 +33,16 @@
     "languageSystem": "Wie das System",
     "fullScreen": "Vollbild",
     "reload": "Neu laden",
-    "devTools": "Entwicklertools"
+    "devTools": "Entwicklertools",
+    "voiceMode": "Sprachmodus"
   },
   "window": {
     "title": "Fenster",
     "minimize": "Minimieren",
     "zoom": "Zoomen",
     "close": "Fenster schließen",
-    "front": "Alle nach vorne bringen"
+    "front": "Alle nach vorne bringen",
+    "listening": "{title} (hört zu)"
   },
   "help": {
     "title": "Hilfe",
@@ -62,7 +64,8 @@
     "show": "Alex anzeigen",
     "pause": "Warteschlange pausieren",
     "resume": "Warteschlange fortsetzen",
-    "quit": "Alex beenden"
+    "quit": "Alex beenden",
+    "voiceOff": "Sprachmodus ausschalten"
   },
   "saveCsv": {
     "title": "Liste der Bewerbungen speichern",

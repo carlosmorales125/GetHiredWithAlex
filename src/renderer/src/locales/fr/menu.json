@@ -33,14 +33,16 @@
     "languageSystem": "Comme le système",
     "fullScreen": "Plein écran",
     "reload": "Recharger",
-    "devTools": "Outils de développement"
+    "devTools": "Outils de développement",
+    "voiceMode": "Mode vocal"
   },
   "window": {
     "title": "Fenêtre",
     "minimize": "Réduire",
     "zoom": "Zoom",
     "close": "Fermer la fenêtre",
-    "front": "Tout ramener au premier plan"
+    "front": "Tout ramener au premier plan",
+    "listening": "{title} (à l'écoute)"
   },
   "help": {
     "title": "Aide",
@@ -62,7 +64,8 @@
     "show": "Afficher Alex",
     "pause": "Mettre la file en pause",
     "resume": "Reprendre la file",
-    "quit": "Quitter Alex"
+    "quit": "Quitter Alex",
+    "voiceOff": "Désactiver le mode vocal"
   },
   "saveCsv": {
     "title": "Enregistrer la liste des candidatures",

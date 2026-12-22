@@ -168,6 +168,11 @@ export const voiceSends = {
   }),
   /** A reply finished playing (or was stopped): the microphone hears requests again. */
   'voice:played': z.strictObject({ id: speechIdSchema }),
+  /**
+   * Hold to talk (`listen_mode: 'hold_to_talk'`): the key or the bar's button went down or up.
+   * Only the main window's count; frames go on only while held.
+   */
+  'voice:ptt': z.strictObject({ held: z.boolean() }),
 };
 
 /** Voice messages from main. Spread into `ipcEvents`. */
@@ -194,4 +199,9 @@ export const voiceEvents = {
   }),
   /** Stop playing this reply now. */
   'voice:stopSpeaking': z.strictObject({ id: speechIdSchema }),
+  /**
+   * The Voice mode shortcut was pressed before the first-time notice was read: show the notice
+   * (which alone can turn Voice mode on then).
+   */
+  'voice:askNotice': z.null(),
 };

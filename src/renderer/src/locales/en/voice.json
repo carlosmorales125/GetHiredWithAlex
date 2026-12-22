@@ -193,16 +193,18 @@
     "dismiss": "Dismiss",
     "problem": {
       "denied": {
-        "mac": "Allow Alex in System Settings → Privacy & Security → Microphone.",
-        "windows": "Allow microphone access in Settings → Privacy & security → Microphone.",
-        "linux": "Check that a microphone is connected and allowed in your sound settings."
+        "mac": "Allow Alex in System Settings → Privacy & Security → Microphone, then turn Voice mode on again.",
+        "windows": "Allow microphone access in Settings → Privacy & security → Microphone, then turn Voice mode on again.",
+        "linux": "Check that a microphone is connected and allowed in your sound settings, then turn Voice mode on again."
       },
-      "restricted": "This computer doesn't let Alex use the microphone. Whoever manages it may need to allow it.",
-      "noDevice": "No microphone found. Connect one, then turn Voice mode off and on again.",
+      "restricted": "This computer doesn't let Alex use the microphone. Whoever manages it may need to allow it; then turn Voice mode on again.",
+      "noDevice": "No microphone found. Connect one, then turn Voice mode on again.",
       "modelMissing": "A speech model is missing. Alex is downloading it.",
       "modelDamaged": "A speech model was damaged. Alex is downloading it again.",
       "engineFailed": "Speech recognition couldn't start. Turn Voice mode off and on again, or type your request in Ask Alex."
-    }
+    },
+    "holdToTalk": "Hold to talk",
+    "holdHint": "Alex hears you only while you hold {key} or this button."
   },
   "announce": {
     "on": "Voice mode on. Alex is listening.",
@@ -212,7 +214,8 @@
     "idle": "Voice mode turned off after {minutes, plural, one {# minute} other {# minutes}} of silence.",
     "sleep": "Voice mode turned off because the computer went to sleep.",
     "lock": "Voice mode turned off because the computer was locked.",
-    "micLost": "Voice mode turned off because the microphone was disconnected or another app took it."
+    "micLost": "Voice mode turned off because the microphone was disconnected or another app took it.",
+    "micProblem": "Voice mode turned off because Alex can't use the microphone."
   },
   "notice": {
     "title": "Before you turn on Voice mode",
@@ -223,5 +226,9 @@
     "off": "To turn it off, click \"Voice mode: On\", press {shortcut}, or say \"Stop listening\".",
     "turnOn": "Turn on Voice mode",
     "notNow": "Not now"
+  },
+  "pill": {
+    "title": "Alex is listening",
+    "turnOff": "Turn off Voice mode"
   }
 }

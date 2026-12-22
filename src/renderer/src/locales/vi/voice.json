@@ -193,16 +193,18 @@
     "dismiss": "Đóng",
     "problem": {
       "denied": {
-        "mac": "Cho phép Alex trong Cài đặt hệ thống → Quyền riêng tư & Bảo mật → Micrô.",
-        "windows": "Cho phép truy cập micrô trong Cài đặt → Quyền riêng tư & bảo mật → Micrô.",
-        "linux": "Hãy kiểm tra micrô đã được cắm và được cho phép trong cài đặt âm thanh."
+        "mac": "Hãy cho phép Alex trong Cài đặt hệ thống → Quyền riêng tư & Bảo mật → Micrô, rồi bật lại chế độ giọng nói.",
+        "windows": "Hãy cho phép truy cập micrô trong Cài đặt → Quyền riêng tư & bảo mật → Micrô, rồi bật lại chế độ giọng nói.",
+        "linux": "Hãy kiểm tra micrô đã được cắm và được cho phép trong cài đặt âm thanh, rồi bật lại chế độ giọng nói."
       },
-      "restricted": "Máy tính này không cho Alex dùng micrô. Người quản lý máy có thể cần cho phép.",
-      "noDevice": "Không tìm thấy micrô. Hãy cắm micrô, rồi tắt và bật lại chế độ giọng nói.",
+      "restricted": "Máy tính này không cho Alex dùng micrô. Người quản lý máy có thể cần cho phép; sau đó hãy bật lại chế độ giọng nói.",
+      "noDevice": "Không tìm thấy micrô. Hãy cắm micrô, rồi bật lại chế độ giọng nói.",
       "modelMissing": "Thiếu một mô hình giọng nói. Alex đang tải xuống.",
       "modelDamaged": "Một mô hình giọng nói bị hỏng. Alex đang tải xuống lại.",
       "engineFailed": "Không khởi động được nhận dạng giọng nói. Hãy tắt và bật lại chế độ giọng nói, hoặc gõ yêu cầu trong Hỏi Alex."
-    }
+    },
+    "holdToTalk": "Giữ để nói",
+    "holdHint": "Alex chỉ nghe bạn khi bạn giữ {key} hoặc nút này."
   },
   "announce": {
     "on": "Đã bật chế độ giọng nói. Alex đang nghe.",
@@ -212,7 +214,8 @@
     "idle": "Chế độ giọng nói đã tắt sau {minutes, plural, other {# phút}} im lặng.",
     "sleep": "Chế độ giọng nói đã tắt vì máy tính chuyển sang chế độ ngủ.",
     "lock": "Chế độ giọng nói đã tắt vì máy tính bị khóa.",
-    "micLost": "Chế độ giọng nói đã tắt vì micrô bị ngắt kết nối hoặc ứng dụng khác đang dùng."
+    "micLost": "Chế độ giọng nói đã tắt vì micrô bị ngắt kết nối hoặc ứng dụng khác đang dùng.",
+    "micProblem": "Chế độ giọng nói đã tắt vì Alex không dùng được micrô."
   },
   "notice": {
     "title": "Trước khi bật chế độ giọng nói",
@@ -223,5 +226,9 @@
     "off": "Để tắt, hãy bấm \"Chế độ giọng nói: Bật\", nhấn {shortcut} hoặc nói \"Ngừng nghe\".",
     "turnOn": "Bật chế độ giọng nói",
     "notNow": "Để sau"
+  },
+  "pill": {
+    "title": "Alex đang nghe",
+    "turnOff": "Tắt chế độ giọng nói"
   }
 }

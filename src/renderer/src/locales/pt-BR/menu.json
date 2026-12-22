@@ -33,14 +33,16 @@
     "languageSystem": "Igual ao Sistema",
     "fullScreen": "Tela Cheia",
     "reload": "Recarregar",
-    "devTools": "Ferramentas do Desenvolvedor"
+    "devTools": "Ferramentas do Desenvolvedor",
+    "voiceMode": "Modo de Voz"
   },
   "window": {
     "title": "Janela",
     "minimize": "Minimizar",
     "zoom": "Zoom",
     "close": "Fechar Janela",
-    "front": "Trazer Tudo para a Frente"
+    "front": "Trazer Tudo para a Frente",
+    "listening": "{title} (ouvindo)"
   },
   "help": {
     "title": "Ajuda",
@@ -62,7 +64,8 @@
     "show": "Mostrar o Alex",
     "pause": "Pausar a fila",
     "resume": "Retomar a fila",
-    "quit": "Encerrar Alex"
+    "quit": "Encerrar Alex",
+    "voiceOff": "Desligar o modo de voz"
   },
   "saveCsv": {
     "title": "Salvar a lista de candidaturas",

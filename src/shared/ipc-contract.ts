@@ -39,7 +39,7 @@ import { documentEditSchema, documentPathSchema } from './document-edits';
 import { runIdSchema, runViewSchema } from './harness';
 import { queueBatchSchema, queueViewSchema } from './queue';
 import { screenNameSchema } from './screen-context';
-import { voiceEvents, voiceIpc, voiceSends } from './voice-ipc';
+import { voiceEvents, voiceIpc, voiceSends, voiceStatusSchema } from './voice-ipc';
 import { LANGUAGE_CODES, PSEUDO_RTL } from './languages';
 import { LOCAL_SERVER_KINDS } from './local-server';
 import { modelOverviewSchema } from './models';
@@ -124,6 +124,11 @@ const documentUndoSchema = z.discriminatedUnion('ok', [
 
 export const ipcContract = {
   ...voiceIpc,
+  /**
+   * The floating pill's Turn off button. Accepted only from the pill's own page, never from the
+   * main window or a job page; it can only turn Voice mode off.
+   */
+  'pill:turnOff': { input: z.void(), output: z.void() },
   'app:info': { input: z.void(), output: appInfoSchema },
   /** Where Alex keeps the user's documents, for "Delete all data" to name. */
   'data:info': {
@@ -435,6 +440,14 @@ export const ipcContract = {
 /** Every message main sends on its own. */
 export const ipcEvents = {
   ...voiceEvents,
+  /**
+   * To the floating pill only: where Voice mode is, and the look and language to show it in. The
+   * pill shows exactly while Voice mode is on.
+   */
+  'pill:status': z.strictObject({
+    phase: voiceStatusSchema.shape.phase,
+    appearance: appearanceSchema,
+  }),
   'settings:changed': appearanceSchema,
   'worker:statusChanged': workerStatusSchema,
   'openrouter:changed': openRouterStatusSchema,

@@ -82,6 +82,8 @@ export function readEnvironment() {
       ? join(process.resourcesPath, 'icons')
       : join(root, 'build/resources'),
     preloadFile: join(root, 'out/preload/index.cjs'),
+    /** The floating pill's own preload (Voice mode): `pill.onStatus` and `pill.turnOff` only. */
+    pillPreloadFile: join(root, 'out/preload/pill.cjs'),
     workerFile: join(root, 'out/main/worker.js'),
     migrationsFolder: app.isPackaged
       ? join(process.resourcesPath, 'migrations')

@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { createAudioRelay } from '../../src/main/voice/audio-relay';
 import { VoiceModeService } from '../../src/main/voice/voice-mode';
 
-function setup(shown = true) {
+function setup(shown = true, mode: 'hands_free' | 'hold_to_talk' = 'hands_free') {
   const main = { id: 1 };
   const voice = new VoiceModeService();
   const emit = vi.fn();
@@ -11,6 +11,7 @@ function setup(shown = true) {
     isMainWindow: (sender) => sender === main,
     voice,
     voiceUiShown: () => shown,
+    holdToTalk: () => mode === 'hold_to_talk',
     emit,
     onMicStatus,
   });
@@ -53,6 +54,41 @@ describe('relayFrames', () => {
   });
 });
 
+describe('hold to talk', () => {
+  it('relays frames only while the key or button is held', () => {
+    const { main, voice, emit, relay } = setup(true, 'hold_to_talk');
+    voice.set(true, 'user');
+    relay.relayFrames(main, frames());
+    expect(emit).not.toHaveBeenCalled();
+    relay.ptt(main, true);
+    relay.relayFrames(main, frames());
+    expect(emit).toHaveBeenCalledTimes(1);
+    relay.ptt(main, false);
+    relay.relayFrames(main, frames());
+    expect(emit).toHaveBeenCalledTimes(1);
+  });
+
+  it('takes the hold only from the main window, and forgets it when Voice mode goes off', () => {
+    const { main, voice, emit, relay } = setup(true, 'hold_to_talk');
+    voice.set(true, 'user');
+    relay.ptt({ id: 2 }, true);
+    relay.relayFrames(main, frames());
+    expect(emit).not.toHaveBeenCalled();
+    relay.ptt(main, true);
+    voice.set(false, 'user');
+    voice.set(true, 'user');
+    relay.relayFrames(main, frames());
+    expect(emit).not.toHaveBeenCalled();
+  });
+
+  it('a hold never relays while Voice mode is off', () => {
+    const { main, emit, relay } = setup(true, 'hold_to_talk');
+    relay.ptt(main, true);
+    relay.relayFrames(main, frames());
+    expect(emit).not.toHaveBeenCalled();
+  });
+});
+
 describe('micStatus', () => {
   it('turns Voice mode off when the microphone is lost', () => {
     const { main, voice, relay } = setup();
@@ -78,5 +114,16 @@ describe('micStatus', () => {
     relay.micStatus({ id: 2 }, 'no_device');
     relay.micStatus(main, 'lost');
     expect(onMicStatus.mock.calls).toEqual([['denied']]);
+  });
+
+  it('turns Voice mode off for a refused or missing microphone, after telling the bar', () => {
+    for (const status of ['denied', 'restricted', 'no_device'] as const) {
+      const { main, voice, relay, onMicStatus } = setup();
+      voice.set(true, 'user');
+      onMicStatus.mockImplementation(() => expect(voice.get().on).toBe(true));
+      relay.micStatus(main, status);
+      expect(onMicStatus).toHaveBeenCalledWith(status);
+      expect(voice.get()).toMatchObject({ on: false, offReason: 'mic_lost' });
+    }
   });
 });

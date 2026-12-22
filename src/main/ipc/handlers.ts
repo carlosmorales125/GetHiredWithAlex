@@ -1,3 +1,4 @@
+import type { Settings } from '@shared/settings';
 import type { EmailService } from '../services/email-service';
 import type { LegalService } from '../services/legal-service';
 import type { SupportService } from '../services/support-service';
@@ -79,6 +80,11 @@ export function registerHandlers(
     support: SupportService;
     onDownloadProgress: (progress: { model: string; fraction: number | null }) => void;
     appearance: () => Appearance;
+    /**
+     * Checks a settings change before it is saved; throws (`shortcut_taken`) for a Voice mode
+     * shortcut Alex can't use.
+     */
+    checkSettings?: (patch: Partial<Settings>) => void;
     focusApp: () => void;
     /** Words for the save dialog, in the interface's language. */
     saveCopyWords: (format: 'pdf' | 'docx') => { title: string; fileType: string };
@@ -122,6 +128,7 @@ export function registerHandlers(
   handle('app:reportTranslation', (report) => system.reportTranslation(report));
   handle('settings:get', () => appearance());
   handle('settings:set', (patch) => {
+    services.checkSettings?.(patch as Partial<Settings>);
     settings.update(patch as Parameters<SettingsService['update']>[0]);
     return appearance();
   });

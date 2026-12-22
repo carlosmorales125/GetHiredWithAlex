@@ -33,14 +33,16 @@
     "languageSystem": "سسٹم کے مطابق",
     "fullScreen": "پوری اسکرین",
     "reload": "دوبارہ لوڈ کریں",
-    "devTools": "ڈویلپر ٹولز"
+    "devTools": "ڈویلپر ٹولز",
+    "voiceMode": "وائس موڈ"
   },
   "window": {
     "title": "ونڈو",
     "minimize": "چھوٹا کریں",
     "zoom": "زوم",
     "close": "ونڈو بند کریں",
-    "front": "سب کو سامنے لائیں"
+    "front": "سب کو سامنے لائیں",
+    "listening": "{title} (سن رہی ہے)"
   },
   "help": {
     "title": "مدد",
@@ -62,7 +64,8 @@
     "show": "Alex دکھائیں",
     "pause": "قطار روکیں",
     "resume": "قطار جاری رکھیں",
-    "quit": "Alex بند کریں"
+    "quit": "Alex بند کریں",
+    "voiceOff": "وائس موڈ بند کریں"
   },
   "saveCsv": {
     "title": "درخواستوں کی فہرست محفوظ کریں",

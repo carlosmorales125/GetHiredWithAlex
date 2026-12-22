@@ -33,14 +33,16 @@
     "languageSystem": "زي النظام",
     "fullScreen": "ملء الشاشة",
     "reload": "إعادة تحميل",
-    "devTools": "أدوات المطورين"
+    "devTools": "أدوات المطورين",
+    "voiceMode": "الوضع الصوتي"
   },
   "window": {
     "title": "نافذة",
     "minimize": "تصغير",
     "zoom": "تكبير",
     "close": "اقفل النافذة",
-    "front": "هات الكل لقدام"
+    "front": "هات الكل لقدام",
+    "listening": "{title} (بيسمع)"
   },
   "help": {
     "title": "مساعدة",
@@ -62,7 +64,8 @@
     "show": "اعرض Alex",
     "pause": "وقّف الطابور مؤقتًا",
     "resume": "كمّل الطابور",
-    "quit": "اقفل Alex"
+    "quit": "اقفل Alex",
+    "voiceOff": "اقفل الوضع الصوتي"
   },
   "saveCsv": {
     "title": "سيّف قايمة التقديمات",

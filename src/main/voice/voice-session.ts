@@ -227,7 +227,9 @@ export class VoiceSession {
       this.ready = false;
       this.stopSpeaking();
       void this.options.call('voice:stop', undefined).catch(() => {});
-      this.change({ phase: 'off', missing: [], heard: null, cloud: false, problem: null });
+      // A refused or missing microphone stays for the off note, which says how to allow it.
+      const kept = state.offReason === 'mic_lost' && this.micProblem() ? this.status.problem : null;
+      this.change({ phase: 'off', missing: [], heard: null, cloud: false, problem: kept });
     }
   }
 

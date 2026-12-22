@@ -33,14 +33,16 @@
     "languageSystem": "与系统相同",
     "fullScreen": "全屏",
     "reload": "重新加载",
-    "devTools": "开发者工具"
+    "devTools": "开发者工具",
+    "voiceMode": "语音模式"
   },
   "window": {
     "title": "窗口",
     "minimize": "最小化",
     "zoom": "缩放",
     "close": "关闭窗口",
-    "front": "前置全部窗口"
+    "front": "前置全部窗口",
+    "listening": "{title}（聆听中）"
   },
   "help": {
     "title": "帮助",
@@ -62,7 +64,8 @@
     "show": "显示Alex",
     "pause": "暂停队列",
     "resume": "继续队列",
-    "quit": "退出Alex"
+    "quit": "退出Alex",
+    "voiceOff": "关闭语音模式"
   },
   "saveCsv": {
     "title": "保存申请列表",

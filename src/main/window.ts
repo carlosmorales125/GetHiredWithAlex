@@ -14,7 +14,8 @@ import {
   wasMaximized,
 } from './window-state';
 
-const background = () => WINDOW_BACKGROUND[nativeTheme.shouldUseDarkColors ? 'dark' : 'light'];
+export const background = () =>
+  WINDOW_BACKGROUND[nativeTheme.shouldUseDarkColors ? 'dark' : 'light'];
 
 const webPages = new WeakSet<WebContents>();
 /** For the hidden window that reads job postings. It may move between web pages, and nowhere else. */
@@ -109,4 +110,20 @@ export function focusWindow(window: BrowserWindow): void {
   if (window.isMinimized()) window.restore();
   window.show();
   window.focus();
+}
+
+/**
+ * Keeps the window's title as its page sets it, passed through `decorate` (" (listening)" while
+ * Voice mode is on). Returns what to call when `decorate` would give another answer.
+ */
+export function decorateTitle(window: BrowserWindow, decorate: (title: string) => string) {
+  let title = window.getTitle();
+  window.on('page-title-updated', (event, next) => {
+    event.preventDefault();
+    title = next;
+    window.setTitle(decorate(title));
+  });
+  return () => {
+    if (!window.isDestroyed()) window.setTitle(decorate(title));
+  };
 }

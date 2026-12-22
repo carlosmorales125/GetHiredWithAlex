@@ -159,6 +159,10 @@ const api = {
     onSpeakSystem: subscribe('voice:speakSystem'),
     onStopSpeaking: subscribe('voice:stopSpeaking'),
     played: (id: string) => send('voice:played', { id }),
+    /** Hold to talk: the key or the bar's button went down (true) or up (false). */
+    ptt: (held: boolean) => send('voice:ptt', { held }),
+    /** The shortcut was pressed before the first-time notice was read. */
+    onAskNotice: subscribe('voice:askNotice'),
   },
   voiceModels: {
     list: () => invoke('voiceModels:list'),

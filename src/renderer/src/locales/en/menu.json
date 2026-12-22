@@ -33,14 +33,16 @@
     "languageSystem": "Same as System",
     "fullScreen": "Full Screen",
     "reload": "Reload",
-    "devTools": "Developer Tools"
+    "devTools": "Developer Tools",
+    "voiceMode": "Voice Mode"
   },
   "window": {
     "title": "Window",
     "minimize": "Minimize",
     "zoom": "Zoom",
     "close": "Close Window",
-    "front": "Bring All to Front"
+    "front": "Bring All to Front",
+    "listening": "{title} (listening)"
   },
   "help": {
     "title": "Help",
@@ -62,7 +64,8 @@
     "show": "Show Alex",
     "pause": "Pause the queue",
     "resume": "Resume the queue",
-    "quit": "Quit Alex"
+    "quit": "Quit Alex",
+    "voiceOff": "Turn off Voice mode"
   },
   "saveCsv": {
     "title": "Save the list of applications",

@@ -44,6 +44,31 @@ describe('application menu', () => {
     }
   });
 
+  it('carries the Voice mode shortcut only while the voice interface shows', async () => {
+    expect(flatten(await build()).find((item) => item.id === 'voice-mode')).toBeUndefined();
+    const toggle = vi.fn();
+    const item = flatten(await build({ voice: { on: true, toggle } })).find(
+      (entry) => entry.id === 'voice-mode',
+    )!;
+    expect(item).toMatchObject({
+      label: 'Voice Mode',
+      type: 'checkbox',
+      checked: true,
+      accelerator: 'CommandOrControl+Shift+V',
+      registerAccelerator: true,
+    });
+    item.click?.(...([] as unknown as Parameters<NonNullable<typeof item.click>>));
+    expect(toggle).toHaveBeenCalledTimes(1);
+    // With the global shortcut, the system brings the key; the menu only shows it.
+    const global = flatten(
+      await build({
+        voice: { on: false, toggle },
+        settings: () => ({ ...DEFAULT_SETTINGS, global_shortcut_enabled: true }),
+      }),
+    ).find((entry) => entry.id === 'voice-mode')!;
+    expect(global).toMatchObject({ checked: false, registerAccelerator: false });
+  });
+
   it('offers reload and developer tools only in development', async () => {
     const roles = async (development: boolean) =>
       flatten(await build({ development })).map((i) => i.role);

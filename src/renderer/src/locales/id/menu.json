@@ -33,14 +33,16 @@
     "languageSystem": "Sama dengan Sistem",
     "fullScreen": "Layar Penuh",
     "reload": "Muat Ulang",
-    "devTools": "Alat Pengembang"
+    "devTools": "Alat Pengembang",
+    "voiceMode": "Mode Suara"
   },
   "window": {
     "title": "Jendela",
     "minimize": "Minimalkan",
     "zoom": "Zoom",
     "close": "Tutup Jendela",
-    "front": "Bawa Semua ke Depan"
+    "front": "Bawa Semua ke Depan",
+    "listening": "{title} (mendengarkan)"
   },
   "help": {
     "title": "Bantuan",
@@ -62,7 +64,8 @@
     "show": "Tampilkan Alex",
     "pause": "Jeda antrean",
     "resume": "Lanjutkan antrean",
-    "quit": "Keluar dari Alex"
+    "quit": "Keluar dari Alex",
+    "voiceOff": "Matikan mode suara"
   },
   "saveCsv": {
     "title": "Simpan daftar lamaran",

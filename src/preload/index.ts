@@ -177,6 +177,13 @@ const api = {
     remove: (id: IpcInput<'voiceModels:remove'>['id']) => invoke('voiceModels:remove', { id }),
     removeAll: () => invoke('voiceModels:removeAll'),
   },
+  /** What a request asks of the review of documents. */
+  review: {
+    /** Save what was typed now; answer with `flushed`. */
+    onFlush: subscribe('review:flush'),
+    flushed: (id: string) => send('review:flushed', { id }),
+    onShowChanges: subscribe('review:showChanges'),
+  },
   commands: {
     send: (text: string) => invoke('commands:send', { text }),
     confirm: (input: IpcInput<'commands:confirm'>) => invoke('commands:confirm', input),

@@ -68,7 +68,7 @@ const questions: Record<string, { graph: 'application' | 'apply'; question: unkn
 
 const EXPECTED: Record<string, string[]> = {
   fit_check: ['continue', 'reassess', 'decline'],
-  review_documents: ['approve', 'rewrite_resume', 'rewrite_letter'],
+  review_documents: ['approve', 'rewrite_resume', 'rewrite_letter', 'switch_style'],
   choose_letter_style: ['style'],
   choose_apply_mode: ['myself', 'agent'],
   await_manual_outcome: ['not_now'],
@@ -81,6 +81,8 @@ const EXPECTED: Record<string, string[]> = {
   await_directive: ['continue', 'stop'],
   review_before_submit: [],
 };
+
+const STYLE = '44444444-4444-4444-8444-444444444444';
 
 function setup(kind: string, override?: unknown, resumeName?: (id: string) => string | null) {
   const entry = questions[kind]!;
@@ -109,6 +111,7 @@ function setup(kind: string, override?: unknown, resumeName?: (id: string) => st
     applications: applications as never,
     apply,
     ...(resumeName ? { resumeName } : {}),
+    styles: () => [{ id: STYLE, name: 'Warm' }],
   });
   return {
     service,
@@ -159,7 +162,7 @@ describe('InterruptService', () => {
       setup('review_documents')
         .service.pending(ID)!
         .options.map((o) => o.needsValue),
-    ).toEqual([undefined, 'text', 'text']);
+    ).toEqual([undefined, 'text', 'text', 'style']);
     expect(setup('choose_letter_style').service.pending(ID)!.options[0]!.needsValue).toBe('style');
     expect(setup('ask_person').service.pending(ID)!.options[0]!.needsValue).toBe('text');
   });
@@ -275,7 +278,7 @@ describe('InterruptService', () => {
     });
   });
 
-  it('rewrite maps part and wish', async () => {
+  it('rewrite maps part and wish, with the documents as last saved', async () => {
     const s = setup('review_documents');
     const key = s.service.pending(ID)!.key;
     expect(await s.service.answer(ID, key, 'rewrite_letter', 'shorter')).toBe('ok');
@@ -283,6 +286,45 @@ describe('InterruptService', () => {
       action: 'rewrite',
       part: 'letter',
       wish: 'shorter',
+      resume: { ...resume, summary: 'new' },
+      letter: { ...letter, greeting: 'new' },
+    });
+    expect(
+      await s.service.answer(ID, key, 'rewrite_resume', 'shorter', { section: 'summary' }),
+    ).toBe('ok');
+    expect(s.applications.answer).toHaveBeenLastCalledWith(ID, {
+      action: 'rewrite',
+      part: 'resume',
+      section: 'summary',
+      wish: 'shorter',
+      resume: { ...resume, summary: 'new' },
+      letter: { ...letter, greeting: 'new' },
+    });
+  });
+
+  it('switches the letter to one of the styles it lists, keeping the resume', async () => {
+    const s = setup('review_documents');
+    const pending = s.service.pending(ID)!;
+    const option = pending.options.find(({ id }) => id === 'switch_style')!;
+    expect(option.needsValue).toBe('style');
+    expect(option.choices).toEqual([
+      { id: STYLE, name: 'Warm' },
+      { id: 'built-in', name: null },
+    ]);
+    expect(await s.service.answer(ID, pending.key, 'switch_style', 'nope')).toBe('not_offered');
+    expect(await s.service.answer(ID, pending.key, 'switch_style')).toBe('not_offered');
+    expect(s.applications.answer).not.toHaveBeenCalled();
+    expect(await s.service.answer(ID, pending.key, 'switch_style', STYLE)).toBe('ok');
+    expect(s.applications.answer).toHaveBeenCalledWith(ID, {
+      action: 'switch',
+      styleId: STYLE,
+      resume: { ...resume, summary: 'new' },
+    });
+    expect(await s.service.answer(ID, pending.key, 'switch_style', 'built-in')).toBe('ok');
+    expect(s.applications.answer).toHaveBeenLastCalledWith(ID, {
+      action: 'switch',
+      styleId: null,
+      resume: { ...resume, summary: 'new' },
     });
   });
 

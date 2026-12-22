@@ -68,7 +68,8 @@
     "answer": "Beantworten",
     "skip": "Überspringen",
     "stop": "Stoppen",
-    "not_now": "Jetzt nicht"
+    "not_now": "Jetzt nicht",
+    "switch_style": "Anschreiben in einem anderen Stil schreiben"
   },
   "setting": {
     "voice_speed": "Sprechtempo",
@@ -80,7 +81,7 @@
   },
   "readBack": {
     "approve": "Lebenslauf und Anschreiben freigeben? Alex speichert sie dann als Dateien.",
-    "switchLetterStyle": "Das Anschreiben im Stil {style} neu schreiben? Ihr Lebenslauf bleibt, wie er ist.",
+    "switchLetterStyle": "Soll Alex das Anschreiben im Stil {style} neu schreiben? Ihr Lebenslauf bleibt, wie er ist.",
     "option": "{kind}: {option}. Soll es weitergehen?",
     "value": "Die Frage im Formular beantworten mit: {value}. Soll es weitergehen?"
   },
@@ -154,7 +155,25 @@
     "help": "Das können Sie in diesem Bereich fragen.",
     "stopListening": "Der Sprachmodus ist aus.",
     "ignored": "Okay, das lasse ich.",
-    "busy": "Ich arbeite noch an Ihrer letzten Anfrage. Fragen Sie gleich noch einmal."
+    "busy": "Ich arbeite noch an Ihrer letzten Anfrage. Fragen Sie gleich noch einmal.",
+    "edited": "Erledigt. Alex hat geändert: {changes}",
+    "edit": {
+      "busy": "Alex kann die Dokumente gerade nicht ändern. Versuchen Sie es gleich noch einmal.",
+      "bad_edit": "Diesen Teil gibt es nicht, daher hat sich nichts geändert. Prüfen Sie die Nummer und versuchen Sie es erneut.",
+      "untrue": "Diese Änderung würde etwas sagen, das Ihr Lebenslauf nicht belegt, daher hat Alex sie nicht vorgenommen.",
+      "no_change": "Damit bliebe das Dokument, wie es ist, daher hat sich nichts geändert."
+    },
+    "undone": "Rückgängig gemacht. Der frühere Text ist wieder da.",
+    "redone": "Wiederhergestellt. Die Änderung ist wieder da.",
+    "nothingToUndo": "Es gibt nichts rückgängig zu machen.",
+    "nothingToRedo": "Es gibt nichts zu wiederholen.",
+    "changesShown": "Das hat Alex geändert.",
+    "noChanges": "Alex hat diese Dokumente nicht geändert.",
+    "exported": "Ihre Dokumente sind wieder als Dateien gespeichert.",
+    "notYetApproved": "Geben Sie Ihre Dokumente zuerst frei. Alex speichert sie dann als Dateien.",
+    "approved": "Freigegeben. Alex speichert Lebenslauf und Anschreiben als Dateien.",
+    "working": "Wird erledigt. Der neue Text erscheint in der Prüfung, sobald er fertig ist.",
+    "onlyAtReview": "Das kann Alex nur, während Sie Ihre Dokumente prüfen."
   },
   "placeholder": {
     "dictated": "(was Sie eingegeben haben)",
@@ -349,5 +368,39 @@
   "pill": {
     "title": "Alex hört zu",
     "turnOff": "Sprachmodus ausschalten"
+  },
+  "wish": {
+    "again": "Schreib es neu.",
+    "tone": {
+      "formal": "Schreib das Anschreiben in einem formellen Ton neu.",
+      "warm": "Schreib das Anschreiben in einem warmen, persönlichen Ton neu.",
+      "plain": "Schreib das Anschreiben in einem schlichten, direkten Ton neu.",
+      "lively": "Schreib das Anschreiben in einem lebendigen Ton neu."
+    },
+    "length": {
+      "short": "Schreib das Anschreiben kurz neu: etwa 200 Wörter.",
+      "medium": "Schreib das Anschreiben in mittlerer Länge neu: etwa 320 Wörter.",
+      "long": "Schreib das Anschreiben lang neu: etwa 450 Wörter."
+    }
+  },
+  "change": {
+    "summary": "Profil",
+    "greeting": "Anrede",
+    "closing": "Grußformel",
+    "paragraph": "Absatz {number}",
+    "paragraphs": "{count, plural, one {# Absatz} other {# Absätze}}",
+    "lines": "{count, plural, one {# Aufzählungspunkt} other {# Aufzählungspunkte}} unter {entry}",
+    "keywords": "{count, plural, one {# Fähigkeit} other {# Fähigkeiten}} unter {entry}",
+    "entry": "{section}: {entry}"
+  },
+  "section": {
+    "work": "Berufserfahrung",
+    "education": "Ausbildung",
+    "skills": "Kenntnisse",
+    "projects": "Projekte",
+    "certifications": "Lizenzen und Zertifikate",
+    "awards": "Auszeichnungen",
+    "languages": "Sprachen",
+    "other": "Weitere Abschnitte"
   }
 }

@@ -1,4 +1,5 @@
 import { useMutation } from '@tanstack/react-query';
+import { useReviewRequests } from '@/features/voice/review-requests';
 import { useReportContext } from '@/features/voice/screen-context';
 import { useEffect, useEffectEvent, useId, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -527,10 +528,22 @@ export interface EditsView {
   redoLast: () => boolean;
 }
 
-/** What Alex changed last in each document, with Undo and Redo, also on Cmd/Ctrl+Z. */
-export function EditChanges({ edits }: { edits: EditsView }) {
+/**
+ * What Alex changed last in each document, with Undo and Redo, also on Cmd/Ctrl+Z. Each `show`
+ * (a request to show the changes) brings them into view with the focus on the first heading, or on
+ * the review's title when Alex changed nothing.
+ */
+export function EditChanges({ edits, show = 0 }: { edits: EditsView; show?: number }) {
   const { t } = useTranslation('applications');
   const id = useId();
+  const root = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (show === 0) return;
+    const heading =
+      root.current?.querySelector<HTMLElement>('h3') ?? document.getElementById('review-title');
+    heading?.focus();
+    heading?.scrollIntoView({ block: 'start' });
+  }, [show]);
   const keys = useEffectEvent((event: KeyboardEvent) => {
     if (event.defaultPrevented || event.altKey || !(event.metaKey || event.ctrlKey)) return;
     if (event.key.toLowerCase() !== 'z' || isTextField(event.target)) return;
@@ -544,11 +557,11 @@ export function EditChanges({ edits }: { edits: EditsView }) {
   }, []);
   if (edits.shown.length === 0) return null;
   return (
-    <div className="mt-6 space-y-4">
+    <div ref={root} className="mt-6 space-y-4">
       {edits.shown.map(({ kind, edited, redoable, changes, doc }) => (
         <div key={kind}>
           {changes.length > 0 && (
-            <Changes changes={changes} doc={doc} headingId={`${id}-${kind}`} />
+            <Changes changes={changes} doc={doc} headingId={`${id}-${kind}`} focusable />
           )}
           <div className="mt-3 flex flex-wrap gap-3">
             {/* Both stay, so the focus stays on the one just used. */}
@@ -615,6 +628,12 @@ function Editor({
     setDocuments({ letter, resume: { ...resume, ...patch } });
   const changeLetter = (patch: Partial<Letter>) =>
     setDocuments({ resume, letter: { ...letter, ...patch } });
+  // A request to approve or write again waits for this: the typing not saved yet is saved now.
+  const shown = useReviewRequests(id, () =>
+    edits.isSaved(documents)
+      ? Promise.resolve()
+      : window.api.applications.saveDocuments({ id, round: review.round, ...cleaned(documents) }),
+  );
   const answer = useMutation({
     mutationFn: async (given: ApplicationAnswer) => {
       // Kept as the user's own version first, while this review is still open.
@@ -645,13 +664,13 @@ function Editor({
           if (!event.currentTarget.contains(event.relatedTarget)) setFocus(null);
         }}
       >
-        <h2 id="review-title" className="text-2xl font-bold">
+        <h2 id="review-title" tabIndex={-1} className="text-2xl font-bold">
           {t('review.title')}
         </h2>
         <p className="mt-2">{t('review.lead', { resume: isolate(nameOf(review.resumeId)) })}</p>
         <Conventions jobCountry={jobCountry} />
         <Problems review={review} />
-        <EditChanges edits={edits} />
+        <EditChanges edits={edits} show={shown} />
         <div className="mt-6 grid gap-6 @3xl:grid-cols-2">
           <StyleUsed review={review} />
           <Notes title={t('review.changes')} items={review.changes} />

@@ -442,8 +442,8 @@ export class ApplicationService {
       if (result.success) {
         const { fits, resumeId, declined, tailored, letter, language, letterStyleId } = result.data;
         // The approved documents, if the user changed them.
-        if (tailored) this.keep(row.id, 'resume', tailored, { author: 'you' });
-        if (letter) this.keep(row.id, 'letter', letter, { author: 'you' });
+        if (tailored) this.keep(row.id, 'resume', tailored, { author: 'you', approved: true });
+        if (letter) this.keep(row.id, 'letter', letter, { author: 'you', approved: true });
         const exporting = !declined && tailored && letter;
         this.change(row.id, {
           status: declined ? 'not_a_match' : 'documents_ready',
@@ -502,6 +502,8 @@ export class ApplicationService {
 
   /**
    * Saves a version, unless it is the same as the latest one, or this review's was saved already.
+   * `approved`: the user approved it, so Undo stops there. The same text as an edit's version is
+   * kept again as the user's own, or Undo would take back what was approved.
    */
   private keep(
     id: string,
@@ -511,14 +513,21 @@ export class ApplicationService {
       author,
       round = null,
       problems = [],
-    }: { author: 'alex' | 'you'; round?: number | null; problems?: ClaimProblem[] },
+      approved = false,
+    }: {
+      author: 'alex' | 'you';
+      round?: number | null;
+      problems?: ClaimProblem[];
+      approved?: boolean;
+    },
   ): void {
     const database = this.options.database;
     if (!database) return;
     const versions = this.documents(id).filter((version) => version.kind === kind);
     const latest = versions.at(-1);
     const contentJson = JSON.stringify(content);
-    if (latest && JSON.stringify(latest.content) === contentJson) return;
+    const same = latest !== undefined && JSON.stringify(latest.content) === contentJson;
+    if (same && !(approved && latest.cause !== null)) return;
     const seen = database.db
       .select({ round: documents.round })
       .from(documents)

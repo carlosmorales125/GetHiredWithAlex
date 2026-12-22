@@ -145,6 +145,20 @@ export class DocumentEditService {
     };
   }
 
+  /** Whether Undo would take something back now, without doing it. */
+  canUndo(id: string, kind: DocumentKind): boolean {
+    if (!this.editable(id)) return false;
+    const top = this.rows(id, kind)
+      .filter((row) => row.undone === 0)
+      .at(-1);
+    return top !== undefined && top.cause !== null;
+  }
+
+  /** Whether Redo would bring something back now, without doing it. */
+  canRedo(id: string, kind: DocumentKind): boolean {
+    return this.editable(id) && this.rows(id, kind).some((row) => row.undone === 1);
+  }
+
   /** Only while the documents are approved or the user reviews them. */
   private editable(id: string): boolean {
     const application = this.options.applications.get(id);

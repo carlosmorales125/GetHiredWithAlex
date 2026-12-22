@@ -1,5 +1,7 @@
 // What Alex says, in words: the panel shows it (renderer) and main speaks it (voice-session.ts).
 
+import { z } from 'zod';
+import { changePartSchema, changePartText, type ChangeWords } from '@shared/document-changes';
 import type { Reply } from '@shared/replies';
 
 /** Looks up a key with values, in any namespace (`ns:key`). */
@@ -17,6 +19,33 @@ function listOf(value: string | number | undefined): string[] {
   } catch {
     return [];
   }
+}
+
+const changesSchema = z.array(changePartSchema).max(200);
+
+/** Where a document changed, as the executor sent it (a JSON array of parts), in words. */
+function changesOf(value: string | number | undefined, t: Translate): string[] {
+  if (typeof value !== 'string') return [];
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(value);
+  } catch {
+    return [];
+  }
+  const parts = changesSchema.safeParse(parsed);
+  if (!parts.success) return [];
+  const words: ChangeWords = {
+    summary: t('voice:change.summary'),
+    greeting: t('voice:change.greeting'),
+    closing: t('voice:change.closing'),
+    paragraph: (number) => t('voice:change.paragraph', { number }),
+    paragraphs: (count) => t('voice:change.paragraphs', { count }),
+    section: (section) => t(`voice:section.${section}`),
+    entry: (section, entry) => t('voice:change.entry', { section, entry: isolate(entry) }),
+    lines: (count, entry) => t('voice:change.lines', { count, entry: isolate(entry) }),
+    keywords: (count, entry) => t('voice:change.keywords', { count, entry: isolate(entry) }),
+  };
+  return parts.data.map((part) => changePartText(part, words));
 }
 
 /** A label for a value code sent, or the value itself where there is none. */
@@ -77,6 +106,12 @@ export function replyText(
     const named =
       reply.key === 'reply.clarify.options' ? options.map(optionOf) : options.map(isolate);
     values.options = new Intl.ListFormat(language, { type: 'disjunction' }).format(named);
+  }
+  if ('changes' in given) {
+    const changes = changesOf(given.changes, t);
+    // Parts that can't be read name nothing: Alex only says it is done.
+    if (changes.length === 0) return t('voice:reply.done');
+    values.changes = new Intl.ListFormat(language, { type: 'conjunction' }).format(changes);
   }
   if ('companies' in given) {
     values.companies = new Intl.ListFormat(language, { type: 'conjunction' }).format(

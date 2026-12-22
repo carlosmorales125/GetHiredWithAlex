@@ -68,7 +68,8 @@
     "answer": "Answer it",
     "skip": "Skip it",
     "stop": "Stop",
-    "not_now": "Not now"
+    "not_now": "Not now",
+    "switch_style": "Write the cover letter in another style"
   },
   "setting": {
     "voice_speed": "Voice speed",
@@ -80,7 +81,7 @@
   },
   "readBack": {
     "approve": "Approve your resume and cover letter? Alex then saves them as files.",
-    "switchLetterStyle": "Write the cover letter again in the style {style}? Your resume stays as it is.",
+    "switchLetterStyle": "Should Alex write the cover letter again in the style {style}? Your resume stays as it is.",
     "option": "{kind}: {option}. Go ahead?",
     "value": "Answer the question on the form with: {value}. Go ahead?"
   },
@@ -154,7 +155,25 @@
     "help": "Here's what you can ask on this screen.",
     "stopListening": "Voice mode is off.",
     "ignored": "OK, I'll leave that.",
-    "busy": "I'm still working on your last request. Ask again in a moment."
+    "busy": "I'm still working on your last request. Ask again in a moment.",
+    "edited": "Done. Alex changed: {changes}",
+    "edit": {
+      "busy": "Alex can't change the documents right now. Try again in a moment.",
+      "bad_edit": "That part isn't there, so nothing changed. Check the number and try again.",
+      "untrue": "That change would say something your resume doesn't back up, so Alex didn't make it.",
+      "no_change": "That would leave the document as it is, so nothing changed."
+    },
+    "undone": "Undone. The earlier text is back.",
+    "redone": "Redone. The change is back.",
+    "nothingToUndo": "There is nothing to undo.",
+    "nothingToRedo": "There is nothing to redo.",
+    "changesShown": "Here's what Alex changed.",
+    "noChanges": "Alex hasn't changed these documents.",
+    "exported": "Your documents are saved as files again.",
+    "notYetApproved": "Approve your documents first. Alex saves them as files then.",
+    "approved": "Approved. Alex is saving your resume and cover letter as files.",
+    "working": "Working on it. The new text shows on the review when it's ready.",
+    "onlyAtReview": "Alex can do that only while you check your documents."
   },
   "placeholder": {
     "dictated": "(what you typed)",
@@ -349,5 +368,39 @@
   "pill": {
     "title": "Alex is listening",
     "turnOff": "Turn off Voice mode"
+  },
+  "wish": {
+    "again": "Write it again.",
+    "tone": {
+      "formal": "Write the letter again in a formal tone.",
+      "warm": "Write the letter again in a warm and personal tone.",
+      "plain": "Write the letter again in a plain and direct tone.",
+      "lively": "Write the letter again in a lively tone."
+    },
+    "length": {
+      "short": "Write the letter again, short: about 200 words.",
+      "medium": "Write the letter again at medium length: about 320 words.",
+      "long": "Write the letter again, long: about 450 words."
+    }
+  },
+  "change": {
+    "summary": "Summary",
+    "greeting": "Greeting",
+    "closing": "Closing",
+    "paragraph": "Paragraph {number}",
+    "paragraphs": "{count, plural, one {# paragraph} other {# paragraphs}}",
+    "lines": "{count, plural, one {# bullet} other {# bullets}} under {entry}",
+    "keywords": "{count, plural, one {# skill} other {# skills}} under {entry}",
+    "entry": "{section}: {entry}"
+  },
+  "section": {
+    "work": "Work experience",
+    "education": "Education",
+    "skills": "Skills",
+    "projects": "Projects",
+    "certifications": "Licenses and certifications",
+    "awards": "Awards",
+    "languages": "Languages",
+    "other": "Other sections"
   }
 }

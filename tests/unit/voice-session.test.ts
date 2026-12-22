@@ -390,6 +390,7 @@ describe('VoiceSession', () => {
       {
         context: {} as never,
         held: {},
+        request: 'stop listening',
       },
     );
     expect(voice.get()).toMatchObject({ on: false, offReason: 'user' });

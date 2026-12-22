@@ -243,6 +243,7 @@ export class CommandService {
     const result = this.options.executor.execute(runId, checked.command, {
       context: run.context,
       held,
+      request: run.entry.text,
     });
     run.done = { command, result };
     return result;

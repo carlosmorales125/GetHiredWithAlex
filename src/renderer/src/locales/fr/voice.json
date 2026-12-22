@@ -68,7 +68,8 @@
     "answer": "Répondre",
     "skip": "Passer",
     "stop": "Arrêter",
-    "not_now": "Pas maintenant"
+    "not_now": "Pas maintenant",
+    "switch_style": "Écrire la lettre de motivation dans un autre style"
   },
   "setting": {
     "voice_speed": "Vitesse de la voix",
@@ -80,7 +81,7 @@
   },
   "readBack": {
     "approve": "Approuver votre CV et votre lettre de motivation ? Alex les enregistre ensuite en fichiers.",
-    "switchLetterStyle": "Réécrire la lettre de motivation dans le style « {style} » ? Votre CV reste tel quel.",
+    "switchLetterStyle": "Alex doit-il réécrire la lettre de motivation dans le style « {style} » ? Votre CV reste tel quel.",
     "option": "{kind} : {option}. Je continue ?",
     "value": "Répondre à la question du formulaire avec : {value}. Je continue ?"
   },
@@ -154,7 +155,25 @@
     "help": "Voici ce que vous pouvez demander sur cet écran.",
     "stopListening": "Le mode vocal est désactivé.",
     "ignored": "D’accord, je laisse ça de côté.",
-    "busy": "Je traite encore votre dernière demande. Redemandez dans un instant."
+    "busy": "Je traite encore votre dernière demande. Redemandez dans un instant.",
+    "edited": "C’est fait. Alex a modifié : {changes}",
+    "edit": {
+      "busy": "Alex ne peut pas modifier les documents pour le moment. Réessayez dans un instant.",
+      "bad_edit": "Cette partie n’existe pas, donc rien n’a changé. Vérifiez le numéro et réessayez.",
+      "untrue": "Cette modification dirait quelque chose que votre CV ne confirme pas, donc Alex ne l’a pas faite.",
+      "no_change": "Cela laisserait le document tel quel, donc rien n’a changé."
+    },
+    "undone": "Annulé. Le texte précédent est de retour.",
+    "redone": "Rétabli. La modification est de retour.",
+    "nothingToUndo": "Il n'y a rien à annuler.",
+    "nothingToRedo": "Il n'y a rien à rétablir.",
+    "changesShown": "Voici ce qu’Alex a modifié.",
+    "noChanges": "Alex n’a pas modifié ces documents.",
+    "exported": "Vos documents sont de nouveau enregistrés en fichiers.",
+    "notYetApproved": "Approuvez d’abord vos documents. Alex les enregistre ensuite en fichiers.",
+    "approved": "Approuvés. Alex enregistre votre CV et votre lettre de motivation en fichiers.",
+    "working": "C’est en cours. Le nouveau texte s’affiche dans la relecture dès qu’il est prêt.",
+    "onlyAtReview": "Alex ne peut faire cela que pendant que vous relisez vos documents."
   },
   "placeholder": {
     "dictated": "(ce que vous avez saisi)",
@@ -349,5 +368,39 @@
   "pill": {
     "title": "Alex écoute",
     "turnOff": "Désactiver le mode vocal"
+  },
+  "wish": {
+    "again": "Réécris-le.",
+    "tone": {
+      "formal": "Réécris la lettre sur un ton formel.",
+      "warm": "Réécris la lettre sur un ton chaleureux et personnel.",
+      "plain": "Réécris la lettre sur un ton simple et direct.",
+      "lively": "Réécris la lettre sur un ton vivant."
+    },
+    "length": {
+      "short": "Réécris la lettre en version courte : environ 200 mots.",
+      "medium": "Réécris la lettre en longueur moyenne : environ 320 mots.",
+      "long": "Réécris la lettre en version longue : environ 450 mots."
+    }
+  },
+  "change": {
+    "summary": "Profil",
+    "greeting": "Formule d’appel",
+    "closing": "Formule de politesse",
+    "paragraph": "Paragraphe {number}",
+    "paragraphs": "{count, plural, one {# paragraphe} other {# paragraphes}}",
+    "lines": "{count, plural, one {# puce} other {# puces}} sous {entry}",
+    "keywords": "{count, plural, one {# compétence} other {# compétences}} sous {entry}",
+    "entry": "{section} : {entry}"
+  },
+  "section": {
+    "work": "Expérience professionnelle",
+    "education": "Formation",
+    "skills": "Compétences",
+    "projects": "Projets",
+    "certifications": "Licences et certifications",
+    "awards": "Distinctions",
+    "languages": "Langues",
+    "other": "Autres sections"
   }
 }

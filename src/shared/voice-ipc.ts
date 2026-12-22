@@ -191,6 +191,8 @@ export const voiceSends = {
    * (menu or global) toggles nothing and the global one is let go, so the keys reach the field.
    */
   'voice:recordingShortcut': z.strictObject({ recording: z.boolean() }),
+  /** The review saved what the person typed, as `review:flush` asked. Only the main window. */
+  'review:flushed': z.strictObject({ id: z.uuid() }),
 };
 
 /** Voice messages from main. Spread into `ipcEvents`. */
@@ -222,4 +224,11 @@ export const voiceEvents = {
    * (which alone can turn Voice mode on then).
    */
   'voice:askNotice': z.null(),
+  /**
+   * A request is about to approve or write the documents again: the review saves what the person
+   * typed at once and answers with `review:flushed`. Main goes on after 2 s without an answer.
+   */
+  'review:flush': z.strictObject({ id: z.uuid(), applicationId: z.uuid() }),
+  /** "Show me what changed": the review brings Alex's changes into view and moves focus there. */
+  'review:showChanges': z.strictObject({ applicationId: z.uuid() }),
 };

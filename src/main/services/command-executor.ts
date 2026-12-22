@@ -1,6 +1,17 @@
-import type { ApplicationStatus } from '@shared/application';
+import {
+  REWRITTEN_SECTIONS,
+  type ApplicationStatus,
+  type DocumentVersion,
+} from '@shared/application';
 import type { CommandContext } from '@shared/command-context';
 import type { Command } from '@shared/commands';
+import { changeParts } from '@shared/document-changes';
+import type {
+  DocumentEdit,
+  DocumentKind,
+  DocumentPart,
+  DocumentPath,
+} from '@shared/document-edits';
 import type { InterruptAnswerResult, PendingInterrupt } from '@shared/interrupts';
 import { cleanJobUrl, type LinksResult } from '@shared/job';
 import type { KnownValue } from '@shared/personal';
@@ -8,6 +19,15 @@ import type { QueueView } from '@shared/queue';
 import type { ExecResult, Reply } from '@shared/replies';
 import type { ScreenName } from '@shared/screen-context';
 import { settingsPatchSchema, type Settings } from '@shared/settings';
+import { choose } from '../harness/voice/guard-command';
+import {
+  entryNamed,
+  partOf,
+  resolveDocument,
+  type LastEditedDocument,
+} from '../harness/voice/resolve-document';
+import type { DocumentEditService } from './document-edit-service';
+import type { AnswerDetails } from './interrupt-service';
 
 /**
  * Every reply key main gives for a command, in the `voice` namespace: the executor's own and the
@@ -46,6 +66,28 @@ export const EXECUTOR_REPLY_KEYS = [
   'reply.notYet',
   'reply.again',
   'reply.failed',
+  // Documents.
+  'reply.edited',
+  'reply.edit.busy',
+  'reply.edit.bad_edit',
+  'reply.edit.untrue',
+  'reply.edit.no_change',
+  'reply.notReady.documents',
+  'reply.undone',
+  'reply.redone',
+  'reply.nothingToUndo',
+  'reply.nothingToRedo',
+  'reply.changesShown',
+  'reply.noChanges',
+  'reply.exported',
+  'reply.notYetApproved',
+  'reply.approved',
+  'reply.working',
+  'reply.onlyAtReview',
+  'reply.clarify.document',
+  'reply.clarify.section',
+  'reply.clarify.choice',
+  'reply.clarify.noChoices',
   // The command service's.
   'reply.busy',
   'reply.cancelled',
@@ -82,6 +124,7 @@ export interface CommandExecutorOptions {
       key: string,
       optionId: string,
       value?: string,
+      details?: AnswerDetails,
     ): Promise<InterruptAnswerResult>;
     pending(applicationId: string): PendingInterrupt | null;
   };
@@ -93,6 +136,29 @@ export interface CommandExecutorOptions {
   voice: { turnOff(reason: 'user'): unknown };
   /** Values from Your details, to fill their placeholders in an answer. */
   known: () => readonly KnownValue[];
+  /** The tailored documents: edits through the edit service only (V-5). */
+  documents: {
+    edit: DocumentEditService['edit'];
+    undo: DocumentEditService['undo'];
+    redo: DocumentEditService['redo'];
+    canUndo: DocumentEditService['canUndo'];
+    canRedo: DocumentEditService['canRedo'];
+    /** Every version of an application's documents, oldest first (undone ones left out). */
+    versions: (applicationId: string) => DocumentVersion[];
+    /** The document each application last changed by request. */
+    lastEdited: {
+      get(applicationId: string): LastEditedDocument | null;
+      set(applicationId: string, kind: DocumentKind, section: DocumentPart | null): void;
+    };
+    /** Waits (a short while at most) until the review has saved what the person typed. */
+    flush: (applicationId: string) => Promise<void>;
+    /** Asks the review to bring "Alex changed" into view. */
+    showChanges: (applicationId: string) => void;
+    /** Writes the approved documents' files again. */
+    exportFiles: (applicationId: string) => Promise<void>;
+  };
+  /** A text in the `voice` namespace, in the app's language: the wishes Alex writes with. */
+  words: (key: string) => string;
 }
 
 /** What main knows of a run when it carries its command out. */
@@ -101,6 +167,8 @@ export interface ExecutionInput {
   context: CommandContext;
   /** `{{dictated.N}}` → what the person typed. Used only at the moment of use. */
   held: Record<string, string>;
+  /** The request as the panel shows it (redacted): why a document changed, kept with it. */
+  request: string;
 }
 
 /**
@@ -134,7 +202,10 @@ export class CommandExecutor {
     this.results.delete(runId);
   }
 
-  private async act(command: Command, { context, held }: ExecutionInput): Promise<ExecResult> {
+  private async act(
+    command: Command,
+    { context, held, request }: ExecutionInput,
+  ): Promise<ExecResult> {
     const { options } = this;
     switch (command.name) {
       case 'open_screen':
@@ -185,20 +256,26 @@ export class CommandExecutor {
         return ended('refused', `reply.refuse.${command.args.reason}`);
       case 'clarify':
         return ended('clarified', 'reply.clarify.other');
-      // Documents (V3), the browser (V4) and saving what was said (V3) come later.
-      case 'edit_document':
+      case 'move_item':
+      case 'remove_item':
+        return this.moveOrRemove(command, context, request);
+      case 'undo':
+      case 'redo':
+        return this.undoOrRedo(command, context);
+      case 'show_changes':
+        return this.showChanges(context);
+      case 'export_documents':
+        return this.exportDocuments(context);
+      case 'approve_documents':
       case 'regenerate_section':
       case 'change_tone':
       case 'change_length':
-      case 'move_item':
-      case 'remove_item':
-      case 'read_aloud':
-      case 'undo':
-      case 'redo':
-      case 'show_changes':
       case 'switch_letter_style':
-      case 'approve_documents':
-      case 'export_documents':
+        return this.atReview(command, context);
+      // Free-form edits and reading aloud (V3), the browser (V4) and saving what was said come
+      // later.
+      case 'edit_document':
+      case 'read_aloud':
       case 'fill_field':
       case 'change_answer':
       case 'skip_field':
@@ -213,6 +290,238 @@ export class CommandExecutor {
       case 'save_to_personal_data':
       case 'save_to_answer_bank':
         return ended('not_yet', 'reply.notYet');
+    }
+  }
+
+  /** The newest version of each document, as last saved. */
+  private latest(applicationId: string, kind: DocumentKind): DocumentVersion | undefined {
+    return this.options.documents.versions(applicationId).findLast((one) => one.kind === kind);
+  }
+
+  /**
+   * Moves or removes an entry (or a bullet under an entry named by its employer, school or
+   * project), counted from 1 as the person counts. Code builds the one operation; the edit service
+   * checks it and keeps a version.
+   */
+  private moveOrRemove(
+    command: Extract<Command, { name: 'move_item' | 'remove_item' }>,
+    context: CommandContext,
+    request: string,
+  ): ExecResult {
+    const { applicationId } = context;
+    if (applicationId === null) return ended('clarified', 'reply.clarify.application');
+    const { section } = command.args;
+    const from = command.name === 'move_item' ? command.args.from : command.args.item;
+    let kind: DocumentKind;
+    let where: DocumentPath;
+    let remembered: DocumentPart;
+    const resume = this.latest(applicationId, 'resume');
+    const entry =
+      partOf(section) === null && command.args.document !== 'letter' && resume?.kind === 'resume'
+        ? entryNamed(resume.content, section)
+        : null;
+    if (entry) {
+      kind = 'resume';
+      where = { section: entry.section, item: entry.item, line: from - 1 };
+      remembered = entry.section;
+    } else {
+      const resolved = resolveDocument({
+        command,
+        context,
+        lastEdited: this.options.documents.lastEdited.get(applicationId),
+      });
+      if (!resolved.ok) return { result: 'clarified', reply: resolved.reply };
+      const part = resolved.section;
+      if (part === null || part === 'summary' || part === 'greeting' || part === 'closing') {
+        return ended('clarified', 'reply.clarify.section');
+      }
+      kind = resolved.kind;
+      where =
+        part === 'paragraphs'
+          ? { section: 'letter', item: from - 1 }
+          : { section: part, item: from - 1 };
+      remembered = part;
+    }
+    const edit: DocumentEdit =
+      command.name === 'move_item'
+        ? { op: 'move', path: where, to: command.args.to - 1 }
+        : { op: 'remove', path: where };
+    const result = this.options.documents.edit(applicationId, kind, [edit], request);
+    if (!result.ok) {
+      return result.reason === 'no_document'
+        ? ended('failed', 'reply.notReady.documents')
+        : ended('failed', `reply.edit.${result.reason}`);
+    }
+    this.options.documents.lastEdited.set(applicationId, kind, remembered);
+    const now = this.latest(applicationId, kind);
+    return {
+      result: 'done',
+      reply: reply('reply.edited', {
+        // A JSON array: entries' names may hold any character.
+        changes: JSON.stringify(changeParts(result.changes, now?.content)),
+      }),
+      documentVersionId: now?.id ?? null,
+    };
+  }
+
+  /**
+   * Undo or Redo in the document meant. With none named or focused, the one last changed; with
+   * neither, the only one that has something to take back (or bring again). Nothing there: says so.
+   */
+  private undoOrRedo(
+    command: Extract<Command, { name: 'undo' | 'redo' }>,
+    context: CommandContext,
+  ): ExecResult {
+    const { applicationId } = context;
+    if (applicationId === null) return ended('clarified', 'reply.clarify.application');
+    const { documents } = this.options;
+    const undo = command.name === 'undo';
+    const can = (kind: DocumentKind) =>
+      undo ? documents.canUndo(applicationId, kind) : documents.canRedo(applicationId, kind);
+    const nothing = undo ? 'reply.nothingToUndo' : 'reply.nothingToRedo';
+    const resolved = resolveDocument({
+      command,
+      context,
+      lastEdited: documents.lastEdited.get(applicationId),
+    });
+    let kind: DocumentKind;
+    let section: DocumentPart | null = null;
+    if (resolved.ok) {
+      kind = resolved.kind;
+      section = resolved.section;
+      if (!can(kind)) return ended('done', nothing);
+    } else {
+      if (resolved.reply.key !== 'reply.clarify.document') {
+        return { result: 'clarified', reply: resolved.reply };
+      }
+      const open = (['resume', 'letter'] as const).filter(can);
+      if (open.length === 0) return ended('done', nothing);
+      if (open.length > 1) return { result: 'clarified', reply: resolved.reply };
+      kind = open[0]!;
+    }
+    const result = undo ? documents.undo(applicationId, kind) : documents.redo(applicationId, kind);
+    if (!result.ok) {
+      return result.reason === 'busy' ? ended('failed', 'reply.edit.busy') : ended('done', nothing);
+    }
+    documents.lastEdited.set(applicationId, kind, section);
+    return ended('done', undo ? 'reply.undone' : 'reply.redone');
+  }
+
+  private showChanges(context: CommandContext): ExecResult {
+    const { applicationId } = context;
+    if (applicationId === null) return ended('clarified', 'reply.clarify.application');
+    this.options.open({ screen: 'jobs', application: applicationId });
+    this.options.documents.showChanges(applicationId);
+    const edited = (['resume', 'letter'] as const).some(
+      (kind) => this.latest(applicationId, kind)?.cause != null,
+    );
+    return ended('done', edited ? 'reply.changesShown' : 'reply.noChanges');
+  }
+
+  private async exportDocuments(context: CommandContext): Promise<ExecResult> {
+    const { applicationId } = context;
+    const application = applicationId ? this.options.application(applicationId) : null;
+    if (!applicationId || !application) return ended('clarified', 'reply.clarify.application');
+    if (application.status !== 'documents_ready') return ended('failed', 'reply.notYetApproved');
+    await this.options.documents.exportFiles(applicationId);
+    return ended('done', 'reply.exported');
+  }
+
+  /**
+   * Commands the review answers with its own writing: approving, writing a part again, another
+   * tone, length or style. Only while the review waits; the documents are as the person left them
+   * (the review saves its typing first). The writing runs in the application's own run.
+   */
+  private async atReview(
+    command: Extract<
+      Command,
+      {
+        name:
+          | 'approve_documents'
+          | 'regenerate_section'
+          | 'change_tone'
+          | 'change_length'
+          | 'switch_letter_style';
+      }
+    >,
+    context: CommandContext,
+  ): Promise<ExecResult> {
+    const { applicationId, pending } = context;
+    if (applicationId === null) return ended('clarified', 'reply.clarify.application');
+    if (pending?.kind !== 'review_documents' || pending.applicationId !== applicationId) {
+      return ended('failed', 'reply.onlyAtReview');
+    }
+    const { documents, words } = this.options;
+    let optionId: string;
+    let value: string | undefined;
+    let details: AnswerDetails = {};
+    let changed: { kind: DocumentKind; section: DocumentPart | null } | null = null;
+    switch (command.name) {
+      case 'approve_documents':
+        optionId = 'approve';
+        break;
+      case 'change_tone':
+      case 'change_length':
+        optionId = 'rewrite_letter';
+        value =
+          command.name === 'change_tone'
+            ? words(`wish.tone.${command.args.tone}`)
+            : words(`wish.length.${command.args.length}`);
+        changed = { kind: 'letter', section: null };
+        break;
+      case 'switch_letter_style': {
+        const option = pending.options.find(({ id }) => id === 'switch_style');
+        if (!option?.choices || option.choices.length === 0) {
+          return ended('clarified', 'reply.clarify.noChoices');
+        }
+        const id = choose(option, command.args.style);
+        if (id === null) {
+          const names = option.choices.map((choice, at) => choice.name ?? String(at + 1));
+          return ended('clarified', 'reply.clarify.choice', {
+            options: JSON.stringify(names),
+            count: names.length,
+          });
+        }
+        optionId = 'switch_style';
+        value = id;
+        changed = { kind: 'letter', section: null };
+        break;
+      }
+      case 'regenerate_section': {
+        const resolved = resolveDocument({
+          command,
+          context,
+          lastEdited: documents.lastEdited.get(applicationId),
+        });
+        if (!resolved.ok) return { result: 'clarified', reply: resolved.reply };
+        const section = REWRITTEN_SECTIONS.find((one) => one === resolved.section);
+        optionId = resolved.kind === 'resume' ? 'rewrite_resume' : 'rewrite_letter';
+        // The wish as the request had it (redacted), or a plain one.
+        value = command.args.wish ?? words('wish.again');
+        details = resolved.kind === 'resume' && section ? { section } : {};
+        changed = { kind: resolved.kind, section: resolved.section };
+        break;
+      }
+    }
+    await documents.flush(applicationId);
+    const outcome = await this.options.interrupts.answer(
+      applicationId,
+      pending.key,
+      optionId,
+      value,
+      details,
+    );
+    switch (outcome) {
+      case 'ok':
+        if (changed) documents.lastEdited.set(applicationId, changed.kind, changed.section);
+        return command.name === 'approve_documents'
+          ? ended('done', 'reply.approved')
+          : ended('done', 'reply.working');
+      case 'changed':
+      case 'gone':
+        return ended('failed', 'reply.answer.movedOn');
+      case 'not_offered':
+        return ended('failed', 'reply.answer.notOffered');
     }
   }
 

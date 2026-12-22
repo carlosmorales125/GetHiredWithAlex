@@ -105,6 +105,7 @@ import { mayKeep } from './personal/draft';
 import { providerNoticeOf } from '@shared/provider-notice';
 import { ModelDownloads } from './voice/model-downloads';
 import { LastEdited } from './voice/last-edited';
+import { ReviewFlush } from './voice/review-flush';
 
 /** Opens the saved data. If that fails, the app still works, but keeps settings in memory only. */
 function openStorage(
@@ -562,6 +563,7 @@ async function start(environment: Environment): Promise<void> {
     applications,
     apply,
     resumeName: (id) => resumes.list().find((resume) => resume.id === id)?.name ?? null,
+    styles: () => letters.forApplication().letterStyles.map(({ id, name }) => ({ id, name })),
   });
   queue = new QueueService({
     runs,
@@ -637,6 +639,14 @@ async function start(environment: Environment): Promise<void> {
     const job = jobs.get(application.jobId);
     return { status: application.status, company: job?.company ?? '', title: job?.title ?? '' };
   };
+  // The review saves what the person typed before a request approves or rewrites the documents.
+  const reviewFlush = new ReviewFlush({
+    send: (request) => {
+      if (!mainWindow) return false;
+      send('review:flush', request);
+      return true;
+    },
+  });
   const executor = new CommandExecutor({
     open: (place) => send('app:open', place),
     queue: steered,
@@ -650,6 +660,19 @@ async function start(environment: Environment): Promise<void> {
     saveSettings: (patch) => settings.update(patch),
     voice,
     known: () => knownValues(personal.list()),
+    documents: {
+      edit: (...args) => documentEdits.edit(...args),
+      undo: (...args) => documentEdits.undo(...args),
+      redo: (...args) => documentEdits.redo(...args),
+      canUndo: (...args) => documentEdits.canUndo(...args),
+      canRedo: (...args) => documentEdits.canRedo(...args),
+      versions: (id) => applications.documents(id),
+      lastEdited,
+      flush: (id) => reviewFlush.request(id),
+      showChanges: (id) => send('review:showChanges', { applicationId: id }),
+      exportFiles: (id) => applications.exportFiles(id),
+    },
+    words: (key) => i18n.getFixedT(voiceLanguage(), 'voice')(key as never),
   });
   commands = new CommandService({
     call: (method, input, options) => worker.call(method, input, options),
@@ -854,6 +877,9 @@ async function start(environment: Environment): Promise<void> {
   });
   onSend('voice:played', ({ id }, event) => {
     if (isMainContents(event.sender)) session.played(id);
+  });
+  onSend('review:flushed', ({ id }, event) => {
+    if (isMainContents(event.sender)) reviewFlush.flushed(id);
   });
   // Test builds hear a file through Chromium's stand-in device; there is no system prompt.
   const fakeMic = !app.isPackaged && app.commandLine.hasSwitch('use-fake-device-for-media-stream');

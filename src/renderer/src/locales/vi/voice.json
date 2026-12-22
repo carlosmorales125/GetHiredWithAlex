@@ -68,7 +68,8 @@
     "answer": "Trả lời",
     "skip": "Bỏ qua",
     "stop": "Dừng",
-    "not_now": "Để sau"
+    "not_now": "Để sau",
+    "switch_style": "Viết thư xin việc theo phong cách khác"
   },
   "setting": {
     "voice_speed": "Tốc độ giọng nói",
@@ -80,7 +81,7 @@
   },
   "readBack": {
     "approve": "Duyệt CV và thư xin việc của bạn? Sau đó Alex sẽ lưu chúng thành tệp.",
-    "switchLetterStyle": "Viết lại thư xin việc theo phong cách {style}? CV của bạn vẫn giữ nguyên.",
+    "switchLetterStyle": "Alex có nên viết lại thư xin việc theo phong cách {style} không? CV của bạn vẫn giữ nguyên.",
     "option": "{kind}: {option}. Tiếp tục nhé?",
     "value": "Trả lời câu hỏi trên biểu mẫu bằng: {value}. Tiếp tục nhé?"
   },
@@ -154,7 +155,25 @@
     "help": "Đây là những gì bạn có thể hỏi trên màn hình này.",
     "stopListening": "Chế độ giọng nói đã tắt.",
     "ignored": "Được, tôi sẽ bỏ qua.",
-    "busy": "Tôi vẫn đang xử lý yêu cầu trước của bạn. Hãy hỏi lại sau giây lát."
+    "busy": "Tôi vẫn đang xử lý yêu cầu trước của bạn. Hãy hỏi lại sau giây lát.",
+    "edited": "Xong. Alex đã thay đổi: {changes}",
+    "edit": {
+      "busy": "Alex chưa thể thay đổi tài liệu lúc này. Hãy thử lại sau giây lát.",
+      "bad_edit": "Không có phần đó nên chưa có gì thay đổi. Hãy kiểm tra số thứ tự rồi thử lại.",
+      "untrue": "Thay đổi đó sẽ nêu điều mà CV của bạn không chứng minh được, nên Alex không thực hiện.",
+      "no_change": "Như vậy tài liệu vẫn giữ nguyên, nên chưa có gì thay đổi."
+    },
+    "undone": "Đã hoàn tác. Văn bản trước đó đã trở lại.",
+    "redone": "Đã làm lại. Thay đổi đã trở lại.",
+    "nothingToUndo": "Không có gì để hoàn tác.",
+    "nothingToRedo": "Không có gì để làm lại.",
+    "changesShown": "Đây là những gì Alex đã thay đổi.",
+    "noChanges": "Alex chưa thay đổi các tài liệu này.",
+    "exported": "Tài liệu của bạn đã được lưu lại thành tệp.",
+    "notYetApproved": "Hãy duyệt tài liệu trước. Sau đó Alex sẽ lưu chúng thành tệp.",
+    "approved": "Đã duyệt. Alex đang lưu CV và thư xin việc của bạn thành tệp.",
+    "working": "Đang thực hiện. Văn bản mới sẽ hiện trong phần xem lại khi sẵn sàng.",
+    "onlyAtReview": "Alex chỉ làm được việc đó khi bạn đang xem lại tài liệu."
   },
   "placeholder": {
     "dictated": "(nội dung bạn đã nhập)",
@@ -349,5 +368,39 @@
   "pill": {
     "title": "Alex đang nghe",
     "turnOff": "Tắt chế độ giọng nói"
+  },
+  "wish": {
+    "again": "Hãy viết lại.",
+    "tone": {
+      "formal": "Hãy viết lại thư với giọng trang trọng.",
+      "warm": "Hãy viết lại thư với giọng ấm áp và gần gũi.",
+      "plain": "Hãy viết lại thư với giọng đơn giản và thẳng thắn.",
+      "lively": "Hãy viết lại thư với giọng sinh động."
+    },
+    "length": {
+      "short": "Hãy viết lại thư ngắn gọn: khoảng 200 từ.",
+      "medium": "Hãy viết lại thư với độ dài vừa phải: khoảng 320 từ.",
+      "long": "Hãy viết lại thư dài hơn: khoảng 450 từ."
+    }
+  },
+  "change": {
+    "summary": "Tóm tắt",
+    "greeting": "Lời chào",
+    "closing": "Lời kết",
+    "paragraph": "Đoạn {number}",
+    "paragraphs": "{count, plural, other {# đoạn văn}}",
+    "lines": "{count, plural, other {# gạch đầu dòng}} trong {entry}",
+    "keywords": "{count, plural, other {# kỹ năng}} trong {entry}",
+    "entry": "{section}: {entry}"
+  },
+  "section": {
+    "work": "Kinh nghiệm làm việc",
+    "education": "Học vấn",
+    "skills": "Kỹ năng",
+    "projects": "Dự án",
+    "certifications": "Giấy phép và chứng chỉ",
+    "awards": "Giải thưởng",
+    "languages": "Ngôn ngữ",
+    "other": "Mục khác"
   }
 }

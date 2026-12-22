@@ -68,7 +68,8 @@
     "answer": "Responder",
     "skip": "Omitir",
     "stop": "Detener",
-    "not_now": "Ahora no"
+    "not_now": "Ahora no",
+    "switch_style": "Escribir la carta de presentación con otro estilo"
   },
   "setting": {
     "voice_speed": "Velocidad de la voz",
@@ -80,7 +81,7 @@
   },
   "readBack": {
     "approve": "¿Apruebas tu currículum y tu carta de presentación? Después, Alex los guarda como archivos.",
-    "switchLetterStyle": "¿Vuelves a escribir la carta de presentación con el estilo {style}? Tu currículum se queda como está.",
+    "switchLetterStyle": "¿Quieres que Alex vuelva a escribir la carta de presentación con el estilo {style}? Tu currículum se queda como está.",
     "option": "{kind}: {option}. ¿Sigo?",
     "value": "Responder la pregunta del formulario con: {value}. ¿Sigo?"
   },
@@ -154,7 +155,25 @@
     "help": "Esto es lo que puedes pedir en esta pantalla.",
     "stopListening": "El modo de voz está desactivado.",
     "ignored": "De acuerdo, lo dejo pasar.",
-    "busy": "Sigo con tu última petición. Vuelve a preguntar en un momento."
+    "busy": "Sigo con tu última petición. Vuelve a preguntar en un momento.",
+    "edited": "Hecho. Alex cambió: {changes}",
+    "edit": {
+      "busy": "Alex no puede cambiar los documentos ahora. Inténtalo de nuevo en un momento.",
+      "bad_edit": "Esa parte no está, así que no cambió nada. Revisa el número e inténtalo de nuevo.",
+      "untrue": "Ese cambio diría algo que tu currículum no respalda, así que Alex no lo hizo.",
+      "no_change": "Eso dejaría el documento igual, así que no cambió nada."
+    },
+    "undone": "Deshecho. El texto anterior está de vuelta.",
+    "redone": "Rehecho. El cambio está de vuelta.",
+    "nothingToUndo": "No hay nada que deshacer.",
+    "nothingToRedo": "No hay nada que rehacer.",
+    "changesShown": "Esto es lo que cambió Alex.",
+    "noChanges": "Alex no ha cambiado estos documentos.",
+    "exported": "Tus documentos se guardaron de nuevo como archivos.",
+    "notYetApproved": "Primero aprueba tus documentos. Después, Alex los guarda como archivos.",
+    "approved": "Aprobados. Alex está guardando tu currículum y tu carta de presentación como archivos.",
+    "working": "Manos a la obra. El texto nuevo aparece en la revisión cuando esté listo.",
+    "onlyAtReview": "Alex solo puede hacer eso mientras revisas tus documentos."
   },
   "placeholder": {
     "dictated": "(lo que escribiste)",
@@ -349,5 +368,39 @@
   "pill": {
     "title": "Alex está escuchando",
     "turnOff": "Desactivar el modo de voz"
+  },
+  "wish": {
+    "again": "Escríbelo de nuevo.",
+    "tone": {
+      "formal": "Escribe la carta de nuevo con un tono formal.",
+      "warm": "Escribe la carta de nuevo con un tono cálido y personal.",
+      "plain": "Escribe la carta de nuevo con un tono sencillo y directo.",
+      "lively": "Escribe la carta de nuevo con un tono animado."
+    },
+    "length": {
+      "short": "Escribe la carta de nuevo, corta: unas 200 palabras.",
+      "medium": "Escribe la carta de nuevo, de extensión media: unas 320 palabras.",
+      "long": "Escribe la carta de nuevo, larga: unas 450 palabras."
+    }
+  },
+  "change": {
+    "summary": "Resumen",
+    "greeting": "Saludo",
+    "closing": "Despedida",
+    "paragraph": "Párrafo {number}",
+    "paragraphs": "{count, plural, one {# párrafo} other {# párrafos}}",
+    "lines": "{count, plural, one {# viñeta} other {# viñetas}} en {entry}",
+    "keywords": "{count, plural, one {# habilidad} other {# habilidades}} en {entry}",
+    "entry": "{section}: {entry}"
+  },
+  "section": {
+    "work": "Experiencia laboral",
+    "education": "Formación",
+    "skills": "Habilidades",
+    "projects": "Proyectos",
+    "certifications": "Licencias y certificaciones",
+    "awards": "Premios",
+    "languages": "Idiomas",
+    "other": "Otras secciones"
   }
 }

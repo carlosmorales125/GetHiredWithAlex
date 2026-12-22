@@ -1,5 +1,7 @@
+import type { TailoredResume } from '@shared/application';
 import type { CommandContext } from '@shared/command-context';
 import type { Command } from '@shared/commands';
+import { entryNameOf } from '@shared/document-changes';
 import {
   LETTER_PARTS,
   RESUME_PARTS,
@@ -7,6 +9,7 @@ import {
   type DocumentPart,
 } from '@shared/document-edits';
 import type { Reply } from '@shared/replies';
+import { SECTIONS, type SectionName } from '@shared/resume';
 
 /** The document and part a person last changed by request, for one application. */
 export interface LastEditedDocument {
@@ -64,7 +67,7 @@ const fold = (text: string) =>
     .trim();
 
 /** The part a name means, or null when it names none. */
-function partOf(name: string): DocumentPart | null {
+export function partOf(name: string): DocumentPart | null {
   const folded = fold(name);
   const exact = [...RESUME_PARTS, ...LETTER_PARTS].find((part) => part === folded);
   return exact ?? ALIASES[folded] ?? null;
@@ -120,4 +123,30 @@ export function resolveDocument({
         ? last.section
         : null;
   return { ok: true, applicationId, kind, section };
+}
+
+/** An entry of a resume section, by its place in the section (from 0). */
+export interface EntryOf {
+  section: SectionName;
+  item: number;
+}
+
+/**
+ * The one entry of the resume a name means ("Acme", "the Acme job" aside): its employer, school,
+ * project or certification, folded, or the start of it ("Acme" for "Acme Inc."). Null when none or
+ * more than one has that name, so Alex asks instead of guessing.
+ */
+export function entryNamed(resume: TailoredResume, name: string): EntryOf | null {
+  const wanted = fold(name);
+  if (wanted === '') return null;
+  const found: EntryOf[] = [];
+  for (const section of SECTIONS) {
+    (resume[section] as unknown[]).forEach((entry, item) => {
+      const own = fold(entryNameOf(entry));
+      if (own !== '' && (own === wanted || own.startsWith(`${wanted} `))) {
+        found.push({ section, item });
+      }
+    });
+  }
+  return found.length === 1 ? found[0]! : null;
 }

@@ -3,6 +3,7 @@ import {
   applicationAnswerSchema,
   applicationQuestionSchema,
   type ApplicationAnswer,
+  type RewrittenSection,
 } from '../../shared/application';
 import { applyAnswerSchema, applyQuestionSchema, type ApplyAnswer } from '../../shared/apply';
 import type { RunView } from '../../shared/harness';
@@ -21,7 +22,17 @@ type Options = {
   apply: Pick<ApplyService, 'answer'>;
   /** A resume's name, so a request may pick one by it. */
   resumeName?: (id: string) => string | null;
+  /** The user's letter styles, to write the letter again in one of them at the review. */
+  styles?: () => { id: string; name: string | null }[];
 };
+
+/** The built-in letter style, as a choice: it has no id of its own. */
+export const BUILT_IN_STYLE = 'built-in';
+
+/** More than the option's value: the part of the resume to write again. */
+export interface AnswerDetails {
+  section?: RewrittenSection;
+}
 
 const option = (kind: string, id: string, needsValue?: InterruptNeeds): InterruptOption => ({
   id,
@@ -36,6 +47,7 @@ const option = (kind: string, id: string, needsValue?: InterruptNeeds): Interrup
 function optionsFor(
   question: PendingInterrupt['question'],
   resumeName: (id: string) => string | null,
+  styles: () => { id: string; name: string | null }[],
 ): InterruptOption[] {
   const o = (id: string, needs?: InterruptNeeds) => option(question.kind, id, needs);
   switch (question.kind) {
@@ -46,8 +58,16 @@ function optionsFor(
       }));
       return [{ ...o('continue', 'resume'), choices }, o('reassess'), o('decline')];
     }
-    case 'review_documents':
-      return [o('approve'), o('rewrite_resume', 'text'), o('rewrite_letter', 'text')];
+    case 'review_documents': {
+      // Numbered as Settings lists them: the user's styles, then the built-in one.
+      const choices = [...styles(), { id: BUILT_IN_STYLE, name: null }];
+      return [
+        o('approve'),
+        o('rewrite_resume', 'text'),
+        o('rewrite_letter', 'text'),
+        { ...o('switch_style', 'style'), choices },
+      ];
+    }
     case 'choose_letter_style':
       return [
         { ...o('style', 'style'), choices: question.styles.map(({ id, name }) => ({ id, name })) },
@@ -105,6 +125,7 @@ export class InterruptService {
     key: string,
     optionId: string,
     value?: string,
+    details: AnswerDetails = {},
   ): Promise<InterruptAnswerResult> {
     const pending = this.pending(applicationId);
     if (!pending) return 'gone';
@@ -123,7 +144,10 @@ export class InterruptService {
     ) {
       return 'not_offered';
     }
-    const answer = this.map(pending, optionId, value);
+    if (optionId === 'switch_style' && !chosen.choices?.some(({ id }) => id === value)) {
+      return 'not_offered';
+    }
+    const answer = this.map(pending, optionId, value, details);
     if (!answer) return 'not_offered';
     // Checked here, so a bad value (a wish that is too long) never reaches a service.
     const checked =
@@ -142,7 +166,22 @@ export class InterruptService {
     pending: PendingInterrupt,
     id: string,
     value: string | undefined,
+    { section }: AnswerDetails,
   ): ApplicationAnswer | ApplyAnswer | null {
+    // The documents as last saved: the user's own changes count as true, as on screen.
+    const latest = () => {
+      const versions = this.options.applications.documents(pending.applicationId);
+      const resume = versions.findLast((version) => version.kind === 'resume');
+      const letter = versions.findLast((version) => version.kind === 'letter');
+      return {
+        resume: resume?.kind === 'resume' ? resume.content : undefined,
+        letter: letter?.kind === 'letter' ? letter.content : undefined,
+      };
+    };
+    const saved = () => {
+      const { resume, letter } = latest();
+      return { ...(resume ? { resume } : {}), ...(letter ? { letter } : {}) };
+    };
     switch (id) {
       case 'continue':
         return pending.graph === 'application' && value
@@ -151,15 +190,28 @@ export class InterruptService {
       case 'style':
         return { action: 'style', styleId: value ? value : null };
       case 'rewrite_resume':
-        return { action: 'rewrite', part: 'resume', wish: value ?? '' };
+        return {
+          action: 'rewrite',
+          part: 'resume',
+          wish: value ?? '',
+          ...(section ? { section } : {}),
+          ...saved(),
+        };
       case 'rewrite_letter':
-        return { action: 'rewrite', part: 'letter', wish: value ?? '' };
+        return { action: 'rewrite', part: 'letter', wish: value ?? '', ...saved() };
+      case 'switch_style': {
+        // A new style writes only the letter: the resume goes on as the user left it.
+        const { resume } = latest();
+        return {
+          action: 'switch',
+          styleId: value === BUILT_IN_STYLE ? null : (value ?? null),
+          ...(resume ? { resume } : {}),
+        };
+      }
       case 'approve': {
-        const versions = this.options.applications.documents(pending.applicationId);
-        const resume = versions.findLast((version) => version.kind === 'resume');
-        const letter = versions.findLast((version) => version.kind === 'letter');
-        if (resume?.kind !== 'resume' || letter?.kind !== 'letter') return null;
-        return { action: 'approve', resume: resume.content, letter: letter.content };
+        const { resume, letter } = latest();
+        if (!resume || !letter) return null;
+        return { action: 'approve', resume, letter };
       }
       case 'answer':
         return { action: 'answer', value: value ?? '', save: null };
@@ -202,7 +254,11 @@ export class InterruptService {
       graph,
       kind: question.kind,
       key: keyOf(question),
-      options: optionsFor(question, this.options.resumeName ?? (() => null)),
+      options: optionsFor(
+        question,
+        this.options.resumeName ?? (() => null),
+        this.options.styles ?? (() => []),
+      ),
       ...(question.kind === 'ask_person' && !question.canSave ? { sensitive: true } : {}),
       question,
     };

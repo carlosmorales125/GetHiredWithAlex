@@ -96,7 +96,7 @@ const choiceNames = (choices: InterruptChoice[]) =>
  * The resume or style an answer names, as its id: the id itself, its name (one match only) or its
  * number in the list. With one resume to pick and none named, that one. Null when none or several.
  */
-function choose(option: InterruptOption, value: string | undefined): string | null {
+export function choose(option: InterruptOption, value: string | undefined): string | null {
   const choices = option.choices ?? [];
   if (value === undefined) {
     const [only] = choices;

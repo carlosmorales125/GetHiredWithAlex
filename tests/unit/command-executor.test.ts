@@ -1,9 +1,14 @@
 import { describe, expect, it, vi } from 'vitest';
+import type { DocumentVersion, Letter, TailoredResume } from '@shared/application';
 import type { CommandContext } from '@shared/command-context';
 import type { Command } from '@shared/commands';
 import type { InterruptAnswerResult, PendingInterrupt } from '@shared/interrupts';
 import type { LinksResult } from '@shared/job';
 import type { QueueItem } from '@shared/queue';
+import type { ExecResult } from '@shared/replies';
+import { emptyResume } from '@shared/resume';
+import type { EditResult } from '../../src/main/services/document-edit-service';
+import { LastEdited } from '../../src/main/voice/last-edited';
 import { GRAPH_REPLY_KEYS } from '../../src/main/harness/graphs/command';
 import {
   CommandExecutor,
@@ -42,6 +47,68 @@ const contextOf = (more: Partial<CommandContext> = {}): CommandContext => ({
   ...more,
 });
 
+const RESUME: TailoredResume = (() => {
+  const { basics, ...sections } = emptyResume();
+  return {
+    ...sections,
+    label: basics.label,
+    summary: 'Nurse.',
+    work: [
+      {
+        company: 'Acme Health',
+        position: 'Nurse',
+        location: '',
+        start: '2020',
+        end: '',
+        highlights: ['Led nights.', 'Trained nurses.', 'Cut wait times.'],
+      },
+    ],
+  };
+})();
+const LETTER: Letter = { greeting: 'Hello,', paragraphs: ['One.', 'Two.'], closing: 'Bye,' };
+let versionNumber = 0;
+const version = (kind: 'resume' | 'letter', content: TailoredResume | Letter): DocumentVersion =>
+  ({
+    id: `version-${++versionNumber}`,
+    kind,
+    version: versionNumber,
+    author: 'alex',
+    content,
+    problems: [],
+    cause: null,
+    createdAt: versionNumber,
+  }) as DocumentVersion;
+
+const STYLE = '88888888-8888-4888-8888-888888888888';
+/** The review, waiting, with the options the interrupt API lists for it. */
+const reviewPending = (): PendingInterrupt => ({
+  ...pendingOf('review_documents', ['approve', 'rewrite_resume', 'rewrite_letter']),
+  options: [
+    { id: 'approve', label: 'interrupts.review_documents.approve' },
+    {
+      id: 'rewrite_resume',
+      label: 'interrupts.review_documents.rewrite_resume',
+      needsValue: 'text',
+    },
+    {
+      id: 'rewrite_letter',
+      label: 'interrupts.review_documents.rewrite_letter',
+      needsValue: 'text',
+    },
+    {
+      id: 'switch_style',
+      label: 'interrupts.review_documents.switch_style',
+      needsValue: 'style',
+      choices: [
+        { id: STYLE, name: 'Warm' },
+        { id: 'built-in', name: null },
+      ],
+    },
+  ],
+});
+const atReview = (more: Partial<CommandContext> = {}) =>
+  contextOf({ hasDocuments: true, pending: reviewPending(), ...more });
+
 function setup(more: Partial<CommandExecutorOptions> = {}) {
   let paused = false;
   const items: QueueItem[] = [
@@ -78,7 +145,30 @@ function setup(more: Partial<CommandExecutorOptions> = {}) {
     })),
     saveSettings: vi.fn(),
     turnOff: vi.fn(),
+    edit: vi.fn<CommandExecutorOptions['documents']['edit']>((): EditResult => ({
+      ok: true,
+      version: 2,
+      changes: [{ path: { section: 'summary' }, change: 'changed', before: 'a', after: 'b' }],
+      stated: [],
+    })),
+    undo: vi.fn<CommandExecutorOptions['documents']['undo']>(() => ({
+      ok: true,
+      version: 1,
+      changes: [],
+    })),
+    redo: vi.fn<CommandExecutorOptions['documents']['redo']>(() => ({
+      ok: true,
+      version: 2,
+      changes: [],
+    })),
+    canUndo: vi.fn<CommandExecutorOptions['documents']['canUndo']>(() => false),
+    canRedo: vi.fn<CommandExecutorOptions['documents']['canRedo']>(() => false),
+    flush: vi.fn<CommandExecutorOptions['documents']['flush']>(() => Promise.resolve()),
+    showChanges: vi.fn(),
+    exportFiles: vi.fn<CommandExecutorOptions['documents']['exportFiles']>(() => Promise.resolve()),
   };
+  const lastEdited = new LastEdited();
+  const versions: DocumentVersion[] = [version('resume', RESUME), version('letter', LETTER)];
   const options: CommandExecutorOptions = {
     open: fakes.open,
     queue: {
@@ -95,6 +185,19 @@ function setup(more: Partial<CommandExecutorOptions> = {}) {
     saveSettings: fakes.saveSettings,
     voice: { turnOff: fakes.turnOff },
     known: () => [{ key: 'phone.primary', value: '+1 404 555 0199' }],
+    documents: {
+      edit: fakes.edit,
+      undo: fakes.undo,
+      redo: fakes.redo,
+      canUndo: fakes.canUndo,
+      canRedo: fakes.canRedo,
+      versions: () => versions,
+      lastEdited,
+      flush: fakes.flush,
+      showChanges: fakes.showChanges,
+      exportFiles: fakes.exportFiles,
+    },
+    words: (key) => `[${key}]`,
     ...more,
   };
   const executor = new CommandExecutor(options);
@@ -103,11 +206,14 @@ function setup(more: Partial<CommandExecutorOptions> = {}) {
     executor.execute(`${String(++next).padStart(8, '0')}-0000-4000-8000-000000000000`, command, {
       context,
       held,
+      request: 'what was asked',
     });
   return {
     executor,
     run,
     fakes,
+    lastEdited,
+    versions,
     setPaused: (value: boolean) => {
       paused = value;
     },
@@ -457,8 +563,8 @@ describe('the command executor', () => {
   it('runs nothing for commands that come later', async () => {
     const { run, fakes } = setup();
     for (const command of [
-      { name: 'undo', args: {} },
-      { name: 'approve_documents', args: {} },
+      { name: 'edit_document', args: { instruction: 'shorter' } },
+      { name: 'read_aloud', args: {} },
       { name: 'where_is_submit', args: {} },
       { name: 'next_page', args: {} },
     ] as Command[]) {
@@ -471,7 +577,7 @@ describe('the command executor', () => {
   it('acts once per run: asking again gives the first result (a resume after a crash)', async () => {
     const { executor, fakes } = setup();
     const command: Command = { name: 'pause_queue', args: {} };
-    const input = { context: contextOf(), held: {} };
+    const input = { context: contextOf(), held: {}, request: 'pause' };
     const [first, second] = await Promise.all([
       executor.execute(RUN, command, input),
       executor.execute(RUN, command, input),
@@ -520,6 +626,275 @@ describe('the command executor', () => {
       'reply.cancelled',
     ]) {
       expect(EXECUTOR_REPLY_KEYS).toContain(key);
+    }
+  });
+});
+
+describe('document commands', () => {
+  it('removes an entry of a section, counted from 1, and says what changed', async () => {
+    const { run, fakes, lastEdited } = setup();
+    const done = await run(
+      { name: 'remove_item', args: { section: 'experience', item: 2 } },
+      contextOf({ hasDocuments: true }),
+    );
+    expect(fakes.edit).toHaveBeenCalledTimes(1);
+    expect(fakes.edit).toHaveBeenCalledWith(
+      APP,
+      'resume',
+      [{ op: 'remove', path: { section: 'work', item: 1 } }],
+      'what was asked',
+    );
+    expect(done.result).toBe('done');
+    expect(done.reply).toEqual({
+      key: 'reply.edited',
+      params: { changes: JSON.stringify([{ part: 'summary' }]) },
+    });
+    expect(lastEdited.get(APP)).toEqual({ applicationId: APP, kind: 'resume', section: 'work' });
+  });
+
+  it('removes and moves bullets under an entry named by its employer', async () => {
+    const { run, fakes } = setup();
+    await run({ name: 'remove_item', args: { section: 'Acme', item: 2 } });
+    expect(fakes.edit).toHaveBeenLastCalledWith(
+      APP,
+      'resume',
+      [{ op: 'remove', path: { section: 'work', item: 0, line: 1 } }],
+      'what was asked',
+    );
+    await run({ name: 'move_item', args: { section: 'the Acme Health', from: 3, to: 1 } });
+    expect(fakes.edit).toHaveBeenLastCalledWith(
+      APP,
+      'resume',
+      [{ op: 'move', path: { section: 'work', item: 0, line: 2 }, to: 0 }],
+      'what was asked',
+    );
+    await run({ name: 'remove_item', args: { section: 'paragraphs', item: 1 } });
+    expect(fakes.edit).toHaveBeenLastCalledWith(
+      APP,
+      'letter',
+      [{ op: 'remove', path: { section: 'letter', item: 0 } }],
+      'what was asked',
+    );
+  });
+
+  it('asks which part when the section names nothing it can count', async () => {
+    const { run, fakes } = setup();
+    for (const section of ['Globex', 'summary', 'greeting']) {
+      const done = await run({ name: 'remove_item', args: { section, item: 1 } });
+      expect(done).toEqual({
+        result: 'clarified',
+        reply: { key: 'reply.clarify.section', params: {} },
+      });
+    }
+    expect(fakes.edit).not.toHaveBeenCalled();
+  });
+
+  it('says why an edit was refused, and remembers nothing', async () => {
+    const { run, fakes, lastEdited } = setup();
+    for (const reason of ['busy', 'bad_edit', 'untrue', 'no_change'] as const) {
+      fakes.edit.mockReturnValueOnce({ ok: false, reason });
+      const done = await run({ name: 'remove_item', args: { section: 'skills', item: 1 } });
+      expect(done.reply?.key).toBe(`reply.edit.${reason}`);
+    }
+    expect(lastEdited.get(APP)).toBeNull();
+  });
+
+  it('undo with nothing to undo says so, and writes nothing', async () => {
+    const { run, fakes } = setup();
+    const done = await run({ name: 'undo', args: {} });
+    expect(done).toEqual({ result: 'done', reply: { key: 'reply.nothingToUndo', params: {} } });
+    const again = await run({ name: 'undo', args: {} }, contextOf({ document: 'letter' }));
+    expect(again.reply?.key).toBe('reply.nothingToUndo');
+    expect(fakes.undo).not.toHaveBeenCalled();
+    const redo = await run({ name: 'redo', args: {} });
+    expect(redo.reply?.key).toBe('reply.nothingToRedo');
+    expect(fakes.redo).not.toHaveBeenCalled();
+  });
+
+  it('undoes and redoes in the document meant, or the only one there is', async () => {
+    const { run, fakes, lastEdited } = setup();
+    fakes.canUndo.mockImplementation((_id, kind) => kind === 'letter');
+    expect((await run({ name: 'undo', args: {} })).reply?.key).toBe('reply.undone');
+    expect(fakes.undo).toHaveBeenLastCalledWith(APP, 'letter');
+    expect(lastEdited.get(APP)?.kind).toBe('letter');
+
+    fakes.canUndo.mockReturnValue(true);
+    const which = await run({ name: 'undo', args: {} }, contextOf());
+    expect(which.reply?.key).toBe('reply.undone');
+    // The last one changed, as remembered.
+    expect(fakes.undo).toHaveBeenLastCalledWith(APP, 'letter');
+    lastEdited.forget(APP);
+    const ask = await run({ name: 'undo', args: {} });
+    expect(ask.reply?.key).toBe('reply.clarify.document');
+
+    fakes.canRedo.mockReturnValue(true);
+    const redo = await run({ name: 'redo', args: {} }, contextOf({ document: 'resume' }));
+    expect(redo.reply?.key).toBe('reply.redone');
+    expect(fakes.redo).toHaveBeenLastCalledWith(APP, 'resume');
+  });
+
+  it('approves only after the review has saved what was typed', async () => {
+    const { run, fakes, versions } = setup();
+    const order: string[] = [];
+    fakes.flush.mockImplementation(async () => {
+      await new Promise((resolve) => setTimeout(resolve, 5));
+      versions.push(version('resume', { ...RESUME, summary: 'Nurse, typed just now.' }));
+      order.push('flushed');
+    });
+    let approvedSummary = '';
+    fakes.answer.mockImplementation(() => {
+      order.push('answered');
+      const latest = versions.findLast((one) => one.kind === 'resume');
+      approvedSummary = latest?.kind === 'resume' ? latest.content.summary : '';
+      return Promise.resolve('ok');
+    });
+    const done = await run({ name: 'approve_documents', args: {} }, atReview());
+    expect(order).toEqual(['flushed', 'answered']);
+    expect(fakes.flush).toHaveBeenCalledWith(APP);
+    expect(fakes.answer).toHaveBeenCalledWith(APP, 'key-1', 'approve', undefined, {});
+    expect(approvedSummary).toBe('Nurse, typed just now.');
+    expect(done).toEqual({ result: 'done', reply: { key: 'reply.approved', params: {} } });
+  });
+
+  it('asks the review to write the letter again in another tone', async () => {
+    const { run, fakes, lastEdited } = setup();
+    const done = await run({ name: 'change_tone', args: { tone: 'warm' } }, atReview());
+    expect(fakes.flush).toHaveBeenCalledWith(APP);
+    expect(fakes.answer).toHaveBeenCalledWith(
+      APP,
+      'key-1',
+      'rewrite_letter',
+      '[wish.tone.warm]',
+      {},
+    );
+    expect(done).toEqual({ result: 'done', reply: { key: 'reply.working', params: {} } });
+    expect(lastEdited.get(APP)).toEqual({ applicationId: APP, kind: 'letter', section: null });
+
+    await run({ name: 'change_length', args: { length: 'short' } }, atReview());
+    expect(fakes.answer).toHaveBeenLastCalledWith(
+      APP,
+      'key-1',
+      'rewrite_letter',
+      '[wish.length.short]',
+      {},
+    );
+  });
+
+  it('writes a part of the resume again, with the wish or a plain one', async () => {
+    const { run, fakes } = setup();
+    await run({ name: 'regenerate_section', args: { section: 'summary' } }, atReview());
+    expect(fakes.answer).toHaveBeenLastCalledWith(APP, 'key-1', 'rewrite_resume', '[wish.again]', {
+      section: 'summary',
+    });
+    // A section the review can't write alone: the whole resume, with the wish as given.
+    await run(
+      { name: 'regenerate_section', args: { section: 'education', wish: 'Shorter' } },
+      atReview(),
+    );
+    expect(fakes.answer).toHaveBeenLastCalledWith(APP, 'key-1', 'rewrite_resume', 'Shorter', {});
+  });
+
+  it('switches the letter style by name or number', async () => {
+    const { run, fakes } = setup();
+    await run({ name: 'switch_letter_style', args: { style: 'warm' } }, atReview());
+    expect(fakes.answer).toHaveBeenLastCalledWith(APP, 'key-1', 'switch_style', STYLE, {});
+    await run({ name: 'switch_letter_style', args: { style: '2' } }, atReview());
+    expect(fakes.answer).toHaveBeenLastCalledWith(APP, 'key-1', 'switch_style', 'built-in', {});
+    fakes.answer.mockClear();
+    const unknown = await run({ name: 'switch_letter_style', args: { style: 'Bold' } }, atReview());
+    expect(unknown.reply?.key).toBe('reply.clarify.choice');
+    expect(fakes.answer).not.toHaveBeenCalled();
+  });
+
+  it('answers the review only while it waits', async () => {
+    const { run, fakes } = setup();
+    for (const command of [
+      { name: 'approve_documents', args: {} },
+      { name: 'change_tone', args: { tone: 'formal' } },
+      { name: 'regenerate_section', args: { document: 'letter' } },
+      { name: 'switch_letter_style', args: { style: 'Warm' } },
+    ] as Command[]) {
+      const done = await run(command, contextOf({ hasDocuments: true }));
+      expect(done.reply?.key).toBe('reply.onlyAtReview');
+    }
+    expect(fakes.answer).not.toHaveBeenCalled();
+    expect(fakes.flush).not.toHaveBeenCalled();
+  });
+
+  it('says when the review moved on before the answer', async () => {
+    const { run, fakes } = setup();
+    fakes.answer.mockResolvedValueOnce('changed');
+    const done = await run({ name: 'approve_documents', args: {} }, atReview());
+    expect(done.reply?.key).toBe('reply.answer.movedOn');
+  });
+
+  it('exports again only once the documents are approved', async () => {
+    const { run, fakes } = setup();
+    const before = await run({ name: 'export_documents', args: {} });
+    expect(before.reply?.key).toBe('reply.notYetApproved');
+    expect(fakes.exportFiles).not.toHaveBeenCalled();
+
+    const approved = setup({
+      application: () => ({ status: 'documents_ready', company: 'Acme', title: 'Nurse' }),
+    });
+    const done = await approved.run({ name: 'export_documents', args: {} });
+    expect(approved.fakes.exportFiles).toHaveBeenCalledWith(APP);
+    expect(done).toEqual({ result: 'done', reply: { key: 'reply.exported', params: {} } });
+  });
+
+  it('shows what changed on the review', async () => {
+    const { run, fakes, versions } = setup();
+    const none = await run({ name: 'show_changes', args: {} });
+    expect(fakes.open).toHaveBeenCalledWith({ screen: 'jobs', application: APP });
+    expect(fakes.showChanges).toHaveBeenCalledWith(APP);
+    expect(none.reply?.key).toBe('reply.noChanges');
+    versions.push({ ...version('resume', RESUME), cause: 'shorter' });
+    const some = await run({ name: 'show_changes', args: {} });
+    expect(some.reply?.key).toBe('reply.changesShown');
+  });
+
+  it('lists every reply key the document commands give', async () => {
+    const { run, fakes, versions } = setup();
+    const keys = new Set<string>();
+    const add = (done: ExecResult) => keys.add(done.reply!.key);
+    add(await run({ name: 'remove_item', args: { section: 'skills', item: 1 } }));
+    for (const reason of ['busy', 'bad_edit', 'untrue', 'no_change', 'no_document'] as const) {
+      fakes.edit.mockReturnValueOnce({ ok: false, reason });
+      add(await run({ name: 'remove_item', args: { section: 'skills', item: 1 } }));
+    }
+    add(await run({ name: 'undo', args: {} }));
+    add(await run({ name: 'redo', args: {} }));
+    fakes.canUndo.mockReturnValue(true);
+    fakes.canRedo.mockReturnValue(true);
+    add(await run({ name: 'undo', args: {} }, contextOf({ document: 'resume' })));
+    add(await run({ name: 'redo', args: {} }, contextOf({ document: 'resume' })));
+    fakes.undo.mockReturnValueOnce({ ok: false, reason: 'busy' });
+    add(await run({ name: 'undo', args: {} }, contextOf({ document: 'resume' })));
+    add(await run({ name: 'export_documents', args: {} }));
+    add(await run({ name: 'show_changes', args: {} }));
+    versions.push({ ...version('letter', LETTER), cause: 'warmer' });
+    add(await run({ name: 'show_changes', args: {} }));
+    add(await run({ name: 'approve_documents', args: {} }, atReview()));
+    add(await run({ name: 'change_tone', args: { tone: 'warm' } }, atReview()));
+    add(await run({ name: 'change_tone', args: { tone: 'warm' } }));
+    add(await run({ name: 'switch_letter_style', args: { style: 'Bold' } }, atReview()));
+    for (const key of keys) expect(EXECUTOR_REPLY_KEYS).toContain(key);
+    for (const key of [
+      'reply.edited',
+      'reply.edit.busy',
+      'reply.edit.untrue',
+      'reply.undone',
+      'reply.redone',
+      'reply.nothingToUndo',
+      'reply.nothingToRedo',
+      'reply.notYetApproved',
+      'reply.approved',
+      'reply.working',
+      'reply.onlyAtReview',
+      'reply.changesShown',
+      'reply.noChanges',
+    ]) {
+      expect(keys).toContain(key);
     }
   });
 });

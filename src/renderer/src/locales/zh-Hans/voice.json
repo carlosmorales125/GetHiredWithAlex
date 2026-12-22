@@ -68,7 +68,8 @@
     "answer": "回答",
     "skip": "跳过",
     "stop": "停止",
-    "not_now": "以后再说"
+    "not_now": "以后再说",
+    "switch_style": "用其他风格写求职信"
   },
   "setting": {
     "voice_speed": "语速",
@@ -80,7 +81,7 @@
   },
   "readBack": {
     "approve": "批准你的简历和求职信吗？之后 Alex 会把它们保存为文件。",
-    "switchLetterStyle": "用{style}风格重写求职信吗？你的简历保持不变。",
+    "switchLetterStyle": "要让 Alex 用{style}风格重写求职信吗？你的简历保持不变。",
     "option": "{kind}：{option}。要继续吗？",
     "value": "用以下内容回答表单中的问题：{value}。要继续吗？"
   },
@@ -154,7 +155,25 @@
     "help": "这是你在此页面可以提出的请求。",
     "stopListening": "语音模式已关闭。",
     "ignored": "好的，这句我略过。",
-    "busy": "我还在处理你的上一个请求。请稍后再问。"
+    "busy": "我还在处理你的上一个请求。请稍后再问。",
+    "edited": "完成了。Alex 更改了：{changes}",
+    "edit": {
+      "busy": "Alex 现在无法更改文档。请稍后再试。",
+      "bad_edit": "没有这一部分，所以没有任何改动。请检查编号后再试一次。",
+      "untrue": "这项改动会写出你的简历无法证实的内容，所以 Alex 没有做。",
+      "no_change": "这样文档会保持原样，所以没有任何改动。"
+    },
+    "undone": "已撤销。之前的文字已恢复。",
+    "redone": "已重做。改动已恢复。",
+    "nothingToUndo": "没有可撤销的内容。",
+    "nothingToRedo": "没有可重做的内容。",
+    "changesShown": "这是 Alex 更改的内容。",
+    "noChanges": "Alex 没有更改这些文档。",
+    "exported": "你的文档已再次保存为文件。",
+    "notYetApproved": "请先批准你的文档。之后 Alex 会把它们保存为文件。",
+    "approved": "已批准。Alex 正在把你的简历和求职信保存为文件。",
+    "working": "正在处理。新文字准备好后会显示在审阅页面上。",
+    "onlyAtReview": "只有在你审阅文档时，Alex 才能这样做。"
   },
   "placeholder": {
     "dictated": "（你输入的内容）",
@@ -349,5 +368,39 @@
   "pill": {
     "title": "Alex 正在聆听",
     "turnOff": "关闭语音模式"
+  },
+  "wish": {
+    "again": "请重写。",
+    "tone": {
+      "formal": "请用正式的语气重写求职信。",
+      "warm": "请用温暖、亲切的语气重写求职信。",
+      "plain": "请用朴实、直接的语气重写求职信。",
+      "lively": "请用生动的语气重写求职信。"
+    },
+    "length": {
+      "short": "请把求职信重写得简短一些：约 200 词。",
+      "medium": "请把求职信重写为中等长度：约 320 词。",
+      "long": "请把求职信重写得长一些：约 450 词。"
+    }
+  },
+  "change": {
+    "summary": "个人简介",
+    "greeting": "问候语",
+    "closing": "结尾敬语",
+    "paragraph": "第{number}段",
+    "paragraphs": "{count, plural, other {# 个段落}}",
+    "lines": "{entry} 下的 {count, plural, other {# 条要点}}",
+    "keywords": "{entry} 下的 {count, plural, other {# 项技能}}",
+    "entry": "{section}：{entry}"
+  },
+  "section": {
+    "work": "工作经历",
+    "education": "教育背景",
+    "skills": "技能",
+    "projects": "项目",
+    "certifications": "执照和证书",
+    "awards": "奖项",
+    "languages": "语言",
+    "other": "其他部分"
   }
 }

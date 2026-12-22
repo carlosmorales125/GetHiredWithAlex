@@ -68,7 +68,8 @@
     "answer": "答える",
     "skip": "スキップ",
     "stop": "中止",
-    "not_now": "今はしない"
+    "not_now": "今はしない",
+    "switch_style": "カバーレターを別のスタイルで書く"
   },
   "setting": {
     "voice_speed": "音声の速さ",
@@ -80,7 +81,7 @@
   },
   "readBack": {
     "approve": "履歴書とカバーレターを承認しますか？承認後、Alex がファイルとして保存します。",
-    "switchLetterStyle": "カバーレターを「{style}」のスタイルで書き直しますか？履歴書はそのままです。",
+    "switchLetterStyle": "Alex がカバーレターを「{style}」のスタイルで書き直しますか？履歴書はそのままです。",
     "option": "{kind}: {option}。進めますか？",
     "value": "フォームの質問への回答: {value}。進めますか？"
   },
@@ -154,7 +155,25 @@
     "help": "この画面で頼めることはこちらです。",
     "stopListening": "音声モードをオフにしました。",
     "ignored": "わかりました。今のは聞き流します。",
-    "busy": "前の依頼をまだ処理中です。少ししてからもう一度どうぞ。"
+    "busy": "前の依頼をまだ処理中です。少ししてからもう一度どうぞ。",
+    "edited": "完了しました。Alex が変更した箇所: {changes}",
+    "edit": {
+      "busy": "Alex は今ドキュメントを変更できません。少し待ってからもう一度お試しください。",
+      "bad_edit": "その部分はないため、何も変わっていません。番号を確かめて、もう一度お試しください。",
+      "untrue": "その変更は履歴書で裏付けられない内容になるため、Alex は変更していません。",
+      "no_change": "書類が変わらないため、何も変更していません。"
+    },
+    "undone": "元に戻しました。前のテキストが戻っています。",
+    "redone": "やり直しました。変更が戻っています。",
+    "nothingToUndo": "元に戻せる変更はありません。",
+    "nothingToRedo": "やり直せる変更はありません。",
+    "changesShown": "Alex が変更した箇所はこちらです。",
+    "noChanges": "Alex はこの書類を変更していません。",
+    "exported": "書類をもう一度ファイルとして保存しました。",
+    "notYetApproved": "先に書類を承認してください。承認後、Alex がファイルとして保存します。",
+    "approved": "承認しました。Alex が履歴書とカバーレターをファイルとして保存しています。",
+    "working": "作業中です。新しいテキストは準備ができると確認画面に表示されます。",
+    "onlyAtReview": "Alex がそれを行えるのは、書類を確認している間だけです。"
   },
   "placeholder": {
     "dictated": "（入力した内容）",
@@ -349,5 +368,39 @@
   "pill": {
     "title": "Alex が聞いています",
     "turnOff": "音声モードをオフにする"
+  },
+  "wish": {
+    "again": "もう一度書いてください。",
+    "tone": {
+      "formal": "カバーレターをフォーマルな調子で書き直してください。",
+      "warm": "カバーレターを温かく親しみのある調子で書き直してください。",
+      "plain": "カバーレターをシンプルで率直な調子で書き直してください。",
+      "lively": "カバーレターを生き生きとした調子で書き直してください。"
+    },
+    "length": {
+      "short": "カバーレターを短く書き直してください（約200語）。",
+      "medium": "カバーレターを中くらいの長さで書き直してください（約320語）。",
+      "long": "カバーレターを長めに書き直してください（約450語）。"
+    }
+  },
+  "change": {
+    "summary": "概要",
+    "greeting": "書き出しの挨拶",
+    "closing": "結びの言葉",
+    "paragraph": "段落 {number}",
+    "paragraphs": "{count, plural, other {# 段落}}",
+    "lines": "{entry} の箇条書き {count, plural, other {# 件}}",
+    "keywords": "{entry} のスキル {count, plural, other {# 件}}",
+    "entry": "{section}: {entry}"
+  },
+  "section": {
+    "work": "職歴",
+    "education": "学歴",
+    "skills": "スキル",
+    "projects": "プロジェクト",
+    "certifications": "免許・資格",
+    "awards": "受賞歴",
+    "languages": "語学",
+    "other": "その他のセクション"
   }
 }

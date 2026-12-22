@@ -75,7 +75,11 @@ beforeEach(() => {
   runViews = [];
   exports = [];
   changed = [];
-  const runs = { list: () => runViews, busy: false } as unknown as RunService;
+  const runs = {
+    list: () => runViews,
+    busy: false,
+    discard: () => Promise.resolve(),
+  } as unknown as RunService;
   const jobId = crypto.randomUUID();
   database.db
     .insert(jobs)
@@ -354,6 +358,60 @@ describe('undo and redo', () => {
     database.client.prepare('delete from documents where author = ?').run('you');
     expect(service.undo(id, 'resume')).toEqual({ ok: false, reason: 'nothing' });
     expect(rows('resume')).toHaveLength(1);
+  });
+
+  it('stops at what the user approved: Undo right after approving has nothing to take back', async () => {
+    setStatus('working');
+    const review = {
+      kind: 'review_documents',
+      round: 0,
+      resumeId: BASE_ID,
+      language: 'en',
+      resume: base.resume,
+      letter,
+      changes: [],
+      gaps: [],
+      resumeProblems: [],
+      letterProblems: [],
+    };
+    runViews = [{ id, graph: 'application', status: 'question', question: review }];
+    expect(service.edit(id, 'resume', [say('Nurse who works nights.')], 'c').ok).toBe(true);
+    const approved = rows('resume').at(-1)!.content as TailoredResume;
+    // The user approves the documents as the edit left them.
+    runViews = [
+      {
+        id,
+        graph: 'application',
+        status: 'done',
+        result: { job: null, problem: null, resumeId: BASE_ID, tailored: approved, letter },
+      },
+    ];
+    applications.runsChanged();
+    expect(applications.get(id)?.status).toBe('documents_ready');
+    runViews = [];
+    await vi.waitFor(() => expect(exports).toHaveLength(1));
+    expect(service.undo(id, 'resume')).toEqual({ ok: false, reason: 'nothing' });
+    expect(summaryOf()).toBe('Nurse who works nights.');
+    expect(exports).toHaveLength(1);
+    // An edit after approving can be taken back, to the approved text and no further.
+    expect(service.edit(id, 'resume', [say('Nurse on the night shift.')], 'c').ok).toBe(true);
+    expect(service.undo(id, 'resume').ok).toBe(true);
+    expect(summaryOf()).toBe('Nurse who works nights.');
+    expect(service.undo(id, 'resume')).toEqual({ ok: false, reason: 'nothing' });
+  });
+
+  it('tells whether there is something to undo or redo, changing nothing', () => {
+    expect(service.canUndo(id, 'resume')).toBe(false);
+    expect(service.canRedo(id, 'resume')).toBe(false);
+    service.edit(id, 'resume', [say('Nurse who works nights.')], 'c');
+    expect(service.canUndo(id, 'resume')).toBe(true);
+    expect(service.canUndo(id, 'letter')).toBe(false);
+    service.undo(id, 'resume');
+    expect(service.canUndo(id, 'resume')).toBe(false);
+    expect(service.canRedo(id, 'resume')).toBe(true);
+    expect(rows('resume')).toHaveLength(1);
+    setStatus('working');
+    expect(service.canRedo(id, 'resume')).toBe(false);
   });
 
   it('has no redo after a new edit', () => {

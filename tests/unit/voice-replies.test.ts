@@ -86,6 +86,22 @@ describe('replyText', () => {
     );
   });
 
+  it('says what Alex changed in a document, in a list', () => {
+    const changes = JSON.stringify([
+      { part: 'summary' },
+      { part: 'lines', section: 'work', entry: 'Lantern Freight', count: 1 },
+      { part: 'keywords', section: 'skills', entry: '', count: 2 },
+      { part: 'entry', section: 'certifications', entry: 'AWS' },
+      { part: 'paragraph', number: 2 },
+    ]);
+    expect(say('reply.edited', { changes })).toBe(
+      'Done. Alex changed: Summary, 1 bullet under Lantern Freight, 2 skills under Skills, ' +
+        'Licenses and certifications: AWS, and Paragraph 2',
+    );
+    // Anything else than a list of parts names nothing.
+    expect(say('reply.edited', { changes: '[{"part":"secret"}]' })).toBe('Done.');
+  });
+
   it('names the Submit button in the refusal', () => {
     expect(say('reply.refuse.submit')).toContain('Submit button');
   });

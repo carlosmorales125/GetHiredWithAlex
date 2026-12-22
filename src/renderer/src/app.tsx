@@ -7,6 +7,7 @@ import { ResumeNews } from '@/components/resumes/news';
 import { AlexPanel, AskAlexButton } from '@/features/voice/alex-panel';
 import { useVoiceUiShown, VoiceModeButton } from '@/features/voice/voice-mode-button';
 import { ListeningBar } from '@/features/voice/listening-bar';
+import { listenForReviewRequests } from '@/features/voice/review-requests';
 import { useVoiceMode } from '@/features/voice/use-voice-mode';
 import { useMicrophone } from '@/features/voice/use-microphone';
 import { useSpokenReplies } from '@/features/voice/use-spoken-replies';
@@ -86,6 +87,8 @@ export function App() {
     setAsking(false);
     askButton.current?.focus();
   }, []);
+  // What a request asks of the review: save the typing now, or show what changed.
+  useEffect(() => listenForReviewRequests(), []);
   // A click on a notification, or a request to Alex.
   useEffect(
     () =>

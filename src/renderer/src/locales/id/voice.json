@@ -68,7 +68,8 @@
     "answer": "Jawab",
     "skip": "Lewati",
     "stop": "Hentikan",
-    "not_now": "Nanti saja"
+    "not_now": "Nanti saja",
+    "switch_style": "Tulis surat lamaran dengan gaya lain"
   },
   "setting": {
     "voice_speed": "Kecepatan suara",
@@ -80,7 +81,7 @@
   },
   "readBack": {
     "approve": "Setujui CV dan surat lamaran Anda? Setelah itu Alex menyimpannya sebagai file.",
-    "switchLetterStyle": "Tulis ulang surat lamaran dengan gaya {style}? CV Anda tetap seperti apa adanya.",
+    "switchLetterStyle": "Perlukah Alex menulis ulang surat lamaran dengan gaya {style}? CV Anda tetap seperti apa adanya.",
     "option": "{kind}: {option}. Lanjutkan?",
     "value": "Jawab pertanyaan di formulir dengan: {value}. Lanjutkan?"
   },
@@ -154,7 +155,25 @@
     "help": "Ini yang bisa Anda minta di layar ini.",
     "stopListening": "Mode suara mati.",
     "ignored": "Baik, saya abaikan.",
-    "busy": "Saya masih mengerjakan permintaan terakhir Anda. Tanya lagi sebentar lagi."
+    "busy": "Saya masih mengerjakan permintaan terakhir Anda. Tanya lagi sebentar lagi.",
+    "edited": "Selesai. Yang diubah Alex: {changes}",
+    "edit": {
+      "busy": "Alex tidak bisa mengubah dokumen sekarang. Coba lagi sebentar lagi.",
+      "bad_edit": "Bagian itu tidak ada, jadi tidak ada yang berubah. Periksa nomornya lalu coba lagi.",
+      "untrue": "Perubahan itu akan menyatakan sesuatu yang tidak didukung CV Anda, jadi Alex tidak membuatnya.",
+      "no_change": "Itu akan membuat dokumen tetap sama, jadi tidak ada yang berubah."
+    },
+    "undone": "Diurungkan. Teks sebelumnya sudah kembali.",
+    "redone": "Diulangi. Perubahannya kembali.",
+    "nothingToUndo": "Tidak ada yang bisa diurungkan.",
+    "nothingToRedo": "Tidak ada yang bisa diulangi.",
+    "changesShown": "Inilah yang diubah Alex.",
+    "noChanges": "Alex belum mengubah dokumen ini.",
+    "exported": "Dokumen Anda sudah disimpan lagi sebagai file.",
+    "notYetApproved": "Setujui dokumen Anda dulu. Setelah itu Alex menyimpannya sebagai file.",
+    "approved": "Disetujui. Alex sedang menyimpan CV dan surat lamaran Anda sebagai file.",
+    "working": "Sedang dikerjakan. Teks baru muncul di halaman tinjauan begitu siap.",
+    "onlyAtReview": "Alex hanya bisa melakukannya saat Anda memeriksa dokumen."
   },
   "placeholder": {
     "dictated": "(yang Anda ketik)",
@@ -349,5 +368,39 @@
   "pill": {
     "title": "Alex sedang mendengarkan",
     "turnOff": "Matikan mode suara"
+  },
+  "wish": {
+    "again": "Tulis ulang.",
+    "tone": {
+      "formal": "Tulis ulang surat lamaran dengan nada formal.",
+      "warm": "Tulis ulang surat lamaran dengan nada hangat dan personal.",
+      "plain": "Tulis ulang surat lamaran dengan nada sederhana dan lugas.",
+      "lively": "Tulis ulang surat lamaran dengan nada yang hidup."
+    },
+    "length": {
+      "short": "Tulis ulang surat lamaran dengan singkat: sekitar 200 kata.",
+      "medium": "Tulis ulang surat lamaran dengan panjang sedang: sekitar 320 kata.",
+      "long": "Tulis ulang surat lamaran dengan panjang: sekitar 450 kata."
+    }
+  },
+  "change": {
+    "summary": "Ringkasan",
+    "greeting": "Salam pembuka",
+    "closing": "Salam penutup",
+    "paragraph": "Paragraf {number}",
+    "paragraphs": "{count, plural, other {# paragraf}}",
+    "lines": "{count, plural, other {# poin}} di {entry}",
+    "keywords": "{count, plural, other {# keahlian}} di {entry}",
+    "entry": "{section}: {entry}"
+  },
+  "section": {
+    "work": "Pengalaman kerja",
+    "education": "Pendidikan",
+    "skills": "Keahlian",
+    "projects": "Proyek",
+    "certifications": "Lisensi dan sertifikasi",
+    "awards": "Penghargaan",
+    "languages": "Bahasa",
+    "other": "Bagian lain"
   }
 }

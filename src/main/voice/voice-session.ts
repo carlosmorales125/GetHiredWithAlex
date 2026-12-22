@@ -421,7 +421,15 @@ export class VoiceSession {
     if (!reply) this.change({ heard: null });
     if (!reply || !this.speaks()) return;
     const text = this.spoken(reply);
-    if (text) await this.say(text);
+    // A document read with personal details allowed: never for OpenRouter's voice. Checked again
+    // in `say`, with the voice it speaks with then, since the settings may have changed since.
+    const personal = reply.params.personal === 1;
+    if (text) {
+      await this.say(
+        text,
+        personal ? this.spoken({ key: 'reply.readingShownOnly', params: {} }) : undefined,
+      );
+    }
   }
 
   /** Spoken replies are on, unless set off, or (by default) while a screen reader runs (V-4). */
@@ -453,11 +461,15 @@ export class VoiceSession {
     return this.say(text);
   }
 
-  /** False when the worker couldn't make the speech. */
-  private async say(text: string): Promise<boolean> {
+  /**
+   * False when the worker couldn't make the speech. `forCloud`: what OpenRouter's voice says in
+   * place of a text it may not get (one holding personal details).
+   */
+  private async say(given: string, forCloud?: string): Promise<boolean> {
     this.stopSpeaking();
     const language = this.options.language();
     const plan = this.plan(language);
+    const text = plan.engine === 'openrouter' && forCloud !== undefined ? forCloud : given;
     if (plan.engine === 'text') return true;
     const speech: Speech = { id: randomUUID(), stopTimer: null, listening: this.on() };
     this.speech = speech;

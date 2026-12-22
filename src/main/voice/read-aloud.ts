@@ -33,6 +33,11 @@ export interface Readable {
   text: string;
   /** Longer than `max`: only the first sentences are in `text`. */
   cut: boolean;
+  /**
+   * Made with personal details allowed (the header, saved details as they are): the voice must
+   * check again, right before speaking, that it isn't OpenRouter's.
+   */
+  personal: boolean;
 }
 
 /** Languages whose sentences end with their own stop. */
@@ -192,5 +197,5 @@ export function readableText(
         options.words('speech.savedDetail'),
       );
   const cut = cutForSpeech(text, options.language as LanguageCode, options.max ?? MAX_SPOKEN);
-  return { text: cut, cut: cut.length < text.trim().length };
+  return { text: cut, cut: cut.length < text.trim().length, personal };
 }

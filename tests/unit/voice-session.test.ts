@@ -290,6 +290,35 @@ describe('VoiceSession', () => {
     expect(speak.text).not.toMatch(/\{\{|Your details/);
   });
 
+  it("never gives OpenRouter's voice a reading made with personal details, even when the voice changed since", async () => {
+    const text = 'Ana Silva. ana@example.com. Nurse.';
+    // Made while a voice on this computer was chosen: said as it is.
+    const local = setUp({ settings: { read_personal_details: true } });
+    await local.turnOn();
+    await local.reply('reply.reading', { text, personal: 1 });
+    const [[, said]] = local.named('voice:speak') as [[string, { text: string }]];
+    expect(said.text).toBe(text);
+    // OpenRouter chosen after the reading was made, before Alex says it.
+    const cloud = setUp({ settings: { read_personal_details: true } });
+    await cloud.turnOn();
+    Object.assign(cloud.settings, { tts_engine: 'openrouter', tts_model: 'example/speak-1' });
+    await cloud.reply('reply.reading', { text, personal: 1 });
+    const spoken = cloud.named('voice:speak') as [
+      string,
+      { text: string; plan: { engine: string } },
+    ][];
+    expect(spoken).toHaveLength(1);
+    expect(spoken[0]![1].plan.engine).toBe('openrouter');
+    expect(spoken[0]![1].text).not.toMatch(/Ana|ana@example|Nurse/);
+    expect(spoken[0]![1].text).toContain('on your screen');
+    expect(JSON.stringify(cloud.calls)).not.toContain('ana@example');
+    // A reading made without personal details is said by OpenRouter's voice as it is.
+    await cloud.reply('reply.reading', { text: 'Nurse.' });
+    expect((cloud.named('voice:speak').at(-1) as [string, { text: string }])[1].text).toBe(
+      'Nurse.',
+    );
+  });
+
   it('starts no speech when stopped before the worker was asked', async () => {
     const { turnOn, reply, named, session, gates } = setUp();
     await turnOn();

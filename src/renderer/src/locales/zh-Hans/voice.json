@@ -178,7 +178,8 @@
     "exportFailed": "Alex无法保存这些文件。请检查磁盘是否已满，然后重试。",
     "reading": "{text}",
     "readingPart": "{text} 以上是第一部分。如需听其余内容，请指定一个部分或段落。",
-    "nothingToRead": "那里没有可朗读的内容。"
+    "nothingToRead": "那里没有可朗读的内容。",
+    "readingShownOnly": "文字已显示在屏幕上。使用 OpenRouter 的语音时，Alex 不会朗读个人信息。"
   },
   "placeholder": {
     "dictated": "（你输入的内容）",
@@ -269,7 +270,7 @@
     "privacy": "隐私",
     "hideDetails": "不朗读个人信息",
     "hideDetailsHint": "Alex 会说“一项已保存的信息”，而不是你的邮箱、电话或地址。",
-    "hideDetailsLater": "朗读你的文档时，Alex 也会读出你的姓名和联系方式，但使用 OpenRouter 的语音时绝不会。其他回复仍会说“一项已保存的信息”。",
+    "hideDetailsLater": "朗读你的文档时，Alex 也会读出简历顶部的姓名和联系方式，但使用 OpenRouter 的语音时绝不会。其他回复仍会说“一项已保存的信息”。",
     "models": "已下载的语音模型",
     "modelsIntro": "语音模型在这台电脑上运行。英语以外语言的模型会在需要时下载。",
     "kind": {

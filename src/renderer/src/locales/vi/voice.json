@@ -178,7 +178,8 @@
     "exportFailed": "Alex không lưu được các tệp. Hãy kiểm tra ổ đĩa chưa đầy, rồi thử lại.",
     "reading": "{text}",
     "readingPart": "{text} Đó là phần đầu. Hãy yêu cầu một mục hoặc một đoạn để nghe phần còn lại.",
-    "nothingToRead": "Ở đó không có gì để đọc."
+    "nothingToRead": "Ở đó không có gì để đọc.",
+    "readingShownOnly": "Văn bản đang hiển thị trên màn hình. Alex không đọc thông tin cá nhân bằng giọng của OpenRouter."
   },
   "placeholder": {
     "dictated": "(nội dung bạn đã nhập)",
@@ -269,7 +270,7 @@
     "privacy": "Quyền riêng tư",
     "hideDetails": "Không đọc to thông tin cá nhân",
     "hideDetailsHint": "Alex nói “một thông tin đã lưu” thay cho email, số điện thoại hoặc địa chỉ của bạn.",
-    "hideDetailsLater": "Khi đọc to tài liệu của bạn, Alex cũng đọc tên và thông tin liên hệ của bạn, trừ khi dùng giọng của OpenRouter. Các câu trả lời khác vẫn nói “một thông tin đã lưu”.",
+    "hideDetailsLater": "Khi đọc to tài liệu của bạn, Alex cũng đọc tên và thông tin liên hệ ở đầu CV của bạn, trừ khi dùng giọng của OpenRouter. Các câu trả lời khác vẫn nói “một thông tin đã lưu”.",
     "models": "Mô hình giọng nói đã tải",
     "modelsIntro": "Mô hình giọng nói chạy trên máy tính này. Mô hình cho các ngôn ngữ khác tiếng Anh được tải khi một ngôn ngữ cần đến.",
     "kind": {

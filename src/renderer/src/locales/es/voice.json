@@ -178,7 +178,8 @@
     "exportFailed": "Alex no pudo guardar los archivos. Comprueba que tu disco no esté lleno y vuelve a intentarlo.",
     "reading": "{text}",
     "readingPart": "{text} Esa es la primera parte. Pide una sección o un párrafo para escuchar el resto.",
-    "nothingToRead": "Ahí no hay nada que leer."
+    "nothingToRead": "Ahí no hay nada que leer.",
+    "readingShownOnly": "El texto está en tu pantalla. Alex no lee datos personales con una voz de OpenRouter."
   },
   "placeholder": {
     "dictated": "(lo que escribiste)",
@@ -269,7 +270,7 @@
     "privacy": "Privacidad",
     "hideDetails": "No leer en voz alta los datos personales",
     "hideDetailsHint": "Alex dice «un dato guardado» en lugar de tu correo electrónico, teléfono o dirección.",
-    "hideDetailsLater": "Al leer tus documentos en voz alta, Alex también lee tu nombre y tus datos de contacto, salvo con una voz de OpenRouter. Las demás respuestas siguen diciendo «un dato guardado».",
+    "hideDetailsLater": "Al leer tus documentos en voz alta, Alex también lee el nombre y los datos de contacto del principio de tu currículum, salvo con una voz de OpenRouter. Las demás respuestas siguen diciendo «un dato guardado».",
     "models": "Modelos de voz descargados",
     "modelsIntro": "Los modelos de voz funcionan en este equipo. Los de idiomas distintos del inglés se descargan cuando un idioma los necesita.",
     "kind": {

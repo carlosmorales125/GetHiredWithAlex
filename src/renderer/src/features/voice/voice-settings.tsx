@@ -605,7 +605,9 @@ function PrivacySettings() {
         onChange={(hide) => save({ read_personal_details: !hide })}
       />
       <p className="mt-1 text-muted-foreground">
-        {/* Only documents read aloud hold personal details; other replies say "a saved detail". */}
+        {/* With this on, documents read aloud hold the resume's header and saved details, shown in
+            the panel and said by a voice on this computer (never OpenRouter's); other replies
+            always say "a saved detail". */}
         {t(
           settings.read_personal_details ? 'settings.hideDetailsLater' : 'settings.hideDetailsHint',
         )}

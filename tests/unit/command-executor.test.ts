@@ -1104,6 +1104,25 @@ describe('read_aloud', () => {
     expect(await whole()).not.toMatch(/Ana Silva|ana@example|555/);
   });
 
+  it('marks a reading made with personal details, for the voice to check again', async () => {
+    const { run, fakes } = setup();
+    const params = async () => (await run(read({ document: 'resume' }))).shown?.params;
+    expect(await params()).not.toHaveProperty('personal');
+    fakes.readPersonalDetails.mockReturnValue(true);
+    expect(await params()).toHaveProperty('personal', 1);
+    fakes.cloudVoice.mockReturnValue(true);
+    expect(await params()).not.toHaveProperty('personal');
+  });
+
+  it('forgets what was read when the application is removed', async () => {
+    const { run, lastEdited } = setup();
+    await run(read({ document: 'letter', section: 'paragraphs', item: 2 }));
+    expect(lastEdited.getRead(APP)).toMatchObject({ kind: 'letter', item: 2 });
+    lastEdited.forget(APP);
+    expect(lastEdited.getRead(APP)).toBeNull();
+    expect((await run(read())).reply?.key).toBe('reply.clarify.document');
+  });
+
   it('says when there is nothing to read, or no documents yet', async () => {
     const { run, versions } = setup();
     expect((await run(read({ section: 'awards' }))).reply?.key).toBe('reply.nothingToRead');

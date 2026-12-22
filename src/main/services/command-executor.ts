@@ -27,6 +27,7 @@ import {
   type LastEditedDocument,
 } from '../harness/voice/resolve-document';
 import type { Contact } from '../templates/blocks';
+import type { LastReadDocument } from '../voice/last-edited';
 import { readableText } from '../voice/read-aloud';
 import type { DocumentEditService } from './document-edit-service';
 import type { EditRequest } from './edit-run-service';
@@ -98,6 +99,8 @@ export const EXECUTOR_REPLY_KEYS = [
   'reply.reading',
   'reply.readingPart',
   'reply.nothingToRead',
+  // Said by an OpenRouter voice in place of a reading that holds personal details.
+  'reply.readingShownOnly',
   // The command service's.
   'reply.busy',
   'reply.cancelled',
@@ -117,14 +120,6 @@ const ended = (
  * worker or a checkpoint.
  */
 export type Executed = ExecResult & { shown?: Reply };
-
-/** What was read last in an application, so "read it again" reads the same. */
-interface LastRead {
-  applicationId: string;
-  kind: DocumentKind;
-  section: DocumentPart | null;
-  item: number | undefined;
-}
 
 /** Room for what the reply says around a text cut short, within what one reply may speak. */
 const READ_MAX = 850;
@@ -215,6 +210,9 @@ export interface CommandExecutorOptions {
     lastEdited: {
       get(applicationId: string): LastEditedDocument | null;
       set(applicationId: string, kind: DocumentKind, section: DocumentPart | null): void;
+      /** What was read aloud last, for "read it again". Forgotten with the application. */
+      getRead(applicationId: string): LastReadDocument | null;
+      setRead(read: LastReadDocument): void;
     };
     /**
      * Waits (2 s at most) until the review has saved what the person typed. False when it didn't
@@ -263,7 +261,6 @@ export interface ExecutionInput {
  */
 export class CommandExecutor {
   private readonly results = new Map<string, Promise<Executed>>();
-  private readonly lastRead = new Map<string, LastRead>();
 
   constructor(private readonly options: CommandExecutorOptions) {}
 
@@ -572,7 +569,7 @@ export class CommandExecutor {
       section = entry.section;
       item = entry.item + 1;
     } else {
-      const again = this.lastRead.get(applicationId) ?? null;
+      const again = documents.lastEdited.getRead(applicationId);
       const resolved = resolveDocument({
         command: { name: 'read_aloud', args: { document, section: named } },
         context,
@@ -589,7 +586,7 @@ export class CommandExecutor {
     }
     const latest = this.latest(applicationId, kind);
     if (!latest) return ended('failed', 'reply.notReady.documents');
-    const { text, cut } = readableText(latest.content, kind, section, item, {
+    const { text, cut, personal } = readableText(latest.content, kind, section, item, {
       readPersonalDetails: reading.readPersonalDetails(),
       cloudVoice: reading.cloudVoice(),
       header: kind === 'resume' ? reading.header(applicationId) : null,
@@ -599,8 +596,10 @@ export class CommandExecutor {
       max: READ_MAX,
     });
     if (!text) return ended('done', 'reply.nothingToRead');
-    this.lastRead.set(applicationId, { applicationId, kind, section, item });
-    return { result: 'done', shown: reply(cut ? 'reply.readingPart' : 'reply.reading', { text }) };
+    documents.lastEdited.setRead({ applicationId, kind, section, item });
+    // `personal`: the voice checks again right before speaking that it isn't OpenRouter's.
+    const params = personal ? { text, personal: 1 } : { text };
+    return { result: 'done', shown: reply(cut ? 'reply.readingPart' : 'reply.reading', params) };
   }
 
   private showChanges(context: CommandContext): ExecResult {

@@ -178,7 +178,8 @@
     "exportFailed": "Alex konnte die Dateien nicht speichern. Prüfen Sie, ob noch genug Speicherplatz frei ist, und versuchen Sie es dann erneut.",
     "reading": "{text}",
     "readingPart": "{text} Das ist der erste Teil. Bitten Sie um einen Abschnitt oder Absatz, um den Rest zu hören.",
-    "nothingToRead": "Dort gibt es nichts vorzulesen."
+    "nothingToRead": "Dort gibt es nichts vorzulesen.",
+    "readingShownOnly": "Der Text steht auf Ihrem Bildschirm. Mit einer Stimme von OpenRouter liest Alex keine persönlichen Angaben vor."
   },
   "placeholder": {
     "dictated": "(was Sie eingegeben haben)",
@@ -269,7 +270,7 @@
     "privacy": "Datenschutz",
     "hideDetails": "Persönliche Angaben nicht vorlesen",
     "hideDetailsHint": "Alex sagt „eine gespeicherte Angabe“ statt Ihrer E-Mail-Adresse, Telefonnummer oder Anschrift.",
-    "hideDetailsLater": "Beim Vorlesen Ihrer Dokumente liest Alex auch Ihren Namen und Ihre Kontaktdaten vor, aber nie mit einer Stimme von OpenRouter. Andere Antworten sagen weiterhin „eine gespeicherte Angabe“.",
+    "hideDetailsLater": "Beim Vorlesen Ihrer Dokumente liest Alex auch den Namen und die Kontaktdaten oben in Ihrem Lebenslauf vor, aber nie mit einer Stimme von OpenRouter. Andere Antworten sagen weiterhin „eine gespeicherte Angabe“.",
     "models": "Heruntergeladene Sprachmodelle",
     "modelsIntro": "Sprachmodelle laufen auf diesem Computer. Modelle für andere Sprachen als Englisch werden heruntergeladen, wenn eine Sprache sie braucht.",
     "kind": {

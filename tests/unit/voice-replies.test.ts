@@ -59,6 +59,11 @@ describe('replyText', () => {
       }),
     ).toBe('Still empty and required: Email * and Years. Optional: Phone, City, and Zip.');
     expect(
+      say('reply.directive.contact', {
+        fields: JSON.stringify(['First Name *', 'Email *', 'Phone']),
+      }),
+    ).toBe("Okay. I'll fill in First Name *, Email *, and Phone from Your details.");
+    expect(
       say('reply.explain.options', {
         field: 'Gender',
         need: 'optional',

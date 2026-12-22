@@ -107,7 +107,7 @@ function run(options: { pages?: FakePage[] } = {}) {
     ).values as Record<string, unknown>;
   const clicks = () =>
     site.log.calls.filter(({ tool }) => tool === 'browser_click').map(({ args }) => args.target);
-  return { ...site, box, start, answer, direct, resume, state, clicks };
+  return { ...site, runner, box, start, answer, direct, resume, state, clicks };
 }
 
 /** Everything written to the checkpoints, as bytes: the database and its write-ahead log. */
@@ -135,20 +135,69 @@ const finishedNodes = () =>
     event.type === 'harness:progress' ? [event.payload.finishedNode] : [],
   );
 
-/** On the form's first step, waiting for the user. */
+/** On the form's first step, waiting for the user: Alex opened it from the job's page. */
 async function onFirstStep(r: ReturnType<typeof run>) {
   await r.start();
-  await r.direct(nextPage());
   expect(r.page()!.url).toBe(`${JOB}/apply/0`);
 }
 
 describe('the together pace', () => {
-  it('waits for the user before doing anything', async () => {
+  it('opens the form from the job page, then waits for the user before filling anything', async () => {
     const r = run();
     await r.start();
+    expect(waiting().remaining).toEqual(
+      expect.arrayContaining(['First Name *', 'Email *', 'Phone']),
+    );
+    // The job page's one way to the form, and only it; nothing typed, chosen or uploaded.
+    expect(r.clicks()).toEqual(['e90']);
+    expect(r.page()!.url).toBe(`${JOB}/apply/0`);
+    expect(r.log.typed).toEqual([]);
+    expect(r.log.uploads).toEqual([]);
+    expect(
+      r.log.calls.filter(({ tool }) => tool === 'browser_select_option' || tool === 'browser_type'),
+    ).toEqual([]);
+  });
+
+  it('waits on the job page when it has no one way to the form', async () => {
+    const pages = mockSite();
+    // Two ways to apply: which one is the person's to say.
+    pages[0]!.buttons.push({
+      ref: 'e89',
+      role: 'link',
+      name: 'Apply now',
+      href: `${JOB}/apply/0?quick=1`,
+    });
+    const r = run({ pages });
+    await r.start();
     expect(waiting()).toEqual({ kind: 'await_directive', remaining: [] });
-    expect(r.log.calls.map(({ tool }) => tool)).toEqual(['browser_navigate', 'browser_snapshot']);
+    expect(r.clicks()).toEqual([]);
     expect(finishedNodes()).not.toContain('guard_action');
+  });
+
+  it('starts at this pace when the user chose to fill together', async () => {
+    const r = run();
+    await r.runner.start({
+      runId,
+      graph: 'apply',
+      input: { url: JOB, mode: 'ask', fill: setup({ pace: 'auto' }) },
+    });
+    expect(question()).toEqual({ kind: 'choose_apply_mode', agent: true });
+    await r.answer({ action: 'agent', pace: 'together' });
+    expect(waiting().remaining).toEqual(expect.arrayContaining(['Phone']));
+    expect(r.log.typed).toEqual([]);
+    expect((await r.state()).pace).toBe('together');
+  });
+
+  it('fills by itself when the user chose "Fill it for me"', async () => {
+    const r = run();
+    await r.runner.start({
+      runId,
+      graph: 'apply',
+      input: { url: JOB, mode: 'ask', fill: setup({ pace: 'auto' }) },
+    });
+    await r.answer({ action: 'agent' });
+    expect(question()).toMatchObject({ kind: 'review_before_submit', reason: 'final' });
+    expect(finishedNodes()).not.toContain('await_directive');
   });
 
   it('lists the fields still empty on the page, never a value and never one left to the person', async () => {
@@ -179,8 +228,6 @@ describe('the together pace', () => {
   it('goes to the next step only when the user says so', async () => {
     const r = run();
     await r.start();
-    expect(r.clicks()).toEqual([]);
-    await r.direct(nextPage());
     expect(r.clicks()).toEqual(['e90']);
     await r.direct(nextPage());
     expect(r.clicks()).toEqual(['e90', 'e91']);

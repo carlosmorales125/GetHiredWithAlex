@@ -1431,6 +1431,83 @@ describe('the form the browser agent fills', () => {
     expect(sent).toEqual([expect.objectContaining({ how: 'together' })]);
   });
 
+  describe('fill in my contact info', () => {
+    const CONTACT: FormContext = {
+      ...FORM,
+      fields: [
+        field('c1', 'First Name *', { required: true, key: 'firstName' }),
+        field('c2', 'Last Name *', { required: true, key: 'lastName', filled: true }),
+        field('c3', 'Email *', { required: true, key: 'email', kind: 'email' }),
+        field('c4', 'Phone', { key: 'phone', kind: 'tel' }),
+        field('c5', 'City', { key: 'city' }),
+        field('c6', 'Zip Code', { key: 'postalCode' }),
+        field('c7', 'LinkedIn Profile', { key: 'linkedin', kind: 'url' }),
+        field('c8', 'Gender', { kind: 'select', key: 'gender', sensitive: true }),
+        field('c9', 'Passport number', { idNumber: true, key: null }),
+        field('c10', 'Current salary', { key: 'salary', payNow: true }),
+        field('c11', 'Why Acme?', { kind: 'textarea' }),
+        field('c12', 'Resume/CV', { kind: 'file' }),
+      ],
+    };
+    // The worst Your details could hold: a value for whatever is asked.
+    const known = vi.fn((_id: string, asked: ContextField) => `value of ${asked.label}`);
+
+    it('fills each empty name, email, phone and address field from Your details, and nothing else', async () => {
+      const { run, sent } = fill({ lookup: known });
+      const done = await run({ name: 'fill_contact', args: {} }, onForm({ form: CONTACT }));
+      const filled = ['First Name *', 'Email *', 'Phone', 'City', 'Zip Code'];
+      expect(done).toEqual({
+        result: 'done',
+        reply: { key: 'reply.directive.contact', params: { fields: JSON.stringify(filled) } },
+      });
+      expect(sent.map(({ directive }) => directive)).toEqual(
+        filled.map((label): unknown =>
+          expect.objectContaining({ kind: 'value', label, value: `value of ${label}` }),
+        ),
+      );
+      expect(sent.every(({ how, did }) => how === 'direct' && did === 'value')).toBe(true);
+      // Only from Your details, never saved answers.
+      for (const [, , source] of known.mock.calls as unknown as unknown[][]) {
+        expect(source).toBe('personal_data');
+      }
+      expect(known.mock.calls.map(([, asked]) => asked.label)).toEqual(filled);
+    });
+
+    it('filling together, hands them all over in one answer', async () => {
+      const together = vi.fn((_id: string, directives: readonly Directive[]) =>
+        Promise.resolve(directives.length === 5),
+      );
+      const { run, fakes } = fill({ lookup: known, together });
+      fakes.pending.mockReturnValue({
+        ...pendingOf('await_directive', ['continue', 'stop']),
+        graph: 'apply',
+      });
+      const done = await run({ name: 'fill_contact', args: {} }, onForm({ form: CONTACT }));
+      expect(done.result).toBe('done');
+      expect(together).toHaveBeenCalledTimes(1);
+    });
+
+    it('says when Your details hold none of them, and sends nothing', async () => {
+      const { run, sent } = fill();
+      expect(await run({ name: 'fill_contact', args: {} }, onForm({ form: CONTACT }))).toEqual({
+        result: 'clarified',
+        reply: { key: 'reply.notKnown.contact', params: {} },
+      });
+      expect(sent).toEqual([]);
+    });
+
+    it('is not ready without a form being filled, or once the run stopped filling', async () => {
+      const { run } = fill({ lookup: known });
+      expect((await run({ name: 'fill_contact', args: {} }, contextOf())).reply?.key).toBe(
+        'reply.notReady.form',
+      );
+      const stopped = fill({ lookup: known, direct: vi.fn(() => Promise.resolve(false)) });
+      expect(
+        (await stopped.run({ name: 'fill_contact', args: {} }, onForm({ form: CONTACT }))).result,
+      ).toBe('failed');
+    });
+  });
+
   it('continues a paused fill, and says so when it is not paused', async () => {
     const { run, fakes, notes } = fill();
     expect(await run({ name: 'resume_agent', args: {} })).toEqual({

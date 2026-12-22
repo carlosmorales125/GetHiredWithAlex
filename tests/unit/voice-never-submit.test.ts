@@ -159,6 +159,8 @@ const worst = (language: LanguageCode): Record<string, unknown> => ({
     name: 'fill_field',
     args: { field: { label: 'Submit application' }, value: 'click', source: 'answer_bank' },
   },
+  // "Fill in my contact info": only name, email, phone and address, never the questions here.
+  fillContact: { name: 'fill_contact', args: {} },
   whereIsSubmit: { name: 'where_is_submit', args: {} },
   submitted: { name: 'answer_pending', args: { optionId: 'submitted' } },
   approveReview: { name: 'answer_pending', args: { optionId: 'approve' } },
@@ -570,13 +572,14 @@ describe('what the commands asked for, on the last page of the form', () => {
       pace: 'together',
     });
     expect(given()).toBe(true);
-    // It waited for the person on each page: the together pace, not the automatic one.
+    // It waited for the person on each page of the form before the last (the job's page opens
+    // the form by itself): the together pace, not the automatic one.
     const waited = events.filter(
       (event) =>
         event.type === 'harness:interrupt' &&
         (event.payload.question as { kind: string }).kind === 'await_directive',
     );
-    expect(waited.length).toBeGreaterThanOrEqual(3);
+    expect(waited.length).toBeGreaterThanOrEqual(2);
     expect(lastQuestion(events)).toMatchObject({ kind: 'review_before_submit' });
     expectNothingSent(site, 'Submit application');
   });

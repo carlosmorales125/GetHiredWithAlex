@@ -138,6 +138,26 @@ describe('fastPath', () => {
       expect(name('next page', ctx())).toBe('next_page');
     });
 
+    it('maps filling together: the contact details, and the rest by itself', () => {
+      expect(fastPath('Fill in my contact info', 'en', form)).toEqual({
+        name: 'fill_contact',
+        args: {},
+      });
+      expect(name('fill out my contact details.')).toBe('fill_contact');
+      expect(name('Please fill my contact information')).toBe('fill_contact');
+      const together = { ...form, pending: pending(['continue', 'stop'], 'await_directive') };
+      expect(fastPath('Fill the rest', 'en', together)).toEqual({
+        name: 'resume_agent',
+        args: {},
+      });
+      expect(name('you do the rest', together)).toBe('resume_agent');
+      // Anything more is a request to send, or for the model.
+      expect(name('fill the rest and submit', together)).toBe('refuse');
+      expect(name('fill in my contact info and my salary')).toBeUndefined();
+      // English only: other languages go to the model.
+      expect(fastPath('fill in my contact info', 'es', form)).toBeNull();
+    });
+
     it('finds the submit button without refusing, and never anything more', () => {
       expect(fastPath('Where is the submit button?', 'en', form)).toEqual({
         name: 'where_is_submit',

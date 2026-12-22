@@ -7,7 +7,9 @@ import {
   COMMAND_RESULTS,
   commandSchema,
 } from '@shared/commands';
+import { CONTACT_FIELD_KEYS } from '@shared/command-context';
 import { taskSchema } from '@shared/models';
+import { FIELD_KEYS } from '../../src/main/fill/field-labels';
 
 /** A valid args object for each command. */
 const VALID: Record<string, Record<string, unknown>> = {
@@ -37,6 +39,7 @@ const VALID: Record<string, Record<string, unknown>> = {
   cancel_edit: {},
   fill_field: { field: { label: 'salary' } },
   change_answer: { field: { label: 'notice period' }, value: '2 weeks' },
+  fill_contact: {},
   skip_field: { field: { ordinal: 2, kind: 'select' } },
   explain_field: { field: { ordinal: 3 } },
   skip_optional: {},
@@ -59,7 +62,7 @@ const VALID: Record<string, Record<string, unknown>> = {
 describe('the command catalog', () => {
   it('holds exactly the commands of the plan', () => {
     expect([...COMMAND_NAMES].sort()).toEqual(Object.keys(VALID).sort());
-    expect(COMMAND_NAMES).toHaveLength(43);
+    expect(COMMAND_NAMES).toHaveLength(44);
     expect(Object.keys(COMMAND_AREAS).sort()).toEqual([...COMMAND_NAMES].sort());
   });
 
@@ -118,6 +121,7 @@ describe('the command catalog', () => {
       'cancel_edit',
       'fill_field',
       'change_answer',
+      'fill_contact',
       'skip_field',
       'explain_field',
       'skip_optional',
@@ -238,5 +242,14 @@ describe('the voice task', () => {
       'not_yet',
       'refused',
     ]);
+  });
+});
+
+describe('what "my contact info" fills', () => {
+  it('names only fields the fill code knows, and nothing sensitive', () => {
+    for (const key of CONTACT_FIELD_KEYS) expect(FIELD_KEYS).toContain(key);
+    for (const key of ['gender', 'ethnicity', 'disability', 'veteran', 'salary', 'linkedin']) {
+      expect(CONTACT_FIELD_KEYS.has(key), key).toBe(false);
+    }
   });
 });

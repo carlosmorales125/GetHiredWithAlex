@@ -243,6 +243,12 @@
     "busy": "Alex ist mit etwas anderem beschäftigt. Versuchen Sie es erneut, wenn das erledigt ist.",
     "choose": "Wie möchten Sie sich bewerben?",
     "agent": "Für mich ausfüllen",
+    "together": "Gemeinsam ausfüllen",
+    "togetherHint": "Alex öffnet das Formular und füllt nur aus, worum Sie bitten, Schritt für Schritt. Sagen Sie Alex im Bereich „Alex fragen“, was als Nächstes kommt.",
+    "estimate": {
+      "about": "Etwa {cost}",
+      "free": "Kostenlos mit diesem Modell"
+    },
     "myself": "Ich bewerbe mich selbst",
     "cancel": "Abbrechen",
     "opened": "Der Job ist in Ihrem Browser geöffnet. Bewerben Sie sich dort mit den Dateien oben, kommen Sie dann zurück und sagen Sie Alex Bescheid.",

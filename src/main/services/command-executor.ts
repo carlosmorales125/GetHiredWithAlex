@@ -6,7 +6,12 @@ import {
 } from '@shared/application';
 import { randomUUID } from 'node:crypto';
 import type { VoiceFillAction } from '@shared/application';
-import type { CommandContext, ContextField, FormContext } from '@shared/command-context';
+import {
+  CONTACT_FIELD_KEYS,
+  type CommandContext,
+  type ContextField,
+  type FormContext,
+} from '@shared/command-context';
 import type { Command } from '@shared/commands';
 import { changeParts } from '@shared/document-changes';
 import type {
@@ -15,7 +20,7 @@ import type {
   DocumentPart,
   DocumentPath,
 } from '@shared/document-edits';
-import type { Directive } from '@shared/directives';
+import { MAX_DIRECTIVES, type Directive } from '@shared/directives';
 import type { FormUpload } from '@shared/harness';
 import type { InterruptAnswerResult, PendingInterrupt } from '@shared/interrupts';
 import { cleanJobUrl, type LinksResult } from '@shared/job';
@@ -121,8 +126,10 @@ export const EXECUTOR_REPLY_KEYS = [
   // The form the browser agent fills: what Alex will do with what the person said.
   'reply.notReady.form',
   'reply.notKnown.field',
+  'reply.notKnown.contact',
   'reply.clarify.value',
   'reply.directive.value',
+  'reply.directive.contact',
   'reply.directive.skip',
   'reply.directive.upload',
   'reply.directive.skipOptional',
@@ -442,6 +449,7 @@ export class CommandExecutor {
         return this.afterFlush(context, () => this.read(command, context));
       case 'fill_field':
       case 'change_answer':
+      case 'fill_contact':
       case 'skip_field':
       case 'skip_optional':
       case 'explain_field':
@@ -826,6 +834,7 @@ export class CommandExecutor {
         name:
           | 'fill_field'
           | 'change_answer'
+          | 'fill_contact'
           | 'skip_field'
           | 'skip_optional'
           | 'explain_field'
@@ -867,6 +876,8 @@ export class CommandExecutor {
     switch (command.name) {
       case 'list_remaining':
         return remaining(form);
+      case 'fill_contact':
+        return this.fillContact(runId, form, base.said);
       case 'skip_optional':
         return send(
           { ...base, kind: 'skip_optional' },
@@ -950,6 +961,42 @@ export class CommandExecutor {
       'value',
       ended('done', 'reply.directive.value', { field: field.label }),
     );
+  }
+
+  /**
+   * "Fill in my contact info": each empty name, email, phone and address field on the page that
+   * Your details hold an answer for, found by the fill code as it fills the field itself, never by
+   * a model, and never a sensitive question, an ID number or a file. One value directive each, all
+   * at once, so filling together goes on with them in one step.
+   */
+  private async fillContact(runId: string, form: FormContext, said: string): Promise<ExecResult> {
+    const apply = this.options.apply!;
+    const id = form.applicationId;
+    const directives: Directive[] = [];
+    const labels: string[] = [];
+    for (const field of form.fields) {
+      if (field.filled || !isContact(field) || labels.includes(field.label)) continue;
+      const value = apply.lookup(id, field, 'personal_data');
+      if (value === null || value.trim() === '') continue;
+      directives.push({ id: randomUUID(), said, kind: 'value', label: field.label, value });
+      labels.push(field.label);
+      if (directives.length === MAX_DIRECTIVES) break;
+    }
+    if (directives.length === 0) return ended('clarified', 'reply.notKnown.contact');
+    const note = { commandRunId: runId, did: 'value' as const };
+    let sent: boolean;
+    if (this.options.interrupts.pending(id)?.kind === 'await_directive') {
+      sent = await apply.together(id, directives, note);
+    } else {
+      sent = true;
+      for (const directive of directives) {
+        if (!(await apply.direct(id, directive, note))) sent = false;
+      }
+    }
+    if (!sent) return ended('failed', 'reply.notReady.form');
+    return ended('done', 'reply.directive.contact', {
+      fields: JSON.stringify(labels.slice(0, MAX_LISTED)),
+    });
   }
 
   /**
@@ -1134,6 +1181,16 @@ const MAX_LISTED = 15;
  * What is still empty on the page, as the run last read it: the required fields first, then the
  * optional ones. Labels only, never a value; code, no model.
  */
+/** A field "my contact info" fills: the person's name, email, phone or address, and nothing kept from it. */
+const isContact = (field: ContextField) =>
+  field.key !== null &&
+  CONTACT_FIELD_KEYS.has(field.key) &&
+  !field.sensitive &&
+  !field.idNumber &&
+  !field.payNow &&
+  field.kind !== 'file' &&
+  field.kind !== 'password';
+
 function remaining(form: FormContext): ExecResult {
   const empty = form.fields.filter((field) => !field.filled && field.kind !== 'password');
   const labels = (required: boolean) => [

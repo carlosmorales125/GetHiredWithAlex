@@ -70,6 +70,33 @@ export const contextFieldSchema = z.strictObject({
 });
 export type ContextField = z.infer<typeof contextFieldSchema>;
 
+/**
+ * What "my contact info" fills: the person's name, email, phone and address, as the fill code's
+ * keys (`FieldKey`) name them. Never links, work history or anything sensitive.
+ */
+export const CONTACT_FIELD_KEYS: ReadonlySet<string> = new Set([
+  'firstName',
+  'lastName',
+  'middleName',
+  'fullName',
+  'firstNameReading',
+  'lastNameReading',
+  'fullNameReading',
+  'preferredName',
+  'email',
+  'phone',
+  'street',
+  'streetNumber',
+  'building',
+  'unit',
+  'registeredAddress',
+  'city',
+  'area',
+  'region',
+  'postalCode',
+  'country',
+]);
+
 /** The most fields a form's context carries. */
 export const MAX_CONTEXT_FIELDS = 300;
 

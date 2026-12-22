@@ -192,7 +192,8 @@
     "readingShownOnly": "Văn bản đang hiển thị trên màn hình. Alex không đọc thông tin cá nhân bằng giọng của OpenRouter.",
     "statedOffer": "Xong. Alex đã thay đổi: {changes}. Bạn có thể thêm nội dung này vào CV gốc của bạn từ màn hình xem lại.",
     "notKnown": {
-      "field": "Thông tin của bạn và các câu trả lời đã lưu không có gì cho \"{field}\". Nên điền gì vào đó?"
+      "field": "Thông tin của bạn và các câu trả lời đã lưu không có gì cho \"{field}\". Nên điền gì vào đó?",
+      "contact": "Thông tin của bạn không có gì cho các trường liên hệ còn trống trên trang này."
     },
     "directive": {
       "value": "Được. Tôi sẽ điền nội dung đó vào \"{field}\".",
@@ -208,7 +209,8 @@
       "notNow": "Hãy trả lời câu hỏi trên màn hình trước, rồi yêu cầu lại.",
       "busy": "Alex đang xử lý một hồ sơ ứng tuyển khác. Hãy tự cuộn trang, hoặc yêu cầu lại sau ít phút.",
       "pageChanged": "Trang đã thay đổi kể từ lần đọc gần nhất, nên không có gì được hiển thị. Hãy tìm nút Gửi ở gần cuối biểu mẫu.",
-      "dropped": "Việc điền đã kết thúc trước khi tôi kịp dùng điều bạn nói."
+      "dropped": "Việc điền đã kết thúc trước khi tôi kịp dùng điều bạn nói.",
+      "contact": "Được. Tôi sẽ điền {fields} từ Thông tin của bạn."
     },
     "submitHere": "Nút Gửi ở cuối trang. Hãy tự bấm khi bạn sẵn sàng.",
     "remaining": {

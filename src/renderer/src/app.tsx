@@ -5,6 +5,7 @@ import { ApplicationNews } from '@/components/applications/news';
 import { JobNews } from '@/components/jobs/news';
 import { ResumeNews } from '@/components/resumes/news';
 import { AlexPanel, AskAlexButton } from '@/features/voice/alex-panel';
+import { onPanelRequest } from '@/features/voice/panel-requests';
 import { useVoiceUiShown, VoiceModeButton } from '@/features/voice/voice-mode-button';
 import { ListeningBar } from '@/features/voice/listening-bar';
 import { listenForReviewRequests } from '@/features/voice/review-requests';
@@ -89,6 +90,8 @@ export function App() {
   }, []);
   // What a request asks of the review: save the typing now, or show what changed.
   useEffect(() => listenForReviewRequests(), []);
+  // Filling a form together: the panel opens beside it, to tell Alex what to fill.
+  useEffect(() => onPanelRequest(() => setAsking(true)), []);
   // A click on a notification, or a request to Alex.
   useEffect(
     () =>

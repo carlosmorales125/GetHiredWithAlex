@@ -243,6 +243,12 @@
     "busy": "Alex正忙于其他工作。完成后请重试。",
     "choose": "你想如何申请？",
     "agent": "帮我填写",
+    "together": "我们一起填写",
+    "togetherHint": "Alex 会打开表单，只按你的要求一步一步填写。在“问 Alex”面板里告诉 Alex 下一步做什么。",
+    "estimate": {
+      "about": "约 {cost}",
+      "free": "使用此模型免费"
+    },
     "myself": "我自己申请",
     "cancel": "取消",
     "opened": "已在你的浏览器中打开这个职位。请在那里用上面的文件申请，然后回来告诉Alex。",

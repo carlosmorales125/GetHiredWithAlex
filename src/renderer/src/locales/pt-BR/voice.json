@@ -192,7 +192,8 @@
     "readingShownOnly": "O texto está na sua tela. O Alex não lê dados pessoais com uma voz da OpenRouter.",
     "statedOffer": "Feito. Alex mudou: {changes}. Você pode adicionar isto ao seu currículo base pela revisão.",
     "notKnown": {
-      "field": "Seus dados e respostas salvas não têm nada para \"{field}\". O que deve ir aí?"
+      "field": "Seus dados e respostas salvas não têm nada para \"{field}\". O que deve ir aí?",
+      "contact": "Seus dados não têm nada para os campos de contato ainda vazios nesta página."
     },
     "directive": {
       "value": "Certo. Vou colocar isso em \"{field}\".",
@@ -208,7 +209,8 @@
       "notNow": "Responda primeiro à pergunta na tela e depois peça de novo.",
       "busy": "O Alex está trabalhando em outra candidatura. Role a página por conta própria ou peça de novo daqui a pouco.",
       "pageChanged": "A página mudou desde a última leitura, então nada foi mostrado. Procure o botão Enviar perto do final do formulário.",
-      "dropped": "O preenchimento terminou antes que eu pudesse usar o que você disse."
+      "dropped": "O preenchimento terminou antes que eu pudesse usar o que você disse.",
+      "contact": "Certo. Vou preencher {fields} com seus dados."
     },
     "submitHere": "O botão Enviar fica no final da página. Clique nele por conta própria quando quiser.",
     "remaining": {

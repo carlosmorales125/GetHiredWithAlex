@@ -243,6 +243,12 @@
     "busy": "Alex đang bận việc khác. Hãy thử lại khi Alex xong việc.",
     "choose": "Bạn muốn ứng tuyển như thế nào?",
     "agent": "Điền giúp tôi",
+    "together": "Cùng điền nhé",
+    "togetherHint": "Alex mở biểu mẫu và chỉ điền những gì bạn yêu cầu, từng bước một. Hãy nói với Alex việc cần làm trong bảng \"Hỏi Alex\".",
+    "estimate": {
+      "about": "Khoảng {cost}",
+      "free": "Miễn phí với mô hình này"
+    },
     "myself": "Tôi sẽ tự ứng tuyển",
     "cancel": "Hủy",
     "opened": "Việc làm đang được mở trong trình duyệt của bạn. Hãy ứng tuyển ở đó với các tệp ở trên, rồi quay lại báo cho Alex.",

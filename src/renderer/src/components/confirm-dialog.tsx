@@ -21,6 +21,8 @@ export function ConfirmButton(props: {
   onOpen?: () => void;
   /** The id of the text that says what the button is about, when several look the same. */
   about?: string;
+  /** The id of more about what the button does, such as what it costs. */
+  describedBy?: string | undefined;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const id = useId();
@@ -29,6 +31,7 @@ export function ConfirmButton(props: {
       <Button
         id={`${id}-open`}
         aria-labelledby={props.about && `${id}-open ${props.about}`}
+        aria-describedby={props.describedBy}
         variant={props.variant ?? 'outline'}
         onClick={() => {
           props.onOpen?.();

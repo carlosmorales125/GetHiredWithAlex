@@ -243,6 +243,12 @@
     "busy": "Alex sedang mengerjakan hal lain. Coba lagi setelah selesai.",
     "choose": "Bagaimana Anda ingin melamar?",
     "agent": "Isikan untuk saya",
+    "together": "Ayo isi bersama",
+    "togetherHint": "Alex membuka formulir dan hanya mengisi yang Anda minta, selangkah demi selangkah. Beri tahu Alex apa yang harus dilakukan di panel \"Tanya Alex\".",
+    "estimate": {
+      "about": "Sekitar {cost}",
+      "free": "Gratis dengan model ini"
+    },
     "myself": "Saya akan melamar sendiri",
     "cancel": "Batal",
     "opened": "Pekerjaan ini terbuka di browser Anda. Lamar di sana dengan berkas di atas, lalu kembali dan beri tahu Alex.",

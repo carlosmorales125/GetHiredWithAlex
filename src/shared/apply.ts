@@ -148,7 +148,8 @@ export type ApplyQuestion = z.infer<typeof applyQuestionSchema>;
 
 export const applyAnswerSchema = z.discriminatedUnion('action', [
   z.strictObject({ action: z.literal('myself') }),
-  z.strictObject({ action: z.literal('agent') }),
+  /** "Fill it for me" (`auto`, also when left out), or "Let's fill it together" (`together`). */
+  z.strictObject({ action: z.literal('agent'), pace: z.enum(FILL_PACES).optional() }),
   z.strictObject({ action: z.literal('download') }),
   z.strictObject({ action: z.literal('submitted') }),
   z.strictObject({ action: z.literal('not_now') }),

@@ -192,7 +192,8 @@
     "readingShownOnly": "Der Text steht auf Ihrem Bildschirm. Mit einer Stimme von OpenRouter liest Alex keine persönlichen Angaben vor.",
     "statedOffer": "Erledigt. Alex hat geändert: {changes}. Sie können das in der Prüfung Ihrem Basis-Lebenslauf hinzufügen.",
     "notKnown": {
-      "field": "Ihre Angaben und gespeicherten Antworten enthalten nichts für „{field}“. Was soll dort stehen?"
+      "field": "Ihre Angaben und gespeicherten Antworten enthalten nichts für „{field}“. Was soll dort stehen?",
+      "contact": "Ihre Angaben enthalten nichts für die Kontaktfelder, die auf dieser Seite noch leer sind."
     },
     "directive": {
       "value": "Gut. Ich trage das in „{field}“ ein.",
@@ -208,7 +209,8 @@
       "notNow": "Beantworten Sie zuerst die Frage auf dem Bildschirm und fragen Sie dann noch einmal.",
       "busy": "Alex arbeitet gerade an einer anderen Bewerbung. Scrollen Sie die Seite selbst oder fragen Sie gleich noch einmal.",
       "pageChanged": "Die Seite hat sich seit dem letzten Lesen geändert, daher wurde nichts angezeigt. Suchen Sie den Senden-Button am Ende des Formulars.",
-      "dropped": "Das Ausfüllen war zu Ende, bevor ich das Gesagte nutzen konnte."
+      "dropped": "Das Ausfüllen war zu Ende, bevor ich das Gesagte nutzen konnte.",
+      "contact": "Gut. Ich trage {fields} aus Ihren Angaben ein."
     },
     "submitHere": "Der Senden-Button ist unten auf der Seite. Klicken Sie selbst darauf, wenn Sie so weit sind.",
     "remaining": {

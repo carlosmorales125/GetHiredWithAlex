@@ -243,6 +243,12 @@
     "busy": "Alex tiene otra tarea en curso. Vuelve a intentarlo cuando termine.",
     "choose": "¿Cómo quieres postularte?",
     "agent": "Rellénalo por mí",
+    "together": "Rellenémoslo juntos",
+    "togetherHint": "Alex abre el formulario y rellena solo lo que pidas, paso a paso. Dile a Alex qué hacer en el panel «Pregúntale a Alex».",
+    "estimate": {
+      "about": "Unos {cost}",
+      "free": "Gratis con este modelo"
+    },
     "myself": "Me postularé por mi cuenta",
     "cancel": "Cancelar",
     "opened": "El empleo está abierto en tu navegador. Postúlate ahí con los archivos de arriba y luego vuelve y avisa a Alex.",

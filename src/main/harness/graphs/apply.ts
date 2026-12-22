@@ -168,7 +168,8 @@ const State = new StateSchema({
    */
   pauseAsked: z.boolean().default(false),
   /**
-   * How Alex fills, from the setup when the run starts (`check_browser`). Continue at
+   * How Alex fills: "Let's fill it together" at `choose_apply_mode`, else the setup's, when the
+   * run starts (`check_browser`). Continue at
    * `await_directive` makes it `auto` for the rest of the run; the setup itself never changes.
    */
   pace: z.enum(FILL_PACES).default('auto'),
@@ -404,7 +405,7 @@ const withYourself = (known: readonly string[], more: readonly string[]) => [
 ];
 
 /**
- * Filling together: Alex does only what the user asked. A value the user gave for a field still
+ * Filling together: Alex does only what the user asked, once the form is open. A value the user gave for a field still
  * to fill on this page is planned (and only those fields, as the automatic pace plans them); a
  * "next page" plans the way on exactly as the automatic pace leaves a page, with the same guards
  * after it. Anything else waits at `await_directive`. Nothing here asks a model.
@@ -451,8 +452,17 @@ function togetherStep(state: State) {
         return { ...used, next: 'choose' };
     }
   };
+  // The job's own page, before anything is filled, with one way to the form: Alex opens it, as
+  // the automatic pace does, and then fills nothing until told. Any other way waits for the user.
+  const opening = () => {
+    if (page.fields.length > 0 || input.filledBefore) return null;
+    const way = goOn(page, false);
+    return way.next === 'act' ? { yourself, plan: way.plan, next: 'act' } : null;
+  };
   const waiting = () =>
-    state.goOnAsked ? leave() : { yourself, remaining: left, next: 'await' as const };
+    state.goOnAsked
+      ? leave()
+      : (opening() ?? { yourself, remaining: left, next: 'await' as const });
   if (asked.length === 0) return waiting();
   const result = planPage({ ...input, page: { ...page, fields: asked } });
   const fills = noteFills(state.fills, result);
@@ -687,6 +697,10 @@ export function buildApply({
         const agent = fill !== null && url !== null;
         const answer = answerTo({ kind: 'choose_apply_mode', agent }, ['myself', 'agent'] as const);
         if (!answer || (answer.action === 'agent' && !agent)) return {};
+        // "Let's fill it together": the pace for this run, whatever the setup says.
+        if (answer.action === 'agent' && answer.pace === 'together') {
+          return { mode: answer.action, pace: 'together' as const };
+        }
         return { mode: answer.action };
       })
       .addNode('open_job_in_browser', async ({ url }: State) => {
@@ -702,9 +716,10 @@ export function buildApply({
       })
 
       // The browser agent.
-      .addNode('check_browser', async ({ fill }: State) => ({
+      .addNode('check_browser', async ({ fill, pace }: State) => ({
         browserReady: await needBrowser(browser).ready(),
-        pace: fill?.pace ?? 'auto',
+        // Chosen at `choose_apply_mode`, or the setup's.
+        pace: pace === 'together' ? pace : (fill?.pace ?? 'auto'),
       }))
       .addNode('ask_download', () => {
         const answer = answerTo({ kind: 'download_browser' }, ['download', 'myself'] as const);

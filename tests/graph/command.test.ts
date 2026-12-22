@@ -235,7 +235,7 @@ describe('the command graph', () => {
     const input = requests[0]!.input as { request: string; screen: string };
     expect(input.request).toMatch(/^<request>\n[\s\S]*hold the queue[\s\S]*\n<\/request>$/);
     expect(input.screen).toMatch(/^<screen>\n[\s\S]*"jobs"[\s\S]*\n<\/screen>$/);
-    expect(requests[0]!.prompt.version).toBe('interpret-command.v6');
+    expect(requests[0]!.prompt.version).toBe('interpret-command.v7');
     expect(run.calls.map((call) => call.command)).toEqual([{ name: 'pause_queue', args: {} }]);
     expect(result()).toMatchObject({ result: 'done' });
   });

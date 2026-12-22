@@ -192,7 +192,8 @@
     "readingShownOnly": "Le texte est à l’écran. Alex ne lit pas les informations personnelles avec une voix OpenRouter.",
     "statedOffer": "C’est fait. Alex a modifié : {changes}. Vous pouvez ajouter ceci à votre CV de base depuis la vérification.",
     "notKnown": {
-      "field": "Vos informations et vos réponses enregistrées n’ont rien pour « {field} ». Que faut-il y mettre ?"
+      "field": "Vos informations et vos réponses enregistrées n’ont rien pour « {field} ». Que faut-il y mettre ?",
+      "contact": "Vos informations n’ont rien pour les champs de contact encore vides sur cette page."
     },
     "directive": {
       "value": "D’accord. Je mettrai cela dans « {field} ».",
@@ -208,7 +209,8 @@
       "notNow": "Répondez d’abord à la question affichée à l’écran, puis redemandez-moi.",
       "busy": "Alex travaille sur une autre candidature. Faites défiler la page vous-même ou redemandez dans un instant.",
       "pageChanged": "La page a changé depuis la dernière lecture, donc rien n’a été affiché. Cherchez le bouton Envoyer vers la fin du formulaire.",
-      "dropped": "Le remplissage s’est terminé avant que je puisse utiliser ce que vous avez dit."
+      "dropped": "Le remplissage s’est terminé avant que je puisse utiliser ce que vous avez dit.",
+      "contact": "D’accord. Je remplirai {fields} avec vos informations."
     },
     "submitHere": "Le bouton Envoyer est en bas de la page. Cliquez dessus vous-même quand vous le souhaitez.",
     "remaining": {

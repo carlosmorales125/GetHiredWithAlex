@@ -2,7 +2,8 @@ import { useMutation } from '@tanstack/react-query';
 import { useId } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { ApplicationSummary } from '@shared/application';
-import { applyQuestionSchema, type ApplyAnswer } from '@shared/apply';
+import { applyQuestionSchema, type ApplyAnswer, type FillPace } from '@shared/apply';
+import { fillEstimate, modelInfoOf } from '@shared/fill-estimate';
 import { createFormatters } from '@shared/format';
 import type { RunView } from '@shared/harness';
 import { CheaperModels } from '@/components/applications/cheaper-models';
@@ -11,9 +12,12 @@ import { ExternalLink } from '@/components/external-link';
 import { useNoticeText } from '@/components/provider-notice';
 import { ProblemText } from '@/components/settings/fields';
 import { Button } from '@/components/ui/button';
+import { requestPanel } from '@/features/voice/panel-requests';
+import { useVoiceUiShown } from '@/features/voice/voice-mode-button';
 import { useAnnounce } from '@/lib/announcer';
 import { useAppearance } from '@/lib/appearance';
 import { useProviderNotice } from '@/lib/provider-notice';
+import { useModels } from '@/lib/queries';
 import {
   AgentProgress,
   AskPerson,
@@ -57,6 +61,8 @@ export function Apply({
   const busy = start.data === false || answer.data === false;
   const reply = (given: ApplyAnswer, news?: string) =>
     answer.mutate(given, { onSuccess: (ok) => ok && news && announce(news) });
+  // "Let's fill it together" needs the Ask Alex panel, so it shows only with the voice interface.
+  const together = useVoiceUiShown();
 
   return (
     <section aria-labelledby={heading} className="mt-8 border-t border-border pt-6">
@@ -85,8 +91,24 @@ export function Apply({
         <fieldset className="mt-4">
           <legend className="font-semibold">{t('apply.choose')}</legend>
           <div className="mt-3 flex flex-wrap gap-3">
-            {question.agent && (
+            {question.agent && !together && (
               <FillButton about={heading} onFill={() => reply({ action: 'agent' })} />
+            )}
+            {question.agent && together && (
+              <>
+                <FillChoice about={heading} pace="auto" onFill={() => reply({ action: 'agent' })} />
+                <FillChoice
+                  about={heading}
+                  pace="together"
+                  onFill={() =>
+                    // The panel opens beside the form, to tell Alex what to fill.
+                    answer.mutate(
+                      { action: 'agent', pace: 'together' },
+                      { onSuccess: (ok) => ok && requestPanel() },
+                    )
+                  }
+                />
+              </>
             )}
             <Button
               variant={question.agent ? 'outline' : 'default'}
@@ -186,8 +208,71 @@ export function Apply({
 /** The tasks filling a form uses: the agent, and drafts for open questions. */
 const FILLING = ['apply', 'cover_letter'] as const;
 
+/**
+ * One way to have Alex fill the form, with what it would usually cost with the models chosen now,
+ * from live prices: "Fill it for me", or "Let's fill it together", which asks a model far less.
+ */
+function FillChoice({
+  about,
+  pace,
+  onFill,
+}: {
+  about: string;
+  pace: FillPace;
+  onFill: () => void;
+}) {
+  const { t } = useTranslation('applications');
+  const { language } = useAppearance();
+  const overview = useModels().data;
+  const id = useId();
+  const estimate = overview
+    ? fillEstimate(
+        {
+          apply: modelInfoOf(overview, overview.tasks.apply.ref),
+          draft: modelInfoOf(overview, overview.tasks.cover_letter.ref),
+        },
+        pace,
+      )
+    : null;
+  const cost =
+    estimate === null
+      ? null
+      : estimate.usual === 0
+        ? t('apply.estimate.free')
+        : t('apply.estimate.about', {
+            cost: createFormatters(language).currency(estimate.usual, 'USD'),
+          });
+  return (
+    <div className="flex max-w-xs flex-col gap-1">
+      <FillButton
+        about={about}
+        describedBy={`${id}-about`}
+        label={pace === 'auto' ? t('apply.agent') : t('apply.together')}
+        variant={pace === 'auto' ? 'default' : 'outline'}
+        onFill={onFill}
+      />
+      <p id={`${id}-about`} className="text-sm text-muted-foreground">
+        {pace === 'together' && <span className="block">{t('apply.togetherHint')}</span>}
+        {cost !== null && <span className="block">{cost}</span>}
+      </p>
+    </div>
+  );
+}
+
 /** "Fill it for me", after the notice about AI providers if the user hasn't read it. */
-function FillButton({ about, onFill }: { about: string; onFill: () => void }) {
+function FillButton({
+  about,
+  onFill,
+  label,
+  variant = 'default',
+  describedBy,
+}: {
+  about: string;
+  onFill: () => void;
+  label?: string;
+  variant?: 'default' | 'outline';
+  describedBy?: string;
+}) {
   const { t } = useTranslation(['applications', 'common']);
   const notice = useProviderNotice(FILLING);
   const text = useNoticeText();
@@ -195,8 +280,9 @@ function FillButton({ about, onFill }: { about: string; onFill: () => void }) {
     return (
       <ConfirmButton
         about={about}
+        describedBy={describedBy}
         tone="normal"
-        variant="default"
+        variant={variant}
         title={t('common:providerNotice.beforeFill')}
         message={text(notice.providers)}
         confirmLabel={t('common:providerNotice.fill')}
@@ -215,9 +301,13 @@ function FillButton({ about, onFill }: { about: string; onFill: () => void }) {
           onFill();
         }}
       >
-        {t('apply.agent')}
+        {label ?? t('apply.agent')}
       </ConfirmButton>
     );
   }
-  return <Button onClick={onFill}>{t('apply.agent')}</Button>;
+  return (
+    <Button variant={variant} aria-describedby={describedBy} onClick={onFill}>
+      {label ?? t('apply.agent')}
+    </Button>
+  );
 }

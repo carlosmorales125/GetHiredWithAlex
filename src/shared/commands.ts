@@ -167,6 +167,9 @@ const catalog = {
     ready: true,
     args: z.strictObject({ field: fieldSchema, value: text(2000) }),
   },
+  // "Fill in my contact info": the page's empty name, email, phone and address fields, each from
+  // Your details as the fill code finds it, never from a model or the request.
+  fill_contact: { area: 'browser', ready: true, args: none },
   skip_field: { area: 'browser', ready: true, args: z.strictObject({ field: fieldSchema }) },
   explain_field: { area: 'browser', ready: true, args: z.strictObject({ field: fieldSchema }) },
   // "Skip the optional questions": every field the page doesn't mark required, for the rest of the run.

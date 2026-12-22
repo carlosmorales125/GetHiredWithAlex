@@ -595,6 +595,7 @@ describe('browser commands', () => {
     { name: 'skip_field', args: { field: { label: 'phone' } } },
     { name: 'explain_field', args: { field: { label: 'phone' } } },
     { name: 'skip_optional', args: {} },
+    { name: 'fill_contact', args: {} },
     { name: 'list_remaining', args: {} },
     { name: 'scroll', args: { direction: 'down' } },
     { name: 'next_page', args: {} },

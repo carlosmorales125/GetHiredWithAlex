@@ -243,6 +243,12 @@
     "busy": "Alex is busy with something else. Try again when it's done.",
     "choose": "How do you want to apply?",
     "agent": "Fill it for me",
+    "together": "Let's fill it together",
+    "togetherHint": "Alex opens the form and fills in only what you ask, one step at a time. Tell Alex what to do in the Ask Alex panel.",
+    "estimate": {
+      "about": "About {cost}",
+      "free": "Free with this model"
+    },
     "myself": "I'll apply myself",
     "cancel": "Cancel",
     "opened": "The job is open in your browser. Apply there with the files above, then come back and tell Alex.",

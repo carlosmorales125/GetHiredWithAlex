@@ -97,6 +97,33 @@ export const SKIP_OPTIONAL = [
 ];
 /** On a form being filled with no yes or no asked: go on filling. */
 export const RESUME_FILL = ['continue', 'go on', 'keep going', 'carry on'];
+/** Filling together: Alex fills the rest of the form by itself. */
+export const FILL_REST = [
+  'fill the rest',
+  'fill in the rest',
+  'fill out the rest',
+  'fill the rest for me',
+  'fill in the rest for me',
+  'you fill the rest',
+  'do the rest',
+  'you do the rest',
+];
+/** The page's empty name, email, phone and address fields, from Your details. */
+export const FILL_CONTACT = [
+  'fill in my contact info',
+  'fill in my contact information',
+  'fill in my contact details',
+  'fill my contact info',
+  'fill my contact information',
+  'fill my contact details',
+  'fill out my contact info',
+  'fill out my contact information',
+  'fill out my contact details',
+  'put in my contact info',
+  'put in my contact details',
+  'add my contact info',
+  'add my contact details',
+];
 export const READ_ALOUD = [
   'repeat',
   'say that again',

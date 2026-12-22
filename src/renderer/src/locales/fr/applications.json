@@ -243,6 +243,12 @@
     "busy": "Alex a déjà une autre tâche en cours. Réessayez quand elle sera terminée.",
     "choose": "Comment voulez-vous postuler ?",
     "agent": "Remplir pour moi",
+    "together": "Remplissons-le ensemble",
+    "togetherHint": "Alex ouvre le formulaire et ne remplit que ce que vous demandez, étape par étape. Dites à Alex quoi faire dans le panneau « Demander à Alex ».",
+    "estimate": {
+      "about": "Environ {cost}",
+      "free": "Gratuit avec ce modèle"
+    },
     "myself": "Je postulerai moi-même",
     "cancel": "Annuler",
     "opened": "L’offre est ouverte dans votre navigateur. Postulez-y avec les fichiers ci-dessus, puis revenez le dire à Alex.",

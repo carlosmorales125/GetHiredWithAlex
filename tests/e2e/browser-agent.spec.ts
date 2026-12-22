@@ -280,3 +280,64 @@ test('offers models that fill forms for less than a paid one, from the live pric
     await openRouter.close();
   }
 });
+
+test('with the voice interface, offers filling together for less, with what each way costs', async ({
+  launch,
+}) => {
+  const openRouter = await startOpenRouterStub();
+  try {
+    const { page } = await launch({
+      ...env(),
+      ALEX_OPENROUTER_URL: openRouter.url,
+      ALEX_VOICE_UI: '1',
+    });
+    await readyToApply(page);
+    await page.evaluate(
+      async ({ key }) => {
+        await window.api.openRouter.saveKey({ key, remember: true });
+        await window.api.settings.set({
+          use_openrouter: true,
+          browser_agent: 'ask',
+          model_apply: { provider: 'openrouter', model: 'openai/gpt-6.3-astra' },
+        });
+      },
+      { key: GOOD_KEY },
+    );
+    const apply = page.getByRole('region', { name: 'Apply' });
+    await apply.getByRole('button', { name: 'Apply for this job' }).click();
+    const auto = apply.getByRole('button', { name: 'Fill it for me' });
+    const together = apply.getByRole('button', { name: "Let's fill it together" });
+    // Each with what it would usually cost, from the live prices: together asks a model far less.
+    await expect(auto).toHaveAccessibleDescription(/^About \$/);
+    await expect(together).toHaveAccessibleDescription(/About \$/);
+    const dollars = async (button: typeof auto) =>
+      Number(
+        /\$([\d.,]+)/
+          .exec(
+            await button
+              .getAttribute('aria-describedby')
+              .then((id) => page.locator(`[id="${id}"]`).innerText()),
+          )![1]!
+          .replace(/,/g, ''),
+      );
+    expect(await dollars(together)).toBeLessThan(await dollars(auto));
+    // Reached by keyboard, in order.
+    await auto.focus();
+    await page.keyboard.press('Tab');
+    await expect(together).toBeFocused();
+
+    for (const theme of ['light', 'dark'] as const) {
+      await showTheme(page, theme);
+      expect(await violationsOn(page), theme).toEqual([]);
+    }
+    await page.evaluate(() => window.api.settings.set({ ui_language: 'ar' }));
+    await expect.poll(() => page.evaluate(() => document.documentElement.dir)).toBe('rtl');
+    await expect(page.getByRole('button', { name: 'لنملأه معًا' })).toBeVisible();
+    for (const theme of ['light', 'dark'] as const) {
+      await showTheme(page, theme);
+      expect(await violationsOn(page), `${theme}, right to left`).toEqual([]);
+    }
+  } finally {
+    await openRouter.close();
+  }
+});

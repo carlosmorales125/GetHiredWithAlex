@@ -243,6 +243,12 @@
     "busy": "Alex está a tratar de outra coisa. Tente novamente quando terminar.",
     "choose": "Como quer candidatar-se?",
     "agent": "Preencher por mim",
+    "together": "Vamos preencher juntos",
+    "togetherHint": "O Alex abre o formulário e preenche só o que pedir, um passo de cada vez. Diga ao Alex o que fazer no painel «Perguntar ao Alex».",
+    "estimate": {
+      "about": "Cerca de {cost}",
+      "free": "Gratuito com este modelo"
+    },
     "myself": "Candidato-me por conta própria",
     "cancel": "Cancelar",
     "opened": "O emprego está aberto no seu navegador. Candidate-se aí com os ficheiros acima e depois volte e avise Alex.",

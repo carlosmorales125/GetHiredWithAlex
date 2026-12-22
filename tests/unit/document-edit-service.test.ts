@@ -201,6 +201,40 @@ describe('editing', () => {
     expect(five).toMatchObject({ ok: true, stated: [{ section: 'summary' }] });
   });
 
+  it('never takes the model flag alone: a plain rephrase marked as stated is not stated', () => {
+    const result = service.edit(
+      id,
+      'resume',
+      [{ ...say('Nurse with a decade of night shifts.'), userStated: true }],
+      'make the summary shorter',
+    );
+    expect(result).toMatchObject({ ok: true, stated: [] });
+    expect(rows('resume').at(-1)!.stated).toEqual([]);
+  });
+
+  it('states only the place that holds what the person said', () => {
+    const result = service.edit(
+      id,
+      'letter',
+      [
+        {
+          op: 'replace_text',
+          path: { section: 'letter', item: 0 },
+          text: 'I care for patients at night and led a team of 5.',
+          userStated: true,
+        },
+        {
+          op: 'replace_text',
+          path: { section: 'letter', item: 1 },
+          text: 'I would love to join Peachtree.',
+          userStated: true,
+        },
+      ],
+      'Add that I led a team of five',
+    );
+    expect(result).toMatchObject({ ok: true, stated: [{ section: 'letter', item: 0 }] });
+  });
+
   it("reads the person's words from the instruction when it is given apart from the cause", () => {
     const edit = [{ ...say('Nurse who led a team of 5.'), userStated: true }];
     expect(service.edit(id, 'resume', edit, 'a cause', 'make it sound good')).toMatchObject({
@@ -273,6 +307,15 @@ describe('editing', () => {
       ok: true,
     });
     expect(exports).toEqual([]);
+    // Approved (or asked to write again) while Alex was busy: that answer holds the documents as
+    // they were, so an edit landing now would be lost under it. It is busy, and saves nothing.
+    applications.keepAnswer(id, { action: 'approve' });
+    expect(service.edit(id, 'resume', [say('Nurse on nights.')], 'c')).toEqual({
+      ok: false,
+      reason: 'busy',
+    });
+    expect(service.forModel(id, 'resume')).toEqual({ ok: false, reason: 'busy' });
+    expect(rows('resume')).toHaveLength(2);
   });
 
   it('checks against the resume of the review, before the application has one', () => {

@@ -186,24 +186,38 @@ export class DocumentEditService {
       return { ok: false, reason: 'bad_edit' };
     }
     const fresh = after.filter((problem) => !before.some((old) => sameProblem(old, problem)));
-    const unstated = changes.some(
-      ({ path, after: text }) => text !== null && !applied.stated.some((s) => samePath(s, path)),
-    );
-    if (fresh.length > 0 && unstated) return { ok: false, reason: 'untrue', problems: fresh };
-    // Marked as the person's own: every new claim must be in their words, whatever a model said.
-    const notSaid = statedFacts(instruction, fresh, {
+    // Every new claim must be in the person's own words, whatever a model said.
+    const said = statedFacts(instruction, fresh, {
       languages: [context.language, ...(instructionLanguage ? [instructionLanguage] : [])],
       texts: changes.flatMap(({ after: text }) => (text === null ? [] : [text])),
-    }).unstated;
-    if (notSaid.length > 0) return { ok: false, reason: 'untrue', problems: notSaid };
+    });
+    if (said.unstated.length > 0) return { ok: false, reason: 'untrue', problems: said.unstated };
+    // A place counts as stated only where the model marked it and its new text holds a claim the
+    // person said: the model's flag alone counts for nothing, so a plain rephrase is never stated.
+    const holds = (text: string | null, claim: ClaimProblem) =>
+      text !== null && text.toLowerCase().includes(claim.text.trim().toLowerCase());
+    const stated = applied.stated.filter((path) =>
+      changes.some(
+        (change) =>
+          samePath(change.path, path) && said.stated.some((claim) => holds(change.after, claim)),
+      ),
+    );
+    // Each new claim must sit in a stated place, not in a change the person didn't word.
+    const placed = fresh.every((claim) =>
+      changes.some(
+        (change) =>
+          stated.some((path) => samePath(path, change.path)) && holds(change.after, claim),
+      ),
+    );
+    if (!placed) return { ok: false, reason: 'untrue', problems: fresh };
 
     const version = this.insert(id, kind, applied.doc, after, {
       cause: keptCause(cause),
-      stated: applied.stated,
+      stated,
       basedOn: latest.version,
     });
     this.changed(id);
-    return { ok: true, version, changes, stated: applied.stated };
+    return { ok: true, version, changes, stated };
   }
 
   /** The latest version of a document, as a model may read it (rule 4g), and its number. */
@@ -292,6 +306,14 @@ export class DocumentEditService {
       }
     }
     return outcome;
+  }
+
+  /** What a request's edits saved, if they did: a run stopped after saving still made its change. */
+  appliedFor(key: string, kind: DocumentKind): EditOutcome | null {
+    for (const [done, outcome] of this.requested) {
+      if (done.startsWith(`${key}:${kind}:`)) return outcome;
+    }
+    return null;
   }
 
   /**
@@ -405,10 +427,14 @@ export class DocumentEditService {
     return this.editable(id) && this.rows(id, kind).some((row) => row.undone === 1);
   }
 
-  /** Only while the documents are approved or the user reviews them. */
+  /**
+   * Only while the documents are approved or the user reviews them, and not while an answer to the
+   * review waits to be sent (Alex was busy when it came): that answer holds the documents as they
+   * were, and an edit now would be lost under them while its reply said it was made.
+   */
   private editable(id: string): boolean {
     const application = this.options.applications.get(id);
-    if (!application) return false;
+    if (!application || application.answered) return false;
     return application.status === 'documents_ready' || this.review(id) !== null;
   }
 

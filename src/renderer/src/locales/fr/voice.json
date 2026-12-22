@@ -15,7 +15,8 @@
     "yes": "Oui",
     "no": "Non",
     "examples": "Que puis-je dire ?",
-    "sendError": "Alex n’a pas pu recevoir cette demande. Réessayez."
+    "sendError": "Alex n’a pas pu recevoir cette demande. Réessayez.",
+    "youSaid": "Vous avez dit"
   },
   "examples": {
     "anywhere": {
@@ -157,5 +158,12 @@
   },
   "settings": {
     "voiceN": "Voix {n, number}"
+  },
+  "settingValue": {
+    "on": "Activées",
+    "off": "Désactivées"
+  },
+  "speech": {
+    "savedDetail": "une information enregistrée"
   }
 }

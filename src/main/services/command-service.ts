@@ -54,9 +54,23 @@ export interface CommandServiceOptions {
   now?: () => number;
 }
 
+/** How a spoken request was transcribed. */
+export interface Spoken {
+  engine: 'local' | 'openrouter';
+  /** What OpenRouter charged for the transcription; null on this computer. */
+  costUsd: number | null;
+}
+
+/** A read-back or reply to say; null when Alex ignored what was said (nothing to say). */
+type ReplyListener = (reply: Reply | null) => void;
+
 /** What main keeps of a run while it lasts. In memory only, never what was typed. */
 interface Run {
   entry: CommandEntry;
+  /** Set for a spoken request: its replies are spoken too. */
+  spoken: Spoken | null;
+  /** A spoken yes or no answered its read-back: the reply is spoken too. */
+  answeredAloud: boolean;
   context: CommandContext;
   /** The command the worker read back, as its question named it. */
   readBackCommand: Command | null;
@@ -74,6 +88,7 @@ interface Run {
 export class CommandService {
   private readonly runs = new Map<string, Run>();
   private entries: CommandEntry[] = [];
+  private readonly replyListeners = new Set<ReplyListener>();
 
   constructor(private readonly options: CommandServiceOptions) {}
 
@@ -86,25 +101,57 @@ export class CommandService {
     return [...this.runs.keys()];
   }
 
+  /**
+   * Called with each read-back and reply of a spoken request (or of one answered aloud), for
+   * Alex to say. Speech Alex ignores has none.
+   */
+  onVoiceReply(listener: ReplyListener): () => void {
+    this.replyListeners.add(listener);
+    return () => void this.replyListeners.delete(listener);
+  }
+
   async send(typed: string): Promise<{ runId: string }> {
-    const text = typed.trim().slice(0, MAX_REQUEST_LENGTH).trim();
+    const { runId } = await this.request(typed, null);
+    return { runId };
+  }
+
+  /**
+   * A spoken request, as the worker transcribed it. `heard` is what the panel shows: values from
+   * Your details and what was dictated are placeholders.
+   */
+  sendVoice(
+    text: string,
+    engine: Spoken['engine'],
+    costUsd: number | null,
+  ): Promise<{ runId: string; heard: string }> {
+    return this.request(text, { engine, costUsd });
+  }
+
+  private async request(
+    given: string,
+    spoken: Spoken | null,
+  ): Promise<{ runId: string; heard: string }> {
+    const text = given.trim().slice(0, MAX_REQUEST_LENGTH).trim();
+    const known = this.options.known();
+    const heard = redactInput(text, known).text.slice(0, 4_000);
     // A bare yes or no answers the command Alex read back, if one waits.
     const waiting = this.waiting();
     if (waiting) {
       const folded = foldRequest(text);
       const confirm = YES_WORDS.has(folded) ? true : NO_WORDS.has(folded) ? false : null;
       if (confirm !== null) {
+        if (spoken) waiting.answeredAloud = true;
         await this.confirm(waiting.entry.runId, confirm);
-        return { runId: waiting.entry.runId };
+        return { runId: waiting.entry.runId, heard };
       }
     }
-    const known = this.options.known();
     const runId = randomUUID();
     const screen = this.options.screen();
     const entry: CommandEntry = {
       runId,
       applicationId: screen.applicationId,
-      text: redactInput(text, known).text.slice(0, 4_000),
+      text: heard,
+      inputKind: spoken ? 'voice' : 'typed',
       status: 'running',
       readBack: null,
       reply: null,
@@ -113,17 +160,28 @@ export class CommandService {
     };
     // One request at a time: the command lane runs one.
     if (this.running()) {
-      this.show({ ...entry, status: 'done', result: 'failed', reply: reply('reply.busy') });
-      return { runId };
+      const busy = reply('reply.busy');
+      this.show({ ...entry, status: 'done', result: 'failed', reply: busy });
+      if (spoken) this.speak(busy);
+      return { runId, heard };
     }
     const context = this.contextFor(screen);
-    this.runs.set(runId, { entry, context, readBackCommand: null, confirmed: null, done: null });
+    this.runs.set(runId, {
+      entry,
+      spoken,
+      answeredAloud: false,
+      context,
+      readBackCommand: null,
+      confirmed: null,
+      done: null,
+    });
     this.show(entry);
     try {
       const targets = await this.options.targets();
       const input: z.input<typeof graphContracts.command.input> = {
         text,
-        inputKind: 'typed',
+        inputKind: spoken ? 'voice' : 'typed',
+        sttEngine: spoken?.engine ?? null,
         language: this.options.language(),
         applicationId: screen.applicationId,
         context,
@@ -133,7 +191,7 @@ export class CommandService {
     } catch {
       this.end(runId, { result: 'failed', reply: reply('reply.failed') }, null);
     }
-    return { runId };
+    return { runId, heard };
   }
 
   /** The yes or no to a command Alex read back. Anything else is ignored. */
@@ -209,6 +267,7 @@ export class CommandService {
         // Checked by the catalog's schema: the type is only wider.
         if (run) run.readBackCommand = question.data.command as Command;
         this.update(runId, { status: 'confirm', readBack: question.data.readBack });
+        if (run?.spoken) this.speak(question.data.readBack);
         return;
       }
       case 'harness:done': {
@@ -294,25 +353,38 @@ export class CommandService {
     this.runs.delete(runId);
     this.options.executor.forget(runId);
     this.options.call('harness:remove', { runId }).catch(() => {});
-    const { entry } = run;
+    const { entry, spoken } = run;
+    // Speech that wasn't meant for Alex leaves nothing: no log row, no history, no reply.
+    if (spoken && command?.name === 'ignore') {
+      this.entries = this.entries.filter((shown) => shown.runId !== runId);
+      this.options.onChange(this.history());
+      this.speak(null);
+      return;
+    }
     // A request no command came of has nothing to log; the panel still shows the reply.
     if (command && result && this.options.log) {
       try {
         this.options.log.add({
           applicationId: entry.applicationId,
           threadId: runId,
-          inputKind: 'typed',
+          inputKind: spoken ? 'voice' : 'typed',
           transcriptRedacted: entry.text,
           command,
           result,
           documentVersionId,
-          costUsd: this.options.costOf(runId),
+          sttEngine: spoken?.engine ?? null,
+          costUsd: addCosts(this.options.costOf(runId), spoken?.costUsd ?? null),
         });
       } catch {
         // The application may be gone. The panel still shows what happened.
       }
     }
     this.update(runId, { status: 'done', readBack: null, reply: said, result });
+    if (spoken || run.answeredAloud) this.speak(said);
+  }
+
+  private speak(said: Reply | null): void {
+    for (const listener of [...this.replyListeners]) listener(said);
   }
 
   private update(runId: string, patch: Partial<CommandEntry>): void {
@@ -333,6 +405,12 @@ export class CommandService {
     this.entries = [...this.entries, entry].slice(-MAX_COMMAND_HISTORY);
     this.options.onChange(this.history());
   }
+}
+
+/** Null when neither cost anything (or is known). */
+function addCosts(a: number | null, b: number | null): number | null {
+  if (a === null && b === null) return null;
+  return Math.round(((a ?? 0) + (b ?? 0)) * 1e9) / 1e9;
 }
 
 type In<C extends keyof typeof voiceIpc> = z.infer<(typeof voiceIpc)[C]['input']>;

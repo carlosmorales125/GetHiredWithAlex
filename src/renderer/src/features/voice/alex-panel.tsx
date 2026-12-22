@@ -209,7 +209,9 @@ export function AlexPanel({ onClose }: { onClose: () => void }) {
             {shown.map((entry) => (
               <li key={entry.runId} className="flex flex-col gap-1 border-b border-border pb-3">
                 <p>
-                  <span className="font-semibold">{t('panel.you')}</span>{' '}
+                  <span className="font-semibold">
+                    {t(entry.inputKind === 'voice' ? 'panel.youSaid' : 'panel.you')}
+                  </span>{' '}
                   <span dir="auto">{entry.text}</span>
                 </p>
                 {entry.status === 'running' && (

@@ -152,6 +152,13 @@ const api = {
       invoke('voice:micStatus', { status }),
     sendFrames: (samples: IpcSendPayload<'voice:frames'>['samples']) =>
       send('voice:frames', { samples }),
+    status: () => invoke('voice:getStatus'),
+    onStatus: subscribe('voice:status'),
+    stopSpeaking: () => invoke('voice:stopSpeaking'),
+    onPlay: subscribe('voice:play'),
+    onSpeakSystem: subscribe('voice:speakSystem'),
+    onStopSpeaking: subscribe('voice:stopSpeaking'),
+    played: (id: string) => send('voice:played', { id }),
   },
   commands: {
     send: (text: string) => invoke('commands:send', { text }),

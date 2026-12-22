@@ -95,6 +95,12 @@ describe('replyText', () => {
     expect(say('reply.setting.changed', { setting: 'font_size', value: 150 })).toBe(
       'Text size: 150%.',
     );
+    expect(say('reply.setting.changed', { setting: 'voice_speed', value: 1.5 })).toBe(
+      'Voice speed: 1.5.',
+    );
+    expect(say('reply.setting.changed', { setting: 'voice_replies', value: 'off' })).toBe(
+      'Spoken replies: Off.',
+    );
   });
 
   it('names a screen it has no label for as it came, never with a gap', () => {

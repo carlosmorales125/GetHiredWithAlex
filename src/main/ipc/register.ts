@@ -63,7 +63,7 @@ export function createSendRegistrar(
       const payload = schema.safeParse(raw);
       if (!payload.success) return;
       try {
-        listener(payload.data, event);
+        listener(payload.data as IpcSendPayload<S>, event);
       } catch {
         console.warn(`A ${channel} message failed`);
       }

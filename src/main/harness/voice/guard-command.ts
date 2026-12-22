@@ -224,10 +224,7 @@ export function guardCommand(
       result: 'refused',
     };
   }
-  const notYet =
-    !AVAILABLE_IN_V1.has(command.name) ||
-    (command.name === 'set_setting' &&
-      (command.args.setting === 'voice_speed' || command.args.setting === 'voice_replies'));
+  const notYet = !AVAILABLE_IN_V1.has(command.name);
   if (notYet) return { kind: 'reply', reply: reply('reply.notYet'), result: 'not_yet' };
   if (confidence < MIN_CONFIDENCE) return clarified(reply('reply.clarify.unsure'));
 

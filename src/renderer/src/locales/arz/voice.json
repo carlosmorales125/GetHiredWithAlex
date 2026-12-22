@@ -15,7 +15,8 @@
     "yes": "أيوه",
     "no": "لأ",
     "examples": "أقدر أقول إيه؟",
-    "sendError": "Alex ماقدرش يستلم الطلب ده. جرّب تاني."
+    "sendError": "Alex ماقدرش يستلم الطلب ده. جرّب تاني.",
+    "youSaid": "إنت قلت"
   },
   "examples": {
     "anywhere": {
@@ -157,5 +158,12 @@
   },
   "settings": {
     "voiceN": "الصوت {n, number}"
+  },
+  "settingValue": {
+    "on": "شغّال",
+    "off": "مقفول"
+  },
+  "speech": {
+    "savedDetail": "معلومة متسجلة"
   }
 }

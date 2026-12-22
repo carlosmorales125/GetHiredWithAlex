@@ -15,7 +15,8 @@
     "yes": "हाँ",
     "no": "नहीं",
     "examples": "क्या-क्या कहा जा सकता है?",
-    "sendError": "Alex यह अनुरोध नहीं ले पाया। फिर से कोशिश करें।"
+    "sendError": "Alex यह अनुरोध नहीं ले पाया। फिर से कोशिश करें।",
+    "youSaid": "आपने कहा"
   },
   "examples": {
     "anywhere": {
@@ -157,5 +158,12 @@
   },
   "settings": {
     "voiceN": "आवाज़ {n, number}"
+  },
+  "settingValue": {
+    "on": "चालू",
+    "off": "बंद"
+  },
+  "speech": {
+    "savedDetail": "एक सहेजी गई जानकारी"
   }
 }

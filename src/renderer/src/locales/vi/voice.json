@@ -15,7 +15,8 @@
     "yes": "Có",
     "no": "Không",
     "examples": "Tôi có thể nói gì?",
-    "sendError": "Alex không nhận được yêu cầu đó. Hãy thử lại."
+    "sendError": "Alex không nhận được yêu cầu đó. Hãy thử lại.",
+    "youSaid": "Bạn đã nói"
   },
   "examples": {
     "anywhere": {
@@ -157,5 +158,12 @@
   },
   "settings": {
     "voiceN": "Giọng {n, number}"
+  },
+  "settingValue": {
+    "on": "Bật",
+    "off": "Tắt"
+  },
+  "speech": {
+    "savedDetail": "một thông tin đã lưu"
   }
 }

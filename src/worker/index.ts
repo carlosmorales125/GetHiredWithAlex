@@ -110,6 +110,7 @@ function serve(endpoint: Endpoint): void {
       'voice:heard': (input) => voice.heard(input),
       'voice:mute': (input) => voice.mute(input),
       'voice:speak': (input) => speaker.speak(input),
+      'voice:speakCancel': ({ id }) => speaker.cancel(id),
       'documents:read': async ({ path, kind, letter = false }): Promise<ReadReply> => {
         try {
           const data = new Uint8Array(await readFile(path));

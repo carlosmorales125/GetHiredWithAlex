@@ -125,14 +125,61 @@ describe('VoiceService', () => {
     );
   });
 
-  it('hears nothing while muted', async () => {
+  it('takes no request while muted: only a short word, marked as said during speech', async () => {
+    const { service, start, say, stt, transcripts, events } = setUp();
+    await start();
+    service.mute({ muted: true });
+    // Longer than 1.5 s: never heard while Alex speaks.
+    say(2);
+    await service.idle();
+    expect(transcripts()).toEqual([]);
+    stt.text = 'stop';
+    say(1);
+    await service.idle();
+    expect(transcripts()).toEqual([
+      { text: 'stop', engine: 'local', costUsd: null, duringSpeech: true },
+    ]);
+    // Alex's own voice is no activity of the person's.
+    expect(events.filter(([type]) => type === 'voice:activity')).toEqual([]);
+  });
+
+  it('drops a short word said during speech that comes back after Alex stopped', async () => {
+    const { service, start, say, transcribe, transcripts } = setUp();
+    await start();
+    service.mute({ muted: true });
+    let finish: (text: string) => void = () => {};
+    transcribe.mockImplementationOnce(() => new Promise((resolve) => (finish = resolve)));
+    say(1);
+    await vi.waitFor(() => expect(transcribe).toHaveBeenCalled());
+    service.mute({ muted: false });
+    finish('stop');
+    await service.idle();
+    expect(transcripts()).toEqual([]);
+  });
+
+  it('starts each session unmuted', async () => {
     const { service, start, say, transcripts } = setUp();
     await start();
     service.mute({ muted: true });
+    service.stop();
+    await start();
     say();
+    await service.idle();
+    expect(transcripts()).toEqual([{ text: 'pause the queue', engine: 'local', costUsd: null }]);
+  });
+
+  it('hears requests again after the unmute, not what was half heard while muted', async () => {
+    const { service, start, speech, silence, say, transcripts } = setUp();
+    await start();
+    service.mute({ muted: true });
+    service.frames({ samples: speech(0.5) });
     service.mute({ muted: false });
+    service.frames({ samples: silence() });
     await service.idle();
     expect(transcripts()).toEqual([]);
+    say();
+    await service.idle();
+    expect(transcripts()).toEqual([{ text: 'pause the queue', engine: 'local', costUsd: null }]);
   });
 
   it('drops a segment that was half heard when the mic was muted', async () => {

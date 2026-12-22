@@ -15,7 +15,8 @@
     "yes": "Ya",
     "no": "Tidak",
     "examples": "Apa yang bisa saya katakan?",
-    "sendError": "Alex tidak dapat menerima permintaan itu. Coba lagi."
+    "sendError": "Alex tidak dapat menerima permintaan itu. Coba lagi.",
+    "youSaid": "Anda bilang"
   },
   "examples": {
     "anywhere": {
@@ -157,5 +158,12 @@
   },
   "settings": {
     "voiceN": "Suara {n, number}"
+  },
+  "settingValue": {
+    "on": "Aktif",
+    "off": "Nonaktif"
+  },
+  "speech": {
+    "savedDetail": "data yang tersimpan"
   }
 }

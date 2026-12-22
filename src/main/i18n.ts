@@ -5,7 +5,7 @@ import { intlLocale, LANGUAGE_CODES, type LanguageCode, type UiLanguage } from '
 import type { DocumentWords } from './templates/blocks';
 
 const files = import.meta.glob<Record<string, unknown>>(
-  '../renderer/src/locales/*/{menu,callback,documents,notifications}.json',
+  '../renderer/src/locales/*/{menu,callback,documents,notifications,voice,common,history,settings}.json',
   {
     eager: true,
     import: 'default',
@@ -21,13 +21,21 @@ for (const [path, texts] of Object.entries(files)) {
 /** Languages that have translation files. */
 export const availableLanguages = Object.keys(resources) as LanguageCode[];
 
-/** Texts for native menus and the sign-in page in the browser. The interface loads its own in src/renderer/src/i18n. */
+/**
+ * Texts for native menus, the sign-in page in the browser, and Alex's spoken replies (`voice`, with
+ * the names replies take from `common`, `history` and `settings`). The interface loads its own in
+ * src/renderer/src/i18n.
+ */
 export async function createMainI18n(language: UiLanguage): Promise<i18n> {
   const instance = createInstance();
   await instance
     .use(new ICU(icuOptions))
     .use(pseudoRtl)
-    .init({ ...i18nOptions(language), resources, ns: ['menu', 'callback', 'notifications'] });
+    .init({
+      ...i18nOptions(language),
+      resources,
+      ns: ['menu', 'callback', 'notifications', 'voice', 'common', 'history', 'settings'],
+    });
   return instance;
 }
 

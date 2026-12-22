@@ -118,6 +118,8 @@ export const voiceMethods = {
    */
   'voice:speak': {
     input: z.object({
+      /** Names the request, so `voice:speakCancel` can stop it. */
+      id: z.string().min(1).max(100),
       text: z.string().min(1).max(20_000),
       language: z.enum(LANGUAGE_CODES),
       plan: ttsPlanSchema,
@@ -132,9 +134,12 @@ export const voiceMethods = {
         sampleRate: z.int().positive(),
         costUsd: z.number().min(0).nullable(),
       }),
-      z.object({ engine: z.enum(['system', 'text']) }),
+      /** `text` is what to say, already cut: the system's voice never gets more. */
+      z.object({ engine: z.enum(['system', 'text']), text: z.string().max(2_000) }),
     ]),
   },
+  /** Stops a `voice:speak` still going, so an OpenRouter request stops (and costs no more). */
+  'voice:speakCancel': { input: z.object({ id: z.string().min(1).max(100) }), output: z.void() },
 };
 
 /** The most samples in one batch of frames: one second at 16 kHz. */
@@ -156,6 +161,11 @@ export const voiceEvents = {
     text: z.string().min(1).max(2_000),
     engine: z.enum(['local', 'openrouter']),
     costUsd: z.number().min(0).nullable(),
+    /**
+     * Said while Alex spoke (at most 1.5 s): main only looks for a word to stop Alex in it, and
+     * starts no request.
+     */
+    duringSpeech: z.literal(true).optional(),
   }),
   /** Speech started or ended. */
   'voice:activity': z.object({ speaking: z.boolean() }),

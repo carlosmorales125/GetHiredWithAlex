@@ -260,16 +260,23 @@ describe('the command executor', () => {
     expect(odd).toEqual({ result: 'failed', reply: { key: 'reply.setting.invalid', params: {} } });
   });
 
-  it('changes no voice setting yet', async () => {
+  it("changes Alex's voice speed and spoken replies", async () => {
     const { run, fakes } = setup();
     const speed = await run({ name: 'set_setting', args: { setting: 'voice_speed', value: 1.5 } });
+    expect(fakes.saveSettings).toHaveBeenLastCalledWith({ tts_rate: 1.5 });
+    expect(speed).toEqual({
+      result: 'done',
+      reply: { key: 'reply.setting.changed', params: { setting: 'voice_speed', value: 1.5 } },
+    });
     const replies = await run({
       name: 'set_setting',
       args: { setting: 'voice_replies', value: false },
     });
-    expect(fakes.saveSettings).not.toHaveBeenCalled();
-    expect(speed.result).toBe('not_yet');
-    expect(replies.result).toBe('not_yet');
+    expect(fakes.saveSettings).toHaveBeenLastCalledWith({ voice_replies: false });
+    expect(replies).toEqual({
+      result: 'done',
+      reply: { key: 'reply.setting.changed', params: { setting: 'voice_replies', value: 'off' } },
+    });
   });
 
   describe('answer_pending', () => {

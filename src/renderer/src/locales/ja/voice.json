@@ -15,7 +15,8 @@
     "yes": "はい",
     "no": "いいえ",
     "examples": "何と言えばいい？",
-    "sendError": "Alex がこの依頼を受け取れませんでした。もう一度お試しください。"
+    "sendError": "Alex がこの依頼を受け取れませんでした。もう一度お試しください。",
+    "youSaid": "あなたの発言"
   },
   "examples": {
     "anywhere": {
@@ -157,5 +158,12 @@
   },
   "settings": {
     "voiceN": "音声 {n, number}"
+  },
+  "settingValue": {
+    "on": "オン",
+    "off": "オフ"
+  },
+  "speech": {
+    "savedDetail": "保存済みの情報"
   }
 }

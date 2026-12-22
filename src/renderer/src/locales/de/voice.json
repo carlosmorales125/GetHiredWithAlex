@@ -15,7 +15,8 @@
     "yes": "Ja",
     "no": "Nein",
     "examples": "Was kann ich sagen?",
-    "sendError": "Alex konnte diese Anfrage nicht annehmen. Versuchen Sie es erneut."
+    "sendError": "Alex konnte diese Anfrage nicht annehmen. Versuchen Sie es erneut.",
+    "youSaid": "Sie sagten"
   },
   "examples": {
     "anywhere": {
@@ -157,5 +158,12 @@
   },
   "settings": {
     "voiceN": "Stimme {n, number}"
+  },
+  "settingValue": {
+    "on": "An",
+    "off": "Aus"
+  },
+  "speech": {
+    "savedDetail": "eine gespeicherte Angabe"
   }
 }

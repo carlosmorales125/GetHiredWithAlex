@@ -59,6 +59,8 @@ import { InterruptService } from './services/interrupt-service';
 import { keepsRunningInTray, trayMenuTemplate } from './tray';
 import { QueueService } from './services/queue-service';
 import { VoiceModeService } from './voice/voice-mode';
+import { VoiceSession } from './voice/voice-session';
+import { replyText } from '@shared/reply-text';
 import { ScreenContextStore } from './voice/screen-context-store';
 import { RunService } from './services/run-service';
 import { CommandExecutor } from './services/command-executor';
@@ -179,6 +181,8 @@ async function start(environment: Environment): Promise<void> {
   // Made once the services it steers are there.
   // eslint-disable-next-line prefer-const -- set below, once the services it steers exist.
   let commands: CommandService | undefined;
+  // eslint-disable-next-line prefer-const -- set below, once the command service exists.
+  let voiceSession: VoiceSession | undefined;
   const hostServices = {
     'page:read': ({ url }: { url: string }) => pageReader.read(url),
     'page:cancel': () => pageReader.cancel(),
@@ -218,6 +222,7 @@ async function start(environment: Environment): Promise<void> {
     // A crashed worker can't release this itself.
     if (status.state !== 'running') attention.stop();
     if (status.state === 'running') {
+      voiceSession?.workerStarted();
       void runs
         .workerStarted()
         .then(() => commands?.workerStarted())
@@ -562,7 +567,10 @@ async function start(environment: Environment): Promise<void> {
     language: voiceLanguage,
     paused: () => settings.get().voice_downloads_paused,
     setPaused: (paused) => void settings.update({ voice_downloads_paused: paused }),
-    onChange: (list) => send('voiceModels:changed', list),
+    onChange: (list) => {
+      send('voiceModels:changed', list);
+      voiceSession?.modelsChanged();
+    },
   });
   const steered = queue;
   /** An application's job, for a request: its status and job name only. */
@@ -611,6 +619,33 @@ async function start(environment: Environment): Promise<void> {
     runs.hear(event);
     commandService.hear(event);
   });
+  const session = new VoiceSession({
+    voice,
+    call: (method, input, options) => worker.call(method, input, options),
+    commands: commandService,
+    models: voiceModels,
+    modelsDir: environment.voiceModelsFolder,
+    bundledDir: environment.bundledVoiceFolder,
+    settings: () => settings.get(),
+    language: voiceLanguage,
+    screenReader: () => app.isAccessibilitySupportEnabled(),
+    // The same words as the panel shows, in the interface's language.
+    words: (reply) => {
+      const language = voiceLanguage();
+      const t = i18n.getFixedT(language);
+      return replyText(
+        reply,
+        (key, values) => t(key as never, values as never) as unknown as string,
+        (key) => i18n.exists(key, { lng: language }),
+        language,
+      );
+    },
+    savedDetail: () => i18n.getFixedT(voiceLanguage(), 'voice')('speech.savedDetail'),
+    send,
+  });
+  voiceSession = session;
+  session.start();
+  worker.onVoiceEvent((event) => session.hear(event));
   const applyAppearance = async () => {
     const { settings: current, language } = appearance();
     nativeTheme.themeSource = current.theme;
@@ -647,6 +682,7 @@ async function start(environment: Environment): Promise<void> {
   let lastModelChoice = modelChoice(settings.get());
   let lastVoiceLanguage = voiceLanguage();
   settings.onChange((current) => {
+    session.settingsChanged();
     if (voiceLanguage() !== lastVoiceLanguage) {
       lastVoiceLanguage = voiceLanguage();
       // Nothing while the voice interface is hidden or downloads are paused.
@@ -676,6 +712,9 @@ async function start(environment: Environment): Promise<void> {
     emit: (event, payload) => worker.emit(event, payload),
   });
   onSend('voice:frames', ({ samples }, event) => audio.relayFrames(event.sender, samples));
+  onSend('voice:played', ({ id }, event) => {
+    if (isMainContents(event.sender)) session.played(id);
+  });
   // Test builds hear a file through Chromium's stand-in device; there is no system prompt.
   const fakeMic = !app.isPackaged && app.commandLine.hasSwitch('use-fake-device-for-media-stream');
   // A copy started from the source code never checks, so it never needs the real updater.
@@ -743,6 +782,7 @@ async function start(environment: Environment): Promise<void> {
     screenContext,
     commands: commandService,
     voiceModels,
+    voiceSession: session,
     audio,
     micAccess: () =>
       fakeMic ? Promise.resolve({ ok: true }) : micAccess(systemPreferences, process.platform),

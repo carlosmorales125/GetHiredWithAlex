@@ -198,7 +198,7 @@ export const graphContracts = {
     }),
   },
   /**
-   * One typed request, turned into one command from the closed catalog. Runs in its own lane, so
+   * One typed or spoken request, turned into one command from the closed catalog. Runs in its own lane, so
    * it can run while an application does. `text` and `known` stay in the worker's memory and are
    * never saved with the run; the graph keeps only the redacted text.
    */
@@ -209,8 +209,10 @@ export const graphContracts = {
         .max(20_000)
         .transform((text) => text.trim().slice(0, MAX_REQUEST_LENGTH).trim())
         .pipe(z.string().min(1)),
-      /** Spoken requests come in V2. */
-      inputKind: z.literal('typed'),
+      /** Typed in the Alex panel, or spoken (transcribed in the worker; no audio comes here). */
+      inputKind: z.enum(['typed', 'voice']),
+      /** What transcribed a spoken request; never kept with the run. */
+      sttEngine: z.enum(['local', 'openrouter']).nullable().default(null),
       /** The app's language, for the phrases Alex knows without a model. */
       language: z.enum([...LANGUAGE_CODES, PSEUDO_RTL]),
       applicationId: z.uuid().nullable(),

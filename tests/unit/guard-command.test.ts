@@ -222,18 +222,17 @@ describe('guardCommand', () => {
         expect(r).toMatchObject({ result: 'clarified', reply: { key } });
       }
     });
-    it('answers not yet for voice settings and unlisted commands at full confidence', () => {
+    it('answers not yet for unlisted commands at full confidence, and runs voice settings', () => {
+      expect(
+        guardCommand({ name: 'edit_document', args: { instruction: 'x' } }, ctx(), 1),
+      ).toMatchObject({ result: 'not_yet' });
       for (const c of [
         { name: 'set_setting', args: { setting: 'voice_speed', value: 1 } },
         { name: 'set_setting', args: { setting: 'voice_replies', value: true } },
-        { name: 'edit_document', args: { instruction: 'x' } },
+        { name: 'set_setting', args: { setting: 'theme', value: 'dark' } },
       ] as Command[]) {
-        expect(guardCommand(c, ctx(), 1)).toMatchObject({ result: 'not_yet' });
+        expect(guardCommand(c, ctx()).kind).toBe('run');
       }
-      expect(
-        guardCommand({ name: 'set_setting', args: { setting: 'theme', value: 'dark' } }, ctx())
-          .kind,
-      ).toBe('run');
     });
   });
 

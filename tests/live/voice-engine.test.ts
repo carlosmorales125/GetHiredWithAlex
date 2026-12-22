@@ -65,6 +65,7 @@ it(
     const speaker = new Speaker({ engines: sherpaEngines, cloud: null });
     const started = performance.now();
     const spoken = await speaker.speak({
+      id: 'live-1',
       text: 'Voice mode is on.',
       language: 'en',
       plan: { engine: 'local', model: 'tts-piper-en', speaker: 0 },

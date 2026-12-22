@@ -171,11 +171,13 @@ describe('the command service', () => {
         command: { name: 'provide_value', args: { value: '{{dictated.1}}' } },
         result: 'done',
         documentVersionId: null,
+        sttEngine: null,
         costUsd: 0.002,
       },
     ]);
     expect(service.history()[0]).toMatchObject({
       status: 'done',
+      inputKind: 'typed',
       result: 'done',
       reply: { key: 'reply.value.given', params: {} },
     });
@@ -185,6 +187,98 @@ describe('the command service', () => {
     // Its progress and held values go, and main forgets the result.
     expect(calls).toContainEqual(['harness:remove', { runId }]);
     expect(forget).toHaveBeenCalledWith(runId);
+  });
+
+  describe('spoken requests', () => {
+    const done = (runId: string, command: object | null, key = 'reply.done') =>
+      hear('harness:done', {
+        runId,
+        result: { reply: { key, params: {} }, result: 'done', command },
+      });
+
+    it('starts a voice run, logs it as voice with its engine, and adds the speech cost', async () => {
+      const spoken: unknown[] = [];
+      service.onVoiceReply((said) => spoken.push(said));
+      const { runId, heard } = await service.sendVoice(
+        `Please pause the queue, my mail is ${EMAIL}`,
+        'openrouter',
+        0.001,
+      );
+      expect(heard).toBe('Please pause the queue, my mail is {{email.primary}}');
+      const [start] = starts();
+      expect(start![1]).toMatchObject({
+        input: { inputKind: 'voice', sttEngine: 'openrouter' },
+      });
+      expect(service.history()[0]).toMatchObject({ inputKind: 'voice', text: heard });
+      done(runId, { name: 'pause_queue', args: {} }, 'reply.queue.paused');
+      expect(logged).toEqual([
+        expect.objectContaining({
+          inputKind: 'voice',
+          sttEngine: 'openrouter',
+          transcriptRedacted: heard,
+          costUsd: 0.003,
+        }),
+      ]);
+      expect(JSON.stringify(logged)).not.toContain(EMAIL);
+      expect(spoken).toEqual([{ key: 'reply.queue.paused', params: {} }]);
+    });
+
+    it("logs a local transcription as 'local', with only the model's cost", async () => {
+      service = create({ costOf: () => null });
+      const { runId } = await service.sendVoice('pause the queue', 'local', null);
+      done(runId, { name: 'pause_queue', args: {} });
+      expect(logged).toEqual([
+        expect.objectContaining({ inputKind: 'voice', sttEngine: 'local', costUsd: null }),
+      ]);
+    });
+
+    it('leaves no log row, no history and no reply for speech Alex ignores', async () => {
+      const spoken: unknown[] = [];
+      service.onVoiceReply((said) => spoken.push(said));
+      const { runId } = await service.sendVoice('and then she said', 'local', null);
+      done(runId, { name: 'ignore', args: {} }, 'reply.ignored');
+      expect(logged).toEqual([]);
+      // Nothing to say: only the word that the request is over.
+      expect(spoken).toEqual([null]);
+      expect(service.history()).toEqual([]);
+      expect(changes.at(-1)).toEqual([]);
+    });
+
+    it('speaks no reply to a typed request', async () => {
+      const spoken: unknown[] = [];
+      service.onVoiceReply((said) => spoken.push(said));
+      const { runId } = await service.send('pause the queue');
+      done(runId, { name: 'pause_queue', args: {} });
+      expect(spoken).toEqual([]);
+    });
+
+    it('speaks the read-back, and takes a spoken yes as the answer', async () => {
+      const spoken: unknown[] = [];
+      service.onVoiceReply((said) => spoken.push(said));
+      const { runId } = await service.sendVoice('approve', 'local', null);
+      const readBack = { key: 'readBack.approve', params: {} };
+      hear('harness:interrupt', {
+        runId,
+        question: { kind: 'confirm_command', command: APPROVE, readBack },
+      });
+      expect(spoken).toEqual([readBack]);
+      const answered = await service.sendVoice('Yes.', 'local', null);
+      expect(answered.runId).toBe(runId);
+      expect(calls).toContainEqual([
+        'harness:answer',
+        { runId, graph: 'command', targets: {}, answer: { confirm: true } },
+      ]);
+      done(runId, APPROVE);
+      expect(spoken).toHaveLength(2);
+    });
+
+    it('says it is busy aloud while another request runs', async () => {
+      const spoken: unknown[] = [];
+      service.onVoiceReply((said) => spoken.push(said));
+      await service.send('pause the queue');
+      await service.sendVoice('resume the queue', 'local', null);
+      expect(spoken).toEqual([{ key: 'reply.busy', params: {} }]);
+    });
   });
 
   it('hands main the context the request was made in, and the held values', async () => {

@@ -16,6 +16,7 @@ import type { ApplyService } from '../services/apply-service';
 import type { JobService } from '../services/job-service';
 import type { QueueService } from '../services/queue-service';
 import type { VoiceModeService } from '../voice/voice-mode';
+import type { VoiceSession } from '../voice/voice-session';
 import type { createAudioRelay } from '../voice/audio-relay';
 import type { MicAccess } from '../voice/mic-permission';
 import { contextReportHandler, type ScreenContextStore } from '../voice/screen-context-store';
@@ -64,6 +65,8 @@ export function registerHandlers(
     screenContext: ScreenContextStore;
     commands: CommandService;
     voiceModels: ModelDownloads;
+    /** Voice mode's loop: where it is, and stopping Alex mid-reply. */
+    voiceSession: Pick<VoiceSession, 'current' | 'stopSpeaking'>;
     /** Microphone frames and status from the main window. */
     audio: ReturnType<typeof createAudioRelay<WebContents>>;
     /** Asks the system for the microphone (macOS asks the person once). */
@@ -187,6 +190,11 @@ export function registerHandlers(
     return services.micAccess();
   });
   handle('voice:micStatus', ({ status }, event) => services.audio.micStatus(event.sender, status));
+  handle('voice:getStatus', () => services.voiceSession.current());
+  handle('voice:stopSpeaking', (_input, event) => {
+    if (!services.isMainWindow(event)) throw new RpcError('forbidden');
+    services.voiceSession.stopSpeaking();
+  });
   const commands = commandHandlers(
     services.commands,
     services.isMainWindow,

@@ -254,17 +254,26 @@ export class CommandExecutor {
   }
 
   private setSetting(change: Extract<Command, { name: 'set_setting' }>['args']): ExecResult {
-    // Voice settings come with Alex's voice (V2).
     let patch: Partial<Settings>;
     let value: string | number;
-    if (change.setting === 'theme') {
-      patch = { theme: change.value };
-      value = change.value;
-    } else if (change.setting === 'font_size') {
-      patch = { font_scale: change.value };
-      value = change.value;
-    } else {
-      return ended('not_yet', 'reply.notYet');
+    switch (change.setting) {
+      case 'theme':
+        patch = { theme: change.value };
+        value = change.value;
+        break;
+      case 'font_size':
+        patch = { font_scale: change.value };
+        value = change.value;
+        break;
+      case 'voice_speed':
+        patch = { tts_rate: change.value };
+        value = change.value;
+        break;
+      case 'voice_replies':
+        patch = { voice_replies: change.value };
+        // A reply's values are text or numbers: the reply says "on" or "off" in words.
+        value = change.value ? 'on' : 'off';
+        break;
     }
     if (!settingsPatchSchema.safeParse(patch).success) {
       return ended('failed', 'reply.setting.invalid');

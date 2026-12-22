@@ -15,7 +15,8 @@
     "yes": "হ্যাঁ",
     "no": "না",
     "examples": "আমি কী বলতে পারি?",
-    "sendError": "Alex এই অনুরোধটি নিতে পারেনি। আবার চেষ্টা করুন।"
+    "sendError": "Alex এই অনুরোধটি নিতে পারেনি। আবার চেষ্টা করুন।",
+    "youSaid": "আপনি বলেছেন"
   },
   "examples": {
     "anywhere": {
@@ -157,5 +158,12 @@
   },
   "settings": {
     "voiceN": "কণ্ঠস্বর {n, number}"
+  },
+  "settingValue": {
+    "on": "চালু",
+    "off": "বন্ধ"
+  },
+  "speech": {
+    "savedDetail": "একটি সংরক্ষিত তথ্য"
   }
 }

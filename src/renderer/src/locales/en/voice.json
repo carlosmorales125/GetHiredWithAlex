@@ -15,7 +15,8 @@
     "yes": "Yes",
     "no": "No",
     "examples": "What can I say?",
-    "sendError": "Alex couldn't take that request. Try again."
+    "sendError": "Alex couldn't take that request. Try again.",
+    "youSaid": "You said"
   },
   "examples": {
     "anywhere": {
@@ -157,5 +158,12 @@
   },
   "settings": {
     "voiceN": "Voice {n, number}"
+  },
+  "settingValue": {
+    "on": "On",
+    "off": "Off"
+  },
+  "speech": {
+    "savedDetail": "a saved detail"
   }
 }

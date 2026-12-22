@@ -15,7 +15,8 @@
     "yes": "是",
     "no": "否",
     "examples": "我可以说什么？",
-    "sendError": "Alex 没能收到这个请求。请再试一次。"
+    "sendError": "Alex 没能收到这个请求。请再试一次。",
+    "youSaid": "你说的是"
   },
   "examples": {
     "anywhere": {
@@ -157,5 +158,12 @@
   },
   "settings": {
     "voiceN": "语音 {n, number}"
+  },
+  "settingValue": {
+    "on": "开",
+    "off": "关"
+  },
+  "speech": {
+    "savedDetail": "一项已保存的信息"
   }
 }

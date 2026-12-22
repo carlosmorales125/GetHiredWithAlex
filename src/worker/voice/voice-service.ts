@@ -54,6 +54,12 @@ type StartOutput = z.infer<(typeof voiceMethods)['voice:start']['output']>;
 /** Shorter segments are clicks and breaths. */
 const MIN_SEGMENT_SECONDS = 0.3;
 
+/**
+ * While Alex speaks, only a segment this short is heard, and only to stop Alex ("stop", "cancel"):
+ * main acts on nothing else said then.
+ */
+const MAX_MUTED_SECONDS = 1.5;
+
 /** The longest transcript a `voice:transcript` event carries. */
 const MAX_TRANSCRIPT = 2_000;
 
@@ -172,16 +178,23 @@ export class VoiceService {
   }
 
   mute({ muted }: { muted: boolean }): void {
-    if (this.muted && !muted) this.spokeUntil = this.now();
+    if (this.muted === muted) return;
+    if (!muted) this.spokeUntil = this.now();
     this.muted = muted;
-    // Whatever was half heard may hold Alex's own voice.
-    if (muted) this.dropHeard();
+    // Whatever was half heard may hold Alex's own voice: on mute, and on unmute what was half
+    // heard while Alex spoke.
+    this.dropHeard();
   }
 
   frames({ samples }: { samples: Float32Array }): void {
     const vad = this.readyVad;
-    if (!this.active || this.muted || !vad) return;
+    if (!this.active || !vad) return;
     vad.accept(samples);
+    if (this.muted) {
+      // Only a short word to stop Alex; Alex's own voice is no activity of the person's.
+      for (const segment of vad.segments()) this.take(segment, true);
+      return;
+    }
     const speaking = vad.speaking();
     if (speaking && !this.wasSpeaking) {
       this.speechStartedAt = this.now();
@@ -208,6 +221,8 @@ export class VoiceService {
     this.abort.abort();
     this.abort = new AbortController();
     this.active = false;
+    // A new session hears requests from the start; main mutes again before Alex speaks.
+    this.muted = false;
     this.skipUntilQuiet = false;
     this.dropHeard();
     return this.session;
@@ -223,22 +238,28 @@ export class VoiceService {
     this.options.emit('voice:activity', { speaking });
   }
 
-  private take(segment: Float32Array): void {
-    if (this.skipUntilQuiet) return;
-    if (segment.length >= CUT_SAMPLES) {
-      this.skipUntilQuiet = true;
-      return;
-    }
+  private take(segment: Float32Array, duringSpeech = false): void {
     const seconds = segment.length / SAMPLE_RATE;
+    if (duringSpeech) {
+      if (seconds > MAX_MUTED_SECONDS) return;
+    } else {
+      if (this.skipUntilQuiet) return;
+      if (segment.length >= CUT_SAMPLES) {
+        this.skipUntilQuiet = true;
+        return;
+      }
+    }
     if (seconds < MIN_SEGMENT_SECONDS) return;
     const session = this.session;
     const listener = this.listener;
     if (!listener) return;
-    const echoOf = this.echoCandidate();
+    const echoOf = duringSpeech ? null : this.echoCandidate();
     const { signal } = this.abort;
     // One segment that fails never holds up the next.
     this.chain = this.chain
-      .then(() => this.transcribe(listener, segment, { seconds, session, echoOf, signal }))
+      .then(() =>
+        this.transcribe(listener, segment, { seconds, session, echoOf, signal, duringSpeech }),
+      )
       .catch(() => {});
   }
 
@@ -256,7 +277,14 @@ export class VoiceService {
       session,
       echoOf,
       signal,
-    }: { seconds: number; session: number; echoOf: string | null; signal: AbortSignal },
+      duringSpeech,
+    }: {
+      seconds: number;
+      session: number;
+      echoOf: string | null;
+      signal: AbortSignal;
+      duringSpeech: boolean;
+    },
   ): Promise<void> {
     if (session !== this.session) return;
     let text: string;
@@ -271,9 +299,21 @@ export class VoiceService {
       }
       return;
     }
-    // Stopped, or Alex started speaking, while it was transcribed.
-    if (session !== this.session || !this.active || this.muted) return;
+    // Stopped, or Alex started (or, for a word said during speech, stopped) speaking meanwhile.
+    if (session !== this.session || !this.active || this.muted !== duringSpeech) return;
     if (!meaningful(text, seconds) || isEcho(text, echoOf)) return;
+    if (duringSpeech) {
+      // "Alex, stop" and "stop" alike, with or without the name required.
+      const rest = addressedToAlex(text) ?? text;
+      if (!meaningful(rest)) return;
+      this.options.emit('voice:transcript', {
+        text: rest.slice(0, MAX_TRANSCRIPT),
+        engine: listener.engine,
+        costUsd,
+        duringSpeech: true,
+      });
+      return;
+    }
     if (this.requireName) {
       const rest = addressedToAlex(text);
       if (rest === null || !meaningful(rest)) return;

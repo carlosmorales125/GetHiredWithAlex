@@ -1510,6 +1510,7 @@
     "voice:panel.no": "1ea442a134",
     "voice:panel.examples": "dc087b7ecd",
     "voice:panel.sendError": "20a5267e3a",
+    "voice:panel.youSaid": "787cf8450f",
     "voice:examples.anywhere.needsYou": "abd4f9d1fa",
     "voice:examples.anywhere.pause": "9a8222d162",
     "voice:examples.anywhere.start": "48fbe6690b",
@@ -1604,7 +1605,10 @@
     "voice:reply.busy": "8583750fba",
     "voice:placeholder.dictated": "b59783a9cf",
     "voice:placeholder.known": "a0b4f3bd5b",
-    "voice:settings.voiceN": "40483f2614"
+    "voice:settings.voiceN": "40483f2614",
+    "voice:settingValue.on": "1300117561",
+    "voice:settingValue.off": "ca7981b46e",
+    "voice:speech.savedDetail": "146cb12d30"
   },
   "ar": {
     "about:title": "92b3c6182c",
@@ -3117,6 +3121,7 @@
     "voice:panel.no": "1ea442a134",
     "voice:panel.examples": "dc087b7ecd",
     "voice:panel.sendError": "20a5267e3a",
+    "voice:panel.youSaid": "787cf8450f",
     "voice:examples.anywhere.needsYou": "abd4f9d1fa",
     "voice:examples.anywhere.pause": "9a8222d162",
     "voice:examples.anywhere.start": "48fbe6690b",
@@ -3211,7 +3216,10 @@
     "voice:reply.busy": "8583750fba",
     "voice:placeholder.dictated": "b59783a9cf",
     "voice:placeholder.known": "a0b4f3bd5b",
-    "voice:settings.voiceN": "40483f2614"
+    "voice:settings.voiceN": "40483f2614",
+    "voice:settingValue.on": "1300117561",
+    "voice:settingValue.off": "ca7981b46e",
+    "voice:speech.savedDetail": "146cb12d30"
   },
   "es": {
     "about:title": "92b3c6182c",
@@ -4724,6 +4732,7 @@
     "voice:panel.no": "1ea442a134",
     "voice:panel.examples": "dc087b7ecd",
     "voice:panel.sendError": "20a5267e3a",
+    "voice:panel.youSaid": "787cf8450f",
     "voice:examples.anywhere.needsYou": "abd4f9d1fa",
     "voice:examples.anywhere.pause": "9a8222d162",
     "voice:examples.anywhere.start": "48fbe6690b",
@@ -4818,7 +4827,10 @@
     "voice:reply.busy": "8583750fba",
     "voice:placeholder.dictated": "b59783a9cf",
     "voice:placeholder.known": "a0b4f3bd5b",
-    "voice:settings.voiceN": "40483f2614"
+    "voice:settings.voiceN": "40483f2614",
+    "voice:settingValue.on": "1300117561",
+    "voice:settingValue.off": "ca7981b46e",
+    "voice:speech.savedDetail": "146cb12d30"
   },
   "fr": {
     "about:title": "92b3c6182c",
@@ -6331,6 +6343,7 @@
     "voice:panel.no": "1ea442a134",
     "voice:panel.examples": "dc087b7ecd",
     "voice:panel.sendError": "20a5267e3a",
+    "voice:panel.youSaid": "787cf8450f",
     "voice:examples.anywhere.needsYou": "abd4f9d1fa",
     "voice:examples.anywhere.pause": "9a8222d162",
     "voice:examples.anywhere.start": "48fbe6690b",
@@ -6425,7 +6438,10 @@
     "voice:reply.busy": "8583750fba",
     "voice:placeholder.dictated": "b59783a9cf",
     "voice:placeholder.known": "a0b4f3bd5b",
-    "voice:settings.voiceN": "40483f2614"
+    "voice:settings.voiceN": "40483f2614",
+    "voice:settingValue.on": "1300117561",
+    "voice:settingValue.off": "ca7981b46e",
+    "voice:speech.savedDetail": "146cb12d30"
   },
   "pt-BR": {
     "about:title": "92b3c6182c",
@@ -7938,6 +7954,7 @@
     "voice:panel.no": "1ea442a134",
     "voice:panel.examples": "dc087b7ecd",
     "voice:panel.sendError": "20a5267e3a",
+    "voice:panel.youSaid": "787cf8450f",
     "voice:examples.anywhere.needsYou": "abd4f9d1fa",
     "voice:examples.anywhere.pause": "9a8222d162",
     "voice:examples.anywhere.start": "48fbe6690b",
@@ -8032,7 +8049,10 @@
     "voice:reply.busy": "8583750fba",
     "voice:placeholder.dictated": "b59783a9cf",
     "voice:placeholder.known": "a0b4f3bd5b",
-    "voice:settings.voiceN": "40483f2614"
+    "voice:settings.voiceN": "40483f2614",
+    "voice:settingValue.on": "1300117561",
+    "voice:settingValue.off": "ca7981b46e",
+    "voice:speech.savedDetail": "146cb12d30"
   },
   "pt-PT": {
     "about:title": "92b3c6182c",
@@ -9545,6 +9565,7 @@
     "voice:panel.no": "1ea442a134",
     "voice:panel.examples": "dc087b7ecd",
     "voice:panel.sendError": "20a5267e3a",
+    "voice:panel.youSaid": "787cf8450f",
     "voice:examples.anywhere.needsYou": "abd4f9d1fa",
     "voice:examples.anywhere.pause": "9a8222d162",
     "voice:examples.anywhere.start": "48fbe6690b",
@@ -9639,7 +9660,10 @@
     "voice:reply.busy": "8583750fba",
     "voice:placeholder.dictated": "b59783a9cf",
     "voice:placeholder.known": "a0b4f3bd5b",
-    "voice:settings.voiceN": "40483f2614"
+    "voice:settings.voiceN": "40483f2614",
+    "voice:settingValue.on": "1300117561",
+    "voice:settingValue.off": "ca7981b46e",
+    "voice:speech.savedDetail": "146cb12d30"
   },
   "ru": {
     "about:title": "92b3c6182c",
@@ -11152,6 +11176,7 @@
     "voice:panel.no": "1ea442a134",
     "voice:panel.examples": "dc087b7ecd",
     "voice:panel.sendError": "20a5267e3a",
+    "voice:panel.youSaid": "787cf8450f",
     "voice:examples.anywhere.needsYou": "abd4f9d1fa",
     "voice:examples.anywhere.pause": "9a8222d162",
     "voice:examples.anywhere.start": "48fbe6690b",
@@ -11246,7 +11271,10 @@
     "voice:reply.busy": "8583750fba",
     "voice:placeholder.dictated": "b59783a9cf",
     "voice:placeholder.known": "a0b4f3bd5b",
-    "voice:settings.voiceN": "40483f2614"
+    "voice:settings.voiceN": "40483f2614",
+    "voice:settingValue.on": "1300117561",
+    "voice:settingValue.off": "ca7981b46e",
+    "voice:speech.savedDetail": "146cb12d30"
   },
   "zh-Hans": {
     "about:title": "92b3c6182c",
@@ -12759,6 +12787,7 @@
     "voice:panel.no": "1ea442a134",
     "voice:panel.examples": "dc087b7ecd",
     "voice:panel.sendError": "20a5267e3a",
+    "voice:panel.youSaid": "787cf8450f",
     "voice:examples.anywhere.needsYou": "abd4f9d1fa",
     "voice:examples.anywhere.pause": "9a8222d162",
     "voice:examples.anywhere.start": "48fbe6690b",
@@ -12853,7 +12882,10 @@
     "voice:reply.busy": "8583750fba",
     "voice:placeholder.dictated": "b59783a9cf",
     "voice:placeholder.known": "a0b4f3bd5b",
-    "voice:settings.voiceN": "40483f2614"
+    "voice:settings.voiceN": "40483f2614",
+    "voice:settingValue.on": "1300117561",
+    "voice:settingValue.off": "ca7981b46e",
+    "voice:speech.savedDetail": "146cb12d30"
   },
   "ja": {
     "about:title": "92b3c6182c",
@@ -14366,6 +14398,7 @@
     "voice:panel.no": "1ea442a134",
     "voice:panel.examples": "dc087b7ecd",
     "voice:panel.sendError": "20a5267e3a",
+    "voice:panel.youSaid": "787cf8450f",
     "voice:examples.anywhere.needsYou": "abd4f9d1fa",
     "voice:examples.anywhere.pause": "9a8222d162",
     "voice:examples.anywhere.start": "48fbe6690b",
@@ -14460,7 +14493,10 @@
     "voice:reply.busy": "8583750fba",
     "voice:placeholder.dictated": "b59783a9cf",
     "voice:placeholder.known": "a0b4f3bd5b",
-    "voice:settings.voiceN": "40483f2614"
+    "voice:settings.voiceN": "40483f2614",
+    "voice:settingValue.on": "1300117561",
+    "voice:settingValue.off": "ca7981b46e",
+    "voice:speech.savedDetail": "146cb12d30"
   },
   "hi": {
     "about:title": "92b3c6182c",
@@ -15973,6 +16009,7 @@
     "voice:panel.no": "1ea442a134",
     "voice:panel.examples": "dc087b7ecd",
     "voice:panel.sendError": "20a5267e3a",
+    "voice:panel.youSaid": "787cf8450f",
     "voice:examples.anywhere.needsYou": "abd4f9d1fa",
     "voice:examples.anywhere.pause": "9a8222d162",
     "voice:examples.anywhere.start": "48fbe6690b",
@@ -16067,7 +16104,10 @@
     "voice:reply.busy": "8583750fba",
     "voice:placeholder.dictated": "b59783a9cf",
     "voice:placeholder.known": "a0b4f3bd5b",
-    "voice:settings.voiceN": "40483f2614"
+    "voice:settings.voiceN": "40483f2614",
+    "voice:settingValue.on": "1300117561",
+    "voice:settingValue.off": "ca7981b46e",
+    "voice:speech.savedDetail": "146cb12d30"
   },
   "bn": {
     "about:title": "92b3c6182c",
@@ -17580,6 +17620,7 @@
     "voice:panel.no": "1ea442a134",
     "voice:panel.examples": "dc087b7ecd",
     "voice:panel.sendError": "20a5267e3a",
+    "voice:panel.youSaid": "787cf8450f",
     "voice:examples.anywhere.needsYou": "abd4f9d1fa",
     "voice:examples.anywhere.pause": "9a8222d162",
     "voice:examples.anywhere.start": "48fbe6690b",
@@ -17674,7 +17715,10 @@
     "voice:reply.busy": "8583750fba",
     "voice:placeholder.dictated": "b59783a9cf",
     "voice:placeholder.known": "a0b4f3bd5b",
-    "voice:settings.voiceN": "40483f2614"
+    "voice:settings.voiceN": "40483f2614",
+    "voice:settingValue.on": "1300117561",
+    "voice:settingValue.off": "ca7981b46e",
+    "voice:speech.savedDetail": "146cb12d30"
   },
   "ur": {
     "about:title": "92b3c6182c",
@@ -19187,6 +19231,7 @@
     "voice:panel.no": "1ea442a134",
     "voice:panel.examples": "dc087b7ecd",
     "voice:panel.sendError": "20a5267e3a",
+    "voice:panel.youSaid": "787cf8450f",
     "voice:examples.anywhere.needsYou": "abd4f9d1fa",
     "voice:examples.anywhere.pause": "9a8222d162",
     "voice:examples.anywhere.start": "48fbe6690b",
@@ -19281,7 +19326,10 @@
     "voice:reply.busy": "8583750fba",
     "voice:placeholder.dictated": "b59783a9cf",
     "voice:placeholder.known": "a0b4f3bd5b",
-    "voice:settings.voiceN": "40483f2614"
+    "voice:settings.voiceN": "40483f2614",
+    "voice:settingValue.on": "1300117561",
+    "voice:settingValue.off": "ca7981b46e",
+    "voice:speech.savedDetail": "146cb12d30"
   },
   "id": {
     "about:title": "92b3c6182c",
@@ -20794,6 +20842,7 @@
     "voice:panel.no": "1ea442a134",
     "voice:panel.examples": "dc087b7ecd",
     "voice:panel.sendError": "20a5267e3a",
+    "voice:panel.youSaid": "787cf8450f",
     "voice:examples.anywhere.needsYou": "abd4f9d1fa",
     "voice:examples.anywhere.pause": "9a8222d162",
     "voice:examples.anywhere.start": "48fbe6690b",
@@ -20888,7 +20937,10 @@
     "voice:reply.busy": "8583750fba",
     "voice:placeholder.dictated": "b59783a9cf",
     "voice:placeholder.known": "a0b4f3bd5b",
-    "voice:settings.voiceN": "40483f2614"
+    "voice:settings.voiceN": "40483f2614",
+    "voice:settingValue.on": "1300117561",
+    "voice:settingValue.off": "ca7981b46e",
+    "voice:speech.savedDetail": "146cb12d30"
   },
   "arz": {
     "about:title": "92b3c6182c",
@@ -22401,6 +22453,7 @@
     "voice:panel.no": "1ea442a134",
     "voice:panel.examples": "dc087b7ecd",
     "voice:panel.sendError": "20a5267e3a",
+    "voice:panel.youSaid": "787cf8450f",
     "voice:examples.anywhere.needsYou": "abd4f9d1fa",
     "voice:examples.anywhere.pause": "9a8222d162",
     "voice:examples.anywhere.start": "48fbe6690b",
@@ -22495,7 +22548,10 @@
     "voice:reply.busy": "8583750fba",
     "voice:placeholder.dictated": "b59783a9cf",
     "voice:placeholder.known": "a0b4f3bd5b",
-    "voice:settings.voiceN": "40483f2614"
+    "voice:settings.voiceN": "40483f2614",
+    "voice:settingValue.on": "1300117561",
+    "voice:settingValue.off": "ca7981b46e",
+    "voice:speech.savedDetail": "146cb12d30"
   },
   "mr": {
     "about:title": "92b3c6182c",
@@ -24008,6 +24064,7 @@
     "voice:panel.no": "1ea442a134",
     "voice:panel.examples": "dc087b7ecd",
     "voice:panel.sendError": "20a5267e3a",
+    "voice:panel.youSaid": "787cf8450f",
     "voice:examples.anywhere.needsYou": "abd4f9d1fa",
     "voice:examples.anywhere.pause": "9a8222d162",
     "voice:examples.anywhere.start": "48fbe6690b",
@@ -24102,7 +24159,10 @@
     "voice:reply.busy": "8583750fba",
     "voice:placeholder.dictated": "b59783a9cf",
     "voice:placeholder.known": "a0b4f3bd5b",
-    "voice:settings.voiceN": "40483f2614"
+    "voice:settings.voiceN": "40483f2614",
+    "voice:settingValue.on": "1300117561",
+    "voice:settingValue.off": "ca7981b46e",
+    "voice:speech.savedDetail": "146cb12d30"
   },
   "vi": {
     "about:title": "92b3c6182c",
@@ -25615,6 +25675,7 @@
     "voice:panel.no": "1ea442a134",
     "voice:panel.examples": "dc087b7ecd",
     "voice:panel.sendError": "20a5267e3a",
+    "voice:panel.youSaid": "787cf8450f",
     "voice:examples.anywhere.needsYou": "abd4f9d1fa",
     "voice:examples.anywhere.pause": "9a8222d162",
     "voice:examples.anywhere.start": "48fbe6690b",
@@ -25709,7 +25770,10 @@
     "voice:reply.busy": "8583750fba",
     "voice:placeholder.dictated": "b59783a9cf",
     "voice:placeholder.known": "a0b4f3bd5b",
-    "voice:settings.voiceN": "40483f2614"
+    "voice:settings.voiceN": "40483f2614",
+    "voice:settingValue.on": "1300117561",
+    "voice:settingValue.off": "ca7981b46e",
+    "voice:speech.savedDetail": "146cb12d30"
   },
   "te": {
     "about:title": "92b3c6182c",
@@ -27222,6 +27286,7 @@
     "voice:panel.no": "1ea442a134",
     "voice:panel.examples": "dc087b7ecd",
     "voice:panel.sendError": "20a5267e3a",
+    "voice:panel.youSaid": "787cf8450f",
     "voice:examples.anywhere.needsYou": "abd4f9d1fa",
     "voice:examples.anywhere.pause": "9a8222d162",
     "voice:examples.anywhere.start": "48fbe6690b",
@@ -27316,6 +27381,9 @@
     "voice:reply.busy": "8583750fba",
     "voice:placeholder.dictated": "b59783a9cf",
     "voice:placeholder.known": "a0b4f3bd5b",
-    "voice:settings.voiceN": "40483f2614"
+    "voice:settings.voiceN": "40483f2614",
+    "voice:settingValue.on": "1300117561",
+    "voice:settingValue.off": "ca7981b46e",
+    "voice:speech.savedDetail": "146cb12d30"
   }
 }

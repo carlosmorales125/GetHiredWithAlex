@@ -46,7 +46,7 @@ const savedContextSchema = commandContextSchema.extend({
 type SavedContext = z.output<typeof savedContextSchema>;
 
 const State = new StateSchema({
-  inputKind: z.literal('typed'),
+  inputKind: z.enum(['typed', 'voice']),
   language: z.string(),
   applicationId: z.string().nullable().default(null),
   context: savedContextSchema,
@@ -168,9 +168,12 @@ export function commandMemory() {
   return {
     /** For the runner: keeps the request in memory and gives back what may be saved. */
     keepOut: (runId: string, input: unknown): unknown => {
-      const { text, known, context, ...rest } = input as z.output<
+      const { text, known, context, ...given } = input as z.output<
         typeof graphContracts.command.input
       >;
+      // What transcribed a spoken request isn't part of the run either.
+      const rest: Omit<typeof given, 'sttEngine'> & { sttEngine?: unknown } = { ...given };
+      delete rest.sttEngine;
       requests.set(runId, { text, known });
       const { pending } = context;
       const saved: SavedContext = {
@@ -219,7 +222,7 @@ export function commandMemory() {
  *               ▼                               ▼                             ▼         ▼
  *               └─────────────────────────────────────────────────────► compose_reply ─► END
  *
- * One typed request becomes at most one command. The request is in the worker's memory only;
+ * One typed or spoken request becomes at most one command. The request is in the worker's memory only;
  * the state keeps the redacted text. Replies are composed by code, never by the model.
  * `execute_command` only asks main; main keeps the result per run id, so a resume after a crash
  * inside it asks again with the same run id and gets the first result, never a second action.

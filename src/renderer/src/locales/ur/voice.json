@@ -15,7 +15,8 @@
     "yes": "ہاں",
     "no": "نہیں",
     "examples": "کیا کیا کہا جا سکتا ہے؟",
-    "sendError": "Alex یہ درخواست نہیں لے سکی۔ دوبارہ کوشش کریں۔"
+    "sendError": "Alex یہ درخواست نہیں لے سکی۔ دوبارہ کوشش کریں۔",
+    "youSaid": "آپ نے کہا"
   },
   "examples": {
     "anywhere": {
@@ -157,5 +158,12 @@
   },
   "settings": {
     "voiceN": "آواز {n, number}"
+  },
+  "settingValue": {
+    "on": "آن",
+    "off": "آف"
+  },
+  "speech": {
+    "savedDetail": "ایک محفوظ تفصیل"
   }
 }

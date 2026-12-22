@@ -15,7 +15,8 @@
     "yes": "نعم",
     "no": "لا",
     "examples": "ماذا يمكنني أن أقول؟",
-    "sendError": "تعذّر على Alex استلام هذا الطلب. حاول مرة أخرى."
+    "sendError": "تعذّر على Alex استلام هذا الطلب. حاول مرة أخرى.",
+    "youSaid": "قلتَ"
   },
   "examples": {
     "anywhere": {
@@ -157,5 +158,12 @@
   },
   "settings": {
     "voiceN": "الصوت {n, number}"
+  },
+  "settingValue": {
+    "on": "تشغيل",
+    "off": "إيقاف"
+  },
+  "speech": {
+    "savedDetail": "معلومة محفوظة"
   }
 }

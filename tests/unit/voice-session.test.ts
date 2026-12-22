@@ -1,0 +1,317 @@
+import { describe, expect, it, vi } from 'vitest';
+import type { Reply } from '@shared/replies';
+import { DEFAULT_SETTINGS, type Settings } from '@shared/settings';
+import type { VoiceModelId } from '@shared/voice-models';
+import { VoiceModeService } from '../../src/main/voice/voice-mode';
+import {
+  isStopWord,
+  VoiceSession,
+  type VoiceSessionOptions,
+} from '../../src/main/voice/voice-session';
+import { CommandExecutor } from '../../src/main/services/command-executor';
+
+const flush = () => new Promise((resolve) => setTimeout(resolve, 0));
+
+function setUp(
+  options: {
+    settings?: Partial<Settings>;
+    screenReader?: boolean;
+    start?: { ready: boolean; missing: VoiceModelId[] };
+    speak?: unknown;
+    installed?: VoiceModelId[];
+  } = {},
+) {
+  const voice = new VoiceModeService();
+  const calls: [string, unknown][] = [];
+  const sent: [string, unknown][] = [];
+  let replyListener: (reply: Reply | null) => void = () => {};
+  const sendVoice = vi.fn((text: string) =>
+    Promise.resolve({ runId: 'run-1', heard: text.replace('555 0101', '{{dictated.1}}') }),
+  );
+  const settings: Settings = { ...DEFAULT_SETTINGS, ...options.settings };
+  const installed = new Set<VoiceModelId>(options.installed ?? ['tts-piper-en']);
+  const models = {
+    ensure: vi.fn(() => Promise.resolve()),
+    markUsed: vi.fn(),
+    pathFor: vi.fn((id: VoiceModelId) => (installed.has(id) ? `/models/${id}` : null)),
+  };
+  const timers: (() => void)[] = [];
+  const call = vi.fn((method: string, input: unknown) => {
+    calls.push([method, input]);
+    if (method === 'voice:start') {
+      return Promise.resolve(options.start ?? { ready: true, missing: [] });
+    }
+    if (method === 'voice:speak') {
+      return Promise.resolve(
+        options.speak ?? { samples: new Float32Array(2_205), sampleRate: 22_050, costUsd: null },
+      );
+    }
+    return Promise.resolve(undefined);
+  });
+  const sessionOptions: VoiceSessionOptions = {
+    voice,
+    call: call as unknown as VoiceSessionOptions['call'],
+    commands: {
+      sendVoice,
+      onVoiceReply: (listener) => {
+        replyListener = listener;
+        return () => {};
+      },
+    },
+    models,
+    modelsDir: '/models',
+    bundledDir: '/bundled',
+    settings: () => settings,
+    language: () => 'en',
+    screenReader: () => options.screenReader ?? false,
+    words: (reply) =>
+      reply.key === 'reply.phone' ? 'Your phone is {{phone.primary}}.' : `Said ${reply.key}.`,
+    savedDetail: () => 'a saved detail',
+    send: (event, payload) => sent.push([event, payload]),
+    setTimer: (_ms, run) => {
+      timers.push(run);
+      return () => {};
+    },
+  };
+  const session = new VoiceSession(sessionOptions);
+  session.start();
+  const reply = async (key: string | null) => {
+    replyListener(key === null ? null : { key, params: {} });
+    await flush();
+  };
+  const transcript = async (text: string, duringSpeech = false) => {
+    session.hear({
+      type: 'voice:transcript',
+      payload: { text, engine: 'local', costUsd: null, ...(duringSpeech ? { duringSpeech } : {}) },
+    });
+    await flush();
+  };
+  const turnOn = async () => {
+    voice.set(true, 'user');
+    await flush();
+  };
+  const named = (method: string) => calls.filter(([name]) => name === method);
+  const events = (event: string) => sent.filter(([name]) => name === event).map(([, p]) => p);
+  return {
+    voice,
+    session,
+    calls,
+    sent,
+    named,
+    events,
+    sendVoice,
+    models,
+    settings,
+    timers,
+    reply,
+    transcript,
+    turnOn,
+  };
+}
+
+describe('VoiceSession', () => {
+  it('starts the worker listening when Voice mode turns on, with the folders it needs', async () => {
+    const { turnOn, named, models, session } = setUp();
+    await turnOn();
+    expect(named('voice:start')).toEqual([
+      [
+        'voice:start',
+        {
+          language: 'en',
+          stt: { engine: 'local' },
+          requireName: false,
+          modelsDir: '/models',
+          bundledDir: '/bundled',
+        },
+      ],
+    ]);
+    expect(models.markUsed).toHaveBeenCalledWith('vad-silero');
+    expect(models.markUsed).toHaveBeenCalledWith('stt-moonshine-en');
+    expect(session.current()).toEqual({
+      phase: 'listening',
+      cloud: false,
+      missing: [],
+      heard: null,
+    });
+  });
+
+  it('says what is missing, downloads it, and listens once it is there', async () => {
+    const { turnOn, session, models, named } = setUp({
+      start: { ready: false, missing: ['stt-whisper-small'] },
+    });
+    await turnOn();
+    expect(session.current()).toMatchObject({ phase: 'preparing', missing: ['stt-whisper-small'] });
+    expect(models.ensure).toHaveBeenCalledWith(['stt-whisper-small'], { reason: 'background' });
+    const before = named('voice:start').length;
+    session.modelsChanged();
+    // Still missing: nothing is tried again.
+    expect(named('voice:start')).toHaveLength(before);
+  });
+
+  it('starts no request for a transcript that comes after Voice mode went off', async () => {
+    const { turnOn, voice, transcript, sendVoice, named, session } = setUp();
+    await turnOn();
+    voice.turnOff('user');
+    await transcript('pause the queue');
+    expect(sendVoice).not.toHaveBeenCalled();
+    expect(named('voice:stop')).toHaveLength(1);
+    expect(session.current().phase).toBe('off');
+  });
+
+  it('sends a transcript as a spoken request and shows what was heard, redacted', async () => {
+    const { turnOn, transcript, sendVoice, session } = setUp();
+    await turnOn();
+    await transcript('my phone is 555 0101');
+    expect(sendVoice).toHaveBeenCalledWith('my phone is 555 0101', 'local', null);
+    expect(session.current()).toMatchObject({
+      phase: 'thinking',
+      heard: 'my phone is {{dictated.1}}',
+    });
+  });
+
+  it('speaks a reply with the voice on this computer, muted for requests meanwhile', async () => {
+    const { turnOn, transcript, reply, named, events, session, calls } = setUp();
+    await turnOn();
+    await transcript('pause the queue');
+    await reply('reply.queue.paused');
+    expect(named('voice:mute')).toEqual([['voice:mute', { muted: true }]]);
+    expect(named('voice:heard')).toEqual([['voice:heard', { text: 'Said reply.queue.paused.' }]]);
+    const [[, speak]] = named('voice:speak') as [[string, Record<string, unknown>]];
+    expect(speak).toMatchObject({
+      text: 'Said reply.queue.paused.',
+      language: 'en',
+      plan: { engine: 'local', model: 'tts-piper-en', speaker: 0 },
+      rate: 1,
+    });
+    const [play] = events('voice:play') as { id: string; sampleRate: number }[];
+    expect(play).toMatchObject({ id: speak.id, sampleRate: 22_050 });
+    expect(session.current().phase).toBe('speaking');
+    // The window says it ended: requests are heard again.
+    session.played(play!.id);
+    await flush();
+    expect(calls.at(-1)).toEqual(['voice:mute', { muted: false }]);
+    expect(session.current().phase).toBe('listening');
+  });
+
+  it('speaks no reply when replies follow a running screen reader', async () => {
+    const { turnOn, reply, named } = setUp({ screenReader: true });
+    await turnOn();
+    await reply('reply.queue.paused');
+    expect(named('voice:speak')).toEqual([]);
+  });
+
+  it('speaks with a screen reader when replies are on, and never when off', async () => {
+    const on = setUp({ screenReader: true, settings: { voice_replies: true } });
+    await on.turnOn();
+    await on.reply('reply.queue.paused');
+    expect(on.named('voice:speak')).toHaveLength(1);
+    const off = setUp({ settings: { voice_replies: false } });
+    await off.turnOn();
+    await off.reply('reply.queue.paused');
+    expect(off.named('voice:speak')).toEqual([]);
+  });
+
+  it('says "a saved detail" for a placeholder, never a value or the placeholder', async () => {
+    const { turnOn, reply, named } = setUp({ settings: { read_personal_details: false } });
+    await turnOn();
+    await reply('reply.phone');
+    const [[, speak]] = named('voice:speak') as [[string, { text: string }]];
+    expect(speak.text).toBe('Your phone is a saved detail.');
+  });
+
+  it('replaces placeholders even with personal details read aloud', async () => {
+    const { turnOn, reply, named } = setUp({ settings: { read_personal_details: true } });
+    await turnOn();
+    await reply('reply.phone');
+    const [[, speak]] = named('voice:speak') as [[string, { text: string }]];
+    expect(speak.text).not.toContain('{{');
+  });
+
+  it("gives the system's voice only the cut text the worker returns", async () => {
+    const cut = 'Short.';
+    const { turnOn, reply, events } = setUp({
+      settings: { tts_engine: 'system' },
+      speak: { engine: 'system', text: cut },
+    });
+    await turnOn();
+    await reply('reply.queue.paused');
+    expect(events('voice:speakSystem')).toMatchObject([{ text: cut, lang: 'en', rate: 1 }]);
+  });
+
+  it('while speaking, a short "stop" stops Alex and starts no request', async () => {
+    const { turnOn, reply, transcript, named, events, sendVoice, session } = setUp();
+    await turnOn();
+    await reply('reply.queue.paused');
+    const [[, speak]] = named('voice:speak') as [[string, { id: string }]];
+    await transcript('Pause the queue', true);
+    expect(sendVoice).not.toHaveBeenCalled();
+    expect(session.current().phase).toBe('speaking');
+    await transcript('Stop.', true);
+    expect(sendVoice).not.toHaveBeenCalled();
+    expect(named('voice:speakCancel')).toEqual([['voice:speakCancel', { id: speak.id }]]);
+    expect(events('voice:stopSpeaking')).toEqual([{ id: speak.id }]);
+    expect(session.current().phase).toBe('listening');
+  });
+
+  it('drops a request heard while Alex speaks that was not marked as said during speech', async () => {
+    const { turnOn, reply, transcript, sendVoice } = setUp();
+    await turnOn();
+    await reply('reply.queue.paused');
+    await transcript('pause the queue');
+    expect(sendVoice).not.toHaveBeenCalled();
+  });
+
+  it('stops speaking when Voice mode goes off, and cancels the request for speech', async () => {
+    const { turnOn, reply, voice, named, events, session } = setUp();
+    await turnOn();
+    await reply('reply.queue.paused');
+    voice.turnOff('user');
+    await flush();
+    expect(named('voice:speakCancel')).toHaveLength(1);
+    expect(events('voice:stopSpeaking')).toHaveLength(1);
+    expect(session.current().phase).toBe('off');
+  });
+
+  it('goes back to listening when Alex ignored what was said, saying nothing', async () => {
+    const { turnOn, transcript, reply, named, session } = setUp();
+    await turnOn();
+    await transcript('and then she said');
+    await reply(null);
+    expect(named('voice:speak')).toEqual([]);
+    expect(session.current().phase).toBe('listening');
+  });
+
+  it('listens again after a while if the window never says the reply ended', async () => {
+    const { turnOn, reply, timers, session } = setUp();
+    await turnOn();
+    await reply('reply.queue.paused');
+    expect(session.current().phase).toBe('speaking');
+    timers.at(-1)!();
+    expect(session.current().phase).toBe('listening');
+  });
+
+  it('turns Voice mode off with reason user for stop_listening', async () => {
+    const { turnOn, voice, session } = setUp();
+    await turnOn();
+    const executor = new CommandExecutor({ voice } as never);
+    await executor.execute(
+      'run-1',
+      { name: 'stop_listening', args: {} },
+      {
+        context: {} as never,
+        held: {},
+      },
+    );
+    expect(voice.get()).toMatchObject({ on: false, offReason: 'user' });
+    expect(session.current().phase).toBe('off');
+  });
+
+  it('knows the words that stop Alex', () => {
+    for (const word of ['stop', 'Stop.', 'Alex, stop!', 'cancel', 'never mind']) {
+      expect(isStopWord(word)).toBe(true);
+    }
+    for (const word of ['pause the queue', 'stop listening', 'stopwatch']) {
+      expect(isStopWord(word)).toBe(false);
+    }
+  });
+});

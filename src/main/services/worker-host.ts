@@ -4,6 +4,7 @@ import { harnessEvents, type HarnessEvent } from '@shared/harness';
 import {
   hostEvents,
   hostMethods,
+  voiceEvents,
   workerEvents,
   workerMethods,
   type Secrets,
@@ -38,6 +39,11 @@ type Peer = RpcPeer<
 >;
 type WorkerCall = Peer['call'];
 
+/** What the worker's VoiceService tells main: transcripts, speech starting and ending, failures. */
+export type VoiceWorkerEvent = {
+  [K in keyof typeof voiceEvents]: { type: K; payload: z.infer<(typeof voiceEvents)[K]> };
+}[keyof typeof voiceEvents];
+
 const SHUTDOWN_TIMEOUT_MS = 2_000;
 
 /** Starts the harness worker, watches it, and restarts it when it crashes or hangs. */
@@ -49,6 +55,7 @@ export class WorkerHost {
   private crashesInARow = 0;
   private readonly timers = new Set<ReturnType<typeof setTimeout>>();
   private readonly harnessListeners = new Set<(event: HarnessEvent) => void>();
+  private readonly voiceListeners = new Set<(event: VoiceWorkerEvent) => void>();
   private readonly listeners = new Set<(status: WorkerStatus) => void>();
   private readonly options: Required<Options>;
 
@@ -68,6 +75,10 @@ export class WorkerHost {
 
   onHarnessEvent(listener: (event: HarnessEvent) => void): void {
     this.harnessListeners.add(listener);
+  }
+
+  onVoiceEvent(listener: (event: VoiceWorkerEvent) => void): void {
+    this.voiceListeners.add(listener);
   }
 
   start(): void {
@@ -150,6 +161,13 @@ export class WorkerHost {
     for (const type of Object.keys(harnessEvents) as HarnessEvent['type'][]) {
       peer.on(type, (payload) => {
         for (const listener of this.harnessListeners) listener({ type, payload } as HarnessEvent);
+      });
+    }
+    for (const type of Object.keys(voiceEvents) as VoiceWorkerEvent['type'][]) {
+      peer.on(type, (payload) => {
+        for (const listener of this.voiceListeners) {
+          listener({ type, payload } as VoiceWorkerEvent);
+        }
       });
     }
     this.checkHealth(child, peer);

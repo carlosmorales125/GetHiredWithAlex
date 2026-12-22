@@ -37,6 +37,8 @@ export const commandEntrySchema = z.strictObject({
   runId: z.uuid(),
   applicationId: z.uuid().nullable(),
   text: z.string().max(4_000),
+  /** Typed in the panel, or said aloud. */
+  inputKind: z.enum(['typed', 'voice']),
   /** `confirm`: Alex read the command back and waits for a yes or a no. */
   status: z.enum(['running', 'confirm', 'done']),
   readBack: replySchema.nullable(),
@@ -65,6 +67,23 @@ export const voiceModelStatusSchema = z.strictObject({
 });
 export type VoiceModelStatus = z.infer<typeof voiceModelStatusSchema>;
 const voiceModelListSchema = z.array(voiceModelStatusSchema);
+
+/**
+ * Where Voice mode is, for the listening bar. `heard` is the last request as the panel shows it:
+ * values from Your details and what was dictated are placeholders. `cloud`: what is said, or
+ * Alex's replies, go to OpenRouter.
+ */
+export const voiceStatusSchema = z.strictObject({
+  phase: z.enum(['off', 'preparing', 'listening', 'hearing', 'thinking', 'speaking']),
+  cloud: z.boolean(),
+  /** The models still to download before Alex can listen. */
+  missing: z.array(voiceModelIdSchema),
+  heard: z.string().max(4_000).nullable(),
+});
+export type VoiceStatus = z.infer<typeof voiceStatusSchema>;
+
+/** One spoken reply, named so the renderer can say when it ended. */
+const speechIdSchema = z.uuid();
 
 /** Voice requests. Spread into `ipcContract`. */
 export const voiceIpc = {
@@ -111,6 +130,12 @@ export const voiceIpc = {
       z.strictObject({ ok: z.literal(false), problem: z.enum(['denied', 'restricted']) }),
     ]),
   },
+  /** Where Voice mode is now (`voice:status` tells of each change). */
+  'voice:getStatus': { input: z.void(), output: voiceStatusSchema },
+  /**
+   * Stops Alex speaking (the bar's Stop button, Escape). Only the main window. Voice mode stays on.
+   */
+  'voice:stopSpeaking': { input: z.void(), output: z.void() },
   /** What became of the microphone. `lost` turns Voice mode off (`mic_lost`). */
   'voice:micStatus': {
     input: z.strictObject({ status: micStatusSchema }),
@@ -126,6 +151,8 @@ export const voiceSends = {
       .instanceof(Float32Array)
       .refine((samples) => samples.length > 0 && samples.length <= MAX_FRAME_SAMPLES),
   }),
+  /** A reply finished playing (or was stopped): the microphone hears requests again. */
+  'voice:played': z.strictObject({ id: speechIdSchema }),
 };
 
 /** Voice messages from main. Spread into `ipcEvents`. */
@@ -135,4 +162,21 @@ export const voiceEvents = {
   'commands:changed': commandHistorySchema,
   /** The speech models' states, at most four times a second while one downloads. */
   'voiceModels:changed': voiceModelListSchema,
+  'voice:status': voiceStatusSchema,
+  /** A reply in Alex's voice, to play. Never saved or logged. */
+  'voice:play': z.strictObject({
+    id: speechIdSchema,
+    samples: z.instanceof(Float32Array),
+    sampleRate: z.int().positive().max(192_000),
+  }),
+  /** A reply for the system's voice: already cut to at most 1 000 characters. */
+  'voice:speakSystem': z.strictObject({
+    id: speechIdSchema,
+    text: z.string().max(2_000),
+    /** BCP 47, from `intlLocale`. */
+    lang: z.string().max(35),
+    rate: z.number().min(0.5).max(2),
+  }),
+  /** Stop playing this reply now. */
+  'voice:stopSpeaking': z.strictObject({ id: speechIdSchema }),
 };

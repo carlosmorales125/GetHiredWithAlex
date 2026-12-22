@@ -90,16 +90,33 @@ export type Spoken = z.infer<(typeof voiceMethods)['voice:speak']['output']>;
 
 export class Speaker {
   private readonly voices = new Map<VoiceModelId, Promise<Tts>>();
+  /** Requests still going, by id. */
+  private readonly going = new Map<string, AbortController>();
 
   constructor(private readonly options: { engines: TtsEngines; cloud: CloudTts | null }) {}
 
-  async speak(
-    request: SpeakRequest,
-    signal: AbortSignal = new AbortController().signal,
-  ): Promise<Spoken> {
+  async speak(request: SpeakRequest): Promise<Spoken> {
+    const abort = new AbortController();
+    this.going.get(request.id)?.abort();
+    this.going.set(request.id, abort);
+    try {
+      return await this.spoken(request, abort.signal);
+    } finally {
+      if (this.going.get(request.id) === abort) this.going.delete(request.id);
+    }
+  }
+
+  /** Stops a request still going: an OpenRouter request is aborted, and nothing else is tried. */
+  cancel(id: string): void {
+    this.going.get(id)?.abort();
+    this.going.delete(id);
+  }
+
+  private async spoken(request: SpeakRequest, signal: AbortSignal): Promise<Spoken> {
     const text = cutForSpeech(request.text, request.language);
+    const system = { engine: 'system', text } as const;
     const { plan } = request;
-    if (plan.engine === 'system' || plan.engine === 'text') return { engine: plan.engine } as const;
+    if (plan.engine === 'system' || plan.engine === 'text') return { engine: plan.engine, text };
     if (plan.engine === 'openrouter') {
       if (this.options.cloud) {
         try {
@@ -111,11 +128,12 @@ export class Speaker {
             signal,
           });
         } catch {
-          // Nothing more is sent: the reply is spoken here instead.
+          // Cancelled: nothing is spoken. Failed: nothing more is sent, it is spoken here instead.
+          if (signal.aborted) return { engine: 'text', text };
         }
       }
       const voice = DEFAULT_VOICE[request.language];
-      if (!voice) return { engine: 'system' } as const;
+      if (!voice) return system;
       return this.local(text, { ...request, plan: { engine: 'local', ...voice } });
     }
     return this.local(text, { ...request, plan });
@@ -125,14 +143,15 @@ export class Speaker {
     text: string,
     request: SpeakRequest & { plan: Extract<TtsPlan, { engine: 'local' }> },
   ): Promise<Spoken> {
+    const system = { engine: 'system', text } as const;
     try {
       const tts = await this.load(request.plan.model, request);
-      if (!tts) return { engine: 'system' };
+      if (!tts) return system;
       const { samples, sampleRate } = await tts.generate(text, request.plan.speaker, request.rate);
-      if (samples.length === 0) return { engine: 'system' };
+      if (samples.length === 0) return system;
       return { samples, sampleRate, costUsd: null };
     } catch {
-      return { engine: 'system' };
+      return system;
     }
   }
 

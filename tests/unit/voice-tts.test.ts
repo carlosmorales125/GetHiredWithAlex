@@ -119,6 +119,7 @@ function setUp(state: Partial<Record<VoiceModelId, ModelState>> = {}) {
   const speaker = new Speaker({ engines: { checkModel, createTts }, cloud });
   const speak = (input: Partial<Parameters<Speaker['speak']>[0]> = {}) =>
     speaker.speak({
+      id: 'speech-1',
       text: 'Voice mode is on.',
       language: 'en',
       plan: { engine: 'local', model: 'tts-piper-en', speaker: 0 },
@@ -161,21 +162,58 @@ describe('Speaker', () => {
 
   it("hands over to the system's voice when the voice isn't there", async () => {
     const { speak, generate } = setUp({ 'tts-piper-en': 'missing' });
-    expect(await speak()).toEqual({ engine: 'system' });
+    expect(await speak()).toEqual({ engine: 'system', text: 'Voice mode is on.' });
     expect(generate).not.toHaveBeenCalled();
   });
 
   it("hands over to the system's voice when Piper fails", async () => {
     const { speak, generate } = setUp();
     generate.mockRejectedValueOnce(new Error('broken'));
-    expect(await speak()).toEqual({ engine: 'system' });
+    expect(await speak()).toEqual({ engine: 'system', text: 'Voice mode is on.' });
   });
 
   it('passes system and text plans back', async () => {
     const { speak, generate } = setUp();
-    expect(await speak({ plan: { engine: 'system' } })).toEqual({ engine: 'system' });
-    expect(await speak({ plan: { engine: 'text' } })).toEqual({ engine: 'text' });
+    expect(await speak({ plan: { engine: 'system' } })).toEqual({
+      engine: 'system',
+      text: 'Voice mode is on.',
+    });
+    expect(await speak({ plan: { engine: 'text' } })).toEqual({
+      engine: 'text',
+      text: 'Voice mode is on.',
+    });
     expect(generate).not.toHaveBeenCalled();
+  });
+
+  it("gives the system's voice only the text cut to 1 000 characters", async () => {
+    const { speak } = setUp();
+    const spoken = await speak({
+      plan: { engine: 'system' },
+      text: 'This is one sentence of a long reply. '.repeat(60),
+    });
+    expect('text' in spoken && spoken.text.length).toBeLessThanOrEqual(1_000);
+    expect('text' in spoken && spoken.text.endsWith('reply.')).toBe(true);
+  });
+
+  it('stops an OpenRouter request when cancelled, and speaks nothing else instead', async () => {
+    const { speaker, speak, cloud, generate } = setUp();
+    let signal: AbortSignal | undefined;
+    cloud.speak.mockImplementationOnce(
+      (input) =>
+        new Promise((_, fail) => {
+          signal = input.signal;
+          input.signal.addEventListener('abort', () => fail(new Error('aborted')));
+        }),
+    );
+    const plan = { engine: 'openrouter', model: 'x/tts', voice: null } as const;
+    const spoken = speak({ plan });
+    await vi.waitFor(() => expect(signal).toBeDefined());
+    speaker.cancel('speech-1');
+    expect(signal!.aborted).toBe(true);
+    expect(await spoken).toEqual({ engine: 'text', text: 'Voice mode is on.' });
+    expect(generate).not.toHaveBeenCalled();
+    // Cancelling what isn't going does nothing.
+    speaker.cancel('speech-2');
   });
 
   it('speaks with OpenRouter, and with Piper if that fails', async () => {

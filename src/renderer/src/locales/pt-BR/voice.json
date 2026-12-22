@@ -175,7 +175,10 @@
     "approved": "Aprovados. O Alex está salvando seu currículo e sua carta de apresentação como arquivos.",
     "working": "Mãos à obra. O novo texto aparece na revisão quando estiver pronto.",
     "onlyAtReview": "O Alex só pode fazer isso enquanto você revisa seus documentos.",
-    "exportFailed": "O Alex não conseguiu salvar os arquivos. Verifique se o disco não está cheio e tente de novo."
+    "exportFailed": "O Alex não conseguiu salvar os arquivos. Verifique se o disco não está cheio e tente de novo.",
+    "reading": "{text}",
+    "readingPart": "{text} Essa é a primeira parte. Peça uma seção ou um parágrafo para ouvir o resto.",
+    "nothingToRead": "Não há nada para ler aí."
   },
   "placeholder": {
     "dictated": "(o que você digitou)",
@@ -266,7 +269,7 @@
     "privacy": "Privacidade",
     "hideDetails": "Não ler dados pessoais em voz alta",
     "hideDetailsHint": "O Alex diz “um dado salvo” no lugar do seu e-mail, telefone ou endereço.",
-    "hideDetailsLater": "Por enquanto, o Alex ainda diz “um dado salvo”. A leitura dos dados em voz alta vem numa próxima versão.",
+    "hideDetailsLater": "Ao ler seus documentos em voz alta, o Alex também lê seu nome e seus dados de contato, exceto com uma voz da OpenRouter. As outras respostas continuam dizendo “um dado salvo”.",
     "models": "Modelos de voz baixados",
     "modelsIntro": "Os modelos de voz rodam neste computador. Os de idiomas que não são o inglês são baixados quando um idioma precisa deles.",
     "kind": {

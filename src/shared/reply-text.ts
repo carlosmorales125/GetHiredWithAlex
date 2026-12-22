@@ -113,6 +113,8 @@ export function replyText(
     if (changes.length === 0) return t('voice:reply.done');
     values.changes = new Intl.ListFormat(language, { type: 'conjunction' }).format(changes);
   }
+  // A document read aloud: as code wrote it from the saved document, set apart as one run of text.
+  if ('text' in given) values.text = isolate(text('text'));
   if ('companies' in given) {
     values.companies = new Intl.ListFormat(language, { type: 'conjunction' }).format(
       listOf(given.companies).map(isolate),

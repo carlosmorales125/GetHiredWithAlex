@@ -175,7 +175,10 @@
     "approved": "Approuvés. Alex enregistre votre CV et votre lettre de motivation en fichiers.",
     "working": "C’est en cours. Le nouveau texte s’affiche dans la relecture dès qu’il est prêt.",
     "onlyAtReview": "Alex ne peut faire cela que pendant que vous relisez vos documents.",
-    "exportFailed": "Alex n’a pas pu enregistrer les fichiers. Vérifiez que votre disque n’est pas plein, puis réessayez."
+    "exportFailed": "Alex n’a pas pu enregistrer les fichiers. Vérifiez que votre disque n’est pas plein, puis réessayez.",
+    "reading": "{text}",
+    "readingPart": "{text} C’est la première partie. Demandez une section ou un paragraphe pour entendre la suite.",
+    "nothingToRead": "Il n’y a rien à lire ici."
   },
   "placeholder": {
     "dictated": "(ce que vous avez saisi)",
@@ -266,7 +269,7 @@
     "privacy": "Confidentialité",
     "hideDetails": "Ne pas lire à voix haute les informations personnelles",
     "hideDetailsHint": "Alex dit « une information enregistrée » au lieu de votre e-mail, de votre téléphone ou de votre adresse.",
-    "hideDetailsLater": "Pour l'instant, Alex dit toujours « une information enregistrée ». La lecture de ces informations arrivera dans une prochaine version.",
+    "hideDetailsLater": "Quand Alex lit vos documents à voix haute, votre nom et vos coordonnées sont lus aussi, sauf avec une voix OpenRouter. Les autres réponses disent toujours « une information enregistrée ».",
     "models": "Modèles vocaux téléchargés",
     "modelsIntro": "Les modèles vocaux fonctionnent sur cet ordinateur. Ceux des langues autres que l'anglais se téléchargent quand une langue en a besoin.",
     "kind": {

@@ -431,10 +431,10 @@ export class VoiceSession {
   }
 
   /**
-   * The reply in words. Replies never hold a value from Your details, only placeholders, and every
-   * placeholder becomes "a saved detail", whatever the voice: nothing personal is ever spoken, and
-   * nothing personal ever goes to OpenRouter's voice (rule 4g). `read_personal_details` has no
-   * effect yet.
+   * The reply in words. Every placeholder becomes "a saved detail", whatever the voice. A document
+   * read aloud (`reply.reading`) comes as text, cut at a sentence end: it holds the person's name
+   * and contact details only when `read_personal_details` allows it, and never while an OpenRouter
+   * voice speaks (`readableText`), so nothing personal goes to OpenRouter's voice (rule 4g).
    */
   private spoken(reply: Reply): string {
     return this.options

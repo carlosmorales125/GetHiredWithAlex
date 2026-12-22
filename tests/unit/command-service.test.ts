@@ -639,6 +639,40 @@ describe('the command service', () => {
     });
   });
 
+  describe('a document read aloud', () => {
+    const READ = { name: 'read_aloud', args: { document: 'letter' } } as const;
+    const reading = { key: 'reply.reading', params: { text: 'Dear team, I would like to join.' } };
+
+    it('keeps the text in main, shows it, and offers it to the voice for a typed request too', async () => {
+      const spoken: unknown[] = [];
+      service.onVoiceReply((said) => spoken.push(said));
+      execute.mockResolvedValueOnce({ result: 'done', shown: reading });
+      const { runId } = await service.send('read the letter');
+      const toWorker = await service.execute(runId, READ, {});
+      // The worker gets only the outcome, never the text.
+      expect(toWorker).toEqual({ result: 'done' });
+      hear('harness:done', {
+        runId,
+        result: { reply: { key: 'reply.done', params: {} }, result: 'done', command: READ },
+      });
+      expect(service.history()[0]).toMatchObject({
+        status: 'done',
+        result: 'done',
+        reply: reading,
+      });
+      expect(spoken).toEqual([reading]);
+      // The log keeps the request and command only.
+      expect(JSON.stringify(logged)).not.toContain('join');
+    });
+
+    it('asked again after a crash, the worker still gets no text', async () => {
+      execute.mockResolvedValueOnce({ result: 'done', shown: reading });
+      const { runId } = await service.send('read the letter');
+      await service.execute(runId, READ, {});
+      expect(await service.execute(runId, READ, {})).toEqual({ result: 'done' });
+    });
+  });
+
   it('keeps the runs that are not over from a prune', async () => {
     const waiting = (await service.send('approve')).runId;
     hear('harness:interrupt', {

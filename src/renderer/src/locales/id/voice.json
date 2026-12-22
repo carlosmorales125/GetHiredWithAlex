@@ -175,7 +175,10 @@
     "approved": "Disetujui. Alex sedang menyimpan CV dan surat lamaran Anda sebagai file.",
     "working": "Sedang dikerjakan. Teks baru muncul di halaman tinjauan begitu siap.",
     "onlyAtReview": "Alex hanya bisa melakukannya saat Anda memeriksa dokumen.",
-    "exportFailed": "Alex tidak dapat menyimpan berkas. Pastikan disk Anda tidak penuh, lalu coba lagi."
+    "exportFailed": "Alex tidak dapat menyimpan berkas. Pastikan disk Anda tidak penuh, lalu coba lagi.",
+    "reading": "{text}",
+    "readingPart": "{text} Itu bagian pertama. Minta satu bagian atau paragraf untuk mendengar sisanya.",
+    "nothingToRead": "Tidak ada yang bisa dibacakan di sana."
   },
   "placeholder": {
     "dictated": "(yang Anda ketik)",
@@ -266,7 +269,7 @@
     "privacy": "Privasi",
     "hideDetails": "Jangan bacakan data pribadi",
     "hideDetailsHint": "Alex mengucapkan “data yang tersimpan” sebagai pengganti email, nomor telepon, atau alamat Anda.",
-    "hideDetailsLater": "Untuk saat ini, Alex tetap mengucapkan “data yang tersimpan”. Membacakan data akan hadir di versi berikutnya.",
+    "hideDetailsLater": "Saat membacakan dokumen Anda, Alex juga membacakan nama dan detail kontak Anda, kecuali dengan suara OpenRouter. Balasan lain tetap mengucapkan “data yang tersimpan”.",
     "models": "Model suara yang diunduh",
     "modelsIntro": "Model suara berjalan di komputer ini. Model untuk bahasa selain Inggris diunduh saat suatu bahasa membutuhkannya.",
     "kind": {

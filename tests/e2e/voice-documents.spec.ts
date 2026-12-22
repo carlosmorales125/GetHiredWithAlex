@@ -37,7 +37,7 @@ const EMPLOYER = 'Lantern Freight Systems';
 const SECOND = 'Moved 14 services from virtual machines to Kubernetes with no downtime.';
 
 /** A resume, a job from the mock site, and its documents to review. */
-async function reachReview(page: Page): Promise<string> {
+async function reachReview(page: Page, writtenLetter = letter): Promise<string> {
   await page.evaluate(() => window.api.settings.set({ use_local: true, use_openrouter: false }));
   await page.getByRole('navigation').getByRole('button', { name: 'Resumes' }).click();
   await page
@@ -48,7 +48,7 @@ async function reachReview(page: Page): Promise<string> {
   await page.getByLabel('Links to job postings').fill(`${site.url}/jobs/1`);
   await page.getByRole('button', { name: 'Add jobs' }).click();
   await expect(page.getByText('Ready', { exact: true })).toBeVisible();
-  otherAnswers = [fits, tailored, letter];
+  otherAnswers = [fits, tailored, writtenLetter];
   await page.getByRole('button', { name: 'Prepare documents Senior Engineer' }).click();
   await expect(page.getByRole('heading', { name: 'Check your documents' })).toBeVisible();
   return page.evaluate(async () => (await window.api.applications.list())[0]!.id);
@@ -188,4 +188,41 @@ test('"make the summary shorter" changes only the summary, through an edit run',
   // The edit model read the request in tags of its own, and no value from Your details.
   const edit = models.chats.find((chat) => JSON.stringify(chat.body).includes('<instruction>'));
   expect(JSON.stringify(edit?.body)).toContain('make the summary shorter');
+});
+
+test("reads the letter's second paragraph, shown as text with Voice mode off, and again", async ({
+  launch,
+}) => {
+  const { page } = await launch({
+    ALEX_OLLAMA_URL: models.url,
+    ALEX_PRIVATE_PAGES: '1',
+    ALEX_VOICE_UI: '1',
+  });
+  const second = 'At Lantern Freight Systems I moved 14 services to Kubernetes.';
+  await reachReview(
+    page,
+    JSON.stringify({
+      greeting: 'Dear Hiring Manager,',
+      paragraphs: ['I would like to bring my experience to your team.', second],
+      closing: 'Sincerely,',
+    }),
+  );
+
+  const panel = await openPanel(page);
+  commandAnswers.push(
+    JSON.stringify({
+      command: {
+        name: 'read_aloud',
+        args: { document: 'letter', section: 'paragraphs', item: 2 },
+      },
+      confidence: 0.9,
+    }),
+  );
+  await ask(panel, 'read me the second paragraph of my letter');
+  const reply = panel.getByText(second, { exact: false });
+  await expect(reply).toHaveCount(1);
+  // "Read it again" needs no model, and reads the same paragraph.
+  await ask(panel, 'read it again');
+  await expect(panel.getByText(second, { exact: false })).toHaveCount(2);
+  expect(models.chats.filter(isCommand)).toHaveLength(1);
 });

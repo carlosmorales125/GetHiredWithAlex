@@ -175,7 +175,10 @@
     "approved": "Approved. Alex is saving your resume and cover letter as files.",
     "working": "Working on it. The new text shows on the review when it's ready.",
     "onlyAtReview": "Alex can do that only while you check your documents.",
-    "exportFailed": "Alex couldn't save the files. Check that your disk isn't full, then try again."
+    "exportFailed": "Alex couldn't save the files. Check that your disk isn't full, then try again.",
+    "reading": "{text}",
+    "readingPart": "{text} That's the first part. Ask for one section or paragraph to hear the rest.",
+    "nothingToRead": "There's nothing there to read."
   },
   "placeholder": {
     "dictated": "(what you typed)",
@@ -266,7 +269,7 @@
     "privacy": "Privacy",
     "hideDetails": "Don't read personal details aloud",
     "hideDetailsHint": "Alex says “a saved detail” in place of your email, phone number or address.",
-    "hideDetailsLater": "For now, Alex still says “a saved detail”. Reading details aloud comes in a later version.",
+    "hideDetailsLater": "When reading your documents aloud, Alex reads your name and contact details too, except with an OpenRouter voice. Other replies still say “a saved detail”.",
     "models": "Downloaded voice models",
     "modelsIntro": "Speech models run on this computer. Models for languages other than English download when a language needs them.",
     "kind": {

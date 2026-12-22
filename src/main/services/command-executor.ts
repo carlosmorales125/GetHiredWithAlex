@@ -26,6 +26,8 @@ import {
   resolveDocument,
   type LastEditedDocument,
 } from '../harness/voice/resolve-document';
+import type { Contact } from '../templates/blocks';
+import { readableText } from '../voice/read-aloud';
 import type { DocumentEditService } from './document-edit-service';
 import type { EditRequest } from './edit-run-service';
 import type { AnswerDetails } from './interrupt-service';
@@ -92,6 +94,10 @@ export const EXECUTOR_REPLY_KEYS = [
   'reply.clarify.section',
   'reply.clarify.choice',
   'reply.clarify.noChoices',
+  // Reading aloud.
+  'reply.reading',
+  'reply.readingPart',
+  'reply.nothingToRead',
   // The command service's.
   'reply.busy',
   'reply.cancelled',
@@ -104,6 +110,41 @@ const ended = (
   key: ExecutorReplyKey,
   params: Reply['params'] = {},
 ): ExecResult => ({ result, reply: reply(key, params) });
+
+/**
+ * How main carried out a command. `shown` is the reply the panel shows (and Alex says) in place of
+ * the run's own, such as a document read aloud: it stays in main, so the text never reaches the
+ * worker or a checkpoint.
+ */
+export type Executed = ExecResult & { shown?: Reply };
+
+/** What was read last in an application, so "read it again" reads the same. */
+interface LastRead {
+  applicationId: string;
+  kind: DocumentKind;
+  section: DocumentPart | null;
+  item: number | undefined;
+}
+
+/** Room for what the reply says around a text cut short, within what one reply may speak. */
+const READ_MAX = 850;
+
+/** A section that names a whole document ("the letter", "my resume"). */
+const WHOLE_DOCUMENT: Record<string, DocumentKind> = {
+  letter: 'letter',
+  'cover letter': 'letter',
+  resume: 'resume',
+  cv: 'resume',
+};
+const documentNamed = (section: string): DocumentKind | null =>
+  WHOLE_DOCUMENT[
+    section
+      .normalize('NFKC')
+      .toLowerCase()
+      .replace(/[^\p{L}\p{N}]+/gu, ' ')
+      .trim()
+      .replace(/^(?:the|my) /, '')
+  ] ?? null;
 
 /** Statuses whose documents were approved, so their files can be written again. */
 const APPROVED: ReadonlySet<ApplicationStatus> = new Set([
@@ -192,6 +233,17 @@ export interface CommandExecutorOptions {
   };
   /** A text in the `voice` namespace, in the app's language: the wishes Alex writes with. */
   words: (key: string) => string;
+  /** What reading a document aloud needs to know. */
+  reading: {
+    /** Settings → Voice: read personal details aloud (off by default). */
+    readPersonalDetails: () => boolean;
+    /** Replies are spoken by an OpenRouter voice: no personal detail is read then. */
+    cloudVoice: () => boolean;
+    /** The resume's header as its files show it, from Your details. Stays in main. */
+    header: (applicationId: string) => Contact | null;
+    /** The language Alex speaks in. */
+    language: () => string;
+  };
 }
 
 /** What main knows of a run when it carries its command out. */
@@ -210,11 +262,12 @@ export interface ExecutionInput {
  * refused here too. Each run acts once; asking again (a resume after a crash) gets the first result.
  */
 export class CommandExecutor {
-  private readonly results = new Map<string, Promise<ExecResult>>();
+  private readonly results = new Map<string, Promise<Executed>>();
+  private readonly lastRead = new Map<string, LastRead>();
 
   constructor(private readonly options: CommandExecutorOptions) {}
 
-  execute(runId: string, command: Command, input: ExecutionInput): Promise<ExecResult> {
+  execute(runId: string, command: Command, input: ExecutionInput): Promise<Executed> {
     const kept = this.results.get(runId);
     if (kept) return kept;
     const result = this.act(runId, command, input).catch(
@@ -239,7 +292,7 @@ export class CommandExecutor {
     runId: string,
     command: Command,
     { context, held, request }: ExecutionInput,
-  ): Promise<ExecResult> {
+  ): Promise<Executed> {
     const { options } = this;
     switch (command.name) {
       case 'open_screen':
@@ -308,8 +361,9 @@ export class CommandExecutor {
       case 'change_length':
       case 'switch_letter_style':
         return this.atReview(command, context);
-      // Reading aloud (V3), the browser (V4) and saving what was said come later.
       case 'read_aloud':
+        return this.afterFlush(context, () => this.read(command, context));
+      // The browser (V4) and saving what was said come later.
       case 'fill_field':
       case 'change_answer':
       case 'skip_field':
@@ -331,7 +385,7 @@ export class CommandExecutor {
    * Runs once the review has saved what the person typed, so a change by request never lands on
    * documents that lack it (the review takes the new version in). Not at all if it couldn't save.
    */
-  private async afterFlush(context: CommandContext, act: () => ExecResult): Promise<ExecResult> {
+  private async afterFlush(context: CommandContext, act: () => Executed): Promise<Executed> {
     const { applicationId } = context;
     if (applicationId !== null && !(await this.options.documents.flush(applicationId))) {
       return ended('failed', 'reply.edit.busy');
@@ -482,6 +536,71 @@ export class CommandExecutor {
       commandRunId: runId,
     });
     return started ? ended('done', 'reply.working') : ended('failed', 'reply.edit.busy');
+  }
+
+  /**
+   * Reads a document, a part or one entry of it, as saved (the review saved its typing first). The
+   * text is shown in the panel, and spoken only while Voice mode and spoken replies are on (V-4).
+   */
+  private read(
+    command: Extract<Command, { name: 'read_aloud' }>,
+    context: CommandContext,
+  ): Executed {
+    const { applicationId } = context;
+    if (applicationId === null) return ended('clarified', 'reply.clarify.application');
+    const { documents, reading } = this.options;
+    let { document, section: named } = command.args;
+    let item = command.args.item;
+    // "The second paragraph of the letter" may come as the section "letter".
+    const whole = named === undefined ? null : documentNamed(named);
+    if (whole) {
+      document ??= whole;
+      named = undefined;
+    }
+    let kind: DocumentKind;
+    let section: DocumentPart | null;
+    const resume = this.latest(applicationId, 'resume');
+    const entry =
+      named !== undefined &&
+      partOf(named) === null &&
+      document !== 'letter' &&
+      resume?.kind === 'resume'
+        ? entryNamed(resume.content, named)
+        : null;
+    if (entry) {
+      kind = 'resume';
+      section = entry.section;
+      item = entry.item + 1;
+    } else {
+      const again = this.lastRead.get(applicationId) ?? null;
+      const resolved = resolveDocument({
+        command: { name: 'read_aloud', args: { document, section: named } },
+        context,
+        lastEdited: again ?? documents.lastEdited.get(applicationId),
+      });
+      if (!resolved.ok) return { result: 'clarified', reply: resolved.reply };
+      kind = resolved.kind;
+      section = resolved.section;
+      // "Read it again": the same entry or paragraph as last time.
+      const same = again?.kind === kind && again.section === section;
+      if (item === undefined && named === undefined && document === undefined && same) {
+        item = again.item;
+      }
+    }
+    const latest = this.latest(applicationId, kind);
+    if (!latest) return ended('failed', 'reply.notReady.documents');
+    const { text, cut } = readableText(latest.content, kind, section, item, {
+      readPersonalDetails: reading.readPersonalDetails(),
+      cloudVoice: reading.cloudVoice(),
+      header: kind === 'resume' ? reading.header(applicationId) : null,
+      known: this.options.known(),
+      language: reading.language(),
+      words: this.options.words,
+      max: READ_MAX,
+    });
+    if (!text) return ended('done', 'reply.nothingToRead');
+    this.lastRead.set(applicationId, { applicationId, kind, section, item });
+    return { result: 'done', shown: reply(cut ? 'reply.readingPart' : 'reply.reading', { text }) };
   }
 
   private showChanges(context: CommandContext): ExecResult {

@@ -175,7 +175,10 @@
     "approved": "Aprovados. O Alex está a guardar o currículo e a carta de apresentação como ficheiros.",
     "working": "A tratar disso. O novo texto aparece na revisão quando estiver pronto.",
     "onlyAtReview": "O Alex só pode fazer isso enquanto revê os seus documentos.",
-    "exportFailed": "Alex não conseguiu guardar os ficheiros. Verifique se o disco não está cheio e tente novamente."
+    "exportFailed": "Alex não conseguiu guardar os ficheiros. Verifique se o disco não está cheio e tente novamente.",
+    "reading": "{text}",
+    "readingPart": "{text} Esta é a primeira parte. Peça uma secção ou um parágrafo para ouvir o resto.",
+    "nothingToRead": "Não há nada para ler aí."
   },
   "placeholder": {
     "dictated": "(o que escreveu)",
@@ -266,7 +269,7 @@
     "privacy": "Privacidade",
     "hideDetails": "Não ler dados pessoais em voz alta",
     "hideDetailsHint": "O Alex diz «um dado guardado» em vez do seu e-mail, telefone ou morada.",
-    "hideDetailsLater": "Por agora, o Alex continua a dizer «um dado guardado». A leitura dos dados em voz alta chega numa versão futura.",
+    "hideDetailsLater": "Ao ler os seus documentos em voz alta, o Alex também lê o seu nome e os seus contactos, exceto com uma voz da OpenRouter. As outras respostas continuam a dizer «um dado guardado».",
     "models": "Modelos de voz transferidos",
     "modelsIntro": "Os modelos de voz funcionam neste computador. Os de idiomas que não o inglês são transferidos quando um idioma precisa deles.",
     "kind": {

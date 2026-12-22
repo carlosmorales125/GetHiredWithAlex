@@ -175,7 +175,10 @@
     "approved": "Đã duyệt. Alex đang lưu CV và thư xin việc của bạn thành tệp.",
     "working": "Đang thực hiện. Văn bản mới sẽ hiện trong phần xem lại khi sẵn sàng.",
     "onlyAtReview": "Alex chỉ làm được việc đó khi bạn đang xem lại tài liệu.",
-    "exportFailed": "Alex không lưu được các tệp. Hãy kiểm tra ổ đĩa chưa đầy, rồi thử lại."
+    "exportFailed": "Alex không lưu được các tệp. Hãy kiểm tra ổ đĩa chưa đầy, rồi thử lại.",
+    "reading": "{text}",
+    "readingPart": "{text} Đó là phần đầu. Hãy yêu cầu một mục hoặc một đoạn để nghe phần còn lại.",
+    "nothingToRead": "Ở đó không có gì để đọc."
   },
   "placeholder": {
     "dictated": "(nội dung bạn đã nhập)",
@@ -266,7 +269,7 @@
     "privacy": "Quyền riêng tư",
     "hideDetails": "Không đọc to thông tin cá nhân",
     "hideDetailsHint": "Alex nói “một thông tin đã lưu” thay cho email, số điện thoại hoặc địa chỉ của bạn.",
-    "hideDetailsLater": "Hiện tại, Alex vẫn nói “một thông tin đã lưu”. Tính năng đọc to thông tin sẽ có trong một phiên bản sau.",
+    "hideDetailsLater": "Khi đọc to tài liệu của bạn, Alex cũng đọc tên và thông tin liên hệ của bạn, trừ khi dùng giọng của OpenRouter. Các câu trả lời khác vẫn nói “một thông tin đã lưu”.",
     "models": "Mô hình giọng nói đã tải",
     "modelsIntro": "Mô hình giọng nói chạy trên máy tính này. Mô hình cho các ngôn ngữ khác tiếng Anh được tải khi một ngôn ngữ cần đến.",
     "kind": {

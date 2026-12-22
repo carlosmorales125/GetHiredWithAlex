@@ -169,6 +169,8 @@ function setup(more: Partial<CommandExecutorOptions> = {}) {
       Promise.resolve(true),
     ),
     startEdit: vi.fn<CommandExecutorOptions['documents']['startEdit']>(() => true),
+    readPersonalDetails: vi.fn(() => false),
+    cloudVoice: vi.fn(() => false),
   };
   const lastEdited = new LastEdited();
   const versions: DocumentVersion[] = [version('resume', RESUME), version('letter', LETTER)];
@@ -201,7 +203,19 @@ function setup(more: Partial<CommandExecutorOptions> = {}) {
       exportFiles: fakes.exportFiles,
       startEdit: fakes.startEdit,
     },
-    words: (key) => `[${key}]`,
+    words: (key) => (key === 'speech.savedDetail' ? 'a saved detail' : `[${key}]`),
+    reading: {
+      readPersonalDetails: fakes.readPersonalDetails,
+      cloudVoice: fakes.cloudVoice,
+      header: () => ({
+        name: 'Ana Silva',
+        email: 'ana@example.com',
+        phone: '+1 404 555 0199',
+        location: '',
+        links: [],
+      }),
+      language: () => 'en',
+    },
     ...more,
   };
   const executor = new CommandExecutor(options);
@@ -567,7 +581,6 @@ describe('the command executor', () => {
   it('runs nothing for commands that come later', async () => {
     const { run, fakes } = setup();
     for (const command of [
-      { name: 'read_aloud', args: {} },
       { name: 'where_is_submit', args: {} },
       { name: 'next_page', args: {} },
     ] as Command[]) {
@@ -1043,6 +1056,85 @@ describe('document commands', () => {
       'reply.noChanges',
     ]) {
       expect(keys).toContain(key);
+    }
+  });
+});
+
+describe('read_aloud', () => {
+  const read = (args: Extract<Command, { name: 'read_aloud' }>['args'] = {}): Command => ({
+    name: 'read_aloud',
+    args,
+  });
+  const reading = (text: string) => ({ key: 'reply.reading', params: { text } });
+
+  it("reads the letter's second paragraph after the review saved its typing, in main only", async () => {
+    const { run, fakes } = setup();
+    const done = await run(read({ document: 'letter', section: 'paragraphs', item: 2 }));
+    expect(fakes.flush).toHaveBeenCalledWith(APP);
+    // The text stays in main: the worker's result holds none of it.
+    expect(done).toEqual({ result: 'done', shown: reading('Two.') });
+    // "The second paragraph of my letter", as a model may put it.
+    expect((await run(read({ section: 'letter', item: 2 }))).shown).toEqual(reading('Two.'));
+  });
+
+  it('reads a part, an entry by its place or its name, or the focused document', async () => {
+    const { run } = setup();
+    expect((await run(read({ section: 'summary' }))).shown).toEqual(reading('Nurse.'));
+    const acme = 'Nurse, Acme Health, 2020. Led nights. Trained nurses. Cut wait times.';
+    expect((await run(read({ section: 'experience', item: 1 }))).shown).toEqual(reading(acme));
+    expect((await run(read({ section: 'Acme' }))).shown).toEqual(reading(acme));
+    const focused = await run(read(), contextOf({ document: 'letter', section: 'greeting' }));
+    expect(focused.shown).toEqual(reading('Hello,'));
+  });
+
+  it('asks which document, and reads the same again when asked to', async () => {
+    const { run } = setup();
+    expect((await run(read())).reply?.key).toBe('reply.clarify.document');
+    await run(read({ document: 'letter', section: 'paragraphs', item: 2 }));
+    expect((await run(read())).shown).toEqual(reading('Two.'));
+  });
+
+  it("leaves the header out unless the setting allows it, and always for OpenRouter's voice", async () => {
+    const { run, fakes } = setup();
+    const whole = async () => (await run(read({ document: 'resume' }))).shown?.params.text;
+    expect(await whole()).not.toContain('Ana Silva');
+    fakes.readPersonalDetails.mockReturnValue(true);
+    expect(await whole()).toMatch(/^Ana Silva\. ana@example\.com\. \+1 404 555 0199\. Nurse\./);
+    fakes.cloudVoice.mockReturnValue(true);
+    expect(await whole()).not.toMatch(/Ana Silva|ana@example|555/);
+  });
+
+  it('says when there is nothing to read, or no documents yet', async () => {
+    const { run, versions } = setup();
+    expect((await run(read({ section: 'awards' }))).reply?.key).toBe('reply.nothingToRead');
+    expect((await run(read({ section: 'paragraphs', item: 7 }))).reply?.key).toBe(
+      'reply.nothingToRead',
+    );
+    versions.length = 0;
+    expect((await run(read({ document: 'letter' }))).reply?.key).toBe('reply.notReady.documents');
+  });
+
+  it('reads the first part of a long text and says so', async () => {
+    const long = Array(60).fill('Trained forty new nurses on the night ward.').join(' ');
+    const { run, versions } = setup();
+    versions.push(version('letter', { ...LETTER, paragraphs: [long] }));
+    const done = await run(read({ document: 'letter', section: 'paragraphs', item: 1 }));
+    expect(done.shown?.key).toBe('reply.readingPart');
+    const text = String(done.shown?.params.text);
+    expect(text.length).toBeLessThan(long.length);
+    expect(text.endsWith('ward.')).toBe(true);
+  });
+
+  it('reads nothing when the review could not save in time', async () => {
+    const { run, fakes } = setup();
+    fakes.flush.mockResolvedValueOnce(false);
+    const done = await run(read({ document: 'letter' }));
+    expect(done).toEqual({ result: 'failed', reply: { key: 'reply.edit.busy', params: {} } });
+  });
+
+  it('lists every reply key reading gives', () => {
+    for (const key of ['reply.reading', 'reply.readingPart', 'reply.nothingToRead']) {
+      expect(EXECUTOR_REPLY_KEYS).toContain(key);
     }
   });
 });

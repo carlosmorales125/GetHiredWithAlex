@@ -243,11 +243,18 @@ export class CommandService {
       if (!run.confirmed || !isDeepStrictEqual(run.confirmed, checked.command)) return refused();
       run.confirmed = null;
     }
-    const result = this.options.executor.execute(runId, checked.command, {
-      context: run.context,
-      held,
-      request: run.entry.text,
-    });
+    const result = this.options.executor
+      .execute(runId, checked.command, {
+        context: run.context,
+        held,
+        request: run.entry.text,
+      })
+      .then(({ shown, ...done }): ExecResult => {
+        // What main shows in place of the run's reply (a document read aloud) stays in main: the
+        // worker, and its checkpoints, never get it.
+        if (shown) run.followUp = { reply: shown, documentVersionId: null };
+        return done;
+      });
     run.done = { command, result };
     return result;
   }
@@ -412,7 +419,9 @@ export class CommandService {
       }
     }
     this.update(runId, { status: 'done', readBack: null, reply: said, result });
-    if (spoken || run.answeredAloud) this.speak(said);
+    // A document read aloud is spoken for a typed request too, while Voice mode is on (the voice
+    // session says nothing while it is off, or with spoken replies off).
+    if (spoken || run.answeredAloud || READINGS.has(said.key)) this.speak(said);
   }
 
   private speak(said: Reply | null): void {
@@ -439,9 +448,12 @@ export class CommandService {
   }
 }
 
+/** Replies that read a document aloud. */
+const READINGS: ReadonlySet<string> = new Set(['reply.reading', 'reply.readingPart']);
+
 /** How work that ended later went, by its reply. */
 const resultOf = (said: Reply): CommandEntry['result'] =>
-  said.key === 'reply.edited' ? 'done' : 'failed';
+  said.key === 'reply.edited' || READINGS.has(said.key) ? 'done' : 'failed';
 
 /** Null when neither cost anything (or is known). */
 function addCosts(a: number | null, b: number | null): number | null {

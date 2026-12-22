@@ -156,6 +156,16 @@ describe('the command catalog', () => {
   });
 });
 
+describe('read_aloud', () => {
+  const read = (args: unknown) => commandSchema.safeParse({ name: 'read_aloud', args }).success;
+  it('counts an entry or paragraph from 1', () => {
+    expect(read({ document: 'letter', section: 'paragraphs', item: 2 })).toBe(true);
+    expect(read({ item: 0 })).toBe(false);
+    expect(read({ item: 1.5 })).toBe(false);
+    expect(read({ line: 1 })).toBe(false);
+  });
+});
+
 describe('set_setting', () => {
   const set = (args: unknown) => commandSchema.safeParse({ name: 'set_setting', args }).success;
 

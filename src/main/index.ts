@@ -697,6 +697,30 @@ async function start(environment: Environment): Promise<void> {
       startEdit: (edit) => editRuns?.request(edit) ?? false,
     },
     words: (key) => i18n.getFixedT(voiceLanguage(), 'voice')(key as never),
+    reading: {
+      readPersonalDetails: () => settings.get().read_personal_details,
+      // OpenRouter chosen in Settings → Voice: no personal detail is read, even while a voice on
+      // this computer stands in (no model chosen yet, or OpenRouter's voices not read yet).
+      cloudVoice: () => settings.get().tts_engine === 'openrouter',
+      // The header the files show, made on this computer as when they are written.
+      header: (id) => {
+        const application = applications.get(id);
+        if (!application) return null;
+        const details = jobs.get(application.jobId);
+        const basics = application.resumeId
+          ? (resumes.get(application.resumeId)?.resume?.basics ?? null)
+          : null;
+        const jobCountry = details?.job
+          ? jobCountryFor(
+              details.job,
+              details.url ?? null,
+              details.job.language || application.language,
+            )
+          : null;
+        return contactFor(personal.list(), basics, application.language, { jobCountry }).contact;
+      },
+      language: voiceLanguage,
+    },
   });
   commands = new CommandService({
     call: (method, input, options) => worker.call(method, input, options),

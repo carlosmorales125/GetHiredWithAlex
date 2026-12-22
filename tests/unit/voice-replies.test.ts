@@ -102,6 +102,14 @@ describe('replyText', () => {
     expect(say('reply.edited', { changes: '[{"part":"secret"}]' })).toBe('Done.');
   });
 
+  it('shows a document read aloud as it is, and says when only its start was read', () => {
+    expect(say('reply.reading', { text: 'Dear team, {I} like 100% of it.' })).toBe(
+      'Dear team, {I} like 100% of it.',
+    );
+    expect(say('reply.readingPart', { text: 'Dear team.' })).toMatch(/^Dear team\. \S/);
+    expect(say('reply.nothingToRead')).not.toBe(say('reply.failed'));
+  });
+
   it('names the Submit button in the refusal', () => {
     expect(say('reply.refuse.submit')).toContain('Submit button');
   });

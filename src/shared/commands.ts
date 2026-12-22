@@ -115,6 +115,8 @@ const catalog = {
     args: z.strictObject({
       document: documentSchema.optional(),
       section: sectionSchema.optional(),
+      /** An entry of the section, or a paragraph of the letter ("the second paragraph"). */
+      item: positionSchema.optional(),
     }),
   },
   undo: { area: 'documents', ready: true, args: none },

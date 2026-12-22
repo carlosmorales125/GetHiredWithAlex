@@ -190,15 +190,13 @@ export const STOP_WORDS: ReadonlySet<string> = new Set(
 );
 
 /**
- * A bare yes or "go on" in any language ("ok", "vale", "はい", "continue"), and not a "fill the
- * rest" of that language. Filling together, such words never hand the form to Alex: only asking
- * Alex to fill the rest does.
+ * Whether a request is a whole "fill the rest" phrase in one of the 18 languages ("fill the rest
+ * for me", "rellena el resto", "残りを入力して"). Filling together, only such a request hands the
+ * form to Alex: a yes, "go on", or anything else a model reads as going on never does (fail closed).
  */
-export function isBareGoAhead(text: string): boolean {
+export function isFillRest(text: string): boolean {
   return LANGUAGE_CODES.some((code) => {
-    const table = phrasesFor(code);
     const said = foldFor(text, code);
-    if (!said || table.FILL_REST.includes(said)) return false;
-    return table.YES.includes(said) || table.RESUME_FILL.includes(said);
+    return said !== '' && phrasesFor(code).FILL_REST.includes(said);
   });
 }

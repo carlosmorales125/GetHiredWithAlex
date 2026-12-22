@@ -4,7 +4,7 @@ import { guardCommand } from '../../src/main/harness/voice/guard-command';
 import {
   PHRASE_TABLES,
   foldFor,
-  isBareGoAhead,
+  isFillRest,
   phrasesFor,
 } from '../../src/main/harness/voice/phrases';
 import type { CommandContext } from '../../src/shared/command-context';
@@ -59,7 +59,7 @@ describe('a bare yes while filling together (V5)', () => {
     it(`never hands the form to Alex in ${code}`, () => {
       expect(goAhead.length).toBeGreaterThan(0);
       for (const phrase of goAhead) {
-        expect(isBareGoAhead(phrase)).toBe(true);
+        expect(isFillRest(phrase)).toBe(false);
         for (const checked of outcomes(phrase, code)) {
           // Never runs, and never waits for a yes that would switch the pace either.
           expect(checked.kind, `${code}: ${phrase}`).toBe('reply');
@@ -72,7 +72,7 @@ describe('a bare yes while filling together (V5)', () => {
 
     it(`goes on by itself only for "fill the rest" in ${code}`, () => {
       for (const phrase of PHRASE_TABLES[code].FILL_REST) {
-        expect(isBareGoAhead(phrase)).toBe(false);
+        expect(isFillRest(phrase)).toBe(true);
         const command = fastPath(phrase, code, together);
         expect(command, `${code}: ${phrase}`).toEqual({ name: 'resume_agent', args: {} });
         expect(guardCommand(command!, together, 1, phrase)).toEqual({ kind: 'run', command });
@@ -88,4 +88,43 @@ describe('a bare yes while filling together (V5)', () => {
       }
     });
   }
+
+  // Compound go-aheads, and whatever a model makes of them: never a "fill the rest" phrase.
+  const compound: [string, string][] = [
+    ['en', 'yes, continue'],
+    ['en', 'okay go on'],
+    ['en', 'sure, keep going please'],
+    ['en', 'yes do it'],
+    ['es', 'sí, sigue'],
+    ['es', 'vale, continúa'],
+    ['de', 'ja'],
+    ['de', 'ja, weiter'],
+    ['fr', 'oui, continue'],
+    ['pt-BR', 'sim, pode continuar'],
+    ['ru', 'да, продолжай'],
+    ['ja', 'はい、続けて'],
+    ['zh-Hans', '好的，继续'],
+    ['hi', 'हाँ, आगे बढ़ो'],
+    ['ar', 'نعم، تابع'],
+  ];
+  it.each(compound)('a go-ahead in %s ("%s") never hands the form to Alex', (code, phrase) => {
+    expect(isFillRest(phrase)).toBe(false);
+    for (const checked of outcomes(phrase, code)) {
+      expect(checked.kind, phrase).toBe('reply');
+    }
+    // A model that read it as going on by itself is not believed.
+    expect(guardCommand({ name: 'resume_agent', args: {} }, together, 1, phrase)).toEqual({
+      kind: 'reply',
+      reply: hint,
+      result: 'clarified',
+    });
+  });
+
+  it('hands the form to Alex only for a whole "fill the rest" phrase, any language', () => {
+    expect(isFillRest('Fill the rest for me, please.')).toBe(true);
+    expect(isFillRest('rellena el resto')).toBe(true);
+    expect(isFillRest('残りを入力して')).toBe(true);
+    expect(isFillRest('fill the rest and submit')).toBe(false);
+    expect(isFillRest('go ahead and do everything')).toBe(false);
+  });
 });

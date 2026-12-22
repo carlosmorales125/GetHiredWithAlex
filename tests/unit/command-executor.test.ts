@@ -1642,7 +1642,7 @@ describe('the form the browser agent fills', () => {
           request,
         },
       );
-    for (const request of ['ok', 'Yes.', 'continue', 'vale', 'はい', 'да']) {
+    for (const request of ['ok', 'Yes.', 'continue', 'yes, continue', 'vale', 'はい', 'ja', 'да']) {
       expect(await say(request)).toEqual({
         result: 'clarified',
         reply: { key: 'reply.directive.fillRestHint', params: {} },

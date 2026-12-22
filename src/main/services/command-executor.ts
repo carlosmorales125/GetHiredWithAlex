@@ -32,7 +32,7 @@ import type { ScreenName } from '@shared/screen-context';
 import { settingsPatchSchema, type Settings } from '@shared/settings';
 import { choose } from '../harness/voice/guard-command';
 import { resolveField } from '../harness/voice/resolve-field';
-import { isBareGoAhead } from '../harness/voice/phrases';
+import { isFillRest } from '../harness/voice/phrases';
 import {
   documentNamed,
   entryNamed,
@@ -1078,8 +1078,8 @@ export class CommandExecutor {
     if (pending?.kind !== 'paused' && pending?.kind !== 'await_directive') {
       return ended('clarified', 'reply.directive.notPaused');
     }
-    // Filling together, a bare yes or "go on" never hands the form to Alex: only "fill the rest".
-    if (pending.kind === 'await_directive' && isBareGoAhead(request)) {
+    // Filling together, only a "fill the rest" phrase hands the form to Alex (fail closed).
+    if (pending.kind === 'await_directive' && !isFillRest(request)) {
       return ended('clarified', 'reply.directive.fillRestHint');
     }
     const outcome = await this.options.interrupts.answer(id, pending.key, 'continue');

@@ -1,7 +1,18 @@
 import { describe, expect, it, vi } from 'vitest';
-import { VoiceModeService } from '../../src/main/voice/voice-mode';
+import { startsOn, VoiceModeService } from '../../src/main/voice/voice-mode';
 import { voiceEvents, voiceIpc } from '../../src/shared/voice-ipc';
 import { ipcContract, ipcEvents } from '../../src/shared/ipc-contract';
+
+describe('startsOn', () => {
+  it('turns Voice mode on at start only with the setting, the notice read and setup done', () => {
+    const on = { voice_start_on: true, voice_notice_seen: true };
+    expect(startsOn(on, true)).toBe(true);
+    // A new User Agreement waiting to be accepted (or setup not done): never listening first.
+    expect(startsOn(on, false)).toBe(false);
+    expect(startsOn({ ...on, voice_notice_seen: false }, true)).toBe(false);
+    expect(startsOn({ ...on, voice_start_on: false }, true)).toBe(false);
+  });
+});
 
 describe('VoiceModeService', () => {
   it('starts off', () => {

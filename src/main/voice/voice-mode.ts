@@ -4,6 +4,16 @@ import type { VoiceModeState, VoiceOffReason } from '@shared/voice-ipc';
 type Listener = (state: VoiceModeState) => void;
 
 /**
+ * Whether Alex turns Voice mode on as it starts: only with the user's own "Start Alex with Voice
+ * mode on", once the first-time notice was read, and only while the first setup is done and the
+ * current User Agreement accepted (`setUp`), so a new agreement is asked again before listening.
+ */
+export const startsOn = (
+  settings: { voice_start_on: boolean; voice_notice_seen: boolean },
+  setUp: boolean,
+): boolean => settings.voice_start_on && settings.voice_notice_seen && setUp;
+
+/**
  * Whether Voice mode is on. In memory only, so it is off at every start (rule V-6).
  * `set` is the only way on, and it takes only the user.
  */

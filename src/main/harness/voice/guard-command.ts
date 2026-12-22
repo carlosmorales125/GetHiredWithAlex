@@ -2,7 +2,7 @@ import { formCompanyOf, type CommandContext } from '@shared/command-context';
 import { AVAILABLE_COMMANDS, COMMAND_AREAS, type Command } from '@shared/commands';
 import type { InterruptChoice, InterruptOption } from '@shared/interrupts';
 import type { GuardResult, Reply } from '@shared/replies';
-import { isBareGoAhead } from './phrases';
+import { isFillRest } from './phrases';
 import { resolveField } from './resolve-field';
 
 /** Below this the model's own confidence isn't enough to act on. */
@@ -313,12 +313,12 @@ function guardBrowser(command: Command, context: CommandContext, request: string
   if (form.atReview && command.name !== 'scroll' && command.name !== 'where_is_submit') {
     return clarified(reply('reply.notReady.form'));
   }
-  // Filling together, a bare yes or "go on" never hands the form to Alex, whatever a model made
-  // of it: only "fill the rest" does. Main checks again with the form's own question.
+  // Filling together, only a "fill the rest" phrase hands the form to Alex, whatever a model made
+  // of anything else ("yes, continue"). Main checks again with the form's own question.
   if (
     command.name === 'resume_agent' &&
     context.pending?.kind === 'await_directive' &&
-    (request === undefined || isBareGoAhead(request))
+    (request === undefined || !isFillRest(request))
   ) {
     return clarified(reply('reply.directive.fillRestHint'));
   }

@@ -64,7 +64,7 @@ import { AttentionService } from './services/attention-service';
 import { InterruptService } from './services/interrupt-service';
 import { keepsRunningInTray, showsTray, trayIconFile, trayMenuTemplate } from './tray';
 import { QueueService } from './services/queue-service';
-import { VoiceModeService } from './voice/voice-mode';
+import { startsOn, VoiceModeService } from './voice/voice-mode';
 import { VoiceSession } from './voice/voice-session';
 import { replyText } from '@shared/reply-text';
 import { ScreenContextStore } from './voice/screen-context-store';
@@ -1242,9 +1242,10 @@ async function start(environment: Environment): Promise<void> {
   }
   await openWindow();
   // "Start Alex with Voice mode on" is the user's own setting, so it takes the user's path, as the
-  // button does (rule V-6); and only once the user read the first-time notice.
-  const { voice_start_on: startOn, voice_notice_seen: noticeSeen } = settings.get();
-  if (startOn && noticeSeen) voice.set(true, 'user');
+  // button does (rule V-6); and only once the user read the first-time notice and accepted the
+  // current User Agreement.
+  const current = settings.get();
+  if (startsOn(current, setUp(current))) voice.set(true, 'user');
   void updates.start();
 }
 

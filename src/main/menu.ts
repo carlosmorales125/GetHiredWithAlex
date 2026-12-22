@@ -29,6 +29,9 @@ export interface MenuContext {
 type Item = MenuItemConstructorOptions;
 const separator: Item = { type: 'separator' };
 
+/** "Paste as plain text" on every system: macOS's "Paste and Match Style" key. */
+export const PASTE_PLAIN_ACCELERATOR = 'Alt+Shift+CmdOrCtrl+V';
+
 /** The application menu. On macOS, copy and paste only work because this menu has them. */
 export function buildMenuTemplate(context: MenuContext): Item[] {
   const { t, settings, languages, development, updateSettings, openLink } = context;
@@ -75,7 +78,13 @@ export function buildMenuTemplate(context: MenuContext): Item[] {
         { role: 'cut', label: t('edit.cut') },
         { role: 'copy', label: t('edit.copy') },
         { role: 'paste', label: t('edit.paste') },
-        { role: 'pasteAndMatchStyle', label: t('edit.pastePlain') },
+        // macOS's own key everywhere: Electron's default off macOS (Shift+CmdOrCtrl+V) is the
+        // Voice mode shortcut.
+        {
+          role: 'pasteAndMatchStyle',
+          label: t('edit.pastePlain'),
+          accelerator: PASTE_PLAIN_ACCELERATOR,
+        },
         { role: 'delete', label: t('edit.delete') },
         { role: 'selectAll', label: t('edit.selectAll') },
       ],

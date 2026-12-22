@@ -2,7 +2,8 @@ import type { MenuItemConstructorOptions } from 'electron';
 import { describe, expect, it, vi } from 'vitest';
 import { DEFAULT_SETTINGS } from '@shared/settings';
 import { createMainI18n } from '../../src/main/i18n';
-import { buildMenuTemplate, type MenuContext } from '../../src/main/menu';
+import { buildMenuTemplate, PASTE_PLAIN_ACCELERATOR, type MenuContext } from '../../src/main/menu';
+import { isMenuAccelerator, normalizeAccelerator } from '../../src/main/voice/shortcuts';
 
 async function build(overrides: Partial<MenuContext> = {}) {
   const i18n = await createMainI18n('en');
@@ -75,6 +76,32 @@ describe('application menu', () => {
     ).find((entry) => entry.id === 'voice-mode')!;
     expect(global).toMatchObject({ checked: false, registerAccelerator: false });
   });
+
+  it.each(['darwin', 'win32', 'linux'] as const)(
+    'gives no other item the Voice mode shortcut on %s',
+    async (platform) => {
+      const voice = DEFAULT_SETTINGS.voice_shortcut;
+      const same = (accelerator: string) =>
+        normalizeAccelerator(accelerator, platform) === normalizeAccelerator(voice, platform);
+      const items = flatten(
+        await build({ platform, voice: { on: false, toggle: vi.fn(), setUp: true } }),
+      );
+      // Paste as plain text takes macOS's key everywhere, never Electron's Shift+CmdOrCtrl+V.
+      const plain = items.find((item) => item.role === 'pasteAndMatchStyle')!;
+      expect(plain.accelerator).toBe(PASTE_PLAIN_ACCELERATOR);
+      expect(same('Shift+CmdOrCtrl+V')).toBe(true);
+      for (const item of items) {
+        if (item.id === 'voice-mode' || typeof item.accelerator !== 'string') continue;
+        expect(same(item.accelerator), JSON.stringify(item)).toBe(false);
+      }
+      // Every accelerator the menu sets is one the Voice mode shortcut can't take.
+      for (const item of items) {
+        if (item.id === 'voice-mode' || typeof item.accelerator !== 'string') continue;
+        expect(isMenuAccelerator(item.accelerator, platform), item.accelerator).toBe(true);
+      }
+      expect(isMenuAccelerator(voice, platform)).toBe(false);
+    },
+  );
 
   it('offers reload and developer tools only in development', async () => {
     const roles = async (development: boolean) =>

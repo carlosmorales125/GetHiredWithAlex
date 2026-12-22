@@ -33,7 +33,13 @@ beforeEach(() => {
   ]) {
     writeFileSync(join(userData, name), 'x');
   }
-  for (const name of ['browser-profile', 'browsers', 'agent-output', 'Local Storage']) {
+  for (const name of [
+    'browser-profile',
+    'browsers',
+    'agent-output',
+    'Local Storage',
+    'voice-models',
+  ]) {
     mkdirSync(join(userData, name));
     writeFileSync(join(userData, name, 'inside'), 'x');
   }
@@ -47,7 +53,7 @@ afterEach(() => {
 
 it('does nothing unless a reset was asked for', () => {
   expect(applyReset({ userData, documents, now: () => 0 })).toBe(null);
-  expect(readdirSync(userData)).toHaveLength(12);
+  expect(readdirSync(userData)).toHaveLength(13);
 });
 
 it('deletes everything Alex keeps, and its documents only when asked', () => {

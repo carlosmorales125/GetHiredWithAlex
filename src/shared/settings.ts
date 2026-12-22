@@ -188,6 +188,8 @@ export const settingsSchema = z.strictObject({
   mic_device_id: z.string().max(500).nullable(),
   /** The user read the first-time notice about Voice mode. */
   voice_notice_seen: z.boolean(),
+  /** The user paused the downloads of voice models; none starts in the background then. */
+  voice_downloads_paused: z.boolean(),
 });
 
 export type Settings = z.infer<typeof settingsSchema>;
@@ -263,6 +265,7 @@ export const DEFAULT_SETTINGS: Settings = {
   read_personal_details: false,
   mic_device_id: null,
   voice_notice_seen: false,
+  voice_downloads_paused: false,
 };
 
 export function stepFontScale(current: number, direction: 1 | -1): number {

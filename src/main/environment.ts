@@ -68,6 +68,14 @@ export function readEnvironment() {
     queueBatch: app.isPackaged
       ? undefined
       : queueBatchSchema.optional().catch(undefined).parse(process.env.ALEX_QUEUE_BATCH),
+    /** Test builds download voice models from a server on this computer. */
+    voiceModelsUrl: testValue('ALEX_TEST_VOICE_MODELS_URL'),
+    /** Downloaded voice models, each in `<id>/`. "Delete all data" removes them with the rest. */
+    voiceModelsFolder: join(userData, 'voice-models'),
+    /** The voice models that ship inside the app (`pnpm voice:fetch` in development). */
+    bundledVoiceFolder: app.isPackaged
+      ? join(process.resourcesPath, 'voice')
+      : join(root, 'resources/voice'),
     rendererFolder: join(root, 'out/renderer'),
     /** The tray icon, Windows' badge dot and Linux's window icon (`pnpm icons`). */
     iconsFolder: app.isPackaged

@@ -2,6 +2,8 @@ import { z } from 'zod';
 import { commandResultSchema } from './commands';
 import { replySchema } from './replies';
 import { screenContextSchema } from './screen-context';
+import { LANGUAGE_CODES } from './languages';
+import { VOICE_MODELS, type VoiceModelId } from './voice-models';
 
 export const voiceOffReasonSchema = z.enum(['user', 'idle', 'sleep', 'lock', 'mic_lost', 'quit']);
 export type VoiceOffReason = z.infer<typeof voiceOffReasonSchema>;
@@ -38,6 +40,24 @@ export const commandEntrySchema = z.strictObject({
 export type CommandEntry = z.infer<typeof commandEntrySchema>;
 const commandHistorySchema = z.array(commandEntrySchema).max(MAX_COMMAND_HISTORY);
 
+const MODEL_IDS = VOICE_MODELS.map((model) => model.id) as [VoiceModelId, ...VoiceModelId[]];
+export const voiceModelIdSchema = z.enum(MODEL_IDS);
+
+/** A speech model as Settings shows it. Bundled models ship inside the app. */
+export const voiceModelStatusSchema = z.strictObject({
+  id: voiceModelIdSchema,
+  languages: z.array(z.enum(LANGUAGE_CODES)),
+  /** The model's whole size. */
+  bytes: z.number().int().min(0),
+  state: z.enum(['bundled', 'ready', 'downloading', 'paused', 'missing']),
+  /** What is on disk so far, while downloading or paused. */
+  received: z.number().int().min(0).optional(),
+  /** What went wrong the last time: `damaged`, a file whose SHA-256 didn't match (deleted). */
+  problem: z.enum(['damaged', 'failed']).optional(),
+});
+export type VoiceModelStatus = z.infer<typeof voiceModelStatusSchema>;
+const voiceModelListSchema = z.array(voiceModelStatusSchema);
+
 /** Voice requests. Spread into `ipcContract`. */
 export const voiceIpc = {
   'voice:get': { input: z.void(), output: voiceModeStateSchema },
@@ -62,6 +82,16 @@ export const voiceIpc = {
   },
   /** This session's requests, oldest first. */
   'commands:list': { input: z.void(), output: commandHistorySchema },
+  /** Speech models and their state. Downloads happen only while the voice interface shows. */
+  'voiceModels:list': { input: z.void(), output: voiceModelListSchema },
+  'voiceModels:download': {
+    input: z.strictObject({ ids: z.array(voiceModelIdSchema).min(1).max(MODEL_IDS.length) }),
+    output: z.void(),
+  },
+  'voiceModels:pause': { input: z.void(), output: z.void() },
+  'voiceModels:resume': { input: z.void(), output: z.void() },
+  'voiceModels:remove': { input: z.strictObject({ id: voiceModelIdSchema }), output: z.void() },
+  'voiceModels:removeAll': { input: z.void(), output: z.void() },
 };
 
 /** Voice messages from main. Spread into `ipcEvents`. */
@@ -69,4 +99,6 @@ export const voiceEvents = {
   'voice:changed': voiceModeStateSchema,
   /** The panel's history changed: redacted requests, read-backs and replies only. */
   'commands:changed': commandHistorySchema,
+  /** The speech models' states, at most four times a second while one downloads. */
+  'voiceModels:changed': voiceModelListSchema,
 };

@@ -16,7 +16,7 @@ import {
 } from 'electron';
 import electronUpdater from 'electron-updater';
 import type { Appearance, IpcEvent, IpcEventPayload } from '@shared/ipc-contract';
-import { formLanguageOf, resolveUiLanguage } from '@shared/languages';
+import { formLanguageOf, PSEUDO_RTL, resolveUiLanguage } from '@shared/languages';
 import { DEFAULT_ADDRESSES } from '@shared/local-server';
 import { registerAppScheme, serveApp } from './app-protocol';
 import { openDatabase, type AlexDatabase } from './db';
@@ -82,6 +82,7 @@ import { runStartup } from './startup';
 import { createWindow, denyPermissions, focusWindow, lockDownWebContents } from './window';
 import { mayKeep } from './personal/draft';
 import { providerNoticeOf } from '@shared/provider-notice';
+import { ModelDownloads } from './voice/model-downloads';
 
 /** Opens the saved data. If that fails, the app still works, but keeps settings in memory only. */
 function openStorage(
@@ -542,6 +543,23 @@ async function start(environment: Environment): Promise<void> {
   const voice = new VoiceModeService();
   voice.onChange((state) => send('voice:changed', state));
   const screenContext = new ScreenContextStore();
+  /** The interface's language; the test pseudo-locale is English mirrored. */
+  const voiceLanguage = () => {
+    const { language } = appearance();
+    return language === PSEUDO_RTL ? 'en' : language;
+  };
+  const voiceModels = new ModelDownloads({
+    database: personalDatabase,
+    folder: environment.voiceModelsFolder,
+    bundledDir: environment.bundledVoiceFolder,
+    baseUrl: environment.voiceModelsUrl,
+    fetch: (url, init) => net.fetch(url, init),
+    shown: () => environment.voiceUi,
+    language: voiceLanguage,
+    paused: () => settings.get().voice_downloads_paused,
+    setPaused: (paused) => void settings.update({ voice_downloads_paused: paused }),
+    onChange: (list) => send('voiceModels:changed', list),
+  });
   const steered = queue;
   /** An application's job, for a request: its status and job name only. */
   const applicationFor = (id: string) => {
@@ -623,7 +641,13 @@ async function start(environment: Environment): Promise<void> {
       current.provider_notice,
     ]);
   let lastModelChoice = modelChoice(settings.get());
+  let lastVoiceLanguage = voiceLanguage();
   settings.onChange((current) => {
+    if (voiceLanguage() !== lastVoiceLanguage) {
+      lastVoiceLanguage = voiceLanguage();
+      // Nothing while the voice interface is hidden or downloads are paused.
+      void voiceModels.startBackground();
+    }
     if (modelChoice(current) !== lastModelChoice) {
       lastModelChoice = modelChoice(current);
       queue?.settingsChanged();
@@ -700,6 +724,7 @@ async function start(environment: Environment): Promise<void> {
     voiceUiShown: environment.voiceUi,
     screenContext,
     commands: commandService,
+    voiceModels,
     isMainWindow: (event) => mainWindow !== null && event.sender === mainWindow.webContents,
     updates,
     legal,
@@ -757,6 +782,9 @@ async function start(environment: Environment): Promise<void> {
   serveApp(environment.rendererFolder);
   denyPermissions();
   worker.start();
+  // Voice models: old voices of other languages go, the interface language's come (only while
+  // the voice interface shows).
+  void voiceModels.sweep(Date.now()).then(() => voiceModels.startBackground());
 
   const openWindow = async () => {
     if (mainWindow) return focusWindow(mainWindow);

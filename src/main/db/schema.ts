@@ -227,3 +227,17 @@ export const commandLog = sqliteTable('command_log', {
   costUsd: real('cost_usd'),
   createdAt: integer('created_at').notNull(),
 });
+
+/**
+ * Voice models Alex downloaded (`userData/voice-models/<id>/`). Bundled ones are never rows.
+ * `partial`: some of its files are still to come.
+ */
+export const voiceModels = sqliteTable('voice_models', {
+  id: text('id').primaryKey(),
+  /** `ready` or `partial`. */
+  state: text('state').notNull(),
+  /** Bytes on disk so far. */
+  bytes: integer('bytes').notNull(),
+  lastUsedAt: integer('last_used_at'),
+  downloadedAt: integer('downloaded_at'),
+});

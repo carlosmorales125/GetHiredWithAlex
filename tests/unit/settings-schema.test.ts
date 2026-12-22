@@ -81,6 +81,7 @@ describe('settings', () => {
       read_personal_details: false,
       mic_device_id: null,
       voice_notice_seen: false,
+      voice_downloads_paused: false,
     });
     expect(settingsPatchSchema.safeParse({ voice_idle_timeout_min: null }).success).toBe(true);
     expect(settingsPatchSchema.safeParse({ stt_language: 'zh-Hans' }).success).toBe(true);

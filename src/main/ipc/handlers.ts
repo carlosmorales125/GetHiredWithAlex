@@ -17,6 +17,7 @@ import type { QueueService } from '../services/queue-service';
 import type { VoiceModeService } from '../voice/voice-mode';
 import { contextReportHandler, type ScreenContextStore } from '../voice/screen-context-store';
 import { commandHandlers, type CommandService } from '../services/command-service';
+import { voiceModelHandlers, type ModelDownloads } from '../voice/model-downloads';
 import type { IpcMainInvokeEvent } from 'electron';
 import type { LetterService } from '../services/letter-service';
 import type { ResumeService } from '../services/resume-service';
@@ -59,6 +60,7 @@ export function registerHandlers(
     voiceUiShown: boolean;
     screenContext: ScreenContextStore;
     commands: CommandService;
+    voiceModels: ModelDownloads;
     /** Whether a request comes from the main window. */
     isMainWindow: (event: IpcMainInvokeEvent) => boolean;
     updates: UpdateService;
@@ -181,6 +183,13 @@ export function registerHandlers(
   handle('commands:send', commands.send);
   handle('commands:confirm', commands.confirm);
   handle('commands:list', commands.list);
+  const voiceModels = voiceModelHandlers(services.voiceModels, services.isMainWindow);
+  handle('voiceModels:list', voiceModels.list);
+  handle('voiceModels:download', voiceModels.download);
+  handle('voiceModels:pause', voiceModels.pause);
+  handle('voiceModels:resume', voiceModels.resume);
+  handle('voiceModels:remove', voiceModels.remove);
+  handle('voiceModels:removeAll', voiceModels.removeAll);
   handle('queue:get', () => queue.view());
   handle('queue:pause', () => queue.pause());
   handle('data:info', () => services.data.info());

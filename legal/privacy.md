@@ -1,8 +1,8 @@
 ---
 title: 'Privacy Policy'
-version: '2026-12-16'
-effective_date: '2026-12-16'
-summary: 'First version.'
+version: '2026-12-22'
+effective_date: '2026-12-22'
+summary: 'Adds Voice mode: when Alex listens, that your audio is never saved, what goes to OpenRouter if you choose its speech, and the voice model downloads from GitHub.'
 draft: false
 ---
 
@@ -14,6 +14,7 @@ This policy explains what happens to your information when you use the Alex desk
 - **Your data stays on your computer.** Your resumes, details, applications, history and keys are stored on your computer, and we never receive them.
 - **Information leaves your computer only when you choose a service that needs it**, such as an AI provider on the internet or a job site you open. This policy lists each one.
 - **Your email, only if you share it.** It's optional, and you can remove it at any time.
+- **Alex listens only while you turn Voice mode on**, and never saves your audio.
 
 ## 2. What stays on your computer
 
@@ -24,7 +25,7 @@ Alex keeps everything it knows in two places on your computer:
   - macOS: `~/Library/Application Support/Alex`
   - Linux: `~/.config/Alex`
 
-  It holds Alex's database, saved work, settings, keys, and the browser profile of the browser agent.
+  It holds Alex's database, saved work, settings, keys, the browser profile of the browser agent, and the voice models Alex downloads.
 
 - **Its documents folder** (`Documents/Alex`). It holds the original files you added and the resumes and cover letters Alex exports.
 
@@ -42,6 +43,8 @@ Alex keeps everything it knows in two places on your computer:
 - when Alex recognizes a form question as asking for your reservation category or caste, your religion, or a parent's, guardian's or spouse's name, it never keeps your answer and never sends it to an AI provider: you fill it in yourself;
 - your answers to US equal-opportunity questions are used only on forms for jobs Alex places in the United States: from the posting's location, or, when the posting doesn't name a place, from the site, the form's language or your own country. When Alex can't tell where a job is, it treats it as not in the United States.
 
+**Commands.** Alex keeps a list of the commands you type or say to it, so you can see them again in the "Ask Alex" panel. It keeps the text with the personal details it finds replaced by placeholders, never your audio. Speech Alex decides wasn't meant for it isn't kept.
+
 ## 3. When information leaves your computer
 
 Each of these happens only when you use the feature.
@@ -56,7 +59,8 @@ Alex's AI work runs where you choose, task by task.
   - the job postings you add;
   - your past cover letters, used as style examples, with the names and contact details Alex finds in them removed first;
   - your work history, skills and education, and your answers to open-ended questions on job forms;
-  - the content of the job pages the browser agent reads.
+  - the content of the job pages the browser agent reads;
+  - the commands you type or say to Alex (see "Voice mode" below), and your requests to change a resume or cover letter.
 
   **Alex never sends an AI provider the contact details, address and references' contact details you keep in Your details, or your equal-opportunity answers.** The AI sees placeholders such as `{{phone.primary}}`, and Alex fills in the real values on your computer. Alex also removes the contact details it finds in your resumes before they go to a provider (see below).
 
@@ -65,6 +69,31 @@ Alex's AI work runs where you choose, task by task.
   OpenRouter and the model providers handle your requests under their own privacy policies. **Free models may log your requests or use them for training**, depending on the provider and on your [OpenRouter privacy settings](https://openrouter.ai/settings/privacy). Quanhex never receives these requests.
 
 Alex finds names and contact details with rules, so it can miss some, especially in unusual formats. Read what Alex shows you before you use a provider on the internet.
+
+### Voice mode (optional)
+
+Voice mode lets you talk to Alex. Only you can turn it on, with its button, its shortcut or Settings → Voice. It's off when Alex starts, unless you turn on "Start Alex with Voice mode on" in Settings → Voice. While it's on, Alex shows it on the button at the top, in a listening bar, in a small floating badge, in the tray or menu bar icon and in the window title.
+
+- **Your microphone.** Alex uses your microphone only while Voice mode is on. Your system may ask you to allow it the first time. When Voice mode goes off, Alex closes the microphone.
+- **When it turns off by itself.** Voice mode goes off after some minutes of silence (5 unless you choose another time in Settings → Voice), when your computer sleeps or locks, when Alex quits, and when the microphone is unplugged or taken by another app. Nothing turns it back on but you. On Linux, Alex may not be told that the screen locked.
+- **Your audio is never saved.** Alex turns speech into text in memory, and never writes your audio to a file or a log.
+- **On your computer by default.** Alex understands speech and speaks its replies with models that run on your computer, or with your system's own voices if you choose them. With these, your audio doesn't leave your computer.
+- **What Alex does with what it hears.** Alex replaces the personal details it finds (such as your saved contact details, and phone numbers, emails, links, dates and numbers you say) with placeholders, then sends the text to the AI model you chose for commands in Settings, on your computer or through OpenRouter. With that text, the request includes what's on Alex's screen at that moment: the screen's name, the document and part in focus, the companies and job titles of your applications, and the labels of the form Alex is filling (never what you typed into it). Alex sends each sentence it hears, even one that turns out not to be meant for it, unless you choose "Only respond when I say 'Alex' first".
+- **OpenRouter speech (optional).** In Settings → Voice you can choose OpenRouter to understand your speech, to speak Alex's replies, or both.
+  - **Understanding speech:** Alex asks you first. While Voice mode is on, everything the microphone picks up after Alex detects a voice is sent to OpenRouter as audio, including other people's voices nearby. **This happens even with "Only respond when I say 'Alex' first"**, because Alex can only check for its name after the speech is turned into text.
+  - **Speaking replies:** the text of Alex's replies, and the parts of your documents you ask Alex to read aloud, are sent to OpenRouter to be spoken. Alex says your saved details as "a saved detail" instead, and never reads your resume's name and contact lines with an OpenRouter voice.
+  - OpenRouter and the model's provider handle this under their own privacy policies, as described above.
+- **Reading aloud.** With Alex's own voice or your system's voices, Alex reads your resume's name and contact lines only if you turn on reading personal details in Settings → Voice (off by default).
+- **Cost.** OpenRouter speech and commands sent to an OpenRouter model are paid from your OpenRouter credits. History shows what Voice mode and "Ask Alex" cost, as far as OpenRouter reports it.
+
+### Voice model downloads
+
+Alex comes with the speech models for English. For other languages, it downloads the models it needs from Quanhex's own GitHub release (github.com), which sends the files from GitHub's download servers (`release-assets.githubusercontent.com` or `objects.githubusercontent.com`).
+
+- **When.** In the background, only after you finish the first setup and accept the User Agreement, and only the models for the language Alex is shown in. Alex downloads a model for another language only when you switch to it or ask for it in Settings → Voice. You can pause downloads there.
+- **What GitHub sees.** Your IP address, the file you asked for and the version of Alex, as with any download. Alex adds no ID of its own to these requests.
+- **Checked.** Alex checks each file against the fingerprint (SHA-256) it ships with, and deletes a file that doesn't match.
+- **Space.** A voice for a language you stopped using is deleted after 30 days, and downloads again if you need it.
 
 ### Job sites
 
@@ -104,7 +133,7 @@ Links in Alex open in your own browser, and "Report a translation problem" opens
 ## 4. Your choices: export and delete
 
 - **Export.** Settings → Your data → "Export all data" saves everything Alex keeps about you in one zip file: every table of its database, and the files in `Documents/Alex`. Your keys and Alex's saved work in progress aren't included. **The zip file isn't encrypted**, so keep it somewhere safe.
-- **Delete.** Settings → Your data → "Delete all data" deletes everything Alex keeps on this computer, including the browser sign-ins and update ID. It deletes the `Documents/Alex` folder only if you tick that option.
+- **Delete.** Settings → Your data → "Delete all data" deletes everything Alex keeps on this computer, including the browser sign-ins, the update ID, the list of commands and the downloaded voice models. It deletes the `Documents/Alex` folder only if you tick that option.
 - **Start over.** If Alex can't read its data, for example after its key was lost, it offers to start over. The files it can't read are moved aside into the data folder, not deleted.
 - **Uninstalling.** Uninstalling Alex doesn't delete its data folder or `Documents/Alex`. Delete them yourself if you want them gone, or use "Delete all data" first.
 

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { LEGAL, legalLinks, parseLegal, renderLegal } from '../../src/shared/legal';
+import { DEFAULT_SETTINGS } from '../../src/shared/settings';
 
 describe('legal documents', () => {
   it('reads the version, date and change summary of both documents', () => {
@@ -47,5 +48,23 @@ describe('legal documents', () => {
     expect(legalLinks()).toContain('https://openrouter.ai/settings/privacy');
     expect(legalLinks()).toContain('mailto:carlos@quanhex.com');
     expect(legalLinks()).not.toContain('https://example.com');
+  });
+
+  it('names every voice data flow in the Privacy Policy (rule 9)', () => {
+    const privacy = LEGAL.privacy.body;
+    expect(privacy).toContain('### Voice mode (optional)');
+    expect(privacy).toContain('### Voice model downloads');
+    // GitHub's release download and the hosts it redirects to.
+    expect(privacy).toContain('release-assets.githubusercontent.com');
+    expect(privacy).toContain('objects.githubusercontent.com');
+    // Cloud listening sends everything heard after voice detection, even with the name required.
+    expect(privacy).toMatch(/even with "Only respond when I say 'Alex' first"/);
+    // Command requests carry companies, job titles and form labels.
+    expect(privacy).toContain('the companies and job titles of your applications');
+    expect(privacy).toContain('never saves your audio');
+    expect(privacy).toContain('SHA-256');
+    // The idle default it states is the app's.
+    expect(privacy).toContain(`(${DEFAULT_SETTINGS.voice_idle_timeout_min} unless you choose`);
+    expect(DEFAULT_SETTINGS.voice_start_on).toBe(false);
   });
 });

@@ -53,4 +53,13 @@ describe('LegalService', () => {
     service.seenPrivacy();
     expect(saved).toEqual({ privacy_seen: LEGAL.privacy.version });
   });
+
+  it('has a newer Privacy Policy than 1.5.0 shipped, so an update shows the notice once', () => {
+    // 1.5.0 recorded privacy_seen '2026-12-16'; the notice shows while it differs from current().
+    const { service, saved } = setup();
+    expect(service.current().privacy).toBe('2026-12-22');
+    expect(service.current().privacy).not.toBe('2026-12-16');
+    service.seenPrivacy();
+    expect(saved.privacy_seen).toBe(service.current().privacy);
+  });
 });

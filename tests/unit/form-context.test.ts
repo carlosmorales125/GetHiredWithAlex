@@ -70,3 +70,17 @@ describe('contextFields', () => {
     expect(contact!.label).toBe('Emergency contact: Phone');
   });
 });
+
+describe('contextFields and uploads', () => {
+  it('counts an upload field as filled once Alex uploaded a file there', () => {
+    const [resume, letter] = contextFields(
+      [
+        field({ ref: 'e1', label: 'Resume/CV', kind: 'file' }),
+        field({ ref: 'e2', label: 'Cover Letter', kind: 'file' }),
+      ],
+      { language: 'en', jobCountry: 'US', uploaded: (label) => label === 'Resume/CV' },
+    );
+    expect(resume?.filled).toBe(true);
+    expect(letter?.filled).toBe(false);
+  });
+});

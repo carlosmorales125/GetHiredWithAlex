@@ -409,6 +409,21 @@
       "failed": "页面未接受"
     },
     "job": "关于此职位",
-    "requirements": "职位要求"
+    "requirements": "职位要求",
+    "voice": {
+      "form": "整个表单",
+      "said": "你说“{heard}”",
+      "did": {
+        "value": "填入了你的回答",
+        "skip": "留空",
+        "skip_optional": "跳过了选填问题",
+        "upload": "上传了新文件",
+        "pause": "暂停",
+        "take_over": "把页面交给你",
+        "resume": "继续",
+        "next_page": "进入下一页",
+        "dropped": "未使用：填写先结束了"
+      }
+    }
   }
 }

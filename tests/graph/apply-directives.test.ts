@@ -239,6 +239,69 @@ describe('directives in the browser agent', () => {
     expect(log.typed).toContainEqual({ ref: 'e4', text: '+1 404 555 0199' });
   });
 
+  it('types a changed answer over what a field already holds, once', async () => {
+    const box = mailbox();
+    let site: ReturnType<typeof run> | null = null;
+    let said = false;
+    // Said once Alex typed the phone from Your details, while the first step is still open.
+    const take = (id: string) => {
+      const taken = box.take(id);
+      const typed = site?.log.typed.some(({ ref }) => ref === 'e4') ?? false;
+      if (said || !typed || !site?.page()?.url.endsWith('/apply/0')) return taken;
+      said = true;
+      return [...taken, value('Phone', '555 0100')];
+    };
+    site = run({ take });
+    await site.start();
+    expect(question()).toMatchObject({ kind: 'review_before_submit', reason: 'final' });
+    const phone = site.log.typed.filter(({ ref }) => ref === 'e4');
+    expect(phone).toHaveLength(2);
+    expect(phone[1]).toEqual({ ref: 'e4', text: '555 0100' });
+    expect(site.log.submitted).toBe(false);
+    expect((await site.state()).retype).toEqual([]);
+  });
+
+  it("uploads the application's own file again when asked, through the guards", async () => {
+    const box = mailbox();
+    let site: ReturnType<typeof run> | null = null;
+    let said = false;
+    // Said after both files went up, as after a change to the resume.
+    const take = (id: string) => {
+      const taken = box.take(id);
+      if (said || (site?.log.uploads.length ?? 0) < 2) return taken;
+      if (!site?.page()?.url.endsWith('/apply/0')) return taken;
+      said = true;
+      return [
+        ...taken,
+        { id: 'u1', said: 'upload the new resume', kind: 'upload', label: 'Resume/CV' } as const,
+        // Never a field that isn't an upload, nor one on another page.
+        { id: 'u2', said: 'upload', kind: 'upload', label: 'Phone' } as const,
+        { id: 'u3', said: 'upload', kind: 'upload', label: 'School' } as const,
+      ];
+    };
+    site = run({ take });
+    await site.start();
+    expect(question()).toMatchObject({ kind: 'review_before_submit', reason: 'final' });
+    expect(site.log.uploads).toHaveLength(3);
+    expect(site.log.uploads[2]!.paths).toEqual(['/docs/Alex/acme/resume.pdf']);
+    expect(site.log.submitted).toBe(false);
+  });
+
+  it('tells main the ids of the directives each read took, once its step is saved', async () => {
+    const { start, box } = run();
+    const phone = value('Phone', '+1 404 555 0199');
+    box.send(phone);
+    await start();
+    const taken = events.flatMap((event) =>
+      event.type === 'harness:progress' && event.payload.taken ? [event.payload] : [],
+    );
+    expect(taken).toEqual([
+      expect.objectContaining({ finishedNode: 'take_directives', taken: [phone.id] }),
+    ]);
+    // Ids only: what was said and its value stay out of the event.
+    expect(JSON.stringify(taken)).not.toContain('555');
+  });
+
   it('pauses at the next step, and goes on from the same page on Continue', async () => {
     const pages = mockSite();
     const { start, answer, box, log } = run({ pages });

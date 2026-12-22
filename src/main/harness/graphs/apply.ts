@@ -173,6 +173,11 @@ const State = new StateSchema({
   goOnAsked: z.boolean().default(false),
   /** Filling together: labels of the fields on this page still to fill, for `await_directive`. */
   remaining: z.array(z.string()).default([]),
+  /**
+   * Question keys of fields the user gave a value for while Alex filled: typed again even though
+   * the page shows them filled ("change the phone to …"), once, by the next plan that has them.
+   */
+  retype: z.array(z.string()).default([]),
 });
 type State = typeof State.State;
 
@@ -289,6 +294,7 @@ function planStep(state: State, minutes: number) {
     filledBefore: filledSoFar(state.fills),
     classified: state.classified,
     skipOptional: state.skipOptional,
+    retype: state.retype,
   });
   const noted = {
     fills: noteFills(state.fills, result),
@@ -297,7 +303,12 @@ function planStep(state: State, minutes: number) {
   };
   switch (result.next) {
     case 'act':
-      return { ...noted, plan: result.plan, next: 'act' };
+      return {
+        ...noted,
+        plan: result.plan,
+        retype: retypedBy(state.retype, result.plan),
+        next: 'act',
+      };
     case 'classify':
       return { ...noted, classifying: result.keys, next: 'classify' };
     case 'draft':
@@ -321,6 +332,10 @@ function planStep(state: State, minutes: number) {
       return { ...noted, takeoverReason: result.reason, next: 'takeover' };
   }
 }
+
+/** What is still to type again once a plan types these: each field once. */
+const retypedBy = (retype: readonly string[], plan: readonly { label: string }[]) =>
+  retype.filter((key) => !plan.some(({ label }) => questionKey(label) === key));
 
 /**
  * The log with what a plan found already done: optional fields left out (`skipped`), and fields
@@ -376,6 +391,7 @@ function togetherStep(state: State) {
     filledBefore: filledSoFar(state.fills),
     classified: state.classified,
     skipOptional: state.skipOptional,
+    retype: state.retype,
   };
   // Only to list the fields the person fills in themselves: pure code, nothing is done with it.
   const yourself = withYourself(state.yourself, planPage({ ...input, page }).yourself);
@@ -385,7 +401,11 @@ function togetherStep(state: State) {
   const left = fieldsLeft(page, setup, state.uploaded);
   const asked = page.fields.filter((field) => {
     const { label } = asAsked(field);
-    return left.includes(label) && (state.given[questionKey(label)]?.value ?? null) !== null;
+    const key = questionKey(label);
+    return (
+      (left.includes(label) || state.retype.includes(key)) &&
+      (state.given[key]?.value ?? null) !== null
+    );
   });
   // What the user gave first; "next page" waits for it, and is used only once nothing is left
   // to fill: then it is cleared, whichever way the page is left.
@@ -410,7 +430,9 @@ function togetherStep(state: State) {
     case 'act': {
       // Never the way on: that waits for the user to say "next page".
       const plan = result.plan.filter(({ action }) => action.kind !== 'click');
-      return plan.length > 0 ? { yourself, fills, plan, next: 'act' } : { ...waiting(), fills };
+      return plan.length > 0
+        ? { yourself, fills, plan, retype: retypedBy(state.retype, plan), next: 'act' }
+        : { ...waiting(), fills };
     }
     case 'ask':
       return { yourself, fills, asking: askingOf(result), next: 'ask' };
@@ -448,8 +470,19 @@ function applyDirectives(state: State, taken: readonly Directive[]): Partial<Sta
   let skipOptional = state.skipOptional;
   let pauseAsked = false;
   let goOnAsked = state.goOnAsked;
+  let { uploaded } = state;
+  const pageUrl = state.page?.url ?? null;
   for (const directive of taken) {
     switch (directive.kind) {
+      // The application's own file again, to a field on this page only: its upload counts as not
+      // done, so the plan uploads it again, through the guards like any upload.
+      case 'upload': {
+        const field = fieldFor(directive.label);
+        if (field?.kind !== 'file' || pageUrl === null) break;
+        const done = `${pageUrl}|${questionKey(field.label)}`;
+        uploaded = uploaded.filter((one) => one !== done);
+        break;
+      }
       case 'pause':
         pauseAsked = true;
         break;
@@ -476,6 +509,7 @@ function applyDirectives(state: State, taken: readonly Directive[]): Partial<Sta
     }
   }
   let { given, tries } = state;
+  let retype = state.retype;
   const waiting: HeldDirective[] = [];
   for (const directive of all) {
     if (!fieldFor(directive.label)) {
@@ -487,12 +521,16 @@ function applyDirectives(state: State, taken: readonly Directive[]): Partial<Sta
     given = { ...given, [key]: { value, source: 'user' as const } };
     // A new answer gets its own tries, as an answer at `ask_person` does.
     tries = { ...tries, [key]: 0 };
+    // Typed even over what the field holds now: the user changed the answer.
+    retype = value === null ? retype.filter((one) => one !== key) : [...new Set([...retype, key])];
   }
   const now = Date.now();
   return {
     directives: waiting.slice(-MAX_DIRECTIVES),
     given,
     tries,
+    retype,
+    uploaded,
     skipOptional,
     pauseAsked,
     goOnAsked,

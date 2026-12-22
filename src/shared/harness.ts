@@ -290,6 +290,11 @@ export const harnessEvents = {
      * sign-in page on another site), so no fields are known.
      */
     form: formContextSchema.omit({ applicationId: true }).nullable().optional(),
+    /**
+     * The ids of the directives a `take_directives` step took from the mailbox, once it was saved:
+     * what the user said reached the run. Ids only, never what was said.
+     */
+    taken: z.array(z.string().max(100)).max(500).optional(),
   }),
   'harness:interrupt': z.object({ runId: runIdSchema, question: z.unknown() }),
   'harness:done': z.object({ runId: runIdSchema, result: z.unknown() }),

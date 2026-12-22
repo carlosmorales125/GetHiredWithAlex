@@ -294,12 +294,38 @@ export type UserStatus = z.infer<typeof userStatusSchema>;
 
 export const NOTES_MAX = 10_000;
 
+/** What Alex did with something the user told it while it filled, for the fill log. */
+export const VOICE_FILL_ACTIONS = [
+  'value',
+  'skip',
+  'skip_optional',
+  'upload',
+  'pause',
+  'take_over',
+  'resume',
+  'next_page',
+  /** The run ended before it could use it. */
+  'dropped',
+] as const;
+export type VoiceFillAction = (typeof VOICE_FILL_ACTIONS)[number];
+
 /** What one field of the last fill was: never its value. */
-export const fillLogEntrySchema = z.object({
+export const fieldLogEntrySchema = z.object({
   label: z.string(),
   source: z.enum(FILL_SOURCES).nullable(),
   status: z.enum(['filled', 'skipped', 'blocked', 'failed']),
 });
+/**
+ * Something the user told Alex while it filled: the request as the panel showed it (redacted, its
+ * values as placeholders), the field it was for, and what Alex did. Never a value.
+ */
+export const voiceLogEntrySchema = z.object({
+  heard: z.string().max(2_000),
+  label: z.string().max(500).nullable(),
+  did: z.enum(VOICE_FILL_ACTIONS),
+});
+export type VoiceLogEntry = z.infer<typeof voiceLogEntrySchema>;
+export const fillLogEntrySchema = z.union([fieldLogEntrySchema, voiceLogEntrySchema]);
 export type FillLogEntry = z.infer<typeof fillLogEntrySchema>;
 
 /** US dollars Alex knows were spent; local models and providers that don't say add nothing. */

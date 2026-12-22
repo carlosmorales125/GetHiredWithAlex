@@ -48,6 +48,29 @@ describe('replyText', () => {
       'en',
     ).replace(/[\u2068\u2069]/g, '');
 
+  it('names a field, lists what is left and explains a field in words', () => {
+    expect(say('reply.directive.value', { field: 'Phone' })).toBe(
+      "Okay. I'll put that in “Phone”.",
+    );
+    expect(
+      say('reply.remaining.both', {
+        required: JSON.stringify(['Email *', 'Years']),
+        optional: JSON.stringify(['Phone', 'City', 'Zip']),
+      }),
+    ).toBe('Still empty and required: Email * and Years. Optional: Phone, City, and Zip.');
+    expect(
+      say('reply.explain.options', {
+        field: 'Gender',
+        need: 'optional',
+        fieldKind: 'select',
+        options: JSON.stringify(['Female', 'Male']),
+      }),
+    ).toBe('“Gender” is optional. It takes a choice from a list. The choices are Female or Male.');
+    expect(
+      say('reply.explain.field', { field: 'Years', need: 'required', fieldKind: 'number' }),
+    ).toBe('“Years” is required. It takes a number.');
+  });
+
   it('reads a value back with its placeholders in words, never braces', () => {
     const text = say('readBack.value', { value: 'call {{dictated.1}} or {{phone.primary}}' });
     expect(text).toBe(

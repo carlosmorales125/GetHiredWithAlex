@@ -85,6 +85,11 @@ interface Options {
   onChange: (id: string) => void;
   /** Values from Your details, which a model sees only as placeholders. */
   known?: () => readonly KnownValue[];
+  /**
+   * Whether the browser agent waits at one of its questions while it fills the application's
+   * form: the documents may change then, and their files are written again for the form.
+   */
+  fillWaiting?: (id: string) => boolean;
 }
 
 /** A document as a model may see it: Your details' values and contact details as placeholders. */
@@ -430,12 +435,18 @@ export class DocumentEditService {
   /**
    * Only while the documents are approved or the user reviews them, and not while an answer to the
    * review waits to be sent (Alex was busy when it came): that answer holds the documents as they
-   * were, and an edit now would be lost under them while its reply said it was made.
+   * were, and an edit now would be lost under them while its reply said it was made. While the
+   * browser agent fills the form, only while it waits for the user: never while it may be
+   * uploading the files.
    */
   private editable(id: string): boolean {
     const application = this.options.applications.get(id);
     if (!application || application.answered) return false;
-    return application.status === 'documents_ready' || this.review(id) !== null;
+    return (
+      application.status === 'documents_ready' ||
+      this.review(id) !== null ||
+      (application.status === 'applying' && (this.options.fillWaiting?.(id) ?? false))
+    );
   }
 
   /** The review the run waits at, if it does. */
@@ -545,8 +556,10 @@ export class DocumentEditService {
   }
 
   private changed(id: string): void {
-    // Approved documents get their files again, from the latest versions.
-    if (this.options.applications.get(id)?.status === 'documents_ready') {
+    // Approved documents get their files again, from the latest versions; so do the documents of
+    // a form being filled, which may then upload the new file.
+    const status = this.options.applications.get(id)?.status;
+    if (status === 'documents_ready' || status === 'applying') {
       void this.options.applications.exportFiles(id);
     }
     this.options.onChange(id);

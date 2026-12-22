@@ -409,6 +409,21 @@
       "failed": "The page didn't take it"
     },
     "job": "About the job",
-    "requirements": "What the job requires"
+    "requirements": "What the job requires",
+    "voice": {
+      "form": "The whole form",
+      "said": "You said “{heard}”",
+      "did": {
+        "value": "Put in your answer",
+        "skip": "Left it empty",
+        "skip_optional": "Left out the optional questions",
+        "upload": "Uploaded the new file",
+        "pause": "Paused",
+        "take_over": "Left the page to you",
+        "resume": "Went on",
+        "next_page": "Went on to the next page",
+        "dropped": "Not used: filling ended first"
+      }
+    }
   }
 }

@@ -350,7 +350,10 @@ export class ApplicationService {
   ): Promise<boolean> {
     const row = this.row(id);
     const exporter = this.options.exportDocuments;
-    if (!row || !APPROVED_STATUSES.has(row.status as ApplicationStatus) || !exporter) return false;
+    // While applying too: a change made while the browser agent waits goes to the form's files.
+    const approved =
+      APPROVED_STATUSES.has(row?.status as ApplicationStatus) || row?.status === 'applying';
+    if (!row || !approved || !exporter) return false;
     const latest = <K extends 'resume' | 'letter'>(kind: K) =>
       this.documents(id).findLast((version) => version.kind === kind)?.content;
     const resume = given?.resume ?? (latest('resume') as TailoredResume | undefined);

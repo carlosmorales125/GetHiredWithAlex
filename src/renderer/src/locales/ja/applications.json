@@ -409,6 +409,21 @@
       "failed": "ページに反映されなかった"
     },
     "job": "求人について",
-    "requirements": "求人の必要条件"
+    "requirements": "求人の必要条件",
+    "voice": {
+      "form": "フォーム全体",
+      "said": "「{heard}」と言いました",
+      "did": {
+        "value": "回答を入力",
+        "skip": "空欄のまま",
+        "skip_optional": "任意の質問を省略",
+        "upload": "新しいファイルをアップロード",
+        "pause": "一時停止",
+        "take_over": "ページをあなたに任せた",
+        "resume": "続行",
+        "next_page": "次のページへ",
+        "dropped": "未使用: 先に入力が終了"
+      }
+    }
   }
 }

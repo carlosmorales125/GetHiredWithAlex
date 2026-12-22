@@ -190,7 +190,33 @@
     "readingPart": "{text} Das ist der erste Teil. Bitten Sie um einen Abschnitt oder Absatz, um den Rest zu hören.",
     "nothingToRead": "Dort gibt es nichts vorzulesen.",
     "readingShownOnly": "Der Text steht auf Ihrem Bildschirm. Mit einer Stimme von OpenRouter liest Alex keine persönlichen Angaben vor.",
-    "statedOffer": "Erledigt. Alex hat geändert: {changes}. Sie können das in der Prüfung Ihrem Basis-Lebenslauf hinzufügen."
+    "statedOffer": "Erledigt. Alex hat geändert: {changes}. Sie können das in der Prüfung Ihrem Basis-Lebenslauf hinzufügen.",
+    "notKnown": {
+      "field": "Ihre Angaben und gespeicherten Antworten enthalten nichts für „{field}“. Was soll dort stehen?"
+    },
+    "directive": {
+      "value": "Gut. Ich trage das in „{field}“ ein.",
+      "skip": "Gut. Ich lasse „{field}“ leer.",
+      "upload": "Gut. Ich lade die neue Datei in „{field}“ hoch.",
+      "skipOptional": "Gut. Ich lasse die Fragen aus, die keine Pflicht sind.",
+      "nextPage": "Gut. Ich gehe zur nächsten Seite.",
+      "pause": "Gut. Ich pausiere nach diesem Schritt. Sagen Sie „weiter“, wenn Sie so weit sind.",
+      "takeOver": "Nur zu. Alex berührt die Seite nicht, bis Sie „weiter“ sagen.",
+      "resumed": "Gut. Es geht mit dem Formular weiter.",
+      "notPaused": "Das Ausfüllen ist gerade nicht pausiert.",
+      "dropped": "Das Ausfüllen war zu Ende, bevor ich das Gesagte nutzen konnte."
+    },
+    "remaining": {
+      "none": "Auf dieser Seite ist nichts mehr leer.",
+      "required": "Noch leer und Pflicht: {required}.",
+      "optional": "Nur noch freiwillige Fragen sind leer: {optional}.",
+      "both": "Noch leer und Pflicht: {required}. Freiwillig: {optional}."
+    },
+    "explain": {
+      "field": "„{field}“ ist {need, select, required {Pflicht} other {freiwillig}}. Erwartet wird {fieldKind, select, select {eine Auswahl aus einer Liste} radio {eine von mehreren Optionen} checkbox {ein Kontrollkästchen} file {eine Datei zum Hochladen} date {ein Datum} number {eine Zahl} email {eine E-Mail-Adresse} tel {eine Telefonnummer} url {ein Link} textarea {eine längere schriftliche Antwort} other {eine kurze schriftliche Antwort}}.",
+      "options": "„{field}“ ist {need, select, required {Pflicht} other {freiwillig}}. Erwartet wird {fieldKind, select, select {eine Auswahl aus einer Liste} radio {eine von mehreren Optionen} checkbox {ein Kontrollkästchen} file {eine Datei zum Hochladen} date {ein Datum} number {eine Zahl} email {eine E-Mail-Adresse} tel {eine Telefonnummer} url {ein Link} textarea {eine längere schriftliche Antwort} other {eine kurze schriftliche Antwort}}. Zur Auswahl: {options}."
+    },
+    "editedUpload": "Erledigt. Alex hat geändert: {changes}. Im Formular steckt noch die alte Datei in „{field}“. Sagen Sie „lade die neue Datei hoch“, um sie zu ersetzen."
   },
   "placeholder": {
     "dictated": "(was Sie eingegeben haben)",

@@ -4,6 +4,7 @@ import type { Page } from '@shared/job';
 import type { FillSetup } from '@shared/apply';
 import type { PageField } from '../mcp/snapshot';
 import { contextFields } from '../fill/form-context';
+import { questionKey } from '../fill/plan-page';
 import type { Checkpoints } from './checkpointer';
 import { HarnessError, isPassing } from './errors';
 import type { GraphContext } from './graphs/context';
@@ -52,6 +53,8 @@ interface Options {
  */
 export class Runner {
   private active: { runId: string; stop: AbortController; ended: Promise<void> } | null = null;
+  /** Ids of the directives each run took since its last `take_directives` step was told. */
+  private readonly taken = new Map<string, string[]>();
 
   constructor(private readonly options: Options) {}
 
@@ -165,6 +168,9 @@ export class Runner {
           name === 'apply' && finishedNode === 'snapshot_page'
             ? await this.formOf(graph, runId, update)
             : undefined;
+        // Told once the step is saved: a step that crashed before took nothing for good.
+        const taken = finishedNode === 'take_directives' ? this.taken.get(runId) : undefined;
+        if (taken) this.taken.delete(runId);
         this.options.emit({
           type: 'harness:progress',
           payload: {
@@ -172,6 +178,7 @@ export class Runner {
             finishedNode,
             ...(page ? { page } : {}),
             ...(form !== undefined ? { form } : {}),
+            ...(taken && taken.length > 0 ? { taken } : {}),
           },
         });
       }
@@ -200,10 +207,29 @@ export class Runner {
     if (!read.page?.fields) return undefined;
     if (typeof read.pageUrl !== 'string') return null;
     const state = await graph.getState(configFor(runId));
-    const fill = (state.values as { fill?: FillSetup | null }).fill ?? null;
+    const values = state.values as { fill?: FillSetup | null; uploaded?: string[] };
+    const fill = values.fill ?? null;
     if (!fill) return null;
-    return { language: fill.language, fields: contextFields(read.page.fields, fill) };
+    const pageUrl = read.pageUrl;
+    const uploaded = values.uploaded ?? [];
+    return {
+      language: fill.language,
+      fields: contextFields(read.page.fields, {
+        ...fill,
+        // A file field holds a file once Alex uploaded one there: the page doesn't say.
+        uploaded: (label) => uploaded.includes(`${pageUrl}|${questionKey(label)}`),
+      }),
+    };
   }
+
+  /** The mailbox, with the ids of what each run took noted for its progress. */
+  private readonly takeDirectives = (runId: string) => {
+    const directives = this.options.takeDirectives?.(runId) ?? [];
+    if (directives.length > 0) {
+      this.taken.set(runId, [...(this.taken.get(runId) ?? []), ...directives.map(({ id }) => id)]);
+    }
+    return directives;
+  };
 
   private compile(name: GraphName) {
     const context: GraphContext = {
@@ -213,7 +239,7 @@ export class Runner {
       ...(this.options.browser ? { browser: this.options.browser } : {}),
       ...(this.options.spent ? { spent: this.options.spent } : {}),
       ...(this.options.secrets ? { secrets: this.options.secrets } : {}),
-      ...(this.options.takeDirectives ? { takeDirectives: this.options.takeDirectives } : {}),
+      ...(this.options.takeDirectives ? { takeDirectives: this.takeDirectives } : {}),
       ...(this.options.request ? { request: this.options.request } : {}),
       ...(this.options.hold ? { hold: this.options.hold } : {}),
       ...(this.options.heldValues ? { heldValues: this.options.heldValues } : {}),

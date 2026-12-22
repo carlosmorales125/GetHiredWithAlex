@@ -190,7 +190,33 @@
     "readingPart": "{text} That's the first part. Ask for one section or paragraph to hear the rest.",
     "nothingToRead": "There's nothing there to read.",
     "readingShownOnly": "The text is on your screen. Alex doesn't read personal details with an OpenRouter voice.",
-    "statedOffer": "Done. Alex changed: {changes}. You can add this to your base resume from the review."
+    "statedOffer": "Done. Alex changed: {changes}. You can add this to your base resume from the review.",
+    "notKnown": {
+      "field": "Your details and saved answers have nothing for “{field}”. What should go there?"
+    },
+    "directive": {
+      "value": "Okay. I'll put that in “{field}”.",
+      "skip": "Okay. I'll leave “{field}” empty.",
+      "upload": "Okay. I'll upload the new file to “{field}”.",
+      "skipOptional": "Okay. I'll leave out the questions that aren't required.",
+      "nextPage": "Okay. I'll go on to the next page.",
+      "pause": "Okay. I'll pause after this step. Say “continue” when you're ready.",
+      "takeOver": "Go ahead. Alex won't touch the page until you say continue.",
+      "resumed": "Okay. Going on with the form.",
+      "notPaused": "Filling isn't paused right now.",
+      "dropped": "Filling ended before I could use what you said."
+    },
+    "remaining": {
+      "none": "Nothing on this page is still empty.",
+      "required": "Still empty and required: {required}.",
+      "optional": "Only optional questions are still empty: {optional}.",
+      "both": "Still empty and required: {required}. Optional: {optional}."
+    },
+    "explain": {
+      "field": "“{field}” is {need, select, required {required} other {optional}}. It takes {fieldKind, select, select {a choice from a list} radio {one of several choices} checkbox {a check box} file {a file to upload} date {a date} number {a number} email {an email address} tel {a phone number} url {a link} textarea {a longer written answer} other {a short written answer}}.",
+      "options": "“{field}” is {need, select, required {required} other {optional}}. It takes {fieldKind, select, select {a choice from a list} radio {one of several choices} checkbox {a check box} file {a file to upload} date {a date} number {a number} email {an email address} tel {a phone number} url {a link} textarea {a longer written answer} other {a short written answer}}. The choices are {options}."
+    },
+    "editedUpload": "Done. Alex changed: {changes}. The form still has the old file in “{field}”. Say “upload the new file” to replace it."
   },
   "placeholder": {
     "dictated": "(what you typed)",

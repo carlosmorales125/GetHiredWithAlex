@@ -37,6 +37,11 @@ interface Options {
   next: () => void;
   /** The edit is over: the command's follow-up reply. */
   onEnded: (commandRunId: string, reply: Reply, documentVersionId: string | null) => void;
+  /**
+   * The label of the file field on the form being filled that holds the document's old file, if
+   * any: the reply says so, and offers to upload the new one.
+   */
+  uploadedFile?: (applicationId: string, kind: DocumentKind) => string | null;
 }
 
 /** Resumes of one run after the worker lost it, before Alex gives up on it. */
@@ -257,12 +262,20 @@ export class EditRunService {
           (later) =>
             later.author === 'alex' && later.cause === now.cause && later.basedOn === now.basedOn,
         );
+    // A JSON array: entries' names may hold any character.
+    const parts = JSON.stringify(changeParts(changes, now?.content));
+    const field =
+      result.stated.length > 0
+        ? null
+        : (this.options.uploadedFile?.(edit.applicationId, edit.kind) ?? null);
     return {
       // What the person said in their own words may go to the base resume too, from the review.
-      reply: reply(result.stated.length > 0 ? 'reply.statedOffer' : 'reply.edited', {
-        // A JSON array: entries' names may hold any character.
-        changes: JSON.stringify(changeParts(changes, now?.content)),
-      }),
+      reply:
+        field !== null
+          ? reply('reply.editedUpload', { changes: parts, field })
+          : reply(result.stated.length > 0 ? 'reply.statedOffer' : 'reply.edited', {
+              changes: parts,
+            }),
       versionId: (shown || now)?.id ?? null,
     };
   }

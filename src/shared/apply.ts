@@ -85,6 +85,19 @@ export type TakeoverReason = (typeof TAKEOVER_REASONS)[number];
 
 export const REVIEW_REASONS = ['final', 'finished', 'budget', 'stopped'] as const;
 
+/**
+ * The browser agent's questions while it fills a form: after each, the run reads the page and
+ * what the user told it again. The form is still the one on screen while one waits.
+ */
+export const FILL_QUESTION_KINDS: ReadonlySet<string> = new Set([
+  'ask_person',
+  'review_drafts',
+  'takeover',
+  'budget',
+  'paused',
+  'await_directive',
+]);
+
 export const applyQuestionSchema = z.discriminatedUnion('kind', [
   /** "Fill it for me" or "I'll apply myself". */
   z.object({ kind: z.literal('choose_apply_mode'), agent: z.boolean() }),

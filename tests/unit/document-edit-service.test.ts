@@ -278,6 +278,35 @@ describe('editing', () => {
     expect(rows('resume')).toHaveLength(1);
   });
 
+  it('is open while the browser agent waits for the user, and writes the files again', async () => {
+    setStatus('applying');
+    expect(service.edit(id, 'resume', [say('Nurse who works nights.')], 'c')).toEqual({
+      ok: false,
+      reason: 'busy',
+    });
+    let waiting = false;
+    const filling = new DocumentEditService({
+      database,
+      applications,
+      runs: { list: () => runViews, busy: false } as unknown as RunService,
+      job: () => job,
+      resumes: () => [base],
+      letterSamples: () => [],
+      onChange: () => {},
+      fillWaiting: () => waiting,
+    });
+    // Filling: the files may be going up right now.
+    expect(filling.edit(id, 'resume', [say('Nurse who works nights.')], 'c')).toEqual({
+      ok: false,
+      reason: 'busy',
+    });
+    waiting = true;
+    expect(filling.edit(id, 'resume', [say('Nurse who works nights.')], 'c')).toMatchObject({
+      ok: true,
+    });
+    await vi.waitFor(() => expect(exports).toContain(id));
+  });
+
   it('is busy while Alex works, and open while the run waits at the review', () => {
     setStatus('working');
     expect(service.edit(id, 'resume', [say('Nurse who works nights.')], 'c')).toEqual({

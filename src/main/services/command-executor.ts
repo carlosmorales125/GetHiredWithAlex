@@ -4,7 +4,9 @@ import {
   type ApplicationStatus,
   type DocumentVersion,
 } from '@shared/application';
-import type { CommandContext } from '@shared/command-context';
+import { randomUUID } from 'node:crypto';
+import type { VoiceFillAction } from '@shared/application';
+import type { CommandContext, ContextField, FormContext } from '@shared/command-context';
 import type { Command } from '@shared/commands';
 import { changeParts } from '@shared/document-changes';
 import type {
@@ -13,6 +15,7 @@ import type {
   DocumentPart,
   DocumentPath,
 } from '@shared/document-edits';
+import type { Directive } from '@shared/directives';
 import type { InterruptAnswerResult, PendingInterrupt } from '@shared/interrupts';
 import { cleanJobUrl, type LinksResult } from '@shared/job';
 import type { KnownValue } from '@shared/personal';
@@ -21,6 +24,7 @@ import type { ExecResult, Reply } from '@shared/replies';
 import type { ScreenName } from '@shared/screen-context';
 import { settingsPatchSchema, type Settings } from '@shared/settings';
 import { choose } from '../harness/voice/guard-command';
+import { resolveField } from '../harness/voice/resolve-field';
 import {
   entryNamed,
   partOf,
@@ -32,6 +36,7 @@ import type { LastReadDocument } from '../voice/last-edited';
 import { readableText } from '../voice/read-aloud';
 import type { DocumentEditService } from './document-edit-service';
 import type { EditRequest } from './edit-run-service';
+import type { DirectiveNote } from './apply-service';
 import type { AnswerDetails } from './interrupt-service';
 
 /**
@@ -111,6 +116,29 @@ export const EXECUTOR_REPLY_KEYS = [
   // The command service's.
   'reply.busy',
   'reply.cancelled',
+  // The form the browser agent fills: what Alex will do with what the person said.
+  'reply.notReady.form',
+  'reply.notKnown.field',
+  'reply.clarify.value',
+  'reply.directive.value',
+  'reply.directive.skip',
+  'reply.directive.upload',
+  'reply.directive.skipOptional',
+  'reply.directive.nextPage',
+  'reply.directive.pause',
+  'reply.directive.takeOver',
+  'reply.directive.resumed',
+  'reply.directive.notPaused',
+  // A follow-up: the run ended before it used what the person said.
+  'reply.directive.dropped',
+  'reply.remaining.none',
+  'reply.remaining.required',
+  'reply.remaining.optional',
+  'reply.remaining.both',
+  'reply.explain.field',
+  'reply.explain.options',
+  // A change to a document whose old file the form being filled holds.
+  'reply.editedUpload',
 ] as const;
 export type ExecutorReplyKey = (typeof EXECUTOR_REPLY_KEYS)[number];
 
@@ -233,6 +261,30 @@ export interface CommandExecutorOptions {
      * False when there was none.
      */
     cancelEdit: (applicationId: string | null) => boolean;
+  };
+  /**
+   * The form the browser agent fills (V4). Commands only hand the application's own run what the
+   * person said, as directives: never a click or a key press of their own (rule 4k). Missing:
+   * no form is ever being filled.
+   */
+  apply?: {
+    /** The automatic pace: the run's mailbox. False when the application isn't filling. */
+    direct(id: string, directive: Directive, note: DirectiveNote): Promise<boolean>;
+    /** Filling together: the answer at `await_directive`. */
+    together(id: string, directives: readonly Directive[], note: DirectiveNote): Promise<boolean>;
+    /** What Your details or saved answers hold for a field, found by code; null when nothing. */
+    lookup(
+      id: string,
+      field: ContextField,
+      source?: 'personal_data' | 'answer_bank',
+    ): string | null;
+    /** The file field on the form being filled that holds the document's old file, if any. */
+    uploadedFile(id: string, kind: DocumentKind): string | null;
+    /** Notes something the person told Alex while it filled, for the fill log. */
+    noteVoice(
+      id: string,
+      entry: { heard: string; label: string | null; did: VoiceFillAction },
+    ): void;
   };
   /** A text in the `voice` namespace, in the app's language: the wishes Alex writes with. */
   words: (key: string) => string;
@@ -370,18 +422,19 @@ export class CommandExecutor {
         return this.atReview(command, context);
       case 'read_aloud':
         return this.afterFlush(context, () => this.read(command, context));
-      // The browser (V4) and saving what was said come later.
       case 'fill_field':
       case 'change_answer':
       case 'skip_field':
       case 'skip_optional':
       case 'explain_field':
       case 'list_remaining':
-      case 'scroll':
       case 'next_page':
       case 'pause_agent':
       case 'resume_agent':
       case 'take_over':
+        return this.onForm(runId, command, context, held, request);
+      // Scrolling and saving what was said come later.
+      case 'scroll':
       case 'where_is_submit':
       case 'save_to_personal_data':
       case 'save_to_answer_bank':
@@ -462,12 +515,16 @@ export class CommandExecutor {
     }
     this.options.documents.lastEdited.set(applicationId, kind, remembered);
     const now = this.latest(applicationId, kind);
+    // A JSON array: entries' names may hold any character.
+    const changes = JSON.stringify(changeParts(result.changes, now?.content));
+    // The form being filled holds the old file: Alex says so, and offers to upload the new one.
+    const field = this.options.apply?.uploadedFile(applicationId, kind) ?? null;
     return {
       result: 'done',
-      reply: reply('reply.edited', {
-        // A JSON array: entries' names may hold any character.
-        changes: JSON.stringify(changeParts(result.changes, now?.content)),
-      }),
+      reply:
+        field === null
+          ? reply('reply.edited', { changes })
+          : reply('reply.editedUpload', { changes, field }),
       documentVersionId: now?.id ?? null,
     };
   }
@@ -739,6 +796,149 @@ export class CommandExecutor {
     }
   }
 
+  /**
+   * A command about the form the browser agent fills, for the application whose form it is (the
+   * open one, or with none open the one being filled: `context.form`), never another. What the
+   * person said becomes a directive for that application's own run, which uses it at its next
+   * page read, through its fill plan and guards; questions about the page are answered by code
+   * from the fields the run last read. Nothing here clicks, types or asks a model.
+   */
+  private async onForm(
+    runId: string,
+    command: Extract<
+      Command,
+      {
+        name:
+          | 'fill_field'
+          | 'change_answer'
+          | 'skip_field'
+          | 'skip_optional'
+          | 'explain_field'
+          | 'list_remaining'
+          | 'next_page'
+          | 'pause_agent'
+          | 'resume_agent'
+          | 'take_over';
+      }
+    >,
+    context: CommandContext,
+    held: Record<string, string>,
+    request: string,
+  ): Promise<ExecResult> {
+    const form = context.form ?? null;
+    const { apply } = this.options;
+    if (!form || !apply) return ended('clarified', 'reply.notReady.form');
+    const id = form.applicationId;
+    const send = async (
+      directive: Directive,
+      did: VoiceFillAction,
+      done: ExecResult,
+    ): Promise<ExecResult> => {
+      const note = { commandRunId: runId, did };
+      // Filling together, the run waits for what to do: the answer lets it go on with this.
+      const sent =
+        this.options.interrupts.pending(id)?.kind === 'await_directive'
+          ? await apply.together(id, [directive], note)
+          : await apply.direct(id, directive, note);
+      return sent ? done : ended('failed', 'reply.notReady.form');
+    };
+    const base = { id: randomUUID(), said: request.slice(0, 2_000) };
+    switch (command.name) {
+      case 'list_remaining':
+        return remaining(form);
+      case 'skip_optional':
+        return send(
+          { ...base, kind: 'skip_optional' },
+          'skip_optional',
+          ended('done', 'reply.directive.skipOptional'),
+        );
+      case 'next_page':
+        return send(
+          { ...base, kind: 'next_page' },
+          'next_page',
+          ended('done', 'reply.directive.nextPage'),
+        );
+      case 'pause_agent':
+        return send({ ...base, kind: 'pause' }, 'pause', ended('done', 'reply.directive.pause'));
+      case 'take_over':
+        return send(
+          { ...base, kind: 'pause' },
+          'take_over',
+          ended('done', 'reply.directive.takeOver'),
+        );
+      case 'resume_agent':
+        return this.resumeFill(id, request);
+      case 'explain_field':
+      case 'skip_field':
+      case 'fill_field':
+      case 'change_answer':
+        break;
+    }
+    // The guard found the field on the same fields; found again here, never rewritten by a model.
+    const found = resolveField(command.args.field, form.fields);
+    if (!found.ok) return { result: 'clarified', reply: found.reply };
+    const { field } = found;
+    switch (command.name) {
+      case 'explain_field':
+        return explain(field);
+      case 'skip_field':
+        return send(
+          { ...base, kind: 'skip', label: field.label },
+          'skip',
+          ended('done', 'reply.directive.skip', { field: field.label }),
+        );
+      case 'fill_field':
+      case 'change_answer':
+        break;
+    }
+    // An upload field takes only the application's own file, again: never one the person names.
+    if (field.kind === 'file') {
+      return send(
+        { ...base, kind: 'upload', label: field.label },
+        'upload',
+        ended('done', 'reply.directive.upload', { field: field.label }),
+      );
+    }
+    let value: string | null;
+    if (command.args.value !== undefined) {
+      value = this.fill(command.args.value, held);
+      if (value === null) return ended('failed', 'reply.again');
+    } else {
+      const source = command.name === 'fill_field' ? command.args.source : undefined;
+      value = apply.lookup(id, field, source);
+      if (value === null) return ended('clarified', 'reply.notKnown.field', { field: field.label });
+    }
+    if (value.trim() === '') return ended('clarified', 'reply.clarify.value');
+    return send(
+      { ...base, kind: 'value', label: field.label, value },
+      'value',
+      ended('done', 'reply.directive.value', { field: field.label }),
+    );
+  }
+
+  /** "Continue": the answer Continue to the pause (or to filling together's question). */
+  private async resumeFill(id: string, request: string): Promise<ExecResult> {
+    const pending = this.options.interrupts.pending(id);
+    if (pending?.kind !== 'paused' && pending?.kind !== 'await_directive') {
+      return ended('clarified', 'reply.directive.notPaused');
+    }
+    const outcome = await this.options.interrupts.answer(id, pending.key, 'continue');
+    switch (outcome) {
+      case 'ok':
+        this.options.apply?.noteVoice(id, {
+          heard: request.slice(0, 2_000),
+          label: null,
+          did: 'resume',
+        });
+        return ended('done', 'reply.directive.resumed');
+      case 'changed':
+      case 'gone':
+        return ended('failed', 'reply.answer.movedOn');
+      case 'not_offered':
+        return ended('failed', 'reply.answer.notOffered');
+    }
+  }
+
   private needsYou(): ExecResult {
     const waiting = this.options.queue.view().items.filter(({ state }) => state === 'needs_you');
     if (waiting.length === 0) return ended('done', 'reply.needsYou.none', { count: 0 });
@@ -870,4 +1070,52 @@ export class CommandExecutor {
     });
     return missing ? null : filled;
   }
+}
+
+/** The most labels a list of what is left names; the rest are counted. */
+const MAX_LISTED = 15;
+
+/**
+ * What is still empty on the page, as the run last read it: the required fields first, then the
+ * optional ones. Labels only, never a value; code, no model.
+ */
+function remaining(form: FormContext): ExecResult {
+  const empty = form.fields.filter((field) => !field.filled && field.kind !== 'password');
+  const labels = (required: boolean) => [
+    ...new Set(empty.filter((field) => field.required === required).map(({ label }) => label)),
+  ];
+  const required = labels(true);
+  const optional = labels(false);
+  // A JSON array each: labels may hold any character.
+  const list = (all: string[]) => JSON.stringify(all.slice(0, MAX_LISTED));
+  if (required.length > 0 && optional.length > 0) {
+    return ended('done', 'reply.remaining.both', {
+      required: list(required),
+      optional: list(optional),
+    });
+  }
+  if (required.length > 0)
+    return ended('done', 'reply.remaining.required', { required: list(required) });
+  if (optional.length > 0)
+    return ended('done', 'reply.remaining.optional', { optional: list(optional) });
+  return ended('done', 'reply.remaining.none');
+}
+
+/**
+ * What a field is, from the page's own words: its label, whether the page marks it required, its
+ * kind and its choices. Never what to put in it: Alex suggests no answer, least of all to an
+ * equal-opportunity question.
+ */
+function explain(field: ContextField): ExecResult {
+  const params = {
+    field: field.label,
+    need: field.required ? 'required' : 'optional',
+    fieldKind: field.kind,
+  };
+  return field.options.length > 0
+    ? ended('done', 'reply.explain.options', {
+        ...params,
+        options: JSON.stringify(field.options.slice(0, MAX_LISTED * 2)),
+      })
+    : ended('done', 'reply.explain.field', params);
 }

@@ -18,6 +18,12 @@ export const directiveSchema = z.discriminatedUnion('kind', [
   }),
   /** Leave the field with this label empty. */
   z.strictObject({ ...base, kind: z.literal('skip'), label: z.string().min(1).max(500) }),
+  /**
+   * Upload the application's own file to the field with this label again, as after a change to
+   * the document (the form still holds the old file). Never a file the user names: only the
+   * application's own, and through the guards like any upload. For this page only.
+   */
+  z.strictObject({ ...base, kind: z.literal('upload'), label: z.string().min(1).max(500) }),
   /** Leave out every field the page doesn't mark required, for the rest of the run. */
   z.strictObject({ ...base, kind: z.literal('skip_optional') }),
   /** Stop at the next step and wait for Continue or Stop. */

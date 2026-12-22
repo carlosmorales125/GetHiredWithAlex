@@ -409,6 +409,21 @@
       "failed": "Die Seite hat es nicht übernommen"
     },
     "job": "Über den Job",
-    "requirements": "Was der Job verlangt"
+    "requirements": "Was der Job verlangt",
+    "voice": {
+      "form": "Das ganze Formular",
+      "said": "Sie sagten „{heard}“",
+      "did": {
+        "value": "Ihre Antwort eingetragen",
+        "skip": "Leer gelassen",
+        "skip_optional": "Freiwillige Fragen ausgelassen",
+        "upload": "Neue Datei hochgeladen",
+        "pause": "Pausiert",
+        "take_over": "Ihnen die Seite überlassen",
+        "resume": "Weitergemacht",
+        "next_page": "Zur nächsten Seite gegangen",
+        "dropped": "Nicht genutzt: Ausfüllen war vorher zu Ende"
+      }
+    }
   }
 }

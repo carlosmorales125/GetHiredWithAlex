@@ -144,7 +144,7 @@ function already(field: PageField, value: string): boolean {
 }
 
 /** The saved answer to a question, for this company before any company. */
-function bankFor(answers: readonly SavedAnswer[], company: string | null) {
+export function bankFor(answers: readonly SavedAnswer[], company: string | null) {
   return (question: string): SavedAnswer | null => {
     const key = questionKey(question);
     const same = answers.filter((answer) => questionKey(answer.question) === key);
@@ -204,6 +204,11 @@ export function planPage(input: {
    * questions, and still go up.
    */
   skipOptional?: boolean;
+  /**
+   * Question keys of fields the user gave a new value for while Alex filled ("change the phone
+   * to …"): typed again even though the page shows them filled. Only fields with a given value.
+   */
+  retype?: readonly string[];
 }): PagePlan {
   const { page, setup, given, drafted, tries, uploaded } = input;
   const classified = input.classified ?? {};
@@ -272,9 +277,9 @@ export function planPage(input: {
       continue;
     }
     if (field.kind !== 'value') continue;
-    if (field.filled) continue;
-
     const answer = given[key];
+    if (field.filled && !(input.retype?.includes(key) && answer?.value != null)) continue;
+
     if ((tries[key] ?? 0) >= 2) {
       if (answer?.value === null) continue;
       if (answer) return { next: 'takeover', reason: 'stuck', ...notes };

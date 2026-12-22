@@ -409,6 +409,21 @@
       "failed": "A página não aceitou"
     },
     "job": "Sobre a vaga",
-    "requirements": "O que a vaga exige"
+    "requirements": "O que a vaga exige",
+    "voice": {
+      "form": "O formulário inteiro",
+      "said": "Você disse \"{heard}\"",
+      "did": {
+        "value": "Colocou sua resposta",
+        "skip": "Deixou em branco",
+        "skip_optional": "Deixou de fora as perguntas opcionais",
+        "upload": "Enviou o arquivo novo",
+        "pause": "Pausou",
+        "take_over": "Deixou a página com você",
+        "resume": "Continuou",
+        "next_page": "Seguiu para a próxima página",
+        "dropped": "Não usado: o preenchimento terminou antes"
+      }
+    }
   }
 }

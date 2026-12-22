@@ -28,7 +28,11 @@ const VERSIONS = [
   { id: 'version-2', kind: 'resume', version: 2, content: resume },
 ] as DocumentVersion[];
 
-function setup(views: RunView[] = [], versions: DocumentVersion[] = VERSIONS) {
+function setup(
+  views: RunView[] = [],
+  versions: DocumentVersion[] = VERSIONS,
+  uploadedFile?: (applicationId: string, kind: string) => string | null,
+) {
   let busy = false;
   const started: { graph: string; input: unknown; id: string }[] = [];
   const ended: { runId: string; reply: Reply; versionId: string | null }[] = [];
@@ -76,6 +80,7 @@ function setup(views: RunView[] = [], versions: DocumentVersion[] = VERSIONS) {
     language: () => 'en',
     next,
     onEnded: (runId, reply, versionId) => ended.push({ runId, reply, versionId }),
+    ...(uploadedFile ? { uploadedFile } : {}),
   });
   const finish = (status: RunView['status'], more: Partial<RunView> = {}) => {
     const view = views.find(({ id }) => id === started.at(-1)!.id)!;
@@ -147,6 +152,19 @@ describe('the edit runs', () => {
       ...asked,
       instruction: 'x',
       key: COMMAND,
+    });
+  });
+
+  it('offers to replace the upload when the form being filled holds the old file', () => {
+    const { service, finish, ended } = setup([], VERSIONS, (_id, kind) =>
+      kind === 'resume' ? 'Resume/CV' : null,
+    );
+    service.request(request());
+    service.startNext();
+    finish('done', { result: { result: { ok: true, version: 2, stated: [] } } });
+    expect(ended[0]!.reply).toEqual({
+      key: 'reply.editedUpload',
+      params: { changes: expect.stringContaining('summary') as unknown, field: 'Resume/CV' },
     });
   });
 

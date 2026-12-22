@@ -190,7 +190,33 @@
     "readingPart": "{text} C’est la première partie. Demandez une section ou un paragraphe pour entendre la suite.",
     "nothingToRead": "Il n’y a rien à lire ici.",
     "readingShownOnly": "Le texte est à l’écran. Alex ne lit pas les informations personnelles avec une voix OpenRouter.",
-    "statedOffer": "C’est fait. Alex a modifié : {changes}. Vous pouvez ajouter ceci à votre CV de base depuis la vérification."
+    "statedOffer": "C’est fait. Alex a modifié : {changes}. Vous pouvez ajouter ceci à votre CV de base depuis la vérification.",
+    "notKnown": {
+      "field": "Vos informations et vos réponses enregistrées n’ont rien pour « {field} ». Que faut-il y mettre ?"
+    },
+    "directive": {
+      "value": "D’accord. Je mettrai cela dans « {field} ».",
+      "skip": "D’accord. Je laisserai « {field} » vide.",
+      "upload": "D’accord. J’enverrai le nouveau fichier dans « {field} ».",
+      "skipOptional": "D’accord. Je laisserai de côté les questions qui ne sont pas obligatoires.",
+      "nextPage": "D’accord. Je passe à la page suivante.",
+      "pause": "D’accord. Je ferai une pause après cette étape. Dites « continuer » quand vous le souhaitez.",
+      "takeOver": "Allez-y. Alex ne touchera pas à la page tant que vous n’aurez pas dit « continuer ».",
+      "resumed": "D’accord. Je reprends le formulaire.",
+      "notPaused": "Le remplissage n’est pas en pause pour le moment.",
+      "dropped": "Le remplissage s’est terminé avant que je puisse utiliser ce que vous avez dit."
+    },
+    "remaining": {
+      "none": "Plus rien n’est vide sur cette page.",
+      "required": "Encore vides et obligatoires : {required}.",
+      "optional": "Seules des questions facultatives sont encore vides : {optional}.",
+      "both": "Encore vides et obligatoires : {required}. Facultatives : {optional}."
+    },
+    "explain": {
+      "field": "« {field} » est {need, select, required {obligatoire} other {facultatif}}. Il attend {fieldKind, select, select {un choix dans une liste} radio {un choix parmi plusieurs} checkbox {une case à cocher} file {un fichier à envoyer} date {une date} number {un nombre} email {une adresse e-mail} tel {un numéro de téléphone} url {un lien} textarea {une réponse écrite plus longue} other {une courte réponse écrite}}.",
+      "options": "« {field} » est {need, select, required {obligatoire} other {facultatif}}. Il attend {fieldKind, select, select {un choix dans une liste} radio {un choix parmi plusieurs} checkbox {une case à cocher} file {un fichier à envoyer} date {une date} number {un nombre} email {une adresse e-mail} tel {un numéro de téléphone} url {un lien} textarea {une réponse écrite plus longue} other {une courte réponse écrite}}. Les choix sont {options}."
+    },
+    "editedUpload": "C’est fait. Alex a modifié : {changes}. Le formulaire contient encore l’ancien fichier dans « {field} ». Dites « envoie le nouveau fichier » pour le remplacer."
   },
   "placeholder": {
     "dictated": "(ce que vous avez saisi)",

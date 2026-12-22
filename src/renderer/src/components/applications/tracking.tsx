@@ -142,14 +142,22 @@ function Cost({ application }: { application: ApplicationSummary }) {
   );
 }
 
+/** What the user said while Alex filled, with its values as words saying where they came from. */
+function heardText(heard: string, t: (key: string) => string): string {
+  return heard.replace(/\{\{([^{}]+)\}\}/g, (_, name: string) =>
+    t(/^dictated\.\d+$/.test(name) ? 'voice:placeholder.dictated' : 'voice:placeholder.known'),
+  );
+}
+
 function FillLog({ application }: { application: ApplicationSummary }) {
   const { t } = useTranslation('applications');
   const caption = useId();
   if (application.fillLog.length === 0) return null;
+  const fields = application.fillLog.filter((entry) => 'status' in entry).length;
   return (
     <details className="mt-5">
       <summary className="min-h-6 w-fit cursor-pointer font-semibold text-primary underline-offset-4 hover:underline">
-        {t('track.fillLog', { count: application.fillLog.length })}
+        {t('track.fillLog', { count: fields })}
       </summary>
       <ScrollX labelledBy={caption} className="mt-2">
         <table className="w-full text-start">
@@ -170,15 +178,29 @@ function FillLog({ application }: { application: ApplicationSummary }) {
             </tr>
           </thead>
           <tbody>
-            {application.fillLog.map((entry, index) => (
-              <tr key={index} className="border-t border-border">
-                <td className="pe-4 align-top">
-                  <bdi>{entry.label}</bdi>
-                </td>
-                <td className="pe-4 align-top">{t(`track.sources.${entry.source ?? 'none'}`)}</td>
-                <td className="align-top">{t(`track.results.${entry.status}`)}</td>
-              </tr>
-            ))}
+            {application.fillLog.map((entry, index) =>
+              'status' in entry ? (
+                <tr key={index} className="border-t border-border">
+                  <td className="pe-4 align-top">
+                    <bdi>{entry.label}</bdi>
+                  </td>
+                  <td className="pe-4 align-top">{t(`track.sources.${entry.source ?? 'none'}`)}</td>
+                  <td className="align-top">{t(`track.results.${entry.status}`)}</td>
+                </tr>
+              ) : (
+                <tr key={index} className="border-t border-border">
+                  <td className="pe-4 align-top">
+                    {entry.label === null ? t('track.voice.form') : <bdi>{entry.label}</bdi>}
+                  </td>
+                  <td className="pe-4 align-top">
+                    {t('track.voice.said', {
+                      heard: `\u2068${heardText(entry.heard, (key) => t(key as never))}\u2069`,
+                    })}
+                  </td>
+                  <td className="align-top">{t(`track.voice.did.${entry.did}`)}</td>
+                </tr>
+              ),
+            )}
           </tbody>
         </table>
       </ScrollX>

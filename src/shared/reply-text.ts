@@ -113,6 +113,17 @@ export function replyText(
     if (changes.length === 0) return t('voice:reply.done');
     values.changes = new Intl.ListFormat(language, { type: 'conjunction' }).format(changes);
   }
+  // A form's field, by its label as the page shows it; what is left on the page, as lists.
+  if ('field' in given) values.field = isolate(text('field'));
+  if ('need' in given) values.need = text('need');
+  if ('fieldKind' in given) values.fieldKind = text('fieldKind');
+  for (const name of ['required', 'optional'] as const) {
+    if (name in given) {
+      values[name] = new Intl.ListFormat(language, { type: 'conjunction' }).format(
+        listOf(given[name]).map(isolate),
+      );
+    }
+  }
   // A document read aloud: as code wrote it from the saved document, set apart as one run of text.
   if ('text' in given) values.text = isolate(text('text'));
   if ('companies' in given) {

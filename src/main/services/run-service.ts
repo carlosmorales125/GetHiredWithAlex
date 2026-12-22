@@ -26,6 +26,8 @@ interface Options {
   onPage?: (runId: string, page: Page) => void;
   /** The browser agent has read a form's page: its fields, never their values; null off its site. */
   onForm?: (runId: string, form: FormRead) => void;
+  /** A run took these directives from its mailbox (their ids only). */
+  onTaken?: (runId: string, ids: string[]) => void;
   /** More runs whose progress must stay, such as commands that wait for a yes (their own lane). */
   keep?: () => string[];
   /**
@@ -172,6 +174,7 @@ export class RunService {
     if (event.type === 'harness:progress') {
       if (event.payload.page) this.options.onPage?.(runId, event.payload.page);
       if (event.payload.form !== undefined) this.options.onForm?.(runId, event.payload.form);
+      if (event.payload.taken) this.options.onTaken?.(runId, event.payload.taken);
       const view = this.views.get(runId);
       if (view) this.show({ ...view, step: event.payload.finishedNode });
       return;

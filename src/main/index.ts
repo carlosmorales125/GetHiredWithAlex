@@ -321,6 +321,7 @@ async function start(environment: Environment): Promise<void> {
     onPage: (runId, page) => jobs.pageRead(runId, page),
     // An apply run's id is its application's.
     onForm: (runId, form) => apply.formRead(runId, form),
+    onTaken: (runId, ids) => apply.taken(runId, ids),
     // An edit run's requests count toward its application's documents, as History shows them.
     chargeTo: (runId) => editRuns?.applicationOf(runId) ?? null,
     // Commands run in their own lane, and one waiting for a yes keeps its progress.
@@ -497,6 +498,9 @@ async function start(environment: Environment): Promise<void> {
     letterSamples: () => letters.forApplication().letterSamples,
     onChange: (id) => send('documents:changed', { id }),
     known: () => knownValues(personal.list()),
+    // While the browser agent waits at one of its questions, the documents may change: the form
+    // is offered the new file.
+    fillWaiting: (id) => apply.fillWaiting(id),
   });
   // Requests such as "make the summary shorter": a run each, in the applications' lane.
   editRuns = new EditRunService({
@@ -507,6 +511,8 @@ async function start(environment: Environment): Promise<void> {
     language: () => appearance().language,
     next,
     onEnded: (commandRunId, reply, versionId) => commands?.followUp(commandRunId, reply, versionId),
+    // The form being filled holds the document's old file: the reply offers the new one.
+    uploadedFile: (id, kind) => apply.uploadedFile(id, kind),
   });
 
   const apply: ApplyService = new ApplyService({
@@ -578,6 +584,9 @@ async function start(environment: Environment): Promise<void> {
     next,
     toFront: (jobId) => jobs.toFront(jobId),
     applied: (jobId) => jobs.setBatch(jobId, 'documents'),
+    // What a command told the run, which ended before it used it: the command's follow-up.
+    onDropped: (commandRunId) =>
+      commands?.followUp(commandRunId, { key: 'reply.directive.dropped', params: {} }),
     onChange: () => {
       send('applications:changed', applications.list());
       sendQueue();
@@ -701,6 +710,13 @@ async function start(environment: Environment): Promise<void> {
       startEdit: (edit) => editRuns?.request(edit) ?? false,
       editing: (id) => editRuns?.editing(id) ?? false,
       cancelEdit: (id) => editRuns?.cancel(id) ?? false,
+    },
+    apply: {
+      direct: (id, directive, note) => apply.direct(id, directive, note),
+      together: (id, directives, note) => apply.together(id, directives, note),
+      lookup: (id, field, source) => apply.lookup(id, field, source),
+      uploadedFile: (id, kind) => apply.uploadedFile(id, kind),
+      noteVoice: (id, entry) => apply.noteVoice(id, entry),
     },
     words: (key) => i18n.getFixedT(voiceLanguage(), 'voice')(key as never),
     reading: {

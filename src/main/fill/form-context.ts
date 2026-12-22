@@ -24,7 +24,12 @@ const EQUAL_OPPORTUNITY: ReadonlySet<string> = new Set([
  */
 export function contextFields(
   fields: readonly PageField[],
-  setup: { language: FormLanguage; jobCountry?: CountryCode | null | undefined },
+  setup: {
+    language: FormLanguage;
+    jobCountry?: CountryCode | null | undefined;
+    /** Whether Alex uploaded a file to the field with this label (as asked) on this page. */
+    uploaded?: (label: string) => boolean;
+  },
 ): ContextField[] {
   const jobCountry = setup.jobCountry ?? null;
   return fields.slice(0, MAX_CONTEXT_FIELDS).map((page) => {
@@ -42,7 +47,10 @@ export function contextFields(
       kind,
       required: field.required,
       options: (field.options ?? []).slice(0, 200).map((option) => option.slice(0, 500)),
-      filled: field.filled,
+      filled:
+        field.kind === 'file'
+          ? field.filled || (setup.uploaded?.(field.label) ?? false)
+          : field.filled,
       key,
       sensitive: reason === 'sensitive' || (key !== null && EQUAL_OPPORTUNITY.has(key)),
       idNumber: reason === 'id',

@@ -1,18 +1,23 @@
 import { eq } from 'drizzle-orm';
+import type { VoiceFillAction, VoiceLogEntry } from '@shared/application';
 import {
   applyAnswerSchema,
   applyQuestionSchema,
+  FILL_QUESTION_KINDS,
   type ApplyAnswer,
   type ApplyInput,
   type FillEntry,
   type FillSetup,
 } from '@shared/apply';
-import type { FormContext } from '@shared/command-context';
+import type { ContextField, FormContext } from '@shared/command-context';
 import { directiveSchema, MAX_DIRECTIVES, type Directive } from '@shared/directives';
+import type { DocumentKind } from '@shared/document-edits';
 import { graphContracts } from '@shared/harness';
 import type { Settings } from '@shared/settings';
 import type { AlexDatabase } from '../db';
 import { applications, jobs } from '../db/schema';
+import { knownAnswer } from '../fill/known-answer';
+import { fileFor } from '../fill/plan-page';
 import type { RunService } from './run-service';
 
 interface Options {
@@ -38,8 +43,27 @@ interface Options {
   toFront?: (jobId: string) => void;
   /** Applying for the job is over, however it ended: the queue doesn't start it again. */
   applied?: (jobId: string) => void;
+  /**
+   * The run ended before it took what a command told it: the command's follow-up reply says so.
+   */
+  onDropped?: (commandRunId: string) => void;
   onChange: () => void;
 }
+
+/** Who told the run a directive, and what Alex does with it, for the fill log and its reply. */
+export interface DirectiveNote {
+  commandRunId: string;
+  did: VoiceFillAction;
+}
+
+/** A directive handed to a run that it hasn't taken yet. In memory only. */
+interface Sent extends DirectiveNote {
+  heard: string;
+  label: string | null;
+}
+
+/** The most entries of what the user said a fill log keeps. */
+const MAX_VOICE_LOG = 100;
 
 /** What the fill log keeps: never the values, which stay in Your details. */
 const logOf = (fills: FillEntry[]) =>
@@ -72,14 +96,7 @@ const FILL_STEPS = new Set([
   'budget',
 ]);
 /** The fill's questions, after which the run reads the page and its directives again. */
-const FILL_QUESTIONS = new Set([
-  'ask_person',
-  'review_drafts',
-  'takeover',
-  'budget',
-  'paused',
-  'await_directive',
-]);
+const FILL_QUESTIONS = FILL_QUESTION_KINDS;
 const kindOf = (question: unknown) =>
   typeof question === 'object' && question !== null && 'kind' in question
     ? String(question.kind)
@@ -92,6 +109,10 @@ const kindOf = (question: unknown) =>
 export class ApplyService {
   /** The last form each application's browser agent read: fields, never values. In memory only. */
   private readonly forms = new Map<string, Omit<FormContext, 'applicationId'>>();
+  /** Directives each run was handed and hasn't taken yet, by their id. In memory only. */
+  private readonly sent = new Map<string, Map<string, Sent>>();
+  /** What the user told each run while it filled, for its fill log. In memory only. */
+  private readonly voiceLog = new Map<string, VoiceLogEntry[]>();
 
   constructor(private readonly options: Options) {
     const known = new Set(options.runs.list().map(({ id }) => id));
@@ -172,15 +193,18 @@ export class ApplyService {
    * before the mode is chosen, applying by hand or at the review. A directive only changes what
    * the fill plan knows: it never clicks or sends anything by itself.
    */
-  async direct(id: string, directive: Directive): Promise<boolean> {
+  async direct(id: string, directive: Directive, note?: DirectiveNote): Promise<boolean> {
     const parsed = directiveSchema.safeParse(directive);
     if (!parsed.success) return false;
     if (!this.filling(id)) return false;
+    // Noted before it is sent: the run may take it before the worker's reply arrives.
+    if (note) this.track(id, parsed.data, note);
     try {
       await this.options.runs.direct(id, parsed.data);
       return true;
     } catch {
       // Lost when the worker can't take it, as after a crash: the user says it again.
+      this.sent.get(id)?.delete(parsed.data.id);
       return false;
     }
   }
@@ -192,7 +216,11 @@ export class ApplyService {
    * it, never is (rule 4g). The run takes them after it reads the page again. False when the run
    * isn't waiting there, or a directive isn't one.
    */
-  async together(id: string, directives: readonly Directive[]): Promise<boolean> {
+  async together(
+    id: string,
+    directives: readonly Directive[],
+    note?: DirectiveNote,
+  ): Promise<boolean> {
     const parsed = directiveSchema.array().min(1).max(MAX_DIRECTIVES).safeParse(directives);
     if (!parsed.success) return false;
     const view = this.options.runs.list().find((run) => run.id === id && run.graph === GRAPH);
@@ -200,8 +228,81 @@ export class ApplyService {
     const question = applyQuestionSchema.safeParse(view.question);
     if (question.data?.kind !== 'await_directive') return false;
     // In the mailbox before the answer that lets the run take them.
-    for (const directive of parsed.data) await this.options.runs.direct(id, directive);
+    for (const directive of parsed.data) {
+      if (note) this.track(id, directive, note);
+      await this.options.runs.direct(id, directive);
+    }
     return this.answer(id, { action: 'direct' });
+  }
+
+  /** The run took these directives from its mailbox: what they asked goes in its fill log. */
+  taken(id: string, ids: readonly string[]): void {
+    const sent = this.sent.get(id);
+    if (!sent) return;
+    for (const directiveId of ids) {
+      const one = sent.get(directiveId);
+      if (!one) continue;
+      sent.delete(directiveId);
+      this.noteVoice(id, { heard: one.heard, label: one.label, did: one.did });
+    }
+  }
+
+  /** Something the user told Alex while it filled, for the fill log: never a value. */
+  noteVoice(id: string, entry: VoiceLogEntry): void {
+    this.voiceLog.set(id, [...(this.voiceLog.get(id) ?? []), entry].slice(-MAX_VOICE_LOG));
+  }
+
+  /**
+   * The value Your details or saved answers hold for a field of the form being filled, as the
+   * fill code finds it (never a model); null when they hold none. `source` limits where it comes
+   * from.
+   */
+  lookup(id: string, field: ContextField, source?: 'personal_data' | 'answer_bank'): string | null {
+    const setup = this.options.fillSetup(id);
+    return setup ? knownAnswer(field, setup, source) : null;
+  }
+
+  /**
+   * The label of the field on the form being filled that holds the application's file of this
+   * document, uploaded by Alex before the document changed; null when there is none.
+   */
+  uploadedFile(id: string, kind: DocumentKind): string | null {
+    const form = this.form(id);
+    const file = kind === 'resume' ? 'resume' : 'cover_letter';
+    const field = form?.fields.find(
+      (one) => one.kind === 'file' && one.filled && fileFor(one.label) === file,
+    );
+    return field?.label ?? null;
+  }
+
+  /** Whether the browser agent waits at one of its questions while it fills the form. */
+  fillWaiting(id: string): boolean {
+    const view = this.options.runs.list().find((run) => run.id === id && run.graph === GRAPH);
+    return view?.status === 'question' && FILL_QUESTIONS.has(kindOf(view.question));
+  }
+
+  private track(id: string, directive: Directive, note: DirectiveNote): void {
+    const sent = this.sent.get(id) ?? new Map<string, Sent>();
+    sent.set(directive.id, {
+      ...note,
+      heard: directive.said,
+      label: 'label' in directive ? directive.label : null,
+    });
+    this.sent.set(id, sent);
+  }
+
+  /** The run is over: what it never took is dropped, and each command that sent it says so. */
+  private dropSent(id: string): void {
+    const sent = this.sent.get(id);
+    this.sent.delete(id);
+    if (!sent) return;
+    const told = new Set<string>();
+    for (const one of sent.values()) {
+      this.noteVoice(id, { heard: one.heard, label: one.label, did: 'dropped' });
+      if (told.has(one.commandRunId)) continue;
+      told.add(one.commandRunId);
+      this.options.onDropped?.(one.commandRunId);
+    }
   }
 
   /** The browser agent read a page of the application's form; null: a page off the job's site. */
@@ -243,6 +344,8 @@ export class ApplyService {
       await runs.discard(id);
     }
     this.forms.delete(id);
+    this.dropSent(id);
+    this.voiceLog.delete(id);
     const row = this.row(id);
     if (!row) return;
     const stopped = row.status === 'applying' ? { status: 'documents_ready' } : {};
@@ -279,20 +382,27 @@ export class ApplyService {
   runsChanged(): void {
     const listed = new Set(this.options.runs.list().map(({ id }) => id));
     for (const id of this.forms.keys()) if (!listed.has(id)) this.forms.delete(id);
+    for (const id of this.sent.keys()) if (!listed.has(id)) this.dropSent(id);
+    for (const id of this.voiceLog.keys()) if (!listed.has(id)) this.voiceLog.delete(id);
     for (const view of this.options.runs.list()) {
       if (view.graph !== GRAPH) continue;
       // Stopped, failed or over: its page is no longer the one on screen. A run that goes on
       // reads it again first.
       if (view.status !== 'running' && view.status !== 'question') this.forms.delete(view.id);
+      // Over: what it never took is dropped. A stopped run that goes on still has its mailbox.
+      if (view.status === 'done') this.dropSent(view.id);
       if (view.status !== 'done' || !this.row(view.id)) continue;
       const result = graphContracts.apply.result.safeParse(view.result);
       const sent = result.success && result.data.outcome === 'submitted';
       const fills = result.success ? result.data.fills : [];
+      const said = this.voiceLog.get(view.id) ?? [];
+      this.voiceLog.delete(view.id);
+      const log = [...logOf(fills), ...said];
       this.change(view.id, {
         status: sent ? 'submitted' : 'documents_ready',
         submittedAt: sent ? Date.now() : null,
         // A run that filled nothing keeps the log of the last one that did.
-        ...(fills.length > 0 ? { fillLogJson: JSON.stringify(logOf(fills)) } : {}),
+        ...(log.length > 0 ? { fillLogJson: JSON.stringify(log) } : {}),
       });
       const jobId = this.row(view.id)?.jobId;
       if (jobId) this.options.applied?.(jobId);

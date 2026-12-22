@@ -409,6 +409,21 @@
       "failed": "Halaman tidak menerimanya"
     },
     "job": "Tentang pekerjaan",
-    "requirements": "Persyaratan pekerjaan"
+    "requirements": "Persyaratan pekerjaan",
+    "voice": {
+      "form": "Seluruh formulir",
+      "said": "Anda bilang \"{heard}\"",
+      "did": {
+        "value": "Mengisi jawaban Anda",
+        "skip": "Membiarkannya kosong",
+        "skip_optional": "Melewati pertanyaan opsional",
+        "upload": "Mengunggah file baru",
+        "pause": "Berhenti sejenak",
+        "take_over": "Menyerahkan halaman kepada Anda",
+        "resume": "Melanjutkan",
+        "next_page": "Lanjut ke halaman berikutnya",
+        "dropped": "Tidak dipakai: pengisian selesai lebih dulu"
+      }
+    }
   }
 }

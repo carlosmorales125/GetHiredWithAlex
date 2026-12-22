@@ -21,6 +21,7 @@ let opened: string[];
 let kept: [string, string, string][];
 let forgotten = 0;
 let noticeRead = true;
+let dropped: string[] = [];
 const SETUP: FillSetup = {
   company: 'Acme',
   language: 'en',
@@ -43,6 +44,7 @@ function create() {
     },
     onChange: () => service?.runsChanged(),
     onForm: (runId, form) => service?.formRead(runId, form),
+    onTaken: (runId, ids) => service?.taken(runId, ids),
   });
   service = new ApplyService({
     database,
@@ -62,6 +64,7 @@ function create() {
       kept.push([where, question, answer]);
       return true;
     },
+    onDropped: (commandRunId) => dropped.push(commandRunId),
     onChange: () => {},
   });
 }
@@ -110,6 +113,7 @@ beforeEach(() => {
   kept = [];
   forgotten = 0;
   noticeRead = true;
+  dropped = [];
   create();
 });
 afterEach(() => {
@@ -132,6 +136,102 @@ describe('ApplyService', () => {
     expect(await service.direct(id, { ...directive, id: 'd2' })).toBe(true);
     expect(directed()).toHaveLength(2);
     expect(directed()[0]).toEqual({ runId: id, directive });
+  });
+
+  it('logs what the run took, and says what it dropped when it ended before taking it', async () => {
+    const id = addApplication();
+    await service.start(id);
+    await vi.waitFor(() => expect(started()).toHaveLength(1));
+    says({ type: 'harness:progress', payload: { runId: id, finishedNode: 'plan_step' } });
+    const value = {
+      id: 'v1',
+      said: 'use {{dictated.0}} for the phone',
+      kind: 'value',
+      label: 'Phone',
+      value: '555 0100',
+    } as const;
+    // Sent between two page reads: held in the mailbox until the next read takes it.
+    expect(await service.direct(id, value, { commandRunId: 'cmd-1', did: 'value' })).toBe(true);
+    expect(
+      await service.direct(id, directive, { commandRunId: 'cmd-2', did: 'skip_optional' }),
+    ).toBe(true);
+    // The next read takes the value only; the other is still in the mailbox when the run ends.
+    says({
+      type: 'harness:progress',
+      payload: { runId: id, finishedNode: 'take_directives', taken: ['v1'] },
+    });
+    says({
+      type: 'harness:done',
+      payload: {
+        runId: id,
+        result: {
+          mode: 'agent',
+          outcome: 'not_now',
+          fills: [{ label: 'Phone', value: '555 0100', source: 'user', status: 'filled' }],
+        },
+      },
+    });
+    // Only the command whose directive was never used hears it was dropped.
+    expect(dropped).toEqual(['cmd-2']);
+    const log = JSON.parse(statusOf(id).fillLogJson!) as unknown[];
+    expect(log).toEqual([
+      { label: 'Phone', source: 'user', status: 'filled' },
+      { heard: 'use {{dictated.0}} for the phone', label: 'Phone', did: 'value' },
+      { heard: 'skip optional questions', label: null, did: 'dropped' },
+    ]);
+    // The log never holds a value.
+    expect(statusOf(id).fillLogJson).not.toContain('555 0100');
+  });
+
+  it('drops what a stopped run never took, and forgets nothing it took', async () => {
+    const id = addApplication();
+    await service.start(id);
+    await vi.waitFor(() => expect(started()).toHaveLength(1));
+    says({ type: 'harness:interrupt', payload: { runId: id, question: { kind: 'paused' } } });
+    await service.direct(id, directive, { commandRunId: 'cmd-1', did: 'skip_optional' });
+    // A run paused by the queue still has its mailbox: nothing is dropped.
+    says({ type: 'harness:cancelled', payload: { runId: id } });
+    expect(dropped).toEqual([]);
+    await service.stop(id);
+    expect(dropped).toEqual(['cmd-1']);
+  });
+
+  it('names the upload field that holds the old file, only while the form is filled', async () => {
+    const id = addApplication();
+    await service.start(id);
+    await vi.waitFor(() => expect(started()).toHaveLength(1));
+    const field = {
+      label: 'Resume/CV',
+      kind: 'file' as const,
+      required: false,
+      options: [],
+      key: null,
+      sensitive: false,
+      idNumber: false,
+      payNow: false,
+    };
+    says({
+      type: 'harness:progress',
+      payload: {
+        runId: id,
+        finishedNode: 'snapshot_page',
+        form: {
+          language: 'en',
+          fields: [
+            { ...field, id: 'e1', filled: true },
+            { ...field, id: 'e2', label: 'Cover Letter', filled: false },
+          ],
+        },
+      },
+    });
+    expect(service.uploadedFile(id, 'resume')).toBe('Resume/CV');
+    // Not uploaded yet: nothing to replace.
+    expect(service.uploadedFile(id, 'letter')).toBeNull();
+    expect(service.fillWaiting(id)).toBe(false);
+    says({ type: 'harness:interrupt', payload: { runId: id, question: { kind: 'paused' } } });
+    expect(service.fillWaiting(id)).toBe(true);
+    await service.stop(id);
+    expect(service.uploadedFile(id, 'resume')).toBeNull();
   });
 
   it('takes a directive at every question of the fill, where Alex reads the page again', async () => {

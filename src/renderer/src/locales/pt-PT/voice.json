@@ -190,7 +190,33 @@
     "readingPart": "{text} Esta é a primeira parte. Peça uma secção ou um parágrafo para ouvir o resto.",
     "nothingToRead": "Não há nada para ler aí.",
     "readingShownOnly": "O texto está no seu ecrã. O Alex não lê dados pessoais com uma voz da OpenRouter.",
-    "statedOffer": "Feito. Alex alterou: {changes}. Pode adicionar isto ao seu currículo base a partir da revisão."
+    "statedOffer": "Feito. Alex alterou: {changes}. Pode adicionar isto ao seu currículo base a partir da revisão.",
+    "notKnown": {
+      "field": "Os seus dados e respostas guardadas não têm nada para «{field}». O que deve ficar aí?"
+    },
+    "directive": {
+      "value": "Muito bem. Vou colocar isso em «{field}».",
+      "skip": "Muito bem. Vou deixar «{field}» em branco.",
+      "upload": "Muito bem. Vou carregar o ficheiro novo em «{field}».",
+      "skipOptional": "Muito bem. Vou deixar de fora as perguntas que não são obrigatórias.",
+      "nextPage": "Muito bem. Vou passar à página seguinte.",
+      "pause": "Muito bem. Vou fazer uma pausa depois deste passo. Diga «continuar» quando quiser.",
+      "takeOver": "Avance. Alex não vai mexer na página até dizer «continuar».",
+      "resumed": "Muito bem. A continuar com o formulário.",
+      "notPaused": "O preenchimento não está em pausa de momento.",
+      "dropped": "O preenchimento terminou antes de eu poder usar o que disse."
+    },
+    "remaining": {
+      "none": "Nada nesta página está por preencher.",
+      "required": "Ainda vazios e obrigatórios: {required}.",
+      "optional": "Só faltam perguntas opcionais: {optional}.",
+      "both": "Ainda vazios e obrigatórios: {required}. Opcionais: {optional}."
+    },
+    "explain": {
+      "field": "«{field}» é {need, select, required {obrigatório} other {opcional}}. Pede {fieldKind, select, select {uma opção de uma lista} radio {uma de várias opções} checkbox {uma caixa de verificação} file {um ficheiro para carregar} date {uma data} number {um número} email {um endereço de e-mail} tel {um número de telefone} url {uma ligação} textarea {uma resposta escrita mais longa} other {uma resposta escrita curta}}.",
+      "options": "«{field}» é {need, select, required {obrigatório} other {opcional}}. Pede {fieldKind, select, select {uma opção de uma lista} radio {uma de várias opções} checkbox {uma caixa de verificação} file {um ficheiro para carregar} date {uma data} number {um número} email {um endereço de e-mail} tel {um número de telefone} url {uma ligação} textarea {uma resposta escrita mais longa} other {uma resposta escrita curta}}. As opções são {options}."
+    },
+    "editedUpload": "Feito. Alex alterou: {changes}. O formulário ainda tem o ficheiro antigo em «{field}». Diga «carrega o ficheiro novo» para o substituir."
   },
   "placeholder": {
     "dictated": "(o que escreveu)",

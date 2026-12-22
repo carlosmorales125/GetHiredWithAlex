@@ -1,6 +1,8 @@
 import { describe, expect, it, vi } from 'vitest';
 import type { DocumentVersion, Letter, TailoredResume } from '@shared/application';
-import type { CommandContext } from '@shared/command-context';
+import type { CommandContext, ContextField, FormContext } from '@shared/command-context';
+import type { Directive } from '@shared/directives';
+import type { DirectiveNote } from '../../src/main/services/apply-service';
 import type { Command } from '@shared/commands';
 import type { InterruptAnswerResult, PendingInterrupt } from '@shared/interrupts';
 import type { LinksResult } from '@shared/job';
@@ -588,7 +590,7 @@ describe('the command executor', () => {
     const { run, fakes } = setup();
     for (const command of [
       { name: 'where_is_submit', args: {} },
-      { name: 'next_page', args: {} },
+      { name: 'scroll', args: { direction: 'down' } },
     ] as Command[]) {
       expect((await run(command)).result).toBe('not_yet');
     }
@@ -1190,5 +1192,297 @@ describe('read_aloud', () => {
     for (const key of ['reply.reading', 'reply.readingPart', 'reply.nothingToRead']) {
       expect(EXECUTOR_REPLY_KEYS).toContain(key);
     }
+  });
+});
+
+describe('the form the browser agent fills', () => {
+  const field = (id: string, label: string, more: Partial<ContextField> = {}): ContextField => ({
+    id,
+    label,
+    kind: 'text',
+    required: false,
+    options: [],
+    filled: false,
+    key: null,
+    sensitive: false,
+    idNumber: false,
+    payNow: false,
+    ...more,
+  });
+  const FORM: FormContext = {
+    applicationId: APP,
+    language: 'en',
+    fields: [
+      field('e1', 'First Name *', { required: true, filled: true, key: 'firstName' }),
+      field('e2', 'Email *', { required: true, key: 'email', kind: 'email' }),
+      field('e3', 'Phone', { key: 'phone', kind: 'tel', filled: true }),
+      field('e4', 'How did you hear about us?'),
+      field('e5', 'Gender', {
+        kind: 'select',
+        sensitive: true,
+        key: 'gender',
+        options: ['Female', 'Male', 'Decline to self-identify'],
+      }),
+      field('e6', 'Resume/CV', { kind: 'file', filled: true }),
+      field('e7', 'Years of experience', { required: true, kind: 'number' }),
+    ],
+  };
+  const onForm = (more: Partial<CommandContext> = {}) => contextOf({ form: FORM, ...more });
+
+  function fill(more: Partial<NonNullable<CommandExecutorOptions['apply']>> = {}) {
+    const sent: { how: 'direct' | 'together'; directive: Directive; did: string; run: string }[] =
+      [];
+    const notes: unknown[] = [];
+    const apply: NonNullable<CommandExecutorOptions['apply']> = {
+      direct: vi.fn((_id: string, directive: Directive, note: DirectiveNote) => {
+        sent.push({ how: 'direct', directive, did: note.did, run: note.commandRunId });
+        return Promise.resolve(true);
+      }),
+      together: vi.fn((_id: string, directives: readonly Directive[], note: DirectiveNote) => {
+        for (const directive of directives) {
+          sent.push({ how: 'together', directive, did: note.did, run: note.commandRunId });
+        }
+        return Promise.resolve(true);
+      }),
+      lookup: vi.fn(() => null),
+      uploadedFile: vi.fn(() => null),
+      noteVoice: vi.fn((_id: string, entry: unknown) => {
+        notes.push(entry);
+      }),
+      ...more,
+    };
+    const done = setup({ apply });
+    const run = (command: Command, context = onForm(), held: Record<string, string> = {}) =>
+      done.executor.execute(crypto.randomUUID(), command, {
+        context,
+        held,
+        request: 'use {{dictated.0}} for the phone',
+      });
+    return { ...done, run, apply, sent, notes };
+  }
+
+  it('turns each command into its directive for the application whose form it is', async () => {
+    const { run, sent } = fill();
+    const cases: [Command, Directive['kind'], string, string][] = [
+      [
+        { name: 'fill_field', args: { field: { label: 'phone' }, value: '{{dictated.0}}' } },
+        'value',
+        'value',
+        'reply.directive.value',
+      ],
+      [
+        { name: 'change_answer', args: { field: { label: 'phone' }, value: '{{dictated.0}}' } },
+        'value',
+        'value',
+        'reply.directive.value',
+      ],
+      [
+        { name: 'skip_field', args: { field: { label: 'hear about us' } } },
+        'skip',
+        'skip',
+        'reply.directive.skip',
+      ],
+      [
+        { name: 'skip_optional', args: {} },
+        'skip_optional',
+        'skip_optional',
+        'reply.directive.skipOptional',
+      ],
+      [{ name: 'next_page', args: {} }, 'next_page', 'next_page', 'reply.directive.nextPage'],
+      [{ name: 'pause_agent', args: {} }, 'pause', 'pause', 'reply.directive.pause'],
+      [{ name: 'take_over', args: {} }, 'pause', 'take_over', 'reply.directive.takeOver'],
+    ];
+    for (const [command, kind, did, key] of cases) {
+      const done = await run(command, onForm(), { '{{dictated.0}}': '555 0100' });
+      expect(done.result, command.name).toBe('done');
+      expect(done.reply?.key, command.name).toBe(key);
+      const last = sent.at(-1)!;
+      expect(last.how).toBe('direct');
+      expect(last.directive.kind, command.name).toBe(kind);
+      expect(last.did).toBe(did);
+      // What the person said, as the panel showed it: never the value it held.
+      expect(last.directive.said).toBe('use {{dictated.0}} for the phone');
+    }
+    const value = sent[0]!.directive;
+    expect(value).toMatchObject({ kind: 'value', label: 'Phone', value: '555 0100' });
+    expect(sent[2]!.directive).toMatchObject({ kind: 'skip', label: 'How did you hear about us?' });
+    // A reply names the field, never the value.
+    expect(
+      JSON.stringify(
+        await run(
+          { name: 'fill_field', args: { field: { label: 'phone' }, value: '{{dictated.0}}' } },
+          onForm(),
+          { '{{dictated.0}}': '555 0100' },
+        ),
+      ),
+    ).not.toContain('555 0100');
+  });
+
+  it('fills a field from Your details or saved answers by code, or says they hold nothing', async () => {
+    const lookup = vi.fn((_id: string, one: ContextField) =>
+      one.label === 'Email *' ? 'ana@example.com' : null,
+    );
+    const { run, sent } = fill({ lookup });
+    const email = await run({
+      name: 'fill_field',
+      args: { field: { label: 'email' }, source: 'personal_data' },
+    });
+    expect(email.reply?.key).toBe('reply.directive.value');
+    expect(lookup).toHaveBeenCalledWith(
+      APP,
+      expect.objectContaining({ label: 'Email *' }),
+      'personal_data',
+    );
+    expect(sent.at(-1)!.directive).toMatchObject({ kind: 'value', value: 'ana@example.com' });
+    const none = await run({ name: 'fill_field', args: { field: { label: 'hear about us' } } });
+    expect(none).toEqual({
+      result: 'clarified',
+      reply: { key: 'reply.notKnown.field', params: { field: 'How did you hear about us?' } },
+    });
+    expect(sent).toHaveLength(1);
+  });
+
+  it('gives the run waiting for what to do next its directive through the together answer', async () => {
+    const { run, sent, fakes } = fill();
+    fakes.pending.mockReturnValue({
+      ...pendingOf('await_directive', ['continue', 'stop']),
+      graph: 'apply',
+    });
+    const done = await run(
+      { name: 'fill_field', args: { field: { label: 'phone' }, value: '{{dictated.0}}' } },
+      onForm(),
+      { '{{dictated.0}}': '555 0100' },
+    );
+    expect(done.reply?.key).toBe('reply.directive.value');
+    expect(sent).toEqual([expect.objectContaining({ how: 'together' })]);
+  });
+
+  it('continues a paused fill, and says so when it is not paused', async () => {
+    const { run, fakes, notes } = fill();
+    expect(await run({ name: 'resume_agent', args: {} })).toEqual({
+      result: 'clarified',
+      reply: { key: 'reply.directive.notPaused', params: {} },
+    });
+    fakes.pending.mockReturnValue({ ...pendingOf('paused', ['continue', 'stop']), graph: 'apply' });
+    const done = await run({ name: 'resume_agent', args: {} });
+    expect(done.reply?.key).toBe('reply.directive.resumed');
+    expect(fakes.answer).toHaveBeenCalledWith(APP, 'key-1', 'continue');
+    expect(notes).toEqual([
+      { heard: 'use {{dictated.0}} for the phone', label: null, did: 'resume' },
+    ]);
+  });
+
+  it('never acts without a form being filled, nor on another application', async () => {
+    const { run, sent, fakes } = fill();
+    for (const command of [
+      { name: 'skip_optional', args: {} },
+      { name: 'list_remaining', args: {} },
+      { name: 'take_over', args: {} },
+    ] as Command[]) {
+      expect(await run(command, contextOf()), command.name).toEqual({
+        result: 'clarified',
+        reply: { key: 'reply.notReady.form', params: {} },
+      });
+    }
+    expect(sent).toEqual([]);
+    expect(fakes.answer).not.toHaveBeenCalled();
+    // The application stopped filling between the request and the act: said plainly, not lost.
+    const stopped = fill({ direct: vi.fn(() => Promise.resolve(false)) });
+    expect((await stopped.run({ name: 'skip_optional', args: {} })).reply?.key).toBe(
+      'reply.notReady.form',
+    );
+  });
+
+  it('lists what is left by code: required fields first, then optional ones, labels only', async () => {
+    const { run, sent } = fill();
+    expect(await run({ name: 'list_remaining', args: {} })).toEqual({
+      result: 'done',
+      reply: {
+        key: 'reply.remaining.both',
+        params: {
+          required: JSON.stringify(['Email *', 'Years of experience']),
+          optional: JSON.stringify(['How did you hear about us?', 'Gender']),
+        },
+      },
+    });
+    const done = {
+      ...FORM,
+      fields: FORM.fields.map((one) => ({ ...one, filled: true })),
+    };
+    expect(
+      (await run({ name: 'list_remaining', args: {} }, onForm({ form: done }))).reply?.key,
+    ).toBe('reply.remaining.none');
+    expect(sent).toEqual([]);
+  });
+
+  it('explains a field from the page alone, and never proposes an answer', async () => {
+    const lookup = vi.fn(() => null);
+    const { run, sent } = fill({ lookup });
+    const gender = await run({ name: 'explain_field', args: { field: { label: 'gender' } } });
+    expect(gender).toEqual({
+      result: 'done',
+      reply: {
+        key: 'reply.explain.options',
+        params: {
+          field: 'Gender',
+          need: 'optional',
+          fieldKind: 'select',
+          options: JSON.stringify(['Female', 'Male', 'Decline to self-identify']),
+        },
+      },
+    });
+    const years = await run({ name: 'explain_field', args: { field: { label: 'years' } } });
+    expect(years.reply).toEqual({
+      key: 'reply.explain.field',
+      params: { field: 'Years of experience', need: 'required', fieldKind: 'number' },
+    });
+    // Nothing looked up, nothing sent: no answer is suggested.
+    expect(lookup).not.toHaveBeenCalled();
+    expect(sent).toEqual([]);
+  });
+
+  it('asks which field when two fit, and never picks', async () => {
+    const two = {
+      ...FORM,
+      fields: [
+        field('s1', 'Desired salary', { key: 'salary' }),
+        field('s2', 'Expected salary range', { key: 'salary' }),
+      ],
+    };
+    const { run, sent } = fill();
+    const done = await run(
+      { name: 'fill_field', args: { field: { label: 'salary' }, value: '{{dictated.0}}' } },
+      onForm({ form: two }),
+      { '{{dictated.0}}': '90000' },
+    );
+    expect(done.result).toBe('clarified');
+    expect(sent).toEqual([]);
+  });
+
+  it("uploads only the application's own file again to an upload field", async () => {
+    const { run, sent } = fill();
+    const done = await run({
+      name: 'fill_field',
+      args: { field: { label: 'resume', kind: 'file' }, value: '/etc/passwd' },
+    });
+    expect(done.reply).toEqual({ key: 'reply.directive.upload', params: { field: 'Resume/CV' } });
+    expect(sent.at(-1)!.directive).toEqual(
+      expect.objectContaining({ kind: 'upload', label: 'Resume/CV' }),
+    );
+    expect(JSON.stringify(sent)).not.toContain('/etc/passwd');
+  });
+
+  it('offers to replace the upload after a change to a document the form holds the old file of', async () => {
+    const uploadedFile = vi.fn((_id: string, kind: string) =>
+      kind === 'resume' ? 'Resume/CV' : null,
+    );
+    const { run } = fill({ uploadedFile });
+    const done = await run(
+      { name: 'remove_item', args: { section: 'Acme Health', item: 2 } },
+      onForm({ document: 'resume' }),
+    );
+    expect(done.reply?.key).toBe('reply.editedUpload');
+    expect(done.reply?.params.field).toBe('Resume/CV');
+    expect(uploadedFile).toHaveBeenCalledWith(APP, 'resume');
   });
 });

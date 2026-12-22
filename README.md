@@ -7,8 +7,12 @@ on, understands you on your computer by default and never saves your audio.
 
 **Status: released.** Download Alex from [GetHiredWithAlex.com](https://gethiredwithalex.com) or
 this repo's Releases. The [User Agreement](legal/terms.md) and [Privacy Policy](legal/privacy.md)
-have had a lawyer's review. See [the plan](docs/IMPLEMENTATION_PLAN.md). Your details and form filling are built for US job
-applications so far; other countries follow, one release at a time.
+have had a lawyer's review. See [the plan](docs/IMPLEMENTATION_PLAN.md). Your details and form
+filling know the forms of 29 countries so far: the United States, India, Japan, Brazil, Egypt,
+Indonesia, Vietnam, Pakistan, Bangladesh, China, Singapore, Russia, Belarus, Kazakhstan,
+Kyrgyzstan, Germany, Austria, Switzerland, Liechtenstein, Luxembourg, Belgium, Portugal, Angola,
+Mozambique, Cape Verde, Guinea-Bissau, São Tomé and Príncipe, Timor-Leste and Equatorial Guinea.
+More countries follow, one release at a time; elsewhere Alex fills less and asks you more.
 
 ## Install
 
@@ -121,12 +125,40 @@ ones (Whisper small for languages other than English, and the other voices).
 
 ### Release
 
+0. Once, before the first version with Voice mode (2.0.0): publish the voice models release (see
+   "The voice models release" below). The Release workflow fails while it is missing.
 1. Raise `version` in `package.json` and commit.
 2. Tag the commit and push the tag: `git tag v0.2.0 && git push origin v0.2.0`.
 3. The **Release** workflow checks the code, builds the installers on Windows, macOS and Linux,
    and uploads them with `SHA256SUMS.txt` to a draft release.
 4. Read the draft on GitHub, write the notes, and publish it. Installed copies of Alex only see
    published releases.
+
+#### The voice models release
+
+Every voice model that doesn't ship inside the app (Whisper small for languages other than
+English, and the voices for es, fr, de, pt-BR, pt-PT, ru, ur, vi and zh-Hans) downloads from the
+GitHub release `voice-models-1` of this repo. Without it, Voice mode can't listen in 17 of Alex's
+18 languages.
+
+1. `pnpm voice:fetch --all --assets <folder>` downloads every model from its pinned upstream,
+   checks each file's SHA-256, and copies the downloadable ones into `<folder>` under their asset
+   names (`<model>__<path>`).
+2. `pnpm voice:assets --dir <folder>` checks that the folder holds exactly the files
+   `src/shared/voice-models.ts` pins, with the right SHA-256. `pnpm voice:assets` alone lists
+   them (name, size, SHA-256).
+3. Create the release `voice-models-1` as a **prerelease**, never as the latest release, and
+   upload every file. A normal release could become "Latest", and then the Download page would
+   show it and update checks would find no installers.
+
+   ```sh
+   gh release create voice-models-1 --prerelease --title "Voice models 1" \
+     --notes "Speech models for Alex 2.0 and later." <folder>/*
+   ```
+
+4. `pnpm voice:assets --check-release` checks the published release (the Release workflow runs
+   it too). Then, in a packaged build, choose a language other than English and check that its
+   models download and pass their SHA-256.
 
 Signing is optional and turns on when these repository secrets exist (see
 `.github/workflows/release.yml` and `electron-builder.config.mjs`):
@@ -161,6 +193,8 @@ rate limit); see [worker/README.md](worker/README.md) to create it. No email is 
 
 ### Still to set up
 
+- The voice models release `voice-models-1`, as a prerelease (see "The voice models release"
+  above), before Alex 2.0.0 is tagged.
 - Stripe Payment Links for "Support Alex": `SUPPORT_LINKS` in `src/shared/support.ts`. Until
   then Alex and the site say tips open soon.
 - The Turnstile site key (`SITE_TURNSTILE_SITE_KEY`) and the D1 database id in

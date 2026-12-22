@@ -4,6 +4,10 @@ name: Release
 # and uploads them to a draft GitHub Release. Publishing the draft is done by hand on GitHub;
 # installed copies of Alex only see published releases.
 #
+# Before the first version with voice (2.0.0), publish the `voice-models-1` release by hand as a
+# prerelease with the files `pnpm voice:assets` lists (README, "Still to set up"); the check job
+# fails while it is missing.
+#
 # Signing is optional (electron-builder.config.mjs). Without these repository secrets the
 # installers are unsigned, and the README explains how to open them:
 #   macOS:   MAC_CERTIFICATE (Developer ID Application .p12, base64), MAC_CERTIFICATE_PASSWORD,
@@ -36,6 +40,12 @@ jobs:
       - run: pnpm typecheck
       - run: pnpm i18n:check
       - run: pnpm test
+      # Every non-bundled voice model downloads from the voice-models-1 release. It must exist as
+      # a published prerelease (never "Latest") with every asset, before any version ships.
+      - name: The voice models release is published
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: pnpm voice:assets --check-release
 
   # The three builds upload to one draft. Made once here, so two builds can't each start one.
   draft:

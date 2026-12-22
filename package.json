@@ -35,6 +35,7 @@
     "site:check": "node scripts/site-check.mjs",
     "blog:translate": "tsx scripts/blog-translate.ts",
     "voice:fetch": "tsx scripts/voice/fetch-models.mjs",
+    "voice:assets": "tsx scripts/voice/release-assets.mjs",
     "size:check": "tsx scripts/size-check.mjs"
   },
   "dependencies": {

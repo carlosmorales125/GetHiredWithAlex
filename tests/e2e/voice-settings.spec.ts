@@ -212,6 +212,51 @@ test('"Remove downloaded voice models" keeps only the bundled ones', async ({ la
   }
 });
 
+test('"Pause downloads" saves, and a model downloads and deletes on its own', async ({
+  launch,
+}) => {
+  const models = await startVoiceModelsServer();
+  test.skip(!models.has('tts-piper-es'), 'Needs `pnpm voice:fetch --all`.');
+  try {
+    const { page } = await launch({ ...voiceUi(), ALEX_TEST_VOICE_MODELS_URL: models.url });
+    await openSettings(page);
+    const voice = section(page);
+    const pause = voice.getByRole('button', { name: 'Pause downloads' });
+    await expect(pause).toHaveAttribute('aria-pressed', 'false');
+    await pause.click();
+    await expectSaved(page, 'voice_downloads_paused', true);
+    await expect(pause).toHaveAttribute('aria-pressed', 'true');
+    await pause.click();
+    await expectSaved(page, 'voice_downloads_paused', false);
+    await expect(pause).toHaveAttribute('aria-pressed', 'false');
+
+    // Paused again, the person's own Download still goes (and ends the pause).
+    await pause.click();
+    await expectSaved(page, 'voice_downloads_paused', true);
+    const spanish = voice.getByTestId('voice-model').filter({ hasText: "Alex's voice: Spanish" });
+    const french = voice.getByTestId('voice-model').filter({ hasText: "Alex's voice: French" });
+    await spanish.getByRole('button', { name: 'Download' }).click();
+    await expect(spanish).toContainText('Downloaded', { timeout: 60_000 });
+    await expectSaved(page, 'voice_downloads_paused', false);
+    expect(models.requests.some((name) => name.startsWith('tts-piper-es__'))).toBe(true);
+    expect(models.requests.some((name) => name.startsWith('tts-piper-fr__'))).toBe(false);
+    await expect(french).toContainText('Not downloaded');
+
+    await spanish.getByRole('button', { name: 'Delete' }).click();
+    await expect(spanish).toContainText('Not downloaded');
+    await expect(spanish.getByRole('button', { name: 'Delete' })).toHaveCount(0);
+    expect(
+      await page.evaluate(() =>
+        window.api.voiceModels
+          .list()
+          .then((list) => list.find((model) => model.id === 'tts-piper-es')?.state),
+      ),
+    ).toBe('missing');
+  } finally {
+    await models.close();
+  }
+});
+
 test('the microphone test opens the microphone for a moment and sends nothing', async ({
   launch,
 }) => {

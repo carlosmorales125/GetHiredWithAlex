@@ -89,14 +89,27 @@ describe('playback', () => {
     expect(onEnd).toHaveBeenCalledTimes(1);
   });
 
-  it('speaks with the system voice chosen in Settings, or the default when it is gone', () => {
+  it('speaks with the system voice chosen in Settings for the language, else its first voice', () => {
     const { deps, synth, utterances } = fakes();
-    const voices = [{ voiceURI: 'uri-1' }, { voiceURI: 'uri-2' }] as SpeechSynthesisVoice[];
+    const voices = [
+      { voiceURI: 'fr-1', lang: 'fr-FR' },
+      { voiceURI: 'en-1', lang: 'en-US' },
+      { voiceURI: 'en-2', lang: 'en_GB' },
+    ] as SpeechSynthesisVoice[];
     const withVoices = { ...deps, synth: { ...synth, getVoices: () => voices } };
-    speakSystem('Done.', 'en', 1, vi.fn(), withVoices, 'uri-2');
-    expect(utterances[0]!.voice).toBe(voices[1]);
-    speakSystem('Done.', 'en', 1, vi.fn(), withVoices, 'gone');
-    expect(utterances[1]!.voice).toBeUndefined();
+    speakSystem('Done.', 'en-US', 1, vi.fn(), withVoices, 'en-2');
+    expect(utterances[0]!.voice).toBe(voices[2]);
+    // "Voice 1": the language's first voice, as Settings lists it.
+    speakSystem('Done.', 'en-US', 1, vi.fn(), withVoices, null);
+    expect(utterances[1]!.voice).toBe(voices[1]);
+    speakSystem('Done.', 'en-US', 1, vi.fn(), withVoices, 'gone');
+    expect(utterances[2]!.voice).toBe(voices[1]);
+    // A voice chosen for another language is never used for this one.
+    speakSystem('Done.', 'en-US', 1, vi.fn(), withVoices, 'fr-1');
+    expect(utterances[3]!.voice).toBe(voices[1]);
+    // No voice for the language: the system's default.
+    speakSystem('Fertig.', 'de-DE', 1, vi.fn(), withVoices, 'fr-1');
+    expect(utterances[4]!.voice).toBeUndefined();
   });
 
   it('ends at once without a system voice', async () => {

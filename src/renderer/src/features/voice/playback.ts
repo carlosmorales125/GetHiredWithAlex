@@ -100,7 +100,10 @@ export function speakSystem(
   rate: number,
   onEnd: () => void,
   deps: PlaybackDeps = defaultPlaybackDeps(),
-  /** The system voice chosen in Settings → Voice; the language's default when null or gone. */
+  /**
+   * The system voice chosen in Settings → Voice; when null, gone or for another language, the
+   * language's first voice (Settings' "Voice 1"), or the system's default without one.
+   */
   voiceURI: string | null = null,
 ): Playing {
   const end = once(onEnd);
@@ -112,7 +115,11 @@ export function speakSystem(
   const utterance = deps.utterance(text);
   utterance.lang = lang;
   utterance.rate = rate;
-  const voice = voiceURI && synth.getVoices?.().find((each) => each.voiceURI === voiceURI);
+  // Only a voice for this language: the one chosen, else the first listed ("Voice 1").
+  const voices = (synth.getVoices?.() ?? []).filter(
+    (each) => primaryLanguage(each.lang) === primaryLanguage(lang),
+  );
+  const voice = voices.find((each) => each.voiceURI === voiceURI) ?? voices[0];
   if (voice) utterance.voice = voice;
   utterance.onend = end;
   utterance.onerror = end;
@@ -125,4 +132,9 @@ export function speakSystem(
       end();
     },
   };
+}
+
+/** "en" of "en-US" or "en_GB": how Settings → Voice groups the system's voices too. */
+export function primaryLanguage(tag: string): string {
+  return tag.toLowerCase().split(/[-_]/)[0]!;
 }

@@ -161,6 +161,7 @@ const api = {
     played: (id: string) => send('voice:played', { id }),
     /** Hold to talk: the key or the bar's button went down (true) or up (false). */
     ptt: (held: boolean) => send('voice:ptt', { held }),
+    recordingShortcut: (recording: boolean) => send('voice:recordingShortcut', { recording }),
     /** The shortcut was pressed before the first-time notice was read. */
     onAskNotice: subscribe('voice:askNotice'),
     speechModels: () => invoke('voice:speechModels'),

@@ -158,6 +158,14 @@ export class ModelCatalog {
    * Models that hear and speak, with live prices. `/models` lists only text models unless asked
    * for others (https://openrouter.ai/docs/api/api-reference/models/get-models).
    */
+  /**
+   * The voices a speech model lists in the last list read, current or old; undefined before any
+   * list was read or when the model isn't in it.
+   */
+  speechVoices(model: string): readonly string[] | undefined {
+    return this.lastSpeech?.list.tts.find((entry) => entry.id === model)?.voices;
+  }
+
   async speechModels(): Promise<SpeechModelList> {
     if (this.lastSpeech && this.now() - this.lastSpeech.at < MAX_AGE_MS) {
       return { state: 'current', ...this.lastSpeech.list };

@@ -171,7 +171,7 @@ export const settingsSchema = z.strictObject({
   ptt_shortcut: acceleratorSchema({ modifier: false }),
   /** `openrouter` sends what is said to OpenRouter: opt-in only. */
   stt_engine: z.enum(['local', 'openrouter']),
-  /** The OpenRouter model that hears; `null` lets Alex choose. */
+  /** The OpenRouter model that hears; `null`: none chosen, so speech is heard on this computer (rule 8). */
   stt_model: z.string().min(1).max(200).nullable(),
   /** `auto` follows the language of the interface. */
   stt_language: z.enum(['auto', ...LANGUAGE_CODES]),

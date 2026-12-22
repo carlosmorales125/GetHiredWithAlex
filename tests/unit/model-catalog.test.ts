@@ -186,4 +186,13 @@ describe('ModelCatalog.speechModels', () => {
     Object.assign(state, { now: 2 * 60 * 60_000, fail: true });
     expect((await catalog.speechModels()).state).toBe('old');
   });
+  it('gives a model’s voices from the last list read, and nothing before one', async () => {
+    const { catalog } = setup();
+    expect(catalog.speechVoices('stepfun/stepaudio-3-tts')).toBeUndefined();
+    const list = await catalog.speechModels();
+    const stepfun = list.tts.find((model) => model.id === 'stepfun/stepaudio-3-tts')!;
+    expect(stepfun.voices.length).toBeGreaterThan(0);
+    expect(catalog.speechVoices('stepfun/stepaudio-3-tts')).toEqual(stepfun.voices);
+    expect(catalog.speechVoices('example/not-listed')).toBeUndefined();
+  });
 });

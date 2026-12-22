@@ -184,6 +184,11 @@ export const voiceSends = {
    * Only the main window's count; frames go on only while held.
    */
   'voice:ptt': z.strictObject({ held: z.boolean() }),
+  /**
+   * Settings → Voice records a new shortcut: until it says it stopped, the Voice mode shortcut
+   * (menu or global) toggles nothing and the global one is let go, so the keys reach the field.
+   */
+  'voice:recordingShortcut': z.strictObject({ recording: z.boolean() }),
 };
 
 /** Voice messages from main. Spread into `ipcEvents`. */

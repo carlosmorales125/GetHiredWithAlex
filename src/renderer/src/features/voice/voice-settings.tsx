@@ -11,6 +11,7 @@ import { Button } from '@/components/ui/button';
 import { useAppearance } from '@/lib/appearance';
 import { useAppInfo } from '@/lib/queries';
 import { MicTest } from './mic-test';
+import { primaryLanguage } from './playback';
 import { acceleratorFromEvent, currentSystem, formatShortcut } from './shortcut';
 import { useVoiceMode } from './use-voice-mode';
 import { useVoiceShortcut, useVoiceUiShown } from './voice-mode-button';
@@ -94,6 +95,12 @@ function ShortcutField(props: {
   const [recording, setRecording] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
   const id = useId();
+  // While recording, the keys are the field's: the Voice mode shortcut (menu or global) waits.
+  useEffect(() => {
+    if (!recording) return;
+    window.api.voice.recordingShortcut(true);
+    return () => window.api.voice.recordingShortcut(false);
+  }, [recording]);
   return (
     <div className="mt-5">
       <p id={`${id}-label`} className="font-semibold">
@@ -439,8 +446,9 @@ function useSystemVoices(language: LanguageCode): SpeechSynthesisVoice[] {
     synth.addEventListener('voiceschanged', read);
     return () => synth.removeEventListener('voiceschanged', read);
   }, []);
-  const primary = intlLocale(language).split('-')[0]!.toLowerCase();
-  return voices.filter((voice) => voice.lang.toLowerCase().split(/[-_]/)[0] === primary);
+  // The same voices, in the same order, as `speakSystem` picks from.
+  const primary = primaryLanguage(intlLocale(language));
+  return voices.filter((voice) => primaryLanguage(voice.lang) === primary);
 }
 
 /** "Voice 1", "Voice 2"…: never a voice's own name, which often names a gender (V-8). */
@@ -484,10 +492,11 @@ function VoicePicker({ language }: { language: LanguageCode }) {
           value={String(index)}
           options={options}
           onChange={(value) => {
-            const chosen = Number(value);
-            // The first voice is the default; a local voice is the language's only one.
-            const tts_voice = chosen === 0 || settings.tts_engine === 'local' ? null : ids[chosen]!;
-            return save({ tts_voice });
+            // A local voice is the language's only one; any other choice is saved as chosen, so
+            // "Voice 1" is the voice listed first (as it is when none was chosen).
+            return save({
+              tts_voice: settings.tts_engine === 'local' ? null : ids[Number(value)]!,
+            });
           }}
         />
       )}
@@ -500,7 +509,11 @@ function Preview() {
   const { t } = useTranslation('voice');
   const { settings } = useAppearance();
   const [asking, setAsking] = useState(false);
-  const play = () => void window.api.voice.preview().catch(() => {});
+  const [failed, setFailed] = useState(false);
+  const play = () => {
+    setFailed(false);
+    window.api.voice.preview().catch(() => setFailed(true));
+  };
   // Only OpenRouter costs: its voice speaks only with a model chosen.
   const paid = settings.tts_engine === 'openrouter' && settings.tts_model !== null;
   return (
@@ -508,6 +521,7 @@ function Preview() {
       <Button variant="outline" className="mt-3" onClick={() => (paid ? setAsking(true) : play())}>
         {t('settings.preview')}
       </Button>
+      <div role="status">{failed && <ProblemText>{t('settings.previewFailed')}</ProblemText>}</div>
       {asking && (
         <AskDialog
           title={t('settings.previewTitle')}
@@ -535,7 +549,7 @@ function TtsSettings() {
   const screenReader = useAppInfo().data?.screenReader ?? false;
   const speeds = SPEEDS.includes(settings.tts_rate)
     ? SPEEDS
-    : [...SPEEDS, settings.tts_rate].sort();
+    : [...SPEEDS, settings.tts_rate].sort((a, b) => a - b);
   return (
     <>
       <Toggle

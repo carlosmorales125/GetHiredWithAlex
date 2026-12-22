@@ -61,6 +61,13 @@ export interface VoiceSessionOptions {
   words: (reply: Reply) => string;
   /** What Alex says in place of a placeholder ("a saved detail"). */
   savedDetail: () => string;
+  /**
+   * The voices an OpenRouter speech model lists, from the live model list last read; undefined
+   * while Alex hasn't read it (or the model isn't in it).
+   */
+  speechVoices: (model: string) => readonly string[] | undefined;
+  /** Reads OpenRouter's speech model list, for `speechVoices`. */
+  loadSpeechModels: () => void;
   /** Events to the main window only. */
   send: Send;
   /** How long a reply may play before Alex listens again regardless. */
@@ -266,14 +273,28 @@ export class VoiceSession {
     if (voice && this.options.models.pathFor(voice.model) !== null) installed.add(voice.model);
     const settings = this.options.settings();
     const openrouter = settings.tts_engine === 'openrouter';
+    // Without a model chosen in Settings → Voice, Alex's own voice speaks (rule 8).
+    let model = openrouter ? settings.tts_model : null;
+    // `tts_voice` belongs to the engine chosen with it: a system voice is the window's to pick.
+    let chosen = openrouter ? settings.tts_voice : null;
+    if (model && !chosen) {
+      // "Voice 1": the first voice the model lists in the live data, never a name of Alex's own.
+      // Before Alex has read the list, this reply is spoken here and the list is read for the next.
+      const voices = this.options.speechVoices(model);
+      if (voices === undefined) {
+        this.options.loadSpeechModels();
+        model = null;
+      } else {
+        // A model that lists no voices picks its own.
+        chosen = voices[0] ?? null;
+      }
+    }
     return ttsPlan({
       engine: settings.tts_engine,
       language,
       installed,
-      // Without a model chosen in Settings → Voice, Alex's own voice speaks (rule 8).
-      openrouterModel: openrouter ? settings.tts_model : null,
-      // `tts_voice` belongs to the engine chosen with it: a system voice is the window's to pick.
-      openrouterVoice: openrouter ? settings.tts_voice : null,
+      openrouterModel: model,
+      openrouterVoice: chosen,
     });
   }
 
@@ -397,15 +418,16 @@ export class VoiceSession {
    * or not. While on, it is spoken like a reply (Alex doesn't hear it as a request); while off,
    * nothing listens and the bar doesn't change. Settings asks before an OpenRouter voice speaks.
    */
-  preview(text: string): Promise<void> {
+  preview(text: string): Promise<boolean> {
     return this.say(text);
   }
 
-  private async say(text: string): Promise<void> {
+  /** False when the worker couldn't make the speech. */
+  private async say(text: string): Promise<boolean> {
     this.stopSpeaking();
     const language = this.options.language();
     const plan = this.plan(language);
-    if (plan.engine === 'text') return;
+    if (plan.engine === 'text') return true;
     const speech: Speech = { id: randomUUID(), stopTimer: null, listening: this.on() };
     this.speech = speech;
     const { call } = this.options;
@@ -415,9 +437,9 @@ export class VoiceSession {
         this.change({ phase: 'speaking' });
         await call('voice:mute', { muted: true });
         // Stopped, or Voice mode went off, meanwhile: nothing is made (nor paid for).
-        if (this.speech !== speech) return;
+        if (this.speech !== speech) return true;
         await call('voice:heard', { text: cutForSpeech(text, language).slice(0, 2_000) });
-        if (this.speech !== speech) return;
+        if (this.speech !== speech) return true;
       }
       const spoken = await call(
         'voice:speak',
@@ -433,7 +455,7 @@ export class VoiceSession {
         { timeoutMs: SPEAK_TIMEOUT_MS },
       );
       // Stopped, or Voice mode went off, meanwhile.
-      if (this.speech !== speech) return;
+      if (this.speech !== speech) return true;
       const maxSpeech = this.options.maxSpeechMs ?? defaultMaxSpeech;
       if ('samples' in spoken) {
         if (plan.engine === 'local') this.options.models.markUsed(plan.model);
@@ -456,7 +478,9 @@ export class VoiceSession {
       }
     } catch {
       this.finish(speech.id);
+      return false;
     }
+    return true;
   }
 
   /** The window may never say a reply ended (closed, reloaded): Alex listens again after this. */

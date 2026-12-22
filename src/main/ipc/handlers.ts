@@ -220,10 +220,12 @@ export function registerHandlers(
     if (!services.isMainWindow(event) || !services.voiceUiShown) throw new RpcError('forbidden');
     return services.speechModels();
   });
-  handle('voice:preview', (_input, event) => {
+  handle('voice:preview', async (_input, event) => {
     if (!services.isMainWindow(event) || !services.voiceUiShown) throw new RpcError('forbidden');
-    // It plays in the window; the reply doesn't wait for it to end.
-    void services.voiceSession.preview(services.previewText()).catch(() => {});
+    // The reply waits until the speech is made (so a failure shows), not until it has played.
+    if (!(await services.voiceSession.preview(services.previewText()))) {
+      throw new RpcError('failed');
+    }
   });
   handle('voice:stopSpeaking', (_input, event) => {
     if (!services.isMainWindow(event)) throw new RpcError('forbidden');

@@ -131,6 +131,10 @@ export function createVoiceShortcuts(options: VoiceShortcutsOptions) {
     apply(): void {
       registerOnly(wanted(settings()));
     },
+    /** Lets go of the global shortcut while Settings records a new one, and takes it back after. */
+    suspend(suspended: boolean): void {
+      registerOnly(suspended ? null : wanted(settings()));
+    },
     dispose(): void {
       registerOnly(null);
     },

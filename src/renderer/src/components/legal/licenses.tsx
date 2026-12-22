@@ -1,7 +1,9 @@
 import { useQuery } from '@tanstack/react-query';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { z } from 'zod';
-import { VOICE_MODELS } from '@shared/voice-models';
+import { licenseNotice } from '@shared/voice-model-notices';
+import { VOICE_MODELS, type VoiceModelLicense } from '@shared/voice-models';
 
 const licensesSchema = z.array(
   z.object({
@@ -64,8 +66,9 @@ export function Licenses() {
 }
 
 /**
- * The speech models' licenses, and the credit CC BY and MIT ask for, from the manifest
- * (`voice-models.ts`). Some ship inside Alex, the rest download on request.
+ * The speech models' licenses, the credit CC BY and MIT ask for, and the notices their licenses
+ * ask to ship with them (`voice-models.ts`, `voice-model-notices.ts`). Some ship inside Alex, the
+ * rest download on request.
  */
 function SpeechModelLicenses() {
   const { t } = useTranslation('legal');
@@ -81,9 +84,37 @@ function SpeechModelLicenses() {
             </p>
             {license.attribution && <p>{license.attribution}</p>}
             <p className="break-all text-muted-foreground">{license.source}</p>
+            <SpeechNotice id={id} license={license} />
           </li>
         ))}
       </ul>
     </>
+  );
+}
+
+/** GPL-3.0's whole text, loaded only when someone opens it. */
+const gplText = () => import('./gpl-3.0.txt?raw').then((module) => module.default);
+
+function SpeechNotice({ id, license }: { id: string; license: VoiceModelLicense }) {
+  const { t } = useTranslation('legal');
+  const gpl = license.spdx.startsWith('GPL-3.0');
+  const [open, setOpen] = useState(false);
+  const full = useQuery({ queryKey: ['gpl-3.0'], queryFn: gplText, enabled: gpl && open });
+  const notice = gpl ? (full.data ?? null) : licenseNotice(license);
+  if (!gpl && !notice) return null;
+  return (
+    <details className="mt-1" onToggle={(event) => setOpen(event.currentTarget.open)}>
+      <summary className="min-h-6 cursor-pointer">{t('licensesPage.text', { name: id })}</summary>
+      <div
+        role="region"
+        aria-label={t('licensesPage.text', { name: id })}
+        // Focusable, so the arrow keys scroll it (axe: scrollable-region-focusable).
+        // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
+        tabIndex={0}
+        className="mt-2 max-h-80 overflow-auto rounded-md border border-border bg-card p-3 focus-visible:outline-2 focus-visible:outline-ring"
+      >
+        <pre className="text-sm whitespace-pre-wrap">{notice ?? t('licensesPage.loading')}</pre>
+      </div>
+    </details>
   );
 }

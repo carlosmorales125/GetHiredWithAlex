@@ -42,8 +42,13 @@ export interface VoiceModelFile {
 export interface VoiceModelLicense {
   /** An SPDX identifier, or `public-domain`. Never a non-commercial or unknown licence. */
   spdx: string;
-  /** The credit the licence asks for (CC BY, MIT): the work's name and author, as its card gives them. */
+  /**
+   * The credit the licence asks for (CC BY, MIT): the author, the licence and a link. Never the
+   * work's own title where that gives the voice a gender (V-8).
+   */
   attribution: string | null;
+  /** An MIT licence's copyright line, as its licence file (or, without one, its card) gives it. */
+  copyright?: string;
   /** Where the licence is stated. */
   source: string;
 }
@@ -183,6 +188,7 @@ const MODELS: readonly (Omit<VoiceModel, 'files'> & { files: Files })[] = [
       attribution:
         'Silero VAD by the Silero Team (https://github.com/snakers4/silero-vad), MIT License.',
       source: 'https://github.com/snakers4/silero-vad/blob/master/LICENSE',
+      copyright: 'Copyright (c) 2020-present Silero Team',
     },
     files: SILERO,
   },
@@ -196,6 +202,7 @@ const MODELS: readonly (Omit<VoiceModel, 'files'> & { files: Files })[] = [
       attribution:
         'Moonshine (tiny, English) by Useful Sensors, Inc. (dba Moonshine AI) (https://github.com/moonshine-ai/moonshine), MIT License.',
       source: 'https://github.com/moonshine-ai/moonshine/blob/main/LICENSE',
+      copyright: 'Copyright (c) 2025 Useful Sensors, Inc. (dba Moonshine AI)',
     },
     files: hf(
       'csukuangfj2/sherpa-onnx-moonshine-tiny-en-quantized-2026-02-27',
@@ -225,6 +232,7 @@ const MODELS: readonly (Omit<VoiceModel, 'files'> & { files: Files })[] = [
       spdx: 'MIT',
       attribution: 'Whisper (small) by OpenAI (https://github.com/openai/whisper), MIT License.',
       source: 'https://github.com/openai/whisper/blob/main/LICENSE',
+      copyright: 'Copyright (c) 2022 OpenAI',
     },
     files: hf('csukuangfj/sherpa-onnx-whisper-small', '8f3c18b358db4d1f2fc1eae49d75cd20989e4309', [
       [
@@ -418,8 +426,10 @@ const MODELS: readonly (Omit<VoiceModel, 'files'> & { files: Files })[] = [
     license: {
       spdx: 'MIT',
       attribution:
-        'Urdu Male Voice (fasih) for Piper by Ihor Shevchuk (https://huggingface.co/IhorShevchuk/piper-voice-ur-fasih), MIT License.',
+        'Piper voice “fasih” (Urdu) by Ihor Shevchuk (https://huggingface.co/IhorShevchuk/piper-voice-ur-fasih), MIT License.',
       source: 'https://huggingface.co/IhorShevchuk/piper-voice-ur-fasih',
+      // The model card names no year and has no licence file.
+      copyright: 'Copyright (c) Ihor Shevchuk',
     },
     files: archive('vits-piper-ur_PK-fasih-medium-int8.tar.bz2', [
       [

@@ -1,5 +1,5 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { useEffect, useId } from 'react';
+import { useEffect, useId, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { createFormatters } from '@shared/format';
 import { intlLocale, LANGUAGE_CODES } from '@shared/languages';
@@ -9,7 +9,6 @@ import { ConfirmButton } from '@/components/confirm-dialog';
 import { ProblemText } from '@/components/settings/fields';
 import { Button } from '@/components/ui/button';
 import { useAppearance } from '@/lib/appearance';
-import { useSaveSettings } from '@/lib/queries';
 
 const MODELS = ['voiceModels:list'];
 
@@ -65,6 +64,11 @@ function ModelRow({ model }: { model: VoiceModelStatus }) {
     missing: t('settings.state.missing'),
   }[model.state];
   const removable = model.state !== 'bundled' && model.state !== 'missing';
+  const [failed, setFailed] = useState(false);
+  const run = (action: () => Promise<unknown>) => {
+    setFailed(false);
+    action().catch(() => setFailed(true));
+  };
   return (
     <li className="rounded-md border border-border bg-card p-3" data-testid="voice-model">
       <p id={id} className="font-semibold">
@@ -85,12 +89,19 @@ function ModelRow({ model }: { model: VoiceModelStatus }) {
           <ProblemText>{t(`settings.problem.${model.problem}`)}</ProblemText>
         </div>
       )}
+      <div role="status">
+        {failed && (
+          <div className="mt-2">
+            <ProblemText>{t('settings.actionFailed')}</ProblemText>
+          </div>
+        )}
+      </div>
       <div className="mt-2 flex flex-wrap gap-3">
         {model.state === 'missing' && (
           <Button
             variant="outline"
             aria-describedby={id}
-            onClick={() => void window.api.voiceModels.download([model.id]).catch(() => {})}
+            onClick={() => run(() => window.api.voiceModels.download([model.id]))}
           >
             {t('settings.download')}
           </Button>
@@ -99,7 +110,7 @@ function ModelRow({ model }: { model: VoiceModelStatus }) {
           <Button
             variant="outline"
             aria-describedby={id}
-            onClick={() => void window.api.voiceModels.remove(model.id).catch(() => {})}
+            onClick={() => run(() => window.api.voiceModels.remove(model.id))}
           >
             {t('settings.delete')}
           </Button>
@@ -116,9 +127,13 @@ function ModelRow({ model }: { model: VoiceModelStatus }) {
 export function VoiceModelsList() {
   const { t } = useTranslation('voice');
   const { settings } = useAppearance();
-  const save = useSaveSettings();
   const models = useVoiceModels();
   const paused = settings.voice_downloads_paused;
+  const [failed, setFailed] = useState(false);
+  const run = (action: () => Promise<unknown>) => {
+    setFailed(false);
+    action().catch(() => setFailed(true));
+  };
   return (
     <>
       <p className="mt-3">{t('settings.modelsIntro')}</p>
@@ -126,11 +141,11 @@ export function VoiceModelsList() {
         <Button
           variant="outline"
           aria-pressed={paused}
-          onClick={() => {
-            const call = paused ? window.api.voiceModels.resume() : window.api.voiceModels.pause();
-            // Main saves the setting; this only shows the change sooner.
-            void call.catch(() => save.mutate({ voice_downloads_paused: !paused }));
-          }}
+          // Main saves `voice_downloads_paused`, and the button follows the saved setting; a
+          // failure changes nothing and says so.
+          onClick={() =>
+            run(() => (paused ? window.api.voiceModels.resume() : window.api.voiceModels.pause()))
+          }
         >
           {t('settings.pauseDownloads')}
         </Button>
@@ -139,10 +154,17 @@ export function VoiceModelsList() {
           message={t('settings.removeAllMessage')}
           confirmLabel={t('settings.removeAllConfirm')}
           cancelLabel={t('settings.cancel')}
-          onConfirm={() => void window.api.voiceModels.removeAll().catch(() => {})}
+          onConfirm={() => run(() => window.api.voiceModels.removeAll())}
         >
           {t('settings.removeAll')}
         </ConfirmButton>
+      </div>
+      <div role="status">
+        {failed && (
+          <div className="mt-2">
+            <ProblemText>{t('settings.actionFailed')}</ProblemText>
+          </div>
+        )}
       </div>
       {models && (
         <ul className="mt-4 flex max-w-2xl flex-col gap-3" aria-label={t('settings.models')}>

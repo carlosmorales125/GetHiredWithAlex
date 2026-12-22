@@ -56,6 +56,15 @@ describe('voice shortcuts', () => {
     expect(globalShortcut.registered.size).toBe(0);
   });
 
+  it('lets go of the global shortcut while Settings records a new one', () => {
+    const { globalShortcut, shortcuts } = setup({ settings: { global_shortcut_enabled: true } });
+    shortcuts.apply();
+    shortcuts.suspend(true);
+    expect(globalShortcut.registered.size).toBe(0);
+    shortcuts.suspend(false);
+    expect([...globalShortcut.registered.keys()]).toEqual(['CommandOrControl+Shift+V']);
+  });
+
   it('registers again when the shortcut changes', () => {
     const { globalShortcut, change } = setup({ settings: { global_shortcut_enabled: true } });
     expect(change({ voice_shortcut: 'Alt+Shift+M' })).toBe(true);

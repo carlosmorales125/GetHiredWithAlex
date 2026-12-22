@@ -95,6 +95,36 @@ test('lists the open-source licenses of what Alex is built with', async ({ launc
   expect(await violationsOn(page)).toEqual([]);
 });
 
+test('lists the speech models’ licences with their full notices, and no voice has a gender', async ({
+  launch,
+}) => {
+  const { page } = await launch();
+  await page.getByRole('navigation').getByRole('button', { name: 'About' }).click();
+  await page.getByRole('button', { name: 'Open-source licenses' }).click();
+  const speech = page.getByTestId('speech-licenses');
+  await speech.getByText('License text of stt-whisper-small').click();
+  await expect(
+    speech.getByRole('region', { name: 'License text of stt-whisper-small' }),
+  ).toContainText('Copyright (c) 2022 OpenAI');
+  await speech.getByText('License text of tts-piper-ur').click();
+  await expect(speech.getByRole('region', { name: 'License text of tts-piper-ur' })).toContainText(
+    'Permission is hereby granted',
+  );
+  await speech.getByText('License text of tts-piper-fr').click();
+  await expect(speech.getByRole('region', { name: 'License text of tts-piper-fr' })).toContainText(
+    'creativecommons.org/licenses/by/4.0',
+  );
+  await speech.getByText('License text of tts-espeak-data').click();
+  await expect(
+    speech.getByRole('region', { name: 'License text of tts-espeak-data' }),
+  ).toContainText('END OF TERMS AND CONDITIONS');
+  // V-8: whatever About shows for the speech models gives no voice a gender.
+  expect(
+    /\b(male|female|man|woman|men|women|girl|boy|gentleman|lady)\b/i.test(await speech.innerText()),
+  ).toBe(false);
+  expect(await violationsOn(page)).toEqual([]);
+});
+
 /** A stand-in for the email sign-up Worker, on this computer. */
 function emailServer() {
   const requests: { path: string; body: unknown }[] = [];

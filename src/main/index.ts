@@ -678,6 +678,8 @@ async function start(environment: Environment): Promise<void> {
       );
     },
     savedDetail: () => i18n.getFixedT(voiceLanguage(), 'voice')('speech.savedDetail'),
+    speechVoices: (model) => catalog.speechVoices(model),
+    loadSpeechModels: () => void catalog.speechModels(),
     send: (event, payload) => {
       send(event, payload);
       // The pill shows the same state as the listening bar.
@@ -709,8 +711,10 @@ async function start(environment: Environment): Promise<void> {
    * The Voice mode shortcut and menu item: the user's own toggle, like the button. Before the
    * first-time notice was read it brings Alex to the front and shows the notice instead.
    */
+  /** Settings → Voice is recording a new shortcut: the keys are for the field, not a toggle. */
+  let recordingShortcut = false;
   const toggleVoice = () => {
-    if (!voiceUi) return;
+    if (!voiceUi || recordingShortcut) return;
     void toggleVoiceMode({
       voice,
       noticeSeen: () => settings.get().voice_notice_seen,
@@ -819,6 +823,11 @@ async function start(environment: Environment): Promise<void> {
   });
   onSend('voice:frames', ({ samples }, event) => audio.relayFrames(event.sender, samples));
   onSend('voice:ptt', ({ held }, event) => audio.ptt(event.sender, held));
+  onSend('voice:recordingShortcut', ({ recording }, event) => {
+    if (!isMainContents(event.sender) || !environment.voiceUi) return;
+    recordingShortcut = recording;
+    shortcuts.suspend(recording);
+  });
   onSend('voice:played', ({ id }, event) => {
     if (isMainContents(event.sender)) session.played(id);
   });

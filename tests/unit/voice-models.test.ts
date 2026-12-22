@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { LANGUAGE_CODES } from '../../src/shared/languages';
 import {
@@ -9,6 +11,7 @@ import {
   ttsModelFor,
   voiceModel,
 } from '../../src/shared/voice-models';
+import { CC_BY_4_0, MIT_PERMISSION, licenseNotice } from '../../src/shared/voice-model-notices';
 
 const files = VOICE_MODELS.flatMap((model) => model.files.map((file) => ({ model, file })));
 const HUGGING_FACE = /^https:\/\/huggingface\.co\/[\w.-]+\/[\w.-]+\/resolve\/[0-9a-f]{40}\/.+/;
@@ -106,5 +109,38 @@ describe('the voice model manifest', () => {
       `https://github.com/carlosmorales125/GetHiredWithAlex/releases/download/voice-models-1/${file.name}`,
     );
     expect(modelUrl(file, 'http://127.0.0.1:4000/')).toBe(`http://127.0.0.1:4000/${file.name}`);
+  });
+});
+
+describe('the speech models’ licences', () => {
+  /** Words that would give a voice (or Alex) a gender (V-8). */
+  const GENDERED = /\b(male|female|man|woman|men|women|girl|boy|gentleman|lady)\b/i;
+
+  it('credit and notices never give a voice a gender (V-8)', () => {
+    for (const { id, license } of VOICE_MODELS) {
+      for (const text of [license.attribution, license.copyright, licenseNotice(license)]) {
+        if (text) expect(GENDERED.test(text), `${id}: ${text}`).toBe(false);
+      }
+    }
+  });
+
+  it('ships the notice each licence asks for', () => {
+    for (const { id, license } of VOICE_MODELS) {
+      if (license.spdx === 'MIT') {
+        expect(license.copyright, id).toMatch(/^Copyright \(c\) /);
+        expect(licenseNotice(license), id).toContain(MIT_PERMISSION);
+      }
+      if (license.spdx === 'CC-BY-4.0') {
+        expect(license.attribution, id).toBeTruthy();
+        expect(licenseNotice(license), id).toContain(CC_BY_4_0);
+      }
+    }
+    expect(VOICE_MODELS.some(({ license }) => license.spdx.startsWith('GPL-3.0'))).toBe(true);
+    const gpl = readFileSync(
+      join(__dirname, '../../src/renderer/src/components/legal/gpl-3.0.txt'),
+      'utf8',
+    );
+    expect(gpl).toMatch(/^\s*GNU GENERAL PUBLIC LICENSE\s+Version 3, 29 June 2007/);
+    expect(gpl).toContain('END OF TERMS AND CONDITIONS');
   });
 });

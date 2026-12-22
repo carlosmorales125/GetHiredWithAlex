@@ -47,6 +47,8 @@ function setUp(
     start?: { ready: boolean; missing: VoiceModelId[] };
     speak?: unknown;
     installed?: VoiceModelId[];
+    /** The voices OpenRouter's live list gives a speech model; undefined: not read yet. */
+    speechVoices?: readonly string[] | undefined;
   } = {},
 ) {
   const voice = new VoiceModeService();
@@ -63,6 +65,7 @@ function setUp(
     markUsed: vi.fn(),
     pathFor: vi.fn((id: VoiceModelId) => (installed.has(id) ? `/models/${id}` : null)),
   };
+  const loadSpeechModels = vi.fn();
   const timers: (() => void)[] = [];
   const gates: Partial<Record<string, Promise<void>>> = {};
   const call = vi.fn(async (method: string, input: unknown) => {
@@ -96,6 +99,8 @@ function setUp(
     screenReader: () => options.screenReader ?? false,
     words: (reply) => (reply.key.startsWith('reply.queue') ? `Said ${reply.key}.` : words(reply)),
     savedDetail: () => t('voice:speech.savedDetail'),
+    speechVoices: () => ('speechVoices' in options ? options.speechVoices : ['v-1', 'v-2']),
+    loadSpeechModels,
     send: (event, payload) => sent.push([event, payload]),
     setTimer: (_ms, run) => {
       timers.push(run);
@@ -136,6 +141,7 @@ function setUp(
     transcript,
     turnOn,
     gates,
+    loadSpeechModels,
   };
 }
 
@@ -453,6 +459,43 @@ describe('VoiceSession', () => {
     ]);
   });
 
+  it('says "Voice 1" with the first voice the model lists in the live data', async () => {
+    const { turnOn, reply, named } = setUp({
+      settings: { tts_engine: 'openrouter', tts_model: 'example/speak-1' },
+      speechVoices: ['first', 'second'],
+    });
+    await turnOn();
+    await reply('reply.queue.paused');
+    expect(named('voice:speak')).toMatchObject([
+      ['voice:speak', { plan: { engine: 'openrouter', model: 'example/speak-1', voice: 'first' } }],
+    ]);
+  });
+
+  it('leaves the voice to a model that lists none', async () => {
+    const { turnOn, reply, named } = setUp({
+      settings: { tts_engine: 'openrouter', tts_model: 'example/speak-1' },
+      speechVoices: [],
+    });
+    await turnOn();
+    await reply('reply.queue.paused');
+    expect(named('voice:speak')).toMatchObject([
+      ['voice:speak', { plan: { engine: 'openrouter', model: 'example/speak-1', voice: null } }],
+    ]);
+  });
+
+  it('speaks here, and reads the list, while the model’s voices aren’t known yet', async () => {
+    const { turnOn, reply, named, loadSpeechModels } = setUp({
+      settings: { tts_engine: 'openrouter', tts_model: 'example/speak-1' },
+      speechVoices: undefined,
+    });
+    await turnOn();
+    await reply('reply.queue.paused');
+    expect(named('voice:speak')).toMatchObject([
+      ['voice:speak', { plan: { engine: 'local', model: 'tts-piper-en' } }],
+    ]);
+    expect(loadSpeechModels).toHaveBeenCalled();
+  });
+
   it('marks cloud speech when the speaking engine changes while on', async () => {
     const { turnOn, session, settings } = setUp();
     await turnOn();
@@ -469,6 +512,15 @@ describe('VoiceSession', () => {
     expect(named('voice:mute')).toEqual([]);
     expect(named('voice:heard')).toEqual([]);
     expect(events('voice:play')).toHaveLength(1);
+    expect(session.current().phase).toBe('off');
+  });
+
+  it('says when a preview couldn’t be made', async () => {
+    const failing = {
+      then: (_: unknown, reject: (error: Error) => void) => reject(new Error('x')),
+    };
+    const { session } = setUp({ speak: failing });
+    expect(await session.preview('A sample line.')).toBe(false);
     expect(session.current().phase).toBe('off');
   });
 

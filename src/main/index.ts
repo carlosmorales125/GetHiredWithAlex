@@ -13,6 +13,7 @@ import {
   nativeTheme,
   net,
   powerMonitor,
+  session as electronSession,
   shell,
   systemPreferences,
   Tray,
@@ -98,7 +99,8 @@ import {
 } from './window';
 import { createAutoOff } from './voice/auto-off';
 import { PillWindow } from './voice/pill-window';
-import { createVoiceShortcuts, toggleVoiceMode } from './voice/shortcuts';
+import { createNetworkLog } from './network-log';
+import { createShortcutRecording, createVoiceShortcuts, toggleVoiceMode } from './voice/shortcuts';
 import { mayKeep } from './personal/draft';
 import { providerNoticeOf } from '@shared/provider-notice';
 import { ModelDownloads } from './voice/model-downloads';
@@ -137,6 +139,18 @@ function openStorage(
 async function start(environment: Environment): Promise<void> {
   const { devServerUrl } = environment;
   let mainWindow: BrowserWindow | null = null;
+  // Test builds note every address asked for: main's own requests and every session's, such as
+  // the window's and job pages'. Packaged apps never do.
+  const network = createNetworkLog();
+  const netFetch = environment.testHooks
+    ? network.wrap((url, init) => net.fetch(url, init))
+    : (url: string, init?: RequestInit) => net.fetch(url, init);
+  if (environment.testHooks) {
+    const watch = (watched: Electron.Session) =>
+      watched.webRequest.onSendHeaders((details) => network.record(details.url));
+    watch(electronSession.defaultSession);
+    app.on('session-created', watch);
+  }
   const secrets = await SecretsService.open(environment.secretsFile, electronVault);
   const databaseKey = await secrets.databaseKey({
     canMake: ![environment.databaseFile, environment.checkpointsFile].some(looksEncrypted),
@@ -188,7 +202,7 @@ async function start(environment: Environment): Promise<void> {
   });
 
   const pageReader = new PageReader({
-    fetch: (url, init) => net.fetch(url, init),
+    fetch: (url, init) => netFetch(url, init),
     allowPrivate: environment.allowPrivatePages,
   });
   // Made once the services it steers are there.
@@ -247,7 +261,7 @@ async function start(environment: Environment): Promise<void> {
   const i18n = await createMainI18n(appearance().language);
   const openRouter = new OpenRouterService({
     baseUrl: environment.openRouterUrl,
-    fetch: (url, init) => net.fetch(url, init),
+    fetch: (url, init) => netFetch(url, init),
     secrets,
     openBrowser: (url) => system.openExternal(url),
     callbackPage: (outcome) =>
@@ -257,7 +271,7 @@ async function start(environment: Environment): Promise<void> {
       send('openrouter:changed', openRouter.status());
     },
   });
-  const fetchFromMain = (url: string, init: RequestInit) => net.fetch(url, init);
+  const fetchFromMain = (url: string, init: RequestInit) => netFetch(url, init);
   const capabilities = createCapabilityStore(database);
   const local = new LocalModels({
     fetch: fetchFromMain,
@@ -598,7 +612,7 @@ async function start(environment: Environment): Promise<void> {
     folder: environment.voiceModelsFolder,
     bundledDir: environment.bundledVoiceFolder,
     baseUrl: environment.voiceModelsUrl,
-    fetch: (url, init) => net.fetch(url, init),
+    fetch: (url, init) => netFetch(url, init),
     shown: () => environment.voiceUi,
     language: voiceLanguage,
     paused: () => settings.get().voice_downloads_paused,
@@ -712,9 +726,11 @@ async function start(environment: Environment): Promise<void> {
    * first-time notice was read it brings Alex to the front and shows the notice instead.
    */
   /** Settings → Voice is recording a new shortcut: the keys are for the field, not a toggle. */
-  let recordingShortcut = false;
+  const shortcutRecording = createShortcutRecording({
+    suspend: (suspended) => shortcuts.suspend(suspended),
+  });
   const toggleVoice = () => {
-    if (!voiceUi || recordingShortcut) return;
+    if (!voiceUi || shortcutRecording.active()) return;
     void toggleVoiceMode({
       voice,
       noticeSeen: () => settings.get().voice_notice_seen,
@@ -825,8 +841,7 @@ async function start(environment: Environment): Promise<void> {
   onSend('voice:ptt', ({ held }, event) => audio.ptt(event.sender, held));
   onSend('voice:recordingShortcut', ({ recording }, event) => {
     if (!isMainContents(event.sender) || !environment.voiceUi) return;
-    recordingShortcut = recording;
-    shortcuts.suspend(recording);
+    shortcutRecording.set(recording);
   });
   onSend('voice:played', ({ id }, event) => {
     if (isMainContents(event.sender)) session.played(id);
@@ -982,6 +997,8 @@ async function start(environment: Environment): Promise<void> {
     if (mainWindow) return focusWindow(mainWindow);
     const { window, loaded } = createWindow(environment, appearance());
     mainWindow = window;
+    // A reload or closing ends a shortcut recording the page can no longer stop.
+    shortcutRecording.watch(window);
     system.refreshBadge();
     refreshTitle = decorateTitle(window, (title) =>
       voiceUi && voice.get().on ? i18n.t('menu:window.listening', { title }) : title,
@@ -1079,6 +1096,7 @@ async function start(environment: Environment): Promise<void> {
         database: database?.client ?? null,
         updater,
         tray: () => trayView,
+        network: () => network.all(),
       },
     });
   }

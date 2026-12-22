@@ -2,6 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { letterLayoutSchema } from '@shared/letters';
 import { net } from 'electron';
+import { createNetworkLog } from '../main/network-log';
 import type { z } from 'zod';
 import { RpcError, RpcPeer, type Endpoint } from '@shared/rpc';
 import {
@@ -32,6 +33,12 @@ type Harness = ReturnType<typeof createHarness>;
 function serve(endpoint: Endpoint): void {
   // Saved runs are opened with the database key, which comes with the first secrets.
   let harness: Harness | null = null;
+  // Test builds note every address the worker asks for (models, speech); packaged apps never do.
+  const network = createNetworkLog();
+  const workerFetch =
+    process.env.ALEX_TEST_HOOKS === '1'
+      ? network.wrap((url, init) => net.fetch(url, init))
+      : (url: string, init?: RequestInit) => net.fetch(url, init);
   let harnessReady: (value: Harness) => void = () => {};
   const ready = new Promise<Harness>((resolve) => (harnessReady = resolve));
   // Nothing starts until a run fills a form.
@@ -53,7 +60,7 @@ function serve(endpoint: Endpoint): void {
       checkpointsKey: secrets.databaseKey,
       secrets: () => memory.secrets,
       // Electron's fetch follows the system's proxy settings. Node's doesn't.
-      fetch: (url, init) => net.fetch(url, init),
+      fetch: (url, init) => workerFetch(url, init),
       readPage: async (url, signal) => {
         const stop = () => void main.call('page:cancel', {}).catch(() => {});
         signal.addEventListener('abort', stop);
@@ -83,7 +90,7 @@ function serve(endpoint: Endpoint): void {
   // OpenRouter's speech endpoints, only for people who chose them. The key is read per request.
   const openRouterAudio = createOpenRouterAudio({
     apiBase: process.env.ALEX_OPENROUTER_API || OPENROUTER_API,
-    fetch: (url, init) => net.fetch(url, init),
+    fetch: (url, init) => workerFetch(url, init),
     secrets: () => memory.secrets,
     // Each request is its own row in `llm_usage`, with task `voice` and no run of its own.
     onUsage: (usage) => main.emit('harness:usage', { runId: randomUUID(), ...usage }),
@@ -152,6 +159,10 @@ function serve(endpoint: Endpoint): void {
         ]);
         // Leave time for the reply to be sent.
         setImmediate(() => process.exit(0));
+      },
+      'test:network': () => {
+        if (process.env.ALEX_TEST_HOOKS !== '1') throw new RpcError('forbidden');
+        return network.all();
       },
       'test:busy': ({ ms }) => {
         if (process.env.ALEX_TEST_HOOKS !== '1') throw new RpcError('forbidden');

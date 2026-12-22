@@ -165,3 +165,32 @@ export async function toggleVoiceMode(options: {
   if (!(await options.openWindow()) || voice.get().on) return;
   voice.set(true, 'user');
 }
+
+/** The window's events that end a recording: a reload (or a crash's reload) and closing. */
+interface RecordingWindow {
+  webContents: { on(event: 'did-start-loading', listener: () => void): unknown };
+  once(event: 'closed', listener: () => void): unknown;
+}
+
+/**
+ * Settings → Voice recording a new shortcut. While it records, the keys are for the field, not a
+ * toggle, and the global shortcut is let go. A page that reloads or a window that closes can't
+ * say it stopped, so either one ends the recording and takes the shortcut back.
+ */
+export function createShortcutRecording(shortcuts: { suspend(suspended: boolean): void }) {
+  let recording = false;
+  const set = (next: boolean) => {
+    if (next === recording) return;
+    recording = next;
+    shortcuts.suspend(next);
+  };
+  return {
+    active: () => recording,
+    set,
+    /** Ends the recording when this window reloads or closes. */
+    watch(window: RecordingWindow): void {
+      window.webContents.on('did-start-loading', () => set(false));
+      window.once('closed', () => set(false));
+    },
+  };
+}

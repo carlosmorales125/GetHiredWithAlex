@@ -49,6 +49,7 @@ class FakeProcess implements WorkerProcess {
             queueMicrotask(() => this.exit());
           },
           'test:busy': () => {},
+          'test:network': () => [],
           'harness:start': () => {},
           'harness:answer': () => {},
           'harness:resume': () => {},

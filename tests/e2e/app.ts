@@ -22,6 +22,8 @@ declare global {
     documentFontCss: (text: string, language: string) => Promise<string>;
     /** The open database, so tests can change it without its key. */
     database: { exec: (sql: string) => void } | null;
+    /** The network origins main and every session asked for since the start. */
+    network: () => string[];
   };
 }
 

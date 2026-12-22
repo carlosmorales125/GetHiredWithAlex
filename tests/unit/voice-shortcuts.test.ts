@@ -1,6 +1,10 @@
 import { describe, expect, it, vi } from 'vitest';
 import { DEFAULT_SETTINGS, type Settings } from '../../src/shared/settings';
-import { createVoiceShortcuts, toggleVoiceMode } from '../../src/main/voice/shortcuts';
+import {
+  createShortcutRecording,
+  createVoiceShortcuts,
+  toggleVoiceMode,
+} from '../../src/main/voice/shortcuts';
 import { VoiceModeService, voiceSetHandler } from '../../src/main/voice/voice-mode';
 
 function fakeGlobalShortcut(taken: string[] = []) {
@@ -179,5 +183,57 @@ describe('voice:set', () => {
     expect(handler({ on: true }, main).on).toBe(true);
     const hidden = voiceSetHandler(voice, (event: { id: number }) => event === main, false);
     expect(() => hidden({ on: false }, main)).toThrow('forbidden');
+  });
+});
+
+describe('createShortcutRecording', () => {
+  function fakeWindow() {
+    const listeners = new Map<string, () => void>();
+    return {
+      emit: (event: string) => listeners.get(event)?.(),
+      webContents: { on: (event: string, run: () => void) => void listeners.set(event, run) },
+      once: (event: string, run: () => void) => void listeners.set(event, run),
+    };
+  }
+
+  it('lets go of the shortcut while recording and takes it back after', () => {
+    const suspend = vi.fn();
+    const recording = createShortcutRecording({ suspend });
+    recording.set(true);
+    expect(recording.active()).toBe(true);
+    recording.set(false);
+    expect(recording.active()).toBe(false);
+    expect(suspend.mock.calls).toEqual([[true], [false]]);
+  });
+
+  it('ends the recording when the window reloads', () => {
+    const suspend = vi.fn();
+    const recording = createShortcutRecording({ suspend });
+    const window = fakeWindow();
+    recording.watch(window);
+    recording.set(true);
+    window.emit('did-start-loading');
+    expect(recording.active()).toBe(false);
+    expect(suspend).toHaveBeenLastCalledWith(false);
+  });
+
+  it('ends the recording when the window closes', () => {
+    const suspend = vi.fn();
+    const recording = createShortcutRecording({ suspend });
+    const window = fakeWindow();
+    recording.watch(window);
+    recording.set(true);
+    window.emit('closed');
+    expect(recording.active()).toBe(false);
+    expect(suspend).toHaveBeenLastCalledWith(false);
+  });
+
+  it('does nothing on a reload while not recording', () => {
+    const suspend = vi.fn();
+    const recording = createShortcutRecording({ suspend });
+    const window = fakeWindow();
+    recording.watch(window);
+    window.emit('did-start-loading');
+    expect(suspend).not.toHaveBeenCalled();
   });
 });

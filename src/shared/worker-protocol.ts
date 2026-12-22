@@ -196,6 +196,8 @@ export const workerMethods = {
   'agent:closeBrowser': { input: z.void(), output: z.void() },
   'secrets:set': { input: secretsSchema, output: z.void() },
   shutdown: { input: z.void(), output: z.void() },
+  /** The network origins the worker asked for. Works only when test hooks are on. */
+  'test:network': { input: z.void(), output: z.array(z.string()) },
   /** Blocks the worker's thread. Works only when test hooks are on. */
   'test:busy': { input: z.object({ ms: z.number().max(60_000) }), output: z.void() },
 };

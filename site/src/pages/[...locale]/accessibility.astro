@@ -1,4 +1,6 @@
 ---
+import { Image } from 'astro:assets';
+import art from '../../assets/marketing/accessibility.png';
 import Base from '../../layouts/Base.astro';
 import { codeOfSlug, languagePaths } from '../../i18n/languages';
 import { translator } from '../../i18n';
@@ -13,6 +15,14 @@ const REVIEWED = '2026-12-16';
 
 <Base i18n={i18n} path="/accessibility" title={t('a11y.title')} description={t('a11y.lead')}>
   <article class="wrap prose-page">
+    <Image
+      src={art}
+      alt=""
+      class="wide-art"
+      widths={[672, 1344]}
+      sizes="(min-width: 48rem) 42rem, 100vw"
+      loading="eager"
+    />
     <h1>{t('a11y.title')}</h1>
     <p class="lead">{t('a11y.lead')}</p>
     <h2>{t('a11y.goalTitle')}</h2>

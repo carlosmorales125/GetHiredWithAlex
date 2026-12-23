@@ -802,7 +802,9 @@ export function clickKind(element: {
   const cover = lists.goOn.flatMap((phrase) => spans(text, phrase));
   // Words are checked for every role: a page can give its send button any role it likes.
   if (standsAlone(text, lists.send, cover)) return 'submit';
-  const navigates = element.role === 'link' && /^https?:\/\//i.test(element.href ?? '');
+  // A link to "#" goes nowhere: only the page's own script says what it does.
+  const navigates =
+    element.role === 'link' && /^https?:\/\/[^#]*(?:#.+)?$/i.test(element.href ?? '');
   const isApply = standsAlone(text, lists.apply, cover);
   if (FIELD_ROLES.has(element.role) && element.control && !isField(element.control)) {
     // A real button or link with a field's role: its role says nothing about what it does.
@@ -817,6 +819,9 @@ export function clickKind(element: {
     if (navigates && !element.filledOnPage) return 'go_on';
     return element.filledOnPage ? 'submit' : 'unknown';
   }
-  if (cover.length > 0 || navigates) return 'go_on';
-  return 'unknown';
+  if (cover.length > 0) return 'go_on';
+  // A link whose words Alex can't read may be the send button dressed as one: it leads on only
+  // to another page, and only before anything is filled.
+  const leaves = navigates && !(element.href ?? '').includes('#');
+  return leaves && !element.filledOnPage ? 'go_on' : 'unknown';
 }

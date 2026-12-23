@@ -123,3 +123,21 @@ it.skipIf(process.platform === 'win32')(
     expect(readdirSync(userData).sort()).toEqual(['SingletonLock', 'alex.db']);
   },
 );
+
+it.skipIf(process.platform === 'win32')(
+  'keeps documents made after a delete that could not remove everything',
+  () => {
+    chmodSync(join(documents, 'Acme_Nurse_1'), 0o500);
+    requestReset(userData, { mode: 'delete', documents: true });
+    expect(applyReset({ userData, documents, now: () => 0 })).toBe('incomplete');
+
+    chmodSync(join(documents, 'Acme_Nurse_1'), 0o755);
+    writeFileSync(join(documents, 'Acme_Nurse_1', 'new.pdf'), 'new');
+    mkdirSync(join(documents, 'Beta_Nurse_2'));
+    writeFileSync(join(documents, 'Beta_Nurse_2', 'resume.pdf'), 'new');
+    expect(applyReset({ userData, documents, now: () => 0 })).toBe('delete');
+    expect(existsSync(join(documents, 'Acme_Nurse_1', 'resume.pdf'))).toBe(false);
+    expect(existsSync(join(documents, 'Acme_Nurse_1', 'new.pdf'))).toBe(true);
+    expect(existsSync(join(documents, 'Beta_Nurse_2', 'resume.pdf'))).toBe(true);
+  },
+);

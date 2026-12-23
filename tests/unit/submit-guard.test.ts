@@ -204,7 +204,10 @@ describe('the submit blocker', () => {
   });
 
   it('follows plain links and uses real form fields freely', () => {
-    expect(link('Privacy policy', true)).toBe('go_on');
+    expect(link('Privacy policy', false)).toBe('go_on');
+    // Once anything is filled, words Alex can't read may be the send button dressed as a link.
+    expect(link('Invia candidatura', true)).toBe('unknown');
+    expect(link('Next', true)).toBe('go_on');
     const controls = [
       { tag: 'input', type: 'checkbox' },
       { tag: 'input', type: 'radio' },
@@ -226,6 +229,14 @@ describe('the submit blocker', () => {
     }
     // A field that names nothing to send needs no check of what it really is.
     expect(clickKind({ role: 'radio', name: 'Yes', href: null, filledOnPage: true })).toBe('go_on');
+  });
+
+  it('never follows a link that only runs a script, when its words say nothing', () => {
+    for (const href of ['https://jobs.acme.example/apply#', 'https://jobs.acme.example/apply#go'])
+      expect(
+        clickKind({ role: 'link', name: 'Invia candidatura', href, filledOnPage: false }),
+        href,
+      ).toBe('unknown');
   });
 
   it('is not fooled by a send button dressed up as a field', () => {

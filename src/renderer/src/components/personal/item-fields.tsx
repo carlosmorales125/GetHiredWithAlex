@@ -1,3 +1,4 @@
+import { asciiDigits } from '@shared/digits';
 import { useId, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { packFor } from '@shared/countries';
@@ -330,6 +331,8 @@ function MonthField(props: { label: string; value: string; onChange: (value: str
   const [savedYear = '', savedMonth = ''] = props.value.split('-');
   // The year being typed, which is saved only once it has four digits.
   const [year, setYear] = useState(savedYear);
+  // Kept while the year is typed again, when nothing is saved.
+  const [month, setMonth] = useState(savedMonth);
   const names = new Intl.DateTimeFormat(language, { month: 'long', timeZone: 'UTC' });
   const save = (nextYear: string, month: string) => {
     if (nextYear === '') props.onChange('');
@@ -350,9 +353,9 @@ function MonthField(props: { label: string; value: string; onChange: (value: str
             placeholder={t('year')}
             value={year}
             onChange={(event) => {
-              const next = event.target.value.replace(/\D/g, '');
+              const next = asciiDigits(event.target.value.normalize('NFKC')).replace(/\D/g, '');
               setYear(next);
-              save(next, savedMonth);
+              save(next, month);
             }}
             className={fieldClass}
           />
@@ -363,9 +366,12 @@ function MonthField(props: { label: string; value: string; onChange: (value: str
           </label>
           <select
             id={`${id}-month`}
-            value={savedMonth}
+            value={month}
             disabled={!/^\d{4}$/.test(year)}
-            onChange={(event) => save(year, event.target.value)}
+            onChange={(event) => {
+              setMonth(event.target.value);
+              save(year, event.target.value);
+            }}
             className={fieldClass}
           >
             <option value="">{t('anyMonth')}</option>

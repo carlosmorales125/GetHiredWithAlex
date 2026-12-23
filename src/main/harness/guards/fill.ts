@@ -1,3 +1,4 @@
+import type { FillSetup } from '@shared/apply';
 import type { CountryCode } from '@shared/countries';
 import type { FormLanguage } from '@shared/languages';
 import type { PersonalData, PersonalItem, SavedAnswer } from '@shared/personal';
@@ -82,6 +83,42 @@ const block = (reason: Extract<FillCheck, { ok: false }>['reason']): FillCheck =
 export function neverKeptAnyField(value: string, context: FillContext): boolean {
   const { phones, own } = ownDetails(context);
   return isNeverKept('', value, { packIds: false, phones, own });
+}
+
+/**
+ * Whether a value the user gave for a field is something Alex never keeps, or a field the person
+ * fills in themselves, as the fill guard reads it: for the field on this page, or, for one not on
+ * it yet, the value by itself (`neverKeptAnyField`) and its label as a text field.
+ */
+export function neverKept(
+  setup: Pick<FillSetup, 'items' | 'answers' | 'company' | 'language' | 'jobCountry'>,
+  label: string,
+  value: string,
+  field: { label: string; type: string; options?: string[] | undefined } | undefined,
+): boolean {
+  const context: FillContext = {
+    items: setup.items as PersonalItem[],
+    answers: setup.answers,
+    company: setup.company,
+    language: setup.language,
+    jobCountry: setup.jobCountry ?? null,
+  };
+  // A value held for a later page is checked strictly first, by itself: the field it lands in
+  // isn't known, so no label may let an ID-shaped number off as a phone.
+  if (!field && neverKeptAnyField(value, context)) return true;
+  const check = checkFill(
+    {
+      field: {
+        label: field?.label ?? label,
+        type: (field?.type ?? 'text') as FormField['type'],
+        ...(field?.options ? { options: field.options } : {}),
+      },
+      value,
+      source: { kind: 'user' },
+    },
+    context,
+  );
+  return !check.ok && (check.reason === 'never_kept' || check.reason === 'left_to_person');
 }
 
 /** The person's own phones, and their email addresses and links, from Your details. */

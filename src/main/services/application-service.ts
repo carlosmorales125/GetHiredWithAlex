@@ -605,13 +605,22 @@ export class ApplicationService {
     const latest = versions.at(-1);
     const contentJson = JSON.stringify(content);
     const same = latest !== undefined && JSON.stringify(latest.content) === contentJson;
-    if (same && !(approved && latest.cause !== null)) return;
-    const seen = database.db
-      .select({ round: documents.round })
-      .from(documents)
-      .where(and(eq(documents.applicationId, id), eq(documents.kind, kind)))
-      .all();
-    if (round !== null && seen.some((row) => row.round === round)) return;
+    const seen =
+      round !== null &&
+      database.db
+        .select({ round: documents.round })
+        .from(documents)
+        .where(and(eq(documents.applicationId, id), eq(documents.kind, kind)))
+        .all()
+        .some((row) => row.round === round);
+    if (same && !(approved && latest.cause !== null)) {
+      // This round asked with the text already there. Noted, or once the user types, the same
+      // question would look new and bring its old text back over the typing.
+      if (round !== null && !seen)
+        database.db.update(documents).set({ round }).where(eq(documents.id, latest.id)).run();
+      return;
+    }
+    if (seen) return;
     // No Redo after a new version.
     database.db
       .delete(documents)
@@ -658,7 +667,10 @@ export class ApplicationService {
     const versions = this.documents(row.id);
     const resume = versions.findLast((version) => version.kind === 'resume');
     const letter = versions.findLast((version) => version.kind === 'letter');
-    if (!resume || !letter || !resumes.some(({ id }) => id === row.resumeId)) return input;
+    // Written afresh, but its reviews still count on from the earlier run's, or its first one
+    // would look like one already saved, and the new documents would be dropped.
+    if (!resume || !letter || !resumes.some(({ id }) => id === row.resumeId))
+      return versions.length > 0 ? { ...input, round: this.lastRound(row.id) + 1 } : input;
     return {
       ...input,
       resumeId: row.resumeId!,

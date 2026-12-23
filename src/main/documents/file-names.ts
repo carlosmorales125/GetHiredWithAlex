@@ -4,8 +4,23 @@ const DEVICE = /^(?:con|prn|aux|nul|com[\d¹²³]|lpt[\d¹²³])$/i;
 const REFUSED = /[<>:"/\\|?*\p{Cc}]/gu;
 /** Graphemes, so that a letter and its marks are never cut apart. */
 const MAX_LENGTH = 80;
+/** Linux takes 255 bytes at most, and one letter of Hindi or Telugu can take 12. */
+const MAX_BYTES = 200;
 
 const graphemes = new Intl.Segmenter('und', { granularity: 'grapheme' });
+
+/** The first graphemes of a text that fit both limits, never part of one. */
+function firstOf(text: string, length: number, bytes: number): string {
+  let result = '';
+  let left = bytes;
+  let count = 0;
+  for (const { segment } of graphemes.segment(text)) {
+    left -= Buffer.byteLength(segment);
+    if (count++ >= length || left < 0) break;
+    result += segment;
+  }
+  return result;
+}
 
 /**
  * A file or folder name from words, joined with underscores, that every system accepts. It keeps
@@ -13,10 +28,7 @@ const graphemes = new Intl.Segmenter('und', { granularity: 'grapheme' });
  */
 export function safeName(parts: readonly string[]): string {
   const words = parts.join(' ').replace(REFUSED, '').split(/\s+/u).filter(Boolean).join('_');
-  const short = [...graphemes.segment(words)]
-    .slice(0, MAX_LENGTH)
-    .map(({ segment }) => segment)
-    .join('');
+  const short = firstOf(words, MAX_LENGTH, MAX_BYTES);
   const trimmed = short.replace(/^[._]+/u, '').replace(/[._\s]+$/u, '');
   return DEVICE.test(trimmed.split('.')[0]!) ? `_${trimmed}` : trimmed;
 }
@@ -33,13 +45,11 @@ export function documentFileName(
 /** How many names `uniqueFileName` tries before it gives up. */
 const MAX_TRIES = 20;
 
-/** The first graphemes of a name, cut so that `room` more still fit, without a trailing `_`. */
-function cut(stem: string, room: number): string {
-  return [...graphemes.segment(stem)]
-    .slice(0, Math.max(1, MAX_LENGTH - room))
-    .map(({ segment }) => segment)
-    .join('')
-    .replace(/[._\s]+$/u, '');
+/** The start of a name, cut so that `_` and `ending` still fit, without a trailing `_`. */
+function cut(stem: string, ending: string): string {
+  const length = MAX_LENGTH - [...graphemes.segment(ending)].length - 1;
+  const bytes = MAX_BYTES - Buffer.byteLength(ending) - 1;
+  return firstOf(stem, Math.max(1, length), bytes).replace(/[._\s]+$/u, '');
 }
 
 /**
@@ -60,13 +70,18 @@ export function uniqueFileName(
   const tag = safeName([kind]) || 'file';
   for (let tries = 1; tries <= MAX_TRIES; tries++) {
     const ending = tries === 1 ? tag : `${tag}_${tries}`;
-    const name = `${cut(stem, [...graphemes.segment(ending)].length + 1)}_${ending}.${extension}`;
+    const name = `${cut(stem, ending)}_${ending}.${extension}`;
     if (!taken(name)) return name;
   }
   throw new Error('No free file name');
 }
 
-/** One folder per application, so documents for two jobs at one company never overwrite. */
+/**
+ * One folder per application, so documents for two jobs at one company never overwrite. A long
+ * name is cut before the id, which tells the folders apart.
+ */
 export function folderName({ company, title, id }: { company: string; title: string; id: string }) {
-  return safeName([company, title, id.slice(0, 8)]);
+  const tag = id.slice(0, 8);
+  const stem = cut(safeName([company, title]), tag);
+  return stem ? `${stem}_${tag}` : tag;
 }

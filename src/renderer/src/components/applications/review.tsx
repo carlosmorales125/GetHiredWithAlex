@@ -1018,11 +1018,13 @@ function Editor({
         <Versions
           id={id}
           round={review.round}
+          // A copy, so the form counts it as the user's own change and saves it: the version's own
+          // object may still be the one the form took last, which it doesn't save again.
           onUse={(version) =>
             setDocuments(
               version.kind === 'resume'
-                ? { letter, resume: version.content }
-                : { resume, letter: version.content },
+                ? { letter, resume: structuredClone(version.content) }
+                : { resume, letter: structuredClone(version.content) },
             )
           }
         />

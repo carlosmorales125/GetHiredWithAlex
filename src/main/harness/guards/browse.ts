@@ -171,6 +171,17 @@ export function openCall(url: string, jobUrl: string): GuardedCall | null {
   return isAllowedAddress(url, jobUrl) ? guard({ tool: 'browser_navigate', args: { url } }) : null;
 }
 
+/**
+ * The browser's tabs: their list, a new empty one, or going to one by its number. Alex never
+ * closes a tab, and opens an address only with `openCall`.
+ */
+export function tabCall(to: 'list' | 'new' | number): GuardedCall {
+  return guard({
+    tool: 'browser_tabs',
+    args: typeof to === 'number' ? { action: 'select', index: to } : { action: to },
+  });
+}
+
 /** A snapshot's element reference, as Playwright MCP writes it (`e12`, or `f1e12` in a frame). */
 const ELEMENT_REF = /^(?:f\d+)?e\d+$/;
 

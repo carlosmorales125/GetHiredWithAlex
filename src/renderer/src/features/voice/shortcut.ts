@@ -81,7 +81,9 @@ export function matchesAcceleratorKey(accelerator: string, event: KeyboardEvent)
   // Letters and digits by their place, so Shift or another keyboard layout doesn't matter.
   if (/^[A-Z]$/i.test(key)) return event.code === `Key${key.toUpperCase()}`;
   if (/^[0-9]$/.test(key)) return event.code === `Digit${key}`;
-  return event.code === key;
+  // Any other key as the recorder names it, by its place: number pad keys, and punctuation keys
+  // that type something else on another layout.
+  return event.code === key || keyOf(event.code) === key;
 }
 
 /** Whether a key press is exactly the accelerator: its key, with its modifiers and no others. */

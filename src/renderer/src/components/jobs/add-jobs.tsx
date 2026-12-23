@@ -83,8 +83,11 @@ function LinksForm({ batch }: { batch: QueueBatch }) {
       window.api.jobs.addLinks({ ...input, batch }),
     onSuccess: (reply, { again }) => {
       setResult(reply);
-      // What was wrong stays, to be corrected.
-      if (!again) setText(reply.invalid.join('\n'));
+      // What was wrong stays, to be corrected, and so do links a full queue had no room for.
+      const left = [...reply.invalid, ...reply.full];
+      if (!again) setText(left.join('\n'));
+      else if (reply.full.length > 0)
+        setText((now) => [...new Set([...linesOf(now), ...reply.full])].join('\n'));
       // A full queue is what the user must know about; the list shows what was added.
       if (reply.full.length > 0) {
         announce(t('add.full', { count: reply.full.length, max: settings.queue_max }));

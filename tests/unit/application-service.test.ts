@@ -335,6 +335,49 @@ describe('documents', () => {
     ]);
   });
 
+  const resumes = (id: string) =>
+    service
+      .documents(id)
+      .filter(({ kind }) => kind === 'resume')
+      .map(({ author, content }) => [author, (content as { summary: string }).summary]);
+
+  it('keep what the user typed in a review that asked with text already saved', async () => {
+    const id = prepare();
+    await waitForStart(1);
+    review(id, 0, 'First.');
+    // Only the letter was written again: the resume is the same.
+    review(id, 1, 'First.');
+    const mine = { round: 1, resume: { ...NURSE.resume, summary: 'My typing.' }, letter };
+    expect(service.saveDocuments(id, mine)).toBe(true);
+    // Any run changing, such as another job's, looks at the question again.
+    service.runsChanged();
+    expect(resumes(id)).toEqual([
+      ['alex', 'First.'],
+      ['you', 'My typing.'],
+    ]);
+  });
+
+  it('are new ones when a job that was no match is prepared again', async () => {
+    const id = prepare();
+    await waitForStart(1);
+    review(id, 0, 'Old run.');
+    finish(id, {
+      fits: [fit(NURSE.id)],
+      resumeId: NURSE.id,
+      tailored: { ...NURSE.resume, summary: 'Old run.' },
+      letter,
+    });
+    service.setStatus(id, 'not_a_match');
+    database.client.prepare('update applications set resume_id = null where id = ?').run(id);
+    service.prepare(service.get(id)!.jobId);
+    await waitForStart(2);
+    const { input } = started().at(-1) as { input: { round?: number; tailored?: unknown } };
+    expect(input.tailored).toBeUndefined();
+    expect(input.round).toBe(1);
+    review(id, input.round!, 'Brand new.');
+    expect(resumes(id).at(-1)).toEqual(['alex', 'Brand new.']);
+  });
+
   it('are deleted with the application', async () => {
     const id = prepare();
     await waitForStart(1);

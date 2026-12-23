@@ -70,6 +70,8 @@ export interface PageButton {
 /** `- role "name" [attr] [ref=e1]: value` */
 const LINE = /^(\s*)- ([a-z]+)(?: "((?:[^"\\]|\\.)*)")?((?: \[[^\]]*\])*)(?::(?: (.*))?)?$/;
 const PROPERTY = /^(\s*)- \/(\w+): (.*)$/;
+/** A line Playwright put in single quotes, since its name holds ": ", " #", "{" or the like. */
+const QUOTED = /^(\s*- )'((?:[^']|'')*)'(.*)$/;
 const OUTSIDE = new Set(['banner', 'navigation', 'contentinfo', 'complementary']);
 const GROUPS = new Set(['group', 'radiogroup']);
 const LABELS_OF_FORM = new Set(['heading', 'paragraph', 'listitem']);
@@ -79,6 +81,9 @@ const unquote = (text: string) =>
   text.startsWith('"') && text.endsWith('"')
     ? text.slice(1, -1).replace(/\\(.)/g, '$1')
     : text.replace(/\\(.)/g, '$1');
+
+/** An address as written after `/url:`, which is in quotes when it holds "#" or the like. */
+const address = (text: string) => (/^".*"$/.test(text) ? unquote(text) : text);
 
 function absolute(href: string, base: string | null): string | null {
   try {
@@ -128,12 +133,17 @@ export function readSnapshot(text: string): Snapshot {
   let headings: Heading[] = [];
   /** The forms or regions (null: the page) whose fields have begun. */
   const fieldsStarted = new Set<Above | null>();
-  for (const line of yaml.split('\n')) {
+  for (const written of yaml.split('\n')) {
+    const line = written.replace(
+      QUOTED,
+      (_, start: string, inner: string, rest: string) =>
+        `${start}${inner.replaceAll("''", "'")}${rest}`,
+    );
     const property = PROPERTY.exec(line);
     if (property) {
       const [, , key, value = ''] = property;
       const owner = above.at(-1)?.element;
-      if (key === 'url' && owner) owner.href = absolute(value.trim(), url);
+      if (key === 'url' && owner) owner.href = absolute(address(value.trim()), url);
       continue;
     }
     const match = LINE.exec(line);

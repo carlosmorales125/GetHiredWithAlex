@@ -51,7 +51,8 @@ import {
   type GuardedCall,
 } from '../guards/browse';
 import { checkClaims } from '../guards/claims';
-import { checkFill, neverKeptAnyField, type Fill } from '../guards/fill';
+import { checkFill, neverKept, type Fill } from '../guards/fill';
+import { forgetTab, holdsTab, inFront, openedIn, takeTab, tabRead } from '../../mcp/run-tabs';
 import { hideForModel } from '../guards/private-details';
 import { clickKind, isApplyName, sendsForm, type Control } from '../guards/submit';
 import { textsIn } from '../guards/truth';
@@ -226,6 +227,14 @@ function answerTo<A extends ApplyAnswer['action']>(
   if (!parsed.success || !actions.includes(parsed.data.action as A)) return null;
   return parsed.data as Extract<ApplyAnswer, { action: A }>;
 }
+
+/** The run's id: its own thread, and its own tab in the browser. */
+const runOf = (config: { configurable?: Record<string, unknown> }) =>
+  typeof config.configurable?.thread_id === 'string' ? config.configurable.thread_id : '';
+
+/** Playwright MCP no longer finds an element it named: the page changed since it was read. */
+const isGone = (error: unknown) =>
+  error instanceof Error && /\bref\b.*\bnot found\b/i.test(error.message);
 
 const needBrowser = (browser: AgentBrowser | undefined) => {
   if (!browser) throw new Error('The browser agent is not available here');
@@ -608,42 +617,6 @@ function applyDirectives(state: State, taken: readonly Directive[]): Partial<Sta
   };
 }
 
-/**
- * Whether a value the user gave for a field is something Alex never keeps, or a field the person
- * fills in themselves, as the fill guard reads it: for the field on this page, or, for one not on
- * it yet, the value by itself (`neverKeptAnyField`) and its label as a text field.
- */
-function neverKept(
-  setup: FillSetup,
-  label: string,
-  value: string,
-  field: PageState['fields'][number] | undefined,
-): boolean {
-  const context = {
-    items: setup.items as PersonalItem[],
-    answers: setup.answers,
-    company: setup.company,
-    language: setup.language,
-    jobCountry: setup.jobCountry ?? null,
-  };
-  // A value held for a later page is checked strictly first, by itself: the field it lands in
-  // isn't known, so no label may let an ID-shaped number off as a phone.
-  if (!field && neverKeptAnyField(value, context)) return true;
-  const check = checkFill(
-    {
-      field: {
-        label: field?.label ?? label,
-        type: field?.type ?? 'text',
-        ...(field?.options ? { options: field.options } : {}),
-      },
-      value,
-      source: { kind: 'user' },
-    },
-    context,
-  );
-  return !check.ok && (check.reason === 'never_kept' || check.reason === 'left_to_person');
-}
-
 /** Whether the run filled anything yet, on any page. */
 const filledSoFar = (fills: readonly { status: string }[]) =>
   fills.some(({ status }) => status === 'filled');
@@ -746,7 +719,9 @@ export function buildApply({
         await needBrowser(browser).download(signal);
         return { browserReady: true };
       })
-      .addNode('open_page', async ({ pageUrl, url, uploaded, uploads }: State, { signal }) => {
+      .addNode('open_page', async ({ pageUrl, url, uploaded, uploads }: State, config) => {
+        const { signal } = config;
+        const run = runOf(config);
         const open = needBrowser(browser);
         const address = pageUrl ?? url!;
         const call = openCall(address, url!);
@@ -754,22 +729,33 @@ export function buildApply({
         // forgotten, so opening again after the takeover goes to the job's page.
         if (!call)
           return { plan: [], pageUrl: null, takeoverReason: 'domain' as const, next: 'takeover' };
-        await open.call(call, signal);
+        // Another job's form may be in the browser: this run goes to its own tab. Still there with
+        // its page, nothing it holds is lost.
+        const kept = (await takeTab(open, run, signal)) === 'kept';
+        if (!kept) {
+          await open.call(call, signal);
+          openedIn(open, run, address);
+        }
         return {
           // Time while Alex was closed or the browser was down isn't counted.
           activeSince: Date.now(),
           next: '',
           session: open.session(),
           // A page opened again has lost its uploads, and gets them again.
-          uploaded: uploaded.filter((done) => !done.startsWith(`${address}|`)),
-          uploads: uploads.filter((done) => done.url !== address),
+          uploaded: kept ? uploaded : uploaded.filter((done) => !done.startsWith(`${address}|`)),
+          uploads: kept ? uploads : uploads.filter((done) => done.url !== address),
           plan: [],
         };
       })
-      .addNode('snapshot_page', async ({ url, pageUrl, session, pages }: State, { signal }) => {
-        // A new browser since the page was opened, after a restart or a crash: open it again.
-        if (needBrowser(browser).session() !== session) return { next: 'reopen', plan: [] };
-        const page = await readPage(needBrowser(browser), signal, pageUrl ?? url!);
+      .addNode('snapshot_page', async ({ url, pageUrl, session, pages }: State, config) => {
+        const open = needBrowser(browser);
+        const run = runOf(config);
+        // A new browser since the page was opened, after a restart or a crash, or another job's
+        // tab in front: open it again, or go back to its tab.
+        if (!holdsTab(open, session, run)) return { next: 'reopen', plan: [] };
+        const page = await readPage(open, config.signal, pageUrl ?? url!);
+        // The user closed this run's tab, and the browser shows another job's.
+        if (!tabRead(open, run, page.url)) return { next: 'reopen', plan: [] };
         if (!isAllowedAddress(page.url, url!))
           return { page, takeoverReason: 'domain' as const, next: 'takeover' };
         return {
@@ -802,12 +788,14 @@ export function buildApply({
         if (state.back === 'paused') return { ...applied, pauseAsked: true, next: '' };
         return applied;
       })
-      .addNode('scroll_page', async (state: State, { signal }) => {
+      .addNode('scroll_page', async (state: State, config) => {
+        const { signal } = config;
         const to = state.scrollAsked;
         const open = needBrowser(browser);
         const done = (shown: boolean) => ({ scrollAsked: null, scrolled: shown });
-        // A new browser since the page was read knows none of its elements: nothing to scroll.
-        if (!to || !state.page || open.session() !== state.session) return done(false);
+        // A new browser since the page was read knows none of its elements, and another job's tab
+        // isn't this form: nothing to scroll.
+        if (!to || !state.page || !holdsTab(open, state.session, runOf(config))) return done(false);
         const { page } = state;
         // The Submit control, found by the submit blocker's own words: brought into view, never
         // clicked, focused or pressed. With none found, the bottom of the page, where it usually is.
@@ -955,9 +943,14 @@ export function buildApply({
           }
         }
       })
-      .addNode('execute_action', async (state: State, { signal }) => {
-        // The plan was made in a browser that is gone: its elements are too.
-        if (needBrowser(browser).session() !== state.session) return { plan: [], next: 'reopen' };
+      .addNode('execute_action', async (state: State, config) => {
+        const { signal } = config;
+        // The plan was made in a browser that is gone, or in a tab that isn't in front any more.
+        if (
+          !holdsTab(needBrowser(browser), state.session, runOf(config)) ||
+          !(await inFront(needBrowser(browser), runOf(config), signal))
+        )
+          return { plan: [], next: 'reopen' };
         const [planned] = state.plan;
         const setup = state.fill!;
         const page = state.page as PageState;
@@ -971,6 +964,8 @@ export function buildApply({
         });
         if (!check.ok) return {};
         const calls: GuardedCall[] = check.calls;
+        const key = questionKey(planned!.label);
+        const { action } = planned!;
         for (const call of calls) {
           if (call.tool === 'browser_click') {
             const stopped = await recheckClick(
@@ -983,10 +978,20 @@ export function buildApply({
             );
             if (stopped) return { plan: [], ...stopped };
           }
-          await needBrowser(browser).call(call, signal);
+          try {
+            await needBrowser(browser).call(call, signal);
+          } catch (error) {
+            // The page was drawn again since it was read, and the field has a new reference: read
+            // it again. It counts as a try, so a field that never stays ends as a question.
+            if (signal.aborted || !isGone(error)) throw error;
+            return {
+              plan: [],
+              steps: state.steps + 1,
+              tries: { ...state.tries, [key]: (state.tries[key] ?? 0) + 1 },
+              next: 'snapshot',
+            };
+          }
         }
-        const key = questionKey(planned!.label);
-        const { action } = planned!;
         const isValue = action.kind === 'fill' || action.kind === 'choose';
         return {
           next: 'done',
@@ -1155,7 +1160,7 @@ export function buildApply({
         }
         return { given: next, questions: [], activeSince: Date.now() };
       })
-      .addNode('ask_person', ({ asking, given, tries }: State) => {
+      .addNode('ask_person', ({ asking, given, tries, fill, fills }: State) => {
         const field = asking!;
         const answer = answerTo(
           {
@@ -1173,6 +1178,19 @@ export function buildApply({
         if (!answer) return {};
         const key = questionKey(field.label);
         const value = answer.action === 'answer' ? answer.value.trim() || null : null;
+        // Something Alex never keeps, such as an ID number, never reaches the state, which is
+        // saved with the run (rule 4g). Main takes it out of the answer first (`refused`).
+        if (
+          answer.action === 'answer' &&
+          (answer.refused || (value !== null && neverKept(fill!, field.label, value, field)))
+        )
+          return {
+            asking: { ...field, reason: 'blocked' as const },
+            fills: logged(fills, [
+              { label: field.label, value: '', source: 'user', status: 'blocked' },
+            ]),
+            activeSince: Date.now(),
+          };
         return {
           given: { ...given, [key]: { value, source: 'user' as const } },
           tries: { ...tries, [key]: 0 },
@@ -1257,8 +1275,9 @@ export function buildApply({
       })
       // What no page used is dropped with the run.
       .addNode('record_outcome', () => ({ directives: [] }))
-      .addNode('close_browser', async ({ mode }: State) => {
-        if (mode === 'agent' && browser) await browser.close();
+      .addNode('close_browser', async ({ mode }: State, config) => {
+        // Another job's form may still wait for the user in its own tab.
+        if (mode === 'agent' && browser && forgetTab(browser, runOf(config))) await browser.close();
         return {};
       })
 
@@ -1371,8 +1390,10 @@ export function buildApply({
               ? 'takeover'
               : next === 'reopen'
                 ? 'open_page'
-                : 'verify_step',
-        ['review_before_submit', 'takeover', 'open_page', 'verify_step'],
+                : next === 'snapshot'
+                  ? 'snapshot_page'
+                  : 'verify_step',
+        ['review_before_submit', 'takeover', 'open_page', 'snapshot_page', 'verify_step'],
       )
       .addConditionalEdges(
         'verify_step',

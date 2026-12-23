@@ -161,6 +161,8 @@ export const applyAnswerSchema = z.discriminatedUnion('action', [
     value: z.string().max(10_000),
     /** Where main keeps it for next time, if anywhere. The graph uses it for this application. */
     save: z.enum(['details', 'answers']).nullable(),
+    /** Main took out something Alex never keeps (`value` is then empty): the run asks again. */
+    refused: z.literal(true).optional(),
   }),
   /**
    * Filling together: go on with what the user said to do next. The directives themselves go to

@@ -268,11 +268,20 @@ describe('the browse guard', () => {
       ok: false,
       reason: 'unknown_button',
     });
-    expect(checkAction({ kind: 'click', ref: 'e36' }, context)).toMatchObject({ ok: true });
-    expect(checkAction({ kind: 'click', ref: 'e37' }, context)).toEqual({
+    // A link Alex can't read leads on only before anything is filled.
+    expect(checkAction({ kind: 'click', ref: 'e36' }, context)).toMatchObject({
       ok: false,
-      reason: 'domain',
+      reason: 'unknown_button',
     });
+    expect(
+      checkAction({ kind: 'click', ref: 'e36' }, { ...context, filledOnPage: false }),
+    ).toMatchObject({ ok: true });
+    expect(checkAction({ kind: 'click', ref: 'e37' }, { ...context, filledOnPage: false })).toEqual(
+      {
+        ok: false,
+        reason: 'domain',
+      },
+    );
     // Fields are chosen, not clicked.
     expect(checkAction({ kind: 'click', ref: 'e25' }, context)).toEqual({
       ok: false,

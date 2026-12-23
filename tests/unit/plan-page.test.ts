@@ -498,3 +498,12 @@ describe('"skip optional questions" (skipOptional)', () => {
     expect(labels(result)).toEqual(['First Name *', 'City', 'Resume/CV']);
   });
 });
+
+describe('a list that shows no options', () => {
+  const country = field('e1', 'Country', { type: 'select', options: [], required: true });
+
+  it('is left to the person, who picks from it in the browser', () => {
+    expect(plan(page([country]))).toMatchObject({ next: 'act', yourself: ['Country'] });
+    expect(plan(page([{ ...country, filled: true }])).yourself).toEqual([]);
+  });
+});

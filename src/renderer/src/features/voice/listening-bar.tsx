@@ -142,7 +142,8 @@ function VoiceIndicators({ panelOpen }: { panelOpen: boolean }) {
   const told = useRef(new Set<string>());
   useEffect(() => {
     if (!answer) return;
-    const mark = `${answer.entry.runId} ${answer.entry.status}`;
+    // A follow-up (an edit run's end) is a new reply to the same request: read out too.
+    const mark = `${answer.entry.runId} ${answer.entry.status} ${answer.said.key}`;
     if (told.current.has(mark)) return;
     told.current.add(mark);
     if (!panelOpen) announce(say(answer.said));

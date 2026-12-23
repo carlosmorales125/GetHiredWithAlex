@@ -64,7 +64,7 @@ export interface AgentBrowser {
   download(signal: AbortSignal): Promise<void>;
   /**
    * One of the browser tools Alex uses, as the guard made it (`checkAction`, `readCall`,
-   * `openCall` in `guards/browse.ts`): nothing else reaches the browser. Throws when the tool fails.
+   * `openCall`, `tabCall` in `guards/browse.ts`): nothing else reaches the browser. Throws when the tool fails.
    */
   call(call: GuardedCall, signal: AbortSignal): Promise<string>;
   /** What an element really is, read by Alex's own code. Null when it can't be read. */

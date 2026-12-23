@@ -1025,7 +1025,9 @@ async function start(environment: Environment): Promise<void> {
   /** Quits the usual way, which stops the worker and closes the data, and starts Alex again. */
   const restart = () => {
     // Tests start the next copy themselves.
-    if (!environment.testHooks) app.relaunch();
+    // An AppImage runs from a mount that goes away when it quits: start the file itself again.
+    const appImage = process.env.APPIMAGE;
+    if (!environment.testHooks) app.relaunch(appImage ? { execPath: appImage } : undefined);
     keepRunning = () => false;
     app.quit();
   };

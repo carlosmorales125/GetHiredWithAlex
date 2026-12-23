@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { graphContracts, type HarnessEvent } from '@shared/harness';
-import { defaultStyle } from '@shared/letters';
+import { defaultStyle, MAX_LETTERS } from '@shared/letters';
 import { openCheckpoints, type Checkpoints } from '../../src/main/harness/checkpointer';
 import { HarnessError } from '../../src/main/harness/errors';
 import { Runner } from '../../src/main/harness/runner';
@@ -57,6 +57,20 @@ const result = () => {
 };
 
 describe('analyze_letter_styles', () => {
+  it('reads as many letters as Alex keeps', async () => {
+    const { runner } = setup(Array.from({ length: MAX_LETTERS }, () => lively));
+    const many = Array.from({ length: MAX_LETTERS }, (_, at) => ({
+      id: `m${at}`,
+      text: casualLetter,
+    }));
+    await runner.start({
+      runId,
+      graph: 'analyze_letter_styles',
+      input: { letters: many, styles: [] },
+    });
+    expect(events.at(-1)?.type).toBe('harness:done');
+  });
+
   it('finds two styles in two different letters', async () => {
     const { runner } = setup([formal, lively]);
     await runner.start({

@@ -58,6 +58,8 @@ function Count(props: {
   onChange: (value: number) => void;
 }) {
   const id = useId();
+  // What is being typed, which may be outside the limits until it is finished.
+  const [typed, setTyped] = useState<string | null>(null);
   return (
     <div>
       <label htmlFor={id} className="font-semibold">
@@ -68,10 +70,17 @@ function Count(props: {
         type="number"
         min={props.min}
         max={props.max}
-        value={props.value}
+        value={typed ?? props.value}
         onChange={(event) => {
+          setTyped(event.target.value);
           const value = Math.round(Number(event.target.value));
-          if (Number.isFinite(value)) {
+          if (value >= props.min && value <= props.max) props.onChange(value);
+        }}
+        onBlur={() => {
+          if (typed === null) return;
+          setTyped(null);
+          const value = Math.round(Number(typed));
+          if (typed.trim() !== '' && Number.isFinite(value)) {
             props.onChange(Math.min(props.max, Math.max(props.min, value)));
           }
         }}

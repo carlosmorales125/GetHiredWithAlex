@@ -3,6 +3,7 @@ import { graphContracts, type GraphName, type HarnessEvent } from '@shared/harne
 import type { Page } from '@shared/job';
 import type { FillSetup } from '@shared/apply';
 import type { FormUpload } from '@shared/harness';
+import { MAX_LETTERS } from '@shared/letters';
 import type { PageField } from '../mcp/snapshot';
 import { contextFields } from '../fill/form-context';
 import { questionKey } from '../fill/plan-page';
@@ -153,7 +154,9 @@ export class Runner {
       ...config,
       streamMode: 'updates',
       // Filling a form takes a few steps per field. The run's own step budget is the real limit.
-      recursionLimit: name === 'apply' ? 2_000 : 25,
+      // Past letters take a step each.
+      recursionLimit:
+        name === 'apply' ? 2_000 : name === 'analyze_letter_styles' ? MAX_LETTERS + 10 : 25,
       // The next step starts only after the last one is on disk.
       durability: 'sync',
     });

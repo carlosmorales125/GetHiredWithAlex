@@ -388,3 +388,36 @@ describe('sections in forms laid out as lists, or with notes', () => {
     ]);
   });
 });
+
+describe('names Playwright puts in quotes', () => {
+  const read = (...lines: string[]) =>
+    readSnapshot(
+      ['- Page URL: https://jobs.acme.example/apply', '```yaml', ...lines, '```'].join('\n'),
+    ).elements;
+
+  it('reads a field, a group and a button whose names hold ": ", "#" or "{"', () => {
+    const elements = read(
+      `- 'textbox "Salary expectation: gross per year" [required] [ref=e1]'`,
+      `- 'textbox "Notice period (e.g. {30} days)" [ref=e2]': two`,
+      `- 'group "Work permit: what''s yours?" [ref=e3]':`,
+      `  - radio "Yes" [ref=e4]`,
+      `- 'button "Step 2: Experience" [ref=e5]'`,
+    );
+    expect(elements.map(({ ref, name }) => [ref, name])).toEqual([
+      ['e1', 'Salary expectation: gross per year'],
+      ['e2', 'Notice period (e.g. {30} days)'],
+      ['e3', "Work permit: what's yours?"],
+      ['e4', 'Yes'],
+      ['e5', 'Step 2: Experience'],
+    ]);
+    expect(elements[0]!.required).toBe(true);
+    expect(elements[1]!.value).toBe('two');
+    expect(elements[3]!.group).toBe("Work permit: what's yours?");
+  });
+
+  it('reads an address in quotes', () => {
+    expect(read(`- link "Send" [ref=e1]:`, `  - /url: "#"`)[0]!.href).toBe(
+      'https://jobs.acme.example/apply#',
+    );
+  });
+});

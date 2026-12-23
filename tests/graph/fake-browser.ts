@@ -42,6 +42,9 @@ const quote = (text: string) => `"${text.replace(/\\/g, '\\\\').replace(/"/g, '\
 /** A browser with pages kept in memory, answering like Playwright MCP. */
 export function fakeBrowser(pages: FakePage[], options: { ready?: boolean } = {}) {
   let current: FakePage | null = null;
+  /** The open tabs in order, each with its page, and which one is in front. */
+  let tabs: (FakePage | null)[] = [null];
+  let front = 0;
   let chooser: string | null = null;
   const log = {
     calls: [] as { tool: string; args: Record<string, unknown> }[],
@@ -61,6 +64,8 @@ export function fakeBrowser(pages: FakePage[], options: { ready?: boolean } = {}
   const restart = () => {
     session++;
     current = null;
+    tabs = [null];
+    front = 0;
     chooser = null;
     for (const page of pages) for (const field of page.fields) delete field.value;
   };
@@ -133,6 +138,7 @@ export function fakeBrowser(pages: FakePage[], options: { ready?: boolean } = {}
     const page = pages.find((candidate) => candidate.url === url);
     if (!page) throw new Error(`No page at ${url}`);
     current = page;
+    tabs[front] = page;
   };
 
   const browser: AgentBrowser = {
@@ -166,7 +172,7 @@ export function fakeBrowser(pages: FakePage[], options: { ready?: boolean } = {}
     call: ({ tool, args }) => {
       log.calls.push({ tool, args });
       // A new browser knows none of the old one's elements.
-      if (!current && tool !== 'browser_navigate') {
+      if (!current && tool !== 'browser_navigate' && tool !== 'browser_tabs') {
         return Promise.reject(new Error('Ref not found in the current page snapshot'));
       }
       if (log.failOnce === tool) {
@@ -178,10 +184,24 @@ export function fakeBrowser(pages: FakePage[], options: { ready?: boolean } = {}
         case 'browser_navigate':
           go(args.url as string);
           return Promise.resolve('');
+        case 'browser_tabs': {
+          if (args.action === 'new') front = tabs.push(null) - 1;
+          if (args.action === 'select') front = args.index as number;
+          current = tabs[front] ?? null;
+          const listed = tabs.map(
+            (page, at) =>
+              `- ${at}:${at === front ? ' (current)' : ''} [${page?.title ?? ''}](${page?.url ?? 'about:blank'})`,
+          );
+          return Promise.resolve(['### Result', ...listed].join('\n'));
+        }
         case 'browser_snapshot':
           return Promise.resolve(snapshot());
         case 'browser_type': {
-          const field = fieldOf(target!)!;
+          const field = fieldOf(target!);
+          if (!field)
+            return Promise.reject(
+              new Error(`Ref ${target} not found in the current page snapshot. Try a new one.`),
+            );
           log.typed.push({ ref: target!, text: args.text as string });
           if (!field.stubborn) field.value = args.text as string;
           field.onType?.(current!);
@@ -236,7 +256,13 @@ export function fakeBrowser(pages: FakePage[], options: { ready?: boolean } = {}
       return Promise.resolve();
     },
   };
-  return { browser, log, page: () => current, restart };
+  /** The user closes a tab: the one beside it comes to the front, as in Playwright MCP. */
+  const closeTab = (at: number) => {
+    tabs.splice(at, 1);
+    front = Math.min(front, tabs.length - 1);
+    current = tabs[front] ?? null;
+  };
+  return { browser, log, page: () => current, restart, closeTab };
 }
 
 const yesNo = ['Yes', 'No'];

@@ -805,3 +805,148 @@ describe('fields code cannot place (classify_fields)', () => {
     expect(sent).not.toContain('912 345');
   });
 });
+
+describe('two applications in one browser', () => {
+  const BETA = 'https://jobs.beta.example';
+  /** The mock site with a required field nothing answers, on the first form page. */
+  const withBadge = (base?: string) => {
+    const pages = mockSite(base);
+    pages[1]!.fields.push({ ref: 'e13', role: 'textbox', name: 'Badge number', required: true });
+    return pages;
+  };
+  const unplaced = { fields: [{ id: 'e13', key: null, whose: 'unsure' }] };
+  const two = () => {
+    const acmePages = withBadge();
+    const betaPages = withBadge(BETA);
+    const site = run({ pages: [...acmePages, ...betaPages], script: Array(6).fill(unplaced) });
+    const betaRun = randomUUID();
+    const startBeta = () =>
+      site.runner.start({
+        runId: betaRun,
+        graph: 'apply',
+        input: {
+          url: `${BETA}/jobs/1`,
+          mode: 'agent',
+          fill: setup({ company: 'Beta', files: { resume: '/docs/beta.pdf', cover_letter: null } }),
+        },
+      });
+    const badge = (pages: FakePage[]) => pages[1]!.fields.find(({ ref }) => ref === 'e13')!.value;
+    return {
+      ...site,
+      betaRun,
+      startBeta,
+      acmeBadge: () => badge(acmePages),
+      betaBadge: () => badge(betaPages),
+    };
+  };
+  const reply = (value: string) => ({ action: 'answer', value, save: null });
+
+  it('puts each answer in its own form, in a tab of its own', async () => {
+    const { start, startBeta, answer, runner, betaRun, acmeBadge, betaBadge, log } = two();
+    await start();
+    expect(question()).toMatchObject({ kind: 'ask_person', field: { label: 'Badge number' } });
+    await startBeta();
+    expect(question()).toMatchObject({ kind: 'ask_person', field: { label: 'Badge number' } });
+    const opened = log.calls.filter(({ tool }) => tool === 'browser_navigate').length;
+
+    await answer(reply('ACME-1'));
+    expect([acmeBadge(), betaBadge()]).toEqual(['ACME-1', undefined]);
+    // Its tab was still there: nothing was opened or uploaded again.
+    expect(log.calls.filter(({ tool }) => tool === 'browser_navigate')).toHaveLength(opened);
+    expect(log.uploads.filter(({ paths }) => paths[0]!.includes('acme'))).toHaveLength(2);
+
+    await runner.answer({ runId: betaRun, graph: 'apply', answer: reply('BETA-2') });
+    expect([acmeBadge(), betaBadge()]).toEqual(['ACME-1', 'BETA-2']);
+    expect(log.submitted).toBe(false);
+  });
+
+  it('opens its page again when the user closed its tab, never using the other form', async () => {
+    const { start, startBeta, answer, closeTab, acmeBadge, betaBadge } = two();
+    await start();
+    await startBeta();
+    closeTab(0);
+    await answer(reply('ACME-1'));
+    expect([acmeBadge(), betaBadge()]).toEqual(['ACME-1', undefined]);
+  });
+
+  it('goes back to its own form when the tab in front was closed', async () => {
+    const { start, startBeta, runner, betaRun, closeTab, acmeBadge, betaBadge } = two();
+    await start();
+    await startBeta();
+    closeTab(1);
+    await runner.answer({ runId: betaRun, graph: 'apply', answer: reply('BETA-2') });
+    expect([acmeBadge(), betaBadge()]).toEqual([undefined, 'BETA-2']);
+  });
+
+  it('closes the browser only when no other form is open in it', async () => {
+    const { start, startBeta, answer, runner, betaRun, log } = two();
+    await start();
+    await startBeta();
+    await answer(reply('ACME-1'));
+    await answer({ action: 'submitted' });
+    expect(last().type).toBe('harness:done');
+    expect(log.closed).toBe(0);
+    await runner.answer({ runId: betaRun, graph: 'apply', answer: reply('BETA-2') });
+    await runner.answer({ runId: betaRun, graph: 'apply', answer: { action: 'submitted' } });
+    expect(log.closed).toBe(1);
+  });
+});
+
+describe('what goes wrong in a form', () => {
+  it('reads the page again when a field was drawn anew, and goes on', async () => {
+    const pages = mockSite();
+    // Typing the first name gives the last name's box a new reference.
+    pages[1]!.fields[0]!.onType = (page) => {
+      page.fields[1]!.ref = 'e200';
+    };
+    const { start, log } = run({ pages });
+    await start();
+    expect(question()).toMatchObject({ kind: 'review_before_submit', reason: 'final' });
+    expect(log.typed).toContainEqual({ ref: 'e200', text: 'Okafor' });
+  });
+
+  it('never clicks a link it cannot read once a form is there, whatever the model says', async () => {
+    const pages: FakePage[] = [
+      {
+        url: JOB,
+        title: 'Apply',
+        text: [],
+        fields: [{ ref: 'e1', role: 'textbox', name: 'First Name' }],
+        buttons: [
+          {
+            ref: 'e9',
+            role: 'link',
+            name: 'Invia candidatura',
+            href: '#',
+            control: { tag: 'a', type: '' },
+            goes: 'submit',
+          },
+        ],
+      },
+    ];
+    const { start, log } = run({ pages, script: [{ next: 'click', ref: 'e9' }] });
+    await start();
+    expect(question()).toMatchObject({ kind: 'takeover', reason: 'unknown_button' });
+    expect(log.submitted).toBe(false);
+  });
+
+  it('keeps an ID number given at a question out of what is saved, and asks again', async () => {
+    const pages = mockSite();
+    pages[1]!.fields.push({ ref: 'e13', role: 'textbox', name: 'Badge number', required: true });
+    const { start, answer, log } = run({
+      pages,
+      script: [{ fields: [{ id: 'e13', key: null, whose: 'unsure' }] }],
+    });
+    await start();
+    for (const given of [
+      { action: 'answer', value: '123-45-6789', save: null },
+      { action: 'answer', value: '', save: null, refused: true },
+    ]) {
+      await answer(given);
+      expect(question()).toMatchObject({ kind: 'ask_person', reason: 'blocked' });
+    }
+    expect(log.typed.some(({ ref }) => ref === 'e13')).toBe(false);
+    await answer({ action: 'answer', value: 'B-12', save: null });
+    expect(log.typed).toContainEqual({ ref: 'e13', text: 'B-12' });
+  });
+});

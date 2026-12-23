@@ -835,6 +835,33 @@ describe('ApplyService', () => {
     ]);
   });
 
+  it('takes an ID number out of an answer before the run saves it', async () => {
+    const id = addApplication();
+    await service.start(id);
+    await vi.waitFor(() => expect(started()).toHaveLength(1));
+    says({
+      type: 'harness:interrupt',
+      payload: {
+        runId: id,
+        question: {
+          kind: 'ask_person',
+          field: { label: 'Badge number', type: 'text' },
+          reason: 'unknown',
+          canSave: true,
+        },
+      },
+    });
+    await service.answer(id, { action: 'answer', value: '123-45-6789', save: 'details' });
+    expect(kept).toEqual([]);
+    expect(JSON.stringify(calls)).not.toContain('123-45-6789');
+    expect(calls.at(-1)).toEqual([
+      'harness:answer',
+      expect.objectContaining({
+        answer: { action: 'answer', value: '', save: null, refused: true },
+      }),
+    ]);
+  });
+
   it('forgets browser sign-ins only while nothing is filling a form', async () => {
     expect(await service.forgetSignIns()).toBe(true);
     expect(forgotten).toBe(1);

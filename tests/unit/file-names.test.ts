@@ -31,9 +31,12 @@ describe('safeName', () => {
   });
 
   it('stays short enough for every file system, without cutting a letter in half', () => {
-    const long = safeName(['😀'.repeat(200)]);
-    expect([...long]).toHaveLength(80);
-    expect(long).toBe('😀'.repeat(80));
+    expect(safeName(['a'.repeat(200)])).toBe('a'.repeat(80));
+    // Linux counts bytes, and takes 255 of them.
+    expect(safeName(['😀'.repeat(200)])).toBe('😀'.repeat(50));
+    const hindi = safeName(['क्षेत्रीय '.repeat(40)]);
+    expect(Buffer.byteLength(hindi)).toBeLessThanOrEqual(200);
+    expect('क्षेत्रीय_'.repeat(40).startsWith(hindi)).toBe(true);
   });
 
   it('falls back when nothing is left', () => {
@@ -71,6 +74,17 @@ describe('folderName', () => {
     expect(folderName({ company: '', title: '', id: 'a1b2c3d4-0000-4000-8000-000000000000' })).toBe(
       'a1b2c3d4',
     );
+  });
+
+  it('keeps the id of a long name, so two such jobs never share a folder', () => {
+    const job = {
+      company: 'Massachusetts General Hospital',
+      title: 'Senior Registered Nurse, Cardiac Intensive Care Unit (Night Shift)',
+    };
+    const first = folderName({ ...job, id: 'a1b2c3d4-0000-4000-8000-000000000000' });
+    expect(first).toMatch(/^Massachusetts_General_Hospital_.*_a1b2c3d4$/);
+    expect(first.length).toBeLessThanOrEqual(80);
+    expect(folderName({ ...job, id: 'e5f6a7b8-0000-4000-8000-000000000000' })).not.toBe(first);
   });
 });
 

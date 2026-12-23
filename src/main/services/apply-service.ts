@@ -6,6 +6,7 @@ import {
   FILL_QUESTION_KINDS,
   type ApplyAnswer,
   type ApplyInput,
+  type ApplyQuestion,
   type FillEntry,
   type FillSetup,
 } from '@shared/apply';
@@ -23,6 +24,7 @@ import type { Settings } from '@shared/settings';
 import type { AlexDatabase } from '../db';
 import { applications, jobs } from '../db/schema';
 import { knownAnswer } from '../fill/known-answer';
+import { neverKept } from '../harness/guards/fill';
 import type { RunService } from './run-service';
 
 interface Options {
@@ -222,7 +224,7 @@ export class ApplyService {
     if (this.answering.has(id)) return 'saving';
     const question = applyQuestionSchema.safeParse(asked);
     if (!question.success) return 'no';
-    const given = applyAnswerSchema.parse(answer);
+    const given = this.withoutForbidden(id, question.data, applyAnswerSchema.parse(answer));
     this.answering.add(id);
     try {
       if (first) {
@@ -256,6 +258,18 @@ export class ApplyService {
     }
     await runs.answer(id, given);
     return 'ok';
+  }
+
+  /**
+   * The answer without something Alex never keeps, such as an ID number: LangGraph saves every
+   * answer with the run, so it is taken out before the run gets it. The run then asks again.
+   */
+  private withoutForbidden(id: string, question: ApplyQuestion, answer: ApplyAnswer): ApplyAnswer {
+    if (question.kind !== 'ask_person' || answer.action !== 'answer') return answer;
+    const setup = this.options.fillSetup(id);
+    if (!setup || !neverKept(setup, question.field.label, answer.value, question.field))
+      return answer;
+    return { action: 'answer', value: '', save: null, refused: true };
   }
 
   /** Waits for the application's files to be written, at most `exportWaitMs` (a minute). */

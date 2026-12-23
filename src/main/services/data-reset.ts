@@ -1,5 +1,14 @@
-import { mkdirSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import {
+  lstatSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  renameSync,
+  rmdirSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs';
+import { isAbsolute, join, relative } from 'node:path';
 import { z } from 'zod';
 
 /**
@@ -9,6 +18,11 @@ import { z } from 'zod';
  */
 const REQUEST = '.alex-reset';
 
+/** Whether a relative path stays in its folder. */
+function isInside(path: string): boolean {
+  return path !== '' && !isAbsolute(path) && !path.split(/[/\\]/).includes('..');
+}
+
 const requestSchema = z.strictObject({
   /** `delete` removes everything; `aside` moves data Alex can't read into a folder of its own. */
   mode: z.enum(['delete', 'aside']),
@@ -16,6 +30,8 @@ const requestSchema = z.strictObject({
   documents: z.boolean(),
   /** After a reset that couldn't delete everything: only these entries of the data folder. */
   only: z.array(z.string().regex(/^[^/\\]+$/)).optional(),
+  /** The same for the documents folder: only these files and folders in it, by relative path. */
+  onlyDocuments: z.array(z.string().refine(isInside)).optional(),
 });
 export type ResetRequest = z.infer<typeof requestSchema>;
 
@@ -31,6 +47,21 @@ export function requestReset(userData: string, request: ResetRequest): void {
 
 const stamp = (time: number) =>
   new Date(time).toISOString().slice(0, 19).replace('T', ' ').replaceAll(':', '-');
+
+const isFolder = (path: string) =>
+  lstatSync(path, { throwIfNoEntry: false })?.isDirectory() ?? false;
+
+/** Everything in a folder by relative path, what is inside a folder before the folder itself. */
+function entriesOf(folder: string): string[] {
+  try {
+    return readdirSync(folder, { recursive: true, withFileTypes: true })
+      .map((entry) => relative(folder, join(entry.parentPath, entry.name)))
+      .sort((a, b) => b.length - a.length);
+  } catch {
+    // It can't be looked into: nothing in it is tried again, rather than everything.
+    return [];
+  }
+}
 
 /**
  * Carries out a reset asked for before the last quit. Returns what it did: `incomplete` when
@@ -75,15 +106,40 @@ export function applyReset(options: {
     }
   };
   const left = names.filter((name) => !ELECTRON_LOCKS.has(name) && !remove(join(userData, name)));
-  const documentsLeft = request.documents && !remove(documents);
-  if (left.length === 0 && !documentsLeft) {
+  // A folder left before goes only once it is empty: the user may have new files in it.
+  const removeEmpty = (path: string) => {
+    try {
+      rmdirSync(path);
+      return true;
+    } catch (error) {
+      const { code } = error as NodeJS.ErrnoException;
+      return code === 'ENOENT' || code === 'ENOTEMPTY' || code === 'EEXIST';
+    }
+  };
+  let documentsLeft: string[] | null = null;
+  if (request.documents && request.onlyDocuments) {
+    const held = request.onlyDocuments.filter((name) => {
+      const path = join(documents, name);
+      return !(isFolder(path) ? removeEmpty(path) : remove(path));
+    });
+    if (held.length > 0) documentsLeft = held;
+    else removeEmpty(documents);
+  } else if (request.documents && !remove(documents)) {
+    documentsLeft = entriesOf(documents);
+  }
+  if (left.length === 0 && documentsLeft === null) {
     rmSync(file, { force: true });
     return 'delete';
   }
   // The next start tries these again, and nothing the user makes in the meantime.
   writeFileSync(
     file,
-    JSON.stringify({ mode: 'delete', documents: documentsLeft, only: left } satisfies ResetRequest),
+    JSON.stringify({
+      mode: 'delete',
+      documents: documentsLeft !== null,
+      only: left,
+      ...(documentsLeft ? { onlyDocuments: documentsLeft } : {}),
+    } satisfies ResetRequest),
   );
   return 'incomplete';
 }

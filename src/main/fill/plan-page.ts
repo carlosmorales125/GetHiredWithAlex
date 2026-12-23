@@ -177,6 +177,10 @@ function actionFor(field: PageField, value: string): AgentAction {
   return { kind: 'fill', ref: field.ref, value };
 }
 
+/** A list whose options the page shows only while it is searched: Alex can't choose from it. */
+const hasNoOptions = (field: PageField) =>
+  field.kind === 'value' && field.type === 'select' && !field.options?.length;
+
 const formFieldOf = (field: PageField): FormField => ({
   label: field.label,
   type: field.type,
@@ -261,6 +265,11 @@ export function planPage(input: {
       yourselfReason(field.label, language, profile.jobCountry, { field: formFieldOf(field) })
     ) {
       yourself.push(field.label);
+      continue;
+    }
+    // The person picks from it in the browser, whatever they would answer here.
+    if (hasNoOptions(field)) {
+      if (!field.filled) yourself.push(field.label);
       continue;
     }
     if (field.kind === 'file') {
@@ -407,6 +416,7 @@ export function fieldsLeft(
     if (field.kind === 'password') continue;
     const language = labelLanguage(field.label, setup.language, jobCountry);
     if (yourselfReason(field.label, language, jobCountry, { field: formFieldOf(field) })) continue;
+    if (hasNoOptions(field)) continue;
     const empty =
       field.kind === 'file'
         ? !uploaded.includes(`${page.url}|${questionKey(field.label)}`)

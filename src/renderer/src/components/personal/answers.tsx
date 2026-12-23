@@ -39,15 +39,28 @@ export function SavedAnswers() {
   const { t } = useTranslation('personal');
   const answers = useAnswers().data;
   const [search, setSearch] = useState('');
+  /** What the search found when it was typed: an answer being edited stays, whatever it says now. */
+  const [found, setFound] = useState<ReadonlySet<string>>(new Set());
+  /** The order the answers were first shown in, so editing one doesn't move it. */
+  const [order, setOrder] = useState<readonly string[]>([]);
   const searchId = useId();
   const announce = useAnnounce();
   if (!answers) return null;
-  const words = search.trim().toLocaleLowerCase();
-  const shown = answers.filter((one) =>
-    [one.question, one.answer, one.company ?? ''].some((text) =>
-      text.toLocaleLowerCase().includes(words),
-    ),
-  );
+  const added = answers.map(({ id }) => id).filter((id) => !order.includes(id));
+  if (added.length > 0) setOrder([...added, ...order]);
+  const matching = (text: string) => {
+    const wanted = text.trim().toLocaleLowerCase();
+    return answers.filter((one) =>
+      [one.question, one.answer, one.company ?? ''].some((part) =>
+        part.toLocaleLowerCase().includes(wanted),
+      ),
+    );
+  };
+  const words = search.trim();
+  const matches = new Set([...found, ...matching(search).map(({ id }) => id)]);
+  const shown = answers
+    .filter(({ id }) => !words || matches.has(id))
+    .sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
   return (
     <section aria-labelledby="details-page" className="mt-8">
       <h2 id="details-page" tabIndex={-1} className="text-2xl font-bold outline-none">
@@ -71,7 +84,10 @@ export function SavedAnswers() {
                 type="search"
                 dir="auto"
                 value={search}
-                onChange={(event) => setSearch(event.target.value)}
+                onChange={(event) => {
+                  setSearch(event.target.value);
+                  setFound(new Set(matching(event.target.value).map(({ id }) => id)));
+                }}
                 className={`mt-1 ${fieldClass}`}
               />
             </div>

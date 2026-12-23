@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import light from '../../assets/voice/voice-mode-light.png';
 import dark from '../../assets/voice/voice-mode-dark.png';
+import art from '../../assets/marketing/voice.png';
 import Base from '../../layouts/Base.astro';
 import { codeOfSlug, languagePaths, localePath } from '../../i18n/languages';
 import { translator, type Key } from '../../i18n';
@@ -27,6 +28,14 @@ const questions = ['listening', 'recorded', 'cost', 'screenReader', 'size'] as c
 
 <Base i18n={i18n} path="/voice" title={t('voice.title')} description={t('voice.description')}>
   <article class="wrap prose-page voice-page">
+    <Image
+      src={art}
+      alt=""
+      class="wide-art square-art"
+      widths={[256, 512]}
+      sizes="16rem"
+      loading="eager"
+    />
     <h1>{t('voice.title')}</h1>
     <p class="lead">{t('voice.lead')}</p>
     <p class="actions">

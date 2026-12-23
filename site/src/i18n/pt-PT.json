@@ -2,7 +2,7 @@
   "meta": {
     "title": "{page} | Alex",
     "homeTitle": "Alex: ajuda de IA gratuita para as suas candidaturas",
-    "description": "Alex, aplicação gratuita e de código aberto, adapta o seu currículo e a sua carta de apresentação a cada emprego com IA. Use modelos gratuitos no PC.",
+    "description": "Alex é uma aplicação gratuita que adapta o currículo e a carta de apresentação a cada emprego, ajuda nos formulários e organiza as suas candidaturas.",
     "ogAlt": "Alex: ajuda de IA gratuita para as suas candidaturas"
   },
   "nav": {
@@ -36,10 +36,10 @@
   },
   "home": {
     "title": "Ajuda de IA gratuita para cada emprego a que se candidata.",
-    "lead": "Alex adapta o seu currículo e a sua carta de apresentação a cada emprego, usando apenas o que é verdade sobre si, e pode preencher o formulário de candidatura para que o reveja. A aplicação é gratuita e de código aberto e, com modelos de IA no seu próprio computador, também a IA não custa nada.",
+    "lead": "Alex é uma aplicação para o seu computador. Indique um anúncio de emprego, e Alex adapta o seu currículo e a sua carta de apresentação a esse emprego, usando apenas o que é verdade sobre si. Também pode preencher o formulário de candidatura. A verificação de tudo é sua, e o clique em Submeter também.",
     "download": "Transferir Alex",
     "howLink": "Veja como funciona",
-    "platforms": "Gratuita e de código aberto, para Windows, macOS e Linux.",
+    "platforms": "Gratuita e de código aberto, para Windows, macOS e Linux. Não precisa de conta.",
     "example": {
       "caption": "Um exemplo da verificação de adequação de Alex, antes de escrever seja o que for.",
       "job": "Enfermeiro(a), cuidados intensivos",
@@ -52,12 +52,28 @@
       "foundLabel": "Encontrado",
       "missingLabel": "Em falta"
     },
+    "help": {
+      "title": "Como Alex ajuda na sua procura de emprego",
+      "resume": {
+        "title": "Um currículo à medida de cada emprego",
+        "text": "Alex põe em primeiro lugar a experiência que conta para esse emprego e usa as palavras do anúncio onde o seu currículo as sustenta. Também escreve uma carta de apresentação a condizer."
+      },
+      "forms": {
+        "title": "Menos para escrever",
+        "text": "Os formulários de emprego pedem sempre as mesmas coisas. Guarde os seus dados uma vez, e Alex pode preenchê-los por si. Também redige rascunhos para perguntas como «Porque quer trabalhar aqui?», para que os edite."
+      },
+      "track": {
+        "title": "Todas as candidaturas num só lugar",
+        "text": "Alex mantém uma lista de onde e quando se candidatou, com as suas notas e o resultado: uma entrevista, uma proposta ou um não."
+      },
+      "note": "Alex não procura empregos. Encontra um anúncio de que gosta em qualquer site de emprego, e Alex ajuda com a candidatura."
+    },
     "free": {
       "title": "Gratuita, e a IA também pode ser",
       "appTitle": "A aplicação é gratuita",
       "appText": "Sem preço, sem subscrição, sem anúncios e sem funcionalidades pagas. Alex é de código aberto, por isso qualquer pessoa pode ler o código.",
       "aiTitle": "A IA pode não custar nada",
-      "aiText": "Execute modelos de IA gratuitos no seu próprio computador com o Ollama ou o LM Studio, sem custo por utilização e sem limite diário. Precisam de um computador potente, e um PC para jogos funciona bem. Ou use os modelos gratuitos do OpenRouter, que têm um limite diário. Os modelos pagos são opcionais: paga diretamente ao fornecedor, e Alex não cobra nada a mais.",
+      "aiText": "Alex escreve com um modelo de IA à sua escolha. Os gratuitos podem funcionar no seu próprio computador com um programa como o Ollama ou o LM Studio, sem custo por utilização e sem limite diário. Precisam de um computador potente, e um PC para jogos funciona bem. Ou use o OpenRouter, um serviço online com muitos modelos de IA; os gratuitos têm um limite diário. Os modelos pagos são opcionais: paga diretamente ao fornecedor, e Alex não cobra nada a mais.",
       "gamingLink": "Use o seu PC para jogos com Alex",
       "privateTitle": "Privacidade com IA no seu computador",
       "privateText": "Quando os modelos de IA funcionam no seu próprio computador, nada do que escreve sai dele. O seu currículo e as suas cartas só saem quando se candidata."
@@ -67,13 +83,13 @@
       "one": "Adicione o seu currículo",
       "oneText": "Importe um ficheiro PDF, Word ou de texto. Alex lê-o uma vez e guarda-o no seu computador.",
       "two": "Adicione um emprego",
-      "twoText": "Cole uma ligação ou o texto de um anúncio. Pode adicionar muitos, e Alex trata deles um de cada vez.",
+      "twoText": "Quando encontrar um emprego de que goste, cole a ligação do anúncio ou o respetivo texto. Pode adicionar muitos, e Alex trata deles um de cada vez.",
       "three": "Verifique a adequação",
       "threeText": "Antes de escrever seja o que for, Alex compara os requisitos do anúncio com o seu currículo e diz-lhe o que falta.",
       "four": "Reveja os seus documentos",
       "fourText": "Leia o currículo e a carta de apresentação adaptados, edite-os e exporte-os como ficheiros PDF ou Word.",
       "five": "Candidate-se",
-      "fiveText": "Envie a candidatura pessoalmente ou deixe o agente de navegador opcional preencher o formulário. Em qualquer dos casos, o clique em Submeter é sempre seu."
+      "fiveText": "Envie a candidatura pessoalmente ou deixe que Alex abra o formulário num navegador e o preencha para que o reveja. Em qualquer dos casos, o clique em Submeter é sempre seu."
     },
     "honest": {
       "title": "Sem inventar nada",
@@ -188,6 +204,10 @@
       "file": "Ficheiro",
       "sum": "SHA-256"
     },
+    "next": {
+      "title": "Depois de instalar Alex",
+      "items": "<li>Abra Alex e escolha a sua IA. O OpenRouter é a forma mais rápida de começar; um modelo no seu próprio computador é a mais privada.</li><li>Adicione o seu currículo e verifique se Alex o leu bem.</li><li>Cole um emprego de que goste e deixe que Alex prepare o seu currículo e a sua carta de apresentação para ele.</li>"
+    },
     "requirements": {
       "title": "Requisitos do sistema",
       "items": "<li>Windows 10 ou 11, 64 bits (x64).</li><li>macOS 13 Ventura ou posterior, com chip Apple ou Intel.</li><li>Linux, 64 bits (x64): uma versão atual do Ubuntu, Debian, Fedora ou de uma distribuição semelhante.</li><li>Para executar modelos de IA no seu computador: memória livre suficiente para o modelo escolhido. Modelos pequenos como o qwen3:4b precisam de cerca de 4 GB.</li>",
@@ -203,14 +223,26 @@
   },
   "faq": {
     "title": "Perguntas e respostas",
-    "lead": "Como configurar Alex, quanto custa e o que faz com a sua informação.",
+    "lead": "O que é Alex, como configurar, quanto custa e o que faz com a sua informação.",
+    "what": {
+      "q": "O que é Alex?",
+      "a": "Alex é uma aplicação gratuita para o seu computador que ajuda nas candidaturas a empregos. Fornece o seu currículo e um anúncio de emprego. Alex verifica se combinam, escreve uma versão do seu currículo e uma carta de apresentação para esse emprego, e pode preencher o formulário de candidatura para que o reveja. Também mantém uma lista das suas candidaturas. Alex é uma IA, não uma pessoa."
+    },
+    "findJobs": {
+      "q": "Alex encontra empregos por mim?",
+      "a": "Não. A escolha dos empregos é sua. Quando encontrar um de que goste em qualquer site de emprego, cole a ligação ou o texto em Alex, e Alex ajuda com a candidatura."
+    },
+    "start": {
+      "q": "Preciso de saber alguma coisa sobre IA?",
+      "a": "Não. A configuração inicial acompanha-o passo a passo. A forma mais rápida de começar é iniciar sessão com o OpenRouter e usar os modelos gratuitos. Pode mudar isto mais tarde nas Definições."
+    },
     "cost": {
       "q": "Quanto custa Alex?",
       "a": "Alex é uma aplicação gratuita, sem funcionalidades pagas. A IA que utiliza também pode ser gratuita: os modelos no seu computador não custam nada, e o OpenRouter oferece modelos gratuitos. Os modelos pagos no OpenRouter custam o que o OpenRouter cobrar, pago diretamente ao OpenRouter. Alex mostra o preço de cada modelo a partir da lista atualizada do OpenRouter, e pode definir quanto o agente de navegador pode gastar, no máximo, numa candidatura."
     },
     "openrouter": {
       "q": "Como configuro o OpenRouter?",
-      "a": "Na configuração inicial de Alex ou nas Definições, escolha iniciar sessão com o OpenRouter. Inicia sessão na página do OpenRouter, e o OpenRouter dá a Alex uma chave para a sua conta. Também pode colar uma chave que tenha criado no OpenRouter. Alex guarda-a encriptada no seu computador."
+      "a": "O OpenRouter é um serviço online que dá acesso a muitos modelos de IA com uma só conta, alguns deles gratuitos. Na configuração inicial de Alex ou nas Definições, escolha iniciar sessão com o OpenRouter. Inicia sessão na página do OpenRouter, e o OpenRouter dá a Alex uma chave para a sua conta. Também pode colar uma chave que tenha criado no OpenRouter. Alex guarda-a encriptada no seu computador."
     },
     "local": {
       "q": "Como uso modelos de IA no meu computador?",
@@ -222,7 +254,7 @@
     },
     "agent": {
       "q": "O que faz o agente de navegador, e porque custa mais?",
-      "a": "O agente de navegador é opcional. Abre o formulário de candidatura do emprego num navegador no seu computador e preenche, através de código, todos os campos que conseguir a partir dos seus dados e das suas respostas guardadas. A IA apenas redige respostas a perguntas abertas, que revê. Quando o código não consegue saber, indica também qual dos seus dados um campo pede, sem nunca ver os próprios dados, e decide para onde avançar. Ler páginas exige muitos mais pedidos de IA do que escrever um currículo, por isso custa mais com modelos pagos. Pode definir um limite de custo, e o agente para sempre antes de Submeter."
+      "a": "O agente de navegador é opcional. Abre o formulário de candidatura do emprego num navegador no seu computador e preenche, com código normal em vez de IA, todos os campos que conseguir a partir dos seus dados e das suas respostas guardadas. A IA apenas redige respostas a perguntas abertas, que revê. Quando o código não consegue saber, indica também qual dos seus dados um campo pede, sem nunca ver os próprios dados, e decide para onde avançar. Ler páginas exige muitos mais pedidos de IA do que escrever um currículo, por isso custa mais com modelos pagos. Pode definir um limite de custo, e o agente para sempre antes de Submeter."
     },
     "seeData": {
       "q": "Alex ou a Quanhex veem os meus dados?",

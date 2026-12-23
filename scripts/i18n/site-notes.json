@@ -34,5 +34,10 @@
   "home.free.gamingLink": "Link to the blog post about running AI models on a gaming PC for Alex.",
   "home.free.privateTitle": "'AI on your computer' = AI models that run locally on the user's own computer, not online.",
   "home.private.placeholdersTitle": "'Online AI' = an AI service on the internet (OpenRouter or a remote server). 'Placeholders' = stand-in markers instead of the real values, like {{phone}}.",
-  "home.private.dataText": "'Keyring' is the system's secure password store on Linux; use the usual technical term in the language."
+  "home.private.dataText": "'Keyring' is the system's secure password store on Linux; use the usual technical term in the language.",
+  "home.help.title": "Heading of the section right under the hero: what Alex does for a person looking for work.",
+  "home.help.note": "Sets expectations: Alex has no job search. 'Posting' is a job advertisement.",
+  "home.help.track.text": "'A no' is a rejection by the employer.",
+  "faq.start.a": "'The first setup' is the app's guided setup, shown when Alex is opened for the first time.",
+  "download.next.items": "Steps after installing. Keep the three <li> items."
 }

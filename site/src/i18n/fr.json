@@ -2,7 +2,7 @@
   "meta": {
     "title": "{page} | Alex",
     "homeTitle": "Alex : une aide IA gratuite pour vos candidatures",
-    "description": "Alex, app gratuite et open source, adapte votre CV et votre lettre de motivation à chaque offre avec l’IA. Des modèles gratuits sur votre ordinateur.",
+    "description": "Alex, app gratuite : un CV et une lettre de motivation adaptés à chaque offre, de l’aide pour les formulaires et le suivi de vos candidatures.",
     "ogAlt": "Alex : une aide IA gratuite pour vos candidatures"
   },
   "nav": {
@@ -36,10 +36,10 @@
   },
   "home": {
     "title": "Une aide IA gratuite pour chaque candidature.",
-    "lead": "Alex adapte votre CV et votre lettre de motivation à chaque offre, en n’utilisant que ce qui est vrai à votre sujet, et peut remplir le formulaire de candidature pour que vous le vérifiiez. L’app est gratuite et open source, et avec des modèles d’IA sur votre propre ordinateur, l’IA ne coûte rien non plus.",
+    "lead": "Alex est une app pour votre ordinateur. Donnez-lui une offre d’emploi : Alex adapte votre CV et votre lettre de motivation à ce poste, en n’utilisant que ce qui est vrai à votre sujet. Alex peut aussi remplir le formulaire de candidature. Vous vérifiez tout, et c’est vous qui cliquez sur Envoyer.",
     "download": "Télécharger Alex",
     "howLink": "Voir comment ça marche",
-    "platforms": "Une app gratuite et open source, pour Windows, macOS et Linux.",
+    "platforms": "Une app gratuite et open source, pour Windows, macOS et Linux. Aucun compte requis.",
     "example": {
       "caption": "Un exemple de la vérification d’adéquation d’Alex, avant toute rédaction.",
       "job": "Infirmier ou infirmière, soins intensifs",
@@ -52,12 +52,28 @@
       "foundLabel": "Trouvé",
       "missingLabel": "Manquant"
     },
+    "help": {
+      "title": "Comment Alex vous aide dans votre recherche d’emploi",
+      "resume": {
+        "title": "Un CV adapté à chaque offre",
+        "text": "Alex met en avant l’expérience qui compte pour ce poste et reprend les mots de l’annonce là où votre CV les justifie. Alex rédige aussi une lettre de motivation assortie."
+      },
+      "forms": {
+        "title": "Moins de saisie",
+        "text": "Les formulaires de candidature demandent toujours les mêmes choses. Enregistrez vos informations une fois, et Alex peut les saisir pour vous. Pour des questions comme « Pourquoi voulez-vous travailler ici ? », Alex rédige un brouillon que vous pouvez modifier."
+      },
+      "track": {
+        "title": "Toutes vos candidatures au même endroit",
+        "text": "Alex tient la liste des endroits où vous avez postulé et des dates, avec vos notes et la suite donnée : un entretien, une offre ou un refus."
+      },
+      "note": "Alex ne cherche pas d’offres d’emploi. Vous trouvez une annonce qui vous plaît sur n’importe quel site d’emploi, et Alex vous aide à postuler."
+    },
     "free": {
       "title": "Gratuite à utiliser, et l’IA peut l’être aussi",
       "appTitle": "L’app est gratuite",
       "appText": "Pas de prix, pas d’abonnement, pas de publicité et pas de fonctions payantes. Alex est open source : tout le monde peut lire son code.",
       "aiTitle": "L’IA peut ne rien coûter",
-      "aiText": "Faites tourner des modèles d’IA gratuits sur votre propre ordinateur avec Ollama ou LM Studio, sans coût à l’usage ni limite quotidienne. Il faut un ordinateur assez puissant, et un PC de jeu convient bien. Ou utilisez les modèles gratuits d’OpenRouter, qui ont une limite quotidienne. Les modèles payants sont facultatifs : vous payez directement le fournisseur, et Alex n’ajoute rien.",
+      "aiText": "Alex écrit avec un modèle d’IA que vous choisissez. Des modèles gratuits peuvent tourner sur votre propre ordinateur avec un logiciel comme Ollama ou LM Studio, sans coût à l’usage ni limite quotidienne. Il faut un ordinateur assez puissant, et un PC de jeu convient bien. Ou utilisez OpenRouter, un service en ligne qui propose de nombreux modèles d’IA ; ses modèles gratuits ont une limite quotidienne. Les modèles payants sont facultatifs : vous payez directement le fournisseur, et Alex n’ajoute rien.",
       "gamingLink": "Utilisez votre PC de jeu pour Alex",
       "privateTitle": "Confidentiel avec l’IA sur votre ordinateur",
       "privateText": "Quand les modèles d’IA tournent sur votre propre ordinateur, rien de ce que vous écrivez n’en sort. Votre CV et vos lettres ne partent que lorsque vous postulez."
@@ -67,13 +83,13 @@
       "one": "Ajoutez votre CV",
       "oneText": "Importez un fichier PDF, Word ou texte. Alex le lit une fois et le garde sur votre ordinateur.",
       "two": "Ajoutez une offre",
-      "twoText": "Collez un lien ou le texte d’une annonce. Vous pouvez en ajouter beaucoup : Alex les traite une par une.",
+      "twoText": "Quand une offre vous plaît, collez le lien de l’annonce ou son texte. Vous pouvez en ajouter beaucoup : Alex les traite une par une.",
       "three": "Vérifiez l’adéquation",
       "threeText": "Avant d’écrire quoi que ce soit, Alex compare les exigences de l’annonce avec votre CV et vous dit ce qui manque.",
       "four": "Relisez vos documents",
       "fourText": "Lisez le CV et la lettre de motivation adaptés, modifiez-les et exportez-les en fichiers PDF ou Word.",
       "five": "Postulez",
-      "fiveText": "Envoyez la candidature vous-même, ou laissez l’agent de navigation facultatif remplir le formulaire. Dans les deux cas, c’est vous qui cliquez sur Envoyer."
+      "fiveText": "Envoyez la candidature vous-même, ou laissez Alex ouvrir le formulaire dans un navigateur et le remplir pour que vous le vérifiiez. Dans les deux cas, c’est vous qui cliquez sur Envoyer."
     },
     "honest": {
       "title": "Rien n’est inventé",
@@ -188,6 +204,10 @@
       "file": "Fichier",
       "sum": "SHA-256"
     },
+    "next": {
+      "title": "Après l’installation d’Alex",
+      "items": "<li>Ouvrez Alex et choisissez votre IA. OpenRouter est le moyen le plus rapide de commencer ; un modèle sur votre propre ordinateur est le plus privé.</li><li>Ajoutez votre CV et vérifiez qu’Alex l’a bien lu.</li><li>Collez une offre qui vous plaît, et laissez Alex préparer votre CV et votre lettre de motivation pour ce poste.</li>"
+    },
     "requirements": {
       "title": "Configuration requise",
       "items": "<li>Windows 10 ou 11, 64 bits (x64).</li><li>macOS 13 Ventura ou version ultérieure, sur puce Apple ou Intel.</li><li>Linux, 64 bits (x64) : une version récente d’Ubuntu, Debian, Fedora ou d’une distribution similaire.</li><li>Pour faire tourner des modèles d’IA sur votre ordinateur : assez de mémoire libre pour le modèle choisi. Les petits modèles comme qwen3:4b ont besoin d’environ 4 Go.</li>",
@@ -203,14 +223,26 @@
   },
   "faq": {
     "title": "Questions et réponses",
-    "lead": "Comment configurer Alex, ce que cela coûte et ce qu’Alex fait de vos informations.",
+    "lead": "Ce qu’est Alex, comment le configurer, ce que cela coûte et ce qu’Alex fait de vos informations.",
+    "what": {
+      "q": "Qu’est-ce qu’Alex ?",
+      "a": "Alex est une app gratuite pour votre ordinateur, qui vous aide à postuler. Vous lui donnez votre CV et une offre d’emploi. Alex vérifie s’ils vont bien ensemble, rédige une version de votre CV et une lettre de motivation pour ce poste, et peut remplir le formulaire de candidature pour que vous le vérifiiez. Alex tient aussi la liste de vos candidatures. Alex est une IA, pas une personne."
+    },
+    "findJobs": {
+      "q": "Alex trouve-t-il des offres d’emploi pour moi ?",
+      "a": "Non. C’est vous qui choisissez les offres. Quand une annonce vous plaît sur n’importe quel site d’emploi, collez son lien ou son texte dans Alex, et Alex vous aide à postuler."
+    },
+    "start": {
+      "q": "Dois-je m’y connaître en IA ?",
+      "a": "Non. La première configuration vous guide pas à pas. Le plus rapide est de vous connecter avec OpenRouter et d’utiliser ses modèles gratuits. Vous pourrez changer cela plus tard dans les Paramètres."
+    },
     "cost": {
       "q": "Combien coûte Alex ?",
       "a": "Alex est une app gratuite, sans fonctions payantes. L’IA utilisée peut aussi être gratuite : les modèles sur votre ordinateur ne coûtent rien, et OpenRouter propose des modèles gratuits. Les modèles payants sur OpenRouter coûtent ce que facture OpenRouter, payé directement à OpenRouter. Alex affiche le prix de chaque modèle d’après la liste à jour d’OpenRouter, et vous pouvez fixer le montant maximal que l’agent de navigation peut dépenser pour une candidature."
     },
     "openrouter": {
       "q": "Comment configurer OpenRouter ?",
-      "a": "Lors de la première configuration d’Alex ou dans les Paramètres, choisissez de vous connecter avec OpenRouter. Vous vous connectez sur la page d’OpenRouter, et OpenRouter donne à Alex une clé pour votre compte. Vous pouvez aussi coller une clé créée sur OpenRouter. Alex la conserve chiffrée sur votre ordinateur."
+      "a": "OpenRouter est un service en ligne qui vous donne accès à de nombreux modèles d’IA avec un seul compte, dont certains sont gratuits. Lors de la première configuration d’Alex ou dans les Paramètres, choisissez de vous connecter avec OpenRouter. Vous vous connectez sur la page d’OpenRouter, et OpenRouter donne à Alex une clé pour votre compte. Vous pouvez aussi coller une clé créée sur OpenRouter. Alex la conserve chiffrée sur votre ordinateur."
     },
     "local": {
       "q": "Comment utiliser des modèles d’IA sur mon ordinateur ?",
@@ -222,7 +254,7 @@
     },
     "agent": {
       "q": "Que fait l’agent de navigation, et pourquoi coûte-t-il plus cher ?",
-      "a": "L’agent de navigation est facultatif. Il ouvre le formulaire de candidature de l’offre dans un navigateur sur votre ordinateur et remplit par du code chaque champ possible à partir de vos informations et de vos réponses enregistrées. L’IA ne fait que rédiger des brouillons de réponses aux questions ouvertes, que vous relisez. Quand le code ne peut pas le déterminer, elle indique aussi laquelle de vos informations un champ demande, sans jamais voir ces informations elles-mêmes, et décide où aller ensuite. Lire des pages demande beaucoup plus de requêtes d’IA que rédiger un CV, donc cela coûte plus cher avec des modèles payants. Vous pouvez fixer une limite de coût, et l’agent s’arrête toujours avant Envoyer."
+      "a": "L’agent de navigation est facultatif. Il ouvre le formulaire de candidature de l’offre dans un navigateur sur votre ordinateur et remplit, avec du code ordinaire et non de l’IA, chaque champ possible à partir de vos informations et de vos réponses enregistrées. L’IA ne fait que rédiger des brouillons de réponses aux questions ouvertes, que vous relisez. Quand le code ne peut pas le déterminer, elle indique aussi laquelle de vos informations un champ demande, sans jamais voir ces informations elles-mêmes, et décide où aller ensuite. Lire des pages demande beaucoup plus de requêtes d’IA que rédiger un CV, donc cela coûte plus cher avec des modèles payants. Vous pouvez fixer une limite de coût, et l’agent s’arrête toujours avant Envoyer."
     },
     "seeData": {
       "q": "Est-ce qu’Alex ou Quanhex voient mes données ?",

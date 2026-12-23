@@ -2,7 +2,7 @@
   "meta": {
     "title": "{page} | Alex",
     "homeTitle": "Alex: a free AI helper for your job applications",
-    "description": "Alex is a free, open-source desktop app that tailors your resume and cover letter to each job with AI. Use free AI models on your own computer.",
+    "description": "Alex is a free app that fits your resume and cover letter to each job, helps fill in applications, and keeps track of them. For Windows, macOS and Linux.",
     "ogAlt": "Alex: a free AI helper for your job applications"
   },
   "nav": {
@@ -36,10 +36,10 @@
   },
   "home": {
     "title": "A free AI helper for every job you apply to.",
-    "lead": "Alex tailors your resume and cover letter to each job, using only what's true about you, and can fill in the application form for you to check. The app is free and open source, and with AI models on your own computer, the AI costs nothing either.",
+    "lead": "Alex is an app for your computer. Give it a job posting, and it tailors your resume and cover letter to that job, using only what's true about you. It can fill in the application form too. You check everything, and you click Submit.",
     "download": "Download Alex",
     "howLink": "See how it works",
-    "platforms": "Free and open source, for Windows, macOS and Linux.",
+    "platforms": "Free and open source, for Windows, macOS and Linux. No account needed.",
     "example": {
       "caption": "An example of Alex's fit check, before it writes anything.",
       "job": "Registered nurse, intensive care",
@@ -52,12 +52,28 @@
       "foundLabel": "Found",
       "missingLabel": "Missing"
     },
+    "help": {
+      "title": "How Alex helps with your job search",
+      "resume": {
+        "title": "A resume that fits each job",
+        "text": "Alex puts the experience that matters for this job first, and uses the posting's own words where your resume supports them. It writes a cover letter to match."
+      },
+      "forms": {
+        "title": "Less typing",
+        "text": "Job forms ask for the same things again and again. Save your details once, and Alex can fill them in for you. It also drafts answers to questions such as \"Why do you want to work here?\" for you to edit."
+      },
+      "track": {
+        "title": "Every application in one place",
+        "text": "Alex keeps a list of where you applied and when, with your notes and what came of it: an interview, an offer or a no."
+      },
+      "note": "Alex doesn't search for jobs. You find a posting you like on any job site, and Alex helps you apply."
+    },
     "free": {
       "title": "Free to use, and the AI can be free too",
       "appTitle": "The app is free",
       "appText": "No price, no subscription, no ads and no paid features. Alex is open source, so anyone can read its code.",
       "aiTitle": "The AI can cost nothing",
-      "aiText": "Run free AI models on your own computer with Ollama or LM Studio, with no cost per use and no daily limit. They need a capable computer, and a gaming PC works well. Or use the free models on OpenRouter, which have a daily limit. Paid models are optional: you pay the provider directly, and Alex adds nothing on top.",
+      "aiText": "Alex writes with an AI model you choose. Free ones can run on your own computer with a program such as Ollama or LM Studio, with no cost per use and no daily limit. They need a capable computer, and a gaming PC works well. Or use OpenRouter, an online service with many AI models; its free ones have a daily limit. Paid models are optional: you pay the provider directly, and Alex adds nothing on top.",
       "gamingLink": "Use your gaming PC for Alex",
       "privateTitle": "Private with AI on your computer",
       "privateText": "When the AI models run on your own computer, nothing you write leaves it. Your resume and letters go out only when you apply."
@@ -67,13 +83,13 @@
       "one": "Add your resume",
       "oneText": "Import a PDF, Word or text file. Alex reads it once and keeps it on your computer.",
       "two": "Add a job",
-      "twoText": "Paste a link or the text of a posting. You can add many, and Alex works through them one at a time.",
+      "twoText": "When you find a job you like, paste a link to the posting, or its text. You can add many, and Alex works through them one at a time.",
       "three": "Check the fit",
       "threeText": "Before writing anything, Alex compares the posting's requirements with your resume and tells you what's missing.",
       "four": "Review your documents",
       "fourText": "Read the tailored resume and cover letter, edit them, and export them as PDF or Word files.",
       "five": "Apply",
-      "fiveText": "Send the application yourself, or let the optional browser agent fill in the form. Either way, you click Submit."
+      "fiveText": "Send the application yourself, or let Alex open the form in a browser and fill it in for you to check. Either way, you click Submit."
     },
     "honest": {
       "title": "It won't make things up",
@@ -104,7 +120,7 @@
     "newVoice": "New in 2.0: Talk to Alex",
     "voice": {
       "title": "Talk to Alex",
-      "text": "Turn on Voice mode and say what you need: shorten your summary, fill in an application together, or ask what needs you. Alex listens only while Voice mode is on, understands you on your computer by default, and shows every reply as text.",
+      "text": "Turn on Voice mode and say what you need: shorten your summary, fill in an application together, or ask what's waiting for you. Alex listens only while Voice mode is on, understands you on your computer by default, and shows every reply as text.",
       "link": "More about talking to Alex"
     }
   },
@@ -188,6 +204,10 @@
       "file": "File",
       "sum": "SHA-256"
     },
+    "next": {
+      "title": "After you install Alex",
+      "items": "<li>Open Alex and choose your AI. OpenRouter is the quickest way to start; a model on your own computer is the most private.</li><li>Add your resume, and check that Alex read it correctly.</li><li>Paste in a job you like, and let Alex prepare your resume and cover letter for it.</li>"
+    },
     "requirements": {
       "title": "System requirements",
       "items": "<li>Windows 10 or 11, 64-bit (x64).</li><li>macOS 13 Ventura or later, on Apple silicon or Intel.</li><li>Linux, 64-bit (x64): a current version of Ubuntu, Debian, Fedora or a similar distribution.</li><li>To run AI models on your computer: enough free memory for the model you choose. Small models such as qwen3:4b need about 4 GB.</li>",
@@ -203,14 +223,26 @@
   },
   "faq": {
     "title": "Questions and answers",
-    "lead": "How to set Alex up, what it costs and what it does with your information.",
+    "lead": "What Alex is, how to set it up, what it costs and what it does with your information.",
+    "what": {
+      "q": "What is Alex?",
+      "a": "Alex is a free app for your computer that helps you apply for jobs. You give it your resume and a job posting. It checks how well they fit, writes a version of your resume and a cover letter for that job, and can fill in the application form for you to check. It also keeps a list of your applications. Alex is an AI, not a person."
+    },
+    "findJobs": {
+      "q": "Does Alex find jobs for me?",
+      "a": "No. You choose the jobs. When you find one you like on any job site, paste its link or its text into Alex, and Alex helps you apply."
+    },
+    "start": {
+      "q": "Do I need to know anything about AI?",
+      "a": "No. The first setup takes you through it step by step. The quickest way to start is to sign in with OpenRouter and use its free models. You can change this later in Settings."
+    },
     "cost": {
       "q": "What does Alex cost?",
       "a": "Alex itself is free, with no paid features. The AI it uses can be free too: models on your computer cost nothing, and OpenRouter offers free models. Paid models on OpenRouter cost what OpenRouter charges, paid to OpenRouter directly. Alex shows each model's price from OpenRouter's live list, and you can set the most the browser agent may spend on one application."
     },
     "openrouter": {
       "q": "How do I set up OpenRouter?",
-      "a": "In Alex's first setup or in Settings, choose to sign in with OpenRouter. You sign in on OpenRouter's page, and OpenRouter gives Alex a key for your account. You can also paste a key you created on OpenRouter. Alex keeps it encrypted on your computer."
+      "a": "OpenRouter is an online service that gives you many AI models with one account, some of them free. In Alex's first setup or in Settings, choose to sign in with OpenRouter. You sign in on OpenRouter's page, and OpenRouter gives Alex a key for your account. You can also paste a key you created on OpenRouter. Alex keeps it encrypted on your computer."
     },
     "local": {
       "q": "How do I use AI models on my computer?",
@@ -222,7 +254,7 @@
     },
     "agent": {
       "q": "What does the browser agent do, and why does it cost more?",
-      "a": "The browser agent is optional. It opens the job's application form in a browser on your computer and fills in every field it can from your details and saved answers, in code. The AI only drafts answers to open-ended questions, which you review. When code can't tell, it also says which of your details a field asks for, without ever seeing the details themselves, and decides where to go next. Reading pages takes many more AI requests than writing a resume, so it costs more with paid models. You can set a cost limit, and the agent always stops before Submit."
+      "a": "The browser agent is optional. It opens the job's application form in a browser on your computer and fills in every field it can from your details and saved answers, using ordinary code instead of AI. The AI only drafts answers to open-ended questions, which you review. When the code can't tell which of your details a field asks for, or where to go next, the AI works that out too, without ever seeing the details themselves. Reading pages takes many more AI requests than writing a resume, so it costs more with paid models. You can set a cost limit, and the agent always stops before Submit."
     },
     "seeData": {
       "q": "Does Alex or Quanhex see my data?",
@@ -258,7 +290,7 @@
     },
     "voice": {
       "q": "Can I talk to Alex?",
-      "a": "Yes, from Alex 2.0. Turn on Voice mode and ask Alex to edit your documents, fill in a form with you or tell you what needs you. Everything you can say, you can also type. See <voice>Talk to Alex</voice>."
+      "a": "Yes, from Alex 2.0. Turn on Voice mode and ask Alex to edit your documents, fill in a form with you or tell you what's waiting for you. Everything you can say, you can also type. See <voice>Talk to Alex</voice>."
     },
     "listening": {
       "q": "Is Alex always listening?",
@@ -336,7 +368,7 @@
   "voice": {
     "title": "Talk to Alex",
     "description": "Talk to Alex to edit your resume and cover letter and fill in applications together. Free, private by default, and off until you turn it on.",
-    "lead": "Turn on Voice mode and say what you need. Alex edits your resume and cover letter, works through an application form with you, and tells you what needs you. Everything you can say, you can also type.",
+    "lead": "Turn on Voice mode and say what you need. Alex edits your resume and cover letter, works through an application form with you, and tells you what's waiting for you. Everything you can say, you can also type.",
     "shots": {
       "caption": "Voice mode in light and dark mode: the listening bar shows what Alex heard and its reply, and the Ask Alex panel keeps both as text.",
       "alt": "Alex's Home screen in English, with Voice mode on. The button at the top shows that Voice mode is on. Below it, a listening bar shows what Alex heard, a request to pause the queue, and Alex's reply that the queue is paused. The Ask Alex panel at the side shows the same request and reply as text.",

@@ -2,7 +2,7 @@
   "meta": {
     "title": "{page} | Alex",
     "homeTitle": "Alex: kostenlose KI-Hilfe für Ihre Bewerbungen",
-    "description": "Alex ist eine kostenlose Open-Source-App, die Lebenslauf und Anschreiben mit KI an jede Stelle anpasst. Nutzen Sie kostenlose KI-Modelle auf Ihrem PC.",
+    "description": "Alex passt Lebenslauf und Anschreiben an jede Stelle an, hilft beim Ausfüllen und behält Ihre Bewerbungen im Blick. Kostenlos für Windows, macOS, Linux.",
     "ogAlt": "Alex: kostenlose KI-Hilfe für Ihre Bewerbungen"
   },
   "nav": {
@@ -36,10 +36,10 @@
   },
   "home": {
     "title": "Kostenlose KI-Hilfe für jede Bewerbung.",
-    "lead": "Alex passt Ihren Lebenslauf und Ihr Anschreiben an jede Stelle an – nur mit dem, was über Sie wahr ist – und kann das Bewerbungsformular für Sie ausfüllen, damit Sie es prüfen. Die App ist kostenlos und Open Source, und mit KI-Modellen auf Ihrem eigenen Computer kostet auch die KI nichts.",
+    "lead": "Alex ist eine App für Ihren Computer. Geben Sie Alex eine Stellenanzeige, und Alex passt Ihren Lebenslauf und Ihr Anschreiben an diese Stelle an – nur mit dem, was über Sie wahr ist. Auch das Bewerbungsformular kann Alex ausfüllen. Sie prüfen alles, und Sie klicken auf „Absenden“.",
     "download": "Alex herunterladen",
     "howLink": "So funktioniert es",
-    "platforms": "Kostenlos und Open Source, für Windows, macOS und Linux.",
+    "platforms": "Kostenlos und Open Source, für Windows, macOS und Linux. Kein Konto nötig.",
     "example": {
       "caption": "Ein Beispiel für die Eignungsprüfung von Alex, bevor etwas geschrieben wird.",
       "job": "Pflegefachkraft, Intensivstation",
@@ -52,12 +52,28 @@
       "foundLabel": "Gefunden",
       "missingLabel": "Fehlt"
     },
+    "help": {
+      "title": "So hilft Alex bei Ihrer Jobsuche",
+      "resume": {
+        "title": "Ein Lebenslauf, der zu jeder Stelle passt",
+        "text": "Alex stellt die Erfahrung nach vorn, die für diese Stelle zählt, und verwendet die Worte der Anzeige, wo Ihr Lebenslauf sie belegt. Dazu schreibt Alex ein passendes Anschreiben."
+      },
+      "forms": {
+        "title": "Weniger tippen",
+        "text": "Bewerbungsformulare fragen immer wieder dasselbe. Speichern Sie Ihre Angaben einmal, und Alex kann sie für Sie eintragen. Für Fragen wie „Warum möchten Sie bei uns arbeiten?“ entwirft Alex Antworten, die Sie bearbeiten können."
+      },
+      "track": {
+        "title": "Alle Bewerbungen an einem Ort",
+        "text": "Alex führt eine Liste, wo und wann Sie sich beworben haben, mit Ihren Notizen und dem Ergebnis: Vorstellungsgespräch, Angebot oder Absage."
+      },
+      "note": "Alex sucht keine Stellen. Sie finden auf einer beliebigen Jobbörse eine Anzeige, die Ihnen gefällt, und Alex hilft Ihnen bei der Bewerbung."
+    },
     "free": {
       "title": "Kostenlos nutzbar – und auch die KI kann kostenlos sein",
       "appTitle": "Die App ist kostenlos",
       "appText": "Kein Preis, kein Abo, keine Werbung und keine kostenpflichtigen Funktionen. Alex ist Open Source, also kann jeder den Code lesen.",
       "aiTitle": "Die KI kann nichts kosten",
-      "aiText": "Nutzen Sie kostenlose KI-Modelle auf Ihrem eigenen Computer mit Ollama oder LM Studio – ohne Kosten pro Nutzung und ohne Tageslimit. Dafür braucht es einen leistungsfähigen Computer; ein Gaming-PC eignet sich gut. Oder nutzen Sie die kostenlosen Modelle bei OpenRouter, die ein Tageslimit haben. Kostenpflichtige Modelle sind optional: Sie bezahlen den Anbieter direkt, und Alex schlägt nichts auf.",
+      "aiText": "Alex schreibt mit einem KI-Modell, das Sie auswählen. Kostenlose Modelle können auf Ihrem eigenen Computer laufen, mit einem Programm wie Ollama oder LM Studio – ohne Kosten pro Nutzung und ohne Tageslimit. Dafür braucht es einen leistungsfähigen Computer; ein Gaming-PC eignet sich gut. Oder nutzen Sie OpenRouter, einen Onlinedienst mit vielen KI-Modellen; die kostenlosen dort haben ein Tageslimit. Kostenpflichtige Modelle sind optional: Sie bezahlen den Anbieter direkt, und Alex schlägt nichts auf.",
       "gamingLink": "Ihren Gaming-PC für Alex nutzen",
       "privateTitle": "Privat mit KI auf Ihrem Computer",
       "privateText": "Wenn die KI-Modelle auf Ihrem eigenen Computer laufen, verlässt nichts, was Sie schreiben, Ihren Computer. Ihr Lebenslauf und Ihre Anschreiben gehen erst hinaus, wenn Sie sich bewerben."
@@ -67,13 +83,13 @@
       "one": "Lebenslauf hinzufügen",
       "oneText": "Importieren Sie eine PDF-, Word- oder Textdatei. Alex liest sie einmal und bewahrt sie auf Ihrem Computer auf.",
       "two": "Stelle hinzufügen",
-      "twoText": "Fügen Sie einen Link oder den Text einer Stellenanzeige ein. Sie können viele hinzufügen, und Alex bearbeitet sie nacheinander.",
+      "twoText": "Wenn Sie eine Stelle finden, die Ihnen gefällt, fügen Sie den Link zur Anzeige oder ihren Text ein. Sie können viele hinzufügen, und Alex bearbeitet sie nacheinander.",
       "three": "Eignung prüfen",
       "threeText": "Bevor Alex etwas schreibt, vergleicht Alex die Anforderungen der Anzeige mit Ihrem Lebenslauf und sagt Ihnen, was fehlt.",
       "four": "Dokumente prüfen",
       "fourText": "Lesen Sie den angepassten Lebenslauf und das Anschreiben, bearbeiten Sie beides und exportieren Sie es als PDF- oder Word-Datei.",
       "five": "Bewerben",
-      "fiveText": "Senden Sie die Bewerbung selbst ab, oder lassen Sie den optionalen Browser-Agenten das Formular ausfüllen. So oder so klicken Sie auf „Absenden“."
+      "fiveText": "Senden Sie die Bewerbung selbst ab, oder lassen Sie Alex das Formular in einem Browser öffnen und ausfüllen, damit Sie es prüfen. So oder so klicken Sie auf „Absenden“."
     },
     "honest": {
       "title": "Alex erfindet nichts",
@@ -188,6 +204,10 @@
       "file": "Datei",
       "sum": "SHA-256"
     },
+    "next": {
+      "title": "Nach der Installation von Alex",
+      "items": "<li>Öffnen Sie Alex und wählen Sie Ihre KI. Mit OpenRouter starten Sie am schnellsten; ein Modell auf Ihrem eigenen Computer ist am privatesten.</li><li>Fügen Sie Ihren Lebenslauf hinzu und prüfen Sie, ob Alex ihn richtig gelesen hat.</li><li>Fügen Sie eine Stelle ein, die Ihnen gefällt, und lassen Sie Alex Lebenslauf und Anschreiben dafür vorbereiten.</li>"
+    },
     "requirements": {
       "title": "Systemvoraussetzungen",
       "items": "<li>Windows 10 oder 11, 64 Bit (x64).</li><li>macOS 13 Ventura oder neuer, mit Apple Chip oder Intel.</li><li>Linux, 64 Bit (x64): eine aktuelle Version von Ubuntu, Debian, Fedora oder einer ähnlichen Distribution.</li><li>Für KI-Modelle auf Ihrem Computer: genug freier Arbeitsspeicher für das gewählte Modell. Kleine Modelle wie qwen3:4b brauchen etwa 4 GB.</li>",
@@ -203,14 +223,26 @@
   },
   "faq": {
     "title": "Fragen und Antworten",
-    "lead": "Wie Sie Alex einrichten, was Alex kostet und was Alex mit Ihren Informationen macht.",
+    "lead": "Was Alex ist, wie Sie Alex einrichten, was Alex kostet und was Alex mit Ihren Informationen macht.",
+    "what": {
+      "q": "Was ist Alex?",
+      "a": "Alex ist eine kostenlose App für Ihren Computer, die Ihnen beim Bewerben hilft. Sie geben Alex Ihren Lebenslauf und eine Stellenanzeige. Alex prüft, wie gut beides zusammenpasst, schreibt eine Fassung Ihres Lebenslaufs und ein Anschreiben für diese Stelle und kann das Bewerbungsformular ausfüllen, damit Sie es prüfen. Außerdem führt Alex eine Liste Ihrer Bewerbungen. Alex ist eine KI, kein Mensch."
+    },
+    "findJobs": {
+      "q": "Findet Alex Stellen für mich?",
+      "a": "Nein. Sie wählen die Stellen aus. Wenn Sie auf einer beliebigen Jobbörse eine finden, die Ihnen gefällt, fügen Sie den Link oder den Text in Alex ein, und Alex hilft Ihnen bei der Bewerbung."
+    },
+    "start": {
+      "q": "Muss ich mich mit KI auskennen?",
+      "a": "Nein. Die erste Einrichtung führt Sie Schritt für Schritt hindurch. Am schnellsten starten Sie, wenn Sie sich mit OpenRouter anmelden und die kostenlosen Modelle dort nutzen. Das können Sie später in den Einstellungen ändern."
+    },
     "cost": {
       "q": "Was kostet Alex?",
       "a": "Alex selbst ist kostenlos und hat keine kostenpflichtigen Funktionen. Auch die KI kann kostenlos sein: Modelle auf Ihrem Computer kosten nichts, und OpenRouter bietet kostenlose Modelle an. Kostenpflichtige Modelle bei OpenRouter kosten, was OpenRouter berechnet, und werden direkt an OpenRouter bezahlt. Alex zeigt den Preis jedes Modells aus der aktuellen Liste von OpenRouter, und Sie können festlegen, wie viel der Browser-Agent für eine Bewerbung höchstens ausgeben darf."
     },
     "openrouter": {
       "q": "Wie richte ich OpenRouter ein?",
-      "a": "Wählen Sie bei der ersten Einrichtung von Alex oder in den Einstellungen die Anmeldung mit OpenRouter. Sie melden sich auf der Seite von OpenRouter an, und OpenRouter gibt Alex einen Schlüssel für Ihr Konto. Sie können auch einen Schlüssel einfügen, den Sie bei OpenRouter erstellt haben. Alex bewahrt ihn verschlüsselt auf Ihrem Computer auf."
+      "a": "OpenRouter ist ein Onlinedienst, der Ihnen mit einem Konto viele KI-Modelle bietet, einige davon kostenlos. Wählen Sie bei der ersten Einrichtung von Alex oder in den Einstellungen die Anmeldung mit OpenRouter. Sie melden sich auf der Seite von OpenRouter an, und OpenRouter gibt Alex einen Schlüssel für Ihr Konto. Sie können auch einen Schlüssel einfügen, den Sie bei OpenRouter erstellt haben. Alex bewahrt ihn verschlüsselt auf Ihrem Computer auf."
     },
     "local": {
       "q": "Wie nutze ich KI-Modelle auf meinem Computer?",
@@ -222,7 +254,7 @@
     },
     "agent": {
       "q": "Was macht der Browser-Agent, und warum kostet er mehr?",
-      "a": "Der Browser-Agent ist optional. Er öffnet das Bewerbungsformular der Stelle in einem Browser auf Ihrem Computer und füllt per Code jedes Feld aus, das er aus Ihren Angaben und gespeicherten Antworten füllen kann. Die KI entwirft nur Antworten auf offene Fragen, die Sie prüfen. Wenn der Code es nicht erkennen kann, sagt sie außerdem, nach welcher Ihrer Angaben ein Feld fragt, ohne die Angaben selbst je zu sehen, und entscheidet, wie es weitergeht. Seiten zu lesen braucht viel mehr KI-Anfragen, als einen Lebenslauf zu schreiben, deshalb kostet es mit kostenpflichtigen Modellen mehr. Sie können ein Kostenlimit festlegen, und der Agent hält immer vor dem Absenden an."
+      "a": "Der Browser-Agent ist optional. Er öffnet das Bewerbungsformular der Stelle in einem Browser auf Ihrem Computer und füllt mit gewöhnlichem Programmcode statt KI jedes Feld aus, das er aus Ihren Angaben und gespeicherten Antworten füllen kann. Die KI entwirft nur Antworten auf offene Fragen, die Sie prüfen. Wenn der Code es nicht erkennen kann, sagt sie außerdem, nach welcher Ihrer Angaben ein Feld fragt, ohne die Angaben selbst je zu sehen, und entscheidet, wie es weitergeht. Seiten zu lesen braucht viel mehr KI-Anfragen, als einen Lebenslauf zu schreiben, deshalb kostet es mit kostenpflichtigen Modellen mehr. Sie können ein Kostenlimit festlegen, und der Agent hält immer vor dem Absenden an."
     },
     "seeData": {
       "q": "Sehen Alex oder Quanhex meine Daten?",

@@ -2,7 +2,7 @@
   "meta": {
     "title": "{page} | Alex",
     "homeTitle": "Alex: trợ lý AI miễn phí cho hồ sơ ứng tuyển của bạn",
-    "description": "Alex là ứng dụng máy tính miễn phí, mã nguồn mở, dùng AI điều chỉnh CV và thư xin việc cho từng công việc. Dùng mô hình AI miễn phí ngay trên máy bạn.",
+    "description": "Alex là ứng dụng miễn phí: điều chỉnh CV và thư xin việc cho từng công việc, giúp điền biểu mẫu và theo dõi các đơn ứng tuyển của bạn.",
     "ogAlt": "Alex: trợ lý AI miễn phí cho hồ sơ ứng tuyển của bạn"
   },
   "nav": {
@@ -36,10 +36,10 @@
   },
   "home": {
     "title": "Trợ lý AI miễn phí cho mọi công việc bạn ứng tuyển.",
-    "lead": "Alex điều chỉnh CV và thư xin việc cho từng công việc, chỉ dùng những gì đúng sự thật về bạn, và có thể điền biểu mẫu ứng tuyển để bạn kiểm tra. Ứng dụng miễn phí và mã nguồn mở, và với các mô hình AI trên chính máy tính của bạn, AI cũng không tốn đồng nào.",
+    "lead": "Alex là một ứng dụng cho máy tính của bạn. Đưa cho Alex một tin tuyển dụng, Alex sẽ điều chỉnh CV và thư xin việc cho công việc đó, chỉ dùng những gì đúng sự thật về bạn. Alex cũng có thể điền biểu mẫu ứng tuyển. Bạn kiểm tra mọi thứ, và chính bạn bấm Submit.",
     "download": "Tải Alex",
     "howLink": "Xem cách hoạt động",
-    "platforms": "Miễn phí và mã nguồn mở, cho Windows, macOS và Linux.",
+    "platforms": "Miễn phí và mã nguồn mở, cho Windows, macOS và Linux. Không cần tài khoản.",
     "example": {
       "caption": "Ví dụ về bước kiểm tra độ phù hợp của Alex, trước khi viết bất cứ điều gì.",
       "job": "Điều dưỡng viên, hồi sức tích cực",
@@ -52,12 +52,28 @@
       "foundLabel": "Có",
       "missingLabel": "Thiếu"
     },
+    "help": {
+      "title": "Alex giúp bạn tìm việc như thế nào",
+      "resume": {
+        "title": "CV phù hợp với từng công việc",
+        "text": "Alex đưa những kinh nghiệm quan trọng với công việc đó lên trước, và dùng chính từ ngữ của tin tuyển dụng ở những chỗ CV của bạn chứng minh được. Alex cũng viết một thư xin việc đi kèm."
+      },
+      "forms": {
+        "title": "Bớt phải gõ",
+        "text": "Các biểu mẫu ứng tuyển cứ hỏi đi hỏi lại những điều giống nhau. Lưu thông tin của bạn một lần, Alex có thể điền giúp bạn. Alex cũng soạn nháp câu trả lời cho những câu hỏi như “Vì sao bạn muốn làm việc ở đây?” để bạn chỉnh sửa."
+      },
+      "track": {
+        "title": "Mọi đơn ứng tuyển ở một nơi",
+        "text": "Alex giữ danh sách những nơi bạn đã ứng tuyển và thời điểm, kèm ghi chú của bạn và kết quả: phỏng vấn, đề nghị nhận việc hay từ chối."
+      },
+      "note": "Alex không tìm việc thay bạn. Bạn tìm một tin tuyển dụng ưng ý trên bất kỳ trang việc làm nào, và Alex giúp bạn ứng tuyển."
+    },
     "free": {
       "title": "Dùng miễn phí, và AI cũng có thể miễn phí",
       "appTitle": "Ứng dụng miễn phí",
       "appText": "Không giá bán, không gói thuê bao, không quảng cáo và không tính năng trả phí. Alex là mã nguồn mở, nên ai cũng có thể đọc mã của ứng dụng.",
       "aiTitle": "AI có thể không tốn đồng nào",
-      "aiText": "Chạy mô hình AI miễn phí trên chính máy tính của bạn với Ollama hoặc LM Studio, không tốn phí mỗi lần dùng và không giới hạn mỗi ngày. Các mô hình này cần một máy tính đủ mạnh, và máy tính chơi game là lựa chọn rất tốt. Hoặc dùng các mô hình miễn phí trên OpenRouter, có giới hạn mỗi ngày. Mô hình trả phí là tùy chọn: bạn trả tiền trực tiếp cho nhà cung cấp, Alex không thu thêm gì.",
+      "aiText": "Alex viết bằng mô hình AI do bạn chọn. Các mô hình miễn phí có thể chạy trên chính máy tính của bạn bằng một chương trình như Ollama hoặc LM Studio, không tốn phí mỗi lần dùng và không giới hạn mỗi ngày. Các mô hình này cần một máy tính đủ mạnh, và máy tính chơi game là lựa chọn rất tốt. Hoặc dùng OpenRouter, một dịch vụ trực tuyến có nhiều mô hình AI; các mô hình miễn phí ở đó có giới hạn mỗi ngày. Mô hình trả phí là tùy chọn: bạn trả tiền trực tiếp cho nhà cung cấp, Alex không thu thêm gì.",
       "gamingLink": "Dùng máy tính chơi game của bạn cho Alex",
       "privateTitle": "Riêng tư với AI trên máy tính của bạn",
       "privateText": "Khi các mô hình AI chạy trên chính máy tính của bạn, không có gì bạn viết rời khỏi máy. CV và thư của bạn chỉ được gửi đi khi bạn ứng tuyển."
@@ -67,13 +83,13 @@
       "one": "Thêm CV của bạn",
       "oneText": "Nhập tệp PDF, Word hoặc văn bản. Alex đọc một lần và giữ CV trên máy tính của bạn.",
       "two": "Thêm công việc",
-      "twoText": "Dán đường liên kết hoặc nội dung tin tuyển dụng. Bạn có thể thêm nhiều tin, Alex sẽ xử lý lần lượt từng tin.",
+      "twoText": "Khi tìm được công việc ưng ý, hãy dán đường liên kết hoặc nội dung tin tuyển dụng. Bạn có thể thêm nhiều tin, Alex sẽ xử lý lần lượt từng tin.",
       "three": "Kiểm tra độ phù hợp",
       "threeText": "Trước khi viết, Alex so sánh yêu cầu của tin tuyển dụng với CV của bạn và cho bạn biết còn thiếu gì.",
       "four": "Xem lại tài liệu",
       "fourText": "Đọc CV và thư xin việc đã điều chỉnh, sửa chúng, rồi xuất ra tệp PDF hoặc Word.",
       "five": "Ứng tuyển",
-      "fiveText": "Tự gửi hồ sơ ứng tuyển, hoặc để trợ lý trình duyệt (không bắt buộc) điền biểu mẫu. Dù cách nào, bạn vẫn là người bấm Submit."
+      "fiveText": "Tự gửi hồ sơ ứng tuyển, hoặc để Alex mở biểu mẫu trong trình duyệt và điền sẵn để bạn kiểm tra. Dù cách nào, bạn vẫn là người bấm Submit."
     },
     "honest": {
       "title": "Alex không bịa đặt",
@@ -188,6 +204,10 @@
       "file": "Tệp",
       "sum": "SHA-256"
     },
+    "next": {
+      "title": "Sau khi cài đặt Alex",
+      "items": "<li>Mở Alex và chọn AI của bạn. OpenRouter là cách nhanh nhất để bắt đầu; mô hình trên chính máy tính của bạn là riêng tư nhất.</li><li>Thêm CV của bạn và kiểm tra xem Alex đã đọc đúng chưa.</li><li>Dán một công việc bạn thích, và để Alex chuẩn bị CV và thư xin việc cho công việc đó.</li>"
+    },
     "requirements": {
       "title": "Yêu cầu hệ thống",
       "items": "<li>Windows 10 hoặc 11, 64-bit (x64).</li><li>macOS 13 Ventura trở lên, trên chip Apple hoặc Intel.</li><li>Linux, 64-bit (x64): phiên bản hiện hành của Ubuntu, Debian, Fedora hoặc bản phân phối tương tự.</li><li>Để chạy mô hình AI trên máy tính của bạn: đủ bộ nhớ trống cho mô hình bạn chọn. Các mô hình nhỏ như qwen3:4b cần khoảng 4 GB.</li>",
@@ -203,14 +223,26 @@
   },
   "faq": {
     "title": "Hỏi và đáp",
-    "lead": "Cách thiết lập Alex, chi phí ra sao và Alex làm gì với thông tin của bạn.",
+    "lead": "Alex là gì, cách thiết lập, chi phí ra sao và Alex làm gì với thông tin của bạn.",
+    "what": {
+      "q": "Alex là gì?",
+      "a": "Alex là một ứng dụng miễn phí cho máy tính, giúp bạn ứng tuyển. Bạn đưa cho Alex CV của mình và một tin tuyển dụng. Alex kiểm tra mức độ phù hợp, viết một phiên bản CV và một thư xin việc cho công việc đó, và có thể điền biểu mẫu ứng tuyển để bạn kiểm tra. Alex cũng giữ danh sách các đơn ứng tuyển của bạn. Alex là AI, không phải con người."
+    },
+    "findJobs": {
+      "q": "Alex có tìm việc cho tôi không?",
+      "a": "Không. Bạn là người chọn công việc. Khi tìm được một công việc ưng ý trên bất kỳ trang việc làm nào, hãy dán đường liên kết hoặc nội dung của tin vào Alex, và Alex giúp bạn ứng tuyển."
+    },
+    "start": {
+      "q": "Tôi có cần hiểu biết về AI không?",
+      "a": "Không. Phần thiết lập ban đầu hướng dẫn bạn từng bước. Cách nhanh nhất để bắt đầu là đăng nhập bằng OpenRouter và dùng các mô hình miễn phí ở đó. Bạn có thể thay đổi sau trong Cài đặt."
+    },
     "cost": {
       "q": "Alex tốn bao nhiêu tiền?",
       "a": "Bản thân Alex miễn phí, không có tính năng trả phí. AI mà Alex dùng cũng có thể miễn phí: mô hình trên máy tính của bạn không tốn gì, và OpenRouter có các mô hình miễn phí. Mô hình trả phí trên OpenRouter có giá theo mức OpenRouter tính, trả trực tiếp cho OpenRouter. Alex hiển thị giá của từng mô hình từ danh sách trực tiếp của OpenRouter, và bạn có thể đặt mức tối đa mà trợ lý trình duyệt được chi cho một hồ sơ ứng tuyển."
     },
     "openrouter": {
       "q": "Làm sao để thiết lập OpenRouter?",
-      "a": "Trong phần thiết lập ban đầu của Alex hoặc trong Cài đặt, chọn đăng nhập bằng OpenRouter. Bạn đăng nhập trên trang của OpenRouter, và OpenRouter cấp cho Alex một khóa cho tài khoản của bạn. Bạn cũng có thể dán một khóa bạn đã tạo trên OpenRouter. Alex giữ khóa ở dạng mã hóa trên máy tính của bạn."
+      "a": "OpenRouter là một dịch vụ trực tuyến cho bạn dùng nhiều mô hình AI chỉ với một tài khoản, trong đó có một số mô hình miễn phí. Trong phần thiết lập ban đầu của Alex hoặc trong Cài đặt, chọn đăng nhập bằng OpenRouter. Bạn đăng nhập trên trang của OpenRouter, và OpenRouter cấp cho Alex một khóa cho tài khoản của bạn. Bạn cũng có thể dán một khóa bạn đã tạo trên OpenRouter. Alex giữ khóa ở dạng mã hóa trên máy tính của bạn."
     },
     "local": {
       "q": "Làm sao để dùng mô hình AI trên máy tính của tôi?",
@@ -222,7 +254,7 @@
     },
     "agent": {
       "q": "Trợ lý trình duyệt làm gì, và vì sao tốn chi phí hơn?",
-      "a": "Trợ lý trình duyệt là tùy chọn, không bắt buộc. Trợ lý mở biểu mẫu ứng tuyển của công việc trong một trình duyệt trên máy tính của bạn và điền mọi ô có thể từ thông tin và câu trả lời đã lưu của bạn, bằng mã chương trình. AI chỉ soạn nháp câu trả lời cho các câu hỏi mở, để bạn xem lại. Khi mã chương trình không xác định được, AI còn cho biết một ô cần thông tin nào của bạn, mà không bao giờ thấy chính thông tin đó, và quyết định bước tiếp theo. Đọc trang web cần nhiều yêu cầu AI hơn hẳn việc viết CV, nên tốn chi phí hơn với mô hình trả phí. Bạn có thể đặt giới hạn chi phí, và trợ lý luôn dừng lại trước Submit."
+      "a": "Trợ lý trình duyệt là tùy chọn, không bắt buộc. Trợ lý mở biểu mẫu ứng tuyển của công việc trong một trình duyệt trên máy tính của bạn và điền mọi ô có thể từ thông tin và câu trả lời đã lưu của bạn, bằng mã chương trình thông thường chứ không dùng AI. AI chỉ soạn nháp câu trả lời cho các câu hỏi mở, để bạn xem lại. Khi mã chương trình không xác định được, AI còn cho biết một ô cần thông tin nào của bạn, mà không bao giờ thấy chính thông tin đó, và quyết định bước tiếp theo. Đọc trang web cần nhiều yêu cầu AI hơn hẳn việc viết CV, nên tốn chi phí hơn với mô hình trả phí. Bạn có thể đặt giới hạn chi phí, và trợ lý luôn dừng lại trước Submit."
     },
     "seeData": {
       "q": "Alex hay Quanhex có thấy dữ liệu của tôi không?",

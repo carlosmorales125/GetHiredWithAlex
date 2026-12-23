@@ -2,7 +2,7 @@
   "meta": {
     "title": "{page} | Alex",
     "homeTitle": "Alex: asisten AI gratis untuk lamaran kerja Anda",
-    "description": "Alex, aplikasi desktop gratis dan open source, menyesuaikan CV dan surat lamaran Anda untuk tiap pekerjaan dengan AI. Pakai model AI gratis di komputer.",
+    "description": "Alex adalah aplikasi gratis yang menyesuaikan CV dan surat lamaran untuk tiap pekerjaan, membantu mengisi formulir, dan mencatat lamaran Anda.",
     "ogAlt": "Alex: asisten AI gratis untuk lamaran kerja Anda"
   },
   "nav": {
@@ -36,10 +36,10 @@
   },
   "home": {
     "title": "Asisten AI gratis untuk setiap pekerjaan yang Anda lamar.",
-    "lead": "Alex menyesuaikan CV dan surat lamaran Anda untuk setiap pekerjaan, hanya dengan hal yang benar tentang Anda, dan dapat mengisi formulir lamaran untuk Anda periksa. Aplikasinya gratis dan open source, dan dengan model AI di komputer Anda sendiri, AI-nya pun tidak memakan biaya.",
+    "lead": "Alex adalah aplikasi untuk komputer Anda. Berikan sebuah lowongan, dan Alex menyesuaikan CV dan surat lamaran Anda untuk pekerjaan itu, hanya dengan hal yang benar tentang Anda. Alex juga dapat mengisi formulir lamarannya. Anda memeriksa semuanya, dan Anda sendiri yang mengklik Kirim.",
     "download": "Unduh Alex",
     "howLink": "Lihat cara kerjanya",
-    "platforms": "Gratis dan open source, untuk Windows, macOS, dan Linux.",
+    "platforms": "Gratis dan open source, untuk Windows, macOS, dan Linux. Tidak perlu akun.",
     "example": {
       "caption": "Contoh pemeriksaan kecocokan oleh Alex, sebelum menulis apa pun.",
       "job": "Perawat terdaftar, perawatan intensif",
@@ -52,12 +52,28 @@
       "foundLabel": "Ditemukan",
       "missingLabel": "Tidak ada"
     },
+    "help": {
+      "title": "Cara Alex membantu Anda mencari kerja",
+      "resume": {
+        "title": "CV yang cocok untuk setiap pekerjaan",
+        "text": "Alex mendahulukan pengalaman yang penting untuk pekerjaan itu, dan memakai kata-kata dari lowongan jika CV Anda mendukungnya. Alex juga menulis surat lamaran yang selaras."
+      },
+      "forms": {
+        "title": "Lebih sedikit mengetik",
+        "text": "Formulir lamaran menanyakan hal yang sama berulang kali. Simpan data Anda sekali, dan Alex dapat mengisikannya untuk Anda. Alex juga membuat draf jawaban untuk pertanyaan seperti “Mengapa Anda ingin bekerja di sini?” untuk Anda sunting."
+      },
+      "track": {
+        "title": "Semua lamaran di satu tempat",
+        "text": "Alex menyimpan daftar ke mana dan kapan Anda melamar, beserta catatan Anda dan hasilnya: wawancara, tawaran, atau penolakan."
+      },
+      "note": "Alex tidak mencarikan lowongan. Anda menemukan lowongan yang Anda suka di situs lowongan mana pun, dan Alex membantu Anda melamar."
+    },
     "free": {
       "title": "Gratis dipakai, dan AI-nya pun bisa gratis",
       "appTitle": "Aplikasinya gratis",
       "appText": "Tanpa harga, tanpa langganan, tanpa iklan, dan tanpa fitur berbayar. Alex open source, jadi siapa pun dapat membaca kodenya.",
       "aiTitle": "AI-nya bisa tanpa biaya",
-      "aiText": "Jalankan model AI gratis di komputer Anda sendiri dengan Ollama atau LM Studio, tanpa biaya per pemakaian dan tanpa batas harian. Model ini membutuhkan komputer yang cukup kuat, dan PC gaming sangat cocok. Atau gunakan model gratis di OpenRouter, yang memiliki batas harian. Model berbayar bersifat opsional: Anda membayar penyedia secara langsung, dan Alex tidak menambahkan biaya apa pun.",
+      "aiText": "Alex menulis dengan model AI yang Anda pilih. Model gratis dapat berjalan di komputer Anda sendiri dengan program seperti Ollama atau LM Studio, tanpa biaya per pemakaian dan tanpa batas harian. Model ini membutuhkan komputer yang cukup kuat, dan PC gaming sangat cocok. Atau gunakan OpenRouter, layanan online dengan banyak model AI; model gratisnya memiliki batas harian. Model berbayar bersifat opsional: Anda membayar penyedia secara langsung, dan Alex tidak menambahkan biaya apa pun.",
       "gamingLink": "Pakai PC gaming Anda untuk Alex",
       "privateTitle": "Privat dengan AI di komputer Anda",
       "privateText": "Saat model AI berjalan di komputer Anda sendiri, tidak ada yang Anda tulis keluar dari komputer itu. CV dan surat lamaran Anda baru dikirim saat Anda melamar."
@@ -67,13 +83,13 @@
       "one": "Tambahkan CV Anda",
       "oneText": "Impor berkas PDF, Word, atau teks. Alex membacanya sekali dan menyimpannya di komputer Anda.",
       "two": "Tambahkan pekerjaan",
-      "twoText": "Tempel tautan atau teks lowongan. Anda dapat menambahkan banyak, dan Alex mengerjakannya satu per satu.",
+      "twoText": "Saat menemukan pekerjaan yang Anda suka, tempel tautan atau teks lowongannya. Anda dapat menambahkan banyak, dan Alex mengerjakannya satu per satu.",
       "three": "Periksa kecocokan",
       "threeText": "Sebelum menulis apa pun, Alex membandingkan persyaratan lowongan dengan CV Anda dan memberi tahu apa yang kurang.",
       "four": "Tinjau dokumen Anda",
       "fourText": "Baca CV dan surat lamaran yang sudah disesuaikan, edit, lalu ekspor sebagai berkas PDF atau Word.",
       "five": "Lamar",
-      "fiveText": "Kirim lamaran sendiri, atau biarkan agen browser opsional mengisi formulirnya. Apa pun caranya, Anda sendiri yang mengklik Kirim."
+      "fiveText": "Kirim lamaran sendiri, atau biarkan Alex membuka formulirnya di browser dan mengisinya untuk Anda periksa. Apa pun caranya, Anda sendiri yang mengklik Kirim."
     },
     "honest": {
       "title": "Alex tidak mengarang",
@@ -188,6 +204,10 @@
       "file": "Berkas",
       "sum": "SHA-256"
     },
+    "next": {
+      "title": "Setelah menginstal Alex",
+      "items": "<li>Buka Alex dan pilih AI Anda. OpenRouter adalah cara tercepat untuk mulai; model di komputer Anda sendiri adalah yang paling privat.</li><li>Tambahkan CV Anda, lalu periksa apakah Alex membacanya dengan benar.</li><li>Tempel pekerjaan yang Anda suka, dan biarkan Alex menyiapkan CV dan surat lamaran untuk pekerjaan itu.</li>"
+    },
     "requirements": {
       "title": "Persyaratan sistem",
       "items": "<li>Windows 10 atau 11, 64-bit (x64).</li><li>macOS 13 Ventura atau yang lebih baru, dengan chip Apple atau Intel.</li><li>Linux, 64-bit (x64): versi terbaru Ubuntu, Debian, Fedora, atau distribusi serupa.</li><li>Untuk menjalankan model AI di komputer Anda: memori kosong yang cukup untuk model yang Anda pilih. Model kecil seperti qwen3:4b membutuhkan sekitar 4 GB.</li>",
@@ -203,14 +223,26 @@
   },
   "faq": {
     "title": "Tanya jawab",
-    "lead": "Cara menyiapkan Alex, berapa biayanya, dan apa yang dilakukan Alex dengan informasi Anda.",
+    "lead": "Apa itu Alex, cara menyiapkannya, berapa biayanya, dan apa yang dilakukan Alex dengan informasi Anda.",
+    "what": {
+      "q": "Apa itu Alex?",
+      "a": "Alex adalah aplikasi gratis untuk komputer yang membantu Anda melamar kerja. Anda memberikan CV dan sebuah lowongan. Alex memeriksa seberapa cocok keduanya, menulis versi CV Anda dan surat lamaran untuk pekerjaan itu, serta dapat mengisi formulir lamaran untuk Anda periksa. Alex juga menyimpan daftar lamaran Anda. Alex adalah AI, bukan manusia."
+    },
+    "findJobs": {
+      "q": "Apakah Alex mencarikan pekerjaan untuk saya?",
+      "a": "Tidak. Anda yang memilih pekerjaannya. Saat menemukan yang Anda suka di situs lowongan mana pun, tempel tautan atau teksnya ke Alex, dan Alex membantu Anda melamar."
+    },
+    "start": {
+      "q": "Apakah saya perlu paham soal AI?",
+      "a": "Tidak. Penyiapan awal memandu Anda langkah demi langkah. Cara tercepat untuk mulai adalah masuk dengan OpenRouter dan memakai model gratisnya. Anda dapat mengubahnya nanti di Pengaturan."
+    },
     "cost": {
       "q": "Berapa biaya Alex?",
       "a": "Alex sendiri gratis, tanpa fitur berbayar. AI yang digunakannya juga bisa gratis: model di komputer Anda tidak memerlukan biaya, dan OpenRouter menyediakan model gratis. Model berbayar di OpenRouter dikenai biaya sesuai tarif OpenRouter, yang dibayarkan langsung ke OpenRouter. Alex menampilkan harga setiap model dari daftar terkini OpenRouter, dan Anda dapat menetapkan jumlah maksimal yang boleh dibelanjakan agen browser untuk satu lamaran."
     },
     "openrouter": {
       "q": "Bagaimana cara menyiapkan OpenRouter?",
-      "a": "Saat penyiapan awal Alex atau di Pengaturan, pilih untuk masuk dengan OpenRouter. Anda masuk di halaman OpenRouter, lalu OpenRouter memberi Alex kunci untuk akun Anda. Anda juga dapat menempelkan kunci yang Anda buat di OpenRouter. Alex menyimpannya dalam keadaan terenkripsi di komputer Anda."
+      "a": "OpenRouter adalah layanan online yang memberi Anda banyak model AI dengan satu akun, sebagian di antaranya gratis. Saat penyiapan awal Alex atau di Pengaturan, pilih untuk masuk dengan OpenRouter. Anda masuk di halaman OpenRouter, lalu OpenRouter memberi Alex kunci untuk akun Anda. Anda juga dapat menempelkan kunci yang Anda buat di OpenRouter. Alex menyimpannya dalam keadaan terenkripsi di komputer Anda."
     },
     "local": {
       "q": "Bagaimana cara menggunakan model AI di komputer saya?",
@@ -222,7 +254,7 @@
     },
     "agent": {
       "q": "Apa yang dilakukan agen browser, dan mengapa biayanya lebih mahal?",
-      "a": "Agen browser bersifat opsional. Agen ini membuka formulir lamaran pekerjaan di browser di komputer Anda dan, dengan kode, mengisi setiap kolom yang bisa diisi dari data dan jawaban tersimpan Anda. AI hanya membuat draf jawaban untuk pertanyaan terbuka, yang Anda tinjau. Saat kode tidak dapat memastikannya, AI juga menyebutkan data Anda yang mana yang diminta sebuah kolom, tanpa pernah melihat datanya, dan menentukan langkah berikutnya. Membaca halaman membutuhkan jauh lebih banyak permintaan AI daripada menulis CV, sehingga biayanya lebih mahal dengan model berbayar. Anda dapat menetapkan batas biaya, dan agen selalu berhenti sebelum Kirim."
+      "a": "Agen browser bersifat opsional. Agen ini membuka formulir lamaran pekerjaan di browser di komputer Anda dan, dengan kode biasa alih-alih AI, mengisi setiap kolom yang bisa diisi dari data dan jawaban tersimpan Anda. AI hanya membuat draf jawaban untuk pertanyaan terbuka, yang Anda tinjau. Saat kode tidak dapat memastikannya, AI juga menyebutkan data Anda yang mana yang diminta sebuah kolom, tanpa pernah melihat datanya, dan menentukan langkah berikutnya. Membaca halaman membutuhkan jauh lebih banyak permintaan AI daripada menulis CV, sehingga biayanya lebih mahal dengan model berbayar. Anda dapat menetapkan batas biaya, dan agen selalu berhenti sebelum Kirim."
     },
     "seeData": {
       "q": "Apakah Alex atau Quanhex melihat data saya?",

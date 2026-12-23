@@ -20,6 +20,11 @@ const requirements: { name: Key; note: Key; found: boolean }[] = [
   { name: 'home.example.requirement2', note: 'home.example.found2', found: true },
   { name: 'home.example.requirement3', note: 'home.example.missing3', found: false },
 ];
+const help: [Key, Key][] = [
+  ['home.help.resume.title', 'home.help.resume.text'],
+  ['home.help.forms.title', 'home.help.forms.text'],
+  ['home.help.track.title', 'home.help.track.text'],
+];
 const steps: [Key, Key][] = [
   ['home.steps.one', 'home.steps.oneText'],
   ['home.steps.two', 'home.steps.twoText'],
@@ -86,6 +91,42 @@ const voiceSizes = '(min-width: 60rem) 30rem, 100vw';
     </div>
   </section>
 
+  <section class="wrap band" aria-labelledby="help-title">
+    <h2 id="help-title">{t('home.help.title')}</h2>
+    <ul class="points three">
+      {
+        help.map(([title, text]) => (
+          <li>
+            <h3>{t(title)}</h3>
+            <p>{t(text)}</p>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="note">{t('home.help.note')}</p>
+  </section>
+
+  <section class="wrap band" aria-labelledby="steps-title">
+    <h2 id="steps-title">{t('home.steps.title')}</h2>
+    <ol class="steps">
+      {
+        steps.map(([title, text]) => (
+          <li>
+            <h3>{t(title)}</h3>
+            <p>{t(text)}</p>
+          </li>
+        ))
+      }
+    </ol>
+    <Image
+      src={interview}
+      alt={t('art.interview')}
+      class="scene"
+      widths={[672, 1344]}
+      sizes="(min-width: 48rem) 42rem, 100vw"
+    />
+  </section>
+
   <section class="free" aria-labelledby="free-title">
     <div class="wrap">
       <h2 id="free-title">{t('home.free.title')}</h2>
@@ -111,27 +152,6 @@ const voiceSizes = '(min-width: 60rem) 30rem, 100vw';
         </li>
       </ul>
     </div>
-  </section>
-
-  <section class="wrap band" aria-labelledby="steps-title">
-    <h2 id="steps-title">{t('home.steps.title')}</h2>
-    <ol class="steps">
-      {
-        steps.map(([title, text]) => (
-          <li>
-            <h3>{t(title)}</h3>
-            <p>{t(text)}</p>
-          </li>
-        ))
-      }
-    </ol>
-    <Image
-      src={interview}
-      alt={t('art.interview')}
-      class="scene"
-      widths={[672, 1344]}
-      sizes="(min-width: 48rem) 42rem, 100vw"
-    />
   </section>
 
   <section class="wrap band two voice-band" aria-labelledby="voice-title">

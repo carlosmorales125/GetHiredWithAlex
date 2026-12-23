@@ -11,6 +11,9 @@ export const getStaticPaths = languagePaths;
 const i18n = translator(codeOfSlug(Astro.params.locale));
 const { t, html, code } = i18n;
 const questions = [
+  'what',
+  'findJobs',
+  'start',
   'cost',
   'openrouter',
   'local',

@@ -79,6 +79,9 @@ const example = (platform: Platform) =>
       <li>{t('download.unsigned.linux')}</li>
     </ul>
 
+    <h2>{t('download.next.title')}</h2>
+    <ol set:html={html('download.next.items')} />
+
     <h2>{t('download.requirements.title')}</h2>
     <ul
       set:html={`${html('download.requirements.items')}<li>${html('download.requirements.voice', voiceValues(i18n.number))}</li>`}

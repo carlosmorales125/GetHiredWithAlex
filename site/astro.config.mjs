@@ -38,7 +38,8 @@ export default defineConfig({
         defaultLocale: 'en',
         locales: Object.fromEntries(codes.map((code) => [code.toLowerCase(), code])),
       },
-      filter: (page) => !page.includes('/404'),
+      // Tag pages ask search engines not to list them, so they aren't in the sitemap.
+      filter: (page) => !page.includes('/404') && !page.includes('/blog/tags/'),
     }),
     {
       // Blog posts link to `/download`; readers land on the page in their own language.

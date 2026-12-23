@@ -17,7 +17,8 @@ name: Release
 #            AZURE_SIGNING_ACCOUNT, AZURE_CERTIFICATE_PROFILE (Azure Trusted Signing)
 on:
   push:
-    tags: ['v*']
+    # Not `v*`, which `voice-models-1` matches too.
+    tags: ['v[0-9]*']
 
 permissions:
   contents: read

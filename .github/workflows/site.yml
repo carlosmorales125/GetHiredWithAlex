@@ -3,7 +3,8 @@ name: Site
 # Builds GetHiredWithAlex.com, checks it (texts in 18 languages, links, axe in light, dark and
 # right to left, Lighthouse at least 95) and deploys it to Cloudflare Pages. It runs when a release
 # is published, so the download buttons point at it, and by hand after site or legal changes. Not
-# on every push, to save Actions minutes.
+# on every push, to save Actions minutes. A release deploys the default branch, not its tag, which
+# may be older than the live site; a prerelease (the voice models) deploys nothing.
 #
 # Secrets: CLOUDFLARE_API_TOKEN (Pages: Edit), CLOUDFLARE_ACCOUNT_ID.
 # Variables: SITE_TURNSTILE_SITE_KEY (public by design), SITE_EMAIL_API if not the default.
@@ -21,10 +22,13 @@ concurrency:
 
 jobs:
   deploy:
+    if: github.event_name != 'release' || !github.event.release.prerelease
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          ref: ${{ github.event_name == 'release' && github.event.repository.default_branch || github.ref }}
       - uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v4.4.0
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:

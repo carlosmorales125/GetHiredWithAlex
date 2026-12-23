@@ -1,8 +1,10 @@
 import { join } from 'node:path';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { readReleases, renderNotes } from '../../site/src/lib/releases';
 
 const fixture = join(import.meta.dirname, '../fixtures/site/releases.json');
+
+afterEach(() => vi.unstubAllEnvs());
 
 describe('releases for the site', () => {
   it('lists published releases, newest first, without pre-releases', async () => {
@@ -32,10 +34,32 @@ describe('releases for the site', () => {
   });
 
   it('builds without releases when GitHub has none or can’t be reached', async () => {
+    vi.stubEnv('GITHUB_TOKEN', '');
     const missing = () => Promise.resolve(new Response('Not Found', { status: 404 }));
     expect(await readReleases({ fetch: missing })).toEqual([]);
     const offline = () => Promise.reject(new Error('offline'));
     expect(await readReleases({ fetch: offline })).toEqual([]);
+  });
+
+  it('stops the build that gets deployed when GitHub doesn’t answer', async () => {
+    vi.stubEnv('GITHUB_TOKEN', 'token');
+    const down = () => Promise.resolve(new Response('', { status: 502 }));
+    await expect(readReleases({ fetch: down })).rejects.toThrow('502');
+    // The list answers, but not the checksums.
+    const release = {
+      tag_name: 'v1.0.0',
+      html_url: 'https://github.com/x',
+      published_at: '2026-01-01T00:00:00Z',
+      body: '',
+      draft: false,
+      prerelease: false,
+      assets: [
+        { name: 'SHA256SUMS.txt', size: 1, browser_download_url: 'https://github.com/sums' },
+      ],
+    };
+    const noSums = (url: string) =>
+      url.endsWith('/sums') ? down() : Promise.resolve(Response.json([release]));
+    await expect(readReleases({ fetch: noSums })).rejects.toThrow('/sums');
   });
 
   it('renders release notes as Markdown without HTML or unsafe links', () => {

@@ -89,7 +89,12 @@ export async function readReleases(source: Source = {}): Promise<Release[]> {
     const headers: Record<string, string> = { accept: 'application/vnd.github+json' };
     if (process.env.GITHUB_TOKEN) headers.authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
     const reply = await (source.fetch ?? fetch)(url, { headers }).catch(() => null);
-    return reply?.ok ? reply.text() : null;
+    if (reply?.ok) return reply.text();
+    // With a token it is the build that gets deployed: better no deploy than a Download page
+    // without downloads, or without the checksums people check them with.
+    if (process.env.GITHUB_TOKEN)
+      throw new Error(`GitHub gave no answer for ${url} (${reply?.status ?? 'no connection'})`);
+    return null;
   };
   const text = source.file
     ? await readFile(source.file, 'utf8')

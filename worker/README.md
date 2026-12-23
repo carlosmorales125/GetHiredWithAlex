@@ -62,5 +62,5 @@ When someone asks by email:
 
 ```sh
 npx wrangler d1 execute alex-signups --remote --command \
-  "delete from signups where email = 'their@address'"
+  "delete from signups where email = lower('their@address')"
 ```

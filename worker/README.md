@@ -29,7 +29,7 @@ folder with `npx wrangler`.
 4. Create a Turnstile widget for gethiredwithalex.com in the Cloudflare dashboard. Put its secret
    key in the Worker with `npx wrangler secret put TURNSTILE_SECRET`. The site key is public; it
    goes into the repository variable `SITE_TURNSTILE_SITE_KEY` (`gh variable set
-   SITE_TURNSTILE_SITE_KEY`), which the Site workflow passes to `site/src/config.ts`. Done for
+SITE_TURNSTILE_SITE_KEY`), which the Site workflow passes to `site/src/config.ts`. Done for
    gethiredwithalex.com (widget "GetHiredWithAlex Support", managed mode).
 5. Deploy: `npx wrangler deploy`. The Worker answers at https://api.gethiredwithalex.com.
 

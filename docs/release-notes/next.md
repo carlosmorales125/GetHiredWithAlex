@@ -24,6 +24,7 @@ docs/release-notes/v<version>.md, and start a new next.md.
 
 ### Smaller fixes
 
+- Adding a resume or a letter right after Alex opens now works. Before, it could say your disk was full.
 - Links that didn't fit in a full queue stay in the box, so you can add them later.
 - Number boxes in a cover letter style can be typed in digit by digit, and years can be typed in any digits.
 - A saved answer stays where it is while you edit it.

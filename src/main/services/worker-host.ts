@@ -45,6 +45,8 @@ export type VoiceWorkerEvent = {
 }[keyof typeof voiceEvents];
 
 const SHUTDOWN_TIMEOUT_MS = 2_000;
+/** How long something the user asked for waits for the worker to start. */
+const START_WAIT_MS = 15_000;
 
 /** Starts the harness worker, watches it, and restarts it when it crashes or hangs. */
 export class WorkerHost {
@@ -93,6 +95,33 @@ export class WorkerHost {
     }
     return this.peer.call(method, input, options);
   };
+
+  /**
+   * Like `call`, for something the user just asked for: waits for a worker that is still starting,
+   * as in the moment after the window opens. Rejects with `closed` when it takes too long.
+   */
+  callWhenReady: WorkerCall = async (method, input, options) => {
+    const { state } = this.status;
+    if (state === 'starting' || state === 'restarting') await this.settled();
+    return this.call(method, input, options);
+  };
+
+  /** Resolves once the worker runs, was stopped, or had long enough to start. */
+  private settled(): Promise<void> {
+    return new Promise((resolve) => {
+      const done = () => {
+        clearTimeout(timer);
+        this.listeners.delete(listener);
+        resolve();
+      };
+      const listener = ({ state }: WorkerStatus) => {
+        if (state === 'running' || state === 'stopped') done();
+      };
+      // Not one of the host's own timers, which a crash clears.
+      const timer = setTimeout(done, START_WAIT_MS);
+      this.listeners.add(listener);
+    });
+  }
 
   /** Sends an event to the worker; dropped while it isn't running. */
   emit<K extends keyof typeof hostEvents>(

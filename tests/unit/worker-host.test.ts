@@ -168,6 +168,28 @@ describe('WorkerHost', () => {
     expect(latest().secrets).toHaveLength(1);
   });
 
+  it('lets what the user asks for wait until the worker has started', async () => {
+    latest().exit();
+    const reading = host.callWhenReady('ping', undefined);
+    await vi.advanceTimersByTimeAsync(100);
+    latest().ready();
+    await expect(reading).resolves.toEqual({ pid: 1 });
+  });
+
+  it('does not wait for a worker that is stopped or never starts', async () => {
+    latest().exit();
+    const late = expect(host.callWhenReady('ping', undefined)).rejects.toMatchObject({
+      code: 'closed',
+    });
+    await vi.advanceTimersByTimeAsync(15_000);
+    await late;
+    const stopped = expect(host.callWhenReady('ping', undefined)).rejects.toMatchObject({
+      code: 'closed',
+    });
+    await host.stop();
+    await stopped;
+  });
+
   it('rejects calls that were waiting when the worker crashed', async () => {
     latest().hung = true;
     const call = host.call('ping', undefined);

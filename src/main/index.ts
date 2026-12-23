@@ -340,7 +340,7 @@ async function start(environment: Environment): Promise<void> {
     database,
     folder: environment.documentsFolder,
     runs,
-    read: (file) => worker.call('documents:read', file, { timeoutMs: 60_000 }),
+    read: (file) => worker.callWhenReady('documents:read', file, { timeoutMs: 60_000 }),
     onChange: () => {
       send('resumes:changed', resumes.list());
       queue?.resumesChanged();
@@ -351,7 +351,7 @@ async function start(environment: Environment): Promise<void> {
     folder: environment.documentsFolder,
     runs,
     read: async (file) => {
-      const reply = await worker.call(
+      const reply = await worker.callWhenReady(
         'documents:read',
         { ...file, letter: true },
         { timeoutMs: 60_000 },

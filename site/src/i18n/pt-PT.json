@@ -395,5 +395,17 @@
       }
     },
     "postLink": "Mais sobre falar com Alex no blogue"
+  },
+  "art": {
+    "home": "Alex com um grande sorriso",
+    "interview": "Alex numa entrevista de emprego",
+    "download": "Alex tem uma ideia: acende-se uma lâmpada por cima da cabeça de Alex",
+    "faq": "Alex escreve num portátil",
+    "privacy": "Alex dá uma aula sobre privacidade",
+    "blog": "Alex lê uns documentos",
+    "support": "Alex com o coração cheio de carinho e uma chávena de café quentinho",
+    "voice": "Alex está a ouvir, com um formulário assinalado na mão",
+    "changelog": "Alex, com uma chave inglesa, assinala uma lista de alterações",
+    "accessibility": "Alex ilumina o caminho com uma lanterna para outros três robôs, um sobre rodas e outro com uma bengala branca"
   }
 }

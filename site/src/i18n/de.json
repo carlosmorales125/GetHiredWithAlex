@@ -395,5 +395,17 @@
       }
     },
     "postLink": "Mehr über das Sprechen mit Alex im Blog"
+  },
+  "art": {
+    "home": "Alex, gut gelaunt",
+    "interview": "Alex in einem Vorstellungsgespräch",
+    "download": "Alex hat eine Idee: Über Alex’ Kopf leuchtet eine Glühbirne auf",
+    "faq": "Alex tippt auf einem Laptop",
+    "privacy": "Alex unterrichtet eine Klasse zum Thema Datenschutz",
+    "blog": "Alex sieht Dokumente durch",
+    "support": "Alex, voller Freude, mit einer warmen Tasse Kaffee",
+    "voice": "Alex hört zu und hält ein Formular mit einem Häkchen",
+    "changelog": "Alex hakt mit einem Schraubenschlüssel eine Liste von Änderungen ab",
+    "accessibility": "Alex leuchtet mit einer Laterne drei anderen Robotern den Weg, einem auf Rädern und einem mit einem weißen Stock"
   }
 }

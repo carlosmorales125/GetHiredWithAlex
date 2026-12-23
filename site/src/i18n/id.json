@@ -395,5 +395,17 @@
       }
     },
     "postLink": "Selengkapnya tentang berbicara dengan Alex di blog"
+  },
+  "art": {
+    "home": "Alex yang ceria",
+    "interview": "Alex dalam wawancara kerja",
+    "download": "Alex mendapat ide, bola lampu menyala di atas kepala Alex",
+    "faq": "Alex mengetik di laptop",
+    "privacy": "Alex mengajar satu kelas tentang privasi",
+    "blog": "Alex membaca-baca dokumen",
+    "support": "Alex merasakan cinta sambil memegang secangkir kopi hangat",
+    "voice": "Alex mendengarkan sambil memegang formulir bertanda centang",
+    "changelog": "Alex memegang kunci pas sambil mencentang daftar perubahan",
+    "accessibility": "Alex menerangi jalan dengan lentera untuk tiga robot lain, satu beroda dan satu membawa tongkat putih"
   }
 }

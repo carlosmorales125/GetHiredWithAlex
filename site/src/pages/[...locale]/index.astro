@@ -54,7 +54,7 @@ const voiceSizes = '(min-width: 60rem) 30rem, 100vw';
       <p class="small">{t('home.platforms')}</p>
     </div>
     <div class="hero-art">
-      <Image src={alex} alt="" class="hero-alex" widths={[192, 384]} sizes="12rem" loading="eager" />
+      <Image src={alex} alt={t('art.home')} class="hero-alex" widths={[192, 384]} sizes="12rem" loading="eager" />
       <figure class="sheet" aria-labelledby="example-caption">
       <p class="sheet-job" dir="auto">{t('home.example.job')}</p>
       <ul class="checks">
@@ -127,7 +127,7 @@ const voiceSizes = '(min-width: 60rem) 30rem, 100vw';
     </ol>
     <Image
       src={interview}
-      alt=""
+      alt={t('art.interview')}
       class="scene"
       widths={[672, 1344]}
       sizes="(min-width: 48rem) 42rem, 100vw"

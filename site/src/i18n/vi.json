@@ -395,5 +395,17 @@
       }
     },
     "postLink": "Tìm hiểu thêm về việc nói chuyện với Alex trên blog"
+  },
+  "art": {
+    "home": "Alex vui vẻ",
+    "interview": "Alex trong một buổi phỏng vấn xin việc",
+    "download": "Alex nảy ra một ý tưởng, bóng đèn sáng lên trên đầu Alex",
+    "faq": "Alex gõ phím trên máy tính xách tay",
+    "privacy": "Alex dạy một lớp học về quyền riêng tư",
+    "blog": "Alex xem qua tài liệu",
+    "support": "Alex tràn đầy yêu thương, cầm một tách cà phê ấm",
+    "voice": "Alex đang lắng nghe, tay cầm một biểu mẫu có dấu tích",
+    "changelog": "Alex cầm cờ lê, đánh dấu một danh sách thay đổi",
+    "accessibility": "Alex cầm đèn lồng soi đường cho ba robot khác, một robot đi bằng bánh xe và một robot cầm gậy trắng"
   }
 }

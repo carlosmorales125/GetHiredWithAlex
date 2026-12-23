@@ -395,5 +395,17 @@
       }
     },
     "postLink": "More about talking to Alex on the blog"
+  },
+  "art": {
+    "home": "Alex looking cheerful",
+    "interview": "Alex in a job interview",
+    "download": "Alex having an idea, with a lightbulb lighting up above Alex's head",
+    "faq": "Alex typing on a laptop",
+    "privacy": "Alex teaching a class about privacy",
+    "blog": "Alex looking over documents",
+    "support": "Alex feeling the love, holding a warm cup of coffee",
+    "voice": "Alex listening, holding a form with a checkmark",
+    "changelog": "Alex with a wrench, checking off a list of changes",
+    "accessibility": "Alex lighting the way with a lantern for three other robots, one on wheels and one with a white cane"
   }
 }

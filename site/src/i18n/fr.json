@@ -395,5 +395,17 @@
       }
     },
     "postLink": "Parler à Alex : la suite sur le blog"
+  },
+  "art": {
+    "home": "Alex, tout sourire",
+    "interview": "Alex en entretien d’embauche",
+    "download": "Alex a une idée : une ampoule s’allume au-dessus de sa tête",
+    "faq": "Alex tape sur un ordinateur portable",
+    "privacy": "Alex donne un cours sur la confidentialité à une classe",
+    "blog": "Alex parcourt des documents",
+    "support": "Alex, le cœur plein d’amour, avec une tasse de café bien chaude",
+    "voice": "Alex écoute, un formulaire coché à la main",
+    "changelog": "Alex, une clé à molette à la main, coche une liste de changements",
+    "accessibility": "Alex éclaire le chemin avec une lanterne pour trois autres robots, dont un sur roues et un avec une canne blanche"
   }
 }

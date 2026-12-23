@@ -878,6 +878,17 @@ describe('two applications in one browser', () => {
     expect([acmeBadge(), betaBadge()]).toEqual([undefined, 'BETA-2']);
   });
 
+  it("never takes another job's form for its own, on whatever page the user took it to", async () => {
+    const { start, startBeta, runner, betaRun, closeTab, page, acmeBadge, betaBadge } = two();
+    await start();
+    await startBeta();
+    closeTab(1);
+    // Acme's form, now in front, is on an address Alex never read.
+    page()!.url = 'https://jobs.acme.example/apply/elsewhere';
+    await runner.answer({ runId: betaRun, graph: 'apply', answer: reply('BETA-2') });
+    expect([acmeBadge(), betaBadge()]).toEqual([undefined, 'BETA-2']);
+  });
+
   it('closes the browser only when no other form is open in it', async () => {
     const { start, startBeta, answer, runner, betaRun, log } = two();
     await start();

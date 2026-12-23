@@ -8,7 +8,7 @@ import {
   rmSync,
   writeFileSync,
 } from 'node:fs';
-import { isAbsolute, join, relative } from 'node:path';
+import { join } from 'node:path';
 import { z } from 'zod';
 
 /**
@@ -18,11 +18,6 @@ import { z } from 'zod';
  */
 const REQUEST = '.alex-reset';
 
-/** Whether a relative path stays in its folder. */
-function isInside(path: string): boolean {
-  return path !== '' && !isAbsolute(path) && !path.split(/[/\\]/).includes('..');
-}
-
 const requestSchema = z.strictObject({
   /** `delete` removes everything; `aside` moves data Alex can't read into a folder of its own. */
   mode: z.enum(['delete', 'aside']),
@@ -30,8 +25,8 @@ const requestSchema = z.strictObject({
   documents: z.boolean(),
   /** After a reset that couldn't delete everything: only these entries of the data folder. */
   only: z.array(z.string().regex(/^[^/\\]+$/)).optional(),
-  /** The same for the documents folder: only these files and folders in it, by relative path. */
-  onlyDocuments: z.array(z.string().refine(isInside)).optional(),
+  /** The same for the documents folder: only what was in it at this time. */
+  documentsBefore: z.number().optional(),
 });
 export type ResetRequest = z.infer<typeof requestSchema>;
 
@@ -48,19 +43,32 @@ export function requestReset(userData: string, request: ResetRequest): void {
 const stamp = (time: number) =>
   new Date(time).toISOString().slice(0, 19).replace('T', ' ').replaceAll(':', '-');
 
-const isFolder = (path: string) =>
-  lstatSync(path, { throwIfNoEntry: false })?.isDirectory() ?? false;
-
-/** Everything in a folder by relative path, what is inside a folder before the folder itself. */
-function entriesOf(folder: string): string[] {
+/**
+ * Deletes what was in a folder before `before`, and the folders that leaves empty. Anything made or
+ * changed since stays: the user made it after asking. False when something older is still there, or
+ * when a folder can't be looked into, so nobody can tell.
+ */
+function removeOlder(folder: string, before: number): boolean {
+  let done = true;
   try {
-    return readdirSync(folder, { recursive: true, withFileTypes: true })
-      .map((entry) => relative(folder, join(entry.parentPath, entry.name)))
-      .sort((a, b) => b.length - a.length);
-  } catch {
-    // It can't be looked into: nothing in it is tried again, rather than everything.
-    return [];
+    for (const entry of readdirSync(folder, { withFileTypes: true })) {
+      const path = join(folder, entry.name);
+      if (entry.isDirectory()) {
+        if (!removeOlder(path, before)) done = false;
+        continue;
+      }
+      try {
+        const { mtimeMs, birthtimeMs } = lstatSync(path);
+        if (Math.max(mtimeMs, birthtimeMs) <= before) rmSync(path, { force: true, maxRetries: 3 });
+      } catch {
+        done = false;
+      }
+    }
+    if (readdirSync(folder).length === 0) rmdirSync(folder);
+  } catch (error) {
+    return (error as NodeJS.ErrnoException).code === 'ENOENT' && done;
   }
+  return done;
 }
 
 /**
@@ -106,28 +114,12 @@ export function applyReset(options: {
     }
   };
   const left = names.filter((name) => !ELECTRON_LOCKS.has(name) && !remove(join(userData, name)));
-  // A folder left before goes only once it is empty: the user may have new files in it.
-  const removeEmpty = (path: string) => {
-    try {
-      rmdirSync(path);
-      return true;
-    } catch (error) {
-      const { code } = error as NodeJS.ErrnoException;
-      return code === 'ENOENT' || code === 'ENOTEMPTY' || code === 'EEXIST';
-    }
-  };
-  let documentsLeft: string[] | null = null;
-  if (request.documents && request.onlyDocuments) {
-    const held = request.onlyDocuments.filter((name) => {
-      const path = join(documents, name);
-      return !(isFolder(path) ? removeEmpty(path) : remove(path));
-    });
-    if (held.length > 0) documentsLeft = held;
-    else removeEmpty(documents);
-  } else if (request.documents && !remove(documents)) {
-    documentsLeft = entriesOf(documents);
-  }
-  if (left.length === 0 && documentsLeft === null) {
+  const documentsLeft =
+    request.documents &&
+    !(request.documentsBefore === undefined
+      ? remove(documents)
+      : removeOlder(documents, request.documentsBefore));
+  if (left.length === 0 && !documentsLeft) {
     rmSync(file, { force: true });
     return 'delete';
   }
@@ -136,9 +128,9 @@ export function applyReset(options: {
     file,
     JSON.stringify({
       mode: 'delete',
-      documents: documentsLeft !== null,
+      documents: documentsLeft,
       only: left,
-      ...(documentsLeft ? { onlyDocuments: documentsLeft } : {}),
+      ...(documentsLeft ? { documentsBefore: request.documentsBefore ?? now() } : {}),
     } satisfies ResetRequest),
   );
   return 'incomplete';

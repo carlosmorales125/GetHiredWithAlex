@@ -754,8 +754,9 @@ export function buildApply({
         // tab in front: open it again, or go back to its tab.
         if (!holdsTab(open, session, run)) return { next: 'reopen', plan: [] };
         const page = await readPage(open, config.signal, pageUrl ?? url!);
-        // The user closed this run's tab, and the browser shows another job's.
-        if (!tabRead(open, run, page.url)) return { next: 'reopen', plan: [] };
+        // The user closed this run's tab, and the page read may be another job's: not kept.
+        if (!(await inFront(open, run, config.signal))) return { next: 'reopen', plan: [] };
+        tabRead(open, run, page.url);
         if (!isAllowedAddress(page.url, url!))
           return { page, takeoverReason: 'domain' as const, next: 'takeover' };
         return {
@@ -796,6 +797,7 @@ export function buildApply({
         // A new browser since the page was read knows none of its elements, and another job's tab
         // isn't this form: nothing to scroll.
         if (!to || !state.page || !holdsTab(open, state.session, runOf(config))) return done(false);
+        if (!(await inFront(open, runOf(config), signal))) return done(false);
         const { page } = state;
         // The Submit control, found by the submit blocker's own words: brought into view, never
         // clicked, focused or pressed. With none found, the bottom of the page, where it usually is.

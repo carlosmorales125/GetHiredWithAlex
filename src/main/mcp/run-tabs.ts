@@ -31,41 +31,43 @@ export function holdsTab(browser: AgentBrowser, session: string | null, run: str
 }
 
 /**
- * Notes the page read in the run's tab. False when it is another run's page: this run's tab was
- * closed, and Playwright MCP went on to the one beside it.
- */
-export function tabRead(
-  browser: AgentBrowser,
-  run: string,
-  url: string,
-  /** Whether the page was read, so its address is the run's from now on. */
-  keep = true,
-): boolean {
-  const tabs = tabsOf(browser);
-  const others = [...tabs.runs].filter(([other]) => other !== run).map(([, address]) => address);
-  if (tabs.runs.get(run) !== url && others.includes(url)) {
-    tabs.current = null;
-    tabs.runs.delete(run);
-    return false;
-  }
-  if (keep) tabs.runs.set(run, url);
-  return true;
-}
-
-/**
- * Whether the tab in front is still this run's, right before Alex acts on it: when the user closes
- * a tab, Playwright MCP goes on to the one beside it, which may hold another job's form. Asked
- * only while there is another form.
+ * Whether the tab in front is still this run's. When the user closes a tab, Playwright MCP goes on
+ * to the one beside it, which may hold another job's form, on whatever page the user took it to.
+ * So the tab is this run's only when it shows the address the run was last at, or when every other
+ * run's page is in some other tab. Anything else is refused: the run then opens its page in a new
+ * tab. Asked only while there is another form.
  */
 export async function inFront(
   browser: AgentBrowser,
   run: string,
   signal: AbortSignal,
 ): Promise<boolean> {
-  if (tabsOf(browser).runs.size < 2) return true;
-  const listed = await browser.call(tabCall('list'), signal);
-  const front = [...listed.matchAll(TAB)].find(([line]) => /^- \d+: \(current\)/.test(line));
-  return front !== undefined && tabRead(browser, run, front[2]!, false);
+  const tabs = tabsOf(browser);
+  const others = [...tabs.runs].filter(([other]) => other !== run).map(([, address]) => address);
+  if (others.length === 0) return true;
+  const listed = [...(await browser.call(tabCall('list'), signal)).matchAll(TAB)];
+  const front = listed.find(([line]) => /^- \d+: \(current\)/.test(line));
+  if (front) {
+    const url = front[2]!;
+    const behind = listed.filter((tab) => tab !== front).map(([, , address]) => address);
+    const elsewhere = others.every((address) => {
+      const at = behind.indexOf(address);
+      if (at >= 0) behind.splice(at, 1);
+      return at >= 0;
+    });
+    if (elsewhere || (tabs.runs.get(run) === url && !others.includes(url))) {
+      tabs.runs.set(run, url);
+      return true;
+    }
+  }
+  tabs.current = null;
+  tabs.runs.delete(run);
+  return false;
+}
+
+/** Notes the address read in the run's own tab. */
+export function tabRead(browser: AgentBrowser, run: string, url: string): void {
+  tabsOf(browser).runs.set(run, url);
 }
 
 /** `- 1: (current) [Title](https://…)`, as Playwright MCP lists its tabs. */
@@ -82,9 +84,11 @@ export async function takeTab(
   signal: AbortSignal,
 ): Promise<'kept' | 'open'> {
   const tabs = tabsOf(browser);
-  const url = tabs.runs.get(run);
   const others = [...tabs.runs].filter(([other]) => other !== run);
-  if (tabs.current === run || others.length === 0) return 'open';
+  if (others.length === 0) return 'open';
+  // Its page is opened again in its own tab, never over another run's form.
+  if (tabs.current === run && (await inFront(browser, run, signal))) return 'open';
+  const url = tabs.runs.get(run);
   if (url !== undefined && !others.some(([, address]) => address === url)) {
     const listed = await browser.call(tabCall('list'), signal);
     const same = [...listed.matchAll(TAB)].filter(([, , address]) => address === url);

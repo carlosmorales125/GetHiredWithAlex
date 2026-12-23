@@ -9,7 +9,7 @@ import {
 } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { afterEach, beforeEach, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { applyReset, requestReset } from '../../src/main/services/data-reset';
 
 let folder: string;
@@ -124,20 +124,42 @@ it.skipIf(process.platform === 'win32')(
   },
 );
 
-it.skipIf(process.platform === 'win32')(
-  'keeps documents made after a delete that could not remove everything',
-  () => {
-    chmodSync(join(documents, 'Acme_Nurse_1'), 0o500);
-    requestReset(userData, { mode: 'delete', documents: true });
-    expect(applyReset({ userData, documents, now: () => 0 })).toBe('incomplete');
+/** So files made before and after a reset never share a millisecond with it. */
+const pause = () => new Promise((done) => setTimeout(done, 20));
 
-    chmodSync(join(documents, 'Acme_Nurse_1'), 0o755);
-    writeFileSync(join(documents, 'Acme_Nurse_1', 'new.pdf'), 'new');
+describe.skipIf(process.platform === 'win32')('documents that could not all be deleted', () => {
+  const acme = () => join(documents, 'Acme_Nurse_1');
+  afterEach(() => {
+    if (existsSync(acme())) chmodSync(acme(), 0o755);
+  });
+
+  // 0o500: nothing in it can be deleted. 0o000: nobody can even tell what is in it.
+  it.each([0o500, 0o000])('go on the next start, and new ones stay (mode %i)', async (mode) => {
+    await pause();
+    chmodSync(acme(), mode);
+    requestReset(userData, { mode: 'delete', documents: true });
+    expect(applyReset({ userData, documents })).toBe('incomplete');
+    // Still held: never said to be deleted.
+    expect(applyReset({ userData, documents })).toBe('incomplete');
+
+    await pause();
+    chmodSync(acme(), 0o755);
+    writeFileSync(join(acme(), 'new.pdf'), 'new');
     mkdirSync(join(documents, 'Beta_Nurse_2'));
     writeFileSync(join(documents, 'Beta_Nurse_2', 'resume.pdf'), 'new');
-    expect(applyReset({ userData, documents, now: () => 0 })).toBe('delete');
-    expect(existsSync(join(documents, 'Acme_Nurse_1', 'resume.pdf'))).toBe(false);
-    expect(existsSync(join(documents, 'Acme_Nurse_1', 'new.pdf'))).toBe(true);
+    expect(applyReset({ userData, documents })).toBe('delete');
+    expect(existsSync(join(acme(), 'resume.pdf'))).toBe(false);
+    expect(existsSync(join(acme(), 'new.pdf'))).toBe(true);
     expect(existsSync(join(documents, 'Beta_Nurse_2', 'resume.pdf'))).toBe(true);
-  },
-);
+  });
+
+  it('take their folder with them when nothing new is there', async () => {
+    await pause();
+    chmodSync(acme(), 0o000);
+    requestReset(userData, { mode: 'delete', documents: true });
+    expect(applyReset({ userData, documents })).toBe('incomplete');
+    chmodSync(acme(), 0o755);
+    expect(applyReset({ userData, documents })).toBe('delete');
+    expect(existsSync(documents)).toBe(false);
+  });
+});

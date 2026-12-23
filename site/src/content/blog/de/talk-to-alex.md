@@ -1,7 +1,7 @@
 ---
 title: 'Mit Alex sprechen: per Stimme bearbeiten und bewerben'
 description: Bearbeiten Sie Lebenslauf und Anschreiben und füllen Sie Bewerbungen aus, indem Sie mit Alex sprechen. Kostenlos, privat und aus, bis Sie es einschalten.
-date: 2026-12-22
+date: 2026-12-23
 author: Quanhex
 tags:
   - Datenschutz
@@ -10,7 +10,7 @@ translationKey: talk-to-alex
 translatedFrom:
   language: en
   hash: 527a17232f055470
-draft: true
+draft: false
 ---
 
 Sich zu bewerben heißt, viele kleine Änderungen zu machen. Die Zusammenfassung kürzen. Dieses Ergebnis weiter nach oben schieben. Nachsehen, was ein Formular noch wissen will. Jede Änderung ist einfach, aber zusammen kosten sie Stunden mit Klicken, Scrollen und Tippen. Und wenn Ihnen das Tippen schwerfällt oder Sie laut besser denken können, ist das Klicken der schwierigste Teil.

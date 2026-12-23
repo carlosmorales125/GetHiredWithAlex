@@ -1,7 +1,7 @@
 ---
 title: 'Fale com Alex: edite e candidate-se por voz'
 description: Edite o seu currículo e a sua carta de apresentação e preencha candidaturas a falar com Alex. Gratuito, privado e desligado até o ligar.
-date: 2026-12-22
+date: 2026-12-23
 author: Quanhex
 tags:
   - privacidade
@@ -10,7 +10,7 @@ translationKey: talk-to-alex
 translatedFrom:
   language: en
   hash: 527a17232f055470
-draft: true
+draft: false
 ---
 
 Procurar emprego implica muitas pequenas alterações. Encurtar o resumo. Subir aquele resultado. Ver o que um formulário ainda pede. Cada alteração é fácil, mas juntas somam horas de cliques, deslocamentos e escrita. E se escrever ao teclado lhe custa, ou se pensa melhor em voz alta, os cliques são a parte mais difícil.

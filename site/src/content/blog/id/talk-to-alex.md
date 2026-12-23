@@ -1,7 +1,7 @@
 ---
 title: 'Bicara dengan Alex: edit dan melamar dengan suara'
 description: Edit CV dan surat lamaran serta isi lamaran kerja dengan berbicara kepada Alex. Gratis, privat, dan mati sampai Anda menyalakannya.
-date: 2026-12-22
+date: 2026-12-23
 author: Quanhex
 tags:
   - privasi
@@ -10,7 +10,7 @@ translationKey: talk-to-alex
 translatedFrom:
   language: en
   hash: 527a17232f055470
-draft: true
+draft: false
 ---
 
 Melamar kerja berarti membuat banyak perubahan kecil. Mempersingkat ringkasan. Menaikkan pencapaian itu. Memeriksa apa lagi yang diminta formulir. Setiap perubahan mudah, tetapi jika digabung, semuanya menghabiskan berjam-jam untuk mengklik, menggulir, dan mengetik. Dan jika mengetik sulit bagi Anda, atau Anda lebih mudah berpikir sambil berbicara, mengklik adalah bagian yang paling berat.

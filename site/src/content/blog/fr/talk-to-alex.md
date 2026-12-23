@@ -1,7 +1,7 @@
 ---
 title: 'Parlez à Alex : modifiez et postulez à la voix'
 description: Modifiez votre CV et votre lettre de motivation et remplissez vos candidatures en parlant à Alex. Gratuit, privé et éteint par défaut.
-date: 2026-12-22
+date: 2026-12-23
 author: Quanhex
 tags:
   - confidentialité
@@ -10,7 +10,7 @@ translationKey: talk-to-alex
 translatedFrom:
   language: en
   hash: 527a17232f055470
-draft: true
+draft: false
 ---
 
 Chercher un emploi, c’est faire beaucoup de petites modifications. Raccourcir le résumé. Remonter ce résultat. Vérifier ce qu’un formulaire demande encore. Chaque modification est simple, mais ensemble elles prennent des heures de clics, de défilement et de saisie. Et si taper au clavier vous est difficile, ou si vous réfléchissez mieux à voix haute, ce sont les clics le plus dur.

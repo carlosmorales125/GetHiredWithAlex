@@ -1,7 +1,7 @@
 ---
 title: 'Nói chuyện với Alex: sửa hồ sơ và ứng tuyển bằng giọng nói'
 description: Sửa CV, thư xin việc và điền đơn ứng tuyển bằng cách nói chuyện với Alex. Miễn phí, riêng tư và luôn tắt cho đến khi bạn bật.
-date: 2026-12-22
+date: 2026-12-23
 author: Quanhex
 tags:
   - quyền riêng tư
@@ -10,7 +10,7 @@ translationKey: talk-to-alex
 translatedFrom:
   language: en
   hash: 527a17232f055470
-draft: true
+draft: false
 ---
 
 Đi xin việc nghĩa là phải sửa rất nhiều chỗ nhỏ. Rút gọn phần tóm tắt. Đưa thành tích kia lên cao hơn. Xem biểu mẫu còn cần gì. Mỗi chỗ sửa đều dễ, nhưng cộng lại thì mất hàng giờ nhấp chuột, cuộn trang và gõ phím. Và nếu bạn gõ phím khó khăn, hoặc nghĩ thành tiếng dễ hơn, thì nhấp chuột là phần khó nhất.

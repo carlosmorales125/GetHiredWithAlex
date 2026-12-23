@@ -1,7 +1,7 @@
 ---
 title: 和 Alex 对话：用语音修改简历、填写申请
 description: 和 Alex 说话，就能编辑简历和求职信、填写求职申请。免费，默认保护隐私，在你开启之前一直关闭。
-date: 2026-12-22
+date: 2026-12-23
 author: Quanhex
 tags:
   - 隐私
@@ -10,7 +10,7 @@ translationKey: talk-to-alex
 translatedFrom:
   language: en
   hash: 527a17232f055470
-draft: true
+draft: false
 ---
 
 找工作意味着要做很多小修改。把摘要缩短。把那项成果往上挪。看看表单还要填什么。每处修改都很简单，但加在一起就是几个小时的点击、滚动和打字。如果你打字不方便，或者边说边想更顺，点击就是最难的部分。

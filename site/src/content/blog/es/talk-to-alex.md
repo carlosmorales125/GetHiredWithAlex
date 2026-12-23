@@ -1,7 +1,7 @@
 ---
 title: 'Habla con Alex: edita y solicita empleo con la voz'
 description: Edita tu currículum y tu carta de presentación y rellena solicitudes hablando con Alex. Gratis, privado y apagado hasta que lo actives.
-date: 2026-12-22
+date: 2026-12-23
 author: Quanhex
 tags:
   - privacidad
@@ -10,7 +10,7 @@ translationKey: talk-to-alex
 translatedFrom:
   language: en
   hash: 527a17232f055470
-draft: true
+draft: false
 ---
 
 Buscar empleo significa hacer muchos cambios pequeños. Acortar el resumen. Subir ese logro. Comprobar qué le falta todavía a un formulario. Cada cambio es fácil, pero juntos suman horas de clics, desplazamientos y tecleo. Y si te cuesta escribir, o piensas mejor en voz alta, los clics son lo más difícil.

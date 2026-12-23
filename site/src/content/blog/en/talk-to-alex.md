@@ -1,12 +1,12 @@
 ---
 title: 'Talk to Alex: edit and apply by voice'
 description: 'Voice mode lets you edit your resume and cover letter and fill in applications by talking to Alex. Free, private by default and off until you turn it on.'
-date: 2026-12-22
+date: 2026-12-23
 author: 'Quanhex'
 tags: ['privacy', 'resumes']
 translationKey: 'talk-to-alex'
 translatedFrom: null
-draft: true
+draft: false
 ---
 
 Applying for jobs means a lot of small changes. Make the summary shorter. Move that result higher. Check what a form still wants. Each change is easy, but together they take hours of clicking, scrolling and typing. And if typing is hard for you, or you think better out loud, the clicking is the hardest part.

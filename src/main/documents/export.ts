@@ -1,7 +1,7 @@
 import type { LetterLayout } from '@shared/letters';
 import { randomUUID } from 'node:crypto';
 import { mkdir, rename, rm, writeFile } from 'node:fs/promises';
-import { basename, dirname, join } from 'node:path';
+import { basename, dirname, extname, join } from 'node:path';
 import type { Letter, TailoredResume } from '@shared/application';
 import type { ResumeSpot } from '@shared/countries/resume';
 import { LANGUAGES } from '@shared/languages';
@@ -62,13 +62,14 @@ export interface ExportOptions {
 /**
  * Writes a file whole or not at all: first under a hidden name in the same folder, then renamed
  * over the old one, so whoever reads the file (a form's upload) gets the old file or the new one,
- * never half of either.
+ * never half of either. The hidden name keeps only the extension: built on the file's own name, it
+ * could pass the 255 bytes a name may have on Linux and Windows when the file's name fits.
  */
 export async function writeWhole(
   path: string,
   write: (temporary: string) => Promise<void>,
 ): Promise<void> {
-  const temporary = join(dirname(path), `.alex-${randomUUID()}-${basename(path)}`);
+  const temporary = join(dirname(path), `.alex-${randomUUID()}${extname(path)}`);
   try {
     await write(temporary);
     await rename(temporary, path);

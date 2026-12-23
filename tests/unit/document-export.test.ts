@@ -1,11 +1,11 @@
 import { mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import { writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
-import { dirname, join } from 'node:path';
+import { basename, dirname, extname, join } from 'node:path';
 import JSZip from 'jszip';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { LANGUAGE_CODES } from '@shared/languages';
-import { exportDocuments } from '../../src/main/documents/export';
+import { exportDocuments, writeWhole } from '../../src/main/documents/export';
 import { documentWords } from '../../src/main/i18n';
 import type { DocumentWords } from '../../src/main/templates/blocks';
 import { nurseResume } from '../fixtures/jobs/postings';
@@ -69,6 +69,28 @@ const options = () => ({
     pages.push({ html, path });
     await writeFile(path, 'PDF');
   },
+});
+
+describe('writeWhole', () => {
+  // Linux and Windows allow 255 bytes (or characters) a name: a temporary name built on a long
+  // file name (80 Japanese characters are 240 bytes) would go over, though the file itself fits.
+  it('writes under a short temporary name that keeps only the extension', async () => {
+    const dir = mkdtempSync(join(tmpdir(), 'alex write '));
+    try {
+      const path = join(dir, `${'やまだはなこ'.repeat(13)}.pdf`);
+      let temporary = '';
+      await writeWhole(path, async (at) => {
+        temporary = at;
+        await writeFile(at, 'x');
+      });
+      expect(dirname(temporary)).toBe(dir);
+      expect(extname(temporary)).toBe('.pdf');
+      expect(Buffer.byteLength(basename(temporary))).toBeLessThanOrEqual(64);
+      expect(readdirSync(dir)).toEqual([basename(path)]);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
 });
 
 describe('exportDocuments', () => {

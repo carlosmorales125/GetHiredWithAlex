@@ -1,10 +1,14 @@
 import { ESLint } from 'eslint';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import tseslint from 'typescript-eslint';
 import { describe, expect, it } from 'vitest';
 
 const root = join(__dirname, '..', '..');
-const eslint = new ESLint({ cwd: root });
+// The rule reads only the syntax tree, so the snippets are linted without type information. With
+// it, typescript-eslint's program read a file that exists from disk the first time it was linted
+// on Linux, not the snippet given for it, and found no cast there.
+const eslint = new ESLint({ cwd: root, overrideConfig: [tseslint.configs.disableTypeChecked] });
 
 /** Rules reported for `code` as if it lived in `file`, the repo's own config applied. */
 async function flagged(code: string, file: string): Promise<string[]> {

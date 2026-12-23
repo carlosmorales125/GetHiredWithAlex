@@ -13,8 +13,7 @@ SITE_ORIGIN = "https://gethiredwithalex.com"
 [[d1_databases]]
 binding = "DB"
 database_name = "alex-signups"
-# TODO(Carlos): the id `wrangler d1 create alex-signups` prints.
-database_id = "00000000-0000-0000-0000-000000000000"
+database_id = "e07e1616-4083-4244-90f0-f872d772430b"
 migrations_dir = "migrations"
 
 # At most 10 requests a minute from one IP address. Cloudflare keeps the counter, not D1.

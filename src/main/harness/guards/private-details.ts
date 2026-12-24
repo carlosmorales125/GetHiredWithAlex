@@ -390,10 +390,6 @@ function removeForbiddenLines(text: string): string {
     .split('\n')
     .flatMap((line, at) => {
       const written = line.split(SEPARATOR);
-      if (andean[at]) {
-        waiting = Math.max(0, waiting - written.length);
-        return [];
-      }
       // A label Alex never sends on, later on a segment: only the text before it stays. A
       // segment whose own label is never sent on goes whole.
       const segments = written.map((segment) => {
@@ -413,6 +409,8 @@ function removeForbiddenLines(text: string): string {
           if (value === '') waiting += 1;
           return [];
         }
+        // An ID beside its own name is no other label's value.
+        if (andean[at] && andeanLines(segment).includes(true)) return [];
         if (waiting > 0 && segment) {
           waiting -= 1;
           return [];
@@ -439,6 +437,8 @@ function removeForbiddenLines(text: string): string {
           ? []
           : [segment];
       });
+      // Only now: the line's labels and values had to be read, for the lines after it.
+      if (andean[at]) return [];
       if (kept.length === segments.length && !changed) return [line];
       return kept.some(Boolean) ? [kept.join(' | ')] : [];
     })
@@ -2094,15 +2094,21 @@ const NAMED_LUSOPHONE_ID = new RegExp(
  * digits (`andeanLines`). Names that are also ordinary words need capitals, or dots ("c.c.").
  * "Cédula profesional" isn't one: Mexico's licence to practise.
  */
-const ANDEAN_CAPS = ['CC', 'CE', 'PPT', 'PTP', 'PEP', 'NUIP', 'CCI'].map(CAPS_NAME).join('|');
+const ANDEAN_CAPS = ['CC', 'CE', 'PPT', 'PTP', 'PEP', 'NUIP'].map(CAPS_NAME).join('|');
 const ANDEAN_SHORT_NAME = new RegExp(
   `${NOT_AFTER_LETTER}(?:${ANDEAN_CAPS}|[Cc]\\.\\s?[CcEe]\\.)(?![\\p{L}\\p{N}])`,
   'gu',
 );
 const ANDEAN_LONG_NAME = new RegExp(
-  `${NOT_AFTER_LETTER}(?:d\\.?\\s?n\\.?\\s?i\\.?|n\\.?i\\.?t\\.?|r\\.?u\\.?[tc]\\.?|cuspp|pasaporte|c[ée]dula(?! profesional)(?: de (?:ciudadan[íi]a|extranjer[íi]a))?|tarjeta de identidad|documento (?:nacional )?de (?:identidad|identificaci[óo]n)|(?:n[úu]mero|n\\.?\\s?[º°o]\\.?|nro\\.?) (?:de )?(?:documento|identificaci[óo]n(?: tributaria)?|cuenta)|c[óo]digo de afiliado|carn[ée]t? de extranjer[íi]a|permiso (?:por|de) protecci[óo]n temporal|permiso (?:especial|temporal) de permanencia|libreta militar|brevete|licencia de conduc(?:ci[óo]n|ir)|registro [úu]nico (?:tributario|de contribuyentes)|cuenta (?:bancaria|interbancaria|corriente|sueldo|de ahorros|de n[óo]mina)|c[óo]digo de cuenta interbancario)(?![\\p{L}\\p{N}])`,
+  `${NOT_AFTER_LETTER}(?:d\\.?\\s?n\\.?\\s?i\\.?|n\\.?i\\.?t\\.?|r\\.?u\\.?[tc]\\.?|cuspp|pasaporte|c[ée]dula(?! profesional)(?: de (?:ciudadan[íi]a|extranjer[íi]a))?|tarjeta de identidad|documento (?:nacional )?de (?:identidad|identificaci[óo]n)|(?:n[úu]mero|n\\.?\\s?[º°o]\\.?|nro\\.?) (?:de )?(?:documento|identificaci[óo]n(?: tributaria)?)|c[óo]digo de afiliado|carn[ée]t? de extranjer[íi]a|permiso (?:por|de) protecci[óo]n temporal|permiso (?:especial|temporal) de permanencia|libreta militar|brevete|licencia de conduc(?:ci[óo]n|ir)|registro [úu]nico (?:tributario|de contribuyentes))(?![\\p{L}\\p{N}])`,
   'iu',
 );
+/** A bank account by its full name, or "cuenta" alone, also a customer's: only with nine digits. */
+const ANDEAN_ACCOUNT = new RegExp(
+  `${NOT_AFTER_LETTER}(?:c\\.?c\\.?i\\.?|(?:n[úu]mero|n\\.?\\s?[º°o]\\.?|nro\\.?) (?:de )?cuenta|cuenta (?:bancaria|interbancaria|corriente|sueldo|de ahorros|de n[óo]mina)|c[óo]digo de cuenta interbancario)(?![\\p{L}\\p{N}])`,
+  'iu',
+);
+const ANDEAN_CUENTA = /(?<!\p{L})cuenta(?!\p{L})/iu;
 /** The tarjeta de identidad, also information technology: only with a number shaped so. */
 const ANDEAN_TI = new RegExp(`${NOT_AFTER_LETTER}${CAPS_NAME('TI')}(?![\\p{L}\\p{N}])`, 'u');
 /** Ten digits from 1, or the older eleven: a birth date (YYMMDD) and five more. */
@@ -2129,26 +2135,47 @@ const ANDEAN_NUMBER =
   /\d(?:(?: ?[./-] ?| )?\d)*|(?<![\p{L}\p{N}])[A-Z\d]+(?:-[A-Z\d]+)*(?![\p{L}\p{N}])/giu;
 const PHONE_BEFORE =
   /(?<![\p{L}\p{N}])(?:cel(?:ular)?|m[óo]vil|tel(?:[ée]fono)?|tlf|whatsapp|phone|mobile)[\s:.#]*(?:\(\d{1,4}\) ?)?$/iu;
-const MONEY_BEFORE = /(?:[$€£]|S\/\.?|(?<!\p{L})(?:COP|PEN|USD|EUR)) ?$/u;
-const MONEY_AFTER =
-  /^ ?(?:[%€$£]|(?:COP|PEN|USD|EUR|BRL|MXN|CLP|ARS|pesos|soles|d[óo]lares|dollars|euros|reais)(?!\p{L}))/u;
+const CURRENCY =
+  '(?:[$€£]|S\\/\\.?|(?<!\\p{L})(?:COP|PEN|USD|EUR|BRL|MXN|CLP|ARS|pesos|soles|d[óo]lares|dollars|euros|reais)(?!\\p{L}))';
+/** A sign or currency before or after an amount, not one between two numbers. */
+const MONEY_BEFORE = new RegExp(`(?<!\\d ?)${CURRENCY} ?$`, 'u');
+const MONEY_AFTER = new RegExp(`^ ?(?:%|${CURRENCY}(?! ?\\d))`, 'u');
+/** Grouped thousands, or nine digits at most. */
+const AMOUNT = /^(?:\d{1,9}|\d{1,3}(?:[. ]\d{3})+)$/;
+/** What may stand between an ID's name and its number, but for a currency: signs and "n.º". */
+const ONLY_SIGNS = /^(?:n\.?\s?[º°o](?!\p{L})|nro(?!\p{L})|[^\p{L}\p{N}])*$/iu;
+
+/** Whether an ID's name stands right before or right after a number ("CC $1012345678"). */
+function besideAndeanName(before: string, after: string): boolean {
+  const left = before.slice(-60).replace(MONEY_BEFORE, '');
+  const right = after.slice(0, 60).replace(MONEY_AFTER, '');
+  return [ANDEAN_LONG_NAME, ANDEAN_SHORT_NAME, ANDEAN_TI].some((name) => {
+    const every = new RegExp(name.source, name.ignoreCase ? 'giu' : 'gu');
+    return (
+      [...left.matchAll(every)].some(({ 0: text, index }) =>
+        ONLY_SIGNS.test(left.slice(index + text.length)),
+      ) || [...right.matchAll(every)].some(({ index }) => ONLY_SIGNS.test(right.slice(0, index)))
+    );
+  });
+}
 
 /**
- * The numbers of six digits or more in a line that may be an ID. Each is let off only by itself:
- * a date or years, a phone written as one, and money or a percentage.
+ * The numbers of six digits or more in a line that may be an ID. Each is let off only by itself: a
+ * date or years, and a phone written as one. Money is only marked, since it may be a bank account.
  */
-const andeanNumbers = (line: string): string[] =>
+const andeanNumbers = (line: string): AndeanNumber[] =>
   [...line.matchAll(ANDEAN_NUMBER)].flatMap(({ 0: text, index }) => {
     const digits = digitsOf(text).length;
     const before = line.slice(0, index);
+    const after = line.slice(index + text.length);
     const phone =
       (/\+$/.test(before) && /^5[71]/.test(text) && digits <= 12) ||
       (PHONE_BEFORE.test(before) && digits <= 10);
-    const money =
-      /^(?:\d+|\d{1,3}(?:[. ]\d{3})+)$/.test(text) &&
-      (MONEY_BEFORE.test(before) || MONEY_AFTER.test(line.slice(index + text.length)));
-    return digits < 6 || onlyDates(text) || phone || money ? [] : [text];
+    if (digits < 6 || onlyDates(text) || phone) return [];
+    const signed = MONEY_BEFORE.test(before) || MONEY_AFTER.test(after);
+    return [{ text, money: signed && AMOUNT.test(text) && !besideAndeanName(before, after) }];
   });
+type AndeanNumber = { text: string; money: boolean };
 
 /** How many lines below its name a number is looked for. */
 const ANDEAN_LINES = 3;
@@ -2157,30 +2184,37 @@ const ANDEAN_LINES = 3;
  * Which lines of a text hold a Colombian or Peruvian ID number, for answers and imported resumes
  * alike: a name and a number that fits it on one line, whatever is between them, or the number in
  * the next few lines, if none was taken for that name before. A name in a table's row heads a
- * column, so it goes on to the rows after. An ordinary line lost now and then is accepted.
+ * column, so it goes on, and each row with a number renews it. An ordinary line lost now and then is accepted.
  */
 function andeanLines(text: string): boolean[] {
-  let waiting: { fits: (number: string) => boolean; lines: number; table: boolean }[] = [];
+  let waiting: { fits: (number: AndeanNumber) => boolean; lines: number; table: boolean }[] = [];
   return text.split('\n').map((written) => {
-    const line = plainValue(written);
+    const cells = written.trim().split(SEPARATOR);
+    const line = plainValue(cells.join(' | '));
     if (!/[\p{L}\p{N}]/u.test(line)) return false;
-    const table = SEPARATOR.test(written.trim());
+    const table = cells.length > 1;
     const numbers = andeanNumbers(line);
     const names = [
-      ...(ANDEAN_LONG_NAME.test(line) ? [() => true] : []),
+      ...(ANDEAN_LONG_NAME.test(line) ? [({ money }: AndeanNumber) => !money] : []),
+      ...(ANDEAN_ACCOUNT.test(line) ? [() => true] : []),
+      ...(ANDEAN_CUENTA.test(line)
+        ? [({ text: number }: AndeanNumber) => digitsOf(number).length >= 9]
+        : []),
       // Ceará is "CE" too: its postcode ("Fortaleza - CE, 60115-170") is no cédula de extranjería.
       ...[...line.matchAll(ANDEAN_SHORT_NAME)].map(
         ([name]) =>
-          (number: string) =>
-            name !== 'CE' || !/^\d{5}-\d{3}$/.test(number),
+          ({ text: number, money }: AndeanNumber) =>
+            !money && (name !== 'CE' || !/^\d{5}-\d{3}$/.test(number)),
       ),
-      ...(ANDEAN_TI.test(line) ? [holdsTi] : []),
+      ...(ANDEAN_TI.test(line)
+        ? [({ text: number, money }: AndeanNumber) => !money && holdsTi(number)]
+        : []),
     ].map((fits) => ({ fits, lines: ANDEAN_LINES + 1, table }));
     const all = [...waiting, ...names];
     const taken = new Set(all.filter(({ fits }) => numbers.some(fits)));
     waiting = all
       .filter((name) => name.table || !taken.has(name))
-      .map((name) => ({ ...name, lines: name.lines - 1 }))
+      .map((name) => ({ ...name, lines: taken.has(name) ? ANDEAN_LINES : name.lines - 1 }))
       .filter(({ lines }) => lines > 0);
     return taken.size > 0 || holdsNit(line) || holdsRuc(line);
   });

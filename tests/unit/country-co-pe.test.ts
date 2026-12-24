@@ -558,6 +558,49 @@ describe('ID numbers', () => {
     }
   });
 
+  it("keep a dropped line's other labels waiting for their values (security review 4)", () => {
+    for (const text of [
+      'CC: 1012345678 | Fecha de nacimiento:\n4 de mayo\nIngeniera',
+      'Fecha de nacimiento: | CC 1012345678\n4 de mayo\nIngeniera',
+      'CC 1012345678\tReligión:\nCatólica\nIngeniera',
+    ])
+      expect(removeForbidden(text), text).toBe('Ingeniera');
+    // A label whose value was on the dropped line waits no more.
+    expect(removeForbidden('Religión: | DNI:\nCatólica | 45678912\nIngeniera')).toBe('Ingeniera');
+  });
+
+  it('are never let off as money beside a name, nor by the sign of another number (security review 4)', () => {
+    for (const line of [
+      'CC $1012345678',
+      'CC $ 1.012.345.678',
+      'DNI: S/ 45678912',
+      'DNI n.º $45678912',
+      '45678912 $ (DNI)',
+      'Cuenta $ 12345678901',
+      'Cuenta de ahorros: $ 123.456.789',
+      'Cuenta corriente con saldo $ 123.456.789',
+      'CCI de sueldo S/ 123456789',
+      'Cédula vigente 1012345678 $ 2.000.000',
+      'DNI vigente 45678912 $ 2.000.000',
+      'DNI vigente, 2.000.000 $ 45678912',
+      'DNI vigente 45678912 COP 2.000.000',
+      'DNI vigente\t45678912\t$ 2.000.000',
+      'DNI vigente\t$\t45678912',
+      'Cédula vigente, $ 1012345678',
+    ]) {
+      expect(never(line), line).toBe(true);
+      expect(removeForbidden(line), line).toBe('');
+    }
+  });
+
+  it('are dropped in every row of a long table (security review 4)', () => {
+    for (const joiner of [' | ', '\t']) {
+      const rows = Array.from({ length: 12 }, (_, at) => `Ana${joiner}10123456${10 + at}`);
+      const table = [`Nombre${joiner}Cédula`, ...rows].join('\n');
+      expect(removeForbidden(table)).not.toContain('10123456');
+    }
+  });
+
   it('let off a phone, a date, years, money or a percentage beside a name, each by itself', () => {
     for (const line of [
       'DNI en trámite, celular 987654321',

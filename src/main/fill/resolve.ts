@@ -21,7 +21,9 @@ import {
   asksInitial,
   asksLatinName,
   asksNumberToo,
+  asksOneSurname,
   asksRegisteredAddress,
+  asksSpanishPart,
   asksWholeAddress,
   fieldKey,
   holds,
@@ -120,6 +122,13 @@ export interface PageParts {
    * is the family name. A page without the field reads it as false.
    */
   firstName?: boolean;
+  /**
+   * The second surname in a field of its own ("Segundo apellido"): "Apellido" beside it is the
+   * first one only. A page without the field reads it as false.
+   */
+  secondSurname?: boolean;
+  /** Whether a bare "Número" may be an ID document's: beside "Tipo de documento", or no street. */
+  documentNumber?: boolean;
 }
 
 /**
@@ -267,6 +276,13 @@ const ADDRESS_PART_FIELDS: ReadonlySet<FieldKey> = new Set([
   'country',
 ]);
 
+/** The given names together: the first and the middle name. */
+const givenNames = (person: PersonalData<'person'> | undefined) =>
+  [person?.firstName, person?.middleName]
+    .map((name) => name?.trim())
+    .filter(Boolean)
+    .join(' ');
+
 /** A name in Latin letters only: "Wang Xiaoming", "Anne-Marie O'Neil". */
 const LATIN_NAME = /^[\p{Script=Latin}\p{M} .'’-]+$/u;
 
@@ -307,7 +323,15 @@ function lookUp(
     asksLatinName(label) && name && !LATIN_NAME.test(name) ? '' : name;
   switch (key) {
     case 'firstName':
-      return text(nameIn(person?.data.firstName), person);
+      // "Nombres" and "Nombre(s)" ask for every given name.
+      return text(
+        nameIn(
+          language === 'es' && /(?:^|\s)(?:nombres|nombre s)(?:\s|$)/u.test(label)
+            ? givenNames(person?.data)
+            : person?.data.firstName,
+        ),
+        person,
+      );
     case 'lastName':
       return text(nameIn(person?.data.lastName), person);
     case 'middleName': {
@@ -343,7 +367,8 @@ function lookUp(
       return text(
         nameIn(
           orderedName(
-            first,
+            // "Nombre y apellidos", "Apellidos y nombres": the middle name is one of the given ones.
+            parts && language === 'es' ? givenNames(person?.data) : first,
             last,
             parts ? parts.indexOf('family') < parts.indexOf('given') : namesFamilyFirst(),
             language,
@@ -462,6 +487,8 @@ function lookUp(
     case 'salary': {
       // Your details hold the pay the person wants, never what they earn now.
       if (asksPayNow(label, language)) return null;
+      // "Salario mensual" from a yearly amount would be twelve times off: asked.
+      if (availability && !payPeriodFits(label, language, availability.data)) return null;
       const amount = availability?.data.salaryAmount ?? availability?.data.hourlyRate;
       return amount === null || amount === undefined ? null : text(String(amount), availability);
     }
@@ -484,7 +511,26 @@ function lookUp(
  */
 const NOW_OR_BEFORE: Record<FormLanguage, readonly string[]> = {
   en: ['current', 'present', 'existing', 'last drawn', 'drawn', 'previous', 'last'],
-  es: ['actual', 'anterior', 'último'],
+  es: [
+    'actual',
+    'actuales',
+    'actualmente',
+    'anterior',
+    'anteriores',
+    'último',
+    'ultimo',
+    'última',
+    'ultima',
+    'últimos',
+    'ultimos',
+    'percibido',
+    'percibida',
+    'devengado',
+    'devengada',
+    'previo',
+    'historial',
+    'ganas',
+  ],
   fr: ['actuel', 'actuelle', 'précédent', 'dernier'],
   de: [
     'aktuell',
@@ -556,6 +602,22 @@ const nowOrBefore = Object.fromEntries(
 /** Whether a pay field asks for the pay the person earns now, in the form's language or English. */
 export function asksPayNow(label: string, language: FormLanguage): boolean {
   return [...nowOrBefore[language], ...nowOrBefore.en].some((word) => holds(label, word));
+}
+
+/** Spanish words for the period of a pay field: monthly, as most of Latin America pays, or yearly. */
+const MONTHLY = ['mensual', 'mensuales', 'al mes', 'por mes'];
+const YEARLY = ['anual', 'anuales', 'al año', 'por año'];
+
+/** Whether the pay in Your details is for the period a Spanish pay field names, if it names one. */
+function payPeriodFits(
+  label: string,
+  language: FormLanguage,
+  { salaryAmount, salaryPeriod }: PersonalData<'availability'>,
+): boolean {
+  if (language !== 'es') return true;
+  const asks = (words: readonly string[]) => words.some((word) => holds(label, word));
+  const period = salaryAmount === null ? 'hour' : salaryPeriod;
+  return !(asks(MONTHLY) && period !== 'month') && !(asks(YEARLY) && period !== 'year');
 }
 
 /** How demographic options are worded, in the order to check them: declining first. */
@@ -810,10 +872,48 @@ function bareNameKey(
   return (bare === 'name' && formIn('de')) || (bare === 'naam' && formIn('nl')) ? 'lastName' : key;
 }
 
+/**
+ * The key of a label for the parts Spanish forms split, or null when it must be asked:
+ * - One surname of two ("Primer apellido", "Apellido materno", or "Apellido" beside "Segundo
+ *   apellido"). Your details keep the family name whole and Alex never guesses where to split it: a
+ *   family name of one word is the first surname, anything longer is asked, and the second always is.
+ * - A bare "Número" that may be an ID document's (`documentNumber`), or is no text field.
+ */
+function splitKey(
+  key: FieldKey | null,
+  field: FormField,
+  { items, page }: Pick<Profile, 'items' | 'page'>,
+): FieldKey | null {
+  const label = normalizeLabel(field.label);
+  if (key === 'lastName' || key === 'fullName') {
+    const one =
+      asksOneSurname(field.label) ??
+      (page?.secondSurname && key === 'lastName' && /^apellidos?$/u.test(label) ? 'first' : null);
+    if (one === null) return key;
+    const last = ofKind(items, 'person')[0]?.data.lastName.trim() ?? '';
+    return key === 'lastName' && one === 'first' && /^\p{L}+$/u.test(last) ? key : null;
+  }
+  if (key === 'streetNumber' && /^(?:n[úu]mero|n o|no|nro|n[úu]m)$/u.test(label))
+    return page?.documentNumber || field.type === 'checkbox' || field.type === 'radio' ? null : key;
+  return key;
+}
+
 /** What a model said a field asks for, and whose detail it is. */
 export interface Placement {
   key: FieldKey | null;
   whose: 'self' | 'other' | 'unsure';
+}
+
+/** Whether the job country's forms are in Spanish and never in Portuguese (Chile, not Equatorial Guinea). */
+function onlySpanishForms(jobCountry: CountryCode | null): boolean {
+  const pack =
+    jobCountry !== null && Object.hasOwn(COUNTRY_PACKS, jobCountry)
+      ? COUNTRY_PACKS[jobCountry]
+      : null;
+  return (
+    pack?.formLanguages.includes('es') === true &&
+    !pack.formLanguages.some((language) => language.startsWith('pt'))
+  );
 }
 
 /**
@@ -823,13 +923,18 @@ export interface Placement {
  * Name"), an academic title ("Titel"), and anything Alex never keeps or leaves to the person (an ID number, a birth date, a
  * sensitive question) never reach a model, whatever it would say.
  */
-export function mayPlace(label: string, language: FormLanguage): boolean {
+export function mayPlace(
+  label: string,
+  language: FormLanguage,
+  jobCountry: CountryCode | null = null,
+): boolean {
   return (
     fieldKey(label, language) === null &&
     !namesOtherParty(normalizeLabel(label)) &&
     !namesThing(label) &&
     !asksAcademicTitle(label) &&
-    !asksPortugueseDivision(label) &&
+    !asksPortugueseDivision(label, language === 'es' || onlySpanishForms(jobCountry)) &&
+    !asksSpanishPart(label) &&
     !isNeverKept(label, label) &&
     !namesForbidden(label) &&
     !isSensitiveLabel(label)
@@ -841,10 +946,11 @@ function placedKey(
   label: string,
   language: FormLanguage,
   placed: Placement | undefined,
+  jobCountry: CountryCode | null,
 ): FieldKey | null {
   if (!placed || placed.whose !== 'self' || !placed.key) return null;
   if (!MODEL_KEYS.includes(placed.key)) return null;
-  return mayPlace(label, language) ? placed.key : null;
+  return mayPlace(label, language, jobCountry) ? placed.key : null;
 }
 
 /**
@@ -871,7 +977,12 @@ export function resolveField(field: FormField, profile: Profile, placed?: Placem
   const key = bareNameKey(
     municipalityKey(
       districtKey(
-        registeredKey(labelKey(field.label, language), field.label, language, profile),
+        registeredKey(
+          splitKey(labelKey(field.label, language), field, profile),
+          field.label,
+          language,
+          profile,
+        ),
         field.label,
         profile.jobCountry,
         language,
@@ -925,7 +1036,7 @@ export function resolveField(field: FormField, profile: Profile, placed?: Placem
     if (isSensitiveLabel(field.label)) return { kind: 'yourself', reason: 'sensitive' };
     return { kind: 'draft', question: field.label };
   }
-  const model = placedKey(field.label, language, placed);
+  const model = placedKey(field.label, language, placed, profile.jobCountry);
   if (model) {
     const found = lookUp(model, items, label, profile.now ?? new Date(), language, profile);
     if (!found) return { kind: 'ask', key: model, reason: 'missing' };

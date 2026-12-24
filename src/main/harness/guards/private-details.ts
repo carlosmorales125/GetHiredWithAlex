@@ -2718,11 +2718,12 @@ export function isNeverKept(
   if (holdsIban(value)) return true;
   // An amount of pay, in a field for pay: round amounts pass a check digit now and then
   // ("130000000" the NIF's, "25000000-30000000" an Aadhaar's or a card's).
-  if (/\d/.test(value) && asksPay(question)) {
-    if (isPayAmount(value)) return false;
+  const pay = isPayAmount(value);
+  const cents = /^\D*(\d[\d.,' ]*[.,]\d{2})\D*$/u.exec(value);
+  if ((pay || cents) && asksPay(question)) {
+    if (pay) return false;
     // An ID number written as an amount with cents ("529982247,25"): its digits are read whole too.
-    const amount = /^\D*(\d[\d.,' ]*[.,]\d{2})\D*$/u.exec(value);
-    if (amount && isNeverKept('', digitsOf(amount[1]!), options)) return true;
+    if (isNeverKept('', digitsOf(cents![1]!), options)) return true;
   }
   if (
     ID_NUMBERS.some(

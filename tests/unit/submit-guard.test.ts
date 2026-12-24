@@ -27,7 +27,8 @@ const cases: Record<FormLanguage, { submit: string[]; apply: string; goOn: strin
   },
   es: {
     submit: ['Enviar', 'Enviar solicitud', 'Guardar y enviar', 'Finalizar'],
-    apply: 'Postularme',
+    // Not "Postularme", which is a send word (`spanish-labels.test.ts`).
+    apply: 'Postular',
     goOn: ['Siguiente', 'Continuar', 'Guardar y continuar', 'Adjuntar', 'Atrás'],
   },
   ar: {

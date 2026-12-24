@@ -190,42 +190,200 @@ const en: Labels = {
   veteran: ['veteran', 'protected veteran'],
 };
 
-const es: Labels = {
-  firstName: ['nombre', 'nombres', 'primer nombre'],
+/**
+ * Spanish labels with those forms write without accents too ("Codigo postal", "TELEFONO"). The ñ
+ * stays: it is a letter of its own, not an accent.
+ */
+const withoutAcute = (text: string) =>
+  text
+    .normalize('NFD')
+    .replace(/[\u0301\u0308]/g, '')
+    .normalize('NFC');
+const plainToo = (labels: Labels): Labels =>
+  Object.fromEntries(
+    Object.entries(labels).map(([key, list]) => [
+      key,
+      [...new Set([...list, ...list.map(withoutAcute)])],
+    ]),
+  ) as unknown as Labels;
+
+/**
+ * Spanish, as forms in Spain and Latin America word it. Not here on purpose, because each means
+ * different things, so it is asked or read by the job's country (`resolve.ts`): "Departamento" (a
+ * region, an apartment or a team), "Municipio", "Comuna", and "Piso" or "Puerta" alone, since Your
+ * details keep the floor and door together (`SPANISH_ASKED`).
+ */
+const es: Labels = plainToo({
+  firstName: ['nombre', 'nombres', 'primer nombre', 'nombre de pila'],
   lastName: ['apellido', 'apellidos'],
   middleName: ['segundo nombre'],
   fullName: ['nombre completo'],
   preferredName: ['nombre preferido'],
-  email: ['correo electrónico', 'correo', 'email', 'e-mail'],
-  phone: ['teléfono', 'número de teléfono', 'celular', 'móvil'],
-  street: ['dirección', 'calle', 'domicilio'],
+  email: [
+    'correo electrónico',
+    'correo',
+    'email',
+    'e-mail',
+    'dirección de correo',
+    'dirección de email',
+    'dirección de e-mail',
+  ],
+  phone: [
+    'teléfono',
+    'número de teléfono',
+    'celular',
+    'móvil',
+    'número de celular',
+    'número celular',
+    'número de móvil',
+    'número móvil',
+    'teléfono celular',
+    'teléfono móvil',
+    'teléfono de contacto',
+  ],
+  street: [
+    'dirección',
+    'calle',
+    'domicilio',
+    'nombre de la calle',
+    'nombre de la vía',
+    'calle y número',
+    'calle y altura',
+  ],
+  // Mexico's "Número exterior" is the house number, Chile's "Numeración" too. "Altura" alone may be
+  // the person's height, so only "Altura de la calle" counts (Argentina).
+  streetNumber: [
+    'número exterior',
+    'núm exterior',
+    'num exterior',
+    'no exterior',
+    'nro exterior',
+    'número de calle',
+    'número de la calle',
+    'altura de la calle',
+    'número de casa',
+    'numeración',
+  ],
+  // The floor and door together, or the number inside a building.
+  unit: [
+    'piso y puerta',
+    'piso/puerta',
+    'piso / puerta',
+    'piso puerta',
+    'piso y departamento',
+    'piso/departamento',
+    'piso / departamento',
+    'piso departamento',
+    'piso/depto',
+    'piso / depto',
+    'piso depto',
+    'piso/dpto',
+    'piso / dpto',
+    'piso dpto',
+    'número interior',
+    'núm interior',
+    'num interior',
+    'no interior',
+    'nro interior',
+    'apartamento',
+    'número de apartamento',
+    'número de departamento',
+    'complemento de dirección',
+    'complemento de la dirección',
+  ],
   city: ['ciudad', 'localidad'],
-  area: ['barrio', 'colonia', 'urbanización', 'distrito'],
-  region: ['estado', 'provincia', 'región'],
+  area: ['barrio', 'colonia', 'urbanización', 'distrito', 'fraccionamiento'],
+  region: ['estado', 'provincia', 'región', 'entidad federativa'],
   postalCode: ['código postal'],
   country: ['país'],
   linkedin: ['linkedin', 'perfil de linkedin'],
   github: ['github'],
-  website: ['sitio web', 'página web', 'portafolio'],
+  website: ['sitio web', 'página web', 'portafolio', 'portfolio', 'web personal'],
   currentCompany: ['empresa actual', 'empleador actual'],
   currentTitle: ['cargo actual', 'puesto actual'],
   yearsExperience: ['años de experiencia'],
   school: ['universidad', 'escuela', 'institución educativa', 'centro de estudios'],
   degree: ['título', 'titulación', 'grado académico'],
   fieldOfStudy: ['carrera', 'especialidad', 'área de estudio', 'campo de estudio'],
-  authorized: ['autorizado para trabajar', 'autorización de trabajo', 'permiso de trabajo'],
-  sponsorship: ['patrocinio', 'patrocinio de visa'],
-  atLeast18: ['18 años', 'mayor de edad'],
-  relocate: ['reubicarse', 'reubicación', 'mudarse', 'traslado'],
-  startDate: ['fecha de inicio', 'fecha de incorporación', 'disponibilidad para empezar'],
-  noticePeriod: ['periodo de preaviso', 'preaviso'],
-  salary: ['salario', 'sueldo', 'pretensión salarial', 'expectativa salarial', 'remuneración'],
-  heardAbout: ['cómo se enteró', 'cómo te enteraste', 'cómo supiste'],
+  authorized: [
+    'autorizado para trabajar',
+    'autorizada para trabajar',
+    'autorizado/a para trabajar',
+    'autorización de trabajo',
+    'autorización para trabajar',
+    'permiso de trabajo',
+    'permiso para trabajar',
+    'derecho a trabajar',
+  ],
+  sponsorship: ['patrocinio', 'patrocinio de visa', 'patrocinio de visado'],
+  atLeast18: ['18 años', 'mayor de edad', 'mayor de 18'],
+  // Not "traslado" alone: "medio de traslado" and "tiempo de traslado" ask about the commute.
+  relocate: [
+    'reubicarse',
+    'reubicarte',
+    'reubicación',
+    'mudarse',
+    'mudarte',
+    'trasladarse',
+    'trasladarte',
+    'disponibilidad de traslado',
+    'cambio de residencia',
+    'cambiar de residencia',
+  ],
+  startDate: [
+    'fecha de inicio',
+    'fecha de incorporación',
+    'disponibilidad para empezar',
+    'disponibilidad de incorporación',
+    'disponibilidad para incorporarte',
+    'fecha de disponibilidad',
+    'cuándo puedes empezar',
+    'cuándo podrías empezar',
+    'cuándo puedes incorporarte',
+    'cuándo podrías incorporarte',
+  ],
+  noticePeriod: ['periodo de preaviso', 'período de preaviso', 'preaviso'],
+  // Chile's "renta" is the pay; alone it may be the income tax, so only with its other words.
+  salary: [
+    'salario',
+    'sueldo',
+    'pretensión salarial',
+    'pretensiones salariales',
+    'expectativa salarial',
+    'expectativas salariales',
+    'aspiración salarial',
+    'aspiraciones salariales',
+    'pretensión económica',
+    'pretensiones económicas',
+    'expectativa económica',
+    'expectativas económicas',
+    'pretensión de renta',
+    'pretensiones de renta',
+    'expectativa de renta',
+    'expectativas de renta',
+    'renta esperada',
+    'renta líquida esperada',
+    'renta pretendida',
+    'renta deseada',
+    'renta líquida',
+    'renta actual',
+    'última renta',
+    'remuneración',
+    'cuánto te gustaría ganar',
+    'cuánto ganas',
+  ],
+  heardAbout: [
+    'cómo se enteró',
+    'cómo te enteraste',
+    'cómo supiste',
+    'cómo nos conociste',
+    'cómo nos has conocido',
+  ],
   gender: ['género', 'sexo'],
   ethnicity: ['raza', 'etnia', 'origen étnico'],
   disability: ['discapacidad'],
   veteran: ['veterano'],
-};
+});
 
 const fr: Labels = {
   firstName: ['prénom'],
@@ -1256,6 +1414,17 @@ const normalized = Object.fromEntries(
  * something else; Indonesian forms ask for the name as just "Nama".
  */
 const WHOLE_LABELS: Partial<Record<FormLanguage, Partial<Record<FieldKey, readonly string[]>>>> = {
+  // "Número" alone beside "Calle" is the house number, but beside "Tipo de documento" it is the
+  // document's (`bareNumberKey` in `resolve.ts`). "Población" is the town on Spain's forms.
+  es: {
+    streetNumber: ['número', 'numero', 'nº', 'n.º', 'n°', 'nro', 'núm', 'num'],
+    unit: ['interior'],
+    city: ['población', 'poblacion'],
+    postalCode: ['cp', 'c.p.'],
+    email: ['mail'],
+    // Whole only: "Acepto que me contacten por WhatsApp" asks for consent.
+    phone: ['whatsapp', 'número de whatsapp', 'numero de whatsapp'],
+  },
   'pt-BR': { streetNumber: ['número', 'numero'] },
   // "Nº" or "N.º" alone beside "Morada" is the door number; "no" is also a word ("in the").
   'pt-PT': { streetNumber: ['nº', 'n.º', 'n°', 'número', 'numero'] },
@@ -1347,7 +1516,8 @@ function withoutMarker(text: string, marker: RegExp, language: FormLanguage) {
  */
 const NUMBER_WORDS: Partial<Record<FormLanguage, readonly string[]>> = {
   en: ['number', 'house number'],
-  es: ['número', 'numero'],
+  // "Calle y altura" (Argentina), "Calle y Nro." and "Calle y N.º" ("n o") too.
+  es: ['número', 'numero', 'altura', 'nro', 'núm', 'num', 'nº', 'n.º'],
   // "N°" reads as "n" once its sign is gone.
   fr: ['numéro', 'numero', 'no', 'n'],
   de: ['hausnummer', 'nummer', 'nr'],
@@ -1416,6 +1586,7 @@ export function namesHouseNumber(label: string, language: FormLanguage = 'en'): 
 const ADDRESS_WORDS = [
   'address',
   'dirección',
+  'direccion',
   'domicilio',
   'adresse',
   'adres',
@@ -1458,6 +1629,19 @@ const REGISTERED_WORDS: Partial<Record<FormLanguage, readonly string[]>> = {
     'registration address',
     'place of registration',
     'propiska',
+  ],
+  // The ID card or residence roll by name, and the tax or legal address, which may be another one.
+  es: [
+    'dni',
+    'ine',
+    'cédula',
+    'cedula',
+    'documento de identidad',
+    'padrón',
+    'padron',
+    'empadronamiento',
+    'fiscal',
+    'legal',
   ],
   id: ['ktp', 'e-ktp', 'kartu identitas', 'identitas', 'kartu tanda penduduk'],
   vi: ['thường trú', 'căn cước', 'cccd', 'cmnd', 'hộ khẩu'],
@@ -1517,7 +1701,8 @@ export function asksRegisteredAddress(
 }
 
 /** Words that ask for a number: "NID Number", "CNIC No.", "NID #", নম্বর, نمبر. */
-const ID_NUMBER = /(?<![\p{L}\p{N}])(?:number|no|nr|num)(?![\p{L}\p{N}])|#|নম্বর|নং|نمبر|نمبرز/u;
+const ID_NUMBER =
+  /(?<![\p{L}\p{N}])(?:number|no|nr|num|n o|nro|n[úu]mero)(?![\p{L}\p{N}])|#|নম্বর|নং|نمبر|نمبرز/u;
 
 /**
  * Whether a label asks for the address on an ID card ("Address as per NID", "এনআইডি অনুযায়ী
@@ -1733,9 +1918,18 @@ const PORTUGUESE_DIVISION_WORDS = [
   'suco',
 ].map(normalizeLabel);
 
-/** Whether a field asks for a division Your details doesn't keep ("Concelho", "Freguesia", "Suco"). */
-export function asksPortugueseDivision(label: string): boolean {
+/**
+ * Whether a field asks for a division Your details doesn't keep ("Concelho", "Freguesia", "Suco").
+ * Spanish spells two of the words the same: "Municipio" and Chile's "Comuna" on a Spanish form
+ * (`spanish`) aren't Portugal's or Angola's, so a model may place them. "Município" with its accent
+ * is always Portuguese.
+ */
+export function asksPortugueseDivision(label: string, spanish = false): boolean {
   const text = normalizeLabel(label);
+  if (spanish && !holds(text, 'município'))
+    return PORTUGUESE_DIVISION_WORDS.some(
+      (word) => word !== 'municipio' && word !== 'comuna' && holds(text, word),
+    );
   return PORTUGUESE_DIVISION_WORDS.some((word) => holds(text, word));
 }
 
@@ -2091,10 +2285,20 @@ const OTHER_PARTY_WORDS: readonly string[] = [
   'compañía',
   'organización',
   'institución',
+  'compania',
+  'organizacion',
+  'institucion',
   'referencia',
   'emergencia',
   'jefe',
   'gerente',
+  'conyuge',
+  'apoderado',
+  'apoderada',
+  'beneficiario',
+  'beneficiaria',
+  'reclutador',
+  'reclutadora',
   // French
   'entreprise',
   'société',
@@ -2542,7 +2746,95 @@ export const MODEL_KEYS = [...OWN_KEYS].filter(
 
 /** Whether a label asks for a thing's name, such as "Building Name": never the person's. */
 export function namesThing(label: string): boolean {
-  return THING_NAME.test(normalizeLabel(label));
+  const text = normalizeLabel(label);
+  return THING_NAME.test(text) || SPANISH_THING_NAME.test(text);
+}
+
+/** A Spanish word pattern, whole words, with or without accents. */
+const spanishWords = (words: string) => new RegExp(`(?<![${WORD}])(?:${words})(?![${WORD}])`, 'u');
+
+/**
+ * Spanish labels that hold a word of a field Alex fills but ask for something else, which is asked:
+ * the maiden or second surname, a landline or second phone, the phone's country code, the kind of
+ * street, the cross streets, the state of one's studies, a permit's number or date.
+ */
+const SPANISH_ANOTHER: Partial<Record<FieldKey, RegExp>> = {
+  lastName: spanishWords('de solter[ao]|de casad[ao]'),
+  phone: spanishWords(
+    'fijo|alternativo|alterno|secundario|adicional|otro|segundo|recados|mensajes|trabajo|laboral|oficina|casa|particular|tipo de',
+  ),
+  country: spanishWords('c[óo]digo (?:de|del) pa[íi]s|prefijo|tipo de'),
+  street: spanishWords('tipo de|entre'),
+  region: spanishWords(
+    'estado (?:actual )?(?:de|del|de la|de los|de las|de tus?|de sus?) (?!residencia|rep[úu]blica|la rep[úu]blica|m[ée]xico|domicilio|origen)[^ ]+|estado actual',
+  ),
+  unit: spanishWords('calle|domicilio'),
+  degree: spanishWords('puesto|cargo|vacante|tesis'),
+  authorized: spanishWords(
+    'necesitas?|necesitar[áa]s?|necesitar[íi]as?|requieres?|requerir[áa]s?|tipo de|n[úu]mero|fecha|vencimiento|vigencia|caducidad',
+  ),
+};
+/** A mobile named too: "Teléfono fijo o celular" takes the person's phone. */
+const SPANISH_MOBILE = spanishWords('celular|m[óo]vil|principal');
+
+/** Whether a Spanish label holding a field's word asks for something else (`SPANISH_ANOTHER`). */
+function asksAnother(key: FieldKey, text: string, language: FormLanguage): boolean {
+  if (language !== 'es' || !SPANISH_ANOTHER[key]?.test(text)) return false;
+  return !(key === 'phone' && SPANISH_MOBILE.test(text) && !/segundo|otro|tipo de/u.test(text));
+}
+
+/**
+ * One of the person's two surnames asked apart: "Primer apellido", "Apellido paterno" (the first),
+ * "Segundo apellido", "Apellido materno" (the second), in Spanish and English. Null for a label
+ * with neither, or with both ("Apellidos (paterno y materno)"), which asks for all of them.
+ */
+export function asksOneSurname(label: string): 'first' | 'second' | null {
+  const text = normalizeLabel(label);
+  if (!/apellido|surname|last name|family name/u.test(text)) return null;
+  const first = FIRST_SURNAME.test(text);
+  const second = SECOND_SURNAME.test(text);
+  return first === second ? null : first ? 'first' : 'second';
+}
+const FIRST_SURNAME = spanishWords(
+  'primer|primero|1er|1ero|1|1o|paterno|first surname|first last name|first family name|paternal',
+);
+const SECOND_SURNAME = spanishWords(
+  'segundo|2do|2|2o|materno|second surname|second last name|second family name|maternal',
+);
+
+/** Spanish address and phone parts Your details don't keep apart, or that may mean several things. */
+const SPANISH_ASKED: ReadonlySet<string> = new Set(
+  [
+    'piso',
+    'puerta',
+    'escalera',
+    'bloque',
+    'portal',
+    'torre',
+    'manzana',
+    'lote',
+    'departamento',
+    'depto',
+    'dpto',
+    'altura',
+    'tipo de vía',
+    'tipo de via',
+    'comunidad autónoma',
+    'comunidad autonoma',
+    'entre calles',
+    'código de área',
+    'codigo de area',
+    'prefijo',
+    'lada',
+  ].map(normalizeLabel),
+);
+
+/**
+ * Whether a whole label is a Spanish part that must be asked: "Piso" and "Puerta" apart, when Your
+ * details keep "3.º B" as one, or "Departamento", a region or an apartment. A model never places it.
+ */
+export function asksSpanishPart(label: string): boolean {
+  return SPANISH_ASKED.has(normalizeLabel(label));
 }
 
 /**
@@ -2554,8 +2846,10 @@ export function namesThing(label: string): boolean {
  */
 export function labelKey(label: string, language: FormLanguage = 'en'): FieldKey | null {
   const key = nameKeyOrOther(label, language);
+  const text = normalizeLabel(label);
+  if (key && asksAnother(key, text, language)) return null;
   // "Company name", "Reference email", "Spouse's phone": never the person's own.
-  return key && OWN_KEYS.has(key) && namesOtherParty(normalizeLabel(label)) ? null : key;
+  return key && OWN_KEYS.has(key) && namesOtherParty(text) ? null : key;
 }
 
 /**
@@ -2607,12 +2901,25 @@ const THING_NAME = new RegExp(
   'u',
 );
 
+/**
+ * "Nombre de usuario", "Nombre del puesto", "Nombre de la universidad": the name of something else,
+ * unless it is the applicant's ("Nombre del candidato") or the given name ("Nombre de pila").
+ */
+const SPANISH_THING_NAME = new RegExp(
+  `(?<![${WORD}])nombres?(?: s)? (?:del|de) (?!pila|(?:la |los |las )?(?:candidat|postulante|solicitante|aspirante|interesad))[^ ]`,
+  'u',
+);
+
 function nameKeyOrOther(label: string, language: FormLanguage): FieldKey | null {
   const text = normalizeLabel(label);
   if (!text) return null;
   const key = nameKeyOrOtherOf(text, language);
   // "Building Name", "Name of the estate": a thing's name, never the person's.
-  return key && NAME_KEYS.has(key) && THING_NAME.test(text) ? null : key;
+  if (key && NAME_KEYS.has(key) && THING_NAME.test(text)) return null;
+  // Someone else's name stays a name for the guards ("Nombre de la empresa"), as in `fieldKey`.
+  return key && NAME_KEYS.has(key) && SPANISH_THING_NAME.test(text) && !namesOtherParty(text)
+    ? null
+    : key;
 }
 
 function nameKeyOrOtherOf(text: string, language: FormLanguage): FieldKey | null {
@@ -2634,6 +2941,8 @@ function nameKeyOrOtherOf(text: string, language: FormLanguage): FieldKey | null
     if (namesWholeName(text)) return 'fullName';
     const parts = namePartsOf(text, language);
     if (parts.length >= 2 && parts.includes('middle')) return 'fullName';
+    // "Nombre y apellidos", "Apellidos y nombres", "First and last name": never one part alone.
+    if (parts.includes('given') && parts.includes('family')) return 'fullName';
   }
   return addressPart(key, text, language);
 }

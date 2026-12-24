@@ -21,6 +21,8 @@ const FRENCH_FORM_QUESTIONS: CountryPack['sensitiveQuestions'] = [
     labels: { fr: ['État civil', 'Situation familiale', "Nombre d'enfants"] },
     exact: { fr: ['Enfants'] },
   },
+  { id: 'social-name', labels: { fr: ['Nom social'], 'pt-PT': ['Nome social'] } },
+  { id: 'social-class', labels: { fr: ['Classe sociale'], 'pt-PT': ['Estrato social'] } },
   {
     id: 'mother',
     labels: { fr: ['Nom de la mère'] },

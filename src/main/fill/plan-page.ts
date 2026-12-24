@@ -5,6 +5,7 @@ import { clickKind, isApplyName, sendsForm } from '../harness/guards/submit';
 import type { PageButton, PageField } from '../mcp/snapshot';
 import { normalizeQuestion } from '../services/answer-bank-service';
 import {
+  asksOneSurname,
   foldedPattern,
   labelKey,
   namesOtherParty,
@@ -187,6 +188,12 @@ const formFieldOf = (field: PageField): FormField => ({
   ...(field.options ? { options: field.options } : {}),
 });
 
+/** "Tipo de documento", "Tipo de identificación": the kind of an ID, whose number comes next. */
+const asksDocumentKind = (label: string) => /\btipo (?:de )?(?:doc|identificaci)/iu.test(label);
+/** "Número de documento", "Nº de identificación": an ID's number by its name. */
+const asksDocumentNumber = (label: string) =>
+  /(?:n[úu]mero|nro\.?|n\.?[º°]) (?:de |del )?(?:doc|identificaci)/iu.test(label);
+
 /**
  * Plans what to do on a page, in plain code: fill what Your details, saved answers and the user's
  * answers hold, upload the application's files, draft open questions for review, ask for what
@@ -235,11 +242,12 @@ export function planPage(input: {
   const jobCountry = setup.jobCountry ?? null;
   // The parts of an address this page asks for in fields of their own: a one-line address field
   // then leaves them out. A given name of its own makes a German "Name" the family name.
+  const labels = page.fields
+    .map(asAsked)
+    .filter(({ kind }) => kind === 'value')
+    .map(({ label }) => label);
   const keys = new Set(
-    page.fields
-      .map(asAsked)
-      .filter(({ kind }) => kind === 'value')
-      .map(({ label }) => labelKey(label, labelLanguage(label, setup.language, jobCountry))),
+    labels.map((label) => labelKey(label, labelLanguage(label, setup.language, jobCountry))),
   );
   const profile = {
     items: setup.items as PersonalItem[],
@@ -251,6 +259,11 @@ export function planPage(input: {
       building: keys.has('building'),
       unit: keys.has('unit'),
       firstName: keys.has('firstName'),
+      secondSurname: labels.some((label) => asksOneSurname(label) === 'second'),
+      // "Tipo de documento", then a bare "Número": the document's, unless the page asks for that
+      // number by name. A page with no street asks for no house number either.
+      documentNumber:
+        !keys.has('street') || (labels.some(asksDocumentKind) && !labels.some(asksDocumentNumber)),
     },
   };
 
@@ -366,7 +379,7 @@ export function planPage(input: {
         if (
           resolution.reason === 'unknown' &&
           placed === undefined &&
-          mayPlace(field.label, language)
+          mayPlace(field.label, language, jobCountry)
         ) {
           if (!toClassify.some(({ key }) => key === placement))
             toClassify.push({ label: field.label, key: placement });

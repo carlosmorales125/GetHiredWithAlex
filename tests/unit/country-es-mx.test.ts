@@ -577,7 +577,8 @@ describe('named ID numbers (security review)', () => {
     for (const line of [
       'DNI 54 362 315 A',
       'DNI 54.362.315-A, 2020',
-      'DNI (2020) 5436-2315',
+      'DNI (2020) 54.362.315',
+      'DNI: 5436-2315',
       'NUSS 28 / 12345678 / 41 (alta 2019)',
       'NSS 12-34-56-7890-1 desde 2015',
       'CLABE 032 180 0001 1835 9710 (2024)',
@@ -676,6 +677,44 @@ describe('named ID numbers (security review)', () => {
       expect(removed(line), line).toBe(line.includes('Social:'));
     }
   });
+  it('fits a number only as its ID is written', () => {
+    for (const phone of [
+      '912 345 678',
+      '(85) 98765-4322',
+      '11 3456-7890',
+      '98765 43210',
+      '55 1234 5678',
+      '+44 7700 900123',
+    ])
+      for (const text of [
+        `DNI en vigor\n${phone} | ana@example.com`,
+        `RFC, NSS\n${phone}`,
+        `DNI en vigor, ${phone}`,
+      ]) {
+        expect(never(text), text).toBe(false);
+        expect(removeForbidden(text), text).toBe(text);
+      }
+    for (const text of [
+      'DNI en vigor, 54362315',
+      'DNI en vigor, 54.362.315',
+      '30123456 (DNI)',
+      '3012 3456 (DNI)',
+      'NSS de alta, 12 34 56 7890 1',
+      'NIE X-2.482.300-A',
+    ])
+      both(text);
+  });
+  it('reads a column headed only Documento or Identificación', () => {
+    for (const head of ['Documento', 'Identificación', 'N.º de documento'])
+      expect(
+        removeForbidden(
+          `Nombre | ${head}\nAna | 54362315\nLuis | 54.362.316\nEva | 5436231\nMadrid`,
+        ),
+      ).toBe(`Nombre | ${head}\nMadrid`);
+    expect(removeForbidden('Documento técnico | Acme\n1500000 usuarios')).toBe(
+      'Documento técnico | Acme\n1500000 usuarios',
+    );
+  });
   it('costs few lines of ordinary resumes', () => {
     const resumes = [
       `Lucía Ortega
@@ -730,16 +769,16 @@ Inglês avançado, espanhol básico`,
       return resume.split('\n').filter((line) => !kept.has(line));
     });
     expect(resumes.flatMap((resume) => resume.split('\n'))).toHaveLength(46);
-    // 7 of 46: an ordinary line lost now and then is accepted; more than these needs a look.
+    // 6 of 46: an ordinary line lost now and then is accepted; more than these needs a look.
     expect(lost).toEqual([
-      ['912 345 678', 'Renové el DNI de 250000 ciudadanos'],
+      ['Certificado n.º 98765432'],
       [
         'Timbré 1200000 recibos con RFC y CURP',
         'Certificado 98765432',
         'Cédula profesional 12345678',
       ],
       ['Implemented RFC 7231 for 2500000 users'],
-      ['Emissão de NIF para 250000 clientes'],
+      ['Migração de 1200000 registros'],
     ]);
   });
   it('reads no NUSS in an Austrian phone with a slash', () => {

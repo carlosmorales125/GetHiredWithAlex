@@ -2475,38 +2475,59 @@ function holdsMexicanId(value: string): boolean {
  * The names of Spain's and Mexico's IDs and accounts, each with the fewest digits its number has. In
  * any case, with or without accents, but for the short ones that are words elsewhere (the German
  * "nie", "ine", "naf", "ife"), in capitals only. The Social Security, the IMSS and Spain's INE
- * (statistics) are employers too: a longer number.
+ * (statistics) are employers too: a longer number. `groups`: the digits of the groups it is usually
+ * written in ("54.362.315", "12 34 56 7890 1"); together it always fits.
  */
-const ES_MX_NAMES: readonly { name: string; flags: string; digits: number }[] = [
-  { name: 'NIE|N\\.\\s?I\\.\\s?E\\.?', flags: 'u', digits: 6 },
-  { name: 'NAF|INE|IFE', flags: 'u', digits: 9 },
+const SOCIAL_GROUPS = ['2-8-2', '2-10', '10-1', '2-2-2-4-1'];
+const ACCOUNT_GROUPS = ['4-4-2-10', '4-4-4-4-4', '3-3-11-1', '3-3-4-4-4', '4-4-4-4-2'];
+const ES_MX_NAMES: readonly {
+  name: string;
+  flags: string;
+  digits: number;
+  groups: string[];
+}[] = [
+  { name: 'NIE|N\\.\\s?I\\.\\s?E\\.?', flags: 'u', digits: 7, groups: [] },
+  { name: 'NAF|INE|IFE', flags: 'u', digits: 9, groups: SOCIAL_GROUPS },
   {
     name: 'd\\.?\\s?n\\.?\\s?i\\.?|n\\.?\\s?i\\.?\\s?f\\.?|r\\.?\\s?f\\.?\\s?c\\.?|curp|documento nacional de identidad|n[úu]mero de identi(?:dad|ficaci[óo]n) de extranjero|n[úu]mero de identificaci[óo]n fiscal|registro federal de contribuyentes|clave [úu]nica de registro de poblaci[óo]n|clave de elector|credencial (?:de elector|para votar)|cartilla(?: (?:del )?(?:servicio )?militar)?|pasaporte|licencia de (?:manejo|conducir)|(?:permiso|carn[ée]t?) de conducir',
     flags: 'iu',
-    digits: 6,
+    digits: 7,
+    groups: ['2-3-3'],
   },
-  { name: 'nuss|nss|clabe|clave bancaria estandarizada', flags: 'iu', digits: 8 },
+  {
+    name: 'nuss|nss|clabe|clave bancaria estandarizada',
+    flags: 'iu',
+    digits: 8,
+    groups: [...SOCIAL_GROUPS, ...ACCOUNT_GROUPS],
+  },
   {
     name: 'segur(?:idad|o) social|imss|(?:n[úu]mero|n[úu]m\\.?|n\\.?\\s?[ºo]\\.?|nro\\.?) de cuenta|cuenta bancaria',
     flags: 'iu',
     digits: 10,
+    groups: [...SOCIAL_GROUPS, ...ACCOUNT_GROUPS],
   },
 ];
 /** What may stand between a name and its number and still be right beside it: signs and "n.º". */
 const SIGNS = '(?:n[úu]m(?!\\p{L})|nro(?!\\p{L})|n\\.?\\s?[º°o](?!\\p{L})|[^\\p{L}\\p{N}])*';
-const ES_MX_NAMED = ES_MX_NAMES.map(({ name, flags, digits }) => {
+const ES_MX_NAMED = ES_MX_NAMES.map(({ name, flags, ...written }) => {
   const word = `(?<![\\p{L}\\p{N}])(?:${name})(?![\\p{L}\\p{N}])`;
   return {
     named: new RegExp(word, flags),
     before: new RegExp(`${word}${SIGNS}$`, flags),
     after: new RegExp(`^${SIGNS}${word}`, flags),
-    digits,
+    // "DNI: ", "NSS n.º ", "NIE X-" right before a number, and "(DNI)" right after it.
+    label: new RegExp(
+      `${word}\\s*[:.#=]?\\s*(?:n(?:[úu]m|ro|o)?\\.?\\s?[º°]?[:.]?\\s*)?(?:[XYZKLM][ .-]?)?$`,
+      flags,
+    ),
+    bracket: new RegExp(`^\\s*\\(${word}\\)`, flags),
+    ...written,
   };
 });
 
 /** Digits, up to three spaces, dots, slashes or dashes between two of them, or a code ("PAB123456"). */
 const ES_MX_NUMBER =
-  /\d(?:[ ./–—-]{1,3}\d|\d)*|(?<![\p{L}\p{N}])[A-ZÑ&\d]+(?:-[A-ZÑ&\d]+)*(?![\p{L}\p{N}])/giu;
+  /\d(?:[ ./–—-]{1,3}\d|\d)*|(?<![\p{L}\p{N}])[A-ZÑ&\d]+(?:[.-][A-ZÑ&\d]+)*(?![\p{L}\p{N}])/giu;
 /** Whether digits as written are one date or year, or a range of two ("31/12/2027", "2019 - 2023"). */
 const DAY = '(?:0?[1-9]|[12]\\d|3[01])';
 const MONTH = '(?:0?[1-9]|1[0-2])';
@@ -2542,42 +2563,79 @@ function writtenAsMoney(text: string, before: string, after: string): boolean {
   return !ES_MX_NAMED.some((id) => id.before.test(left) || id.after.test(right));
 }
 
+/** A table's column headed only "Documento" or "Identificación": its people's ID. */
+const ES_MX_COLUMN = /^(?:n\S{0,6} de )?(?:documento|identificaci[óo]n)[.:]?$/iu;
+const NEVER = /(?!)/u;
+const COLUMN_ID = { digits: 7, groups: ['2-3-3'], label: NEVER, bracket: NEVER };
+
+/** The numbers of a line that may be an ID: not a date, a phone or money written as one. */
+function esMxNumbers(line: string) {
+  return [...line.matchAll(ES_MX_NUMBER)].flatMap(({ 0: number, index }) => {
+    const before = line.slice(Math.max(0, index - 60), index);
+    const after = line.slice(index + number.length, index + number.length + 60);
+    if (digitsOf(number).length < 6 || onlyDates(number)) return [];
+    if (writtenAsPhone(number, before) || writtenAsMoney(number, before, after)) return [];
+    const coded = /\p{L}/u.test(number);
+    let parts = coded ? [digitsOf(number)] : number.match(/\d+/g)!;
+    if (before.endsWith('+')) {
+      // A phone, or "+34 612 345 678 54362315": the phone goes, what comes after it stays.
+      if (digitsOf(number).length <= 13) return [];
+      const phone = (to: number) =>
+        AFTER_PLUS.some((shape) => shape.test(parts.slice(0, to + 1).join('')));
+      parts = parts.slice(
+        Math.max(
+          0,
+          parts.findLastIndex((_, to) => phone(to)),
+        ) + 1,
+      );
+    }
+    const sizes = parts.map((part) => part.length);
+    const groups = sizes.flatMap((_, from) =>
+      [2, 3, 4, 5].map((count) => sizes.slice(from, from + count).join('-')),
+    );
+    return [{ before, after, coded, sizes, groups: new Set(groups) }];
+  });
+}
+type EsMxNumber = ReturnType<typeof esMxNumbers>[number];
+
+/**
+ * Whether a number is written as an ID is: its digits together (one fewer with letters, "GODE561231"),
+ * or in the ID's usual groups; right beside the ID's name, in any. "912 345 678" is a phone's
+ * groups, so no DNI, and "250000 users" is too short for one.
+ */
+const fitsId = (id: typeof COLUMN_ID, { before, after, coded, sizes, groups }: EsMxNumber) =>
+  Math.max(0, ...sizes) >= id.digits - (coded ? 1 : 0) ||
+  id.groups.some((group) => groups.has(group)) ||
+  (sizes.reduce((total, size) => total + size, 0) >= id.digits - 1 &&
+    (id.label.test(before) || id.bracket.test(after)));
+
 /** How many lines below its name a number is looked for. */
 const ES_MX_LINES = 3;
 
 /**
  * Which lines of a text hold a Spanish or Mexican ID number or account, for answers and imported
- * resumes alike: one by its check digit or shape, or a name and a number long enough for it on one
+ * resumes alike: one by its check digit or shape, or a name and a number that fits it (`fitsId`) on one
  * line, whatever is between them, or the number in the next few lines, if none was taken for that
  * name before. A name in a table's row heads a column, so it goes on, and each row with a number
  * renews it. Each number is let off only by itself: a date, a phone or money written as one. An
  * ordinary line lost now and then is accepted.
  */
 function esMxLines(text: string): boolean[] {
-  let waiting: { digits: number; lines: number; table: boolean }[] = [];
+  let waiting: { id: typeof COLUMN_ID; lines: number; table: boolean }[] = [];
   return text.split('\n').map((written) => {
     const cells = written.trim().split(SEPARATOR);
     const line = plainValue(cells.join(' | '));
     if (!/[\p{L}\p{N}]/u.test(line)) return false;
-    const longest = Math.max(
-      0,
-      ...[...line.matchAll(ES_MX_NUMBER)].map(({ 0: number, index }) => {
-        const before = line.slice(Math.max(0, index - 60), index);
-        const after = line.slice(index + number.length, index + number.length + 60);
-        const free =
-          onlyDates(number) ||
-          writtenAsPhone(number, before) ||
-          writtenAsMoney(number, before, after);
-        return free ? 0 : digitsOf(number).length;
-      }),
-    );
-    const names = ES_MX_NAMED.filter(({ named }) => named.test(line)).map(({ digits }) => ({
-      digits,
-      lines: ES_MX_LINES + 1,
-      table: cells.length > 1,
-    }));
+    const table = cells.length > 1;
+    const numbers = esMxNumbers(line);
+    const names = [
+      ...ES_MX_NAMED.filter(({ named }) => named.test(line)),
+      ...(table && cells.some((cell) => ES_MX_COLUMN.test(plainValue(cell).trim()))
+        ? [COLUMN_ID]
+        : []),
+    ].map((id) => ({ id, lines: ES_MX_LINES + 1, table }));
     const all = [...waiting, ...names];
-    const taken = new Set(all.filter(({ digits }) => longest >= digits));
+    const taken = new Set(all.filter(({ id }) => numbers.some((number) => fitsId(id, number))));
     waiting = all
       .filter((name) => name.table || !taken.has(name))
       .map((name) => ({ ...name, lines: taken.has(name) ? ES_MX_LINES : name.lines - 1 }))

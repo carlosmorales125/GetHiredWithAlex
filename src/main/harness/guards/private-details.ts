@@ -2381,6 +2381,8 @@ const holdsNuss = (value: string) =>
   [...groupWindows(value, 12)].some(
     ({ digits, text, start, plus }) =>
       (/^\d{2}\D+\d{8}\D+\d{2}$/.test(text) ||
+        // Its province apart, with a slash or a wider gap: "28/1234567840", "28 - 1234567840".
+        (/^\d{2}\D/.test(text) && /\/|\D{2}/.test(text)) ||
         (/^\d{12}$/.test(text) &&
           !plus &&
           /\+[\d ./-]*$/.test(value.slice(0, start).slice(-40)))) &&
@@ -2416,14 +2418,15 @@ function clabe(digits: string): boolean {
 }
 
 /**
- * Whether a text holds a CCC or a CLABE, in any groups; the CLABE's, with one check digit, a single
- * sign apart, and never two phones of nine digits.
+ * Eighteen digits that are two phones, or most of them: two Spanish ones ("612 345 678 / 912 345
+ * 678"), or Mexican ones grouped 2-4-4 ("55 1234 5678 / 55 8765 4321").
  */
+const TWO_PHONES =
+  /^(?:[6-9](?:\D?\d){8}\D+[6-9](?:\D?\d){8}|\d{4}\D\d{4}\D{2,}\d{2}\D\d{4}\D\d{4}|52\D\d{2}\D\d{4}\D\d{4}\D{2,}\d{2}\D\d{4})$/;
+/** Whether a text holds a CCC or a CLABE, in any groups. */
 const holdsSpanishAccount = (value: string) =>
   [...groupWindows(value, 20)].some(({ digits }) => ccc(digits)) ||
-  [...groupWindows(value, 18)].some(
-    ({ digits, text }) => !/^\d{9}\D+\d{9}$|\D{2}/.test(text) && clabe(digits),
-  );
+  [...groupWindows(value, 18)].some(({ digits, text }) => !TWO_PHONES.test(text) && clabe(digits));
 
 /** Whether six digits are a day of the calendar, YYMMDD, in either century. */
 const shortDate = (digits: string) => {
@@ -2538,16 +2541,20 @@ const onlyDates = (text: string) => ONLY_DATES.test(text);
 
 const ES_MX_PHONE_BEFORE =
   /(?<![\p{L}\p{N}])(?:cel(?:ular)?|m[óo]vil|tel(?:[ée]fono|f)?|tfno|tlfn?o?|whatsapp|phone|mobile)[\s:.#]*(?:\(\d{1,4}\) ?)?$/iu;
-/** Whether a number is written as a phone: its own "+" and country code, or right after a phone word. */
+/**
+ * Whether a number is written as a phone: right after "+", ten digits or more that are one (or any
+ * thirteen at most), or a Spanish or Mexican phone right after a phone word. Never when an ID's name
+ * is right beside the "+" or the word ("DNI / Teléfono: 612345678").
+ */
 function writtenAsPhone(text: string, before: string): boolean {
   if (!/^\d[\d ./–—-]*$/u.test(text)) return false;
   const digits = digitsOf(text);
-  const code = /\+(\d{1,3} ?\(\d{1,4}\) ?)?$/.exec(before);
-  if (code) return AFTER_PLUS.some((shape) => shape.test(digitsOf(code[0]) + digits));
-  return (
-    ES_MX_PHONE_BEFORE.test(before) &&
-    (digits.length <= 10 || Object.values(ES_MX_SHAPES).some(([, home]) => home.test(digits)))
-  );
+  const sign = /\+(\d{1,3} ?\(\d{1,4}\) ?)?$/.exec(before);
+  const word = sign ?? ES_MX_PHONE_BEFORE.exec(before);
+  if (!word || ES_MX_NAMED.some((id) => id.before.test(before.slice(0, word.index)))) return false;
+  if (!sign) return Object.values(ES_MX_SHAPES).some(([, home]) => home.test(digits));
+  const whole = digitsOf(sign[0]) + digits;
+  return whole.length >= 10 && whole.length <= 13;
 }
 
 const ES_MX_CURRENCY =
@@ -2578,16 +2585,10 @@ function esMxNumbers(line: string) {
     const coded = /\p{L}/u.test(number);
     let parts = coded ? [digitsOf(number)] : number.match(/\d+/g)!;
     if (before.endsWith('+')) {
-      // A phone, or "+34 612 345 678 54362315": the phone goes, what comes after it stays.
-      if (digitsOf(number).length <= 13) return [];
-      const phone = (to: number) =>
+      // "+34 612 345 678 54362315": the phone goes, what comes after it stays.
+      const phone = (_: string, to: number) =>
         AFTER_PLUS.some((shape) => shape.test(parts.slice(0, to + 1).join('')));
-      parts = parts.slice(
-        Math.max(
-          0,
-          parts.findLastIndex((_, to) => phone(to)),
-        ) + 1,
-      );
+      parts = parts.slice(parts.findLastIndex(phone) + 1);
     }
     const sizes = parts.map((part) => part.length);
     const groups = sizes.flatMap((_, from) =>
@@ -2615,8 +2616,7 @@ const ES_MX_LINES = 3;
 /**
  * Which lines of a text hold a Spanish or Mexican ID number or account, for answers and imported
  * resumes alike: one by its check digit or shape, or a name and a number that fits it (`fitsId`) on one
- * line, whatever is between them, or the number in the next few lines, if none was taken for that
- * name before. A name in a table's row heads a column, so it goes on, and each row with a number
+ * line, whatever is between them, or the number in the next few lines. A name in a table's row heads a column, so it goes on, and each row with a number
  * renews it. Each number is let off only by itself: a date, a phone or money written as one. An
  * ordinary line lost now and then is accepted.
  */
@@ -2636,9 +2636,12 @@ function esMxLines(text: string): boolean[] {
     ].map((id) => ({ id, lines: ES_MX_LINES + 1, table }));
     const all = [...waiting, ...names];
     const taken = new Set(all.filter(({ id }) => numbers.some((number) => fitsId(id, number))));
+    // Every name waits its whole window, whatever number came: two names, then two numbers.
     waiting = all
-      .filter((name) => name.table || !taken.has(name))
-      .map((name) => ({ ...name, lines: taken.has(name) ? ES_MX_LINES : name.lines - 1 }))
+      .map((name) => ({
+        ...name,
+        lines: name.table && taken.has(name) ? ES_MX_LINES : name.lines - 1,
+      }))
       .filter(({ lines }) => lines > 0);
     return (
       taken.size > 0 ||

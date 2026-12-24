@@ -704,6 +704,72 @@ describe('named ID numbers (security review)', () => {
     ])
       both(text);
   });
+  it('lets off after a phone word only a phone, never beside an ID name (third review)', () => {
+    for (const text of [
+      'DNI / Teléfono: 12345678',
+      'DNI / Teléfono: 612345678',
+      'DNI en vigor, teléfono 12345678',
+      'NSS del alta, tel. 1234567890, 12345678901',
+      'DNI: +54362315',
+      'DNI en vigor +54362315',
+    ])
+      both(text);
+    for (const text of ['DNI en vigor, teléfono 612345678', 'RFC al día, cel. 5512345678'])
+      expect(never(text), text).toBe(false);
+  });
+  it('keeps every name waiting for its whole window', () => {
+    for (const between of ['12345678901', '612 345 678', 'Tel. 612345678', '98765432109876'])
+      expect(never(`DNI\nNSS\n${between}\n54362315`), between).toBe(true);
+    const lines = (text: string) => removeForbidden(text).split('\n');
+    expect(lines('DNI\nNSS\n12345678901\n54362315\nFin')).toEqual(['DNI', 'NSS', 'Fin']);
+    expect(lines('NSS\nDNI\n54362315\n12345678901\nFin')).toEqual(['NSS', 'DNI', 'Fin']);
+    expect(lines('DNI\nTel. 612345678\n612 345 678\n54362315\nFin')).toEqual([
+      'DNI',
+      'Tel. 612345678',
+      '612 345 678',
+      'Fin',
+    ]);
+  });
+  it('reads a CLABE in any groups, but not in two phones', () => {
+    for (const text of [
+      '032 - 180 - 00011835971 - 9',
+      '032 / 180 / 00011835971 / 9',
+      '032180 - 000118359719',
+      '0321800001 - 18359719',
+    ])
+      expect(never(text), text).toBe(true);
+    const random = (n: number, seed: number) =>
+      String((seed * 7919 + 104729) % 10 ** n).padStart(n, '0');
+    const refused: string[] = [];
+    for (let seed = 1; seed < 200; seed++) {
+      const [a, b, c, d] = [1, 2, 3, 4].map((at) => random(4, seed * at));
+      for (const text of [
+        `55 ${a} ${b} / 55 ${c} ${d}`,
+        `+52 55 ${a} ${b} / 55 ${c} ${d}`,
+        `612 ${a!.slice(1)} ${b!.slice(1)} / 912 ${c!.slice(1)} ${d!.slice(1)}`,
+        `6${a}${b} - 9${c}${d}`,
+      ])
+        if (never(text, 'Teléfono', ['ES', 'MX'])) refused.push(text);
+    }
+    // Twenty digits pass the old account number's two check digits about once in 121.
+    expect(refused.length, refused.join('\n')).toBeLessThan(8);
+    expect(
+      refused.every((text) => text.replace(/^\+52/, '').replace(/\D/g, '').length === 20),
+    ).toBe(true);
+  });
+  it('reads a NUSS with its province apart, however the rest is written', () => {
+    for (const text of [
+      '28/1234567840',
+      '28/12345678/40',
+      '28 - 1234567840',
+      '28/1234/5678/40',
+      '28 12345678 40',
+      '281234567840',
+    ])
+      expect(never(text), text).toBe(true);
+    expect(never('28/1234567841')).toBe(false);
+    expect(never('0660/64938842', 'Telefon', ['AT'])).toBe(false);
+  });
   it('reads a column headed only Documento or Identificación', () => {
     for (const head of ['Documento', 'Identificación', 'N.º de documento'])
       expect(

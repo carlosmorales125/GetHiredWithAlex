@@ -738,12 +738,12 @@ describe('named ID numbers (security review)', () => {
       'Fin',
     ]);
   });
-  it('reads a CLABE in any groups, but not in two phones', () => {
+  it('reads a CLABE in its usual groups, in others near its name, but not in two phones', () => {
     for (const text of [
       '032 - 180 - 00011835971 - 9',
       '032 / 180 / 00011835971 / 9',
-      '032180 - 000118359719',
-      '0321800001 - 18359719',
+      'CLABE 032180 - 000118359719',
+      'CLABE vigente 0321800001 - 18359719',
     ])
       expect(never(text), text).toBe(true);
     const random = (n: number, seed: number) =>
@@ -759,18 +759,14 @@ describe('named ID numbers (security review)', () => {
       ])
         if (never(text, 'Teléfono', ['ES', 'MX'])) refused.push(text);
     }
-    // Twenty digits pass the old account number's two check digits about once in 121.
-    expect(refused.length, refused.join('\n')).toBeLessThan(8);
-    expect(
-      refused.every((text) => text.replace(/^\+52/, '').replace(/\D/g, '').length === 20),
-    ).toBe(true);
+    expect(refused).toEqual([]);
   });
   it('reads a NUSS with its province apart, however the rest is written', () => {
     for (const text of [
       '28/1234567840',
       '28/12345678/40',
       '28 - 1234567840',
-      '28/1234/5678/40',
+      'NUSS 28/1234/5678/40',
       '28 12345678 40',
       '281234567840',
     ])

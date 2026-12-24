@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { isNeverKept, removeForbidden } from '../../src/main/harness/guards/private-details';
 
@@ -23,9 +24,7 @@ describe('a number near an ID name', () => {
       'RFC GODE 561231',
       'DNI (2020) 5436-2315',
       'DNI 5436 2315',
-      'DNI en vigor 5436 2315',
       'DNI en vigor, 5 436 231 5',
-      'NIE en vigor, 2 482 300',
       'NIE en vigor, X 2 482 300',
       'INE vigente 1234 5678 90123',
       'DNI vigente 45-678-912',
@@ -184,7 +183,7 @@ describe('a number near an ID name', () => {
 });
 
 describe('numbers with a check digit', () => {
-  it('a CLABE in groups of three is no pair of phones', () => {
+  it('a CLABE in groups of three is refused only near its name', () => {
     // Starts 646 and its tenth digit is 6 to 9, so each half looks like a Spanish phone.
     const seventeen = '64618011060000124';
     const sum = [...seventeen].reduce(
@@ -194,8 +193,8 @@ describe('numbers with a check digit', () => {
     const clabe = seventeen + String((10 - (sum % 10)) % 10);
     const threes = clabe.match(/\d{3}/g)!;
     for (const joiner of [' ', '-', '.'])
-      for (const text of [threes.join(joiner), `CLABE interbancaria: ${threes.join(joiner)}`])
-        refused(text);
+      for (const name of ['CLABE interbancaria: ', 'CLABE vigente '])
+        refused(`${name}${threes.join(joiner)}`);
     // Two phones clearly apart stay.
     const [one, two] = [threes.slice(0, 3).join(' '), threes.slice(3).join(' ')];
     for (const text of [`${one} / ${two}`, `${one}/${two}`, `${one} - ${two}`])
@@ -250,5 +249,196 @@ describe('long lines', () => {
       removeForbidden(line);
       expect(performance.now() - started, `${line.slice(0, 20)}…`).toBeLessThan(1000);
     }
+  });
+});
+
+/** Runs of digits that look random and are the same every time. */
+let seed = 7;
+const digitsFor = (shape: string) =>
+  shape.replace(/#/g, () => {
+    seed = (seed * 1_103_515_245 + 12_345) % 2_147_483_648;
+    return String(Math.floor((seed / 2_147_483_648) * 10));
+  });
+
+describe('ordinary lines', () => {
+  it('of 22 short resumes from many countries stay', () => {
+    const resumes = readFileSync(
+      new URL('../fixtures/resumes/ordinary-lines.txt', import.meta.url),
+      'utf8',
+    )
+      .split(/^====$/m)
+      .map((resume) => resume.trim());
+    expect(resumes).toHaveLength(22);
+    const lost = resumes.flatMap((resume) => {
+      const left = removeForbidden(resume).split('\n');
+      return resume.split('\n').filter((line) => {
+        const at = left.indexOf(line);
+        if (at >= 0) left.splice(at, 1);
+        return at < 0;
+      });
+    });
+    // These went before the six countries' IDs were read too.
+    expect(lost).toEqual([
+      'NIT, Warangal - 506004',
+      'NIT - 620015',
+      'Contador, RFC y facturación, 02/2015 - 08/2019',
+    ]);
+  });
+
+  it('with one or two phones of any country stay, by no chance of a check digit', () => {
+    const lost: string[] = [];
+    for (const phone of [
+      '06 ## ## ## ##',
+      '06.##.##.##.##',
+      '404-555-####',
+      '1-404-555-####',
+      '404555####',
+      '020 7### ####',
+      '0171 #######',
+      '030 #######',
+      '98### #####',
+      '85 9####-####',
+      '0917 ### ####',
+      '6## ### ###',
+      '55 #### ####',
+      '300 ### ####',
+      '0300-#######',
+      '090-####-####',
+      '138 #### ####',
+      '138########',
+      '8-9##-###-##-##',
+      '27 82 ### ####',
+    ])
+      for (const joiner of [null, ' / ', ' - ', ', ', ' '])
+        for (let n = 0; n < 60; n++) {
+          const line =
+            joiner === null ? digitsFor(phone) : `${digitsFor(phone)}${joiner}${digitsFor(phone)}`;
+          if (removeForbidden(line) !== line) lost.push(line);
+        }
+    expect(lost).toEqual([]);
+  });
+
+  it('with dates, pay or a number of another kind stay', () => {
+    for (const text of [
+      'Engineer, Acme, 03/2006 - 11/2017',
+      'Nurse, 04/2010 - 04/2016',
+      '0917 262 5794 / 0917 410 4809',
+      '1 800 000 - 7 100 000',
+      '0692626524 - 6 rue Victor Hugo',
+      'License 1079017-4',
+      'linkedin.com/in/ana-ruiz-40917739a',
+      'Kitchen work: pain cuit, 350000 pièces',
+      'Certificação CREA-CE 061234567-8',
+      'Hindu College, C.C. Road, Delhi 110007',
+      'Graphic Designer | Adobe CC | 4045550142 | james@example.com',
+      'California Baptist University (CBU)\n404-555-0142',
+      'Crown Castle (CCI)\n4045550142',
+      'ILE-IFE\n612345678',
+      'NSS volunteer\n0803 123 4567',
+      'Office of the DNI\n4045550142',
+      'Licencia de conducir B1\n300 123 4567',
+      'Cuenta con coche propio\n5512345678',
+      'Unterricht nie ausgefallen, 2482300',
+      'Geburtshilfe seit 01.03.2019',
+      'Newborn unit, 12/03/2019',
+      'DNI en vigor 5436 2315',
+    ])
+      kept(text);
+    // Near its name each is one.
+    for (const text of ['RUT o licencia 1079017-4', '1079017-4', 'NIE X2482300', 'Nie: X2482300'])
+      refused(text);
+  });
+});
+
+describe('the other names of an ID', () => {
+  it('are read right beside the number', () => {
+    for (const text of [
+      ...[
+        'Documento 30123456',
+        'Doc. 30.123.456',
+        'Nro. Doc. 30123456',
+        'Tipo y Nro Doc: 30.123.456',
+      ],
+      ...['DOC. IDENTIDAD 45678912', 'Documento Identidad: 45678912', 'Mi documento es 30123456'],
+      ...[
+        'Identificación 1012345678',
+        'Identificada con 52.123.456 de Bogotá',
+        'Identidad: 45678912',
+      ],
+      ...['cc 1012345678', 'cc. 52.123.456', 'Céd. 52.123.456', 'Ced: 1012345678'],
+      ...['Cta Cte Nº 0012345678', 'Cta. corriente 123456789', 'CuentaRUT 12345678'],
+      ...['Cta. BCP 193-12345678-0-12', 'Caja de ahorro 4012345-6 001-2', 'Cuenta BBVA 0118359719'],
+      ...['Código interbancario: 00219300123456789012', 'Bancolombia ahorros 123-456789-01'],
+      ...['Licencia nacional de conducir B1 30123456', 'Permiso de conducción: 45678912'],
+      ...[
+        'Registro de conducir 30.123.456',
+        'Pase de conducir 52123456',
+        'Lic. conducir A-I Q45678912',
+      ],
+      ...['Licencia federal de conductor LFD01234567', 'Licencia: Q45678912', 'Carnet B: 45678912'],
+      ...['N.S.S. 12345678901', 'No. S.S. 12345678901', 'SS: 28/12345678/99'],
+      ...['Núm. Seg. Social: 28/1234567899', 'Número de afiliación: 28 12345678 99'],
+      ...['IDMEX 1234567890', 'L.E. 7.123.456', 'LE 7123456', 'Libreta cívica 5123456'],
+      ...['C.I. 8.123.456', 'Carnet 12.345.678', 'Carnet Ext. 001234567', 'CPP 123456789'],
+      ...[
+        'C.U.S.P.P. 582461MCGVR5',
+        'CUSPP 582461 MCGVR 5',
+        'Autogenerado EsSalud: 8506150RFAAM001',
+      ],
+      ...['Tarjeta sanitaria: BBBBBBBBQR648597', 'Número de soporte: BAA000589', 'TIE: E12345678'],
+      ...[
+        'D . N . I . 30 . 123 . 456',
+        'C . C . 52 . 123 . 456',
+        'Obra social N.º afiliado 301234560012',
+        '45678912-s',
+      ],
+      ...['12 345 678-5', 'Mi run es 12345678', 'IBAN ES9121000418450200051332'],
+      'Tarjeta de débito 4152 3133 1234 5676',
+    ])
+      refused(text);
+  });
+
+  it('are read when all labels come first and all values later, as in a PDF', () => {
+    refused('Nombre\nDNI\nDomicilio\nTeléfono\nEmail\n\nAna Ruiz\n30.123.456');
+    refused(
+      'Nombre\nDNI\nFecha de alta\nDirección\nTeléfono\nCorreo\nAna Ruiz\nCalle 1\n612345678\n45678912',
+    );
+    // A phone, a number in a line of text, and one with no such label stay.
+    kept('DNI\nCiudad\nCorreo\nTeléfono\nAna Ruiz\n9123 4567');
+    kept('DNI\nCiudad\nCorreo\nTeléfono\nAna Ruiz\nCertificado 45678912');
+    kept('Office of the DNI\nCiudad\nCorreo\nTeléfono\nAna Ruiz\n45678912');
+  });
+});
+
+describe('a birth date', () => {
+  it('is refused beside its label, with or without a colon', () => {
+    for (const text of [
+      'Fecha de nacimiento: 12/03/1990',
+      'Fecha de Nacimiento 12/03/1983',
+      'Fecha Nacimiento 12-3-83',
+      'F. Nac. 12/03/1985',
+      'F.N. 12/03/1990',
+      'Nac.: 12/03/1983',
+      'Nací el 31 de diciembre de 1956',
+      'Nacida el 12/03/1990 en Madrid',
+      'DOB 12/03/1990',
+      'Date of birth: March 12, 1990',
+      'Data de nascimento 12/03/1990',
+      'Née le 12 mars 1990',
+      'Geburtsdatum 12.03.1990',
+      'Дата рождения 12.03.1990',
+    ])
+      refused(text);
+    // Only its own part of the line goes.
+    expect(removeForbidden('Jane | Born: 1988-03-14 | Austin')).toBe('Jane | Austin');
+  });
+
+  it('is no other date near a word for birth', () => {
+    for (const text of [
+      'Geburtshilfe, 01.03.2019 - 31.12.2020',
+      'Birthday party planner, 12/03/2019',
+      'Taught the parents of 40 newborns, 12/03/2019',
+    ])
+      expect(never(text), text).toBe(false);
   });
 });

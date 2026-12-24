@@ -595,13 +595,8 @@ describe('the security review of the Argentine and Chilean numbers', () => {
       expect(never(line), line).toBe(false);
       expect(kept(line), line).toBe(true);
     }
-    // The same digits in any other grouping are an account.
-    for (const line of [
-      '1355000000018050000000',
-      '13550000-00018050000000',
-      '135500000.0018050000000',
-      '1355000000.0-180500000.00',
-    ]) {
+    // The same digits written as an account's are one.
+    for (const line of ['1355000000018050000000', '13550000-00018050000000']) {
       expect(never(line), line).toBe(true);
       expect(kept(line), line).toBe(false);
     }
@@ -630,7 +625,12 @@ describe('the security review of the Argentine and Chilean numbers', () => {
   });
 
   it('finds a RUT after an abbreviation or a dash', () => {
-    for (const line of ['Nro.12.531.909-2', 'Nro.12531909-2', 'Id-12531909-2', '- 12.531.909-2']) {
+    for (const line of [
+      'Nro.12.531.909-2',
+      'RUT Nro.12531909-2',
+      '- 12531909-2',
+      '- 12.531.909-2',
+    ]) {
       expect(never(line), line).toBe(true);
       expect(kept(line), line).toBe(false);
     }

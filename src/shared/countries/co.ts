@@ -173,6 +173,11 @@ export const CO_PACK: CountryPack = {
       labels: {
         es: [
           'Cédula de ciudadanía',
+          'Su cédula',
+          'Tu cédula',
+          'Cédula del',
+          'Cédula o',
+          'O cédula',
           'Número de cédula',
           'N.º de cédula',
           'No. de cédula',

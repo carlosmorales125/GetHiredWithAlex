@@ -689,6 +689,61 @@ const EQUATOGUINEAN_FIELDS = [
   text('salario', 'Pretensión salarial'),
 ];
 
+/**
+ * A Colombian employer's form, in Spanish: the documento, the barrio, municipio and departamento,
+ * and the EPS, pension fund, RH and estrato that Alex leaves to the person.
+ */
+const COLOMBIAN_FIELDS = [
+  text('nombres', 'Nombres', 'text', true),
+  text('apellidos', 'Apellidos', 'text', true),
+  select('tipoDocumento', 'Tipo de documento', [
+    'Cédula de ciudadanía',
+    'Cédula de extranjería',
+    'PPT',
+    'Pasaporte',
+  ]),
+  text('documento', 'Número de documento'),
+  text('expedicion', 'Ciudad de expedición'),
+  text('dob', 'Fecha de nacimiento', 'date'),
+  select('estadoCivil', 'Estado civil', ['Soltero(a)', 'Casado(a)', 'Unión libre']),
+  text('email', 'Correo electrónico', 'email', true),
+  text('celular', 'Celular', 'tel'),
+  fieldset('Residencia', [
+    text('direccion', 'Dirección'),
+    text('barrio', 'Barrio'),
+    text('municipio', 'Municipio'),
+    select('departamento', 'Departamento', ['Antioquia', 'Bogotá', 'Cundinamarca', 'Santander']),
+  ]),
+  text('eps', 'EPS'),
+  text('pensiones', 'Fondo de pensiones'),
+  text('rh', 'RH'),
+  select('estrato', 'Estrato', ['1', '2', '3', '4', '5', '6']),
+  text('salario', 'Expectativa salarial'),
+];
+
+/**
+ * A Peruvian employer's form, in Spanish: the DNI, the distrito and departamento (the provincia is
+ * asked), and the last pay, which is asked, beside the pay wanted.
+ */
+const PERUVIAN_FIELDS = [
+  text('nombres', 'Nombres', 'text', true),
+  text('apellidos', 'Apellidos', 'text', true),
+  text('dni', 'DNI'),
+  text('dob', 'Fecha de nacimiento', 'date'),
+  text('email', 'Correo electrónico', 'email', true),
+  text('celular', 'Celular', 'tel'),
+  fieldset('Domicilio', [
+    text('direccion', 'Dirección'),
+    text('distrito', 'Distrito'),
+    text('provincia', 'Provincia'),
+    select('departamento', 'Departamento', ['Arequipa', 'Callao', 'Cusco', 'Lima']),
+  ]),
+  select('pensiones', 'Sistema de pensiones', ['AFP', 'ONP']),
+  text('ruc', 'RUC'),
+  text('ultima', 'Última remuneración'),
+  text('salario', 'Pretensión salarial'),
+];
+
 /** The one-page forms of employers in other countries, at `/<code>/apply`. */
 const COUNTRY_FORMS = {
   in: {
@@ -861,6 +916,20 @@ const COUNTRY_FORMS = {
     fields: EQUATOGUINEAN_FIELDS,
     submit: 'Enviar solicitud',
   },
+  co: {
+    lang: 'es',
+    title: 'Postulación – Acme Colombia',
+    heading: 'Ingeniero sénior',
+    fields: COLOMBIAN_FIELDS,
+    submit: 'Enviar hoja de vida',
+  },
+  pe: {
+    lang: 'es',
+    title: 'Postulación – Acme Perú',
+    heading: 'Ingeniero sénior',
+    fields: PERUVIAN_FIELDS,
+    submit: 'Postular',
+  },
   ru: {
     lang: 'ru',
     title: 'Отклик – Acme Russia',
@@ -946,7 +1015,7 @@ export async function startMockAts(
     hits: [] as string[],
     /** With `injected`: each step's choices (lists, radio buttons) as they are in the browser now. */
     live: {} as Record<number, Record<string, string>>,
-    /** Each country's form (`in`, `jp`, `br`, `eg`, `id`, `vn`, `pk`, `bd`, `cn`, `sg`, `de`, `at`, `ch`, `li`, `lu`, `be`, `pt`, `ao`, `mz`, `cv`, `gw`, `st`, `tl`, `gq`, `ru`, `by`, `kz`, `kg`) as it is in the browser now, sent by the page as it changes. */
+    /** Each country's form (`in`, `jp`, `br`, `eg`, `id`, `vn`, `pk`, `bd`, `cn`, `sg`, `de`, `at`, `ch`, `li`, `lu`, `be`, `pt`, `ao`, `mz`, `cv`, `gw`, `st`, `tl`, `gq`, `co`, `pe`, `ru`, `by`, `kz`, `kg`) as it is in the browser now, sent by the page as it changes. */
     forms: {
       in: {},
       jp: {},
@@ -972,6 +1041,8 @@ export async function startMockAts(
       st: {},
       tl: {},
       gq: {},
+      co: {},
+      pe: {},
       ru: {},
       by: {},
       kz: {},
@@ -1196,7 +1267,7 @@ export async function startMockAts(
       }
       // The other German-speaking countries and the Portuguese-speaking ones: the same posting in
       // each country's city.
-      const dach = /^\/(at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq)\/jobs\/1$/.exec(path);
+      const dach = /^\/(at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|co|pe)\/jobs\/1$/.exec(path);
       if (dach) {
         const [country, city] = (
           {
@@ -1213,10 +1284,26 @@ export async function startMockAts(
             st: ['São Tomé', 'São Tomé'],
             tl: ['Timor-Leste', 'Díli'],
             gq: ['Guinea Ecuatorial', 'Malabo'],
+            co: ['Colombia', 'Bogotá'],
+            pe: ['Perú', 'Lima'],
           } as const
         )[
           dach[1] as
-            'at' | 'ch' | 'li' | 'lu' | 'be' | 'pt' | 'ao' | 'mz' | 'cv' | 'gw' | 'st' | 'tl' | 'gq'
+            | 'at'
+            | 'ch'
+            | 'li'
+            | 'lu'
+            | 'be'
+            | 'pt'
+            | 'ao'
+            | 'mz'
+            | 'cv'
+            | 'gw'
+            | 'st'
+            | 'tl'
+            | 'gq'
+            | 'co'
+            | 'pe'
         ];
         return send(
           response,
@@ -1263,7 +1350,7 @@ export async function startMockAts(
         );
       }
       const form =
-        /^\/(in|jp|br|eg|id|vn|pk|bd|cn|sg|de|at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ru|by|kz|kg)\/(apply|state)$/.exec(
+        /^\/(in|jp|br|eg|id|vn|pk|bd|cn|sg|de|at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|co|pe|ru|by|kz|kg)\/(apply|state)$/.exec(
           path,
         );
       if (form) {

@@ -106,12 +106,8 @@ export const PE_PACK: CountryPack = {
       id: 'dni',
       labels: {
         es: [
-          'Número de DNI',
-          'N.º de DNI',
-          'Nro. de DNI',
-          'Nro. DNI',
-          'DNI/CE',
-          'DNI o CE',
+          'DNI',
+          'D.N.I.',
           'Documento Nacional de Identidad',
           'Documento de identidad',
           'Número de documento',
@@ -122,7 +118,7 @@ export const PE_PACK: CountryPack = {
         ],
         en: ['DNI number', 'National identity document', 'Document number', 'Document type'],
       },
-      exact: { es: ['DNI', 'D.N.I.', 'Documento'], en: ['DNI'] },
+      exact: { es: ['Documento'] },
     },
     {
       id: 'carne-extranjeria',
@@ -139,10 +135,9 @@ export const PE_PACK: CountryPack = {
     {
       id: 'ruc',
       labels: {
-        es: ['Número de RUC', 'N.º de RUC', 'Nro. de RUC', 'Registro Único de Contribuyentes'],
+        es: ['RUC', 'R.U.C.', 'Registro Único de Contribuyentes'],
         en: ['RUC number', 'Tax identification number'],
       },
-      exact: { es: ['RUC', 'R.U.C.'], en: ['RUC'] },
     },
     {
       // A pension fund member's code.

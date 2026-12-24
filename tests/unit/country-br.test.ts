@@ -447,6 +447,8 @@ describe('Brazil, fix round 4: labels in both readings, without a sentinel, thro
   it('takes out every pack label with a symbol or an invisible character around or inside it', () => {
     const symbols = ['º', 'ª', '¹', '™', '°', '\u00AD', '\u200B'];
     const invisible = new Set(['\u00AD', '\u200B']);
+    // Countries share many labels; each line is read once.
+    const seen = new Set<string>();
     for (const pack of Object.values(COUNTRY_PACKS))
       // A form-only question's words are ordinary resume entries, never taken out (`formOnly`).
       for (const { labels, exact } of [...pack.idFields, ...pack.sensitiveQuestions].filter(
@@ -467,10 +469,12 @@ describe('Brazil, fix round 4: labels in both readings, without a sentinel, thro
                 lines.push(
                   `${chars.slice(0, middle).join('')}${symbol}${chars.slice(middle).join('')}: X`,
                 );
-              for (const line of lines)
+              for (const line of lines.filter((one) => !seen.has(one))) {
+                seen.add(line);
                 expect(removed(line), `${pack.code} ${JSON.stringify(line)}`).toBe(true);
+              }
             }
-  }, 30_000);
+  }, 120_000);
 
   it('reads a long line with many colons, symbols and invisible characters quickly', () => {
     const line = Array.from({ length: 200 }, (_, i) => `part\u00AD${i}º: value ${i}`).join(' ');

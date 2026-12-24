@@ -62,6 +62,43 @@ const FORM_OVERRIDES: Record<string, Partial<Entry>> = {
   AR: { z: '\\d{4}|[A-HJ-NP-Z]\\d{4}[A-Z]{3}' },
   // Chile: forms ask for the comuna apart ("Comuna"), which the bundled layout leaves out.
   CL: { f: '%N%n%O%n%A%n%D%n%Z %C%n%S', a: 'commune', s: 'region' },
+  // Colombia's area is the barrio, and its city (municipio) is always written.
+  CO: { a: 'neighborhood', r: 'ACS' },
+  // Peruvian forms ask the distrito, which the bundled layout leaves out, and the departamento, by
+  // the names forms use (24 departments and Callao: "Lima" and "Cusco", not the regional
+  // government's and "Cuzco"). The provincia between them isn't kept.
+  PE: {
+    f: '%N%n%O%n%A%n%D%n%C %Z%n%S',
+    a: 'district',
+    s: 'department',
+    k: [
+      ['Amazonas'],
+      ['Áncash', 'Ancash'],
+      ['Apurímac'],
+      ['Arequipa'],
+      ['Ayacucho'],
+      ['Cajamarca'],
+      ['Callao'],
+      ['Cusco', 'Cuzco'],
+      ['Huancavelica'],
+      ['Huánuco'],
+      ['Ica'],
+      ['Junín'],
+      ['La Libertad'],
+      ['Lambayeque'],
+      ['Lima', 'Municipalidad Metropolitana de Lima', 'Gobierno Regional de Lima'],
+      ['Loreto'],
+      ['Madre de Dios'],
+      ['Moquegua'],
+      ['Pasco'],
+      ['Piura'],
+      ['Puno'],
+      ['San Martín'],
+      ['Tacna'],
+      ['Tumbes'],
+      ['Ucayali'],
+    ],
+  },
 };
 
 export const ADDRESS_COUNTRIES: CountryCode[] = Object.keys(DATA).sort();

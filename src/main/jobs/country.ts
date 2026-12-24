@@ -267,6 +267,9 @@ const CITIES: Record<CountryCode, string[]> = {
     'Teresina',
     'São Luís',
     'Aracaju',
+    // Not Lima, Peru.
+    'Nova Lima',
+    'Lima Duarte',
   ],
   EG: [
     'Cairo',
@@ -957,6 +960,8 @@ const CITIES: Record<CountryCode, string[]> = {
     'Beira Baixa',
     'Beira Interior',
     'Beira Litoral',
+    // Not Lima, Peru.
+    'Ponte de Lima',
   ],
   AO: ['Luanda', 'Huambo', 'Benguela', 'Lobito', 'Lubango', 'Cabinda', 'Malanje', 'Soyo'],
   MZ: ['Maputo', 'Matola', 'Beira', 'Nampula', 'Quelimane', 'Chimoio', 'Nacala', 'Lichinga'],
@@ -1020,6 +1025,63 @@ const CITIES: Record<CountryCode, string[]> = {
     'Bío Bío',
     'Bio Bio',
     'Santiago Centro',
+  ],
+  // Left out, since other countries have them too: Cartagena (Spain), Armenia, Florencia, Palmira.
+  // After a comma and the code ("Cartagena, CO") they are in PLACES.
+  CO: [
+    'Bogotá',
+    'Bogota',
+    'Medellín',
+    'Medellin',
+    'Cali',
+    'Barranquilla',
+    'Cartagena de Indias',
+    'Bucaramanga',
+    'Floridablanca',
+    'Cúcuta',
+    'Cucuta',
+    'Pereira',
+    'Dosquebradas',
+    'Manizales',
+    'Ibagué',
+    'Ibague',
+    'Villavicencio',
+    'Santa Marta',
+    'San Juan de Pasto',
+    'Neiva',
+    'Montería',
+    'Monteria',
+    'Valledupar',
+    'Popayán',
+    'Popayan',
+    'Sincelejo',
+    'Riohacha',
+    'Tunja',
+    'Quibdó',
+    'Quibdo',
+    'Envigado',
+    'Itagüí',
+    'Itagui',
+    'Soacha',
+    'Zipaquirá',
+    'Zipaquira',
+    'Barrancabermeja',
+    'Boyaca',
+    'Quindio',
+  ],
+  // Left out: Trujillo (Spain, Venezuela, Honduras), San Isidro and Miraflores. The departments,
+  // Lima and Cusco among them, come from the address data.
+  PE: [
+    'Chiclayo',
+    'Chimbote',
+    'Huancayo',
+    'Iquitos',
+    'Juliaca',
+    'Pucallpa',
+    'Sullana',
+    'Tarapoto',
+    'Huaraz',
+    'Moyobamba',
   ],
 };
 
@@ -1189,6 +1251,23 @@ const PLACES: Record<CountryCode, string[]> = {
     'Sachsen',
     'Niedersachsen',
   ],
+  // "Cartagena, CO" is Colombia; "Denver, CO" Colorado.
+  CO: [
+    'Cartagena',
+    'Armenia',
+    'Florencia',
+    'Palmira',
+    'Pasto',
+    'Rionegro',
+    'Buenaventura',
+    'Córdoba',
+    'Santander',
+    'Bolívar',
+    'Magdalena',
+    'Caldas',
+    'Huila',
+    'Meta',
+  ],
 };
 
 /** Places of Puerto Rico, whose code "PR" is also Brazil's Paraná: a US territory only after one of these. */
@@ -1292,6 +1371,23 @@ const AMBIGUOUS_PLACES = new Set(
     'misiones',
     'río negro',
     'los ríos',
+    // Departments of Colombia and Peru whose names are also other countries' places (Argentina,
+    // Spain, Venezuela, El Salvador, Mexico, Brazil, Angola, the US), a bank's or a company's.
+    'córdoba',
+    'cordoba',
+    'santander',
+    'sucre',
+    'bolívar',
+    'magdalena',
+    'caldas',
+    'cesar',
+    'meta',
+    'huila',
+    'la libertad',
+    'san martín',
+    'loreto',
+    'junín',
+    'pasco',
   ].map((name) => normalize(name)),
 );
 
@@ -1471,6 +1567,13 @@ function fromLastPart(
         return brazil ? 'BR' : null;
       }
       if (REGION_CODES.BR!.has(last.text) && US_STATES.has(last.text) && brazil) return 'BR';
+      if (last.text === 'PE') {
+        // Peru's code and Pernambuco's: Brazil only with a sign of it (letters Spanish hasn't, or
+        // the site or form).
+        const peruvian = before.some(({ text }) => isPlaceOf(text, 'PE'));
+        const pernambuco = brazilHint || before.some(({ text }) => /[ãõçâêô]/i.test(text));
+        return pernambuco && !peruvian ? 'BR' : 'PE';
+      }
       if (last.text === 'IN') {
         // India's code and Indiana's: an Indian place, a known Indiana town, or unknown.
         if (before.some(({ text }) => isPlaceOf(text, 'IN'))) return 'IN';
@@ -1586,6 +1689,8 @@ function fromRegion(location: string, anywhere = false): CountryCode | null {
 function fromHost(url: string): CountryCode | null {
   const host = URL.parse(url)?.hostname.toLowerCase();
   const tld = host?.split('.').at(-1);
+  // ".co" is sold worldwide, but these names under it are Colombia's.
+  if (host && /\.(?:com|gov|edu|org)\.co$/.test(host)) return 'CO';
   if (!tld || !/^[a-z]{2}$/.test(tld) || WORLD_TLDS.has(tld)) return null;
   const code = tld === 'uk' ? 'GB' : tld.toUpperCase();
   return ADDRESS_COUNTRIES.includes(code) ? code : null;

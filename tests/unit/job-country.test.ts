@@ -943,3 +943,20 @@ describe('which Portuguese a form is read in, as the apply setup finds it', () =
     expect(formOf('Remote', 'pt-PT')).toBe('pt-PT');
   });
 });
+
+describe('jobCountryOf, Colombia and Peru', () => {
+  it('reads their cities, and leaves "CO" and "Lima" after a US place to the US', () => {
+    const cases: [string, string | null][] = [
+      ['Bogotá', 'CO'],
+      ['Barranquilla', 'CO'],
+      ['Cartagena, CO', 'CO'],
+      ['Denver, CO', 'US'],
+      ['Lima', 'PE'],
+      ['Arequipa', 'PE'],
+      ['Lima, OH', 'US'],
+      ['Recife, PE', 'BR'],
+      ['Cartagena', null],
+    ];
+    for (const [place, country] of cases) expect(of(place), place).toBe(country);
+  });
+});

@@ -624,6 +624,34 @@ const chileanProfile = lusophoneProfile(
   'CLP',
   24000000,
 );
+const colombianProfile = lusophoneProfile(
+  { firstName: 'Laura', lastName: 'Restrepo Gómez' },
+  '+57 300 123 4567',
+  {
+    street: 'Calle 10 # 43-21, Apto 502',
+    area: 'El Poblado',
+    city: 'Medellín',
+    region: 'Antioquia',
+    postalCode: '050021',
+    country: 'CO',
+  },
+  'COP',
+  96000000,
+);
+const peruvianProfile = lusophoneProfile(
+  { firstName: 'Rosa', lastName: 'Quispe Huamán' },
+  '+51 987 654 321',
+  {
+    street: 'Av. Larco 1301',
+    area: 'Miraflores',
+    city: 'Lima',
+    region: 'Lima',
+    postalCode: '15074',
+    country: 'PE',
+  },
+  'PEN',
+  84000,
+);
 const austrianJob = jobIn('Acme Austria', 'Wien');
 const swissJob = jobIn('Acme Switzerland', 'Genève');
 const liechtensteinJob = jobIn('Acme Liechtenstein', 'Vaduz');
@@ -922,6 +950,8 @@ const argentina = {
   code: 'ar',
 };
 const chile = { profile: chileanProfile, job: jobIn('Acme Chile', 'Santiago, Chile'), code: 'cl' };
+const colombia = { profile: colombianProfile, job: jobIn('Acme Colombia', 'Bogotá'), code: 'co' };
+const peru = { profile: peruvianProfile, job: jobIn('Acme Perú', 'Lima'), code: 'pe' };
 const russia = { profile: russianProfile, job: russianJob, code: 'ru' };
 const belarus = { profile: belarusianProfile, job: belarusianJob, code: 'by' };
 const kazakhstan = { profile: kazakhProfile, job: kazakhJob, code: 'kz' };
@@ -2877,5 +2907,83 @@ test.describe('Kyrgyzstan', () => {
       phone: '996555123456',
       registration: { holds: ['ул. Ленина', 'Ош', '723500'], not: 'Киевская' },
     });
+  });
+});
+
+test.describe('Colombia', () => {
+  test('fills the municipio and departamento, and leaves the documento, EPS, RH and estrato', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: colombia,
+      shows: ['Laura', 'Restrepo Gómez', 'Calle 10 # 43-21, Apto 502', 'Medellín', 'Antioquia'],
+      yourself: [
+        'Tipo de documento',
+        'Número de documento',
+        'Ciudad de expedición',
+        'Fecha de nacimiento',
+        'Estado civil',
+        'EPS',
+        'Fondo de pensiones',
+        'RH',
+        'Estrato',
+      ],
+      form: {
+        nombres: 'Laura',
+        apellidos: 'Restrepo Gómez',
+        email: 'laura.restrepo@example.com',
+        direccion: 'Calle 10 # 43-21, Apto 502',
+        barrio: 'El Poblado',
+        municipio: 'Medellín',
+        departamento: 'Antioquia',
+        salario: '96000000',
+        tipoDocumento: '',
+        documento: '',
+        expedicion: '',
+        dob: '',
+        estadoCivil: '',
+        eps: '',
+        pensiones: '',
+        rh: '',
+        estrato: '',
+      },
+      note: GERMAN_NOTE('Colombia'),
+      rtlProbe: 'Número de documento',
+    });
+    expect(site.state.forms.co.celular?.replace(/\D/g, '')).toContain('3001234567');
+  });
+});
+
+test.describe('Peru', () => {
+  test('fills the distrito and departamento, asks the provincia and last pay, and leaves the DNI and RUC', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: peru,
+      shows: ['Rosa', 'Quispe Huamán', 'Av. Larco 1301', 'Miraflores', 'Lima'],
+      yourself: ['DNI', 'Fecha de nacimiento', 'Sistema de pensiones', 'RUC'],
+      form: {
+        nombres: 'Rosa',
+        apellidos: 'Quispe Huamán',
+        email: 'rosa.quispe@example.com',
+        direccion: 'Av. Larco 1301',
+        distrito: 'Miraflores',
+        provincia: '',
+        departamento: 'Lima',
+        salario: '84000',
+        ultima: '',
+        dni: '',
+        dob: '',
+        pensiones: '',
+        ruc: '',
+      },
+      note: null,
+      rtlProbe: 'DNI',
+    });
+    expect(site.state.forms.pe.celular?.replace(/\D/g, '')).toContain('987654321');
   });
 });

@@ -956,6 +956,150 @@ const CITIES: Record<CountryCode, string[]> = {
   ST: ['São Tomé', 'Sao Tome'],
   TL: ['Dili', 'Díli', 'Baucau', 'Maliana'],
   GQ: ['Malabo', 'Ebebiyín', 'Ebebiyin', 'Mongomo'],
+  // Spain and Mexico. Names they share with each other or with other countries ("Valencia",
+  // "Guadalajara", "León", "Mérida", "Córdoba") are AMBIGUOUS_PLACES; the site tells some apart
+  // (SHARED_NAMES).
+  ES: [
+    'Madrid',
+    'Barcelona',
+    'Sevilla',
+    'Seville',
+    'Zaragoza',
+    'Málaga',
+    'Malaga',
+    'Murcia',
+    'Palma de Mallorca',
+    'Mallorca',
+    'Bilbao',
+    'Bizkaia',
+    'Gipuzkoa',
+    'Donostia',
+    'Vitoria-Gasteiz',
+    'Alicante',
+    'Alacant',
+    'Elche',
+    'Valladolid',
+    'Vigo',
+    'A Coruña',
+    'A Coruna',
+    'La Coruna',
+    'Santiago de Compostela',
+    'Gijón',
+    'Gijon',
+    'Oviedo',
+    'Santa Cruz de Tenerife',
+    'Tenerife',
+    'Gran Canaria',
+    'Pamplona',
+    'Iruña',
+    'Logroño',
+    'Almería',
+    'Almeria',
+    'Cádiz',
+    'Cadiz',
+    'Jaén',
+    'Jaen',
+    'Cáceres',
+    'Castellón de la Plana',
+    'Castelló',
+    'Gerona',
+    'Lleida',
+    'Tarragona',
+    'Terrassa',
+    'Sabadell',
+    'Badalona',
+    "L'Hospitalet de Llobregat",
+    'Hospitalet de Llobregat',
+    'Sant Cugat del Vallès',
+    'Getafe',
+    'Móstoles',
+    'Mostoles',
+    'Leganés',
+    'Alcobendas',
+    'Alcalá de Henares',
+    'Alcala de Henares',
+    'Las Rozas',
+    'Pozuelo de Alarcón',
+    'Marbella',
+    'Jerez de la Frontera',
+    'Andalucía',
+    'Andalusia',
+    'Aragón',
+    'Canarias',
+    'Canary Islands',
+    'Castilla y León',
+    'Castilla-La Mancha',
+    'Cataluña',
+    'Catalunya',
+    'Catalonia',
+    'Comunidad de Madrid',
+    'Comunidad Valenciana',
+    'Comunitat Valenciana',
+    'Extremadura',
+    'País Vasco',
+    'Euskadi',
+    'Basque Country',
+    'Illes Balears',
+    'Balearic Islands',
+  ],
+  MX: [
+    'CDMX',
+    'Mexico City',
+    'Monterrey',
+    'Tijuana',
+    'Ciudad Juárez',
+    'Ciudad Juarez',
+    'Zapopan',
+    'Tlaquepaque',
+    'Mexicali',
+    'Ensenada',
+    'Cancún',
+    'Cancun',
+    'Playa del Carmen',
+    'Queretaro',
+    'Santiago de Querétaro',
+    'San Luis Potosi',
+    'Michoacan',
+    'Yucatan',
+    'Nuevo Leon',
+    'Estado de Mexico',
+    'Edomex',
+    'Coahuila',
+    'Toluca',
+    'Saltillo',
+    'Torreón',
+    'Torreon',
+    'Hermosillo',
+    'Culiacán',
+    'Culiacan',
+    'Mazatlán',
+    'Mazatlan',
+    'Acapulco',
+    'Morelia',
+    'Reynosa',
+    'Nuevo Laredo',
+    'Ciudad Victoria',
+    'Tampico',
+    'Villahermosa',
+    'Tuxtla Gutiérrez',
+    'Tuxtla Gutierrez',
+    'Cuernavaca',
+    'Pachuca',
+    'Celaya',
+    'Irapuato',
+    'Silao',
+    'San Pedro Garza García',
+    'San Pedro Garza Garcia',
+    'San Nicolás de los Garza',
+    'Apodaca',
+    'Naucalpan',
+    'Tlalnepantla',
+    'Ecatepec',
+    'Cuautitlán Izcalli',
+    'Puerto Vallarta',
+    'Los Cabos',
+    'Los Mochis',
+  ],
 };
 
 /**
@@ -1101,6 +1245,11 @@ const REGION_CODES: Record<CountryCode, Set<string>> = {
   BR: new Set(
     'AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR SC SP SE TO'.split(' '),
   ),
+  // Mexico's two-letter codes (the CURP's, and those of "Monterrey, NL" and "Tijuana, BC"), without
+  // the US states' (CO, MI, MN, MO, MS, MT): "Durango, CO" is Colorado's.
+  MX: new Set(
+    'AS BC BS CC CH CL CM CS DF DG GR GT HG JC MC NL NT OC PL QR QT SL SP SR TC TL TS'.split(' '),
+  ),
 };
 
 /** Places of a country whose code is also a US state's, which the address data doesn't list. */
@@ -1188,6 +1337,20 @@ const SHARED_NAMES: Record<string, CountryCode[]> = {
   luxembourg: ['LU', 'BE'],
   luxemburg: ['LU', 'BE'],
   freiburg: ['DE', 'CH'],
+  // Ambiguous on their own (AMBIGUOUS_PLACES): only the site of one of these countries decides.
+  valencia: ['ES', 'VE'],
+  córdoba: ['ES', 'AR', 'MX', 'CO'],
+  guadalajara: ['MX', 'ES'],
+  león: ['MX', 'ES', 'NI'],
+  mérida: ['MX', 'ES', 'VE'],
+  granada: ['ES', 'NI'],
+  salamanca: ['ES', 'MX'],
+  zamora: ['ES', 'MX'],
+  durango: ['MX', 'ES'],
+  toledo: ['ES'],
+  cartagena: ['CO', 'ES'],
+  santander: ['ES', 'CO'],
+  cuenca: ['EC', 'ES'],
 };
 
 /** Belgium's province of Luxembourg, which is not the country: "province de Luxembourg", "Luxemburg (provincie)". */
@@ -1214,6 +1377,31 @@ const AMBIGUOUS_PLACES = new Set(
     'fogo',
     'brava',
     'bata',
+    // Spain, Mexico and the rest of Latin America, and US towns (Toledo, Valencia, Durango).
+    'valencia',
+    'valència',
+    'córdoba',
+    'cordoba',
+    'guadalajara',
+    'león',
+    'leon',
+    'mérida',
+    'merida',
+    'granada',
+    'la rioja',
+    'salamanca',
+    'zamora',
+    'durango',
+    'toledo',
+    'cartagena',
+    'santander',
+    'cuenca',
+    // Mexican state abbreviations that are ordinary words ("Camp Hill", "Ver mapa").
+    'camp',
+    'col',
+    'sin',
+    'son',
+    'ver',
   ].map((name) => normalize(name)),
 );
 
@@ -1325,7 +1513,10 @@ function phrases(text: string): string[] {
 
 /** A country code as people write it: UK means GB. */
 const codeOf = (text: string): CountryCode | null =>
-  /^uk$/i.test(text) ? 'GB' : countryCodeOf(text);
+  /^uk$/i.test(text) ? 'GB' : isGranada(text) ? null : countryCodeOf(text);
+
+/** "Granada" is Grenada's name in Spanish, but in a job's location the city in Spain or Nicaragua. */
+const isGranada = (text: string) => normalize(text) === 'granada';
 
 /** The text's parts and the separator before each: a comma, or something else (dash, bracket). */
 function parts(location: string): { text: string; afterComma: boolean }[] {
@@ -1440,7 +1631,7 @@ function fromCountryName(location: string): CountryCode | null {
   const worded = location.replace(/\b(north|south|central|latin) america\b/gi, ' ');
   for (const phrase of phrases(worded)) {
     if (phrase.length < 3 || phrase === 'georgia') continue;
-    const code = countryCodeOf(phrase);
+    const code = codeOf(phrase);
     if (code) return code;
   }
   return null;
@@ -1452,7 +1643,11 @@ const STREET_AFTER = new Set(
     ' ',
   ),
 );
-const STREET_BEFORE = new Set('rue avenue boulevard chaussee chaussée place'.split(' '));
+const STREET_BEFORE = new Set(
+  'rue avenue boulevard chaussee chaussée place calle avenida plaza paseo carretera calzada'.split(
+    ' ',
+  ),
+);
 const STREET_LINKS = new Set(['de', 'du', 'des', 'la', 'le', 'van', 'der', 'den']);
 
 /** Whether the words at `start` for `length` words are only the name of a street ("Essen Road"). */

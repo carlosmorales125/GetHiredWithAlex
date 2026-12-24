@@ -904,16 +904,19 @@ export interface Placement {
   whose: 'self' | 'other' | 'unsure';
 }
 
-/** Whether the job country's forms are in Spanish and never in Portuguese (Chile, not Equatorial Guinea). */
-function onlySpanishForms(jobCountry: CountryCode | null): boolean {
-  const pack =
+/**
+ * Whether "Municipio" and "Comuna" are read as Spanish: on a form in Spanish, unless the job
+ * country's forms are in Portuguese and not Spanish (Angola); on any form for a job where they are
+ * in Spanish and never Portuguese (Chile, not Equatorial Guinea).
+ */
+function readsSpanish(language: FormLanguage, jobCountry: CountryCode | null): boolean {
+  const forms: readonly FormLanguage[] =
     jobCountry !== null && Object.hasOwn(COUNTRY_PACKS, jobCountry)
-      ? COUNTRY_PACKS[jobCountry]
-      : null;
-  return (
-    pack?.formLanguages.includes('es') === true &&
-    !pack.formLanguages.some((language) => language.startsWith('pt'))
-  );
+      ? COUNTRY_PACKS[jobCountry]!.formLanguages
+      : [];
+  const spanish = forms.includes('es');
+  const portuguese = forms.some((code) => code.startsWith('pt'));
+  return language === 'es' ? spanish || !portuguese : spanish && !portuguese;
 }
 
 /**
@@ -933,7 +936,7 @@ export function mayPlace(
     !namesOtherParty(normalizeLabel(label)) &&
     !namesThing(label) &&
     !asksAcademicTitle(label) &&
-    !asksPortugueseDivision(label, language === 'es' || onlySpanishForms(jobCountry)) &&
+    !asksPortugueseDivision(label, readsSpanish(language, jobCountry)) &&
     !asksSpanishPart(label) &&
     !isNeverKept(label, label) &&
     !namesForbidden(label) &&

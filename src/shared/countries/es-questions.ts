@@ -61,15 +61,18 @@ export const SPANISH_FORM_QUESTIONS: Labelled = [
         'Situación familiar',
         'Situación conyugal',
         'Cargas familiares',
+        // Dependants; `yourself.ts` lets the people someone managed through ("Experiencia con
+        // personas a cargo").
+        'Personas a cargo',
+        'Personas a su cargo',
+        'Personas a tu cargo',
         'Dependientes económicos',
         'Con quién vives',
         'Con quién vive',
       ],
       en: ['Marital Status', 'Number of Children'],
     },
-    // "Personas a cargo" are dependants, or the people someone manages ("Experiencia con personas
-    // a cargo"): only as the whole label.
-    exact: { es: ['Hijos', 'Personas a cargo', 'Personas a su cargo'] },
+    exact: { es: ['Hijos'] },
   },
   {
     // The name a transgender person is known by: never filled from the given name.

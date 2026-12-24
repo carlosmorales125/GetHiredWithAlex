@@ -1709,10 +1709,15 @@ const ID_NUMBER =
  * ঠিকানা") and no number: the ID check lets it through, though it names the card.
  */
 export function asksCardAddress(label: string, language: FormLanguage = 'en'): boolean {
-  return (
-    labelKey(label, language) === 'registeredAddress' && !ID_NUMBER.test(normalizeLabel(label))
-  );
+  const text = normalizeLabel(label);
+  if (labelKey(label, language) !== 'registeredAddress' || ID_NUMBER.test(text)) return false;
+  // In Spanish the ID must qualify the address and be the last thing named: "Documento de identidad
+  // y domicilio" and "NIF y domicilio fiscal" ask for the ID too.
+  return language !== 'es' || SPANISH_CARD_ADDRESS.test(text) || asksRegistered(text, 'en');
 }
+/** "Domicilio según DNI", "Domicilio que figura en el INE", "Dirección de la cédula", and no more. */
+const SPANISH_CARD_ADDRESS =
+  /^(?:(?:tu|su|mi) )?(?:direcci[óo]n|domicilio|calle)(?: (?:complet[oa]|actual|particular))? (?:seg[úu]n|que (?:figura|aparece|consta) en|como (?:figura|aparece|consta) en|registrad[oa] en|conforme a|del?|en) ?(?:el |la |su |tu |mi )?(?:dni|ine|c[ée]dula(?: de (?:identidad|ciudadan[íi]a))?|documento(?: nacional)? de identidad)(?: vigente)?$/u;
 
 /**
  * Words that ask for a name in Latin letters: pinyin (姓名拼音), an English name (英文名,
@@ -2076,6 +2081,20 @@ export const FAMILY_WORDS: readonly string[] = [
   'hijo',
   'hija',
   'hijos',
+  'hijas',
+  'pareja',
+  'hermano',
+  'hermana',
+  'hermanos',
+  'hermanas',
+  'abuelo',
+  'abuela',
+  'abuelos',
+  'concubino',
+  'concubina',
+  'novio',
+  'novia',
+  'conviviente',
   // French
   'père',
   'mère',
@@ -2848,6 +2867,8 @@ export function labelKey(label: string, language: FormLanguage = 'en'): FieldKey
   const key = nameKeyOrOther(label, language);
   const text = normalizeLabel(label);
   if (key && asksAnother(key, text, language)) return null;
+  // "Nombre de usuario" isn't the person's name. Only here: for the guards it stays a name.
+  if (key && NAME_KEYS.has(key) && SPANISH_THING_NAME.test(text)) return null;
   // "Company name", "Reference email", "Spouse's phone": never the person's own.
   return key && OWN_KEYS.has(key) && namesOtherParty(text) ? null : key;
 }
@@ -2916,10 +2937,7 @@ function nameKeyOrOther(label: string, language: FormLanguage): FieldKey | null 
   const key = nameKeyOrOtherOf(text, language);
   // "Building Name", "Name of the estate": a thing's name, never the person's.
   if (key && NAME_KEYS.has(key) && THING_NAME.test(text)) return null;
-  // Someone else's name stays a name for the guards ("Nombre de la empresa"), as in `fieldKey`.
-  return key && NAME_KEYS.has(key) && SPANISH_THING_NAME.test(text) && !namesOtherParty(text)
-    ? null
-    : key;
+  return key;
 }
 
 function nameKeyOrOtherOf(text: string, language: FormLanguage): FieldKey | null {

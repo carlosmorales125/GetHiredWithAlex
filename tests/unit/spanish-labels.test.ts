@@ -1,8 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { packFor } from '@shared/countries';
-import { asksPortugueseDivision, labelKey } from '../../src/main/fill/field-labels';
+import {
+  asksCardAddress,
+  asksPortugueseDivision,
+  fieldKey,
+  labelKey,
+} from '../../src/main/fill/field-labels';
 import { mayPlace, resolveField, type Profile } from '../../src/main/fill/resolve';
-import { isSensitiveLabel } from '../../src/main/fill/yourself';
+import { isSensitiveLabel, yourselfReason } from '../../src/main/fill/yourself';
 import { clickKind } from '../../src/main/harness/guards/submit';
 import { item } from '../fixtures/forms/common-fields';
 
@@ -234,7 +239,6 @@ describe('Spanish sensitive questions', () => {
       'Antecedentes laborales',
       'Antecedentes académicos',
       'Experiencia con personas a cargo',
-      '¿Cuántas personas a cargo tuviste?',
       'Tipo de contrato',
       'Estado',
       'Estado de la solicitud',
@@ -293,4 +297,81 @@ describe('Spanish buttons', () => {
 
 it('has the Spanish questions in the packs', () => {
   expect(packFor('GQ')!.sensitiveQuestions.map(({ id }) => id)).toContain('social-class');
+});
+
+describe('what the guards caught before stays caught (security review)', () => {
+  const reason = (label: string) => yourselfReason(label, 'es', 'GQ');
+  it('lifts the ID check only for an address the ID qualifies', () => {
+    for (const label of [
+      'Documento de identidad y domicilio',
+      'Domicilio y documento de identidad',
+      'DNI / Domicilio',
+      'NIF y domicilio fiscal',
+      'NIF, domicilio legal',
+      'Domicilio fiscal y NIF',
+      'Domicilio según documento de identidad y NIF',
+      'Dirección y número de documento de identidad',
+      'Documento de identidad',
+    ])
+      expect(asksCardAddress(label, 'es'), label).toBe(false);
+    for (const label of [
+      'Documento de identidad y domicilio',
+      'NIF y domicilio fiscal',
+      'NIF, domicilio legal',
+      'Domicilio y documento de identidad',
+    ])
+      expect(reason(label), label).toBe('id');
+    for (const label of [
+      'Domicilio según DNI',
+      'Domicilio que figura en el INE',
+      'Dirección según documento de identidad',
+      'Dirección de la cédula',
+    ])
+      expect(asksCardAddress(label, 'es'), label).toBe(true);
+    // Fiscal and legal pick the registered address, and name no card.
+    expect(labelKey('Domicilio fiscal', 'es')).toBe('registeredAddress');
+    expect(asksCardAddress('Domicilio fiscal', 'es')).toBe(false);
+  });
+  it('keeps every name a name for the guards, while filling none of them', () => {
+    for (const label of ['Nombre de usuario', 'Nombre del puesto', 'Nombre de su pareja']) {
+      expect(fieldKey(label, 'es'), label).toBe('firstName');
+      expect(labelKey(label, 'es'), label).toBeNull();
+      expect(mayPlace(label, 'es'), label).toBe(false);
+      expect(read(label), label).not.toBe('Ana');
+    }
+  });
+  it('leaves a relative’s name to the person', () => {
+    for (const who of 'pareja hermano hermana abuelo abuela concubino concubina novio novia conviviente'.split(
+      ' ',
+    ))
+      expect(isSensitiveLabel(`Nombre de ${who}`, undefined, 'fill'), who).toBe(true);
+  });
+  it('leaves dependants to the person, and people managed as an ordinary question', () => {
+    for (const label of [
+      'Personas a cargo',
+      '¿Tiene personas a cargo?',
+      '¿Tienes personas a cargo?',
+      'Número de personas a cargo',
+      '¿Cuántas personas a cargo tiene?',
+      '¿Cuántas personas a cargo tuviste?',
+      'Personas a su cargo',
+      'Familiares o personas a cargo',
+      'Hijos o personas a cargo (equipo familiar)',
+    ])
+      expect(isSensitiveLabel(label, undefined, 'fill'), label).toBe(true);
+    for (const label of [
+      'Experiencia con personas a cargo',
+      '¿Tuviste equipo o personas a cargo?',
+      'Experiencia en gestión de personas a su cargo',
+    ])
+      expect(isSensitiveLabel(label, undefined, 'fill'), label).toBe(false);
+    expect(isSensitiveLabel('Estado civil y experiencia con personas a cargo')).toBe(true);
+  });
+  it('lets no model place a Portuguese division for a job where forms are in Portuguese', () => {
+    for (const country of ['PT', 'AO', 'MZ'])
+      for (const label of ['Municipio', 'Comuna'])
+        expect(mayPlace(label, 'es', country), `${label} ${country}`).toBe(false);
+    expect(mayPlace('Municipio', 'es', 'GQ')).toBe(true);
+    expect(mayPlace('Municipio', 'pt-PT', 'GQ')).toBe(false);
+  });
 });

@@ -1945,7 +1945,7 @@ const SHORT_NAME_RIGHT_BEFORE = new RegExp(
  * number is no document's. Any other number there is refused: when unsure, privacy wins.
  */
 const COUNTED_AFTER =
-  /^\s*(?:de\s+)?(?:records?|rows|users|people|customers|clients|transactions|events|messages|emails|lines|documents|registros|registos|filas|linhas|l[íi]neas|usuarios|usu[áa]rios|utilizadores|personas|pessoas|clientes|transacciones|transa[çc][õo]es|eventos|mensajes|mensagens|correos|documentos)(?![\p{L}\p{N}])/iu;
+  /^\s*(?:de\s+)?(?:records?|rows|users|people|customers|clients|transactions|events|messages|emails|registros|registos|filas|usuarios|usu[áa]rios|utilizadores|personas|pessoas|clientes|transacciones|transa[çc][õo]es|eventos|mensajes|mensagens|correos)(?![\p{L}\p{N}])/iu;
 
 /**
  * A passport or ID card number next to its name: two capital letters and seven digits (Belarus'

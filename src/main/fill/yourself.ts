@@ -194,15 +194,32 @@ function stemPatterns(stem: string): RegExp[] {
   return patterns;
 }
 
+/** Spanish words that make "personas a cargo" the people someone managed, and those that don't. */
+const MANAGING =
+  /(?<!\p{L})(?:experiencia|equipos?|liderazgo|liderar|liderado|gestion|gestionar|supervision|supervisar|supervisado)(?!\p{L})/u;
+const DEPENDANTS = /(?<!\p{L})(?:famil|hij|depend|econom|convive|viv)/u;
+
+/**
+ * A folded label without "personas a cargo" where it clearly means the people someone managed
+ * ("Experiencia con personas a cargo"). Unclear ones keep it, so they are left to the person.
+ */
+function withoutManaged(text: string): string {
+  if (!text.includes('cargo') || !MANAGING.test(text) || DEPENDANTS.test(text)) return text;
+  return text
+    .replace(/personas a (?:su |tu )?cargo/gu, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
 /**
  * Whether a label holds one of these labels, in any of their languages: whole words, or anywhere
  * in scripts without spaces, or a word starting with one of their stems. Exact labels must be
  * the whole label, and count only as `exact` says.
  */
 function names(label: string, fields: Labelled, exact: ExactRule = true): boolean {
-  const texts = [...new Set([...foldLabel(label), ...foldLabel(withoutNotes(label))])].filter(
-    Boolean,
-  );
+  const texts = [
+    ...new Set([...foldLabel(label), ...foldLabel(withoutNotes(label))].map(withoutManaged)),
+  ].filter(Boolean);
   if (texts.length === 0) return false;
   const holdsAny = (one: string) =>
     foldedLabel(one).some(

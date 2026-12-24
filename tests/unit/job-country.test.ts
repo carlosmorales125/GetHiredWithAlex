@@ -838,6 +838,63 @@ describe('jobCountryOf, Portugal and the Portuguese-speaking countries', () => {
   });
 });
 
+describe('jobCountryOf, Argentina and Chile', () => {
+  it('reads their cities, provinces and regions', () => {
+    const cases: [string, string][] = [
+      ['Buenos Aires', 'AR'],
+      ['CABA', 'AR'],
+      ['Ciudad Autónoma de Buenos Aires', 'AR'],
+      ['Capital Federal, Argentina', 'AR'],
+      ['Rosario', 'AR'],
+      ['Rosario, Santa Fe', 'AR'],
+      ['Mendoza', 'AR'],
+      ['Mar del Plata, Buenos Aires', 'AR'],
+      ['Santiago del Estero', 'AR'],
+      ['Córdoba, Argentina', 'AR'],
+      ['San Juan, Argentina', 'AR'],
+      ['Santiago, Región Metropolitana', 'CL'],
+      ['Santiago de Chile', 'CL'],
+      ['Viña del Mar', 'CL'],
+      ['Valparaíso', 'CL'],
+      ['Concepción, Biobío', 'CL'],
+      ['Antofagasta', 'CL'],
+      ['Las Condes, Santiago', 'CL'],
+      ['Puerto Montt, Los Lagos', 'CL'],
+      // Never Lagos, in Nigeria.
+      ['Los Lagos', 'CL'],
+    ];
+    for (const [place, country] of cases) expect(of(place), place).toBe(country);
+  });
+  it('never places a name several countries share on its own', () => {
+    for (const place of [
+      'Santiago',
+      'Córdoba',
+      'La Rioja',
+      'Santa Cruz',
+      'Santa Fe',
+      'San Juan',
+      'San Luis',
+      'Formosa',
+      'Misiones',
+      'Río Negro',
+      'Los Ríos',
+      'Concepción',
+      'Los Ángeles',
+    ])
+      expect(['AR', 'CL'], place).not.toContain(of(place));
+  });
+  it('leaves the US towns of the same names in the US', () => {
+    for (const place of ['Santa Fe, NM', 'Santa Cruz, CA', 'La Plata, MD', 'Valparaiso, IN'])
+      expect(of(place), place).toBe('US');
+    expect(of('San Juan, PR')).toBe('US');
+    expect(of('Valparaiso')).not.toBe('CL');
+  });
+  it('reads Santiago on a Chilean site as Chile', () => {
+    expect(of('Santiago', 'https://empleos.example.cl/1')).toBe('CL');
+    expect(of('Santiago', 'https://empleos.example.es/1')).not.toBe('CL');
+  });
+});
+
 describe('which Portuguese a form is read in, as the apply setup finds it', () => {
   // As `fillSetup` does: the country from the tag as given, then the variety from the country.
   const formOf = (location: string, tag: string) =>

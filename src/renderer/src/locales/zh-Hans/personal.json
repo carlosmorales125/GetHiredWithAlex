@@ -184,6 +184,7 @@
         "district": "区",
         "suburb": "郊区",
         "village_township": "乡镇",
+        "commune": "市镇 (comuna)",
         "locality": "社区"
       },
       "city": "城市",

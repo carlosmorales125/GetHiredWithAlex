@@ -184,6 +184,7 @@
         "district": "ज़िला",
         "suburb": "उपनगर",
         "village_township": "गाँव या कस्बा",
+        "commune": "कम्यून (comuna)",
         "locality": "इलाका"
       },
       "city": "शहर",

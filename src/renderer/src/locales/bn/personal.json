@@ -184,6 +184,7 @@
         "district": "জেলা",
         "suburb": "শহরতলি",
         "village_township": "গ্রাম বা টাউনশিপ",
+        "commune": "কমিউন (comuna)",
         "locality": "স্থানীয় এলাকা"
       },
       "city": "শহর",

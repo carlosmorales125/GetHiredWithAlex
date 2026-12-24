@@ -1,0 +1,42 @@
+import type { CountryCode } from '@shared/countries';
+import { normalizeLabel, type FieldKey } from './field-labels';
+
+/**
+ * Labels that ask for a field only on forms of some countries, because elsewhere the same word
+ * asks for something else. Kept apart from `FIELD_LABELS`, whose words mean the same in a language
+ * wherever it is spoken.
+ */
+
+/** Where "Departamento" is an apartment. It is a region in Colombia, Peru and others. */
+const DEPARTAMENTO_IS_UNIT: ReadonlySet<CountryCode> = new Set(['AR', 'CL']);
+
+/**
+ * "Departamento", "Depto.", "Dpto.", "N° de depto", "Piso y departamento", "Casa/Depto",
+ * "Departamento u oficina", as the whole label. "Piso" alone (the floor) isn't one: Your details
+ * keep the floor and the apartment together, so it is asked. In some Argentine provinces a
+ * departamento is also a division of the province; the review shows what was filled.
+ */
+const APARTMENT =
+  /^(?:(?:n|no|nro|numero|número)(?: de)? )?(?:(?:piso|casa|block|torre) ?(?:y|o|\/|-)? ?)?(?:departamento|depto|dpto|dto)(?: ?(?:u|o|y|\/|-) ?(?:oficina|casa|piso|block|torre))?$/;
+
+/** "Comuna", "Comuna de residencia", as the whole label: "Comuna de nacimiento" isn't the home. */
+const COMUNA = /^comuna(?: de (?:residencia|domicilio))?$/;
+
+/** Whether a field asks for the Chilean comuna the person lives in. */
+export const asksComuna = (label: string): boolean => COMUNA.test(normalizeLabel(label));
+
+/**
+ * The field a label asks for on a form for a job in this country, when no word list knows it:
+ * the apartment in Argentina and Chile, and the comuna in Chile, which Your details keep as the
+ * area of a Chilean address (`FORM_OVERRIDES.CL`). Otherwise the key as given.
+ */
+export function countryKey(
+  key: FieldKey | null,
+  label: string,
+  jobCountry: CountryCode | null,
+): FieldKey | null {
+  if (key !== null || jobCountry === null) return key;
+  if (DEPARTAMENTO_IS_UNIT.has(jobCountry) && APARTMENT.test(normalizeLabel(label))) return 'unit';
+  if (jobCountry === 'CL' && asksComuna(label)) return 'area';
+  return key;
+}

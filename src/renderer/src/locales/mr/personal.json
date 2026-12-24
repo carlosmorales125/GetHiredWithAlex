@@ -184,6 +184,7 @@
         "district": "जिल्हा",
         "suburb": "उपनगर",
         "village_township": "गाव किंवा तालुका",
+        "commune": "कम्यून (comuna)",
         "locality": "परिसर"
       },
       "city": "शहर",

@@ -17,7 +17,7 @@ export interface AddressLayout {
   labels: {
     region:
       'state' | 'province' | 'prefecture' | 'county' | 'emirate' | 'district' | 'island' | 'region';
-    area: 'neighborhood' | 'district' | 'suburb' | 'village_township' | 'locality';
+    area: 'neighborhood' | 'district' | 'suburb' | 'village_township' | 'commune' | 'locality';
     postalCode: 'zip' | 'postal' | 'pin' | 'eircode';
   };
   postalPattern: RegExp | null;
@@ -58,6 +58,10 @@ const FORM_OVERRIDES: Record<string, Partial<Entry>> = {
   // Angola has no postal codes and Google's data no layout: forms ask the street, the bairro, the
   // município and the província, kept as the area, the city and the region.
   AO: { f: '%N%n%O%n%A%n%D%n%C%n%S', a: 'neighborhood', s: 'province', r: 'AC' },
+  // Argentina: the old four-digit postal code is still written, beside the full CPA ("C1425ABC").
+  AR: { z: '\\d{4}|[A-HJ-NP-Z]\\d{4}[A-Z]{3}' },
+  // Chile: forms ask for the comuna apart ("Comuna"), which the bundled layout leaves out.
+  CL: { f: '%N%n%O%n%A%n%D%n%Z %C%n%S', a: 'commune', s: 'region' },
 };
 
 export const ADDRESS_COUNTRIES: CountryCode[] = Object.keys(DATA).sort();
@@ -86,6 +90,7 @@ const AREA_LABELS: Record<string, AddressLayout['labels']['area']> = {
   district: 'district',
   suburb: 'suburb',
   village_township: 'village_township',
+  commune: 'commune',
 };
 
 const POSTAL_LABELS: Record<string, AddressLayout['labels']['postalCode']> = {

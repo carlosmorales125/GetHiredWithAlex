@@ -184,6 +184,7 @@
         "district": "الدائرة",
         "suburb": "الضاحية",
         "village_township": "القرية أو البلدة",
+        "commune": "البلدية (comuna)",
         "locality": "المنطقة المحلية"
       },
       "city": "المدينة",

@@ -37,6 +37,7 @@ import {
   type FieldKey,
 } from './field-labels';
 import { isNeverKept, namesForbidden } from '../harness/guards/private-details';
+import { asksComuna, countryKey } from './country-keys';
 import {
   holdsOtherSensitive,
   isSensitiveLabel,
@@ -403,7 +404,11 @@ function lookUp(
       return registered ? text(addressLine(registered.data, language), registered) : null;
     }
     case 'area':
-      return text(address?.data.area, address);
+      // A Chilean address keeps its comuna as the area: it fills only "Comuna", never "Barrio",
+      // and "Comuna" takes no other country's area.
+      return (countryCodeOf(address?.data.country ?? '') === 'CL') === asksComuna(label)
+        ? text(address?.data.area, address)
+        : null;
     case 'city':
       return text(address?.data.city, address);
     case 'region':
@@ -484,7 +489,7 @@ function lookUp(
  */
 const NOW_OR_BEFORE: Record<FormLanguage, readonly string[]> = {
   en: ['current', 'present', 'existing', 'last drawn', 'drawn', 'previous', 'last'],
-  es: ['actual', 'anterior', 'último'],
+  es: ['actual', 'anterior', 'último', 'última'],
   fr: ['actuel', 'actuelle', 'précédent', 'dernier'],
   de: [
     'aktuell',
@@ -871,7 +876,12 @@ export function resolveField(field: FormField, profile: Profile, placed?: Placem
   const key = bareNameKey(
     municipalityKey(
       districtKey(
-        registeredKey(labelKey(field.label, language), field.label, language, profile),
+        registeredKey(
+          countryKey(labelKey(field.label, language), field.label, profile.jobCountry),
+          field.label,
+          language,
+          profile,
+        ),
         field.label,
         profile.jobCountry,
         language,

@@ -53,7 +53,16 @@ const NO_COMMAS: ReadonlySet<CountryCode> = new Set(['JP']);
  * Countries that write the house number right after the street, with no comma ("Musterstraße 12a",
  * "Bahnhofstrasse 21", "Rue du Rhône 42", "Wetstraat 16").
  */
-const NUMBER_AFTER_SPACE: ReadonlySet<CountryCode> = new Set(['DE', 'AT', 'CH', 'LI', 'BE']);
+const NUMBER_AFTER_SPACE: ReadonlySet<CountryCode> = new Set([
+  'DE',
+  'AT',
+  'CH',
+  'LI',
+  'BE',
+  // UPU: "SAN MARTIN 230", "Moneda 1152".
+  'AR',
+  'CL',
+]);
 
 /**
  * The street with its house number, in the order the address's country writes them: "18 Magnolia

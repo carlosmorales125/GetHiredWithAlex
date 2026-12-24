@@ -184,6 +184,7 @@
         "district": "ضلع",
         "suburb": "مضافات",
         "village_township": "گاؤں یا قصبہ",
+        "commune": "کمیون (comuna)",
         "locality": "علاقہ"
       },
       "city": "شہر",

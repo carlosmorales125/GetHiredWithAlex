@@ -4,3 +4,5 @@ Every change a person using Alex would notice gets a line here in the same chang
 English, the way the v1.1.0 notes read. At release: copy this into the release, move it to
 docs/release-notes/v<version>.md, and start a new next.md.
 -->
+
+- Importing a resume that holds a very long run of spaces no longer freezes Alex for half a minute.

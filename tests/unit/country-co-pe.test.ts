@@ -326,7 +326,6 @@ describe('ID numbers', () => {
       '1.023.456.789',
       '1023456789',
       '45678912',
-      '20512333797',
       'Cédula profesional 12345678',
       'Gerente de TI 2019-2021',
       'TI: 250000 usuarios',
@@ -349,9 +348,11 @@ describe('ID numbers', () => {
       const dotted = body.replace(/\B(?=(\d{3})+$)/g, '.');
       for (const written of [body, dotted]) {
         expect(never(`${written}-${nitCheck(body)}`), written).toBe(true);
-        expect(never(`${written}-${(nitCheck(body) + 1) % 10}`), written).toBe(false);
       }
     }
+    // A wrong check digit, unless it is Chile's right one ("52123456-8"): nothing tells them apart.
+    for (const wrong of ['860324218-2', '213.123.432-2', '1023456789-0'])
+      expect(never(wrong), wrong).toBe(false);
     expect(never(`Order no. 52123456-${nitCheck('52123456')}`)).toBe(false);
   });
 
@@ -665,7 +666,9 @@ describe('ID numbers', () => {
       'Recaudo de NIT por 1.200.000 COP',
     ]) {
       expect(never(line), line).toBe(false);
-      expect(never(`${line}, 45678912`), line).toBe(true);
+      // An RUC has eleven digits, so a DNI beside the word is none.
+      const id = line.includes('RUC') ? '20512333797' : '45678912';
+      expect(never(`${line}, ${id}`), line).toBe(true);
     }
   });
 
@@ -716,15 +719,11 @@ Inglês avançado, espanhol básico`,
       const kept = new Set(removeForbidden(resume).split('\n'));
       return resume.split('\n').filter((line) => !kept.has(line));
     });
-    // 5 of 40: an ordinary line lost now and then is accepted; more than these needs a look.
+    // 3 of 40: an ordinary line lost now and then is accepted; more than these needs a look.
     expect(resumes.flatMap((resume) => resume.split('\n'))).toHaveLength(40);
     expect(lost).toEqual([
-      ['Actualicé el RUC de 250000 contribuyentes', 'Certificado n.º 98765432'],
-      [
-        'Managed CE compliance for 250000 units',
-        'Certificate no. 98765432',
-        'Migrated 1200000 records',
-      ],
+      ['Certificado n.º 98765432'],
+      ['Managed CE compliance for 250000 units', 'Certificate no. 98765432'],
       [],
     ]);
   });

@@ -385,9 +385,12 @@ export function removeForbidden(text: string): string {
 function removeForbiddenLines(text: string): string {
   /** Labels whose values haven't come yet. In a table, all labels can come before all values. */
   let waiting = 0;
+  /** The segment before this one, when it ends with a Colombian or Peruvian ID's name. */
+  let named = '';
   return text
     .split('\n')
-    .flatMap((line) => {
+    .flatMap((original) => {
+      const line = withoutCompanyNumbers(original);
       const written = line.split(SEPARATOR);
       // A label Alex never sends on, later on a segment: only the text before it stays. A
       // segment whose own label is never sent on goes whole.
@@ -420,13 +423,16 @@ function removeForbiddenLines(text: string): string {
         // by its strong shape, with or without a label; or a number right after the name of a
         // Portuguese-speaking country's ID or a passport or driving licence ("B.I. n.º 12345678").
         const plain = plainValue(segment);
+        const above = named;
+        named = plain.trim() === '' ? above : endsWithAndeanName(plain) ? plain : '';
+        if (above && holdsAndeanId(`${above}\n${plain}`)) return [];
         if (
           holdsNric(plain) ||
           holdsChineseId(plain) ||
           AO_BI.test(plain) ||
           holdsCitizenCard(plain) ||
           NAMED_LUSOPHONE_ID.test(plain) ||
-          holdsNamedAndean(plain, false)
+          holdsAndeanId(plain)
         )
           return [];
         return [visible, ...readSymbols(segment)].some(
@@ -2085,52 +2091,119 @@ const NAMED_LUSOPHONE_ID = new RegExp(
 );
 
 /**
- * A Colombian or Peruvian ID number, or a bank account, right after its name (sources in `co.ts`
- * and `pe.ts`). None but the NIT and the RUC has a check digit that is public, and their digits are
- * also phones, dates and amounts, so the name decides.
- * - The name: "CC", "CE", "PPT", "PTP", "PEP", "NUIP" and "CCI" in capitals only (a copy, a CE mark,
- *   a slide deck), with or without dots; "DNI", "NIT", "RUT", "RUC" and "CUSPP" in any case; and the
- *   names written out. "Cédula profesional" isn't one: Mexico's licence to practise.
- * - Then maybe a note in brackets, a number word ("No.", "Nro.", "n.º", "número"), ":", "#", "-" or
- *   "." and "es".
- * - Then six digits or more, whole, joined by hyphens, or in threes with dots or spaces
- *   ("1.023.456.789", "45 678 912"), or a code of capital letters and digits. Two years ("2014-2016")
- *   are a period, no ID.
+ * A Colombian or Peruvian ID number, or a bank account, beside its name (sources in `co.ts` and
+ * `pe.ts`). None but the NIT and the RUC has a check digit that is public, and their digits are
+ * also phones, dates and amounts, so the name decides, whatever the digits.
+ * - "CC", "CE", "PPT", "PTP", "PEP", "NUIP" and "CCI" in capitals (a copy, a CE mark, a slide deck),
+ *   with or without dots, or in any case with dots ("c.c."); every other name in any case.
+ *   "Cédula profesional" isn't one: Mexico's licence to practise.
  */
-const ANDEAN_NUMBER_WORD =
-  '(?:[Nn]\\.?\\s?[º°o]\\.?|[Nn][Rr][Oo]\\.?|NO\\.?|[Nn][úu]m(?:ero)?\\.?|[Nn]umber)';
-const ANDEAN_ID_NAME = [
-  `${NOT_AFTER_LETTER}(?:${['CC', 'CE', 'PPT', 'PTP', 'PEP', 'NUIP', 'CCI'].map(CAPS_NAME).join('|')})`,
-  `${NOT_AFTER_LETTER}(?:[Dd]\\.?[Nn]\\.?[Ii]\\.?|[Nn]\\.?[Ii]\\.?[Tt]\\.?|[Rr]\\.?[Uu]\\.?[TtCc]\\.?|[Cc][Uu][Ss][Pp][Pp])`,
-  '(?<![\\p{L}\\p{N}])(?:[Cc](?:é|É|e|E)dula(?: de (?:[Cc]iudadan[íi]a|[Ee]xtranjer[íi]a))?|CÉDULA(?: DE (?:CIUDADANÍA|EXTRANJERÍA))?|[Tt]arjeta de [Ii]dentidad|[Dd]ocumento (?:[Nn]acional )?de (?:[Ii]dentidad|[Ii]dentificaci[óo]n)|[Nn][úu]mero de (?:[Dd]ocumento|[Ii]dentificaci[óo]n)|[Cc]arn[ée]t? de [Ee]xtranjer[íi]a|[Pp]ermiso (?:por|de) [Pp]rotecci[óo]n [Tt]emporal|[Pp]ermiso (?:[Ee]special|[Tt]emporal) de [Pp]ermanencia|[Ll]ibreta [Mm]ilitar|[Bb]revete|[Ll]icencia de [Cc]onducci[óo]n|[Cc]uenta (?:[Bb]ancaria|[Ii]nterbancaria|[Cc]orriente|[Ss]ueldo|de [Aa]horros|de [Nn][óo]mina)|[Cc][óo]digo de [Cc]uenta [Ii]nterbancario)',
-].join('|');
-const ANDEAN_ID_NUMBER =
-  '(?!(?:19|20)\\d{2} ?- ?(?:19|20)\\d{2}(?!\\d))(?:(?=(?:\\d[. ]?){6})\\d{1,3}(?:[. ]\\d{3})+|(?=(?:[A-Z-]*\\d){6})[A-Z0-9]+(?:-[A-Z0-9]+)*)(?![\\p{L}\\p{N}])';
-const NAMED_ANDEAN_ID = new RegExp(
-  `(?:${ANDEAN_ID_NAME})(?![\\p{L}\\p{N}])(?:\\s*\\([^()\\n]{0,20}\\))?\\s*(?:${ANDEAN_NUMBER_WORD}\\s*)?[:：#.-]?\\s*(?:es\\s+(?:(?:el|la)\\s+)?)?${ANDEAN_ID_NUMBER}`,
+const ANDEAN_CAPS = ['CC', 'CE', 'PPT', 'PTP', 'PEP', 'NUIP', 'CCI'].map(CAPS_NAME).join('|');
+const ANDEAN_SHORT_NAME = new RegExp(
+  `${NOT_AFTER_LETTER}(?:${ANDEAN_CAPS}|[Cc]\\.\\s?[CcEe]\\.)(?![\\p{L}\\p{N}])`,
   'gu',
 );
-/**
- * Colombia's tarjeta de identidad, "TI" in capitals: also "tecnologías de la información", so only
- * before a number as long as the card's, ten digits from 1.000.000.000 or eleven.
- */
-const NAMED_TI = new RegExp(
-  `${NOT_AFTER_LETTER}${CAPS_NAME('TI')}(?![\\p{L}\\p{N}])\\s*(?:${ANDEAN_NUMBER_WORD}\\s*)?[:：#.-]?\\s*(?:1[. ]?\\d{3}[. ]?\\d{3}[. ]?\\d{3}|\\d{6}-?\\d{5})(?!\\d)`,
-  'u',
+const ANDEAN_LONG_NAME = new RegExp(
+  `${NOT_AFTER_LETTER}(?:d\\.?\\s?n\\.?\\s?i\\.?|n\\.?i\\.?t\\.?|r\\.?u\\.?[tc]\\.?|cuspp|pasaporte|c[ée]dula(?! profesional)(?: de (?:ciudadan[íi]a|extranjer[íi]a))?|tarjeta de identidad|documento (?:nacional )?de (?:identidad|identificaci[óo]n)|(?:n[úu]mero|n\\.?\\s?[º°o]\\.?|nro\\.?) (?:de )?(?:documento|identificaci[óo]n(?: tributaria)?|cuenta)|c[óo]digo de afiliado|carn[ée]t? de extranjer[íi]a|permiso (?:por|de) protecci[óo]n temporal|permiso (?:especial|temporal) de permanencia|libreta militar|brevete|licencia de conduc(?:ci[óo]n|ir)|registro [úu]nico (?:tributario|de contribuyentes)|cuenta (?:bancaria|interbancaria|corriente|sueldo|de ahorros|de n[óo]mina)|c[óo]digo de cuenta interbancario)(?![\\p{L}\\p{N}])`,
+  'giu',
 );
+/** "TI", the tarjeta de identidad: also information technology, so only beside a number as long. */
+const ANDEAN_TI = new RegExp(`${NOT_AFTER_LETTER}${CAPS_NAME('TI')}(?![\\p{L}\\p{N}])`, 'gu');
+const TI_DIGITS = /^(?:1\d{9}|\d{11})$/;
+
+/** Digits with a space, dot, slash or hyphen, maybe with spaces around it, between any two. */
+const ANDEAN_DIGITS = /\d(?:(?: ?[./-] ?| )?\d)*/gu;
+/** A code of letters and digits ("123456ABCDE1", "P-1234567"), six of them digits at least. */
+const ANDEAN_CODE = /^(?=(?:[A-Z-]*\d){6})[A-Z0-9]+(?:-[A-Z0-9]+)*(?![\p{L}\p{N}])/iu;
+/** What may stand right between a name and its number: a note in brackets, a number word, "es". */
+const ANDEAN_BESIDE =
+  /^\s*(?:\([^()\n]{0,20}\)\s*)?(?:(?:n\.?\s?[º°o]\.?|nro\.?|n[úu]m(?:ero)?\.?|number)\s*)?[:：#.,(-]*\s*(?:(?:es|is)\s+(?:(?:el|la)\s+)?)?(?:(?:n\.?\s?[º°o]\.?|nro\.?)\s*)?$/iu;
+/** Up to four words between them, none of a phone's, an amount's or another sentence. */
+const ANDEAN_WORDS_BETWEEN = /^[\s:：#.,()-]*(?:\p{L}+[\s:：#.,()º°-]+){1,4}$/u;
+/** Between a number and the name after it: "1012345678 (C.C.)", "45678912 es mi DNI". */
+const ANDEAN_AFTER =
+  /^[\s:：,.([/-]*(?:(?:es|is|de|del|mi|my|su|el|la|the|n[úu]mero|seg[úu]n)\s+){0,4}$/iu;
+const PHONE_WORD_BETWEEN =
+  /(?<![\p{L}\p{N}])(?:cel(?:ular)?|m[óo]vil|tel(?:[ée]fono)?|tlf|whatsapp|phone|mobile)(?![\p{L}\p{N}])/iu;
+
+/** Whether digits as written are only dates or years ("2014-2016", "31/12/2027", "2019 2020"). */
+function onlyDates(text: string): boolean {
+  const year = '(?:19|20)\\d{2}';
+  const date = `(?:\\d{1,2} ?[./-] ?\\d{1,2} ?[./-] ?${year}|${year} ?[./-] ?\\d{1,2} ?[./-] ?\\d{1,2}|(?:\\d{1,2} ?[/-] ?)?${year})`;
+  return new RegExp(`^${date}(?:(?: ?[/-] ?| )${date})*$`).test(text);
+}
+
 /**
- * A company's number, public and no person's: a NIT of nine digits starting 8 or 9 (its check digit
- * after it or not), a RUC starting 20. An employer's line in a resume often has it, so it takes no
- * line out; in an answer it is refused like any other.
+ * Where a text holds an ID number beside its name, on one line or the name at the end of the line
+ * before: right after it, up to four words after it (seven digits or more, so "RUC de 250000
+ * clientes" is no ID), or right before it. Other digits near it hide nothing.
  */
-const COMPANY_NUMBER =
-  /(?:[Nn]\.?[Ii]\.?[Tt]\.?[^\d\n]*[89]\d{2}[. ]?\d{3}[. ]?\d{3}(?:-\d)?|[Rr]\.?[Uu]\.?[Cc]\.?[^\d\n]*20\d{9})$/u;
-/** Whether a text holds one of those numbers next to its name; `companies`: a company's too. */
-const holdsNamedAndean = (value: string, companies: boolean) =>
-  NAMED_TI.test(value) ||
-  [...value.matchAll(NAMED_ANDEAN_ID)].some(
-    ({ 0: found }) => companies || !COMPANY_NUMBER.test(found),
-  );
+function namedAndean(value: string): { start: number; end: number }[] {
+  const found: { start: number; end: number }[] = [];
+  const numbers = [...value.matchAll(ANDEAN_DIGITS)]
+    .map(({ 0: text, index }) => ({ text, start: index, end: index + text.length }))
+    .filter(({ text }) => digitsOf(text).length >= 6 && !onlyDates(text));
+  const read = (pattern: RegExp, long: boolean, fits: (digits: string) => boolean) => {
+    for (const { 0: name, index } of value.matchAll(pattern)) {
+      const end = index + name.length;
+      if (long) {
+        // A letter first, or letters inside: the digits alone are too few to be seen as a number.
+        const gap = /^[\s:：#.,()-]*(?:(?:n\.?\s?[º°o]\.?|nro\.?|n[úu]mero)\s*[:：]?\s*)?/iu.exec(
+          value.slice(end),
+        )![0];
+        const code = ANDEAN_CODE.exec(value.slice(end + gap.length))?.[0];
+        if (code && !onlyDates(code))
+          found.push({ start: index, end: end + gap.length + code.length });
+      }
+      for (const number of numbers) {
+        const digits = digitsOf(number.text);
+        // A run may go on into other digits ("1012345678 2019"): its first groups are the number.
+        if (!fits(digits) && !number.text.split(/[ ]/).some((part) => fits(digitsOf(part))))
+          continue;
+        if (number.start >= end) {
+          const between = value.slice(end, number.start);
+          if (between.length > 60) continue;
+          const words =
+            digits.length >= 7 &&
+            !between.includes('\n') &&
+            ANDEAN_WORDS_BETWEEN.test(between) &&
+            !PHONE_WORD_BETWEEN.test(between) &&
+            !namesOtherNumber(between);
+          if (ANDEAN_BESIDE.test(between) || words) found.push({ start: index, end: number.end });
+        } else if (number.end <= index) {
+          const between = value.slice(number.end, index);
+          if (between.length <= 40 && !between.includes('\n') && ANDEAN_AFTER.test(between))
+            found.push({ start: number.start, end });
+        }
+      }
+    }
+  };
+  read(ANDEAN_SHORT_NAME, true, () => true);
+  read(ANDEAN_LONG_NAME, true, () => true);
+  read(ANDEAN_TI, false, (digits) => TI_DIGITS.test(digits));
+  return found;
+}
+/** A line that ends with one of those names, whose number may be on the next ("DNI" above it). */
+const endsWithAndeanName = (line: string) =>
+  namedAndean(line).length === 0 && namedAndean(`${line}\n1023456789`).length > 0;
+
+/**
+ * An employer's number, public and no person's, beside its name: a NIT of nine digits starting 8 or
+ * 9, or a RUC starting 20. A resume line often has it ("Acme S.A.C. (RUC 20512333797)"): only the
+ * number is taken out, so the employer stays. In an answer it is refused like any other.
+ */
+const COMPANY_NUMBERS =
+  /(?<![\p{L}\p{N}.])(?:N\.?I\.?T\.?\s*(?:n?[º°o]\.?\s*)?[:#.-]?\s*[89]\d{2}[. ]?\d{3}[. ]?\d{3}(?: ?- ?\d)?|R\.?U\.?C\.?\s*(?:n?[º°o]\.?\s*)?[:#.-]?\s*20\d{9})(?![\p{L}\p{N}]|[.-]\d)/giu;
+const withoutCompanyNumbers = (line: string) => {
+  if (/^\s*[^\p{L}]*(?:N\.?I\.?T|R\.?U\.?C)/iu.test(line)) return line;
+  const rest = line.replace(COMPANY_NUMBERS, '');
+  return rest === line
+    ? line
+    : rest
+        .replace(/\(\s*[,;-]?\s*\)/gu, '')
+        .replace(/[\s,;–-]+$/u, '')
+        .replace(/ {2,}/g, ' ');
+};
 
 /**
  * The check digit of Colombia's NIT: the digits weighed 3, 7, 13, 17, 19, 23, 29, 37, 41, 43 from the
@@ -2146,18 +2219,18 @@ function nitCheck(digits: string): number {
   return rest < 2 ? rest : 11 - rest;
 }
 /**
- * A NIT written with its check digit after a dash ("1.023.456.789-3", "52123456-7"): seven to ten
- * digits. Without the dash it is refused only next to its name.
+ * A NIT written with its check digit after a dash ("1.023.456.789-3", "52 123 456-7"): seven to ten
+ * digits, whole or in threes, with other digits near it or not. Without the dash it is refused only
+ * beside its name.
  */
 const NIT =
-  /(?<![\p{L}\p{N}+.-])(\d{1,3}(?:\.\d{3}){2,3}|\d{7,10}) ?- ?(\d)(?![\p{L}\p{N}]|[-.]\d)/gu;
+  /(?<![\p{L}\p{N}+])(?<!\d[.-])(\d{1,3}(?:[. /]\d{3}){2,3}|\d{7,10}) ?- ?(\d)(?![\p{L}\p{N}]|[-.]\d)/gu;
 /** Whether a NIT with a right check digit is in a text, but for a date ("20261224-1") or an order number. */
 const holdsNit = (value: string) =>
-  [...value.matchAll(NIT)].some(({ 0: found, 1: body, 2: check, index }) => {
+  [...value.matchAll(NIT)].some(({ 0: text, 1: body, 2: check, index }) => {
     if (eightDigitDate(body!)) return false;
-    const start = { text: found, digits: digitsOf(found), start: index };
-    if (namesOtherNumber(lineOf(start, value).before)) return false;
-    return nitCheck(digitsOf(body!)) === Number(check);
+    const { before } = lineOf({ text, digits: digitsOf(text), start: index }, value);
+    return !namesOtherNumber(before) && nitCheck(digitsOf(body!)) === Number(check);
   });
 
 /**
@@ -2172,12 +2245,19 @@ function personRuc(digits: string): boolean {
   const sum = weights.reduce((total, weight, at) => total + weight * Number(digits[at]), 0);
   return (11 - (sum % 11)) % 10 === Number(digits[10]);
 }
-const RUC_LABEL =
-  /(?<![\p{L}\p{N}])(?:ruc|r\.u\.c|registro único de contribuyentes)(?![\p{L}\p{N}])/iu;
-/** A RUC is written whole, or with the DNI apart ("10-45678912-3"). */
-const loneRuc = loneId(11, (line) => RUC_LABEL.test(line), true);
-const rucWritten = (digits: string, run: Run, value: string) =>
-  /^\d{11}$|^\d{2}[ -]\d{8}[ -]\d$/.test(run.text) && loneRuc(digits, run, value);
+/** Eleven digits starting 10, whole or with the DNI apart, with other digits near them or not. */
+const RUC = /(?<![\p{L}\p{N}+])(?<!\d[.-])10[ ./-]?\d{8}[ ./-]?\d(?![\p{L}\p{N}]|[.-]\d)/gu;
+/** Whether a person's RUC is in a text, but for an order number. */
+const holdsRuc = (value: string) =>
+  [...value.matchAll(RUC)].some(({ 0: text, index }) => {
+    const digits = digitsOf(text);
+    return (
+      personRuc(digits) && !namesOtherNumber(lineOf({ text, digits, start: index }, value).before)
+    );
+  });
+/** Every Colombian and Peruvian number Alex never keeps, for answers and imported resumes alike. */
+const holdsAndeanId = (value: string) =>
+  namedAndean(value).length > 0 || holdsNit(value) || holdsRuc(value);
 
 /**
  * Angola's BI number (Bilhete de Identidade, also a national's NIF): fourteen characters, the
@@ -2570,8 +2650,6 @@ const ID_NUMBERS: readonly {
     pack: true,
     written: loneId(11, (line) => NISS_LABEL.test(line), false),
   },
-  // Peru's RUC of a person, whole (`rucWritten`). No phone has eleven digits starting 10.
-  { length: 11, check: personRuc, grouped: true, phones: [], pack: true, written: rucWritten },
 ];
 
 /**
@@ -2764,9 +2842,9 @@ export function isNeverKept(
   if (!options.certification && holdsNamedResidence(value)) return true;
   // A CNI, BI, NIF or passport number of no known shape right after its name.
   if (!options.certification && NAMED_LUSOPHONE_ID.test(value)) return true;
-  // A Colombian or Peruvian ID number or bank account right after its name, and a NIT with its
-  // check digit.
-  if (!options.certification && (holdsNamedAndean(value, true) || holdsNit(value))) return true;
+  // A Colombian or Peruvian ID number or bank account beside its name, and a NIT or a person's RUC
+  // by its check digit.
+  if (!options.certification && holdsAndeanId(value)) return true;
   // A passport or ID card number next to its name.
   if (!options.certification && holdsNamedDocument(value)) return true;
   // A German social insurance number, with its letter and check digit.

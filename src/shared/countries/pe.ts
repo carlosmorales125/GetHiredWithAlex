@@ -106,8 +106,16 @@ export const PE_PACK: CountryPack = {
       id: 'dni',
       labels: {
         es: [
+          // The whole phrases too: a resume's label is read whole, not by the words in it.
           'DNI',
           'D.N.I.',
+          'Número de DNI',
+          'N.º de DNI',
+          'No. de DNI',
+          'Nro. de DNI',
+          'Nro. DNI',
+          'DNI/CE',
+          'DNI o CE',
           'Documento Nacional de Identidad',
           'Documento de identidad',
           'Número de documento',
@@ -135,7 +143,15 @@ export const PE_PACK: CountryPack = {
     {
       id: 'ruc',
       labels: {
-        es: ['RUC', 'R.U.C.', 'Registro Único de Contribuyentes'],
+        es: [
+          'RUC',
+          'R.U.C.',
+          'Número de RUC',
+          'N.º de RUC',
+          'No. de RUC',
+          'Nro. de RUC',
+          'Registro Único de Contribuyentes',
+        ],
         en: ['RUC number', 'Tax identification number'],
       },
     },

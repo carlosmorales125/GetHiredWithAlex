@@ -252,9 +252,10 @@ describe('the address', () => {
   it('never guesses a distrito, nor takes a company department for the region', () => {
     const none = {
       ...profileOf('PE'),
-      items: profileOf('PE').items.map((one) =>
-        one.kind === 'address' ? { ...one, data: { ...one.data, area: '' } } : one,
-      ) as PersonalItem[],
+      items: [
+        ...profileOf('PE').items.filter(({ kind }) => kind !== 'address'),
+        item('address', { street: 'Av. Larco 1301', city: 'Lima', region: 'Lima', country: 'PE' }),
+      ],
     };
     expect(fill('Distrito', none)).toBe('ask');
     for (const code of ['CO', 'PE'] as const)
@@ -366,18 +367,99 @@ describe('ID numbers', () => {
     expect(never(`RUC ${fifteen}`)).toBe(true);
   });
 
-  it("take their line out of a resume, but not an employer's", () => {
-    expect(removeForbidden('C.C. 1.023.456.789 de Bogotá')).toBe('');
-    expect(removeForbidden('DNI 45678912')).toBe('');
+  it('are refused in an answer and dropped from a resume alike (security review)', () => {
     for (const line of [
-      'Acme S.A.C. (RUC 20512333797)',
-      'Acme SAS, NIT 900123456-7',
+      // Whatever the check digits.
+      'NIT 52123456-0',
+      'NIT 52123456-7',
+      'RUC 10054148288',
+      'RUC 10054148289',
+      '10054148289',
+      `52.123.456-${nitCheck('52123456')}`,
+      // Long names in any case, short ones with dots.
+      'CÉDULA DE CIUDADANÍA 1012345678',
+      'CEDULA DE CIUDADANIA: 1012345678',
+      'TARJETA DE IDENTIDAD 1012345678',
+      'CARNÉ DE EXTRANJERÍA 001234567',
+      'PASAPORTE 116012345',
+      'LIBRETA MILITAR 1012345678',
+      'dni 45678912',
+      'c.c. 1012345678',
+      // Any grouping, and other digits nearby.
+      'DNI 45-678-912',
+      'DNI 45/678/912',
+      'CC 1 012 345 678',
+      'Cédula 1012345678 2019',
+      'Bogotá 2019, CC 1012345678, 32 años',
+      '2019 10054148289 2021',
+      'RUC 10-05414828-9',
+      // The name after the number.
+      '1012345678 (C.C.)',
+      '1.012.345.678 - cédula de ciudadanía',
+      '12345678 - DNI',
+      '45678912 es mi DNI',
+      '1012345678 (TI)',
+      // A few words between them.
+      'C.C. No. 1.012.345.678 de Bogotá',
+      'Identificado con cédula 1012345678',
+      'Cédula de ciudadanía expedida en Bogotá: 1012345678',
+      'DNI peruano vigente 45678912',
+      'Cuenta de ahorros Bancolombia 12345678901',
+    ]) {
+      expect(never(line), line).toBe(true);
+      expect(removeForbidden(line), line).toBe('');
+    }
+  });
+
+  it('are dropped from a resume when the name is in the cell or line before', () => {
+    expect(removeForbidden('C.C. | 1.012.345.678')).not.toContain('345');
+    // Only a number under the name goes: the lines after it stay.
+    for (const line of ['DNI 45678912', 'DNI\n45678912', 'CC 1012345678', 'NIT: 52123456-7']) {
+      const kept = removeForbidden(`Laura\n${line}\nIngeniera\nLima`);
+      expect(kept, line).toMatch(/^Laura\n(?:DNI\n)?Ingeniera\nLima$/);
+    }
+  });
+
+  it('are dropped under every ID label of the packs, on the next line or the same (security review)', () => {
+    const left: string[] = [];
+    for (const code of ['CO', 'PE'])
+      for (const { labels, exact } of packFor(code)!.idFields)
+        for (const label of [...Object.values(labels), ...Object.values(exact ?? {})].flat())
+          // "QX" has no shape a number check reads: the label alone must drop it.
+          for (const value of ['45678912', '1012345678', 'QX'])
+            for (const line of [`${label}:\n${value}`, `${label}: ${value}`])
+              if (removeForbidden(line).includes(value)) left.push(line);
+    expect(left).toEqual([]);
+    for (const label of [
+      ...['Número de DNI', 'N.º de DNI', 'Nro. de DNI', 'Nro. DNI', 'DNI/CE', 'DNI o CE'],
+      ...['Número de RUC', 'N.º de RUC', 'Nro. de RUC', 'Número de cédula', 'C.C.', 'NIT'],
+      ...['Número de documento', 'N.º de documento', 'Número de cuenta'],
+    ]) {
+      expect(removeForbidden(`${label}:\nQX`), label).not.toContain('QX');
+      // Without a colon, by the number under the name.
+      expect(removeForbidden(`${label}\n1012345678`), label).not.toContain('1012345678');
+      expect(never(`${label}\n1012345678`), label).toBe(true);
+    }
+  });
+
+  it("take only an employer's number out of its line, and leave ordinary lines", () => {
+    expect(removeForbidden('Acme S.A.C. (RUC 20512333797)')).toBe('Acme S.A.C.');
+    expect(removeForbidden('Acme SAS, NIT 900123456-7')).toBe('Acme SAS');
+    expect(removeForbidden('Acme SAS, NIT 900.123.456-7, Bogotá')).toContain('Bogotá');
+    for (const line of [
       'EPS: auxiliar de facturación',
       'TI: Java, Python',
       'NIT Trichy, 2012-2016',
       'Fecha de expedición: 2019',
-    ])
+      'Actualicé el RUC de 250000 contribuyentes',
+      'Emisión de DNI, 2019 - 2021',
+      'DNI vigente hasta 31/12/2027',
+      'Gerente de TI, 3001234 usuarios',
+      'DNI en trámite, celular 987654321',
+    ]) {
       expect(removeForbidden(line), line).toBe(line);
+      expect(never(line), line).toBe(false);
+    }
   });
 });
 

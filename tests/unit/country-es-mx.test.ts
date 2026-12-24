@@ -12,6 +12,7 @@ import { isNeverKept, removeForbidden } from '../../src/main/harness/guards/priv
 import { clickKind } from '../../src/main/harness/guards/submit';
 import { mayKeep } from '../../src/main/personal/draft';
 import { fullProfile, item } from '../fixtures/forms/common-fields';
+import { startMockAts } from '../fixtures/mock-ats';
 
 // Every number here is made up to fit the shape; none is a real person's.
 
@@ -343,6 +344,45 @@ describe('the address', () => {
   it.todo('fills "Nombre y apellidos" with the whole name, not the family name');
   it.todo('asks "Apellido materno" and "Segundo apellido", never the whole family name');
   it.todo('fills "Número", "Número exterior" and "Piso" apart from the street');
+});
+
+describe('the mock forms', () => {
+  it('leave exactly the ID and personal fields to the person', async () => {
+    const site = await startMockAts();
+    try {
+      for (const [code, own] of Object.entries({
+        es: [
+          'Tratamiento',
+          'Fecha de nacimiento',
+          'Nacionalidad',
+          'Estado civil',
+          'DNI/NIE',
+          'Número de la Seguridad Social',
+          'Grado de discapacidad',
+        ],
+        mx: [
+          'Fecha de nacimiento',
+          'Sexo',
+          'Estado civil',
+          'Dependientes económicos',
+          'CURP',
+          'RFC con homoclave',
+          'Número de Seguridad Social (NSS)',
+          'Cartilla militar',
+        ],
+      })) {
+        const html = await (await fetch(`${site.url}/${code}/apply`)).text();
+        const labels = [...html.matchAll(/<label>([^<]+) </g)].map(([, label]) => label!.trim());
+        expect(labels.length, code).toBeGreaterThan(12);
+        expect(
+          labels.filter((label) => yourselfReason(label, 'es', code.toUpperCase())),
+          code,
+        ).toEqual(own);
+      }
+    } finally {
+      await site.close();
+    }
+  });
 });
 
 describe('Spanish ID numbers in any answer', () => {

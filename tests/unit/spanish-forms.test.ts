@@ -31,6 +31,16 @@ describe('pay amounts are never read as ID numbers (deferred minor)', () => {
     }
     expect(refused).toEqual([]);
   });
+  it('keeps ordinary amounts', () => {
+    for (const answer of [
+      '1.500.000',
+      '45000',
+      '45.000,00',
+      '45,000.00',
+      '$ 1.500.000 - 2.000.000',
+    ])
+      expect(never(answer, 'Salario'), answer).toBe(false);
+  });
   it('still refuses the same digits outside a pay field, and IDs inside one', () => {
     expect(never('130000000', 'Número')).toBe(true);
     for (const answer of [
@@ -42,6 +52,13 @@ describe('pay amounts are never read as ID numbers (deferred minor)', () => {
       '4111 1111 1111 1111',
       '4111111111111111',
       '123-45-6789',
+      '529.982.247.25',
+      '529982247,25',
+      '123456789',
+      '123 456 789',
+      '42424242-42424242',
+      '4242424-24242424',
+      'CC 1012345678',
     ])
       expect(never(answer, 'Salario'), answer).toBe(true);
     // A field that asks an ID too is no pay field.
@@ -49,19 +66,20 @@ describe('pay amounts are never read as ID numbers (deferred minor)', () => {
   });
 });
 
-describe('"BI" and "CC" count only right before the number (deferred minor)', () => {
+describe('"BI" and "CC" beside a count of things (deferred minor)', () => {
   it('keeps ordinary lines with a number elsewhere', () => {
     for (const line of [
       'Led a BI migration of 12000000 records',
       'BI dashboards for 250000000 rows',
       'Emails with 12000000 people in CC',
       'cc 12000000 people',
+      'Power BI para 12000000 de usuarios',
       'Processed 900000000 rows with Power BI',
       'Equipo de BI: migración de 12000000 registros',
     ])
       expect(never(line), line).toBe(false);
   });
-  it('still refuses the number right after the name', () => {
+  it('still refuses any other number on the line', () => {
     for (const line of [
       'BI 12345678',
       'BI: 12345678',
@@ -80,6 +98,22 @@ describe('"BI" and "CC" count only right before the number (deferred minor)', ()
       'BI n.º: 12345678',
       'BI = 12345678',
       '12345678 (BI)',
+      '12345678 (B.I.)',
+      '12345678 (C.C.)',
+      '12345678 - BI',
+      '12345678 BI',
+      'BI NÚMERO 12345678',
+      'CC NUMERO 12345678',
+      'BI NÚMERO 1234567',
+      'BI nr 12345678',
+      'BI Nr. 1234567',
+      'BI válido: 12345678',
+      'BI emitido em Lisboa: 12345678',
+      'o meu BI tem o número 12345678',
+      'BI 12345678 emitido em Lisboa',
+      'BI 12345678 records',
+      'CC 1012345678',
+      'CC No. 1012345678',
       'BI\n12345678',
     ])
       expect(never(line), line).toBe(true);

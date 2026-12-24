@@ -1928,23 +1928,24 @@ const PT_DOCUMENT_CAPS = new RegExp(
   `${NOT_AFTER_LETTER}(?:${['CC', 'BI', 'CNI'].map(CAPS_NAME).join('|')}|DIRE)(?![\\p{L}\\p{N}])`,
   'u',
 );
-/** The two of those that name a document wherever they stand on the line. */
+/** "CNI" and "DIRE", which are no ordinary words: a line naming one refuses any such number. */
 const LINE_DOCUMENT_CAPS = new RegExp(
   `${NOT_AFTER_LETTER}(?:${CAPS_NAME('CNI')}|DIRE)(?![\\p{L}\\p{N}])`,
   'u',
 );
-/**
- * "BI" and "CC" right before a number: with only signs, a bracketed note ("BI (Lisboa): "), a
- * number word, "é" or "es" (is) or the other of the two between them. Business intelligence and a
- * copy are named on ordinary lines with large numbers ("Led a BI migration of 12000000 records").
- */
-const SHORT_NAME_BEFORE = new RegExp(
+/** "BI" or "CC" with only signs or a number word between it and the number. */
+const SHORT_NAME_RIGHT_BEFORE = new RegExp(
   `${NOT_AFTER_LETTER}(?:${['CC', 'BI'].map(CAPS_NAME).join('|')})(?![\\p{L}\\p{N}])` +
-    `(?:[^\\p{L}\\p{N}(]|\\([^()]{0,40}\\)|(?<![\\p{L}\\p{N}])(?:[Nn][º°o]?|N[Oº]|[Nn][úu]m(?:ero)?|[Nn]ro|[Nn]umber|é|es|o|el|is|${['CC', 'BI'].map(CAPS_NAME).join('|')})(?![\\p{L}\\p{N}])){0,12}$`,
+    `[^\\p{L}\\p{N}]*(?:(?:[Nn][º°o]?|N[OR]|[Nn]ro?|[Nn][úu]m(?:ero)?|N[ÚU]M(?:ERO)?|[Nn]umber)[^\\p{L}\\p{N}]*){0,2}$`,
   'u',
 );
-/** The name in brackets right after its number: "12345678 (BI)". */
-const SHORT_NAME_AFTER = /^\s*\((?:CC|BI)\)/u;
+/**
+ * A noun of things counted right after a number ("12000000 records", "12000000 de registros"):
+ * the one clear sign, on a line with "BI" (business intelligence) or "CC" (a copy), that the
+ * number is no document's. Any other number there is refused: when unsure, privacy wins.
+ */
+const COUNTED_AFTER =
+  /^\s*(?:de\s+)?(?:records?|rows|users|people|customers|clients|transactions|events|messages|emails|lines|documents|registros|registos|filas|linhas|l[íi]neas|usuarios|usu[áa]rios|utilizadores|personas|pessoas|clientes|transacciones|transa[çc][õo]es|eventos|mensajes|mensagens|correos|documentos)(?![\p{L}\p{N}])/iu;
 
 /**
  * A passport or ID card number next to its name: two capital letters and seven digits (Belarus'
@@ -2051,7 +2052,8 @@ const holdsNamedResidence = (value: string) =>
  * counts, so some ordinary lines are refused too ("BI - 2000000 euros", "Migrated BI #4500000"):
  * refusing too much is the safe direction (security fix).
  */
-const NUMBER_WORD = '(?:[Nn]\\.?\\s?[º°o]\\.?|[Nn][úu]mero|[Nn]um[ée]ro|[Nn]umber)';
+const NUMBER_WORD =
+  '(?:[Nn]\\.?\\s?[º°o]\\.?|N[OR]\\.?|[Nn]ro?\\.?|[Nn][úu]mero|N[ÚU]MERO|[Nn]um[ée]ro|[Nn]umber)';
 const DRIVING_LICENCE =
   "[Cc]arta de condu[çc][ãa]o|[Ll]icen[çc]a de condu[çc][ãa]o|[Ll]icencia de conducir|[Pp]ermiso de conducir|[Cc]arn[eé] de conducir|[Pp]ermis de conduire|[Dd]riving [Ll]icen[cs]e|[Dd]river(?:['’]?s)? [Ll]icen[cs]e";
 const NAMED_LUSOPHONE_ID = new RegExp(
@@ -2068,11 +2070,17 @@ const NAMED_LUSOPHONE_ID = new RegExp(
  */
 const AO_BI = /(?<![\p{L}\p{N}])\d{9}[ -]?[A-Z]{2}[ -]?\d{3}(?![\p{L}\p{N}])/u;
 
-/** Whether "BI" or "CC", in capitals, stands right before a number, or in brackets right after it. */
-function shortNameBeside(line: string, start: number, end: number): boolean {
+/**
+ * Whether a number on a line naming "BI" or "CC" counts as a document's: always, but for a count
+ * of things ("Led a BI migration of 12000000 records") that doesn't stand right after the name.
+ */
+function besideShortName(line: string, start: number, end: number): boolean {
+  if (!PT_DOCUMENT_CAPS.test(line)) return false;
   // The last 80 characters are plenty, and keep a long line cheap.
-  const before = line.slice(Math.max(0, start - 80), start);
-  return SHORT_NAME_BEFORE.test(before) || SHORT_NAME_AFTER.test(line.slice(end));
+  return (
+    !COUNTED_AFTER.test(line.slice(end)) ||
+    SHORT_NAME_RIGHT_BEFORE.test(line.slice(Math.max(0, start - 80), start))
+  );
 }
 
 /**
@@ -2090,7 +2098,7 @@ const holdsNamedDocument = (value: string) =>
             (DOCUMENT_LABEL.test(line) ||
               PASS_COLON.test(line) ||
               LINE_DOCUMENT_CAPS.test(line) ||
-              shortNameBeside(line, index, index + found.length)) &&
+              besideShortName(line, index, index + found.length)) &&
             !(eightDigitDate(found) && DATE_WORDING_BEFORE.test(line.slice(0, index))),
         ),
     );
@@ -2590,36 +2598,39 @@ function holdsIban(value: string): boolean {
 /** Words and signs of a currency or a pay period, the only words an amount may stand with. */
 const PAY_WORDS =
   /(?<![\p{L}\p{N}])(?:us|r|s\/|usd|eur|euros?|mxn|ars|clp|cop|pen|brl|idr|vnd|rp|pesos?|soles|d[óo]lares|brutos?|brutas?|netos?|netas?|l[íi]quidos?|mensual(?:es)?|anual(?:es)?|al mes|al año|por mes|por año|per year|per month|a year|a month|gross|net)(?![\p{L}\p{N}])|\p{Sc}/giu;
-/**
- * An amount of at most nine digits: written whole or in groups of three with one separator
- * throughout, and at most two decimals.
- */
-const AMOUNT = "(?:\\d{1,3}(?:([ .,'])\\d{3})(?:\\1\\d{3})?|\\d{1,9})(?:[.,]\\d{2})?";
-const PAY_AMOUNT = new RegExp(`^${AMOUNT}$`, 'u');
-const PAY_RANGE = new RegExp(
-  `^(${AMOUNT.replace('\\1', '\\2')})\\s*(?:-|a|to|y|hasta)\\s*(${AMOUNT.replace('\\1', '\\4')})$`,
-  'u',
-);
+/** An amount: up to nine digits, whole or in groups of three, and maybe two decimals. */
+const PAY_AMOUNT = /^(\d{1,9}|\d{1,3}(?:([ .,'])\d{3})(?:\2\d{3})?)(?:([.,])(\d{2}))?$/u;
+
+/** The digits of an amount before its decimals, or null when the text is no amount. */
+function amountOf(text: string): { whole: string; decimals: string } | null {
+  const match = PAY_AMOUNT.exec(text.trim());
+  // The decimals have a separator of their own: "529.982.247.25" is no amount.
+  if (!match || (match[2] && match[2] === match[3])) return null;
+  return { whole: digitsOf(match[1]!), decimals: match[4] ?? '' };
+}
 
 /**
  * Whether an answer is only an amount of pay, or a range of two ("$ 130.000.000", "1500000 -
- * 1800000"), so its digits are no ID number, though they pass one's check. A range's second amount
- * is the larger and at most five times the first, so an ID in two groups isn't one.
+ * 1800000"), so its digits are no ID number, though they pass one's check. With eight digits or
+ * more in all, only round amounts (three zeros at the end, and no cents) are pay for sure: every
+ * other one goes on to the ID and card checks. A range's second amount is the larger and at most
+ * five times the first.
  */
 function isPayAmount(value: string): boolean {
-  const text = value
-    .toLowerCase()
-    .replace(PAY_WORDS, ' ')
-    .replace(/\s+/g, ' ')
-    .replace(/(?<=\s-)\s|\s(?=-\s)/g, '')
-    .trim();
-  if (PAY_AMOUNT.test(text)) return true;
-  const range = PAY_RANGE.exec(text);
-  if (!range) return false;
-  const [low, high] = [range[1]!, range[3]!].map((amount) =>
-    Number(digitsOf(amount.replace(/[.,]\d{2}$/, ''))),
-  );
-  return low! >= 1_000 && high! >= low! && high! <= low! * 5;
+  const text = value.toLowerCase().replace(PAY_WORDS, ' ').replace(/\s+/g, ' ').trim();
+  const parts = text.split(/\s*-\s*|\s+(?:a|to|y|hasta)\s+/u);
+  if (parts.length > 2) return false;
+  const amounts = parts.map(amountOf);
+  if (!amounts.every((amount) => amount !== null)) return false;
+  const digits = amounts.reduce((sum, { whole, decimals }) => sum + (whole + decimals).length, 0);
+  if (
+    digits >= 8 &&
+    !amounts.every(({ whole, decimals }) => /[1-9]\d*000$/.test(whole) && /^0*$/.test(decimals))
+  )
+    return false;
+  if (amounts.length === 1) return true;
+  const [low, high] = amounts.map(({ whole }) => Number(whole));
+  return high! >= low! && high! <= low! * 5;
 }
 
 /** Whether a question asks for pay, in any language, and names no ID number. */
@@ -2707,7 +2718,12 @@ export function isNeverKept(
   if (holdsIban(value)) return true;
   // An amount of pay, in a field for pay: round amounts pass a check digit now and then
   // ("130000000" the NIF's, "25000000-30000000" an Aadhaar's or a card's).
-  if (isPayAmount(value) && asksPay(question)) return false;
+  if (/\d/.test(value) && asksPay(question)) {
+    if (isPayAmount(value)) return false;
+    // An ID number written as an amount with cents ("529982247,25"): its digits are read whole too.
+    const amount = /^\D*(\d[\d.,' ]*[.,]\d{2})\D*$/u.exec(value);
+    if (amount && isNeverKept('', digitsOf(amount[1]!), options)) return true;
+  }
   if (
     ID_NUMBERS.some(
       ({ length, check, grouped, phones: shapes, plus, pack, written }) =>

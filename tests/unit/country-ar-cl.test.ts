@@ -312,16 +312,18 @@ describe('the comuna in Chile', () => {
   });
 
   it('is asked when not kept, never the city, and never placed by a model', () => {
-    const without = chilean.map((one) =>
-      one.kind === 'address' ? { ...one, data: { ...one.data, area: '' } } : one,
-    ) as PersonalItem[];
+    const without = chilean.map((one): PersonalItem =>
+      one.kind === 'address' ? ({ ...one, data: { ...one.data, area: '' } }) : one,
+    );
     expect(fill('Comuna', profileOf(without, 'CL'))).toBe('ask');
     const placed = resolveField({ label: 'Comuna', type: 'text' }, profileOf(without, 'CL'), {
       key: 'city',
       whose: 'self',
     });
     expect(placed.kind).toBe('ask');
-    expect(mayPlace('Comuna', 'es')).toBe(false);
+    for (const label of ['Comuna', 'Comuna o ciudad', '¿En qué comuna vives?'])
+      for (const language of ['es', 'en'] as const)
+        expect(mayPlace(label, language), label).toBe(false);
   });
 
   it("takes no other country's area, and fills no Barrio", () => {
@@ -337,7 +339,7 @@ describe('the comuna in Chile', () => {
 
   it('is written after the street in a whole address', () => {
     const home = chilean.find(({ kind }) => kind === 'address')!;
-    const line = addressLine({ ...(home.data as Parameters<typeof addressLine>[0]) });
+    const line = addressLine(home.data as Parameters<typeof addressLine>[0]);
     expect(line).toMatch(/^Moneda 1152, Depto\. 505, Providencia, 7500000 Santiago/);
   });
 });
@@ -515,6 +517,104 @@ describe('the RUN or RUT', () => {
       for (const answer of [amount, `$ ${amount}`, `$${amount} - $${amount}`])
         expect(never(answer, 'Pretensiones de renta', ['CL']), answer).toBe(false);
     }
+  });
+});
+
+// ── Fixes from the security review ──────────────────────────────────────────────────────────
+
+describe('the security review of the Argentine and Chilean numbers', () => {
+  const kept = (line: string) => removeForbidden(`Ana\n${line}\nIngeniera`) !== 'Ana\nIngeniera';
+  const id = cuil('2712345678')!;
+  const [two, eight, check] = [id.slice(0, 2), id.slice(2, 10), id.slice(10)];
+  const badCheck = String((Number(check) + 1) % 10);
+  const account = '2850590940090418135201';
+
+  it('drops a named CUIL, CUIT, CBU or CVU from a resume, whatever its check digits', () => {
+    for (const line of [
+      `CUIL ${two}${eight}${badCheck}`,
+      `CUIT ${two}-${eight}-${badCheck}`,
+      'CUIT 30-71234567-1',
+      `Mi CUIL es ${id}`,
+      `${id} (CUIL)`,
+      `C.U.I.L. N° ${two}${eight}${badCheck}`,
+      'CBU 9850590940090418135209',
+      'CVU 98505909 40090418135209',
+      '9850590940090418135209 es mi CBU',
+      'CLAVE BANCARIA UNIFORME 9850590940090418135209',
+    ]) {
+      expect(kept(line), line).toBe(false);
+      expect(never(line), line).toBe(true);
+    }
+    expect(removeForbidden(`Rosario | CUIL | ${two}${eight}${badCheck}`)).not.toContain(eight);
+  });
+
+  it('drops a bare CBU by its check digits, and keeps eleven bare digits as a possible phone', () => {
+    for (const line of [
+      account,
+      `Cuenta ${account}`,
+      `2024 ${account.slice(0, 8)} ${account.slice(8)}`,
+    ])
+      expect(kept(line), line).toBe(false);
+    expect(kept(id)).toBe(true);
+    expect(kept(`Tel. ${id}`)).toBe(true);
+  });
+
+  it('reads the long names in any case, and RUN in capitals only', () => {
+    for (const name of [
+      'DOCUMENTO NACIONAL DE IDENTIDAD',
+      'documento nacional de identidad',
+      'CÉDULA DE IDENTIDAD',
+      'CEDULA DE IDENTIDAD',
+      'Cédula De Identidad',
+      'CARNET DE IDENTIDAD',
+      'CARNÉ DE IDENTIDAD',
+      'ROL ÚNICO NACIONAL',
+      'ROL UNICO TRIBUTARIO',
+      'DNI',
+      'RUT',
+      'RUN',
+    ])
+      for (const number of ['12345678', '12.345.678', 'N° 12345678', 'NRO. 12345678']) {
+        expect(never(`${name} ${number}`), `${name} ${number}`).toBe(true);
+        expect(kept(`${name} ${number}`), `${name} ${number}`).toBe(false);
+      }
+    for (const line of ['We run 12345678 jobs a day', 'Run 12345678'])
+      expect(never(line), line).toBe(false);
+  });
+
+  it('finds a CUIL inside a line, with any separator and other digits beside it', () => {
+    const written = [' ', '.', '/', '-', ' - ', '–'].map((sep) => [two, eight, check].join(sep));
+    for (const one of [...written, `${two}-${dotted(eight)}-${check}`])
+      for (const line of [
+        one,
+        `2024 ${one}`,
+        `${one} 2024`,
+        `Legajo 15, ${one}, 1425`,
+        `1-${one}-3`,
+      ]) {
+        expect(never(line), line).toBe(true);
+        expect(never(line, 'Teléfono', ['AR']), line).toBe(true);
+        expect(kept(line), line).toBe(false);
+      }
+    for (const line of [`2024 ${id}`, `${id} 2024`]) expect(never(line), line).toBe(true);
+  });
+
+  it('refuses that shape right after the name, whatever its check digit', () => {
+    for (const sep of ['', ' ', '.', '/', '-']) {
+      const line = `CUIL: ${[two, eight, badCheck].join(sep)} 2024`;
+      expect(never(line), line).toBe(true);
+      expect(kept(line), line).toBe(false);
+    }
+    expect(never(`CUIL:\n${two}-${eight}-${badCheck}`)).toBe(true);
+  });
+
+  it('keeps a wrong check digit without the name, and a phone of eleven bare digits', () => {
+    expect(never(`${two}-${eight}-${badCheck}`)).toBe(false);
+    // A Brazilian mobile (area 24) that passes a CUIL's check digit, in its phone field.
+    const digits = randomDigits(11);
+    const phone = Array.from({ length: 500 }, () => cuil(`2491${digits(6)}`)).find(Boolean)!;
+    expect(never(phone, 'Teléfono')).toBe(false);
+    expect(never(phone)).toBe(true);
   });
 });
 

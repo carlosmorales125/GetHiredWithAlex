@@ -26,6 +26,13 @@ const COMUNA = /^comuna(?: de (?:residencia|domicilio))?$/;
 export const asksComuna = (label: string): boolean => COMUNA.test(normalizeLabel(label));
 
 /**
+ * Whether a label names a comuna at all ("Comuna o ciudad", "¿En qué comuna vives?"): a model never
+ * says what it asks for, in any language or country, since the city is often taken for it.
+ */
+export const namesComuna = (label: string): boolean =>
+  /(?<![\p{L}\p{N}])comunas?(?![\p{L}\p{N}])/u.test(normalizeLabel(label));
+
+/**
  * The field a label asks for on a form for a job in this country, when no word list knows it:
  * the apartment in Argentina and Chile, and the comuna in Chile, which Your details keep as the
  * area of a Chilean address (`FORM_OVERRIDES.CL`). Otherwise the key as given.

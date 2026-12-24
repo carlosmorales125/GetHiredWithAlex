@@ -37,7 +37,7 @@ import {
   type FieldKey,
 } from './field-labels';
 import { isNeverKept, namesForbidden } from '../harness/guards/private-details';
-import { asksComuna, countryKey } from './country-keys';
+import { asksComuna, countryKey, namesComuna } from './country-keys';
 import {
   holdsOtherSensitive,
   isSensitiveLabel,
@@ -835,6 +835,7 @@ export function mayPlace(label: string, language: FormLanguage): boolean {
     !namesThing(label) &&
     !asksAcademicTitle(label) &&
     !asksPortugueseDivision(label) &&
+    !namesComuna(label) &&
     !isNeverKept(label, label) &&
     !namesForbidden(label) &&
     !isSensitiveLabel(label)

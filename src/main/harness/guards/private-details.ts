@@ -389,6 +389,8 @@ function removeForbiddenLines(text: string): string {
     .split('\n')
     .flatMap((line) => {
       const written = line.split(SEPARATOR);
+      const namesCuil = CUIL_LABEL.test(plainValue(line));
+      const namesCbu = CBU_LABEL.test(plainValue(line));
       // A label Alex never sends on, later on a segment: only the text before it stays. A
       // segment whose own label is never sent on goes whole.
       const segments = written.map((segment) => {
@@ -426,9 +428,14 @@ function removeForbiddenLines(text: string): string {
           AO_BI.test(plain) ||
           holdsCitizenCard(plain) ||
           NAMED_LUSOPHONE_ID.test(plain) ||
-          NAMED_SOUTHERN_ID.test(plain) ||
+          holdsNamedSouthernId(plain) ||
           holdsRut(plain) ||
-          holdsCuilParts(plain)
+          // Eleven bare digits with no name may be a phone, so they stay.
+          holdsCuil(plain, () => true) ||
+          holdsCbu(plain) ||
+          // The name in another cell of the line ("CUIL | 20123456789").
+          (namesCuil && plain.search(CUIL_SHAPE) >= 0) ||
+          (namesCbu && plain.search(CBU_SHAPE) >= 0)
         )
           return [];
         return [visible, ...readSymbols(segment)].some(
@@ -2306,12 +2313,44 @@ function cuil(digits: string): boolean {
   return (11 - (sum % 11)) % 11 === Number(digits[10]);
 }
 
-/** A CUIL as it is written: whole, or its three parts apart ("20-12345678-6", "20-12.345.678-6"). */
-const CUIL_PARTS = /^\d{2}[ -](?:\d{8}|\d{2}\.\d{3}\.\d{3})[ -]\d$/;
-const cuilWritten = (_digits: string, run: Run, value: string) =>
-  value[run.start - 1] !== '+' && (/^\d{11}$/.test(run.text) || CUIL_PARTS.test(run.text));
-/** The name of a CUIL or CUIT on the line. */
+/** What may stand between the parts of a CUIL: a space, dot, slash or dash, with spaces around it. */
+const ID_GAP = '(?: ?[./-] ?| )?';
+/**
+ * A CUIL's shape anywhere in a line, other digits beside it or not: two digits, eight (dotted as a
+ * DNI or not) and one, never right after "+". Looked for at every start, so nothing hides one.
+ */
+const CUIL_SHAPE = new RegExp(
+  `(?<![\\d+])(?=((\\d{2})${ID_GAP}(\\d{8}|\\d{2}[ .]\\d{3}[ .]\\d{3})${ID_GAP}(\\d))(?!\\d))`,
+  'g',
+);
+/** The name of a CUIL or CUIT, and of a CBU or CVU. */
 const CUIL_LABEL = /(?<![\p{L}\p{N}])c\.?u\.?i\.?[lt](?![\p{L}\p{N}])/iu;
+const CBU_LABEL =
+  /(?<![\p{L}\p{N}])(?:c\.?b\.?u|c\.?v\.?u|clave (?:bancaria|virtual) uniforme)(?![\p{L}\p{N}])/iu;
+/** Such a name ending the line before the number ("CUIL:" above it). */
+const LABEL_LINE_END = /[\p{L}.](?: ?n(?:[º°o]|[úu]mero|ro)?\.?)? ?[:：#]? ?$/iu;
+
+/** Whether a line holds a number of this shape and its name, or the line before ends with the name. */
+function namedOnLine(value: string, label: RegExp, shape: RegExp): boolean {
+  return value.split('\n').some((line, at, lines) => {
+    if (line.search(shape) < 0) return false;
+    const above = lines[at - 1] ?? '';
+    return label.test(line) || (label.test(above.slice(-40)) && LABEL_LINE_END.test(above));
+  });
+}
+
+/**
+ * Whether a text holds a CUIL or CUIT: any number of its shape on a line with its name, whatever
+ * its check digit, or a person's by its check digit. One in eleven bare digits may be a phone, so
+ * `mayBePhone` decides on it, with the run it is; parts written apart are never a phone's.
+ */
+function holdsCuil(value: string, mayBePhone: (run: Run) => boolean): boolean {
+  if (namedOnLine(value, CUIL_LABEL, CUIL_SHAPE)) return true;
+  return [...value.matchAll(CUIL_SHAPE)].some(({ 1: text, index }) => {
+    const digits = digitsOf(text!);
+    return cuil(digits) && !(text === digits && mayBePhone({ text, digits, start: index }));
+  });
+}
 
 /**
  * Argentina's CBU (a bank account) and CVU (an account of a payment provider): 22 digits in blocks
@@ -2328,15 +2367,20 @@ function cbu(digits: string): boolean {
   };
   return checks(digits.slice(0, 8)) && checks(digits.slice(8));
 }
-const CBU_LABEL =
-  /(?<![\p{L}\p{N}])(?:cbu|cvu|clave (?:bancaria|virtual) uniforme)(?![\p{L}\p{N}])/iu;
+
+/** Twenty-two digits, in any groups, other digits beside them or not. */
+const CBU_SHAPE = /(?<!\d)(?=(\d(?:[ ./-]?\d){21})(?!\d))/g;
+/** Whether a text holds a CBU or CVU: by its check digits, or any 22 digits on a line with its name. */
+const holdsCbu = (value: string) =>
+  namedOnLine(value, CBU_LABEL, CBU_SHAPE) ||
+  [...value.matchAll(CBU_SHAPE)].some(({ 1: text }) => cbu(digitsOf(text!)));
 
 /**
  * Chile's RUN, which is also a person's RUT, written with its check digit: seven or eight digits,
  * dotted or not, a dash and the check digit ("12.345.678-5", "12345678-5"), or a K run on
  * ("7654321K"). The digits from the right are weighed 2 to 7 and again; 11 less the sum modulo 11,
  * 10 written K and 11 written 0. Without the dash or a K a number is a phone or an amount as often
- * ("912345678", "1.200.000"), so it counts only next to its name (`NAMED_SOUTHERN_ID`). A company's
+ * ("912345678", "1.200.000"), so it counts only next to its name (`holdsNamedSouthernId`). A company's
  * RUT is written the same way and is refused too. Sources in `cl.ts`.
  */
 const RUT =
@@ -2352,18 +2396,16 @@ const holdsRut = (value: string) =>
 /**
  * Argentina's DNI and Chile's RUN or RUT right after its name, whatever its digits: "DNI
  * 30.123.456", "D.N.I. N° 7123456", "mi RUT es 12345678". Seven to nine digits, dotted or not,
- * maybe with a check character after them. "RUN" in capitals only: "run" is a word.
+ * maybe with a check character after them. The names in any case, but "RUN" in capitals only:
+ * "run" is a word.
  */
-const NAMED_SOUTHERN_ID = new RegExp(
-  `${NOT_AFTER_LETTER}(?:[Dd]\\.?[Nn]\\.?[Ii]\\.?|[Rr]\\.?[Uu]\\.?[Tt]\\.?|R\\.?U\\.?N\\.?|[Dd]ocumento [Nn]acional de [Ii]dentidad|[CcRr](?:[ée]dula|arn[ée]t?|ol) (?:de [Ii]dentidad|[ÚUúu]nico (?:[Nn]acional|[Tt]ributario)))(?![\\p{L}\\p{N}])\\s*(?:${NUMBER_WORD}\\s*|[Nn]ro\\.?\\s*)?[:：#.-]?\\s*(?:es\\s+(?:el\\s+)?)?(?:\\d{1,3}(?:\\.\\d{3}){2}|\\d{7,9})(?:-?[\\dA-Za-z])?(?![\\p{L}\\p{N}])`,
-  'u',
+const SOUTHERN_ID_AFTER = `(?![\\p{L}\\p{N}])\\s*(?:${NUMBER_WORD}\\s*|nro\\.?\\s*|NRO\\.?\\s*|Nro\\.?\\s*)?[:：#.-]?\\s*(?:es\\s+(?:el\\s+)?)?(?:\\d{1,3}(?:\\.\\d{3}){2}|\\d{7,9})(?:-?[\\dA-Za-z])?(?![\\p{L}\\p{N}])`;
+const NAMED_RUN = new RegExp(`${NOT_AFTER_LETTER}R\\.?U\\.?N\\.?${SOUTHERN_ID_AFTER}`, 'u');
+const NAMED_DNI_RUT = new RegExp(
+  `${NOT_AFTER_LETTER}(?:D\\.?N\\.?I\\.?|R\\.?U\\.?T\\.?|documento nacional de identidad|c[ée]dula (?:nacional )?de identidad|carn[ée]t? de identidad|rol [úu]nico (?:nacional|tributario))${SOUTHERN_ID_AFTER}`,
+  'iu',
 );
-
-/** A CUIL in its three parts, with its check digit: on a resume, where bare digits may be a phone. */
-const holdsCuilParts = (value: string) =>
-  [...value.matchAll(DIGIT_RUN)].some(
-    ({ 0: text }) => CUIL_PARTS.test(text) && cuil(digitsOf(text)),
-  );
+const holdsNamedSouthernId = (value: string) => NAMED_RUN.test(value) || NAMED_DNI_RUT.test(value);
 
 /**
  * Each ID number by its length, the check its digits pass, and its own country's phones. `pack`
@@ -2547,42 +2589,6 @@ const ID_NUMBERS: readonly {
     phones: [],
     pack: true,
     written: loneId(11, (line) => NISS_LABEL.test(line), false),
-  },
-  // Argentina's CUIL or CUIT of a person, whole or in its parts (`cuilWritten`). Any country's
-  // phone of its length in a phone field is let off, and a South African one (27, sharing a CUIL's
-  // first digits).
-  {
-    length: 11,
-    check: cuil,
-    grouped: true,
-    phones: [...ANY_PHONE, /^27[1-8]\d{8}$/],
-    pack: true,
-    written: cuilWritten,
-  },
-  // Any CUIL or CUIT, a company's too, next to its name.
-  {
-    length: 11,
-    check: () => true,
-    grouped: true,
-    phones: [],
-    pack: true,
-    written: loneId(11, (line) => CUIL_LABEL.test(line), false),
-  },
-  // The CBU or CVU by its check digits, and any 22 digits next to its name.
-  {
-    length: 22,
-    check: cbu,
-    grouped: true,
-    phones: [],
-    pack: false,
-  },
-  {
-    length: 22,
-    check: () => true,
-    grouped: true,
-    phones: [],
-    pack: false,
-    written: loneId(22, (line) => CBU_LABEL.test(line), false),
   },
 ];
 
@@ -2777,7 +2783,7 @@ export function isNeverKept(
   // A CNI, BI, NIF or passport number of no known shape right after its name.
   if (!options.certification && NAMED_LUSOPHONE_ID.test(value)) return true;
   // An Argentine DNI or Chilean RUN next to its name, and a RUN with its check digit.
-  if (!options.certification && (NAMED_SOUTHERN_ID.test(value) || holdsRut(value))) return true;
+  if (!options.certification && (holdsNamedSouthernId(value) || holdsRut(value))) return true;
   // A passport or ID card number next to its name.
   if (!options.certification && holdsNamedDocument(value)) return true;
   // A German social insurance number, with its letter and check digit.
@@ -2788,6 +2794,25 @@ export function isNeverKept(
   if (!options.certification && holdsCitizenCard(value)) return true;
   // A Belgian national number or a Luxembourg matricule next to its name.
   if (!options.certification && holdsNamedBeLuNumber(value)) return true;
+  // An Argentine CUIL or CUIT, unless its eleven digits are a phone: any country's phone of that
+  // length in a phone field, a South African one (27, sharing a CUIL's first digits) too.
+  if (
+    !options.certification &&
+    holdsCuil(value, (run) =>
+      phoneNotId(
+        run,
+        value,
+        question,
+        phones,
+        [...ANY_PHONE, /^27[1-8]\d{8}$/],
+        [],
+        options.countries,
+      ),
+    )
+  )
+    return true;
+  // An Argentine CBU or CVU is payment details too.
+  if (holdsCbu(value)) return true;
   // An IBAN is payment details, in any answer.
   if (holdsIban(value)) return true;
   if (

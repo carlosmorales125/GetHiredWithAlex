@@ -33,7 +33,7 @@ This release changes that. Alex now fills in the fields your details answer and 
 
 Alex doesn't answer these for you:
 
-- **ID numbers:** your DNI, your CUIL or CUIT, and your passport and driving licence numbers. "Domicilio según DNI" is left to you too.
+- **ID numbers:** your DNI, your CUIL or CUIT, and your passport and driving licence numbers. Alex doesn't fill "Domicilio según DNI" either.
 - **Bank details:** your CBU or CVU, a bank alias, and account numbers.
 - **Who you are:** your gender, nationality, residence permit, ethnicity or pueblo originario, religion, political party, union membership and sexual orientation.
 - **Family:** your estado civil, your children and your parents' names.

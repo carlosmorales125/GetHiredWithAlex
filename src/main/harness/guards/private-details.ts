@@ -2370,10 +2370,12 @@ function cbu(digits: string): boolean {
 
 /** Twenty-two digits, in any groups, other digits beside them or not. */
 const CBU_SHAPE = /(?<!\d)(?=(\d(?:[ ./-]?\d){21})(?!\d))/g;
+/** As a bare CBU is written, never with dots: "135500000.00-180500000.00" is a pay range. */
+const BARE_CBU = /(?<![\d.])(?=(\d(?:[ -]?\d){21})(?!\.?\d))/g;
 /** Whether a text holds a CBU or CVU: by its check digits, or any 22 digits on a line with its name. */
 const holdsCbu = (value: string) =>
   namedOnLine(value, CBU_LABEL, CBU_SHAPE) ||
-  [...value.matchAll(CBU_SHAPE)].some(({ 1: text }) => cbu(digitsOf(text!)));
+  [...value.matchAll(BARE_CBU)].some(({ 1: text }) => cbu(digitsOf(text!)));
 
 /**
  * Chile's RUN, which is also a person's RUT, written with its check digit: seven or eight digits,

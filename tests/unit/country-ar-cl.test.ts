@@ -162,7 +162,6 @@ describe('the Argentina and Chile packs', () => {
         'Número de registro de conducir',
         'CBU',
         'CBU o alias bancario',
-        'Domicilio según DNI',
       ],
       CL: [
         'RUT',
@@ -285,6 +284,10 @@ describe('the address in Argentina', () => {
       expect(countryKey(null, label, 'AR'), label).toBe(null);
   });
 
+  it('never fills "Domicilio según DNI" with the home address', () => {
+    expect(['yourself', 'ask']).toContain(fill('Domicilio según DNI', profileOf(argentine, 'AR')));
+  });
+
   it('leaves Altura (the street number, or the height) to the person', () => {
     expect(fill('Altura', profileOf(argentine, 'AR'))).toBe('yourself');
   });
@@ -313,7 +316,7 @@ describe('the comuna in Chile', () => {
 
   it('is asked when not kept, never the city, and never placed by a model', () => {
     const without = chilean.map((one): PersonalItem =>
-      one.kind === 'address' ? ({ ...one, data: { ...one.data, area: '' } }) : one,
+      one.kind === 'address' ? { ...one, data: { ...one.data, area: '' } } : one,
     );
     expect(fill('Comuna', profileOf(without, 'CL'))).toBe('ask');
     const placed = resolveField({ label: 'Comuna', type: 'text' }, profileOf(without, 'CL'), {
@@ -557,6 +560,12 @@ describe('the security review of the Argentine and Chilean numbers', () => {
       expect(kept(line), line).toBe(false);
     expect(kept(id)).toBe(true);
     expect(kept(`Tel. ${id}`)).toBe(true);
+  });
+
+  it('keeps a pay range whose 22 digits pass the CBU check', () => {
+    const line = '135500000.00-180500000.00';
+    expect(never(line, 'Remuneración pretendida', ['AR'])).toBe(false);
+    expect(kept(line)).toBe(true);
   });
 
   it('reads the long names in any case, and RUN in capitals only', () => {

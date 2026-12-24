@@ -843,17 +843,8 @@ Inglês avançado, espanhol básico`,
       return resume.split('\n').filter((line) => !kept.has(line));
     });
     expect(resumes.flatMap((resume) => resume.split('\n'))).toHaveLength(46);
-    // 6 of 46: an ordinary line lost now and then is accepted; more than these needs a look.
-    expect(lost).toEqual([
-      ['Certificado n.º 98765432'],
-      [
-        'Timbré 1200000 recibos con RFC y CURP',
-        'Certificado 98765432',
-        'Cédula profesional 12345678',
-      ],
-      ['Implemented RFC 7231 for 2500000 users'],
-      ['Migração de 1200000 registros'],
-    ]);
+    // 2 of 46: an ordinary line lost now and then is accepted; more than these needs a look.
+    expect(lost).toEqual([['Certificado n.º 98765432'], ['Cédula profesional 12345678'], [], []]);
   });
   it('reads no NUSS in an Austrian phone with a slash', () => {
     for (let last = 0; last < 97; last++)

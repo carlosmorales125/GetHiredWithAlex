@@ -750,8 +750,11 @@ export function asksBirth(label: string): boolean {
 }
 
 /** Whether a label asks for a date of birth, in any pack's words. Alex never keeps one. */
-export function isBirthDateLabel(label: string, packs: Packs = COUNTRY_PACKS): boolean {
-  if (asksBirth(label)) return true;
+export const isBirthDateLabel = (label: string, packs: Packs = COUNTRY_PACKS): boolean =>
+  asksBirth(label) || namesBirthDate(label, packs);
+
+/** Whether a text holds a pack's words for a date of birth. */
+export function namesBirthDate(label: string, packs: Packs = COUNTRY_PACKS): boolean {
   return Object.values(packs).some((pack) =>
     names(
       label,

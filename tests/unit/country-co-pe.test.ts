@@ -437,9 +437,15 @@ describe('ID numbers', () => {
       ...['Número de documento', 'N.º de documento', 'Número de cuenta'],
     ]) {
       expect(removeForbidden(`${label}:\nQX`), label).not.toContain('QX');
-      // Without a colon, by the number under the name.
-      expect(removeForbidden(`${label}\n1012345678`), label).not.toContain('1012345678');
-      expect(never(`${label}\n1012345678`), label).toBe(true);
+      // Without a colon, by the number under the name, as long as that ID: ten digits under "DNI"
+      // may be a phone.
+      const number = /RUC/.test(label)
+        ? '20512333797'
+        : /DNI/.test(label)
+          ? '45678912'
+          : '1012345678';
+      expect(removeForbidden(`${label}\n${number}`), label).not.toContain(number);
+      expect(never(`${label}\n${number}`), label).toBe(true);
     }
   });
 
@@ -580,7 +586,7 @@ describe('ID numbers', () => {
       'Cuenta $ 12345678901',
       'Cuenta de ahorros: $ 123.456.789',
       'Cuenta corriente con saldo $ 123.456.789',
-      'CCI de sueldo S/ 123456789',
+      'CCI de sueldo S/ 12345678901234567890',
       'Cédula vigente 1012345678 $ 2.000.000',
       'DNI vigente 45678912 $ 2.000.000',
       'DNI vigente, 2.000.000 $ 45678912',
@@ -719,13 +725,9 @@ Inglês avançado, espanhol básico`,
       const kept = new Set(removeForbidden(resume).split('\n'));
       return resume.split('\n').filter((line) => !kept.has(line));
     });
-    // 3 of 40: an ordinary line lost now and then is accepted; more than these needs a look.
+    // 1 of 40: an ordinary line lost now and then is accepted; more than these needs a look.
     expect(resumes.flatMap((resume) => resume.split('\n'))).toHaveLength(40);
-    expect(lost).toEqual([
-      ['Certificado n.º 98765432'],
-      ['Managed CE compliance for 250000 units', 'Certificate no. 98765432'],
-      [],
-    ]);
+    expect(lost).toEqual([[], ['Managed CE compliance for 250000 units'], []]);
   });
 
   it('leave ordinary lines', () => {

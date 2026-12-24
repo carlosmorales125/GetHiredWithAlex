@@ -5,6 +5,7 @@ import {
   asksBirth,
   isBirthDateLabel,
   isIdLabel,
+  namesBirthDate,
   namesFamilyMember,
   namesPackLabel,
   readSymbols,
@@ -411,14 +412,14 @@ function removeForbiddenLines(text: string): string {
         if (value !== null) {
           if (value === '') {
             waiting += 1;
-            if (idNamesIn(plainValue(segment), []).length > 0) waitingIds += 1;
+            if (idNamesIn(plainValue(segment)).length > 0) waitingIds += 1;
           }
           return [];
         }
         // An ID's name or number is the value of no label but its own.
         const cell = plainValue(segment);
         const number = ids[at] && digitsOf(cell).length >= 6 && !ONLY_DATES.test(cell);
-        if (number || (ids[at] && idNamesIn(cell, [cell]).length > 0)) {
+        if (number || (ids[at] && idNamesIn(cell).length > 0)) {
           if (number && waitingIds > 0) {
             waitingIds -= 1;
             waiting -= 1;
@@ -447,11 +448,13 @@ function removeForbiddenLines(text: string): string {
           holdsRut(plain) ||
           // Eleven bare digits with no name may be a phone, so they stay.
           holdsCuil(plain, () => true) ||
-          holdsCbu(plain)
+          holdsCbu(plain) ||
+          holdsIban(plain)
         )
           return [];
         return [visible, ...readSymbols(segment)].some(
-          (reading) => BORN.test(reading) || BIRTH_DATE.test(reading.trim()),
+          (reading) =>
+            BORN.test(reading) || BIRTH_DATE.test(reading.trim()) || holdsBirthDate(reading),
         )
           ? []
           : [segment];
@@ -2225,16 +2228,21 @@ function nitCheck(digits: string): number {
   return rest < 2 ? rest : 11 - rest;
 }
 /**
- * A NIT written with its check digit after a dash ("1.023.456.789-3", "52 123 456-7"): seven to ten
- * digits, whole or in threes, with other digits near it or not. Without the dash it is refused only
- * beside its name.
+ * Whether a number with its check digit after a dash is written as an ID is: dotted, with a K, or
+ * all there is in the text. "License 1079017-4" passes the check by chance as often.
+ */
+const isWrittenAsId = (text: string, value: string) =>
+  /[.Kk]/.test(text) || value.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '') === text;
+/**
+ * A NIT written with its check digit after a dash ("1.023.456.789-3"): seven to ten digits, whole or
+ * in threes. Without the dash, or in a sentence without dots, it is refused only near its name.
  */
 const NIT =
-  /(?<![\p{L}\p{N}+])(?<!\d[.-])(\d{1,3}(?:[. /]\d{3}){2,3}|\d{7,10}) ?- ?(\d)(?![\p{L}\p{N}]|[-.]\d)/gu;
+  /(?<![\p{L}\p{N}+])(?<!\d[.-])(\d{1,3}(?:[. /]\d{3}){2,3}|\d{7,10})-(\d)(?![\p{L}\p{N}]|[-.]\d)/gu;
 /** Whether a NIT with a right check digit is in a text, but for a date ("20261224-1") or an order number. */
 const holdsNit = (value: string) =>
   [...value.matchAll(NIT)].some(({ 0: text, 1: body, 2: check, index }) => {
-    if (eightDigitDate(body!)) return false;
+    if (eightDigitDate(body!) || !isWrittenAsId(text, value)) return false;
     const { before } = lineOf({ text, digits: digitsOf(text), start: index }, value);
     return !namesOtherNumber(before) && nitCheck(digitsOf(body!)) === Number(check);
   });
@@ -2519,28 +2527,35 @@ function* groupWindows(value: string, length: number) {
  * Spain's DNI (eight digits and a letter), NIE (X, Y or Z, seven digits and a letter) and the NIFs
  * starting K, L or M: the letter is the number modulo 23 in this list, X, Y and Z read as 0, 1 and
  * 2, and K, L and M not read. In any groups ("12.345.678-Z"); a letter apart from the digits only in
- * capitals ("trained 12345678 a year" is no DNI).
+ * capitals or after a dash ("trained 12345678 a year" is no DNI). Never part of a link.
  */
 const DNI_LETTERS = 'TRWAGMYFPDXBNJZSQVHLCKE';
 function holdsDni(value: string): boolean {
   const letterAfter = (end: number) => {
     const match = /^([ ./-]{0,3})([A-Za-z])(?![\p{L}\p{N}])/u.exec(value.slice(end, end + 5));
-    return match && (match[1] === '' || /[A-Z]/.test(match[2]!)) ? match[2]!.toUpperCase() : null;
+    return match && (/^-?$/.test(match[1]!) || /[A-Z]/.test(match[2]!))
+      ? match[2]!.toUpperCase()
+      : null;
   };
   for (const { digits, text, start, end } of groupWindows(value, 8))
     if (
       !ONLY_DATES.test(text) &&
       !/\p{L}/u.test(value[start - 1] ?? '') &&
-      letterAfter(end) === DNI_LETTERS[Number(digits) % 23]
+      letterAfter(end) === DNI_LETTERS[Number(digits) % 23] &&
+      !inAddress(value, start, text.length)
     )
       return true;
-  for (const { digits, start, end } of groupWindows(value, 7)) {
+  for (const { digits, text, start, end } of groupWindows(value, 7)) {
     const first = /(?<![\p{L}\p{N}])([XYZKLMxyzklm])([ ./-]{0,3})$/u.exec(
       value.slice(Math.max(0, start - 5), start),
     );
     if (!first || (first[2] !== '' && !/[A-Z]/.test(first[1]!))) continue;
     const at = 'XYZ'.indexOf(first[1]!.toUpperCase());
-    if (letterAfter(end) === DNI_LETTERS[Number(`${Math.max(at, 0)}${digits}`) % 23]) return true;
+    if (
+      letterAfter(end) === DNI_LETTERS[Number(`${Math.max(at, 0)}${digits}`) % 23] &&
+      !inAddress(value, start, text.length)
+    )
+      return true;
   }
   return false;
 }
@@ -2559,17 +2574,21 @@ function nuss(digits: string): boolean {
   return read % 97 === Number(digits.slice(10));
 }
 
+/** Whether digits are written in groups of these lengths, with the same sign between all of them. */
+const inGroups = (text: string, ...lengths: number[]) => {
+  const groups = lengths.map((length) => `\\d{${length}}`).join('\\k<sign>');
+  return new RegExp(`^${groups.replace('\\k<sign>', '(?<sign>\\D{1,3})')}$`).test(text);
+};
+
 /**
- * The NUSS with its province and check digits apart ("28/12345678/40", never the Austrian phone
- * "0660/64938842"), or its twelve digits together but right after "+"; the rest is in `ID_NUMBERS`,
- * which lets phones off.
+ * The NUSS with its province apart ("28/12345678/40", "28 1234567840"), or its twelve digits together
+ * but right after "+"; the rest is in `ID_NUMBERS`, which lets phones off.
  */
 const holdsNuss = (value: string) =>
   [...groupWindows(value, 12)].some(
     ({ digits, text, start, plus }) =>
-      (/^\d{2}\D+\d{8}\D+\d{2}$/.test(text) ||
-        // Its province apart, with a slash or a wider gap: "28/1234567840", "28 - 1234567840".
-        (/^\d{2}\D/.test(text) && /\/|\D{2}/.test(text)) ||
+      (inGroups(text, 2, 8, 2) ||
+        inGroups(text, 2, 10) ||
         (/^\d{12}$/.test(text) &&
           !plus &&
           /\+[\d ./-]*$/.test(value.slice(0, start).slice(-40)))) &&
@@ -2604,23 +2623,27 @@ function clabe(digits: string): boolean {
   return Number(digits) !== 0 && (10 - (sum % 10)) % 10 === Number(digits[17]);
 }
 
+/** Five years in a row, written as a CCC is. */
+const YEARS = /^(?:(?:19|20)\d{2}\D*)+$/;
 /**
- * Two phones clearly apart, or most of them: Spanish ones with a slash or two signs between them
- * ("612 345 678 / 912 345 678") or unbroken ("612345678 912345678"), or Mexican ones grouped 2-4-4
- * ("55 1234 5678 / 55 8765 4321"). A CLABE in threes has one sign between all its groups.
+ * Whether a text holds a CCC or a CLABE, together or in its usual groups: in any others, two phones
+ * pass the check now and then. A CLABE in threes needs its name (`ID_NAMES`).
  */
-const TWO_PHONES =
-  /^(?:[6-9](?:\D?\d){8}(?:\D{2,}|\/)[6-9](?:\D?\d){8}|[6-9]\d{8}\D[6-9]\d{8}|(?:52\D)?(?:\d{2}\D)?\d{4}\D\d{4}(?:\D{2,}|\/)\d{2}\D\d{4}(?:\D\d{4})?)$/;
-const UUID = /(?<![\da-f])[\da-f]{8}(?:-[\da-f]{4}){3}-[\da-f]{12}(?![\da-f])/giu;
-/** Whether a text holds a CCC or a CLABE, in any groups, but for two phones or a UUID of digits. */
-function holdsSpanishAccount(value: string): boolean {
-  const text = value.replace(UUID, ' ');
-  const holds = (length: number, check: (digits: string) => boolean) =>
-    [...groupWindows(text, length)].some(
-      ({ digits, text: written }) => check(digits) && !TWO_PHONES.test(written),
-    );
-  return holds(20, ccc) || holds(18, clabe);
-}
+const holdsSpanishAccount = (value: string) =>
+  [...groupWindows(value, 20)].some(
+    ({ digits, text }) =>
+      (text === digits || inGroups(text, 4, 4, 2, 10) || inGroups(text, 4, 4, 4, 4, 4)) &&
+      !YEARS.test(text) &&
+      ccc(digits),
+  ) ||
+  [...groupWindows(value, 18)].some(
+    ({ digits, text }) =>
+      (text === digits ||
+        inGroups(text, 3, 3, 11, 1) ||
+        inGroups(text, 3, 3, 4, 4, 4) ||
+        inGroups(text, 4, 4, 4, 4, 2)) &&
+      clabe(digits),
+  );
 
 /** Whether six digits are a day of the calendar, YYMMDD, in either century. */
 const shortDate = (digits: string) => {
@@ -2675,7 +2698,8 @@ function holdsMexicanId(value: string): boolean {
  * CUIT (30, 33, 34) is no person's number, so it counts only next to its name. Sources in `ar.ts`.
  */
 function cuil(digits: string): boolean {
-  if (!/^2[034567]/.test(digits)) return false;
+  // 27 and then 6 to 8 is a South African mobile: no grown-up has a DNI from 60 to 89 million.
+  if (!/^2[034567]/.test(digits) || /^27[6-8]/.test(digits)) return false;
   const weights = [5, 4, 3, 2, 7, 6, 5, 4, 3, 2];
   const sum = weights.reduce((total, weight, at) => total + weight * Number(digits[at]), 0);
   return (11 - (sum % 11)) % 11 === Number(digits[10]);
@@ -2688,7 +2712,7 @@ const ID_GAP = '(?: ?[./-] ?| )?';
  * DNI or not) and one. Eleven bare digits right after "+" are a phone (`cuilShapes`). Looked for at every start, so nothing hides one.
  */
 const CUIL_SHAPE = new RegExp(
-  `(?<!\\d)(?=((\\d{2})${ID_GAP}(\\d{8}|\\d{2}[ .]\\d{3}[ .]\\d{3})${ID_GAP}(\\d))(?!\\d))`,
+  `(?<!\\d)(?=(\\d{2}(?:${ID_GAP}\\d{8}${ID_GAP}|${ID_GAP}(?<!\\d)\\d{2}[ .]\\d{3}[ .]\\d{3}(?!\\d)${ID_GAP})\\d)(?!\\d))`,
   'g',
 );
 /** Every number of a CUIL's shape in a text, but eleven bare digits right after "+". */
@@ -2730,18 +2754,15 @@ function cbu(digits: string): boolean {
   return checks(digits.slice(0, 8)) && checks(digits.slice(8));
 }
 
-/**
- * Twenty-two digits with at most one space, dot, slash or dash between two of them, or in their
- * blocks of eight and fourteen with spaces around the sign too. Other digits, an abbreviation's dot
- * ("Cta.") or a list number ("1.") may stand beside them: the check digits make a false alarm rare.
- */
-const CBU_SHAPE = /(?<!\d)(?=(\d(?:[ ./-]?\d){21}|\d{8} ?[./-] ?\d{14})(?!\d))/g;
-/** Two amounts with two decimals each, side by side: "135500000.00-180500000.00" is a pay range. */
-const TWO_AMOUNTS = /^\d+\.\d{2}[ /-]\d+\.\d{2}$/;
-/** Whether a text holds a CBU or CVU, by its check digits. */
+/** Whether a text holds a CBU or CVU, by its check digits, together or in its usual groups. */
 const holdsCbu = (value: string) =>
-  [...value.matchAll(CBU_SHAPE)].some(
-    ({ 1: text }) => !TWO_AMOUNTS.test(text!) && cbu(digitsOf(text!)),
+  [...groupWindows(value, 22)].some(
+    ({ digits, text }) =>
+      (text === digits ||
+        inGroups(text, 8, 14) ||
+        inGroups(text, 3, 4, 1, 13, 1) ||
+        inGroups(text, 4, 4, 4, 4, 4, 2)) &&
+      cbu(digits),
   );
 
 /**
@@ -2749,13 +2770,15 @@ const holdsCbu = (value: string) =>
  * dotted or not, a dash and the check digit ("12.345.678-5", "12345678-5"), or a K run on
  * ("7654321K"). The digits from the right are weighed 2 to 7 and again; 11 less the sum modulo 11,
  * 10 written K and 11 written 0. Without the dash or a K a number is a phone or an amount as often
- * ("912345678", "1.200.000"), so it counts only next to its name (`idLines`). A company's
+ * ("912345678", "1.200.000"), so it counts only near its name (`idLines`), as one without dots or a
+ * K in a sentence does. A company's
  * RUT is written the same way and is refused too. Sources in `cl.ts`.
  */
 const RUT =
-  /(?<![\p{L}\p{N}+]|\d[.-])(\d{1,2}(?:\.\d{3}){2}|\d{7,8})(?:-([\dKk])|([Kk]))(?![\p{L}\p{N}]|[.-]\d)/gu;
+  /(?<![\p{L}\p{N}+]|\d[.-])(\d{1,2}(?:\.\d{3}){2}|\d{1,2}(?: \d{3}){2}|\d{7,8})(?:-([\dKk])|([Kk]))(?![\p{L}\p{N}]|[.-]\d)/gu;
 const holdsRut = (value: string) =>
-  [...value.matchAll(RUT)].some(([, body, dashed, runOn]) => {
+  [...value.matchAll(RUT)].some(({ 0: text, 1: body, 2: dashed, 3: runOn, index }) => {
+    if (!isWrittenAsId(text, value) || inAddress(value, index, text.length)) return false;
     const sum = [...digitsOf(body!)]
       .reverse()
       .reduce((total, digit, at) => total + Number(digit) * (2 + (at % 6)), 0);
@@ -2764,62 +2787,92 @@ const holdsRut = (value: string) =>
 
 /**
  * The names of the IDs and accounts of Spain, Mexico, Argentina, Chile, Colombia and Peru (sources in
- * their packs), each with the digits its number may have. Names that are words elsewhere (the German
- * "nie", "run") are read in capitals only. "Cédula profesional" is Mexico's licence to practise.
- * - `letters`: letters may be part of the code ("PAB 123456", "GODE561231"): six digits are enough.
- * - `any`: right beside it, any six digits or more are refused, for one mistyped or misnamed.
+ * their packs). Names that are words elsewhere (the German "nie", "run") are read in capitals only.
+ * "Cédula profesional" is Mexico's licence to practise.
+ * - `digits`: what a number near the name has, on its line or up to three lines below.
+ * - `beside`: what one right beside it has, seven digits or more unless said, for one mistyped.
+ * - `letters`: the codes with letters it may be ("PAB 123456", "GODE561231"): six digits are enough.
  * - `account`: an amount beside it may be the account, so no currency lets a number off.
- * - `heading`: only as a whole cell or line, over the numbers under it.
- * - `word`: also a word or a name elsewhere (PowerPoint, a copy, Ceará, IT, India's NIT colleges), so
- *   away from it only a number together or in threes counts (`WRITTEN_WHOLE`), never part of a phone.
+ * - `word`: also a word or a name elsewhere (PowerPoint, a copy, Ceará, India's NIT colleges), so away
+ *   from it only a number together or in threes counts (`WRITTEN_WHOLE`), never part of a phone, and one
+ *   in the lines below only when the name is alone in its line or cell.
+ * - `heading`: a word so common that on its own line only a number right beside it counts.
  */
-const ID_NAMES: readonly {
+type IdNaming = {
   name: string;
   flags: 'gu' | 'giu';
-  digits: RegExp;
-  letters?: true;
-  any?: true;
+  digits?: RegExp;
+  beside?: RegExp;
+  letters?: RegExp;
   account?: true;
-  heading?: true;
   word?: true;
-}[] = (() => {
+  heading?: true;
+};
+const SEVEN_OR_MORE = /^\d{7,}$/;
+const SIX_OR_MORE = /^\d{6,}$/;
+const ANY_CODE = /./;
+const ID_NAMES: readonly IdNaming[] = (() => {
   const number = '(?:n[úu]m(?:ero|\\.)?|n\\.?\\s?[º°o]\\.?|nro\\.?)';
   const caps = (...names: string[]) => names.map(CAPS_NAME).join('|');
+  const licence =
+    '(?:licencia|lic\\.?|permiso|carn[ée]t?|registro|pase)(?: nacional| federal)?(?: de)? (?:conducir|conducci[óo]n|manejo|manejar|chofer|conductor)|brevete|breve te';
   return [
     {
-      name: `d\\.?\\s?n\\.?\\s?i\\.?(?:(?:\\/| o )ce)?|n\\.?\\s?i\\.?\\s?f\\.?|${number} de identificaci[óo]n fiscal`,
+      name: `d ?\\.?\\s?n ?\\.?\\s?i\\.?(?:(?:\\/| o )ce)?|n\\.?\\s?i\\.?\\s?f\\.?|${number} de identificaci[óo]n fiscal`,
       flags: 'giu',
-      digits: /^\d{7,9}$/,
-      letters: true,
-      any: true,
+      digits: /^\d{7,8}$/,
+      letters: /^[A-Z]?\d{7,8}[A-Z]?$/,
     },
-    { name: caps('NIE'), flags: 'gu', digits: /^\d{7,8}$/, letters: true },
+    // Its first letter makes it one, so the German "nie" is no name of any number.
     {
-      name: `documento (?:nacional )?de (?:identidad|identificaci[óo]n)|${number} (?:de )?(?:documento|identificaci[óo]n(?: tributaria)?|identi(?:dad|ficaci[óo]n) de extranjero)|pasaporte|carn[ée]t? de (?:identidad|extranjer[íi]a|conducir)|tarjeta de identidad|permiso (?:de conducir|(?:por|de) protecci[óo]n temporal|(?:especial|temporal) de permanencia)|licencia de (?:manejo|conducir|conducci[óo]n)|brevete|libreta militar|cartilla|cuspp|c[óo]digo de afiliado|clave de elector`,
+      name: 'n\\.?\\s?i\\.?\\s?e\\.?',
       flags: 'giu',
-      digits: /^\d{7,12}$/,
-      letters: true,
-      any: true,
+      beside: /(?!)/,
+      letters: /^[XYZ]\d{7}[A-Z]?$/,
     },
     {
-      name: 'documento|identificaci[óo]n',
+      name: `documento (?:nacional )?de (?:identidad|identificaci[óo]n)|${number} (?:de )?(?:documento|identificaci[óo]n(?: tributaria)?|identi(?:dad|ficaci[óo]n) de extranjero)|pasaporte|carn[ée]t? de (?:identidad|extranjer[íi]a)|tarjeta de identidad|permiso (?:(?:por|de) protecci[óo]n temporal|(?:especial|temporal) de permanencia)|c\\.?u\\.?s\\.?p\\.?p\\.?|c[óo]digo de afiliado|clave de elector`,
       flags: 'giu',
-      digits: /^\d{7,11}$/,
-      any: true,
+      digits: /^(?:\d{7,9}|1\d{9}|\d{12})$/,
+      letters: ANY_CODE,
+    },
+    // With its class ("B1", "A-I"). Its number is a DNI or a cédula.
+    {
+      name: `(?:${licence})(?: (?:clase )?[A-E](?:-?(?:\\d|I{1,3}))?[a-c]?(?![\\p{L}\\p{N}]))?`,
+      flags: 'giu',
+      digits: /^\d{8}$/,
+      letters: /^[A-Z]{1,4}\d{7,10}$/,
+    },
+    { name: 'cartilla', flags: 'giu', digits: /^\d{7}$/, letters: /^[A-Z]\d{7}$/ },
+    { name: 'libreta militar', flags: 'giu', digits: /^\d{7,11}$/, beside: SIX_OR_MORE },
+    {
+      name: '(?:documento|doc\\.?)(?: (?:de )?identidad)?|identificaci[óo]n',
+      flags: 'giu',
+      digits: /^(?:\d{7,8}|1\d{9})$/,
+      beside: /^\d{7,10}$/,
       heading: true,
     },
     {
-      name: 'c[ée]dula(?! profesional)|c\\.\\s?c\\.',
+      name: 'c[ée]dula(?! prof)|c\\s?\\.\\s?c\\s?\\.(?!\\s?\\p{L})',
       flags: 'giu',
-      digits: /^\d{6,10}$/,
-      any: true,
+      digits: /^(?:\d{6,8}|1\d{9})$/,
+      beside: SIX_OR_MORE,
+      letters: /^[A-Z]\d{9}$/,
     },
-    { name: caps('CC', 'NUIP'), flags: 'gu', digits: /^\d{6,10}$/, any: true, word: true },
-    // Ceará is "CE" too: its phones have eleven digits and its postcodes eight.
     {
-      name: `${caps('CE')}|[Cc]\\.\\s?[Ee]\\.`,
+      name: `${caps('CC')}|[Cc]\\.\\s?[Cc]\\.(?=\\s?\\p{L})`,
+      flags: 'gu',
+      digits: /^(?:\d{7,8}|1\d{9})$/,
+      beside: /^(?:\d{6,8}|1\d{9})$/,
+      word: true,
+    },
+    { name: caps('NUIP'), flags: 'gu', digits: /^(?:\d{6,8}|1\d{9})$/, word: true },
+    // Ceará is "CE" too, and its engineers' council "CREA-CE".
+    {
+      name: `(?<!-)${caps('CE')}|[Cc]\\.\\s?[Ee]\\.`,
       flags: 'gu',
       digits: /^(?:\d{6,7}|\d{9})$/,
+      beside: /^(?:\d{6,7}|\d{9})$/,
       word: true,
     },
     { name: caps('PPT', 'PTP', 'PEP'), flags: 'gu', digits: /^(?:\d{7,9}|\d{15})$/, word: true },
@@ -2828,6 +2881,7 @@ const ID_NAMES: readonly {
       name: caps('TI'),
       flags: 'gu',
       digits: /^(?:1\d{9}|\d{2}(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\d|3[01])\d{5})$/,
+      beside: /(?!)/,
       word: true,
     },
     {
@@ -2835,68 +2889,143 @@ const ID_NAMES: readonly {
       name: 'n\\.?i\\.?t\\.?',
       flags: 'giu',
       digits: /^(?:\d{7,9}|1\d{9,10})$/,
-      any: true,
       word: true,
     },
     {
-      name: 'r\\.?u\\.?t\\.?|registro [úu]nico tributario|rol [úu]nico (?:nacional|tributario)',
+      name: 'r ?\\.?u ?\\.?t\\.?|registro [úu]nico tributario|rol [úu]nico (?:nacional|tributario)|mi run',
       flags: 'giu',
-      digits: /^\d{7,11}$/,
-      any: true,
+      digits: /^(?:\d{7,9}|1\d{9,10})$/,
+      word: true,
     },
-    { name: caps('RUN'), flags: 'gu', digits: /^\d{7,9}$/ },
+    { name: caps('RUN'), flags: 'gu', digits: /^\d{7,9}$/, word: true },
     {
       name: 'r\\.?u\\.?c\\.?|registro [úu]nico de contribuyentes|c\\.?u\\.?i\\.?[lt]\\.?',
       flags: 'giu',
-      digits: /^\d{11}$/,
-      any: true,
+      digits: /^(?:1[0567]|2[0-7]|3[034])\d{9}$/,
     },
     // Only with their letters: "RFC 7231" is an internet standard.
     {
       name: 'r\\.?\\s?f\\.?\\s?c\\.?|registro federal de contribuyentes|curp|clave [úu]nica de registro de poblaci[óo]n',
       flags: 'giu',
-      digits: /(?!)/,
-      letters: true,
+      beside: /(?!)/,
+      letters: ANY_CODE,
     },
-    // The Social Security, the IMSS and Spain's INE (statistics) are employers too.
+    // The Social Security and the IMSS are employers too: twelve digits below them may be a phone.
     {
-      name: 'nuss|nss|segur(?:idad|o) social|imss',
+      name: `(?:${number} (?:de )?(?:la )?)?segur(?:idad|o) social|imss`,
       flags: 'giu',
-      digits: /^\d{11,12}$/,
+      digits: /^\d{11}$/,
+      beside: /^\d{10,12}$/,
     },
-    { name: caps('NAF'), flags: 'gu', digits: /^\d{11,12}$/ },
-    { name: caps('INE', 'IFE'), flags: 'gu', digits: /^\d{9,13}$/, letters: true },
+    { name: 'nss', flags: 'giu', digits: /^\d{11}$/, beside: /^\d{11,12}$/, word: true },
+    { name: `nuss|${number} de afiliaci[óo]n`, flags: 'giu', digits: /^\d{12}$/ },
+    { name: caps('NAF'), flags: 'gu', digits: /^\d{12}$/ },
+    {
+      name: `n\\.\\s?s\\.\\s?s\\.|s\\.\\s?s\\.|${number} ss|seg\\. ?soc(?:ial|\\.)?`,
+      flags: 'giu',
+      beside: /^\d{11,12}$/,
+    },
+    { name: caps('SS'), flags: 'gu', beside: /^\d{11,12}$/ },
+    {
+      name: caps('INE', 'IFE'),
+      flags: 'gu',
+      digits: /^(?:\d{9}|\d{13})$/,
+      letters: ANY_CODE,
+      word: true,
+    },
     {
       name: 'credencial (?:de elector|para votar)',
       flags: 'giu',
-      digits: /^\d{9,13}$/,
-      letters: true,
+      digits: /^(?:\d{9}|\d{13})$/,
+      letters: ANY_CODE,
+    },
+    { name: caps('IDMEX', 'OCR'), flags: 'gu', beside: /^(?:\d{9,10}|\d{13})$/ },
+    // Their lengths tell them from phones: universities and chambers of commerce have these names too.
+    {
+      name: 'c\\.?b\\.?u\\.?|c\\.?v\\.?u\\.?|clave (?:bancaria|virtual) uniforme',
+      flags: 'giu',
+      digits: /^\d{22}$/,
+      beside: /^\d{20,24}$/,
+      account: true,
     },
     {
-      name: `c\\.?c\\.?i\\.?|c\\.?b\\.?u\\.?|c\\.?v\\.?u\\.?|clabe|clave (?:bancaria|virtual) (?:uniforme|estandarizada)|${number} (?:de )?cuenta|cuenta (?:bancaria|interbancaria|corriente|sueldo|de ahorros|de n[óo]mina)`,
+      name: `c\\.?c\\.?i\\.?|cuenta interbancari[oa]|c[óo]digo interbancario`,
       flags: 'giu',
-      digits: /^\d{8,22}$/,
+      digits: /^\d{20}$/,
+      beside: /^\d{18,22}$/,
       account: true,
-      any: true,
     },
-    // A customer's too.
-    { name: 'cuenta', flags: 'giu', digits: /^\d{9,22}$/, account: true },
+    {
+      name: 'clabe|clave bancaria estandarizada',
+      flags: 'giu',
+      digits: /^\d{18}$/,
+      beside: /^\d{10,20}$/,
+      account: true,
+    },
+    {
+      name: `${number} (?:de )?cuenta|cuenta (?:bancaria|corriente|sueldo|rut|de ahorros?|de n[óo]mina)|cuentarut|cuenta vista|cta\\.?(?: ?(?:cte|corriente|ahorros?|bancaria)\\.?)?|cajas? de ahorros?`,
+      flags: 'giu',
+      digits: /^\d{9,22}$/,
+      account: true,
+    },
+    // A customer's too, and "cuenta con" is "has".
+    {
+      name: '(?:cuenta(?: ahorros?)?|ahorros?)(?: (?:bbva|banamex|banorte|bancolombia|bcp|interbank|santander|scotiabank))?',
+      flags: 'giu',
+      beside: /^\d{7,22}$/,
+      account: true,
+    },
     {
       name: 'account n(?:umber|o\\.?)',
       flags: 'giu',
-      digits: /^\d{8,22}$/,
+      digits: /^\d{9,22}$/,
       account: true,
       heading: true,
     },
+    // Only right beside it: short, or common elsewhere.
+    {
+      name: `[Cc][Cc]\\.?(?! [\\d.,]+${COUNTED_AFTER.source.slice(1)})|[Cc][ée]d\\.?`,
+      flags: 'gu',
+      beside: /^(?:\d{7,8}|1\d{9})$/,
+    },
+    {
+      name: `identificad[oa] con|identidad|carn[ée]t?(?: ext\\.?| [A-E]\\d?)?|${number} (?:de )?afiliado|libreta (?:de enrolamiento|c[íi]vica)|${caps('CPP')}`,
+      flags: 'giu',
+    },
+    {
+      name: `L\\.\\s?[EC]\\.|C\\.\\s?I\\.(?: Polic[íi]a Federal)?|${caps('LE', 'LC')}`,
+      flags: 'gu',
+      beside: /^\d{7,8}$/,
+    },
+    {
+      name: 'licencia(?: clase [A-E])?(?: federal)?(?: [A-E])?',
+      flags: 'giu',
+      beside: /^\d{8}$/,
+      letters: /^[A-Z]{1,3}\d{8}$/,
+      heading: true,
+    },
+    {
+      name: `${number} de soporte|tie|tarjeta (?:de residencia|sanitaria)|essalud|autogenerado|afp(?: \\p{L}+)?`,
+      flags: 'giu',
+      beside: /(?!)/,
+      letters: ANY_CODE,
+      heading: true,
+    },
+    {
+      name: 'tarjeta(?: de (?:d[ée]bito|cr[ée]dito))?',
+      flags: 'giu',
+      beside: /^\d{15,16}$/,
+    },
   ];
 })();
-type IdName = { named: RegExp } & Omit<(typeof ID_NAMES)[number], 'name' | 'flags'>;
-const NAMED_IDS: IdName[] = ID_NAMES.map(({ name, flags, ...id }) => ({
+type IdName = Omit<IdNaming, 'name' | 'flags' | 'beside'> & { named: RegExp; beside: RegExp };
+const NAMED_IDS: IdName[] = ID_NAMES.map(({ name, flags, beside = SEVEN_OR_MORE, ...id }) => ({
   // A digit may be right before it ("45678912DNI") or "Nro.", but not another letter's dot ("S.C.C.").
   named: new RegExp(
     `(?<!\\p{L})(?:(?<!\\p{L}\\.)|(?<=(?<!\\p{L})(?:[Nn][Oo]?|[Nn][Rr][Oo]|[Nn][UuÚú][Mm]|[Dd][Oo][Cc])\\.))(?:${name})(?!\\p{L})`,
     flags,
   ),
+  beside,
   ...id,
 }));
 
@@ -2906,7 +3035,7 @@ const PHONE_WORD =
   '(?<!\\p{L})(?:cel(?:ular)?|m[óo]vil|tel(?:[ée]fono|f)?|tfno|tlfn?o?|whatsapp|phone|mobile)(?!\\p{L})';
 /** What may stand between a name and its number and still be right beside it: signs, "n.º", "es el". */
 const BESIDE = new RegExp(
-  `^(?:[^\\p{L}\\p{N}]|(?:n[úu]m(?:ero)?|number|nro|n\\.?\\s?[º°o]|es|el|mi)(?!\\p{L})|${ID_CURRENCY}|${PHONE_WORD})*$`,
+  `^(?:[^\\p{L}\\p{N}]|\\((?:19|20)\\d{2}\\)|(?:n[úu]m(?:ero)?|number|nro|n\\.?\\s?[º°o]|es|el|mi)(?!\\p{L})|${ID_CURRENCY}|${PHONE_WORD})*$`,
   'iu',
 );
 /** Whether a name ends right before a number, or starts right after it. */
@@ -2914,18 +3043,18 @@ const isBeside = ({ named }: IdName, before: string, after: string) =>
   [...before.matchAll(named)].some(({ 0: name, index }) =>
     BESIDE.test(before.slice(index + name.length)),
   ) || [...after.matchAll(named)].some(({ index }) => BESIDE.test(after.slice(0, index)));
-/** Whether a cell or line is only a name ("DNI:", "Número de DNI"). */
+/** Whether a cell or line is only names ("DNI:", "Número de DNI", "Documento: C.C.", "NIT del titular"). */
 const isOnlyName = ({ named }: IdName, text: string) =>
-  [...text.matchAll(named)].some(
-    ({ 0: name, index }) =>
-      BESIDE.test(text.slice(0, index).replace(/ de $/iu, ' ')) &&
-      BESIDE.test(text.slice(index + name.length)),
+  text.length < 80 &&
+  text.search(named) >= 0 &&
+  BESIDE.test(
+    NAMED_IDS.reduce((rest, one) => rest.replace(one.named, ' '), text).replace(
+      / de(?= |$)| (?:del titular|de la (?:empresa|persona))$/giu,
+      ' ',
+    ),
   );
 /** The names in a line. */
-const idNamesIn = (line: string, cells: string[]) =>
-  NAMED_IDS.filter((id) =>
-    id.heading ? cells.some((cell) => isOnlyName(id, cell)) : line.search(id.named) >= 0,
-  );
+const idNamesIn = (line: string) => NAMED_IDS.filter(({ named }) => line.search(named) >= 0);
 
 const DAY = '(?:0?[1-9]|[12]\\d|3[01])';
 const MONTH = '(?:0?[1-9]|1[0-2])';
@@ -2938,16 +3067,36 @@ const ONLY_DATES = new RegExp(`^${DATES}$`);
 const AMOUNT = '(?<!\\d[., ]?)(?:\\d{1,3}(?:[., ]\\d{3})+|\\d{1,9})(?:[.,]\\d{2})?(?!\\d)';
 /**
  * What a number near a name may be instead, each only for the digits it covers. The phones are a closed
- * list of layouts: after an area code in brackets, 5-5, 2-4-4, 3-3-3, 3-2-2-2, after "+", or a
- * Spanish, Mexican, Colombian or Peruvian one after a phone word.
+ * list of layouts: after an area code in brackets, grouped as phones are, with a leading 0 or 1, after
+ * "+", or a Spanish, Mexican, Colombian or Peruvian one after a phone word.
  */
 const letOffs = (...sources: string[]) =>
   // In a lookahead, so one that overlaps the last is found too.
   sources.map((source) => new RegExp(`(?=(?<found>${source}))`, 'giu'));
 const DATE_SPANS = letOffs(`(?<!\\d)${DATES}(?!\\d)`);
+/** The groups of phones, each with a space, dot or dash between them. */
+const PHONE_GROUPS = [
+  '55',
+  '244',
+  '3222',
+  '2322',
+  '334',
+  '434',
+  '344',
+  '56',
+  '44',
+  '22222',
+  '144',
+  '254',
+  '53',
+  '3335',
+]
+  .map((groups) => [...groups].map((length) => `\\d{${length}}`).join('[ .-]'))
+  .join('|');
 const PHONE_SPANS = letOffs(
   '\\((?:\\d{2,3}|0\\d{3})\\)[ -]?\\d(?:[ -]?\\d){5,8}(?!\\d)',
-  '(?<!\\d)(?:\\d{5}[ -]\\d{5}|\\d{2}[ -]\\d{4}[ -]\\d{4}|\\d{3}(?<sign>[ -])\\d{3}\\k<sign>\\d{3}|\\d{3}(?:[ -]\\d{2}){3})(?!\\d)',
+  `(?<!\\d[ .-]?)(?:${PHONE_GROUPS}|\\d{3}(?<sign>[ -])\\d{3}\\k<sign>\\d{3})(?![ .-]?\\d)`,
+  '(?<!\\d[ .-]?)(?:1[ .-]\\d{3}[ .-]\\d{3}[ .-]\\d{4}|(?=0(?:[ /-]?\\d){8,10}(?!\\d))0\\d{2,4}[ /-]\\d{3,8}(?:[ -]\\d{2,4}){0,2})(?![ .-]?\\d)',
   '(?<![\\p{L}\\p{N}])\\+\\(?\\d(?:[ ()./-]{0,3}\\d){9,12}(?!\\d)',
   `${PHONE_WORD}[\\s:.#]*\\(?(?:[6-9](?:[ ().-]{0,2}\\d){8}|[2-9](?:[ ().-]{0,2}\\d){9})(?!\\d)`,
 );
@@ -2969,17 +3118,23 @@ const GROUPED_DIGITS = /\d(?:(?:[,_'’]|[ ./|-]{1,3})?\d)*/g;
 const CODES = [
   /(?<![\p{L}\p{N}.])[A-ZÑ&]{1,4}[ .-]?\d(?:[ ./-]?\d){5,11}(?!\d)/gu,
   /[\p{L}\d&]+(?:[.-][\p{L}\d&]+)*/gu,
+  // Peru's CUSPP.
+  /(?<![\p{L}\d])\d ?\d{5} ?[A-Z]{5} ?\d(?![\p{L}\d])/gu,
 ];
 type IdNumber = {
   digits: string;
-  code: boolean;
+  /** A code's letters and digits, without signs, in capitals. */
+  code?: string;
   /** Together or in threes, and no part of a longer number: only dates may be beside it. */
   whole: boolean;
+  /** Nothing but dates in the same run of numbers. */
+  lone: boolean;
   from: number;
   start: number;
   end: number;
 };
-const WRITTEN_WHOLE = /^(?:\d+|\d{1,3}(?:([ .,/-])\d{3})(?:\1\d{3})*)(?:-\d)?$/;
+const WRITTEN_WHOLE =
+  /^(?:\d+|\d{1,3}(?:([ .,/-])\d{3})(?:\1\d{3})*|\d{4} \d{4} \d{5}|\d{2} \d{2} \d{2} \d{4} \d)(?:-\d)?$/;
 /** "1.012.345.678", "990101-12345" or ten digits together: whole, whatever number is beside it. */
 const SURELY_WHOLE = /^(?:\d{1,3}(?:\.\d{3}){2,}|\d{6}-\d{5}|\d{10,})$/;
 const isNothingOrDates = (line: string, from: number, to: number) => {
@@ -3002,15 +3157,15 @@ function idNumbers(line: string): IdNumber[] {
         const cut =
           (/^\d{3}$/.test(first[0]) && /\d[.,]$/.test(line.slice(Math.max(0, start - 2), start))) ||
           /^[.,]\d{3}(?!\d)/.test(line.slice(end, end + 5));
+        const lone =
+          isNothingOrDates(line, index, start) && isNothingOrDates(line, end, index + run.length);
         if (digits.length >= 6 && !cut)
           numbers.push({
             digits,
-            code: false,
             whole:
               SURELY_WHOLE.test(line.slice(start, end)) ||
-              (WRITTEN_WHOLE.test(line.slice(start, end)) &&
-                isNothingOrDates(line, index, start) &&
-                isNothingOrDates(line, end, index + run.length)),
+              (lone && WRITTEN_WHOLE.test(line.slice(start, end))),
+            lone,
             from: start,
             start,
             end,
@@ -3027,8 +3182,9 @@ function idNumbers(line: string): IdNumber[] {
     const start = from + code.search(/\d/);
     numbers.push({
       digits,
-      code: true,
+      code: code.replace(/[^\p{L}\d]/gu, '').toUpperCase(),
       whole: true,
+      lone: true,
       from,
       start,
       end: from + code.search(/\d\D*$/) + 1,
@@ -3037,12 +3193,13 @@ function idNumbers(line: string): IdNumber[] {
   return numbers;
 }
 
+/** Where a name was, for a number: on its line, in the lines above it, or alone on the one right above. */
+type NamePlace = 'line' | 'lines above' | 'above' | 'labels above';
 /**
  * Whether a line holds a number of an ID: with its digits, and no date, phone, amount, count, email
- * address or link. Right beside the name only a date is let off. `above`: the
- * line before, when it is only a name.
+ * address or link. Right beside the name only a date is let off.
  */
-function idReader(line: string, above: string): (id: IdName) => boolean {
+function idReader(line: string): (id: IdName, place: NamePlace) => boolean {
   const numbers = idNumbers(line);
   /** For each place in the line, how far the spans that start there or before it reach. */
   const spansOf = (kinds: RegExp[]) => {
@@ -3054,56 +3211,80 @@ function idReader(line: string, above: string): (id: IdName) => boolean {
     return reach;
   };
   const dates = spansOf(DATE_SPANS);
-  const others = spansOf([...PHONE_SPANS, ...TEXT_SPANS]);
+  const phones = spansOf(PHONE_SPANS);
+  const texts = spansOf(TEXT_SPANS);
   const money = spansOf(MONEY_SPANS);
-  return (id) =>
-    numbers.some(({ digits, code, whole, from, start, end }) => {
-      const fits = code ? id.letters : id.digits.test(digits);
-      if (!fits && (code || !id.any)) return false;
+  return (id, place) =>
+    numbers.some(({ digits, code, whole, lone, from, start, end }) => {
       const isIn = (reach: number[]) => reach[start]! >= end;
       if (isIn(dates)) return false;
-      const split = line.slice(start, end).includes('|');
-      if (fits && (whole || !id.word) && !split && !isIn(others) && (id.account || !isIn(money)))
-        return true;
-      const before = from === 0 ? above : line.slice(Math.max(0, from - 200), from);
-      return isBeside(id, before, line.slice(end, end + 200));
+      const fits = code ? id.letters?.test(code) : id.digits?.test(digits);
+      // Also from one phone into the next. An account's sixteen digits or more are longer than phones.
+      const isPhone = isIn(phones) || (phones[start]! > start && phones[end - 1]! >= end);
+      if (place === 'labels above')
+        return (
+          fits &&
+          whole &&
+          !isPhone &&
+          line.replace(/[^\p{L}\d]/gu, '').toUpperCase() === (code ?? digits)
+        );
+      if (place === 'above' && fits && lone) return true;
+      const near =
+        fits &&
+        (whole || !id.word) &&
+        !line.slice(start, end).includes('|') &&
+        !(isPhone && digits.length < 16) &&
+        !isIn(texts) &&
+        (id.account || !isIn(money));
+      if (near && !(place === 'line' && id.heading)) return true;
+      if (place !== 'line' || !(code ? fits : fits || id.beside.test(digits))) return false;
+      return isBeside(id, line.slice(Math.max(0, from - 200), from), line.slice(end, end + 200));
     });
 }
 
-/** How many lines below its name a number is looked for. */
+/** How many lines below its name a number is looked for, and below a label alone on its line. */
 const ID_LINES = 3;
+const LABEL_LINES = 15;
 /**
  * Which lines of a text hold an ID number or account of those countries, for answers and imported
  * resumes alike: one by its check digit or shape, or a name and a number that fits it
  * (`idReader`) on one line, whatever is between them, or the number in the next few lines. A name in a
- * table's row heads a column, so it goes on: each row with a number renews it. An ordinary line
+ * table's row heads a column, so it goes on: each row with a number renews it. A label alone on its line
+ * waits longer, since a PDF's text may hold all labels first and then all values. An ordinary line
  * lost now and then is accepted.
  */
 function idLines(text: string): boolean[] {
-  const waiting = new Map<IdName, { lines: number; table: boolean }>();
-  let above = '';
+  const waiting = new Map<IdName, { left: number; labels: number; table: boolean }>();
+  let above: IdName[] = [];
   return text.split('\n').map((written) => {
     const cells = written.trim().split(SEPARATOR).map(plainValue);
     const line = cells.join(' | ');
     if (!/[\p{L}\p{N}]/u.test(line)) return false;
-    const names = idNamesIn(line, cells);
-    for (const id of names) {
-      const table = cells.length > 1 || (waiting.get(id)?.table ?? false);
-      waiting.set(id, { lines: ID_LINES + 1, table });
-    }
-    const holds = waiting.size > 0 ? idReader(line, above) : () => false;
+    const holds = /\d/.test(line) ? idReader(line) : () => false;
     let named = false;
-    for (const [id, { lines, table }] of waiting) {
-      const taken = holds(id);
+    for (const [id, name] of waiting) {
+      const taken =
+        (above.includes(id) && holds(id, 'above')) ||
+        (name.left > 0 ? holds(id, 'lines above') : holds(id, 'labels above'));
       named ||= taken;
-      const left = taken && table ? ID_LINES : lines - 1;
-      if (left > 0) waiting.set(id, { lines: left, table });
-      else waiting.delete(id);
+      name.left = taken && name.table ? ID_LINES : name.left - 1;
+      name.labels -= 1;
+      if ((taken && !name.table) || Math.max(name.left, name.labels) <= 0) waiting.delete(id);
     }
-    above = names.some((id) => isOnlyName(id, line)) ? line : '';
+    above = [];
+    for (const id of idNamesIn(line)) {
+      const taken = holds(id, 'line');
+      named ||= taken;
+      const alone = isOnlyName(id, line);
+      if (alone) above.push(id);
+      const table = cells.length > 1 || (waiting.get(id)?.table ?? false);
+      const waits = alone || !(id.word || id.heading) || cells.some((cell) => isOnlyName(id, cell));
+      if (waits && !(taken && !table))
+        waiting.set(id, { left: ID_LINES, labels: alone ? LABEL_LINES : 0, table });
+    }
     return (
       named ||
-      holdsNit(line) ||
+      cells.some(holdsNit) ||
       holdsRuc(line) ||
       holdsDni(line) ||
       holdsNuss(line) ||
@@ -3112,6 +3293,20 @@ function idLines(text: string): boolean[] {
     );
   });
 }
+
+/** A label of a birth date, in the languages of most forms; the packs' own too (`namesBirthDate`). */
+const BIRTH_LABEL =
+  /(?<![\p{L}\p{N}])(?:date of birth|birth ?date|birthday|d\.?\s?o\.?\s?b\.?|born|f(?:echa|\.)? (?:de )?nac(?:imiento)?\.?|f\.\s?n\.|nac(?:imiento|\.)|nac(?:í|i|ió|id[oa])|data de nasc(?:imento|\.)?|d\.\s?n\.|nascid[oa]|nasci|date de naiss(?:ance|\.)?|née?|geburtsdatum|geb\.(?:-?datum)?|geboren)(?:\s(?:el|en|em|a|le|on|am))?$/iu;
+/** A whole date, that doesn't start a range of two ("Geburtshilfe, 01.03.2019 - 31.12.2020"). */
+const WHOLE_DATE =
+  /(?<![\p{L}\p{N}])(?:\d{1,2}([ ./-])\d{1,2}\1(?:\d{4}|\d{2})|\d{4}([./-])\d{1,2}\2\d{1,2}|\d{1,2}(?:\.|º|o|st|nd|rd|th)? (?:de |of )?\p{L}{3,12}\.?,? (?:de |del )?\d{4}|\p{L}{3,12} \d{1,2},? \d{4})(?![\p{L}\p{N}]|\s?[-–—]\s?\S)/giu;
+/** Whether a whole date stands right after a label of a birth date, with a colon or not. */
+const holdsBirthDate = (value: string) =>
+  [...value.matchAll(WHOLE_DATE)].some(({ index }) => {
+    const label = value.slice(Math.max(0, index - 60), index).replace(/[\s:=–—-]+$/u, '');
+    if (!/[\p{L}\p{M}.)]$/u.test(label)) return false;
+    return BIRTH_LABEL.test(label) || namesBirthDate(label.split(/[,;|.]\s/u).at(-1)!);
+  });
 
 /**
  * Each ID number by its length, the check its digits pass, and its own country's phones. `pack`
@@ -3301,6 +3496,8 @@ const ID_NUMBERS: readonly {
   {
     length: 12,
     check: nuss,
+    // In its own groups: `holdsNuss`. In others, two phones pass the check now and then.
+    written: (digits, { text }) => text.includes(digits),
     grouped: true,
     phones: [...CIS_PHONES, ES_MX_SHAPES.mx[0]],
     plus: CIS_INTERNATIONAL,
@@ -3513,6 +3710,8 @@ export function isNeverKept(
   if (BODY_LABEL.test(question)) return true;
   if ((options.packIds ?? true) && isIdLabel(question)) return true;
   if (isBirthDateLabel(question)) return true;
+  // Its label with a date, in any answer, is read before NFKC too ("1º de janeiro").
+  if ([answer, plainValue(answer)].some(holdsBirthDate)) return true;
   const value = plainValue(answer);
   if (SSN.test(value)) return true;
   // A Social Security number written without dashes, answering a question about one.
@@ -3572,7 +3771,7 @@ export function isNeverKept(
   if (
     !options.certification &&
     (idLines(answer).includes(true) ||
-      holdsRut(value) ||
+      answer.split(/\n/).some((line) => line.split(SEPARATOR).map(plainValue).some(holdsRut)) ||
       holdsCuil(value, (run) =>
         phoneNotId(run, value, question, phones, cuilPhones, [], options.countries),
       ))

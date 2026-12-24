@@ -33,6 +33,11 @@ SITE_TURNSTILE_SITE_KEY`), which the Site workflow passes to `site/src/config.ts
    gethiredwithalex.com (widget "GetHiredWithAlex Support", managed mode).
 5. Deploy: `npx wrangler deploy`. The Worker answers at https://api.gethiredwithalex.com.
 
+## The www redirect
+
+`www/` is a Worker of its own that sends www.gethiredwithalex.com to the bare domain, where the
+email form works. Deploy it with `npx wrangler deploy --config www/wrangler.toml`.
+
 ## Read or export the list
 
 - In the dashboard: Workers & Pages → D1 → alex-signups → Console.

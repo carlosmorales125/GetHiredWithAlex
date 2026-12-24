@@ -14,3 +14,5 @@ supportedArchitectures:
 # Every package that asks for better-sqlite3 gets the build with encryption support.
 overrides:
   better-sqlite3: npm:better-sqlite3-multiple-ciphers@13.2.0
+  # electron-updater asks for ~7.7.3, which has GHSA-rfgr-cjwv-66j6. Drop this once it asks for 7.8.
+  electron-updater>semver: 7.8.6

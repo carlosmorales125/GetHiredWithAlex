@@ -6,6 +6,7 @@ settings:
 
 overrides:
   better-sqlite3: npm:better-sqlite3-multiple-ciphers@13.2.0
+  electron-updater>semver: 7.8.6
 
 importers:
 
@@ -9364,7 +9365,7 @@ snapshots:
       lazy-val: 1.0.5
       lodash.escaperegexp: 4.1.2
       lodash.isequal: 4.5.0
-      semver: 7.7.4
+      semver: 7.8.6
       tiny-typed-emitter: 2.1.0
     transitivePeerDependencies:
       - supports-color
@@ -10018,7 +10019,7 @@ snapshots:
       es6-error: 4.1.1
       matcher: 3.0.0
       roarr: 2.15.4
-      semver: 7.7.4
+      semver: 7.8.6
       serialize-error: 7.0.1
     optional: true
 

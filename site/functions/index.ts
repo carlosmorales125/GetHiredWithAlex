@@ -29,9 +29,10 @@ export function languageFromHeader(header: string | null): string {
  * The site-wide headers of `public/_headers` (`/*`). Pages doesn't apply `_headers` to replies a
  * Function makes, so this one sets them itself; a unit test keeps the two the same.
  */
-const SECURITY_HEADERS: Record<string, string> = {
+const SITE_HEADERS: Record<string, string> = {
   'Content-Security-Policy':
     "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests",
+  'Cache-Control': 'public, max-age=0, must-revalidate, no-transform',
   'Referrer-Policy': 'strict-origin-when-cross-origin',
   'X-Content-Type-Options': 'nosniff',
   'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), interest-cohort=()',
@@ -39,7 +40,7 @@ const SECURITY_HEADERS: Record<string, string> = {
 };
 
 const secured = (response: Response) => {
-  for (const [name, value] of Object.entries(SECURITY_HEADERS)) response.headers.set(name, value);
+  for (const [name, value] of Object.entries(SITE_HEADERS)) response.headers.set(name, value);
   return response;
 };
 

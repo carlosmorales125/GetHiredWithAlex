@@ -493,3 +493,70 @@ describe('IDs beside other text (security review of the merge)', () => {
       expect(removeForbidden(line), line).toBe(line);
   });
 });
+
+it('reads rows of repeated signs and words quickly, wherever an ID name is', () => {
+  const parts = [
+    ...[
+      '$',
+      '€',
+      '£',
+      'S/',
+      'S/.',
+      '(2020)',
+      '(',
+      ')',
+      '#',
+      '.',
+      '-',
+      '–',
+      '_',
+      '=',
+      '*',
+      '/',
+      '|',
+      '° ',
+    ],
+    ...[
+      'n° ',
+      'n.º ',
+      'n o ',
+      'no ',
+      'es ',
+      'el ',
+      'mi ',
+      'tel. ',
+      'cel ',
+      'US$',
+      'USD ',
+      'COP $',
+      'pesos ',
+    ],
+    ...[
+      '1/1/2019 ',
+      '$ 1.000 ',
+      '1 ',
+      '12.',
+      '+57 ',
+      'DNI ',
+      'CC ',
+      'a@b.',
+      'x.co/',
+      'Número ',
+      'de ',
+    ],
+  ];
+  const slow: string[] = [];
+  for (const part of parts)
+    for (const name of ['DNI', 'Tarjeta de identidad', 'CC', 'Date of birth', 'Certificate'])
+      for (const line of [
+        `${name} ${part.repeat(300)} x 12345678`,
+        `12345678 x ${part.repeat(300)} ${name}`,
+      ]) {
+        const start = performance.now();
+        removeForbidden(line);
+        never(line);
+        const took = performance.now() - start;
+        if (took > 500) slow.push(`${name}, ${part}: ${Math.round(took)} ms`);
+      }
+  expect(slow).toEqual([]);
+}, 60_000);

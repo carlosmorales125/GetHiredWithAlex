@@ -3049,13 +3049,17 @@ const NAMED_IDS: IdName[] = ID_NAMES.map(({ name, flags, beside = SEVEN_OR_MORE,
   ...id,
 }));
 
-const ID_CURRENCY =
-  '(?:[$€£]|S\\/\\.?|(?<!\\p{L})(?:COP|PEN|USD|EUR|BRL|MXN|CLP|ARS|pesos|soles|euros?|d[óo]lares|dollars|reais)(?!\\p{L}))';
+const CURRENCY_WORD =
+  '(?<!\\p{L})(?:COP|PEN|USD|EUR|BRL|MXN|CLP|ARS|pesos|soles|euros?|d[óo]lares|dollars|reais)(?!\\p{L})';
+const ID_CURRENCY = `(?:[$€£]|S\\/\\.?|${CURRENCY_WORD})`;
 const PHONE_WORD =
   '(?<!\\p{L})(?:cel(?:ular)?|m[óo]vil|tel(?:[ée]fono|f)?|tfno|tlfn?o?|whatsapp|phone|mobile)(?!\\p{L})';
-/** What may stand between a name and its number and still be right beside it: signs, "n.º", "es el". */
+/**
+ * What may stand between a name and its number and still be right beside it: signs, "n.º", "es el". No
+ * character fits two of these ("$" is a sign only, "S/" an S and a sign), or a row of them takes forever.
+ */
 const BESIDE = new RegExp(
-  `^(?:[^\\p{L}\\p{N}]|\\((?:19|20)\\d{2}\\)|(?:n[úu]m(?:ero)?|number|nro|n\\.?\\s?[º°o]|es|el|mi)(?!\\p{L})|${ID_CURRENCY}|${PHONE_WORD})*$`,
+  `^(?:[^\\p{L}\\p{N}]|\\((?:19|20)\\d{2}\\)|(?:n[úu]m(?:ero)?|number|nro|n\\.?\\s?[º°o]|es|el|mi)(?!\\p{L})|S(?=\\/)|${CURRENCY_WORD}|${PHONE_WORD})*$`,
   'iu',
 );
 /** Whether a name ends right before a number, or starts right after it. */

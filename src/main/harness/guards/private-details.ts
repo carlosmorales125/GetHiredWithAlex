@@ -2770,6 +2770,8 @@ const holdsRut = (value: string) =>
  * - `any`: right beside it, any six digits or more are refused, for one mistyped or misnamed.
  * - `account`: an amount beside it may be the account, so no currency lets a number off.
  * - `heading`: only as a whole cell or line, over the numbers under it.
+ * - `word`: also a word or a name elsewhere (PowerPoint, a copy, Ceará, IT, India's NIT colleges), so
+ *   away from it only a number together or in threes counts (`WRITTEN_WHOLE`), never part of a phone.
  */
 const ID_NAMES: readonly {
   name: string;
@@ -2779,6 +2781,7 @@ const ID_NAMES: readonly {
   any?: true;
   account?: true;
   heading?: true;
+  word?: true;
 }[] = (() => {
   const number = '(?:n[úu]m(?:ero|\\.)?|n\\.?\\s?[º°o]\\.?|nro\\.?)';
   const caps = (...names: string[]) => names.map(CAPS_NAME).join('|');
@@ -2811,18 +2814,32 @@ const ID_NAMES: readonly {
       digits: /^\d{6,10}$/,
       any: true,
     },
-    { name: caps('CC', 'NUIP'), flags: 'gu', digits: /^\d{6,10}$/, any: true },
+    { name: caps('CC', 'NUIP'), flags: 'gu', digits: /^\d{6,10}$/, any: true, word: true },
     // Ceará is "CE" too: its phones have eleven digits and its postcodes eight.
-    { name: `${caps('CE')}|[Cc]\\.\\s?[Ee]\\.`, flags: 'gu', digits: /^(?:\d{6,7}|\d{9})$/ },
-    { name: caps('PPT', 'PTP', 'PEP'), flags: 'gu', digits: /^(?:\d{7,9}|\d{15})$/ },
+    {
+      name: `${caps('CE')}|[Cc]\\.\\s?[Ee]\\.`,
+      flags: 'gu',
+      digits: /^(?:\d{6,7}|\d{9})$/,
+      word: true,
+    },
+    { name: caps('PPT', 'PTP', 'PEP'), flags: 'gu', digits: /^(?:\d{7,9}|\d{15})$/, word: true },
     // Also information technology: ten digits from 1, or a birth date (YYMMDD) and five more.
     {
       name: caps('TI'),
       flags: 'gu',
       digits: /^(?:1\d{9}|\d{2}(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\d|3[01])\d{5})$/,
+      word: true,
     },
     {
-      name: 'n\\.?i\\.?t\\.?|r\\.?u\\.?t\\.?|registro [úu]nico tributario|rol [úu]nico (?:nacional|tributario)',
+      // Ten digits only from 1, a cédula's: an Indian mobile starts with 6 to 9.
+      name: 'n\\.?i\\.?t\\.?',
+      flags: 'giu',
+      digits: /^(?:\d{7,9}|1\d{9,10})$/,
+      any: true,
+      word: true,
+    },
+    {
+      name: 'r\\.?u\\.?t\\.?|registro [úu]nico tributario|rol [úu]nico (?:nacional|tributario)',
       flags: 'giu',
       digits: /^\d{7,11}$/,
       any: true,
@@ -2875,8 +2892,11 @@ const ID_NAMES: readonly {
 })();
 type IdName = { named: RegExp } & Omit<(typeof ID_NAMES)[number], 'name' | 'flags'>;
 const NAMED_IDS: IdName[] = ID_NAMES.map(({ name, flags, ...id }) => ({
-  // A digit may be right before it: "45678912DNI".
-  named: new RegExp(`(?<!\\p{L}|\\p{L}\\.)(?:${name})(?!\\p{L})`, flags),
+  // A digit may be right before it ("45678912DNI") or "Nro.", but not another letter's dot ("S.C.C.").
+  named: new RegExp(
+    `(?<!\\p{L})(?:(?<!\\p{L}\\.)|(?<=(?<!\\p{L})(?:[Nn][Oo]?|[Nn][Rr][Oo]|[Nn][UuÚú][Mm]|[Dd][Oo][Cc])\\.))(?:${name})(?!\\p{L})`,
+    flags,
+  ),
   ...id,
 }));
 
@@ -2912,8 +2932,8 @@ const MONTH = '(?:0?[1-9]|1[0-2])';
 const YEAR = '(?:19|20)\\d{2}';
 const DATE_GAP = ' ?[./-] ?';
 const A_DATE = `(?:(?:${DAY}${DATE_GAP}${MONTH}|${MONTH}${DATE_GAP}${DAY})${DATE_GAP}${YEAR}|${YEAR}${DATE_GAP}${MONTH}(?:${DATE_GAP}${DAY})?|(?:${MONTH}${DATE_GAP})?${YEAR})`;
-/** Dates or years, one or more ("31/12/2027", "2019 - 2023"). */
-const DATES = `${A_DATE}(?:(?: ?[/|-] ?| )${A_DATE})*`;
+/** Dates or years, one to four, since more could take the pattern very long ("31/12/2027", "2019 - 2023"). */
+const DATES = `${A_DATE}(?:(?: ?[/|-] ?| )${A_DATE}){0,3}`;
 const ONLY_DATES = new RegExp(`^${DATES}$`);
 const AMOUNT = '(?<!\\d[., ]?)(?:\\d{1,3}(?:[., ]\\d{3})+|\\d{1,9})(?:[.,]\\d{2})?(?!\\d)';
 /**
@@ -2950,7 +2970,23 @@ const CODES = [
   /(?<![\p{L}\p{N}.])[A-ZÑ&]{1,4}[ .-]?\d(?:[ ./-]?\d){5,11}(?!\d)/gu,
   /[\p{L}\d&]+(?:[.-][\p{L}\d&]+)*/gu,
 ];
-type IdNumber = { digits: string; code: boolean; from: number; start: number; end: number };
+type IdNumber = {
+  digits: string;
+  code: boolean;
+  /** Together or in threes, and no part of a longer number: only dates may be beside it. */
+  whole: boolean;
+  from: number;
+  start: number;
+  end: number;
+};
+const WRITTEN_WHOLE = /^(?:\d+|\d{1,3}(?:([ .,/-])\d{3})(?:\1\d{3})*)(?:-\d)?$/;
+/** "1.012.345.678", "990101-12345" or ten digits together: whole, whatever number is beside it. */
+const SURELY_WHOLE = /^(?:\d{1,3}(?:\.\d{3}){2,}|\d{6}-\d{5}|\d{10,})$/;
+const isNothingOrDates = (line: string, from: number, to: number) => {
+  if (to - from > 60) return false;
+  const rest = line.slice(from, to).replace(/^\D+|\D+$/g, '');
+  return rest === '' || ONLY_DATES.test(rest);
+};
 /** Every number of a line that may be an ID: each run's groups in every way, and codes. */
 function idNumbers(line: string): IdNumber[] {
   const numbers: IdNumber[] = [];
@@ -2967,7 +3003,18 @@ function idNumbers(line: string): IdNumber[] {
           (/^\d{3}$/.test(first[0]) && /\d[.,]$/.test(line.slice(Math.max(0, start - 2), start))) ||
           /^[.,]\d{3}(?!\d)/.test(line.slice(end, end + 5));
         if (digits.length >= 6 && !cut)
-          numbers.push({ digits, code: false, from: start, start, end });
+          numbers.push({
+            digits,
+            code: false,
+            whole:
+              SURELY_WHOLE.test(line.slice(start, end)) ||
+              (WRITTEN_WHOLE.test(line.slice(start, end)) &&
+                isNothingOrDates(line, index, start) &&
+                isNothingOrDates(line, end, index + run.length)),
+            from: start,
+            start,
+            end,
+          });
       }
     }
   }
@@ -2978,7 +3025,14 @@ function idNumbers(line: string): IdNumber[] {
     const letters = /^\p{L}*/u.exec(code)![0];
     if (NAMED_IDS.some((id) => isOnlyName(id, letters))) continue;
     const start = from + code.search(/\d/);
-    numbers.push({ digits, code: true, from, start, end: from + code.search(/\d\D*$/) + 1 });
+    numbers.push({
+      digits,
+      code: true,
+      whole: true,
+      from,
+      start,
+      end: from + code.search(/\d\D*$/) + 1,
+    });
   }
   return numbers;
 }
@@ -2990,21 +3044,27 @@ function idNumbers(line: string): IdNumber[] {
  */
 function idReader(line: string, above: string): (id: IdName) => boolean {
   const numbers = idNumbers(line);
-  const spansOf = (kinds: RegExp[]) =>
-    kinds.flatMap((kind) =>
-      [...line.matchAll(kind)].map(({ index, groups }) => [index, index + groups!.found!.length]),
-    );
+  /** For each place in the line, how far the spans that start there or before it reach. */
+  const spansOf = (kinds: RegExp[]) => {
+    const reach = new Array<number>(line.length + 1).fill(0);
+    for (const kind of kinds)
+      for (const { index, groups } of line.matchAll(kind))
+        reach[index] = Math.max(reach[index]!, index + groups!.found!.length);
+    for (let at = 1; at < reach.length; at++) reach[at] = Math.max(reach[at]!, reach[at - 1]!);
+    return reach;
+  };
   const dates = spansOf(DATE_SPANS);
   const others = spansOf([...PHONE_SPANS, ...TEXT_SPANS]);
   const money = spansOf(MONEY_SPANS);
   return (id) =>
-    numbers.some(({ digits, code, from, start, end }) => {
+    numbers.some(({ digits, code, whole, from, start, end }) => {
       const fits = code ? id.letters : id.digits.test(digits);
       if (!fits && (code || !id.any)) return false;
-      const isIn = (spans: number[][]) => spans.some(([a, b]) => a! <= start && end <= b!);
+      const isIn = (reach: number[]) => reach[start]! >= end;
       if (isIn(dates)) return false;
       const split = line.slice(start, end).includes('|');
-      if (fits && !split && !isIn(others) && (id.account || !isIn(money))) return true;
+      if (fits && (whole || !id.word) && !split && !isIn(others) && (id.account || !isIn(money)))
+        return true;
       const before = from === 0 ? above : line.slice(Math.max(0, from - 200), from);
       return isBeside(id, before, line.slice(end, end + 200));
     });

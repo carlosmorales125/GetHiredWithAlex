@@ -35,6 +35,11 @@ describe('a number near an ID name', () => {
       'RUT de la persona: 12 531 909',
       'CC+1012345678',
       '45678912DNI',
+      'Nro.DNI 45678912',
+      'N.DNI 45678912',
+      'Doc.NIT 900123456',
+      'Núm.Pasaporte AB123456',
+      'TI 12 1.012.345.678',
       "DNI vigente 45'678'912",
       'Ced.Ciudadania, cédula:52123456',
     ])
@@ -100,6 +105,38 @@ describe('a number near an ID name', () => {
       'DNI, cel. 612345678',
       'DNI en vigor +54362315',
       'Nombre, CC+1012345678',
+    ])
+      refused(text);
+  });
+
+  it('keeps every country’s phones near a name that is also a word', () => {
+    for (const name of [
+      'Word, Excel, PPT',
+      'Fortaleza - CE',
+      'B.Tech, NIT Trichy',
+      'Analista de TI',
+    ])
+      for (const phone of [
+        '404 555 0142',
+        '404-555-0142',
+        '404.555.0142',
+        '020 7946 0958',
+        '06 12 34 56 78',
+        '030 1234 5678',
+        '9123 4567',
+        '85 98765-4322',
+        '98765-4322',
+        '9876543210',
+        '080 2345 6789',
+      ])
+        kept(`${name}\n${phone} | ana@example.com`);
+    // Right beside the name, or written as an ID, it is one.
+    for (const text of ['PPT: 1234567', 'PPT vigente 1.234.567', 'NIT del titular 1012345678'])
+      refused(text);
+    for (const text of [
+      'NIT: 98765 43210',
+      'CC vigente 1-012-345-678',
+      'NIT del titular\n52.123.456',
     ])
       refused(text);
   });
@@ -206,6 +243,8 @@ describe('long lines', () => {
       `DNI ${'$ '.repeat(15_000)}`,
       `DNI vigente${'\t'.repeat(30_000)}`,
       'DNI | 912 345 678\n'.repeat(3_000),
+      `DNI 12345678 | ${'1/1/2019 '.repeat(40)}x`,
+      `DNI vigente ${'1/1/2019 '.repeat(3_000)}x`,
     ]) {
       const started = performance.now();
       removeForbidden(line);

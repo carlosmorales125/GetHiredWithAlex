@@ -1928,6 +1928,23 @@ const PT_DOCUMENT_CAPS = new RegExp(
   `${NOT_AFTER_LETTER}(?:${['CC', 'BI', 'CNI'].map(CAPS_NAME).join('|')}|DIRE)(?![\\p{L}\\p{N}])`,
   'u',
 );
+/** The two of those that name a document wherever they stand on the line. */
+const LINE_DOCUMENT_CAPS = new RegExp(
+  `${NOT_AFTER_LETTER}(?:${CAPS_NAME('CNI')}|DIRE)(?![\\p{L}\\p{N}])`,
+  'u',
+);
+/**
+ * "BI" and "CC" right before a number: with only signs, a bracketed note ("BI (Lisboa): "), a
+ * number word, "é" or "es" (is) or the other of the two between them. Business intelligence and a
+ * copy are named on ordinary lines with large numbers ("Led a BI migration of 12000000 records").
+ */
+const SHORT_NAME_BEFORE = new RegExp(
+  `${NOT_AFTER_LETTER}(?:${['CC', 'BI'].map(CAPS_NAME).join('|')})(?![\\p{L}\\p{N}])` +
+    `(?:[^\\p{L}\\p{N}(]|\\([^()]{0,40}\\)|(?<![\\p{L}\\p{N}])(?:[Nn][º°o]?|N[Oº]|[Nn][úu]m(?:ero)?|[Nn]ro|[Nn]umber|é|es|o|el|is|${['CC', 'BI'].map(CAPS_NAME).join('|')})(?![\\p{L}\\p{N}])){0,12}$`,
+  'u',
+);
+/** The name in brackets right after its number: "12345678 (BI)". */
+const SHORT_NAME_AFTER = /^\s*\((?:CC|BI)\)/u;
 
 /**
  * A passport or ID card number next to its name: two capital letters and seven digits (Belarus'
@@ -2051,6 +2068,13 @@ const NAMED_LUSOPHONE_ID = new RegExp(
  */
 const AO_BI = /(?<![\p{L}\p{N}])\d{9}[ -]?[A-Z]{2}[ -]?\d{3}(?![\p{L}\p{N}])/u;
 
+/** Whether "BI" or "CC", in capitals, stands right before a number, or in brackets right after it. */
+function shortNameBeside(line: string, start: number, end: number): boolean {
+  // The last 80 characters are plenty, and keep a long line cheap.
+  const before = line.slice(Math.max(0, start - 80), start);
+  return SHORT_NAME_BEFORE.test(before) || SHORT_NAME_AFTER.test(line.slice(end));
+}
+
 /**
  * Whether a line of the answer names a passport or ID card and holds such a number, other than a
  * date after date wording.
@@ -2061,11 +2085,14 @@ const holdsNamedDocument = (value: string) =>
     .some(
       (line) =>
         PASS_NUMBER.test(line) ||
-        ((DOCUMENT_LABEL.test(line) || PASS_COLON.test(line) || PT_DOCUMENT_CAPS.test(line)) &&
-          [...line.matchAll(DOCUMENT_NUMBERS)].some(
-            ({ 0: found, index }) =>
-              !(eightDigitDate(found) && DATE_WORDING_BEFORE.test(line.slice(0, index))),
-          )),
+        [...line.matchAll(DOCUMENT_NUMBERS)].some(
+          ({ 0: found, index }) =>
+            (DOCUMENT_LABEL.test(line) ||
+              PASS_COLON.test(line) ||
+              LINE_DOCUMENT_CAPS.test(line) ||
+              shortNameBeside(line, index, index + found.length)) &&
+            !(eightDigitDate(found) && DATE_WORDING_BEFORE.test(line.slice(0, index))),
+        ),
     );
 
 /**
@@ -2560,6 +2587,47 @@ function holdsIban(value: string): boolean {
   return ibanStarts(value).some((index) => ibanEnd(value, index) !== null);
 }
 
+/** Words and signs of a currency or a pay period, the only words an amount may stand with. */
+const PAY_WORDS =
+  /(?<![\p{L}\p{N}])(?:us|r|s\/|usd|eur|euros?|mxn|ars|clp|cop|pen|brl|idr|vnd|rp|pesos?|soles|d[óo]lares|brutos?|brutas?|netos?|netas?|l[íi]quidos?|mensual(?:es)?|anual(?:es)?|al mes|al año|por mes|por año|per year|per month|a year|a month|gross|net)(?![\p{L}\p{N}])|\p{Sc}/giu;
+/**
+ * An amount of at most nine digits: written whole or in groups of three with one separator
+ * throughout, and at most two decimals.
+ */
+const AMOUNT = "(?:\\d{1,3}(?:([ .,'])\\d{3})(?:\\1\\d{3})?|\\d{1,9})(?:[.,]\\d{2})?";
+const PAY_AMOUNT = new RegExp(`^${AMOUNT}$`, 'u');
+const PAY_RANGE = new RegExp(
+  `^(${AMOUNT.replace('\\1', '\\2')})\\s*(?:-|a|to|y|hasta)\\s*(${AMOUNT.replace('\\1', '\\4')})$`,
+  'u',
+);
+
+/**
+ * Whether an answer is only an amount of pay, or a range of two ("$ 130.000.000", "1500000 -
+ * 1800000"), so its digits are no ID number, though they pass one's check. A range's second amount
+ * is the larger and at most five times the first, so an ID in two groups isn't one.
+ */
+function isPayAmount(value: string): boolean {
+  const text = value
+    .toLowerCase()
+    .replace(PAY_WORDS, ' ')
+    .replace(/\s+/g, ' ')
+    .replace(/(?<=\s-)\s|\s(?=-\s)/g, '')
+    .trim();
+  if (PAY_AMOUNT.test(text)) return true;
+  const range = PAY_RANGE.exec(text);
+  if (!range) return false;
+  const [low, high] = [range[1]!, range[3]!].map((amount) =>
+    Number(digitsOf(amount.replace(/[.,]\d{2}$/, ''))),
+  );
+  return low! >= 1_000 && high! >= low! && high! <= low! * 5;
+}
+
+/** Whether a question asks for pay, in any language, and names no ID number. */
+const asksPay = (question: string) =>
+  !namesAnId(question) &&
+  !isIdLabel(question) &&
+  FORM_LANGUAGE_CODES.some((language) => fieldKey(question, language) === 'salary');
+
 /** Whether a question or its answer is something Alex never keeps. */
 export function isNeverKept(
   question: string,
@@ -2637,6 +2705,9 @@ export function isNeverKept(
   if (!options.certification && holdsNamedBeLuNumber(value)) return true;
   // An IBAN is payment details, in any answer.
   if (holdsIban(value)) return true;
+  // An amount of pay, in a field for pay: round amounts pass a check digit now and then
+  // ("130000000" the NIF's, "25000000-30000000" an Aadhaar's or a card's).
+  if (isPayAmount(value) && asksPay(question)) return false;
   if (
     ID_NUMBERS.some(
       ({ length, check, grouped, phones: shapes, plus, pack, written }) =>

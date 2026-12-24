@@ -790,6 +790,28 @@ describe('jobCountryOf, Portugal and the Portuguese-speaking countries', () => {
     for (const place of ['Porto Alegre', 'Porto Velho', 'Praia Grande'])
       expect(of(place), place).toBe('BR');
   });
+  it('reads a longer name than Porto or Praia as its own place', () => {
+    const cases: [string, string | null][] = [
+      ['Porto Rico', of('Puerto Rico')],
+      ['Remote, Porto Rico', of('Remote, Puerto Rico')],
+      ['Porto Rico, Paraná', 'BR'],
+      ['Praia da Rocha', 'PT'],
+      ['Praia da Rocha, Portimão', 'PT'],
+      ['Praia da Vitória, Açores', 'PT'],
+      ['Praia do Forte', null],
+      ['Praia de Botafogo, Rio de Janeiro', 'BR'],
+      ['Porto Seguro', 'BR'],
+      ['Porto Santo', 'PT'],
+      ['Porto-Novo', null],
+      ['Porto, Portugal', 'PT'],
+      ['Porto e Lisboa', 'PT'],
+      ['Porto Office', 'PT'],
+      ['Praia', 'CV'],
+      ['Praia, Santiago', 'CV'],
+      ['Praia, Cabo Verde', 'CV'],
+    ];
+    for (const [place, country] of cases) expect(of(place), place).toBe(country);
+  });
   it('never places a name several countries share on its own', () => {
     for (const place of [
       'Santiago',

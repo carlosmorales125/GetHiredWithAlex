@@ -177,6 +177,9 @@ const CITIES: Record<CountryCode, string[]> = {
     'Macapa',
     'Rio Branco',
     'Porto Velho',
+    'Porto Seguro',
+    'Porto de Galinhas',
+    'Porto Nacional',
     'Boa Vista',
     'Palmas',
     'Petrolina',
@@ -917,6 +920,12 @@ const CITIES: Record<CountryCode, string[]> = {
     'Lisbon',
     'Porto',
     'Oporto',
+    'Porto Santo',
+    'Praia da Rocha',
+    'Praia da Vitória',
+    'Praia da Luz',
+    'Praia do Carvoeiro',
+    'Praia de Mira',
     'Braga',
     'Coimbra',
     'Faro',
@@ -1463,6 +1472,23 @@ function isStreetName(words: string[], start: number, length: number): boolean {
   return STREET_BEFORE.has(words[start - 2] ?? '');
 }
 
+/** Puerto Rico in Portuguese, read as "Puerto Rico" is: never the city of Porto. */
+const PORTO_RICO = /^porto rico$/;
+
+/**
+ * Words after a city's name that make it another place's: "Praia da Rocha" (a beach town) isn't
+ * Praia, nor "Porto Seguro" or "Porto de Galinhas" the city of Porto. A listed longer name
+ * ("Porto Alegre", "Porto Santo") is found first; any other gives no country.
+ */
+const LONGER_NAME: Readonly<Record<string, ReadonlySet<string>>> = {
+  praia: new Set(['da', 'de', 'do', 'das', 'dos']),
+  porto: new Set(
+    'de do da rico seguro novo real belo feliz ferreira nacional franco acre cervo torres'.split(
+      ' ',
+    ),
+  ),
+};
+
 /** A region or well-known city, trying the parts last to first: "Kochi, Kerala" is Kerala's. */
 function fromRegion(location: string, anywhere = false): CountryCode | null {
   const { spaced, unspaced } = regionLookup();
@@ -1470,6 +1496,7 @@ function fromRegion(location: string, anywhere = false): CountryCode | null {
   const lone = all.length === 1;
   for (const { text: part } of all.toReversed()) {
     const words = normalize(part).split(' ');
+    if (PORTO_RICO.test(normalize(part))) return 'US';
     for (const phrase of phrases(part)) {
       if (phrase === 'georgia' && lone) continue;
       if (!anywhere && WHOLE_LOCATION_ONLY.has(phrase) && !(lone && phrase === normalize(part)))
@@ -1478,6 +1505,7 @@ function fromRegion(location: string, anywhere = false): CountryCode | null {
       if (!code) continue;
       const length = phrase.split(' ').length;
       const start = words.findIndex((_, i) => words.slice(i, i + length).join(' ') === phrase);
+      if (LONGER_NAME[phrase]?.has(words[start + length] ?? '')) continue;
       if (!isStreetName(words, start, length)) return code;
     }
     const text = normalize(part);

@@ -2078,6 +2078,8 @@ function besideShortName(line: string, start: number, end: number): boolean {
   if (!PT_DOCUMENT_CAPS.test(line)) return false;
   // The last 80 characters are plenty, and keep a long line cheap.
   return (
+    // A code with letters or parts ("12345678 9 ZZ4") counts nothing.
+    !/^\d+$/.test(line.slice(start, end)) ||
     !COUNTED_AFTER.test(line.slice(end)) ||
     SHORT_NAME_RIGHT_BEFORE.test(line.slice(Math.max(0, start - 80), start))
   );

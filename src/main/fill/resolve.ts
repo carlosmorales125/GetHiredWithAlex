@@ -910,6 +910,8 @@ export interface Placement {
  * in Spanish and never Portuguese (Chile, not Equatorial Guinea).
  */
 function readsSpanish(language: FormLanguage, jobCountry: CountryCode | null): boolean {
+  // Mexico's municipio is not the city (Cancún is in Benito Juárez): never placed by a model.
+  if (jobCountry === 'MX') return false;
   const forms: readonly FormLanguage[] =
     jobCountry !== null && Object.hasOwn(COUNTRY_PACKS, jobCountry)
       ? COUNTRY_PACKS[jobCountry]!.formLanguages

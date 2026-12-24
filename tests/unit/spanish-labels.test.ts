@@ -371,6 +371,8 @@ describe('what the guards caught before stays caught (security review)', () => {
     for (const country of ['PT', 'AO', 'MZ'])
       for (const label of ['Municipio', 'Comuna'])
         expect(mayPlace(label, 'es', country), `${label} ${country}`).toBe(false);
+    for (const label of ['Municipio', 'Municipio o alcaldía', 'Alcaldía', 'Delegación'])
+      expect(mayPlace(label, 'es', 'MX'), `${label} MX`).toBe(false);
     expect(mayPlace('Municipio', 'es', 'GQ')).toBe(true);
     expect(mayPlace('Municipio', 'pt-PT', 'GQ')).toBe(false);
   });

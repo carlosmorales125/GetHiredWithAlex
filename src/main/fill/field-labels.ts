@@ -2841,6 +2841,11 @@ const SPANISH_ASKED: ReadonlySet<string> = new Set(
     'comunidad autónoma',
     'comunidad autonoma',
     'entre calles',
+    // Mexico City's boroughs, in the municipality's place.
+    'alcaldía',
+    'alcaldia',
+    'delegación',
+    'delegacion',
     'código de área',
     'codigo de area',
     'prefijo',

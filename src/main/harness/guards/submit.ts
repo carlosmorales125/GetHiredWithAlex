@@ -139,7 +139,19 @@ export const SUBMIT_WORDS: Record<FormLanguage, Words> = {
       'completar',
       'confirmar',
     ],
-    apply: ['postular', 'postularme', 'postúlate', 'aplicar', 'solicitar', 'inscribirse'],
+    apply: [
+      'postular',
+      'postularme',
+      'postúlate',
+      'aplicar',
+      'solicitar',
+      'inscribirse',
+      // Spain's job sites ("Inscribirme en esta oferta") and Mexico's ("Postularse").
+      'inscribirme',
+      'inscribirme en esta oferta',
+      'inscríbete',
+      'postularse',
+    ],
     goOn: [
       'siguiente',
       'continuar',

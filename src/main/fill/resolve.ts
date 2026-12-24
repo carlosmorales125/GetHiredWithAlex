@@ -772,11 +772,15 @@ function districtKey(
   return fields.includes('region') || fields.includes('area') ? 'area' : 'region';
 }
 
-/** Where Your details asks the município as the city (`FORM_OVERRIDES.AO`). */
-const MUNICIPALITY_IS_CITY: ReadonlySet<CountryCode> = new Set(['AO']);
+/**
+ * Where Your details asks the município as the city (`FORM_OVERRIDES.AO`), and Spain, where the
+ * municipio is the town. Not Mexico: Cancún is in the municipio of Benito Juárez, so it is asked.
+ */
+const MUNICIPALITY_IS_CITY: ReadonlySet<CountryCode> = new Set(['AO', 'ES']);
 
 /**
- * "Município" is the city for a job in Angola, whose municipalities Your details asks as the city;
+ * "Município" is the city for a job in Angola, whose municipalities Your details asks as the city,
+ * and "Municipio" for one in Spain;
  * elsewhere (Portugal's concelho, Mozambique) it is asked. Whatever language the label is read in:
  * no word list holds "Município", so on a Portuguese form for a posting in English it is read in
  * English.

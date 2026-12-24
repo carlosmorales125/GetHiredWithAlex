@@ -425,7 +425,9 @@ function removeForbiddenLines(text: string): string {
           holdsChineseId(plain) ||
           AO_BI.test(plain) ||
           holdsCitizenCard(plain) ||
-          NAMED_LUSOPHONE_ID.test(plain)
+          NAMED_LUSOPHONE_ID.test(plain) ||
+          // A Spanish or Mexican ID, by its shape or right after its name.
+          holdsEsMxId(plain)
         )
           return [];
         return [visible, ...readSymbols(segment)].some(
@@ -1055,6 +1057,35 @@ const LUSOPHONE_SHAPES = {
   tl: [/^6707[2-8]\d{6}$/, /^(?:00670)?7[2-8]\d{6}$/],
   gq: [/^240(?:222|55[15]|33[35])\d{6}$/, /^(?:00240)?(?:222|55[15]|33[35])\d{6}$/],
 } satisfies Record<string, [RegExp, RegExp]>;
+/**
+ * Spain's and Mexico's phones, apart from every other country's, like Portugal's: they let a number
+ * off only in a phone field for a job (or a person) in their own country (`COUNTRY_PHONES`), and
+ * after "+" in their international form (`AFTER_PLUS`). Sources in `es.ts` and `mx.ts`.
+ * - Spain: +34 and nine digits, no trunk prefix: mobiles 6 and 7, landlines 8 and 9.
+ * - Mexico: +52 and ten digits, the first 2 to 9, with the 1 once written before a mobile's
+ *   ("+52 1 55 …"); at home also after the old 01, 044 and 045.
+ */
+const ES_MX_SHAPES = {
+  es: [/^34[6-9]\d{8}$/, /^(?:0034)?[6-9]\d{8}$/],
+  mx: [/^521?[2-9]\d{9}$/, /^(?:0052|01|04[45])?[2-9]\d{9}$/],
+} satisfies Record<string, [RegExp, RegExp]>;
+/**
+ * The country code written apart, as in a phone ("34 612 34 56 78", "52 1 55 1234 5678"): no ID
+ * number is grouped so (the NUSS is 2-8-2, an Aadhaar 4-4-4).
+ */
+const ES_MX_CODE_APART = /^(?:34|52(?:[ .-]1)?)[ .-]\d{2,3}[ .-]/;
+
+/**
+ * Whether a run in a Spanish or Mexican phone field is no phone, whatever its shape: the country
+ * code run together with the number and no "+" or "00" before it, or a run after a prefix, when it
+ * is whole another pack's ID. Nine digits (Spain) or ten (Mexico) alone are the phone the field
+ * asks for, though a Mexican one may be shaped like an Austrian SV-Nummer.
+ */
+function esMxNotPhone(run: Run, value: string): boolean {
+  if (value[run.start - 1] === '+' || /^[6-9]\d{8}$|^[2-9]\d{9}$/.test(run.digits)) return false;
+  return !ES_MX_CODE_APART.test(run.text) && wholeIdOfAnotherPack(run, value);
+}
+
 /** Each of those countries' codes, by its shapes in `COUNTRY_PHONES`. */
 const LUSOPHONE_CODES: ReadonlyMap<readonly RegExp[], string> = new Map(
   Object.entries({
@@ -1105,6 +1136,8 @@ const AFTER_PLUS = [
   // The phones of Angola, Mozambique, Cape Verde, Guinea-Bissau, São Tomé and Príncipe,
   // Timor-Leste and Equatorial Guinea (`LUSOPHONE_SHAPES`).
   ...Object.values(LUSOPHONE_SHAPES).map(([international]) => international),
+  // Spain's and Mexico's (`ES_MX_SHAPES`).
+  ...Object.values(ES_MX_SHAPES).map(([international]) => international),
 ];
 
 /**
@@ -1151,6 +1184,7 @@ const COUNTRY_PHONES: Readonly<Record<string, readonly RegExp[]>> = Object.fromE
     ...NEIGHBOUR_SHAPES,
     ...PT_SHAPES,
     ...LUSOPHONE_SHAPES,
+    ...ES_MX_SHAPES,
   }).map(([code, shapes]) => [code.toUpperCase(), shapes]),
 );
 
@@ -1290,6 +1324,12 @@ function ownCountryPhone(
       !(
         LUSOPHONE_CODES.has(country) &&
         (namesAnId(question) || countryCodeNotPhone(run, value, LUSOPHONE_CODES.get(country)!))
+      ) &&
+      // Spain's and Mexico's (`esMxNotPhone`), never when the question names an ID too ("Teléfono
+      // o DNI").
+      !(
+        (country === COUNTRY_PHONES.ES || country === COUNTRY_PHONES.MX) &&
+        (namesAnId(question) || esMxNotPhone(run, value))
       ),
   );
 }
@@ -1328,7 +1368,14 @@ const GQ_TL_ID_WORD = (text: string) =>
   /(?<![\p{L}\p{N}])(?:eleitor|cart[ãa]o eleitoral|documento de identidad personal)(?![\p{L}\p{N}])/iu.test(
     text,
   );
+/** Spain's and Mexico's ID numbers by name. */
+const ES_MX_ID_WORD =
+  /(?<![\p{L}\p{N}])(?:dni|nuss|nss|curp|clabe|clave de elector|documento nacional de identidad|segur(?:idad|o) social|pasaporte|cartilla)(?![\p{L}\p{N}])/iu;
+/** "NIE", "NAF", "RFC" and "INE" in capitals only: "nie" is German, "ine" part of other text. */
+const ES_MX_ID_CAPS = /(?<![\p{L}\p{N}])(?:NIE|NAF|RFC|INE)(?![\p{L}\p{N}])/u;
 const namesAnId = (text: string) =>
+  ES_MX_ID_WORD.test(text) ||
+  ES_MX_ID_CAPS.test(text) ||
   MZ_ID_CAPS.test(text) ||
   GQ_TL_ID_WORD(text) ||
   PT_DOCUMENT_CAPS.test(text) ||
@@ -2250,6 +2297,164 @@ function holdsCitizenCard(value: string): boolean {
   });
 }
 
+// Spain and Mexico (sources in `es.ts` and `mx.ts`).
+
+/**
+ * Spain's DNI (eight digits and a letter), NIE (X, Y or Z, seven digits and a letter) and the NIFs
+ * starting K, L or M: the letter is the number modulo 23 in this list, X, Y and Z read as 0, 1 and
+ * 2, and K, L and M not read. Whole, with dots ("12.345.678-Z"), or the letters apart by a space or
+ * dash, then in capitals only ("trained 12345678 a year" is no DNI).
+ */
+const DNI_LETTERS = 'TRWAGMYFPDXBNJZSQVHLCKE';
+const DNI =
+  /(?<![\p{L}\p{N}.])(\d{8}|\d{2}\.\d{3}\.\d{3}|[XYZKLM][ -]?(?:\d{7}|\d\.\d{3}\.\d{3}))([ -]?)([A-Z])(?![\p{L}\p{N}])/giu;
+
+function holdsDni(value: string): boolean {
+  return [...value.matchAll(DNI)].some(([, number, apart, letter]) => {
+    if (apart !== '' && letter !== letter!.toUpperCase()) return false;
+    const compact = number!.replace(/[ .-]/g, '').toUpperCase();
+    const digits = compact.replace(/^[XYZ]/, (first) => String('XYZ'.indexOf(first)));
+    return DNI_LETTERS[Number(digits.replace(/^[KLM]/, '')) % 23] === letter!.toUpperCase();
+  });
+}
+
+/**
+ * Spain's Social Security number (NUSS, NAF): the province (01 to 53, or 66), eight digits and two
+ * check digits, the ten before them modulo 97; with a number under 10,000,000 the province goes
+ * right before it without the leading zero. Unverified (`es.ts`).
+ */
+function nuss(digits: string): boolean {
+  const province = Number(digits.slice(0, 2));
+  if (!((province >= 1 && province <= 53) || province === 66)) return false;
+  const number = Number(digits.slice(2, 10));
+  if (number === 0) return false;
+  const read = number < 10_000_000 ? province * 10_000_000 + number : Number(digits.slice(0, 10));
+  return read % 97 === Number(digits.slice(10));
+}
+
+/** Whether a run is a NUSS as it is written: whole, 2-8-2 or 2-10. */
+const nussWritten = (_digits: string, run: Run) =>
+  /^\d{12}$|^\d{2}[ -]\d{8}[ -]\d{2}$|^\d{2}[ -]\d{10}$/.test(run.text);
+/** The NUSS with slashes, as the Social Security prints it ("28/12345678/40"). */
+const NUSS_SLASHED = /(?<![\p{L}\p{N}/])(\d{2})\/(\d{8})\/?(\d{2})(?![\p{L}\p{N}/])/gu;
+const holdsSlashedNuss = (value: string) =>
+  [...value.matchAll(NUSS_SLASHED)].some(([found]) => nuss(digitsOf(found)));
+
+/**
+ * Spain's old account number (CCC): bank and branch, two check digits and the account, twenty
+ * digits whole or 4-4-2-10. Payment details, as its IBAN is.
+ */
+const CCC = /(?<![\p{L}\p{N}+])(\d{4})([ -]?)(\d{4})\2(\d{2})\2(\d{10})(?![\p{L}\p{N}])/gu;
+const CCC_WEIGHTS = [1, 2, 4, 8, 5, 10, 9, 7, 3, 6];
+function holdsCcc(value: string): boolean {
+  const check = (digits: string) => {
+    const sum = [...digits].reduce(
+      (total, digit, at) => total + Number(digit) * CCC_WEIGHTS[at]!,
+      0,
+    );
+    const left = 11 - (sum % 11);
+    return left === 11 ? '0' : left === 10 ? '1' : String(left);
+  };
+  return [...value.matchAll(CCC)].some(
+    ([, bank, , branch, checks, account]) =>
+      Number(account) !== 0 && check(`00${bank}${branch}`) + check(account!) === checks,
+  );
+}
+
+/** Whether six digits are a day of the calendar, YYMMDD, in either century. */
+const shortDate = (digits: string) => {
+  const [year, month, day] = [digits.slice(0, 2), digits.slice(2, 4), digits.slice(4)].map(Number);
+  const last = new Date(Date.UTC(2000 + year!, month!, 0)).getUTCDate();
+  return month! >= 1 && month! <= 12 && day! >= 1 && day! <= last;
+};
+
+/**
+ * Mexico's CURP (four letters, the birth date, sex, five letters, a letter or digit and a digit),
+ * clave de elector (six letters, the birth date, two digits for the state, sex and three digits) and
+ * a person's RFC (four letters, the birth date and a homoclave of three letters or digits), by their
+ * shapes with a calendar date in them, in any case. The RFC's parts may be apart, then in capitals
+ * and with a digit in the homoclave ("VACE 460910 SX6", not "SEPT 201015 PDF"). Its check digit is
+ * wrong in some issued numbers and the CURP's proves nothing more, so neither is asked for.
+ */
+const CURP = /(?<![\p{L}\p{N}])[A-Z]{4}(\d{6})[HMX][A-Z]{5}[A-Z0-9]\d(?![\p{L}\p{N}])/giu;
+const ELECTOR_KEY = /(?<![\p{L}\p{N}])[A-Z]{6}(\d{6})\d{2}[HM]\d{3}(?![\p{L}\p{N}])/giu;
+const RFC = /(?<![\p{L}\p{N}&])[A-ZÑ&]{4}(\d{6})[A-Z0-9]{3}(?![\p{L}\p{N}])/giu;
+const RFC_APART =
+  /(?<![\p{L}\p{N}&])[A-ZÑ&]{4}[ -]?(\d{6})[ -]?(?=[A-Z0-9]{0,2}\d)[A-Z0-9]{3}(?![\p{L}\p{N}])/gu;
+/** The word around a match is an email address or link ("juan800101abc@example.com"): no RFC. */
+const ADDRESS_LIKE = /@|:\/\/|^www\.|[a-z\d]\.[a-z]{2,10}\//iu;
+function inAddress(value: string, start: number, length: number): boolean {
+  const before = /\S*$/u.exec(value.slice(Math.max(0, start - 100), start))![0];
+  const after = /^\S*/u.exec(value.slice(start + length, start + length + 100))![0];
+  return ADDRESS_LIKE.test(before + value.slice(start, start + length) + after);
+}
+
+function holdsMexicanId(value: string): boolean {
+  if (
+    [CURP, ELECTOR_KEY].some((shape) =>
+      [...value.matchAll(shape)].some(([, date]) => shortDate(date!)),
+    )
+  )
+    return true;
+  return [RFC, RFC_APART].some((shape) =>
+    [...value.matchAll(shape)].some(
+      ({ 0: found, 1: date, index }) => shortDate(date!) && !inAddress(value, index, found.length),
+    ),
+  );
+}
+
+/**
+ * Mexico's CLABE: bank, branch and account (seventeen digits), weighed 3, 7, 1, and a check digit
+ * that brings the sum of the products' last digits to a multiple of ten. Whole or in any groups
+ * that start and end with the run. Payment details.
+ */
+function clabe(digits: string): boolean {
+  let sum = 0;
+  for (let at = 0; at < 17; at++) sum += (Number(digits[at]) * [3, 7, 1][at % 3]!) % 10;
+  return Number(digits) !== 0 && (10 - (sum % 10)) % 10 === Number(digits[17]);
+}
+
+/**
+ * The name of a Spanish or Mexican ID, then maybe a number word and a mark, or "es" ("Mi DNI es
+ * 12345678"), then its number: six digits or more, with letters, and spaces, dots, slashes or
+ * dashes between its parts. Any case, but for names that are words elsewhere (NIE, NAF, RFC, NSS).
+ * Dates are no number. The INE's is one block of nine or more digits: "INE"
+ * is Spain's statistics office too ("INE 2019-2023", an employer).
+ */
+const ES_MX_NAMES =
+  '(?:[Dd][Nn][Ii]|D\\.N\\.I\\.|NIE|N\\.I\\.[EF]\\.|[Nn][Uu][Ss]{2}|NAF|NSS|RFC|[Cc][Uu][Rr][Pp]|[Cc][Ll][Aa][Bb][Ee]|[Dd]ocumento [Nn]acional de [Ii]dentidad|[Cc]lave de [Ee]lector|[Cc]redencial (?:de [Ee]lector|para [Vv]otar)|[Cc]artilla(?: (?:del )?(?:[Ss]ervicio )?[Mm]ilitar)?(?: [Nn]acional)?|[Ll]icencia de [Mm]anejo|[Cc]arnet de [Cc]onducir)';
+const ES_MX_AFTER_NAME = `(?:\\s*\\([^)\\n]{0,20}\\))?\\s*(?:(?:${NUMBER_WORD}|[Nn]o\\.|[Ff]olio)\\s*)?[:：#.=-]?\\s*(?:es\\s+(?:el\\s+|la\\s+)?)?`;
+/** Dates and years, which are no number: "2019-2023", "01/2019", "12.05.2019", "2019/01". */
+const NO_DATE_NEXT =
+  '(?!(?:(?:19|20)\\d{2}\\s?[-/ ]\\s?(?:19|20)\\d{2}|(?:\\d{1,2}[/.-]){1,2}(?:19|20)\\d{2}|(?:19|20)\\d{2}[/.-]\\d{1,2}(?:[/.-]\\d{1,2})?)(?!\\d))';
+/** That many digits or more, with letters, and one space, dot, slash or dash between parts. */
+const CODE_OF = (digits: number) => `(?=(?:[A-ZÑ&]{0,6}[ ./-]?\\d){${digits}})[A-ZÑ&0-9]`;
+/** "Seguridad Social 1.500.000 afiliados" is no number: after those words, ten digits or more. */
+const NAMED_ES_MX_ID = new RegExp(
+  `(?<![\\p{L}\\p{N}])(?:${ES_MX_NAMES}(?![\\p{L}\\p{N}])${ES_MX_AFTER_NAME}${NO_DATE_NEXT}${CODE_OF(6)}|[Ss]egur(?:idad|o) [Ss]ocial(?![\\p{L}\\p{N}])${ES_MX_AFTER_NAME}${NO_DATE_NEXT}${CODE_OF(10)})`,
+  'u',
+);
+const NAMED_INE = new RegExp(
+  `(?<![\\p{L}\\p{N}])(?:INE|IFE)(?![\\p{L}\\p{N}])${ES_MX_AFTER_NAME}(?=[A-Z]*\\d{9})`,
+  'u',
+);
+
+/** Whether a text holds one of Spain's or Mexico's ID numbers told by its shape or its name. */
+const holdsEsMxId = (value: string) =>
+  holdsDni(value) ||
+  holdsSlashedNuss(value) ||
+  holdsMexicanId(value) ||
+  NAMED_ES_MX_ID.test(value) ||
+  NAMED_INE.test(value);
+
+/**
+ * The name of Spain's NUSS (twelve digits) or Mexico's NSS (eleven) anywhere on the line. The NSS
+ * has no published check, so it counts only so.
+ */
+const ES_MX_SOCIAL_LABEL = (line: string) =>
+  /(?<![\p{L}\p{N}])(?:nuss|imss|segur(?:idad|o) social)(?![\p{L}\p{N}])/iu.test(line) ||
+  /(?<![\p{L}\p{N}])(?:NSS|NAF)(?![\p{L}\p{N}])/u.test(line);
+
 /**
  * Each ID number by its length, the check its digits pass, and its own country's phones. `pack`
  * marks the shapes of this plan's packs, which certification numbers aren't checked against.
@@ -2432,6 +2637,34 @@ const ID_NUMBERS: readonly {
     phones: [],
     pack: true,
     written: loneId(11, (line) => NISS_LABEL.test(line), false),
+  },
+  // Spain's NUSS by its check, whole or 2-8-2 (`nussWritten`): any country's phone of its length in
+  // a phone field is let off. It and Mexico's NSS next to their names, whatever their digits.
+  {
+    length: 12,
+    check: nuss,
+    grouped: true,
+    phones: [...CIS_PHONES, ES_MX_SHAPES.mx[0]],
+    plus: CIS_INTERNATIONAL,
+    pack: true,
+    written: nussWritten,
+  },
+  ...[11, 12].map((length) => ({
+    length,
+    check: () => true,
+    grouped: true,
+    phones: [],
+    pack: true,
+    written: loneId(length, ES_MX_SOCIAL_LABEL, false),
+  })),
+  // Mexico's CLABE, only as a whole run.
+  {
+    length: 18,
+    check: clabe,
+    grouped: true,
+    phones: [],
+    pack: true,
+    written: (_digits, run, value) => run.digits.length === 18 && value[run.start - 1] !== '+',
   },
 ];
 
@@ -2635,8 +2868,10 @@ export function isNeverKept(
   if (!options.certification && holdsCitizenCard(value)) return true;
   // A Belgian national number or a Luxembourg matricule next to its name.
   if (!options.certification && holdsNamedBeLuNumber(value)) return true;
-  // An IBAN is payment details, in any answer.
-  if (holdsIban(value)) return true;
+  // A DNI, NIE, CURP, RFC or clave de elector by its shape, or a Spanish or Mexican ID by its name.
+  if (!options.certification && holdsEsMxId(value)) return true;
+  // An IBAN is payment details, in any answer; so is Spain's old account number.
+  if (holdsIban(value) || holdsCcc(value)) return true;
   if (
     ID_NUMBERS.some(
       ({ length, check, grouped, phones: shapes, plus, pack, written }) =>

@@ -992,6 +992,16 @@ const FORMS_OF_ADDRESS = new Set([
   'exma',
   'dr',
   'dra',
+  // Spanish: "Señor/Señora", "D./D.ª", "Don/Doña", "Srta.".
+  'señor',
+  'señora',
+  'señorita',
+  'srta',
+  'don',
+  'doña',
+  'd',
+  'ª',
+  'dña',
 ]);
 
 /** "Dr." alone: an academic title, a form of address only beside the others. */

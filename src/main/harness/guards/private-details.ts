@@ -385,13 +385,13 @@ export function removeForbidden(text: string): string {
 function removeForbiddenLines(text: string): string {
   /** Labels whose values haven't come yet. In a table, all labels can come before all values. */
   let waiting = 0;
-  /** The segment before this one, when it ends with a Colombian or Peruvian ID's name. */
-  let named = '';
+  const andeanIds = andeanReader();
   return text
     .split('\n')
     .flatMap((original) => {
       const line = withoutCompanyNumbers(original);
       const written = line.split(SEPARATOR);
+      const andean = andeanIds(written.map(plainValue));
       // A label Alex never sends on, later on a segment: only the text before it stays. A
       // segment whose own label is never sent on goes whole.
       const segments = written.map((segment) => {
@@ -406,7 +406,7 @@ function removeForbiddenLines(text: string): string {
         return { segment: rest, value: rest === segment ? null : forbiddenValue(rest) };
       });
       const changed = segments.some(({ segment }, index) => segment !== written[index]);
-      const kept = segments.flatMap(({ segment, value }) => {
+      const kept = segments.flatMap(({ segment, value }, index) => {
         if (value !== null) {
           if (value === '') waiting += 1;
           return [];
@@ -423,16 +423,13 @@ function removeForbiddenLines(text: string): string {
         // by its strong shape, with or without a label; or a number right after the name of a
         // Portuguese-speaking country's ID or a passport or driving licence ("B.I. n.º 12345678").
         const plain = plainValue(segment);
-        const above = named;
-        named = plain.trim() === '' ? above : endsWithAndeanName(plain) ? plain : '';
-        if (above && holdsAndeanId(`${above}\n${plain}`)) return [];
         if (
           holdsNric(plain) ||
           holdsChineseId(plain) ||
           AO_BI.test(plain) ||
           holdsCitizenCard(plain) ||
           NAMED_LUSOPHONE_ID.test(plain) ||
-          holdsAndeanId(plain)
+          andean[index]
         )
           return [];
         return [visible, ...readSymbols(segment)].some(
@@ -2104,17 +2101,46 @@ const ANDEAN_SHORT_NAME = new RegExp(
   'gu',
 );
 const ANDEAN_LONG_NAME = new RegExp(
-  `${NOT_AFTER_LETTER}(?:d\\.?\\s?n\\.?\\s?i\\.?|n\\.?i\\.?t\\.?|r\\.?u\\.?[tc]\\.?|cuspp|pasaporte|c[ée]dula(?! profesional)(?: de (?:ciudadan[íi]a|extranjer[íi]a))?|tarjeta de identidad|documento (?:nacional )?de (?:identidad|identificaci[óo]n)|(?:n[úu]mero|n\\.?\\s?[º°o]\\.?|nro\\.?) (?:de )?(?:documento|identificaci[óo]n(?: tributaria)?|cuenta)|c[óo]digo de afiliado|carn[ée]t? de extranjer[íi]a|permiso (?:por|de) protecci[óo]n temporal|permiso (?:especial|temporal) de permanencia|libreta militar|brevete|licencia de conduc(?:ci[óo]n|ir)|registro [úu]nico (?:tributario|de contribuyentes)|cuenta (?:bancaria|interbancaria|corriente|sueldo|de ahorros|de n[óo]mina)|c[óo]digo de cuenta interbancario)(?![\\p{L}\\p{N}])`,
+  `${NOT_AFTER_LETTER}(?:d\\.?\\s?n\\.?\\s?i\\.?|r\\.?u\\.?[tc]\\.?|cuspp|pasaporte|c[ée]dula(?! profesional)(?: de (?:ciudadan[íi]a|extranjer[íi]a))?|tarjeta de identidad|documento (?:nacional )?de (?:identidad|identificaci[óo]n)|(?:n[úu]mero|n\\.?\\s?[º°o]\\.?|nro\\.?) (?:de )?(?:documento|identificaci[óo]n(?: tributaria)?|cuenta)|c[óo]digo de afiliado|carn[ée]t? de extranjer[íi]a|permiso (?:por|de) protecci[óo]n temporal|permiso (?:especial|temporal) de permanencia|libreta militar|brevete|licencia de conduc(?:ci[óo]n|ir)|registro [úu]nico (?:tributario|de contribuyentes)|cuenta (?:bancaria|interbancaria|corriente|sueldo|de ahorros|de n[óo]mina)|c[óo]digo de cuenta interbancario)(?![\\p{L}\\p{N}])`,
   'giu',
 );
-/** "TI", the tarjeta de identidad: also information technology, so only beside a number as long. */
+/** In any case, but also India's National Institutes of Technology ("NIT Trichy"). */
+const ANDEAN_NIT = new RegExp(`${NOT_AFTER_LETTER}n\\.?i\\.?t\\.?(?![\\p{L}\\p{N}])`, 'giu');
+/** "TI", the tarjeta de identidad: also information technology, so only with a number shaped so. */
 const ANDEAN_TI = new RegExp(`${NOT_AFTER_LETTER}${CAPS_NAME('TI')}(?![\\p{L}\\p{N}])`, 'gu');
-const TI_DIGITS = /^(?:1\d{9}|\d{11})$/;
+/** Ten digits from 1, or the older eleven: a birth date (YYMMDD) and five more. */
+const TI_DIGITS = /^(?:1\d{9}|\d{2}(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\d|3[01])\d{5})$/;
+
+/** Whether some whole groups in a row, of a run such as "990101-12345 2019", are a TI's digits. */
+function holdsTi(text: string): boolean {
+  const groups = text.split(/\D+/).filter(Boolean);
+  return groups.some((_, from) =>
+    groups
+      .slice(from, from + 11)
+      .some((_, to) => TI_DIGITS.test(groups.slice(from, from + to + 1).join(''))),
+  );
+}
+/**
+ * The names, and which numbers fit each. `word`: also an ordinary word or a place, so its number
+ * is looked for on the next rows only when it is a cell's whole label.
+ */
+const ANDEAN_NAMES: { pattern: RegExp; word: boolean; fits: (text: string) => boolean }[] = [
+  { pattern: ANDEAN_LONG_NAME, word: false, fits: () => true },
+  { pattern: ANDEAN_SHORT_NAME, word: true, fits: () => true },
+  { pattern: ANDEAN_NIT, word: true, fits: () => true },
+  { pattern: ANDEAN_TI, word: true, fits: holdsTi },
+];
 
 /** Digits with a space, dot, slash or hyphen, maybe with spaces around it, between any two. */
 const ANDEAN_DIGITS = /\d(?:(?: ?[./-] ?| )?\d)*/gu;
-/** A code of letters and digits ("123456ABCDE1", "P-1234567"), six of them digits at least. */
-const ANDEAN_CODE = /^(?=(?:[A-Z-]*\d){6})[A-Z0-9]+(?:-[A-Z0-9]+)*(?![\p{L}\p{N}])/iu;
+/** A code of letters and digits ("123456ABCDE1", "P-1234567"). */
+const ANDEAN_CODE = /(?<![\p{L}\p{N}])(?=[\d-]*[A-Z])[A-Z0-9]+(?:-[A-Z0-9]+)*(?![\p{L}\p{N}])/giu;
+/** Every number and code of six digits or more in a text, but for dates and years. */
+const andeanNumbers = (value: string) =>
+  [...value.matchAll(ANDEAN_DIGITS), ...value.matchAll(ANDEAN_CODE)]
+    .map(({ 0: text, index }) => ({ text, start: index, end: index + text.length }))
+    .filter(({ text }) => digitsOf(text).length >= 6 && !onlyDates(text));
+
 /** What may stand right between a name and its number: a note in brackets, a number word, "es". */
 const ANDEAN_BESIDE =
   /^\s*(?:\([^()\n]{0,20}\)\s*)?(?:(?:n\.?\s?[º°o]\.?|nro\.?|n[úu]m(?:ero)?\.?|number)\s*)?[:：#.,(-]*\s*(?:(?:es|is)\s+(?:(?:el|la)\s+)?)?(?:(?:n\.?\s?[º°o]\.?|nro\.?)\s*)?$/iu;
@@ -2123,7 +2149,7 @@ const ANDEAN_WORDS_BETWEEN = /^[\s:：#.,()-]*(?:\p{L}+[\s:：#.,()º°-]+){1,4}
 /** Between a number and the name after it: "1012345678 (C.C.)", "45678912 es mi DNI". */
 const ANDEAN_AFTER =
   /^[\s:：,.([/-]*(?:(?:es|is|de|del|mi|my|su|el|la|the|n[úu]mero|seg[úu]n)\s+){0,4}$/iu;
-const PHONE_WORD_BETWEEN =
+const PHONE_WORD =
   /(?<![\p{L}\p{N}])(?:cel(?:ular)?|m[óo]vil|tel(?:[ée]fono)?|tlf|whatsapp|phone|mobile)(?![\p{L}\p{N}])/iu;
 
 /** Whether digits as written are only dates or years ("2014-2016", "31/12/2027", "2019 2020"). */
@@ -2133,59 +2159,80 @@ function onlyDates(text: string): boolean {
   return new RegExp(`^${date}(?:(?: ?[/-] ?| )${date})*$`).test(text);
 }
 
+/** "Fortaleza - CE, 60115-170" and "Fortaleza/CE 85 98765-4321": Ceará, its postcode or phone. */
+const inCeara = (name: string, before: string, number: string) =>
+  name === 'CE' &&
+  /[,/(–-]\s*$/u.test(before) &&
+  /^(?:\d{5}-?\d{3}|(?:8[58] ?)?9?\d{4}[ -]?\d{4})$/.test(number);
+
 /**
- * Where a text holds an ID number beside its name, on one line or the name at the end of the line
- * before: right after it, up to four words after it (seven digits or more, so "RUC de 250000
- * clientes" is no ID), or right before it. Other digits near it hide nothing.
+ * Whether a text holds an ID number beside its name: right after it, up to four words after it
+ * (seven digits or more, so "RUC de 250000 clientes" is no ID), or right before it. Shorter
+ * numbers and dates between the two hide nothing.
  */
-function namedAndean(value: string): { start: number; end: number }[] {
-  const found: { start: number; end: number }[] = [];
-  const numbers = [...value.matchAll(ANDEAN_DIGITS)]
-    .map(({ 0: text, index }) => ({ text, start: index, end: index + text.length }))
-    .filter(({ text }) => digitsOf(text).length >= 6 && !onlyDates(text));
-  const read = (pattern: RegExp, long: boolean, fits: (digits: string) => boolean) => {
-    for (const { 0: name, index } of value.matchAll(pattern)) {
-      const end = index + name.length;
-      if (long) {
-        // A letter first, or letters inside: the digits alone are too few to be seen as a number.
-        const gap = /^[\s:：#.,()-]*(?:(?:n\.?\s?[º°o]\.?|nro\.?|n[úu]mero)\s*[:：]?\s*)?/iu.exec(
-          value.slice(end),
-        )![0];
-        const code = ANDEAN_CODE.exec(value.slice(end + gap.length))?.[0];
-        if (code && !onlyDates(code))
-          found.push({ start: index, end: end + gap.length + code.length });
-      }
-      for (const number of numbers) {
-        const digits = digitsOf(number.text);
-        // A run may go on into other digits ("1012345678 2019"): its first groups are the number.
-        if (!fits(digits) && !number.text.split(/[ ]/).some((part) => fits(digitsOf(part))))
-          continue;
-        if (number.start >= end) {
-          const between = value.slice(end, number.start);
-          if (between.length > 60) continue;
-          const words =
-            digits.length >= 7 &&
-            !between.includes('\n') &&
-            ANDEAN_WORDS_BETWEEN.test(between) &&
-            !PHONE_WORD_BETWEEN.test(between) &&
-            !namesOtherNumber(between);
-          if (ANDEAN_BESIDE.test(between) || words) found.push({ start: index, end: number.end });
-        } else if (number.end <= index) {
-          const between = value.slice(number.end, index);
-          if (between.length <= 40 && !between.includes('\n') && ANDEAN_AFTER.test(between))
-            found.push({ start: number.start, end });
+function namedAndean(value: string): boolean {
+  const numbers = andeanNumbers(value);
+  if (numbers.length === 0) return false;
+  return ANDEAN_NAMES.some(({ pattern, fits }) =>
+    [...value.matchAll(pattern)].some(({ 0: name, index }) =>
+      numbers.some(({ text, start, end }) => {
+        if (!fits(text) || inCeara(name, value.slice(0, index), text)) return false;
+        const after = index + name.length;
+        if (start >= after && start - after <= 60) {
+          const between = value.slice(after, start).replace(/\d[\d./-]*/g, '');
+          return (
+            ANDEAN_BESIDE.test(between) ||
+            (digitsOf(text).length >= 7 &&
+              ANDEAN_WORDS_BETWEEN.test(between) &&
+              !between.includes('\n') &&
+              !PHONE_WORD.test(between) &&
+              !namesOtherNumber(between))
+          );
         }
-      }
-    }
-  };
-  read(ANDEAN_SHORT_NAME, true, () => true);
-  read(ANDEAN_LONG_NAME, true, () => true);
-  read(ANDEAN_TI, false, (digits) => TI_DIGITS.test(digits));
-  return found;
+        const between = value.slice(end, index);
+        return end <= index && between.length <= 40 && ANDEAN_AFTER.test(between);
+      }),
+    ),
+  );
 }
-/** A line that ends with one of those names, whose number may be on the next ("DNI" above it). */
-const endsWithAndeanName = (line: string) =>
-  namedAndean(line).length === 0 && namedAndean(`${line}\n1023456789`).length > 0;
+
+/** What a cell that is only a label may hold beside the name: "N.º de CC", "CC / CE". */
+const LABEL_WORD =
+  /(?<![\p{L}\p{N}])(?:n|nro|no|n[úu]m(?:ero)?|de|del|tipo|y|o|su|mi|cc|ce|ti|ppt|ptp|pep|nuip|cci|nit)(?![\p{L}\p{N}])/giu;
+const isLabelOnly = (cell: string) =>
+  !/[\p{L}\p{N}]/u.test(cell.replace(/\./g, '').replace(/[º°]/g, ' ').replace(LABEL_WORD, ''));
+/** How many rows below its name a number is looked for. */
+const ANDEAN_ROWS = 3;
+
+/**
+ * Reads a text row by row, and says which cells of each hold an ID number: one beside its name, or
+ * one that fits a name still without its number in the rows above ("Nombre | Cédula | Ciudad").
+ * A name waits until its number comes or `ANDEAN_ROWS` have passed; one in a row of several cells
+ * heads a table, so it goes on waiting. Whole cells go, other numbers in them too.
+ */
+function andeanReader(): (cells: string[]) => boolean[] {
+  let waiting: { fits: (text: string) => boolean; rows: number; table: boolean }[] = [];
+  return (cells) => {
+    if (!cells.some((cell) => /[\p{L}\p{N}]/u.test(cell))) return cells.map(() => false);
+    const drops = cells.map((cell) => {
+      if (holdsAndeanId(cell)) return true;
+      const numbers = PHONE_WORD.test(cell)
+        ? []
+        : andeanNumbers(cell).filter(({ start }) => !/\+\s?$/.test(cell.slice(0, start)));
+      const drop = waiting.filter(({ fits }) => numbers.some(({ text }) => fits(text)));
+      for (const name of drop) name.rows = name.table ? ANDEAN_ROWS + 1 : 0;
+      waiting = waiting.filter(({ rows }) => rows > 0);
+      for (const { pattern, word, fits } of ANDEAN_NAMES)
+        if (cell.search(pattern) >= 0 && (!word || isLabelOnly(cell)))
+          waiting.push({ fits, rows: ANDEAN_ROWS + 1, table: cells.length > 1 });
+      return drop.length > 0;
+    });
+    waiting = waiting
+      .map((name) => ({ ...name, rows: name.rows - 1 }))
+      .filter(({ rows }) => rows > 0);
+    return drops;
+  };
+}
 
 /**
  * An employer's number, public and no person's, beside its name: a NIT of nine digits starting 8 or
@@ -2256,8 +2303,7 @@ const holdsRuc = (value: string) =>
     );
   });
 /** Every Colombian and Peruvian number Alex never keeps, for answers and imported resumes alike. */
-const holdsAndeanId = (value: string) =>
-  namedAndean(value).length > 0 || holdsNit(value) || holdsRuc(value);
+const holdsAndeanId = (value: string) => namedAndean(value) || holdsNit(value) || holdsRuc(value);
 
 /**
  * Angola's BI number (Bilhete de Identidade, also a national's NIF): fourteen characters, the
@@ -2844,7 +2890,11 @@ export function isNeverKept(
   if (!options.certification && NAMED_LUSOPHONE_ID.test(value)) return true;
   // A Colombian or Peruvian ID number or bank account beside its name, and a NIT or a person's RUC
   // by its check digit.
-  if (!options.certification && holdsAndeanId(value)) return true;
+  if (!options.certification) {
+    const read = andeanReader();
+    const rows = answer.split(/\r?\n/).map((row) => row.split(SEPARATOR).map(plainValue));
+    if (rows.some((cells) => read(cells).includes(true))) return true;
+  }
   // A passport or ID card number next to its name.
   if (!options.certification && holdsNamedDocument(value)) return true;
   // A German social insurance number, with its letter and check digit.

@@ -442,6 +442,109 @@ describe('ID numbers', () => {
     }
   });
 
+  it('are refused as codes with letters, by the same rule as digits (security review 2)', () => {
+    for (const line of [
+      'carné de extranjería es AB1234567',
+      'Pasaporte (Perú) AB1234567',
+      'Pasaporte peruano vigente AB1234567',
+      'AB1234567 (pasaporte)',
+      'Pasaporte n.º: P-1234567',
+    ]) {
+      expect(never(line), line).toBe(true);
+      expect(removeForbidden(line), line).toBe('');
+    }
+  });
+
+  it('find a tarjeta de identidad with another number beside it (security review 2)', () => {
+    for (const id of ['1.012.345.678', '1012345678', '990101-12345'])
+      for (const other of ['2019', '15/03/2024', '2019-2021', '12'])
+        for (const line of [
+          `TI ${id} ${other}`,
+          `TI ${other} ${id}`,
+          `T.I. No. ${id}, ${other}`,
+          `${other} ${id} (TI)`,
+          `${id} ${other} TI`,
+          `TI ${id} - ${other}`,
+          `TI ${id}/${other}`,
+          `${other} - ${id} (TI)`,
+        ]) {
+          expect(never(line), line).toBe(true);
+          expect(removeForbidden(line), line).toBe('');
+        }
+  });
+
+  it('are dropped under a header row, wherever their column is (security review 2)', () => {
+    const cells = { Nombre: 'Laura', Ciudad: 'Bogotá' };
+    for (const [name, number] of [
+      ['Cédula', '1.012.345.678'],
+      ['Cédula:', '1012345678'],
+      ['N.º de documento', '1012345678'],
+      ['CC', '1012345678'],
+      ['TI', '1012345678'],
+      ['DNI', '45678912'],
+      ['Pasaporte', 'AB1234567'],
+    ])
+      for (const at of [0, 1, 2])
+        for (const [joiner, between] of [
+          [' | ', '\n'],
+          ['\t', '\n'],
+          [' | ', '\n\n'],
+          [' | ', '\n--- | --- | ---\n'],
+        ]) {
+          const header = Object.keys(cells);
+          const row = Object.values(cells);
+          header.splice(at, 0, name!);
+          row.splice(at, 0, number!);
+          const table = header.join(joiner) + between + row.join(joiner);
+          expect(removeForbidden(table), table).not.toContain(number);
+          expect(never(table), table).toBe(true);
+        }
+    // Every row of the table, and a header read as one line.
+    const people = 'Nombre | Cédula\nLaura | 1012345678\nPedro | 52123456\nAna | 79123456';
+    expect(removeForbidden(people)).not.toMatch(/\d{6}/);
+    expect(removeForbidden('Nombre Cédula Ciudad\nLaura 1012345678 Bogotá')).not.toContain('1012');
+    // A phone in a column before it doesn't use the name up.
+    expect(removeForbidden('Celular | Cédula\n3001234567 | 1012345678')).not.toContain(
+      '1012345678',
+    );
+    expect(removeForbidden('DNI\nTel. 987654321\n45678912')).not.toContain('45678912');
+  });
+
+  it('leave typical resume lines of other countries (security review 2)', () => {
+    for (const line of [
+      'Phone: +1 404 555 0142 | maya@example.com | Atlanta, GA',
+      'Tel. +49 170 1234567, Berlin',
+      'Software Engineer, 03/2019 – 07/2023',
+      'Entwicklung einer Plattform für 1.250.000 Nutzer',
+      'Grew revenue from $1,200,000 to $4,500,000 (275%)',
+      'Reduced costs by 1 500 000 EUR in 2021',
+      'Managed CE compliance for 250000 units',
+      'Word, Excel, PPT',
+      'Order system: 10,000,000 orders a day in 2020-2022',
+      'Gerente de TI, 2019 - 2021, 1.200.000 usuarios',
+      'Salario: 4.500.000 COP',
+      'Certificate no. 98765432',
+    ])
+      expect(removeForbidden(line), line).toBe(line);
+    // Ceará is "CE", an Indian college "NIT", and "TI" a trade: none takes a phone or a postcode.
+    for (const text of [
+      'Rua Silva Paulet, 100, Fortaleza - CE, 60115-170',
+      'Fortaleza/CE | (85) 98765-4321',
+      'Fortaleza/CE (85) 98765-4321',
+      'Fortaleza, CE, 85 98765-4321',
+      'João\nFortaleza - CE\n(85) 98765-4321',
+      'João\nAnalista de TI\n11 3456-7890\n11 98765-4322',
+      'Analista de TI - 11 98765-4322',
+      'B.Tech, NIT Trichy\n98765 43210',
+      'Word, Excel, PPT\n1.250.000 users',
+    ]) {
+      expect(removeForbidden(text), text).toBe(text);
+      expect(never(text), text).toBe(false);
+    }
+    const resume = 'Maya\nEngineer, 2019-2021\n+1 404 555 0142\n1,250,000 users\nAcme, 2017';
+    expect(removeForbidden(resume)).toBe(resume);
+  });
+
   it("take only an employer's number out of its line, and leave ordinary lines", () => {
     expect(removeForbidden('Acme S.A.C. (RUC 20512333797)')).toBe('Acme S.A.C.');
     expect(removeForbidden('Acme SAS, NIT 900123456-7')).toBe('Acme SAS');

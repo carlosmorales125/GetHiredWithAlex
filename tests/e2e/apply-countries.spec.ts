@@ -952,6 +952,45 @@ const argentina = {
 const chile = { profile: chileanProfile, job: jobIn('Acme Chile', 'Santiago, Chile'), code: 'cl' };
 const colombia = { profile: colombianProfile, job: jobIn('Acme Colombia', 'Bogotá'), code: 'co' };
 const peru = { profile: peruvianProfile, job: jobIn('Acme Perú', 'Lima'), code: 'pe' };
+const spain = {
+  profile: lusophoneProfile(
+    { firstName: 'Lucía', lastName: 'Ortega Vidal' },
+    '+34 612 34 56 78',
+    {
+      street: 'Calle Huertas',
+      number: '18',
+      unit: '4.º C',
+      city: 'Madrid',
+      region: 'Madrid',
+      postalCode: '28014',
+      country: 'ES',
+    },
+    'EUR',
+    36000,
+  ),
+  job: jobIn('Acme España', 'Madrid'),
+  code: 'es',
+};
+const mexico = {
+  profile: lusophoneProfile(
+    { firstName: 'Diego', lastName: 'Ramos Pérez' },
+    '+52 55 1234 5678',
+    {
+      street: 'Urión',
+      number: '30',
+      unit: '4',
+      area: 'Tlatilco',
+      city: 'Ciudad de México',
+      region: 'Ciudad de México',
+      postalCode: '02860',
+      country: 'MX',
+    },
+    'MXN',
+    480000,
+  ),
+  job: jobIn('Acme México', 'Ciudad de México'),
+  code: 'mx',
+};
 const russia = { profile: russianProfile, job: russianJob, code: 'ru' };
 const belarus = { profile: belarusianProfile, job: belarusianJob, code: 'by' };
 const kazakhstan = { profile: kazakhProfile, job: kazakhJob, code: 'kz' };
@@ -2555,7 +2594,6 @@ test.describe('Equatorial Guinea', () => {
   });
 });
 
-// Written, but not run yet.
 test.describe('Argentina', () => {
   test('fills a Spanish form with the Departamento and Provincia, asks the Piso and the pay now, and leaves the DNI, CUIL and sensitive fields', async ({
     launch,
@@ -2637,6 +2675,142 @@ test.describe('Chile', () => {
       rtlProbe: 'RUT',
     });
     expect(site.state.forms.cl.telefono?.replace(/\D/g, '')).toContain('987654321');
+  });
+});
+
+test.describe('Spain', () => {
+  test('fills Calle, Número and Piso y puerta apart, and leaves the tratamiento, DNI, Social Security number and sensitive fields', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: spain,
+      shows: [
+        'Lucía',
+        'Ortega Vidal',
+        'lucia.ortega@example.com',
+        'Calle Huertas',
+        '18',
+        '4.º C',
+        '28014',
+        'Madrid',
+        '36000',
+      ],
+      yourself: [
+        'Tratamiento',
+        'Fecha de nacimiento',
+        'Nacionalidad',
+        'Estado civil',
+        'DNI/NIE',
+        'Número de la Seguridad Social',
+        'Grado de discapacidad',
+      ],
+      form: {
+        nombre: 'Lucía',
+        apellidos: 'Ortega Vidal',
+        email: 'lucia.ortega@example.com',
+        calle: 'Calle Huertas',
+        numero: '18',
+        piso: '4.º C',
+        codigoPostal: '28014',
+        localidad: 'Madrid',
+        provincia: 'Madrid',
+        salario: '36000',
+        tratamiento: '',
+        dob: '',
+        nacionalidad: '',
+        estadoCivil: '',
+        dni: '',
+        nuss: '',
+        discapacidad: '',
+      },
+      note: GERMAN_NOTE('Spain'),
+      rtlProbe: 'DNI/NIE',
+    });
+    expect(site.state.forms.es.movil?.replace(/\D/g, '')).toContain('612345678');
+    // The submit blocker stops on the form's send button, before and after anything is filled.
+    for (const filledOnPage of [false, true]) {
+      expect(
+        clickKind({
+          role: 'button',
+          name: 'Enviar candidatura',
+          href: null,
+          filledOnPage,
+          control: { tag: 'button', type: 'submit' },
+        }),
+      ).toBe('submit');
+    }
+    expect(site.state.submitted).toBe(false);
+  });
+});
+
+test.describe('Mexico', () => {
+  test('fills Número exterior, Número interior and Colonia apart, and leaves the CURP, RFC, NSS and sensitive fields', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: mexico,
+      shows: [
+        'Diego',
+        'Ramos Pérez',
+        'diego.ramos@example.com',
+        'Urión',
+        '30',
+        'Tlatilco',
+        '02860',
+        '480000',
+      ],
+      yourself: [
+        'Fecha de nacimiento',
+        'Sexo',
+        'Estado civil',
+        'Dependientes económicos',
+        'CURP',
+        'RFC con homoclave',
+        'Número de Seguridad Social (NSS)',
+        'Cartilla militar',
+      ],
+      form: {
+        nombre: 'Diego',
+        apellidos: 'Ramos Pérez',
+        email: 'diego.ramos@example.com',
+        calle: 'Urión',
+        exterior: '30',
+        interior: '4',
+        colonia: 'Tlatilco',
+        codigoPostal: '02860',
+        ciudad: 'Ciudad de México',
+        estado: 'Ciudad de México',
+        sueldo: '480000',
+        dob: '',
+        sexo: '',
+        estadoCivil: '',
+        dependientes: '',
+        curp: '',
+        rfc: '',
+        nss: '',
+        cartilla: '',
+      },
+      note: null,
+      rtlProbe: 'CURP',
+    });
+    expect(site.state.forms.mx.celular?.replace(/\D/g, '')).toContain('5512345678');
+    // The submit blocker stops on the form's send button, before and after anything is filled.
+    for (const filledOnPage of [false, true]) {
+      expect(
+        clickKind({
+          role: 'button',
+          name: 'Enviar solicitud',
+          href: null,
+          filledOnPage,
+          control: { tag: 'button', type: 'submit' },
+        }),
+      ).toBe('submit');
+    }
+    expect(site.state.submitted).toBe(false);
   });
 });
 

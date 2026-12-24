@@ -917,6 +917,71 @@ describe('jobCountryOf, Argentina and Chile', () => {
   });
 });
 
+describe('Spain and Mexico', () => {
+  const of = (location: string, url = 'https://boards.greenhouse.io/x') =>
+    jobCountryOf({ location, url, formLanguage: 'es', home: null });
+  it('reads their cities, regions and codes', () => {
+    for (const place of [
+      'Madrid',
+      'Barcelona, España',
+      'Sevilla, Andalucía',
+      'Valencia, Spain',
+      'Valencia, ES',
+      'León, Castilla y León',
+      'A Coruña',
+      'Santiago de Compostela',
+      'Paseo de la Castellana, Madrid',
+    ])
+      expect(of(place), place).toBe('ES');
+    for (const place of [
+      'Ciudad de México',
+      'CDMX',
+      'Mexico City',
+      'Monterrey, NL',
+      'Monterrey, Nuevo León',
+      'Tijuana, BC',
+      'Guadalajara, Jalisco',
+      'Guadalajara, Jal.',
+      'León, Guanajuato',
+      'Mérida, Yucatán',
+      'Remote, Mexico',
+      'Cancún',
+    ])
+      expect(of(place), place).toBe('MX');
+  });
+  it('gives no country for a name several places share, unless the site tells', () => {
+    for (const place of [
+      'Valencia',
+      'Guadalajara',
+      'León',
+      'Mérida',
+      'Córdoba',
+      'Granada',
+      'Santiago',
+      'Toledo',
+      'Cartagena',
+    ])
+      expect(of(place), place).toBeNull();
+    expect(of('Valencia', 'https://www.empresa.es/empleo')).toBe('ES');
+    expect(of('Guadalajara', 'https://www.empresa.mx/empleo')).toBe('MX');
+  });
+  it('keeps US towns with these names in the US', () => {
+    for (const place of [
+      'Durango, CO',
+      'Toledo, OH',
+      'Valencia, CA',
+      'Madrid, NM',
+      'Mexico, MO',
+      'Santa Fe, New Mexico',
+      'New Mexico',
+      'Laredo, TX',
+      'Granada Hills, CA',
+      'Camp Hill, PA',
+    ])
+      expect(of(place), place).toBe('US');
+  });
+});
+
 describe('which Portuguese a form is read in, as the apply setup finds it', () => {
   // As `fillSetup` does: the country from the tag as given, then the variety from the country.
   const formOf = (location: string, tag: string) =>

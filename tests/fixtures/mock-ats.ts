@@ -794,6 +794,61 @@ const PERUVIAN_FIELDS = [
   text('salario', 'Pretensión salarial'),
 ];
 
+/**
+ * A Spanish employer's form: the street, number, and floor and door apart, the DNI or NIE and Social
+ * Security number and the questions Alex leaves to the person.
+ */
+const SPAIN_FIELDS = [
+  select('tratamiento', 'Tratamiento', ['D.', 'D.ª']),
+  text('nombre', 'Nombre', 'text', true),
+  text('apellidos', 'Apellidos', 'text', true),
+  text('email', 'Correo electrónico', 'email', true),
+  text('movil', 'Teléfono móvil', 'tel'),
+  fieldset('Dirección', [
+    text('calle', 'Calle'),
+    text('numero', 'Número'),
+    text('piso', 'Piso y puerta'),
+    text('codigoPostal', 'Código postal'),
+    text('localidad', 'Localidad'),
+    text('provincia', 'Provincia'),
+  ]),
+  text('dob', 'Fecha de nacimiento', 'date'),
+  select('nacionalidad', 'Nacionalidad', ['Española', 'Otra']),
+  select('estadoCivil', 'Estado civil', ['Soltero/a', 'Casado/a', 'Otro']),
+  text('dni', 'DNI/NIE'),
+  text('nuss', 'Número de la Seguridad Social'),
+  text('discapacidad', 'Grado de discapacidad'),
+  text('salario', 'Pretensión salarial'),
+];
+/**
+ * A Mexican employer's form, after the printed "solicitud de empleo": the address with its numbers
+ * and colonia, the CURP, RFC and NSS and the personal questions Alex leaves to the person.
+ */
+const MEXICAN_FIELDS = [
+  text('nombre', 'Nombre(s)', 'text', true),
+  text('apellidos', 'Apellidos', 'text', true),
+  text('email', 'Correo electrónico', 'email', true),
+  text('celular', 'Teléfono celular', 'tel'),
+  fieldset('Domicilio', [
+    text('calle', 'Calle'),
+    text('exterior', 'Número exterior'),
+    text('interior', 'Número interior'),
+    text('colonia', 'Colonia'),
+    text('codigoPostal', 'Código postal'),
+    text('ciudad', 'Ciudad'),
+    text('estado', 'Estado'),
+  ]),
+  text('dob', 'Fecha de nacimiento', 'date'),
+  select('sexo', 'Sexo', ['Mujer', 'Hombre']),
+  select('estadoCivil', 'Estado civil', ['Soltero(a)', 'Casado(a)', 'Otro']),
+  text('dependientes', 'Dependientes económicos'),
+  text('curp', 'CURP'),
+  text('rfc', 'RFC con homoclave'),
+  text('nss', 'Número de Seguridad Social (NSS)'),
+  text('cartilla', 'Cartilla militar'),
+  text('sueldo', 'Sueldo deseado'),
+];
+
 /** The one-page forms of employers in other countries, at `/<code>/apply`. */
 const COUNTRY_FORMS = {
   in: {
@@ -994,6 +1049,20 @@ const COUNTRY_FORMS = {
     fields: PERUVIAN_FIELDS,
     submit: 'Postular',
   },
+  es: {
+    lang: 'es',
+    title: 'Candidatura – Acme España',
+    heading: 'Ingeniero sénior',
+    fields: SPAIN_FIELDS,
+    submit: 'Enviar candidatura',
+  },
+  mx: {
+    lang: 'es',
+    title: 'Solicitud – Acme México',
+    heading: 'Ingeniero sénior',
+    fields: MEXICAN_FIELDS,
+    submit: 'Enviar solicitud',
+  },
   ru: {
     lang: 'ru',
     title: 'Отклик – Acme Russia',
@@ -1079,7 +1148,7 @@ export async function startMockAts(
     hits: [] as string[],
     /** With `injected`: each step's choices (lists, radio buttons) as they are in the browser now. */
     live: {} as Record<number, Record<string, string>>,
-    /** Each country's form (`in`, `jp`, `br`, `eg`, `id`, `vn`, `pk`, `bd`, `cn`, `sg`, `de`, `at`, `ch`, `li`, `lu`, `be`, `pt`, `ao`, `mz`, `cv`, `gw`, `st`, `tl`, `gq`, `ar`, `cl`, `co`, `pe`, `ru`, `by`, `kz`, `kg`) as it is in the browser now, sent by the page as it changes. */
+    /** Each country's form (`in`, `jp`, `br`, `eg`, `id`, `vn`, `pk`, `bd`, `cn`, `sg`, `de`, `at`, `ch`, `li`, `lu`, `be`, `pt`, `ao`, `mz`, `cv`, `gw`, `st`, `tl`, `gq`, `ar`, `cl`, `co`, `pe`, `es`, `mx`, `ru`, `by`, `kz`, `kg`) as it is in the browser now, sent by the page as it changes. */
     forms: {
       in: {},
       jp: {},
@@ -1109,6 +1178,8 @@ export async function startMockAts(
       cl: {},
       co: {},
       pe: {},
+      es: {},
+      mx: {},
       ru: {},
       by: {},
       kz: {},
@@ -1331,9 +1402,11 @@ export async function startMockAts(
           ),
         );
       }
-      // The other German-speaking countries and the Portuguese-speaking ones: the same posting in
+      // The other German-speaking countries, the Portuguese- and Spanish-speaking ones: the same posting in
       // each country's city.
-      const dach = /^\/(at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe)\/jobs\/1$/.exec(path);
+      const dach = /^\/(at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|es|mx)\/jobs\/1$/.exec(
+        path,
+      );
       if (dach) {
         const [country, city] = (
           {
@@ -1354,6 +1427,8 @@ export async function startMockAts(
             cl: ['Chile', 'Santiago, Chile'],
             co: ['Colombia', 'Bogotá'],
             pe: ['Perú', 'Lima'],
+            es: ['España', 'Madrid'],
+            mx: ['México', 'Ciudad de México'],
           } as const
         )[
           dach[1] as
@@ -1374,6 +1449,8 @@ export async function startMockAts(
             | 'cl'
             | 'co'
             | 'pe'
+            | 'es'
+            | 'mx'
         ];
         return send(
           response,
@@ -1420,7 +1497,7 @@ export async function startMockAts(
         );
       }
       const form =
-        /^\/(in|jp|br|eg|id|vn|pk|bd|cn|sg|de|at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|ru|by|kz|kg)\/(apply|state)$/.exec(
+        /^\/(in|jp|br|eg|id|vn|pk|bd|cn|sg|de|at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|es|mx|ru|by|kz|kg)\/(apply|state)$/.exec(
           path,
         );
       if (form) {

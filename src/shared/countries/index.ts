@@ -15,6 +15,7 @@ import { CO_PACK } from './co';
 import { CV_PACK } from './cv';
 import { DE_PACK } from './de';
 import { EG_PACK } from './eg';
+import { ES_PACK } from './es';
 import { GQ_PACK } from './gq';
 import { GW_PACK } from './gw';
 import { ID_PACK } from './id';
@@ -24,6 +25,7 @@ import { KG_PACK } from './kg';
 import { KZ_PACK } from './kz';
 import { LI_PACK } from './li';
 import { LU_PACK } from './lu';
+import { MX_PACK } from './mx';
 import { MZ_PACK } from './mz';
 import { PE_PACK } from './pe';
 import { PK_PACK } from './pk';
@@ -53,6 +55,7 @@ export const COUNTRY_PACKS: Readonly<Record<CountryCode, CountryPack>> = Object.
   CV: countryPackSchema.parse(CV_PACK),
   DE: countryPackSchema.parse(DE_PACK),
   EG: countryPackSchema.parse(EG_PACK),
+  ES: countryPackSchema.parse(ES_PACK),
   GQ: countryPackSchema.parse(GQ_PACK),
   GW: countryPackSchema.parse(GW_PACK),
   ID: countryPackSchema.parse(ID_PACK),
@@ -62,6 +65,7 @@ export const COUNTRY_PACKS: Readonly<Record<CountryCode, CountryPack>> = Object.
   KZ: countryPackSchema.parse(KZ_PACK),
   LI: countryPackSchema.parse(LI_PACK),
   LU: countryPackSchema.parse(LU_PACK),
+  MX: countryPackSchema.parse(MX_PACK),
   MZ: countryPackSchema.parse(MZ_PACK),
   PE: countryPackSchema.parse(PE_PACK),
   PK: countryPackSchema.parse(PK_PACK),

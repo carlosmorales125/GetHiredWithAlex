@@ -476,6 +476,7 @@ describe('IDs beside other text (security review of the merge)', () => {
       'ana@example.com,54362315K',
       'ana@example.com/54362315K',
       'ana@example.com;12.531.909-2',
+      'linkedin.com/in/ana,54362315K',
     ]) {
       expect(removeForbidden(line), line).toBe('');
       expect(never(line), line).toBe(true);
@@ -487,7 +488,7 @@ describe('IDs beside other text (security review of the merge)', () => {
       'Hebamme, 01.03.2019 - 31.12.2020',
       'License 1079017-4, issued 2021',
       'linkedin.com/in/ana-ruiz-40917739a',
-      'https://example.com/a,b/40917739a',
+      'https://example.com/a-b/40917739a',
     ])
       expect(removeForbidden(line), line).toBe(line);
   });

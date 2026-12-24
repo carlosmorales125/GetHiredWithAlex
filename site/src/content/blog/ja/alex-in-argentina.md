@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-argentina
 translatedFrom:
   language: en
-  hash: d31aa065954fcd38
-draft: true
+  hash: 23dd43cfa6acf79b
+draft: false
 ---
 
 アルゼンチンの応募フォームは、仕事の話にたどり着くまでに多くのことを尋ねます。DNI（身分証番号）、CUIL（労働者識別番号）、階と部屋番号に分かれた住所、婚姻状況（estado civil）、ときには obra social（労働者の健康保険）。求人に合わせた履歴書とカバーレターは以前から Alex で作れましたが、応募フォームの入力はご自分でするしかありませんでした。

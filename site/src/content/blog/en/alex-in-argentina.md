@@ -6,7 +6,7 @@ author: 'Quanhex'
 tags: ['privacy', 'resumes']
 translationKey: 'alex-in-argentina'
 translatedFrom: null
-draft: true
+draft: false
 ---
 
 An application form in Argentina asks for a lot before it gets to your work: your DNI, your CUIL, your address split into floor and apartment, your estado civil, sometimes your obra social. Alex could already write your tailored resume and cover letter, but filling in that form was still up to you.

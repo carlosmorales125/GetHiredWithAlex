@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-chile
 translatedFrom:
   language: en
-  hash: 288acdfb6007bf14
-draft: true
+  hash: 9a14d61e6569fd16
+draft: false
 ---
 
 En Chile, los formularios de empleo suelen empezar por el RUT, seguir con la comuna y la región, y terminar con la AFP y con la pregunta de si estás en Isapre o en Fonasa. Alex ya podía redactar tu currículum y tu carta de presentación adaptados al puesto, pero rellenar ese formulario seguía siendo cosa tuya.

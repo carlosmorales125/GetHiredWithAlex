@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-argentina
 translatedFrom:
   language: en
-  hash: d31aa065954fcd38
-draft: true
+  hash: 23dd43cfa6acf79b
+draft: false
 ---
 
 अर्जेंटीना का आवेदन फ़ॉर्म आपके काम तक पहुँचने से पहले बहुत कुछ पूछता है: DNI (पहचान नंबर), CUIL (श्रम और टैक्स नंबर), मंज़िल और अपार्टमेंट में बँटा पता, वैवाहिक स्थिति (estado civil), और कभी-कभी obra social (स्वास्थ्य बीमा संस्था)। Alex पहले भी नौकरी के मुताबिक़ आपका रिज़्यूमे और कवर लेटर लिख सकता था, लेकिन वह फ़ॉर्म भरना आपके ही ज़िम्मे था।

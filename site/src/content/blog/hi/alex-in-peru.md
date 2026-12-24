@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-peru
 translatedFrom:
   language: en
-  hash: 1cee84755a1564ba
-draft: true
+  hash: 20b742eb17b268e8
+draft: false
 ---
 
 Alex पहले भी स्पैनिश में आपका रिज़्यूमे (currículum) और कवर लेटर लिख सकता था, लेकिन पेरू का आवेदन फ़ॉर्म भरना आपके ही ज़िम्मे था। ये फ़ॉर्म आपका DNI (पहचान नंबर), तीन स्तरों में पता (distrito, provincia और departamento, यानी ज़िला, प्रांत और उससे बड़ा इलाक़ा), आपकी पेंशन व्यवस्था, और अक्सर चाहे गए वेतन के साथ पिछला वेतन भी माँगते हैं।

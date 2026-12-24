@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-colombia
 translatedFrom:
   language: en
-  hash: c7ab9f734f9bc738
-draft: true
+  hash: 80de5d2eff707022
+draft: false
 ---
 
 Alex আগেও স্প্যানিশে আপনার জীবনবৃত্তান্ত (hoja de vida) আর কভার লেটার লিখতে পারত, কিন্তু কলম্বিয়ার আবেদন ফর্ম পূরণ করার দায় ছিল আপনারই। এসব ফর্ম মার্কিন ফর্মের চেয়ে বেশি কিছু চায়: পরিচয়পত্রের ধরন ও নম্বর (tipo, número de documento), barrio (পাড়া), municipio (পৌর এলাকা) আর departamento (প্রদেশের মতো অঞ্চল), আর প্রায়ই EPS (স্বাস্থ্যবিমা সংস্থা), পেনশন তহবিল, RH (রক্তের গ্রুপ) আর estrato (বাসস্থানের আর্থসামাজিক স্তর)।

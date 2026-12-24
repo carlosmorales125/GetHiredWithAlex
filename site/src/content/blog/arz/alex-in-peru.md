@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-peru
 translatedFrom:
   language: en
-  hash: 1cee84755a1564ba
-draft: true
+  hash: 20b742eb17b268e8
+draft: false
 ---
 
 من زمان وAlex يقدر يكتبلك السي ڤي (currículum) وجواب التقديم بالإسباني، بس إنك تملا استمارة تقديم في بيرو ده كان لسه عليك إنت. والاستمارات دي بتطلب رقم بطاقتك DNI، وعنوان من تلات مستويات: الحي الإداري (distrito) والمقاطعة (provincia) والإقليم (departamento)، ونظام المعاش بتاعك، وكتير بتطلب آخر مرتب خدته جنب المرتب اللي عايزه.

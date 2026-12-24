@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-mexico
 translatedFrom:
   language: en
-  hash: 801f94a513d1f152
-draft: true
+  hash: f034ff11e68261a3
+draft: false
 ---
 
 Ai từng điền một [solicitud de empleo](https://novoresume.com/es/recursos/solicitud-de-empleo) (đơn xin việc) của Mexico đều biết đơn này hỏi nhiều đến mức nào: địa chỉ kèm colonia (khu phố), rồi CURP (mã định danh cá nhân), RFC (mã số thuế) kèm homoclave (các ký tự cuối của mã), số an sinh xã hội, tuổi, tình trạng hôn nhân (estado civil) và số người phụ thuộc vào bạn. Biểu mẫu trên mạng cũng thường hỏi như vậy.

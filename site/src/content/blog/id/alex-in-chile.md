@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-chile
 translatedFrom:
   language: en
-  hash: 288acdfb6007bf14
-draft: true
+  hash: 9a14d61e6569fd16
+draft: false
 ---
 
 Formulir kerja di Cile biasanya dibuka dengan RUT (nomor identitas dan pajak), berlanjut ke comuna (komune) dan región (wilayah), lalu ditutup dengan AFP (pengelola dana pensiun) dan apakah Anda terdaftar di Isapre (asuransi kesehatan swasta) atau Fonasa (asuransi kesehatan publik). Alex sudah bisa menulis CV dan surat lamaran yang disesuaikan dengan lowongan, tetapi formulirnya masih harus Anda isi sendiri.

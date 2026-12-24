@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-mexico
 translatedFrom:
   language: en
-  hash: 801f94a513d1f152
-draft: true
+  hash: f034ff11e68261a3
+draft: false
 ---
 
 メキシコの [solicitud de empleo](https://novoresume.com/es/recursos/solicitud-de-empleo)（求職申込書）に記入したことがある方なら、どれほど多くのことを尋ねられるかご存じでしょう。colonia（町名・地区）を含む住所に始まり、CURP（個人識別番号）、homoclave（末尾の識別符号）付きの RFC（納税者番号）、社会保障番号、年齢、婚姻状況（estado civil）、そして扶養している人の数。オンラインのフォームも、よく同じことを尋ねます。

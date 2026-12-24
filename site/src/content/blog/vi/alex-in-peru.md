@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-peru
 translatedFrom:
   language: en
-  hash: 1cee84755a1564ba
-draft: true
+  hash: 20b742eb17b268e8
+draft: false
 ---
 
 Alex vốn đã viết được currículum (CV) và thư xin việc bằng tiếng Tây Ban Nha cho bạn, nhưng biểu mẫu ứng tuyển của Peru thì bạn vẫn phải tự điền. Những biểu mẫu đó hỏi DNI (số căn cước), địa chỉ theo ba cấp là quận (distrito), tỉnh (provincia) và vùng (departamento), chế độ hưu trí của bạn, và thường cả mức lương gần nhất bên cạnh mức lương mong muốn.

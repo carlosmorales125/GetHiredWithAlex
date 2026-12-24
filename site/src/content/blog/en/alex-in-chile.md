@@ -6,7 +6,7 @@ author: 'Quanhex'
 tags: ['privacy', 'resumes']
 translationKey: 'alex-in-chile'
 translatedFrom: null
-draft: true
+draft: false
 ---
 
 Job forms in Chile tend to open with your RUT, go on to your comuna and región, and end with your AFP and whether you are in Isapre or Fonasa. Alex could already write your tailored resume and cover letter, but filling in that form was still up to you.

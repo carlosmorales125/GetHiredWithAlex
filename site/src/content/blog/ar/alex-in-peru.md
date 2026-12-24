@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-peru
 translatedFrom:
   language: en
-  hash: 1cee84755a1564ba
-draft: true
+  hash: 20b742eb17b268e8
+draft: false
 ---
 
 كان بوسع Alex من قبل أن يكتب سيرتك الذاتية (currículum) وخطاب التقديم بالإسبانية، أما ملء استمارة تقديم في بيرو فكان مهمتك أنت. وتطلب هذه الاستمارات رقم هويتك DNI، وعنوانًا من ثلاثة مستويات: الحي الإداري (distrito) والمقاطعة (provincia) والإقليم (departamento)، ونظام تقاعدك، وكثيرًا ما تطلب آخر أجر تقاضيته إلى جانب الأجر الذي تطلبه.

@@ -6,7 +6,7 @@ author: 'Quanhex'
 tags: ['privacy', 'resumes']
 translationKey: 'alex-in-mexico'
 translatedFrom: null
-draft: true
+draft: false
 ---
 
 Anyone who has filled in a Mexican [solicitud de empleo](https://novoresume.com/es/recursos/solicitud-de-empleo) knows how much it asks: your address with its colonia, then your CURP, your RFC with homoclave, your Social Security number, your age, your estado civil and how many people depend on you. Online forms often ask the same.

@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-chile
 translatedFrom:
   language: en
-  hash: 288acdfb6007bf14
-draft: true
+  hash: 9a14d61e6569fd16
+draft: false
 ---
 
 チリの応募フォームは、たいてい RUT（納税者番号を兼ねた身分証番号）で始まり、comuna（コムーナ、基礎自治体）と región（州）に進み、AFP（年金基金）と、Isapre（民間の健康保険）と Fonasa（公的健康保険）のどちらに入っているかで終わります。求人に合わせた履歴書とカバーレターは以前から Alex で作れましたが、応募フォームの入力はご自分でするしかありませんでした。

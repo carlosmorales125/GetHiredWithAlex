@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-spain
 translatedFrom:
   language: en
-  hash: 4e8a751baa89c04a
-draft: true
+  hash: 8fa5efdeb12557f9
+draft: false
 ---
 
 西班牙的求职表格很少只问姓名和电子邮箱。它可能把地址拆成街道、门牌号和楼层，然后再问你的 DNI 或 NIE（公民或外国人的身份号码）、社会保障号码、出生日期、国籍和婚姻状况（estado civil）。前一部分一遍遍地输入很乏味；后一部分属于个人隐私，不该由一个工具替你回答。

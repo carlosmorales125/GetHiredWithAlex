@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-peru
 translatedFrom:
   language: en
-  hash: 1cee84755a1564ba
-draft: true
+  hash: 20b742eb17b268e8
+draft: false
 ---
 
 Alex আগেও স্প্যানিশে আপনার জীবনবৃত্তান্ত (currículum) আর কভার লেটার লিখতে পারত, কিন্তু পেরুর আবেদন ফর্ম পূরণ করার দায় ছিল আপনারই। এসব ফর্ম চায় আপনার DNI (পরিচয় নম্বর), তিন স্তরের ঠিকানা (distrito, provincia ও departamento, অর্থাৎ জেলা, প্রদেশ আর তার চেয়ে বড় অঞ্চল), আপনার পেনশন ব্যবস্থা, আর প্রায়ই প্রত্যাশিত বেতনের পাশাপাশি শেষ বেতনও।

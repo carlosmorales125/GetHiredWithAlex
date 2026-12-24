@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-spain
 translatedFrom:
   language: en
-  hash: 4e8a751baa89c04a
-draft: true
+  hash: 8fa5efdeb12557f9
+draft: false
 ---
 
 En Espagne, un formulaire de candidature s’arrête rarement au nom et à l’e-mail. Il peut découper votre adresse en rue, numéro et étage, puis demander votre DNI ou NIE, votre numéro de sécurité sociale, votre date de naissance, votre nationalité et votre situation familiale (estado civil). Saisir la première partie encore et encore est fastidieux. La seconde est personnelle, et un outil ne devrait pas y répondre à votre place.

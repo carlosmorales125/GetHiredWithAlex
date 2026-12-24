@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-mexico
 translatedFrom:
   language: en
-  hash: 801f94a513d1f152
-draft: true
+  hash: f034ff11e68261a3
+draft: false
 ---
 
 填过墨西哥 [solicitud de empleo](https://novoresume.com/es/recursos/solicitud-de-empleo)（求职申请表）的人都知道它要问多少东西：带 colonia（街区）的地址，然后是 CURP（个人身份代码）、带 homoclave（末尾识别码）的 RFC（税号）、社会保障号码、年龄、婚姻状况（estado civil），以及有多少人靠你供养。网上的表格也常常问同样的内容。

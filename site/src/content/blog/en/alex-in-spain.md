@@ -6,7 +6,7 @@ author: 'Quanhex'
 tags: ['privacy', 'resumes']
 translationKey: 'alex-in-spain'
 translatedFrom: null
-draft: true
+draft: false
 ---
 
 A job form in Spain rarely stops at your name and email. It may split your address into street, number and floor, and then ask for your DNI or NIE, your Social Security number, your date of birth, your nationality and your estado civil. Typing the first part again and again is dull. The second part is personal, and a tool shouldn't answer it for you.

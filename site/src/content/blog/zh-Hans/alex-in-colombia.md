@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-colombia
 translatedFrom:
   language: en
-  hash: c7ab9f734f9bc738
-draft: true
+  hash: 80de5d2eff707022
+draft: false
 ---
 
 Alex 早就能用西班牙语为你写 hoja de vida（简历）和求职信，但哥伦比亚的申请表以前还得你自己填。这些表格比美国表格问得更多：证件类型和号码（tipo 和 número de documento）、街区（barrio）、市镇（municipio）和省（departamento），常常还有你的 EPS（医疗保险机构）、养老基金、RH（血型）和 estrato（住所的社会经济等级）。

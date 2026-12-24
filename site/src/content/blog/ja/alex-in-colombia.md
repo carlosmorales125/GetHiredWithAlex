@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-colombia
 translatedFrom:
   language: en
-  hash: c7ab9f734f9bc738
-draft: true
+  hash: 80de5d2eff707022
+draft: false
 ---
 
 これまでも Alex でスペイン語の hoja de vida（履歴書）とカバーレターは作れましたが、コロンビアの応募フォームの入力はご自分でするしかありませんでした。こうしたフォームは、米国のフォームより多くのことを尋ねます。書類の種類と番号（tipo と número de documento）、barrio（地区）、municipio（市）、departamento（県）、さらに多くの場合、EPS（健康保険機関）、年金基金、RH（血液型）、estrato（住居の社会経済階層）です。

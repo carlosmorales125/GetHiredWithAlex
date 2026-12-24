@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-chile
 translatedFrom:
   language: en
-  hash: 288acdfb6007bf14
-draft: true
+  hash: 9a14d61e6569fd16
+draft: false
 ---
 
 تبدأ استمارات التوظيف في تشيلي عادةً برقم هويتك RUT، ثم تنتقل إلى البلدية (comuna) والمنطقة (región)، وتنتهي بصندوق تقاعدك (AFP) وبسؤالك هل تأمينك الصحي في Isapre أم في Fonasa. كان بوسع Alex من قبل أن يكتب سيرتك الذاتية وخطاب التقديم المخصصين للوظيفة، أما ملء تلك الاستمارة فكان مهمتك أنت.

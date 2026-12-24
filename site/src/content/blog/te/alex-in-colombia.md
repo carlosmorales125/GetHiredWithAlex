@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-colombia
 translatedFrom:
   language: en
-  hash: c7ab9f734f9bc738
-draft: true
+  hash: 80de5d2eff707022
+draft: false
 ---
 
 మీ రెజ్యూమ్ (hoja de vida), కవర్ లెటర్‌ను Alex ఇంతకు ముందే స్పానిష్‌లో రాయగలిగేది, కానీ కొలంబియా దరఖాస్తు ఫారమ్ నింపడం మాత్రం మీ పనిగానే ఉండేది. ఈ ఫారమ్‌లు అమెరికన్ ఫారమ్ కంటే ఎక్కువ అడుగుతాయి: గుర్తింపు పత్రం రకం, నంబర్ (tipo, número de documento), barrio (కాలనీ), municipio (మున్సిపాలిటీ), departamento (రాష్ట్రం లాంటి ప్రాంతం), తరచుగా EPS (ఆరోగ్య బీమా సంస్థ), పెన్షన్ ఫండ్, RH (రక్త గ్రూపు), estrato (ఇంటి సామాజిక-ఆర్థిక స్థాయి).

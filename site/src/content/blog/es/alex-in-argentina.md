@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-argentina
 translatedFrom:
   language: en
-  hash: d31aa065954fcd38
-draft: true
+  hash: 23dd43cfa6acf79b
+draft: false
 ---
 
 En Argentina, un formulario de postulación pide mucho antes de llegar a tu trabajo: el DNI, el CUIL, la dirección separada en piso y departamento, el estado civil y, a veces, la obra social. Alex ya podía redactar tu currículum y tu carta de presentación adaptados al puesto, pero rellenar ese formulario seguía siendo cosa tuya.

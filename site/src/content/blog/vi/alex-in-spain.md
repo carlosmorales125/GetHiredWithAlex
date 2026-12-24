@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-spain
 translatedFrom:
   language: en
-  hash: 4e8a751baa89c04a
-draft: true
+  hash: 8fa5efdeb12557f9
+draft: false
 ---
 
 Biểu mẫu xin việc ở Tây Ban Nha hiếm khi chỉ dừng ở tên và email. Biểu mẫu có thể tách địa chỉ thành tên đường, số nhà và tầng, rồi hỏi DNI hoặc NIE (số căn cước của công dân hoặc của người nước ngoài), số an sinh xã hội, ngày sinh, quốc tịch và tình trạng hôn nhân (estado civil). Gõ đi gõ lại phần đầu thì thật chán. Phần sau là chuyện cá nhân, và một công cụ không nên trả lời thay bạn.

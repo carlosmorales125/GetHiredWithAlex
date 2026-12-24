@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-chile
 translatedFrom:
   language: en
-  hash: 288acdfb6007bf14
-draft: true
+  hash: 9a14d61e6569fd16
+draft: false
 ---
 
 Biểu mẫu xin việc ở Chile thường mở đầu bằng RUT (số định danh và thuế), tiếp đến là comuna (đơn vị hành chính cấp xã) và vùng (región), rồi kết thúc bằng AFP (quỹ hưu trí) và câu hỏi bạn thuộc Isapre (bảo hiểm y tế tư nhân) hay Fonasa (bảo hiểm y tế công). Alex vốn đã viết được CV và thư xin việc phù hợp với từng công việc cho bạn, nhưng biểu mẫu đó thì bạn vẫn phải tự điền.

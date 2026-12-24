@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-chile
 translatedFrom:
   language: en
-  hash: 288acdfb6007bf14
-draft: true
+  hash: 9a14d61e6569fd16
+draft: false
 ---
 
 استمارات الشغل في تشيلي غالبًا بتبدأ برقم بطاقتك RUT، وبعدين البلدية (comuna) والمنطقة (región)، وبتخلص بصندوق المعاش بتاعك (AFP) وهل تأمينك الصحي في Isapre ولا Fonasa. من زمان وAlex يقدر يكتبلك السي ڤي وجواب التقديم على مقاس الشغلانة، بس إنك تملا الاستمارة دي كان لسه عليك إنت.

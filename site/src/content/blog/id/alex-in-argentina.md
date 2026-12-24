@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-argentina
 translatedFrom:
   language: en
-  hash: d31aa065954fcd38
-draft: true
+  hash: 23dd43cfa6acf79b
+draft: false
 ---
 
 Formulir lamaran di Argentina menanyakan banyak hal sebelum sampai ke pekerjaan Anda: DNI (nomor identitas), CUIL (nomor pekerja dan pajak), alamat yang dipecah menjadi lantai dan apartemen, status perkawinan (estado civil), kadang juga obra social (asuransi kesehatan pekerja). Alex sudah bisa menulis CV dan surat lamaran yang disesuaikan dengan lowongan, tetapi formulirnya masih harus Anda isi sendiri.

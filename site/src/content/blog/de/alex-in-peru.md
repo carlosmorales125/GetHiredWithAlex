@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-peru
 translatedFrom:
   language: en
-  hash: 1cee84755a1564ba
-draft: true
+  hash: 20b742eb17b268e8
+draft: false
 ---
 
 Ihren Lebenslauf und Ihr Anschreiben auf Spanisch konnte Alex schon schreiben, das peruanische Bewerbungsformular blieb aber Ihre Sache. Diese Formulare fragen nach Ihrem DNI, nach einer Adresse auf drei Ebenen (Distrito, Provincia und Departamento), nach Ihrem Rentensystem und oft nach Ihrem letzten Gehalt neben Ihrer Gehaltsvorstellung.

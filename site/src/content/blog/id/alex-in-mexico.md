@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-mexico
 translatedFrom:
   language: en
-  hash: 801f94a513d1f152
-draft: true
+  hash: f034ff11e68261a3
+draft: false
 ---
 
 Siapa pun yang pernah mengisi [solicitud de empleo](https://novoresume.com/es/recursos/solicitud-de-empleo) (formulir lamaran kerja) Meksiko tahu betapa banyak yang ditanyakan: alamat dengan colonia (lingkungan), lalu CURP (nomor induk kependudukan), RFC (nomor pajak) dengan homoclave (kode akhirnya), nomor jaminan sosial, usia, status perkawinan (estado civil), dan berapa orang yang menjadi tanggungan Anda. Formulir online sering menanyakan hal yang sama.

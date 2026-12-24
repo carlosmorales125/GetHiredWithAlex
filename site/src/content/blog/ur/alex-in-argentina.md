@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-argentina
 translatedFrom:
   language: en
-  hash: d31aa065954fcd38
-draft: true
+  hash: 23dd43cfa6acf79b
+draft: false
 ---
 
 ارجنٹینا میں درخواست کا فارم آپ کے کام تک پہنچنے سے پہلے بہت کچھ پوچھتا ہے: آپ کا شناختی نمبر DNI، آپ کا CUIL، منزل اور اپارٹمنٹ میں بٹا ہوا پتہ، ازدواجی حیثیت (estado civil)، اور کبھی کبھی آپ کی صحت کی انشورنس (obra social)۔ نوکری کے مطابق آپ کی سی وی اور کور لیٹر Alex پہلے بھی لکھ سکتی تھی، لیکن وہ فارم بھرنا آپ ہی کے ذمے تھا۔

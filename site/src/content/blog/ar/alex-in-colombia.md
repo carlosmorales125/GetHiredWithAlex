@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-colombia
 translatedFrom:
   language: en
-  hash: c7ab9f734f9bc738
-draft: true
+  hash: 80de5d2eff707022
+draft: false
 ---
 
 كان بوسع Alex من قبل أن يكتب سيرتك الذاتية (hoja de vida) وخطاب التقديم بالإسبانية، أما ملء استمارة تقديم كولومبية فكان مهمتك أنت. وتسأل هذه الاستمارات عن أكثر مما تسأل عنه استمارة أمريكية: نوع وثيقة الهوية ورقمها (tipo وnúmero de documento)، والحي (barrio) والبلدية (municipio) والإقليم (departamento)، وكثيرًا ما تسأل عن جهة تأمينك الصحي (EPS)، وصندوق تقاعدك، وفصيلة دمك (RH)، والشريحة السكنية (estrato).

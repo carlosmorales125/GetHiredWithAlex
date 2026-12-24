@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-colombia
 translatedFrom:
   language: en
-  hash: c7ab9f734f9bc738
-draft: true
+  hash: 80de5d2eff707022
+draft: false
 ---
 
 Резюме (hoja de vida) и сопроводительное письмо на испанском с Alex можно было подготовить и раньше, а вот колумбийскую анкету приходилось заполнять вам. Такие анкеты спрашивают больше, чем американские: тип и номер документа (tipo и número de documento), район (barrio), муниципалитет (municipio) и департамент (departamento), а часто ещё и EPS (медицинскую страховую организацию), пенсионный фонд, RH (группу крови) и estrato (социально-экономическую категорию жилья).

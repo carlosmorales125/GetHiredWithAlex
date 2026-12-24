@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-spain
 translatedFrom:
   language: en
-  hash: 4e8a751baa89c04a
-draft: true
+  hash: 8fa5efdeb12557f9
+draft: false
 ---
 
 En España, un formulario de empleo rara vez se queda en el nombre y el correo. Puede separar tu dirección en calle, número y piso, y pedirte después el DNI o el NIE, el número de la Seguridad Social, la fecha de nacimiento, la nacionalidad y el estado civil. Escribir la primera parte una y otra vez es aburrido. La segunda es personal, y una herramienta no debería responderla por ti.

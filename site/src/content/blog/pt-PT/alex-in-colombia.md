@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-colombia
 translatedFrom:
   language: en
-  hash: c7ab9f734f9bc738
-draft: true
+  hash: 80de5d2eff707022
+draft: false
 ---
 
 Alex já escrevia a sua hoja de vida (o currículo) e a sua carta de apresentação em espanhol, mas o formulário de candidatura colombiano continuava por sua conta. Estes formulários pedem mais do que um formulário norte-americano: o tipo e o número de documento, o barrio, o municipio e o departamento e, muitas vezes, a EPS, o fundo de pensões, o RH e o estrato.

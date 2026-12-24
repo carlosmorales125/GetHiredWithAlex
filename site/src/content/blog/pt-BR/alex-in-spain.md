@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-spain
 translatedFrom:
   language: en
-  hash: 4e8a751baa89c04a
-draft: true
+  hash: 8fa5efdeb12557f9
+draft: false
 ---
 
 Na Espanha, um formulário de emprego raramente fica só no nome e no e-mail. Ele pode dividir o endereço em rua, número e andar e depois pedir o DNI ou o NIE, o número da Seguridade Social, a data de nascimento, a nacionalidade e o estado civil. Digitar a primeira parte toda vez é chato. A segunda é pessoal, e uma ferramenta não deveria responder a ela por você.

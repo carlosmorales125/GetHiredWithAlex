@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-peru
 translatedFrom:
   language: en
-  hash: 1cee84755a1564ba
-draft: true
+  hash: 20b742eb17b268e8
+draft: false
 ---
 
 Alex já escrevia o seu currículo e a sua carta de apresentação em espanhol, mas o formulário de candidatura peruano continuava por sua conta. Estes formulários pedem o DNI, uma morada em três níveis (distrito, provincia e departamento), o sistema de pensões e, muitas vezes, a última remuneração ao lado da pretendida.

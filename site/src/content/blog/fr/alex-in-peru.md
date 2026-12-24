@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-peru
 translatedFrom:
   language: en
-  hash: 1cee84755a1564ba
-draft: true
+  hash: 20b742eb17b268e8
+draft: false
 ---
 
 Alex savait déjà rédiger votre CV et votre lettre de motivation en espagnol, mais le formulaire de candidature péruvien restait à votre charge. Ces formulaires demandent votre DNI, une adresse à trois niveaux (distrito, provincia et departamento), votre régime de retraite et souvent votre dernière rémunération à côté de celle que vous souhaitez.

@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-colombia
 translatedFrom:
   language: en
-  hash: c7ab9f734f9bc738
-draft: true
+  hash: 80de5d2eff707022
+draft: false
 ---
 
 Ihre Hoja de vida (den Lebenslauf) und Ihr Anschreiben auf Spanisch konnte Alex schon schreiben, das kolumbianische Bewerbungsformular blieb aber Ihre Sache. Diese Formulare fragen mehr ab als ein US-Formular: Tipo und Número de documento, Barrio, Municipio und Departamento und oft auch Ihre EPS, Ihren Rentenfonds, Ihren RH und Ihren Estrato.

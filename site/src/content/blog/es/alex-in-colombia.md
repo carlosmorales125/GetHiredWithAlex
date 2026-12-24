@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-colombia
 translatedFrom:
   language: en
-  hash: c7ab9f734f9bc738
-draft: true
+  hash: 80de5d2eff707022
+draft: false
 ---
 
 Alex ya podía redactar tu hoja de vida y tu carta de presentación en español, pero rellenar un formulario de solicitud colombiano seguía siendo cosa tuya. Esos formularios piden más que uno de EE. UU.: el tipo y número de documento, el barrio, el municipio y el departamento, y a menudo la EPS, el fondo de pensiones, el RH y el estrato.

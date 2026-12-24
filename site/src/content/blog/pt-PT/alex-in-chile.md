@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-chile
 translatedFrom:
   language: en
-  hash: 288acdfb6007bf14
-draft: true
+  hash: 9a14d61e6569fd16
+draft: false
 ---
 
 No Chile, os formulários de emprego costumam começar pelo RUT, passar à comuna e à región, e terminar com a AFP e com a pergunta se está em Isapre ou Fonasa. Alex já escrevia o currículo e a carta de apresentação adaptados à vaga, mas esse formulário continuava por sua conta.

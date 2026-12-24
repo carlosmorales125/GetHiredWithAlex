@@ -6,7 +6,7 @@ author: 'Quanhex'
 tags: ['privacy', 'resumes']
 translationKey: 'alex-in-colombia'
 translatedFrom: null
-draft: true
+draft: false
 ---
 
 Alex could already write your hoja de vida and cover letter in Spanish, but filling in a Colombian application form was still up to you. Those forms ask for more than a US form does: your tipo and número de documento, your barrio, municipio and departamento, and often your EPS, your pension fund, your RH and your estrato.

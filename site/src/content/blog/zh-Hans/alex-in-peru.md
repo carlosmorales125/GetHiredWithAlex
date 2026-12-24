@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-peru
 translatedFrom:
   language: en
-  hash: 1cee84755a1564ba
-draft: true
+  hash: 20b742eb17b268e8
+draft: false
 ---
 
 Alex 早就能用西班牙语为你写 currículum（简历）和求职信，但秘鲁的申请表以前还得你自己填。这些表格会问你的 DNI（身份证号码）、分成三级的地址（distrito、provincia 和 departamento，即区、省和大区）、你的养老金制度，而且常常在期望薪资旁边还问你上一份薪资。

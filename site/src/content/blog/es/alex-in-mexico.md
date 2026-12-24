@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-mexico
 translatedFrom:
   language: en
-  hash: 801f94a513d1f152
-draft: true
+  hash: f034ff11e68261a3
+draft: false
 ---
 
 Quien haya llenado una [solicitud de empleo](https://novoresume.com/es/recursos/solicitud-de-empleo) mexicana sabe cuánto pide: tu dirección con la colonia, y luego tu CURP, tu RFC con homoclave, tu número de Seguridad Social, tu edad, tu estado civil y cuántas personas dependen de ti. Los formularios en línea suelen pedir lo mismo.

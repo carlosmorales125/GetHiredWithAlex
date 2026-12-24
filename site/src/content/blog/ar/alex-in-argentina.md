@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-argentina
 translatedFrom:
   language: en
-  hash: d31aa065954fcd38
-draft: true
+  hash: 23dd43cfa6acf79b
+draft: false
 ---
 
 تسأل استمارة التقديم في الأرجنتين عن الكثير قبل أن تصل إلى خبرتك: رقم هويتك DNI، ورقم CUIL، وعنوانك مقسّمًا إلى طابق وشقة، وحالتك الاجتماعية (estado civil)، وأحيانًا تأمينك الصحي (obra social). كان بوسع Alex من قبل أن يكتب سيرتك الذاتية وخطاب التقديم المخصصين للوظيفة، أما ملء تلك الاستمارة فكان مهمتك أنت.

@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-argentina
 translatedFrom:
   language: en
-  hash: d31aa065954fcd38
-draft: true
+  hash: 23dd43cfa6acf79b
+draft: false
 ---
 
 Ein Bewerbungsformular in Argentinien fragt viel ab, bevor es um Ihre Arbeit geht: Ihren DNI, Ihren CUIL, Ihre Adresse mit Stockwerk und Wohnung getrennt, Ihren Familienstand (estado civil), manchmal Ihre Obra social. Einen angepassten Lebenslauf und ein Anschreiben konnte Alex schon schreiben, das Formular blieb aber Ihre Sache.

@@ -6,7 +6,7 @@ author: 'Quanhex'
 tags: ['privacy', 'resumes']
 translationKey: 'alex-in-peru'
 translatedFrom: null
-draft: true
+draft: false
 ---
 
 Alex could already write your currículum and cover letter in Spanish, but filling in a Peruvian application form was still up to you. Those forms ask for your DNI, for an address in three levels (distrito, provincia and departamento), for your pension system, and often for your last pay beside the pay you want.

@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-chile
 translatedFrom:
   language: en
-  hash: 288acdfb6007bf14
-draft: true
+  hash: 9a14d61e6569fd16
+draft: false
 ---
 
 智利的求职表格往往先问 RUT（身份和税务号码），接着问 comuna（市镇）和大区（región），最后问你的 AFP（养老基金），以及你参加的是 Isapre（私营医疗保险）还是 Fonasa（公共医疗保险）。Alex 早就能为你写针对职位调整的简历和求职信，但申请表以前还得你自己填。

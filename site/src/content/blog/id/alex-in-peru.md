@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-peru
 translatedFrom:
   language: en
-  hash: 1cee84755a1564ba
-draft: true
+  hash: 20b742eb17b268e8
+draft: false
 ---
 
 Alex sudah bisa menulis currículum (CV) dan surat lamaran Anda dalam bahasa Spanyol, tetapi formulir lamaran Peru masih harus Anda isi sendiri. Formulir itu menanyakan DNI (nomor identitas), alamat dalam tiga tingkat (distrito, provincia, dan departamento, yaitu distrik, provinsi, dan wilayah), sistem pensiun Anda, dan sering juga gaji terakhir Anda di samping gaji yang Anda harapkan.

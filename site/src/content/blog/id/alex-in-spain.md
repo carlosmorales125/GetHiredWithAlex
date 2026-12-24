@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-spain
 translatedFrom:
   language: en
-  hash: 4e8a751baa89c04a
-draft: true
+  hash: 8fa5efdeb12557f9
+draft: false
 ---
 
 Formulir lamaran di Spanyol jarang berhenti di nama dan email. Formulir itu bisa memecah alamat Anda menjadi jalan, nomor, dan lantai, lalu menanyakan DNI atau NIE (nomor identitas warga negara atau orang asing), nomor jaminan sosial, tanggal lahir, kewarganegaraan, dan status perkawinan (estado civil). Mengetik bagian pertama berulang-ulang itu membosankan. Bagian kedua bersifat pribadi, dan sebuah alat tidak semestinya menjawabnya untuk Anda.

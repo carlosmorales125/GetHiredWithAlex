@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-colombia
 translatedFrom:
   language: en
-  hash: c7ab9f734f9bc738
-draft: true
+  hash: 80de5d2eff707022
+draft: false
 ---
 
 ہسپانوی میں آپ کی سی وی (hoja de vida) اور کور لیٹر Alex پہلے بھی لکھ سکتی تھی، لیکن کولمبیا کا درخواست فارم بھرنا آپ ہی کے ذمے تھا۔ یہ فارم امریکی فارم سے زیادہ کچھ پوچھتے ہیں: شناختی دستاویز کی قسم اور نمبر (tipo اور número de documento)، محلہ (barrio)، بلدیہ (municipio) اور علاقہ (departamento)، اور اکثر صحت کی انشورنس کا ادارہ (EPS)، پنشن فنڈ، خون کا گروپ (RH) اور رہائش کا سماجی و معاشی درجہ (estrato)۔

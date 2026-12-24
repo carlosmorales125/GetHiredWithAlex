@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-mexico
 translatedFrom:
   language: en
-  hash: 801f94a513d1f152
-draft: true
+  hash: f034ff11e68261a3
+draft: false
 ---
 
 كل من ملأ [استمارة طلب عمل مكسيكية (solicitud de empleo)](https://novoresume.com/es/recursos/solicitud-de-empleo) يعرف كم تسأل: عنوانك مع الحي (colonia)، ثم رقم CURP، ورقمك الضريبي RFC مع رموزه الأخيرة (homoclave)، ورقم الضمان الاجتماعي، وعمرك، وحالتك الاجتماعية، وعدد من تعيلهم. وكثيرًا ما تسأل الاستمارات الإلكترونية عن الأمور نفسها.

@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-mexico
 translatedFrom:
   language: en
-  hash: 801f94a513d1f152
-draft: true
+  hash: f034ff11e68261a3
+draft: false
 ---
 
 Quem já preencheu uma [solicitud de empleo](https://novoresume.com/es/recursos/solicitud-de-empleo) mexicana, a ficha de candidatura, sabe quanta coisa ela pede: o endereço com a colonia, depois a CURP, o RFC com homoclave, o número da seguridade social, a idade, o estado civil e quantas pessoas dependem de você. Os formulários on-line costumam pedir o mesmo.

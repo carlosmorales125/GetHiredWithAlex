@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-argentina
 translatedFrom:
   language: en
-  hash: d31aa065954fcd38
-draft: true
+  hash: 23dd43cfa6acf79b
+draft: false
 ---
 
 Na Argentina, um formulário de candidatura pede muita coisa antes de chegar ao seu trabalho: o DNI, o CUIL, a morada separada em andar e apartamento, o estado civil e, por vezes, a obra social. Alex já escrevia o currículo e a carta de apresentação adaptados à vaga, mas esse formulário continuava por sua conta.

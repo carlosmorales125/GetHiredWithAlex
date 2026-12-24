@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-argentina
 translatedFrom:
   language: en
-  hash: d31aa065954fcd38
-draft: true
+  hash: 23dd43cfa6acf79b
+draft: false
 ---
 
 Biểu mẫu ứng tuyển ở Argentina hỏi rất nhiều trước khi đến phần công việc của bạn: DNI (số căn cước), CUIL (mã số lao động và thuế), địa chỉ tách riêng tầng và căn hộ, tình trạng hôn nhân (estado civil), đôi khi cả obra social (bảo hiểm y tế của người lao động). Alex vốn đã viết được CV và thư xin việc phù hợp với từng công việc cho bạn, nhưng biểu mẫu đó thì bạn vẫn phải tự điền.

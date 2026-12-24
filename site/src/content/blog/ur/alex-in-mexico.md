@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-mexico
 translatedFrom:
   language: en
-  hash: 801f94a513d1f152
-draft: true
+  hash: f034ff11e68261a3
+draft: false
 ---
 
 جس نے بھی میکسیکو کا [نوکری کی درخواست کا فارم (solicitud de empleo)](https://novoresume.com/es/recursos/solicitud-de-empleo) بھرا ہے، جانتا ہے کہ اس میں کتنا کچھ پوچھا جاتا ہے: محلے (colonia) سمیت آپ کا پتہ، پھر آپ کا CURP، ٹیکس نمبر RFC اپنے آخری کوڈ (homoclave) کے ساتھ، سوشل سکیورٹی نمبر، عمر، ازدواجی حیثیت، اور یہ کہ کتنے لوگ آپ کے زیرِ کفالت ہیں۔ آن لائن فارم بھی اکثر یہی پوچھتے ہیں۔

@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-mexico
 translatedFrom:
   language: en
-  hash: 801f94a513d1f152
-draft: true
+  hash: f034ff11e68261a3
+draft: false
 ---
 
 যিনি কখনো মেক্সিকোর [solicitud de empleo (চাকরির আবেদন ফর্ম)](https://novoresume.com/es/recursos/solicitud-de-empleo) পূরণ করেছেন, তিনি জানেন এতে কত কিছু চাওয়া হয়: colonia (এলাকা) সহ আপনার ঠিকানা, তারপর CURP (জনসংখ্যা নিবন্ধনের নম্বর), homoclave সহ RFC (কর নম্বর), সামাজিক নিরাপত্তা নম্বর, বয়স, বৈবাহিক অবস্থা (estado civil) আর কতজন আপনার ওপর নির্ভরশীল। অনলাইন ফর্মেও প্রায়ই একই জিনিস চাওয়া হয়।

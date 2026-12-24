@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-spain
 translatedFrom:
   language: en
-  hash: 4e8a751baa89c04a
-draft: true
+  hash: 8fa5efdeb12557f9
+draft: false
 ---
 
 Ein Bewerbungsformular in Spanien belässt es selten bei Name und E-Mail. Es kann Ihre Adresse in Straße, Hausnummer und Stockwerk aufteilen und dann nach DNI oder NIE, Sozialversicherungsnummer, Geburtsdatum, Staatsangehörigkeit und Familienstand (estado civil) fragen. Den ersten Teil immer wieder einzutippen, ist langweilig. Der zweite ist persönlich, und den sollte kein Werkzeug für Sie beantworten.

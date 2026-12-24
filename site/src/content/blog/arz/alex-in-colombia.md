@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-colombia
 translatedFrom:
   language: en
-  hash: c7ab9f734f9bc738
-draft: true
+  hash: 80de5d2eff707022
+draft: false
 ---
 
 من زمان وAlex يقدر يكتبلك السي ڤي (hoja de vida) وجواب التقديم بالإسباني، بس إنك تملا استمارة تقديم كولومبي ده كان لسه عليك إنت. والاستمارات دي بتسأل عن أكتر من اللي بتسأل عنه استمارة أمريكاني: نوع ورقم وثيقة الهوية (tipo وnúmero de documento)، والحي (barrio) والبلدية (municipio) والإقليم (departamento)، وكتير كمان جهة تأمينك الصحي (EPS)، وصندوق المعاش، وفصيلة دمك (RH)، وشريحة السكن (estrato).

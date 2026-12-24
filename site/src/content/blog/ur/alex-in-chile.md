@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-chile
 translatedFrom:
   language: en
-  hash: 288acdfb6007bf14
-draft: true
+  hash: 9a14d61e6569fd16
+draft: false
 ---
 
 چلی میں نوکری کے فارم عموماً آپ کے شناختی نمبر RUT سے شروع ہوتے ہیں، پھر بلدیہ (comuna) اور ریجن (región) پر آتے ہیں، اور آپ کے پنشن فنڈ (AFP) اور اس سوال پر ختم ہوتے ہیں کہ آپ کی صحت کی انشورنس Isapre میں ہے یا Fonasa میں۔ نوکری کے مطابق آپ کی سی وی اور کور لیٹر Alex پہلے بھی لکھ سکتی تھی، لیکن وہ فارم بھرنا آپ ہی کے ذمے تھا۔

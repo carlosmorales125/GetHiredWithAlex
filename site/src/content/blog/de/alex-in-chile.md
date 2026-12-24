@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-chile
 translatedFrom:
   language: en
-  hash: 288acdfb6007bf14
-draft: true
+  hash: 9a14d61e6569fd16
+draft: false
 ---
 
 Bewerbungsformulare in Chile beginnen meist mit Ihrem RUT, fragen dann nach Comuna und Región und enden mit Ihrer AFP und der Frage, ob Sie bei Isapre oder Fonasa sind. Einen angepassten Lebenslauf und ein Anschreiben konnte Alex schon schreiben, das Formular blieb aber Ihre Sache.

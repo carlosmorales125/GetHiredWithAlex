@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-colombia
 translatedFrom:
   language: en
-  hash: c7ab9f734f9bc738
-draft: true
+  hash: 80de5d2eff707022
+draft: false
 ---
 
 Alex vốn đã viết được hoja de vida (CV) và thư xin việc bằng tiếng Tây Ban Nha cho bạn, nhưng biểu mẫu ứng tuyển của Colombia thì bạn vẫn phải tự điền. Những biểu mẫu đó hỏi nhiều hơn biểu mẫu của Mỹ: loại và số giấy tờ (tipo và número de documento), khu phố (barrio), đô thị (municipio) và tỉnh (departamento), và thường cả EPS (tổ chức bảo hiểm y tế), quỹ hưu trí, RH (nhóm máu) và estrato (hạng kinh tế xã hội của nơi ở).

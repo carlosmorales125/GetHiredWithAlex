@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-mexico
 translatedFrom:
   language: en
-  hash: 801f94a513d1f152
-draft: true
+  hash: f034ff11e68261a3
+draft: false
 ---
 
 أي حد ملا [استمارة طلب شغل مكسيكي (solicitud de empleo)](https://novoresume.com/es/recursos/solicitud-de-empleo) عارف هي بتسأل قد إيه: عنوانك بالحي (colonia)، وبعدين رقم CURP، ورقمك الضريبي RFC بالرموز اللي في آخره (homoclave)، ورقم التأمينات الاجتماعية، وسنك، وحالتك الاجتماعية، وكام واحد بتصرف عليهم. والاستمارات اللي على الإنترنت كتير بتسأل نفس الحاجات.

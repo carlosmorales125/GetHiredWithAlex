@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-colombia
 translatedFrom:
   language: en
-  hash: c7ab9f734f9bc738
-draft: true
+  hash: 80de5d2eff707022
+draft: false
 ---
 
 Alex पहले भी स्पैनिश में आपका रिज़्यूमे (hoja de vida) और कवर लेटर लिख सकता था, लेकिन कोलंबिया का आवेदन फ़ॉर्म भरना आपके ही ज़िम्मे था। ये फ़ॉर्म अमेरिकी फ़ॉर्म से ज़्यादा पूछते हैं: पहचान दस्तावेज़ का प्रकार और नंबर (tipo, número de documento), barrio (मोहल्ला), municipio (नगरपालिका) और departamento (राज्य जैसा इलाक़ा), और अक्सर EPS (स्वास्थ्य बीमा संस्था), पेंशन फ़ंड, RH (ब्लड ग्रुप) और estrato (घर का सामाजिक-आर्थिक स्तर)।

@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-mexico
 translatedFrom:
   language: en
-  hash: 801f94a513d1f152
-draft: true
+  hash: f034ff11e68261a3
+draft: false
 ---
 
 Все, кто хоть раз заполнял мексиканскую [solicitud de empleo](https://novoresume.com/es/recursos/solicitud-de-empleo) (анкету соискателя), знают, как много в ней спрашивают: адрес с colonia (районом), потом CURP (личный код), RFC (налоговый номер) с homoclave (его последними знаками), номер социального страхования, возраст, семейное положение (estado civil) и сколько человек от вас зависят. Анкеты в интернете часто спрашивают то же самое.

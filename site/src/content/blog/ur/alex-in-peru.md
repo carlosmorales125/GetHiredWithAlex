@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-peru
 translatedFrom:
   language: en
-  hash: 1cee84755a1564ba
-draft: true
+  hash: 20b742eb17b268e8
+draft: false
 ---
 
 ہسپانوی میں آپ کی سی وی (currículum) اور کور لیٹر Alex پہلے بھی لکھ سکتی تھی، لیکن پیرو کا درخواست فارم بھرنا آپ ہی کے ذمے تھا۔ یہ فارم آپ کا شناختی نمبر DNI، تین درجوں والا پتہ یعنی ضلع (distrito)، صوبہ (provincia) اور علاقہ (departamento)، آپ کا پنشن کا نظام، اور اکثر مطلوبہ تنخواہ کے ساتھ آپ کی آخری تنخواہ بھی مانگتے ہیں۔

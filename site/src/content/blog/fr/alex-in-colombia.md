@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-colombia
 translatedFrom:
   language: en
-  hash: c7ab9f734f9bc738
-draft: true
+  hash: 80de5d2eff707022
+draft: false
 ---
 
 Alex savait déjà rédiger votre hoja de vida (le CV) et votre lettre de motivation en espagnol, mais le formulaire de candidature colombien restait à votre charge. Ces formulaires demandent plus qu’un formulaire américain : votre tipo et votre número de documento, votre barrio, votre municipio et votre departamento, et souvent votre EPS, votre fonds de pension, votre RH et votre estrato.

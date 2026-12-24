@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-mexico
 translatedFrom:
   language: en
-  hash: 801f94a513d1f152
-draft: true
+  hash: f034ff11e68261a3
+draft: false
 ---
 
 Si vous avez déjà rempli une [solicitud de empleo](https://novoresume.com/es/recursos/solicitud-de-empleo) mexicaine, le formulaire de candidature, vous savez tout ce qu’elle demande : votre adresse avec sa colonia, puis votre CURP, votre RFC avec homoclave, votre numéro de sécurité sociale, votre âge, votre situation familiale (estado civil) et le nombre de personnes à votre charge. Les formulaires en ligne demandent souvent la même chose.

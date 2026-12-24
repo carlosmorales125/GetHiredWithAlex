@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-spain
 translatedFrom:
   language: en
-  hash: 4e8a751baa89c04a
-draft: true
+  hash: 8fa5efdeb12557f9
+draft: false
 ---
 
 スペインの応募フォームが、名前とメールアドレスだけで終わることはめったにありません。住所を通り、番地、階に分けて尋ね、さらに DNI または NIE（国民または外国人の身分証番号）、社会保障番号、生年月日、国籍、婚姻状況（estado civil）を尋ねることがあります。前半を何度も入力するのは退屈です。後半は個人的なことであり、ツールが代わりに答えるべきではありません。

@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-colombia
 translatedFrom:
   language: en
-  hash: c7ab9f734f9bc738
-draft: true
+  hash: 80de5d2eff707022
+draft: false
 ---
 
 स्पॅनिशमध्ये रेझ्युमे (hoja de vida) आणि कव्हर लेटर Alex च्या मदतीने आधीही तयार होत होते, पण कोलंबियामधील अर्जाचा फॉर्म भरण्याचे काम तुमच्यावरच होते. हे फॉर्म अमेरिकन फॉर्मपेक्षा जास्त विचारतात: ओळखपत्राचा प्रकार आणि क्रमांक (tipo, número de documento), barrio (मोहल्ला), municipio (नगरपालिका) आणि departamento (राज्यासारखा प्रदेश), आणि बऱ्याचदा EPS (आरोग्य विमा संस्था), पेन्शन फंड, RH (रक्तगट) आणि estrato (घराचा सामाजिक-आर्थिक स्तर).

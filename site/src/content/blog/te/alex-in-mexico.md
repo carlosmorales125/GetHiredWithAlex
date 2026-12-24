@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-mexico
 translatedFrom:
   language: en
-  hash: 801f94a513d1f152
-draft: true
+  hash: f034ff11e68261a3
+draft: false
 ---
 
 మెక్సికోలోని [solicitud de empleo (ఉద్యోగ దరఖాస్తు ఫారమ్)](https://novoresume.com/es/recursos/solicitud-de-empleo) నింపిన ఎవరికైనా అది ఎంత అడుగుతుందో తెలుసు: colonia (కాలనీ) తో సహా మీ చిరునామా, తర్వాత CURP (జనాభా నమోదు నంబర్), homoclave తో RFC (పన్ను నంబర్), సామాజిక భద్రతా నంబర్, వయస్సు, వైవాహిక స్థితి (estado civil), మీపై ఎంతమంది ఆధారపడి ఉన్నారు. ఆన్‌లైన్ ఫారమ్‌లు కూడా తరచుగా ఇవే అడుగుతాయి.

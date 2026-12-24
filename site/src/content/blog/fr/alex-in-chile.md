@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-chile
 translatedFrom:
   language: en
-  hash: 288acdfb6007bf14
-draft: true
+  hash: 9a14d61e6569fd16
+draft: false
 ---
 
 Au Chili, les formulaires de candidature commencent souvent par votre RUT, passent à votre comuna et à votre región, et se terminent par votre AFP et par la question de savoir si vous êtes à l’Isapre ou au Fonasa. Alex savait déjà rédiger votre CV et votre lettre de motivation adaptés, mais ce formulaire restait à votre charge.

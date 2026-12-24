@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-peru
 translatedFrom:
   language: en
-  hash: 1cee84755a1564ba
-draft: true
+  hash: 20b742eb17b268e8
+draft: false
 ---
 
 Alex ya podía redactar tu currículum y tu carta de presentación en español, pero rellenar un formulario de solicitud peruano seguía siendo cosa tuya. Esos formularios piden el DNI, una dirección en tres niveles (distrito, provincia y departamento), el sistema de pensiones y, a menudo, tu último sueldo junto al que pretendes.

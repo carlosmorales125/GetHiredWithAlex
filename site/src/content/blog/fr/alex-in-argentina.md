@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-argentina
 translatedFrom:
   language: en
-  hash: d31aa065954fcd38
-draft: true
+  hash: 23dd43cfa6acf79b
+draft: false
 ---
 
 En Argentine, un formulaire de candidature demande beaucoup avant d’en venir à votre travail : votre DNI, votre CUIL, votre adresse découpée en étage et appartement, votre situation familiale (estado civil), parfois votre obra social. Alex savait déjà rédiger votre CV et votre lettre de motivation adaptés, mais ce formulaire restait à votre charge.

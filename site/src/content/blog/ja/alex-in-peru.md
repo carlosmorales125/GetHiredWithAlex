@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-peru
 translatedFrom:
   language: en
-  hash: 1cee84755a1564ba
-draft: true
+  hash: 20b742eb17b268e8
+draft: false
 ---
 
 これまでも Alex でスペイン語の currículum（履歴書）とカバーレターは作れましたが、ペルーの応募フォームの入力はご自分でするしかありませんでした。こうしたフォームは、DNI（身分証番号）、三つの段階に分かれた住所（distrito、provincia、departamento。それぞれ区、郡、県にあたります）、年金制度、そして多くの場合、希望給与と並べて直近の給与も尋ねます。

@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-argentina
 translatedFrom:
   language: en
-  hash: d31aa065954fcd38
-draft: true
+  hash: 23dd43cfa6acf79b
+draft: false
 ---
 
 在阿根廷，申请表在问到你的工作经历之前，要先问一大堆内容：DNI（身份证号码）、CUIL（劳动者识别号）、拆成楼层和公寓号的地址、婚姻状况（estado civil），有时还有 obra social（职工医疗保险）。Alex 早就能为你写针对职位调整的简历和求职信，但申请表以前还得你自己填。

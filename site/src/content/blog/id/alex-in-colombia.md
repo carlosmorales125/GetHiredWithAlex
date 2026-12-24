@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-colombia
 translatedFrom:
   language: en
-  hash: c7ab9f734f9bc738
-draft: true
+  hash: 80de5d2eff707022
+draft: false
 ---
 
 Alex sudah bisa menulis hoja de vida (CV) dan surat lamaran Anda dalam bahasa Spanyol, tetapi formulir lamaran Kolombia masih harus Anda isi sendiri. Formulir itu menanyakan lebih banyak daripada formulir AS: jenis dan nomor dokumen (tipo dan número de documento), barrio (lingkungan), municipio (kotamadya), dan departamento (provinsi), dan sering juga EPS (penyelenggara asuransi kesehatan), dana pensiun, RH (golongan darah), dan estrato (kelas sosial ekonomi tempat tinggal).

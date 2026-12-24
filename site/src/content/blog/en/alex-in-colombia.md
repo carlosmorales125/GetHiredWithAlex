@@ -52,7 +52,7 @@ That is why Your details shows a note when Colombia is your home country, with a
 
 ## What's next
 
-Alex also works for job applications in [Peru](/blog/alex-in-peru), in the same release, and more Spanish-speaking countries are on the way.
+Alex now also works for job applications in [Spain](/blog/alex-in-spain), [Mexico](/blog/alex-in-mexico), [Argentina](/blog/alex-in-argentina), [Chile](/blog/alex-in-chile) and [Peru](/blog/alex-in-peru), all in the same release, and already did in [Equatorial Guinea](/blog/alex-in-equatorial-guinea). More Spanish-speaking countries are on the way.
 
 ## In short
 

@@ -852,6 +852,15 @@ describe('the submit blocker on their forms', () => {
   });
 });
 
-// Waiting for the shared Spanish labels (es-shared; see needs-co-pe.md). Today "Nombres y
-// apellidos" gets the family name alone, and the pay labels are asked.
-describe.todo('labels that wait for es-shared: Nombres y apellidos, Aspiración salarial');
+describe('the shared Spanish labels', () => {
+  it('fill the whole name in the order asked, and ask for one of two family names', () => {
+    for (const on of [profileOf('CO'), profileOf('PE')]) {
+      const [whole, first, last] = ['Nombres y apellidos', 'Nombres', 'Apellidos'].map((label) =>
+        fill(label, on),
+      );
+      expect(whole).toBe(`${first} ${last}`);
+      for (const label of ['Primer apellido', 'Segundo apellido', 'Apellido materno'])
+        expect(fill(label, on), label).toBe('ask');
+    }
+  });
+});

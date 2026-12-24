@@ -67,7 +67,7 @@ That is why Your details shows a note when Chile is your home country, with a **
 
 ## What's next
 
-Chile is one of the first Spanish-speaking countries Alex works for, after [Equatorial Guinea](/blog/alex-in-equatorial-guinea). [Argentina](/blog/alex-in-argentina) has its own post, and more Spanish-speaking countries are on the way.
+Alex now also works for job applications in [Spain](/blog/alex-in-spain), [Mexico](/blog/alex-in-mexico), [Argentina](/blog/alex-in-argentina), [Colombia](/blog/alex-in-colombia) and [Peru](/blog/alex-in-peru), all in the same release, and already did in [Equatorial Guinea](/blog/alex-in-equatorial-guinea). More Spanish-speaking countries are on the way.
 
 ## In short
 

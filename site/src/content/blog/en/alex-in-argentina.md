@@ -62,7 +62,7 @@ That is why Your details shows a note when Argentina is your home country, with 
 
 ## What's next
 
-Argentina is one of the first Spanish-speaking countries Alex works for, after [Equatorial Guinea](/blog/alex-in-equatorial-guinea). [Chile](/blog/alex-in-chile) has its own post, and more Spanish-speaking countries are on the way.
+Alex now also works for job applications in [Spain](/blog/alex-in-spain), [Mexico](/blog/alex-in-mexico), [Chile](/blog/alex-in-chile), [Colombia](/blog/alex-in-colombia) and [Peru](/blog/alex-in-peru), all in the same release, and already did in [Equatorial Guinea](/blog/alex-in-equatorial-guinea). More Spanish-speaking countries are on the way.
 
 ## In short
 

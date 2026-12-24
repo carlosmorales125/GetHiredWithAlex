@@ -340,10 +340,18 @@ describe('the address', () => {
     expect(fill('Nombre(s)', mexico)).toBe('Diego');
     expect(fill('Sueldo actual', mexico)).toBe('ask');
   });
-  // Waiting for es-shared's labels (needs-es-mx.md).
-  it.todo('fills "Nombre y apellidos" with the whole name, not the family name');
-  it.todo('asks "Apellido materno" and "Segundo apellido", never the whole family name');
-  it.todo('fills "Número", "Número exterior" and "Piso" apart from the street');
+  it('fills "Nombre y apellidos" with the whole name, not the family name', () => {
+    expect(fill('Nombre y apellidos', spain)).toBe('Lucía Ortega Vidal');
+  });
+  it('asks "Apellido materno" and "Segundo apellido", never the whole family name', () => {
+    for (const label of ['Apellido paterno', 'Apellido materno', 'Segundo apellido'])
+      expect(fill(label, mexico), label).toBe('ask');
+  });
+  it('fills "Número exterior" and "Número interior" apart from the street', () => {
+    expect(fill('Número exterior', mexico)).toBe('30');
+    expect(fill('Número interior', mexico)).toBe('Int. 4');
+    expect(fill('Piso y puerta', spain)).toBe('4º C');
+  });
 });
 
 describe('the mock forms', () => {

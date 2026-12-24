@@ -61,7 +61,7 @@ If you live in Mexico and something looks wrong, please tell us. A one-line emai
 
 ## What's next
 
-Alex also works for job applications in [Spain](/blog/alex-in-spain) and in [Equatorial Guinea](/blog/alex-in-equatorial-guinea), where forms are mostly in Spanish too. More Spanish-speaking countries are on the way.
+Alex now also works for job applications in [Spain](/blog/alex-in-spain), [Argentina](/blog/alex-in-argentina), [Chile](/blog/alex-in-chile), [Colombia](/blog/alex-in-colombia) and [Peru](/blog/alex-in-peru), all in the same release, and already did in [Equatorial Guinea](/blog/alex-in-equatorial-guinea). More Spanish-speaking countries are on the way.
 
 ## In short
 

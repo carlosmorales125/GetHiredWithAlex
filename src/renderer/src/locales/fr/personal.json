@@ -184,6 +184,7 @@
         "district": "District",
         "suburb": "Banlieue",
         "village_township": "Village ou commune",
+        "commune": "Commune (comuna)",
         "locality": "Localité"
       },
       "city": "Ville",

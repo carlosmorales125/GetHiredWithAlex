@@ -184,6 +184,7 @@
         "district": "区",
         "suburb": "郊外",
         "village_township": "町・村",
+        "commune": "コムーナ(comuna)",
         "locality": "地域"
       },
       "city": "市区町村",

@@ -153,10 +153,11 @@ describe('Spanish contact details and addresses', () => {
     expect(read('Número', { page })).toBe('ask');
     expect(read('No', { type: 'checkbox' })).toBe('ask');
   });
-  it('lets a model place "Municipio" and "Comuna" on Spanish forms only', () => {
+  it('lets a model place "Municipio" on Spanish forms only, and "Comuna" never', () => {
     for (const label of ['Municipio', 'Comuna']) {
       expect(asksPortugueseDivision(label), label).toBe(true);
-      expect(mayPlace(label, 'es'), label).toBe(true);
+      // A model would take the city for the comuna ("Santiago" for someone in Providencia).
+      expect(mayPlace(label, 'es'), label).toBe(label === 'Municipio');
       expect(mayPlace(label, 'pt-PT'), label).toBe(false);
       expect(mayPlace(label, 'en'), label).toBe(false);
     }

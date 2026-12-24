@@ -593,6 +593,37 @@ const equatoguineanProfile = lusophoneProfile(
   'XAF',
   12000000,
 );
+const argentineProfile = lusophoneProfile(
+  { firstName: 'Lucía', lastName: 'Fernández' },
+  '+54 9 11 4321 5678',
+  {
+    street: 'Avenida San Martín',
+    number: '230',
+    unit: 'Piso 4, Depto. A',
+    city: 'Rosario',
+    region: 'Santa Fe',
+    postalCode: 'S2000ABC',
+    country: 'AR',
+  },
+  'ARS',
+  36000000,
+);
+const chileanProfile = lusophoneProfile(
+  { firstName: 'Camila', lastName: 'Rojas Soto' },
+  '+56 9 8765 4321',
+  {
+    street: 'Moneda',
+    number: '1152',
+    unit: 'Depto. 505',
+    area: 'Providencia',
+    city: 'Santiago',
+    region: 'Región Metropolitana',
+    postalCode: '7500000',
+    country: 'CL',
+  },
+  'CLP',
+  24000000,
+);
 const austrianJob = jobIn('Acme Austria', 'Wien');
 const swissJob = jobIn('Acme Switzerland', 'Genève');
 const liechtensteinJob = jobIn('Acme Liechtenstein', 'Vaduz');
@@ -885,6 +916,12 @@ const equatorialGuinea = {
   job: jobIn('Acme Guinea Ecuatorial', 'Malabo'),
   code: 'gq',
 };
+const argentina = {
+  profile: argentineProfile,
+  job: jobIn('Acme Argentina', 'Buenos Aires'),
+  code: 'ar',
+};
+const chile = { profile: chileanProfile, job: jobIn('Acme Chile', 'Santiago, Chile'), code: 'cl' };
 const russia = { profile: russianProfile, job: russianJob, code: 'ru' };
 const belarus = { profile: belarusianProfile, job: belarusianJob, code: 'by' };
 const kazakhstan = { profile: kazakhProfile, job: kazakhJob, code: 'kz' };
@@ -2485,6 +2522,91 @@ test.describe('Equatorial Guinea', () => {
       ).toBe('submit');
     }
     expect(site.state.submitted).toBe(false);
+  });
+});
+
+// Written, but not run yet.
+test.describe('Argentina', () => {
+  test('fills a Spanish form with the Departamento and Provincia, asks the Piso and the pay now, and leaves the DNI, CUIL and sensitive fields', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: argentina,
+      shows: ['Lucía', 'Fernández', 'Avenida San Martín 230', 'Rosario', 'S2000ABC', '36000000'],
+      yourself: [
+        'DNI',
+        'CUIL',
+        'Fecha de nacimiento',
+        'Nacionalidad',
+        'Estado civil',
+        'Obra social',
+      ],
+      form: {
+        nombre: 'Lucía',
+        apellido: 'Fernández',
+        email: 'lucia.fernandez@example.com',
+        calle: 'Avenida San Martín 230',
+        piso: '',
+        departamento: 'Piso 4, Depto. A',
+        localidad: 'Rosario',
+        provincia: 'Santa Fe',
+        cp: 'S2000ABC',
+        pretendida: '36000000',
+        actual: '',
+        dni: '',
+        cuil: '',
+        dob: '',
+        nacionalidad: '',
+        estadoCivil: '',
+        obraSocial: '',
+      },
+      note: GERMAN_NOTE('Argentina'),
+      rtlProbe: 'CUIL',
+    });
+    expect(site.state.forms.ar.celular?.replace(/\D/g, '')).toContain('1143215678');
+  });
+});
+
+test.describe('Chile', () => {
+  test('fills a Spanish form with the Comuna and Región from their lists, and leaves the RUT, AFP, Isapre and sensitive fields', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: chile,
+      shows: ['Camila', 'Rojas Soto', 'Moneda 1152', 'Providencia', 'Santiago', '24000000'],
+      yourself: [
+        'RUT',
+        'Fecha de nacimiento',
+        'Nacionalidad',
+        'Estado civil',
+        'AFP',
+        'Isapre o Fonasa',
+      ],
+      form: {
+        nombres: 'Camila',
+        apellidos: 'Rojas Soto',
+        email: 'camila.rojas@example.com',
+        direccion: 'Moneda 1152',
+        depto: 'Depto. 505',
+        comuna: 'Providencia',
+        ciudad: 'Santiago',
+        region: 'Región Metropolitana de Santiago',
+        renta: '24000000',
+        rut: '',
+        dob: '',
+        nacionalidad: '',
+        estadoCivil: '',
+        afp: '',
+        salud: '',
+      },
+      note: GERMAN_NOTE('Chile'),
+      rtlProbe: 'RUT',
+    });
+    expect(site.state.forms.cl.telefono?.replace(/\D/g, '')).toContain('987654321');
   });
 });
 

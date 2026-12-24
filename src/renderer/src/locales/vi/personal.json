@@ -184,6 +184,7 @@
         "district": "Quận",
         "suburb": "Vùng ngoại ô",
         "village_township": "Làng hoặc xã",
+        "commune": "Xã, phường (comuna)",
         "locality": "Địa phương"
       },
       "city": "Thành phố",

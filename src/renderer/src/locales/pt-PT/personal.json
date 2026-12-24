@@ -184,6 +184,7 @@
         "district": "Distrito",
         "suburb": "Subúrbio",
         "village_township": "Aldeia ou concelho",
+        "commune": "Comuna",
         "locality": "Localidade"
       },
       "city": "Localidade",

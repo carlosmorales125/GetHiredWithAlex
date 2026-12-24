@@ -4,6 +4,7 @@ import type { Fill } from '../harness/guards/fill';
 import { clickKind, isApplyName, sendsForm } from '../harness/guards/submit';
 import type { PageButton, PageField } from '../mcp/snapshot';
 import { normalizeQuestion } from '../services/answer-bank-service';
+import { countryKey } from './country-keys';
 import {
   asksOneSurname,
   foldedPattern,
@@ -247,7 +248,13 @@ export function planPage(input: {
     .filter(({ kind }) => kind === 'value')
     .map(({ label }) => label);
   const keys = new Set(
-    labels.map((label) => labelKey(label, labelLanguage(label, setup.language, jobCountry))),
+    labels.map((label) =>
+      countryKey(
+        labelKey(label, labelLanguage(label, setup.language, jobCountry)),
+        label,
+        jobCountry,
+      ),
+    ),
   );
   const profile = {
     items: setup.items as PersonalItem[],

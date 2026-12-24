@@ -184,6 +184,7 @@
         "district": "Округ",
         "suburb": "Пригород",
         "village_township": "Деревня или посёлок",
+        "commune": "Коммуна (comuna)",
         "locality": "Населённый пункт"
       },
       "city": "Город",

@@ -184,6 +184,7 @@
         "district": "District",
         "suburb": "Suburb",
         "village_township": "Village or township",
+        "commune": "Commune (comuna)",
         "locality": "Locality"
       },
       "city": "City",

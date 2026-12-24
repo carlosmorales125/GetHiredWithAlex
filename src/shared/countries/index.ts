@@ -2,12 +2,14 @@ import type { LanguageCode } from '../languages';
 import { countryPackSchema, type CountryCode, type CountryPack } from './schema';
 import { LANGUAGE_COUNTRIES } from './targets';
 import { AO_PACK } from './ao';
+import { AR_PACK } from './ar';
 import { AT_PACK } from './at';
 import { BD_PACK } from './bd';
 import { BE_PACK } from './be';
 import { BR_PACK } from './br';
 import { BY_PACK } from './by';
 import { CH_PACK } from './ch';
+import { CL_PACK } from './cl';
 import { CN_PACK } from './cn';
 import { CV_PACK } from './cv';
 import { DE_PACK } from './de';
@@ -36,12 +38,14 @@ export { LANGUAGE_COUNTRIES } from './targets';
 
 export const COUNTRY_PACKS: Readonly<Record<CountryCode, CountryPack>> = Object.freeze({
   AO: countryPackSchema.parse(AO_PACK),
+  AR: countryPackSchema.parse(AR_PACK),
   AT: countryPackSchema.parse(AT_PACK),
   BD: countryPackSchema.parse(BD_PACK),
   BE: countryPackSchema.parse(BE_PACK),
   BR: countryPackSchema.parse(BR_PACK),
   BY: countryPackSchema.parse(BY_PACK),
   CH: countryPackSchema.parse(CH_PACK),
+  CL: countryPackSchema.parse(CL_PACK),
   CN: countryPackSchema.parse(CN_PACK),
   CV: countryPackSchema.parse(CV_PACK),
   DE: countryPackSchema.parse(DE_PACK),

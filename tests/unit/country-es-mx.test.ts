@@ -613,10 +613,52 @@ describe('named ID numbers (security review)', () => {
       'Mi DNI español en vigor es el 54362315',
       'DNI de la persona interesada: 54362315',
       'Mi número del IMSS actual es 12345678901',
-      'DNI\n54362315',
       'DNI | 54362315',
     ])
       both(line);
+    // The name alone on its line is no secret, and stays.
+    expect(never('DNI\n54362315')).toBe(true);
+    expect(removeForbidden('Uno\nDNI\n54362315\nDos')).toBe('Uno\nDNI\nDos');
+  });
+  it('lets no phone, date or word hide a number (second review)', () => {
+    for (const line of [
+      '+34 612 345 678 54362315K',
+      '+34 612345678 - 12345678061234567890',
+      '+34 612 345 678 032180000118359719',
+      '+34 612 345 678 281234567840',
+      'NSS 12-34-56-2012-1',
+      'NSS 01/2012/34567',
+      'NSS del trabajador que aparece en el alta de la empresa desde hace años: 12345678901',
+      'NSS Núm. 12345678901',
+      'NSS No. 12345678901',
+      'NSS Nro. 12345678901',
+      'NSS. El número de la persona es 12345678901',
+      '281234567841 es el número que me dieron hace años como NUSS',
+      'NSS del nivel excelente 12345678901',
+      'Teléfono 612345678, NSS 12345678901',
+      'Teléfono 612345678, DNI 54362315',
+      'DNI teléfono 612345678 54362315',
+      'DNI $54362315',
+      'Hotel 54362315, DNI',
+    ])
+      both(line);
+  });
+  it('finds the number in the next lines, and in every row of a table', () => {
+    const lines = (text: string) => removeForbidden(text).split('\n');
+    expect(lines('Uno\nDNI\n\nde España\n54362315\nDos')).toEqual([
+      'Uno',
+      'DNI',
+      '',
+      'de España',
+      'Dos',
+    ]);
+    expect(
+      lines(
+        'Nombre | NSS\nAna | 12345678901\nLuis | 12345678902\nEva | 12345678903\nPepe | 12345678904\nJuan | 12345678905',
+      ),
+    ).toEqual(['Nombre | NSS']);
+    // A label of a dropped line still takes its value from the next one.
+    expect(lines('DNI 54362315 | Fecha de nacimiento:\n12 de mayo\nMadrid')).toEqual(['Madrid']);
   });
   it('keeps the phone beside a name, and ordinary lines', () => {
     for (const line of [
@@ -633,6 +675,72 @@ describe('named ID numbers (security review)', () => {
       expect(never(line), line).toBe(false);
       expect(removed(line), line).toBe(line.includes('Social:'));
     }
+  });
+  it('costs few lines of ordinary resumes', () => {
+    const resumes = [
+      `Lucía Ortega
+Móvil: 612 345 678 | lucia@example.com | Madrid
+DNI en vigor y permiso de conducir B
+912 345 678
+Contable sénior, Acme España, 03/2019 - 07/2023
+Reduje costes en 1.200.000 € al año
+Atendí a 250000 clientes en 12 ciudades
+Tramité 1500000 altas en la Seguridad Social
+Técnica del INE, 2015 - 2018
+Instituto Nacional de la Seguridad Social, 01/2012 - 12/2014
+Renové el DNI de 250000 ciudadanos
+Universidad de Sevilla, 2008-2012
+Certificado n.º 98765432
+Inglés (C1), francés (B2)`,
+      `Diego Ramos
+Cel. 55 1234 5678 | diego@example.com | Monterrey, NL
++52 81 1234 5678
+Coordinador de nómina, IMSS, 2016-2020
+Timbré 1200000 recibos con RFC y CURP
+Ahorré $1,200,000 MXN en 2021
+Implementé RFC 7231 y RFC 2616
+Certificado 98765432
+Licencia de manejo tipo B
+Cédula profesional 12345678
+ITESM, 2010-2014`,
+      `Maya Johnson
++1 404 555 0142 | maya@example.com | Atlanta, GA
+Software engineer, 03/2019 - 07/2023
+Implemented RFC 7231 for 2500000 users
+Grew revenue from $1,200,000 to $4,500,000 (275%)
+Served 10,000,000 orders a day in 2020-2022
++91 98765 43210
+Certificate no. 98765432
+B.Tech, NIT Trichy, 2012-2016
+Migrated 1200000 records
+Volunteer, 2017 to 2019`,
+      `João Silva
+(85) 98765-4322 | joao@example.com
+Rua Silva Paulet, 100, Fortaleza - CE, 60115-170
+Analista de RH, 03/2019 - 07/2023
+Emissão de NIF para 250000 clientes
+Reduzi custos em R$ 1.200.000 por ano
+Migração de 1200000 registros
+Segurança Social, 2010-2014
+Certificado n.º 98765432
+Inglês avançado, espanhol básico`,
+    ];
+    const lost = resumes.map((resume) => {
+      const kept = new Set(removeForbidden(resume).split('\n'));
+      return resume.split('\n').filter((line) => !kept.has(line));
+    });
+    expect(resumes.flatMap((resume) => resume.split('\n'))).toHaveLength(46);
+    // 7 of 46: an ordinary line lost now and then is accepted; more than these needs a look.
+    expect(lost).toEqual([
+      ['912 345 678', 'Renové el DNI de 250000 ciudadanos'],
+      [
+        'Timbré 1200000 recibos con RFC y CURP',
+        'Certificado 98765432',
+        'Cédula profesional 12345678',
+      ],
+      ['Implemented RFC 7231 for 2500000 users'],
+      ['Emissão de NIF para 250000 clientes'],
+    ]);
   });
   it('reads no NUSS in an Austrian phone with a slash', () => {
     for (let last = 0; last < 97; last++)

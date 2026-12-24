@@ -601,11 +601,64 @@ describe('ID numbers', () => {
     }
   });
 
+  it('fit only when written as those IDs are, so phones of other countries stay (ruling)', () => {
+    for (const text of [
+      'João\nFortaleza - CE\n(85) 98765-4322 | joao@example.com',
+      'João\nFortaleza - CE\n(85) 987654322 | linkedin.com/in/joao-12345678',
+      'João\nFortaleza - CE\njoao1234567@example.com',
+      'B.Tech, NIT Trichy\n+91 98765 43210',
+      'B.Tech, NIT Trichy\n+91 9876543210',
+      'B.Tech, NIT Trichy\n98765 43210',
+      'Analista de TI\n11 3456-7890',
+      'Contador, NIT y RUC\n+34 612 345 678',
+    ]) {
+      expect(removeForbidden(text), text).toBe(text);
+      expect(never(text), text).toBe(false);
+    }
+    for (const number of ['12 345 678', '12.345.678', '12,345,678', '12345678', '123456789-0'])
+      expect(removeForbidden(`Nombre, C.C.\n${number}`), number).toBe('Nombre, C.C.');
+  });
+
+  it('count under a column headed just Documento, Identificación or Cédula (ruling)', () => {
+    for (const name of ['Documento', 'Identificación', 'IDENTIFICACION', 'Cédula', 'Documento:'])
+      for (const joiner of [' | ', '\t']) {
+        const rows = Array.from(
+          { length: 6 },
+          (_, at) => `Ana${joiner}101234561${at}${joiner}Cali`,
+        );
+        const table = [['Nombre', name, 'Ciudad'].join(joiner), ...rows].join('\n');
+        expect(removeForbidden(table), table).not.toContain('10123456');
+        expect(never(table), table).toBe(true);
+      }
+    expect(removeForbidden('Documento técnico\n1200000 lecturas')).toContain('1200000');
+  });
+
+  it('leave a currency to the number after it, and keep other labels waiting (security review 5)', () => {
+    for (const line of [
+      'DNI vigente 45678912 S/. 2500',
+      'Cédula vigente 52.123.456 COP $ 2.000.000',
+      'DNI vigente, 2500 S/. 45678912',
+      'Cédula vigente, 2.000.000 COP $ 52.123.456',
+      'DNI 45\t678\t912',
+    ]) {
+      expect(never(line), line).toBe(true);
+      expect(removeForbidden(line), line).toBe('');
+    }
+    for (const text of [
+      'Fecha de nacimiento: | DNI | 45678912\n4 de mayo\nIngeniera',
+      'Fecha de nacimiento: | DNI: | 45678912\n4 de mayo\nIngeniera',
+      'Fecha de nacimiento: | 45678912 | DNI\n4 de mayo\nIngeniera',
+      'DNI:\n45678912\nIngeniera',
+    ])
+      expect(removeForbidden(text), text).toBe('Ingeniera');
+  });
+
   it('let off a phone, a date, years, money or a percentage beside a name, each by itself', () => {
     for (const line of [
       'DNI en trámite, celular 987654321',
       'DNI en trámite, +51 987 654 321',
       'Cédula en trámite, +57 300 123 4567',
+      'Cédula en trámite, +55 85 98765 4322',
       'DNI vigente hasta 31/12/2027',
       'Emisión de DNI, 2019 - 2021',
       'Recaudo de RUC por S/ 4.500.000',
@@ -663,13 +716,16 @@ Inglês avançado, espanhol básico`,
       const kept = new Set(removeForbidden(resume).split('\n'));
       return resume.split('\n').filter((line) => !kept.has(line));
     });
-    // 7 of 40: an ordinary line lost now and then is accepted; more than these needs a look.
+    // 5 of 40: an ordinary line lost now and then is accepted; more than these needs a look.
     expect(resumes.flatMap((resume) => resume.split('\n'))).toHaveLength(40);
     expect(lost).toEqual([
       ['Actualicé el RUC de 250000 contribuyentes', 'Certificado n.º 98765432'],
-      ['Managed CE compliance for 250000 units', '+91 98765 43210', 'Migrated 1200000 records'],
-      // Ceará is "CE", and "TI" a trade: a phone soon after either is lost.
-      ['(85) 98765-4322 | joao@example.com', '11 3456-7890'],
+      [
+        'Managed CE compliance for 250000 units',
+        'Certificate no. 98765432',
+        'Migrated 1200000 records',
+      ],
+      [],
     ]);
   });
 

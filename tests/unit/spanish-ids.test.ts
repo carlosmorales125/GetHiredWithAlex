@@ -442,3 +442,53 @@ describe('a birth date', () => {
       expect(never(text), text).toBe(false);
   });
 });
+
+describe('A certificate number that looks like a DNI', () => {
+  it('stays, while a DNI with its letter is still found', () => {
+    for (const line of [
+      'Certificate 13491658L',
+      'AWS Solutions Architect, Certificate No. 13491658L, 2021',
+      'RN License #13491658L',
+      'Credential ID 13491658L',
+    ]) {
+      expect(removeForbidden(line), line).toBe(line);
+      expect(isNeverKept('Certifications', line), line).toBe(false);
+    }
+    for (const line of [
+      'Ana Ruiz 13491658L',
+      'Ana Ruiz | 13491658L | ana@example.com',
+      'DNI 13491658L',
+      'Permiso de conducir 13491658L',
+      '13491658-L',
+    ])
+      expect(removeForbidden(line), line).toBe('');
+  });
+});
+
+describe('IDs beside other text (security review of the merge)', () => {
+  it('are found', () => {
+    for (const line of [
+      'Date of birth: 12/03/1990 - Madrid',
+      'Fecha de nacimiento: 12/03/1990 - 612 345 678',
+      'Mi número es 12531909-2',
+      'Juan Soto, 12531909-2, Santiago',
+      'Juan Soto (12531909-2)',
+      'ana@example.com,54362315K',
+      'ana@example.com/54362315K',
+      'ana@example.com;12.531.909-2',
+    ]) {
+      expect(removeForbidden(line), line).toBe('');
+      expect(never(line), line).toBe(true);
+    }
+    expect(removeForbidden('DNI\n30123456\n30123457\nMesero')).toBe('DNI\nMesero');
+  });
+  it('and ordinary lines stay', () => {
+    for (const line of [
+      'Hebamme, 01.03.2019 - 31.12.2020',
+      'License 1079017-4, issued 2021',
+      'linkedin.com/in/ana-ruiz-40917739a',
+      'https://example.com/a,b/40917739a',
+    ])
+      expect(removeForbidden(line), line).toBe(line);
+  });
+});

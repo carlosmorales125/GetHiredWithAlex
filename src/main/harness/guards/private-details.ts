@@ -2229,10 +2229,19 @@ function nitCheck(digits: string): number {
 }
 /**
  * Whether a number with its check digit after a dash is written as an ID is: dotted, with a K, or
- * all there is in the text. "License 1079017-4" passes the check by chance as often.
+ * all there is between commas or brackets, after "my number is" or not, in a text that names no other
+ * kind of number before it. "License 1079017-4" passes the check by chance as often.
  */
-const isWrittenAsId = (text: string, value: string) =>
-  /[.Kk]/.test(text) || value.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '') === text;
+function isWrittenAsId(text: string, value: string, index: number): boolean {
+  if (/[.Kk]/.test(text)) return true;
+  const before = value.slice(Math.max(0, index - 100), index);
+  const after = value.slice(index + text.length, index + text.length + 100);
+  return (
+    !OTHER_CODE_WORD.test(before) &&
+    /(?:^|[,;()]|(?<!\p{L})(?:es|is|é))[^\p{L}\p{N},;()]*$/iu.test(before) &&
+    /^[^\p{L}\p{N},;()]*(?:$|[,;()])/u.test(after)
+  );
+}
 /**
  * A NIT written with its check digit after a dash ("1.023.456.789-3"): seven to ten digits, whole or
  * in threes. Without the dash, or in a sentence without dots, it is refused only near its name.
@@ -2242,7 +2251,7 @@ const NIT =
 /** Whether a NIT with a right check digit is in a text, but for a date ("20261224-1") or an order number. */
 const holdsNit = (value: string) =>
   [...value.matchAll(NIT)].some(({ 0: text, 1: body, 2: check, index }) => {
-    if (eightDigitDate(body!) || !isWrittenAsId(text, value)) return false;
+    if (eightDigitDate(body!) || !isWrittenAsId(text, value, index)) return false;
     const { before } = lineOf({ text, digits: digitsOf(text), start: index }, value);
     return !namesOtherNumber(before) && nitCheck(digitsOf(body!)) === Number(check);
   });
@@ -2527,8 +2536,16 @@ function* groupWindows(value: string, length: number) {
  * Spain's DNI (eight digits and a letter), NIE (X, Y or Z, seven digits and a letter) and the NIFs
  * starting K, L or M: the letter is the number modulo 23 in this list, X, Y and Z read as 0, 1 and
  * 2, and K, L and M not read. In any groups ("12.345.678-Z"); a letter apart from the digits only in
- * capitals or after a dash ("trained 12345678 a year" is no DNI). Never part of a link.
+ * capitals or after a dash ("trained 12345678 a year" is no DNI). Never part of a link, nor right
+ * after a word for another kind of number ("Certificate 13491658L": one letter in 23 fits by chance).
  */
+const OTHER_CODE_NAME =
+  '(?<!\\p{L})(?:certificat(?:e|ion)|certificado|certifica[çc][ãa]o|zertifikat|licen[cs]e|credential|registration|membership|order|invoice|part|serial|model|patent|ref(?:erence)?|ticket)';
+const OTHER_CODE_WORD = new RegExp(`${OTHER_CODE_NAME}(?!\\p{L})`, 'iu');
+const OTHER_CODE = new RegExp(
+  `${OTHER_CODE_NAME}(?: (?:id|code|no|number|nr|n[ºo°]))?[ .:#º°-]{0,3}$`,
+  'iu',
+);
 const DNI_LETTERS = 'TRWAGMYFPDXBNJZSQVHLCKE';
 function holdsDni(value: string): boolean {
   const letterAfter = (end: number) => {
@@ -2541,6 +2558,7 @@ function holdsDni(value: string): boolean {
     if (
       !ONLY_DATES.test(text) &&
       !/\p{L}/u.test(value[start - 1] ?? '') &&
+      !OTHER_CODE.test(value.slice(Math.max(0, start - 40), start)) &&
       letterAfter(end) === DNI_LETTERS[Number(digits) % 23] &&
       !inAddress(value, start, text.length)
     )
@@ -2673,8 +2691,10 @@ const RFC_SHAPES = [
 /** The word around a match is an email address or link ("juan800101abc@example.com"): no RFC. */
 const ADDRESS_LIKE = /@|:\/\/|^www\.|[a-z\d]\.[a-z]{2,10}\//iu;
 function inAddress(value: string, start: number, length: number): boolean {
-  const before = /\S*$/u.exec(value.slice(Math.max(0, start - 100), start))![0];
-  const after = /^\S*/u.exec(value.slice(start + length, start + length + 100))![0];
+  const before = /[^\s,;|<>()]*$/u.exec(value.slice(Math.max(0, start - 100), start))![0];
+  const after = /^[^\s,;|<>()]*/u.exec(value.slice(start + length, start + length + 100))![0];
+  // "ana@example.com/12345678Z": the address ended before the slash.
+  if (/@[\w.-]+\.[a-z]{2,}\/$/iu.test(before)) return false;
   return ADDRESS_LIKE.test(before + value.slice(start, start + length) + after);
 }
 
@@ -2778,7 +2798,7 @@ const RUT =
   /(?<![\p{L}\p{N}+]|\d[.-])(\d{1,2}(?:\.\d{3}){2}|\d{1,2}(?: \d{3}){2}|\d{7,8})(?:-([\dKk])|([Kk]))(?![\p{L}\p{N}]|[.-]\d)/gu;
 const holdsRut = (value: string) =>
   [...value.matchAll(RUT)].some(({ 0: text, 1: body, 2: dashed, 3: runOn, index }) => {
-    if (!isWrittenAsId(text, value) || inAddress(value, index, text.length)) return false;
+    if (!isWrittenAsId(text, value, index) || inAddress(value, index, text.length)) return false;
     const sum = [...digitsOf(body!)]
       .reverse()
       .reduce((total, digit, at) => total + Number(digit) * (2 + (at % 6)), 0);
@@ -3267,9 +3287,10 @@ function idLines(text: string): boolean[] {
         (above.includes(id) && holds(id, 'above')) ||
         (name.left > 0 ? holds(id, 'lines above') : holds(id, 'labels above'));
       named ||= taken;
-      name.left = taken && name.table ? ID_LINES : name.left - 1;
-      name.labels -= 1;
-      if ((taken && !name.table) || Math.max(name.left, name.labels) <= 0) waiting.delete(id);
+      name.left = !taken ? name.left - 1 : name.table ? ID_LINES : 0;
+      // After its number, a name waits on only for another number alone on its line.
+      name.labels = Math.max(name.labels - 1, taken && !name.table ? ID_LINES : 0);
+      if (Math.max(name.left, name.labels) <= 0) waiting.delete(id);
     }
     above = [];
     for (const id of idNamesIn(line)) {
@@ -3279,8 +3300,12 @@ function idLines(text: string): boolean[] {
       if (alone) above.push(id);
       const table = cells.length > 1 || (waiting.get(id)?.table ?? false);
       const waits = alone || !(id.word || id.heading) || cells.some((cell) => isOnlyName(id, cell));
-      if (waits && !(taken && !table))
-        waiting.set(id, { left: ID_LINES, labels: alone ? LABEL_LINES : 0, table });
+      if (waits)
+        waiting.set(id, {
+          left: taken && !table ? 0 : ID_LINES,
+          labels: alone ? LABEL_LINES : taken && !table ? ID_LINES : 0,
+          table,
+        });
     }
     return (
       named ||
@@ -3299,7 +3324,7 @@ const BIRTH_LABEL =
   /(?<![\p{L}\p{N}])(?:date of birth|birth ?date|birthday|d\.?\s?o\.?\s?b\.?|born|f(?:echa|\.)? (?:de )?nac(?:imiento)?\.?|f\.\s?n\.|nac(?:imiento|\.)|nac(?:í|i|ió|id[oa])|data de nasc(?:imento|\.)?|d\.\s?n\.|nascid[oa]|nasci|date de naiss(?:ance|\.)?|née?|geburtsdatum|geb\.(?:-?datum)?|geboren)(?:\s(?:el|en|em|a|le|on|am))?$/iu;
 /** A whole date, that doesn't start a range of two ("Geburtshilfe, 01.03.2019 - 31.12.2020"). */
 const WHOLE_DATE =
-  /(?<![\p{L}\p{N}])(?:\d{1,2}([ ./-])\d{1,2}\1(?:\d{4}|\d{2})|\d{4}([./-])\d{1,2}\2\d{1,2}|\d{1,2}(?:\.|º|o|st|nd|rd|th)? (?:de |of )?\p{L}{3,12}\.?,? (?:de |del )?\d{4}|\p{L}{3,12} \d{1,2},? \d{4})(?![\p{L}\p{N}]|\s?[-–—]\s?\S)/giu;
+  /(?<![\p{L}\p{N}])(?:\d{1,2}([ ./-])\d{1,2}\1(?:\d{4}|\d{2})|\d{4}([./-])\d{1,2}\2\d{1,2}|\d{1,2}(?:\.|º|o|st|nd|rd|th)? (?:de |of )?\p{L}{3,12}\.?,? (?:de |del )?\d{4}|\p{L}{3,12} \d{1,2},? \d{4})(?![\p{L}\p{N}]|\s?[-–—]\s?(?:\d{1,4}[ ./-]\d{1,2}[ ./-]\d|\d{4}(?!\d)|(?:\d{1,2}\.? )?\p{L}{3,12}\.? \d{4}(?!\d)|(?:present|current|now|today|actual|presente|hoy|atual|hoje|heute|aujourd)))/giu;
 /** Whether a whole date stands right after a label of a birth date, with a colon or not. */
 const holdsBirthDate = (value: string) =>
   [...value.matchAll(WHOLE_DATE)].some(({ index }) => {

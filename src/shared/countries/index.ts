@@ -9,6 +9,7 @@ import { BR_PACK } from './br';
 import { BY_PACK } from './by';
 import { CH_PACK } from './ch';
 import { CN_PACK } from './cn';
+import { CO_PACK } from './co';
 import { CV_PACK } from './cv';
 import { DE_PACK } from './de';
 import { EG_PACK } from './eg';
@@ -22,6 +23,7 @@ import { KZ_PACK } from './kz';
 import { LI_PACK } from './li';
 import { LU_PACK } from './lu';
 import { MZ_PACK } from './mz';
+import { PE_PACK } from './pe';
 import { PK_PACK } from './pk';
 import { PT_PACK } from './pt';
 import { RU_PACK } from './ru';
@@ -43,6 +45,7 @@ export const COUNTRY_PACKS: Readonly<Record<CountryCode, CountryPack>> = Object.
   BY: countryPackSchema.parse(BY_PACK),
   CH: countryPackSchema.parse(CH_PACK),
   CN: countryPackSchema.parse(CN_PACK),
+  CO: countryPackSchema.parse(CO_PACK),
   CV: countryPackSchema.parse(CV_PACK),
   DE: countryPackSchema.parse(DE_PACK),
   EG: countryPackSchema.parse(EG_PACK),
@@ -56,6 +59,7 @@ export const COUNTRY_PACKS: Readonly<Record<CountryCode, CountryPack>> = Object.
   LI: countryPackSchema.parse(LI_PACK),
   LU: countryPackSchema.parse(LU_PACK),
   MZ: countryPackSchema.parse(MZ_PACK),
+  PE: countryPackSchema.parse(PE_PACK),
   PK: countryPackSchema.parse(PK_PACK),
   PT: countryPackSchema.parse(PT_PACK),
   RU: countryPackSchema.parse(RU_PACK),

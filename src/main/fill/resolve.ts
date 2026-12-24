@@ -484,7 +484,16 @@ function lookUp(
  */
 const NOW_OR_BEFORE: Record<FormLanguage, readonly string[]> = {
   en: ['current', 'present', 'existing', 'last drawn', 'drawn', 'previous', 'last'],
-  es: ['actual', 'anterior', 'último'],
+  es: [
+    'actual',
+    'anterior',
+    'último',
+    'última',
+    'percibido',
+    'percibida',
+    'devengado',
+    'devengada',
+  ],
   fr: ['actuel', 'actuelle', 'précédent', 'dernier'],
   de: [
     'aktuell',
@@ -772,8 +781,11 @@ function districtKey(
   return fields.includes('region') || fields.includes('area') ? 'area' : 'region';
 }
 
-/** Where Your details asks the município as the city (`FORM_OVERRIDES.AO`). */
-const MUNICIPALITY_IS_CITY: ReadonlySet<CountryCode> = new Set(['AO']);
+/**
+ * Where the município is the city: Angola, whose Your details asks it so (`FORM_OVERRIDES.AO`), and
+ * Colombia, whose towns and cities are its municipios.
+ */
+const MUNICIPALITY_IS_CITY: ReadonlySet<CountryCode> = new Set(['AO', 'CO']);
 
 /**
  * "Município" is the city for a job in Angola, whose municipalities Your details asks as the city;
@@ -788,6 +800,37 @@ function municipalityKey(
 ): FieldKey | null {
   if (key !== null || !asksMunicipality(label)) return key;
   return jobCountry !== null && MUNICIPALITY_IS_CITY.has(jobCountry) ? 'city' : key;
+}
+
+/** Where "Departamento" is the region, not an apartment or a part of a company. */
+const DEPARTMENT_IS_REGION: ReadonlySet<CountryCode> = new Set(['CO', 'PE']);
+/** Labels that ask, as a whole, for the department a person lives in. */
+const DEPARTMENT_LABELS: ReadonlySet<string> = new Set(
+  [
+    'Departamento',
+    'Departamento de residencia',
+    'Departamento residencia',
+    'Departamento de domicilio',
+    'Departamento donde vive',
+    'Departamento en el que vive',
+    'Departamento actual',
+  ].map(normalizeLabel),
+);
+
+/**
+ * "Departamento" is the region for a job in Colombia or Peru, only as the whole label
+ * ("Departamento al que postula" is the company's). In Peru "Provincia", between the distrito and
+ * the departamento, is asked: Your details doesn't keep it, and it isn't the region.
+ */
+function departmentKey(
+  key: FieldKey | null,
+  label: string,
+  jobCountry: CountryCode | null,
+): FieldKey | null {
+  if (jobCountry === null || !DEPARTMENT_IS_REGION.has(jobCountry)) return key;
+  const text = normalizeLabel(label.replace(/\([^)]*\)/g, ' '));
+  if (DEPARTMENT_LABELS.has(text)) return 'region';
+  return jobCountry === 'PE' && key === 'region' && holds(text, 'provincia') ? null : key;
 }
 
 /**
@@ -869,12 +912,16 @@ export function resolveField(field: FormField, profile: Profile, placed?: Placem
     return { kind: 'yourself', reason: 'sensitive' };
   const label = normalizeLabel(field.label);
   const key = bareNameKey(
-    municipalityKey(
-      districtKey(
-        registeredKey(labelKey(field.label, language), field.label, language, profile),
+    departmentKey(
+      municipalityKey(
+        districtKey(
+          registeredKey(labelKey(field.label, language), field.label, language, profile),
+          field.label,
+          profile.jobCountry,
+          language,
+        ),
         field.label,
         profile.jobCountry,
-        language,
       ),
       field.label,
       profile.jobCountry,

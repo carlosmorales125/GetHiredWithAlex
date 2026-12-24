@@ -425,7 +425,8 @@ function removeForbiddenLines(text: string): string {
           holdsChineseId(plain) ||
           AO_BI.test(plain) ||
           holdsCitizenCard(plain) ||
-          NAMED_LUSOPHONE_ID.test(plain)
+          NAMED_LUSOPHONE_ID.test(plain) ||
+          holdsNamedAndean(plain, false)
         )
           return [];
         return [visible, ...readSymbols(segment)].some(
@@ -1089,6 +1090,34 @@ function countryCodeNotPhone(run: Run, value: string, prefix: string): boolean {
 }
 
 /**
+ * Colombia's and Peru's phones, apart from every other country's, like Portugal's: they let a
+ * number off only in a phone field for a job (or a person) in their own country
+ * (`COUNTRY_PHONES`), and after "+" in their international form (`AFTER_PLUS`). No trunk prefix;
+ * at home also written with 00 and the country code.
+ * - Colombia: +57 and ten digits: mobiles 3, landlines 60, the region's digit (1, 2, 4 to 8) and
+ *   seven more (since September 2021). A cédula of ten digits starts with 1.
+ * - Peru: +51, then 9 and eight digits (mobiles). Landlines aren't read.
+ * Sources in `co.ts` and `pe.ts`.
+ */
+const ANDEAN_SHAPES = {
+  co: [/^57(?:3\d{9}|60[124-8]\d{7})$/, /^(?:0057)?(?:3\d{9}|60[124-8]\d{7})$/],
+  pe: [/^519\d{8}$/, /^(?:0051)?9\d{8}$/],
+} satisfies Record<string, [RegExp, RegExp]>;
+/** Each of those countries' codes, by its shapes in `COUNTRY_PHONES`. */
+const ANDEAN_CODES: ReadonlyMap<readonly RegExp[], string> = new Map<readonly RegExp[], string>([
+  [ANDEAN_SHAPES.co, '57'],
+  [ANDEAN_SHAPES.pe, '51'],
+]);
+/**
+ * Whether a run in a Colombian or Peruvian phone field starts with the country code with neither
+ * "+" nor "00" before it: digits that may be another country's ID (an Aadhaar starting 573), so it
+ * is no phone. A number in its home form is always the phone the field asks for: no other ID of
+ * its length starts as it does but by chance (an Austrian SV-Nummer from 300 on).
+ */
+const andeanCodeAlone = (run: Run, value: string, prefix: string) =>
+  value[run.start - 1] !== '+' && run.digits.startsWith(prefix);
+
+/**
  * The phones a number right after "+" may be: each country's international form only. A form with
  * a trunk prefix ("0…", Russia's "8…") is dialled only at home, never after "+".
  */
@@ -1105,6 +1134,8 @@ const AFTER_PLUS = [
   // The phones of Angola, Mozambique, Cape Verde, Guinea-Bissau, São Tomé and Príncipe,
   // Timor-Leste and Equatorial Guinea (`LUSOPHONE_SHAPES`).
   ...Object.values(LUSOPHONE_SHAPES).map(([international]) => international),
+  // Colombia's and Peru's (`ANDEAN_SHAPES`).
+  ...Object.values(ANDEAN_SHAPES).map(([international]) => international),
 ];
 
 /**
@@ -1151,6 +1182,7 @@ const COUNTRY_PHONES: Readonly<Record<string, readonly RegExp[]>> = Object.fromE
     ...NEIGHBOUR_SHAPES,
     ...PT_SHAPES,
     ...LUSOPHONE_SHAPES,
+    ...ANDEAN_SHAPES,
   }).map(([code, shapes]) => [code.toUpperCase(), shapes]),
 );
 
@@ -1290,6 +1322,12 @@ function ownCountryPhone(
       !(
         LUSOPHONE_CODES.has(country) &&
         (namesAnId(question) || countryCodeNotPhone(run, value, LUSOPHONE_CODES.get(country)!))
+      ) &&
+      // Colombia's and Peru's: never the country code without "+" or "00", nor when the question
+      // names an ID too ("Celular o cédula").
+      !(
+        ANDEAN_CODES.has(country) &&
+        (namesAnId(question) || andeanCodeAlone(run, value, ANDEAN_CODES.get(country)!))
       ),
   );
 }
@@ -1328,7 +1366,11 @@ const GQ_TL_ID_WORD = (text: string) =>
   /(?<![\p{L}\p{N}])(?:eleitor|cart[ãa]o eleitoral|documento de identidad personal)(?![\p{L}\p{N}])/iu.test(
     text,
   );
+/** Colombia's and Peru's ID numbers by name ("Cédula", "NIT", "DNI", "RUC", "Pasaporte"). */
+const ANDEAN_ID_WORD =
+  /(?<![\p{L}\p{N}])(?:c[ée]dula|nuip|nit|rut|dni|ruc|cuspp|pasaporte|tarjeta de identidad|documento de (?:identidad|identificaci[óo]n)|carn[ée]t? de extranjer[íi]a)(?![\p{L}\p{N}])/iu;
 const namesAnId = (text: string) =>
+  ANDEAN_ID_WORD.test(text) ||
   MZ_ID_CAPS.test(text) ||
   GQ_TL_ID_WORD(text) ||
   PT_DOCUMENT_CAPS.test(text) ||
@@ -2043,6 +2085,101 @@ const NAMED_LUSOPHONE_ID = new RegExp(
 );
 
 /**
+ * A Colombian or Peruvian ID number, or a bank account, right after its name (sources in `co.ts`
+ * and `pe.ts`). None but the NIT and the RUC has a check digit that is public, and their digits are
+ * also phones, dates and amounts, so the name decides.
+ * - The name: "CC", "CE", "PPT", "PTP", "PEP", "NUIP" and "CCI" in capitals only (a copy, a CE mark,
+ *   a slide deck), with or without dots; "DNI", "NIT", "RUT", "RUC" and "CUSPP" in any case; and the
+ *   names written out. "Cédula profesional" isn't one: Mexico's licence to practise.
+ * - Then maybe a note in brackets, a number word ("No.", "Nro.", "n.º", "número"), ":", "#", "-" or
+ *   "." and "es".
+ * - Then six digits or more, whole, joined by hyphens, or in threes with dots or spaces
+ *   ("1.023.456.789", "45 678 912"), or a code of capital letters and digits. Two years ("2014-2016")
+ *   are a period, no ID.
+ */
+const ANDEAN_NUMBER_WORD =
+  '(?:[Nn]\\.?\\s?[º°o]\\.?|[Nn][Rr][Oo]\\.?|NO\\.?|[Nn][úu]m(?:ero)?\\.?|[Nn]umber)';
+const ANDEAN_ID_NAME = [
+  `${NOT_AFTER_LETTER}(?:${['CC', 'CE', 'PPT', 'PTP', 'PEP', 'NUIP', 'CCI'].map(CAPS_NAME).join('|')})`,
+  `${NOT_AFTER_LETTER}(?:[Dd]\\.?[Nn]\\.?[Ii]\\.?|[Nn]\\.?[Ii]\\.?[Tt]\\.?|[Rr]\\.?[Uu]\\.?[TtCc]\\.?|[Cc][Uu][Ss][Pp][Pp])`,
+  '(?<![\\p{L}\\p{N}])(?:[Cc](?:é|É|e|E)dula(?: de (?:[Cc]iudadan[íi]a|[Ee]xtranjer[íi]a))?|CÉDULA(?: DE (?:CIUDADANÍA|EXTRANJERÍA))?|[Tt]arjeta de [Ii]dentidad|[Dd]ocumento (?:[Nn]acional )?de (?:[Ii]dentidad|[Ii]dentificaci[óo]n)|[Nn][úu]mero de (?:[Dd]ocumento|[Ii]dentificaci[óo]n)|[Cc]arn[ée]t? de [Ee]xtranjer[íi]a|[Pp]ermiso (?:por|de) [Pp]rotecci[óo]n [Tt]emporal|[Pp]ermiso (?:[Ee]special|[Tt]emporal) de [Pp]ermanencia|[Ll]ibreta [Mm]ilitar|[Bb]revete|[Ll]icencia de [Cc]onducci[óo]n|[Cc]uenta (?:[Bb]ancaria|[Ii]nterbancaria|[Cc]orriente|[Ss]ueldo|de [Aa]horros|de [Nn][óo]mina)|[Cc][óo]digo de [Cc]uenta [Ii]nterbancario)',
+].join('|');
+const ANDEAN_ID_NUMBER =
+  '(?!(?:19|20)\\d{2} ?- ?(?:19|20)\\d{2}(?!\\d))(?:(?=(?:\\d[. ]?){6})\\d{1,3}(?:[. ]\\d{3})+|(?=(?:[A-Z-]*\\d){6})[A-Z0-9]+(?:-[A-Z0-9]+)*)(?![\\p{L}\\p{N}])';
+const NAMED_ANDEAN_ID = new RegExp(
+  `(?:${ANDEAN_ID_NAME})(?![\\p{L}\\p{N}])(?:\\s*\\([^()\\n]{0,20}\\))?\\s*(?:${ANDEAN_NUMBER_WORD}\\s*)?[:：#.-]?\\s*(?:es\\s+(?:(?:el|la)\\s+)?)?${ANDEAN_ID_NUMBER}`,
+  'gu',
+);
+/**
+ * Colombia's tarjeta de identidad, "TI" in capitals: also "tecnologías de la información", so only
+ * before a number as long as the card's, ten digits from 1.000.000.000 or eleven.
+ */
+const NAMED_TI = new RegExp(
+  `${NOT_AFTER_LETTER}${CAPS_NAME('TI')}(?![\\p{L}\\p{N}])\\s*(?:${ANDEAN_NUMBER_WORD}\\s*)?[:：#.-]?\\s*(?:1[. ]?\\d{3}[. ]?\\d{3}[. ]?\\d{3}|\\d{6}-?\\d{5})(?!\\d)`,
+  'u',
+);
+/**
+ * A company's number, public and no person's: a NIT of nine digits starting 8 or 9 (its check digit
+ * after it or not), a RUC starting 20. An employer's line in a resume often has it, so it takes no
+ * line out; in an answer it is refused like any other.
+ */
+const COMPANY_NUMBER =
+  /(?:[Nn]\.?[Ii]\.?[Tt]\.?[^\d\n]*[89]\d{2}[. ]?\d{3}[. ]?\d{3}(?:-\d)?|[Rr]\.?[Uu]\.?[Cc]\.?[^\d\n]*20\d{9})$/u;
+/** Whether a text holds one of those numbers next to its name; `companies`: a company's too. */
+const holdsNamedAndean = (value: string, companies: boolean) =>
+  NAMED_TI.test(value) ||
+  [...value.matchAll(NAMED_ANDEAN_ID)].some(
+    ({ 0: found }) => companies || !COMPANY_NUMBER.test(found),
+  );
+
+/**
+ * The check digit of Colombia's NIT: the digits weighed 3, 7, 13, 17, 19, 23, 29, 37, 41, 43 from the
+ * right, the sum modulo 11, 11 less it when over 1 (DIAN, Orden Administrativa 0004 de 1989, for
+ * nine digits; the tenth weight is python-stdnum's. Sources in `co.ts`).
+ */
+function nitCheck(digits: string): number {
+  const weights = [3, 7, 13, 17, 19, 23, 29, 37, 41, 43];
+  const sum = [...digits]
+    .reverse()
+    .reduce((total, digit, at) => total + Number(digit) * weights[at]!, 0);
+  const rest = sum % 11;
+  return rest < 2 ? rest : 11 - rest;
+}
+/**
+ * A NIT written with its check digit after a dash ("1.023.456.789-3", "52123456-7"): seven to ten
+ * digits. Without the dash it is refused only next to its name.
+ */
+const NIT =
+  /(?<![\p{L}\p{N}+.-])(\d{1,3}(?:\.\d{3}){2,3}|\d{7,10}) ?- ?(\d)(?![\p{L}\p{N}]|[-.]\d)/gu;
+/** Whether a NIT with a right check digit is in a text, but for a date ("20261224-1") or an order number. */
+const holdsNit = (value: string) =>
+  [...value.matchAll(NIT)].some(({ 0: found, 1: body, 2: check, index }) => {
+    if (eightDigitDate(body!)) return false;
+    const start = { text: found, digits: digitsOf(found), start: index };
+    if (namesOtherNumber(lineOf(start, value).before)) return false;
+    return nitCheck(digitsOf(body!)) === Number(check);
+  });
+
+/**
+ * Peru's RUC of a person: 10, the DNI's eight digits and a check digit (weights 5 4 3 2 7 6 5 4 3 2,
+ * 11 less the sum modulo 11, its last digit; python-stdnum, sources in `pe.ts`). Those starting 15
+ * and 17 are shaped like North American and Chinese phones, and 20 is a company's: those only next
+ * to the name.
+ */
+function personRuc(digits: string): boolean {
+  if (!digits.startsWith('10')) return false;
+  const weights = [5, 4, 3, 2, 7, 6, 5, 4, 3, 2];
+  const sum = weights.reduce((total, weight, at) => total + weight * Number(digits[at]), 0);
+  return (11 - (sum % 11)) % 10 === Number(digits[10]);
+}
+const RUC_LABEL =
+  /(?<![\p{L}\p{N}])(?:ruc|r\.u\.c|registro único de contribuyentes)(?![\p{L}\p{N}])/iu;
+/** A RUC is written whole, or with the DNI apart ("10-45678912-3"). */
+const loneRuc = loneId(11, (line) => RUC_LABEL.test(line), true);
+const rucWritten = (digits: string, run: Run, value: string) =>
+  /^\d{11}$|^\d{2}[ -]\d{8}[ -]\d$/.test(run.text) && loneRuc(digits, run, value);
+
+/**
  * Angola's BI number (Bilhete de Identidade, also a national's NIF): fourteen characters, the
  * sequential number, two alphanumerics, two for the card's version and a check digit (Lei n.º
  * 3/21, art. 9), written as nine digits, two capital letters and three digits ("004512345LA042"),
@@ -2433,6 +2570,8 @@ const ID_NUMBERS: readonly {
     pack: true,
     written: loneId(11, (line) => NISS_LABEL.test(line), false),
   },
+  // Peru's RUC of a person, whole (`rucWritten`). No phone has eleven digits starting 10.
+  { length: 11, check: personRuc, grouped: true, phones: [], pack: true, written: rucWritten },
 ];
 
 /**
@@ -2625,6 +2764,9 @@ export function isNeverKept(
   if (!options.certification && holdsNamedResidence(value)) return true;
   // A CNI, BI, NIF or passport number of no known shape right after its name.
   if (!options.certification && NAMED_LUSOPHONE_ID.test(value)) return true;
+  // A Colombian or Peruvian ID number or bank account right after its name, and a NIT with its
+  // check digit.
+  if (!options.certification && (holdsNamedAndean(value, true) || holdsNit(value))) return true;
   // A passport or ID card number next to its name.
   if (!options.certification && holdsNamedDocument(value)) return true;
   // A German social insurance number, with its letter and check digit.

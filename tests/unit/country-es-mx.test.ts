@@ -527,6 +527,125 @@ describe('Mexican ID numbers in any answer', () => {
   });
 });
 
+describe('named ID numbers (security review)', () => {
+  // [name, a number with a wrong or no check]
+  const NAMED: [string, string][] = [
+    ['DNI', '54362315A'],
+    ['NIE', 'X2482300A'],
+    ['NIF', '54362315A'],
+    ['NUSS', '281234567841'],
+    ['NAF', '28/12345678/41'],
+    ['CURP', 'BOXW319920HNERXN08'],
+    ['RFC', 'GODE561231'],
+    ['NSS', '12345678901'],
+    ['IMSS', '12 34 56 7890 1'],
+    ['INE', '1234567890123'],
+    ['CLABE', '032180000118359710'],
+    ['Documento Nacional de Identidad', '54362315'],
+    ['Número de Seguridad Social', '12345678901'],
+    ['Número de la Seguridad Social', '281234567841'],
+    ['Número de Seguro Social', '12345678901'],
+    ['Clave de elector', '820506021234'],
+    ['Credencial para votar', '1234567890123'],
+    ['Registro Federal de Contribuyentes', 'GODE561231'],
+    ['Cartilla del Servicio Militar', 'C-1234567'],
+    ['Pasaporte', 'PAB123456'],
+    ['Licencia de manejo', '12345678'],
+    ['Permiso de conducir', '54362315'],
+    ['Número de cuenta', '12345678061234567891'],
+  ];
+  const both = (line: string) => {
+    expect(never(line), `kept: ${line}`).toBe(true);
+    expect(removed(line), `imported: ${line}`).toBe(true);
+  };
+  it('refuses and drops them alike, whatever their check digits', () => {
+    for (const [name, number] of NAMED)
+      for (const line of [`${name} ${number}`, `${name}: ${number}`, `${name} n.º ${number}`])
+        both(line);
+  });
+  it('reads the long names in any case, with or without accents', () => {
+    for (const [name, number] of NAMED)
+      for (const written of [
+        name.toUpperCase(),
+        ...(name.includes(' ') ? [name.toLowerCase()] : []),
+      ])
+        for (const one of [written, written.normalize('NFD').replace(/\p{M}/gu, '')])
+          both(`${one} ${number}`);
+    for (const line of ['dni 54362315', 'curp boxw310820hnerxn08', 'nuss 281234567841']) both(line);
+  });
+  it('finds the number inside a line, in groups, with other digits near it', () => {
+    for (const line of [
+      'DNI 54 362 315 A',
+      'DNI 54.362.315-A, 2020',
+      'DNI (2020) 5436-2315',
+      'NUSS 28 / 12345678 / 41 (alta 2019)',
+      'NSS 12-34-56-7890-1 desde 2015',
+      'CLABE 032 180 0001 1835 9710 (2024)',
+      'RFC GODE-561231, 2024',
+      'INE 1234 5678 90123',
+      'Alta 01/2019, DNI 54362315',
+    ])
+      both(line);
+    for (const text of [
+      '2020 54362315K',
+      '54 362 315 K',
+      '2020 5436 2315 K',
+      'Ref. 12, X 2482300 W, 2020',
+      'BOXW 310820 HNERXN 09',
+      'HRGRJN 820506 02 H 900',
+      'GODE/561231/GR8',
+      '2020 28 12345678 40',
+      '28 / 12345678 / 40',
+      '2020 032 180 00011835971 9',
+      '2020 1234.5678.06.1234567890',
+    ])
+      expect(never(text), text).toBe(true);
+  });
+  it('reads a name after the number, and a few words between them', () => {
+    for (const line of [
+      '54362315A (DNI)',
+      '54362315A - DNI',
+      '54362315, DNI',
+      '54362315 es mi DNI',
+      '12345678901 (NSS)',
+      '281234567841 - Número de la Seguridad Social',
+      'GODE561231 (RFC)',
+      'Mi DNI español en vigor es el 54362315',
+      'DNI de la persona interesada: 54362315',
+      'Mi número del IMSS actual es 12345678901',
+      'DNI\n54362315',
+      'DNI | 54362315',
+    ])
+      both(line);
+  });
+  it('keeps the phone beside a name, and ordinary lines', () => {
+    for (const line of [
+      'DNI en vigor, teléfono 612345678',
+      'Seguridad Social 01/2019 - 12/2023',
+      'Instituto Nacional de la Seguridad Social, 2019-2023',
+      'Seguridad Social: 1.500.000 afiliados',
+      'IMSS 2015-2020',
+      'INE 01/2019 - 12/2023',
+      'RFC 2616, RFC 7231',
+      'DNI en vigor. Gestioné presupuestos de 1.500.000 euros',
+      'Renovación del DNI electrónico, 2019–2023',
+    ]) {
+      expect(never(line), line).toBe(false);
+      expect(removed(line), line).toBe(line.includes('Social:'));
+    }
+  });
+  it('reads no NUSS in an Austrian phone with a slash', () => {
+    for (let last = 0; last < 97; last++)
+      expect(never(`0660/649388${String(last).padStart(2, '0')}`, 'Telefon', ['AT'])).toBe(false);
+  });
+  it('reads a long line of names quickly', () => {
+    const started = performance.now();
+    never('DNI '.repeat(8000));
+    never('DNI 1 '.repeat(5000));
+    expect(performance.now() - started).toBeLessThan(3000);
+  });
+});
+
 describe('phones and pay', () => {
   it('never refuses usual Spanish and Mexican phones in their phone fields', () => {
     for (const phone of [
@@ -583,7 +702,7 @@ describe('phones and pay', () => {
     // An Aadhaar, a CPF as it is written, a Swiss AHV number.
     for (const id of ['234567890124', '529.982.247-25', '756.9217.0769.85'])
       for (const countries of [[], ['ES'], ['MX'], ['US']])
-        expect(never(id, 'Teléfono', countries), `${id} ${countries}`).toBe(true);
+        expect(never(id, 'Teléfono', countries), `${id} ${countries.join()}`).toBe(true);
   });
   it('never refuses ordinary phones of other countries by the new checks', () => {
     for (const phone of ['+1 555 123 4567', '15551234567', '+49 170 7314121', '+91 98765 43210'])

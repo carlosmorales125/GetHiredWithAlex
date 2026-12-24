@@ -568,6 +568,80 @@ describe('the security review of the Argentine and Chilean numbers', () => {
     expect(kept(line)).toBe(true);
   });
 
+  it('finds a CBU after an abbreviation, a list number, and with any separator', () => {
+    const [bank, own] = [account.slice(0, 8), account.slice(8)];
+    for (const line of [
+      `Cta.${account}`,
+      `Nro.${account}`,
+      `N.º${account}`,
+      `1.${account}`,
+      `Cuenta:${account}.`,
+      ...[' ', '.', '/', '-', ' - ', ' / ', '–'].map((sep) => `${bank}${sep}${own}`),
+      `Cta.${bank}/${own}`,
+      `${bank}.${own} 2024`,
+      account.match(/\d{1,4}/g)!.join(' '),
+      account.match(/\d{1,4}/g)!.join('/'),
+      account.match(/\d{1,4}/g)!.join('-'),
+      account.match(/\d{1,4}/g)!.join('.'),
+    ]) {
+      expect(never(line), line).toBe(true);
+      expect(kept(line), line).toBe(false);
+    }
+  });
+
+  it('lets off only two amounts with two decimals each', () => {
+    for (const sep of ['-', ' ', '/', ' - ']) {
+      const line = `135500000.00${sep}180500000.00`;
+      expect(never(line), line).toBe(false);
+      expect(kept(line), line).toBe(true);
+    }
+    // The same digits in any other grouping are an account.
+    for (const line of [
+      '1355000000018050000000',
+      '13550000-00018050000000',
+      '135500000.0018050000000',
+      '1355000000.0-180500000.00',
+    ]) {
+      expect(never(line), line).toBe(true);
+      expect(kept(line), line).toBe(false);
+    }
+    // Next to the name it is refused in any shape.
+    expect(never('CBU 135500000.00-180500000.00')).toBe(true);
+  });
+
+  it('still finds a named CUIL in any grouping, and a name run on into its number', () => {
+    for (const line of [
+      `CUIL 20 1234 5678 ${badCheck}`,
+      'CUIT 30-712-345-671',
+      'CUIL 201-2345-6789',
+      `CUIL${two}${eight}${badCheck}`,
+      'CBU9850590940090418135209',
+      'DNI30123456',
+      'RUT12.531.909',
+    ]) {
+      expect(never(line), line).toBe(true);
+      expect(kept(line), line).toBe(false);
+    }
+    expect(never('CUIL y tel. +54 9 11 4321-5678')).toBe(false);
+    // Written in its parts it is no phone, even after a plus.
+    expect(never(`+${two}-${eight}-${check}`)).toBe(true);
+    expect(kept(`+${two}-${eight}-${check}`)).toBe(false);
+    expect(never(`+${id}`, 'Teléfono')).toBe(false);
+  });
+
+  it('finds a RUT after an abbreviation or a dash', () => {
+    for (const line of ['Nro.12.531.909-2', 'Nro.12531909-2', 'Id-12531909-2', '- 12.531.909-2']) {
+      expect(never(line), line).toBe(true);
+      expect(kept(line), line).toBe(false);
+    }
+  });
+
+  it('keeps a phone with a country code whose national digits pass a CUIL check', () => {
+    const digits = randomDigits(77);
+    const phone = Array.from({ length: 500 }, () => cuil(`2491${digits(6)}`)).find(Boolean)!;
+    expect(never(`+55 ${phone}`, 'Teléfono')).toBe(false);
+  });
+
   it('reads the long names in any case, and RUN in capitals only', () => {
     for (const name of [
       'DOCUMENTO NACIONAL DE IDENTIDAD',

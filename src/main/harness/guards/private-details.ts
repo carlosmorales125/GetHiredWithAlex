@@ -434,8 +434,8 @@ function removeForbiddenLines(text: string): string {
           holdsCuil(plain, () => true) ||
           holdsCbu(plain) ||
           // The name in another cell of the line ("CUIL | 20123456789").
-          (namesCuil && plain.search(CUIL_SHAPE) >= 0) ||
-          (namesCbu && plain.search(CBU_SHAPE) >= 0)
+          (namesCuil && holdsCuilShape(plain)) ||
+          (namesCbu && holdsCbuShape(plain))
         )
           return [];
         return [visible, ...readSymbols(segment)].some(
@@ -2317,23 +2317,39 @@ function cuil(digits: string): boolean {
 const ID_GAP = '(?: ?[./-] ?| )?';
 /**
  * A CUIL's shape anywhere in a line, other digits beside it or not: two digits, eight (dotted as a
- * DNI or not) and one, never right after "+". Looked for at every start, so nothing hides one.
+ * DNI or not) and one. Eleven bare digits right after "+" are a phone (`cuilShapes`). Looked for at every start, so nothing hides one.
  */
 const CUIL_SHAPE = new RegExp(
-  `(?<![\\d+])(?=((\\d{2})${ID_GAP}(\\d{8}|\\d{2}[ .]\\d{3}[ .]\\d{3})${ID_GAP}(\\d))(?!\\d))`,
+  `(?<!\\d)(?=((\\d{2})${ID_GAP}(\\d{8}|\\d{2}[ .]\\d{3}[ .]\\d{3})${ID_GAP}(\\d))(?!\\d))`,
   'g',
 );
 /** The name of a CUIL or CUIT, and of a CBU or CVU. */
-const CUIL_LABEL = /(?<![\p{L}\p{N}])c\.?u\.?i\.?[lt](?![\p{L}\p{N}])/iu;
+const CUIL_LABEL = /(?<![\p{L}\p{N}])c\.?u\.?i\.?[lt](?!\p{L})/iu;
 const CBU_LABEL =
-  /(?<![\p{L}\p{N}])(?:c\.?b\.?u|c\.?v\.?u|clave (?:bancaria|virtual) uniforme)(?![\p{L}\p{N}])/iu;
+  /(?<![\p{L}\p{N}])(?:c\.?b\.?u|c\.?v\.?u|clave (?:bancaria|virtual) uniforme)(?!\p{L})/iu;
 /** Such a name ending the line before the number ("CUIL:" above it). */
 const LABEL_LINE_END = /[\p{L}.](?: ?n(?:[º°o]|[úu]mero|ro)?\.?)? ?[:：#]? ?$/iu;
 
+/** Every number of a CUIL's shape in a text, but eleven bare digits right after "+". */
+const cuilShapes = (value: string) =>
+  [...value.matchAll(CUIL_SHAPE)]
+    .map(({ 1: text, index }) => ({ text: text!, digits: digitsOf(text!), index }))
+    .filter(({ text, digits, index }) => text !== digits || value[index - 1] !== '+');
+
+/**
+ * A number a named line may hold as a CUIL: its shape, or a run of exactly eleven digits grouped in
+ * any way ("20 1234 5678 6").
+ */
+const holdsCuilShape = (line: string) =>
+  cuilShapes(line).length > 0 ||
+  [...line.matchAll(DIGIT_RUN)].some(
+    ({ 0: text, index }) => digitsOf(text).length === 11 && line[index - 1] !== '+',
+  );
+
 /** Whether a line holds a number of this shape and its name, or the line before ends with the name. */
-function namedOnLine(value: string, label: RegExp, shape: RegExp): boolean {
+function namedOnLine(value: string, label: RegExp, holds: (line: string) => boolean): boolean {
   return value.split('\n').some((line, at, lines) => {
-    if (line.search(shape) < 0) return false;
+    if (!holds(line)) return false;
     const above = lines[at - 1] ?? '';
     return label.test(line) || (label.test(above.slice(-40)) && LABEL_LINE_END.test(above));
   });
@@ -2342,13 +2358,18 @@ function namedOnLine(value: string, label: RegExp, shape: RegExp): boolean {
 /**
  * Whether a text holds a CUIL or CUIT: any number of its shape on a line with its name, whatever
  * its check digit, or a person's by its check digit. One in eleven bare digits may be a phone, so
- * `mayBePhone` decides on it, with the run it is; parts written apart are never a phone's.
+ * `mayBePhone` decides on it, with the whole run it is in; parts written apart are never a phone's.
  */
 function holdsCuil(value: string, mayBePhone: (run: Run) => boolean): boolean {
-  if (namedOnLine(value, CUIL_LABEL, CUIL_SHAPE)) return true;
-  return [...value.matchAll(CUIL_SHAPE)].some(({ 1: text, index }) => {
-    const digits = digitsOf(text!);
-    return cuil(digits) && !(text === digits && mayBePhone({ text, digits, start: index }));
+  if (namedOnLine(value, CUIL_LABEL, holdsCuilShape)) return true;
+  return cuilShapes(value).some(({ text, digits, index }) => {
+    if (!cuil(digits)) return false;
+    if (text !== digits) return true;
+    // Judged on its whole run, so the end of "+55 24 91234 5678" is let off with the phone.
+    const whole = [...value.matchAll(DIGIT_RUN)].find(
+      (run) => run.index <= index && index < run.index + run[0].length,
+    )!;
+    return !mayBePhone({ text: whole[0], digits: digitsOf(whole[0]), start: whole.index });
   });
 }
 
@@ -2368,14 +2389,21 @@ function cbu(digits: string): boolean {
   return checks(digits.slice(0, 8)) && checks(digits.slice(8));
 }
 
-/** Twenty-two digits, in any groups, other digits beside them or not. */
-const CBU_SHAPE = /(?<!\d)(?=(\d(?:[ ./-]?\d){21})(?!\d))/g;
-/** As a bare CBU is written, never with dots: "135500000.00-180500000.00" is a pay range. */
-const BARE_CBU = /(?<![\d.])(?=(\d(?:[ -]?\d){21})(?!\.?\d))/g;
+/**
+ * Twenty-two digits with at most one space, dot, slash or dash between two of them, or in their
+ * blocks of eight and fourteen with spaces around the sign too. Other digits, an abbreviation's dot
+ * ("Cta.") or a list number ("1.") may stand beside them: the check digits make a false alarm rare.
+ */
+const CBU_SHAPE = /(?<!\d)(?=(\d(?:[ ./-]?\d){21}|\d{8} ?[./-] ?\d{14})(?!\d))/g;
+/** Two amounts with two decimals each, side by side: "135500000.00-180500000.00" is a pay range. */
+const TWO_AMOUNTS = /^\d+\.\d{2}[ /-]\d+\.\d{2}$/;
 /** Whether a text holds a CBU or CVU: by its check digits, or any 22 digits on a line with its name. */
 const holdsCbu = (value: string) =>
-  namedOnLine(value, CBU_LABEL, CBU_SHAPE) ||
-  [...value.matchAll(BARE_CBU)].some(({ 1: text }) => cbu(digitsOf(text!)));
+  namedOnLine(value, CBU_LABEL, holdsCbuShape) ||
+  [...value.matchAll(CBU_SHAPE)].some(
+    ({ 1: text }) => !TWO_AMOUNTS.test(text!) && cbu(digitsOf(text!)),
+  );
+const holdsCbuShape = (line: string) => line.search(CBU_SHAPE) >= 0;
 
 /**
  * Chile's RUN, which is also a person's RUT, written with its check digit: seven or eight digits,
@@ -2386,7 +2414,7 @@ const holdsCbu = (value: string) =>
  * RUT is written the same way and is refused too. Sources in `cl.ts`.
  */
 const RUT =
-  /(?<![\p{L}\p{N}+.-])(\d{1,2}(?:\.\d{3}){2}|\d{7,8})(?:-([\dKk])|([Kk]))(?![\p{L}\p{N}]|[.-]\d)/gu;
+  /(?<![\p{L}\p{N}+]|\d[.-])(\d{1,2}(?:\.\d{3}){2}|\d{7,8})(?:-([\dKk])|([Kk]))(?![\p{L}\p{N}]|[.-]\d)/gu;
 const holdsRut = (value: string) =>
   [...value.matchAll(RUT)].some(([, body, dashed, runOn]) => {
     const sum = [...digitsOf(body!)]
@@ -2401,7 +2429,7 @@ const holdsRut = (value: string) =>
  * maybe with a check character after them. The names in any case, but "RUN" in capitals only:
  * "run" is a word.
  */
-const SOUTHERN_ID_AFTER = `(?![\\p{L}\\p{N}])\\s*(?:${NUMBER_WORD}\\s*|nro\\.?\\s*|NRO\\.?\\s*|Nro\\.?\\s*)?[:：#.-]?\\s*(?:es\\s+(?:el\\s+)?)?(?:\\d{1,3}(?:\\.\\d{3}){2}|\\d{7,9})(?:-?[\\dA-Za-z])?(?![\\p{L}\\p{N}])`;
+const SOUTHERN_ID_AFTER = `(?!\\p{L})\\s*(?:${NUMBER_WORD}\\s*|nro\\.?\\s*|NRO\\.?\\s*|Nro\\.?\\s*)?[:：#.-]?\\s*(?:es\\s+(?:el\\s+)?)?(?:\\d{1,3}(?:\\.\\d{3}){2}|\\d{7,9})(?:-?[\\dA-Za-z])?(?![\\p{L}\\p{N}])`;
 const NAMED_RUN = new RegExp(`${NOT_AFTER_LETTER}R\\.?U\\.?N\\.?${SOUTHERN_ID_AFTER}`, 'u');
 const NAMED_DNI_RUT = new RegExp(
   `${NOT_AFTER_LETTER}(?:D\\.?N\\.?I\\.?|R\\.?U\\.?T\\.?|documento nacional de identidad|c[ée]dula (?:nacional )?de identidad|carn[ée]t? de identidad|rol [úu]nico (?:nacional|tributario))${SOUTHERN_ID_AFTER}`,

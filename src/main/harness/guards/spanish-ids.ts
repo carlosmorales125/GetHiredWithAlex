@@ -833,7 +833,7 @@ const ID_NAMES: readonly IdNaming[] = (() => {
     { name: caps('CCSS'), flags: 'gu', beside: /^(?:[1-8]\d{8}|1\d{11})$/ },
     // El Salvador. "DUI" is also a crime in US resumes. Its tax number is the DUI or has fourteen digits.
     {
-      name: `${caps('DUI')}|Dui(?=:)|[Dd][Oo][Cc][Uu][Mm][Ee][Nn][Tt][Oo] [ÚúUu][Nn][Ii][Cc][Oo] [Dd][Ee] [Ii][Dd][Ee][Nn][Tt][Ii][Dd][Aa][Dd]`,
+      name: `${caps('DUI')}|Dui(?=[: ]{1,2}\\d)|[Dd][Oo][Cc][Uu][Mm][Ee][Nn][Tt][Oo] [ÚúUu][Nn][Ii][Cc][Oo] [Dd][Ee] [Ii][Dd][Ee][Nn][Tt][Ii][Dd][Aa][Dd]`,
       flags: 'gu',
       digits: /^\d{9}$/,
       written: /^\d{8}[- ]\d$/,
@@ -920,7 +920,7 @@ const ID_NAMES: readonly IdNaming[] = (() => {
     },
     // Venezuela. "RIF" is also a reduction in force.
     {
-      name: `${caps('RIF')}|[Rr]egistro (?:[ÚúUu]nico )?de [Ii]nformaci[óo]n [Ff]iscal`,
+      name: `${caps('RIF')}|Rif(?=[: ]{1,2}[VEJPG\\d])|[Rr]egistro (?:[ÚúUu]nico )?de [Ii]nformaci[óo]n [Ff]iscal`,
       flags: 'gu',
       digits: /^\d{9}$/,
       beside: /^\d{8,9}$/,
@@ -933,6 +933,8 @@ const ID_NAMES: readonly IdNaming[] = (() => {
       beside: /(?!)/,
       letters: /^[VE]\d{6,8}$/,
     },
+    // Its hospitals are employers, whose phones have eleven digits.
+    { name: caps('IVSS'), flags: 'gu', beside: /^\d{8}$/, common: 'heading' },
     // The bank's code, the cédula and the phone together.
     { name: 'pago m[óo]vil', flags: 'giu', digits: /^\d{7,8}$/, common: 'word' },
     { name: 'carn[ée]t? de la patria|homeland card', flags: 'giu', digits: /^\d{10}$/ },
@@ -950,7 +952,7 @@ const ID_NAMES: readonly IdNaming[] = (() => {
       account: true,
     },
     {
-      name: '(?<!(?:ejecutiv[oa]s?|oficial|gerente|asesora?|analista) de )(?:cuenta|cta\\.?)(?: de ahorros?)? (?:en (?:el )?)?(?:banco )?(?:bac|bam|banrural|industrial|bcr|bn|nacional|popular|guayaquil|pac[íi]fico|ita[úu]|uni[óo]n|bnb|bisa|mercantil|banreservas|reservas|bhd|general|banesco|provincial|bancaribe)',
+      name: '(?<!(?:ejecutiv[oa]s?|oficial|gerente|asesora?|analista) de )(?:cuenta|cta\\.?)(?: de ahorros?)? (?:en (?:el )?)?(?:banco )?(?:bac|bam|banrural|industrial|bcr|bn|nacional|popular|guayaquil|pac[íi]fico|ita[úu]|uni[óo]n|bnb|bisa|mercantil|banreservas|reservas|bhd|general|banesco|bancaribe)',
       flags: 'giu',
       beside: /^\d{7,22}$/,
       account: true,
@@ -1178,7 +1180,9 @@ const US_PHONE = /^1([ .-])\d{3}\1\d{3}\1\d{4}$/;
  * stands in a row of nothing but numbers ("1040111414 / 3001234567").
  */
 const isAloneInCell = (line: string, start: number, end: number) =>
-  (line.length < 80 && !/\p{L}/u.test(line)) || aloneInCell(line, start, end);
+  (line.length < 80 &&
+    !/\p{L}/u.test(line.replace(/\([^)]*\)|(?<=\d[ -]?)[A-Z]{1,2}(?!\p{L})/gu, ''))) ||
+  aloneInCell(line, start, end);
 const aloneInCell = (line: string, start: number, end: number) =>
   /(?:^|\|)[^\p{L}\p{N}]*$/u.test(line.slice(Math.max(0, start - 40), start)) &&
   /^(?:[ .-]?(?:[A-Z]{1,2}|\d[A-Z])){0,2}[^\p{L}\p{N}|]*(?:$|\|)/u.test(line.slice(end, end + 40));
@@ -1196,8 +1200,18 @@ type NamePlace = 'line' | 'lines above' | 'above' | 'labels above';
  */
 const VE_CEDULA =
   /(?<![\p{L}\p{N}]|\p{L}-)[VE](?:\.?\s?-\s?)?\d{1,2}\.\d{3}\.\d{3}(?![\p{L}\p{N}]|[.-]\d{2})/u;
-/** Without dots it is also an invoice's or a licence's number, so only between commas or alone. */
-const VE_CEDULA_APART = /(?:^|[,;|(])\s*[VE]\.?\s?-\s?\d{7,8}\s*(?=$|[,;|)])/u;
+/** With a space for the dash ("V 16.852.195"), only by itself: "FASE V 1.500.000", "E 1.200.000" ("and"). */
+const VE_CEDULA_SPACED = /(?:^|[,;|(])\s*[VE] \d{1,2}\.\d{3}\.\d{3}\s*(?=$|[,;|)])/u;
+/** Without dots it is also the number of an invoice, a licence or a part. */
+const VE_CEDULA_PLAIN = /(?<![\p{L}\p{N}]|\p{L}-)[VE]\.?\s?-\s?\d{7,8}(?![\p{L}\p{N}]|[.-]\d)/gu;
+const NOT_A_CEDULA =
+  /(?:invoice|factura|bill|order|orden|pedido|licen[cs]e|licencia|licen[çc]a|certificat\p{L}*|part|parte|pieza|model|modelo|serial|serie|ticket|visa|patent|patente|case|caso|ref|referencia|reference|project|proyecto|contract|contrato|policy|p[óo]liza|tracking|item|sku)[^\p{L}\d]{0,4}(?:n[úu]mero|number|nro|n\.?[º°o]?|id|code)?[^\p{L}\d]{0,4}$/iu;
+const holdsVenezuelanCedula = (value: string) =>
+  VE_CEDULA.test(value) ||
+  VE_CEDULA_SPACED.test(value) ||
+  [...value.matchAll(VE_CEDULA_PLAIN)].some(
+    ({ index }) => !NOT_A_CEDULA.test(value.slice(Math.max(0, index - 40), index)),
+  );
 /** With a dash at least: one in eleven part numbers passes the check. */
 const VE_RIF =
   /(?<![\p{L}\p{N}]|\p{L}-)([VEJPG])(?=-|\d{8}-)-?(\d{8})-?(\d)(?![\p{L}\p{N}]|[.-]\d)/gu;
@@ -1213,23 +1227,20 @@ const HAS_PATRIA_CARD =
   /(?:carn[ée]t? de la patria|homeland card)[\s:?|–-]{1,5}(?:s[íi]|no|yes)[\s.]*$/iu;
 const holdsVenezuelanId = (value: string) =>
   HAS_PATRIA_CARD.test(value) ||
-  VE_CEDULA.test(value) ||
-  VE_CEDULA_APART.test(value) ||
+  holdsVenezuelanCedula(value) ||
   [...value.matchAll(VE_RIF)].some(
     ([, letter, digits, check]) => rifDigit(letter!, digits!) === check,
   );
 /** The DNI of Honduras as it is written: department and municipality, year and serial (no check digit). */
 const HN_DNI =
-  /(?<![\p{L}\p{N}+]|\d[ .-])(?:0[1-9]|1[0-8])\d{2}-(?:19|20)\d{2}-\d{5}(?![\p{L}\p{N}]|[ .-]\d)/u;
+  /(?<![\p{L}\p{N}+]|\d[ .-])(?:0[1-9]|1[0-8])\d{2}-(?:19|20)\d{2}-\d{5}(?![\p{L}\p{N}]|[ .-]\d)/gu;
 /** Courts, ethics boards and tenders number their files the same way. */
 const CASE_NUMBER =
-  /(?:expediente|exp|causa|caso|case|irb|protocolo?|proyecto|project|resoluci[óo]n|acuerdo|contrato|contract|licitaci[óo]n|factura|invoice|docket|file|ref|oficio)[^\p{L}\d]{0,4}(?:n[úu]mero|number|nro|no|n[º°o]?)?[^\p{L}\d]{0,4}$/iu;
-const holdsHonduranDni = (value: string) => {
-  const found = HN_DNI.exec(value);
-  return (
-    found !== null && !CASE_NUMBER.test(value.slice(Math.max(0, found.index - 40), found.index))
+  /(?:expediente|exp|causa|caso|case|irb|protocolo?|proyecto|project|grant|resoluci[óo]n|acuerdo|contrato|contract|licitaci[óo]n|factura|invoice|docket|file|ref|oficio)(?: \p{L}{4,12})?[^\p{L}\d]{0,4}(?:n[úu]mero|number|nro|n\.?[º°o]?)?[^\p{L}\d]{0,4}$/iu;
+const holdsHonduranDni = (value: string) =>
+  [...value.matchAll(HN_DNI)].some(
+    ({ index }) => !CASE_NUMBER.test(value.slice(Math.max(0, index - 40), index)),
   );
-};
 
 /**
  * Nicaragua's cédula: municipality, birth date (DDMMYY), serial and a letter ("001-190468-0001F"), whose
@@ -1240,9 +1251,14 @@ const NI_CEDULA =
 const NI_CEDULA_APART =
   /(?<![\p{L}\p{N}+]|\d[.-])\d{3}-(?:0[1-9]|[12]\d|3[01])(?:0[1-9]|1[0-2])\d{2}-\d{4}[ -][A-Z](?![\p{L}\p{N}])/u;
 /** A parcel's number may look the same. */
-const NI_RUC = /(?:r\.?u\.?c\b.*?|^\s*)(?<![\p{L}\p{N}])J-?\d{13}(?![\p{L}\p{N}])/iu;
+const NI_CEDULA_SPACED =
+  /(?<![\p{L}\p{N}+]|\d[.-])\d{3}(?:0[1-9]|[12]\d|3[01])(?:0[1-9]|1[0-2])\d{6} [A-Z](?=\s*(?:$|[,;|]))/u;
+const NI_RUC = /(?:r\.?u\.?c\b.*?|(?:^|\|)\s*)(?<![\p{L}\p{N}])J-?\d{13}(?![\p{L}\p{N}])/iu;
 const holdsNicaraguanId = (value: string) =>
-  NI_CEDULA.test(value) || NI_CEDULA_APART.test(value) || NI_RUC.test(value);
+  NI_CEDULA.test(value) ||
+  NI_CEDULA_APART.test(value) ||
+  NI_CEDULA_SPACED.test(value) ||
+  NI_RUC.test(value);
 /**
  * Panama's cédulas and tax numbers with letters: born abroad (PE), naturalized (N), foreigners (E),
  * indigenous (PI), old ones (AV) and the tax office's (NT). Addresses in Quito ("N-32-650"), pipes
@@ -1252,12 +1268,18 @@ const holdsNicaraguanId = (value: string) =>
 const PA_LETTERS =
   /(?<![\p{L}\p{N}]|\p{N}[.-])(?:(?:1[0-3]|[1-9])-?)?(?:PE|N|E|NT|PI|AV)-\d{1,4}-(?!(?:19|20)\d{2}(?!\d))\d{2,6}(?![\p{L}\p{N}]|[.-]\d)/u;
 const PA_NAME =
-  /(?<![\p{L}\p{N}])(?:c[ée]dula|c\.?\s?i\.?\s?p\.?|r\.?u\.?c\.?|d\.?v\.?|n\.?i?\.?t\.?|c\.\s?i\.|identidad|identificaci[óo]n|licencia de conducir)(?![\p{L}\p{N}])/iu;
+  /(?<![\p{L}\p{N}])(?:c[ée]d(?:ula|\.)|c\.?\s?i\.?\s?p\.?|r\.?u\.?c\.?|d\.?v\.?|n\.?i?\.?t\.?|c\.\s?i\.|(?<!&)ID(?=[: ])|documento|identidad|identificaci[óo]n|licencia de conducir)(?![\p{L}\p{N}])/iu;
+/** Where "N-32-650" is a house in Quito. */
+const STREET = /(?<!\p{L})(?:av|avda|avenida|calle|quito|pasaje|sector)(?!\p{L})/iu;
 const holdsPanamanianId = (value: string) => {
   const found = PA_LETTERS.exec(value)?.[0];
+  if (found === undefined || (found.startsWith('N-') && STREET.test(value))) return false;
   return (
-    found !== undefined &&
-    (PA_NAME.test(value) || (/\d{3}$/.test(found) && value.trim().length === found.length))
+    PA_NAME.test(value) ||
+    // By itself between commas or in a cell, as in a resume's header.
+    (/\d{3}$/.test(found) &&
+      !found.startsWith('N-') &&
+      value.split(/[,;|]/).some((part) => part.trim() === found))
   );
 };
 

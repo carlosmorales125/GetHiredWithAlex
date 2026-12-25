@@ -379,3 +379,44 @@ Servidora do INSS | 11987654321
 +5511912345678 e WhatsApp
 ISBN 9780306406157 e outros
 Tracking J0310000252297
+
+## bo-catch
+NIT / C.I.\n4010027012 / 4010027 LP
+Documento / Teléfono\n1040111414 / 3001234567 (WhatsApp)
+
+## ve-catch
+V-16852195.
+Venezolana V-16852195
+Andreína Rondón - V-16852195
+Ced. V-16852195
+ID: V-16852195
+V 16.852.195
+Rif: V168521959
+Documento: V-16852195
+IVSS: 12345678
+
+## pa-catch
+Ana Ruiz | E-8-102017 | 6123-4567
+Ana Ruiz, PE-5-687
+Ced. PE-5-687
+ID: E-8-102017
+Nombre | Cédula\nAna Ruiz | PE-5-687
+
+## ni-catch
+0011904680001 F
+Empresa | RUC\nAcme | J0310000252297
+
+## hn-catch
+Contrato 0801-2019-12345, Ana Zelaya, 0801-1990-12345
+
+## hn-keep
+Expediente judicial 0801-2019-12345
+Grant 0101-2019-00123
+
+## pa-keep
+Trámites de cédula, Av. Amazonas N-24-196
+Cuenta provincial: 2500000 votos
+
+## ve-keep
+Teaching License (E-1234567), 2019
+Factura N.º V-12345678

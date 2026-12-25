@@ -62,7 +62,7 @@ That is why Your details shows a note when Uruguay is your home country, with a 
 
 ## What's next
 
-Alex already works for job applications in [Argentina](/blog/alex-in-argentina), [Chile](/blog/alex-in-chile), [Peru](/blog/alex-in-peru), [Colombia](/blog/alex-in-colombia), [Mexico](/blog/alex-in-mexico) and [Spain](/blog/alex-in-spain). More Spanish-speaking countries are on the way.
+This release also adds [Ecuador](/blog/alex-in-ecuador), [Guatemala](/blog/alex-in-guatemala), [Costa Rica](/blog/alex-in-costa-rica), [Bolivia](/blog/alex-in-bolivia) and [the Dominican Republic](/blog/alex-in-dominican-republic), each with its own post. Alex already worked for job applications in [Spain](/blog/alex-in-spain), [Mexico](/blog/alex-in-mexico), [Argentina](/blog/alex-in-argentina), [Chile](/blog/alex-in-chile), [Colombia](/blog/alex-in-colombia) and [Peru](/blog/alex-in-peru). More Spanish-speaking countries are on the way.
 
 ## In short
 

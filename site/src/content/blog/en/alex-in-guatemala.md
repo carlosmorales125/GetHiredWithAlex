@@ -58,7 +58,7 @@ That is why Your details shows a note when Guatemala is your home country, with 
 
 ## What's next
 
-Alex now also works for job applications in [Costa Rica](/blog/alex-in-costa-rica), and already did in [Mexico](/blog/alex-in-mexico), [Colombia](/blog/alex-in-colombia), [Peru](/blog/alex-in-peru), [Argentina](/blog/alex-in-argentina), [Chile](/blog/alex-in-chile) and [Spain](/blog/alex-in-spain). More Spanish-speaking countries are on the way.
+This release also adds [Ecuador](/blog/alex-in-ecuador), [Uruguay](/blog/alex-in-uruguay), [Costa Rica](/blog/alex-in-costa-rica), [Bolivia](/blog/alex-in-bolivia) and [the Dominican Republic](/blog/alex-in-dominican-republic), each with its own post. Alex already worked for job applications in [Spain](/blog/alex-in-spain), [Mexico](/blog/alex-in-mexico), [Argentina](/blog/alex-in-argentina), [Chile](/blog/alex-in-chile), [Colombia](/blog/alex-in-colombia) and [Peru](/blog/alex-in-peru). More Spanish-speaking countries are on the way.
 
 ## In short
 

@@ -60,7 +60,7 @@ That is why Your details shows a note when Ecuador is your home country, with a 
 
 ## What's next
 
-Alex already works for job applications in [Colombia](/blog/alex-in-colombia), [Peru](/blog/alex-in-peru), [Chile](/blog/alex-in-chile), [Argentina](/blog/alex-in-argentina), [Mexico](/blog/alex-in-mexico) and [Spain](/blog/alex-in-spain). More Spanish-speaking countries are on the way.
+This release also adds [Uruguay](/blog/alex-in-uruguay), [Guatemala](/blog/alex-in-guatemala), [Costa Rica](/blog/alex-in-costa-rica), [Bolivia](/blog/alex-in-bolivia) and [the Dominican Republic](/blog/alex-in-dominican-republic), each with its own post. Alex already worked for job applications in [Spain](/blog/alex-in-spain), [Mexico](/blog/alex-in-mexico), [Argentina](/blog/alex-in-argentina), [Chile](/blog/alex-in-chile), [Colombia](/blog/alex-in-colombia) and [Peru](/blog/alex-in-peru). More Spanish-speaking countries are on the way.
 
 ## In short
 

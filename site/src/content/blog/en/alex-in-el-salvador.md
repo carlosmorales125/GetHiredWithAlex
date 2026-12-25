@@ -62,7 +62,7 @@ That is why Your details shows a note when El Salvador is your home country, wit
 
 ## What's next
 
-This release also adds [Honduras](/blog/alex-in-honduras), [Nicaragua](/blog/alex-in-nicaragua), [Panama](/blog/alex-in-panama), [Paraguay](/blog/alex-in-paraguay) and [Venezuela](/blog/alex-in-venezuela), each with its own post. Alex already worked for job applications in [Guatemala](/blog/alex-in-guatemala), [Costa Rica](/blog/alex-in-costa-rica), [Mexico](/blog/alex-in-mexico), [the Dominican Republic](/blog/alex-in-dominican-republic) and other Spanish-speaking countries. More are on the way.
+This release also adds [Honduras](/blog/alex-in-honduras), [Nicaragua](/blog/alex-in-nicaragua), [Panama](/blog/alex-in-panama), [Paraguay](/blog/alex-in-paraguay) and [Venezuela](/blog/alex-in-venezuela), each with its own post. Alex already worked for job applications in [Guatemala](/blog/alex-in-guatemala), [Costa Rica](/blog/alex-in-costa-rica), [Mexico](/blog/alex-in-mexico), [the Dominican Republic](/blog/alex-in-dominican-republic) and other Spanish-speaking countries.
 
 ## In short
 

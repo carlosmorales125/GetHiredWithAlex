@@ -60,7 +60,7 @@ That is why Your details shows a note when Honduras is your home country, with a
 
 ## What's next
 
-This release also adds [El Salvador](/blog/alex-in-el-salvador), [Nicaragua](/blog/alex-in-nicaragua), [Panama](/blog/alex-in-panama), [Paraguay](/blog/alex-in-paraguay) and [Venezuela](/blog/alex-in-venezuela), each with its own post. Alex already worked for job applications in [Guatemala](/blog/alex-in-guatemala), [Costa Rica](/blog/alex-in-costa-rica), [Mexico](/blog/alex-in-mexico), [the Dominican Republic](/blog/alex-in-dominican-republic) and other Spanish-speaking countries. More are on the way.
+This release also adds [El Salvador](/blog/alex-in-el-salvador), [Nicaragua](/blog/alex-in-nicaragua), [Panama](/blog/alex-in-panama), [Paraguay](/blog/alex-in-paraguay) and [Venezuela](/blog/alex-in-venezuela), each with its own post. Alex already worked for job applications in [Guatemala](/blog/alex-in-guatemala), [Costa Rica](/blog/alex-in-costa-rica), [Mexico](/blog/alex-in-mexico), [the Dominican Republic](/blog/alex-in-dominican-republic) and other Spanish-speaking countries.
 
 ## In short
 

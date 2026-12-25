@@ -14,6 +14,7 @@ const VENEZUELAN_FORM_QUESTIONS: CountryPack['sensitiveQuestions'] = [
     // The government's "homeland card", used to follow its holders' votes and benefits (Acceso a la
     // Justicia): whether one has it says something of one's politics, and its number is an ID.
     id: 'politics',
+    formOnly: true,
     labels: { es: ['Carnet de la Patria', 'Carné de la Patria'], en: ['Homeland card'] },
   },
   {

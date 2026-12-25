@@ -160,6 +160,7 @@ describe('left to the person', () => {
       'CI: Jenkins, GitHub Actions',
       'DV: digital video editing',
       'Pago móvil: integración con cuatro bancos',
+      'Carnet de la Patria: soporte del sistema',
     ])
       expect(removeForbidden(line), line).toContain(line);
   });

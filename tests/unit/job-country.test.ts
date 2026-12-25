@@ -1064,7 +1064,7 @@ describe('jobCountryOf, Bolivia and the Dominican Republic', () => {
 describe('jobCountryOf, Paraguay and Venezuela', () => {
   const at = (location: string) =>
     jobCountryOf({ location, url: '', formLanguage: 'es', home: null });
-  it.each<[string, CountryCode | null]>([
+  it.each<[string, string | null]>([
     ['Asunción, Paraguay', 'PY'],
     ['Ciudad del Este', 'PY'],
     ['Caracas', 'VE'],

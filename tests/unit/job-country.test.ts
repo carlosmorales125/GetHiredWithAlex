@@ -1025,3 +1025,20 @@ describe('jobCountryOf, Colombia and Peru', () => {
     for (const [place, country] of cases) expect(of(place), place).toBe(country);
   });
 });
+
+describe('jobCountryOf, Ecuador and Uruguay', () => {
+  it('reads their cities, and leaves shared names to the place beside them', () => {
+    const cases: [string, string | null][] = [
+      ['Quito', 'EC'],
+      ['Guayaquil, Guayas', 'EC'],
+      ['East London, EC', null],
+      ['Montevideo', 'UY'],
+      ['Montevideo, MN', 'US'],
+      ['Florida', null],
+      ['Miami, Florida', 'US'],
+      ['Florida, Uruguay', 'UY'],
+      ['Concepción del Uruguay', 'AR'],
+    ];
+    for (const [place, country] of cases) expect(of(place), place).toBe(country);
+  });
+});

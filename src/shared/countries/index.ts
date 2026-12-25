@@ -14,6 +14,7 @@ import { CN_PACK } from './cn';
 import { CO_PACK } from './co';
 import { CV_PACK } from './cv';
 import { DE_PACK } from './de';
+import { EC_PACK } from './ec';
 import { EG_PACK } from './eg';
 import { ES_PACK } from './es';
 import { GQ_PACK } from './gq';
@@ -35,6 +36,7 @@ import { SG_PACK } from './sg';
 import { ST_PACK } from './st';
 import { TL_PACK } from './tl';
 import { US_PACK } from './us';
+import { UY_PACK } from './uy';
 import { VN_PACK } from './vn';
 
 export { countryPackSchema, type CountryCode, type CountryPack } from './schema';
@@ -54,6 +56,7 @@ export const COUNTRY_PACKS: Readonly<Record<CountryCode, CountryPack>> = Object.
   CO: countryPackSchema.parse(CO_PACK),
   CV: countryPackSchema.parse(CV_PACK),
   DE: countryPackSchema.parse(DE_PACK),
+  EC: countryPackSchema.parse(EC_PACK),
   EG: countryPackSchema.parse(EG_PACK),
   ES: countryPackSchema.parse(ES_PACK),
   GQ: countryPackSchema.parse(GQ_PACK),
@@ -75,6 +78,7 @@ export const COUNTRY_PACKS: Readonly<Record<CountryCode, CountryPack>> = Object.
   ST: countryPackSchema.parse(ST_PACK),
   TL: countryPackSchema.parse(TL_PACK),
   US: countryPackSchema.parse(US_PACK),
+  UY: countryPackSchema.parse(UY_PACK),
   VN: countryPackSchema.parse(VN_PACK),
 });
 

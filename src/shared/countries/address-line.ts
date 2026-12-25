@@ -65,6 +65,9 @@ const NUMBER_AFTER_SPACE: ReadonlySet<CountryCode> = new Set([
   'CL',
   'ES',
   'MX',
+  // UPU: "9 de Octubre 425", "Chaná 1215".
+  'EC',
+  'UY',
 ]);
 
 /**

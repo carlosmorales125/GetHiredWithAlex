@@ -7,8 +7,8 @@ import { normalizeLabel, type FieldKey } from './field-labels';
  * wherever it is spoken.
  */
 
-/** Where "Departamento" is an apartment. It is a region in Colombia, Peru and others. */
-const DEPARTAMENTO_IS_UNIT: ReadonlySet<CountryCode> = new Set(['AR', 'CL']);
+/** Where "Departamento" is an apartment. It is a region in Colombia, Peru, Uruguay and others. */
+const DEPARTAMENTO_IS_UNIT: ReadonlySet<CountryCode> = new Set(['AR', 'CL', 'EC']);
 
 /**
  * "Departamento", "Depto.", "Dpto.", "N° de depto", "Piso y departamento", "Casa/Depto",
@@ -55,11 +55,31 @@ const NEIGHBOURHOOD: Readonly<Record<CountryCode, RegExp>> = {
   DO: /^sector(?: ?(?:o|\/|y) ?(?:barrio|urbanización|urbanizacion|paraje))?(?: (?:de residencia|del? domicilio|donde vive))?$/,
 };
 
+/** Uruguay's "Apto.", "N.º de apto." (the apartment) and "N.º de puerta" (the house number). */
+const APTO = /^(?:(?:n|n o|no|nro|numero|número) (?:de )?)?apto$/;
+const PUERTA = /^(?:n|n o|no|nro|numero|número) (?:de )?puerta$/;
+
+/**
+ * What an Ecuadorian form asks that Your details don't keep: the cantón and the parroquia (parts of
+ * the province and of the cantón; "Ciudad / Cantón" is the city), the cross street ("Calle
+ * secundaria"), and a landline ("Teléfono convencional"). Asked, never filled with another part, and
+ * never placed by a model.
+ */
+const ECUADOR_ASKED = [
+  /^(?!.*(?<![\p{L}\p{N}])ciudad(?![\p{L}\p{N}])).*(?<![\p{L}\p{N}])(?:cant[oó]n|parroquia)(?![\p{L}\p{N}])/u,
+  /^(?!.*principal).*(?<![\p{L}\p{N}])(?:calle|direcci[oó]n) (?:secundaria|transversal)(?![\p{L}\p{N}])/u,
+  /^(?!.*(?:celular|m[oó]vil)).*(?<![\p{L}\p{N}])convencional(?![\p{L}\p{N}])/u,
+];
+
+/** Whether a label on a form for a job in this country asks for a part Your details don't keep. */
+export const asksUnkeptPart = (label: string, jobCountry: CountryCode | null): boolean =>
+  jobCountry === 'EC' && ECUADOR_ASKED.some((pattern) => pattern.test(normalizeLabel(label)));
+
 /**
  * The field a label asks for on a form for a job in this country, when no word list knows it:
- * the apartment in Argentina and Chile, the comuna in Chile, which Your details keep as the
- * area of a Chilean address (`FORM_OVERRIDES.CL`), Costa Rica's cantón and "otras señas", and the
- * neighbourhood (`NEIGHBOURHOOD`). Otherwise the key as given.
+ * the apartment in Argentina, Chile, Ecuador and Uruguay, the comuna in Chile, which Your details
+ * keep as the area of a Chilean address (`FORM_OVERRIDES.CL`), Costa Rica's cantón and "otras señas",
+ * and the neighbourhood (`NEIGHBOURHOOD`). Otherwise the key as given.
  */
 export function countryKey(
   key: FieldKey | null,
@@ -69,6 +89,7 @@ export function countryKey(
   // "Provincia, cantón y distrito" asks for all three, never one of them.
   if (jobCountry === 'CR' && key === 'region' && /cant[óo]n/.test(normalizeLabel(label)))
     return null;
+  if (asksUnkeptPart(label, jobCountry)) return null;
   if (key !== null || jobCountry === null) return key;
   if (DEPARTAMENTO_IS_UNIT.has(jobCountry) && APARTMENT.test(normalizeLabel(label))) return 'unit';
   if (jobCountry === 'CL' && asksComuna(label)) return 'area';
@@ -79,5 +100,9 @@ export function countryKey(
     NEIGHBOURHOOD[jobCountry]!.test(normalizeLabel(label))
   )
     return 'area';
+  if (jobCountry === 'UY' || jobCountry === 'EC') {
+    if (APTO.test(normalizeLabel(label))) return 'unit';
+    if (jobCountry === 'UY' && PUERTA.test(normalizeLabel(label))) return 'streetNumber';
+  }
   return key;
 }

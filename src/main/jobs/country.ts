@@ -993,6 +993,9 @@ const CITIES: Record<CountryCode, string[]> = {
     'Avellaneda',
     'Lomas de Zamora',
     'San Salvador de Jujuy',
+    // Not Uruguay.
+    'Concepción del Uruguay',
+    'Concepcion del Uruguay',
   ],
   CL: [
     'Viña del Mar',
@@ -1082,6 +1085,39 @@ const CITIES: Record<CountryCode, string[]> = {
     'Tarapoto',
     'Huaraz',
     'Moyobamba',
+    // Not Uruguay's Maldonado.
+    'Puerto Maldonado',
+  ],
+  // Ecuador and Uruguay. Their provinces and departments come from the address data. Left out, since
+  // other countries use them as much: Durán, Milagro, Salinas, Tena; Las Piedras, Minas, Mercedes.
+  EC: [
+    'Quito',
+    'Guayaquil',
+    'Ambato',
+    'Machala',
+    'Portoviejo',
+    'Riobamba',
+    'Latacunga',
+    'Babahoyo',
+    'Samborondón',
+    'Samborondon',
+    'Sangolquí',
+    'Sangolqui',
+    'Otavalo',
+    'Tulcán',
+    'Manabi',
+    'Galapagos',
+  ],
+  UY: [
+    'Punta del Este',
+    'Ciudad de la Costa',
+    'Colonia del Sacramento',
+    'Fray Bentos',
+    'San José de Mayo',
+    'San Jose de Mayo',
+    'Piriápolis',
+    'Paysandu',
+    'Tacuarembo',
   ],
   // Left out: Santa Rosa, San Marcos, Jalapa and El Progreso (AMBIGUOUS_PLACES), Villa Nueva and
   // Coatepeque. The other departments come from the address data.
@@ -1490,6 +1526,8 @@ const PLACES: Record<CountryCode, string[]> = {
     'Sachsen',
     'Niedersachsen',
   ],
+  // A town of Rio Grande do Norte: "Equador, RN".
+  BR: ['Equador'],
   // "Cartagena, CO" is Colombia; "Denver, CO" Colorado.
   CO: [
     'Cartagena',
@@ -1561,6 +1599,13 @@ const PUERTO_RICO = new Set([
 /** Codes Brazil shares with US states: Brazilian only with a sign of Brazil, else the US state. */
 const PORTUGUESE_LETTERS = /[ãõçáéíóúâêôà]/i;
 
+/** South Africa's Eastern Cape and London's postcodes, whose "EC" isn't Ecuador's. */
+const NOT_ECUADOR = /(^| )(london|gqeberha|port elizabeth|mthatha|makhanda)( |$)/;
+
+/** Streets and squares named after Ecuador or Uruguay ("Calle Uruguay", "Praça do Equador"). */
+const NAMED_AFTER =
+  /(?<![\p{L}\p{N}])(?:calle|avenida|av\.?|plaza|paseo|rua|pra[çc]a|rue|avenue|place)\s+(?:(?:rep[úu]blica|de|del|do|d[eo] la|oriental)\s+)*(?:ecuador|equador|équateur|equateur|uruguay|uruguai)(?![\p{L}\p{N}])/giu;
+
 /** Words of Indonesian addresses that no US place has. */
 const INDONESIAN_WORDS = /(^| )(kota|kabupaten|kab|kecamatan|kelurahan|jl|jalan)( |$)/;
 
@@ -1591,8 +1636,8 @@ const SHARED_NAMES: Record<string, CountryCode[]> = {
   cartagena: ['CO', 'ES'],
   santander: ['ES', 'CO'],
   cuenca: ['EC', 'ES'],
-  'san josé': ['CR'],
-  'san jose': ['CR'],
+  'san josé': ['CR', 'UY'],
+  'san jose': ['CR', 'UY'],
   cartago: ['CR', 'CO'],
   limón: ['CR'],
   guadalupe: ['CR', 'MX'],
@@ -1602,6 +1647,15 @@ const SHARED_NAMES: Record<string, CountryCode[]> = {
   'san cristóbal': ['DO'],
   'san cristobal': ['DO'],
   'la romana': ['DO'],
+  loja: ['EC', 'ES'],
+  esmeraldas: ['EC'],
+  // Uruguay's departments, which are also surnames, common words and other countries' towns.
+  colonia: ['UY'],
+  florida: ['UY'],
+  maldonado: ['UY'],
+  rivera: ['UY'],
+  rocha: ['UY'],
+  salto: ['UY'],
 };
 
 /** Belgium's province of Luxembourg, which is not the country: "province de Luxembourg", "Luxemburg (provincie)". */
@@ -1702,6 +1756,22 @@ const AMBIGUOUS_PLACES = new Set(
     'barahona',
     'pedernales',
     'samaná',
+    // Provinces of Ecuador that are also towns of Spain, Brazil and others, or surnames.
+    'esmeraldas',
+    'loja',
+    'orellana',
+    'santa elena',
+    // Departments of Uruguay that are also Florida (US), Cologne, Guatemala's Flores, San José of
+    // Costa Rica, towns of Brazil and surnames.
+    'artigas',
+    'colonia',
+    'flores',
+    'florida',
+    'maldonado',
+    'rivera',
+    'rocha',
+    'salto',
+    'soriano',
     // Mexican state abbreviations that are ordinary words ("Camp Hill", "Ver mapa").
     'camp',
     'col',
@@ -1900,6 +1970,8 @@ function fromLastPart(
         const pernambuco = brazilHint || before.some(({ text }) => /[ãõçâêô]/i.test(text));
         return pernambuco && !peruvian ? 'BR' : 'PE';
       }
+      if (last.text === 'EC' && before.some(({ text }) => NOT_ECUADOR.test(normalize(text))))
+        return null;
       if (last.text === 'IN') {
         // India's code and Indiana's: an Indian place, a known Indiana town, or unknown.
         if (before.some(({ text }) => isPlaceOf(text, 'IN'))) return 'IN';
@@ -1944,7 +2016,9 @@ function fromCountryName(location: string): CountryCode | null {
     if (code) return code;
   }
   // "North America" is a region of the world, not "America".
-  const worded = location.replace(/\b(north|south|central|latin) america\b/gi, ' ');
+  const worded = location
+    .replace(/\b(north|south|central|latin) america\b/gi, ' ')
+    .replace(NAMED_AFTER, ' ');
   for (const phrase of phrases(worded)) {
     if (phrase.length < 3 || phrase === 'georgia') continue;
     const code = codeOf(phrase);
@@ -2103,10 +2177,9 @@ function placeOf(input: JobCountryInput): CountryCode | null {
   }
   const last = fromLastPart(input.location, brazilHint, indonesiaHint);
   // "<place>, IN" or ", PR" that is neither a place of that code's country nor a known Indiana
-  // town: unknown, never the US.
+  // town: unknown, never the US. "East London, EC" is no more Ecuador.
   const lastPart = parts(input.location).at(-1);
-  if (!last && (lastPart?.text === 'IN' || lastPart?.text === 'PR') && lastPart.afterComma)
-    return null;
+  if (!last && /^(?:IN|PR|EC)$/.test(lastPart?.text ?? '') && lastPart!.afterComma) return null;
   const placed =
     last ??
     fromStateName(input.location) ??

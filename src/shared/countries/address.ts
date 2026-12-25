@@ -190,6 +190,41 @@ const FORM_OVERRIDES: Record<string, Partial<Entry>> = {
       ['Zacapa'],
     ],
   },
+  // Ecuador: the bundled layout has neither the province nor the part of town (sector, barrio).
+  EC: {
+    f: '%N%n%O%n%A%n%D%n%Z%n%C%n%S',
+    a: 'neighborhood',
+    s: 'province',
+    r: 'ACS',
+    k: [
+      ['Azuay'],
+      ['Bolívar'],
+      ['Cañar'],
+      ['Carchi'],
+      ['Chimborazo'],
+      ['Cotopaxi'],
+      ['El Oro'],
+      ['Esmeraldas'],
+      ['Galápagos'],
+      ['Guayas'],
+      ['Imbabura'],
+      ['Loja'],
+      ['Los Ríos'],
+      ['Manabí'],
+      ['Morona Santiago'],
+      ['Napo'],
+      ['Orellana'],
+      ['Pastaza'],
+      ['Pichincha'],
+      ['Santa Elena'],
+      ['Santo Domingo de los Tsáchilas'],
+      ['Sucumbíos'],
+      ['Tungurahua'],
+      ['Zamora Chinchipe'],
+    ],
+  },
+  // Uruguay: the barrio, which the bundled layout leaves out.
+  UY: { f: '%N%n%O%n%A%n%D%n%Z %C, %S', a: 'neighborhood', s: 'department', r: 'ACS' },
 };
 
 export const ADDRESS_COUNTRIES: CountryCode[] = Object.keys(DATA).sort();

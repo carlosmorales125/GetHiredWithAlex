@@ -441,7 +441,7 @@ describe('job country', () => {
     ['Imola - BO', null],
     ['La Paz (BO)', 'BO'],
     ['Remote - BO', 'BO'],
-    ['Santo Domingo de los Tsáchilas', null],
+    ['Santo Domingo de los Tsáchilas', 'EC'],
   ])('%s', (location, country) => {
     expect(of(location)).toBe(country);
   });

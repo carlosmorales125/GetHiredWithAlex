@@ -39,7 +39,7 @@ import {
   type FieldKey,
 } from './field-labels';
 import { isNeverKept, namesForbidden } from '../harness/guards/private-details';
-import { asksComuna, asksZona, countryKey, namesComuna } from './country-keys';
+import { asksComuna, asksUnkeptPart, asksZona, countryKey, namesComuna } from './country-keys';
 import {
   holdsOtherSensitive,
   isSensitiveLabel,
@@ -866,7 +866,7 @@ function municipalityKey(
 }
 
 /** Where "Departamento" is the region, not an apartment or a part of a company. */
-const DEPARTMENT_IS_REGION: ReadonlySet<CountryCode> = new Set(['BO', 'CO', 'GT', 'PE']);
+const DEPARTMENT_IS_REGION: ReadonlySet<CountryCode> = new Set(['BO', 'CO', 'GT', 'PE', 'UY']);
 /** Where a provincia comes under the departamento and is asked. */
 const PROVINCIA_IS_ASKED: ReadonlySet<CountryCode> = new Set(['BO', 'PE']);
 /** Labels that ask, as a whole, for the department a person lives in. */
@@ -883,8 +883,8 @@ const DEPARTMENT_LABELS: ReadonlySet<string> = new Set(
 );
 
 /**
- * "Departamento" is the region for a job in Bolivia, Colombia, Guatemala or Peru, only as the whole
- * label ("Departamento al que postula" is the company's). In Peru and Bolivia "Provincia", under
+ * "Departamento" is the region for a job in Bolivia, Colombia, Guatemala, Peru or Uruguay, only as
+ * the whole label ("Departamento al que postula" is the company's). In Peru and Bolivia "Provincia", under
  * the departamento, is asked: Your details doesn't keep it, and it isn't the region.
  */
 function departmentKey(
@@ -989,6 +989,7 @@ export function mayPlace(
     !asksAcademicTitle(label) &&
     !asksPortugueseDivision(label, readsSpanish(language, jobCountry)) &&
     !asksSpanishPart(label) &&
+    !asksUnkeptPart(label, jobCountry) &&
     !namesComuna(label) &&
     !asksZona(label, jobCountry) &&
     !isNeverKept(label, label) &&

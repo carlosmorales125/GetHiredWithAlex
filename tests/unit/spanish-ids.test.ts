@@ -570,6 +570,7 @@ it('reads rows of repeated signs and words quickly, wherever an ID name is', () 
       'Libreta de servicio militar',
       'Date of birth',
       'Certificate',
+      ...['RUC', 'RUT', 'Credencial cívica', 'Libreta de conducir'],
     ])
       for (const line of [
         `${name} ${part.repeat(300)} x 12345678`,
@@ -622,4 +623,14 @@ describe('A phone below an ID that has its number (resume headers)', () => {
       for (const phone of phones)
         expect(removeForbidden(`${name}\nTel. ${phone}`), name).toContain(phone);
   });
+});
+
+it('reads codes and cédulas in spaces below their names (security review)', () => {
+  for (const id of [
+    'Autogenerado\n8506150RFAAM001',
+    'C.I.\n1 234 567 2',
+    'C.I.\nAna Ruiz\n1 234 567 2',
+  ])
+    expect(removeForbidden(id), id).not.toMatch(/8506150|1 234 567/);
+  expect(never('Autogenerado\n8506150RFAAM001')).toBe(true);
 });

@@ -844,6 +844,59 @@ const COSTA_RICAN_FIELDS = [
 ];
 
 /**
+ * An Ecuadorian form: the cédula, the provincia (the cantón, the parroquia and the cross street are
+ * asked), the dependants, the IESS and the disability card.
+ */
+const ECUADORIAN_FIELDS = [
+  text('nombres', 'Nombres', 'text', true),
+  text('apellidos', 'Apellidos', 'text', true),
+  text('cedula', 'N.º de cédula'),
+  text('dob', 'Lugar y fecha de nacimiento'),
+  text('email', 'Correo electrónico', 'email', true),
+  text('celular', 'Celular', 'tel'),
+  text('convencional', 'Teléfono convencional', 'tel'),
+  fieldset('Domicilio', [
+    text('principal', 'Calle principal'),
+    text('secundaria', 'Calle secundaria'),
+    select('provincia', 'Provincia', ['Azuay', 'Guayas', 'Manabí', 'Pichincha']),
+    text('canton', 'Cantón'),
+    text('parroquia', 'Parroquia'),
+    text('ciudad', 'Ciudad'),
+  ]),
+  text('cargas', 'N.º de cargas'),
+  text('sangre', 'Tipo de sangre'),
+  text('conadis', '¿Posee carnet del CONADIS?'),
+  text('iess', 'Afiliado al IESS'),
+  text('aspiracion', 'Aspiración salarial'),
+];
+
+/**
+ * A Uruguayan form: the cédula and the credencial cívica, the door number and the apartment apart,
+ * the departamento as the region, the mutualista and the carné de salud.
+ */
+const URUGUAYAN_FIELDS = [
+  text('nombres', 'Nombres', 'text', true),
+  text('apellidos', 'Apellidos', 'text', true),
+  text('ci', 'C.I.'),
+  text('credencial', 'Credencial cívica'),
+  text('dob', 'Fecha de nacimiento', 'date'),
+  text('email', 'Correo electrónico', 'email', true),
+  text('celular', 'Celular', 'tel'),
+  fieldset('Domicilio', [
+    text('calle', 'Calle'),
+    text('puerta', 'N.º de puerta'),
+    text('apto', 'Apto.'),
+    text('barrio', 'Barrio'),
+    text('localidad', 'Localidad'),
+    select('departamento', 'Departamento', ['Canelones', 'Maldonado', 'Montevideo', 'Salto']),
+  ]),
+  text('mutualista', 'Mutualista'),
+  text('carne', '¿Tiene carné de salud vigente?'),
+  text('pretension', 'Pretensión salarial'),
+  text('actual', 'Sueldo actual'),
+];
+
+/**
  * A Spanish employer's form: the street, number, and floor and door apart, the DNI or NIE and Social
  * Security number and the questions Alex leaves to the person.
  */
@@ -1177,6 +1230,20 @@ const COUNTRY_FORMS = {
     fields: DOMINICAN_FIELDS,
     submit: 'Enviar solicitud',
   },
+  ec: {
+    lang: 'es',
+    title: 'Postulación – Acme Ecuador',
+    heading: 'Ingeniero sénior',
+    fields: ECUADORIAN_FIELDS,
+    submit: 'Postular',
+  },
+  uy: {
+    lang: 'es',
+    title: 'Postulación – Acme Uruguay',
+    heading: 'Ingeniero sénior',
+    fields: URUGUAYAN_FIELDS,
+    submit: 'Enviar postulación',
+  },
   es: {
     lang: 'es',
     title: 'Candidatura – Acme España',
@@ -1310,6 +1377,8 @@ export async function startMockAts(
       cr: {},
       bo: {},
       do: {},
+      ec: {},
+      uy: {},
       es: {},
       mx: {},
       ru: {},
@@ -1537,7 +1606,7 @@ export async function startMockAts(
       // The other German-speaking countries, the Portuguese- and Spanish-speaking ones: the same posting in
       // each country's city.
       const dach =
-        /^\/(at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|bo|do|es|mx)\/jobs\/1$/.exec(
+        /^\/(at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|bo|do|ec|uy|es|mx)\/jobs\/1$/.exec(
           path,
         );
       if (dach) {
@@ -1564,6 +1633,8 @@ export async function startMockAts(
             cr: ['Costa Rica', 'Heredia'],
             bo: ['Bolivia', 'Cochabamba'],
             do: ['Dominicana', 'Santo Domingo'],
+            ec: ['Ecuador', 'Quito'],
+            uy: ['Uruguay', 'Montevideo'],
             es: ['España', 'Madrid'],
             mx: ['México', 'Ciudad de México'],
           } as const
@@ -1590,6 +1661,8 @@ export async function startMockAts(
             | 'cr'
             | 'bo'
             | 'do'
+            | 'ec'
+            | 'uy'
             | 'es'
             | 'mx'
         ];
@@ -1638,7 +1711,7 @@ export async function startMockAts(
         );
       }
       const form =
-        /^\/(in|jp|br|eg|id|vn|pk|bd|cn|sg|de|at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|bo|do|es|mx|ru|by|kz|kg)\/(apply|state)$/.exec(
+        /^\/(in|jp|br|eg|id|vn|pk|bd|cn|sg|de|at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|bo|do|ec|uy|es|mx|ru|by|kz|kg)\/(apply|state)$/.exec(
           path,
         );
       if (form) {

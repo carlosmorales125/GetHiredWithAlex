@@ -777,7 +777,8 @@ describe('the job country', () => {
     expect(at('', 'https://empleos.acme.com.gt/1')).toBe('GT');
     expect(at('Remote', 'https://acme.co.cr/1')).toBe('CR');
     expect(at('San José', 'https://acme.co.cr/1')).toBe('CR');
-    expect(at('San José', 'https://acme.com.uy/1')).toBeNull();
+    expect(at('San José', 'https://acme.com.uy/1')).toBe('UY');
+    expect(at('San José', 'https://acme.com.mx/1')).toBeNull();
   });
 });
 

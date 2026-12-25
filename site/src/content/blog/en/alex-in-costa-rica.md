@@ -42,7 +42,7 @@ The hoja de delincuencia is different: [most employers ask for it](https://qcost
 
 When a form asks any of these, Alex leaves the field empty and lists it under **"Fill these in yourself before you send"**, with the form's own label. You type those answers yourself, in the browser window.
 
-Alex has never kept government ID numbers, payment details or dates of birth. A cédula has [nine digits and no check digit](https://www.oecd.org/tax/automatic-exchange/crs-implementation-and-assistance/tax-identification-numbers/Costa-Rica-TIN.pdf), so it looks like many phone and order numbers. Alex recognizes one by its name: "Cédula 1-1234-5678" is never kept, while the same digits alone look like any other number. If your currículum shows your cédula with no word beside it, take it out before you import the file. An IBAN is recognized on its own by its check digits.
+Alex is built never to keep government ID numbers, payment details or dates of birth. A cédula has [nine digits and no check digit](https://www.oecd.org/tax/automatic-exchange/crs-implementation-and-assistance/tax-identification-numbers/Costa-Rica-TIN.pdf), so it looks like many phone and order numbers. Alex recognizes one by its name: "Cédula 1-1234-5678" is never kept, while the same digits alone look like any other number. If your currículum shows your cédula with no word beside it, take it out before you import the file. An IBAN is recognized on its own by its check digits.
 
 The details Alex does keep stay on your computer, in an encrypted database where your system supports it. AI models see placeholders instead of your contact details and address. The [privacy by design page](/privacy-by-design) explains how this works.
 

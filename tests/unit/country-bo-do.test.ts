@@ -274,7 +274,7 @@ describe('ID numbers, the way people write them', () => {
     'CI 4567890-1K',
     'mi CI es 4567890',
     'ci: 4567890 lp',
-    'CI 45678',
+    'C.I. 45678',
     'Carnet 45678 LP',
     'Nro de CI LP-4567890',
     'C.I. E-1234567',

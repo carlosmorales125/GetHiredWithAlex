@@ -36,13 +36,13 @@ This release changes that. Alex fills in what your details answer and hands the 
 
 These questions do turn up. One cooperative's [application form](https://www.jep.coop/documents/20182/41979/Solicitud-Empleo.pdf/5e534d24-cf9a-48ce-8925-a47efd9d21bc) from 2019 asks for your estado civil, how many dependants you have, how much you owe, and whether you hold a CONADIS card.
 
-Ecuador's law is on your side with some of them. The [Código del Trabajo](https://faolex.fao.org/docs/pdf/ecu213857.pdf) (article 79) says equal work gets equal pay, whatever your age, sex, ethnicity, religion, politics, sexual orientation, health or disability. According to the law firm [NMS](https://nmslaw.com.ec/blog/2025/08/25/normativa-discriminacion-violencia-acoso-laboral-ecuador/), a labour ministry agreement of 2025 says private employers may not ask candidates for pregnancy or HIV tests, union information or photographs. And the [data protection law](https://procuraduria.utpl.edu.ec/sitios/documentos/NormativasPublicas/Ley%20de%20Org%C3%A1nica%20de%20Protecci%C3%B3n%20de%20Datos.pdf) counts your health, ethnicity, religion and politics as sensitive data. The rest of the list is Alex's own rule.
+Ecuador's law is on your side with some of them. The [Código del Trabajo](https://faolex.fao.org/docs/pdf/ecu213857.pdf) (article 79) says equal work gets equal pay, whatever your age, sex, ethnicity, religion, politics, sexual orientation, health or disability. According to the law firm [NMS](https://nmslaw.com.ec/blog/2025/08/25/normativa-discriminacion-violencia-acoso-laboral-ecuador/), a ministerial order of 2025 from the labour ministry says private employers may not ask candidates for pregnancy or HIV tests, union information or photographs. And the [data protection law](https://procuraduria.utpl.edu.ec/sitios/documentos/NormativasPublicas/Ley%20de%20Org%C3%A1nica%20de%20Protecci%C3%B3n%20de%20Datos.pdf) counts your health, ethnicity, religion and politics as sensitive data. The rest of the list is Alex's own rule.
 
 When a form asks any of these, Alex leaves the field empty and lists it under **"Fill these in yourself before you send"**, with the form's own label. You type those answers yourself, in the browser window.
 
 ## How Alex recognizes a cédula
 
-Alex has never kept government ID numbers, payment details or dates of birth. A cédula has ten digits, and so does an Ecuadorian celular. The last digit of a cédula is a check digit, but about one ordinary phone number in ten passes that check by chance.
+Alex is built never to keep government ID numbers, payment details or dates of birth. A cédula has ten digits, and so does an Ecuadorian celular. The last digit of a cédula is a check digit, but about one ordinary phone number in ten passes that check by chance.
 
 So Alex looks at how the number is written and what stands near it. "Cédula 1714307103" is never kept, nor is "171430710-3" with its dash. The same ten digits run together, with nothing to say what they are, look like a phone number and are treated as one. A person's RUC, which is the cédula followed by 001, is recognized on its own.
 

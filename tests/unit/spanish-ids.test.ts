@@ -634,3 +634,85 @@ it('reads codes and cédulas in spaces below their names (security review)', () 
     expect(removeForbidden(id), id).not.toMatch(/8506150|1 234 567/);
   expect(never('Autogenerado\n8506150RFAAM001')).toBe(true);
 });
+
+describe('the 2.1.0 review', () => {
+  const kept = (text: string) => removeForbidden(text) === text;
+  it.each([
+    'Found an odds ratio of 1.45 (95% CI 1.12-1.88) in 12,400 patients',
+    'RR 2.10, 95% CI: 1.45-3.02',
+    'Incidence 3.45 (CI: 2.95 - 4.05)',
+    'GitLab CI 16.11.2',
+    'Jenkins CI 2.401.3',
+    'CI 45,000 jobs a month',
+    'CI for 12,000,000 builds',
+    'CI, 1,200,000 tests per day',
+    'CI-12345 fix flaky tests',
+    'Pigments: CI 77491, CI 77492',
+    'Abidjan CI 22445566',
+    'Abidjan CI, tél. 07070707',
+    'Abidjan, CI | 07070707',
+    'Abidjan CI 07 07 07 07',
+    'Grant No. 001-1234567-8',
+    'Case No. 001-1234567-8',
+  ])('keeps %s', (line) => {
+    expect(kept(line)).toBe(true);
+    expect(never(line)).toBe(false);
+  });
+
+  it.each([
+    ['DNI: 45678912 - RUC:\n20512333797', '20512333797'],
+    ['DNI: 45678912, Pasaporte:\n123456789', '123456789'],
+    ['C.C. 1.012.345.678 de Bogotá, libreta militar\n1012345679', '1012345679'],
+    ['CC 1012345678, cuenta de ahorros Bancolombia\n12345678901', '12345678901'],
+    ['RUT: 12.345.678-5 - Cuenta vista:\n1234567890', '1234567890'],
+    ['C.I. 4567890 LP, pasaporte\nA123456', 'A123456'],
+    ['Cédula: 001-1234567-8 Pasaporte:\nRD1234567', 'RD1234567'],
+    ['Cel. 987654321 - DNI\n45678912', '45678912'],
+    ['Celular: 3001234567 - C.C.\n1012345678', '1012345678'],
+    ['Cel. 71234567, carnet de identidad\n4567890', '4567890'],
+    ['DNI\nPasaporte\n45678912\nAAB123456', 'AAB123456'],
+    ['C.C.\nLibreta militar\n1012345678\n1012345679', '1012345679'],
+    ['Cédula\nNIT\n1012345678\n900123456', '900123456'],
+    ['RUT\nCuenta corriente\n12.345.678-5\n001234567890', '001234567890'],
+    ['DNI / Pasaporte:\n45678912\nAAB123456', 'AAB123456'],
+    ['Cédula\nPasaporte\n1714307103\nA1234567', 'A1234567'],
+    ['C.I.\nPasaporte\n1.234.567-2\nC123456', 'C123456'],
+    ['Nombre | CI | Celular\nAna | 4567890 | 71234567', '4567890'],
+    ['Nombre | CI | Tel.\nAna | 12345672 | 099123456', '12345672'],
+    ['Nº | CI | Nombre\n1 | 4567890 | Ana', '4567890'],
+    ['Nombre | NIT | Tel.\nAna | 1234567-9 | 5123-4567', '1234567-9'],
+    ['Nombre | DPI | Tel.\nAna | 2345 67890 1401 | 5123-4567', '67890'],
+    ['Nombre | NSS | Tel.\nAna | 123456789 | 8095551234', '123456789'],
+    ['IESS 1714307103', '1714307103'],
+    ['Carnet de discapacidad 1714307103', '1714307103'],
+    ['Certificado de votación No. 1714307103', '1714307103'],
+    ['Licencia profesional tipo E 1714307103', '1714307103'],
+    ['Nº afiliado BPS 1234567', '1234567'],
+    ['C.I. 112340567', '112340567'],
+    ['Identificación\n112340567', '112340567'],
+    ['Licencia B1 1-1234-0567', '0567'],
+    ['Licencia B1: 112340567', '112340567'],
+    ['Ced. jurídica 3-101-123456', '123456'],
+    ['Carnet\n4567890 LP', '4567890'],
+    ['Número de carnet\n4567890', '4567890'],
+    ['Licencia categoría B No. 4567890', '4567890'],
+    ['CED. 00112345678', '00112345678'],
+    ['CED 40212345678', '40212345678'],
+    ['C.I. 00112345678', '00112345678'],
+    ['Documento de identidad\n00112345678', '00112345678'],
+    ['Registro Nacional de Contribuyentes 131246796', '131246796'],
+    ['NSS\n123456789', '123456789'],
+    ['Seguridad Social 123456789', '123456789'],
+    ['Licencia de conducir\n00112345678', '00112345678'],
+    ['IGSS\n234567890', '234567890'],
+    ['Número de afiliado IGSS 12345678', '12345678'],
+    ['Documento\n2345678901401', '2345678901401'],
+    ['Cuenta Banco Guayaquil 0012345678', '0012345678'],
+    ['Cuenta Itaú 1234567', '1234567'],
+    ['Cuenta Banreservas 2001234567', '2001234567'],
+    ['Tarjeta de identidad\n99010112345', '99010112345'],
+  ])('leaves out %j', (text, id) => {
+    expect(removeForbidden(text)).not.toContain(id);
+    expect(never(text)).toBe(true);
+  });
+});

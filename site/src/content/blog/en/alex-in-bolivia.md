@@ -58,6 +58,6 @@ This release also adds [Ecuador](/blog/alex-in-ecuador), [Uruguay](/blog/alex-in
 
 ## In short
 
-Alex now fills Bolivian job forms with your name, email, celular, the pay you want, and your address with its zona and departamento. Your provincia and current pay are asked. Your C.I., NIT, CUA and other personal answers stay with you, and Alex never clicks the send button.
+Alex now fills Bolivian job forms with your name, email, celular, the pay you want, and your address with its zona and departamento. Your provincia, municipio and current pay are asked. Your C.I., NIT, CUA and other personal answers stay with you, and Alex never clicks the send button.
 
 [Download Alex](/download) to try it on your next application in Bolivia, and read how Alex keeps your details on your computer on the [privacy by design page](/privacy-by-design).

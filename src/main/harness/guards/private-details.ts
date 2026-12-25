@@ -2780,10 +2780,14 @@ const holdsSpanishAccount = (value: string) =>
  */
 const DO_CEDULA =
   /(?<![\p{L}\p{N}+]|\d[ ./-])\d{3}([ ./-]| - )\d{7}\1\d(?![\p{L}\p{N}]|[ ./-]\d)/gu;
+/** Other numbers written so ("Grant No. 001-1234567-8"): after these only the right check digit counts. */
+const GRANT_OR_CASE =
+  /(?<!\p{L})(?:grant|award|licen[cs]e|permit|case|policy|part|patent|certificate|contract|project|waybill|awb|expediente|contrato|p[óo]liza|proyecto)(?!\p{L})[^\p{L}\p{N}]*(?:(?:no|n[úu]m(?:ber|ero)?|n)(?!\p{L})[^\p{L}\p{N}]*)?$/iu;
 const holdsDoCedula = (value: string) =>
   [...value.matchAll(DO_CEDULA)].some(
     ({ 0: text, 1: sign, index }) =>
-      (sign!.includes('-') || luhn(digitsOf(text))) &&
+      ((sign!.includes('-') && !GRANT_OR_CASE.test(value.slice(Math.max(0, index - 60), index))) ||
+        luhn(digitsOf(text))) &&
       !namesOtherNumber(value.slice(0, index)) &&
       !inAddress(value, index, text.length),
   );
@@ -2982,6 +2986,7 @@ const holdsCui = (value: string) =>
  * - `value`: what a number is when it is plainly the name's own value (`isOwnValue`).
  * - `notPhone`: also a place's short name before a phone, so beside it a part of a phone is let off.
  * - `alone`: below its name, only a number alone in its line or cell counts.
+ * - `form`: how the number must be written, wherever it is ("95% CI 1.12-1.88" is none).
  * - `bare`: in the lines below, only a number run together or dotted, never one written as a phone
  *   is; with 'cell', one alone in its cell.
  */
@@ -3001,6 +3006,7 @@ type IdNaming = {
   value?: RegExp;
   alone?: true;
   notPhone?: true;
+  form?: RegExp;
   bare?: 'cell' | 'written';
 };
 const SEVEN_OR_MORE = /^\d{7,}$/;
@@ -3026,6 +3032,9 @@ const CR_VALUE = /^0?[1-9]\d{8}$/;
 const orCedula = (digits: RegExp): Shape => ({
   test: (text) => digits.test(text) || cedulaNearName(text),
 });
+/** How a C.I. is written: together, in threes, or with its check digit apart. */
+const CI_FORM = /^(?:\d{6,11}|\d{1,2}([. ])\d{3}\1\d{3}(?:[ .-]?\d)?|\d{7}-\d|\d{9}[ -]\d)$/;
+const CI_DOTTED_FORM = new RegExp(`^\\d{5}$|${CI_FORM.source}`);
 const ID_NAMES: readonly IdNaming[] = (() => {
   const number = '(?:n[úu]m(?:ero|\\.)?|n\\.?\\s?[º°o]\\.?|nro\\.?)';
   const caps = (...names: string[]) => names.map(CAPS_NAME).join('|');
@@ -3033,6 +3042,7 @@ const ID_NAMES: readonly IdNaming[] = (() => {
     '(?:licencia|lic\\.?|permiso|carn[ée]t?|registro|pase|libreta)(?: nacional| federal)?(?: de)? (?:conducir|conducci[óo]n|manejo|manejar|chofer|conductor)|licencia tipo [A-G]\\d?|brevete|breve te';
   const tools =
     '[Gg]it\\p{L}*|[Dd]ocker|[Jj]enkins|[Kk]ubernetes|AWS|Azure|GCP|[Tt]erraform|[Aa]nsible|[Ll]inux|[Bb]ash|[Pp]ython|[Jj]ava\\p{L}*|[Aa]gile|[Ss]crum|[Tt]esting|[Dd]ev[Oo]ps|QA|SQL|CD';
+  const ivorian = '(?:Abidjan|Yamoussoukro|Bouak[ée]|Cocody|Plateau|Ivoire) ?[,(|-]? ?';
   return [
     {
       name: `d ?\\.?\\s?n ?\\.?\\s?i\\.?(?:(?:\\/| o )ce)?|n\\.?\\s?i\\.?\\s?f\\.?|${number} de identificaci[óo]n fiscal`,
@@ -3053,7 +3063,7 @@ const ID_NAMES: readonly IdNaming[] = (() => {
       // Nine digits from 6 or 9 below it are a Spanish, Chilean or Peruvian mobile.
       digits: orCedula(/^(?:\d{7,8}|00\d{7}|[1-5]\d{8}|1\d{9}|\d{12})$/),
       beside: SEVEN_OR_MORE,
-      value: /^(?:\d{7,9}|1\d{9}|\d{12})$/,
+      value: /^(?:\d{7,9}|1\d{9}|\d{11,12})$/,
       letters: ANY_CODE,
     },
     // With its class ("B1", "A-I"). Its number is a DNI or a cédula.
@@ -3061,6 +3071,7 @@ const ID_NAMES: readonly IdNaming[] = (() => {
       name: `(?:${licence})(?: (?:clase )?[A-E](?:-?(?:\\d|I{1,3}))?[a-c]?(?![\\p{L}\\p{N}]))?`,
       flags: 'giu',
       digits: orCedula(/^\d{8}$/),
+      value: /^(?:\d{8,9}|\d{11}|\d{13})$/,
       letters: /^[A-Z]{1,4}\d{7,10}$/,
     },
     { name: 'cartilla', flags: 'giu', digits: /^\d{7}$/, letters: /^[A-Z]\d{7}$/ },
@@ -3112,17 +3123,20 @@ const ID_NAMES: readonly IdNaming[] = (() => {
       name: '[Cc]\\.\\s?[Ii]\\.?',
       flags: 'gu',
       digits: /^\d{6,8}$/,
-      beside: /^\d{5,8}$/,
+      // Also Costa Rica's nine digits and the Dominican Republic's eleven.
+      beside: /^(?:\d{5,9}|\d{11})$/,
+      form: CI_DOTTED_FORM,
       word: true,
       alone: true,
     },
     // Also continuous integration and Côte d'Ivoire: never "CI/CD", in a table of tools, nor
     // before a word in small letters ("500000 CI jobs").
     {
-      name: `(?<!(?:${tools}) ?[|,] ?)${caps('CI')}(?!:?,? [\\d.,]+${COUNTED_AFTER.source.slice(1)})(?! ?\\| ?(?:${tools})(?!\\p{L})|\\s?[/&-]\\s?\\p{L}|\\s(?!(?:es|el|n[úu]m|nro|n[.º°o]|de|del|expedid[oa]|emitid[oa]|ext)(?!\\p{L}))\\p{Ll})`,
+      name: `(?<!(?:${tools}) ?[|,] ?)(?<!${ivorian})${caps('CI')}(?!:?,? [\\d.,]+${COUNTED_AFTER.source.slice(1)})(?! ?\\| ?(?:${tools})(?!\\p{L})|\\s?[/&-]\\s?\\p{L}|\\s(?!(?:es|el|n[úu]m|nro|n[.º°o]|de|del|expedid[oa]|emitid[oa]|ext)(?!\\p{L}))\\p{Ll})`,
       flags: 'gu',
       digits: /^\d{6,8}$/,
-      beside: /^\d{5,8}$/,
+      beside: /^\d{6,8}$/,
+      form: CI_FORM,
       letters: /^(?:E|[A-Z]{2})\d{6,8}$/,
       word: true,
       heading: true,
@@ -3130,9 +3144,39 @@ const ID_NAMES: readonly IdNaming[] = (() => {
       notPhone: true,
     },
     // In small letters also an Italian and a French word: seven digits only, the usual length.
-    { name: '[Cc]i', flags: 'gu', beside: /^\d{7}$/, notPhone: true },
-    { name: 'carn[ée]t?', flags: 'giu', beside: /^\d{5,8}$/ },
-    { name: '[Cc][ée]d\\.?', flags: 'gu', beside: /^\d{11}$/ },
+    { name: '[Cc]i', flags: 'gu', beside: /^\d{7}$/, form: CI_FORM, notPhone: true },
+    {
+      name: 'carn[ée]t?',
+      flags: 'giu',
+      digits: /^\d{6,8}$/,
+      beside: /^\d{5,8}$/,
+      word: true,
+      heading: true,
+      alone: true,
+    },
+    { name: '[Cc][ée]d\\.?|C[EÉ]D\\.?', flags: 'gu', beside: /^\d{11}$/ },
+    { name: 'registro nacional de contribuyentes', flags: 'giu', beside: /^(?:\d{9}|\d{11})$/ },
+    // Ecuador's papers that carry the cédula's number.
+    {
+      name: `${caps('IESS')}|[Cc]arn[ée]t? (?:de discapacidad|del? (?:CONADIS|conadis))|[Cc]ertificado de votaci[óo]n|[Ll]icencia(?: no)?(?: profesional)? tipo [A-G]\\d?`,
+      flags: 'gu',
+      digits: { test: cedulaNearName },
+      beside: /^(?:0[1-9]|1\d|2[0-4])[0-6]\d{7}$/,
+    },
+    {
+      name: `${number} (?:de )?afiliad[oa] (?:al? |del? )?(?:bps|igss|iess)`,
+      flags: 'giu',
+      beside: /^\d{6,13}$/,
+    },
+    { name: caps('BPS'), flags: 'gu', beside: { test: uruguayCi } },
+    // With its class, a licence has the number of the ID card.
+    {
+      name: 'licencia(?: de (?:conducir|manejo))? (?:(?:clase|categor[íi]a|tipo) )?[A-G]\\d?',
+      flags: 'giu',
+      beside: /^(?:\d{7,9}|\d{11}|\d{13})$/,
+      written: CR_CEDULA,
+      heading: true,
+    },
     // The Dominican tax number: a company's nine digits, or a person's cédula.
     {
       name: `${caps('RNC')}|registro nacional de contribuyentes`,
@@ -3162,14 +3206,16 @@ const ID_NAMES: readonly IdNaming[] = (() => {
         test: (text) =>
           /^(?:\d{7,8}|(?:0[1-9]|1\d|2[0-4])[0-6]\d{7})$/.test(text) || ecuadorCedula(text),
       },
+      form: CI_FORM,
       bare: 'written',
     },
     {
-      name: `(?<!(?:${tools}) ?[|,] ?)(?:(?<!, )CI|(?<=, )CI(?! \\|))(?! ?\\| ?(?:${tools})(?!\\p{L}))(?! ?[/&-] ?CD)(?!:?,? [\\d.,]+${COUNTED_AFTER.source.slice(1)})`,
+      name: `(?<!(?:${tools}) ?[|,] ?)(?<!${ivorian})(?:(?<!, )CI|(?<=, )CI(?! \\|))(?! ?\\| ?(?:${tools})(?!\\p{L}))(?! ?[/&-] ?CD)(?!:?,? [\\d.,]+${COUNTED_AFTER.source.slice(1)})`,
       flags: 'gu',
       digits: { test: (text) => uruguayCi(text) || cedulaNearName(text) },
       beside: orCedula(/^\d{7,8}$/),
       word: true,
+      form: CI_FORM,
       bare: 'cell',
     },
     {
@@ -3254,8 +3300,19 @@ const ID_NAMES: readonly IdNaming[] = (() => {
       beside: /^\d{10,12}$/,
     },
     // The Dominican one has nine digits.
-    { name: 'nss', flags: 'giu', digits: /^\d{11}$/, beside: /^(?:\d{9}|\d{11,12})$/, word: true },
-    { name: `${number} (?:de )?(?:la )?seguridad social`, flags: 'giu', beside: /^\d{9}$/ },
+    {
+      name: 'nss',
+      flags: 'giu',
+      digits: /^\d{11}$/,
+      beside: /^(?:\d{9}|\d{11,12})$/,
+      value: /^[0-5]\d{8}$/,
+      word: true,
+    },
+    {
+      name: `(?:${number} (?:de )?(?:la )?)?segur(?:idad|o) social`,
+      flags: 'giu',
+      beside: /^\d{9}$/,
+    },
     { name: `nuss|${number} de afiliaci[óo]n`, flags: 'giu', digits: /^\d{12}$/ },
     { name: caps('NAF'), flags: 'gu', digits: /^\d{12}$/ },
     {
@@ -3376,6 +3433,7 @@ const ID_NAMES: readonly IdNaming[] = (() => {
       flags: 'giu',
       digits: /^\d{13}$/,
       beside: /^(?:\d{9}|\d{12,13})$/,
+      value: /^\d{9}$/,
       word: true,
     },
     {
@@ -3397,7 +3455,7 @@ const ID_NAMES: readonly IdNaming[] = (() => {
     },
     // Run together, a company's number looks like a Colombian mobile ("3101234567").
     {
-      name: 'c[ée]dula jur[íi]dica',
+      name: 'c[ée]d(?:ula|\\.?) jur[íi]dica',
       flags: 'giu',
       beside: /^[2-5]\d{9}$/,
       written: /^[2-5][ -]\d{3}[ -]\d{6}$/,
@@ -3414,6 +3472,7 @@ const ID_NAMES: readonly IdNaming[] = (() => {
       flags: 'giu',
       beside: /(?!)/,
       written: CR_CEDULA,
+      value: /^(?:0?[1-9]\d{8}|\d{11}|\d{13})$/,
     },
     {
       name: `dimex|c[ée]dula de residen(?:cia|te)|documento (?:de (?:identidad|identificaci[óo]n) )?migratorio|${number} de residencia`,
@@ -3450,7 +3509,7 @@ const ID_NAMES: readonly IdNaming[] = (() => {
       account: true,
     },
     {
-      name: '(?:cuenta|cta\\.?)(?: de ahorros?)? (?:en (?:el )?)?(?:banco )?(?:bac|banrural|industrial|bcr|bn|nacional|popular)',
+      name: '(?:cuenta|cta\\.?)(?: de ahorros?)? (?:en (?:el )?)?(?:banco )?(?:bac|bam|banrural|industrial|bcr|bn|nacional|popular|guayaquil|pac[íi]fico|ita[úu]|uni[óo]n|bnb|bisa|mercantil|banreservas|reservas|bhd)',
       flags: 'giu',
       beside: /^\d{7,22}$/,
       account: true,
@@ -3605,8 +3664,16 @@ function idNumbers(line: string): IdNumber[] {
         const cut =
           (/^\d{3}$/.test(first[0]) && /\d[.,]$/.test(line.slice(Math.max(0, start - 2), start))) ||
           /^[.,]\d{3}(?!\d)/.test(line.slice(end, end + 5));
+        // In a table, by itself in its cell: "4567890 | 71234567" are two numbers. Dates beside a
+        // number take 60 characters at most, so no cell's edge is looked for further off.
+        const left = Math.max(index, start - 61);
+        const right = Math.min(index + run.length, end + 61);
+        const edge = line.slice(end, right).indexOf('|');
         const lone =
-          isNothingOrDates(line, index, start) && isNothingOrDates(line, end, index + run.length);
+          (left === index || line.slice(left, start).includes('|')) &&
+          (right === index + run.length || edge >= 0) &&
+          isNothingOrDates(line, left + line.slice(left, start).lastIndexOf('|') + 1, start) &&
+          isNothingOrDates(line, end, edge < 0 ? right : end + edge);
         if (digits.length >= 5 && !cut)
           numbers.push({
             digits,
@@ -3712,6 +3779,7 @@ function idReader(line: string): (id: IdName, place: NamePlace) => boolean {
         id.written?.test(line.slice(start, end)) === true &&
         !NOT_OWN_WRITING.test(line.slice(Math.max(0, start - 30), start)) &&
         !/^[ .-]\d/.test(line.slice(end));
+      if (id.form && !code && !id.form.test(line.slice(start, end))) return false;
       if (id.bare && place !== 'line' && !isBare(line, start, end, id.bare)) return false;
       if (id.bare && NOT_CEDULA.test(line.slice(start, end))) return false;
       if (id.bare === 'cell' && /\p{Sc} ?$/u.test(line.slice(0, start))) return false;
@@ -3782,6 +3850,8 @@ const isOwnValue = ({ value }: IdName, text: string) =>
   !US_PHONE.test(text) &&
   value.test(digitsOf(text));
 
+/** A phone's word: the number after it is a phone. */
+const OWNS_NUMBER = new RegExp(PHONE_WORD, 'iu');
 /** How many lines below its name a number is looked for, and below a label alone on its line. */
 const ID_LINES = 3;
 const LABEL_LINES = 15;
@@ -3795,15 +3865,26 @@ const LABEL_LINES = 15;
  */
 function idLines(text: string): boolean[] {
   // `column`: the cell of a table's heading row that is only the name, of `width` cells.
-  type Waiting = { left: number; labels: number; table: boolean; column: number; width: number };
+  type Waiting = {
+    left: number;
+    labels: number;
+    table: boolean;
+    column: number;
+    width: number;
+    /** Which label of the text the name is: "Pasaporte" below "DNI" is the next one. */
+    label: number;
+  };
   const waiting = new Map<IdName, Waiting>();
   let above: IdName[] = [];
+  let labels = 0;
   return text.split('\n').map((written) => {
     const cells = written.trim().split(SEPARATOR).map(plainValue);
     const line = cells.join(' | ');
     if (!/[\p{L}\p{N}]/u.test(line)) return false;
     const holds = /\d/.test(line) ? idReader(line) : () => false;
     let named = false;
+    const takers = new Set<IdName>();
+    let first = Infinity;
     for (const [id, name] of waiting) {
       const taken =
         (above.includes(id) && (holds(id, 'above') || isOwnValue(id, line))) ||
@@ -3815,7 +3896,14 @@ function idLines(text: string): boolean[] {
           ? // A phone beside an email address is a contact line, but in a table.
             (name.table || !line.includes('@')) && holds(id, 'lines above')
           : holds(id, 'labels above'));
-      named ||= taken;
+      if (!taken) continue;
+      named = true;
+      takers.add(id);
+      if (!name.table) first = Math.min(first, name.label);
+    }
+    for (const [id, name] of waiting) {
+      // One number is one label's: "DNI", "Pasaporte" and then two numbers.
+      const taken = takers.has(id) && (name.table || name.label === first);
       name.left = !taken ? name.left - 1 : name.table ? ID_LINES : 0;
       // A number alone on its line is the name's: the next one is a phone. After any other, a name
       // waits on for a number alone on its line.
@@ -3828,10 +3916,22 @@ function idLines(text: string): boolean[] {
       if (Math.max(name.left, name.labels) <= 0) waiting.delete(id);
     }
     above = [];
-    const names = idNamesIn(line).map((id) => ({ id, taken: holds(id, 'line') }));
+    const names = idNamesIn(line).map((id) => {
+      const last = [...line.matchAll(id.named)].at(-1)!;
+      return { id, taken: holds(id, 'line'), at: last.index, to: last.index + last[0].length };
+    });
+    names.sort((a, b) => a.at - b.at);
     const found = names.some(({ taken }) => taken);
     named ||= found;
-    for (const { id, taken } of names) {
+    let reach = -1;
+    for (const { id, taken, at, to } of names) {
+      // "Cédula de identidad" and "Documento: DNI" are one label, "DNI / Pasaporte" two.
+      if (
+        reach < 0 ||
+        (at >= reach && !/^[\s:.]*(?:del?\s)?[\s:.]*$/iu.test(line.slice(reach, at)))
+      )
+        labels++;
+      reach = Math.max(reach, to);
       const alone = isOnlyName(id, line);
       if (alone) above.push(id);
       const table = cells.length > 1 || (waiting.get(id)?.table ?? false);
@@ -3839,7 +3939,13 @@ function idLines(text: string): boolean[] {
       // "Cédula | 1-1234-0567 | Heredia" heads no column.
       const column = /\d/.test(line) ? -1 : cells.findIndex((cell) => isOnlyName(id, cell));
       // "DNI: 45678912" has its number, whichever row of `ID_NAMES` read it: a phone comes next.
-      const has = !table && (taken || (found && /\d/.test(line.slice(line.search(id.named)))));
+      // One before it is its own only when no other name or phone's word is there.
+      const before = line.slice(0, at);
+      const has =
+        !table &&
+        found &&
+        (/\d/.test(line.slice(to)) ||
+          (taken && !OWNS_NUMBER.test(before) && idNamesIn(before).length === 0));
       if (has) waiting.delete(id);
       else if (waits)
         waiting.set(id, {
@@ -3848,6 +3954,7 @@ function idLines(text: string): boolean[] {
           left: ID_LINES,
           labels: alone ? LABEL_LINES : 0,
           table,
+          label: labels,
         });
     }
     return (

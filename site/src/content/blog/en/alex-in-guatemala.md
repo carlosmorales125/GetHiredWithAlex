@@ -42,7 +42,7 @@ You may still be asked. The [Constitutional Court's own application form](https:
 
 When a form asks any of these, Alex leaves the field empty and lists it under **"Fill these in yourself before you send"**, with the form's own label. You type those answers yourself, in the browser window.
 
-Alex has never kept government ID numbers, payment details or dates of birth. The CUI on your DPI [has thirteen digits](https://www.renap.gob.gt/sites/default/files/boletines-publicaciones/inforenap_163_-_08042021_-_que_es_el_cui.pdf): eight, one check digit, and four for the departamento and municipio where you were born. Alex recognizes one by its name ("DPI 1234 56789 0101") and, in most cases, by its digits alone. Your NIT and IGSS numbers look like many other numbers, so Alex recognizes those by their names.
+Alex is built never to keep government ID numbers, payment details or dates of birth. The CUI on your DPI [has thirteen digits](https://www.renap.gob.gt/sites/default/files/boletines-publicaciones/inforenap_163_-_08042021_-_que_es_el_cui.pdf): eight, one check digit, and four for the departamento and municipio where you were born. Alex recognizes one by its name ("DPI 1234 56789 0101") and, in most cases, by its digits alone. Your NIT and IGSS numbers look like many other numbers, so Alex recognizes those by their names.
 
 The details Alex does keep stay on your computer, in an encrypted database where your system supports it. AI models see placeholders instead of your contact details and address. The [privacy by design page](/privacy-by-design) explains how this works.
 

@@ -2782,7 +2782,7 @@ const DO_CEDULA =
   /(?<![\p{L}\p{N}+]|\d[ ./-])\d{3}([ ./-]| - )\d{7}\1\d(?![\p{L}\p{N}]|[ ./-]\d)/gu;
 /** Other numbers written so ("Grant No. 001-1234567-8"): after these only the right check digit counts. */
 const GRANT_OR_CASE =
-  /(?<!\p{L})(?:grant|award|licen[cs]e|permit|case|policy|part|patent|certificate|contract|project|waybill|awb|expediente|contrato|p[óo]liza|proyecto)(?!\p{L})[^\p{L}\p{N}]*(?:(?:no|n[úu]m(?:ber|ero)?|n)(?!\p{L})[^\p{L}\p{N}]*)?$/iu;
+  /(?<!\p{L})(?:grant|award|licen[cs]e|permit|case|policy|part|patent|certificate|contract|project|docket|claim|cert|certificado|badge|member(?:ship)?|lading|waybill|awb|expediente|contrato|p[óo]liza|proyecto)(?!\p{L})[^\p{L}\p{N}]*(?:(?:no|n[úu]m(?:ber|ero)?|n)(?!\p{L})[^\p{L}\p{N}]*)?$/iu;
 const holdsDoCedula = (value: string) =>
   [...value.matchAll(DO_CEDULA)].some(
     ({ 0: text, 1: sign, index }) =>
@@ -3034,7 +3034,7 @@ const orCedula = (digits: RegExp): Shape => ({
 });
 /** How a C.I. is written: together, in threes, or with its check digit apart. */
 const CI_FORM = /^(?:\d{6,11}|\d{1,2}([. ])\d{3}\1\d{3}(?:[ .-]?\d)?|\d{7}-\d|\d{9}[ -]\d)$/;
-const CI_DOTTED_FORM = new RegExp(`^\\d{5}$|${CI_FORM.source}`);
+const CI_DOTTED_FORM = new RegExp(`^\\d{5}$|^0?[1-9]-\\d{4}-\\d{4}$|${CI_FORM.source}`);
 const ID_NAMES: readonly IdNaming[] = (() => {
   const number = '(?:n[úu]m(?:ero|\\.)?|n\\.?\\s?[º°o]\\.?|nro\\.?)';
   const caps = (...names: string[]) => names.map(CAPS_NAME).join('|');
@@ -3042,7 +3042,11 @@ const ID_NAMES: readonly IdNaming[] = (() => {
     '(?:licencia|lic\\.?|permiso|carn[ée]t?|registro|pase|libreta)(?: nacional| federal)?(?: de)? (?:conducir|conducci[óo]n|manejo|manejar|chofer|conductor)|licencia tipo [A-G]\\d?|brevete|breve te';
   const tools =
     '[Gg]it\\p{L}*|[Dd]ocker|[Jj]enkins|[Kk]ubernetes|AWS|Azure|GCP|[Tt]erraform|[Aa]nsible|[Ll]inux|[Bb]ash|[Pp]ython|[Jj]ava\\p{L}*|[Aa]gile|[Ss]crum|[Tt]esting|[Dd]ev[Oo]ps|QA|SQL|CD';
-  const ivorian = '(?:Abidjan|Yamoussoukro|Bouak[ée]|Cocody|Plateau|Ivoire) ?[,(|-]? ?';
+  // "CI 250000 tests", "CI (1234567 builds)": counts, said of continuous integration.
+  const notJobs =
+    '(?!CI[\\s\\p{P}]{1,3}[\\d.,]+ (?:builds?|tests?|jobs?|pipelines?|runs?|deploy\\p{L}*|commits?)(?!\\p{L}))';
+  const ivorian =
+    '(?:Abidjan|Yamoussoukro|Bouak[ée]|Cocody|Plateau|Ivoire|Daloa|Korhogo|San[- ]P[ée]dro)(?: \\d\\d)? ?[,(|-]? ?';
   return [
     {
       name: `d ?\\.?\\s?n ?\\.?\\s?i\\.?(?:(?:\\/| o )ce)?|n\\.?\\s?i\\.?\\s?f\\.?|${number} de identificaci[óo]n fiscal`,
@@ -3071,7 +3075,7 @@ const ID_NAMES: readonly IdNaming[] = (() => {
       name: `(?:${licence})(?: (?:clase )?[A-E](?:-?(?:\\d|I{1,3}))?[a-c]?(?![\\p{L}\\p{N}]))?`,
       flags: 'giu',
       digits: orCedula(/^\d{8}$/),
-      value: /^(?:\d{8,9}|\d{11}|\d{13})$/,
+      value: /^(?:[1-5]\d{8}|1\d{9}|\d{11}|\d{13})$/,
       letters: /^[A-Z]{1,4}\d{7,10}$/,
     },
     { name: 'cartilla', flags: 'giu', digits: /^\d{7}$/, letters: /^[A-Z]\d{7}$/ },
@@ -3132,7 +3136,7 @@ const ID_NAMES: readonly IdNaming[] = (() => {
     // Also continuous integration and Côte d'Ivoire: never "CI/CD", in a table of tools, nor
     // before a word in small letters ("500000 CI jobs").
     {
-      name: `(?<!(?:${tools}) ?[|,] ?)(?<!${ivorian})${caps('CI')}(?!:?,? [\\d.,]+${COUNTED_AFTER.source.slice(1)})(?! ?\\| ?(?:${tools})(?!\\p{L})|\\s?[/&-]\\s?\\p{L}|\\s(?!(?:es|el|n[úu]m|nro|n[.º°o]|de|del|expedid[oa]|emitid[oa]|ext)(?!\\p{L}))\\p{Ll})`,
+      name: `(?<!(?:${tools}) ?[|,] ?)(?<!${ivorian})${notJobs}${caps('CI')}(?!:?,? [\\d.,]+${COUNTED_AFTER.source.slice(1)})(?! ?\\| ?(?:${tools})(?!\\p{L})|\\s?[/&-]\\s?\\p{L}|\\s(?!(?:es|el|n[úu]m|nro|n[.º°o]|de|del|expedid[oa]|emitid[oa]|ext)(?!\\p{L}))\\p{Ll})`,
       flags: 'gu',
       digits: /^\d{6,8}$/,
       beside: /^\d{6,8}$/,
@@ -3161,7 +3165,7 @@ const ID_NAMES: readonly IdNaming[] = (() => {
       name: `${caps('IESS')}|[Cc]arn[ée]t? (?:de discapacidad|del? (?:CONADIS|conadis))|[Cc]ertificado de votaci[óo]n|[Ll]icencia(?: no)?(?: profesional)? tipo [A-G]\\d?`,
       flags: 'gu',
       digits: { test: cedulaNearName },
-      beside: /^(?:0[1-9]|1\d|2[0-4])[0-6]\d{7}$/,
+      beside: { test: cedulaNearName },
     },
     {
       name: `${number} (?:de )?afiliad[oa] (?:al? |del? )?(?:bps|igss|iess)`,
@@ -3173,7 +3177,8 @@ const ID_NAMES: readonly IdNaming[] = (() => {
     {
       name: 'licencia(?: de (?:conducir|manejo))? (?:(?:clase|categor[íi]a|tipo) )?[A-G]\\d?',
       flags: 'giu',
-      beside: /^(?:\d{7,9}|\d{11}|\d{13})$/,
+      // Nine digits from 6 are mobiles: "Licencia B | 612 345 678".
+      beside: /^(?:\d{7}|[1-5]\d{8}|\d{11}|\d{13})$/,
       written: CR_CEDULA,
       heading: true,
     },
@@ -3210,7 +3215,7 @@ const ID_NAMES: readonly IdNaming[] = (() => {
       bare: 'written',
     },
     {
-      name: `(?<!(?:${tools}) ?[|,] ?)(?<!${ivorian})(?:(?<!, )CI|(?<=, )CI(?! \\|))(?! ?\\| ?(?:${tools})(?!\\p{L}))(?! ?[/&-] ?CD)(?!:?,? [\\d.,]+${COUNTED_AFTER.source.slice(1)})`,
+      name: `(?<!(?:${tools}) ?[|,] ?)(?<!${ivorian})${notJobs}(?:(?<!, )CI|(?<=, )CI(?! \\|))(?! ?\\| ?(?:${tools})(?!\\p{L}))(?! ?[/&-] ?CD)(?!:?,? [\\d.,]+${COUNTED_AFTER.source.slice(1)})`,
       flags: 'gu',
       digits: { test: (text) => uruguayCi(text) || cedulaNearName(text) },
       beside: orCedula(/^\d{7,8}$/),
@@ -3309,10 +3314,12 @@ const ID_NAMES: readonly IdNaming[] = (() => {
       word: true,
     },
     {
-      name: `(?:${number} (?:de )?(?:la )?)?segur(?:idad|o) social`,
+      name: `${number} (?:de )?(?:la )?seguridad social`,
       flags: 'giu',
       beside: /^\d{9}$/,
     },
+    // The bare name is an employer too, and nine digits from 6 on are mobiles.
+    { name: 'segur(?:idad|o) social', flags: 'giu', beside: /^[0-5]\d{8}$/ },
     { name: `nuss|${number} de afiliaci[óo]n`, flags: 'giu', digits: /^\d{12}$/ },
     { name: caps('NAF'), flags: 'gu', digits: /^\d{12}$/ },
     {
@@ -3509,7 +3516,7 @@ const ID_NAMES: readonly IdNaming[] = (() => {
       account: true,
     },
     {
-      name: '(?:cuenta|cta\\.?)(?: de ahorros?)? (?:en (?:el )?)?(?:banco )?(?:bac|bam|banrural|industrial|bcr|bn|nacional|popular|guayaquil|pac[íi]fico|ita[úu]|uni[óo]n|bnb|bisa|mercantil|banreservas|reservas|bhd)',
+      name: '(?<!(?:ejecutiv[oa]s?|oficial|gerente|asesora?|analista) de )(?:cuenta|cta\\.?)(?: de ahorros?)? (?:en (?:el )?)?(?:banco )?(?:bac|bam|banrural|industrial|bcr|bn|nacional|popular|guayaquil|pac[íi]fico|ita[úu]|uni[óo]n|bnb|bisa|mercantil|banreservas|reservas|bhd)',
       flags: 'giu',
       beside: /^\d{7,22}$/,
       account: true,
@@ -3882,28 +3889,39 @@ function idLines(text: string): boolean[] {
     const line = cells.join(' | ');
     if (!/[\p{L}\p{N}]/u.test(line)) return false;
     const holds = /\d/.test(line) ? idReader(line) : () => false;
+    const readers = new Map<number, ReturnType<typeof idReader>>();
+    /** A name that heads a column is read in its own cell: the next one may be a phone's. */
+    const inColumn = ({ column, width }: Waiting) => {
+      if (column < 0 || cells.length === 1 || cells.length !== width) return holds;
+      if (!readers.has(column)) readers.set(column, idReader(cells[column]!));
+      return readers.get(column)!;
+    };
     let named = false;
     const takers = new Set<IdName>();
     let first = Infinity;
     for (const [id, name] of waiting) {
       const taken =
-        (above.includes(id) && (holds(id, 'above') || isOwnValue(id, line))) ||
+        (above.includes(id) && (inColumn(name)(id, 'above') || isOwnValue(id, line))) ||
         (name.left > 0 &&
           cells.length > 1 &&
           cells.length <= name.width &&
           isOwnValue(id, cells[name.column] ?? '')) ||
         (name.left > 0
           ? // A phone beside an email address is a contact line, but in a table.
-            (name.table || !line.includes('@')) && holds(id, 'lines above')
+            (name.table || !line.includes('@')) && inColumn(name)(id, 'lines above')
           : holds(id, 'labels above'));
       if (!taken) continue;
       named = true;
       takers.add(id);
       if (!name.table) first = Math.min(first, name.label);
     }
+    // One number is one label's: "DNI", "Pasaporte" and then two numbers. When only a later label
+    // knows its shape, any of them may be next, so all wait on.
+    let earliest = first;
+    for (const { table, labels: wait, label } of waiting.values())
+      if (!table && wait > 0) earliest = Math.min(earliest, label);
     for (const [id, name] of waiting) {
-      // One number is one label's: "DNI", "Pasaporte" and then two numbers.
-      const taken = takers.has(id) && (name.table || name.label === first);
+      const taken = takers.has(id) && (name.table || (name.label === first && first === earliest));
       name.left = !taken ? name.left - 1 : name.table ? ID_LINES : 0;
       // A number alone on its line is the name's: the next one is a phone. After any other, a name
       // waits on for a number alone on its line.
@@ -3928,14 +3946,19 @@ function idLines(text: string): boolean[] {
       // "Cédula de identidad" and "Documento: DNI" are one label, "DNI / Pasaporte" two.
       if (
         reach < 0 ||
-        (at >= reach && !/^[\s:.]*(?:del?\s)?[\s:.]*$/iu.test(line.slice(reach, at)))
+        (at >= reach && !/^[\s:.(]*(?:del?\s)?[\s:.(]*$/iu.test(line.slice(reach, at)))
       )
         labels++;
       reach = Math.max(reach, to);
       const alone = isOnlyName(id, line);
       if (alone) above.push(id);
       const table = cells.length > 1 || (waiting.get(id)?.table ?? false);
-      const waits = alone || !(id.word || id.heading) || cells.some((cell) => isOnlyName(id, cell));
+      const waits =
+        alone ||
+        // "Pasaporte RD1234567 - RNC:"
+        (found && /:\s*$/.test(written) && /^[\s:]*$/.test(line.slice(to))) ||
+        !(id.word || id.heading) ||
+        cells.some((cell) => isOnlyName(id, cell));
       // "Cédula | 1-1234-0567 | Heredia" heads no column.
       const column = /\d/.test(line) ? -1 : cells.findIndex((cell) => isOnlyName(id, cell));
       // "DNI: 45678912" has its number, whichever row of `ID_NAMES` read it: a phone comes next.

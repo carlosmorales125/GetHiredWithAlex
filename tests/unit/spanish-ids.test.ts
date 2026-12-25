@@ -636,6 +636,11 @@ it('reads codes and cédulas in spaces below their names (security review)', () 
 });
 
 describe('the 2.1.0 review', () => {
+  it('takes one number for a name in brackets', () => {
+    const text = 'Documento de identidad (DNI)\n45678912\n01 234 5678';
+    expect(removeForbidden(text)).toContain('01 234 5678');
+  });
+
   const kept = (text: string) => removeForbidden(text) === text;
   it.each([
     'Found an odds ratio of 1.45 (95% CI 1.12-1.88) in 12,400 patients',
@@ -654,6 +659,25 @@ describe('the 2.1.0 review', () => {
     'Abidjan CI 07 07 07 07',
     'Grant No. 001-1234567-8',
     'Case No. 001-1234567-8',
+    'Auxiliar administrativa, Seguridad Social, 912 345 678',
+    'Referencia: Ana Gil, Seguridad Social, 612 345 678',
+    'Licencia B | 612 345 678',
+    'Licencia B, Tel. 612345678',
+    'Licencia clase B - 912345678',
+    'Ana Ruiz | Licencia B | 912345678 | ana@example.com',
+    'Permiso de conducir B\n612 345 678',
+    'Licencia de conducir A2\n987654321',
+    'Brevete A-I\n987654321',
+    'Referencia | Carnet | Teléfono\nLuis | B | 71234567',
+    'Nombre | CI | Tel.\nAna | en trámite | 71234567',
+    'Nombre | Tel. | CI\nAna | 71234567 | sí',
+    'Referencia | RNC | Teléfono\nLuis | - | 212555018',
+    'Enfermera, IESS, 0962345678',
+    'Ejecutiva de cuenta Banco Unión, 71234567',
+    'CI 250000 tests',
+    'CI (1234567 builds)',
+    'Daloa, CI 32445566',
+    'Abidjan 01 CI 22445566',
   ])('keeps %s', (line) => {
     expect(kept(line)).toBe(true);
     expect(never(line)).toBe(false);
@@ -711,6 +735,18 @@ describe('the 2.1.0 review', () => {
     ['Cuenta Itaú 1234567', '1234567'],
     ['Cuenta Banreservas 2001234567', '2001234567'],
     ['Tarjeta de identidad\n99010112345', '99010112345'],
+    ['C.C.: 1012345678\nLicencia de conducción\n1012345676', '1012345676'],
+    [
+      'Nombre\nCédula de identidad\nPasaporte\nCiudad\nAna Ruiz\n12.345.678-5\nP12345678',
+      'P12345678',
+    ],
+    ['Nombre\nCédula\nPasaporte\nCiudad\nAna Ruiz\n001-1234567-8\nRD1234567', 'RD1234567'],
+    ['Nombre\nC.I.\nPasaporte\nCiudad\nAna Ruiz\n4567890 LP\nA123456', 'A123456'],
+    ['IGSS\nPasaporte\n234567890\n234567891', '234567891'],
+    ['Pasaporte RD1234567 - RNC:\n131246796', '131246796'],
+    ['Pasaporte A123456 - NUA:\n36984512', '36984512'],
+    ['Cédula: 1012345678 - RUT:\n52123456', '52123456'],
+    ['C.I. 1-1234-0567', '0567'],
   ])('leaves out %j', (text, id) => {
     expect(removeForbidden(text)).not.toContain(id);
     expect(never(text)).toBe(true);

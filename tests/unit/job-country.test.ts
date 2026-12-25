@@ -1061,6 +1061,26 @@ describe('jobCountryOf, Bolivia and the Dominican Republic', () => {
   });
 });
 
+describe('jobCountryOf, Paraguay and Venezuela', () => {
+  const at = (location: string) =>
+    jobCountryOf({ location, url: '', formLanguage: 'es', home: null });
+  it.each<[string, CountryCode | null]>([
+    ['Asunción, Paraguay', 'PY'],
+    ['Ciudad del Este', 'PY'],
+    ['Caracas', 'VE'],
+    ['Maracaibo', 'VE'],
+    ['Valencia, VE', 'VE'],
+    ['Mestre, VE', null],
+    ['Asunción', null],
+    ['Trujillo', null],
+    ['Concepción', null],
+    ['Barcelona', 'ES'],
+    ['Distrito Federal', null],
+  ])('%s', (location, country) => {
+    expect(at(location)).toBe(country);
+  });
+});
+
 describe('jobCountryOf, Ecuador and Uruguay', () => {
   it('reads their cities, and leaves shared names to the place beside them', () => {
     const cases: [string, string | null][] = [

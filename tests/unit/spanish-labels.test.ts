@@ -392,9 +392,17 @@ describe('what the guards caught before stays caught (security review)', () => {
 });
 
 describe('words one country uses for something else', () => {
-  it('reads "Zona" and "Sector" as the neighbourhood only in Bolivia and the Dominican Republic', () => {
+  it('lets no model place the parts Your details keep in no field, in Venezuela and Paraguay', () => {
+    for (const label of ['Municipio', 'Parroquia', 'Municipio / Parroquia', 'Teléfono habitación'])
+      expect(mayPlace(label, 'es', 'VE'), `${label} VE`).toBe(false);
+    for (const label of ['Distrito / Departamento', 'Teléfono línea baja'])
+      expect(mayPlace(label, 'es', 'PY'), `${label} PY`).toBe(false);
+  });
+  it('reads "Zona" and "Sector" as the neighbourhood only where forms use them so', () => {
     expect(countryKey(null, 'Zona', 'BO')).toBe('area');
     expect(countryKey(null, 'Sector', 'DO')).toBe('area');
+    expect(countryKey(null, 'Sector', 'VE')).toBe('area');
+    expect(countryKey(null, 'Zona', 'VE')).toBeNull();
     for (const country of ['ES', 'MX', 'AR', 'CL', 'CO', 'PE', 'GQ', 'US'])
       for (const label of ['Zona', 'Sector'])
         expect(countryKey(null, label, country), `${label} ${country}`).toBeNull();

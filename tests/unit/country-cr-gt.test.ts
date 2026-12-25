@@ -458,7 +458,7 @@ describe('ID numbers', () => {
       'Portador de la cédula de identidad número 7-0161-0395, vecina de Limón',
       'Cédula\n1-1234-0567',
       'Cédula\nEscazú\nSoltera\n1-1234-0567',
-      'Nombre | Cédula\nMariana | 1-1234-0567\nPedro | 112340567',
+      'Nombre | Cédula\nMariana | 1-1234-0567\nPedro | 701610395',
       'Cédula 1-1234-0567, DIMEX 155812345678',
       'Cédula 2-0455-0175 y 3-0455-0175',
       'Licencia de conducir B1 1-1234-0567',
@@ -472,6 +472,15 @@ describe('ID numbers', () => {
       'Cédula\nHeredia\n0112340567',
       'Cédula\nHeredia\n204550175',
       'Cédula jurídica\n3-101-123456',
+      'Cédula\n701610395',
+      'Cédula\n801230456',
+      'Cédula\n211230456',
+      'Cédula:\n\n701610395',
+      'Ced.\n701610395',
+      'Número de asegurado\n701610395',
+      'Número de asegurado\n0701610395',
+      'Nombre | Cédula | Teléfono\nAna | 701610395',
+      'Nombre | Cédula | Teléfono\nAna | 1-1234-5678 | 612345678',
       'Número de asegurado\n112340567',
     ])
       refused(text);
@@ -517,6 +526,13 @@ describe('ID numbers', () => {
       'DIMEX en trámite\n1-404-555-0142',
       'Cédula en trámite\n2-2345-6789',
       'Cédula vigente | 612 345 678',
+      'Cédula\nTel. 612345678',
+      'Cédula\n+34612345678',
+      'Cédula\n(+34) 612 345 678',
+      'Cédula\nHeredia\n612345678',
+      'Número de asegurado\n1-404-555-0142',
+      'Nombre | Cédula | Teléfono\nAna | en trámite | 612345678',
+      'Nombre | Cédula | Teléfono\nAna |  | 612345678',
       'Cédula en trámite | 612345678 | Madrid',
       'Cédula en trámite, celular 6123-4567',
       'Trámites de cédula, 2019 - 2021',
@@ -536,6 +552,20 @@ describe('ID numbers', () => {
             for (const line of [`${label}:\n${value}`, `${label}: ${value}`])
               if (removeForbidden(line).includes(value)) left.push(line);
     expect(left).toEqual([]);
+  });
+
+  it('leave a phone below a cédula that has its number', () => {
+    for (const [id, phone] of [
+      ['Cédula: 1-1234-5678\nHeredia', '612345678'],
+      ['Cédula: 1012345678', '3001234567'],
+      ['Cédula\n1-1234-5678', '612345678'],
+      ['Cédula | 1-1234-5678 | Heredia', '612345678 | ana@example.com'],
+      ['Nombre | Cédula | Teléfono\nAna | 1-1234-5678 | 612345678', 'Eva | en trámite | 712345678'],
+    ] as const) {
+      const left = removeForbidden(`${id}\n${phone}`);
+      expect(left).toContain(phone);
+      expect(left).not.toMatch(/1-1234-5678|1012345678/);
+    }
   });
 
   it('leave the phone in the first lines of a resume, below an ID of any of these countries', () => {

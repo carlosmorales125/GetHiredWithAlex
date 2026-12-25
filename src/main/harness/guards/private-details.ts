@@ -2891,6 +2891,7 @@ const holdsCui = (value: string) =>
  * - `heading`: a word so common that on its own line only a number right beside it counts.
  * - `written`: the ID's own way of writing, which counts near the name though a phone may be grouped so.
  * - `joined`: in the lines below, `digits` counts only run together, since phones there are in groups.
+ * - `value`: what a number is when it is plainly the name's own value (`isOwnValue`).
  */
 type IdNaming = {
   name: string;
@@ -2903,6 +2904,7 @@ type IdNaming = {
   heading?: true;
   written?: RegExp;
   joined?: true;
+  value?: RegExp;
 };
 const SEVEN_OR_MORE = /^\d{7,}$/;
 const SIX_OR_MORE = /^\d{6,}$/;
@@ -2917,10 +2919,12 @@ const CR_CEDULA = /^0?(?:[13-8][ -]\d{4}|2[ -][01]\d{3})[ -]\d{4}$/;
  * And run together, where phones stand too: "Cédula" and a phone below it start most resumes in
  * Colombia, Chile and Ecuador. So nine digits from 1 to 5 that are no landline of Portugal (2x) or
  * Chile (22 and 23, 32 to 35, 41 to 45, 51 to 58), or ten from 0 with a volume below 2000. Those
- * from 6 to 9 are mobiles in Spain, Chile and Peru, and count only right beside the name.
+ * from 6 to 9 are mobiles in Spain, Chile and Peru, and count only right beside the name, or as its
+ * own value (`CR_VALUE`).
  */
 const CR_RUN_TOGETHER =
   /^(?:(?!2[1-9]|3[2-5]|4[1-35]|5[1-35-8])[1-5]\d{8}|0(?:[1-5][01]|80)\d{7})$/;
+const CR_VALUE = /^0?[1-9]\d{8}$/;
 const ID_NAMES: readonly IdNaming[] = (() => {
   const number = '(?:n[úu]m(?:ero|\\.)?|n\\.?\\s?[º°o]\\.?|nro\\.?)';
   const caps = (...names: string[]) => names.map(CAPS_NAME).join('|');
@@ -3165,6 +3169,7 @@ const ID_NAMES: readonly IdNaming[] = (() => {
       beside: /^\d{6,10}$/,
       written: CR_CEDULA,
       joined: true,
+      value: CR_VALUE,
     },
     // Run together, a company's number looks like a Colombian mobile ("3101234567").
     {
@@ -3178,6 +3183,7 @@ const ID_NAMES: readonly IdNaming[] = (() => {
       flags: 'giu',
       beside: /^(?:0?[1-8]\d{8}|3\d{9}|1\d{10,11})$/,
       written: CR_CEDULA,
+      value: CR_VALUE,
     },
     {
       name: 'documento|identificaci[óo]n|identidad|segur(?:idad|o) social',
@@ -3203,6 +3209,7 @@ const ID_NAMES: readonly IdNaming[] = (() => {
       digits: new RegExp(`${CR_RUN_TOGETHER.source}|^1\\d{10,11}$`),
       written: CR_CEDULA,
       joined: true,
+      value: new RegExp(`${CR_VALUE.source}|^1\\d{10,11}$`),
     },
     { name: caps('CCSS'), flags: 'gu', beside: /^(?:[1-8]\d{8}|1\d{11})$/ },
     // Both countries' names for accounts. Costa Rica's "cuenta cliente" has seventeen digits (unverified).
@@ -3407,6 +3414,8 @@ function idNumbers(line: string): IdNumber[] {
 
 /** A number that goes on, or a phone's word or country code, right before one written as an ID is. */
 const NOT_OWN_WRITING = new RegExp(`(?:\\d[ .-]|\\+\\d{1,3}[ .-]?|${PHONE_WORD}[\\s:.#]*)$`, 'iu');
+/** "1-404-555-0142", as long as a DIMEX. */
+const US_PHONE = /^1([ .-])\d{3}\1\d{3}\1\d{4}$/;
 /** Where a name was, for a number: on its line, in the lines above it, or alone on the one right above. */
 type NamePlace = 'line' | 'lines above' | 'above' | 'labels above';
 /**
@@ -3450,8 +3459,7 @@ function idReader(line: string): (id: IdName, place: NamePlace) => boolean {
         );
       // Not "+55 11 91234 5678" or "1-404-555-0142", as long as a CUI or a DIMEX.
       const abroad =
-        digits.length >= 11 &&
-        (line[start - 1] === '+' || /^1([ .-])\d{3}\1\d{3}\1\d{4}$/.test(line.slice(start, end)));
+        digits.length >= 11 && (line[start - 1] === '+' || US_PHONE.test(line.slice(start, end)));
       if (place === 'above' && fits && lone && !abroad) return true;
       const near =
         fits &&
@@ -3466,6 +3474,16 @@ function idReader(line: string): (id: IdName, place: NamePlace) => boolean {
     });
 }
 
+/**
+ * Whether a whole line or cell is a number that is a name's own value: right below the name alone on
+ * its line, or in the column the name heads. Not with a phone's word, "+" or brackets.
+ */
+const isOwnValue = ({ value }: IdName, text: string) =>
+  value !== undefined &&
+  /^\d[\d .-]*$/.test(text) &&
+  !US_PHONE.test(text) &&
+  value.test(digitsOf(text));
+
 /** How many lines below its name a number is looked for, and below a label alone on its line. */
 const ID_LINES = 3;
 const LABEL_LINES = 15;
@@ -3478,7 +3496,9 @@ const LABEL_LINES = 15;
  * lost now and then is accepted.
  */
 function idLines(text: string): boolean[] {
-  const waiting = new Map<IdName, { left: number; labels: number; table: boolean }>();
+  // `column`: the cell of a table's heading row that is only the name, of `width` cells.
+  type Waiting = { left: number; labels: number; table: boolean; column: number; width: number };
+  const waiting = new Map<IdName, Waiting>();
   let above: IdName[] = [];
   return text.split('\n').map((written) => {
     const cells = written.trim().split(SEPARATOR).map(plainValue);
@@ -3488,7 +3508,11 @@ function idLines(text: string): boolean[] {
     let named = false;
     for (const [id, name] of waiting) {
       const taken =
-        (above.includes(id) && holds(id, 'above')) ||
+        (above.includes(id) && (holds(id, 'above') || isOwnValue(id, line))) ||
+        (name.left > 0 &&
+          cells.length > 1 &&
+          cells.length <= name.width &&
+          isOwnValue(id, cells[name.column] ?? '')) ||
         (name.left > 0 ? holds(id, 'lines above') : holds(id, 'labels above'));
       named ||= taken;
       name.left = !taken ? name.left - 1 : name.table ? ID_LINES : 0;
@@ -3504,8 +3528,12 @@ function idLines(text: string): boolean[] {
       if (alone) above.push(id);
       const table = cells.length > 1 || (waiting.get(id)?.table ?? false);
       const waits = alone || !(id.word || id.heading) || cells.some((cell) => isOnlyName(id, cell));
+      // "Cédula | 1-1234-0567 | Heredia" heads no column.
+      const column = /\d/.test(line) ? -1 : cells.findIndex((cell) => isOnlyName(id, cell));
       if (waits)
         waiting.set(id, {
+          column,
+          width: cells.length,
           left: taken && !table ? 0 : ID_LINES,
           labels: alone ? LABEL_LINES : taken && !table ? ID_LINES : 0,
           table,

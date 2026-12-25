@@ -652,6 +652,33 @@ const peruvianProfile = lusophoneProfile(
   'PEN',
   84000,
 );
+const bolivianProfile = lusophoneProfile(
+  { firstName: 'Carla', lastName: 'Mamani Flores' },
+  '+591 71234567',
+  {
+    street: 'Calle Azurduy 158',
+    area: 'Queru Queru',
+    city: 'Cochabamba',
+    region: 'Cochabamba',
+    country: 'BO',
+  },
+  'BOB',
+  96000,
+);
+const dominicanProfile = lusophoneProfile(
+  { firstName: 'Rafael', lastName: 'Peña Rosario' },
+  '+1 809 555 1234',
+  {
+    street: 'C/45 # 33',
+    area: 'Los Minas',
+    city: 'Santo Domingo Este',
+    region: 'Santo Domingo',
+    postalCode: '11903',
+    country: 'DO',
+  },
+  'DOP',
+  960000,
+);
 const austrianJob = jobIn('Acme Austria', 'Wien');
 const swissJob = jobIn('Acme Switzerland', 'Genève');
 const liechtensteinJob = jobIn('Acme Liechtenstein', 'Vaduz');
@@ -952,6 +979,16 @@ const argentina = {
 const chile = { profile: chileanProfile, job: jobIn('Acme Chile', 'Santiago, Chile'), code: 'cl' };
 const colombia = { profile: colombianProfile, job: jobIn('Acme Colombia', 'Bogotá'), code: 'co' };
 const peru = { profile: peruvianProfile, job: jobIn('Acme Perú', 'Lima'), code: 'pe' };
+const bolivia = {
+  profile: bolivianProfile,
+  job: jobIn('Acme Bolivia', 'Cochabamba'),
+  code: 'bo',
+};
+const dominicanRepublic = {
+  profile: dominicanProfile,
+  job: jobIn('Acme Dominicana', 'Santo Domingo'),
+  code: 'do',
+};
 const spain = {
   profile: lusophoneProfile(
     { firstName: 'Lucía', lastName: 'Ortega Vidal' },
@@ -3159,5 +3196,88 @@ test.describe('Peru', () => {
       rtlProbe: 'DNI',
     });
     expect(site.state.forms.pe.celular?.replace(/\D/g, '')).toContain('987654321');
+  });
+});
+
+test.describe('Bolivia', () => {
+  test('fills the zona and departamento, asks the provincia, and leaves the C.I., AFP and CUA', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: bolivia,
+      shows: ['Carla', 'Mamani Flores', 'Calle Azurduy 158', 'Queru Queru', 'Cochabamba'],
+      yourself: [
+        'C.I.',
+        'Expedido en',
+        'Fecha de nacimiento',
+        'Estado civil',
+        'AFP',
+        'NUA/CUA',
+        'Nº de Libreta Militar',
+      ],
+      form: {
+        nombres: 'Carla',
+        apellidos: 'Mamani Flores',
+        email: 'carla.mamani@example.com',
+        direccion: 'Calle Azurduy 158',
+        zona: 'Queru Queru',
+        ciudad: 'Cochabamba',
+        provincia: '',
+        departamento: 'Cochabamba',
+        salario: '96000',
+        ci: '',
+        expedido: '',
+        dob: '',
+        estadoCivil: '',
+        afp: '',
+        cua: '',
+        libreta: '',
+      },
+      note: GERMAN_NOTE('Bolivia'),
+      rtlProbe: 'C.I.',
+    });
+    expect(site.state.forms.bo.celular?.replace(/\D/g, '')).toContain('71234567');
+  });
+});
+
+test.describe('the Dominican Republic', () => {
+  test('fills the sector and provincia, asks the municipio and pay now, and leaves the cédula, ARS and NSS', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: dominicanRepublic,
+      shows: ['Rafael', 'Peña Rosario', 'C/45 # 33', 'Los Minas', 'Santo Domingo'],
+      yourself: [
+        'Cédula de identidad y electoral',
+        'Fecha de nacimiento',
+        'ARS',
+        'AFP',
+        'NSS',
+        'Papel de buena conducta',
+      ],
+      form: {
+        nombres: 'Rafael',
+        apellidos: 'Peña Rosario',
+        calle: 'C/45 # 33',
+        sector: 'Los Minas',
+        municipio: '',
+        provincia: 'Santo Domingo',
+        salario: '960000',
+        actual: '',
+        cedula: '',
+        dob: '',
+        ars: '',
+        afp: '',
+        nss: '',
+        conducta: '',
+      },
+      note: null,
+      rtlProbe: 'NSS',
+    });
+    expect(site.state.forms.do.telefono?.replace(/\D/g, '')).toContain('8095551234');
   });
 });

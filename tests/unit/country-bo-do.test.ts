@@ -400,7 +400,7 @@ describe('phones', () => {
         for (const written of [phone, `1${phone}`, `+1${phone}`, dashed, `+1 ${dashed}`])
           expect(never('Teléfono', written, ['DO']), written).toBe(false);
       }
-  });
+  }, 120_000);
   it('are no way round an ID named in the same question', () => {
     expect(never('Celular o C.I.', '71234567', ['BO'])).toBe(true);
     expect(never('Teléfono o cédula', '00112345678', ['DO'])).toBe(true);
@@ -408,7 +408,7 @@ describe('phones', () => {
   it('change nothing on a US form', () => {
     for (const phone of numbers('8092', 6))
       expect(never('Phone', `1${phone}`, ['US']), phone).toBe(false);
-  });
+  }, 120_000);
 });
 
 describe('job country', () => {

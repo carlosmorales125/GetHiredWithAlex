@@ -842,14 +842,14 @@ function districtKey(
 /**
  * Where the município is the city: Angola, whose Your details asks it so (`FORM_OVERRIDES.AO`),
  * Colombia and Guatemala, whose towns and cities are their municipios, and Spain, where the municipio
- * is the town.
+ * is the town, and Paraguay, whose municipios are also called ciudades.
  * Not Mexico: Cancún is in the municipio of Benito Juárez, so it is asked.
  */
-const MUNICIPALITY_IS_CITY: ReadonlySet<CountryCode> = new Set(['AO', 'CO', 'ES', 'GT']);
+const MUNICIPALITY_IS_CITY: ReadonlySet<CountryCode> = new Set(['AO', 'CO', 'ES', 'GT', 'PY']);
 
 /**
  * "Município" is the city for a job in Angola, whose municipalities Your details asks as the city,
- * and "Municipio" for one in Spain;
+ * and "Municipio" for one in Spain or Paraguay;
  * elsewhere (Portugal's concelho, Mozambique) it is asked. Whatever language the label is read in:
  * no word list holds "Município", so on a Portuguese form for a posting in English it is read in
  * English.
@@ -861,12 +861,20 @@ function municipalityKey(
 ): FieldKey | null {
   if (key !== null || !asksMunicipality(label)) return key;
   // "Municipio y departamento" asks for both.
-  if (jobCountry === 'GT' && holds(normalizeLabel(label), 'departamento')) return key;
+  if ((jobCountry === 'GT' || jobCountry === 'PY') && holds(normalizeLabel(label), 'departamento'))
+    return key;
   return jobCountry !== null && MUNICIPALITY_IS_CITY.has(jobCountry) ? 'city' : key;
 }
 
 /** Where "Departamento" is the region, not an apartment or a part of a company. */
-const DEPARTMENT_IS_REGION: ReadonlySet<CountryCode> = new Set(['BO', 'CO', 'GT', 'PE', 'UY']);
+const DEPARTMENT_IS_REGION: ReadonlySet<CountryCode> = new Set([
+  'BO',
+  'CO',
+  'GT',
+  'PE',
+  'PY',
+  'UY',
+]);
 /** Where a provincia comes under the departamento and is asked. */
 const PROVINCIA_IS_ASKED: ReadonlySet<CountryCode> = new Set(['BO', 'PE']);
 /** Labels that ask, as a whole, for the department a person lives in. */
@@ -883,8 +891,8 @@ const DEPARTMENT_LABELS: ReadonlySet<string> = new Set(
 );
 
 /**
- * "Departamento" is the region for a job in Bolivia, Colombia, Guatemala, Peru or Uruguay, only as
- * the whole label ("Departamento al que postula" is the company's). In Peru and Bolivia "Provincia", under
+ * "Departamento" is the region for a job in Bolivia, Colombia, Guatemala, Paraguay, Peru or
+ * Uruguay, only as the whole label ("Departamento al que postula" is the company's). In Peru and Bolivia "Provincia", under
  * the departamento, is asked: Your details doesn't keep it, and it isn't the region.
  */
 function departmentKey(

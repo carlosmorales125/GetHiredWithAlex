@@ -48,11 +48,15 @@ export const asksZona = (label: string, jobCountry: CountryCode | null): boolean
 
 /**
  * The neighbourhood by the word one country uses for it, as the whole label: Bolivia's "Zona" and
- * the Dominican Republic's "Sector", elsewhere a sales region or a line of business.
+ * the Dominican Republic's and Venezuela's "Sector", elsewhere a sales region or a line of business,
+ * and Paraguay's "Barrio / Compañía".
  */
 const NEIGHBOURHOOD: Readonly<Record<CountryCode, RegExp>> = {
   BO: /^zona(?: ?(?:o|\/|y) ?(?:barrio|villa))?(?: (?:de residencia|del? domicilio|donde vive))?$/,
   DO: /^sector(?: ?(?:o|\/|y) ?(?:barrio|urbanización|urbanizacion|paraje))?(?: (?:de residencia|del? domicilio|donde vive))?$/,
+  // The barrio, or in the country the compañía, which alone is a company.
+  PY: /^barrio ?(?:o|\/|y|-) ?(?:compañía|compania)$/,
+  VE: /^(?:sector|urb)(?: ?(?:o|\/|y|-) ?(?:barrio|urbanización|urbanizacion|urb|sector))?(?: (?:de residencia|del? domicilio|donde vive))?$/,
 };
 
 /** Uruguay's "Apto.", "N.º de apto." (the apartment) and "N.º de puerta" (the house number). */
@@ -71,15 +75,53 @@ const ECUADOR_ASKED = [
   /^(?!.*(?:celular|m[oó]vil)).*(?<![\p{L}\p{N}])convencional(?![\p{L}\p{N}])/u,
 ];
 
+/**
+ * The same on a Venezuelan form: the municipio and the parroquia (Caracas lies in several municipios;
+ * "Ciudad / Municipio" is the city), and the phone at home ("Teléfono habitación", "Teléfono local"),
+ * unless a mobile will do too.
+ */
+const VENEZUELA_ASKED = [
+  /^(?!.*(?<![\p{L}\p{N}])ciudad(?![\p{L}\p{N}])).*(?<![\p{L}\p{N}])(?:municipio|parroquia)(?![\p{L}\p{N}])/u,
+  /^(?!.*(?:celular|m[oó]vil)).*(?<![\p{L}\p{N}])(?:tel[eé]fono|tel[eé]f|telf|tlf|tel)(?![\p{L}\p{N}]).*(?<![\p{L}\p{N}])(?:habitaci[oó]n|local|cantv)(?![\p{L}\p{N}])/u,
+];
+
+/**
+ * The same on a Paraguayan form: a landline ("Teléfono línea baja"), and a label that asks for the
+ * distrito and the departamento at once.
+ */
+const PARAGUAY_ASKED = [
+  /^(?!.*(?:celular|m[oó]vil)).*(?<![\p{L}\p{N}])(?:l[ií]nea baja|tel[eé]fono baja)(?![\p{L}\p{N}])/u,
+  /^(?=.*(?<![\p{L}\p{N}])(?:distrito|municipio)(?![\p{L}\p{N}])).*(?<![\p{L}\p{N}])departamento(?![\p{L}\p{N}])/u,
+];
+
+const ASKED: Readonly<Record<CountryCode, readonly RegExp[]>> = {
+  EC: ECUADOR_ASKED,
+  PY: PARAGUAY_ASKED,
+  VE: VENEZUELA_ASKED,
+};
+
 /** Whether a label on a form for a job in this country asks for a part Your details don't keep. */
 export const asksUnkeptPart = (label: string, jobCountry: CountryCode | null): boolean =>
-  jobCountry === 'EC' && ECUADOR_ASKED.some((pattern) => pattern.test(normalizeLabel(label)));
+  jobCountry !== null &&
+  Object.hasOwn(ASKED, jobCountry) &&
+  ASKED[jobCountry]!.some((pattern) => pattern.test(normalizeLabel(label)));
+
+/**
+ * Paraguay's "Distrito", which is the municipio and called a city: the city there, never the barrio
+ * it is read as elsewhere, unless the barrio is named too.
+ */
+const DISTRITO = /(?<![\p{L}\p{N}])(?:distrito|district)(?![\p{L}\p{N}])/u;
+const BARRIO = /(?<![\p{L}\p{N}])(?:barrio|urbanizaci[oó]n|neighbou?rhood)(?![\p{L}\p{N}])/u;
+
+/** Venezuela's word for the postal code. */
+const ZONA_POSTAL = /^(?:c[oó]digo(?: postal)? ?(?:o|\/|y|-) ?)?zona postal$/;
 
 /**
  * The field a label asks for on a form for a job in this country, when no word list knows it:
  * the apartment in Argentina, Chile, Ecuador and Uruguay, the comuna in Chile, which Your details
  * keep as the area of a Chilean address (`FORM_OVERRIDES.CL`), Costa Rica's cantón and "otras señas",
- * and the neighbourhood (`NEIGHBOURHOOD`). Otherwise the key as given.
+ * Paraguay's distrito, Venezuela's zona postal, and the neighbourhood (`NEIGHBOURHOOD`). Otherwise
+ * the key as given.
  */
 export function countryKey(
   key: FieldKey | null,
@@ -90,9 +132,14 @@ export function countryKey(
   if (jobCountry === 'CR' && key === 'region' && /cant[óo]n/.test(normalizeLabel(label)))
     return null;
   if (asksUnkeptPart(label, jobCountry)) return null;
+  if (jobCountry === 'PY' && (key === 'area' || key === 'region' || key === 'city')) {
+    const text = normalizeLabel(label);
+    if (DISTRITO.test(text)) return BARRIO.test(text) ? key : 'city';
+  }
   if (key !== null || jobCountry === null) return key;
   if (DEPARTAMENTO_IS_UNIT.has(jobCountry) && APARTMENT.test(normalizeLabel(label))) return 'unit';
   if (jobCountry === 'CL' && asksComuna(label)) return 'area';
+  if (jobCountry === 'VE' && ZONA_POSTAL.test(normalizeLabel(label))) return 'postalCode';
   if (jobCountry === 'CR' && CANTON.test(normalizeLabel(label))) return 'city';
   if (jobCountry === 'CR' && OTRAS_SENAS.test(normalizeLabel(label))) return 'street';
   if (

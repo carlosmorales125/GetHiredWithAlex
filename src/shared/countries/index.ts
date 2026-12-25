@@ -35,12 +35,14 @@ import { MZ_PACK } from './mz';
 import { PE_PACK } from './pe';
 import { PK_PACK } from './pk';
 import { PT_PACK } from './pt';
+import { PY_PACK } from './py';
 import { RU_PACK } from './ru';
 import { SG_PACK } from './sg';
 import { ST_PACK } from './st';
 import { TL_PACK } from './tl';
 import { US_PACK } from './us';
 import { UY_PACK } from './uy';
+import { VE_PACK } from './ve';
 import { VN_PACK } from './vn';
 
 export { countryPackSchema, type CountryCode, type CountryPack } from './schema';
@@ -81,12 +83,14 @@ export const COUNTRY_PACKS: Readonly<Record<CountryCode, CountryPack>> = Object.
   PE: countryPackSchema.parse(PE_PACK),
   PK: countryPackSchema.parse(PK_PACK),
   PT: countryPackSchema.parse(PT_PACK),
+  PY: countryPackSchema.parse(PY_PACK),
   RU: countryPackSchema.parse(RU_PACK),
   SG: countryPackSchema.parse(SG_PACK),
   ST: countryPackSchema.parse(ST_PACK),
   TL: countryPackSchema.parse(TL_PACK),
   US: countryPackSchema.parse(US_PACK),
   UY: countryPackSchema.parse(UY_PACK),
+  VE: countryPackSchema.parse(VE_PACK),
   VN: countryPackSchema.parse(VN_PACK),
 });
 

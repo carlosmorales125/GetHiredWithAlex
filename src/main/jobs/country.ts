@@ -1350,6 +1350,52 @@ const CITIES: Record<CountryCode, string[]> = {
     'Sosúa',
     'Cabarete',
   ],
+  // Paraguay and Venezuela. Left out, since other countries use them too: Asunción, San Lorenzo,
+  // Encarnación, Luque, Limpio (also "clean"), Hernandarias, Villarrica, Villa Elisa, Filadelfia;
+  // Ciudad Bolívar (Colombia's too), Valera, La Asunción, El Tigre, Coro. The first count with their
+  // department or state beside them (`TOWN_AND_REGION`).
+  PY: [
+    'Gran Asunción',
+    'Nuestra Señora de la Asunción',
+    'Ciudad del Este',
+    'Fernando de la Mora',
+    'Lambaré',
+    'Lambare',
+    'Mariano Roque Alonso',
+    'Ñemby',
+    'Capiatá',
+    'Itauguá',
+    'Areguá',
+    'Ypacaraí',
+    'Caacupé',
+    'Coronel Oviedo',
+    'Pedro Juan Caballero',
+    'Minga Guazú',
+    'Salto del Guairá',
+  ],
+  VE: [
+    'Caracas',
+    'Maracaibo',
+    'Barquisimeto',
+    'Maracay',
+    'Ciudad Guayana',
+    'Puerto Ordaz',
+    'Maturín',
+    'Maturin',
+    'Cumaná',
+    'Punto Fijo',
+    'Los Teques',
+    'Guarenas',
+    'Guatire',
+    'Cabimas',
+    'Ciudad Ojeda',
+    'Acarigua',
+    'Porlamar',
+    'Puerto La Cruz',
+    'Puerto Cabello',
+    'San Juan de los Morros',
+    'Santa Ana de Coro',
+  ],
 };
 
 /**
@@ -1500,6 +1546,8 @@ const REGION_CODES: Record<CountryCode, Set<string>> = {
   MX: new Set(
     'AS BC BS CC CH CL CM CS DF DG GR GT HG JC MC NL NT OC PL QR QT SL SP SR TC TL TS'.split(' '),
   ),
+  // "Caracas, DC": the Distrito Capital, not Washington's.
+  VE: new Set(['DC']),
 };
 
 /**
@@ -1549,7 +1597,73 @@ const PLACES: Record<CountryCode, string[]> = {
   MX: ['León', 'Leon', 'Salamanca', 'Silao', 'San Miguel de Allende', 'Dolores Hidalgo'],
   // "BO" is Bologna's code too.
   BO: ['La Paz', 'Santa Cruz', 'Sucre', 'Trinidad', 'Montero', 'Warnes', 'Beni', 'Pando'],
+  // "VE" is Venice's code too.
+  VE: [
+    'Valencia',
+    'Barcelona',
+    'Mérida',
+    'Merida',
+    'San Cristóbal',
+    'San Cristobal',
+    'Trujillo',
+    'Valera',
+    'Coro',
+    'El Tigre',
+    'Ciudad Bolívar',
+    'Ciudad Bolivar',
+    'La Asunción',
+    'Bolívar',
+    'Sucre',
+    'Miranda',
+    'Lara',
+    'Falcón',
+    'Portuguesa',
+    'Vargas',
+    'Nueva Esparta',
+    'Distrito Capital',
+  ],
 };
+
+/**
+ * Towns and regions other countries use too, which together name one: "San Lorenzo, Central" is
+ * Paraguay, "Valera, Trujillo" Venezuela. The town comes first, and the region is the last part.
+ */
+const TOWN_AND_REGION: Record<CountryCode, { towns: Set<string>; regions: Set<string> }> = {
+  PY: {
+    towns: new Set(
+      [
+        'Asunción',
+        'Asuncion',
+        'San Lorenzo',
+        'Luque',
+        'Limpio',
+        'Villa Elisa',
+        'Hernandarias',
+        'Presidente Franco',
+        'Encarnación',
+        'Concepción',
+      ].map(normalize),
+    ),
+    regions: new Set(['Central', 'Alto Paraná', 'Alto Parana', 'Itapúa', 'Itapua'].map(normalize)),
+  },
+  VE: {
+    towns: new Set(
+      ['Valera', 'Coro', 'La Asunción', 'Ciudad Bolívar', 'Ciudad Bolivar'].map(normalize),
+    ),
+    regions: new Set(
+      ['Trujillo', 'Falcón', 'Falcon', 'Nueva Esparta', 'Bolívar', 'Bolivar'].map(normalize),
+    ),
+  },
+};
+
+function fromTownAndRegion(location: string): CountryCode | null {
+  const all = parts(location).map(({ text }) => normalize(text));
+  if (all.length < 2) return null;
+  for (const [country, { towns, regions }] of Object.entries(TOWN_AND_REGION))
+    if (regions.has(all.at(-1)!) && all.slice(0, -1).some((text) => towns.has(text)))
+      return country;
+  return null;
+}
 
 /** Places of Puerto Rico, whose code "PR" is also Brazil's Paraná: a US territory only after one of these. */
 const PUERTO_RICO = new Set([
@@ -1602,9 +1716,9 @@ const PORTUGUESE_LETTERS = /[ãõçáéíóúâêôà]/i;
 /** South Africa's Eastern Cape and London's postcodes, whose "EC" isn't Ecuador's. */
 const NOT_ECUADOR = /(^| )(london|gqeberha|port elizabeth|mthatha|makhanda)( |$)/;
 
-/** Streets and squares named after Ecuador or Uruguay ("Calle Uruguay", "Praça do Equador"). */
+/** Streets and squares named after a South American country ("Calle Uruguay", "Praça do Equador"). */
 const NAMED_AFTER =
-  /(?<![\p{L}\p{N}])(?:calle|avenida|av\.?|plaza|paseo|rua|pra[çc]a|rue|avenue|place)\s+(?:(?:rep[úu]blica|de|del|do|d[eo] la|oriental)\s+)*(?:ecuador|equador|équateur|equateur|uruguay|uruguai)(?![\p{L}\p{N}])/giu;
+  /(?<![\p{L}\p{N}])(?:calle|avenida|av\.?|plaza|paseo|rua|pra[çc]a|rue|avenue|place)\s+(?:(?:rep[úu]blica|de|del|do|d[eo] la|oriental)\s+)*(?:ecuador|equador|équateur|equateur|uruguay|uruguai|paraguay|paraguai|venezuela)(?![\p{L}\p{N}])/giu;
 
 /** Words of Indonesian addresses that no US place has. */
 const INDONESIAN_WORDS = /(^| )(kota|kabupaten|kab|kecamatan|kelurahan|jl|jalan)( |$)/;
@@ -1644,8 +1758,8 @@ const SHARED_NAMES: Record<string, CountryCode[]> = {
   'la paz': ['BO', 'MX'],
   'santa cruz': ['BO'],
   sucre: ['BO'],
-  'san cristóbal': ['DO'],
-  'san cristobal': ['DO'],
+  'san cristóbal': ['DO', 'VE'],
+  'san cristobal': ['DO', 'VE'],
   'la romana': ['DO'],
   loja: ['EC', 'ES'],
   esmeraldas: ['EC'],
@@ -1656,6 +1770,23 @@ const SHARED_NAMES: Record<string, CountryCode[]> = {
   rivera: ['UY'],
   rocha: ['UY'],
   salto: ['UY'],
+  // Paraguay's and Venezuela's, on their own sites. Barcelona alone stays Spain's.
+  asunción: ['PY'],
+  asuncion: ['PY'],
+  concepción: ['PY'],
+  concepcion: ['PY'],
+  encarnación: ['PY'],
+  encarnacion: ['PY'],
+  'san lorenzo': ['PY'],
+  luque: ['PY'],
+  // Also a town in Brazil's Paraná.
+  'alto paraná': ['PY', 'BR'],
+  barcelona: ['VE'],
+  trujillo: ['PE', 'VE'],
+  'ciudad bolívar': ['VE'],
+  'ciudad bolivar': ['VE'],
+  miranda: ['VE'],
+  lara: ['VE'],
 };
 
 /** Belgium's province of Luxembourg, which is not the country: "province de Luxembourg", "Luxemburg (provincie)". */
@@ -1772,6 +1903,29 @@ const AMBIGUOUS_PLACES = new Set(
     'rocha',
     'salto',
     'soriano',
+    // Paraguay's capital, towns and departments, which Venezuela, Costa Rica, Guatemala, Mexico,
+    // Chile, Argentina, Honduras, Brazil, Puerto Rico and others have too, or ordinary words.
+    'asunción',
+    'asuncion',
+    'concepción',
+    'concepcion',
+    'san lorenzo',
+    'san pedro',
+    'central',
+    'cordillera',
+    'boquerón',
+    // States of Venezuela: also Peru's Trujillo and Spain's, towns of Brazil, Spain and El Salvador,
+    // surnames, the word for Portuguese, and Bogotá's Distrito Capital.
+    'trujillo',
+    'miranda',
+    'lara',
+    'vargas',
+    'falcón',
+    'portuguesa',
+    'nueva esparta',
+    'distrito capital',
+    // Brazil's, and what Mexico City and Caracas were called.
+    'distrito federal',
     // Mexican state abbreviations that are ordinary words ("Camp Hill", "Ver mapa").
     'camp',
     'col',
@@ -1887,9 +2041,16 @@ function phrases(text: string): string[] {
   return out;
 }
 
+/** Codes that are ordinary words in small letters: the Turkish "ve" (and), Python's "py". */
+const CODE_IN_CAPITALS = /^(?:[Vv]e|vE|[Pp]y|pY)$/;
+
 /** A country code as people write it: UK means GB. */
 const codeOf = (text: string): CountryCode | null =>
-  /^uk$/i.test(text) ? 'GB' : isCityNotCountry(text) ? null : countryCodeOf(text);
+  /^uk$/i.test(text)
+    ? 'GB'
+    : isCityNotCountry(text) || CODE_IN_CAPITALS.test(text)
+      ? null
+      : countryCodeOf(text);
 
 /**
  * "Granada" and "Guadalupe" are Grenada's and Guadeloupe's names in Spanish, but in a job's location the
@@ -2175,6 +2336,12 @@ function placeOf(input: JobCountryInput): CountryCode | null {
     const nowhere = normalize(before.join(' ')).replace(WORK_MODE, ' ').trim() === '';
     return nowhere || before.some((text) => isPlaceOf(text, 'BO')) ? 'BO' : null;
   }
+  // "Mestre (VE)", "Venezia, VE - Hybrid": Venice's code too, so Venezuela only the same way.
+  const located = named.filter(({ text }) => normalize(text).replace(WORK_MODE, ' ').trim() !== '');
+  if (named.length > 1 && located.at(-1)?.text === 'VE') {
+    const before = located.slice(0, -1).map(({ text }) => text);
+    return before.length === 0 || before.some((text) => isPlaceOf(text, 'VE')) ? 'VE' : null;
+  }
   const last = fromLastPart(input.location, brazilHint, indonesiaHint);
   // "<place>, IN" or ", PR" that is neither a place of that code's country nor a known Indiana
   // town: unknown, never the US. "East London, EC" is no more Ecuador.
@@ -2183,6 +2350,7 @@ function placeOf(input: JobCountryInput): CountryCode | null {
   const placed =
     last ??
     fromStateName(input.location) ??
+    fromTownAndRegion(input.location) ??
     fromRegion(input.location) ??
     fromStateCode(input.location) ??
     fromCountryName(input.location);

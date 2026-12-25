@@ -225,6 +225,66 @@ const FORM_OVERRIDES: Record<string, Partial<Entry>> = {
   },
   // Uruguay: the barrio, which the bundled layout leaves out.
   UY: { f: '%N%n%O%n%A%n%D%n%Z %C, %S', a: 'neighborhood', s: 'department', r: 'ACS' },
+  // Paraguay: the barrio and the departamento, which the bundled layout leaves out. Asunción, the
+  // capital, belongs to none and stands beside them.
+  PY: {
+    f: '%N%n%O%n%A%n%D%n%Z %C%n%S',
+    a: 'neighborhood',
+    s: 'department',
+    k: [
+      ['Alto Paraguay'],
+      ['Alto Paraná'],
+      ['Amambay'],
+      ['Asunción'],
+      ['Boquerón'],
+      ['Caaguazú'],
+      ['Caazapá'],
+      ['Canindeyú'],
+      ['Central'],
+      ['Concepción'],
+      ['Cordillera'],
+      ['Guairá'],
+      ['Itapúa'],
+      ['Misiones'],
+      ['Ñeembucú'],
+      ['Paraguarí'],
+      ['Presidente Hayes'],
+      ['San Pedro'],
+    ],
+  },
+  // Venezuela: the urbanización or sector, which the bundled layout leaves out, and the states by
+  // the names they have now (the bundled ones are the Distrito Federal and Vargas).
+  VE: {
+    f: '%N%n%O%n%A%n%D%n%C %Z, %S',
+    a: 'neighborhood',
+    k: [
+      ['Amazonas'],
+      ['Anzoátegui'],
+      ['Apure'],
+      ['Aragua'],
+      ['Barinas'],
+      ['Bolívar'],
+      ['Carabobo'],
+      ['Cojedes'],
+      ['Delta Amacuro'],
+      ['Dependencias Federales'],
+      ['Distrito Capital'],
+      ['Falcón'],
+      ['Guárico'],
+      ['La Guaira', 'Vargas'],
+      ['Lara'],
+      ['Mérida'],
+      ['Miranda'],
+      ['Monagas'],
+      ['Nueva Esparta'],
+      ['Portuguesa'],
+      ['Sucre'],
+      ['Táchira'],
+      ['Trujillo'],
+      ['Yaracuy'],
+      ['Zulia'],
+    ],
+  },
 };
 
 export const ADDRESS_COUNTRIES: CountryCode[] = Object.keys(DATA).sort();

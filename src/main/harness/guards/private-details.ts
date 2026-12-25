@@ -2986,6 +2986,7 @@ const holdsCui = (value: string) =>
  * - `value`: what a number is when it is plainly the name's own value (`isOwnValue`).
  * - `notPhone`: also a place's short name before a phone, so beside it a part of a phone is let off.
  * - `alone`: below its name, only a number alone in its line or cell counts.
+ * - `onLine`: `digits` for a number on the name's own line, where a phone is less likely.
  * - `form`: how the number must be written, wherever it is ("95% CI 1.12-1.88" is none).
  * - `bare`: in the lines below, only a number run together or dotted, never one written as a phone
  *   is; with 'cell', one alone in its cell.
@@ -2995,6 +2996,7 @@ type IdNaming = {
   name: string;
   flags: 'gu' | 'giu';
   digits?: Shape;
+  onLine?: Shape;
   beside?: Shape;
   letters?: RegExp;
   short?: true;
@@ -3066,6 +3068,7 @@ const ID_NAMES: readonly IdNaming[] = (() => {
       flags: 'giu',
       // Nine digits from 6 or 9 below it are a Spanish, Chilean or Peruvian mobile.
       digits: orCedula(/^(?:\d{7,8}|00\d{7}|[1-5]\d{8}|1\d{9}|\d{12})$/),
+      onLine: orCedula(/^(?:\d{7,9}|1\d{9}|\d{12})$/),
       beside: SEVEN_OR_MORE,
       value: /^(?:\d{7,9}|1\d{9}|\d{11,12})$/,
       letters: ANY_CODE,
@@ -3814,8 +3817,9 @@ function idReader(line: string): (id: IdName, place: NamePlace) => boolean {
         !/^\d{9}[ -]?\d$/.test(line.slice(start, end))
       )
         return false;
+      const shape = place === 'line' ? (id.onLine ?? id.digits) : id.digits;
       const spread = id.joined && place !== 'line' && /\D/.test(line.slice(start, end));
-      const fits = code ? id.letters?.test(code) : own || (!spread && id.digits?.test(digits));
+      const fits = code ? id.letters?.test(code) : own || (!spread && shape?.test(digits));
       // Also from one phone into the next. An account's sixteen digits or more are longer than phones.
       const isPhone = !own && (isIn(phones) || (phones[start]! > start && phones[end - 1]! >= end));
       if (place === 'labels above')
@@ -3860,6 +3864,9 @@ const isOwnValue = ({ value }: IdName, text: string) =>
   !US_PHONE.test(text) &&
   value.test(digitsOf(text));
 
+/** A number that may be an ID's, once dates, years and classes are out ("Pasaporte (vence 2030)"). */
+const FIVE_DIGITS = /\d(?:[ ./-]?\d){4}/;
+const EVERY_DATE = new RegExp(`(?<!\\d)${DATES}(?!\\d)`, 'g');
 /** A phone's word: the number after it is a phone. */
 const OWNS_NUMBER = new RegExp(PHONE_WORD, 'iu');
 /** How many lines below its name a number is looked for, and below a label alone on its line. */
@@ -3889,6 +3896,8 @@ function idLines(text: string): boolean[] {
   const waiting = new Map<IdName, Waiting>();
   let above: IdName[] = [];
   let labels = 0;
+  /** A label such as "Celular", alone on its line, whose number is still to come. */
+  let phoneLabel = Infinity;
   return text.split('\n').map((written) => {
     const cells = written.trim().split(SEPARATOR).map(plainValue);
     const line = cells.join(' | ');
@@ -3932,7 +3941,7 @@ function idLines(text: string): boolean[] {
     }
     // One number is one label's: "DNI", "Pasaporte" and then two numbers. When only a later label
     // knows its shape, any of them may be next, so all wait on.
-    let earliest = first;
+    let earliest = Math.min(first, phoneLabel);
     for (const { table, labels: wait, label } of waiting.values())
       if (!table && wait > 0) earliest = Math.min(earliest, label);
     for (const [id, name] of waiting) {
@@ -3948,6 +3957,10 @@ function idLines(text: string): boolean[] {
           : 0;
       if (Math.max(name.left, name.labels) <= 0) waiting.delete(id);
     }
+    if (/\d/.test(line)) {
+      if (FIVE_DIGITS.test(line)) phoneLabel = Infinity;
+    } else if (line.length < 40 && OWNS_NUMBER.test(line))
+      phoneLabel = Math.min(phoneLabel, ++labels);
     above = [];
     const names = idNamesIn(line).map((id) => {
       const last = [...line.matchAll(id.named)].at(-1)!;
@@ -3980,7 +3993,7 @@ function idLines(text: string): boolean[] {
       const has =
         !table &&
         found &&
-        (/\d/.test(line.slice(to)) ||
+        (FIVE_DIGITS.test(line.slice(to).replace(EVERY_DATE, ' ')) ||
           (taken && !OWNS_NUMBER.test(before) && idNamesIn(before).length === 0));
       if (has) waiting.delete(id);
       else if (waits)

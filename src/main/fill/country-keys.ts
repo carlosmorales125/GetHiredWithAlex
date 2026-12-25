@@ -48,38 +48,73 @@ export const asksZona = (label: string, jobCountry: CountryCode | null): boolean
 
 /**
  * The neighbourhood by the word one country uses for it, as the whole label: Bolivia's "Zona" and
- * the Dominican Republic's "Sector", elsewhere a sales region or a line of business.
+ * the Dominican Republic's "Sector", elsewhere a sales region or a line of business, and Panama's
+ * "Barriada", elsewhere a shanty town.
  */
 const NEIGHBOURHOOD: Readonly<Record<CountryCode, RegExp>> = {
   BO: /^zona(?: ?(?:o|\/|y) ?(?:barrio|villa))?(?: (?:de residencia|del? domicilio|donde vive))?$/,
   DO: /^sector(?: ?(?:o|\/|y) ?(?:barrio|urbanización|urbanizacion|paraje))?(?: (?:de residencia|del? domicilio|donde vive))?$/,
+  PA: /^barriada(?: ?(?:o|\/|y) ?(?:barrio|sector|residencial))?(?: (?:de residencia|del? domicilio|donde vive))?$/,
 };
 
-/** Uruguay's "Apto.", "N.º de apto." (the apartment) and "N.º de puerta" (the house number). */
+/** Uruguay's, Ecuador's and Panama's "Apto.", "N.º de apto." (the apartment) and "N.º de puerta" (the house number). */
 const APTO = /^(?:(?:n|n o|no|nro|numero|número) (?:de )?)?apto$/;
 const PUERTA = /^(?:n|n o|no|nro|numero|número) (?:de )?puerta$/;
 
+/** A landline asked by its own name: "Teléfono convencional" in Ecuador and Nicaragua. */
+const CONVENCIONAL = /^(?!.*(?:celular|m[oó]vil)).*(?<![\p{L}\p{N}])convencional(?![\p{L}\p{N}])/u;
+
+/** The home's landline ("Teléfono residencial", "Teléfono de residencia"). */
+const HOME_LINE =
+  /^(?!.*(?:celular|m[oó]vil)).*(?<![\p{L}\p{N}])tel[eé]fono (?:de (?:la |su )?)?residencia(?:l)?(?![\p{L}\p{N}])/u;
+
+/** "Comarca" with no provincia beside it. */
+const COMARCA = /^(?!.*provincia).*(?<![\p{L}\p{N}])comarca(?![\p{L}\p{N}])/u;
+
+/** "¿Puede trabajar en el interior del país?" in Nicaragua and Panama: a yes or no, not the country. */
+const INSIDE_COUNTRY = /(?<![\p{L}\p{N}])(?:interior|dentro|fuera) del pa[ií]s(?![\p{L}\p{N}])/u;
+
 /**
- * What an Ecuadorian form asks that Your details don't keep: the cantón and the parroquia (parts of
- * the province and of the cantón; "Ciudad / Cantón" is the city), the cross street ("Calle
- * secundaria"), and a landline ("Teléfono convencional"). Asked, never filled with another part, and
+ * What a country's forms ask that Your details don't keep: asked, never filled with another part, and
  * never placed by a model.
+ * - Ecuador: the cantón and the parroquia (parts of the province and of the cantón; "Ciudad / Cantón"
+ *   is the city), the cross street ("Calle secundaria"), and a landline ("Teléfono convencional").
+ * - Nicaragua: the distrito (Managua's), the municipio and departamento in one field, and a landline.
+ * - Panama: the distrito (or municipio) and the corregimiento, in Spanish and English, under the
+ *   province; the home's landline.
+ * - Both: the comarca (a rural community in Nicaragua; "Provincia o comarca" is Panama's region).
  */
-const ECUADOR_ASKED = [
-  /^(?!.*(?<![\p{L}\p{N}])ciudad(?![\p{L}\p{N}])).*(?<![\p{L}\p{N}])(?:cant[oó]n|parroquia)(?![\p{L}\p{N}])/u,
-  /^(?!.*principal).*(?<![\p{L}\p{N}])(?:calle|direcci[oó]n) (?:secundaria|transversal)(?![\p{L}\p{N}])/u,
-  /^(?!.*(?:celular|m[oó]vil)).*(?<![\p{L}\p{N}])convencional(?![\p{L}\p{N}])/u,
-];
+const UNKEPT: Readonly<Record<CountryCode, readonly RegExp[]>> = {
+  EC: [
+    /^(?!.*(?<![\p{L}\p{N}])ciudad(?![\p{L}\p{N}])).*(?<![\p{L}\p{N}])(?:cant[oó]n|parroquia)(?![\p{L}\p{N}])/u,
+    /^(?!.*principal).*(?<![\p{L}\p{N}])(?:calle|direcci[oó]n) (?:secundaria|transversal)(?![\p{L}\p{N}])/u,
+    CONVENCIONAL,
+  ],
+  NI: [
+    /(?<![\p{L}\p{N}])(?:distritos?|districts?)(?![\p{L}\p{N}])/u,
+    /(?<![\p{L}\p{N}])(?:municipio.*departamento|departamento.*municipio)(?![\p{L}\p{N}])/u,
+    CONVENCIONAL,
+    HOME_LINE,
+    COMARCA,
+  ],
+  PA: [
+    /(?<![\p{L}\p{N}])(?:distritos?|municipios?|corregimientos?|districts?|townships?)(?![\p{L}\p{N}])/u,
+    HOME_LINE,
+    COMARCA,
+  ],
+};
 
 /** Whether a label on a form for a job in this country asks for a part Your details don't keep. */
 export const asksUnkeptPart = (label: string, jobCountry: CountryCode | null): boolean =>
-  jobCountry === 'EC' && ECUADOR_ASKED.some((pattern) => pattern.test(normalizeLabel(label)));
+  jobCountry !== null &&
+  Object.hasOwn(UNKEPT, jobCountry) &&
+  UNKEPT[jobCountry]!.some((pattern) => pattern.test(normalizeLabel(label)));
 
 /**
  * The field a label asks for on a form for a job in this country, when no word list knows it:
- * the apartment in Argentina, Chile, Ecuador and Uruguay, the comuna in Chile, which Your details
- * keep as the area of a Chilean address (`FORM_OVERRIDES.CL`), Costa Rica's cantón and "otras señas",
- * and the neighbourhood (`NEIGHBOURHOOD`). Otherwise the key as given.
+ * the apartment in Argentina, Chile, Ecuador, Uruguay and Panama, the comuna in Chile, which Your
+ * details keep as the area of a Chilean address (`FORM_OVERRIDES.CL`), Costa Rica's cantón and "otras
+ * señas", and the neighbourhood (`NEIGHBOURHOOD`). Otherwise the key as given.
  */
 export function countryKey(
   key: FieldKey | null,
@@ -90,6 +125,12 @@ export function countryKey(
   if (jobCountry === 'CR' && key === 'region' && /cant[óo]n/.test(normalizeLabel(label)))
     return null;
   if (asksUnkeptPart(label, jobCountry)) return null;
+  if (
+    key === 'country' &&
+    (jobCountry === 'NI' || jobCountry === 'PA') &&
+    INSIDE_COUNTRY.test(normalizeLabel(label))
+  )
+    return null;
   if (key !== null || jobCountry === null) return key;
   if (DEPARTAMENTO_IS_UNIT.has(jobCountry) && APARTMENT.test(normalizeLabel(label))) return 'unit';
   if (jobCountry === 'CL' && asksComuna(label)) return 'area';
@@ -100,7 +141,7 @@ export function countryKey(
     NEIGHBOURHOOD[jobCountry]!.test(normalizeLabel(label))
   )
     return 'area';
-  if (jobCountry === 'UY' || jobCountry === 'EC') {
+  if (jobCountry === 'UY' || jobCountry === 'EC' || jobCountry === 'PA') {
     if (APTO.test(normalizeLabel(label))) return 'unit';
     if (jobCountry === 'UY' && PUERTA.test(normalizeLabel(label))) return 'streetNumber';
   }

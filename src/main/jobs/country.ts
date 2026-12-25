@@ -1350,6 +1350,45 @@ const CITIES: Record<CountryCode, string[]> = {
     'Sosúa',
     'Cabarete',
   ],
+  // Nicaragua and Panama. Left out, since other countries use them as much: León, Granada, Rivas and
+  // Colón (AMBIGUOUS_PLACES), Corinto, El Viejo, San Miguelito, La Chorrera, Aguadulce, Las Tablas and
+  // David. "Panama City" alone may be Florida's (`PANAMA_CITY`).
+  NI: [
+    'Ciudad Sandino',
+    'Tipitapa',
+    'Ticuantepe',
+    'Nindirí',
+    'Juigalpa',
+    'Esteli',
+    'Bluefields',
+    'Puerto Cabezas',
+    'Bilwi',
+    'RACCN',
+    'RACCS',
+    'Somoto',
+    'Ocotal',
+    'Jinotepe',
+    'Diriamba',
+    'Chichigalpa',
+    'San Juan del Sur',
+  ],
+  PA: [
+    'Ciudad de Panamá',
+    'Ciudad de Panama',
+    'Panama Oeste',
+    'Arraiján',
+    'Arraijan',
+    'Tocumen',
+    'Penonomé',
+    'Penonome',
+    'Chitré',
+    'Chitre',
+    'Santiago de Veraguas',
+    'Changuinola',
+    'Puerto Armuelles',
+    'Chiriqui',
+    'Cocle',
+  ],
 };
 
 /**
@@ -1549,7 +1588,31 @@ const PLACES: Record<CountryCode, string[]> = {
   MX: ['León', 'Leon', 'Salamanca', 'Silao', 'San Miguel de Allende', 'Dolores Hidalgo'],
   // "BO" is Bologna's code too.
   BO: ['La Paz', 'Santa Cruz', 'Sucre', 'Trinidad', 'Montero', 'Warnes', 'Beni', 'Pando'],
+  // "NI" is also Northern Ireland's code and Lower Saxony's; "PA" Pennsylvania's and Pará's.
+  NI: ['León', 'Leon', 'Granada', 'Rivas', 'Corinto', 'Río San Juan', 'Rio San Juan'],
+  PA: [
+    'Panamá',
+    'Panama',
+    'Colón',
+    'Colon',
+    'David',
+    'Santiago',
+    'La Chorrera',
+    'San Miguelito',
+    'Aguadulce',
+    'Las Tablas',
+    'Herrera',
+    'Los Santos',
+    'Darién',
+    'Boquete',
+  ],
 };
+
+/** Codes read only after a place of the country (`PLACES`): elsewhere they are other regions' names. */
+const CODE_NEEDS_PLACE: ReadonlySet<string> = new Set(['NI', 'PA']);
+
+/** "Panama City" with no other sign: Florida's as often as Panama's. "Panama City Beach" is Florida's. */
+const PANAMA_CITY = /(?<![\p{L}\p{N}])panama city(?: beach)?(?![\p{L}\p{N}])/giu;
 
 /** Places of Puerto Rico, whose code "PR" is also Brazil's Paraná: a US territory only after one of these. */
 const PUERTO_RICO = new Set([
@@ -1602,9 +1665,12 @@ const PORTUGUESE_LETTERS = /[ãõçáéíóúâêôà]/i;
 /** South Africa's Eastern Cape and London's postcodes, whose "EC" isn't Ecuador's. */
 const NOT_ECUADOR = /(^| )(london|gqeberha|port elizabeth|mthatha|makhanda)( |$)/;
 
-/** Streets and squares named after Ecuador or Uruguay ("Calle Uruguay", "Praça do Equador"). */
+/**
+ * Streets and squares named after Ecuador, Uruguay, Nicaragua or Panama ("Calle Uruguay", "Praça do
+ * Equador", Lima's "Av. República de Panamá").
+ */
 const NAMED_AFTER =
-  /(?<![\p{L}\p{N}])(?:calle|avenida|av\.?|plaza|paseo|rua|pra[çc]a|rue|avenue|place)\s+(?:(?:rep[úu]blica|de|del|do|d[eo] la|oriental)\s+)*(?:ecuador|equador|équateur|equateur|uruguay|uruguai)(?![\p{L}\p{N}])/giu;
+  /(?<![\p{L}\p{N}])(?:calle|avenida|av\.?|plaza|paseo|rua|pra[çc]a|rue|avenue|place)\s+(?:(?:rep[úu]blica|de|del|do|d[eo] la|oriental)\s+)*(?:ecuador|equador|équateur|equateur|uruguay|uruguai|nicaragua|panam[áa])(?![\p{L}\p{N}])/giu;
 
 /** Words of Indonesian addresses that no US place has. */
 const INDONESIAN_WORDS = /(^| )(kota|kabupaten|kab|kecamatan|kelurahan|jl|jalan)( |$)/;
@@ -1621,7 +1687,7 @@ const SHARED_NAMES: Record<string, CountryCode[]> = {
   luxemburg: ['LU', 'BE'],
   freiburg: ['DE', 'CH'],
   // Alone it gives no country (AMBIGUOUS_PLACES), except on a Chilean site.
-  santiago: ['CL', 'DO'],
+  santiago: ['CL', 'DO', 'PA'],
   // Ambiguous on their own (AMBIGUOUS_PLACES): only the site of one of these countries decides.
   valencia: ['ES', 'VE'],
   córdoba: ['ES', 'AR', 'MX', 'CO'],
@@ -1629,6 +1695,9 @@ const SHARED_NAMES: Record<string, CountryCode[]> = {
   león: ['MX', 'ES', 'NI'],
   mérida: ['MX', 'ES', 'VE'],
   granada: ['ES', 'NI'],
+  rivas: ['ES', 'NI'],
+  colón: ['PA', 'HN'],
+  'panama city': ['PA'],
   salamanca: ['ES', 'MX'],
   zamora: ['ES', 'MX'],
   durango: ['MX', 'ES'],
@@ -1761,6 +1830,13 @@ const AMBIGUOUS_PLACES = new Set(
     'loja',
     'orellana',
     'santa elena',
+    // Departments of Nicaragua and provinces of Panama that are also Rivas-Vaciamadrid (Spain), a town
+    // of the Dominican Republic, a department of Honduras, a town of Colombia, or surnames.
+    'rivas',
+    'río san juan',
+    'colón',
+    'herrera',
+    'darién',
     // Departments of Uruguay that are also Florida (US), Cologne, Guatemala's Flores, San José of
     // Costa Rica, towns of Brazil and surnames.
     'artigas',
@@ -1889,7 +1965,11 @@ function phrases(text: string): string[] {
 
 /** A country code as people write it: UK means GB. */
 const codeOf = (text: string): CountryCode | null =>
-  /^uk$/i.test(text) ? 'GB' : isCityNotCountry(text) ? null : countryCodeOf(text);
+  /^uk$/i.test(text)
+    ? 'GB'
+    : isCityNotCountry(text) || CODE_NEEDS_PLACE.has(text.trim().toUpperCase())
+      ? null
+      : countryCodeOf(text);
 
 /**
  * "Granada" and "Guadalupe" are Grenada's and Guadeloupe's names in Spanish, but in a job's location the
@@ -1950,6 +2030,9 @@ function fromLastPart(
   const last = all.at(-1)!;
   const before = all.slice(0, -1);
   if (/^[A-Z]{2}$/.test(last.text)) {
+    // "León, NI", "Colón (PA)"; any other "PA" goes on as Pará's or Pennsylvania's code.
+    if (CODE_NEEDS_PLACE.has(last.text) && before.some(({ text }) => isPlaceOf(text, last.text)))
+      return last.text;
     if (last.afterComma) {
       for (const [country, codes] of Object.entries(REGION_CODES)) {
         if (codes.has(last.text) && before.some(({ text }) => isPlaceOf(text, country)))
@@ -2018,7 +2101,8 @@ function fromCountryName(location: string): CountryCode | null {
   // "North America" is a region of the world, not "America".
   const worded = location
     .replace(/\b(north|south|central|latin) america\b/gi, ' ')
-    .replace(NAMED_AFTER, ' ');
+    .replace(NAMED_AFTER, ' ')
+    .replace(PANAMA_CITY, ' ');
   for (const phrase of phrases(worded)) {
     if (phrase.length < 3 || phrase === 'georgia') continue;
     const code = codeOf(phrase);
@@ -2072,7 +2156,8 @@ function fromRegion(location: string, anywhere = false): CountryCode | null {
   const { spaced, unspaced } = regionLookup();
   const all = parts(location);
   const lone = all.length === 1;
-  for (const { text: part } of all.toReversed()) {
+  for (const { text } of all.toReversed()) {
+    const part = text.replace(NAMED_AFTER, ' ');
     const words = normalize(part).split(' ');
     if (PORTO_RICO.test(normalize(part))) return 'US';
     for (const phrase of phrases(part)) {
@@ -2086,8 +2171,8 @@ function fromRegion(location: string, anywhere = false): CountryCode | null {
       if (LONGER_NAME[phrase]?.has(words[start + length] ?? '')) continue;
       if (!isStreetName(words, start, length)) return code;
     }
-    const text = normalize(part);
-    for (const [name, code] of unspaced) if (text.includes(name)) return code;
+    const whole = normalize(part);
+    for (const [name, code] of unspaced) if (whole.includes(name)) return code;
   }
   return null;
 }

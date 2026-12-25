@@ -32,6 +32,8 @@ import { LI_PACK } from './li';
 import { LU_PACK } from './lu';
 import { MX_PACK } from './mx';
 import { MZ_PACK } from './mz';
+import { NI_PACK } from './ni';
+import { PA_PACK } from './pa';
 import { PE_PACK } from './pe';
 import { PK_PACK } from './pk';
 import { PT_PACK } from './pt';
@@ -78,6 +80,8 @@ export const COUNTRY_PACKS: Readonly<Record<CountryCode, CountryPack>> = Object.
   LU: countryPackSchema.parse(LU_PACK),
   MX: countryPackSchema.parse(MX_PACK),
   MZ: countryPackSchema.parse(MZ_PACK),
+  NI: countryPackSchema.parse(NI_PACK),
+  PA: countryPackSchema.parse(PA_PACK),
   PE: countryPackSchema.parse(PE_PACK),
   PK: countryPackSchema.parse(PK_PACK),
   PT: countryPackSchema.parse(PT_PACK),

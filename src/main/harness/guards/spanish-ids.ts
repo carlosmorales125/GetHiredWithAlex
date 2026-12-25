@@ -322,14 +322,10 @@ const holdsCui = (value: string) =>
  *   in the lines below only when the name is alone in its line or cell.
  * - `heading`: a word so common that on its own line only a number right beside it counts.
  * - `written`: the ID's own way of writing, which counts near the name though a phone may be grouped so.
- * - `joined`: in the lines below, `digits` counts only run together, since phones there are in groups.
  * - `value`: what a number is when it is plainly the name's own value (`isOwnValue`).
- * - `notPhone`: also a place's short name before a phone, so beside it a part of a phone is let off.
  * - `alone`: below its name, only a number alone in its line or cell counts.
  * - `onLine`: `digits` for a number on the name's own line, where a phone is less likely.
  * - `form`: how the number must be written, wherever it is ("95% CI 1.12-1.88" is none).
- * - `bare`: in the lines below, only a number run together or dotted, never one written as a phone
- *   is; with 'cell', one alone in its cell.
  */
 type Shape = Pick<RegExp, 'test'>;
 type IdNaming = {
@@ -344,12 +340,9 @@ type IdNaming = {
   word?: true;
   heading?: true;
   written?: RegExp;
-  joined?: true;
   value?: RegExp;
   alone?: true;
-  notPhone?: true;
   form?: RegExp;
-  bare?: 'cell' | 'written';
 };
 const SEVEN_OR_MORE = /^\d{7,}$/;
 const SIX_OR_MORE = /^\d{6,}$/;
@@ -488,10 +481,9 @@ const ID_NAMES: readonly IdNaming[] = (() => {
       word: true,
       heading: true,
       alone: true,
-      notPhone: true,
     },
     // In small letters also an Italian and a French word: seven digits only, the usual length.
-    { name: '[Cc]i', flags: 'gu', beside: /^\d{7}$/, form: CI_FORM, notPhone: true },
+    { name: '[Cc]i', flags: 'gu', beside: /^\d{7}$/, form: CI_FORM },
     {
       name: 'carn[ée]t?',
       flags: 'giu',
@@ -555,7 +547,6 @@ const ID_NAMES: readonly IdNaming[] = (() => {
           /^(?:\d{7,8}|(?:0[1-9]|1\d|2[0-4])[0-6]\d{7})$/.test(text) || ecuadorCedula(text),
       },
       form: CI_FORM,
-      bare: 'written',
     },
     {
       name: `(?<!(?:${tools}) ?[|,] ?)(?<!${ivorian})${notJobs}(?:(?<!, )CI|(?<=, )CI(?! \\|))(?! ?\\| ?(?:${tools})(?!\\p{L}))(?! ?[/&-] ?CD)(?!:?,? [\\d.,]+${COUNTED_AFTER.source.slice(1)})`,
@@ -564,7 +555,6 @@ const ID_NAMES: readonly IdNaming[] = (() => {
       beside: orCedula(/^\d{7,8}$/),
       word: true,
       form: CI_FORM,
-      bare: 'cell',
     },
     {
       name: `[Cc]i(?!:?,? [\\d.,]+${COUNTED_AFTER.source.slice(1)})`,
@@ -800,7 +790,6 @@ const ID_NAMES: readonly IdNaming[] = (() => {
       digits: CR_RUN_TOGETHER,
       beside: /^\d{6,10}$/,
       written: CR_CEDULA,
-      joined: true,
       value: CR_VALUE,
     },
     // Run together, a company's number looks like a Colombian mobile ("3101234567").
@@ -841,7 +830,6 @@ const ID_NAMES: readonly IdNaming[] = (() => {
       flags: 'giu',
       digits: new RegExp(`${CR_RUN_TOGETHER.source}|^1\\d{10,11}$`),
       written: CR_CEDULA,
-      joined: true,
       value: new RegExp(`${CR_VALUE.source}|^1\\d{10,11}$`),
     },
     { name: caps('CCSS'), flags: 'gu', beside: /^(?:[1-8]\d{8}|1\d{11})$/ },
@@ -1093,18 +1081,6 @@ type NamePlace = 'line' | 'lines above' | 'above' | 'labels above';
  * Whether a line holds a number of an ID: with its digits, and no date, phone, amount, count, email
  * address or link. Right beside the name only a date is let off.
  */
-/** As a cédula is written, whatever its check digit: "1.234.567-3", "1 234 567 3", "1714307104". */
-const CEDULA_WRITTEN = /^(?:\d{1,2}([ .]?)\d{3}\1\d{3}(?:[ .-]?\d)?|\d{9}[ -]?\d)$/;
-/** A French phone's pairs and a Uruguayan landline: no cédula is written so. */
-const NOT_CEDULA = /^(?:\d\d(?: \d\d){2,}|\d{4} \d{4})$/;
-/** Whether a number is run together or dotted ("1.234.567-2", "0912345675"), and all of its cell. */
-const isBare = (line: string, start: number, end: number, how: 'cell' | 'written') =>
-  /^(?:\d[\d.]*-?\d|\d \d{3} \d{3}[ .-]?\d)$/.test(line.slice(start, end)) &&
-  !/^\d{5}-/.test(line.slice(start, end)) &&
-  (how === 'written' ||
-    (/(?:^|\|)\s*$/.test(line.slice(Math.max(0, start - 9), start)) &&
-      /^\s*(?:\||$)/.test(line.slice(end, end + 9))));
-
 function idReader(line: string): (id: IdName, place: NamePlace) => boolean {
   const numbers = idNumbers(line);
   /** For each place in the line, how far the spans that start there or before it reach. */
@@ -1133,19 +1109,6 @@ function idReader(line: string): (id: IdName, place: NamePlace) => boolean {
         !NOT_OWN_WRITING.test(line.slice(Math.max(0, start - 30), start)) &&
         !/^[ .-]\d/.test(line.slice(end));
       if (id.form && !code && !id.form.test(line.slice(start, end))) return false;
-      if (id.bare && place !== 'line' && !isBare(line, start, end, id.bare)) return false;
-      if (id.bare && NOT_CEDULA.test(line.slice(start, end))) return false;
-      if (id.bare === 'cell' && /\p{Sc} ?$/u.test(line.slice(0, start))) return false;
-      // Beside "C.I." and "CI", a wrong check digit is a mistyped cédula only when written as one
-      // and not after a comma: "Jenkins, CI, 29411663" may be a landline.
-      if (
-        id.bare &&
-        place === 'line' &&
-        !id.digits?.test(digits) &&
-        (!CEDULA_WRITTEN.test(line.slice(start, end)) ||
-          /,[^\p{L}\d]*$/u.test(line.slice(Math.max(0, start - 9), start)))
-      )
-        return false;
       // Ten digits below a name are Ecuador's cédula only run together, or with its last digit
       // apart: "06 42 05 81 76" and "(310) 481-0194" are phones. Colombia's start with 1.
       if (
@@ -1158,8 +1121,7 @@ function idReader(line: string): (id: IdName, place: NamePlace) => boolean {
       )
         return false;
       const shape = place === 'line' ? (id.onLine ?? id.digits) : id.digits;
-      const spread = id.joined && place !== 'line' && /\D/.test(line.slice(start, end));
-      const fits = code ? id.letters?.test(code) : own || (!spread && shape?.test(digits));
+      const fits = code ? id.letters?.test(code) : own || shape?.test(digits);
       // Also from one phone into the next. An account's sixteen digits or more are longer than phones.
       const isPhone = !own && (isIn(phones) || (phones[start]! > start && phones[end - 1]! >= end));
       if (place === 'labels above')
@@ -1188,7 +1150,6 @@ function idReader(line: string): (id: IdName, place: NamePlace) => boolean {
         !isIn(texts) &&
         (id.account || !isIn(money));
       if (near && !(place === 'line' && id.heading)) return true;
-      if (id.notPhone && isPhone && phones[start]! > end) return false;
       if (place !== 'line' || !(code ? fits : fits || id.beside.test(digits))) return false;
       return isBeside(id, line.slice(Math.max(0, from - 200), from), line.slice(end, end + 200));
     });

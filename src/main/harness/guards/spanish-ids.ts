@@ -317,13 +317,13 @@ const holdsCui = (value: string) =>
  * - `letters`: the codes with letters it may be ("PAB 123456", "GODE561231"): six digits are enough.
  * - `short`: its code has two to six digits ("BLB 44387"), which no other name takes.
  * - `account`: an amount beside it may be the account, so no currency lets a number off.
- * - `word`: also a word or a name elsewhere (PowerPoint, a copy, Ceará, India's NIT colleges), so away
- *   from it only a number together or in threes counts (`WRITTEN_WHOLE`), never part of a phone, and one
- *   in the lines below only when the name is alone in its line or cell.
- * - `heading`: a word so common that on its own line only a number right beside it counts.
+ * - `common`: also a word or a name elsewhere. A 'word' (PowerPoint, a copy, Ceará, India's NIT
+ *   colleges) takes, away from it, only a number together or in threes (`WRITTEN_WHOLE`), never part of
+ *   a phone, and one in the lines below only when it is alone in its line or cell. A 'heading'
+ *   ("Documento", "CI") takes on its own line only a number right beside it, and below it only one
+ *   alone in its line or cell.
  * - `written`: the ID's own way of writing, which counts near the name though a phone may be grouped so.
  * - `value`: what a number is when it is plainly the name's own value (`isOwnValue`).
- * - `alone`: below its name, only a number alone in its line or cell counts.
  * - `onLine`: `digits` for a number on the name's own line, where a phone is less likely.
  * - `form`: how the number must be written, wherever it is ("95% CI 1.12-1.88" is none).
  */
@@ -337,11 +337,9 @@ type IdNaming = {
   letters?: RegExp;
   short?: true;
   account?: true;
-  word?: true;
-  heading?: true;
+  common?: 'word' | 'heading';
   written?: RegExp;
   value?: RegExp;
-  alone?: true;
   form?: RegExp;
 };
 const SEVEN_OR_MORE = /^\d{7,}$/;
@@ -426,7 +424,7 @@ const ID_NAMES: readonly IdNaming[] = (() => {
       flags: 'giu',
       digits: orCedula(/^(?:\d{7,8}|1\d{9})$/),
       beside: /^\d{7,10}$/,
-      heading: true,
+      common: 'heading',
     },
     {
       name: 'c[ée]dula(?! prof)|c\\s?\\.\\s?c\\s?\\.(?!\\s?\\p{L})',
@@ -448,9 +446,7 @@ const ID_NAMES: readonly IdNaming[] = (() => {
       flags: 'giu',
       digits: /^\d{11}$/,
       beside: SIX_OR_MORE,
-      word: true,
-      heading: true,
-      alone: true,
+      common: 'heading',
     },
     // Bolivia's may have five digits.
     {
@@ -466,8 +462,7 @@ const ID_NAMES: readonly IdNaming[] = (() => {
       // Also Costa Rica's nine digits and the Dominican Republic's eleven.
       beside: /^(?:\d{5,9}|\d{11})$/,
       form: CI_DOTTED_FORM,
-      word: true,
-      alone: true,
+      common: 'word',
     },
     // Also continuous integration and Côte d'Ivoire: never "CI/CD", in a table of tools, nor
     // before a word in small letters ("500000 CI jobs").
@@ -478,9 +473,7 @@ const ID_NAMES: readonly IdNaming[] = (() => {
       beside: /^\d{6,8}$/,
       form: CI_FORM,
       letters: /^(?:E|[A-Z]{2})\d{6,8}$/,
-      word: true,
-      heading: true,
-      alone: true,
+      common: 'heading',
     },
     // In small letters also an Italian and a French word: seven digits only, the usual length.
     { name: '[Cc]i', flags: 'gu', beside: /^\d{7}$/, form: CI_FORM },
@@ -489,9 +482,7 @@ const ID_NAMES: readonly IdNaming[] = (() => {
       flags: 'giu',
       digits: /^\d{6,8}$/,
       beside: /^\d{5,8}$/,
-      word: true,
-      heading: true,
-      alone: true,
+      common: 'heading',
     },
     { name: '[Cc][ée]d\\.?|C[EÉ]D\\.?', flags: 'gu', beside: /^\d{11}$/ },
     { name: 'registro nacional de contribuyentes', flags: 'giu', beside: /^(?:\d{9}|\d{11})$/ },
@@ -515,7 +506,7 @@ const ID_NAMES: readonly IdNaming[] = (() => {
       // Nine digits from 6 are mobiles: "Licencia B | 612 345 678".
       beside: /^(?:\d{7}|[1-5]\d{8}|\d{11}|\d{13})$/,
       written: CR_CEDULA,
-      heading: true,
+      common: 'heading',
     },
     // The Dominican tax number: a company's nine digits, or a person's cédula.
     {
@@ -523,18 +514,14 @@ const ID_NAMES: readonly IdNaming[] = (() => {
       flags: 'gu',
       digits: /^[1-5]\d{8}$/,
       beside: /^(?:\d{9}|\d{11})$/,
-      word: true,
-      heading: true,
-      alone: true,
+      common: 'heading',
     },
     // Bolivia's pension number: eight digits in the only example.
     {
       name: `${caps('NUA', 'CUA')}|[Cc][óo]digo [ÚúUu]nico de [Aa]segurado|(?:[Nn][úu]mero|[Mm]atr[íi]cula) (?:[ÚúUu]nico )?de(?:l)? [Aa]segurado`,
       flags: 'gu',
       digits: /^\d{8}$/,
-      word: true,
-      heading: true,
-      alone: true,
+      common: 'heading',
     },
     // Ecuador's and Uruguay's "cédula de identidad". "CI" is also continuous integration and the
     // Ivory Coast ("Abidjan, CI | 07 …"), so away from it only a right check digit counts.
@@ -553,8 +540,8 @@ const ID_NAMES: readonly IdNaming[] = (() => {
       flags: 'gu',
       digits: { test: (text) => uruguayCi(text) || cedulaNearName(text) },
       beside: orCedula(/^\d{7,8}$/),
-      word: true,
       form: CI_FORM,
+      common: 'word',
     },
     {
       name: `[Cc]i(?!:?,? [\\d.,]+${COUNTED_AFTER.source.slice(1)})`,
@@ -574,49 +561,53 @@ const ID_NAMES: readonly IdNaming[] = (() => {
       flags: 'gu',
       digits: /^(?:\d{7,8}|1\d{9})$/,
       beside: orCedula(/^(?:\d{6,8}|1\d{9})$/),
-      word: true,
+      common: 'word',
     },
-    { name: caps('NUIP'), flags: 'gu', digits: /^(?:\d{6,8}|1\d{9})$/, word: true },
+    { name: caps('NUIP'), flags: 'gu', digits: /^(?:\d{6,8}|1\d{9})$/, common: 'word' },
     // Ceará is "CE" too, and its engineers' council "CREA-CE".
     {
       name: `(?<!-)${caps('CE')}|[Cc]\\.\\s?[Ee]\\.`,
       flags: 'gu',
       digits: /^(?:\d{6,7}|\d{9})$/,
       beside: /^(?:\d{6,7}|\d{9})$/,
-      word: true,
+      common: 'word',
     },
-    { name: caps('PPT', 'PTP', 'PEP'), flags: 'gu', digits: /^(?:\d{7,9}|\d{15})$/, word: true },
+    {
+      name: caps('PPT', 'PTP', 'PEP'),
+      flags: 'gu',
+      digits: /^(?:\d{7,9}|\d{15})$/,
+      common: 'word',
+    },
     // Also information technology: ten digits from 1, or a birth date (YYMMDD) and five more.
     {
       name: caps('TI'),
       flags: 'gu',
       digits: /^(?:1\d{9}|\d{2}(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\d|3[01])\d{5})$/,
       beside: /(?!)/,
-      word: true,
+      common: 'word',
     },
     {
       // Ten digits only from 1, a cédula's: an Indian mobile starts with 6 to 9.
       name: 'n\\.?i\\.?t\\.?',
       flags: 'giu',
       digits: /^(?:\d{7,9}|1\d{9,10})$/,
-      word: true,
+      common: 'word',
     },
     // A person's in Bolivia: the C.I. (seven or eight digits here), 01 and a digit from 1 to 9.
     {
       name: 'n\\.?i\\.?t\\.?',
       flags: 'giu',
       digits: /^\d{7,8}01[1-9]$/,
-      word: true,
-      heading: true,
+      common: 'heading',
     },
     {
       name: 'r ?\\.?u ?\\.?t\\.?|registro [úu]nico tributario|rol [úu]nico (?:nacional|tributario)|mi run',
       flags: 'giu',
       // Uruguay's has twelve digits: a number, 001 and a check digit.
       digits: /^(?:\d{7,9}|1\d{9,10}|\d{8}001\d)$/,
-      word: true,
+      common: 'word',
     },
-    { name: caps('RUN'), flags: 'gu', digits: /^\d{7,9}$/, word: true },
+    { name: caps('RUN'), flags: 'gu', digits: /^\d{7,9}$/, common: 'word' },
     {
       name: 'r\\.?u\\.?c\\.?|registro [úu]nico de contribuyentes|c\\.?u\\.?i\\.?[lt]\\.?',
       flags: 'giu',
@@ -644,7 +635,7 @@ const ID_NAMES: readonly IdNaming[] = (() => {
       digits: /^\d{11}$/,
       beside: /^(?:\d{9}|\d{11,12})$/,
       value: /^[0-5]\d{8}$/,
-      word: true,
+      common: 'word',
     },
     {
       name: `${number} (?:de )?(?:la )?seguridad social`,
@@ -666,7 +657,7 @@ const ID_NAMES: readonly IdNaming[] = (() => {
       flags: 'gu',
       digits: /^(?:\d{9}|\d{13})$/,
       letters: ANY_CODE,
-      word: true,
+      common: 'word',
     },
     {
       name: 'credencial (?:de elector|para votar)',
@@ -715,7 +706,7 @@ const ID_NAMES: readonly IdNaming[] = (() => {
       flags: 'giu',
       digits: /^\d{9,22}$/,
       account: true,
-      heading: true,
+      common: 'heading',
     },
     // Only right beside it: short, or common elsewhere.
     {
@@ -737,14 +728,14 @@ const ID_NAMES: readonly IdNaming[] = (() => {
       flags: 'giu',
       beside: /^\d{8}$/,
       letters: /^[A-Z]{1,3}\d{8}$/,
-      heading: true,
+      common: 'heading',
     },
     {
       name: `${number} de soporte|tie|tarjeta (?:de residencia|sanitaria)|essalud|autogenerado|afp(?: \\p{L}+)?`,
       flags: 'giu',
       beside: /(?!)/,
       letters: ANY_CODE,
-      heading: true,
+      common: 'heading',
     },
     {
       name: 'tarjeta(?: de (?:d[ée]bito|cr[ée]dito))?',
@@ -757,7 +748,7 @@ const ID_NAMES: readonly IdNaming[] = (() => {
       flags: 'giu',
       digits: /^\d{13}$/,
       beside: /^\d{12,14}$/,
-      word: true,
+      common: 'word',
     },
     {
       name: `documento personal de identificaci[óo]n|c[óo]digo [úu]nico de identificaci[óo]n|c[ée]dula de vecindad|${licence}`,
@@ -766,7 +757,7 @@ const ID_NAMES: readonly IdNaming[] = (() => {
       written: CR_CEDULA,
     },
     { name: 'pasaporte', flags: 'giu', digits: /^\d{15}$/ },
-    { name: 'n\\.?i\\.?t\\.?', flags: 'giu', letters: /^\d{6,11}K$/, word: true },
+    { name: 'n\\.?i\\.?t\\.?', flags: 'giu', letters: /^\d{6,11}K$/, common: 'word' },
     // Employers too, so eight digits beside a bare name, or eleven with +502, are a phone.
     {
       name: 'igss|i\\.g\\.s\\.s\\.|irtra',
@@ -774,7 +765,7 @@ const ID_NAMES: readonly IdNaming[] = (() => {
       digits: /^\d{13}$/,
       beside: /^(?:\d{9}|\d{12,13})$/,
       value: /^\d{9}$/,
-      word: true,
+      common: 'word',
     },
     {
       name: `${number} (?:de )?(?:afiliaci[óo]n )?(?:al? |del? )?(?:igss|irtra)|(?:igss|irtra) ${number}|(?:afiliaci[óo]n|carn[ée]t?) (?:al? |del? )?(?:igss|irtra)`,
@@ -823,7 +814,7 @@ const ID_NAMES: readonly IdNaming[] = (() => {
       flags: 'gu',
       digits: /^31[23]0\d{6}$/,
       beside: /^3\d{9}$/,
-      word: true,
+      common: 'word',
     },
     {
       name: `${number} (?:de )?(?:la )?(?:asegurad[oa]|ccss)|asegurad[oa] ${number}|carn[ée]t? de asegurad[oa]`,
@@ -1133,7 +1124,7 @@ function idReader(line: string): (id: IdName, place: NamePlace) => boolean {
         );
       // "2204 5198" is a phone: no cédula is written so.
       if (
-        id.alone &&
+        id.common === 'heading' &&
         (/^\d{4}[ -]\d{4}$/.test(line.slice(start, end)) ||
           (place !== 'line' && !isAloneInCell(line, start, end)))
       )
@@ -1144,12 +1135,12 @@ function idReader(line: string): (id: IdName, place: NamePlace) => boolean {
       if (place === 'above' && fits && lone && !abroad) return true;
       const near =
         fits &&
-        (whole || own || !id.word) &&
+        (whole || own || !id.common) &&
         !line.slice(start, end).includes('|') &&
         !(isPhone && digits.length < 16) &&
         !isIn(texts) &&
         (id.account || !isIn(money));
-      if (near && !(place === 'line' && id.heading)) return true;
+      if (near && !(place === 'line' && id.common === 'heading')) return true;
       if (place !== 'line' || !(code ? fits : fits || id.beside.test(digits))) return false;
       return isBeside(id, line.slice(Math.max(0, from - 200), from), line.slice(end, end + 200));
     });
@@ -1284,8 +1275,7 @@ export function idLines(text: string): boolean[] {
       const asks = found && /:\s*$/.test(written) && /^[\s:]*$/.test(line.slice(to));
       if (alone || asks) above.push(id);
       const table = cells.length > 1 || (waiting.get(id)?.table ?? false);
-      const waits =
-        alone || asks || !(id.word || id.heading) || cells.some((cell) => isOnlyName(id, cell));
+      const waits = alone || asks || !id.common || cells.some((cell) => isOnlyName(id, cell));
       // "Cédula | 1-1234-0567 | Heredia" heads no column.
       const column = /\d/.test(line) ? -1 : cells.findIndex((cell) => isOnlyName(id, cell));
       // "DNI: 45678912" has its number, whichever row of `ID_NAMES` read it: a phone comes next.

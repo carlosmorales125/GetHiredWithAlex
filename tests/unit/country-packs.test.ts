@@ -40,7 +40,7 @@ describe('country packs', () => {
     expect(LANGUAGE_COUNTRIES.bn).toEqual(['BD', 'IN']);
     expect(LANGUAGE_COUNTRIES.ur).toEqual(['IN', 'PK']);
     expect(LANGUAGE_COUNTRIES.ja).toEqual(['JP']);
-    expect(LANGUAGE_COUNTRIES.es).toHaveLength(20);
+    expect(LANGUAGE_COUNTRIES.es).toHaveLength(19);
     expect(LANGUAGE_COUNTRIES.ar).toHaveLength(23);
     expect(LANGUAGE_COUNTRIES['pt-PT']).toHaveLength(8);
     expect(LANGUAGE_COUNTRIES['pt-PT']).toContain('GQ');

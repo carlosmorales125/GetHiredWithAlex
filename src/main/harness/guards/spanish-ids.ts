@@ -423,7 +423,8 @@ const ID_NAMES: readonly IdNaming[] = (() => {
       name: '(?:documento|doc\\.?)(?: (?:de )?identidad)?|identificaci[óo]n',
       flags: 'giu',
       digits: orCedula(/^(?:\d{7,8}|1\d{9})$/),
-      beside: /^\d{7,10}$/,
+      // Right beside it, also a Dominican cédula or a Guatemalan DPI.
+      beside: /^(?:\d{7,11}|\d{13})$/,
       common: 'heading',
     },
     {
@@ -470,7 +471,8 @@ const ID_NAMES: readonly IdNaming[] = (() => {
       name: `(?<!(?:${tools}) ?[|,] ?)(?<!${ivorian})${notJobs}${caps('CI')}(?!:?,? [\\d.,]+${COUNTED_AFTER.source.slice(1)})(?! ?\\| ?(?:${tools})(?!\\p{L})|\\s?[/&-]\\s?\\p{L}|\\s(?!(?:es|el|n[úu]m|nro|n[.º°o]|de|del|expedid[oa]|emitid[oa]|ext)(?!\\p{L}))\\p{Ll})`,
       flags: 'gu',
       digits: /^\d{6,8}$/,
-      beside: /^\d{6,8}$/,
+      // Right beside it, also Costa Rica's nine digits and the Dominican Republic's eleven.
+      beside: /^(?:\d{6,8}|[1-5]\d{8}|\d{11})$/,
       form: CI_FORM,
       letters: /^(?:E|[A-Z]{2})\d{6,8}$/,
       common: 'heading',

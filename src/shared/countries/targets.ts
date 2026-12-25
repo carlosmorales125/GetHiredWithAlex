@@ -9,7 +9,8 @@ import type { CountryCode } from './schema';
  * Sources: the CIA World Factbook "Languages" entries and the ISO 3166 / UN lists of
  * official languages by country, for `en` and `fr` (the Francophonie and the Commonwealth
  * member lists agree with them); the Arab League member list for `ar`.
- * Puerto Rico is not counted for `es`: it follows US rules and the US pack.
+ * Puerto Rico is not counted for `es`: it follows US rules and the US pack. Nor is Cuba, which Alex
+ * doesn't support, by the owner's decision (2026-12-25).
  * hi, mr, te, bn and ur count India because the Eighth Schedule recognises them
  * constitutionally: an intended exception to the national-official rule.
  */
@@ -82,7 +83,6 @@ export const LANGUAGE_COUNTRIES: Record<LanguageCode, CountryCode[]> = {
     'CL',
     'CO',
     'CR',
-    'CU',
     'DO',
     'EC',
     'SV',

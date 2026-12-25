@@ -98,7 +98,7 @@
     },
     "languages": {
       "title": "En 18 langues",
-      "text": "Alex et ce site parlent 18 langues, dont l’arabe et l’ourdou, qui s’écrivent de droite à gauche. Alex peut rédiger vos documents dans n’importe laquelle. Le remplissage des formulaires fonctionne, pour l’instant, aux États-Unis, en Inde, au Japon, au Brésil, en Égypte, en Indonésie, au Vietnam, au Pakistan, au Bangladesh, en Chine, à Singapour, en Russie, en Biélorussie, au Kazakhstan, au Kirghizistan, en Allemagne, en Autriche, en Suisse, au Liechtenstein, au Luxembourg, en Belgique, au Portugal, en Angola, au Mozambique, au Cap-Vert, en Guinée-Bissau, à Sao Tomé-et-Principe, au Timor oriental et en Guinée équatoriale, et d’autres pays suivront."
+      "text": "Alex et ce site parlent 18 langues, dont l’arabe et l’ourdou, qui s’écrivent de droite à gauche. Alex peut rédiger vos documents dans n’importe laquelle. Le remplissage des formulaires fonctionne, pour l’instant, aux États-Unis, en Inde, au Japon, au Brésil, en Égypte, en Indonésie, au Vietnam, au Pakistan, au Bangladesh, en Chine, à Singapour, en Russie, en Biélorussie, au Kazakhstan, au Kirghizistan, en Allemagne, en Autriche, en Suisse, au Liechtenstein, au Luxembourg, en Belgique, au Portugal, en Angola, au Mozambique, au Cap-Vert, en Guinée-Bissau, à Sao Tomé-et-Principe, au Timor oriental, en Guinée équatoriale, en Espagne, au Mexique, en Argentine, au Chili, en Colombie, au Pérou, en Équateur, en Uruguay, au Guatemala, au Costa Rica, en Bolivie, en République dominicaine, au Salvador, au Honduras, au Nicaragua, au Panama, au Paraguay et au Venezuela, et d’autres pays suivront."
     },
     "private": {
       "title": "Vos données restent à vous",
@@ -282,7 +282,7 @@
     },
     "countries": {
       "q": "Alex fonctionne-t-il pour des candidatures en dehors des États-Unis ?",
-      "a": "Les documents d’Alex fonctionnent partout, en 18 langues. Vos informations et le remplissage des formulaires fonctionnent pour les candidatures aux États-Unis, en Inde, au Japon, au Brésil, en Égypte, en Indonésie, au Vietnam, au Pakistan, au Bangladesh, en Chine, à Singapour, en Russie, en Biélorussie, au Kazakhstan, au Kirghizistan, en Allemagne, en Autriche, en Suisse, au Liechtenstein, au Luxembourg, en Belgique, au Portugal, en Angola, au Mozambique, au Cap-Vert, en Guinée-Bissau, à Sao Tomé-et-Principe, au Timor oriental et en Guinée équatoriale. D’autres pays sont en préparation, et chacun aura un article sur le blog."
+      "a": "Les documents d’Alex fonctionnent partout, en 18 langues. Vos informations et le remplissage des formulaires fonctionnent pour les candidatures aux États-Unis, en Inde, au Japon, au Brésil, en Égypte, en Indonésie, au Vietnam, au Pakistan, au Bangladesh, en Chine, à Singapour, en Russie, en Biélorussie, au Kazakhstan, au Kirghizistan, en Allemagne, en Autriche, en Suisse, au Liechtenstein, au Luxembourg, en Belgique, au Portugal, en Angola, au Mozambique, au Cap-Vert, en Guinée-Bissau, à Sao Tomé-et-Principe, au Timor oriental, en Guinée équatoriale, en Espagne, au Mexique, en Argentine, au Chili, en Colombie, au Pérou, en Équateur, en Uruguay, au Guatemala, au Costa Rica, en Bolivie, en République dominicaine, au Salvador, au Honduras, au Nicaragua, au Panama, au Paraguay et au Venezuela. D’autres pays sont en préparation, et chacun aura un article sur le blog."
     },
     "source": {
       "q": "Est-ce qu’Alex est open source ?",

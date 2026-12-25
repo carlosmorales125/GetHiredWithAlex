@@ -1,12 +1,12 @@
 ---
 title: 'Alex now works for job applications in Ecuador'
 description: 'Alex now fills Ecuadorian job forms in Spanish or English, with your provincia and city. Your cédula, RUC and other personal details stay with you.'
-date: 2026-12-24
+date: 2026-12-25
 author: 'Quanhex'
 tags: ['privacy', 'resumes']
 translationKey: 'alex-in-ecuador'
 translatedFrom: null
-draft: true
+draft: false
 ---
 
 Alex could already write your hoja de vida and cover letter in Spanish, but filling in an Ecuadorian application form was still up to you. Those forms ask for your cédula, for an address with a provincia, cantón and parroquia, and often for how many people depend on you or whether you owe money.

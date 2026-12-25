@@ -1,12 +1,12 @@
 ---
 title: 'Alex now works for job applications in Bolivia'
 description: 'Alex now fills Bolivian job forms in Spanish or English, with your zona and departamento. Your C.I., NIT and other personal details stay with you.'
-date: 2026-12-24
+date: 2026-12-25
 author: 'Quanhex'
 tags: ['privacy', 'resumes']
 translationKey: 'alex-in-bolivia'
 translatedFrom: null
-draft: true
+draft: false
 ---
 
 Alex could already write your currículum and cover letter in Spanish, but filling in a Bolivian application form was still up to you. Those forms ask for your carnet de identidad and where it was issued, for your zona and departamento, and often for your AFP and your libreta militar.

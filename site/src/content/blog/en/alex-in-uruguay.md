@@ -1,12 +1,12 @@
 ---
 title: 'Alex now works for job applications in Uruguay'
 description: 'Alex now fills Uruguayan job forms in Spanish or English, with your departamento and apto. Your cédula, credencial and health details stay with you.'
-date: 2026-12-24
+date: 2026-12-25
 author: 'Quanhex'
 tags: ['privacy', 'resumes']
 translationKey: 'alex-in-uruguay'
 translatedFrom: null
-draft: true
+draft: false
 ---
 
 Alex could already write your currículum and cover letter in Spanish, but filling in a Uruguayan application form was still up to you. Those forms can ask for your cédula and your credencial cívica, for an address with a door number, an apto. and a departamento, and for your mutualista or your carné de salud.

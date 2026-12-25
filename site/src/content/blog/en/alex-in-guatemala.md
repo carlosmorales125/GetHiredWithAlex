@@ -1,12 +1,12 @@
 ---
 title: 'Alex now works for job applications in Guatemala'
 description: 'Alex now fills Guatemalan job forms in Spanish or English, with your municipio and departamento. Your DPI, NIT and other personal details stay with you.'
-date: 2026-12-24
+date: 2026-12-25
 author: 'Quanhex'
 tags: ['privacy', 'resumes']
 translationKey: 'alex-in-guatemala'
 translatedFrom: null
-draft: true
+draft: false
 ---
 
 Alex could already write your currículum and cover letter in Spanish, but filling in a Guatemalan solicitud de empleo was still up to you. Those forms ask for your DPI and NIT, for an address with its zona, municipio and departamento, and often for your police record, your blood type and the pueblo you belong to.

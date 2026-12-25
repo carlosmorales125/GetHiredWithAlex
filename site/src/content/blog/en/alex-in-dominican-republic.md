@@ -1,12 +1,12 @@
 ---
 title: 'Alex now works for jobs in the Dominican Republic'
 description: 'Alex now fills Dominican job forms in Spanish or English, with your sector and provincia. Your cédula, NSS and other personal details stay with you.'
-date: 2026-12-24
+date: 2026-12-25
 author: 'Quanhex'
 tags: ['privacy', 'resumes']
 translationKey: 'alex-in-dominican-republic'
 translatedFrom: null
-draft: true
+draft: false
 ---
 
 Alex could already write your currículum and cover letter in Spanish, but filling in a Dominican application form was still up to you. Those forms ask for your cédula, for your sector and provincia, and often for your ARS, your AFP and a papel de buena conducta.

@@ -1,12 +1,12 @@
 ---
 title: 'Alex now works for job applications in Costa Rica'
 description: 'Alex now fills Costa Rican job forms with your provincia, cantón, distrito and otras señas. Your cédula, DIMEX and other personal details stay with you.'
-date: 2026-12-24
+date: 2026-12-25
 author: 'Quanhex'
 tags: ['privacy', 'resumes']
 translationKey: 'alex-in-costa-rica'
 translatedFrom: null
-draft: true
+draft: false
 ---
 
 Alex could already write your currículum and cover letter in Spanish, but filling in a Costa Rican oferta de servicios was still up to you. Those forms ask for your cédula or DIMEX, for an address in provincia, cantón and distrito with "otras señas", and often for your hoja de delincuencia.

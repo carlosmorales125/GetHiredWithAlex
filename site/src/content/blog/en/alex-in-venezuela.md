@@ -19,7 +19,7 @@ This release changes that. Alex fills in what your details answer and hands the 
 
 **Alex knows when a job is in Venezuela.** Alex works out a job's country from the posting's location, such as "Caracas", "Maracaibo" or "Valencia, Carabobo", and from sites whose address ends in `.ve`. "Valencia", "Mérida" and "Trujillo" alone are places in several countries, so Alex doesn't guess. "Barcelona" alone is read as the city in Spain; "Barcelona, Anzoátegui" is read as yours.
 
-**Your address, each part in its place.** "Dirección de habitación" gets your street and building, "Urbanización" and "Sector" your urbanización, "Estado" your estado and "Zona postal" your postal code. Your details doesn't keep the municipio or the parroquia, so Alex asks you for them instead of filling in something close.
+**Your address, each part in its place.** "Dirección de habitación" gets your street and building, "Urbanización" and "Sector" your urbanización, "Estado" your estado and "Zona postal" your postal code. Your details don't keep the municipio or the parroquia, so Alex asks you for them instead of filling in something close.
 
 **Two phones, not one twice.** "Teléfono celular" gets your phone number. "Teléfono habitación", the phone at home, is asked.
 

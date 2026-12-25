@@ -21,7 +21,7 @@ This release changes that. Alex fills in what your details answer and hands the 
 
 **Your address, the way you give it.** Directions from a landmark, such as "De la iglesia 1c al este, 1/2c al norte", stay as you typed them, and fill "Dirección", "Dirección exacta" and "Dirección domiciliar". "Municipio" gets your city, "Departamento" your departamento and "Barrio" your barrio.
 
-**What Alex asks instead of guessing.** Your details doesn't keep Managua's distritos or a landline, so "Distrito" and "Teléfono convencional" are asked. So is "Dirección según cédula", which may not be where you live now.
+**What Alex asks instead of guessing.** Your details don't keep Managua's distritos or a landline, so "Distrito" and "Teléfono convencional" are asked. So is "Dirección según cédula", which may not be where you live now.
 
 **The pay you want, not the pay you had.** "Pretensión salarial" gets the pay you want from Your details. A field for your current or last pay, such as "Salario actual", is always asked.
 

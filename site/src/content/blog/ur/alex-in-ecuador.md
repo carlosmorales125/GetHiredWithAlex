@@ -64,7 +64,7 @@ draft: false
 
 ## آگے کیا ہے
 
-اس ریلیز میں [یوروگوئے](/blog/alex-in-uruguay)، [گواٹے مالا](/blog/alex-in-guatemala)، [کوسٹا ریکا](/blog/alex-in-costa-rica)، [بولیویا](/blog/alex-in-bolivia) اور [جمہوریہ ڈومینیکن](/blog/alex-in-dominican-republic) بھی شامل ہوئے ہیں، اور ہر ایک کی اپنی پوسٹ ہے۔ نوکری کی درخواستوں کے لیے Alex [ہسپانیہ](/blog/alex-in-spain)، [میکسیکو](/blog/alex-in-mexico)، [ارجنٹینا](/blog/alex-in-argentina)، [چلی](/blog/alex-in-chile)، [کولمبیا](/blog/alex-in-colombia) اور [پیرو](/blog/alex-in-peru) میں پہلے سے کام کرتی تھی۔ ورژن 2.2.0 سے Alex ایل سلواڈور، ہونڈوراس، نکاراگوا، پانامہ، پیراگوئے اور وینزویلا میں بھی کام کرتا ہے۔
+اس ریلیز میں [یوروگوئے](/blog/alex-in-uruguay)، [گواٹے مالا](/blog/alex-in-guatemala)، [کوسٹا ریکا](/blog/alex-in-costa-rica)، [بولیویا](/blog/alex-in-bolivia) اور [جمہوریہ ڈومینیکن](/blog/alex-in-dominican-republic) بھی شامل ہوئے ہیں، اور ہر ایک کی اپنی پوسٹ ہے۔ نوکری کی درخواستوں کے لیے Alex [ہسپانیہ](/blog/alex-in-spain)، [میکسیکو](/blog/alex-in-mexico)، [ارجنٹینا](/blog/alex-in-argentina)، [چلی](/blog/alex-in-chile)، [کولمبیا](/blog/alex-in-colombia) اور [پیرو](/blog/alex-in-peru) میں پہلے سے کام کرتی تھی۔ ورژن 2.2.0 سے Alex ال سلواڈور، ہونڈوراس، نکاراگوا، پانامہ، پیراگوئے اور وینزویلا میں بھی کام کرتا ہے۔
 
 ## مختصراً
 

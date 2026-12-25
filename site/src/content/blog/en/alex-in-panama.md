@@ -19,7 +19,7 @@ This release changes that. Alex fills in what your details answer and hands the 
 
 **Alex knows when a job is in Panama.** Alex works out a job's country from the posting's location, such as "Ciudad de Panamá", "David, Chiriquí" or "Panama City, Panama", and from sites whose address ends in `.pa`. "Panama City, FL" is in Florida, and "Panama City" alone could be either, so Alex doesn't guess. "PA" after a comma is Panama only after a Panamanian place: "Philadelphia, PA" is still Pennsylvania.
 
-**Distrito and corregimiento are asked, never guessed.** "Provincia o comarca" gets your provincia, "Barriada" or "Urbanización" your barriada, and "Dirección residencial" your street and house. Your details doesn't keep your distrito or corregimiento, so Alex asks you for them and never puts your city or barriada there instead.
+**Distrito and corregimiento are asked, never guessed.** "Provincia o comarca" gets your provincia, "Barriada" or "Urbanización" your barriada, and "Dirección residencial" your street and house. Your details don't keep your distrito or corregimiento, so Alex asks you for them and never puts your city or barriada there instead.
 
 **The pay you want, not the pay you had.** "Salario al que aspira" gets the pay you want from Your details. A field for your current or last pay, such as "Salario actual", is always asked.
 

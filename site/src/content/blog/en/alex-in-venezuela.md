@@ -17,7 +17,7 @@ This release changes that. Alex fills in what your details answer and hands the 
 
 **Your details, with Venezuela as home.** In Settings, or during the first setup, you can pick Venezuela as your home country. Alex then asks for your street and building, urbanización or sector, city, postal code and estado. The estados have the names they have now, so La Guaira is there and not Vargas.
 
-**Alex knows when a job is in Venezuela.** Alex works out a job's country from the posting's location, such as "Caracas", "Maracaibo" or "Valencia, Carabobo", and from sites whose address ends in `.ve`. "Valencia", "Mérida" and "Trujillo" alone are places in several countries, so Alex doesn't guess. "Barcelona" alone is read as the city in Spain; "Barcelona, Anzoátegui" is read as yours.
+**Alex knows when a job is in Venezuela.** Alex works out a job's country from the posting's location, such as "Caracas", "Maracaibo" or "Valencia, Carabobo", and from sites whose address ends in `.ve`. "Valencia", "Mérida" and "Trujillo" alone are places in several countries, so Alex doesn't guess. "Barcelona" alone is read as the city in Spain; "Barcelona, Anzoátegui" is read as the Venezuelan one.
 
 **Your address, each part in its place.** "Dirección de habitación" gets your street and building, "Urbanización" and "Sector" your urbanización, "Estado" your estado and "Zona postal" your postal code. Your details don't keep the municipio or the parroquia, so Alex asks you for them instead of filling in something close.
 
@@ -56,7 +56,7 @@ That is why Your details shows a note when Venezuela is your home country, with 
 
 ## What's next
 
-This release also adds [El Salvador](/blog/alex-in-el-salvador), [Honduras](/blog/alex-in-honduras), [Nicaragua](/blog/alex-in-nicaragua), [Panama](/blog/alex-in-panama) and [Paraguay](/blog/alex-in-paraguay), each with its own post. Alex already worked for job applications in [Colombia](/blog/alex-in-colombia) and [Brazil](/blog/alex-in-brazil) next door, and in other Spanish-speaking countries such as [Ecuador](/blog/alex-in-ecuador), [Peru](/blog/alex-in-peru), [the Dominican Republic](/blog/alex-in-dominican-republic) and [Spain](/blog/alex-in-spain).
+This release also adds [El Salvador](/blog/alex-in-el-salvador), [Honduras](/blog/alex-in-honduras), [Nicaragua](/blog/alex-in-nicaragua), [Panama](/blog/alex-in-panama) and [Paraguay](/blog/alex-in-paraguay), each with its own post. Alex already worked for job applications in [Colombia](/blog/alex-in-colombia) and [Brazil](/blog/alex-in-brazil) next door, and in Spanish-speaking countries such as [Ecuador](/blog/alex-in-ecuador), [Peru](/blog/alex-in-peru), [the Dominican Republic](/blog/alex-in-dominican-republic) and [Spain](/blog/alex-in-spain).
 
 ## In short
 

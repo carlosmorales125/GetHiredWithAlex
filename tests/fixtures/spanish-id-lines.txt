@@ -339,3 +339,43 @@ Declaraciones de RUC y DV para 120 clientes
 PE teacher, 2015-2018
 E-8 visa holder
 Python 3-10-12
+
+## sv-catch
+NIT vigente 0614-150385-101-0
+Dui: 04567890-3
+DUI\nNIT\n04567890-3\n0614-150385-101-0
+
+## hn-catch
+DNI\nRTN\n0801-1990-12345\n0801-1990-123456
+
+## co-catch
+Documento / Teléfono\n1040111414 / 3001234567
+NIT / C.I.\n4010027012 / 4010027
+
+## pa-keep
+Av. Eloy Alfaro N-32-650, Quito
+Tubería PE-100-16 para gas
+P&ID tags: PE-10-25
+Unit E-4-11, Kuala Lumpur
+Visa E-7-12, issued 2020
+
+## ve-keep
+GESTÃO DE CONTRATOS E 1.200.000 CLIENTES
+Fatturato di oltre E 2.500.000
+Fase V 1.500.000
+Teaching License: E-1234567
+Invoice V-12345678
+Part P188696088
+
+## hn-keep
+Expediente 0801-2019-12345
+IRB No. 1204-2016-00321
+Causa 0501-2018-00123
+Referencia: Ana Gil, IHSS, 98765432
+Enfermera, ISSS, 71234567
+Servidora do INSS | 11987654321
+
+## ni-keep
++5511912345678 e WhatsApp
+ISBN 9780306406157 e outros
+Tracking J0310000252297

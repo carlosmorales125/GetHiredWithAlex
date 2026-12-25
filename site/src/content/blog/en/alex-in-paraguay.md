@@ -6,7 +6,7 @@ author: 'Quanhex'
 tags: ['privacy', 'resumes']
 translationKey: 'alex-in-paraguay'
 translatedFrom: null
-draft: true
+draft: false
 ---
 
 Alex could already write your currículum and cover letter in Spanish, but filling in a Paraguayan application form was still up to you. Besides your name and address, those forms ask for your cédula, often your RUC, and sometimes whether you pay into IPS.

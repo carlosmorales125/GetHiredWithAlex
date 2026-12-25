@@ -6,7 +6,7 @@ author: 'Quanhex'
 tags: ['privacy', 'resumes']
 translationKey: 'alex-in-panama'
 translatedFrom: null
-draft: true
+draft: false
 ---
 
 Alex could already write your hoja de vida and cover letter in Spanish, but filling in a Panamanian solicitud de empleo was still up to you. Those forms ask for your cédula and seguro social, for an address with its provincia, distrito and corregimiento, and often for your dependants and your historial policivo.

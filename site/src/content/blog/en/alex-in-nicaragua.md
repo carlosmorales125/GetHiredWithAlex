@@ -6,7 +6,7 @@ author: 'Quanhex'
 tags: ['privacy', 'resumes']
 translationKey: 'alex-in-nicaragua'
 translatedFrom: null
-draft: true
+draft: false
 ---
 
 Alex could already write your currículum and cover letter in Spanish, but filling in a Nicaraguan solicitud de empleo was still up to you. Those forms ask for your cédula and INSS number, for an address told from a landmark, with its barrio, municipio and departamento, and often for your family details and a récord de policía.

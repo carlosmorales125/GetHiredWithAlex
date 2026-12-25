@@ -6,7 +6,7 @@ author: 'Quanhex'
 tags: ['privacy', 'resumes']
 translationKey: 'alex-in-venezuela'
 translatedFrom: null
-draft: true
+draft: false
 ---
 
 Alex could already write your currículum and cover letter in Spanish, but filling in a Venezuelan application form was still up to you. Those forms ask for your cédula with its V or E, your RIF, your urbanización, municipio and estado, and often for your carga familiar.

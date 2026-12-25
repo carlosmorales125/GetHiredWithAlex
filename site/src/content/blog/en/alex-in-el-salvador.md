@@ -6,7 +6,7 @@ author: 'Quanhex'
 tags: ['privacy', 'resumes']
 translationKey: 'alex-in-el-salvador'
 translatedFrom: null
-draft: true
+draft: false
 ---
 
 Alex could already write your currículum and cover letter in Spanish, but filling in a Salvadoran solicitud de empleo was still up to you. Those forms ask for your DUI, your ISSS number and your AFP, and for an address whose parts changed names in 2024.

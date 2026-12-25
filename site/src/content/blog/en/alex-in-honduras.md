@@ -6,7 +6,7 @@ author: 'Quanhex'
 tags: ['privacy', 'resumes']
 translationKey: 'alex-in-honduras'
 translatedFrom: null
-draft: true
+draft: false
 ---
 
 Alex could already write your currículum and cover letter in Spanish, but filling in a Honduran solicitud de empleo was still up to you. Employers there ask for your DNI and your RTN, for an address with its colonia, municipio and departamento, and sometimes for your antecedentes.

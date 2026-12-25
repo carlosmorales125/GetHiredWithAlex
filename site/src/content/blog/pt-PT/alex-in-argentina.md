@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-argentina
 translatedFrom:
   language: en
-  hash: 23dd43cfa6acf79b
+  hash: c04cb2dcf4397823
 draft: false
 ---
 
@@ -66,7 +66,7 @@ O suporte de Alex para a Argentina assenta nas leis do país, em referências p�
 
 ## O que vem a seguir
 
-Alex funciona agora também para candidaturas de emprego em [Espanha](/blog/alex-in-spain), no [México](/blog/alex-in-mexico), no [Chile](/blog/alex-in-chile), na [Colômbia](/blog/alex-in-colombia) e no [Peru](/blog/alex-in-peru), todos na mesma versão, e já funcionava na [Guiné Equatorial](/blog/alex-in-equatorial-guinea). Há mais países de língua espanhola a caminho.
+Alex funciona agora também para candidaturas de emprego em [Espanha](/blog/alex-in-spain), no [México](/blog/alex-in-mexico), no [Chile](/blog/alex-in-chile), na [Colômbia](/blog/alex-in-colombia) e no [Peru](/blog/alex-in-peru), todos na mesma versão, e já funcionava na [Guiné Equatorial](/blog/alex-in-equatorial-guinea). Desde a versão 2.2.0, o Alex também funciona em El Salvador, nas Honduras, na Nicarágua, no Panamá, no Paraguai e na Venezuela.
 
 ## Em resumo
 

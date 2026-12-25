@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-mexico
 translatedFrom:
   language: en
-  hash: f034ff11e68261a3
+  hash: e99a5acedc828bc9
 draft: false
 ---
 
@@ -65,7 +65,7 @@ Nếu bạn sống ở Mexico và thấy điều gì chưa đúng, hãy cho chú
 
 ## Tiếp theo
 
-Trong cùng bản phát hành này, Alex cũng hỗ trợ hồ sơ xin việc ở [Tây Ban Nha](/blog/alex-in-spain), [Argentina](/blog/alex-in-argentina), [Chile](/blog/alex-in-chile), [Colombia](/blog/alex-in-colombia) và [Peru](/blog/alex-in-peru); riêng [Guinea Xích Đạo](/blog/alex-in-equatorial-guinea) đã được hỗ trợ từ trước. Sắp tới sẽ có thêm các nước nói tiếng Tây Ban Nha khác.
+Trong cùng bản phát hành này, Alex cũng hỗ trợ hồ sơ xin việc ở [Tây Ban Nha](/blog/alex-in-spain), [Argentina](/blog/alex-in-argentina), [Chile](/blog/alex-in-chile), [Colombia](/blog/alex-in-colombia) và [Peru](/blog/alex-in-peru); riêng [Guinea Xích Đạo](/blog/alex-in-equatorial-guinea) đã được hỗ trợ từ trước. Từ phiên bản 2.2.0, Alex cũng hoạt động ở El Salvador, Honduras, Nicaragua, Panama, Paraguay và Venezuela.
 
 ## Tóm lại
 

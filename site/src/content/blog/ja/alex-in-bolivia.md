@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-bolivia
 translatedFrom:
   language: en
-  hash: 17f1e1d305f03dcd
+  hash: e31646097e837c91
 draft: false
 ---
 
@@ -58,7 +58,7 @@ Alex が保存する情報はあなたのコンピューターの中にとどま
 
 ## 今後の予定
 
-今回のリリースでは、[エクアドル](/blog/alex-in-ecuador)、[ウルグアイ](/blog/alex-in-uruguay)、[グアテマラ](/blog/alex-in-guatemala)、[コスタリカ](/blog/alex-in-costa-rica)、[ドミニカ共和国](/blog/alex-in-dominican-republic)にも対応し、それぞれに記事があります。[スペイン](/blog/alex-in-spain)、[メキシコ](/blog/alex-in-mexico)、[アルゼンチン](/blog/alex-in-argentina)、[チリ](/blog/alex-in-chile)、[コロンビア](/blog/alex-in-colombia)、[ペルー](/blog/alex-in-peru)の求人応募には、Alex はすでに対応しています。ほかのスペイン語圏の国々にも、これから対応していきます。
+今回のリリースでは、[エクアドル](/blog/alex-in-ecuador)、[ウルグアイ](/blog/alex-in-uruguay)、[グアテマラ](/blog/alex-in-guatemala)、[コスタリカ](/blog/alex-in-costa-rica)、[ドミニカ共和国](/blog/alex-in-dominican-republic)にも対応し、それぞれに記事があります。[スペイン](/blog/alex-in-spain)、[メキシコ](/blog/alex-in-mexico)、[アルゼンチン](/blog/alex-in-argentina)、[チリ](/blog/alex-in-chile)、[コロンビア](/blog/alex-in-colombia)、[ペルー](/blog/alex-in-peru)の求人応募には、Alex はすでに対応しています。バージョン2.2.0からは、エルサルバドル、ホンジュラス、ニカラグア、パナマ、パラグアイ、ベネズエラでも使えます。
 
 ## まとめ
 

@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-chile
 translatedFrom:
   language: en
-  hash: 9a14d61e6569fd16
+  hash: 19d7e0e127020f82
 draft: false
 ---
 
@@ -71,7 +71,7 @@ draft: false
 
 ## الخطوة الجاية
 
-دلوقتي Alex شغال كمان مع طلبات الشغل في [إسبانيا](/blog/alex-in-spain) و[المكسيك](/blog/alex-in-mexico) و[الأرجنتين](/blog/alex-in-argentina) و[كولومبيا](/blog/alex-in-colombia) و[بيرو](/blog/alex-in-peru)، كلهم في نفس الإصدار، وكان شغال من قبل كده في [غينيا الاستوائية](/blog/alex-in-equatorial-guinea). وفيه بلاد تانية بتتكلم إسباني في الطريق.
+دلوقتي Alex شغال كمان مع طلبات الشغل في [إسبانيا](/blog/alex-in-spain) و[المكسيك](/blog/alex-in-mexico) و[الأرجنتين](/blog/alex-in-argentina) و[كولومبيا](/blog/alex-in-colombia) و[بيرو](/blog/alex-in-peru)، كلهم في نفس الإصدار، وكان شغال من قبل كده في [غينيا الاستوائية](/blog/alex-in-equatorial-guinea). ومن الإصدار 2.2.0 بقى Alex شغال كمان في السلفادور وهندوراس ونيكاراجوا وبنما وباراجواي وفنزويلا.
 
 ## باختصار
 

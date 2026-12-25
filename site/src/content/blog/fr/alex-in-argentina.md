@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-argentina
 translatedFrom:
   language: en
-  hash: 23dd43cfa6acf79b
+  hash: c04cb2dcf4397823
 draft: false
 ---
 
@@ -66,7 +66,7 @@ C’est pourquoi Vos informations affichent une note quand l’Argentine est vot
 
 ## La suite
 
-Alex fonctionne désormais aussi pour les candidatures dans ces pays : [Espagne](/blog/alex-in-spain), [Mexique](/blog/alex-in-mexico), [Chili](/blog/alex-in-chile), [Colombie](/blog/alex-in-colombia) et [Pérou](/blog/alex-in-peru), tous dans la même version, et c’était déjà le cas en [Guinée équatoriale](/blog/alex-in-equatorial-guinea). D’autres pays hispanophones sont en préparation.
+Alex fonctionne désormais aussi pour les candidatures dans ces pays : [Espagne](/blog/alex-in-spain), [Mexique](/blog/alex-in-mexico), [Chili](/blog/alex-in-chile), [Colombie](/blog/alex-in-colombia) et [Pérou](/blog/alex-in-peru), tous dans la même version, et c’était déjà le cas en [Guinée équatoriale](/blog/alex-in-equatorial-guinea). Depuis la version 2.2.0, Alex fonctionne aussi au Salvador, au Honduras, au Nicaragua, au Panama, au Paraguay et au Venezuela.
 
 ## En bref
 

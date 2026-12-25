@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-guatemala
 translatedFrom:
   language: en
-  hash: 71c23197ad50edf4
+  hash: a2a48624ffdab23b
 draft: false
 ---
 
@@ -62,7 +62,7 @@ Karena itulah Data Anda menampilkan catatan jika Guatemala adalah negara tempat 
 
 ## Selanjutnya
 
-Rilis ini juga menambahkan [Ekuador](/blog/alex-in-ecuador), [Uruguay](/blog/alex-in-uruguay), [Kosta Rika](/blog/alex-in-costa-rica), [Bolivia](/blog/alex-in-bolivia), dan [Republik Dominika](/blog/alex-in-dominican-republic), masing-masing dengan artikelnya sendiri. Sebelumnya Alex sudah bisa dipakai untuk lamaran kerja di [Spanyol](/blog/alex-in-spain), [Meksiko](/blog/alex-in-mexico), [Argentina](/blog/alex-in-argentina), [Cile](/blog/alex-in-chile), [Kolombia](/blog/alex-in-colombia), dan [Peru](/blog/alex-in-peru). Negara-negara berbahasa Spanyol lainnya sedang disiapkan.
+Rilis ini juga menambahkan [Ekuador](/blog/alex-in-ecuador), [Uruguay](/blog/alex-in-uruguay), [Kosta Rika](/blog/alex-in-costa-rica), [Bolivia](/blog/alex-in-bolivia), dan [Republik Dominika](/blog/alex-in-dominican-republic), masing-masing dengan artikelnya sendiri. Sebelumnya Alex sudah bisa dipakai untuk lamaran kerja di [Spanyol](/blog/alex-in-spain), [Meksiko](/blog/alex-in-mexico), [Argentina](/blog/alex-in-argentina), [Cile](/blog/alex-in-chile), [Kolombia](/blog/alex-in-colombia), dan [Peru](/blog/alex-in-peru). Sejak versi 2.2.0, Alex juga berfungsi di El Salvador, Honduras, Nikaragua, Panama, Paraguay, dan Venezuela.
 
 ## Singkatnya
 

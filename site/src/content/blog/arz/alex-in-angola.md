@@ -71,7 +71,7 @@ Alex كان بيعرف من زمان يكتبلك سي ڤي وجواب تقدي�
 
 ## الخطوة الجاية
 
-أنغولا مش لوحدها. الإصدار 1.5.0 من Alex جايب معاها [البرتغال](/blog/alex-in-portugal) و[موزمبيق](/blog/alex-in-mozambique) و[الرأس الأخضر](/blog/alex-in-cape-verde) و[غينيا بيساو](/blog/alex-in-guinea-bissau) و[ساو تومي وبرينسيبي](/blog/alex-in-sao-tome-and-principe) و[تيمور الشرقية](/blog/alex-in-timor-leste) و[غينيا الاستوائية](/blog/alex-in-equatorial-guinea)، وكل واحدة ليها البوست بتاعها. ومع [البرازيل](/blog/alex-in-brazil)، بقى Alex شغال مع طلبات الشغل في التسع بلاد كلهم اللي البرتغالي فيهم لغة رسمية. والجاي: البلاد اللي بتتكلم فرنساوي وإسباني، وهي في الطريق.
+أنغولا مش لوحدها. الإصدار 1.5.0 من Alex جايب معاها [البرتغال](/blog/alex-in-portugal) و[موزمبيق](/blog/alex-in-mozambique) و[الرأس الأخضر](/blog/alex-in-cape-verde) و[غينيا بيساو](/blog/alex-in-guinea-bissau) و[ساو تومي وبرينسيبي](/blog/alex-in-sao-tome-and-principe) و[تيمور الشرقية](/blog/alex-in-timor-leste) و[غينيا الاستوائية](/blog/alex-in-equatorial-guinea)، وكل واحدة ليها البوست بتاعها. ومع [البرازيل](/blog/alex-in-brazil)، بقى Alex شغال مع طلبات الشغل في التسع بلاد كلهم اللي البرتغالي فيهم لغة رسمية. ومن ساعتها انضافت بلاد بتتكلم إسباني، والبلاد اللي بتتكلم فرنساوي في الطريق.
 
 ## باختصار
 

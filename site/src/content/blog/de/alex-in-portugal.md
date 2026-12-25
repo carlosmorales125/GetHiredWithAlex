@@ -71,7 +71,7 @@ Wenn Sie in Portugal leben und Ihnen etwas falsch vorkommt, schreiben Sie uns. E
 
 ## Wie es weitergeht
 
-Portugal kommt nicht allein. Alex 1.5.0 bringt außerdem [Angola](/blog/alex-in-angola), [Mosambik](/blog/alex-in-mozambique), [Cabo Verde](/blog/alex-in-cape-verde), [Guinea-Bissau](/blog/alex-in-guinea-bissau), [São Tomé und Príncipe](/blog/alex-in-sao-tome-and-principe), [Timor-Leste](/blog/alex-in-timor-leste) und [Äquatorialguinea](/blog/alex-in-equatorial-guinea), jedes Land mit einem eigenen Beitrag. Zusammen mit [Brasilien](/blog/alex-in-brazil) unterstützt Alex damit Bewerbungen in allen neun Ländern, in denen Portugiesisch Amtssprache ist. Als Nächstes folgen französisch- und spanischsprachige Länder.
+Portugal kommt nicht allein. Alex 1.5.0 bringt außerdem [Angola](/blog/alex-in-angola), [Mosambik](/blog/alex-in-mozambique), [Cabo Verde](/blog/alex-in-cape-verde), [Guinea-Bissau](/blog/alex-in-guinea-bissau), [São Tomé und Príncipe](/blog/alex-in-sao-tome-and-principe), [Timor-Leste](/blog/alex-in-timor-leste) und [Äquatorialguinea](/blog/alex-in-equatorial-guinea), jedes Land mit einem eigenen Beitrag. Zusammen mit [Brasilien](/blog/alex-in-brazil) unterstützt Alex damit Bewerbungen in allen neun Ländern, in denen Portugiesisch Amtssprache ist. Seitdem sind spanischsprachige Länder dazugekommen, und französischsprachige sind in Arbeit.
 
 ## Kurz gesagt
 

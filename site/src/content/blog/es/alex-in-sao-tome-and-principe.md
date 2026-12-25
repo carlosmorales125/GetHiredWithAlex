@@ -63,7 +63,7 @@ Por eso Tus datos muestra una nota cuando Santo Tomé y Príncipe es tu país de
 
 ## Lo que viene
 
-Santo Tomé y Príncipe no llega solo. Alex 1.5.0 trae en la misma versión [Portugal](/blog/alex-in-portugal), [Angola](/blog/alex-in-angola), [Mozambique](/blog/alex-in-mozambique), [Cabo Verde](/blog/alex-in-cape-verde), [Guinea-Bisáu](/blog/alex-in-guinea-bissau), [Timor-Leste](/blog/alex-in-timor-leste) y [Guinea Ecuatorial](/blog/alex-in-equatorial-guinea), cada uno con su propio artículo. Contando [Brasil](/blog/alex-in-brazil), Alex ya funciona con solicitudes de empleo en los nueve países donde el portugués es lengua oficial. Lo próximo son los países de habla francesa y los de habla española.
+Santo Tomé y Príncipe no llega solo. Alex 1.5.0 trae en la misma versión [Portugal](/blog/alex-in-portugal), [Angola](/blog/alex-in-angola), [Mozambique](/blog/alex-in-mozambique), [Cabo Verde](/blog/alex-in-cape-verde), [Guinea-Bisáu](/blog/alex-in-guinea-bissau), [Timor-Leste](/blog/alex-in-timor-leste) y [Guinea Ecuatorial](/blog/alex-in-equatorial-guinea), cada uno con su propio artículo. Contando [Brasil](/blog/alex-in-brazil), Alex ya funciona con solicitudes de empleo en los nueve países donde el portugués es lengua oficial. Desde entonces se han sumado países de habla española, y los de habla francesa están en camino.
 
 ## En resumen
 

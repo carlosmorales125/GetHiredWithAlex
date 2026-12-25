@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-spain
 translatedFrom:
   language: en
-  hash: 8fa5efdeb12557f9
+  hash: 2bcf9fe41c75f10f
 draft: false
 ---
 
@@ -67,7 +67,7 @@ Alex কাতালান, গ্যালিশীয় বা বাস্�
 
 ## এরপর কী
 
-Alex এখন [মেক্সিকো](/blog/alex-in-mexico), [আর্জেন্টিনা](/blog/alex-in-argentina), [চিলি](/blog/alex-in-chile), [কলম্বিয়া](/blog/alex-in-colombia) আর [পেরুর](/blog/alex-in-peru) চাকরির আবেদনেও কাজ করে, সবই এই একই রিলিজে, আর [নিরক্ষীয় গিনিতে](/blog/alex-in-equatorial-guinea) আগে থেকেই করত। আরও স্প্যানিশভাষী দেশ আসছে।
+Alex এখন [মেক্সিকো](/blog/alex-in-mexico), [আর্জেন্টিনা](/blog/alex-in-argentina), [চিলি](/blog/alex-in-chile), [কলম্বিয়া](/blog/alex-in-colombia) আর [পেরুর](/blog/alex-in-peru) চাকরির আবেদনেও কাজ করে, সবই এই একই রিলিজে, আর [নিরক্ষীয় গিনিতে](/blog/alex-in-equatorial-guinea) আগে থেকেই করত। সংস্করণ 2.2.0 থেকে Alex এল সালভাদোর, হন্ডুরাস, নিকারাগুয়া, পানামা, প্যারাগুয়ে ও ভেনেজুয়েলাতেও কাজ করে।
 
 ## সংক্ষেপে
 

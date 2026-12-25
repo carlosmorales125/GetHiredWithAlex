@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-spain
 translatedFrom:
   language: en
-  hash: 8fa5efdeb12557f9
+  hash: 2bcf9fe41c75f10f
 draft: false
 ---
 
@@ -67,7 +67,7 @@ Wenn Sie in Spanien leben und Ihnen etwas falsch vorkommt, schreiben Sie uns bit
 
 ## Wie es weitergeht
 
-Alex unterstützt jetzt auch Bewerbungen in [Mexiko](/blog/alex-in-mexico), [Argentinien](/blog/alex-in-argentina), [Chile](/blog/alex-in-chile), [Kolumbien](/blog/alex-in-colombia) und [Peru](/blog/alex-in-peru), alle in derselben Version, und schon zuvor in [Äquatorialguinea](/blog/alex-in-equatorial-guinea). Weitere spanischsprachige Länder sind in Arbeit.
+Alex unterstützt jetzt auch Bewerbungen in [Mexiko](/blog/alex-in-mexico), [Argentinien](/blog/alex-in-argentina), [Chile](/blog/alex-in-chile), [Kolumbien](/blog/alex-in-colombia) und [Peru](/blog/alex-in-peru), alle in derselben Version, und schon zuvor in [Äquatorialguinea](/blog/alex-in-equatorial-guinea). Seit Version 2.2.0 funktioniert Alex auch in El Salvador, Honduras, Nicaragua, Panama, Paraguay und Venezuela.
 
 ## Kurz gesagt
 

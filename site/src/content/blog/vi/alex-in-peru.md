@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-peru
 translatedFrom:
   language: en
-  hash: 20b742eb17b268e8
+  hash: 6112538c23e757a1
 draft: false
 ---
 
@@ -58,7 +58,7 @@ Vì vậy, khi Peru là quốc gia bạn sống, Thông tin của bạn hiển t
 
 ## Tiếp theo
 
-Trong cùng bản phát hành này, Alex cũng hỗ trợ hồ sơ xin việc ở [Tây Ban Nha](/blog/alex-in-spain), [Mexico](/blog/alex-in-mexico), [Argentina](/blog/alex-in-argentina), [Chile](/blog/alex-in-chile) và [Colombia](/blog/alex-in-colombia); riêng [Guinea Xích Đạo](/blog/alex-in-equatorial-guinea) đã được hỗ trợ từ trước. Sắp tới sẽ có thêm các nước nói tiếng Tây Ban Nha khác.
+Trong cùng bản phát hành này, Alex cũng hỗ trợ hồ sơ xin việc ở [Tây Ban Nha](/blog/alex-in-spain), [Mexico](/blog/alex-in-mexico), [Argentina](/blog/alex-in-argentina), [Chile](/blog/alex-in-chile) và [Colombia](/blog/alex-in-colombia); riêng [Guinea Xích Đạo](/blog/alex-in-equatorial-guinea) đã được hỗ trợ từ trước. Từ phiên bản 2.2.0, Alex cũng hoạt động ở El Salvador, Honduras, Nicaragua, Panama, Paraguay và Venezuela.
 
 ## Tóm lại
 

@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-mexico
 translatedFrom:
   language: en
-  hash: f034ff11e68261a3
+  hash: e99a5acedc828bc9
 draft: false
 ---
 
@@ -65,7 +65,7 @@ Jika Anda tinggal di Meksiko dan ada yang tampak keliru, beri tahu kami. Email s
 
 ## Selanjutnya
 
-Alex kini juga bisa dipakai untuk lamaran kerja di [Spanyol](/blog/alex-in-spain), [Argentina](/blog/alex-in-argentina), [Cile](/blog/alex-in-chile), [Kolombia](/blog/alex-in-colombia), dan [Peru](/blog/alex-in-peru), semuanya dalam rilis yang sama, dan sebelumnya sudah bisa di [Guinea Ekuatorial](/blog/alex-in-equatorial-guinea). Negara-negara berbahasa Spanyol lainnya sedang disiapkan.
+Alex kini juga bisa dipakai untuk lamaran kerja di [Spanyol](/blog/alex-in-spain), [Argentina](/blog/alex-in-argentina), [Cile](/blog/alex-in-chile), [Kolombia](/blog/alex-in-colombia), dan [Peru](/blog/alex-in-peru), semuanya dalam rilis yang sama, dan sebelumnya sudah bisa di [Guinea Ekuatorial](/blog/alex-in-equatorial-guinea). Sejak versi 2.2.0, Alex juga berfungsi di El Salvador, Honduras, Nikaragua, Panama, Paraguay, dan Venezuela.
 
 ## Singkatnya
 

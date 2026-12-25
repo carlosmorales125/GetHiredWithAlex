@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-uruguay
 translatedFrom:
   language: en
-  hash: 3d05e322bcc492c0
+  hash: fa0316695f2f36f9
 draft: false
 ---
 
@@ -66,7 +66,7 @@ draft: false
 
 ## الخطوة الجاية
 
-الإصدار ده بيضيف كمان [الإكوادور](/blog/alex-in-ecuador) و[جواتيمالا](/blog/alex-in-guatemala) و[كوستاريكا](/blog/alex-in-costa-rica) و[بوليفيا](/blog/alex-in-bolivia) و[جمهورية الدومينيكان](/blog/alex-in-dominican-republic)، وكل بلد فيهم ليها مقال لوحدها. وكان Alex شغال من قبل كده مع طلبات الشغل في [إسبانيا](/blog/alex-in-spain) و[المكسيك](/blog/alex-in-mexico) و[الأرجنتين](/blog/alex-in-argentina) و[تشيلي](/blog/alex-in-chile) و[كولومبيا](/blog/alex-in-colombia) و[بيرو](/blog/alex-in-peru). وفيه بلاد تانية بتتكلم إسباني في الطريق.
+الإصدار ده بيضيف كمان [الإكوادور](/blog/alex-in-ecuador) و[جواتيمالا](/blog/alex-in-guatemala) و[كوستاريكا](/blog/alex-in-costa-rica) و[بوليفيا](/blog/alex-in-bolivia) و[جمهورية الدومينيكان](/blog/alex-in-dominican-republic)، وكل بلد فيهم ليها مقال لوحدها. وكان Alex شغال من قبل كده مع طلبات الشغل في [إسبانيا](/blog/alex-in-spain) و[المكسيك](/blog/alex-in-mexico) و[الأرجنتين](/blog/alex-in-argentina) و[تشيلي](/blog/alex-in-chile) و[كولومبيا](/blog/alex-in-colombia) و[بيرو](/blog/alex-in-peru). ومن الإصدار 2.2.0 بقى Alex شغال كمان في السلفادور وهندوراس ونيكاراجوا وبنما وباراجواي وفنزويلا.
 
 ## باختصار
 

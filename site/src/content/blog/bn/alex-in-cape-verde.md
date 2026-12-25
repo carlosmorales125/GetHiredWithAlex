@@ -63,7 +63,7 @@ CNI, BI বা কেপ ভার্দের NIF-এর গঠন বা চ�
 
 ## এরপর কী
 
-কেপ ভার্দে একা নয়। Alex 1.5.0-এর একই রিলিজে আসছে [পর্তুগাল](/blog/alex-in-portugal), [অ্যাঙ্গোলা](/blog/alex-in-angola), [মোজাম্বিক](/blog/alex-in-mozambique), [গিনি-বিসাউ](/blog/alex-in-guinea-bissau), [সাওটোমা ও প্রিন্সিপি](/blog/alex-in-sao-tome-and-principe), [তিমুর-লেস্তে](/blog/alex-in-timor-leste) আর [নিরক্ষীয় গিনি](/blog/alex-in-equatorial-guinea), প্রতিটি দেশ নিয়ে আলাদা পোস্টসহ। [ব্রাজিল](/blog/alex-in-brazil)-সহ হিসাব করলে, যে নয়টি দেশে পর্তুগিজ সরকারি ভাষা, তার সবকটিতেই Alex এখন চাকরির আবেদনে কাজ করে। এরপর আসছে ফরাসিভাষী ও স্প্যানিশভাষী দেশগুলো।
+কেপ ভার্দে একা নয়। Alex 1.5.0-এর একই রিলিজে আসছে [পর্তুগাল](/blog/alex-in-portugal), [অ্যাঙ্গোলা](/blog/alex-in-angola), [মোজাম্বিক](/blog/alex-in-mozambique), [গিনি-বিসাউ](/blog/alex-in-guinea-bissau), [সাওটোমা ও প্রিন্সিপি](/blog/alex-in-sao-tome-and-principe), [তিমুর-লেস্তে](/blog/alex-in-timor-leste) আর [নিরক্ষীয় গিনি](/blog/alex-in-equatorial-guinea), প্রতিটি দেশ নিয়ে আলাদা পোস্টসহ। [ব্রাজিল](/blog/alex-in-brazil)-সহ হিসাব করলে, যে নয়টি দেশে পর্তুগিজ সরকারি ভাষা, তার সবকটিতেই Alex এখন চাকরির আবেদনে কাজ করে। এরপর স্প্যানিশভাষী দেশ যুক্ত হয়েছে, আর ফরাসিভাষী দেশগুলো আসছে।
 
 ## সংক্ষেপে
 

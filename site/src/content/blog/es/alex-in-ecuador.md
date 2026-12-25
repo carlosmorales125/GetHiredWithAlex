@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-ecuador
 translatedFrom:
   language: en
-  hash: 1efee420538049ab
+  hash: f362569eaa7bdecf
 draft: false
 ---
 
@@ -64,7 +64,7 @@ Por eso Tus datos muestra una nota cuando Ecuador es tu país de residencia, con
 
 ## Lo que viene
 
-Esta versión también añade [Uruguay](/blog/alex-in-uruguay), [Guatemala](/blog/alex-in-guatemala), [Costa Rica](/blog/alex-in-costa-rica), [Bolivia](/blog/alex-in-bolivia) y [la República Dominicana](/blog/alex-in-dominican-republic), cada país con su propia entrada en el blog. Alex ya funcionaba con solicitudes de empleo en [España](/blog/alex-in-spain), [México](/blog/alex-in-mexico), [Argentina](/blog/alex-in-argentina), [Chile](/blog/alex-in-chile), [Colombia](/blog/alex-in-colombia) y [Perú](/blog/alex-in-peru). Hay más países de habla española en camino.
+Esta versión también añade [Uruguay](/blog/alex-in-uruguay), [Guatemala](/blog/alex-in-guatemala), [Costa Rica](/blog/alex-in-costa-rica), [Bolivia](/blog/alex-in-bolivia) y [la República Dominicana](/blog/alex-in-dominican-republic), cada país con su propia entrada en el blog. Alex ya funcionaba con solicitudes de empleo en [España](/blog/alex-in-spain), [México](/blog/alex-in-mexico), [Argentina](/blog/alex-in-argentina), [Chile](/blog/alex-in-chile), [Colombia](/blog/alex-in-colombia) y [Perú](/blog/alex-in-peru). Desde la versión 2.2.0, Alex también funciona en El Salvador, Honduras, Nicaragua, Panamá, Paraguay y Venezuela.
 
 ## En resumen
 

@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-chile
 translatedFrom:
   language: en
-  hash: 9a14d61e6569fd16
+  hash: 19d7e0e127020f82
 draft: false
 ---
 
@@ -71,7 +71,7 @@ Por isso, Seus dados mostra um aviso quando o Chile é seu país de residência,
 
 ## O que vem por aí
 
-Alex agora também funciona em candidaturas de emprego na [Espanha](/blog/alex-in-spain), no [México](/blog/alex-in-mexico), na [Argentina](/blog/alex-in-argentina), na [Colômbia](/blog/alex-in-colombia) e no [Peru](/blog/alex-in-peru), todos na mesma versão, e já funcionava na [Guiné Equatorial](/blog/alex-in-equatorial-guinea). Mais países de língua espanhola estão a caminho.
+Alex agora também funciona em candidaturas de emprego na [Espanha](/blog/alex-in-spain), no [México](/blog/alex-in-mexico), na [Argentina](/blog/alex-in-argentina), na [Colômbia](/blog/alex-in-colombia) e no [Peru](/blog/alex-in-peru), todos na mesma versão, e já funcionava na [Guiné Equatorial](/blog/alex-in-equatorial-guinea). Desde a versão 2.2.0, o Alex também funciona em El Salvador, em Honduras, na Nicarágua, no Panamá, no Paraguai e na Venezuela.
 
 ## Resumindo
 

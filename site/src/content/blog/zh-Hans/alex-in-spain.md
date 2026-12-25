@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-spain
 translatedFrom:
   language: en
-  hash: 8fa5efdeb12557f9
+  hash: 2bcf9fe41c75f10f
 draft: false
 ---
 
@@ -67,7 +67,7 @@ Alex 读不了加泰罗尼亚语、加利西亚语或巴斯克语的表格。遇
 
 ## 接下来
 
-在同一版本中，Alex 现在也支持[墨西哥](/blog/alex-in-mexico)、[阿根廷](/blog/alex-in-argentina)、[智利](/blog/alex-in-chile)、[哥伦比亚](/blog/alex-in-colombia)和[秘鲁](/blog/alex-in-peru)的求职申请；[赤道几内亚](/blog/alex-in-equatorial-guinea)此前已经支持。更多西班牙语国家也在路上。
+在同一版本中，Alex 现在也支持[墨西哥](/blog/alex-in-mexico)、[阿根廷](/blog/alex-in-argentina)、[智利](/blog/alex-in-chile)、[哥伦比亚](/blog/alex-in-colombia)和[秘鲁](/blog/alex-in-peru)的求职申请；[赤道几内亚](/blog/alex-in-equatorial-guinea)此前已经支持。从2.2.0版起，Alex也适用于萨尔瓦多、洪都拉斯、尼加拉瓜、巴拿马、巴拉圭和委内瑞拉。
 
 ## 简而言之
 

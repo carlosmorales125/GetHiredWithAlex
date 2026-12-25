@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-peru
 translatedFrom:
   language: en
-  hash: 20b742eb17b268e8
+  hash: 6112538c23e757a1
 draft: false
 ---
 
@@ -58,7 +58,7 @@ Por eso Tus datos muestra una nota cuando Perú es tu país de residencia, con u
 
 ## Lo que viene
 
-Alex ya funciona también con solicitudes de empleo en [España](/blog/alex-in-spain), [México](/blog/alex-in-mexico), [Argentina](/blog/alex-in-argentina), [Chile](/blog/alex-in-chile) y [Colombia](/blog/alex-in-colombia), todos en la misma versión, y antes ya lo hacía en [Guinea Ecuatorial](/blog/alex-in-equatorial-guinea). Hay más países de habla española en camino.
+Alex ya funciona también con solicitudes de empleo en [España](/blog/alex-in-spain), [México](/blog/alex-in-mexico), [Argentina](/blog/alex-in-argentina), [Chile](/blog/alex-in-chile) y [Colombia](/blog/alex-in-colombia), todos en la misma versión, y antes ya lo hacía en [Guinea Ecuatorial](/blog/alex-in-equatorial-guinea). Desde la versión 2.2.0, Alex también funciona en El Salvador, Honduras, Nicaragua, Panamá, Paraguay y Venezuela.
 
 ## En resumen
 

@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-dominican-republic
 translatedFrom:
   language: en
-  hash: ce409dbe7ecc96d6
+  hash: d207350bc54dbe63
 draft: false
 ---
 
@@ -58,7 +58,7 @@ Alex जे तपशील ठेवते ते तुमच्या सं�
 
 ## पुढे काय
 
-या रिलीझमध्ये [इक्वाडोर](/blog/alex-in-ecuador), [उरुग्वे](/blog/alex-in-uruguay), [ग्वाटेमाला](/blog/alex-in-guatemala), [कोस्टा रिका](/blog/alex-in-costa-rica) आणि [बोलिव्हिया](/blog/alex-in-bolivia) या देशांचीही भर पडली आहे, आणि प्रत्येकाची स्वतंत्र पोस्ट आहे. Alex [स्पेन](/blog/alex-in-spain), [मेक्सिको](/blog/alex-in-mexico), [अर्जेंटिना](/blog/alex-in-argentina), [चिली](/blog/alex-in-chile), [कोलंबिया](/blog/alex-in-colombia) आणि [पेरू](/blog/alex-in-peru) या देशांतील नोकरी अर्जांसाठी आधीपासूनच काम करत होते. आणखी स्पॅनिश भाषिक देश येत आहेत.
+या रिलीझमध्ये [इक्वाडोर](/blog/alex-in-ecuador), [उरुग्वे](/blog/alex-in-uruguay), [ग्वाटेमाला](/blog/alex-in-guatemala), [कोस्टा रिका](/blog/alex-in-costa-rica) आणि [बोलिव्हिया](/blog/alex-in-bolivia) या देशांचीही भर पडली आहे, आणि प्रत्येकाची स्वतंत्र पोस्ट आहे. Alex [स्पेन](/blog/alex-in-spain), [मेक्सिको](/blog/alex-in-mexico), [अर्जेंटिना](/blog/alex-in-argentina), [चिली](/blog/alex-in-chile), [कोलंबिया](/blog/alex-in-colombia) आणि [पेरू](/blog/alex-in-peru) या देशांतील नोकरी अर्जांसाठी आधीपासूनच काम करत होते. आवृत्ती 2.2.0 पासून Alex एल साल्वाडोर, होंडुरास, निकाराग्वा, पनामा, पॅराग्वे आणि व्हेनेझुएलामध्येही चालते.
 
 ## थोडक्यात
 

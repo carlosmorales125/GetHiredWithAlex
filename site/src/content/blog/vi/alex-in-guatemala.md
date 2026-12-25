@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-guatemala
 translatedFrom:
   language: en
-  hash: 71c23197ad50edf4
+  hash: a2a48624ffdab23b
 draft: false
 ---
 
@@ -62,7 +62,7 @@ Vì vậy, khi Guatemala là quốc gia bạn sống, Thông tin của bạn hi�
 
 ## Tiếp theo
 
-Bản phát hành này còn bổ sung [Ecuador](/blog/alex-in-ecuador), [Uruguay](/blog/alex-in-uruguay), [Costa Rica](/blog/alex-in-costa-rica), [Bolivia](/blog/alex-in-bolivia) và [Cộng hòa Dominica](/blog/alex-in-dominican-republic), mỗi nước có một bài viết riêng. Trước đó Alex đã hỗ trợ hồ sơ xin việc ở [Tây Ban Nha](/blog/alex-in-spain), [Mexico](/blog/alex-in-mexico), [Argentina](/blog/alex-in-argentina), [Chile](/blog/alex-in-chile), [Colombia](/blog/alex-in-colombia) và [Peru](/blog/alex-in-peru). Sắp tới sẽ có thêm các nước nói tiếng Tây Ban Nha khác.
+Bản phát hành này còn bổ sung [Ecuador](/blog/alex-in-ecuador), [Uruguay](/blog/alex-in-uruguay), [Costa Rica](/blog/alex-in-costa-rica), [Bolivia](/blog/alex-in-bolivia) và [Cộng hòa Dominica](/blog/alex-in-dominican-republic), mỗi nước có một bài viết riêng. Trước đó Alex đã hỗ trợ hồ sơ xin việc ở [Tây Ban Nha](/blog/alex-in-spain), [Mexico](/blog/alex-in-mexico), [Argentina](/blog/alex-in-argentina), [Chile](/blog/alex-in-chile), [Colombia](/blog/alex-in-colombia) và [Peru](/blog/alex-in-peru). Từ phiên bản 2.2.0, Alex cũng hoạt động ở El Salvador, Honduras, Nicaragua, Panama, Paraguay và Venezuela.
 
 ## Tóm lại
 

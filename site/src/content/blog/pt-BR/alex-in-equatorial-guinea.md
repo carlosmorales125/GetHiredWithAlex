@@ -67,7 +67,7 @@ Por isso, Seus dados mostra um aviso quando a Guiné Equatorial é seu país de 
 
 ## O que vem por aí
 
-A Guiné Equatorial não chega sozinha. Alex 1.5.0 traz, na mesma versão, [Portugal](/blog/alex-in-portugal), [Angola](/blog/alex-in-angola), [Moçambique](/blog/alex-in-mozambique), [Cabo Verde](/blog/alex-in-cape-verde), [Guiné-Bissau](/blog/alex-in-guinea-bissau), [São Tomé e Príncipe](/blog/alex-in-sao-tome-and-principe) e [Timor-Leste](/blog/alex-in-timor-leste), cada um com seu próprio post. Com o [Brasil](/blog/alex-in-brazil), Alex agora funciona em candidaturas de emprego em todos os nove países onde o português é língua oficial. Os próximos são os países de língua francesa e de língua espanhola.
+A Guiné Equatorial não chega sozinha. Alex 1.5.0 traz, na mesma versão, [Portugal](/blog/alex-in-portugal), [Angola](/blog/alex-in-angola), [Moçambique](/blog/alex-in-mozambique), [Cabo Verde](/blog/alex-in-cape-verde), [Guiné-Bissau](/blog/alex-in-guinea-bissau), [São Tomé e Príncipe](/blog/alex-in-sao-tome-and-principe) e [Timor-Leste](/blog/alex-in-timor-leste), cada um com seu próprio post. Com o [Brasil](/blog/alex-in-brazil), Alex agora funciona em candidaturas de emprego em todos os nove países onde o português é língua oficial. Desde então vieram países de língua espanhola, e os de língua francesa estão a caminho.
 
 ## Resumindo
 

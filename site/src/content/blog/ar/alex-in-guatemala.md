@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-guatemala
 translatedFrom:
   language: en
-  hash: 71c23197ad50edf4
+  hash: a2a48624ffdab23b
 draft: false
 ---
 
@@ -62,7 +62,7 @@ draft: false
 
 ## ما التالي
 
-يضيف هذا الإصدار أيضًا [الإكوادور](/blog/alex-in-ecuador) و[أورغواي](/blog/alex-in-uruguay) و[كوستاريكا](/blog/alex-in-costa-rica) و[بوليفيا](/blog/alex-in-bolivia) و[جمهورية الدومينيكان](/blog/alex-in-dominican-republic)، ولكل بلد منها مقال خاص به. وكان Alex يعمل من قبل مع طلبات التوظيف في [إسبانيا](/blog/alex-in-spain) و[المكسيك](/blog/alex-in-mexico) و[الأرجنتين](/blog/alex-in-argentina) و[تشيلي](/blog/alex-in-chile) و[كولومبيا](/blog/alex-in-colombia) و[بيرو](/blog/alex-in-peru). وثمة بلدان أخرى ناطقة بالإسبانية في الطريق.
+يضيف هذا الإصدار أيضًا [الإكوادور](/blog/alex-in-ecuador) و[أورغواي](/blog/alex-in-uruguay) و[كوستاريكا](/blog/alex-in-costa-rica) و[بوليفيا](/blog/alex-in-bolivia) و[جمهورية الدومينيكان](/blog/alex-in-dominican-republic)، ولكل بلد منها مقال خاص به. وكان Alex يعمل من قبل مع طلبات التوظيف في [إسبانيا](/blog/alex-in-spain) و[المكسيك](/blog/alex-in-mexico) و[الأرجنتين](/blog/alex-in-argentina) و[تشيلي](/blog/alex-in-chile) و[كولومبيا](/blog/alex-in-colombia) و[بيرو](/blog/alex-in-peru). ومنذ الإصدار 2.2.0 يعمل Alex أيضًا في السلفادور وهندوراس ونيكاراغوا وبنما وباراغواي وفنزويلا.
 
 ## باختصار
 

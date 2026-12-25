@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-mexico
 translatedFrom:
   language: en
-  hash: f034ff11e68261a3
+  hash: e99a5acedc828bc9
 draft: false
 ---
 
@@ -65,7 +65,7 @@ Alex जे तपशील ठेवते ते तुमच्या सं�
 
 ## पुढे काय
 
-Alex आता [स्पेन](/blog/alex-in-spain), [अर्जेंटिना](/blog/alex-in-argentina), [चिली](/blog/alex-in-chile), [कोलंबिया](/blog/alex-in-colombia) आणि [पेरू](/blog/alex-in-peru) या देशांतील नोकरी अर्जांसाठीही काम करते, सर्व याच रिलीझमध्ये, आणि [इक्वेटोरियल गिनी](/blog/alex-in-equatorial-guinea) साठी आधीपासूनच करत होते. आणखी स्पॅनिश भाषिक देश येत आहेत.
+Alex आता [स्पेन](/blog/alex-in-spain), [अर्जेंटिना](/blog/alex-in-argentina), [चिली](/blog/alex-in-chile), [कोलंबिया](/blog/alex-in-colombia) आणि [पेरू](/blog/alex-in-peru) या देशांतील नोकरी अर्जांसाठीही काम करते, सर्व याच रिलीझमध्ये, आणि [इक्वेटोरियल गिनी](/blog/alex-in-equatorial-guinea) साठी आधीपासूनच करत होते. आवृत्ती 2.2.0 पासून Alex एल साल्वाडोर, होंडुरास, निकाराग्वा, पनामा, पॅराग्वे आणि व्हेनेझुएलामध्येही चालते.
 
 ## थोडक्यात
 

@@ -81,7 +81,7 @@ Alex が保存する情報はあなたのコンピューターから出ず、シ
 
 ## 今後の予定
 
-今回はモザンビークだけではありません。同じ Alex 1.5.0 で、[ポルトガル](/blog/alex-in-portugal)、[アンゴラ](/blog/alex-in-angola)、[カーボベルデ](/blog/alex-in-cape-verde)、[ギニアビサウ](/blog/alex-in-guinea-bissau)、[サントメ・プリンシペ](/blog/alex-in-sao-tome-and-principe)、[東ティモール](/blog/alex-in-timor-leste)、[赤道ギニア](/blog/alex-in-equatorial-guinea)にも対応し、国ごとに記事を書いています。[ブラジル](/blog/alex-in-brazil)と合わせ、ポルトガル語を公用語とする 9 か国すべての求人応募で Alex が使えるようになりました。この次はフランス語圏とスペイン語圏の国々です。
+今回はモザンビークだけではありません。同じ Alex 1.5.0 で、[ポルトガル](/blog/alex-in-portugal)、[アンゴラ](/blog/alex-in-angola)、[カーボベルデ](/blog/alex-in-cape-verde)、[ギニアビサウ](/blog/alex-in-guinea-bissau)、[サントメ・プリンシペ](/blog/alex-in-sao-tome-and-principe)、[東ティモール](/blog/alex-in-timor-leste)、[赤道ギニア](/blog/alex-in-equatorial-guinea)にも対応し、国ごとに記事を書いています。[ブラジル](/blog/alex-in-brazil)と合わせ、ポルトガル語を公用語とする 9 か国すべての求人応募で Alex が使えるようになりました。その後スペイン語圏の国々が加わり、フランス語圏の国々も準備中です。
 
 ## まとめ
 

@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-colombia
 translatedFrom:
   language: en
-  hash: 80de5d2eff707022
+  hash: 7b52c7e1ea9233e3
 draft: false
 ---
 
@@ -56,7 +56,7 @@ Alex 保存的信息都留在你的电脑上，在系统支持时存放在加密
 
 ## 接下来
 
-在同一版本中，Alex 现在也支持[西班牙](/blog/alex-in-spain)、[墨西哥](/blog/alex-in-mexico)、[阿根廷](/blog/alex-in-argentina)、[智利](/blog/alex-in-chile)和[秘鲁](/blog/alex-in-peru)的求职申请；[赤道几内亚](/blog/alex-in-equatorial-guinea)此前已经支持。更多西班牙语国家也在路上。
+在同一版本中，Alex 现在也支持[西班牙](/blog/alex-in-spain)、[墨西哥](/blog/alex-in-mexico)、[阿根廷](/blog/alex-in-argentina)、[智利](/blog/alex-in-chile)和[秘鲁](/blog/alex-in-peru)的求职申请；[赤道几内亚](/blog/alex-in-equatorial-guinea)此前已经支持。从2.2.0版起，Alex也适用于萨尔瓦多、洪都拉斯、尼加拉瓜、巴拿马、巴拉圭和委内瑞拉。
 
 ## 简而言之
 

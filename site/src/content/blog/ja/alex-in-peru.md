@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-peru
 translatedFrom:
   language: en
-  hash: 20b742eb17b268e8
+  hash: 6112538c23e757a1
 draft: false
 ---
 
@@ -58,7 +58,7 @@ Alex が保存する情報はあなたのコンピューターの中にとどま
 
 ## 今後の予定
 
-Alex は同じリリースで、[スペイン](/blog/alex-in-spain)、[メキシコ](/blog/alex-in-mexico)、[アルゼンチン](/blog/alex-in-argentina)、[チリ](/blog/alex-in-chile)、[コロンビア](/blog/alex-in-colombia)の求人応募にも対応しました。[赤道ギニア](/blog/alex-in-equatorial-guinea)にはすでに対応しています。ほかのスペイン語圏の国々にも、これから対応していきます。
+Alex は同じリリースで、[スペイン](/blog/alex-in-spain)、[メキシコ](/blog/alex-in-mexico)、[アルゼンチン](/blog/alex-in-argentina)、[チリ](/blog/alex-in-chile)、[コロンビア](/blog/alex-in-colombia)の求人応募にも対応しました。[赤道ギニア](/blog/alex-in-equatorial-guinea)にはすでに対応しています。バージョン2.2.0からは、エルサルバドル、ホンジュラス、ニカラグア、パナマ、パラグアイ、ベネズエラでも使えます。
 
 ## まとめ
 

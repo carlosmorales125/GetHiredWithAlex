@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-argentina
 translatedFrom:
   language: en
-  hash: 23dd43cfa6acf79b
+  hash: c04cb2dcf4397823
 draft: false
 ---
 
@@ -66,7 +66,7 @@ Karena itulah Data Anda menampilkan catatan jika Argentina adalah negara tempat 
 
 ## Selanjutnya
 
-Alex kini juga bisa dipakai untuk lamaran kerja di [Spanyol](/blog/alex-in-spain), [Meksiko](/blog/alex-in-mexico), [Cile](/blog/alex-in-chile), [Kolombia](/blog/alex-in-colombia), dan [Peru](/blog/alex-in-peru), semuanya dalam rilis yang sama, dan sebelumnya sudah bisa di [Guinea Ekuatorial](/blog/alex-in-equatorial-guinea). Negara-negara berbahasa Spanyol lainnya sedang disiapkan.
+Alex kini juga bisa dipakai untuk lamaran kerja di [Spanyol](/blog/alex-in-spain), [Meksiko](/blog/alex-in-mexico), [Cile](/blog/alex-in-chile), [Kolombia](/blog/alex-in-colombia), dan [Peru](/blog/alex-in-peru), semuanya dalam rilis yang sama, dan sebelumnya sudah bisa di [Guinea Ekuatorial](/blog/alex-in-equatorial-guinea). Sejak versi 2.2.0, Alex juga berfungsi di El Salvador, Honduras, Nikaragua, Panama, Paraguay, dan Venezuela.
 
 ## Singkatnya
 

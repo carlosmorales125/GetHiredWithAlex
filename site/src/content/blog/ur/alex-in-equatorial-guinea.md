@@ -67,7 +67,7 @@ DIP یا استوائی گیانا کے NIF کی بناوٹ یا چیک ڈیجٹ
 
 ## آگے کیا ہے
 
-استوائی گیانا اکیلا نہیں۔ Alex 1.5.0 اسی ریلیز میں [پرتگال](/blog/alex-in-portugal)، [انگولا](/blog/alex-in-angola)، [موزمبیق](/blog/alex-in-mozambique)، [کیپ ورڈی](/blog/alex-in-cape-verde)، [گنی بساؤ](/blog/alex-in-guinea-bissau)، [ساؤ ٹومے اور پرنسپے](/blog/alex-in-sao-tome-and-principe) اور [تیمور لیسٹ](/blog/alex-in-timor-leste) کو بھی لاتی ہے، اور ہر ملک پر الگ پوسٹ ہے۔ [برازیل](/blog/alex-in-brazil) کو ملا کر، Alex اب ان تمام نو ممالک میں نوکری کی درخواستوں کے لیے کام کرتی ہے جہاں پرتگالی سرکاری زبان ہے۔ اب فرانسیسی اور ہسپانوی بولنے والے ممالک کی باری ہے۔
+استوائی گیانا اکیلا نہیں۔ Alex 1.5.0 اسی ریلیز میں [پرتگال](/blog/alex-in-portugal)، [انگولا](/blog/alex-in-angola)، [موزمبیق](/blog/alex-in-mozambique)، [کیپ ورڈی](/blog/alex-in-cape-verde)، [گنی بساؤ](/blog/alex-in-guinea-bissau)، [ساؤ ٹومے اور پرنسپے](/blog/alex-in-sao-tome-and-principe) اور [تیمور لیسٹ](/blog/alex-in-timor-leste) کو بھی لاتی ہے، اور ہر ملک پر الگ پوسٹ ہے۔ [برازیل](/blog/alex-in-brazil) کو ملا کر، Alex اب ان تمام نو ممالک میں نوکری کی درخواستوں کے لیے کام کرتی ہے جہاں پرتگالی سرکاری زبان ہے۔ اس کے بعد ہسپانوی بولنے والے ممالک شامل ہو چکے ہیں، اور فرانسیسی بولنے والے ممالک آ رہے ہیں۔
 
 ## مختصراً
 

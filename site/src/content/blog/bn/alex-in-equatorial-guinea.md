@@ -67,7 +67,7 @@ DIP বা নিরক্ষীয় গিনির NIF-এর গঠন ব�
 
 ## এরপর কী
 
-নিরক্ষীয় গিনি একা নয়। Alex 1.5.0-এর একই রিলিজে আসছে [পর্তুগাল](/blog/alex-in-portugal), [অ্যাঙ্গোলা](/blog/alex-in-angola), [মোজাম্বিক](/blog/alex-in-mozambique), [কেপ ভার্দে](/blog/alex-in-cape-verde), [গিনি-বিসাউ](/blog/alex-in-guinea-bissau), [সাওটোমা ও প্রিন্সিপি](/blog/alex-in-sao-tome-and-principe) আর [তিমুর-লেস্তে](/blog/alex-in-timor-leste), প্রতিটি দেশ নিয়ে আলাদা পোস্টসহ। [ব্রাজিল](/blog/alex-in-brazil) মিলিয়ে, পর্তুগিজ যেসব দেশের সরকারি ভাষা, সেই নয়টি দেশের সবকটিতেই Alex এখন চাকরির আবেদনে কাজ করে। এরপর আসছে ফরাসিভাষী ও স্প্যানিশভাষী দেশগুলো।
+নিরক্ষীয় গিনি একা নয়। Alex 1.5.0-এর একই রিলিজে আসছে [পর্তুগাল](/blog/alex-in-portugal), [অ্যাঙ্গোলা](/blog/alex-in-angola), [মোজাম্বিক](/blog/alex-in-mozambique), [কেপ ভার্দে](/blog/alex-in-cape-verde), [গিনি-বিসাউ](/blog/alex-in-guinea-bissau), [সাওটোমা ও প্রিন্সিপি](/blog/alex-in-sao-tome-and-principe) আর [তিমুর-লেস্তে](/blog/alex-in-timor-leste), প্রতিটি দেশ নিয়ে আলাদা পোস্টসহ। [ব্রাজিল](/blog/alex-in-brazil) মিলিয়ে, পর্তুগিজ যেসব দেশের সরকারি ভাষা, সেই নয়টি দেশের সবকটিতেই Alex এখন চাকরির আবেদনে কাজ করে। এরপর স্প্যানিশভাষী দেশ যুক্ত হয়েছে, আর ফরাসিভাষী দেশগুলো আসছে।
 
 ## সংক্ষেপে
 

@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-colombia
 translatedFrom:
   language: en
-  hash: 80de5d2eff707022
+  hash: 7b52c7e1ea9233e3
 draft: false
 ---
 
@@ -56,7 +56,7 @@ Deshalb zeigen Ihre Angaben einen Hinweis, wenn Kolumbien Ihr Wohnland ist, mit 
 
 ## Wie es weitergeht
 
-Alex unterstützt jetzt auch Bewerbungen in [Spanien](/blog/alex-in-spain), [Mexiko](/blog/alex-in-mexico), [Argentinien](/blog/alex-in-argentina), [Chile](/blog/alex-in-chile) und [Peru](/blog/alex-in-peru), alle in derselben Version, und schon zuvor in [Äquatorialguinea](/blog/alex-in-equatorial-guinea). Weitere spanischsprachige Länder sind in Arbeit.
+Alex unterstützt jetzt auch Bewerbungen in [Spanien](/blog/alex-in-spain), [Mexiko](/blog/alex-in-mexico), [Argentinien](/blog/alex-in-argentina), [Chile](/blog/alex-in-chile) und [Peru](/blog/alex-in-peru), alle in derselben Version, und schon zuvor in [Äquatorialguinea](/blog/alex-in-equatorial-guinea). Seit Version 2.2.0 funktioniert Alex auch in El Salvador, Honduras, Nicaragua, Panama, Paraguay und Venezuela.
 
 ## Kurz gesagt
 

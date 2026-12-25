@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-argentina
 translatedFrom:
   language: en
-  hash: 23dd43cfa6acf79b
+  hash: c04cb2dcf4397823
 draft: false
 ---
 
@@ -66,7 +66,7 @@ CUIL আর CBU-তে চেক ডিজিট থাকে, তাই আপ�
 
 ## এরপর কী
 
-Alex এখন [স্পেন](/blog/alex-in-spain), [মেক্সিকো](/blog/alex-in-mexico), [চিলি](/blog/alex-in-chile), [কলম্বিয়া](/blog/alex-in-colombia) আর [পেরুর](/blog/alex-in-peru) চাকরির আবেদনেও কাজ করে, সবই এই একই রিলিজে, আর [নিরক্ষীয় গিনিতে](/blog/alex-in-equatorial-guinea) আগে থেকেই করত। আরও স্প্যানিশভাষী দেশ আসছে।
+Alex এখন [স্পেন](/blog/alex-in-spain), [মেক্সিকো](/blog/alex-in-mexico), [চিলি](/blog/alex-in-chile), [কলম্বিয়া](/blog/alex-in-colombia) আর [পেরুর](/blog/alex-in-peru) চাকরির আবেদনেও কাজ করে, সবই এই একই রিলিজে, আর [নিরক্ষীয় গিনিতে](/blog/alex-in-equatorial-guinea) আগে থেকেই করত। সংস্করণ 2.2.0 থেকে Alex এল সালভাদোর, হন্ডুরাস, নিকারাগুয়া, পানামা, প্যারাগুয়ে ও ভেনেজুয়েলাতেও কাজ করে।
 
 ## সংক্ষেপে
 

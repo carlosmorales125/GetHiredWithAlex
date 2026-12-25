@@ -63,7 +63,7 @@ CNI, BI किंवा केप व्हर्डेच्या NIF ची �
 
 ## पुढे काय
 
-या आवृत्तीत फक्त केप व्हर्डेच नाही. Alex 1.5.0 मध्ये [पोर्तुगाल](/blog/alex-in-portugal), [अंगोला](/blog/alex-in-angola), [मोझाम्बिक](/blog/alex-in-mozambique), [गिनी-बिसाउ](/blog/alex-in-guinea-bissau), [साओ टोम आणि प्रिंसिपे](/blog/alex-in-sao-tome-and-principe), [तिमोर-लेस्ते](/blog/alex-in-timor-leste) आणि [इक्वेटोरियल गिनी](/blog/alex-in-equatorial-guinea) हे देशही येत आहेत, आणि प्रत्येकाची स्वतःची पोस्ट आहे. [ब्राझील](/blog/alex-in-brazil) धरून, पोर्तुगीज ही अधिकृत भाषा असलेल्या सर्व नऊ देशांतील नोकरी अर्जांसाठी Alex आता काम करते. यानंतर फ्रेंच भाषिक आणि स्पॅनिश भाषिक देशांची तयारी सुरू आहे.
+या आवृत्तीत फक्त केप व्हर्डेच नाही. Alex 1.5.0 मध्ये [पोर्तुगाल](/blog/alex-in-portugal), [अंगोला](/blog/alex-in-angola), [मोझाम्बिक](/blog/alex-in-mozambique), [गिनी-बिसाउ](/blog/alex-in-guinea-bissau), [साओ टोम आणि प्रिंसिपे](/blog/alex-in-sao-tome-and-principe), [तिमोर-लेस्ते](/blog/alex-in-timor-leste) आणि [इक्वेटोरियल गिनी](/blog/alex-in-equatorial-guinea) हे देशही येत आहेत, आणि प्रत्येकाची स्वतःची पोस्ट आहे. [ब्राझील](/blog/alex-in-brazil) धरून, पोर्तुगीज ही अधिकृत भाषा असलेल्या सर्व नऊ देशांतील नोकरी अर्जांसाठी Alex आता काम करते. त्यानंतर स्पॅनिश भाषिक देश जोडले गेले आहेत, आणि फ्रेंच भाषिक देश येत आहेत.
 
 ## थोडक्यात
 

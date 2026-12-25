@@ -71,7 +71,7 @@ Nếu bạn sống ở Bồ Đào Nha và thấy điều gì chưa đúng, hãy 
 
 ## Tiếp theo
 
-Bồ Đào Nha không phải là nước duy nhất. Alex 1.5.0 mang đến cùng lúc [Angola](/blog/alex-in-angola), [Mozambique](/blog/alex-in-mozambique), [Cabo Verde](/blog/alex-in-cape-verde), [Guinea-Bissau](/blog/alex-in-guinea-bissau), [São Tomé và Príncipe](/blog/alex-in-sao-tome-and-principe), [Timor-Leste](/blog/alex-in-timor-leste) và [Guinea Xích Đạo](/blog/alex-in-equatorial-guinea), mỗi nước có bài viết riêng. Cùng với [Brazil](/blog/alex-in-brazil), giờ đây Alex hỗ trợ hồ sơ xin việc ở cả chín quốc gia có tiếng Bồ Đào Nha là ngôn ngữ chính thức. Tiếp theo sẽ là các nước nói tiếng Pháp và tiếng Tây Ban Nha.
+Bồ Đào Nha không phải là nước duy nhất. Alex 1.5.0 mang đến cùng lúc [Angola](/blog/alex-in-angola), [Mozambique](/blog/alex-in-mozambique), [Cabo Verde](/blog/alex-in-cape-verde), [Guinea-Bissau](/blog/alex-in-guinea-bissau), [São Tomé và Príncipe](/blog/alex-in-sao-tome-and-principe), [Timor-Leste](/blog/alex-in-timor-leste) và [Guinea Xích Đạo](/blog/alex-in-equatorial-guinea), mỗi nước có bài viết riêng. Cùng với [Brazil](/blog/alex-in-brazil), giờ đây Alex hỗ trợ hồ sơ xin việc ở cả chín quốc gia có tiếng Bồ Đào Nha là ngôn ngữ chính thức. Sau đó đã có thêm các nước nói tiếng Tây Ban Nha, còn các nước nói tiếng Pháp đang được chuẩn bị.
 
 ## Tóm lại
 

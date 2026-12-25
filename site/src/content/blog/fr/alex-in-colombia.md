@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-colombia
 translatedFrom:
   language: en
-  hash: 80de5d2eff707022
+  hash: 7b52c7e1ea9233e3
 draft: false
 ---
 
@@ -56,7 +56,7 @@ C’est pourquoi Vos informations affichent une note quand la Colombie est votre
 
 ## La suite
 
-Alex fonctionne désormais aussi pour les candidatures dans ces pays : [Espagne](/blog/alex-in-spain), [Mexique](/blog/alex-in-mexico), [Argentine](/blog/alex-in-argentina), [Chili](/blog/alex-in-chile) et [Pérou](/blog/alex-in-peru), tous dans la même version, et c’était déjà le cas en [Guinée équatoriale](/blog/alex-in-equatorial-guinea). D’autres pays hispanophones sont en préparation.
+Alex fonctionne désormais aussi pour les candidatures dans ces pays : [Espagne](/blog/alex-in-spain), [Mexique](/blog/alex-in-mexico), [Argentine](/blog/alex-in-argentina), [Chili](/blog/alex-in-chile) et [Pérou](/blog/alex-in-peru), tous dans la même version, et c’était déjà le cas en [Guinée équatoriale](/blog/alex-in-equatorial-guinea). Depuis la version 2.2.0, Alex fonctionne aussi au Salvador, au Honduras, au Nicaragua, au Panama, au Paraguay et au Venezuela.
 
 ## En bref
 

@@ -71,7 +71,7 @@ Se você mora em Angola e algo parece errado, conte para a gente.
 
 ## O que vem por aí
 
-Angola não chega sozinha. Alex 1.5.0 traz, na mesma versão, [Portugal](/blog/alex-in-portugal), [Moçambique](/blog/alex-in-mozambique), [Cabo Verde](/blog/alex-in-cape-verde), [Guiné-Bissau](/blog/alex-in-guinea-bissau), [São Tomé e Príncipe](/blog/alex-in-sao-tome-and-principe), [Timor-Leste](/blog/alex-in-timor-leste) e [Guiné Equatorial](/blog/alex-in-equatorial-guinea), cada um com seu próprio post. Junto com o [Brasil](/blog/alex-in-brazil), Alex agora funciona em candidaturas de emprego nos nove países onde o português é língua oficial. Os próximos são os países de língua francesa e de língua espanhola.
+Angola não chega sozinha. Alex 1.5.0 traz, na mesma versão, [Portugal](/blog/alex-in-portugal), [Moçambique](/blog/alex-in-mozambique), [Cabo Verde](/blog/alex-in-cape-verde), [Guiné-Bissau](/blog/alex-in-guinea-bissau), [São Tomé e Príncipe](/blog/alex-in-sao-tome-and-principe), [Timor-Leste](/blog/alex-in-timor-leste) e [Guiné Equatorial](/blog/alex-in-equatorial-guinea), cada um com seu próprio post. Junto com o [Brasil](/blog/alex-in-brazil), Alex agora funciona em candidaturas de emprego nos nove países onde o português é língua oficial. Desde então vieram países de língua espanhola, e os de língua francesa estão a caminho.
 
 ## Resumindo
 

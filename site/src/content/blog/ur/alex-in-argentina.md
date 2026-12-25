@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-argentina
 translatedFrom:
   language: en
-  hash: 23dd43cfa6acf79b
+  hash: c04cb2dcf4397823
 draft: false
 ---
 
@@ -66,7 +66,7 @@ draft: false
 
 ## آگے کیا ہے
 
-اب Alex [ہسپانیہ](/blog/alex-in-spain)، [میکسیکو](/blog/alex-in-mexico)، [چلی](/blog/alex-in-chile)، [کولمبیا](/blog/alex-in-colombia) اور [پیرو](/blog/alex-in-peru) میں بھی نوکری کی درخواستوں کے لیے کام کرتی ہے، یہ سب اسی ریلیز میں ہیں، اور [استوائی گیانا](/blog/alex-in-equatorial-guinea) میں پہلے سے کرتی تھی۔ ہسپانوی بولنے والے مزید ممالک بھی آ رہے ہیں۔
+اب Alex [ہسپانیہ](/blog/alex-in-spain)، [میکسیکو](/blog/alex-in-mexico)، [چلی](/blog/alex-in-chile)، [کولمبیا](/blog/alex-in-colombia) اور [پیرو](/blog/alex-in-peru) میں بھی نوکری کی درخواستوں کے لیے کام کرتی ہے، یہ سب اسی ریلیز میں ہیں، اور [استوائی گیانا](/blog/alex-in-equatorial-guinea) میں پہلے سے کرتی تھی۔ ورژن 2.2.0 سے Alex ایل سلواڈور، ہونڈوراس، نکاراگوا، پانامہ، پیراگوئے اور وینزویلا میں بھی کام کرتا ہے۔
 
 ## مختصراً
 

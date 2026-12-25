@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-costa-rica
 translatedFrom:
   language: en
-  hash: 98c93e14a6dcd586
+  hash: b608df241b8362b3
 draft: false
 ---
 
@@ -62,7 +62,7 @@ draft: false
 
 ## آگے کیا ہے
 
-اس ریلیز میں [ایکواڈور](/blog/alex-in-ecuador)، [یوروگوئے](/blog/alex-in-uruguay)، [گواٹے مالا](/blog/alex-in-guatemala)، [بولیویا](/blog/alex-in-bolivia) اور [جمہوریہ ڈومینیکن](/blog/alex-in-dominican-republic) بھی شامل ہوئے ہیں، اور ہر ایک کی اپنی پوسٹ ہے۔ نوکری کی درخواستوں کے لیے Alex [ہسپانیہ](/blog/alex-in-spain)، [میکسیکو](/blog/alex-in-mexico)، [ارجنٹینا](/blog/alex-in-argentina)، [چلی](/blog/alex-in-chile)، [کولمبیا](/blog/alex-in-colombia) اور [پیرو](/blog/alex-in-peru) میں پہلے سے کام کرتی تھی۔ ہسپانوی بولنے والے مزید ممالک بھی آ رہے ہیں۔
+اس ریلیز میں [ایکواڈور](/blog/alex-in-ecuador)، [یوروگوئے](/blog/alex-in-uruguay)، [گواٹے مالا](/blog/alex-in-guatemala)، [بولیویا](/blog/alex-in-bolivia) اور [جمہوریہ ڈومینیکن](/blog/alex-in-dominican-republic) بھی شامل ہوئے ہیں، اور ہر ایک کی اپنی پوسٹ ہے۔ نوکری کی درخواستوں کے لیے Alex [ہسپانیہ](/blog/alex-in-spain)، [میکسیکو](/blog/alex-in-mexico)، [ارجنٹینا](/blog/alex-in-argentina)، [چلی](/blog/alex-in-chile)، [کولمبیا](/blog/alex-in-colombia) اور [پیرو](/blog/alex-in-peru) میں پہلے سے کام کرتی تھی۔ ورژن 2.2.0 سے Alex ایل سلواڈور، ہونڈوراس، نکاراگوا، پانامہ، پیراگوئے اور وینزویلا میں بھی کام کرتا ہے۔
 
 ## مختصراً
 

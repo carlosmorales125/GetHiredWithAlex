@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-chile
 translatedFrom:
   language: en
-  hash: 9a14d61e6569fd16
+  hash: 19d7e0e127020f82
 draft: false
 ---
 
@@ -71,7 +71,7 @@ RUT с контрольной цифрой, например «12.531.909-2», A
 
 ## Что дальше
 
-Alex теперь помогает и с откликами на вакансии в [Испании](/blog/alex-in-spain), [Мексике](/blog/alex-in-mexico), [Аргентине](/blog/alex-in-argentina), [Колумбии](/blog/alex-in-colombia) и [Перу](/blog/alex-in-peru): все эти страны появились в той же версии, а [Экваториальная Гвинея](/blog/alex-in-equatorial-guinea) поддерживалась и раньше. На очереди другие испаноязычные страны.
+Alex теперь помогает и с откликами на вакансии в [Испании](/blog/alex-in-spain), [Мексике](/blog/alex-in-mexico), [Аргентине](/blog/alex-in-argentina), [Колумбии](/blog/alex-in-colombia) и [Перу](/blog/alex-in-peru): все эти страны появились в той же версии, а [Экваториальная Гвинея](/blog/alex-in-equatorial-guinea) поддерживалась и раньше. Начиная с версии 2.2.0 Alex работает также в Сальвадоре, Гондурасе, Никарагуа, Панаме, Парагвае и Венесуэле.
 
 ## Коротко
 

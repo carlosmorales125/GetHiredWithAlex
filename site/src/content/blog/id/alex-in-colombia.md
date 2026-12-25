@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-colombia
 translatedFrom:
   language: en
-  hash: 80de5d2eff707022
+  hash: 7b52c7e1ea9233e3
 draft: false
 ---
 
@@ -56,7 +56,7 @@ Karena itulah Data Anda menampilkan catatan jika Kolombia adalah negara tempat t
 
 ## Selanjutnya
 
-Alex kini juga bisa dipakai untuk lamaran kerja di [Spanyol](/blog/alex-in-spain), [Meksiko](/blog/alex-in-mexico), [Argentina](/blog/alex-in-argentina), [Cile](/blog/alex-in-chile), dan [Peru](/blog/alex-in-peru), semuanya dalam rilis yang sama, dan sebelumnya sudah bisa di [Guinea Ekuatorial](/blog/alex-in-equatorial-guinea). Negara-negara berbahasa Spanyol lainnya sedang disiapkan.
+Alex kini juga bisa dipakai untuk lamaran kerja di [Spanyol](/blog/alex-in-spain), [Meksiko](/blog/alex-in-mexico), [Argentina](/blog/alex-in-argentina), [Cile](/blog/alex-in-chile), dan [Peru](/blog/alex-in-peru), semuanya dalam rilis yang sama, dan sebelumnya sudah bisa di [Guinea Ekuatorial](/blog/alex-in-equatorial-guinea). Sejak versi 2.2.0, Alex juga berfungsi di El Salvador, Honduras, Nikaragua, Panama, Paraguay, dan Venezuela.
 
 ## Singkatnya
 

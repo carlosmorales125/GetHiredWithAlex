@@ -67,7 +67,7 @@ O suporte para a Guiné Equatorial assenta em poucas fontes: a Lei do Trabalho, 
 
 ## O que vem a seguir
 
-A Guiné Equatorial não vem sozinha. Alex 1.5.0 traz, na mesma versão, [Portugal](/blog/alex-in-portugal), [Angola](/blog/alex-in-angola), [Moçambique](/blog/alex-in-mozambique), [Cabo Verde](/blog/alex-in-cape-verde), a [Guiné-Bissau](/blog/alex-in-guinea-bissau), [São Tomé e Príncipe](/blog/alex-in-sao-tome-and-principe) e [Timor-Leste](/blog/alex-in-timor-leste), cada um com o seu próprio artigo. Juntando o [Brasil](/blog/alex-in-brazil), Alex já funciona para candidaturas de emprego nos nove países onde o português é língua oficial. Seguem-se os países de língua francesa e de língua espanhola.
+A Guiné Equatorial não vem sozinha. Alex 1.5.0 traz, na mesma versão, [Portugal](/blog/alex-in-portugal), [Angola](/blog/alex-in-angola), [Moçambique](/blog/alex-in-mozambique), [Cabo Verde](/blog/alex-in-cape-verde), a [Guiné-Bissau](/blog/alex-in-guinea-bissau), [São Tomé e Príncipe](/blog/alex-in-sao-tome-and-principe) e [Timor-Leste](/blog/alex-in-timor-leste), cada um com o seu próprio artigo. Juntando o [Brasil](/blog/alex-in-brazil), Alex já funciona para candidaturas de emprego nos nove países onde o português é língua oficial. Entretanto juntaram-se países de língua espanhola, e os de língua francesa vêm a caminho.
 
 ## Em resumo
 

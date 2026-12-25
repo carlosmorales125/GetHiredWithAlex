@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-chile
 translatedFrom:
   language: en
-  hash: 9a14d61e6569fd16
+  hash: 19d7e0e127020f82
 draft: false
 ---
 
@@ -71,7 +71,7 @@ Alex 对智利的支持依据的是该国的法律、有关证件号码和电话
 
 ## 接下来
 
-在同一版本中，Alex 现在也支持[西班牙](/blog/alex-in-spain)、[墨西哥](/blog/alex-in-mexico)、[阿根廷](/blog/alex-in-argentina)、[哥伦比亚](/blog/alex-in-colombia)和[秘鲁](/blog/alex-in-peru)的求职申请；[赤道几内亚](/blog/alex-in-equatorial-guinea)此前已经支持。更多西班牙语国家也在路上。
+在同一版本中，Alex 现在也支持[西班牙](/blog/alex-in-spain)、[墨西哥](/blog/alex-in-mexico)、[阿根廷](/blog/alex-in-argentina)、[哥伦比亚](/blog/alex-in-colombia)和[秘鲁](/blog/alex-in-peru)的求职申请；[赤道几内亚](/blog/alex-in-equatorial-guinea)此前已经支持。从2.2.0版起，Alex也适用于萨尔瓦多、洪都拉斯、尼加拉瓜、巴拿马、巴拉圭和委内瑞拉。
 
 ## 简而言之
 

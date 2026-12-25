@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-chile
 translatedFrom:
   language: en
-  hash: 9a14d61e6569fd16
+  hash: 19d7e0e127020f82
 draft: false
 ---
 
@@ -71,7 +71,7 @@ Vì vậy, khi Chile là quốc gia bạn sống, Thông tin của bạn hiển 
 
 ## Tiếp theo
 
-Trong cùng bản phát hành này, Alex cũng hỗ trợ hồ sơ xin việc ở [Tây Ban Nha](/blog/alex-in-spain), [Mexico](/blog/alex-in-mexico), [Argentina](/blog/alex-in-argentina), [Colombia](/blog/alex-in-colombia) và [Peru](/blog/alex-in-peru); riêng [Guinea Xích Đạo](/blog/alex-in-equatorial-guinea) đã được hỗ trợ từ trước. Sắp tới sẽ có thêm các nước nói tiếng Tây Ban Nha khác.
+Trong cùng bản phát hành này, Alex cũng hỗ trợ hồ sơ xin việc ở [Tây Ban Nha](/blog/alex-in-spain), [Mexico](/blog/alex-in-mexico), [Argentina](/blog/alex-in-argentina), [Colombia](/blog/alex-in-colombia) và [Peru](/blog/alex-in-peru); riêng [Guinea Xích Đạo](/blog/alex-in-equatorial-guinea) đã được hỗ trợ từ trước. Từ phiên bản 2.2.0, Alex cũng hoạt động ở El Salvador, Honduras, Nicaragua, Panama, Paraguay và Venezuela.
 
 ## Tóm lại
 

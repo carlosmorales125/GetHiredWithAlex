@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-costa-rica
 translatedFrom:
   language: en
-  hash: 98c93e14a6dcd586
+  hash: b608df241b8362b3
 draft: false
 ---
 
@@ -62,7 +62,7 @@ Por isso, Seus dados mostra um aviso quando a Costa Rica é seu país de residê
 
 ## O que vem por aí
 
-Esta versão também adiciona o [Equador](/blog/alex-in-ecuador), o [Uruguai](/blog/alex-in-uruguay), a [Guatemala](/blog/alex-in-guatemala), a [Bolívia](/blog/alex-in-bolivia) e a [República Dominicana](/blog/alex-in-dominican-republic), cada país com seu próprio post. Alex já funcionava em candidaturas de emprego na [Espanha](/blog/alex-in-spain), no [México](/blog/alex-in-mexico), na [Argentina](/blog/alex-in-argentina), no [Chile](/blog/alex-in-chile), na [Colômbia](/blog/alex-in-colombia) e no [Peru](/blog/alex-in-peru). Mais países de língua espanhola estão a caminho.
+Esta versão também adiciona o [Equador](/blog/alex-in-ecuador), o [Uruguai](/blog/alex-in-uruguay), a [Guatemala](/blog/alex-in-guatemala), a [Bolívia](/blog/alex-in-bolivia) e a [República Dominicana](/blog/alex-in-dominican-republic), cada país com seu próprio post. Alex já funcionava em candidaturas de emprego na [Espanha](/blog/alex-in-spain), no [México](/blog/alex-in-mexico), na [Argentina](/blog/alex-in-argentina), no [Chile](/blog/alex-in-chile), na [Colômbia](/blog/alex-in-colombia) e no [Peru](/blog/alex-in-peru). Desde a versão 2.2.0, o Alex também funciona em El Salvador, em Honduras, na Nicarágua, no Panamá, no Paraguai e na Venezuela.
 
 ## Resumindo
 

@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-mexico
 translatedFrom:
   language: en
-  hash: f034ff11e68261a3
+  hash: e99a5acedc828bc9
 draft: false
 ---
 
@@ -65,7 +65,7 @@ Si vives en México y algo no te cuadra, avísanos. Un correo de una línea con 
 
 ## Lo que viene
 
-Alex ya funciona también con solicitudes de empleo en [España](/blog/alex-in-spain), [Argentina](/blog/alex-in-argentina), [Chile](/blog/alex-in-chile), [Colombia](/blog/alex-in-colombia) y [Perú](/blog/alex-in-peru), todos en la misma versión, y antes ya lo hacía en [Guinea Ecuatorial](/blog/alex-in-equatorial-guinea). Hay más países de habla española en camino.
+Alex ya funciona también con solicitudes de empleo en [España](/blog/alex-in-spain), [Argentina](/blog/alex-in-argentina), [Chile](/blog/alex-in-chile), [Colombia](/blog/alex-in-colombia) y [Perú](/blog/alex-in-peru), todos en la misma versión, y antes ya lo hacía en [Guinea Ecuatorial](/blog/alex-in-equatorial-guinea). Desde la versión 2.2.0, Alex también funciona en El Salvador, Honduras, Nicaragua, Panamá, Paraguay y Venezuela.
 
 ## En resumen
 

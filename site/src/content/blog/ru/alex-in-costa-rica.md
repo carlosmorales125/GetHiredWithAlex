@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-costa-rica
 translatedFrom:
   language: en
-  hash: 98c93e14a6dcd586
+  hash: b608df241b8362b3
 draft: false
 ---
 
@@ -62,7 +62,7 @@ draft: false
 
 ## Что дальше
 
-В этой же версии появились [Эквадор](/blog/alex-in-ecuador), [Уругвай](/blog/alex-in-uruguay), [Гватемала](/blog/alex-in-guatemala), [Боливия](/blog/alex-in-bolivia) и [Доминиканская Республика](/blog/alex-in-dominican-republic), и о каждой стране есть отдельная статья. Отклики на вакансии в [Испании](/blog/alex-in-spain), [Мексике](/blog/alex-in-mexico), [Аргентине](/blog/alex-in-argentina), [Чили](/blog/alex-in-chile), [Колумбии](/blog/alex-in-colombia) и [Перу](/blog/alex-in-peru) Alex поддерживает ещё с более ранних версий. На очереди другие испаноязычные страны.
+В этой же версии появились [Эквадор](/blog/alex-in-ecuador), [Уругвай](/blog/alex-in-uruguay), [Гватемала](/blog/alex-in-guatemala), [Боливия](/blog/alex-in-bolivia) и [Доминиканская Республика](/blog/alex-in-dominican-republic), и о каждой стране есть отдельная статья. Отклики на вакансии в [Испании](/blog/alex-in-spain), [Мексике](/blog/alex-in-mexico), [Аргентине](/blog/alex-in-argentina), [Чили](/blog/alex-in-chile), [Колумбии](/blog/alex-in-colombia) и [Перу](/blog/alex-in-peru) Alex поддерживает ещё с более ранних версий. Начиная с версии 2.2.0 Alex работает также в Сальвадоре, Гондурасе, Никарагуа, Панаме, Парагвае и Венесуэле.
 
 ## Коротко
 

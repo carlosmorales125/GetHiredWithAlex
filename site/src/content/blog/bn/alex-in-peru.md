@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-peru
 translatedFrom:
   language: en
-  hash: 20b742eb17b268e8
+  hash: 6112538c23e757a1
 draft: false
 ---
 
@@ -58,7 +58,7 @@ Alex যেসব তথ্য রাখে, সেগুলো আপনার 
 
 ## এরপর কী
 
-Alex এখন [স্পেন](/blog/alex-in-spain), [মেক্সিকো](/blog/alex-in-mexico), [আর্জেন্টিনা](/blog/alex-in-argentina), [চিলি](/blog/alex-in-chile) আর [কলম্বিয়ার](/blog/alex-in-colombia) চাকরির আবেদনেও কাজ করে, সবই এই একই রিলিজে, আর [নিরক্ষীয় গিনিতে](/blog/alex-in-equatorial-guinea) আগে থেকেই করত। আরও স্প্যানিশভাষী দেশ আসছে।
+Alex এখন [স্পেন](/blog/alex-in-spain), [মেক্সিকো](/blog/alex-in-mexico), [আর্জেন্টিনা](/blog/alex-in-argentina), [চিলি](/blog/alex-in-chile) আর [কলম্বিয়ার](/blog/alex-in-colombia) চাকরির আবেদনেও কাজ করে, সবই এই একই রিলিজে, আর [নিরক্ষীয় গিনিতে](/blog/alex-in-equatorial-guinea) আগে থেকেই করত। সংস্করণ 2.2.0 থেকে Alex এল সালভাদোর, হন্ডুরাস, নিকারাগুয়া, পানামা, প্যারাগুয়ে ও ভেনেজুয়েলাতেও কাজ করে।
 
 ## সংক্ষেপে
 

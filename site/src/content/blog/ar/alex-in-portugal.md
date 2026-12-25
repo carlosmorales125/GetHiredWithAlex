@@ -71,7 +71,7 @@ draft: false
 
 ## ما التالي
 
-البرتغال ليست وحدها. فالإصدار 1.5.0 من Alex يضيف معها [أنغولا](/blog/alex-in-angola) و[موزمبيق](/blog/alex-in-mozambique) و[الرأس الأخضر](/blog/alex-in-cape-verde) و[غينيا بيساو](/blog/alex-in-guinea-bissau) و[ساو تومي وبرينسيبي](/blog/alex-in-sao-tome-and-principe) و[تيمور الشرقية](/blog/alex-in-timor-leste) و[غينيا الاستوائية](/blog/alex-in-equatorial-guinea)، ولكلٍّ منها منشورها الخاص. ومع [البرازيل](/blog/alex-in-brazil)، صار Alex يعمل مع طلبات التوظيف في البلدان التسعة كلها التي تُعدّ البرتغالية فيها لغة رسمية. والتالي: البلدان الناطقة بالفرنسية والإسبانية، وهي في الطريق.
+البرتغال ليست وحدها. فالإصدار 1.5.0 من Alex يضيف معها [أنغولا](/blog/alex-in-angola) و[موزمبيق](/blog/alex-in-mozambique) و[الرأس الأخضر](/blog/alex-in-cape-verde) و[غينيا بيساو](/blog/alex-in-guinea-bissau) و[ساو تومي وبرينسيبي](/blog/alex-in-sao-tome-and-principe) و[تيمور الشرقية](/blog/alex-in-timor-leste) و[غينيا الاستوائية](/blog/alex-in-equatorial-guinea)، ولكلٍّ منها منشورها الخاص. ومع [البرازيل](/blog/alex-in-brazil)، صار Alex يعمل مع طلبات التوظيف في البلدان التسعة كلها التي تُعدّ البرتغالية فيها لغة رسمية. ومنذ ذلك الحين أُضيفت بلدان ناطقة بالإسبانية، والبلدان الناطقة بالفرنسية في الطريق.
 
 ## باختصار
 

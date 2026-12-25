@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-guatemala
 translatedFrom:
   language: en
-  hash: 71c23197ad50edf4
+  hash: a2a48624ffdab23b
 draft: false
 ---
 
@@ -62,7 +62,7 @@ Alex যেসব তথ্য রাখে, সেগুলো আপনার 
 
 ## এরপর কী
 
-এই রিলিজে [ইকুয়েডর](/blog/alex-in-ecuador), [উরুগুয়ে](/blog/alex-in-uruguay), [কোস্টারিকা](/blog/alex-in-costa-rica), [বলিভিয়া](/blog/alex-in-bolivia) আর [ডোমেনিকান প্রজাতন্ত্র](/blog/alex-in-dominican-republic)-ও যোগ হয়েছে, প্রতিটির নিজস্ব পোস্ট আছে। Alex আগে থেকেই [স্পেন](/blog/alex-in-spain), [মেক্সিকো](/blog/alex-in-mexico), [আর্জেন্টিনা](/blog/alex-in-argentina), [চিলি](/blog/alex-in-chile), [কলম্বিয়া](/blog/alex-in-colombia) আর [পেরুর](/blog/alex-in-peru) চাকরির আবেদনে কাজ করত। আরও স্প্যানিশভাষী দেশ আসছে।
+এই রিলিজে [ইকুয়েডর](/blog/alex-in-ecuador), [উরুগুয়ে](/blog/alex-in-uruguay), [কোস্টারিকা](/blog/alex-in-costa-rica), [বলিভিয়া](/blog/alex-in-bolivia) আর [ডোমেনিকান প্রজাতন্ত্র](/blog/alex-in-dominican-republic)-ও যোগ হয়েছে, প্রতিটির নিজস্ব পোস্ট আছে। Alex আগে থেকেই [স্পেন](/blog/alex-in-spain), [মেক্সিকো](/blog/alex-in-mexico), [আর্জেন্টিনা](/blog/alex-in-argentina), [চিলি](/blog/alex-in-chile), [কলম্বিয়া](/blog/alex-in-colombia) আর [পেরুর](/blog/alex-in-peru) চাকরির আবেদনে কাজ করত। সংস্করণ 2.2.0 থেকে Alex এল সালভাদোর, হন্ডুরাস, নিকারাগুয়া, পানামা, প্যারাগুয়ে ও ভেনেজুয়েলাতেও কাজ করে।
 
 ## সংক্ষেপে
 

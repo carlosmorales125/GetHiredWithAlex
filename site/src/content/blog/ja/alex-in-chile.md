@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-chile
 translatedFrom:
   language: en
-  hash: 9a14d61e6569fd16
+  hash: 19d7e0e127020f82
 draft: false
 ---
 
@@ -71,7 +71,7 @@ Alex のチリへの対応は、同国の法律、ID 番号と電話番号につ
 
 ## 今後の予定
 
-Alex は同じリリースで、[スペイン](/blog/alex-in-spain)、[メキシコ](/blog/alex-in-mexico)、[アルゼンチン](/blog/alex-in-argentina)、[コロンビア](/blog/alex-in-colombia)、[ペルー](/blog/alex-in-peru)の求人応募にも対応しました。[赤道ギニア](/blog/alex-in-equatorial-guinea)にはすでに対応しています。ほかのスペイン語圏の国々にも、これから対応していきます。
+Alex は同じリリースで、[スペイン](/blog/alex-in-spain)、[メキシコ](/blog/alex-in-mexico)、[アルゼンチン](/blog/alex-in-argentina)、[コロンビア](/blog/alex-in-colombia)、[ペルー](/blog/alex-in-peru)の求人応募にも対応しました。[赤道ギニア](/blog/alex-in-equatorial-guinea)にはすでに対応しています。バージョン2.2.0からは、エルサルバドル、ホンジュラス、ニカラグア、パナマ、パラグアイ、ベネズエラでも使えます。
 
 ## まとめ
 

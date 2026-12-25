@@ -63,7 +63,7 @@ C’est pourquoi Vos informations affichent une note quand Sao Tomé-et-Principe
 
 ## La suite
 
-Sao Tomé-et-Principe n’arrive pas seul. Alex 1.5.0 apporte aussi [le Portugal](/blog/alex-in-portugal), [l’Angola](/blog/alex-in-angola), [le Mozambique](/blog/alex-in-mozambique), [le Cap-Vert](/blog/alex-in-cape-verde), [la Guinée-Bissau](/blog/alex-in-guinea-bissau), [le Timor oriental](/blog/alex-in-timor-leste) et [la Guinée équatoriale](/blog/alex-in-equatorial-guinea), chacun avec son propre article. Avec [le Brésil](/blog/alex-in-brazil), Alex fonctionne désormais pour les candidatures dans les neuf pays où le portugais est langue officielle. Prochaine étape : les pays francophones et hispanophones.
+Sao Tomé-et-Principe n’arrive pas seul. Alex 1.5.0 apporte aussi [le Portugal](/blog/alex-in-portugal), [l’Angola](/blog/alex-in-angola), [le Mozambique](/blog/alex-in-mozambique), [le Cap-Vert](/blog/alex-in-cape-verde), [la Guinée-Bissau](/blog/alex-in-guinea-bissau), [le Timor oriental](/blog/alex-in-timor-leste) et [la Guinée équatoriale](/blog/alex-in-equatorial-guinea), chacun avec son propre article. Avec [le Brésil](/blog/alex-in-brazil), Alex fonctionne désormais pour les candidatures dans les neuf pays où le portugais est langue officielle. Des pays hispanophones s’y sont ajoutés depuis, et les pays francophones sont en préparation.
 
 ## En bref
 

@@ -63,7 +63,7 @@ Alex مش بيجاوب على دول بدالك:
 
 ## الخطوة الجاية
 
-ساو تومي وبرينسيبي مش لوحدها. الإصدار 1.5.0 من Alex جايب معاها [البرتغال](/blog/alex-in-portugal) و[أنغولا](/blog/alex-in-angola) و[موزمبيق](/blog/alex-in-mozambique) و[الرأس الأخضر](/blog/alex-in-cape-verde) و[غينيا بيساو](/blog/alex-in-guinea-bissau) و[تيمور الشرقية](/blog/alex-in-timor-leste) و[غينيا الاستوائية](/blog/alex-in-equatorial-guinea)، وكل واحدة ليها البوست بتاعها. ومع [البرازيل](/blog/alex-in-brazil)، بقى Alex شغال مع طلبات الشغل في التسع بلاد كلهم اللي البرتغالي فيهم لغة رسمية. والجاي: البلاد اللي بتتكلم فرنساوي وإسباني، وهي في الطريق.
+ساو تومي وبرينسيبي مش لوحدها. الإصدار 1.5.0 من Alex جايب معاها [البرتغال](/blog/alex-in-portugal) و[أنغولا](/blog/alex-in-angola) و[موزمبيق](/blog/alex-in-mozambique) و[الرأس الأخضر](/blog/alex-in-cape-verde) و[غينيا بيساو](/blog/alex-in-guinea-bissau) و[تيمور الشرقية](/blog/alex-in-timor-leste) و[غينيا الاستوائية](/blog/alex-in-equatorial-guinea)، وكل واحدة ليها البوست بتاعها. ومع [البرازيل](/blog/alex-in-brazil)، بقى Alex شغال مع طلبات الشغل في التسع بلاد كلهم اللي البرتغالي فيهم لغة رسمية. ومن ساعتها انضافت بلاد بتتكلم إسباني، والبلاد اللي بتتكلم فرنساوي في الطريق.
 
 ## باختصار
 

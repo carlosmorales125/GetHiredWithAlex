@@ -63,7 +63,7 @@ Karena itulah Data Anda menampilkan catatan jika Tanjung Verde adalah negara tem
 
 ## Selanjutnya
 
-Tanjung Verde tidak sendirian. Alex 1.5.0 menghadirkan [Portugal](/blog/alex-in-portugal), [Angola](/blog/alex-in-angola), [Mozambik](/blog/alex-in-mozambique), [Guinea-Bissau](/blog/alex-in-guinea-bissau), [Sao Tome dan Principe](/blog/alex-in-sao-tome-and-principe), [Timor Leste](/blog/alex-in-timor-leste), dan [Guinea Ekuatorial](/blog/alex-in-equatorial-guinea) dalam rilis yang sama, masing-masing dengan artikelnya sendiri. Bersama [Brasil](/blog/alex-in-brazil), Alex kini bisa dipakai untuk lamaran kerja di kesembilan negara yang menjadikan bahasa Portugis sebagai bahasa resmi. Negara-negara berbahasa Prancis dan Spanyol akan menyusul.
+Tanjung Verde tidak sendirian. Alex 1.5.0 menghadirkan [Portugal](/blog/alex-in-portugal), [Angola](/blog/alex-in-angola), [Mozambik](/blog/alex-in-mozambique), [Guinea-Bissau](/blog/alex-in-guinea-bissau), [Sao Tome dan Principe](/blog/alex-in-sao-tome-and-principe), [Timor Leste](/blog/alex-in-timor-leste), dan [Guinea Ekuatorial](/blog/alex-in-equatorial-guinea) dalam rilis yang sama, masing-masing dengan artikelnya sendiri. Bersama [Brasil](/blog/alex-in-brazil), Alex kini bisa dipakai untuk lamaran kerja di kesembilan negara yang menjadikan bahasa Portugis sebagai bahasa resmi. Sejak itu, negara-negara berbahasa Spanyol sudah menyusul, dan negara-negara berbahasa Prancis sedang disiapkan.
 
 ## Singkatnya
 

@@ -63,7 +63,7 @@ CNI、BI、カーボベルデの NIF の番号の形やチェックディジッ�
 
 ## 今後の予定
 
-カーボベルデだけではありません。同じリリースの Alex 1.5.0 で、[ポルトガル](/blog/alex-in-portugal)、[アンゴラ](/blog/alex-in-angola)、[モザンビーク](/blog/alex-in-mozambique)、[ギニアビサウ](/blog/alex-in-guinea-bissau)、[サントメ・プリンシペ](/blog/alex-in-sao-tome-and-principe)、[東ティモール](/blog/alex-in-timor-leste)、[赤道ギニア](/blog/alex-in-equatorial-guinea)にも対応し、それぞれの国について記事を用意しています。[ブラジル](/blog/alex-in-brazil)と合わせて、ポルトガル語が公用語である 9 か国すべての求人応募で Alex が使えるようになりました。次は、フランス語圏とスペイン語圏の国々に取り組みます。
+カーボベルデだけではありません。同じリリースの Alex 1.5.0 で、[ポルトガル](/blog/alex-in-portugal)、[アンゴラ](/blog/alex-in-angola)、[モザンビーク](/blog/alex-in-mozambique)、[ギニアビサウ](/blog/alex-in-guinea-bissau)、[サントメ・プリンシペ](/blog/alex-in-sao-tome-and-principe)、[東ティモール](/blog/alex-in-timor-leste)、[赤道ギニア](/blog/alex-in-equatorial-guinea)にも対応し、それぞれの国について記事を用意しています。[ブラジル](/blog/alex-in-brazil)と合わせて、ポルトガル語が公用語である 9 か国すべての求人応募で Alex が使えるようになりました。その後スペイン語圏の国々が加わり、フランス語圏の国々も準備中です。
 
 ## まとめ
 

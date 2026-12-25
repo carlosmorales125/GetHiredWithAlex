@@ -74,7 +74,7 @@ Alex जो जानकारी रखता है, वह आपके क�
 
 ## आगे क्या
 
-तिमोर-लेस्त अकेला नहीं है। Alex 1.5.0 इसी रिलीज़ में [पुर्तगाल](/blog/alex-in-portugal), [अंगोला](/blog/alex-in-angola), [मोज़ांबिक](/blog/alex-in-mozambique), [केप वर्ड](/blog/alex-in-cape-verde), [गिनी-बिसाउ](/blog/alex-in-guinea-bissau), [साओ टोम और प्रिंसिपे](/blog/alex-in-sao-tome-and-principe) और [इक्वेटोरियल गिनी](/blog/alex-in-equatorial-guinea) को भी लाता है, और हर देश पर अलग पोस्ट है। [ब्राज़ील](/blog/alex-in-brazil) को मिलाकर, Alex अब उन सभी नौ देशों में नौकरी के आवेदनों के लिए काम करता है जहाँ पुर्तगाली एक आधिकारिक भाषा है। अब फ़्रेंच और स्पैनिश बोलने वाले देशों की बारी है।
+तिमोर-लेस्त अकेला नहीं है। Alex 1.5.0 इसी रिलीज़ में [पुर्तगाल](/blog/alex-in-portugal), [अंगोला](/blog/alex-in-angola), [मोज़ांबिक](/blog/alex-in-mozambique), [केप वर्ड](/blog/alex-in-cape-verde), [गिनी-बिसाउ](/blog/alex-in-guinea-bissau), [साओ टोम और प्रिंसिपे](/blog/alex-in-sao-tome-and-principe) और [इक्वेटोरियल गिनी](/blog/alex-in-equatorial-guinea) को भी लाता है, और हर देश पर अलग पोस्ट है। [ब्राज़ील](/blog/alex-in-brazil) को मिलाकर, Alex अब उन सभी नौ देशों में नौकरी के आवेदनों के लिए काम करता है जहाँ पुर्तगाली एक आधिकारिक भाषा है। इसके बाद स्पैनिश बोलने वाले देश जुड़ चुके हैं, और फ़्रेंच बोलने वाले देश आने वाले हैं।
 
 ## संक्षेप में
 

@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-ecuador
 translatedFrom:
   language: en
-  hash: 1efee420538049ab
+  hash: f362569eaa7bdecf
 draft: false
 ---
 
@@ -64,7 +64,7 @@ C’est pourquoi Vos informations affichent une note quand l’Équateur est vot
 
 ## La suite
 
-Cette version ajoute aussi l’[Uruguay](/blog/alex-in-uruguay), le [Guatemala](/blog/alex-in-guatemala), le [Costa Rica](/blog/alex-in-costa-rica), la [Bolivie](/blog/alex-in-bolivia) et la [République dominicaine](/blog/alex-in-dominican-republic), chaque pays avec son propre article. Alex fonctionnait déjà pour les candidatures dans ces pays : [Espagne](/blog/alex-in-spain), [Mexique](/blog/alex-in-mexico), [Argentine](/blog/alex-in-argentina), [Chili](/blog/alex-in-chile), [Colombie](/blog/alex-in-colombia) et [Pérou](/blog/alex-in-peru). D’autres pays hispanophones sont en préparation.
+Cette version ajoute aussi l’[Uruguay](/blog/alex-in-uruguay), le [Guatemala](/blog/alex-in-guatemala), le [Costa Rica](/blog/alex-in-costa-rica), la [Bolivie](/blog/alex-in-bolivia) et la [République dominicaine](/blog/alex-in-dominican-republic), chaque pays avec son propre article. Alex fonctionnait déjà pour les candidatures dans ces pays : [Espagne](/blog/alex-in-spain), [Mexique](/blog/alex-in-mexico), [Argentine](/blog/alex-in-argentina), [Chili](/blog/alex-in-chile), [Colombie](/blog/alex-in-colombia) et [Pérou](/blog/alex-in-peru). Depuis la version 2.2.0, Alex fonctionne aussi au Salvador, au Honduras, au Nicaragua, au Panama, au Paraguay et au Venezuela.
 
 ## En bref
 

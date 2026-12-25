@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-colombia
 translatedFrom:
   language: en
-  hash: 80de5d2eff707022
+  hash: 7b52c7e1ea9233e3
 draft: false
 ---
 
@@ -56,7 +56,7 @@ Vì vậy, khi Colombia là quốc gia bạn sống, Thông tin của bạn hi�
 
 ## Tiếp theo
 
-Trong cùng bản phát hành này, Alex cũng hỗ trợ hồ sơ xin việc ở [Tây Ban Nha](/blog/alex-in-spain), [Mexico](/blog/alex-in-mexico), [Argentina](/blog/alex-in-argentina), [Chile](/blog/alex-in-chile) và [Peru](/blog/alex-in-peru); riêng [Guinea Xích Đạo](/blog/alex-in-equatorial-guinea) đã được hỗ trợ từ trước. Sắp tới sẽ có thêm các nước nói tiếng Tây Ban Nha khác.
+Trong cùng bản phát hành này, Alex cũng hỗ trợ hồ sơ xin việc ở [Tây Ban Nha](/blog/alex-in-spain), [Mexico](/blog/alex-in-mexico), [Argentina](/blog/alex-in-argentina), [Chile](/blog/alex-in-chile) và [Peru](/blog/alex-in-peru); riêng [Guinea Xích Đạo](/blog/alex-in-equatorial-guinea) đã được hỗ trợ từ trước. Từ phiên bản 2.2.0, Alex cũng hoạt động ở El Salvador, Honduras, Nicaragua, Panama, Paraguay và Venezuela.
 
 ## Tóm lại
 

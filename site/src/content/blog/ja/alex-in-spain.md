@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-spain
 translatedFrom:
   language: en
-  hash: 8fa5efdeb12557f9
+  hash: 2bcf9fe41c75f10f
 draft: false
 ---
 
@@ -67,7 +67,7 @@ Alex は、カタルーニャ語、ガリシア語、バスク語のフォーム
 
 ## 今後の予定
 
-Alex は同じリリースで、[メキシコ](/blog/alex-in-mexico)、[アルゼンチン](/blog/alex-in-argentina)、[チリ](/blog/alex-in-chile)、[コロンビア](/blog/alex-in-colombia)、[ペルー](/blog/alex-in-peru)の求人応募にも対応しました。[赤道ギニア](/blog/alex-in-equatorial-guinea)にはすでに対応しています。ほかのスペイン語圏の国々にも、これから対応していきます。
+Alex は同じリリースで、[メキシコ](/blog/alex-in-mexico)、[アルゼンチン](/blog/alex-in-argentina)、[チリ](/blog/alex-in-chile)、[コロンビア](/blog/alex-in-colombia)、[ペルー](/blog/alex-in-peru)の求人応募にも対応しました。[赤道ギニア](/blog/alex-in-equatorial-guinea)にはすでに対応しています。バージョン2.2.0からは、エルサルバドル、ホンジュラス、ニカラグア、パナマ、パラグアイ、ベネズエラでも使えます。
 
 ## まとめ
 

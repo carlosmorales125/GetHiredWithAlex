@@ -63,7 +63,7 @@ O suporte para São Tomé e Príncipe assenta em poucas fontes: a tradução da 
 
 ## O que vem a seguir
 
-São Tomé e Príncipe não vem sozinho. Alex 1.5.0 traz, na mesma versão, [Portugal](/blog/alex-in-portugal), [Angola](/blog/alex-in-angola), [Moçambique](/blog/alex-in-mozambique), [Cabo Verde](/blog/alex-in-cape-verde), a [Guiné-Bissau](/blog/alex-in-guinea-bissau), [Timor-Leste](/blog/alex-in-timor-leste) e a [Guiné Equatorial](/blog/alex-in-equatorial-guinea), cada um com o seu próprio artigo. Juntando o [Brasil](/blog/alex-in-brazil), Alex já funciona para candidaturas de emprego nos nove países onde o português é língua oficial. Seguem-se os países de língua francesa e de língua espanhola.
+São Tomé e Príncipe não vem sozinho. Alex 1.5.0 traz, na mesma versão, [Portugal](/blog/alex-in-portugal), [Angola](/blog/alex-in-angola), [Moçambique](/blog/alex-in-mozambique), [Cabo Verde](/blog/alex-in-cape-verde), a [Guiné-Bissau](/blog/alex-in-guinea-bissau), [Timor-Leste](/blog/alex-in-timor-leste) e a [Guiné Equatorial](/blog/alex-in-equatorial-guinea), cada um com o seu próprio artigo. Juntando o [Brasil](/blog/alex-in-brazil), Alex já funciona para candidaturas de emprego nos nove países onde o português é língua oficial. Entretanto juntaram-se países de língua espanhola, e os de língua francesa vêm a caminho.
 
 ## Em resumo
 

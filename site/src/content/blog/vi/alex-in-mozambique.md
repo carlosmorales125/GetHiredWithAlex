@@ -81,7 +81,7 @@ Nếu bạn sống ở Mozambique và thấy điều gì chưa đúng, hãy cho 
 
 ## Tiếp theo
 
-Mozambique không phải là nước duy nhất. Alex 1.5.0 mang đến trong cùng bản phát hành [Bồ Đào Nha](/blog/alex-in-portugal), [Angola](/blog/alex-in-angola), [Cabo Verde](/blog/alex-in-cape-verde), [Guinea-Bissau](/blog/alex-in-guinea-bissau), [São Tomé và Príncipe](/blog/alex-in-sao-tome-and-principe), [Timor-Leste](/blog/alex-in-timor-leste) và [Guinea Xích Đạo](/blog/alex-in-equatorial-guinea), mỗi nước có bài viết riêng. Tính cả [Brazil](/blog/alex-in-brazil), Alex giờ đã hỗ trợ hồ sơ xin việc ở tất cả chín quốc gia lấy tiếng Bồ Đào Nha làm ngôn ngữ chính thức. Sắp tới là các nước nói tiếng Pháp và tiếng Tây Ban Nha.
+Mozambique không phải là nước duy nhất. Alex 1.5.0 mang đến trong cùng bản phát hành [Bồ Đào Nha](/blog/alex-in-portugal), [Angola](/blog/alex-in-angola), [Cabo Verde](/blog/alex-in-cape-verde), [Guinea-Bissau](/blog/alex-in-guinea-bissau), [São Tomé và Príncipe](/blog/alex-in-sao-tome-and-principe), [Timor-Leste](/blog/alex-in-timor-leste) và [Guinea Xích Đạo](/blog/alex-in-equatorial-guinea), mỗi nước có bài viết riêng. Tính cả [Brazil](/blog/alex-in-brazil), Alex giờ đã hỗ trợ hồ sơ xin việc ở tất cả chín quốc gia lấy tiếng Bồ Đào Nha làm ngôn ngữ chính thức. Sau đó đã có thêm các nước nói tiếng Tây Ban Nha, còn các nước nói tiếng Pháp đang được chuẩn bị.
 
 ## Tóm lại
 

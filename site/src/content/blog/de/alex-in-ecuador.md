@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-ecuador
 translatedFrom:
   language: en
-  hash: 1efee420538049ab
+  hash: f362569eaa7bdecf
 draft: false
 ---
 
@@ -64,7 +64,7 @@ Deshalb zeigen Ihre Angaben einen Hinweis, wenn Ecuador Ihr Wohnland ist, mit de
 
 ## Wie es weitergeht
 
-Mit dieser Version kommen außerdem [Uruguay](/blog/alex-in-uruguay), [Guatemala](/blog/alex-in-guatemala), [Costa Rica](/blog/alex-in-costa-rica), [Bolivien](/blog/alex-in-bolivia) und [die Dominikanische Republik](/blog/alex-in-dominican-republic) hinzu, jedes Land mit einem eigenen Beitrag. Schon zuvor unterstützte Alex Bewerbungen in [Spanien](/blog/alex-in-spain), [Mexiko](/blog/alex-in-mexico), [Argentinien](/blog/alex-in-argentina), [Chile](/blog/alex-in-chile), [Kolumbien](/blog/alex-in-colombia) und [Peru](/blog/alex-in-peru). Weitere spanischsprachige Länder sind in Arbeit.
+Mit dieser Version kommen außerdem [Uruguay](/blog/alex-in-uruguay), [Guatemala](/blog/alex-in-guatemala), [Costa Rica](/blog/alex-in-costa-rica), [Bolivien](/blog/alex-in-bolivia) und [die Dominikanische Republik](/blog/alex-in-dominican-republic) hinzu, jedes Land mit einem eigenen Beitrag. Schon zuvor unterstützte Alex Bewerbungen in [Spanien](/blog/alex-in-spain), [Mexiko](/blog/alex-in-mexico), [Argentinien](/blog/alex-in-argentina), [Chile](/blog/alex-in-chile), [Kolumbien](/blog/alex-in-colombia) und [Peru](/blog/alex-in-peru). Seit Version 2.2.0 funktioniert Alex auch in El Salvador, Honduras, Nicaragua, Panama, Paraguay und Venezuela.
 
 ## Kurz gesagt
 

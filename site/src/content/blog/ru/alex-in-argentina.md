@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-argentina
 translatedFrom:
   language: en
-  hash: 23dd43cfa6acf79b
+  hash: c04cb2dcf4397823
 draft: false
 ---
 
@@ -66,7 +66,7 @@ draft: false
 
 ## Что дальше
 
-Alex теперь помогает и с откликами на вакансии в [Испании](/blog/alex-in-spain), [Мексике](/blog/alex-in-mexico), [Чили](/blog/alex-in-chile), [Колумбии](/blog/alex-in-colombia) и [Перу](/blog/alex-in-peru): все эти страны появились в той же версии, а [Экваториальная Гвинея](/blog/alex-in-equatorial-guinea) поддерживалась и раньше. На очереди другие испаноязычные страны.
+Alex теперь помогает и с откликами на вакансии в [Испании](/blog/alex-in-spain), [Мексике](/blog/alex-in-mexico), [Чили](/blog/alex-in-chile), [Колумбии](/blog/alex-in-colombia) и [Перу](/blog/alex-in-peru): все эти страны появились в той же версии, а [Экваториальная Гвинея](/blog/alex-in-equatorial-guinea) поддерживалась и раньше. Начиная с версии 2.2.0 Alex работает также в Сальвадоре, Гондурасе, Никарагуа, Панаме, Парагвае и Венесуэле.
 
 ## Коротко
 

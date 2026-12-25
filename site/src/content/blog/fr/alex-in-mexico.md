@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-mexico
 translatedFrom:
   language: en
-  hash: f034ff11e68261a3
+  hash: e99a5acedc828bc9
 draft: false
 ---
 
@@ -65,7 +65,7 @@ Si vous vivez au Mexique et que quelque chose vous semble faux, écrivez-nous. U
 
 ## La suite
 
-Alex fonctionne désormais aussi pour les candidatures dans ces pays : [Espagne](/blog/alex-in-spain), [Argentine](/blog/alex-in-argentina), [Chili](/blog/alex-in-chile), [Colombie](/blog/alex-in-colombia) et [Pérou](/blog/alex-in-peru), tous dans la même version, et c’était déjà le cas en [Guinée équatoriale](/blog/alex-in-equatorial-guinea). D’autres pays hispanophones sont en préparation.
+Alex fonctionne désormais aussi pour les candidatures dans ces pays : [Espagne](/blog/alex-in-spain), [Argentine](/blog/alex-in-argentina), [Chili](/blog/alex-in-chile), [Colombie](/blog/alex-in-colombia) et [Pérou](/blog/alex-in-peru), tous dans la même version, et c’était déjà le cas en [Guinée équatoriale](/blog/alex-in-equatorial-guinea). Depuis la version 2.2.0, Alex fonctionne aussi au Salvador, au Honduras, au Nicaragua, au Panama, au Paraguay et au Venezuela.
 
 ## En bref
 

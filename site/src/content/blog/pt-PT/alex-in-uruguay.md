@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-uruguay
 translatedFrom:
   language: en
-  hash: 3d05e322bcc492c0
+  hash: fa0316695f2f36f9
 draft: false
 ---
 
@@ -66,7 +66,7 @@ O suporte para o Uruguai foi construído a partir de fontes públicas, como as l
 
 ## O que vem a seguir
 
-Esta versão acrescenta também o [Equador](/blog/alex-in-ecuador), a [Guatemala](/blog/alex-in-guatemala), a [Costa Rica](/blog/alex-in-costa-rica), a [Bolívia](/blog/alex-in-bolivia) e a [República Dominicana](/blog/alex-in-dominican-republic), cada país com o seu próprio artigo. Alex já funcionava para candidaturas de emprego em [Espanha](/blog/alex-in-spain), no [México](/blog/alex-in-mexico), na [Argentina](/blog/alex-in-argentina), no [Chile](/blog/alex-in-chile), na [Colômbia](/blog/alex-in-colombia) e no [Peru](/blog/alex-in-peru). Há mais países de língua espanhola a caminho.
+Esta versão acrescenta também o [Equador](/blog/alex-in-ecuador), a [Guatemala](/blog/alex-in-guatemala), a [Costa Rica](/blog/alex-in-costa-rica), a [Bolívia](/blog/alex-in-bolivia) e a [República Dominicana](/blog/alex-in-dominican-republic), cada país com o seu próprio artigo. Alex já funcionava para candidaturas de emprego em [Espanha](/blog/alex-in-spain), no [México](/blog/alex-in-mexico), na [Argentina](/blog/alex-in-argentina), no [Chile](/blog/alex-in-chile), na [Colômbia](/blog/alex-in-colombia) e no [Peru](/blog/alex-in-peru). Desde a versão 2.2.0, o Alex também funciona em El Salvador, nas Honduras, na Nicarágua, no Panamá, no Paraguai e na Venezuela.
 
 ## Em resumo
 

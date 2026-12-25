@@ -63,7 +63,7 @@ Karena itulah Data Anda menampilkan catatan jika Sao Tome dan Principe adalah ne
 
 ## Selanjutnya
 
-Sao Tome dan Principe tidak sendirian. Alex 1.5.0 menghadirkan [Portugal](/blog/alex-in-portugal), [Angola](/blog/alex-in-angola), [Mozambik](/blog/alex-in-mozambique), [Tanjung Verde](/blog/alex-in-cape-verde), [Guinea-Bissau](/blog/alex-in-guinea-bissau), [Timor Leste](/blog/alex-in-timor-leste), dan [Guinea Ekuatorial](/blog/alex-in-equatorial-guinea) dalam rilis yang sama, masing-masing dengan artikelnya sendiri. Bersama [Brasil](/blog/alex-in-brazil), Alex kini bisa dipakai untuk lamaran kerja di kesembilan negara yang menjadikan bahasa Portugis sebagai bahasa resmi. Negara-negara berbahasa Prancis dan Spanyol sedang dalam perjalanan.
+Sao Tome dan Principe tidak sendirian. Alex 1.5.0 menghadirkan [Portugal](/blog/alex-in-portugal), [Angola](/blog/alex-in-angola), [Mozambik](/blog/alex-in-mozambique), [Tanjung Verde](/blog/alex-in-cape-verde), [Guinea-Bissau](/blog/alex-in-guinea-bissau), [Timor Leste](/blog/alex-in-timor-leste), dan [Guinea Ekuatorial](/blog/alex-in-equatorial-guinea) dalam rilis yang sama, masing-masing dengan artikelnya sendiri. Bersama [Brasil](/blog/alex-in-brazil), Alex kini bisa dipakai untuk lamaran kerja di kesembilan negara yang menjadikan bahasa Portugis sebagai bahasa resmi. Sejak itu, negara-negara berbahasa Spanyol sudah menyusul, dan negara-negara berbahasa Prancis sedang disiapkan.
 
 ## Singkatnya
 

@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-peru
 translatedFrom:
   language: en
-  hash: 20b742eb17b268e8
+  hash: 6112538c23e757a1
 draft: false
 ---
 
@@ -58,7 +58,7 @@ Alex никогда не хранит номера официальных док
 
 ## Что дальше
 
-Alex теперь помогает и с откликами на вакансии в [Испании](/blog/alex-in-spain), [Мексике](/blog/alex-in-mexico), [Аргентине](/blog/alex-in-argentina), [Чили](/blog/alex-in-chile) и [Колумбии](/blog/alex-in-colombia): все эти страны появились в той же версии, а [Экваториальная Гвинея](/blog/alex-in-equatorial-guinea) поддерживалась и раньше. На очереди другие испаноязычные страны.
+Alex теперь помогает и с откликами на вакансии в [Испании](/blog/alex-in-spain), [Мексике](/blog/alex-in-mexico), [Аргентине](/blog/alex-in-argentina), [Чили](/blog/alex-in-chile) и [Колумбии](/blog/alex-in-colombia): все эти страны появились в той же версии, а [Экваториальная Гвинея](/blog/alex-in-equatorial-guinea) поддерживалась и раньше. Начиная с версии 2.2.0 Alex работает также в Сальвадоре, Гондурасе, Никарагуа, Панаме, Парагвае и Венесуэле.
 
 ## Коротко
 

@@ -54,7 +54,7 @@ That is why Your details shows a note when Peru is your home country, with a **R
 
 ## What's next
 
-Alex now also works for job applications in [Spain](/blog/alex-in-spain), [Mexico](/blog/alex-in-mexico), [Argentina](/blog/alex-in-argentina), [Chile](/blog/alex-in-chile) and [Colombia](/blog/alex-in-colombia), all in the same release, and already did in [Equatorial Guinea](/blog/alex-in-equatorial-guinea). More Spanish-speaking countries are on the way.
+Alex now also works for job applications in [Spain](/blog/alex-in-spain), [Mexico](/blog/alex-in-mexico), [Argentina](/blog/alex-in-argentina), [Chile](/blog/alex-in-chile) and [Colombia](/blog/alex-in-colombia), all in the same release, and already did in [Equatorial Guinea](/blog/alex-in-equatorial-guinea). Since Alex 2.2.0, El Salvador, Honduras, Nicaragua, Panama, Paraguay and Venezuela work too.
 
 ## In short
 

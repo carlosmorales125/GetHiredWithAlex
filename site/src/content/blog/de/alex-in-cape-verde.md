@@ -63,7 +63,7 @@ Deshalb zeigen Ihre Angaben einen Hinweis, wenn Cabo Verde Ihr Wohnland ist: „
 
 ## Wie es weitergeht
 
-Cabo Verde kommt nicht allein. Mit Alex 1.5.0 erscheinen auch [Portugal](/blog/alex-in-portugal), [Angola](/blog/alex-in-angola), [Mosambik](/blog/alex-in-mozambique), [Guinea-Bissau](/blog/alex-in-guinea-bissau), [São Tomé und Príncipe](/blog/alex-in-sao-tome-and-principe), [Timor-Leste](/blog/alex-in-timor-leste) und [Äquatorialguinea](/blog/alex-in-equatorial-guinea), jedes Land mit einem eigenen Beitrag. Zusammen mit [Brasilien](/blog/alex-in-brazil) unterstützt Alex jetzt Bewerbungen in allen neun Ländern, in denen Portugiesisch Amtssprache ist. Als Nächstes kommen französisch- und spanischsprachige Länder.
+Cabo Verde kommt nicht allein. Mit Alex 1.5.0 erscheinen auch [Portugal](/blog/alex-in-portugal), [Angola](/blog/alex-in-angola), [Mosambik](/blog/alex-in-mozambique), [Guinea-Bissau](/blog/alex-in-guinea-bissau), [São Tomé und Príncipe](/blog/alex-in-sao-tome-and-principe), [Timor-Leste](/blog/alex-in-timor-leste) und [Äquatorialguinea](/blog/alex-in-equatorial-guinea), jedes Land mit einem eigenen Beitrag. Zusammen mit [Brasilien](/blog/alex-in-brazil) unterstützt Alex jetzt Bewerbungen in allen neun Ländern, in denen Portugiesisch Amtssprache ist. Seitdem sind spanischsprachige Länder dazugekommen, und französischsprachige sind in Arbeit.
 
 ## Kurz gesagt
 

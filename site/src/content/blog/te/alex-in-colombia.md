@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-colombia
 translatedFrom:
   language: en
-  hash: 80de5d2eff707022
+  hash: 7b52c7e1ea9233e3
 draft: false
 ---
 
@@ -56,7 +56,7 @@ Alex ఉంచుకునే వివరాలు మీ కంప్యూట
 
 ## తర్వాత ఏమిటి
 
-Alex ఇప్పుడు [స్పెయిన్](/blog/alex-in-spain), [మెక్సికో](/blog/alex-in-mexico), [అర్జెంటీనా](/blog/alex-in-argentina), [చిలీ](/blog/alex-in-chile), [పెరూ](/blog/alex-in-peru) దేశాల్లోని ఉద్యోగ దరఖాస్తులకు కూడా పనిచేస్తుంది, అన్నీ ఇదే విడుదలలో; [ఈక్వటోరియల్ గినియా](/blog/alex-in-equatorial-guinea) కు ఇంతకు ముందే పనిచేస్తోంది. మరిన్ని స్పానిష్ మాట్లాడే దేశాలు రాబోతున్నాయి.
+Alex ఇప్పుడు [స్పెయిన్](/blog/alex-in-spain), [మెక్సికో](/blog/alex-in-mexico), [అర్జెంటీనా](/blog/alex-in-argentina), [చిలీ](/blog/alex-in-chile), [పెరూ](/blog/alex-in-peru) దేశాల్లోని ఉద్యోగ దరఖాస్తులకు కూడా పనిచేస్తుంది, అన్నీ ఇదే విడుదలలో; [ఈక్వటోరియల్ గినియా](/blog/alex-in-equatorial-guinea) కు ఇంతకు ముందే పనిచేస్తోంది. వెర్షన్ 2.2.0 నుండి Alex ఎల్ సాల్వడార్, హోండురాస్, నికరాగ్వా, పనామా, పరాగ్వే, వెనిజులా దేశాల్లో కూడా పనిచేస్తుంది.
 
 ## సంక్షిప్తంగా
 

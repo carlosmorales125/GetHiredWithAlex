@@ -81,7 +81,7 @@ Si vives en Mozambique y ves algo que no está bien, cuéntanoslo; lo que más n
 
 ## Lo que viene
 
-Mozambique no llega solo. Alex 1.5.0 incluye también [Portugal](/blog/alex-in-portugal), [Angola](/blog/alex-in-angola), [Cabo Verde](/blog/alex-in-cape-verde), [Guinea-Bisáu](/blog/alex-in-guinea-bissau), [Santo Tomé y Príncipe](/blog/alex-in-sao-tome-and-principe), [Timor-Leste](/blog/alex-in-timor-leste) y [Guinea Ecuatorial](/blog/alex-in-equatorial-guinea), cada uno con su propio artículo. Sumando [Brasil](/blog/alex-in-brazil), Alex ya sirve para solicitudes de empleo en los nueve países que tienen el portugués como lengua oficial. Después vendrán los países de habla francesa y los de habla española.
+Mozambique no llega solo. Alex 1.5.0 incluye también [Portugal](/blog/alex-in-portugal), [Angola](/blog/alex-in-angola), [Cabo Verde](/blog/alex-in-cape-verde), [Guinea-Bisáu](/blog/alex-in-guinea-bissau), [Santo Tomé y Príncipe](/blog/alex-in-sao-tome-and-principe), [Timor-Leste](/blog/alex-in-timor-leste) y [Guinea Ecuatorial](/blog/alex-in-equatorial-guinea), cada uno con su propio artículo. Sumando [Brasil](/blog/alex-in-brazil), Alex ya sirve para solicitudes de empleo en los nueve países que tienen el portugués como lengua oficial. Desde entonces se han sumado países de habla española, y los de habla francesa están en camino.
 
 ## En resumen
 

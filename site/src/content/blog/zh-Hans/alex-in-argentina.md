@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-argentina
 translatedFrom:
   language: en
-  hash: 23dd43cfa6acf79b
+  hash: c04cb2dcf4397823
 draft: false
 ---
 
@@ -66,7 +66,7 @@ Alex 对阿根廷的支持依据的是该国的法律、有关证件号码和电
 
 ## 接下来
 
-在同一版本中，Alex 现在也支持[西班牙](/blog/alex-in-spain)、[墨西哥](/blog/alex-in-mexico)、[智利](/blog/alex-in-chile)、[哥伦比亚](/blog/alex-in-colombia)和[秘鲁](/blog/alex-in-peru)的求职申请；[赤道几内亚](/blog/alex-in-equatorial-guinea)此前已经支持。更多西班牙语国家也在路上。
+在同一版本中，Alex 现在也支持[西班牙](/blog/alex-in-spain)、[墨西哥](/blog/alex-in-mexico)、[智利](/blog/alex-in-chile)、[哥伦比亚](/blog/alex-in-colombia)和[秘鲁](/blog/alex-in-peru)的求职申请；[赤道几内亚](/blog/alex-in-equatorial-guinea)此前已经支持。从2.2.0版起，Alex也适用于萨尔瓦多、洪都拉斯、尼加拉瓜、巴拿马、巴拉圭和委内瑞拉。
 
 ## 简而言之
 

@@ -67,7 +67,7 @@ Deshalb zeigen Ihre Angaben einen Hinweis, wenn Äquatorialguinea Ihr Wohnland i
 
 ## Wie es weitergeht
 
-Äquatorialguinea kommt nicht allein. Alex 1.5.0 bringt außerdem [Portugal](/blog/alex-in-portugal), [Angola](/blog/alex-in-angola), [Mosambik](/blog/alex-in-mozambique), [Cabo Verde](/blog/alex-in-cape-verde), [Guinea-Bissau](/blog/alex-in-guinea-bissau), [São Tomé und Príncipe](/blog/alex-in-sao-tome-and-principe) und [Timor-Leste](/blog/alex-in-timor-leste), jedes Land mit einem eigenen Beitrag. Zusammen mit [Brasilien](/blog/alex-in-brazil) unterstützt Alex damit Bewerbungen in allen neun Ländern, in denen Portugiesisch Amtssprache ist. Als Nächstes folgen französisch- und spanischsprachige Länder.
+Äquatorialguinea kommt nicht allein. Alex 1.5.0 bringt außerdem [Portugal](/blog/alex-in-portugal), [Angola](/blog/alex-in-angola), [Mosambik](/blog/alex-in-mozambique), [Cabo Verde](/blog/alex-in-cape-verde), [Guinea-Bissau](/blog/alex-in-guinea-bissau), [São Tomé und Príncipe](/blog/alex-in-sao-tome-and-principe) und [Timor-Leste](/blog/alex-in-timor-leste), jedes Land mit einem eigenen Beitrag. Zusammen mit [Brasilien](/blog/alex-in-brazil) unterstützt Alex damit Bewerbungen in allen neun Ländern, in denen Portugiesisch Amtssprache ist. Seitdem sind spanischsprachige Länder dazugekommen, und französischsprachige sind in Arbeit.
 
 ## Kurz gesagt
 

@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-costa-rica
 translatedFrom:
   language: en
-  hash: 98c93e14a6dcd586
+  hash: b608df241b8362b3
 draft: false
 ---
 
@@ -62,7 +62,7 @@ Alex ఉంచుకునే వివరాలు మీ కంప్యూట
 
 ## తర్వాత ఏమిటి
 
-ఈ విడుదలలో [ఈక్వడార్](/blog/alex-in-ecuador), [ఉరుగ్వే](/blog/alex-in-uruguay), [గ్వాటిమాలా](/blog/alex-in-guatemala), [బొలీవియా](/blog/alex-in-bolivia), [డొమినికన్ రిపబ్లిక్](/blog/alex-in-dominican-republic) కూడా చేరాయి, ప్రతి దేశానికీ సొంత పోస్ట్ ఉంది. [స్పెయిన్](/blog/alex-in-spain), [మెక్సికో](/blog/alex-in-mexico), [అర్జెంటీనా](/blog/alex-in-argentina), [చిలీ](/blog/alex-in-chile), [కొలంబియా](/blog/alex-in-colombia), [పెరూ](/blog/alex-in-peru) దేశాల్లోని ఉద్యోగ దరఖాస్తులకు Alex ఇంతకు ముందే పనిచేస్తోంది. మరిన్ని స్పానిష్ మాట్లాడే దేశాలు రాబోతున్నాయి.
+ఈ విడుదలలో [ఈక్వడార్](/blog/alex-in-ecuador), [ఉరుగ్వే](/blog/alex-in-uruguay), [గ్వాటిమాలా](/blog/alex-in-guatemala), [బొలీవియా](/blog/alex-in-bolivia), [డొమినికన్ రిపబ్లిక్](/blog/alex-in-dominican-republic) కూడా చేరాయి, ప్రతి దేశానికీ సొంత పోస్ట్ ఉంది. [స్పెయిన్](/blog/alex-in-spain), [మెక్సికో](/blog/alex-in-mexico), [అర్జెంటీనా](/blog/alex-in-argentina), [చిలీ](/blog/alex-in-chile), [కొలంబియా](/blog/alex-in-colombia), [పెరూ](/blog/alex-in-peru) దేశాల్లోని ఉద్యోగ దరఖాస్తులకు Alex ఇంతకు ముందే పనిచేస్తోంది. వెర్షన్ 2.2.0 నుండి Alex ఎల్ సాల్వడార్, హోండురాస్, నికరాగ్వా, పనామా, పరాగ్వే, వెనిజులా దేశాల్లో కూడా పనిచేస్తుంది.
 
 ## సంక్షిప్తంగా
 

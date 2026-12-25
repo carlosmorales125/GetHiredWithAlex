@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-spain
 translatedFrom:
   language: en
-  hash: 8fa5efdeb12557f9
+  hash: 2bcf9fe41c75f10f
 draft: false
 ---
 
@@ -67,7 +67,7 @@ Alex कैटलन, गैलिशियन या बास्क भाष�
 
 ## आगे क्या
 
-Alex अब [मैक्सिको](/blog/alex-in-mexico), [अर्जेंटीना](/blog/alex-in-argentina), [चिली](/blog/alex-in-chile), [कोलंबिया](/blog/alex-in-colombia) और [पेरू](/blog/alex-in-peru) में भी नौकरी के आवेदनों के लिए काम करता है, सब इसी रिलीज़ में, और [इक्वेटोरियल गिनी](/blog/alex-in-equatorial-guinea) में पहले से करता था। स्पैनिश बोलने वाले और देश भी आने वाले हैं।
+Alex अब [मैक्सिको](/blog/alex-in-mexico), [अर्जेंटीना](/blog/alex-in-argentina), [चिली](/blog/alex-in-chile), [कोलंबिया](/blog/alex-in-colombia) और [पेरू](/blog/alex-in-peru) में भी नौकरी के आवेदनों के लिए काम करता है, सब इसी रिलीज़ में, और [इक्वेटोरियल गिनी](/blog/alex-in-equatorial-guinea) में पहले से करता था। वर्शन 2.2.0 से Alex अल सल्वाडोर, होंडुरास, निकारागुआ, पनामा, पैराग्वे और वेनेज़ुएला में भी काम करता है।
 
 ## संक्षेप में
 

@@ -63,7 +63,7 @@ Alex যেসব তথ্য রাখে, সেগুলো আপনার 
 
 ## এরপর কী
 
-গিনি-বিসাউ একা নয়। Alex 1.5.0-এর একই রিলিজে আসছে [পর্তুগাল](/blog/alex-in-portugal), [অ্যাঙ্গোলা](/blog/alex-in-angola), [মোজাম্বিক](/blog/alex-in-mozambique), [কেপ ভার্দে](/blog/alex-in-cape-verde), [সাওটোমা ও প্রিন্সিপি](/blog/alex-in-sao-tome-and-principe), [তিমুর-লেস্তে](/blog/alex-in-timor-leste) আর [নিরক্ষীয় গিনি](/blog/alex-in-equatorial-guinea), প্রতিটি দেশ নিয়ে আলাদা পোস্টসহ। [ব্রাজিল](/blog/alex-in-brazil) মিলিয়ে, পর্তুগিজ যে নয়টি দেশের সরকারি ভাষা, তার প্রতিটিতেই Alex এখন চাকরির আবেদনে কাজ করে। এরপর পালা ফরাসিভাষী ও স্প্যানিশভাষী দেশগুলোর।
+গিনি-বিসাউ একা নয়। Alex 1.5.0-এর একই রিলিজে আসছে [পর্তুগাল](/blog/alex-in-portugal), [অ্যাঙ্গোলা](/blog/alex-in-angola), [মোজাম্বিক](/blog/alex-in-mozambique), [কেপ ভার্দে](/blog/alex-in-cape-verde), [সাওটোমা ও প্রিন্সিপি](/blog/alex-in-sao-tome-and-principe), [তিমুর-লেস্তে](/blog/alex-in-timor-leste) আর [নিরক্ষীয় গিনি](/blog/alex-in-equatorial-guinea), প্রতিটি দেশ নিয়ে আলাদা পোস্টসহ। [ব্রাজিল](/blog/alex-in-brazil) মিলিয়ে, পর্তুগিজ যে নয়টি দেশের সরকারি ভাষা, তার প্রতিটিতেই Alex এখন চাকরির আবেদনে কাজ করে। এরপর স্প্যানিশভাষী দেশ যুক্ত হয়েছে, আর ফরাসিভাষী দেশগুলো আসছে।
 
 ## সংক্ষেপে
 

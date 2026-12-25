@@ -63,7 +63,7 @@ Alex 保存的信息都留在你的电脑上，在系统支持时存放在加密
 
 ## 接下来
 
-圣多美和普林西比并不是唯一的国家。Alex 1.5.0 在同一版本中还带来了[葡萄牙](/blog/alex-in-portugal)、[安哥拉](/blog/alex-in-angola)、[莫桑比克](/blog/alex-in-mozambique)、[佛得角](/blog/alex-in-cape-verde)、[几内亚比绍](/blog/alex-in-guinea-bissau)、[东帝汶](/blog/alex-in-timor-leste)和[赤道几内亚](/blog/alex-in-equatorial-guinea)，每个国家都有自己的文章。再算上[巴西](/blog/alex-in-brazil)，所有以葡萄牙语为官方语言的九个国家，Alex 现在都能处理求职申请了。接下来是法语国家和西班牙语国家。
+圣多美和普林西比并不是唯一的国家。Alex 1.5.0 在同一版本中还带来了[葡萄牙](/blog/alex-in-portugal)、[安哥拉](/blog/alex-in-angola)、[莫桑比克](/blog/alex-in-mozambique)、[佛得角](/blog/alex-in-cape-verde)、[几内亚比绍](/blog/alex-in-guinea-bissau)、[东帝汶](/blog/alex-in-timor-leste)和[赤道几内亚](/blog/alex-in-equatorial-guinea)，每个国家都有自己的文章。再算上[巴西](/blog/alex-in-brazil)，所有以葡萄牙语为官方语言的九个国家，Alex 现在都能处理求职申请了。此后已加入西班牙语国家，法语国家也在准备中。
 
 ## 简而言之
 

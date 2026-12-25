@@ -71,7 +71,7 @@ Si vous vivez au Portugal et que quelque chose vous semble faux, écrivez-nous. 
 
 ## La suite
 
-Le Portugal n’arrive pas seul. Alex 1.5.0 apporte aussi [l’Angola](/blog/alex-in-angola), [le Mozambique](/blog/alex-in-mozambique), [le Cap-Vert](/blog/alex-in-cape-verde), [la Guinée-Bissau](/blog/alex-in-guinea-bissau), [Sao Tomé-et-Principe](/blog/alex-in-sao-tome-and-principe), [le Timor oriental](/blog/alex-in-timor-leste) et [la Guinée équatoriale](/blog/alex-in-equatorial-guinea), chacun avec son propre article. Avec [le Brésil](/blog/alex-in-brazil), Alex fonctionne désormais pour les candidatures dans les neuf pays où le portugais est langue officielle. Prochaine étape : les pays francophones et hispanophones.
+Le Portugal n’arrive pas seul. Alex 1.5.0 apporte aussi [l’Angola](/blog/alex-in-angola), [le Mozambique](/blog/alex-in-mozambique), [le Cap-Vert](/blog/alex-in-cape-verde), [la Guinée-Bissau](/blog/alex-in-guinea-bissau), [Sao Tomé-et-Principe](/blog/alex-in-sao-tome-and-principe), [le Timor oriental](/blog/alex-in-timor-leste) et [la Guinée équatoriale](/blog/alex-in-equatorial-guinea), chacun avec son propre article. Avec [le Brésil](/blog/alex-in-brazil), Alex fonctionne désormais pour les candidatures dans les neuf pays où le portugais est langue officielle. Des pays hispanophones s’y sont ajoutés depuis, et les pays francophones sont en préparation.
 
 ## En bref
 

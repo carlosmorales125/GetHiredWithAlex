@@ -2668,6 +2668,9 @@ const asksPay = (question: string) =>
   !isIdLabel(question) &&
   FORM_LANGUAGE_CODES.some((language) => fieldKey(question, language) === 'salary');
 
+/** An answer that is one number, in any grouping, with at most a few letters around it. */
+const BARE_NUMBER = /^\s*\p{L}{0,2}[-. ]?\d[\d\s./-]{4,}\p{L}{0,2}\s*$/u;
+
 /** Whether a question or its answer is something Alex never keeps. */
 export function isNeverKept(
   question: string,
@@ -2765,6 +2768,8 @@ export function isNeverKept(
   if (
     !options.certification &&
     (idLines(answer).includes(true) ||
+      // A number alone answers whatever its question names ("Celular o identidad").
+      (BARE_NUMBER.test(answer) && idLines(`${question}: ${answer}`).includes(true)) ||
       answer.split(/\n/).some((line) => line.split(SEPARATOR).map(plainValue).some(holdsRut)) ||
       holdsCuil(value, (run) =>
         phoneNotId(run, value, question, phones, cuilPhones, [], options.countries),

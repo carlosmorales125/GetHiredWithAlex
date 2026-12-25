@@ -571,6 +571,8 @@ it('reads rows of repeated signs and words quickly, wherever an ID name is', () 
       'Date of birth',
       'Certificate',
       ...['RUC', 'RUT', 'Credencial cívica', 'Libreta de conducir'],
+      ...['DUI', 'Número de identidad', 'RTN', 'INSS', 'Seguro social', 'RIF', 'V-', 'Pago móvil'],
+      ...['Carnet de la Patria', 'C.I.C.', 'IHSS', 'NUP'],
     ])
       for (const line of [
         `${name} ${part.repeat(300)} x 12345678`,

@@ -1083,6 +1083,54 @@ const CITIES: Record<CountryCode, string[]> = {
     'Huaraz',
     'Moyobamba',
   ],
+  // Left out: Santa Rosa, San Marcos, Jalapa and El Progreso (AMBIGUOUS_PLACES), Villa Nueva and
+  // Coatepeque. The other departments come from the address data.
+  GT: [
+    'Guatemala City',
+    'Ciudad de Guatemala',
+    'Mixco',
+    'Villa Canales',
+    'Santa Catarina Pinula',
+    'Fraijanes',
+    'San Miguel Petapa',
+    'Amatitlán',
+    'Amatitlan',
+    'Chinautla',
+    'San Juan Sacatepéquez',
+    'San Juan Sacatepequez',
+    'Antigua Guatemala',
+    'Cobán',
+    'Coban',
+    'Puerto Barrios',
+    'Mazatenango',
+    'Santa Lucía Cotzumalguapa',
+  ],
+  // Left out: San José, Cartago, Limón and Guadalupe (AMBIGUOUS_PLACES), and names that are also a
+  // country or a place elsewhere (Liberia, Grecia, Moravia, Santa Ana, Desamparados, San Pedro).
+  CR: [
+    'San José de Costa Rica',
+    'San Jose de Costa Rica',
+    'Escazú',
+    'Escazu',
+    'Curridabat',
+    'Tibás',
+    'Tibas',
+    'Goicoechea',
+    'Montes de Oca',
+    'Pérez Zeledón',
+    'Perez Zeledon',
+    'Pavas',
+    'La Uruca',
+    'Rohrmoser',
+    'Sabana Norte',
+    'Sabana Sur',
+    'Puerto Limón',
+    'Puerto Limon',
+    'Ciudad Quesada',
+    'Nicoya',
+    'Quepos',
+    'Turrialba',
+  ],
   // Spain and Mexico. Names they share with each other or with other countries ("Valencia",
   // "Guadalajara", "León", "Mérida", "Córdoba") are AMBIGUOUS_PLACES; the site tells some apart
   // (SHARED_NAMES).
@@ -1379,7 +1427,10 @@ const REGION_CODES: Record<CountryCode, Set<string>> = {
   ),
 };
 
-/** Places of a country whose code is also a US state's, which the address data doesn't list. */
+/**
+ * Places of a country whose code is also another country's region (a US state's, or Guanajuato's "GT"),
+ * which the address data doesn't list.
+ */
 const PLACES: Record<CountryCode, string[]> = {
   DE: [
     'Berlin',
@@ -1417,6 +1468,8 @@ const PLACES: Record<CountryCode, string[]> = {
     'Huila',
     'Meta',
   ],
+  // "León, GT" is Guanajuato's, not Guatemala's.
+  MX: ['León', 'Leon', 'Salamanca', 'Silao', 'San Miguel de Allende', 'Dolores Hidalgo'],
 };
 
 /** Places of Puerto Rico, whose code "PR" is also Brazil's Paraná: a US territory only after one of these. */
@@ -1497,6 +1550,11 @@ const SHARED_NAMES: Record<string, CountryCode[]> = {
   cartagena: ['CO', 'ES'],
   santander: ['ES', 'CO'],
   cuenca: ['EC', 'ES'],
+  'san josé': ['CR'],
+  'san jose': ['CR'],
+  cartago: ['CR', 'CO'],
+  limón: ['CR'],
+  guadalupe: ['CR', 'MX'],
 };
 
 /** Belgium's province of Luxembourg, which is not the country: "province de Luxembourg", "Luxemburg (provincie)". */
@@ -1570,6 +1628,18 @@ const AMBIGUOUS_PLACES = new Set(
     'cartagena',
     'santander',
     'cuenca',
+    // Costa Rica's and Guatemala's, which Uruguay, the US, Colombia, Peru, Mexico, Honduras and
+    // others have too.
+    'san josé',
+    'san jose',
+    'cartago',
+    'limón',
+    'limon',
+    'guadalupe',
+    'santa rosa',
+    'san marcos',
+    'jalapa',
+    'el progreso',
     // Mexican state abbreviations that are ordinary words ("Camp Hill", "Ver mapa").
     'camp',
     'col',
@@ -1687,10 +1757,13 @@ function phrases(text: string): string[] {
 
 /** A country code as people write it: UK means GB. */
 const codeOf = (text: string): CountryCode | null =>
-  /^uk$/i.test(text) ? 'GB' : isGranada(text) ? null : countryCodeOf(text);
+  /^uk$/i.test(text) ? 'GB' : isCityNotCountry(text) ? null : countryCodeOf(text);
 
-/** "Granada" is Grenada's name in Spanish, but in a job's location the city in Spain or Nicaragua. */
-const isGranada = (text: string) => normalize(text) === 'granada';
+/**
+ * "Granada" and "Guadalupe" are Grenada's and Guadeloupe's names in Spanish, but in a job's location the
+ * cities in Spain or Nicaragua, and in Costa Rica or Mexico.
+ */
+const isCityNotCountry = (text: string) => ['granada', 'guadalupe'].includes(normalize(text));
 
 /** The text's parts and the separator before each: a comma, or something else (dash, bracket). */
 function parts(location: string): { text: string; afterComma: boolean }[] {

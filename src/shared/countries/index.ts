@@ -12,11 +12,13 @@ import { CH_PACK } from './ch';
 import { CL_PACK } from './cl';
 import { CN_PACK } from './cn';
 import { CO_PACK } from './co';
+import { CR_PACK } from './cr';
 import { CV_PACK } from './cv';
 import { DE_PACK } from './de';
 import { EG_PACK } from './eg';
 import { ES_PACK } from './es';
 import { GQ_PACK } from './gq';
+import { GT_PACK } from './gt';
 import { GW_PACK } from './gw';
 import { ID_PACK } from './id';
 import { IN_PACK } from './in';
@@ -52,11 +54,13 @@ export const COUNTRY_PACKS: Readonly<Record<CountryCode, CountryPack>> = Object.
   CL: countryPackSchema.parse(CL_PACK),
   CN: countryPackSchema.parse(CN_PACK),
   CO: countryPackSchema.parse(CO_PACK),
+  CR: countryPackSchema.parse(CR_PACK),
   CV: countryPackSchema.parse(CV_PACK),
   DE: countryPackSchema.parse(DE_PACK),
   EG: countryPackSchema.parse(EG_PACK),
   ES: countryPackSchema.parse(ES_PACK),
   GQ: countryPackSchema.parse(GQ_PACK),
+  GT: countryPackSchema.parse(GT_PACK),
   GW: countryPackSchema.parse(GW_PACK),
   ID: countryPackSchema.parse(ID_PACK),
   IN: countryPackSchema.parse(IN_PACK),

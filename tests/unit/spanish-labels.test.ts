@@ -167,6 +167,17 @@ describe('Spanish contact details and addresses', () => {
   });
 });
 
+describe('Costa Rican and Guatemalan address labels', () => {
+  it('fill only in their own country', () => {
+    expect(read('Cantón', { jobCountry: 'CR' })).toBe('Puebla');
+    expect(read('Otras señas', { jobCountry: 'CR' })).toBe('Avenida Juárez');
+    expect(read('Municipio', { jobCountry: 'GT' })).toBe('Puebla');
+    for (const label of ['Cantón', 'Otras señas', 'Zona'])
+      for (const jobCountry of ['MX', 'GT', null])
+        expect(read(label, { jobCountry }), `${label} ${jobCountry}`).toBe('ask');
+  });
+});
+
 describe('Spanish pay, notice and work permission', () => {
   it('fills the pay wanted and asks the current one', () => {
     for (const label of [

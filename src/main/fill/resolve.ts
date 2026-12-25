@@ -39,7 +39,7 @@ import {
   type FieldKey,
 } from './field-labels';
 import { isNeverKept, namesForbidden } from '../harness/guards/private-details';
-import { asksComuna, countryKey, namesComuna } from './country-keys';
+import { asksComuna, asksZona, countryKey, namesComuna } from './country-keys';
 import {
   holdsOtherSensitive,
   isSensitiveLabel,
@@ -841,10 +841,11 @@ function districtKey(
 
 /**
  * Where the município is the city: Angola, whose Your details asks it so (`FORM_OVERRIDES.AO`),
- * Colombia, whose towns and cities are its municipios, and Spain, where the municipio is the town.
+ * Colombia and Guatemala, whose towns and cities are their municipios, and Spain, where the municipio
+ * is the town.
  * Not Mexico: Cancún is in the municipio of Benito Juárez, so it is asked.
  */
-const MUNICIPALITY_IS_CITY: ReadonlySet<CountryCode> = new Set(['AO', 'CO', 'ES']);
+const MUNICIPALITY_IS_CITY: ReadonlySet<CountryCode> = new Set(['AO', 'CO', 'ES', 'GT']);
 
 /**
  * "Município" is the city for a job in Angola, whose municipalities Your details asks as the city,
@@ -859,11 +860,13 @@ function municipalityKey(
   jobCountry: CountryCode | null,
 ): FieldKey | null {
   if (key !== null || !asksMunicipality(label)) return key;
+  // "Municipio y departamento" asks for both.
+  if (jobCountry === 'GT' && holds(normalizeLabel(label), 'departamento')) return key;
   return jobCountry !== null && MUNICIPALITY_IS_CITY.has(jobCountry) ? 'city' : key;
 }
 
 /** Where "Departamento" is the region, not an apartment or a part of a company. */
-const DEPARTMENT_IS_REGION: ReadonlySet<CountryCode> = new Set(['CO', 'PE']);
+const DEPARTMENT_IS_REGION: ReadonlySet<CountryCode> = new Set(['CO', 'GT', 'PE']);
 /** Labels that ask, as a whole, for the department a person lives in. */
 const DEPARTMENT_LABELS: ReadonlySet<string> = new Set(
   [
@@ -878,7 +881,7 @@ const DEPARTMENT_LABELS: ReadonlySet<string> = new Set(
 );
 
 /**
- * "Departamento" is the region for a job in Colombia or Peru, only as the whole label
+ * "Departamento" is the region for a job in Colombia, Guatemala or Peru, only as the whole label
  * ("Departamento al que postula" is the company's). In Peru "Provincia", between the distrito and
  * the departamento, is asked: Your details doesn't keep it, and it isn't the region.
  */
@@ -982,6 +985,7 @@ export function mayPlace(
     !asksPortugueseDivision(label, readsSpanish(language, jobCountry)) &&
     !asksSpanishPart(label) &&
     !namesComuna(label) &&
+    !asksZona(label, jobCountry) &&
     !isNeverKept(label, label) &&
     !namesForbidden(label) &&
     !isSensitiveLabel(label)

@@ -99,6 +99,39 @@ const FORM_OVERRIDES: Record<string, Partial<Entry>> = {
       ['Ucayali'],
     ],
   },
+  // Costa Rican forms ask the provincia, the cantón (kept as the city) and the distrito, which the
+  // bundled layout leaves out.
+  CR: { f: '%N%n%O%n%A%n%D%n%C, %S%n%Z', a: 'district', s: 'province' },
+  // Guatemalan forms ask the municipio (the city) and the departamento, which the bundled layout
+  // leaves out, from the postal union's list. The zona is part of the street line.
+  GT: {
+    f: '%N%n%O%n%A%n%Z - %C%n%S',
+    s: 'department',
+    k: [
+      ['Alta Verapaz'],
+      ['Baja Verapaz'],
+      ['Chimaltenango'],
+      ['Chiquimula'],
+      ['El Progreso'],
+      ['Escuintla'],
+      ['Guatemala'],
+      ['Huehuetenango'],
+      ['Izabal'],
+      ['Jalapa'],
+      ['Jutiapa'],
+      ['Petén', 'Peten'],
+      ['Quetzaltenango'],
+      ['Quiché', 'Quiche', 'El Quiché'],
+      ['Retalhuleu'],
+      ['Sacatepéquez', 'Sacatepequez'],
+      ['San Marcos'],
+      ['Santa Rosa'],
+      ['Sololá', 'Solola'],
+      ['Suchitepéquez', 'Suchitepequez'],
+      ['Totonicapán', 'Totonicapan'],
+      ['Zacapa'],
+    ],
+  },
 };
 
 export const ADDRESS_COUNTRIES: CountryCode[] = Object.keys(DATA).sort();

@@ -1009,6 +1009,23 @@ describe('which Portuguese a form is read in, as the apply setup finds it', () =
   });
 });
 
+describe('jobCountryOf, Guatemala and Costa Rica', () => {
+  it('reads their cities, and gives no country for "San José" or "Cartago" alone', () => {
+    const cases: [string, string | null][] = [
+      ['Ciudad de Guatemala', 'GT'],
+      ['Guatemala, GT', 'GT'],
+      ['León, GT', 'MX'],
+      ['Heredia, Costa Rica', 'CR'],
+      ['San José, CR', 'CR'],
+      ['San José, CA', 'US'],
+      ['San José', null],
+      ['Cartago', null],
+      ['Guadalupe', null],
+    ];
+    for (const [place, country] of cases) expect(of(place), place).toBe(country);
+  });
+});
+
 describe('jobCountryOf, Colombia and Peru', () => {
   it('reads their cities, and leaves "CO" and "Lima" after a US place to the US', () => {
     const cases: [string, string | null][] = [

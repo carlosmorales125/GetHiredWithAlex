@@ -32,18 +32,38 @@ export const asksComuna = (label: string): boolean => COMUNA.test(normalizeLabel
 export const namesComuna = (label: string): boolean =>
   /(?<![\p{L}\p{N}])comunas?(?![\p{L}\p{N}])/u.test(normalizeLabel(label));
 
+/** "Cantón", "Cantón de residencia": Costa Rica's town, kept as the city (`FORM_OVERRIDES.CR`). */
+const CANTON = /^cant[óo]n(?: (?:de (?:residencia|domicilio)|donde (?:vive|reside)))?$/;
+
+/** "Otras señas": in Costa Rica, how to get there from a known place, which is the street line. */
+const OTRAS_SENAS =
+  /^(?:otras se[ñn]as|se[ñn]as exactas|otras se[ñn]as exactas|direcci[óo]n por se[ñn]as)$/;
+
+/**
+ * Guatemala's "Zona" ("5a. avenida 10-20, zona 10"), which Your details keep inside the street:
+ * asked, and never placed by a model, which would take the region or the area for it.
+ */
+export const asksZona = (label: string, jobCountry: CountryCode | null): boolean =>
+  jobCountry === 'GT' && /(?:^| )zona(?: |$)/.test(normalizeLabel(label));
+
 /**
  * The field a label asks for on a form for a job in this country, when no word list knows it:
- * the apartment in Argentina and Chile, and the comuna in Chile, which Your details keep as the
- * area of a Chilean address (`FORM_OVERRIDES.CL`). Otherwise the key as given.
+ * the apartment in Argentina and Chile, the comuna in Chile, which Your details keep as the
+ * area of a Chilean address (`FORM_OVERRIDES.CL`), and Costa Rica's cantón and "otras señas".
+ * Otherwise the key as given.
  */
 export function countryKey(
   key: FieldKey | null,
   label: string,
   jobCountry: CountryCode | null,
 ): FieldKey | null {
+  // "Provincia, cantón y distrito" asks for all three, never one of them.
+  if (jobCountry === 'CR' && key === 'region' && /cant[óo]n/.test(normalizeLabel(label)))
+    return null;
   if (key !== null || jobCountry === null) return key;
   if (DEPARTAMENTO_IS_UNIT.has(jobCountry) && APARTMENT.test(normalizeLabel(label))) return 'unit';
   if (jobCountry === 'CL' && asksComuna(label)) return 'area';
+  if (jobCountry === 'CR' && CANTON.test(normalizeLabel(label))) return 'city';
+  if (jobCountry === 'CR' && OTRAS_SENAS.test(normalizeLabel(label))) return 'street';
   return key;
 }

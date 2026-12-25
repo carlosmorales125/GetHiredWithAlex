@@ -33,6 +33,12 @@ describe('pay amounts are never read as ID numbers (deferred minor)', () => {
   });
   it('keeps ordinary amounts', () => {
     for (const answer of [
+      'Q 8,000',
+      'Q12000',
+      '₡1.500.000',
+      '1.500.000 colones',
+      '8000 quetzales',
+      'GTQ 130000000',
       '1.500.000',
       '45000',
       '45.000,00',

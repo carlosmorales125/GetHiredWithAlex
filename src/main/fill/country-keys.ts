@@ -47,10 +47,19 @@ export const asksZona = (label: string, jobCountry: CountryCode | null): boolean
   jobCountry === 'GT' && /(?:^| )zona(?: |$)/.test(normalizeLabel(label));
 
 /**
+ * The neighbourhood by the word one country uses for it, as the whole label: Bolivia's "Zona" and
+ * the Dominican Republic's "Sector", elsewhere a sales region or a line of business.
+ */
+const NEIGHBOURHOOD: Readonly<Record<CountryCode, RegExp>> = {
+  BO: /^zona(?: ?(?:o|\/|y) ?(?:barrio|villa))?(?: (?:de residencia|del? domicilio|donde vive))?$/,
+  DO: /^sector(?: ?(?:o|\/|y) ?(?:barrio|urbanización|urbanizacion|paraje))?(?: (?:de residencia|del? domicilio|donde vive))?$/,
+};
+
+/**
  * The field a label asks for on a form for a job in this country, when no word list knows it:
  * the apartment in Argentina and Chile, the comuna in Chile, which Your details keep as the
- * area of a Chilean address (`FORM_OVERRIDES.CL`), and Costa Rica's cantón and "otras señas".
- * Otherwise the key as given.
+ * area of a Chilean address (`FORM_OVERRIDES.CL`), Costa Rica's cantón and "otras señas", and the
+ * neighbourhood (`NEIGHBOURHOOD`). Otherwise the key as given.
  */
 export function countryKey(
   key: FieldKey | null,
@@ -65,5 +74,10 @@ export function countryKey(
   if (jobCountry === 'CL' && asksComuna(label)) return 'area';
   if (jobCountry === 'CR' && CANTON.test(normalizeLabel(label))) return 'city';
   if (jobCountry === 'CR' && OTRAS_SENAS.test(normalizeLabel(label))) return 'street';
+  if (
+    Object.hasOwn(NEIGHBOURHOOD, jobCountry) &&
+    NEIGHBOURHOOD[jobCountry]!.test(normalizeLabel(label))
+  )
+    return 'area';
   return key;
 }

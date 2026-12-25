@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { countryKey } from '../../src/main/fill/country-keys';
 import { packFor } from '@shared/countries';
 import {
   asksCardAddress,
@@ -387,5 +388,15 @@ describe('what the guards caught before stays caught (security review)', () => {
       expect(mayPlace(label, 'es', 'MX'), `${label} MX`).toBe(false);
     expect(mayPlace('Municipio', 'es', 'GQ')).toBe(true);
     expect(mayPlace('Municipio', 'pt-PT', 'GQ')).toBe(false);
+  });
+});
+
+describe('words one country uses for something else', () => {
+  it('reads "Zona" and "Sector" as the neighbourhood only in Bolivia and the Dominican Republic', () => {
+    expect(countryKey(null, 'Zona', 'BO')).toBe('area');
+    expect(countryKey(null, 'Sector', 'DO')).toBe('area');
+    for (const country of ['ES', 'MX', 'AR', 'CL', 'CO', 'PE', 'GQ', 'US'])
+      for (const label of ['Zona', 'Sector'])
+        expect(countryKey(null, label, country), `${label} ${country}`).toBeNull();
   });
 });

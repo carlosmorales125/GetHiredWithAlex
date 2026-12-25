@@ -23,6 +23,7 @@ import { ES_PACK } from './es';
 import { GQ_PACK } from './gq';
 import { GT_PACK } from './gt';
 import { GW_PACK } from './gw';
+import { HN_PACK } from './hn';
 import { ID_PACK } from './id';
 import { IN_PACK } from './in';
 import { JP_PACK } from './jp';
@@ -38,6 +39,7 @@ import { PT_PACK } from './pt';
 import { RU_PACK } from './ru';
 import { SG_PACK } from './sg';
 import { ST_PACK } from './st';
+import { SV_PACK } from './sv';
 import { TL_PACK } from './tl';
 import { US_PACK } from './us';
 import { UY_PACK } from './uy';
@@ -69,6 +71,7 @@ export const COUNTRY_PACKS: Readonly<Record<CountryCode, CountryPack>> = Object.
   GQ: countryPackSchema.parse(GQ_PACK),
   GT: countryPackSchema.parse(GT_PACK),
   GW: countryPackSchema.parse(GW_PACK),
+  HN: countryPackSchema.parse(HN_PACK),
   ID: countryPackSchema.parse(ID_PACK),
   IN: countryPackSchema.parse(IN_PACK),
   JP: countryPackSchema.parse(JP_PACK),
@@ -84,6 +87,7 @@ export const COUNTRY_PACKS: Readonly<Record<CountryCode, CountryPack>> = Object.
   RU: countryPackSchema.parse(RU_PACK),
   SG: countryPackSchema.parse(SG_PACK),
   ST: countryPackSchema.parse(ST_PACK),
+  SV: countryPackSchema.parse(SV_PACK),
   TL: countryPackSchema.parse(TL_PACK),
   US: countryPackSchema.parse(US_PACK),
   UY: countryPackSchema.parse(UY_PACK),

@@ -190,6 +190,32 @@ const FORM_OVERRIDES: Record<string, Partial<Entry>> = {
       ['Zacapa'],
     ],
   },
+  // El Salvador: the colonia, which the bundled layout leaves out, and the departamentos with their
+  // accents (Google's data has "Calatenango" for Chalatenango). The city is the town: a distrito
+  // since 2024.
+  SV: {
+    f: '%N%n%O%n%A%n%D%n%Z %C%n%S',
+    a: 'neighborhood',
+    s: 'department',
+    k: [
+      ['Ahuachapán', 'Ahuachapan'],
+      ['Cabañas'],
+      ['Chalatenango'],
+      ['Cuscatlán', 'Cuscatlan'],
+      ['La Libertad'],
+      ['La Paz'],
+      ['La Unión', 'La Union'],
+      ['Morazán', 'Morazan'],
+      ['San Miguel'],
+      ['San Salvador'],
+      ['San Vicente'],
+      ['Santa Ana'],
+      ['Sonsonate'],
+      ['Usulután', 'Usulutan'],
+    ],
+  },
+  // Honduras: the colonia or barrio. Postcodes are five digits, or two letters and four digits (UPU).
+  HN: { f: '%N%n%O%n%A%n%D%n%C, %S%n%Z', a: 'neighborhood', z: '\\d{5}|[A-Z]{2} ?\\d{4}' },
   // Ecuador: the bundled layout has neither the province nor the part of town (sector, barrio).
   EC: {
     f: '%N%n%O%n%A%n%D%n%Z%n%C%n%S',

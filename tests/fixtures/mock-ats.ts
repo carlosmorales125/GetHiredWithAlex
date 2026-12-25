@@ -952,6 +952,59 @@ const MEXICAN_FIELDS = [
 ];
 
 /**
+ * A Salvadoran employer's form, after the government job site's: the DUI, NIT, ISSS and AFP, which
+ * Alex leaves to the person, and the municipio beside the distrito (the town), which is asked.
+ */
+const SALVADORAN_FIELDS = [
+  text('nombres', 'Nombres', 'text', true),
+  text('apellidos', 'Apellidos', 'text', true),
+  text('casada', 'Apellido de casada'),
+  text('dui', 'Número de DUI'),
+  text('nit', 'NIT'),
+  text('email', 'Correo electrónico', 'email', true),
+  text('telefono', 'Teléfono principal', 'tel'),
+  fieldset('Domicilio', [
+    text('direccion', 'Dirección'),
+    text('colonia', 'Colonia'),
+    select('departamento', 'Departamento', ['La Libertad', 'San Salvador', 'Santa Ana']),
+    select('municipio', 'Municipio', ['La Libertad Este', 'La Libertad Sur']),
+    text('distrito', 'Distrito'),
+  ]),
+  text('dob', 'Fecha de nacimiento', 'date'),
+  select('estadoFamiliar', 'Estado familiar', ['Soltero(a)', 'Casado(a)', 'Divorciado(a)']),
+  text('isss', 'Número de ISSS'),
+  select('afp', 'AFP a la que pertenece', ['AFP Confía', 'AFP Crecer', 'Ninguna']),
+  select('solvencia', 'Solvencia de la PNC', ['Sí', 'No']),
+  text('salario', 'Pretensión salarial'),
+];
+
+/**
+ * A Honduran employer's form: the DNI, RTN, IHSS and RAP, which Alex leaves to the person, and the
+ * colonia, municipio and departamento.
+ */
+const HONDURAN_FIELDS = [
+  text('nombres', 'Nombres', 'text', true),
+  text('apellidos', 'Apellidos', 'text', true),
+  text('dni', 'Número de identidad (DNI)'),
+  text('rtn', 'RTN'),
+  text('email', 'Correo electrónico', 'email', true),
+  text('celular', 'Celular', 'tel'),
+  fieldset('Domicilio', [
+    text('direccion', 'Dirección'),
+    text('colonia', 'Colonia o barrio'),
+    text('municipio', 'Municipio'),
+    select('departamento', 'Departamento', ['Atlántida', 'Cortés', 'Francisco Morazán']),
+  ]),
+  text('dob', 'Fecha de nacimiento', 'date'),
+  select('estadoCivil', 'Estado civil', ['Soltero(a)', 'Casado(a)', 'Unión libre']),
+  text('ihss', 'Afiliación al IHSS'),
+  text('rap', 'RAP'),
+  select('antecedentes', 'Antecedentes penales', ['Sí', 'No']),
+  text('ultimo', 'Último salario'),
+  text('salario', 'Aspiración salarial'),
+];
+
+/**
  * A Bolivian employer's form, in Spanish: the C.I. and where it was issued, the zona, provincia
  * (asked) and departamento, and the AFP, CUA and libreta militar that Alex leaves to the person.
  */
@@ -1216,6 +1269,20 @@ const COUNTRY_FORMS = {
     fields: COSTA_RICAN_FIELDS,
     submit: 'Enviar oferta de servicios',
   },
+  sv: {
+    lang: 'es',
+    title: 'Solicitud de empleo – Acme El Salvador',
+    heading: 'Ingeniero sénior',
+    fields: SALVADORAN_FIELDS,
+    submit: 'Enviar solicitud',
+  },
+  hn: {
+    lang: 'es',
+    title: 'Solicitud de empleo – Acme Honduras',
+    heading: 'Ingeniero sénior',
+    fields: HONDURAN_FIELDS,
+    submit: 'Enviar solicitud',
+  },
   bo: {
     lang: 'es',
     title: 'Postulación – Acme Bolivia',
@@ -1375,6 +1442,8 @@ export async function startMockAts(
       pe: {},
       gt: {},
       cr: {},
+      sv: {},
+      hn: {},
       bo: {},
       do: {},
       ec: {},
@@ -1606,7 +1675,7 @@ export async function startMockAts(
       // The other German-speaking countries, the Portuguese- and Spanish-speaking ones: the same posting in
       // each country's city.
       const dach =
-        /^\/(at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|bo|do|ec|uy|es|mx)\/jobs\/1$/.exec(
+        /^\/(at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|sv|hn|bo|do|ec|uy|es|mx)\/jobs\/1$/.exec(
           path,
         );
       if (dach) {
@@ -1631,6 +1700,8 @@ export async function startMockAts(
             pe: ['Perú', 'Lima'],
             gt: ['Guatemala', 'Ciudad de Guatemala'],
             cr: ['Costa Rica', 'Heredia'],
+            sv: ['El Salvador', 'Santa Tecla'],
+            hn: ['Honduras', 'Tegucigalpa'],
             bo: ['Bolivia', 'Cochabamba'],
             do: ['Dominicana', 'Santo Domingo'],
             ec: ['Ecuador', 'Quito'],
@@ -1659,6 +1730,8 @@ export async function startMockAts(
             | 'pe'
             | 'gt'
             | 'cr'
+            | 'sv'
+            | 'hn'
             | 'bo'
             | 'do'
             | 'ec'
@@ -1711,7 +1784,7 @@ export async function startMockAts(
         );
       }
       const form =
-        /^\/(in|jp|br|eg|id|vn|pk|bd|cn|sg|de|at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|bo|do|ec|uy|es|mx|ru|by|kz|kg)\/(apply|state)$/.exec(
+        /^\/(in|jp|br|eg|id|vn|pk|bd|cn|sg|de|at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|sv|hn|bo|do|ec|uy|es|mx|ru|by|kz|kg)\/(apply|state)$/.exec(
           path,
         );
       if (form) {

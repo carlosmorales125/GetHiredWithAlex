@@ -1077,3 +1077,23 @@ describe('jobCountryOf, Ecuador and Uruguay', () => {
     for (const [place, country] of cases) expect(of(place), place).toBe(country);
   });
 });
+
+describe('jobCountryOf, El Salvador and Honduras', () => {
+  it('reads their cities, and leaves shared names and codes to the place beside them', () => {
+    const cases: [string, string | null][] = [
+      ['San Salvador, El Salvador', 'SV'],
+      ['Santa Tecla', 'SV'],
+      ['Santa Ana, SV', 'SV'],
+      ['Savona, SV', 'IT'],
+      ['Santa Ana, CA', 'US'],
+      ['San Salvador de Jujuy', 'AR'],
+      ['San Salvador', null],
+      ['Salvador', 'BR'],
+      ['Tegucigalpa', 'HN'],
+      ['San Pedro Sula, HN', 'HN'],
+      ['Ba Đình, HN', null],
+      ['Colón', null],
+    ];
+    for (const [place, country] of cases) expect(of(place), place).toBe(country);
+  });
+});

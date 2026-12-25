@@ -1167,6 +1167,78 @@ const CITIES: Record<CountryCode, string[]> = {
     'Quepos',
     'Turrialba',
   ],
+  // El Salvador and Honduras. San Salvador, Santa Ana, San Miguel, La Unión, Colón, Cortés and others
+  // are AMBIGUOUS_PLACES. Left out, since other countries have them too: Quezaltepeque, San Marcos;
+  // El Progreso, Villanueva, Trujillo, San Lorenzo, Tela (a Spanish word). "San Francisco Morazán"
+  // is a Salvadoran town, not Honduras's department.
+  SV: [
+    'San Salvador Centro',
+    'San Salvador Este',
+    'San Salvador Oeste',
+    'San Salvador Norte',
+    'San Salvador Sur',
+    'Gran San Salvador',
+    'Ciudad de San Salvador',
+    'Colonia Escalón',
+    'Santa Tecla',
+    'Antiguo Cuscatlán',
+    'Antiguo Cuscatlan',
+    'Nuevo Cuscatlán',
+    'Soyapango',
+    'Mejicanos',
+    'Apopa',
+    'Ilopango',
+    'Ciudad Delgado',
+    'Cuscatancingo',
+    'Ayutuxtepeque',
+    'Tonacatepeque',
+    'Panchimalco',
+    'Santiago Texacuangos',
+    'Santiago Nonualco',
+    'Zacatecoluca',
+    'Olocuilta',
+    'Cojutepeque',
+    'Sensuntepeque',
+    'Chalchuapa',
+    'Metapán',
+    'Metapan',
+    'Acajutla',
+    'Izalco',
+    'San Juan Opico',
+    'Ciudad Arce',
+    'Lourdes Colón',
+    'Jiquilisco',
+    'San Francisco Gotera',
+    'San Francisco Morazán',
+  ],
+  HN: [
+    'Tegucigalpa',
+    'Comayagüela',
+    'Comayaguela',
+    'San Pedro Sula',
+    'Choloma',
+    'La Ceiba',
+    'Puerto Cortés',
+    'Puerto Cortes',
+    'La Lima',
+    'Danlí',
+    'Danli',
+    'Siguatepeque',
+    'Juticalpa',
+    'Catacamas',
+    'Tocoa',
+    'Santa Rosa de Copán',
+    'Santa Rosa de Copan',
+    'Copán Ruinas',
+    'Santa Cruz de Yojoa',
+    'Nacaome',
+    'Roatán',
+    'Roatan',
+    'Francisco Morazan',
+    'Copan',
+    'Intibuca',
+    'Islas de la Bahia',
+  ],
   // Spain and Mexico. Names they share with each other or with other countries ("Valencia",
   // "Guadalajara", "León", "Mérida", "Córdoba") are AMBIGUOUS_PLACES; the site tells some apart
   // (SHARED_NAMES).
@@ -1547,6 +1619,39 @@ const PLACES: Record<CountryCode, string[]> = {
   ],
   // "León, GT" is Guanajuato's, not Guatemala's.
   MX: ['León', 'Leon', 'Salamanca', 'Silao', 'San Miguel de Allende', 'Dolores Hidalgo'],
+  // "SV" is Savona's code too, and "HN" Hanoi's.
+  SV: [
+    'San Salvador',
+    'Santa Ana',
+    'San Miguel',
+    'San Vicente',
+    'La Unión',
+    'La Union',
+    'La Libertad',
+    'La Paz',
+    'Cabañas',
+    'Colón',
+    'San Marcos',
+    'San Martín',
+    'Quezaltepeque',
+  ],
+  HN: [
+    'Distrito Central',
+    'El Progreso',
+    'Villanueva',
+    'Trujillo',
+    'Tela',
+    'San Lorenzo',
+    'Santa Bárbara',
+    'El Paraíso',
+    'La Paz',
+    'Colón',
+    'Cortés',
+    'Valle',
+    'Atlántida',
+    'La Esperanza',
+    'Gracias',
+  ],
   // "BO" is Bologna's code too.
   BO: ['La Paz', 'Santa Cruz', 'Sucre', 'Trinidad', 'Montero', 'Warnes', 'Beni', 'Pando'],
 };
@@ -1602,9 +1707,9 @@ const PORTUGUESE_LETTERS = /[ãõçáéíóúâêôà]/i;
 /** South Africa's Eastern Cape and London's postcodes, whose "EC" isn't Ecuador's. */
 const NOT_ECUADOR = /(^| )(london|gqeberha|port elizabeth|mthatha|makhanda)( |$)/;
 
-/** Streets and squares named after Ecuador or Uruguay ("Calle Uruguay", "Praça do Equador"). */
+/** Streets and squares named after a country ("Calle Uruguay", "Praça do Equador"). */
 const NAMED_AFTER =
-  /(?<![\p{L}\p{N}])(?:calle|avenida|av\.?|plaza|paseo|rua|pra[çc]a|rue|avenue|place)\s+(?:(?:rep[úu]blica|de|del|do|d[eo] la|oriental)\s+)*(?:ecuador|equador|équateur|equateur|uruguay|uruguai)(?![\p{L}\p{N}])/giu;
+  /(?<![\p{L}\p{N}])(?:calle|avenida|av\.?|plaza|paseo|rua|pra[çc]a|rue|avenue|place)\s+(?:(?:rep[úu]blica|de|del|do|d[eo] la|oriental)\s+)*(?:ecuador|equador|équateur|equateur|uruguay|uruguai|honduras|el salvador)(?![\p{L}\p{N}])/giu;
 
 /** Words of Indonesian addresses that no US place has. */
 const INDONESIAN_WORDS = /(^| )(kota|kabupaten|kab|kecamatan|kelurahan|jl|jalan)( |$)/;
@@ -1656,6 +1761,15 @@ const SHARED_NAMES: Record<string, CountryCode[]> = {
   rivera: ['UY'],
   rocha: ['UY'],
   salto: ['UY'],
+  // El Salvador's and Honduras's, which are also places of many other countries.
+  'san salvador': ['SV'],
+  'santa ana': ['SV', 'CR'],
+  'san miguel': ['SV'],
+  'san vicente': ['SV'],
+  'la unión': ['SV'],
+  colón: ['HN'],
+  'el progreso': ['HN', 'GT'],
+  'santa bárbara': ['HN'],
 };
 
 /** Belgium's province of Luxembourg, which is not the country: "province de Luxembourg", "Luxemburg (provincie)". */
@@ -1772,6 +1886,28 @@ const AMBIGUOUS_PLACES = new Set(
     'rocha',
     'salto',
     'soriano',
+    // Departments of El Salvador and Honduras: also Jujuy's and the Bahamas' San Salvador, California's,
+    // Costa Rica's and Mexico's Santa Ana, Panama's and Argentina's Colón, Uruguay's Atlántida, towns of
+    // Spain, Peru, Chile, Venezuela and the Philippines, surnames and common words ("valle").
+    'san salvador',
+    'santa ana',
+    'san miguel',
+    'san vicente',
+    'la unión',
+    'la union',
+    'cabañas',
+    'cabanas',
+    'colón',
+    'colon',
+    'cortés',
+    'cortes',
+    'valle',
+    'atlántida',
+    'atlantida',
+    'el paraíso',
+    'el paraiso',
+    'santa bárbara',
+    'santa barbara',
     // Mexican state abbreviations that are ordinary words ("Camp Hill", "Ver mapa").
     'camp',
     'col',
@@ -2015,9 +2151,11 @@ function fromCountryName(location: string): CountryCode | null {
     const code = codeOf(text);
     if (code) return code;
   }
-  // "North America" is a region of the world, not "America".
+  // "North America" is a region of the world, not "America", and "San Salvador" a city that Argentina
+  // and the Bahamas have too, not "Salvador", the country.
   const worded = location
     .replace(/\b(north|south|central|latin) america\b/gi, ' ')
+    .replace(/\bsan salvador\b/gi, ' ')
     .replace(NAMED_AFTER, ' ');
   for (const phrase of phrases(worded)) {
     if (phrase.length < 3 || phrase === 'georgia') continue;
@@ -2067,6 +2205,14 @@ const LONGER_NAME: Readonly<Record<string, ReadonlySet<string>>> = {
   ),
 };
 
+/**
+ * Words before a city's name that make it another place's: "El Salvador" and "San Salvador" aren't
+ * Brazil's Salvador.
+ */
+const LONGER_BEFORE: Readonly<Record<string, ReadonlySet<string>>> = {
+  salvador: new Set(['el', 'san']),
+};
+
 /** A region or well-known city, trying the parts last to first: "Kochi, Kerala" is Kerala's. */
 function fromRegion(location: string, anywhere = false): CountryCode | null {
   const { spaced, unspaced } = regionLookup();
@@ -2084,6 +2230,7 @@ function fromRegion(location: string, anywhere = false): CountryCode | null {
       const length = phrase.split(' ').length;
       const start = words.findIndex((_, i) => words.slice(i, i + length).join(' ') === phrase);
       if (LONGER_NAME[phrase]?.has(words[start + length] ?? '')) continue;
+      if (LONGER_BEFORE[phrase]?.has(words[start - 1] ?? '')) continue;
       if (!isStreetName(words, start, length)) return code;
     }
     const text = normalize(part);
@@ -2174,6 +2321,16 @@ function placeOf(input: JobCountryInput): CountryCode | null {
     const before = named.slice(0, -1).map(({ text }) => text);
     const nowhere = normalize(before.join(' ')).replace(WORK_MODE, ' ').trim() === '';
     return nowhere || before.some((text) => isPlaceOf(text, 'BO')) ? 'BO' : null;
+  }
+  // "Savona, SV", "Ba Đình, HN": an Italian province's code and Hanoi's, so El Salvador and Honduras
+  // only after a place of theirs or "Remote"; otherwise the country of the place before, if any.
+  const code = named.at(-1)?.text ?? '';
+  if (named.length > 1 && (code === 'SV' || code === 'HN')) {
+    const before = named.slice(0, -1).map(({ text }) => text);
+    const nowhere = normalize(before.join(' ')).replace(WORK_MODE, ' ').trim() === '';
+    if (nowhere || before.some((text) => codeOf(text) === code || isPlaceOf(text, code)))
+      return code;
+    return fromRegion(before.join(', '));
   }
   const last = fromLastPart(input.location, brazilHint, indonesiaHint);
   // "<place>, IN" or ", PR" that is neither a place of that code's country nor a known Indiana

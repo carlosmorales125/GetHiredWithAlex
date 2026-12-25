@@ -71,15 +71,43 @@ const ECUADOR_ASKED = [
   /^(?!.*(?:celular|m[oó]vil)).*(?<![\p{L}\p{N}])convencional(?![\p{L}\p{N}])/u,
 ];
 
+/**
+ * Rural places below the town, which Your details don't keep either: El Salvador's cantón and
+ * caserío, Honduras's aldea and caserío.
+ */
+const RURAL_ASKED: Readonly<Record<CountryCode, RegExp>> = {
+  SV: /(?<![\p{L}\p{N}])(?:cant[oó]n|caser[ií]o)(?![\p{L}\p{N}])/u,
+  HN: /(?<![\p{L}\p{N}])(?:aldea|caser[ií]o)(?![\p{L}\p{N}])/u,
+};
+
 /** Whether a label on a form for a job in this country asks for a part Your details don't keep. */
 export const asksUnkeptPart = (label: string, jobCountry: CountryCode | null): boolean =>
-  jobCountry === 'EC' && ECUADOR_ASKED.some((pattern) => pattern.test(normalizeLabel(label)));
+  (jobCountry === 'EC' && ECUADOR_ASKED.some((pattern) => pattern.test(normalizeLabel(label)))) ||
+  (jobCountry !== null &&
+    Object.hasOwn(RURAL_ASKED, jobCountry) &&
+    RURAL_ASKED[jobCountry]!.test(normalizeLabel(label)));
+
+/** Whether a label names a distrito at all ("Distrito", "District of residence"). */
+export const namesDistrito = (label: string): boolean =>
+  /(?<![\p{L}\p{N}])(?:distrito|district)(?![\p{L}\p{N}])/u.test(normalizeLabel(label));
+
+/** "Distrito", "Distrito de residencia", as the whole label. */
+const DISTRITO =
+  /^(?:(?:distrito(?: (?:de (?:residencia|domicilio)|donde (?:vive|reside)))?)|district(?: of residence)?)$/;
+
+/**
+ * "Distrito" in El Salvador and Honduras, where the area Your details keep is the colonia. El
+ * Salvador's is the town (its municipio until 2024), so the city; Honduras has none that a home
+ * address uses, so it is asked, as is a label that asks for more ("Municipio y distrito").
+ */
+const distritoKey = (label: string, jobCountry: CountryCode): FieldKey | null =>
+  jobCountry === 'SV' && DISTRITO.test(normalizeLabel(label)) ? 'city' : null;
 
 /**
  * The field a label asks for on a form for a job in this country, when no word list knows it:
  * the apartment in Argentina, Chile, Ecuador and Uruguay, the comuna in Chile, which Your details
  * keep as the area of a Chilean address (`FORM_OVERRIDES.CL`), Costa Rica's cantón and "otras señas",
- * and the neighbourhood (`NEIGHBOURHOOD`). Otherwise the key as given.
+ * El Salvador's distrito, and the neighbourhood (`NEIGHBOURHOOD`). Otherwise the key as given.
  */
 export function countryKey(
   key: FieldKey | null,
@@ -90,6 +118,8 @@ export function countryKey(
   if (jobCountry === 'CR' && key === 'region' && /cant[óo]n/.test(normalizeLabel(label)))
     return null;
   if (asksUnkeptPart(label, jobCountry)) return null;
+  if ((jobCountry === 'SV' || jobCountry === 'HN') && namesDistrito(label))
+    return distritoKey(label, jobCountry);
   if (key !== null || jobCountry === null) return key;
   if (DEPARTAMENTO_IS_UNIT.has(jobCountry) && APARTMENT.test(normalizeLabel(label))) return 'unit';
   if (jobCountry === 'CL' && asksComuna(label)) return 'area';

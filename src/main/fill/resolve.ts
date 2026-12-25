@@ -39,7 +39,14 @@ import {
   type FieldKey,
 } from './field-labels';
 import { isNeverKept, namesForbidden } from '../harness/guards/private-details';
-import { asksComuna, asksUnkeptPart, asksZona, countryKey, namesComuna } from './country-keys';
+import {
+  asksComuna,
+  asksUnkeptPart,
+  asksZona,
+  countryKey,
+  namesComuna,
+  namesDistrito,
+} from './country-keys';
 import {
   holdsOtherSensitive,
   isSensitiveLabel,
@@ -130,6 +137,11 @@ export interface PageParts {
   secondSurname?: boolean;
   /** Whether a bare "Número" may be an ID document's: beside "Tipo de documento", or no street. */
   documentNumber?: boolean;
+  /**
+   * The distrito in a field of its own: a "Municipio" beside it in El Salvador is one of the 44 new
+   * municipios, not the town. A page without the field reads it as false.
+   */
+  distrito?: boolean;
 }
 
 /**
@@ -841,32 +853,57 @@ function districtKey(
 
 /**
  * Where the município is the city: Angola, whose Your details asks it so (`FORM_OVERRIDES.AO`),
- * Colombia and Guatemala, whose towns and cities are their municipios, and Spain, where the municipio
- * is the town.
+ * Colombia, Guatemala, Honduras and El Salvador, whose towns and cities are their municipios (in El
+ * Salvador by the old names, see `municipalityKey`), and Spain, where the municipio is the town.
  * Not Mexico: Cancún is in the municipio of Benito Juárez, so it is asked.
  */
-const MUNICIPALITY_IS_CITY: ReadonlySet<CountryCode> = new Set(['AO', 'CO', 'ES', 'GT']);
+const MUNICIPALITY_IS_CITY: ReadonlySet<CountryCode> = new Set([
+  'AO',
+  'CO',
+  'ES',
+  'GT',
+  'HN',
+  'SV',
+]);
+/** Where "Municipio y departamento" asks for both, so neither is filled. */
+const MUNICIPALITY_AND_MORE: ReadonlySet<CountryCode> = new Set(['GT', 'HN', 'SV']);
 
 /**
  * "Município" is the city for a job in Angola, whose municipalities Your details asks as the city,
  * and "Municipio" for one in Spain;
  * elsewhere (Portugal's concelho, Mozambique) it is asked. Whatever language the label is read in:
  * no word list holds "Município", so on a Portuguese form for a posting in English it is read in
- * English.
+ * English. El Salvador's old municipios are distritos of 44 new ones since 2024: beside a "Distrito"
+ * the municipio is a new one, which Your details don't keep, so it is asked.
  */
 function municipalityKey(
   key: FieldKey | null,
   label: string,
   jobCountry: CountryCode | null,
+  page: PageParts | undefined,
 ): FieldKey | null {
   if (key !== null || !asksMunicipality(label)) return key;
   // "Municipio y departamento" asks for both.
-  if (jobCountry === 'GT' && holds(normalizeLabel(label), 'departamento')) return key;
+  if (
+    jobCountry !== null &&
+    MUNICIPALITY_AND_MORE.has(jobCountry) &&
+    holds(normalizeLabel(label), 'departamento')
+  )
+    return key;
+  if (jobCountry === 'SV' && (page?.distrito || namesDistrito(label))) return key;
   return jobCountry !== null && MUNICIPALITY_IS_CITY.has(jobCountry) ? 'city' : key;
 }
 
 /** Where "Departamento" is the region, not an apartment or a part of a company. */
-const DEPARTMENT_IS_REGION: ReadonlySet<CountryCode> = new Set(['BO', 'CO', 'GT', 'PE', 'UY']);
+const DEPARTMENT_IS_REGION: ReadonlySet<CountryCode> = new Set([
+  'BO',
+  'CO',
+  'GT',
+  'HN',
+  'PE',
+  'SV',
+  'UY',
+]);
 /** Where a provincia comes under the departamento and is asked. */
 const PROVINCIA_IS_ASKED: ReadonlySet<CountryCode> = new Set(['BO', 'PE']);
 /** Labels that ask, as a whole, for the department a person lives in. */
@@ -883,9 +920,10 @@ const DEPARTMENT_LABELS: ReadonlySet<string> = new Set(
 );
 
 /**
- * "Departamento" is the region for a job in Bolivia, Colombia, Guatemala, Peru or Uruguay, only as
- * the whole label ("Departamento al que postula" is the company's). In Peru and Bolivia "Provincia", under
- * the departamento, is asked: Your details doesn't keep it, and it isn't the region.
+ * "Departamento" is the region for a job in Bolivia, Colombia, El Salvador, Guatemala, Honduras,
+ * Peru or Uruguay, only as the whole label ("Departamento al que postula" is the company's). In Peru
+ * and Bolivia "Provincia", under the departamento, is asked: Your details doesn't keep it, and it
+ * isn't the region.
  */
 function departmentKey(
   key: FieldKey | null,
@@ -961,6 +999,8 @@ function readsSpanish(language: FormLanguage, jobCountry: CountryCode | null): b
   // Mexico's municipio is not the city (Cancún is in Benito Juárez), nor always Bolivia's or the
   // Dominican Republic's (Santo Domingo Este): never placed by a model.
   if (jobCountry === 'MX' || jobCountry === 'BO' || jobCountry === 'DO') return false;
+  // Code fills "Municipio" in El Salvador and Honduras; what is left asks for more than the town.
+  if (jobCountry === 'SV' || jobCountry === 'HN') return false;
   const forms: readonly FormLanguage[] =
     jobCountry !== null && Object.hasOwn(COUNTRY_PACKS, jobCountry)
       ? COUNTRY_PACKS[jobCountry]!.formLanguages
@@ -1051,6 +1091,7 @@ export function resolveField(field: FormField, profile: Profile, placed?: Placem
         ),
         field.label,
         profile.jobCountry,
+        profile.page,
       ),
       field.label,
       profile.jobCountry,

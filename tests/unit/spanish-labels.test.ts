@@ -179,6 +179,22 @@ describe('Costa Rican and Guatemalan address labels', () => {
   });
 });
 
+describe('Salvadoran and Honduran address labels', () => {
+  it('read "Distrito" as the town only in El Salvador, and as the area where it was', () => {
+    expect(read('Distrito', { jobCountry: 'SV' })).toBe('Puebla');
+    expect(read('Distrito', { jobCountry: 'HN' })).toBe('ask');
+    for (const jobCountry of ['MX', 'PE', 'CR', 'GT', null])
+      expect(read('Distrito', { jobCountry }), String(jobCountry)).toBe('Centro');
+  });
+  it('ask a "Municipio" beside a "Distrito" only in El Salvador', () => {
+    const page = { streetNumber: false, unit: false, distrito: true };
+    expect(read('Municipio', { jobCountry: 'SV' })).toBe('Puebla');
+    expect(read('Municipio', { jobCountry: 'SV', page })).toBe('ask');
+    for (const jobCountry of ['HN', 'GT', 'CO'])
+      expect(read('Municipio', { jobCountry, page }), jobCountry).toBe('Puebla');
+  });
+});
+
 describe('Spanish pay, notice and work permission', () => {
   it('fills the pay wanted and asks the current one', () => {
     for (const label of [

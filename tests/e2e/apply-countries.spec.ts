@@ -652,6 +652,33 @@ const peruvianProfile = lusophoneProfile(
   'PEN',
   84000,
 );
+const guatemalanProfile = lusophoneProfile(
+  { firstName: 'Ixchel', lastName: 'Morales Tzul' },
+  '+502 5123 4567',
+  {
+    street: '5a. avenida 10-20, zona 10',
+    city: 'Mixco',
+    region: 'Guatemala',
+    postalCode: '01057',
+    country: 'GT',
+  },
+  'GTQ',
+  180000,
+);
+const costaRicanProfile = lusophoneProfile(
+  { firstName: 'Mariana', lastName: 'Vargas Solís' },
+  '+506 8765 4321',
+  {
+    street: 'De la iglesia, 200 m norte, casa 15',
+    area: 'San Rafael',
+    city: 'Escazú',
+    region: 'San José',
+    postalCode: '10203',
+    country: 'CR',
+  },
+  'CRC',
+  14400000,
+);
 const austrianJob = jobIn('Acme Austria', 'Wien');
 const swissJob = jobIn('Acme Switzerland', 'Genève');
 const liechtensteinJob = jobIn('Acme Liechtenstein', 'Vaduz');
@@ -952,6 +979,16 @@ const argentina = {
 const chile = { profile: chileanProfile, job: jobIn('Acme Chile', 'Santiago, Chile'), code: 'cl' };
 const colombia = { profile: colombianProfile, job: jobIn('Acme Colombia', 'Bogotá'), code: 'co' };
 const peru = { profile: peruvianProfile, job: jobIn('Acme Perú', 'Lima'), code: 'pe' };
+const guatemala = {
+  profile: guatemalanProfile,
+  job: jobIn('Acme Guatemala', 'Ciudad de Guatemala'),
+  code: 'gt',
+};
+const costaRica = {
+  profile: costaRicanProfile,
+  job: jobIn('Acme Costa Rica', 'Heredia'),
+  code: 'cr',
+};
 const spain = {
   profile: lusophoneProfile(
     { firstName: 'Lucía', lastName: 'Ortega Vidal' },
@@ -3159,5 +3196,87 @@ test.describe('Peru', () => {
       rtlProbe: 'DNI',
     });
     expect(site.state.forms.pe.celular?.replace(/\D/g, '')).toContain('987654321');
+  });
+});
+
+test.describe('Guatemala', () => {
+  test('fills the municipio and departamento, asks the zona, and leaves the DPI, NIT, IGSS and pueblo', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: guatemala,
+      shows: ['Ixchel', 'Morales Tzul', '5a. avenida 10-20, zona 10', 'Mixco', 'Guatemala'],
+      yourself: [
+        'DPI',
+        'NIT',
+        'Afiliación IGSS',
+        'Fecha de nacimiento',
+        'Estado civil',
+        'Pueblo de pertenencia',
+        'Antecedentes penales y policíacos',
+      ],
+      form: {
+        nombres: 'Ixchel',
+        apellidos: 'Morales Tzul',
+        email: 'ixchel.morales@example.com',
+        direccion: '5a. avenida 10-20, zona 10',
+        zona: '',
+        municipio: 'Mixco',
+        departamento: 'Guatemala',
+        salario: '180000',
+        dpi: '',
+        nit: '',
+        igss: '',
+        dob: '',
+        estadoCivil: '',
+        pueblo: '',
+        antecedentes: '',
+      },
+      note: GERMAN_NOTE('Guatemala'),
+      rtlProbe: 'DPI',
+    });
+    expect(site.state.forms.gt.celular?.replace(/\D/g, '')).toContain('51234567');
+  });
+});
+
+test.describe('Costa Rica', () => {
+  test('fills the provincia, cantón, distrito and otras señas, and leaves the cédula, DIMEX and hoja de delincuencia', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: costaRica,
+      shows: ['Mariana', 'Vargas Solís', 'De la iglesia, 200 m norte, casa 15', 'San Rafael'],
+      yourself: [
+        'Cédula de identidad',
+        'DIMEX',
+        'Fecha de nacimiento',
+        'Nacionalidad',
+        'Número de asegurado',
+        'Hoja de delincuencia',
+      ],
+      form: {
+        nombre: 'Mariana',
+        apellidos: 'Vargas Solís',
+        email: 'mariana.vargas@example.com',
+        provincia: 'San José',
+        canton: 'Escazú',
+        distrito: 'San Rafael',
+        senas: 'De la iglesia, 200 m norte, casa 15',
+        salario: '14400000',
+        cedula: '',
+        dimex: '',
+        dob: '',
+        nacionalidad: '',
+        asegurado: '',
+        delincuencia: '',
+      },
+      note: null,
+      rtlProbe: 'DIMEX',
+    });
+    expect(site.state.forms.cr.telefono?.replace(/\D/g, '')).toContain('87654321');
   });
 });

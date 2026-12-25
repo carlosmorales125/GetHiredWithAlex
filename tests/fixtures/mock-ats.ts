@@ -795,6 +795,55 @@ const PERUVIAN_FIELDS = [
 ];
 
 /**
+ * A Guatemalan employer's form, after the Constitutional Court's: the DPI, NIT and IGSS, the pueblo and
+ * the police record, which Alex leaves to the person, and the zona, which is asked.
+ */
+const GUATEMALAN_FIELDS = [
+  text('nombres', 'Nombres', 'text', true),
+  text('apellidos', 'Apellidos', 'text', true),
+  text('dpi', 'DPI'),
+  text('nit', 'NIT'),
+  text('igss', 'Afiliación IGSS'),
+  text('email', 'Correo electrónico', 'email', true),
+  text('celular', 'Celular', 'tel'),
+  fieldset('Domicilio', [
+    text('direccion', 'Dirección'),
+    text('zona', 'Zona'),
+    text('municipio', 'Municipio'),
+    select('departamento', 'Departamento', ['Escuintla', 'Guatemala', 'Quetzaltenango']),
+  ]),
+  text('dob', 'Fecha de nacimiento', 'date'),
+  select('estadoCivil', 'Estado civil', ['Soltero(a)', 'Casado(a)', 'Unido(a)']),
+  select('pueblo', 'Pueblo de pertenencia', ['Garífuna', 'Ladino', 'Maya', 'Xinka']),
+  select('antecedentes', 'Antecedentes penales y policíacos', ['Sí', 'No']),
+  text('salario', 'Pretensión salarial'),
+];
+
+/**
+ * A Costa Rican employer's form: the cédula, the provincia, cantón, distrito and otras señas, and the
+ * hoja de delincuencia, which Alex leaves to the person.
+ */
+const COSTA_RICAN_FIELDS = [
+  text('nombre', 'Nombre', 'text', true),
+  text('apellidos', 'Apellidos', 'text', true),
+  text('cedula', 'Cédula de identidad'),
+  text('dimex', 'DIMEX'),
+  text('email', 'Correo electrónico', 'email', true),
+  text('telefono', 'Teléfono', 'tel'),
+  fieldset('Residencia', [
+    select('provincia', 'Provincia', ['Alajuela', 'Heredia', 'San José']),
+    text('canton', 'Cantón'),
+    text('distrito', 'Distrito'),
+    text('senas', 'Otras señas'),
+  ]),
+  text('dob', 'Fecha de nacimiento', 'date'),
+  select('nacionalidad', 'Nacionalidad', ['Costarricense', 'Otra']),
+  text('asegurado', 'Número de asegurado'),
+  select('delincuencia', 'Hoja de delincuencia', ['Sí', 'No']),
+  text('salario', 'Pretensión salarial'),
+];
+
+/**
  * A Spanish employer's form: the street, number, and floor and door apart, the DNI or NIE and Social
  * Security number and the questions Alex leaves to the person.
  */
@@ -1049,6 +1098,20 @@ const COUNTRY_FORMS = {
     fields: PERUVIAN_FIELDS,
     submit: 'Postular',
   },
+  gt: {
+    lang: 'es',
+    title: 'Solicitud de empleo – Acme Guatemala',
+    heading: 'Ingeniero sénior',
+    fields: GUATEMALAN_FIELDS,
+    submit: 'Enviar solicitud',
+  },
+  cr: {
+    lang: 'es',
+    title: 'Oferta de servicios – Acme Costa Rica',
+    heading: 'Ingeniero sénior',
+    fields: COSTA_RICAN_FIELDS,
+    submit: 'Enviar oferta de servicios',
+  },
   es: {
     lang: 'es',
     title: 'Candidatura – Acme España',
@@ -1178,6 +1241,8 @@ export async function startMockAts(
       cl: {},
       co: {},
       pe: {},
+      gt: {},
+      cr: {},
       es: {},
       mx: {},
       ru: {},
@@ -1404,9 +1469,8 @@ export async function startMockAts(
       }
       // The other German-speaking countries, the Portuguese- and Spanish-speaking ones: the same posting in
       // each country's city.
-      const dach = /^\/(at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|es|mx)\/jobs\/1$/.exec(
-        path,
-      );
+      const dach =
+        /^\/(at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|es|mx)\/jobs\/1$/.exec(path);
       if (dach) {
         const [country, city] = (
           {
@@ -1427,6 +1491,8 @@ export async function startMockAts(
             cl: ['Chile', 'Santiago, Chile'],
             co: ['Colombia', 'Bogotá'],
             pe: ['Perú', 'Lima'],
+            gt: ['Guatemala', 'Ciudad de Guatemala'],
+            cr: ['Costa Rica', 'Heredia'],
             es: ['España', 'Madrid'],
             mx: ['México', 'Ciudad de México'],
           } as const
@@ -1449,6 +1515,8 @@ export async function startMockAts(
             | 'cl'
             | 'co'
             | 'pe'
+            | 'gt'
+            | 'cr'
             | 'es'
             | 'mx'
         ];
@@ -1497,7 +1565,7 @@ export async function startMockAts(
         );
       }
       const form =
-        /^\/(in|jp|br|eg|id|vn|pk|bd|cn|sg|de|at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|es|mx|ru|by|kz|kg)\/(apply|state)$/.exec(
+        /^\/(in|jp|br|eg|id|vn|pk|bd|cn|sg|de|at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|es|mx|ru|by|kz|kg)\/(apply|state)$/.exec(
           path,
         );
       if (form) {

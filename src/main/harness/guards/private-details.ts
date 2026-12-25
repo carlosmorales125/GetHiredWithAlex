@@ -2981,7 +2981,10 @@ const ID_NAMES: readonly IdNaming[] = (() => {
     {
       name: `documento (?:nacional )?de (?:identidad|identificaci[óo]n)|${number} (?:de )?(?:documento|identificaci[óo]n(?: tributaria)?|identi(?:dad|ficaci[óo]n) de extranjero)|pasaporte|carn[ée]t? de (?:identidad|extranjer[íi]a)|tarjeta de identidad|permiso (?:(?:por|de) protecci[óo]n temporal|(?:especial|temporal) de permanencia)|c\\.?u\\.?s\\.?p\\.?p\\.?|c[óo]digo de afiliado|clave de elector`,
       flags: 'giu',
-      digits: /^(?:\d{7,9}|1\d{9}|\d{12})$/,
+      // Nine digits from 6 or 9 below it are a Spanish, Chilean or Peruvian mobile.
+      digits: /^(?:\d{7,8}|00\d{7}|[1-5]\d{8}|1\d{9}|\d{12})$/,
+      beside: SEVEN_OR_MORE,
+      value: /^(?:\d{7,9}|1\d{9}|\d{12})$/,
       letters: ANY_CODE,
     },
     // With its class ("B1", "A-I"). Its number is a DNI or a cédula.
@@ -3531,6 +3534,8 @@ function idNumbers(line: string): IdNumber[] {
 
 /** A number that goes on, or a phone's word or country code, right before one written as an ID is. */
 const NOT_OWN_WRITING = new RegExp(`(?:\\d[ .-]|\\+\\d{1,3}[ .-]?|${PHONE_WORD}[\\s:.#]*)$`, 'iu');
+/** A phone's word, or an area code in brackets, right before a number. */
+const CALLED = new RegExp(`(?:${PHONE_WORD}[\\s:.#+(]*|\\(\\d{2,4}\\)[ .-]?)$`, 'iu');
 /** "1-404-555-0142", as long as a DIMEX. */
 const US_PHONE = /^1([ .-])\d{3}\1\d{3}\1\d{4}$/;
 /** Whether a number has its line or cell to itself, but for a complement or two letters ("LP"). */
@@ -3563,6 +3568,8 @@ function idReader(line: string): (id: IdName, place: NamePlace) => boolean {
     numbers.some(({ digits, code, whole, lone, from, start, end }) => {
       const isIn = (reach: number[]) => reach[start]! >= end;
       if (isIn(dates)) return false;
+      // "Tel. 71234567" below a name is no value of it.
+      if (place !== 'line' && CALLED.test(line.slice(Math.max(0, start - 30), start))) return false;
       const own =
         !code &&
         id.written?.test(line.slice(start, end)) === true &&
@@ -3637,29 +3644,42 @@ function idLines(text: string): boolean[] {
           cells.length > 1 &&
           cells.length <= name.width &&
           isOwnValue(id, cells[name.column] ?? '')) ||
-        (name.left > 0 ? holds(id, 'lines above') : holds(id, 'labels above'));
+        (name.left > 0
+          ? // A phone beside an email address is a contact line, but in a table.
+            (name.table || !line.includes('@')) && holds(id, 'lines above')
+          : holds(id, 'labels above'));
       named ||= taken;
       name.left = !taken ? name.left - 1 : name.table ? ID_LINES : 0;
-      // After its number, a name waits on only for another number alone on its line.
-      name.labels = Math.max(name.labels - 1, taken && !name.table ? ID_LINES : 0);
+      // A number alone on its line is the name's: the next one is a phone. After any other, a name
+      // waits on for a number alone on its line.
+      const found = taken && !name.table;
+      name.labels = !found
+        ? name.labels - 1
+        : /\p{L}{3}/u.test(line)
+          ? Math.max(name.labels - 1, ID_LINES)
+          : 0;
       if (Math.max(name.left, name.labels) <= 0) waiting.delete(id);
     }
     above = [];
-    for (const id of idNamesIn(line)) {
-      const taken = holds(id, 'line');
-      named ||= taken;
+    const names = idNamesIn(line).map((id) => ({ id, taken: holds(id, 'line') }));
+    const found = names.some(({ taken }) => taken);
+    named ||= found;
+    for (const { id, taken } of names) {
       const alone = isOnlyName(id, line);
       if (alone) above.push(id);
       const table = cells.length > 1 || (waiting.get(id)?.table ?? false);
       const waits = alone || !(id.word || id.heading) || cells.some((cell) => isOnlyName(id, cell));
       // "Cédula | 1-1234-0567 | Heredia" heads no column.
       const column = /\d/.test(line) ? -1 : cells.findIndex((cell) => isOnlyName(id, cell));
-      if (waits)
+      // "DNI: 45678912" has its number, whichever row of `ID_NAMES` read it: a phone comes next.
+      const has = !table && (taken || (found && /\d/.test(line.slice(line.search(id.named)))));
+      if (has) waiting.delete(id);
+      else if (waits)
         waiting.set(id, {
           column,
           width: cells.length,
-          left: taken && !table ? 0 : ID_LINES,
-          labels: alone ? LABEL_LINES : taken && !table ? ID_LINES : 0,
+          left: ID_LINES,
+          labels: alone ? LABEL_LINES : 0,
           table,
         });
     }

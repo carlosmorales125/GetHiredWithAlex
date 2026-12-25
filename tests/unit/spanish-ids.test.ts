@@ -481,7 +481,7 @@ describe('IDs beside other text (security review of the merge)', () => {
       expect(removeForbidden(line), line).toBe('');
       expect(never(line), line).toBe(true);
     }
-    expect(removeForbidden('DNI\n30123456\n30123457\nMesero')).toBe('DNI\nMesero');
+    expect(removeForbidden('DNI\nMi número: 30123456\n30123457\nMesero')).toBe('DNI\nMesero');
   });
   it('and ordinary lines stay', () => {
     for (const line of [
@@ -583,3 +583,43 @@ it('reads rows of repeated signs and words quickly, wherever an ID name is', () 
       }
   expect(slow).toEqual([]);
 }, 60_000);
+
+describe('A phone below an ID that has its number (resume headers)', () => {
+  const phones = [
+    ...['71234567', '7123-4567', '22223344', '3001234567', '912345678', '987654321', '612345678'],
+    ...['099123456', '0991234567', '8095550142', '(829) 555-0142', '+591 71234567'],
+  ];
+  it('stays, on its own line, after its word or beside an email address', () => {
+    for (const id of [
+      ...[
+        'DNI: 45678912',
+        'DNI\n45678912',
+        'C.I.: 4567890 LP',
+        'C.I.\n4567890',
+        'Cédula: 1012345678',
+      ],
+      ...[
+        'Cédula 1-1234-5678',
+        'Cédula de identidad: 4567890',
+        'C.C. 1012345678',
+        'CI: 1.234.567-8',
+      ],
+      ...[
+        'Documento de identidad: 45678912',
+        'Documento de identidad\n45678912',
+        'DPI: 1234 56789 0101',
+      ],
+    ])
+      for (const phone of phones)
+        for (const contact of [phone, `Tel. ${phone}`, `${phone} | ana@example.com`]) {
+          const kept = removeForbidden(`Ana Ruiz\n${id}\n${contact}\nVendedora`).split('\n');
+          expect(kept, `${id} / ${contact}`).toContain(contact);
+          expect(kept.join(' '), id).not.toMatch(/45678912|4567890|1012345678|1-1234-5678|1\.234/);
+        }
+  });
+  it('stays after its word below a bare name too', () => {
+    for (const name of ['DNI', 'C.I.', 'CI', 'Cédula', 'Documento de identidad', 'DPI'])
+      for (const phone of phones)
+        expect(removeForbidden(`${name}\nTel. ${phone}`), name).toContain(phone);
+  });
+});

@@ -1164,142 +1164,107 @@ const OWNS_NUMBER = new RegExp(PHONE_WORD, 'iu');
 /** How many lines below its name a number is looked for, and below a label alone on its line. */
 const ID_LINES = 3;
 const LABEL_LINES = 15;
+/** A label whose number is still to come: the names of an ID ("Cédula de identidad"), or a phone's. */
+type Label = {
+  ids: IdName[];
+  phone?: true;
+  /** The label is right above, alone on its line or at the line's end. */
+  above: boolean;
+  /** For how many more lines any number is looked for, and one alone on its line. */
+  near: number;
+  far: number;
+  /** In a table's heading row: the cell that is only this name (or -1), and which cells are phones'. */
+  table?: { column: number; phones: boolean[] };
+};
 /**
  * Which lines of a text hold an ID number or account of those countries, for answers and imported
- * resumes alike: one by its check digit or shape, or a name and a number that fits it
- * (`idReader`) on one line, whatever is between them, or the number in the next few lines. A name in a
- * table's row heads a column, so it goes on: each row with a number renews it. A label alone on its line
- * waits longer, since a PDF's text may hold all labels first and then all values. An ordinary line
- * lost now and then is accepted.
+ * resumes alike: one by its check digit or shape, or a name and a number that fits it (`idReader`)
+ * on one line, whatever is between them, or a number below. Labels wait in a queue, phones' too, and a
+ * number answers one of them: "DNI", "Pasaporte", then two numbers. When an earlier label may be the
+ * one it answers, the line is still an ID's, but the labels wait on. A name in a table's row heads a
+ * column, so every row renews it. A label alone on its line waits longer, since a PDF's text may hold
+ * all labels first and then all values. An ordinary line lost now and then is accepted.
  */
 export function idLines(text: string): boolean[] {
-  // `column`: the cell of a table's heading row that is only the name, of `width` cells.
-  type Waiting = {
-    left: number;
-    labels: number;
-    table: boolean;
-    column: number;
-    width: number;
-    /** Which cells of that row name a phone. */
-    phones: boolean[];
-    /** Which label of the text the name is: "Pasaporte" below "DNI" is the next one. */
-    label: number;
-  };
-  const waiting = new Map<IdName, Waiting>();
-  let above: IdName[] = [];
-  let labels = 0;
-  /** A label such as "Celular", alone on its line, whose number is still to come. */
-  let phoneLabel = Infinity;
+  let queue: Label[] = [];
   return text.split('\n').map((written) => {
     const cells = written.trim().split(SEPARATOR).map(plainValue);
     const line = cells.join(' | ');
     if (!/[\p{L}\p{N}]/u.test(line)) return false;
     const holds = /\d/.test(line) ? idReader(line) : () => false;
-    const readers = new Map<number, ReturnType<typeof idReader>>();
-    /**
-     * A name that heads a column is read in its own cell. When that holds no number the row may be
-     * shifted, so then in the others, but for those a phone's word heads.
-     */
-    const inColumn = ({ column, width, phones }: Waiting) => {
-      if (column < 0 || cells.length === 1 || cells.length !== width) return holds;
-      if (!readers.has(column)) {
-        const own = cells[column]!;
-        const rest = cells.map((cell, at) => (phones[at] ? '' : cell)).join(' | ');
-        readers.set(
-          column,
-          idReader(digitsOf(own).length >= 5 && !ONLY_DATES.test(own) ? own : rest),
-        );
-      }
-      return readers.get(column)!;
-    };
-    let named = false;
-    const takers = new Set<IdName>();
-    let first = Infinity;
-    for (const [id, name] of waiting) {
-      const taken =
-        (above.includes(id) && (inColumn(name)(id, 'above') || isOwnValue(id, line))) ||
-        (name.left > 0 &&
-          cells.length > 1 &&
-          cells.length <= name.width &&
-          isOwnValue(id, cells[name.column] ?? '')) ||
-        (name.left > 0
-          ? // A phone beside an email address is a contact line, but in a table.
-            (name.table || !line.includes('@')) && inColumn(name)(id, 'lines above')
-          : holds(id, 'labels above'));
-      if (!taken) continue;
-      named = true;
-      takers.add(id);
-      if (!name.table) first = Math.min(first, name.label);
+    const hasNumber = FIVE_DIGITS.test(line.replace(EVERY_DATE, ' '));
+
+    const answered = queue.filter((label) => answers(label, line, cells, holds));
+    const inQueue = queue.filter(({ table }) => !table);
+    // The number is the first label's only when no earlier one is open.
+    const done = answered.includes(inQueue[0]!) ? inQueue[0] : undefined;
+    const phone = hasNumber && !done ? inQueue.find((label) => label.phone) : undefined;
+    // After a number with words beside it ("4567890 expedido en La Paz") another may follow.
+    const goesOn = /\p{L}{3}/u.test(line);
+    for (const label of queue) {
+      label.above = false;
+      label.near = label.table && answered.includes(label) ? ID_LINES : label.near - 1;
+      label.far--;
+      if (label === done) [label.near, label.far] = [0, goesOn ? Math.max(label.far, ID_LINES) : 0];
     }
-    // One number is one label's: "DNI", "Pasaporte" and then two numbers. When only a later label
-    // knows its shape, any of them may be next, so all wait on.
-    let earliest = Math.min(first, phoneLabel);
-    for (const { table, labels: wait, label } of waiting.values())
-      if (!table && wait > 0) earliest = Math.min(earliest, label);
-    for (const [id, name] of waiting) {
-      const taken = takers.has(id) && (name.table || (name.label === first && first === earliest));
-      name.left = !taken ? name.left - 1 : name.table ? ID_LINES : 0;
-      // A number alone on its line is the name's: the next one is a phone. After any other, a name
-      // waits on for a number alone on its line.
-      const found = taken && !name.table;
-      name.labels = !found
-        ? name.labels - 1
-        : /\p{L}{3}/u.test(line)
-          ? Math.max(name.labels - 1, ID_LINES)
-          : 0;
-      if (Math.max(name.left, name.labels) <= 0) waiting.delete(id);
-    }
-    if (/\d/.test(line)) {
-      if (FIVE_DIGITS.test(line)) phoneLabel = Infinity;
-    } else if (line.length < 40 && OWNS_NUMBER.test(line))
-      phoneLabel = Math.min(phoneLabel, ++labels);
-    above = [];
-    const names = idNamesIn(line).map((id) => {
-      const last = [...line.matchAll(id.named)].at(-1)!;
-      return { id, taken: holds(id, 'line'), at: last.index, to: last.index + last[0].length };
-    });
-    names.sort((a, b) => a.at - b.at);
+    queue = queue.filter((label) => label !== phone && Math.max(label.near, label.far) > 0);
+
+    const names = idNamesIn(line)
+      .map((id) => {
+        const last = [...line.matchAll(id.named)].at(-1)!;
+        return { id, taken: holds(id, 'line'), at: last.index, to: last.index + last[0].length };
+      })
+      .sort((a, b) => a.at - b.at);
     const found = names.some(({ taken }) => taken);
-    named ||= found;
+    const phones = cells.map((cell) => OWNS_NUMBER.test(cell));
+    if (!/\d/.test(line) && line.length < 40 && names.length === 0 && phones.includes(true))
+      queue.push({ ids: [], phone: true, above: false, near: 0, far: LABEL_LINES });
     let reach = -1;
+    let label: Label | undefined;
     for (const { id, taken, at, to } of names) {
       // "Cédula de identidad" and "Documento: DNI" are one label, "DNI / Pasaporte" two.
-      if (
-        reach < 0 ||
-        (at >= reach && !/^[\s:.(]*(?:del?\s)?[\s:.(]*$/iu.test(line.slice(reach, at)))
-      )
-        labels++;
+      const same =
+        reach >= 0 && (at < reach || /^[\s:.(]*(?:del?\s)?[\s:.(]*$/iu.test(line.slice(reach, at)));
       reach = Math.max(reach, to);
-      const alone = isOnlyName(id, line);
-      // "Pasaporte RD1234567 - RNC:"
-      const asks = found && /:\s*$/.test(written) && /^[\s:]*$/.test(line.slice(to));
-      if (alone || asks) above.push(id);
-      const table = cells.length > 1 || (waiting.get(id)?.table ?? false);
-      const waits = alone || asks || !id.common || cells.some((cell) => isOnlyName(id, cell));
-      // "Cédula | 1-1234-0567 | Heredia" heads no column.
-      const column = /\d/.test(line) ? -1 : cells.findIndex((cell) => isOnlyName(id, cell));
-      // "DNI: 45678912" has its number, whichever row of `ID_NAMES` read it: a phone comes next.
-      // One before it is its own only when no other name or phone's word is there.
+      if (!same) label = undefined;
+      const wasTable = queue.some(({ ids, table }) => table && ids.includes(id));
+      const table = cells.length > 1 || wasTable;
+      // "DNI: 45678912" has its number, whichever row of `ID_NAMES` read it: a phone comes next. One
+      // before it is its own only when no other name or phone's word is there.
       const before = line.slice(0, at);
       const has =
         !table &&
         found &&
         (FIVE_DIGITS.test(line.slice(to).replace(EVERY_DATE, ' ')) ||
           (taken && !OWNS_NUMBER.test(before) && idNamesIn(before).length === 0));
-      if (has) waiting.delete(id);
-      else if (waits)
-        waiting.set(id, {
-          column,
-          width: cells.length,
-          phones: cells.map((cell) => OWNS_NUMBER.test(cell)),
-          left: ID_LINES,
-          labels: alone ? LABEL_LINES : 0,
-          table,
-          label: labels,
-        });
+      const alone = isOnlyName(id, line);
+      // "Pasaporte RD1234567 - RNC:"
+      const asks = found && /:\s*$/.test(written) && /^[\s:]*$/.test(line.slice(to));
+      const waits = alone || asks || !id.common || cells.some((cell) => isOnlyName(id, cell));
+      if (!has && !waits) continue;
+      for (const other of queue)
+        if (other !== label) other.ids = other.ids.filter((one) => one !== id);
+      queue = queue.filter((other) => other.phone || other.ids.length > 0);
+      if (has) continue;
+      // "Cédula | 1-1234-0567 | Heredia" heads no column.
+      const column = /\d/.test(line) ? -1 : cells.findIndex((cell) => isOnlyName(id, cell));
+      if (!label || label.table?.column !== (table ? column : undefined)) {
+        label = {
+          ids: [],
+          above: false,
+          near: ID_LINES,
+          far: 0,
+          ...(table && { table: { column, phones } }),
+        };
+        queue.push(label);
+      }
+      label.ids.push(id);
+      label.above ||= alone || asks;
+      if (alone) label.far = LABEL_LINES;
     }
     return (
-      named ||
+      answered.length > 0 ||
+      found ||
       cells.some(holdsNit) ||
       cells.some(holdsEcuadorId) ||
       cells.some(holdsUruguayCi) ||
@@ -1312,4 +1277,35 @@ export function idLines(text: string): boolean[] {
       holdsSpanishAccount(line)
     );
   });
+}
+
+/** Whether a line below a label holds its number. */
+function answers(
+  { ids, above, near, table }: Label,
+  line: string,
+  cells: string[],
+  holds: ReturnType<typeof idReader>,
+): boolean {
+  if (!/\d/.test(line)) return false;
+  let read = holds;
+  let value = line;
+  if (table && table.column >= 0 && cells.length === table.phones.length && cells.length > 1) {
+    // A name that heads a column is read in its own cell. When that holds no number the row may be
+    // shifted, so then in the others, but for those a phone's word heads.
+    value = cells[table.column]!;
+    const own = digitsOf(value).length >= 5 && !ONLY_DATES.test(value);
+    read = idReader(own ? value : cells.map((c, at) => (table.phones[at] ? '' : c)).join(' | '));
+  } else if (table && table.column >= 0 && cells.length > 1) value = cells[table.column] ?? '';
+  return ids.some(
+    (id) =>
+      (above && (read(id, 'above') || isOwnValue(id, line))) ||
+      (near > 0
+        ? // A phone beside an email address is a contact line, but in a table.
+          (table &&
+            cells.length > 1 &&
+            cells.length <= table.phones.length &&
+            isOwnValue(id, value)) ||
+          ((table || !line.includes('@')) && read(id, 'lines above'))
+        : holds(id, 'labels above')),
+  );
 }

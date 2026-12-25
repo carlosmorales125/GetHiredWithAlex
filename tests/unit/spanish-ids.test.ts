@@ -768,6 +768,11 @@ describe('the 2.1.0 review', () => {
     ['DNI 45678912, brevete A-I\nQ45678912', 'Q45678912'],
     ['DNI 45678912, licencia de conducir A2\nQ45678912', 'Q45678912'],
     ['Pasaporte vigente 987654321', '987654321'],
+    // A date, or a second phone, between the labels and the ID's number.
+    ['Fecha de nacimiento\nCelular\nDNI\n12/03/1990\n987654321\n45678912', '45678912'],
+    ['Fecha\nCelular\nC.I.\n12/03/2019\n71234567\n4567890', '4567890'],
+    ['Celular\nTeléfono\nC.I.\n71234567\n71234568\n4567890', '4567890'],
+    ['Celular\nTeléfono\nCédula\n88123456\n88123457\n112340567', '112340567'],
     ['Mi pasaporte americano es 678901234', '678901234'],
     ['Documento de identidad de Ana 987654321', '987654321'],
     ['DNI | Fecha de emisión\n12/03/2019 | 45678912', '45678912'],

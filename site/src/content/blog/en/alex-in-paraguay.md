@@ -63,7 +63,7 @@ That is why Your details shows a note when Paraguay is your home country, with a
 
 ## What's next
 
-This release also adds [Venezuela](/blog/alex-in-venezuela), with its own post. Alex already worked for job applications in its neighbours [Argentina](/blog/alex-in-argentina), [Bolivia](/blog/alex-in-bolivia) and [Brazil](/blog/alex-in-brazil), and in other Spanish-speaking countries such as [Uruguay](/blog/alex-in-uruguay), [Chile](/blog/alex-in-chile) and [Spain](/blog/alex-in-spain).
+This release also adds [El Salvador](/blog/alex-in-el-salvador), [Honduras](/blog/alex-in-honduras), [Nicaragua](/blog/alex-in-nicaragua), [Panama](/blog/alex-in-panama) and [Venezuela](/blog/alex-in-venezuela), each with its own post. Alex already worked for job applications in its neighbours [Argentina](/blog/alex-in-argentina), [Bolivia](/blog/alex-in-bolivia) and [Brazil](/blog/alex-in-brazil), and in other Spanish-speaking countries such as [Uruguay](/blog/alex-in-uruguay), [Chile](/blog/alex-in-chile) and [Spain](/blog/alex-in-spain).
 
 ## In short
 

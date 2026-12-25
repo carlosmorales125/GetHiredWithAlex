@@ -56,7 +56,7 @@ That is why Your details shows a note when Venezuela is your home country, with 
 
 ## What's next
 
-This release also adds [Paraguay](/blog/alex-in-paraguay), with its own post. Alex already worked for job applications in [Colombia](/blog/alex-in-colombia) and [Brazil](/blog/alex-in-brazil) next door, and in other Spanish-speaking countries such as [Ecuador](/blog/alex-in-ecuador), [Peru](/blog/alex-in-peru), [the Dominican Republic](/blog/alex-in-dominican-republic) and [Spain](/blog/alex-in-spain).
+This release also adds [El Salvador](/blog/alex-in-el-salvador), [Honduras](/blog/alex-in-honduras), [Nicaragua](/blog/alex-in-nicaragua), [Panama](/blog/alex-in-panama) and [Paraguay](/blog/alex-in-paraguay), each with its own post. Alex already worked for job applications in [Colombia](/blog/alex-in-colombia) and [Brazil](/blog/alex-in-brazil) next door, and in other Spanish-speaking countries such as [Ecuador](/blog/alex-in-ecuador), [Peru](/blog/alex-in-peru), [the Dominican Republic](/blog/alex-in-dominican-republic) and [Spain](/blog/alex-in-spain).
 
 ## In short
 

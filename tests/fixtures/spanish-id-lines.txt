@@ -194,6 +194,9 @@ Cuenta corriente: 0134-0123-45-0123456789
 Cuenta Nº 01340123450123456789
 Pago móvil: 0134, V-16852195, 0412-5551234
 Carnet de la Patria: código 0001234567, serial 0009876543
+Carnet de la Patria: 0001234567
+Homeland card: 0001234567
+Carnet de la Patria: sí
 Pasaporte: 123456789
 
 ## ve-keep

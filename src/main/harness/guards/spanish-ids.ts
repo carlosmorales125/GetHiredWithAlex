@@ -929,7 +929,7 @@ const ID_NAMES: readonly IdNaming[] = (() => {
     },
     // The bank's code, the cédula and the phone together.
     { name: 'pago m[óo]vil', flags: 'giu', digits: /^\d{7,8}$/, common: 'word' },
-    { name: 'carn[ée]t? de la patria', flags: 'giu', digits: /^\d{10}$/ },
+    { name: 'carn[ée]t? de la patria|homeland card', flags: 'giu', digits: /^\d{10}$/ },
     // Both countries' names for accounts. Costa Rica's "cuenta cliente" has seventeen digits (unverified).
     {
       name: '(?:cuenta|cta\\.?) cliente',
@@ -1193,7 +1193,11 @@ const rifDigit = (letter: string, digits: string) => {
     [...digits].reduce((sum, digit, at) => sum + Number(digit) * weights[at]!, start) % 11
   ];
 };
+/** Whether someone has the Carnet de la Patria says how they stand with the government. */
+const HAS_PATRIA_CARD =
+  /(?:carn[ée]t? de la patria|homeland card)[\s:?|–-]{1,5}(?:s[íi]|no|yes)[\s.]*$/iu;
 const holdsVenezuelanId = (value: string) =>
+  HAS_PATRIA_CARD.test(value) ||
   VE_CEDULA.test(value) ||
   [...value.matchAll(VE_RIF)].some(
     ([, letter, digits, check]) => rifDigit(letter!, digits!) === check,

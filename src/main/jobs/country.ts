@@ -1227,6 +1227,45 @@ const CITIES: Record<CountryCode, string[]> = {
     'Los Cabos',
     'Los Mochis',
   ],
+  // Bolivia and the Dominican Republic: places other countries have too ("La Paz", "Santa Cruz",
+  // "Sucre", "Santiago", "San Cristóbal", "La Romana") are AMBIGUOUS_PLACES.
+  BO: [
+    'Santa Cruz de la Sierra',
+    'Cochabamba',
+    'El Alto',
+    'Oruro',
+    'Potosí',
+    'Potosi',
+    'Tarija',
+    'Sacaba',
+    'Quillacollo',
+    'Cobija',
+    'Riberalta',
+    'Yacuiba',
+  ],
+  DO: [
+    'Santo Domingo',
+    'Santo Domingo de Guzmán',
+    'Santo Domingo de Guzman',
+    'Santo Domingo Este',
+    'Santo Domingo Norte',
+    'Santo Domingo Oeste',
+    'Santiago de los Caballeros',
+    'Punta Cana',
+    'Higüey',
+    'Higuey',
+    'San Pedro de Macorís',
+    'San Pedro de Macoris',
+    'San Francisco de Macorís',
+    'San Francisco de Macoris',
+    'San Juan de la Maguana',
+    'Puerto Plata',
+    'Boca Chica',
+    'Bajos de Haina',
+    'Los Alcarrizos',
+    'Sosúa',
+    'Cabarete',
+  ],
 };
 
 /**
@@ -1417,6 +1456,8 @@ const PLACES: Record<CountryCode, string[]> = {
     'Huila',
     'Meta',
   ],
+  // "BO" is Bologna's code too.
+  BO: ['La Paz', 'Santa Cruz', 'Sucre', 'Trinidad', 'Montero', 'Warnes', 'Beni', 'Pando'],
 };
 
 /** Places of Puerto Rico, whose code "PR" is also Brazil's Paraná: a US territory only after one of these. */
@@ -1482,7 +1523,7 @@ const SHARED_NAMES: Record<string, CountryCode[]> = {
   luxemburg: ['LU', 'BE'],
   freiburg: ['DE', 'CH'],
   // Alone it gives no country (AMBIGUOUS_PLACES), except on a Chilean site.
-  santiago: ['CL'],
+  santiago: ['CL', 'DO'],
   // Ambiguous on their own (AMBIGUOUS_PLACES): only the site of one of these countries decides.
   valencia: ['ES', 'VE'],
   córdoba: ['ES', 'AR', 'MX', 'CO'],
@@ -1497,6 +1538,12 @@ const SHARED_NAMES: Record<string, CountryCode[]> = {
   cartagena: ['CO', 'ES'],
   santander: ['ES', 'CO'],
   cuenca: ['EC', 'ES'],
+  'la paz': ['BO', 'MX'],
+  'santa cruz': ['BO'],
+  sucre: ['BO'],
+  'san cristóbal': ['DO'],
+  'san cristobal': ['DO'],
+  'la romana': ['DO'],
 };
 
 /** Belgium's province of Luxembourg, which is not the country: "province de Luxembourg", "Luxemburg (provincie)". */
@@ -1570,6 +1617,21 @@ const AMBIGUOUS_PLACES = new Set(
     'cartagena',
     'santander',
     'cuenca',
+    // Departments of Bolivia and Dominican provinces: also places of Mexico, Honduras, Venezuela,
+    // Uruguay, the Congo, Spain, Peru, Colombia and the US, or family names.
+    'la paz',
+    'beni',
+    'pando',
+    'san cristóbal',
+    'san cristobal',
+    'la romana',
+    'la vega',
+    'independencia',
+    'duarte',
+    'valverde',
+    'barahona',
+    'pedernales',
+    'samaná',
     // Mexican state abbreviations that are ordinary words ("Camp Hill", "Ver mapa").
     'camp',
     'col',
@@ -1848,6 +1910,8 @@ const PORTO_RICO = /^porto rico$/;
  * ("Porto Alegre", "Porto Santo") is found first; any other gives no country.
  */
 const LONGER_NAME: Readonly<Record<string, ReadonlySet<string>>> = {
+  // Ecuador's Santo Domingo de los Tsáchilas, Costa Rica's Santo Domingo de Heredia.
+  'santo domingo': new Set(['de']),
   praia: new Set(['da', 'de', 'do', 'das', 'dos']),
   porto: new Set(
     'de do da rico seguro novo real belo feliz ferreira nacional franco acre cervo torres'.split(
@@ -1958,6 +2022,12 @@ function placeOf(input: JobCountryInput): CountryCode | null {
     named.slice(0, -1).some(({ text }) => isPlaceOf(text, 'BE'))
   )
     return 'BE';
+  // "Imola (BO)": Bologna's code too, so Bolivia only after a Bolivian place or "Remote".
+  if (named.length > 1 && named.at(-1)!.text === 'BO') {
+    const before = named.slice(0, -1).map(({ text }) => text);
+    const nowhere = normalize(before.join(' ')).replace(WORK_MODE, ' ').trim() === '';
+    return nowhere || before.some((text) => isPlaceOf(text, 'BO')) ? 'BO' : null;
+  }
   const last = fromLastPart(input.location, brazilHint, indonesiaHint);
   // "<place>, IN" or ", PR" that is neither a place of that code's country nor a known Indiana
   // town: unknown, never the US.

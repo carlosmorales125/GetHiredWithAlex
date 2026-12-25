@@ -1025,3 +1025,21 @@ describe('jobCountryOf, Colombia and Peru', () => {
     for (const [place, country] of cases) expect(of(place), place).toBe(country);
   });
 });
+
+describe('jobCountryOf, Bolivia and the Dominican Republic', () => {
+  it('reads their cities, and leaves shared names and Bologna\'s "BO" unknown', () => {
+    const cases: [string, string | null][] = [
+      ['Cochabamba', 'BO'],
+      ['Santa Cruz de la Sierra', 'BO'],
+      ['La Paz, BO', 'BO'],
+      ['Bologna, BO', null],
+      ['La Paz', null],
+      ['Santo Domingo', 'DO'],
+      ['Punta Cana', 'DO'],
+      ['Santiago, DO', 'DO'],
+      ['Santiago, Chile', 'CL'],
+      ['San Cristóbal', null],
+    ];
+    for (const [place, country] of cases) expect(of(place), place).toBe(country);
+  });
+});

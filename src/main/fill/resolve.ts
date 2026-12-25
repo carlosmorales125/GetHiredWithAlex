@@ -863,7 +863,9 @@ function municipalityKey(
 }
 
 /** Where "Departamento" is the region, not an apartment or a part of a company. */
-const DEPARTMENT_IS_REGION: ReadonlySet<CountryCode> = new Set(['CO', 'PE']);
+const DEPARTMENT_IS_REGION: ReadonlySet<CountryCode> = new Set(['BO', 'CO', 'PE']);
+/** Where a provincia comes under the departamento and is asked. */
+const PROVINCIA_IS_ASKED: ReadonlySet<CountryCode> = new Set(['BO', 'PE']);
 /** Labels that ask, as a whole, for the department a person lives in. */
 const DEPARTMENT_LABELS: ReadonlySet<string> = new Set(
   [
@@ -878,8 +880,8 @@ const DEPARTMENT_LABELS: ReadonlySet<string> = new Set(
 );
 
 /**
- * "Departamento" is the region for a job in Colombia or Peru, only as the whole label
- * ("Departamento al que postula" is the company's). In Peru "Provincia", between the distrito and
+ * "Departamento" is the region for a job in Bolivia, Colombia or Peru, only as the whole label
+ * ("Departamento al que postula" is the company's). In Peru and Bolivia "Provincia", under
  * the departamento, is asked: Your details doesn't keep it, and it isn't the region.
  */
 function departmentKey(
@@ -890,7 +892,9 @@ function departmentKey(
   if (jobCountry === null || !DEPARTMENT_IS_REGION.has(jobCountry)) return key;
   const text = normalizeLabel(label.replace(/\([^)]*\)/g, ' '));
   if (DEPARTMENT_LABELS.has(text)) return 'region';
-  return jobCountry === 'PE' && key === 'region' && holds(text, 'provincia') ? null : key;
+  return PROVINCIA_IS_ASKED.has(jobCountry) && key === 'region' && holds(text, 'provincia')
+    ? null
+    : key;
 }
 
 /**
@@ -951,8 +955,9 @@ export interface Placement {
  * in Spanish and never Portuguese (Chile, not Equatorial Guinea).
  */
 function readsSpanish(language: FormLanguage, jobCountry: CountryCode | null): boolean {
-  // Mexico's municipio is not the city (Cancún is in Benito Juárez): never placed by a model.
-  if (jobCountry === 'MX') return false;
+  // Mexico's municipio is not the city (Cancún is in Benito Juárez), nor always Bolivia's or the
+  // Dominican Republic's (Santo Domingo Este): never placed by a model.
+  if (jobCountry === 'MX' || jobCountry === 'BO' || jobCountry === 'DO') return false;
   const forms: readonly FormLanguage[] =
     jobCountry !== null && Object.hasOwn(COUNTRY_PACKS, jobCountry)
       ? COUNTRY_PACKS[jobCountry]!.formLanguages

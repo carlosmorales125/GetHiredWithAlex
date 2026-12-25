@@ -63,6 +63,8 @@ const NUMBER_AFTER_SPACE: ReadonlySet<CountryCode> = new Set([
   // UPU: "SAN MARTIN 230", "Moneda 1152".
   'AR',
   'CL',
+  // UPU: "CALLE AZURDUY 158".
+  'BO',
   'ES',
   'MX',
 ]);

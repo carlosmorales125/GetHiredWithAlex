@@ -6,6 +6,7 @@ import { AR_PACK } from './ar';
 import { AT_PACK } from './at';
 import { BD_PACK } from './bd';
 import { BE_PACK } from './be';
+import { BO_PACK } from './bo';
 import { BR_PACK } from './br';
 import { BY_PACK } from './by';
 import { CH_PACK } from './ch';
@@ -14,6 +15,7 @@ import { CN_PACK } from './cn';
 import { CO_PACK } from './co';
 import { CV_PACK } from './cv';
 import { DE_PACK } from './de';
+import { DO_PACK } from './do';
 import { EG_PACK } from './eg';
 import { ES_PACK } from './es';
 import { GQ_PACK } from './gq';
@@ -46,6 +48,7 @@ export const COUNTRY_PACKS: Readonly<Record<CountryCode, CountryPack>> = Object.
   AT: countryPackSchema.parse(AT_PACK),
   BD: countryPackSchema.parse(BD_PACK),
   BE: countryPackSchema.parse(BE_PACK),
+  BO: countryPackSchema.parse(BO_PACK),
   BR: countryPackSchema.parse(BR_PACK),
   BY: countryPackSchema.parse(BY_PACK),
   CH: countryPackSchema.parse(CH_PACK),
@@ -54,6 +57,7 @@ export const COUNTRY_PACKS: Readonly<Record<CountryCode, CountryPack>> = Object.
   CO: countryPackSchema.parse(CO_PACK),
   CV: countryPackSchema.parse(CV_PACK),
   DE: countryPackSchema.parse(DE_PACK),
+  DO: countryPackSchema.parse(DO_PACK),
   EG: countryPackSchema.parse(EG_PACK),
   ES: countryPackSchema.parse(ES_PACK),
   GQ: countryPackSchema.parse(GQ_PACK),

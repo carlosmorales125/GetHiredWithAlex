@@ -458,10 +458,21 @@ describe('ID numbers', () => {
       'Portador de la cédula de identidad número 7-0161-0395, vecina de Limón',
       'Cédula\n1-1234-0567',
       'Cédula\nEscazú\nSoltera\n1-1234-0567',
-      'Nombre | Cédula\nMariana | 1-1234-0567\nPedro | 701610395',
+      'Nombre | Cédula\nMariana | 1-1234-0567\nPedro | 112340567',
       'Cédula 1-1234-0567, DIMEX 155812345678',
       'Cédula 2-0455-0175 y 3-0455-0175',
       'Licencia de conducir B1 1-1234-0567',
+      'Cédula vigente 0112340567',
+      'Cédula vigente 701610395',
+      'Cédula tica: 112 340 567',
+      'Cédula de identidad vigente n.º 701610395',
+      'Cédula 701610395',
+      'Cédula\nHeredia\n01 1234 0567',
+      'Cédula\nHeredia\n112340567',
+      'Cédula\nHeredia\n0112340567',
+      'Cédula\nHeredia\n204550175',
+      'Cédula jurídica\n3-101-123456',
+      'Número de asegurado\n112340567',
     ])
       refused(text);
   });
@@ -505,6 +516,8 @@ describe('ID numbers', () => {
       'CUI\n+55 11 91234 0101',
       'DIMEX en trámite\n1-404-555-0142',
       'Cédula en trámite\n2-2345-6789',
+      'Cédula vigente | 612 345 678',
+      'Cédula en trámite | 612345678 | Madrid',
       'Cédula en trámite, celular 6123-4567',
       'Trámites de cédula, 2019 - 2021',
       'Recaudación de NIT por 1.200.000 quetzales',
@@ -523,6 +536,88 @@ describe('ID numbers', () => {
             for (const line of [`${label}:\n${value}`, `${label}: ${value}`])
               if (removeForbidden(line).includes(value)) left.push(line);
     expect(left).toEqual([]);
+  });
+
+  it('leave the phone in the first lines of a resume, below an ID of any of these countries', () => {
+    const headers: [ids: string[], city: string, phones: string[]][] = [
+      [
+        ['Cédula 1012345672', 'Cédula: 52.345.678', 'C.C. 1.012.345.672', 'Cédula\n1012345672'],
+        'Bogotá, Colombia',
+        // Mobiles, and landlines as they are now and were until 2021.
+        [
+          '3101234567',
+          '310 123 4567',
+          '310-123-4567',
+          '+57 310 123 4567',
+          '(+57) 3101234567',
+        ].concat(['601 234 5678', '6012345678', '(1) 234 5678', '1 234 5678', '+57 1 234 5678']),
+      ],
+      [
+        ['Cédula de identidad 12.345.678-5', 'RUT: 12.345.678-5', 'Cédula: 12345678-5'],
+        'Santiago, Chile',
+        ['912345678', '9 1234 5678', '9-1234-5678', '+56 9 1234 5678', '+56912345678']
+          .concat(['2 2345 6789', '2-2345-6789', '223456789', '(2) 2345 6789', '+56 2 2345 6789'])
+          .concat(['32 234 5678', '412345678']),
+      ],
+      [
+        ['DNI 45678912', 'DNI: 45678912', 'Documento de identidad: DNI 45678912'],
+        'Lima, Perú',
+        [
+          '987654321',
+          '987 654 321',
+          '987-654-321',
+          '+51 987 654 321',
+          '(01) 234-5678',
+          '01 234 5678',
+        ],
+      ],
+      [
+        [
+          'Cédula 1712345675',
+          'Cédula: 171234567-5',
+          'C.C. 1712345675',
+          'Cédula de identidad 1712345675',
+        ],
+        'Quito, Ecuador',
+        ['0991234567', '099 123 4567', '099-123-4567', '+593 99 123 4567', '+593991234567'].concat([
+          '02 234 5678',
+          '(02) 234-5678',
+          '02-234-5678',
+          '022345678',
+          '04 2345678',
+        ]),
+      ],
+      [
+        ['DNI 12345678Z', 'DNI: 12.345.678-Z', 'NIE X1234567L', 'Documento de identidad 12345678Z'],
+        'Madrid, España',
+        [
+          '612345678',
+          '612 345 678',
+          '612 34 56 78',
+          '+34 612 345 678',
+          '+34612345678',
+          '0034 612 345 678',
+        ].concat(['712 345 678', '912 345 678', '91 234 56 78']),
+      ],
+    ];
+    const wrong: string[] = [];
+    for (const [ids, city, phones] of headers)
+      for (const id of ids)
+        for (const phone of phones)
+          for (const below of [phone, `Tel.: ${phone}`, `${phone} | ana@example.com`])
+            for (const lines of [
+              [city, below],
+              [below, city],
+            ]) {
+              const header = ['Ana María Pérez', id, ...lines, 'Analista contable'].join('\n');
+              const left = removeForbidden(header).split('\n');
+              const digits = id.split('\n').at(-1)!;
+              // As in 1.5.0: any six digits or more run together count below "Documento de identidad".
+              if (id.startsWith('Documento') && /^\d+$/.test(below)) continue;
+              if (left.includes(digits) || !left.includes(below) || !left.includes(city))
+                wrong.push(header);
+            }
+    expect(wrong).toEqual([]);
   });
 
   it('cost no ordinary line of a resume', () => {

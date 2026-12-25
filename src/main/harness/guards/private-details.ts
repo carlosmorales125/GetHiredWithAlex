@@ -2890,6 +2890,7 @@ const holdsCui = (value: string) =>
  *   in the lines below only when the name is alone in its line or cell.
  * - `heading`: a word so common that on its own line only a number right beside it counts.
  * - `written`: the ID's own way of writing, which counts near the name though a phone may be grouped so.
+ * - `joined`: in the lines below, `digits` counts only run together, since phones there are in groups.
  */
 type IdNaming = {
   name: string;
@@ -2901,16 +2902,25 @@ type IdNaming = {
   word?: true;
   heading?: true;
   written?: RegExp;
+  joined?: true;
 };
 const SEVEN_OR_MORE = /^\d{7,}$/;
 const SIX_OR_MORE = /^\d{6,}$/;
 const ANY_CODE = /./;
 /**
- * Costa Rica's cédula: province, volume and entry, whose first zeros may be left out ("1-0613-0584",
- * "1-613-584"). Not "2-2345-6789", as Santiago's landlines are written: right beside its name any nine
- * digits count.
+ * Costa Rica's cédula as people write it: province, volume and entry ("1-1234-0567", "01 1234 0567").
+ * Not "2-2345-6789", as Santiago's landlines are written, nor "1-613-584" without its zeros, as
+ * Bogotá's and Quito's were and are ("1 234 5678", "02 234 5678"): those count right beside the name.
  */
-const CR_CEDULA = /^0?(?:[13-8][ -]\d{3,4}|2[ -](?:[01]\d{3}|\d{3}))[ -]\d{3,4}$/;
+const CR_CEDULA = /^0?(?:[13-8][ -]\d{4}|2[ -][01]\d{3})[ -]\d{4}$/;
+/**
+ * And run together, where phones stand too: "Cédula" and a phone below it start most resumes in
+ * Colombia, Chile and Ecuador. So nine digits from 1 to 5 that are no landline of Portugal (2x) or
+ * Chile (22 and 23, 32 to 35, 41 to 45, 51 to 58), or ten from 0 with a volume below 2000. Those
+ * from 6 to 9 are mobiles in Spain, Chile and Peru, and count only right beside the name.
+ */
+const CR_RUN_TOGETHER =
+  /^(?:(?!2[1-9]|3[2-5]|4[1-35]|5[1-35-8])[1-5]\d{8}|0(?:[1-5][01]|80)\d{7})$/;
 const ID_NAMES: readonly IdNaming[] = (() => {
   const number = '(?:n[úu]m(?:ero|\\.)?|n\\.?\\s?[º°o]\\.?|nro\\.?)';
   const caps = (...names: string[]) => names.map(CAPS_NAME).join('|');
@@ -3147,8 +3157,22 @@ const ID_NAMES: readonly IdNaming[] = (() => {
       beside: SIX_OR_MORE,
     },
     // Costa Rica.
-    { name: 'c[ée]dula(?! prof)', flags: 'giu', digits: /^[1-8]\d{8}$/, written: CR_CEDULA },
-    { name: 'c[ée]dula jur[íi]dica', flags: 'giu', digits: /^[2-5]\d{9}$/ },
+    // "Cédula vigente 0112340567", but not "Cédula vigente | 612 345 678", which may be a phone.
+    {
+      name: 'c[ée]dula(?! prof)(?:(?: (?:de identidad|costarricense|tica|f[íi]sica|nacional|personal|vigente|actual)){1,4}(?!\\s*[,;|–—-]))?',
+      flags: 'giu',
+      digits: CR_RUN_TOGETHER,
+      beside: /^\d{6,10}$/,
+      written: CR_CEDULA,
+      joined: true,
+    },
+    // Run together, a company's number looks like a Colombian mobile ("3101234567").
+    {
+      name: 'c[ée]dula jur[íi]dica',
+      flags: 'giu',
+      beside: /^[2-5]\d{9}$/,
+      written: /^[2-5][ -]\d{3}[ -]\d{6}$/,
+    },
     {
       name: 'c[ée]d\\.?(?: (?:f[íi]s|jur|res)\\.?)?',
       flags: 'giu',
@@ -3176,8 +3200,9 @@ const ID_NAMES: readonly IdNaming[] = (() => {
     {
       name: `${number} (?:de )?(?:la )?(?:asegurad[oa]|ccss)|asegurad[oa] ${number}|carn[ée]t? de asegurad[oa]`,
       flags: 'giu',
-      digits: /^(?:[1-8]\d{8}|1\d{10,11})$/,
+      digits: new RegExp(`${CR_RUN_TOGETHER.source}|^1\\d{10,11}$`),
       written: CR_CEDULA,
+      joined: true,
     },
     { name: caps('CCSS'), flags: 'gu', beside: /^(?:[1-8]\d{8}|1\d{11})$/ },
     // Both countries' names for accounts. Costa Rica's "cuenta cliente" has seventeen digits (unverified).
@@ -3412,7 +3437,8 @@ function idReader(line: string): (id: IdName, place: NamePlace) => boolean {
         id.written?.test(line.slice(start, end)) === true &&
         !NOT_OWN_WRITING.test(line.slice(Math.max(0, start - 30), start)) &&
         !/^[ .-]\d/.test(line.slice(end));
-      const fits = code ? id.letters?.test(code) : own || id.digits?.test(digits);
+      const spread = id.joined && place !== 'line' && /\D/.test(line.slice(start, end));
+      const fits = code ? id.letters?.test(code) : own || (!spread && id.digits?.test(digits));
       // Also from one phone into the next. An account's sixteen digits or more are longer than phones.
       const isPhone = !own && (isIn(phones) || (phones[start]! > start && phones[end - 1]! >= end));
       if (place === 'labels above')

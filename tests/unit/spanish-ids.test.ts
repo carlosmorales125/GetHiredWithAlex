@@ -636,6 +636,14 @@ it('reads codes and cédulas in spaces below their names (security review)', () 
 });
 
 describe('the 2.1.0 review', () => {
+  it.each([
+    ['DNI o pasaporte\n45678912\n', 'Tel. 01 873 1326'],
+    ['Cédula / Pasaporte\n1714307103\n', 'Tel. 02 237 9499'],
+    ['C.I. / Pasaporte\n4567890 LP\n', 'Tel. 2 2712345'],
+  ])('keeps the landline below %j', (text, phone) => {
+    expect(removeForbidden(text + phone)).toContain(phone);
+  });
+
   it('takes one number for a name in brackets', () => {
     const text = 'Documento de identidad (DNI)\n45678912\n01 234 5678';
     expect(removeForbidden(text)).toContain('01 234 5678');
@@ -678,6 +686,8 @@ describe('the 2.1.0 review', () => {
     'CI (1234567 builds)',
     'Daloa, CI 32445566',
     'Abidjan 01 CI 22445566',
+    'Referencia: Ana Gil, Seguro Social, tel. 01 234 5678',
+    'Referencia: Ana Gil, Seguridad Social, 022345678',
   ])('keeps %s', (line) => {
     expect(kept(line)).toBe(true);
     expect(never(line)).toBe(false);
@@ -747,6 +757,12 @@ describe('the 2.1.0 review', () => {
     ['Pasaporte A123456 - NUA:\n36984512', '36984512'],
     ['Cédula: 1012345678 - RUT:\n52123456', '52123456'],
     ['C.I. 1-1234-0567', '0567'],
+    ['Cédula | Número\nBogotá | 1012345678', '1012345678'],
+    ['DNI | Fecha de emisión\n12/03/2019 | 45678912', '45678912'],
+    ['Pasaporte | Vence | Emisor\n12/2030 | PAB123456 | España', 'PAB123456'],
+    ['C.C. 1012345678 - Licencia de conducción:\n1012345676', '1012345676'],
+    ['Pasaporte: RD1234567 - NSS:\n123456789', '123456789'],
+    ['Pasaporte: 234567891 - IGSS:\n234567890', '234567890'],
   ])('leaves out %j', (text, id) => {
     expect(removeForbidden(text)).not.toContain(id);
     expect(never(text)).toBe(true);

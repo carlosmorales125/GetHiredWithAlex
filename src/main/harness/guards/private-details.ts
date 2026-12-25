@@ -3319,7 +3319,7 @@ const ID_NAMES: readonly IdNaming[] = (() => {
       beside: /^\d{9}$/,
     },
     // The bare name is an employer too, and nine digits from 6 on are mobiles.
-    { name: 'segur(?:idad|o) social', flags: 'giu', beside: /^[0-5]\d{8}$/ },
+    { name: 'segur(?:idad|o) social', flags: 'giu', beside: /^[1-5]\d{8}$/ },
     { name: `nuss|${number} de afiliaci[óo]n`, flags: 'giu', digits: /^\d{12}$/ },
     { name: caps('NAF'), flags: 'gu', digits: /^\d{12}$/ },
     {
@@ -3733,7 +3733,10 @@ function idNumbers(line: string): IdNumber[] {
 /** A number that goes on, or a phone's word or country code, right before one written as an ID is. */
 const NOT_OWN_WRITING = new RegExp(`(?:\\d[ .-]|\\+\\d{1,3}[ .-]?|${PHONE_WORD}[\\s:.#]*)$`, 'iu');
 /** A phone's word, or an area code in brackets, right before a number. */
-const CALLED = new RegExp(`(?:${PHONE_WORD}[\\s:.#+(]*|\\(\\d{2,4}\\)[ .-]?)$`, 'iu');
+const CALLED = new RegExp(
+  `(?:${PHONE_WORD}[\\s:.#+(]*(?:\\d{1,4}[ .-])?|\\(\\d{2,4}\\)[ .-]?)$`,
+  'iu',
+);
 /** "1-404-555-0142", as long as a DIMEX. */
 const US_PHONE = /^1([ .-])\d{3}\1\d{3}\1\d{4}$/;
 /** Whether a number has its line or cell to itself, but for a complement or two letters ("LP"). */
@@ -3878,6 +3881,8 @@ function idLines(text: string): boolean[] {
     table: boolean;
     column: number;
     width: number;
+    /** Which cells of that row name a phone. */
+    phones: boolean[];
     /** Which label of the text the name is: "Pasaporte" below "DNI" is the next one. */
     label: number;
   };
@@ -3890,10 +3895,20 @@ function idLines(text: string): boolean[] {
     if (!/[\p{L}\p{N}]/u.test(line)) return false;
     const holds = /\d/.test(line) ? idReader(line) : () => false;
     const readers = new Map<number, ReturnType<typeof idReader>>();
-    /** A name that heads a column is read in its own cell: the next one may be a phone's. */
-    const inColumn = ({ column, width }: Waiting) => {
+    /**
+     * A name that heads a column is read in its own cell. When that holds no number the row may be
+     * shifted, so then in the others, but for those a phone's word heads.
+     */
+    const inColumn = ({ column, width, phones }: Waiting) => {
       if (column < 0 || cells.length === 1 || cells.length !== width) return holds;
-      if (!readers.has(column)) readers.set(column, idReader(cells[column]!));
+      if (!readers.has(column)) {
+        const own = cells[column]!;
+        const rest = cells.map((cell, at) => (phones[at] ? '' : cell)).join(' | ');
+        readers.set(
+          column,
+          idReader(digitsOf(own).length >= 5 && !ONLY_DATES.test(own) ? own : rest),
+        );
+      }
       return readers.get(column)!;
     };
     let named = false;
@@ -3951,14 +3966,12 @@ function idLines(text: string): boolean[] {
         labels++;
       reach = Math.max(reach, to);
       const alone = isOnlyName(id, line);
-      if (alone) above.push(id);
+      // "Pasaporte RD1234567 - RNC:"
+      const asks = found && /:\s*$/.test(written) && /^[\s:]*$/.test(line.slice(to));
+      if (alone || asks) above.push(id);
       const table = cells.length > 1 || (waiting.get(id)?.table ?? false);
       const waits =
-        alone ||
-        // "Pasaporte RD1234567 - RNC:"
-        (found && /:\s*$/.test(written) && /^[\s:]*$/.test(line.slice(to))) ||
-        !(id.word || id.heading) ||
-        cells.some((cell) => isOnlyName(id, cell));
+        alone || asks || !(id.word || id.heading) || cells.some((cell) => isOnlyName(id, cell));
       // "Cédula | 1-1234-0567 | Heredia" heads no column.
       const column = /\d/.test(line) ? -1 : cells.findIndex((cell) => isOnlyName(id, cell));
       // "DNI: 45678912" has its number, whichever row of `ID_NAMES` read it: a phone comes next.
@@ -3974,6 +3987,7 @@ function idLines(text: string): boolean[] {
         waiting.set(id, {
           column,
           width: cells.length,
+          phones: cells.map((cell) => OWNS_NUMBER.test(cell)),
           left: ID_LINES,
           labels: alone ? LABEL_LINES : 0,
           table,

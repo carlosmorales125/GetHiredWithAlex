@@ -547,7 +547,10 @@ it('reads rows of repeated signs and words quickly, wherever an ID name is', () 
   ];
   const slow: string[] = [];
   for (const part of parts)
-    for (const name of ['DNI', 'Tarjeta de identidad', 'CC', 'Date of birth', 'Certificate'])
+    for (const name of [
+      ...['DNI', 'Tarjeta de identidad', 'CC', 'Date of birth', 'Certificate'],
+      ...['CI', 'C.I.', 'RUC', 'RUT', 'Credencial cívica', 'Libreta de conducir'],
+    ])
       for (const line of [
         `${name} ${part.repeat(300)} x 12345678`,
         `12345678 x ${part.repeat(300)} ${name}`,

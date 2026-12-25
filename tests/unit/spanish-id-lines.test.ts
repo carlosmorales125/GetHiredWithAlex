@@ -12,7 +12,8 @@ const SETS = readFileSync('tests/fixtures/spanish-id-lines.txt', 'utf8')
   });
 
 describe.each(SETS)('$country, $kind', ({ kind, lines }) => {
-  it.each(lines)('%s', (line) => {
+  it.each(lines)('%s', (written) => {
+    const line = written.replace('\\n', '\n');
     const left = removeForbidden(`Ana Ruiz\n${line}\nVentas`);
     if (kind === 'keep') expect(left).toContain(line);
     else {

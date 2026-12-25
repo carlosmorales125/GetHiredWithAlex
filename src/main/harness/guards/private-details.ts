@@ -1068,6 +1068,8 @@ const CENTRAL_AMERICAN_CODES: ReadonlyMap<readonly RegExp[], string> = new Map<
   [CENTRAL_AMERICAN_SHAPES.cr, '506'],
   [CENTRAL_AMERICAN_SHAPES.sv, '503'],
   [CENTRAL_AMERICAN_SHAPES.hn, '504'],
+  [CENTRAL_AMERICAN_SHAPES.ni, '505'],
+  [CENTRAL_AMERICAN_SHAPES.pa, '507'],
 ]);
 /** As `andeanCodeAlone`, but a number grouped as a phone is ("502 5123 4567") is one. */
 const centralAmericanCodeAlone = (run: Run, value: string, prefix: string) =>
@@ -1308,7 +1310,7 @@ const CENTRAL_AMERICAN_ID_WORD =
   /(?<![\p{L}\p{N}])(?:dpi|dimex|igss|irtra|asegurad[oa]|documento personal de identificaci[óo]n|c[óo]digo [úu]nico de identificaci[óo]n)(?![\p{L}\p{N}])/iu;
 /** "CUI" and "NITE" in capitals only: "cui" is an Italian word and "nite" an English one. */
 const CENTRAL_AMERICAN_ID_CAPS =
-  /(?<![\p{L}\p{N}])(?:CUI|NITE|DUI|ISSS|NUP|RTN|IHSS|CIC)(?![\p{L}\p{N}])/u;
+  /(?<![\p{L}\p{N}])(?:CUI|NITE|DUI|ISSS|NUP|RTN|IHSS|CIC|INSS|CIP)(?![\p{L}\p{N}])/u;
 /** Spain's and Mexico's ID numbers by name. */
 const ES_MX_ID_WORD =
   /(?<![\p{L}\p{N}])(?:dni|nuss|nss|curp|clabe|clave de elector|documento nacional de identidad|segur(?:idad|o) social|pasaporte|cartilla)(?![\p{L}\p{N}])/iu;

@@ -370,6 +370,9 @@ const CI_FORM = /^(?:\d{6,11}|\d{1,2}([. ])\d{3}\1\d{3}(?:[ .-]?\d)?|\d{7}-\d|\d
 const CI_DOTTED_FORM = new RegExp(
   `^\\d{5}$|^\\d{3}\\.\\d{3}$|^0?[1-9]-\\d{4}-\\d{4}$|${CI_FORM.source}`,
 );
+/** Panama's cédula, and the RUC of its companies ("155986022-2-2019"). */
+const PA_CEDULA =
+  /^(?:(?!2-\d{4}-\d{4}$)(?:1[0-3]|[1-9])-\d{1,4}-\d{2,6}|\d{4,9}-\d{1,3}-\d{2,6})$/;
 const ID_NAMES: readonly IdNaming[] = (() => {
   const number = '(?:n[úu]m(?:ero|\\.)?|n\\.?\\s?[º°o]\\.?|nro\\.?)';
   const caps = (...names: string[]) => names.map(CAPS_NAME).join('|');
@@ -836,7 +839,12 @@ const ID_NAMES: readonly IdNaming[] = (() => {
       written: /^\d{8}[- ]\d$/,
       common: 'word',
     },
-    { name: 'n\\.?i\\.?t\\.?(?: de extranjer[oa])?', flags: 'giu', digits: /^\d{14}$/, common: 'word' },
+    {
+      name: 'n\\.?i\\.?t\\.?(?: de extranjer[oa])?',
+      flags: 'giu',
+      digits: /^\d{14}$/,
+      common: 'word',
+    },
     {
       name: `${number} de identificaci[óo]n tributaria`,
       flags: 'giu',
@@ -851,7 +859,7 @@ const ID_NAMES: readonly IdNaming[] = (() => {
       common: 'word',
     },
     {
-      name: 'carn[ée]t? de (?:residente|residencia|minoridad|trabajo)',
+      name: 'carn[ée]t? (?:de )?(?:residente|residencia|minoridad|trabajo|migratorio|migraci[óo]n)',
       flags: 'giu',
       digits: /^\d{6,9}$/,
       beside: SIX_OR_MORE,
@@ -871,6 +879,19 @@ const ID_NAMES: readonly IdNaming[] = (() => {
       common: 'word',
     },
     { name: caps('IHSS'), flags: 'gu', digits: /^\d{13}$/, common: 'heading' },
+    // Nicaragua's insured person's number, whose length no source gives, and its employer.
+    { name: caps('INSS'), flags: 'gu', digits: /^\d{7,9}$/, common: 'heading' },
+    // Panama: province, volume and entry ("8-926-1601"), which are also dates, scores and file
+    // numbers, so only by a name; never as Santiago's landlines are written ("2-2345-6789").
+    {
+      name: `c[ée]dula(?! prof)|r\\.?u\\.?c\\.?|c\\.?i\\.?p\\.?|d\\.?v\\.?|s\\.\\s?s\\.|segur(?:idad|o) social|${licence}`,
+      flags: 'giu',
+      beside: /(?!)/,
+      written: PA_CEDULA,
+      common: 'word',
+    },
+    // No source gives its form; the bare name is an employer, whose phones have seven digits too.
+    { name: `${number} (?:de )?seguro social`, flags: 'giu', beside: /^\d{7}$/ },
     // Paraguay. "CIC" is a French bank too.
     {
       name: caps('CIC'),
@@ -923,7 +944,7 @@ const ID_NAMES: readonly IdNaming[] = (() => {
       account: true,
     },
     {
-      name: '(?<!(?:ejecutiv[oa]s?|oficial|gerente|asesora?|analista) de )(?:cuenta|cta\\.?)(?: de ahorros?)? (?:en (?:el )?)?(?:banco )?(?:bac|bam|banrural|industrial|bcr|bn|nacional|popular|guayaquil|pac[íi]fico|ita[úu]|uni[óo]n|bnb|bisa|mercantil|banreservas|reservas|bhd)',
+      name: '(?<!(?:ejecutiv[oa]s?|oficial|gerente|asesora?|analista) de )(?:cuenta|cta\\.?)(?: de ahorros?)? (?:en (?:el )?)?(?:banco )?(?:bac|bam|banrural|industrial|bcr|bn|nacional|popular|guayaquil|pac[íi]fico|ita[úu]|uni[óo]n|bnb|bisa|mercantil|banreservas|reservas|bhd|general)',
       flags: 'giu',
       beside: /^\d{7,22}$/,
       account: true,
@@ -1182,6 +1203,22 @@ const HN_DNI =
   /(?<![\p{L}\p{N}+]|\d[ .-])(?:0[1-9]|1[0-8])\d{2}-(?:19|20)\d{2}-\d{5}(?![\p{L}\p{N}]|[ .-]\d)/u;
 const holdsHonduranDni = (value: string) => HN_DNI.test(value);
 
+/**
+ * Nicaragua's cédula: municipality, birth date (DDMMYY), serial and a letter ("001-190468-0001F"), whose
+ * rule no official source gives, so any letter counts; and a company's RUC, J and thirteen digits.
+ */
+const NI_CEDULA =
+  /(?<![\p{L}\p{N}]|\d[.-])\d{3}([- ]?)(?:0[1-9]|[12]\d|3[01])(?:0[1-9]|1[0-2])\d{2}\1\d{4} ?[A-Z](?![\p{L}\p{N}])/iu;
+const NI_RUC = /(?<![\p{L}\p{N}])J-?\d{13}(?![\p{L}\p{N}])/u;
+const holdsNicaraguanId = (value: string) => NI_CEDULA.test(value) || NI_RUC.test(value);
+/**
+ * Panama's cédulas and tax numbers with letters: born abroad (PE), naturalized (N), foreigners (E),
+ * indigenous (PI), old ones (AV) and the tax office's (NT). Not one that ends in a year.
+ */
+const PA_LETTERS =
+  /(?<![\p{L}\p{N}]|\p{N}[.-])(?:(?:1[0-3]|[1-9])-?)?(?:PE|N|E|NT|PI|AV)-\d{1,4}-(?!(?:19|20)\d{2}(?!\d))\d{2,6}(?![\p{L}\p{N}]|[.-]\d)/u;
+const holdsPanamanianId = (value: string) => PA_LETTERS.test(value);
+
 function idReader(line: string): (id: IdName, place: NamePlace) => boolean {
   const numbers = idNumbers(line);
   /** For each place in the line, how far the spans that start there or before it reach. */
@@ -1381,6 +1418,8 @@ export function idLines(text: string): boolean[] {
       holdsRuc(line) ||
       holdsVenezuelanId(line) ||
       holdsHonduranDni(line) ||
+      holdsNicaraguanId(line) ||
+      holdsPanamanianId(line) ||
       holdsDni(line) ||
       holdsNuss(line) ||
       holdsMexicanId(line) ||

@@ -1027,6 +1027,27 @@ describe('jobCountryOf, Guatemala and Costa Rica', () => {
   });
 });
 
+describe('jobCountryOf, Nicaragua and Panama', () => {
+  it('reads their cities, and leaves shared names, Pennsylvania, Pará and Northern Ireland alone', () => {
+    const cases: [string, string | null][] = [
+      ['Managua', 'NI'],
+      ['Estelí', 'NI'],
+      ['León, NI', 'NI'],
+      ['León', null],
+      ['Belfast, NI', null],
+      ['Panamá', 'PA'],
+      ['Panama City, Panama', 'PA'],
+      ['Panama City, FL', 'US'],
+      ['Panama City', null],
+      ['Colón, PA', 'PA'],
+      ['Colón', null],
+      ['Philadelphia, PA', 'US'],
+      ['Belém, PA', 'BR'],
+    ];
+    for (const [place, country] of cases) expect(of(place), place).toBe(country);
+  });
+});
+
 describe('jobCountryOf, Colombia and Peru', () => {
   it('reads their cities, and leaves "CO" and "Lima" after a US place to the US', () => {
     const cases: [string, string | null][] = [

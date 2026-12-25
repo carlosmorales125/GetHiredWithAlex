@@ -665,6 +665,33 @@ const guatemalanProfile = lusophoneProfile(
   'GTQ',
   180000,
 );
+const nicaraguanProfile = lusophoneProfile(
+  { firstName: 'Xochitl', lastName: 'Mendoza Ruiz' },
+  '+505 8123 4567',
+  {
+    street: 'De la iglesia 1c al este, 1/2c al norte',
+    area: 'Barrio Santa Ana Sur',
+    city: 'Nindirí',
+    region: 'Masaya',
+    postalCode: '42000',
+    country: 'NI',
+  },
+  'NIO',
+  480000,
+);
+const panamanianProfile = lusophoneProfile(
+  { firstName: 'Itzel', lastName: 'Batista Ríos' },
+  '+507 6123 4567',
+  {
+    street: 'Calle 6ta, casa 12',
+    area: 'Villa Lucre',
+    city: 'Ciudad de Panamá',
+    region: 'Panamá',
+    country: 'PA',
+  },
+  'USD',
+  24000,
+);
 const costaRicanProfile = lusophoneProfile(
   { firstName: 'Mariana', lastName: 'Vargas Solís' },
   '+506 8765 4321',
@@ -1111,6 +1138,16 @@ const honduras = {
   profile: honduranProfile,
   job: jobIn('Acme Honduras', 'Tegucigalpa'),
   code: 'hn',
+};
+const nicaragua = {
+  profile: nicaraguanProfile,
+  job: jobIn('Acme Nicaragua', 'Managua'),
+  code: 'ni',
+};
+const panama = {
+  profile: panamanianProfile,
+  job: jobIn('Acme Panamá', 'Ciudad de Panamá'),
+  code: 'pa',
 };
 const bolivia = {
   profile: bolivianProfile,
@@ -3514,6 +3551,91 @@ test.describe('Honduras', () => {
       rtlProbe: 'RTN',
     });
     expect(site.state.forms.hn.celular?.replace(/\D/g, '')).toContain('98765432');
+  });
+});
+
+test.describe('Nicaragua', () => {
+  test('fills the municipio, departamento and barrio, asks the teléfono convencional, and leaves the cédula, INSS and police record', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: nicaragua,
+      shows: ['Xochitl Mendoza Ruiz', 'De la iglesia 1c al este, 1/2c al norte', 'Nindirí'],
+      yourself: [
+        'No. de Cédula',
+        'Número INSS',
+        'Fecha de Nacimiento',
+        'Estado Civil',
+        'No. de hijos',
+        'Récord de policía',
+      ],
+      form: {
+        nombre: 'Xochitl Mendoza Ruiz',
+        email: 'xochitl.mendoza@example.com',
+        departamento: 'Masaya',
+        municipio: 'Nindirí',
+        barrio: 'Barrio Santa Ana Sur',
+        direccion: 'De la iglesia 1c al este, 1/2c al norte',
+        salario: '480000',
+        convencional: '',
+        actual: '',
+        cedula: '',
+        inss: '',
+        dob: '',
+        estadoCivil: '',
+        hijos: '',
+        record: '',
+      },
+      note: GERMAN_NOTE('Nicaragua'),
+      rtlProbe: 'Número INSS',
+    });
+    expect(site.state.forms.ni.movil?.replace(/\D/g, '')).toContain('81234567');
+  });
+});
+
+test.describe('Panama', () => {
+  test('fills the provincia and barriada, asks the distrito and corregimiento, and leaves the cédula, RUC and seguro social', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: panama,
+      shows: ['Itzel', 'Batista Ríos', 'Calle 6ta, casa 12', 'Villa Lucre', '24000'],
+      yourself: [
+        'Nº de Cédula/pasaporte',
+        'RUC y DV',
+        'Nº de Seguro Social',
+        'Fecha de nacimiento',
+        'Estado civil',
+        'Cantidad de dependientes',
+        'Historial penal y policivo',
+      ],
+      form: {
+        nombre: 'Itzel',
+        apellidos: 'Batista Ríos',
+        email: 'itzel.batista@example.com',
+        provincia: 'Panamá',
+        distrito: '',
+        corregimiento: '',
+        barriada: 'Villa Lucre',
+        direccion: 'Calle 6ta, casa 12',
+        salario: '24000',
+        actual: '',
+        cedula: '',
+        ruc: '',
+        seguro: '',
+        dob: '',
+        estadoCivil: '',
+        dependientes: '',
+        historial: '',
+      },
+      note: GERMAN_NOTE('Panama'),
+      rtlProbe: 'RUC y DV',
+    });
+    expect(site.state.forms.pa.celular?.replace(/\D/g, '')).toContain('61234567');
   });
 });
 

@@ -311,6 +311,12 @@ const FORM_OVERRIDES: Record<string, Partial<Entry>> = {
       ['Zulia'],
     ],
   },
+  // Nicaragua: the barrio, which the postal union's examples write and the bundled layout leaves
+  // out. The city is the municipio.
+  NI: { f: '%N%n%O%n%A%n%D%n%Z%n%C, %S', a: 'neighborhood', r: 'ACS' },
+  // Panama: the barriada or urbanización, which the bundled layout leaves out. The distrito and the
+  // corregimiento above it aren't kept, so forms that ask them are left to be asked.
+  PA: { f: '%N%n%O%n%A%n%D%n%C%n%S', a: 'neighborhood', s: 'province', r: 'ACS' },
 };
 
 export const ADDRESS_COUNTRIES: CountryCode[] = Object.keys(DATA).sort();

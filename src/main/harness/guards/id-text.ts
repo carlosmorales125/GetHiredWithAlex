@@ -212,12 +212,17 @@ export const ANDEAN_SHAPES = {
  * - Costa Rica: +506, then 2 (landlines), 4 (internet phones) or 5 to 8 (mobiles) and seven digits.
  * - El Salvador: +503, then 2 (landlines), 6 or 7 (mobiles) and seven digits.
  * - Honduras: +504, then 2 (landlines), 3 or 7 to 9 (mobiles) and seven digits.
- * Sources in `gt.ts`, `cr.ts`, `sv.ts` and `hn.ts`.
+ * - Nicaragua: +505, then 2 (landlines), 5, 7 or 8 (mobiles) and seven digits.
+ * - Panama: +507, then 6 and seven digits (mobiles) or seven digits (landlines).
+ * Sources in `gt.ts`, `cr.ts`, `sv.ts`, `hn.ts`, `ni.ts` and `pa.ts`.
  */
 export const CENTRAL_AMERICAN_SHAPES = {
   gt: [/^502[2-7]\d{7}$/, /^(?:00502)?[2-7]\d{7}$/],
   cr: [/^506[24-8]\d{7}$/, /^(?:00506)?[24-8]\d{7}$/],
   sv: [/^503[267]\d{7}$/, /^(?:00503)?[267]\d{7}$/],
+  ni: [/^505[2578]\d{7}$/, /^(?:00505)?[2578]\d{7}$/],
+  // Landlines have seven digits.
+  pa: [/^507(?:6\d{7}|[2-9]\d{6})$/, /^(?:00507)?(?:6\d{7}|[2-9]\d{6})$/],
   hn: [/^504[23789]\d{7}$/, /^(?:00504)?[23789]\d{7}$/],
 } satisfies Record<string, [RegExp, RegExp]>;
 

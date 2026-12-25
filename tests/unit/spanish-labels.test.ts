@@ -195,6 +195,23 @@ describe('Salvadoran and Honduran address labels', () => {
   });
 });
 
+describe('Nicaraguan and Panamanian address labels', () => {
+  it('fill or are asked by their own country, and stay as they were elsewhere', () => {
+    expect(read('Municipio', { jobCountry: 'NI' })).toBe('Puebla');
+    expect(read('Departamento', { jobCountry: 'NI' })).toBe('Puebla');
+    expect(read('Barriada', { jobCountry: 'PA' })).toBe('Centro');
+    for (const label of ['Municipio', 'Distrito', 'Corregimiento'])
+      expect(read(label, { jobCountry: 'PA' }), label).toBe('ask');
+    for (const jobCountry of ['MX', 'CO', null]) {
+      expect(read('Barriada', { jobCountry }), String(jobCountry)).toBe('ask');
+      expect(read('Distrito', { jobCountry }), String(jobCountry)).toBe('Centro');
+      expect(read('Teléfono residencial', { jobCountry }), String(jobCountry)).toBe(
+        '+52 55 1234 5678',
+      );
+    }
+  });
+});
+
 describe('Spanish pay, notice and work permission', () => {
   it('fills the pay wanted and asks the current one', () => {
     for (const label of [

@@ -844,6 +844,60 @@ const COSTA_RICAN_FIELDS = [
 ];
 
 /**
+ * A Nicaraguan form, after UNAN-Managua's CV format and the health ministry's application: the cédula
+ * and the INSS number, the family and the police record, which Alex leaves to the person, and the
+ * landline ("Teléfono convencional"), which is asked.
+ */
+const NICARAGUAN_FIELDS = [
+  text('nombre', 'Nombres y Apellidos', 'text', true),
+  text('cedula', 'No. de Cédula'),
+  text('inss', 'Número INSS'),
+  text('email', 'Correo Electrónico', 'email', true),
+  text('movil', 'Teléfono móvil', 'tel'),
+  text('convencional', 'Teléfono convencional', 'tel'),
+  fieldset('Lugar de residencia', [
+    select('departamento', 'Departamento', ['León', 'Managua', 'Masaya']),
+    text('municipio', 'Municipio'),
+    text('barrio', 'Barrio'),
+    text('direccion', 'Dirección domiciliar actual'),
+  ]),
+  text('dob', 'Fecha de Nacimiento', 'date'),
+  select('estadoCivil', 'Estado Civil', ['Soltero(a)', 'Casado(a)', 'Unión de hecho estable']),
+  text('hijos', 'No. de hijos'),
+  select('record', 'Récord de policía', ['Sí', 'No']),
+  text('salario', 'Pretensión salarial'),
+  text('actual', 'Salario actual'),
+];
+
+/**
+ * A Panamanian form, after the judiciary's: the cédula, the RUC with its DV and the seguro social, the
+ * dependants and the historial policivo, which Alex leaves to the person, and the distrito and the
+ * corregimiento, which are asked.
+ */
+const PANAMANIAN_FIELDS = [
+  text('nombre', 'Nombre', 'text', true),
+  text('apellidos', 'Apellidos', 'text', true),
+  text('cedula', 'Nº de Cédula/pasaporte'),
+  text('ruc', 'RUC y DV'),
+  text('seguro', 'Nº de Seguro Social'),
+  text('email', 'Correo electrónico', 'email', true),
+  text('celular', 'Celular', 'tel'),
+  fieldset('Domicilio', [
+    select('provincia', 'Provincia o comarca', ['Chiriquí', 'Colón', 'Panamá', 'Panamá Oeste']),
+    text('distrito', 'Distrito'),
+    text('corregimiento', 'Corregimiento'),
+    text('barriada', 'Barriada'),
+    text('direccion', 'Dirección residencial'),
+  ]),
+  text('dob', 'Fecha de nacimiento', 'date'),
+  select('estadoCivil', 'Estado civil', ['Soltero(a)', 'Casado(a)', 'Unido(a)']),
+  text('dependientes', 'Cantidad de dependientes'),
+  select('historial', 'Historial penal y policivo', ['Sí', 'No']),
+  text('salario', 'Salario al que aspira'),
+  text('actual', 'Salario actual'),
+];
+
+/**
  * An Ecuadorian form: the cédula, the provincia (the cantón, the parroquia and the cross street are
  * asked), the dependants, the IESS and the disability card.
  */
@@ -1336,6 +1390,20 @@ const COUNTRY_FORMS = {
     fields: HONDURAN_FIELDS,
     submit: 'Enviar solicitud',
   },
+  ni: {
+    lang: 'es',
+    title: 'Solicitud de empleo – Acme Nicaragua',
+    heading: 'Ingeniero sénior',
+    fields: NICARAGUAN_FIELDS,
+    submit: 'Enviar solicitud',
+  },
+  pa: {
+    lang: 'es',
+    title: 'Solicitud de empleo – Acme Panamá',
+    heading: 'Ingeniero sénior',
+    fields: PANAMANIAN_FIELDS,
+    submit: 'Enviar hoja de vida',
+  },
   bo: {
     lang: 'es',
     title: 'Postulación – Acme Bolivia',
@@ -1511,6 +1579,8 @@ export async function startMockAts(
       cr: {},
       sv: {},
       hn: {},
+      ni: {},
+      pa: {},
       bo: {},
       do: {},
       ec: {},
@@ -1744,7 +1814,7 @@ export async function startMockAts(
       // The other German-speaking countries, the Portuguese- and Spanish-speaking ones: the same posting in
       // each country's city.
       const dach =
-        /^\/(at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|sv|hn|bo|do|ec|uy|py|ve|es|mx)\/jobs\/1$/.exec(
+        /^\/(at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|sv|hn|ni|pa|bo|do|ec|uy|py|ve|es|mx)\/jobs\/1$/.exec(
           path,
         );
       if (dach) {
@@ -1771,6 +1841,8 @@ export async function startMockAts(
             cr: ['Costa Rica', 'Heredia'],
             sv: ['El Salvador', 'Santa Tecla'],
             hn: ['Honduras', 'Tegucigalpa'],
+            ni: ['Nicaragua', 'Managua'],
+            pa: ['Panamá', 'Ciudad de Panamá'],
             bo: ['Bolivia', 'Cochabamba'],
             do: ['Dominicana', 'Santo Domingo'],
             ec: ['Ecuador', 'Quito'],
@@ -1803,6 +1875,8 @@ export async function startMockAts(
             | 'cr'
             | 'sv'
             | 'hn'
+            | 'ni'
+            | 'pa'
             | 'bo'
             | 'do'
             | 'ec'
@@ -1857,7 +1931,7 @@ export async function startMockAts(
         );
       }
       const form =
-        /^\/(in|jp|br|eg|id|vn|pk|bd|cn|sg|de|at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|sv|hn|bo|do|ec|uy|py|ve|es|mx|ru|by|kz|kg)\/(apply|state)$/.exec(
+        /^\/(in|jp|br|eg|id|vn|pk|bd|cn|sg|de|at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|sv|hn|ni|pa|bo|do|ec|uy|py|ve|es|mx|ru|by|kz|kg)\/(apply|state)$/.exec(
           path,
         );
       if (form) {

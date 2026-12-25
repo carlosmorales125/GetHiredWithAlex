@@ -853,7 +853,7 @@ function districtKey(
 
 /**
  * Where the município is the city: Angola, whose Your details asks it so (`FORM_OVERRIDES.AO`),
- * Colombia, Guatemala, Honduras and El Salvador, whose towns and cities are their municipios (in El
+ * Colombia, Guatemala, Honduras, Nicaragua and El Salvador, whose towns and cities are their municipios (in El
  * Salvador by the old names, see `municipalityKey`), Paraguay, whose municipios are also called
  * ciudades, and Spain, where the municipio is the town.
  * Not Mexico: Cancún is in the municipio of Benito Juárez, so it is asked.
@@ -864,11 +864,12 @@ const MUNICIPALITY_IS_CITY: ReadonlySet<CountryCode> = new Set([
   'ES',
   'GT',
   'HN',
+  'NI',
   'PY',
   'SV',
 ]);
 /** Where "Municipio y departamento" asks for both, so neither is filled. */
-const MUNICIPALITY_AND_MORE: ReadonlySet<CountryCode> = new Set(['GT', 'HN', 'PY', 'SV']);
+const MUNICIPALITY_AND_MORE: ReadonlySet<CountryCode> = new Set(['GT', 'HN', 'NI', 'PY', 'SV']);
 
 /**
  * "Município" is the city for a job in Angola, whose municipalities Your details asks as the city,
@@ -902,6 +903,7 @@ const DEPARTMENT_IS_REGION: ReadonlySet<CountryCode> = new Set([
   'CO',
   'GT',
   'HN',
+  'NI',
   'PE',
   'PY',
   'SV',
@@ -924,7 +926,7 @@ const DEPARTMENT_LABELS: ReadonlySet<string> = new Set(
 
 /**
  * "Departamento" is the region for a job in Bolivia, Colombia, El Salvador, Guatemala, Honduras,
- * Paraguay, Peru or Uruguay, only as the whole label ("Departamento al que postula" is the company's). In Peru
+ * Nicaragua, Paraguay, Peru or Uruguay, only as the whole label ("Departamento al que postula" is the company's). In Peru
  * and Bolivia "Provincia", under the departamento, is asked: Your details doesn't keep it, and it
  * isn't the region.
  */

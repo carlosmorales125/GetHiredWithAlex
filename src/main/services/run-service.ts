@@ -57,6 +57,12 @@ export class RunService {
    */
   private handover: { id: string; sent: boolean } | null = null;
 
+  /**
+   * The inputs of runs the worker never took: it was still starting, or the run was stopped first.
+   * Nothing is saved for them, so going on means starting them.
+   */
+  private readonly untaken = new Map<string, unknown>();
+
   /** Deleted, but the worker may still be stopping them. */
   private readonly leaving = new Set<string>();
 
@@ -93,9 +99,8 @@ export class RunService {
     if (this.busy) return null;
     const fresh = { question: null, result: null, step: null, spent: this.spentOn(id) };
     this.change({ id, graph, status: 'running', error: null, ...fresh });
-    await this.command(id, (targets) =>
-      this.options.call('harness:start', { runId: id, graph, input, targets }),
-    );
+    this.untaken.set(id, input);
+    await this.command(id, (targets) => this.sendStart({ runId: id, graph, targets }));
     return this.views.get(id) ?? null;
   }
 
@@ -109,7 +114,14 @@ export class RunService {
   }
 
   async resume(id: string): Promise<void> {
-    await this.continue(id, async (run) => this.options.call('harness:resume', run));
+    await this.continue(id, async (run) =>
+      this.untaken.has(id) ? this.sendStart(run) : this.options.call('harness:resume', run),
+    );
+  }
+
+  private async sendStart(run: { runId: string; graph: GraphName; targets: Targets }) {
+    await this.options.call('harness:start', { ...run, input: this.untaken.get(run.runId) });
+    this.untaken.delete(run.runId);
   }
 
   async cancel(id: string): Promise<void> {
@@ -129,6 +141,7 @@ export class RunService {
   async discard(id: string): Promise<void> {
     this.withdraw(id);
     this.views.delete(id);
+    this.untaken.delete(id);
     this.options.database?.db.delete(agentRuns).where(eq(agentRuns.id, id)).run();
     this.leaving.add(id);
     this.options.onChange();

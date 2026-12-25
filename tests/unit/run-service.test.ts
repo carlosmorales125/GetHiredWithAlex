@@ -3,6 +3,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { HarnessEvent, Targets } from '@shared/harness';
+import { RpcError } from '@shared/rpc';
 import { openDatabase, type AlexDatabase } from '../../src/main/db';
 import { RunService } from '../../src/main/services/run-service';
 
@@ -115,6 +116,43 @@ describe('RunService', () => {
     expect(service.list()).toMatchObject([{ id, status: 'stopped' }]);
     await service.resume(id);
     expect(calls.at(-1)).toMatchObject(['harness:resume', { runId: id, graph: 'hello' }]);
+  });
+
+  // Nothing is saved for such a run, so there is nothing the worker could go on from.
+  it('starts a run again that the worker never took, instead of resuming it', async () => {
+    let starting = true;
+    service = new RunService({
+      database,
+      targets: () => targets,
+      call: (method, value) => {
+        if (starting) return Promise.reject(new RpcError('closed'));
+        calls.push([method, value as Record<string, unknown>]);
+        return Promise.resolve(undefined) as never;
+      },
+      onChange: () => {},
+    });
+    const { id } = (await service.start('hello', input))!;
+    expect(service.list()).toMatchObject([{ id, status: 'stopped' }]);
+    starting = false;
+    await service.resume(id);
+    expect(calls).toMatchObject([['harness:start', { runId: id, graph: 'hello', input }]]);
+    // Taken now: from here on it goes on from its saved progress.
+    service.workerStopped();
+    await service.resume(id);
+    expect(calls.at(-1)).toMatchObject(['harness:resume', { runId: id, graph: 'hello' }]);
+  });
+
+  it('starts a run again that was stopped before it reached the worker', async () => {
+    const { promise, resolve } = Promise.withResolvers<Targets>();
+    targets = promise;
+    const started = service.start('hello', input);
+    const { id } = service.list()[0]!;
+    await service.cancel(id);
+    resolve({});
+    await started;
+    expect(calls).toEqual([]);
+    await service.resume(id);
+    expect(calls).toMatchObject([['harness:start', { runId: id, graph: 'hello', input }]]);
   });
 
   it('stops a run when the worker goes away', async () => {

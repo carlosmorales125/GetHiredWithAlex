@@ -3,7 +3,6 @@ import { jobCountryOf } from '../../src/main/jobs/country';
 import { COUNTRY_PACKS } from '../../src/shared/countries';
 import { countryCodeOf } from '../../src/shared/countries/names';
 import { formLanguageOf } from '../../src/shared/languages';
-import type { CountryCode } from '@shared/countries';
 
 const of = (
   location: string,

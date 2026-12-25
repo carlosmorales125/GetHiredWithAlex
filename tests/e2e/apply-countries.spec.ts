@@ -679,6 +679,34 @@ const costaRicanProfile = lusophoneProfile(
   'CRC',
   14400000,
 );
+const salvadoranProfile = lusophoneProfile(
+  { firstName: 'Karla', lastName: 'Menjívar Cruz' },
+  '+503 7123 4567',
+  {
+    street: 'Pasaje 7, casa 23',
+    area: 'Colonia Utila',
+    city: 'Santa Tecla',
+    region: 'La Libertad',
+    postalCode: '1501',
+    country: 'SV',
+  },
+  'USD',
+  14400,
+);
+const honduranProfile = lusophoneProfile(
+  { firstName: 'Marlen', lastName: 'Zelaya Pineda' },
+  '+504 9876 5432',
+  {
+    street: 'Bloque 5, casa 12',
+    area: 'Colonia Kennedy',
+    city: 'Tegucigalpa',
+    region: 'Francisco Morazán',
+    postalCode: '11101',
+    country: 'HN',
+  },
+  'HNL',
+  360000,
+);
 const bolivianProfile = lusophoneProfile(
   { firstName: 'Carla', lastName: 'Mamani Flores' },
   '+591 71234567',
@@ -1045,6 +1073,16 @@ const costaRica = {
   profile: costaRicanProfile,
   job: jobIn('Acme Costa Rica', 'Heredia'),
   code: 'cr',
+};
+const elSalvador = {
+  profile: salvadoranProfile,
+  job: jobIn('Acme El Salvador', 'Santa Tecla'),
+  code: 'sv',
+};
+const honduras = {
+  profile: honduranProfile,
+  job: jobIn('Acme Honduras', 'Tegucigalpa'),
+  code: 'hn',
 };
 const bolivia = {
   profile: bolivianProfile,
@@ -3351,6 +3389,93 @@ test.describe('Costa Rica', () => {
       rtlProbe: 'DIMEX',
     });
     expect(site.state.forms.cr.telefono?.replace(/\D/g, '')).toContain('87654321');
+  });
+});
+
+test.describe('El Salvador', () => {
+  test('fills the distrito as the town, asks the municipio beside it, and leaves the DUI, NIT, ISSS and AFP', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: elSalvador,
+      shows: ['Karla', 'Menjívar Cruz', 'Pasaje 7, casa 23', 'Colonia Utila', 'Santa Tecla'],
+      yourself: [
+        'Número de DUI',
+        'NIT',
+        'Fecha de nacimiento',
+        'Estado familiar',
+        'Número de ISSS',
+        'AFP a la que pertenece',
+        'Solvencia de la PNC',
+      ],
+      form: {
+        nombres: 'Karla',
+        apellidos: 'Menjívar Cruz',
+        casada: '',
+        email: 'karla.menjivar@example.com',
+        direccion: 'Pasaje 7, casa 23',
+        colonia: 'Colonia Utila',
+        departamento: 'La Libertad',
+        municipio: '',
+        distrito: 'Santa Tecla',
+        salario: '14400',
+        dui: '',
+        nit: '',
+        dob: '',
+        estadoFamiliar: '',
+        isss: '',
+        afp: '',
+        solvencia: '',
+      },
+      note: null,
+      rtlProbe: 'NIT',
+    });
+    expect(site.state.forms.sv.telefono?.replace(/\D/g, '')).toContain('71234567');
+  });
+});
+
+test.describe('Honduras', () => {
+  test('fills the colonia, municipio and departamento, asks the last pay, and leaves the DNI, RTN, IHSS and RAP', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: honduras,
+      shows: ['Marlen', 'Zelaya Pineda', 'Bloque 5, casa 12', 'Colonia Kennedy', 'Tegucigalpa'],
+      yourself: [
+        'Número de identidad (DNI)',
+        'RTN',
+        'Fecha de nacimiento',
+        'Estado civil',
+        'Afiliación al IHSS',
+        'RAP',
+        'Antecedentes penales',
+      ],
+      form: {
+        nombres: 'Marlen',
+        apellidos: 'Zelaya Pineda',
+        email: 'marlen.zelaya@example.com',
+        direccion: 'Bloque 5, casa 12',
+        colonia: 'Colonia Kennedy',
+        municipio: 'Tegucigalpa',
+        departamento: 'Francisco Morazán',
+        ultimo: '',
+        salario: '360000',
+        dni: '',
+        rtn: '',
+        dob: '',
+        estadoCivil: '',
+        ihss: '',
+        rap: '',
+        antecedentes: '',
+      },
+      note: null,
+      rtlProbe: 'RTN',
+    });
+    expect(site.state.forms.hn.celular?.replace(/\D/g, '')).toContain('98765432');
   });
 });
 

@@ -652,6 +652,36 @@ const peruvianProfile = lusophoneProfile(
   'PEN',
   84000,
 );
+const ecuadorianProfile = lusophoneProfile(
+  { firstName: 'Gabriela', lastName: 'Cevallos Mora' },
+  '+593 99 123 4567',
+  {
+    street: 'Av. Amazonas N34-451',
+    area: 'La Carolina',
+    city: 'Quito',
+    region: 'Pichincha',
+    postalCode: '170507',
+    country: 'EC',
+  },
+  'USD',
+  18000,
+);
+const uruguayanProfile = lusophoneProfile(
+  { firstName: 'Valentina', lastName: 'Pereyra Olivera' },
+  '+598 99 123 456',
+  {
+    street: 'Chaná',
+    number: '1215',
+    unit: 'Apto. 152',
+    area: 'Cordón',
+    city: 'Montevideo',
+    region: 'Montevideo',
+    postalCode: '11200',
+    country: 'UY',
+  },
+  'UYU',
+  960000,
+);
 const austrianJob = jobIn('Acme Austria', 'Wien');
 const swissJob = jobIn('Acme Switzerland', 'Genève');
 const liechtensteinJob = jobIn('Acme Liechtenstein', 'Vaduz');
@@ -952,6 +982,12 @@ const argentina = {
 const chile = { profile: chileanProfile, job: jobIn('Acme Chile', 'Santiago, Chile'), code: 'cl' };
 const colombia = { profile: colombianProfile, job: jobIn('Acme Colombia', 'Bogotá'), code: 'co' };
 const peru = { profile: peruvianProfile, job: jobIn('Acme Perú', 'Lima'), code: 'pe' };
+const ecuador = { profile: ecuadorianProfile, job: jobIn('Acme Ecuador', 'Quito'), code: 'ec' };
+const uruguay = {
+  profile: uruguayanProfile,
+  job: jobIn('Acme Uruguay', 'Montevideo'),
+  code: 'uy',
+};
 const spain = {
   profile: lusophoneProfile(
     { firstName: 'Lucía', lastName: 'Ortega Vidal' },
@@ -3159,5 +3195,89 @@ test.describe('Peru', () => {
       rtlProbe: 'DNI',
     });
     expect(site.state.forms.pe.celular?.replace(/\D/g, '')).toContain('987654321');
+  });
+});
+
+test.describe('Ecuador', () => {
+  test('fills the provincia and city, asks the cantón, parroquia and cross street, and leaves the cédula', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: ecuador,
+      shows: ['Gabriela', 'Cevallos Mora', 'Av. Amazonas N34-451', 'Pichincha', 'Quito'],
+      yourself: [
+        'N.º de cédula',
+        'Lugar y fecha de nacimiento',
+        'N.º de cargas',
+        'Tipo de sangre',
+        '¿Posee carnet del CONADIS?',
+        'Afiliado al IESS',
+      ],
+      form: {
+        nombres: 'Gabriela',
+        apellidos: 'Cevallos Mora',
+        email: 'gabriela.cevallos@example.com',
+        convencional: '',
+        principal: 'Av. Amazonas N34-451',
+        secundaria: '',
+        provincia: 'Pichincha',
+        canton: '',
+        parroquia: '',
+        ciudad: 'Quito',
+        aspiracion: '18000',
+        cedula: '',
+        dob: '',
+        cargas: '',
+        sangre: '',
+        conadis: '',
+        iess: '',
+      },
+      note: null,
+      rtlProbe: 'N.º de cédula',
+    });
+    expect(site.state.forms.ec.celular?.replace(/\D/g, '')).toContain('991234567');
+  });
+});
+
+test.describe('Uruguay', () => {
+  test('fills the door number, apto. and departamento apart, and leaves the cédula and credencial', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: uruguay,
+      shows: ['Valentina', 'Pereyra Olivera', 'Chaná', '1215', 'Apto. 152', 'Montevideo'],
+      yourself: [
+        'C.I.',
+        'Credencial cívica',
+        'Fecha de nacimiento',
+        'Mutualista',
+        '¿Tiene carné de salud vigente?',
+      ],
+      form: {
+        nombres: 'Valentina',
+        apellidos: 'Pereyra Olivera',
+        email: 'valentina.pereyra@example.com',
+        calle: 'Chaná',
+        puerta: '1215',
+        apto: 'Apto. 152',
+        barrio: 'Cordón',
+        localidad: 'Montevideo',
+        departamento: 'Montevideo',
+        pretension: '960000',
+        actual: '',
+        ci: '',
+        credencial: '',
+        dob: '',
+        mutualista: '',
+        carne: '',
+      },
+      note: GERMAN_NOTE('Uruguay'),
+      rtlProbe: 'Credencial cívica',
+    });
+    expect(site.state.forms.uy.celular?.replace(/\D/g, '')).toContain('99123456');
   });
 });

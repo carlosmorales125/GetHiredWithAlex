@@ -1040,6 +1040,8 @@ const ANDEAN_CODES: ReadonlyMap<readonly RegExp[], string> = new Map<readonly Re
   [ANDEAN_SHAPES.pe, '51'],
   [ANDEAN_SHAPES.bo, '591'],
   [ANDEAN_SHAPES.ec, '593'],
+  [ANDEAN_SHAPES.py, '595'],
+  [ANDEAN_SHAPES.ve, '58'],
 ]);
 /**
  * The Dominican Republic's phones: North American ones, +1 and 809, 829 or 849, with or without the
@@ -1064,6 +1066,8 @@ const CENTRAL_AMERICAN_CODES: ReadonlyMap<readonly RegExp[], string> = new Map<
 >([
   [CENTRAL_AMERICAN_SHAPES.gt, '502'],
   [CENTRAL_AMERICAN_SHAPES.cr, '506'],
+  [CENTRAL_AMERICAN_SHAPES.sv, '503'],
+  [CENTRAL_AMERICAN_SHAPES.hn, '504'],
 ]);
 /** As `andeanCodeAlone`, but a number grouped as a phone is ("502 5123 4567") is one. */
 const centralAmericanCodeAlone = (run: Run, value: string, prefix: string) =>
@@ -1298,12 +1302,13 @@ const SOUTHERN_CONE_ID_WORD = (text: string) =>
   ) || /(?<![\p{L}\p{N}])(?:RUN|CI)(?![\p{L}\p{N}])/u.test(text);
 /** Those of Colombia, Peru, Ecuador, Bolivia and the Dominican Republic ("Cédula", "NIT", "DNI", "C.I."). */
 const ANDEAN_ID_WORD =
-  /(?<![\p{L}\p{N}])(?:c[ée]dula|nuip|nit|rut|dni|ruc|cuspp|pasaporte|tarjeta de identidad|documento de (?:identidad|identificaci[óo]n)|carn[ée]t? de (?:identidad|extranjer[íi]a)|c\.\s?i\.|rnc)(?![\p{L}\p{N}])/iu;
+  /(?<![\p{L}\p{N}])(?:c[ée]dula|nuip|nit|rut|dni|ruc|cuspp|pasaporte|tarjeta de identidad|documento de (?:identidad|identificaci[óo]n)|carn[ée]t? de (?:identidad|extranjer[íi]a)|c\.\s?i\.|rnc|rif)(?![\p{L}\p{N}])/iu;
 /** Guatemala's and Costa Rica's by name ("DPI", "DIMEX"), beside those the others share. */
 const CENTRAL_AMERICAN_ID_WORD =
   /(?<![\p{L}\p{N}])(?:dpi|dimex|igss|irtra|asegurad[oa]|documento personal de identificaci[óo]n|c[óo]digo [úu]nico de identificaci[óo]n)(?![\p{L}\p{N}])/iu;
 /** "CUI" and "NITE" in capitals only: "cui" is an Italian word and "nite" an English one. */
-const CENTRAL_AMERICAN_ID_CAPS = /(?<![\p{L}\p{N}])(?:CUI|NITE)(?![\p{L}\p{N}])/u;
+const CENTRAL_AMERICAN_ID_CAPS =
+  /(?<![\p{L}\p{N}])(?:CUI|NITE|DUI|ISSS|NUP|RTN|IHSS|CIC)(?![\p{L}\p{N}])/u;
 /** Spain's and Mexico's ID numbers by name. */
 const ES_MX_ID_WORD =
   /(?<![\p{L}\p{N}])(?:dni|nuss|nss|curp|clabe|clave de elector|documento nacional de identidad|segur(?:idad|o) social|pasaporte|cartilla)(?![\p{L}\p{N}])/iu;

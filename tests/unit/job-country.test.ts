@@ -3,6 +3,7 @@ import { jobCountryOf } from '../../src/main/jobs/country';
 import { COUNTRY_PACKS } from '../../src/shared/countries';
 import { countryCodeOf } from '../../src/shared/countries/names';
 import { formLanguageOf } from '../../src/shared/languages';
+import type { CountryCode } from '@shared/countries';
 
 const of = (
   location: string,
@@ -1058,6 +1059,26 @@ describe('jobCountryOf, Bolivia and the Dominican Republic', () => {
       ['San Cristóbal', null],
     ];
     for (const [place, country] of cases) expect(of(place), place).toBe(country);
+  });
+});
+
+describe('jobCountryOf, Paraguay and Venezuela', () => {
+  const at = (location: string) =>
+    jobCountryOf({ location, url: '', formLanguage: 'es', home: null });
+  it.each<[string, CountryCode | null]>([
+    ['Asunción, Paraguay', 'PY'],
+    ['Ciudad del Este', 'PY'],
+    ['Caracas', 'VE'],
+    ['Maracaibo', 'VE'],
+    ['Valencia, VE', 'VE'],
+    ['Mestre, VE', null],
+    ['Asunción', null],
+    ['Trujillo', null],
+    ['Concepción', null],
+    ['Barcelona', 'ES'],
+    ['Distrito Federal', null],
+  ])('%s', (location, country) => {
+    expect(at(location)).toBe(country);
   });
 });
 

@@ -185,24 +185,40 @@ export const ES_MX_SHAPES = {
  * - Bolivia: +591 and eight digits, from 6 or 7 (mobiles) or 2 to 4 (landlines), no trunk prefix.
  * - Ecuador: +593, then 9 and eight digits (mobiles) or the region's digit (2 to 7) and seven
  *   (landlines); at home after a 0.
- * Sources in `co.ts`, `pe.ts`, `bo.ts` and `ec.ts`.
+ * - Paraguay: +595, then 9 and eight digits (mobiles) or an area code and six or seven (landlines);
+ *   at home after a 0.
+ * - Venezuela: +58 and ten digits, from 41 or 42 (mobiles) or 2 (landlines); at home after a 0.
+ * Sources in `co.ts`, `pe.ts`, `bo.ts`, `ec.ts`, `py.ts` and `ve.ts`.
  */
 export const ANDEAN_SHAPES = {
   co: [/^57(?:3\d{9}|60[124-8]\d{7})$/, /^(?:0057)?(?:3\d{9}|60[124-8]\d{7})$/],
   pe: [/^519\d{8}$/, /^(?:0051)?9\d{8}$/],
   bo: [/^591[2-467]\d{7}$/, /^(?:00591)?[2-467]\d{7}$/],
   ec: [/^5930?(?:9\d{8}|[2-7]\d{7})$/, /^(?:00593)?0?(?:9\d{8}|[2-7]\d{7})$/],
+  // Without its 0 a landline has a C.I.'s length.
+  py: [
+    /^595(?:9[6-9]\d{7}|[2-8]\d{6,8})$/,
+    /^(?:(?:00595|0)?9[6-9]\d{7}|(?:00595|0)[2-8]\d{6,8})$/,
+  ],
+  ve: [
+    /^58(?:4(?:1[24-6]|2[246])|2\d{2})\d{7}$/,
+    /^(?:0058|0)?(?:4(?:1[24-6]|2[246])|2\d{2})\d{7}$/,
+  ],
 } satisfies Record<string, [RegExp, RegExp]>;
 
 /**
  * Guatemala's and Costa Rica's phones, as Colombia's and Peru's: eight digits and no trunk prefix.
  * - Guatemala: +502, then 2 to 7 and seven digits.
  * - Costa Rica: +506, then 2 (landlines), 4 (internet phones) or 5 to 8 (mobiles) and seven digits.
- * Sources in `gt.ts` and `cr.ts`.
+ * - El Salvador: +503, then 2 (landlines), 6 or 7 (mobiles) and seven digits.
+ * - Honduras: +504, then 2 (landlines), 3 or 7 to 9 (mobiles) and seven digits.
+ * Sources in `gt.ts`, `cr.ts`, `sv.ts` and `hn.ts`.
  */
 export const CENTRAL_AMERICAN_SHAPES = {
   gt: [/^502[2-7]\d{7}$/, /^(?:00502)?[2-7]\d{7}$/],
   cr: [/^506[24-8]\d{7}$/, /^(?:00506)?[24-8]\d{7}$/],
+  sv: [/^503[267]\d{7}$/, /^(?:00503)?[267]\d{7}$/],
+  hn: [/^504[23789]\d{7}$/, /^(?:00504)?[23789]\d{7}$/],
 } satisfies Record<string, [RegExp, RegExp]>;
 
 /**

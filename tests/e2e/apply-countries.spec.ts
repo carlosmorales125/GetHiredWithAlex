@@ -764,6 +764,34 @@ const uruguayanProfile = lusophoneProfile(
   'UYU',
   960000,
 );
+const paraguayanProfile = lusophoneProfile(
+  { firstName: 'Lourdes', lastName: 'Benítez Ayala' },
+  '+595 981 234 567',
+  {
+    street: 'Avda. España 1245',
+    area: 'Las Mercedes',
+    city: 'Asunción',
+    region: 'Asunción',
+    postalCode: '001409',
+    country: 'PY',
+  },
+  'PYG',
+  96000000,
+);
+const venezuelanProfile = lusophoneProfile(
+  { firstName: 'Andreína', lastName: 'Rondón Pérez' },
+  '+58 412 555 1234',
+  {
+    street: 'Av. San Juan Bosco, Edif. Roraima, piso 5',
+    area: 'Altamira',
+    city: 'Caracas',
+    region: 'Miranda',
+    postalCode: '1060',
+    country: 'VE',
+  },
+  'USD',
+  9600,
+);
 const austrianJob = jobIn('Acme Austria', 'Wien');
 const swissJob = jobIn('Acme Switzerland', 'Genève');
 const liechtensteinJob = jobIn('Acme Liechtenstein', 'Vaduz');
@@ -1099,6 +1127,16 @@ const uruguay = {
   profile: uruguayanProfile,
   job: jobIn('Acme Uruguay', 'Montevideo'),
   code: 'uy',
+};
+const paraguay = {
+  profile: paraguayanProfile,
+  job: jobIn('Acme Paraguay', 'Asunción, Paraguay'),
+  code: 'py',
+};
+const venezuela = {
+  profile: venezuelanProfile,
+  job: jobIn('Acme Venezuela', 'Caracas'),
+  code: 've',
 };
 const spain = {
   profile: lusophoneProfile(
@@ -3643,5 +3681,87 @@ test.describe('Uruguay', () => {
       rtlProbe: 'Credencial cívica',
     });
     expect(site.state.forms.uy.celular?.replace(/\D/g, '')).toContain('99123456');
+  });
+});
+
+test.describe('Paraguay', () => {
+  test('fills the barrio, distrito and departamento, and leaves the C.I., RUC, IPS and police record', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: paraguay,
+      shows: ['Lourdes', 'Benítez Ayala', 'Avda. España 1245', 'Las Mercedes', 'Asunción'],
+      yourself: [
+        'C.I. Nº',
+        'RUC',
+        'Fecha de nacimiento',
+        'Estado civil',
+        '¿Aporta a IPS?',
+        'Antecedentes policiales',
+      ],
+      form: {
+        nombres: 'Lourdes',
+        apellidos: 'Benítez Ayala',
+        email: 'lourdes.benitez@example.com',
+        direccion: 'Avda. España 1245',
+        barrio: 'Las Mercedes',
+        ciudad: 'Asunción',
+        departamento: 'Asunción',
+        salario: '96000000',
+        actual: '',
+        ci: '',
+        ruc: '',
+        dob: '',
+        antecedentes: '',
+      },
+      note: GERMAN_NOTE('Paraguay'),
+      rtlProbe: 'C.I. Nº',
+    });
+    expect(site.state.forms.py.celular?.replace(/\D/g, '')).toContain('981234567');
+  });
+});
+
+test.describe('Venezuela', () => {
+  test('fills the urbanización, estado and zona postal, asks the municipio and home phone, and leaves the C.I. and RIF', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: venezuela,
+      shows: ['Andreína', 'Rondón Pérez', 'Altamira', 'Caracas', 'Miranda', '1060'],
+      yourself: [
+        'C.I. (V o E)',
+        'RIF',
+        'Fecha de nacimiento',
+        'Edo. Civil',
+        'Carga familiar',
+        'Carnet de la Patria',
+      ],
+      form: {
+        nombres: 'Andreína',
+        apellidos: 'Rondón Pérez',
+        email: 'andreina.rondon@example.com',
+        habitacion: '',
+        direccion: 'Av. San Juan Bosco, Edif. Roraima, piso 5',
+        urbanizacion: 'Altamira',
+        municipio: '',
+        ciudad: 'Caracas',
+        estado: 'Miranda',
+        zonaPostal: '1060',
+        aspira: '9600',
+        actual: '',
+        ci: '',
+        rif: '',
+        dob: '',
+        carga: '',
+        patria: '',
+      },
+      note: GERMAN_NOTE('Venezuela'),
+      rtlProbe: 'Carnet de la Patria',
+    });
+    expect(site.state.forms.ve.celular?.replace(/\D/g, '')).toContain('4125551234');
   });
 });

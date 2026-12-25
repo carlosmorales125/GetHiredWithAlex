@@ -367,7 +367,9 @@ const orCedula = (digits: RegExp): Shape => ({
 });
 /** How a C.I. is written: together, in threes, or with its check digit apart. */
 const CI_FORM = /^(?:\d{6,11}|\d{1,2}([. ])\d{3}\1\d{3}(?:[ .-]?\d)?|\d{7}-\d|\d{9}[ -]\d)$/;
-const CI_DOTTED_FORM = new RegExp(`^\\d{5}$|^0?[1-9]-\\d{4}-\\d{4}$|${CI_FORM.source}`);
+const CI_DOTTED_FORM = new RegExp(
+  `^\\d{5}$|^\\d{3}\\.\\d{3}$|^0?[1-9]-\\d{4}-\\d{4}$|${CI_FORM.source}`,
+);
 const ID_NAMES: readonly IdNaming[] = (() => {
   const number = '(?:n[úu]m(?:ero|\\.)?|n\\.?\\s?[º°o]\\.?|nro\\.?)';
   const caps = (...names: string[]) => names.map(CAPS_NAME).join('|');
@@ -826,6 +828,87 @@ const ID_NAMES: readonly IdNaming[] = (() => {
       value: new RegExp(`${CR_VALUE.source}|^1\\d{10,11}$`),
     },
     { name: caps('CCSS'), flags: 'gu', beside: /^(?:[1-8]\d{8}|1\d{11})$/ },
+    // El Salvador. "DUI" is also a crime in US resumes. Its tax number is the DUI or has fourteen digits.
+    {
+      name: `${caps('DUI')}|[Dd][Oo][Cc][Uu][Mm][Ee][Nn][Tt][Oo] [ÚúUu][Nn][Ii][Cc][Oo] [Dd][Ee] [Ii][Dd][Ee][Nn][Tt][Ii][Dd][Aa][Dd]`,
+      flags: 'gu',
+      digits: /^\d{9}$/,
+      written: /^\d{8}[- ]\d$/,
+      common: 'word',
+    },
+    { name: 'n\\.?i\\.?t\\.?(?: de extranjer[oa])?', flags: 'giu', digits: /^\d{14}$/, common: 'word' },
+    {
+      name: `${number} de identificaci[óo]n tributaria`,
+      flags: 'giu',
+      digits: /^(?:\d{9}|\d{14})$/,
+    },
+    // An employer too.
+    { name: caps('ISSS'), flags: 'gu', digits: /^\d{9}$/, common: 'heading' },
+    {
+      name: `${caps('NUP')}|[Nn][úu]mero [ÚúUu]nico [Pp]revisional`,
+      flags: 'gu',
+      digits: /^\d{12}$/,
+      common: 'word',
+    },
+    {
+      name: 'carn[ée]t? de (?:residente|residencia|minoridad|trabajo)',
+      flags: 'giu',
+      digits: /^\d{6,9}$/,
+      beside: SIX_OR_MORE,
+      common: 'heading',
+    },
+    // Honduras: the DNI (thirteen digits) and the RTN, one digit more.
+    {
+      name: `d\\.?\\s?n\\.?\\s?i\\.?|documento nacional de identificaci[óo]n|(?:${number} (?:de )?|tarjeta de |con )?identidad`,
+      flags: 'giu',
+      digits: /^(?:0[1-9]|1[0-8])\d{2}(?:19|20)\d{7}$/,
+      common: 'word',
+    },
+    {
+      name: `${caps('RTN')}|[Rr]egistro [Tt]ributario [Nn](?:acional|um[ée]rico)`,
+      flags: 'gu',
+      digits: /^\d{14}$/,
+      common: 'word',
+    },
+    { name: caps('IHSS'), flags: 'gu', digits: /^\d{13}$/, common: 'heading' },
+    // Paraguay. "CIC" is a French bank too.
+    {
+      name: caps('CIC'),
+      flags: 'gu',
+      digits: /^\d{6,7}$/,
+      common: 'heading',
+    },
+    {
+      name: 'r\\.?u\\.?c\\.?|registro [úu]nico de contribuyentes',
+      flags: 'giu',
+      digits: /^[58]\d{7}\d$/,
+      written: /^(?:\d{4,8}|\d{1,2}\.\d{3}\.\d{3})-\d$/,
+      common: 'word',
+    },
+    {
+      name: `${number} (?:de )?asegurad[oa](?: (?:del? )?(?:ips|ivss))?`,
+      flags: 'giu',
+      digits: /^\d{6,8}$/,
+      beside: SIX_OR_MORE,
+    },
+    // Venezuela. "RIF" is also a reduction in force.
+    {
+      name: `${caps('RIF')}|[Rr]egistro (?:[ÚúUu]nico )?de [Ii]nformaci[óo]n [Ff]iscal`,
+      flags: 'gu',
+      digits: /^\d{9}$/,
+      beside: /^\d{8,9}$/,
+      letters: /^[VEJPGC]\d{8,9}$/,
+      common: 'word',
+    },
+    {
+      name: `c[ée]dula(?! prof)|c\\.\\s?i\\.?|${caps('CI')}`,
+      flags: 'gu',
+      beside: /(?!)/,
+      letters: /^[VE]\d{6,8}$/,
+    },
+    // The bank's code, the cédula and the phone together.
+    { name: 'pago m[óo]vil', flags: 'giu', digits: /^\d{7,8}$/, common: 'word' },
+    { name: 'carn[ée]t? de la patria', flags: 'giu', digits: /^\d{10}$/ },
     // Both countries' names for accounts. Costa Rica's "cuenta cliente" has seventeen digits (unverified).
     {
       name: '(?:cuenta|cta\\.?) cliente',
@@ -859,8 +942,8 @@ const NAMED_IDS: IdName[] = ID_NAMES.map(({ name, flags, beside = SEVEN_OR_MORE,
 }));
 
 const CURRENCY_WORD =
-  '(?<!\\p{L})(?:COP|PEN|USD|EUR|BOB|DOP|BRL|MXN|CLP|ARS|CRC|GTQ|colones|quetzales|pesos|soles|euros?|d[óo]lares|dollars|reais)(?!\\p{L})';
-const ID_CURRENCY = `(?:[$€£₡]|S\\/\\.?|(?<!\\p{L})Bs\\.?(?!\\p{L})|${CURRENCY_WORD})`;
+  '(?<!\\p{L})(?:COP|PEN|USD|EUR|BOB|DOP|BRL|MXN|CLP|ARS|CRC|GTQ|colones|quetzales|pesos|soles|euros?|d[óo]lares|dollars|reais|PYG|Gs|guaran[íi]es|VES|bol[íi]vares|HNL|lempiras)(?!\\p{L})';
+const ID_CURRENCY = `(?:[$€£₡₲]|S\\/\\.?|(?<!\\p{L})Bs\\.?(?!\\p{L})|${CURRENCY_WORD})`;
 const PHONE_WORD =
   '(?<!\\p{L})(?:cel(?:ular)?|m[óo]vil|tel(?:[ée]fono|f)?|tfno|tlfn?o?|whatsapp|phone|mobile)(?!\\p{L})';
 /**
@@ -1074,6 +1157,31 @@ type NamePlace = 'line' | 'lines above' | 'above' | 'labels above';
  * Whether a line holds a number of an ID: with its digits, and no date, phone, amount, count, email
  * address or link. Right beside the name only a date is let off.
  */
+/**
+ * Venezuela's cédula with its letter ("V-12.345.678", "E-81234567", "V.- 16.852.195"), and the RIF: a
+ * letter, eight digits and a check digit (python-stdnum's rule, no official text read; source in
+ * `ve.ts`), which counts with a wrong one only in dashes. Not "V-22", "E-030" or a plate.
+ */
+const VE_CEDULA =
+  /(?<![\p{L}\p{N}]|\p{L}-)[VE](?:\.?\s?-\s?| )?(?:\d{1,2}\.\d{3}\.\d{3}|(?<=-\s?)\d{7,8})(?![\p{L}\p{N}]|[.-]\d{2})/u;
+const VE_RIF = /(?<![\p{L}\p{N}]|\p{L}-)([VEJPG])-?(\d{8})-?(\d)(?![\p{L}\p{N}]|[.-]\d)/gu;
+const rifDigit = (letter: string, digits: string) => {
+  const weights = [3, 2, 7, 6, 5, 4, 3, 2];
+  const start = { V: 4, E: 8, J: 12, P: 16, G: 20 }[letter]!;
+  return '00987654321'[
+    [...digits].reduce((sum, digit, at) => sum + Number(digit) * weights[at]!, start) % 11
+  ];
+};
+const holdsVenezuelanId = (value: string) =>
+  VE_CEDULA.test(value) ||
+  [...value.matchAll(VE_RIF)].some(
+    ([, letter, digits, check]) => rifDigit(letter!, digits!) === check,
+  );
+/** The DNI of Honduras as it is written: department and municipality, year and serial (no check digit). */
+const HN_DNI =
+  /(?<![\p{L}\p{N}+]|\d[ .-])(?:0[1-9]|1[0-8])\d{2}-(?:19|20)\d{2}-\d{5}(?![\p{L}\p{N}]|[ .-]\d)/u;
+const holdsHonduranDni = (value: string) => HN_DNI.test(value);
+
 function idReader(line: string): (id: IdName, place: NamePlace) => boolean {
   const numbers = idNumbers(line);
   /** For each place in the line, how far the spans that start there or before it reach. */
@@ -1271,6 +1379,8 @@ export function idLines(text: string): boolean[] {
       cells.some(holdsEcuadorId) ||
       cells.some(holdsUruguayCi) ||
       holdsRuc(line) ||
+      holdsVenezuelanId(line) ||
+      holdsHonduranDni(line) ||
       holdsDni(line) ||
       holdsNuss(line) ||
       holdsMexicanId(line) ||

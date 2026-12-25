@@ -1055,6 +1055,59 @@ const DOMINICAN_FIELDS = [
   text('salario', 'Aspiración salarial'),
 ];
 
+/**
+ * A Paraguayan employer's form, in Spanish: the C.I. and RUC, the barrio or compañía, the distrito
+ * and departamento, the pay now, which is asked, and the IPS and police record left to the person.
+ */
+const PARAGUAYAN_FIELDS = [
+  text('nombres', 'Nombres', 'text', true),
+  text('apellidos', 'Apellidos', 'text', true),
+  text('ci', 'C.I. Nº'),
+  text('ruc', 'RUC'),
+  text('dob', 'Fecha de nacimiento', 'date'),
+  select('estadoCivil', 'Estado civil', ['Soltero/a', 'Casado/a']),
+  text('email', 'Correo electrónico', 'email', true),
+  text('celular', 'Celular', 'tel'),
+  fieldset('Domicilio', [
+    text('direccion', 'Dirección'),
+    text('barrio', 'Barrio / Compañía'),
+    text('ciudad', 'Ciudad / Distrito'),
+    select('departamento', 'Departamento', ['Asunción', 'Central', 'Cordillera', 'Itapúa']),
+  ]),
+  select('ips', '¿Aporta a IPS?', ['Sí', 'No']),
+  text('antecedentes', 'Antecedentes policiales'),
+  text('actual', 'Salario actual'),
+  text('salario', 'Pretensión salarial'),
+];
+
+/**
+ * A Venezuelan employer's form, in Spanish, after a university's own: the C.I. with its letter, the
+ * RIF, the phone at home and the municipio, which are asked, and the zona postal.
+ */
+const VENEZUELAN_FIELDS = [
+  text('nombres', 'Nombres', 'text', true),
+  text('apellidos', 'Apellidos', 'text', true),
+  text('ci', 'C.I. (V o E)'),
+  text('rif', 'RIF'),
+  text('dob', 'Fecha de nacimiento', 'date'),
+  select('estadoCivil', 'Edo. Civil', ['Soltero(a)', 'Casado(a)']),
+  text('carga', 'Carga familiar'),
+  text('email', 'Correo electrónico', 'email', true),
+  text('celular', 'Teléfono celular', 'tel'),
+  text('habitacion', 'Teléfono habitación', 'tel'),
+  fieldset('Domicilio', [
+    text('direccion', 'Dirección de habitación'),
+    text('urbanizacion', 'Urbanización / Sector'),
+    text('municipio', 'Municipio'),
+    text('ciudad', 'Ciudad'),
+    select('estado', 'Estado', ['Carabobo', 'Distrito Capital', 'Miranda', 'Zulia']),
+    text('zonaPostal', 'Zona postal'),
+  ]),
+  text('patria', 'Carnet de la Patria'),
+  text('actual', 'Último sueldo'),
+  text('aspira', 'Sueldo al que aspira'),
+];
+
 /** The one-page forms of employers in other countries, at `/<code>/apply`. */
 const COUNTRY_FORMS = {
   in: {
@@ -1304,11 +1357,25 @@ const COUNTRY_FORMS = {
     fields: ECUADORIAN_FIELDS,
     submit: 'Postular',
   },
+  py: {
+    lang: 'es',
+    title: 'Postulación – Acme Paraguay',
+    heading: 'Ingeniero sénior',
+    fields: PARAGUAYAN_FIELDS,
+    submit: 'Enviar postulación',
+  },
   uy: {
     lang: 'es',
     title: 'Postulación – Acme Uruguay',
     heading: 'Ingeniero sénior',
     fields: URUGUAYAN_FIELDS,
+    submit: 'Enviar postulación',
+  },
+  ve: {
+    lang: 'es',
+    title: 'Postulación – Acme Venezuela',
+    heading: 'Ingeniero sénior',
+    fields: VENEZUELAN_FIELDS,
     submit: 'Enviar postulación',
   },
   es: {
@@ -1448,6 +1515,8 @@ export async function startMockAts(
       do: {},
       ec: {},
       uy: {},
+      py: {},
+      ve: {},
       es: {},
       mx: {},
       ru: {},
@@ -1675,7 +1744,7 @@ export async function startMockAts(
       // The other German-speaking countries, the Portuguese- and Spanish-speaking ones: the same posting in
       // each country's city.
       const dach =
-        /^\/(at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|sv|hn|bo|do|ec|uy|es|mx)\/jobs\/1$/.exec(
+        /^\/(at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|sv|hn|bo|do|ec|uy|py|ve|es|mx)\/jobs\/1$/.exec(
           path,
         );
       if (dach) {
@@ -1706,6 +1775,8 @@ export async function startMockAts(
             do: ['Dominicana', 'Santo Domingo'],
             ec: ['Ecuador', 'Quito'],
             uy: ['Uruguay', 'Montevideo'],
+            py: ['Paraguay', 'Asunción, Paraguay'],
+            ve: ['Venezuela', 'Caracas'],
             es: ['España', 'Madrid'],
             mx: ['México', 'Ciudad de México'],
           } as const
@@ -1736,6 +1807,8 @@ export async function startMockAts(
             | 'do'
             | 'ec'
             | 'uy'
+            | 'py'
+            | 've'
             | 'es'
             | 'mx'
         ];
@@ -1784,7 +1857,7 @@ export async function startMockAts(
         );
       }
       const form =
-        /^\/(in|jp|br|eg|id|vn|pk|bd|cn|sg|de|at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|sv|hn|bo|do|ec|uy|es|mx|ru|by|kz|kg)\/(apply|state)$/.exec(
+        /^\/(in|jp|br|eg|id|vn|pk|bd|cn|sg|de|at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|sv|hn|bo|do|ec|uy|py|ve|es|mx|ru|by|kz|kg)\/(apply|state)$/.exec(
           path,
         );
       if (form) {

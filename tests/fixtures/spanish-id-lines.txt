@@ -420,3 +420,18 @@ Cuenta provincial: 2500000 votos
 ## ve-keep
 Teaching License (E-1234567), 2019
 Factura N.º V-12345678
+
+## ve-keep
+Teaching credential E-12345678
+Cert. E-64932743, 2021
+Grant E-1234567
+P/N E-1234567
+Placa V-1234567
+
+## hn-keep
+Award No. 1201-2018-12345
+ISO 1702-2015-00001
+
+## pa-catch
+Céd: E-8-102017
+Ced E-8-102017

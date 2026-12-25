@@ -51,7 +51,7 @@ const JOINED = /(?<=\p{L})[-\u2010\u2011](?=\p{L})/gu;
  * own (º ª ¹ ʳ) doesn't count as a letter ("ºNº do CPF").
  */
 const ORDINAL_OR_NUMBER =
-  /(?<![\p{L}\p{M}\p{N}])\d+\s*\.?\s*[ºª°]\.?|(?<!(?![ºª])[\p{Lu}\p{Ll}\p{Lt}\p{Lo}\p{M}\p{Nd}])(n)\.?[°º]/giu;
+  /(?<![\p{L}\p{M}\p{N}])\d+\s{0,20}\.?\s{0,20}[ºª°]\.?|(?<!(?![ºª])[\p{Lu}\p{Ll}\p{Lt}\p{Lo}\p{M}\p{Nd}])(n)\.?[°º]/giu;
 /** Characters that might be one NFKC turns into Latin letters or digits. */
 const MAYBE_COMPAT = /[^\p{Lu}\p{Ll}\p{Lt}\p{Nd}\p{M}\p{Z}\p{Cc}\p{ASCII}]/gu;
 /** The same, and every character that might be one NFKC turns into Latin letters or digits. */

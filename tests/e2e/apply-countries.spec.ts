@@ -861,7 +861,7 @@ const cameroonianProfile = lusophoneProfile(
 );
 const francophoneCameroonianProfile = lusophoneProfile(
   { firstName: 'Serge', lastName: 'Mbarga' },
-  '+237 6 99 12 34 56',
+  '+237 6 77 12 34 56',
   {
     street: 'Rue Njo-Njo',
     area: 'Bonapriso',
@@ -4353,7 +4353,7 @@ test.describe('Cameroon', () => {
       note: GERMAN_NOTE('Cameroon'),
       rtlProbe: 'Matricule CNPS',
     });
-    expect(site.state.forms.cmfr.telephone?.replace(/\D/g, '')).toContain('699123456');
+    expect(site.state.forms.cmfr.telephone?.replace(/\D/g, '')).toContain('677123456');
   });
 });
 

@@ -1,6 +1,6 @@
 /**
  * What the person may save and use again on a form, but no model writes about or reads: convictions
- * and arrests, and citizenship or immigration status. The words are written by hand and not checked
+ * and arrests, citizenship or immigration status, and the person's own disability. The words are written by hand and not checked
  * by native speakers. A question about others ("Describe your work with arrested youths") counts
  * too: Alex asks instead of drafting, and leaves the saved answer out of other drafts.
  */
@@ -10,7 +10,7 @@ const CONVICTIONS = new RegExp(
   '(?<!\\p{L})(?:' +
     [
       'convicted|(?<!(?:strong|strongest|deep|deepest|personal|religious|political|moral|core|with) )convictions?|criminal (?:offen[cs]es?|records?|charges?|history|background)|found guilty|charged with|commit(?:ted)? (?:a|an|any) (?:crime|offen[cs]e|felony)|(?:pending|outstanding|open) (?:criminal )?charges|(?:on|under) (?:probation|parole)|parolee|incarcerat\\p{L}*|imprison\\p{L}*|(?:in|to|from|of) (?:prison|jail)|jailed|sentenced|served time|dui|dwi|expunged|sealed records?|sex offender|felon(?:s|y|ies)?|misdemeanou?rs?|arrested|arrests?(?: record)?|(?:pleaded|pled|plead|plea of) (?:guilty|no contest)',
-      'incarc[ée]r\\p{L}*|emprisonn\\p{L}*|(?:en|de) prison|sursis|condamn(?:[ée]e?s?|[ée]\\(e\\)|ations?)|infractions? (?:criminelle|p[ée]nale)s?|casiers? judiciaires?|(?:[ée]t[ée]|[êe]tes|suis) arr[êe]t[ée]\\p{L}*|(?:d[ée]clar[ée]|reconnu)e?s?(?:\\(e\\))? coupables?|accus[ée]e?s?(?:\\(e\\))? d.une (?:infraction|crime|d[ée]lit)|ant[ée]c[ée]dents (?:criminels|judiciaires|p[ée]naux)',
+      'incarc[ée]r\\p{L}*|emprisonn\\p{L}*|(?:en|(?:de|[àa]|une peine de)(?: la)?) prison|mise?s?(?:\\(e\\))? en examen|graci[ée]e?s?(?:\\(e\\))?|garde [àa] vue|bulletin (?:n\\P{L}{0,3}|num[ée]ro )?[23]|sursis|condamn(?:[ée]e?s?|[ée]\\(e\\)|ations?)|infractions? (?:criminelle|p[ée]nale)s?|casiers? judiciaires?|(?:[ée]t[ée]|[êe]tes|suis) arr[êe]t[ée]\\p{L}*|(?:d[ée]clar[ée]|reconnu)e?s?(?:\\(e\\))? coupables?|accus[ée]e?s?(?:\\(e\\))? d.une (?:infraction|crime|d[ée]lit)|ant[ée]c[ée]dents (?:criminels|judiciaires|p[ée]naux)',
       'encarcelad\\p{L}*|encarcerad\\p{L}*|c[áa]rcel|prisi[óo]n|pris[ãa]o|condenad\\p{L}*|arrestad\\p{L}*|antecedentes|delitos?|detenid[oa]|detid[oa]',
       'gefängnis\\p{L}*|inhaftiert|bewährung|gevangenis\\p{L}*|vorbestraft|vorstrafen?|verurteilt|verhaftet|straftat(?:en)?|veroordeeld|strafblad|gearresteerd',
       'dipenjara|penjara|ngồi tù|tù giam|dihukum|dipidana|terpidana|kết án|tiền án|bị bắt',
@@ -24,11 +24,11 @@ const CONVICTIONS = new RegExp(
 const STATUS = new RegExp(
   '(?<!\\p{L})(?:' +
     [
-      'citizenship|(?<!senior )citizen(?![- ]?(?:s|science|scientists?|journalis\\p{L}*|services?|engagement)(?!\\p{L}))|(?:u\\.? ?s\\.?|american|canadian|british|eu|dual|naturali[sz]ed) citizens|citizens? (?:of|or)|nationality|nationalities|permanent residen(?:t|ts|ce|cy)(?! address)|undocumented|daca|(?:opt|cpt|stem opt)(?= (?:visa|status|extension|ead))|temporary protected status|green ?card|immigration status|visa (?:status|type|sponsorship|holder)|(?:a|your|my|work|student|valid|current|hold|holds|need|require|\\p{L}{1,2}[- ]?\\d{1,3}\\p{L}?|tn) visas?|h[- ]?1b|work (?:permits?|authori[sz]ation|pass(?:es)?)|employment authori[sz]ation|residency status|resident status|asylum|asylee|refugee status',
-      'citoyennet[ée]|citoyen(?:ne|s|nes)?(?:\\(ne\\))? (?:am[ée]ricain|canadien|fran[çc]ais|de)\\p{L}*|nationalit[ée]s?|r[ée]sidence permanente|r[ée]sident(?:e|\\(e\\))? permanent\\p{L}*|titre de s[ée]jour|permis de (?:s[ée]jour|travail)|statut d.immigration|carte de r[ée]sident',
-      'ciudadan[íi]a|ciudadan[oa]s? (?:de|estadounidense|american[oa])|nacionalidad|residen(?:te|cia) permanente|permiso de (?:trabajo|residencia)|(?:estatus|estado|situaci[óo]n|condici[óo]n) migratori[oa]',
+      'citizenship|(?<!senior )citizen(?![- ]?(?:s|science|scientists?|journalis\\p{L}*|services?|engagement)(?!\\p{L}))|(?:u\\.? ?s\\.?|american|canadian|british|eu|dual|naturali[sz]ed) citizens|citizens? (?:of|or)|nationality|nationalities|permanent residen(?:t|ts|ce|cy)(?! address)|undocumented|daca|(?:opt|cpt|stem opt)(?= (?:visa|status|extension|ead))|temporary protected status|green ?card|immigration status|visa (?:status|type|sponsorship|holder)|(?:a|your|my|work|student|valid|current|hold|holds|need|require|\\p{L}{1,2}[- ]?\\d{1,3}\\p{L}?|tn) visas?|h[- ]?1b|work (?:permits?|authori[sz]ation|pass(?:es)?)|employment authori[sz]ation|residency status|resident status|asylum|asylee|refugee|pr (?:status|card)|stateless',
+      'citoyennet[ée]|citoyen(?:ne|s|nes)?(?:\\(ne\\))? (?:am[ée]ricain|canadien|fran[çc]ais|de)\\p{L}*|nationalit[ée]s?|r[ée]sidence permanente|r[ée]sident(?:e|\\(e\\))? permanent\\p{L}*|titre de s[ée]jour|permis de (?:s[ée]jour|travail)|statut d.immigration|carte de r[ée]sident|r[ée]fugi[ée]e?(?:\\(e\\))?|demandeu(?:r|se)s? d.asile|droit d.asile|protection subsidiaire|apatride|sans[- ]papiers',
+      'ciudadan[íi]a|ciudadan[oa]s? (?:de|estadounidense|american[oa])|nacionalidad|residen(?:te|cia) permanente|permiso de (?:trabajo|residencia)|(?:estatus|estado|situaci[óo]n|condici[óo]n) migratori[oa]|refugiad[oa]|(?:solicitante de|pedido de|requerente de) asilo',
       'cidadania|cidad[ãa][oã]?s? (?:de|do|dos|da|american[oa]|brasileir[oa]|portugu[eê]s\\p{L}*)|nacionalidade|autoriza[çc][ãa]o de resid[êe]ncia|situa[çc][ãa]o migrat[óo]ria',
-      'staatsangeh[öo]rig\\p{L}*|staatsb[üu]rger\\p{L}*|nationalit[äa]t|aufenthalts\\p{L}+|arbeitserlaubnis|arbeitsgenehmigung|nationaliteit|staatsburger\\p{L}*|verblijfs\\p{L}+|werkvergunning',
+      'staatsangeh[öo]rig\\p{L}*|staatsb[üu]rger\\p{L}*|nationalit[äa]t|aufenthalts\\p{L}+|arbeitserlaubnis|arbeitsgenehmigung|nationaliteit|staatsburger\\p{L}*|verblijfs\\p{L}+|werkvergunning|flüchtling|asylbewerber\\p{L}*|vluchteling|asielzoeker',
       'kewarganegaraan|warga negara|izin (?:kerja|tinggal)|status imigrasi|quốc tịch|công dân|thường trú nhân|giấy phép lao động|tình trạng (?:nhập cư|di trú)',
       'гражданств\\p{L}*|граждан(?:ин|ка)\\p{L}*|вид\\p{L}* на жительство|разрешени\\p{L}* на работу|(?:иммиграционн|миграционн)\\p{L}* статус\\p{L}*',
     ].join('|') +
@@ -71,6 +71,10 @@ const DENSE = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u;
 export const isWrittenText = (answer: string): boolean =>
   answer.trim().length >= (DENSE.test(answer) ? DENSE_TEXT_LENGTH : TEXT_LENGTH);
 
+/** A person's own disability, not work on accessibility or with disabled people. */
+const DISABILITY =
+  /(?<!\p{L})(?:rqth|(?:suis|[êe]tes|[êe]tre) (?:en situation de handicap|handicap[ée]\p{L}*)|(?:mon|votre|un|d.un) handicap|travailleu(?:r|se) handicap[ée]e?|(?:a|my|your) disability|(?:i am|i'm|are you) disabled|(?:una|mi|tu|su) discapacidad|(?:uma|minha|sua) deficiência|schwerbehindert\p{L}*|schwerbehinderung)(?!\p{L})/iu;
+
 /** Whether a question or answer never goes into a request for a draft. */
 export const isPrivateTopic = (text: string): boolean =>
-  namesConvictions(text) || namesStatus(text);
+  namesConvictions(text) || namesStatus(text) || readings(text).some((one) => DISABILITY.test(one));

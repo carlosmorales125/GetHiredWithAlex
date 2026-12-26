@@ -263,7 +263,8 @@ type ExactRule = boolean | ((id: string, language: string) => boolean);
  * counts with a note after it. Only ever adds a reading: matching gets stricter, never looser.
  */
 function withoutNotes(label: string): string {
-  return label.replace(/[([（【][^)\]）】]*[)\]）】]/gu, ' ');
+  // Bounded: a label of nothing but opening brackets took a minute.
+  return label.replace(/[([（【][^)\]）】]{0,300}[)\]）】]/gu, ' ');
 }
 
 /** The pattern of a normalized stem: a word that starts with it (`stems`). */

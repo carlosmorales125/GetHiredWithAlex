@@ -271,6 +271,13 @@ export const SUBMIT_WORDS: Record<FormLanguage, Words> = {
       'transmettez',
       'je transmets',
       'soumission',
+      'envoi',
+      "l'envoi",
+      "d'envoi",
+      'envoie',
+      'remettre',
+      'faire parvenir',
+      'transmission',
       'déposer',
       'deposer',
       'je dépose ma candidature',
@@ -947,6 +954,9 @@ const AND_WORDS = [
 /** What a save button may name besides saving: the changes or a draft, and small words. */
 const SAVED_THINGS = [
   ...['changes', 'draft', 'progress', 'as', 'a', 'the', 'my', 'your', 'for later'],
+  // The next step or a part of the form.
+  ...['review', 'education', 'training', 'work experience', 'experience', 'skills', 'languages'],
+  ...["passer à l'étape suivante", 'étape suivante', 'seguir', 'datos', 'आगे बढ़ें'],
   ...['cambios', 'borrador', 'los', 'el', 'como', 'mis'],
   ...['alterações', 'rascunho', 'as', 'o'],
   ...['modifications', 'brouillon', 'les', 'le', 'mes', 'comme', 'en tant que'],

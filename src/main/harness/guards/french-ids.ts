@@ -58,7 +58,7 @@ export const FRENCH_ID_NAMES: readonly IdNaming[] = (() => {
     // Social security funds and health cover, whose numbers' lengths no source gives (CNPS, IPRES,
     // CSS, ONA, OFATMA), or only a search result (CMU). With a number word, any six digits or more.
     {
-      name: `${NUMBER_OF}(?:cnps|cmu|ipres|css|ona|ofatma)|(?:cnps|cmu|ipres|css|ona|ofatma) (?:${NUMBER}|number)`,
+      name: `${NUMBER_OF}(?:cnps|cmu|ipres|css|ona|ofatma)|(?:(?:cnps|cmu|ipres|css|ona|ofatma) ${NUMBER}|(?:cnps|ipres|ofatma) number)`,
       flags: 'giu',
       digits: /^\d{6,15}$/,
       beside: /^\d{6,15}$/,
@@ -113,7 +113,7 @@ export const FRENCH_ID_NAMES: readonly IdNaming[] = (() => {
     },
     // Also near infrared.
     {
-      name: caps('NIR'),
+      name: caps('NIR', 'NSS'),
       flags: 'gu',
       letters: CORSICAN_NIR,
       digits: /^(?:\d{13}|\d{15})$/,
@@ -263,7 +263,7 @@ export const FRENCH_ID_NAMES: readonly IdNaming[] = (() => {
     },
     // Accounts. A mobile money account's number is the phone's; the bare names are employers.
     {
-      name: `${NUMBER_OF}compte|compte (?:bancaire|courant|ch[èe]ques?|(?:d['’])?[ée]pargne)`,
+      name: `(?:${NUMBER_OF})?compte (?:bancaire|courant|ch[èe]ques?|(?:d['’])?[ée]pargne)|${NUMBER_OF}compte`,
       flags: 'giu',
       digits: /^\d{9,23}$/,
       beside: /^\d{7,23}$/,
@@ -412,26 +412,35 @@ const holdsHaitianCard = (line: string) =>
   );
 
 /**
- * A Canadian SIN with no name: by itself between commas, brackets or in a cell, in threes with a right
- * check digit (Luhn's rule, from Wikipedia only). Those starting 0, 2, 5 to 9, 30 to 33, 36 and 45 are
+ * A Canadian SIN with no name, in threes: with dashes by itself between commas, brackets or in a cell, or
+ * with spaces, as figures are written too, alone on its line. It has a right check digit (Luhn's rule, from Wikipedia only). Those starting 0, 2, 5 to 9, 30 to 33, 36 and 45 are
  * also written as phones of Paraguay, Portugal, Spain, Kyrgyzstan, Senegal, Poland and others are, so
  * they count only by their name. A French company's SIREN has the same form and check digit.
  */
 const LONE_SIN =
-  /(?:^|[|,;(])\s*(?!3[01236]|45)([134]\d{2}([ -])\d{3}\2(?!000)\d{3})\s*(?=$|[|,;)])/gu;
+  /(?:^|[|,;(])\s*(?!3[01236]|45)([134]\d{2}-\d{3}-(?!000)\d{3})\s*(?=$|[|,;)])|^\s*(?!3[01236]|45)([134]\d{2} \d{3} (?!000)\d{3})\s*$/gu;
 const COMPANY = /(?<!\p{L})(?:siren|siret|rcs)(?!\p{L})/iu;
 const holdsLoneSin = (line: string) =>
   !COMPANY.test(line) &&
-  [...line.matchAll(LONE_SIN)].some(([, number]) => luhn(number!.replace(/\D/g, '')));
+  [...line.matchAll(LONE_SIN)].some(([, dashed, spaced]) =>
+    luhn((dashed ?? spaced)!.replace(/\D/g, '')),
+  );
 
 /**
  * The code of a French card or passport with fewer digits than the scan reads ("X4RTBPFW4"), after its
  * name and a colon or a number word: nine capitals and digits, two of them digits at least.
  */
 const CARD_CODE = new RegExp(
-  `(?<!\\p{L})(?:[Cc]arte (?:nationale )?d['’]identit[ée]|[Pp]i[èe]ce d['’]identit[ée]|CNIE?|[Pp]asseport|[Tt]itre de s[ée]jour)(?:\\s?[:#]\\s?| ?(?:[Nn]um[ée]ro|[Nn]\\.?\\s?[º°o]\\.?)\\s?:?\\s?)(?=[A-Z]*\\d[A-Z]*\\d)(?=\\d*[A-Z])[A-Z\\d]{9}(?![\\p{L}\\p{N}])`,
+  `(?<!\\p{L})(?:[Cc]arte (?:nationale )?d['’]identit[ée]|[Pp]i[èe]ce d['’]identit[ée]|CNIE?|[Pp]asseport|[Tt]itre de s[ée]jour)(?:\\s?[:#]\\s?|(?<=CNIE?) | ?(?:[Nn]um[ée]ro|[Nn]\\.?\\s?[º°o]\\.?)\\s?:?\\s?)(?=[A-Z]*\\d[A-Z]*\\d)(?=\\d*[A-Z])[A-Z\\d]{9}(?![\\p{L}\\p{N}])`,
   'u',
 );
+
+/**
+ * Quebec's driving licence ("T6512-150585-07", which holds the birth date) and health card after its
+ * name ("NAM : TREM 8505 1512"), and British Columbia's Personal Health Number.
+ */
+const CANADIAN_CODE =
+  /(?<![\p{L}\p{N}-])[A-Z]\d{4}-\d{6}-\d{2}(?![\p{L}\p{N}-])|(?<!\p{L})(?:NAM|RAMQ)(?!\p{L})[^\p{L}\p{N}]{0,8}[A-Z]{4} ?\d{4} ?\d{4}(?!\d)|(?<!\p{L})(?:[Pp]ersonal [Hh]ealth [Nn](?:umber|o\.?)|PHN)[ :#]{0,4}9\d{3} ?\d{3} ?\d{3}(?!\d)/u;
 
 /** Whether a line holds one of these numbers by its shape or check digits. */
 export const holdsFrenchId = (line: string) =>
@@ -440,7 +449,8 @@ export const holdsFrenchId = (line: string) =>
   holdsNin(line) ||
   holdsHaitianCard(line) ||
   holdsLoneSin(line) ||
-  CARD_CODE.test(line);
+  CARD_CODE.test(line) ||
+  CANADIAN_CODE.test(line);
 
 /** "Extrait de naissance n° 1234 du 12/03/1990": right before a whole date, that of a birth. */
 export const BIRTH_RECORD =

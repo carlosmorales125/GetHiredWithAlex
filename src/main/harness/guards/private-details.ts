@@ -423,6 +423,7 @@ function removeForbiddenLines(text: string): string {
   /** How many of them are an ID's of `ID_NAMES`. */
   let waitingIds = 0;
   const ids = idLines(text);
+  const isBirth = birthDateReader();
   return text
     .split('\n')
     .flatMap((line, at) => {
@@ -449,6 +450,8 @@ function removeForbiddenLines(text: string): string {
           }
           return [];
         }
+        // One whose label had a colon is waited for below (`waiting`).
+        if (waiting === 0 && isBirth(segment)) return [];
         // An ID's name or number is the value of no label but its own.
         const cell = plainValue(segment);
         const number = ids[at] && digitsOf(cell).length >= 6 && !ONLY_DATES.test(cell);
@@ -2336,21 +2339,63 @@ const holdsRut = (value: string) =>
 
 /** A label of a birth date, in the languages of most forms; the packs' own too (`namesBirthDate`). */
 const BIRTH_LABEL =
-  /(?<![\p{L}\p{N}])(?:date of birth|birth ?date|birthday|d\.?\s?o\.?\s?b\.?|born|f(?:echa|\.)? (?:de )?nac(?:imiento)?\.?|f\.\s?n\.|nac(?:imiento|\.)|nac(?:í|i|ió|id[oa])|data de nasc(?:imento|\.)?|d\.\s?n\.|nascid[oa]|nasci|date de naiss(?:ance|\.)?|née?|geburtsdatum|geb\.(?:-?datum)?|geboren)(?:\s(?:el|en|em|a|le|on|am))?$/iu;
+  /(?<![\p{L}\p{N}])(?:date of birth|birth ?date|birthday|d\.?\s?o\.?\s?b\.?|born|f(?:echa|\.)? (?:de )?nac(?:imiento)?\.?|f\.\s?n\.|nac(?:imiento|\.)|nac(?:í|i|ió|id[oa])|data de nasc(?:imento|\.)?|d\.\s?n\.|nascid[oa]|nasci|date de naiss(?:ance|\.)?|d\.?d\.?n\.?|née?|né\(e\)|geburtsdatum|geb\.(?:-?datum)?|geboren)(?:\s(?:el|en|em|a|le|on|am))?$/iu;
 /** A whole date, that doesn't start a range of two ("Geburtshilfe, 01.03.2019 - 31.12.2020"). */
 const WHOLE_DATE =
   /(?<![\p{L}\p{N}])(?:\d{1,2}([ ./-])\d{1,2}\1(?:\d{4}|\d{2})|\d{4}([./-])\d{1,2}\2\d{1,2}|\d{1,2}(?:\.|º|o|st|nd|rd|th)? (?:de |of )?\p{L}{3,12}\.?,? (?:de |del )?\d{4}|\p{L}{3,12} \d{1,2},? \d{4})(?![\p{L}\p{N}]|\s?[-–—]\s?(?:\d{1,4}[ ./-]\d{1,2}[ ./-]\d|\d{4}(?!\d)|(?:\d{1,2}\.? )?\p{L}{3,12}\.? \d{4}(?!\d)|(?:present|current|now|today|actual|presente|hoy|atual|hoje|heute|aujourd)))/giu;
+/** "Née à Abidjan le", "Born in Lagos on", "Nacida en Madrid el": born in a place, before the date. */
+const BORN_IN =
+  /(?<![\p{L}\p{N}])(?:born in|née? (?:à|a|au|aux|en)|né\(e\) (?:à|a|au|aux|en)|nac(?:í|ió|id[oa]) en|nasc(?:i|eu|id[oa]) (?:em|no|na)|geboren in) \p{L}[\p{L}\p{M} .,'’()-]{1,40}?,?(?: (?:le|on|the|el|em|a|am))?$/iu;
+/** The month and year of a birth, or its year, beginning a line: "Née en mars 1990". */
+const BORN_MONTH =
+  /^\s*(?:(?:je suis|i was) )?(?:born in|née? en|né\(e\) en|nacid[oa] en|nascid[oa] em|geboren im) (?:\p{L}{3,10}\.? (?:de )?)?(?:19|20)\d{2}(?!\d)/iu;
 /** Whether a whole date stands right after a label of a birth date, with a colon or not. */
 const holdsBirthDate = (value: string) =>
+  BORN_MONTH.test(value) ||
   [...value.matchAll(WHOLE_DATE)].some(({ index }) => {
     const label = value.slice(Math.max(0, index - 60), index).replace(/[\s:=–—-]+$/u, '');
     if (!/[\p{L}\p{M}.)]$/u.test(label)) return false;
     return (
       BIRTH_LABEL.test(label) ||
+      BORN_IN.test(label) ||
       BIRTH_RECORD.test(label) ||
       namesBirthDate(label.split(/[,;|.]\s/u).at(-1)!)
     );
   });
+
+/** A cell or line that is only a birth date's label, whose date is in another one. */
+const BIRTH_HEAD_WORDS = 5;
+const isBirthHead = (cell: string) => {
+  const head = cell.trim().replace(/\s*[:：]$/u, '');
+  if (!head || /\d/.test(head) || head.split(/\s+/u).length > BIRTH_HEAD_WORDS) return false;
+  return BIRTH_LABEL.test(head) || namesBirthDate(head);
+};
+/** How many cells after its label a birth date is looked for: a table's row of names before its values. */
+const BIRTH_CELLS = 16;
+const LONGEST_DATE = 40;
+/**
+ * Reads cells in order: whether each is the date of a birth label standing in a cell before it. The
+ * labels are looked for only once a date comes, since that takes long.
+ */
+function birthDateReader(): (cell: string) => boolean {
+  let before: string[] = [];
+  return (cell) => {
+    const text = cell.trim();
+    if (!text) return false;
+    const [date] = text.length <= LONGEST_DATE ? [...text.matchAll(WHOLE_DATE)] : [];
+    if (date?.[0] === text && before.some(isBirthHead)) {
+      before = [];
+      return true;
+    }
+    before.push(text);
+    if (before.length > BIRTH_CELLS) before.shift();
+    return false;
+  };
+}
+const holdsBirthCells = (value: string) => {
+  const isBirth = birthDateReader();
+  return value.split('\n').some((line) => line.split(SEPARATOR).some(isBirth));
+};
 
 /**
  * Each ID number by its length, the check its digits pass, and its own country's phones. `pack`
@@ -2761,7 +2806,7 @@ export function isNeverKept(
   if ((options.packIds ?? true) && isIdLabel(question)) return true;
   if (isBirthDateLabel(question)) return true;
   // Its label with a date, in any answer, is read before NFKC too ("1º de janeiro").
-  if ([answer, plainValue(answer)].some(holdsBirthDate)) return true;
+  if ([answer, plainValue(answer)].some(holdsBirthDate) || holdsBirthCells(answer)) return true;
   const value = plainValue(answer);
   if (SSN.test(value)) return true;
   // A Social Security number written without dashes, answering a question about one.

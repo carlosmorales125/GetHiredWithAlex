@@ -13,7 +13,7 @@ const words = (list: string) =>
  * marital", "Nom d'épouse"), and "Prénom d'usage", also the name a transgender person has chosen.
  */
 const OTHER_NAME = words(
-  "de naissance|[àa] la naissance|de jeune fille|de fille|d'usage|usage|nom usuel|marital|marié|mariée|marie|mariee|d'[ée]pou(?:x|se)|d'alliance|d'artiste|de sc[èe]ne|patronymique|de plume",
+  "de naissance|[àa] la naissance|de jeune fille|de fille|d'usage|usage|nom usuel|marital|marié|mariée|marie|mariee|d'[ée]pou(?:x|se)|d'alliance|d'artiste|de sc[èe]ne|patronymique|de plume|autre pr[ée]nom|commercial|de l[a'] ?(?:entreprise|soci[ée]t[ée])",
 );
 
 /** "Nom du poste", "Nom d'utilisateur", "Nom et prénom du responsable": the name of another. */
@@ -31,6 +31,11 @@ export const namesFrenchThing = (text: string): boolean =>
 export const asksOtherFrenchName = (text: string): boolean =>
   OTHER_NAME.test(text) || namesFrenchThing(text);
 
+const OF_ANOTHER =
+  '(?:du|de la|de votre|de ton) (?:parrain|marraine|recruteu(?:r|se)|r[ée]f[ée]rente?|r[ée]f[ée]rence|manage(?:r|use)|responsable|coll[èe]gue|sup[ée]rieure?|tut(?:eur|rice))';
+const OF_JOB =
+  "souhait[ée]e?s?|d[ée]sir[ée]e?s?|pr[ée]f[ée]r[ée]e?s?|recherch[ée]e?s?|(?:du|de) (?:poste|travail|stage|mission)|de l'(?:emploi|entreprise|employeur|offre)";
+
 /** What a label holding a field's word asks for instead, which is asked. */
 const ANOTHER: Partial<Record<FieldKey, RegExp>> = {
   // "Adresse IP", "Adresse du site"; "Adresse de votre e-mail" has no label of its own.
@@ -38,7 +43,21 @@ const ANOTHER: Partial<Record<FieldKey, RegExp>> = {
   // "Êtes-vous mobile ?", "Avez-vous un ordinateur portable ?", "Développement mobile", and the
   // country's code or kind of phone.
   phone: words(
-    '(?:[êe]tes-vous|es-tu|[êe]tre) (?:\\S+ )?mobile|g[ée]ographique(?:ment)?|d[ée]veloppement|d[ée]veloppeur|applications?|applis?|ordinateur|pc|indicatif|type de|op[ée]rateur|syst[èe]me',
+    '(?:[êe]tes-vous|es-tu|[êe]tre) (?:\\S+ )?mobile|g[ée]ographique(?:ment)?|d[ée]veloppement|d[ée]veloppeur|applications?|applis?|ordinateur|pc|indicatif|type de|op[ée]rateur|syst[èe]me|' +
+      OF_ANOTHER,
+  ),
+  // "Téléphone du parrain", "E-mail de votre recruteur": of the person who recommends or hires.
+  email: words(OF_ANOTHER),
+  // The place wanted or the job's, not where the person lives.
+  city: words(OF_JOB),
+  postalCode: words(OF_JOB),
+  // "Date de début du poste actuel", "de la formation": a date of the past.
+  startDate: words(
+    '(?:poste|emploi|contrat|travail) (?:actuel|pr[ée]c[ée]dent|occup[ée])|dernier (?:poste|emploi)|formation|[ée]tudes|scolarit[ée]',
+  ),
+  // "Parrainage" is also a colleague's recommendation.
+  sponsorship: words(
+    'nom|salari[ée]e?|collaborat\\p{L}*|coll[èe]gue|code|ami|amie|coopt\\p{L}*|programme|employ[ée]e?',
   ),
   country: words('indicatif|code (?:du )?pays|pr[ée]fixe|hors du pays'),
   // "État d'avancement", "État actuel de vos études", "Mobilité en province", "En région parisienne".

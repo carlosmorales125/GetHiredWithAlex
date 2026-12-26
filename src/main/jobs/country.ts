@@ -2861,6 +2861,16 @@ export function jobCountryOf(posting: JobCountryInput): CountryCode | null {
   const input = { ...posting, location: posting.location.replace(/\bCI ?\/ ?CD\b/gi, ' ') };
   const text = normalize(input.location);
   if (NOT_MAINLAND.test(text)) return null;
+  // "Dakar / Abidjan" is in two countries. One in the US beside another is read as before.
+  if (input.location.includes('/')) {
+    const codes = new Set(
+      input.location
+        .split('/')
+        .map((location) => placeOf({ location, url: '', formLanguage: '', home: null }))
+        .filter((code) => code !== null),
+    );
+    if (codes.size > 1 && !codes.has('US')) return null;
+  }
   // Only a US state after a comma ("Odessa, TX", "Odessa, Texas") overrides: the US town.
   if (DISPUTED.test(text)) return fromStateCode(input.location) ?? fromStateName(input.location);
   if (UKRAINE.test(text)) {

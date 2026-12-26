@@ -324,7 +324,14 @@ describe('the address', () => {
     }
     // A yes or no about the country is not the country, and the permission to work still fills.
     expect(fill('¿Puede trabajar en el interior del país?', on)).toBe('ask');
-    expect(fill('¿Tiene permiso para trabajar dentro del país?', on)).toBe('sí');
+    // Only from leave to work saved for Panama: the profile's is for the US.
+    const leave = '¿Tiene permiso para trabajar dentro del país?';
+    expect(fill(leave, on)).toBe('ask');
+    const items = [
+      ...on.items.filter(({ kind }) => kind !== 'authorization'),
+      item('authorization', { country: 'PA', authorized: 'yes' }),
+    ];
+    expect(fill(leave, { ...on, items })).toBe('sí');
     const options = ['Bethania', 'La Chorrera'];
     expect(fill({ label: 'Distrito', type: 'select', options }, on)).toBe('ask');
   });

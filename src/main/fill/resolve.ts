@@ -214,7 +214,8 @@ const namesOf = (country: string) => {
  * The work permission for the country a question names, or the only one there is. For a job in
  * Canada or Haiti only one saved for the country the question names (`namedPlaces`), or for the
  * job's where it names none: leave to work in Canada says nothing about the UK. One saved with no
- * country counts only for a question that names none.
+ * country counts only for a question that names none. Elsewhere the only one saved is taken too,
+ * but never for another country than its own.
  */
 function authorizationFor(
   items: readonly PersonalItem[],
@@ -237,7 +238,13 @@ function authorizationFor(
     ({ data }) => data.country && namesOf(data.country).some((name) => holds(label, name)),
   );
   if (named.length === 1) return named[0];
-  return all.length === 1 && named.length === 0 ? all[0] : undefined;
+  const only = all.length === 1 && named.length === 0 ? all[0] : undefined;
+  const saved = only && countryCodeOf(only.data.country);
+  if (!saved) return only;
+  // Leave to work in one country says nothing about another, whether the question names it or not.
+  const { countries } = namedPlaces(written);
+  if (countries.size > 0) return countries.size === 1 && countries.has(saved) ? only : undefined;
+  return jobCountry && jobCountry !== saved ? undefined : only;
 }
 
 /** Years: with one skill when the question names it, else counted from the jobs. */
@@ -367,7 +374,8 @@ function lookUp(
     items,
     label,
     key === 'atLeast18' ? null : profile.jobCountry,
-    written,
+    // The age is the same everywhere.
+    key === 'atLeast18' ? '' : written,
   );
   // In the order the job's country writes names in the form's language.
   const namesFamilyFirst = () => familyFirst(profile.jobCountry, language, profile.packs);
@@ -553,7 +561,12 @@ function lookUp(
       if (asksPayNow(label, language)) return null;
       // "Salario mensual" from a yearly amount would be twelve times off: asked.
       if (availability && !payPeriodFits(label, language, availability.data)) return null;
-      const amount = availability?.data.salaryAmount ?? availability?.data.hourlyRate;
+      // "En K€": thousands, which Your details don't keep.
+      if (IN_THOUSANDS.test(written)) return null;
+      const hourly = PER_HOUR.test(written) && !PER_LONGER.test(written);
+      const amount = hourly
+        ? availability?.data.hourlyRate
+        : (availability?.data.salaryAmount ?? availability?.data.hourlyRate);
       return amount === null || amount === undefined ? null : text(String(amount), availability);
     }
     case 'heardAbout':
@@ -676,6 +689,14 @@ const PAY_PERIODS: Partial<Record<FormLanguage, Record<'month' | 'year', readonl
   },
   fr: { month: FRENCH_MONTHLY, year: FRENCH_YEARLY },
 };
+
+const IN_THOUSANDS =
+  /(?<![\p{L}\p{N}])k ?(?:€|£|\$|eur(?:os?)?|usd|cad|chf)(?![\p{L}\p{N}])|[€£$] ?k(?![\p{L}\p{N}])|(?<!\p{L})(?:in thousands|en milliers)(?!\p{L})/iu;
+/** Pay by the hour, unless the field takes a longer period too ("Hourly or annual"). */
+const PER_HOUR =
+  /(?<!\p{L})(?:hourly|(?:per|an) hour|horaire|(?:de l['’]|par )heure)(?!\p{L})|\/ ?h(?:ou)?r?(?!\p{L})/iu;
+const PER_LONGER =
+  /(?<!\p{L})(?:annual\p{L}*|yearly|year|monthly|month|weekly|salaried|annuel\p{L}*|mensuel\p{L}*|an|mois)(?!\p{L})/iu;
 
 /** Whether the pay in Your details is for the period a pay field names, if it names one. */
 function payPeriodFits(

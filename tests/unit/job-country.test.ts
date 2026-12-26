@@ -1144,6 +1144,25 @@ describe('jobCountryOf, Cameroon and Gabon', () => {
   });
 });
 
+describe('jobCountryOf, Mali and Burkina Faso', () => {
+  it.each<[string, string | null]>([
+    ['Bamako, Mali', 'ML'],
+    ['Ségou', 'ML'],
+    ['Gao, ML', 'ML'],
+    ['Ouagadougou', 'BF'],
+    ['Bobo-Dioulasso, Burkina Faso', 'BF'],
+    ['Kadiogo', 'BF'],
+    ['ML', null],
+    ['Remote, ML', null],
+    ['San Francisco, ML', null],
+    ['Remote, BF', null],
+    ['San', null],
+    ['Nara', 'JP'],
+  ])('%s', (location, country) => {
+    expect(jobCountryOf({ location, url: '', formLanguage: 'fr', home: null })).toBe(country);
+  });
+});
+
 describe('jobCountryOf, Ecuador and Uruguay', () => {
   it('reads their cities, and leaves shared names to the place beside them', () => {
     const cases: [string, string | null][] = [

@@ -95,6 +95,8 @@ const CITIES: Record<CountryCode, string[]> = {
     'Sapporo',
     'Fukuoka',
     'Kyoto',
+    // Mali has a région of the same name.
+    'Nara',
     'Kobe',
     'Sendai',
     'Hiroshima',
@@ -1289,6 +1291,68 @@ const CITIES: Record<CountryCode, string[]> = {
     'Owendo',
     'Akanda',
   ],
+  // Mali and Burkina Faso, whose régions come from `FORM_OVERRIDES`. Gao, Kita, Nioro, San and some of
+  // Burkina's régions are AMBIGUOUS_PLACES. Left out: Kati, Kaya, Dori, Manga, Yako, Léo and Pô (given
+  // names, words, or other countries' places), and Plateau-Central (Haiti's and France's too).
+  ML: [
+    'Bamako',
+    'Ségou',
+    'Segou',
+    'Timbuktu',
+    'Tombouctou',
+    'Koulikoro',
+    'Sikasso',
+    'Kayes',
+    'Mopti',
+    'Koutiala',
+    'Bougouni',
+    'Bandiagara',
+    'Douentza',
+    'Kidal',
+    'Taoudénit',
+    'Taoudenni',
+    'Niono',
+    'Yanfolila',
+    'Loulo',
+    'Badalabougou',
+    'Hamdallaye ACI 2000',
+    'ACI 2000',
+    'Nioro du Sahel',
+  ],
+  BF: [
+    'Ouagadougou',
+    'Ouaga',
+    'Bobo-Dioulasso',
+    'Koudougou',
+    'Ouahigouya',
+    'Banfora',
+    'Dédougou',
+    'Dedougou',
+    "Fada N'Gourma",
+    'Fada N’Gourma',
+    'Fada Ngourma',
+    'Tenkodogo',
+    'Houndé',
+    'Gaoua',
+    'Koupéla',
+    'Ziniaré',
+    'Djibo',
+    'Pouytenga',
+    'Diapaga',
+    'Orodara',
+    'Niangoloko',
+    'Tougan',
+    'Kongoussi',
+    'Kombissiri',
+    'Zorgho',
+    'Boulsa',
+    'Bogandé',
+    'Gorom-Gorom',
+    'Essakane',
+    'Ouaga 2000',
+    'Hauts-Bassins',
+    'Boucle du Mouhoun',
+  ],
   // El Salvador and Honduras. San Salvador, Santa Ana, San Miguel, La Unión, Colón, Cortés and others
   // are AMBIGUOUS_PLACES. Left out, since other countries have them too: Quezaltepeque, San Marcos;
   // El Progreso, Villanueva, Trujillo, San Lorenzo, Tela (a Spanish word). "San Francisco Morazán"
@@ -1919,6 +1983,8 @@ const WORLD_TLDS = new Set([
   'ga',
   'gq',
   'st',
+  // Mali's, given away to anyone for years; `.gouv.ml` is its government's (`fromHost`).
+  'ml',
 ]);
 
 /** The 50 US states and DC. Territories and freely associated states (MH, PW, FM...) are left out. */
@@ -2068,6 +2134,22 @@ const PLACES: Record<CountryCode, string[]> = {
     'South West',
   ],
   GA: ['Moanda', 'Gamba', 'Estuaire', 'Nyanga'],
+  // San is left out: "San Francisco, ML" is machine learning.
+  ML: ['Gao', 'Kita', 'Nioro', 'Nara', 'Kati', 'Dioïla', 'Dioila', 'Ménaka', 'Menaka', 'Sadiola'],
+  BF: [
+    'Bobo',
+    'Kaya',
+    'Dori',
+    'Manga',
+    'Fada',
+    'Yako',
+    'Réo',
+    'Léo',
+    'Pô',
+    'Nouna',
+    'Boromo',
+    'Diébougou',
+  ],
   // "SV" is Savona's code too, and "HN" Hanoi's.
   SV: [
     'San Salvador',
@@ -2192,8 +2274,19 @@ function fromTownAndRegion(location: string): CountryCode | null {
 
 /** Codes read only after a place of the country (`PLACES`): elsewhere they are other regions' names. */
 // "CI" is also continuous integration, the Channel Islands and Carbonia-Iglesias, and "SN" Saxony.
-// "CM" is Campeche, centimetres and a content manager, and "GA" Georgia in the US.
-const CODE_NEEDS_PLACE: ReadonlySet<string> = new Set(['CI', 'CM', 'GA', 'MC', 'NI', 'PA', 'SN']);
+// "CM" is Campeche, centimetres and a content manager, "GA" Georgia in the US, "ML"
+// machine learning and "BF" Black Friday.
+const CODE_NEEDS_PLACE: ReadonlySet<string> = new Set([
+  'BF',
+  'CI',
+  'CM',
+  'GA',
+  'MC',
+  'ML',
+  'NI',
+  'PA',
+  'SN',
+]);
 
 /**
  * Countries whose regions have names every country uses (Cameroon's "Est", "North West", "Littoral",
@@ -2261,7 +2354,10 @@ const FROSINONE = /(^| )(frosinone|cassino|anagni|alatri|sora|ceccano|ferentino)
 
 /** Streets and squares named after a country ("Calle Uruguay", "Praça do Equador"). */
 const NAMED_AFTER =
-  /(?<![\p{L}\p{N}])(?:calle|avenida|av\.?|plaza|paseo|rua|pra[çc]a|rue|avenue|place)\s+(?:(?:rep[úu]blica|de|del|do|du|d[eo] la|oriental)\s+)*(?:ecuador|equador|équateur|equateur|uruguay|uruguai|honduras|el salvador|paraguay|paraguai|venezuela|nicaragua|panam[áa]|s[ée]n[ée]gal|c[ôo]te d['’]ivoire|monaco|cameroun|cameroon|gabon)(?![\p{L}\p{N}])/giu;
+  /(?<![\p{L}\p{N}])(?:calle|avenida|av\.?|plaza|paseo|rua|pra[çc]a|rue|avenue|place)\s+(?:(?:rep[úu]blica|de|del|do|du|d[eo] la|oriental)\s+)*(?:ecuador|equador|équateur|equateur|uruguay|uruguai|honduras|el salvador|paraguay|paraguai|venezuela|nicaragua|panam[áa]|s[ée]n[ée]gal|c[ôo]te d['’]ivoire|mali|burkina(?: faso)?|monaco|cameroun|cameroon|gabon)(?![\p{L}\p{N}])/giu;
+
+/** Towns of Croatia and Serbia whose first word is "small": "Mali Lošinj", "Mali Iđoš", "Mali Zvornik". */
+const SMALL_TOWN = /(?<![\p{L}\p{N}])mali (?:lo[šs]inj|i[đd]o[šs]|zvornik)(?![\p{L}\p{N}])/giu;
 
 /** Words of Indonesian addresses that no US place has. */
 const INDONESIAN_WORDS = /(^| )(kota|kabupaten|kab|kecamatan|kelurahan|jl|jalan)( |$)/;
@@ -2522,6 +2618,19 @@ const AMBIGUOUS_PLACES = new Set(
     // Provinces of Gabon that are also an ordinary French word and a township of Cape Town.
     'estuaire',
     'nyanga',
+    // Mali's: San (Spanish saints' towns), Kita (wards of Osaka and Tokyo), Gao (a surname, an
+    // agency) and Nioro (Senegal's Nioro du Rip). Burkina's: a surname, and names of rivers and lands
+    // that Mali or Niger have too.
+    'san',
+    'kita',
+    'gao',
+    'nioro',
+    'nando',
+    'liptako',
+    'sirba',
+    'soum',
+    'sourou',
+    'tapoa',
     // Départements of Haiti that are only points of the compass, or a beach of Grenada.
     'centre',
     'nord',
@@ -2843,6 +2952,7 @@ function fromCountryName(location: string): CountryCode | null {
     .replace(/\bsan salvador\b/gi, ' ')
     .replace(NAMED_AFTER, ' ')
     .replace(NAMED_AFTER_CANADA, ' ')
+    .replace(SMALL_TOWN, ' ')
     .replace(PANAMA_CITY, ' ');
   for (const phrase of phrases(worded)) {
     if (phrase.length < 3 || phrase === 'georgia') continue;
@@ -2935,6 +3045,8 @@ function fromHost(url: string): CountryCode | null {
   const tld = host?.split('.').at(-1);
   // ".co" is sold worldwide, but these names under it are Colombia's.
   if (host && /\.(?:com|gov|edu|org)\.co$/.test(host)) return 'CO';
+  // ".ml" was given away worldwide, but only Mali's government uses ".gouv.ml".
+  if (host && /(?:^|\.)gouv\.ml$/.test(host)) return 'ML';
   if (!tld || !/^[a-z]{2}$/.test(tld) || WORLD_TLDS.has(tld)) return null;
   const code = tld === 'uk' ? 'GB' : tld.toUpperCase();
   return ADDRESS_COUNTRIES.includes(code) ? code : null;

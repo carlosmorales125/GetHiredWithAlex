@@ -81,6 +81,8 @@ test('starts over when Alex can no longer read its key, keeping the old data asi
   userData,
 }) => {
   const first = await launch();
+  // Made by the background worker, which can start after the window.
+  await expect.poll(() => existsSync(join(userData, 'checkpoints.db'))).toBe(true);
   await first.app.close();
   writeFileSync(join(userData, 'secrets.bin'), 'not readable by the keychain');
 

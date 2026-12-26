@@ -778,6 +778,9 @@ const WORD = /[\p{L}\p{M}\p{N}]/u;
 const ARABIC = /^\p{Script=Arabic}/u;
 /** The Arabic "and" or "then", alone or with "the", which is written together with the next word. */
 const ARABIC_AND = /(?<![\p{L}\p{M}\p{N}])[وف](?:ال)?$/u;
+/** The same "and" in front of any Arabic word. A word that only starts so stops Alex at worst. */
+const ARABIC_JOINED = /(?<![\p{L}\p{M}\p{N}])[وف](?=\p{Script=Arabic}{2})/u;
+const LONE_ARABIC_AND = /(?<![\p{L}\p{M}\p{N}])[وف](?:ال)?(?![\p{L}\p{M}\p{N}])/gu;
 
 /**
  * Where a phrase stands in a text, as whole words (anywhere, in scripts without spaces). An Arabic
@@ -876,7 +879,7 @@ function leavesWords(text: string, phrases: readonly string[]): boolean {
   for (const phrase of [...phrases].sort((a, b) => b.length - a.length))
     for (const [start, end] of spans(rest, phrase).reverse())
       rest = `${rest.slice(0, start)} ${rest.slice(end)}`;
-  return /\p{L}/u.test(rest);
+  return /\p{L}/u.test(rest.replace(LONE_ARABIC_AND, ' '));
 }
 
 /**
@@ -888,7 +891,8 @@ function saysMore(name: string): boolean {
   const text = compare(name);
   const has = (words: readonly string[]) => words.some((word) => spans(text, word).length > 0);
   // "&" and "+" are no letters, so the compared text has lost them.
-  const joined = has(CONTINUE_WORDS) && (has(AND_WORDS) || /[&+]/.test(name));
+  const joined =
+    has(CONTINUE_WORDS) && (has(AND_WORDS) || ARABIC_JOINED.test(text) || /[&+]/.test(name));
   return (
     (has(SAVE_WORDS) || joined) && leavesWords(text, [...lists.goOn, ...AND_WORDS, ...SAVED_THINGS])
   );

@@ -354,6 +354,11 @@ describe('a save or continue button that does more than that', () => {
       'Continuar y remitir',
       'Weiter und übermitteln',
       'Продолжить и передать',
+      // The Arabic "and" is part of the next word.
+      'متابعة ونقل',
+      'متابعة والنقل',
+      'نقل ومتابعة',
+      'التالي فنقل',
     ])
       expect(button(name), name).not.toBe('go_on');
   });
@@ -385,6 +390,9 @@ describe('a save or continue button that does more than that', () => {
       'Lưu thay đổi',
       'حفظ التغييرات',
       'حفظ كمسودة',
+      'حفظ ومتابعة',
+      'حفظ واستمرار',
+      'متابعة وحفظ',
       'تبدیلیاں محفوظ کریں',
       'बदलाव सहेजें',
       '保存更改',

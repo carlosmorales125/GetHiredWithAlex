@@ -1090,6 +1090,10 @@ const FRENCH_CODES: ReadonlyMap<readonly RegExp[], string> = new Map<readonly Re
   [FRENCH_SHAPES.ci, '225'],
   [FRENCH_SHAPES.sn, '221'],
   [FRENCH_SHAPES.ht, '509'],
+  [FRENCH_SHAPES.cm, '237'],
+  [FRENCH_SHAPES.ga, '241'],
+  [FRENCH_SHAPES.ml, '223'],
+  [FRENCH_SHAPES.bf, '226'],
 ]);
 /** "00225 07 01 02 03 04", with the code written apart: a phone in any field, as after "+". */
 const isFrenchPhoneAfter00 = (text: string) =>
@@ -1361,7 +1365,7 @@ const FRENCH_ID_WORD =
   /(?<![\p{L}\p{N}])(?:pi[èe]ce d['’]identit[ée]|s[ée]curit[ée] sociale|(?:n[°o]|num[ée]ro) (?:de )?s[ée]cu|carte vitale|(?:num[ée]ro|n[°o]|matricule) fiscale?|assurance (?:sociale|maladie)|social insurance|health card|compte contribuable|titre de s[ée]jour)(?![\p{L}\p{N}])/iu;
 /** In capitals only: "sin" is Spanish and "nas" Portuguese. */
 const FRENCH_ID_CAPS =
-  /(?<![\p{L}\p{N}])(?:NNI|CNPS|CMU|NCC|NIN|IPRES|NINEA|SIN|NAS|NINU|CINU|CIN|NIR|OHIP|RAMQ|UCI)(?![\p{L}\p{N}])/u;
+  /(?<![\p{L}\p{N}])(?:NNI|CNPS|CNSS|CNAMGS|INPS|CANAM|NINA|CNIB|IFU|NIU|NIP|CMU|NCC|NIN|IPRES|NINEA|SIN|NAS|NINU|CINU|CIN|NIR|OHIP|RAMQ|UCI)(?![\p{L}\p{N}])/u;
 const namesAnId = (text: string) =>
   FRENCH_ID_WORD.test(text) ||
   FRENCH_ID_CAPS.test(text) ||

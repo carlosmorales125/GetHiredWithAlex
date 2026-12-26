@@ -84,6 +84,21 @@ const PHONES: [CountryCode, string, string, string[], number, number[][]][] = [
       [2, 2, 2, 2],
     ],
   ],
+  [
+    'CM',
+    '237',
+    '',
+    ['65', '67', '69', '62', '22', '23', '24'],
+    7,
+    [
+      [1, 2, 2, 2, 2],
+      [3, 2, 2, 2],
+      [3, 3, 3],
+    ],
+  ],
+  ['GA', '241', '0', ['11', '62', '65', '66', '74', '77'], 6, [[2, 2, 2, 2]]],
+  ['ML', '223', '', ['20', '44', '65', '76', '90', '83'], 6, [[2, 2, 2, 2]]],
+  ['BF', '226', '', ['01', '07', '25', '51', '64', '70', '78'], 6, [[2, 2, 2, 2]]],
   ['FR', '33', '0', ['1', '2', '3', '4', '5', '6', '7', '9'], 8, [[1, 2, 2, 2, 2]]],
   ['MC', '377', '', ['93', '97', '99', '61', '45'], 6, [[2, 2, 2, 2]]],
   ['CA', '1', '', ['4162', '5145', '6043', '4389', '9026'], 6, [[3, 3, 4]]],
@@ -193,6 +208,18 @@ describe('long lines and repeated names', () => {
     ...['Carte de séjour', 'Passeport', 'N° permis de conduire', 'Permis de conduire', 'NEPH'],
     ...['Numéro fiscal', 'Compte contribuable', 'NCC', 'NINEA', 'NINU', 'CIN', 'N° étranger'],
     ...['N° de compte', 'Compte Wave', 'RIB', 'SIN', 'Social insurance number', 'Health card'],
+    ...[
+      'NIU',
+      'NIP',
+      'NINA',
+      'CNIB',
+      'IFU',
+      'CNSS',
+      'CNAMGS',
+      'INPS',
+      'Identifiant unique',
+      'Carte AMO',
+    ],
     ...['UCI', 'PR card', 'Transit number', 'Extrait de naissance n° ', 'N° ', 'Carte vitale'],
   ];
   const PARTS = [
@@ -206,6 +233,7 @@ describe('long lines and repeated names', () => {
       '250 000 salariés ',
       'F CFA ',
     ],
+    ...['76 12 34 56 ', '6 71 23 45 67 ', '12-0345-1990', '1 28 ', 'P0'],
     ...['1 85 05 78 006 084 ', '1 85 ', '2A', '1/1/2019 ', 'Sécurité sociale ', 'CNPS ', 'CNI '],
   ];
   const slow = (lines: string[], most: number) =>

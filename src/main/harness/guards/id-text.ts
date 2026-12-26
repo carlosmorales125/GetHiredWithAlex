@@ -248,6 +248,12 @@ export const FRENCH_SHAPES = {
   ci: [/^225(?:0[157]|2[157])\d{8}$/, /^(?:00225)?(?:0[157]|2[157])\d{8}$/],
   sn: [/^221(?:7[025-8]|3[0236])\d{7}$/, /^(?:00221)?(?:7[025-8]|3[0236])\d{7}$/],
   ht: [/^509(?:[23]\d|4[0-3]|9[6-9])\d{6}$/, /^(?:00509)?(?:[23]\d|4[0-3]|9[6-9])\d{6}$/],
+  // Cameroon's nine digits (mobiles 6, landlines 2), and Gabon's eight after +241, where the 0 is
+  // often kept; at home nine with it, or the eight of before 2024.
+  cm: [/^237(?:6[25-9]|2[234])\d{7}$/, /^(?:(?:00)?237)?(?:6[25-9]|2[234])\d{7}$/],
+  ga: [/^2410?(?:1|6[0256]|7[4-7])\d{6,7}$/, /^(?:(?:00)?2410?|0)(?:1\d|6[0256]|7[4-7])\d{6}$/],
+  ml: [/^223(?:[2-7]\d|8[239]|9\d)\d{6}$/, /^(?:(?:00)?223)?(?:[2-7]\d|8[239]|9\d)\d{6}$/],
+  bf: [/^226(?:0[1-7]|2[045]|[5-7]\d)\d{6}$/, /^(?:(?:00)?226)?(?:0[1-7]|2[045]|[5-7]\d)\d{6}$/],
   ca: [/^1[2-9]\d{9}$/, /^(?:001|1)?[2-9]\d{9}$/],
 } satisfies Record<string, [RegExp, RegExp]>;
 
@@ -276,7 +282,7 @@ export const AFTER_PLUS = [
   ...Object.values(CENTRAL_AMERICAN_SHAPES).map(([international]) => international),
   // Spain's and Mexico's (`ES_MX_SHAPES`).
   ...Object.values(ES_MX_SHAPES).map(([international]) => international),
-  // Those of France, Monaco, Ivory Coast, Senegal, Haiti and Canada (`FRENCH_SHAPES`).
+  // Those of the French-speaking countries and Canada (`FRENCH_SHAPES`).
   ...Object.values(FRENCH_SHAPES).map(([international]) => international),
 ];
 

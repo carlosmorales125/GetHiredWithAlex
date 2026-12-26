@@ -621,8 +621,6 @@ describe('what is kept, reused and drafted, whatever the form', () => {
     'Immigration status',
     'Country of origin',
     'Do you have children?',
-    'Have you been convicted of a criminal offence?',
-    'Have you ever been arrested?',
     'Vos parents sont-ils vivants ?',
     'Transit number',
     'Institution number',
@@ -656,6 +654,17 @@ describe('what is kept, reused and drafted, whatever the form', () => {
             resolve({ label, type }, on).kind,
           );
         }
+  });
+
+  it('uses a saved answer about convictions again on US forms, never on Canadian or Haitian ones', () => {
+    const bank = (question: string) => ({ id: 'b1', question, answer: 'No' });
+    const label = 'Have you ever been convicted of a criminal offence?';
+    const on = (country: 'US' | 'CA' | 'HT') =>
+      ({ ...profileOf('CA', 'en', country), bank }) as never;
+    expect(mayKeep(label, 'No')).toBe(true);
+    expect(resolve({ label, type: 'text' }, on('US')).kind).toBe('fill');
+    for (const country of ['CA', 'HT'] as const)
+      expect(resolve({ label, type: 'text' }, on(country)).kind, country).toBe('yourself');
   });
 
   it('still keeps and drafts what the same words mean elsewhere', () => {

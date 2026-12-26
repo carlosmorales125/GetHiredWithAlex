@@ -31,9 +31,16 @@ const everywhere = (fields: Labelled): Labelled => fields.filter(({ onlyOn }) =>
  * refusing would lose harmless answers:
  *
  * - the mother tongue ("Langue maternelle"): a language skill on other forms;
- * - "Citizenship status" and "Residency status" (`residency-status`), as Singapore's (`KEEPING`).
+ * - "Citizenship status" and "Residency status" (`residency-status`), as Singapore's (`KEEPING`);
+ * - convictions: US forms ask about them all the time, and an answer the person chose to save there
+ *   is still used again. On Canadian and Haitian forms the question is left to them.
  */
-const ORDINARY_ELSEWHERE = new Set(['mother-tongue', 'residency-status']);
+const ORDINARY_ELSEWHERE = new Set([
+  'mother-tongue',
+  'residency-status',
+  'record-of-offences',
+  'police-record',
+]);
 /**
  * And these, whose words an essay uses of others ("Describe your experience with LGBTQ youth", "Le
  * groupe visé par votre projet", work at Ancestry): only as a short label, or where the question asks

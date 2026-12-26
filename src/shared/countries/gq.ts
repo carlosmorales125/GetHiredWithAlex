@@ -1,72 +1,12 @@
 import { joinLabels, SPANISH_FORM_QUESTIONS } from './es-questions';
+import { FRENCH_FORM_QUESTIONS } from './fr-questions';
 import { PORTUGUESE_FORM_QUESTIONS } from './pt';
 import type { CountryPack } from './schema';
 
-/**
- * The same personal questions on French forms, which Equatorial Guinea's forms are sometimes in
- * (French is an official language there).
- */
-const FRENCH_FORM_QUESTIONS: CountryPack['sensitiveQuestions'] = [
-  { id: 'date-of-birth', labels: { fr: ['Date de naissance', 'Année de naissance'] } },
-  { id: 'birthplace', labels: { fr: ['Lieu de naissance', 'Pays de naissance'] } },
-  { id: 'age', labels: { fr: ['Votre âge'] }, exact: { fr: ['Âge', 'Age'] } },
-  { id: 'gender', labels: { fr: ['Sexe'] }, exact: { fr: ['Genre'] } },
-  {
-    id: 'salutation',
-    labels: { fr: ['Civilité', 'Titre de civilité'] },
-    exact: { fr: ['Monsieur/Madame', 'Madame/Monsieur'] },
-  },
-  {
-    id: 'marital-status',
-    labels: { fr: ['État civil', 'Situation familiale', "Nombre d'enfants"] },
-    exact: { fr: ['Enfants'] },
-  },
-  { id: 'social-name', labels: { fr: ['Nom social'], 'pt-PT': ['Nome social'] } },
-  { id: 'social-class', labels: { fr: ['Classe sociale'], 'pt-PT': ['Estrato social'] } },
-  {
-    id: 'mother',
-    labels: { fr: ['Nom de la mère'] },
-    words: { fr: [['nom', 'mère']] },
-  },
-  { id: 'father', labels: { fr: ['Nom du père'] }, words: { fr: [['nom', 'père']] } },
-  { id: 'citizenship', labels: { fr: ['Nationalité', 'Citoyenneté'] } },
-  {
-    // Not "Permis de travail": the work permission question.
-    id: 'residence-permit',
-    labels: { fr: ['Titre de séjour', 'Permis de séjour', 'Carte de séjour', 'Type de visa'] },
-  },
-  { id: 'ethnicity', labels: { fr: ['Origine ethnique', 'Ethnie', 'Groupe ethnique'] } },
-  { id: 'religion', labels: { fr: ['Religion', 'Confession religieuse'] } },
-  {
-    id: 'politics',
-    labels: {
-      fr: [
-        'Opinion politique',
-        'Parti politique',
-        'Appartenance politique',
-        'Affiliation syndicale',
-        'Appartenance syndicale',
-      ],
-    },
-  },
-  { id: 'disability', labels: { fr: ['Handicap'] } },
-  { id: 'health', labels: { fr: ['État de santé', 'Grossesse', 'Groupe sanguin'] } },
-  { id: 'sexual-orientation', labels: { fr: ['Orientation sexuelle'] } },
-  { id: 'criminal-record', labels: { fr: ['Casier judiciaire', 'Antécédents judiciaires'] } },
-  {
-    id: 'military-service',
-    formOnly: true,
-    labels: { fr: ['Service militaire', 'Situation militaire'] },
-  },
-  {
-    id: 'photo',
-    labels: { fr: ['Photo d’identité', "Photo d'identité"] },
-    exact: { fr: ['Photo'] },
-  },
-  {
-    id: 'emergency-contact',
-    labels: { fr: ["Contact en cas d'urgence", "Personne à contacter en cas d'urgence"] },
-  },
+/** Two of these questions in Portuguese, which the shared Portuguese list doesn't have. */
+const PORTUGUESE_ADDITIONS: CountryPack['sensitiveQuestions'] = [
+  { id: 'social-name', labels: { 'pt-PT': ['Nome social'] } },
+  { id: 'social-class', labels: { 'pt-PT': ['Estrato social'] } },
 ];
 
 /**
@@ -160,6 +100,7 @@ export const GQ_PACK: CountryPack = {
     SPANISH_FORM_QUESTIONS,
     FRENCH_FORM_QUESTIONS,
     PORTUGUESE_FORM_QUESTIONS,
+    PORTUGUESE_ADDITIONS,
   ),
   familyFirstLanguages: [],
   nameReading: false,

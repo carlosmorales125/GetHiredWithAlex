@@ -103,6 +103,8 @@ describe('what no model writes or reads', () => {
       'Describe your experience with immigration law',
       'What are your strongest convictions about design?',
       'How do you help customers?',
+      // "District", which starts as "jail" does.
+      'আপনার জেলা সম্পর্কে বলুন',
       'Tell us about a residency you completed',
     ]) {
       expect(draftRefusal(text), text).toBeNull();

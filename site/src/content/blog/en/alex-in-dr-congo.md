@@ -36,7 +36,7 @@ This release changes that. Alex fills in what your details answer and hands the 
 - **Your health and family:** a disability, your health, pregnancy, your date and place of birth, your age, your état civil, your children, your parents' names and the "personne à contacter".
 - **Your record:** your casier judiciaire and an attestation de bonne vie et mœurs.
 
-Congolese law treats many of these as private. The [Code du numérique of 2023](https://droitnumerique.cd/wp-content/uploads/2024/08/Code-du-numerique-I-RD-Congo.pdf) forbids processing data about your ethnic origin, beliefs, politics, union, health or convictions, with some exceptions. The [Labour Code](https://faolex.fao.org/docs/pdf/cng207533.pdf) says that sex, état civil, religion, political opinion, ethnic group or pregnancy are no valid reason to dismiss someone. The rest of the list is Alex's own rule.
+Congolese law treats many of these as private. The [Code du numérique of 2023](https://droitnumerique.cd/wp-content/uploads/2024/08/Code-du-numerique-I-RD-Congo.pdf) forbids processing data about your ethnic origin, beliefs, politics, union, health or criminal convictions, with some exceptions. The [Labour Code](https://faolex.fao.org/docs/pdf/cng207533.pdf) says that sex, état civil, religion, political opinion, ethnic group or pregnancy are no valid reason to dismiss someone. The rest of the list is Alex's own rule.
 
 When a form asks any of these, Alex leaves the field empty and lists it under **"Fill these in yourself before you send"**, with the form's own label. You type those answers yourself, in the browser window.
 

@@ -2378,13 +2378,17 @@ const holdsBirthYear = (value: string) => {
 };
 /** "Lieu et date de naissance : Goma, 12.03.1990", "Date and place of birth: Goma, on 12/03/1990". */
 const BORN_WHERE_AND_WHEN =
-  /(?<!\p{L})(?:lieu et date|date et lieu|place and date|date and place) (?:de |of )(?:naissance|birth) ?:? ?\p{L}[\p{L}\p{M} .'’()-]{1,40},?(?: (?:le|on))?$/iu;
+  /(?<!\p{L})(?:lieu et date|date et lieu|place and date|date and place) (?:de |of )(?:naissance|birth) ?[:=–—-]? ?\p{L}[\p{L}\p{M} .,/'’()-]{1,80}?,?(?: (?:le|on))?$/iu;
+/** The label, a place with its country and the words between. */
+const BORN_WHERE_LENGTH = 120;
 /** Whether a whole date stands right after a label of a birth date, with a colon or not. */
 const holdsBirthDate = (value: string) =>
   holdsBirthYear(value) ||
   [...value.matchAll(WHOLE_DATE)].some(({ index }) => {
     const label = value.slice(Math.max(0, index - 60), index).replace(/[\s:=–—-]+$/u, '');
-    if (isBornIn(label.replace(/,$/u, '')) || BORN_WHERE_AND_WHEN.test(label)) return true;
+    if (isBornIn(label.replace(/,$/u, ''))) return true;
+    const longer = value.slice(Math.max(0, index - BORN_WHERE_LENGTH), index);
+    if (BORN_WHERE_AND_WHEN.test(longer.replace(/[\s:=–—-]+$/u, ''))) return true;
     if (!/[\p{L}\p{M}.)]$/u.test(label)) return false;
     return (
       BIRTH_LABEL.test(label) ||

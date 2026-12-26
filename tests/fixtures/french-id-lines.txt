@@ -1008,6 +1008,10 @@ CNI 25 30 64 23
 Lieu et date de naissance : Goma, 12.03.1990
 Date et lieu de naissance : Goma, le 12/03/1990
 Place and date of birth: Goma, 12/03/1990
+Lieu et date de naissance : Goma, RDC, le 12/03/1990
+Date et lieu de naissance : Kinshasa/Gombe, 12/03/1990
+Date and place of birth: Lagos, Nigeria, 12/03/1990
+Lieu et date de naissance : Saint-Jean-de-la-Croix-des-Bois, province du Haut-Katanga, RDC, le 12/03/1990
 
 ## rv-keep
 CNIB: Volunteer coordinator, 2015-2018

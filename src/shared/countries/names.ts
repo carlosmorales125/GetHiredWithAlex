@@ -58,6 +58,8 @@ const SHORT_FORMS: Record<string, CountryCode> = {
   "côte d'ivoire": 'CI',
   "cote d'ivoire": 'CI',
   'cote d’ivoire': 'CI',
+  // Haitian Creole.
+  ayiti: 'HT',
 };
 
 const simplify = (text: string) =>

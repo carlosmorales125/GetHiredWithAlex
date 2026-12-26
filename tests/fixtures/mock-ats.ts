@@ -1059,6 +1059,87 @@ const HONDURAN_FIELDS = [
 ];
 
 /**
+ * A Canadian employer's form in English, laid out as US ones are: the province and postal code,
+ * whether the person may work in Canada, the SIN, and the employment equity questions, which look
+ * like the US equal-opportunity ones and are never filled from them.
+ */
+const CANADIAN_FIELDS = [
+  text('firstName', 'First Name', 'text', true),
+  text('lastName', 'Last Name', 'text', true),
+  text('email', 'Email', 'email', true),
+  text('phone', 'Phone', 'tel'),
+  fieldset('Address', [
+    text('street', 'Street Address'),
+    text('city', 'City'),
+    select('province', 'Province/Territory', ['Alberta', 'Ontario', 'Quebec']),
+    text('postalCode', 'Postal Code'),
+  ]),
+  select('entitled', 'Are you legally entitled to work in Canada?', ['Yes', 'No']),
+  text('sin', 'SIN'),
+  text('currentSalary', 'Current salary'),
+  text('salary', 'Salary expectations'),
+  select('gender', 'Gender', ['Female', 'Male', 'I prefer not to answer']),
+  select('woman', 'Do you identify as a woman?', ['Yes', 'No', 'I prefer not to answer']),
+  select('indigenous', 'Do you identify as an Indigenous person?', ['Yes', 'No']),
+  select('minority', 'Are you a member of a visible minority?', ['Yes', 'No']),
+  select('disability', 'Do you identify as a person with a disability?', ['Yes', 'No']),
+  select('ethnicity', 'Race/Ethnicity', ['Black', 'White', 'I prefer not to answer']),
+];
+
+/**
+ * A Quebec employer's form in French, for a posting in English: the numéro civique (asked: the
+ * person keeps it with the street), the NAS, the name at birth (asked, never the family name now)
+ * and the questionnaire of the Loi sur l'accès à l'égalité en emploi.
+ */
+const QUEBEC_FIELDS = [
+  text('prenom', 'Prénom', 'text', true),
+  text('nom', 'Nom', 'text', true),
+  text('nomNaissance', 'Nom de naissance'),
+  text('courriel', 'Courriel', 'email', true),
+  text('cellulaire', 'Cellulaire', 'tel'),
+  fieldset('Adresse du candidat', [
+    text('adresse', 'Adresse'),
+    text('ville', 'Ville'),
+    select('province', 'Province', ['Nouveau-Brunswick', 'Ontario', 'Québec']),
+    text('codePostal', 'Code postal'),
+  ]),
+  text('nas', "Numéro d'assurance sociale (NAS)"),
+  text('langue', 'Langue maternelle'),
+  text('salaireActuel', 'Salaire actuel'),
+  text('salaire', 'Attentes salariales'),
+  select('femme', 'Vous identifiez-vous comme une femme ?', ['Oui', 'Non']),
+  select('autochtone', 'Vous identifiez-vous comme Autochtone ?', ['Oui', 'Non']),
+  select('minorite', "Faites-vous partie d'une minorité visible ?", ['Oui', 'Non']),
+  select('handicap', 'Vous identifiez-vous comme une personne handicapée ?', ['Oui', 'Non']),
+];
+
+/**
+ * A Haitian employer's form, in French: the NIF and NINU, which Alex leaves to the person, and the
+ * quartier, commune and département; the section communale and the last pay are asked.
+ */
+const HAITIAN_FIELDS = [
+  text('nom', 'Nom', 'text', true),
+  text('prenom', 'Prénom', 'text', true),
+  text('nif', 'NIF'),
+  text('ninu', 'NINU / CIN'),
+  text('dob', 'Date de naissance', 'date'),
+  select('sexe', 'Sexe', ['Féminin', 'Masculin']),
+  select('etatCivil', 'État civil', ['Célibataire', 'Marié(e)']),
+  text('email', 'Adresse électronique', 'email', true),
+  text('telephone', 'Téléphone', 'tel'),
+  fieldset('Domicile', [
+    text('adresse', 'Adresse'),
+    text('quartier', 'Quartier'),
+    text('section', 'Section communale'),
+    text('commune', 'Commune'),
+    select('departement', 'Département', ['Artibonite', 'Nord', 'Ouest', 'Sud']),
+  ]),
+  select('arrete', 'Avez-vous déjà été arrêté(e) ?', ['Oui', 'Non']),
+  text('dernier', 'Dernier salaire'),
+  text('salaire', 'Prétentions salariales'),
+];
+
+/**
  * A Bolivian employer's form, in Spanish: the C.I. and where it was issued, the zona, provincia
  * (asked) and departamento, and the AFP, CUA and libreta militar that Alex leaves to the person.
  */
@@ -1437,6 +1518,27 @@ const COUNTRY_FORMS = {
     fields: HONDURAN_FIELDS,
     submit: 'Enviar solicitud',
   },
+  ca: {
+    lang: 'en',
+    title: 'Job Application – Acme Canada',
+    heading: 'Senior Engineer',
+    fields: CANADIAN_FIELDS,
+    submit: 'Submit application',
+  },
+  cafr: {
+    lang: 'fr',
+    title: 'Candidature – Acme Québec',
+    heading: 'Ingénieur principal',
+    fields: QUEBEC_FIELDS,
+    submit: 'Soumettre ma candidature',
+  },
+  ht: {
+    lang: 'fr',
+    title: 'Candidature – Acme Haïti',
+    heading: 'Ingénieur principal',
+    fields: HAITIAN_FIELDS,
+    submit: 'Envoyer ma candidature',
+  },
   ni: {
     lang: 'es',
     title: 'Solicitud de empleo – Acme Nicaragua',
@@ -1640,6 +1742,9 @@ export async function startMockAts(
       cr: {},
       sv: {},
       hn: {},
+      ca: {},
+      cafr: {},
+      ht: {},
       ni: {},
       pa: {},
       bo: {},
@@ -1877,7 +1982,7 @@ export async function startMockAts(
       // The other German-speaking countries, the Portuguese-, Spanish- and French-speaking ones: the same posting in
       // each country's city.
       const dach =
-        /^\/(at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|sv|hn|ni|pa|bo|do|ec|uy|py|ve|ci|sn|es|mx)\/jobs\/1$/.exec(
+        /^\/(at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|sv|hn|ca|cafr|ht|ni|pa|bo|do|ec|uy|py|ve|ci|sn|es|mx)\/jobs\/1$/.exec(
           path,
         );
       if (dach) {
@@ -1904,6 +2009,9 @@ export async function startMockAts(
             cr: ['Costa Rica', 'Heredia'],
             sv: ['El Salvador', 'Santa Tecla'],
             hn: ['Honduras', 'Tegucigalpa'],
+            ca: ['Canada', 'Toronto, ON'],
+            cafr: ['Québec', 'Québec, QC'],
+            ht: ['Haïti', 'Port-au-Prince'],
             ni: ['Nicaragua', 'Managua'],
             pa: ['Panamá', 'Ciudad de Panamá'],
             bo: ['Bolivia', 'Cochabamba'],
@@ -1940,6 +2048,9 @@ export async function startMockAts(
             | 'cr'
             | 'sv'
             | 'hn'
+            | 'ca'
+            | 'cafr'
+            | 'ht'
             | 'ni'
             | 'pa'
             | 'bo'
@@ -1998,7 +2109,7 @@ export async function startMockAts(
         );
       }
       const form =
-        /^\/(in|jp|br|eg|id|vn|pk|bd|cn|sg|de|at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|sv|hn|ni|pa|bo|do|ec|uy|py|ve|ci|sn|es|mx|ru|by|kz|kg)\/(apply|state)$/.exec(
+        /^\/(in|jp|br|eg|id|vn|pk|bd|cn|sg|de|at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|sv|hn|ca|cafr|ht|ni|pa|bo|do|ec|uy|py|ve|ci|sn|es|mx|ru|by|kz|kg)\/(apply|state)$/.exec(
           path,
         );
       if (form) {

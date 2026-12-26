@@ -22,6 +22,9 @@ export type YourselfReason = 'id' | 'sensitive';
 type Packs = Readonly<Record<CountryCode, CountryPack>>;
 type Labelled = CountryPack['idFields'];
 
+/** The labels of a pack that count on every country's forms (`onlyOn`). */
+const everywhere = (fields: Labelled): Labelled => fields.filter(({ onlyOn }) => !onlyOn);
+
 /** The US equal-opportunity questions, answered from the US answers on US forms only. */
 const US_EQUAL_OPPORTUNITY = new Set(['gender', 'ethnicity', 'disability', 'veteran']);
 
@@ -253,7 +256,7 @@ export function isIdLabel(label: string, packs: Packs = COUNTRY_PACKS, id?: stri
   return Object.values(packs).some((pack) =>
     names(
       label,
-      id === undefined ? pack.idFields : pack.idFields.filter((field) => field.id === id),
+      everywhere(pack.idFields).filter((field) => id === undefined || field.id === id),
     ),
   );
 }
@@ -297,7 +300,7 @@ export function isSensitiveLabel(
     namesEmergencyContact(label) ||
     asksBirth(label) ||
     listsFormsOfAddress(label) ||
-    Object.values(packs).some((pack) => names(label, pack.sensitiveQuestions, rule))
+    Object.values(packs).some((pack) => names(label, everywhere(pack.sensitiveQuestions), rule))
   );
 }
 
@@ -548,12 +551,12 @@ function labelIndex(packs: Packs, more: readonly string[]): LabelIndex {
     }
   };
   for (const pack of Object.values(packs))
-    for (const { labels, exact, words, stems, formOnly } of [
+    for (const { labels, exact, words, stems, formOnly, onlyOn } of [
       ...pack.idFields,
       ...pack.sensitiveQuestions,
     ]) {
       // A form-only question's words are ordinary resume entries (`formOnly`).
-      if (formOnly) continue;
+      if (formOnly || onlyOn) continue;
       for (const list of Object.values(stems ?? {}))
         for (const one of list ?? []) index.stems.push(...foldLabel(one).filter(Boolean));
       for (const list of Object.values(labels)) for (const one of list ?? []) add(one, true);
@@ -602,7 +605,7 @@ export function holdsOtherSensitive(label: string, packs: Packs = COUNTRY_PACKS)
   return Object.values(packs).some((pack) =>
     names(
       label,
-      pack.sensitiveQuestions.filter(({ id }) => !EQUAL_OPPORTUNITY_IDS.has(id)),
+      everywhere(pack.sensitiveQuestions).filter(({ id }) => !EQUAL_OPPORTUNITY_IDS.has(id)),
       ANYWHERE,
     ),
   );
@@ -1135,14 +1138,26 @@ export function yourselfReason(
   const packs = more.packs ?? COUNTRY_PACKS;
   const yesNo = more.field ? onlyYesNo(more.field, language) : false;
   // The address on the card ("Address as per NID") is an address, not the card's number.
-  if (!yesNo && isIdLabel(label, packs) && !asksCardAddress(label, language)) return 'id';
+  const pack = jobCountry !== null && Object.hasOwn(packs, jobCountry) ? packs[jobCountry] : null;
+  const isId = isIdLabel(label, packs) || (pack && names(label, pack.idFields));
+  if (!yesNo && isId && !asksCardAddress(label, language)) return 'id';
   if (more.field && asksReservation(more.field)) return 'sensitive';
   // The salutation ("Anrede", "Herr/Frau") is the gender by another name: left to the person on
   // every form, never answered from the US answers either.
   if (namesSalutation(label, packs)) return 'sensitive';
   if (more.field && offersOnlyFormsOfAddress(more.field)) return 'sensitive';
-  const pack = jobCountry !== null && Object.hasOwn(packs, jobCountry) ? packs[jobCountry] : null;
   if (pack && names(label, pack.sensitiveQuestions)) return 'sensitive';
+  // Questions a pack counts where the job's country is unknown too (Canada's employment equity).
+  if (
+    jobCountry === null &&
+    Object.values(packs).some((one) =>
+      names(
+        label,
+        one.sensitiveQuestions.filter(({ onlyOn }) => onlyOn === 'country-or-unknown'),
+      ),
+    )
+  )
+    return 'sensitive';
   // "When were you born?": the date or place of birth, where the country leaves it to the person.
   if (
     pack &&

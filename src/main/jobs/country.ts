@@ -1,5 +1,5 @@
 import { formLanguageOf, LANGUAGE_CODES, type LanguageCode } from '@shared/languages';
-import { ADDRESS_COUNTRIES, addressLayout } from '@shared/countries/address';
+import { ADDRESS_COUNTRIES, addressLayout, CANADIAN_PROVINCES } from '@shared/countries/address';
 import { COUNTRY_PACKS } from '@shared/countries';
 import { countryCodeOf } from '@shared/countries/names';
 import type { CountryCode } from '@shared/countries/schema';
@@ -1443,6 +1443,77 @@ const CITIES: Record<CountryCode, string[]> = {
   ],
   // Bolivia and the Dominican Republic: places other countries have too ("La Paz", "Santa Cruz",
   // "Sucre", "Santiago", "San Cristóbal", "La Romana") are AMBIGUOUS_PLACES.
+  // Canada: only names no other country's town is known by. London, Hamilton, Kingston, Victoria and
+  // the like are in `CANADIAN_TOWNS`, read only with a province after them.
+  CA: [
+    'Toronto',
+    'Montreal',
+    'Montréal',
+    'Vancouver',
+    'Calgary',
+    'Ottawa',
+    'Edmonton',
+    'Winnipeg',
+    'Mississauga',
+    'Brampton',
+    'Gatineau',
+    'Longueuil',
+    'Sherbrooke',
+    'Trois-Rivières',
+    'Trois-Rivieres',
+    'Quebec City',
+    'Ville de Québec',
+    'Lévis',
+    'Saguenay',
+    'Brossard',
+    'Saskatoon',
+    'Regina',
+    'Burnaby',
+    'Coquitlam',
+    'Kelowna',
+    'Kamloops',
+    'Nanaimo',
+    'Etobicoke',
+    'North York',
+    'Oshawa',
+    'Guelph',
+    'Thunder Bay',
+    'Fredericton',
+    'Moncton',
+    'Charlottetown',
+    'Lethbridge',
+    'Red Deer',
+    'Yellowknife',
+    'Whitehorse',
+    'Iqaluit',
+    'Greater Toronto Area',
+  ],
+  // Haiti: Delmas, Carrefour, Jérémie, Saint-Marc and Limbé are also names elsewhere (`PLACES`).
+  HT: [
+    'Port-au-Prince',
+    'Pétion-Ville',
+    'Petion-Ville',
+    'Pétionville',
+    'Petionville',
+    'Cap-Haïtien',
+    'Cap-Haitien',
+    'Gonaïves',
+    'Gonaives',
+    'Les Cayes',
+    'Jacmel',
+    'Hinche',
+    'Tabarre',
+    'Croix-des-Bouquets',
+    'Léogâne',
+    'Leogane',
+    'Ouanaminthe',
+    'Port-de-Paix',
+    'Fort-Liberté',
+    'Miragoâne',
+    'Mirebalais',
+    'Kenscoff',
+    'Cité Soleil',
+  ],
   BO: [
     'Santa Cruz de la Sierra',
     'Cochabamba',
@@ -1827,6 +1898,7 @@ const PLACES: Record<CountryCode, string[]> = {
     'Distrito Capital',
   ],
   // "NI" is also Northern Ireland's code and Lower Saxony's; "PA" Pennsylvania's and Pará's.
+  HT: ['Delmas', 'Carrefour', 'Jérémie', 'Jeremie', 'Saint-Marc', 'Limbé', 'Ouest', 'Nord', 'Sud'],
   NI: ['León', 'Leon', 'Granada', 'Rivas', 'Corinto', 'Río San Juan', 'Rio San Juan'],
   PA: [
     'Panamá',
@@ -2205,6 +2277,16 @@ const AMBIGUOUS_PLACES = new Set(
     'saint-louis',
     'matam',
     'touba',
+    // Départements of Haiti that are only points of the compass, or a beach of Grenada.
+    'centre',
+    'nord',
+    'nord-est',
+    'nord-ouest',
+    'ouest',
+    'sud',
+    'sud-est',
+    "grand'anse",
+    'grande-anse',
     // Mexican state abbreviations that are ordinary words ("Camp Hill", "Ver mapa").
     'camp',
     'col',
@@ -2213,6 +2295,54 @@ const AMBIGUOUS_PLACES = new Set(
     'ver',
   ].map((name) => normalize(name)),
 );
+
+/** Canada's provinces and territories by their codes, English and French names. */
+const PROVINCE_CODES: ReadonlySet<string> = new Set(CANADIAN_PROVINCES.map(([code]) => code));
+const PROVINCE_NAMES: ReadonlySet<string> = new Set(
+  CANADIAN_PROVINCES.flatMap(([, ...names]) => names.map((name) => normalize(name))),
+);
+/**
+ * The province codes few other places write after a comma. "NL", "PE", "SK", "NB", "MB", "NT", "NU"
+ * and "YT" are also the Netherlands', Peru's, Slovakia's and others' codes: only after a town of
+ * Canada.
+ */
+const PLAIN_PROVINCES: ReadonlySet<string> = new Set(['ON', 'QC', 'AB', 'BC', 'NS']);
+/** Towns before those codes that aren't Canada's: Baja California, Metro Manila, Novi Sad. */
+const NOT_PROVINCE: Readonly<Record<string, RegExp>> = {
+  BC: /(?:^| )(?:tijuana|mexicali|ensenada|tecate|rosarito|san quint[ií]n|baja)(?: |$)/u,
+  QC: /(?:^| )(?:quezon|manila|makati|taguig|pasig|philippines)(?: |$)/u,
+  NS: /(?:^| )(?:novi sad|serbia|srbija)(?: |$)/u,
+};
+/** Towns of Canada whose names other countries have too: only with a province after them. */
+const CANADIAN_TOWNS: ReadonlySet<string> = new Set(
+  (
+    'London|Hamilton|Kingston|Windsor|Victoria|Halifax|Richmond|Surrey|Burlington|Cambridge|Waterloo|' +
+    'Kitchener|Markham|Vaughan|Oakville|Barrie|Peterborough|Sudbury|Greater Sudbury|Scarborough|Milton|' +
+    "Ajax|Pickering|Whitby|Niagara Falls|St Catharines|Brantford|Sarnia|Belleville|Paris|St John's|" +
+    'Saint John|Dartmouth|Sydney|Truro|Dieppe|Laval|Terrebonne|Dorval|Granby|Drummondville|Rimouski|' +
+    'Québec|Quebec|Delta|Langley|Abbotsford|Chilliwack|Vernon|Prince George|Penticton|New Westminster|' +
+    'North Vancouver|West Vancouver|Airdrie|Medicine Hat|Grande Prairie|Fort McMurray|Banff|Canmore|' +
+    'Brandon|Steinbach|Thompson|Prince Albert|Moose Jaw|Swift Current|Yorkton|Summerside|Corner Brook|' +
+    'Mount Pearl|Gander|Bathurst|Edmundston|Miramichi|Inuvik|Hay River|Dawson City|Rankin Inlet'
+  )
+    .split('|')
+    .map((name) => normalize(name)),
+);
+/** "K1A 0B1", in capitals: only Canada writes its postal codes so. */
+const CANADIAN_POSTCODE =
+  /(?<![\p{L}\p{N}])[ABCEGHJ-NPRSTVXY]\d[ABCEGHJ-NPRSTV-Z][ -]?\d[ABCEGHJ-NPRSTV-Z]\d(?![\p{L}\p{N}])/gu;
+/** A US state's code and ZIP code together: "Vancouver, WA 98660", "Ontario, CA 91761". */
+const STATE_AND_ZIP = /(?:^|[\s,(])([A-Z]{2}),? \d{5}(?:-\d{4})?(?!\d)/u;
+/** Where a list of places goes on to the next: "Toronto, ON; New York, NY", "US or Canada". */
+const NEXT_PLACE = new RegExp(
+  '[;|/]|\\s(?:or|and|ou|et|&)\\s|' +
+    `(?<=,\\s*(?:${[...PROVINCE_CODES, ...US_STATES, 'US', 'USA', 'United States', 'Canada'].join('|')})),` +
+    '(?=\\s*\\p{L}{2})',
+  'u',
+);
+/** Streets, squares and districts named after Canada or Haiti, and Miami's Little Haiti. */
+const NAMED_AFTER_CANADA =
+  /(?<![\p{L}\p{N}])(?:(?:rue|avenue|av\.?|boulevard|bd|place|quai|square)\s+(?:(?:de|du)\s+|d['’]\s?)?(?:canada|ha[ïi]ti)|canada (?:square|water|wharf|street|road)|(?:little|petite) ha[ïi]ti)(?![\p{L}\p{N}])/giu;
 
 /** Words that say how a job is worked, not where. */
 const WORK_MODE = /\b(remote|hybrid|on site|onsite|anywhere|worldwide|work from home|wfh)\b/g;
@@ -2466,6 +2596,7 @@ function fromCountryName(location: string): CountryCode | null {
     .replace(/\b(north|south|central|latin) america\b/gi, ' ')
     .replace(/\bsan salvador\b/gi, ' ')
     .replace(NAMED_AFTER, ' ')
+    .replace(NAMED_AFTER_CANADA, ' ')
     .replace(PANAMA_CITY, ' ');
   for (const phrase of phrases(worded)) {
     if (phrase.length < 3 || phrase === 'georgia') continue;
@@ -2608,6 +2739,88 @@ function singleCountryTag(tag: string): LanguageCode | null {
   return formLanguageOf(tag, null);
 }
 
+/** Whether a text names a town of Canada: a well-known one, or one a province was written after. */
+const isCanadianTown = (text: string) =>
+  CANADIAN_TOWNS.has(normalize(text)) ||
+  (isPlaceOf(text, 'CA') && !PROVINCE_NAMES.has(normalize(text)));
+
+/** Whether a part of a location is a province's code after a place it belongs to. */
+function isProvince(all: readonly { text: string }[], at: number): boolean {
+  const code = all[at]!.text;
+  if (!PROVINCE_CODES.has(code)) return false;
+  const before = at === 0 ? '' : all[at - 1]!.text;
+  if (isCanadianTown(before)) return true;
+  if (!PLAIN_PROVINCES.has(code)) return false;
+  if (code === 'BC' && isPlaceOf(before, 'MX')) return false;
+  const others = normalize(all.map(({ text }) => text).join(' '));
+  if (Object.hasOwn(NOT_PROVINCE, code) && NOT_PROVINCE[code]!.test(others)) return false;
+  // "…, BC, Mexico": another country after it says whose code it is.
+  const after = all.slice(at + 1).map(({ text }) => codeOf(text));
+  return !after.some((country) => country !== null && country !== 'CA');
+}
+
+/**
+ * Canada, whose code is California's: 'CA' for a place in Canada, null where the text fits both
+ * countries, and undefined when it says nothing of Canada and is read as any other.
+ *
+ * - "Toronto, ON", "Hamilton ON L8P 1A1", "London, ON, CA": a province after a place, or a Canadian
+ *   postal code.
+ * - "San Francisco, CA" and "London, CA" are California; "Toronto, CA" and "Calgary, Alberta, CA"
+ *   Canada. "Ontario, CA" is a city of California and a province: neither. So is a "CA" that
+ *   isn't after a comma ("Remote - CA"), unless the site is Canadian.
+ */
+function fromCanada(location: string, host: CountryCode | null): CountryCode | null | undefined {
+  const bare = location.replace(CANADIAN_POSTCODE, ' ');
+  if (bare !== location) return 'CA';
+  const zip = STATE_AND_ZIP.exec(location);
+  if (zip && US_STATES.has(zip[1]!)) return isCanadianSounding(location) ? null : undefined;
+  // "London, ON or Remote": the way of working is no other place.
+  const places = location.replace(/\s(?:or|and|ou|et|&)\s+(?=(?:remote|hybrid)(?!\p{L}))/giu, ', ');
+  const all = parts(places).filter(
+    ({ text }) => normalize(text).replace(WORK_MODE, ' ').trim() !== '',
+  );
+  // "Remote, ON" too, but never a code alone.
+  if (parts(location).length > 1 && all.some((_, at) => isProvince(all, at))) return 'CA';
+  // "Hamilton ON": the code after a space only behind a town of Canada.
+  for (const { text } of all) {
+    const spaced = /^(.+?) ([A-Z]{2})$/u.exec(text);
+    if (spaced && PROVINCE_CODES.has(spaced[2]!) && isCanadianTown(spaced[1]!)) return 'CA';
+  }
+  const last = all.at(-1);
+  if (last?.text === 'CA') {
+    const before = all.slice(0, -1).map(({ text }) => text);
+    if (before.some((text) => isPlaceOf(text, 'CA') && !PROVINCE_NAMES.has(normalize(text))))
+      return 'CA';
+    const province = before.map((text) => normalize(text)).find((text) => PROVINCE_NAMES.has(text));
+    if (province === 'ontario')
+      return before.some((text) => CANADIAN_TOWNS.has(normalize(text))) ? 'CA' : null;
+    if (province) return 'CA';
+    if (!last.afterComma || parts(location).length === 1) return host === 'CA' ? 'CA' : null;
+    return undefined;
+  }
+  // "Vancouver (WA)", "Vancouver - WA": the US town, however it is written.
+  if (all.slice(1).some(({ text }) => US_STATES.has(text)) && isCanadianSounding(location))
+    return all.some(({ text, afterComma }) => afterComma && US_STATES.has(text)) ? undefined : null;
+  return undefined;
+}
+
+/** Whether a location would be read as Canada by the name of its town alone. */
+const isCanadianSounding = (location: string) => fromRegion(location) === 'CA';
+
+/** Whether a list of places holds both a Canadian and a US one: which form it is, nobody can tell. */
+function inBothCanadaAndUs(input: JobCountryInput): boolean {
+  const places = input.location.split(NEXT_PLACE).filter((place) => place.trim());
+  if (places.length < 2) return false;
+  const found = new Set(
+    places.map((location) =>
+      normalize(location).replace(WORK_MODE, ' ').trim() === ''
+        ? null
+        : placeOf({ location, url: '', formLanguage: '', home: null }),
+    ),
+  );
+  return found.has('CA') && found.has('US');
+}
+
 /** The country of a location with no Ukrainian or disputed place in it. */
 function placeOf(input: JobCountryInput): CountryCode | null {
   const language = singleCountryTag(input.formLanguage);
@@ -2621,6 +2834,9 @@ function placeOf(input: JobCountryInput): CountryCode | null {
   const shared = Object.hasOwn(SHARED_NAMES, own) ? SHARED_NAMES[own] : undefined;
   if (Array.isArray(shared) && host && shared.includes(host)) return host;
   if (LUXEMBOURG_PROVINCE.test(own)) return 'BE';
+  if (inBothCanadaAndUs(input)) return null;
+  const canada = fromCanada(input.location, host);
+  if (canada !== undefined) return canada;
   // "Arlon, Luxembourg": a Belgian place with the province's name after it.
   const named = parts(input.location);
   if (
@@ -2635,10 +2851,10 @@ function placeOf(input: JobCountryInput): CountryCode | null {
     const nowhere = normalize(before.join(' ')).replace(WORK_MODE, ' ').trim() === '';
     return nowhere || before.some((text) => isPlaceOf(text, 'BO')) ? 'BO' : null;
   }
-  // "Savona, SV", "Ba Đình, HN": an Italian province's code and Hanoi's, so El Salvador and Honduras
-  // only after a place of theirs or "Remote"; otherwise the country of the place before, if any.
+  // "Savona, SV", "Ba Đình, HN", "Vinh, HT": an Italian province's code, Hanoi's and Hà Tĩnh's, so El
+  // Salvador, Honduras and Haiti only after a place of theirs or "Remote"; otherwise the country of the place before, if any.
   const code = named.at(-1)?.text ?? '';
-  if (named.length > 1 && (code === 'SV' || code === 'HN')) {
+  if (named.length > 1 && (code === 'SV' || code === 'HN' || code === 'HT')) {
     const before = named.slice(0, -1).map(({ text }) => text);
     const nowhere = normalize(before.join(' ')).replace(WORK_MODE, ' ').trim() === '';
     if (nowhere || before.some((text) => codeOf(text) === code || isPlaceOf(text, code)))
@@ -2666,5 +2882,9 @@ function placeOf(input: JobCountryInput): CountryCode | null {
   if (placed) return placed;
   // A place Alex can't place isn't the site's, the form's or the user's country.
   if (normalize(input.location).replace(WORK_MODE, ' ').trim() !== '') return null;
-  return fromHost(input.url) ?? (countries.length === 1 ? countries[0]! : null) ?? input.home;
+  // A posting tagged as Canadian English or French.
+  const canadian = /^(?:en|fr)[-_]CA$/i.test(input.formLanguage) ? 'CA' : null;
+  return (
+    fromHost(input.url) ?? canadian ?? (countries.length === 1 ? countries[0]! : null) ?? input.home
+  );
 }

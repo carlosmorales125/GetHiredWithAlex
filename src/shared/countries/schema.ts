@@ -36,6 +36,13 @@ const labelsSchema = z.object({
    * (`namesPackLabel`). On forms the person still fills it in.
    */
   formOnly: z.boolean().optional(),
+  /**
+   * Words other countries' forms use too, where Alex asks them or reads them as something else
+   * ("Permanent resident", "Institution number"): they count only on forms for a job in this
+   * country (`country`), or also where the job's country is unknown (`country-or-unknown`). They
+   * never change another country's form, and never take a line out of a text.
+   */
+  onlyOn: z.enum(['country', 'country-or-unknown']).optional(),
 });
 
 export const countryPackSchema = z.object({

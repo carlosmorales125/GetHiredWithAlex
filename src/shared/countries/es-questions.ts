@@ -293,8 +293,8 @@ export const SPANISH_FORM_QUESTIONS: Labelled = [
 
 /**
  * Label lists of the same questions put together: each id once, its labels, exact labels, word
- * sets and stems in every language joined. A form-only question stays form-only only where every
- * list says so.
+ * sets and stems in every language joined. A form-only question stays form-only, and one of some
+ * countries' forms (`onlyOn`) stays theirs, only where every list says so.
  */
 export function joinLabels(...lists: readonly Labelled[]): Labelled {
   const joined = new Map<string, Labelled[number]>();
@@ -324,6 +324,7 @@ export function joinLabels(...lists: readonly Labelled[]): Labelled {
         ...(words ? { words } : {}),
         ...(stems ? { stems } : {}),
         ...(known.formOnly && field.formOnly ? { formOnly: true } : {}),
+        ...(known.onlyOn && known.onlyOn === field.onlyOn ? { onlyOn: known.onlyOn } : {}),
       });
     }
   return [...joined.values()];

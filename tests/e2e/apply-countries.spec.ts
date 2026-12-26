@@ -1165,6 +1165,60 @@ const honduras = {
   job: jobIn('Acme Honduras', 'Tegucigalpa'),
   code: 'hn',
 };
+/** Someone in Canada with US equal-opportunity answers saved, which must fill nothing there. */
+const inCanada = (
+  person: { firstName: string; lastName: string },
+  address: Record<string, string>,
+) => [
+  ...lusophoneProfile(person, '+1 416 555 0142', address, 'CAD', 98000),
+  { kind: 'authorization', data: { country: 'CA', authorized: 'yes', needsSponsorship: 'no' } },
+];
+const canada = {
+  profile: inCanada(
+    { firstName: 'Sarah', lastName: 'MacLeod' },
+    {
+      street: '123 Main Street',
+      city: 'Toronto',
+      region: 'ON',
+      postalCode: 'M5V 2T6',
+      country: 'CA',
+    },
+  ),
+  job: jobIn('Acme Canada', 'Toronto, ON'),
+  code: 'ca',
+};
+const quebec = {
+  profile: inCanada(
+    { firstName: 'Geneviève', lastName: 'Tremblay' },
+    {
+      street: '45, rue Saint-Jean',
+      city: 'Québec',
+      region: 'Quebec',
+      postalCode: 'G1R 1P7',
+      country: 'CA',
+    },
+  ),
+  job: jobIn('Acme Québec', 'Québec, QC'),
+  code: 'cafr',
+};
+const haiti = {
+  profile: lusophoneProfile(
+    { firstName: 'Wideline', lastName: 'Pierre' },
+    '+509 34 12 3456',
+    {
+      street: 'Rue Samba 1',
+      area: 'Delmas 33',
+      city: 'Delmas',
+      region: 'Ouest',
+      postalCode: '6120',
+      country: 'HT',
+    },
+    'HTG',
+    900000,
+  ),
+  job: jobIn('Acme Haïti', 'Port-au-Prince'),
+  code: 'ht',
+};
 const nicaragua = {
   profile: nicaraguanProfile,
   job: jobIn('Acme Nicaragua', 'Managua'),
@@ -3579,6 +3633,132 @@ test.describe('Honduras', () => {
       rtlProbe: 'RTN',
     });
     expect(site.state.forms.hn.celular?.replace(/\D/g, '')).toContain('98765432');
+  });
+});
+
+test.describe('Canada', () => {
+  test('fills an English form, and leaves the SIN and the employment equity questions whatever the US answers say', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: canada,
+      shows: ['Sarah', 'MacLeod', '123 Main Street', 'Ontario', 'M5V 2T6'],
+      yourself: [
+        'SIN',
+        'Gender',
+        'Do you identify as a woman?',
+        'Do you identify as an Indigenous person?',
+        'Are you a member of a visible minority?',
+        'Do you identify as a person with a disability?',
+        'Race/Ethnicity',
+      ],
+      form: {
+        firstName: 'Sarah',
+        lastName: 'MacLeod',
+        email: 'sarah.macleod@example.com',
+        street: '123 Main Street',
+        city: 'Toronto',
+        province: 'Ontario',
+        postalCode: 'M5V 2T6',
+        entitled: 'Yes',
+        currentSalary: '',
+        salary: '98000',
+        sin: '',
+        gender: '',
+        woman: '',
+        indigenous: '',
+        minority: '',
+        disability: '',
+        ethnicity: '',
+      },
+      note: null,
+      rtlProbe: 'Do you identify as a woman?',
+    });
+    expect(site.state.forms.ca.phone?.replace(/\D/g, '')).toContain('4165550142');
+  });
+
+  test('fills a French form, asks the name at birth, and leaves the NAS and the questions on equity', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: quebec,
+      shows: ['Geneviève', 'Tremblay', '45, rue Saint-Jean', 'G1R 1P7'],
+      yourself: [
+        "Numéro d'assurance sociale (NAS)",
+        'Langue maternelle',
+        'Vous identifiez-vous comme une femme ?',
+        'Vous identifiez-vous comme Autochtone ?',
+        "Faites-vous partie d'une minorité visible ?",
+        'Vous identifiez-vous comme une personne handicapée ?',
+      ],
+      form: {
+        prenom: 'Geneviève',
+        nom: 'Tremblay',
+        nomNaissance: '',
+        courriel: 'genevieve.tremblay@example.com',
+        adresse: '45, rue Saint-Jean',
+        ville: 'Québec',
+        province: 'Québec',
+        codePostal: 'G1R 1P7',
+        salaireActuel: '',
+        salaire: '98000',
+        nas: '',
+        langue: '',
+        femme: '',
+        autochtone: '',
+        minorite: '',
+        handicap: '',
+      },
+      note: null,
+      rtlProbe: 'Langue maternelle',
+    });
+    expect(site.state.forms.cafr.cellulaire?.replace(/\D/g, '')).toContain('4165550142');
+  });
+});
+
+test.describe('Haiti', () => {
+  test('fills the quartier, commune and département, asks the section communale, and leaves the NIF and NINU', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: haiti,
+      shows: ['Wideline', 'Pierre', 'Rue Samba 1', 'Delmas 33', 'Ouest'],
+      yourself: [
+        'NIF',
+        'NINU / CIN',
+        'Date de naissance',
+        'Sexe',
+        'État civil',
+        'Avez-vous déjà été arrêté(e) ?',
+      ],
+      form: {
+        prenom: 'Wideline',
+        nom: 'Pierre',
+        email: 'wideline.pierre@example.com',
+        adresse: 'Rue Samba 1',
+        quartier: 'Delmas 33',
+        section: '',
+        commune: 'Delmas',
+        departement: 'Ouest',
+        dernier: '',
+        salaire: '900000',
+        nif: '',
+        ninu: '',
+        dob: '',
+        sexe: '',
+        etatCivil: '',
+        arrete: '',
+      },
+      note: null,
+      rtlProbe: 'NINU / CIN',
+    });
+    expect(site.state.forms.ht.telephone?.replace(/\D/g, '')).toContain('34123456');
   });
 });
 

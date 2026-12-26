@@ -41,6 +41,35 @@ interface Entry {
 }
 const DATA = snapshot as Record<string, Entry>;
 
+/** Canada's provinces and territories: the code, the English name and the French one. */
+export const CANADIAN_PROVINCES = [
+  ['AB', 'Alberta'],
+  ['BC', 'British Columbia', 'Colombie-Britannique'],
+  ['MB', 'Manitoba'],
+  ['NB', 'New Brunswick', 'Nouveau-Brunswick'],
+  ['NL', 'Newfoundland and Labrador', 'Terre-Neuve-et-Labrador'],
+  ['NT', 'Northwest Territories', 'Territoires du Nord-Ouest'],
+  ['NS', 'Nova Scotia', 'Nouvelle-Écosse'],
+  ['NU', 'Nunavut'],
+  ['ON', 'Ontario'],
+  ['PE', 'Prince Edward Island', 'Île-du-Prince-Édouard'],
+  ['QC', 'Quebec', 'Québec'],
+  ['SK', 'Saskatchewan'],
+  ['YT', 'Yukon'],
+] as const satisfies readonly (readonly string[])[];
+
+/**
+ * Every name of a saved Canadian province or territory, code included, for a form's list that has
+ * another of them ("QC", "Quebec", "Québec"); none when it isn't one.
+ */
+export function provinceNames(country: string, region: string): readonly string[] {
+  if (country !== 'CA') return [];
+  const saved = region.trim().toLowerCase();
+  return (
+    CANADIAN_PROVINCES.find((names) => names.some((name) => name.toLowerCase() === saved)) ?? []
+  );
+}
+
 /**
  * Where Alex asks for more than the bundled layout writes. Bangladeshi forms ask for the district
  * apart ("District", জেলা), and Pakistani ones for the province ("Province", صوبہ), which the
@@ -48,6 +77,28 @@ const DATA = snapshot as Record<string, Entry>;
  * Written addresses (`address-line.ts`) keep the bundled format.
  */
 const FORM_OVERRIDES: Record<string, Partial<Entry>> = {
+  // Canada: the bundled provinces with their French names, as forms in Quebec list them.
+  CA: { k: CANADIAN_PROVINCES.map((names) => [...names]) },
+  // Haiti: the postcode is written with its HT ("HT6120", UPU) and kept either way; forms ask for
+  // the quartier and the département too.
+  HT: {
+    f: '%N%n%O%n%A%n%D%n%Z %C%n%S',
+    a: 'neighborhood',
+    s: 'department',
+    z: '(?:HT[- ]?)?\\d{4}',
+    k: [
+      ['Artibonite'],
+      ['Centre'],
+      ["Grand'Anse", 'Grande-Anse'],
+      ['Nippes'],
+      ['Nord'],
+      ['Nord-Est'],
+      ['Nord-Ouest'],
+      ['Ouest'],
+      ['Sud'],
+      ['Sud-Est'],
+    ],
+  },
   // Luxembourg's postcode is written with its L- ("L-1234"), and kept either way.
   LU: { z: '(?:L-?)?\\d{4}' },
   BD: { f: '%N%n%O%n%A%n%C - %Z%n%S', s: 'district' },
@@ -480,9 +531,15 @@ const RUSSIAN_REGIONS: Readonly<Record<string, Readonly<Record<string, string>>>
 
 /**
  * A saved region as a form in `language` writes it: its Russian name on a Russian form where the
- * bundled data holds it in another language (Belarus, Kazakhstan); otherwise as saved.
+ * bundled data holds it in another language (Belarus, Kazakhstan), and a Canadian province's
+ * French name on a French form; otherwise as saved.
  */
 export function regionIn(country: string, region: string, language: string): string {
+  if (country === 'CA') {
+    const [code, english, french = english] = provinceNames(country, region);
+    if (!english || !french || region.trim().toUpperCase() === code) return region;
+    return language === 'fr' ? french : language === 'en' ? english : region;
+  }
   if (language !== 'ru') return region;
   const names = Object.hasOwn(RUSSIAN_REGIONS, country) ? RUSSIAN_REGIONS[country]! : {};
   return Object.hasOwn(names, region.trim()) ? names[region.trim()]! : region;

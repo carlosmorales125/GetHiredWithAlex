@@ -1,0 +1,599 @@
+## ci-catch
+CNI C0012345678
+CNI : C 0012 3456 78
+CNI n° CI001234567
+N° CNI : I001234567
+Carte nationale d’identité n° C0012345678
+Numéro de pièce d'identité : CI001234567
+Pièce d’identité (CNI) C0012345678
+NNI 12345678901
+NNI : 123 4567 8901
+Numéro national d’identification 12345678901
+Mon NNI est 12345678901
+N° CNPS 123456789012
+CNPS : 1 23 45 678 901 2
+Numéro CNPS\n123456789012
+N° CMU 3840123456789
+CMU : 384 0123 456 789
+Numéro de sécurité sociale 3840123456789
+NCC 1234567X
+Compte contribuable n° 1234567 X
+N° CC : 1234567X
+Passeport n° 20AB12345
+Passeport : 15AA12345
+Permis de conduire n° KOUA01-12-34567890A
+RIB CI008 01113 011342912005 89
+IBAN CI93 CI00 8011 1301 1342 9120 0589
+CI93CI0080111301134291200589
+Compte Orange Money 0701020304
+CNI | Téléphone\nC0012345678 | 07 01 02 03 04
+Né le 12/03/1990 à Bouaké
+Extrait de naissance n° 1234 du 12/03/1990
+N° CNPS : 123 456 789 012
+NNI 123 456 789 01
+
+## ci-keep
+Tél. : +225 05 04 03 02 01
+Tél. : +225 07 01 02 03 04
+Contact : 07 01 02 03 04
+Cel : 0701020304 / 0504030201
++225 27 22 44 55 66
+00225 07 01 02 03 04
+06 BP 37 Abidjan 06
+Cocody Riviera 2, 01 BP 1234 Abidjan 01
+Chargé de clientèle, CNPS, 2018-2021
+CNPS Abidjan, 03/2019 - 07/2023
+Déclarations CNPS de 250 salariés
+Projet CMU : 3 000 000 de bénéficiaires enrôlés
+Chiffre d’affaires de 125 000 000 FCFA
+Budget de 1.250.000 F CFA
+Pipelines CI/CD avec Jenkins 2.440.1
+CI 95 % 1,12-1,88
+Mise en place de la CI en 2021
+Responsable Orange Money, 2019-2022
+1 200 points de vente Mobile Money
+Baccalauréat série D, 2012
+Matériel : Caterpillar 320D
+ISO 9001:2015
+Taux de recouvrement de 98,5 %
+Lot 1234, îlot 56, Yopougon
+Certification CNI LabVIEW 2020
+Contrat n° 2021-0456
+Référence : M. Koffi, 05 04 03 02 01
+2018-2021 : Comptable, NCC Bank
+CNPS, 2019-2021
+CNPS 2019-2021
+CMU, 2019-2021
+
+## sn-catch
+NIN 1 751 1985 00654
+NIN : 1751198500654
+N° NIN 1 G01 1985 00654
+NIN 2B01201002565
+CNI n° 1 751 1985 00654
+CNI : 1751198500654
+Carte nationale d’identité 1751198500654
+CNI 17511985006541
+Mon numéro de CNI est 2 619 1992 01234
+Numéro d’identification nationale : 1751198500654
+N° IPRES 1234567
+IPRES : 123 456 789
+N° sécurité sociale/IPRES : 123456
+N° CSS 123456789
+Numéro CSS : 1234567
+NINEA 3067221 2G2
+NINEA : 30672212G2
+NINEA 0030672212G2
+Passeport n° A01234567
+Passeport : A02345678
+Permis de conduire n° 123456/D
+RIB SN010 01520 000485000030 35
+IBAN SN08 SN01 0015 2000 0485 0000 3035
+SN08SN0100152000048500003035
+Compte Wave 771234567
+CNI | Téléphone\n1751198500654 | 77 123 45 67
+Numéro CNI\n1751198500654
+1751198500654
+Né le 12/03/1990 à Thiès
+Carte consulaire n° 123456
+N° CSS : 123 456 789
+N° IPRES 123 456 78
+NINEA 306 7221 2G2
+
+## sn-keep
+Tél. : +221 77 123 45 67
++221 78 765 43 21
+00221 77 123 45 67
+Tél : 77 123 45 67 / 70 987 65 43
+771234567
+33 821 00 00
+BP 1534, 12500 Dakar
+12 avenue Cheikh Anta Diop, 12500 Dakar
+Comptable, IPRES, 2016-2020
+IPRES Dakar, 03/2019 - 07/2023
+Déclarations IPRES et CSS de 120 salariés
+CSS, HTML et JavaScript, 5 ans
+CSS3, HTML5
+Contrôleur, Caisse de sécurité sociale (CSS), 2015-2019
+Budget de 45 000 000 FCFA
+Portefeuille de 1 250 000 F CFA
+Suivi de 13 000 dossiers en 2021
+Enregistrement NINEA de 40 entreprises en 2022
+Baccalauréat S2, 2011
+Saison 2019-2020
+ISO 27001:2013
+Déploiement dans 14 régions et 46 départements
+Collecte de 1 985 tonnes
+Licence 3, UCAD, 2013-2016
+Référence : Mme Ndiaye, 76 543 21 09
+SAP S/4HANA 1909
+Projet SN 2025
+IPRES, 2019-2021
+CSS, 2019-2021
+
+## ca-catch
+SIN: 046 454 286
+SIN 046-454-286
+SIN: 046454286
+S.I.N. 046 454 286
+SIN # 046 454 286
+SIN number: 912 345 678
+Social Insurance Number: 046 454 286
+Social Insurance No. 046-454-286
+My social insurance number is 046454286
+Sarah MacLeod | SIN 046 454 286 | 416-555-0142
+NAS : 046 454 286
+NAS 046-454-286
+N.A.S. 046 454 286
+Numéro d'assurance sociale : 046 454 286
+No d'assurance sociale 046454286
+Geneviève Tremblay, NAS 046 454 286, Québec
+Health card number: 1234 567 890 AB
+OHIP 1234-567-890-AB
+Numéro d'assurance maladie : TREG 8501 0112
+RAMQ TREG85010112
+Driver's licence number: M1234-56789-01234
+Numéro de permis de conduire : T1234-567890-12
+Passport number: AB123456
+Numéro de passeport : AB123456
+UCI: 1234-5678
+PR card number: 12345678
+Work permit number U123456789
+Transit number 12345, institution 003, account 1234567
+Numéro de compte 1234567, transit 12345
+SIN\n046 454 286
+Name | SIN | Phone\nSarah | 046 454 286 | 416-555-0142
+130 692 544
+
+## ca-keep
+Phone: 416-555-0142
+Cell. 514 555-0142
+Tel. +1 604 555 0142 | sarah@example.com
+123 Main Street, Toronto, ON M5V 2T6
+1234, rue Saint-Denis, app. 5, Montréal (Québec) H2X 3K8
+Installed a 120 TB NAS for 45 offices
+NAS: Synology DS920, 250 000 files
+Administered SAN and NAS storage, 2018-2021
+NAS Pensacola, 2010 - 2014
+Analista sin 100 000 errores al año
+Trabajé sin supervisión de 2015 a 2019
+Managed a budget of $250 000 000
+Budget de 1 250 000 $
+Toronto Transit Commission, operator 45678, 2016 - 2020
+Transit planner, City of Ottawa, 2014-2018
+UCI, B.Sc. Computer Science, 2012-2016
+UCI World Tour logistics, 2019
+PR: 1200 merged pull requests
+Medical secretary, OHIP billing for 12 000 patients
+RAMQ billing clerk, 03/2016 - 11/2019
+Ticket 123-456-780: data migration
+Indigenous relations advisor, First Nations housing, 2017 - 2022
+Employment equity analyst, 2019 - 2023
+Valid class 5 driver's licence
+Permis de conduire classe 5 valide
+Baccalauréat, Université Laval, 2008-2012
+ISBN 978-0-123456-47-2
+
+## ht-catch
+NIF: 003-456-789-1
+NIF 0034567891
+N.I.F. 003-456-789-1
+NIF : 003 456 789 1
+Matricule fiscal : 003-456-789-1
+Numéro d'identification fiscale : 0034567891
+Numéro d'immatriculation fiscale 003-456-789-1
+NINU: 1234567890
+NINU 123-456-789-0
+Numéro d'identification nationale unique : 1234567890
+CINU 1234567890
+CIN: 01-01-99-1980-05-00123
+CIN 01019919800500123
+No CIN : 01-01-99-1980-05-00123
+Carte d'identification nationale : 01-01-99-1980-05-00123
+Carte d'identification nationale No 01019919800500
+Wideline Pierre | NIF 003-456-789-1 | 34 12 3456
+CIN/NIF : 003-456-789-1
+Passeport : PP1234567
+No de passeport PP1234567
+Permis de conduire No 1234567
+No ONA : 123456
+Numéro d'assuré OFATMA 1234567
+Numéro de compte : 1234567890
+01-01-99-1980-05-00123
+NIF\n003-456-789-1
+Nom | NIF | Téléphone\nWideline | 003-456-789-1 | 34 12 3456
+
+## ht-keep
+Téléphone : 34 12 3456
+Tél. +509 3412-3456 / 2212 3456
+(509) 3712-3456
+509 41 23 4567
+(509) 555-0142, Spokane, WA
+Rue Samba 1, HT6120 Delmas
+Delmas 33, rue 5, HT6120
+Directeur, ONA, 2015 - 2018
+Inspecteur, OFATMA, 03/2016 - 11/2019
+Agent de saisie des NIF, DGI, 2012 - 2014
+Traitement de 25 000 dossiers de matricule fiscal
+Projet CIN, ONI, 2016 - 2017
+Enregistrement de 120 000 citoyens pour la carte d'identification nationale
+Budget de 1 250 000 HTG
+Gestion de 45 000 000 gourdes
+Université d'État d'Haïti, 2008-2012
+Baccalauréat, 2005
+Permis de conduire type B valide
+Passeport valide et visa américain
+Comptable, Banque Nationale de Crédit, 2010 - 2015
+Formation de 1200 enseignants dans 14 communes
+Intervention après le séisme du 12 janvier 2010
+Dossier 2019-0456 : appui juridique
+
+## fr-catch
+Numéro de sécurité sociale : 1 85 05 78 006 084 91
+N° sécurité sociale 185057800608491
+N° SS : 1.85.05.78.006.084.91
+NIR 1850578006084
+1 85 05 78 006 084 91
+185057800608491
+1 85 05 78 006 084 / 91
+2 95 10 99 126 111 93
+2951099126111 93
+2 53 07 2B 073 004 70
+253072B07300470
+253072A07300443
+2 53 07 2A 073 004
+253072B073004
+Carte Vitale : 185057800608491
+Carte Vitale 1 85 05 78 006 084
+Sécurité sociale : 1 85 05 78 006 084 91
+Sécurité sociale\n1 85 05 78 006 084 91
+Mon numéro de sécu est le 1850578006084
+Numéro fiscal : 30 23 217 600 053
+N° fiscal 3023217600053
+CNI : 880692310285
+Carte d'identité n° 880692310285
+CNI D2H6862M2
+Passeport : 12AB34567
+Passeport n° 12AB34567
+Titre de séjour n° 9912345678
+AGDREF 9912345678
+Permis de conduire n° 881234567890
+NEPH : 881234567890
+IBAN FR76 3000 6000 0112 3456 7890 189
+FR7630006000011234567890189
+RIB : 30006 00001 12345678901 89
+Identifiant France Travail 1234567A
+2 79 11 2A 004 033 01
+279112A00403301
+2 79 11 2a 004 033 01
+1 92 31 2B 033 120 65
+1 85 05 78 006 084-91
+Marie Durand, 1 85 05 78 006 084 91, Lyon
+NIR : 1 85 05 78 006 084 91
+N° de sécu 1 85 05 78 006 084
+N° SS : 1850578006084
+Sécurité sociale : 1 85 05 78 006 084
+Carte Vitale 1850578006084
+Carte Vitale n° 2 79 11 2A 004 033
+n° de sécu : 1 85 05 78 006 084 91
+Mon numéro de sécurité sociale est 185057800608499
+Sécurité sociale\n1 85 05 78 006 084
+Nom | N° de sécurité sociale | Téléphone\nMarie | 1850578006084 | 06 12 34 56 78
+Nom | N° de sécurité sociale | Téléphone\nMarie | 2 79 11 2A 004 033 | 06 12 34 56 78
+Numéro fiscal : 1234567890123
+Numéro fiscal 12 34 567 890 123
+N° fiscal 0123456789012
+Numéro fiscal de référence : 3012345678901
+Numéro SPI 1234567890123
+Numéro fiscal\n1234567890123
+Identifiant fiscal : 1234567890123
+CNI n° 880692310285
+Carte nationale d’identité n° X4RTBPFW4
+CNI : X4RTBPFW4
+Passeport\n12AB34567
+Permis de conduire n° 123456789012
+Permis de conduire\n123456789012
+Titre de séjour n° 9901234567
+Titre de séjour : AB1234567
+Numéro étranger 9901234567
+N° AGDREF : 9901234567
+NEPH 123456789012
+Numéro NEPH : 123456789012
+Identifiant France Travail : 1234567A
+Identifiant Pôle emploi 1234567A
+RIB : 30004 00812 00012345678 87
+30004 00812 00012345678 87
+30004008120001234567887
+20041 01005 0500013M026 06
+RIB\n20041 01005 0500013M026 06
+Compte bancaire : 00012345678
+Numéro de compte : 00012345678
+Matricule CCSS : 123456
+fr7630006000011234567890189
+FR7630006000011234567890189bonjour
+ci93ci0080111301134291200589
+CI93CI0080111301134291200589merci
+sn08sn0100152000048500003035
+SN08SN0100152000048500003035merci
+CNPS n° 123456789
+Matricule CNPS: 1234567
+Immatriculé à la CNPS sous le n° 1234567
+CNPS : 123456789012
+N° CMU 3840012345678
+CNI n° CI 001 234 567
+NIN 1751198500654
+Passeport ivoirien 20AB12345
+Passeport sénégalais A01234567
+NCC 1234567 A
+SIN 130 692 544
+SIN: 130692544
+My SIN is 130 692 544
+Social Insurance Number 130-692-544
+NAS 130 692 544
+Numéro d'assurance sociale (NAS) : 130 692 544
+NIF : 003-456-789-1
+NINU : 1234567890
+CIN 01-01-99-1980-05-00123
+Compte Orange Money : 0701020304
+RAMQ TREG 8501 0112
+Health card 1234-567-890
+UCI 1234-5678
+Permis de conduire sénégalais n° 123456
+Né le 12/03/1990 à Lyon
+Acte de naissance n° 1234 du 12/03/1990
+INSEE 1 85 05 78 006 084
+Numéro d'allocataire CAF 1234567
+CPAM : 1 85 05 78 006 084 91
+NIR 185057800608491
+CNI expire le 12/03/2030, n° 880692310285
+
+## fr-keep
+Tél. 06 12 34 56 78
+06 12 34 56 78
+06.12.34.56.78 | camille@example.com
++33 6 12 34 56 78
++33 (0)6 12 34 56 78
+0033612345678
+01 42 68 53 00
+Portable : 07 81 23 45 67
+12 bis rue de Rivoli, 75004 Paris
+BP 40122, 33506 Libourne Cedex
+Développement de la Carte Vitale : 2015-2018
+SESAM-Vitale 1.40, 2016-2019
+Chargée de clientèle, Sécurité sociale, 2012-2015
+CPAM de Paris, 03/2015 - 07/2018
+Chiffre d'affaires : 1 850 578 €
+Budget de 12 500 000 EUR
+Permis B, véhicule
+Permis de conduire B depuis 2010
+Habilitation électrique B1V, 2019
+Référente handicap, 2018-2021
+Norme NF C 15-100
+ISO 9001:2015
+Baccalauréat 2008, mention bien
+Projet 2019-2021, 45 collaborateurs
+Code ROME M1805
+Certificat RNCP 35584
+PV n° 2021-123456
+SIREN 404 833 048 (employer, on a resume)
+Expérience : 13 ans, 1995-2008
+Tél. : 06 12 34 56 78
+06.12.34.56.78
+0612345678
++33 6 12 34 56 78 | marie@example.com
++377 93 15 28 50
+Chargée de clientèle, Sécurité sociale, 2015-2019
+Sécurité sociale, 01 42 68 53 00
+Conseillère à la Sécurité sociale, 03/2016 - 11/2019
+Traitement de 250 000 dossiers de sécurité sociale
+Sécurité sociale : 1 250 000 assurés
+Intégration Carte Vitale et SESAM-Vitale, 2018
+Lecteurs de carte Vitale pour 12 000 pharmacies
+Assurance Maladie, 2015-2019
+Assurance Maladie, 01 42 68 53 00
+CPAM de Paris, 2012-2018
+INSEE, chargé d’études, 2015-2020
+INSEE : enquête auprès de 65 000 ménages
+Spectroscopie NIR, 900-1700 nm
+NIR 1550 nm, 2019
+Permis B, véhiculé
+Permis de conduire B
+Permis de conduire B, 06 12 34 56 78
+Permis de conduire | 06 12 34 56 78
+Permis de conduire, 0612345678
+Marie Durand | Permis B | 0612345678
+Titre de séjour valable jusqu’au 12/03/2027
+Passeport valide
+Passeport valide, 0612345678
+Pièce d’identité en cours de validité
+Contrôle de 12 000 pièces d’identité
+Gestion de 250 000 comptes bancaires
+Saisie des numéros de compte de 1 200 000 clients
+Compte de résultat 2019 : 12 500 000 €
+Comptes clients : 1 250 000 €
+Chiffre d’affaires de 12 500 000 euros
+Budget : 1 250 000 €
+25 rue des Fleurs, 75011 Paris
+75011 Paris
+BP 1234, 13000 Marseille CEDEX 02
+Python 3.11, HTML5, CSS3
+CSS, 12 projets
+NAS Synology 16 To
+Baccalauréat scientifique, 2010
+Licence 3, Université Lyon 2, 2012-2015
+Conseiller France Travail, 2019-2023
+Conseillère, Pôle emploi, 2012-2018, 0612345678
+Déclarations sociales, 1 200 salariés
+Référence : M. Martin, 01 42 68 53 00
+Formation CIN : 12 stagiaires
+Compte Wave : ouverture de 1 200 comptes
+Client : Orange Money, 0701020304
+CMU, Pittsburgh, 412 268 2000
+CMU Pittsburgh, 412-268-2000
+CNPS, 27 22 44 55 66
+CNPS, tél. 27 22 44 55 66
+CNPS, 2722445566
+Référence : M. Koffi, CNPS, 07 01 02 03 04
+IPRES, 33 821 00 00
+IPRES, 77 123 45 67
+CNPS, 250 000 salariés suivis
+CNPS : 45 000 000 FCFA recouvrés
+UCI, Irvine, 949-824-5011
+UCI, 949-824-5011
+UCI 2012-2016
+Culiacán, SIN, 667 123 4567
+Los Mochis, SIN | 6681234567
+NIN tribute band, 2010-2014
+NNI, 2015-2019
+ONA, 2212-3456
+No CSS frameworks, 12 000 lines
+Social insurance clerk, 2010-2014
+Transit: 12000 riders
+Health card reader rollout, 2019
+Compte contribuable et patente, 2015-2019
+NCC cadet, 2012
+Relevés d’identité bancaire, 12 000 par mois
+Rib 12345678901
+Work permit valid until 2027-03-12
+Permanent resident card holder
+carte d’identité et passeport valides, 07 01 02 03 04
+Carte d’identité, 77 123 45 67
+CNI, 0701020304
+Déploiement dans 12 000 cartes d’identité
+Agent CNPS Abidjan, 2015-2019
+CNPS - Caisse Nationale de Prévoyance Sociale, 01/2018 – 12/2021
+Gestionnaire CNPS et CMU, 3 200 dossiers par mois
+Déclarations CNPS, DISA, ITS ; budget 120 000 000 FCFA
+Ingénieur CNPS, 10 BP 1234 Abidjan 10
+01 BP 5678 Abidjan 01
+BP 15000 Dakar-Fann
+Contact : IPRES, 22 Avenue Léopold Sédar Senghor, Dakar
+Comptable, IPRES, 2012 - 2018, effectif 350000 retraités
+Numéro de téléphone : 0701020304
+Tél : 07 01 02 03 04 / 05 01 02 03 04
+Tel: +221 33 821 00 00 / 77 123 45 67
+Mobile: 416-555-0142 | Toronto, ON M5V 2T6
+Projet n° 2019-0456, 12 000 000 FCFA
+Marché n° 20190456
+Contrat no 123456, 2019
+Facture n° 20190001234
+Matricule 123456, armée de terre
+Numéro d'agrément 1234567
+Brevet n° 1234567, 2018
+Permis de construire n° 075 114 19 V0012
+Titres de séjour : 25 000 demandes par an
+Passeports biométriques, 1 500 000 unités, 2017
+Passeport Talent, 2021
+Permis poids lourd, CACES 3, 2015
+Permis de conduire (A, B, C) 2012
+Sécurité sociale des indépendants, 2018 – 2020
+Plafond de la sécurité sociale 2023 : 43 992 €
+Assurance maladie : remboursement de 1 200 000 dossiers
+Comptes : 12 500 clients
+Compte AWS 123456789012
+Compte Twitter 12000 abonnés
+Numéro 1 des ventes, 2019 : 1 200 000 €
+N° 1 régional, 850 000 € de CA
+Orange Money : 250 000 utilisateurs actifs
+Wave, Dakar, 2020-2023, 1 000 000 transactions
+Ribs and steaks, 2015-2019
+Saisie de RIB et IBAN, 2015-2019
+Synology NAS, 48 000 000 files
+NAS 1100 Paris 75011
+SIN 2012-2016
+CSS n° 1 framework, 2019, 12345678 downloads
+UCI Irvine, 2015-2019, (949) 824-5011
+UCI Machine Learning Repository, 48 842 rows
+CIN Diagnostics, 2015-2019
+Health card audit, 1 200 000 records
+Study permit holder until 08/2027
+Transit system, 1 200 000 riders
+RAMQ, 2015-2019, 418-646-4636
+OHIP billing, 25 000 claims
+Social insurance program, 1 500 000 members
+NIR camera 1280 x 1024
+DELF B2, 2019, 85/100
+TOEIC 945/990
+Dossier de candidature 2023-2024
+RCS Paris 552 100 554
+SIREN 552 100 554
+Code APE 6201Z
+TVA FR40303265045
+Baccalauréat n° 12345678
+Né à Lyon, 3 enfants
+CMU Africa, Kigali, 2018-2020
+CMU 15-213, 15-440
+NIN 1994 tour
+75 rue de la CNI 12000 Rodez
+Contrôle CNI, 300 passagers par jour
+NCC 2019 finalist
+EAN 3017620422003
+ONA museum, 2212-3456
+DOI 10.1234/567890
+Ouaga, 25 30 60 60
+Port-au-Prince, 34 12 3456
+3456-7890
+2 rue de l'Église, 33000 Bordeaux, 06 12 34 56 78, marie@example.com
+Marie, 28 ans, permis B, 0612345678
+Passeport en cours de validité – 06 12 34 56 78
+Nationalité ivoirienne, CNI valide, 07 01 02 03 04
+Client : Sécurité Sociale | 01 42 68 53 00
+
+## mc-catch
+Matricule CCSS : 123456
+Matricule CAR 123456
+N° CCSS 1234567
+Matricule CAMTI : 12345
+Matricule CARTI 12345
+Matricule CMRC 123456
+Matricule des Caisses Sociales\n123456
+Carte de résident n° 123456
+Carte de séjour : 123456
+Carte d'identité monégasque n° 12345
+Passeport n° 12AB34567
+Permis de conduire n° 12345
+IBAN MC58 1122 2000 0101 2345 6789 030
+MC5811222000010123456789030
+RIB : 11222 00001 01234567890 30
+1 85 05 99 138 084 26 (a French NIR of someone born abroad)
+
+## mc-keep
+Tél. +377 93 15 00 00
++377 6 12 34 56 78
+93 15 00 00
+06 12 34 56 78
+00377 93150000
+1 avenue de l'Hermitage, 98000 Monaco
+98020 Monaco Cedex
+Comptable, CCSS, 2012-2016
+Caisses Sociales de Monaco, 03/2019 - 07/2023
+Car de tourisme, 2015-2018
+CAR 2019-2021
+Carte de résident : service accueil, 2018
+Grand Prix de Monaco 2019-2022
+Budget 1 250 000 €
+Cap de 12 000 clients, 2018-2021
+
+## fr-keep
+SIREN | 404 833 048
+Maria Nowak, 512 345 673, Lublin

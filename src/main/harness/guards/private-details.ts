@@ -25,6 +25,7 @@ import {
   ES_MX_SHAPES,
   ANDEAN_SHAPES,
   CENTRAL_AMERICAN_SHAPES,
+  FRENCH_SHAPES,
   AFTER_PLUS,
   type Run,
   TIN,
@@ -43,6 +44,7 @@ import {
   inGroups,
   inAddress,
 } from './id-text';
+import { BIRTH_RECORD } from './french-ids';
 import { holdsSpanishAccount, idNamesIn, ONLY_DATES, idLines } from './spanish-ids';
 
 /**
@@ -1076,6 +1078,25 @@ const centralAmericanCodeAlone = (run: Run, value: string, prefix: string) =>
   andeanCodeAlone(run, value, prefix) && !/^\d{3}[ .-]\d{4}[ .-]?\d{4}$/.test(run.text);
 
 /**
+ * The codes of France, Monaco, Ivory Coast, Senegal and Haiti, by their shapes in `COUNTRY_PHONES`.
+ * Canada's 1 is no such code: "1 416 555 0142" is how the number is dialled there.
+ */
+const FRENCH_CODES: ReadonlyMap<readonly RegExp[], string> = new Map<readonly RegExp[], string>([
+  [FRENCH_SHAPES.fr, '33'],
+  [FRENCH_SHAPES.mc, '377'],
+  [FRENCH_SHAPES.ci, '225'],
+  [FRENCH_SHAPES.sn, '221'],
+  [FRENCH_SHAPES.ht, '509'],
+]);
+/** "00225 07 01 02 03 04", with the code written apart: a phone in any field, as after "+". */
+const isFrenchPhoneAfter00 = (text: string) =>
+  /^00(?:33|377|225|221|509)[ .-]/.test(text) &&
+  Object.values(FRENCH_SHAPES).some(([shape]) => shape.test(digitsOf(text).slice(2)));
+/** As `andeanCodeAlone`, but a code written apart from the number ("225 07 01 02 03 04") is a phone's. */
+const frenchCodeAlone = (run: Run, value: string, prefix: string) =>
+  andeanCodeAlone(run, value, prefix) && !/[ .-]/.test(run.text[prefix.length] ?? '');
+
+/**
  * Germany's phones, apart from every other country's: they let a number off only in a phone field
  * for a job (or a person) in Germany (`COUNTRY_PHONES`), and after "+" only as a mobile
  * (`AFTER_PLUS`). +49 or the trunk 0, then a mobile (15x and eight digits, 16x or 17x and seven or
@@ -1124,6 +1145,7 @@ const COUNTRY_PHONES: Readonly<Record<string, readonly RegExp[]>> = Object.fromE
     ...CENTRAL_AMERICAN_SHAPES,
     ...DO_SHAPES,
     ...ES_MX_SHAPES,
+    ...FRENCH_SHAPES,
   }).map(([code, shapes]) => [code.toUpperCase(), shapes]),
 );
 
@@ -1195,16 +1217,24 @@ const asksPhone = (question: string) =>
  * international digits. Brackets and spaces may group it ("8 (029) 123-45-67").
  */
 function ownCountryPhone(
-  run: Run,
+  part: Run,
   value: string,
   question: string,
   countries: readonly (string | null | undefined)[],
 ): boolean {
   const text = value.trim();
-  if (!/^\+?[\d\s().-]+$/.test(text) || digitsOf(text) !== run.digits) return false;
-  const shapes = countries.flatMap((code) =>
-    code && Object.hasOwn(COUNTRY_PHONES, code) ? [COUNTRY_PHONES[code]!] : [],
-  );
+  if (!/^\(?\+?[\d\s().-]+$/.test(text)) return false;
+  // Brackets cut a phone's digits apart ("+33 (0)1 42 68 53 00", "(+221) 77 …"), so it is read whole.
+  const run = /\(\+?\d{1,4}\)/.test(text)
+    ? { text, digits: digitsOf(text), start: value.search(/\d/) }
+    : part;
+  if (digitsOf(text) !== run.digits) return false;
+  const shapes = countries
+    .flatMap((code) => (code && Object.hasOwn(COUNTRY_PHONES, code) ? [COUNTRY_PHONES[code]!] : []))
+    // Only there: "(213456702)" is a Portuguese NIF.
+    .filter(
+      (country) => run === part || Object.values(FRENCH_SHAPES).some((one) => one === country),
+    );
   if (shapes.length === 0 || !asksPhone(question)) return false;
   const plus = text.startsWith('+');
   return shapes.some(
@@ -1252,6 +1282,13 @@ function ownCountryPhone(
         (namesAnId(question) ||
           centralAmericanCodeAlone(run, value, CENTRAL_AMERICAN_CODES.get(country)!))
       ) &&
+      // France's, Monaco's, Ivory Coast's, Senegal's and Haiti's in the same way ("Téléphone ou CNI").
+      !(
+        FRENCH_CODES.has(country) &&
+        (namesAnId(question) || frenchCodeAlone(run, value, FRENCH_CODES.get(country)!))
+      ) &&
+      // Canada's never when the question names an ID too ("Phone or SIN").
+      !(country === COUNTRY_PHONES.CA && namesAnId(question)) &&
       // The Dominican Republic's never when the question names an ID too ("Teléfono o cédula").
       !(country === COUNTRY_PHONES.DO && namesAnId(question)) &&
       // Spain's and Mexico's (`esMxNotPhone`), never when the question names an ID too ("Teléfono
@@ -1316,7 +1353,15 @@ const ES_MX_ID_WORD =
   /(?<![\p{L}\p{N}])(?:dni|nuss|nss|curp|clabe|clave de elector|documento nacional de identidad|segur(?:idad|o) social|pasaporte|cartilla)(?![\p{L}\p{N}])/iu;
 /** "NIE", "NAF", "RFC" and "INE" in capitals only: "nie" is German, "ine" part of other text. */
 const ES_MX_ID_CAPS = /(?<![\p{L}\p{N}])(?:NIE|NAF|RFC|INE)(?![\p{L}\p{N}])/u;
+/** Those of France, Ivory Coast, Senegal, Canada and Haiti ("Numéro fiscal", "Social Insurance Number"). */
+const FRENCH_ID_WORD =
+  /(?<![\p{L}\p{N}])(?:pi[èe]ce d['’]identit[ée]|s[ée]curit[ée] sociale|(?:n[°o]|num[ée]ro) (?:de )?s[ée]cu|carte vitale|(?:num[ée]ro|n[°o]|matricule) fiscale?|assurance (?:sociale|maladie)|social insurance|health card|compte contribuable|titre de s[ée]jour)(?![\p{L}\p{N}])/iu;
+/** In capitals only: "sin" is Spanish and "nas" Portuguese. */
+const FRENCH_ID_CAPS =
+  /(?<![\p{L}\p{N}])(?:NNI|CNPS|CMU|NCC|NIN|IPRES|NINEA|SIN|NAS|NINU|CINU|CIN|NIR|OHIP|RAMQ|UCI)(?![\p{L}\p{N}])/u;
 const namesAnId = (text: string) =>
+  FRENCH_ID_WORD.test(text) ||
+  FRENCH_ID_CAPS.test(text) ||
   SOUTHERN_CONE_ID_WORD(text) ||
   ANDEAN_ID_WORD.test(text) ||
   CENTRAL_AMERICAN_ID_WORD.test(text) ||
@@ -1398,6 +1443,7 @@ function phoneNotId(
   if (ownCountryPhone(run, value, question, countries)) return true;
   if (value[run.start - 1] === '+')
     return [...AFTER_PLUS, ...plus].some((shape) => shape.test(digits));
+  if (isFrenchPhoneAfter00(run.text)) return true;
   if (value.trim() !== run.text || !shapes.some((shape) => shape.test(digits))) return false;
   return asksPhone(question);
 }
@@ -2299,7 +2345,11 @@ const holdsBirthDate = (value: string) =>
   [...value.matchAll(WHOLE_DATE)].some(({ index }) => {
     const label = value.slice(Math.max(0, index - 60), index).replace(/[\s:=–—-]+$/u, '');
     if (!/[\p{L}\p{M}.)]$/u.test(label)) return false;
-    return BIRTH_LABEL.test(label) || namesBirthDate(label.split(/[,;|.]\s/u).at(-1)!);
+    return (
+      BIRTH_LABEL.test(label) ||
+      BIRTH_RECORD.test(label) ||
+      namesBirthDate(label.split(/[,;|.]\s/u).at(-1)!)
+    );
   });
 
 /**
@@ -2556,7 +2606,9 @@ const IBAN_START = /(?<![\p{L}\p{N}])(?=[A-Za-z]{2}\d{2})/gu;
 /**
  * Each country's IBAN length (ISO 13616, as SWIFT's IBAN registry lists them), from the table in
  * en.wikipedia "International Bank Account Number", read 2026-12-19. A country not listed is tried
- * at every length from 15 to 34.
+ * at every length from 15 to 34. Those of the French-speaking countries outside the registry (DZ, BF,
+ * BJ, CF, CG, CI, CM, GA, GQ, KM, MA, MG, ML, NE, SN, TD, TG) are from its second table, of lengths used
+ * but not registered, read 2026-12-26.
  */
 const IBAN_LENGTHS: ReadonlyMap<string, number> = new Map(
   (
@@ -2564,7 +2616,8 @@ const IBAN_LENGTHS: ReadonlyMap<string, number> = new Map(
     'DK18 DO28 EE20 EG29 ES24 FI18 FK18 FO18 FR27 GB22 GE22 GI23 GL18 GR27 GT28 HN28 HR21 HU28 ' +
     'IE22 IL23 IQ23 IS26 IT27 JO30 KW30 KZ20 LB28 LC32 LI21 LT20 LU20 LV21 LY25 MC27 MD24 ME22 ' +
     'MK19 MN20 MR27 MT31 MU30 NI28 NL18 NO15 OM23 PK24 PL28 PS29 PT25 QA29 RO24 RS22 RU33 SA24 ' +
-    'SC31 SD18 SE24 SI19 SK24 SM27 SO23 ST25 SV28 TL23 TN24 TR26 UA29 VA22 VG24 XK20 YE30'
+    'SC31 SD18 SE24 SI19 SK24 SM27 SO23 ST25 SV28 TL23 TN24 TR26 UA29 VA22 VG24 XK20 YE30 ' +
+    'BF28 BJ28 CF27 CG27 CI28 CM27 DZ26 GA27 GQ27 KM27 MA28 MG27 ML28 NE28 SN28 TD27 TG28'
   )
     .split(' ')
     .map((entry) => [entry.slice(0, 2), Number(entry.slice(2))]),
@@ -2793,12 +2846,13 @@ export function isNeverKept(
   // form ("+49 170 73141211") is the phone, whatever its digits pass.
   // Nor is one the whole answer to a phone question in the job's or the person's own country's
   // form ("00244 923 123 456", fourteen digits, one in ten of which passes Luhn's check); no card
-  // number starts with 0.
+  // number starts with 0, nor is one written with 225 apart, as an Ivorian phone is.
   return [...value.matchAll(CARD)].some(({ 0: found, index }) => {
     const digits = found.replace(/\D/g, '');
     if (value[index - 1] === '+' && AFTER_PLUS.some((shape) => shape.test(digits))) return false;
+    if (isFrenchPhoneAfter00(found.trim())) return false;
     if (
-      digits.startsWith('0') &&
+      (digits.startsWith('0') || /^225[ .-]/.test(found)) &&
       ownCountryPhone(
         { text: found, digits, start: index },
         value,

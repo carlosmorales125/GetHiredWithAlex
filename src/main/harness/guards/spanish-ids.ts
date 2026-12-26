@@ -17,6 +17,7 @@ import {
   inGroups,
   inAddress,
 } from './id-text';
+import { FRENCH_COUNT, FRENCH_ID_NAMES, FRENCH_PHONE, holdsFrenchId } from './french-ids';
 
 /**
  * The check digit of Colombia's NIT: the digits weighed 3, 7, 13, 17, 19, 23, 29, 37, 41, 43 from the
@@ -325,10 +326,12 @@ const holdsCui = (value: string) =>
  * - `written`: the ID's own way of writing, which counts near the name though a phone may be grouped so.
  * - `value`: what a number is when it is plainly the name's own value (`isOwnValue`).
  * - `onLine`: `digits` for a number on the name's own line, where a phone is less likely.
+ * - `strict`: also an employer or a word on French resumes: no phone (`FRENCH_PHONE`), amount or count
+ *   (`FRENCH_COUNT`) counts, not even right beside the name, nor below it any country's phone.
  * - `form`: how the number must be written, wherever it is ("95% CI 1.12-1.88" is none).
  */
 type Shape = Pick<RegExp, 'test'>;
-type IdNaming = {
+export type IdNaming = {
   name: string;
   flags: 'gu' | 'giu';
   digits?: Shape;
@@ -336,6 +339,7 @@ type IdNaming = {
   beside?: Shape;
   letters?: RegExp;
   short?: true;
+  strict?: true;
   account?: true;
   common?: 'word' | 'heading';
   written?: RegExp;
@@ -373,6 +377,7 @@ const CI_DOTTED_FORM = new RegExp(
 /** Panama's cédula, and the RUC of its companies ("155986022-2-2019"). */
 const PA_CEDULA =
   /^(?:(?!2-\d{4}-\d{4}$)(?:1[0-3]|[1-9])-\d{1,4}-\d{2,6}|\d{4,9}-\d{1,3}-\d{2,6})$/;
+/** The rows of the Spanish-speaking countries, then those of `french-ids.ts`. */
 const ID_NAMES: readonly IdNaming[] = (() => {
   const number = '(?:n[úu]m(?:ero|\\.)?|n\\.?\\s?[º°o]\\.?|nro\\.?)';
   const caps = (...names: string[]) => names.map(CAPS_NAME).join('|');
@@ -957,6 +962,7 @@ const ID_NAMES: readonly IdNaming[] = (() => {
       beside: /^\d{7,22}$/,
       account: true,
     },
+    ...FRENCH_ID_NAMES,
   ];
 })();
 type IdName = Omit<IdNaming, 'name' | 'flags' | 'beside'> & { named: RegExp; beside: Shape };
@@ -971,16 +977,16 @@ const NAMED_IDS: IdName[] = ID_NAMES.map(({ name, flags, beside = SEVEN_OR_MORE,
 }));
 
 const CURRENCY_WORD =
-  '(?<!\\p{L})(?:COP|PEN|USD|EUR|BOB|DOP|BRL|MXN|CLP|ARS|CRC|GTQ|colones|quetzales|pesos|soles|euros?|d[óo]lares|dollars|reais|PYG|Gs|guaran[íi]es|VES|bol[íi]vares|HNL|lempiras)(?!\\p{L})';
+  '(?<!\\p{L})(?:COP|PEN|USD|EUR|BOB|DOP|BRL|MXN|CLP|ARS|CRC|GTQ|colones|quetzales|pesos|soles|euros?|d[óo]lares|dollars|reais|PYG|Gs|guaran[íi]es|VES|bol[íi]vares|HNL|lempiras|F ?CFA|XOF|XAF|HTG|gourdes|CAD)(?!\\p{L})';
 const ID_CURRENCY = `(?:[$€£₡₲]|S\\/\\.?|(?<!\\p{L})Bs\\.?(?!\\p{L})|${CURRENCY_WORD})`;
 const PHONE_WORD =
-  '(?<!\\p{L})(?:cel(?:ular)?|m[óo]vil|tel(?:[ée]fono|f)?|tfno|tlfn?o?|whatsapp|phone|mobile)(?!\\p{L})';
+  '(?<!\\p{L})(?:cel(?:ular)?|m[óo]vil|t[ée]l(?:[ée]fono|[ée]phone|f)?|tfno|tlfn?o?|whatsapp|phone|mobile)(?!\\p{L})';
 /**
  * What may stand between a name and its number and still be right beside it: signs, "n.º", "es el". No
  * character fits two of these ("$" is a sign only, "S/" an S and a sign), or a row of them takes forever.
  */
 const BESIDE = new RegExp(
-  `^(?:[^\\p{L}\\p{N}]|\\((?:19|20)\\d{2}\\)|(?:n[úu]m(?:ero)?|number|nro|n\\.?\\s?[º°o]|es|el|mi)(?!\\p{L})|S(?=\\/)|${CURRENCY_WORD}|${PHONE_WORD})*$`,
+  `^(?:[^\\p{L}\\p{N}]|\\((?:19|20)\\d{2}\\)|(?:n[úu]m(?:[ée]ro)?|number|nro|n\\.?\\s?[º°o]|es|est|is|el|mi|sous le)(?!\\p{L})|S(?=\\/)|${CURRENCY_WORD}|${PHONE_WORD})*$`,
   'iu',
 );
 /** Whether a name ends right before a number, or starts right after it. */
@@ -994,7 +1000,7 @@ const isOnlyName = ({ named }: IdName, text: string) =>
   text.search(named) >= 0 &&
   BESIDE.test(
     NAMED_IDS.reduce((rest, one) => rest.replace(one.named, ' '), text).replace(
-      / de(?= |$)| (?:del titular|de la (?:empresa|persona))$/giu,
+      / de(?: la)?(?= |$)| (?:del titular|de la (?:empresa|persona))$/giu,
       ' ',
     ),
   );
@@ -1045,6 +1051,7 @@ const PHONE_SPANS = letOffs(
   '(?<![\\p{L}\\p{N}])\\+\\(?\\d(?:[ ()./-]{0,3}\\d){9,12}(?!\\d)',
   `${PHONE_WORD}[\\s:.#]*\\(?(?:[6-9](?:[ ().-]{0,2}\\d){8}|[2-9](?:[ ().-]{0,2}\\d){9})(?!\\d)`,
 );
+const FRENCH_SPANS = [...letOffs(FRENCH_PHONE), new RegExp(`(?=(?<found>${FRENCH_COUNT}))`, 'gu')];
 /** Digits of an email address or a link, and a count of things. */
 const TEXT_SPANS = letOffs(
   EMAIL.source,
@@ -1065,6 +1072,10 @@ const CODES = [
   /[\p{L}\d&]+(?:[.-][\p{L}\d&]+)*/gu,
   // Peru's CUSPP.
   /(?<![\p{L}\d])\d ?\d{5} ?[A-Z]{5} ?\d(?![\p{L}\d])/gu,
+  // Ivory Coast's card ("CI 001 234 567").
+  /(?<![\p{L}\d])CI ?\d{3} \d{3} \d{3}(?![\p{L}\d]| \d)/gu,
+  // France's NIR of someone born in Corsica, but for its key.
+  /(?<![\p{L}\d])[1-478] ?\d{2} ?\d{2} ?2[AB] ?\d{3} ?\d{3}(?!\p{L})/gu,
 ];
 /** The voting card of Uruguay ("BLB 44387", "BLB N.º 44387"), with fewer digits than other codes. */
 const SHORT_CODE =
@@ -1136,7 +1147,12 @@ function idNumbers(line: string): IdNumber[] {
     if (digits.length < 6 || digits.length > 12 || !/\p{L}/u.test(code)) continue;
     // "DNI 250000": the name is no part of the number.
     const letters = /^\p{L}*/u.exec(code)![0];
-    if (NAMED_IDS.some((id) => isOnlyName(id, letters))) continue;
+    // "CI001234567" is the number of an Ivorian card, run together.
+    if (
+      !/^CI\d{9}$/.test(code.replace(/ /g, '')) &&
+      NAMED_IDS.some((id) => isOnlyName(id, letters))
+    )
+      continue;
     const start = from + code.search(/\d/);
     numbers.push({
       digits,
@@ -1302,13 +1318,35 @@ function idReader(line: string): (id: IdName, place: NamePlace) => boolean {
   };
   const dates = spansOf(DATE_SPANS);
   const phones = spansOf(PHONE_SPANS);
+  const french = spansOf(FRENCH_SPANS);
   const texts = spansOf(TEXT_SPANS);
   const money = spansOf(MONEY_SPANS);
+  const places = new Map<IdName, [number, number][]>();
+  /** Whether the name stands within the 200 characters `isBeside` reads: found once for the line. */
+  const isNamedNear = (id: IdName, from: number, end: number) => {
+    let found = places.get(id);
+    if (!found) {
+      found = [...line.matchAll(id.named)].map(({ 0: name, index }) => [
+        index,
+        index + name.length,
+      ]);
+      places.set(id, found);
+    }
+    return found.some(([start, stop]) => stop >= from - 200 && start <= end + 200);
+  };
   return (id, place) =>
     numbers.some(({ digits, code, short, whole, lone, from, start, end }) => {
       if (short !== id.short) return false;
       const isIn = (reach: number[]) => reach[start]! >= end;
       if (isIn(dates)) return false;
+      if (
+        id.strict &&
+        !code &&
+        (isIn(french) ||
+          isIn(money) ||
+          (place !== 'line' && (isIn(phones) || namesOtherNumber(line.slice(0, start)))))
+      )
+        return false;
       // "Tel. 71234567" below a name is no value of it.
       if (place !== 'line' && CALLED.test(line.slice(Math.max(0, start - 30), start))) return false;
       const own =
@@ -1342,7 +1380,8 @@ function idReader(line: string): (id: IdName, place: NamePlace) => boolean {
       // "2204 5198" is a phone: no cédula is written so.
       if (
         id.common === 'heading' &&
-        (/^\d{4}[ -]\d{4}$/.test(line.slice(start, end)) ||
+        !(own && place === 'line') &&
+        ((!code && /^\d{4}[ -]\d{4}$/.test(line.slice(start, end))) ||
           (place !== 'line' && !isAloneInCell(line, start, end)))
       )
         return false;
@@ -1359,6 +1398,7 @@ function idReader(line: string): (id: IdName, place: NamePlace) => boolean {
         (id.account || !isIn(money));
       if (near && !(place === 'line' && id.common === 'heading')) return true;
       if (place !== 'line' || !(code ? fits : fits || id.beside.test(digits))) return false;
+      if (!isNamedNear(id, from, end)) return false;
       return isBeside(id, line.slice(Math.max(0, from - 200), from), line.slice(end, end + 200));
     });
 }
@@ -1495,7 +1535,8 @@ export function idLines(text: string): boolean[] {
       holdsMexicanId(line) ||
       holdsCui(line) ||
       holdsDoCedula(line) ||
-      holdsSpanishAccount(line)
+      holdsSpanishAccount(line) ||
+      holdsFrenchId(line)
     );
   });
 }

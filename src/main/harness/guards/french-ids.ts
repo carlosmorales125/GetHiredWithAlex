@@ -1,0 +1,447 @@
+import { CAPS_NAME, FRENCH_SHAPES, groupWindows, inGroups, luhn } from './id-text';
+import type { IdNaming } from './spanish-ids';
+
+/**
+ * The IDs and accounts of France, Monaco, Ivory Coast, Senegal, Canada and Haiti (sources in their
+ * packs): rows for the scan of `spanish-ids.ts`, and the numbers read by their shape or check digits.
+ */
+
+/** "n°", "no", "numéro", "matricule": how French writes "number", with what may follow it. */
+const NUMBER = '(?:num[ée]ro|num\\.|n\\.?\\s?[º°o]\\.?|matricule|#)';
+const NUMBER_OF = `${NUMBER} ?(?:de la |de l['’]|de |du |d['’])?`;
+
+/**
+ * Phones of these countries that stand beside an employer's name as often as an ID ("CNPS,
+ * 0701020304"). Canada's ten digits are read by each row, since a Haitian tax number has ten too.
+ */
+const PHONES = [
+  FRENCH_SHAPES.fr,
+  FRENCH_SHAPES.mc,
+  FRENCH_SHAPES.ci,
+  FRENCH_SHAPES.sn,
+  FRENCH_SHAPES.ht,
+].flat();
+const notPhone = (digits: RegExp) => ({
+  test: (text: string) => digits.test(text) && !PHONES.some((shape) => shape.test(text)),
+});
+
+/**
+ * A phone of those countries as it is written ("27 22 44 55 66", "77 123 45 67", "+33 6 12 34 56 78"),
+ * for the names with `strict`: a part of one is no ID either.
+ */
+export const FRENCH_PHONE =
+  '(?:\\+\\(?\\d(?:[ ().-]{0,3}\\d){7,13}|(?<!\\d[ .-]?)(?:(?:0\\d|2[157])(?:[ .-]?\\d\\d){4}|(?:7[025-8]|3[0236])[ .-]?\\d{3}(?:[ .-]?\\d\\d){2}))(?![\\p{L}\\d])';
+
+/**
+ * A count of things ("250 000 salariés", "3 000 000 de bénéficiaires") or an amount in francs, for the
+ * same names: any word in small letters after the number counts, but for one that goes with a card.
+ */
+export const FRENCH_COUNT =
+  "(?<!\\d[., ]?)(?:\\d{1,3}(?:[., ]\\d{3})+|\\d{1,9})(?!\\d) ?(?:(?:de |d['’])?(?!(?:d[ée]livr|[ée]tabli|[ée]mis|obtenu|vala?i?[bd]|expir|depuis)\\p{L}*)\\p{Ll}{3}|F ?CFA|XOF|HTG)";
+
+/** Born in Corsica, without the key. */
+const CORSICAN_NIR = /^[1-478]\d{4}2[AB]\d{6}$/;
+const FIVE_OR_MORE = /^\d{5,}$/;
+const SIX_OR_MORE = /^\d{6,}$/;
+/** A Social Insurance Number: nine digits, but no round amount ("SIN 250 000 000 DE DEUDA"). */
+const SIN = /^(?!\d{3}0{6}$)\d{9}$/;
+
+export const FRENCH_ID_NAMES: readonly IdNaming[] = (() => {
+  const caps = (...names: string[]) => names.map(CAPS_NAME).join('|');
+  const card =
+    "carte (?:nationale )?d['’]identit[ée](?: nationale)?|pi[èe]ce d['’]identit[ée](?: \\(cni\\))?|cnie";
+  const nation =
+    '(?: (?:ivoirien|s[ée]n[ée]galais|fran[çc]ais|canadien|ha[ïi]tien|mon[ée]gasque)(?:ne|e)?)?';
+  const wallet =
+    '(?:orange money|mtn (?:momo|money|mobile money)|moov money|mobile money|free money|wave)';
+  return [
+    // Social security funds and health cover, whose numbers' lengths no source gives (CNPS, IPRES,
+    // CSS, ONA, OFATMA), or only a search result (CMU). With a number word, any six digits or more.
+    {
+      name: `${NUMBER_OF}(?:cnps|cmu|ipres|css|ona|ofatma)|(?:cnps|cmu|ipres|css|ona|ofatma) (?:${NUMBER}|number)`,
+      flags: 'giu',
+      digits: /^\d{6,15}$/,
+      beside: /^\d{6,15}$/,
+      value: /^(?!0\d{9}$)\d{6,15}$/,
+      common: 'heading',
+    },
+    // The bare names are employers. "CSS" (style sheets), "ONA" and "OFATMA" never count alone.
+    {
+      name: caps('CNPS', 'IPRES'),
+      strict: true,
+      flags: 'gu',
+      digits: notPhone(/^\d{6,13}$/),
+      beside: notPhone(/^\d{6,13}$/),
+      common: 'heading',
+    },
+    // Also Carnegie Mellon University.
+    {
+      name: caps('CMU'),
+      strict: true,
+      flags: 'gu',
+      digits: /^\d{13}$/,
+      beside: /^\d{13}$/,
+      common: 'heading',
+    },
+    {
+      name: `${NUMBER_OF}(?:assur[ée](?: social)?|allocataire|immatriculation)(?: (?:[àa] )?(?:la |l['’])?(?:cnps|ipres|css|ona|ofatma|caf|s[ée]curit[ée] sociale))?`,
+      strict: true,
+      flags: 'giu',
+      digits: /^(?:\d{13}|\d{15})$/,
+      beside: notPhone(/^\d{6,15}$/),
+      common: 'heading',
+    },
+    // France's NIR with or without its key, and what Ivory Coast calls the CMU number.
+    {
+      name: `${NUMBER_OF}(?:s[ée]curit[ée] sociale|s[ée]cu|carte vitale|insee|ss)`,
+      flags: 'giu',
+      letters: CORSICAN_NIR,
+      digits: /^(?:\d{13}|\d{15})$/,
+      beside: notPhone(/^\d{6,15}$/),
+      value: /^(?:\d{13}|\d{15})$/,
+    },
+    // The bare names are employers and software ("SESAM-Vitale").
+    {
+      name: 's[ée]curit[ée] sociale|s[ée]cu|carte vitale',
+      strict: true,
+      flags: 'giu',
+      letters: CORSICAN_NIR,
+      digits: /^(?:\d{13}|\d{15})$/,
+      beside: /^(?:\d{13}|\d{15})$/,
+      value: /^(?:\d{13}|\d{15})$/,
+      common: 'heading',
+    },
+    // Also near infrared.
+    {
+      name: caps('NIR'),
+      flags: 'gu',
+      letters: CORSICAN_NIR,
+      digits: /^(?:\d{13}|\d{15})$/,
+      beside: /^(?:\d{13}|\d{15})$/,
+      common: 'heading',
+    },
+    // Ivory Coast's NNI has eleven digits, Senegal's NIN thirteen or fourteen, with a letter fifth
+    // since 2012 ("1 G01 1985 00654": `holdsNin`); Haiti's older card seventeen or fourteen.
+    {
+      name: `num[ée]ro national d['’]identi(?:fication|t[ée])|${NUMBER_OF}identification nationale`,
+      flags: 'giu',
+      digits: /^(?:\d{11}|\d{13,14}|\d{17})$/,
+      beside: /^\d{10,17}$/,
+      value: /^\d{10,17}$/,
+      letters: /^[12][A-Z]\d{10,12}$/,
+    },
+    {
+      name: caps('NNI'),
+      strict: true,
+      flags: 'gu',
+      digits: /^\d{11}$/,
+      beside: /^\d{11}$/,
+      value: /^\d{11}$/,
+      common: 'word',
+    },
+    {
+      name: caps('NIN'),
+      strict: true,
+      flags: 'gu',
+      digits: /^(?:\d{13,14}|\d{17})$/,
+      beside: /^(?:\d{10,11}|\d{13,14}|\d{17})$/,
+      value: /^(?:\d{13,14}|\d{17})$/,
+      letters: /^[12][A-Z]\d{10,12}$/,
+      common: 'word',
+    },
+    // The cards. Ivory Coast's: a letter and ten digits, or one or two letters and nine; Senegal's
+    // has the NIN; France's old one twelve digits (its new one: `CARD_CODE`).
+    {
+      name: `${caps('CNI')}|(?:${NUMBER_OF})?(?:${card})${nation}`,
+      strict: true,
+      flags: 'giu',
+      digits: /^(?:\d{12,14}|\d{17})$/,
+      beside: /^\d{8,17}$/,
+      value: /^(?:\d{9}|\d{12,14}|\d{17})$/,
+      letters: /^(?:[A-Z]{1,2}\d{7,10}|[12][A-Z]\d{10,12})$/,
+      common: 'word',
+    },
+    {
+      name: "carte consulaire|(?:titre|carte) de s[ée]jour|carte de r[ée]sident(?:e)?(?: permanent)?|carte d['’][ée]lecteur",
+      flags: 'giu',
+      digits: /^\d{10}$/,
+      beside: SIX_OR_MORE,
+      letters: /^(?:[A-Z]{1,2}\d{7,10}|\d{10})$/,
+      common: 'heading',
+    },
+    // Below its name, or in its column; right after it, `NAMED_LUSOPHONE_ID` reads any code.
+    {
+      name: `(?:${NUMBER_OF})?passeport${nation}`,
+      strict: true,
+      flags: 'giu',
+      digits: /^\d{9}$/,
+      beside: notPhone(/^\d{7,9}$/),
+      letters: /^(?:[A-Z]{1,3}\d{6,9}|\d{2}[A-Z]{2}\d{5})$/,
+      common: 'heading',
+    },
+    {
+      name: `${NUMBER_OF}permis(?: de conduire)?|(?:permis de conduire|${card})${nation} ${NUMBER}|${NUMBER_OF}neph|${caps('NEPH')}`,
+      flags: 'giu',
+      digits: /^\d{12}$/,
+      beside: FIVE_OR_MORE,
+      value: /^(?!0\d{9}$)\d{7,15}$/,
+      letters: /^[A-Z]\d{9,12}$/,
+      common: 'heading',
+    },
+    {
+      name: `permis de conduire${nation}`,
+      strict: true,
+      flags: 'giu',
+      digits: /^\d{12}$/,
+      beside: notPhone(/^\d{7,15}$/),
+      letters: /^[A-Z]\d{9,12}$/,
+      common: 'heading',
+    },
+    // The tax numbers: France's thirteen digits, Haiti's ten ("003-456-789-1").
+    {
+      name: `${NUMBER_OF}(?:identification fiscale|immatriculation fiscale|fiscal(?: de r[ée]f[ée]rence)?|spi)|matricule fiscale?|identifiant fiscal`,
+      flags: 'giu',
+      digits: /^(?:00\d{8}|\d{13})$/,
+      value: /^(?:\d{10}|\d{13})$/,
+    },
+    // Ivory Coast's has seven digits and a letter, whatever stands between them.
+    {
+      name: `compte contribuable|${NUMBER_OF}ncc|${caps('NCC')}`,
+      strict: true,
+      flags: 'giu',
+      digits: /^\d{7}$/,
+      beside: /^\d{7}$/,
+      letters: /^\d{7}[A-Z]$/,
+      common: 'heading',
+    },
+    // Senegal's: seven digits, or nine with zeros first, and three signs more ("3067221 2G2").
+    {
+      name: caps('NINEA'),
+      strict: true,
+      flags: 'gu',
+      digits: /^(?:\d{7}|00\d{7})$/,
+      beside: /^(?:\d{7,8}|00\d{7,8})$/,
+      letters: /^(?:00)?\d{7}[0-2][A-Z]\d$/,
+      common: 'heading',
+    },
+    {
+      name: `${caps('NINU', 'CINU')}|(?:${NUMBER_OF})?identification nationale unique|carte d['’]identification nationale(?: unique)?`,
+      flags: 'giu',
+      digits: /^\d{10}$/,
+      beside: /^\d{10}$/,
+      value: /^\d{10}$/,
+      common: 'heading',
+    },
+    // "CIN" is Morocco's identity card and India's company number too, and "CIN 3" a diagnosis.
+    {
+      name: `${caps('CIN')}|carte d['’]identification nationale(?: unique)?`,
+      strict: true,
+      flags: 'giu',
+      digits: /^(?:\d{14}|\d{17})$/,
+      beside: /^(?:\d{14}|\d{17})$/,
+      value: /^(?:\d{14}|\d{17})$/,
+      letters: /^[A-Z]{1,2}\d{6}$/,
+      common: 'heading',
+    },
+    // Monaco's funds, whose numbers' length no source gives.
+    {
+      name: `${NUMBER_OF}(?:des )?(?:ccss|car|cmrc|camti|carti|caisses sociales)`,
+      flags: 'giu',
+      digits: FIVE_OR_MORE,
+      beside: FIVE_OR_MORE,
+      value: FIVE_OR_MORE,
+      common: 'heading',
+    },
+    // France's number of a foreigner and of a jobseeker.
+    {
+      name: `${NUMBER_OF}(?:[ée]tranger|agdref|demandeur d['’]emploi|france travail|p[ôo]le emploi)|identifiant (?:france travail|p[ôo]le emploi)|${caps('AGDREF')}`,
+      flags: 'giu',
+      digits: /^\d{10}$/,
+      beside: SIX_OR_MORE,
+      letters: /^\d{7}[A-Z]$/,
+      common: 'heading',
+    },
+    // Accounts. A mobile money account's number is the phone's; the bare names are employers.
+    {
+      name: `${NUMBER_OF}compte|compte (?:bancaire|courant|ch[èe]ques?|(?:d['’])?[ée]pargne)`,
+      flags: 'giu',
+      digits: /^\d{9,23}$/,
+      beside: /^\d{7,23}$/,
+      value: /^\d{7,23}$/,
+      account: true,
+      common: 'heading',
+    },
+    {
+      name: `(?:${NUMBER_OF}|compte )${wallet}`,
+      flags: 'giu',
+      digits: /^\d{8,13}$/,
+      beside: /^\d{8,13}$/,
+      value: /^\d{8,13}$/,
+      account: true,
+      common: 'heading',
+    },
+    {
+      name: `${caps('RIB')}|[Rr]elev[ée] d['’]identit[ée] bancaire`,
+      flags: 'gu',
+      digits: /^\d{20,23}$/,
+      beside: /^\d{10,23}$/,
+      account: true,
+    },
+    // Canada. "Sin" is Spanish for "without" and "NAS" a disk: in capitals, right beside nine digits.
+    {
+      name: `${caps('SIN', 'NAS')}`,
+      flags: 'gu',
+      digits: SIN,
+      beside: SIN,
+      value: SIN,
+      common: 'heading',
+    },
+    {
+      name: `social insurance(?: (?:number|no\\.?|#))?|(?:${NUMBER_OF}|carte d['’])assurance sociale`,
+      flags: 'giu',
+      digits: SIN,
+      beside: /^\d{9}$/,
+      value: SIN,
+    },
+    // Ontario's ten digits, and Quebec's four letters and eight digits (unverified).
+    {
+      name: `health card(?: (?:number|no\\.?|#))?|(?:${NUMBER_OF}|carte d['’])assurance[ -]maladie|${caps('OHIP', 'RAMQ')}`,
+      flags: 'giu',
+      digits: /^\d{10}$/,
+      beside: /^\d{10}$/,
+      written: /^\d{4}[ -]\d{3}[ -]\d{3}$/,
+      value: /^\d{10}$/,
+      letters: /^[A-Z]{4}\d{8}$/,
+      common: 'heading',
+    },
+    // The immigration service's client number, eight or ten digits (unverified). A North American
+    // phone never starts with 0 or 1: the University of California, Irvine, is a UCI too.
+    {
+      name: `${caps('UCI', 'IUC')}|[Uu]nique [Cc]lient [Ii]dentifier|[Ii]dentificateur unique de client`,
+      strict: true,
+      flags: 'gu',
+      digits: /^\d{8}$/,
+      beside: /^(?:\d{8}|[01]\d{9})$/,
+      written: /^\d{4}-\d{4}$|^\d{2}-\d{4}-\d{4}$/,
+      common: 'heading',
+    },
+    {
+      name: "(?:pr|permanent resident) card(?: (?:number|no\\.?|#))?|(?:work|study) permit (?:number|no\\.?|#)|num[ée]ro de permis (?:de travail|d[’']études)",
+      flags: 'giu',
+      digits: /^\d{8,10}$/,
+      letters: /^[A-Z]{1,2}\d{7,10}$/,
+      common: 'heading',
+    },
+    {
+      name: `transit (?:number|no\\.?|#)|${NUMBER_OF}transit`,
+      flags: 'giu',
+      digits: /^\d{5}$/,
+      beside: /^\d{5}$|^\d{12,17}$/,
+      account: true,
+      common: 'heading',
+    },
+  ];
+})();
+
+/** The parts of a NIR: sex, year, month, department, commune, order and key ("1 85 05 78 006 084 36"). */
+const NIR =
+  /(?<![\p{L}\p{N}+])(?<!\d[ .-])([1-478])[ .-]?(\d{2})[ .-]?(\d{2})[ .-]?(\d{2}|2[ABab])[ .-]?(\d{3})[ .-]?(\d{3})(?:[ ./-]{0,3}(\d{2}))?(?![\p{L}\p{N}]|[ .-]\d)/gu;
+const NIR_NAME =
+  /(?<!\p{L})(?:s[ée]curit[ée] sociale|s[ée]cu|carte vitale|(?:num[ée]ro|n[°o]) ss|INSEE|NIR)(?!\p{L})/iu;
+/**
+ * France's NIR (numéro de sécurité sociale): thirteen signs and a key, 97 less the number modulo 97,
+ * where Corsica's 2A and 2B count as 19 and 18 (fr.wikipedia "Numéro de sécurité sociale en France").
+ * With a right key, or for someone born in Corsica, it is refused anywhere; otherwise only near its
+ * name.
+ */
+const holdsNir = (line: string) => {
+  const named = NIR_NAME.test(line);
+  return [...line.matchAll(NIR)].some(([, sex, year, month, department, commune, order, key]) => {
+    const at = Number(month);
+    if (at === 0 || (at > 12 && at < 20 && at !== 13) || (at > 42 && at < 50)) return false;
+    // Nothing else is written with 2A or 2B there.
+    if (named || /\p{L}/u.test(department!)) return true;
+    if (key === undefined) return false;
+    const place = department!.toUpperCase().replace('2A', '19').replace('2B', '18');
+    return 97 - (Number(`${sex}${year}${month}${place}${commune}${order}`) % 97) === Number(key);
+  });
+};
+
+/** A RIB's letters as digits: A to I and J to R are 1 to 9, S to Z 2 to 9 (fr.wikipedia "Clé RIB"). */
+const RIB = /(?<![\p{L}\p{N}])(\d{5})([ .-]?)(\d{5})\2([A-Z\d]{11})\2(\d{2})(?![\p{L}\p{N}])/gu;
+/**
+ * A French or Monegasque account number: bank and branch (five digits each), account (eleven letters
+ * or digits) and a key, 97 less (89 bank + 15 branch + 3 account) modulo 97. Payment details.
+ */
+const holdsRib = (line: string) =>
+  [...line.matchAll(RIB)].some(([, bank, , branch, written, key]) => {
+    const account = written!.replace(/[A-Z]/g, (letter) => {
+      const place = letter.charCodeAt(0) - 65;
+      return String(place < 18 ? (place % 9) + 1 : place - 16);
+    });
+    if (Number(account) === 0) return false;
+    const sum = 89 * Number(bank) + 15 * Number(branch) + 3 * Number(account);
+    return 97 - (sum % 97) === Number(key);
+  });
+
+const isYear = (digits: string) =>
+  Number(digits) >= 1900 && Number(digits) <= new Date().getUTCFullYear();
+/**
+ * Senegal's NIN in its own groups: 1 or 2, the civil status office, the year of registration and five
+ * digits or six ("1 751 1985 00654", "1 G01 1985 00654"; Décret 2005-787). It has no check digit.
+ */
+const NIN =
+  /(?<![\p{L}\p{N}+]|\d[ .-])[12]([ .-])[A-Z\d]\d{2}\1(\d{4})\1\d{5,6}(?![\p{L}\p{N}]|[ .-]\d)/gu;
+/** Run together it is also other countries' thirteen digits, so only by itself in a line or cell. */
+const NIN_ALONE = /(?:^|\|)\s*[12][A-Z\d]\d{2}(\d{4})\d{5,6}\s*(?=$|\|)/gu;
+const holdsNin = (line: string) =>
+  [...line.matchAll(NIN)].some(([, , year]) => isYear(year!)) ||
+  [...line.matchAll(NIN_ALONE)].some(([, year]) => isYear(year!));
+
+/**
+ * Haiti's older card, "01-01-99-1980-05-00123": department, commune, two digits, the birth year and
+ * month, and a serial. Only in its own six groups, which nothing else is written in.
+ */
+const holdsHaitianCard = (line: string) =>
+  [...groupWindows(line, 17)].some(
+    ({ digits, text }) =>
+      inGroups(text, 2, 2, 2, 4, 2, 5) &&
+      isYear(digits.slice(6, 10)) &&
+      Number(digits.slice(10, 12)) >= 1 &&
+      Number(digits.slice(10, 12)) <= 12,
+  );
+
+/**
+ * A Canadian SIN with no name: by itself between commas, brackets or in a cell, in threes with a right
+ * check digit (Luhn's rule, from Wikipedia only). Those starting 0, 2, 5 to 9, 30 to 33, 36 and 45 are
+ * also written as phones of Paraguay, Portugal, Spain, Kyrgyzstan, Senegal, Poland and others are, so
+ * they count only by their name. A French company's SIREN has the same form and check digit.
+ */
+const LONE_SIN =
+  /(?:^|[|,;(])\s*(?!3[01236]|45)([134]\d{2}([ -])\d{3}\2(?!000)\d{3})\s*(?=$|[|,;)])/gu;
+const COMPANY = /(?<!\p{L})(?:siren|siret|rcs)(?!\p{L})/iu;
+const holdsLoneSin = (line: string) =>
+  !COMPANY.test(line) &&
+  [...line.matchAll(LONE_SIN)].some(([, number]) => luhn(number!.replace(/\D/g, '')));
+
+/**
+ * The code of a French card or passport with fewer digits than the scan reads ("X4RTBPFW4"), after its
+ * name and a colon or a number word: nine capitals and digits, two of them digits at least.
+ */
+const CARD_CODE = new RegExp(
+  `(?<!\\p{L})(?:[Cc]arte (?:nationale )?d['’]identit[ée]|[Pp]i[èe]ce d['’]identit[ée]|CNIE?|[Pp]asseport|[Tt]itre de s[ée]jour)(?:\\s?[:#]\\s?| ?(?:[Nn]um[ée]ro|[Nn]\\.?\\s?[º°o]\\.?)\\s?:?\\s?)(?=[A-Z]*\\d[A-Z]*\\d)(?=\\d*[A-Z])[A-Z\\d]{9}(?![\\p{L}\\p{N}])`,
+  'u',
+);
+
+/** Whether a line holds one of these numbers by its shape or check digits. */
+export const holdsFrenchId = (line: string) =>
+  holdsNir(line) ||
+  holdsRib(line) ||
+  holdsNin(line) ||
+  holdsHaitianCard(line) ||
+  holdsLoneSin(line) ||
+  CARD_CODE.test(line);
+
+/** "Extrait de naissance n° 1234 du 12/03/1990": right before a whole date, that of a birth. */
+export const BIRTH_RECORD =
+  /(?<!\p{L})(?:extrait|acte|jugement suppl[ée]tif)(?: d['’]acte)? de naissance(?: ?(?:num[ée]ro|n\.?\s?[º°o]\.?)? ?:? ?[\p{L}\d/-]{1,20})?,? (?:du|en date du|le)$/iu;

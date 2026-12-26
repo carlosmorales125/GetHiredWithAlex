@@ -227,6 +227,31 @@ export const CENTRAL_AMERICAN_SHAPES = {
 } satisfies Record<string, [RegExp, RegExp]>;
 
 /**
+ * The phones of France, Monaco, Ivory Coast, Senegal, Haiti and Canada, as Colombia's and Peru's:
+ * they let a number off only in a phone field for a job (or a person) in their own country, and after
+ * "+" in their international form.
+ * - France: +33 or the trunk 0, then 1 to 5 or 9 (landlines), 6 or 7 (mobiles) and eight digits. The
+ *   0 is often kept after the code ("+33 (0)6 12 34 56 78"). The overseas departments' own codes
+ *   (+262, +590, +594, +596) aren't read.
+ * - Monaco: +377 and eight digits: landlines 9, mobiles 6. Mobiles of nine digits from 6, and
+ *   numbers from 4 and 8, are unverified. Many who work there have a French number.
+ * - Ivory Coast: +225 and ten digits since 2021: mobiles 01, 05, 07, landlines 21, 25, 27. The 0
+ *   stays after the code.
+ * - Senegal: +221 and nine digits: mobiles 70, 72 and 75 to 78, landlines 30, 32, 33, 36.
+ * - Haiti: +509 and eight digits: landlines 2, mobiles 3 and 40 to 43, internet phones 96 to 99.
+ * - Canada: the North American plan, +1 and ten digits, as the US.
+ * Sources: Wikipedia's "Telephone numbers in …" pages, read 2026-12-26, and the packs.
+ */
+export const FRENCH_SHAPES = {
+  fr: [/^330?[1-79]\d{8}$/, /^(?:00330?|0)[1-79]\d{8}$/],
+  mc: [/^377(?:[489]\d{7}|6\d{7,8})$/, /^(?:(?:00377)?(?:[489]\d{7}|6\d{7,8})|0[1-79]\d{8})$/],
+  ci: [/^225(?:0[157]|2[157])\d{8}$/, /^(?:00225)?(?:0[157]|2[157])\d{8}$/],
+  sn: [/^221(?:7[025-8]|3[0236])\d{7}$/, /^(?:00221)?(?:7[025-8]|3[0236])\d{7}$/],
+  ht: [/^509(?:[23]\d|4[0-3]|9[6-9])\d{6}$/, /^(?:00509)?(?:[23]\d|4[0-3]|9[6-9])\d{6}$/],
+  ca: [/^1[2-9]\d{9}$/, /^(?:001|1)?[2-9]\d{9}$/],
+} satisfies Record<string, [RegExp, RegExp]>;
+
+/**
  * The phones a number right after "+" may be: each country's international form only. A form with
  * a trunk prefix ("0…", Russia's "8…") is dialled only at home, never after "+".
  */
@@ -251,6 +276,8 @@ export const AFTER_PLUS = [
   ...Object.values(CENTRAL_AMERICAN_SHAPES).map(([international]) => international),
   // Spain's and Mexico's (`ES_MX_SHAPES`).
   ...Object.values(ES_MX_SHAPES).map(([international]) => international),
+  // Those of France, Monaco, Ivory Coast, Senegal, Haiti and Canada (`FRENCH_SHAPES`).
+  ...Object.values(FRENCH_SHAPES).map(([international]) => international),
 ];
 
 export interface Run {

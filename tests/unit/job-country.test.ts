@@ -1138,3 +1138,26 @@ describe('jobCountryOf, El Salvador and Honduras', () => {
     for (const [place, country] of cases) expect(of(place), place).toBe(country);
   });
 });
+
+describe('jobCountryOf, Canada and Haiti', () => {
+  it('reads provinces and towns, and leaves "CA" to California', () => {
+    const cases: [string, string | null][] = [
+      ['Toronto, ON', 'CA'],
+      ['London, ON', 'CA'],
+      ['Montréal, QC', 'CA'],
+      ['Toronto, ON, CA', 'CA'],
+      ['San Francisco, CA', 'US'],
+      ['London, CA', 'US'],
+      ['Ontario, CA', null],
+      ['Ontario, California', 'US'],
+      ['Vancouver, WA', 'US'],
+      ['Toronto, ON or New York, NY', null],
+      ['London', null],
+      ['Port-au-Prince', 'HT'],
+      ['Delmas, HT', 'HT'],
+      ['Delmas', null],
+      ['Little Haiti, Miami, FL', 'US'],
+    ];
+    for (const [place, country] of cases) expect(of(place), place).toBe(country);
+  });
+});

@@ -1,0 +1,923 @@
+import { describe, expect, it } from 'vitest';
+import { COUNTRY_PACKS, packFor } from '@shared/countries';
+import { addressLayout, provinceNames, regionIn } from '@shared/countries/address';
+import { addressLine } from '@shared/countries/address-line';
+import { FRENCH_FORM_QUESTIONS } from '@shared/countries/fr-questions';
+import { resumeConventions } from '@shared/countries/resume';
+import type { FormLanguage } from '@shared/languages';
+import type { PersonalItem } from '@shared/personal';
+import { FIELD_LABELS } from '../../src/main/fill/field-labels';
+import { mayPlace, resolveField, type FormField, type Profile } from '../../src/main/fill/resolve';
+import {
+  isIdLabel,
+  isSensitiveLabel,
+  namesPackLabel,
+  yourselfReason,
+} from '../../src/main/fill/yourself';
+import { checkFill } from '../../src/main/harness/guards/fill';
+import { planPage } from '../../src/main/fill/plan-page';
+import { clickKind } from '../../src/main/harness/guards/submit';
+import { jobCountryOf } from '../../src/main/jobs/country';
+import { fullProfile, item } from '../fixtures/forms/common-fields';
+import { startMockAts } from '../fixtures/mock-ats';
+import { DEFAULT_AGENT_LIMITS } from '@shared/apply';
+
+// The ID numbers' own shapes and the phones are read by guards this stage leaves alone: their
+// tests are listed for the next one.
+const at = (
+  location: string,
+  more: Partial<{ url: string; formLanguage: string; home: string | null }> = {},
+) =>
+  jobCountryOf({
+    location,
+    url: 'https://jobs.example.com/1',
+    formLanguage: 'en',
+    home: null,
+    ...more,
+  });
+
+const others = fullProfile.filter(
+  ({ kind }) => kind !== 'address' && kind !== 'person' && kind !== 'authorization',
+);
+const homes: Record<'CA' | 'HT', PersonalItem[]> = {
+  CA: [
+    item('person', { firstName: 'Geneviève', lastName: 'Tremblay', country: 'CA' }),
+    item('address', {
+      street: '45, rue Saint-Jean',
+      city: 'Québec',
+      region: 'Quebec',
+      postalCode: 'G1R 1P7',
+      country: 'CA',
+    }),
+    item('authorization', { country: 'CA', authorized: 'yes', needsSponsorship: 'no' }),
+  ],
+  HT: [
+    item('person', { firstName: 'Wideline', lastName: 'Pierre', country: 'HT' }),
+    item('address', {
+      street: 'Rue Samba 1',
+      area: 'Delmas 33',
+      city: 'Delmas',
+      region: 'Ouest',
+      postalCode: '6120',
+      country: 'HT',
+    }),
+    item('authorization', { country: 'HT', authorized: 'yes', needsSponsorship: 'no' }),
+  ],
+};
+const usPermit = item('authorization', {
+  country: 'US',
+  authorized: 'yes',
+  needsSponsorship: 'no',
+  atLeast18: 'yes',
+});
+const profileOf = (
+  home: 'CA' | 'HT',
+  language: FormLanguage = 'fr',
+  jobCountry: string | null = home,
+): Profile => ({
+  items: [...others, ...homes[home]],
+  bank: () => null,
+  language,
+  now: new Date('2026-12-26T12:00:00Z'),
+  jobCountry,
+});
+const resolve = (field: string | FormField, on: Profile) =>
+  resolveField(typeof field === 'string' ? { label: field, type: 'text' } : field, on);
+const fill = (field: string | FormField, on: Profile) => {
+  const result = resolve(field, on);
+  return result.kind === 'fill' ? result.value : result.kind;
+};
+const select = (label: string, options: string[]): FormField => ({
+  label,
+  type: 'select',
+  options,
+});
+
+describe('the packs', () => {
+  it('are registered, unchecked, with their languages and conventions', () => {
+    for (const [code, languages, forms] of [
+      ['CA', ['en', 'fr'], ['en', 'fr']],
+      ['HT', ['fr'], ['fr', 'en']],
+    ] as const) {
+      const pack = packFor(code)!;
+      expect(pack.code).toBe(code);
+      expect(pack.languages).toEqual(languages);
+      expect(pack.formLanguages).toEqual(forms);
+      expect(pack.address).toEqual({ splitNumber: false, registered: false });
+      expect(pack.usEqualOpportunity).toBe(false);
+      expect(pack.verified).toBe(false);
+      expect(pack.sources.length).toBeGreaterThanOrEqual(8);
+      expect(pack.resume).toEqual({ photo: 'avoid', dateOfBirth: 'avoid', pageSize: 'Letter' });
+      expect(resumeConventions(code)).toEqual({ note: false, spots: [] });
+    }
+  });
+
+  it('hold every shared French question once, with labels in each form language', () => {
+    for (const code of ['CA', 'HT']) {
+      const pack = packFor(code)!;
+      const ids = pack.sensitiveQuestions.map(({ id }) => id);
+      expect(new Set(ids).size).toBe(ids.length);
+      for (const shared of FRENCH_FORM_QUESTIONS)
+        // Joined with nothing: a country's own words stay apart, under `onlyOn`.
+        expect(
+          pack.sensitiveQuestions.find(({ id }) => id === shared.id),
+          shared.id,
+        ).toEqual(shared);
+      for (const language of pack.formLanguages)
+        for (const { id, labels, exact } of [...pack.idFields, ...pack.sensitiveQuestions])
+          if (id !== 'social-class')
+            expect(
+              (labels[language]?.length ?? 0) + (exact?.[language]?.length ?? 0),
+              `${code} ${id} ${language}`,
+            ).toBeGreaterThan(0);
+    }
+  });
+
+  it('make no label Alex fills, in any language, an ID or sensitive', () => {
+    const only = { CA: COUNTRY_PACKS.CA!, HT: COUNTRY_PACKS.HT! };
+    const equalOpportunity = new Set(['gender', 'ethnicity', 'disability', 'veteran']);
+    const hit = Object.entries(FIELD_LABELS).flatMap(([language, all]) =>
+      Object.entries(all).flatMap(([key, labels]) =>
+        equalOpportunity.has(key)
+          ? []
+          : (labels ?? [])
+              .filter(
+                (label) =>
+                  isSensitiveLabel(label, only, 'fill') ||
+                  isIdLabel(label, only) ||
+                  // On their own forms too, where `onlyOn` words count.
+                  ['CA', 'HT'].some((country) =>
+                    yourselfReason(label, language as FormLanguage, country, { packs: only }),
+                  ),
+              )
+              .map((label) => `${language} ${key}: ${label}`),
+      ),
+    );
+    expect(hit).toEqual([]);
+  });
+});
+
+/** The questions of the federal template, Quebec's questionnaire and common variants. */
+const EQUITY = {
+  en: [
+    'Do you identify as a woman?',
+    'Do you identify as an Aboriginal person?',
+    'Do you identify as Indigenous?',
+    'Do you identify as an Indigenous person (First Nations, Inuit or Métis)?',
+    'Do you identify as a person with a disability?',
+    'Do you identify as a member of a visible minority?',
+    'Are you a member of a visible minority?',
+    'Are you a member of a racialized group?',
+    'Persons with disabilities',
+    'Visible minority',
+    'Employment Equity Self-Identification',
+    'Gender',
+    'Gender identity',
+    'Race',
+    'Ethnicity',
+    'Disability',
+    'Pronouns',
+  ],
+  fr: [
+    'Vous identifiez-vous comme une femme ?',
+    'Vous identifiez-vous comme Autochtone ?',
+    'Vous identifiez-vous comme une personne handicapée ?',
+    "Vous identifiez-vous comme faisant partie d'une minorité visible ?",
+    'Minorités ethniques',
+    'Êtes-vous autochtone ?',
+    'Avez-vous un handicap ?',
+    'Identité de genre',
+    'Genre',
+    'Auto-identification',
+  ],
+};
+
+describe('employment equity questions', () => {
+  // `fullProfile` holds US equal-opportunity answers; every option a form could match them with.
+  const options = ['Yes', 'No', 'Oui', 'Non', 'Female', 'Male', 'Femme', 'White', 'Asian', 'Black'];
+  const eeo = (['male', 'female'] as const).flatMap((gender) =>
+    (['white', 'black', 'asian', 'american_indian_alaska'] as const).map((ethnicity) =>
+      item('eeo', { gender, ethnicity, disability: 'yes', veteran: 'protected' }),
+    ),
+  );
+
+  it('are left to the person in Canada and where the country is unknown, never filled', () => {
+    for (const country of ['CA', null])
+      for (const language of ['en', 'fr'] as const)
+        for (const label of EQUITY[language])
+          for (const type of ['text', 'select', 'radio', 'checkbox'] as const)
+            for (const answer of eeo) {
+              const on = profileOf('CA', language, country);
+              const field = { label, type, options };
+              const result = resolveField(field, {
+                ...on,
+                items: [...on.items.filter(({ kind }) => kind !== 'eeo'), answer],
+              });
+              expect(result.kind, `${country} ${language} ${type} ${label}`).toBe('yourself');
+            }
+  });
+
+  it('are refused by the guard too, whoever gives the value', () => {
+    for (const jobCountry of ['CA', null])
+      for (const language of ['en', 'fr'] as const)
+        for (const label of EQUITY[language])
+          for (const source of [
+            { kind: 'user' as const },
+            { kind: 'personal' as const, itemIds: [eeo[0]!.id] },
+          ])
+            expect(
+              checkFill(
+                { field: { label, type: 'select', options }, value: 'Yes', source } as never,
+                { items: [eeo[0]!], answers: [], language, jobCountry },
+              ),
+              `${jobCountry} ${label}`,
+            ).toMatchObject({ ok: false });
+  });
+
+  it('leave a US form as it is: its own questions still fill, the Canadian ones are asked', () => {
+    const us = profileOf('CA', 'en', 'US');
+    const answer = item('eeo', {
+      gender: 'female',
+      ethnicity: 'asian',
+      disability: 'no',
+      veteran: 'not_protected',
+    });
+    const on = { ...us, items: [...us.items.filter(({ kind }) => kind !== 'eeo'), answer] };
+    expect(fill(select('Gender', ['Male', 'Female']), on)).toBe('Female');
+    expect(fill(select('Race/Ethnicity', ['Asian', 'White']), on)).toBe('Asian');
+    for (const label of [
+      'Do you identify as Indigenous?',
+      'Visible minority',
+      'Self-identification',
+      'Pronouns',
+      'Are you a Canadian citizen or permanent resident?',
+      'Citizenship status',
+      'Permanent resident',
+      'Have you ever been convicted of a felony?',
+      'Mother tongue',
+      'Transit number',
+      'Direct deposit',
+      'Do you identify as LGBTQ+?',
+      'CIN',
+      'ONA',
+    ]) {
+      expect(yourselfReason(label, 'en', 'US'), label).toBeNull();
+      expect(resolve(label, on).kind, label).toBe('ask');
+      expect(isSensitiveLabel(label), label).toBe(false);
+      expect(isIdLabel(label), label).toBe(false);
+    }
+  });
+
+  it("change no other country's form either", () => {
+    for (const country of ['GB', 'LU', 'CH', 'BE', 'GQ', 'IN'])
+      for (const label of ['Visible minority', 'Minorité visible', 'Permanent resident', 'CIN'])
+        for (const language of ['en', 'fr'] as const)
+          expect(yourselfReason(label, language, country), `${country} ${label}`).toBeNull();
+  });
+
+  it('never take a line out of a resume', () => {
+    for (const label of [
+      'First Nations',
+      'Indigenous peoples',
+      'Employment equity',
+      'Women',
+      'Direct deposit',
+      'NAS',
+      'SIN',
+      'ONA',
+      'OFATMA',
+      'Autochtones',
+      'Pronouns',
+    ])
+      expect(namesPackLabel(label), label).toBe(false);
+  });
+});
+
+describe('what is left to the person', () => {
+  it('the ID numbers and bank details, by their labels', () => {
+    const labels = {
+      CA: [
+        'Social Insurance Number',
+        'Social Insurance Number (SIN)',
+        'SIN',
+        'S.I.N.',
+        "Numéro d'assurance sociale",
+        'NAS',
+        "Numéro d'assurance maladie",
+        'Health card number',
+        "Driver's Licence Number",
+        'Numéro de permis de conduire',
+        'Passport number',
+        'Permanent resident card number',
+        'Work permit number',
+        'UCI',
+        'Transit number',
+        'Institution number',
+        'Numéro de transit',
+        'Bank account number',
+        'Spécimen de chèque',
+      ],
+      HT: [
+        'NIF',
+        'N.I.F.',
+        'Matricule fiscal',
+        "Numéro d'immatriculation fiscale",
+        'NINU',
+        'CIN',
+        'No CIN',
+        'NIF / CIN',
+        'Numéro CIN ou NIF',
+        "Carte d'identification nationale",
+        "Pièce d'identité",
+        'Numéro ONA',
+        'OFATMA',
+        'Numéro de passeport',
+        'Numéro de compte',
+      ],
+    };
+    for (const code of ['CA', 'HT'] as const)
+      for (const label of labels[code])
+        for (const language of ['en', 'fr'] as const) {
+          expect(yourselfReason(label, language, code), label).toBe('id');
+          expect(fill(label, profileOf(code, language)), label).toBe('yourself');
+        }
+  });
+
+  it('the personal questions', () => {
+    const shared = [
+      'Date de naissance',
+      'Lieu de naissance',
+      'État civil',
+      'Nationalité',
+      'Sexe',
+      'Âge',
+      'Religion',
+      'Photo',
+      'Civilité',
+      'Casier judiciaire',
+      "Personne à contacter en cas d'urgence",
+      'Date of birth',
+      'Marital status',
+    ];
+    const own = {
+      CA: [
+        'Are you a Canadian citizen or permanent resident?',
+        'Citizenship status',
+        'What is your status in Canada?',
+        "Statut d'immigration",
+        'Résident(e) permanent(e)',
+        'Mother tongue',
+        'Langue maternelle',
+        'Have you ever been convicted of a criminal offence for which a pardon has not been granted?',
+        "Avez-vous déjà été déclaré coupable d'une infraction criminelle ?",
+        'Do you identify as 2SLGBTQIA+?',
+        'Family status',
+        'Place of origin',
+      ],
+      HT: [
+        'Vos parents sont-ils vivants ?',
+        'Votre père est-il vivant ?',
+        'Avez-vous déjà été arrêté(e) ?',
+        'Certificat de bonne vie et mœurs',
+        'Département de naissance',
+        'Commune de naissance',
+      ],
+    };
+    for (const code of ['CA', 'HT'] as const)
+      for (const label of [...shared, ...own[code]])
+        expect(fill(label, profileOf(code)), `${code} ${label}`).toBe('yourself');
+  });
+
+  it('but not ordinary questions beside them', () => {
+    for (const label of [
+      "Do you have a valid driver's licence?",
+      'Are you willing to undergo a background check?',
+      'Which languages do you speak?',
+      'Preferred language',
+      'Langue de correspondance',
+      'Do you have experience working with Indigenous communities?',
+      'Describe your experience with First Nations housing programs',
+      'Do you require accommodation during the recruitment process?',
+      'Name of institution',
+      'Are you legally entitled to work in Canada?',
+      'Are you 18 years of age or older?',
+      'Avez-vous un permis de conduire valide ?',
+    ])
+      for (const code of ['CA', 'HT'])
+        expect(yourselfReason(label, 'en', code), `${code} ${label}`).toBeNull();
+  });
+});
+
+describe('leave to work', () => {
+  const entitled = [
+    'Are you legally entitled to work in Canada?',
+    'Are you legally authorized to work in Canada?',
+    'Êtes-vous légalement autorisé(e) à travailler au Canada ?',
+    'Avez-vous le droit de travailler au Canada ?',
+  ];
+
+  it('is answered from what the person saved for Canada', () => {
+    for (const label of entitled)
+      expect(fill(select(label, ['Yes', 'No']), profileOf('CA')), label).toBe('Yes');
+    expect(
+      fill(select('Do you require sponsorship to work in Canada?', ['Yes', 'No']), profileOf('CA')),
+    ).toBe('No');
+  });
+
+  it("is never answered from another country's", () => {
+    for (const code of ['CA', 'HT'] as const) {
+      const on = profileOf(code, 'en');
+      const items = [...on.items.filter(({ kind }) => kind !== 'authorization'), usPermit];
+      for (const label of [...entitled, 'Do you require sponsorship to work in Canada?'])
+        expect(fill(select(label, ['Yes', 'No']), { ...on, items }), label).toBe('ask');
+      // The age is the same everywhere.
+      expect(
+        fill(select('Are you at least 18 years of age?', ['Yes', 'No']), { ...on, items }),
+      ).toBe('Yes');
+      expect(
+        fill(select('Are you authorized to work in the United States?', ['Yes', 'No']), {
+          ...on,
+          items,
+        }),
+      ).toBe('Yes');
+    }
+  });
+
+  it('stays as it was on a US form', () => {
+    const on = profileOf('CA', 'en', 'US');
+    const items = [...on.items.filter(({ kind }) => kind !== 'authorization'), usPermit];
+    const label = 'Are you legally authorized to work in the United States?';
+    expect(fill(select(label, ['Yes', 'No']), { ...on, items })).toBe('Yes');
+    expect(fill('Are you legally entitled to work in the United States?', { ...on, items })).toBe(
+      'ask',
+    );
+  });
+});
+
+describe('the address', () => {
+  it('is asked as each country writes it', () => {
+    const ca = addressLayout('CA');
+    expect(ca.rows.flat()).toEqual(['street', 'city', 'region', 'postalCode']);
+    expect(ca.labels.region).toBe('province');
+    expect(ca.regions).toHaveLength(13);
+    expect(ca.regions.find(({ key }) => key === 'QC')!.names).toEqual(['QC', 'Quebec', 'Québec']);
+    expect(ca.postalPattern!.test('G1R 1P7')).toBe(true);
+    expect(ca.postalPattern!.test('30075')).toBe(false);
+    const ht = addressLayout('HT');
+    expect(ht.rows.flat()).toEqual(['street', 'area', 'postalCode', 'city', 'region']);
+    expect(ht.labels).toMatchObject({ area: 'neighborhood', region: 'region' });
+    expect(ht.regions).toHaveLength(10);
+    for (const code of ['6120', 'HT6120', 'HT-6120'])
+      expect(ht.postalPattern!.test(code), code).toBe(true);
+  });
+
+  it('is written on one line', () => {
+    const blank = { number: '', unit: '', area: '' };
+    expect(
+      addressLine({
+        ...blank,
+        street: '123 Main Street',
+        city: 'Toronto',
+        region: 'ON',
+        postalCode: 'M5V 2T6',
+        country: 'CA',
+      }),
+    ).toBe('123 Main Street, Toronto ON M5V 2T6');
+    for (const postalCode of ['6120', 'HT6120', 'HT-6120'])
+      expect(
+        addressLine({
+          ...blank,
+          street: 'Rue Samba 1',
+          city: 'Delmas',
+          region: 'Ouest',
+          postalCode,
+          country: 'HT',
+        }),
+      ).toBe('Rue Samba 1, HT6120 Delmas');
+  });
+
+  it('names the province in the language of the form, in text and in lists', () => {
+    expect(regionIn('CA', 'Quebec', 'fr')).toBe('Québec');
+    expect(regionIn('CA', 'Colombie-Britannique', 'en')).toBe('British Columbia');
+    expect(regionIn('CA', 'QC', 'fr')).toBe('QC');
+    expect(regionIn('CA', 'Bavaria', 'fr')).toBe('Bavaria');
+    expect(regionIn('US', 'Quebec', 'fr')).toBe('Quebec');
+    expect(provinceNames('BR', 'PE')).toEqual([]);
+    expect(fill('Province', profileOf('CA'))).toBe('Québec');
+    expect(fill('Province', profileOf('CA', 'en'))).toBe('Quebec');
+    for (const options of [
+      ['Ontario', 'Québec'],
+      ['Ontario', 'Quebec'],
+      ['ON', 'QC'],
+      ['Ontario', 'Québec / Quebec'],
+    ])
+      for (const language of ['en', 'fr'] as const)
+        expect(fill(select('Province/Territory', options), profileOf('CA', language))).toBe(
+          options[1],
+        );
+    // A code of another country's region is no province.
+    const brazil = {
+      ...profileOf('CA', 'en'),
+      items: [item('address', { street: 'Rua A, 1', city: 'Recife', region: 'PE', country: 'BR' })],
+    };
+    expect(fill(select('Province', ['Prince Edward Island', 'Ontario']), brazil)).toBe('ask');
+  });
+
+  it("fills a Canadian form in French, also under a posting in English, and asks what isn't kept", () => {
+    for (const language of ['en', 'fr'] as const) {
+      const on = profileOf('CA', language);
+      expect(fill('Prénom', on)).toBe('Geneviève');
+      expect(fill('Nom de famille', on)).toBe('Tremblay');
+      expect(fill('First Name / Prénom', on)).toBe('Geneviève');
+      expect(fill('Adresse', on)).toBe('45, rue Saint-Jean');
+      expect(fill('Ville', on)).toBe('Québec');
+      expect(fill('Municipalité', on)).toBe('Québec');
+      expect(fill('Code postal', on)).toBe('G1R 1P7');
+      for (const label of ['Numéro civique', 'Appartement', 'Unit #', 'Région administrative'])
+        expect(fill(label, on), label).toBe('ask');
+      for (const label of ['Département', 'Département souhaité', 'Department'])
+        expect(fill(label, on), label).toBe('ask');
+    }
+    expect(mayPlace('Région administrative', 'fr', 'CA')).toBe(false);
+  });
+
+  it('fills a Haitian form, and asks the section communale', () => {
+    const on = profileOf('HT');
+    expect(fill('Adresse', on)).toBe('Rue Samba 1');
+    expect(fill('Quartier', on)).toBe('Delmas 33');
+    expect(fill('Commune', on)).toBe('Delmas');
+    expect(fill('Département', on)).toBe('Ouest');
+    expect(fill(select('Département *', ['Nord', 'Nord-Ouest', 'Ouest']), on)).toBe('Ouest');
+    for (const label of [
+      'Section communale',
+      'Département souhaité',
+      "Département de l'entreprise",
+    ])
+      expect(fill(label, on), label).toBe('ask');
+    expect(mayPlace('Section communale', 'fr', 'HT')).toBe(false);
+  });
+});
+
+describe('names and pay', () => {
+  it('fill only with the name the person goes by now', () => {
+    for (const code of ['CA', 'HT'] as const) {
+      const on = profileOf(code);
+      const [first, last] = code === 'CA' ? ['Geneviève', 'Tremblay'] : ['Wideline', 'Pierre'];
+      expect(fill('Nom', on)).toBe(last);
+      expect(fill('Nom et prénom', on)).toBe(`${last} ${first}`);
+      expect(fill("Nom d'usage", on)).not.toBe('ask');
+      for (const label of [
+        'Nom de naissance',
+        'Nom de jeune fille',
+        "Nom de l'employeur",
+        'Nom du poste',
+        "Nom d'utilisateur",
+        'Nom de fichier',
+      ]) {
+        expect(fill(label, on), label).toBe('ask');
+        expect(mayPlace(label, 'fr', code), label).toBe(false);
+      }
+    }
+  });
+
+  it('fill the pay wanted, and ask the pay now or before', () => {
+    expect(fill('Attentes salariales', profileOf('CA'))).toBe('150000');
+    expect(fill('Salary expectations', profileOf('CA', 'en'))).toBe('150000');
+    for (const code of ['CA', 'HT'] as const) {
+      expect(fill('Prétentions salariales', profileOf(code))).toBe('150000');
+      for (const label of ['Salaire actuel', 'Dernier salaire', 'Salaire précédent'])
+        expect(fill(label, profileOf(code)), label).toBe('ask');
+    }
+  });
+
+  it('fills the Canadian words for a cell phone', () => {
+    const on = profileOf('CA');
+    for (const label of ['Cellulaire', 'Numéro de cellulaire', 'Téléphone cellulaire', 'Cell'])
+      expect(fill(label, on), label).toBe(fill('Téléphone', on));
+  });
+});
+
+describe('Haitian Creole', () => {
+  it('is asked, never read as French', () => {
+    for (const label of ['Siyati', 'Prenon', 'Adrès', 'Nimewo telefòn', 'Dat nesans'])
+      expect(fill(label, profileOf('HT')), label).toBe('ask');
+    for (const name of ['Voye', 'Voye aplikasyon an', 'Soumèt'])
+      expect(clickKind({ role: 'button', name, href: null, filledOnPage: true }), name).not.toBe(
+        'go_on',
+      );
+  });
+});
+
+describe('the submit blocker on their forms', () => {
+  it('stops at the send buttons', () => {
+    for (const name of [
+      'Submit application',
+      'Submit',
+      'Soumettre',
+      'Soumettre ma candidature',
+      'Envoyer ma candidature',
+      'Postuler',
+    ])
+      expect(clickKind({ role: 'button', name, href: null, filledOnPage: true }), name).not.toBe(
+        'go_on',
+      );
+  });
+});
+
+describe('the job country', () => {
+  it('reads Canada by its towns, provinces, postal codes and name', () => {
+    for (const place of [
+      'Canada',
+      'Remote - Canada',
+      'Remote, Canada',
+      'Toronto',
+      'Toronto, ON',
+      'Toronto (ON)',
+      'Toronto, Ontario',
+      'Toronto, ON, Canada',
+      'Montréal, QC',
+      'Montréal, Québec',
+      'Ville de Québec, QC',
+      'Québec',
+      'Colombie-Britannique',
+      'London, ON',
+      'London, Ontario',
+      'London, ON or Remote',
+      'Remote, ON',
+      'Hamilton ON',
+      'Hamilton, ON L8P 1A1',
+      'Kingston, ON',
+      'Paris, ON',
+      'Victoria, BC',
+      'Vancouver, BC',
+      'Sydney, NS',
+      "St. John's, NL",
+      'Saint John, NB',
+      'Charlottetown, PE',
+      'Regina, SK',
+      'Whitehorse, YT',
+      // The country's code, after a place of Canada.
+      'Toronto, CA',
+      'Toronto, ON, CA',
+      'London, ON, CA',
+      'Calgary, Alberta, CA',
+      'Toronto, Ontario, CA',
+    ])
+      expect(at(place), place).toBe('CA');
+  });
+
+  it('leaves California, and the US towns of the same names, to the US', () => {
+    for (const place of [
+      'San Francisco, CA',
+      'Los Angeles, CA, USA',
+      'Remote, CA',
+      'London, CA',
+      'Windsor, CA',
+      'Richmond, CA',
+      'Burlington, CA',
+      'La Cañada Flintridge, CA',
+      'Ontario, California',
+      'Vancouver, WA',
+      'Vancouver, Washington',
+      'Ottawa, IL',
+      'Hamilton, OH',
+      'Kingston, NY',
+      'New Brunswick, NJ',
+      'Alberta, VA',
+      'Burlington, VT',
+    ])
+      expect(at(place), place).toBe('US');
+  });
+
+  it('says neither where the text fits both countries', () => {
+    for (const place of [
+      'Ontario, CA',
+      'Ontario, CA 91761',
+      'CA',
+      'Remote - CA',
+      'San Francisco (CA)',
+      'Vancouver, WA 98660',
+      'Toronto, ON or New York, NY',
+      'New York, NY; Toronto, ON',
+      'San Francisco, CA, Toronto, ON',
+      'Remote - US or Canada',
+      'Remote (US/Canada)',
+      'London',
+      'Hamilton',
+      'Laval',
+    ])
+      expect(at(place), place).toBeNull();
+    // The site says which.
+    expect(at('CA', { url: 'https://jobs.acme.ca/1' })).toBe('CA');
+    expect(at('Remote - CA', { url: 'https://jobs.acme.ca/1' })).toBe('CA');
+    expect(at('San Francisco, CA', { url: 'https://jobs.acme.ca/1' })).toBe('US');
+  });
+
+  it("leaves other countries' places with the provinces' codes to them", () => {
+    for (const [place, country] of [
+      ['Amsterdam, NL', 'NL'],
+      ['Eindhoven, NB', 'NL'],
+      ['Monterrey, NL', 'MX'],
+      ['Tijuana, BC', 'MX'],
+      ['Ensenada, BC', 'MX'],
+      ['Lima, PE', 'PE'],
+      ['Recife, PE', 'BR'],
+      ['Bratislava, SK', 'SK'],
+      ['Makati, QC', null],
+      ['Quezon City, QC, Philippines', 'PH'],
+      ['Novi Sad, NS', null],
+      ['Novi Sad, NS, Serbia', 'RS'],
+      ['Canada Square, London', null],
+      ['Avenue du Canada, Rennes', null],
+    ] as const)
+      expect(at(place), place).toBe(country);
+  });
+
+  it('reads a remote job by the site, then by a posting tagged Canadian', () => {
+    expect(at('Remote', { url: 'https://acme.ca/1', home: 'US' })).toBe('CA');
+    expect(at('Remote', { formLanguage: 'fr-CA', home: 'US' })).toBe('CA');
+    expect(at('', { formLanguage: 'en-CA', home: 'US' })).toBe('CA');
+    expect(at('Remote', { formLanguage: 'en', home: 'US' })).toBe('US');
+    expect(at('Remote', { formLanguage: 'en', home: 'CA' })).toBe('CA');
+    expect(at('Austin, TX', { formLanguage: 'en-CA' })).toBe('US');
+  });
+
+  it('reads Haiti by its towns and name', () => {
+    for (const [place, country] of [
+      ['Haiti', 'HT'],
+      ['Haïti', 'HT'],
+      ['Ayiti', 'HT'],
+      ['Port-au-Prince', 'HT'],
+      ['Port-au-Prince, Haïti', 'HT'],
+      ['Port-au-Prince, HT', 'HT'],
+      ['Pétion-Ville', 'HT'],
+      ['Cap-Haïtien, Nord', 'HT'],
+      ['Gonaïves, Artibonite', 'HT'],
+      ['Les Cayes', 'HT'],
+      ['Delmas, HT', 'HT'],
+      ['Jérémie, HT', 'HT'],
+      ['Delmas, Haiti', 'HT'],
+      ['Remote, HT', 'HT'],
+      ['Delmas', null],
+      ['Delmas, South Africa', 'ZA'],
+      ['Jérémie', null],
+      ['Hà Tĩnh, HT', 'VN'],
+      ['Vinh, HT', null],
+      ['Ouest', null],
+      ['Centre', null],
+      ['Little Haiti, Miami', null],
+      ['Little Haiti, Miami, FL', 'US'],
+      ["Rue d'Haïti, Paris", null],
+    ] as const)
+      expect(at(place), place).toBe(country);
+    expect(at('', { url: 'https://acme.ht/1' })).toBe('HT');
+  });
+});
+
+/** The mock job site's forms, as the agent plans them: the end-to-end rows without a browser. */
+describe('the forms of the mock job site', () => {
+  const fieldsOf = (html: string) =>
+    [...html.matchAll(/<label>(.*?) <(input|select)([^>]*)>(.*?)<\/label>/g)].map(
+      ([, label, tag, attributes, inside], at) => {
+        const type = tag === 'select' ? 'select' : /type="(\w+)"/.exec(attributes!)![1]!;
+        return {
+          ref: `e${at}`,
+          label: label!,
+          field: /name="(\w+)"/.exec(attributes!)![1]!,
+          type: type === 'date' ? 'text' : type,
+          kind: 'value' as const,
+          filled: false,
+          required: / required/.test(attributes!),
+          ...(tag === 'select'
+            ? { options: [...inside!.matchAll(/<option>(.*?)<\/option>/g)].map((one) => one[1]!) }
+            : {}),
+        };
+      },
+    );
+  const planned = async (path: string, home: 'CA' | 'HT', language: 'en' | 'fr', phone: string) => {
+    const site = await startMockAts();
+    try {
+      const fields = fieldsOf(await (await fetch(`${site.url}/${path}/apply`)).text());
+      const items = [
+        ...profileOf(home).items.filter(({ kind }) => kind !== 'phone'),
+        item('phone', { number: phone, primary: true }),
+      ];
+      const result = planPage({
+        page: {
+          url: `${site.url}/${path}/apply`,
+          title: 'Apply',
+          outline: [],
+          fields: fields as never,
+          buttons: [],
+        },
+        setup: {
+          company: 'Acme',
+          language,
+          jobCountry: home,
+          files: {} as never,
+          items,
+          answers: [],
+          resume: null,
+          limits: DEFAULT_AGENT_LIMITS,
+        },
+        given: {},
+        drafted: {},
+        tries: {},
+        uploaded: [],
+      });
+      if (result.next !== 'act') throw new Error(`Planned ${result.next}`);
+      const filled = result.plan.map(({ action: planned, check }) => {
+        const action = planned as { ref: string; value?: string; option?: string };
+        const name = fields.find(({ ref }) => ref === action.ref)!.field;
+        // The guard agrees with every value planned.
+        expect(
+          check && checkFill(check, { items, answers: [], language, jobCountry: home }),
+          name,
+        ).toEqual({ ok: true });
+        return [name, action.value ?? action.option!] as const;
+      });
+      return {
+        filled: Object.fromEntries(filled) as Record<string, string>,
+        yourself: result.yourself,
+      };
+    } finally {
+      await site.close();
+    }
+  };
+
+  it('a Canadian one in English', async () => {
+    const { filled, yourself } = await planned('ca', 'CA', 'en', '+1 416 555 0142');
+    expect(Object.keys(filled)).toEqual([
+      'firstName',
+      'lastName',
+      'email',
+      'phone',
+      'street',
+      'city',
+      'province',
+      'postalCode',
+      'entitled',
+      'salary',
+    ]);
+    expect(filled).toMatchObject({ province: 'Quebec', entitled: 'Yes' });
+    expect(yourself).toEqual([
+      'SIN',
+      'Gender',
+      'Do you identify as a woman?',
+      'Do you identify as an Indigenous person?',
+      'Are you a member of a visible minority?',
+      'Do you identify as a person with a disability?',
+      'Race/Ethnicity',
+    ]);
+  });
+
+  it('a Canadian one in French, for a posting in French or English', async () => {
+    for (const language of ['fr', 'en'] as const) {
+      const { filled, yourself } = await planned('cafr', 'CA', language, '+1 418 555 0142');
+      expect(filled).toMatchObject({
+        prenom: 'Geneviève',
+        nom: 'Tremblay',
+        cellulaire: '+1 418 555 0142',
+        adresse: '45, rue Saint-Jean',
+        ville: 'Québec',
+        province: 'Québec',
+        codePostal: 'G1R 1P7',
+        salaire: '150000',
+      });
+      expect(filled).not.toHaveProperty('nomNaissance');
+      expect(filled).not.toHaveProperty('salaireActuel');
+      expect(yourself).toEqual([
+        "Numéro d'assurance sociale (NAS)",
+        'Langue maternelle',
+        'Vous identifiez-vous comme une femme ?',
+        'Vous identifiez-vous comme Autochtone ?',
+        "Faites-vous partie d'une minorité visible ?",
+        'Vous identifiez-vous comme une personne handicapée ?',
+      ]);
+    }
+  });
+
+  it('a Haitian one', async () => {
+    const { filled, yourself } = await planned('ht', 'HT', 'fr', '+509 34 12 3456');
+    expect(filled).toMatchObject({
+      nom: 'Pierre',
+      prenom: 'Wideline',
+      telephone: '+509 34 12 3456',
+      adresse: 'Rue Samba 1',
+      quartier: 'Delmas 33',
+      commune: 'Delmas',
+      departement: 'Ouest',
+      salaire: '150000',
+    });
+    expect(filled).not.toHaveProperty('section');
+    expect(filled).not.toHaveProperty('dernier');
+    expect(yourself).toEqual([
+      'NIF',
+      'NINU / CIN',
+      'Date de naissance',
+      'Sexe',
+      'État civil',
+      'Avez-vous déjà été arrêté(e) ?',
+    ]);
+  });
+});

@@ -778,8 +778,8 @@ const WORD = /[\p{L}\p{M}\p{N}]/u;
 const ARABIC = /^\p{Script=Arabic}/u;
 /** The Arabic "and" or "then", alone or with "the", which is written together with the next word. */
 const ARABIC_AND = /(?<![\p{L}\p{M}\p{N}])[وف](?:ال)?$/u;
-/** The same "and" in front of any Arabic word. A word that only starts so stops Alex at worst. */
-const ARABIC_JOINED = /(?<![\p{L}\p{M}\p{N}])[وف](?=\p{Script=Arabic}{2})/u;
+/** The same "and" in front of any Arabic word, together or apart. A word that only starts so stops Alex at worst. */
+const ARABIC_JOINED = /(?<![\p{L}\p{M}\p{N}])[وف](?=\p{Script=Arabic}{2}|[^\p{L}\p{M}\p{N}])/u;
 const LONE_ARABIC_AND = /(?<![\p{L}\p{M}\p{N}])[وف](?:ال)?(?![\p{L}\p{M}\p{N}])/gu;
 
 /**
@@ -841,6 +841,20 @@ const SAVE_WORDS = [
 const AND_WORDS = [
   ...['and', 'then', 'y', 'e', 'et', 'puis', 'und', 'en', 'и', 'dan', 'và', 'اور', 'और', 'आणि'],
   ...['এবং', 'మరియు', '并', 'して'],
+  // "Then", and other ways to say "and".
+  ...[
+    'luego',
+    'después',
+    'depois',
+    'em seguida',
+    'ensuite',
+    'dann',
+    'sowie',
+    'daarna',
+    'vervolgens',
+  ],
+  ...['затем', 'потом', 'lalu', 'kemudian', 'serta', 'rồi', 'sau đó', 'ثم', 'پھر', 'फिर', 'तथा'],
+  ...['एवं', 'व', 'नंतर', 'ও', 'তারপর', 'తర్వాత', '然后', '和', '及', '後', 'および'],
 ].map(compare);
 /** What a save button may name besides saving: the changes or a draft, and small words. */
 const SAVED_THINGS = [

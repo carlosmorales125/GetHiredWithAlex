@@ -364,6 +364,14 @@ describe('a save or continue button that does more than that', () => {
       'متابعة والنقل',
       'نقل ومتابعة',
       'التالي فنقل',
+      // Written apart, with a direction mark after it, and "then".
+      'متابعة و نقل',
+      'متابعة و\u200f نقل',
+      'متابعة و\u200fنقل',
+      'متابعة ثم نقل',
+      'Continuer ensuite transférer',
+      'Weiter, dann übermitteln',
+      'Продолжить, затем передать',
     ])
       expect(button(name), name).not.toBe('go_on');
   });
@@ -403,6 +411,8 @@ describe('a save or continue button that does more than that', () => {
       'حفظ التغييرات',
       'حفظ كمسودة',
       'حفظ ومتابعة',
+      'حفظ و متابعة',
+      'حفظ ثم متابعة',
       'حفظ واستمرار',
       'متابعة وحفظ',
       'تبدیلیاں محفوظ کریں',

@@ -1,0 +1,90 @@
+import { CANADIAN_PROVINCES } from '@shared/countries/address';
+import { countryCodeOf } from '@shared/countries/names';
+import type { CountryCode } from '@shared/countries/schema';
+import { normalizeLabel } from './field-labels';
+
+/** What a question about leave to work says of the place. */
+export interface NamedPlaces {
+  countries: ReadonlySet<CountryCode>;
+  /** It names a place that is no single country Alex can read ("the EU", "London", "outside Canada"). */
+  elsewhere: boolean;
+  /** The question without its place ("are you entitled to work"), when nothing is `elsewhere`. */
+  plain: string;
+}
+
+const PROVINCES: ReadonlySet<string> = new Set(
+  CANADIAN_PROVINCES.flatMap(([, ...names]) => names.map((name) => normalizeLabel(name))),
+);
+/** French names as typed without accents or hyphens. */
+const MORE_NAMES: Readonly<Record<string, CountryCode>> = {
+  'etats-unis': 'US',
+  'états unis': 'US',
+  'etats unis': 'US',
+  'royaume uni': 'GB',
+  haiti: 'HT',
+};
+/** Country codes that are read as names; other two-letter ones are words ("in", "is", "no"). */
+const SHORT_NAMES = new Set(['uk', 'usa', 'uae']);
+const LONGEST_NAME = 6;
+
+const word = (list: string) => new RegExp(`(?<![\\p{L}\\p{N}])(?:${list})(?![\\p{L}\\p{N}])`, 'u');
+const ELSEWHERE = word(
+  'eu|e u|ue|u e|eea|eee|europe|european|europ[ée]enne?|schengen|(?:north|south|latin|central) america|' +
+    'am[ée]rique|africa|afrique|asia|asie|outside|abroad|overseas|elsewhere|hors|ailleurs|[ée]tranger|' +
+    '(?:any|an)?other|autres?|any country|tout pays',
+);
+/** "The US", never the pronoun in "tell us". In capitals ("in the US") it is found in the raw label. */
+const LOWERCASE_US = /(?<![\p{L}\p{N}])((?:in|the|aux) )us(?![\p{L}\p{N}])/gu;
+const CAPITAL_US = /(?<![\p{L}\p{N}])US(?![\p{L}\p{N}])/gu;
+
+/** "In Canada", "au Québec", "in the province of Ontario", once names are written as §. */
+const IN_NAMED =
+  /(?:^| )(?:in|within|for|au|aux|en|dans|à|pour)(?: (?:the|la|le|les|l))?(?: (?:province|state|territory|territoire)s? (?:of|de|du|d)(?: (?:the|la|le|l))?)? §/gu;
+/** The job's own country, and words of time. */
+const IN_GENERAL =
+  /(?:^| )(?:(?:in|within) (?:this country|the future|the country(?: (?:where|in which) (?:the|this) (?:job|position|role)(?: is (?:located|based))?| of employment)?(?= ?$))|(?:dans|en) ce pays|dans le pays(?: (?:où se trouve|du|de l) (?:le |l )?(?:poste|emploi))?(?= ?$)|à l avenir)/gu;
+const WORK_IN =
+  /(?<![\p{L}\p{N}])(?:work\p{L}*|travail\p{L}*)(?![\p{L}\p{N}]).* (?:in|within|at|au|aux|en|dans|à)(?![\p{L}\p{N}])/u;
+
+/**
+ * The countries a question about leave to work names ("in the US?", "aux États-Unis", "in the UK",
+ * "au Québec"), in the languages Alex knows. What it can't read as one country is `elsewhere`, so
+ * that no permission is taken for it.
+ */
+export function namedPlaces(label: string): NamedPlaces {
+  // An all-capitals label says nothing by its capitals ("TELL US IF…").
+  const raw = /\p{Ll}/u.test(label) ? label.replace(CAPITAL_US, 'USA') : label;
+  const text = normalizeLabel(raw)
+    .replace(/(?<![\p{L}\p{N}])([dl])'/gu, '$1 ')
+    .replace(/\//g, ' / ')
+    .replace(LOWERCASE_US, '$1usa')
+    .replace(/\s+/g, ' ');
+  const words = text.split(' ');
+  const countries = new Set<CountryCode>();
+  const out: string[] = [];
+  for (let at = 0; at < words.length;) {
+    let taken = 0;
+    for (let size = Math.min(LONGEST_NAME, words.length - at); size > 0 && !taken; size--) {
+      const name = words.slice(at, at + size).join(' ');
+      const code = PROVINCES.has(name)
+        ? 'CA'
+        : Object.hasOwn(MORE_NAMES, name)
+          ? MORE_NAMES[name]!
+          : name.length > 3 || SHORT_NAMES.has(name) || /^u [sk]$/.test(name)
+            ? countryCodeOf(name)
+            : null;
+      if (!code) continue;
+      countries.add(code);
+      taken = size;
+    }
+    out.push(taken ? '§' : words[at]!);
+    at += taken || 1;
+  }
+  const plain = out
+    .join(' ')
+    .replace(IN_NAMED, '')
+    .replace(IN_GENERAL, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+  return { countries, elsewhere: ELSEWHERE.test(text) || WORK_IN.test(plain), plain };
+}

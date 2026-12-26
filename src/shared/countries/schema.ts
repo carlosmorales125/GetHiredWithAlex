@@ -39,8 +39,10 @@ const labelsSchema = z.object({
   /**
    * Words other countries' forms use too, where Alex asks them or reads them as something else
    * ("Permanent resident", "Institution number"): they count only on forms for a job in this
-   * country (`country`), or also where the job's country is unknown (`country-or-unknown`). They
-   * never change another country's form, and never take a line out of a text.
+   * country (`country`), or also where the job's country is unknown (`country-or-unknown`). An ID
+   * number's count there in both cases. They never change how another country's form is filled, and
+   * never take a line out of a text, but an answer to one is never kept, reused or drafted, whatever
+   * the form (exceptions in `fill/yourself.ts`).
    */
   onlyOn: z.enum(['country', 'country-or-unknown']).optional(),
 });

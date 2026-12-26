@@ -112,14 +112,15 @@ export const HT_PACK: CountryPack = {
         fr: [
           'CIN',
           'Numéro de CIN',
-          'Numéro de la carte',
           "Pièce d'identité",
           "Numéro de pièce d'identité",
           "Numéro de la pièce d'identité",
           "Type de pièce d'identité",
         ],
-        en: ['CIN', 'ID number', 'Identity document'],
+        en: ['CIN', 'Your ID number', 'Identity document'],
       },
+      // Not in a longer label, which may be the ID of something else.
+      exact: { fr: ['Numéro de la carte'], en: ['ID number'] },
     },
     {
       id: 'passport',
@@ -139,9 +140,20 @@ export const HT_PACK: CountryPack = {
       onlyOn: 'country',
       formOnly: true,
       labels: {
-        fr: ['ONA', 'OFATMA', "Numéro d'assuré"],
-        en: ['ONA', 'OFATMA', 'Social insurance number'],
+        fr: [
+          'Numéro ONA',
+          "Numéro d'ONA",
+          'N° ONA',
+          'Matricule ONA',
+          'Affiliation ONA',
+          'Numéro OFATMA',
+          "Numéro d'OFATMA",
+          'N° OFATMA',
+          "Numéro d'assuré",
+        ],
+        en: ['ONA number', 'OFATMA number', 'Social insurance number'],
       },
+      exact: { fr: ['ONA', 'OFATMA'], en: ['ONA', 'OFATMA'] },
     },
     {
       // Payment details (rule 4g).

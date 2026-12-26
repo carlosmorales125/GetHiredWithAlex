@@ -25,6 +25,41 @@ type Labelled = CountryPack['idFields'];
 /** The labels of a pack that count on every country's forms (`onlyOn`). */
 const everywhere = (fields: Labelled): Labelled => fields.filter(({ onlyOn }) => !onlyOn);
 
+/**
+ * Words that count only on a pack's own forms (`onlyOn`), when a question is kept, reused or drafted.
+ * They count there too, whatever the form's country, except where they are ordinary elsewhere and
+ * refusing would lose harmless answers:
+ *
+ * - the mother tongue ("Langue maternelle"): a language skill on other forms;
+ * - "Citizenship status" and "Residency status" (`residency-status`), as Singapore's (`KEEPING`).
+ */
+const ORDINARY_ELSEWHERE = new Set(['mother-tongue', 'residency-status']);
+/**
+ * And these, whose words an essay uses of others ("Describe your experience with LGBTQ youth", "Le
+ * groupe visé par votre projet", work at Ancestry): only as a short label, or where the question asks
+ * about the person.
+ */
+const OF_OTHERS_TOO = new Set([
+  'employment-equity',
+  'equity-ethnicity',
+  'equity-disability',
+  'equity-orientation',
+  'origin',
+]);
+const ASKS_OF_SELF =
+  /(?<!\p{L})(?:are you|do you (?:consider|belong|have(?!.*experien))|(?:self-?)?identif|what (?:is|are) your|member of|part of|[êe]tes-vous|consid[ée]re|faites-vous partie|membre|avez-vous(?!.*exp[ée]rien)|quel(?:le)?s? (?:est|sont) (?:votre|vos))/iu;
+const asksOfSelf = (label: string) =>
+  ASKS_OF_SELF.test(label) || label.trim().split(/\s+/).length <= 3;
+
+/** The entries of a pack that count for this use, on a form or for a question of any country. */
+const countingFor = (use: 'keep' | 'fill' | 'place', label: string, fields: Labelled): Labelled =>
+  use === 'keep'
+    ? fields.filter(
+        ({ id, onlyOn }) =>
+          !onlyOn || (!ORDINARY_ELSEWHERE.has(id) && (!OF_OTHERS_TOO.has(id) || asksOfSelf(label))),
+      )
+    : everywhere(fields);
+
 /** The US equal-opportunity questions, answered from the US answers on US forms only. */
 const US_EQUAL_OPPORTUNITY = new Set(['gender', 'ethnicity', 'disability', 'veteran']);
 
@@ -251,12 +286,21 @@ function names(label: string, fields: Labelled, exact: ExactRule = true): boolea
   );
 }
 
-/** Whether a label asks for an ID number of any country Alex has a pack for, or only this one. */
-export function isIdLabel(label: string, packs: Packs = COUNTRY_PACKS, id?: string): boolean {
+/**
+ * Whether a label asks for an ID number of any country Alex has a pack for, or only this one. For
+ * keeping (the default) a country's own words (`onlyOn`) count too; for filling another country's
+ * form they don't.
+ */
+export function isIdLabel(
+  label: string,
+  packs: Packs = COUNTRY_PACKS,
+  id?: string,
+  use: 'keep' | 'fill' = 'keep',
+): boolean {
   return Object.values(packs).some((pack) =>
     names(
       label,
-      everywhere(pack.idFields).filter((field) => id === undefined || field.id === id),
+      countingFor(use, label, pack.idFields).filter((field) => id === undefined || field.id === id),
     ),
   );
 }
@@ -287,12 +331,14 @@ const KEEPING: ExactRule = (id, language) =>
  * you?"). A pack's whole-label words count too, except the English "Category", which counts only
  * on that country's forms, in `yourselfReason`. Used where the job's country doesn't matter: what
  * is kept and drafted (`'keep'`, the default), and what is filled (`'fill'`), where the English
- * "Visa status" also counts only on Japanese forms.
+ * "Visa status" also counts only on Japanese forms. `'place'`: whether a model may place the field
+ * on this form, as `'keep'` but without the words that count only on another country's forms
+ * (`onlyOn`), which `'fill'` leaves out too.
  */
 export function isSensitiveLabel(
   label: string,
   packs: Packs = COUNTRY_PACKS,
-  use: 'keep' | 'fill' = 'keep',
+  use: 'keep' | 'fill' | 'place' = 'keep',
 ): boolean {
   const rule = use === 'fill' ? ANYWHERE : KEEPING;
   return (
@@ -300,7 +346,9 @@ export function isSensitiveLabel(
     namesEmergencyContact(label) ||
     asksBirth(label) ||
     listsFormsOfAddress(label) ||
-    Object.values(packs).some((pack) => names(label, everywhere(pack.sensitiveQuestions), rule))
+    Object.values(packs).some((pack) =>
+      names(label, countingFor(use, label, pack.sensitiveQuestions), rule),
+    )
   );
 }
 
@@ -1139,7 +1187,18 @@ export function yourselfReason(
   const yesNo = more.field ? onlyYesNo(more.field, language) : false;
   // The address on the card ("Address as per NID") is an address, not the card's number.
   const pack = jobCountry !== null && Object.hasOwn(packs, jobCountry) ? packs[jobCountry] : null;
-  const isId = isIdLabel(label, packs) || (pack && names(label, pack.idFields));
+  // With the job's country unknown, an ID by a country's own words counts too ("Transit number").
+  const isId =
+    isIdLabel(label, packs, undefined, 'fill') ||
+    (pack
+      ? names(label, pack.idFields)
+      : jobCountry === null &&
+        Object.values(packs).some((one) =>
+          names(
+            label,
+            one.idFields.filter(({ onlyOn }) => onlyOn),
+          ),
+        ));
   if (!yesNo && isId && !asksCardAddress(label, language)) return 'id';
   if (more.field && asksReservation(more.field)) return 'sensitive';
   // The salutation ("Anrede", "Herr/Frau") is the gender by another name: left to the person on

@@ -2671,6 +2671,21 @@ const isCanadianTown = (text: string) =>
   CANADIAN_TOWNS.has(normalize(text)) ||
   (isPlaceOf(text, 'CA') && !PROVINCE_NAMES.has(normalize(text)));
 
+/** A posting tagged as Canadian English or French. */
+const isTaggedCanadian = (tag: string) => /^(?:en|fr)[-_]CA$/i.test(tag);
+
+/** "London, CA", "Hamilton CA": a town of Canada's names before a code that is also California's. */
+function isTownBeforeCa(location: string): boolean {
+  const all = parts(location).filter(
+    ({ text }) => normalize(text).replace(WORK_MODE, ' ').trim() !== '',
+  );
+  const last = all.at(-1)?.text ?? '';
+  const spaced = /^(.+) CA$/u.exec(last)?.[1];
+  const town = spaced ?? (last === 'CA' ? all.at(-2)?.text : undefined);
+  if (!town || PROVINCE_NAMES.has(normalize(town))) return false;
+  return CANADIAN_TOWNS.has(normalize(town)) && !all.some((_, at) => isProvince(all, at));
+}
+
 /** Whether a part of a location is a province's code after a place it belongs to. */
 function isProvince(all: readonly { text: string }[], at: number): boolean {
   const code = all[at]!.text;
@@ -2692,11 +2707,12 @@ function isProvince(all: readonly { text: string }[], at: number): boolean {
  *
  * - "Toronto, ON", "Hamilton ON L8P 1A1", "London, ON, CA": a province after a place, or a Canadian
  *   postal code.
- * - "San Francisco, CA" and "London, CA" are California; "Toronto, CA" and "Calgary, Alberta, CA"
- *   Canada. "Ontario, CA" is a city of California and a province: neither. So is a "CA" that
- *   isn't after a comma ("Remote - CA"), unless the site is Canadian.
+ * - "San Francisco, CA" is California; "Toronto, CA" and "Calgary, Alberta, CA" Canada. "London, CA"
+ *   and "Richmond, CA" may be either, and so may a "CA" that isn't after a comma ("Remote - CA"):
+ *   Canada when the site or the posting's language tag is Canadian (`canadian`), else neither.
+ *   "Ontario, CA" is a city of California and a province: neither.
  */
-function fromCanada(location: string, host: CountryCode | null): CountryCode | null | undefined {
+function fromCanada(location: string, canadian: boolean): CountryCode | null | undefined {
   const bare = location.replace(CANADIAN_POSTCODE, ' ');
   if (bare !== location) return 'CA';
   const zip = STATE_AND_ZIP.exec(location);
@@ -2713,6 +2729,7 @@ function fromCanada(location: string, host: CountryCode | null): CountryCode | n
     const spaced = /^(.+?) ([A-Z]{2})$/u.exec(text);
     if (spaced && PROVINCE_CODES.has(spaced[2]!) && isCanadianTown(spaced[1]!)) return 'CA';
   }
+  if (isTownBeforeCa(location)) return canadian ? 'CA' : null;
   const last = all.at(-1);
   if (last?.text === 'CA') {
     const before = all.slice(0, -1).map(({ text }) => text);
@@ -2722,7 +2739,7 @@ function fromCanada(location: string, host: CountryCode | null): CountryCode | n
     if (province === 'ontario')
       return before.some((text) => CANADIAN_TOWNS.has(normalize(text))) ? 'CA' : null;
     if (province) return 'CA';
-    if (!last.afterComma || parts(location).length === 1) return host === 'CA' ? 'CA' : null;
+    if (!last.afterComma || parts(location).length === 1) return canadian ? 'CA' : null;
     return undefined;
   }
   // "Vancouver (WA)", "Vancouver - WA": the US town, however it is written.
@@ -2745,7 +2762,7 @@ function inBothCanadaAndUs(input: JobCountryInput): boolean {
         : placeOf({ location, url: '', formLanguage: '', home: null }),
     ),
   );
-  return found.has('CA') && found.has('US');
+  return found.has('US') && (found.has('CA') || places.some(isTownBeforeCa));
 }
 
 /** The country of a location with no Ukrainian or disputed place in it. */
@@ -2762,7 +2779,7 @@ function placeOf(input: JobCountryInput): CountryCode | null {
   if (Array.isArray(shared) && host && shared.includes(host)) return host;
   if (LUXEMBOURG_PROVINCE.test(own)) return 'BE';
   if (inBothCanadaAndUs(input)) return null;
-  const canada = fromCanada(input.location, host);
+  const canada = fromCanada(input.location, host === 'CA' || isTaggedCanadian(input.formLanguage));
   if (canada !== undefined) return canada;
   // "Arlon, Luxembourg": a Belgian place with the province's name after it.
   const named = parts(input.location);
@@ -2809,8 +2826,7 @@ function placeOf(input: JobCountryInput): CountryCode | null {
   if (placed) return placed;
   // A place Alex can't place isn't the site's, the form's or the user's country.
   if (normalize(input.location).replace(WORK_MODE, ' ').trim() !== '') return null;
-  // A posting tagged as Canadian English or French.
-  const canadian = /^(?:en|fr)[-_]CA$/i.test(input.formLanguage) ? 'CA' : null;
+  const canadian = isTaggedCanadian(input.formLanguage) ? 'CA' : null;
   return (
     fromHost(input.url) ?? canadian ?? (countries.length === 1 ? countries[0]! : null) ?? input.home
   );

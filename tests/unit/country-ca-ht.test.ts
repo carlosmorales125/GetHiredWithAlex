@@ -7,7 +7,15 @@ import { resumeConventions } from '@shared/countries/resume';
 import type { FormLanguage } from '@shared/languages';
 import type { PersonalItem } from '@shared/personal';
 import { FIELD_LABELS } from '../../src/main/fill/field-labels';
-import { mayPlace, resolveField, type FormField, type Profile } from '../../src/main/fill/resolve';
+import {
+  mayPlace,
+  resolveField,
+  unusableAnswer,
+  type FormField,
+  type Profile,
+} from '../../src/main/fill/resolve';
+import { draftRefusal, mayKeep } from '../../src/main/personal/draft';
+import { isNeverKept } from '../../src/main/harness/guards/private-details';
 import {
   isIdLabel,
   isSensitiveLabel,
@@ -263,8 +271,8 @@ describe('employment equity questions', () => {
     ]) {
       expect(yourselfReason(label, 'en', 'US'), label).toBeNull();
       expect(resolve(label, on).kind, label).toBe('ask');
-      expect(isSensitiveLabel(label), label).toBe(false);
-      expect(isIdLabel(label), label).toBe(false);
+      expect(isSensitiveLabel(label, undefined, 'fill'), label).toBe(false);
+      expect(isIdLabel(label, undefined, undefined, 'fill'), label).toBe(false);
     }
   });
 
@@ -451,6 +459,233 @@ describe('leave to work', () => {
     expect(fill('Are you legally entitled to work in the United States?', { ...on, items })).toBe(
       'ask',
     );
+  });
+
+  const yesNo = (label: string) => select(label, ['Yes', 'No']);
+  const withPermits = (code: 'CA' | 'HT', language: FormLanguage, ...countries: string[]) => {
+    const on = profileOf(code, language);
+    return {
+      ...on,
+      items: [
+        ...on.items.filter(({ kind }) => kind !== 'authorization'),
+        ...countries.map((country) =>
+          item('authorization', { country, authorized: 'yes', needsSponsorship: 'no' }),
+        ),
+      ],
+    };
+  };
+
+  it('is answered only from the permission for the country the question names', () => {
+    const named = [
+      ['Are you legally authorized to work in the US?', 'US'],
+      ['Are you legally authorized to work in the U.S.?', 'US'],
+      ['Are you authorized to work in the USA?', 'US'],
+      ['ARE YOU AUTHORIZED TO WORK IN THE US?', 'US'],
+      ['Do you require sponsorship to work in the US?', 'US'],
+      ['Êtes-vous autorisé à travailler aux États-Unis ?', 'US'],
+      ['Êtes-vous autorisé à travailler aux Etats-Unis ?', 'US'],
+      ['Are you authorized to work in the UK?', 'GB'],
+      ['Are you authorized to work in the U.K.?', 'GB'],
+      ['Are you eligible to work in the United Kingdom?', 'GB'],
+      ['Êtes-vous autorisé à travailler en France ?', 'FR'],
+      ['Êtes-vous autorisé à travailler au Royaume-Uni ?', 'GB'],
+      ['Tell us if you are authorized to work in Canada', 'CA'],
+      ['Êtes-vous autorisé à travailler au Canada ?', 'CA'],
+      ['Êtes-vous autorisé à travailler en Haïti ?', 'HT'],
+      ['Are you authorized to work in Haiti?', 'HT'],
+    ] as const;
+    for (const code of ['CA', 'HT'] as const)
+      for (const [label, country] of named) {
+        const language = /[êÊ]tes/.test(label) ? 'fr' : 'en';
+        const answer = /sponsorship/.test(label) ? 'No' : 'Yes';
+        const others = ['CA', 'HT', 'US', 'GB', 'FR'].filter((one) => one !== country);
+        expect(fill(yesNo(label), withPermits(code, language, country)), `${code} ${label}`).toBe(
+          answer,
+        );
+        // Nor from one that names no country.
+        for (const saved of [[code], others, ['']])
+          if (!saved.includes(country))
+            expect(
+              fill(yesNo(label), withPermits(code, language, ...saved)),
+              `${code} ${label} from ${saved.join()}`,
+            ).toBe('ask');
+      }
+  });
+
+  it('is asked where the question names several countries, or a place Alex cannot read', () => {
+    for (const code of ['CA', 'HT'] as const)
+      for (const label of [
+        'Are you authorized to work in Canada and the US?',
+        'Are you authorized to work in the United States or Canada?',
+        'Are you authorized to work in Haiti and Canada?',
+        'Are you authorized to work in the EU?',
+        'Are you authorized to work in the European Union?',
+        "Êtes-vous autorisé à travailler dans l'Union européenne ?",
+        'Are you authorized to work in London?',
+        'Are you authorized to work in your country of residence?',
+        'Are you authorized to work outside Canada?',
+        'Êtes-vous autorisé à travailler hors du Canada ?',
+      ])
+        expect(fill(yesNo(label), withPermits(code, 'en', 'CA', 'US', 'HT')), label).toBe('ask');
+  });
+
+  it("is the job's country where the question names none", () => {
+    for (const code of ['CA', 'HT'] as const)
+      for (const label of [
+        'Are you legally authorized to work?',
+        'Are you authorized to work in this country?',
+        'Are you authorized to work in the country where this job is located?',
+        'Tell us if you are authorized to work',
+        'Êtes-vous autorisé à travailler dans ce pays ?',
+      ]) {
+        const language = /[êÊ]tes/.test(label) ? 'fr' : 'en';
+        expect(fill(yesNo(label), withPermits(code, language, code, 'US')), label).toBe('Yes');
+        expect(fill(yesNo(label), withPermits(code, language, 'US')), label).toBe('ask');
+      }
+    expect(
+      fill(yesNo('Are you authorized to work in Ontario?'), withPermits('CA', 'en', 'CA')),
+    ).toBe('Yes');
+    expect(
+      fill(yesNo('Êtes-vous autorisé à travailler au Québec ?'), withPermits('CA', 'fr', 'CA')),
+    ).toBe('Yes');
+  });
+
+  it('answers the plain question in both languages', () => {
+    for (const label of [
+      'Are you entitled to work in Canada?',
+      'Are you legally entitled to work in Canada? *',
+      'Are you currently entitled to work in Canada?',
+      'Legally entitled to work in Canada',
+      'Are you entitled to work in this country?',
+      'Êtes-vous légalement autorisée à travailler au Canada ?',
+      'Êtes-vous en droit de travailler au Canada ?',
+      'Avez-vous légalement le droit de travailler au Canada ?',
+      'Avez-vous le droit de travailler au Québec ?',
+    ])
+      for (const language of ['en', 'fr'] as const)
+        expect(fill(yesNo(label), profileOf('CA', language)), label).toBe('Yes');
+  });
+
+  it('asks any question about a permit, a condition or its opposite', () => {
+    for (const label of [
+      'Are you entitled to work only with a permit?',
+      'Do you need a visa to be entitled to work?',
+      'Do you need a visa to work in Canada?',
+      'Avez-vous besoin d’un visa pour travailler au Canada ?',
+      'Do you need a visa to be entitled to work in Canada?',
+      'I am not legally entitled to work in Canada',
+      "I'm not authorized to work in Canada",
+      'On what basis are you entitled to work in Canada?',
+      'Are there restrictions on your being entitled to work in Canada?',
+      'Are you entitled to work in Canada under certain conditions?',
+      'When does your entitlement expire: entitled to work in Canada until',
+      'Are you authorized to work in Canada with a work permit?',
+      'Are you authorized to work in Canada without restrictions?',
+      'Are you authorized to work in Canada without sponsorship?',
+      'Do you need a permit to be authorized to work in Canada?',
+      'How are you authorized to work in Canada?',
+      'Avez-vous besoin d’un permis pour avoir le droit de travailler au Canada ?',
+      'Sur quelle base avez-vous le droit de travailler au Canada ?',
+      "Je n'ai pas le droit de travailler au Canada",
+      'Êtes-vous autorisé à travailler au Canada uniquement avec un visa ?',
+      'Avez-vous un permis de travail ?',
+      'Avez-vous le droit de travailler au Canada sans restriction ?',
+      "Date d'expiration de votre autorisation de travail",
+    ])
+      for (const code of ['CA', 'HT'] as const)
+        for (const language of ['en', 'fr'] as const) {
+          const field = yesNo(label);
+          const on = withPermits(code, language, 'CA', 'HT');
+          // "Work permit" is also one of the ID numbers the person fills in.
+          const unanswered = ['ask', 'yourself'];
+          expect(unanswered, `${code} ${label}`).toContain(resolve(field, on).kind);
+          // Nor does a model place it.
+          expect(unanswered, `${code} placed ${label}`).toContain(
+            resolveField(field, on, { key: 'authorized', whose: 'self' } as never).kind,
+          );
+        }
+  });
+});
+
+describe('what is kept, reused and drafted, whatever the form', () => {
+  const refused = [
+    'Are you a member of a visible minority?',
+    'Do you identify as an Indigenous person?',
+    'Vous identifiez-vous comme Autochtone ?',
+    'Visible minority',
+    'Pronouns',
+    'Self-identification',
+    'Do you self-identify as a person with disabilities?',
+    'Are you a permanent resident?',
+    'Canadian citizen',
+    'Immigration status',
+    'Country of origin',
+    'Do you have children?',
+    'Have you been convicted of a criminal offence?',
+    'Have you ever been arrested?',
+    'Vos parents sont-ils vivants ?',
+    'Transit number',
+    'Institution number',
+    'UCI',
+    'CIN',
+    "Numéro de la pièce d'identité",
+    'Numéro ONA',
+  ];
+
+  it('refuses the Canadian and Haitian questions', () => {
+    for (const label of refused) {
+      expect(isSensitiveLabel(label) || isIdLabel(label), label).toBe(true);
+      expect(mayKeep(label, 'Yes'), label).toBe(false);
+      expect(unusableAnswer(label, 'Yes'), label).toBe(true);
+      expect(draftRefusal(label), label).toBe('forbidden');
+    }
+    for (const label of ['Transit number', 'UCI', 'CIN'])
+      expect(isNeverKept(label, 'Yes'), label).toBe(true);
+  });
+
+  it('never fills them from an answer saved earlier, nor drafts them', () => {
+    const bank = (question: string) => ({ id: 'b1', question, answer: 'Yes' });
+    for (const country of ['US', 'BE', null])
+      // Elsewhere these two have always been read as the country and the school.
+      for (const label of refused.filter(
+        (one) => one !== 'Country of origin' && one !== 'Institution number',
+      ))
+        for (const type of ['text', 'textarea'] as const) {
+          const on = { ...profileOf('CA', 'en', country), bank } as never;
+          expect(['ask', 'yourself'], `${country} ${label}`).toContain(
+            resolve({ label, type }, on).kind,
+          );
+        }
+  });
+
+  it('still keeps and drafts what the same words mean elsewhere', () => {
+    for (const label of [
+      'Why do you want to work at Ancestry?',
+      'Describe your experience with LGBTQ youth programs',
+      'Tell us about supporting a person with disabilities',
+      'Describe your work with racialized groups',
+      'Quel est le groupe visé par votre projet ?',
+      'Describe your experience with direct deposit payroll',
+      'What did you learn at ONA?',
+      'Mother tongue',
+      'Langue maternelle',
+      'Permanent residence address',
+    ]) {
+      expect(isSensitiveLabel(label), label).toBe(false);
+      expect(isIdLabel(label), label).toBe(false);
+      expect(draftRefusal(label), label).toBeNull();
+    }
+    for (const label of ['Mother tongue', 'Langue maternelle'])
+      expect(mayKeep(label, 'French'), label).toBe(true);
+  });
+
+  it("leaves both countries' ID fields to the person where the country is unknown", () => {
+    for (const label of ['Transit number', 'Institution number', 'CIN', 'Numéro ONA', 'UCI']) {
+      expect(yourselfReason(label, 'en', null), label).toBe('id');
+      expect(resolve(label, profileOf('CA', 'en', null)).kind, label).toBe('yourself');
+      // US forms are filled as before.
+      expect(yourselfReason(label, 'en', 'US'), label).toBeNull();
+    }
   });
 });
 
@@ -671,10 +906,7 @@ describe('the job country', () => {
       'San Francisco, CA',
       'Los Angeles, CA, USA',
       'Remote, CA',
-      'London, CA',
-      'Windsor, CA',
-      'Richmond, CA',
-      'Burlington, CA',
+      'Fresno, CA',
       'La Cañada Flintridge, CA',
       'Ontario, California',
       'Vancouver, WA',
@@ -693,6 +925,16 @@ describe('the job country', () => {
     for (const place of [
       'Ontario, CA',
       'Ontario, CA 91761',
+      // Towns of Canada written with the country's code, or towns of California.
+      'London, CA',
+      'Hamilton, CA',
+      'Windsor, CA',
+      'Richmond, CA',
+      'Burlington, CA',
+      'Vernon, CA',
+      'London CA',
+      'Remote, London, CA',
+      'London, CA; New York, NY',
       'CA',
       'Remote - CA',
       'San Francisco (CA)',
@@ -711,6 +953,18 @@ describe('the job country', () => {
     expect(at('CA', { url: 'https://jobs.acme.ca/1' })).toBe('CA');
     expect(at('Remote - CA', { url: 'https://jobs.acme.ca/1' })).toBe('CA');
     expect(at('San Francisco, CA', { url: 'https://jobs.acme.ca/1' })).toBe('US');
+    for (const place of [
+      'London, CA',
+      'Hamilton, CA',
+      'Richmond, CA',
+      'London CA',
+      'Remote - CA',
+    ]) {
+      expect(at(place, { url: 'https://jobs.acme.ca/1' }), place).toBe('CA');
+      expect(at(place, { formLanguage: 'en-CA' }), place).toBe('CA');
+      expect(at(place, { formLanguage: 'fr-CA' }), place).toBe('CA');
+    }
+    expect(at('San Francisco, CA', { formLanguage: 'en-CA' })).toBe('US');
   });
 
   it("leaves other countries' places with the provinces' codes to them", () => {

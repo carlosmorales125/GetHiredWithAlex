@@ -207,7 +207,10 @@ describe('Japan, fix round 1', () => {
     expect(unusableAnswer('Visa status', 'H-1B')).toBe(true);
     const details = draftDetails([
       item('custom', { question: 'Visa status', answer: 'H-1B holder' }),
-      item('answer', { question: 'Preferred shift?', answer: 'Nights' }),
+      item('answer', {
+        question: 'Preferred shift?',
+        answer: 'Nights, since our busiest patients come in after dark',
+      }),
     ]).join('\n');
     expect(details).not.toContain('H-1B');
     expect(details).toContain('Nights');

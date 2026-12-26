@@ -9,14 +9,14 @@
 const CONVICTIONS = new RegExp(
   '(?<!\\p{L})(?:' +
     [
-      'convicted|(?<!(?:strong|strongest|deep|deepest|personal|religious|political|moral|core|with) )convictions?|criminal (?:offen[cs]es?|records?|charges?|history|background)|found guilty|charged with|commit(?:ted)? (?:a|an|any) (?:crime|offen[cs]e|felony)|(?:pending|outstanding|open) (?:criminal )?charges|(?:on|under) (?:probation|parole)|felon(?:s|y|ies)?|misdemeanou?rs?|arrested|arrests?(?: record)?|(?:pleaded|pled|plead|plea of) (?:guilty|no contest)',
-      'condamn(?:[ée]e?s?|[ée]\\(e\\)|ations?)|infractions? (?:criminelle|p[ée]nale)s?|casiers? judiciaires?|(?:[ée]t[ée]|[êe]tes|suis) arr[êe]t[ée]\\p{L}*|(?:d[ée]clar[ée]|reconnu)e?s?(?:\\(e\\))? coupables?|accus[ée]e?s?(?:\\(e\\))? d.une (?:infraction|crime|d[ée]lit)|ant[ée]c[ée]dents (?:criminels|judiciaires|p[ée]naux)',
-      'condenad\\p{L}*|arrestad\\p{L}*|antecedentes|delitos?|detenid[oa]|detid[oa]',
-      'vorbestraft|vorstrafen?|verurteilt|verhaftet|straftat(?:en)?|veroordeeld|strafblad|gearresteerd',
-      'dihukum|dipidana|terpidana|kết án|tiền án|bị bắt',
-      'судим\\p{L}*|осужд\\p{L}*|арестов\\p{L}*',
+      'convicted|(?<!(?:strong|strongest|deep|deepest|personal|religious|political|moral|core|with) )convictions?|criminal (?:offen[cs]es?|records?|charges?|history|background)|found guilty|charged with|commit(?:ted)? (?:a|an|any) (?:crime|offen[cs]e|felony)|(?:pending|outstanding|open) (?:criminal )?charges|(?:on|under) (?:probation|parole)|parolee|incarcerat\\p{L}*|imprison\\p{L}*|(?:in|to|from|of) (?:prison|jail)|jailed|sentenced|served time|dui|dwi|expunged|sealed records?|sex offender|felon(?:s|y|ies)?|misdemeanou?rs?|arrested|arrests?(?: record)?|(?:pleaded|pled|plead|plea of) (?:guilty|no contest)',
+      'incarc[ée]r\\p{L}*|emprisonn\\p{L}*|(?:en|de) prison|sursis|condamn(?:[ée]e?s?|[ée]\\(e\\)|ations?)|infractions? (?:criminelle|p[ée]nale)s?|casiers? judiciaires?|(?:[ée]t[ée]|[êe]tes|suis) arr[êe]t[ée]\\p{L}*|(?:d[ée]clar[ée]|reconnu)e?s?(?:\\(e\\))? coupables?|accus[ée]e?s?(?:\\(e\\))? d.une (?:infraction|crime|d[ée]lit)|ant[ée]c[ée]dents (?:criminels|judiciaires|p[ée]naux)',
+      'encarcelad\\p{L}*|encarcerad\\p{L}*|c[áa]rcel|prisi[óo]n|pris[ãa]o|condenad\\p{L}*|arrestad\\p{L}*|antecedentes|delitos?|detenid[oa]|detid[oa]',
+      'gefängnis\\p{L}*|inhaftiert|bewährung|gevangenis\\p{L}*|vorbestraft|vorstrafen?|verurteilt|verhaftet|straftat(?:en)?|veroordeeld|strafblad|gearresteerd',
+      'dipenjara|penjara|ngồi tù|tù giam|dihukum|dipidana|terpidana|kết án|tiền án|bị bắt',
+      'тюрьм\\p{L}*|тюрем\\p{L}*|лишени\\p{L}* свободы|судим\\p{L}*|осужд\\p{L}*|арестов\\p{L}*',
     ].join('|') +
-    ')(?!\\p{L})|(?:إ|ا)دان|(?:أ|ا)دين|(?:إ|ا)عتقال|سوابق|سزا یافتہ|گرفتار|दोषी|गिरफ्तार|आपराधिक|अटक झाली|দোষী|গ্রেপ্তার|దోషి|అరెస్ట|有罪|前科|逮捕|犯罪|定罪|刑事|被捕',
+    ')(?!\\p{L})|(?:إ|ا)دان|(?:أ|ا)دين|(?:إ|ا)عتقال|سوابق|سزا یافتہ|گرفتار|दोषी|गिरफ्तार|आपराधिक|अटक झाली|দোষী|গ্রেপ্তার|దోషి|అరెస్ట|有罪|前科|逮捕|犯罪|定罪|刑事|被捕|监狱|服刑|坐牢|刑務所|服役|سجن|جیل|जेल|कारावास|तुरुंग|জেল|కారాగార|జైలు',
   'iu',
 );
 
@@ -24,7 +24,7 @@ const CONVICTIONS = new RegExp(
 const STATUS = new RegExp(
   '(?<!\\p{L})(?:' +
     [
-      'citizenship|(?:u\\.? ?s\\.?|american|canadian|british|eu|dual|naturali[sz]ed|a|lawful) citizens?(?! (?:science|scientist|journalis))|citizens? (?:of|or)|nationality|nationalities|permanent residen(?:t|ts|ce|cy)|green ?card|immigration status|visa (?:status|type|sponsorship|holder)|(?:a|your|my|work|student|valid|current|hold|holds|need|require|h[- ]?1b|f[- ]?1|j[- ]?1|tn|l[- ]?1) visas?|h[- ]?1b|work (?:permits?|authori[sz]ation|pass(?:es)?)|employment authori[sz]ation|residency status|resident status|asylum|asylee|refugee status',
+      'citizenship|(?<!senior )citizen(?![- ]?(?:s|science|scientists?|journalis\\p{L}*|services?|engagement)(?!\\p{L}))|(?:u\\.? ?s\\.?|american|canadian|british|eu|dual|naturali[sz]ed) citizens|citizens? (?:of|or)|nationality|nationalities|permanent residen(?:t|ts|ce|cy)(?! address)|undocumented|daca|(?:opt|cpt|stem opt)(?= (?:visa|status|extension|ead))|temporary protected status|green ?card|immigration status|visa (?:status|type|sponsorship|holder)|(?:a|your|my|work|student|valid|current|hold|holds|need|require|\\p{L}{1,2}[- ]?\\d{1,3}\\p{L}?|tn) visas?|h[- ]?1b|work (?:permits?|authori[sz]ation|pass(?:es)?)|employment authori[sz]ation|residency status|resident status|asylum|asylee|refugee status',
       'citoyennet[ée]|citoyen(?:ne|s|nes)?(?:\\(ne\\))? (?:am[ée]ricain|canadien|fran[çc]ais|de)\\p{L}*|nationalit[ée]s?|r[ée]sidence permanente|r[ée]sident(?:e|\\(e\\))? permanent\\p{L}*|titre de s[ée]jour|permis de (?:s[ée]jour|travail)|statut d.immigration|carte de r[ée]sident',
       'ciudadan[íi]a|ciudadan[oa]s? (?:de|estadounidense|american[oa])|nacionalidad|residen(?:te|cia) permanente|permiso de (?:trabajo|residencia)|(?:estatus|estado|situaci[óo]n|condici[óo]n) migratori[oa]',
       'cidadania|cidad[ãa][oã]?s? (?:de|do|dos|da|american[oa]|brasileir[oa]|portugu[eê]s\\p{L}*)|nacionalidade|autoriza[çc][ãa]o de resid[êe]ncia|situa[çc][ãa]o migrat[óo]ria',
@@ -57,6 +57,19 @@ export const namesConvictions = (text: string): boolean =>
 /** Whether a text asks about or tells of a citizenship or immigration status. */
 export const namesStatus = (text: string): boolean =>
   readings(text).some((one) => STATUS.test(one));
+
+/** An answer shorter than this is a fact for a form ("Yes", "French", "In 2012"), not a text. */
+const TEXT_LENGTH = 40;
+/** The same in scripts that write a word in a character or two. */
+const DENSE_TEXT_LENGTH = 15;
+const DENSE = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u;
+
+/**
+ * Whether a saved answer is a text a draft can learn from. A short one says little without its
+ * question, and may be a personal fact no word list knows, in any language: it stays here.
+ */
+export const isWrittenText = (answer: string): boolean =>
+  answer.trim().length >= (DENSE.test(answer) ? DENSE_TEXT_LENGTH : TEXT_LENGTH);
 
 /** Whether a question or answer never goes into a request for a draft. */
 export const isPrivateTopic = (text: string): boolean =>

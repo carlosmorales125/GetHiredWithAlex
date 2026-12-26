@@ -11,7 +11,7 @@ import {
 } from '../fill/yourself';
 import { isNeverKept } from '../harness/guards/private-details';
 import { knownValues } from './known';
-import { isPrivateTopic } from './private-topics';
+import { isPrivateTopic, isWrittenText } from './private-topics';
 
 type Of<K extends PersonalKind> = PersonalItem & { data: PersonalData<K> };
 const is = <K extends PersonalKind>(item: PersonalItem, kind: K): item is Of<K> =>
@@ -74,7 +74,9 @@ function detailOf(item: PersonalItem): string | null {
       namesReservation(question, answer)
     )
       return null;
-    return answer.trim() ? `Earlier answer to "${question.trim()}": ${answer.trim()}` : null;
+    return isWrittenText(answer)
+      ? `Earlier answer to "${question.trim()}": ${answer.trim()}`
+      : null;
   }
   return null;
 }

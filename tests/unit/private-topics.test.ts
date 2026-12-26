@@ -12,6 +12,11 @@ const PRIVATE = [
   'Please explain any criminal convictions',
   'Do you have any unspent convictions?',
   'List your convictions',
+  'Have you ever been incarcerated?',
+  'Have you had a DUI?',
+  'Have you spent time in prison?',
+  'Haben Sie eine Gefängnisstrafe verbüßt?',
+  '¿Ha estado en la cárcel?',
   'Have you ever been found guilty of a crime?',
   'Have you been charged with an offence?',
   'Are you on probation?',
@@ -45,7 +50,11 @@ const PRIVATE = [
 describe('what no model writes or reads', () => {
   it.each(PRIVATE)('%s', (question) => {
     expect(draftRefusal(question)).toBe('forbidden');
-    expect(draftDetails([saved(question, 'The answer')])).toEqual([]);
+    expect(
+      draftDetails([
+        saved(question, 'A long enough answer to a question, in the words of its writer'),
+      ]),
+    ).toEqual([]);
     const field = { label: question, type: 'textarea' } as const;
     const profile = {
       items: [],
@@ -68,11 +77,22 @@ describe('what no model writes or reads', () => {
       'I am a US citizen',
       'I hold an H-1B visa',
       'I hold an H\u20111B visa',
+      'I am a French citizen and moved to Ohio with my family',
+      'I have been working on an O-1A visa since the spring of 2021',
+      'I am undocumented and would like to talk about this first',
+      'I served time in my twenties and have rebuilt my life since',
       'Green\u00a0card holder',
       'I was convicted of a misdemeanor in 2012',
       'Soy ciudadana estadounidense',
     ])
       expect(draftDetails([saved('Anything else we should know?', answer)]), answer).toEqual([]);
+  });
+
+  it('leaves out short answers, which are facts for a form', () => {
+    for (const answer of ['Yes', 'No', 'French', 'Section 8', 'Sí, en 2012', 'はい', '是'])
+      expect(draftDetails([saved('A question no word list knows', answer)]), answer).toEqual([]);
+    const story = 'I led the move of our clinic to a new record system in 2021';
+    expect(draftDetails([saved('What are you proud of?', story)])).toHaveLength(1);
   });
 
   it('still drafts from and about ordinary work', () => {
@@ -86,7 +106,10 @@ describe('what no model writes or reads', () => {
       'Tell us about a residency you completed',
     ]) {
       expect(draftRefusal(text), text).toBeNull();
-      expect(draftDetails([saved('Why this job?', text)]), text).toHaveLength(1);
+      expect(
+        draftDetails([saved('Why this job?', `${text} This is my answer to it.`)]),
+        text,
+      ).toHaveLength(1);
     }
   });
 

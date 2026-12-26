@@ -97,7 +97,10 @@ describe('what a draft says about the company', () => {
 
 describe('answers kept for next time', () => {
   it('never sends answers to known fields to a model, such as gender or an email typed in a form', () => {
-    const own = item('custom', { question: 'Badge color', answer: 'Blue' });
+    const own = item('custom', {
+      question: 'Badge color',
+      answer: 'Blue, the color my old team chose for new nurses',
+    });
     const gender = item('custom', { question: 'Gender', answer: 'Female' });
     const email = item('custom', { question: 'Email *', answer: 'maya@example.net' });
     const spanish = item('custom', { question: 'Género', answer: 'Mujer' });

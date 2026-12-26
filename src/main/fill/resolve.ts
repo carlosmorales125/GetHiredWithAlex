@@ -263,7 +263,8 @@ function authorizationFor(
     return countries.every((code) => EU_COUNTRIES.has(code)) ? one : undefined;
   }
   // Leave to work in one country says nothing about another, whether the question names it or not.
-  if (asked.some((code) => code !== saved && !(onUsForm && US_PLACES.has(code)))) return undefined;
+  const inUs = onUsForm && US_PLACES.has(saved);
+  if (asked.some((code) => code !== saved && !(inUs && US_PLACES.has(code)))) return undefined;
   if (asked.length > 0 || named.length > 0) return one;
   return jobCountry && jobCountry !== saved ? undefined : one;
 }

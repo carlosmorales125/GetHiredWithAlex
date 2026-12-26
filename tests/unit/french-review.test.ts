@@ -69,6 +69,13 @@ describe('leave to work saved for another country', () => {
       'Do you need a visa for Canada?',
     ])
       expect(read(one, us), one).toBe('ask');
+    for (const saved of ['Canada', 'CA', 'Spain', 'France', 'England', 'Suisse', 'Congo', 'EU'])
+      for (const one of [
+        'Are you authorized to work in the US?',
+        'Are you legally authorized to work in Georgia?',
+        'Will you now or in the future require sponsorship?',
+      ])
+        expect(read(one, us, [permit(saved)]), `${saved}: ${one}`).toBe('ask');
     expect(read('Are you authorized to work in Canada?', { language: 'en' }, [permit('EU')])).toBe(
       'ask',
     );

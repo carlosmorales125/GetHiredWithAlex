@@ -7,6 +7,10 @@ import type { FieldKey } from './field-labels';
 const words = (list: string) =>
   new RegExp(`(?<![\\p{L}\\p{M}\\p{N}])(?:${list})(?![\\p{L}\\p{M}\\p{N}])`, 'u');
 
+/** The same words, unless one of the others is there too. */
+const wordsWithout = (others: string, list: string) =>
+  new RegExp(`^(?!.*(?<!\\p{L})(?:${others}))(?:.*)${words(list).source}`, 'u');
+
 /**
  * A family or given name that may differ from the one Your details keep: the birth name ("Nom de
  * naissance", "Nom de jeune fille", "Nom patronymique"), the one used besides it ("Nom d'usage", "Nom
@@ -56,7 +60,8 @@ const ANOTHER: Partial<Record<FieldKey, RegExp>> = {
     '(?:poste|emploi|contrat|travail) (?:actuel|pr[ée]c[ée]dent|occup[ée])|dernier (?:poste|emploi)|formation|[ée]tudes|scolarit[ée]',
   ),
   // "Parrainage" is also a colleague's recommendation.
-  sponsorship: words(
+  sponsorship: wordsWithout(
+    'visa|permis|travailler|titre|immigration',
     'nom|salari[ée]e?|collaborat\\p{L}*|coll[èe]gue|code|ami|amie|coopt\\p{L}*|programme|employ[ée]e?',
   ),
   country: words('indicatif|code (?:du )?pays|pr[ée]fixe|hors du pays'),

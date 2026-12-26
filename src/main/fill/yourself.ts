@@ -258,12 +258,15 @@ function foldedLabel(label: string): string[] {
 /** Which exact labels count: all of them, or those an entry's id and language pass. */
 type ExactRule = boolean | ((id: string, language: string) => boolean);
 
+const LONGEST_LABEL = 5_000;
+
 /**
  * A label without its notes in brackets ("Số con (nếu có)" → "Số con"), so a whole label still
  * counts with a note after it. Only ever adds a reading: matching gets stricter, never looser.
  */
 function withoutNotes(label: string): string {
   // Bounded: a label of nothing but opening brackets took a minute.
+  if (label.length > LONGEST_LABEL) return label;
   return label.replace(/[([（【][^)\]）】]{0,300}[)\]）】]/gu, ' ');
 }
 

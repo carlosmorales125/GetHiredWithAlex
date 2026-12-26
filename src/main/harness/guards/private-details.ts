@@ -2345,19 +2345,34 @@ const WHOLE_DATE =
   /(?<![\p{L}\p{N}])(?:\d{1,2}([ ./-])\d{1,2}\1(?:\d{4}|\d{2})|\d{4}([./-])\d{1,2}\2\d{1,2}|\d{1,2}(?:\.|º|o|st|nd|rd|th)? (?:de |of )?\p{L}{3,12}\.?,? (?:de |del )?\d{4}|\p{L}{3,12} \d{1,2},? \d{4})(?![\p{L}\p{N}]|\s?[-–—]\s?(?:\d{1,4}[ ./-]\d{1,2}[ ./-]\d|\d{4}(?!\d)|(?:\d{1,2}\.? )?\p{L}{3,12}\.? \d{4}(?!\d)|(?:present|current|now|today|actual|presente|hoy|atual|hoje|heute|aujourd)))/giu;
 /** "Née à Abidjan le", "Born in Lagos on", "Nacida en Madrid el": born in a place, before the date. */
 const BORN_IN =
-  /(?<![\p{L}\p{N}])(?:born in|née? (?:à|a|au|aux|en)|né\(e\) (?:à|a|au|aux|en)|nac(?:í|ió|id[oa]) en|nasc(?:i|eu|id[oa]) (?:em|no|na)|geboren in) \p{L}[\p{L}\p{M} .,'’()-]{1,40}?,?(?: (?:le|on|the|el|em|a|am))?$/iu;
-/** The month and year of a birth, or its year, beginning a line: "Née en mars 1990". */
+  /(?<![\p{L}\p{N}])(?:born in|née? (?:à|a|au|aux|en)|né\(e\) (?:à|a|au|aux|en)|nac(?:í|ió|id[oa]) en|nasc(?:i|eu|id[oa]) (?:em|no|na)|geboren in) ([\p{L}\p{M} .,'’()-]{2,60}?),?(?: (?:le|on|the|el|em|a|am|en|in))?$/iu;
+/** Only names of places, never a clause: "Company born in Austin, acquired on March 12, 2019". */
+const PLACE_NAMES =
+  /^\p{Lu}[\p{L}\p{M}.'’-]*(?:,? \(?(?:\p{Lu}[\p{L}\p{M}.'’-]*|de|du|des|la|le|les|sur|of|the|el|do|da)\)?){0,6}$/u;
+const isBornIn = (label: string) => {
+  const place = BORN_IN.exec(label)?.[1];
+  return place !== undefined && PLACE_NAMES.test(place);
+};
+/** The month and year of a birth, or its year, beginning a line or after a name: "Née en mars 1990". */
 const BORN_MONTH =
   /^\s*(?:(?:je suis|i was) )?(?:born in|née? en|né\(e\) en|nacid[oa] en|nascid[oa] em|geboren im) (?:\p{L}{3,10}\.? (?:de )?)?(?:19|20)\d{2}(?!\d)/iu;
+const NAME_BEFORE = /^\s*\p{Lu}[\p{L}\p{M}'’-]*(?: \p{Lu}[\p{L}\p{M}'’-]*){1,3}, /u;
+/** "Née à Dakar en 1990". */
+const BORN_YEAR = /^(.{4,80}?) (?:en|in|em) (?:19|20)\d{2}(?!\d)/u;
+const holdsBirthYear = (value: string) => {
+  if ([value, value.replace(NAME_BEFORE, '')].some((text) => BORN_MONTH.test(text))) return true;
+  const before = BORN_YEAR.exec(value.trimStart())?.[1];
+  return before !== undefined && isBornIn(before);
+};
 /** Whether a whole date stands right after a label of a birth date, with a colon or not. */
 const holdsBirthDate = (value: string) =>
-  BORN_MONTH.test(value) ||
+  holdsBirthYear(value) ||
   [...value.matchAll(WHOLE_DATE)].some(({ index }) => {
     const label = value.slice(Math.max(0, index - 60), index).replace(/[\s:=–—-]+$/u, '');
+    if (isBornIn(label.replace(/,$/u, ''))) return true;
     if (!/[\p{L}\p{M}.)]$/u.test(label)) return false;
     return (
       BIRTH_LABEL.test(label) ||
-      BORN_IN.test(label) ||
       BIRTH_RECORD.test(label) ||
       namesBirthDate(label.split(/[,;|.]\s/u).at(-1)!)
     );
@@ -2366,26 +2381,45 @@ const holdsBirthDate = (value: string) =>
 /** A cell or line that is only a birth date's label, whose date is in another one. */
 const BIRTH_HEAD_WORDS = 5;
 const isBirthHead = (cell: string) => {
-  const head = cell.trim().replace(/\s*[:：]$/u, '');
+  const head = cell.replace(/\s*[:：]$/u, '');
   if (!head || /\d/.test(head) || head.split(/\s+/u).length > BIRTH_HEAD_WORDS) return false;
-  return BIRTH_LABEL.test(head) || namesBirthDate(head);
+  // The whole cell: "Kathleen Born" is a name.
+  return /^naissance$/iu.test(head) || BIRTH_LABEL.exec(head)?.index === 0 || namesBirthDate(head);
 };
 /** How many cells after its label a birth date is looked for: a table's row of names before its values. */
 const BIRTH_CELLS = 16;
-const LONGEST_DATE = 40;
+const LONGEST_DATE = 60;
+/** What may follow the date in its cell: a place or the age ("12/03/1990 (34 ans)"). */
+const AFTER_BIRTH =
+  /^(?:,? (?:à|a|au|in|en|em) \p{Lu}[\p{L}\p{M} .,'’()-]*| ?\(?\d{1,2} \p{L}+\)?)?$/u;
+const MONTH_AND_YEAR = /^\p{L}{3,10}\.? (?:de )?(?:19|20)\d{2}$/u;
 /**
  * Reads cells in order: whether each is the date of a birth label standing in a cell before it. The
  * labels are looked for only once a date comes, since that takes long.
  */
 function birthDateReader(): (cell: string) => boolean {
   let before: string[] = [];
+  const known = new Map<string, boolean>();
+  const isHead = (cell: string) => {
+    let head = known.get(cell);
+    if (head === undefined) {
+      head = isBirthHead(cell);
+      known.set(cell, head);
+    }
+    return head;
+  };
   return (cell) => {
     const text = cell.trim();
     if (!text) return false;
-    const [date] = text.length <= LONGEST_DATE ? [...text.matchAll(WHOLE_DATE)] : [];
-    if (date?.[0] === text && before.some(isBirthHead)) {
-      before = [];
-      return true;
+    if (text.length <= LONGEST_DATE) {
+      const [date] = [...text.matchAll(WHOLE_DATE)];
+      const whole = date?.index === 0 && AFTER_BIRTH.test(text.slice(date[0].length));
+      // A month alone is as often a job's, so only right after the label.
+      const right = !whole && MONTH_AND_YEAR.test(text) && isHead(before.at(-1) ?? '');
+      if (right || (whole && before.some(isHead))) {
+        before = [];
+        return true;
+      }
     }
     before.push(text);
     if (before.length > BIRTH_CELLS) before.shift();

@@ -210,6 +210,13 @@ const namesOf = (country: string) => {
   return COUNTRY_NAMES[name] ?? [name];
 };
 
+const EU_NAME =
+  /^(?:the )?(?:e\.?u\.?|u\.?e\.?|eea|eee|ewr|european union|union europ[ée]enne|uni[óo]n europea|uni[ãa]o europeia|europ[äa]ische union)$/iu;
+const EU_COUNTRIES: ReadonlySet<string> = new Set(
+  'AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE'.split(' '),
+);
+const US_PLACES: ReadonlySet<string> = new Set(['US', 'GE', 'PR', 'GU', 'VI', 'AS', 'MP']);
+
 /**
  * The work permission for the country a question names, or the only one there is. For a job in
  * Canada or Haiti only one saved for the country the question names (`namedPlaces`), or for the
@@ -239,10 +246,25 @@ function authorizationFor(
   );
   if (named.length === 1) return named[0];
   const only = all.length === 1 && named.length === 0 ? all[0] : undefined;
-  const saved = only && countryCodeOf(only.data.country);
-  if (!saved) return only;
+  const typed = only?.data.country.trim();
+  if (!only || !typed) return only;
+  const [read = null, ...more] = namedPlaces(typed).countries;
+  const saved = countryCodeOf(typed) ?? (more.length === 0 ? read : null);
+  if (!saved) {
+    // "EU" is leave to work in each of its countries. Any other text Alex can't read counts on US
+    // forms, as before.
+    if (EU_NAME.test(typed)) return jobCountry && !EU_COUNTRIES.has(jobCountry) ? undefined : only;
+    return jobCountry === null || jobCountry === 'US' ? only : undefined;
+  }
   // Leave to work in one country says nothing about another, whether the question names it or not.
-  const { countries } = namedPlaces(written);
+  const { countries, plain } = namedPlaces(written);
+  if (jobCountry === 'US' && saved === 'US') {
+    // "New Jersey", "Bank of India" and "TN visas for Canada or Mexico" name no other country to
+    // work in, and Georgia is the state.
+    const [one] = countries;
+    const abroad = countries.size === 1 && !plain.includes('§') && !US_PLACES.has(one!);
+    return abroad ? undefined : only;
+  }
   if (countries.size > 0) return countries.size === 1 && countries.has(saved) ? only : undefined;
   return jobCountry && jobCountry !== saved ? undefined : only;
 }
@@ -694,7 +716,7 @@ const IN_THOUSANDS =
   /(?<![\p{L}\p{N}])k ?(?:€|£|\$|eur(?:os?)?|usd|cad|chf)(?![\p{L}\p{N}])|[€£$] ?k(?![\p{L}\p{N}])|(?<!\p{L})(?:in thousands|en milliers)(?!\p{L})/iu;
 /** Pay by the hour, unless the field takes a longer period too ("Hourly or annual"). */
 const PER_HOUR =
-  /(?<!\p{L})(?:hourly|(?:per|an) hour|horaire|(?:de l['’]|par )heure)(?!\p{L})|\/ ?h(?:ou)?r?(?!\p{L})/iu;
+  /(?<!\p{L})(?:hourly|(?:per|an) hour|horaire|(?:de l['’]|par )heure)(?!\p{L})|\/(?: ?(?:hour|heure)|hr?)(?!\p{L})/iu;
 const PER_LONGER =
   /(?<!\p{L})(?:annual\p{L}*|yearly|year|monthly|month|weekly|salaried|annuel\p{L}*|mensuel\p{L}*|an|mois)(?!\p{L})/iu;
 

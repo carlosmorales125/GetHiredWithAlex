@@ -53,6 +53,18 @@ describe('leave to work saved for another country', () => {
       'Will you now or in the future require sponsorship?',
     ])
       expect(read(one, us), one).not.toBe('ask');
+    for (const one of [
+      'Are you legally authorized to work in New Jersey?',
+      'Are you legally authorized to work in New Mexico?',
+      'Are you legally authorized to work in Georgia?',
+      'Do you require sponsorship (including TN visas for Canada or Mexico)?',
+      'Do you need sponsorship to work for Bank of India?',
+    ])
+      expect(read(one, us), one).not.toBe('ask');
+    expect(read('Are you authorized to work in Canada?', us)).toBe('ask');
+    for (const saved of ["États-Unis d'Amérique", 'Etats Unis', 'EU'])
+      expect(read(label, { jobCountry: 'CI' }, [permit(saved)]), saved).toBe('ask');
+    expect(read(label, {}, [permit('EU')])).not.toBe('ask');
     expect(read('Are you at least 18 years of age?', { language: 'en' })).not.toBe('ask');
   });
 });
@@ -70,6 +82,14 @@ describe('birth dates as people write them', () => {
     'Date of birth | 12/03/1990',
     'Nacida en Madrid el 12/03/1990',
     'Born in Lagos on 5 May 1992',
+    'Née à Dakar en 1990',
+    'Née à Dakar, Sénégal, 12 mars 1990',
+    'NÉE À DAKAR LE 12/03/1990',
+    'Camille Moreau, née en mars 1990',
+    'Date et lieu de naissance\n12 mars 1990 à Dakar',
+    'Date de naissance | Mars 1990',
+    'Date de naissance | 12/03/1990 (34 ans)',
+    'Naissance | 12/03/1990',
   ];
   it('are never kept', () => {
     for (const text of written) {
@@ -83,6 +103,10 @@ describe('birth dates as people write them', () => {
       'Entreprise née en 2015',
       'Date | 12/03/2019',
       'Certificat obtenu le 12/03/2019',
+      'Company born in Austin, acquired on March 12, 2019',
+      'Projet né en interne, mis en production le 12/03/2019',
+      'Geboren in Berlin, gegründet am 12.03.2019',
+      'Kathleen Born\n12/03/2019',
     ])
       expect(removeForbidden(`Awa Koné\n${line}\nVentes`), line).toContain(line);
   });
@@ -128,6 +152,12 @@ describe('private topics', () => {
       'Je suis en situation de handicap (RQTH)',
       'I have a disability and need an adjustment',
       'Soy refugiada',
+      "J'étais détenu à Fleury-Mérogis",
+      "J'ai purgé une peine de deux ans",
+      "J'ai obtenu l'asile en 2015",
+      'I have a hearing disability',
+      'Votre B3 est-il vierge ?',
+      'Have you been pardoned?',
     ])
       expect(isPrivateTopic(text), text).toBe(true);
   });
@@ -136,6 +166,11 @@ describe('private topics', () => {
       'I led a team that built accessible websites',
       'Pourquoi voulez-vous travailler chez nous ?',
       'I taught French to refugees for two years',
+      'I taught English to refugee families',
+      'Describe your experience with stateless architectures',
+      'Describe how you check PR status before merging',
+      "J'ai accompagné un élève avec un handicap",
+      'Décrivez le bulletin 2 que vous avez rédigé',
     ])
       expect(isPrivateTopic(text), text).toBe(false);
   });
@@ -152,12 +187,15 @@ describe('buttons', () => {
       'Étape suivante : envoi',
       'Continuer et remettre ma candidature',
       'Suivant : transmission du dossier',
+      'Oui, faites parvenir ma candidature',
+      'Oui, remettez ma candidature',
     ])
       expect(kind(name), name).not.toBe('go_on');
   });
   it('that only save and go on are clicked', () => {
     for (const name of [
       'Save and Review',
+      'Next: Transmission',
       'Continue and review',
       'Save education',
       'Next: Work Experience and Education',
@@ -176,6 +214,7 @@ describe('fields that ask for something else', () => {
     for (const label of [
       'Prétentions salariales (en K€)',
       'Salaire horaire souhaité',
+      'Rémunération souhaitée /heure',
       'Date de début du poste actuel',
       'Parrainage : nom du salarié',
       'Ville souhaitée',
@@ -190,6 +229,10 @@ describe('fields that ask for something else', () => {
     expect(read('Desired salary (hourly)', { language: 'en', jobCountry: 'CA' })).toBe('ask');
   });
   it('and the ordinary ones still fill', () => {
+    expect(read('Salary / HR', { language: 'en', jobCountry: 'US' })).toBe('48000');
+    expect(
+      read("Avez-vous besoin d'un parrainage pour un visa de salarié ?", {}, [permit('FR')]),
+    ).not.toBe('ask');
     expect(read('Ville')).toBe('Paris');
     expect(read('Téléphone')).toBe('+33 6 12 34 56 78');
     expect(read('Autres prénoms')).toBe('Louise');

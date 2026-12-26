@@ -292,6 +292,111 @@ describe('the submit blocker', () => {
   });
 });
 
+describe('a save or continue button that does more than that', () => {
+  const button = (name: string, filledOnPage = true) =>
+    clickKind({ role: 'button', name, href: null, filledOnPage });
+
+  it('reads the Arabic "and", which is written together with the next word', () => {
+    for (const name of [
+      'حفظ وإرسال',
+      'حفظ وارسال',
+      'حفظ وتقديم',
+      'حفظ والإرسال',
+      'متابعة وإرسال',
+      'التالي وتقديم الطلب',
+      'حفظ وإرسال الطلب',
+      'احفظ وابعت',
+      'كمل وابعت الطلب',
+    ])
+      for (const filled of [true, false]) expect(button(name, filled), name).toBe('submit');
+    // Words that only start with the letter.
+    expect(button('حفظ ومتابعة')).toBe('go_on');
+    expect(button('رفع وثيقة')).toBe('go_on');
+  });
+
+  it('stops at a save button with a word Alex cannot read, in every language', () => {
+    for (const name of [
+      'Save my application',
+      'Save application',
+      'Save and transmit',
+      'Save & deliver',
+      'Enregistrer ma candidature',
+      'Enregistrer et transférer',
+      'Guardar mi candidatura',
+      'Guardar y remitir',
+      'Salvar candidatura',
+      'Gravar e remeter',
+      'Bewerbung speichern',
+      'Speichern und übermitteln',
+      'Сохранить отклик',
+      'Сохранить и передать',
+      'Simpan lamaran',
+      'Lưu hồ sơ',
+      'حفظ الطلب',
+      'درخواست محفوظ کریں',
+      'आवेदन सहेजें',
+      'अर्ज जतन करा',
+      'আবেদন সংরক্ষণ করুন',
+      'దరఖాస్తు సేవ్ చేయండి',
+      '保存申请',
+      '応募内容を保存',
+      'Sollicitatie opslaan',
+      'Opslaan en doorsturen',
+    ])
+      for (const filled of [true, false]) expect(button(name, filled), name).not.toBe('go_on');
+  });
+
+  it('stops at a continue button joined to a word Alex cannot read', () => {
+    for (const name of [
+      'Continue and transmit',
+      'Next & deliver',
+      'Continuer et transférer',
+      'Continuar y remitir',
+      'Weiter und übermitteln',
+      'Продолжить и передать',
+    ])
+      expect(button(name), name).not.toBe('go_on');
+  });
+
+  it('still saves and goes on where every word is understood', () => {
+    for (const name of [
+      'Save',
+      'Save changes',
+      'Save draft',
+      'Save as draft',
+      'Save & continue',
+      'Save and next',
+      'Save progress',
+      'Continue to step 2',
+      'Next: Work experience',
+      'Enregistrer et continuer',
+      'Enregistrer les modifications',
+      'Enregistrer le brouillon',
+      'Guardar cambios',
+      'Guardar borrador',
+      'Guardar y continuar',
+      'Salvar alterações',
+      'Guardar rascunho',
+      'Änderungen speichern',
+      'Als Entwurf speichern',
+      'Сохранить изменения',
+      'Сохранить черновик',
+      'Simpan perubahan',
+      'Lưu thay đổi',
+      'حفظ التغييرات',
+      'حفظ كمسودة',
+      'تبدیلیاں محفوظ کریں',
+      'बदलाव सहेजें',
+      '保存更改',
+      '変更を保存',
+      '下書きを保存',
+      'Wijzigingen opslaan',
+      'Opslaan als concept',
+    ])
+      expect(button(name), name).toBe('go_on');
+  });
+});
+
 describe('the submit blocker on a Dutch form (Review Focus 5)', () => {
   /** The mock site's three steps, as a Dutch employer words them. */
   const steps = [

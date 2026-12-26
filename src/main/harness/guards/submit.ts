@@ -775,15 +775,22 @@ const compare = (text: string) => normalizeLabel(text);
 
 const UNSPACED = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u;
 const WORD = /[\p{L}\p{M}\p{N}]/u;
+const ARABIC = /^\p{Script=Arabic}/u;
+/** The Arabic "and" or "then", alone or with "the", which is written together with the next word. */
+const ARABIC_AND = /(?<![\p{L}\p{M}\p{N}])[وف](?:ال)?$/u;
 
-/** Where a phrase stands in a text, as whole words (anywhere, in scripts without spaces). */
+/**
+ * Where a phrase stands in a text, as whole words (anywhere, in scripts without spaces). An Arabic
+ * word counts with its "and" too: "حفظ وارسال" is "save and send".
+ */
 function spans(text: string, phrase: string): [number, number][] {
   const found: [number, number][] = [];
   if (!phrase) return found;
   for (let at = text.indexOf(phrase); at !== -1; at = text.indexOf(phrase, at + 1)) {
     const end = at + phrase.length;
-    const whole =
-      UNSPACED.test(phrase) || (!WORD.test(text[at - 1] ?? '') && !WORD.test(text[end] ?? ''));
+    const starts =
+      !WORD.test(text[at - 1] ?? '') || (ARABIC.test(phrase) && ARABIC_AND.test(text.slice(0, at)));
+    const whole = UNSPACED.test(phrase) || (starts && !WORD.test(text[end] ?? ''));
     if (whole) found.push([at, end]);
   }
   return found;
@@ -819,6 +826,72 @@ export const splitWords = (text: string) =>
 export function namesSending(text: string): boolean {
   const folded = compare(splitWords(text));
   return [...lists.send, ...lists.apply].some((phrase) => spans(folded, phrase).length > 0);
+}
+
+/** Words for saving, which "go on" by themselves, in every form language. */
+const SAVE_WORDS = [
+  ...['save', 'guardar', 'salvar', 'gravar', 'sauvegarder', 'enregistrer', 'speichern', 'opslaan'],
+  ...['сохранить', 'simpan', 'lưu', 'حفظ', 'احفظ', 'محفوظ کریں', 'सहेजें', 'जतन करा'],
+  ...['সংরক্ষণ করুন', 'సేవ్ చేయండి', 'సేవ్', '保存', '一時保存'],
+].map(compare);
+/** Words for going on to the next step, in every form language. */
+const CONTINUE_WORDS = [
+  ...['next', 'continue', 'siguiente', 'continuar', 'suivant', 'continuer', 'weiter', 'próximo'],
+  ...['seguinte', 'avançar', 'далее', 'дальше', 'продолжить', 'volgende', 'verder', 'doorgaan'],
+  ...['selanjutnya', 'berikutnya', 'lanjut', 'lanjutkan', 'tiếp theo', 'tiếp tục', 'التالي'],
+  ...['متابعة', 'استمرار', 'كمل', 'اگلا', 'جاری رکھیں', 'अगला', 'जारी रखें', 'पुढील', 'सुरू ठेवा'],
+  ...['পরবর্তী', 'চালিয়ে যান', 'తదుపరి', 'కొనసాగించండి', '下一步', '继续', '次へ', '続ける'],
+].map(compare);
+/** Words that join a second action to the first. The Arabic one is part of its word. */
+const AND_WORDS = [
+  ...['and', 'then', 'y', 'e', 'et', 'puis', 'und', 'en', 'и', 'dan', 'và', 'اور', 'और', 'आणि'],
+  ...['এবং', 'మరియు', '并', 'して'],
+].map(compare);
+/** What a save button may name besides saving: the changes or a draft, and small words. */
+const SAVED_THINGS = [
+  ...['changes', 'draft', 'progress', 'as', 'a', 'the', 'my', 'your', 'for later'],
+  ...['cambios', 'borrador', 'los', 'el', 'como', 'mis'],
+  ...['alterações', 'rascunho', 'as', 'o'],
+  ...['modifications', 'brouillon', 'les', 'le', 'mes', 'comme', 'en tant que'],
+  ...['änderungen', 'entwurf', 'als', 'wijzigingen', 'concept'],
+  ...[
+    'изменения',
+    'черновик',
+    'как',
+    'perubahan',
+    'draf',
+    'sebagai',
+    'thay đổi',
+    'bản nháp',
+    'nháp',
+  ],
+  ...['التغييرات', 'مسودة', 'كمسودة', 'المسودة', 'التعديلات', 'تبدیلیاں', 'مسودہ'],
+  ...['बदलाव', 'ड्राफ़्ट', 'ड्राफ्ट', 'बदल', 'मसुदा', 'পরিবর্তন', 'খসড়া', 'మార్పులను', 'మార్పులు'],
+  ...['更改', '草稿', '为', '変更', '下書き', 'を', 'として'],
+].map(compare);
+
+/** Whether letters are left in a text once these phrases are taken out, longest first. */
+function leavesWords(text: string, phrases: readonly string[]): boolean {
+  let rest = text;
+  for (const phrase of [...phrases].sort((a, b) => b.length - a.length))
+    for (const [start, end] of spans(rest, phrase).reverse())
+      rest = `${rest.slice(0, start)} ${rest.slice(end)}`;
+  return /\p{L}/u.test(rest);
+}
+
+/**
+ * Whether a name that goes on by one of its words also says something Alex can't read: a save button
+ * with any other word ("Save my application" may be the one that sends it), or a second action after
+ * "and" ("Continue and transmit"). Rule 4: what Alex doesn't understand is left to the user.
+ */
+function saysMore(name: string): boolean {
+  const text = compare(name);
+  const has = (words: readonly string[]) => words.some((word) => spans(text, word).length > 0);
+  // "&" and "+" are no letters, so the compared text has lost them.
+  const joined = has(CONTINUE_WORDS) && (has(AND_WORDS) || /[&+]/.test(name));
+  return (
+    (has(SAVE_WORDS) || joined) && leavesWords(text, [...lists.goOn, ...AND_WORDS, ...SAVED_THINGS])
+  );
 }
 
 export type ClickKind = 'submit' | 'go_on' | 'unknown';
@@ -869,7 +942,7 @@ export function clickKind(element: {
     if (navigates && !element.filledOnPage) return 'go_on';
     return element.filledOnPage ? 'submit' : 'unknown';
   }
-  if (cover.length > 0) return 'go_on';
+  if (cover.length > 0) return saysMore(element.name) ? 'unknown' : 'go_on';
   // A link whose words Alex can't read may be the send button dressed as one: it leads on only
   // to another page, and only before anything is filled.
   const leaves = navigates && !(element.href ?? '').includes('#');

@@ -1,4 +1,5 @@
 import type { CountryCode } from '@shared/countries';
+import { CONGOS, namesPostNom } from './congo';
 import { normalizeLabel, type FieldKey } from './field-labels';
 import { namedPlaces } from './named-countries';
 
@@ -111,8 +112,9 @@ const french = (words: string) =>
   new RegExp(`(?<![\\p{L}\\p{M}\\p{N}])(?:${words})(?![\\p{L}\\p{M}\\p{N}])`, 'u');
 
 /**
- * The same on French forms in Ivory Coast and Senegal, for other French-speaking African countries to
- * share. Your details keep the quartier, the city and, in Senegal, the région:
+ * The same on French forms in Ivory Coast, Senegal and the two Congos, for other French-speaking African
+ * countries to share (`divisions`: what is asked there besides, since in the Republic of the Congo the
+ * département is kept). Your details keep the quartier, the city and, in Senegal, the région:
  * - The commune, which in Abidjan and Dakar is a part of the city ("Cocody"), and what else is asked
  *   with it ("Commune / Quartier", "Code postal/Commune"); "Ville / Commune" is the city.
  * - The other divisions: district, département (also a company's), arrondissement, sous-préfecture and
@@ -122,9 +124,9 @@ const french = (words: string) =>
  * - "Adresse à Dakar" (a second address), and where the person comes from ("Région d'origine").
  * - Past and present pay in the plural, which no word list reads.
  */
-const FRENCH_AFRICA_ASKED = [
+const frenchAfricaAsked = (divisions: string) => [
   /^(?!.*(?<![\p{L}\p{N}])ville(?![\p{L}\p{N}])).*(?<![\p{L}\p{N}])communes?(?![\p{L}\p{N}])/u,
-  french('districts?|d[ée]partements?|arrondissements?|sous-pr[ée]fectures?|villages?'),
+  french(`${divisions}|districts?|arrondissements?|sous-pr[ée]fectures?|villages?`),
   french("lieu (?:de r[ée]sidence|d'habitation|de domicile)"),
   french('bo[îi]te postale|b ?p|adresse postale'),
   french('adresse [àa]'),
@@ -132,6 +134,49 @@ const FRENCH_AFRICA_ASKED = [
   // "Salaires actuels", "Vos derniers salaires".
   french('salaires'),
 ];
+const FRENCH_AFRICA_ASKED = frenchAfricaAsked('d[ée]partements?');
+
+/**
+ * "Province" in the Democratic Republic of the Congo and "Département" in the Republic of the Congo are
+ * the region Your details keep, only as the home's and as the whole label: "Province d'affectation" and
+ * "Département des ventes" are the job's.
+ */
+const CONGO_REGION = french('provinces?|d[ée]partements?');
+const CONGO_HOME_REGION = new RegExp(
+  '^(?:(?:votre|your|current) )?(?:(?:r[ée]gion|state) ?(?:\\/|ou|or) ?)?(?:province|d[ée]partement)' +
+    '(?: ?(?:\\/|ou|or) ?(?:r[ée]gion|state|province|d[ée]partement))?' +
+    '(?: (?:de (?:votre )?(?:r[ée]sidence|domicile)|o[ùu] vous (?:habitez|r[ée]sidez)|actuel(?:le)?|of residence))?$',
+  'u',
+);
+
+/**
+ * What forms in the two Congos ask besides: the rural divisions of the Democratic Republic (territoire,
+ * secteur, chefferie, groupement; "Ville ou territoire" is the town), the plot, the town and the region in
+ * one field, and "Noms".
+ */
+const CONGO_ASKED = [
+  // "Noms" alone is the family name and the post-nom.
+  /^(?:vos |les )?noms$/u,
+  /^(?!.*(?<![\p{L}\p{N}])ville(?![\p{L}\p{N}])).*(?<![\p{L}\p{N}])territoires?(?![\p{L}\p{N}])/u,
+  french(
+    "secteurs?(?! d'activit[ée])|chefferies?|groupements?|collectivit[ée]s?|localit[ée] rurale",
+  ),
+  // The town of birth, and the house number alone when the street's word is in its label.
+  french('natale?s?'),
+  /^(?:n|n o|no|num[ée]ro) (?:de |d')?(?:la |l')?(?:rue|avenue)$/u,
+  french('communaut[ée]s? urbaines?|communaut[ée]s? rurales?|parcelles?'),
+  /(?<![\p{L}\p{N}])(?:ville|city|town).*(?<![\p{L}\p{N}])(?:province|d[ée]partement)(?![\p{L}\p{N}])/u,
+  /(?<![\p{L}\p{N}])(?:province|d[ée]partement).*(?<![\p{L}\p{N}])(?:ville|city|town)(?![\p{L}\p{N}])/u,
+];
+
+/** "Avenue", "Avenue ou rue": the street, as forms in the Democratic Republic ask it. */
+const AVENUE =
+  /^(?:rue ?(?:\/|ou|et) ?)?avenue(?: ?(?:\/|ou) ?rue)?(?: ?(?:et|\/|-)? ?(?:n|n o|no|num[ée]ro))?$/u;
+/** The same with the house number ("Avenue et n°", "Avenue, numéro"). */
+export const asksAvenueAndNumber = (label: string): boolean => {
+  const text = normalizeLabel(label);
+  return AVENUE.test(text) && / (?:n|n o|no|num[ée]ro)$/u.test(text);
+};
 
 /**
  * A name in French that isn't the one the person goes by now ("Nom de naissance", "Nom de jeune
@@ -229,6 +274,7 @@ const FRANCE_ASKED = [
  * - Nicaragua: the distrito (Managua's), the municipio and departamento in one field, and a landline.
  * - Panama: the distrito (or municipio) and the corregimiento, in Spanish and English, under the
  *   province; the home's landline.
+ * - The two Congos: `CONGO_ASKED`, and a province or département that isn't the home's.
  * - Canada: the région administrative; Haiti: the section communale. Both: names in French other than
  *   the person's own now, and a company's department.
  * - Nicaragua and Panama: the comarca (a rural community in Nicaragua; "Provincia o comarca" is Panama's region).
@@ -236,6 +282,9 @@ const FRANCE_ASKED = [
 const UNKEPT: Readonly<Record<CountryCode, readonly RegExp[]>> = {
   CI: FRENCH_AFRICA_ASKED,
   CA: [ADMINISTRATIVE_REGION, FRENCH_OTHER_NAME, FRENCH_DEPARTMENT],
+  CD: [...FRENCH_AFRICA_ASKED, ...CONGO_ASKED],
+  // The département is the region Your details keep there (`CONGO_HOME_REGION`).
+  CG: [...frenchAfricaAsked('sous-d[ée]partements?'), ...CONGO_ASKED],
   EC: [
     /^(?!.*(?<![\p{L}\p{N}])ciudad(?![\p{L}\p{N}])).*(?<![\p{L}\p{N}])(?:cant[oó]n|parroquia)(?![\p{L}\p{N}])/u,
     /^(?!.*principal).*(?<![\p{L}\p{N}])(?:calle|direcci[oó]n) (?:secundaria|transversal)(?![\p{L}\p{N}])/u,
@@ -263,14 +312,22 @@ const UNKEPT: Readonly<Record<CountryCode, readonly RegExp[]>> = {
   VE: VENEZUELA_ASKED,
 };
 
-/** Whether a label on a form for a job in this country asks for a part Your details don't keep. */
-export const asksUnkeptPart = (label: string, jobCountry: CountryCode | null): boolean =>
-  jobCountry !== null &&
-  Object.hasOwn(UNKEPT, jobCountry) &&
-  UNKEPT[jobCountry]!.some((pattern) => pattern.test(normalizeLabel(label)));
+/**
+ * Whether a label on a form for a job in this country asks for a part Your details don't keep. The
+ * post-nom is one on every form.
+ */
+export function asksUnkeptPart(label: string, jobCountry: CountryCode | null): boolean {
+  if (namesPostNom(label)) return true;
+  if (jobCountry === null || !Object.hasOwn(UNKEPT, jobCountry)) return false;
+  const text = normalizeLabel(label);
+  return (
+    UNKEPT[jobCountry]!.some((pattern) => pattern.test(text)) ||
+    (CONGOS.has(jobCountry) && CONGO_REGION.test(text) && !CONGO_HOME_REGION.test(text))
+  );
+}
 
 /** The French-speaking African countries whose forms are read by `frenchAfricaKey`. */
-export const FRENCH_SPEAKING_AFRICA: ReadonlySet<CountryCode> = new Set(['CI', 'SN']);
+export const FRENCH_SPEAKING_AFRICA: ReadonlySet<CountryCode> = new Set(['CD', 'CG', 'CI', 'SN']);
 
 const OTHER_PLACE = french(
   "(?:ville|quartier|r[ée]gion|pays) (?:souhait[ée]e?|d'affectation|du poste|de travail|de d[ée]livrance)",
@@ -309,8 +366,8 @@ const FRENCH_PAY_WANTED = /pr[ée]tention|souhait|attendu|d[ée]sir|demand|esp[�
 const FRENCH_PAY_HAD = /actuel|pr[ée]c[ée]dent|derni[èe]r|per[çc]u|ancien/u;
 
 /**
- * The field a French label asks for in Ivory Coast or Senegal, or null when it only holds the
- * field's word (`FRENCH_OTHER`). A bare "Salaire" is null too: on a form in Abidjan it is the net pay
+ * The field a French label asks for in Ivory Coast, Senegal or either Congo, or null when it only holds
+ * the field's word (`FRENCH_OTHER`). A bare "Salaire" is null too: on a form in Abidjan it is the net pay
  * of the current job, and Your details hold the pay the person wants.
  */
 function frenchAfricaKey(key: FieldKey | null, text: string): FieldKey | null {
@@ -365,6 +422,7 @@ export function countryKey(
   if (jobCountry === 'CR' && key === 'region' && /cant[óo]n/.test(normalizeLabel(label)))
     return null;
   if (asksUnkeptPart(label, jobCountry)) return null;
+  if (jobCountry === 'CD' && key === null && AVENUE.test(normalizeLabel(label))) return 'street';
   if (jobCountry !== null && FRENCH_SPEAKING_AFRICA.has(jobCountry))
     return frenchAfricaKey(key, normalizeLabel(label));
   if (

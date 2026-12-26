@@ -8,6 +8,8 @@ export interface NamedPlaces {
   countries: ReadonlySet<CountryCode>;
   /** It names a place that is no single country Alex can read ("the EU", "London", "outside Canada"). */
   elsewhere: boolean;
+  /** It says "Congo" and not which one, the Democratic Republic or the Republic (`elsewhere` too). */
+  eitherCongo: boolean;
   /** The question without its place ("are you entitled to work"), when nothing is `elsewhere`. */
   plain: string;
 }
@@ -23,8 +25,10 @@ const MORE_NAMES: Readonly<Record<string, CountryCode>> = {
   'royaume uni': 'GB',
   haiti: 'HT',
 };
+/** "Congo" with nothing that says which of the two, in the languages forms are read in. */
+const CONGO = /^(?:congo|kongo|конго|الكونغو|कांगो|刚果)$/u;
 /** Country codes that are read as names; other two-letter ones are words ("in", "is", "no"). */
-const SHORT_NAMES = new Set(['uk', 'usa', 'uae']);
+const SHORT_NAMES = new Set(['uk', 'usa', 'uae', 'rdc', 'drc']);
 const LONGEST_NAME = 6;
 
 const word = (list: string) => new RegExp(`(?<![\\p{L}\\p{N}])(?:${list})(?![\\p{L}\\p{N}])`, 'u');
@@ -80,11 +84,17 @@ export function namedPlaces(label: string): NamedPlaces {
     out.push(taken ? '§' : words[at]!);
     at += taken || 1;
   }
+  const eitherCongo = out.some((one) => CONGO.test(one));
   const plain = out
     .join(' ')
     .replace(IN_NAMED, '')
     .replace(IN_GENERAL, '')
     .replace(/\s+/g, ' ')
     .trim();
-  return { countries, elsewhere: ELSEWHERE.test(text) || WORK_IN.test(plain), plain };
+  return {
+    countries,
+    elsewhere: eitherCongo || ELSEWHERE.test(text) || WORK_IN.test(plain),
+    eitherCongo,
+    plain,
+  };
 }

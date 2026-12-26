@@ -1290,6 +1290,69 @@ const SENEGALESE_FIELDS = [
   text('pretentions', 'Prétentions salariales'),
 ];
 
+/**
+ * The Democratic Republic of the Congo: no real application form was found. The address is the ONEM's
+ * yearly form's (Province, Ville, Commune, Quartier, Avenue, n°), the names and the origin the voter
+ * card's.
+ */
+const CONGOLESE_FIELDS = [
+  text('nom', 'Nom', 'text', true),
+  text('postnom', 'Post-nom'),
+  text('prenom', 'Prénom', 'text', true),
+  select('sexe', 'Sexe', ['Féminin', 'Masculin']),
+  text('naissance', 'Lieu et date de naissance'),
+  select('civil', 'État civil', ['Célibataire', 'Marié(e)', 'Divorcé(e)', 'Veuf(ve)']),
+  text('origine', "Province d'origine"),
+  text('electeur', "N° carte d'électeur"),
+  text('cnss', 'N° CNSS'),
+  text('email', 'Adresse mail', 'email', true),
+  text('telephone', 'Téléphone portable', 'tel'),
+  fieldset('Adresse physique', [
+    select('province', 'Province', [
+      'Haut-Katanga',
+      'Kasaï',
+      'Kasaï-Central',
+      'Kinshasa',
+      'Tshopo',
+    ]),
+    text('ville', 'Ville'),
+    text('commune', 'Commune'),
+    text('quartier', 'Quartier'),
+    text('avenue', 'Avenue'),
+    text('numero', 'N°'),
+  ]),
+  select('pays', 'Pays', ['Angola', 'Congo', 'République démocratique du Congo', 'Rwanda']),
+  text('actuel', 'Salaire actuel'),
+  text('pretentions', 'Prétentions salariales (USD)'),
+  text('contact', 'Personne à contacter'),
+];
+
+/**
+ * The Republic of the Congo: no real application form was found, so the labels are those of the other
+ * French-speaking countries' forms with its own divisions and numbers.
+ */
+const BRAZZAVILLE_FIELDS = [
+  text('nomPrenom', 'Nom et prénom', 'text', true),
+  text('jeuneFille', 'Nom de jeune fille'),
+  text('niu', 'NIU'),
+  text('cnss', 'N° CNSS'),
+  text('dob', 'Date de naissance', 'date'),
+  text('nationalite', 'Nationalité'),
+  select('matrimoniale', 'Situation matrimoniale', ['Célibataire', 'Marié(e)', 'Divorcé(e)']),
+  text('ethnie', 'Ethnie'),
+  text('casier', 'Casier judiciaire'),
+  text('email', 'Email', 'email', true),
+  text('telephone', 'Téléphone', 'tel'),
+  text('adresse', 'Adresse'),
+  text('quartier', 'Quartier'),
+  text('arrondissement', 'Arrondissement'),
+  text('ville', 'Ville'),
+  select('departement', 'Département de résidence', ['Brazzaville', 'Cuvette', 'Niari', 'Pool']),
+  text('souhaite', 'Département souhaité'),
+  select('pays', 'Pays', ['Cameroun', 'Congo', 'Congo (RDC)', 'Gabon']),
+  text('pretentions', 'Prétentions salariales (FCFA)'),
+];
+
 /** A form in France: the house number with the street, and the parts only the person knows. */
 const FRENCH_FIELDS = [
   select('civilite', 'Civilité', ['Madame', 'Monsieur']),
@@ -1665,6 +1728,20 @@ const COUNTRY_FORMS = {
     fields: SENEGALESE_FIELDS,
     submit: 'Envoyer ma candidature',
   },
+  cd: {
+    lang: 'fr',
+    title: 'Candidature – Acme Kinshasa',
+    heading: 'Ingénieur senior',
+    fields: CONGOLESE_FIELDS,
+    submit: 'Envoyer ma candidature',
+  },
+  cg: {
+    lang: 'fr',
+    title: 'Candidature – Acme Brazzaville',
+    heading: 'Ingénieur senior',
+    fields: BRAZZAVILLE_FIELDS,
+    submit: 'Envoyer ma candidature',
+  },
   es: {
     lang: 'es',
     title: 'Candidatura – Acme España',
@@ -1764,7 +1841,7 @@ export async function startMockAts(
     hits: [] as string[],
     /** With `injected`: each step's choices (lists, radio buttons) as they are in the browser now. */
     live: {} as Record<number, Record<string, string>>,
-    /** Each country's form (`in`, `jp`, `br`, `eg`, `id`, `vn`, `pk`, `bd`, `cn`, `sg`, `de`, `at`, `ch`, `li`, `lu`, `be`, `pt`, `ao`, `mz`, `cv`, `gw`, `st`, `tl`, `gq`, `ar`, `cl`, `co`, `pe`, `bo`, `do`, `ci`, `sn`, `fr`, `mc`, `es`, `mx`, `ru`, `by`, `kz`, `kg`) as it is in the browser now, sent by the page as it changes. */
+    /** Each country's form (`in`, `jp`, `br`, `eg`, `id`, `vn`, `pk`, `bd`, `cn`, `sg`, `de`, `at`, `ch`, `li`, `lu`, `be`, `pt`, `ao`, `mz`, `cv`, `gw`, `st`, `tl`, `gq`, `ar`, `cl`, `co`, `pe`, `bo`, `do`, `ci`, `sn`, `cd`, `cg`, `fr`, `mc`, `es`, `mx`, `ru`, `by`, `kz`, `kg`) as it is in the browser now, sent by the page as it changes. */
     forms: {
       in: {},
       jp: {},
@@ -1813,6 +1890,8 @@ export async function startMockAts(
       ve: {},
       ci: {},
       sn: {},
+      cd: {},
+      cg: {},
       es: {},
       mx: {},
       ru: {},
@@ -2040,7 +2119,7 @@ export async function startMockAts(
       // The other German-speaking countries, the Portuguese-, Spanish- and French-speaking ones: the same posting in
       // each country's city.
       const dach =
-        /^\/(at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|sv|hn|ca|cafr|ht|ni|pa|bo|do|ec|uy|py|ve|ci|sn|fr|mc|es|mx)\/jobs\/1$/.exec(
+        /^\/(at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|sv|hn|ca|cafr|ht|ni|pa|bo|do|ec|uy|py|ve|ci|sn|cd|cg|fr|mc|es|mx)\/jobs\/1$/.exec(
           path,
         );
       if (dach) {
@@ -2082,6 +2161,8 @@ export async function startMockAts(
             ve: ['Venezuela', 'Caracas'],
             ci: ['Ivoire', 'Abidjan'],
             sn: ['Sénégal', 'Dakar'],
+            cd: ['Kinshasa', 'Kinshasa, RDC'],
+            cg: ['Brazzaville', 'Brazzaville, Congo'],
             es: ['España', 'Madrid'],
             mx: ['México', 'Ciudad de México'],
           } as const
@@ -2123,6 +2204,8 @@ export async function startMockAts(
             | 've'
             | 'ci'
             | 'sn'
+            | 'cd'
+            | 'cg'
             | 'es'
             | 'mx'
         ];
@@ -2171,7 +2254,7 @@ export async function startMockAts(
         );
       }
       const form =
-        /^\/(in|jp|br|eg|id|vn|pk|bd|cn|sg|de|at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|sv|hn|ca|cafr|ht|ni|pa|bo|do|ec|uy|py|ve|ci|sn|fr|mc|es|mx|ru|by|kz|kg)\/(apply|state)$/.exec(
+        /^\/(in|jp|br|eg|id|vn|pk|bd|cn|sg|de|at|ch|li|lu|be|pt|ao|mz|cv|gw|st|tl|gq|ar|cl|co|pe|gt|cr|sv|hn|ca|cafr|ht|ni|pa|bo|do|ec|uy|py|ve|ci|sn|cd|cg|fr|mc|es|mx|ru|by|kz|kg)\/(apply|state)$/.exec(
           path,
         );
       if (form) {

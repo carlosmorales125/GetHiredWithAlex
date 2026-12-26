@@ -137,6 +137,65 @@ const FORM_OVERRIDES: Record<string, Partial<Entry>> = {
       ['Ziguinchor'],
     ],
   },
+  // The Democratic Republic of the Congo: forms ask the avenue, the quartier, the commune, the town and
+  // the province (26 since 2015); the postcode is seven digits (UPU), rarely written.
+  CD: {
+    f: '%N%n%O%n%A%n%D%n%Z %C%n%S',
+    a: 'neighborhood',
+    s: 'province',
+    z: '\\d{7}',
+    k: [
+      ['Bas-Uele', 'Bas-Uélé'],
+      ['Équateur', 'Equateur'],
+      ['Haut-Katanga'],
+      ['Haut-Lomami'],
+      ['Haut-Uele', 'Haut-Uélé'],
+      ['Ituri'],
+      ['Kasaï', 'Kasai'],
+      ['Kasaï-Central', 'Kasai-Central', 'Kasaï central', 'Kasai central'],
+      ['Kasaï-Oriental', 'Kasai-Oriental', 'Kasaï oriental', 'Kasai oriental'],
+      ['Kinshasa'],
+      ['Kongo-Central', 'Kongo Central'],
+      ['Kwango'],
+      ['Kwilu'],
+      ['Lomami'],
+      ['Lualaba'],
+      ['Mai-Ndombe', 'Maï-Ndombe'],
+      ['Maniema'],
+      ['Mongala'],
+      ['Nord-Kivu', 'North Kivu'],
+      ['Nord-Ubangi'],
+      ['Sankuru'],
+      ['Sud-Kivu', 'South Kivu'],
+      ['Sud-Ubangi'],
+      ['Tanganyika'],
+      ['Tshopo'],
+      ['Tshuapa'],
+    ],
+  },
+  // The Republic of the Congo: no postcode (UPU). Its regions are départements, fifteen since 2024.
+  CG: {
+    f: '%N%n%O%n%A%n%D%n%C%n%S',
+    a: 'neighborhood',
+    s: 'department',
+    k: [
+      ['Bouenza'],
+      ['Brazzaville'],
+      ['Congo-Oubangui'],
+      ['Cuvette'],
+      ['Cuvette-Ouest'],
+      ['Djoué-Léfini', 'Djoue-Lefini'],
+      ['Kouilou'],
+      ['Lékoumou', 'Lekoumou'],
+      ['Likouala'],
+      ['Niari'],
+      ['Nkéni-Alima', 'Nkeni-Alima'],
+      ['Plateaux'],
+      ['Pointe-Noire'],
+      ['Pool'],
+      ['Sangha'],
+    ],
+  },
   // Colombia's area is the barrio, and its city (municipio) is always written.
   CO: { a: 'neighborhood', r: 'ACS' },
   // Bolivia has no postal codes in use (UPU) and Google's data no layout: forms ask the zona, the
@@ -543,6 +602,15 @@ export function regionIn(country: string, region: string, language: string): str
   if (language !== 'ru') return region;
   const names = Object.hasOwn(RUSSIAN_REGIONS, country) ? RUSSIAN_REGIONS[country]! : {};
   return Object.hasOwn(names, region.trim()) ? names[region.trim()]! : region;
+}
+
+/** Every name of a saved region in the country's list, with and without hyphens; or as saved. */
+export function regionNames(country: CountryCode, region: string): readonly string[] {
+  const saved = region.trim().toLowerCase();
+  const names = addressLayout(country).regions.find((one) =>
+    one.names.some((name) => name.toLowerCase() === saved),
+  )?.names ?? [region];
+  return names.flatMap((name) => [name, name.replace(/-/g, ' ')]);
 }
 
 const cache = new Map<string, AddressLayout>();

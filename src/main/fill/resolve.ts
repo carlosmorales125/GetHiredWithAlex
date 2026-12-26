@@ -10,11 +10,13 @@ import {
   ADDRESS_COUNTRIES,
   addressLayout,
   provinceNames,
+  regionNames,
   regionIn,
 } from '@shared/countries/address';
 import { addressLine, houseNumber, streetAndNumber } from '@shared/countries/address-line';
 import { countryName } from '@shared/countries/home';
 import { countryCodeOf } from '@shared/countries/names';
+import { asksOtherCurrency, congoOption, CONGOS } from './congo';
 import { namedPlaces } from './named-countries';
 import type { PersonalData, PersonalItem, PersonalKind, SavedAnswer } from '@shared/personal';
 import { normalizeQuestion } from '../services/answer-bank-service';
@@ -47,6 +49,7 @@ import {
 import { isNeverKept, namesForbidden } from '../harness/guards/private-details';
 import { FRENCH_MONTHLY, FRENCH_NOW_OR_BEFORE, FRENCH_YEARLY } from './french';
 import {
+  asksAvenueAndNumber,
   asksComuna,
   asksUnkeptPart,
   asksWorkCondition,
@@ -172,7 +175,16 @@ type YesNo = 'yes' | 'no';
 /** What Your details say for a field, before it is fitted to the field's choices. */
 type Found =
   /** `others`: other names of the same place, for a list that has one of them instead. */
-  | { kind: 'text'; value: string; source: FillSource; others?: readonly string[] }
+  | {
+      kind: 'text';
+      value: string;
+      source: FillSource;
+      others?: readonly string[];
+      /** One of the two countries called Congo, whose names hold each other's. */
+      congo?: CountryCode;
+      /** Only a whole name counts in a list: "Kasaï" is not "Kasaï-Central". */
+      whole?: boolean;
+    }
   | { kind: 'yesno'; value: YesNo; source: FillSource }
   | {
       kind: 'eeo';
@@ -251,6 +263,13 @@ function authorizationFor(
   const one = named.length === 1 ? named[0] : only;
   const typed = one?.data.country.trim();
   if (!one || !typed) return one;
+  // "Congo" is two countries: saved so, it says nothing of either, and a question that names it so
+  // is about the job's own only where the job is in one of them.
+  if (namedPlaces(typed).eitherCongo) return undefined;
+  if (namedPlaces(written).eitherCongo)
+    return jobCountry !== null && CONGOS.has(jobCountry) && countryCodeOf(typed) === jobCountry
+      ? one
+      : undefined;
   const [read = null, ...more] = namedPlaces(typed).countries;
   const saved = countryCodeOf(typed) ?? (more.length === 0 ? read : null);
   const onUsForm = jobCountry === 'US';
@@ -325,7 +344,8 @@ function streetLine(
   language: FormLanguage,
   page: PageParts | undefined,
 ): string {
-  if (namesHouseNumber(label, language)) return streetAndNumber(address, language);
+  if (namesHouseNumber(label, language) || asksAvenueAndNumber(label))
+    return streetAndNumber(address, language);
   const whole = asksWholeAddress(label) || asksNumberToo(label, language);
   if (!whole || !address.number.trim()) return address.street;
   const line = page?.streetNumber
@@ -529,16 +549,20 @@ function lookUp(
       if (!address) return null;
       const country = countryCodeOf(address.data.country) ?? '';
       const found = text(regionIn(country, address.data.region, language), address);
+      if (found?.kind === 'text' && CONGOS.has(country))
+        return { ...found, others: regionNames(country, address.data.region), whole: true };
       const others = provinceNames(country, address.data.region);
       return found?.kind === 'text' && others.length > 0 ? { ...found, others } : found;
     }
     case 'postalCode':
       return text(address?.data.postalCode, address);
-    case 'country':
-      return (
+    case 'country': {
+      const found =
         text(countryText(address?.data.country, language), address) ??
-        (registeredOnly ? null : text(countryText(person?.data.country, language), person))
-      );
+        (registeredOnly ? null : text(countryText(person?.data.country, language), person));
+      const code = found?.kind === 'text' ? countryCodeOf(found.value) : null;
+      return found?.kind === 'text' && code && CONGOS.has(code) ? { ...found, congo: code } : found;
+    }
     case 'linkedin': {
       const found = link('linkedin');
       return text(found?.data.url, found);
@@ -585,6 +609,11 @@ function lookUp(
       if (availability && !payPeriodFits(label, language, availability.data)) return null;
       // "En K€": thousands, which Your details don't keep.
       if (IN_THOUSANDS.test(written)) return null;
+      if (
+        CONGOS.has(profile.jobCountry ?? '') &&
+        asksOtherCurrency(written, availability?.data.salaryCurrency ?? '')
+      )
+        return null;
       const hourly = PER_HOUR.test(written) && !PER_LONGER.test(written);
       const amount = hourly
         ? availability?.data.hourlyRate
@@ -852,7 +881,10 @@ function fit(
     return fill(YES_NO[language][found.value][0]!);
   }
   if (choices) {
-    const option = matchingOption(found.value, choices) ?? sameOption(found.others, choices);
+    const option = found.congo
+      ? congoOption(found.congo, choices)
+      : ((found.whole ? null : matchingOption(found.value, choices)) ??
+        sameOption(found.others, choices));
     return option ? fill(option) : noOption;
   }
   if (field.type === 'number' && !/^\d+(?:\.\d+)?$/.test(found.value)) return noOption;

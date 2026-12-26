@@ -9,6 +9,8 @@ import { BE_PACK } from './be';
 import { BO_PACK } from './bo';
 import { BR_PACK } from './br';
 import { BY_PACK } from './by';
+import { CD_PACK } from './cd';
+import { CG_PACK } from './cg';
 import { CH_PACK } from './ch';
 import { CI_PACK } from './ci';
 import { CL_PACK } from './cl';
@@ -67,6 +69,8 @@ export const COUNTRY_PACKS: Readonly<Record<CountryCode, CountryPack>> = Object.
   BO: countryPackSchema.parse(BO_PACK),
   BR: countryPackSchema.parse(BR_PACK),
   BY: countryPackSchema.parse(BY_PACK),
+  CD: countryPackSchema.parse(CD_PACK),
+  CG: countryPackSchema.parse(CG_PACK),
   CH: countryPackSchema.parse(CH_PACK),
   CI: countryPackSchema.parse(CI_PACK),
   CL: countryPackSchema.parse(CL_PACK),

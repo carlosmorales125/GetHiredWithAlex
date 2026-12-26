@@ -356,7 +356,10 @@ describe('India, fix round 1', () => {
     const details = draftDetails([
       item('custom', { question: 'Religion', answer: 'Hindu' }),
       item('answer', { question: "Father's name", answer: 'Ravi Kumar' }),
-      item('answer', { question: 'Preferred shift?', answer: 'Nights' }),
+      item('answer', {
+        question: 'Preferred shift?',
+        answer: 'Nights, since our busiest patients come in after dark',
+      }),
     ]).join('\n');
     expect(details).not.toContain('Hindu');
     expect(details).not.toContain('Ravi');
@@ -489,7 +492,10 @@ describe('India, fix round 2: exact labels, answers and old rows', () => {
     const details = draftDetails([
       item('answer', { question: 'Tax details', answer: 'ABCDE1234F' }),
       item('custom', { question: 'Notes', answer: 'Aadhaar 2345 6789 0124' }),
-      item('answer', { question: 'Preferred shift?', answer: 'Nights' }),
+      item('answer', {
+        question: 'Preferred shift?',
+        answer: 'Nights, since our busiest patients come in after dark',
+      }),
     ]).join('\n');
     expect(details).not.toContain('ABCDE');
     expect(details).not.toContain('2345');

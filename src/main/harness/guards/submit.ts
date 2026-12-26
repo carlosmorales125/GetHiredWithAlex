@@ -837,14 +837,6 @@ const SAVE_WORDS = [
   ...['сохранить', 'simpan', 'lưu', 'حفظ', 'احفظ', 'محفوظ کریں', 'सहेजें', 'जतन करा'],
   ...['সংরক্ষণ করুন', 'సేవ్ చేయండి', 'సేవ్', '保存', '一時保存'],
 ].map(compare);
-/** Words for going on to the next step, in every form language. */
-const CONTINUE_WORDS = [
-  ...['next', 'continue', 'siguiente', 'continuar', 'suivant', 'continuer', 'weiter', 'próximo'],
-  ...['seguinte', 'avançar', 'далее', 'дальше', 'продолжить', 'volgende', 'verder', 'doorgaan'],
-  ...['selanjutnya', 'berikutnya', 'lanjut', 'lanjutkan', 'tiếp theo', 'tiếp tục', 'التالي'],
-  ...['متابعة', 'استمرار', 'كمل', 'اگلا', 'جاری رکھیں', 'अगला', 'जारी रखें', 'पुढील', 'सुरू ठेवा'],
-  ...['পরবর্তী', 'চালিয়ে যান', 'తదుపరి', 'కొనసాగించండి', '下一步', '继续', '次へ', '続ける'],
-].map(compare);
 /** Words that join a second action to the first. The Arabic one is part of its word. */
 const AND_WORDS = [
   ...['and', 'then', 'y', 'e', 'et', 'puis', 'und', 'en', 'и', 'dan', 'và', 'اور', 'और', 'आणि'],
@@ -891,8 +883,7 @@ function saysMore(name: string): boolean {
   const text = compare(name);
   const has = (words: readonly string[]) => words.some((word) => spans(text, word).length > 0);
   // "&" and "+" are no letters, so the compared text has lost them.
-  const joined =
-    has(CONTINUE_WORDS) && (has(AND_WORDS) || ARABIC_JOINED.test(text) || /[&+]/.test(name));
+  const joined = has(AND_WORDS) || ARABIC_JOINED.test(text) || /[&+]/.test(name.normalize('NFKC'));
   return (
     (has(SAVE_WORDS) || joined) && leavesWords(text, [...lists.goOn, ...AND_WORDS, ...SAVED_THINGS])
   );

@@ -26,7 +26,7 @@ const HAITIAN_FORM_QUESTIONS: CountryPack['sensitiveQuestions'] = [
   },
   {
     id: 'police-record',
-    onlyOn: 'country',
+    onlyOn: 'country-or-unknown',
     formOnly: true,
     labels: {
       fr: [
@@ -116,11 +116,10 @@ export const HT_PACK: CountryPack = {
           "Numéro de pièce d'identité",
           "Numéro de la pièce d'identité",
           "Type de pièce d'identité",
+          'Numéro de la carte',
         ],
-        en: ['CIN', 'Your ID number', 'Identity document'],
+        en: ['CIN', 'ID number', 'Identity document'],
       },
-      // Not in a longer label, which may be the ID of something else.
-      exact: { fr: ['Numéro de la carte'], en: ['ID number'] },
     },
     {
       id: 'passport',
@@ -140,20 +139,9 @@ export const HT_PACK: CountryPack = {
       onlyOn: 'country',
       formOnly: true,
       labels: {
-        fr: [
-          'Numéro ONA',
-          "Numéro d'ONA",
-          'N° ONA',
-          'Matricule ONA',
-          'Affiliation ONA',
-          'Numéro OFATMA',
-          "Numéro d'OFATMA",
-          'N° OFATMA',
-          "Numéro d'assuré",
-        ],
-        en: ['ONA number', 'OFATMA number', 'Social insurance number'],
+        fr: ['ONA', 'OFATMA', "Numéro d'assuré"],
+        en: ['ONA', 'OFATMA', 'Social insurance number'],
       },
-      exact: { fr: ['ONA', 'OFATMA'], en: ['ONA', 'OFATMA'] },
     },
     {
       // Payment details (rule 4g).

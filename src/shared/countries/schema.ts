@@ -37,6 +37,11 @@ const labelsSchema = z.object({
    */
   formOnly: z.boolean().optional(),
   /**
+   * Longer phrases that hold one of the labels and mean something else ("Permanent residence
+   * address"): taken out of a label before this entry is read in it.
+   */
+  except: z.partialRecord(formLanguageSchema, z.array(z.string())).optional(),
+  /**
    * Words other countries' forms use too, where Alex asks them or reads them as something else
    * ("Permanent resident", "Institution number"): they count only on forms for a job in this
    * country (`country`), or also where the job's country is unknown (`country-or-unknown`). An ID

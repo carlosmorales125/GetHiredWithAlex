@@ -27,6 +27,8 @@ const CANADIAN_FORM_QUESTIONS: CountryPack['sensitiveQuestions'] = [
         'Employment equity survey',
         'Equity-deserving group',
         'Equity-seeking group',
+        'Equity group',
+        'Equity groups',
       ],
       fr: [
         'Auto-identification',
@@ -128,6 +130,11 @@ const CANADIAN_FORM_QUESTIONS: CountryPack['sensitiveQuestions'] = [
         ['identify', 'racialised'],
         ['consider yourself', 'indigenous'],
         ['consider yourself', 'aboriginal'],
+        ...['you are', 'you belong'].flatMap((self) =>
+          ['indigenous', 'aboriginal', 'first nations', 'métis', 'inuit', 'racialized'].map(
+            (group) => [self, group],
+          ),
+        ),
       ],
       fr: [
         ['identifiez', 'autochtone'],
@@ -137,6 +144,11 @@ const CANADIAN_FORM_QUESTIONS: CountryPack['sensitiveQuestions'] = [
         ['identifiez', 'racisée'],
         ['identifiez', 'racisé'],
         ['considérez', 'autochtone'],
+        ...['vous êtes', 'vous appartenez'].flatMap((self) =>
+          ['autochtone', 'premières nations', 'métis', 'inuit', 'racisé', 'racisée'].map(
+            (group) => [self, group],
+          ),
+        ),
       ],
     },
   },
@@ -145,7 +157,14 @@ const CANADIAN_FORM_QUESTIONS: CountryPack['sensitiveQuestions'] = [
     onlyOn: 'country-or-unknown',
     formOnly: true,
     labels: {
-      en: ['Person with disabilities', 'Do you have disabilities'],
+      en: [
+        'Person with disabilities',
+        'Do you have disabilities',
+        'Your disability',
+        'Your disabilities',
+        'You have a disability',
+        'You are disabled',
+      ],
       fr: ['Personne handicapée', 'Limitation fonctionnelle', 'Limitations fonctionnelles'],
     },
     exact: {
@@ -205,6 +224,7 @@ const CANADIAN_FORM_QUESTIONS: CountryPack['sensitiveQuestions'] = [
         'Canadian citizenship',
         'Permanent resident',
         'Permanent residency',
+        'Permanent residence',
         'Landed immigrant',
         'Immigration status',
         'Status in Canada',
@@ -216,14 +236,17 @@ const CANADIAN_FORM_QUESTIONS: CountryPack['sensitiveQuestions'] = [
         'Résident permanent',
         'Résidente permanente',
         'Résident(e) permanent(e)',
+        'Résidence permanente',
         'Immigrant reçu',
         "Statut d'immigration",
         "Statut d'immigrant",
         'Statut au Canada',
       ],
     },
-    // Not in a longer label: "Permanent residence address" is an address.
-    exact: { en: ['Permanent residence'], fr: ['Résidence permanente'] },
+    except: {
+      en: ['Permanent residence address', 'Address of permanent residence'],
+      fr: ['Adresse de résidence permanente', 'Adresse de la résidence permanente'],
+    },
   },
   {
     // Work authorization by other names on US forms.
@@ -267,7 +290,7 @@ const CANADIAN_FORM_QUESTIONS: CountryPack['sensitiveQuestions'] = [
   },
   {
     id: 'record-of-offences',
-    onlyOn: 'country',
+    onlyOn: 'country-or-unknown',
     formOnly: true,
     labels: {
       en: [
@@ -409,22 +432,16 @@ export const CA_PACK: CountryPack = {
       onlyOn: 'country',
       formOnly: true,
       labels: {
-        en: [
-          'Transit number',
-          'Institution number',
-          'Direct deposit information',
-          'Direct deposit form',
-          'Void cheque',
-        ],
+        en: ['Transit number', 'Institution number', 'Direct deposit', 'Void cheque'],
         fr: [
           'Numéro de transit',
           "Numéro d'institution",
           "Numéro d'établissement financier",
-          'Formulaire de dépôt direct',
+          'Dépôt direct',
           'Spécimen de chèque',
         ],
       },
-      exact: { en: ['UCI', 'Direct deposit'], fr: ['IUC', 'Dépôt direct'] },
+      exact: { en: ['UCI'], fr: ['IUC'] },
     },
   ],
   sensitiveQuestions: joinLabels(FRENCH_FORM_QUESTIONS, CANADIAN_FORM_QUESTIONS),

@@ -3,7 +3,13 @@ import type { ResumeForRun } from '@shared/application';
 import type { PersonalData, PersonalItem, PersonalKind } from '@shared/personal';
 import { FORM_LANGUAGE_CODES } from '@shared/languages';
 import { asksPermitStatus, fieldKey, type FieldKey } from '../fill/field-labels';
-import { isFormOfAddress, isSensitiveLabel, namesReservation } from '../fill/yourself';
+import {
+  isFormOfAddress,
+  isNeverDrafted,
+  isSensitiveLabel,
+  namesConvictions,
+  namesReservation,
+} from '../fill/yourself';
 import { isNeverKept } from '../harness/guards/private-details';
 import { knownValues } from './known';
 
@@ -61,8 +67,9 @@ function detailOf(item: PersonalItem): string | null {
     // answer Alex never keeps, saved before these rules.
     if (
       knownField(question) ||
-      asksPermitStatus(question) ||
-      isSensitiveLabel(question) ||
+      isNeverDrafted(question) ||
+      // What the person was convicted of, told in answer to another question.
+      namesConvictions(answer) ||
       isNeverKept(question, answer) ||
       namesReservation(question, answer)
     )
@@ -75,7 +82,7 @@ function detailOf(item: PersonalItem): string | null {
 /** Why a question can't be drafted, or null. It may not be saved yet, so it is checked here. */
 export function draftRefusal(question: string): 'no_question' | 'forbidden' | null {
   if (!question.trim()) return 'no_question';
-  return isNeverKept(question, question) || isSensitiveLabel(question) ? 'forbidden' : null;
+  return isNeverKept(question, question) || isNeverDrafted(question) ? 'forbidden' : null;
 }
 
 /** The facts from Your details a draft may use, one per line. */

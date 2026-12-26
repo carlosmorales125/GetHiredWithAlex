@@ -14,7 +14,7 @@ import {
   type FormField,
   type Profile,
 } from '../../src/main/fill/resolve';
-import { draftRefusal, mayKeep } from '../../src/main/personal/draft';
+import { draftDetails, draftInput, draftRefusal, mayKeep } from '../../src/main/personal/draft';
 import { isNeverKept } from '../../src/main/harness/guards/private-details';
 import {
   isIdLabel,
@@ -656,15 +656,96 @@ describe('what is kept, reused and drafted, whatever the form', () => {
         }
   });
 
-  it('uses a saved answer about convictions again on US forms, never on Canadian or Haitian ones', () => {
-    const bank = (question: string) => ({ id: 'b1', question, answer: 'No' });
-    const label = 'Have you ever been convicted of a criminal offence?';
-    const on = (country: 'US' | 'CA' | 'HT') =>
-      ({ ...profileOf('CA', 'en', country), bank }) as never;
-    expect(mayKeep(label, 'No')).toBe(true);
-    expect(resolve({ label, type: 'text' }, on('US')).kind).toBe('fill');
-    for (const country of ['CA', 'HT'] as const)
-      expect(resolve({ label, type: 'text' }, on(country)).kind, country).toBe('yourself');
+  const convictions = [
+    'Have you been convicted of a criminal offence?',
+    'Have you ever been convicted of a felony?',
+    'Have you ever been arrested?',
+    'Do you have any criminal convictions?',
+    'If you have a felony, please explain',
+    "Avez-vous déjà été déclaré coupable d'une infraction criminelle ?",
+    'Avez-vous été arrêtée ?',
+    'Avez-vous déjà été condamné(e) ?',
+    'Sind Sie vorbestraft?',
+  ];
+
+  it('never drafts convictions or arrests, nor puts a saved answer about them in a draft', () => {
+    for (const label of convictions) {
+      expect(draftRefusal(label), label).toBe('forbidden');
+      for (const kind of ['answer', 'custom'] as const)
+        expect(draftDetails([item(kind, { question: label, answer: 'Yes, in 2012' })])).toEqual([]);
+      const question = item('answer', { question: 'Why do you want this job?', answer: '' });
+      const input = draftInput(
+        question,
+        [question, item('custom', { question: label, answer: 'Yes, in 2012' })],
+        null,
+        'en',
+      );
+      expect(JSON.stringify(input), label).not.toContain('2012');
+      for (const country of ['US', 'BE', 'CA', 'HT', null])
+        for (const type of ['textarea', 'text'] as const) {
+          const field = { label, type };
+          const found = resolve(field, profileOf('CA', 'en', country)).kind;
+          expect(found, `${country} ${type} ${label}`).toBe(
+            country === 'US' || country === 'BE' ? 'ask' : 'yourself',
+          );
+          expect(
+            checkFill(
+              { field, value: 'A draft', source: { kind: 'draft', reviewed: true } },
+              { items: [], answers: [], language: 'en', jobCountry: country },
+            ).ok,
+          ).toBe(false);
+        }
+    }
+    // Spanish packs never keep them at all.
+    expect(draftRefusal('¿Ha sido condenado por algún delito?')).toBe('forbidden');
+    // Beliefs are none.
+    expect(draftRefusal('What are your strongest convictions about teamwork?')).toBeNull();
+    // Nor what an answer to another question says of them.
+    expect(
+      draftDetails([
+        item('custom', { question: 'Anything else?', answer: 'I was convicted in 2012.' }),
+      ]),
+    ).toEqual([]);
+  });
+
+  it('uses a saved answer about them again, but not in Canada, Haiti or an unknown country', () => {
+    for (const label of convictions) {
+      const bank = (question: string) => ({ id: 'b1', question, answer: 'No' });
+      const own = item('custom', { question: label, answer: 'No' });
+      expect(mayKeep(label), label).toBe(true);
+      expect(mayKeep(label, 'No'), label).toBe(true);
+      for (const country of ['US', 'BE', 'CA', 'HT', null])
+        for (const type of ['text', 'textarea'] as const) {
+          const reused = country === 'US' || country === 'BE';
+          const on = profileOf('CA', 'en', country);
+          for (const profile of [
+            { ...on, bank },
+            { ...on, items: [...on.items, own] },
+          ])
+            expect(resolve({ label, type }, profile as never).kind, `${country} ${label}`).toBe(
+              reused ? 'fill' : 'yourself',
+            );
+          expect(
+            checkFill(
+              { field: { label, type }, value: 'No', source: { kind: 'user' } },
+              { items: [], answers: [], language: 'en', jobCountry: country },
+            ).ok,
+            `${country} ${label}`,
+          ).toBe(reused);
+        }
+    }
+  });
+
+  it('never drafts a mother tongue or a citizenship or residency status either', () => {
+    for (const label of ['Mother tongue', 'Citizenship status', 'Residency status']) {
+      expect(draftRefusal(label), label).toBe('forbidden');
+      expect(draftDetails([item('custom', { question: label, answer: 'Mine' })]), label).toEqual(
+        [],
+      );
+      expect(resolve({ label, type: 'textarea' }, profileOf('CA', 'en', 'US')).kind, label).toBe(
+        'ask',
+      );
+    }
   });
 
   it('still keeps and drafts what the same words mean elsewhere', () => {
@@ -676,8 +757,6 @@ describe('what is kept, reused and drafted, whatever the form', () => {
       'Quel est le groupe visé par votre projet ?',
       'Describe your experience with direct deposit payroll',
       'What did you learn at ONA?',
-      'Mother tongue',
-      'Langue maternelle',
       'Permanent residence address',
     ]) {
       expect(isSensitiveLabel(label), label).toBe(false);
@@ -686,6 +765,113 @@ describe('what is kept, reused and drafted, whatever the form', () => {
     }
     for (const label of ['Mother tongue', 'Langue maternelle'])
       expect(mayKeep(label, 'French'), label).toBe(true);
+  });
+
+  const own: readonly (readonly ['CA' | 'HT', 'id' | 'sensitive', readonly string[]])[] = [
+    [
+      'CA',
+      'sensitive',
+      [
+        'Permanent residence',
+        'Do you have permanent residence?',
+        'Permanent residence status',
+        'Permanent residence in Canada',
+        'Avez-vous la résidence permanente ?',
+        'Please indicate if you are Indigenous',
+        'Your ethnic ancestry',
+        'Indicate whether you belong to an equity group',
+        'Veuillez préciser si vous êtes autochtone',
+        'If you have experience of disability, please describe your disability',
+      ],
+    ],
+    [
+      'CA',
+      'id',
+      [
+        'Direct deposit',
+        'Direct deposit account',
+        'Direct deposit details',
+        'Renseignements pour le dépôt direct',
+        'Coordonnées de dépôt direct',
+      ],
+    ],
+    [
+      'HT',
+      'id',
+      [
+        'ONA',
+        'Numéro ONA',
+        "No d'affiliation ONA",
+        'Carte OFATMA',
+        'Immatriculation OFATMA',
+        'Numéro de la carte électorale',
+        'Numéro de la carte bancaire',
+        'ID number (CIN or NIF)',
+      ],
+    ],
+  ];
+
+  it('counts a word in a longer label on its own forms, and never keeps or drafts it', () => {
+    for (const [code, reason, labels] of own)
+      for (const label of labels) {
+        for (const language of ['en', 'fr'] as const) {
+          expect(yourselfReason(label, language, code), label).toBe(reason);
+          expect(resolve(label, profileOf(code, language)).kind, label).toBe('yourself');
+        }
+        expect(mayKeep(label, 'Yes'), label).toBe(false);
+        expect(unusableAnswer(label, 'Yes'), label).toBe(true);
+        expect(draftRefusal(label), label).toBe('forbidden');
+      }
+  });
+
+  it('still reads the address of a permanent residence as an address', () => {
+    for (const [label, language] of [
+      ['Permanent residence address', 'en'],
+      ['Address of permanent residence', 'en'],
+      ['Adresse de résidence permanente', 'fr'],
+    ] as const) {
+      expect(yourselfReason(label, language, 'CA'), label).toBeNull();
+      expect(isSensitiveLabel(label), label).toBe(false);
+    }
+    expect(fill('Permanent residence address', profileOf('CA', 'en'))).toContain(
+      '45, rue Saint-Jean',
+    );
+    expect(
+      yourselfReason('Permanent residence address, and is it permanent residence?', 'en', 'CA'),
+    ).toBe('sensitive');
+  });
+
+  it('counts a word that is said of others too, unless it clearly is', () => {
+    for (const label of [
+      'Describe your work with racialized groups and whether you are a racialized person',
+      'As a person with disabilities, describe your experience with teamwork',
+      'Experience working with a person with disabilities, and your ancestry',
+      'Describe your work with youth and your ancestry',
+      'Do you need help supporting yourself as a person with disabilities?',
+      'Avez-vous besoin d’accompagnement en tant que personne handicapée ?',
+      'Votre expérience avec les jeunes, et si vous êtes autochtone',
+      'Tell us about your ancestry',
+      'Enter your direct deposit account from your work at Acme',
+    ])
+      expect(draftRefusal(label), label).toBe('forbidden');
+    for (const label of [
+      'Do you have experience with LGBTQ youth?',
+      'Votre expérience avec une personne handicapée',
+      'Décrivez votre travail auprès d’une personne handicapée',
+      'Your work with a visible minority community',
+      'Why do you want to work at Ancestry?',
+      'What did you learn at ONA?',
+      'Describe your experience with direct deposit payroll',
+    ])
+      for (const country of ['US', null]) {
+        expect(draftRefusal(label), label).toBeNull();
+        expect(
+          resolve({ label, type: 'textarea' }, profileOf('CA', 'en', country)).kind,
+          `${country} ${label}`,
+        ).not.toBe('fill');
+        expect(yourselfReason(label, 'en', 'US'), label).toBeNull();
+      }
+    expect(yourselfReason('What did you learn at ONA?', 'en', null)).toBeNull();
   });
 
   it("leaves both countries' ID fields to the person where the country is unknown", () => {

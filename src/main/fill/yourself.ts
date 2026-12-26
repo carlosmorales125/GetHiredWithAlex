@@ -3,6 +3,7 @@ import type { FormLanguage } from '@shared/languages';
 import {
   asksCardAddress,
   asksEmergencyDetail,
+  asksPermitStatus,
   FAMILY_WORDS,
   FIELD_LABELS,
   fieldKey,
@@ -26,14 +27,22 @@ type Labelled = CountryPack['idFields'];
 const everywhere = (fields: Labelled): Labelled => fields.filter(({ onlyOn }) => !onlyOn);
 
 /**
- * Words that count only on a pack's own forms (`onlyOn`), when a question is kept, reused or drafted.
- * They count there too, whatever the form's country, except where they are ordinary elsewhere and
- * refusing would lose harmless answers:
+ * What a label is read for: filling this form; whether a model may place the field on it; keeping
+ * an answer or using a saved one again; or drafting, where the question and saved answers go to a
+ * model.
+ */
+type Use = 'fill' | 'place' | 'keep' | 'draft';
+
+/**
+ * On its own country's forms a pack's words count in any longer label. Of the words that count only
+ * there (`onlyOn`), these are ordinary on other forms, and refusing to keep an answer to them would
+ * lose harmless ones. They are never drafted.
  *
  * - the mother tongue ("Langue maternelle"): a language skill on other forms;
  * - "Citizenship status" and "Residency status" (`residency-status`), as Singapore's (`KEEPING`);
  * - convictions: US forms ask about them all the time, and an answer the person chose to save there
- *   is still used again. On Canadian and Haitian forms the question is left to them.
+ *   is still used again. On Canadian and Haitian forms, and where the job's country is unknown, the
+ *   question is left to them.
  */
 const ORDINARY_ELSEWHERE = new Set([
   'mother-tongue',
@@ -42,9 +51,9 @@ const ORDINARY_ELSEWHERE = new Set([
   'police-record',
 ]);
 /**
- * And these, whose words an essay uses of others ("Describe your experience with LGBTQ youth", "Le
- * groupe visé par votre projet", work at Ancestry): only as a short label, or where the question asks
- * about the person.
+ * And these are words an essay uses of others or of work ("Describe your experience with LGBTQ
+ * youth", work at Ancestry or ONA, direct deposit payroll). They count unless the label clearly
+ * speaks only of that.
  */
 const OF_OTHERS_TOO = new Set([
   'employment-equity',
@@ -52,20 +61,79 @@ const OF_OTHERS_TOO = new Set([
   'equity-disability',
   'equity-orientation',
   'origin',
+  'direct-deposit',
+  'identity-card',
+  'social-insurance',
 ]);
-const ASKS_OF_SELF =
-  /(?<!\p{L})(?:are you|do you (?:consider|belong|have(?!.*experien))|(?:self-?)?identif|what (?:is|are) your|member of|part of|[êe]tes-vous|consid[ée]re|faites-vous partie|membre|avez-vous(?!.*exp[ée]rien)|quel(?:le)?s? (?:est|sont) (?:votre|vos))/iu;
-const asksOfSelf = (label: string) =>
-  ASKS_OF_SELF.test(label) || label.trim().split(/\s+/).length <= 3;
+const WORK_NOUNS =
+  'experience|work|role|job|project|background|knowledge|skills?|training|exp[ée]riences?|travail|projets?|comp[ée]tences?|formation';
+/** "Experience with…", "working with…", "supporting…", "work at…", up to the end of the clause. */
+const OF_OTHERS = new RegExp(
+  '(?<!\\p{L})(?:' +
+    [
+      '(?<!(?:lived|personal) )(?:experience|expertise|background|training|knowledge) (?:(?:working|dealing|supporting|serving|helping) )?(?:with|in|supporting|serving|helping|working)(?! (?:an? |your |any )?disabilit)',
+      '(?:work|works|worked|working|volunteer(?:ed|ing)?|engag(?:ed|ing)|partner(?:ed|ing)?|collaborat(?:ed|ing)) (?:with|for|at|alongside)(?! (?:an? |your |any )?disabilit)',
+      '(?:learn|learned|learnt|join|joining|interned|employed) (?:at|from)',
+      '(?:supporting|serving|assisting|mentoring|teaching|coaching)',
+      'exp[ée]riences? (?:de travail )?(?:avec|aupr[èe]s|chez)',
+      'travail\\p{L}* (?:avec|aupr[èe]s|chez)',
+      "(?:accompagnement|accompagner|accompagn[ée]|soutenir|soutien) (?:de |d'|des |une? |aux? |à )",
+    ].join('|') +
+    ')(?!\\p{L})[^.,;:?!()\\n]*',
+  'giu',
+);
+/** "Le groupe visé par votre projet": the words come first. */
+const TARGET_GROUP =
+  /groupes? (?:vis|d[ée]sign)[ée]s? par (?:le|la|les|ce|cette|votre|vos|notre|nos) (?:projets?|programmes?|[ée]tudes?|recherches?|interventions?|services?|produits?)(?!\p{L})/giu;
+/** What asks about the person, so that the label is no longer only of others. */
+const OF_SELF = new RegExp(
+  "(?<!\\p{L})(?:(?:are|were) you|you(?:'re| are| belong| identify| consider| have an?(?! (?:experience|background)))|yourself|whether you|identif|member of|as an?(?!\\p{L})|i(?:'m| am)|" +
+    '[êe]tes[- ]vous|vous [êe]tes|je suis|(?:identifiez|consid[ée]rez|appartenez)|en tant que|besoin|membres? d|' +
+    'numbers?|num[ée]ros?|accounts?|comptes?|' +
+    `(?:your|votre|vos) (?!(?:\\p{L}+ )?(?:${WORK_NOUNS})(?!\\p{L})))`,
+  'iu',
+);
+
+/** Whether an entry's words in a label clearly speak only of others, or of work. */
+function speaksOnlyOfOthers(label: string, field: Labelled[number]): boolean {
+  const text = label.normalize('NFKC').replace(/[’`´]/g, "'").replace(/\s+/g, ' ');
+  const rest = text.replace(TARGET_GROUP, ' ').replace(OF_OTHERS, ' ');
+  return rest !== text && !OF_SELF.test(text) && !names(rest, [field]);
+}
 
 /** The entries of a pack that count for this use, on a form or for a question of any country. */
-const countingFor = (use: 'keep' | 'fill' | 'place', label: string, fields: Labelled): Labelled =>
-  use === 'keep'
-    ? fields.filter(
-        ({ id, onlyOn }) =>
-          !onlyOn || (!ORDINARY_ELSEWHERE.has(id) && (!OF_OTHERS_TOO.has(id) || asksOfSelf(label))),
-      )
-    : everywhere(fields);
+const countingFor = (use: Use, label: string, fields: Labelled): Labelled =>
+  use === 'fill' || use === 'place'
+    ? everywhere(fields)
+    : fields.filter(
+        (field) =>
+          !field.onlyOn ||
+          ((use === 'draft' || !ORDINARY_ELSEWHERE.has(field.id)) &&
+            !(OF_OTHERS_TOO.has(field.id) && speaksOnlyOfOthers(label, field))),
+      );
+
+/** The entries on convictions of the countries whose forms leave them to the person. */
+const RECORD_IDS = new Set(['record-of-offences', 'police-record']);
+/**
+ * Convictions and arrests, in the languages of Alex's forms (written by hand, not checked by native
+ * speakers). Convictions as beliefs ("your convictions") don't count.
+ */
+const CONVICTIONS = new RegExp(
+  '(?<!\\p{L})(?:' +
+    [
+      'convicted|(?:criminal|felony|prior|previous|past|any) convictions?|convictions? for|criminal (?:offen[cs]es?|records?|charges?|history|background)|felon(?:s|y|ies)?|misdemeanou?rs?|arrested|arrests?(?: record)?|(?:pleaded|pled|plead|plea of) (?:guilty|no contest)',
+      'condamn(?:[ée]e?s?|[ée]\\(e\\)|ations?)|infractions? (?:criminelle|p[ée]nale)s?|casiers? judiciaires?|(?:[ée]t[ée]|[êe]tes|suis) arr[êe]t[ée]\\p{L}*|d[ée]clar[ée]e?(?:\\(e\\))? coupables?|ant[ée]c[ée]dents (?:criminels|judiciaires|p[ée]naux)',
+      'condenad\\p{L}*|arrestad\\p{L}*|antecedentes|delitos?|detenid[oa]|detid[oa]',
+      'vorbestraft|vorstrafen?|verurteilt|verhaftet|straftat(?:en)?|veroordeeld|strafblad|gearresteerd',
+      'dihukum|dipidana|terpidana|kết án|tiền án|bị bắt',
+      'судим\\p{L}*|осужд\\p{L}*|арестов\\p{L}*',
+    ].join('|') +
+    ')(?!\\p{L})|(?:إ|ا)دان|(?:أ|ا)دين|(?:إ|ا)عتقال|سوابق|سزا یافتہ|گرفتار|दोषी|गिरफ्तार|आपराधिक|अटक झाली|দোষী|গ্রেপ্তার|దోషి|అరెస్ట|有罪|前科|逮捕|犯罪|定罪|刑事|被捕',
+  'iu',
+);
+
+/** Whether a text asks about or tells of the person's convictions or arrests. */
+export const namesConvictions = (text: string): boolean => CONVICTIONS.test(text.normalize('NFC'));
 
 /** The US equal-opportunity questions, answered from the US answers on US forms only. */
 const US_EQUAL_OPPORTUNITY = new Set(['gender', 'ethnicity', 'disability', 'veteran']);
@@ -266,32 +334,48 @@ function names(label: string, fields: Labelled, exact: ExactRule = true): boolea
     ...new Set([...foldLabel(label), ...foldLabel(withoutNotes(label))].map(withoutManaged)),
   ].filter(Boolean);
   if (texts.length === 0) return false;
+  return fields.some((field) => namesOne(texts, field, exact));
+}
+
+/** The same for one entry, over a label's readings. */
+function namesOne(
+  readings: readonly string[],
+  { id, labels, exact: whole, words, stems, except }: Labelled[number],
+  exact: ExactRule,
+): boolean {
+  const cut = Object.values(except ?? {}).flatMap((list) => (list ?? []).flatMap(foldedLabel));
+  const texts = cut.length
+    ? readings.map((text) => cut.reduce((left, one) => withoutPhrase(left, one), text))
+    : readings;
   const holdsAny = (one: string) =>
     foldedLabel(one).some(
       (synonym) => synonym !== '' && texts.some((text) => holds(text, synonym)),
     );
-  return fields.some(
-    ({ id, labels, exact: whole, words, stems }) =>
-      Object.values(labels).some((list) => (list ?? []).some(holdsAny)) ||
-      Object.values(stems ?? {}).some((list) =>
-        (list ?? []).some((stem) =>
-          stemPatterns(stem).some((pattern) => texts.some((text) => pattern.test(text))),
-        ),
-      ) ||
-      Object.entries(whole ?? {}).some(
-        ([language, list]) =>
-          (typeof exact === 'function' ? exact(id, language) : exact) &&
-          (list ?? []).some((one) => foldedLabel(one).some((synonym) => texts.includes(synonym))),
-      ) ||
-      Object.values(words ?? {}).some((sets) =>
-        (sets ?? []).some((set) =>
-          texts.some((text) =>
-            set.every((word) => foldedLabel(word).some((one) => holds(text, one))),
-          ),
+  return (
+    Object.values(labels).some((list) => (list ?? []).some(holdsAny)) ||
+    Object.values(stems ?? {}).some((list) =>
+      (list ?? []).some((stem) =>
+        stemPatterns(stem).some((pattern) => texts.some((text) => pattern.test(text))),
+      ),
+    ) ||
+    Object.entries(whole ?? {}).some(
+      ([language, list]) =>
+        (typeof exact === 'function' ? exact(id, language) : exact) &&
+        (list ?? []).some((one) => foldedLabel(one).some((synonym) => texts.includes(synonym))),
+    ) ||
+    Object.values(words ?? {}).some((sets) =>
+      (sets ?? []).some((set) =>
+        texts.some((text) =>
+          set.every((word) => foldedLabel(word).some((one) => holds(text, one))),
         ),
       ),
+    )
   );
 }
+
+/** A normalized text without a normalized phrase, as whole words. */
+const withoutPhrase = (text: string, phrase: string): string =>
+  ` ${text} `.split(` ${phrase} `).join(' ').trim();
 
 /**
  * Whether a label asks for an ID number of any country Alex has a pack for, or only this one. For
@@ -302,7 +386,7 @@ export function isIdLabel(
   label: string,
   packs: Packs = COUNTRY_PACKS,
   id?: string,
-  use: 'keep' | 'fill' = 'keep',
+  use: Use = 'keep',
 ): boolean {
   return Object.values(packs).some((pack) =>
     names(
@@ -345,7 +429,7 @@ const KEEPING: ExactRule = (id, language) =>
 export function isSensitiveLabel(
   label: string,
   packs: Packs = COUNTRY_PACKS,
-  use: 'keep' | 'fill' | 'place' = 'keep',
+  use: Use = 'keep',
 ): boolean {
   const rule = use === 'fill' ? ANYWHERE : KEEPING;
   return (
@@ -358,6 +442,17 @@ export function isSensitiveLabel(
     )
   );
 }
+
+/**
+ * Whether a question is never drafted, nor its saved answer read by a model: any sensitive question
+ * of any country, with no exception for words that are ordinary elsewhere, a citizenship, residency
+ * or work pass status, and convictions and arrests, which may still be kept and used again
+ * (`isSensitiveLabel`).
+ */
+export const isNeverDrafted = (question: string): boolean =>
+  isSensitiveLabel(question, undefined, 'draft') ||
+  asksPermitStatus(question) ||
+  namesConvictions(question);
 
 let familyWords: { name: string[]; family: string[] } | null = null;
 
@@ -1203,7 +1298,7 @@ export function yourselfReason(
         Object.values(packs).some((one) =>
           names(
             label,
-            one.idFields.filter(({ onlyOn }) => onlyOn),
+            countingFor('keep', label, one.idFields).filter(({ onlyOn }) => onlyOn),
           ),
         ));
   if (!yesNo && isId && !asksCardAddress(label, language)) return 'id';
@@ -1213,6 +1308,12 @@ export function yourselfReason(
   if (namesSalutation(label, packs)) return 'sensitive';
   if (more.field && offersOnlyFormsOfAddress(more.field)) return 'sensitive';
   if (pack && names(label, pack.sensitiveQuestions)) return 'sensitive';
+  // Convictions and arrests, in any words, where an answer to them is never used again.
+  if (
+    (jobCountry === null || pack?.sensitiveQuestions.some(({ id }) => RECORD_IDS.has(id))) &&
+    namesConvictions(label)
+  )
+    return 'sensitive';
   // Questions a pack counts where the job's country is unknown too (Canada's employment equity).
   if (
     jobCountry === null &&

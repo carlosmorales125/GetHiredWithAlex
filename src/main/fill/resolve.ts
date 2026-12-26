@@ -58,6 +58,7 @@ import {
 import {
   holdsOtherSensitive,
   isIdLabel,
+  isNeverDrafted,
   isSensitiveLabel,
   labelLanguage,
   namesReservation,
@@ -1219,6 +1220,8 @@ export function resolveField(field: FormField, profile: Profile, placed?: Placem
     // bare "Visa status" on any form, though it is left to the person only on Japanese forms.
     if (isNeverKept(field.label, field.label)) return { kind: 'yourself', reason: 'id' };
     if (isSensitiveLabel(field.label)) return { kind: 'yourself', reason: 'sensitive' };
+    // An answer Alex may keep and use again, but no model writes or reads it (a conviction).
+    if (isNeverDrafted(field.label)) return { kind: 'ask', key: null, reason: 'unknown' };
     return { kind: 'draft', question: field.label };
   }
   const model = placedKey(field.label, language, placed, profile.jobCountry);

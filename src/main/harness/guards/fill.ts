@@ -15,6 +15,7 @@ import {
 } from '../../fill/resolve';
 import {
   holdsOtherSensitive,
+  isNeverDrafted,
   isSensitiveLabel,
   labelLanguage,
   onlyYesNo,
@@ -184,7 +185,7 @@ export function checkFill(fill: Fill, context: FillContext): FillCheck {
   // A model never wrote the answer to a question Alex never keeps or drafts.
   if (
     source.kind === 'draft' &&
-    (isSensitiveLabel(field.label) || isNeverKept(field.label, field.label))
+    (isNeverDrafted(field.label) || isNeverKept(field.label, field.label))
   )
     return block('left_to_person');
   if (notAnOption) return block('not_an_option');

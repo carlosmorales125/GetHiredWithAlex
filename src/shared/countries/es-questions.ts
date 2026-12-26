@@ -317,12 +317,14 @@ export function joinLabels(...lists: readonly Labelled[]): Labelled {
       const exact = merge(known.exact, field.exact);
       const words = merge(known.words, field.words);
       const stems = merge(known.stems, field.stems);
+      const except = merge(known.except, field.except);
       joined.set(field.id, {
         id: field.id,
         labels: merge(known.labels, field.labels)!,
         ...(exact ? { exact } : {}),
         ...(words ? { words } : {}),
         ...(stems ? { stems } : {}),
+        ...(except ? { except } : {}),
         ...(known.formOnly && field.formOnly ? { formOnly: true } : {}),
         ...(known.onlyOn && known.onlyOn === field.onlyOn ? { onlyOn: known.onlyOn } : {}),
       });

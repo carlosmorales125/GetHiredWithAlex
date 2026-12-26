@@ -13,6 +13,7 @@ import {
   type FillSource,
   type FormField,
 } from '../../fill/resolve';
+import { isPrivateTopic } from '../../personal/private-topics';
 import {
   holdsOtherSensitive,
   isSensitiveLabel,
@@ -184,7 +185,9 @@ export function checkFill(fill: Fill, context: FillContext): FillCheck {
   // A model never wrote the answer to a question Alex never keeps or drafts.
   if (
     source.kind === 'draft' &&
-    (isSensitiveLabel(field.label) || isNeverKept(field.label, field.label))
+    (isSensitiveLabel(field.label) ||
+      isPrivateTopic(field.label) ||
+      isNeverKept(field.label, field.label))
   )
     return block('left_to_person');
   if (notAnOption) return block('not_an_option');

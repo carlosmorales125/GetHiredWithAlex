@@ -6,6 +6,7 @@ import { asksPermitStatus, fieldKey, type FieldKey } from '../fill/field-labels'
 import { isFormOfAddress, isSensitiveLabel, namesReservation } from '../fill/yourself';
 import { isNeverKept } from '../harness/guards/private-details';
 import { knownValues } from './known';
+import { isPrivateTopic } from './private-topics';
 
 type Of<K extends PersonalKind> = PersonalItem & { data: PersonalData<K> };
 const is = <K extends PersonalKind>(item: PersonalItem, kind: K): item is Of<K> =>
@@ -63,6 +64,9 @@ function detailOf(item: PersonalItem): string | null {
       knownField(question) ||
       asksPermitStatus(question) ||
       isSensitiveLabel(question) ||
+      isPrivateTopic(question) ||
+      // Told in answer to another question.
+      isPrivateTopic(answer) ||
       isNeverKept(question, answer) ||
       namesReservation(question, answer)
     )
@@ -75,7 +79,9 @@ function detailOf(item: PersonalItem): string | null {
 /** Why a question can't be drafted, or null. It may not be saved yet, so it is checked here. */
 export function draftRefusal(question: string): 'no_question' | 'forbidden' | null {
   if (!question.trim()) return 'no_question';
-  return isNeverKept(question, question) || isSensitiveLabel(question) ? 'forbidden' : null;
+  return isNeverKept(question, question) || isSensitiveLabel(question) || isPrivateTopic(question)
+    ? 'forbidden'
+    : null;
 }
 
 /** The facts from Your details a draft may use, one per line. */

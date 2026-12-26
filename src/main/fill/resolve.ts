@@ -47,6 +47,7 @@ import {
   namesComuna,
   namesDistrito,
 } from './country-keys';
+import { isPrivateTopic } from '../personal/private-topics';
 import {
   holdsOtherSensitive,
   isSensitiveLabel,
@@ -1145,6 +1146,8 @@ export function resolveField(field: FormField, profile: Profile, placed?: Placem
     // bare "Visa status" on any form, though it is left to the person only on Japanese forms.
     if (isNeverKept(field.label, field.label)) return { kind: 'yourself', reason: 'id' };
     if (isSensitiveLabel(field.label)) return { kind: 'yourself', reason: 'sensitive' };
+    // An answer Alex may keep and use again, but no model writes or reads (a conviction).
+    if (isPrivateTopic(field.label)) return { kind: 'ask', key: null, reason: 'unknown' };
     return { kind: 'draft', question: field.label };
   }
   const model = placedKey(field.label, language, placed, profile.jobCountry);

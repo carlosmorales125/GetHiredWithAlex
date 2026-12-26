@@ -1,5 +1,6 @@
 import type { CountryCode } from '@shared/countries';
 import { normalizeLabel, type FieldKey } from './field-labels';
+import { namedPlaces } from './named-countries';
 
 /**
  * Labels that ask for a field only on forms of some countries, because elsewhere the same word
@@ -167,12 +168,33 @@ const CANADIAN_KEYS: readonly (readonly [FieldKey, RegExp])[] = [
     /^(?:(?:num[ée]ro|n|no|n o) (?:de |du )?)?(?:t[ée]l[ée]phone )?cell(?:ulaire)?(?: ?\/ ?(?:cell|cellulaire|cell phone))?$/u,
   ],
   ['salary', /^(?:vos )?attentes salariales(?: annuelles)?$/u],
-  // "Legally entitled to work in Canada", the human rights commissions' own wording.
-  [
-    'authorized',
-    /(?:legally )?entitled to work|(?:l[ée]galement )?autoris[ée](?: e)? à travailler|le droit de travailler|en droit de travailler/u,
-  ],
 ];
+
+/**
+ * "Are you legally entitled to work in Canada?", the human rights commissions' own wording: only the
+ * plain question, read without its place (`namedPlaces`).
+ */
+const ENTITLED =
+  /^(?:(?:are you )?(?:(?:currently|legally|lawfully) )*entitled to work|(?:[êe]tes-vous )?(?:(?:actuellement|l[ée]galement) )*(?:autoris[ée](?: ?\/?e)?|en droit|habilit[ée](?: ?\/?e)?) (?:à|de) travailler(?: l[ée]galement)?|(?:avez-vous )?(?:(?:actuellement|l[ée]galement) )*le droit de travailler(?: l[ée]galement)?)$/u;
+
+/** Words of leave to work, and those that make it a question with another answer than yes. */
+const LEAVE_TO_WORK =
+  /(?<!\p{L})(?:entitle|authori[sz]|eligib|autoris|habilit|(?:right|allowed|permitted|able) to work|(?:to|you) work (?:in|legally)|visa|work permit|permis de travail|travailler (?:au|aux|en|l[ée]galement)|(?:en )?droit de travailler)/u;
+const WORK_CONDITION =
+  /(?<!\p{L})(?:(?:permits?|permis|visas?|needs?|needed|not|cannot|unable|only|solely|ne|n|pas|non|without|sans|sauf|except|unless|until|jusqu|seulement|uniquement|basis|base|status|statut|how|what|which|why|when|since|comment|pourquoi|quand|depuis|date|proof|preuve|documents?|employers?|employeurs?|besoin|faut)(?!\p{L})|\p{L}+n't(?!\p{L})|requir|requis|exig|n[ée]cess|restrict|condition|limit|expir|sponsor|parrain|fondement|motif|quel)/u;
+
+/**
+ * Whether a label on a Canadian or Haitian form asks about a permit, a condition, an end or the
+ * opposite of leave to work ("entitled to work only with a permit?", "On what basis…"): a saved
+ * "yes" is no answer to it, so it is asked and never placed by a model.
+ */
+export function asksWorkCondition(label: string, jobCountry: CountryCode | null): boolean {
+  if (jobCountry !== 'CA' && jobCountry !== 'HT') return false;
+  const text = normalizeLabel(label);
+  return LEAVE_TO_WORK.test(text) && WORK_CONDITION.test(text);
+}
+/** "Authorized to work without sponsorship?": the opposite of needing it. */
+const WITHOUT = /(?<!\p{L})(?:without|sans)(?!\p{L})/u;
 
 /**
  * What a country's forms ask that Your details don't keep: asked, never filled with another part, and
@@ -319,6 +341,11 @@ export function countryKey(
   if (jobCountry !== null && FRENCH_SPEAKING_AFRICA.has(jobCountry))
     return frenchAfricaKey(key, normalizeLabel(label));
   if (
+    (key === 'authorized' || (key === 'sponsorship' && WITHOUT.test(normalizeLabel(label)))) &&
+    asksWorkCondition(label, jobCountry)
+  )
+    return null;
+  if (
     jobCountry === 'HT' &&
     key === 'region' &&
     FRENCH_DEPARTMENT.test(normalizeLabel(label)) &&
@@ -336,9 +363,16 @@ export function countryKey(
     INSIDE_COUNTRY.test(normalizeLabel(label))
   )
     return null;
+  // "Entitled to work in this country?" isn't asking for the country.
+  if (
+    jobCountry === 'CA' &&
+    (key === null || key === 'country') &&
+    ENTITLED.test(namedPlaces(label).plain)
+  )
+    return 'authorized';
   if (key !== null || jobCountry === null) return key;
   if (DEPARTAMENTO_IS_UNIT.has(jobCountry) && APARTMENT.test(normalizeLabel(label))) return 'unit';
-  if (jobCountry === 'CA')
+  if (jobCountry === 'CA' && !asksWorkCondition(label, jobCountry))
     return CANADIAN_KEYS.find(([, pattern]) => pattern.test(normalizeLabel(label)))?.[0] ?? null;
   if (jobCountry === 'CL' && asksComuna(label)) return 'area';
   if (jobCountry === 'VE' && ZONA_POSTAL.test(normalizeLabel(label))) return 'postalCode';

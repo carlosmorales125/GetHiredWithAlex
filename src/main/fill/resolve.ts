@@ -15,6 +15,7 @@ import {
 import { addressLine, houseNumber, streetAndNumber } from '@shared/countries/address-line';
 import { countryName } from '@shared/countries/home';
 import { countryCodeOf } from '@shared/countries/names';
+import { namedPlaces } from './named-countries';
 import type { PersonalData, PersonalItem, PersonalKind, SavedAnswer } from '@shared/personal';
 import { normalizeQuestion } from '../services/answer-bank-service';
 import { yearsFromJobs, YEARS_RULE } from '../personal/years';
@@ -47,6 +48,7 @@ import { isNeverKept, namesForbidden } from '../harness/guards/private-details';
 import {
   asksComuna,
   asksUnkeptPart,
+  asksWorkCondition,
   asksZona,
   FRENCH_SPEAKING_AFRICA,
   countryKey,
@@ -55,6 +57,7 @@ import {
 } from './country-keys';
 import {
   holdsOtherSensitive,
+  isIdLabel,
   isSensitiveLabel,
   labelLanguage,
   namesReservation,
@@ -206,25 +209,28 @@ const namesOf = (country: string) => {
   return COUNTRY_NAMES[name] ?? [name];
 };
 
-/** Another country a work permission question names on a Canadian or Haitian form. */
-const NAMES_US = /(?<![\p{L}\p{N}])(?:united states|u ?s ?a|u s|[ée]tats-unis)(?![\p{L}\p{N}])/u;
-
 /**
  * The work permission for the country a question names, or the only one there is. For a job in
- * Canada or Haiti only one saved for that country, or for none: leave to work in the US says
- * nothing about Canada.
+ * Canada or Haiti only one saved for the country the question names (`namedPlaces`), or for the
+ * job's where it names none: leave to work in Canada says nothing about the UK. One saved with no
+ * country counts only for a question that names none.
  */
 function authorizationFor(
   items: readonly PersonalItem[],
   label: string,
-  jobCountry: CountryCode | null = null,
+  jobCountry: CountryCode | null,
+  written: string,
 ) {
   const all = ofKind(items, 'authorization');
   if (jobCountry === 'CA' || jobCountry === 'HT') {
-    const wanted = NAMES_US.test(label) ? 'US' : jobCountry;
+    const { countries, elsewhere } = namedPlaces(written);
+    if (elsewhere || countries.size > 1) return undefined;
+    const [wanted = jobCountry] = countries;
     const there = all.filter(({ data }) => countryCodeOf(data.country) === wanted);
     if (there.length > 0) return there.length === 1 ? there[0] : undefined;
-    return all.length === 1 && !all[0]!.data.country.trim() ? all[0] : undefined;
+    return countries.size === 0 && all.length === 1 && !all[0]!.data.country.trim()
+      ? all[0]
+      : undefined;
   }
   const named = all.filter(
     ({ data }) => data.country && namesOf(data.country).some((name) => holds(label, name)),
@@ -333,6 +339,8 @@ function lookUp(
   now: Date,
   language: FormLanguage,
   profile: Pick<Profile, 'jobCountry' | 'packs' | 'page'>,
+  /** The label as the form writes it, capitals and all. */
+  written: string,
 ): Found | null {
   const person = ofKind(items, 'person')[0];
   // A part of the address on the ID card ("Kota sesuai KTP") comes only from the address marked
@@ -354,7 +362,12 @@ function lookUp(
   const availability = ofKind(items, 'availability')[0];
   const screening = ofKind(items, 'screening')[0];
   const eeo = ofKind(items, 'eeo')[0];
-  const permit = authorizationFor(items, label, key === 'atLeast18' ? null : profile.jobCountry);
+  const permit = authorizationFor(
+    items,
+    label,
+    key === 'atLeast18' ? null : profile.jobCountry,
+    written,
+  );
   // In the order the job's country writes names in the form's language.
   const namesFamilyFirst = () => familyFirst(profile.jobCountry, language, profile.packs);
   // A field for the name in Latin letters (姓名拼音, 英文名, "English name") takes only a name
@@ -1085,11 +1098,14 @@ export function mayPlace(
     !asksPortugueseDivision(label, readsSpanish(language, jobCountry)) &&
     !asksSpanishPart(label) &&
     !asksUnkeptPart(label, jobCountry) &&
+    !asksWorkCondition(label, jobCountry) &&
     !namesComuna(label) &&
     !asksZona(label, jobCountry) &&
-    !isNeverKept(label, label) &&
+    // Placing fills this form, so another country's own words (`onlyOn`) don't count.
+    !isNeverKept(label, label, { packIds: false }) &&
+    !isIdLabel(label, undefined, undefined, 'fill') &&
     !namesForbidden(label) &&
-    !isSensitiveLabel(label)
+    !isSensitiveLabel(label, undefined, 'place')
   );
 }
 
@@ -1157,7 +1173,15 @@ export function resolveField(field: FormField, profile: Profile, placed?: Placem
     profile.jobCountry,
   );
   if (key) {
-    const found = lookUp(key, items, label, profile.now ?? new Date(), language, profile);
+    const found = lookUp(
+      key,
+      items,
+      label,
+      profile.now ?? new Date(),
+      language,
+      profile,
+      field.label,
+    );
     if (found) return fit(field, key, found, language);
   }
 
@@ -1199,7 +1223,15 @@ export function resolveField(field: FormField, profile: Profile, placed?: Placem
   }
   const model = placedKey(field.label, language, placed, profile.jobCountry);
   if (model) {
-    const found = lookUp(model, items, label, profile.now ?? new Date(), language, profile);
+    const found = lookUp(
+      model,
+      items,
+      label,
+      profile.now ?? new Date(),
+      language,
+      profile,
+      field.label,
+    );
     if (!found) return { kind: 'ask', key: model, reason: 'missing' };
     const result = fit(field, model, found, language);
     return result.kind === 'fill' && result.source.kind === 'personal'

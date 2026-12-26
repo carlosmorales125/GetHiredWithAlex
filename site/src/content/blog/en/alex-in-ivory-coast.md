@@ -19,7 +19,7 @@ This release changes that. Alex fills in what your details answer and hands the 
 
 **Alex knows when a job is in Ivory Coast.** Alex works out a job's country from the posting's location, such as "Abidjan", "Bouaké" or "Cocody", and from sites whose address ends in `.ci`. "CI" alone is never enough, because it is also short for continuous integration. "Touba" is a town in Senegal too, so Alex doesn't guess.
 
-**Your prénoms, all of them.** "Prénoms" gets every given name you saved, and "Nom et prénoms" your whole name, family name first. "Nom de jeune fille" and "Nom d'usage" are asked, never filled with the name you go by.
+**Your prénoms, all of them.** "Prénoms" gets every given name you saved, and "Nom et prénoms" your whole name, family name first. "Nom de jeune fille" and "Nom d'usage" are asked, never filled with the name you saved.
 
 **Ville and quartier fill, commune is asked.** In Abidjan the commune is a part of the city, such as Cocody or Yopougon. Your details doesn't keep it, so Alex asks you instead of writing "Abidjan" there. "Lieu de résidence", a département, a village and a boîte postale are asked too.
 

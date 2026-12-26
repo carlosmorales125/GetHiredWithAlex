@@ -111,8 +111,8 @@ const french = (words: string) =>
   new RegExp(`(?<![\\p{L}\\p{M}\\p{N}])(?:${words})(?![\\p{L}\\p{M}\\p{N}])`, 'u');
 
 /**
- * The same on French forms in Ivory Coast and Senegal, for other French-speaking African countries to
- * share. Your details keep the quartier, the city and, in Senegal, the région:
+ * The same on French forms in Ivory Coast, Senegal, Mali and Burkina Faso, for other French-speaking
+ * African countries to share. Your details keep the quartier, the city and, but for Ivory Coast, the région:
  * - The commune, which in Abidjan and Dakar is a part of the city ("Cocody"), and what else is asked
  *   with it ("Commune / Quartier", "Code postal/Commune"); "Ville / Commune" is the city.
  * - The other divisions: district, département (also a company's), arrondissement, sous-préfecture and
@@ -131,6 +131,29 @@ const FRENCH_AFRICA_ASKED = [
   french("(?:r[ée]gion|ville|pays|quartier) d'origine"),
   // "Salaires actuels", "Vos derniers salaires".
   french('salaires'),
+];
+
+/**
+ * The same on Malian forms: the cercle (under the région, over the commune), and the "porte", the
+ * house's number, which Your details keep with the street ("Rue 406, porte 39"). "Adresse au Mali" is
+ * asked, since a second address isn't kept.
+ */
+const MALI_ASKED = [
+  ...FRENCH_AFRICA_ASKED,
+  french('cercles?'),
+  /^(?:(?:num[ée]ro|n|no|n o) (?:de |de la )?)?porte$/u,
+  french('adresse au'),
+];
+
+/**
+ * The same on Burkinabè forms: the province, which is below the région there, the numbered secteur a
+ * town is cut into, the "porte", and "Adresse au Burkina Faso".
+ */
+const BURKINA_ASKED = [
+  ...FRENCH_AFRICA_ASKED,
+  french('provinces?|secteurs?|sectors?'),
+  /^(?:(?:num[ée]ro|n|no|n o) (?:de |de la )?)?porte$/u,
+  french('adresse au'),
 ];
 
 /**
@@ -234,6 +257,7 @@ const FRANCE_ASKED = [
  * - Nicaragua and Panama: the comarca (a rural community in Nicaragua; "Provincia o comarca" is Panama's region).
  */
 const UNKEPT: Readonly<Record<CountryCode, readonly RegExp[]>> = {
+  BF: BURKINA_ASKED,
   CI: FRENCH_AFRICA_ASKED,
   CA: [ADMINISTRATIVE_REGION, FRENCH_OTHER_NAME, FRENCH_DEPARTMENT],
   EC: [
@@ -245,6 +269,7 @@ const UNKEPT: Readonly<Record<CountryCode, readonly RegExp[]>> = {
   HN: [RURAL_ASKED.HN!],
   HT: [SECTION_COMMUNALE, FRENCH_OTHER_NAME],
   MC: FRANCE_ASKED,
+  ML: MALI_ASKED,
   NI: [
     /(?<![\p{L}\p{N}])(?:distritos?|districts?)(?![\p{L}\p{N}])/u,
     /(?<![\p{L}\p{N}])(?:municipio.*departamento|departamento.*municipio)(?![\p{L}\p{N}])/u,
@@ -270,7 +295,7 @@ export const asksUnkeptPart = (label: string, jobCountry: CountryCode | null): b
   UNKEPT[jobCountry]!.some((pattern) => pattern.test(normalizeLabel(label)));
 
 /** The French-speaking African countries whose forms are read by `frenchAfricaKey`. */
-export const FRENCH_SPEAKING_AFRICA: ReadonlySet<CountryCode> = new Set(['CI', 'SN']);
+export const FRENCH_SPEAKING_AFRICA: ReadonlySet<CountryCode> = new Set(['BF', 'CI', 'ML', 'SN']);
 
 const OTHER_PLACE = french(
   "(?:ville|quartier|r[ée]gion|pays) (?:souhait[ée]e?|d'affectation|du poste|de travail|de d[ée]livrance)",
@@ -280,7 +305,7 @@ const OTHER_PLACE = french(
  * - The name at birth or by marriage ("Nom de jeune fille", "Nom marital", "Nom d'usage"), and the
  *   name of a thing ("Nom de la structure", "Nom du poste"), unless it is the applicant's.
  * - A landline, a work or second phone, and a mobile money account.
- * - A state of mind or of things ("état d'esprit"): neither country has states.
+ * - A state of mind or of things ("état d'esprit"): none of the countries has states.
  * - Another town than the home's ("Ville souhaitée").
  */
 const AFRICAN_OTHER_NAME = new RegExp(
@@ -309,7 +334,7 @@ const FRENCH_PAY_WANTED = /pr[ée]tention|souhait|attendu|d[ée]sir|demand|esp[�
 const FRENCH_PAY_HAD = /actuel|pr[ée]c[ée]dent|derni[èe]r|per[çc]u|ancien/u;
 
 /**
- * The field a French label asks for in Ivory Coast or Senegal, or null when it only holds the
+ * The field a French label asks for in French-speaking Africa, or null when it only holds the
  * field's word (`FRENCH_OTHER`). A bare "Salaire" is null too: on a form in Abidjan it is the net pay
  * of the current job, and Your details hold the pay the person wants.
  */

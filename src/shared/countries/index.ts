@@ -6,6 +6,7 @@ import { AR_PACK } from './ar';
 import { AT_PACK } from './at';
 import { BD_PACK } from './bd';
 import { BE_PACK } from './be';
+import { BF_PACK } from './bf';
 import { BO_PACK } from './bo';
 import { BR_PACK } from './br';
 import { BY_PACK } from './by';
@@ -34,6 +35,7 @@ import { KZ_PACK } from './kz';
 import { LI_PACK } from './li';
 import { LU_PACK } from './lu';
 import { MC_PACK } from './mc';
+import { ML_PACK } from './ml';
 import { MX_PACK } from './mx';
 import { MZ_PACK } from './mz';
 import { NI_PACK } from './ni';
@@ -64,6 +66,7 @@ export const COUNTRY_PACKS: Readonly<Record<CountryCode, CountryPack>> = Object.
   AT: countryPackSchema.parse(AT_PACK),
   BD: countryPackSchema.parse(BD_PACK),
   BE: countryPackSchema.parse(BE_PACK),
+  BF: countryPackSchema.parse(BF_PACK),
   BO: countryPackSchema.parse(BO_PACK),
   BR: countryPackSchema.parse(BR_PACK),
   BY: countryPackSchema.parse(BY_PACK),
@@ -92,6 +95,7 @@ export const COUNTRY_PACKS: Readonly<Record<CountryCode, CountryPack>> = Object.
   LI: countryPackSchema.parse(LI_PACK),
   LU: countryPackSchema.parse(LU_PACK),
   MC: countryPackSchema.parse(MC_PACK),
+  ML: countryPackSchema.parse(ML_PACK),
   MX: countryPackSchema.parse(MX_PACK),
   MZ: countryPackSchema.parse(MZ_PACK),
   NI: countryPackSchema.parse(NI_PACK),

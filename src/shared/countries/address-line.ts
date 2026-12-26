@@ -48,6 +48,8 @@ const NUMBER_FIRST: ReadonlySet<CountryCode> = new Set([
   'LU',
   // UPU: "12 AVENUE CHEIKH ANTA DIOP".
   'SN',
+  // UPU: "566 Avenue de la Nation".
+  'BF',
   // UPU: "1 AVENUE DE L HERMITAGE".
   'MC',
 ]);

@@ -6,7 +6,7 @@ author: 'Quanhex'
 tags: ['privacy', 'resumes']
 translationKey: 'alex-in-senegal'
 translatedFrom: null
-draft: true
+draft: false
 ---
 
 Alex could already write your CV and lettre de motivation in French, but filling in a Senegalese application form was still up to you. Those forms ask for your nom and prénoms, for your quartier and région, for your IPRES number, and often for your situation matrimoniale or how many children you have.

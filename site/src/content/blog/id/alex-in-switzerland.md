@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-switzerland
 translatedFrom:
   language: en
-  hash: 83c217ab971cb483
+  hash: 9d4b400263d934be
 draft: false
 ---
 
@@ -71,7 +71,7 @@ Bila Anda tinggal di Swiss dan ada yang tampak salah, beri tahu kami. Email satu
 
 ## Selanjutnya
 
-Dalam rilis yang sama hadir [Jerman](/blog/alex-in-germany), [Austria](/blog/alex-in-austria), [Liechtenstein](/blog/alex-in-liechtenstein), [Luksemburg](/blog/alex-in-luxembourg), dan [Belgia](/blog/alex-in-belgium), masing-masing dengan tulisannya sendiri, sehingga Alex kini berfungsi untuk lamaran di keenam negara itu. Berikutnya, lamaran di negara berbahasa Prancis lainnya, termasuk Prancis, sedang dalam perjalanan.
+Dalam rilis yang sama hadir [Jerman](/blog/alex-in-germany), [Austria](/blog/alex-in-austria), [Liechtenstein](/blog/alex-in-liechtenstein), [Luksemburg](/blog/alex-in-luxembourg), dan [Belgia](/blog/alex-in-belgium), masing-masing dengan tulisannya sendiri, sehingga Alex kini berfungsi untuk lamaran di keenam negara itu. Sejak Alex 2.3.0, Prancis, Monako, Kanada, Haiti, Pantai Gading, dan Senegal juga didukung, dan negara berbahasa Prancis lainnya akan menyusul.
 
 ## Singkatnya
 

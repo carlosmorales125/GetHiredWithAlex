@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-canada
 translatedFrom:
   language: en
-  hash: 25466a9f753763fa
-draft: true
+  hash: bf4224676ca099c1
+draft: false
 ---
 
 Um formulário de candidatura canadiano pode ser igual a um americano. Está muitas vezes nos mesmos sítios de candidaturas, com os mesmos campos para o nome, a morada e o currículo. As diferenças surgem mais abaixo: uma província em vez de um estado, uma pergunta sobre se tem o direito legal de trabalhar no Canadá e um conjunto de perguntas voluntárias sobre quem é que não são as americanas.

@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-germany
 translatedFrom:
   language: en
-  hash: f4147a156c33b197
+  hash: 4a19a6c7da606b83
 draft: false
 ---
 
@@ -71,7 +71,7 @@ Alex كان بيعرف يكتب السي ڤي (Lebenslauf) وجواب التقد
 
 ## الخطوة الجاية
 
-ألمانيا مش لوحدها. جاية في نفس الإصدار مع [النمسا](/blog/alex-in-austria) و[سويسرا](/blog/alex-in-switzerland) و[ليختنشتاين](/blog/alex-in-liechtenstein) و[لوكسمبورج](/blog/alex-in-luxembourg) و[بلجيكا](/blog/alex-in-belgium)، وكل واحدة ليها البوست بتاعها، وبكده Alex دلوقتي شغال مع طلبات الشغل في الست بلاد كلهم. والجاي: طلبات الشغل في باقي البلاد اللي بتتكلم فرنساوي، فرنسا وغيرها، وهي في الطريق.
+ألمانيا مش لوحدها. جاية في نفس الإصدار مع [النمسا](/blog/alex-in-austria) و[سويسرا](/blog/alex-in-switzerland) و[ليختنشتاين](/blog/alex-in-liechtenstein) و[لوكسمبورج](/blog/alex-in-luxembourg) و[بلجيكا](/blog/alex-in-belgium)، وكل واحدة ليها البوست بتاعها، وبكده Alex دلوقتي شغال مع طلبات الشغل في الست بلاد كلهم. ومن أول إصدار Alex 2.3.0 اتضافت كمان فرنسا وموناكو وكندا وهايتي وساحل العاج والسنغال، ولسه فيه بلاد تانية بتتكلم فرنساوي جاية في الطريق.
 
 ## باختصار
 

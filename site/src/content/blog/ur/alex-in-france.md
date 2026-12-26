@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-france
 translatedFrom:
   language: en
-  hash: 42485366b86b2ec1
-draft: true
+  hash: aea883afb84303c9
+draft: false
 ---
 
 فرانسیسی میں آپ کی سی وی (CV) اور کور لیٹر (lettre de motivation) Alex پہلے بھی لکھ سکتی تھی، لیکن فرانس کا درخواست فارم بھرنا آپ ہی کے ذمے تھا۔ یہ فارم خاندانی نام («nom») کے ساتھ پیدائش کے وقت کا خاندانی نام («nom de naissance») پوچھتے ہیں، مطلوبہ تنخواہ کے ساتھ موجودہ تنخواہ بھی، اور کبھی کبھی سوشل سکیورٹی نمبر بھی، اس سے بہت پہلے کہ کسی نے آپ کو نوکری دی ہو۔

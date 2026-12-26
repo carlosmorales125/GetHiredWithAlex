@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-canada
 translatedFrom:
   language: en
-  hash: 25466a9f753763fa
-draft: true
+  hash: bf4224676ca099c1
+draft: false
 ---
 
 カナダの応募フォームは、米国のものとそっくりに見えることがあります。同じ応募サイトにあることも多く、名前、住所、履歴書の欄も同じです。違いはもっと下に出てきます。州は state ではなく province で、カナダで合法的に働けるかどうかの質問があり、あなたが誰かについての任意の質問も、米国のものとは異なります。

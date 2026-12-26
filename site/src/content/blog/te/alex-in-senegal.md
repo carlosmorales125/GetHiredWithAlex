@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-senegal
 translatedFrom:
   language: en
-  hash: 0c126864b0d285fe
-draft: true
+  hash: 660ea2b30ba84dce
+draft: false
 ---
 
 మీ రెజ్యూమ్ (CV), కవర్ లెటర్‌ను (lettre de motivation) Alex ఇంతకు ముందే ఫ్రెంచ్‌లో రాయగలిగేది, కానీ సెనెగల్ దరఖాస్తు ఫారమ్ నింపడం మాత్రం మీ పనిగానే ఉండేది. ఈ ఫారమ్‌లు మీ nom (ఇంటి పేరు), prénoms (ఇంటి పేరు కాని పేర్లు), మీ quartier (పేట), région (ప్రాంతం), మీ IPRES (పెన్షన్ సంస్థ) నంబర్, తరచుగా మీ situation matrimoniale (వైవాహిక స్థితి) లేదా మీకు ఎంతమంది పిల్లలు అనేది అడుగుతాయి.

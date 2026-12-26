@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-ivory-coast
 translatedFrom:
   language: en
-  hash: 58c3ef17cd674804
-draft: true
+  hash: 37c4ebe3609b6ad1
+draft: false
 ---
 
 فرانسیسی میں آپ کی سی وی (CV) اور کور لیٹر (lettre de motivation) Alex پہلے بھی لکھ سکتی تھی، لیکن آئیوری کوسٹ (Côte d'Ivoire) کا درخواست فارم بھرنا آپ ہی کے ذمے تھا۔ یہ فارم آپ کا خاندانی نام (nom) اور باقی نام (prénoms)، شہر (ville)، شہر کا انتظامی حصہ (commune) اور محلہ (quartier)، شناختی دستاویز (pièce d'identité) کا نمبر، اور اکثر ازدواجی حیثیت (situation matrimoniale) پوچھتے ہیں۔

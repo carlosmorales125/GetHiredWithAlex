@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-monaco
 translatedFrom:
   language: en
-  hash: cb0f2e0eb1e78059
-draft: true
+  hash: 755541cb8132fb29
+draft: false
 ---
 
 在摩纳哥工作的人，很多住在法国或意大利，从申请表上就看得出来：表格会问你的国籍、carte de séjour（居留卡）、你在社会保障基金的 matricule（登记号码），有时还问你在公国录用优先顺序中的位置。在此之前，这些都得你自己填。

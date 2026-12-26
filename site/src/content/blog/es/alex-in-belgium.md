@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-belgium
 translatedFrom:
   language: en
-  hash: a2fd1b2c71f6e664
+  hash: e4eabca477636eaf
 draft: false
 ---
 
@@ -71,7 +71,7 @@ Si vives en Bélgica y algo parece incorrecto, cuéntanoslo. Un correo de una l�
 
 ## Qué viene después
 
-En la misma versión llegan [Alemania](/blog/alex-in-germany), [Austria](/blog/alex-in-austria), [Suiza](/blog/alex-in-switzerland), [Liechtenstein](/blog/alex-in-liechtenstein) y [Luxemburgo](/blog/alex-in-luxembourg), cada uno con su propia entrada, así que Alex ya funciona para solicitudes en los seis países. A continuación, vienen en camino las solicitudes en los demás países francófonos, entre ellos Francia.
+En la misma versión llegan [Alemania](/blog/alex-in-germany), [Austria](/blog/alex-in-austria), [Suiza](/blog/alex-in-switzerland), [Liechtenstein](/blog/alex-in-liechtenstein) y [Luxemburgo](/blog/alex-in-luxembourg), cada uno con su propia entrada, así que Alex ya funciona para solicitudes en los seis países. Desde Alex 2.3.0 también funciona en Francia, Mónaco, Canadá, Haití, Costa de Marfil y Senegal, y hay más países francófonos en camino.
 
 ## En resumen
 

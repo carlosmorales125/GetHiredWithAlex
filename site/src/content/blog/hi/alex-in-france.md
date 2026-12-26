@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-france
 translatedFrom:
   language: en
-  hash: 42485366b86b2ec1
-draft: true
+  hash: aea883afb84303c9
+draft: false
 ---
 
 Alex पहले भी फ़्रेंच में आपका रिज़्यूमे (CV) और कवर लेटर (lettre de motivation) लिख सकता था, लेकिन फ़्रांस का आवेदन फ़ॉर्म भरना आपके ही ज़िम्मे था। ये फ़ॉर्म «nom» (उपनाम) के साथ-साथ «nom de naissance» (जन्म के समय का उपनाम) पूछते हैं, चाहे गए वेतन के साथ-साथ मौजूदा वेतन भी, और कभी-कभी सामाजिक सुरक्षा नंबर भी, किसी के आपको नौकरी देने से बहुत पहले।

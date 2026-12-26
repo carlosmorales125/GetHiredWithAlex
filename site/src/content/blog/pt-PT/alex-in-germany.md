@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-germany
 translatedFrom:
   language: en
-  hash: f4147a156c33b197
+  hash: 4a19a6c7da606b83
 draft: false
 ---
 
@@ -71,7 +71,7 @@ Se vive na Alemanha e algo lhe parecer errado, diga-nos. Um e-mail de uma linha 
 
 ## O que se segue
 
-A Alemanha não chega sozinha. Chega na mesma versão que a [Áustria](/blog/alex-in-austria), a [Suíça](/blog/alex-in-switzerland), o [Listenstaine](/blog/alex-in-liechtenstein), o [Luxemburgo](/blog/alex-in-luxembourg) e a [Bélgica](/blog/alex-in-belgium), cada um com a sua própria publicação, pelo que Alex já funciona para candidaturas nos seis países. A seguir, estão a caminho as candidaturas nos restantes países de língua francesa, a França e outros.
+A Alemanha não chega sozinha. Chega na mesma versão que a [Áustria](/blog/alex-in-austria), a [Suíça](/blog/alex-in-switzerland), o [Listenstaine](/blog/alex-in-liechtenstein), o [Luxemburgo](/blog/alex-in-luxembourg) e a [Bélgica](/blog/alex-in-belgium), cada um com a sua própria publicação, pelo que Alex já funciona para candidaturas nos seis países. Desde o Alex 2.3.0, também funciona em França, no Mónaco, no Canadá, no Haiti, na Costa do Marfim e no Senegal, e há mais países de língua francesa a caminho.
 
 ## Em resumo
 

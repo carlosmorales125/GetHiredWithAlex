@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-kazakhstan
 translatedFrom:
   language: en
-  hash: 9c853e5b11a92b1d
+  hash: 6749664b11d26a1b
 draft: false
 ---
 
@@ -72,7 +72,7 @@ Karena itu Data Anda menampilkan catatan saat Kazakhstan menjadi negara tempat t
 
 ## Selanjutnya
 
-Kazakhstan adalah negara keempat belas yang didukung Alex, setelah Amerika Serikat, India, Jepang, Brasil, Mesir, Indonesia, Vietnam, Pakistan, Bangladesh, Tiongkok, Singapura, Rusia, dan Belarus. Kirgizstan hadir bersamaan. Dengan itu, negara-negara yang kami rencanakan untuk formulir berbahasa Rusia sudah selesai. Alex kini juga berfungsi untuk lamaran kerja di [Jerman](/blog/alex-in-germany), Austria, Swiss, Liechtenstein, Luksemburg, dan Belgia. Lamaran kerja di negara-negara berbahasa Prancis, termasuk Prancis, sedang dalam perjalanan.
+Kazakhstan adalah negara keempat belas yang didukung Alex, setelah Amerika Serikat, India, Jepang, Brasil, Mesir, Indonesia, Vietnam, Pakistan, Bangladesh, Tiongkok, Singapura, Rusia, dan Belarus. Kirgizstan hadir bersamaan. Dengan itu, negara-negara yang kami rencanakan untuk formulir berbahasa Rusia sudah selesai. Alex kini juga berfungsi untuk lamaran kerja di [Jerman](/blog/alex-in-germany), Austria, Swiss, Liechtenstein, Luksemburg, dan Belgia. Sejak Alex 2.3.0, Prancis, Monako, Kanada, Haiti, Pantai Gading, dan Senegal juga didukung, dan negara berbahasa Prancis lainnya akan menyusul.
 
 ## Ringkasnya
 

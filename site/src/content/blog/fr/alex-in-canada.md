@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-canada
 translatedFrom:
   language: en
-  hash: 25466a9f753763fa
-draft: true
+  hash: bf4224676ca099c1
+draft: false
 ---
 
 Un formulaire de candidature canadien peut ressembler trait pour trait à un formulaire américain. Il se trouve souvent sur les mêmes sites de candidature, avec les mêmes cases pour votre nom, votre adresse et votre CV. Les différences apparaissent plus bas : une province au lieu d’un État, une question sur votre droit de travailler au Canada, et une série de questions facultatives sur votre identité qui ne sont pas celles des États-Unis.

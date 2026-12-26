@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-monaco
 translatedFrom:
   language: en
-  hash: cb0f2e0eb1e78059
-draft: true
+  hash: 755541cb8132fb29
+draft: false
 ---
 
 Muita gente que trabalha em Mônaco mora na França ou na Itália, e os formulários de candidatura mostram isso: pedem a nacionalidade, a carte de séjour (autorização de residência), a matricule (número de inscrição) nos fundos de seguridade social e, às vezes, o seu lugar na ordem de prioridade de contratação do Principado. Até agora, preencher isso era tarefa sua.

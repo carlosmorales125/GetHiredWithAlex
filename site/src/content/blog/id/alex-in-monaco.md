@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-monaco
 translatedFrom:
   language: en
-  hash: cb0f2e0eb1e78059
-draft: true
+  hash: 755541cb8132fb29
+draft: false
 ---
 
 Banyak orang yang bekerja di Monako tinggal di Prancis atau Italia, dan itu terlihat di formulir lamarannya: formulir itu menanyakan kewarganegaraan, carte de séjour (kartu izin tinggal), matricule (nomor kepesertaan) Anda di dana jaminan sosial, dan kadang posisi Anda dalam urutan prioritas perekrutan di Kepangeranan itu. Sampai sekarang, semuanya harus Anda isi sendiri.

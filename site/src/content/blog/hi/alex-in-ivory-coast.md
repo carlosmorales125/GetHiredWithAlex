@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-ivory-coast
 translatedFrom:
   language: en
-  hash: 58c3ef17cd674804
-draft: true
+  hash: 37c4ebe3609b6ad1
+draft: false
 ---
 
 Alex पहले भी फ़्रेंच में आपका रिज़्यूमे (CV) और कवर लेटर (lettre de motivation) लिख सकता था, लेकिन आइवरी कोस्ट (Côte d'Ivoire) का आवेदन फ़ॉर्म भरना आपके ही ज़िम्मे था। ये फ़ॉर्म आपका nom (उपनाम) और prénoms (दिए गए नाम), आपका ville (शहर), commune (शहर का प्रशासनिक हिस्सा) और quartier (मोहल्ला), आपके pièce d'identité (पहचान पत्र) का नंबर, और अक्सर आपकी situation matrimoniale (वैवाहिक स्थिति) पूछते हैं।

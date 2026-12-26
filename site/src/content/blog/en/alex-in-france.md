@@ -6,7 +6,7 @@ author: 'Quanhex'
 tags: ['privacy', 'resumes']
 translationKey: 'alex-in-france'
 translatedFrom: null
-draft: true
+draft: false
 ---
 
 Alex could already write your CV and lettre de motivation in French, but filling in a French application form was still up to you. Those forms ask for your "nom de naissance" beside your "nom", for the pay you have now beside the pay you want, and sometimes for a social security number long before anyone has hired you.

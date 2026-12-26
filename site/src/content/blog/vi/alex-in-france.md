@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-france
 translatedFrom:
   language: en
-  hash: 42485366b86b2ec1
-draft: true
+  hash: aea883afb84303c9
+draft: false
 ---
 
 Alex vốn đã viết được CV và lettre de motivation (thư xin việc) bằng tiếng Pháp cho bạn, nhưng biểu mẫu ứng tuyển của Pháp thì bạn vẫn phải tự điền. Những biểu mẫu đó hỏi “nom de naissance” (họ tên khi sinh) bên cạnh “nom” (họ), hỏi mức lương hiện tại bên cạnh mức lương bạn mong muốn, và đôi khi hỏi cả số an sinh xã hội từ rất lâu trước khi có ai tuyển bạn.

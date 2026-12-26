@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-ivory-coast
 translatedFrom:
   language: en
-  hash: 58c3ef17cd674804
-draft: true
+  hash: 37c4ebe3609b6ad1
+draft: false
 ---
 
 Alex já escrevia seu currículo e sua carta de apresentação (lettre de motivation) em francês, mas preencher um formulário de candidatura na Costa do Marfim ainda era tarefa sua. Esses formulários pedem seu nom (sobrenome) e seus prénoms (nomes), sua ville (cidade), commune (município) e quartier (bairro), o número da sua pièce d'identité (documento de identidade) e, muitas vezes, sua situation matrimoniale (estado civil).

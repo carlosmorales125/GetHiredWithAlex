@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-senegal
 translatedFrom:
   language: en
-  hash: 0c126864b0d285fe
-draft: true
+  hash: 660ea2b30ba84dce
+draft: false
 ---
 
 Alex আগেও ফরাসিতে আপনার জীবনবৃত্তান্ত (CV) আর কভার লেটার (lettre de motivation) লিখতে পারত, কিন্তু সেনেগালের আবেদন ফর্ম পূরণ করার দায় ছিল আপনারই। এসব ফর্ম চায় আপনার nom (পদবি) ও prénoms (পদবি ছাড়া বাকি নাম), আপনার quartier (পাড়া) ও région (অঞ্চল), আপনার IPRES (পেনশন সংস্থা) নম্বর, আর প্রায়ই আপনার situation matrimoniale (বৈবাহিক অবস্থা) বা আপনার কয়টি সন্তান।

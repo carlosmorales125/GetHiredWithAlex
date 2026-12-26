@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-ivory-coast
 translatedFrom:
   language: en
-  hash: 58c3ef17cd674804
-draft: true
+  hash: 37c4ebe3609b6ad1
+draft: false
 ---
 
 これまでも Alex でフランス語の CV（履歴書）と lettre de motivation（カバーレター）は作れましたが、コートジボワールの応募フォームの入力はご自分でするしかありませんでした。こうしたフォームは、nom（姓）と prénoms（すべての名）、ville（市）、commune（市町村）、quartier（地区）、pièce d'identité（身分証明書）の番号、そして多くの場合、situation matrimoniale（婚姻状況）も尋ねます。

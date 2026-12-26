@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-monaco
 translatedFrom:
   language: en
-  hash: cb0f2e0eb1e78059
-draft: true
+  hash: 755541cb8132fb29
+draft: false
 ---
 
 Viele Menschen, die in Monaco arbeiten, leben in Frankreich oder Italien, und das merkt man den Bewerbungsformularen an: Sie fragen nach Ihrer Staatsangehörigkeit, Ihrer Carte de séjour (Aufenthaltskarte), Ihrer Matricule (Versichertennummer) bei den Sozialkassen und manchmal nach Ihrem Rang in der Einstellungsreihenfolge des Fürstentums. Bisher war das Ausfüllen Ihre Sache.

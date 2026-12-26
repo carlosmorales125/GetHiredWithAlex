@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-kyrgyzstan
 translatedFrom:
   language: en
-  hash: ec51215d8a533d33
+  hash: 038feefea2574848
 draft: false
 ---
 
@@ -73,7 +73,7 @@ Por isso Seus dados mostram um aviso quando o Quirguistão é o país onde você
 
 ## O que vem a seguir
 
-O Quirguistão é o décimo quinto país com que o Alex funciona, depois dos Estados Unidos, Índia, Japão, Brasil, Egito, Indonésia, Vietnã, Paquistão, Bangladesh, China, Singapura, Rússia, Belarus e Cazaquistão. Com ele, os países que planejamos para formulários em russo ficam prontos. O Alex agora também funciona para candidaturas na [Alemanha](/blog/alex-in-germany), na Áustria, na Suíça, em Liechtenstein, em Luxemburgo e na Bélgica. As candidaturas nos países francófonos, como a França, estão a caminho.
+O Quirguistão é o décimo quinto país com que o Alex funciona, depois dos Estados Unidos, Índia, Japão, Brasil, Egito, Indonésia, Vietnã, Paquistão, Bangladesh, China, Singapura, Rússia, Belarus e Cazaquistão. Com ele, os países que planejamos para formulários em russo ficam prontos. O Alex agora também funciona para candidaturas na [Alemanha](/blog/alex-in-germany), na Áustria, na Suíça, em Liechtenstein, em Luxemburgo e na Bélgica. Desde o Alex 2.3.0, também funciona na França, em Mônaco, no Canadá, no Haiti, na Costa do Marfim e no Senegal, e mais países de língua francesa estão a caminho.
 
 ## Em resumo
 

@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-ivory-coast
 translatedFrom:
   language: en
-  hash: 58c3ef17cd674804
-draft: true
+  hash: 37c4ebe3609b6ad1
+draft: false
 ---
 
 Ihren Lebenslauf und Ihr Anschreiben (lettre de motivation) auf Französisch konnte Alex schon schreiben, das Bewerbungsformular in der Elfenbeinküste blieb aber Ihre Sache. Diese Formulare fragen nach Nom (Nachname) und Prénoms (Vornamen), nach Ville (Stadt), Commune (Gemeinde) und Quartier (Stadtviertel), nach der Nummer Ihrer Pièce d'identité (Ausweis) und oft nach Ihrer Situation matrimoniale (Familienstand).

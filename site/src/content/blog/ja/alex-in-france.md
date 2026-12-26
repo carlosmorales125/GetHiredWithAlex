@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-france
 translatedFrom:
   language: en
-  hash: 42485366b86b2ec1
-draft: true
+  hash: aea883afb84303c9
+draft: false
 ---
 
 これまでも Alex でフランス語の CV（履歴書）と lettre de motivation（カバーレター）は作れましたが、フランスの応募フォームの入力はご自分でするしかありませんでした。こうしたフォームは、「nom」（姓）と並べて「nom de naissance」（出生時の名前）を、希望給与と並べて現在の給与を、そしてときには採用が決まるずっと前から社会保障番号を尋ねます。

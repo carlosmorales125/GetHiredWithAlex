@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-senegal
 translatedFrom:
   language: en
-  hash: 0c126864b0d285fe
-draft: true
+  hash: 660ea2b30ba84dce
+draft: false
 ---
 
 Alex 早就能用法语为你写 CV（简历）和 lettre de motivation（求职信），但塞内加尔的申请表以前还得你自己填。这些表格会问你的 nom（姓）和 prénoms（所有的名）、quartier（街区）和 région（大区）、IPRES（养老金机构）号码，而且常常还问你的 situation matrimoniale（婚姻状况）或有几个孩子。

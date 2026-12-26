@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-ivory-coast
 translatedFrom:
   language: en
-  hash: 58c3ef17cd674804
-draft: true
+  hash: 37c4ebe3609b6ad1
+draft: false
 ---
 
 من زمان وAlex يقدر يكتبلك السي ڤي (CV) وجواب التقديم (lettre de motivation) بالفرنساوي، بس إنك تملا استمارة تقديم في ساحل العاج ده كان لسه عليك إنت. والاستمارات دي بتطلب اسم العيلة (nom) والأسامي الشخصية (prénoms)، والمدينة (ville) والبلدية (commune) والحي (quartier)، ورقم إثبات الشخصية (pièce d'identité)، وكتير بتسأل عن الحالة الاجتماعية (situation matrimoniale).

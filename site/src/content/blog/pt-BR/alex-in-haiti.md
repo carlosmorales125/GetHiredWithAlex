@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-haiti
 translatedFrom:
   language: en
-  hash: af1a508f8e296a1e
-draft: true
+  hash: c3387650b85c7187
+draft: false
 ---
 
 Alex já escrevia seu currículo e sua carta de apresentação em francês, mas preencher um formulário de candidatura haitiano ainda era tarefa sua. Esses formulários pedem o NIF (número de identificação fiscal) ou o número de identificação nacional, um endereço com a commune (município) e o département (departamento) e, muitas vezes, detalhes da sua família que não têm nada a ver com o emprego.

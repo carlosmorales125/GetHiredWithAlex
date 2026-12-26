@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-belgium
 translatedFrom:
   language: en
-  hash: a2fd1b2c71f6e664
+  hash: e4eabca477636eaf
 draft: false
 ---
 
@@ -71,7 +71,7 @@ Nếu bạn sống ở Bỉ và thấy điều gì không đúng, hãy cho chún
 
 ## Tiếp theo
 
-Bỉ không phải nước duy nhất. Bỉ ra mắt trong cùng bản phát hành với [Đức](/blog/alex-in-germany), [Áo](/blog/alex-in-austria), [Thụy Sĩ](/blog/alex-in-switzerland), [Liechtenstein](/blog/alex-in-liechtenstein) và [Luxembourg](/blog/alex-in-luxembourg), mỗi nước có bài viết riêng, nên giờ đây Alex hỗ trợ hồ sơ xin việc ở cả sáu nước. Tiếp theo, hỗ trợ hồ sơ xin việc ở các nước nói tiếng Pháp khác, trong đó có Pháp, đang được chuẩn bị.
+Bỉ không phải nước duy nhất. Bỉ ra mắt trong cùng bản phát hành với [Đức](/blog/alex-in-germany), [Áo](/blog/alex-in-austria), [Thụy Sĩ](/blog/alex-in-switzerland), [Liechtenstein](/blog/alex-in-liechtenstein) và [Luxembourg](/blog/alex-in-luxembourg), mỗi nước có bài viết riêng, nên giờ đây Alex hỗ trợ hồ sơ xin việc ở cả sáu nước. Từ Alex 2.3.0, Pháp, Monaco, Canada, Haiti, Bờ Biển Ngà và Senegal cũng được hỗ trợ, và nhiều nước nói tiếng Pháp khác đang được chuẩn bị.
 
 ## Tóm lại
 

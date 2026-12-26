@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-haiti
 translatedFrom:
   language: en
-  hash: af1a508f8e296a1e
-draft: true
+  hash: c3387650b85c7187
+draft: false
 ---
 
 Ihren Lebenslauf und Ihr Anschreiben auf Französisch konnte Alex schon schreiben, das haitianische Bewerbungsformular blieb aber Ihre Sache. Diese Formulare fragen nach Ihrem NIF (Steuernummer) oder Ihrer nationalen Identifikationsnummer, nach einer Adresse mit Commune (Gemeinde) und Département und oft nach Einzelheiten zu Ihrer Familie, die nichts mit der Stelle zu tun haben.

@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-senegal
 translatedFrom:
   language: en
-  hash: 0c126864b0d285fe
-draft: true
+  hash: 660ea2b30ba84dce
+draft: false
 ---
 
 من زمان وAlex يقدر يكتبلك السي ڤي (CV) وجواب التقديم (lettre de motivation) بالفرنساوي، بس إنك تملا استمارة تقديم سنغالية ده كان لسه عليك إنت. والاستمارات دي بتطلب اسم العيلة (nom) والأسامي الشخصية (prénoms)، والحي (quartier) والإقليم (région)، ورقمك في صندوق المعاشات IPRES، وكتير بتسأل عن الحالة الاجتماعية (situation matrimoniale) أو عندك كام ولد وبنت.

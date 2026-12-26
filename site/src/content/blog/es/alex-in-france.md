@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-france
 translatedFrom:
   language: en
-  hash: 42485366b86b2ec1
-draft: true
+  hash: aea883afb84303c9
+draft: false
 ---
 
 Alex ya podía escribir tu CV y tu carta de presentación (lettre de motivation) en francés, pero rellenar un formulario de solicitud francés seguía siendo cosa tuya. Esos formularios piden tu «nom de naissance» (apellido de nacimiento) junto a tu «nom» (apellido), el sueldo que tienes ahora junto al que quieres y, a veces, un número de seguridad social mucho antes de que alguien te haya contratado.

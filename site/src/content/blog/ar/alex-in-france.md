@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-france
 translatedFrom:
   language: en
-  hash: 42485366b86b2ec1
-draft: true
+  hash: aea883afb84303c9
+draft: false
 ---
 
 كان بوسع Alex من قبل أن يكتب سيرتك الذاتية (CV) وخطاب التقديم (lettre de motivation) بالفرنسية، أما ملء استمارة تقديم فرنسية فكان مهمتك أنت. وتطلب هذه الاستمارات «nom de naissance» (الاسم عند الولادة) إلى جانب «nom» (اسم العائلة)، والأجر الذي تتقاضاه الآن إلى جانب الأجر الذي تطلبه، وأحيانًا رقم الضمان الاجتماعي قبل أن يوظّفك أحد بوقت طويل.

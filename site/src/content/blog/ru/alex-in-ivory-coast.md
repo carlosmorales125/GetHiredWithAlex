@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-ivory-coast
 translatedFrom:
   language: en
-  hash: 58c3ef17cd674804
-draft: true
+  hash: 37c4ebe3609b6ad1
+draft: false
 ---
 
 Резюме и сопроводительное письмо (lettre de motivation) на французском с Alex можно было подготовить и раньше, а вот анкету в Кот-д’Ивуаре приходилось заполнять вам. Такие анкеты спрашивают nom (фамилию) и prénoms (имена), ville (город), commune (коммуну) и quartier (квартал), номер pièce d'identité (удостоверения личности), а часто и situation matrimoniale (семейное положение).

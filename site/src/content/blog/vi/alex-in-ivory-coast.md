@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-ivory-coast
 translatedFrom:
   language: en
-  hash: 58c3ef17cd674804
-draft: true
+  hash: 37c4ebe3609b6ad1
+draft: false
 ---
 
 Alex vốn đã viết được CV và lettre de motivation (thư xin việc) bằng tiếng Pháp cho bạn, nhưng biểu mẫu ứng tuyển ở Bờ Biển Ngà (Côte d'Ivoire) thì bạn vẫn phải tự điền. Những biểu mẫu đó hỏi nom (họ) và prénoms (tất cả tên), ville (thành phố), commune (xã) và quartier (khu phố), số của pièce d'identité (giấy tờ tùy thân), và thường cả situation matrimoniale (tình trạng hôn nhân) của bạn.

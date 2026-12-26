@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-kazakhstan
 translatedFrom:
   language: en
-  hash: 9c853e5b11a92b1d
+  hash: 6749664b11d26a1b
 draft: false
 ---
 
@@ -72,7 +72,7 @@ Vì vậy, Thông tin của bạn hiển thị một ghi chú khi Kazakhstan là
 
 ## Tiếp theo là gì
 
-Kazakhstan là quốc gia thứ mười bốn mà Alex hỗ trợ, sau Mỹ, Ấn Độ, Nhật Bản, Brazil, Ai Cập, Indonesia, Việt Nam, Pakistan, Bangladesh, Trung Quốc, Singapore, Nga và Belarus. Kyrgyzstan ra mắt cùng lúc. Với nước này, các quốc gia chúng tôi lên kế hoạch cho biểu mẫu tiếng Nga đã hoàn tất. Alex giờ đây cũng hoạt động cho các đơn xin việc tại [Đức](/blog/alex-in-germany), Áo, Thụy Sĩ, Liechtenstein, Luxembourg và Bỉ. Đơn xin việc tại các nước nói tiếng Pháp, trong đó có Pháp, đang trên đường tới.
+Kazakhstan là quốc gia thứ mười bốn mà Alex hỗ trợ, sau Mỹ, Ấn Độ, Nhật Bản, Brazil, Ai Cập, Indonesia, Việt Nam, Pakistan, Bangladesh, Trung Quốc, Singapore, Nga và Belarus. Kyrgyzstan ra mắt cùng lúc. Với nước này, các quốc gia chúng tôi lên kế hoạch cho biểu mẫu tiếng Nga đã hoàn tất. Alex giờ đây cũng hoạt động cho các đơn xin việc tại [Đức](/blog/alex-in-germany), Áo, Thụy Sĩ, Liechtenstein, Luxembourg và Bỉ. Từ Alex 2.3.0, Pháp, Monaco, Canada, Haiti, Bờ Biển Ngà và Senegal cũng được hỗ trợ, và nhiều nước nói tiếng Pháp khác đang được chuẩn bị.
 
 ## Tóm lại
 

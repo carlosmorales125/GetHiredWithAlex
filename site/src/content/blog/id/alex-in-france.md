@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-france
 translatedFrom:
   language: en
-  hash: 42485366b86b2ec1
-draft: true
+  hash: aea883afb84303c9
+draft: false
 ---
 
 Alex sudah bisa menulis CV dan lettre de motivation (surat lamaran) Anda dalam bahasa Prancis, tetapi formulir lamaran Prancis masih harus Anda isi sendiri. Formulir itu menanyakan “nom de naissance” (nama saat lahir) di samping “nom” (nama keluarga), gaji Anda saat ini di samping gaji yang Anda harapkan, dan kadang nomor jaminan sosial jauh sebelum ada yang mempekerjakan Anda.

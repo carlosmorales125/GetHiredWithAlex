@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-ivory-coast
 translatedFrom:
   language: en
-  hash: 58c3ef17cd674804
-draft: true
+  hash: 37c4ebe3609b6ad1
+draft: false
 ---
 
 Alex sudah bisa menulis CV dan lettre de motivation (surat lamaran) Anda dalam bahasa Prancis, tetapi formulir lamaran di Pantai Gading (Côte d'Ivoire) masih harus Anda isi sendiri. Formulir itu menanyakan nom (nama keluarga) dan prénoms (semua nama depan), ville (kota), commune (kotamadya), dan quartier (lingkungan), nomor pièce d'identité (dokumen identitas), dan sering juga situation matrimoniale (status perkawinan) Anda.

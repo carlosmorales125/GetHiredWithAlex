@@ -6,7 +6,7 @@ author: 'Quanhex'
 tags: ['privacy', 'resumes']
 translationKey: 'alex-in-canada'
 translatedFrom: null
-draft: true
+draft: false
 ---
 
 A Canadian application form can look just like an American one. It is often on the same application sites, with the same boxes for your name, address and resume. The differences come further down: a province instead of a state, a question about whether you are legally entitled to work in Canada, and a set of voluntary questions about who you are that aren't the American ones.

@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-france
 translatedFrom:
   language: en
-  hash: 42485366b86b2ec1
-draft: true
+  hash: aea883afb84303c9
+draft: false
 ---
 
 Alex savait déjà rédiger votre CV et votre lettre de motivation en français, mais le formulaire de candidature français restait à votre charge. Ces formulaires demandent votre « nom de naissance » à côté de votre « nom », votre rémunération actuelle à côté de celle que vous souhaitez, et parfois un numéro de sécurité sociale bien avant toute embauche.

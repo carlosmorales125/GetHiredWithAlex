@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-germany
 translatedFrom:
   language: en
-  hash: f4147a156c33b197
+  hash: 4a19a6c7da606b83
 draft: false
 ---
 
@@ -71,7 +71,7 @@ Alex যে তথ্য রাখে তা আপনার কম্পিউ�
 
 ## পরবর্তী ধাপ
 
-জার্মানি একা নয়। একই রিলিজে আসছে [অস্ট্রিয়া](/blog/alex-in-austria), [সুইজারল্যান্ড](/blog/alex-in-switzerland), [লিখটেনস্টাইন](/blog/alex-in-liechtenstein), [লুক্সেমবার্গ](/blog/alex-in-luxembourg) আর [বেলজিয়াম](/blog/alex-in-belgium), প্রতিটির নিজস্ব পোস্টসহ, তাই Alex এখন ছয়টি দেশের চাকরির আবেদনেই কাজ করে। এরপর আসছে বাকি ফরাসিভাষী দেশগুলোর, ফ্রান্স ও অন্যদের, চাকরির আবেদন।
+জার্মানি একা নয়। একই রিলিজে আসছে [অস্ট্রিয়া](/blog/alex-in-austria), [সুইজারল্যান্ড](/blog/alex-in-switzerland), [লিখটেনস্টাইন](/blog/alex-in-liechtenstein), [লুক্সেমবার্গ](/blog/alex-in-luxembourg) আর [বেলজিয়াম](/blog/alex-in-belgium), প্রতিটির নিজস্ব পোস্টসহ, তাই Alex এখন ছয়টি দেশের চাকরির আবেদনেই কাজ করে। Alex 2.3.0 থেকে ফ্রান্স, মোনাকো, কানাডা, হাইতি, আইভরি কোস্ট আর সেনেগালের চাকরির আবেদনেও কাজ করে, আর আরও ফরাসিভাষী দেশ আসছে।
 
 ## সংক্ষেপে
 

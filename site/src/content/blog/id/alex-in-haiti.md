@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-haiti
 translatedFrom:
   language: en
-  hash: af1a508f8e296a1e
-draft: true
+  hash: c3387650b85c7187
+draft: false
 ---
 
 Alex sudah bisa menulis CV dan surat lamaran Anda dalam bahasa Prancis, tetapi formulir lamaran Haiti masih harus Anda isi sendiri. Formulir itu menanyakan NIF (nomor pajak) atau nomor identitas nasional Anda, alamat dengan commune (kotamadya) dan département (wilayah setingkat provinsi), dan sering juga rincian tentang keluarga Anda yang tidak ada hubungannya dengan pekerjaan itu.

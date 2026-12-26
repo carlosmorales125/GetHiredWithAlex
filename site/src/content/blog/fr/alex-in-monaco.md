@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-monaco
 translatedFrom:
   language: en
-  hash: cb0f2e0eb1e78059
-draft: true
+  hash: 755541cb8132fb29
+draft: false
 ---
 
 Beaucoup de personnes qui travaillent à Monaco vivent en France ou en Italie, et les formulaires de candidature s’en ressentent : ils demandent votre nationalité, votre carte de séjour, votre matricule aux caisses sociales et parfois votre rang dans l’ordre de priorité d’embauche de la Principauté. Jusqu’ici, les remplir restait à votre charge.

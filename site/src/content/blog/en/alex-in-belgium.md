@@ -67,7 +67,7 @@ If you live in Belgium and something looks wrong, please tell us. A one-line ema
 
 ## What's next
 
-Belgium is not alone. It comes in the same release as [Germany](/blog/alex-in-germany), [Austria](/blog/alex-in-austria), [Switzerland](/blog/alex-in-switzerland), [Liechtenstein](/blog/alex-in-liechtenstein) and [Luxembourg](/blog/alex-in-luxembourg), each with its own post, so Alex now works for job applications in all six. Next, job applications in the other French-speaking countries, France and others, are on the way.
+Belgium is not alone. It comes in the same release as [Germany](/blog/alex-in-germany), [Austria](/blog/alex-in-austria), [Switzerland](/blog/alex-in-switzerland), [Liechtenstein](/blog/alex-in-liechtenstein) and [Luxembourg](/blog/alex-in-luxembourg), each with its own post, so Alex now works for job applications in all six. Since Alex 2.3.0, France, Monaco, Canada, Haiti, Ivory Coast and Senegal work too, and more French-speaking countries are on the way.
 
 ## In short
 

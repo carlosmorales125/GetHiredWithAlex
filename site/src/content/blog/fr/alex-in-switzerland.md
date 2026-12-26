@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-switzerland
 translatedFrom:
   language: en
-  hash: 83c217ab971cb483
+  hash: 9d4b400263d934be
 draft: false
 ---
 
@@ -71,7 +71,7 @@ Si vous vivez en Suisse et que quelque chose vous semble faux, dites-le-nous. Un
 
 ## La suite
 
-La Suisse n’est pas seule. Elle arrive dans la même version que [l’Allemagne](/blog/alex-in-germany), [l’Autriche](/blog/alex-in-austria), [le Liechtenstein](/blog/alex-in-liechtenstein), [le Luxembourg](/blog/alex-in-luxembourg) et [la Belgique](/blog/alex-in-belgium), chacun avec son propre article : Alex fonctionne donc désormais pour les candidatures dans ces six pays. Prochaine étape : les candidatures dans les autres pays francophones, dont la France.
+La Suisse n’est pas seule. Elle arrive dans la même version que [l’Allemagne](/blog/alex-in-germany), [l’Autriche](/blog/alex-in-austria), [le Liechtenstein](/blog/alex-in-liechtenstein), [le Luxembourg](/blog/alex-in-luxembourg) et [la Belgique](/blog/alex-in-belgium), chacun avec son propre article : Alex fonctionne donc désormais pour les candidatures dans ces six pays. Depuis Alex 2.3.0, la France, Monaco, le Canada, Haïti, la Côte d’Ivoire et le Sénégal sont aussi pris en charge, et d’autres pays francophones suivront.
 
 ## En bref
 

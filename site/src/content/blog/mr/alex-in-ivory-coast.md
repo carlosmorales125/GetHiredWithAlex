@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-ivory-coast
 translatedFrom:
   language: en
-  hash: 58c3ef17cd674804
-draft: true
+  hash: 37c4ebe3609b6ad1
+draft: false
 ---
 
 फ्रेंचमध्ये रेझ्युमे (CV) आणि कव्हर लेटर (lettre de motivation) Alex च्या मदतीने आधीही तयार होत होते, पण आयव्हरी कोस्टमधील (Côte d'Ivoire) अर्जाचा फॉर्म भरण्याचे काम तुमच्यावरच होते. हे फॉर्म तुमचे nom (आडनाव) आणि prénoms (आडनावाव्यतिरिक्तची नावे), तुमचे ville (शहर), commune (शहराचा प्रशासकीय भाग) आणि quartier (वस्ती), तुमच्या pièce d'identité (ओळखपत्र) चा क्रमांक, आणि बऱ्याचदा तुमची situation matrimoniale (वैवाहिक स्थिती) विचारतात.

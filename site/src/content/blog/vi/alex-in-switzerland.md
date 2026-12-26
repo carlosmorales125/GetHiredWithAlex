@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-switzerland
 translatedFrom:
   language: en
-  hash: 83c217ab971cb483
+  hash: 9d4b400263d934be
 draft: false
 ---
 
@@ -71,7 +71,7 @@ Nếu bạn sống ở Thụy Sĩ và thấy điều gì không đúng, hãy cho
 
 ## Tiếp theo
 
-Thụy Sĩ không phải nước duy nhất. Thụy Sĩ ra mắt trong cùng bản phát hành với [Đức](/blog/alex-in-germany), [Áo](/blog/alex-in-austria), [Liechtenstein](/blog/alex-in-liechtenstein), [Luxembourg](/blog/alex-in-luxembourg) và [Bỉ](/blog/alex-in-belgium), mỗi nước có bài viết riêng, nên giờ đây Alex hỗ trợ hồ sơ xin việc ở cả sáu nước. Tiếp theo, hỗ trợ hồ sơ xin việc ở các nước nói tiếng Pháp khác, trong đó có Pháp, đang được chuẩn bị.
+Thụy Sĩ không phải nước duy nhất. Thụy Sĩ ra mắt trong cùng bản phát hành với [Đức](/blog/alex-in-germany), [Áo](/blog/alex-in-austria), [Liechtenstein](/blog/alex-in-liechtenstein), [Luxembourg](/blog/alex-in-luxembourg) và [Bỉ](/blog/alex-in-belgium), mỗi nước có bài viết riêng, nên giờ đây Alex hỗ trợ hồ sơ xin việc ở cả sáu nước. Từ Alex 2.3.0, Pháp, Monaco, Canada, Haiti, Bờ Biển Ngà và Senegal cũng được hỗ trợ, và nhiều nước nói tiếng Pháp khác đang được chuẩn bị.
 
 ## Tóm lại
 

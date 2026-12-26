@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-monaco
 translatedFrom:
   language: en
-  hash: cb0f2e0eb1e78059
-draft: true
+  hash: 755541cb8132fb29
+draft: false
 ---
 
 Nhiều người làm việc ở Monaco lại sống ở Pháp hoặc Ý, và biểu mẫu ứng tuyển cho thấy điều đó: chúng hỏi quốc tịch, carte de séjour (thẻ cư trú), matricule (số đăng ký) của bạn tại các quỹ an sinh xã hội, và đôi khi cả vị trí của bạn trong thứ tự ưu tiên tuyển dụng của Công quốc. Cho đến nay, bạn vẫn phải tự điền.

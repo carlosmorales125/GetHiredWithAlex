@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-senegal
 translatedFrom:
   language: en
-  hash: 0c126864b0d285fe
-draft: true
+  hash: 660ea2b30ba84dce
+draft: false
 ---
 
 Alex vốn đã viết được CV và lettre de motivation (thư xin việc) bằng tiếng Pháp cho bạn, nhưng biểu mẫu ứng tuyển của Senegal thì bạn vẫn phải tự điền. Những biểu mẫu đó hỏi nom (họ) và prénoms (tất cả tên), quartier (khu phố) và région (vùng), số IPRES (quỹ hưu trí), và thường cả situation matrimoniale (tình trạng hôn nhân) hoặc bạn có mấy con.

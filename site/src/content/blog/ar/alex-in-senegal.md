@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-senegal
 translatedFrom:
   language: en
-  hash: 0c126864b0d285fe
-draft: true
+  hash: 660ea2b30ba84dce
+draft: false
 ---
 
 كان بوسع Alex من قبل أن يكتب سيرتك الذاتية (CV) وخطاب التقديم (lettre de motivation) بالفرنسية، أما ملء استمارة تقديم سنغالية فكان مهمتك أنت. وتطلب هذه الاستمارات اسم العائلة (nom) والأسماء الشخصية (prénoms)، والحي (quartier) والإقليم (région)، ورقمك لدى صندوق التقاعد IPRES، وكثيرًا ما تسأل عن الحالة الاجتماعية (situation matrimoniale) أو عدد أطفالك.

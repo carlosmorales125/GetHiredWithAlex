@@ -6,7 +6,7 @@ author: 'Quanhex'
 tags: ['privacy', 'resumes']
 translationKey: 'alex-in-haiti'
 translatedFrom: null
-draft: true
+draft: false
 ---
 
 Alex could already write your CV and cover letter in French, but filling in a Haitian application form was still up to you. Those forms ask for your NIF or your national identification number, for an address with its commune and département, and often for details of your family that have nothing to do with the job.

@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-haiti
 translatedFrom:
   language: en
-  hash: af1a508f8e296a1e
-draft: true
+  hash: c3387650b85c7187
+draft: false
 ---
 
 これまでも Alex でフランス語の CV（履歴書）とカバーレターは作れましたが、ハイチの応募フォームの入力はご自分でするしかありませんでした。こうしたフォームは、NIF（納税者番号）または国民識別番号、commune（市町村）と département（県）を含む住所、そして多くの場合、仕事とは何の関係もない家族の詳細まで尋ねます。

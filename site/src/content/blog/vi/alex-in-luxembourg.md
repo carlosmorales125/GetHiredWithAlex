@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-luxembourg
 translatedFrom:
   language: en
-  hash: 4a013b2dd4e1a5b6
+  hash: 3239238022cf5293
 draft: false
 ---
 
@@ -71,7 +71,7 @@ Nếu bạn sống ở Luxembourg và thấy điều gì không đúng, hãy cho
 
 ## Tiếp theo
 
-Luxembourg không phải nước duy nhất. Luxembourg ra mắt trong cùng bản phát hành với [Đức](/blog/alex-in-germany), [Áo](/blog/alex-in-austria), [Thụy Sĩ](/blog/alex-in-switzerland), [Liechtenstein](/blog/alex-in-liechtenstein) và [Bỉ](/blog/alex-in-belgium), mỗi nước có bài viết riêng, nên giờ đây Alex hỗ trợ hồ sơ xin việc ở cả sáu nước. Tiếp theo, hỗ trợ hồ sơ xin việc ở các nước nói tiếng Pháp khác, trong đó có Pháp, đang được chuẩn bị.
+Luxembourg không phải nước duy nhất. Luxembourg ra mắt trong cùng bản phát hành với [Đức](/blog/alex-in-germany), [Áo](/blog/alex-in-austria), [Thụy Sĩ](/blog/alex-in-switzerland), [Liechtenstein](/blog/alex-in-liechtenstein) và [Bỉ](/blog/alex-in-belgium), mỗi nước có bài viết riêng, nên giờ đây Alex hỗ trợ hồ sơ xin việc ở cả sáu nước. Từ Alex 2.3.0, Pháp, Monaco, Canada, Haiti, Bờ Biển Ngà và Senegal cũng được hỗ trợ, và nhiều nước nói tiếng Pháp khác đang được chuẩn bị.
 
 ## Tóm lại
 

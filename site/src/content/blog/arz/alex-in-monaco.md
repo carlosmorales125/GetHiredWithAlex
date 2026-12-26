@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-monaco
 translatedFrom:
   language: en
-  hash: cb0f2e0eb1e78059
-draft: true
+  hash: 755541cb8132fb29
+draft: false
 ---
 
 ناس كتير بتشتغل في موناكو عايشة في فرنسا أو إيطاليا، وده باين في استمارات التقديم: بتسأل عن جنسيتك، وكارت الإقامة (carte de séjour)، ورقم تسجيلك (matricule) في صناديق التأمينات الاجتماعية، وساعات عن ترتيبك في أولوية التوظيف في الإمارة. ولحد دلوقتي ملوها كان عليك إنت.

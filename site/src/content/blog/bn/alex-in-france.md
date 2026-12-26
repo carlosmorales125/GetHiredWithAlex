@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-france
 translatedFrom:
   language: en
-  hash: 42485366b86b2ec1
-draft: true
+  hash: aea883afb84303c9
+draft: false
 ---
 
 Alex আগেও ফরাসিতে আপনার জীবনবৃত্তান্ত (CV) আর কভার লেটার (lettre de motivation) লিখতে পারত, কিন্তু ফ্রান্সের আবেদন ফর্ম পূরণ করার দায় ছিল আপনারই। এসব ফর্ম «nom» (পদবি)-এর পাশে «nom de naissance» (জন্মের সময়ের পদবি) চায়, আপনি যে বেতন চান তার পাশে এখনকার বেতন চায়, আর কখনো কখনো কেউ আপনাকে চাকরি দেওয়ার অনেক আগেই সামাজিক নিরাপত্তা নম্বরও চায়।

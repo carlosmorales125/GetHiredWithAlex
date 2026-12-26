@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-luxembourg
 translatedFrom:
   language: en
-  hash: 4a013b2dd4e1a5b6
+  hash: 3239238022cf5293
 draft: false
 ---
 
@@ -71,7 +71,7 @@ draft: false
 
 ## ما التالي
 
-لوكسمبورغ ليست وحدها. فهي تصل في الإصدار نفسه مع [ألمانيا](/blog/alex-in-germany) و[النمسا](/blog/alex-in-austria) و[سويسرا](/blog/alex-in-switzerland) و[ليختنشتاين](/blog/alex-in-liechtenstein) و[بلجيكا](/blog/alex-in-belgium)، ولكلٍّ منها منشورها الخاص، فيعمل Alex الآن مع طلبات التوظيف في البلدان الستة كلها. والتالي: طلبات التوظيف في البلدان الأخرى الناطقة بالفرنسية، كفرنسا وغيرها، وهي في الطريق.
+لوكسمبورغ ليست وحدها. فهي تصل في الإصدار نفسه مع [ألمانيا](/blog/alex-in-germany) و[النمسا](/blog/alex-in-austria) و[سويسرا](/blog/alex-in-switzerland) و[ليختنشتاين](/blog/alex-in-liechtenstein) و[بلجيكا](/blog/alex-in-belgium)، ولكلٍّ منها منشورها الخاص، فيعمل Alex الآن مع طلبات التوظيف في البلدان الستة كلها. ومنذ إصدار Alex 2.3.0 أُضيفت أيضًا فرنسا وموناكو وكندا وهايتي وساحل العاج والسنغال، ومزيد من البلدان الناطقة بالفرنسية في الطريق.
 
 ## باختصار
 

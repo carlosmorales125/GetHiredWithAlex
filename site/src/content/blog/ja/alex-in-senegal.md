@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-senegal
 translatedFrom:
   language: en
-  hash: 0c126864b0d285fe
-draft: true
+  hash: 660ea2b30ba84dce
+draft: false
 ---
 
 これまでも Alex でフランス語の CV（履歴書）と lettre de motivation（カバーレター）は作れましたが、セネガルの応募フォームの入力はご自分でするしかありませんでした。こうしたフォームは、nom（姓）と prénoms（すべての名）、quartier（地区）と région（州）、IPRES（年金機関）の番号、そして多くの場合、situation matrimoniale（婚姻状況）や子どもの人数も尋ねます。

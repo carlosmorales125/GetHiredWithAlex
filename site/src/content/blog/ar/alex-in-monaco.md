@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-monaco
 translatedFrom:
   language: en
-  hash: cb0f2e0eb1e78059
-draft: true
+  hash: 755541cb8132fb29
+draft: false
 ---
 
 كثير ممن يعملون في موناكو يعيشون في فرنسا أو إيطاليا، ويظهر ذلك في استمارات التقديم: فهي تسأل عن جنسيتك، وبطاقة إقامتك (carte de séjour)، ورقم تسجيلك (matricule) لدى صناديق الضمان الاجتماعي، وأحيانًا عن ترتيبك في أولوية التوظيف في الإمارة. وحتى الآن كان ملؤها مهمتك أنت.

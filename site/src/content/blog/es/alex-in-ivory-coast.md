@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-ivory-coast
 translatedFrom:
   language: en
-  hash: 58c3ef17cd674804
-draft: true
+  hash: 37c4ebe3609b6ad1
+draft: false
 ---
 
 Alex ya podía escribir tu CV y tu carta de presentación (lettre de motivation) en francés, pero rellenar un formulario de solicitud en Costa de Marfil seguía siendo cosa tuya. Esos formularios piden tu nom (apellido) y tus prénoms (nombres), tu ville (ciudad), commune (municipio) y quartier (barrio), el número de tu pièce d'identité (documento de identidad) y, a menudo, tu situation matrimoniale (estado civil).

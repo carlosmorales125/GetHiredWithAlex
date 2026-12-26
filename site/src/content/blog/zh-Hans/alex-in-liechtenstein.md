@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-liechtenstein
 translatedFrom:
   language: en
-  hash: 73e59bdd6545449e
+  hash: be64b5592622f9e6
 draft: false
 ---
 
@@ -71,7 +71,7 @@ Alex 保存的信息留在你的电脑上；在你的系统支持时，保存在
 
 ## 接下来
 
-同一个版本里还有[德国](/blog/alex-in-germany)、[奥地利](/blog/alex-in-austria)、[瑞士](/blog/alex-in-switzerland)、[卢森堡](/blog/alex-in-luxembourg)和[比利时](/blog/alex-in-belgium)，每个国家各有一篇文章，所以 Alex 现在支持这六个国家的求职申请。接下来，包括法国在内的其他法语国家的求职申请正在准备中。
+同一个版本里还有[德国](/blog/alex-in-germany)、[奥地利](/blog/alex-in-austria)、[瑞士](/blog/alex-in-switzerland)、[卢森堡](/blog/alex-in-luxembourg)和[比利时](/blog/alex-in-belgium)，每个国家各有一篇文章，所以 Alex 现在支持这六个国家的求职申请。从 Alex 2.3.0 起，也支持法国、摩纳哥、加拿大、海地、科特迪瓦和塞内加尔，更多法语国家正在准备中。
 
 ## 简而言之
 

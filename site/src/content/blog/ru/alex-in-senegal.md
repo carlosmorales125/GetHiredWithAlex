@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-senegal
 translatedFrom:
   language: en
-  hash: 0c126864b0d285fe
-draft: true
+  hash: 660ea2b30ba84dce
+draft: false
 ---
 
 Резюме и сопроводительное письмо (lettre de motivation) на французском с Alex можно было подготовить и раньше, а вот сенегальскую анкету приходилось заполнять вам. Такие анкеты спрашивают nom (фамилию) и prénoms (имена), quartier (квартал) и région (регион), номер в IPRES (пенсионный фонд), а часто и situation matrimoniale (семейное положение) или сколько у вас детей.

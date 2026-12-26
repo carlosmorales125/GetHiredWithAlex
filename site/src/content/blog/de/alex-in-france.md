@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-france
 translatedFrom:
   language: en
-  hash: 42485366b86b2ec1
-draft: true
+  hash: aea883afb84303c9
+draft: false
 ---
 
 Ihren Lebenslauf und Ihr Anschreiben (lettre de motivation) auf Französisch konnte Alex schon schreiben, das französische Bewerbungsformular blieb aber Ihre Sache. Diese Formulare fragen neben dem „nom“ (Nachname) nach dem „nom de naissance“ (Geburtsname), neben dem gewünschten Gehalt nach dem jetzigen und manchmal nach einer Sozialversicherungsnummer, lange bevor jemand Sie eingestellt hat.

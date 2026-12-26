@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-canada
 translatedFrom:
   language: en
-  hash: 25466a9f753763fa
-draft: true
+  hash: bf4224676ca099c1
+draft: false
 ---
 
 Ein kanadisches Bewerbungsformular kann genauso aussehen wie ein amerikanisches. Oft steht es auf denselben Bewerbungsseiten, mit denselben Feldern für Name, Adresse und Lebenslauf. Die Unterschiede kommen weiter unten: eine Provinz statt eines Bundesstaats, eine Frage dazu, ob Sie in Kanada arbeiten dürfen, und eine Reihe freiwilliger Fragen dazu, wer Sie sind, die nicht die amerikanischen sind.

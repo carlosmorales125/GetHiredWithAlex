@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-senegal
 translatedFrom:
   language: en
-  hash: 0c126864b0d285fe
-draft: true
+  hash: 660ea2b30ba84dce
+draft: false
 ---
 
 फ्रेंचमध्ये रेझ्युमे (CV) आणि कव्हर लेटर (lettre de motivation) Alex च्या मदतीने आधीही तयार होत होते, पण सेनेगलमधील अर्जाचा फॉर्म भरण्याचे काम तुमच्यावरच होते. हे फॉर्म तुमचे nom (आडनाव) आणि prénoms (आडनावाव्यतिरिक्तची नावे), तुमचे quartier (वस्ती) आणि région (प्रदेश), तुमचा IPRES (पेन्शन संस्था) क्रमांक, आणि बऱ्याचदा तुमची situation matrimoniale (वैवाहिक स्थिती) किंवा तुम्हाला किती मुले आहेत हे विचारतात.

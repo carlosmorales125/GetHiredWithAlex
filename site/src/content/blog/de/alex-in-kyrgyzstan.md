@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-kyrgyzstan
 translatedFrom:
   language: en
-  hash: ec51215d8a533d33
+  hash: 038feefea2574848
 draft: false
 ---
 
@@ -73,7 +73,7 @@ Deshalb zeigen Ihre Angaben einen Hinweis, wenn Kirgisistan Ihr Wohnland ist: �
 
 ## Wie es weitergeht
 
-Kirgisistan ist das fünfzehnte Land, das Alex unterstützt, nach den USA, Indien, Japan, Brasilien, Ägypten, Indonesien, Vietnam, Pakistan, Bangladesch, China, Singapur, Russland, Belarus und Kasachstan. Damit sind die Länder fertig, die wir für Formulare auf Russisch geplant haben. Alex funktioniert jetzt auch für Bewerbungen in [Deutschland](/blog/alex-in-germany), Österreich, der Schweiz, Liechtenstein, Luxemburg und Belgien. Bewerbungen in den französischsprachigen Ländern, darunter Frankreich, sind unterwegs.
+Kirgisistan ist das fünfzehnte Land, das Alex unterstützt, nach den USA, Indien, Japan, Brasilien, Ägypten, Indonesien, Vietnam, Pakistan, Bangladesch, China, Singapur, Russland, Belarus und Kasachstan. Damit sind die Länder fertig, die wir für Formulare auf Russisch geplant haben. Alex funktioniert jetzt auch für Bewerbungen in [Deutschland](/blog/alex-in-germany), Österreich, der Schweiz, Liechtenstein, Luxemburg und Belgien. Seit Alex 2.3.0 sind auch Frankreich, Monaco, Kanada, Haiti, die Elfenbeinküste und der Senegal dabei, und weitere französischsprachige Länder sind auf dem Weg.
 
 ## Kurz gesagt
 

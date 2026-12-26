@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-canada
 translatedFrom:
   language: en
-  hash: 25466a9f753763fa
-draft: true
+  hash: bf4224676ca099c1
+draft: false
 ---
 
 Formulir lamaran Kanada bisa tampak persis seperti formulir Amerika. Sering kali formulirnya ada di situs lamaran yang sama, dengan kotak yang sama untuk nama, alamat, dan CV Anda. Perbedaannya muncul lebih ke bawah: provinsi alih-alih negara bagian, pertanyaan apakah Anda berhak secara hukum untuk bekerja di Kanada, dan serangkaian pertanyaan sukarela tentang siapa Anda yang bukan pertanyaan versi Amerika.

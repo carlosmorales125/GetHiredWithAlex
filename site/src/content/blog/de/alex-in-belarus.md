@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-belarus
 translatedFrom:
   language: en
-  hash: e647f01f7a5533bb
+  hash: 6a0bbc4f5a66aaab
 draft: false
 ---
 
@@ -72,7 +72,7 @@ Deshalb zeigen Ihre Angaben einen Hinweis, wenn Belarus Ihr Wohnland ist: „Die
 
 ## Wie es weitergeht
 
-Belarus ist das dreizehnte Land, das Alex unterstützt, nach den USA, Indien, Japan, Brasilien, Ägypten, Indonesien, Vietnam, Pakistan, Bangladesch, China, Singapur und Russland. Kasachstan und Kirgisistan kommen zur selben Zeit. Mit ihnen sind die Länder fertig, die wir für Formulare auf Russisch geplant haben. Alex funktioniert jetzt auch für Bewerbungen in [Deutschland](/blog/alex-in-germany), Österreich, der Schweiz, Liechtenstein, Luxemburg und Belgien. Bewerbungen in den französischsprachigen Ländern, darunter Frankreich, sind unterwegs.
+Belarus ist das dreizehnte Land, das Alex unterstützt, nach den USA, Indien, Japan, Brasilien, Ägypten, Indonesien, Vietnam, Pakistan, Bangladesch, China, Singapur und Russland. Kasachstan und Kirgisistan kommen zur selben Zeit. Mit ihnen sind die Länder fertig, die wir für Formulare auf Russisch geplant haben. Alex funktioniert jetzt auch für Bewerbungen in [Deutschland](/blog/alex-in-germany), Österreich, der Schweiz, Liechtenstein, Luxemburg und Belgien. Seit Alex 2.3.0 sind auch Frankreich, Monaco, Kanada, Haiti, die Elfenbeinküste und der Senegal dabei, und weitere französischsprachige Länder sind auf dem Weg.
 
 ## Kurz gesagt
 

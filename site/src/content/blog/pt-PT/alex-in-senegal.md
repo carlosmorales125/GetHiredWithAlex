@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-senegal
 translatedFrom:
   language: en
-  hash: 0c126864b0d285fe
-draft: true
+  hash: 660ea2b30ba84dce
+draft: false
 ---
 
 Alex já escrevia o seu currículo e a sua carta de apresentação (lettre de motivation) em francês, mas preencher um formulário de candidatura senegalês continuava a seu cargo. Estes formulários pedem o nom (apelido) e os prénoms (nomes próprios), o quartier (bairro) e a région (região), o número da IPRES (a caixa de pensões) e, muitas vezes, a situation matrimoniale (estado civil) ou quantos filhos tem.

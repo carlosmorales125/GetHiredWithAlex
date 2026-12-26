@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-haiti
 translatedFrom:
   language: en
-  hash: af1a508f8e296a1e
-draft: true
+  hash: c3387650b85c7187
+draft: false
 ---
 
 Alex 早就能用法语为你写 CV（简历）和求职信，但海地的申请表以前还得你自己填。这些表格会问你的 NIF（税号）或国民身份号码、包含 commune（市镇）和 département（省）的地址，而且常常还问一些与工作毫无关系的家庭情况。

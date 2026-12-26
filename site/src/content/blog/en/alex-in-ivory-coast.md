@@ -6,7 +6,7 @@ author: 'Quanhex'
 tags: ['privacy', 'resumes']
 translationKey: 'alex-in-ivory-coast'
 translatedFrom: null
-draft: true
+draft: false
 ---
 
 Alex could already write your CV and lettre de motivation in French, but filling in an application form in Côte d'Ivoire was still up to you. Those forms ask for your nom and prénoms, for your ville, commune and quartier, for the number of your pièce d'identité, and often for your situation matrimoniale.

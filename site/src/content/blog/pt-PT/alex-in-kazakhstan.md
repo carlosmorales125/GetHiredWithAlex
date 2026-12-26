@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-kazakhstan
 translatedFrom:
   language: en
-  hash: 9c853e5b11a92b1d
+  hash: 6749664b11d26a1b
 draft: false
 ---
 
@@ -72,7 +72,7 @@ Construímos o suporte para o Cazaquistão a partir de fontes públicas: o Códi
 
 ## O que vem a seguir
 
-O Cazaquistão é o décimo quarto país com que Alex funciona, depois dos Estados Unidos, da Índia, do Japão, do Brasil, do Egito, da Indonésia, do Vietname, do Paquistão, do Bangladesh, da China, de Singapura, da Rússia e da Bielorrússia. O Quirguistão chega ao mesmo tempo. Com ele, ficam prontos os países que planeámos para formulários em russo. O Alex passa agora também a funcionar para candidaturas na [Alemanha](/blog/alex-in-germany), na Áustria, na Suíça, no Listenstaine, no Luxemburgo e na Bélgica. As candidaturas nos países francófonos, como a França, estão a caminho.
+O Cazaquistão é o décimo quarto país com que Alex funciona, depois dos Estados Unidos, da Índia, do Japão, do Brasil, do Egito, da Indonésia, do Vietname, do Paquistão, do Bangladesh, da China, de Singapura, da Rússia e da Bielorrússia. O Quirguistão chega ao mesmo tempo. Com ele, ficam prontos os países que planeámos para formulários em russo. O Alex passa agora também a funcionar para candidaturas na [Alemanha](/blog/alex-in-germany), na Áustria, na Suíça, no Listenstaine, no Luxemburgo e na Bélgica. Desde o Alex 2.3.0, também funciona em França, no Mónaco, no Canadá, no Haiti, na Costa do Marfim e no Senegal, e há mais países de língua francesa a caminho.
 
 ## Em resumo
 

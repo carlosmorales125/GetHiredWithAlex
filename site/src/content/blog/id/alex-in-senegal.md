@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-senegal
 translatedFrom:
   language: en
-  hash: 0c126864b0d285fe
-draft: true
+  hash: 660ea2b30ba84dce
+draft: false
 ---
 
 Alex sudah bisa menulis CV dan lettre de motivation (surat lamaran) Anda dalam bahasa Prancis, tetapi formulir lamaran Senegal masih harus Anda isi sendiri. Formulir itu menanyakan nom (nama keluarga) dan prénoms (semua nama depan), quartier (lingkungan) dan région (wilayah), nomor IPRES (dana pensiun), dan sering juga situation matrimoniale (status perkawinan) atau jumlah anak Anda.

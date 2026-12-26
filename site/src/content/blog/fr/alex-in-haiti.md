@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-haiti
 translatedFrom:
   language: en
-  hash: af1a508f8e296a1e
-draft: true
+  hash: c3387650b85c7187
+draft: false
 ---
 
 Alex savait déjà rédiger votre CV et votre lettre de motivation en français, mais le formulaire de candidature haïtien restait à votre charge. Ces formulaires demandent votre NIF ou votre numéro d’identification nationale, une adresse avec sa commune et son département, et souvent des détails sur votre famille qui n’ont rien à voir avec le poste.

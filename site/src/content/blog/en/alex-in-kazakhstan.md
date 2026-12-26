@@ -68,7 +68,7 @@ That is why Your details shows a note when Kazakhstan is your home country: "The
 
 ## What's next
 
-Kazakhstan is the fourteenth country Alex supports, after the United States, India, Japan, Brazil, Egypt, Indonesia, Vietnam, Pakistan, Bangladesh, China, Singapore, Russia and Belarus. Kyrgyzstan arrives at the same time. With it, the countries we planned for forms in Russian are done. Alex now also works for job applications in [Germany](/blog/alex-in-germany), Austria, Switzerland, Liechtenstein, Luxembourg and Belgium. Job applications in the French-speaking countries, France and others, are on the way.
+Kazakhstan is the fourteenth country Alex supports, after the United States, India, Japan, Brazil, Egypt, Indonesia, Vietnam, Pakistan, Bangladesh, China, Singapore, Russia and Belarus. Kyrgyzstan arrives at the same time. With it, the countries we planned for forms in Russian are done. Alex now also works for job applications in [Germany](/blog/alex-in-germany), Austria, Switzerland, Liechtenstein, Luxembourg and Belgium. Since Alex 2.3.0, France, Monaco, Canada, Haiti, Ivory Coast and Senegal work too, and more French-speaking countries are on the way.
 
 ## In short
 

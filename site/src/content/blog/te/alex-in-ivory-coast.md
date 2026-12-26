@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-ivory-coast
 translatedFrom:
   language: en
-  hash: 58c3ef17cd674804
-draft: true
+  hash: 37c4ebe3609b6ad1
+draft: false
 ---
 
 మీ రెజ్యూమ్ (CV), కవర్ లెటర్‌ను (lettre de motivation) Alex ఇంతకు ముందే ఫ్రెంచ్‌లో రాయగలిగేది, కానీ ఐవరీ కోస్ట్ (Côte d'Ivoire) దరఖాస్తు ఫారమ్ నింపడం మాత్రం మీ పనిగానే ఉండేది. ఈ ఫారమ్‌లు మీ nom (ఇంటి పేరు), prénoms (ఇంటి పేరు కాని పేర్లు), మీ ville (నగరం), commune (నగరంలోని పరిపాలనా భాగం), quartier (పేట), మీ pièce d'identité (గుర్తింపు పత్రం) నంబర్, తరచుగా మీ situation matrimoniale (వైవాహిక స్థితి) అడుగుతాయి.

@@ -9,7 +9,7 @@ tags:
 translationKey: alex-in-switzerland
 translatedFrom:
   language: en
-  hash: 83c217ab971cb483
+  hash: 9d4b400263d934be
 draft: false
 ---
 
@@ -71,7 +71,7 @@ Se vive na Suíça e algo lhe parecer errado, diga-nos. Um e-mail de uma linha c
 
 ## O que se segue
 
-A Suíça não chega sozinha. Chega na mesma versão que a [Alemanha](/blog/alex-in-germany), a [Áustria](/blog/alex-in-austria), o [Listenstaine](/blog/alex-in-liechtenstein), o [Luxemburgo](/blog/alex-in-luxembourg) e a [Bélgica](/blog/alex-in-belgium), cada um com a sua própria publicação, pelo que Alex já funciona para candidaturas nos seis países. A seguir, estão a caminho as candidaturas nos restantes países de língua francesa, a França e outros.
+A Suíça não chega sozinha. Chega na mesma versão que a [Alemanha](/blog/alex-in-germany), a [Áustria](/blog/alex-in-austria), o [Listenstaine](/blog/alex-in-liechtenstein), o [Luxemburgo](/blog/alex-in-luxembourg) e a [Bélgica](/blog/alex-in-belgium), cada um com a sua própria publicação, pelo que Alex já funciona para candidaturas nos seis países. Desde o Alex 2.3.0, também funciona em França, no Mónaco, no Canadá, no Haiti, na Costa do Marfim e no Senegal, e há mais países de língua francesa a caminho.
 
 ## Em resumo
 

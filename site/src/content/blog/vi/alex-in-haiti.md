@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-haiti
 translatedFrom:
   language: en
-  hash: af1a508f8e296a1e
-draft: true
+  hash: c3387650b85c7187
+draft: false
 ---
 
 Alex vốn đã viết được CV và thư xin việc bằng tiếng Pháp cho bạn, nhưng biểu mẫu ứng tuyển của Haiti thì bạn vẫn phải tự điền. Những biểu mẫu đó hỏi NIF (mã số thuế) hoặc số định danh quốc gia, hỏi địa chỉ kèm commune (xã) và département (tỉnh), và thường hỏi cả những chi tiết về gia đình bạn chẳng liên quan gì đến công việc.

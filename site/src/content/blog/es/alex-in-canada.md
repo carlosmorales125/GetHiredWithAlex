@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-canada
 translatedFrom:
   language: en
-  hash: 25466a9f753763fa
-draft: true
+  hash: bf4224676ca099c1
+draft: false
 ---
 
 Un formulario de solicitud canadiense puede ser igual a uno de Estados Unidos. A menudo está en los mismos sitios de solicitudes, con las mismas casillas para tu nombre, tu dirección y tu currículum. Las diferencias están más abajo: una provincia en lugar de un estado, una pregunta sobre si tienes derecho legal a trabajar en Canadá y un conjunto de preguntas voluntarias sobre quién eres que no son las estadounidenses.

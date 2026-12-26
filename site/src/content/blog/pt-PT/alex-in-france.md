@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-france
 translatedFrom:
   language: en
-  hash: 42485366b86b2ec1
-draft: true
+  hash: aea883afb84303c9
+draft: false
 ---
 
 Alex já escrevia o seu currículo e a sua carta de apresentação (lettre de motivation) em francês, mas preencher um formulário de candidatura francês continuava a seu cargo. Estes formulários pedem o «nom de naissance» (apelido de nascimento) ao lado do «nom» (apelido), a remuneração que tem agora ao lado da que pretende e, por vezes, um número de segurança social muito antes de haver qualquer contratação.

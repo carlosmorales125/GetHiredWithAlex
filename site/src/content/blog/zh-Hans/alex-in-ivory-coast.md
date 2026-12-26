@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-ivory-coast
 translatedFrom:
   language: en
-  hash: 58c3ef17cd674804
-draft: true
+  hash: 37c4ebe3609b6ad1
+draft: false
 ---
 
 Alex 早就能用法语为你写 CV（简历）和 lettre de motivation（求职信），但科特迪瓦的申请表以前还得你自己填。这些表格会问你的 nom（姓）和 prénoms（所有的名）、ville（城市）、commune（市镇）和 quartier（街区）、pièce d'identité（身份证件）号码，而且常常还问你的 situation matrimoniale（婚姻状况）。

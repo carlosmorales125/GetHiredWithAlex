@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-ivory-coast
 translatedFrom:
   language: en
-  hash: 58c3ef17cd674804
-draft: true
+  hash: 37c4ebe3609b6ad1
+draft: false
 ---
 
 Alex আগেও ফরাসিতে আপনার জীবনবৃত্তান্ত (CV) আর কভার লেটার (lettre de motivation) লিখতে পারত, কিন্তু আইভরি কোস্টের (Côte d'Ivoire) আবেদন ফর্ম পূরণ করার দায় ছিল আপনারই। এসব ফর্ম চায় আপনার nom (পদবি) ও prénoms (পদবি ছাড়া বাকি নাম), আপনার ville (শহর), commune (শহরের প্রশাসনিক অংশ) ও quartier (পাড়া), আপনার pièce d'identité (পরিচয়পত্র)-এর নম্বর, আর প্রায়ই আপনার situation matrimoniale (বৈবাহিক অবস্থা)।

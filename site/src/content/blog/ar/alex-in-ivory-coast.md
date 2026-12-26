@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-ivory-coast
 translatedFrom:
   language: en
-  hash: 58c3ef17cd674804
-draft: true
+  hash: 37c4ebe3609b6ad1
+draft: false
 ---
 
 كان بوسع Alex من قبل أن يكتب سيرتك الذاتية (CV) وخطاب التقديم (lettre de motivation) بالفرنسية، أما ملء استمارة تقديم في ساحل العاج فكان مهمتك أنت. وتطلب هذه الاستمارات اسم العائلة (nom) والأسماء الشخصية (prénoms)، والمدينة (ville) والبلدية (commune) والحي (quartier)، ورقم وثيقة الهوية (pièce d'identité)، وكثيرًا ما تسأل عن الحالة الاجتماعية (situation matrimoniale).

@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-france
 translatedFrom:
   language: en
-  hash: 42485366b86b2ec1
-draft: true
+  hash: aea883afb84303c9
+draft: false
 ---
 
 Alex 早就能用法语为你写 CV（简历）和 lettre de motivation（求职信），但法国的申请表以前还得你自己填。这些表格除了“nom”（姓）还会问“nom de naissance”（出生时的姓名），除了你期望的薪资还会问你现在的薪资，有时离录用还早得很，就要你填社会保障号码。

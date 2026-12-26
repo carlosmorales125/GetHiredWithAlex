@@ -6,7 +6,7 @@ author: 'Quanhex'
 tags: ['privacy', 'resumes']
 translationKey: 'alex-in-monaco'
 translatedFrom: null
-draft: true
+draft: false
 ---
 
 Many people who work in Monaco live in France or Italy, and their application forms show it: they ask for your nationality, your carte de séjour, your matricule at the social security funds, and sometimes your place in the Principality's order of hiring. Until now, filling them in was up to you.

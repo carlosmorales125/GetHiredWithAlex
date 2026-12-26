@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-france
 translatedFrom:
   language: en
-  hash: 42485366b86b2ec1
-draft: true
+  hash: aea883afb84303c9
+draft: false
 ---
 
 من زمان وAlex يقدر يكتبلك السي ڤي (CV) وجواب التقديم (lettre de motivation) بالفرنساوي، بس إنك تملا استمارة تقديم فرنساوي ده كان لسه عليك إنت. والاستمارات دي بتطلب «nom de naissance» (الاسم وقت الولادة) جنب «nom» (اسم العيلة)، والمرتب اللي بتاخده دلوقتي جنب المرتب اللي عايزه، وساعات رقم التأمينات الاجتماعية قبل ما حد يشغّلك بكتير.

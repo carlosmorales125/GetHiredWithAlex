@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-canada
 translatedFrom:
   language: en
-  hash: 25466a9f753763fa
-draft: true
+  hash: bf4224676ca099c1
+draft: false
 ---
 
 加拿大的申请表看上去可能和美国的一模一样。它往往就在同样的申请网站上，姓名、地址和简历的栏位也相同。区别在更下面：填的是加拿大的省，而不是美国的州；会问你是否有合法资格在加拿大工作；还有一组关于你是谁的自愿回答问题，而它们并不是美国的那一组。

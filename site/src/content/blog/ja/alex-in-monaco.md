@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-monaco
 translatedFrom:
   language: en
-  hash: cb0f2e0eb1e78059
-draft: true
+  hash: 755541cb8132fb29
+draft: false
 ---
 
 モナコで働く人の多くはフランスやイタリアに住んでいて、それは応募フォームにも表れています。国籍、carte de séjour（滞在許可証）、社会保障基金の matricule（登録番号）、ときには公国の採用の優先順位でどこに当たるかまで尋ねられます。これまで、その入力はご自分でするしかありませんでした。

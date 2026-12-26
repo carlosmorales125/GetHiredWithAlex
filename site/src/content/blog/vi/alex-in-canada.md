@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-canada
 translatedFrom:
   language: en
-  hash: 25466a9f753763fa
-draft: true
+  hash: bf4224676ca099c1
+draft: false
 ---
 
 Biểu mẫu ứng tuyển của Canada có thể trông y như của Mỹ. Nó thường nằm trên cùng những trang ứng tuyển, với cùng các ô cho tên, địa chỉ và CV của bạn. Khác biệt nằm ở phía dưới: tỉnh bang thay vì tiểu bang, một câu hỏi về việc bạn có quyền làm việc hợp pháp ở Canada hay không, và một loạt câu hỏi tự nguyện về việc bạn là ai, không phải những câu của Mỹ.

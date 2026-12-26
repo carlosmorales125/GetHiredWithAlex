@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-haiti
 translatedFrom:
   language: en
-  hash: af1a508f8e296a1e
-draft: true
+  hash: c3387650b85c7187
+draft: false
 ---
 
 من زمان وAlex يقدر يكتبلك السي ڤي (CV) وجواب التقديم بالفرنساوي، بس إنك تملا استمارة تقديم في هايتي ده كان لسه عليك إنت. والاستمارات دي بتطلب رقمك الضريبي (NIF) أو رقم هويتك القومي، وعنوان فيه البلدية (commune) والمحافظة (département)، وكتير بتطلب تفاصيل عن عيلتك مالهاش أي علاقة بالشغلانة.

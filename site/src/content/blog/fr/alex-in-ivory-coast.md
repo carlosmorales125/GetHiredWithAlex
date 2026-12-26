@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-ivory-coast
 translatedFrom:
   language: en
-  hash: 58c3ef17cd674804
-draft: true
+  hash: 37c4ebe3609b6ad1
+draft: false
 ---
 
 Alex savait déjà rédiger votre CV et votre lettre de motivation en français, mais le formulaire de candidature ivoirien restait à votre charge. Ces formulaires demandent vos nom et prénoms, votre ville, votre commune et votre quartier, le numéro de votre pièce d’identité et souvent votre situation matrimoniale.

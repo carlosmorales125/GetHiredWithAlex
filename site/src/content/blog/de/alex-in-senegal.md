@@ -9,8 +9,8 @@ tags:
 translationKey: alex-in-senegal
 translatedFrom:
   language: en
-  hash: 0c126864b0d285fe
-draft: true
+  hash: 660ea2b30ba84dce
+draft: false
 ---
 
 Ihren Lebenslauf und Ihr Anschreiben (lettre de motivation) auf Französisch konnte Alex schon schreiben, das senegalesische Bewerbungsformular blieb aber Ihre Sache. Diese Formulare fragen nach Nom (Nachname) und Prénoms (Vornamen), nach Quartier (Stadtviertel) und Région, nach Ihrer Nummer bei der IPRES (Rentenkasse) und oft nach Ihrer Situation matrimoniale (Familienstand) oder danach, wie viele Kinder Sie haben.

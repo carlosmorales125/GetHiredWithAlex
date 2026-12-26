@@ -1074,6 +1074,8 @@ const CODES = [
   /(?<![\p{L}\d])\d ?\d{5} ?[A-Z]{5} ?\d(?![\p{L}\d])/gu,
   // Ivory Coast's card ("CI 001 234 567").
   /(?<![\p{L}\d])CI ?\d{3} \d{3} \d{3}(?![\p{L}\d]| \d)/gu,
+  // Gabon's NIP, whose first two signs may be letters ("A1 0345 19900512").
+  /(?<![\p{L}\d])(?=[A-Z\d]?[A-Z])[A-Z\d]{2}[ .-]?\d{4}[ .-]?(?:19|20)\d{6}(?![\p{L}\d])/gu,
   // France's NIR of someone born in Corsica, but for its key.
   /(?<![\p{L}\d])[1-478] ?\d{2} ?\d{2} ?2[AB] ?\d{3} ?\d{3}(?!\p{L})/gu,
 ];
@@ -1144,7 +1146,7 @@ function idNumbers(line: string): IdNumber[] {
   }
   for (const { 0: code, index: from } of CODES.flatMap((codes) => [...line.matchAll(codes)])) {
     const digits = digitsOf(code);
-    if (digits.length < 6 || digits.length > 12 || !/\p{L}/u.test(code)) continue;
+    if (digits.length < 6 || digits.length > 14 || !/\p{L}/u.test(code)) continue;
     // "DNI 250000": the name is no part of the number.
     const letters = /^\p{L}*/u.exec(code)![0];
     // "CI001234567" is the number of an Ivorian card, run together.

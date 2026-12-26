@@ -2,8 +2,8 @@ import { CAPS_NAME, FRENCH_SHAPES, groupWindows, inGroups, luhn } from './id-tex
 import type { IdNaming } from './spanish-ids';
 
 /**
- * The IDs and accounts of France, Monaco, Ivory Coast, Senegal, Canada, Haiti, Cameroon, Gabon, Mali
- * and Burkina Faso (sources in their packs): rows for the scan of `spanish-ids.ts`, and the numbers read by their shape or check digits.
+ * The IDs and accounts of France, Monaco, Ivory Coast, Senegal, Canada, Haiti, Cameroon, Gabon, Mali,
+ * Burkina Faso and the two Congos (sources in their packs): rows for the scan of `spanish-ids.ts`, and the numbers read by their shape or check digits.
  */
 
 /** "n°", "no", "numéro", "matricule": how French writes "number", with what may follow it. */
@@ -13,6 +13,7 @@ const NUMBER_OF = `${NUMBER} ?(?:de la |de l['’]|de |du |d['’])?`;
 /**
  * Phones of these countries that stand beside an employer's name as often as an ID ("CNPS,
  * 0701020304"). Canada's ten digits are read by each row, since a Haitian tax number has ten too.
+ * The eight and nine digits of Central Africa, Mali and Burkina Faso are let off only grouped (`FRENCH_PHONE`).
  */
 const PHONES = [
   FRENCH_SHAPES.fr,
@@ -20,10 +21,6 @@ const PHONES = [
   FRENCH_SHAPES.ci,
   FRENCH_SHAPES.sn,
   FRENCH_SHAPES.ht,
-  FRENCH_SHAPES.cm,
-  FRENCH_SHAPES.ga,
-  FRENCH_SHAPES.ml,
-  FRENCH_SHAPES.bf,
 ].flat();
 const notPhone = (digits: RegExp) => ({
   test: (text: string) => digits.test(text) && !PHONES.some((shape) => shape.test(text)),
@@ -34,7 +31,10 @@ const notPhone = (digits: RegExp) => ({
  * for the names with `strict`: a part of one is no ID either.
  */
 export const FRENCH_PHONE =
-  '(?:\\+\\(?\\d(?:[ ().-]{0,3}\\d){7,13}|(?<!\\d[ .-]?)(?:(?:0\\d|2[157])(?:[ .-]?\\d\\d){4}|(?:7[025-8]|3[0236])[ .-]?\\d{3}(?:[ .-]?\\d\\d){2}|0(?:1\\d|6[0256]|7[4-7])(?:[ .-]?\\d\\d){3}|6[ .-]?[25-9]\\d(?:[ .-]?\\d\\d){3}|(?:6[25-9]\\d|2[234]\\d)(?:[ .-]?\\d\\d){3}|(?:0[1-7]|[2-9]\\d)(?:[ .-]\\d\\d){3}))(?![\\p{L}\\d])';
+  '(?:\\+\\(?\\d(?:[ ().-]{0,3}\\d){7,13}|(?<!\\d[ .-]?)(?:(?:0\\d|2[157])(?:[ .-]?\\d\\d){4}|(?:7[025-8]|3[0236])[ .-]?\\d{3}(?:[ .-]?\\d\\d){2}|' +
+  // Central Africa, Mali and Burkina Faso: eight and nine digits are as often an ID's, so only grouped as
+  // phones are ("6 71 23 45 67", "671 23 45 67", "077 28 01 50", "081 234 56 78", "76 12 34 56").
+  '6[ .-][25-9]\\d(?:[ .-]\\d\\d){3}|(?:0(?:1\\d|6[0256]|7[4-7])|6[25-9]\\d|2[234]\\d)(?:[ .-]\\d\\d){3}|(?:0\\d{1,2}|22)[ .-]\\d{3}(?:[ .-]\\d\\d){2}|(?:0[1-7]|[2-9]\\d)(?:[ .-]\\d\\d){3}))(?![\\p{L}\\d])';
 
 /**
  * A count of things ("250 000 salariés", "3 000 000 de bénéficiaires") or an amount in francs, for the
@@ -56,39 +56,41 @@ export const FRENCH_ID_NAMES: readonly IdNaming[] = (() => {
     "carte (?:nationale )?d['’]identit[ée](?: nationale)?|pi[èe]ce d['’]identit[ée](?: \\(cni\\))?|cnie";
   const nation =
     '(?: (?:ivoirien|s[ée]n[ée]galais|fran[çc]ais|canadien|ha[ïi]tien|mon[ée]gasque|camerounais|gabonais|malien|burkinab[èe])(?:ne|e)?)?';
-  const FUNDS = 'cnps|cmu|ipres|css|ona|ofatma|cnss|cnamgs|inps|amo(?:/canam)?|canam';
+  const FUNDS =
+    'cnps|cmu|ipres|css|ona|ofatma|cnss|cnamgs|inps|amo(?:/canam)?|canam|inpp|inss|onem|camu';
   const wallet =
-    '(?:orange money|airtel money|coris money|sama money|mtn (?:momo|money|mobile money)|moov money|mobile money|free money|wave)';
+    '(?:orange money|airtel money|m-?pesa|coris money|sama money|mtn (?:momo|money|mobile money)|moov money|mobile money|free money|wave)';
   return [
     // Social security funds and health cover, whose numbers' lengths no source gives (CNPS, IPRES,
-    // CSS, ONA, OFATMA), or only a search result (CMU). With a number word, any six digits or more.
+    // CSS, ONA, OFATMA), or only a search result (CMU). With a number word, any five digits or more.
     {
       name: `${NUMBER_OF}(?:${FUNDS})|(?:(?:${FUNDS}) ${NUMBER}|(?:cnps|ipres|ofatma) number)|carte (?:cnamgs|amo|aes|cib-aes)(?: ${NUMBER})?`,
       flags: 'giu',
-      digits: /^\d{6,15}$/,
-      beside: /^\d{6,15}$/,
-      value: /^(?!0\d{9}$)\d{6,15}$/,
+      digits: /^\d{5,15}$/,
+      beside: /^\d{5,15}$/,
+      value: /^(?!0\d{9}$)\d{5,15}$/,
       common: 'heading',
     },
     // The bare names are employers. "CSS" (style sheets), "ONA" and "OFATMA" never count alone.
     {
-      name: caps('CNPS', 'IPRES', 'CNSS', 'CNAMGS', 'INPS', 'CANAM'),
+      name: caps('CNPS', 'IPRES', 'CNSS', 'CNAMGS', 'INPS', 'CANAM', 'CAMU'),
       strict: true,
+      written: /^\d{4} \d{4}$/,
       flags: 'gu',
       digits: notPhone(/^\d{6,13}$/),
       beside: notPhone(/^\d{6,13}$/),
       common: 'heading',
     },
-    // Cameroon's taxpayer number: a letter, twelve digits (eleven in one example) and a letter. Also
-    // Northern Illinois University.
+    // Cameroon's taxpayer number: a letter, twelve digits (eleven in one example) and a letter; the
+    // Republic of the Congo's a letter and sixteen. Also Northern Illinois University.
     {
-      name: `${caps('NIU')}|${NUMBER_OF}contribuable|[Tt]axpayer(?:['’]s)? (?:identification )?number|[Uu]nique [Ii]dentifier [Nn]umber`,
+      name: `${caps('NIU')}|${NUMBER_OF}(?:niu|contribuable)|taxpayer(?:['’]s)? (?:identification )?number|unique identifier number`,
       strict: true,
-      flags: 'gu',
-      digits: /^\d{17}$/,
+      flags: 'giu',
+      digits: /^\d{16,17}$/,
       beside: /^\d{12,17}$/,
-      letters: /^[A-Z]\d{11,12}[A-Z]$/,
-      common: 'heading',
+      letters: /^[A-Z]\d{11,12}[A-Z]?$/,
+      common: 'word',
     },
     // The identifier behind Cameroon's card (seventeen digits) and Burkina Faso's twelve.
     {
@@ -99,13 +101,13 @@ export const FRENCH_ID_NAMES: readonly IdNaming[] = (() => {
       beside: /^(?:\d{12}|\d{17})$/,
       common: 'heading',
     },
-    // Gabon's: two signs, four digits and the date of birth. Also Poland's tax number (ten digits).
+    // Gabon's: two signs, four digits and the date of birth. Poland's tax number, a NIP too, has ten digits: left alone.
     {
       name: `${caps('NIP')}|(?:${NUMBER_OF})?identification personnel(?:le)?`,
       strict: true,
       flags: 'giu',
       digits: /^\d{14}$/,
-      beside: /^(?:\d{10}|\d{14})$/,
+      beside: /^\d{14}$/,
       letters: /^[A-Z\d]{2}\d{12}$/,
       common: 'heading',
     },
@@ -126,7 +128,7 @@ export const FRENCH_ID_NAMES: readonly IdNaming[] = (() => {
       digits: /^\d{8}$/,
       beside: /^\d{7,9}$/,
       letters: /^[A-Z]\d{7,8}$/,
-      common: 'heading',
+      common: 'word',
     },
     {
       name: `${caps('IFU')}|${NUMBER_OF}ifu|identifiant financier unique`,
@@ -135,6 +137,7 @@ export const FRENCH_ID_NAMES: readonly IdNaming[] = (() => {
       digits: /^\d{13}$/,
       beside: /^(?:\d{8}|\d{13})$/,
       letters: /^\d{8}[A-Z]$/,
+      written: /^\d{4} \d{4}$/,
       common: 'heading',
     },
     // Also Carnegie Mellon University.
@@ -151,7 +154,7 @@ export const FRENCH_ID_NAMES: readonly IdNaming[] = (() => {
       strict: true,
       flags: 'giu',
       digits: /^(?:\d{13}|\d{15})$/,
-      beside: notPhone(/^\d{6,15}$/),
+      beside: /^\d{6,15}$/,
       common: 'heading',
     },
     // France's NIR with or without its key, and what Ivory Coast calls the CMU number.
@@ -160,7 +163,7 @@ export const FRENCH_ID_NAMES: readonly IdNaming[] = (() => {
       flags: 'giu',
       letters: CORSICAN_NIR,
       digits: /^(?:\d{13}|\d{15})$/,
-      beside: notPhone(/^\d{6,15}$/),
+      beside: /^\d{6,15}$/,
       value: /^(?:\d{13}|\d{15})$/,
     },
     // The bare names are employers and software ("SESAM-Vitale").
@@ -215,7 +218,7 @@ export const FRENCH_ID_NAMES: readonly IdNaming[] = (() => {
     // The cards. Ivory Coast's: a letter and ten digits, or one or two letters and nine; Senegal's
     // has the NIN; France's old one twelve digits (its new one: `CARD_CODE`).
     {
-      name: `${caps('CNI')}|(?:${NUMBER_OF})?(?:${card})${nation}`,
+      name: `(?:cni|carte d['’]identit[ée]) porte le num[ée]ro|${caps('CNI')}|(?:${NUMBER_OF})?(?:${card})${nation}|nic (?:no\\.?|number)`,
       strict: true,
       flags: 'giu',
       digits: /^(?:\d{12,14}|\d{17})$/,
@@ -225,11 +228,31 @@ export const FRENCH_ID_NAMES: readonly IdNaming[] = (() => {
       common: 'word',
     },
     {
-      name: "carte consulaire|(?:titre|carte) de s[ée]jour|carte de r[ée]sident(?:e)?(?: permanent)?|certificat de r[ée]sidence|resident card|carte d['’][ée]lecteur",
+      name: 'carte consulaire|(?:titre|carte) de s[ée]jour|carte de r[ée]sident(?:e)?(?: permanent)?|certificat de r[ée]sidence|resident card',
       flags: 'giu',
       digits: /^\d{10}$/,
       beside: SIX_OR_MORE,
       letters: /^(?:[A-Z]{1,2}\d{7,10}|\d{10})$/,
+      common: 'heading',
+    },
+    // The DR Congo's identity card; eleven digits (unverified).
+    {
+      name: "(?:carte|num[ée]ro) d['’][ée]lecteur",
+      strict: true,
+      flags: 'giu',
+      digits: /^\d{10,11}$/,
+      beside: SIX_OR_MORE,
+      value: /^\d{10,11}$/,
+      letters: /^[A-Z]{1,2}\d{7,10}$/,
+      common: 'word',
+    },
+    // The tax number there: a letter, seven digits and a letter.
+    {
+      name: `${NUMBER_OF}imp[ôo]ts?`,
+      flags: 'giu',
+      digits: /^\d{7}$/,
+      beside: /^\d{7,9}$/,
+      letters: /^[A-Z]\d{7}[A-Z]?$/,
       common: 'heading',
     },
     // Below its name, or in its column; right after it, `NAMED_LUSOPHONE_ID` reads any code.

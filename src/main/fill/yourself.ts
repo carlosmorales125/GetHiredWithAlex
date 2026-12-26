@@ -315,13 +315,26 @@ function withoutManaged(text: string): string {
 }
 
 /**
+ * "Adresse du domicile", "Téléphone domicile": the home, in French. Alone, "Domicile" is the
+ * certificate that decides quotas in India and Pakistan.
+ */
+const FRENCH_HOME =
+  /(?<!\p{L})((?:adresse|telephone|tel|code postal|ville|commune|quartier|rue|pays)(?: (?:complete|exacte|actuelle|personnelle|fixe))?) (?:(?:du|de|de votre|a) )?domicile(?!\p{L})/gu;
+const withoutFrenchHome = (text: string): string =>
+  text.includes('domicile') ? text.replace(FRENCH_HOME, '$1') : text;
+
+/**
  * Whether a label holds one of these labels, in any of their languages: whole words, or anywhere
  * in scripts without spaces, or a word starting with one of their stems. Exact labels must be
  * the whole label, and count only as `exact` says.
  */
 function names(label: string, fields: Labelled, exact: ExactRule = true): boolean {
   const texts = [
-    ...new Set([...foldLabel(label), ...foldLabel(withoutNotes(label))].map(withoutManaged)),
+    ...new Set(
+      [...foldLabel(label), ...foldLabel(withoutNotes(label))].map((text) =>
+        withoutFrenchHome(withoutManaged(text)),
+      ),
+    ),
   ].filter(Boolean);
   if (texts.length === 0) return false;
   return fields.some((field) => namesOne(texts, field, exact));

@@ -142,7 +142,7 @@ describe('the packs', () => {
     for (const label of ["Expérience d'AMO", 'Missions AMO', 'Années à la CNSS'])
       for (const code of CODES) expect(yourselfReason(label, 'fr', code), label).toBeNull();
     // A referee elsewhere.
-    for (const country of ['FR', 'CI', 'CH', 'US', null])
+    for (const country of ['FR', 'CI', 'CH', 'US'])
       expect(yourselfReason('Personne à contacter', 'fr', country), String(country)).toBeNull();
   });
 });
@@ -422,10 +422,14 @@ describe('names, phones and pay', () => {
       const phone = fill('Téléphone', on);
       expect(phone).toMatch(/\d/);
       expect(fill('Téléphone portable', on)).toBe(phone);
-      for (const label of ['Téléphone fixe', 'Téléphone bureau', 'Autre téléphone', 'Téléphone 2'])
+      for (const label of [
+        'Téléphone fixe',
+        'Téléphone bureau',
+        'Autre téléphone',
+        'Téléphone 2',
+        'Téléphone domicile',
+      ])
         expect(fill(label, on), label).toBe('ask');
-      // "Domicile" is a quota claim on Pakistani forms, and left to the person on every form.
-      expect(fill('Téléphone domicile', on)).toBe('yourself');
     }
   });
 

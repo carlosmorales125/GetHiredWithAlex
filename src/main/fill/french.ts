@@ -36,9 +36,9 @@ export const asksOtherFrenchName = (text: string): boolean =>
   OTHER_NAME.test(text) || namesFrenchThing(text);
 
 const OF_ANOTHER =
-  '(?:du|de la|de votre|de ton) (?:parrain|marraine|recruteu(?:r|se)|r[ée]f[ée]rente?|r[ée]f[ée]rence|manage(?:r|use)|responsable|coll[èe]gue|sup[ée]rieure?|tut(?:eur|rice))';
+  '(?:du|de la|de votre|de ton) (?:personne|parrain|marraine|recruteu(?:r|se)|r[ée]f[ée]rente?|r[ée]f[ée]rence|manage(?:r|use)|responsable|coll[èe]gue|sup[ée]rieure?|tut(?:eur|rice))';
 const OF_JOB =
-  "souhait[ée]e?s?|d[ée]sir[ée]e?s?|pr[ée]f[ée]r[ée]e?s?|recherch[ée]e?s?|(?:du|de) (?:poste|travail|stage|mission)|de l'(?:emploi|entreprise|employeur|offre)";
+  "natale?s?|souhait[ée]e?s?|d[ée]sir[ée]e?s?|pr[ée]f[ée]r[ée]e?s?|recherch[ée]e?s?|(?:du|de) (?:poste|travail|stage|mission)|de l'(?:emploi|entreprise|employeur|offre)";
 
 /** What a label holding a field's word asks for instead, which is asked. */
 const ANOTHER: Partial<Record<FieldKey, RegExp>> = {
@@ -47,12 +47,12 @@ const ANOTHER: Partial<Record<FieldKey, RegExp>> = {
   // "Êtes-vous mobile ?", "Avez-vous un ordinateur portable ?", "Développement mobile", and the
   // country's code or kind of phone.
   phone: words(
-    '(?:[êe]tes-vous|es-tu|[êe]tre) (?:\\S+ )?mobile|g[ée]ographique(?:ment)?|d[ée]veloppement|d[ée]veloppeur|applications?|applis?|ordinateur|pc|indicatif|type de|op[ée]rateur|syst[èe]me|' +
+    '(?:[êe]tes-vous|es-tu|[êe]tre) (?:\\S+ )?mobile|domicile|g[ée]ographique(?:ment)?|d[ée]veloppement|d[ée]veloppeur|applications?|applis?|ordinateur|pc|indicatif|type de|op[ée]rateur|syst[èe]me|' +
       OF_ANOTHER,
   ),
   // "Téléphone du parrain", "E-mail de votre recruteur": of the person who recommends or hires.
   email: words(OF_ANOTHER),
-  // The place wanted or the job's, not where the person lives.
+  // The place wanted, the job's or where the person was born, not where the person lives.
   city: words(OF_JOB),
   postalCode: words(OF_JOB),
   // "Date de début du poste actuel", "de la formation": a date of the past.
@@ -67,7 +67,7 @@ const ANOTHER: Partial<Record<FieldKey, RegExp>> = {
   country: words('indicatif|code (?:du )?pays|pr[ée]fixe|hors du pays'),
   // "État d'avancement", "État actuel de vos études", "Mobilité en province", "En région parisienne".
   region: words(
-    "[ée]tat (?:d'|(?:de|du|des) (?!r[ée]sidence)|actuel)[^ ]*|en province|en r[ée]gion|r[ée]gion parisienne",
+    "natale?s?|souhait[ée]e?s?|[ée]tat (?:d'|(?:de|du|des) (?!r[ée]sidence)|actuel)[^ ]*|en province|en r[ée]gion|r[ée]gion parisienne",
   ),
   degree: words(
     "(?:date|ann[ée]e|lieu|pays|mention|copie|num[ée]ro) (?:d'|de |du |des |de votre )?(?:obtention|dipl[ôo]mes?)|copie",

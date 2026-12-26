@@ -297,13 +297,14 @@ describe('what is left to the person', () => {
   });
 
   it('and other countries are asked those words as before', () => {
-    for (const country of ['CI', 'SN', 'FR', 'IN', 'US', null]) {
+    // Where the job's country is unknown, the two Congos' rules leave them to the person.
+    for (const country of ['CI', 'SN', 'FR', 'IN', 'US']) {
       for (const label of ['Village', "Région d'origine", 'Tribe', 'Personne à contacter'])
         expect(yourselfReason(label, 'fr', country), `${country} ${label}`).toBeNull();
       expect(yourselfReason('Next of kin', 'en', country), String(country)).toBeNull();
     }
-    // An answer kept from such a form is still used there.
-    for (const label of ['Village', "Région d'origine", 'Nom de jeune fille', 'Next of kin'])
+    // An answer kept from such a form is still used there; the region of origin and next of kin, left alone in the Congos too, aren't.
+    for (const label of ['Village', 'Nom de jeune fille'])
       expect(unusableAnswer(label, 'Rampur'), label).toBe(false);
   });
 
@@ -518,7 +519,7 @@ describe('the address', () => {
     }
     for (const country of ['CI', 'SN']) {
       expect(fill('Région', profileOf('GA', country)), country).toBe('Estuaire');
-      expect(fill('Canton', profileOf('GA', country)), country).toBe('Estuaire');
+      expect(fill('Canton', profileOf('GA', country)), country).toBe('ask');
       expect(fill('Nom de jeune fille', profileOf('GA', country)), country).toBe('ask');
     }
   });

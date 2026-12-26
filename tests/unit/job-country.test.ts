@@ -1163,6 +1163,31 @@ describe('jobCountryOf, Mali and Burkina Faso', () => {
   });
 });
 
+describe('jobCountryOf, the two Congos', () => {
+  it.each<[string, string | null]>([
+    ['Kinshasa', 'CD'],
+    ['Kinshasa, Congo', 'CD'],
+    ['Kinshasa, Gombe', 'CD'],
+    ['Lubumbashi, RDC', 'CD'],
+    ['Goma, Nord-Kivu', 'CD'],
+    ['Mbandaka, Équateur', 'CD'],
+    ['Brazzaville', 'CG'],
+    ['Pointe-Noire, Congo', 'CG'],
+    ['Oyo, Cuvette', 'CG'],
+    ['République du Congo', 'CG'],
+    ['République démocratique du Congo', 'CD'],
+    ['Congo', null],
+    ['CD', null],
+    ['CG', null],
+    ['Oyo, Congo', null],
+    ['Kinshasa / Brazzaville', null],
+    ['Raipur, CG', 'IN'],
+    ['Quito, Équateur', 'EC'],
+  ])('%s', (location, country) => {
+    expect(jobCountryOf({ location, url: '', formLanguage: 'fr', home: null })).toBe(country);
+  });
+});
+
 describe('jobCountryOf, Ecuador and Uruguay', () => {
   it('reads their cities, and leaves shared names to the place beside them', () => {
     const cases: [string, string | null][] = [

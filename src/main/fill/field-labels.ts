@@ -2992,11 +2992,15 @@ export function labelKey(label: string, language: FormLanguage = 'en'): FieldKey
     if (asksAnotherInFrench(key, text)) return null;
   }
   if (key === 'phone' && language === 'en' && asksFrenchMobility(text)) return null;
+  if (key && NAME_KEYS.has(key) && language === 'en' && OTHER_ENGLISH_NAME.test(text)) return null;
   // "Nombre de usuario" isn't the person's name. Only here: for the guards it stays a name.
   if (key && NAME_KEYS.has(key) && SPANISH_THING_NAME.test(text)) return null;
   // "Company name", "Reference email", "Spouse's phone": never the person's own.
   return key && OWN_KEYS.has(key) && namesOtherParty(text) ? null : key;
 }
+
+/** "Maiden name", "Name at birth": a name Your details don't keep. */
+const OTHER_ENGLISH_NAME = /(?<!\p{L})(?:maiden|married name|birth name|name at birth)(?!\p{L})/u;
 
 /**
  * Whether a label asks for a detail of someone to reach in an emergency: a word for an emergency,

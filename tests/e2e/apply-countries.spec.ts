@@ -911,6 +911,33 @@ const burkinabeProfile = lusophoneProfile(
   'XOF',
   9000000,
 );
+const kinshasaProfile = lusophoneProfile(
+  { firstName: 'Grace', lastName: 'Ilunga' },
+  '+243 81 234 5678',
+  {
+    street: 'Avenue de la Justice',
+    number: '12',
+    area: 'Golf',
+    city: 'Lubumbashi',
+    region: 'Haut-Katanga',
+    country: 'CD',
+  },
+  'USD',
+  18000,
+);
+const brazzavilleProfile = lusophoneProfile(
+  { firstName: 'Merveille', lastName: 'Mabiala' },
+  '06 612 34 56',
+  {
+    street: '12, rue Kakamoueka',
+    area: 'Moukondo',
+    city: 'Dolisie',
+    region: 'Niari',
+    country: 'CG',
+  },
+  'XAF',
+  9000000,
+);
 const austrianJob = jobIn('Acme Austria', 'Wien');
 const swissJob = jobIn('Acme Switzerland', 'Genève');
 const liechtensteinJob = jobIn('Acme Liechtenstein', 'Vaduz');
@@ -1357,6 +1384,16 @@ const venezuela = {
   code: 've',
 };
 const ivoryCoast = { profile: ivorianProfile, job: jobIn('Acme Ivoire', 'Abidjan'), code: 'ci' };
+const drCongo = {
+  profile: kinshasaProfile,
+  job: jobIn('Acme Kinshasa', 'Kinshasa, RDC'),
+  code: 'cd',
+};
+const republicOfTheCongo = {
+  profile: brazzavilleProfile,
+  job: jobIn('Acme Brazzaville', 'Brazzaville, Congo'),
+  code: 'cg',
+};
 const senegal = { profile: senegaleseProfile, job: jobIn('Acme Sénégal', 'Dakar'), code: 'sn' };
 const cameroon = {
   profile: cameroonianProfile,
@@ -4528,6 +4565,98 @@ test.describe('Burkina Faso', () => {
       rtlProbe: 'N° CNIB',
     });
     expect(site.state.forms.bf.telephone?.replace(/\D/g, '')).toContain('70123456');
+  });
+});
+
+test.describe('Democratic Republic of the Congo', () => {
+  test('fills the names, avenue, number, quartier and province, asks the post-nom and commune, and leaves the voter card, CNSS and personal questions', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: drCongo,
+      shows: ['Ilunga', 'Grace', 'Avenue de la Justice', 'Golf', 'Lubumbashi', '18000'],
+      yourself: [
+        'Sexe',
+        'Lieu et date de naissance',
+        'État civil',
+        "Province d'origine",
+        "N° carte d'électeur",
+        'N° CNSS',
+        'Personne à contacter',
+      ],
+      form: {
+        nom: 'Ilunga',
+        postnom: '',
+        prenom: 'Grace',
+        email: 'grace.ilunga@example.com',
+        province: 'Haut-Katanga',
+        ville: 'Lubumbashi',
+        commune: '',
+        quartier: 'Golf',
+        avenue: 'Avenue de la Justice',
+        numero: '12',
+        pays: 'République démocratique du Congo',
+        actuel: '',
+        pretentions: '18000',
+        sexe: '',
+        naissance: '',
+        civil: '',
+        origine: '',
+        electeur: '',
+        cnss: '',
+        contact: '',
+      },
+      note: GERMAN_NOTE('Congo - Kinshasa'),
+      rtlProbe: "N° carte d'électeur",
+    });
+    expect(site.state.forms.cd.telephone?.replace(/\D/g, '')).toContain('812345678');
+  });
+});
+
+test.describe('Republic of the Congo', () => {
+  test('fills the whole name, quartier and département, asks the maiden name and arrondissement, and leaves the NIU, CNSS and personal questions', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: republicOfTheCongo,
+      shows: ['Mabiala Merveille', '12, rue Kakamoueka', 'Moukondo', 'Dolisie', 'Niari', '9000000'],
+      yourself: [
+        'NIU',
+        'N° CNSS',
+        'Date de naissance',
+        'Nationalité',
+        'Situation matrimoniale',
+        'Ethnie',
+        'Casier judiciaire',
+      ],
+      form: {
+        nomPrenom: 'Mabiala Merveille',
+        jeuneFille: '',
+        email: 'merveille.mabiala@example.com',
+        adresse: '12, rue Kakamoueka',
+        quartier: 'Moukondo',
+        arrondissement: '',
+        ville: 'Dolisie',
+        departement: 'Niari',
+        souhaite: '',
+        pays: 'Congo',
+        pretentions: '9000000',
+        niu: '',
+        cnss: '',
+        dob: '',
+        nationalite: '',
+        matrimoniale: '',
+        ethnie: '',
+        casier: '',
+      },
+      note: GERMAN_NOTE('Congo - Brazzaville'),
+      rtlProbe: 'Casier judiciaire',
+    });
+    expect(site.state.forms.cg.telephone?.replace(/\D/g, '')).toContain('066123456');
   });
 });
 

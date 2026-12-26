@@ -1081,7 +1081,7 @@ const centralAmericanCodeAlone = (run: Run, value: string, prefix: string) =>
   andeanCodeAlone(run, value, prefix) && !/^\d{3}[ .-]\d{4}[ .-]?\d{4}$/.test(run.text);
 
 /**
- * The codes of France, Monaco, Ivory Coast, Senegal and Haiti, by their shapes in `COUNTRY_PHONES`.
+ * The codes of the French-speaking countries, by their shapes in `COUNTRY_PHONES`.
  * Canada's 1 is no such code: "1 416 555 0142" is how the number is dialled there.
  */
 const FRENCH_CODES: ReadonlyMap<readonly RegExp[], string> = new Map<readonly RegExp[], string>([
@@ -1094,10 +1094,12 @@ const FRENCH_CODES: ReadonlyMap<readonly RegExp[], string> = new Map<readonly Re
   [FRENCH_SHAPES.ga, '241'],
   [FRENCH_SHAPES.ml, '223'],
   [FRENCH_SHAPES.bf, '226'],
+  [FRENCH_SHAPES.cd, '243'],
+  [FRENCH_SHAPES.cg, '242'],
 ]);
 /** "00225 07 01 02 03 04", with the code written apart: a phone in any field, as after "+". */
 const isFrenchPhoneAfter00 = (text: string) =>
-  /^00(?:33|377|225|221|509)[ .-]/.test(text) &&
+  /^00(?:33|377|225|221|509|237|241|223|226|243|242)[ .-]/.test(text) &&
   Object.values(FRENCH_SHAPES).some(([shape]) => shape.test(digitsOf(text).slice(2)));
 /** As `andeanCodeAlone`, but a code written apart from the number ("225 07 01 02 03 04") is a phone's. */
 const frenchCodeAlone = (run: Run, value: string, prefix: string) =>
@@ -1365,7 +1367,7 @@ const FRENCH_ID_WORD =
   /(?<![\p{L}\p{N}])(?:pi[èe]ce d['’]identit[ée]|s[ée]curit[ée] sociale|(?:n[°o]|num[ée]ro) (?:de )?s[ée]cu|carte vitale|(?:num[ée]ro|n[°o]|matricule) fiscale?|assurance (?:sociale|maladie)|social insurance|health card|compte contribuable|titre de s[ée]jour)(?![\p{L}\p{N}])/iu;
 /** In capitals only: "sin" is Spanish and "nas" Portuguese. */
 const FRENCH_ID_CAPS =
-  /(?<![\p{L}\p{N}])(?:NNI|CNPS|CNSS|CNAMGS|INPS|CANAM|NINA|CNIB|IFU|NIU|NIP|CMU|NCC|NIN|IPRES|NINEA|SIN|NAS|NINU|CINU|CIN|NIR|OHIP|RAMQ|UCI)(?![\p{L}\p{N}])/u;
+  /(?<![\p{L}\p{N}])(?:NNI|CNPS|CNSS|CNAMGS|INPS|INPP|ONEM|CAMU|CANAM|NINA|CNIB|IFU|NIU|NIP|CMU|NCC|NIN|IPRES|NINEA|SIN|NAS|NINU|CINU|CIN|NIR|OHIP|RAMQ|UCI)(?![\p{L}\p{N}])/u;
 const namesAnId = (text: string) =>
   FRENCH_ID_WORD.test(text) ||
   FRENCH_ID_CAPS.test(text) ||

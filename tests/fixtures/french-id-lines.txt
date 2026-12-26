@@ -675,6 +675,13 @@ Mon NIP est 12-0345-19900512
 12-0345-19900512
 NIP\n12-0345-19900512
 NIP : AB-0345-19900512
+NIP : 1A034519900512
+NIP : A1 0345 19900512
+NIP : 1A 0345 19900512
+Numéro de sécurité sociale : 22345678
+N° d’assuré : 671234567
+CNSS 70123456
+CNI 671234567
 CNI n° 123456789
 Carte nationale d’identité : 123456789
 CNIE 12-0345-19900512
@@ -857,3 +864,125 @@ ISO 14001:2015
 CNSS, 2019-2021
 PNDES 2016-2020
 Formation de 1 250 producteurs
+
+## cd-catch
+NIN 12345678901
+NIN : 123 4567 8901
+N° NIN 12345678901
+Carte d'électeur n° 12345678901
+Carte d’électeur : 1234 5678 901
+N° carte d'électeur 01234567890
+Numéro d’électeur 12345678901
+Ma carte d'électeur porte le numéro 12345678901
+Carte d'électeur\n12345678901
+N° CNSS 1234567890
+CNSS : 123 456 789 0
+CNSS n° 0123456789 A
+Matricule CNSS 1234567890
+N° d’immatriculation CNSS : 01/123456
+N° INSS 1234567
+N° INPP 12345
+N° ONEM : 123456
+NIF A0123456M
+NIF : A 0123456 M
+N° impôt A0123456M
+Numéro impôt : A0123456M
+Passeport n° OP0123456
+Passeport : OB 1234567
+Permis de conduire n° 1234567
+CNI n° 1234567890
+Compte bancaire 00011-00101-12345678901-23
+RIB : 00011 00101 12345678901 23
+Compte Airtel Money 0991234567
+Numéro M-Pesa : 0812345678
+Carte d'électeur | Téléphone\n12345678901 | 081 234 56 78
+Né à Lubumbashi, le 12/03/1990
+
+## cd-keep
+Tél. : +243 81 234 5678
+Tél. : +243 97 123 45 67
+Tél. : 081 234 56 78 / 099 123 45 67
+0812345678
+00243 81 234 56 78
+243 812 345 678
+Avenue de la Justice n° 12, Gombe, Kinshasa
+95, Blvd du 30 Juin, Kinshasa
+B.P. 10473 Kinshasa
+1004131 Kinshasa
+Formateur, INPP Kinshasa, 2016-2020
+INPP, 2019-2021
+ONEM, 2015-2018
+Contrôleur, CNSS, 03/2019 - 07/2023
+CNSS 2019-2021
+Déclarations CNSS, INPP et ONEM de 250 agents
+Budget de 45 000 000 CDF
+Fonds de 1.250.000 USD
+Agent électoral, CENI, 2018 et 2023
+Distribution de 1 200 cartes d'électeur
+Enrôlement de 45 000 électeurs, carte d'électeur comprise
+Production de 1 234 567 tonnes de cuivre
+Mine de Kamoto, puits 5, niveau 500
+Pipelines CI/CD avec Jenkins 2.440.1
+CD-ROM, 1998
+Diplôme d'État, 65 %, 2012
+Loi 015/2002
+Référence : M. Kabongo, 081 234 56 78
+N° RCCM CD/KNG/RCCM/14-B-1234
+Projet P123456, Banque mondiale
+
+## cg-catch
+NIU P2012110001234567
+NIU : M2015 1100 0123 4567
+N° NIU P2012110001234567
+Numéro d’identification unique : P2012110001234567
+NIU\nP2012110001234567
+N° CNSS 1234567
+CNSS : 123 456 789
+Matricule CNSS 0123456
+CNSS n° 12345678 A
+N° CAMU 123456789
+CAMU : 1234 5678
+CNI n° 1234567890
+CNI : 100 123 456
+Carte nationale d’identité n° 123456789
+Ma CNI porte le numéro 1234567890
+Passeport n° OA0123456
+Permis de conduire n° 12345/BZV
+IBAN CG39 3001 1000 1010 1345 1300 019
+CG3930011000101013451300019
+RIB 30011 00010 10134513000 19
+Compte bancaire n° 30011 00010 10134513000 19
+Compte Airtel Money 055123456
+Compte MTN Mobile Money 066123456
+Né à Dolisie le 12/03/1990
+
+## cg-keep
+Tél. : +242 06 612 34 56
+Tél. : +242 05 512 34 56
++242066123456
+00242 06 612 34 56
+Tél. : 06 612 34 56 / 05 512 34 56
+066123456
++242 22 281 12 34
+12, rue Kakamoueka, Brazzaville
+BP 652, Brazzaville
+Comptable, CNSS, 2016-2020
+CNSS Pointe-Noire, 03/2019 - 07/2023
+CNSS, 2019-2021
+CNSS 2019-2021
+CAMU, 2022-2024
+Déclarations CNSS de 120 salariés
+Enrôlement CAMU : 250 000 assurés
+Northern Illinois University (NIU), 2015-2019
+NIU, 2015
+Budget de 45 000 000 FCFA
+Portefeuille de 1 250 000 F CFA
+Production de 250 000 barils par jour
+Champ de Moho Nord, puits 12
+Baccalauréat D, 2011
+ISO 9001:2015
+Loi 45-75
+Référence : Mme Mabiala, 06 612 34 56
+Total E&P Congo, 2015-2019
+CEMAC, 6 pays
+Contrat n° 2021-0456

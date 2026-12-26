@@ -422,6 +422,48 @@ describe('the address', () => {
       expect(fill(label, profileOf('GA')), label).toBe('ask');
   });
 
+  it('never fills where the person lives for another place, or for two at once', () => {
+    for (const code of CODES)
+      for (const language of ['fr', 'en'] as const)
+        for (const label of [
+          'Originaire de (région)',
+          'Région où vous souhaitez travailler',
+          'Province souhaitée',
+          'Province du poste',
+          "Province d'affectation",
+          'Province de délivrance',
+          'Ville natale',
+          "Ville d'exercice",
+          'Ville et quartier',
+          'Adresse au pays',
+          'Noms et adresse du garant',
+          'Native of (Region)',
+          'Home region',
+          'Preferred region',
+          'Town of work',
+          'Country of work',
+          'Quarter/Town',
+          'Address in Yaounde',
+        ])
+          expect(fill(label, profileOf(code, code, language)), `${code} ${label}`).toBe('ask');
+    for (const label of [
+      'Ville de résidence actuelle',
+      'Ville où vous habitez',
+      'Votre ville',
+      'Nom de la ville',
+      'City/Town',
+      'Current city',
+    ])
+      expect(fill(label, profileOf('GA')), label).toBe('Libreville');
+    for (const label of [
+      'Home address',
+      'Adresse complète',
+      'Adresse de résidence',
+      'Address (Street)',
+    ])
+      expect(fill(label, profileOf('GA')), label).toBe('Boulevard Triomphal');
+  });
+
   it("finds a Cameroonian région in a list by either name, and never another one's", () => {
     const french = ['Centre', 'Est', 'Extreme Nord', 'Nord', 'Nord Ouest', 'Ouest', 'Sud'];
     const english = ['Centre', 'East', 'Far-North', 'North', 'NORTH WEST', 'West', 'South'];
@@ -717,6 +759,9 @@ describe('long labels', () => {
       'place of ',
       'p o ',
       'Village ',
+      'adresse du ',
+      'ville de la ',
+      "d'",
       "nom d'",
       ' ',
       '- ',
@@ -725,7 +770,8 @@ describe('long labels', () => {
       const start = performance.now();
       for (const code of CODES) {
         asksUnkeptPart(long, code);
-        countryKey('phone', long, code);
+        for (const key of ['phone', 'street', 'region', 'city'] as const)
+          countryKey(key, long, code);
         countryKey(null, long, code);
         regionOption(code, long, [long, 'Nord']);
         regionIn(code, long, 'en');

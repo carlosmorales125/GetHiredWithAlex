@@ -113,8 +113,8 @@ const french = (words: string) =>
   new RegExp(`(?<![\\p{L}\\p{M}\\p{N}])(?:${words})(?![\\p{L}\\p{M}\\p{N}])`, 'u');
 
 /**
- * The same on French forms in Ivory Coast, Senegal, Cameroon and Gabon, for other French-speaking African countries to
- * share. Your details keep the quartier, the city and, in Senegal, the région:
+ * The same on French forms in Ivory Coast, Senegal, Cameroon and Gabon, for other French-speaking
+ * African countries to share. Your details keep the quartier, the city and, in Senegal, the région:
  * - The commune, which in Abidjan and Dakar is a part of the city ("Cocody"), and what else is asked
  *   with it ("Commune / Quartier", "Code postal/Commune"); "Ville / Commune" is the city.
  * - The other divisions: district, département (also a company's), arrondissement, sous-préfecture and
@@ -348,8 +348,8 @@ const FRENCH_PAY_WANTED = /pr[ée]tention|souhait|attendu|d[ée]sir|demand|esp[�
 const FRENCH_PAY_HAD = /actuel|pr[ée]c[ée]dent|derni[èe]r|per[çc]u|ancien/u;
 
 /**
- * The field a French label asks for in Ivory Coast, Senegal, Cameroon or Gabon, or null when it only holds the
- * field's word (`FRENCH_OTHER`). A bare "Salaire" is null too: on a form in Abidjan it is the net pay
+ * The field a French label asks for in Ivory Coast, Senegal, Cameroon or Gabon, or null when it only
+ * holds the field's word (`FRENCH_OTHER`). A bare "Salaire" is null too: on a form in Abidjan it is the net pay
  * of the current job, and Your details hold the pay the person wants.
  */
 function frenchAfricaKey(key: FieldKey | null, text: string): FieldKey | null {
@@ -362,6 +362,45 @@ function frenchAfricaKey(key: FieldKey | null, text: string): FieldKey | null {
   if (key === 'salary' && FRENCH_PAY.test(text)) return FRENCH_PAY_WANTED.test(text) ? key : null;
   return key;
 }
+
+/** A label's words for each part of an address, in French and English. */
+const PLACE_WORDS: Partial<Record<FieldKey, RegExp>> = {
+  street: french('adresses?|address|rue|street'),
+  area: french('quartiers?|quarters?|neighbou?rhood'),
+  city: french('villes?|towns?|cit(?:y|ies)|communes?'),
+  region: french('r[ée]gions?|provinces?'),
+  country: french('pays|country'),
+};
+/** Words that leave it the place where the person lives now. */
+const HOME_WORDS = new RegExp(
+  french(
+    "r[ée]sidence|r[ée]sidentielle|residential|domicile|habitation|home|o[ùu]|where|you|vous|habitez|r[ée]sidez|vivez|live|reside|living|actuel(?:le)?s?|current|present|compl[èe]te|complete|full|exacte|exact|personnel(?:le)?|personal|g[ée]ographique|physique|physical|votre|your|nom|name|num[ée]ro|number|line|ligne|1|n|et|and|ou|or|de|du|des|la|le|the|of|d'(?:habitation)?|l'",
+  ).source,
+  'gu',
+);
+
+const HOME = french('home');
+
+/**
+ * Whether a label of a Cameroonian or Gabonese form asks for one part of where the person lives and
+ * nothing else. "Région natale", "Originaire de (région)", "Province souhaitée", "Town of work" and
+ * "Adresse du garant" hold the word but ask for another place, and "Ville et quartier" for two
+ * parts: any word not known to mean the home makes it no such label, so it is asked.
+ */
+function asksHomePlace(key: FieldKey, text: string): boolean {
+  if (!PLACE_WORDS[key]) return true;
+  // "Home town", "Home region": where the family comes from as often as where one lives.
+  if (key !== 'street' && HOME.test(text)) return false;
+  const named = Object.values(PLACE_WORDS).filter((words) => words.test(text));
+  if (named.length !== 1) return false;
+  const rest = text
+    .replace(new RegExp(named[0]!.source, 'gu'), ' ')
+    .replace(HOME_WORDS, ' ')
+    .replace(/[-/'\s]+/g, '');
+  return rest === '';
+}
+/** The countries whose place fields are read so. */
+const HOME_PLACES_ONLY: ReadonlySet<CountryCode> = new Set(['CM', 'GA']);
 
 /** Whether a label names a distrito at all ("Distrito", "District of residence"). */
 export const namesDistrito = (label: string): boolean =>
@@ -407,6 +446,12 @@ export function countryKey(
   if (jobCountry !== null && FRENCH_SPEAKING_AFRICA.has(jobCountry)) {
     if (jobCountry === 'CM' && key === null && NEIGHBOURHOOD.CM!.test(normalizeLabel(label)))
       return 'area';
+    if (
+      key !== null &&
+      HOME_PLACES_ONLY.has(jobCountry) &&
+      !asksHomePlace(key, normalizeLabel(label))
+    )
+      return null;
     return frenchAfricaKey(key, normalizeLabel(label));
   }
   if (

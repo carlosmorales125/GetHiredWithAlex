@@ -1150,6 +1150,8 @@ describe('jobCountryOf, France and Monaco', () => {
       ['Nice office', null],
       ['Orleans, MA', 'US'],
       ['Brest', null],
+      ['Bayonne', null],
+      ['Lille, Belgium', 'BE'],
       ['Saint-Denis', null],
       ['Saint-Denis, La Réunion', 'RE'],
       ['Fort-de-France, Martinique', 'MQ'],

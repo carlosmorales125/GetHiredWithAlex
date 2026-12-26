@@ -1243,9 +1243,10 @@ const CITIES: Record<CountryCode, string[]> = {
   ],
   // France and Monaco. Left out, since other places have the names too: Brest (Belarus), "Orleans"
   // without its accent (New Orleans), Valence, Vienne, Laval (Québec), Saint-Denis (La Réunion's
-  // too), Saint-Pierre, Moselle, Fontvieille (Monaco's quarter and a village of Provence). "Nice",
-  // "Tours" and "Pau" count only as the whole location (WHOLE_LOCATION_ONLY) or beside France or a
-  // place of it. The overseas departments are countries of their own in the address data.
+  // too), Saint-Pierre, Moselle, Bayonne (New Jersey), Fontvieille (Monaco's quarter and a village of
+  // Provence). "Nice", "Tours" and "Pau" count only as the whole location (WHOLE_LOCATION_ONLY) or
+  // beside France or a place of it. The overseas departments are countries of their own in the
+  // address data.
   FR: [
     'Paris',
     'Marseille',
@@ -1316,7 +1317,6 @@ const CITIES: Record<CountryCode, string[]> = {
     'Annecy',
     'Chambéry',
     'Chambery',
-    'Bayonne',
     'Biarritz',
     'Pau',
     'La Rochelle',

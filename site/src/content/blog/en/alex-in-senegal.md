@@ -19,7 +19,7 @@ This release changes that. Alex fills in what your details answer and hands the 
 
 **Alex knows when a job is in Senegal.** Alex works out a job's country from the posting's location, such as "Dakar", "Thiès" or "Ziguinchor", and from sites whose address ends in `.sn`. Some names are shared: "Saint-Louis" is also a town in France, "Touba" one in Ivory Coast, and "SN" is short for Saxony in Germany. In those cases Alex looks at the rest of the location, and doesn't guess when nothing else helps.
 
-**Quartier, ville and région, each in its place.** The département, the arrondissement and the commune come between your quartier and your région. Your details don't keep them, so Alex asks you instead of filling in another part of your address. A boîte postale is asked too.
+**Quartier, ville and région, each in its place.** The département, the arrondissement and the commune come between your quartier and your région. Your details doesn't keep them, so Alex asks you instead of filling in another part of your address. A boîte postale is asked too.
 
 **Your prénoms, all of them.** "Prénoms" gets every given name you saved, and "Nom et prénoms" your whole name, family name first. "Nom de jeune fille" is asked, never filled with the name you go by.
 
@@ -27,7 +27,7 @@ This release changes that. Alex fills in what your details answer and hands the 
 
 **What else Alex fills in.** When you choose "Fill it for me", Alex fills your email and phone. A landline, a second phone or a work phone is asked. Next to every answer, the review shows where it came from.
 
-**Your CV.** Exported resumes for a job in Senegal use [A4 paper](<https://en.wikipedia.org/wiki/Letter_(paper_size)>), unless you chose a paper size in Settings. Career sites say a photo is still common, but disagree about your age and date of birth: [one expects them](https://senego.com/services/modeles-cv), [another says to leave them out](https://kolonell.com/fr/blog/cv-deux-pages-postuler-dakar-structure-copier-retire). Alex leaves both out, and the review reminds you to add them yourself if an employer expects them.
+**Your CV.** Exported resumes for a job in Senegal use [A4 paper](https://en.wikipedia.org/wiki/ISO_216), unless you chose a paper size in Settings. Career sites say a photo is still common, but disagree about your age and date of birth: [one expects them](https://senego.com/services/modeles-cv), [another says to leave them out](https://kolonell.com/fr/blog/cv-deux-pages-postuler-dakar-structure-copier-retire). Alex leaves out the photo, your age and your date of birth, and the review reminds you to add them yourself if an employer expects them.
 
 ## What Alex leaves to you, and why
 

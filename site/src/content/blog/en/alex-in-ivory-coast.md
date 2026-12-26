@@ -21,13 +21,13 @@ This release changes that. Alex fills in what your details answer and hands the 
 
 **Your prénoms, all of them.** "Prénoms" gets every given name you saved, and "Nom et prénoms" your whole name, family name first. "Nom de jeune fille" and "Nom d'usage" are asked, never filled with the name you go by.
 
-**Ville and quartier fill, commune is asked.** In Abidjan the commune is a part of the city, such as Cocody or Yopougon. Your details don't keep it, so Alex asks you instead of writing "Abidjan" there. "Lieu de résidence", a département, a village and a boîte postale are asked too.
+**Ville and quartier fill, commune is asked.** In Abidjan the commune is a part of the city, such as Cocody or Yopougon. Your details doesn't keep it, so Alex asks you instead of writing "Abidjan" there. "Lieu de résidence", a département, a village and a boîte postale are asked too.
 
 **The pay you want, not the pay you have.** "Prétentions salariales" gets the pay you want from Your details. "Salaire actuel" is always asked, and so is "Salaire" alone, because on one form we read, it means what you earn now. If a form wants the amount per month and you saved it per year, Alex asks.
 
 **What else Alex fills in.** When you choose "Fill it for me", Alex fills your email and phone. A landline, a second phone or a work phone is asked. Next to every answer, the review shows where it came from.
 
-**Your CV.** Exported resumes for a job in Ivory Coast use [A4 paper](<https://en.wikipedia.org/wiki/Letter_(paper_size)>), unless you chose a paper size in Settings. Career sites disagree about the photo: [one calls it very common](https://africarrieres.com/cote-divoire/fr/guide/pratique/rediger-cv), [another says it isn't required](https://simoon-cv.com/blog/cv-simple-ivoirien-guide-complet-2026). Both list your age or date of birth. Alex leaves both out, and the review reminds you to add them yourself if an employer expects them.
+**Your CV.** Exported resumes for a job in Ivory Coast use [A4 paper](https://en.wikipedia.org/wiki/ISO_216), unless you chose a paper size in Settings. Career sites disagree about the photo: [one calls it very common](https://africarrieres.com/cote-divoire/fr/guide/pratique/rediger-cv), [another says it isn't required](https://simoon-cv.com/blog/cv-simple-ivoirien-guide-complet-2026). Both list your age or date of birth. Alex leaves out the photo, your age and your date of birth, and the review reminds you to add them yourself if an employer expects them.
 
 ## What Alex leaves to you, and why
 

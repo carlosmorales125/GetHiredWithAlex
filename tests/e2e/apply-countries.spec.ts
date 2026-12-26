@@ -819,6 +819,32 @@ const venezuelanProfile = lusophoneProfile(
   'USD',
   9600,
 );
+const ivorianProfile = lusophoneProfile(
+  { firstName: 'Aya', lastName: 'Kouassi' },
+  '+225 05 04 03 02 01',
+  {
+    street: 'Rue des Jardins, villa 12',
+    area: 'Riviera 2',
+    city: 'Abidjan',
+    country: 'CI',
+  },
+  'XOF',
+  9000000,
+);
+const senegaleseProfile = lusophoneProfile(
+  { firstName: 'Awa', lastName: 'Diop' },
+  '+221 77 123 45 67',
+  {
+    street: '12 avenue Cheikh Anta Diop',
+    area: 'Fann',
+    city: 'Dakar',
+    region: 'Dakar',
+    postalCode: '10700',
+    country: 'SN',
+  },
+  'XOF',
+  9000000,
+);
 const austrianJob = jobIn('Acme Austria', 'Wien');
 const swissJob = jobIn('Acme Switzerland', 'Genève');
 const liechtensteinJob = jobIn('Acme Liechtenstein', 'Vaduz');
@@ -1175,6 +1201,8 @@ const venezuela = {
   job: jobIn('Acme Venezuela', 'Caracas'),
   code: 've',
 };
+const ivoryCoast = { profile: ivorianProfile, job: jobIn('Acme Ivoire', 'Abidjan'), code: 'ci' };
+const senegal = { profile: senegaleseProfile, job: jobIn('Acme Sénégal', 'Dakar'), code: 'sn' };
 const spain = {
   profile: lusophoneProfile(
     { firstName: 'Lucía', lastName: 'Ortega Vidal' },
@@ -3885,5 +3913,90 @@ test.describe('Venezuela', () => {
       rtlProbe: 'Carnet de la Patria',
     });
     expect(site.state.forms.ve.celular?.replace(/\D/g, '')).toContain('4125551234');
+  });
+});
+
+test.describe('Ivory Coast', () => {
+  test('fills the prénoms, quartier and ville, asks the commune and the pay now, and leaves the ID, CNPS and personal questions', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: ivoryCoast,
+      shows: ['Aya', 'Kouassi', 'Rue des Jardins, villa 12', 'Riviera 2', 'Abidjan', '9000000'],
+      yourself: [
+        "Type de pièce d'identité",
+        "Numéro de pièce d'identité",
+        'N° CNPS',
+        'Date de naissance',
+        'Situation matrimoniale',
+        'Ethnie',
+      ],
+      form: {
+        nom: 'Kouassi',
+        prenoms: 'Aya',
+        email: 'aya.kouassi@example.com',
+        adresse: 'Rue des Jardins, villa 12',
+        quartier: 'Riviera 2',
+        commune: '',
+        ville: 'Abidjan',
+        actuel: '',
+        pretentions: '9000000',
+        typePiece: '',
+        piece: '',
+        cnps: '',
+        dob: '',
+        matrimoniale: '',
+        ethnie: '',
+      },
+      note: GERMAN_NOTE('Côte d’Ivoire'),
+      rtlProbe: 'N° CNPS',
+    });
+    expect(site.state.forms.ci.telephone?.replace(/\D/g, '')).toContain('0504030201');
+  });
+});
+
+test.describe('Senegal', () => {
+  test('fills the whole name, quartier and région, asks the maiden name and département, and leaves the CNI, IPRES and personal questions', async ({
+    launch,
+  }) => {
+    test.skip(findBrowser() === null, 'Needs Chrome or Edge');
+    const { page } = await launch(env());
+    await fillDachForm(page, {
+      country: senegal,
+      shows: ['Diop Awa', '12 avenue Cheikh Anta Diop', 'Fann', '10700', 'Dakar', '9000000'],
+      yourself: [
+        'N° CNI',
+        'N° sécurité sociale/IPRES',
+        'Date de naissance',
+        'Lieu de naissance',
+        'Nationalité(s)',
+        'Situation de famille',
+        'Confrérie',
+      ],
+      form: {
+        nomPrenoms: 'Diop Awa',
+        jeuneFille: '',
+        email: 'awa.diop@example.com',
+        adresse: '12 avenue Cheikh Anta Diop',
+        quartier: 'Fann',
+        codePostal: '10700',
+        ville: 'Dakar',
+        departement: '',
+        region: 'Dakar',
+        pretentions: '9000000',
+        cni: '',
+        ipres: '',
+        dob: '',
+        lieu: '',
+        nationalite: '',
+        famille: '',
+        confrerie: '',
+      },
+      note: GERMAN_NOTE('Senegal'),
+      rtlProbe: 'Confrérie',
+    });
+    expect(site.state.forms.sn.telephone?.replace(/\D/g, '')).toContain('771234567');
   });
 });

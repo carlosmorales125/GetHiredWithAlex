@@ -112,7 +112,9 @@ const PARAGUAY_ASKED = [
  * - the CEDEX and the PO box, for business mail;
  * - the kind of street, the phone's country code, and the building, staircase or floor alone, kept together in the complement;
  * - several parts in one field ("Code postal et ville", "Adresse (rue, code postal, ville)");
- * - a landline or work phone, unless a mobile will do too.
+ * - a landline or work phone, unless a mobile will do too;
+ * - pay that doesn't say it is the pay wanted ("Salaire", "Rémunération brute annuelle"): it may be the
+ *   pay now, and Your details keep only the pay wanted.
  */
 const FRANCE_ASKED = [
   /^(?!.*(?<![\p{L}\p{N}])pays(?![\p{L}\p{N}])).*(?<![\p{L}\p{N}])(?:d[ée]partements?|r[ée]gions?|provinces?|[ée]tat|cantons?)(?![\p{L}\p{N}])/u,
@@ -125,6 +127,7 @@ const FRANCE_ASKED = [
   /(?<![\p{L}\p{N}])(?:ville|commune).*(?<![\p{L}\p{N}])(?:code postal|cp)(?![\p{L}\p{N}])/u,
   /^(?!.*(?:portable|mobile|personnel|principal)).*(?<![\p{L}\p{N}])(?:t[ée]l[ée]phone|t[ée]l|num[ée]ro).*(?<![\p{L}\p{N}])(?:fixe|professionnel|pro|bureau|domicile|secondaire|autre|second|2)(?![\p{L}\p{N}])/u,
   /(?<![\p{L}\p{N}])(?:autre|second|deuxi[èe]me) (?:num[ée]ro|t[ée]l[ée]phone|portable|mobile)(?![\p{L}\p{N}])/u,
+  /^(?!.*(?:pr[ée]tention|souhait|attend|d[ée]sir|demand|esp[ée]r|voulu)).*(?<![\p{L}\p{N}])(?:salaires?|r[ée]mun[ée]rations?)(?![\p{L}\p{N}])/u,
 ];
 
 /**

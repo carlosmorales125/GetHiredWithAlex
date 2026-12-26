@@ -234,15 +234,15 @@ const OTHER_PLACE = french(
  * - A state of mind or of things ("état d'esprit"): neither country has states.
  * - Another town than the home's ("Ville souhaitée").
  */
-const FRENCH_OTHER_NAME = new RegExp(
+const AFRICAN_OTHER_NAME = new RegExp(
   `${french("noms? (?:marital|d'[ée]pouse|d'[ée]poux)").source}|(?<![\\p{L}\\p{N}])noms? (?:du |des |de la |de l'|de |d')(?!(?:la |l')?(?:famille|candidat|postulant|demandeur|int[ée]ress[ée]))`,
   'u',
 );
 const FRENCH_OTHER: Partial<Record<FieldKey, RegExp>> = {
-  firstName: FRENCH_OTHER_NAME,
-  lastName: FRENCH_OTHER_NAME,
-  fullName: FRENCH_OTHER_NAME,
-  preferredName: FRENCH_OTHER_NAME,
+  firstName: AFRICAN_OTHER_NAME,
+  lastName: AFRICAN_OTHER_NAME,
+  fullName: AFRICAN_OTHER_NAME,
+  preferredName: AFRICAN_OTHER_NAME,
   region: new RegExp(`${french('[ée]tat').source}|${OTHER_PLACE.source}`, 'u'),
   city: OTHER_PLACE,
   area: OTHER_PLACE,

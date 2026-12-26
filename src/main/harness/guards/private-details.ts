@@ -2346,9 +2346,12 @@ const WHOLE_DATE =
 /** "Née à Abidjan le", "Born in Lagos on", "Nacida en Madrid el": born in a place, before the date. */
 const BORN_IN =
   /(?<![\p{L}\p{N}])(?:born in|née? (?:à|a|au|aux|en)|né\(e\) (?:à|a|au|aux|en)|nac(?:í|ió|id[oa]) en|nasc(?:i|eu|id[oa]) (?:em|no|na)|geboren in) ([\p{L}\p{M} .,'’()-]{2,60}?),?(?: (?:le|on|the|el|em|a|am|en|in))?$/iu;
-/** A clause after the place, or a thing that was born: "Company born in Austin, acquired on March 12". */
+/**
+ * A clause after the place, or a thing that was born: "Company born in Austin, acquired on March 12".
+ * A closed list: many places end like a participle ("Né à Biyem-Assi, Yaoundé").
+ */
 const OTHER_CLAUSE =
-  /,\s*(?:(?:i|we|he|she|they|je|nous|il|elle|ils|yo|ich|wir|eu)\s|(?:\p{L}{2,}ed|\p{L}+ée?s?|mise?s?|ge(?:gr[üu]nd|start|kauf)\p{L}*|er[öo]ffnet|(?:fundad|adquirid|lanzad|lançad|graduad)[oa])(?!\p{L}))/iu;
+  /,\s*(?:(?:i|we|he|she|they|je|nous|il|elle|ils|yo|ich|wir|eu)\s|(?:(?:acquired|founded|launched|sold|merged|opened|closed|released|graduated|joined|incorporated|(?:acquis|vendu|mis)e?s?|(?:cr[ée]|fond|lanc|rachet|dipl[ôo]m)ée?s?|gegr[üu]ndet|gestartet|verkauft|er[öo]ffnet|(?:fundad|adquirid|lanzad|lançad|vendid|graduad|formad)[oa]))(?!\p{L}))/iu;
 const THING_BEFORE =
   /(?<!\p{L})(?:company|start-?up|project|brand|idea|projet|entreprise|soci[ée]t[ée]|marque|id[ée]e|association|firma|unternehmen|projekt|empresa|proyecto|projeto|marca)(?: \p{L}+)?(?: was| est| ist)?\s*$/iu;
 const isBornIn = (label: string) => {

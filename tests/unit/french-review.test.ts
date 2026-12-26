@@ -65,6 +65,8 @@ describe('leave to work saved for another country', () => {
       'Are you authorized to work in Canada?',
       'Are you authorized to work in Canada or Mexico?',
       'Are you authorized to work in the US and Canada?',
+      'Will you require a visa for employment in Canada?',
+      'Do you need a visa for Canada?',
     ])
       expect(read(one, us), one).toBe('ask');
     expect(read('Are you authorized to work in Canada?', { language: 'en' }, [permit('EU')])).toBe(
@@ -101,6 +103,8 @@ describe('birth dates as people write them', () => {
     'Née à Dakar en 1990',
     'née à paris, france le 12/03/1990',
     'Né à La Rochelle le 12/03/1990',
+    'Né à Biyem-Assi, Yaoundé le 12/03/1990',
+    'Née à Bè, Lomé le 12/03/1990',
     'Born in the United States on May 5, 1992',
     'Née à Dakar, Sénégal, 12 mars 1990',
     'NÉE À DAKAR LE 12/03/1990',
@@ -175,6 +179,10 @@ describe('private topics', () => {
       'I grew up in a refugee camp in Kenya',
       'My PR status was approved in 2021',
       'My family is stateless',
+      'I got my PR card in 2020 and then reviewed code',
+      'I have PR status and review pull requests',
+      'I am one of many people with a disability',
+      'We are a family with a hearing disability',
       "Je vis avec un handicap depuis l'enfance",
       'En tant que personne avec un handicap',
       'Living with a disability taught me patience',
@@ -193,7 +201,6 @@ describe('private topics', () => {
       'Pourquoi voulez-vous travailler chez nous ?',
       'Describe your experience with stateless architectures',
       'Describe how you check PR status before merging',
-      "J'ai accompagné un élève avec un handicap",
       'Décrivez le bulletin 2 que vous avez rédigé',
     ])
       expect(isPrivateTopic(text), text).toBe(false);

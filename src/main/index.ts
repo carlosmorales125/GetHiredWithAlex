@@ -772,7 +772,11 @@ async function start(environment: Environment): Promise<void> {
     },
   });
   commands = new CommandService({
-    call: (method, input, options) => worker.call(method, input, options),
+    // A request can come before the worker runs, as in the moment after the window opens: it waits.
+    call: (method, input, options) =>
+      method === 'harness:start'
+        ? worker.callWhenReady(method, input, options)
+        : worker.call(method, input, options),
     targets: () => models.targets(),
     screen: () => screenContext.latest(),
     pending: (id) => interrupts.pending(id),

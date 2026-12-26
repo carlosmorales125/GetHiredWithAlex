@@ -217,7 +217,7 @@ const EU_COUNTRIES: ReadonlySet<string> = new Set(
 );
 /** On US forms: states and employers that hold a country's name, and the visas of one. */
 const NO_COUNTRY =
-  /(?<!\p{L})(?:new (?:jersey|mexico)|(?:bank|university) of \p{L}+|visas? (?:for|from) [^)?.;]*)(?!\p{L})/giu;
+  /(?<!\p{L})(?:new (?:jersey|mexico)|(?:bank|university) of \p{L}+|tn visas? (?:for|from) (?:canada|mexico)(?:,? (?:or|and) (?:canada|mexico))?)(?!\p{L})/giu;
 const US_PLACES: ReadonlySet<string> = new Set(['US', 'GE', 'PR', 'GU', 'VI', 'AS', 'MP']);
 
 /**

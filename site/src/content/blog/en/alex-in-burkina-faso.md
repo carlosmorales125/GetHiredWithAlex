@@ -58,7 +58,7 @@ That is why Your details shows a note when Burkina Faso is your home country, wi
 
 ## What's next
 
-This release also adds [Mali](/blog/alex-in-mali), with its own post. [Senegal](/blog/alex-in-senegal) and [Ivory Coast](/blog/alex-in-ivory-coast) came before. Other French-speaking countries come next.
+This release also adds [Cameroon](/blog/alex-in-cameroon), [Gabon](/blog/alex-in-gabon), [the Democratic Republic of the Congo](/blog/alex-in-dr-congo), [the Republic of the Congo](/blog/alex-in-republic-of-the-congo) and [Mali](/blog/alex-in-mali). Alex already works in [Ivory Coast](/blog/alex-in-ivory-coast) and [Senegal](/blog/alex-in-senegal), and other French-speaking countries come next.
 
 ## In short
 

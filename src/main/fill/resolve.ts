@@ -6,7 +6,12 @@ import {
   type CountryPack,
 } from '@shared/countries';
 import { familyFirst, orderedName, toHiragana, toKatakana } from '@shared/countries/person-name';
-import { ADDRESS_COUNTRIES, addressLayout, regionIn } from '@shared/countries/address';
+import {
+  ADDRESS_COUNTRIES,
+  addressLayout,
+  provinceNames,
+  regionIn,
+} from '@shared/countries/address';
 import { addressLine, houseNumber, streetAndNumber } from '@shared/countries/address-line';
 import { countryName } from '@shared/countries/home';
 import { countryCodeOf } from '@shared/countries/names';
@@ -161,7 +166,8 @@ type YesNo = 'yes' | 'no';
 
 /** What Your details say for a field, before it is fitted to the field's choices. */
 type Found =
-  | { kind: 'text'; value: string; source: FillSource }
+  /** `others`: other names of the same place, for a list that has one of them instead. */
+  | { kind: 'text'; value: string; source: FillSource; others?: readonly string[] }
   | { kind: 'yesno'; value: YesNo; source: FillSource }
   | {
       kind: 'eeo';
@@ -199,9 +205,26 @@ const namesOf = (country: string) => {
   return COUNTRY_NAMES[name] ?? [name];
 };
 
-/** The work permission for the country a question names, or the only one there is. */
-function authorizationFor(items: readonly PersonalItem[], label: string) {
+/** Another country a work permission question names on a Canadian or Haitian form. */
+const NAMES_US = /(?<![\p{L}\p{N}])(?:united states|u ?s ?a|u s|[ée]tats-unis)(?![\p{L}\p{N}])/u;
+
+/**
+ * The work permission for the country a question names, or the only one there is. For a job in
+ * Canada or Haiti only one saved for that country, or for none: leave to work in the US says
+ * nothing about Canada.
+ */
+function authorizationFor(
+  items: readonly PersonalItem[],
+  label: string,
+  jobCountry: CountryCode | null = null,
+) {
   const all = ofKind(items, 'authorization');
+  if (jobCountry === 'CA' || jobCountry === 'HT') {
+    const wanted = NAMES_US.test(label) ? 'US' : jobCountry;
+    const there = all.filter(({ data }) => countryCodeOf(data.country) === wanted);
+    if (there.length > 0) return there.length === 1 ? there[0] : undefined;
+    return all.length === 1 && !all[0]!.data.country.trim() ? all[0] : undefined;
+  }
   const named = all.filter(
     ({ data }) => data.country && namesOf(data.country).some((name) => holds(label, name)),
   );
@@ -327,7 +350,7 @@ function lookUp(
   const availability = ofKind(items, 'availability')[0];
   const screening = ofKind(items, 'screening')[0];
   const eeo = ofKind(items, 'eeo')[0];
-  const permit = authorizationFor(items, label);
+  const permit = authorizationFor(items, label, key === 'atLeast18' ? null : profile.jobCountry);
   // In the order the job's country writes names in the form's language.
   const namesFamilyFirst = () => familyFirst(profile.jobCountry, language, profile.packs);
   // A field for the name in Latin letters (姓名拼音, 英文名, "English name") takes only a name
@@ -448,13 +471,15 @@ function lookUp(
         : null;
     case 'city':
       return text(address?.data.city, address);
-    case 'region':
-      // On a Russian form in Belarus or Kazakhstan, the region's Russian name.
-      return text(
-        address &&
-          regionIn(countryCodeOf(address.data.country) ?? '', address.data.region, language),
-        address,
-      );
+    case 'region': {
+      // On a Russian form in Belarus or Kazakhstan, the region's Russian name; on a French one, a
+      // Canadian province's French name.
+      if (!address) return null;
+      const country = countryCodeOf(address.data.country) ?? '';
+      const found = text(regionIn(country, address.data.region, language), address);
+      const others = provinceNames(country, address.data.region);
+      return found?.kind === 'text' && others.length > 0 ? { ...found, others } : found;
+    }
     case 'postalCode':
       return text(address?.data.postalCode, address);
     case 'country':
@@ -723,6 +748,13 @@ export function matchingOption(value: string, options: readonly string[]): strin
   return close.length === 1 ? close[0]! : null;
 }
 
+/** The one option that is another name of the value, whole ("QC", "Québec" for "Quebec"). */
+function sameOption(names: readonly string[] | undefined, options: readonly string[]) {
+  const wanted = new Set((names ?? []).map(normalizeLabel));
+  const same = options.filter((option) => wanted.has(normalizeLabel(option)));
+  return same.length === 1 ? same[0]! : null;
+}
+
 const CHOICES = new Set<FormField['type']>(['select', 'radio']);
 
 /** Puts a value from Your details into the field: one of its options, or text it accepts. */
@@ -749,7 +781,7 @@ function fit(
     return fill(YES_NO[language][found.value][0]!);
   }
   if (choices) {
-    const option = matchingOption(found.value, choices);
+    const option = matchingOption(found.value, choices) ?? sameOption(found.others, choices);
     return option ? fill(option) : noOption;
   }
   if (field.type === 'number' && !/^\d+(?:\.\d+)?$/.test(found.value)) return noOption;

@@ -36,6 +36,8 @@ import { MZ_PACK } from './mz';
 import { NI_PACK } from './ni';
 import { PA_PACK } from './pa';
 import { PE_PACK } from './pe';
+import { CA_PACK } from './ca';
+import { HT_PACK } from './ht';
 import { PK_PACK } from './pk';
 import { PT_PACK } from './pt';
 import { PY_PACK } from './py';
@@ -88,6 +90,8 @@ export const COUNTRY_PACKS: Readonly<Record<CountryCode, CountryPack>> = Object.
   NI: countryPackSchema.parse(NI_PACK),
   PA: countryPackSchema.parse(PA_PACK),
   PE: countryPackSchema.parse(PE_PACK),
+  CA: countryPackSchema.parse(CA_PACK),
+  HT: countryPackSchema.parse(HT_PACK),
   PK: countryPackSchema.parse(PK_PACK),
   PT: countryPackSchema.parse(PT_PACK),
   PY: countryPackSchema.parse(PY_PACK),

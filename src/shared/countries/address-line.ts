@@ -72,6 +72,8 @@ const NUMBER_AFTER_SPACE: ReadonlySet<CountryCode> = new Set([
   'UY',
   // UPU: "Estrella Nº 340".
   'PY',
+  // UPU: "Rue Samba 1".
+  'HT',
 ]);
 
 /**
@@ -144,9 +146,12 @@ export function addressLine(address: AddressParts, language?: string): string {
       ? streetLine
       : // Luxembourg's format writes the postcode's L- itself ("L-%Z"): a postcode kept with it
         // isn't written "L-L-1234".
+        // Haiti's writes the HT the same way ("HT%Z").
         part === 'postalCode' && country === 'LU'
         ? clean(address[part]).replace(/^L-?(?=\d)/i, '')
-        : clean(address[part]);
+        : part === 'postalCode' && country === 'HT'
+          ? clean(address[part]).replace(/^HT[- ]?(?=\d)/i, '')
+          : clean(address[part]);
 
   const lines = format.split('%n').map(tokens);
   const placed = new Set(lines.flat().map(({ part }) => part));

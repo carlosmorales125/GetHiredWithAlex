@@ -53,6 +53,8 @@ const SHORT_FORMS: Record<string, CountryCode> = {
   'timor leste': 'TL',
   'rep dominicana': 'DO',
   'rep dom': 'DO',
+  // Haitian Creole.
+  ayiti: 'HT',
 };
 
 const simplify = (text: string) =>

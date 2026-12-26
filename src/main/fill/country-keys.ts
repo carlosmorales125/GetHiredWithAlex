@@ -106,6 +106,48 @@ const PARAGUAY_ASKED = [
 ];
 
 /**
+ * A name in French that isn't the one the person goes by now ("Nom de naissance", "Nom de jeune
+ * fille"), or of something else ("Nom du poste", "Nom d'utilisateur"): "Nom de famille" is their own.
+ */
+const FRENCH_OTHER_NAME =
+  /(?<![\p{L}\p{N}])noms? (?:d'|(?:de|du|des|à)(?![\p{L}\p{N}])(?! ?famille))(?!usage)(?!.*(?<!\p{L})(?:[ée]tablissement|[ée]cole|universit[ée]|coll[èe]ge)(?!\p{L}))/u;
+
+/** "Département souhaité", "Département de l'entreprise": the company's, never where one lives. */
+const FRENCH_DEPARTMENT = /(?<![\p{L}\p{N}])d[ée]partement(?![\p{L}\p{N}])/u;
+const HOME_DEPARTMENT =
+  /^d[ée]partement(?: ?(?:\/|-|ou|et) ?(?:province|r[ée]gion|[ée]tat))?(?: (?:de (?:r[ée]sidence|domicile)|o[ùu] vous (?:habitez|r[ée]sidez)))?$/u;
+
+/** Quebec's région administrative (Montérégie, Estrie), below the province. */
+const ADMINISTRATIVE_REGION = /(?<![\p{L}\p{N}])r[ée]gions? administratives?(?![\p{L}\p{N}])/u;
+
+/** Haiti's section communale, below the commune. */
+const SECTION_COMMUNALE = /(?<![\p{L}\p{N}])sections? communales?(?![\p{L}\p{N}])/u;
+
+/**
+ * Canadian words for fields no word list knows, as the whole label: "Numéro civique" (the house
+ * number), "Appartement", "Unit #", "Municipalité", "Cellulaire", "Attentes salariales".
+ */
+const CANADIAN_KEYS: readonly (readonly [FieldKey, RegExp])[] = [
+  ['streetNumber', /^(?:(?:num[ée]ro|n|no|n o) civique|civic (?:number|no))$/u],
+  [
+    'unit',
+    /^(?:(?:num[ée]ro|n|no|n o) (?:d'|de |du )?)?(?:appartement|app|appt|apt|unit[ée]?|unit|suite)(?: (?:number|no))?(?: ?\/ ?(?:appartement|app|apt|unit[ée]?|unit|suite|bureau))?$/u,
+  ],
+  ['city', /^(?:municipalit[ée]|municipality)(?: (?:de r[ée]sidence|of residence))?$/u],
+  ['region', /^prov(?: ?\/ ?terr)?$/u],
+  [
+    'phone',
+    /^(?:(?:num[ée]ro|n|no|n o) (?:de |du )?)?(?:t[ée]l[ée]phone )?cell(?:ulaire)?(?: ?\/ ?(?:cell|cellulaire|cell phone))?$/u,
+  ],
+  ['salary', /^(?:vos )?attentes salariales(?: annuelles)?$/u],
+  // "Legally entitled to work in Canada", the human rights commissions' own wording.
+  [
+    'authorized',
+    /(?:legally )?entitled to work|(?:l[ée]galement )?autoris[ée](?: e)? à travailler|le droit de travailler|en droit de travailler/u,
+  ],
+];
+
+/**
  * What a country's forms ask that Your details don't keep: asked, never filled with another part, and
  * never placed by a model.
  * - Ecuador: the cantón and the parroquia (parts of the province and of the cantón; "Ciudad / Cantón"
@@ -113,15 +155,19 @@ const PARAGUAY_ASKED = [
  * - Nicaragua: the distrito (Managua's), the municipio and departamento in one field, and a landline.
  * - Panama: the distrito (or municipio) and the corregimiento, in Spanish and English, under the
  *   province; the home's landline.
- * - Both: the comarca (a rural community in Nicaragua; "Provincia o comarca" is Panama's region).
+ * - Canada: the région administrative; Haiti: the section communale. Both: names in French other than
+ *   the person's own now, and a company's department.
+ * - Nicaragua and Panama: the comarca (a rural community in Nicaragua; "Provincia o comarca" is Panama's region).
  */
 const UNKEPT: Readonly<Record<CountryCode, readonly RegExp[]>> = {
+  CA: [ADMINISTRATIVE_REGION, FRENCH_OTHER_NAME, FRENCH_DEPARTMENT],
   EC: [
     /^(?!.*(?<![\p{L}\p{N}])ciudad(?![\p{L}\p{N}])).*(?<![\p{L}\p{N}])(?:cant[oó]n|parroquia)(?![\p{L}\p{N}])/u,
     /^(?!.*principal).*(?<![\p{L}\p{N}])(?:calle|direcci[oó]n) (?:secundaria|transversal)(?![\p{L}\p{N}])/u,
     CONVENCIONAL,
   ],
   HN: [RURAL_ASKED.HN!],
+  HT: [SECTION_COMMUNALE, FRENCH_OTHER_NAME],
   NI: [
     /(?<![\p{L}\p{N}])(?:distritos?|districts?)(?![\p{L}\p{N}])/u,
     /(?<![\p{L}\p{N}])(?:municipio.*departamento|departamento.*municipio)(?![\p{L}\p{N}])/u,
@@ -174,7 +220,7 @@ const ZONA_POSTAL = /^(?:c[oó]digo(?: postal)? ?(?:o|\/|y|-) ?)?zona postal$/;
  * The field a label asks for on a form for a job in this country, when no word list knows it:
  * the apartment in Argentina, Chile, Ecuador, Uruguay and Panama, the comuna in Chile, which Your details
  * keep as the area of a Chilean address (`FORM_OVERRIDES.CL`), Costa Rica's cantón and "otras señas",
- * El Salvador's and Paraguay's distrito, Venezuela's zona postal, and the neighbourhood
+ * Canada's own words (`CANADIAN_KEYS`), El Salvador's and Paraguay's distrito, Venezuela's zona postal, and the neighbourhood
  * (`NEIGHBOURHOOD`). Otherwise the key as given.
  */
 export function countryKey(
@@ -186,6 +232,13 @@ export function countryKey(
   if (jobCountry === 'CR' && key === 'region' && /cant[óo]n/.test(normalizeLabel(label)))
     return null;
   if (asksUnkeptPart(label, jobCountry)) return null;
+  if (
+    jobCountry === 'HT' &&
+    key === 'region' &&
+    FRENCH_DEPARTMENT.test(normalizeLabel(label)) &&
+    !HOME_DEPARTMENT.test(normalizeLabel(label))
+  )
+    return null;
   if ((jobCountry === 'SV' || jobCountry === 'HN') && namesDistrito(label))
     return distritoKey(label, jobCountry);
   if (jobCountry === 'PY' && (key === 'area' || key === 'region' || key === 'city')) {
@@ -199,6 +252,8 @@ export function countryKey(
     return null;
   if (key !== null || jobCountry === null) return key;
   if (DEPARTAMENTO_IS_UNIT.has(jobCountry) && APARTMENT.test(normalizeLabel(label))) return 'unit';
+  if (jobCountry === 'CA')
+    return CANADIAN_KEYS.find(([, pattern]) => pattern.test(normalizeLabel(label)))?.[0] ?? null;
   if (jobCountry === 'CL' && asksComuna(label)) return 'area';
   if (jobCountry === 'VE' && ZONA_POSTAL.test(normalizeLabel(label))) return 'postalCode';
   if (jobCountry === 'CR' && CANTON.test(normalizeLabel(label))) return 'city';

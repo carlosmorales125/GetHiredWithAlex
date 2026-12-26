@@ -58,6 +58,6 @@ This release also adds [Cameroon](/blog/alex-in-cameroon), [Gabon](/blog/alex-in
 
 ## In short
 
-Alex now fills Congolese job forms with your names, email, phone, the pay you want, and your address with its avenue, quartier and province. Your post-nom, commune and current pay are asked. Your carte d'électeur, état civil, province d'origine and other personal answers stay with you, and Alex never clicks the send button.
+Alex now fills Congolese job forms with your family name, first name, email, phone, the pay you want, and your address with its avenue, quartier and province. Your post-nom, commune and current pay are asked. Your carte d'électeur, état civil, province d'origine and other personal answers stay with you, and Alex never clicks the send button.
 
 [Download Alex](/download) to try it on your next application, and read how Alex keeps your details on your computer on the [privacy by design page](/privacy-by-design).

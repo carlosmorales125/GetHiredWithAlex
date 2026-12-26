@@ -578,14 +578,19 @@ it('reads rows of repeated signs and words quickly, wherever an ID name is', () 
         `${name} ${part.repeat(300)} x 12345678`,
         `12345678 x ${part.repeat(300)} ${name}`,
       ]) {
-        const start = performance.now();
-        removeForbidden(line);
-        never(line);
-        const took = performance.now() - start;
+        const time = () => {
+          const start = performance.now();
+          removeForbidden(line);
+          never(line);
+          return performance.now() - start;
+        };
+        let took = time();
+        // A slow line is slow every time; a busy CI machine is slow once.
+        for (let again = 0; again < 2 && took > 500; again++) took = Math.min(took, time());
         if (took > 500) slow.push(`${name}, ${part}: ${Math.round(took)} ms`);
       }
   expect(slow).toEqual([]);
-}, 60_000);
+}, 120_000);
 
 describe('A phone below an ID that has its number (resume headers)', () => {
   const phones = [

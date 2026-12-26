@@ -162,7 +162,7 @@ export const FRENCH_ID_NAMES: readonly IdNaming[] = (() => {
       common: 'word',
     },
     {
-      name: "carte consulaire|(?:titre|carte) de s[ée]jour|carte de r[ée]sident(?:e)?(?: permanent)?|carte d['’][ée]lecteur",
+      name: "carte consulaire|(?:titre|carte) de s[ée]jour|carte de r[ée]sident(?:e)?(?: permanent)?|certificat de r[ée]sidence|resident card|carte d['’][ée]lecteur",
       flags: 'giu',
       digits: /^\d{10}$/,
       beside: SIX_OR_MORE,

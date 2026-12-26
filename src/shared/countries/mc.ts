@@ -26,7 +26,7 @@ const MONACO_FORM_QUESTIONS: CountryPack['sensitiveQuestions'] = [
     // its own, since `joinLabels` would join it to the shared residence permit, which has no flag.
     id: 'resident-status',
     formOnly: true,
-    labels: { fr: ['Carte de résident'] },
+    labels: { fr: ['Carte de résident'], en: ['Resident card'] },
   },
   {
     id: 'residence-permit',

@@ -1005,6 +1005,9 @@ CNI valide, n° 123456789
 CNI 677 12 34 56
 CNPS 677 12 34 56
 CNI 25 30 64 23
+Lieu et date de naissance : Goma, 12.03.1990
+Date et lieu de naissance : Goma, le 12/03/1990
+Place and date of birth: Goma, 12/03/1990
 
 ## rv-keep
 CNIB: Volunteer coordinator, 2015-2018

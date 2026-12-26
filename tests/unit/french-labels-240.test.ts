@@ -67,6 +67,7 @@ describe('forms in French-speaking Africa', () => {
         'Pays (obligatoire)',
         'Pays/Région',
         'Quel est votre pays de résidence ?',
+        'Pays où vous résidez actuellement',
       ])
         expect(keyOn(label, 'fr', country), `${country} ${label}`).toBe('country');
       expect(keyOn('N° et nom de voie', 'fr', country), country).toBe('street');
@@ -85,10 +86,14 @@ describe('forms in French-speaking Africa', () => {
       "Téléphone d'une personne à joindre",
       "Email d'une personne à joindre",
       'Téléphone du garant',
+      'Personne à joindre (téléphone)',
       'Adresse du garant',
     ])
       expect(labelKey(label, 'fr'), label).toBeNull();
     expect(labelKey("Guarantor's phone", 'en')).toBeNull();
+    for (const country of AFRICA)
+      for (const label of ['Work phone', 'Home phone', 'Other phone'])
+        expect(keyOn(label, 'en', country), `${country} ${label}`).toBeNull();
   });
 
   it('leave mobile money accounts to the person', () => {

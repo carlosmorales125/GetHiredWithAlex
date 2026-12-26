@@ -134,6 +134,9 @@ const frenchAfricaAsked = (divisions: string) => [
   french('bo[îi]te postale|b ?p|adresse postale'),
   french('adresse [àa]'),
   french("(?:r[ée]gion|ville|pays|quartier) d'origine"),
+  // The same on forms in English.
+  /^(?!.*(?<!\p{L})(?:mobile|cell|cellular)(?!\p{L})).*(?<!\p{L})(?:landline|fixed|home|office|work|business) (?:line|tele\s?phone|phone|tel|number)(?!\p{L})/u,
+  french('(?:other|second|secondary|alternat(?:e|ive)) (?:tele)?phone(?: number)?|whatsapp'),
   // "Salaires actuels", "Vos derniers salaires".
   french('salaires'),
 ];
@@ -189,7 +192,7 @@ const CANTON_ASKED = french('cantons?');
 
 /**
  * The same on Cameroonian forms in English: the division (département) and sub-division, the council,
- * the place of residence, the PO box and the postal address, a second or fixed phone, the name at
+ * the place of residence, the PO box and the postal address, the name at
  * birth or by marriage, and pay that doesn't say it is the pay wanted.
  */
 const CAMEROON_ASKED = [
@@ -200,8 +203,6 @@ const CAMEROON_ASKED = [
   /^(?:current )?residence$/u,
   french('p ?o box|post(?:al)? box|(?:postal|mailing|permanent) address|domicile permanent'),
   french('(?:maiden|married|birth) name|name at birth|surname at birth'),
-  /^(?!.*(?<!\p{L})(?:mobile|cell|cellular)(?!\p{L})).*(?<!\p{L})(?:landline|fixed|home|office|work|business) (?:line|tele\s?phone|phone|tel|number)(?!\p{L})/u,
-  french('(?:other|second|secondary|alternat(?:e|ive)) (?:tele)?phone(?: number)?|whatsapp'),
   /^(?!.*(?:expect|desired|wanted|requir)).*(?<!\p{L})(?:salary|salaries|remuneration|pay|wages?|compensation)(?!\p{L})/u,
 ];
 
@@ -454,7 +455,7 @@ const PLACE_WORDS: Partial<Record<FieldKey, RegExp>> = {
 /** Words that leave it the place where the person lives now. */
 const HOME_WORDS = new RegExp(
   french(
-    "obligatoire|requise?|required|mandatory|facultati(?:f|ve)|optionnel(?:le)?|optional|quel(?:le)?s?|est|dans|what|which|is|in|do|principale?|main|r[ée]sidence|r[ée]sidentielle|residential|domicile|habitation|territoires?|home|o[ùu]|where|you|vous|habitez|r[ée]sidez|vivez|live|reside|living|actuel(?:le)?s?|current|present|compl[èe]te|complete|full|exacte|exact|personnel(?:le)?|personal|g[ée]ographique|physique|physical|votre|your|nom|name|num[ée]ro|number|line|ligne|1|n|et|and|ou|or|de|du|des|la|le|the|of|d'(?:habitation)?|l'",
+    "obligatoire|requise?|required|mandatory|facultati(?:f|ve)|optionnel(?:le)?|optional|quel(?:le)?s?|est|dans|what|which|is|in|do|principale?|main|r[ée]sidence|r[ée]sidentielle|residential|domicile|habitation|territoires?|home|o[ùu]|where|you|vous|habitez|r[ée]sidez|vivez|live|reside|living|actuel(?:le)?s?|actuellement|current|currently|based|are|veuillez|indiquer|indiquez|saisir|please|enter|present|compl[èe]te|complete|full|exacte|exact|personnel(?:le)?|personal|g[ée]ographique|physique|physical|votre|your|nom|name|num[ée]ro|number|line|ligne|1|n|et|and|ou|or|de|du|des|la|le|the|of|d'(?:habitation)?|l'",
   ).source,
   'gu',
 );

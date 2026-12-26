@@ -47,7 +47,7 @@ const ANOTHER: Partial<Record<FieldKey, RegExp>> = {
   // "Êtes-vous mobile ?", "Avez-vous un ordinateur portable ?", "Développement mobile", and the
   // country's code or kind of phone.
   phone: words(
-    '(?:[êe]tes-vous|es-tu|[êe]tre) (?:\\S+ )?mobile|domicile|g[ée]ographique(?:ment)?|d[ée]veloppement|d[ée]veloppeur|applications?|applis?|ordinateur|pc|indicatif|type de|op[ée]rateur|syst[èe]me|' +
+    '(?:[êe]tes-vous|es-tu|[êe]tre) (?:\\S+ )?mobile|personne à (?:joindre|contacter|pr[ée]venir)|avaliste|domicile|g[ée]ographique(?:ment)?|d[ée]veloppement|d[ée]veloppeur|applications?|applis?|ordinateur|pc|indicatif|type de|op[ée]rateur|syst[èe]me|' +
       OF_ANOTHER,
   ),
   // "Téléphone du parrain", "E-mail de votre recruteur": of the person who recommends or hires.

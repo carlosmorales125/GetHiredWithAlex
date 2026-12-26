@@ -2376,12 +2376,15 @@ const holdsBirthYear = (value: string) => {
   const before = BORN_YEAR.exec(value.trimStart())?.[1];
   return before !== undefined && isBornIn(before);
 };
+/** "Lieu et date de naissance : Goma, 12.03.1990", "Date and place of birth: Goma, on 12/03/1990". */
+const BORN_WHERE_AND_WHEN =
+  /(?<!\p{L})(?:lieu et date|date et lieu|place and date|date and place) (?:de |of )(?:naissance|birth) ?:? ?\p{L}[\p{L}\p{M} .'’()-]{1,40},?(?: (?:le|on))?$/iu;
 /** Whether a whole date stands right after a label of a birth date, with a colon or not. */
 const holdsBirthDate = (value: string) =>
   holdsBirthYear(value) ||
   [...value.matchAll(WHOLE_DATE)].some(({ index }) => {
     const label = value.slice(Math.max(0, index - 60), index).replace(/[\s:=–—-]+$/u, '');
-    if (isBornIn(label.replace(/,$/u, ''))) return true;
+    if (isBornIn(label.replace(/,$/u, '')) || BORN_WHERE_AND_WHEN.test(label)) return true;
     if (!/[\p{L}\p{M}.)]$/u.test(label)) return false;
     return (
       BIRTH_LABEL.test(label) ||

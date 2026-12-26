@@ -242,6 +242,8 @@ const US_PLACES: ReadonlySet<string> = new Set(['US', 'GE', 'PR', 'GU', 'VI', 'A
  * country counts only for a question that names none. Elsewhere the only one saved is taken too,
  * but never for another country than its own.
  */
+const ECONOMIC_ZONE = /(?<!\p{L})(?:cemac|cedeao|ecowas|uemoa|waemu)(?!\p{L})/iu;
+
 function authorizationFor(
   items: readonly PersonalItem[],
   label: string,
@@ -262,6 +264,8 @@ function authorizationFor(
       ? all[0]
       : undefined;
   }
+  // Leave to work in one country says nothing about an economic zone.
+  if (ECONOMIC_ZONE.test(written)) return undefined;
   const named = all.filter(
     ({ data }) => data.country && namesOf(data.country).some((name) => holds(label, name)),
   );

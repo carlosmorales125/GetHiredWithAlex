@@ -1,6 +1,6 @@
 ---
 title: Alex kini mengisi lamaran kerja di Senegal
-description: "Alex mengisi formulir kerja Senegal berbahasa Prancis atau Inggris: quartier dan région. CNI, nomor IPRES, dan data pribadi lain tetap pada Anda."
+description: 'Alex mengisi formulir kerja Senegal berbahasa Prancis atau Inggris: quartier dan région. CNI, nomor IPRES, dan data pribadi lain tetap pada Anda.'
 date: 2026-12-26
 author: Quanhex
 tags:

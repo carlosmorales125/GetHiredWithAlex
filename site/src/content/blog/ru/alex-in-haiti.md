@@ -1,6 +1,6 @@
 ---
 title: Alex теперь заполняет отклики на вакансии на Гаити
-description: "Alex заполняет гаитянские анкеты на французском: quartier, commune и département. NIF, NINU и личные ответы остаются у вас."
+description: 'Alex заполняет гаитянские анкеты на французском: quartier, commune и département. NIF, NINU и личные ответы остаются у вас.'
 date: 2026-12-26
 author: Quanhex
 tags:

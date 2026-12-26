@@ -1,6 +1,6 @@
 ---
 title: Alex kini mengisi lamaran kerja di Haiti
-description: "Alex mengisi formulir kerja Haiti berbahasa Prancis: quartier, commune, dan département. NIF, NINU, dan jawaban pribadi tetap pada Anda."
+description: 'Alex mengisi formulir kerja Haiti berbahasa Prancis: quartier, commune, dan département. NIF, NINU, dan jawaban pribadi tetap pada Anda.'
 date: 2026-12-26
 author: Quanhex
 tags:

@@ -778,8 +778,8 @@ const WORD = /[\p{L}\p{M}\p{N}]/u;
 const ARABIC = /^\p{Script=Arabic}/u;
 /** The Arabic "and" or "then", alone or with "the", which is written together with the next word. */
 const ARABIC_AND = /(?<![\p{L}\p{M}\p{N}])[وف](?:ال)?$/u;
-/** The same "and" in front of any Arabic word. A word that only starts so stops Alex at worst. */
-const ARABIC_JOINED = /(?<![\p{L}\p{M}\p{N}])[وف](?=\p{Script=Arabic}{2})/u;
+/** The same "and" in front of any Arabic word, together or apart. A word that only starts so stops Alex at worst. */
+const ARABIC_JOINED = /(?<![\p{L}\p{M}\p{N}])[وف](?=\p{Script=Arabic}{2}|[^\p{L}\p{M}\p{N}])/u;
 const LONE_ARABIC_AND = /(?<![\p{L}\p{M}\p{N}])[وف](?:ال)?(?![\p{L}\p{M}\p{N}])/gu;
 
 /**
@@ -837,18 +837,24 @@ const SAVE_WORDS = [
   ...['сохранить', 'simpan', 'lưu', 'حفظ', 'احفظ', 'محفوظ کریں', 'सहेजें', 'जतन करा'],
   ...['সংরক্ষণ করুন', 'సేవ్ చేయండి', 'సేవ్', '保存', '一時保存'],
 ].map(compare);
-/** Words for going on to the next step, in every form language. */
-const CONTINUE_WORDS = [
-  ...['next', 'continue', 'siguiente', 'continuar', 'suivant', 'continuer', 'weiter', 'próximo'],
-  ...['seguinte', 'avançar', 'далее', 'дальше', 'продолжить', 'volgende', 'verder', 'doorgaan'],
-  ...['selanjutnya', 'berikutnya', 'lanjut', 'lanjutkan', 'tiếp theo', 'tiếp tục', 'التالي'],
-  ...['متابعة', 'استمرار', 'كمل', 'اگلا', 'جاری رکھیں', 'अगला', 'जारी रखें', 'पुढील', 'सुरू ठेवा'],
-  ...['পরবর্তী', 'চালিয়ে যান', 'తదుపరి', 'కొనసాగించండి', '下一步', '继续', '次へ', '続ける'],
-].map(compare);
 /** Words that join a second action to the first. The Arabic one is part of its word. */
 const AND_WORDS = [
   ...['and', 'then', 'y', 'e', 'et', 'puis', 'und', 'en', 'и', 'dan', 'và', 'اور', 'और', 'आणि'],
   ...['এবং', 'మరియు', '并', 'して'],
+  // "Then", and other ways to say "and".
+  ...[
+    'luego',
+    'después',
+    'depois',
+    'em seguida',
+    'ensuite',
+    'dann',
+    'sowie',
+    'daarna',
+    'vervolgens',
+  ],
+  ...['затем', 'потом', 'lalu', 'kemudian', 'serta', 'rồi', 'sau đó', 'ثم', 'پھر', 'फिर', 'तथा'],
+  ...['एवं', 'व', 'नंतर', 'ও', 'তারপর', 'తర్వాత', '然后', '和', '及', '後', 'および'],
 ].map(compare);
 /** What a save button may name besides saving: the changes or a draft, and small words. */
 const SAVED_THINGS = [
@@ -891,8 +897,7 @@ function saysMore(name: string): boolean {
   const text = compare(name);
   const has = (words: readonly string[]) => words.some((word) => spans(text, word).length > 0);
   // "&" and "+" are no letters, so the compared text has lost them.
-  const joined =
-    has(CONTINUE_WORDS) && (has(AND_WORDS) || ARABIC_JOINED.test(text) || /[&+]/.test(name));
+  const joined = has(AND_WORDS) || ARABIC_JOINED.test(text) || /[&+]/.test(name.normalize('NFKC'));
   return (
     (has(SAVE_WORDS) || joined) && leavesWords(text, [...lists.goOn, ...AND_WORDS, ...SAVED_THINGS])
   );

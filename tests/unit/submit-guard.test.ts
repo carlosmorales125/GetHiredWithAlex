@@ -309,9 +309,9 @@ describe('a save or continue button that does more than that', () => {
       'كمل وابعت الطلب',
     ])
       for (const filled of [true, false]) expect(button(name, filled), name).toBe('submit');
-    // Words that only start with the letter.
     expect(button('حفظ ومتابعة')).toBe('go_on');
-    expect(button('رفع وثيقة')).toBe('go_on');
+    // "Upload a document": a word that only starts with the letter sends nothing. Alex asks.
+    expect(button('رفع وثيقة')).toBe('unknown');
   });
 
   it('stops at a save button with a word Alex cannot read, in every language', () => {
@@ -354,13 +354,33 @@ describe('a save or continue button that does more than that', () => {
       'Continuar y remitir',
       'Weiter und übermitteln',
       'Продолжить и передать',
+      'Proceed and transmit',
+      'Accept and transmit',
+      'Fortfahren und übermitteln',
+      'Continue ＆ transmit',
+      '次へ＆転送',
       // The Arabic "and" is part of the next word.
       'متابعة ونقل',
       'متابعة والنقل',
       'نقل ومتابعة',
       'التالي فنقل',
+      // Written apart, with a direction mark after it, and "then".
+      'متابعة و نقل',
+      'متابعة و\u200f نقل',
+      'متابعة و\u200fنقل',
+      'متابعة ثم نقل',
+      'Continuer ensuite transférer',
+      'Weiter, dann übermitteln',
+      'Продолжить, затем передать',
     ])
       expect(button(name), name).not.toBe('go_on');
+  });
+
+  it('stops where any word that goes on is joined to one Alex cannot read', () => {
+    for (const { goOn } of Object.values(SUBMIT_WORDS))
+      for (const phrase of goOn)
+        for (const name of [`${phrase} & xyzzy`, `${phrase} and xyzzy`])
+          expect(button(name), name).not.toBe('go_on');
   });
 
   it('still saves and goes on where every word is understood', () => {
@@ -391,6 +411,8 @@ describe('a save or continue button that does more than that', () => {
       'حفظ التغييرات',
       'حفظ كمسودة',
       'حفظ ومتابعة',
+      'حفظ و متابعة',
+      'حفظ ثم متابعة',
       'حفظ واستمرار',
       'متابعة وحفظ',
       'تبدیلیاں محفوظ کریں',
